@@ -34,8 +34,8 @@ const CARD_TOP := 140.0
 ## The hero's figure about their feet, in the world's pixels: what a title
 ## card never stands on.
 const HERO_BODY := Rect2(-8, -16, 16, 22)
-## The main quest's next step, quietly at the top left (PIX-144): a dark
-## pill holding "Next" and the step.
+## The main quest's next step, quietly at the top left (PIX-144): "Next" on a
+## red ribbon and the step on a strip of paper.
 var objective_box: PanelContainer
 ## The line's fade, in or out (update_objective), and the gap a plate
 ## standing by another keeps (PIX-537).
@@ -47,7 +47,7 @@ var objective_tag: Label
 ## How wide the Next line's tag and words may run on one line: about half
 ## the screen, clear of the clock (PIX-683: a long French step in Large
 ## reading text ran off the screen). Past it they wrap (fit_line).
-const NEXT_WIDTH := 740.0
+const NEXT_WIDTH := 790.0
 ## The nameplate over the signed door the hero walks up to (ShopSign).
 var nameplate: PanelContainer
 var nameplate_door := Vector2i(-1, -1)
@@ -89,11 +89,10 @@ var _bearing_left := 0.0
 ## The arrow at the view's edge (PIX-240): toward where the hero is headed
 ## while that's off screen; how far in from the edge it stands.
 var arrow: Arrow
-## The hour (PIX-246): a small plate at the top right, a dial (the sun by day,
-## the moon by night) and the time. A quest's run clock stands under it.
-var clock_plate: PanelContainer
-var _clock_text: Label
-var _clock_dial: Dial
+## The hour (PIX-246) at the top right: a window on the sky and the time. A
+## quest's run clock and a scene's keys stand under it (UNDER_CLOCK).
+var clock_plate: SkyClock
+const UNDER_CLOCK := 104.0
 ## The quill beside the clock (PIX-302 step 4): it writes as a moment is
 ## saved.
 var quill: Quill
@@ -153,24 +152,13 @@ func build() -> void:
 	get_tree().root.size_changed.connect(place)
 
 
-## The Next line (PIX-144): "Next" and the step on a dark plate in the top
-## left corner, its words wrapping past NEXT_WIDTH (fit_line).
+## The Next line (PIX-144): "Next" on a ribbon and the step on its strip in the
+## top left corner, its words wrapping past NEXT_WIDTH (fit_line).
 func build_line(hud: CanvasLayer) -> void:
-	objective_box = PanelContainer.new()
-	objective_box.add_theme_stylebox_override("panel", UiStyle.plate())
-	objective_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	objective_box.modulate.a = 0.0
-	var objective_row := HBoxContainer.new()
-	objective_row.add_theme_constant_override("separation", 8)
-	objective_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	objective_box.add_child(objective_row)
 	objective_tag = UiStyle.plate_tag("Next")
-	# On the first line of a step that wraps (PIX-683).
-	objective_tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	objective_row.add_child(objective_tag)
 	objective_label = UiStyle.plate_text("")
-	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	objective_row.add_child(objective_label)
+	objective_box = UiStyle.told(objective_tag, objective_label)
+	objective_box.modulate.a = 0.0
 	objective_box.position = HudDock.EDGE
 	hud.add_child(objective_box)
 
@@ -204,7 +192,7 @@ func _place_top() -> void:
 		if boss_bar.showing() and _line_kept() and objective_box.get_rect().intersects(bar):
 			objective_box.position.y = bar.end.y + LINE_GAP
 	if clock_plate != null:
-		clock_plate.position = Vector2(1280 - HudDock.EDGE.x - clock_plate.size.x, top)
+		clock_plate.position = Vector2(1280 - HudDock.EDGE.x - clock_plate.size.x, top - 4.0)
 		# The quill just left of it, on its middle.
 		quill.position = Vector2(clock_plate.position.x - 4 - quill.size.x, top + roundf((clock_plate.size.y - quill.size.y) / 4.0) * 2.0)
 
@@ -357,7 +345,7 @@ func hint_held() -> String:
 
 
 ## A title over the world for a moment (PIX-232: a boss's fall): the big
-## word and a line under it on a dark plate, held a beat, then faded. It runs
+## word and a line under it on a card, held a beat, then faded. It runs
 ## on the real clock, so the boss's slow motion doesn't hold it. An empty
 ## line leaves the title alone on its plate. It stands at CARD_TOP, or as
 ## near as it can clear of what rises over the world, of the hero and of the
@@ -382,20 +370,31 @@ func title_card(title: String, line: String) -> PanelContainer:
 	return card
 
 
-## A title card's plate, its words on it (a boss's entrance shows its own:
-## BossEntrance).
+## A title card, its words on it (a boss's entrance shows its own:
+## BossEntrance): paper ruled in red, pinned on a silk ribbon whose tails come
+## out at its sides.
 static func card_plate(title: String, line: String) -> PanelContainer:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiStyle.plate(16))
+	card.add_theme_stylebox_override("panel", UiStyle.title_plate())
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for right: bool in [false, true]:
+		var tail := Sprite2D.new()
+		tail.texture = HudArt.texture("title_tail")
+		tail.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tail.flip_h = right
+		tail.show_behind_parent = true
+		card.add_child(tail)
+		var middle := tail.texture.get_width() / 2.0 - 14.0
+		card.resized.connect(func() -> void:
+			tail.position = Vector2(card.size.x + middle if right else -middle, roundf(card.size.y / 2.0 - 1.0)))
 	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override("separation", 2)
+	lines.add_theme_constant_override("separation", 0)
 	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(lines)
 	var big := UiStyle.strong(title, 36, UiStyle.LAMP)
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lines.add_child(big)
-	var small := UiStyle.label(line, UiStyle.reading(16), UiStyle.CREAM)
+	var small := UiStyle.label(line, UiStyle.reading(16), UiStyle.INK)
 	small.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	small.visible = line != ""
 	lines.add_child(small)
@@ -691,6 +690,8 @@ func update_objective() -> void:
 	# upward, so a long kill never runs into either.
 	if messages.message_box.modulate.a > 0.0:
 		under = messages.message_box.position.y
+	if dock != null:
+		under = minf(under, dock.corner_top())
 	messages.log_box.reset_size()
 	messages.log_box.position.y = under - LINE_GAP - messages.log_box.size.y
 	_place_top()
@@ -715,8 +716,8 @@ func fit_line() -> void:
 	var tall := func(width: float) -> float:
 		return font.get_multiline_string_size(objective_label.text, HORIZONTAL_ALIGNMENT_LEFT, width, px).y
 	var width := ceilf(font.get_string_size(objective_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) + 2
-	# Less the tag and the row's gap.
-	var room := NEXT_WIDTH - objective_tag.get_minimum_size().x - 8
+	# Less the ribbon.
+	var room := NEXT_WIDTH - objective_tag.get_minimum_size().x
 	if width > room:
 		width = ceilf(width / ceilf(width / room))
 		while width < room and tall.call(width) > tall.call(room):
@@ -802,27 +803,10 @@ func update_clock(steps := -1.0) -> void:
 	if steps < 0.0:
 		steps = GameState.world.steps
 	if clock_plate == null:
-		clock_plate = PanelContainer.new()
-		clock_plate.add_theme_stylebox_override("panel", UiStyle.plate(10))
-		clock_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_clock_dial = Dial.new()
-		row.add_child(_clock_dial)
-		_clock_text = UiStyle.strong("", 16, UiStyle.CREAM)
-		row.add_child(_clock_text)
-		clock_plate.add_child(row)
+		clock_plate = SkyClock.new()
 		root.add_child(clock_plate)
-	var time := DayNight.clock(steps)
-	var text := "%02d:%02d" % [time.x, time.y]
-	if _clock_text.text == text:
-		return
-	_clock_text.text = text
-	_clock_dial.night = DayNight.is_night(steps)
-	_clock_dial.queue_redraw()
-	clock_plate.reset_size()
-	_place_top()
+		_place_top()
+	clock_plate.show_hour(DayNight.clock(steps), DayNight.is_night(steps))
 
 
 ## Where the dock, the clock and the quill stand while the HUD shows
@@ -832,11 +816,12 @@ func shown() -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if root == null or not root.visible:
 		return out
-	var standing: Array[Control] = dock.pieces()
-	standing.append_array([clock_plate, quill])
-	for piece in standing:
+	out = dock.pieces()
+	for piece: Control in [clock_plate, quill]:
 		if piece != null and (piece == quill or piece.is_visible_in_tree()):
-			out.append(Rect2(piece.get_global_rect().position + root.offset, piece.size))
+			out.append(piece.get_global_rect())
+	for at in out.size():
+		out[at].position += root.offset
 	return out
 
 
@@ -1081,27 +1066,73 @@ class Arrow extends Control:
 		return from + heading * reach
 
 
-## The clock's dial (PIX-246): a gold sun with four short rays by day, a pale
-## crescent moon by night, rimmed in the night like the arrow.
-class Dial extends Control:
+## The clock (PIX-246): a window on the sky held in brass, the sun or the moon
+## going over the hills in it, and the time on a tag under it.
+class SkyClock extends Control:
+	## The sky from its top to the hills, and the hills, at an hour; from one to
+	## the next the colours run together.
+	const HOURS := [
+		[0.0, "141a3c 1b2450 243064 304078", "26364e"], [4.8, "1e2650 2c3468 4a4478 6c5484", "2c3c50"],
+		[6.2, "5c7cae a08cae e8a088 f8c890", "5a7a56"], [8.0, "6cb4d4 8accdc a8dce0 c8ece4", "68a050"],
+		[17.0, "6cb4d4 8accdc a8dce0 c8ece4", "68a050"], [19.4, "6470a4 a87c9c e88c6c f8b868", "5c7044"],
+		[21.0, "28305e 40406e 5c4c78 7c5c7c", "2e3e4c"], [22.5, "141a3c 1b2450 243064 304078", "26364e"], [24.0, "141a3c 1b2450 243064 304078", "26364e"],
+	]
+	## The middle of its sill and how far from it the sun goes.
+	const SILL := Vector2(40, 44)
+	const RUN := Vector2(21, 23)
+	const RISES := 5.5
+	const SETS := 20.5
 	var night := false
+	var text := ""
+	var _hour := 0.0
+	var _time: Label
 
 	func _init() -> void:
-		custom_minimum_size = Vector2(14, 14)
+		size = Vector2(82, 80)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		var tag := Panel.new()
+		tag.add_theme_stylebox_override("panel", UiStyle.paper_tag())
+		tag.position = Vector2(8, 48)
+		tag.size = Vector2(66, 30)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(tag)
+		_time = HudArt.figure(Rect2(0, 0, 64, 26), HudDock.PRINT)
+		tag.add_child(_time)
+
+	func show_hour(time: Vector2i, at_night: bool) -> void:
+		var said := "%02d:%02d" % [time.x, time.y]
+		if said == text:
+			return
+		text = said
+		night = at_night
+		_time.text = said
+		_hour = time.x + time.y / 60.0
+		queue_redraw()
 
 	func _draw() -> void:
-		var middle := size / 2.0
-		if night:
-			draw_circle(middle, 6.0, UiStyle.NIGHT)
-			draw_circle(middle, 5.0, Color("e8e4d0"))
-			draw_circle(middle + Vector2(2.5, -1.5), 4.0, UiStyle.NIGHT)
-			return
-		for ray: Vector2 in [Vector2(0, -7), Vector2(7, 0), Vector2(0, 7), Vector2(-7, 0)]:
-			draw_line(middle, middle + ray, UiStyle.NIGHT, 3.0)
-			draw_line(middle, middle + ray * 0.85, Color("f2c14e"), 1.0)
-		draw_circle(middle, 4.5, UiStyle.NIGHT)
-		draw_circle(middle, 3.5, Color("f2c14e"))
+		var after := 1
+		while HOURS[after][0] <= _hour:
+			after += 1
+		var before: Array = HOURS[after - 1]
+		var next: Array = HOURS[after]
+		var along: float = (_hour - before[0]) / (next[0] - before[0])
+		var tones := String(before[1]).split(" ")
+		var to := String(next[1]).split(" ")
+		var glass := HudArt.texture("sky_glass")
+		var wide := float(glass.get_width())
+		for band in tones.size():
+			# Its bands, widest at the top, as a sky is.
+			var top := [0.0, 20.0, 28.0, 34.0][band] as float
+			var room := Rect2(0, top, wide, ([20.0, 28.0, 34.0, 50.0][band] as float) - top)
+			draw_texture_rect_region(glass, room, room, Color(tones[band]).lerp(Color(to[band]), along))
+		var up := _hour >= RISES and _hour < SETS
+		var way := inverse_lerp(RISES, SETS, _hour) if up else fposmod(_hour - SETS, 24.0) / (24.0 - SETS + RISES)
+		var light := HudArt.texture("sun" if up else "moon")
+		var spot := SILL + Vector2(-cos(way * PI), -sin(way * PI)) * RUN - light.get_size() / 2.0
+		draw_texture(light, (spot / 2.0).round() * 2.0)
+		draw_texture(HudArt.texture("sky_hills"), Vector2.ZERO, Color(before[2]).lerp(Color(next[2]), along))
+		draw_texture(HudArt.texture("sky_frame"), Vector2.ZERO)
 
 
 ## The quill by the clock (PIX-302 step 4): after a save that keeps a
@@ -1142,7 +1173,7 @@ class Quill extends Control:
 		_word = PanelContainer.new()
 		_word.add_theme_stylebox_override("panel", UiStyle.plate(8))
 		_word.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_word.add_child(UiStyle.strong("Saved", 16, UiStyle.CREAM))
+		_word.add_child(UiStyle.strong("Saved", 16, UiStyle.INK))
 		_word.visible = false
 		add_child(_word)
 

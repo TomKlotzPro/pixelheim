@@ -1,0 +1,425 @@
+{
+ "about": "The pictures of the last pages (tools/ledgers/). All in the art's pixels, three to the screen's one. `size` of each piece, and what the game lays on it, counted from its corner: poster.`window` (x, y, wide, high) the beast's drawing, its feet on the window's foot; `name` and `price` the words' boxes under it; `paid` and `claw` the corners those two are laid at. line.`track` where the bead's middle stands at nothing and at the full, and its height; `ticks` as many steps; bead.`middle`. trophies.`places` the middle of each trophy's foot on its board, the first shown first.",
+ "pieces": {
+  "bank_0": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "bank_1": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "bank_2": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "bank_3": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "bead": {
+   "size": [
+    9,
+    11
+   ],
+   "middle": [
+    4,
+    5
+   ]
+  },
+  "bounties": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "choice": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "choice_home": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "choice_stay": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "claw": {
+   "size": [
+    24,
+    24
+   ]
+  },
+  "flower_beds": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "fountain": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "grand_avenue": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "hall_0": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "hall_1": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "hall_2": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "hall_3": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "hall_4": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "healers_hall": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "hildas_forge": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "lamp_mirefen": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "lantern_walk": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "line": {
+   "size": [
+    80,
+    9
+   ],
+   "track": [
+    5,
+    74,
+    4
+   ],
+   "ticks": 10
+  },
+  "market_stalls": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "moss_cottage": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "nook": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "odos_store": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "off": {
+   "size": [
+    26,
+    13
+   ]
+  },
+  "on": {
+   "size": [
+    26,
+    13
+   ]
+  },
+  "opt_access": {
+   "size": [
+    96,
+    96
+   ]
+  },
+  "opt_display": {
+   "size": [
+    96,
+    96
+   ]
+  },
+  "opt_keys": {
+   "size": [
+    96,
+    96
+   ]
+  },
+  "opt_sound": {
+   "size": [
+    96,
+    96
+   ]
+  },
+  "paid": {
+   "size": [
+    40,
+    28
+   ]
+  },
+  "post_house": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "poster": {
+   "size": [
+    84,
+    108
+   ],
+   "window": [
+    6,
+    11,
+    72,
+    60
+   ],
+   "name": [
+    6,
+    74,
+    72,
+    14
+   ],
+   "price": [
+    6,
+    89,
+    72,
+    13
+   ],
+   "paid": [
+    22,
+    40
+   ],
+   "claw": [
+    55,
+    9
+   ]
+  },
+  "river_bridge": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "slate_hall": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "statue_of_the_five": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "storage": {
+   "size": [
+    188,
+    104
+   ]
+  },
+  "street_lamps": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "thatch_cottage": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "the_inn": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "trophies": {
+   "size": [
+    188,
+    104
+   ],
+   "places": [
+    [
+     66,
+     40
+    ],
+    [
+     94,
+     40
+    ],
+    [
+     122,
+     40
+    ],
+    [
+     52,
+     70
+    ],
+    [
+     80,
+     70
+    ],
+    [
+     108,
+     70
+    ],
+    [
+     136,
+     70
+    ]
+   ]
+  },
+  "vexs_brewery": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "waystation_blackiron": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "waystation_frostgate": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "waystation_greyhold": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "waystation_saltmere": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_aldric_flag": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_ana_kennel": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_bram_fence": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_cat_box": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_hessa_birds": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_mira_dye": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_nell_bell": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_pip_swing": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "wish_tomas_sundial": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "workbench": {
+   "size": [
+    188,
+    104
+   ]
+  }
+ }
+}

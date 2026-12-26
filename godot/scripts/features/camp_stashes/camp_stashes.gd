@@ -37,9 +37,9 @@ static func shown(world: WorldState, spawn_id: String) -> bool:
 
 
 ## Where each camp's stash stands on `map` ({spawn id: cell}), `camps` its
-## pieces (CampsLayer.plan_camps): a cell of the camp's ring two off its
-## home, the pack's own square left to it (a pack back at an open stash
-## stands clear of it), beside the tent, else within two of it; open
+## pieces (CampsLayer.plan_camps): a cell by the tent (CampsLayer.STASH_AT),
+## the pack's own square left to it (a pack back at an open stash stands
+## clear of it), not stacked with the bedroll; open
 ## ground of the home's region that nothing covers yet, nor another camp's
 ## stash, nor a mining country's workings (`worked`, MapView.worked, laid
 ## before this plan), nor where it would close a way on (Ways.kept_open:
@@ -69,7 +69,7 @@ static func _beside(map: MapData, camps: Dictionary, home: Vector2i, tent: Vecto
 	var kept: Vector2i = camps[tent].get("stash", Vector2i(-1, -1))
 	if kept.x >= 0 and map.is_walkable(kept) and not shut.has(kept) and not worked.has(kept):
 		return kept
-	for cell: Vector2i in CampsLayer.stash_ring(home, tent):
+	for cell: Vector2i in CampsLayer.stash_ring(home, tent, camps[tent].get("bed", Vector2i(-1, -1))):
 		if map.is_walkable(cell) and map.region_at(cell) == map.region_at(home) and not map.portals.has(cell) \
 				and not shut.has(cell) and not worked.has(cell) and Ways.kept_open(map, [cell], shut):
 			return cell

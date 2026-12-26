@@ -4,9 +4,8 @@ extends GutTest
 ## light, a glowing weapon, a trail, a coloured pool, a figure a fifth
 ## bigger at rank V): gear is what shows, so the hero in the world is the
 ## same at level 1 and level 20. The moment runs its beats in order - the
-## hush, the lift, the light's flare on the one figure, the name, what it
-## brings, the landing - and with Reduce motion it holds still: nothing
-## flies, rises or flashes, the light only brightens.
+## hush, the page lit and the hero up, the post flying, the name, what it
+## brings - and with Reduce motion it holds still: nothing flies or falls.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const PlayerScript := preload("res://scripts/player.gd")
@@ -92,9 +91,8 @@ func test_the_moments_beats_come_in_order() -> void:
 		for entry: Array in RankupScreen.beats(reduced):
 			assert_true(float(entry[1]) >= at, "%s comes after the beat before" % entry[0])
 			at = float(entry[1])
-	assert_gt(RankupScreen.beat_at("flare", false) - RankupScreen.beat_at("lift", false), RankupScreen.LIFT_SECONDS, "lifted before the light flares")
-	assert_gt(RankupScreen.beat_at("named", false) - RankupScreen.beat_at("flare", false), RankupScreen.FLARE_SECONDS, "out of the white before the name")
-	assert_gt(RankupScreen.beat_at("named", true) - RankupScreen.beat_at("flare", true), RankupScreen.FADE_SECONDS, "the light brightened before the name")
+	assert_gt(RankupScreen.beat_at("flare", false) - RankupScreen.beat_at("lift", false), RankupScreen.POP_S, "the hero stands before the light flares")
+	assert_gt(RankupScreen.beat_at("named", false) - RankupScreen.beat_at("flare", false), RankupScreen.FLY_S, "the post hangs before the name")
 
 
 ## The world falls as dark behind the moment on the desktop app's linear
@@ -119,67 +117,131 @@ func _particles(root: Node) -> Array:
 	return root.find_children("*", "CPUParticles2D", true, false)
 
 
-## The moment, beat by beat: the hero lifted into the light, flashing white
-## as it flares, the name, what the rank brings - one figure throughout.
+## Every line the page says, however it broke.
+func _lines(on: Node) -> Array:
+	return on.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.is_visible_in_tree()).map(func(label: Label) -> String: return label.text.replace("\n", " "))
+
+
+## The moment, beat by beat: the page lit and the hero up, the post flying,
+## the name on its ribbon and the stamp, what the rank brings and the ways.
 func test_the_moment_plays_its_beats() -> void:
 	GameState.settings.reduce_motion = false
 	_open(10)
 	assert_eq(screen.rank, 2)
-	assert_eq(screen.find_children("*", "AnimatedSprite2D", true, false).size(), 1, "one hero, never two looks")
+	assert_eq(screen.find_children("*", "HeroDoll", true, false).size(), 1, "one hero")
 	assert_eq(screen.light, RankupScreen.light_of("warrior"), "in the warrior's light")
 	assert_eq(_particles(screen).size(), 2, "motes and sparks")
-	assert_false(screen.name_card.visible)
+	assert_false(screen.book.visible, "the dark first")
 	screen._timeline.custom_step(RankupScreen.beat_at("lift", false) + 0.01)
 	assert_eq(screen.phase, "lift")
-	assert_true(screen.motes.emitting, "motes rise in the light")
+	assert_true(screen.book.visible, "the page comes up")
+	assert_true(screen.motes.emitting, "sparks rise in the light")
 	screen._timeline.custom_step(RankupScreen.beat_at("flare", false) - RankupScreen.beat_at("lift", false))
 	assert_eq(screen.phase, "flare")
-	assert_eq((screen.hero_sprite.material as ShaderMaterial).get_shader_parameter("flash"), 1.0, "the hero flashes white in the light")
 	assert_true(screen.sparks.emitting, "sparks fly")
+	assert_true(screen.post.visible, "and the post")
+	assert_false(screen.ribbon.visible)
 	screen._timeline.custom_step(RankupScreen.beat_at("named", false) - RankupScreen.beat_at("flare", false))
 	assert_eq(screen.phase, "named")
-	assert_true(screen.name_card.visible)
-	assert_eq((screen.name_card.get_child(0) as Label).text, "Ascension: rank 3 of 5")
-	assert_eq((screen.name_card.get_child(1) as Label).text, "Champion")
-	assert_false(screen.unlocks.visible)
-	screen._timeline.custom_step(RankupScreen.beat_at("unlocks", false) - RankupScreen.beat_at("named", false))
+	_run_on(1.0)
+	assert_has(_lines(screen.ribbon), "Champion")
+	assert_has(_lines(screen.tag), "Level 10, rank 3 of 5")
+	screen.skip()
 	assert_eq(screen.phase, "unlocks")
-	assert_true(screen.unlocks.visible)
-	var lines: Array = screen.unlocks.get_children().map(func(label: Label) -> String: return label.text)
-	assert_eq(lines.size(), 3, "skills, stats, the path")
-	assert_eq(lines[0], "+1 bonus skill point")
-	assert_true(String(lines[1]).begins_with("Level 10: +3 stat points"), lines[1])
-	assert_eq(lines[2], "A new step on your path: choose it below")
-	assert_eq(screen.cards.get_child_count(), 2, "the fork's two walks")
+	assert_true(screen.gains.visible)
+	assert_eq(_lines(screen.gains), ["+1 skill point", "+7 max health", "+1 max energy", "+3 stat points"])
+	assert_eq(screen.ways.get_child_count(), 2, "the fork's two ways")
 	screen._timeline.custom_step(RankupScreen.beat_at("settled", false) - RankupScreen.beat_at("unlocks", false))
 	assert_eq(screen.phase, "settled")
-	assert_false(screen.motes.emitting, "the motes settle with the hero")
+	assert_false(screen.motes.emitting, "the sparks settle")
 	assert_false(screen.closing, "a fork holds the moment")
 
 
-## Reduce motion: nothing flies, rises or flashes; the light brightens as it
-## flares, and without a fork the moment still passes.
+## Reduce motion: nothing flies, pops or falls, each part stands in its place
+## as its beat comes, and without a fork the moment still passes.
 func test_with_reduce_motion_it_holds_still() -> void:
 	GameState.settings.reduce_motion = true
 	GameState.hero.path = ["juggernaut", "bastion", "unbroken"]
 	_open(20)
 	assert_eq(_particles(screen).size(), 0, "no motes, no sparks")
-	assert_false(screen.hero_sprite.is_playing(), "the hero holds still")
+	assert_true(screen.book.visible, "the page stands at once")
 	var feet: float = screen.figure.position.y
-	screen._timeline.custom_step(RankupScreen.beat_at("flare", true) + 0.01)
-	assert_eq(screen.phase, "flare")
-	_run_on(RankupScreen.FADE_SECONDS + 0.15)
-	assert_almost_eq(screen.beam.modulate.a, RankupScreen.BEAM_ALPHA, 0.01, "the light brightened")
-	assert_almost_eq(screen.pool.modulate.a, RankupScreen.POOL_LIT, 0.01, "the pool in the class's light")
-	# Never set is the shader's own 0.
-	var flash: Variant = (screen.hero_sprite.material as ShaderMaterial).get_shader_parameter("flash")
-	assert_eq(0.0 if flash == null else float(flash), 0.0, "no flash")
+	screen._timeline.custom_step(RankupScreen.beat_at("named", true) + 0.01)
+	assert_eq(screen.phase, "named")
+	assert_true(screen.stamp.get_node("mark").visible, "struck")
+	assert_true(Rect2(Vector2.ZERO, Touch.DESIGN).encloses(screen.stamp.get_node("hand").get_rect()), "the stamp in its place")
 	assert_eq(screen.figure.position.y, feet, "never lifted")
 	screen._timeline.custom_step(RankupScreen.beat_at("settled", true))
 	assert_eq(screen.phase, "settled")
-	assert_eq(screen.cards.get_child_count(), 0, "the path is walked: no fork")
+	assert_eq(screen.ways.get_child_count(), 0, "the path is walked: no fork")
 	_run_on(RankupScreen.HOLD_AFTER + 0.3)
 	assert_true(not is_instance_valid(screen) or screen.closing, "the moment passes")
+
+
+## The last bonus points have no skill left to buy: the page says what they
+## are for (PIX-217), under the gains.
+func test_it_says_what_a_bonus_point_past_the_tree_is_for() -> void:
+	GameState.settings.reduce_motion = true
+	GameState.hero.path = ["juggernaut", "bastion", "unbroken"]
+	GameState.hero.skill_nodes.assign(Skills.tree("warrior").map(func(entry: Dictionary) -> String: return entry["id"]))
+	_open(20)
+	screen.skip()
+	assert_has(_lines(screen.gains), screen.brings(GameState.hero)["note"])
+	assert_ne(screen.brings(GameState.hero)["note"], "")
+
+
+## A press on a way chooses it, and on the one chosen walks it.
+func test_a_press_chooses_a_way_and_a_second_walks_it() -> void:
+	GameState.settings.reduce_motion = true
+	_open(5)
+	screen.skip()
+	var second: String = screen.choices[1]["name"]
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	var press := func(side: String) -> void: screen.ways.get_node(side).get_child(-1).gui_input.emit(click)
+	press.call("right")
+	assert_eq(screen.selected, 1)
+	assert_true(not GameState.hero.path, "only chosen")
+	screen._process(RankupScreen.BREATH)
+	press.call("right")
+	assert_eq(GameState.hero.path.size(), 1)
+	assert_eq(screen.walked, second)
+
+
+## Both ways' words stand on their boards at every fork of every class, and
+## clear of the hero, in both languages and with Large reading text.
+func test_the_ways_hold_their_words() -> void:
+	GameState.settings.reduce_motion = true
+	var wrong: Array[String] = []
+	for large: bool in [false, true]:
+		GameState.settings.large_text = large
+		for language: String in ["en", "fr"]:
+			Text.apply(language)
+			for role: String in RankupScreen.LIGHTS:
+				_lent.new_game("Robin", role)
+				GameState.hero = _lent.hero
+				GameState.pack = _lent.pack
+				for level: int in [5, 10, 15]:
+					_open(level)
+					screen.skip()
+					for way: Control in screen.ways.get_children():
+						var board: Rect2 = (way.get_child(0) as Control).get_rect()
+						for label: Label in way.find_children("*", "Label", true, false):
+							if not board.grow(-6.0).encloses(label.get_rect()):
+								wrong.append("%s %s large %s, level %d: %s" % [role, language, large, level, label.text])
+					for label: Label in screen.gains.find_children("*", "Label", true, false) + screen.tag.find_children("*", "Label", true, false):
+						if label.global_position.x < 48.0 or label.global_position.x + label.size.x > 1236.0:
+							wrong.append("%s %s large %s off the page: %s" % [role, language, large, label.text])
+					if screen.choices.is_empty():
+						screen.close()
+						break
+					screen._process(RankupScreen.BREATH)
+					screen._take()
+					screen.close()
+	GameState.settings.large_text = false
+	Text.apply("en")
+	assert_eq(wrong.size(), 0, "\n".join(wrong))
 
 
 ## The screen's clock run on `seconds` at once: every tween it plays (its
@@ -200,7 +262,7 @@ func test_e_skips_to_the_unlocks() -> void:
 	press.pressed = true
 	screen._command(press).call()
 	assert_eq(screen.phase, "unlocks")
-	assert_true(screen.unlocks.visible)
+	assert_true(screen.gains.visible)
 
 
 ## A newcomer pressed E to hurry the moment and took a walk unread; and with
@@ -224,6 +286,5 @@ func test_a_walk_is_taken_once_it_stood_a_breath_and_is_named() -> void:
 	screen._process(RankupScreen.BREATH)
 	screen._command(press).call()
 	assert_eq(GameState.hero.path.size(), 1, "stood a breath: taken")
-	var said: Array = screen.unlocks.get_children().map(func(line: Label) -> String: return line.text)
-	assert_has(said, Text.t("Your path: %s") % walk)
-	assert_does_not_have(said, Text.t("A new step on your path: choose it below"))
+	assert_has(_lines(screen.tag), Text.t("Your path: %s") % walk)
+	assert_eq(screen.ways.get_child_count(), 0, "and its fork is gone")

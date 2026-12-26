@@ -7,8 +7,8 @@ extends CanvasLayer
 ##   it is open. Holds are counted, so the world runs again only when the
 ##   last screen lets go: options over the pause menu or the title, a rank-up
 ##   over a conversation, a shop opening as a conversation closes;
-## - may dim the world behind it (`dim`), and then has the whole canvas: the
-##   HUD steps aside while it's open (PIX-346);
+## - may stand on the courier's table or dim the world behind it (`dim`), and
+##   then has the whole canvas: the HUD steps aside while it's open (PIX-346);
 ## - takes its keys one way: `_command` turns an event into what to do, the
 ##   event is marked handled, then it runs. Handled first, because an action
 ##   that reloads the scene frees the screen, and a key must never reach a
@@ -162,29 +162,35 @@ func close() -> void:
 ## title, a new hero), under Loading's dark: its first map is built a few
 ## units a frame there (PIX-616; until then the whole world was built in
 ## the reload's one long frame, over half a second of a still picture).
-## Sound outlives it (an autoload), so on the web the music is hushed first,
-## as a door's build hushes it (PIX-420, Sound.hush_first). The screen
-## takes nothing more meanwhile: a second press would act twice.
 func reload_world() -> void:
-	process_mode = Node.PROCESS_MODE_DISABLED
-	# The dark the next world is built under, risen over the hush (PIX-616:
-	# World._ready finds it, builds its first map a few units a frame and
-	# lifts it).
-	var cover := Loading.cover(get_tree(), Sound.HUSH_S)
-	await Sound.hush_first()
-	if cover != null and not Sound.hushes_builds and not GameState.settings.reduce_motion:
-		await get_tree().create_timer(Sound.HUSH_S).timeout
+	await _cover_world()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 
-## The world behind, dimmed (fully hidden at 1.0), edge to edge whatever
-## the screen's shape.
-func dim(alpha := UiStyle.BACKDROP.a) -> ColorRect:
+## The dark the next world is built under, risen over the hush (PIX-616:
+## World finds it, builds its first map a few units a frame and lifts it).
+## Sound outlives the world (an autoload), so on the web the music is hushed
+## first, as a door's build hushes it (PIX-420, Sound.hush_first). The screen
+## takes nothing more meanwhile: a second press would act twice.
+func _cover_world() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	var cover := Loading.cover(get_tree(), Sound.HUSH_S)
+	await Sound.hush_first()
+	if cover != null and not Sound.hushes_builds and not GameState.settings.reduce_motion:
+		await get_tree().create_timer(Sound.HUSH_S).timeout
+
+
+## What lies behind the screen, edge to edge whatever its shape: the
+## courier's table under a page, or the world dimmed by `alpha` round a small
+## box (the pause menu).
+func dim(alpha := 1.0) -> ColorRect:
 	var backdrop := ColorRect.new()
 	backdrop.color = Color(UiStyle.BACKDROP, alpha)
 	backdrop.position = -offset
 	backdrop.size = Touch.view_size(self)
+	if alpha == 1.0:
+		UiStyle.lay_table(backdrop, offset)
 	add_child(backdrop)
 	_put_hud_aside()
 	_show_floats(false)

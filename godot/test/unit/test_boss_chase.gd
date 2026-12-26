@@ -190,7 +190,7 @@ func test_a_boss_still_standing_never_reads_nothing() -> void:
 	for i in 20:
 		bar._process(0.1)
 	assert_eq(bar.reading(), "1%")
-	assert_gt(bar.fill.size.x, 0.0, "a sliver of red")
+	assert_gt(bar.tube.fill.size.x, 0.0, "a sliver of red")
 	foe.dying = true
 	for i in 20:
 		bar._process(0.1)

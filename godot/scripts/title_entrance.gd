@@ -1,55 +1,49 @@
 class_name TitleEntrance
 extends Node
 ## areas: title
-## The title's entrance on a launch (PIX-392, PIX-574): the loading picture
-## comes alive. The picture is the title's own first second (the village at
-## the golden hour, the name over it), so as it lifts nothing moves but what
-## lives: the smoke, the folk, the water. Then the name is struck, a flash,
+## The title's entrance on a launch (PIX-392): the loading picture comes
+## alive. It is the title's own painting at its first second, so nothing has
+## to lift: the clouds set off, the grass leans, the name is struck, a flash,
 ## a shake and a burst of sparks, white hot and cooling to gold, and the
-## menu's planks rise in. About three seconds, once a launch (not back from
-## the pause menu), and never with Reduce motion; any key, button or click
-## goes straight to the settled title.
+## menu's planks come in from the left, one by one. Three seconds, once a
+## launch (not back from the pause menu), and never with Reduce motion; any
+## key, button or click goes straight to the settled title.
 ## What it shows is a function of its time alone (`pose`), so the harness can
 ## hold it at any moment (`--title-at`) and a skip is its last pose; what
 ## happens once (the strike's sound and sparks) fires as its time passes that
 ## moment (`_cross`), never on a skip.
 
-## When each beat begins and ends, in seconds from the launch: the loading
-## picture lifts off the living scene (VEIL_S); the name is struck
-## (STRIKE_S) and cools (COOL); then the planks one by one (MENU), the
-## version.
-const VEIL_S := 1.4
 ## The picture stirs, heard: a breath in.
 const GLOW_S := 0.1
-## A frame never moves it on further than this (s): the world's build or a
-## shader's first compile on the web would skip part of a beat.
+## A frame never moves it on further than this (s): a shader's first compile
+## on the web would skip part of a beat.
 const STEP_S := 0.05
-const STRIKE_S := 1.4
-const COOL := Vector2(1.4, 2.6)
-const MENU := Vector2(1.9, 3.0)
-const END_S := 3.4
+## When each beat begins and ends, in seconds from the launch: the name is
+## struck (STRIKE_S) and cools (COOL); then the planks one by one (MENU), the
+## version.
+const STRIKE_S := 1.2
+const COOL := Vector2(1.2, 2.4)
+const MENU := Vector2(1.6, 2.7)
+const END_S := 3.0
 ## The beats by name, as the report says them: the last one begun.
 const BEATS := [[0.0, "rise"], [STRIKE_S, "strike"], [MENU.x, "menu"], [END_S, "settled"]]
-## The strike: the name shaken this many px at first, for SHAKE_S (the
-## name alone: the scene behind is the world's, on its camera); a white-hot
-## burst of light on the name at FLASH_PEAK, gone over FLASH_S, FLASH_SIZE
-## across.
+## The strike: the name shaken this many px at first, for SHAKE_S (the name
+## alone: the painting stands); a white-hot burst of light on the name at
+## FLASH_PEAK, gone over FLASH_S, FLASH_SIZE across.
 const SHAKE := 3.0
 const SHAKE_S := 0.35
 const FLASH := Color(1.0, 0.94, 0.78)
 const FLASH_PEAK := 0.9
 const FLASH_S := 0.16
 const FLASH_SIZE := Vector2(820, 260)
-## A plank rises in from this far below over PLANK_S.
-const RISE := 18.0
+## A plank slides in from this far to the left over PLANK_S.
+const RISE := 60.0
 const PLANK_S := 0.45
 ## Shade's fire colours, hottest first (FireArt.COLOURS), then gone.
 const HEAT := [Color("ffffff"), Color("fbf236"), Color("df7126"), Color(0.67, 0.2, 0.2, 0.0)]
 
 ## The title (title_screen.gd).
 var screen: TitleScreen
-## The loading picture it rises out of, if any (TitleScreen._veil).
-var veil: CanvasItem
 var t := 0.0
 ## Held at a moment (`hold`): the harness's shot.
 var held := false
@@ -148,10 +142,6 @@ static func _passes(from: float, to: float, at: float) -> bool:
 ## Everything as it stands `time` seconds in.
 func pose(time: float) -> void:
 	t = time
-	if is_instance_valid(veil):
-		# The picture lifts off the scene it shows, slowly at first: what
-		# has moved since (a villager's step, the smoke) comes through it.
-		veil.modulate.a = 1.0 - ease(span(Vector2(0.0, VEIL_S), t), 2.0)
 	# The name, struck white hot and cooling to gold.
 	var logo: Control = screen.logo
 	var since := t - STRIKE_S
@@ -168,12 +158,10 @@ func pose(time: float) -> void:
 		(planks[i] as CanvasItem).modulate.a = shown
 		screen.rises[i] = RISE * (1.0 - ease(shown, 0.4))
 	screen._follow(0.0)
-	# Last, what stands under the menu: the line about the slot in hand, the
-	# browser's warning and the version.
+	# Last, what stands under the menu: the note and the version.
 	var after := span(Vector2(MENU.y - 0.3, END_S), t)
-	for node: CanvasItem in [screen.footer, screen.chosen_fire, screen.note, screen.warning]:
-		if node != null:
-			node.modulate.a = after
+	screen.footer.modulate.a = after
+	screen.slip.modulate.a = after
 
 
 ## How far through `beat` (from, to) `time` is: 0 before, 1 after.
@@ -192,9 +180,13 @@ static func beat_at(time: float) -> String:
 	return name
 
 
-## The entrance held at `time` (the harness's shot): posed there and still.
+## The entrance held at `time` (the harness's shot): posed there and still,
+## the painting with it.
 func hold(time: float) -> void:
 	held = true
+	screen.picture.seconds = time
+	screen.picture.pose()
+	screen.picture.set_process(false)
 	pose(time)
 
 
@@ -208,7 +200,7 @@ func skip() -> void:
 func _finish() -> void:
 	done = true
 	(screen.logo as Control).position = _logo_home
-	for node: Node in [burst, flash, catcher, veil]:
+	for node: Node in [burst, flash, catcher]:
 		if is_instance_valid(node):
 			node.queue_free()
 	queue_free()

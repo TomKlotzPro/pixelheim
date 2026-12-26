@@ -155,12 +155,12 @@ func test_the_endings_last_words_stay_once_typed() -> void:
 		assert_almost_eq(float(roll["t"]) + float(roll["seconds"]), float(dark["t"]), 0.3, "%s: the roll ends as the dark comes" % scene_id)
 
 
-func test_no_scene_plays_on_a_painted_board() -> void:
-	assert_eq(Cutscene.STAGES, ["dark", "world"], "the village, the path and the lair are gone")
+func test_every_scene_but_the_opening_plays_in_the_world() -> void:
 	for scene_id: String in Cutscene.scenes():
 		for step: Dictionary in _steps(scene_id):
 			if step["kind"] == "stage":
 				assert_true(step["stage"] in Cutscene.STAGES, "%s: %s" % [scene_id, step["stage"]])
+				assert_true(scene_id == "opening" or step["stage"] != "picture", "%s: only the opening is told in paintings" % scene_id)
 	for scene_id: String in SCENES:
 		var steps := _steps(scene_id)
 		var places := steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "stage")
@@ -224,17 +224,17 @@ func test_a_timed_roll_runs_under_the_scene_and_a_named_actor_is_stood_anew() ->
 	get_tree().root.add_child(scene)
 	scene.steps = [
 		{"kind": "credits", "seconds": 30, "before": ["PIXELHEIM"], "after": ["Thank you for staying."], "t": 0.0},
-		{"kind": "ash", "t": 1.0},
+		{"kind": "tint", "color": "ff0000", "t": 1.0},
 		{"kind": "wait", "seconds": 60.0},
 	]
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq(scene.roll_end, "Thank you for staying.", "the roll is on its way")
-	assert_false(scene.ash.emitting)
+	assert_eq(scene.tint.color.r, 0.0)
 	scene.clock = 1.0
 	await get_tree().process_frame
 	await get_tree().process_frame
-	assert_true(scene.ash.emitting, "and the scene goes on under it, each step at its own second")
+	assert_eq(scene.tint.color.r, 1.0, "and the scene goes on under it, each step at its own second")
 	scene.finish()
 	await get_tree().process_frame
 	get_tree().paused = false
@@ -248,7 +248,7 @@ func test_a_line_passed_with_e_stops_at_the_roll() -> void:
 	scene.steps = [
 		{"kind": "caption", "text": "The last line.", "hold": 4.0, "t": 0.0},
 		{"kind": "credits", "seconds": 30, "before": ["PIXELHEIM"], "after": ["Thank you for staying."], "t": 5.0},
-		{"kind": "ash", "t": 20.0},
+		{"kind": "tint", "color": "ff0000", "t": 20.0},
 		{"kind": "wait", "seconds": 60.0, "t": 21.0},
 	]
 	await get_tree().process_frame
@@ -258,7 +258,7 @@ func test_a_line_passed_with_e_stops_at_the_roll() -> void:
 		await get_tree().process_frame
 	assert_eq(scene.roll_end, "Thank you for staying.", "E on the last line goes to the roll")
 	assert_almost_eq(scene.clock, 5.0, 0.2, "at the roll's own second")
-	assert_false(scene.ash.emitting, "and not past it")
+	assert_eq(scene.tint.color.r, 0.0, "and not past it")
 	assert_false(scene.finished)
 	scene.finish()
 	await get_tree().process_frame

@@ -3409,6 +3409,10 @@ msgid "Buying, spending a stat point, a refusal, turning a dialogue's page, taki
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "By Lamplight"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "By the Hearth"
 msgstr ""
 
@@ -4169,6 +4173,10 @@ msgid "Every new sound is made in code (godot/tools/synth.py) in the same chiptu
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every page you open now lies on the courier's lamplit desk: the pack, the shops, the journal, the bestiary, the bank, the bounties, the options, your saves, the rise in rank, and the first page of all, where the book learns whose it is"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every piece of furniture answers to E now: the hearth crackles, the counter dreams of dinner - silence never reads as a bug again"
 msgstr ""
 
@@ -4270,6 +4278,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every word floating over the world is in Nunito, as in the rest of the game: damage, gold, XP, loot, blocked, LEVEL UP"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every word is set in a new typeface cut for books, and while the world loads the painting of your chapter waits under a storm lantern"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4414,6 +4426,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Field Alchemy"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Fifteen new tents, each one its sleepers' own: they light up at dusk and go dark once the camp is beaten"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5830,6 +5846,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Night shadows no longer glow at their edges on dark ground: a shadow is now the same share of the light everywhere, darker on dark ground, lighter on snow"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Nights are worth a walk: a lamp, a fire, a window or your own lantern lays a pool of light on the ground and brings its colours back"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8837,6 +8857,10 @@ msgid "The opening and the dawn are rewritten: a dragon asleep on a chain, five 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The opening is told in seven great paintings that move, and the title is a painting too"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The opening moves faster: words over the climb, and one roof fewer to douse"
 msgstr ""
 
@@ -9714,6 +9738,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What grows on the ground moves from day to day: each morning a region grows its few patches in new spots, on bare ground away from villages, camps and roads"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -22285,6 +22313,10 @@ msgid "%s: not yet"
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "All you put in and all it earned, back in your purse."
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr ""
 
@@ -22321,6 +22353,14 @@ msgid "Expansions (+%d%% daily rent each)"
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "Half a day on the road. Two in three come home heavy; raiders have the third."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Her savings pay by the day, whether you call or not. Take them back whenever you like."
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "Idle gold is lazy gold. Savings, a caravan, an expansion: put it to work."
 msgstr ""
 
@@ -22330,6 +22370,10 @@ msgstr ""
 
 #: scripts/bank_screen.gd
 msgid "Mirelle's bank"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "More room and more custom: %d%% more rent, every day from now on."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -22401,7 +22445,27 @@ msgid "Withdrawn: %dg. Mirelle stamps the ledger."
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "collect"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "deposit"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "expand"
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "expanded"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "send"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "withdraw"
 msgstr ""
 
 #: scripts/bounty_screen.gd
@@ -22549,6 +22613,10 @@ msgid "Chapter %d"
 msgstr ""
 
 #: scripts/codex_screen.gd
+msgid "\"Freed, not slain. Do write that down.\""
+msgstr ""
+
+#: scripts/codex_screen.gd
 msgid "%d more for +%d%% damage against them."
 msgstr ""
 
@@ -22565,11 +22633,15 @@ msgid "+%d%% damage against them. "
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Bestiary"
+msgid "Codex"
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Codex"
+msgid "Damage"
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "Defence"
 msgstr ""
 
 #: scripts/codex_screen.gd
@@ -22577,11 +22649,19 @@ msgid "Every kill teaches. Families over faces."
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Lv %d  HP %d  ATK %d  DEF %d  %d XP"
+msgid "Health"
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Masteries"
+msgid "It has a trick.\nFind out the hard way."
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "Lv %d"
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "Not met yet.\nBring a pencil."
 msgstr ""
 
 #: scripts/codex_screen.gd
@@ -22589,15 +22669,15 @@ msgid "Nothing left to teach you."
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Page %d of %d"
-msgstr ""
-
-#: scripts/codex_screen.gd
 msgid "Roams %s."
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "tabs"
+msgid "XP"
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "choose"
 msgstr ""
 
 #: scripts/companion.gd
@@ -22729,6 +22809,10 @@ msgid "skill %d"
 msgstr ""
 
 #: scripts/create_screen.gd
+msgid "%s:"
+msgstr ""
+
+#: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
 msgstr ""
 
@@ -22738,14 +22822,6 @@ msgstr ""
 
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Create your hero"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Defence"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -22765,27 +22841,11 @@ msgid "Every slot holds a hero. Delete one in Saves first."
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "Health"
-msgstr ""
-
-#: scripts/create_screen.gd
 msgid "Intelligence"
 msgstr ""
 
 #: scripts/create_screen.gd
 msgid "Mana"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Name"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Play"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Skip"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -22797,31 +22857,43 @@ msgid "Tab"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "The first night (tutorial):"
+msgid "This book belongs to"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "The mountain is waiting"
+msgid "back"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "begin"
+msgid "circle one"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "first night"
+msgid "class"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "read skills"
+msgid "courier, and a…"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "role"
+msgid "notches: the others"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "read its skills"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "skip to the morning"
 msgstr ""
 
 #: scripts/create_screen.gd
 msgid "start"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "the first night (tutorial)"
 msgstr ""
 
 #: scripts/cutscene.gd
@@ -22838,10 +22910,6 @@ msgstr ""
 
 #: scripts/dialogue_box.gd
 msgid "answer"
-msgstr ""
-
-#: scripts/dialogue_box.gd
-msgid "choose"
 msgstr ""
 
 #: scripts/dialogue_box.gd
@@ -22862,10 +22930,6 @@ msgstr ""
 
 #: scripts/enemy.gd
 msgid "blocked"
-msgstr ""
-
-#: scripts/enemy_drawing.gd
-msgid "Lv %d"
 msgstr ""
 
 #: scripts/features/ash_fields/feature.gd
@@ -22962,6 +23026,10 @@ msgstr ""
 
 #: scripts/features/wayside_moments/feature.gd
 msgid "%s (%s)"
+msgstr ""
+
+#: scripts/goods_page.gd
+msgid "Armour"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -23077,7 +23145,31 @@ msgid "Workbench"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "craft it"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "display"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "distil"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "have %d"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "store"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "take down"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "take out"
 msgstr ""
 
 #: scripts/hud_dock.gd
@@ -23086,10 +23178,6 @@ msgstr ""
 
 #: scripts/hud_dock.gd
 msgid "%d HP"
-msgstr ""
-
-#: scripts/hud_dock.gd
-msgid "HP"
 msgstr ""
 
 #: scripts/hud_dock.gd
@@ -23125,15 +23213,7 @@ msgid " You are %s."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "%d wt"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "%s %d, at %s."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "%s - click to take off"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23149,14 +23229,6 @@ msgid "A trophy for the shelf at home."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "ARMOUR %d%s"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "AS GOOD"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "All"
 msgstr ""
 
@@ -23165,11 +23237,11 @@ msgid "Apparel"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "At %s"
+msgid "Armour %d"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "BETTER"
+msgid "At %s"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23181,7 +23253,7 @@ msgid "Craft"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "DMG %d%s %s"
+msgid "Damage %d"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23190,10 +23262,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "E crafts any recipe below you have the makings for."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "EQUIPPED"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23217,7 +23285,7 @@ msgid "Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought hous
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "MIXED"
+msgid "Load"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23273,11 +23341,15 @@ msgid "The stations are in town"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "Vex's cauldron"
+msgid "Too heavy: slower"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "WORSE"
+msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Vex's cauldron"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23286,6 +23358,22 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Weapons"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Weight"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Worn: %s"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Worn: nothing there"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23317,7 +23405,11 @@ msgid "You'd better hold on to that."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "craft"
+msgid "You: %s"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "attack"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23333,14 +23425,6 @@ msgid "drop all"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "equip"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "equip / use"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "kind"
 msgstr ""
 
@@ -23349,11 +23433,15 @@ msgid "name"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "sort"
+msgid "put it on"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "take off"
+msgid "tabs"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "take it off"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23385,6 +23473,22 @@ msgid "Buffs&Debuffs"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "%d XP"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d gold"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d more"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d of %d stamped"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "%s - %s"
 msgstr ""
 
@@ -23401,10 +23505,6 @@ msgid "A courier never reads the post."
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "A page per place, stamped the day its first piece of post arrives. Stamped: %d of %d."
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "As it was handed over:"
 msgstr ""
 
@@ -23413,11 +23513,23 @@ msgid "Biggest catch, %s: %s, %d cm."
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "Biscuits"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Blackiron"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "Bounty you follow"
 msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Brings home: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Captain Hale"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23565,15 +23677,11 @@ msgid "Still to do"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "The Pixelheim Post"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "The courier's book"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "The courier's satchel"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "The mountain"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23601,7 +23709,15 @@ msgid "and %d more"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "and what's done"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "follow"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "follow it"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23626,6 +23742,14 @@ msgstr ""
 
 #: scripts/layout.gd
 msgid "read"
+msgstr ""
+
+#: scripts/ledger_screen.gd
+msgid "Choose something to see what it is."
+msgstr ""
+
+#: scripts/ledger_screen.gd
+msgid "Gold after"
 msgstr ""
 
 #: scripts/ledger_screen.gd
@@ -23993,10 +24117,6 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr ""
 
 #: scripts/player.gd
-msgid "Too heavy: slower"
-msgstr ""
-
-#: scripts/player.gd
 msgid "You're already at full health."
 msgstr ""
 
@@ -24009,7 +24129,19 @@ msgid "warded"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "+1 bonus skill point"
+msgid "+%d max %s"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d max health"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d stat points"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d stats"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24017,11 +24149,15 @@ msgid "+1 bonus skill point, to spend beyond the tree (Stats)"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "A new step on your path: choose it below"
+msgid "+1 skill"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "Ascension: rank %d of %d"
+msgid "+1 skill point"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24029,7 +24165,7 @@ msgid "Every skill mastered: the bonus point rests"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "Level %d: +%d stat points, +%d max HP, +%d max %s"
+msgid "Level %d, rank %d of %d"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24037,11 +24173,19 @@ msgid "Signature: %s"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "The path forks      {key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  choose later, in Skills"
+msgid "Your path: %s"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "Your path: %s"
+msgid "later, in Skills"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "onward"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "walk this path"
 msgstr ""
 
 #: scripts/ring_toss_screen.gd
@@ -24097,11 +24241,11 @@ msgid "A newer Pixelheim wrote it: update the game to play this hero. It's kept 
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."
+msgid "An empty page"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Bring back"
+msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24121,31 +24265,11 @@ msgid "Continue"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Copy"
-msgstr ""
-
-#: scripts/saves_screen.gd
 msgid "Damaged save"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Delete"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Duplicate"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Empty slot"
-msgstr ""
-
-#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Last played"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24154,14 +24278,6 @@ msgstr ""
 
 #: scripts/saves_screen.gd
 msgid "Once cleared, it's gone for good: nothing brings it back. Press X once more to clear slot %d."
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Paste"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Playing"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24182,10 +24298,6 @@ msgstr ""
 
 #: scripts/saves_screen.gd
 msgid "Saved by an older version"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Slot %d"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24261,11 +24373,19 @@ msgid "You'll go back to the title."
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "bookmark: last played"
+msgstr ""
+
+#: scripts/saves_screen.gd
+msgid "bookmark: playing"
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "bring back"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "continue"
+msgid "clear"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24341,10 +24461,6 @@ msgid "A lucky brew: %s! %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Armour %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Bought %s."
 msgstr ""
 
@@ -24369,14 +24485,6 @@ msgid "Buy the deed"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Choose something to see what it is."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Damage %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Deed: %s"
 msgstr ""
 
@@ -24393,10 +24501,6 @@ msgid "Gives: %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Gold after"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Hilda tempers it: +1."
 msgstr ""
 
@@ -24406,10 +24510,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "House: %s or bigger"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "In stock"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24434,10 +24534,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Junk: worse than what you wear."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Keep"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24489,10 +24585,6 @@ msgid "Pixelheim's own"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Price"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Quench"
 msgstr ""
 
@@ -24522,10 +24614,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Sell %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Sell all %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24577,19 +24665,7 @@ msgid "Weight %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Worn: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Worn: nothing there"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Yes"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "You: %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24602,6 +24678,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "buy"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "craft"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24646,6 +24726,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "sell a stack"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "sell all %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24824,10 +24908,6 @@ msgstr ""
 msgid "walk it now"
 msgstr ""
 
-#: scripts/skills_screen.gd
-msgid "walk this path"
-msgstr ""
-
 #: scripts/sound.gd
 msgid "Ambience"
 msgstr ""
@@ -24842,18 +24922,6 @@ msgstr ""
 
 #: scripts/sound.gd
 msgid "Music"
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "Armour"
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."
 msgstr ""
 
 #: scripts/state/ailments.gd
@@ -24942,14 +25010,6 @@ msgstr ""
 
 #: scripts/state/catalog.gd
 msgid "+%d armour"
-msgstr ""
-
-#: scripts/state/choices.gd
-msgid "%d XP"
-msgstr ""
-
-#: scripts/state/choices.gd
-msgid "%d gold"
 msgstr ""
 
 #: scripts/state/choices.gd
@@ -25421,10 +25481,6 @@ msgid "Crit chance"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Damage"
-msgstr ""
-
-#: scripts/state/skills.gd
 msgid "Damage a second"
 msgstr ""
 
@@ -25442,6 +25498,10 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Grit: a little health for everyone, and for fighters the stamina pool and how fast it refills."
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "HP"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -25522,10 +25582,6 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Your heals"
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "attack"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -25622,10 +25678,6 @@ msgstr ""
 
 #: scripts/state/slot_card.gd
 msgid "just now"
-msgstr ""
-
-#: scripts/state/slot_card.gd
-msgid "saved %s"
 msgstr ""
 
 #: scripts/state/slot_card.gd
@@ -25837,10 +25889,6 @@ msgid "Every level brings %d stat points to spend."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "Load"
-msgstr ""
-
-#: scripts/stats_screen.gd
 msgid "Mastered."
 msgstr ""
 
@@ -25885,6 +25933,10 @@ msgid "take rank %d"
 msgstr ""
 
 #: scripts/title_screen.gd
+msgid "Continue  %s"
+msgstr ""
+
+#: scripts/title_screen.gd
 msgid "Continue  %s, Lv %d"
 msgstr ""
 
@@ -25898,10 +25950,6 @@ msgstr ""
 
 #: scripts/title_screen.gd
 msgid "This browser window won't keep your saves (a private window?). Your hero lasts only while it's open."
-msgstr ""
-
-#: scripts/title_screen.gd
-msgid "v%s  ·  What's new"
 msgstr ""
 
 #: scripts/town_hall_screen.gd
@@ -25986,6 +26034,10 @@ msgstr ""
 
 #: scripts/town_hall_screen.gd
 msgid "When it's done: %s."
+msgstr ""
+
+#: scripts/town_hall_screen.gd
+msgid "fund it"
 msgstr ""
 
 #: scripts/trick_brain.gd
@@ -26254,10 +26306,6 @@ msgstr ""
 
 #: tools/i18n.py
 msgid "STR"
-msgstr ""
-
-#: tools/i18n.py
-msgid "XP"
 msgstr ""
 
 #: tools/i18n.py

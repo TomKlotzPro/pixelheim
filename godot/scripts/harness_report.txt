@@ -96,7 +96,7 @@ lower | on the Vault's bottom floor: where its lower stair leads, vault_deep_<da
 mapped | the Post's roads drawn in gold on the map's page while the map is open, by place: saltmere,blackiron (PIX-322)
 maps | the maps drawn on the map's page, while the map is open: 7 on the Reach's with every region found (PIX-269)
 meeting | with meeting: the named foes whose entrance this hero has seen, by id, `:on` after the one on the screen now
-mist | at dawn under the sky: the mist's strength and the misty cells its wisps rise from round the view, still when Reduce motion holds them, and how many wisps are drawn away from the view (none should be: a line's crossing once left them all a map away): 1.00 over 212 still (PIX-526)
+mist | at dawn under the sky: the mist's strength and the misty cells its banks rise from round the view, still when Reduce motion holds them, and how many banks are drawn away from the view (none should be: a line's crossing once left them all a map away): 1.00 over 212 still (PIX-526)
 morvax | Morvax on the hero's map: his cell, and bench when he keeps his place by the fountain for good, where no bench is drawn since PIX-627 (PIX-253 step 10)
 motes | with rankup: the ascension's motes and sparks flying (PIX-244)
 music | with fled or music: the track playing (PIX-251), ashnight while the Night of Ash runs (PIX-498)
@@ -150,8 +150,8 @@ tags | after a fight on this visit: the most foes' level tags shown at once whil
 tally | on Morvax's forge: the red strokes after his wall's newest row, one for each of the courier's ember lamps: fresh:4 (PIX-325)
 tells | the marks foes' tricks show now (a loud one's arm, a reloading gunner's clock), each as its trick's state:where it reads - head (on its head), left or right (of its head: the hero stands on its head, PIX-667) or faded - then +tag when a level tag shown lies on it (PIX-666) and +hero when it lies on the hero's figure: reload:head
 titlebeat | with --title-at: the beat the title's entrance is held at (rise, strike, menu), or settled once it is over or skipped (PIX-392)
-titleline | the title's line under its menu, by what it's about: slot (the slot in hand: unreadable, or its hero the save before, PIX-303) or full (New Game with no slot free, PIX-316)
-titlescene | while the title is up over its own village (PIX-574): the scene's hour, the cell its camera stands over, how many of the town are out, and held for the loading picture: 17:45 over 40.5,20.8 folk 10 held
+titleline | the title's note under its menu, by what it's about: slot (the slot in hand: unreadable, or its hero the save before, PIX-303), full (New Game with no slot free, PIX-316) or private (a browser that keeps no saves, PIX-200)
+titlescene | while the title is up: its painting's hour, by name and as hours.png's row it is nearing, and how many of its lamps are lit: dusk 1.00 lamps 24/35
 toast | the battle log's line on the screen (PIX-343): its boxes, their lines, and fits, or what's wrong: off (the screen), tracker (on the objective's line), dock, plate (the message plate up too), arrow (the quest arrow drawn over it): 1 box, 1 line, fits; hidden while a conversation or screen holds the world (PIX-484)
 tone | on a map in the open air: how the region's tone takes the hero's cell: whole (tone), the mire's with its murk and puddles (mire), its dirt only beside the ash (fringe), or none (PIX-305)
 top | the screen drawn on top when one is opened over another (the title's Options); two sharing the top layer read a=b

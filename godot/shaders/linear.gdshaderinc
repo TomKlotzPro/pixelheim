@@ -47,6 +47,11 @@ float veil(float a) {
 	return a;
 }
 
+// How opaque a pale one must be to lighten as much.
+float haze(float a) {
+	return a;
+}
+
 #else
 
 global uniform float world_linear;
@@ -83,6 +88,11 @@ float veil(float a) {
 		return a;
 	}
 	return 1.0 - pow(1.0 - clamp(a, 0.0, 1.0), 2.2);
+}
+
+// A pale one lightens more there.
+float haze(float a) {
+	return world_linear < 0.5 ? a : pow(clamp(a, 0.0, 1.0), 1.35);
 }
 
 #endif

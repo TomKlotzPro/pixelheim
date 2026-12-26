@@ -475,7 +475,7 @@ func test_the_boss_bar_is_notched_where_the_act_begins() -> void:
 	bar.follow(foe)
 	var shown := bar.notches.filter(func(notch: ColorRect) -> bool: return notch.visible)
 	assert_eq(shown.size(), 1, "one notch")
-	assert_eq((shown[0] as ColorRect).position.x, bar.inset.x + BossBar._width(EliteBrain.ACT_AT), "at half")
+	assert_eq((shown[0] as ColorRect).position.x, bar.tube.room.position.x + bar._width(EliteBrain.ACT_AT), "at half")
 	foe.free()
 	var dragon := Enemy.new()
 	dragon.world = _world

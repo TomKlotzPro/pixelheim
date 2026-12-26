@@ -18,12 +18,13 @@ var at := 0.0
 var going := 1.0
 var speed := 0.55
 var peg_at := 0.5
-var ring: Panel
+var ring: TextureRect
 var peg: ColorRect
-var post: ColorRect
+var post: Panel
 var score: Label
 var status: Label
-var marks: Array[ColorRect] = []
+## A throw each: to come, on the peg or off it, by its shape.
+var marks: Array[TextureRect] = []
 var done := false
 
 
@@ -39,32 +40,26 @@ func _open() -> void:
 	var rule := UiStyle.label("Throw when the ring is over the peg. Two of three wins the prize.", 14, UiStyle.DUSK, Vector2(220, 112))
 	rule.set_meta(Layout.CLEAR, true)
 	add_child(rule)
-	var rail := ColorRect.new()
-	rail.color = Color("6b4a2c")
+	var rail := Panel.new()
+	rail.add_theme_stylebox_override("panel", UiStyle.bar_frame())
 	rail.position = RAIL.position
 	rail.size = RAIL.size
 	add_child(rail)
 	# Where a throw lands: a lighter strip on the rail, a peg standing in it.
 	peg = ColorRect.new()
 	peg.color = Color("c9a46a")
-	peg.size = Vector2(PEG_WIDTH, RAIL.size.y)
+	peg.size = Vector2(PEG_WIDTH, RAIL.size.y - 12)
 	add_child(peg)
-	post = ColorRect.new()
-	post.color = Color("4a3426")
+	post = Panel.new()
+	post.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.WOOD_LIGHT, UiStyle.WOOD_DARK, 0))
 	post.size = Vector2(10, 64)
 	add_child(post)
-	ring = Panel.new()
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0, 0, 0, 0)
-	box.border_color = UiStyle.GOLD
-	box.set_border_width_all(6)
-	box.set_corner_radius_all(18)
-	ring.add_theme_stylebox_override("panel", box)
+	ring = TextureRect.new()
+	ring.texture = UiStyle.desk("hoop")
 	ring.size = Vector2(RING, RING)
 	add_child(ring)
 	for i in int(Town.festival("throws")):
-		var mark := ColorRect.new()
-		mark.color = Color(UiStyle.FADED, 0.4)
+		var mark := TextureRect.new()
 		mark.size = Vector2(22, 22)
 		mark.position = Vector2(560 + i * 34, 376)
 		add_child(mark)
@@ -98,7 +93,7 @@ func _process(delta: float) -> void:
 
 func _place() -> void:
 	ring.position = Vector2(RAIL.position.x + at * (RAIL.size.x - RING), RAIL.position.y - 6)
-	peg.position = Vector2(RAIL.position.x + peg_at * (RAIL.size.x - PEG_WIDTH), RAIL.position.y)
+	peg.position = Vector2(RAIL.position.x + peg_at * (RAIL.size.x - PEG_WIDTH), RAIL.position.y + 6)
 	post.position = Vector2(peg.position.x + (PEG_WIDTH - post.size.x) / 2.0, RAIL.position.y - 48)
 
 
@@ -109,7 +104,7 @@ func _throw() -> void:
 		return
 	var middle := ring.position.x + RING / 2.0
 	var landed := middle >= peg.position.x and middle <= peg.position.x + PEG_WIDTH
-	marks[throws].color = Color("5cbf4a") if landed else Color("d8433f")
+	marks[throws].texture = UiStyle.desk("throw_hit" if landed else "throw_miss")
 	throws += 1
 	hits += 1 if landed else 0
 	Sound.play("ring_hit" if landed else "ring_miss")
@@ -142,7 +137,7 @@ func _new_round() -> void:
 	going = 1.0
 	peg_at = randf_range(0.2, 0.8)
 	for mark in marks:
-		mark.color = Color(UiStyle.FADED, 0.4)
+		mark.texture = UiStyle.desk("throw")
 	status.text = ""
 	_score()
 	_place()

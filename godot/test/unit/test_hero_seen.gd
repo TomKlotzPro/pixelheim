@@ -45,12 +45,13 @@ func _opaque(item: CanvasItem, local: Vector2) -> bool:
 
 
 ## Whether `item` turns see-through round the hero: a prop's own material,
-## or a tree's (region_tint standing alone).
+## a tent's or a reed bed's (swaying cloth told to `see`), or a tree's
+## (region_tint standing alone).
 func _sees_through(item: CanvasItem) -> bool:
 	var material := item.material as ShaderMaterial
 	if material == null:
 		return false
-	if material.shader.resource_path == "res://shaders/see_through.gdshader":
+	if material.shader.resource_path == "res://shaders/see_through.gdshader" or material.get_shader_parameter("see") == true:
 		return true
 	return material.shader.resource_path == "res://shaders/region_tint.gdshader" and material.get_shader_parameter("sway_alone") == true
 

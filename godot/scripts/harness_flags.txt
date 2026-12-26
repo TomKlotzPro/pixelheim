@@ -36,10 +36,10 @@ shadows |  | the night's shadows on (Options: Shadows), as a player can set them
 --hour | <hh:mm> | the world's clock at that hour of the run's day (a day runs from six to six: 05:30 is its last half hour), set before the first map: its light, its mist, its lamps and windows and its folk as that hour has them, and the cell --at stands the hero on no walk that would turn the clock on (PIX-526) | hour | 121
 --folk-at | <villager@x,y> | that villager standing still on that cell of their own map all day, set before the first map (PIX-692: Ana beside the house door, Odile by a signpost, the E cap over what E takes and not over them)
 --map | <id> | boot at that map's spawn, not where the save stands
-title |  | the title over its own village (PIX-574: the City at the golden hour, the hero in hand kept aside), as a launch shows it (with --keys, its menu walked; --wait lets its evening fall) | title | 320
---title-at | <s> | with title: the launch's entrance played (harness runs skip it) and held s seconds in, for the shot (PIX-392, PIX-574): the loading picture lifting, the name struck, the menu; past its end it has settled, and a key skips it; the report adds titlebeat=
---title-clock | <s> | with title: its scene begun s seconds in (PIX-574): the evening fallen that far, the camera that far along its path; the report's titlescene= says where
-keyart |  | with title: the loading picture (PIX-574), the title's first second held with the name over it and no menu; tools/keyart.sh saves it over assets/splash.png as CI builds (never committed: it is made of the paid art)
+title |  | the title, as a launch shows it: its painting and no world behind it, so the report says the title's own fields only (with --keys, its menu walked; --wait lets its evening fall) | title | 320
+--title-at | <s> | with title: the launch's entrance played (harness runs skip it) and held s seconds in, for the shot (PIX-392): the painting stirring, the name struck, the menu; past its end it has settled, and a key skips it; the report adds titlebeat=
+--title-clock | <s> | with title: its painting begun s seconds in: the evening fallen that far (dusk at 40, night at 100); the report's titlescene= says where
+told |  | with title: its painting at dawn, as a hero whose story is over sees it
 --look | <name> | the desktop renderer in another of the app's looks (DesktopLook.LOOKS, PIX-227)
 fades |  | doors dissolve and the screen fades through the dark (harness runs cut at once); the report adds change= (dissolve, dark or cut: PIX-269) and dark= (PIX-238)
 ahead |  | a door's map is drawn ahead a few units a frame under its fade, as a player's is (PIX-616; harness runs draw it at once); the report adds ahead= (the frames it took)
@@ -91,7 +91,7 @@ inventory |  | the pack, worth reading: a fine sword, armour and a ring worn, po
 heavy |  | with inventory: wolf pelts piled in until the pack weighs a good third over what the hero can carry (PIX-626: the doll's weight bar red, overloaded)
 --tab | <n|name> | the tab the opened screen shows: shop by number; inventory by name (all, weapons, apparel, potions, food, misc, craft) and journal by name (quests, letters, post, book, feats)
 codex |  | the codex, a record to read | codex | 370
-bestiary |  | with codex: its bestiary
+bestiary |  | with codex: every kind met, its trick seen
 quest |  | the elder's conversation closes: Maren's tin opened, its letters and her quest taken (PIX-253) | quest | 380
 brew |  | a potion brewed at Vex's cauldron (her stall's counter while her house is rubble) before her quest, then the quest taken and handed in, a word with her each where she stands (PIX-231, PIX-283) | brew | 390
 newcomer |  | chapter 1 played as a new hero plays it, nothing given and every foe free to bite (PIX-592): Maren's tin, Sela's slimes taken, felled in the fields and handed in, Vex's brew taken, the reed the arrow leads to and a herb walked up to and picked with E, the potion brewed and handed in; the report adds newcomer= | newcomer | 395
@@ -133,7 +133,7 @@ die |  | a blow no hero survives: the fall, then waking at the inn (with fight, 
 cast |  | a foe where the skill reaches (two steps off, a step for a blow: PIX-410), then the first skill: the strike, the flash, the log | cast | 660
 --skill | <n> | with cast: the dock's nth skill (1 to 6) rather than the first (PIX-396)
 fight |  | a foe where the swing reaches (a step off for a blade, two for a bow or a staff: PIX-410) and one swing, caught mid-swing (with play none: the fight handed over before it, PIX-435) | fight | 670
---foe | <species> | with fight: the foe (default orc; a named monster's id brings it out of its lair)
+--foe | <species> | with fight: the foe (default orc; a named monster's id brings it out of its lair); with codex: the kind chosen
 --foe-distance | <n> | with fight: the foe n cells off (an elite's opener from range), not where the swing reaches
 --foe-at | <x,y> | with fight: the foe on that cell, its home there (PIX-288: a boss across water from the hero)
 --foe-left | <share> | with fight: the foe already hunting the hero, its bar up, then struck down to that share of its health before the swings (PIX-288)
@@ -157,6 +157,7 @@ rollaway |  | with fight: after it the hero rolls twice away from the foe, as th
 ontell |  | with fight: once a foe's trick shows its mark (a loud one's arm, a reloading gunner's clock), the hero stands a row over that foe, on its mark (PIX-667) | ontell | 687
 flee |  | run for the map's first way out mid-fight (PIX-232) | flee | 690
 chapter |  | chapter cards on (harness runs skip them otherwise): the card of the chapter the story is at, as the world shows it once free, waited for until its page is whole; the report adds chapter= and rose= (PIX-253 step 2) | chapter | 700
+loading |  | the table a world started over is built under, raised and held: the storm lantern over the painting of the chapter the story is at, and its name | loading | 702
 --keys | <k,k> | real key presses, one at a time, at whatever the run opened (e, esc, space, enter, w, a, s, d, j to strike, 1 for the first skill...; h to drink a potion, a pad's back, pad_up, pad_down, pad_r3, and pad_pgup, pad_pgdn for its right stick, PIX-487; wait: half a second with no key, PIX-486) | keys | 710
 --dawn-beat | <n> | the Night of Ash's dawn jumped to beat n (PIX-197) | dawn_beat | 730
 lookbook |  | the look book (PIX-220): every staged scene saved and on one sheet (tools/lookbook.sh) | lookbook | 740

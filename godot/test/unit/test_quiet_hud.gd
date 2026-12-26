@@ -1,8 +1,8 @@
 extends GutTest
-## The quiet HUD: small dark pieces in the corners in place of the wooden bar
-## (992 by 113 px along the bottom, at all times). What rests in calm play,
-## what wakes it, what keeps it always, and that nothing it says is lost, run
-## over or washed out by the ground under it.
+## The quiet HUD: the courier's things in the corners (medallion, stamps,
+## pocket, book) in place of a wooden bar (992 by 113 px along the bottom, at
+## all times). What rests in calm play, what wakes it, what keeps it always,
+## and that nothing it says is lost or run over.
 
 const HudDockScript := preload("res://scripts/hud_dock.gd")
 const GameStateScript := preload("res://scripts/state/game_state.gd")
@@ -21,7 +21,6 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	DesktopLook.linear = false
 	GameState.hero = _kept[0]
 	GameState.pack = _kept[1]
 	for setting: String in _was:
@@ -68,9 +67,9 @@ func test_the_skills_rest_in_calm_play_and_the_hero_stays_read() -> void:
 	_play(HudDock.REST_FADE_S + 0.4)
 	assert_eq(_seen(), 0.0, "then gone")
 	assert_eq([dock.plate.modulate.a, dock.menu_button.modulate.a], [1.0, 1.0], "health, energy, level, gold and the Menu stay")
-	assert_false(dock.skills_row in dock.pieces(), "and leaves its place to the world")
+	assert_false(dock.pieces().any(func(piece: Rect2) -> bool: return piece.intersects(dock.skills_row.get_global_rect())), "and leaves its place to the world")
 	dock.modulate.a = 0.0
-	assert_eq(dock.pieces(), [] as Array[Control], "a talk puts the rest aside")
+	assert_eq(dock.pieces(), [] as Array[Rect2], "a talk puts the rest aside")
 
 
 func test_what_matters_brings_them_back_at_once() -> void:
@@ -155,9 +154,9 @@ func test_calm_play_covers_less_than_half_of_what_the_bar_did() -> void:
 	await wait_process_frames(3)
 	var covered := 0.0
 	for piece in dock.pieces():
-		covered += piece.get_rect().get_area()
+		covered += piece.get_area()
 	assert_lt(covered, 992.0 * 113.0 / 2.0, "%d px" % covered)
-	assert_gte(dock.top(), 636.0, "the camera's floor (test_camera_rig)")
+	assert_gte(dock.top(), 620.0, "the camera's floor (test_camera_rig)")
 
 
 func test_a_key_with_no_skill_draws_no_slot() -> void:
@@ -197,21 +196,22 @@ func test_the_fullest_hud_keeps_its_pieces_apart() -> void:
 		dock.refresh()
 		dock._process(0.0)
 		await wait_process_frames(3)
-		var top := dock.plate.position.y
 		var bar := Control.new()
 		bar.custom_minimum_size = Vector2(200, 20)
 		dock.company.add_child(bar)
 		dock.company.show()
 		await wait_process_frames(3)
-		assert_lt(dock.plate.position.y, top - 19.0, "%s: a companion's bar has its place over the hero's" % code)
-		assert_true(dock.plate.get_global_rect().encloses(bar.get_global_rect()))
-		assert_string_contains(dock.menu_button.text, "+", "%s: points waiting are counted" % code)
+		var line := bar.get_global_rect()
+		assert_true(dock.plate.get_global_rect().encloses(line), "%s: a companion's line has its place" % code)
+		assert_gte((dock.bars["hp"]["tube"] as Control).get_global_rect().position.y, line.end.y, "over the hero's")
+		assert_lte(dock.corner_top(), line.position.y, "and the log's lines stand over it")
+		assert_true(dock.points.visible and dock.points_label.text == "+27", "%s: points waiting are counted" % code)
 		var pieces := dock.pieces()
-		assert_eq(pieces.size(), 3)
+		assert_eq(pieces.size(), 4)
 		for at in pieces.size():
-			assert_true(CANVAS.encloses(pieces[at].get_global_rect()), "%s: %s" % [code, pieces[at].get_global_rect()])
+			assert_true(CANVAS.encloses(pieces[at]), "%s: %s" % [code, pieces[at]])
 			for other in range(at + 1, pieces.size()):
-				assert_false(pieces[at].get_global_rect().intersects(pieces[other].get_global_rect()), "%s: %d on %d" % [code, at, other])
+				assert_false(pieces[at].intersects(pieces[other]), "%s: %d on %d" % [code, at, other])
 	Text.apply("en")
 
 
@@ -231,25 +231,28 @@ func test_on_touch_the_potion_stands_clear_of_the_menu() -> void:
 	assert_gt(dock.skills_row.position.x, dock.plate.get_rect().end.x)
 
 
-## Every ink the plates carry reads (4.5 to 1) over the brightest ground there
-## is, snow in the sun, in the browser and on the desktop app's linear canvas.
-func test_the_plates_words_read_over_anything() -> void:
-	for is_linear: bool in [false, true]:
-		DesktopLook.linear = is_linear
-		var alpha := UiStyle.dark().a
-		for ground: Color in [Color.WHITE, Color("f2c14e"), Color.BLACK]:
-			var under: Color
-			if is_linear:
-				under = ground.srgb_to_linear().lerp(UiStyle.NIGHT.srgb_to_linear(), alpha).linear_to_srgb()
-			else:
-				under = ground.lerp(UiStyle.NIGHT, alpha)
-			for ink: Color in [UiStyle.CREAM, UiStyle.DUSK, UiStyle.GOLD, HudDock.BARS["hp"][1]]:
-				var reads := (_light(ink) + 0.05) / (_light(under) + 0.05)
-				assert_gte(reads, 4.5, "%s over %s, linear %s: %.1f" % [ink.to_html(false), ground.to_html(false), is_linear, reads])
-
-
-func _light(color: Color) -> float:
-	return color.srgb_to_linear().get_luminance()
+## What a piece under the mouse means is said over it alone: the slip lay on
+## the skills beside it (Tom, v0.481: "Potion de soin" over four of them).
+func test_a_slip_stands_clear_of_every_piece() -> void:
+	for code: String in ["en", "fr"]:
+		Text.apply(code)
+		await _lend()
+		for entry: Dictionary in Skills.tree("mage"):
+			GameState.hero.skill_nodes.append(entry["id"])
+		dock.refresh()
+		dock._process(0.0)
+		await wait_process_frames(3)
+		var all: Array = dock.slots.map(func(slot: Dictionary) -> Control: return slot["slot"]) + [dock.potion["slot"]]
+		for on: Control in all:
+			dock._over = on
+			dock._show_slip()
+			await wait_process_frames(2)
+			assert_true(dock.slip.visible)
+			var slip := dock.slip.get_global_rect()
+			assert_true(CANVAS.encloses(slip), "%s: %s" % [code, slip])
+			for other: Control in all + [dock.menu_button]:
+				assert_false(slip.intersects(other.get_global_rect()), "%s: %s over %s" % [code, on.get_meta("slip"), other.name])
+	Text.apply("en")
 
 
 ## A door's plate that would stand on the Next line stands under it, beside

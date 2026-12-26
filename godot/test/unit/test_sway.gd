@@ -1,9 +1,7 @@
 extends GutTest
 ## Every tent and the drying rack's nets move in the wind (PIX-581, after
-## PIX-521's camp tents, nets on walls and washing): Saltmere's rack, the
-## sutler's tent wherever it stands (Sela's on the burnt square, Mabel's at
-## Greyhold) and Shade's one-tile tent (Iva's on the Night of Bells), each
-## from where it hangs, what stands with it held.
+## PIX-521's camp tents, nets on walls and washing): Saltmere's rack and each
+## tent's flaps (TentArt), each from where it hangs, what stands with it held.
 
 
 func test_every_tent_and_the_racks_nets_sway() -> void:
@@ -15,19 +13,23 @@ func test_every_tent_and_the_racks_nets_sway() -> void:
 	var view := MapView.new(map, actors)
 	view.plan(map.spawn)
 	view.build(root)
-	# Iva's tent, and Sela's pavilion, pitched on the beach for the test.
-	view.pitch_tent(Vector2i(36, 23))
-	CampsLayer._add_camp_piece(view, Vector2i(38, 23), {"kind": "pavilion"})
-	var pieces := {
-		"the rack's nets": HamletArt.texture("nets"),
-		"the sutler's tent": HamletArt.texture(CampsLayer.PAVILION),
-		"Shade's tent": PunyTerrain.sheet().tile_texture(CampsLayer.PITCHED),
-	}
-	for name: String in pieces:
-		var drawn := view.stand.find_children("*", "Sprite2D", true, false).filter(func(node: Node) -> bool: return (node as Sprite2D).texture == pieces[name])
-		assert_eq(drawn.size(), 1, "%s stands once" % name)
-		for node: Node in drawn:
-			assert_true(MapLayer.sways(node), "%s moves in the wind" % name)
+	var nets := view.stand.find_children("*", "Sprite2D", true, false).filter(func(node: Node) -> bool: return (node as Sprite2D).texture == HamletArt.texture("nets"))
+	assert_eq(nets.size(), 1, "the rack stands once")
+	assert_true(nets.all(MapLayer.sways), "the rack's nets move in the wind")
+	# Each tent pitched on the beach, its night's light on the same flaps as
+	# its cloth, from the same place: they move as one.
+	for name: String in TentArt._about:
+		var stand := MapLayer.stand_on(view, Node2D.new(), Vector2i(36, 23), Vector2.ZERO)
+		TentArt.pitch(view, stand, Vector2i(36, 23), name)
+		var cloths := stand.get_children().filter(func(node: Node) -> bool: return MapLayer.sways(node))
+		assert_eq(cloths.size(), 2, "%s: its cloth and what shines of it" % name)
+		var flaps: Array = TentArt.about(name)["flaps"]
+		for uniform: String in ["part", "part_too", "hung", "reach", "span", "see"]:
+			var worn := cloths.map(func(cloth: Sprite2D) -> Variant: return (cloth.material as ShaderMaterial).get_shader_parameter(uniform))
+			assert_eq(worn[0], worn[1], "%s: its light's %s its cloth's" % [name, uniform])
+		assert_eq((cloths[0] as Sprite2D).position, (cloths[1] as Sprite2D).position, name)
+		assert_eq((cloths[0] as Sprite2D).offset, (cloths[1] as Sprite2D).offset, name)
+		assert_eq(((cloths[0] as Sprite2D).material as ShaderMaterial).get_shader_parameter("reach") > 0.0, not flaps.is_empty(), "%s: only its flaps move" % name)
 
 
 func test_what_stands_with_the_cloth_holds_still() -> void:
@@ -41,14 +43,3 @@ func test_what_stands_with_the_cloth_holds_still() -> void:
 			var rect: Rect2 = MapLayer.SWAY_RACK[part]
 			for y in range(5, 14):
 				assert_false(rect.has_point(Vector2(x, y)), "the post at %d,%d held (%s)" % [x, y, part])
-	# The wares in the sutler's doorway, under its flap, and the stitches
-	# either side of it (a held edge pixel is drawn twice: a dash).
-	var tent: Array = HubArt.PIECES[CampsLayer.PAVILION]
-	var flap: Rect2 = MapLayer.SWAY_PAVILION["part"]
-	assert_eq(flap.end.y, 21.0, "the flap ends over the wares on row 21")
-	assert_eq(String(tent[21]).substr(13, 6), "555555", "the wares' top row")
-	var stitches := String(tent[16])
-	assert_eq(stitches.count("e"), 2)
-	for x in stitches.length():
-		if stitches[x] == "e":
-			assert_false(flap.has_point(Vector2(x, 16)), "the stitch at column %d held" % x)

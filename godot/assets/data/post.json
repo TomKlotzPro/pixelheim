@@ -116,7 +116,7 @@
         "hub": [12, 27],
         "station": {"work": "waystation_greyhold", "name": "The Greyhold Waystation", "hut": [65, 13], "lamp": [64, 14], "box": [69, 14], "bench": [67, 14], "arrival": [65, 14], "find": [63, 14], "visit": [68, 14]},
         "grows": [
-          {"news": "Mabel's tent is pitched at Greyhold.", "line": "\"An army marches on its stomach. Mine marches on my tent.\"", "pieces": [{"art": "sutler_tent", "cell": [15, 27]}]},
+          {"news": "Mabel's tent is pitched at Greyhold.", "line": "\"An army marches on its stomach. Mine marches on my tent.\"", "pieces": [{"art": "mabel", "cell": [15, 27]}]},
           {"news": "A stall beside Mabel's tent at Greyhold.", "line": "Fenwick has put himself in charge of the awning.", "pieces": [{"art": "market_stall", "cell": [18, 27]}]},
           {"news": "Mabel's tent is a market now.", "line": "A tent, two stalls and Mabel calling the prices. Greyhold calls it the Sutler's Row.", "pieces": [{"art": "market_stall_blue", "cell": [21, 27]}]}
         ]

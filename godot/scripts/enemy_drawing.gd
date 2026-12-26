@@ -26,7 +26,7 @@ const MAKE_WAY_S := 0.1
 ## this far under its feet, or this far beside its figure (make_way, PIX-649).
 const UNDER_FEET := 2.0
 const BESIDE := 2.0
-const TAG_HALF_WIDTH := 10.0
+const TAG_HALF_WIDTH := 5.0
 ## Between the level tag and an ailment's icon, and from one to the next.
 const AILMENT_GAP := 1.0
 ## Asleep (PIX-252): how long each "Z" takes to drift up and fade, and the
@@ -193,11 +193,12 @@ func raise_bars() -> void:
 	# Its level by the health bar (PIX-188), coloured by the gap to the
 	# hero's: seen once the hero is near enough to be noticed, before the charge.
 	var level := Bestiary.level_of(fighter)
-	# On the night's plate (no outline round its words), over every actor
-	# (the y-sort would put a hero standing above the foe on top of it).
+	# On a small seal, over every actor (the y-sort would put a hero standing
+	# above the foe on top of it).
 	level_tag = PanelContainer.new()
-	level_tag.add_theme_stylebox_override("panel", UiStyle.plate(6))
-	level_tag.add_child(UiStyle.strong(Text.t("Lv %d") % level, 16, Bestiary.gap_color(level, GameState.hero.level)))
+	level_tag.custom_minimum_size = Vector2(28, 28)
+	level_tag.add_child(HudArt.figure(Rect2(), Color.WHITE))
+	show_level(level)
 	level_tag.scale = Vector2.ONE * CameraRig.LABEL_SCALE
 	level_tag.z_as_relative = false
 	level_tag.z_index = Foes.TAG_Z
@@ -389,10 +390,15 @@ func _step_aside(by: Vector2) -> void:
 ## pack's highest), coloured by the gap to the hero's.
 func show_level(level: int) -> void:
 	var words: Label = level_tag.get_child(0)
-	var text := Text.t("Lv %d") % level
-	if words.text != text:
-		words.text = text
-		words.add_theme_color_override("font_color", Bestiary.gap_color(level, GameState.hero.level))
+	if words.text != str(level):
+		words.text = str(level)
+		var gap := Bestiary.gap(level, GameState.hero.level)
+		words.add_theme_color_override("font_color", HudDock.PRINT if gap == "match" else HudArt.ON_BRASS)
+		var seal := StyleBoxTexture.new()
+		seal.texture = HudArt.texture("rank_" + gap)
+		seal.expand_margin_right = 2
+		seal.expand_margin_bottom = 2
+		level_tag.add_theme_stylebox_override("panel", seal)
 
 
 ## Its health bar at the health it has, `shown` or not (a boss's is on the

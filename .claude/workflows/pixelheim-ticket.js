@@ -12,7 +12,7 @@ export const meta = {
 const RULES = [
   'Load the `pixelheim-godot` skill first and follow it.',
   'Tom is the sole author: no Co-Authored-By trailer and no "Generated with" footer in commits or PR bodies.',
-  'Never commit paid art (godot/assets/puny/shade, medieval, gegx, animals, godot/assets/audio/paid) or any picture made from it. The game requires the paid packs (PIX-558): godot/tools/check.sh and flows.sh link them into your worktree from the main checkout (godot/tools/paid_art.sh), git-ignored, and fail if any is staged.',
+  'Never commit paid art (godot/assets/puny/shade, medieval, animals, godot/assets/audio/paid) or any picture made from it. The game requires the paid packs (PIX-558): godot/tools/check.sh and flows.sh link them into your worktree from the main checkout (godot/tools/paid_art.sh), git-ignored, and fail if any is staged.',
   'Art: Shade\'s pieces first, his paid packs included; draw in code only what he has no piece for. Never "the same with or without the pack": there is no build without it.',
   'You have one hour. Run `date` first; at 40 minutes stop adding and finish, by 55 push what is whole and report, even with something left out: small and finished beats big and nearly.',
   'Push your branch and open no pull request: the main session ships it with others in one release, and runs the checks once on all of it. Do not cut a release, merge or watch CI.',

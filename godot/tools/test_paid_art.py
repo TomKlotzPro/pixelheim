@@ -47,7 +47,7 @@ class PaidArtCheckTest(unittest.TestCase):
         self.assertNotIn("isn't git-ignored", done.stderr, "the folder is ignored: only the staged file is wrong")
 
     def test_a_paid_files_bytes_under_another_name_fail(self):
-        paid = os.path.join(ROOT, "godot", "assets", "puny", "gegx", "window.png")
+        paid = os.path.join(ROOT, "godot", "assets", "puny", "medieval", "punyworld-atlas.png")
         if not os.path.exists(paid):
             self.skipTest("the paid packs aren't installed here")
         self.stage(git("hash-object", paid), "godot/assets/town-test.png")

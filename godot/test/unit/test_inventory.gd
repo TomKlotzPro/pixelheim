@@ -145,17 +145,17 @@ func test_remedies_name_the_ailment_they_cure() -> void:
 
 func test_rows_print_the_webs_stat_line() -> void:
 	var expected := {
-		"iron_sword": [2, 120, "DMG 10 (8+2) STR  9 wt  120g"],
-		"leather_armor": [0, 45, "ARMOUR 3  10 wt  45g"],
-		"band_of_grit": [0, 55, "+1 STR  0 wt  55g"],
-		"antidote": [0, 30, "+5 HP  cures poison  1 wt  30g"],
-		"potion_hp": [0, 25, "+25 HP  1 wt  25g"],
-		"mage_robe": [1, 99, "ARMOUR 7 (6+1)  4 wt  99g"],
-		"apprentice_staff": [0, 40, "DMG 7 INT  5 wt  40g"],
+		"iron_sword": [2, "Damage 10 (8+2) STR"],
+		"leather_armor": [0, "Armour 3"],
+		"band_of_grit": [0, "+1 STR"],
+		"antidote": [0, "+5 HP   cures poison"],
+		"potion_hp": [0, "+25 HP"],
+		"mage_robe": [1, "Armour 7 (6+1)"],
+		"apprentice_staff": [0, "Damage 7 INT"],
 	}
 	for item_id: String in expected:
 		var row: Array = expected[item_id]
-		assert_eq(InventoryScreen.stat_line(Catalog.item(item_id), row[0], row[1]), row[2], item_id)
+		assert_eq(InventoryScreen.stat_line(Catalog.item(item_id), row[0]), row[1], item_id)
 
 
 ## The pack's listing (PIX-89): a tab's rows in the chosen order.
@@ -185,11 +185,3 @@ func test_the_pack_lists_by_kind_value_weight_or_name() -> void:
 
 func _value(row: Dictionary) -> int:
 	return Economy.gear_value(row["piece"]) if row["kind"] == "gear" else int(Catalog.item(row["item_id"])["value"])
-
-
-
-## PIX-543: with Large reading text the pack's list ended through its fifth
-## row. Its window is whole rows.
-func test_the_large_list_ends_on_a_whole_row() -> void:
-	var pitch := InventoryScreen.ROW_HEIGHT + 4
-	assert_eq((InventoryScreen.LIST_LARGE + 4) % pitch, 0)

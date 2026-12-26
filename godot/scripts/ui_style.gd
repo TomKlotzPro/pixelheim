@@ -1,22 +1,26 @@
 class_name UiStyle
 ## areas: screen
-## The game's one look (PIX-138): pages of a village ledger. Parchment in a
-## carved wooden frame with brass studs at the corners, in the wood of the
-## shop signs; rows and slots inked onto the page; brown-black ink for text
-## and rubric red, the scribes' red, for whatever has focus. Around the
-## windows the world dims to a warm dark where text is cream and focus gold.
-## Every frame is pixel art drawn here from the palette at 1x and shown at
-## UI_SCALE, so the chrome sits on a pixel grid like the world does.
-## Type (PIX-533): what is read is Nunito (and Bold), a rounded sans, at
-## whole pixels, 20 on the canvas or 30 for screen titles and what is read
-## across the room: grey antialiased, light hinting (its x-height and
-## baseline on the pixel grid), its line box cut to the pixel face's (22,
-## 33), so every row keeps the room it was laid out for; the story's title
-## cards are Nunito Bold too, at TITLE or TITLE_SMALL (`titled`, PIX-534).
+## The game's one look (PIX-138): the courier's papers, by the hand that drew
+## the field book. A big sheet in leather corners lies on the courier's table;
+## a small box is a note pinned over the dimmed world. On them rows ruled off
+## in dashes, cards, stamps for an item's place, labels for buttons;
+## brown-black ink for text and rubric red, the scribes' red, for whatever has
+## focus: a ribbon for a tab or a button, a ring of the pen round a row. On
+## the dark around them text is cream and focus gold.
+## The pieces are assets/ui/desk/, drawn by tools/desk_art.py; the small ones
+## of the HUD are drawn here from the palette at 1x and shown at UI_SCALE, so
+## the chrome sits on a pixel grid like the world does.
+## Type (PIX-533): what is read is Alegreya (and Bold), a book's serif cut
+## for the screen by tools/type_cut.py, at whole pixels, 20 on the canvas or
+## 30 for screen titles and what is read across the room: grey antialiased,
+## light hinting (its x-height and baseline on the pixel grid), its line box
+## cut to the pixel face's (22, 33), so every row keeps the room it was laid
+## out for; the story's title cards are Alegreya Bold too, at TITLE or
+## TITLE_SMALL (`titled`, PIX-534).
 ## Pixel type stays where a smooth face can't go: the PIXELHEIM logo (Press
 ## Start 2P, `logo_font`), and Pixeloid Sans Bold (`pixel_font`) for the
-## keycaps' letters (pixel art like their caps; Nunito has no arrows). The
-## words floating over the world are Nunito Bold too (PIX-549, WorldFx), at
+## keycaps' letters (pixel art like their caps, the arrows too). The
+## words floating over the world are Alegreya Bold too (PIX-549, WorldFx), at
 ## the label scale. All OFL.
 
 ## Canvas pixels per pixel of UI art.
@@ -27,21 +31,21 @@ const LOGO_PX := 8
 ## Text on the canvas: what's read, and what's read at a glance.
 const TEXT := 20
 const BIG := 30
-## Nunito's line box cut (top, bottom) to Pixeloid's (PIX-533): its ascent
+## Alegreya's line box cut (top, bottom) to Pixeloid's (PIX-533): its ascent
 ## and descent are 21 and 8 at TEXT, 31 and 11 at BIG; cut, 18 and 4 (22) and
 ## 27 and 6 (33), the boxes every page was laid out for, baseline and all.
 ## The spacing is in pixels whatever the size, so each size has its own.
 const TRIM := Vector2i(-3, -4)
 const TRIM_BIG := Vector2i(-4, -5)
 ## A title card's words (PIX-534: a chapter's title, the dawn's, a
-## cutscene's name), read once across the room: Nunito Bold in its own line
+## cutscene's name), read once across the room: Alegreya Bold in its own line
 ## box, the smaller for a line too long for the larger.
 const TITLE := 60
 const TITLE_SMALL := 44
 
 ## The dark: outlines, shadows, and what the world dims to behind a screen.
 const NIGHT := Color("1c120a")
-const BACKDROP := Color(0.08, 0.05, 0.03, 0.9)
+const BACKDROP := Color(0.08, 0.05, 0.03)
 ## The page: a window's parchment, a row's or slot's darker sheet, its inked rim.
 const WINDOW := Color("ead6a6")
 const CARD := Color("dcc391")
@@ -73,9 +77,9 @@ const EPIC := Color("6e2d8c")
 ## A number up on what's worn, inked green (PIX-336); down is LAMP.
 const GAIN := Color("2f6b22")
 ## Every screen's pages alike (PIX-388): words and lists stand INSET inside
-## a page's edge, clear of the kit's frame (its wood and rim run 14 px, its
-## corners 24) and of the one drawn here; pages side by side stand GAP
-## apart; a plank, keyed or not, is PLANK tall (the kit's button's own).
+## a page's edge, clear of the rule inked round it (12 px in) and of its
+## leather corners; pages side by side stand GAP apart; a plank, keyed or
+## not, is PLANK tall.
 const INSET := 24
 const GAP := 16
 const PLANK := 44
@@ -83,16 +87,14 @@ const PLANK := 44
 static var _frames := {}
 static var _logo_font: FontFile
 static var _pixel: FontFile
-## Nunito's cuts by weight and size ("bold big"), each with its trim.
+## Alegreya's cuts by weight and size ("bold big"), each with its trim.
 static var _type: Dictionary[String, Font] = {}
-## Nunito's two weights as set to draw (_smooth_font), bold or not.
+## Alegreya's two weights as set to draw (_smooth_font), bold or not.
 static var _faces: Dictionary[bool, FontFile] = {}
 
-## GegX's UI kit (PIX-385): its pieces by UiStyle's names, and where the
-## private art installs them (scripts/fetch-private-art.sh).
-const KIT := "res://assets/puny/ui_kit.json"
-const KIT_ART := "res://assets/puny/gegx/"
-static var _kit_pieces := {}
+## The desk's pieces (tools/desk_art.py), by the names desk.json gives them.
+const DESK := "res://assets/ui/desk/"
+static var _pieces := {}
 
 
 ## Once, before any screen is built: the body font (the project's default,
@@ -121,8 +123,8 @@ static func setup() -> void:
 	engine.set_color("font_shadow_color", tip, Color(0, 0, 0, 0))
 	# A grabber long enough to catch on the longest list (the changelog's).
 	for bar: String in ["VScrollBar", "HScrollBar"]:
-		engine.set_stylebox("scroll", bar, _rail(WOOD, WOOD_DARK))
-		engine.set_stylebox("scroll_focus", bar, _rail(WOOD, WOOD_DARK))
+		engine.set_stylebox("scroll", bar, _piece("rail"))
+		engine.set_stylebox("scroll_focus", bar, _piece("rail"))
 		engine.set_stylebox("grabber", bar, _rail(BRASS_LIGHT, BRASS, 24))
 		engine.set_stylebox("grabber_highlight", bar, _rail(KEY_LIGHT, BRASS_LIGHT, 24))
 		engine.set_stylebox("grabber_pressed", bar, _rail(BRASS, BRASS_DARK, 24))
@@ -130,28 +132,14 @@ static func setup() -> void:
 	Input.set_custom_mouse_cursor(cursor(true), Input.CURSOR_POINTING_HAND, HAND_TIP)
 
 
-## A tooltip (PIX-384): a slip of parchment in a brass rim, lit top and
-## left, and the dark outline; its words in ink.
+## A tooltip (PIX-384): a slip of card, its words in ink.
 static func tooltip() -> StyleBoxTexture:
-	if not _frames.has("tooltip"):
-		var art := Image.create(8, 8, false, Image.FORMAT_RGBA8)
-		art.fill(WINDOW)
-		for i in range(1, 7):
-			art.set_pixel(i, 1, BRASS_LIGHT)
-			art.set_pixel(1, i, BRASS_LIGHT)
-			art.set_pixel(i, 6, BRASS_DARK)
-			art.set_pixel(6, i, BRASS_DARK)
-		_ring(art, 0, NIGHT, true)
-		_frames["tooltip"] = _texture(art)
-	var style := _style(_frames["tooltip"], 2, 8)
-	style.content_margin_top = 4
-	style.content_margin_bottom = 6
-	return style
+	return _piece("tooltip")
 
 
-## A scrollbar's track or grabber (PIX-384), four art pixels across (its
-## content margins make it 8 on the canvas): a `lit` column and a `face`
-## one in the dark outline, at least `length` long. Slim, so the rows
+## A scrollbar's grabber (PIX-384), four art pixels across (its content
+## margins make it 8 on the canvas, as its rail's do): a `lit` column and a
+## `face` one in the dark outline, at least `length` long. Slim, so the rows
 ## beside it keep their room (Layout.spills).
 static func _rail(lit: Color, face: Color, length := 8) -> StyleBoxTexture:
 	var key := "rail_%s_%s" % [lit.to_html(), face.to_html()]
@@ -284,7 +272,7 @@ static func strong(text: String, font_size: int, color: Color, at := Vector2.ZER
 	return node
 
 
-## Nunito at TEXT, or `big` at BIG: each size's face carries its own trim,
+## Alegreya at TEXT, or `big` at BIG: each size's face carries its own trim,
 ## so draw it at that size (`sized` keeps the two together).
 static func body_font(big := false) -> Font:
 	return _cut(false, big)
@@ -294,7 +282,7 @@ static func bold_font(big := false) -> Font:
 	return _cut(true, big)
 
 
-## Nunito Bold for a title card, at TITLE or TITLE_SMALL only (`titled`):
+## Alegreya Bold for a title card, at TITLE or TITLE_SMALL only (`titled`):
 ## the bare face, its own line box, since a card stands alone on the screen.
 static func title_font() -> Font:
 	return _smooth_font(true)
@@ -319,7 +307,7 @@ static func _cut(bold: bool, big: bool) -> Font:
 	return _type[key]
 
 
-## A Nunito file set to draw smooth on the pixel grid: grey, light hinting,
+## An Alegreya file set to draw smooth on the pixel grid: grey, light hinting,
 ## whole pixels; the arrows it lacks drawn by the pixel face of its weight.
 ## Set once a weight (PIX-603): its fallbacks given again, each cut's first
 ## use (the big bold of a place's card, at a line between two maps) had every
@@ -327,7 +315,7 @@ static func _cut(bold: bool, big: bool) -> Font:
 ## web's hand-over and most of the frame after.
 static func _smooth_font(bold: bool) -> FontFile:
 	if not _faces.has(bold):
-		var font: FontFile = load("res://assets/fonts/Nunito-Bold.ttf" if bold else "res://assets/fonts/Nunito-Regular.ttf")
+		var font: FontFile = load("res://assets/fonts/Alegreya-Bold.ttf" if bold else "res://assets/fonts/Alegreya-Regular.ttf")
 		font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 		font.hinting = TextServer.HINTING_LIGHT
 		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
@@ -339,7 +327,7 @@ static func _smooth_font(bold: bool) -> FontFile:
 
 ## Pixeloid Sans Bold at its own 9 px, scaled whole (PIX-533): the
 ## keycaps' letters and the interaction marks, pixel art like their caps
-## (Nunito has no arrows), and the bold face's fallback.
+## (the arrows too), and the bold face's fallback.
 static func pixel_font() -> FontFile:
 	if _pixel == null:
 		_pixel = _pixel_font(load("res://assets/fonts/PixeloidSans-Bold.ttf"), BODY_PX)
@@ -347,64 +335,72 @@ static func pixel_font() -> FontFile:
 
 
 ## A framed surface. Screens describe it by colour and padding, as they
-## always have; the frame follows from that:
-## - a gold rim is focus: a card with a gold frame;
-## - a roomy padding (12 or more) with the card fill is a window: navy inside
-##   the cream frame;
+## always have; what it is drawn as follows from that:
+## - a rubric rim is focus: lit, and ringed by the pen (the ring alone, chalked
+##   on the dark in gold, when it has no fill: Options' tabs);
+## - a roomy padding (12 or more) with the card fill is a window;
+## - the card fill whole is a card, half of it a row of a list, ruled off in
+##   dashes, any other share an empty place, pencilled (a slot with no hero, a
+##   skill not learned), so none of them is told by its tone alone;
 ## - anything else is a card in its own fill and rim (a clear rim, no frame).
-static func box(fill: Color, rim: Color, padding := 8) -> StyleBoxTexture:
+static func box(fill: Color, rim: Color, padding := 8) -> StyleBox:
 	if rim == LAMP:
-		var lit := _style(_card(fill, LAMP), 2, padding)
+		var lit := _piece("card_chosen" if fill.a > 0.0 else "ring", padding)
 		lit.set_meta("chosen", true)  # what play.py's `focus` reads (PlayBridge.chosen)
 		return lit
 	if padding >= 12 and fill == CARD:
 		return window(padding)
+	if fill == CARD:
+		return _piece("card_read" if rim == WOOD_DARK else "card", padding)
+	if fill.a > 0.0 and Color(fill, 1.0) == CARD:
+		return _piece("row" if is_equal_approx(fill.a, 0.5) else "card_empty", padding)
 	return _style(_card(fill, rim), 2, padding)
 
 
-## The main window: parchment in a carved wooden frame (lit top and left,
-## shaded bottom and right), a dark outline, an inked line inside it, brass
-## studs at the corners and flecks of grain in the page, which tiles rather
-## than stretches. A dark `fill` is a plate of wood instead of a page (the
-## dock), drawn here. A page wears GegX's window (PIX-385), a small one
-## (padding up to 12: the nameplate, the hint card, the dock's menu) his
-## panel.
-static func window(padding := 16, fill := WINDOW) -> StyleBoxTexture:
-	if fill == WINDOW:
-		return _kit("window" if padding == 0 or padding > 12 else "panel", padding)
-	var key := "window %s" % fill.to_html()
-	if not _frames.has(key):
-		var size := 28  # a 6-pixel frame around a 16-pixel tile of wood
-		var art := Image.create(size, size, false, Image.FORMAT_RGBA8)
-		art.fill(fill)
-		_ring(art, 0, NIGHT, true)
-		for i in range(1, size - 1):
-			# The wood: lit along the top and left, shaded along the bottom and right.
-			art.set_pixel(i, 1, WOOD_LIGHT)
-			art.set_pixel(1, i, WOOD_LIGHT)
-			for row: int in [2, 3]:
-				art.set_pixel(i, row, WOOD)
-				art.set_pixel(row, i, WOOD)
-				art.set_pixel(i, size - 1 - row, WOOD)
-				art.set_pixel(size - 1 - row, i, WOOD)
-			art.set_pixel(i, size - 2, WOOD_DARK)
-			art.set_pixel(size - 2, i, WOOD_DARK)
-		_ring(art, 4, NIGHT, false)
-		_ring(art, 5, RIM, false)
-		# A brass stud in each corner: lit top-left, shaded bottom-right.
-		for corner: Vector2i in [Vector2i(1, 1), Vector2i(size - 4, 1), Vector2i(1, size - 4), Vector2i(size - 4, size - 4)]:
-			art.set_pixelv(corner, BRASS_LIGHT)
-			art.set_pixelv(corner + Vector2i(1, 0), BRASS)
-			art.set_pixelv(corner + Vector2i(0, 1), BRASS)
-			art.set_pixelv(corner + Vector2i(1, 1), BRASS_DARK)
-		# Rounded corners: the outline steps in.
-		for corner: Vector2i in _corners(art, 1):
-			art.set_pixelv(corner, NIGHT)
-		_frames[key] = _texture(art)
-	var style := _style(_frames[key], 6, padding)
-	style.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
-	style.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
-	return style
+## A sheet of paper, or a small box's note (padding up to 12: the nameplate,
+## the dock's menu): its words keep off its edge.
+static func window(padding := 16) -> StyleBox:
+	var sheet := Sheet.new()
+	sheet.set_content_margin_all(maxf(padding, 22.0 if padding == 0 or padding > 12 else 20.0))
+	return sheet
+
+
+## Paper cut to the size it is asked for, out of one big stained piece, so no
+## stain is stretched, cut short or met by its twin; then its edge laid over
+## it. A sheet has a leaf under it and leather at its corners; one smaller
+## than PAGE either way is a note, its foot torn, under a pin.
+class Sheet extends StyleBox:
+	const PAGE := Vector2(480, 140)
+
+	func _draw(item: RID, rect: Rect2) -> void:
+		var note := rect.size.x < PAGE.x or rect.size.y < PAGE.y
+		UiStyle._piece("note_under" if note else "sheet_under").draw(item, rect)
+		var paper := UiStyle.desk("paper")
+		# The torn foot and the chipped edge are drawn with the edge: the paper
+		# stops short of them.
+		var cut := rect.grow_individual(0, 0, 0, -6) if note else rect.grow(-UI_SCALE)
+		# From another part of the paper by its size, so two pages side by side
+		# aren't stained alike. shortcut: a sheet is no larger than paper.png
+		# (1280 by 736), a larger screen's needs a larger paper.
+		var spare := (paper.get_size() - cut.size).max(Vector2.ZERO)
+		var from := Vector2(fmod(rect.size.x * 37.0 + rect.size.y * 11.0, spare.x + 1.0), fmod(rect.size.x * 13.0 + rect.size.y * 29.0, spare.y + 1.0))
+		paper.draw_rect_region(item, cut, Rect2((from / UI_SCALE).floor() * UI_SCALE, cut.size))
+		# A cup stood half off it (not off a page beside another's edge).
+		if rect.size.x > 540 and rect.size.y > 300:
+			var cup := UiStyle.desk("cup")
+			var seen := Rect2(rect.end - Vector2(90, 58), cup.get_size()).intersection(rect.grow(-UI_SCALE))
+			cup.draw_rect_region(item, seen, Rect2(Vector2.ZERO, seen.size))
+		UiStyle._piece("note_edge" if note else "sheet_edge").draw(item, rect)
+		if note:
+			var pin := UiStyle.desk("pin")
+			pin.draw(item, Vector2(roundf(rect.get_center().x - pin.get_width() / 2.0), rect.position.y - 8.0))
+			return
+		var leather := UiStyle.desk("corners")
+		var side := Vector2.ONE * leather.get_height()
+		var out := rect.grow(4)
+		for i in 4:
+			var at := out.position + (out.size - side) * Vector2(i % 2, int(i > 1))
+			leather.draw_rect_region(item, Rect2(at, side), Rect2(Vector2(side.x * i, 0), side))
 
 
 ## A page laid behind a screen's content, `rect` in canvas pixels: the
@@ -425,11 +421,8 @@ static func _card(fill: Color, rim: Color) -> ImageTexture:
 		var art := Image.create(8, 8, false, Image.FORMAT_RGBA8)
 		art.fill(fill)
 		if rim.a > 0.0:
-			# Inked onto the page: the rim is the line, no outline beyond it
-			# (focus doubles it, a rubric box).
+			# Inked onto the page: the rim is the line, no outline beyond it.
 			_ring(art, 0, rim, true)
-			if rim == LAMP:
-				_ring(art, 1, rim, false)
 		_frames[key] = _texture(art)
 	return _frames[key]
 
@@ -468,71 +461,81 @@ static func _style(texture: Texture2D, border: int, padding: int) -> StyleBoxTex
 	return style
 
 
-## GegX's `piece` (PIX-385, ui_kit.json) as a nine-slice at scale 1: the kit
-## is drawn for the canvas's own pixels, so it isn't doubled like the art
-## drawn here. Its content margins keep words off its frame (`padding`, when
-## roomier, wins).
-static func _kit(piece: String, padding := 0) -> StyleBoxTexture:
-	if _kit_pieces.is_empty():
-		_kit_pieces = JSON.parse_string(FileAccess.get_file_as_string(KIT))["pieces"]
-	var entry: Dictionary = _kit_pieces[piece]
+## A picture of the desk's by its name, kept: one a `_draw` loads and lets go
+## is freed before it is on the screen.
+static func desk(name: String) -> Texture2D:
+	if not _frames.has(name):
+		_frames[name] = load(DESK + name + ".png")
+	return _frames[name]
+
+
+## A piece of the desk as a nine-slice, its middle repeated, never stretched.
+## Its content margins keep words off its frame (`padding`, when roomier,
+## wins).
+static func _piece(name: String, padding := 0) -> StyleBoxTexture:
+	if _pieces.is_empty():
+		_pieces = JSON.parse_string(FileAccess.get_file_as_string(DESK + "desk.json"))["pieces"]
+	var entry: Dictionary = _pieces[name]
 	var style := StyleBoxTexture.new()
-	style.texture = load(KIT_ART + String(entry["file"]))
+	style.texture = desk(name)
 	for side in 4:
 		style.set_texture_margin(side, entry["margins"][side])
 		style.set_content_margin(side, maxf(entry["content"][side], padding))
-	var mode := StyleBoxTexture.AXIS_STRETCH_MODE_TILE if entry["axis"] == "tile" else StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
-	style.axis_stretch_horizontal = mode
-	style.axis_stretch_vertical = mode
+		style.set_expand_margin(side, entry["expand"][side])
+	style.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	style.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
 	return style
 
 
-## Words on a plank or a tab: the kit's faces are the page, so ink, and
-## rubric red when lit (PIX-385).
+## Words on a plank or a tab: ink on its label or its linen, the page's
+## white on the red ribbon of the one lit.
 static func plank_ink(lit: bool) -> Color:
-	return LAMP if lit else INK
+	return KEY_LIGHT if lit else INK
 
 
-## A tab (PIX-385: the journal's, the codex's, the dialogue's name): the
-## kit's, lit brass when `chosen`. Its
+## A tab (PIX-385: the journal's, the dialogue's name): a ribbon
+## sewn to the head of the page, the `chosen` one red, taller, its end cut. Its
 ## words stand 2 px further in on the left and 3 on the right (PIX-533):
-## Nunito's last letter has no trailing pixel, and the kit's face has a
-## shadow on its left that its right lacks. No more: the pack's eight
+## a smooth face's last letter has no trailing pixel. No more: the pack's eight
 ## French tabs must still end INSET clear of the page's corner.
 static func tab(chosen: bool, padding := 6) -> StyleBoxTexture:
-	var style := _kit("tab_selected" if chosen else "tab", padding)
+	var style := _piece("tab_selected" if chosen else "tab", padding)
 	style.content_margin_left += 2
 	style.content_margin_right += 3
 	return style
 
 
-## A button that is a tab (the pack's, the counter's): the kit's tab, lit
-## under the mouse, dimmed when it can't be chosen (PIX-388: it fell back
-## to the button's dark plank).
+## A button that is a tab (the pack's, the counter's): lit under the mouse,
+## dimmed when it can't be chosen (PIX-388: it fell back to the button's dark
+## plank).
 static func tab_button(button: Button, chosen: bool) -> void:
 	focus(button, chosen)
 	button.add_theme_stylebox_override("normal", tab(chosen))
-	button.add_theme_stylebox_override("hover", tab(true))
-	button.add_theme_stylebox_override("pressed", tab(true))
+	for state: String in ["hover", "pressed"]:
+		button.add_theme_stylebox_override(state, tab(true))
+		button.add_theme_color_override("font_%s_color" % state, plank_ink(true))
 	var dimmed := tab(false)
 	dimmed.modulate_color = Color(1, 1, 1, 0.55)
 	button.add_theme_stylebox_override("disabled", dimmed)
 
 
-## A small dark tag on a frame's edge (PIX-388): a tab's count, a skill
-## slot's key. 18 tall whatever it says, so it sits on the edge; its words,
-## whose line is taller than their letters, overhang it evenly.
+## A key's small cap on a frame's edge (PIX-388): a skill's key over its
+## stamp, a tab's count. 20 tall whatever it says, its words, whose line is
+## taller than their letters, on the face.
 static func tag(text: String) -> Panel:
 	var node := Panel.new()
-	node.add_theme_stylebox_override("panel", box(NIGHT, NIGHT, 2))
+	node.add_theme_stylebox_override("panel", _piece("cap"))
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var words := strong("", 12, CREAM)
+	var words := label("", 12, INK)
+	words.add_theme_font_override("font", title_font())
+	words.add_theme_font_size_override("font_size", 14)
 	words.name = "words"
 	# Already the player's: a key, a number, a word put through Text.t.
 	words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	words.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	words.offset_bottom = -3
 	words.grow_vertical = Control.GROW_DIRECTION_BOTH
 	node.add_child(words)
 	tag_text(node, text)
@@ -543,7 +546,7 @@ static func tag(text: String) -> Panel:
 static func tag_text(node: Panel, text: String) -> void:
 	var words := node.get_node("words") as Label
 	words.text = text
-	node.custom_minimum_size = Vector2(maxf(20.0, words.get_minimum_size().x + 8.0), 18.0)
+	node.custom_minimum_size = Vector2(ceilf(maxf(22.0, words.get_minimum_size().x + 10.0) / 2.0) * 2.0, 22.0)
 
 
 ## One of Shade's 16 px icons at 2x in a row too low for it (PIX-442): a
@@ -565,16 +568,16 @@ static func row_icon(texture: Texture2D, room := 24.0) -> Control:
 	return cell
 
 
-## A slot that holds an icon (PIX-385: what's worn): the
-## kit's wooden slot in its `colourway` ("" plain, "ready", "spent",
-## "focus", "fine" or "epic").
+## A slot that holds an icon (PIX-385: what's worn): a stamp, its ground and
+## frame in its `colourway` ("" plain, "ready", "spent", "focus", "fine" or
+## "epic"), the rare ones marked in their corners too.
 static func slot(colourway := "") -> StyleBoxTexture:
-	return _kit("slot_" + colourway if colourway != "" else "slot")
+	return _piece("slot_" + colourway if colourway != "" else "slot")
 
 
-## The boss bar's frame, the kit's (PIX-385).
+## A bar's frame, the boss's and the dock's (PIX-385): a tube held in brass.
 static func bar_frame() -> StyleBoxTexture:
-	return _kit("bar_frame")
+	return _piece("bar_frame")
 
 
 ## Clickable twins of key commands; keyboard focus stays with the screen.
@@ -592,14 +595,7 @@ static func button(text: String, action: Callable, key := "") -> Button:
 	node.focus_mode = Control.FOCUS_NONE
 	node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	sized(node, TEXT)
-	node.add_theme_color_override("font_color", plank_ink(false))
-	node.add_theme_color_override("font_hover_color", plank_ink(true))
-	node.add_theme_color_override("font_pressed_color", plank_ink(true))
-	node.add_theme_stylebox_override("normal", plank(false, 6))
-	node.add_theme_stylebox_override("hover", plank(true, 6))
-	# The kit's button sinks when pressed (PIX-385).
-	node.add_theme_stylebox_override("pressed", _kit("button_pressed", 6))
-	node.add_theme_stylebox_override("disabled", plank(false, 6, true))
+	focus(node, false)
 	node.add_theme_color_override("font_disabled_color", Color(FADED, 0.7))
 	node.pressed.connect(action)
 	if key != "":
@@ -612,8 +608,7 @@ static func button(text: String, action: Callable, key := "") -> Button:
 ## PLANK tall like every plank (PIX-388), the cap inside its face rather
 ## than growing the plank round it (a slim one, PIX-395).
 static func button_keyed(node: Button, key: String, text: String) -> void:
-	# The kit's frame is thick (PIX-385): the cap and words stand inside it.
-	var frame := _kit("button", 6)
+	var frame := plank(false, 6)
 	var sides := frame.content_margin_left + frame.content_margin_right
 	var row: HBoxContainer = node.get_node_or_null("keyed")
 	if row == null:
@@ -622,13 +617,13 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_theme_constant_override("separation", 8)
-		# The kit's face is 22 px between its trims (PIX-395): a slim cap.
+		# A plank's face is 22 px between its trims (PIX-395): a slim cap.
 		var cap := keycap("", true, true)
 		cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(cap)
 		var words := label("", TEXT, plank_ink(false))
 		words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		# Nunito's last letter has no trailing pixel (PIX-533): the words
+		# A smooth face's last letter has no trailing pixel (PIX-533): the words
 		# keep 3 px off the frame, as the cap's own edge keeps off it.
 		var tail := StyleBoxEmpty.new()
 		tail.content_margin_right = 3
@@ -640,8 +635,7 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 		row.offset_right = -frame.content_margin_right
 		node.draw.connect(func() -> void:
 			row.modulate.a = 0.6 if node.disabled else 1.0
-			# Held down, the kit's face drops a row (button_pressed's "drop")
-			# and the cap goes with it, or its outline stood on the trim.
+			# Held down, the label's face drops a row and the cap goes with it.
 			var drop := 1.0 if node.get_draw_mode() in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED] else 0.0
 			row.offset_top = drop
 			row.offset_bottom = drop)
@@ -653,27 +647,46 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 	node.custom_minimum_size = Vector2(row.get_combined_minimum_size().x + sides, PLANK)
 
 
-## A button with focus (the chosen tab or menu line): the kit's chosen
-## button, red, its words in rubric (PIX-385).
+## A button with focus (the chosen tab or menu line): a red ribbon, under
+## the mouse, pressed and (faded) when it can't be, so its words are always
+## the ones for its face.
 static func focus(button: Button, on := true) -> void:
 	button.set_meta("chosen", on)  # what play.py's `focus` reads (PlayBridge.chosen)
-	button.add_theme_stylebox_override("normal", _kit("button_chosen", 6) if on else plank(false, 6))
+	button.add_theme_stylebox_override("normal", _piece("button_chosen", 6) if on else plank(false, 6))
+	button.add_theme_stylebox_override("hover", _piece("button_chosen", 6) if on else plank(true, 6))
+	button.add_theme_stylebox_override("pressed", _piece("button_chosen_pressed" if on else "button_pressed", 6))
+	var off := _piece("button_chosen", 6) if on else plank(false, 6, true)
+	off.modulate_color = Color(1, 1, 1, 0.6 if on else 1.0)
+	button.add_theme_stylebox_override("disabled", off)
 	button.add_theme_color_override("font_color", plank_ink(on))
+	for state: String in ["font_hover_color", "font_pressed_color"]:
+		button.add_theme_color_override(state, plank_ink(true) if on else LAMP)
 	# A keyed plank's words are a label of their own (PIX-213): they light too.
 	var row := button.get_node_or_null("keyed")
 	if row != null:
 		(row.get_child(1) as Label).add_theme_color_override("font_color", plank_ink(on))
 
 
-## A wooden plank (buttons, the menu): GegX's button (PIX-385), `lit` under
-## the mouse or with focus, `dim` when it can't be pressed now.
+## A button's label, `lit` under the mouse, `dim` (pencilled) when it can't be
+## pressed now.
 static func plank(lit: bool, padding := 6, dim := false) -> StyleBoxTexture:
-	return _kit("button_disabled" if dim else "button_hover" if lit else "button", padding)
+	return _piece("button_disabled" if dim else "button_hover" if lit else "button", padding)
+
+
+## The courier's table by lamplight, drawn on `behind` for a screen's sheets
+## to lie on: the lit part under the layout, whose corner is `at`; past it, on
+## a screen of another shape, its bare boards, their lines carried on.
+static func lay_table(behind: Control, at: Vector2) -> void:
+	var boards := desk("boards")
+	var start := at - (at / boards.get_size()).ceil() * boards.get_size()
+	behind.draw.connect(func() -> void:
+		behind.draw_texture_rect(boards, Rect2(start, behind.size - start), true)
+		behind.draw_texture(desk("table"), at))
 
 
 ## The logo's arcade capitals, crisp, never smoothed: PIXELHEIM itself and
 ## nothing else (the title's name and the opening's; since PIX-534 the menu
-## and the story's title cards are Nunito).
+## and the story's title cards are Alegreya).
 static func logo_font() -> FontFile:
 	if _logo_font == null:
 		_logo_font = _pixel_font(load("res://assets/fonts/press-start-2p.woff2"), LOGO_PX)
@@ -751,54 +764,65 @@ static func heading(text: String, font_size: int, color: Color, at := Vector2.ZE
 
 
 ## What the HUD says over the world (PIX-194) - the next step, a message, a
-## line of the log - sits on one plate: the night's dark, a shade lighter at
-## its rim, stepped corners, on the UI's pixel grid. Words on it are cream,
-## a tag before them gold.
+## line of the log - is written on a strip torn off the book: ink on its paper,
+## a word before it on a red ribbon (plate_tag).
 static func plate(padding_x := 12) -> StyleBoxTexture:
-	var key := "plate" + dark().to_html()
-	if not _frames.has(key):
-		var art := Image.create(6, 6, false, Image.FORMAT_RGBA8)
-		art.fill(dark())
-		_ring(art, 0, Color(WOOD_DARK, 0.95), true)
-		_frames[key] = _texture(art)
-	var style := _style(_frames[key], 2, 0)
+	var style := _piece("strip")
 	style.content_margin_left = padding_x
 	style.content_margin_right = padding_x
-	style.content_margin_top = 3
-	style.content_margin_bottom = 5
 	return style
 
 
-## The dark the HUD's plates and slots lay over the world, its words legible
-## on them over anything, snow in the sun included; as dark on the desktop
-## app's linear canvas as in the browser (DesktopLook.veil).
-static func dark() -> Color:
-	return Color(NIGHT, DesktopLook.veil(0.82, DesktopLook.linear))
+## A sum's or a name's small paper tag over the world.
+static func paper_tag() -> StyleBoxTexture:
+	return _piece("tag")
 
 
-## A slot or a button of the HUD's, over the world: the plate's dark in a
-## one-pixel rim, brass when it is ready or under the mouse, and a dark line
-## round it (on the town's yellow ground brass alone went unseen).
-static func dark_slot(lit: bool, padding := 6) -> StyleBoxTexture:
-	var key := ("slot_lit" if lit else "slot") + dark().to_html()
-	if not _frames.has(key):
-		var art := Image.create(8, 8, false, Image.FORMAT_RGBA8)
-		art.fill(dark())
-		_ring(art, 0, NIGHT, true)
-		_ring(art, 1, BRASS if lit else WOOD_DARK, false)
-		_frames[key] = _texture(art)
-	return _style(_frames[key], 2, padding)
+## A title over the world: a card pinned on silk (Hud.card_plate).
+static func title_plate() -> StyleBoxTexture:
+	return _piece("title")
 
 
-## A plate's words: cream, the reading size.
+## A plate's words: ink, the reading size.
 static func plate_text(text: String) -> Label:
-	return label(text, reading(16), CREAM)
+	return label(text, reading(16), INK)
 
 
-## A plate's tag ("Next", "Quest accepted"): gold, bold, its words' size
-## (PIX-471: small beside large reading text).
+## A plate's tag ("Next", "Quest accepted"): white on a red ribbon sewn to the
+## strip's end, its words' size (PIX-471: small beside large reading text).
 static func plate_tag(text: String) -> Label:
-	return strong(text, reading(16), GOLD)
+	var tag := strong(text, reading(16), KEY_LIGHT)
+	tag.add_theme_stylebox_override("normal", _piece("ribbon"))
+	return tag
+
+
+## A strip with `tag`'s ribbon at its head and `words` after it, wrapping beside
+## it: the ribbon stays by their first line (PIX-683). Hidden, the words begin
+## where it did.
+static func told(tag: Label, words: Label) -> PanelContainer:
+	var strip := PanelContainer.new()
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := plate()
+	style.content_margin_top = 0
+	style.content_margin_bottom = 0
+	style.content_margin_left = 0
+	strip.add_theme_stylebox_override("panel", style)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 0)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.add_child(row)
+	tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(tag)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# As far from the strip's edges as the ribbon's own words.
+	var room := StyleBoxEmpty.new()
+	var ribbon := tag.get_theme_stylebox("normal")
+	room.content_margin_top = ribbon.content_margin_top
+	room.content_margin_bottom = ribbon.content_margin_bottom
+	words.add_theme_stylebox_override("normal", room)
+	row.add_child(words)
+	tag.visibility_changed.connect(func() -> void: style.content_margin_left = 0.0 if tag.visible else 14.0)
+	return strip
 
 
 ## The key a command answers to, as a keycap (PIX-193): "E", "Esc", "↑".
@@ -1027,13 +1051,13 @@ static func trend(up: bool) -> TextureRect:
 ## A screen's key footer from its hint line, "Esc  close      W/S  choose":
 ## commands apart by four spaces or more, each a key, two spaces, what it does.
 ## `centered` spreads it across the screen's middle (at.x is ignored). It
-## sits on the dark under the windows.
-static func footer(line: String, at: Vector2, centered := false) -> HBoxContainer:
+## sits on the dark under the windows, or on paper (plated_footer).
+static func footer(line: String, at: Vector2, centered := false, on_dark := true) -> HBoxContainer:
 	var pairs := []
 	for command in RegEx.create_from_string(" {4,}").sub(line.strip_edges(), "\t", true).split("\t"):
 		var cut := command.find("  ")
 		pairs.append_array([command.substr(0, cut).strip_edges(), command.substr(cut).strip_edges()] if cut > 0 else ["", command])
-	var row := hints(pairs, true)
+	var row := hints(pairs, on_dark)
 	row.position = at
 	# A longer language (PIX-195) mustn't run off the screen: once laid
 	# out, a footer too wide closes up its gaps, then slides left.
@@ -1075,7 +1099,7 @@ static func plated_footer(line: String, corner: Vector2) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", plate(10))
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(footer(line, Vector2.ZERO))
+	panel.add_child(footer(line, Vector2.ZERO, false, false))
 	panel.position = corner
 	panel.resized.connect(func() -> void: panel.position.x = corner.x - panel.size.x)
 	return panel

@@ -228,7 +228,7 @@ func test_a_legends_name_and_level_come_before_its_packs_tags() -> void:
 		foe.level_tag.visible = true
 	foes._process(0.0)
 	assert_true(legend.level_tag.visible, "her level kept")
-	assert_eq((legend.level_tag.get_child(0) as Label).text, Text.t("Lv %d") % Bestiary.level_of(fighter), "her own")
+	assert_eq((legend.level_tag.get_child(0) as Label).text, str(Bestiary.level_of(fighter)), "her own")
 	assert_true(plate.visible, "and her name")
 	assert_false(wolf.level_tag.visible, "the wolf's on her name hidden")
 	assert_false(goblin.level_tag.visible, "the goblin's on her body hidden")

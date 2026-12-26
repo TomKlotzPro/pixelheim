@@ -81,7 +81,7 @@ func test_a_map_smaller_than_the_view_stands_in_its_middle() -> void:
 func test_the_lowest_floor_of_a_cave_or_a_room_stands_over_the_dock() -> void:
 	# The dock as it stands on the 1280x720 canvas (HudDock.top, held to it by
 	# test_quiet_hud).
-	var dock := 636.0
+	var dock := 620.0
 	var half := 360.0 / CameraRig.ZOOM
 	var checked := 0
 	for file: String in DirAccess.get_files_at("res://assets/maps"):

@@ -1,0 +1,154 @@
+extends GutTest
+## The tents (TentArt): each drawn whole and by night within its outline,
+## one to each folk that camps and to each friend who sleeps in one, seen
+## through round a hero behind them, and lit from the evening until dawn, a
+## wild camp's only while its pack is up.
+
+## Who sleeps at each of the world's 38 camps.
+const CAMPS := {
+	"goblin": ["forest_2"],
+	"goblin_mine": ["mines_1", "mines_2", "mines_3"],
+	"orc": ["ash_1", "ash_2", "ash_3"],
+	"troll": ["deep_1", "deep_2", "deep_3"],
+	"grave": ["marsh_1", "marsh_2", "mire_1", "mire_2", "mire_3", "mire_4"],
+	"pirate": ["coast_2", "coast_4", "coast_captain"],
+	"bandit": ["greyhold_1", "greyhold_2", "greyhold_3", "greyhold_4", "greyhold_5"],
+	"yeti": ["frost_3", "frost_4"],
+	"traveller": ["ash_4", "forest_1", "forest_3", "marsh_3", "deep_4", "coast_1", "coast_3"],
+	"traveller_snow": ["frost_1", "frost_2", "road_1", "road_2", "road_3"],
+}
+const FRIENDS := ["sela", "mabel", "iva", "fair_teal", "fair_red"]
+const SIDE := 48
+
+var _steps: float
+var _slain: Array[String]
+
+
+func before_each() -> void:
+	_steps = GameState.world.steps
+	_slain = GameState.world.slain.duplicate()
+
+
+func after_each() -> void:
+	GameState.world.steps = _steps
+	GameState.world.slain = _slain
+
+
+func test_each_tent_is_drawn_whole_on_its_two_cells() -> void:
+	var names := CAMPS.keys() + FRIENDS
+	for name: String in names:
+		assert_false(TentArt.about(name).is_empty(), "%s in tents.json" % name)
+	assert_eq(TentArt._about.size(), names.size(), "and no tent nobody sleeps in")
+	for name: String in TentArt._about:
+		var day := (load(TentArt.ART % name) as Texture2D).get_image()
+		var lit := (load(TentArt.ART % (name + "_lit")) as Texture2D).get_image()
+		assert_eq([day.get_size(), lit.get_size()], [Vector2i(SIDE, SIDE), Vector2i(SIDE, SIDE)], name)
+		var inked := day.get_used_rect()
+		assert_eq(inked.end.y, SIDE, "%s stands on its ground line" % name)
+		assert_gt(inked.position.y, 0, "%s: its top not cut" % name)
+		var astray := 0
+		var shining := 0
+		for y in SIDE:
+			for x in SIDE:
+				if lit.get_pixel(x, y).a > 0.0:
+					shining += 1
+					astray += int(day.get_pixel(x, y).a == 0.0)
+		assert_eq(astray, 0, "%s: it shines within its outline" % name)
+		assert_gt(shining, 0, "%s: somebody is home" % name)
+		var facts := TentArt.about(name)
+		assert_lte((facts["flaps"] as Array).size(), 2, name)
+		for flap: Array in facts["flaps"]:
+			assert_true(Rect2i(0, 0, SIDE, SIDE).encloses(Rect2i(flap[0], flap[1], flap[2], flap[3])), "%s: its flap on its picture" % name)
+		assert_true(8 <= int(facts["door"][0]) and int(facts["door"][0]) < int(facts["door"][1]) and int(facts["door"][1]) < 40, "%s: its door on its cells" % name)
+		assert_between(int(facts["wide"]), 16, 32, "%s: its shadow no wider than its cells" % name)
+		assert_eq(int(facts["tall"]), SIDE - inked.position.y, "%s: as tall as it is drawn" % name)
+
+
+func test_who_sleeps_there_decides_the_tent() -> void:
+	var camped := {}
+	for spawn: Dictionary in Bestiary._data()["spawns"]:
+		var map := MapData.load_by_id(spawn["mapId"])
+		if map.style != "cave" and not Packs.of_the_night(spawn):
+			var tent := TentArt.of(Bestiary.species_of(spawn, map.region_at(Vector2i(spawn["x"], spawn["y"]))), map.id)
+			camped.get_or_add(tent, []).append(spawn["id"])
+	for tent: String in CAMPS:
+		var told: Array = CAMPS[tent].duplicate()
+		var found: Array = camped.get(tent, [])
+		told.sort()
+		found.sort()
+		assert_eq(found, told, "who sleeps in %s" % tent)
+	assert_eq(camped.size(), CAMPS.size(), "and nobody in another's")
+
+
+func test_a_tent_lights_with_the_evening_and_goes_out_with_its_pack() -> void:
+	var view := _view(MapData.load_by_id("deepwood"))
+	var lit := view.hut_glows.filter(func(glow: Node2D) -> bool: return glow.has_meta("spawn"))
+	var whose := {}
+	for glow: Node2D in lit:
+		whose[glow.get_meta("spawn")] = true
+	assert_eq(whose.keys(), ["deep_1", "deep_2", "deep_3", "deep_4"], "each camp shines")
+	GameState.world.slain.clear()
+	GameState.world.steps = 0.25 * DayNight.DAY_CYCLE_STEPS
+	view.set_night(false)
+	assert_false(lit.any(_shown), "none by day")
+	view.set_night(true)
+	assert_true(lit.all(_shown), "all by night")
+	GameState.world.slain.append("deep_2")
+	view.set_night(true)
+	assert_true(lit.all(func(glow: Node2D) -> bool: return glow.visible == (glow.get_meta("spawn") != "deep_2")), "the second's is dark, its pack down, and no other")
+	GameState.world.slain.clear()
+	view.set_night(true)
+	assert_true(lit.all(_shown), "and lit again with its pack back")
+	# No light of its own: a map's budget is as it was (PIX-221).
+	for glow: Node2D in lit:
+		assert_eq(glow.find_children("*", "PointLight2D", true, false).size() + int(glow.has_meta("light")), 0)
+
+
+## A hero behind a tent is seen through it, and one beside it takes no bite
+## of it: its cloth's origin, where the seeing through begins, is the top of
+## the cells it blocks.
+func test_a_tent_opens_round_a_hero_behind_it_not_beside_it() -> void:
+	var view := _view(MapData.load_by_id("saltmere"))
+	var seen := 0
+	for cell: Vector2i in view.camps:
+		if view.camps[cell]["kind"] != "camp":
+			continue
+		for sprite: Node in view.stand.find_children("*", "Sprite2D", true, false):
+			var cloth := sprite as Sprite2D
+			if cloth.offset == TentArt.AT and Vector2i(cloth.global_position / MapView.TILE) == cell:
+				seen += 1
+				assert_true((cloth.material as ShaderMaterial).get_shader_parameter("see"), "%s seen through" % cell)
+				assert_eq(cloth.global_position, Vector2(cell * MapView.TILE), "%s from the top of its cells" % cell)
+	assert_eq(seen, 10, "five tents and what shines of them")
+
+
+## Iva's on the Night of Bells: both its cells open, she and her patients
+## clear of it.
+func test_ivas_tent_leaves_her_room() -> void:
+	var view := _view(MapData.load_tiered("town", Town.projects_through(2), 1))
+	var heal := Bells.job("heal", ["settler_iva"], 2)
+	var cell := Bells.cell(heal["tent"])
+	var iva := Bells.cell(heal["at"])
+	for own: Vector2i in [cell, cell + Vector2i.RIGHT]:
+		assert_true(view.data.is_walkable(own) and not view.data.covered.has(own), "%s open for it" % own)
+	view.pitch_tent(cell)
+	for own: Vector2i in [cell, cell + Vector2i.RIGHT]:
+		assert_true(view.data.covered.has(own), "%s blocked" % own)
+		for job: Dictionary in Bells.all_jobs():
+			assert_ne(Bells.cell(job["at"]), own, "%s not in it" % job["who"])
+	var round := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].filter(func(step: Vector2i) -> bool: return view.data.is_walkable(iva + step) and not view.data.covered.has(iva + step))
+	assert_eq(round.size(), 4, "a hero reaches her from every side")
+
+
+func _shown(glow: Node2D) -> bool:
+	return glow.visible
+
+
+func _view(map: MapData) -> MapView:
+	var root: Node2D = add_child_autofree(Node2D.new())
+	var actors := Node2D.new()
+	root.add_child(actors)
+	var view := MapView.new(map, actors)
+	view.plan(map.spawn)
+	view.build(root)
+	return view

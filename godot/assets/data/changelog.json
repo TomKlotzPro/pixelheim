@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.482.0",
+      "date": "2026-12-26",
+      "codename": "By Lamplight",
+      "notes": [
+        "Every page you open now lies on the courier's lamplit desk: the pack, the shops, the journal, the bestiary, the bank, the bounties, the options, your saves, the rise in rank, and the first page of all, where the book learns whose it is",
+        "The opening is told in seven great paintings that move, and the title is a painting too",
+        "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour",
+        "Nights are worth a walk: a lamp, a fire, a window or your own lantern lays a pool of light on the ground and brings its colours back",
+        "Fifteen new tents, each one its sleepers' own: they light up at dusk and go dark once the camp is beaten",
+        "Every word is set in a new typeface cut for books, and while the world loads the painting of your chapter waits under a storm lantern"
+      ]
+    },
+    {
       "version": "0.481.0",
       "date": "2026-12-25",
       "codename": "The Courier's Book",

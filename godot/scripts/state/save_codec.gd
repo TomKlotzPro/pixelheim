@@ -45,7 +45,7 @@ const SKILLS := {"skillDock": "dock", "beyond": "beyond", "forgot": "forgot", "p
 ## (town); anything else in it rides along in town.invested.
 const INVESTED := {"savings": "bank", "tills": "tills", "expansions": "expansions", "venture": "venture"}
 ## The quest records: the state's key -> the file's (quests).
-const RECORDS := {"tracked": "tracked", "deeds": "deeds", "firsts": "firsts", "crafted": "crafted", "hunted": "named", "met": "met", "tricks": "tricks"}
+const RECORDS := {"tracked": "tracked", "deeds": "deeds", "firsts": "firsts", "crafted": "crafted", "hunted": "named", "met": "met", "tricks": "tricks", "felled": "felled"}
 ## What `well_typed` asks of a state's fields (PIX-504): a Variant.Type, NUMBER
 ## (an int or a float), [a shape] (an Array of it), {"*": a shape} (a
 ## Dictionary of it) or {key: shape} (a Dictionary whose keys, where it has
@@ -65,7 +65,7 @@ const SHAPE := {
 	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER},
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
-	"met": TYPE_DICTIONARY, "tricks": TEXTS, "worldSteps": NUMBER,
+	"met": TYPE_DICTIONARY, "tricks": TEXTS, "felled": COUNTS, "worldSteps": NUMBER,
 	"investments": {"savings": TYPE_DICTIONARY, "tills": {"*": TYPE_DICTIONARY}, "expansions": TEXTS},
 	"world": {
 		"position": {"mapId": TYPE_STRING, "x": NUMBER, "y": NUMBER, "facing": TYPE_STRING},
@@ -246,10 +246,7 @@ static func card(state: Dictionary) -> Dictionary:
 
 ## The chapter a state is in (the card's).
 static func chapter_of(state: Dictionary) -> int:
-	if int(state.get("prologue", 0)) > 0:
-		return 0
-	var next := MainQuest.next_step(ProgressionState.from_dict(state), SettlementState.from_dict(state))
-	return int(next["chapter_number"]) if not next.is_empty() else MainQuest.chapters().size() + 1
+	return MainQuest.chapter_at(ProgressionState.from_dict(state), SettlementState.from_dict(state))
 
 
 ## The state a file holds, normalized; {} for anything but a v5 file with a

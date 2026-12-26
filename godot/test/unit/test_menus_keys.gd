@@ -178,20 +178,21 @@ func test_a_long_card_pages_by_the_stick_and_the_footer_wears_the_hands_caps() -
 func test_large_reading_text_grows_every_reading_text() -> void:
 	GameState.settings.large_text = true
 	var counter := _counter("Buy")
-	for label: Label in [counter.detail, counter.card_extra, counter.status]:
-		assert_eq(label.get_theme_font_size("font_size"), UiStyle.BIG, "the counter's card, every line of it, and its line under it (PIX-639)")
+	assert_gte(counter.about.get_theme_font_size("font_size"), 24, "the counter's card")
+	assert_gte((counter.sheet("says").get_node("said") as Label).get_theme_font_size("font_size"), 20, "and what its keeper says (PIX-639)")
 	counter.close()
 	# PIX-657: PIX-639 grew the counter's line under its card alone; the
 	# ledgers' (the projects board, the bounty board, the bank, the house)
 	# kept their small one under their grown cards.
 	for ledger: LedgerScreen in [TownHallScreen.new(), BountyScreen.new()]:
 		_open(ledger)
-		for label: Label in [ledger.info, ledger.status]:
-			assert_eq(label.get_theme_font_size("font_size"), UiStyle.BIG, "%s: its card and the line under it" % ledger.get_script().get_global_name())
+		ledger.status.text = "Funded."
+		ledger._tell()
+		for label: Label in [ledger.info, ledger.sheet("news").find_children("*", "Label", true, false)[0]]:
+			assert_gte(label.get_theme_font_size("font_size"), 24, "%s: what it tells and its slip" % ledger.get_script().get_global_name())
 		ledger.close()
 	var pack := _open(InventoryScreen.new()) as InventoryScreen
-	assert_eq(pack.about.get_theme_font_size("font_size"), UiStyle.BIG, "the pack's description")
-	assert_lt(pack.scroll.size.y, InventoryScreen.LIST.y, "its list gives it the room")
+	assert_gte(pack.about.get_theme_font_size("font_size"), 24, "the pack's description")
 	pack.close()
 	GameState.progression.quests.merge({"slime_trouble": {"progress": 2, "done": false}})
 	var journal := _open(JournalScreen.new()) as JournalScreen
@@ -260,9 +261,9 @@ func test_after_a_sale_e_buys_the_row_left_chosen() -> void:
 	assert_eq(counter.rows[0]["tag"], "sold", "the buy-back row over the goods")
 	assert_eq(counter.selected, 4, "a row down, with the thing")
 	assert_eq(counter.rows[counter.selected]["key"], chosen["key"], "the thing chosen before the sale")
-	var lit: Array = counter.lists[0].get_children().filter(func(row: PanelContainer) -> bool:
-		return (row.get_theme_stylebox("panel") as StyleBoxTexture).texture == (UiStyle.box(UiStyle.CARD, UiStyle.LAMP, 8) as StyleBoxTexture).texture)
-	assert_eq(lit, [counter.lists[0].get_child(4)], "and it is the row drawn chosen")
+	var lit := counter.sheet("shelves").get_children().filter(func(node: Node) -> bool:
+		return node is Label and (node as Label).text.replace("\n", " ") == chosen["label"] and (node as Label).get_theme_color("font_color") == UiStyle.LAMP)
+	assert_eq(lit.size(), 1, "and it is the good drawn chosen")
 	var gold := GameState.pack.gold
 	counter._command(_action("interact")).call()
 	assert_eq(GameState.pack.gold, gold - int(chosen["cost"]), "E buys it, at its price")
@@ -338,17 +339,16 @@ func test_the_pack_compares_a_piece_at_a_glance() -> void:
 	GameState.upkeep.equip(worn["uid"])
 	var pack := _open(InventoryScreen.new()) as InventoryScreen
 	var row_of := func(piece: Dictionary) -> int: return pack.rows.find_custom(func(row: Dictionary) -> bool: return row["kind"] == "gear" and row["piece"]["uid"] == piece["uid"])
-	var mark := func(piece: Dictionary) -> Array:
-		return pack.list.get_child(row_of.call(piece)).find_children("*", "HBoxContainer", true, false).filter(func(node: Node) -> bool: return node.has_meta("verdict")).map(func(node: Node) -> String: return node.get_meta("verdict"))
-	assert_eq(mark.call(better), ["better"])
-	assert_eq(mark.call(worse), ["worse"])
-	assert_eq(mark.call(worn), [], "worn: EQUIPPED")
+	var mark := func(piece: Dictionary) -> String: return pack.verdict_mark(pack.rows[row_of.call(piece)])
+	assert_eq(mark.call(better), "better")
+	assert_eq(mark.call(worse), "worse")
+	assert_eq(mark.call(worn), "postmark", "worn: stamped")
 	pack._select(row_of.call(better))
-	assert_true(pack.against.visible)
-	assert_eq(pack.against.get_child_count(), 1, "only what changes: the strength")
-	assert_true("+2" in _says(pack.against.get_child(0)))
+	var numbers: Array = pack._card(pack.rows[pack.selected])["numbers"]
+	assert_eq(numbers.map(func(one: Dictionary) -> String: return one["then"]), ["+2"], "only what changes: the strength")
+	assert_has(_says(pack.sheet("card")), "+2", "on the card")
 	pack._select(row_of.call(worn))
-	assert_false(pack.against.visible, "nothing to set it against")
+	assert_does_not_have(_says(pack.sheet("card")), "+2", "nothing to set it against")
 
 
 ## PIX-569: with Talk / interact on R the pack's footer read "R equip / use
@@ -360,9 +360,9 @@ func test_talk_bound_to_r_leaves_the_pack_its_sort() -> void:
 	Controls.apply(GameState.settings.bindings)
 	var pack := _open(InventoryScreen.new()) as InventoryScreen
 	await wait_process_frames(3)
+	assert_has(_says(pack.sheet("order")), "E", "sort under E, over the list")
 	var says := _says(pack.footer)
-	assert_eq(says[says.find("sort") - 1], "E", "sort under E")
-	assert_eq(says[says.find("equip / use") - 1], "R", "equip / use under R")
+	assert_eq(says[says.find("take it off") - 1], "R", "what E does, under R")
 	var press := func(key: Key) -> Callable:
 		var event := InputEventKey.new()
 		event.physical_keycode = key
@@ -408,7 +408,7 @@ func test_every_fixture_has_a_page_beside_its_list() -> void:
 		var fixture := HomeScreen.new()
 		fixture.mode = mode
 		_open(fixture)
-		assert_true(fixture.info_card.visible, "the %s's page beside its list" % mode)
+		assert_ne(fixture.info.text, "", "the %s's page beside its list" % mode)
 
 
 ## PIX-572: the workbench lists two ways to a Greater Healing Potion under
@@ -464,13 +464,14 @@ func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
 	pack.tab = InventoryScreen.TABS.size() - 1
 	_open(pack)
 	assert_eq(String(InventoryScreen.TABS[pack.tab][0]), "craft")
-	for word: String in ["equip / use", "drop", "drop all", "sort", "travel"]:
-		assert_does_not_have(_says(pack.footer), word, "the guide, in town: nothing for E, X, Z or R")
+	for word: String in ["put it on", "drop", "drop all", "travel"]:
+		assert_does_not_have(_says(pack.footer), word, "the guide, in town: nothing for E, X or Z")
+	assert_does_not_have(_says(pack.sheet("order")), "R", "nor to sort")
 	pack._select(1)
 	var recipe := _says(pack.footer)
-	assert_eq(pack._primary_label(pack.rows[1]), "", "away from its station the row offers no E")
-	assert_does_not_have(recipe, "craft", "nor does the footer: E only says where it's made")
-	assert_does_not_have(recipe, "equip / use")
+	assert_eq(pack._verb(pack.rows[1]), "", "away from its station the row offers no E")
+	assert_does_not_have(recipe, "craft it", "nor does the footer: E only says where it's made")
+	assert_does_not_have(recipe, "put it on")
 	assert_does_not_have(recipe, "drop")
 	# At the house's workbench, with what the first recipe takes.
 	var map_id := GameState.world.map_id
@@ -482,30 +483,40 @@ func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
 	assert_gt(at, 0, "a recipe of a trade's first level")
 	GameState.pack.items.merge(pack.rows[at]["entry"]["needs"], true)
 	pack._select(at)
-	assert_ne(pack._primary_label(pack.rows[at]), "", "there the row says E crafts")
-	assert_has(_says(pack.footer), "craft", "and so does the footer")
+	assert_ne(pack._verb(pack.rows[at]), "", "there the row says E crafts")
+	assert_has(_says(pack.footer), "craft it", "and so does the footer")
 	GameState.world.map_id = map_id
 	pack._switch(0)
+	GameState.pack.items["potion_hp"] = 3
+	pack._refresh()
+	pack._select(pack.rows.find_custom(func(row: Dictionary) -> bool: return row["item_id"] == "potion_hp"))
 	# Laid out: the description's window knows whether its words run long.
 	await wait_process_frames(3)
-	for word: String in ["equip / use", "drop", "drop all", "sort"]:
+	for word: String in ["use", "drop", "drop all"]:
 		assert_has(_says(pack.footer), word, "the pack's own keys on what it holds")
+	assert_has(_says(pack.sheet("order")), "R", "and the sort's over the list")
 
 
-func test_the_pack_gives_sorts_place_to_the_page_keys() -> void:
+## The page keys come before the pack's others, and the line still keeps on
+## the desk, in either language.
+func test_the_packs_keys_keep_on_the_desk() -> void:
 	GameState.settings.large_text = true
-	var pack := _open(InventoryScreen.new()) as InventoryScreen
-	await wait_process_frames(3)
-	assert_has(_says(pack.footer), "sort")
-	Layout.read(pack.reader, " ".join(range(200).map(func(_at: int) -> String: return "words")), 3)
-	await wait_process_frames(3)
-	assert_true(Layout.runs_long(pack.reader), "a description past three lines of the big type")
-	var paged := _says(pack.footer)
-	assert_has(paged, "read", "the page keys")
-	assert_does_not_have(paged, "sort", "in the place of R's sort, not on top of the pack's eight")
-	assert_has(paged, "drop all", "every key of the row still")
-	assert_lte(pack.footer.get_combined_minimum_size().x, 1280.0, "and the line needs no closing up")
-	assert_eq(Layout.footer_for(pack.reader, "A  one      B  two"), Layout.paged_footer("A  one      B  two"), "a screen with no shorter line keeps its own")
+	GameState.pack.items["potion_hp"] = 3
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		var pack := _open(InventoryScreen.new()) as InventoryScreen
+		pack._select(pack.rows.find_custom(func(row: Dictionary) -> bool: return row["item_id"] == "potion_hp"))
+		Layout.read(pack.reader, " ".join(range(200).map(func(_at: int) -> String: return "words")), 3)
+		await wait_process_frames(3)
+		assert_true(Layout.runs_long(pack.reader), "a description past its lines of the big type")
+		var paged := _says(pack.footer)
+		assert_has(paged, Text.t("read"), "the page keys")
+		assert_has(paged, "drop all", "every key of the row still")
+		var room := pack.footer.get_global_rect()
+		assert_gte(room.position.x, 16.0, language)
+		assert_lte(room.end.x, Touch.DESIGN.x - 16.0, "%s: on the desk" % language)
+		assert_eq(Layout.footer_for(pack.reader, "A  one      B  two"), Layout.paged_footer("A  one      B  two"), "a screen with no shorter line keeps its own")
+		pack.close()
 
 
 func test_a_footer_closed_up_stands_in_the_canvas() -> void:
@@ -573,7 +584,7 @@ func test_the_weapon_tag_is_ink_on_the_page_and_whole() -> void:
 	assert_gte(tag.size.x, Layout.words_width(tag), "every letter of it")
 
 
-func test_a_saves_footer_follows_what_the_slot_holds() -> void:
+func test_a_saves_pages_keys_follow_what_the_slot_holds() -> void:
 	GameState.slots = SaveSlots.new(DIR)
 	GameState.slot = GameState.NO_SLOT
 	var game: Node = autofree(GameStateScript.new())
@@ -582,21 +593,24 @@ func test_a_saves_footer_follows_what_the_slot_holds() -> void:
 	GameState.slots.write(2, game.to_dict())
 	var saves := _open(SavesScreen.new()) as SavesScreen
 	saves._select(0)
-	for word: String in ["continue", "duplicate", "delete", "copy", "paste"]:
-		assert_has(_says(saves.footer), word, "a hero's slot")
+	for word: String in ["duplicate", "delete", "copy", "paste"]:
+		assert_has(_says(saves._acts), word, "a hero's slot")
+	assert_true(saves.begin.visible, "and the ribbon plays them")
 	saves._select(2)
-	var empty := _says(saves.footer)
+	var empty := _says(saves._acts)
 	assert_has(empty, "paste", "an empty slot takes a code")
-	for word: String in ["continue", "duplicate", "delete", "copy", "bring back"]:
+	for word: String in ["duplicate", "delete", "copy", "bring back"]:
 		assert_does_not_have(empty, word, "and nothing else")
+	assert_false(saves.begin.visible, "no one to play")
 	saves._select(1)
 	saves._delete()
 	saves._delete()
-	var deleted := _says(saves.footer)
+	var deleted := _says(saves._acts)
 	assert_has(deleted, "bring back", "R, while the deleted hero waits")
 	assert_has(deleted, "R")
 	saves._restore()
-	assert_has(_says(saves.footer), "continue", "back, a hero's keys again")
+	assert_has(_says(saves._acts), "duplicate", "back, a hero's keys again")
+	assert_true(saves.begin.visible)
 
 
 func test_from_the_title_the_last_hero_is_last_played_and_e_on_another_plays_at_once() -> void:
@@ -611,16 +625,17 @@ func test_from_the_title_the_last_hero_is_last_played_and_e_on_another_plays_at_
 	GameState.title_seen = false
 	var saves := _open(QuietSaves.new()) as QuietSaves
 	var words := _says(saves)
-	assert_has(words, "Last played", "no one plays yet")
-	assert_does_not_have(words, "Playing")
+	assert_has(words, "bookmark: last played", "no one plays yet")
+	assert_does_not_have(words, "bookmark: playing")
 	saves._select(0)
 	saves._delete()
 	assert_eq(saves.said, "ask")
 	assert_false("go back to the title" in saves.status.text, "already there")
 	saves._keep()
+	saves.close()
 	GameState.title_seen = true
-	saves._draw()
-	assert_has(_says(saves), "Playing", "over the world, the hero in hand plays")
+	saves = _open(QuietSaves.new()) as QuietSaves
+	assert_has(_says(saves), "bookmark: playing", "over the world, the hero in hand plays")
 	saves._delete()
 	assert_string_contains(saves.status.text, "You'll go back to the title.")
 	saves._keep()
@@ -672,7 +687,8 @@ func test_options_say_what_each_tab_and_row_does() -> void:
 		for tab in OptionsScreen.TABS.size():
 			assert_eq(options.help.text, Text.t(OptionsScreen.TAB_HELP[tab]), "%s: on the tabs, what the tab holds" % OptionsScreen.TABS[tab])
 			await wait_process_frames(2)
-			assert_true(Rect2(OptionsScreen.PAGE.position, OptionsScreen.PAGE.size).grow(-UiStyle.INSET).encloses(options.help.get_global_rect()), "%s%s: the tab's line inside the page" % [OptionsScreen.TABS[tab], " large, in French" if wide else ""])
+			var room := Book.box(options.marks["help"]["box"])
+			assert_true(room.encloses(options.help.get_global_rect()), "%s%s: the tab's line in its place" % [OptionsScreen.TABS[tab], " large, in French" if wide else ""])
 			for at in options.rows_of(tab).size():
 				options._command(_action(&"move_down")).call()
 				var row := _chosen(options)
@@ -685,10 +701,7 @@ func test_options_say_what_each_tab_and_row_does() -> void:
 					assert_false(said.has(line), "%s: a line of its own" % row["label"])
 					said[line] = true
 				await wait_process_frames(2)
-				var page := Rect2(OptionsScreen.PAGE.position, OptionsScreen.PAGE.size).grow(-UiStyle.INSET)
-				assert_true(page.encloses(options.help.get_global_rect()), "%s%s: the line inside the page, %s" % [row["label"], " large, in French" if wide else "", options.help.get_global_rect()])
-				var word := options.columns[0].get_child(0).get_child(0).get_child(0) as Label
-				assert_eq(options.help.get_global_rect().position.x, word.get_global_rect().position.x, "%s: the line flush with the rows' words" % row["label"])
+				assert_true(room.encloses(options.help.get_global_rect()), "%s%s: the line in its place, %s" % [row["label"], " large, in French" if wide else "", options.help.get_global_rect()])
 			options.turn(1)
 	GameState.settings.large_text = large
 	Text.apply(language)
@@ -709,7 +722,10 @@ func test_options_open_on_their_tabs_and_the_rows_lead_back_to_them() -> void:
 	var seen: Array[String] = []
 	for turn in OptionsScreen.TABS.size():
 		seen.append(OptionsScreen.TABS[options.tab])
-		assert_eq(options.columns[1].visible, seen[-1] == "Controls", "%s: the keys alone fill both columns" % seen[-1])
+		var across := {}
+		for row: Control in options.sheet("rows").get_children():
+			across[row.position.x] = true
+		assert_eq(across.size(), 2 if seen[-1] == "Controls" else 1, "%s: the keys alone fill two columns" % seen[-1])
 		options._command(_action(&"move_right")).call()
 	assert_eq(seen, ["Sound", "Display", "Access", "Controls"])
 	assert_eq(options.tab, 0, "round to the first")
@@ -754,7 +770,7 @@ func test_on_a_key_row_left_and_right_cross_columns_and_only_e_rebinds() -> void
 	options = _options("Move up")
 	options._command(_action(&"interact")).call()
 	assert_eq(options.listening, "move_up", "E arms it")
-	assert_true(options.waiting_footer.visible and not options.footer.visible)
+	assert_has(_says(options.footer), "Press the new key")
 
 
 func test_e_leaves_a_volume_alone_and_flips_a_switch() -> void:
@@ -805,10 +821,8 @@ func test_french_names_the_named_keys() -> void:
 	assert_gt(cap._dipped, 0.0, "the cap still dips under its key")
 	Controls.pad = true
 	assert_eq(Controls.shown("Esc"), "B")
-	# What's worn reads the same in the pack and at the forge, and agrees
-	# with any piece: « Épée rouillée » was « ÉQUIPÉ », « (porté) ».
-	assert_eq(Text.t("EQUIPPED").to_lower(), Text.t("  (worn)").strip_edges().trim_prefix("(").trim_suffix(")"))
-	assert_eq(Text.t("EQUIPPED"), "SUR VOUS")
+	# What's worn agrees with any piece: « Épée rouillée » was « (porté) ».
+	assert_eq(Text.t("  (worn)").strip_edges(), "(sur vous)")
 	Text.apply("en")
 
 
@@ -834,9 +848,9 @@ func test_the_counters_footer_names_only_live_keys() -> void:
 	assert_has(says, "close")
 
 
-## W from the first row is the last, as the pack's Craft tab turns; the
-## word about the row left goes with it; a list ends on a whole row.
-func test_a_counters_list_turns_ends_whole_and_forgets_the_row_left() -> void:
+## W from the first board is the last, as the pack's Craft tab turns, and
+## its page of the shelves; the word about the thing left goes with it.
+func test_a_counters_shelves_turn_and_forget_the_thing_left() -> void:
 	# The City's Odo, his goods more than his page holds (PIX-628: the
 	# furniture that filled it went).
 	GameState.settlement.town_tier = Town.MAX_TIER
@@ -845,22 +859,13 @@ func test_a_counters_list_turns_ends_whole_and_forgets_the_row_left() -> void:
 	assert_eq(counter.selected, 0, "the first key only chooses")
 	counter.status.text = "Still missing: 1 × Marsh Reed."
 	counter._command(_action(&"move_up")).call()
-	assert_eq(counter.selected, counter.rows.size() - 1, "up from the first is the last")
-	assert_eq(counter.status.text, "", "what was said of the row left is gone")
-	await wait_process_frames(3)
-	var rows_step := (counter.lists[0].get_child(0) as Control).size.y + counter.lists[0].get_theme_constant("separation")
-	assert_gt(counter.scrolls[0].scroll_vertical, 0, "the last row scrolled into sight")
-	assert_almost_eq(fmod(counter.scrolls[0].scroll_vertical, rows_step), 0.0, 0.01, "with a whole row at the top")
+	var goods := int(counter.marks["shelves"]["goods"])
+	assert_eq(counter.shelf, (counter.rows.size() - 1) / goods, "up from the first board is the last page")
+	assert_eq(counter.selected, ShopScreen.toward(0, Vector2i.UP, counter.rows.size(), goods, 4), "its last board")
+	assert_eq(counter.status.text, "", "what was said of the thing left is gone")
 	counter._command(_action(&"move_down")).call()
 	assert_eq(counter.selected, 0, "and down from the last the first")
-	await wait_process_frames(3)
-	for side in 2:
-		var list := counter.lists[side]
-		var step := (list.get_child(0) as Control).size.y + list.get_theme_constant("separation")
-		if side == 0:
-			assert_gt(list.size.y, counter.scrolls[side].size.y, "the goods: more rows than the page shows")
-		if list.size.y > ShopScreen.GOODS.size.y - ShopScreen.HEADED - ShopScreen.INSET:
-			assert_almost_eq(fmod(counter.scrolls[side].size.y + list.get_theme_constant("separation"), step), 0.0, 0.01, "side %d ends on a whole row" % side)
+	assert_eq(counter.shelf, 0)
 	# Four of ten herbs are junk, in plain words.
 	counter.switch(1)
 	var herbs: Dictionary = counter.rows[counter.rows.find_custom(func(row: Dictionary) -> bool: return row.get("stack", "") == "forest_herb")]
@@ -887,9 +892,10 @@ func test_two_recipes_for_one_thing_are_told_apart() -> void:
 	var lacking := counter.rows.find_custom(func(row: Dictionary) -> bool: return not row["enabled"])
 	counter._select(lacking)
 	counter._act()
-	assert_true(counter.status.visible and counter.status.text != "", "said at once: %s" % counter.status.text)
+	assert_ne(counter.status.text, "", "said at once")
+	assert_eq((counter.sheet("says").get_node("said") as Label).text, Text.t(counter.status.text), "by the keeper")
 	counter._select(lacking + 1)
-	assert_false(counter.status.visible, "gone from the next card")
+	assert_eq(counter.status.text, "", "gone from the next card")
 
 
 ## PIX-657: E on a piece tempered to its cap said « Not possible right
@@ -979,29 +985,21 @@ func test_the_words_agree_with_the_rules_and_the_place() -> void:
 # ---- PIX-576: the pack's list ends on a whole row --------------------------------------
 
 ## At normal size the pack's window was six rows and a half: the seventh
-## (« Potion de soin x2 ») was cut through its name. By the rows' real
-## height, at both sizes of reading text.
+## (« Potion de soin x2 ») was cut through its name. At both sizes of reading
+## text it shows whole rows alone, over its card, the chosen one among them.
 func test_the_packs_list_ends_on_a_whole_row() -> void:
 	for id: String in ["potion_hp", "potion_mp", "greater_potion", "elixir", "antidote", "ember_salve", "stamina_draught", "dragon_tonic", "troll_salve"]:
 		GameState.pack.items[id] = 2
 	for large: bool in [false, true]:
 		GameState.settings.large_text = large
 		var pack := _open(InventoryScreen.new()) as InventoryScreen
-		await wait_process_frames(2)
-		assert_gt(pack.list.get_child_count(), 7, "more rows than the window holds")
-		var gap := pack.list.get_theme_constant("separation")
-		var pitch := (pack.list.get_child(0) as Control).size.y + gap
-		var rows := (pack.scroll.size.y + gap) / pitch
-		assert_eq(rows, roundf(rows), "large %s: %s rows of %s in a window of %s" % [large, rows, pitch, pack.scroll.size.y])
-		# Scrolled mid-list, the window still starts on a row's top (it
-		# settled 4 px into it, the gap after the chosen row counted in).
-		assert_gt(pack.list.get_child_count(), int(rows) + 2, "a middle to scroll to")
-		for step in int(rows) + 1:
+		var shown := func() -> Array: return pack.sheet("list").get_children().filter(func(row: Node) -> bool: return row.has_meta("row"))
+		for step in pack.rows.size() + 1:
+			var rows: Array = shown.call()
+			assert_eq(rows.size(), int(pack.marks["list"]["rows"]), "large %s: only what the page has room for" % large)
+			assert_has(rows.map(func(row: Control) -> int: return row.get_meta("row")), pack.selected, "large %s: the chosen one in sight" % large)
+			assert_lte((rows[-1] as Control).get_rect().end.y, float(pack.marks["card"]["box"][1]) * Book.PX, "large %s: over the card" % large)
 			pack._command(_action(&"move_down")).call()
-		await wait_process_frames(2)
-		assert_gt(pack.scroll.scroll_vertical, 0, "large %s: scrolled" % large)
-		assert_lt(pack.selected, pack.list.get_child_count() - 1, "large %s: not at the list's end" % large)
-		assert_eq(pack.scroll.scroll_vertical % int(pitch), 0, "large %s: scrolled %s, rows of %s" % [large, pack.scroll.scroll_vertical, pitch])
 		pack.close()
 
 

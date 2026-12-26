@@ -121,9 +121,9 @@ func _build() -> void:
 	# The dawn keeps the HUD (its sky is the HUD's): the keys stand under the
 	# clock and the quill, not on them (PIX-346).
 	# The pan takes no press but Esc, and says so: "next" comes with the talk.
-	_keys_pan = UiStyle.plated_footer("Esc  skip", Vector2(1256, 56))
+	_keys_pan = UiStyle.plated_footer("Esc  skip", Vector2(1256, Hud.UNDER_CLOCK))
 	add_child(_keys_pan)
-	_keys_talk = UiStyle.plated_footer("{key:interact}  next      Esc  skip", Vector2(1256, 56))
+	_keys_talk = UiStyle.plated_footer("{key:interact}  next      Esc  skip", Vector2(1256, Hud.UNDER_CLOCK))
 	_keys_talk.visible = false
 	add_child(_keys_talk)
 

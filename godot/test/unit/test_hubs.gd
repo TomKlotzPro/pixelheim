@@ -109,7 +109,7 @@ func test_a_hub_grows_a_step_at_each_mark_a_later_piece_in_place_of_the_one_befo
 	assert_eq(arts, ["lighthouse_dark", "lighthouse_glass", "lighthouse"] as Array[String], "mended, glazed in sea glass, lit")
 	assert_true(Hubs.dressing("saltmere", GameState.post).any(func(entry: Dictionary) -> bool: return entry["art"] == "lighthouse" and entry.get("lit", false)), "lit, it burns at night")
 	_carried("greyhold", 7)
-	assert_eq(Hubs.dressing("greyhold", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["sutler_tent", "market_stall", "market_stall_blue"],
+	assert_eq(Hubs.dressing("greyhold", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["mabel", "market_stall", "market_stall_blue"],
 		"Mabel's tent, a stall beside it, then a second: a market")
 	_carried("blackiron", 7)
 	assert_eq(Hubs.dressing("blackiron", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["cart", "keg", "box", "ore", "ore_stall", "lamp_post"],
@@ -234,7 +234,7 @@ func test_hub_art_is_drawn_on_the_grid_in_shade_s_inks() -> void:
 	for place: String in Hubs.places():
 		for grown: Dictionary in Hubs.steps(place):
 			for piece: Dictionary in grown["pieces"]:
-				assert_true(HamletArt.PIECES.has(piece["art"]) or HubArt.PIECES.has(piece["art"]), "%s: %s is drawn" % [place, piece["art"]])
+				assert_true(HamletArt.PIECES.has(piece["art"]) or HubArt.PIECES.has(piece["art"]) or not TentArt.about(piece["art"]).is_empty(), "%s: %s is drawn" % [place, piece["art"]])
 				if piece.get("lit", false):
 					var burns := (HamletArt.shine(piece["art"]) as ImageTexture).get_image().get_used_rect()
 					assert_gt(burns.get_area(), 0, "%s: something burns in %s at night" % [place, piece["art"]])

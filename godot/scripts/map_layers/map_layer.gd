@@ -64,35 +64,28 @@ static func see_through(sprite: Sprite2D) -> void:
 ## as before; a line's wash under its rope (HamletArt.washing: the rows
 ## its rope is tied at held, its sag's lowest hardly moved); a net hung on
 ## a wall; a banner two tiles tall (its lower tile
-## `from_row` 16); a camp tent's door flap (HamletArt's "camp_tent": its dark
-## doorway and the cloth either side of it). Since PIX-581 every tent's
-## flap and the drying rack's nets too: the sutler's tent (HubArt's, Sela's
-## on the burnt square and Mabel's at Greyhold) down to the wares in its
-## doorway, they and the stitches either side held still (an edge pixel of
-## a part is drawn again as it moves); Shade's one-tile tent (Iva's on the
-## Night of Bells) round its door; the rack's two nets
-## under its rail, each on its own, its posts held.
+## `from_row` 16); since PIX-581 the drying rack's nets too, two
+## under its rail, each on its own, its posts held (an edge pixel of a part
+## is drawn again as it moves). A tent's flaps are its own (TentArt.pitch).
 const SWAY_REEDS := {"see": true, "reach": 2.0, "span": 20.0}
 const SWAY_WASH := {"hung": true, "reach": 1.5, "span": 5.0, "part": Rect2(0, 5, 256, 11)}
 const SWAY_NET := {"hung": true, "reach": 1.5, "span": 12.0, "part": Rect2(3, 3, 10, 11)}
 const SWAY_BANNER := {"hung": true, "reach": 2.0, "span": 28.0}
-const SWAY_FLAP := {"hung": true, "reach": 1.5, "span": 13.0, "part": Rect2(11, 12, 10, 13)}
-const SWAY_PAVILION := {"hung": true, "reach": 1.5, "span": 9.0, "part": Rect2(12, 12, 8, 9)}
-const SWAY_TENT := {"hung": true, "reach": 1.5, "span": 6.0, "part": Rect2(5, 9, 6, 6)}
 const SWAY_RACK := {"hung": true, "reach": 1.5, "span": 9.0, "part": Rect2(4, 5, 10, 9), "part_too": Rect2(16, 5, 13, 9)}
 ## The pieces drawn by name that move, and how (HamletArt's and HubArt's).
-const SWAY_ART := {"wall_net": SWAY_NET, "nets": SWAY_RACK, "sutler_tent": SWAY_PAVILION}
+const SWAY_ART := {"wall_net": SWAY_NET, "nets": SWAY_RACK}
 
 static var _sways := {}
 
 ## `sprite` moved by the world's wind as `look` says (SWAY_*; PIX-521,
 ## shaders/sway.gdshader): its rows sheared in whole pixels from where it is
 ## held, still with Reduce motion. One material a look. A reed bed is made
-## see-through first (`see_through`), which puts its origin on its foot.
+## see-through first (`see_through`), which puts its origin on its foot. What
+## shines of a cloth at night moves with it (`lit`: the dark doesn't touch it).
 static func sway(sprite: Sprite2D, look: Dictionary) -> void:
 	if not _sways.has(look):
 		var made := ShaderMaterial.new()
-		made.shader = preload("res://shaders/sway.gdshader")
+		made.shader = preload("res://shaders/sway_lit.gdshader") if look.get("lit", false) else preload("res://shaders/sway.gdshader")
 		for uniform: String in look:
 			var value: Variant = look[uniform]
 			if value is Rect2:

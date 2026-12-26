@@ -4,14 +4,12 @@
 # and its sample characters (PIX-405) into godot/assets/puny/medieval/
 # (PIX-133), and every icon
 # godot/assets/puny/icons.json names into godot/assets/puny/shade/ (PIX-138),
-# and GegX's UI kit as UiStyle's pieces (retro-rpg/gegx/pixel-ui-kit/pixelheim/,
-# made by godot/tools/ui_kit_prep.gd) into godot/assets/puny/gegx/ (PIX-385),
 # and ninth-jedi's Farm Animals (retro-rpg/ninth-jedi/farm-animals/) into
 # godot/assets/puny/animals/ (PIX-387), and Leohpaz's sounds as the game
 # plays them (retro-rpg/leohpaz/pixelheim/, made by godot/tools/sound_prep.py)
 # and his RPG music (retro-rpg/leohpaz/music/, made by
 # godot/tools/music_prep.py, PIX-416) into godot/assets/audio/paid/ (PIX-411).
-# All five folders are git-ignored: the packs may not be redistributed, even
+# All four folders are git-ignored: the packs may not be redistributed, even
 # modified, so they never enter this repo.
 #
 #   scripts/fetch-private-art.sh            clones the repo (your GitHub login)
@@ -78,12 +76,6 @@ print("\n".join(seen))
 PY
 )
 echo "Installed $count icons into godot/assets/puny/shade/"
-
-# GegX's UI kit, prepared (PIX-385): the pieces godot/assets/puny/ui_kit.json names.
-kit="$src/retro-rpg/gegx/pixel-ui-kit/pixelheim"
-mkdir -p godot/assets/puny/gegx
-cp "$kit"/*.png godot/assets/puny/gegx/
-echo "Installed $(ls "$kit"/*.png | wc -l | tr -d ' ') UI kit pieces into godot/assets/puny/gegx/"
 
 # ninth-jedi's Farm Animals (PIX-387): each animal's walk and sleep frames,
 # named simply: "Chicken 1 (16x16)/Walk/walk1.png" is chicken1_walk1.png.

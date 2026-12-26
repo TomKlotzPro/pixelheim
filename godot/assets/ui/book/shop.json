@@ -1,0 +1,1337 @@
+{
+ "about": "The Shop (tools/pack_art.py). A word's mark: the `box` Book.write fills (its top in thirds, a pixel of the canvas), its `size` on the canvas (a list: the first that fits), its `align`; with `lines`, as many at the most, `pitch` apart on the canvas (less the font's own height, the Label's line_spacing), and past them the card pages; without, one line. An `icon` is 16 by 16 round its mark. What stands in a tab or a row is counted from its corner (`at`). tabs.`icon`, `count`: by the count's digits, none, one or two; `on`: how much higher the chosen tab's words and icon stand. list.`name`: beside a mark or a note, `name_free` without; `many` 2 past its end; `alone`: how far down the name stands in a row without its line or note; `can`: the tick of what can be made. card.`long`: how far a name on two lines (`name_long`) pushes the line and the words down, for a line less of them; `to`: from a number's end to the arrow, and its height; `then`: from the same end to what the number becomes; `gap`: to the next number; `key`: E's, so far left of the button's words; `touch`: a finger's box round both (round the other keys, 3 on each side). A `strip` is label or label_on, so much `wider` than its words, `tall` with one line or two, its middle on theirs. shared/thread is shown from the chosen row's middle down. `large`: what changes with Large reading text (the card has no stamp then, nor card_line). card.`sell`: how many: an arrow's key, the `picker`'s words, the other key, `apart`, and on the words' last line what the purse holds `after`. shelves: `goods` things to a page, a row of `columns` on each of the `boards`, and the cat in the last places. good: counted from the middle of its board's top. Its icon's lowest pixel stands on the board, whatever its height (`pile`: a second one behind, for loaves and such; drawn on sketch, the icon's top is at `sketch`); after a `gap` comes the tag's paper, `paper` wider than its words (with a coin, without), its picture `picture` wider still; icon and paper are centred together, never left of `least`. In the tag, from its mark: the coin, the words, or `plain` without a coin. `sign`: from the strip's left end. shop/thread_N is shown from the loop's right side, `edge`. A name is cut with an ellipsis past its two lines; the card says it whole. bench: what a craft `takes` stands where the goods of the first board would, what it `makes` on the second, lit. bubble: its picture is `pad` and its lines tall, `least` lines at the least, the words in their middle.",
+ "scale": 3,
+ "page": [
+  427,
+  240
+ ],
+ "places": {
+  "shared/thread.png": [
+   216,
+   42
+  ],
+  "shared/card.png": [
+   221,
+   145
+  ],
+  "shared/card_line.png": [
+   285,
+   190
+  ],
+  "shared/scroll.png": [
+   412,
+   44
+  ],
+  "shared/nothing.png": [
+   272,
+   64
+  ],
+  "shared/moth.png": [
+   327,
+   60
+  ],
+  "shop/back.png": [
+   130,
+   14
+  ],
+  "shop/hung_herbs.png": [
+   190,
+   18
+  ],
+  "shop/hung_shoe.png": [
+   189,
+   18
+  ],
+  "shop/hung_flask.png": [
+   190,
+   18
+  ],
+  "shop/awning_red.png": [
+   127,
+   7
+  ],
+  "shop/awning_blue.png": [
+   127,
+   7
+  ],
+  "shop/awning_green.png": [
+   127,
+   7
+  ],
+  "shop/awning_ochre.png": [
+   127,
+   7
+  ],
+  "shop/stall.png": [
+   13,
+   74
+  ],
+  "shop/bubble.png": [
+   17,
+   26
+  ],
+  "shop/bubble_tail.png": [
+   126,
+   40
+  ],
+  "shop/money.png": [
+   23,
+   58
+  ],
+  "shop/thread_1.png": [
+   60,
+   100
+  ],
+  "shop/thread_2.png": [
+   60,
+   141
+  ],
+  "shop/thread_3.png": [
+   60,
+   152
+  ],
+  "shop/cat.png": [
+   155,
+   163
+  ],
+  "shop/makes.png": [
+   33,
+   124
+  ],
+  "shop/anvil.png": [
+   48,
+   168
+  ],
+  "shop/cauldron.png": [
+   47,
+   158
+  ]
+ },
+ "stamps": {
+  "shared/tab_all.png": [
+   1,
+   1
+  ],
+  "shared/tab_weapons.png": [
+   1,
+   1
+  ],
+  "shared/tab_apparel.png": [
+   1,
+   1
+  ],
+  "shared/tab_potions.png": [
+   1,
+   1
+  ],
+  "shared/tab_food.png": [
+   1,
+   1
+  ],
+  "shared/tab_misc.png": [
+   1,
+   1
+  ],
+  "shared/tab_craft.png": [
+   1,
+   1
+  ],
+  "shared/tab_on.png": [
+   1,
+   3
+  ],
+  "shared/tab_none.png": [
+   0,
+   0
+  ],
+  "shared/stamp_common.png": [
+   21,
+   24
+  ],
+  "shared/stamp_fine.png": [
+   21,
+   24
+  ],
+  "shared/stamp_epic.png": [
+   21,
+   24
+  ],
+  "shared/picture_all.png": [
+   17,
+   20
+  ],
+  "shared/picture_weapons.png": [
+   17,
+   20
+  ],
+  "shared/picture_apparel.png": [
+   17,
+   20
+  ],
+  "shared/picture_potions.png": [
+   17,
+   20
+  ],
+  "shared/picture_food.png": [
+   17,
+   20
+  ],
+  "shared/picture_misc.png": [
+   17,
+   20
+  ],
+  "shared/picture_craft.png": [
+   17,
+   20
+  ],
+  "shared/postmark.png": [
+   9,
+   6
+  ],
+  "shared/postmark_great.png": [
+   9,
+   9
+  ],
+  "shared/better.png": [
+   3,
+   3
+  ],
+  "shared/worse.png": [
+   3,
+   3
+  ],
+  "shared/mixed.png": [
+   7,
+   5
+  ],
+  "shared/same.png": [
+   3,
+   2
+  ],
+  "shared/to_better.png": [
+   0,
+   2
+  ],
+  "shared/to_worse.png": [
+   0,
+   2
+  ],
+  "shared/can.png": [
+   3,
+   3
+  ],
+  "shared/cannot.png": [
+   3,
+   3
+  ],
+  "shared/row_light.png": [
+   0,
+   1
+  ],
+  "shared/row_loop.png": [
+   1,
+   2
+  ],
+  "shared/row_light_large.png": [
+   0,
+   1
+  ],
+  "shared/row_loop_large.png": [
+   1,
+   2
+  ],
+  "shared/row_line.png": [
+   0,
+   0
+  ],
+  "shared/pin.png": [
+   2,
+   2
+  ],
+  "shared/more.png": [
+   3,
+   2
+  ],
+  "shared/scroll_thumb.png": [
+   1,
+   1
+  ],
+  "shared/purse.png": [
+   9,
+   10
+  ],
+  "shared/satchel.png": [
+   7,
+   7
+  ],
+  "shared/coin.png": [
+   4,
+   4
+  ],
+  "shared/coin_small.png": [
+   2,
+   2
+  ],
+  "shared/weight.png": [
+   3,
+   3
+  ],
+  "shared/bread.png": [
+   7,
+   4
+  ],
+  "shared/cheese.png": [
+   7,
+   7
+  ],
+  "shared/label.png": [
+   0,
+   0
+  ],
+  "shared/label_on.png": [
+   0,
+   0
+  ],
+  "shop/light.png": [
+   23,
+   18
+  ],
+  "shop/light_large.png": [
+   30,
+   16
+  ],
+  "shop/tag.png": [
+   5,
+   1
+  ],
+  "shop/sketch.png": [
+   2,
+   2
+  ],
+  "shop/shade.png": [
+   8,
+   2
+  ],
+  "shop/shade_pile.png": [
+   8,
+   2
+  ],
+  "shop/loop_1.png": [
+   25,
+   21
+  ],
+  "shop/loop_large_1.png": [
+   31,
+   18
+  ],
+  "shop/loop_2.png": [
+   25,
+   21
+  ],
+  "shop/loop_large_2.png": [
+   31,
+   18
+  ],
+  "shop/junk.png": [
+   7,
+   6
+  ],
+  "shop/deed.png": [
+   7,
+   6
+  ],
+  "shop/own.png": [
+   4,
+   6
+  ],
+  "shop/pick.png": [
+   3,
+   4
+  ],
+  "shop/again.png": [
+   4,
+   4
+  ],
+  "shop/pip.png": [
+   1,
+   1
+  ],
+  "shop/pip_on.png": [
+   3,
+   3
+  ],
+  "shop/plus.png": [
+   2,
+   2
+  ],
+  "shop/satchel.png": [
+   15,
+   0
+  ]
+ },
+ "strips": {
+  "shared/row_loop.png": [
+   193,
+   19,
+   4
+  ],
+  "shared/row_loop_large.png": [
+   193,
+   22,
+   4
+  ],
+  "shared/moth.png": [
+   34,
+   27,
+   4
+  ],
+  "shop/loop_1.png": [
+   51,
+   38,
+   4
+  ],
+  "shop/loop_large_1.png": [
+   63,
+   35,
+   4
+  ],
+  "shop/loop_2.png": [
+   51,
+   44,
+   4
+  ],
+  "shop/loop_large_2.png": [
+   63,
+   43,
+   4
+  ],
+  "shop/cat.png": [
+   32,
+   18,
+   4
+  ],
+  "shop/cauldron.png": [
+   27,
+   24,
+   3
+  ]
+ },
+ "slices": {
+  "shared/label.png": [
+   3,
+   3,
+   4,
+   4
+  ],
+  "shared/label_on.png": [
+   3,
+   3,
+   4,
+   4
+  ],
+  "shop/bubble.png": [
+   6,
+   6,
+   7,
+   8
+  ],
+  "shop/tag.png": [
+   9,
+   4,
+   4,
+   5
+  ]
+ },
+ "marks": {
+  "tabs": {
+   "at": [
+    [
+     219,
+     3
+    ],
+    [
+     246,
+     3
+    ],
+    [
+     274,
+     3
+    ],
+    [
+     301,
+     3
+    ],
+    [
+     329,
+     3
+    ],
+    [
+     356,
+     3
+    ],
+    [
+     383,
+     3
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    27,
+    24
+   ],
+   "icon": [
+    [
+     13,
+     11
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     9,
+     11
+    ]
+   ],
+   "count": [
+    null,
+    {
+     "box": [
+      19,
+      7.333,
+      8,
+      6
+     ],
+     "size": 17,
+     "align": "left"
+    },
+    {
+     "box": [
+      18,
+      7.333,
+      8,
+      6
+     ],
+     "size": 17,
+     "align": "left"
+    }
+   ],
+   "word": {
+    "box": [
+     0,
+     18,
+     27,
+     6
+    ],
+    "size": 16,
+    "align": "center"
+   },
+   "on": -2
+  },
+  "scroll": {
+   "from": [
+    411,
+    45
+   ],
+   "to": [
+    411,
+    127
+   ]
+  },
+  "pin": [
+   228,
+   152
+  ],
+  "nothing": {
+   "box": [
+    234,
+    124.667,
+    160,
+    16
+   ],
+   "size": 20,
+   "align": "center",
+   "lines": 2,
+   "pitch": 24
+  },
+  "card": {
+   "box": [
+    224,
+    148,
+    186,
+    62
+   ],
+   "stamp": [
+    256,
+    176
+   ],
+   "icon": [
+    256,
+    172
+   ],
+   "worth": {
+    "box": [
+     245,
+     187,
+     30,
+     8
+    ],
+    "size": 20,
+    "align": "center"
+   },
+   "coin": [
+    -5,
+    191
+   ],
+   "postmark": [
+    241,
+    161
+   ],
+   "name": {
+    "box": [
+     285,
+     151,
+     114,
+     11
+    ],
+    "size": [
+     30,
+     26,
+     22
+    ],
+    "align": "left"
+   },
+   "name_long": {
+    "box": [
+     285,
+     151.667,
+     114,
+     15
+    ],
+    "size": 21,
+    "align": "left",
+    "lines": 2,
+    "pitch": 22
+   },
+   "long": 5,
+   "line": {
+    "box": [
+     285,
+     162.333,
+     116,
+     6
+    ],
+    "size": [
+     17,
+     16
+    ],
+    "align": "left"
+   },
+   "words": {
+    "box": [
+     285,
+     169.667,
+     116,
+     19
+    ],
+    "size": 18,
+    "align": "left",
+    "lines": 3,
+    "pitch": 19
+   },
+   "more": [
+    404,
+    190
+   ],
+   "label": {
+    "box": [
+     285,
+     190.667,
+     60,
+     6
+    ],
+    "size": 17,
+    "align": "left"
+   },
+   "number": {
+    "box": [
+     285,
+     197.333,
+     60,
+     8
+    ],
+    "size": 21,
+    "align": "left"
+   },
+   "to": [
+    3,
+    201
+   ],
+   "then": 11.5,
+   "gap": 9,
+   "button": {
+    "box": [
+     339,
+     194.667,
+     62,
+     8
+    ],
+    "size": 20,
+    "align": "right"
+   },
+   "key": [
+    -13,
+    193
+   ],
+   "touch": [
+    345,
+    189,
+    60,
+    20
+   ],
+   "sell": {
+    "lines": 2,
+    "after": {
+     "box": [
+      285,
+      182.667,
+      116,
+      7
+     ],
+     "size": 18,
+     "align": "left"
+    },
+    "picker": {
+     "box": [
+      285,
+      194.333,
+      60,
+      8
+     ],
+     "size": 21,
+     "align": "left"
+    },
+    "keys": 193,
+    "apart": 3
+   }
+  },
+  "keys": [
+   101,
+   224,
+   320,
+   11
+  ],
+  "title": {
+   "box": [
+    19,
+    12.667,
+    108,
+    11
+   ],
+   "size": [
+    30,
+    26,
+    22
+   ],
+   "align": "left"
+  },
+  "face": [
+   136,
+   12,
+   64,
+   64
+  ],
+  "bubble": {
+   "box": [
+    18,
+    27,
+    108,
+    28
+   ],
+   "words": {
+    "box": [
+     23,
+     30,
+     98,
+     35
+    ],
+    "size": 18,
+    "align": "left",
+    "lines": 5,
+    "pitch": 21
+   },
+   "pad": 11,
+   "least": 2
+  },
+  "gold": {
+   "box": [
+    60,
+    62,
+    66,
+    11
+   ],
+   "size": 30,
+   "align": "left"
+  },
+  "yours": {
+   "words": {
+    "box": [
+     346,
+     15.333,
+     60,
+     10
+    ],
+    "size": 26,
+    "align": "right"
+   },
+   "satchel": [
+    -20,
+    4
+   ],
+   "most_tabs": 3
+  },
+  "head": {
+   "words": {
+    "box": [
+     222,
+     33.667,
+     150,
+     6
+    ],
+    "size": 16,
+    "align": "left"
+   },
+   "pays": {
+    "box": [
+     334,
+     33.667,
+     60,
+     6
+    ],
+    "size": 16,
+    "align": "right"
+   },
+   "coin": [
+    401,
+    37
+   ]
+  },
+  "shelves": {
+   "columns": [
+    42,
+    88,
+    135,
+    182
+   ],
+   "boards": [
+    99,
+    140,
+    181
+   ],
+   "goods": 10,
+   "good": {
+    "box": [
+     -23,
+     -20,
+     46,
+     41
+    ],
+    "icon": 16,
+    "pile": [
+     3,
+     -7
+    ],
+    "sketch": -17,
+    "least": 20,
+    "edge": 26,
+    "tag": {
+     "gap": 1,
+     "top": -11,
+     "paper": [
+      11,
+      6
+     ],
+     "picture": 8,
+     "coin": [
+      5,
+      4
+     ],
+     "words": {
+      "box": [
+       9,
+       0.667,
+       30,
+       7
+      ],
+      "size": 18,
+      "align": "left"
+     },
+     "plain": 4
+    },
+    "name": {
+     "box": [
+      -18,
+      7,
+      37,
+      12
+     ],
+     "size": 16,
+     "align": "center",
+     "lines": 2,
+     "pitch": 18
+    },
+    "strip": {
+     "top": 6,
+     "tall": [
+      10,
+      16
+     ],
+     "wider": 8
+    },
+    "sign": [
+     -3,
+     21
+    ]
+   },
+   "pips": {
+    "middle": [
+     111,
+     205
+    ],
+    "step": 7
+   }
+  },
+  "bench": {
+   "takes": [
+    [
+     47,
+     99
+    ],
+    [
+     111,
+     99
+    ],
+    [
+     175,
+     99
+    ]
+   ],
+   "plus": [
+    [
+     79,
+     90
+    ],
+    [
+     143,
+     90
+    ]
+   ],
+   "makes": [
+    [
+     111,
+     140
+    ],
+    [
+     172,
+     140
+    ]
+   ]
+  },
+  "list": {
+   "at": [
+    219,
+    43
+   ],
+   "step": 17,
+   "rows": 6,
+   "wide": 190,
+   "icon": [
+    11,
+    8
+   ],
+   "name": {
+    "box": [
+     22,
+     4.333,
+     94,
+     7
+    ],
+    "size": 19,
+    "align": "left"
+   },
+   "name_free": {
+    "box": [
+     22,
+     4.333,
+     120,
+     7
+    ],
+    "size": 19,
+    "align": "left"
+   },
+   "many": {
+    "box": [
+     24,
+     4.667,
+     14,
+     7
+    ],
+    "size": 18,
+    "align": "left"
+   },
+   "tag": {
+    "box": [
+     99,
+     4.667,
+     60,
+     6
+    ],
+    "size": 17,
+    "align": "right"
+   },
+   "alone": 0,
+   "can": [
+    180,
+    8
+   ],
+   "worth": {
+    "box": [
+     158,
+     4.333,
+     28,
+     7
+    ],
+    "size": 19,
+    "align": "right"
+   },
+   "rule": [
+    3,
+    16
+   ]
+  },
+  "large": {
+   "shelves": {
+    "columns": [
+     50,
+     111,
+     172
+    ],
+    "boards": [
+     99,
+     140,
+     181
+    ],
+    "goods": 8,
+    "good": {
+     "box": [
+      -30,
+      -20,
+      60,
+      41
+     ],
+     "icon": 16,
+     "pile": [
+      3,
+      -7
+     ],
+     "sketch": -17,
+     "least": 20,
+     "edge": 32,
+     "tag": {
+      "gap": 1,
+      "top": -11,
+      "paper": [
+       11,
+       6
+      ],
+      "picture": 8,
+      "coin": [
+       5,
+       4
+      ],
+      "words": {
+       "box": [
+        9,
+        -0.333,
+        30,
+        9
+       ],
+       "size": 24,
+       "align": "left"
+      },
+      "plain": 4
+     },
+     "name": {
+      "box": [
+       -26,
+       6,
+       53,
+       15
+      ],
+      "size": 22,
+      "align": "center",
+      "lines": 2,
+      "pitch": 21
+     },
+     "strip": {
+      "top": 6,
+      "tall": [
+       11,
+       18
+      ],
+      "wider": 8
+     },
+     "sign": [
+      -3,
+      21
+     ]
+    },
+    "pips": {
+     "middle": [
+      111,
+      205
+     ],
+     "step": 7
+    }
+   },
+   "bubble": {
+    "box": [
+     18,
+     27,
+     108,
+     33
+    ],
+    "words": {
+     "box": [
+      23,
+      30,
+      98,
+      34
+     ],
+     "size": [
+      24,
+      22,
+      20,
+      18
+     ],
+     "align": "left",
+     "lines": 4,
+     "pitch": 25
+    },
+    "pad": 11,
+    "least": 2
+   },
+   "list": {
+    "at": [
+     219,
+     43
+    ],
+    "step": 20,
+    "rows": 5,
+    "wide": 190,
+    "icon": [
+     11,
+     10
+    ],
+    "name": {
+     "box": [
+      22,
+      0,
+      120,
+      10
+     ],
+     "size": [
+      26,
+      23,
+      20
+     ],
+     "align": "left"
+    },
+    "name_free": {
+     "box": [
+      22,
+      0,
+      120,
+      10
+     ],
+     "size": [
+      26,
+      23,
+      20
+     ],
+     "align": "left"
+    },
+    "many": {
+     "box": [
+      24,
+      0.667,
+      14,
+      9
+     ],
+     "size": 24,
+     "align": "left"
+    },
+    "tag": {
+     "box": [
+      22,
+      9,
+      100,
+      9
+     ],
+     "size": [
+      23,
+      20,
+      17
+     ],
+     "align": "left"
+    },
+    "alone": 4.333,
+    "can": [
+     180,
+     10
+    ],
+    "worth": {
+     "box": [
+      158,
+      4.667,
+      28,
+      10
+     ],
+     "size": [
+      26,
+      22
+     ],
+     "align": "right"
+    },
+    "rule": [
+     3,
+     19
+    ]
+   },
+   "card": {
+    "name": {
+     "box": [
+      238,
+      151,
+      160,
+      11
+     ],
+     "size": [
+      30,
+      26,
+      22
+     ],
+     "align": "left"
+    },
+    "name_long": {
+     "box": [
+      238,
+      151.667,
+      160,
+      16
+     ],
+     "size": 22,
+     "align": "left",
+     "lines": 2,
+     "pitch": 22
+    },
+    "long": 5,
+    "line": {
+     "box": [
+      238,
+      161.667,
+      160,
+      9
+     ],
+     "size": [
+      23,
+      20
+     ],
+     "align": "left"
+    },
+    "words": {
+     "box": [
+      238,
+      170.667,
+      160,
+      17
+     ],
+     "size": 24,
+     "align": "left",
+     "lines": 2,
+     "pitch": 25
+    },
+    "more": [
+     403,
+     186
+    ],
+    "label": {
+     "box": [
+      238,
+      188.333,
+      60,
+      9
+     ],
+     "size": 23,
+     "align": "left"
+    },
+    "number": {
+     "box": [
+      238,
+      197,
+      60,
+      10
+     ],
+     "size": 28,
+     "align": "left"
+    },
+    "to": [
+     3,
+     201
+    ],
+    "then": 11.5,
+    "gap": 9,
+    "button": {
+     "box": [
+      331,
+      194.333,
+      70,
+      10
+     ],
+     "size": [
+      27,
+      24,
+      20
+     ],
+     "align": "right"
+    },
+    "sell": {
+     "lines": 1,
+     "after": {
+      "box": [
+       238,
+       179,
+       160,
+       9
+      ],
+      "size": 24,
+      "align": "left"
+     },
+     "picker": {
+      "box": [
+       238,
+       194,
+       70,
+       10
+      ],
+      "size": 28,
+      "align": "left"
+     },
+     "keys": 194,
+     "apart": 3
+    }
+   }
+  }
+ }
+}

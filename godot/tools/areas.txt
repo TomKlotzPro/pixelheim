@@ -8,22 +8,25 @@
 # every flow. Two branches adding lines keep both on a merge (merge=union in
 # .gitattributes); tools/test_areas.py refuses a glob named twice.
 all: project.godot scenes/* tools/flows.sh tools/flows.py assets/data/catalog.json
-none: README.md .gitignore .gutconfig.json export_presets.cfg addons/* test/unit/* test/hooks/* tools/*.py tools/check.sh tools/paid_art.sh tools/areas.txt tools/lookbook.sh tools/keyart.sh assets/puny/LICENSE.txt assets/fonts/*.txt
+none: README.md .gitignore .gutconfig.json export_presets.cfg addons/* test/unit/* test/hooks/* tools/*.py tools/check.sh tools/paid_art.sh tools/areas.txt tools/lookbook.sh tools/keyart.sh tools/opening/.gdignore assets/puny/LICENSE.txt assets/fonts/*.txt
 all: scripts/harness_flags.txt scripts/harness_report.txt scripts/features/*/*.txt
 none: scripts/lookbook_shots.jsonl scripts/features/*/*.jsonl
 town field: assets/audio/* assets/data/audio.json assets/data/hints.json
 town story: assets/data/npcs.json
 town story: assets/ui/faces/*
+story: assets/ui/opening/*
 story combat: assets/data/companion.json
 town rooms travel +town-age*: assets/maps/interactables.json
 town travel +town-age* +greyhold* +frostgate* +overworld*: assets/data/streets.json
 town rooms +town-age* +town_house*: assets/data/town.json
 rooms +town_house*: assets/data/interiors.json
 travel field: assets/puny/world/*
+town field travel: assets/tents/*
 travel field: shaders/canopy_shade.*
 travel +frostgate* +overworld*: shaders/ridge_snow.*
 town travel field night +deepwood* +saltmere* +greyhold*: shaders/scenery_*
 town travel field night +deepwood* +mirefen*: shaders/see_through.*
+title: shaders/title_hours.* assets/title/* tools/title/.gdignore
 travel: assets/data/plane.json assets/map/* shaders/map_paper.*
 travel story +overworld*: assets/data/gates.json
 town travel field +blackiron* +saltmere* +greyhold* +frostgate* +mountain_road*: shaders/snowed_roof.*
@@ -35,13 +38,14 @@ trade: assets/data/economy.json
 field combat travel +overworld* +deepwood* +mirefen* +saltmere* +blackiron* +greyhold* +frostgate* +mountain_road*: assets/data/camp_stashes.json
 field travel story +overworld* +saltmere* +greyhold* +deepwood* +frostgate*: assets/data/wayside.json
 trade screen: assets/puny/icons.json assets/puny/icons/*
-none: tools/*.gd assets/puny/ui_kit.json
+none: tools/*.gd
 story: assets/data/story.json
 story town night: shaders/fire_* assets/fire/*
 story quest rank: assets/data/progression.json
 town story quest save: assets/data/post.json
 dungeon field +icecave* +frostgate*: shaders/frozen.*
 town field night dungeon rooms: shaders/relief.*
+town field night +saltmere*: shaders/lamp_halo.* shaders/light_pool.* shaders/mist.* shaders/moonlit.* shaders/noise.*
 town field title combat story night: shaders/fighter.*
 dungeon +seacave* +shafts* +cellars* +icecave* +vault*: shaders/dungeon.* shaders/torch_motes.*
 rooms +observatory*: shaders/stair_frost.*
@@ -52,5 +56,6 @@ save: test/fixtures/*
 title: assets/data/changelog.json assets/*.png
 title: web/*
 screen lang: assets/fonts/*
+screen: assets/ui/*
 lang: locale/*
 screen rank: assets/ui/book/*

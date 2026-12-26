@@ -29,91 +29,81 @@ func _intro() -> String:
 	return "Fund a project and Pixelheim changes at once; a wish goes up overnight."
 
 
+func _view() -> String:
+	return "hall_%d" % GameState.town_tier()
+
+
+func _verb() -> String:
+	return Text.t("fund it")
+
+
+## Where the village stands and what the age it builds asks, then who has come
+## to live here and what the hero owns: the page scrolls. What the chosen work
+## is stands on its card (PIX-488: seen whole before you pay for it).
 func _info() -> String:
-	# The chosen row's word first (PIX-488: last, a card that ran long hid
-	# what a work does before you pay for it, and each row change scrolled
-	# back to the top), and only its word, never every commission's
-	# (PIX-373: the City's ran 708 px tall, under the keys and off the canvas).
-	var chosen := _chosen_project()
-	var lines: Array[String] = []
-	if not chosen.is_empty():
-		lines.append(Text.t("%s: %s") % [chosen["name"], chosen["blurb"]])
-		# What it brings for good (PIX-206): an age's project alone has one.
-		if chosen.has("perk"):
-			lines.append(Text.t("Once built: %s.") % chosen["perk"])
-		lines.append("")
 	var now := Town.tier(GameState.town_tier())
-	lines.append_array([
+	var lines: Array[String] = [
 		Text.t("Pixelheim today: %s (age %d of %d)") % [now["name"], now["tier"], Town.MAX_TIER],
 		String(now["blurb"]),
-	])
-	# A work on the roads (PIX-254) belongs to no age: its word alone (the
-	# age's needs beside Saltmere's waystation ran under the status line).
-	if not Town.work(String(chosen.get("id", ""))).is_empty():
-		return "\n".join(lines)
+	]
 	var building := Town.current_age(GameState.settlement)
 	if building == 0:
 		lines.append_array(["", Text.t("Every project is built. Pixelheim stands at its full height."), "",
 			Text.t("Commissions: costly works the town would build in your honour, each a lasting edge.")])
-		return "\n".join(lines)
-	lines.append_array(["", Text.t("Building the %s") % Town.tier(building)["name"]])
-	var blockers := Town.age_blockers(building, GameState.progression, GameState.settlement)
-	for need: Dictionary in Town.age(building)["requires"]:
-		lines.append("%s %s" % [Text.t("Needed:") if need["line"] in blockers else Text.t("Done:"), need["line"]])
-	# The perks are written as they read here, mid-sentence (PIX-540: lower-cased
-	# whole, the list said "odo pays", "hilda forges").
-	lines.append(Text.t("When it's done: %s.") % Text.listed(Town.tier(building)["perks"]))
+	else:
+		lines.append_array(["", Text.t("Building the %s") % Town.tier(building)["name"]])
+		var blockers := Town.age_blockers(building, GameState.progression, GameState.settlement)
+		for need: Dictionary in Town.age(building)["requires"]:
+			lines.append("%s %s" % [Text.t("Needed:") if need["line"] in blockers else Text.t("Done:"), need["line"]])
+		# The perks are written as they read here, mid-sentence (PIX-540: lower-cased
+		# whole, the list said "odo pays", "hilda forges").
+		lines.append(Text.t("When it's done: %s.") % Text.listed(Town.tier(building)["perks"]))
+	lines.append_array(_holdings())
+	lines.append_array(_townsfolk())
 	return "\n".join(lines)
 
 
-## Under the card, where what the chosen row asks grows while the pack is
-## short of it (PIX-560: the board named the reed and nowhere to find it).
-## On the status line: a line more in the card ran the inn's past its box
-## in the Ashes, in both languages (PIX-488: the card holds whole).
-func _select(index: int) -> void:
-	super._select(index)
+## Where what the chosen row asks grows, while the pack is short of it
+## (PIX-560: the board named the reed and nowhere to find it).
+func _word_on_choice() -> String:
 	var cost: Variant = _chosen_project().get("cost", {})
 	# A commission's cost is gold alone.
-	status.text = " ".join(Economy.growing_lines((cost as Dictionary).get("items", {}), GameState.pack.items)) if cost is Dictionary else ""
+	return " ".join(Economy.growing_lines((cost as Dictionary).get("items", {}), GameState.pack.items)) if cost is Dictionary else ""
 
 
-## Who has come to live here, and what each brings (PIX-148), and what
-## the hero owns (PIX-178): on the page, under the projects.
-func _refresh() -> void:
-	super._refresh()
-	_holdings()
-	var perks := Town.settler_perks(GameState.settlement.settlers, GameState.progression.quests)
-	if perks.is_empty():
-		return
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 14)
-	list.add_child(spacer)
-	list.add_child(UiStyle.strong("Townsfolk", 16, UiStyle.LAMP))
-	for perk: String in perks:
-		var line := UiStyle.label("- " + perk, 14, UiStyle.INK)
-		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		line.custom_minimum_size = Vector2(LIST.size.x - 20, 0)
-		list.add_child(line)
+## Who has come to live here, and what each brings (PIX-148).
+func _townsfolk() -> Array[String]:
+	var out: Array[String] = []
+	for perk: String in Town.settler_perks(GameState.settlement.settlers, GameState.progression.quests):
+		out.append("- " + Text.t(perk))
+	return ["", Text.t("Townsfolk")] + out if not out.is_empty() else out
 
 
 ## Holdings (PIX-178): each property, what it has earned, what waits in
 ## its till and what a day brings.
-func _holdings() -> void:
-	if GameState.settlement.properties.is_empty():
-		return
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 14)
-	list.add_child(spacer)
-	list.add_child(UiStyle.strong("Holdings", 16, UiStyle.LAMP))
+func _holdings() -> Array[String]:
+	var out: Array[String] = []
 	for map_id: String in GameState.settlement.properties:
 		var entry := GameState.holdings.till(map_id)
 		var expanded: bool = map_id in GameState.holdings.investments()["expansions"]
-		var line := UiStyle.label(Text.t("- %s: %dg earned, %dg in the till (%dg a day)") % [
+		out.append(Text.t("- %s: %dg earned, %dg in the till (%dg a day)") % [
 			Town.deeds()[map_id]["name"], entry["earned"], entry["gold"], Town.daily_rent(map_id, expanded, GameState.town_tier()),
-		], 14, UiStyle.INK)
-		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		line.custom_minimum_size = Vector2(LIST.size.x - 20, 0)
-		list.add_child(line)
+		])
+	return ["", Text.t("Holdings")] + out if not out.is_empty() else out
+
+
+## The chosen work's stamp, what it is, and what it brings for good
+## (PIX-206): an age's project alone has one.
+func _card(row: Dictionary) -> Dictionary:
+	var chosen := _chosen_project()
+	var words := String(chosen["blurb"])
+	if chosen.has("perk"):
+		words += "\n" + Text.t("Once built: %s.") % chosen["perk"]
+	# What its row shows in icons, in words.
+	var line := String(row.get("note", ""))
+	if line == "":
+		line = Town.cost_line(chosen["id"]) if chosen["cost"] is Dictionary else Text.coins(int(chosen["cost"]))
+	return super(row).merged({"words": words, "line": line}, true)
 
 
 func _chosen_project() -> Dictionary:
@@ -148,7 +138,7 @@ func _works(wishes: bool) -> Array[Dictionary]:
 	for entry: Dictionary in Town.works():
 		var work_id: String = entry["id"]
 		if wishes and entry.has("wish") and GameState.settlement.wishes.has(work_id) and work_id not in standing:
-			out.append({"project": work_id, "label": entry["name"], "note": Text.t("TONIGHT"), "enabled": false, "why": Text.t("Funded: it goes up overnight.")})
+			out.append({"project": work_id, "picture": picture_of(work_id), "label": entry["name"], "note": Text.t("TONIGHT"), "enabled": false, "why": Text.t("Funded: it goes up overnight.")})
 			continue
 		if entry.has("wish") != wishes or work_id in done or GameState.settlement.wishes.has(work_id) or not Town.work_offered(work_id, GameState.progression, GameState.settlement, GameState.post):
 			continue
@@ -156,7 +146,7 @@ func _works(wishes: bool) -> Array[Dictionary]:
 			continue
 		var blocker := Town.work_blocker(work_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.pack.items, GameState.post)
 		out.append({
-			"project": work_id, "label": entry["name"], "note": Town.cost_line(work_id),
+			"project": work_id, "picture": picture_of(work_id), "label": entry["name"], "cost": entry["cost"],
 			"enabled": blocker == "", "why": blocker,
 			"action": func() -> String:
 				var line := GameState.holdings.fund_work(work_id)
@@ -176,7 +166,8 @@ func _age_rows() -> Array[Dictionary]:
 			var commission_id: String = entry["id"]
 			var funded: bool = commission_id in GameState.settlement.projects
 			works.append({
-				"project": commission_id, "label": entry["name"], "note": Text.t("COMMISSIONED") if funded else Text.coins(int(entry["cost"])),
+				"project": commission_id, "picture": picture_of(commission_id), "label": entry["name"],
+				"note": Text.t("COMMISSIONED") if funded else "", "cost": {"gold": entry["cost"]},
 				"enabled": not funded and GameState.pack.gold >= int(entry["cost"]),
 				"why": "Already commissioned." if funded else "Not enough gold.",
 				"action": func() -> String:
@@ -196,8 +187,10 @@ func _age_rows() -> Array[Dictionary]:
 		)
 		out.append({
 			"project": project_id,
+			"picture": picture_of(project_id),
 			"label": entry["name"],
-			"note": Text.t("BUILT") if built else Town.cost_line(project_id),
+			"note": Text.t("BUILT") if built else "",
+			"cost": entry["cost"],
 			"enabled": blocker == "",
 			"why": blocker,
 			"action": func() -> String:

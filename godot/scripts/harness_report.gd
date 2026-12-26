@@ -26,6 +26,8 @@ extends RefCounted
 ## `field | says`, in the order the line shows them. The head (every run's)
 ## first; then the rest by name.
 const TABLE_FILE := "res://scripts/harness_report.txt"
+## The fields a run says while the title is up and no world is built.
+const UNDER_TITLE := ["cpu", "draws", "frames", "free", "gold", "mobs", "open", "overflow", "paced", "paused", "save", "tab", "titlebeat", "titleline", "titlescene", "top"]
 ## How many of the table's first rows are the head every run shows.
 const HEAD := 10
 
@@ -65,6 +67,9 @@ static func table() -> Array[Dictionary]:
 func line() -> String:
 	var texts := {}
 	for row: Dictionary in table():
+		# A launch's title has no world behind it to read.
+		if world.view == null and row["field"] not in UNDER_TITLE:
+			continue
 		var function := "field_" + String(row["field"])
 		texts[row["field"]] = String(row["feature"].call(function, self) if row.has("feature") else call(function))
 	return joined(texts)
@@ -152,12 +157,12 @@ func field_cell() -> String:
 
 
 func field_hp() -> String:
-	# Under the title's village the hero in hand's (GameState.stage_title).
+	# Under the opening's village the hero in hand's (GameState.stage_opening).
 	return str(GameState.hero_in_hand().hp if GameState.staged() else world.player.hp)
 
 
 func field_gold() -> String:
-	# The hero in hand's, under the title's village too (GameState.stage_title).
+	# The hero in hand's, under the opening's village too (GameState.stage_opening).
 	return str(GameState.pack_in_hand().gold)
 
 
@@ -207,7 +212,7 @@ func field_ailing() -> String:
 	var shows: PackedStringArray = []
 	if world.player.sprite.modulate != Color(1, 1, 1, world.player.sprite.modulate.a):
 		shows.append("tint")
-	if world.hud.dock.bars["hp"]["fill"].color == world.hud.dock.AILING[kind][0]:
+	if world.hud.dock.health_holds() == kind:
 		shows.append("bar")
 	return "%s:%s" % [kind, ",".join(shows)]
 
@@ -288,7 +293,7 @@ func field_burning() -> String:
 
 func field_card() -> String:
 	var card: Variant = world.hud.place_card
-	return (card as PanelContainer).get_child(0).get_child(0).text if is_instance_valid(card) else ""
+	return ((card as PanelContainer).find_children("*", "Label", true, false)[0] as Label).text if is_instance_valid(card) else ""
 
 
 func field_cards() -> String:
@@ -302,10 +307,10 @@ func field_cards() -> String:
 
 
 func field_carry() -> String:
-	# What the doll's weight bar says, as drawn (PIX-626).
+	# What the page's beam says, as drawn (PIX-626).
 	for node in world.get_children():
 		if node is InventoryScreen:
-			var bar := (node as InventoryScreen).doll.find_child("carry", true, false)
+			var bar := (node as InventoryScreen).book.find_child("carry", true, false)
 			return String(bar.get_meta("said")) if bar != null else ""
 	return ""
 
@@ -443,7 +448,7 @@ func field_dockmenu() -> String:
 			lines.append("[%s]" % row["id"] if at == dock.menu_focus else String(row["id"]))
 	var menu: Rect2 = dock.menu.get_global_rect()
 	# Clear of the pieces it opens over.
-	var fits: bool = Rect2(0, 0, 1280, 720).encloses(menu) and menu.end.y <= dock.top()
+	var fits: bool = Rect2(0, 0, 1280, 720).encloses(menu) and menu.end.y <= dock.menu_button.global_position.y
 	return "%s %s" % [",".join(lines), "fits" if fits else "off"]
 
 
@@ -464,7 +469,7 @@ func field_drunk() -> String:
 	if world.player == null or world.hud.dock == null or (world.player.drunk == 0 and not flags.has("--potions")):
 		return ""
 	var slot: Dictionary = world.hud.dock.potion
-	return "%d dock %s %s" % [world.player.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"].get_node("words") as Label).text]
+	return "%d dock %s %s" % [world.player.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"] as Label).text.trim_prefix("x")]
 
 
 func field_ending() -> String:
@@ -744,7 +749,7 @@ func field_hour() -> String:
 	var hud: Hud = world.hud
 	if hud.clock_plate == null or not world.get_children().any(func(node: Node) -> bool: return node.get_script() == preload("res://scripts/dawn_screen.gd")):
 		return ""
-	return "%s %s" % [hud._clock_text.text, "moon" if hud._clock_dial.night else "sun"]
+	return "%s %s" % [hud.clock_plate.text, "moon" if hud.clock_plate.night else "sun"]
 
 
 func field_houses() -> String:
@@ -797,7 +802,7 @@ func field_hudclash() -> String:
 		shown.append(["sign", hud.nameplate.get_global_rect()])
 	# The corners' own pieces, against one another and the HUD's words.
 	for piece in hud.dock.pieces():
-		shown.append(["dock", piece.get_global_rect()])
+		shown.append(["dock", piece])
 	if hud.clock_plate != null and hud.clock_plate.is_visible_in_tree():
 		shown.append(["clock", hud.clock_plate.get_global_rect()])
 	shown.append(["hero", hud.hero_on_screen()])
@@ -867,8 +872,7 @@ func field_letteropen() -> String:
 	var journal := _letters_page()
 	if journal == null:
 		return ""
-	var open := range(journal.pages.size()).filter(func(at: int) -> bool: return (journal.pages[at].get_meta("letter") as Control).visible)
-	return "%s/%d" % [",".join(open.map(func(at: int) -> String: return str(at + 1))), journal.pages.size()]
+	return "%s/%d" % ["" if journal.pages.is_empty() else str(journal.selected + 1), journal.pages.size()]
 
 
 func field_letters() -> String:
@@ -947,7 +951,7 @@ func field_mist() -> String:
 	var air: Atmosphere = world.atmosphere
 	if air == null or air.mist <= 0.05 or air.mist_cells == 0:
 		return ""
-	var astray := air.wisps_astray()
+	var astray := air.banks_astray()
 	return "%.2f over %d%s%s" % [air.mist, air.mist_cells, " still" if air.mist_still else "", " astray %d" % astray if astray > 0 else ""]
 
 
@@ -1382,11 +1386,10 @@ func field_titleline() -> String:
 func field_titlescene() -> String:
 	for child in world.get_children():
 		var title := child as TitleScreen
-		if title != null and title.live:
-			var hour := DayNight.clock(GameState.world.steps)
-			var over: Vector2 = world.camera_rig.camera.global_position / World.TILE
-			var folk := world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return not villager.away and villager.data.get("wander", false)).size()
-			return "%02d:%02d over %.1f,%.1f folk %d%s" % [hour.x, hour.y, over.x, over.y, folk, " held" if title.held else ""]
+		if title != null:
+			var turn := title.picture.between()
+			var hour := lerpf(turn.x, turn.y, turn.z)
+			return "%s %.2f lamps %d/%d" % [TitlePicture.HOURS[roundi(hour)], hour, title.picture.lit(), title.picture.places["lamps"].size()]
 	return ""
 
 
@@ -1408,7 +1411,7 @@ func field_toast() -> String:
 			wrong.append("off")
 		if hud.objective_box.modulate.a > 0.0 and rect.intersects(hud.objective_box.get_global_rect()):
 			wrong.append("tracker")
-		if rect.end.y > hud.dock.top():
+		if rect.end.y > hud.dock.corner_top():
 			wrong.append("dock")
 	if messages.message_box.modulate.a > 0.0:
 		wrong.append("plate")
@@ -1488,10 +1491,11 @@ func field_verdict() -> String:
 			pack = node
 	if pack == null:
 		return ""
-	var marks := pack.list.find_children("*", "HBoxContainer", true, false).filter(func(mark: Node) -> bool: return mark.has_meta("verdict"))
+	# Every row's, not only those the page has room for.
+	var marks := pack.rows.filter(func(row: Dictionary) -> bool: return row.has("piece")).map(func(row: Dictionary) -> String: return pack.verdict_mark(row))
 	var said: PackedStringArray = []
 	for verdict: String in ["better", "mixed", "same", "worse"]:
-		var count := marks.filter(func(mark: Node) -> bool: return mark.get_meta("verdict") == verdict).size()
+		var count := marks.count(verdict)
 		if count > 0:
 			said.append("%s %d" % [verdict, count])
 	return " ".join(said)

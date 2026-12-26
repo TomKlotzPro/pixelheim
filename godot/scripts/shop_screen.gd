@@ -1,97 +1,73 @@
 class_name ShopScreen
-extends Screen
+extends GoodsPage
 ## areas: trade
-## A keeper's counter (talk to anyone in a shop): Buy, Sell, the Forge at the
-## smithy, and Craft at the forge and the cauldron. Crafting lives in the web
-## game's pack screen; until the UI suite brings that screen (PIX-127) the
-## stations offer it here, and E at a forge, an anvil or a cauldron opens the
-## counter on Craft (PIX-234).
-## Buy and Sell lie open side by side (PIX-336): the shop's goods on the
-## left, the pack on the right, and between them the chosen thing's card -
-## its numbers against what's worn there (green up, red down), the hero
-## wearing it, its price and the gold after. Junk is marked and sold in one
-## go, a stack asks how many, and this visit's sales wait on a buyback shelf
-## at what they fetched until the counter closes. A/D switch tabs (Buy is
-## the left list, Sell the right), W/S choose, E acts, Z sells a stack (how
-## many asked), Esc closes; everything is clickable too. Pauses the world
-## while open.
+## A keeper's counter, a page of the courier's book (GoodsPage), for anyone
+## who sells: their face over the counter and what they say, their goods on
+## the shelves with their prices, the shop cat, and across the fold the pack
+## and the chosen thing's card. The smithy adds the Forge and its like, the
+## forge and the cauldron Craft (E at a forge, an anvil or a cauldron opens
+## the counter on it, PIX-234), Odo the house: there the shelves are the
+## bench, what the work takes on the first board and what it makes under it.
+## The card has a thing's numbers against what's worn there, its price and
+## the gold after (PIX-336). Junk is marked and sold in one go, a stack asks
+## how many, and this visit's sales wait at the front of the shelves at what
+## they fetched until the counter closes.
+## The arrows walk the shelves, and over the fold from the last column into
+## the pack, where Buy becomes Sell; elsewhere A/D switch tabs and W/S
+## choose. E acts, Z sells a stack (how many asked), Esc closes; everything
+## takes the mouse or a finger. Pauses the world while open.
 
-## Where things stand on the 1280x720 canvas (PIX-336). Buy and Sell: the
-## goods, the card, the pack. The other tabs: their list across the left
-## two, the card at the right. Between the title's margins, a gap apart
-## (PIX-388: the screens' pages alike).
-const GOODS := Rect2(80, 136, 368, 500)
-const CARD := Rect2(464, 136, 352, 500)
-const PACK := Rect2(832, 136, 368, 500)
-const WIDE := Rect2(80, 136, 736, 500)
-const SIDE := Rect2(832, 136, 368, 500)
-## A page's margin round its list (the screens' inset, clear of the kit's
-## frame: PIX-388), the heading's room over it, and the room a list leaves
-## its scrollbar.
-const INSET := UiStyle.INSET
-const HEADED := INSET + 28
-const BAR := 16.0
-## The card's padding inside its frame.
-const PADDING := UiStyle.INSET
-## A tab, standing on the pages' top edge.
-const TAB_HEIGHT := 36.0
-const TAB_GAP := 4.0
-## The most of a wide row a tag or a price takes before it wraps, so the
-## name beside it keeps room.
-const NOTE_SHARE := 0.4
-## The tabs that lie open together: Buy the left list, Sell the right.
+## The tabs that lie open together: Buy the shelves, Sell the pack.
 const PAIRED := ["Buy", "Sell"]
+## Each tab's colour (tab_<kind>) and what is drawn on it.
+const TAB_LOOKS := {
+	"Buy": ["food", "gold_pile"], "Sell": ["misc", ""], "Forge": ["weapons", "war_hammer"],
+	"Salvage": ["craft", "old_steel"], "Reforge": ["apparel", "iron_armor"], "Quench": ["potions", "potion_mp"],
+	"Craft": ["all", "keepsake_hammer"], "Home": ["craft", "home_hearth"],
+}
+## What hangs beside each keeper, and their awning; the others' by what they sell.
+const FRONTS := {
+	"odo": ["herbs", "red"], "smith": ["shoe", "blue"], "alchemist": ["flask", "green"], "chandler": ["herbs", "ochre"],
+	"quartermaster": ["shoe", "ochre"], "sutler": ["shoe", "green"], "caravan": ["shoe", "red"], "market_fish": ["herbs", "blue"],
+	"market_caravan": ["flask", "ochre"], "market_curios": ["flask", "blue"], "market_spice": ["herbs", "ochre"],
+}
+## What stands two deep on a shelf.
+const PILED := ["bread", "cheese_wheel", "dried_meat"]
+## Where the hero stands on the last board, between its goods and the cat,
+## and how far under the middle of their picture their feet are.
+const TRIES := 134.0
+const TRIES_LARGE := 146.0
+const HERO_FEET := 8.0
+## Where a bought thing flies: the satchel over the list, or with more tabs
+## than leave it room, the Sell tab's.
+const SATCHEL := Vector2(339, 10)
+const SELL_TAB := Vector2(251, 6)
+const CAT_S := 0.45
+const BREW_S := 0.18
 
 var shop_id := ""
 var tabs: Array[String] = []
-var tab := 0
 ## The tab it opens on, by name: E at a forge or a cauldron opens the
 ## counter on its Craft tab (PIX-234). The first tab when it has none such.
 var start_tab := ""
 ## Over the counter: a trader's word on what you've done (PIX-443), else the
 ## shop's own greeting.
 var greeting := ""
-var selected := 0
-## No row chosen yet, as the counter opens (PIX-486): the first E, or up or
-## down, only chooses one, as a question's answers wait (PIX-215), so the E
+## No row chosen yet, as the counter opens (PIX-486): the first E, or an
+## arrow, only chooses one, as a question's answers wait (PIX-215), so the E
 ## that read a talk at any pace buys nothing.
 var resting := true
-## Where each tab's choice stood: Buy and Sell keep theirs across A/D.
+## Where each tab's choice stood: Buy and Sell keep theirs across the fold.
 var _chosen := {}
 ## What each tab's choice was, by its row's `key` (PIX-570): a sale shelves
 ## a buy-back row over the goods, and the place alone then lit another
 ## thing, which the next E bought. The place serves once the thing is gone.
 var _kept := {}
-var rows: Array[Dictionary] = []
-var tab_buttons: Array[Button] = []
-var footer: HBoxContainer
-## The left and right pages, their headings, scrolling windows and lists.
-var pages: Array[Panel] = []
-var headings: Array[Label] = []
-var scrolls: Array[ScrollContainer] = []
-## The card's window (PIX-214): while its words run past it the footer
-## names the keys that page it (PIX-483).
-var about: ScrollContainer
-var lists: Array[VBoxContainer] = []
-var card: PanelContainer
-var card_head: HBoxContainer
-var card_icon: TextureRect
-var card_name: Label
-## The hero wearing the chosen piece, beside its numbers against what's worn.
-var card_body: BoxContainer
-var card_doll: PanelContainer
-var card_numbers: VBoxContainer
-## What's worn there, the set, and the like, under the numbers.
-var card_extra: Label
-var detail: Label
-var price_row: HBoxContainer
-var after_row: HBoxContainer
-var picker: HFlowContainer
-var picked: Label
-var act_button: Button
-var other_button: Button
-var purse: HBoxContainer
-var status: Label
+## The goods on the shelves, and the shelves' page shown.
+var wares: Array[Dictionary] = []
+var shelf := 0
+## The thread's way off the shelves: which board's, and from where across.
+var _off_shelf := Vector2.ZERO
 ## How many of the chosen stack E sells while the counter asks (PIX-336);
 ## 0 when it isn't asking.
 var amount := 0
@@ -100,7 +76,6 @@ var asking_junk := false
 
 
 func _open() -> void:
-	layer = 5
 	shop_id = GameState.trade.active_shop()
 	var shop := Economy.shop(shop_id)
 	# The owner's till, emptied as they walk up (PIX-178).
@@ -124,153 +99,26 @@ func _open() -> void:
 	tab = maxi(0, tabs.find(start_tab))
 	# The buyback shelf is this visit's: leaving the counter empties it.
 	tree_exiting.connect(func() -> void: GameState.trade.sold_here.clear())
-
-	dim()
 	if greeting == "":
 		greeting = shop["greeting"]
-	var title := UiStyle.title(shop["keeper"])
-	var said := UiStyle.label(greeting, 14, UiStyle.DUSK, Vector2(80, 66))
-	# The keeper stands behind their counter: the tabs and the page's edge,
-	# drawn after, are before them.
-	var face := Faces.shown(String(shop["sprite"]), greeting)
-	if face != null:
-		face.position = Vector2(GOODS.position.x, GOODS.position.y + 2 - face.custom_minimum_size.y)
-		add_child(face)
-		title.position.x += face.custom_minimum_size.x + 12
-		said.position.x = title.position.x
-	purse = UiStyle.purse(0, 18)
-	purse.position = Vector2(1060, 20)
-	# What runs past the pages (Vex's longest, in French) takes a second row,
-	# short of the purse, the name and the words a row up for it.
-	if said.position.x + Layout.words_width(said) > PACK.end.x:
-		Layout.hugging(Layout.wrapped(said, purse.position.x - UiStyle.GAP - said.position.x))
-		title.position.y -= 22
-		said.position.y -= 25
-	add_child(title)
-	add_child(said)
-	add_child(purse)
 
-	# One strip from the first page's corner (PIX-565), where `_place` stands
-	# them, the same on every tab.
-	var tab_row := Control.new()
-	tab_row.position.y = GOODS.position.y - TAB_HEIGHT
-	tab_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for index in tabs.size():
-		var button := UiStyle.button(tabs[index], switch.bind(index))
-		tab_buttons.append(button)
-		tab_row.add_child(button)
-	add_child(tab_row)
-
-	# Two pages: the goods (or a tab's list) and the pack. In a frame of their
-	# own, which the entrance eases in (UiStyle.enter) while _place moves
-	# what's in it: a tab changed as the screen rose left the card where it
-	# rose to.
-	var frame := Control.new()
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(frame)
-	for side in 2:
-		var page := UiStyle.page(GOODS)
-		pages.append(page)
-		frame.add_child(page)
-		var heading := UiStyle.heading("In stock" if side == 0 else "Your pack", 14, UiStyle.INK)
-		headings.append(heading)
-		frame.add_child(heading)
-		var scroll := ScrollContainer.new()
-		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		scrolls.append(scroll)
-		frame.add_child(scroll)
-		var list := VBoxContainer.new()
-		list.add_theme_constant_override("separation", 4)
-		lists.append(list)
-		scroll.add_child(list)
-
-	# The card: what's chosen, then what just happened and what E does.
-	card = PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiStyle.window(PADDING))
-	frame.add_child(card)
-	var inside := VBoxContainer.new()
-	inside.add_theme_constant_override("separation", 8)
-	card.add_child(inside)
-	# What the card says scrolls when large text runs it long (PIX-214).
-	about = ScrollContainer.new()
-	about.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	about.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	about.get_v_scroll_bar().changed.connect(_set_footer)
-	inside.add_child(Layout.lined(about))
-	var info := VBoxContainer.new()
-	info.add_theme_constant_override("separation", 8)
-	about.add_child(Layout.beside_bar(info))
-	card_head = HBoxContainer.new()
-	card_head.add_theme_constant_override("separation", 10)
-	info.add_child(card_head)
-	card_icon = TextureRect.new()
-	card_icon.custom_minimum_size = Vector2(48, 48)
-	card_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	card_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	card_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	card_head.add_child(card_icon)
-	# Reading size as its lines are (PIX-543: "Weight 1" stood larger than the name).
-	card_name = UiStyle.strong("", UiStyle.reading(16), UiStyle.INK)
-	card_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	card_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card_name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	card_head.add_child(card_name)
-	# Every word on the card is reading (PIX-484: only the flavour line grew
-	# with Large reading text, twice the size of the lines round it); the
-	# numbers then stand under the hero, having no room beside.
-	card_body = BoxContainer.new()
-	card_body.vertical = GameState.settings.large_text
-	card_body.add_theme_constant_override("separation", 12)
-	info.add_child(card_body)
-	card_doll = PanelContainer.new()
-	card_doll.custom_minimum_size = Vector2(104, 104)
-	card_doll.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.CARD, UiStyle.RIM, 4))
-	card_doll.add_child(Control.new())
-	card_body.add_child(card_doll)
-	card_numbers = VBoxContainer.new()
-	card_numbers.add_theme_constant_override("separation", 2)
-	card_numbers.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card_numbers.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	card_body.add_child(card_numbers)
-	card_extra = UiStyle.label("", UiStyle.reading(14), UiStyle.INK)
-	card_extra.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.add_child(card_extra)
-	# Large text reaches the counter's words too (PIX-214).
-	detail = UiStyle.label("", UiStyle.reading(14), UiStyle.INK)
-	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.add_child(detail)
-	price_row = HBoxContainer.new()
-	after_row = HBoxContainer.new()
-	for row: HBoxContainer in [price_row, after_row]:
-		row.add_theme_constant_override("separation", 10)
-		# Over the keys, out of what scrolls (PIX-543: in Large reading text
-		# the price and the gold after were a page down, and E bought unseen).
-		inside.add_child(row)
-	# How many of a stack (PIX-336): a key and a plank each way, all of it.
-	picker = Layout.flow(8)
-	picker.add_child(UiStyle.button("-", func() -> void: _pick(amount - 1), "{key:move_left}"))
-	picked = UiStyle.strong("", 16, UiStyle.INK)
-	picked.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	picker.add_child(picked)
-	picker.add_child(UiStyle.button("+", func() -> void: _pick(amount + 1), "{key:move_right}"))
-	picker.add_child(UiStyle.button("All", func() -> void: _pick(_stack_count()), "Z"))
-	inside.add_child(picker)
-	# Two lines on the card when a recipe lacks a lot (PIX-234), not one
-	# running off it; as big as the card's words with Large reading text
-	# (PIX-639: it stayed small under them).
-	status = UiStyle.label("", UiStyle.reading(14), UiStyle.LAMP)
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	inside.add_child(status)
-	var actions := Layout.flow(10)
-	inside.add_child(actions)
-	act_button = UiStyle.button("", _act)
-	actions.add_child(act_button)
-	# A stack sells whole (Z) and a question is put down (Esc), for the
-	# mouse too.
-	other_button = UiStyle.button("", _other)
-	actions.add_child(other_button)
-
-	_set_footer()
+	open_goods("shop", shop["keeper"])
+	_front(String(shop["sprite"]))
+	sheet("says")
+	sheet("stall").add_child(piece("shop/stall"))
+	sheet("stall").add_child(piece("shop/money"))
+	sheet("gold")
+	sheet("shelves")
+	var shelves := press(Rect2(18, 78, 188, 134), Callable())
+	shelves.name = "shelves_hand"
+	shelves.gui_input.connect(_on_shelves)
+	sheet("head")
+	open_list()
+	var touch: Array = marks["card"]["touch"]
+	press(Rect2(touch[0], touch[1], touch[2], touch[3]), _act).name = "act"
+	press(Rect2(), func() -> void: _pick(amount - 1)).name = "fewer"
+	press(Rect2(), func() -> void: _pick(amount + 1)).name = "more_of_it"
+	press(Rect2(), _all).name = "all_of_it"
 	if collected > 0:
 		status.text = Text.t("%s hands you the till: +%d gold.") % [String(shop.get("keeper", "")), collected]
 	# A keeper who sells their business explains deeds once (PIX-179).
@@ -279,10 +127,24 @@ func _open() -> void:
 	_refresh()
 
 
+## The keeper under their awning.
+func _front(sprite: String) -> void:
+	var scene := sheet("scene")
+	var front: Array = FRONTS.get(shop_id, ["herbs", "red"])
+	scene.add_child(piece("shop/back"))
+	scene.add_child(piece("shop/hung_" + String(front[0])))
+	var face := Faces.shown(sprite, greeting, Book.PX)
+	if face != null:
+		face.position = Vector2(marks["face"][0], marks["face"][1]) * Book.PX
+		face.size = Vector2(marks["face"][2], marks["face"][3]) * Book.PX
+		face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		scene.add_child(face)
+	scene.add_child(piece("shop/awning_" + String(front[1])))
+
+
 func _command(event: InputEvent) -> Callable:
-	# The card pages whatever it asks: the price stands over the keys, out of
-	# what scrolls.
-	var command := Layout.paging(about, event)
+	# The card pages whatever it asks.
+	var command := Layout.paging(reader, event)
 	if command.is_valid():
 		return command
 	# A question asked (how many, all the junk): E answers, Esc puts it down.
@@ -291,30 +153,65 @@ func _command(event: InputEvent) -> Callable:
 			return _cancel
 		if event.is_action_pressed("interact"):
 			return _act
-		if amount > 0 and (event.is_action_pressed("move_right") or event.is_action_pressed("move_up")):
+		if amount > 0 and (event.is_action_pressed("move_right", true) or event.is_action_pressed("move_up", true)):
 			return _pick.bind(amount + 1)
-		if amount > 0 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_down")):
+		if amount > 0 and (event.is_action_pressed("move_left", true) or event.is_action_pressed("move_down", true)):
 			return _pick.bind(amount - 1)
 		if amount > 0 and event.is_action_pressed("drop_all"):
-			return _pick.bind(_stack_count())
+			return _all
 		return Callable()
 	if resting:
-		for action: String in ["move_up", "move_down", "interact"]:
+		# On the shelves every arrow first only chooses, as the footer says.
+		for action: String in ["move_up", "move_down", "interact"] + (["move_left", "move_right"] if tabs[tab] == "Buy" else []):
 			if event.is_action_pressed(action):
 				return _select.bind(selected)
-	if event.is_action_pressed("move_left"):
-		command = switch.bind(tab - 1)
-	elif event.is_action_pressed("move_right"):
-		command = switch.bind(tab + 1)
-	elif event.is_action_pressed("move_up"):
-		command = _select.bind(selected - 1)
-	elif event.is_action_pressed("move_down"):
-		command = _select.bind(selected + 1)
-	elif event.is_action_pressed("interact"):
+	for way: Array in [["move_left", Vector2i.LEFT], ["move_right", Vector2i.RIGHT], ["move_up", Vector2i.UP], ["move_down", Vector2i.DOWN]]:
+		if event.is_action_pressed(way[0], true):
+			return _walk.bind(way[1])
+	if event.is_action_pressed("interact"):
 		command = _act
 	elif event.is_action_pressed("drop_all") and not rows.is_empty() and rows[selected].has("stack"):
 		command = _ask.bind(_stack_count())
 	return command
+
+
+## A step `way`: over the shelves to the thing that lies that way, off their
+## last column across the fold (Buy becomes Sell), off their first to the
+## tab before; down past the last board, the shelves' next page. In a list,
+## up and down its rows, and the tabs either side.
+func _walk(way: Vector2i) -> void:
+	if tabs[tab] != "Buy" or rows.is_empty() or resting:
+		if way.x != 0:
+			switch(tab + way.x)
+		else:
+			_select(selected + way.y)
+		return
+	var to := toward(selected, way, rows.size(), int(marks["shelves"]["goods"]), (marks["shelves"]["columns"] as Array).size())
+	if to < 0:
+		switch(tab + way.x)
+	else:
+		_select(to)
+
+
+## The place `way` of `from` on shelves of `goods` things to a page, `wide`
+## to a board, `count` in all; -1 where the step leaves them sideways. A
+## shorter board is met at its last thing, and past the last page, or before
+## the first, is the other.
+static func toward(from: int, way: Vector2i, count: int, goods: int, wide: int) -> int:
+	var page := from / goods
+	var place := from % goods
+	var column := place % wide
+	var here := mini(goods, count - page * goods)
+	if way.x != 0:
+		var to := place + way.x
+		return page * goods + to if column + way.x >= 0 and column + way.x < wide and to < here else -1
+	var board := place / wide + way.y
+	if board >= 0 and board * wide < here:
+		return page * goods + mini(board * wide + column, here - 1)
+	page = posmod(page + way.y, ceili(float(count) / goods))
+	here = mini(goods, count - page * goods)
+	board = 0 if way.y > 0 else (here - 1) / wide
+	return page * goods + mini(board * wide + column, here - 1)
 
 
 ## Selling a stack asks how many first (PIX-336), from `count`.
@@ -330,6 +227,15 @@ func _pick(count: int) -> void:
 		_refresh()
 
 
+## The whole stack: as many as there are while the counter asks how many,
+## else that question, asked of all of them.
+func _all() -> void:
+	if amount > 0:
+		_pick(_stack_count())
+	elif _stack_count() > 1:
+		_ask(_stack_count())
+
+
 ## The chosen stack's size, 0 when the row isn't a stack.
 func _stack_count() -> int:
 	return int(GameState.pack.items.get(rows[selected].get("stack", ""), 0)) if not rows.is_empty() else 0
@@ -343,25 +249,26 @@ func _cancel() -> void:
 	_refresh()
 
 
-## The second plank: put a question down, or ask for the whole stack.
-func _other() -> void:
-	if amount > 0 or asking_junk:
-		_cancel()
-	elif not rows.is_empty() and rows[selected].has("stack"):
-		_ask(_stack_count())
-
-
 func switch(index: int) -> void:
 	_chosen[tabs[tab]] = selected
+	var was := tabs[tab]
 	tab = wrapi(index, 0, tabs.size())
 	selected = int(_chosen.get(tabs[tab], 0))
+	# Across the fold the list keeps its place.
+	if not (was in PAIRED and _paired()):
+		first = 0
 	resting = false
-	about.scroll_vertical = 0
 	amount = 0
 	asking_junk = false
 	status.text = ""
-	_set_footer()
+	Sound.play("ui_tick")
 	_refresh()
+	draw_choice()
+
+
+func _switch(index: int) -> void:
+	if index != tab:
+		switch(index)
 
 
 ## The footer (PIX-374): what E does on this tab, a verb (a tab's name is
@@ -378,18 +285,23 @@ func _set_footer() -> void:
 		line = "{key:move_left}/{key:move_right}  how many      Z  all      " + line
 	elif not asking_junk:
 		var verb: String = {"Buy": Text.t("buy"), "Sell": Text.t("sell"), "Forge": Text.t("forge"), "Salvage": Text.t("salvage"),
-			"Reforge": Text.t("reforge"), "Quench": Text.t("quench"), "Craft": Text.t("craft"), "Home": Text.t("buy")}[tabs[tab]]
-		var stack := not resting and not rows.is_empty() and rows[selected].has("stack")
-		line = "{key:move_left}/{key:move_right}  tabs      " + ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + ("" if resting or rows.is_empty() else "{key:interact}  " + verb + "      ") + ("Z  sell a stack      " if stack else "") + "Esc  close"
-	footer = UiStyle.refooted(self, footer, Layout.footer_for(about, line))
+			"Reforge": Text.t("reforge"), "Quench": Text.t("quench"), "Craft": Text.t("craft it"), "Home": Text.t("buy")}[tabs[tab]]
+		var stack := not resting and not rows.is_empty() and rows[selected].has("stack") and _stack_count() > 1
+		var acts := "" if resting or rows.is_empty() else "{key:interact}  " + verb + "      "
+		if tabs[tab] == "Buy" and not rows.is_empty():
+			line = "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose      " + acts + "Esc  close"
+		else:
+			line = ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + acts + ("Z  sell a stack      " if stack else "") + "{key:move_left}/{key:move_right}  tabs      Esc  close"
+	say_keys(Layout.footer_for(reader, line))
 
 
 func _hands_changed() -> void:
 	_set_footer()
+	_show_choice()
 
 
 ## Past either end is the other (PIX-571), as the pack's Craft tab, Options
-## and Saves turn. What the card said of the row left goes with it ("Still
+## and Saves turn. What was said of the row left goes with it ("Still
 ## missing: 1 × Marsh Reed." stood under the next recipe).
 func _select(index: int) -> void:
 	if rows.is_empty():
@@ -398,15 +310,16 @@ func _select(index: int) -> void:
 	if index != selected:
 		status.text = ""
 	selected = index
-	_kept.erase(tabs[tab])
 	resting = false
-	about.scroll_vertical = 0
 	amount = 0
 	asking_junk = false
-	_refresh()
+	_kept[tabs[tab]] = rows[selected]["key"]
+	Sound.play("ui_tick")
+	_show_choice()
+	draw_choice()
 
 
-## Whether Buy and Sell lie open: the goods beside the pack.
+## Whether Buy and Sell lie open: the shelves beside the pack.
 func _paired() -> bool:
 	return tabs[tab] in PAIRED
 
@@ -667,310 +580,601 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 	return out
 
 
+## Everything, after what was bought, sold or made.
 func _refresh() -> void:
-	for index in tab_buttons.size():
-		UiStyle.tab_button(tab_buttons[index], index == tab)
-	UiStyle.purse_set(purse, GameState.pack.gold)
-	_place()
 	rows = _rows_for(tabs[tab])
 	var kept := rows.find_custom(func(row: Dictionary) -> bool: return row["key"] == _kept.get(tabs[tab], ""))
 	selected = kept if kept >= 0 else clampi(selected, 0, maxi(0, rows.size() - 1))
 	if not resting and not rows.is_empty():
 		_kept[tabs[tab]] = rows[selected]["key"]
-	# The chosen tab's list, and at Buy and Sell the other beside it.
-	var side := 1 if tabs[tab] == "Sell" else 0
-	_fill(side, tabs[tab], rows, -1 if resting else selected)
+	# Buy and Sell lie open together: the other's rows beside the chosen tab's.
 	if _paired():
-		var other: String = PAIRED[1 - side]
-		_fill(1 - side, other, _rows_for(other), -1)
+		var other := _rows_for("Sell" if tabs[tab] == "Buy" else "Buy")
+		wares = rows if tabs[tab] == "Buy" else other
+		listed = other if tabs[tab] == "Buy" else rows
+	else:
+		listed = rows
+	var looks: Array[Dictionary] = []
+	for name in tabs:
+		var look: Array = TAB_LOOKS[name] if not (name == "Craft" and _craft_job() == "alchemy") else ["potions", "potion_hp"]
+		looks.append({"word": Text.t(name), "kind": look[0], "count": -1, "icon": art("shared/satchel") if look[1] == "" else icon_of(look[1])})
+	show_tabs(looks)
+	_head()
+	var on := sheet("gold")
+	Layout.clear(on)
+	word(on, marks["gold"], Text.thousands(GameState.pack.gold), UiStyle.INK, true)
+	_show_choice()
+	pull()
+
+
+## What the choice changes: its good or row lit, its card, what's said.
+func _show_choice() -> void:
+	var row: Dictionary = {} if resting or rows.is_empty() else rows[selected]
+	if listed.is_empty():
+		show_nothing(Text.t(_empty_note("Sell" if _paired() else tabs[tab])))
+	else:
+		show_rows(listed, -1 if tabs[tab] == "Buy" or row.is_empty() else selected)
+	if _paired():
+		_shelves()
+	else:
+		_bench(row)
 	# No row chosen yet (PIX-486): the card says so, not a blank page.
-	_show({} if rows.is_empty() else {"detail": Text.t("Choose something to see what it is.")} if resting else rows[selected])
-	if not rows.is_empty():
-		# Deferred until layout. Old rows leave the list at once on refresh, so
-		# looking the row up by index then always finds the current one.
-		# Held by id (PIX-503's rule): a screen freed before the frame's end (a
-		# test's autofree, a quick close) is skipped, not read after free.
-		ShopScreen._reveal.bind(get_instance_id(), side, selected).call_deferred()
+	show_card(_card(row) if not row.is_empty() else {"words": Text.t("Choose something to see what it is.")} if resting and not rows.is_empty() else {})
+	_foot(row)
+	_say()
 	_set_footer()
 
 
-## Scrolls the chosen row into sight once laid out, if the screen still is.
-static func _reveal(id: int, side: int, index: int) -> void:
-	var screen := instance_from_id(id) as ShopScreen
-	if screen == null or index >= screen.lists[side].get_child_count():
-		return
-	screen.scrolls[side].ensure_control_visible(screen.lists[side].get_child(index) as Control)
+## What the keeper says: what just happened, or their greeting.
+func _tell(text: String) -> void:
+	status.text = text
+	_say()
 
 
-## The pages, lists and card where this tab has them: Buy and Sell three
-## columns, the others a wide list and the card.
-func _place() -> void:
-	var paired := _paired()
-	var rects := [GOODS, PACK] if paired else [WIDE, SIDE]
-	# One strip, each tab touching the one before, whatever pages lie under
-	# it (PIX-565: kept to a page's edge at Buy and Sell, PIX-543, Hilda's
-	# five broke in two there and jumped sideways from tab to tab).
-	var x := GOODS.position.x + INSET
-	for button in tab_buttons:
-		button.position = Vector2(x, 0)
-		button.size = Vector2(button.get_combined_minimum_size().x, TAB_HEIGHT)
-		x += button.size.x + TAB_GAP
-	for side in 2:
-		var rect: Rect2 = rects[side]
-		pages[side].position = rect.position
-		pages[side].size = rect.size
-		headings[side].position = rect.position + Vector2(INSET, INSET - 6)
-		var top := HEADED if paired else INSET
-		var room := Vector2(rect.size.x - 2 * INSET, rect.size.y - top - INSET)
-		scrolls[side].position = rect.position + Vector2(INSET, top)
-		scrolls[side].custom_minimum_size = room
-		scrolls[side].size = room
-		lists[side].custom_minimum_size = Vector2(room.x - BAR, 0)
-		pages[side].visible = paired or side == 0
-		scrolls[side].visible = pages[side].visible
-		headings[side].visible = paired
-	# Without a pack beside it, the card stands where the pack would.
-	var at := CARD if paired else SIDE
-	card.position = at.position
-	card.custom_minimum_size = at.size
-	card.size = at.size
-	var width := at.size.x - 2 * PADDING
-	for words: Label in [card_extra, detail, status]:
-		words.custom_minimum_size.x = width - BAR
-	card_name.custom_minimum_size.x = width - BAR - 58
-	headings[0].add_theme_color_override("font_color", UiStyle.INK if tabs[tab] == "Buy" else UiStyle.FADED)
-	headings[1].add_theme_color_override("font_color", UiStyle.INK if tabs[tab] == "Sell" else UiStyle.FADED)
+## The words in the keeper's bubble, as big as they can stand there.
+func _say() -> void:
+	var on := sheet("says")
+	Layout.clear(on)
+	var says := Text.t("Sell all of it?") if asking_junk else Text.t(status.text if status.text != "" else greeting)
+	var bubble: Dictionary = marks["bubble"]
+	var mark: Dictionary = bubble["words"]
+	var sizes: Array = (mark["size"] as Array).duplicate() if mark["size"] is Array else [mark["size"]]
+	sizes.append_array([17, 16])
+	var room := float(mark["box"][2]) * Book.PX
+	var place: Array = paper["places"]["shop/bubble.png"]
+	var px := 0
+	var lines := 0
+	var pitch := 0
+	var tall := 0.0
+	for one: int in sizes:
+		px = one
+		lines = lines_of(says, px, room)
+		pitch = int(mark["pitch"]) if px == int(sizes[0]) else px + 2
+		tall = float(bubble["pad"]) + roundf(maxf(lines, float(bubble["least"])) * pitch / Book.PX)
+		# Over the purse's sum, however much there is to say.
+		if float(place[1]) + tall <= float(marks["gold"]["box"][1]) + 2.0:
+			break
+	on.add_child(stretched("shop/bubble", Rect2(place[0], place[1], art("shop/bubble").get_width(), tall)))
+	on.add_child(piece("shop/bubble_tail"))
+	var label := word(on, {"box": mark["box"], "size": px, "align": mark["align"], "lines": maxi(lines, int(mark["lines"])), "pitch": pitch}, says, UiStyle.INK, false, Vector2(0, maxf(0.0, float(bubble["least"]) - lines) * pitch / 6.0))
+	label.name = "said"
 
 
-## A list's rows, `chosen` lit (-1: none, the list beside the chosen one).
-func _fill(side: int, tab_name: String, list_rows: Array[Dictionary], chosen: int) -> void:
-	var list := lists[side]
-	Layout.clear(list)
-	if list_rows.is_empty():
-		list.add_child(Layout.wrapped(UiStyle.label(_empty_note(tab_name), 14, UiStyle.FADED), list.custom_minimum_size.x))
-	for index in list_rows.size():
-		list.add_child(_row(list_rows[index], index == chosen, tab_name, index))
-	# The window ends on a whole row (PIX-571, as PIX-543 gave the pack): as
-	# many rows as its page has room for, by the height the first one asks
-	# for, so the last isn't cut through its name. Set here, before the
-	# frame lays the list out: the chosen row is then scrolled into a
-	# window of that height. A page that holds every row keeps its room.
-	var room := scrolls[side].custom_minimum_size.y
-	var gap := list.get_theme_constant("separation")
-	var step := (list.get_child(0) as Control).get_combined_minimum_size().y + gap
-	if list.get_combined_minimum_size().y > room:
-		scrolls[side].custom_minimum_size.y = 0
-		scrolls[side].size.y = maxf(1.0, floorf((room + gap) / step)) * step - gap
-
-
-func _row(row: Dictionary, chosen: bool, tab_name: String, index: int) -> Control:
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiStyle.box(
-		UiStyle.CARD if chosen else Color(UiStyle.CARD, 0.5), UiStyle.LAMP if chosen else UiStyle.RIM, 8
-	))
-	panel.gui_input.connect(_on_row_input.bind(tab_name, index))
-	var line := HBoxContainer.new()
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.add_theme_constant_override("separation", 10)
-	panel.add_child(line)
-	# The item's own icon, as in the pack; a deed's is a paper (PIX-444).
-	if row.has("icon"):
-		var icon := TextureRect.new()
-		icon.texture = ItemIcons.texture(row["icon"])
-		icon.custom_minimum_size = Vector2(32, 32)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icon.modulate.a = 1.0 if row["enabled"] else 0.55
-		line.add_child(icon)
-	# The name gives way to an ellipsis (the card reads it whole); fine and
-	# epic pieces in their ink, as in the pack.
-	var name := UiStyle.label(row["label"], 16, _ink(row) if row["enabled"] else UiStyle.FADED)
-	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	Layout.ellipsis(name)
-	# A price you can't pay greyed (PIX-336), the coin as everywhere.
-	var money: Array[Control] = []
-	if row.has("cost"):
-		var coins := UiStyle.purse(int(row["cost"]), 16, UiStyle.INK if row["enabled"] else UiStyle.FADED)
-		coins.modulate.a = 1.0 if row["enabled"] else 0.55
-		money.append(coins)
-	if row.get("price", "") != "":
-		# Payable in ink, never the red of "Short by" (PIX-614).
-		money.append(UiStyle.label(row["price"], 16, UiStyle.INK if row["enabled"] else UiStyle.FADED))
-	var marks: Array[Control] = []
-	if int(row.get("count", 1)) > 1:
-		marks.append(UiStyle.label("x%d" % row["count"], 16, UiStyle.INK))
-	if row.get("tag", "") != "":
-		marks.append(UiStyle.label(row["tag"], 16, UiStyle.FADED))
+## Over the list: whose things they are, what the last column counts, and at
+## a trade's tabs the hero's standing in it.
+func _head() -> void:
+	var on := sheet("head")
+	Layout.clear(on)
+	var yours: Dictionary = marks["yours"]
+	if tabs.size() <= int(yours["most_tabs"]):
+		var words := word(on, yours["words"], Text.t("Your pack"), UiStyle.INK, true)
+		on.add_child(stamp("shop/satchel", span(words).x + float(yours["satchel"][0]), yours["satchel"][1]))
+	var head: Dictionary = marks["head"]
 	if _paired():
-		# Two lines in a narrow list: the name over its price and marks.
-		var words := VBoxContainer.new()
-		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		words.add_theme_constant_override("separation", 0)
-		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		words.add_child(name)
-		var under := HBoxContainer.new()
-		under.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		under.add_theme_constant_override("separation", 12)
-		for note in money + marks:
-			under.add_child(note)
-		# The last mark gives way when the line runs long (French).
-		var last: Control = (money + marks)[-1] if not (money + marks).is_empty() else null
-		if last is Label:
-			Layout.ellipsis(last as Label)
-			last.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		words.add_child(under)
-		line.add_child(words)
-		return panel
-	# One line in a wide list: the tag and the price keep their words,
-	# wrapping when they'd take more than a share of the row: a deep piece's
-	# French name with its price ran the Forge's rows 200 px past the page
-	# (PIX-298).
-	line.add_child(name)
-	for note in marks + money:
-		if note is Label:
-			(note as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			Layout.narrowed(note as Label, NOTE_SHARE * lists[0].custom_minimum_size.x)
-		note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(note)
-	return panel
+		word(on, head["pays"], Text.t("Pays"), UiStyle.FADED)
+	elif tabs[tab] != "Home":
+		word(on, head["words"], Text.t("You: %s") % Economy.job_line(GameState.hero.jobs, _craft_job() if tabs[tab] == "Craft" else "smithing"), UiStyle.FADED)
+	if tabs[tab] not in ["Craft", "Salvage"]:
+		on.add_child(stamp("shared/coin", head["coin"][0], head["coin"][1]))
 
 
-## Fine and epic pieces in their ink, the rest in ink.
-static func _ink(row: Dictionary) -> Color:
-	match String(row.get("piece", {}).get("rarity", "")):
-		"fine":
-			return UiStyle.FINE
-		"epic":
-			return UiStyle.EPIC
-	return UiStyle.INK
+# ---- the shelves -----------------------------------------------------------------------
+
+## The goods, ten to a page (eight with Large reading text) and the cat in
+## the last places; a good is two or three layers, so a page is all that is
+## ever built.
+func _shelves() -> void:
+	var on := sheet("shelves")
+	Layout.clear(on)
+	var m: Dictionary = marks["shelves"]
+	var goods := int(m["goods"])
+	var columns: Array = m["columns"]
+	var pages := maxi(1, ceili(float(wares.size()) / goods))
+	if tabs[tab] == "Buy" and not rows.is_empty():
+		shelf = selected / goods
+	shelf = clampi(shelf, 0, pages - 1)
+	for place in mini(goods, wares.size() - shelf * goods):
+		var one := wares[shelf * goods + place]
+		var board := place / columns.size()
+		var at := Vector2(columns[place % columns.size()], m["boards"][board])
+		var chosen := tabs[tab] == "Buy" and not resting and shelf * goods + place == selected
+		var free := not one.has("cost")
+		var lines := _good(on, {
+			"icon": one["icon"], "label": String(one["label"]) + (" \u00d7%d" % one["count"] if int(one.get("count", 1)) > 1 else ""),
+			"words": String(one.get("price", "")) if free else Text.thousands(int(one["cost"])), "coin": not free,
+			"kind": "owned" if free else "" if one["enabled"] else "dear", "sign": _sign(one), "rarity": String(one.get("piece", {}).get("rarity", "")),
+		}, at.x, at.y, chosen)
+		if chosen:
+			loop(on, "shop/loop_%s%d" % ["large_" if _large != "" else "", lines], at.x, at.y)
+			_off_shelf = Vector2(at.x + float(m["good"]["edge"]), board + 1)
+	if pages > 1:
+		for page in pages:
+			on.add_child(stamp("shop/pip_on" if page == shelf else "shop/pip", float(m["pips"]["middle"][0]) + roundf((page - (pages - 1) / 2.0) * float(m["pips"]["step"])), m["pips"]["middle"][1]))
+	_cat(on)
+	if not resting and not rows.is_empty() and rows[selected].has("piece"):
+		_try_on(on, String(rows[selected].get("item_id", rows[selected]["icon"])))
 
 
-## The card for the chosen row: at Buy and Sell what it is, the hero
-## wearing it, its numbers against what's worn, its price and the gold
-## after (PIX-336); at the other tabs what it is in a few lines.
-func _show(row: Dictionary) -> void:
-	var paired := _paired()
-	var gold := GameState.pack.gold
-	var item_id: String = row.get("item_id", "")
-	var icon: String = row.get("icon", "")
-	var piece: Dictionary = row.get("piece", {})
-	card_head.visible = paired and row.has("label")
-	card_icon.texture = ItemIcons.texture(icon) if icon != "" else null
-	card_icon.visible = icon != ""
-	card_name.text = String(row.get("label", ""))
-	card_name.add_theme_color_override("font_color", _ink(row))
-	card_body.visible = paired and not piece.is_empty()
-	card_extra.visible = false
-	price_row.visible = paired and row.has("cost")
-	after_row.visible = price_row.visible
-	picker.visible = amount > 0
-	# At the other tabs the whole of it in ink; at Buy and Sell what it is, faded under its numbers.
-	detail.add_theme_color_override("font_color", UiStyle.FADED if paired else UiStyle.INK)
-	if not paired:
-		detail.text = Layout.hanging(detail, row["detail_of"].call() if row.has("detail_of") else row.get("detail", ""))
+## The hero on the last board, beside the cat, in the chosen piece.
+func _try_on(on: Control, item_id: String) -> void:
+	var slot := String(Catalog.item(item_id).get("slot", ""))
+	if slot == "":
+		return
+	var look := GameState.upkeep.hero_art({slot: item_id})
+	var at := Vector2(TRIES_LARGE if _large != "" else TRIES, marks["shelves"]["boards"][2])
+	on.add_child(stamp("shop/shade", at.x, at.y))
+	var hero := AnimatedSprite2D.new()
+	hero.sprite_frames = PunyArt.frames(look)
+	hero.self_modulate = look["tint"]
+	hero.scale = Vector2(Book.PX, Book.PX)
+	hero.position = (at - Vector2(0, HERO_FEET)) * Book.PX
+	hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	hero.animation = PunyArt.pick(hero.sprite_frames, "idle", "down")
+	if not GameState.settings.reduce_motion:
+		hero.play()
+	on.add_child(hero)
+
+
+## The cat asleep in the last places, whatever the shelves hold.
+func _cat(on: Control) -> void:
+	var cat := piece("shop/cat", 0)
+	on.add_child(cat)
+	flutter(cat, "shop/cat", CAT_S)
+
+
+## A good's sign: the town's own, the owner's pick, or this visit's sale.
+static func _sign(one: Dictionary) -> String:
+	if String(one["key"]).begins_with("sold:"):
+		return "again"
+	match String(one.get("tag", "")):
+		"Pixelheim's own":
+			return "own"
+		"Owner's pick":
+			return "pick"
+	return ""
+
+
+## A thing standing on a board, `x` its middle and `y` the board's top: its
+## "icon" (two deep where it comes in piles, pencilled when it can't be had:
+## "kind" "dear" or "lack"), a tag with its "words" (after a coin, unless
+## told), and its "label" on a strip under it, lit when `chosen`. Gives how
+## many lines the strip took.
+func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> int:
+	var g: Dictionary = marks["shelves"]["good"]
+	var tag: Dictionary = g["tag"]
+	var words := String(one.get("words", ""))
+	var coin: bool = one.get("coin", false)
+	var kind := String(one.get("kind", ""))
+	var sketched := kind in ["dear", "lack"]
+	var piled: bool = one["icon"] in PILED and not sketched
+	var behind := Vector2(g["pile"][0], g["pile"][1]) if piled else Vector2.ZERO
+	var long := roundf(Book.wide(words, int(tag["words"]["size"]), true) / Book.PX) + float(tag["paper"][0 if coin else 1])
+	var full := 16.0 + (behind.x + float(tag["gap"]) + long if words != "" else 0.0)
+	var left := maxf(float(g["least"]), roundf(x - full / 2.0))
+	var picture := icon_of(one["icon"])
+	if chosen:
+		on.add_child(stamp("shop/light" + _large, x, y))
+	if sketched:
+		on.add_child(stamp("shop/sketch", left, y + float(g["sketch"])))
+		on.add_child(icon(SkillsScreen.pencilled(picture, "far"), left + 8.0, y + float(g["sketch"]) + 8.0))
 	else:
-		detail.text = row.get("detail", row.get("words", ""))
-		var extra: Array[String] = []
-		if not piece.is_empty():
-			_dress(item_id)
-			extra.append(_numbers(item_id, piece))
-		elif item_id != "":
-			Layout.clear(card_numbers)
-			extra.append_array(_lines(item_id))
-		if row.has("lot"):
-			extra.append(_lot_line(row["lot"]))
-		if row.get("junk", "") != "":
-			extra.append(row["junk"])
-		card_extra.text = "\n".join(extra)
-		card_extra.visible = card_extra.text != ""
-		if row.has("cost"):
-			# What the counter pays, for as many as asked.
-			var buying := tabs[tab] == "Buy"
-			var each := int(row["cost"])
-			var sum := each * maxi(1, amount)
-			var short := sum - gold if buying else 0
-			_coins(price_row, "Price" if buying else ("Pays each" if int(row.get("count", 1)) > 1 and amount == 0 else "Pays"), sum, UiStyle.INK if short <= 0 else UiStyle.FADED)
-			if short > 0:
-				_coins(after_row, "Short by", short, UiStyle.LAMP)
+		on.add_child(stamp("shop/shade_pile" if piled else "shop/shade", left + 8.0, y))
+		for deep: Vector2 in ([behind, Vector2.ZERO] if piled else [Vector2.ZERO]):
+			var thing := icon(picture, left + 8.0 + deep.x, 8.0)
+			thing.position.y = (y - _foot_of(picture) + deep.y) * Book.PX
+			on.add_child(thing)
+	if words != "":
+		var at := Vector2(left + 16.0 + behind.x + float(tag["gap"]), y + float(tag["top"]))
+		var stands: Array = paper["stamps"]["shop/tag.png"]
+		on.add_child(stretched("shop/tag", Rect2(at.x - float(stands[0]), at.y - float(stands[1]), long + float(tag["picture"]), art("shop/tag").get_height())))
+		if coin:
+			on.add_child(stamp("shared/coin_small", at.x + float(tag["coin"][0]), at.y + float(tag["coin"][1])))
+		word(on, tag["words"], words, UiStyle.LAMP if sketched else UiStyle.GAIN if kind == "owned" else UiStyle.INK, true, at - Vector2(0.0 if coin else float(tag["words"]["box"][0]) - float(tag["plain"]), 0))
+	var name: Dictionary = g["name"]
+	var strip: Dictionary = g["strip"]
+	var lines := _on_strip(String(one["label"]), int(name["size"]), float(name["box"][2]) * Book.PX, chosen)
+	var half := roundf(Book.widest(lines, int(name["size"]), chosen) / Book.PX / 2.0) + float(strip["wider"]) / 2.0 - 1.0
+	on.add_child(stretched("shared/label_on" if chosen else "shared/label", Rect2(x - half, y + float(strip["top"]), half * 2.0 + 2.0, strip["tall"][lines.size() - 1])))
+	word(on, name, "\n".join(lines), UiStyle.LAMP if chosen else tone(String(one.get("rarity", ""))), chosen, Vector2(x, y))
+	if String(one.get("sign", "")) != "":
+		on.add_child(stamp("shop/" + String(one["sign"]), x - half + float(g["sign"][0]), y + float(g["sign"][1])))
+	return lines.size()
+
+
+## How far down its picture an icon's lowest pixel is.
+static var _feet := {}
+
+
+static func _foot_of(picture: Texture2D) -> int:
+	if picture == null:
+		return 0
+	if not _feet.has(picture.get_rid()):
+		_feet[picture.get_rid()] = picture.get_image().get_used_rect().end.y
+	return _feet[picture.get_rid()]
+
+
+## `text` on a strip `room` wide: a line, or two, the second ending in an
+## ellipsis when it runs longer (the card says it whole).
+static func _on_strip(text: String, px: int, room: float, bold: bool) -> PackedStringArray:
+	if Book.wide(text, px, bold) <= room:
+		return [text]
+	var halves := Book.broken(text, 2, px, bold)
+	if Book.widest(halves, px, bold) <= room:
+		return halves
+	var words := text.split(" ")
+	var line := words[0]
+	var at := 1
+	while at < words.size() and Book.wide(line + " " + words[at], px, bold) <= room:
+		line += " " + words[at]
+		at += 1
+	return [_cut(line, px, room, bold), _cut(" ".join(words.slice(at)), px, room, bold)] if at < words.size() else [_cut(line, px, room, bold)]
+
+
+static func _cut(text: String, px: int, room: float, bold: bool) -> String:
+	if Book.wide(text, px, bold) <= room:
+		return text
+	while text != "" and Book.wide(text + "\u2026", px, bold) > room:
+		text = text.left(-1)
+	return text.strip_edges() + "\u2026"
+
+
+## The shelves under the mouse or a finger: a tap chooses a good, another
+## buys it, the wheel turns their page.
+func _on_shelves(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if click == null or not click.pressed or not _paired():
+		return
+	var m: Dictionary = marks["shelves"]
+	var goods := int(m["goods"])
+	if click.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		var to := shelf + (1 if click.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
+		if tabs[tab] == "Buy" and to >= 0 and to * goods < rows.size():
+			_select(to * goods)
+		return
+	if click.button_index != MOUSE_BUTTON_LEFT:
+		return
+	var at := (click.position / Book.PX) + Vector2(18, 78)
+	var box: Array = m["good"]["box"]
+	for place in mini(goods, wares.size() - shelf * goods):
+		var columns: Array = m["columns"]
+		if Rect2(float(columns[place % columns.size()]) + float(box[0]), float(m["boards"][place / columns.size()]) + float(box[1]), box[2], box[3]).has_point(at):
+			var index := shelf * goods + place
+			if tabs[tab] != "Buy":
+				switch(tabs.find("Buy"))
+				_select(index)
+			elif index == selected and not resting:
+				_act()
 			else:
-				_coins(after_row, "Gold after", gold - sum if buying else gold + sum, UiStyle.INK)
-		picked.text = "%d / %d" % [amount, _stack_count()]
-	detail.visible = detail.text != ""
-	act_button.visible = row.has("label")
-	var verb: String = Text.t(row.get("verb", ""))
-	if amount > 0:
-		verb = Text.t("Sell %d") % amount
-	elif asking_junk:
-		verb = Text.t("Yes")
-	UiStyle.button_keyed(act_button, "{key:interact}", verb)
-	act_button.disabled = not row.get("enabled", false)
-	var stacked := _stack_count()
-	other_button.visible = amount > 0 or asking_junk or stacked > 1
-	if amount > 0 or asking_junk:
-		UiStyle.button_keyed(other_button, "Esc", Text.t("Keep"))
+				_select(index)
+			return
+
+
+## A row of the pack pressed from the shelves' side: its tab first.
+func _touched(index: int) -> void:
+	if tabs[tab] == "Buy":
+		switch(tabs.find("Sell"))
+		_select(index)
+	elif index == selected and not resting:
+		_act()
 	else:
-		UiStyle.button_keyed(other_button, "Z", Text.t("Sell all %d") % stacked)
-	if asking_junk:
-		status.text = Text.t("Sell all of it?")
-	status.visible = status.text != ""
+		_select(index)
 
 
-## The hero wearing `item_id` on the card's plinth: the Inventory's paper
-## doll, the piece put on (PIX-336).
-func _dress(item_id: String) -> void:
-	var holder: Control = card_doll.get_child(0)
-	Layout.clear(holder)
-	var art := GameState.upkeep.hero_art({String(Catalog.item(item_id).get("slot", "")): item_id})
-	var figure := AnimatedSprite2D.new()
-	figure.sprite_frames = PunyArt.frames(art)
-	figure.self_modulate = art["tint"]
-	figure.scale = Vector2(3, 3)
-	# The plinth's middle, inside its 6 px rim.
-	figure.position = card_doll.custom_minimum_size / 2.0 - Vector2(6, 6)
-	figure.play(PunyArt.pick(figure.sprite_frames, "idle", "down"))
-	holder.add_child(figure)
+# ---- the bench -------------------------------------------------------------------------
+
+## At the trades' tabs the shelves are the bench: what the chosen work takes,
+## an arrow, and what it makes, lit; the anvil or the cauldron under it.
+func _bench(row: Dictionary) -> void:
+	var on := sheet("shelves")
+	Layout.clear(on)
+	var m: Dictionary = marks["bench"]
+	var takes := _takes(row)
+	for index in mini(takes.size(), (m["takes"] as Array).size()):
+		_good(on, takes[index], float(m["takes"][index][0]), float(m["takes"][index][1]), false)
+		if index > 0:
+			on.add_child(stamp("shop/plus", m["plus"][index - 1][0], m["plus"][index - 1][1]))
+	var makes := _makes(row)
+	if not makes.is_empty():
+		on.add_child(piece("shop/makes"))
+	for index in mini(makes.size(), (m["makes"] as Array).size()):
+		_good(on, makes[index], float(m["makes"][index][0]), float(m["makes"][index][1]), true)
+	if tabs[tab] == "Craft" and _craft_job() == "alchemy":
+		var brew := piece("shop/cauldron", 1)
+		on.add_child(brew)
+		flutter(brew, "shop/cauldron", BREW_S)
+	elif tabs[tab] != "Home":
+		on.add_child(piece("shop/anvil"))
+	_cat(on)
 
 
-## The piece's numbers beside the doll, each against what wearing it would
-## take off: a green arrow up, a red one down. Returns the line naming what
-## it's set against, and what else the piece says (its stat, its set).
-func _numbers(item_id: String, piece: Dictionary) -> String:
-	Layout.clear(card_numbers)
-	var worn := GameState.trade.worn_against(item_id)
-	var mine := Trade.numbers(piece)
-	var steps := Trade.compare(piece, worn)
-	for key: String in steps:
-		card_numbers.add_child(number_line(key, int(mine.get(key, 0)), int(steps[key])))
+## What the chosen work takes: the piece, a recipe's makings with how many
+## the pack holds, the gold, the gem.
+func _takes(row: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if row.is_empty():
+		return out
+	var pack := GameState.pack
+	if tabs[tab] == "Craft":
+		var needs: Dictionary = Economy.recipe(row["key"])["needs"]
+		for need: String in needs:
+			var have := mini(Catalog.held(pack.items, need), needs[need])
+			out.append({"icon": need, "label": Catalog.item_name(need), "words": "%d/%d" % [have, needs[need]], "kind": "lack" if have < int(needs[need]) else ""})
+		return out
+	var piece := pack.gear_by_uid(row["key"])
+	if not piece.is_empty():
+		out.append({"icon": piece["itemId"], "label": _gear_label(piece), "rarity": piece["rarity"]})
+	if row.has("cost"):
+		out.append({"icon": "gold_pile", "label": Catalog.item_name("gold_pile"), "words": Text.thousands(int(row["cost"])), "coin": true, "kind": "" if pack.gold >= int(row["cost"]) else "lack"})
+	if String(row.get("price", "")) == Text.t("+ gem"):
+		var gem := String(Economy.forge_rules("quench" if tabs[tab] == "Quench" else "masterwork")["gem"])
+		var have := mini(1, int(pack.items.get(gem, 0)))
+		out.append({"icon": gem, "label": Catalog.item_name(gem), "words": "%d/1" % have, "kind": "" if have > 0 else "lack"})
+	return out
+
+
+## What it makes: the thing, the piece after, or what a broken one gives.
+func _makes(row: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if row.is_empty():
+		return out
+	var piece := GameState.pack.gear_by_uid(row["key"])
+	match tabs[tab]:
+		"Craft", "Home":
+			out.append({"icon": row["icon"], "label": row["label"]})
+		"Salvage":
+			var back := Economy.salvage_yield(piece)
+			for item_id: String in back:
+				out.append({"icon": item_id, "label": Catalog.item_name(item_id), "words": "\u00d7%d" % int(back[item_id])})
+		"Forge":
+			if row.has("cost"):
+				var after := piece.duplicate()
+				after["bonus"] = int(piece["bonus"]) + 1
+				out.append({"icon": piece["itemId"], "label": _gear_label(after)})
+		"Quench":
+			out.append({"icon": piece["itemId"], "label": "+1 " + Text.t(Skills.ABBR[Economy.quench_stat(piece)])})
+		"Reforge":
+			out.append({"icon": piece["itemId"], "label": Catalog.item_name(piece["itemId"]), "words": "?"})
+	return out
+
+
+# ---- the list and the card -------------------------------------------------------------
+
+func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
+	var m: Dictionary = marks["list"]
+	var able: bool = one["enabled"]
+	if one.has("lot"):
+		row.add_child(stamp("shop/junk", m["icon"][0], m["icon"][1]))
+	else:
+		var picture := icon_of(one["icon"])
+		row.add_child(icon(picture if able else SkillsScreen.pencilled(picture, "far"), m["icon"][0], m["icon"][1]))
+	# Its note, and a price that isn't gold: worn, junk, a gem, a level.
+	var crafts := tabs[tab] == "Craft"
+	var price := String(one.get("price", ""))
+	var notes: PackedStringArray = []
+	for note: String in [String(one.get("tag", "")), price if one.has("cost") or tabs[tab] == "Salvage" or (crafts and String(one.get("tag", "")) == "") else ""]:
+		if note != "":
+			notes.append(note.trim_prefix("(").trim_suffix(")"))
+	var note := "  ".join(notes)
+	var down := Vector2(0, 0.0 if note != "" else float(m["alone"]))
+	var mark: Dictionary = m["name" if note != "" else "name_free"]
+	if note != "":
+		var starts := span(word(row, m["tag"], note, UiStyle.FADED)).x
+		# On one line the name goes as far as the note lets it.
+		if float(m["tag"]["box"][1]) - float(mark["box"][1]) < 4.0:
+			mark = mark.duplicate(true)
+			mark["box"][2] = starts - float(mark["box"][0]) - (17.0 if int(one.get("count", 1)) > 1 else 2.0)
+	var name := word(row, mark, String(one["label"]), tone(String(one.get("piece", {}).get("rarity", "")), UiStyle.LAMP if chosen else UiStyle.INK) if able else UiStyle.LAMP if chosen else UiStyle.FADED, chosen or one.has("lot"), down)
+	if int(one.get("count", 1)) > 1:
+		word(row, m["many"], "\u00d7%d" % one["count"], UiStyle.FADED, true, down + Vector2(span(name).y + 2.0 - float(m["many"]["box"][0]), 0))
+	if one.has("cost"):
+		word(row, m["worth"], Text.thousands(int(one["cost"])), UiStyle.INK if able else UiStyle.FADED, true)
+	elif crafts:
+		row.add_child(stamp("shared/can" if able else "shared/cannot", m["can"][0], m["can"][1]))
+	elif tabs[tab] != "Salvage" and price != "":
+		word(row, m["worth"], price, UiStyle.FADED, true)
+
+
+## The card for the chosen thing: what it is, its numbers against what's
+## worn or what the work would make of them, its price and the gold after
+## (PIX-336), its set, its quirk, and why it is junk.
+func _card(row: Dictionary) -> Dictionary:
+	var item_id: String = row.get("item_id", row.get("icon", ""))
 	var item := Catalog.item(item_id)
-	var lines: Array[String] = [Text.t("Worn: %s") % InventoryState.gear_name(worn) if not worn.is_empty() else Text.t("Worn: nothing there")]
+	var piece: Dictionary = row.get("piece", {})
+	if not _paired():
+		piece = GameState.pack.gear_by_uid(row["key"])
+	var out := {
+		"name": row["label"], "icon": art("shop/junk") if row.has("lot") else icon_of(item_id), "kind": item.get("category", "misc"),
+		"rarity": String(piece.get("rarity", "common")), "enabled": row["enabled"], "verb": _verb(row),
+	}
+	var numbers: Array[Dictionary] = []
+	var words: PackedStringArray = []
+	var line := ""
+	if row.has("cost"):
+		out["worth"] = Text.thousands(int(row["cost"]))
+	if _paired():
+		var worn := GameState.trade.worn_against(item_id)
+		line = String(row.get("tag", "")) if tabs[tab] == "Buy" else ""
+		line = Text.t(line)
+		if not piece.is_empty():
+			line = _and(line, Text.t("Worn: %s") % InventoryState.gear_name(worn) if not worn.is_empty() else Text.t("Worn: nothing there"))
+			numbers.append_array(changes(piece, worn, true))
+		elif int(row.get("count", 1)) > 1 and tabs[tab] == "Sell":
+			line = "%s %s   %s" % [Text.t("Pays each"), out["worth"], Text.t("Weight %d") % int(item["weight"])]
+			words.append(InventoryScreen.stat_line(item, 0))
+		else:
+			line = _and(line, InventoryScreen.stat_line(item, 0))
+		words.append(String(row.get("junk", "")))
+		words.append(String(row.get("detail", row.get("words", item.get("description", "")))))
+		if row.has("lot"):
+			words.append(_lot_line(row["lot"]) + ".")
+	else:
+		line = InventoryScreen.row_line({"kind": "gear", "item_id": item_id, "piece": piece}) if not piece.is_empty() else InventoryScreen.stat_line(item, 0) if tabs[tab] == "Craft" else ""
+		words.append(String(item.get("description", "")))
+	match tabs[tab]:
+		"Forge":
+			if row.has("cost"):
+				for key: String in ["damage", "armor"]:
+					if item.has(key):
+						var now := int(item[key]) + int(piece["bonus"]) + int(piece.get("deepBonus", 0))
+						numbers.append({"label": number_name(key), "now": str(now), "then": str(now + 1), "better": true})
+		"Quench":
+			var stat := Economy.quench_stat(piece)
+			words.append(Text.t("Quenching adds +1 %s, for gold and a gem; each time costs half again.") % Text.t(Skills.ABBR[stat]))
+		"Salvage":
+			line = row["price"]
+		"Craft":
+			var entry := Economy.recipe(row["key"])
+			# Where a missing one comes from (PIX-143), and the level it takes.
+			for need: String in entry["needs"]:
+				if Catalog.held(GameState.pack.items, need) < int(entry["needs"][need]):
+					var lead := Economy.where_to_find(need, GameState.town_tier(), GameState.trade.stock_stage())
+					words.append((lead if lead != "" else Catalog.item_name(need)) + ".")
+			words.append(Text.t("%s level %d") % [Economy.job_name(entry["job"]["id"]), entry["job"]["level"]] + ".")
+		"Home":
+			words.append(row["detail_of"].call() if row.has("detail_of") else row.get("detail", ""))
+	words.append_array(_extras(item_id, piece))
+	if row.has("cost") and tabs[tab] != "Craft" and not (tabs[tab] == "Sell" and _stack_count() > 1):
+		var sum := int(row["cost"])
+		var after := GameState.pack.gold + (sum if tabs[tab] == "Sell" else -sum)
+		numbers.append({"label": Text.t("Short by") if after < 0 else Text.t("Gold after"), "now": Text.thousands(absi(after))})
+	if not item.is_empty():
+		numbers.append({"label": Text.t("Weight"), "now": str(int(item["weight"]))})
+	if tabs[tab] == "Sell" and _stack_count() > 1:
+		out["lines"] = int(marks["card"]["sell"]["lines"])
+		numbers.clear()
+	out["line"] = line
+	out["numbers"] = numbers
+	out["words"] = _flowing(words)
+	return out
+
+
+## What else a piece says of itself: the stat it hits with, its set, a City
+## showpiece's rule of its own (PIX-376), its quirk (PIX-621).
+static func _extras(item_id: String, piece: Dictionary) -> PackedStringArray:
+	var item := Catalog.item(item_id)
+	var out: PackedStringArray = []
 	if item.has("damage"):
-		lines.append(Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(item.get("scaling", "strength")), "STR")))
+		out.append(Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(item.get("scaling", "strength")), "STR")) + ".")
 	if item.has("set"):
-		lines.append(Catalog.set_line(item["set"], int(GameState.pack.set_counts().get(item["set"], 0))))
+		out.append(Catalog.set_line(item["set"], int(GameState.pack.set_counts().get(item["set"], 0))) + ".")
 	if item.has("perk"):
-		lines.append(String(item["perk"]))
-	if InventoryState.quirk_line(item_id) != "":
-		lines.append(InventoryState.quirk_line(item_id))
-	return "\n".join(lines)
+		out.append(String(item["perk"]))
+	var quirk := InventoryState.quirk_line(item_id, piece)
+	if quirk != "":
+		out.append(quirk + ".")
+	return out
 
 
-## One of a piece's numbers (`key` of Trade.COMPARED) and how far up or down
-## it goes from what's worn: the card's, and the pack's under its list.
-static func number_line(key: String, value: int, step: int) -> HBoxContainer:
-	var line := HBoxContainer.new()
-	line.add_theme_constant_override("separation", 6)
-	# Each number its stat's icon, as the pack's doll shows them (PIX-626).
-	var art := StatBlock.icon({"damage": "attack"}.get(key, key))
-	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	line.add_child(art)
-	var said := Text.t("Damage %d") % value if key == "damage" else (Text.t("Armour %d") % value if key == "armor" else "+%d %s" % [value, Text.t(Skills.ABBR.get(key, key))])
-	line.add_child(UiStyle.label(said, UiStyle.reading(14), UiStyle.INK))
-	if step != 0:
-		line.add_child(UiStyle.trend(step > 0))
-		line.add_child(UiStyle.label("+%d" % step if step > 0 else str(step), UiStyle.reading(14), UiStyle.GAIN if step > 0 else UiStyle.LAMP))
-	return line
+static func _and(one: String, other: String) -> String:
+	return other if one == "" else one if other == "" else "%s. %s" % [one, other]
 
+
+## Lines run on into one paragraph, a stop after each that has none.
+static func _flowing(lines: PackedStringArray) -> String:
+	var out: PackedStringArray = []
+	for line in "\n".join(lines).split("\n", false):
+		line = line.strip_edges()
+		if line != "":
+			out.append(line if line.right(1) in [".", "!", "?", "\u2026", ":", "\u00bb"] else line + ".")
+	return " ".join(out)
+
+
+## What E does to a row, in the card's few letters.
+func _verb(row: Dictionary) -> String:
+	if amount > 0:
+		return Text.t("Sell %d") % amount
+	if asking_junk:
+		return Text.t("Yes")
+	var short := {"Buy": Text.t("buy"), "Sell": Text.t("sell"), "Sell all junk": Text.t("sell"), "Salvage": Text.t("salvage"), "Reforge": Text.t("reforge"), "Quench": Text.t("quench")}
+	return Text.t("craft it") if tabs[tab] == "Craft" else short.get(row["verb"], Text.t(row["verb"]))
+
+
+## A stack's foot on the card: the gold after, and how many go, a key each
+## way and one for all of them, while the counter asks; before it asks, the
+## key that sells the lot.
+func _foot(row: Dictionary) -> void:
+	for name: String in ["fewer", "more_of_it", "all_of_it"]:
+		(book.get_node(name) as Control).size = Vector2.ZERO
+	if row.is_empty() or tabs[tab] != "Sell" or _stack_count() <= 1:
+		return
+	var on := sheet("card")
+	var m: Dictionary = marks["card"]["sell"]
+	var apart := float(m["apart"])
+	var after: Dictionary = m["after"]
+	var said := word(on, after, Text.t("Gold after"), UiStyle.FADED)
+	word(on, _from(after, span(said).y + apart), Text.thousands(GameState.pack.gold + int(row["cost"]) * maxi(1, amount)), UiStyle.INK, true)
+	var picker: Dictionary = m["picker"]
+	var x := float(picker["box"][0])
+	if amount > 0:
+		x = _key(on, "Left", "fewer", x) + apart
+		x = span(word(on, _from(picker, x), "%d / %d" % [amount, _stack_count()], UiStyle.INK, true)).y + apart
+		x = _key(on, "Right", "more_of_it", x) + apart
+	var all := Text.t("all") if amount > 0 else Text.t("sell all %d") % _stack_count()
+	var ends := span(on.get_node("verb") as Label).x + float(marks["card"]["key"][0])
+	var mark: Dictionary = marks["card"]["button"]
+	var px := Book.fitting(all, (ends - x - 14.0) * Book.PX, [int(marks["card"]["number"]["size"]) - 3, 16])
+	if x + 14.0 + Book.wide(all, px) / Book.PX <= ends:
+		var at := x
+		x = _key(on, "Z", "all_of_it", x) + apart
+		x = span(word(on, {"box": [0, mark["box"][1], 60, mark["box"][3]], "size": px, "align": "left"}, all, UiStyle.FADED, false, Vector2(x, 0))).y
+		var place := book.get_node("all_of_it") as Control
+		place.size.x = (x - at + 3.0) * Book.PX
+
+
+## `mark` begun at `x` instead, a sum's width across.
+static func _from(mark: Dictionary, x: float) -> Dictionary:
+	var out := mark.duplicate(true)
+	out["box"][0] = x
+	out["box"][2] = 50
+	return out
+
+
+## A key's cap on the card's foot from `x`, and its place `called` for a
+## finger round it; gives where it ends.
+func _key(on: Control, key: String, called: String, x: float) -> float:
+	var y := float(marks["card"]["sell"]["keys"])
+	var cap := _cap(key, Vector2(x, y))
+	on.add_child(cap)
+	var wide := cap.get_combined_minimum_size().x / Book.PX
+	var place := book.get_node(called) as Control
+	place.position = Vector2(x - 3.0, y - 3.0) * Book.PX
+	place.size = Vector2(wide + 6.0, 17.0) * Book.PX
+	return x + wide
+
+
+## The thread from the shelves over the fold, or from the list's row.
+func pull(out := 1.0) -> void:
+	if tabs[tab] != "Buy" or resting or rows.is_empty():
+		super(out)
+		return
+	var on := sheet("thread")
+	Layout.clear(on)
+	var layer := "shop/thread_%d" % int(_off_shelf.y)
+	_thread(on, layer, Vector2(maxf(0.0, _off_shelf.x - float(paper["places"][layer + ".png"][0])), 0), out, Vector2.RIGHT)
+
+
+# ---- what E does -----------------------------------------------------------------------
 
 ## What all the junk is, in a line: "12 × Forest Herb, Rusty Sword".
 static func _lot_line(lot: Dictionary) -> String:
@@ -982,31 +1186,31 @@ static func _lot_line(lot: Dictionary) -> String:
 	return ", ".join(parts)
 
 
-## A price line on the card: its words, then the coin and the sum.
-static func _coins(row: HBoxContainer, words: String, sum: int, color: Color) -> void:
-	Layout.clear(row)
-	var said := UiStyle.label(words, UiStyle.reading(14), UiStyle.FADED)
-	said.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(said)
-	row.add_child(UiStyle.purse(sum, UiStyle.reading(16), color))
-
-
-func _on_row_input(event: InputEvent, tab_name: String, index: int) -> void:
-	var click := event as InputEventMouseButton
-	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-		# A row of the list beside the chosen one: its tab first.
-		if tab_name != tabs[tab]:
-			switch(tabs.find(tab_name))
-			_select(index)
-		elif click.double_click and index == selected:
-			_act()
-		else:
-			_select(index)
-
-
+## The deal, and the thing on its way over the fold: into the pack, or onto
+## the shelves, where this visit's sales wait first.
 func _act() -> void:
 	if rows.is_empty():
 		return
+	var gold := GameState.pack.gold
+	var picture := icon_of(String(rows[selected].get("icon", "")))
+	var buying := tabs[tab] == "Buy"
+	var m: Dictionary = marks["shelves"]
+	var place := selected % int(m["goods"])
+	var columns: Array = m["columns"]
+	var good := Vector2(columns[place % columns.size()], m["boards"][place / columns.size()]) if buying else Vector2(columns[0], m["boards"][0])
+	var list: Dictionary = marks["list"]
+	var row_at := Vector2(list["at"][0], float(list["at"][1]) + maxi(0, selected - first) * float(list["step"]))
+	_deal()
+	if not _paired() or GameState.pack.gold == gold or picture == null:
+		return
+	good -= Vector2(24, 16)
+	if buying:
+		fly(picture, good, SATCHEL if tabs.size() <= int(marks["yours"]["most_tabs"]) else SELL_TAB)
+	else:
+		fly(picture, row_at, good)
+
+
+func _deal() -> void:
 	var row := rows[selected]
 	# The question answered: as many as asked, or all the junk (PIX-336).
 	if amount > 0:
@@ -1027,10 +1231,7 @@ func _act() -> void:
 	if not row["enabled"]:
 		# A recipe says what it lacks (PIX-234); anything else, only no.
 		var why: String = row["why_of"].call() if row.has("why_of") else ""
-		status.text = why if why != "" else "Not possible right now."
-		# Shown now, under the row it is about (PIX-571: unseen until the
-		# next row was chosen, it then stood under that one's card).
-		status.visible = true
+		_tell(why if why != "" else "Not possible right now.")
 		Sound.play("ui_deny")
 		return
 	row["action"].call()

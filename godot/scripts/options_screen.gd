@@ -1,26 +1,22 @@
 class_name OptionsScreen
-extends Screen
+extends GoodsPage
 ## areas: screen
-## Options (Options.tsx), in tabs (PIX-546): Sound (music, effects and
-## ambience, PIX-411), Display, Access and Controls, the journal's tabs on
-## the page's top edge. They open on the tabs: A/D turn them, W/S go down
-## into a tab's rows and back up to the tabs past either end. On a row A/D
-## move a slider or flip a switch, E flips a switch too and rebinds a key
-## (the next key pressed takes it; Esc cancels); on a key's row A/D cross
-## to the other column (PIX-484). Everything is saved at once in
-## GameSettings. Esc closes. Under the rows a line says what the chosen one
-## does, or what the tab holds while the keys are on the tabs (PIX-550).
+## Options (Options.tsx), a page of the courier's book, in tabs (PIX-546):
+## Sound (music, effects and ambience, PIX-411), Display, Access and
+## Controls, the journal's ribbons over the right-hand page. On the left the
+## tab's picture and under it what the chosen row does, or what the tab holds
+## while the keys are on the tabs (PIX-550). They open on the tabs: A/D turn
+## them, W/S go down into a tab's rows and back up to the tabs past either
+## end. On a row A/D move a bead along its line or strike a switch's stamp, E
+## strikes it too and rebinds a key (the next key pressed takes it; Esc
+## cancels); on a key's row A/D cross to the other column (PIX-484).
+## Everything is saved at once in GameSettings. Esc closes.
 
-## The tabs, by the names they show.
+## The tabs, by the names they show, and the picture of each.
 const TABS := ["Sound", "Display", "Access", "Controls"]
-## The page, as every screen's (PIX-388).
-const PAGE := Rect2(80, 72, 1120, 556)
+const PICTURES := ["opt_sound", "opt_display", "opt_access", "opt_keys"]
 ## How many of the keys stand in the Controls' left column.
 const KEYS_LEFT := 8
-## The room over and under a row's words inside its rim: the box's own, now
-## a tab holds eight rows a column at most (PIX-484 had cut it to 3 for
-## seventeen rows and four headings down one).
-const ROW_PAD := 6
 ## What each tab holds, said under its rows while the keys are on the tabs
 ## (PIX-550), in TABS' order.
 const TAB_HELP := [
@@ -39,63 +35,32 @@ static var back_at := -1
 static var back_tab := 0
 
 var world: World
-## The tab shown (TABS' index), and whether the tabs themselves are chosen:
-## left and right then turn them, and no row is lit.
-var tab := 0
+## Whether the tabs themselves are chosen: left and right then turn them, and
+## no row is lit.
 var on_tabs := true
-var tabs_row: HBoxContainer
-## The shown tab's rows.
-var rows: Array[Dictionary] = []
-var selected := 0
+var tabs_row: Control
 ## The action waiting for its new key, "" when none.
 var listening := ""
-## A tab's rows mid-page in the left one; the keys fill both.
-var columns: Array[VBoxContainer] = []
-var status: Label
-## The line under the rows (PIX-550): what the chosen row does, or what the
-## tab holds; made again with the rows.
+## The line under the picture (PIX-550): what the chosen row does, or what
+## the tab holds.
 var help: Label
-## The keys' footer, and the one shown while a key is awaited (PIX-434).
-var footer: Control
-var waiting_footer: Control
+## The loop round the chosen row.
+var _pen: NinePatchRect
 
 
 func _open() -> void:
+	open_goods("ledger", Text.t("Options"))
+	# Over the title and the pause menu.
 	layer = 7
-	dim()
-	var title := UiStyle.title("Options")
-	add_child(title)
-	# On the page's top edge, a gap past the title, as the journal's (PIX-543).
-	tabs_row = HBoxContainer.new()
-	tabs_row.position = Vector2(maxf(PAGE.position.x + UiStyle.INSET, title.position.x + Layout.words_width(title) + UiStyle.GAP), PAGE.position.y - 36)
-	tabs_row.custom_minimum_size.y = 36
-	tabs_row.add_theme_constant_override("separation", 4)
-	add_child(tabs_row)
-	var card := PanelContainer.new()
-	# The screens' page, inset and room above the keys (PIX-388).
-	card.position = PAGE.position
-	card.custom_minimum_size = PAGE.size
-	card.add_theme_stylebox_override("panel", UiStyle.window(UiStyle.INSET))
-	add_child(card)
-	var halves := HBoxContainer.new()
-	halves.add_theme_constant_override("separation", 40)
-	# A tab with one column of rows holds it mid-page.
-	halves.alignment = BoxContainer.ALIGNMENT_CENTER
-	card.add_child(halves)
-	for i in 2:
-		var column := VBoxContainer.new()
-		column.custom_minimum_size = Vector2((PAGE.size.x - 2 * UiStyle.INSET - 40) / 2.0, 0)
-		column.add_theme_constant_override("separation", 0)
-		halves.add_child(column)
-		columns.append(column)
-	# In the Controls' right column's free foot (PIX-434: under the card it
-	# ran over the frame), two lines tall and read from the bottom.
-	status = Layout.wrapped(UiStyle.label("", 14, UiStyle.LAMP, Vector2(660, 556)), 516)
-	status.custom_minimum_size.y = 47
-	status.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	add_child(status)
-	waiting_footer = UiStyle.screen_footer(Text.t("Press the new key") + "      Esc  " + Text.t("keep the old one"))
-	add_child(waiting_footer)
+	marks = marks["options"]
+	sheet("picture")
+	help = Book.ink("", int(marks["help"]["size"]), UiStyle.INK)
+	help.add_theme_constant_override("line_spacing", int(marks["help"]["pitch"]) - roundi(_height(int(marks["help"]["size"]), false)))
+	book.add_child(Book.write(help, marks["help"]["box"]))
+	tabs_row = sheet("tabs")
+	sheet("rows")
+	sheet("news")
+	book.add_child(Book.piece("fold"))
 	if back_at >= 0:
 		tab = back_tab
 		selected = back_at
@@ -111,6 +76,9 @@ func _open() -> void:
 ## alone, a switch by those or E, and on a key's row left and right cross
 ## to the other column and E rebinds.
 func _name_keys() -> void:
+	if listening != "":
+		say_keys(Text.t("Press the new key") + "      Esc  " + Text.t("keep the old one"))
+		return
 	var row: Dictionary = rows[selected]
 	var acts := "{key:move_left}/{key:move_right} / {key:interact}  change      "
 	if on_tabs:
@@ -119,11 +87,7 @@ func _name_keys() -> void:
 		acts = "{key:move_left}/{key:move_right}  adjust      "
 	elif row.has("rebind") or row.has("act"):
 		acts = "{key:move_left}/{key:move_right}  other column      " + ("{key:interact}  rebind      " if row.has("rebind") else "{key:interact}  reset      ")
-	footer = UiStyle.refooted(self, footer, "{key:move_up}/{key:move_down}  choose      " + acts + "Esc  close")
-	# The page keeps off its keys (Layout.crowded: a seventeenth row had
-	# grown it under them).
-	footer.set_meta(Layout.CLEAR, true)
-	footer.visible = listening == ""
+	say_keys("{key:move_up}/{key:move_down}  choose      " + acts + "Esc  close")
 
 
 ## The keys' line under the rows names them too, so all of it again.
@@ -133,12 +97,12 @@ func _hands_changed() -> void:
 
 ## Whether `row` is a slider (a volume), which only left and right move.
 func _slides(row: Dictionary) -> bool:
-	return row.has("adjust") and (row["adjust"] as Callable).get_method() == &"_volume"
+	return row.has("share")
 
 
 ## A switch's row on tab `at`, for the setting named `setting`.
 func _switch_row(at: int, label: String, setting: String, says: String) -> Dictionary:
-	return {"tab": at, "label": label, "value": "On" if GameState.settings.get(setting) else "Off", "adjust": _flip.bind(setting), "help": says}
+	return {"tab": at, "label": label, "switch": GameState.settings.get(setting), "value": "On" if GameState.settings.get(setting) else "Off", "adjust": _flip.bind(setting), "help": says}
 
 
 ## Every tab's rows, each with its `tab` (TABS' index), a control and its
@@ -147,10 +111,10 @@ func _switch_row(at: int, label: String, setting: String, says: String) -> Dicti
 func _build() -> Array[Dictionary]:
 	var settings := GameState.settings
 	var out: Array[Dictionary] = []
-	out.append({"tab": 0, "label": "Sound", "value": "Muted" if settings.muted else "On", "adjust": _flip.bind("muted"), "help": "Everything the game plays, at once. Muted silences it and keeps your three volumes."})
-	out.append({"tab": 0, "label": "Music volume", "value": Text.percent(roundi(settings.music_volume * 100)), "adjust": _volume.bind("music"), "help": "The music alone. At its lowest the world is left to its own sounds."})
-	out.append({"tab": 0, "label": "Effects volume", "value": Text.percent(roundi(settings.sfx_volume * 100)), "adjust": _volume.bind("sfx"), "help": "Fights, spells, the menus and the short jingles. The slider ticks at the level it sets."})
-	out.append({"tab": 0, "label": "Ambience volume", "value": Text.percent(roundi(settings.ambience_volume * 100)), "adjust": _volume.bind("ambience"), "help": "The weather, the birds and the fires. Lower it when a long rain wears on you."})
+	out.append({"tab": 0, "label": "Sound", "switch": not settings.muted, "value": "Muted" if settings.muted else "On", "adjust": _flip.bind("muted"), "help": "Everything the game plays, at once. Muted silences it and keeps your three volumes."})
+	out.append({"tab": 0, "label": "Music volume", "share": settings.music_volume, "value": Text.percent(roundi(settings.music_volume * 100)), "adjust": _volume.bind("music"), "help": "The music alone. At its lowest the world is left to its own sounds."})
+	out.append({"tab": 0, "label": "Effects volume", "share": settings.sfx_volume, "value": Text.percent(roundi(settings.sfx_volume * 100)), "adjust": _volume.bind("sfx"), "help": "Fights, spells, the menus and the short jingles. The slider ticks at the level it sets."})
+	out.append({"tab": 0, "label": "Ambience volume", "share": settings.ambience_volume, "value": Text.percent(roundi(settings.ambience_volume * 100)), "adjust": _volume.bind("ambience"), "help": "The weather, the birds and the fires. Lower it when a long rain wears on you."})
 	out.append({"tab": 0, "label": "Soundtrack", "value": "Orchestral" if settings.soundtrack == "orchestral" else "Retro", "adjust": _soundtrack, "help": "The same tunes in two recordings: a full orchestra, or the chiptune of an old console. The music changes at once."})
 	out.append(_switch_row(1, "Fullscreen", "fullscreen", "The game takes the whole screen. Off, it stays in a window."))
 	out.append(_switch_row(1, "CRT scanlines", "scanlines", "A dark line every third row and darker corners, like an old television. For the look alone."))
@@ -194,60 +158,94 @@ func _refresh() -> void:
 	rows = rows_of(tab)
 	selected = clampi(selected, 0, rows.size() - 1)
 	_name_keys()
-	footer.visible = listening == ""
-	waiting_footer.visible = listening != ""
-	Layout.clear(tabs_row)
-	for at in TABS.size():
-		var chip := PanelContainer.new()
-		chip.add_theme_stylebox_override("panel", UiStyle.tab(at == tab))
-		chip.set_meta("chosen", at == tab)  # what play.py's `focus` reads (PlayBridge.chosen)
-		chip.add_child(UiStyle.label(TABS[at], 16, UiStyle.plank_ink(at == tab)))
-		chip.gui_input.connect(_on_tab_click.bind(at))
-		if at == tab and on_tabs:
-			# The keys stand on the tabs: the chosen one framed as a chosen row
-			# is (PIX-546 review: nothing on screen said where they stood).
-			chip.set_meta("lit", true)
-			chip.draw.connect(func() -> void: chip.draw_style_box(UiStyle.box(Color(0, 0, 0, 0), UiStyle.LAMP, 0), Rect2(Vector2.ZERO, chip.size)))
-		tabs_row.add_child(chip)
-	# The keys alone fill both columns, and only they have a line to say.
-	columns[1].visible = tab == TABS.find("Controls")
-	status.visible = columns[1].visible
-	for column in columns:
-		for child in column.get_children():
-			column.remove_child(child)
-			child.queue_free()
-	var edge := MarginContainer.new()
+	_show_tabs()
+	var on := sheet("picture")
+	Layout.clear(on)
+	on.add_child(Book.drawn(art("ledger/" + PICTURES[tab]), Vector2(marks["picture"][0], marks["picture"][1])))
+	help.text = Controls.say(Text.t(TAB_HELP[tab] if on_tabs else String(rows[selected]["help"])))
+	var list := sheet("rows")
+	Layout.clear(list)
 	for index in rows.size():
-		var row: Dictionary = rows[index]
-		var list: VBoxContainer = columns[row.get("column", 0)]
-		var chosen := index == selected and not on_tabs
-		var line := PanelContainer.new()
-		var rim := UiStyle.box(Color(UiStyle.CARD, 0.9) if chosen else Color(0, 0, 0, 0), UiStyle.LAMP if chosen else Color(0, 0, 0, 0), 4)
-		rim.content_margin_top = ROW_PAD
-		rim.content_margin_bottom = ROW_PAD
-		# The value stood 2 px off the lit rim on the right, the label 3 on
-		# the left (PIX-535); on every row, so no value steps as it's chosen.
-		rim.content_margin_right += 2
-		line.add_theme_stylebox_override("panel", rim)
-		edge.add_theme_constant_override("margin_left", roundi(rim.content_margin_left))
-		edge.add_theme_constant_override("margin_right", roundi(rim.content_margin_right))
-		var inner := HBoxContainer.new()
-		line.add_child(inner)
-		var label := UiStyle.label(row["label"], 15, UiStyle.INK)
-		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		inner.add_child(label)
-		inner.add_child(UiStyle.label(row["value"], 15, UiStyle.LAMP if chosen else UiStyle.FADED))
-		line.gui_input.connect(_on_row_click.bind(index))
-		list.add_child(line)
-	# Under the rows, in the reading type (Large reading text grows it as it
-	# is switched on), flush with the rows' words inside their rims; the keys'
-	# line names them as they are bound now.
-	var gap := Control.new()
-	gap.custom_minimum_size.y = UiStyle.GAP
-	columns[0].add_child(gap)
-	help = Layout.wrapped(UiStyle.label(Controls.say(Text.t(TAB_HELP[tab] if on_tabs else String(rows[selected]["help"]))), UiStyle.reading(UiStyle.TEXT), UiStyle.INK), columns[0].custom_minimum_size.x - edge.get_theme_constant("margin_left") - edge.get_theme_constant("margin_right"))
-	edge.add_child(help)
-	columns[0].add_child(edge)
+		_show_row(list, index)
+	var news := sheet("news")
+	Layout.clear(news)
+	if status.text != "":
+		var mark: Dictionary = marks["news"]
+		slip(news, "shared/label_on", mark["words"], mark["strip"], Text.t(status.text), float(mark["words"]["box"][0]) + float(mark["words"]["box"][2]) / 2.0, UiStyle.LAMP)
+
+
+## The four ribbons, the open one's red, ringed while the keys stand on them
+## (PIX-546 review: nothing on screen said where they stood).
+func _show_tabs() -> void:
+	Layout.clear(tabs_row)
+	var m: Dictionary = marks["tabs"]
+	var wide := TABS.map(func(name: String) -> float: return roundf(Book.wide(Text.t(name), int(m["size"]), true) / Book.PX) + 2.0 * float(m["pad"]))
+	var x: float = float(m["right"]) - wide.reduce(func(sum: float, one: float) -> float: return sum + one + float(m["gap"]), 0.0)
+	for at in TABS.size():
+		var open := at == tab
+		var chip := Control.new()
+		chip.position = Vector2(x, 0) * Book.PX
+		chip.size = Vector2(wide[at], float(m["touch"])) * Book.PX
+		chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		chip.set_meta("chosen", open)  # What play.py's `focus` reads (PlayBridge.chosen).
+		chip.gui_input.connect(_on_tab_click.bind(at))
+		tabs_row.add_child(chip)
+		var ribbon := "shared/ribbon_tab_open" if open else "shared/ribbon_tab"
+		chip.add_child(stretched(ribbon, Rect2(-1, float(m["top"]) - 1.0, wide[at] + 4.0, art(ribbon).get_size().y)))
+		chip.add_child(Book.line(Text.t(TABS[at]), Vector2(wide[at] / 2.0, float(m["middle_open" if open else "middle"])), int(m["size"]), LIT if open else UiStyle.INK, open, "center"))
+		if open and on_tabs:
+			chip.set_meta("lit", true)
+			chip.add_child(ring(Rect2(1, float(m["top"]) + 1.0, wide[at] - 2.0, 13), LIT))
+		x += float(wide[at]) + float(m["gap"])
+
+
+## One row: its name and what moves it, a bead on its line, a switch's stamp,
+## a key's cap or a value in words; the chosen one in the red pen's loop.
+func _show_row(list: Control, index: int) -> void:
+	var row: Dictionary = rows[index]
+	var keys: bool = row.has("column")
+	var m: Dictionary = marks["keys" if keys else "rows"]
+	var at: Array = m["at"][row["column"]] if keys else m["at"]
+	var down := index - KEYS_LEFT if keys and row["column"] == 1 else index
+	var chosen := index == selected and not on_tabs
+	var line := Control.new()
+	line.position = Vector2(at[0], int(at[1]) + down * int(m["step"])) * Book.PX
+	line.size = Vector2(m["wide"], m["tall"]) * Book.PX
+	line.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	line.set_meta("chosen", chosen)  # What play.py's `focus` reads (PlayBridge.chosen).
+	line.gui_input.connect(_on_row_click.bind(index))
+	list.add_child(line)
+	var ink := UiStyle.LAMP if chosen else UiStyle.INK
+	word(line, m["alone" if row.has("act") else "label"], Text.t(String(row["label"])), ink, chosen)
+	var value := Text.t(String(row["value"]))
+	if _slides(row):
+		var piece: Dictionary = Book.doc("ledger/ledger")["pieces"]
+		var from := Vector2(m["line"][0], m["line"][1])
+		line.add_child(Book.drawn(art("ledger/line"), from))
+		var track: Array = piece["line"]["track"]
+		var bead := Vector2(roundf(lerpf(track[0], track[1], float(row["share"]))), track[2])
+		line.add_child(Book.drawn(art("ledger/bead"), from + bead - Vector2(piece["bead"]["middle"][0], piece["bead"]["middle"][1])))
+		word(line, m["share"], value, ink)
+	elif row.has("switch"):
+		line.add_child(Book.drawn(art("ledger/on" if row["switch"] else "ledger/off"), Vector2(m["stamp"][0], m["stamp"][1])))
+		word(line, m["state"], value, ink if row["switch"] else UiStyle.FADED)
+	elif row.has("rebind"):
+		var cap := UiStyle.keycap("..." if listening == row["rebind"] else String(row["value"]), true)
+		line.add_child(cap)
+		cap.position = Vector2(m["cap"][0], m["cap"][1]) * Book.PX - Vector2(cap.get_combined_minimum_size().x, cap.get_combined_minimum_size().y / 2.0).round()
+	elif value != "":
+		word(line, m["value"], value, ink, true)
+	if chosen:
+		_pen = Book.stretched("first/loop", float(m["wide"]), Vector2(0, (float(m["tall"]) - 16.0) / 2.0), 3)
+		line.add_child(_pen)
+
+
+## The choice moved: the pen draws its loop round the row.
+func _draw_loop() -> void:
+	_refresh()
+	if not on_tabs and not GameState.settings.reduce_motion:
+		var pen := _pen
+		pen.create_tween().tween_method(func(step: int) -> void: pen.region_rect = Book.frame("first/loop", step), 0, 3, STROKE_S)
 
 
 ## "" follows the system's language: shown as what that is.
@@ -271,12 +269,26 @@ func _language(step: int) -> void:
 	reload_world()
 
 
+## A press on a row does what E does; on a slider's line it puts the bead
+## there, and held, takes it along.
 func _on_row_click(event: InputEvent, index: int) -> void:
 	var click := event as InputEventMouseButton
-	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-		selected = index
-		on_tabs = false
+	var pressed := click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT
+	var held := event as InputEventMouseMotion
+	if not pressed and not (held != null and held.button_mask & MOUSE_BUTTON_MASK_LEFT and _slides(rows[index])):
+		return
+	selected = index
+	on_tabs = false
+	if not _slides(rows[index]):
 		_act(1)
+		return
+	var track: Array = Book.doc("ledger/ledger")["pieces"]["line"]["track"]
+	var at := (event as InputEventMouse).position.x / Book.PX - float(marks["rows"]["line"][0])
+	var steps := roundi(inverse_lerp(track[0], track[1], at) * 10.0) - roundi(float(rows[index]["share"]) * 10.0)
+	if steps != 0 and at > 0.0:
+		_act(steps)
+	else:
+		_refresh()
 
 
 ## A click on a tab opens it.
@@ -355,7 +367,7 @@ func _press() -> void:
 func _cross() -> void:
 	status.text = ""
 	selected = mini(selected + KEYS_LEFT, rows.size() - 1) if selected < KEYS_LEFT else selected - KEYS_LEFT
-	_refresh()
+	_draw_loop()
 
 
 ## Down from the tabs to the first row (up, to the last), along the rows,
@@ -371,7 +383,7 @@ func _move(step: int) -> void:
 		on_tabs = true
 	else:
 		selected += step
-	_refresh()
+	_draw_loop()
 
 
 func _act(direction: int) -> void:

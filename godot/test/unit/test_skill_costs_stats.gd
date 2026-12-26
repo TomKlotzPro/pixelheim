@@ -47,16 +47,16 @@ func test_a_slot_shows_its_cost_and_goes_red_when_the_hero_cant_pay() -> void:
 	var cost := int(Skills.docked(hero)[0]["mpCost"])
 	hero.mp = cost
 	dock._process(0.0)
-	var tag: Panel = dock.slots[0]["cost"]
+	var tag: Label = dock.slots[0]["cost"]
 	assert_true(tag.visible)
-	assert_eq(_words(tag).text, str(cost), "digits alone, so French fits")
-	assert_eq(_words(tag).get_theme_color("font_color"), UiStyle.CREAM)
+	assert_eq(tag.text, str(cost), "digits alone, so French fits")
+	assert_eq(tag.get_theme_color("font_color"), HudDockScript.PRINT)
 	hero.mp = cost - 1
 	dock._process(0.0)
-	assert_eq(_words(tag).get_theme_color("font_color"), HudDockScript.BARS["hp"][1], "too dear: red")
+	assert_eq(tag.get_theme_color("font_color"), HudDockScript.TOO_DEAR, "too dear: red")
 	assert_eq(dock.slots[0]["slot"].modulate.a, 1.0, "the slot dims its art, not the cost")
 	assert_lt(dock.slots[0]["art"].modulate.a, 1.0)
-	assert_false(dock.slots[5]["cost"].visible, "no skill on key 6, no cost")
+	assert_false(dock.slots[5]["cost"].is_visible_in_tree(), "no skill on key 6, no cost")
 
 
 ## PIX-694: the potion's slot, the heal key's name and how many are left.
@@ -66,12 +66,12 @@ func test_the_dock_counts_the_potions_left() -> void:
 	var dock := _dock()
 	dock._process(0.0)
 	assert_eq(_words(dock.potion["key"]).text, "H")
-	assert_eq(_words(dock.potion["cost"]).text, "3", "every health potion, no bread")
+	assert_eq(dock.potion["cost"].text, "x3", "every health potion, no bread")
 	GameState.pack.items = {}
 	dock.refresh()
 	dock._process(0.0)
-	assert_eq(_words(dock.potion["cost"]).text, "0")
-	assert_eq(_words(dock.potion["cost"]).get_theme_color("font_color"), HudDockScript.BARS["hp"][1], "red")
+	assert_eq(dock.potion["cost"].text, "x0")
+	assert_eq(dock.potion["cost"].get_theme_color("font_color"), HudDockScript.LOW, "red")
 
 
 func test_cant_pay_counts_the_health_a_skill_takes_too() -> void:
@@ -255,23 +255,22 @@ func test_every_stat_has_its_icon() -> void:
 func test_the_hp_bar_wears_an_ailments_colour_while_it_lasts() -> void:
 	_lend("rogue")
 	var dock := _dock()
-	var fill: ColorRect = dock.bars["hp"]["fill"]
+	var fill: TextureRect = dock.bars["hp"]["tube"].fill
 	dock._process(0.0)
-	assert_eq(fill.color, HudDockScript.BARS["hp"][0], "whole: red")
+	assert_eq(fill.texture, HudArt.texture("fill_hp"), "whole: red")
 	var ailments: Ailments = dock.world.player.ailments
 	ailments.inflict({"kind": "stun", "chance": 1.0, "turns": 2, "power": 0}, func() -> float: return 0.0)
 	ailments.inflict({"kind": "poison", "chance": 1.0, "turns": 2, "power": 1}, func() -> float: return 0.0)
 	dock._process(0.0)
-	assert_eq(fill.color, HudDockScript.AILING["poison"][0], "poisoned: poison's colour, a stun aside")
-	assert_eq(dock.bars["hp"]["shine"].color, HudDockScript.AILING["poison"][1])
+	assert_eq(fill.texture, HudArt.texture("fill_poison"), "poisoned: poison's colour, a stun aside")
 	dock.refresh()
-	assert_eq(fill.color, HudDockScript.AILING["poison"][0], "a tick's refresh keeps it")
+	assert_eq(fill.texture, HudArt.texture("fill_poison"), "a tick's refresh keeps it")
 	ailments.clear()
 	dock._process(0.0)
-	assert_eq(fill.color, HudDockScript.BARS["hp"][0], "cured: red again")
+	assert_eq(fill.texture, HudArt.texture("fill_hp"), "cured: red again")
 	for kind: String in HudDockScript.AILING:
-		for bar: String in HudDockScript.BARS:
-			assert_ne(HudDockScript.AILING[kind][0], HudDockScript.BARS[bar][0], "%s: no other bar's colour (%s)" % [kind, bar])
+		for other: String in ["hp", "en", "mp"]:
+			assert_ne(HudArt.texture("fill_" + kind).get_image().get_data(), HudArt.texture("fill_" + other).get_image().get_data(), "%s: no other tube's colour (%s)" % [kind, other])
 
 
 ## PIX-484: a skill's key that does nothing flashes its slot and settles.

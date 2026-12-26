@@ -241,7 +241,7 @@ func _run_test_harness() -> void:
 	if flags.has("play"):
 		for _frame in 600:
 			await get_tree().process_frame
-			if world.neighbours.settled() and world.camera_rig.settled():
+			if world.view == null or (world.neighbours.settled() and world.camera_rig.settled()):
 				break
 		stepping = false
 		return
@@ -267,7 +267,7 @@ func _run_test_harness() -> void:
 	# reads them: a page's console is no file to grep.
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.pixelheimPerf = " + JSON.stringify({
-			"map": world.map.id, "cpu": report.noted("cpu"), "frames": report.noted("frames"), "perf": perf, "report": line}))
+			"map": world.map.id if world.map != null else "", "cpu": report.noted("cpu"), "frames": report.noted("frames"), "perf": perf, "report": line}))
 	# `--batch` (PIX-360): the batch's next flow, from a boot's state.
 	if HarnessBoot.next_flow(get_tree()):
 		return

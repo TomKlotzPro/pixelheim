@@ -21,9 +21,8 @@ PIX-138). Their licences forbid redistributing the packs, so they are not in
 this repository: they live in the private `TomKlotzPro/pixelheim-assets` repo
 under `retro-rpg/shade/`. `scripts/fetch-private-art.sh`
 installs the atlas into `godot/assets/puny/medieval/` and every icon
-`icons.json` names into `godot/assets/puny/shade/`, and GegX's UI kit, prepared
-by `tools/ui_kit_prep.gd` and named in `assets/puny/ui_kit.json`, into
-`godot/assets/puny/gegx/`, and ninth-jedi's paid Farm Animals (the town's
+`icons.json` names into `godot/assets/puny/shade/`, and
+ninth-jedi's paid Farm Animals (the town's
 hens, sheep, pigs and cattle, `retro-rpg/ninth-jedi/farm-animals/`, PIX-387)
 into `godot/assets/puny/animals/`, and Leohpaz's paid sound packs as the
 game plays them (`retro-rpg/leohpaz/pixelheim/`, PIX-411) and his RPG music
@@ -201,9 +200,9 @@ godot --path godot -- --screenshot saves --slots res://test/fixtures/slots
 godot --path godot -- --screenshot --map town portal  # walk into the nearest doorway
 godot --path godot -- --screenshot die                # fall, then wake at the inn
 godot --path godot -- --screenshot title options     # options over the title, before any hero
-godot --path godot -- --screenshot title --wait 8      # hold the shot (the dragon crosses the moon about 8 s in)
-godot --path godot -- --screenshot title still        # with Reduce motion on (no sway, drift, dragon or shine)
-godot --path godot -- --screenshot title --keys enter --wait 6.5   # the opening, mid-way (Fafnyr wakes); `--keys enter,esc` skips it
+godot --path godot -- --screenshot title --title-clock 100   # its night (dusk at 40; `told` for the dawn after the story)
+godot --path godot -- --screenshot title still        # with Reduce motion on (the painting still, no shine)
+godot --path godot -- --screenshot title --keys enter --wait 6.5   # the opening (Pixelheim at nightfall); `--keys enter,esc` skips it
 godot --path godot -- --screenshot --map vault_3 clear   # a floor of the Kings' Vault, every foe on it felled (its guardian too)
 godot --path godot -- --screenshot --story ending_home --wait 20  # any story scene over the world (vault_door, ending_home: the credits roll)
 godot --path godot -- --screenshot title --keys s,s,s # walk the title's menu with real keys (w, s, e, enter, esc, space)
@@ -334,43 +333,38 @@ most of a slow frame).
 
 ### Loading
 
-While the game loads it shows the title's own first second (PIX-574): the
-City's square at the golden hour, the town gathered round the fountain, and
-PIXELHEIM where the title draws it. The game draws that picture itself, with
-the paid art (`tools/keyart.sh`), as CI builds the web page and the desktop
-app, and saves it over `assets/splash.png` before the export; it is never
-committed. In the repo `assets/splash.png` is a stand-in drawn pixel by pixel
-by `tools/splash.py` (PIX-296: a night under the Ashen Mountain, no pack
-art), and a title launched over it rises out of the night's colour instead.
-Either is the desktop app's boot splash (`boot_splash/image`, unsmoothed, in
-black bars on a window of another shape like the game's canvas) and the web
-page's picture: the web export uses the game's own shell, `web/shell.html`,
-where the picture shows from the first instant (PIX-517). The progress is
-the courier, drawn by `splash.py`, walking the road along the picture's foot
-with a lantern as far as the bytes have arrived (what the engine's
-`onProgress` counts) and lighting the road's ember lamps on the way, the
-count over their head ("38 / 64 MB"). Under the name a line of the world
-changes every few seconds; a line that hasn't moved for four seconds says
-that the first visit downloads the whole game; a failed load leaves a notice
-with a "Try again" link, and a second tab says the game is already open in
-another, starting by itself once that one closes. The words are English or French by the browser's
-language, from `splash.py`'s `WORDS`, written in the game's body font cut
-into pixels (the page loads nothing but itself and the picture); nothing is
-in the markup, so nothing shows in the wrong language before the title
-(PIX-295), and the tab and the window are titled just "Pixelheim". Over the
-stand-in the page also draws the stand-in's life (stars twinkling, the lake
-shimmering, windows and torches flickering, smoke, the mountain's embers);
-over the key art, only a band of dusk under the courier's road. Reduced
-motion keeps only the progress. The game tells the page when its first
-screen is up (`window.pixelheimShown`, from `world.gd`): the page fades over
-the title, whose own veil is the same picture lifting off the living scene
-(a launch's entrance, PIX-392); titles after it (back from the pause menu)
-rise out of the night's colour.
-`python3 godot/tools/splash.py` redraws the stand-in and writes its live
-points (the twinkling stars, the windows, the chimneys, the road, the
-courier, the words and their letters) into the shell; `--check` says when
-either is stale, and `tools/test_splash.py` holds the points and the words
-(each line fits, the French in the house style).
+While the game loads it shows the title's own first second: the courier on
+the hill at the golden hour, the town below, the dragon asleep, and PIXELHEIM
+where the title draws it. `tools/splash.py` lays that picture together from
+the layers the game draws (`assets/title/`) and saves it as
+`assets/splash.png`: the desktop app's boot splash (`boot_splash/image`,
+unsmoothed, in black bars on a window of another shape like the game's
+canvas) and the web page's picture (on a touch screen, whose shape the
+game's canvas takes, the page draws the painting round it too). The web export
+uses the game's own shell, `web/shell.html`, where the picture shows from the
+first instant (PIX-517). The progress is told in it: the town's windows catch
+the last of the sun, one by one, as the bytes arrive (what the engine's
+`onProgress` counts). On a
+paper label at the foot, a line of the world changes every few seconds over
+the count ("38 / 64 MB"); a line that hasn't moved for four seconds says that
+the first visit downloads the whole game; a failed load leaves a notice with
+a "Try again" ribbon, and a second tab says the game is already open in
+another, starting by itself once that one closes. The words are English or
+French by the browser's language, from `splash.py`'s `WORDS`, in the page's
+own cut of Alegreya Bold (the page loads nothing but itself and the picture);
+nothing is in the markup, so nothing shows in the wrong language before the
+title (PIX-295), and the tab and the window are titled just "Pixelheim".
+Reduced motion keeps only the progress. The game tells the page when its
+first screen is up (`window.pixelheimShown`, from `world.gd`), and the page
+fades off the title, which is the same picture come alive; titles after it
+(back from the pause menu) rise out of the night's colour.
+`python3 godot/tools/splash.py` lays the picture again and writes the page's
+windows, words and paper into the shell; `--check` says when either is stale,
+and `tools/test_splash.py` holds them (the French in the house style).
+
+The painting itself is drawn by `tools/title/title.py` (Pillow; the layers and
+their colours at the four hours) and packed for the game by
+`tools/title/pack.py`.
 
 ### Icon
 
@@ -502,10 +496,11 @@ fr.po, and no msgstr has a plain or no-break space where U+202F belongs.
 ## Layout
 
 - `scenes/main.tscn` — entry scene; all other nodes are built in code
-- `assets/fonts/` — Nunito (OFL) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
+- `assets/fonts/` — Alegreya (OFL, cut for the screen by `tools/type_cut.py`) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
 - `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): characters (hero, villagers, bestiary) from [Puny Characters + PunyMonsters](https://merchant-shade.itch.io/16x16-puny-characters) and [Mini World Sprites](https://merchant-shade.itch.io/16x16-mini-world-sprites), the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_art.gd` assigns who wears which sheet; `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
+- `assets/ui/opening/` — the opening's paintings and the strip of paper under them, drawn by `tools/opening/`; `opening.json` says how each lies and plays
 - `assets/map/ink.png` — the map screen's stamps (mountains, trees, landmarks, marks), drawn by `tools/map_ink.py`
-- `assets/ui/book/` — the courier's book, the hero's pages: the open book, each class's tree, the climb, the medallions and marks, drawn by `tools/book_art.py`; `book.json` says where each lies
+- `assets/ui/book/` — the courier's book, the hero's pages: the open book, each class's tree, the climb, the medallions and marks, drawn by `tools/book_art.py`; `book.json` says where each lies. The bestiary's layers (`codex/`, `codex.json`) are `tools/codex_art.py`'s, the big beasts (`beasts/`) `tools/beasts/draw.py`'s
 - `assets/maps/*.json` — all world maps (grid one row per line, spawn, portals), and `interactables.json` (chests, signs, waypoints); edit them directly
 - `assets/data/catalog.json` — items, roles and skill data
 - `assets/data/npcs.json` — villagers and recruits with their lines
@@ -526,17 +521,18 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/bank_screen.gd` — Mirelle's bank (Bank.tsx), open once she has settled in town
 - `scripts/book.gd` — The courier's field book, which the hero's own screens are pages of (BookPage)
 - `scripts/book_page.gd` — A screen that is a page of the courier's field book (Book): the desk, the open book on it, the page's title in ink and its keys along the desk.
+- `scripts/book_sheet.gd` — The layers of the book's pages drawn after its first ones (Book)
 - `scripts/boss_bar.gd` — The boss bar (PIX-210): across the top of the screen while a boss - or a named monster - hunts the hero.
 - `scripts/boss_brain.gd` — A boss that fights back (PIX-150): between bites, Fafnyr casts his own attacks, each told first by a red mark on the ground so a hero who reads it can step out
 - `scripts/boss_entrance.gd` — A named foe's entrance, the first time a hero meets it
-- `scripts/bounty_screen.gd` — The bounty board on the square (PIX-156): the named monsters posted so far, the wanted first, then the slain.
+- `scripts/bounty_screen.gd` — The bounty board on the square (PIX-156): the named monsters posted so far, the wanted first, then the slain, each a poster pinned on the right-hand page.
 - `scripts/changelog_screen.gd` — What's new (the web's Changelog page): every release, newest first, its version, codename and date over its notes, in one scrolling window.
 - `scripts/chapter_screen.gd` — A chapter of the main story opens (PIX-253 step 2) on a double page of the courier's book
-- `scripts/codex_screen.gd` — The codex (Codex.tsx): the trophy case.
+- `scripts/codex_screen.gd` — The bestiary, a spread of the courier's book
 - `scripts/companion.gd` — Bram beside the hero, for his one chapter (Company says when).
-- `scripts/companion_plate.gd` — The companion's line over the hero's bars (HudDock.company): his name and a small bar, red as the hero's own is; grey and filling while he sits a knock out.
+- `scripts/companion_plate.gd` — The companion's line over the hero's tubes (HudDock.company): his name and a small tube, red as the hero's own is; grey and filling while he sits a knock out.
 - `scripts/controls.gd` — The keys (src/app/settings.ts bindings, grown for real-time play)
-- `scripts/create_screen.gd` — Hero creation (CharacterCreation.tsx): seven roles with their pitch, the hero as they will start (every role in the same plain clothes, their first weapon in hand: PIX-391), their stats against the whole roster, the skills they start with, a name, and how the game opens
+- `scripts/create_screen.gd` — Hero creation, where the courier's book begins: « This book belongs to… » (FirstPage).
 - `scripts/cutscene.gd` — A story moment (PIX-31): a scene from assets/data/story.json played as ordered steps over a letterboxed stage, so writing one is editing data.
 - `scripts/dawn_screen.gd` — The dawn after the Night of Ash (PIX-197), played on the town itself rather than told over it.
 - `scripts/day_night.gd` — The day/night wheel: one deterministic clock turned by steps walked, its hours, when night falls and where the sun stands.
@@ -635,10 +631,12 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/waysides/waysides.gd` — Wayside lanterns on the Reach's main roads (PIX-397, step 4; the v0.307 world audit: « at night the Reach is unlit beyond the town »)
 - `scripts/fire_art.gd` — The fires of a burning house (PIX-327): the Night of Ash's ruins and the Night of Bells' roofs.
 - `scripts/firebolt.gd` — A foe's shot in flight: a fireborn elite's firebolt (PIX-155), or a shooter's arrow, ball or flame (PIX-410, Reach.shot).
+- `scripts/first_page.gd` — The first page of the courier's book, « This book belongs to… », which hero creation and the saves both are
 - `scripts/fought.gd` — Whoever a foe can fight, the hero and the companion walking with them, and the one way a foe's blow lands on them.
 - `scripts/gait.gd` — How the cast walks (PIX-243): the hero, the villagers, the monsters and the wagon all step through their sheet's walk (PunyArt.WALKS) by the ground they cover, not by the clock, so their feet keep pace with the ground at any speed
 - `scripts/game_clock.gd` — The game's own clock (PIX-276): the time the world has lived, counted in its physics ticks, sixty a second.
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
+- `scripts/goods_page.gd` — What the pack and a counter are both made of, as tools/pack_art.py draws them
 - `scripts/ground_detail.gd` — The small things in the grass (PIX-305): tufts, clover, flowers, pebbles, twigs, and the mire's reeds and sedge, which Scatter.detail picks a cell at a time.
 - `scripts/grown_art.gd` — The foes drawn bigger than their kind (Enemy.growth: the fourteen named ones, Fafnyr on the Night of Bells), drawn anew at that size on the world's own pixels.
 - `scripts/grown_looks.gd` — How each grown foe is drawn (GrownArt): its own stuff in place of its kind's colours, and what the story puts on it.
@@ -658,22 +656,23 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid, chosen as the small hero of the world is dressed (PunyArt.dressed)
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
-- `scripts/hud_dock.gd` — The hero's own HUD, in small dark pieces in the screen's bottom corners, so the world is what is seen first.
+- `scripts/hud_art.gd` — What stands over the world as it is played, drawn by the hand that drew the courier's book (assets/ui/hud/, by tools/hud_art.py)
+- `scripts/hud_dock.gd` — The hero's own HUD, the courier's small things (HudArt) in the screen's bottom corners, so the world is what is seen first.
 - `scripts/hurt_edge.gd` — The faint red at the screen's edges when the hero is hurt (PIX-447)
 - `scripts/ink.gd` — Where the pixels are (PIX-268): the ink a word draws in a pixel font and the head a figure's frame draws, measured on the pixels themselves, so a mark over a head is centred on the one by the other.
 - `scripts/interactables.gd` — Treasure chests, door signs and waypoints (assets/maps/interactables.json, edited by hand).
-- `scripts/inventory_screen.gd` — The pack and the paperdoll (Inventory.tsx)
+- `scripts/inventory_screen.gd` — The pack, a page of the courier's book (GoodsPage)
 - `scripts/item_icons.gd` — Every item's icon, the ailment marks and the stats', all Shade's (PIX-138), as mapped in assets/puny/icons.json
-- `scripts/journal_screen.gd` — The journal (Journal.tsx; PIX-171, redone for PIX-239 after Tom's playtest: « le journal c'est pas clair »).
+- `scripts/journal_screen.gd` — The journal (PIX-239, after Tom's playtest: « le journal c'est pas clair »), five pages of the courier's book, a ribbon each
 - `scripts/juice.gd` — How a fight feels (PIX-226): a pure-white flash when a blow lands, a death that dissolves pixel by pixel into embers, a squash and stretch on the hero, and a slash's arc trailing every swing in the weapon's colour.
 - `scripts/kept_ground.gd` — A map's ground as its first visit this session worked it out (One Reach, PIX-269, step 4)
 - `scripts/keycap.gd` — A key the player can press, drawn as one (PIX-193)
 - `scripts/lamp_art.gd` — Lamps and lit windows (PIX-311).
 - `scripts/layout.gd` — Where a screen's pieces may go (Solid Ground, PIX-229/230): inside the canvas the player sees.
-- `scripts/ledger_screen.gd` — Shared frame for the town's ledgers (town hall, bank)
+- `scripts/ledger_screen.gd` — A ledger of the village, a page of the courier's book (GoodsPage)
 - `scripts/light_rig.gd` — The world's light, frame by frame (PIX-221)
 - `scripts/lights.gd` — Light and darkness (PIX-221).
-- `scripts/loading.gd` — The loading touch (PIX-616): the Tin Lantern swinging at the foot of the screen while a map is drawn ahead and takes longer than a door's fade (the Reach's first visit: `touch`), and the dark a world started over is built under, the lantern in it (a hero begun, a slot played, a language chosen: `cover`).
+- `scripts/loading.gd` — The loading touch (PIX-616): the Tin Lantern swinging at the foot of the screen while a map is drawn ahead and takes longer than a door's fade (the Reach's first visit: `touch`), and the courier's table a world started over is built under (a hero begun, a slot played, a language chosen: `cover`)
 - `scripts/lookbook.gd` — The look book (PIX-220): the same scenes, staged the same way every time
 - `scripts/loot_pop.gd` — A kill's win on its way to the hero (PIX-492)
 - `scripts/map_ahead.gd` — The next map drawn ahead of a door (PIX-616)
@@ -698,7 +697,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/npc.gd` — A villager: their Puny sheet (PunyArt, PIX-130), a body the hero bumps into, and — for wanderers — an amble around the pacing loop, walking the way they step.
 - `scripts/npcs.gd` — Villagers (assets/data/npcs.json): the fixed townsfolk, tier-gated settlers included, and the recruits who wait in the wilds until they move to town.
 - `scripts/open_ground.gd` — The Medieval Age's snow laid as patches over the snowfields (PIX-305), so the drifts have edges of their own, tufted the way the pack's sample maps lay them
-- `scripts/options_screen.gd` — Options (Options.tsx), in tabs (PIX-546): Sound (music, effects and ambience, PIX-411), Display, Access and Controls, the journal's tabs on the page's top edge.
+- `scripts/options_screen.gd` — Options (Options.tsx), a page of the courier's book, in tabs (PIX-546)
 - `scripts/paid_art.gd` — The paid packs the game requires, and what it says at boot without them (PIX-558).
 - `scripts/passage.gd` — How the hero comes to a place (PIX-500): the five ways `world.go` takes and what each one does where it arrives.
 - `scripts/pause_screen.gd` — The Escape menu (PauseMenu.tsx): resume, the saves (slots and codes), options, or back to the title.
@@ -715,7 +714,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/puny_terrain.gd` — Shade's Puny World overworld (assets/puny/world, CC0, PIX-130) drawn over the web game's maps.
 - `scripts/puny_town.gd` — The town's buildings from Shade's Puny World Medieval Age (PIX-133)
 - `scripts/rampart.gd` — Pixelheim's rampart and its gate (PIX-248, Tom: "double rempart ça fait bizarre à l'intérieur du village et l'entrée est pas claire ni la sortie").
-- `scripts/rankup_screen.gd` — The ascension (RankUpOverlay.tsx, useRankUp; PIX-244 made it a moment).
+- `scripts/rankup_screen.gd` — The rise in rank (RankUpOverlay.tsx, useRankUp; PIX-244 made it a moment: Tom asked for « une meilleure animation quand on passe d'une classe au-dessus »), a page of the courier's book that lights up
 - `scripts/reach_plane.gd` — The Reach as one plane (One Reach, PIX-269, step 3).
 - `scripts/rebuild_rise.gd` — A building rising on the town's tour (PIX-264).
 - `scripts/relief.gd` — Light relief's materials and the stone it carves (PIX-528, PIX-529)
@@ -729,12 +728,12 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/ruin_art.gd` — The ruins' pieces (Ruins, PIX-381), drawn once a session into one atlas
 - `scripts/ruins.gd` — The old stone ruins standing in the open (PIX-381, Tom: « can you revamp this, there are many across the full map, it's super ugly »)
 - `scripts/sand_shape.gd` — Where Saltmere's sand meets its grass and its road (PIX-551), as a mask the ground's shader reads (shaders/sand_shape.gdshaderinc).
-- `scripts/saves_screen.gd` — The saves screen (Esc, and Saves on the title): the heroes you have, in three slots, one column that gets the whole window (PIX-302).
+- `scripts/saves_screen.gd` — The saves screen (Esc, and Saves on the title): the first page of each courier's book (FirstPage).
 - `scripts/scatter.gd` — Puny World objects scattered on terrain (PIX-130), and which of them stand in the way (PIX-137).
 - `scripts/screen.gd` — What every screen shares (PIX-136): the menus, pages and conversations that open over the world.
 - `scripts/seam.gd` — The lines between the Reach's maps (One Reach, PIX-269, steps 5 and 6).
 - `scripts/shader_warm.gd` — Every shader compiled before it is first seen
-- `scripts/shop_screen.gd` — A keeper's counter (talk to anyone in a shop): Buy, Sell, the Forge at the smithy, and Craft at the forge and the cauldron.
+- `scripts/shop_screen.gd` — A keeper's counter, a page of the courier's book (GoodsPage), for anyone who sells
 - `scripts/shop_sign.gd` — The town's shop signs (PIX-134, PIX-553): a wooden board for each trade, painted with its icon, hanging from an iron bracket at the eave over the door.
 - `scripts/skill_fx.gd` — Each skill's own look and the weapons' (PIX-396), from Shade's Puny Skills strips as icons.json's skill_fx maps them
 - `scripts/skills_screen.gd` — The hero's skills, a page of the courier's book
@@ -742,7 +741,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/slicer.gd` — Work cut into slices a frame (One Reach, PIX-269, step 5)
 - `scripts/sound.gd` — The game's ears (PIX-128).
 - `scripts/stair_rise.gd` — A way out opening where a dungeon's boss fell (PIX-339, Tom: « ça fait bizarre de tuer un boss et qu'un escalier pop »).
-- `scripts/stat_block.gd` — The hero's numbers in the kit's look (PIX-626: a bare list of lines read as cheap under the framed slots).
+- `scripts/stat_block.gd` — The gear's share of a stat, as a ledger's rows say it (PIX-626).
 - `scripts/state/ailments.gd` — Status effects on one combatant (combat.ts), in real time: a web turn lasts TURN_SECONDS.
 - `scripts/state/bearing.gd` — Where the hero is headed, their bearing (PIX-239, PIX-240)
 - `scripts/state/bells.gd` — The Night of Bells (PIX-253 step 9, chapter 7): the dragon comes back to the square, and this time the village is ready.
@@ -796,7 +795,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/story.gd` — The Ember Seal told through play (PIX-153)
 - `scripts/state/text.gd` — The game in more than one language (PIX-195).
 - `scripts/state/text_budget.gd` — One rule for the words on the screen (PIX-334: Tom, after a fight with a pack, « y'a aussi trop d'infos qui pop d'un coup sur l'écran en texte »).
-- `scripts/state/title_stage.gd` — The title's scene (PIX-574): which Pixelheim stands behind the logo, the clock its evening runs on and the path its camera drifts along.
 - `scripts/state/town.gd` — Pixelheim's growth and money that works, ported from src/game/economy/ {town,bank}.ts and settlers.ts
 - `scripts/state/trade.gd` — The hero at the counter (PIX-261, out of game_state.gd)
 - `scripts/state/training.gd` — The hero's skills and stats (PIX-261, out of game_state.gd)
@@ -808,16 +806,19 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/stats_screen.gd` — The hero's own page of the courier's book
 - `scripts/stone_walls.gd` — The walls standing in the open that are neither a ruin nor Pixelheim's rampart (PIX-386, Tom on PIX-381's ruins: the other walls built from the same pale pieces)
 - `scripts/storm.gd` — A thunderstorm over the hero, frame by frame (PIX-491)
+- `scripts/story_picture.gd` — One of the opening's great paintings, alive (Cutscene's "picture" stage).
 - `scripts/streets.gd` — Paving in the Medieval Age's stone (PIX-307).
 - `scripts/telegraph.gd` — A danger marked on the ground before it lands (PIX-150, shared by the bosses and, PIX-155, the elites)
-- `scripts/throne_screen.gd` — Morvax's choice (PIX-253 step 10; the old throne's choice, PIX-157, re-aimed): the courier's last word.
-- `scripts/title_entrance.gd` — The title's entrance on a launch (PIX-392, PIX-574): the loading picture comes alive.
-- `scripts/title_screen.gd` — The title (PIX-139): PIXELHEIM cut in gold over the game itself (PIX-574), and the menu: Continue, New Game (hero creation), the saves, options, or What's new.
+- `scripts/tent_art.gd` — The tents people and packs sleep in, one to each folk, pitched in the world.
+- `scripts/throne_screen.gd` — Morvax's choice (PIX-253 step 10; the old throne's choice, PIX-157, re-aimed): the courier's last word, on a double page of its own.
+- `scripts/title_entrance.gd` — The title's entrance on a launch (PIX-392): the loading picture comes alive.
+- `scripts/title_picture.gd` — The title's painting, alive: the courier on the hill at the end of the day, the town lighting its lamps below, the dragon asleep on his mount.
+- `scripts/title_screen.gd` — The title (PIX-139): PIXELHEIM cut in gold over a painting that lives (TitlePicture), and the menu
 - `scripts/touch.gd` — The phone version (PIX-162): whether to play by touch, and how the game's 1280x720 canvas sits on a screen of another shape.
 - `scripts/touch_controls.gd` — On-screen controls for a phone (PIX-162)
 - `scripts/town_hall_screen.gd` — The village's projects (PIX-145), across the mayor's counter or at the board on the square
 - `scripts/trick_brain.gd` — A common foe's own trick as it plays (PIX-489), riding on the enemy (its parent) as an elite's brain does
-- `scripts/ui_style.gd` — The game's one look (PIX-138): pages of a village ledger.
+- `scripts/ui_style.gd` — The game's one look (PIX-138): the courier's papers, by the hand that drew the field book.
 - `scripts/wading.gd` — Wading through shallow water (PIX-548: the Mirefen's strips beside its boardwalks looked like water that should stop the hero, who walked through them dry)
 - `scripts/waypoints.gd` — Fast travel's choice on the map screen (PIX-241: "on a waypoint, show where it takes you")
 - `scripts/ways.gd` — The ways between maps (PIX-269: "it isn't clear where to walk to go on").

@@ -55,6 +55,12 @@ func test_a_word_the_table_does_not_know_is_reported() -> void:
 	assert_eq(flags.problems.size(), 3, "each unknown word, the misspelt flag's argument too")
 
 
+func test_a_place_that_is_not_there_is_reported() -> void:
+	assert_eq(HarnessFlags.new(PackedStringArray(["--map", "nowhere"])).problems, PackedStringArray(["no map nowhere"]))
+	for map: String in ["town", "town_house", "shafts", "seacave_galleries", "vault_5"]:
+		assert_true(HarnessFlags.new(PackedStringArray(["--map", map])).problems.is_empty(), map)
+
+
 func test_a_list_splits_on_its_commas() -> void:
 	var flags := HarnessFlags.new(PackedStringArray(["--screenshot", "--keys", "e,esc", "--at", "40,27"]))
 	assert_eq(flags.list("--keys"), PackedStringArray(["e", "esc"]))

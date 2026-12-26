@@ -193,10 +193,10 @@ func test_in_the_ashes_the_hero_wakes_by_selas_tent() -> void:
 func test_a_foe_shows_its_level_coloured_by_the_gap() -> void:
 	assert_eq(Bestiary.level_of(Bestiary.spawn("imp")), 14)
 	assert_eq(Bestiary.level_of(Bestiary.spawn("slime", false, 11)), 12, "a lifted slime is its lifted level")
-	assert_eq(Bestiary.gap_color(14, 5), Color("ff5a4a"), "far above: red")
-	assert_eq(Bestiary.gap_color(6, 5), Color("ffb347"), "a step above: orange")
-	assert_eq(Bestiary.gap_color(5, 5), Color("f3e6c4"), "a match")
-	assert_eq(Bestiary.gap_color(1, 5), Color("a8a294"), "far below: grey")
+	for level: int in {14: "far", 6: "above", 5: "match", 1: "below"}:
+		var gap := Bestiary.gap(level, 5)
+		assert_eq(gap, {14: "far", 6: "above", 5: "match", 1: "below"}[level], "level %d met at 5" % level)
+		assert_not_null(HudArt.texture("rank_" + gap), "its seal")
 
 
 func test_the_codex_remembers_each_kind_and_the_level_it_was_met_at() -> void:

@@ -1,5 +1,6 @@
 extends GutTest
-## The Saves screen (PIX-302 step 3): each hero's card says who they are,
+## The Saves screen (PIX-302 step 3), the first page of each courier's book
+## (FirstPage): each hero's card says who they are,
 ## where, how far into the story, how long played and when last saved;
 ## Duplicate copies a hero into an empty slot or says there's none; Delete
 ## asks, keeps the hero aside, and R brings them back until another hero
@@ -7,6 +8,7 @@ extends GutTest
 ## over a hero asks first. Runs against a throwaway user:// folder.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
+const Words := preload("res://test/book_words.gd")
 const DIR := "user://test_saves_screen"
 ## A clock for the "saved ... ago" line: 2026-10-16, noon.
 const NOW := 1792152000
@@ -82,8 +84,8 @@ func test_the_card_says_class_and_level() -> void:
 	assert_eq(SlotCard.who(_card(3, 0)), "Ranger, level 13")
 
 
-func test_the_card_names_the_place_and_the_chapter() -> void:
-	assert_eq(SlotCard.where(_card(3, 0)), "Saltmere · Chapter 3: The Letter to Blackiron")
+func test_the_card_names_the_chapter() -> void:
+	assert_eq(SlotCard.chapter(3), "Chapter 3: The Letter to Blackiron")
 	assert_eq(SlotCard.chapter(0), "The Night of Ash", "the prologue")
 	assert_eq(SlotCard.chapter(1), "Chapter 1: Out of the Ashes")
 	assert_eq(SlotCard.chapter(8), "Chapter 8: Coming Home")
@@ -109,7 +111,7 @@ func test_the_last_save_reads_how_long_ago() -> void:
 	assert_eq(SlotCard.ago(NOW - 7 * 3600, NOW), "7 hours ago")
 	assert_eq(SlotCard.ago(NOW - 86400, NOW), "yesterday")
 	assert_eq(SlotCard.ago(NOW - 9 * 86400, NOW), "9 days ago")
-	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min played · saved just now")
+	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min played, just now")
 
 
 func test_the_card_reads_in_french() -> void:
@@ -118,7 +120,7 @@ func test_the_card_reads_in_french() -> void:
 	assert_eq(SlotCard.chapter(0), "La Nuit des Cendres")
 	assert_eq(SlotCard.chapter(3), "Chapitre 3 : La Lettre pour Fernoir")
 	assert_eq(SlotCard.chapter(MainQuest.chapters().size() + 1), "Après l'histoire")
-	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min de jeu · sauvegardé à l'instant")
+	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min de jeu, à l'instant")
 	assert_eq(SlotCard.played(5), "Tout juste commencé")
 
 
@@ -128,7 +130,7 @@ func test_a_saved_heros_card_carries_its_chapter_and_hours() -> void:
 	slots.write(1, state)
 	var summary := slots.summary(1)
 	assert_eq(summary["chapter"], 1)
-	assert_eq(SlotCard.when(summary, int(Time.get_unix_time_from_system())), "4 h 12 min played · saved just now")
+	assert_eq(SlotCard.when(summary, int(Time.get_unix_time_from_system())), "4 h 12 min played, just now")
 
 
 func test_the_delete_question_names_the_hero_level_and_hours() -> void:
@@ -316,7 +318,7 @@ func test_the_screen_offers_its_planks_and_keys() -> void:
 	slots.write(1, _hero("Brann"))
 	var screen := await _open(0)
 	var words: Array = screen.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-	for plank in ["Continue", "Duplicate", "Delete", "Copy", "Paste"]:
+	for plank in ["Continue", "duplicate", "delete", "copy", "paste"]:
 		assert_has(words, plank)
 	for key in [KEY_D, KEY_X, KEY_R, KEY_C, KEY_V]:
 		var event := InputEventKey.new()
@@ -342,6 +344,177 @@ func test_the_screen_offers_its_planks_and_keys() -> void:
 	assert_true(screen.planks["copy"].disabled)
 	assert_true(screen.planks["delete"].disabled)
 	assert_false(screen.planks["paste"].disabled)
+
+
+# ---- the page -----------------------------------------------------------------------
+
+## No word on another, off its page or cut, whatever the three hold and
+## whatever is asked: heroes, empty, deleted, a save before, damaged, newer,
+## older; in both languages, plain and in Large reading text.
+func test_every_word_has_its_room_whatever_the_slots_hold() -> void:
+	var large: bool = GameState.settings.large_text
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true  # The book lies still from the first frame.
+	var out: Array[String] = []
+	for folder: String in ["slots", "slots_room", "slots_unread", "slots_backup", "slots_older"]:
+		for language: String in ["en", "fr"]:
+			Text.apply(language)
+			for big: bool in [false, true]:
+				GameState.settings.large_text = big
+				GameState.slots = SaveSlots.new("res://test/fixtures/" + folder, true)
+				var screen := await _open(0)
+				for index in 3:
+					screen._select(index)
+					for press in 3:
+						await wait_process_frames(1)
+						for line in Words.crowded(screen.book) + Layout.overflows(screen, Vector2(1280, 720)):
+							out.append("%s %s %s, slot %d, X %d: %s" % [folder, language, "large" if big else "plain", index + 1, press, line])
+						for card: Control in screen.cards + [screen._slip]:
+							for label: Label in card.find_children("*", "Label", true, false):
+								if label.get_line_count() * label.get_line_height() > ceilf(label.size.y) + 3.0:
+									out.append("%s %s %s, slot %d, X %d: %d lines run under: %s" % [folder, language, "large" if big else "plain", index + 1, press, label.get_line_count(), label.text])
+						screen._delete()
+				screen.close()
+				await get_tree().process_frame
+	GameState.settings.large_text = large
+	GameState.settings.reduce_motion = motion
+	assert_eq(out.size(), 0, "\n".join(out.slice(0, 14)))
+
+
+## A held arrow runs the list; a held X or V asks and no more: a finger left
+## on the key loses no hero.
+func test_a_held_key_runs_the_list_and_loses_no_one() -> void:
+	slots.write(1, _hero("Hrafna"))
+	Controls.apply({})
+	var screen := await _open(0)
+	var press := func(key: Key, echo: bool) -> void:
+		var event := InputEventKey.new()
+		event.keycode = key
+		event.physical_keycode = key
+		event.pressed = true
+		event.echo = echo
+		var does: Callable = screen._command(event)
+		if does.is_valid():
+			does.call()
+	for step in 4:
+		press.call(KEY_DOWN, step > 0)
+	assert_eq(screen.selected, 1, "round the three")
+	press.call(KEY_UP, true)
+	assert_eq(screen.selected, 0)
+	for step in 6:
+		press.call(KEY_X, step > 0)
+	assert_eq(screen.pending, "delete", "asked once")
+	assert_eq(slots.summary(1)["kind"], SaveSlots.HERO, "and deleted no one")
+
+
+## A name brought in by a code may be longer than creation allows: it ends in
+## three dots on its page, the whole of it in the save.
+func test_a_long_name_keeps_to_its_page() -> void:
+	var state := _hero("Brann")
+	state["hero"]["name"] = "Wolfram Ironhand of the Blackiron Shafts, last of nine brothers"
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	slots.write(1, state)
+	var screen := await _open(0)
+	for asked: bool in [false, true]:
+		if asked:
+			screen._delete()
+		await wait_process_frames(1)
+		assert_eq("\n".join(Layout.overflows(screen, Vector2(1280, 720))), "")
+		for label: Label in screen._owner.find_children("*", "Label", true, false):
+			assert_lte(label.position.x + label.size.x, 620.0, "on the left page")
+		for label: Label in screen.cards[0].find_children("*", "Label", true, false):
+			assert_lte(label.position.x + label.size.x, screen.cards[0].size.x, "on its card")
+	assert_eq(slots.read(1)["hero"]["name"], state["hero"]["name"])
+	GameState.settings.reduce_motion = motion
+
+
+## A mouse or a finger can do all a key does: every key drawn is a plank of
+## 44 px, none under another or under the slip, and what the slip asks is
+## answered by the two beside it.
+func test_what_a_key_does_a_finger_does() -> void:
+	slots.write(1, _hero("Hrafna"))
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		var screen := await _open(0)
+		for asked: bool in [false, true]:
+			if asked:
+				screen.planks["delete"].pressed.emit()
+				assert_eq(screen.said, "ask")
+			var shown: Array = screen.planks.values().filter(func(plank: Button) -> bool: return plank.visible)
+			assert_eq(shown.size(), 3 if asked else 5)
+			for plank: Button in shown:
+				assert_gte(plank.size.x, 44.0)
+				assert_gte(plank.size.y, 44.0)
+				var others := shown.filter(func(other: Button) -> bool: return other != plank)
+				assert_false(others.any(func(other: Button) -> bool: return other.get_global_rect().intersects(plank.get_global_rect())))
+				if asked:
+					assert_false(screen.status.get_global_rect().intersects(plank.get_global_rect()), "clear of the slip")
+		screen.planks["keep"].pressed.emit()
+		assert_eq(screen.pending, "", "kept")
+		assert_eq(slots.summary(1)["kind"], SaveSlots.HERO)
+		screen.close()
+	var last := await _open(0)
+	last.planks["delete"].pressed.emit()
+	last.planks["delete"].pressed.emit()
+	assert_eq(slots.deleted(1)["name"], "Hrafna", "asked, then deleted")
+	last.planks["restore"].pressed.emit()
+	assert_eq(slots.read(1)["hero"]["name"], "Hrafna")
+
+
+## The same with a real mouse, through the window: a page chosen by a click,
+## a hero deleted by two on the same key and brought back, one kept by Esc's.
+func test_the_mouse_reaches_all_of_it() -> void:
+	for slot: int in [1, 2]:
+		slots.write(slot, _hero("Hero %d" % slot))
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var screen := await _open(0)
+	screen.layer = 1000  # Over the runner's own panel, which takes the mouse.
+	await wait_process_frames(1)
+	Words.click(screen.cards[1])
+	assert_eq(screen.selected, 1, "a click chooses the page")
+	await wait_process_frames(1)
+	Words.click(screen.planks["delete"])
+	assert_eq(screen.pending, "delete", "asked")
+	await wait_process_frames(1)
+	Words.click(screen.planks["keep"])
+	assert_eq(screen.pending, "", "kept")
+	await wait_process_frames(1)
+	Words.click(screen.planks["delete"])
+	await wait_process_frames(1)
+	Words.click(screen.planks["delete"])
+	assert_eq(slots.deleted(2)["name"], "Hero 2", "deleted by the second")
+	await wait_process_frames(1)
+	Words.click(screen.planks["restore"])
+	assert_eq(slots.read(2)["hero"]["name"], "Hero 2", "and back")
+	await wait_process_frames(1)
+	Words.click(screen.planks["duplicate"])
+	assert_eq(slots.read(3)["hero"]["name"], "Hero 2", "copied")
+	await wait_process_frames(1)
+	Words.click(screen.planks["copy"])
+	assert_eq(screen.said, "code")
+	GameState.settings.reduce_motion = motion
+
+
+## The bookmark is in the page of the hero last played, and only there.
+func test_the_bookmark_is_in_the_last_heros_page() -> void:
+	slots.write(1, _hero("Hrafna"))
+	slots.write(2, _hero("Brann"))
+	var numbers := func(screen: Screen) -> Array: return screen.cards.map(func(card: Control) -> bool:
+		return card.find_children("*", "Label", true, false).any(func(label: Label) -> bool: return label.text in ["1", "2", "3"]))
+	var screen := await _open(0)
+	assert_eq(numbers.call(screen), [true, true, true], "no one in hand: three numbers")
+	screen.close()
+	var stood: bool = GameState.standing_in
+	GameState.slot = 2
+	GameState.standing_in = false
+	screen = SavesScreen.new()
+	add_child(screen)
+	_screen = screen
+	assert_eq(screen.selected, 1, "opened on them")
+	assert_eq(numbers.call(screen), [true, false, true])
+	GameState.standing_in = stood
 
 
 ## `text` as a file's whole contents, the folder made first.

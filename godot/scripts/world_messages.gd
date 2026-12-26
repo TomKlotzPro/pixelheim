@@ -24,6 +24,8 @@ var message_fade: Tween
 ## (UiStyle.reading_seconds).
 const LOG_LINES := 1
 const LOG_WIDTH := 700.0
+## Where it begins, clear of the hero's medallion.
+const LOG_LEFT := 134.0
 ## A line of the moment (log_now: an ailment landed) shows within this long
 ## or not at all (PIX-476: poison's line came up 3 s on, its orc dead); or
 ## NOW_MARGIN_S after the line of the log it landed behind has been read (a
@@ -40,7 +42,7 @@ const HINT_READ_S := 1.5
 ## for something shown once). Not the roll's, said as a fight starts
 ## (PIX-476): it reads as long as any line.
 const HINT_SECONDS := 5.0
-## Tags a message may open with, set in gold on its plate.
+## Tags a message may open with, set on the ribbon at its head.
 const MESSAGE_TAGS := ["Quest accepted", "Quest complete", "Level up", "Mastery"]
 ## A plain message gives way to the next after this long; a tagged one
 ## (a quest, a level) is always read to its end (PIX-211).
@@ -67,7 +69,7 @@ var _plate := TextBudget.new(1)
 func build_log(hud: CanvasLayer) -> void:
 	log_box = VBoxContainer.new()
 	log_box.add_theme_constant_override("separation", 3)
-	log_box.position = Vector2(24, 506)
+	log_box.position = Vector2(LOG_LEFT, 506)
 	log_box.custom_minimum_size = Vector2(700, 0)
 	log_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(log_box)
@@ -90,21 +92,12 @@ func build_log(hud: CanvasLayer) -> void:
 
 ## The message's plate, among the HUD's pieces where it always stood.
 func build_plate(hud: CanvasLayer) -> void:
-	# A message stands on the objective's plate, its tag in gold (PIX-194).
-	message_box = PanelContainer.new()
-	message_box.add_theme_stylebox_override("panel", UiStyle.plate())
-	message_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	message_box.modulate.a = 0.0
-	var message_row := HBoxContainer.new()
-	message_row.add_theme_constant_override("separation", 8)
-	message_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	message_box.add_child(message_row)
+	# A message stands on a strip as the objective's does, its tag on the ribbon
+	# (PIX-194).
 	message_tag = UiStyle.plate_tag("")
-	message_tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	message_row.add_child(message_tag)
 	message_label = UiStyle.plate_text("")
-	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	message_row.add_child(message_label)
+	message_box = UiStyle.told(message_tag, message_label)
+	message_box.modulate.a = 0.0
 	message_box.resized.connect(func() -> void: message_box.position.x = roundf((1280 - message_box.size.x) / 2.0))
 	hud.add_child(message_box)
 
@@ -300,10 +293,10 @@ func _say(entry: Dictionary) -> void:
 			GameState.settings.save_file()
 		entry["since"] = GameClock.seconds()
 		chip = PanelContainer.new()
-		chip.add_theme_stylebox_override("panel", UiStyle.plate(8))
+		chip.add_theme_stylebox_override("panel", UiStyle.plate())
 		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		var words := UiStyle.label("", UiStyle.reading(12), UiStyle.CREAM)
+		var words := UiStyle.label("", UiStyle.reading(12), UiStyle.INK)
 		words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		chip.add_child(words)
 		log_box.add_child(chip)
@@ -682,8 +675,8 @@ func _step_aside(entries := _log.showing.duplicate()) -> void:
 		_log.waiting.push_front(entry)
 
 
-## On the objective's plate (PIX-194): a known tag before its first colon
-## ("Quest accepted: ...") is set in gold, the rest wraps beside it. It holds
+## On a strip like the objective's (PIX-194): a known tag before its first colon
+## ("Quest accepted: ...") is set on a ribbon, the rest wraps beside it. It holds
 ## long enough to read (plate_seconds).
 func _show_message(text: String) -> void:
 	_message_now = text
@@ -708,7 +701,7 @@ func _show_message(text: String) -> void:
 	var wide := 0.0
 	for line in text.split("\n"):
 		wide = maxf(wide, UiStyle.body_font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, message_label.get_theme_font_size("font_size")).x)
-	var width := minf(ceilf(wide) + 2, MESSAGE_WIDTH - (message_tag.get_minimum_size().x + 8 if tag != "" else 0))
+	var width := minf(ceilf(wide) + 2, MESSAGE_WIDTH - (message_tag.get_minimum_size().x if tag != "" else 0.0))
 	# A wrapping label measures its height at the width it has: give it the
 	# width first, then fit the plate round it.
 	message_label.custom_minimum_size.x = width

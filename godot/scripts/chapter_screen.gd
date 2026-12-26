@@ -22,8 +22,6 @@ const DOWN_S := 0.4
 const WHOLE_S := RISE_S + PAINT_S + WRITE_S / 2.0 + STRIKE_S
 ## Between the lines of the title, closer than its face leaves them.
 const LEAD := -18
-## The courier's hand: the words' face, leaning.
-const LEAN := 0.18
 
 ## The chapter, from 1.
 var number := 1
@@ -81,10 +79,7 @@ func _write(room: Rect2) -> void:
 	words.add_child(_title)
 	var px := UiStyle.reading(24)
 	_line = Book.ink("" if continued else "\n".join(in_rows(MainQuest.line_of(number), [1, 2, 3], room.size.x, px)), px, UiStyle.FINE)
-	var hand := FontVariation.new()
-	hand.base_font = UiStyle.body_font(true)
-	hand.variation_transform = Transform2D(Vector2(1.0, LEAN), Vector2.DOWN, Vector2.ZERO)
-	_line.add_theme_font_override("font", hand)
+	_line.add_theme_font_override("font", Book.hand())
 	_line.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	words.add_child(_line)
 

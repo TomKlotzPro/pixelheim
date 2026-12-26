@@ -11,18 +11,52 @@ class_name Book
 
 const DIR := "res://assets/ui/book/"
 const PX := 3
+## The files read as one with book.json: of the pages drawn later with it.
+const JOINED := ["first"]
 
-static var _doc := {}
-
-
-static func doc() -> Dictionary:
-	if _doc.is_empty():
-		_doc = JSON.parse_string(FileAccess.get_file_as_string(DIR + "book.json"))
-	return _doc
+static var _docs := {}
 
 
-## The marks of the page called `name`.
+## Where everything lies, from book.json (and JOINED), or for a page with one
+## of its own (`of`: "pack", "shop") from that.
+static func doc(of := "book") -> Dictionary:
+	if not _docs.has(of):
+		_docs[of] = _read(of)
+		if of == "book":
+			for file: String in JOINED:
+				var more := _read(file)
+				for key: String in more:
+					if _docs[of].get(key) is Dictionary:
+						(_docs[of][key] as Dictionary).merge(more[key])
+					else:
+						_docs[of][key] = more[key]
+	return _docs[of]
+
+
+## A page drawn with another's pieces names it ("on"): its own marks lie over
+## that one's.
+static func _read(file: String) -> Dictionary:
+	var page: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + file + ".json"))
+	if not page.has("on"):
+		return page
+	var under := doc(page["on"]).duplicate(true)
+	under["slices"].merge(page["slices"])
+	var marks: Dictionary = under["marks"]
+	marks["large"].merge(page["marks"]["large"], true)
+	page["marks"]["large"] = marks["large"]
+	marks.merge(page["marks"], true)
+	return under
+
+
+## The marks of the page called `name`: in book.json, or in a file of the
+## page's own (<name>.json, by its own script), whose places, stamps and
+## strips join the book's.
 static func marks(name: String) -> Dictionary:
+	if not doc().has(name):
+		var page := _read(name)
+		for part: String in ["places", "stamps", "strips"]:
+			(doc()[part] as Dictionary).merge(page[part])
+		doc()[name] = page["marks"]
 	return doc()[name]
 
 
@@ -66,6 +100,53 @@ static func drawn(art: Texture2D, corner: Vector2, px := PX) -> TextureRect:
 	return node
 
 
+## The part `part` of `layer` alone: a frame of it, a pencil worn short.
+static func cut(layer: String, part: Rect2, corner: Vector2) -> TextureRect:
+	var piece := AtlasTexture.new()
+	piece.atlas = texture(layer)
+	piece.region = part
+	return drawn(piece, corner)
+
+
+## Where frame `step` is in a layer that holds several side by side ("strips").
+static func frame(layer: String, step: int) -> Rect2:
+	var strip: Array = doc()["strips"][layer + ".png"]
+	return Rect2(strip[0] * step, 0, strip[0], strip[1])
+
+
+## `layer` made `wide`, in the art's pixels: its ends whole, its middle
+## stretched or repeated ("slices"); of a strip, its frame `step`.
+static func stretched(layer: String, wide: float, corner: Vector2, step := 0) -> NinePatchRect:
+	var ends: Array = doc()["slices"][layer + ".png"]
+	var node := NinePatchRect.new()
+	node.texture = texture(layer)
+	node.region_rect = frame(layer, step) if doc()["strips"].has(layer + ".png") else Rect2(Vector2.ZERO, node.texture.get_size())
+	node.patch_margin_left = int(ends[0])
+	node.patch_margin_right = int(ends[1])
+	node.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE if ends[2] == "tile" else NinePatchRect.AXIS_STRETCH_MODE_STRETCH
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.position = corner * PX
+	node.size = Vector2(wide, node.region_rect.size.y)
+	node.scale = Vector2.ONE * PX
+	return node
+
+
+## Bare paper under words, `room` in the art's pixels.
+static func paper(room: Rect2) -> NinePatchRect:
+	var gap := NinePatchRect.new()
+	gap.texture = texture("name_gap")
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		gap.set_patch_margin(side, 4)
+	gap.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
+	gap.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gap.position = room.position.round() * PX
+	gap.size = room.size.round()
+	gap.scale = Vector2.ONE * PX
+	return gap
+
+
 ## `label` written in the box `mark`, `align` "left", "center" or "right":
 ## wrapped to its width, from its top.
 static func write(label: Label, mark: Array, align := "left") -> Label:
@@ -87,10 +168,39 @@ static func ink(text: String, px: int, color: Color, bold := false) -> Label:
 	return sized(label, px, bold)
 
 
+## One line of ink, the middle of its small letters at the art pixel `at`,
+## which is its left end, its middle or its right end.
+static func line(text: String, at: Vector2, px: int, color: Color, bold := false, align := "left") -> Label:
+	var label := ink(text, px, color, bold)
+	var back: float = {"left": 0.0, "center": 0.5, "right": 1.0}[align] * wide(text, px, bold)
+	label.position = Vector2(at.x * PX - back, at.y * PX + px * 0.25 - ascent(px, bold)).round()
+	# As wide as its words: once shown it only grows, and would keep the width
+	# it had before its type was set.
+	label.ready.connect(label.reset_size)
+	return label
+
+
+## From a line's top down to where its letters stand. The face's own:
+## Font.get_ascent counts its fallbacks too, which are in no line without an
+## arrow.
+static func ascent(px: int, bold := false) -> float:
+	var face := _face(px, bold)
+	return TextServerManager.get_primary_interface().font_get_ascent(face.get_rids()[0], px) + face.get_spacing(TextServer.SPACING_TOP)
+
+
 static func sized(label: Label, px: int, bold := false) -> Label:
 	label.add_theme_font_override("font", _face(px, bold))
 	label.add_theme_font_size_override("font_size", px)
 	return label
+
+
+## The courier's own hand: the words' face, leaning (from 24 px).
+static func hand() -> Font:
+	const LEAN := 0.18
+	var font := FontVariation.new()
+	font.base_font = UiStyle.body_font(true)
+	font.variation_transform = Transform2D(Vector2(1.0, LEAN), Vector2.DOWN, Vector2.ZERO)
+	return font
 
 
 static func _face(px: int, bold: bool) -> Font:
@@ -100,6 +210,14 @@ static func _face(px: int, bold: bool) -> Font:
 ## How wide a line is, on the canvas.
 static func wide(text: String, px: int, bold := false) -> float:
 	return _face(px, bold).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+
+
+## How many lines `text` wraps to in `room`.
+static func rows(text: String, room: float, px: int, bold := false) -> int:
+	var lines := TextParagraph.new()
+	lines.width = room
+	lines.add_string(text, _face(px, bold), px)
+	return lines.get_line_count()
 
 
 static func widest(lines: PackedStringArray, px: int, bold := false) -> float:

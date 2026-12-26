@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>A retro pixel-art open-world RPG in Godot 4.7: a village the dragon burned, the courier who stayed, the Reach's regions and the relics they keep - and the mountain last.</b><br />
-  Currently v0.481 - 1.0 has to be earned.
+  Currently v0.482 - 1.0 has to be earned.
 </p>
 
 ---
@@ -57,7 +57,7 @@ A dragon burned Pixelheim in one night, and you - the courier who came up the ro
 - **Saves that never break**: three slots, autosave (a small quill by the clock writes when a moment is kept: a door, a chest, a quest's step, a night's sleep; the pause menu says how long ago), a backup of the save before, and save codes that carry a hero to another computer or browser (a code cut short is caught, not loaded); one the game can't read is kept, never written over. In the browser the game plays in one tab at a time, so an old tab can't write over a newer save. The Saves screen shows each hero as they left, with the chapter and the hours played; a hero can be duplicated, and a deleted one brought back until another hero takes the slot. A save made on the Night of Bells resumes at its beat, and one made down a dungeon wakes at the top of that floor. Until the beta the save format may change without carrying old heroes over: a save from before a change shows as an older version's, kept until you clear it
 - **A story told in moments**: New Game opens in the living world, cut to an orchestral score: the village asleep under its lamps, the five who climbed the mountain road fifty years ago, the three they left on it, and the sky going red as the dragon wakes; each chapter opens on a page of your own field book, its picture painted in as you watch, each boss rises with its name before you fight it, each letter is answered, and the ending rolls credits starring every creature you fought - all skippable
 - **A title that is the game**: the real Pixelheim behind the name, its square at the golden hour with the town gathered round the fountain; stay on the menu and the evening falls, windows lighting one by one, then the street lamps, as the camera drifts along the street to the river; the loading screen is the same scene, and the title comes alive out of it
-- **A UI like a village ledger**: Nunito for the words, with pixel type for the logo, the floating numbers and the keys, parchment pages in carved wooden frames, a HUD in small dark corners that leaves the view to the world (your framed bars and gold always, your numbered skills when they matter), its menu listing every screen with an icon and its key, and screens that ease in with the sound of turning paper
+- **A UI made of a courier's papers**: a book's type (Alegreya) for the words, with pixel type for the logo and the keys, stained sheets in leather corners on the courier's table and notes pinned over the world, a HUD in small dark corners that leaves the view to the world (your framed bars and gold always, your numbered skills when they matter), its menu listing every screen with an icon and its key, and screens that ease in with the sound of turning paper
 - **Comfort**: rebindable keys, gamepad, options from the title in four tabs (Sound, Display, Access, Controls), music, effects and ambience volumes, reduced motion, CRT scanlines, a fog-of-war map with fast travel
 
 | The village                                | Inside                          |
@@ -139,4 +139,4 @@ Pixelheim began as a React + TypeScript + PixiJS game in the browser. It moved t
 
 ## License
 
-The code is MIT. The art in `godot/assets/puny/` is Shade's CC0 work (see its `LICENSE.txt`); his paid packs (Medieval Age and the icon packs) are licensed to the author and kept private, as are GegX's Pixel UI Kit and ninth-jedi's Farm Animals (credited in the game's credits), and Leohpaz's sound and music bundles. Fonts: Nunito (OFL), Pixeloid (OFL) and Press Start 2P (OFL).
+The code is MIT. The art in `godot/assets/puny/` is Shade's CC0 work (see its `LICENSE.txt`); his paid packs (Medieval Age and the icon packs) are licensed to the author and kept private, as are ninth-jedi's Farm Animals (credited in the game's credits), and Leohpaz's sound and music bundles. Fonts: Alegreya (OFL, cut for the game by `godot/tools/type_cut.py`), Pixeloid (OFL) and Press Start 2P (OFL).

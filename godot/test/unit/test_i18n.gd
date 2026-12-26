@@ -113,10 +113,10 @@ func test_tags_and_compact_gold_speak_french() -> void:
 	assert_eq(Text.coins(55), "55 o")
 	assert_eq(InventoryScreen.sort_name("kind"), "type")
 	assert_eq(Ailments.label("burn"), "brûlure")
-	assert_string_contains(InventoryScreen.stat_line(Catalog.item("iron_sword"), 0, 120), "FOR")
+	assert_string_contains(InventoryScreen.stat_line(Catalog.item("iron_sword"), 0), "FOR")
 	# The journal's tags (PIX-239: FOLLOWING and READY, where its chapters said DONE and NEXT;
 	# the floor select's CLEARED left with the old floors, PIX-257).
-	for tag: String in ["EQUIPPED", "SLAIN", "FOLLOWING", "READY", "BUILT", "COMMISSIONED", "Skill", "Upgrade", "Passive"]:
+	for tag: String in ["SLAIN", "FOLLOWING", "READY", "BUILT", "COMMISSIONED", "Skill", "Upgrade", "Passive"]:
 		assert_ne(Text.t(tag), tag, "%s is translated" % tag)
 	assert_eq(Text.listed(["la place", "les loyers"]), "la place\u202f; les loyers", "a narrow space before French's semicolon")
 	Text.apply("en")

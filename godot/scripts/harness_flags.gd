@@ -60,6 +60,15 @@ func _init(args := PackedStringArray()) -> void:
 		if not _found.has(word):
 			_found[word] = args[at]
 		at += 1
+	# A place that isn't there left the run idling with no world.
+	if not has_place():
+		problems.append("no map " + value("--map"))
+
+
+## Whether the place `--map` names is there (none named: the hero's own).
+func has_place() -> bool:
+	var map := value("--map")
+	return map == "" or Depths.is_planned(map) or FileAccess.file_exists("res://assets/maps/%s.json" % map)
 
 
 ## The command line's flags, parsed the first time they're asked for; in a
