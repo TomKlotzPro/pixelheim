@@ -33,6 +33,20 @@ PAINTBOX = {
     'lilac':   ['4a3a78', '7563aa', 'a695d0', 'd2c6ea', 'f4effa'],
     'hair':    ['7a2c38', 'b84a2e', 'e67a34', 'fbb050', 'ffdd8a'],
     'flame':   ['a8402e', 'ea7a2e', 'fbb440', 'ffe07a', 'fffbd8'],
+    'boot':    ['38233c', '5a3440', '7c4c44', '9c6a4c', 'bd8c60'],
+    'tan':     ['5f2f3e', '925043', 'c27e55', 'e2ae7c', 'f6d3a4'],
+    'umber':   ['43243a', '6d3c40', '97603f', 'bd8356', 'dfac7b'],
+    'cocoa':   ['2f1d38', '4b2c3d', '6e4440', '916049', 'b88861'],
+    'chestnut': ['472a3c', '6b3e40', '8d563f', 'b47c48', 'dba862'],
+    'jet':     ['1c1a30', '2c2740', '433c56', '625a74', '8d86a0'],
+    'straw':   ['6d4440', 'a87842', 'd8aa52', 'f3d274', 'fdf0b0'],
+    'silver':  ['55507a', '8480a4', 'b0aec8', 'd8d8e4', 'f6f5f4'],
+    'blackiron': ['1d1b31', '2f2c44', '46435c', '625f78', '8a889c'],
+    'moss':    ['20303a', '31493c', '4a6641', '6c864b', '9cb061'],
+    'gilt':    ['5c3440', '95603a', 'cf963c', 'f0c655', 'fff0a6'],
+    'soot':    ['2b2238', '3f364c', '574d61', '776e7e', '9f97a4', 'c8c2c8'],
+    'wine':    ['431a3a', '66233f', '8e3350', 'b64f63', 'dc8481'],
+    'khaki':   ['3a3346', '555039', '7b7643', 'a39c54', 'c9c270', 'e8de98'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

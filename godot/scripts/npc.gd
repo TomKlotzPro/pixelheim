@@ -133,7 +133,7 @@ func _ready() -> void:
 ## burning fence post standing by a lump); FireArt's flames stand on its
 ## middle, clear of him and of its east end, with a blaze's light of its own.
 ## Where the figure's frame stands on the cell, turned.
-const TURNED_AT := Vector2(-3, 4)
+const TURNED_AT := Vector2(-8, 2)
 ## Where the beam lies from his middle, where each flame stands on it (from
 ## its middle), and how far its light reaches.
 const BEAM_AT := Vector2(9, 3)
@@ -142,7 +142,7 @@ const BEAM_LIGHT := 44.0
 ## Where his mark's tail points, from the cell's middle: the top of his
 ## chest, as low as it goes without hiding him (a head higher, as over a
 ## villager standing, it was on the face of a hero come down the road).
-const PINNED_MARK := Vector2(-3, 0)
+const PINNED_MARK := Vector2(-6, -6)
 ## The beam's going (unpin): it shifts, then rolls away east, so far, fading.
 const SHIFT := 2.0
 const SHIFT_SECONDS := 0.25

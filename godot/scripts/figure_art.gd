@@ -39,10 +39,10 @@ const BLOWS := {
 	"bow": [[1, 1.0], [2, 1.0], [3, 1.0], [0, 1.0]],
 	"staff": [[1, 1.0], [2, 1.0], [3, 1.0]],
 }
-## The one table every person's columns are in, and how they stand idle: three
-## breaths, then a blink, the last frame of the four.
+## The one table every person's columns are in, and the frames of three breaths
+## idle: the last of the four, a blink, comes once.
 const RIG := "hero/rig.json"
-const BREATHS := [[0, 1.0], [1, 1.0], [2, 1.0], [0, 1.0], [1, 1.0], [2, 1.0], [0, 1.0], [1, 1.0], [2, 1.0], [3, 0.5]]
+const BREATHS := [[0, 1.0], [1, 1.0], [2, 1.0], [0, 1.0], [1, 1.0], [2, 1.0], [0, 1.0], [1, 1.0], [3, 1.0]]
 
 static var _tables := {}
 static var _said := {}
