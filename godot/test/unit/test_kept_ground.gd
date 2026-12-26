@@ -222,21 +222,31 @@ func test_a_map_drawn_differently_is_worked_out_again() -> void:
 
 
 ## The rock and the sea, a texel a cell of the ring round the map, that the
-## ground's shader draws its cliffs and its shore by.
+## ground's shader draws its cliffs and its shore by; and the sea's bed, on the
+## same cells, that falls away in one slope, not in the three steps of its tiles.
 func test_the_rock_and_the_sea_have_their_map() -> void:
 	var map := MapData.load_by_id("saltmere")
-	var image := KeptGround.of(map, map.grid, MapView.EDGE_PAD).rock_image
+	var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
+	var image := kept.rock_image
 	var ring := Vector2i.ONE * ((image.get_width() - map.size.x) / 2)
 	var wrong: Array[Vector2i] = []
-	var deepest := 0.0
 	for cell: Vector2i in map.grid:
 		var texel := image.get_pixelv(cell + ring)
 		var terrain := PunyTerrain.ground_at(map.grid, cell)
 		if (texel.r > 0.5) != (terrain == "cliff") or (texel.g > 0.5) != (terrain in PunyTerrain.SEAS):
 			wrong.append(cell)
-		deepest = maxf(deepest, texel.b)
 	assert_eq(wrong, [] as Array[Vector2i], "red on the rock alone, green on the sea alone")
-	assert_eq(deepest, 1.0, "and blue to its full where the sea is deep")
+	var bed := kept.bed_image
+	assert_eq(bed.get_size(), image.get_size() * KeptGround.BED_FINE, "its bed on the same cells")
+	var depth := func(cell: Vector2i) -> float: return bed.get_pixelv((cell + ring) * KeptGround.BED_FINE).r
+	assert_almost_eq(depth.call(Vector2i(28, 14)), 0.0, 0.01, "none on the land")
+	assert_almost_eq(depth.call(Vector2i(58, 20)), 1.0, 0.01, "whole in the open sea")
+	var steepest := 0.0
+	for y in bed.get_height():
+		for x in range(1, bed.get_width()):
+			steepest = maxf(steepest, absf(bed.get_pixel(x, y).r - bed.get_pixel(x - 1, y).r))
+	assert_between(steepest, 0.1, 0.4, "and it falls away: no step from one tile's depth to the next's (0.5)")
+	assert_null(KeptGround.of(MapData.load_by_id("mirefen"), MapData.load_by_id("mirefen").grid, MapView.EDGE_PAD).bed_image, "no sea, no bed")
 
 
 func test_what_is_kept_stays_small() -> void:

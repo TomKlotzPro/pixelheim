@@ -63,7 +63,7 @@ var rock_image: Image
 ## How deep that sea lies, 0 to 1, on the same cells, BED_FINE texels each;
 ## null on a map with none.
 var bed_image: Image
-const BED_FINE := 3
+const BED_FINE := 2
 var _rocky := false
 var _salty := false
 ## Whether the region tones the pines on its ridges too (PIX-169: under
@@ -251,7 +251,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_ring", ring_slices, func(i: int) -> void: kept._ring_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_crowned", ring_slices, func(i: int) -> void: kept._crowned_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_corners", ceili(corner_rows / float(ROWS_A_SLICE)), func(i: int) -> void: kept._corner_rows(i * ROWS_A_SLICE - pad))
-	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_RGB8)
+	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_RG8)
 	kept.bed_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_R8)
 	slices.add_each("kept_rock", ring_slices, func(i: int) -> void: kept._rock_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add("kept_sea_bed", kept._sea_bed)
@@ -846,7 +846,7 @@ static func bytes() -> int:
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
 		total += kept.meadow_image.get_width() * kept.meadow_image.get_height() * 2
-		total += kept.rock_image.get_width() * kept.rock_image.get_height() * 3
+		total += kept.rock_image.get_width() * kept.rock_image.get_height() * 2
 		if kept.bed_image != null:
 			total += kept.bed_image.get_width() * kept.bed_image.get_height()
 	for drawing: String in _decks:
