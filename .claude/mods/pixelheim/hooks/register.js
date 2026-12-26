@@ -115,8 +115,8 @@ function gauges(Text) {
 }
 
 // The checks main requires (the required-checks ruleset) plus the jobs behind them:
-// checks and 6 headless behind `godot`, 3 windowed and the look book behind `pictures`.
-const CHECKS = 14
+// checks and 10 headless behind `godot`, 5 windowed and the look book's halves behind `pictures`.
+const CHECKS = 21
 const DONE = ['SUCCESS', 'FAILURE', 'CANCELLED', 'SKIPPED', 'TIMED_OUT', 'NEUTRAL', 'ACTION_REQUIRED', 'STARTUP_FAILURE', 'STALE']
 
 async function pullRequest($, pr) {

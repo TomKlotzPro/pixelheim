@@ -42,9 +42,6 @@ const WELL_FOOT := Rect2(2, 0, 28, 16)
 const WELL_ROOF := Rect2(2, -32, 28, 32)
 const BASIN_FOOT := Rect2(-15, -9, 46, 41)
 const STALL_FOOT := Rect2(0, 2, 32, 14)
-const CHEST_FOOT := Rect2(1, 3, 14, 13)
-
-const BLOCKS := ["lamp", "well", "shrine", "barrel", "crate", "counter", "fence"]
 
 
 ## Every prop on an outdoor map, with what it covers:

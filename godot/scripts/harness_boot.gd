@@ -34,8 +34,9 @@ static func failed_to_load(tree: SceneTree, scripts: Array) -> bool:
 
 
 ## A harness run's GameState.boot: `state` (GameState) plays a fresh
-## throwaway hero, seeded, its settings read but never written, unless
-## `--slot N` names a slot; once per session, as GameState.boot.
+## throwaway hero, seeded, with a new player's settings, none written,
+## unless `--slot N` names a slot (then the player's own); once per session,
+## as GameState.boot.
 static func boot(flags: HarnessFlags, state: Node) -> void:
 	if not state.begin_boot():
 		return
@@ -46,9 +47,12 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 	# stepped frames (tools/flows.sh), a flow is the same run each time.
 	# `--dice N` throws others: a balance pass measures a fight over several.
 	seed(GameState.HARNESS_SEED + int(flags.value("--dice", "0")))
+	var own := flags.has("--slot")
+	if not own:
+		state.settings.path = "user://no-settings.cfg"
 	state.settings.load_file()
 	# `--lang xx` picks the run's language (PIX-195).
-	Text.apply(flags.value("--lang", state.settings.language))
+	Text.apply(flags.value("--lang", state.settings.language if own else "en"))
 	# `--pseudo`: every string stretched a third longer and accented, to see
 	# where a longer language would overflow (PIX-195).
 	if flags.has("--pseudo"):
@@ -57,15 +61,11 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 		TranslationServer.set_locale("fr")
 		Text.forget()
 	var loaded := {}
-	if flags.has("--slot"):
+	if own:
 		state.slot = clampi(int(flags.value("--slot")), 1, SaveSlots.SLOT_COUNT)
 	else:
 		state.slot = GameState.NO_SLOT
 		state.settings.read_only = true
-		# The default soundtrack, whatever the player's: a flow names its files.
-		state.settings.soundtrack = GameSettings.SOUNDTRACKS[0]
-		# And the HUD's own rules, whatever the player keeps shown.
-		state.settings.hud_always = false
 		# `still`: the run with Reduce motion on, as a player can set it.
 		if flags.has("still"):
 			state.settings.reduce_motion = true

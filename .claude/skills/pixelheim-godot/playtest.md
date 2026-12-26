@@ -1,39 +1,93 @@
-# Playtest: an agent plays the real game (play.py)
+# Playtest: driving the real game with `play.py`
 
-`godot/tools/play.py` (PIX-423) lets an agent play the web build the way a player does, from Bash, one command at a time. It runs in headless Chrome with the sound off, so nothing opens on Tom's screen. Each session has a fresh Chrome profile that `stop` deletes, so its saves go with it and Tom's saves are never touched. The rules of a playtest (what to report, the proof it needs) are in the `pixelheim-playtest` skill.
+Read before playing the game from a shell, and before changing `tools/play.py` or `scripts/play_bridge.gd`. What a finding is, and how to report one, is the `pixelheim-playtest` skill's.
 
-## Setup, once per worktree
+`play.py` is a pair of hands on the web build, in a headless Chrome: nothing shows, nothing sounds. Each session has a browser profile of its own that `stop` deletes, so no real save is ever near.
 
-1. `bash godot/tools/paid_art.sh` links the private art in from the main checkout (`godot/assets/puny/{medieval,shade,animals}`, `godot/assets/audio/paid`; `check.sh` and `flows.sh` run it too). It is git-ignored: never commit it, `godot/export/` or a screenshot.
-2. `godot --headless --audio-driver Dummy --path godot --import`, then `mkdir -p godot/export/web && godot --headless --path godot --export-release Web export/web/index.html` (a fresh worktree has no `godot/export/web`, and the export won't make it). Export again after any change to the game. With the paid audio installed, also `godot --headless --audio-driver Dummy --path godot -s tools/audio_packs.gd` (PIX-518): the web export leaves that audio out, and without `export/web/sfx.pck` and each soundtrack's `title_<soundtrack>.pck` and `music_<soundtrack>.pck` beside it the page plays the game's own sounds (and logs a 404 for each).
-3. Playwright for Python in a venv in your scratch folder: `python3 -m venv <scratch>/pw && <scratch>/pw/bin/pip install playwright==1.56.0`. Run play.py with that python. It drives the installed Google Chrome, so there is no browser to download.
+## Set-up, once per worktree
 
-## Commands
-
-```
-play.py start [--port N] [--dir D] [--lang fr] [--role mage --level 10] [--map overworld --at 93,33] [--flags "..."] [--export D] [--kbps N]
-play.py keys [--port N] "right:1.2, e, esc"
-play.py look [--port N] [--out D]
-play.py stop [--port N]
+```sh
+bash godot/tools/paid_art.sh                              # the bought icons and sounds, linked in, never committed
+godot --headless --audio-driver Dummy --path godot --import
+mkdir -p godot/export/web                                 # the export won't make it
+godot --headless --path godot --export-release Web export/web/index.html
+godot --headless --audio-driver Dummy --path godot -s tools/audio_packs.gd   # or the page plays without the bought sounds
+python3 -m venv /tmp/pw && /tmp/pw/bin/pip install playwright==1.56.0
 ```
 
-- `start` opens the game and prints the first `look`. With no option it is a plain launch: the title (no world stands behind it, so `map`, `cell` and the rest come once New Game or Continue has built one; `level`, `hp`, `mana` and `gold` are the hero in hand's), then New Game and hero creation, as a new player sees it (`--lang fr`: the browser in French). `--role`, `--level`, `--map` and `--at` start a harness run's throwaway hero with those presets instead (`scripts/harness_flags.txt`). That run skips the title and the Night of Ash, and starts in the Hamlet by day. `--flags` adds any other harness flags, steps too (`fight --foe orc`). With `fight`, play.py always adds `hurt`: the foe's hits hurt the hero, who can dodge and fall (under `fight` or `--bells` without `hurt` the hero is untouchable; a harness hero with neither can be hurt by wild foes). It refuses `kill`, which swings by itself for up to five minutes of play, through your own keys: fight with your keys instead. The fight is handed over before its first swing (PIX-435): the foe whole, still where the flags put it (`--foe-distance 3` is 3 cells off at the first look). `start` prints its first `look` once the presets' steps are done and the camera has settled, at that moment (a plain launch first plays a second to boot into). The session listens on port 8642, or on the next free port, which `start` prints. When sessions start at the same moment, give each its own `--port` (two can find the same port free, and the second then fails, saying so). Pass `--port` to every later command when several sessions run. `--dir` is the session's folder: its screenshots, `daemon.log` and Chrome profile. Without it, the folder is a new temp folder.
-- `keys` presses keys, separated by commas. Each key is a Godot key name: `e`, `esc`, `enter`, `space`, `tab`, `shift`, `up`, `right`, `1`..`6`, `i`, `m`, `j`, `pgup`, `pgdn`. `name:1.5` holds the key for 1.5 s, and a key with no time is tapped. `up+left:0.5` holds both keys together, and `wait:2` presses nothing for 2 s. A one-letter key also types its letter, so `R,o,b,i,n` types a name in hero creation (a capital as `R` or `shift+r`; a whole word, `Robin`, is no key: it plays nothing and the answer's `error` says so, PIX-468), and `backspace` deletes the letter before the caret (`left`, `right`, `home`, `end` and `delete` work in the field too). The keys go through the game's input actions as the keyboard's would, rebinding included, and come from the keyboard's own device, as Godot's text fields need (PIX-435: the harness's own device left Backspace doing nothing). `keys` prints the state after the last key, once a fade or a reload that key set off has ended (PIX-485: a door's dark, a sleep, Enter on Begin, Quit to title, the Language row, a paste; no `wait` is needed after them). It waits 5 s of the game at most: past them the state's `fading` is true, and a `wait:1` more sees it out.
-- **`keys` also says how the frames went** (the stutters a player feels, 2026-12-04; `perf.md`): `frames` (how many the command ran), `worst` (its longest, ms) and `long`, each frame over 20 ms (`LONG_MS`; a 60 Hz frame is 16.7) with `ms`, its `frame` number and `did`, what the browser did for the game in it, calls and the ms inside them by kind: `shader` (compiles, with `what`: each shader's own uniforms and its variant's defines) and `programs` (linked), `audio` (buffers made, `what` their seconds), `audioCopy` (the engine copies a sound's buffer each time it plays), `texture` (uploads), `readPixels` (a texture read back), `save` (IndexedDB writes), `fetched` (a file landing), `memoryGrown`; `between` is the page's own work since the frame before, outside the game's frames. The command's own `did` adds them up over all its frames. Report a stutter with its line. `start --export <folder>` plays another build's export (main's beside a branch's); `start --kbps N` holds the page's downloads to N kilobits a second, so the audio packs land mid-play.
-- `look` saves a screenshot (`look-NNN.png` in the session's folder, or in `--out`) and prints JSON, the state of the very frame the picture shows (PIX-485: it was read a tick early, and once said hp 11 and gold 30 under a picture of the orc dead and gold 44): `shot`, `map`, `cell`, `hp`/`maxHp`, `mana`/`maxMana`, `level`, `gold`, `hour`, `night`, `paused` (the game's own pause), `fading` (a fade or a reload still going: true only when one outlasted `keys`' wait), `ailments` (the hero's, as `poison`, `burn`, `stun`; on a world only), `open` (the screens open, in the order they opened), `text` (the words on the top screen: a conversation, a menu, a card; about 2000 characters at most, the last line then saying how many more were cut, as What's new's whole changelog once printed 340 KB; a caption still typing out ends in `[still typing]`), `focus` (the words of everything drawn as chosen on the top screen, one list apiece in the screen's order, empty when nothing is: a plank or tab `UiStyle.focus` lights (the journal's and the codex's open tab too; the map's destination tag is a label and is passed over), or a row in `UiStyle.box`'s gold rim; in the pack and at a counter the lit tab comes first, then the chosen row, the one E would take; on hero creation the skill being read is not a choice, so it is not in `focus`: its description closes the details card in `text`), `hud` (the HUD's words: the message plate, a hint, a door's nameplate, the battle log), `quest` (the line after "Next"), `tracked`, `foes` (within 12 cells: name, id, level, hp/maxHp, cell, `ailments` as the hero's, and `mode`: the enemy's own, `idle`, `alert`, `chase`, `flee`, `homeward`, or the wind-up it is in by name (PIX-485) - `bite` (a bite told), `aim` (a shooter's glow), an elite's or a named monster's move (`cleave`, `lunge`, `stamp`, `leap`, `grasp`, `boulder`, `firebolt`, `firefan`, `howl`; PIX-624: `rain`, `trail`, `ring`, `cross`, `drain`, `tiles`) or a boss's attack while its mark shows, `guard` (a raised guard: an undead elite's, a crab's claws up, `raise` as they go up), a wolf's `crouch`, `dart`, `back` and `away`, a ghost's `shimmer` and `faded`, a skeleton's `pile`, a yeti's `stamp` and `winded`, a wyvern's `lift`, `aloft` and `landed`, a troll's `mend` (PIX-617), a loud one's `roar` and `loud` (its pack held in `cast` while it roars), a digger's `dig`, `under` and `landed` (PIX-644), a gunner's `reload`, `volley` and `spent` (PIX-646); `cast` only for a cast with no name; a goblin's run with the gold shows as `flee`, since play_bridge.gd:168-172 names a foe's state before its trick when it isn't chasing or casting), `npcs` (the villagers within 12 cells: name, cell; those gone home for the night aren't listed), `doors` (the map's ways in and out within 12 cells: cell, and `to`, the map it leads to), `seconds` (the game's clock, which runs on while a screen pauses the game: about 2 s went by with the codex open), `played` (the session's seconds in play, the paused ones left out: time a fight by `played`, PIX-485), `sound` (PIX-518, `Sound.report`: the `track` asked for, the file playing for it as `music` (`world.wav` the game's own, `music_world.ogg` the bundle's), the one `fading` out under it, and `paidEvents`/`paidTracks`, how many events and slots the web's audio packs fill once they've landed), `errors` (the page's console errors and warnings since the last look, each line once with its count) and `webgl` (how many of the headless Chrome's own WebGL warnings came since the last look, `INVALID_OPERATION` on `bindBuffer` and the like: not the game's errors, so counted apart; any other WebGL line, a lost context or no WebGL2, stays in `errors`).
-- `stop` closes Chrome and the daemon and deletes the profile, at once. Always stop, even after a failure. A session left alone for 30 minutes stops by itself.
+- Run `play.py` with that Python. It drives the Chrome already installed.
+- **Export again after every change to the game.** The page plays the last export, not your scripts.
+- The export and the pictures show bought art: neither is ever committed.
+
+## The commands
+
+```sh
+play.py start --dir /tmp/play                      # a new player, from the title
+play.py start --role mage --level 10 --map overworld --at 93,33 --flags "night fight --foe orc"
+play.py keys "right:1.2, e, up+left:0.5, wait:2"   # held 1.2 s, tapped, two together, nothing for 2 s
+play.py point "click 640,360; wheel 900,400 300; wait .4"   # the mouse
+play.py look                                       # a picture, and what the game knows, as JSON
+play.py stop
+```
+
+- **Always `stop`**, after a failure too. A session left alone closes itself after 30 minutes. A `start` that fails says why in the folder's `daemon.log`.
+- **Two sessions: each its own `--port`**, on every command. Two that start at once find the same free one.
+- **A start with no preset is a new player**: the title, the hero's creation, the Night of Ash. Any of `--role`, `--level`, `--map`, `--at` or `--flags` starts a harness hero instead, in the Hamlet by day.
+- `--flags` takes any harness flag (`verify.md`). With `fight` the foe stands whole and can hurt you. `kill` is refused: it swings by itself, through your keys.
+- `--lang fr` for the game in French. `--export <folder>` plays another build, main's beside yours. `--kbps N` slows the downloads, so the sounds land mid-play.
 
 ## Turn by turn
 
-The game runs only during a command. Between commands the page gives the engine no frames, so the clock, timers, tweens and the game's own pause menu stay exactly as they were, however long you think. The run is stepped (`--fixed-fps 60`): one frame is 1/60 s of game time, however slowly Chrome draws it, so `right:1` walks one second of the game. Check the clock with `seconds`: it only moves during `keys`. To time a fight or a tell, take `played` before and after: a menu opened meanwhile adds nothing to it.
+- **The game runs only during a command.** Between two nothing moves, not even the clock: think as long as you like.
+- **Seconds are the game's.** `right:1` walks one second, however slowly Chrome draws it.
+- **A word is typed a letter at a time**: `R,o,b,i,n`. `Robin` is the name of no key: nothing is played, and `error` says so.
+- **`keys` waits out a fade or a reload**, for 5 s of the game at most. If `fading` is still true, send `wait:1` before you trust the rest.
+- **Time a fight by `played`.** `seconds` runs on behind an open screen.
+- **`point` is the mouse**: `move`, `click`, `right`, `drag`, `wheel`, a `;` between two. After a start with `--touch` it is a finger too: `tap`, `hold`, `swipe`.
+- **A phone** is `--view 844x390 --scale 3 --touch`. `point` counts in the page's pixels, so divide by the scale what you measure on the picture.
 
-On the web build `GameState.boot` reads the browser's saves, which are empty in a fresh profile, so a plain launch is always a new player's.
+## What the answer says
 
-## How it works
+`keys`, `point` and `look` all print the state. Picture and state are of one frame, so when they disagree the game is wrong, but for the quarter second a door takes to dissolve.
 
-`start` runs `play.py serve` in the background. The daemon serves `godot/export/web` as `web_perf.py` does, opens it with Playwright and answers on its port. Before the page loads, it sets `window.pixelheimArgs` (the game's command line: `play`, plus `--screenshot` and the presets) and a shim on `requestAnimationFrame` that holds the engine's next frame while `window.pixelheimPlay.frozen` is true. `world.gd` adds `scripts/play_bridge.gd` to the root when it sees `play` on the web. The bridge takes `pixelheimPlay.command` (the steps as JSON), presses and holds the keys for their physics ticks, waits out a fade or a reload (`fading()`), then, once that frame is drawn (`RenderingServer.frame_post_draw`), writes `pixelheimPlay.state` and sets `frozen`. Under `--screenshot`, `play` makes `harness.gd` stop after its steps, with no report, shot or quit, and the bridge holds its first answer until those steps are done and the maps beside the hero are stitched (`Harness.stepping`). The bridge presses keys from `InputEvent.DEVICE_ID_KEYBOARD` (Godot's built-in `ui_*` actions, a text field's Backspace among them, match no other device), and the harness's filter of stray keys lets a `play` run's through. Every answer carries the daemon's `pid`: `start` checks it is its own daemon's, and `stop` waits for it to go. To stop, the daemon closes Chrome itself, by the pid its profile's `SingletonLock` names, deletes the profile, then kills its own process group (itself and Playwright's driver). It never calls `context.close()` or leaves Playwright: both wait for Chrome's output to close, and the GoogleUpdater that Google Chrome wakes now and then leaves crash handlers holding that output long after Chrome has gone, so every first `stop` of the first playtest waited 30 s and was killed (PIX-435). The bridge's tests are in `test/unit/test_play_bridge.gd`, and the key parsing's tests are in `tools/test_play.py`.
+| Field | What it holds |
+|---|---|
+| `open` | the screens open, in the order they opened |
+| `text` | the words of the one on top, cut near 2,000 characters. `[still typing]` ends a line not whole yet |
+| `focus` | the words of each thing drawn as chosen: a lit tab first, then the row E would take |
+| `hud`, `quest` | the words of the HUD, and the line after « Next » |
+| `foes`, `npcs`, `doors` | who and what stands within 12 cells, with its cell |
+| `foes[].mode` | what a foe is doing, or the blow it is drawing back for, by name (below) |
+| `played`, `seconds` | time in play, and the game's own clock |
+| `sound` | the track asked for, the file that plays, how many of the bought sounds have landed |
 
-## Known
+`look` adds:
 
-- In calm play the skills and the potions beside the Menu fade away, as designed, and are back as a fight starts, health drops or what they show changes (`HudDock.rests`; Options, Display keeps them).
-- The camera keeps inside the maps drawn. Where no map lies beyond the edge (a dungeon, a house, the Reach's rim), the hero stands off centre near it, as designed; past a south edge it looks as far as the dock covers, on every map (`CameraRig.south_edge`, PIX-539), so the last rows stand above the dock. On the Reach the maps beside are drawn a moment after the hero arrives, and the camera eases out to them: `start`'s first look waits for that (it once showed the hero held at the map's edge).
+- `shot`, the picture's path. Read it: words alone don't show a hero behind a roof.
+- `errors`, the page's errors since the last look, each once with its count. An error the player never sees is still a bug.
+- `webgl`, a count of headless Chrome's own complaints. They are not the game's.
+
+`keys` and `point` add how their frames went:
+
+- `frames`, how many they ran, and `worst`, the longest in ms.
+- `long`, each frame over 20 ms, with what the browser did in it: shaders compiled, sounds decoded, pictures read back, saves written. `perf.md` says what each one means.
+
+A foe's `mode`, as `PlayBridge.mode_of` names it:
+
+- Out of a fight: `idle`, `alert`, `attention` (a bell was rung), `homeward`, `flee` (a goblin off with your gold, too).
+- In one: `chase`, `bite` as a bite comes, `aim` as an archer draws, `guard` behind a raised guard, `cast` for a move without a name.
+- A great foe's move, by its name in `combat.json`: `cleave`, `lunge`, `leap`, `firefan` and the like.
+- A trick: a wolf's `crouch` and `dart`, a ghost's `shimmer` and `faded`, a skeleton's `pile`, a digger's `dig` and `under`, a yeti's `stamp` and `winded`, a wyvern's `lift` and `aloft`, a troll's `mend`, a gunner's `reload` and `volley`, an orc's `roar`. `away`, `landed`, `spent` and `loud` come after.
+
+## It looks wrong, and isn't
+
+- The skills and potions of the dock fade away in calm play, and come back with a fight (`HudDock.rests`).
+- Near an edge with no map past it, the camera stays inside and the hero stands off the middle.
+- A preset's hero is not a new player: no hints, no chapter cards, no entrance for a named foe, unless `--flags` asks (`verify.md`).
+
+## Changing the tool
+
+- `play.py` holds the page's frames back until a command. `PlayBridge` plays the keys, waits until the frame is drawn, writes the state, and the page freezes again. Answer any earlier and picture and state disagree.
+- Its keys come from the keyboard's own device: a text field's Backspace listens to no other.
+- **Never close through Playwright** (`context.close()`): it waits for Chrome's helpers and hung `stop` for half a minute. Chrome is closed by its process, then its profile deleted.
+- A new field goes in `PlayBridge.state`, and in the table above. `test_play_bridge.gd` and `tools/test_play.py` hold the rest.

@@ -12,8 +12,18 @@
         "This hat. Nobody knows whose it is. It was on my cart one morning, looking pleased with itself."
       ],
       "options": [
-        {"id": "swap", "label": "Swap it for a story", "line": "A courier who argues with a dragon? Ha! That's worth a hat. Mind, it sulks in the rain.", "reward": {"itemId": "lost_hat", "xp": 5}},
-        {"id": "keep", "label": "Tell him to keep it", "line": "You're right. We've been through a lot, the hat and me. I'll call it Humphrey.", "reward": {"xp": 8}}
+        {
+          "id": "swap",
+          "label": "Swap it for a story",
+          "line": "A courier who argues with a dragon? Ha! That's worth a hat. Mind, it sulks in the rain.",
+          "reward": {"itemId": "lost_hat", "xp": 5}
+        },
+        {
+          "id": "keep",
+          "label": "Tell him to keep it",
+          "line": "You're right. We've been through a lot, the hat and me. I'll call it Humphrey.",
+          "reward": {"xp": 8}
+        }
       ],
       "after": "Safe roads, courier. Mind the ditches. They move about."
     },
@@ -29,7 +39,12 @@
       ],
       "options": [
         {"id": "home", "label": "Walk Pip home", "line": "Fine. But if the frog becomes king of everything, it's your fault.", "reward": {"xp": 10}},
-        {"id": "frog", "label": "Help him catch the frog", "line": "Got him! He's in my pocket. ...He's out of my pocket. Have an apple. It was in my pocket too.", "reward": {"itemId": "apple", "xp": 5}}
+        {
+          "id": "frog",
+          "label": "Help him catch the frog",
+          "line": "Got him! He's in my pocket. ...He's out of my pocket. Have an apple. It was in my pocket too.",
+          "reward": {"itemId": "apple", "xp": 5}
+        }
       ],
       "after": "The frog went that way. I'm not following him. I'm only walking the same way."
     },
@@ -39,13 +54,20 @@
       "look": "dunstan",
       "prop": {"art": "handcart"},
       "at": [["overworld", 7, 21, 8, 21], ["overworld", 56, 16, 57, 16], ["overworld", 32, 34, 33, 34]],
-      "lines": [
-        "Wheel's in the ditch. The ditch wasn't there yesterday. I'm nearly sure.",
-        "Give us a shove? On three. Or on two, if you're keen."
-      ],
+      "lines": ["Wheel's in the ditch. The ditch wasn't there yesterday. I'm nearly sure.", "Give us a shove? On three. Or on two, if you're keen."],
       "options": [
-        {"id": "shove", "label": "Shove on three", "line": "One, two- you went on two. It's out! Here, for the shove. And for the surprise.", "reward": {"gold": 12}},
-        {"id": "unload", "label": "Say to unload it first", "line": "Unload it... Forty years on the road and nobody said. It's out! Have a cheese. Lighter cart.", "reward": {"itemId": "cheese_wheel"}}
+        {
+          "id": "shove",
+          "label": "Shove on three",
+          "line": "One, two- you went on two. It's out! Here, for the shove. And for the surprise.",
+          "reward": {"gold": 12}
+        },
+        {
+          "id": "unload",
+          "label": "Say to unload it first",
+          "line": "Unload it... Forty years on the road and nobody said. It's out! Have a cheese. Lighter cart.",
+          "reward": {"itemId": "cheese_wheel"}
+        }
       ],
       "after": "Me and the ditch have agreed to keep to our own sides of the road."
     },
@@ -61,8 +83,18 @@
         "This one's treasure. This one's a duck. This one's upside down, which costs extra."
       ],
       "options": [
-        {"id": "treasure", "label": "Take the treasure map", "line": "Take it! Here's three gold for carrying it off. Clutters the box, treasure does.", "reward": {"gold": 3}},
-        {"id": "duck", "label": "Ask about the duck", "line": "That's Doris. Doris isn't for sale. Doris is family. ...Doris is a drawing. Have a look. Free.", "reward": {"xp": 6}}
+        {
+          "id": "treasure",
+          "label": "Take the treasure map",
+          "line": "Take it! Here's three gold for carrying it off. Clutters the box, treasure does.",
+          "reward": {"gold": 3}
+        },
+        {
+          "id": "duck",
+          "label": "Ask about the duck",
+          "line": "That's Doris. Doris isn't for sale. Doris is family. ...Doris is a drawing. Have a look. Free.",
+          "reward": {"xp": 6}
+        }
       ],
       "after": "No refunds. No returns. No ducks."
     },
@@ -72,13 +104,20 @@
       "prop": {"animal": "sheep"},
       "news": true,
       "at": [["overworld", 35, 34, 36, 34], ["overworld", 90, 34, 91, 34]],
-      "lines": [
-        "That's Clover. She got out of the pasture. She's been out of the pasture since breakfast.",
-        "She won't come for me. She thinks I'm a fence."
-      ],
+      "lines": ["That's Clover. She got out of the pasture. She's been out of the pasture since breakfast.", "She won't come for me. She thinks I'm a fence."],
       "options": [
-        {"id": "lead", "label": "Lead Clover home", "line": "She's following you! She never follows anyone. She must think you're a bigger fence.", "reward": {"xp": 8}},
-        {"id": "sing", "label": "Sing to her", "line": "...She's asleep. Standing up. That's worse. I'll sit with her till she wakes. Thank you!", "reward": {"xp": 5}}
+        {
+          "id": "lead",
+          "label": "Lead Clover home",
+          "line": "She's following you! She never follows anyone. She must think you're a bigger fence.",
+          "reward": {"xp": 8}
+        },
+        {
+          "id": "sing",
+          "label": "Sing to her",
+          "line": "...She's asleep. Standing up. That's worse. I'll sit with her till she wakes. Thank you!",
+          "reward": {"xp": 5}
+        }
       ],
       "after": "Clover says thank you. She says it by chewing your sleeve."
     },
@@ -93,8 +132,19 @@
         "I've a letter for \"the big house by the well\". Every house here has a well!"
       ],
       "options": [
-        {"id": "mayor", "label": "Send him to the mayor", "line": "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour.", "stamped": "The mayor! A big house for a big chair. Your book has our mark already, I see. Couriers' honour.", "reward": {"stamp": true, "xp": 5}},
-        {"id": "back", "label": "Read the back of the letter", "line": "\"If lost, to the mayor.\" It was on the back all along. Take a coin for the reading.", "reward": {"gold": 8}}
+        {
+          "id": "mayor",
+          "label": "Send him to the mayor",
+          "line": "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour.",
+          "stamped": "The mayor! A big house for a big chair. Your book has our mark already, I see. Couriers' honour.",
+          "reward": {"stamp": true, "xp": 5}
+        },
+        {
+          "id": "back",
+          "label": "Read the back of the letter",
+          "line": "\"If lost, to the mayor.\" It was on the back all along. Take a coin for the reading.",
+          "reward": {"gold": 8}
+        }
       ],
       "after": "Left at the well, right at the mayor. I've written it on my hand. Both hands."
     },
@@ -109,8 +159,18 @@
         "I've got \"furrier\". And \"worrier\". Neither is flattering."
       ],
       "options": [
-        {"id": "hurrier", "label": "Try \"hurrier\"", "line": "\"The courier, ever the hurrier.\" It's dreadful. I love it. Here, the ballad's first coin.", "reward": {"gold": 10}},
-        {"id": "postie", "label": "Call me the postie", "line": "\"The postie\"... \"toasty\"... \"ghostly\"! A ghost story! Even better. Thank you!", "reward": {"xp": 8}}
+        {
+          "id": "hurrier",
+          "label": "Try \"hurrier\"",
+          "line": "\"The courier, ever the hurrier.\" It's dreadful. I love it. Here, the ballad's first coin.",
+          "reward": {"gold": 10}
+        },
+        {
+          "id": "postie",
+          "label": "Call me the postie",
+          "line": "\"The postie\"... \"toasty\"... \"ghostly\"! A ghost story! Even better. Thank you!",
+          "reward": {"xp": 8}
+        }
       ],
       "after": "Verse eleven is the boring bit. I'll sing it fast."
     },
@@ -125,8 +185,18 @@
         "They sent me to slay something. They didn't say what. I've been practising on my shadow. It's very quick."
       ],
       "options": [
-        {"id": "yields", "label": "Tell him his shadow yields", "line": "It yields? It YIELDS! Then my work here is done. ...What now? I'll find another shadow.", "reward": {"xp": 6}},
-        {"id": "spar", "label": "Offer to spar", "line": "Ow. Ow! I yield! Here, have my lunch. I'm not hungry. I'm mostly embarrassed.", "reward": {"itemId": "bread", "xp": 6}}
+        {
+          "id": "yields",
+          "label": "Tell him his shadow yields",
+          "line": "It yields? It YIELDS! Then my work here is done. ...What now? I'll find another shadow.",
+          "reward": {"xp": 6}
+        },
+        {
+          "id": "spar",
+          "label": "Offer to spar",
+          "line": "Ow. Ow! I yield! Here, have my lunch. I'm not hungry. I'm mostly embarrassed.",
+          "reward": {"itemId": "bread", "xp": 6}
+        }
       ],
       "after": "If you see something foul, send it this way. Not too foul. Medium."
     },
@@ -137,13 +207,20 @@
       "prop": {"art": "camp_log"},
       "news": true,
       "at": [["overworld", 87, 34, 88, 34], ["deepwood", 23, 23, 24, 23]],
-      "lines": [
-        "Wolves? Pah. I've seen off worse. I was married forty years.",
-        "Mind you, if one comes, you'll stand in front. I've had a long day."
-      ],
+      "lines": ["Wolves? Pah. I've seen off worse. I was married forty years.", "Mind you, if one comes, you'll stand in front. I've had a long day."],
       "options": [
-        {"id": "walk", "label": "Walk her past the woods", "line": "Lovely. Not that I needed it. Have a honey loaf. Have it all, you're thin.", "reward": {"itemId": "honey_loaf"}},
-        {"id": "road", "label": "Tell her to keep to the road", "line": "Keep to the road! Ana tells me that. Everyone tells me that. I AM on the road. A coin for your worry.", "reward": {"gold": 6}}
+        {
+          "id": "walk",
+          "label": "Walk her past the woods",
+          "line": "Lovely. Not that I needed it. Have a honey loaf. Have it all, you're thin.",
+          "reward": {"itemId": "honey_loaf"}
+        },
+        {
+          "id": "road",
+          "label": "Tell her to keep to the road",
+          "line": "Keep to the road! Ana tells me that. Everyone tells me that. I AM on the road. A coin for your worry.",
+          "reward": {"gold": 6}
+        }
       ],
       "after": "I'll sit a while. If a wolf comes, I'll give it a talking-to."
     },
@@ -159,8 +236,18 @@
         "She's called Buttercup. She was called Daisy until this morning. She's not happy about it."
       ],
       "options": [
-        {"id": "pull", "label": "Pull on her rope", "line": "She moved! She moved me. Into the ditch. Here, take a coin. One of us should come out ahead.", "reward": {"gold": 10}},
-        {"id": "wait", "label": "Wait with them", "line": "...And she's off! She only wanted company. Daisy, then. Daisy it is. Thank you!", "reward": {"xp": 8}}
+        {
+          "id": "pull",
+          "label": "Pull on her rope",
+          "line": "She moved! She moved me. Into the ditch. Here, take a coin. One of us should come out ahead.",
+          "reward": {"gold": 10}
+        },
+        {
+          "id": "wait",
+          "label": "Wait with them",
+          "line": "...And she's off! She only wanted company. Daisy, then. Daisy it is. Thank you!",
+          "reward": {"xp": 8}
+        }
       ],
       "after": "Daisy says hello. She says it by standing on my foot."
     }

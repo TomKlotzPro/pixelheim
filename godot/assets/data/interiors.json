@@ -1,146 +1,370 @@
 {
-	"town_inn": {
-		"shell": "inn",
-		"pieces": [
-			["window_inn", 3, 0, -10], ["window_loaf", 13, 0, 6], ["window_inn", 22, 0, 6], ["wall_lamp", 5, 0, -3], ["wall_lamp", 17, 0, 5], ["pans", 6, 0, 2],
-			["coat_pegs", 15, 0, 2], ["rug_teal", 4, 5], ["rug_red", 12, 6], ["rug_green", 18, 3], ["door_mat", 8, 9], ["bed_plain", 2, 2], ["nightstand", 3, 2],
-			["bed_good", 4, 2], ["barrel", 6, 2], ["barrel", 7, 2], ["shelf_herbs", 9, 2], ["shelf_bread", 11, 2], ["counter_inn", 5, 3], ["counter_inn_2", 9, 3],
-			["hearth", 19, 2], ["log_basket", 21, 2], ["bench", 16, 3], ["chair_left", 22, 4], ["bed_plain", 2, 6], ["chest_in", 3, 6], ["plant_1", 23, 2],
-			["plant_2", 23, 9], ["chair_right", 5, 6, 5, 2], ["table_round", 6, 6], ["stool", 13, 7, 6, -6], ["stool", 15, 7, 2, -6], ["table_long", 13, 7],
-			["stool", 13, 8, 12, 5], ["stool", 15, 8, 6, 5], ["table_round_2", 18, 7], ["chair_left", 20, 7, -5, 2], ["sacks_in", 21, 9, 4], ["crate", 23, 5],
-			["barrel", 2, 9]
-		]
-	},
-	"town_shop": {
-		"shell": "shop",
-		"pieces": [
-			["window", 5, 0, 4], ["wall_lamp", 10, 0], ["window", 12, 0, 4], ["wall_lamp", 17, 0, -2], ["rug_diamond", 6, 5], ["door_mat", 8, 9],
-			["shelf_goods", 2, 2], ["shelf_narrow_1", 4, 2], ["shelf_bread", 14, 2], ["shelf_narrow_2", 16, 2], ["counter_shop", 5, 3], ["counter_shop_2", 9, 3],
-			["counter_left", 2, 6], ["counter_candle", 3, 6], ["counter_right", 4, 6], ["barrel", 17, 4], ["crate", 16, 6], ["barrel", 17, 6], ["sacks_in", 14, 9],
-			["crate", 2, 9], ["milk_churn", 3, 9], ["plant_1", 17, 9], ["chair_front", 13, 4, 8, 4], ["desk", 13, 5]
-		]
-	},
-	"town_smith": {
-		"shell": "smith",
-		"pieces": [
-			["tool_wall", 5, 0, 4], ["window_stone", 9, 0, 8], ["weapon_wall", 12, 0, 12], ["wall_lamp", 17, 0], ["door_mat", 8, 9], ["forge_hearth", 2, 2],
-			["bellows", 5, 2], ["coal_bed", 10, 2], ["quench_tub", 13, 2], ["anvil_in", 14, 2], ["anvil_in", 16, 2], ["armour_stand", 17, 2],
-			["counter_smith", 2, 6], ["stool", 3, 7, 6], ["dummy", 5, 6, 5, 3], ["counter_left", 14, 6], ["counter_candle", 15, 6], ["counter_right", 16, 6],
-			["grindstone", 10, 5, 4], ["bucket", 11, 5, 8, 2], ["sacks_in", 2, 9], ["log_basket", 4, 9, 2], ["candelabra", 6, 9], ["bench", 11, 9],
-			["barrel", 17, 8, 0, 4], ["crate", 17, 9]
-		]
-	},
-	"town_alchemist": {
-		"shell": "alchemist",
-		"pieces": [
-			["wall_lamp", 5, 0, 2], ["window", 6, 0, 6], ["window", 9, 0, 2], ["wall_lamp", 14, 0, 7], ["window", 16, 0, 14], ["rug_green", 10, 4, 4, 8],
-			["door_mat", 8, 9], ["shelf_jars", 2, 2], ["shelf_narrow_2", 4, 2], ["shelf_herbs", 10, 2], ["still", 12, 2], ["cauldron", 14, 2], ["cauldron_2", 16, 2],
-			["shelf_books", 2, 6], ["candelabra", 4, 6], ["shelf_jars", 15, 6], ["chair_front", 12, 5, 0, 5], ["desk", 11, 6, 8], ["plant_1", 17, 9],
-			["plant_2", 2, 9], ["barrel", 3, 9], ["herb_trough_3", 13, 9]
-		]
-	},
-	"town_hall": {
-		"shell": "hall",
-		"pieces": [
-			["window", 6, 0, 4], ["window", 13, 0, 8], ["banner_red", 8, 0], ["portrait_1", 9, 0, 8], ["portrait_2", 11, 0], ["banner_blue", 12, 0],
-			["portrait_3", 15, 0, 12], ["banner_red", 21, 0], ["banner_blue", 27, 0], ["rug_red", 7, 6], ["rug_long", 22, 5, 8], ["door_mat", 8, 9],
-			["shelf_books", 2, 2], ["shelf_narrow_2", 4, 2], ["hearth", 18, 2], ["shelf_trophies", 23, 2], ["shelf_narrow_1", 25, 2], ["sacks_in", 26, 2],
-			["desk", 12, 4], ["table_council", 9, 6], ["chair_left", 14, 7, -4], ["thrones", 22, 4, 8], ["candelabra", 21, 5], ["candelabra", 26, 5],
-			["armour_stand", 20, 4], ["armour_stand_2", 27, 4], ["treasure", 3, 9], ["plant_1", 2, 5], ["plant_2", 16, 4], ["plant_1", 27, 9]
-		]
-	},
-	"observatory": {
-		"shell": "observatory",
-		"pieces": [
-			["window", 4, 0, -4], ["window", 9, 0, -2], ["wall_lamp", 8, 0, -2], ["wall_lamp", 12, 0, 2], ["star_chart", 13, 0, 4], ["wall_lamp", 17, 0, -2],
-			["rug_teal", 4, 4], ["stairwell", 13, 5], ["door_mat", 8, 9], ["bed_good", 2, 2], ["nightstand", 3, 2], ["shelf_books", 5, 2], ["shelf_narrow_2", 7, 2],
-			["shelf_books_2", 10, 2], ["telescope", 15, 3], ["chair_front", 6, 4, 0, 8], ["desk_reading", 5, 5], ["candelabra", 9, 5], ["globe", 10, 5],
-			["plant_1", 17, 6], ["plant_2", 2, 9], ["crate", 3, 9], ["barrel", 17, 9], ["crate", 16, 9]
-		]
-	},
-	"keep": {
-		"shell": "keep",
-		"pieces": [
-			["arms_wall", 3, 0], ["window_stone", 7, 0], ["wall_lamp", 10, 0], ["banner_blue", 11, 0], ["window_stone", 13, 0], ["banner_red", 15, 0],
-			["rug_long", 5, 4, 8], ["stairwell", 13, 5], ["door_mat", 8, 9], ["armour_stand", 12, 2], ["armour_stand_2", 14, 2], ["shelf_books", 16, 2],
-			["desk_orders", 6, 4], ["candelabra", 10, 5], ["barrel", 2, 3], ["chair_right", 2, 6, 5, 2], ["table_round_2", 3, 6], ["chair_left", 5, 6, -5, 2],
-			["dummy", 16, 5], ["candelabra", 17, 4], ["barrel", 17, 7], ["barrel", 16, 8], ["crate", 17, 8], ["sacks_in", 2, 9]
-		]
-	},
-	"morvax_forge": {
-		"shell": "morvax",
-		"pieces": [
-			["tool_wall", 4, 0, 2], ["bed_straw", 2, 2], ["candelabra", 3, 2], ["forge_hearth", 6, 2], ["anvil_in", 7, 4], ["grindstone", 4, 6],
-			["dragon_chain", 12, 4], ["candelabra", 9, 3], ["candelabra", 15, 4], ["barrel", 14, 7], ["crate", 15, 7], ["stool", 11, 5, 8], ["counter_smith", 11, 6],
-			["sacks_in", 2, 8], ["bucket", 5, 4, 8]
-		]
-	},
-	"town_house": {
-		"shell": "home_bare",
-		"pieces": [
-			["window", 2, 0, 2], ["wall_lamp", 3, 0, 5], ["rug_green", 3, 3, 8], ["door_mat", 8, 9], ["bed_straw", 2, 2], ["hearth_home", 9, 2],
-			["counter_left", 6, 6], ["counter_right", 7, 6], ["shelf_jars", 11, 6], ["barrel", 2, 8], ["table_round", 9, 4], ["chair_left", 11, 4, -5, 2],
-			["bucket", 11, 9], ["crate", 12, 9]
-		],
-		"improved": {
-			"bed:1": [["bed_plain", 2, 2]],
-			"hearth:1": [["cauldron_2", 11, 2, 5, 2]],
-			"study:1": [["shelf_books", 4, 2]],
-			"rack:1": [["pegs_2", 6, 0, 4]],
-			"herbs:1": [["shelf_herbs", 11, 6]],
-			"strongbox:1": [["strongbox", 3, 8]],
-			"barrel:1": [["casks", 2, 7]]
-		}
-	},
-	"town_house@2": {
-		"shell": "home_mended",
-		"pieces": [
-			["window", 4, 0, 2], ["wall_lamp", 5, 0, 4], ["window", 19, 0, 8], ["rug_green", 5, 3, 8], ["rug_diamond", 10, 5, 8, 4], ["door_mat", 8, 9],
-			["bed_straw", 2, 2], ["hearth_home", 7, 2], ["log_basket", 9, 2], ["chair_left", 10, 3, -2, 4], ["shelf_own", 11, 2], ["shelf_jars", 21, 2],
-			["shelf_narrow_1", 23, 2], ["counter_left", 16, 5], ["counter_mid", 17, 5], ["counter_right", 18, 5], ["barrel", 2, 7], ["stool", 11, 6, 6, -6],
-			["stool", 13, 6, 2, -6], ["table_long", 11, 6], ["stool", 11, 7, 12, 5], ["stool", 13, 7, 6, 5], ["bench", 21, 6], ["candelabra", 23, 6],
-			["plant_1", 23, 9], ["milk_churn", 15, 9], ["crate", 16, 9]
-		],
-		"improved": {
-			"bed:1": [["bed_plain", 2, 2]],
-			"bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2]],
-			"hearth:1": [["cauldron_2", 6, 2, -2, 2]],
-			"hearth:2": [["cauldron_2", 6, 2, -2, 2], ["shelf_bread", 9, 2]],
-			"study:1": [["shelf_books", 17, 2]],
-			"study:2": [["shelf_books", 17, 2], ["desk", 19, 2]],
-			"rack:1": [["pegs_3", 14, 0]],
-			"herbs:1": [["shelf_herbs", 21, 2]],
-			"herbs:2": [["shelf_herbs", 21, 2], ["herb_trough_1", 18, 9], ["herb_trough_2", 20, 9]],
-			"strongbox:1": [["strongbox", 3, 8]],
-			"strongbox:2": [["strongbox", 3, 8], ["treasure", 3, 9]],
-			"barrel:1": [["casks", 2, 6]]
-		}
-	},
-	"town_house@3": {
-		"shell": "home_fine",
-		"pieces": [
-			["window", 5, 0], ["window", 24, 0], ["rug_green", 6, 3], ["rug_diamond", 12, 5, 8, 4], ["door_mat", 8, 9], ["bed_straw", 2, 2], ["hearth_home", 7, 2],
-			["log_basket", 9, 2], ["chair_left", 10, 3, 4, 4], ["shelf_own", 11, 2], ["shelf_jars", 25, 2], ["shelf_narrow_1", 27, 2], ["counter_left", 8, 6],
-			["counter_candle", 9, 6], ["counter_right", 10, 6], ["barrel", 2, 8], ["herb_bed", 19, 5], ["stool", 13, 6, 6, -6], ["stool", 15, 6, 2, -6],
-			["table_long", 13, 6], ["stool", 13, 7, 12, 5], ["stool", 15, 7, 6, 5], ["candelabra", 18, 7], ["plant_1", 27, 9], ["milk_churn", 13, 9],
-			["crate", 12, 9], ["bench", 18, 9]
-		],
-		"improved": {
-			"bed:1": [["bed_plain", 2, 2]],
-			"bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2]],
-			"bed:3": [["bed_canopy", 2, 2], ["nightstand", 3, 2], ["shelf_narrow_2", 4, 2]],
-			"hearth:1": [["cauldron_2", 6, 2, -2, 2]],
-			"hearth:2": [["cauldron_2", 6, 2, -2, 2], ["shelf_bread", 9, 2]],
-			"study:1": [["shelf_books", 22, 2]],
-			"study:2": [["shelf_books", 22, 2], ["rug_chequer", 23, 6, 6, 6], ["chair_front", 24, 6, 14, 4], ["desk", 24, 7, 6]],
-			"rack:1": [["pegs_3", 15, 0]],
-			"rack:2": [["armour_stand", 14, 2], ["pegs_3", 15, 0], ["armour_stand_2", 18, 2]],
-			"herbs:1": [["shelf_herbs", 20, 2]],
-			"herbs:2": [["shelf_herbs", 20, 2], ["herb_trough_1", 20, 3]],
-			"herbs:3": [["cauldron", 19, 2], ["shelf_herbs", 20, 2], ["herb_trough_1", 20, 3]],
-			"strongbox:1": [["strongbox", 2, 9]],
-			"strongbox:2": [["strongbox", 2, 9], ["treasure", 3, 9]],
-			"barrel:1": [["casks", 2, 7]]
-		}
-	}
+  "town_inn": {
+    "shell": "inn",
+    "pieces": [
+      ["window_inn", 3, 0, -10],
+      ["window_loaf", 13, 0, 6],
+      ["window_inn", 22, 0, 6],
+      ["wall_lamp", 5, 0, -3],
+      ["wall_lamp", 17, 0, 5],
+      ["pans", 6, 0, 2],
+      ["coat_pegs", 15, 0, 2],
+      ["rug_teal", 4, 5],
+      ["rug_red", 12, 6],
+      ["rug_green", 18, 3],
+      ["door_mat", 8, 9],
+      ["bed_plain", 2, 2],
+      ["nightstand", 3, 2],
+      ["bed_good", 4, 2],
+      ["barrel", 6, 2],
+      ["barrel", 7, 2],
+      ["shelf_herbs", 9, 2],
+      ["shelf_bread", 11, 2],
+      ["counter_inn", 5, 3],
+      ["counter_inn_2", 9, 3],
+      ["hearth", 19, 2],
+      ["log_basket", 21, 2],
+      ["bench", 16, 3],
+      ["chair_left", 22, 4],
+      ["bed_plain", 2, 6],
+      ["chest_in", 3, 6],
+      ["plant_1", 23, 2],
+      ["plant_2", 23, 9],
+      ["chair_right", 5, 6, 5, 2],
+      ["table_round", 6, 6],
+      ["stool", 13, 7, 6, -6],
+      ["stool", 15, 7, 2, -6],
+      ["table_long", 13, 7],
+      ["stool", 13, 8, 12, 5],
+      ["stool", 15, 8, 6, 5],
+      ["table_round_2", 18, 7],
+      ["chair_left", 20, 7, -5, 2],
+      ["sacks_in", 21, 9, 4],
+      ["crate", 23, 5],
+      ["barrel", 2, 9]
+    ]
+  },
+  "town_shop": {
+    "shell": "shop",
+    "pieces": [
+      ["window", 5, 0, 4],
+      ["wall_lamp", 10, 0],
+      ["window", 12, 0, 4],
+      ["wall_lamp", 17, 0, -2],
+      ["rug_diamond", 6, 5],
+      ["door_mat", 8, 9],
+      ["shelf_goods", 2, 2],
+      ["shelf_narrow_1", 4, 2],
+      ["shelf_bread", 14, 2],
+      ["shelf_narrow_2", 16, 2],
+      ["counter_shop", 5, 3],
+      ["counter_shop_2", 9, 3],
+      ["counter_left", 2, 6],
+      ["counter_candle", 3, 6],
+      ["counter_right", 4, 6],
+      ["barrel", 17, 4],
+      ["crate", 16, 6],
+      ["barrel", 17, 6],
+      ["sacks_in", 14, 9],
+      ["crate", 2, 9],
+      ["milk_churn", 3, 9],
+      ["plant_1", 17, 9],
+      ["chair_front", 13, 4, 8, 4],
+      ["desk", 13, 5]
+    ]
+  },
+  "town_smith": {
+    "shell": "smith",
+    "pieces": [
+      ["tool_wall", 5, 0, 4],
+      ["window_stone", 9, 0, 8],
+      ["weapon_wall", 12, 0, 12],
+      ["wall_lamp", 17, 0],
+      ["door_mat", 8, 9],
+      ["forge_hearth", 2, 2],
+      ["bellows", 5, 2],
+      ["coal_bed", 10, 2],
+      ["quench_tub", 13, 2],
+      ["anvil_in", 14, 2],
+      ["anvil_in", 16, 2],
+      ["armour_stand", 17, 2],
+      ["counter_smith", 2, 6],
+      ["stool", 3, 7, 6],
+      ["dummy", 5, 6, 5, 3],
+      ["counter_left", 14, 6],
+      ["counter_candle", 15, 6],
+      ["counter_right", 16, 6],
+      ["grindstone", 10, 5, 4],
+      ["bucket", 11, 5, 8, 2],
+      ["sacks_in", 2, 9],
+      ["log_basket", 4, 9, 2],
+      ["candelabra", 6, 9],
+      ["bench", 11, 9],
+      ["barrel", 17, 8, 0, 4],
+      ["crate", 17, 9]
+    ]
+  },
+  "town_alchemist": {
+    "shell": "alchemist",
+    "pieces": [
+      ["wall_lamp", 5, 0, 2],
+      ["window", 6, 0, 6],
+      ["window", 9, 0, 2],
+      ["wall_lamp", 14, 0, 7],
+      ["window", 16, 0, 14],
+      ["rug_green", 10, 4, 4, 8],
+      ["door_mat", 8, 9],
+      ["shelf_jars", 2, 2],
+      ["shelf_narrow_2", 4, 2],
+      ["shelf_herbs", 10, 2],
+      ["still", 12, 2],
+      ["cauldron", 14, 2],
+      ["cauldron_2", 16, 2],
+      ["shelf_books", 2, 6],
+      ["candelabra", 4, 6],
+      ["shelf_jars", 15, 6],
+      ["chair_front", 12, 5, 0, 5],
+      ["desk", 11, 6, 8],
+      ["plant_1", 17, 9],
+      ["plant_2", 2, 9],
+      ["barrel", 3, 9],
+      ["herb_trough_3", 13, 9]
+    ]
+  },
+  "town_hall": {
+    "shell": "hall",
+    "pieces": [
+      ["window", 6, 0, 4],
+      ["window", 13, 0, 8],
+      ["banner_red", 8, 0],
+      ["portrait_1", 9, 0, 8],
+      ["portrait_2", 11, 0],
+      ["banner_blue", 12, 0],
+      ["portrait_3", 15, 0, 12],
+      ["banner_red", 21, 0],
+      ["banner_blue", 27, 0],
+      ["rug_red", 7, 6],
+      ["rug_long", 22, 5, 8],
+      ["door_mat", 8, 9],
+      ["shelf_books", 2, 2],
+      ["shelf_narrow_2", 4, 2],
+      ["hearth", 18, 2],
+      ["shelf_trophies", 23, 2],
+      ["shelf_narrow_1", 25, 2],
+      ["sacks_in", 26, 2],
+      ["desk", 12, 4],
+      ["table_council", 9, 6],
+      ["chair_left", 14, 7, -4],
+      ["thrones", 22, 4, 8],
+      ["candelabra", 21, 5],
+      ["candelabra", 26, 5],
+      ["armour_stand", 20, 4],
+      ["armour_stand_2", 27, 4],
+      ["treasure", 3, 9],
+      ["plant_1", 2, 5],
+      ["plant_2", 16, 4],
+      ["plant_1", 27, 9]
+    ]
+  },
+  "observatory": {
+    "shell": "observatory",
+    "pieces": [
+      ["window", 4, 0, -4],
+      ["window", 9, 0, -2],
+      ["wall_lamp", 8, 0, -2],
+      ["wall_lamp", 12, 0, 2],
+      ["star_chart", 13, 0, 4],
+      ["wall_lamp", 17, 0, -2],
+      ["rug_teal", 4, 4],
+      ["stairwell", 13, 5],
+      ["door_mat", 8, 9],
+      ["bed_good", 2, 2],
+      ["nightstand", 3, 2],
+      ["shelf_books", 5, 2],
+      ["shelf_narrow_2", 7, 2],
+      ["shelf_books_2", 10, 2],
+      ["telescope", 15, 3],
+      ["chair_front", 6, 4, 0, 8],
+      ["desk_reading", 5, 5],
+      ["candelabra", 9, 5],
+      ["globe", 10, 5],
+      ["plant_1", 17, 6],
+      ["plant_2", 2, 9],
+      ["crate", 3, 9],
+      ["barrel", 17, 9],
+      ["crate", 16, 9]
+    ]
+  },
+  "keep": {
+    "shell": "keep",
+    "pieces": [
+      ["arms_wall", 3, 0],
+      ["window_stone", 7, 0],
+      ["wall_lamp", 10, 0],
+      ["banner_blue", 11, 0],
+      ["window_stone", 13, 0],
+      ["banner_red", 15, 0],
+      ["rug_long", 5, 4, 8],
+      ["stairwell", 13, 5],
+      ["door_mat", 8, 9],
+      ["armour_stand", 12, 2],
+      ["armour_stand_2", 14, 2],
+      ["shelf_books", 16, 2],
+      ["desk_orders", 6, 4],
+      ["candelabra", 10, 5],
+      ["barrel", 2, 3],
+      ["chair_right", 2, 6, 5, 2],
+      ["table_round_2", 3, 6],
+      ["chair_left", 5, 6, -5, 2],
+      ["dummy", 16, 5],
+      ["candelabra", 17, 4],
+      ["barrel", 17, 7],
+      ["barrel", 16, 8],
+      ["crate", 17, 8],
+      ["sacks_in", 2, 9]
+    ]
+  },
+  "morvax_forge": {
+    "shell": "morvax",
+    "pieces": [
+      ["tool_wall", 4, 0, 2],
+      ["bed_straw", 2, 2],
+      ["candelabra", 3, 2],
+      ["forge_hearth", 6, 2],
+      ["anvil_in", 7, 4],
+      ["grindstone", 4, 6],
+      ["dragon_chain", 12, 4],
+      ["candelabra", 9, 3],
+      ["candelabra", 15, 4],
+      ["barrel", 14, 7],
+      ["crate", 15, 7],
+      ["stool", 11, 5, 8],
+      ["counter_smith", 11, 6],
+      ["sacks_in", 2, 8],
+      ["bucket", 5, 4, 8]
+    ]
+  },
+  "town_house": {
+    "shell": "home_bare",
+    "pieces": [
+      ["window", 2, 0, 2],
+      ["wall_lamp", 3, 0, 5],
+      ["rug_green", 3, 3, 8],
+      ["door_mat", 8, 9],
+      ["bed_straw", 2, 2],
+      ["hearth_home", 9, 2],
+      ["counter_left", 6, 6],
+      ["counter_right", 7, 6],
+      ["shelf_jars", 11, 6],
+      ["barrel", 2, 8],
+      ["table_round", 9, 4],
+      ["chair_left", 11, 4, -5, 2],
+      ["bucket", 11, 9],
+      ["crate", 12, 9]
+    ],
+    "improved": {
+      "bed:1": [["bed_plain", 2, 2]],
+      "hearth:1": [["cauldron_2", 11, 2, 5, 2]],
+      "study:1": [["shelf_books", 4, 2]],
+      "rack:1": [["pegs_2", 6, 0, 4]],
+      "herbs:1": [["shelf_herbs", 11, 6]],
+      "strongbox:1": [["strongbox", 3, 8]],
+      "barrel:1": [["casks", 2, 7]]
+    }
+  },
+  "town_house@2": {
+    "shell": "home_mended",
+    "pieces": [
+      ["window", 4, 0, 2],
+      ["wall_lamp", 5, 0, 4],
+      ["window", 19, 0, 8],
+      ["rug_green", 5, 3, 8],
+      ["rug_diamond", 10, 5, 8, 4],
+      ["door_mat", 8, 9],
+      ["bed_straw", 2, 2],
+      ["hearth_home", 7, 2],
+      ["log_basket", 9, 2],
+      ["chair_left", 10, 3, -2, 4],
+      ["shelf_own", 11, 2],
+      ["shelf_jars", 21, 2],
+      ["shelf_narrow_1", 23, 2],
+      ["counter_left", 16, 5],
+      ["counter_mid", 17, 5],
+      ["counter_right", 18, 5],
+      ["barrel", 2, 7],
+      ["stool", 11, 6, 6, -6],
+      ["stool", 13, 6, 2, -6],
+      ["table_long", 11, 6],
+      ["stool", 11, 7, 12, 5],
+      ["stool", 13, 7, 6, 5],
+      ["bench", 21, 6],
+      ["candelabra", 23, 6],
+      ["plant_1", 23, 9],
+      ["milk_churn", 15, 9],
+      ["crate", 16, 9]
+    ],
+    "improved": {
+      "bed:1": [["bed_plain", 2, 2]],
+      "bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2]],
+      "hearth:1": [["cauldron_2", 6, 2, -2, 2]],
+      "hearth:2": [["cauldron_2", 6, 2, -2, 2], ["shelf_bread", 9, 2]],
+      "study:1": [["shelf_books", 17, 2]],
+      "study:2": [["shelf_books", 17, 2], ["desk", 19, 2]],
+      "rack:1": [["pegs_3", 14, 0]],
+      "herbs:1": [["shelf_herbs", 21, 2]],
+      "herbs:2": [["shelf_herbs", 21, 2], ["herb_trough_1", 18, 9], ["herb_trough_2", 20, 9]],
+      "strongbox:1": [["strongbox", 3, 8]],
+      "strongbox:2": [["strongbox", 3, 8], ["treasure", 3, 9]],
+      "barrel:1": [["casks", 2, 6]]
+    }
+  },
+  "town_house@3": {
+    "shell": "home_fine",
+    "pieces": [
+      ["window", 5, 0],
+      ["window", 24, 0],
+      ["rug_green", 6, 3],
+      ["rug_diamond", 12, 5, 8, 4],
+      ["door_mat", 8, 9],
+      ["bed_straw", 2, 2],
+      ["hearth_home", 7, 2],
+      ["log_basket", 9, 2],
+      ["chair_left", 10, 3, 4, 4],
+      ["shelf_own", 11, 2],
+      ["shelf_jars", 25, 2],
+      ["shelf_narrow_1", 27, 2],
+      ["counter_left", 8, 6],
+      ["counter_candle", 9, 6],
+      ["counter_right", 10, 6],
+      ["barrel", 2, 8],
+      ["herb_bed", 19, 5],
+      ["stool", 13, 6, 6, -6],
+      ["stool", 15, 6, 2, -6],
+      ["table_long", 13, 6],
+      ["stool", 13, 7, 12, 5],
+      ["stool", 15, 7, 6, 5],
+      ["candelabra", 18, 7],
+      ["plant_1", 27, 9],
+      ["milk_churn", 13, 9],
+      ["crate", 12, 9],
+      ["bench", 18, 9]
+    ],
+    "improved": {
+      "bed:1": [["bed_plain", 2, 2]],
+      "bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2]],
+      "bed:3": [["bed_canopy", 2, 2], ["nightstand", 3, 2], ["shelf_narrow_2", 4, 2]],
+      "hearth:1": [["cauldron_2", 6, 2, -2, 2]],
+      "hearth:2": [["cauldron_2", 6, 2, -2, 2], ["shelf_bread", 9, 2]],
+      "study:1": [["shelf_books", 22, 2]],
+      "study:2": [["shelf_books", 22, 2], ["rug_chequer", 23, 6, 6, 6], ["chair_front", 24, 6, 14, 4], ["desk", 24, 7, 6]],
+      "rack:1": [["pegs_3", 15, 0]],
+      "rack:2": [["armour_stand", 14, 2], ["pegs_3", 15, 0], ["armour_stand_2", 18, 2]],
+      "herbs:1": [["shelf_herbs", 20, 2]],
+      "herbs:2": [["shelf_herbs", 20, 2], ["herb_trough_1", 20, 3]],
+      "herbs:3": [["cauldron", 19, 2], ["shelf_herbs", 20, 2], ["herb_trough_1", 20, 3]],
+      "strongbox:1": [["strongbox", 2, 9]],
+      "strongbox:2": [["strongbox", 2, 9], ["treasure", 3, 9]],
+      "barrel:1": [["casks", 2, 7]]
+    }
+  }
 }

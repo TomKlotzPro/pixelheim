@@ -5,38 +5,18 @@
       "keeper": "Merchant Odo",
       "sprite": "odo",
       "greeting": "General goods! Food, sundries, and I will buy nearly anything.",
-      "sells": [
-        "food",
-        "misc"
-      ],
+      "sells": ["food", "misc"],
       "buyRates": {},
-      "stock": {
-        "bread": 1,
-        "cheese_wheel": 1,
-        "apple": 1,
-        "dried_meat": 1,
-        "tin_lantern": 1
-      },
-      "ageStock": {
-        "lamplighters_supper": 2,
-        "fountain_roast": 3,
-        "city_banquet": 4,
-        "kings_signet": 4
-      }
+      "stock": {"bread": 1, "cheese_wheel": 1, "apple": 1, "dried_meat": 1, "tin_lantern": 1},
+      "ageStock": {"lamplighters_supper": 2, "fountain_roast": 3, "city_banquet": 4, "kings_signet": 4}
     },
     "smith": {
       "id": "smith",
       "keeper": "Smith Hilda",
       "sprite": "smith",
       "greeting": "Steel sold, steel sharpened. The forge takes gold, not promises.",
-      "sells": [
-        "weapons",
-        "apparel"
-      ],
-      "buyRates": {
-        "weapons": 0.6,
-        "apparel": 0.6
-      },
+      "sells": ["weapons", "apparel"],
+      "buyRates": {"weapons": 0.6, "apparel": 0.6},
       "forge": true,
       "stock": {
         "rusty_sword": 1,
@@ -89,60 +69,25 @@
         "owl_brooch": 11,
         "hawk_brooch": 11
       },
-      "ageStock": {
-        "steel_shield": 2,
-        "lamplit_blade": 2,
-        "iron_armor": 3,
-        "fountain_guard": 3,
-        "tower_shield": 4,
-        "city_plate": 4,
-        "aegis_of_the_ash": 4
-      }
+      "ageStock": {"steel_shield": 2, "lamplit_blade": 2, "iron_armor": 3, "fountain_guard": 3, "tower_shield": 4, "city_plate": 4, "aegis_of_the_ash": 4}
     },
     "alchemist": {
       "id": "alchemist",
       "keeper": "Alchemist Vex",
       "sprite": "alchemist",
       "greeting": "Brews, cures, reagents. I pay full price for raw materials.",
-      "sells": [
-        "potions"
-      ],
-      "buyRates": {
-        "misc": 1
-      },
-      "stock": {
-        "potion_hp": 1,
-        "potion_mp": 1,
-        "antidote": 1,
-        "elixir": 4,
-        "ember_salve": 4,
-        "greater_potion": 11
-      },
-      "ageStock": {
-        "elixir": 2,
-        "ember_salve": 2,
-        "lantern_draught": 2,
-        "fountain_tonic": 3,
-        "greater_potion": 4,
-        "phoenix_draught": 4,
-        "everflask": 4
-      }
+      "sells": ["potions"],
+      "buyRates": {"misc": 1},
+      "stock": {"potion_hp": 1, "potion_mp": 1, "antidote": 1, "elixir": 4, "ember_salve": 4, "greater_potion": 11},
+      "ageStock": {"elixir": 2, "ember_salve": 2, "lantern_draught": 2, "fountain_tonic": 3, "greater_potion": 4, "phoenix_draught": 4, "everflask": 4}
     },
     "chandler": {
       "id": "chandler",
       "keeper": "Marta the Chandler",
       "sprite": "marta",
       "greeting": "Rope, tar, lamp oil and whatever the tide brings. Mostly fish.",
-      "sells": [
-        "food",
-        "potions",
-        "weapons",
-        "apparel"
-      ],
-      "buyRates": {
-        "food": 0.6,
-        "misc": 0.7
-      },
+      "sells": ["food", "potions", "weapons", "apparel"],
+      "buyRates": {"food": 0.6, "misc": 0.7},
       "stock": {
         "potion_hp": 1,
         "potion_mp": 1,
@@ -162,16 +107,8 @@
       "keeper": "Quartermaster Brann",
       "sprite": "brann",
       "greeting": "Pick, plate or pickled egg. The mine pays in iron, I sell in iron.",
-      "sells": [
-        "weapons",
-        "apparel",
-        "food",
-        "potions"
-      ],
-      "buyRates": {
-        "weapons": 0.6,
-        "apparel": 0.6
-      },
+      "sells": ["weapons", "apparel", "food", "potions"],
+      "buyRates": {"weapons": 0.6, "apparel": 0.6},
       "stock": {
         "iron_sword": 1,
         "steel_shield": 1,
@@ -190,16 +127,8 @@
       "keeper": "Mabel the Sutler",
       "sprite": "mabel",
       "greeting": "I've followed armies since before you were born. I sell what keeps soldiers alive.",
-      "sells": [
-        "weapons",
-        "apparel",
-        "potions"
-      ],
-      "buyRates": {
-        "weapons": 0.6,
-        "apparel": 0.6,
-        "potions": 0.5
-      },
+      "sells": ["weapons", "apparel", "potions"],
+      "buyRates": {"weapons": 0.6, "apparel": 0.6, "potions": 0.5},
       "stock": {
         "war_hammer": 1,
         "thornwood_bow": 1,
@@ -218,16 +147,8 @@
       "keeper": "Gunnar's Caravan",
       "sprite": "gunnar",
       "greeting": "Three wagons up the pass, one wagon down. What's left is for sale - furs, glass and good steel.",
-      "sells": [
-        "weapons",
-        "apparel",
-        "potions",
-        "misc"
-      ],
-      "buyRates": {
-        "misc": 0.8,
-        "apparel": 0.6
-      },
+      "sells": ["weapons", "apparel", "potions", "misc"],
+      "buyRates": {"misc": 0.8, "apparel": 0.6},
       "stock": {
         "knights_broadsword": 1,
         "stalker_knife": 1,
@@ -250,16 +171,9 @@
       "keeper": "Brenna's Catch",
       "sprite": "brenna",
       "greeting": "Fish from three seas! Two of them I've seen myself.",
-      "sells": [
-        "food"
-      ],
+      "sells": ["food"],
       "buyRates": {},
-      "stock": {
-        "fresh_fish": 1,
-        "smug_pike": 1,
-        "icefin": 1,
-        "sunfin": 1
-      },
+      "stock": {"fresh_fish": 1, "smug_pike": 1, "icefin": 1, "sunfin": 1},
       "ageStock": {}
     },
     "market_caravan": {
@@ -267,18 +181,9 @@
       "keeper": "The Caravan's Stall",
       "sprite": "tove",
       "greeting": "Gunnar sends his wagons down once a week. What didn't fall off is for sale.",
-      "sells": [
-        "potions",
-        "misc"
-      ],
+      "sells": ["potions", "misc"],
       "buyRates": {},
-      "stock": {
-        "tin_lantern": 1,
-        "ember_salve": 1,
-        "elixir": 1,
-        "greater_potion": 1,
-        "caravan_cordial": 1
-      },
+      "stock": {"tin_lantern": 1, "ember_salve": 1, "elixir": 1, "greater_potion": 1, "caravan_cordial": 1},
       "ageStock": {}
     },
     "market_baker": {
@@ -286,17 +191,9 @@
       "keeper": "Odette's Oven",
       "sprite": "odette",
       "greeting": "Loaves, cheese and stew. I was up before the rooster, so mind your manners.",
-      "sells": [
-        "food"
-      ],
+      "sells": ["food"],
       "buyRates": {},
-      "stock": {
-        "bread": 1,
-        "apple": 1,
-        "cheese_wheel": 1,
-        "hunters_stew": 1,
-        "honey_loaf": 1
-      },
+      "stock": {"bread": 1, "apple": 1, "cheese_wheel": 1, "hunters_stew": 1, "honey_loaf": 1},
       "ageStock": {}
     },
     "market_curios": {
@@ -304,16 +201,9 @@
       "keeper": "Ferrol's Curios",
       "sprite": "ferrol",
       "greeting": "Curios from the far end of every road. No, I don't know what that one does either.",
-      "sells": [
-        "potions",
-        "apparel"
-      ],
+      "sells": ["potions", "apparel"],
       "buyRates": {},
-      "stock": {
-        "antidote": 1,
-        "stamina_draught": 1,
-        "lodestone_charm": 1
-      },
+      "stock": {"antidote": 1, "stamina_draught": 1, "lodestone_charm": 1},
       "ageStock": {}
     },
     "market_spice": {
@@ -321,604 +211,78 @@
       "keeper": "Sabra's Spices",
       "sprite": "sabra",
       "greeting": "Pepper, smoke and salt. One sniff is free. The sneeze is extra.",
-      "sells": [
-        "food",
-        "potions"
-      ],
+      "sells": ["food", "potions"],
       "buyRates": {},
-      "stock": {
-        "dried_meat": 1,
-        "spiced_sausage": 1,
-        "troll_salve": 1
-      },
+      "stock": {"dried_meat": 1, "spiced_sausage": 1, "troll_salve": 1},
       "ageStock": {}
     }
   },
-  "shopMaps": {
-    "town_shop": "odo",
-    "town_smith": "smith",
-    "town_alchemist": "alchemist"
-  },
+  "shopMaps": {"town_shop": "odo", "town_smith": "smith", "town_alchemist": "alchemist"},
   "recipes": [
-    {
-      "id": "brew_potion_hp",
-      "itemId": "potion_hp",
-      "needs": {
-        "forest_herb": 1,
-        "marsh_reed": 1
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 1
-      }
-    },
-    {
-      "id": "brew_potion_mp",
-      "itemId": "potion_mp",
-      "needs": {
-        "marsh_reed": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 1
-      }
-    },
-    {
-      "id": "brew_antidote",
-      "itemId": "antidote",
-      "needs": {
-        "forest_herb": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 1
-      }
-    },
-    {
-      "id": "brew_ember_salve",
-      "itemId": "ember_salve",
-      "needs": {
-        "ember_shard": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 1
-      }
-    },
-    {
-      "id": "brew_stamina",
-      "itemId": "stamina_draught",
-      "needs": {
-        "marsh_reed": 2,
-        "forest_herb": 1
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 2
-      }
-    },
-    {
-      "id": "brew_stew",
-      "itemId": "hunters_stew",
-      "needs": {
-        "fresh_fish": 1,
-        "forest_herb": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 3
-      }
-    },
-    {
-      "id": "brew_elixir",
-      "itemId": "elixir",
-      "needs": {
-        "forest_herb": 1,
-        "marsh_reed": 1,
-        "ember_shard": 1
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 4
-      }
-    },
-    {
-      "id": "brew_greater",
-      "itemId": "greater_potion",
-      "needs": {
-        "forest_herb": 2,
-        "ember_shard": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 5
-      }
-    },
+    {"id": "brew_potion_hp", "itemId": "potion_hp", "needs": {"forest_herb": 1, "marsh_reed": 1}, "job": {"id": "alchemy", "level": 1}},
+    {"id": "brew_potion_mp", "itemId": "potion_mp", "needs": {"marsh_reed": 2}, "job": {"id": "alchemy", "level": 1}},
+    {"id": "brew_antidote", "itemId": "antidote", "needs": {"forest_herb": 2}, "job": {"id": "alchemy", "level": 1}},
+    {"id": "brew_ember_salve", "itemId": "ember_salve", "needs": {"ember_shard": 2}, "job": {"id": "alchemy", "level": 1}},
+    {"id": "brew_stamina", "itemId": "stamina_draught", "needs": {"marsh_reed": 2, "forest_herb": 1}, "job": {"id": "alchemy", "level": 2}},
+    {"id": "brew_stew", "itemId": "hunters_stew", "needs": {"fresh_fish": 1, "forest_herb": 2}, "job": {"id": "alchemy", "level": 3}},
+    {"id": "brew_elixir", "itemId": "elixir", "needs": {"forest_herb": 1, "marsh_reed": 1, "ember_shard": 1}, "job": {"id": "alchemy", "level": 4}},
+    {"id": "brew_greater", "itemId": "greater_potion", "needs": {"forest_herb": 2, "ember_shard": 2}, "job": {"id": "alchemy", "level": 5}},
     {
       "id": "brew_dragon_tonic",
       "itemId": "dragon_tonic",
-      "needs": {
-        "dragon_scale": 1,
-        "forest_herb": 2,
-        "marsh_reed": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 6
-      }
+      "needs": {"dragon_scale": 1, "forest_herb": 2, "marsh_reed": 2},
+      "job": {"id": "alchemy", "level": 6}
     },
-    {
-      "id": "craft_reed_buckler",
-      "itemId": "reed_buckler",
-      "needs": {
-        "marsh_reed": 3
-      },
-      "job": {
-        "id": "smithing",
-        "level": 1
-      }
-    },
-    {
-      "id": "craft_beast_cleaver",
-      "itemId": "beast_cleaver",
-      "needs": {
-        "wolf_pelt": 2,
-        "ember_shard": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 3
-      }
-    },
-    {
-      "id": "craft_emberwood_staff",
-      "itemId": "emberwood_staff",
-      "needs": {
-        "ember_shard": 3,
-        "forest_herb": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 4
-      }
-    },
-    {
-      "id": "craft_wyrmfang_dagger",
-      "itemId": "wyrmfang_dagger",
-      "needs": {
-        "dragon_scale": 1,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 5
-      }
-    },
-    {
-      "id": "craft_scaled_mail",
-      "itemId": "scaled_mail",
-      "needs": {
-        "dragon_scale": 1,
-        "wolf_pelt": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 6
-      }
-    },
-    {
-      "id": "craft_iron_helm",
-      "itemId": "iron_helm",
-      "needs": {
-        "wolf_pelt": 1,
-        "ember_shard": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 2
-      }
-    },
-    {
-      "id": "craft_smith_gauntlets",
-      "itemId": "smith_gauntlets",
-      "needs": {
-        "wolf_pelt": 1,
-        "ember_shard": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 3
-      }
-    },
-    {
-      "id": "craft_scaled_greaves",
-      "itemId": "scaled_greaves",
-      "needs": {
-        "dragon_scale": 1,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 6
-      }
-    },
-    {
-      "id": "brew_wolfstooth_collar",
-      "itemId": "wolfstooth_collar",
-      "needs": {
-        "wolf_pelt": 2,
-        "grave_moss": 1
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 4
-      }
-    },
-    {
-      "id": "brew_troll_salve",
-      "itemId": "troll_salve",
-      "needs": {
-        "deep_root": 2,
-        "forest_herb": 1
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 5
-      }
-    },
-    {
-      "id": "craft_deeproot_bow",
-      "itemId": "deeproot_bow",
-      "needs": {
-        "deep_root": 3,
-        "wolf_pelt": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 7
-      }
-    },
-    {
-      "id": "craft_grave_ward",
-      "itemId": "grave_ward",
-      "needs": {
-        "grave_moss": 3,
-        "dragon_scale": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 8
-      }
-    },
-    {
-      "id": "craft_oilskin_hood",
-      "itemId": "oilskin_hood",
-      "needs": {
-        "sea_glass": 2,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 2
-      }
-    },
-    {
-      "id": "craft_oilskin_gloves",
-      "itemId": "oilskin_gloves",
-      "needs": {
-        "sea_glass": 2,
-        "fresh_fish": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 2
-      }
-    },
-    {
-      "id": "craft_oilskin_boots",
-      "itemId": "oilskin_boots",
-      "needs": {
-        "sea_glass": 2,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 2
-      }
-    },
-    {
-      "id": "craft_oilskin_coat",
-      "itemId": "oilskin_coat",
-      "needs": {
-        "sea_glass": 3,
-        "wolf_pelt": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 3
-      }
-    },
-    {
-      "id": "craft_saltwood_buckler",
-      "itemId": "saltwood_buckler",
-      "needs": {
-        "sea_glass": 3,
-        "marsh_reed": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 3
-      }
-    },
-    {
-      "id": "craft_tidecutter",
-      "itemId": "tidecutter",
-      "needs": {
-        "pearl": 1,
-        "sea_glass": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 4
-      }
-    },
-    {
-      "id": "craft_blackiron_helm",
-      "itemId": "blackiron_helm",
-      "needs": {
-        "blackiron_ore": 3,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 4
-      }
-    },
-    {
-      "id": "craft_blackiron_gauntlets",
-      "itemId": "blackiron_gauntlets",
-      "needs": {
-        "blackiron_ore": 2,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 4
-      }
-    },
-    {
-      "id": "craft_blackiron_sabatons",
-      "itemId": "blackiron_sabatons",
-      "needs": {
-        "blackiron_ore": 3
-      },
-      "job": {
-        "id": "smithing",
-        "level": 4
-      }
-    },
-    {
-      "id": "craft_blackiron_plate",
-      "itemId": "blackiron_plate",
-      "needs": {
-        "blackiron_ore": 5,
-        "ember_shard": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 5
-      }
-    },
-    {
-      "id": "craft_blackiron_bulwark",
-      "itemId": "blackiron_bulwark",
-      "needs": {
-        "blackiron_ore": 4,
-        "marsh_reed": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 5
-      }
-    },
-    {
-      "id": "craft_blackiron_axe",
-      "itemId": "blackiron_axe",
-      "needs": {
-        "blackiron_ore": 4,
-        "ember_shard": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 6
-      }
-    },
-    {
-      "id": "craft_warden_helm",
-      "itemId": "warden_helm",
-      "needs": {
-        "old_steel": 3,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 5
-      }
-    },
-    {
-      "id": "craft_warden_gloves",
-      "itemId": "warden_gloves",
-      "needs": {
-        "old_steel": 2,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 5
-      }
-    },
-    {
-      "id": "craft_warden_boots",
-      "itemId": "warden_boots",
-      "needs": {
-        "old_steel": 2,
-        "deep_root": 1
-      },
-      "job": {
-        "id": "smithing",
-        "level": 5
-      }
-    },
-    {
-      "id": "craft_warden_hauberk",
-      "itemId": "warden_hauberk",
-      "needs": {
-        "old_steel": 5,
-        "blackiron_ore": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 6
-      }
-    },
-    {
-      "id": "craft_warden_kite",
-      "itemId": "warden_kite",
-      "needs": {
-        "old_steel": 4,
-        "deep_root": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 6
-      }
-    },
-    {
-      "id": "craft_warden_longsword",
-      "itemId": "warden_longsword",
-      "needs": {
-        "old_steel": 4,
-        "blackiron_ore": 2
-      },
-      "job": {
-        "id": "smithing",
-        "level": 6
-      }
-    },
-    {
-      "id": "craft_frost_hood",
-      "itemId": "frost_hood",
-      "needs": {
-        "yeti_fur": 2,
-        "frost_lily": 1
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 2
-      }
-    },
-    {
-      "id": "craft_frost_mitts",
-      "itemId": "frost_mitts",
-      "needs": {
-        "yeti_fur": 1,
-        "frost_lily": 1
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 2
-      }
-    },
-    {
-      "id": "craft_frost_boots",
-      "itemId": "frost_boots",
-      "needs": {
-        "yeti_fur": 2,
-        "wolf_pelt": 1
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 2
-      }
-    },
-    {
-      "id": "craft_frostweave_robe",
-      "itemId": "frostweave_robe",
-      "needs": {
-        "yeti_fur": 3,
-        "frost_lily": 3
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 3
-      }
-    },
-    {
-      "id": "craft_frost_ward",
-      "itemId": "frost_ward",
-      "needs": {
-        "frost_lily": 3,
-        "sea_glass": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 3
-      }
-    },
-    {
-      "id": "craft_rime_staff",
-      "itemId": "rime_staff",
-      "needs": {
-        "frost_lily": 3,
-        "deep_root": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 4
-      }
-    },
-    {
-      "id": "steep_potion_hp",
-      "itemId": "greater_potion",
-      "needs": {
-        "potion_hp": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 1
-      },
-      "steep": true
-    },
-    {
-      "id": "steep_potion_mp",
-      "itemId": "elixir",
-      "needs": {
-        "potion_mp": 2
-      },
-      "job": {
-        "id": "alchemy",
-        "level": 2
-      },
-      "steep": true
-    }
+    {"id": "craft_reed_buckler", "itemId": "reed_buckler", "needs": {"marsh_reed": 3}, "job": {"id": "smithing", "level": 1}},
+    {"id": "craft_beast_cleaver", "itemId": "beast_cleaver", "needs": {"wolf_pelt": 2, "ember_shard": 2}, "job": {"id": "smithing", "level": 3}},
+    {"id": "craft_emberwood_staff", "itemId": "emberwood_staff", "needs": {"ember_shard": 3, "forest_herb": 2}, "job": {"id": "smithing", "level": 4}},
+    {"id": "craft_wyrmfang_dagger", "itemId": "wyrmfang_dagger", "needs": {"dragon_scale": 1, "wolf_pelt": 1}, "job": {"id": "smithing", "level": 5}},
+    {"id": "craft_scaled_mail", "itemId": "scaled_mail", "needs": {"dragon_scale": 1, "wolf_pelt": 2}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_iron_helm", "itemId": "iron_helm", "needs": {"wolf_pelt": 1, "ember_shard": 1}, "job": {"id": "smithing", "level": 2}},
+    {"id": "craft_smith_gauntlets", "itemId": "smith_gauntlets", "needs": {"wolf_pelt": 1, "ember_shard": 2}, "job": {"id": "smithing", "level": 3}},
+    {"id": "craft_scaled_greaves", "itemId": "scaled_greaves", "needs": {"dragon_scale": 1, "wolf_pelt": 1}, "job": {"id": "smithing", "level": 6}},
+    {"id": "brew_wolfstooth_collar", "itemId": "wolfstooth_collar", "needs": {"wolf_pelt": 2, "grave_moss": 1}, "job": {"id": "alchemy", "level": 4}},
+    {"id": "brew_troll_salve", "itemId": "troll_salve", "needs": {"deep_root": 2, "forest_herb": 1}, "job": {"id": "alchemy", "level": 5}},
+    {"id": "craft_deeproot_bow", "itemId": "deeproot_bow", "needs": {"deep_root": 3, "wolf_pelt": 2}, "job": {"id": "smithing", "level": 7}},
+    {"id": "craft_grave_ward", "itemId": "grave_ward", "needs": {"grave_moss": 3, "dragon_scale": 1}, "job": {"id": "smithing", "level": 8}},
+    {"id": "craft_oilskin_hood", "itemId": "oilskin_hood", "needs": {"sea_glass": 2, "wolf_pelt": 1}, "job": {"id": "smithing", "level": 2}},
+    {"id": "craft_oilskin_gloves", "itemId": "oilskin_gloves", "needs": {"sea_glass": 2, "fresh_fish": 1}, "job": {"id": "smithing", "level": 2}},
+    {"id": "craft_oilskin_boots", "itemId": "oilskin_boots", "needs": {"sea_glass": 2, "wolf_pelt": 1}, "job": {"id": "smithing", "level": 2}},
+    {"id": "craft_oilskin_coat", "itemId": "oilskin_coat", "needs": {"sea_glass": 3, "wolf_pelt": 2}, "job": {"id": "smithing", "level": 3}},
+    {"id": "craft_saltwood_buckler", "itemId": "saltwood_buckler", "needs": {"sea_glass": 3, "marsh_reed": 2}, "job": {"id": "smithing", "level": 3}},
+    {"id": "craft_tidecutter", "itemId": "tidecutter", "needs": {"pearl": 1, "sea_glass": 2}, "job": {"id": "smithing", "level": 4}},
+    {"id": "craft_blackiron_helm", "itemId": "blackiron_helm", "needs": {"blackiron_ore": 3, "wolf_pelt": 1}, "job": {"id": "smithing", "level": 4}},
+    {"id": "craft_blackiron_gauntlets", "itemId": "blackiron_gauntlets", "needs": {"blackiron_ore": 2, "wolf_pelt": 1}, "job": {"id": "smithing", "level": 4}},
+    {"id": "craft_blackiron_sabatons", "itemId": "blackiron_sabatons", "needs": {"blackiron_ore": 3}, "job": {"id": "smithing", "level": 4}},
+    {"id": "craft_blackiron_plate", "itemId": "blackiron_plate", "needs": {"blackiron_ore": 5, "ember_shard": 2}, "job": {"id": "smithing", "level": 5}},
+    {"id": "craft_blackiron_bulwark", "itemId": "blackiron_bulwark", "needs": {"blackiron_ore": 4, "marsh_reed": 2}, "job": {"id": "smithing", "level": 5}},
+    {"id": "craft_blackiron_axe", "itemId": "blackiron_axe", "needs": {"blackiron_ore": 4, "ember_shard": 1}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_warden_helm", "itemId": "warden_helm", "needs": {"old_steel": 3, "wolf_pelt": 1}, "job": {"id": "smithing", "level": 5}},
+    {"id": "craft_warden_gloves", "itemId": "warden_gloves", "needs": {"old_steel": 2, "wolf_pelt": 1}, "job": {"id": "smithing", "level": 5}},
+    {"id": "craft_warden_boots", "itemId": "warden_boots", "needs": {"old_steel": 2, "deep_root": 1}, "job": {"id": "smithing", "level": 5}},
+    {"id": "craft_warden_hauberk", "itemId": "warden_hauberk", "needs": {"old_steel": 5, "blackiron_ore": 2}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_warden_kite", "itemId": "warden_kite", "needs": {"old_steel": 4, "deep_root": 2}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_warden_longsword", "itemId": "warden_longsword", "needs": {"old_steel": 4, "blackiron_ore": 2}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_frost_hood", "itemId": "frost_hood", "needs": {"yeti_fur": 2, "frost_lily": 1}, "job": {"id": "alchemy", "level": 2}},
+    {"id": "craft_frost_mitts", "itemId": "frost_mitts", "needs": {"yeti_fur": 1, "frost_lily": 1}, "job": {"id": "alchemy", "level": 2}},
+    {"id": "craft_frost_boots", "itemId": "frost_boots", "needs": {"yeti_fur": 2, "wolf_pelt": 1}, "job": {"id": "alchemy", "level": 2}},
+    {"id": "craft_frostweave_robe", "itemId": "frostweave_robe", "needs": {"yeti_fur": 3, "frost_lily": 3}, "job": {"id": "alchemy", "level": 3}},
+    {"id": "craft_frost_ward", "itemId": "frost_ward", "needs": {"frost_lily": 3, "sea_glass": 2}, "job": {"id": "alchemy", "level": 3}},
+    {"id": "craft_rime_staff", "itemId": "rime_staff", "needs": {"frost_lily": 3, "deep_root": 2}, "job": {"id": "alchemy", "level": 4}},
+    {"id": "steep_potion_hp", "itemId": "greater_potion", "needs": {"potion_hp": 2}, "job": {"id": "alchemy", "level": 1}, "steep": true},
+    {"id": "steep_potion_mp", "itemId": "elixir", "needs": {"potion_mp": 2}, "job": {"id": "alchemy", "level": 2}, "steep": true}
   ],
   "jobStations": {
     "smithing": {
       "mapId": "town_smith",
-      "tiles": [
-        "forge",
-        "anvil",
-        "coals"
-      ],
+      "tiles": ["forge", "anvil", "coals"],
       "hint": "Craft at Hilda's forge - the FORGE door in town",
       "project": "hildas_forge",
       "stallHint": "Craft at Hilda's stall on the square"
     },
     "alchemy": {
       "mapId": "town_alchemist",
-      "tiles": [
-        "cauldron"
-      ],
+      "tiles": ["cauldron"],
       "hint": "Craft at Vex's cauldron - the BREWS door in town",
       "project": "vexs_brewery",
       "stallHint": "Craft at Vex's stall on the square"
@@ -927,207 +291,45 @@
   "jobLevelCap": 10,
   "forgeBonusCap": 7,
   "rarities": {
-    "common": {
-      "label": "",
-      "weaponBonus": [
-        0,
-        0
-      ],
-      "armorBonus": [
-        0,
-        0
-      ],
-      "valueMult": 1
-    },
-    "fine": {
-      "label": "Fine",
-      "weaponBonus": [
-        1,
-        3
-      ],
-      "armorBonus": [
-        1,
-        2
-      ],
-      "valueMult": 2
-    },
-    "epic": {
-      "label": "Epic",
-      "weaponBonus": [
-        4,
-        7
-      ],
-      "armorBonus": [
-        3,
-        5
-      ],
-      "valueMult": 4
-    }
+    "common": {"label": "", "weaponBonus": [0, 0], "armorBonus": [0, 0], "valueMult": 1},
+    "fine": {"label": "Fine", "weaponBonus": [1, 3], "armorBonus": [1, 2], "valueMult": 2},
+    "epic": {"label": "Epic", "weaponBonus": [4, 7], "armorBonus": [3, 5], "valueMult": 4}
   },
-  "stockByRelics": [
-    3,
-    6,
-    8,
-    10,
-    11
-  ],
+  "stockByRelics": [3, 6, 8, 10, 11],
   "affixes": {
     "about": "PIX-191: fine gear carries one of these, epic two, a deep-forged piece one more: a stat it grants, named after it.",
-    "stats": {
-      "strength": "of Might",
-      "intelligence": "of Insight",
-      "dexterity": "of Swiftness",
-      "defense": "of the Wall",
-      "endurance": "of Grit"
-    },
-    "fine": [
-      1,
-      2
-    ],
-    "epic": [
-      2,
-      4
-    ]
+    "stats": {"strength": "of Might", "intelligence": "of Insight", "dexterity": "of Swiftness", "defense": "of the Wall", "endurance": "of Grit"},
+    "fine": [1, 2],
+    "epic": [2, 4]
   },
   "quirks": {
     "about": "PIX-621: gear that changes how you play. A quirk is one line on the card and a passive HeroRules adds while it is worn (the same quirk worn twice counts once). A set's five pieces carry one (catalog.json sets, bonuses.5.quirk), each named monster's drop and the Aegis theirs (an item's quirk), and an epic piece rolls one from `epic` unless its item or its set has its own.",
-    "epic": [
-      "keen",
-      "fleet",
-      "leech",
-      "packmule",
-      "finisher"
-    ],
+    "epic": ["keen", "fleet", "leech", "packmule", "finisher"],
     "all": {
-      "quick_roll": {
-        "line": "Roll ready 20% sooner",
-        "passive": {
-          "dodgeCooldown": 0.2
-        }
-      },
-      "steadfast": {
-        "line": "No blow knocks you back",
-        "passive": {
-          "noStagger": true
-        }
-      },
-      "first_block": {
-        "line": "Blocks the first blow of every fight",
-        "passive": {
-          "blocksFirstBlow": true
-        }
-      },
-      "chill": {
-        "line": "Blows may freeze a foe for a moment",
-        "passive": {
-          "attackInflict": {
-            "kind": "stun",
-            "chance": 0.1,
-            "turns": 1,
-            "power": 0
-          }
-        }
-      },
-      "wolf_kin": {
-        "line": "Wolves don't run from you",
-        "passive": {
-          "wolvesStand": true
-        }
-      },
-      "poison_proof": {
-        "line": "Poison never takes",
-        "passive": {
-          "poisonResist": true
-        }
-      },
-      "ember": {
-        "line": "Blows may set a foe alight",
-        "passive": {
-          "attackInflict": {
-            "kind": "burn",
-            "chance": 0.2,
-            "turns": 2,
-            "power": 4
-          }
-        }
-      },
-      "mossblood": {
-        "line": "4% of damage dealt heals you",
-        "passive": {
-          "lifeSteal": 0.04
-        }
-      },
-      "gilded": {
-        "line": "+10% gold from kills",
-        "passive": {
-          "goldBonus": 0.1
-        }
-      },
-      "shadowstep": {
-        "line": "After a roll, your next blow crits",
-        "passive": {
-          "dodgeCrit": true
-        }
-      },
-      "grave_tithe": {
-        "line": "A kill gives back 2 EN",
-        "passive": {
-          "killRefundMp": 2
-        }
-      },
-      "moonlit": {
-        "line": "+15% to your heals",
-        "passive": {
-          "healBonus": 0.15
-        }
-      },
-      "runed": {
-        "line": "+8% skill power",
-        "passive": {
-          "skillPower": 0.08
-        }
-      },
-      "keen": {
-        "line": "+5% crit chance",
-        "passive": {
-          "critChance": 0.05
-        }
-      },
-      "fleet": {
-        "line": "+5% move speed",
-        "passive": {
-          "moveSpeed": 0.05
-        }
-      },
-      "leech": {
-        "line": "3% of damage dealt heals you",
-        "passive": {
-          "lifeSteal": 0.03
-        }
-      },
-      "packmule": {
-        "line": "+15 carry weight",
-        "passive": {
-          "carryBonus": 15
-        }
-      },
-      "finisher": {
-        "line": "+15% damage to a foe nearly down",
-        "passive": {
-          "lowHpBonus": 0.15
-        }
-      }
+      "quick_roll": {"line": "Roll ready 20% sooner", "passive": {"dodgeCooldown": 0.2}},
+      "steadfast": {"line": "No blow knocks you back", "passive": {"noStagger": true}},
+      "first_block": {"line": "Blocks the first blow of every fight", "passive": {"blocksFirstBlow": true}},
+      "chill": {"line": "Blows may freeze a foe for a moment", "passive": {"attackInflict": {"kind": "stun", "chance": 0.1, "turns": 1, "power": 0}}},
+      "wolf_kin": {"line": "Wolves don't run from you", "passive": {"wolvesStand": true}},
+      "poison_proof": {"line": "Poison never takes", "passive": {"poisonResist": true}},
+      "ember": {"line": "Blows may set a foe alight", "passive": {"attackInflict": {"kind": "burn", "chance": 0.2, "turns": 2, "power": 4}}},
+      "mossblood": {"line": "4% of damage dealt heals you", "passive": {"lifeSteal": 0.04}},
+      "gilded": {"line": "+10% gold from kills", "passive": {"goldBonus": 0.1}},
+      "shadowstep": {"line": "After a roll, your next blow crits", "passive": {"dodgeCrit": true}},
+      "grave_tithe": {"line": "A kill gives back 2 EN", "passive": {"killRefundMp": 2}},
+      "moonlit": {"line": "+15% to your heals", "passive": {"healBonus": 0.15}},
+      "runed": {"line": "+8% skill power", "passive": {"skillPower": 0.08}},
+      "keen": {"line": "+5% crit chance", "passive": {"critChance": 0.05}},
+      "fleet": {"line": "+5% move speed", "passive": {"moveSpeed": 0.05}},
+      "leech": {"line": "3% of damage dealt heals you", "passive": {"lifeSteal": 0.03}},
+      "packmule": {"line": "+15 carry weight", "passive": {"carryBonus": 15}},
+      "finisher": {"line": "+15% damage to a foe nearly down", "passive": {"lowHpBonus": 0.15}}
     }
   },
   "deepTiers": {
     "about": "PIX-191: gear from the Deep Hunt is forged deeper every `every` depths: the tier's name before it, `bonus` more damage or armour and a point more on each affix per tier, worth `valuePerTier` more. PIX-218: the deep bonus is kept apart from the forge's (deepBonus), so a deep piece still takes the forge and masterwork; past the last name, tiers count on in numerals; each tier adds a quarter of the worth, not a whole.",
     "every": 5,
-    "names": [
-      "Deep-forged",
-      "Abyssal",
-      "Primordial",
-      "Eldritch"
-    ],
+    "names": ["Deep-forged", "Abyssal", "Primordial", "Eldritch"],
     "bonus": 2,
     "valuePerTier": 0.25
   },
@@ -1147,22 +349,14 @@
     "about": "PIX-182: Hilda breaks a piece down into half of what it's made of (a piece no recipe makes gives ember shards by rarity), and the forge learns a little.",
     "share": 0.5,
     "fallback": "ember_shard",
-    "fallbackCount": {
-      "common": 1,
-      "fine": 2,
-      "epic": 3
-    },
+    "fallbackCount": {"common": 1, "fine": 2, "epic": 3},
     "xp": 5
   },
   "reforge": {
     "about": "PIX-182: from Smithing 8, Hilda reforges a piece for part of its worth: its rarity rolled again (never down) and its affixes new.",
     "smithing": 8,
     "costShare": 0.6,
-    "weights": {
-      "common": 0.45,
-      "fine": 0.4,
-      "epic": 0.15
-    }
+    "weights": {"common": 0.45, "fine": 0.4, "epic": 0.15}
   },
   "masterwork": {
     "about": "PIX-180: from Smithing 8 Hilda forges past the cap, up to `max`, each step costing `growth` times the last and a gem: a sink for the late game's gold.",
@@ -1188,16 +382,86 @@
     "about": "PIX-641: the bounty board's local legend, one a week. Each is an elite of its home `spawn` (the pack's own kind, which it leads), lifted to the hero's level, posted once its ground is beaten (`when`: the named monster or boss of its ground slain, Old Greymaw for the forest) with its `name` and `line`; slain, it pays its `prize`: a trophy for the shelf (an item in town.json's trophyBuffs) or \"piece\", a piece with a quirk at its level, as a trophy the hero already has pays. The first posted is of the ground beaten first, in the order the hero slew them (two of one ground in this list's order), so it never changes once up. Each after is dealt at a fall from the next week and `seed`.",
     "seed": 641,
     "list": [
-      {"id": "old_biscuit", "name": "Old Biscuit", "line": "The goblin who ate Sela's pie off the windowsill. Then came back for the dish.", "spawn": "forest_2", "when": {"kind": "hunted", "named": "greymaw"}, "prize": "last_biscuit"},
-      {"id": "duchess", "name": "Duchess", "line": "The wolf who steals the washing off Pixelheim's lines. She has the mayor's best socks.", "spawn": "forest_3", "when": {"kind": "hunted", "named": "greymaw"}, "prize": "piece"},
-      {"id": "sir_rattles", "name": "Sir Rattles", "line": "The skeleton who asks everyone for the password. Nobody has ever known it.", "spawn": "marsh_1", "when": {"kind": "hunted", "named": "tidecaller"}, "prize": "rattles_jawbone"},
-      {"id": "big_clacky", "name": "Big Clacky", "line": "The crab who sank three rowing boats and one bath.", "spawn": "coast_3", "when": {"kind": "hunted", "named": "tidecaller"}, "prize": "piece"},
-      {"id": "mole_mother", "name": "Mole Mother", "line": "The digger who tunnelled under the canteen and came up in the pudding.", "spawn": "mines_1", "when": {"kind": "hunted", "named": "seam_warden"}, "prize": "piece"},
-      {"id": "sergeant_smug", "name": "Sergeant Smug", "line": "The turncoat who sold Greyhold's gate twice, to the same buyer.", "spawn": "greyhold_1", "when": {"kind": "hunted", "named": "hollow_captain"}, "prize": "smugs_bribes"},
-      {"id": "snowball", "name": "Snowball", "line": "The yeti who has never once been cold, and tells everyone.", "spawn": "frost_3", "when": {"kind": "hunted", "named": "rimefang"}, "prize": "snowball_tuft"},
-      {"id": "grumbletooth", "name": "Grumbletooth", "line": "The orc who wants a word with whoever is in charge of the weather.", "spawn": "ash_1", "when": {"kind": "hunted", "named": "cinderjaw"}, "prize": "piece"},
-      {"id": "pebble", "name": "Pebble", "line": "The troll who is not small, and keeps a pet pebble called Troll.", "spawn": "deep_1", "when": {"kind": "hunted", "named": "mossback"}, "prize": "pebbles_pebble"},
-      {"id": "lady_moan", "name": "Lady Moan", "line": "The ghost who haunts the fen to complain about the fog.", "spawn": "mire_1", "when": {"kind": "hunted", "named": "gulp"}, "prize": "piece"}
+      {
+        "id": "old_biscuit",
+        "name": "Old Biscuit",
+        "line": "The goblin who ate Sela's pie off the windowsill. Then came back for the dish.",
+        "spawn": "forest_2",
+        "when": {"kind": "hunted", "named": "greymaw"},
+        "prize": "last_biscuit"
+      },
+      {
+        "id": "duchess",
+        "name": "Duchess",
+        "line": "The wolf who steals the washing off Pixelheim's lines. She has the mayor's best socks.",
+        "spawn": "forest_3",
+        "when": {"kind": "hunted", "named": "greymaw"},
+        "prize": "piece"
+      },
+      {
+        "id": "sir_rattles",
+        "name": "Sir Rattles",
+        "line": "The skeleton who asks everyone for the password. Nobody has ever known it.",
+        "spawn": "marsh_1",
+        "when": {"kind": "hunted", "named": "tidecaller"},
+        "prize": "rattles_jawbone"
+      },
+      {
+        "id": "big_clacky",
+        "name": "Big Clacky",
+        "line": "The crab who sank three rowing boats and one bath.",
+        "spawn": "coast_3",
+        "when": {"kind": "hunted", "named": "tidecaller"},
+        "prize": "piece"
+      },
+      {
+        "id": "mole_mother",
+        "name": "Mole Mother",
+        "line": "The digger who tunnelled under the canteen and came up in the pudding.",
+        "spawn": "mines_1",
+        "when": {"kind": "hunted", "named": "seam_warden"},
+        "prize": "piece"
+      },
+      {
+        "id": "sergeant_smug",
+        "name": "Sergeant Smug",
+        "line": "The turncoat who sold Greyhold's gate twice, to the same buyer.",
+        "spawn": "greyhold_1",
+        "when": {"kind": "hunted", "named": "hollow_captain"},
+        "prize": "smugs_bribes"
+      },
+      {
+        "id": "snowball",
+        "name": "Snowball",
+        "line": "The yeti who has never once been cold, and tells everyone.",
+        "spawn": "frost_3",
+        "when": {"kind": "hunted", "named": "rimefang"},
+        "prize": "snowball_tuft"
+      },
+      {
+        "id": "grumbletooth",
+        "name": "Grumbletooth",
+        "line": "The orc who wants a word with whoever is in charge of the weather.",
+        "spawn": "ash_1",
+        "when": {"kind": "hunted", "named": "cinderjaw"},
+        "prize": "piece"
+      },
+      {
+        "id": "pebble",
+        "name": "Pebble",
+        "line": "The troll who is not small, and keeps a pet pebble called Troll.",
+        "spawn": "deep_1",
+        "when": {"kind": "hunted", "named": "mossback"},
+        "prize": "pebbles_pebble"
+      },
+      {
+        "id": "lady_moan",
+        "name": "Lady Moan",
+        "line": "The ghost who haunts the fen to complain about the fog.",
+        "spawn": "mire_1",
+        "when": {"kind": "hunted", "named": "gulp"},
+        "prize": "piece"
+      }
     ]
   },
   "quench": {
