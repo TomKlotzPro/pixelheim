@@ -256,24 +256,30 @@ def ways(ramp, tones, seed):
 
 
 def coping(ramp, tone, seed0, trim=None, dark=INK):
-    """The top of a wall that was built: flat stones along its edge, long and short, some with their back gone and some gone; behind them the core, and the dark."""
+    """The top of a wall that was built: flat stones along its edge, long and short, some with their back gone and some gone; behind them the core, and the dark.
+    One a single cell thick has its stones laid right across: two edges and the dark between them made a ladder of it."""
     def paint(deep, side, seed):
         g = rng(seed0 + seed)
         along = np.where((side == 0) | (side == 2), X16, Y16)
         joints = sorted(g.choice([4, 5, 7, 9, 10, 12], int(g.choice([1, 1, 2])), replace=False))  # the stone that crosses into the next cell is always the same
+        thin = deep.max() < 7
+        if thin:
+            joints = joints[:1]
         last = joints[-1] if len(joints) > 1 else 99
         mid = (along >= joints[0]) & (along < last) & (last < 99)
         swell = np.interp(along, [0, 4, 8, 11, 15], [0, *g.uniform(-1.2, 1.6, 3), 0])
         back = np.where(mid, g.choice([3.4, 4.4, 7]), 5.4 + swell)
+        if thin:
+            back = np.full(deep.shape, 99.)
         t = np.where(mid, tone + int(g.choice([-1, 0])), tone)
         t = np.where(deep < 1, np.minimum(4, t + 1 + ((side == 0) | (side == 3))), np.where(deep >= back - 1, t - 1, t))
         for a in joints:
-            t = np.where(along == a, tone - 2, t)
+            t = np.where(along == a + (thin & (deep > 0) & (side == 1)), tone - 2, t)
         core = noise(16, 16, 5, seed0 + seed, 3)
         code = np.where(deep < back, C(ramp, 0) + np.maximum(t, 0), np.where(deep < back + 3.4 * core, C(ramp, 0), dark))
         if trim:
             code = np.where((deep >= 1) & (deep < 2), np.where(core > .56, C(*trim), C(ramp, tone - 2)), code)
-        if last < 99 and g.random() < .4:  # that stone is gone
+        if last < 99 and g.random() < .4 and not thin:  # that stone is gone
             code = np.where(mid & (deep < back) & (deep >= 0), np.where((core > .5) & (deep > .8), C(ramp, 1), C(ramp, 0)), code)
         nick = g.uniform(1, 14)
         code = np.where((np.hypot(along - nick, deep * 1.3) < 1.6) & (g.random() < .35), dark, code)
