@@ -52,9 +52,8 @@ const ORE := [1743, 1744, 1745]
 ## over its barrels and its suits of armour over its crates.
 const URNS := [2115, 2116, 2117]
 const ARMOUR := [1907, 1908, 1909]
-## The rug family the Vault's are cut from (interiors.json's rugFamilies,
-## PunyInterior's rooms'), its nine parts row by row.
-const RUG_FAMILY := "red"
+## The Vault's rugs, Shade's red one: its nine parts row by row.
+const RUG := [9807, 9809, 9810, 10027, 10248, 10250, 10467, 10468, 10470]
 ## A drain in a crypt's flags (Shade's CC0 dungeon sheet).
 const DRAIN := 42
 ## How far apart along a wall the mine's props stand, the crypt's niches
@@ -448,7 +447,6 @@ static func _corner(map: MapData, cell: Vector2i) -> bool:
 ## stands in it, under where a hero comes in, a chest and the hoard too,
 ## never a way), banners along its walls.
 static func _vault(map: MapData, out: Dictionary) -> void:
-	var family: Array = PunyInterior.interiors()["rugFamilies"][RUG_FAMILY]
 	for room: Rect2i in rooms(map):
 		var rug := room.grow(-RUG_MARGIN)
 		if rug.size.x < 3 or rug.size.y < 2:
@@ -462,7 +460,7 @@ static func _vault(map: MapData, out: Dictionary) -> void:
 				var column := 0 if x == rug.position.x else (2 if x == rug.end.x - 1 else 1)
 				var row := 0 if y == rug.position.y else (2 if y == rug.end.y - 1 else 1)
 				var part := row * 3 + column
-				out["flats"][cell] = _piece("props", int(family[part]), "rug")
+				out["flats"][cell] = _piece("props", int(RUG[part]), "rug")
 				laid = true
 		if laid:
 			_count(out, "rugs")

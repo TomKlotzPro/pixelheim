@@ -1,38 +1,26 @@
 extends GutTest
 ## The ledgers read in the world (PIX-338, Tom's playtest: « ça ressemble
-## pas à un registre »): Captain Hale's order book was a pair of jugs on his
-## table, under the prompt. Each lies open on a table now, drawn in code
-## (RoomArt): Hale's beside his map under
-## his dagger, the village's in the hall by its rolled plans (E there opens
-## it), Mirelle's on her counting table by the hall with her coin stacks and
-## strongbox (E there opens her bank). And the prompt stands over what it's
-## for, never on it.
+## pas à un registre »): each a book open on its table, drawn by our own hand.
+## Captain Hale's by his map under his dagger, the village's in the hall (E
+## there opens it), Mirelle's on her counting table by the hall with her coin
+## stacks and strongbox (E there opens her bank). And the prompt stands over
+## what it's for, never on it.
 
 ## The order book's table in Hale's hall, and the village's in the hall.
-const HALE := ["keep", "captain_table", "open_book+map_dagger"]
-const HALL := ["town_hall", "ledger_desk", "open_book+plans"]
+const HALE := ["keep", "desk_orders"]
+const HALL := ["town_hall", "desk"]
 
 
+## Its table stands in its room, a candle on it to read by at night, on the
+## cells the reading is read from.
 func test_each_ledger_lies_open_on_its_table() -> void:
 	for ledger: Array in [HALE, HALL]:
-		var map := MapData.load_tiered(ledger[0], [], 1)
-		var table := PunyInterior.placed(ledger[0], ledger[1])
-		assert_true(table.has_area(), "%s has its %s" % ledger.slice(0, 2))
-		var reserved := PunyInterior.reserved(map)
-		var paid := PunyInterior.furnish(ledger[0], map.grid, reserved)
-		assert_does_not_have(paid["skipped"], ledger[1], "%s: its table fits" % ledger[0])
-		# Laid over the table's top, a cell under the candle's row in the keep.
-		var found: Variant = paid["art"].find_key(ledger[2])
-		assert_not_null(found, "%s: the book over the table" % ledger[0])
-		if found == null:
-			continue
-		var at: Vector2i = found
-		assert_true(table.has_point(at), "%s: on its table" % ledger[0])
-		assert_has(paid["tops"].values(), 588, "%s: its candle, to read it by at night" % ledger[0])
-		assert_true(RoomArt.has(ledger[2]))
-		assert_eq(RoomArt.texture(ledger[2]).get_size(), Vector2(32, 32))
-	var keep: Dictionary = PunyInterior.interiors()["vignettes"]["captain_table"]
-	assert_false(keep["tops"].any(func(top: Array) -> bool: return int(top[2]) == 2340), "the jugs that stood for the book are gone")
+		var room := RoomArt.plan(ledger[0], MapData.load_by_id(ledger[0]).grid)
+		var tables: Array = room["pieces"].filter(func(piece: Dictionary) -> bool: return piece["name"] == ledger[1])
+		assert_eq(tables.size(), 1, "%s has its %s" % ledger)
+		assert_eq(tables[0]["cells"], RoomArt.placed(ledger[0], ledger[1]))
+		assert_true(WorldArt.about("furniture", ledger[1]).has("flame"), "%s: its candle" % ledger[0])
+	assert_eq(RoomArt.placed(HALE[0], HALE[1]), Letters.reading_rect(Letters.reading("hale_order_book")), "read from every cell of Hale's table")
 
 
 ## PIX-348: Hale's order book lay open while its line said « shut on his
@@ -40,35 +28,15 @@ func test_each_ledger_lies_open_on_its_table() -> void:
 ## hall's ledger (no letter's) is always open.
 func test_hales_book_lies_shut_until_the_letter_is_delivered() -> void:
 	var progression := ProgressionState.new()
-	var shut := Letters.shut_on("keep", progression)
-	assert_eq(shut.size(), 1, "his table")
-	assert_eq(Letters.shut_on("town_hall", progression), [] as Array[Rect2i], "the village's ledger is open to read")
-	var map := MapData.load_tiered("keep", [], 1)
-	var reserved := PunyInterior.reserved(map)
-	var paid := PunyInterior.furnish("keep", map.grid, reserved)
-	RoomArt.shut_books(paid["art"], shut)
-	assert_has(paid["art"].values(), "shut_book+map_dagger")
-	assert_true(RoomArt.has("shut_book+map_dagger"))
-	assert_eq(RoomArt.cells("shut_book"), RoomArt.cells("open_book"), "the same table's top")
+	var drawn := func(room_id: String) -> Array:
+		var plan := RoomArt.plan(room_id, MapData.load_by_id(room_id).grid, {}, Letters.shut_on(room_id, progression))
+		return plan["pieces"].map(func(piece: Dictionary) -> String: return piece["name"])
+	assert_has(drawn.call("keep"), "desk_orders_shut", "his book shut")
+	assert_does_not_have(drawn.call("keep"), "desk_orders")
+	assert_has(drawn.call("town_hall"), "desk", "the village's ledger is open to read")
+	assert_eq(WorldArt.about("furniture", "desk_orders_shut")["cells"], WorldArt.about("furniture", "desk_orders")["cells"], "the same table")
 	progression.quests["letter_hale"] = {"progress": 1, "done": true}
-	assert_eq(Letters.shut_on("keep", progression), [] as Array[Rect2i], "delivered: open")
-	var pieces := {Vector2i(0, 0): "open_book+plans", Vector2i(4, 4): 1003}
-	RoomArt.shut_books(pieces, [Rect2i(4, 4, 2, 2)] as Array[Rect2i])
-	assert_eq(pieces, {Vector2i(0, 0): "open_book+plans", Vector2i(4, 4): 1003}, "a book over another table lies as it was")
-
-
-func test_the_ledger_is_a_book_open_at_two_ruled_pages() -> void:
-	var book: Array = RoomArt.PIECES["open_book"]
-	var pages := 0
-	var ruled := 0
-	for row: String in book:
-		pages += row.count("B")
-		if row.count("D") >= 16:
-			ruled += 1
-	assert_gt(pages, 60, "white pages")
-	assert_gte(ruled, 4, "lines ruled across both pages")
-	assert_true(book.any(func(row: String) -> bool: return "R" in row), "a ribbon")
-	assert_true(book.any(func(row: String) -> bool: return "y" in row), "a quill's feather")
+	assert_has(drawn.call("keep"), "desk_orders", "delivered: open")
 
 
 func test_mirelles_table_stands_by_the_hall_below_her() -> void:
@@ -83,7 +51,7 @@ func test_mirelles_table_stands_by_the_hall_below_her() -> void:
 		var town := MapData.load_tiered("town", Town.projects_through(tier), 1)
 		for y in range(desk.position.y, desk.end.y):
 			assert_true(town.is_walkable(Vector2i(desk.position.x, y)), "age %d: %s" % [tier, Vector2i(desk.position.x, y)])
-	assert_eq(RoomArt.cells("bank_desk"), desk.size)
+	assert_eq(WorldArt.about("furniture", "desk_counting")["cells"], [1.0, 2.0], "as large as it is drawn")
 
 
 func test_the_prompt_never_hides_what_its_for() -> void:
@@ -92,18 +60,19 @@ func test_the_prompt_never_hides_what_its_for() -> void:
 	cap.reset_size()
 	var size := cap.size
 	assert_gt(size.y, 0.0)
-	# Hale's order book: E reads it from any of the table's cells (chair and
-	# stools too), and the prompt stands over the book drawn on it.
+	# Hale's order book: E reads it from any of the table's cells, and the
+	# prompt stands over the table drawn there.
 	var hale := Letters.reading_rect(Letters.reading("hale_order_book"))
-	var book := _view(HALE[0]).drawn_in(hale)
-	assert_true(book.has_area(), "the book on Hale's table")
-	_assert_clear(_cells(hale), book, _drawn(HALE[2], Vector2i(book.position) / MapView.TILE), size, HALE[2])
-	# The village's on its table.
-	var desk := PunyInterior.placed(HALL[0], HALL[1])
-	_assert_clear(_cells(desk), _pixels(desk), _drawn(HALL[2], desk.position), size, HALL[2])
-	# Mirelle's: the prompt over her at its head, as when she's spoken to.
+	var table := _view(HALE[0]).drawn_in(hale)
+	assert_true(table.has_area(), "Hale's table")
+	_assert_clear(_cells(hale), table, table, size, HALE[1])
+	# The village's on its table, and Mirelle's: the prompt over her at its
+	# head, as when she's spoken to.
+	var desk := RoomArt.placed(HALL[0], HALL[1])
+	var ledger := _view(HALL[0]).drawn_in(desk)
+	_assert_clear(_cells(desk), ledger, ledger, size, HALL[1])
 	var bank := Town.bank_desk()
-	_assert_clear(_cells(bank), _pixels(bank.grow_side(SIDE_TOP, 1)), _drawn("bank_desk", bank.position), size, "bank_desk")
+	_assert_clear(_cells(bank), _pixels(bank.grow_side(SIDE_TOP, 1)), _drawn("desk_counting", bank), size, "desk_counting")
 	# Anything a cell big (a chest, the stairs down) is clear of its cell.
 	var cell := Vector2i(5, 5)
 	_assert_clear([cell], _pixels(Rect2i(cell, Vector2i.ONE)), _pixels(Rect2i(cell, Vector2i.ONE)), size, "a cell")
@@ -127,7 +96,8 @@ func test_the_prompt_stands_under_a_spot_faced_from_above() -> void:
 ## The prompt, `size` big, over `target` (pixels) faced from each of
 ## `faced`: clear of the pixels `sprite` covers, bobbed a pixel down too.
 func _assert_clear(faced: Array, target: Rect2, sprite: Rect2, size: Vector2, what: String) -> void:
-	assert_true(target.encloses(sprite), "%s: drawn inside what the prompt stands over" % what)
+	# But for its outline, past its cells by a pixel or two.
+	assert_true(target.grow(2).encloses(sprite), "%s: drawn inside what the prompt stands over" % what)
 	for cell: Vector2i in faced:
 		var prompt := Rect2(Interaction.prompt_spot(target, cell, size) + Vector2(0, 1), size)
 		assert_false(prompt.intersects(sprite), "%s: the prompt %s faced at %s clear of it %s" % [what, prompt, cell, sprite])
@@ -150,10 +120,10 @@ func _view(map_id: String) -> MapView:
 	return view
 
 
-## The pixels `name` is drawn in, its top left on `cell`.
-func _drawn(name: String, cell: Vector2i) -> Rect2:
-	var used := RoomArt.texture(name).get_image().get_used_rect()
-	return Rect2(Vector2(cell * MapView.TILE + used.position), Vector2(used.size))
+## The pixels `name` is drawn in, standing on `cells`.
+func _drawn(name: String, cells: Rect2i) -> Rect2:
+	var foot := Vector2(cells.position.x + cells.size.x / 2.0, cells.end.y) * MapView.TILE
+	return Rect2(foot - WorldArt.foot("furniture", name), WorldArt.size("furniture", name)).grow(-1)
 
 
 func _cells(rect: Rect2i) -> Array:

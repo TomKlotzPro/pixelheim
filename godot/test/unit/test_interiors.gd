@@ -1,8 +1,9 @@
 extends GutTest
-## Furnished rooms (PIX-163): every room's layout fits whole (no vignette
-## skipped), Shade's pieces are furniture and never his villagers, and the
-## dressing leaves the way in, the spawn, every keeper and every fixture
-## within reach.
+## The rooms one can enter (PIX-133, PIX-163), drawn by our own hand
+## (RoomArt): each a shell as large as its map and the pieces of its layout
+## (interiors.json) on it. Every fixture the hero uses is drawn as what it is,
+## nothing stands on another thing, and the way in, the keepers, whoever comes
+## in of an evening and every fixture stay within reach.
 
 const ROOMS := {
 	"town_inn": ["town_inn", 1], "town_shop": ["town_shop", 1], "town_smith": ["town_smith", 1],
@@ -10,141 +11,241 @@ const ROOMS := {
 	"town_house": ["town_house", 1], "town_house@2": ["town_house", 2], "town_house@3": ["town_house", 3],
 	"observatory": ["observatory", 1], "keep": ["keep", 1], "morvax_forge": ["morvax_forge", 1],
 }
-## What the hero uses by facing it.
-const FIXTURES := ["bed", "hearth", "forge", "anvil", "cauldron", "shelf", "trophy_shelf", "counter", "garden", "crate", "barrel"]
+## What a fixture of the grid may be drawn as, by how its pieces' names begin.
+const LOOKS := {
+	"bed": ["bed_"], "hearth": ["hearth"], "forge": ["forge_hearth"], "coals": ["coal_bed"], "anvil": ["anvil"],
+	"cauldron": ["cauldron"], "shelf": ["shelf_"], "trophy_shelf": ["shelf_own", "shelf_trophies", "shelf_narrow"],
+	"counter": ["counter_"], "garden": ["herb_"], "barrel": ["barrel"], "stairwell": ["stairwell"],
+}
+## Those E answers to in a room that isn't the hero's: a trade, a bed, a stair.
+const USED := ["bed", "hearth", "forge", "coals", "anvil", "cauldron", "stairwell"]
+## A seat may stand tucked under a table.
+const SEATS := ["stool", "chair_left", "chair_right", "chair_front", "chair_back"]
+const STEPS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
 
-## The room as it was (`dress` false) or dressed: the hero's house with
-## every improvement its tier takes (PIX-628).
-func _room(key: String, dress: bool) -> MapData:
-	var room: Array = ROOMS[key]
-	var map := MapData.load_tiered(room[0], [], int(room[1]))
-	var steps := Town.improvements_for(int(room[1])) if dress and map.id == PunyInterior.HOME else {}
-	if dress and map.id == PunyInterior.HOME:
-		PunyInterior.unbuilt(map.grid, steps)
-	var plan := PunyInterior.plan(map.id, map.grid, steps)
-	var blocked: Array = plan["blocked"]
-	if dress:
-		var dressed := PunyInterior.furnish(map.id + map.variant, map.grid, PunyInterior.reserved(map), steps)
-		assert_eq(dressed["skipped"], [], "%s: every piece fits" % key)
-		assert_gt(dressed["objects"].size() + dressed["tops"].size(), 8, "%s is furnished" % key)
-		blocked = blocked + dressed["blocked"]
-	for cell: Vector2i in blocked:
-		map.grid[cell] = "wall"
-	return map
+func _map(key: String) -> MapData:
+	return MapData.load_tiered(ROOMS[key][0], [], int(ROOMS[key][1]))
+
+
+## The fixtures E answers to in a room.
+func _used(key: String) -> Array:
+	return Household.FIXTURES if ROOMS[key][0] == RoomArt.HOME else USED
+
+
+## Every way a room may be furnished: as it is, and the hero's house with
+## each step of each improvement its tier takes, then with all of them.
+func _furnished(key: String) -> Array:
+	var out := [{}]
+	var tier := int(ROOMS[key][1])
+	if ROOMS[key][0] != RoomArt.HOME:
+		return out
+	for entry: Dictionary in Town.improvements():
+		for step in range(1, entry["steps"].size() + 1):
+			if int(Town.improvement_step(entry["id"], step)["tier"]) <= tier:
+				out.append({entry["id"]: step})
+	out.append(Town.improvements_for(tier))
+	return out
 
 
 ## The cells the hero can walk to from the door.
 func _reach(map: MapData) -> Dictionary:
-	var door: Vector2i = map.portals.keys()[0]
-	var start := door + Vector2i.UP
+	var start: Vector2i = map.portals.keys()[0] + Vector2i.UP
 	var seen := {start: true}
 	var queue: Array[Vector2i] = [start]
 	while not queue.is_empty():
 		var at: Vector2i = queue.pop_front()
-		for side in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-			var next: Vector2i = at + side
-			if not seen.has(next) and map.is_walkable(next):
-				seen[next] = true
-				queue.append(next)
+		for side: Vector2i in STEPS:
+			if not seen.has(at + side) and map.is_walkable(at + side):
+				seen[at + side] = true
+				queue.append(at + side)
 	return seen
 
 
 func _beside(reach: Dictionary, cell: Vector2i) -> bool:
-	for side in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-		if reach.has(cell + side):
-			return true
-	return false
+	return STEPS.any(func(side: Vector2i) -> bool: return reach.has(cell + side))
 
 
-func test_every_room_is_dressed_and_still_walkable() -> void:
+## The cells folk are given in a room: a keeper's, a settler's home, where one
+## comes of an evening.
+func _folk(map_id: String) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for who: Dictionary in Npcs.townsfolk() + Npcs.recruits():
+		for at: Dictionary in [who, who.get("evening", {}), who.get("home", {})]:
+			if at.get("mapId", "") == map_id:
+				out.append(Vector2i(int(at["x"]), int(at["y"])))
+	return out
+
+
+## Straight walls, no stub nor notch standing into the room, its door clear of
+## the HUD's dock (PIX-402), and a shell drawn for exactly that.
+func test_every_shell_is_as_large_as_its_room() -> void:
 	for key: String in ROOMS:
-		var before := _reach(_room(key, false))
-		var map := _room(key, true)
+		var map := _map(key)
+		var shell: String = RoomArt.layouts()[key]["shell"]
+		assert_true(WorldArt.has("shells", shell), "%s's shell %s" % [key, shell])
+		assert_eq(WorldArt.size("shells", shell), (map.size + Vector2i.DOWN) * RoomArt.TILE, "%s: its cells and a row over them" % key)
+		var inside := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] != "wall" and not map.grid[cell].begins_with("door"))
+		assert_eq(inside.size(), (map.size.x - 4) * (map.size.y - 4), "%s: a stub or a notch inside its walls" % key)
+		assert_lte(map.size.y, 12, "%s: its door clear of the dock" % key)
+	for id: String in RoomArt.ROOMS:
+		assert_true(RoomArt.layouts().has(id), "%s is laid out" % id)
+
+
+## Each piece stands on the floor, hangs on the back wall or lies inside the
+## room; none stands on another (but for a seat tucked under a table), on the
+## cells about a keeper that the room itself leaves open, in the way in or
+## about a stair (RoomArt.reserved).
+func test_every_piece_has_its_own_place() -> void:
+	for key: String in ROOMS:
+		var bare := _map(key)
+		var kept := RoomArt.reserved(bare)
+		var floor := Rect2i(Vector2i(2, 2), bare.size - Vector2i(4, 4))
+		for steps: Dictionary in _furnished(key):
+			var said := "%s %s" % [key, steps]
+			var stood := {}
+			for piece: Dictionary in RoomArt.plan(key, _map(key).grid, steps)["pieces"]:
+				var cells: Rect2i = piece["cells"]
+				if piece["way"] == "hung":
+					assert_between(piece["foot"].x, 40.0, float(bare.size.x * RoomArt.TILE - 40), "%s: the %s on the back wall" % [said, piece["name"]])
+					continue
+				assert_true(floor.encloses(cells), "%s: the %s at %s inside the walls" % [said, piece["name"], cells])
+				for y in range(cells.position.y, cells.end.y) if piece["way"] == "stands" else []:
+					for x in range(cells.position.x, cells.end.x):
+						var cell := Vector2i(x, y)
+						assert_false(kept.has(cell) and bare.grid[cell] == "floor", "%s: the %s in the way at %s" % [said, piece["name"], cell])
+						if piece["name"] in SEATS:
+							continue
+						assert_false(stood.has(cell), "%s: the %s at %s on the %s" % [said, piece["name"], cell, stood.get(cell, "")])
+						stood[cell] = piece["name"]
+
+
+## Something stands on every fixture's cell, and what the hero uses by facing
+## it is drawn as what it is.
+func test_every_fixture_looks_like_what_it_is() -> void:
+	for key: String in ROOMS:
+		for steps: Dictionary in _furnished(key):
+			var grid := _map(key).grid
+			if ROOMS[key][0] == RoomArt.HOME:
+				RoomArt.unbuilt(grid, steps)
+			var pieces: Array = RoomArt.plan(key, grid, steps)["pieces"]
+			for cell: Vector2i in grid:
+				var tile: String = grid[cell]
+				if tile in ["wall", "floor"] or tile.begins_with("door"):
+					continue
+				var on := pieces.filter(func(piece: Dictionary) -> bool: return piece["cells"].has_point(cell) and (piece["way"] == "stands" or tile == "stairwell"))
+				assert_false(on.is_empty(), "%s %s: nothing for the %s at %s" % [key, steps, tile, cell])
+				if tile in _used(key):
+					assert_true(on.any(func(piece: Dictionary) -> bool: return LOOKS[tile].any(func(look: String) -> bool: return piece["name"].begins_with(look))),
+					"%s %s: the %s at %s is drawn as %s" % [key, steps, tile, cell, on.map(func(piece: Dictionary) -> String: return piece["name"])])
+
+
+## Whatever stands there: the spawn, every one of the folk and every fixture
+## that could be reached in the empty room still can, and at least half the
+## floor stays open.
+func test_every_room_is_furnished_and_still_walkable() -> void:
+	for key: String in ROOMS:
+		for steps: Dictionary in _furnished(key):
+			var said := "%s %s" % [key, steps]
+			var map := _map(key)
+			if map.id == RoomArt.HOME:
+				RoomArt.unbuilt(map.grid, steps)
+			var before := _reach(map)
+			var plan := RoomArt.plan(key, map.grid, steps)
+			assert_gt(plan["pieces"].size(), 12, "%s is furnished" % said)
+			var fixtures := map.grid.duplicate()
+			for cell: Vector2i in plan["blocked"]:
+				map.grid[cell] = "wall"
+			var reach := _reach(map)
+			assert_true(reach.has(map.spawn), "%s: the spawn" % said)
+			for at in _folk(map.id):
+				assert_true(map.is_walkable(at) and _beside(reach, at), "%s: whoever is at %s can be talked to" % [said, at])
+			for cell: Vector2i in fixtures:
+				if fixtures[cell] in _used(key) and (_beside(before, cell) or before.has(cell)):
+					assert_true(_beside(reach, cell) or reach.has(cell), "%s: the %s at %s" % [said, fixtures[cell], cell])
+			var open := fixtures.values().count("floor")
+			assert_gt(reach.size(), open / 2, "%s keeps its floor" % said)
+
+
+## Every bed is a bed (PIX-237): its foot is the bed's when E meets it, open
+## and reached from the door; the inn wakes its guests at the foot of one.
+func test_every_bed_can_be_slept_in() -> void:
+	for key: String in ROOMS:
+		var map := _map(key)
+		var plan := RoomArt.plan(key, map.grid)
+		for cell: Vector2i in plan["blocked"]:
+			map.grid[cell] = "wall"
 		var reach := _reach(map)
-		assert_true(reach.has(map.spawn), "%s: the spawn" % key)
-		for npc: Dictionary in Npcs._data()["npcs"]:
-			if npc.get("mapId", "") == map.id:
-				assert_true(_beside(reach, Vector2i(int(npc["x"]), int(npc["y"]))), "%s: %s can be talked to" % [key, npc["id"]])
-		# Whatever fixture the hero could reach before, they still can.
 		for cell: Vector2i in map.grid:
-			if map.grid[cell] in FIXTURES and (_beside(before, cell) or before.has(cell)):
-				assert_true(_beside(reach, cell) or reach.has(cell), "%s: the %s at %s" % [key, map.grid[cell], cell])
-		# Room to move: at least half the open floor stays open.
-		var floor := map.grid.values().filter(func(tile: String) -> bool: return tile == "floor").size()
-		assert_gt(reach.size(), floor / 2, "%s keeps its floor" % key)
+			if map.grid[cell] != "bed":
+				continue
+			assert_eq(plan["over"].get(cell + Vector2i.DOWN), "bed", "%s: E at the foot of %s rests" % [key, cell])
+			assert_true(reach.has(cell + Vector2i.DOWN), "%s: the bed at %s can be reached" % [key, cell])
+	var rest: Dictionary = Catalog._data()["innRest"]
+	assert_eq(RoomArt.plan("town_inn", _map("town_inn").grid)["over"].get(Vector2i(int(rest["x"]), int(rest["y"]))), "bed", "where defeat wakes the hero")
 
 
-func test_pieces_are_furniture_never_villagers() -> void:
-	for name: String in PunyInterior.interiors()["vignettes"]:
-		var piece: Dictionary = PunyInterior.interiors()["vignettes"][name]
-		for kind: String in ["rug", "objects", "tops", "lifted"]:
-			for part: Array in piece[kind]:
-				assert_lt(int(part[2]), 27500, "%s: tile %d is no villager" % [name, int(part[2])])
-				assert_lt(int(part[1]), int(piece["size"][1]), name)
-
-
-## PIX-628: each step of each improvement a house takes dresses its corner
-## there whole, laid by hand in interiors.json (the bed's look alone where
-## the room lays nothing for it); the bare house lays none of them; the
-## manor's cauldron comes with the herb rack's last step.
-func test_every_improvement_dresses_its_corner_in_every_house_that_takes_it() -> void:
-	for tier in [1, 2, 3]:
+## PIX-628: each step of each improvement a house takes shows there, its own
+## pieces and no step's but it; the bare house has none, and the manor's
+## cauldron comes with the herb rack's last step.
+func test_every_improvement_shows_in_every_house_that_takes_it() -> void:
+	for tier: int in [1, 2, 3]:
 		var key := "town_house" if tier == 1 else "town_house@%d" % tier
-		var bare := MapData.load_tiered("town_house", [], tier)
-		PunyInterior.unbuilt(bare.grid, {})
-		assert_true(PunyInterior.furnish(key, bare.grid, PunyInterior.reserved(bare))["corners"].is_empty(), "%s bare" % key)
+		var bare := RoomArt.plan(key, _map(key).grid)
+		assert_true(bare["corners"].is_empty(), "%s bare" % key)
 		for entry: Dictionary in Town.improvements():
 			var id: String = entry["id"]
+			var last: Array = []
 			for step in range(1, entry["steps"].size() + 1):
 				if int(Town.improvement_step(id, step)["tier"]) > tier:
 					continue
-				var map := MapData.load_tiered("town_house", [], tier)
-				PunyInterior.unbuilt(map.grid, {id: step})
-				var dressed := PunyInterior.furnish(key, map.grid, PunyInterior.reserved(map), {id: step})
-				assert_eq(dressed["skipped"], [], "%s: %s step %d fits" % [key, id, step])
-				var laid: Array = dressed["corners"].get(id, [])
-				assert_true(not laid.is_empty() or PunyInterior.HOME_LOOKS.has(id), "%s: %s step %d shows" % [key, id, step])
-	var manor := MapData.load_tiered("town_house", [], 3)
-	PunyInterior.unbuilt(manor.grid, {"herbs": 2})
-	assert_false(manor.grid.values().has("cauldron"), "no nook before its step")
-	manor = MapData.load_tiered("town_house", [], 3)
-	PunyInterior.unbuilt(manor.grid, {"herbs": 3})
-	assert_true(manor.grid.values().has("cauldron"), "the alchemy nook's cauldron")
+				var plan := RoomArt.plan(key, _map(key).grid, {id: step})
+				assert_false((plan["corners"].get(id, []) as Array).is_empty(), "%s: %s step %d shows" % [key, id, step])
+				var names: Array = plan["pieces"].map(func(piece: Dictionary) -> String: return "%s at %s" % [piece["name"], piece["foot"]])
+				assert_ne(names, bare["pieces"].map(func(piece: Dictionary) -> String: return "%s at %s" % [piece["name"], piece["foot"]]), "%s: %s step %d changes the room" % [key, id, step])
+				assert_ne(names, last, "%s: %s step %d is more than the one before" % [key, id, step])
+				last = names
+	for herbs: int in [0, 2, 3]:
+		var manor := _map("town_house@3")
+		RoomArt.unbuilt(manor.grid, {"herbs": herbs})
+		assert_eq(manor.grid.values().has("cauldron"), herbs == 3, "the alchemy nook's cauldron at step %d" % herbs)
 
 
-## No window behind what hangs on a wall (PIX-582): the keep's and the
-## smithy's weapons hung across their glass, the sun in through the swords.
-## Every room that has windows keeps some.
-func test_nothing_hangs_over_a_window() -> void:
-	var covered := 0
+## No window behind what hangs on a wall or stands against it (PIX-582: the
+## sun came in through the swords). Every room that isn't cut in the rock has
+## one, and every room something to see by at night.
+func test_every_window_is_seen_whole() -> void:
 	for key: String in ROOMS:
-		var room: Array = ROOMS[key]
-		var map := MapData.load_tiered(room[0], [], int(room[1]))
-		var walls: Dictionary = PunyInterior.plan(map.id, map.grid)["walls"]
-		var dressed := PunyInterior.furnish(map.id + map.variant, map.grid, PunyInterior.reserved(map))
-		for cell: Vector2i in dressed["objects"].merged(dressed["tops"]):
-			covered += int(PunyInterior.is_window(int(walls.get(cell, -1))))
-		PunyInterior.unglaze(map.id, walls, dressed)
-		for kind: String in ["objects", "tops", "lifted"]:
-			for cell: Vector2i in dressed[kind]:
-				assert_false(PunyInterior.is_window(int(walls.get(cell, -1))), "%s: its %s at %s hangs over a window" % [key, kind, cell])
-		if not map.id in PunyInterior.WINDOWLESS:
-			assert_true(walls.values().any(func(tile: int) -> bool: return PunyInterior.is_window(tile)), "%s keeps its windows" % key)
-	assert_gt(covered, 0, "the layouts hang something where a window would be: the test sees it")
+		for steps: Dictionary in _furnished(key):
+			var pieces: Array = RoomArt.plan(key, _map(key).grid, steps)["pieces"]
+			var windows := pieces.filter(func(piece: Dictionary) -> bool: return WorldArt.about(piece["family"], piece["name"]).has("panes"))
+			assert_eq(windows.is_empty(), ROOMS[key][0] in RoomArt.WINDOWLESS, "%s: its windows" % key)
+			assert_true(pieces.any(func(piece: Dictionary) -> bool: return WorldArt.about(piece["family"], piece["name"]).has("flame")), "%s: a light" % key)
+			for window: Dictionary in windows:
+				var panes: Array = WorldArt.about(window["family"], window["name"])["panes"]
+				var glass := Rect2(_drawn(window).position + Vector2(panes[0], panes[1]), Vector2(panes[2], panes[3]))
+				for piece: Dictionary in pieces:
+					if piece != window and piece["way"] != "flat":
+						var hidden := _drawn(piece).intersection(glass)
+						assert_lt(hidden.get_area(), glass.get_area() / 4.0, "%s %s: the %s over the window at %s" % [key, steps, piece["name"], window["foot"]])
 
 
-## PIX-593: the inn's floor is furnished across. Its middle stood empty, the
-## common room's three tables on their rug at one end: a second rug with a
-## table and a pie table left of the door's way, and a hearth rug with two
-## stools; the way from the door to the bar stays open.
-func test_the_inns_middle_floor_is_furnished() -> void:
-	var map := MapData.load_by_id("town_inn")
-	var dressed := PunyInterior.furnish("town_inn", map.grid, PunyInterior.reserved(map))
-	for cell: Vector2i in [Vector2i(6, 6), Vector2i(9, 7), Vector2i(18, 3), Vector2i(21, 3)]:
-		assert_true(dressed["objects"].has(cell), "a table or a seat at %s" % cell)
-	for cell: Vector2i in [Vector2i(5, 5), Vector2i(10, 8), Vector2i(18, 3), Vector2i(21, 4), Vector2i(12, 6)]:
-		assert_true(dressed["rug"].has(cell), "a rug's corner at %s" % cell)
+func _drawn(piece: Dictionary) -> Rect2:
+	return Rect2(piece["foot"] - WorldArt.foot(piece["family"], piece["name"]), WorldArt.size(piece["family"], piece["name"]))
+
+
+## The rooms shaped by their keepers (PIX-402): the hall is the grandest, the
+## inn wider than a shop, the house small, and the way from the inn's door to
+## its bar open (PIX-593).
+func test_rooms_are_shaped_by_their_keepers() -> void:
+	var area := func(key: String) -> int: return _map(key).size.x * _map(key).size.y
+	assert_gt(area.call("town_hall"), area.call("town_inn"), "the hall is the grandest")
+	assert_gt(area.call("town_inn"), area.call("town_shop"), "the inn wider than a shop")
+	assert_lt(area.call("town_house"), area.call("town_shop"), "the house is small")
+	var inn := _map("town_inn")
+	var blocked: Array = RoomArt.plan("town_inn", inn.grid)["blocked"]
+	assert_eq([inn.grid[Vector2i(7, 3)], inn.grid[Vector2i(9, 3)]], ["counter", "counter"], "the bar either side of Sela")
 	for y in range(4, 10):
-		assert_false(Vector2i(8, y) in dressed["blocked"], "the way from the door to the bar open at (8, %d)" % y)
-	assert_false(Vector2i(20, 3) in dressed["blocked"], "the hearth's front open")
+		assert_false(Vector2i(8, y) in blocked, "the way from the door to the bar open at (8, %d)" % y)
+	assert_false(Vector2i(20, 3) in blocked, "the hearth's front open")
+	assert_eq(Economy.station_job("town_smith", "coals"), "smithing", "E at the coal bed crafts, as at the forge")

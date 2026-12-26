@@ -4,7 +4,7 @@ extends Feature
 ## hero their house improved so, as if just bought at Odo's, and the report
 ## says what the house lays (improved=) and what Odo's Home tab says
 ## (odo=). The rules are Household's and Town's, the corners
-## interiors.json's (PunyInterior.improved), the counter ShopScreen's Home
+## interiors.json's (RoomArt.improved), the counter ShopScreen's Home
 ## tab; its flows are in tools/flows.d/home_improvements.txt.
 
 
@@ -41,13 +41,13 @@ func before_first_map(flags: HarnessFlags) -> void:
 ## cells), the canopy, the nook's cauldron, the weapons on the rack, what is
 ## still to show, and the bonuses (Household.home_buff).
 func field_improved(report: HarnessReport) -> String:
-	if report.world.map == null or report.world.map.id != PunyInterior.HOME:
+	if report.world.map == null or report.world.map.id != RoomArt.HOME:
 		return ""
 	var household := GameState.household
 	var steps: Array[String] = []
 	for id: String in household.improvements():
 		steps.append("%s:%d" % [id, household.improved(id)])
-	var built: Dictionary = report.world.view.buildings
+	var built: Dictionary = report.world.view.room
 	var corners: Dictionary = built.get("corners", {})
 	var laid: Array[String] = []
 	for id: String in corners:
@@ -58,10 +58,10 @@ func field_improved(report: HarnessReport) -> String:
 		if household.home_buff(kind) > 0.0:
 			var amount := household.home_buff(kind)
 			buffs.append(kind + (str(roundi(amount)) if is_equal_approx(amount, roundf(amount)) else String.num(amount, 2)))
-	var shows := household.best_weapons((built.get("shows", []) as Array).size())
+	var shows := household.best_weapons(int(built.get("shows", 0)))
 	return "%s laid %s%s%s rack %s unseen %d buff %s" % [
 		",".join(steps) if not steps.is_empty() else "none", ",".join(laid) if not laid.is_empty() else "none",
-		" canopy" if built.get("art", {}).values().has("canopy") else "",
+		" canopy" if built["pieces"].any(func(piece: Dictionary) -> bool: return piece["name"] == "bed_canopy") else "",
 		" nook" if report.world.map.grid.values().has("cauldron") else "",
 		",".join(shows) if not shows.is_empty() else "none", household.unseen().size(), ",".join(buffs) if not buffs.is_empty() else "none",
 	]

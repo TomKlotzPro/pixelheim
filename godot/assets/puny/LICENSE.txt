@@ -20,8 +20,8 @@ commercial projects, modification allowed, no redistribution or resale.
 They live in the private TomKlotzPro/pixelheim-assets repository under
 retro-rpg/shade/, are fetched by scripts/fetch-private-art.sh (run it
 locally; a deploy key in CI) and git-ignored here:
-- medieval/  "16x16 Puny World Tileset Medieval Age": the town's houses
-  (scripts/puny_town.gd), their rooms (scripts/puny_interior.gd), the
+- medieval/  "16x16 Puny World Tileset Medieval Age": the town's
+  rampart and gatehouse (scripts/puny_town.gd, scripts/rampart.gd), the
   outdoor props (scripts/puny_props.gd) and shop signs.
 - shade/     the icons icons.json names from "16x16 Survival RPG Icons",
   "16x16 Armor RPG Icons", "16x16 Jewelry RPG Icons" and "16x16 RPG Puny

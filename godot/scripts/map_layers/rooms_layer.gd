@@ -1,10 +1,33 @@
 class_name RoomsLayer
 extends MapLayer
 ## areas: town rooms travel +town-age*
-## Inside, Shade's rooms from the Medieval Age pack (PunyInterior, PIX-133,
-## PIX-163): the room planned, the hero's house as its improvements have it
-## (PIX-628), then drawn with its windows and the ice cave's stair frost;
-## MapView's `plan_room` and `ground_room` units (PIX-359).
+## Inside, the rooms drawn by our own hand (RoomArt): the room planned, the
+## hero's house as its improvements have it (PIX-628), its shell, rugs and
+## what hangs on its walls on the ground, then its furniture among the actors,
+## each piece by its foot, with its fires, candles and windows; MapView's
+## `plan_room` and `ground_room` units (PIX-359).
+
+## How fast a hearth's fire plays.
+const FIRE_FPS := 8.0
+## A glass of brew's or a boiling pot's light round it.
+const BREW := Color(0.62, 1.0, 0.55)
+## What burns by day too, its fire seen whatever the light: a hearth or a
+## forge warms the whole room, a still's or a pot's fire the floor before it,
+## this far.
+const HEARTHS := ["hearth", "hearth_home", "forge_hearth", "coal_bed"]
+const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE}
+const POT_REACH := 40.0
+## A fire gone out (PIX-543): what glowed of it, dark as the mouth round it.
+const COLD := Color(0.13, 0.1, 0.17)
+## The short shade a piece throws on the floor, down and to its right, as the
+## light from the upper left has it: how much of the piece throws it, how far
+## it leans and how flat it lies.
+const SHADE_HIGH := 22
+const SHADE_LEAN := 0.45
+const SHADE_FLAT := 0.18
+const SHADE := Color(0.12, 0.08, 0.17, 0.3)
+
+static var _shades := {}
 
 
 ## The room planned.
@@ -12,166 +35,256 @@ func plan(view: MapView, slices: Slicer) -> void:
 	slices.add("plan_room", func() -> void: _plan_room(view))
 
 
-## A room's floor, walls and furniture in the ground's slot.
+## A room's shell and what lies on its floor and hangs on its walls, in the
+## ground's slot.
 func build(view: MapView, slices: Slicer) -> void:
-	if view.data.style != "cave" and view.buildings.has("floor"):
+	if not view.room.is_empty():
 		slices.add("ground_room", func() -> void: view._ground_root(_build_room(view, view.data)))
 
 
-## Inside, Shade's rooms (PunyInterior): furniture spreading onto the floor
-## blocks it, like the rest of the furniture.
+## What the furniture stands on blocks.
 static func _plan_room(view: MapView) -> void:
-	if not PunyInterior.is_room(view.data.id):
+	if not RoomArt.is_room(view.data.id):
 		return
 	# The hero's house as its improvements have it (PIX-628): a fixture not
-	# yet bought is open floor, the bed as good as it got.
-	var steps: Dictionary = GameState.household.improvements() if view.data.id == PunyInterior.HOME else {}
-	if view.data.id == PunyInterior.HOME:
-		PunyInterior.unbuilt(view.data.grid, steps)
-	var room: Dictionary = PunyInterior.plan(view.data.id, view.data.grid, steps)
-	# Shade's shields come off the trophy shelf's wall: it hangs what the
-	# hero shelved (hang_trophies, PIX-672).
-	var shields := {}
-	var pieces: Dictionary = room["pieces"]
-	for cell: Vector2i in pieces.keys():
-		if view.data.id == PunyInterior.HOME and view.data.grid.get(cell, "") == "trophy_shelf":
-			shields[cell] = pieces[cell]
-			pieces.erase(cell)
-	# Then Shade's furnished corners (PIX-163), the house's improved ones
-	# first, clear of the way in and the keepers.
-	var dressed := PunyInterior.furnish(view.data.id + view.data.variant, view.data.grid, PunyInterior.reserved(view.data), steps)
-	# Nobody is in the hall on the Night of Ash and nothing is laid there
-	# (PIX-516); the morning's hall is drawn anew, as every room come to is.
-	# Its candles are out too (PIX-535), flames and all.
-	if view.untended():
-		PunyInterior.bare(dressed, view.data.id + view.data.variant, "council")
-		PunyInterior.snuff(dressed)
-	PunyInterior.unglaze(view.data.id, room["walls"], dressed)
-	# Each improvement's corner, for its first showing (World.show_new_corners):
-	# a bed redone has its bed.
-	var corners: Dictionary = dressed["corners"]
-	for cell: Vector2i in view.data.grid:
-		if steps.has(view.data.grid[cell]) and PunyInterior.HOME_LOOKS.has(view.data.grid[cell]):
-			corners[view.data.grid[cell]] = [cell]
-	view.buildings = {
-		"pieces": room["pieces"], "floor": room["floor"], "walls": room["walls"], "void": room["void"], "over": room["over"],
-		"rug": dressed["rug"], "objects": dressed["objects"], "tops": dressed["tops"], "lifted": dressed["lifted"], "art": dressed["art"].merged(room["art"]),
-		"shows": dressed["shows"], "corners": corners, "trophies": shields,
-	}
-	RoomArt.shut_books(view.buildings["art"], Letters.shut_on(view.data.id, GameState.progression))
-	for cell: Vector2i in room["blocked"] + dressed["blocked"]:
+	# yet bought is open floor.
+	var steps: Dictionary = GameState.household.improvements() if view.data.id == RoomArt.HOME else {}
+	if view.data.id == RoomArt.HOME:
+		RoomArt.unbuilt(view.data.grid, steps)
+	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps, Letters.shut_on(view.data.id, GameState.progression))
+	for cell: Vector2i in view.room["blocked"]:
 		view.data.grid[cell] = "wall"
 
 
-## A room in Shade's Medieval Age pack (PunyInterior): the dark beyond its
-## walls, the floor, walls and rugs, then door and furniture (on the walls
-## where they lean on them, PIX-237), then his furnished corners (PIX-163):
-## what stands, what stands on it, and what sits on that, 6 px up as in his
-## samples. The windows' glass is full of the day until night, under what
-## leans on the wall; a keeper's pieces drawn in code (RoomArt, PIX-315)
-## stand with the furniture.
+## The dark beyond the room, its shell, then what lies on the floor and what
+## hangs on the walls; the ice cave's stair frosts the floor round it.
 static func _build_room(view: MapView, data: MapData) -> Node2D:
 	var root := Node2D.new()
 	root.add_child(MapView._dark_beyond(data))
 	var frost := _stair_frost(view, data, root)
-	for part: String in ["floor", "walls", "rug", "pieces", "objects", "tops", "lifted"]:
-		var layer := MapView.tile_layer_of(PunyTown.tileset())
-		for cell: Vector2i in view.buildings.get(part, {}):
-			PunyTown.place(layer, cell, view.buildings[part][cell])
-		if part == "lifted":
-			layer.position.y = -6
-		if frost != null and part in ["floor", "rug", "pieces"]:
-			layer.material = frost
-		elif part in ["pieces", "objects", "tops", "lifted"]:
-			# The furniture stands: domed in Light relief, where the stone
-			# walls are carved and the floor lies flat (Relief.dress, PIX-529).
-			layer.material = Relief.material(Relief.DOMED, true)
-		root.add_child(layer)
-		if part == "walls":
-			_day_windows(view, root)
-		elif part == "objects":
-			for cell: Vector2i in view.buildings.get("art", {}):
-				var piece := Sprite2D.new()
-				piece.texture = RoomArt.texture(view.buildings["art"][cell])
-				piece.centered = false
-				piece.position = Vector2(cell * TILE)
-				root.add_child(piece)
-			_hang_weapons(root, view.buildings.get("shows", []))
-			var shields: Dictionary = view.buildings.get("trophies", {})
-			if not shields.is_empty():
-				var wall := Node2D.new()
-				wall.set_meta(&"shields", shields)
-				wall.add_to_group(TROPHY_WALL)
-				root.add_child(wall)
-				hang_trophies(wall)
+	_lay_shell(root, view.room["shell"], frost)
+	for way: String in ["flat", "hung"]:
+		for piece: Dictionary in view.room["pieces"]:
+			if piece["way"] != way:
+				continue
+			var set_down := Node2D.new()
+			set_down.position = piece["foot"]
+			root.add_child(set_down)
+			var still := _draw(set_down, piece)
+			if way == "flat" and frost != null:
+				still.material = frost if piece["name"] != "stairwell" else _iced(frost)
+			_hang(set_down, piece)
+	var sheets := {}
+	for piece: Dictionary in view.room["pieces"]:
+		if piece["way"] == "stands":
+			_shade(root, piece, sheets)
 	return root
 
 
-## Shade's weapons hung on a rail where the hero has none to hang (PIX-628).
-const RACK_SPARES := [1465, 1464, 1469]
-## How far below its cell's top a hero's weapon hangs: an icon fills its
-## cell, and at 0 its pommel touched the wall's top edge, above Shade's pegs.
-const RACK_DROP := Vector2(0, 2)
+## The stair itself in its `frost`: its kerb and its steps gone cold, no rime
+## over them, so the way down reads.
+static func _iced(frost: ShaderMaterial) -> ShaderMaterial:
+	var kerb := frost.duplicate() as ShaderMaterial
+	kerb.set_shader_parameter("stair_half", float(TILE))
+	return kerb
 
 
-## The weapon rack (PIX-628): the hero's best weapons on its rail, each its
-## own icon (Shade's), best first from the left; Shade's own on the pegs
-## left over, so the rack never stands bare.
-static func _hang_weapons(root: Node2D, pegs: Array) -> void:
-	var best := GameState.household.best_weapons(pegs.size())
-	for index in pegs.size():
-		var peg: Vector2i = pegs[index]
-		var hung := Sprite2D.new()
-		hung.texture = ItemIcons.texture(best[index]) if index < best.size() else PunyProps.texture(int(RACK_SPARES[index % RACK_SPARES.size()]))
-		hung.centered = false
-		hung.position = Vector2(peg * TILE) + (RACK_DROP if index < best.size() else Vector2.ZERO)
-		root.add_child(hung)
+## The room's shell, a row above its cells (the back wall's coping), in blocks
+## no wider than a tile layer's: a canvas item takes only so many lights
+## (Lights.PER_ITEM), and a room's candles are many.
+static func _lay_shell(root: Node2D, shell: String, frost: ShaderMaterial) -> void:
+	var whole := WorldArt.texture("shells", shell)
+	var size := WorldArt.size("shells", shell)
+	var block := MapView.LIGHT_BLOCK * TILE
+	for y in range(0, size.y, block):
+		for x in range(0, size.x, block):
+			var part := Sprite2D.new()
+			part.texture = whole.atlas
+			part.region_enabled = true
+			part.region_rect = Rect2(whole.region.position + Vector2(x, y), Vector2(mini(block, size.x - x), mini(block, size.y - y)))
+			part.centered = false
+			part.position = Vector2(x, y - TILE)
+			part.material = frost
+			root.add_child(part)
 
 
-## The trophy shelf's wall, hung again as a trophy goes up or comes down
+## `piece`'s picture on `root`, which is at its foot, its fire playing.
+static func _draw(root: Node2D, piece: Dictionary, lit := false) -> Node2D:
+	var family: String = piece["family"]
+	var name: String = piece["name"]
+	if int(WorldArt.about(family, name)["frames"]) == 1:
+		var still := WorldArt.sprite(family, name, lit)
+		root.add_child(still)
+		return still
+	var moving := AnimatedSprite2D.new()
+	moving.sprite_frames = WorldArt.frames(family, name, FIRE_FPS, lit)
+	moving.centered = false
+	moving.offset = -WorldArt.foot(family, name)
+	# Each on its own beat, its glow on the same; still with Reduce motion.
+	moving.frame = absi(hash(root.position)) % int(WorldArt.about(family, name)["frames"])
+	if not GameState.settings.reduce_motion:
+		moving.play()
+	root.add_child(moving)
+	return moving
+
+
+## The shade `piece` throws on the floor, drawn from its picture the first time
+## it stands anywhere; `sheets` keeps the families' own, each read back from the
+## card once a room.
+static func _shade(root: Node2D, piece: Dictionary, sheets: Dictionary) -> void:
+	var key := "%s/%s" % [piece["family"], piece["name"]]
+	if not _shades.has(key):
+		var whole := WorldArt.texture(piece["family"], piece["name"])
+		if not sheets.has(piece["family"]):
+			sheets[piece["family"]] = whole.atlas.get_image()
+		var picture: Image = (sheets[piece["family"]] as Image).get_region(Rect2i(whole.region))
+		var wide := picture.get_width()
+		var foot := picture.get_used_rect().end.y - 1
+		var image := Image.create(wide + ceili(SHADE_HIGH * SHADE_LEAN), ceili(SHADE_HIGH * SHADE_FLAT) + 1, false, Image.FORMAT_RGBA8)
+		for up in mini(SHADE_HIGH, foot) + 1:
+			for x in wide:
+				if picture.get_pixel(x, foot - up).a > 0.5:
+					image.set_pixel(x + int(up * SHADE_LEAN), image.get_height() - 1 - int(up * SHADE_FLAT), SHADE)
+		_shades[key] = ImageTexture.create_from_image(image)
+	var shade := Sprite2D.new()
+	shade.texture = _shades[key]
+	shade.centered = false
+	shade.position = piece["foot"] - Vector2(WorldArt.foot(piece["family"], piece["name"]).x, shade.texture.get_height() - 1)
+	root.add_child(shade)
+
+
+## The furniture among the actors, sorted by its foot, and everything that
+## burns or lets the day in. A bed sorts by its head: whoever stands or wakes
+## on its foot is drawn over it. A tall piece opens round the hero behind it,
+## but one with a flame, which is drawn by itself over the dark (_burn): its
+## candles hung in the air before them.
+static func furnish(view: MapView) -> void:
+	for piece: Dictionary in view.room["pieces"]:
+		var root := Node2D.new()
+		root.position = piece["foot"]
+		var still: Node2D = null
+		if piece["way"] == "stands":
+			root.add_to_group("decor")
+			view.actors.add_child(root)
+			still = _draw(root, piece)
+			if String(piece["name"]).begins_with("bed_"):
+				root.position.y -= TILE
+				still.position.y += TILE
+			elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and not WorldArt.about(piece["family"], piece["name"]).has("flame"):
+				still.material = see_through_material()
+			_hang(root, piece)
+		else:
+			view.props.add_child(root)
+		_burn(view, root, piece, still)
+
+
+## What shines of `piece`: a hearth's fire and a pot's by day too, candles and
+## a window's glass by night, each with its light on the room; the day through
+## a window until then. In a room nobody tends (MapView.untended) every fire
+## is out, its mouth and its wicks cold; so is Morvax's forge, his iron run out.
+static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D) -> void:
+	var said := WorldArt.about(piece["family"], piece["name"])
+	var window := said.has("panes")
+	if not said.has("flame") and not window:
+		return
+	var at: Vector2 = still.position if still != null else Vector2.ZERO
+	var corner := at - WorldArt.foot(piece["family"], piece["name"])
+	var out: bool = not window and (view.untended() or (view.data.id == "morvax_forge" and piece["name"] in HEARTHS))
+	var always: bool = piece["name"] in HEARTHS or POTS.has(piece["name"])
+	var lit := _draw(root, piece, true)
+	lit.position = at
+	if still is AnimatedSprite2D:
+		(lit as AnimatedSprite2D).frame = (still as AnimatedSprite2D).frame
+	if out:
+		lit.self_modulate = COLD
+		for fire: Node2D in [still, lit]:
+			if fire is AnimatedSprite2D:
+				(fire as AnimatedSprite2D).stop()
+				(fire as AnimatedSprite2D).frame = 0
+		return
+	lit.material = Lights.unshaded()
+	if not always:
+		lit.visible = false
+		view.night_glows.append(lit)
+	if window:
+		_let_the_day_in(view, root, piece, corner)
+	elif piece["name"] in HEARTHS:
+		view._add_hearth(root.position + corner + _point(said["flame"]))
+		for candle: Array in said.get("candles", []):
+			view._add_candle(root.position + corner + _point(candle))
+	else:
+		for flame: String in ["flame", "flame2"]:
+			if said.has(flame):
+				view._add_candle(root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else MapView.CANDLE_REACH)
+
+
+static func _point(at: Array) -> Vector2:
+	return Vector2(float(at[0]), float(at[1]))
+
+
+## The day through a window (PIX-311): the sky in its panes, bright whatever
+## the room's own light, and the sun lying slant on the floor below it.
+static func _let_the_day_in(view: MapView, root: Node2D, window: Dictionary, corner: Vector2) -> void:
+	var panes: Array = WorldArt.about(window["family"], window["name"])["panes"]
+	var glass := Sprite2D.new()
+	var whole := WorldArt.texture(window["family"], window["name"])
+	glass.texture = whole.atlas
+	glass.region_enabled = true
+	glass.region_rect = Rect2(whole.region.position + _point(panes), Vector2(float(panes[2]), float(panes[3])))
+	glass.centered = false
+	glass.position = corner + _point(panes)
+	glass.material = Lights.unshaded()
+	root.add_child(glass)
+	view.day_glows.append(glass)
+	var beam := Lights.daylight(root.position, MapView.SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
+	view.props.add_child(beam)
+	view.beams.append(beam)
+
+
+## The trophy shelf, hung again as a trophy goes up or comes down
 ## (HomeScreen).
 const TROPHY_WALL := &"trophy_wall"
 
 
-## The trophy shelf (PIX-672: a trophy shelved never showed, Shade's three
-## shields hung there whatever it held): the trophies shelved last on its
-## wall from the left, each its own icon (Shade's), and his shields (its
-## `shields` meta, cell -> tile) where none is, so it never stands bare.
+## What the hero shows on `piece`, on `root`: their best weapons on the
+## rack's pegs (PIX-628), best first from the left, and on the trophy shelf
+## what they shelved (PIX-672).
+static func _hang(root: Node2D, piece: Dictionary) -> void:
+	var said := WorldArt.about(piece["family"], piece["name"])
+	if not said.has("places"):
+		return
+	var wall := Node2D.new()
+	wall.set_meta(&"places", (said["places"] as Array).map(func(at: Array) -> Vector2: return _point(at) - WorldArt.foot(piece["family"], piece["name"])))
+	root.add_child(wall)
+	if piece["way"] == "hung":
+		_show(wall, GameState.household.best_weapons((said["places"] as Array).size()))
+	else:
+		wall.add_to_group(TROPHY_WALL)
+		hang_trophies(wall)
+
+
+## The trophies shelved last, from the left; the places none has taken are
+## bare, their brass waiting.
 static func hang_trophies(wall: Node2D) -> void:
-	for piece in wall.get_children():
-		piece.free()
-	var shields: Dictionary = wall.get_meta(&"shields")
-	var cells: Array = shields.keys()
-	cells.sort()
 	var shelved := GameState.household.trophies()
-	var shown := shelved.slice(maxi(0, shelved.size() - cells.size()))
-	for index in cells.size():
-		var cell: Vector2i = cells[index]
-		var piece := Sprite2D.new()
-		piece.texture = ItemIcons.texture(String(shown[index])) if index < shown.size() else PunyProps.texture(int(shields[cell]))
-		piece.centered = false
-		piece.position = Vector2(cell * TILE)
-		wall.add_child(piece)
+	_show(wall, shelved.slice(maxi(0, shelved.size() - (wall.get_meta(&"places") as Array).size())))
 
 
-## A room's windows by day (PIX-311): the sky in their glass, bright whatever
-## the room's own light, shown until night.
-static func _day_windows(view: MapView, root: Node2D) -> void:
-	var glass := LampArt.day_panes()
-	for cell: Vector2i in view.buildings.get("walls", {}):
-		if not PunyInterior.is_window(view.buildings["walls"][cell]):
-			continue
-		var pane := Sprite2D.new()
-		pane.texture = glass
-		pane.centered = false
-		pane.position = Vector2(cell * TILE)
-		pane.material = Lights.unshaded()
-		root.add_child(pane)
-		view.day_glows.append(pane)
+## `items` on `wall`, each its own icon with its foot on its place.
+static func _show(wall: Node2D, items: Array) -> void:
+	for icon in wall.get_children():
+		icon.free()
+	var places: Array = wall.get_meta(&"places")
+	for index in mini(items.size(), places.size()):
+		var icon := Sprite2D.new()
+		icon.texture = ItemIcons.texture(String(items[index]))
+		icon.centered = false
+		icon.position = places[index] - Vector2(TILE / 2.0, TILE)
+		wall.add_child(icon)
 
 
 ## The ice cave's stair down through Liane's floor (PIX-290, EntranceArt):
-## frost creeps out over the boards, the carpet and the stair
+## frost creeps out over the boards, the rug and the stair
 ## (shaders/stair_frost.gdshader: rime and crystals in its blues, cold
 ## under the room's warm light, PIX-317), and the cold's pale light comes
 ## up it, keeping the way down seen at night. The material, or null in a

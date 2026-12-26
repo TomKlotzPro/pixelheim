@@ -206,7 +206,7 @@ func test_ash_hounds_and_wyverns_hold_the_road() -> void:
 
 func test_the_forge_holds_morvax_his_cot_his_anvil_and_his_tally_marks() -> void:
 	var forge := MapData.load_by_id("morvax_forge")
-	assert_true(PunyInterior.is_room("morvax_forge"))
+	assert_true(RoomArt.is_room("morvax_forge"))
 	assert_has(forge.grid.values(), "bed", "a cot")
 	assert_has(forge.grid.values(), "anvil", "a cold anvil")
 	assert_false(forge.grid.values().has("forge"), "no fire in it: the iron ran out")

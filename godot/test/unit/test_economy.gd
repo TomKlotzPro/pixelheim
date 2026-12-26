@@ -274,8 +274,8 @@ func test_each_station_knows_its_trade() -> void:
 	assert_eq(Economy.station_job("town", "forge"), "")
 
 
-## Every station tile stands in its room, and the forge's right half (drawn
-## over the floor beside it) is the forge too.
+## Every station tile stands in its room, and every cell the forge is drawn
+## on is the forge too.
 func test_every_station_stands_in_its_room() -> void:
 	for job: String in Economy._data()["jobStations"]:
 		var station: Dictionary = Economy._data()["jobStations"][job]
@@ -283,8 +283,8 @@ func test_every_station_stands_in_its_room() -> void:
 		for tile: String in station["tiles"]:
 			assert_has(map.grid.values(), tile, "%s has a %s" % [map.id, tile])
 	var smithy := MapData.load_by_id("town_smith")
-	var over: Dictionary = PunyInterior.plan(smithy.id, smithy.grid)["over"]
-	assert_eq(Economy.station_job(smithy.id, over.get(Vector2i(5, 2), "")), "smithing")
+	var over: Dictionary = RoomArt.plan(smithy.id, smithy.grid)["over"]
+	assert_eq(Economy.station_job(smithy.id, over.get(Vector2i(3, 2), "")), "smithing")
 
 
 ## A recipe that can't be made says why (PIX-234: it said "Not possible
