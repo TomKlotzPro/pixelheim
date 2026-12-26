@@ -4,6 +4,7 @@ python -B things.py [folder]: draws them all again from nothing: things.png, thi
 import sys
 from functools import partial
 import things_harbour as harbour
+import things_village as village
 import things_yard as yard
 from things_shapes import *
 
@@ -121,72 +122,6 @@ def lamp_ember(frame=0, lit=True):
 
 
 # ------------------------------------------------------------------ wood
-
-def picket(c, x, top, foot, tones=(5, 4, 4, 2), ramp=T):
-    """Four wide, round-headed."""
-    for i, t in enumerate(tones):
-        c.rect(x + i, top + (i in (0, 3)), x + i, foot, C(ramp, t))
-
-
-def fence(n, winter=False):
-    """One cell of picket fence. Which neighbours are fence too: N=1, E=2, S=4, W=8. Half a picket on the border: the neighbour has the other half.
-    What runs north goes away from us: one sees the top of its rail, nailed half way up the neighbour's post (so draw the back row first)."""
-    c, yy, xx = canvas(48, 48)
-    X, Y = 16, 16
-    for y in (5, 10):
-        for bit, x0, x1 in ((2, 8, 20), (8, -5, 8)):
-            if n & bit:
-                c.rect(X + x0, Y + y, X + x1, Y + y, C(T, 3)); c.rect(X + x0, Y + y + 1, X + x1, Y + y + 1, C(T, 1))
-    if n & 2:
-        picket(c, X + 14, Y + 4, Y + 14)
-    if n & 8:
-        picket(c, X - 2, Y + 4, Y + 14)
-    lay(c, picket, X + 6, Y + 2, Y + 14)
-    if n & 10 or not n:
-        for y in (5, 10):
-            c.dot(X + 7, Y + y, C(T, 1))
-    if winter:
-        snow(c, 0, 2)
-    if n & 1:                                                 # over this post's head and the neighbour's foot
-        c.rect(X + 7, Y - 10, X + 7, Y + 5, C(T, 5)); c.rect(X + 8, Y - 10, X + 8, Y + 5, C(T, 3))
-        if winter:
-            c.rect(X + 7, Y - 10, X + 7, Y + 3, C('snow', 5)); c.rect(X + 8, Y - 10, X + 8, Y + 3, C('snow', 3))
-        c.rect(X + 7, Y - 11, X + 8, Y - 11, C(T, 1)); c.rect(X + 7, Y + 6, X + 8, Y + 6, C(T, 1))
-        c.dot(X + 7, Y - 9, C(S, 3)); c.dot(X + 7, Y + 4, C(S, 3))
-        for y in (Y - 1, Y, Y + 1):
-            c.dot(X + 6, y, INK); c.dot(X + 9, y, INK)
-    rail = c.a & (yy < Y + 1) & (np.abs(xx - X - 7.5) < 1)    # bare over the neighbour's post: no line of its own there
-    ink(c)
-    c.c[(yy < Y - 1) & ~rail & c.a & (np.abs(xx - X - 7.5) < 3)] = -1
-    c.c[:, :X], c.c[:, X + 16:] = -1, -1
-    return done(c, X + 8, cut=(X, X + 15))
-
-
-def gate(shut, winter=False):
-    """It hangs between two halves of picket, so it stands in a run of fence as any cell does. A bell on it, because of the hen."""
-    c, yy, xx = canvas(48, 48)
-    X, Y = 16, 16
-    bell = lambda n, x, y: n.map(x, y, ['.y.', 'yYo', 'YYo'], {'y': C('flame', 3), 'Y': C('flame', 2), 'o': C('flame', 1)})
-    picket(c, X + 14, Y + 4, Y + 14); picket(c, X - 2, Y + 4, Y + 14)
-    def leaf(n):
-        for i in range(10):
-            x = X + 3 + i
-            n.rect(x, Y + 1 + (0, 0, 0, 1, 2)[int(abs(i - 4.5))], x, Y + 13, C(T, (5, 4, 2)[i % 3] - (i > 7)))
-        for y in (6, 11):
-            n.rect(X + 3, Y + y, X + 12, Y + y, C(T, 4)); n.rect(X + 3, Y + y + 1, X + 12, Y + y + 1, C(T, 1))
-        n.map(X + 6, Y + 3, ['k.k', 'kkk', '.k.'], {'k': C(T, 0)})
-    if shut:
-        lay(c, leaf)
-        lay(c, bell, X + 10, Y + 8)
-    else:                                                     # swung away from us: seen on its edge
-        lay(c, lambda n: (n.rect(X + 3, Y - 5, X + 4, Y + 12, C(T, 4)), n.rect(X + 5, Y - 6, X + 5, Y + 9, C(T, 2)), n.rect(X + 4, Y - 6, X + 4, Y - 6, C(T, 5))))
-        lay(c, bell, X + 6, Y - 2)
-    if winter:
-        snow(c, 0, 2)
-    ink(c)
-    c.c[:, :X], c.c[:, X + 16:] = -1, -1
-    return done(c, X + 8, cut=(X, X + 15))
-
 
 def signpost():
     """Two ways to go, and a robin who knows a third."""
@@ -512,27 +447,6 @@ def loaf(c, x, y, rx=4.6, ry=3.2):
         c.line(x + i, y - 2, x + i + 1, y, C('hair', 1))
 
 
-def crate_open(goods='eggs'):
-    """Eggs in straw: one of them is early. Or oranges: one of them is somebody's ball."""
-    c, yy, xx = canvas(28, 28)
-    crate_front(c, 6, 11)
-    egg = {'w': C(P, 5), 'v': C(P, 4), 'V': C(P, 2)}
-    if goods == 'eggs':
-        for x in (5, 15):
-            lay(c, lambda n: n.map(x, 6, ['.ww..', 'wwww.', 'wwwwv', 'wwwvv', 'wwvvV', '.vVV.'], egg))
-        lay(c, lambda n: n.map(9, 3, ['..yyy..', '.yyyyy.', '.ykykk.', '.yyoo..', '.yyyyy.', 'w.ww.ww', 'wwwwwwv', '.wwwwv.'], {'y': C('flame', 3), 'o': C('flame', 1), 'k': INK, **egg}))
-    else:
-        lay(c, ball, 10, 6, 2.6, 2.6, 'hair', (4, 3, 2, 1)); c.map(9, 3, ['ab.', '.c.'], {'a': C('leaf', 5), 'b': C('leaf', 4), 'c': C('leaf', 3)})
-        lay(c, lambda n: n.map(13, 2, TOY_BALL, {'w': C(P, 5), 'v': C(P, 3), 'r': C('red', 2), 'R': C('red', 1)}))
-        for x in (7.6, 13, 18.2):
-            lay(c, ball, x, 10, 2.6, 2.6, 'hair', (4, 3, 2, 1))
-    c.rect(6, 12, 19, 13, C('thatch', 4)); c.rect(6, 14, 19, 14, C('thatch', 2))
-    for x, y, t in ((5, 13, 4), (7, 11, 5), (9, 12, 5), (10, 13, 3), (12, 12, 5), (14, 13, 3), (15, 11, 5), (17, 12, 5), (18, 13, 3), (20, 12, 4), (8, 15, 4), (13, 15, 4), (17, 15, 3)):
-        c.dot(x, y, C('thatch', t))
-    ink(c)
-    return done(c, 13)
-
-
 def crates_stack():
     """Stacked by somebody in a hurry: "this way up" stands on its head."""
     c, yy, xx = canvas(30, 44)
@@ -577,19 +491,6 @@ def sacks():
         b = Cel(40, 36); bag(b, x, foot, rx, ry, tie, x == 26); ink(b); c.put(b, 0, 0)
     m = Cel(40, 36); m.map(27, 13, ['.gg..gg', '.gpgggp', '..gkgkg', '.gggggo', 'gggggg.'], {'g': C(S, 3), 'p': C('petal', 2), 'k': INK, 'o': C('petal', 1)}); ink(m); c.put(m, 0, 0)
     return done(c, 19)
-
-
-def basket():
-    """For a visit: a cloth, and more than one can eat."""
-    c, yy, xx = canvas(24, 26)
-    rod(c, arc(11, 13, 6, 180, 0), .8, 'thatch', 3)
-    loaf(c, 9, 13, 3.6, 2.8); ball(c, 14, 13, 2.4, 2.4, 'red', (4, 3, 2, 1)); c.dot(14, 11, C('leaf', 5))
-    m = (yy >= 14) & (yy <= 20) & (np.abs(xx - 11) <= 6.6 - (yy - 14) * .28)
-    c.fill(m, 'thatch', np.where((xx // 2 + yy) % 2 == 0, 4, 3) - (xx > 14) - (yy > 18))
-    c.fill(m & (yy == 14), 'thatch', 5); c.fill(m & (xx <= 5), 'thatch', 4)
-    c.map(12, 14, ['wrwrw', 'rwrwr', '.rwr.', '..r..'], {'w': C(P, 5), 'r': C('red', 2)})
-    ink(c)
-    return done(c, 11)
 
 
 def wheel(c, x, y, r):
@@ -912,46 +813,6 @@ def beehive():
     return done(c, cx)
 
 
-SCARE = '''
-.........kkkk............
-........kttttk...........
-.......kTTttttk.....kkk..
-.....kkkRRRRrrkkk..knnnk.
-....kTTTTTttttttsk.knenkk
-.....kkkOooooqkkk..knnnyk
-......kOooooooqk...knnnk.
-......kOkoookoqk...kNnk..
-......kooookooqk..kNnk...
-......kookkkkoqk..kyk....
-.......kqoooqqk...kyk....
-kkkkkkkkrRRRrrkkkkkkkkkkk
-4444444BBrRrrbb4444444443
-2222222BBBrrbbb2222222221
-y.y.kkkBBbbbbbnkkkkk.y.y.
-.y.y..kBbbYbbbnk....y.y..
-......kBBbbbbbnk.........
-......kBbYYbbbnk.........
-......kBbYYbbnnk.........
-......kBBbbYbbnk.........
-......kBbbbbbnnk.........
-......kknbnbnbkk.........
-.......kyk43kyk..........
-.........k43k............
-.........k43k............
-.........k43k............
-.........k43k............
-.........k43k............'''.split()
-
-
-def scarecrow():
-    """It scares nobody. The crow has asked twice whether it is warm enough."""
-    c, yy, xx = canvas(33, 36)
-    c.map(4, 4, SCARE, {'t': C('thatch', 4), 'T': C('thatch', 5), 's': C('thatch', 2), 'R': C('red', 3), 'r': C('red', 2), 'o': C('hair', 2), 'O': C('hair', 3), 'q': C('hair', 1), 'k': INK, 'n': C('lilac', 0), 'N': C('lilac', 1),
-                          'e': C(P, 5), 'y': C('thatch', 4), 'B': C('blue', 3), 'b': C('blue', 2), 'Y': C('flame', 2), '4': C(T, 4), '3': C(T, 2), '2': C(T, 3), '1': C(T, 1)} | {'n': C('blue', 1)})
-    ink(c)
-    return done(c, 15)
-
-
 def apples(c):
     """One has a lodger."""
     for x, y, r in ((9, 8, 2.7), (15, 8, 2.7), (6.8, 12, 2.5), (17.2, 12, 2.5), (12, 11.6, 3.1)):
@@ -1108,16 +969,6 @@ PIE = '''
 ..BBBBBBbb...'''.split()
 
 
-TOY_BALL = '''
-..wwr..
-.wwrrR.
-wwrrRww
-wrrrwwv
-rrRwwvv
-.Rwwvv.
-..wvv..'''.split()
-
-
 # ------------------------------------------------------------------ all of them
 
 def lamp(draw):
@@ -1133,16 +984,10 @@ def pieces():
     for name, draw in (('lamp_post', lamp_post), ('lamp_post_left', partial(lamp_post, left=True)), ('lamp_double', lamp_double),
                        ('lamp_wall', lamp_wall), ('lamp_wall_left', partial(lamp_wall, left=True)), ('lamp_ember', lamp_ember)):
         p[name], p[name + '_off'] = lamp(draw)
-    for n in range(16):
-        p['fence_%d' % n], p['fence_%d_snow' % n] = fence(n), fence(n, True)
-    p.update(gate_shut=gate(True), gate_open=gate(False), gate_shut_snow=gate(True, True), gate_open_snow=gate(False, True), signpost=signpost(), well=well(),
-             barrel=barrel(), barrel_open=barrel('open'), barrel_apples=barrel('apples'), crate=crate(),
-             stall_greens=stall_greens(), stall_fish=stall_fish(), stall_bread=stall_bread(), stall_cloth=stall_cloth(), stall_empty=stall_empty(),
-             stall_greens_2=stall_greens_2(), stall_fish_2=stall_fish_2(), stall_bread_2=stall_bread_2(), stall_cloth_2=stall_cloth_2(),
-             crate_open=crate_open(), crate_open_2=crate_open('oranges'), crates_stack=crates_stack(), sack=sack(), sacks=sacks(), basket=basket(), cart=cart(), handcart=handcart(), wheelbarrow=wheelbarrow(),
+    p.update(well=well(), stall_greens=stall_greens(), stall_fish=stall_fish(), stall_bread=stall_bread(), stall_cloth=stall_cloth(), stall_empty=stall_empty(),
+             stall_greens_2=stall_greens_2(), stall_fish_2=stall_fish_2(), stall_bread_2=stall_bread_2(), stall_cloth_2=stall_cloth_2(), handcart=handcart(), wheelbarrow=wheelbarrow(),
              woodpile=woodpile(), woodpile_snow=woodpile(True), chopping_block=chopping_block(), ladder=ladder(), bench=bench(), bench_wide=bench(True), table=table(),
-             notice_board=notice_board(), board_projects=board_projects(), board_wanted=board_wanted(), post_box=post_box(), flagpole=done([flagpole(f) for f in range(4)], 9), beehive=beehive(), scarecrow=scarecrow(),
-             chest=chest(), chest_open=chest(True))
+             notice_board=notice_board(), board_projects=board_projects(), board_wanted=board_wanted(), flagpole=done([flagpole(f) for f in range(4)], 9), beehive=beehive())
     return p
 
 
@@ -1154,7 +999,7 @@ WINTER = dict(lamp_post=-1, lamp_post_off=-1, lamp_post_left=-1, lamp_post_left_
 
 if __name__ == '__main__':
     folder = sys.argv[1] if len(sys.argv) > 1 else WORLD
-    p = {**pieces(), **yard.pieces(), **harbour.pieces()}
+    p = {**pieces(), **yard.pieces(), **harbour.pieces(), **village.pieces()}
     p.update({name + '_snow': snowed(p[name], sink) for name, sink in WINTER.items()})
     pack('things', p, folder)
     print(len(p), 'pieces')

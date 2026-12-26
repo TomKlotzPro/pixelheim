@@ -246,42 +246,11 @@ def bunting():
 # ------------------------------------------------------------------ flowers and vegetables
 
 TULIP = ['.o.O.', 'ooOOP', 'oOOOP', 'oOOPP', '.OPP.']
-STAR = ['.o.o.', 'ooOoo', '.OyO.', 'ooOoo', '.o.o.']
-SUN = ['..o.o..', '.ooOoo.', 'oo212oO', '.o111O.', 'oO121OO', '.OOoOO.', '..O.O..']
-BACK = ['..o.o..', '.oOoOo.', 'oOgggOO', '.oggGO.', 'OOgGGOO', '.OOOOO.', '..O.O..']
-
-
 def mound(c, cx, foot, rx, ry):
     ball(c, cx, foot - ry * .4, rx, ry, 'leaf', (5, 4, 3, 2))
     c.c[foot + 1:], c.c = -1, c.c
     for k, x in enumerate(range(int(cx - rx) + 1, int(cx + rx) - 1, 3)):
         c.map(x, foot - 3 - (k * 2) % 4, ['d..', 'dd.', '.d.'] if k % 2 else ['..c', '.cc', '.c.'], LEAF)
-
-
-def stones_row(c, x0, x1, y):
-    """Round stones that keep a bed together."""
-    for a, b, h, t in ((x0, x0 + 4, 4, 4), (x0 + 6, x0 + 9, 3, 3), (x0 + 11, x1 - 1, 4, 3)):
-        lay(c, ball, (a + b) / 2, y - h / 2 + .5, (b - a) / 2 + .4, h / 2 + .2, S, (min(5, t + 1), t, t - 1, t - 2))
-
-
-def flowerbed(kind):
-    c, yy, xx = canvas(28, 30)
-    g = 24
-    lay(c, mound, 13.5, g - 2, 7.6, 5)
-    if kind == 'red':
-        look = key(red='.PO.o'), {'o': C('petal', 4), 'O': C('petal', 3), 'P': C('petal', 2)}
-        for x, y, i in ((12, 9, 0), (7, 12, 1), (16, 12, 0), (11, 15, 0)):
-            c.rect(x + 2, y + 5, x + 2, g - 5, C('leaf', 4)); lay(c, lambda n: n.map(x, y, TULIP, look[i]))
-    if kind == 'blue':
-        for x, y, i in ((8, 10, 0), (14, 9, 1), (6, 15, 1), (16, 14, 0), (11, 14, 0)):
-            lay(c, lambda n: n.map(x, y, STAR, {'o': C('blue', 3 - i), 'O': C('blue', 2 - i), 'y': C('flame', 3)}))
-    if kind == 'yellow':                                      # they all look at the sun, but one
-        for x, y, m in ((5, 9, SUN), (14, 7, BACK), (10, 14, SUN)):
-            c.rect(x + 3, y + 7, x + 3, g - 4, C('leaf', 4))
-            lay(c, lambda n: n.map(x, y, m, {'o': C('flame', 3), 'O': C('flame', 2), '1': C(T, 1), '2': C(T, 2), 'g': C('leaf', 5), 'G': C('leaf', 3)}))
-    lay(c, stones_row, 6, 22, g - 1)
-    ink(c)
-    return done(c, 13.5)
 
 
 def planter(kind=1):
@@ -329,41 +298,6 @@ def pot(which):
         c.map(cx - 2, g - 4, ['k.k', '...', 'kkk'], {'k': C('tile', 1)})
     ink(c)
     return done(c, cx)
-
-
-def kitchen_garden(age, mole=False):
-    """One bed, one cell: sown, up, half grown, ready."""
-    c, yy, xx = canvas(28, 34)
-    x0, x1, y0, g = 6, 21, 14, 28
-    c.rect(x0, y0, x1, g, C('earth', 1))
-    for y in (y0 + 3, y0 + 7, y0 + 11):
-        for x in range(x0, x1 + 1):
-            c.dot(x, y + (x // 5) % 2, C('earth', 0)); c.dot(x, y - 1 + (x // 5) % 2, C('earth', 2))
-    c.rect(x0, y0, x1, y0 + 1, C(T, 3)); c.rect(x0, y0, x1, y0, C(T, 5)); c.rect(x0, y0 + 2, x1, y0 + 2, C('earth', 0))
-    if age == 1:
-        lay(c, lambda n: n.map(7, 11, ['www', 'wow', 'wow', '.1.', '.1.', '.1.'], {'w': C(P, 5), 'o': C('hair', 2), '1': C(T, 3)}))
-    if mole:                                                  # someone disagrees with the plan
-        ball(c, 15, 23, 4, 2.6, 'earth', (4, 3, 2, 1))
-        lay(c, lambda n: n.map(11, 16, ['..NNn...', '.NNnnnn.', '.wknwkn.', 'NwwpwwnN'.replace('N', 'n'), 'nnpPpnnx', 'pp.nn.pp', 'pp....pp'], {'N': C(S, 3), 'n': C(S, 2), 'x': C(S, 1), 'w': C(P, 5), 'k': INK, 'p': C('petal', 3), 'P': C('petal', 4)}))
-    if age == 2:
-        for k, (x, y) in enumerate(((7, 17), (12, 17), (17, 17), (7, 22), (12, 22), (17, 22))):
-            c.map(x, y, (['a.b', '.b.', '.c.'], ['.ab', 'ab.', '.c.'], ['ab.', '.bb', '.c.'])[(k * 2 + k // 3) % 3], LEAF)
-    if age == 3:
-        for k, (x, y) in enumerate(((6, 13), (12, 12), (17, 13), (8, 18), (14, 18))):
-            lay(c, lambda n: n.map(x, y, ['.a.b.', 'abcba', '.bcb.', '..d..'] if k % 2 else ['ab.b', 'babc', '.bcd', '.dd.'], LEAF))
-    if age == 4:
-        def cabbage(n, x, y, r):
-            ball(n, x, y, r + .4, r, 'leaf', (6, 5, 4, 3)); n.line(x, y - r + 1, x - 1, y + r - 1, C('leaf', 3)); n.line(x, y + 1, x + r - 1, y, C('leaf', 3))
-        lay(c, cabbage, 9, 16, 3.2)
-        for x in (15, 19):
-            c.map(x - 1, 11, ['a.b', 'bab', '.b.', '.c.'], LEAF); c.map(x - 1, 15, ['OOo', '.o.'], {'O': C('hair', 3), 'o': C('hair', 2)})
-        lay(c, cabbage, 17.5, 22, 3.4)
-        c.map(7, 21, ['e....', '.vv.e', 'vVVve', 'wwwww'], {'v': C('petal', 2), 'V': C('petal', 1), 'w': C(P, 4), 'e': C(P, 5)})
-    c.rect(x0, g - 2, x1, g, C(T, 3)); c.rect(x0, g - 2, x1, g - 2, C(T, 5)); c.rect(x0, g, x1, g, C(T, 1))
-    for x, t in ((x0, 5), (x1 - 1, 4)):
-        c.rect(x, g - 4, x + 1, g, C(T, t)); c.rect(x + 1, g - 3, x + 1, g, C(T, t - 3))
-    ink(c)
-    return done(c, 13.5)
 
 
 # ------------------------------------------------------------------ toys and tools
@@ -777,10 +711,5 @@ def pieces():
              bucket=bucket(), broom=broom(), anvil=anvil(), grindstone=grindstone(), cauldron=cauldron(), milk_churn=milk_churn(), well_small=well_small(), fountain=done([fountain(f) for f in range(6)], 35),
              trough=trough(), pouch=pouch(), letter=letter(), shrine=shrine(), statue=statue())
     for n in (1, 2, 3):
-        p['washing_%d' % n], p['pot_%d' % n], p['grave_%d' % n] = washing(n), pot(n), grave(n)
-    for n in (1, 2, 3, 4):
-        p['kitchen_garden_%d' % n] = kitchen_garden(n)
-    p['kitchen_garden_1_2'] = kitchen_garden(1, True)
-    for kind in ('red', 'blue', 'yellow'):
-        p['flowerbed_' + kind] = flowerbed(kind)
+        p['pot_%d' % n], p['grave_%d' % n] = pot(n), grave(n)
     return p

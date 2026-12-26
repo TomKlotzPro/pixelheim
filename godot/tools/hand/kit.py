@@ -96,6 +96,8 @@ PAINTBOX = {
     'ember':   ['4a1a38', '6e2039', '982a3a', 'c13f38', 'e3673f', 'fba465'],
     # wood the sea and the rain have washed grey (things_harbour.py)
     'drift':   ['33283f', '55434d', '7a665f', 'a08a74', 'c5b18f', 'e6d8b6'],
+    # the village's wood: years of weather, no orange left in it (things_village.py)
+    'oak':     ['34223a', '52363e', '735046', '967054', 'ba966e', 'ddc294'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}
