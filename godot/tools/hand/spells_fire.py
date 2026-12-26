@@ -163,14 +163,15 @@ ARROW = [
     '.kiik.',
     '.kijk.',
     'kiijjk',
-    'kijjjk',
+    'kikkjk',
     'kkwskk',
-    '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.',
+    '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.', '.kwsk.',
     'kfwsgk',
     'kfwsgk',
     'kfwsgk',
     'kfwsgk',
-    'kkkkkk',
+    'kfkkgk',
+    'kk..kk',
 ]
 WOOD = {'k': C('ink', 0), 'i': C('iron', 5), 'j': C('iron', 3), 'w': C('timber', 4), 's': C('timber', 2), 'f': C('linen', 5), 'g': C('linen', 3)}
 
@@ -181,11 +182,11 @@ def fire_arrow():
     for i in range(6):
         t, cel = i / 6, Cel(16, 24)
         burn(cel, [
-            (curve((x - .5, 6), (x - 6.4 + wave(t, .1, .8), 9), (x - 3 + wave(t, .35, 1.4), 14), (x - 4 + wave(t, .5, 1.8), 20.5 + wave(t, .2, 1.8))), [3.6, 3.4, 2, .7]),
-            (curve((x + .5, 6), (x + 6.4 + wave(t, .6, .8), 9), (x + 3 + wave(t, .85, 1.4), 14), (x + 4 + wave(t, .0, 1.8), 20 + wave(t, .7, 1.8))), [3.6, 3.4, 2, .7]),
+            (curve((x - .5, 7), (x - 5 + wave(t, .1, .6), 8.5), (x - 3.4 + wave(t, .35, 1), 13), (x - 4 + wave(t, .5, 1.4), 17 + wave(t, .2, 2))), [2.9, 2.7, 1.7, .7]),
+            (curve((x + .5, 7), (x + 5 + wave(t, .6, .6), 8.5), (x + 3.4 + wave(t, .85, 1), 13), (x + 4 + wave(t, .0, 1.4), 17 + wave(t, .7, 2))), [2.9, 2.7, 1.7, .7]),
         ], FIRE[:4])
         cel.map(5, 1, ARROW, WOOD)
-        burn(cel, [(curve((x, 8), (x + wave(t, .5, 1), 10), (x + wave(t, .8, 1.8), 13 + wave(t, .4))), [2.4, 2, .7])], FIRE[1:], (1, .74, .5, .3))
+        burn(cel, [(curve((x, 8), (x + wave(t, .5, .8), 9.5), (x + wave(t, .8, 1.4), 12 + wave(t, .4, .8))), [2, 1.7, .7])], FIRE[2:], (1, .7, .45), (1, .8, .6))
         frames.append(cel)
     return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [8, 8]}
 
@@ -197,7 +198,7 @@ def fire_burst():
     # the frame it is dead at; where its small second tip points
     rags = [
         ([(25, 34), (43, 37), (46, 23), (36, 18)], [(37, 29), (48, 21), (34, 15), (42, 4)], [8, 6.6, 4, .8], 4.4, 7.7, (-6, -9)),
-        ([(21, 32), (9, 21), (19, 0), (32, 7), (29, 15)], [(24, 22), (8, 17), (22, 11), (29, 7), (20, -2)], [9.5, 8.4, 6.2, 3.6, .8], 5.4, 9.1, (9, -8)),
+        ([(21, 32), (9, 21), (19, 0), (32, 7), (29, 15)], [(27, 24), (12, 21), (17, 9), (31, 11), (21, -2)], [9.5, 8.4, 6.2, 3.6, .8], 5.2, 9.1, (9, -9)),
         ([(20, 36), (3, 40), (0, 24), (10, 20)], [(9, 33), (-1, 27), (11, 21), (4, 11)], [7.4, 5.8, 3.4, .8], 3.8, 6.9, (5, -8)),
         ([(25, 39), (34, 46), (43, 41)], [(35, 42), (43, 44), (45, 35)], [4.6, 3.4, .8], 2.6, 5.4, None),
         ([(15, 38), (9, 45), (4, 42)], [(10, 43), (3, 44), (2, 37)], [3.8, 2.8, .8], 2.2, 4.7, None),
@@ -219,13 +220,13 @@ def fire_burst():
             u = np.clip((i - 1) / (dead - 1), 0, 1)
             if u >= 1:
                 continue
-            go = ease(u * 1.3)
+            go = ease(u * 1.6)
             path = curve(*[np.array(a) + (np.array(b) - a) * go for a, b in zip(there, gone)])
             dying = np.interp(np.linspace(0, 1, len(radii)), (0, .3, .66, 1), (.36, 1, .6, .12)) * size
             thick = (np.array(radii) * (1 - go) + dying * go) * (1 - .5 * max(0, u - .35))
             depth = np.minimum(deep(cel, path, np.maximum(thick, .6)), -eaten)
-            if fork and u > .15:
-                root = path[17]
+            if fork and u > .15 and i > 3:
+                root = path[15]
                 depth = np.maximum(depth, deep(cel, curve(root, root + np.array(fork) * (.2, .6), root + np.array(fork) * (1, 1 + .3 * u)), [thick[1] * .7, thick[1] * .45, .6]))
             if u > .55:  # eaten from below, as embers are
                 bx, by = path[14]
@@ -302,73 +303,64 @@ def light_ring():
     return {'frames': frames, 'fps': 14, 'loop': True, 'glow': False, 'at': [12, 8]}
 
 
-DART = [
-    '....bb....', '....cc....', '...bddb...', '...cwwc...', '..bdwwdb..', '..cwwwwc..', '.bdwwwwdb.', '.bdwwwwdb.', '..cwwwwc..', '..bdwwdb..',
-    '...cwwc...', '...bddb...', '...bddb...', '....cc....', '....cc....', '....bb....', '....bb....', '....aa....', '....aa....']
-
-
 def spark():
-    """A dart of light, all points, and what it sheds on either side as it goes."""
-    key = {k: C(*ARCANE[j]) for j, k in enumerate('abcdw')}
-    frames = []
+    """The staff's own bolt: a white-hot point, and three wisps of violet it draws behind it."""
+    frames, x = [], 7.5
     for i in range(6):
-        cel = Cel(16, 24)
-        for side, lag in ((0, 0), (1, 3)):
-            j = (i + lag) % 6
-            left, top = (3 - j // 2) if not side else (11 + j // 2), 7 + 2 * j
-            for y in range((3, 4, 4, 3, 2, 1)[j]):
-                cel.rect(left, top + y, left + 1, top + y, key['dccbba'[min(5, j + (y > 1))]])
-        cel.map(3, 1, DART[:len(DART) - (0, 1, 2, 0, 2, 1)[i]], key)
-        frames.append(cel)
-    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [8, 8]}
+        t, cel = i / 6, Cel(16, 20)
+        burn(cel, [
+            (curve((x - 1.5, 6), (x - 5.2 + wave(t, .1, .8), 8.5), (x - 3.4 + wave(t, .35, 1.2), 14 + wave(t, .2, 1.4))), [2.2, 1.8, .7]),
+            (curve((x + 1.5, 6), (x + 5.2 + wave(t, .6, .8), 8.5), (x + 3.4 + wave(t, .85, 1.2), 14 + wave(t, .7, 1.4))), [2.2, 1.8, .7]),
+            (curve((x, .8), (x, 5), (x + wave(t, 0, 2), 11), (x + wave(t, .25, 2), 18.6)), [.8, 3.9, 3, 1.7, .7]),
+        ], ARCANE[1:4])
+        bands(cel, deep(cel, curve((x, 2), (x, 6), (x + wave(t, .1, .8), 10.5)), [.7, 2.1, .7]), ARCANE[3:], (0, .6))
+        frames.append(clean(cel))
+    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [8, 6]}
 
 
 def thunder():
-    """One trunk and two arms, all elbows, that fall on the foe; its light runs along the ground, then small arcs crawl over who was struck."""
-    n, frames = 8, []
+    """One trunk and two arms, all elbows, that fall on the foe; its light jumps away along the ground, and where it struck a few sparks drop and a wisp of smoke goes up."""
+    n, frames, foot = 8, [], 43
     trunk = [(30, -1), (19, 13), (25.5, 14.5), (15, 28), (22.5, 28.5), (19.5, 42)]
     again = [(20, -1), (26, 10), (18, 13), (24, 25), (16, 28), (19, 42)]
     arms = [[(25, 15), (32, 19), (31, 24), (37, 31)], [(16, 27), (9, 30), (10, 34), (4, 38)]]
-    # the arcs that crawl on the ground, then over the body, frame by frame
-    crawl = {
-        1: [[(25, 44), (30, 41), (32, 44), (37, 42)], [(14, 44), (10, 45), (7, 41), (2, 44)]],
-        2: [[(26, 43), (31, 45), (33, 41), (37, 43)], [(13, 44), (9, 41), (6, 45), (2, 42)]],
-        3: [[(8, 42), (11, 36), (13, 40), (17, 34)], [(28, 45), (32, 41), (36, 44)]],
-        4: [[(10, 35), (14, 38), (15, 31), (19, 33)], [(24, 43), (28, 37), (31, 40)]],
-        5: [[(21, 37), (25, 31), (27, 35), (32, 29)], [(10, 42), (13, 37)]],
-        6: [[(24, 30), (28, 33), (30, 26)]],
-        7: [[(29, 28), (31, 24)]],
-    }
+    # the arcs that jump away over the ground, frame by frame: from, to, how high
+    jumps = {1: [(13, 2, 4), (26, 37, 5)], 2: [(16, 5, 7), (22, 32, 5)], 3: [(9, 1, 5), (28, 38, 6)], 4: [(33, 38, 3)]}
+    sparks = [(-13, 12), (-6, 19), (7, 16), (15, 10)]
 
-    def bolt(way, wide, foot):
-        r = np.linspace(wide, foot, len(way))
+    def bolt(way, wide, end):
+        r = np.linspace(wide, end, len(way))
         return np.max([deep(cel, curve(a, b), [r[k], r[k + 1]]) for k, (a, b) in enumerate(zip(way, way[1:]))], 0)
 
-    def thread(way, core=1, edge=0):
+    def thread(way, core):
         """A thin arc: two pixels of light and one of violet round them."""
         one = Cel(cel.w, cel.h)
         for (x0, y0), (x1, y1) in zip(way, way[1:]):
             one.line(x0, y0, x1, y1, 0)
         two = one.a | move(one.a, 1, 0)
-        cel.fill(grow(two), *STORM[edge])
+        cel.fill(grow(two), *STORM[0])
         cel.fill(two, *STORM[core])
 
     for i in range(n):
         cel = Cel(40, 48)
+        if i > 2:
+            u = (i - 3) / (n - 3)
+            wisp = deep(cel, lick(19.5, 41 - 9 * u, 9 + 12 * u, 2.6, .5 * u, .1), np.array([.7, 1.9, 1.6, .9]) * (1 - .45 * u), .3 * u)
+            bands(cel, wisp, SMOKE[1:], (0, .9))
+        for arm in arms if i < 2 else []:
+            thread(arm if i else arm[:3], 1 + i)
+        for a, b, high in jumps.get(i, []):
+            thread(curve((a, foot + 1), (a + (b - a) * .3, foot - high * 1.7), (b, foot + 1))[::6], 2 if i < 3 else 1)
         if i < 2:
-            for arm in arms:
-                thread(arm if i else arm[:3], 2 - (i == 0))
-        for way in crawl.get(i, []):
-            thread(way, (2, 2, 2, 2, 2, 1, 1, 1)[i])
-        if i < 2:
-            flash = np.max([ball(cel, *b) for b in ([(19.5, 41.5, 4.6), (15, 43, 3), (24, 43, 3)], [(19.5, 40.5, 5.6), (13, 42.5, 4), (26, 42.5, 4), (20, 43, 4)])[i]], 0)
+            flash = np.maximum(ball(cel, 19.5, 41.5, (4.2, 5.4)[i]), deep(cel, curve((9 - 3 * i, foot + .5), (30 + 3 * i, foot + .5)), [.8, (2.4, 3.6)[i], .8]))
             bands(cel, np.maximum(bolt(trunk, (1.9, 2.6)[i], (2.8, 3.4)[i]), flash), STORM, (0, .8, 1.5, 2))
         elif i == 2:
             thread(again, 3)
-        elif i == 3:
-            for a, b in ((0, 1), (2, 3), (4, 5)):
-                p, q = np.array(again[a]), np.array(again[b])
-                thread([p + (q - p) * .3, p + (q - p) * .85], 1)
+        for k, (dx, up) in enumerate(sparks if i > 1 else []):
+            u = (i - 1.2) / (5 + k % 2)
+            if u < 1:
+                px, py = round(19 + dx * u ** .8), round(foot - 1 - 4 * up * u * (1 - u))
+                cel.rect(px, py, px + 1, py + 1, C(*(STORM[1] if u < .45 else LIGHT[1] if u < .75 else LIGHT[0])))
         frames.append(cel)
     return {'frames': frames, 'fps': 20, 'glow': False, 'at': [20, 34]}
 
