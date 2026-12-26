@@ -230,8 +230,8 @@ func test_the_fen_drawn() -> void:
 	# Each stilt hut over a pool of the fen's own water, its row and the one
 	# behind, not its shallows (PIX-557: the pool drawn in its picture was too
 	# faint to see); every cell its raised house stands over blocked, never
-	# waded (its review: a hero there was lost behind it); and at night a
-	# small light under its window, one a hut.
+	# waded (its review: a hero there was lost behind it); and at night one
+	# small light before it, its window's or its lantern's.
 	for hut: Vector2i in laid["huts"]:
 		for cell in MireDressing.hut_cells(hut):
 			assert_true(map.covered.has(cell), "blocked under the hut at %s" % cell)
@@ -241,8 +241,9 @@ func test_the_fen_drawn() -> void:
 				continue
 			assert_eq(String(look[cell]), "water", "the hut's pool at %s" % cell)
 			assert_eq(roundi(view.kept.water_image.get_pixelv(cell).a * 255.0) / PunyTerrain.TONE_BIT, PunyTerrain.WATER_MIRE, "the mire's own water at %s" % cell)
-	var windows := view.props.find_children("*", "PointLight2D", true, false).filter(func(light: Node) -> bool: return light.get_meta("tint") == Lights.WINDOW)
-	assert_eq(windows.size(), laid["huts"].size(), "a light under each hut's window")
+		var before := Rect2((hut - Vector2i(1, MireDressing.HUT_DEEP)) * MapView.TILE, Vector2(MireDressing.HUT_WIDE + 2, MireDressing.HUT_DEEP + 3) * MapView.TILE)
+		var lights := view.props.find_children("*", "PointLight2D", true, false).filter(func(light: Node2D) -> bool: return light.get_meta("tint") in [Lights.WINDOW, Lights.LAMP] and before.has_point(light.position))
+		assert_eq(lights.size(), 1, "one light before the hut at %s" % hut)
 	# Never waded on a way, a walk's planks nor the fen's own pools, which
 	# keep the mire's water.
 	for cell: Vector2i in map.grid:
