@@ -226,19 +226,24 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 ## How the lamp on `cell` looks (LampArt.LOOKS, PIX-524): hung on a house's
 ## wall (Yards' corner lamps), on a bracket; at the town square's corners
 ## (Yards.SQUARE_LAMPS) from the Town age, a lantern either side; elsewhere
-## the street lamp. A lamp on a wall looks away from its house, and those
-## either side of a road at one another.
+## the street lamp. A lamp on a wall looks away from its house, those either
+## side of a road at one another, and two at a door, a step apart, away
+## from it.
 static func look_of(view: MapView, cell: Vector2i) -> String:
 	if on_wall(view, cell):
 		return "bracket" if on_wall(view, cell + Vector2i.LEFT) else "bracket_left"
 	if view.data.id == "town" and cell in Yards.SQUARE_LAMPS and GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE:
 		return "double"
-	return "post_left" if _way_by(view, cell, Vector2i.LEFT) and not _way_by(view, cell, Vector2i.RIGHT) else "post"
+	if view.data.tile_at(cell + Vector2i.RIGHT * 2) == "lamp":
+		return "post_left"
+	var way_left := _way_by(view, cell, Vector2i.LEFT) and not _way_by(view, cell, Vector2i.RIGHT)
+	return "post_left" if way_left and view.data.tile_at(cell + Vector2i.LEFT * 2) != "lamp" else "post"
 
 
-## Whether a road runs by `cell` on its `side`, within two cells.
+## Whether a road runs by `cell` on its `side`: within two cells, or a
+## square's corner past it.
 static func _way_by(view: MapView, cell: Vector2i, side: Vector2i) -> bool:
-	return Hamlet.is_way(view.data.id, view.data.tile_at(cell + side)) or Hamlet.is_way(view.data.id, view.data.tile_at(cell + side * 2))
+	return [side, side * 2, side + Vector2i.UP].any(func(off: Vector2i) -> bool: return Hamlet.is_way(view.data.id, view.data.tile_at(cell + off)))
 
 
 ## Whether `cell` is a house's: its roof, or its front's walls and door.

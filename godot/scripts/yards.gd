@@ -91,7 +91,7 @@ const PIECES := [
 	{"art": "chopping_block", "cell": Vector2i(62, 5), "by": UPPER, "age": 1},
 	{"art": "barrel", "cell": Vector2i(28, 18), "by": VEX, "age": 1},
 	{"art": "barrel_open", "cell": Vector2i(63, 18), "by": FORGE, "age": 1},
-	{"art": "chopping_block", "cell": Vector2i(3, 24), "by": LANE_WEST, "age": 1},
+	{"art": "chopping_block", "cell": Vector2i(3, 23), "by": LANE_WEST, "age": 1},
 	{"art": "barrel_apples", "cell": Vector2i(28, 24), "by": LANE_EAST, "age": 1},
 	{"art": "scarecrow", "cell": Vector2i(81, 14), "age": 1},
 	# The Village: washing out on the lawns, gardens dug, stock laid in.
@@ -141,6 +141,8 @@ const PIECES := [
 	{"lamp": true, "cell": Vector2i(51, 18), "wall": true, "by": FORGE, "age": 3},
 	{"tile": HAY, "cell": Vector2i(73, 10), "by": FARM, "age": 3},
 	{"art": "chopping_block", "cell": Vector2i(62, 22), "by": LAWN, "age": 3},
+	# Pip's kite, where the wind left it.
+	{"art": "kite", "cell": Vector2i(59, 23), "roof": true, "by": LAWN, "age": 3},
 	# The City: dressed for the whole Reach to see.
 	{"art": "lamp_wall", "cell": Vector2i(39, 19), "wall": true, "by": HALL, "age": 4},
 	{"art": "lamp_wall", "cell": Vector2i(41, 19), "wall": true, "by": HALL, "age": 4},

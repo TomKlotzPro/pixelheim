@@ -84,6 +84,10 @@ const FIRE_BEFORE := 4
 ## The pieces that are our own things, by kind: the works board, the bounty
 ## board with its wanted poster, and the post box.
 const THINGS := {"board": "board_projects", "wanted": "board_wanted", "post": "post_box"}
+## A board is wider than its cell and the post box stands in the next one: the
+## boards a step in towards the hall's door, the box a step out, none hides
+## another.
+const STEPS := {"board_projects": 4, "board_wanted": -4, "post_box": 4}
 ## The pieces HamletArt draws, by kind.
 const DRAWN := {"post_house": "post_house", "fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## A burning house lights the ground as a few soft pools (PIX-285): one for
@@ -922,9 +926,9 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dictionary, foot: Rect2) -> void:
 	if THINGS.has(piece["kind"]):
 		var thing: String = THINGS["wanted" if piece.get("wanted", false) else piece["kind"]]
-		var at := Vector2(TILE / 2.0, TILE - foot.end.y)
+		var at := Vector2(TILE / 2.0 + STEPS[thing], TILE - foot.end.y)
 		PropsLayer.stand_thing(root, thing, at)
-		ShadowsLayer.cast_art(view, thing, Vector2(cell * TILE) + Vector2(TILE * (1 - HamletArt.cells_wide(thing)) / 2.0, TILE))
+		ShadowsLayer.cast_art(view, thing, Vector2(cell * TILE) + Vector2(TILE * (1 - HamletArt.cells_wide(thing)) / 2.0 + STEPS[thing], TILE))
 		if piece["kind"] == "post":
 			view.post_box = PatchesLayer.add_post(root, at)
 			view.show_post_box()

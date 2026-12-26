@@ -1490,8 +1490,9 @@ func _bare_cells() -> Dictionary:
 		if chest.get("mark", "") == "oak":
 			cells.append(at + Vector2i.UP)
 		# A find in a clearing has no crown over it, as a camp's fire hasn't
-		# (Tomas's basket, in the thick of the Deepwood).
-		for side: Vector2i in CampsLayer.CLEARING if chest.get("clearing", false) else []:
+		# (Tomas's basket, in the thick of the Deepwood), nor any chest a
+		# crown before it.
+		for side: Vector2i in CampsLayer.CLEARING if chest.get("clearing", false) else [Vector2i.DOWN]:
 			cells.append(at + side)
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
