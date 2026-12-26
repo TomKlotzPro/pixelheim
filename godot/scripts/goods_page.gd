@@ -167,6 +167,11 @@ func icon_of(item_id: String) -> Texture2D:
 	return art(OWN_ICONS[item_id]) if OWN_ICONS.has(item_id) else ItemIcons.texture(item_id)
 
 
+## The same thing large, for the stamp of the chosen one.
+func large_of(item_id: String) -> Texture2D:
+	return art(OWN_ICONS[item_id]) if OWN_ICONS.has(item_id) else ItemIcons.large(item_id)
+
+
 ## `text` written on `on` as `mark` has it, `by` art pixels further: at the
 ## first of its sizes that keeps to its box, ending in an ellipsis past the
 ## last. `span` says where it came to.
@@ -500,7 +505,8 @@ func show_card(says: Dictionary) -> void:
 		else:
 			on.add_child(stamp("shared/stamp_" + (rarity if rarity in ["fine", "epic"] else "common"), m["stamp"][0], m["stamp"][1]))
 			on.add_child(stamp("shared/picture_" + String(says["kind"]), m["stamp"][0], m["stamp"][1]))
-			on.add_child(icon(says["icon"], float(m["icon"][0]), float(m["icon"][1])))
+			var picture: Texture2D = says["icon"]
+			on.add_child(Book.drawn(picture, Vector2(m["icon"][0], m["icon"][1]) - (picture.get_size() / 2.0).round()))
 		if String(says.get("worth", "")) != "":
 			var worth := word(on, m["worth"], String(says["worth"]), LIT, true, Vector2(2.5, 0))
 			on.add_child(stamp("shared/coin_small", span(worth).x + float(m["coin"][0]), m["coin"][1]))

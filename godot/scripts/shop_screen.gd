@@ -1002,7 +1002,7 @@ func _card(row: Dictionary) -> Dictionary:
 	if not _paired():
 		piece = GameState.pack.gear_by_uid(row["key"])
 	var out := {
-		"name": row["label"], "icon": art("shop/junk") if row.has("lot") else icon_of(item_id), "kind": item.get("category", "misc"),
+		"name": row["label"], "icon": art("shop/junk") if row.has("lot") else large_of(item_id), "kind": item.get("category", "misc"),
 		"rarity": String(piece.get("rarity", "common")), "enabled": row["enabled"], "verb": _verb(row),
 	}
 	var numbers: Array[Dictionary] = []

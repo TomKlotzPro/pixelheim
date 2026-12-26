@@ -16,12 +16,47 @@ class_name ItemIcons
 ## paid pack's file as items do. A castable one keeps to a theme: its strips
 ## and its sound go by it.
 
+## Ours (tools/hand/icons.py): the small ones and the large on a sheet each,
+## and where each lies; and what plays over a fight (tools/hand/spells.py).
+const OURS := "res://assets/ui/icons/"
+const LARGE := 28
+const SPELLS := "res://assets/world/spells"
 const MAP := "res://assets/puny/icons.json"
 const FREE := "res://assets/puny/icons/"
 const PRIVATE := "res://assets/puny/shade/"
 
 static var _doc := {}
+static var _ours := {}
+static var _spells := {}
 static var _cache := {}
+
+
+## `name` of `group` (items, large, skills, stats, screens, ailments, hoard)
+## as our own hand drew it, or null.
+static func _drawn(group: String, name: String) -> Texture2D:
+	var key := "ours:%s:%s" % [group, name]
+	if _cache.has(key):
+		return _cache[key]
+	if _ours.is_empty():
+		_ours = JSON.parse_string(FileAccess.get_file_as_string(OURS + "icons.json"))
+	var cell: Array = _ours.get(group, {}).get(name, [])
+	if cell.is_empty():
+		return null
+	var side := LARGE if group == "large" else 16
+	var icon := AtlasTexture.new()
+	icon.atlas = load(OURS + ("large.png" if group == "large" else "small.png"))
+	icon.region = Rect2(cell[0] * side, cell[1] * side, side, side)
+	_cache[key] = icon
+	return icon
+
+
+## A fight's strip as our own hand drew it: its place on the sheet, its pace,
+## the point of its frame that stands on a fighter, whether it is light
+## ({} for none).
+static func spell(name: String) -> Dictionary:
+	if _spells.is_empty():
+		_spells = JSON.parse_string(FileAccess.get_file_as_string(SPELLS + ".json"))
+	return _spells.get(name, {})
 
 
 static func _data() -> Dictionary:
@@ -53,34 +88,49 @@ static func resolve(src: String) -> Dictionary:
 
 ## An item's icon, 16x16, or null (none mapped).
 static func texture(item_id: String) -> Texture2D:
-	return _texture(source(item_id))
+	var ours := _drawn("items", item_id)
+	return ours if ours != null else _texture(source(item_id))
+
+
+## The same thing large, 28x28, for the stamp of the chosen one: its icon
+## when it isn't drawn large.
+static func large(item_id: String) -> Texture2D:
+	var ours := _drawn("large", item_id)
+	return ours if ours != null else texture(item_id)
 
 
 ## The mark over the hero for an ailment (poison, burn, stun), or null.
 static func ailment(kind: String) -> Texture2D:
-	return _texture(_data()["ailments"].get(kind, ""))
+	var ours := _drawn("ailments", kind)
+	return ours if ours != null else _texture(_data()["ailments"].get(kind, ""))
 
 
 ## A screen's icon in the dock's menu (PIX-388: "inventory", "map"...), or
 ## null (none mapped).
 static func screen(screen_id: String) -> Texture2D:
-	return _texture(_data().get("screens", {}).get(screen_id, ""))
+	var ours := _drawn("screens", screen_id)
+	return ours if ours != null else _texture(_data().get("screens", {}).get(screen_id, ""))
 
 
 ## One of the Hollow King's things (features/kings_count), or null.
 static func hoard(thing: String) -> Texture2D:
-	return _texture(_data()["hoard"].get(thing, ""))
+	var ours := _drawn("hoard", thing)
+	return ours if ours != null else _texture(_data()["hoard"].get(thing, ""))
 
 
 ## A stat's icon on hero creation (PIX-391: maxHp, mana, energy, strength,
 ## intelligence, dexterity, defense) and the pack's (PIX-626: attack,
 ## armor, which is total defence, and weight too), or null (none mapped).
 static func stat(name: String) -> Texture2D:
-	return _texture(_data()["stats"].get(name, ""))
+	var ours := _drawn("stats", name)
+	return ours if ours != null else _texture(_data()["stats"].get(name, ""))
 
 
 ## A skill's icon by its name, castable or not, or null (no icon).
 static func skill(skill_name: String) -> Texture2D:
+	var ours := _drawn("skills", english_skill(skill_name))
+	if ours != null:
+		return ours
 	var code: String = _data()["skills"].get(english_skill(skill_name), "")
 	return _texture(skill_file(code)) if code != "" else null
 
@@ -171,8 +221,12 @@ static func _texture(src: String) -> Texture2D:
 ## embers, the smoke; PIX-151) as frames of 16 px cut along its strip, or
 ## null for a name it doesn't map.
 static func effect(name: String, fps := 10.0, loop := true) -> SpriteFrames:
-	var key := "effect:%s" % name
+	var key := "effect:%s:%s" % [name, loop]
 	if _cache.has(key):
+		return _cache[key]
+	var ours := spell(name)
+	if not ours.is_empty():
+		_cache[key] = _strip(ours, loop)
 		return _cache[key]
 	var src: String = _data().get("effects", {}).get(name, "")
 	if src == "":
@@ -187,6 +241,27 @@ static func effect(name: String, fps := 10.0, loop := true) -> SpriteFrames:
 		cell.region = Rect2(i * 16, 0, 16, 16)
 		frames.add_frame("default", cell)
 	_cache[key] = frames
+	return frames
+
+
+## How far a strip is set off, so that its point meant for the fighter's body
+## stands on what plays it.
+static func effect_off(name: String) -> Vector2:
+	var ours := spell(name)
+	return Vector2.ZERO if ours.is_empty() else Vector2(ours["cell"][2], ours["cell"][3]) / 2.0 - Vector2(ours["at"][0], ours["at"][1])
+
+
+## Our own strip's frames, at its own pace.
+static func _strip(ours: Dictionary, loop: bool) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.set_animation_speed("default", float(ours["fps"]))
+	frames.set_animation_loop("default", loop)
+	var at: Array = ours["cell"]
+	for i in int(ours["frames"]):
+		var cell := AtlasTexture.new()
+		cell.atlas = load(SPELLS + ".png")
+		cell.region = Rect2(at[0] + i * at[2], at[1], at[2], at[3])
+		frames.add_frame("default", cell)
 	return frames
 
 

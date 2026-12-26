@@ -472,10 +472,10 @@ func _sort() -> void:
 func _card(row: Dictionary) -> Dictionary:
 	var out := {"name": _row_name(row), "verb": _verb(row), "words": _about(row), "kind": "craft"}
 	if row["kind"] == "guide":
-		out["icon"] = icon_of("keepsake_hammer")
+		out["icon"] = large_of("keepsake_hammer")
 		return out
 	var item := Catalog.item(row["item_id"])
-	out["icon"] = icon_of(row["item_id"])
+	out["icon"] = large_of(row["item_id"])
 	out["kind"] = item["category"]
 	out["worth"] = Text.thousands(_worth(row))
 	if row["kind"] == "recipe":

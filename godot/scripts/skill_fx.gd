@@ -196,7 +196,10 @@ func _take(strip: String, frames: SpriteFrames) -> AnimatedSprite2D:
 	sprite.animation = &"default"
 	sprite.frame = 0
 	# Bright at night: a glow added as light, the rest as Shade drew them.
-	sprite.material = Lights.glow() if strip in ItemIcons.skill_fx().get("glow", []) else Lights.unshaded()
+	var ours := ItemIcons.spell(strip)
+	var glows: bool = ours["glow"] if not ours.is_empty() else strip in ItemIcons.skill_fx().get("glow", [])
+	sprite.material = Lights.glow() if glows else Lights.unshaded()
+	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.rotation = 0.0
 	sprite.modulate = Color.WHITE
 	sprite.show()

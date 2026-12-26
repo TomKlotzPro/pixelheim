@@ -60,16 +60,14 @@ const MEND_RING := Color(0.88, 1.0, 0.9)
 const MEND_TICK := 0.5
 const MEND_FLOAT := Color(0.5, 1, 0.6)
 ## A roaring foe rears up, twice in the roar. The mark over the loud one is
-## Shade's flexing arm (the Puny Skills' muscle-up, the frames before its
-## burst), held on one frame with motion reduced.
+## held on one frame with motion reduced.
 const ROAR := Vector2(0.9, 1.15)
-const FLEX := "muscle_up"
-const FLEX_FRAMES := 10
-const FLEX_HELD := 4
-## A digger's mound under the ground: a frame of Shade's rock shards (the
-## Puny Skills' strip its burst plays whole), bobbing a pixel as it runs.
-const MOUND := "rock_shards"
-const MOUND_FRAME := 4
+const FLEX := "roar_mark"
+const FLEX_HELD := 1
+## A digger's mound under the ground, bobbing a pixel as it runs, and what
+## it bursts out in.
+const MOUND := "mound"
+const SHARDS := "rock_shards"
 ## How far over its foe's feet the mound's middle stands, in px.
 const MOUND_RISE := -6.0
 ## A digging foe sinks this far into the ground, squashed, as it digs in.
@@ -79,10 +77,9 @@ const DIG_SINK := 5.0
 ## with motion reduced); taking aim it glows as its shot's tell does.
 const TAMP := Vector2(1.1, 0.85)
 const AIM_GLOW := Color(1.6, 1.1, 0.6)
-## Over a reloading gunner's head, Shade's clock (the Puny Skills' haste),
-## its hand sweeping round while it reloads: held a quarter round with
-## motion reduced.
-const CLOCK := "haste"
+## Over a reloading gunner's head, a clock whose hand sweeps round while it
+## reloads: held a quarter round with motion reduced.
+const CLOCK := "clock_mark"
 const CLOCK_HELD := 2
 
 var enemy: Enemy
@@ -140,8 +137,6 @@ var _bar_shown := false
 static var _eye_masks := {}
 static var _star: ImageTexture
 static var _plus: ImageTexture
-static var _flexing: SpriteFrames
-static var _clocking: SpriteFrames
 
 
 func _ready() -> void:
@@ -925,7 +920,7 @@ func _rally(delta: float) -> void:
 			enemy.face(enemy.target().global_position - enemy.global_position)
 			world.foes.showed(enemy, "rally")
 			Sound.play(Sound.of_family("foe_noticed", String(enemy.fighter["id"])))
-			_flex_mark(flex_frames(), FLEX_HELD)
+			_flex_mark(FLEX, FLEX_HELD)
 			if not GameState.settings.reduce_motion:
 				_pose = enemy.sprite.create_tween().set_loops(2)
 				_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale * ROAR, left * 0.2).set_ease(Tween.EASE_OUT)
@@ -1029,16 +1024,16 @@ func _quiet() -> void:
 
 
 ## On the loud one's head while its rally lasts (its level tag waits, as
-## under the "!": EnemyDrawing.trick_mark): Shade's arm flexing (`frames`),
-## on one frame (`held`) with motion reduced, bright at night; a reloading
-## gunner's clock the same way. A cell higher, over the tag's place, it
+## under the "!": EnemyDrawing.trick_mark): the strip `mark`, on one frame
+## (`held`) with motion reduced, bright at night; a reloading gunner's
+## clock the same way. A cell higher, over the tag's place, it
 ## stood beside the head of a hero in the cell above and read as theirs;
 ## in the "!"'s place still (PIX-648), the loud one two rows under the hero
 ## as the ring has it, the arm stood at the hero's side, and nothing marked
 ## the orc.
-func _flex_mark(frames: SpriteFrames, held: int) -> void:
+func _flex_mark(mark: String, held: int) -> void:
 	_flex = AnimatedSprite2D.new()
-	_flex.sprite_frames = frames
+	_flex.sprite_frames = ItemIcons.effect(mark)
 	_flex.centered = false
 	_flex.z_index = 10
 	Lights.unshade(_flex)
@@ -1052,8 +1047,8 @@ func _flex_mark(frames: SpriteFrames, held: int) -> void:
 
 
 ## The mark's ink on the head as it faces now (PIX-268: a head isn't always
-## over its middle), its foot on it (EnemyDrawing.head_foot): Shade's strips
-## leave rows clear under their ink. Never on the hero (PIX-515: over their
+## over its middle), its foot on it (EnemyDrawing.head_foot): a strip may
+## leave rows clear under its ink. Never on the hero (PIX-515: over their
 ## shoulder it hid them): beside the head while they stand there, still
 ## read (EnemyDrawing.clear_of_hero, PIX-667), faded with no side clear.
 func _seat_mark() -> void:
@@ -1073,31 +1068,6 @@ func _drop_mark() -> void:
 		_flex.queue_free()
 		_flex = null
 		enemy.drawing.trick_mark = null
-
-
-## The flex alone of Shade's muscle-up strip: its first FLEX_FRAMES, looping.
-static func flex_frames() -> SpriteFrames:
-	if _flexing == null:
-		_flexing = _strip(FLEX, FLEX_FRAMES)
-	return _flexing
-
-
-## Shade's clock, the whole of the haste strip, looping.
-static func clock_frames() -> SpriteFrames:
-	if _clocking == null:
-		_clocking = _strip(CLOCK, ItemIcons.effect(CLOCK).get_frame_count("default"))
-	return _clocking
-
-
-## The first `count` frames of the effect strip `name`, looping at 10 a
-## second, apart from the strip's own cached frames (another may play it).
-static func _strip(name: String, count: int) -> SpriteFrames:
-	var whole := ItemIcons.effect(name)
-	var out := SpriteFrames.new()
-	out.set_animation_speed("default", 10.0)
-	for i in count:
-		out.add_frame("default", whole.get_frame_texture("default", i))
-	return out
 
 
 ## The goblin digger digs in (the tell: squashed into the ground with dust
@@ -1153,7 +1123,7 @@ func _go_under() -> void:
 	_bar_shown = enemy.drawing.health_bar.visible
 	enemy.drawing.hide_health()
 	_mound = Sprite2D.new()
-	_mound.texture = ItemIcons.effect(MOUND).get_frame_texture("default", MOUND_FRAME)
+	_mound.texture = ItemIcons.effect(MOUND).get_frame_texture("default", 0)
 	_mound.offset = Vector2(0, MOUND_RISE)
 	Lights.unshade(_mound)
 	# On the ground, under everyone (PIX-657: the digger's own child, it was
@@ -1184,7 +1154,7 @@ func _burst(shape: PackedVector2Array) -> void:
 	_rest_pose()
 	enemy.face(enemy.target().global_position - _land)
 	world.fx.dust(_land)
-	world.fx.skills.play(MOUND, null, _land)
+	world.fx.skills.play(SHARDS, null, _land)
 	world.camera_rig.shake(2.5, 0.15)
 	Sound.play("impact_earth")
 	_strike(shape)
@@ -1217,7 +1187,7 @@ func _volley(delta: float) -> void:
 			enemy.play("idle")
 			world.foes.showed(enemy, "volley")
 			Sound.play("equip")
-			_flex_mark(clock_frames(), CLOCK_HELD)
+			_flex_mark(CLOCK, CLOCK_HELD)
 			# Its pack's guns hold their fire for it, a shot told let go: their
 			# balls came together and the hero's grace took most of them, so a
 			# volley on its own beat made a pack deadlier.
