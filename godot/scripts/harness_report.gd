@@ -288,7 +288,8 @@ func field_burning() -> String:
 
 func field_card() -> String:
 	var card: Variant = world.hud.place_card
-	return (card as PanelContainer).get_child(0).get_child(0).text if is_instance_valid(card) else ""
+	# Its words are its last child, after the ribbon's two tails.
+	return (card as PanelContainer).get_child(-1).get_child(0).text if is_instance_valid(card) else ""
 
 
 func field_cards() -> String:

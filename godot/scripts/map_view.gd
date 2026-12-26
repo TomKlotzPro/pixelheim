@@ -1731,7 +1731,10 @@ func _add_solid_decor(choice: int, cell: Vector2i) -> void:
 ## steads' glint (AshRuins, PIX-457: lit day and night), and a jarred wisp
 ## (its `mark`) in the fen's wisps' halo and light.
 func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
-	var lying := PatchesLayer.pickup(ItemIcons.texture(String(chest["loot"]["itemId"])), cell, 1.0)
+	var item := String(chest["loot"]["itemId"])
+	# A letter is our own hand's, seen on the grass; the pack's icon stays its.
+	var art := WorldArt.texture("things", "letter") if ItemIcons.source(item) == "drawn@letter" else ItemIcons.texture(item)
+	var lying := PatchesLayer.pickup(art, cell, 1.0)
 	var glint := AnimatedSprite2D.new()
 	glint.sprite_frames = AshRuins.glint_frames()
 	glint.centered = false
