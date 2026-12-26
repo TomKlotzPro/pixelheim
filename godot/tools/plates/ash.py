@@ -1,4 +1,4 @@
-"""Chapter plates 1, 7, 9 and 10: ink and wash for the courier's book, 184 by 136 art pixels, shown at 3x.
+"""Chapter plates 0, 1, 7, 9 and 10: ink and wash for the courier's book, 184 by 136 art pixels, shown at 3x.
 `python3 godot/tools/plates/ash.py [n ...]` paints them into godot/assets/ui/book/plates/. Needs Pillow and the portraits' kit."""
 import math, os, random, sys
 from PIL import Image, ImageDraw
@@ -111,6 +111,169 @@ class Plate:
         return s.wash
 
 def tilt(deg, at, by=1, to=1): return lambda *pts: turn([(q[0] * by * to, q[1] * by, *q[2:]) for q in pts], deg, at)
+
+# ---------------------------------------------------------------- 0. The Night of Ash: two of them came through the fire with something in their teeth
+EMBER = ['fffae0', 'ffe388', 'f9b545', 'ec6f3b', 'b93d35']
+CLOAK = ['f0a860', '855b45', '5e4038', '3c2932', '271a2c']
+TIMBER = ['f0a860', 'c06c40', '86463f', '4e2c42']
+MOON = 'c4d2f0'
+CAT0 = '''.....................kkk.
+....k.......k.......kOOdk
+....kk.....kk.......kOodk
+....kOkkkkkOk.......kOok.
+....kOododoOkkkkkkkkkOdk.
+....kokkokkokOOdOOdOOook.
+....kowwpwwokoodoodoodook
+..kkkkkkkkkkkkkkodoodoodk
+.kffffffffffkkffkoooooodk
+kfkfFffFffFfffFkoooooddk.
+kssffFffFffkkFFkkwwwooodk
+.kssssssssk..kkkkwwwooodk
+..kkkkkkkk.kookkkkookkodk
+.....kook..kwwk..kook.kok
+.....kwwk...kk...kwwk.kwk
+.....kkkk........kkkk.kkk'''.split('\n')
+
+def blaze(p, tongues, on=None):
+    """One body of fire out of many tongues (x, y, wide, high, lean): red at its edge, white at its heart."""
+    out = set()
+    for k, c in zip((1, .8, .58, .36, .18), EMBER[::-1]):
+        for x, y, a, h, l in tongues:
+            a, h, l = a * (.35 + .65 * k), h * k, l * k
+            out |= p.put(fill([(x - a * .5, y + 2, 1), (x - a * .58, y - h * .2), (x - a * .2, y - h * .48), (x + l * .5 - a * .1, y - h * .8), (x + l, y - h, 1), (x + l * .25 + a * .2, y - h * .7), (x + a * .46, y - h * .4), (x + a * .6, y - h * .16), (x + a * .5, y + 2, 1)]), c, on)
+    return out
+
+def beams(p, on, *lines, w=2, c='33202e', lit=None):
+    """The dark timbers of a wall, the fire along their upper edge."""
+    for (a, b), (e, f) in lines:
+        d = math.hypot(e - a, f - b); u, v = (b - f) / d * w / 2, (e - a) / d * w / 2; m = p.put(flat([(a + u, b + v), (e + u, f + v), (e - u, f - v), (a - u, b - v)]) & on, c)
+        if lit and abs(e - a) > abs(f - b): p.put({q for q in near(m) & on if (q[0], q[1] + 1) in m}, lit)
+
+def zero():
+    p = Plate(); p.most = 68; w = p.paper([(18, 18), (44, 7), (70, 8), (92, 12), (116, 14), (142, 12), (166, 16), (177, 44), (178, 104), (171, 126), (96, 131), (22, 129), (8, 116), (7, 60)], 29)
+    n, m = noise(22, 15), noise(7, 16); far = lambda q: min(math.hypot(q[0] - 148, (q[1] - 62) * .8), 10 + math.hypot((q[0] - 94) * .8, (q[1] - 86) * 1.1))
+    for q in w: d = far(q) + 24 * (n(*q) - .5) + 7 * (m(*q) - .5); p.px[q] = rgb(['d0742f', 'a4502f', '7c3c40', '583050', '3c3866', '34477f'][sum(d > k for k in (22, 31, 42, 53, 66))])
+    p.thin = set(p.rim); r = random.Random(4); sky = {q for q in w if p.px[q] == rgb('34477f')}
+    for _ in range(44): x, y = r.randrange(8, 100), r.randrange(8, 66); p.put({(x, y)}, r.choice((NIGHT[0], NIGHT[0], 'fdf3d2')), sky)
+    # the moon, and him across it
+    for a, k in ((22, .18), (16, .25)): p.tint(oval(47, 21, a, a) & w, NIGHT[0], k)
+    mo = p.put(oval(47, 21, 12, 12), 'fdf3d2'); p.put(mo - oval(45, 19.4, 11.4, 11.4), 'e0d6d8'); p.put((oval(40, 26, 3, 2.2) | oval(52, 13, 2.4, 1.6) | oval(39, 15, 1.6, 1.4)) & mo, 'e6dcd8')
+    glow = lambda q: math.hypot((q[0] - 112) / 1.3, q[1] - 80) + 8 * (m(*q) - .5)
+    wing = [(8, -7), (25, -25), (47, -37, 1), (70, -34), (91, -20, 1), (82, -4), (90, 14, 1), (76, 11), (69, 27, 1), (56, 14), (44, 29, 1), (30, 15), (8, 16)]
+    at = (80, 33); B = tilt(-36, at, .62); R_, L_ = tilt(-11, at, .66), tilt(-25, at, .62); left = lambda k: [(-a, b * .62 + 3, *c) for a, b, *c in k]; him, dark = set(), [DRAKE[2], DRAKE[3], DRAKE[4], DEEP]
+    p.cel(brush(B((1, 24), (4, 38), (17, 48), (33, 50)), 7, 4, 1.4), dark, (0, -1), 1, DEEP); p.part(fill(B((31, 53), (31, 44, 1), (45, 50, 1), (39, 57, 1))), DRAKE[3], DEEP)
+    for T, S in ((L_, left), (R_, lambda k: k)):
+        g = p.part(fill(T(*S(wing))), DRAKE[4], DEEP); him |= g
+        for q in g: k = glow(q); p.px[q] = rgb(['8a3438', '6a2a45', '45214a', '2c1d48', '1c1838'][sum(k > t for t in (30, 38, 48, 60))])
+        for tip in ((91, -20), (90, 14), (69, 27), (44, 29)): b = p.put(brush(T(*S([(47, -36), ((47 + tip[0]) / 2 + 3, (tip[1] - 36) / 2 - 3), tip])), 2, 1.4, 1), DRAKE[4], g); p.put({q for q in b if (q[0], q[1] + 1) not in b and glow(q) < 62}, DRAKE[2])
+        him |= p.cel(brush(T(*S([(6, 0), (25, -21), (47, -35)])), 6, 4.4, 2.6), dark, (0, -1), 1, DEEP) | p.part(brush(T(*S([(47, -36), (51, -42)])), 1.6, 1.6, 1), 'e6c79c', DEEP)
+    for a in ([(-8, 18), (-13, 26), (-9, 33)], [(9, 16), (15, 23), (12, 31)]): him |= p.cel(brush(B(*a), 7, 5, 3), dark, (0, -1), 1, DEEP)
+    p.cel(brush([(80, 34), (76, 24), (68, 20), (60, 21)], 10, 7, 6), dark, (0, -1), 2, DEEP)
+    body = p.cel(fill(B((-9, -8), (-12, 2), (-9, 14), (-3, 25), (2, 29), (7, 21), (11, 8), (9, -7), (0, -13))), dark, (0, -1), 4, DEEP)
+    belly = p.put(fill(B((-7, -11), (-10, 2), (-8, 13), (-1, 27), (3, 18), (4, 6), (2, -9))), GOLD[3], body); p.put({q for q in belly if (q[0] - 2, q[1] + 2) not in belly}, GOLD[2]); p.put({q for q in belly if (q[0] + 2, q[1] - 2) not in belly}, 'a4502f')
+    for k in range(6): p.put(stroke(B((-11, -7 + k * 5.4), (-1, -4 + k * 5.4), (9, -7 + k * 5.4))), DRAKE[3], belly)
+    K = tilt(6, (56, 20), .86)
+    for a in ([(-1, -5), (4, -11), (12, -14), (20, -15)], [(3, -3), (9, -8), (17, -9), (24, -7)]): him |= p.cel(brush(K(*a), 4, 3, 1), ['fff0c8', 'e6c79c', 'a88a88', '5f4f6c'], (0, 1), 1, DEEP)
+    hd = p.cel(fill(K((6, -4), (0, -6.6), (-5, -6), (-8, -3), (-14, -2.6), (-18, -4), (-20.6, -1), (-19, 2.4), (-15, 5), (-7, 7), (1, 7), (7, 5))), dark, (0, -1), 3, DEEP); p.put(stroke(K((-19, 2), (-12, 2.4), (-5, 3.6), (-3, 2))), DEEP, hd)
+    p.part(fill(K((1, -1), (9, -4, 1), (7, 1), (11, 5, 1), (2, 5))), DRAKE[3], DEEP); x, y = map(math.floor, K((-6, -2))[0]); p.put({(x, y), (x + 1, y)}, GOLD[1]); p.put({(x, y - 1), (x + 1, y - 1), (x + 2, y - 1)}, DEEP)
+    # the house on the left: the sparks have only just found it
+    up = lambda x, a, b: b + abs(x - a) * 1.05; wl = p.part(flat([(9, 122), (9, 91), (25, 72), (41, 91), (41, 122)]), '263263', DEEP)
+    p.put({q for q in wl if q[0] < 17 + 3 * (m(*q) - .5)}, NIGHT[3]); p.put({q for q in wl if q[0] > 28 + 5 * (m(*q) - .5)}, '3a2648'); p.put({q for q in wl if q[0] > 36 + 3 * (m(*q) - .5)}, GOLD[5])
+    beams(p, wl, ((8, 92), (42, 92)), ((8, 107), (42, 107)), ((10, 90), (10, 122)), ((25, 70), (25, 122)), ((40, 90), (40, 122)), ((25, 80), (14, 92)), ((25, 80), (36, 92)), ((11, 106), (23, 94)), ((39, 106), (27, 94)), c=NIGHT[5])
+    fire = blaze(p, [(29, 77, 7, 9, -2), (34, 82, 9, 17, -3), (40, 88, 8, 13, -2)])
+    rl = p.part(flat([(3, 97), (25, 68), (47, 97), (42, 98), (25, 76), (8, 98)]), NIGHT[4], DEEP); p.put({q for q in rl if (q[0], q[1] - 2) not in rl and q[0] < 25}, MOON); p.put({q for q in rl if (q[0], q[1] - 2) not in rl and q[0] > 24}, GOLD[2]); p.put({q for q in rl if q[0] > 26 and m(*q) > .55}, GOLD[4])
+    # the one at the end of the lane
+    wm = p.part(flat([(94, 91), (118, 91), (118, 105), (94, 105)]), TIMBER[2], DEEP); p.put({q for q in wm if q[0] > 108}, TIMBER[1]); beams(p, wm, ((94, 92), (118, 92)), ((95, 91), (95, 105)), ((103, 91), (103, 105)), ((110, 91), (110, 105)), ((96, 104), (102, 93)))
+    fire |= blaze(p, [(94, 84, 8, 12, -3), (99, 82, 10, 21, -6), (105, 81, 9, 15, -2), (110, 82, 12, 27, -6), (117, 86, 8, 14, -3)])
+    rm = p.part(flat([(90, 92), (96, 80), (116, 80), (122, 92)]), '4a2436', DEEP); p.put({q for q in rm if (q[0] * 2 - q[1]) % 11 < 5 and q[1] < 90}, DRAKE[2]); p.put({q for q in rm if (q[0] * 2 - q[1]) % 11 < 3 and q[1] < 88}, GOLD[2]); p.put({q for q in rm if q[1] == 86}, '4a2436'); p.put({q for q in rm if (q[0], q[1] - 1) not in rm}, EMBER[1]); p.put({q for q in near(rm) if (q[0], q[1] + 1) in rm}, EMBER[1])
+    p.part(flat([(113, 96), (117, 96), (117, 101), (113, 101)]), GOLD[1], DEEP)
+    # the lane, up between them
+    gr = {q for q in w if q[1] > 104}; lane = flat([(74, 104), (122, 104), (152, 122), (170, 134), (6, 134), (40, 119)]); path = fill([(136, 121), (151, 121), (138, 127), (114, 129), (108, 124)])
+    for q in gr:
+        d = min(math.hypot((q[0] - 134) / 1.7, (q[1] - 117) * 1.7), 7 + math.hypot((q[0] - 106) / 1.1, (q[1] - 104) * 1.5)) + 5 * (m(*q) - .5); k = sum(d > k for k in (8, 17, 26, 35, 47)); k = min(k, 0 if q in path else k)
+        c = [GOLD[2], GOLD[3], 'a4553a', GOLD[4], GOLD[5], '35284e'][k] if q in lane else ['a4553a', GOLD[4], '6a3344', GOLD[5], '35284e', NIGHT[4]][k]
+        p.px[q] = rgb(c) if q not in lane or (q[0] + (q[1] // 3) * 3) % 7 and q[1] % 3 else mix(c, DEEP, .25)
+    # where the water came from
+    st = p.part(fill([(7, 109, 1), (31, 109, 1), (30, 118), (27, 122), (19, 123.6), (11, 122), (8, 118)]), '263263', DEEP); p.put({q for q in st if q[0] < 13}, NIGHT[3]); p.put({q for q in st if q[0] > 25}, '3a2648'); p.put({q for q in st if q[0] > 28}, GOLD[5])
+    for y, o in ((114, 0), (118, 4), (122, 0)): p.put(stroke([(6, y - 1), (19, y + 1), (32, y - 1)]), NIGHT[4], st); p.put({(x, y - j) for x in range(8 + o, 33, 7) for j in (0, 1, 2)}, NIGHT[4], st)
+    lip = p.part(oval(19, 108, 13, 4.4), '3a4c85', DEEP); p.put({q for q in lip if q[0] < 18 and (q[0], q[1] - 1) not in lip}, MOON); p.put({q for q in lip if q[0] > 26}, GOLD[3]); p.part(oval(19, 108, 9.4, 2.4), NIGHT[4], NIGHT[5]); p.put(oval(16, 108.5, 3, 1.2), 'fdf3d2')  # with the moon still in it
+    # the big one, going up like paper
+    fire |= blaze(p, [(115, 93, 9, 14, -3), (121, 87, 11, 27, -7), (127, 80, 9, 19, -2), (133, 73, 14, 40, -10), (141, 65, 10, 26, -2), (150, 61, 17, 47, -8), (157, 67, 11, 28, -1), (164, 73, 14, 43, -9), (170, 81, 9, 22, 1), (176, 88, 10, 28, -4)])
+    top = lambda x: 58 + abs(x - 148) * 1.12
+    wr = p.part(flat([(122, 121), (122, 88), (148, 58), (174, 88), (174, 121)]), TIMBER[1], DEEP)
+    for q in wr: d = (q[1] - top(q[0])) / 12 + 1.1 * (m(*q) - .5) + (q[0] - 122) / 70; p.px[q] = rgb(TIMBER[max(0, min(3, int(d)))])
+    beams(p, wr, ((121, 89.5), (175, 89.5)), ((121, 105), (175, 105)), ((123, 88), (123, 121)), ((173, 88), (173, 121)), ((148, 56), (148, 105)), ((130, 105), (130, 121)), ((154, 105), (154, 121)), ((148, 72), (133, 89)), ((148, 72), (163, 89)), ((135, 89), (135, 105)), ((161, 89), (161, 105)), ((124, 104), (134, 91)), ((172, 104), (162, 91)), w=2.4, lit='d98a4c')
+    for x, y, a, b in ((138, 93, 7, 9), (151, 93, 7, 9), (161, 109, 8, 8)): win = p.part(flat([(x, y), (x + a, y), (x + a, y + b), (x, y + b)]), GOLD[2], DEEP); blaze(p, [(x + 2, y + b, 4, b * .9, -1), (x + 5.4, y + b, 5, b * 1.1, 0)], win); p.put({q for q in win if q[0] == x + a // 2 or q[1] == y + 4}, DEEP)
+    dr = p.part(fill([(136, 122, 1), (136, 112), (139, 108), (143, 107), (147, 108), (150, 112), (150, 122, 1)]), GOLD[3], DEEP); p.put(oval(143, 117, 5, 8), GOLD[2], dr); p.put(oval(143, 119, 3, 6), GOLD[1], dr)
+    bd = p.part(flat([(111, 97), (148, 52), (185, 97), (179, 99), (148, 62), (117, 99)]), '42202f', DEEP); p.put({q for q in bd if m(*q) > .54}, DRAKE[2]); p.put({q for q in bd if m(*q) > .64}, GOLD[2]); p.put({q for q in bd if (q[0], q[1] - 2) not in bd}, EMBER[1]); p.put({q for q in near(bd) if (q[0], q[1] + 1) in bd or (q[0], q[1] + 2) in bd}, EMBER[1])
+    # the cat has saved what matters
+    p.rows(109, 108, CAT0, FUR | {'f': 'a9c8e4', 'F': '6c8cc0', 's': 'f4fbff', 'k': DEEP})
+    # and so has the courier
+    hero(p, 56, 126)
+    # what the wind takes
+    r = random.Random(21)
+    for i in range(96):
+        a = r.random() ** 1.5; x, y = (r.gauss(144, 15) - a * 26, 58 - a * 52) if i % 3 else (r.gauss(100, 9) - a * 18, 74 - a * 40); q = (int(x), int(y))
+        if q in w and q not in him: p.put({q} | ({(q[0] - 1, q[1] - 1)} if i % 4 == 0 else set()), EMBER[r.choice((1, 1, 2, 2, 3))])
+    over = w | him | near(him) | fire | bd | near(bd) | rl | near(rl); p.px = {q: c for q, c in p.px.items() if q in over}
+    return p
+
+SLOP = """...KK..........KK.....
+..KWLK........KWWK....
+...KK.........KWLOK.KK
+.........KKK..KWLOKKWL
+..KK....KWWWK.KWLBK.KK
+.KWWK..KWWLLBKKWLBK...
+.KWLBKKWWLLLBBKWLBBK..
+.KWLLBWWLLLBBBWLLBOK..
+.KWLLLWLLLBBBWLLLBOK..
+KWLLLLLLLBBBBLLLBBDK..
+KLLLLLLLBBBBLLLBBDDK..
+.KKDLLLBBBBBBBBDDKK...
+...KKKKKKKKKKKKKK.....""".split('\n')
+
+def ribbon(p, x, y, long, wide, sway, turns, at, rise, tones):
+    """Cloth in the wind, streaming left: light where it swings up, dark where it swings down, a fringe at its end."""
+    m = {}
+    for i in range(long):
+        t = i / long; a = at + turns * t; top = y - rise * t + sway * (.3 + t) * math.sin(a)
+        for j in range(round(wide * (.86 + .24 * math.sin(a + 1.4)))):
+            if i < long - 3 or j % 2 == 0: m[(x - i, round(top) + j)] = 1 + (math.cos(a) > .45) - (math.cos(a) < -.35)
+    p.put(near(set(m)), DEEP)
+    for q, k in m.items(): p.px[q] = rgb(tones[min(3, k + ((q[0], q[1] + 1) not in m)) if (q[0], q[1] - 1) in m else max(0, k - 1)])
+
+def hero(p, x, y):
+    """Whoever it is, running: feet at x, y, the fire in front and the moon behind."""
+    A = lambda *pts: [(x + a, y + b, *c) for a, b, *c in pts]; R = ['ff7a58', 'e03a2c', 'a8282e', '6e1c30']; BOOT = ['f0a860', '94603c', '684029', '402820']
+    def edge(m): p.put({q for q in m if (q[0] - 1, q[1]) not in m}, MOON); p.put({q for q in m if (q[0] + 1, q[1]) not in m}, EMBER[2])
+    def warm(m, k=4): p.put({q for q in m if (q[0] + k, q[1]) not in m}, 'b07a4e')
+    p.tint(oval(x - 14, y + 1.5, 34, 2.4), DEEP, .6)  # the shadow the fire throws behind
+    for a, b, c in ((6, 0, 5), (36, 0, 4), (-7, 2, 3)): q = p.put(oval(x + a, y + b, c, 1.5), '4668b4'); p.put({k for k in q if (k[0], k[1] - 1) not in q}, 'a9d4f0')  # what is spilt already
+    # legs: one pushes, one reaches
+    edge(p.cel(brush(A((0, -21), (-9, -14), (-19, -11)), 7, 5.6, 4.4), ['8f7f9c', '594c6c', '43385a', '2c2344'], (-1, 0), 1, DEEP)); edge(p.cel(fill(A((-22, -14, 1), (-17, -13), (-16, -7), (-13, -1), (-14, 1, 1), (-19, 0), (-23, -7))), BOOT, (-1, 0), 1, DEEP)); p.put(stroke(A((-21, -11), (-16, -10))), BOOT[3])
+    p.cel(brush(A((3, -20), (15, -21), (21, -11)), 8, 6.6, 4.8), ['c98a6c', '5f5070', '43385a', '2c2344'], (-1, 0), 2, DEEP); F = tilt(-14, (x + 22, y - 7)); bt = p.cel(fill(F((-4, -5, 1), (3, -5), (4, -1), (10, 0), (11, 4, 1), (-4, 4, 1))), BOOT, (-1, 0), 1, DEEP); p.put({q for q in bt if (q[0], q[1] + 1) not in bt}, BOOT[3]); p.put(stroke(F((-4, -2.4), (3, -2.4))), BOOT[3], bt)
+    # the scarf, all of the run in it
+        # the cloak, blown back
+    co = p.cel(fill(A((3, -40), (-3, -31), (-14, -25.4), (-28, -24, 1), (-22, -19), (-19, -14, 1), (-12, -17), (-6, -12, 1), (1, -15), (7, -11, 1), (13, -19), (17, -28), (17, -36), (12, -40))), CLOAK, (-1, 0), 6, DEEP); warm(co)
+    for c in ([(3, -33), (-7, -25), (-24, -21)], [(4, -31), (-3, -22), (-12, -17)], [(9, -28), (7, -20), (4, -14)]): p.put(stroke([(a, b - 1, *d) for a, b, *d in A(*c)]), 'a87450', co); p.put(stroke(A(*c)), CLOAK[4], co)
+    edge(co); ribbon(p, x + 4, y - 40, 32, 5, 2.4, 6, 1.2, 0, R[1:] + [DEEP]); ribbon(p, x + 5, y - 44, 52, 6.4, 4.4, 9, 3.4, 5, R)
+    # satchel, and the strap across
+    S = tilt(16, (x + 1, y - 20)); st = brush(A((13, -36), (8, -30), (2, -24)), 2.8, 2.8, 2.8) & co; p.put({(a, b + k) for a, b in st for k in (1, 2)} & co, CLOAK[3]); p.put(st, 'c98f58')
+    sa = p.cel(fill(S((-6, -5), (6, -5), (7, 4), (4, 6.4), (-5, 6.4), (-7, 4))), ['f0b468', 'a8673a', '744430', '402820'], (-1, 0), 2, DEEP); p.put(stroke(S((-7, -1), (0, 2.4), (7, -1))), '402820', sa); a, b = map(math.floor, S((0, 2.4))[0]); p.put({(a, b), (a + 1, b)}, GOLD[1])
+    # the bucket, and what is left of the water
+    B = tilt(-14, (x + 41, y - 17)); pail = p.cel(fill(B((-7.4, -7, 1), (7.4, -7, 1), (5.4, 8, 1), (-5.4, 8, 1))), ['f0b468', 'a8673a', '744430', '4c2c30'], (-1, 0), 3, DEEP)
+    for a in (-2, 4): p.put(stroke(B((-7, a), (0, a + 1), (7, a))), 'c8d4ea', pail)
+    p.rows(x + 29, y - 36, SLOP, {'K': DEEP, 'O': EMBER[1], 'W': 'f4fbff', 'L': 'a9d4f0', 'B': '7ab4e8', 'D': '4668b4'})
+    p.put(stroke(B((-7.4, -7), (-6, -14), (-2, -18), (4, -14), (7.4, -7))), DEEP)
+    ar = p.cel(brush(A((10, -35), (18, -27), (30, -32)), 7.4, 6.4, 5), CLOAK, (0, 1), 2, DEEP); p.put({q for q in ar if (q[0], q[1] - 3) not in ar and q[0] > x + 14}, 'b07a4e'); p.put({q for q in ar if (q[0], q[1] - 1) not in ar and q[0] > x + 14}, EMBER[2]); p.cel(oval(x + 32.5, y - 32, 3, 3), TAN, (-1, 0), 1, DEEP)
+    # the hood, and the letter
+    hd = p.cel(fill(A((21, -55), (17, -60), (11, -61.6), (5, -60), (-1, -56), (-8, -52, 1), (-1, -51), (2, -47), (4, -40), (12, -37), (20, -41), (22, -48))), CLOAK, (-1, 0), 5, DEEP); warm(hd, 9)
+    p.put(stroke(A((-4, -54), (4, -56.4), (10, -51), (11, -40))), 'a87450', hd); p.put(stroke(A((-5, -53), (3, -55), (8.6, -50), (9.6, -40))), CLOAK[4], hd); edge(hd)
+    p.put(fill(A((21, -56), (18, -51), (18, -45), (20, -40), (24, -44), (24, -51))) & hd, CLOAK[4]); p.put(stroke(A((20, -57), (17, -51), (17, -45), (19, -40))), CLOAK[0], hd)
+    f = {(x + a, y - 53 + b) for b, (l, r) in enumerate(((21, 22), (21, 23), (21, 23), (21, 23), (21, 24), (21, 25), (21, 24), (21, 23), (21, 23), (21, 22), (21, 23), (20, 23), (20, 22))) for a in range(l, r + 1)}
+    p.part(f, 'e8a670', DEEP); p.put({q for q in f if q[0] < x + 22}, 'a8654c'); p.put({q for q in f if (q[0] + 1, q[1]) not in f and q[1] < y - 45}, 'ffd9a0'); p.put({(x + 22, y - 50), (x + 22, y - 49)}, DEEP)
+    L = tilt(-9, (x + 30.4, y - 43)); le = p.part(flat(L((-6.6, -4.2), (6.6, -4.2), (6.6, 4.2), (-6.6, 4.2))), 'fdf3d2', DEEP); p.put({q for q in le if (q[0], q[1] + 1) not in le}, 'f0c890'); p.put(stroke(L((-6, -4), (0, 1), (6, -4))), 'c09a6c', le); a, b = map(math.floor, L((0, .8))[0]); p.put({(a, b), (a + 1, b), (a, b + 1), (a + 1, b + 1)}, 'c8402c', le)
+    ne = p.part(brush(A((4, -41), (11, -37.4), (18, -39.6)), 5, 5.6, 4), R[1], DEEP); p.put({q for q in ne if (q[0], q[1] - 1) not in ne}, R[0]); p.put({q for q in ne if (q[0], q[1] + 1) not in ne}, R[2])
 
 # ---------------------------------------------------------------- 1. Out of the Ashes: the one warm thing in a cold hearth is the cat
 SKY = ['fdf3d2', 'ece5d8', 'd3ced1', 'b7b3bf', '9a96a8']
@@ -507,5 +670,5 @@ def ten():
     return p
 
 if __name__ == '__main__':
-    plates = {'1': one, '7': seven, '9': nine, '10': ten}
+    plates = {'0': zero, '1': one, '7': seven, '9': nine, '10': ten}
     for n in sys.argv[1:] or plates: plates[n]().image().save(f'{HERE}/../../assets/ui/book/plates/{n}.png')
