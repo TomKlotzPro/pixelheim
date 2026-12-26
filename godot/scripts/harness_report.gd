@@ -202,7 +202,7 @@ func field_act() -> String:
 
 
 func field_ahead() -> String:
-	return str(world.ahead_frames) if flags.has("ahead") else ""
+	return str(world.arrival.ahead_frames) if flags.has("ahead") else ""
 
 
 func field_ailing() -> String:
@@ -235,7 +235,7 @@ func field_bank() -> String:
 
 
 func field_barred() -> String:
-	return world.barred_said
+	return world.departure.barred_said
 
 
 func field_beam() -> String:
@@ -319,7 +319,7 @@ func field_casts() -> String:
 func field_change() -> String:
 	if not flags.has("fades"):
 		return ""
-	var change: String = world.scene_change
+	var change: String = world.crossing.scene_change
 	return change if change != "" else "none"
 
 

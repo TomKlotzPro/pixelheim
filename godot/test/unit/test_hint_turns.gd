@@ -516,7 +516,7 @@ func test_lines_said_along_show_in_turn_ahead_of_the_rest() -> void:
 
 ## PIX-689: Sela's « Press E again to sleep » was still up in the town
 ## hall (her tent asks in a box since PIX-690; the deed still asks so). A
-## question goes with the place it was asked in (World._enter_map drops it
+## question goes with the place it was asked in (Arrival.enter_map drops it
 ## with the door's nameplate); anything else on the plate stays.
 func test_a_question_goes_with_its_place() -> void:
 	var messages := world.messages

@@ -15,12 +15,17 @@ class StandIn extends "res://test/bare_world.gd":
 
 	func _init() -> void:
 		player_cell = Vector2i(40, 30)
+		departure = Leaving.new()
+		departure.world = self
 
 	func load_map(map_id: String) -> MapData:
 		return MapData.load_by_id(map_id)
 
+
+## Fast travel, noted and not gone on.
+class Leaving extends Departure:
 	func travel_to(waypoint: Dictionary) -> void:
-		went = waypoint
+		(world as StandIn).went = waypoint
 
 
 func before_each() -> void:
@@ -56,7 +61,7 @@ func _open(map_id: String) -> Array:
 	return [_open_on(world), world]
 
 
-## A map screen on `world`: screens stand on the world, as world.open_screen
+## A map screen on `world`: screens stand on the world, as WorldScreens.open_screen
 ## puts them.
 func _open_on(world: World) -> MapScreen:
 	var screen := MapScreen.new()

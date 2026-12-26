@@ -1,11 +1,11 @@
 class_name Passage
 ## areas: all
-## How the hero comes to a place (PIX-500): the five ways `world.go` takes
-## and what each one does where it arrives. Until then a map was entered one
-## way (world.gd's enter_map) whatever had happened, so a town drawn again
-## round the hero - back from the board, a hub grown by the post, Lantern
-## Night's stalls going up - did all a door does: its sound, every foe
-## freed and made anew, the hero's ailments gone, a save, the camera cut.
+## How the hero comes to a place: the five ways `world.go` takes and what
+## each one does where it arrives (Arrival.enter_map asks it). Entered one
+## way whatever had happened, a town drawn again round the hero - back from
+## the board, a hub grown by the post, Lantern Night's stalls going up - did
+## all a door does: its sound, every foe freed and made anew, the hero's
+## ailments gone, a save, the camera cut.
 ## DOOR dissolves the old place into the new one, DARK goes through the
 ## dark (under the ground, a way down), CUT builds at once (a story's place,
 ## waking at the inn), SEAMLESS is the Reach's hand-over at a line, and
@@ -28,7 +28,7 @@ const NAMES: Array[String] = ["door", "dark", "cut", "seamless", "redraw"]
 ## NAME, the place says its name (a card, when it is due);
 ## ARRIVAL, the story hears the hero has come (the nights set out, a
 ## dungeon's floor said, the dodge taught; a SEAMLESS hand-over only tells
-## the stage, Stage.arrive: its row describes _hand_over, it doesn't drive it);
+## the stage, Stage.arrive: its row describes HandOver.to, it doesn't drive it);
 ## NEWS, what was built since is shown (the town's reveals, a hub's tour);
 ## FADE, the place comes in from the dark;
 ## HUSH, the way hushes the web's music itself before the build (PIX-417).
