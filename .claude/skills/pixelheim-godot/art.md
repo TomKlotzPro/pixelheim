@@ -95,7 +95,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - The json of a piece says how it stands: `hung`, `flat`, `flame`, `panes`, `cells`. A piece laid over a fixture of the grid (a bed, a counter) is that fixture.
 - What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`.
-- Past its walls lies its yard (`RoomYard`), never black: `yard` in interiors.json holds the `land` (grass, snow, rock), the `paving` by the town's age, the `court`, and `things` by their feet, clear of the shell and of the door's way (`test_room_yard`). It takes the hour and the weather through a blue dusk that keeps the room the brightest thing. What stands there is lit by `Lights.YARD` alone, so no candle shines through a wall.
+- Past its walls lies its yard (`RoomYard`), never black: `yard` in interiors.json holds the `land` (grass, snow, rock), the `paving` by the town's age, the `court`, and `things` by their feet, clear of the shell and of the door's way (`test_room_yard`).
+- A yard takes the hour and the weather through a blue dusk that keeps the room the brightest thing. What stands there is lit by `Lights.YARD` alone, so no candle shines through a wall.
 
 ## A dungeon's look
 

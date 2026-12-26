@@ -19,7 +19,7 @@ A quest's row, the gates, the village's ages and the Post are in `world.md`, the
 - No line sends the hero through a gate still shut, or to the old mountain's floors, which are gone (`test_story_truth`, `test_fifth_letter`).
 - A line or a person of the days after the fire waits for `Prologue.DONE`.
 - On the Night of Bells the street lamps go out with the fifth lantern. Nothing said before it speaks of them as out.
-- "Is the story over?" is `Homecoming.chosen`. A chapter follows the ending, so "no step left" is another question.
+- "Is the story over?" is `Homecoming.chosen`, not "no step left": a chapter follows the ending.
 
 ## The voice
 
@@ -36,14 +36,14 @@ By ear:
 
 - What somebody does stands in brackets inside their line: "(She reads it twice.)".
 - A dash is a hyphen between two spaces. An ellipsis is three dots in English, one « … » in French.
-- The hero is "you", "courier" or their name, never he or she: nobody ever chose one.
+- The hero is "you", "courier" or their name, never he or she.
 - Everybody has one thing they come back to. Read all their lines in `npcs.json` before adding one, and never open two lines running on the same words (`test_npcs`).
 
 ## Who is who
 
 | Where | People |
 |---|---|
-| Pixelheim | Elder Maren, Mayor Aldric, Innkeeper Sela, Merchant Odo, Smith Hilda, Alchemist Vex, Old Hessa (the shrine, where skills are forgotten), Bram (leans, loves cheese), Ana, Mira the Weaver, Old Tomas, Serra, Fenn, the children Pip and Nell |
+| Pixelheim | Elder Maren, Mayor Aldric, Innkeeper Sela, Merchant Odo, Smith Hilda, Alchemist Vex, Old Hessa (the shrine), Bram (leans, loves cheese), Ana, Mira the Weaver, Old Tomas, Serra, Fenn, the children Pip and Nell |
 | Saltmere | Old Wenna (Tam's sister), Harbourmaster Brin, Ola the Fisher, Rook (a smuggler), Marta the Chandler, Hob |
 | Blackiron | Old Pell and his canary, Foreman Garrick, Dagny, Quartermaster Brann, Snikt (a goblin) |
 | Greyhold | Sergeant Ulla, Brother Teo, Fenwick, Mabel the Sutler, Captain Hale (the Hollow Captain) |
@@ -85,7 +85,7 @@ All but the last are in `assets/data/`.
 - A deed is `GameState.last_deed`, set where it happens. A villager answers with `deedLines`, `"kind:of"` before `"kind"`, and may name any field of it, `{beast}`. The town's folk without a line gossip from `reactions`.
 - Their own lines are one set alone: with `linesWhen`, its first entry whose `when` holds, else `lines`. A `linesByTier` beside a `linesWhen` is never said.
 - A `when` is a condition of `MainQuest.holds`, as a step's is, or a place grown to a step (`hub`).
-- A trader's E opens the counter, so their word is what stands in the bubble there. `test_faces` refuses one too long for it, in both languages.
+- A trader's E opens the counter, so their word stands in the bubble there (`test_faces` refuses one too long).
 - After the ending nearly everybody has a `once`. A flow that reads another line there adds `said:<id>` to `--seen`.
 
 ## A villager, and their day
@@ -95,14 +95,14 @@ All but the last are in `assets/data/`.
 3. Their face: `tools/portraits/`, whose README says how. `test_faces` refuses a speaker without one, and two people alike on one map.
 
 - `evening` is where somebody goes after dark, and what they say there. Ask `Evenings.at` where they are, never their row: the arrow, the map and the Post's leads do.
-- Whoever the story or a letter waits for stays up (`Evenings.waited_on`), so nobody it needs is ever missing (`test_village_remembers`).
+- Whoever the story or a letter waits for stays up (`Evenings.waited_on`, `test_village_remembers`).
 - Somebody the story brings home is a row in `recruits` with a `comesHome` (`Holdings.come_home`).
 - Stand somebody on their cell before they enter the tree. Moved after it while a screen holds the world, their body stays at the map's corner.
 
 ## A quest's words
 
 - The talk that gives one is `ask` in place of all they would say, or else their own lines, then `accepted`: the asking, not the thanks. The talk that takes it back is `completed` alone.
-- **No two errands are the same outing.** Read who already sends the hero there. Give something to do rather than one more count: a find where the place is the puzzle, a wagon to walk, a question at the end.
+- **No two errands are the same outing.** Read who already sends the hero there. Give something to do rather than one more count: a place to puzzle out, a wagon to walk, a question at the end.
 - A giver offers their quests in the file's order, one at a time: an `opensAfter` not met yet holds back all that come after.
 - A find kept for a quest is a chest with `quest`: it lies out once the quest is taken, and its `said` is the place for a twist. In a wood it says `clearing`, or a tree hides it.
 - An answer (`choice`) leaves something in the world to come upon: a `mark`, a `bench`, a villager with a `when` (`test_choices`). A mark is drawn as its map is, so it shows at the next visit.
@@ -123,17 +123,17 @@ All but the last are in `assets/data/`.
 - It plays on the game's own maps: a `world` stage with its `map` and its `hour`. Only the opening is painted.
 - **It is cut to its music.** `t` is the second of the theme a step runs at, `on` the phrase it lands on, measured in `paid_music.json`. A cut moves with its phrase (`test_story_scores`, `test_opening_score`).
 - A new kind of step reads its movement off the scene's clock, so a slow frame never parts it from the music.
-- A line stays for its `hold`, or until it is typed and read if that takes longer. A French line too long pushes what follows off its phrase.
-- **Everyone on stage does something true**: a walk, a `give`, a look. The world's hero only stands, so an actor with `hero` acts in their place, and a named actor's next step is its next gesture. A cut in the same place is another `stage`: nothing is drawn again (but with `anew`), and its actors are stated again.
-- With Reduce motion the camera stays where the stage put it and a `path` where it starts: both must be a picture already.
+- A line stays for its `hold`, or longer, until it is typed and read: a French line too long pushes what follows off its phrase.
+- **Everyone on stage does something true.** The world's hero only stands: an actor with `hero` acts in their place. A cut in the same place is another `stage` that states its actors again (`anew` draws it again).
+- With Reduce motion the camera and a `path` stay where they start: that must be a picture already.
 - E goes to the next line and Esc to the end, so what must happen after a scene is in `on_done`, never in a step.
-- The opening's paintings are a script each in `tools/opening/`: `preview.py` shows one at a given second, `pack.py` makes them ready, 400 KB in all.
+- The opening's paintings are a script each in `tools/opening/`: `preview.py` shows one at a given second, `pack.py` makes them ready.
 
 ## The Night of Ash
 
 Its rules are `Prologue`, its words `prologue` in `progression.json`.
 
-- It is the tutorial: one thing learnt a beat, and doing it ends the beat. Keep it short: two fires teach what three do.
+- It is the tutorial: one thing learnt a beat, by doing it. Two fires teach what three do.
 - Only the survivors are about, those with a `prologue` in `npcs.json`. Each plays their scene on their own step, else says `before` or `after`, which never names a place.
 - No quest is offered, and every guide points where `Prologue.goal` says. A gate says `gate_line()`, a door or a board `later_line()`.
 - A thing a beat waits for goes in `Prologue.keeps`: sold or dropped, the night would never end.
@@ -148,12 +148,12 @@ Its rules are `Bells`, its words `bells` in `progression.json`, and `Night` play
 
 ## After the ending
 
-- Morvax asks one question by the fountain. The answer, `ending_home` or `ending_stay`, is the story's last word, and `Homecoming.place` says where he stands from then on.
-- The last chapter, the first lamp (`features/first_lamp/`), opens on that answer. What the hero did in the Vault before still counts.
+- Morvax asks one question by the fountain. The answer, `ending_home` or `ending_stay`, is the story's last word, and `Homecoming.place` where he stands after.
+- The last chapter, the first lamp (`features/first_lamp/`), opens on that answer.
 
 ## Bram beside the hero
 
-- He offers to come for chapter 3 alone, and walks beside the hero only outside Pixelheim (`Company`, `companion.json`). At home he is at his wall, where a quest or a letter finds him.
+- He offers to come for chapter 3 alone, and walks beside the hero only outside Pixelheim (`Company`, `companion.json`). At home he is at his wall.
 - His lines are tried in order against `CompanionTalk.now()`, each said once a hero, never in a fight. One cut short is said again.
 
 ## A foe that stands down
