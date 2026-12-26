@@ -23,6 +23,9 @@ shader_type canvas_item;
 // by where its own picture lies. A rock, a log, a mushroom is `still`.
 uniform bool strewn = false;
 uniform bool still = false;
+// What is sown is waded into (`wade`): it hides whoever stands in it to the
+// waist, no more, so it never opens round them.
+uniform bool wade = false;
 const float TREE = 30.0;
 const float TRUNK = 0.33;
 const float REACH = 34.0;
@@ -55,7 +58,7 @@ void fragment() {
 	at.x -= floor(leans * clamp(1.0 - at.y / moves, 0.0, 1.0) * max(size.y / REACH, 0.7) + 0.5);
 	vec2 last = size - 1.0;
 	COLOR = at.x < 0.0 || at.x > last.x ? vec4(0.0) : tint * texelFetch(TEXTURE, ivec2(corner + at), 0);
-	COLOR.a *= see_through(canvas_pos, foot);
+	COLOR.a *= wade ? 1.0 : see_through(canvas_pos, foot);
 	NORMAL_MAP = RELIEF_FLAT;
 	rim_open = vec4(0.0);
 	if (light_rim > 0.0 && COLOR.a >= 0.5) {

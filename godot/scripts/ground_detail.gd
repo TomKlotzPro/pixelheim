@@ -3,9 +3,10 @@ class_name GroundDetail
 ## The small things in the grass (PIX-305), which Scatter.detail picks a cell
 ## at a time: what grows (tufts, clover, flowers, reeds, saplings: GROWS, in
 ## our own hand's pictures, WorldArt's "nature", in the wind), and what lies
-## (pebbles, twigs, the Ash's char and cinders: DRAWINGS, a pixel a letter,
-## toned with the region). Flat on the ground on two tile layers (MapView),
-## and never in the way.
+## (the mire's moss, roots and puddles, LIES, its pictures too; pebbles, twigs,
+## the Ash's char and cinders: DRAWINGS, a pixel a letter, toned with the
+## region). Flat on the ground on two tile layers (MapView), and never in the
+## way.
 
 ## What grows, each kind the pictures it comes in, by turns.
 const GROWS := {
@@ -20,6 +21,15 @@ const GROWS := {
 	"reeds": ["reed_1", "reed_2", "reed_4", "reed_3"],
 	"sedge": ["grass_tall_1", "grass_tall_2", "grass_tall_3"],
 	"sapling": ["sapling_1", "sapling_2"],
+}
+## What lies in the mire, kept within its tile; a picture of the sheet has
+## CLEAR empty pixels all round it.
+const CLEAR := 2
+const LIES := {
+	"moss": ["moss_1", "moss_2", "moss_3"],
+	"roots": ["root_1", "root_2"],
+	"puddle": ["puddle_1", "puddle_2"],
+	"bubbles": ["bubbles_1", "bubbles_2"],
 }
 ## A tile of what grows, in pixels, wider and taller than its cell (which
 ## lies in it from CELL_IN on); and where a picture's foot stands from its
@@ -77,20 +87,13 @@ const DRAWINGS := {
 		"..K..",
 	],
 }
-## The colours, Shade's: his grass's light, dark and mid tufts, the Medieval
-## Age's deeper greens, a bright tip; petals white, yellow, rose and
-## lavender with their hearts; his stones and twig; a cattail's brown.
+## The colours, the paintbox's (tools/hand/kit.py): stone, wood; and burnt
+## (PIX-308), char, charred wood, its ash; a cinder's crust and its glow, deep
+## red to bright.
 const INKS := {
-	"L": Color("9fb747"), "D": Color("7e9e3f"), "M": Color("96b146"), "G": Color("6b9447"),
-	"g": Color("506930"), "B": Color("b4ce45"),
-	"w": Color("f2f2f2"), "y": Color("f1d068"), "o": Color("cbae41"), "r": Color("da866d"),
-	"R": Color("b46150"), "v": Color("9a98e4"), "V": Color("8774b7"),
-	"s": Color("b2ba82"), "S": Color("787f4f"), "z": Color("4b4f2b"),
-	"t": Color("d4a753"), "T": Color("67463d"), "c": Color("603616"),
-	# Burnt (PIX-308): char, charred wood, its ash; a cinder's crust and its
-	# glow, deep red to bright.
-	"K": Color("2e2a2c"), "N": Color("4a403c"), "X": Color("6a5a50"), "A": Color("a29a92"),
-	"Q": Color("7d7670"), "U": Color("c4beb6"), "H": Color("8c2f22"), "E": Color("e0743a"), "F": Color("ffd27a"),
+	"s": Color("cbc8c4"), "S": Color("a6a5b2"), "z": Color("5a5678"), "t": Color("c98f5c"), "T": Color("7b4a42"),
+	"K": Color("2c2340"), "N": Color("40344f"), "X": Color("5b4d62"), "A": Color("aa9b9d"),
+	"Q": Color("80717d"), "U": Color("d3c7ba"), "H": Color("a8402e"), "E": Color("ea7a2e"), "F": Color("fbb440"),
 }
 ## Where in its cell a drawing's top-left stands, by variant (in pixels);
 ## the odd variants are mirrored.
@@ -115,7 +118,7 @@ static var _kinds: Array = []
 ## The kinds in the sheet's order.
 static func kinds() -> Array:
 	if _kinds.is_empty():
-		_kinds = DRAWINGS.keys() + GROWS.keys()
+		_kinds = DRAWINGS.keys() + GROWS.keys() + LIES.keys()
 		_kinds.sort()
 	return _kinds
 
@@ -169,6 +172,13 @@ static func tileset() -> TileSet:
 				# A bank's spots are the reeds': a wider drawing keeps in its tile.
 				var at := spot(variant).min(Vector2i(TILE - (drawing[0] as String).length(), TILE - drawing.size()))
 				_draw(image, drawing, Vector2i(variant * TILE, row * TILE) + at, variant % 2 == 1)
+		var family := WorldArt.texture(Woods.FAMILY, Woods.GIANT).atlas.get_image()
+		family.convert(Image.FORMAT_RGBA8)
+		for kind: String in LIES:
+			for variant in spots():
+				# Without the clear pixels round it.
+				var from := Rect2i(WorldArt.texture(Woods.FAMILY, LIES[kind][variant % LIES[kind].size()]).region).grow(-CLEAR)
+				image.blit_rect(family, from, coords(kind, variant) * TILE + spot(variant).min(Vector2i.ONE * TILE - from.size))
 		_tileset = TileSet.new()
 		_tileset.tile_size = Vector2i(TILE, TILE)
 		var source := TileSetAtlasSource.new()
