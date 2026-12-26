@@ -130,8 +130,8 @@
    166
   ],
   "first/nobody_page.png": [
-   42,
-   54
+   39,
+   45
   ]
  },
  "stamps": {
@@ -728,7 +728,7 @@
     44
    ],
    "hero": [
-    -18,
+    -22,
     -4
    ],
    "name": [
@@ -773,436 +773,452 @@
  },
  "small_hero": {
   "blink": [
-   47,
-   30
+   57,
+   16
   ],
   "satchel": [
-   34,
-   49
+   43,
+   25
   ],
   "shield/none_held": [
-   74,
-   41
+   73,
+   29
   ],
   "shield/orb_held": [
-   73,
-   37
+   70,
+   24
   ],
   "shield/orb_mark": [
-   71,
-   35
+   68,
+   22
   ],
   "hands/bare": [
-   28,
-   42
+   40,
+   36
   ],
   "hands/glove": [
-   28,
-   42
+   40,
+   35
   ],
   "feet/plain": [
-   44,
+   48,
    70
   ],
   "feet/boot": [
-   44,
-   65
+   48,
+   61
   ],
   "head/Human-Worker-Red": [
-   41,
-   11
+   46,
+   6
   ],
   "head/Archer-Leather": [
-   33,
-   6
+   34,
+   3
   ],
   "head/Guard-Iron": [
-   38,
-   4
+   40,
+   3
   ],
   "head/Warrior-Wyrm": [
-   32,
-   5
-  ],
-  "head/Archer-Greymaw": [
-   40,
-   9
-  ],
-  "head/Archer-Oilskin": [
-   32,
-   7
-  ],
-  "head/Warrior-Blackiron": [
-   32,
-   5
-  ],
-  "head/Guard-Warden": [
-   38,
+   41,
    4
   ],
+  "head/Archer-Greymaw": [
+   46,
+   3
+  ],
+  "head/Archer-Oilskin": [
+   41,
+   3
+  ],
+  "head/Warrior-Blackiron": [
+   41,
+   4
+  ],
+  "head/Guard-Warden": [
+   40,
+   3
+  ],
   "head/Mage-Frost": [
-   34,
-   6
+   40,
+   3
   ],
   "head/Archer-Brakeman": [
-   31,
-   6
+   36,
+   4
   ],
   "head/Archer-Purple": [
    41,
-   11
+   3
   ],
   "body/Human-Worker-Red_wind": [
-   60,
-   32
+   27,
+   15
   ],
   "body/Human-Worker-Red_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Human-Worker-Red": [
-   43,
-   41
+   48,
+   19
   ],
   "body/Human-Worker-Red_arm": [
-   30,
-   44
+   41,
+   26
   ],
   "body/Archer-Leather_wind": [
-   60,
-   32
+   27,
+   15
   ],
   "body/Archer-Leather_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Archer-Leather": [
-   43,
-   41
+   48,
+   19
   ],
   "body/Archer-Leather_arm": [
-   30,
-   41
+   41,
+   24
   ],
   "body/Archer-Traveler_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Archer-Traveler_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Archer-Traveler": [
-   43,
-   41
+   48,
+   19
   ],
   "body/Archer-Traveler_arm": [
-   30,
-   41
+   41,
+   24
   ],
   "body/Archer-Shadow_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Archer-Shadow_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Archer-Shadow": [
-   43,
-   41
+   48,
+   19
   ],
   "body/Archer-Shadow_arm": [
-   30,
-   41
+   40,
+   24
   ],
   "body/Archer-Oilskin_wind": [
-   60,
-   32
+   27,
+   15
   ],
   "body/Archer-Oilskin_back": [
-   40,
-   55
+   48,
+   43
   ],
   "body/Archer-Oilskin": [
-   40,
-   41
+   44,
+   19
   ],
   "body/Archer-Oilskin_arm": [
-   30,
-   41
+   40,
+   25
   ],
   "body/Archer-Ranger_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Archer-Ranger_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Archer-Ranger": [
-   43,
-   41
+   48,
+   19
   ],
   "body/Archer-Ranger_arm": [
-   30,
-   41
+   40,
+   24
+  ],
+  "body/Mage-Midnight_wind": [
+   27,
+   15
   ],
   "body/Mage-Midnight_back": [
-   36,
-   42
-  ],
-  "body/Mage-Midnight": [
-   39,
-   41
-  ],
-  "body/Mage-Midnight_arm": [
-   30,
-   41
-  ],
-  "body/Mage-Frost_back": [
-   36,
-   42
-  ],
-  "body/Mage-Frost": [
-   39,
-   41
-  ],
-  "body/Mage-Frost_arm": [
-   30,
-   42
-  ],
-  "body/Mage-Silk_back": [
-   36,
-   42
-  ],
-  "body/Mage-Silk": [
-   39,
-   41
-  ],
-  "body/Mage-Silk_arm": [
-   30,
-   41
-  ],
-  "body/Mage-Cyan_back": [
-   36,
-   42
-  ],
-  "body/Mage-Cyan": [
-   39,
-   41
-  ],
-  "body/Mage-Cyan_arm": [
-   30,
-   41
-  ],
-  "body/Soldier-Iron_wind": [
-   60,
+   35,
    32
   ],
+  "body/Mage-Midnight": [
+   42,
+   19
+  ],
+  "body/Mage-Midnight_arm": [
+   37,
+   24
+  ],
+  "body/Mage-Frost_wind": [
+   27,
+   15
+  ],
+  "body/Mage-Frost_back": [
+   35,
+   32
+  ],
+  "body/Mage-Frost": [
+   42,
+   19
+  ],
+  "body/Mage-Frost_arm": [
+   37,
+   24
+  ],
+  "body/Mage-Silk_wind": [
+   27,
+   15
+  ],
+  "body/Mage-Silk_back": [
+   35,
+   32
+  ],
+  "body/Mage-Silk": [
+   42,
+   19
+  ],
+  "body/Mage-Silk_arm": [
+   37,
+   24
+  ],
+  "body/Mage-Cyan_wind": [
+   27,
+   15
+  ],
+  "body/Mage-Cyan_back": [
+   35,
+   32
+  ],
+  "body/Mage-Cyan": [
+   42,
+   19
+  ],
+  "body/Mage-Cyan_arm": [
+   37,
+   24
+  ],
+  "body/Soldier-Iron_wind": [
+   27,
+   15
+  ],
   "body/Soldier-Iron_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Soldier-Iron": [
-   42,
-   41
+   48,
+   19
   ],
   "body/Soldier-Iron_arm": [
-   30,
-   41
+   41,
+   24
   ],
   "body/Soldier-Blue_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Soldier-Blue_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Soldier-Blue": [
-   42,
-   41
+   48,
+   19
   ],
   "body/Soldier-Blue_arm": [
-   30,
-   41
+   41,
+   24
   ],
   "body/Warrior-Scaled_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Warrior-Scaled_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Warrior-Scaled": [
-   42,
-   41
+   47,
+   19
   ],
   "body/Warrior-Scaled_arm": [
-   30,
-   41
+   40,
+   24
   ],
   "body/Warrior-Gilded_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Warrior-Gilded_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Warrior-Gilded": [
-   42,
-   41
+   47,
+   19
   ],
   "body/Warrior-Gilded_arm": [
-   30,
-   41
+   40,
+   24
   ],
   "body/Warrior-Blackiron_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Warrior-Blackiron_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Warrior-Blackiron": [
-   42,
-   41
+   47,
+   19
   ],
   "body/Warrior-Blackiron_arm": [
-   30,
-   41
+   40,
+   24
   ],
   "body/Guard-Runic_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Guard-Runic_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Guard-Runic": [
-   41,
-   41
+   46,
+   19
   ],
   "body/Guard-Runic_arm": [
-   30,
-   41
+   40,
+   24
   ],
   "body/Guard-Warden_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Guard-Warden_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Guard-Warden": [
-   41,
-   41
+   46,
+   19
   ],
   "body/Guard-Warden_arm": [
-   30,
-   41
+   40,
+   24
   ],
   "body/Guard-Knight_wind": [
-   31,
-   40
+   24,
+   15
   ],
   "body/Guard-Knight_back": [
-   46,
-   57
+   48,
+   43
   ],
   "body/Guard-Knight": [
-   41,
-   41
+   46,
+   19
   ],
   "body/Guard-Knight_arm": [
-   30,
-   41
+   40,
+   24
   ],
   "weapon/sword_metal": [
-   25,
-   10
+   41,
+   52
   ],
   "weapon/sword_rest": [
-   24,
-   10
+   38,
+   38
   ],
   "weapon/axe_metal": [
-   20,
-   21
+   30,
+   63
   ],
   "weapon/axe_rest": [
-   19,
-   20
+   29,
+   38
   ],
   "weapon/hammer_metal": [
-   19,
-   21
+   33,
+   67
   ],
   "weapon/hammer_rest": [
-   18,
-   20
+   32,
+   38
   ],
   "weapon/dagger_metal": [
-   25,
-   25
+   41,
+   52
   ],
   "weapon/dagger_rest": [
-   25,
-   25
+   39,
+   40
   ],
   "weapon/bow_metal": [
-   29,
-   20
+   34,
+   19
   ],
   "weapon/bow_rest": [
-   28,
+   34,
    19
   ],
   "weapon/staff_metal": [
-   26,
-   8
+   38,
+   4
   ],
   "weapon/staff_rest": [
-   23,
-   7
+   35,
+   4
   ],
   "weapon/wand_metal": [
-   20,
-   19
-  ],
-  "weapon/wand_rest": [
-   23,
+   28,
    21
   ],
+  "weapon/wand_rest": [
+   30,
+   23
+  ],
   "shield/buckler": [
-   70,
-   45
+   67,
+   33
   ],
   "shield/buckler_mark": [
-   69,
-   44
+   67,
+   33
   ],
   "shield/kite": [
    66,
-   46
+   32
   ],
   "shield/kite_mark": [
    65,
-   46
+   31
   ],
   "shield/tower": [
-   66,
-   44
+   65,
+   30
   ],
   "shield/tower_mark": [
    65,
-   44
+   30
   ]
  }
 }
