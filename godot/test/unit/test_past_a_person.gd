@@ -82,7 +82,7 @@ func test_a_person_in_the_heros_own_row_still_stops_them() -> void:
 		assert_eq(step, Vector2.ZERO, "%s px off the row's middle: no way round them" % off)
 
 
-## A stump on `cell`, its body as MapView._add_solid_decor makes it.
+## A stump on `cell`, its body as FieldLayer._add_solid_decor makes it.
 func _stump(cell: Vector2i) -> void:
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()

@@ -1,0 +1,95 @@
+class_name ChestsLayer
+extends MapLayer
+## areas: town quest
+## The chests, shut or open, and the treasure and finds that lie out on the
+## ground (Interactables.chests_on), each quest's find marked where it lies;
+## MapView's `decor_chests` unit. What grows to be picked, and how a pickup
+## lies, is PatchesLayer's.
+
+func build(view: MapView, slices: Slicer) -> void:
+	slices.add("decor_chests", func() -> void: _decor_chests(view))
+
+
+## The chests and the treasure on the ground, as they stand; and the old
+## oak a find lies in the hollow of (its `mark`), there before the find and
+## after it: one of the old giants, its foot at the top of the find's cell,
+## so the find lies at its roots.
+static func _decor_chests(view: MapView) -> void:
+	view.chest_sprites = {}
+	for chest: Dictionary in Interactables.chests_on(view.data.id):
+		if chest.get("mark", "") == "oak":
+			WoodsLayer.add_wood(view, Woods.GIANT, Vector2(Vector2i(int(chest["x"]), int(chest["y"])) * TILE) + Vector2(TILE / 2.0, 1))
+	show_finds(view)
+
+
+## The finds that lie out and aren't drawn yet, drawn: as the map is, once a
+## quest keeping one is taken, and a picked one back from a lapsed clock.
+static func show_finds(view: MapView) -> void:
+	for chest: Dictionary in Interactables.chests_on(view.data.id):
+		if view.chest_sprites.has(chest["id"]) or not Interactables.lies_out(chest, GameState.progression.quests):
+			continue
+		var opened := GameState.spoils.is_opened(chest)
+		if opened and chest["look"] != "chest":
+			continue
+		var cell := Vector2i(int(chest["x"]), int(chest["y"]))
+		if chest["look"] != "chest":
+			# A pouch on the road, herbs in the grass, a canary in her cage:
+			# picked up, the size of what lies about.
+			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.find("forest_herb", cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "find_canary" if chest["look"] == "cage" else "pouch"), cell, 1.0))
+			view.actors.add_child(lying)
+			view.chest_sprites[chest["id"]] = lying
+			continue
+		var sprite := Sprite2D.new()
+		sprite.set_meta("snow", PropsLayer.snowy(view, cell))
+		if view.data.style == "cave":
+			sprite.set_meta("of", DungeonArt.family(view.dressing["look"]))
+		show_chest(sprite, opened)
+		sprite.position = MapView.center(cell)
+		sprite.add_to_group("decor")
+		view.actors.add_child(sprite)
+		view.chest_sprites[chest["id"]] = sprite
+		# Furniture blocks the tile; ground treasure never does. The grid
+		# knows too, so nothing spawns or paces into it.
+		view.data.covered[cell] = true
+		var body := StaticBody2D.new()
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(TILE, TILE)
+		shape.shape = rect
+		body.add_child(shape)
+		body.position = MapView.center(cell)
+		body.add_to_group("decor")
+		view.actors.add_child(body)
+
+
+## A find a quest sends the hero to: the thing itself (PatchesLayer.find; as
+## the road's small brown pouch it was lost among the stumps and pebbles),
+## under the burnt steads' glint (AshRuins: lit day and night), and a jarred
+## wisp (its `mark`) in the fen's wisps' halo and light.
+static func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
+	var lying := PatchesLayer.find(chest["loot"]["itemId"], cell)
+	var glint := AnimatedSprite2D.new()
+	glint.sprite_frames = AshRuins.glint_frames()
+	glint.centered = false
+	glint.material = Lights.unshaded()
+	glint.position = Vector2(-TILE / 2.0, -TILE)
+	glint.play()
+	lying.add_child(glint)
+	if chest.get("mark", "") == "wisp":
+		var halo := Sprite2D.new()
+		halo.texture = MireArt.halo()
+		halo.material = Lights.glow()
+		lying.add_child(halo)
+		lying.add_child(Lights.make(Vector2.ZERO, MireDressing.WISP_REACH, MireArt.WISP, MireDressing.WISP_ENERGY))
+	return lying
+
+
+## `sprite`, in the middle of its cell, drawn as a chest shut or open, its
+## foot on the cell's: the lid stands up over it, so an open one is taller. A
+## dungeon's is of its own make (its `of`: DungeonArt's sheets).
+static func show_chest(sprite: Sprite2D, opened: bool) -> void:
+	var of := String(sprite.get_meta("of", "things"))
+	var art := "chest_open" if opened else ("chest_snow" if sprite.get_meta("snow", false) else "chest")
+	sprite.texture = WorldArt.texture(of, art)
+	sprite.centered = false
+	sprite.offset = Vector2(0, TILE / 2.0) - WorldArt.foot(of, art)

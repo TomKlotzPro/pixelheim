@@ -100,7 +100,7 @@ godot/                 the game (Godot 4.7, GDScript)
     state/             the rules and the save: GameState (autoload) and pure static classes
                        - SaveCodec, Bestiary, Economy, Skills, Quests, Town... - tested with GUT
     world.gd           the play: actors, the HUD, interaction, combat, music
-    map_view.gd        a map as drawn: ground, houses, rooms, dungeons, props, chests
+    map_view.gd        a map as drawn: the order its parts go in, each a layer in map_layers/ (ground, props, lights...)
     *_screen.gd        menus and screens, all styled by ui_style.gd
     puny_*.gd          Shade's art laid over the maps: terrain, dungeons, the town, props
   assets/              art (Shade's CC0 packs), fonts, audio, and the game's data:

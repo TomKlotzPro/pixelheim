@@ -59,7 +59,7 @@ func _stand(view: MapView, mark: Dictionary) -> void:
 	match String(mark["look"]):
 		"oak":
 			var foot := Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 2)
-			view.add_wood(Woods.GIANT, foot)
+			WoodsLayer.add_wood(view, Woods.GIANT, foot)
 			# The door at the foot of the trunk, sorted just before it.
 			var door := Sprite2D.new()
 			door.texture = door_texture()

@@ -43,7 +43,7 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 		return
 	if not Depths.open_shortcut(map, GameState.progression.hunted):
 		return
-	world.view.reopen(door["cell"])
+	BlockersLayer.reopen(world.view, door["cell"])
 	_opened(door["cell"])
 	Sound.play("shortcut_open")
 	# Under the Hollow King, the lower stair to the day's deep (PIX-643).
@@ -53,7 +53,7 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 	# line.
 	var lower := world.open_lower(map)
 	if lower != Depths.NOWHERE:
-		world.view.reopen(lower)
+		BlockersLayer.reopen(world.view, lower)
 		_opened(lower)
 		world.messages.log_fight(Depths.lower_line(map.id))
 	# One way up is told, not two: the stair that rises where it fell, else
@@ -96,7 +96,7 @@ func _rise(fell: Vector2i, door: Dictionary, boss: Node) -> void:
 			for across: int in [-6, 0, 6]:
 				world.fx.dust(MapView.center(cell) + Vector2(across, 4)))
 	rise.risen.connect(func() -> void:
-		world.view.sign_way_out(cell)
+		DungeonLayer.sign_way_out(world.view, cell)
 		world.messages.log_lines([String(door["fell"])], false, true))
 	# Under the actors, over the floor and what stands on it.
 	world.view.dungeon_objects.add_child(rise)
@@ -113,12 +113,12 @@ func stair() -> String:
 
 
 ## A way out opening (PIX-292): light bursts and dust rises off it, and
-## a lamp stays lit over it (MapView.light_way_out).
+## a lamp stays lit over it (DungeonLayer.light_way_out).
 func _opened(cell: Vector2i) -> void:
 	var at := MapView.center(cell)
 	world.fx.dust(at)
 	world.fx.skill_flash(at, UiStyle.BRASS_LIGHT)
-	world.view.light_way_out(cell)
+	DungeonLayer.light_way_out(world.view, cell)
 
 
 ## The floor of a region's dungeon come to (PIX-255): which one of how

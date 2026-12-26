@@ -234,9 +234,9 @@ func _process(delta: float) -> void:
 	if respawn_check <= 0:
 		respawn_check = 1.0
 		foes.keep_hours()
-		view.refresh_patches()
+		PatchesLayer.refresh_patches(view)
 		# The post box's pennant goes up with the morning's post (PIX-320).
-		view.show_post_box()
+		PatchesLayer.show_post_box(view)
 		folk.keep_hours()
 		hud.hint_boards()
 		for feature in Features.all():
@@ -405,6 +405,6 @@ func _build_hud() -> void:
 	# its next drawing; upgrade when a giver asks for a find over the line.
 	GameState.dialogue_closed.connect(func(_who: String) -> void:
 		if view != null:
-			view.show_finds())
+			ChestsLayer.show_finds(view))
 	# The quill by the clock writes as a moment is saved (PIX-302 step 4).
 	GameState.saved.connect(hud.on_saved)

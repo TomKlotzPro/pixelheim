@@ -114,7 +114,7 @@ static func five_lit(root: Node2D, i: int, reach: float, tint: Color, energy: fl
 	var halo := Sprite2D.new()
 	halo.texture = Lights.soft()
 	halo.scale = Vector2.ONE * HALO * 2.0 / halo.texture.get_width()
-	halo.self_modulate = Color(MapView.HALO_TINT, HALO_PEAK)
+	halo.self_modulate = Color(LightsLayer.HALO_TINT, HALO_PEAK)
 	halo.material = Lights.glow()
 	halo.position = heart
 	root.add_child(halo)

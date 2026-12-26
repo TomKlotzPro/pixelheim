@@ -238,12 +238,12 @@ func build(view: MapView, slices: Slicer) -> void:
 			_raise_hut(view, hut))
 	slices.add("decor_mire_trees", func() -> void:
 		for cell: Vector2i in laid["trees"]:
-			view.add_wood(TREES_IN[laid["trees"][cell]], Vector2(cell * TILE) + Vector2(TILE / 2.0 + absi(hash(cell)) / 4096 % 5 - 2, TILE - 1))
+			WoodsLayer.add_wood(view, TREES_IN[laid["trees"][cell]], Vector2(cell * TILE) + Vector2(TILE / 2.0 + absi(hash(cell)) / 4096 % 5 - 2, TILE - 1))
 			block(view, cell))
 	slices.add("decor_mire_reeds", func() -> void:
 		for cell: Vector2i in laid["reeds"]:
 			# Walked through, as tall as the hero (PIX-429).
-			view.add_wood(REEDS_IN[laid["reeds"][cell]], Vector2(cell * TILE) + Vector2(TILE / 2.0 + (absi(hash(cell)) >> 9) % 7 - 3, TILE - 1)))
+			WoodsLayer.add_wood(view, REEDS_IN[laid["reeds"][cell]], Vector2(cell * TILE) + Vector2(TILE / 2.0 + (absi(hash(cell)) >> 9) % 7 - 3, TILE - 1)))
 	slices.add("decor_mire_wisps", func() -> void:
 		var wisps: Array[Node2D] = []
 		for at: Vector2i in WISPS:
