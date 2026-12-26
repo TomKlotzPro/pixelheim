@@ -420,8 +420,8 @@ def divine_heal(t):
     else:
         hoop(cel, 7.5, 7 + 7.5 * opened ** .6, 3 - 2.4 * opened, (5, 4, 3) if opened < .3 else (4, 3, 3) if opened < .6 else (3, 3, 2), max(0, opened - .3) * 1.25)
     flash = max(0, 1 - abs(t - .6) / .16)
-    if flash:  # four rays, and four lesser between
-        for k in range(8):
+    if flash:  # three rays, and four lesser between: none down over the face
+        for k in (0, 1, 3, 4, 5, 6, 7):
             a, great = TURN * k / 8, k % 2 == 0
             for r in np.arange(9 if k % 4 == 0 else 4.5, (9 if k % 4 == 0 else 4.5) + (6 if great else 3) * flash, .5):
                 x, y = 15.99 + math.cos(a) * r, 7.5 + math.sin(a) * r * (.8 if great else .62)
@@ -440,8 +440,8 @@ LEAVES = {  # a leaf that points up, up and to the right, and right, great, midd
 }
 
 
-def leaf(cel, x, y, way, size, dim=0):
-    """A leaf about (x, y) that points `way` (a turn from straight up), its upper half in the light, in its own plum line."""
+def leaf(cel, x, y, way, size, lit=False):
+    """A leaf about (x, y) that points `way` (a turn from straight up), its upper half in the light; a dark line parts it from the ones behind."""
     eighth = round(way / TURN * 8) % 8
     rows = LEAVES[('n', 'ne', 'e', 'ne', 'n', 'ne', 'e', 'ne')[eighth]][size]
     if eighth in (5, 6, 7):
@@ -449,40 +449,39 @@ def leaf(cel, x, y, way, size, dim=0):
     if eighth in (3, 4, 5):
         rows = [r.translate(str.maketrans('ab', 'ba')) if eighth != 4 else r for r in rows[::-1]]
     piece = Cel(cel.w, cel.h)
-    piece.map(round(x - len(rows[0]) / 2), round(y - len(rows) / 2), rows, {k: C('leaf', tone - dim) for k, tone in (('a', 5), ('r', 6), ('b', 3), ('s', 4))})
-    piece.outline()
-    cel.put(piece, 0, 0)
+    wide, high = len(rows[0]), len(rows)
+    piece.map(min(max(1, round(x - wide / 2)), cel.w - 1 - wide), min(max(1, round(y - high / 2)), cel.h - 1 - high), rows, {k: C('leaf', tone) for k, tone in (('a', 6 if lit else 5), ('r', 6), ('b', 5 if lit else 3), ('s', 4))})
+    before(cel, piece, C('leaf', 1))
 
 
 def vitality_heal(t):
-    """Life that rises: from a ring of green at the feet, leaves run up round the hero on a thread of light, and scatter over the head."""
-    far_side, air, cel = Cel(32, 40), Cel(32, 40), Cel(32, 40)
-    lead = key(t, (0, .4), (1, 2.18))
-    if t < .4:
-        ring(air, 35, 8 + 14 * t, 2.6 + 2 * t, C('leaf', 6 if t < .1 else 5), C('leaf', 4), thick=2 if t < .2 else 1)
+    """Two branches grow up round the hero from their feet, leaf by leaf; a light runs through them, then the leaves come
+    loose from the lowest up, and rise."""
+    air, cel = Cel(32, 40), Cel(32, 40)
+    grown = key(t, (0, .26), (.34, 1.02))
+    if t < .3:
+        ring(air, 35, 8 + 20 * t, 2.4 + 3 * t, C('leaf', 6 if t < .1 else 5), C('leaf', 4), thick=2 if t < .1 else 1)
 
     def on(u):
-        a = TURN * (1.45 * u + .42)
-        return 16 + (11.4 - 2 * u) * math.cos(a), 34.5 - 28 * u + 3.4 * math.sin(a), math.sin(a)
-    for k in range(7):
-        u = lead - .15 * k
-        if .02 < u < 1:
-            x, y, near = on(u)
-            for back in np.arange(0, min(u, .12), .004):  # the light it leaves
-                bx, by, bn = on(u - back)
-                if bn > -.1 or abs(bx - 16) > 7:
-                    (air if bn > 0 else far_side).dot(math.floor(bx), math.floor(by), C('leaf', 6 if back < .07 else 5) if bn > 0 else C('leaf', 4))
-            if near > -.1 or abs(x - 16) > 6:
-                (nx, ny, _), (px, py, _) = on(u + .03), on(u - .03)
-                leaf(cel if near > 0 else far_side, x, y, math.atan2(nx - px, py - ny), 1 if u < .12 or near < -.1 else 0, int(near < -.1))
-        elif 1 <= u < 1.36:  # over the head: each its own way, and out
-            p, a = (u - 1) / .36, TURN * (1.45 + .42) + k * 2.4
-            leaf(cel, 16 + math.cos(a) * (7 + 5 * p), 9 - 4 * p + math.sin(a) * 2.6 + 4 * p * p, a + 3 * p, min(2, int(3 * p)))
-    for x, late in ((8, .1), (24, .25), (4.5, .4), (27, .5), (12, .58), (21, .66)):
+        a = math.radians(6 + 146 * u)
+        return 11 * math.sin(a), 19.5 + 15.5 * math.cos(a), math.atan2(11 * math.cos(a), 15.5 * math.sin(a))
+    for side in (-1, 1):
+        for u in np.arange(max(0, (t - .54) * 4.4), min(1, grown), .01):
+            x, y, _ = on(u)
+            cel.dot(math.floor(15.99 + side * x), math.floor(y), C('leaf', 2))
+        for k in range(10):
+            u = (k + .5 + .25 * side) / 10
+            p = max(0, (t - .54 - .2 * u) / .26)  # come loose
+            if u < grown and p < 1:
+                x, y, way = on(u)
+                way += (.8 if k % 2 else -.8) + 1.6 * p
+                leaf(cel, 15.99 + side * (x + 2.3 * math.sin(way) + 2.4 * math.sin(3 * p)), y - 2.3 * math.cos(way) - 7 * p, side * way, 2 if grown - u < .07 or p > .55 else 1, abs(u - (t - .26) * 3) < .12)
+    cel.outline()
+    for x, late in ((8, .1), (24, .25), (12, .4), (21, .5), (9, .62), (19, .7)):
         p = (t - late) / .33
         if 0 < p < 1:
             star(air, x, 34 - 20 * p, 2 if .12 < p < .72 else 1, C('leaf', 6), C('jelly', 4))
-    return over(far_side, air, cel)
+    return over(air, cel)
 
 
 def light_barrier(t):
@@ -664,7 +663,7 @@ SPELLS = {
     'rock_spike': {'frames': [rock_spike(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 26], 'ground': 10},
     'rock_shards': {'frames': [rock_shards(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [24, 27], 'ground': 9},
     'divine_heal': {'frames': [divine_heal(i / 11) for i in range(11)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
-    'vitality_heal': {'frames': [vitality_heal(i / 12) for i in range(13)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
+    'vitality_heal': {'frames': [vitality_heal(i / 12) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'light_barrier': {'frames': [light_barrier(i / 13) for i in range(13)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'muscle_up': {'frames': [muscle_up(i / 12) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'haste': {'frames': [haste(i / 13) for i in range(14)], 'fps': 14, 'glow': False, 'at': [16, 24]},
