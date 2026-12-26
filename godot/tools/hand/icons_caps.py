@@ -7,12 +7,10 @@ In the maps a digit is a tone of the thing's own ramp, 0 its darkest; letters ar
 import numpy as np
 from kit import C, INK, Cel, grow, move
 
-DARK, DIM = C('jet', 0), C('jet', 1)
-
 
 def K(ramp, by=0, **more):
     """A map's key: the ramp's tones by their digits (`by`: all of them lighter or darker), the dark inside, and `more`."""
-    return dict({str(i): C(ramp, i + by) for i in range(6)}, k=DARK, K=DIM, **more)
+    return dict({str(i): C(ramp, i + by) for i in range(6)}, k=C('jet', 0), **more)
 
 
 def rows(text):
@@ -472,11 +470,11 @@ def leather_cap(c):
         ........qwq
         .........qw
         .........vq'''), QUILL)
-    c.c[20:22, 25:27] = c.c[21:23, 24] = c.c[19, 26] = -1
-    c.map(23, 19, rows('''
-        .01.
-        01..
-        0...'''), K('umber'))
+    c.map(17, 20, rows('''
+        .443.
+        4...3
+        4...2'''), K('umber'))
+    c.c[21:24, 18:21] = -1
 
 
 def iron_helm(c):
@@ -898,14 +896,15 @@ LARGE.update({
         4443333333322222
         4443333333322222
         2222222222222111''', (6, 8, '''
-        .iiiiiiiiIIj.
-        iIIIIIIIIIjjJ
-        iImIIIIjiImjJ
-        iIIIIIjiIIjjJ
-        .IIIIjiIIjjJ.
-        .IImIIIIjmjJ.
-        ..IIIIIjjjJ..
-        ...JJJJJJJ...'''), (6, 19, '''
+        iiiiiiiiiIIIj
+        imIIImIIIImjJ
+        iIIIIIIIjiIjJ
+        .IIIIIIjiIjJ.
+        .IIIIIjiIjjJ.
+        .IIIIIiIIjjJ.
+        ..IIIIIIjjJ..
+        ...IIIIjjJ...
+        ....JJJJJ....'''), (6, 19, '''
         ......xx.
         .xx..Xx..
         xxo......
