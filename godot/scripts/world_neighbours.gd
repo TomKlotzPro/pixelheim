@@ -122,7 +122,7 @@ func _process(delta: float) -> void:
 			_hours_left = 1.0
 			for id: String in drawn:
 				if drawn[id]["state"] == "ready":
-					drawn[id]["view"].set_night(DayNight.is_night(GameState.world.steps))
+					drawn[id]["view"].set_night(Weather.lamps_lit(drawn[id]["view"].data, GameState.world.steps))
 					PatchesLayer.refresh_patches(drawn[id]["view"])
 	_work()
 

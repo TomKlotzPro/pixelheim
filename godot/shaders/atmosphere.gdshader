@@ -2,7 +2,8 @@ shader_type canvas_item;
 // Each region's air over the drawn world (PIX-224), a pass between the world
 // and the HUD: heat haze shivering the Ash a pixel at a time, low fog rolling
 // over the Mire, frost creeping in from the edges of the view in the
-// Frostgate, a sea mist on the coast, rain's grey veil, and last the colour
+// Frostgate, a sea mist on the coast, the rain itself, its light cold and
+// clear, and last the colour
 // mood (Weather.MOODS: a tint, saturation and contrast); and at night the
 // moon through the clouds, the land in shade but for its patches of light.
 // Each air comes in
@@ -28,6 +29,8 @@ uniform float frost = 0.0;
 uniform float mire = 0.0;
 uniform float coast = 0.0;
 uniform float rain = 0.0;
+// How hard a storm drives it.
+uniform float gale = 0.0;
 uniform vec3 light = vec3(1.0);
 // The colour mood.
 uniform vec3 tint = vec3(1.0);
@@ -44,6 +47,17 @@ const vec3 LUMA = vec3(0.299, 0.587, 0.114);
 const float NIGHT_COVER = 0.12;
 const vec3 NIGHT_SHADE = vec3(0.64, 0.7, 0.84);
 const vec2 WARM = vec2(0.0, 0.16);
+// Rain takes the land's shades toward a deep teal and its lights toward a
+// pale sky, by this much, and wets its colours by that; never to grey, which
+// made mud of every green.
+const vec3 RAIN_DEEP = vec3(0.02, 0.1, 0.16);
+const vec3 RAIN_PALE = vec3(0.75, 0.94, 1.06);
+const float RAIN_SHARE = 0.13;
+const float RAIN_WET = 0.14;
+// A drop's streak against the hour's light, and how much of what it falls
+// past (a lamp's pool) shines in it.
+const vec3 DROP = vec3(0.4, 0.5, 0.6);
+const float DROP_LIT = 0.4;
 // How far frost reaches in from the edges, in pixels, at most.
 const float FROST_REACH = 36.0;
 // How strong a haze band must be to shift its row: most rows hold still.
@@ -61,6 +75,24 @@ float stepped(float amount, vec2 px) {
 	ivec2 block = ivec2(floor(px / 2.0)) & ivec2(3);
 	float threshold = (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
 	return floor(clamp(amount, 0.0, 1.0) * 4.0 + threshold) / 4.0;
+}
+
+float throw(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+// Whether one of a sheet of falling drops passes the world's pixel `px`: one
+// to a column `size.x` wide and `size.y` tall, a streak `tall` pixels long and
+// one wide, `share` of them, all leaning `lean` pixels to each one down.
+float falling(vec2 px, vec2 size, float tall, float speed, float lean, float share) {
+	float across = floor(px.x - px.y * lean);
+	float column = floor(across / size.x);
+	float down = px.y - floor(world_time * speed) + floor(throw(vec2(column, size.x)) * 512.0);
+	vec2 own = vec2(column, floor(down / size.y));
+	return step(throw(own), share) * step(mod(down, size.y), tall)
+		* (1.0 - step(0.5, abs(across - column * size.x - floor(throw(own.yx + 7.3) * size.x))));
 }
 
 void fragment() {
@@ -105,9 +137,17 @@ void fragment() {
 		rim *= 0.65 + 0.7 * texture(noise, on_screen / 13.0).g;
 		c = mix(c, RIME * max(light, vec3(0.35)), stepped(rim, on_screen) * 0.8 * frost);
 	}
-	// Rain greys and cools everything.
 	if (rain > 0.0) {
-		c = mix(c, dot(c, LUMA) * vec3(0.84, 0.9, 1.0), 0.3 * rain);
+		float shown = dot(c, LUMA);
+		c = mix(vec3(shown), c, 1.0 + RAIN_WET * rain);
+		c = max(mix(c, mix(RAIN_DEEP, RAIN_PALE, shown), RAIN_SHARE * rain), vec3(0.0));
+		// It falls in two sheets, the far one finer.
+		if (world_wind > 0.0) {
+			float lean = mix(0.2, 0.55, gale);
+			float drops = 0.5 * falling(px, vec2(7.0, 40.0), 4.0 + 3.0 * gale, 230.0 + 90.0 * gale, lean, 0.5 + 0.4 * gale);
+			drops = max(drops, falling(px, vec2(13.0, 66.0), 7.0 + 6.0 * gale, 320.0 + 120.0 * gale, lean, 0.45 + 0.5 * gale));
+			c += drops * min(rain, 1.0) * (DROP * dot(light, LUMA) + DROP_LIT * c);
+		}
 	}
 	// The colour mood.
 	c = mix(vec3(dot(c, LUMA)), c, saturation);

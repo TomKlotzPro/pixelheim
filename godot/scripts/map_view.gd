@@ -389,7 +389,7 @@ func building(root: Node, slices: Slicer) -> void:
 		Relief.dress(under, false)
 		Relief.dress(stand)
 		_night = -1
-		set_night(DayNight.is_night(GameState.world.steps)))
+		set_night(Weather.lamps_lit(data, GameState.world.steps)))
 
 
 ## The drawing's two roots: what lies under the actors (first under

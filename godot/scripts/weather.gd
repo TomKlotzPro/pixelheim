@@ -51,13 +51,13 @@ const SHOWER_MIN := DayNight.DAY_CYCLE_STEPS / 12.0
 const SHOWER_MAX := DayNight.DAY_CYCLE_STEPS * 3.0 / 16.0
 const SHOWER_RAMP := DayNight.DAY_CYCLE_STEPS / 48.0
 ## Rain darkens and cools the light.
-const RAIN_LIGHT := Color(0.72, 0.76, 0.85)
+const RAIN_LIGHT := Color(0.7, 0.8, 0.92)
 ## How many showers in a hundred are thunderstorms (PIX-491): never a day
 ## more of rain than before, a storm is one of the showers there were.
 const STORM_CHANCE := 35
 ## A storm's clouds darken the rain's light this much again, and its wind
 ## blows this much harder (the trees' lean, the grass's ripples).
-const STORM_LIGHT := Color(0.72, 0.76, 0.86)
+const STORM_LIGHT := Color(0.56, 0.68, 0.84)
 const STORM_WIND := 0.9
 ## The ground is wet as soon as it rains and dries over an hour of the
 ## day once the rain has gone; the puddles fill over the first part of a
@@ -279,6 +279,15 @@ static func village_rains() -> bool:
 ## (PIX-491).
 static func under_roof(map: MapData) -> bool:
 	return map != null and map.id.begins_with("town_") and village_rains()
+
+
+## Whether `map`'s lamps and windows are lit at `steps`, its sparrows gone to
+## roost and its herd asleep (MapView.set_night): at night, under a storm as
+## dark as one, and at every hour in a room with no window, as its light is
+## (LightRig, PIX-582: Morvax's candles burned by day with no halo).
+static func lamps_lit(map: MapData, steps: float) -> bool:
+	return DayNight.is_night(steps) or map.id in RoomArt.WINDOWLESS \
+		or (storm_at(steps) >= Storm.STRIKES_FROM and (rains_in(map, air_at(map, map.spawn)) or under_roof(map)))
 
 
 ## The colour mood of `weights` (air -> 0..1) at darkness `dark`: [tint,

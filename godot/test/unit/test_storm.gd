@@ -64,6 +64,17 @@ func test_a_storm_blows_with_its_rain_and_a_shower_has_none() -> void:
 	assert_eq(Weather.storm_at(heart), 0.0, "a plain shower has no thunder")
 
 
+func test_the_lamps_are_lit_under_a_storm_where_it_rains() -> void:
+	var storm := Weather.next_storm(0.0, false)
+	for id: String in ["overworld", "saltmere", "deepwood", "town_inn"]:
+		assert_true(Weather.lamps_lit(MapData.load_by_id(id), storm), "%s is dark enough for them" % id)
+	for id: String in ["frostgate", "blackiron", "seacave"]:
+		assert_false(Weather.lamps_lit(MapData.load_by_id(id), storm), "no storm over %s" % id)
+	var reach := MapData.load_by_id("overworld")
+	assert_false(Weather.lamps_lit(reach, Weather.next_shower(0.0)), "a shower by day is light enough")
+	assert_true(Weather.lamps_lit(reach, DAY * Weather.NIGHT_HOUR), "at night they are, whatever falls")
+
+
 func test_the_harness_finds_a_storm_by_day_and_at_night() -> void:
 	var day := Weather.next_storm(0.0, false)
 	assert_eq(Weather.storm_at(day), 1.0)

@@ -19,8 +19,8 @@ var weights := {}
 var rain := 0.0
 var air := ""
 var _map_of: MapData
-## What falls or drifts, by name: "drops", "splashes", "snow", "embers", "ash",
-## "spray", "fireflies", "leaves", "room_dust".
+## What falls or drifts, by name: "splashes", "snow", "embers", "ash", "spray",
+## "fireflies", "leaves", "room_dust". The rain's drops are the air's pass's.
 var particles := {}
 ## Dawn's mist (PIX-526): how thick it lies, how many misty cells round the
 ## view its banks rise from (Motes.mist_points) and whether they lie still
@@ -60,8 +60,6 @@ const BURST_POOL := 3
 ## How fast an air or the rain comes and goes, per second.
 const AIR_EASE := 0.7
 const RAIN_EASE := 0.5
-## How much thicker the rain's veil is under a thunderstorm (PIX-491).
-const STORM_VEIL := 0.4
 ## The particles cover the view and this much more each side, so nothing
 ## pops in at its edges; they draw over the actors, under the world's words.
 const MARGIN := 24.0
@@ -72,7 +70,6 @@ func _ready() -> void:
 	for kind: String in Weather.KINDS:
 		weights[kind] = 0.0
 	particles = {
-		"drops": _drops(),
 		"splashes": _splashes(),
 		"snow": snow(),
 		"embers": embers(),
@@ -175,8 +172,8 @@ func _shade() -> void:
 	shader.set_shader_parameter("view_size", view[1])
 	for kind: String in Weather.DRAWN:
 		shader.set_shader_parameter(kind, weights[kind])
-	# A storm's veil is thicker (PIX-491).
-	shader.set_shader_parameter("rain", rain * (1.0 + STORM_VEIL * lights.gale))
+	shader.set_shader_parameter("rain", rain)
+	shader.set_shader_parameter("gale", lights.gale)
 	var light: Color = lights.light
 	shader.set_shader_parameter("light", Vector3(light.r, light.g, light.b))
 	var tint: Color = mood[0]
@@ -192,7 +189,7 @@ func _fall(arrived: bool) -> void:
 	var still: bool = GameState.settings.reduce_motion
 	var map: MapData = world.map
 	var amounts := {
-		"drops": rain, "splashes": rain, "gale": world.lights.gale, "snow": weights["frost"],
+		"splashes": rain, "snow": weights["frost"],
 		"embers": weights["ash"], "ash": weights["ash"], "spray": weights["coast"],
 		"fireflies": Motes.fireflies(map, air, world.lights.dark, rain),
 		"leaves": weights["woods"] * (1.0 - 0.5 * rain),
@@ -208,15 +205,13 @@ func _fall(arrived: bool) -> void:
 	# The Ash's ash (PIX-308) made the first time it's breathed: a particle
 	# system draws from the game's dice as it's made, and one made up front
 	# shifted every seeded harness fight after it.
-	# A storm's driven rain (PIX-491) the same way, with its first storm.
-	for late: String in ["ash", "gale"]:
-		if amounts[late] > 0.05 and not particles.has(late):
-			var node := _ash() if late == "ash" else _gale()
-			node.emitting = false
-			node.z_index = Z
-			world.add_child(node)
-			particles[late] = node
-			arrived = true
+	if amounts["ash"] > 0.05 and not particles.has("ash"):
+		var ash := _ash()
+		ash.emitting = false
+		ash.z_index = Z
+		world.add_child(ash)
+		particles["ash"] = ash
+		arrived = true
 	for name: String in particles:
 		var node: CPUParticles2D = particles[name]
 		var amount: float = amounts[name]
@@ -425,25 +420,6 @@ static func picture(rows: Array) -> ImageTexture:
 			if String(rows[y])[x] == "x":
 				image.set_pixel(x, y, Color.WHITE)
 	return ImageTexture.create_from_image(image)
-
-
-## Rain: slanting streaks, falling fast with the wind from the west.
-static func _drops() -> CPUParticles2D:
-	var node := Motes.over_view(260, 0.5, Vector2(0.22, 1.0), 2.0, Vector2(250, 300), Vector2(0, 200))
-	node.texture = picture(["x", "x", "x", "x"])
-	node.particle_flag_align_y = true
-	node.color = Color(0.78, 0.86, 1.0, 0.5)
-	return node
-
-
-## A thunderstorm's rain (PIX-491), over the shower's own: longer streaks
-## driven hard aslant by the wind, faster and thicker.
-static func _gale() -> CPUParticles2D:
-	var node := Motes.over_view(320, 0.42, Vector2(0.62, 1.0), 3.0, Vector2(340, 420), Vector2(60, 240))
-	node.texture = picture(["x", "x", "x", "x", "x", "x"])
-	node.particle_flag_align_y = true
-	node.color = Color(0.8, 0.88, 1.0, 0.55)
-	return node
 
 
 ## Where the drops land: a little crown that opens and fades.

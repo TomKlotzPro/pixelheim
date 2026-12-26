@@ -79,6 +79,8 @@ const CLOUD_SHADE := 0.85
 ## How much of the sky a snowfall covers: the sun and the moon come through
 ## it, and the trees lay blue shadows on the snow.
 const SNOW_CLOUD := 0.35
+## How far a storm takes a room from its day's light to its night's.
+const STORM_INDOORS := 0.6
 ## Where the lantern the hero carries burns, from their feet: at their feet
 ## since it casts shadows (PIX-490; it was 6 pixels up, at the chest), as
 ## the hero's body keeps their feet out of every wall, and a light inside a
@@ -394,11 +396,15 @@ func _process(delta: float) -> void:
 	if world.atmosphere != null:
 		rain = world.atmosphere.rain
 		overcast = maxf(rain, maxf(world.atmosphere.weights.get("mire", 0.0), SNOW_CLOUD * world.atmosphere.weights.get("frost", 0.0)))
-	light = light.lerp(light * Weather.RAIN_LIGHT, rain)
+	# None of a low sun's warmth comes through the rain's cloud.
+	light = light.lerp(Color(minf(light.r, light.g), light.g, maxf(light.b, light.g)) * Weather.RAIN_LIGHT, rain)
 	# A thunderstorm's clouds are darker still (PIX-491), and its wind blows
 	# harder: the trees lean further, the grass ripples more.
 	gale = world.storm.storm if world.storm != null and Lights.under_sky(world.map) else 0.0
 	light = light.lerp(light * Weather.STORM_LIGHT, gale)
+	# Heard from a room, it darkens that too, the candles lit (Weather.lamps_lit).
+	var indoors: float = world.storm.storm if world.storm != null and world.storm.inside else 0.0
+	light = light.lerp(Lights.INDOOR_NIGHT, STORM_INDOORS * indoors)
 	darkness.color = light
 	RenderingServer.global_shader_parameter_set("world_tone", Vector4(light.r, light.g, light.b, night(world.map)))
 	dark = Lights.darkness(light)
@@ -444,7 +450,7 @@ func _process(delta: float) -> void:
 	var t := GameClock.seconds()
 	# The day through a room's window follows the sky, not the room's dark
 	# (PIX-311), and dims under rain.
-	var day := (1.0 - Lights.darkness(Lights.outdoor(GameState.world.steps))) * (1.0 - 0.5 * rain)
+	var day := (1.0 - Lights.darkness(Lights.outdoor(GameState.world.steps))) * (1.0 - 0.5 * rain) * (1.0 - STORM_INDOORS * indoors)
 	var flames: Array[PointLight2D] = []
 	for node in get_tree().get_nodes_in_group("lights"):
 		var lamp := node as PointLight2D
