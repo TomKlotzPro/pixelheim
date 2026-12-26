@@ -1,8 +1,8 @@
 class_name JournalLetters
 extends RefCounted
 ## areas: quest
-## The journal's Letters: on the left Maren's five in her biscuit tin, in the
-## satchel's order, the chosen one pulled out; on the right its words. One
+## The journal's Letters: Maren's five in her biscuit tin on the left, in the
+## satchel's order, the chosen one pulled out, and its words on the right. One
 ## delivered is read beside the answer that came back; a sealed one isn't - a
 ## courier never reads the post.
 

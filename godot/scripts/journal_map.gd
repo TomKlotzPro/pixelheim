@@ -1,11 +1,12 @@
 class_name JournalMap
 extends RefCounted
 ## areas: quest
-## The left page of the journal's quests (JournalQuests): the map the hero
-## draws of the story - a chapter reached is painted, one to come is in pencil,
-## Maren's letters lie where they go - and pinned over it the slip: what to do
-## next, where, and how far along (Bearing, the words of the Next line). A red
-## thread runs from the slip to the place, or to the row followed.
+## The hero's map of the story on the journal's Quests page, and pinned over it
+## the slip that says what to do next. A chapter reached is painted, one to come
+## is in pencil, and Maren's letters lie where they go. The slip has the step,
+## where, and how far along (Bearing, the words of the Next line); a red thread
+## runs from it to the place, or to the row followed. JournalQuests is the page
+## facing it.
 
 ## Which thread the slip is about, said plainly.
 const KINDS := {"main": "Main story", "quest": "Quest you follow", "bounty": "Bounty you follow", "after": "Still to do"}

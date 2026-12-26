@@ -1,11 +1,11 @@
 class_name JournalQuests
 extends RefCounted
 ## areas: quest
-## The right page of the journal's quests (JournalMap is the left): every open
-## thread by its group (Journal.rows), what each group says besides, and the
-## chosen one's card: who asks, what, where and what it pays. E, the pad's A or
-## a click follows it: the slip, the Next line, the arrow at the view's edge
-## and the map's goal all turn to it.
+## The open threads on the journal's Quests page, by their groups
+## (Journal.rows), and the chosen one's card: who asks, what, where and what it
+## pays. E, the pad's A or a click follows it: the slip, the Next line, the
+## arrow at the view's edge and the map's goal all turn to it. JournalMap is the
+## page facing it.
 
 var journal: JournalScreen
 ## The threads (Journal.rows) and the one followed (Journal.STORY for the
