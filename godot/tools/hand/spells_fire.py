@@ -198,12 +198,12 @@ def fire_burst():
     # the frame it is dead at; where its small second tip points
     rags = [
         ([(25, 34), (43, 37), (46, 23), (36, 18)], [(37, 29), (48, 21), (34, 15), (42, 4)], [8, 6.6, 4, .8], 4.4, 7.7, (-6, -9)),
-        ([(21, 32), (9, 21), (19, 0), (32, 7), (29, 15)], [(27, 24), (12, 21), (17, 9), (31, 11), (21, -2)], [9.5, 8.4, 6.2, 3.6, .8], 5.2, 9.1, (9, -9)),
+        ([(21, 32), (9, 21), (19, 0), (32, 7), (29, 15)], [(19, 27), (11, 19), (20, 12), (31, 8), (19, -2)], [9.5, 8.4, 6.2, 3.6, .8], 5.2, 9.1, (9, -9)),
         ([(20, 36), (3, 40), (0, 24), (10, 20)], [(9, 33), (-1, 27), (11, 21), (4, 11)], [7.4, 5.8, 3.4, .8], 3.8, 6.9, (5, -8)),
         ([(25, 39), (34, 46), (43, 41)], [(35, 42), (43, 44), (45, 35)], [4.6, 3.4, .8], 2.6, 5.4, None),
         ([(15, 38), (9, 45), (4, 42)], [(10, 43), (3, 44), (2, 37)], [3.8, 2.8, .8], 2.2, 4.7, None),
     ]
-    holes = {2: [(25, 32, 4.6), (22, 28, 3), (29, 29, 2.4)], 3: [(25, 33, 9), (18, 31, 5), (32, 28, 4.6), (23, 24, 3)]}
+    holes = {2: [(25, 32, 4.6), (22, 28, 3), (29, 29, 2.4)], 3: [(25, 33, 9), (18, 31, 5), (32, 28, 4.6), (27, 24, 4.4)]}
     sparks = [((26, 26), (13, -23)), ((20, 28), (-15, -19)), ((30, 32), (15, -13)), ((22, 24), (-4, -21)), ((17, 34), (-14, -7))]
     for i in range(n):
         cel = Cel(48, 48)
@@ -307,15 +307,14 @@ def spark():
     """The staff's own bolt: a white-hot point, and three wisps of violet it draws behind it."""
     frames, x = [], 7.5
     for i in range(6):
-        t, cel = i / 6, Cel(16, 20)
-        burn(cel, [
-            (curve((x - 1.5, 6), (x - 5.2 + wave(t, .1, .8), 8.5), (x - 3.4 + wave(t, .35, 1.2), 14 + wave(t, .2, 1.4))), [2.2, 1.8, .7]),
-            (curve((x + 1.5, 6), (x + 5.2 + wave(t, .6, .8), 8.5), (x + 3.4 + wave(t, .85, 1.2), 14 + wave(t, .7, 1.4))), [2.2, 1.8, .7]),
-            (curve((x, .8), (x, 5), (x + wave(t, 0, 2), 11), (x + wave(t, .25, 2), 18.6)), [.8, 3.9, 3, 1.7, .7]),
-        ], ARCANE[1:4])
-        bands(cel, deep(cel, curve((x, 2), (x, 6), (x + wave(t, .1, .8), 10.5)), [.7, 2.1, .7]), ARCANE[3:], (0, .6))
+        t, cel = i / 6, Cel(16, 22)
+        tail = deep(cel, curve((x, 8), (x + wave(t, 0, 2.6), 13), (x + wave(t, .3, 3), 21)), [3, 2, .7])
+        left = deep(cel, curve((x - 1.6, 7), (x - 5.4 + wave(t, .15, .7), 9.5), (x - 4 + wave(t, .4, 1.3), 15.5 + wave(t, .2, 1.6))), [2.4, 1.9, .7])
+        right = deep(cel, curve((x + 1.6, 7), (x + 5.4 + wave(t, .65, .7), 9.5), (x + 4 + wave(t, .9, 1.3), 15.5 + wave(t, .7, 1.6))), [2.4, 1.9, .7])
+        point = deep(cel, curve((x, 1.4), (x, 5), (x, 9)), [.7, 2.6, 3.9, 3.4])
+        bands(cel, np.max([tail, left, right, point], 0), ARCANE[1:], (0, .9, 1.9, 2.7))
         frames.append(clean(cel))
-    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [8, 6]}
+    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [8, 7]}
 
 
 def thunder():
@@ -325,8 +324,8 @@ def thunder():
     again = [(20, -1), (26, 10), (18, 13), (24, 25), (16, 28), (19, 42)]
     arms = [[(25, 15), (32, 19), (31, 24), (37, 31)], [(16, 27), (9, 30), (10, 34), (4, 38)]]
     # the arcs that jump away over the ground, frame by frame: from, to, how high
-    jumps = {1: [(13, 2, 4), (26, 37, 5)], 2: [(16, 5, 7), (22, 32, 5)], 3: [(9, 1, 5), (28, 38, 6)], 4: [(33, 38, 3)]}
-    sparks = [(-13, 12), (-6, 19), (7, 16), (15, 10)]
+    jumps = {1: [(13, 1, 4), (26, 38, 5)], 2: [(17, 4, 6), (22, 35, 5)], 3: [(10, 0, 4), (28, 39, 5)], 4: [(32, 39, 3)]}
+    sparks = [(-14, 9, 5), (6, 17, 6), (14, 8, 4.2)]  # how far each is thrown, how high, how long it lasts
 
     def bolt(way, wide, end):
         r = np.linspace(wide, end, len(way))
@@ -345,19 +344,19 @@ def thunder():
         cel = Cel(40, 48)
         if i > 2:
             u = (i - 3) / (n - 3)
-            wisp = deep(cel, lick(19.5, 41 - 9 * u, 9 + 12 * u, 2.6, .5 * u, .1), np.array([.7, 1.9, 1.6, .9]) * (1 - .45 * u), .3 * u)
-            bands(cel, wisp, SMOKE[1:], (0, .9))
+            wisp = deep(cel, lick(19.5, 42 - 8 * u, 8 + 17 * u, 3.4, .45 * u, .05), np.array([1.6, 2.9, 2.2, 1.2, .7]) * (1 - .5 * u))
+            bands(cel, wisp, SMOKE, (0, .8, 1.7))
         for arm in arms if i < 2 else []:
             thread(arm if i else arm[:3], 1 + i)
         for a, b, high in jumps.get(i, []):
-            thread(curve((a, foot + 1), (a + (b - a) * .3, foot - high * 1.7), (b, foot + 1))[::6], 2 if i < 3 else 1)
+            thread(curve((a, foot + 1), (a + (b - a) * .3, foot - high * 1.7), (b, foot + 1))[::4], 2 if i < 3 else 1)
         if i < 2:
             flash = np.maximum(ball(cel, 19.5, 41.5, (4.2, 5.4)[i]), deep(cel, curve((9 - 3 * i, foot + .5), (30 + 3 * i, foot + .5)), [.8, (2.4, 3.6)[i], .8]))
             bands(cel, np.maximum(bolt(trunk, (1.9, 2.6)[i], (2.8, 3.4)[i]), flash), STORM, (0, .8, 1.5, 2))
         elif i == 2:
             thread(again, 3)
-        for k, (dx, up) in enumerate(sparks if i > 1 else []):
-            u = (i - 1.2) / (5 + k % 2)
+        for dx, up, last in sparks if i > 1 else []:
+            u = (i - 1.2) / last
             if u < 1:
                 px, py = round(19 + dx * u ** .8), round(foot - 1 - 4 * up * u * (1 - u))
                 cel.rect(px, py, px + 1, py + 1, C(*(STORM[1] if u < .45 else LIGHT[1] if u < .75 else LIGHT[0])))
