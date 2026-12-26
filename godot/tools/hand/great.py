@@ -865,7 +865,8 @@ def told():
         at += n
     for name, (_, pose, cell, _, _, body) in KINDS.items():
         ground = [cell[0] // 2, 68 if cell[1] == 80 else 84]
-        about[name] = {'cell': cell, 'foot': ground, 'rows': ['towards', 'away'], 'columns': dict(list(columns.items())[:HAULS.get(name)]), 'body': body, 'lift': 0, 'lit': True}
+        about[name] = {'cell': cell, 'foot': ground, 'rows': ['towards', 'away'], 'columns': dict(list(columns.items())[:HAULS.get(name)]), 'body': body, 'lift': 0, 'lit': True,
+                       'stride': round(cell[0] / (8 if name == 'wyvern' else 12), 1)}  # about what the foot that stands goes back in a frame
         if name == 'wyvern':  # how high its claws are over its shadow, a frame at a time
             high = lambda p: max(0, round(.94 * (17 + p.get('up', 0) - p.get('down', 0))))
             about[name]['lift'] = {anim: [high(pose(anim, i)) for i in range(n)] for anim, n, _ in COLUMNS}

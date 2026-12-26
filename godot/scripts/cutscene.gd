@@ -930,6 +930,8 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	for i in range(1, points.size()):
 		lengths.append(lengths[-1] + points[i - 1].distance_to(points[i]))
 	var anim := String(step.get("anim", "walk"))
+	# Folk step here too by the ground they cover (Gait), where the sheet says how far a step goes: by the clock they ran on the spot.
+	var stride := float(FigureArt.about(spec["sheet"]).get("stride", 0.0)) * size
 	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
 		var along := lengths[-1] * (0.0 if apart else share)
 		var leg := 1
@@ -941,8 +943,13 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 		var dir := String(step.get("dir", ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")))
 		var wanted := Figures.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
 		# `last`: moved as it lies (the collar's pull on Fafnyr).
-		if sprite.animation != wanted and not step.get("last", false):
-			sprite.play(wanted), body, false, still)
+		if step.get("last", false):
+			return
+		if sprite.animation != wanted:
+			sprite.play(wanted)
+		if stride > 0.0 and wanted.begins_with("walk"):
+			sprite.pause()
+			sprite.frame = int(along / stride) % sprite.sprite_frames.get_frame_count(wanted), body, false, still)
 
 
 ## Something laid in the place itself, its foot on `cell`: a `piece` of our

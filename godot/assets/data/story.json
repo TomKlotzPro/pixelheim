@@ -382,7 +382,7 @@
       {
         "kind": "credits",
         "seconds": 28,
-        "before": ["PIXELHEIM", "", "A game by Tom Klotz", "Icons by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz", "", "Starring"],
+        "before": ["PIXELHEIM", "", "A game by Tom Klotz", "Ground tiles by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz", "", "Starring"],
         "after": ["and Infinite Cheese Wheels as themselves", "", "Thank you for staying."],
         "t": 18.0
       },
@@ -415,7 +415,7 @@
       {
         "kind": "credits",
         "seconds": 30,
-        "before": ["PIXELHEIM", "", "A game by Tom Klotz", "Icons by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz", "", "Starring"],
+        "before": ["PIXELHEIM", "", "A game by Tom Klotz", "Ground tiles by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz", "", "Starring"],
         "after": ["and Infinite Cheese Wheels as themselves", "", "Thank you for staying."],
         "t": 15.75,
         "on": "full"

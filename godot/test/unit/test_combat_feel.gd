@@ -548,6 +548,35 @@ func test_a_roll_past_the_strike_clears_the_swing() -> void:
 	assert_false(hero.swing.striking, "a blow never lands after the roll has started")
 
 
+## A roll is a tumble, on pictures of its own; with Reduce motion they run on
+## through it, half-seen.
+func test_a_roll_goes_head_over_heels_unless_motion_is_reduced() -> void:
+	for reduced: bool in [false, true]:
+		GameState.settings.reduce_motion = reduced
+		var hero := _hero()
+		hero.moves.dodge(Vector2.RIGHT)
+		assert_eq(hero.sprite.animation == &"roll_right", not reduced, "reduced: %s" % reduced)
+	GameState.settings.reduce_motion = false
+
+
+## Bending to what they take, or holding a rod out, plays out before they
+## stand again.
+func test_a_hand_put_out_is_not_cut_short() -> void:
+	var hero := _hero()
+	hero.drawing.play("reach")
+	hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
+	assert_true(hero.drawing.reaching())
+	hero.sprite.stop()
+	hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
+	assert_true(hero.sprite.animation.begins_with("idle"), "done, they stand")
+	GameState.settings.reduce_motion = true
+	hero.drawing.reach()
+	assert_false(hero.drawing.reaching(), "no bend with Reduce motion")
+	GameState.settings.reduce_motion = false
+	hero.drawing.reach()
+	assert_true(hero.drawing.reaching())
+
+
 ## Before PIX-439 a swing begun in a roll locked the hero for good: the
 ## roll's walk paused the sprite, so the swing's animation never finished.
 func test_no_swing_or_cast_starts_during_a_roll() -> void:

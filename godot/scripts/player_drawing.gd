@@ -140,9 +140,21 @@ func play(anim: String, pace := 1.0) -> void:
 
 ## A hand out to who they face, as a letter or a thing changes hands
 ## (Npc.hold_out).
-func hold_out() -> void:
-	play("give")
+func hold_out(pose := "give") -> void:
+	play(pose)
 	hero.sprite.frame = 1
+
+
+## Down to a thing they take and up with it; not on their way past, nor with
+## reduced motion, nor never drawn (a test's bare hero).
+func reach() -> void:
+	if hero.gait != null and not hero.gait.walking and not GameState.settings.reduce_motion:
+		play("reach")
+
+
+## Whether that, or a rod held out, plays on: they stand again after.
+func reaching() -> bool:
+	return hero.sprite.animation.begins_with("reach") and hero.sprite.is_playing()
 
 
 ## Squashes or stretches the hero to `shape`, leaning `lean` toward the way

@@ -130,9 +130,10 @@ def legs_front(c, k, width, top, step, back):
     c.rect(x0 + width - 2, top, x0 + width - 1, top, k['d'])
 
 
-# The stride seen from the side: the leg in front, then the one behind, in the three moments of a step (rows from the hip, their first column).
-FORE = [(['.ccc....', '..ccc...', '...ccc..', '....MMM.', '....MMMK'], -3), (['.ccc...', '..ccc..', '..ccc..', '...MMM.', '...MMMK'], -3), (['ccc.', 'ccc.', 'ccc.', 'MMM.', 'MMMK'], -2)]
-HIND = [(['....ccc', '...ccc.', '.cccc..', 'MMM....', '.MM....'], -7), (['....ccc', '..cccc.', 'MMcc...', 'MMK....'], -7), (['.ccc.', '.cccc', 'MMcc.', 'MMK..'], -3)]
+# The stride seen from the side, in the three moments of a step (rows from the hip, their first column): the leg that stands, its foot going back
+# by the 4 px the ground does (`stride` in the json), heel first; then the one that swings, off its toe, under them, its knee before the other.
+FORE = [(['ccc......', '..ccc....', '...ccc...', '....MMMK.', '....MMM..'], -1), (['ccc..', '.ccc.', '.ccc.', '.MMM.', '.MMMK'], -2), (['..ccc', '.ccc.', 'ccc..', 'MMM..', 'MMMK.'], -4)]
+HIND = [(['....ccc', '...ccc.', '.cccc..', 'MMM....', '.MM....'], -7), (['...ccc', '.cccc.', 'MMcc..', 'MMK...'], -6), (['ccc..', '.cccc', '..ccc', '.MMK.'], -2)]
 
 
 def legs_side(c, k, width, top, step):
@@ -206,8 +207,8 @@ def draw(who, facing, pose):
         bottom = FOOT - 1 - b.get('short', 0) - going  # a step lifts the hem off the shoes
         lift = {None: (0, 0), 0: (0, 1), 1: (0, 1), 2: (0, 0), 3: (1, 0), 4: (1, 0), 5: (0, 0)}[step]
         if facing == 1:
-            for i, f in enumerate((-6, 3) if going else (-2, -1)):
-                shoe(c, k, MID + f, FOOT - (going and i == 0), i == 0, 1)
+            for i, f in enumerate(((-6, 3), (-5, 0), (-1, -4), (-2, -1))[3 if step is None else step % 3]):
+                shoe(c, k, MID + f, FOOT - (step is not None and i == 0), i == 0, 1)
             rows = stride(rows) if going else rows
         else:
             feet = ((MID - 4, lift[0]), (MID + 1, lift[1]))
@@ -369,7 +370,7 @@ if __name__ == '__main__':
             a = cel.a
             assert not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()), name + ' touches the border of its cell'
         grid(os.path.join(HERE, name), cels, worn())
-    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4} for n, w in WHO.items()}
+    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')
     print(len(named), 'people')

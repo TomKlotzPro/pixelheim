@@ -20941,6 +20941,10 @@ msgid "Forty-two lamps"
 msgstr ""
 
 #: assets/data/story.json
+msgid "Ground tiles by Shade (merchant-shade.itch.io)"
+msgstr ""
+
+#: assets/data/story.json
 msgid "He carried Liane the last mile up and complained the whole way. And Hale kept it fifty years?"
 msgstr ""
 
@@ -20970,10 +20974,6 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "I was so proud of that mark. Look at it. Still there."
-msgstr ""
-
-#: assets/data/story.json
-msgid "Icons by Shade (merchant-shade.itch.io)"
 msgstr ""
 
 #: assets/data/story.json

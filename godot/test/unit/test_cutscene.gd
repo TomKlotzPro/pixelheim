@@ -93,6 +93,25 @@ func test_fafnyr_on_the_ground_stands_on_his_shadow() -> void:
 		assert_true(below.call(sprite.animation) <= sprite.scale.y, "%s: nor over it on his way there" % scene_id)
 
 
+## By the clock their legs went at twice the road's pace, and the ending opens
+## on Morvax walking home.
+func test_folk_in_a_scene_step_by_the_ground_they_cover() -> void:
+	var world: World = autofree(FakeWorld.new())
+	world.actors = autofree(Node2D.new())
+	var scene: Cutscene = autofree(Cutscene.new())
+	scene.world = world
+	var step := {"kind": "actor", "villager": "morvax", "name": "him", "seconds": 8.0, "path": [[0, 0], [10, 0]]}
+	var spec := Cutscene.look_of(step)
+	scene._stand(step, spec)
+	var sprite: AnimatedSprite2D = (scene.cast["him"] as Node).find_children("*", "AnimatedSprite2D", true, false)[0]
+	var go: Callable = scene._tracks[-1]["run"]
+	go.call(0.26)
+	var steps := int(0.26 * 10 * MapView.TILE / float(Figures.walk_of(spec)["stride"]))
+	assert_eq([String(sprite.animation), sprite.frame, sprite.is_playing()], ["walk_right", steps % 6, false])
+	go.call(1.0)
+	assert_eq([String(sprite.animation), sprite.is_playing()], ["idle_right", true], "there, they stand and breathe")
+
+
 ## He wears it until Maren and Morvax open it, and never again.
 func test_the_collar_is_off_fafnyr_once_it_is_opened() -> void:
 	var worn := {}

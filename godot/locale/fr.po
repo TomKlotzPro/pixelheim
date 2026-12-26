@@ -20941,6 +20941,10 @@ msgid "Forty-two lamps"
 msgstr "Quarante-deux lampes"
 
 #: assets/data/story.json
+msgid "Ground tiles by Shade (merchant-shade.itch.io)"
+msgstr "Tuiles du sol : Shade (merchant-shade.itch.io)"
+
+#: assets/data/story.json
 msgid "He carried Liane the last mile up and complained the whole way. And Hale kept it fifty years?"
 msgstr "Il a porté Liane sur la dernière lieue de la montée en râlant tout du long. Et Hale l'a gardé cinquante ans ?"
 
@@ -20971,10 +20975,6 @@ msgstr "Les petits feux, je ne sais pas faire. …Rapportez-la."
 #: assets/data/story.json
 msgid "I was so proud of that mark. Look at it. Still there."
 msgstr "J'étais si fière de cette marque. Regardez-la. Toujours là."
-
-#: assets/data/story.json
-msgid "Icons by Shade (merchant-shade.itch.io)"
-msgstr "Icônes : Shade (merchant-shade.itch.io)"
 
 #: assets/data/story.json
 msgid "It is for the lamp man. I am no good with small fires."

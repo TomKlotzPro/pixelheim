@@ -5,10 +5,11 @@ extends Node2D
 ## the dip lands the catch. A cast used to be E and a catch at once, with
 ## nothing to do; now it is one press to time: too early or too late and it
 ## slips off with a splash, and the spot is still biting. There is no reel
-## and no rod to buy. Walking off or turning away reels it in quietly. With
-## reduce motion the float never moves: the dip is its colour alone, red to
-## gold (and the plop). The rules are Gathering's (`bite`, by night and in a
-## storm), the catch Spoils' (`fish`).
+## and no rod to buy: a cut stick, in the hand they hold out. Walking off or
+## turning away reels it in quietly. With reduce motion the float never
+## moves: the dip is its colour alone, red to gold (and the plop). The rules
+## are Gathering's (`bite`, by night and in a storm), the catch Spoils'
+## (`fish`).
 
 ## The line as it stands: out and still, bitten, or done with (its splash
 ## playing out before it goes).
@@ -26,8 +27,11 @@ const RIM := Color(0.11, 0.07, 0.04, 0.85)
 ## rings, a slip's drops) plays out, in seconds.
 const SINK := 2.0
 const RINGS_S := 0.45
-## Where the line leaves the hero: about their hand, from their feet.
-const HAND := Vector2(0, -6)
+## The hand the hero holds out ("reach"), from where they stand, and from it
+## the tip of their rod, by the way they face; the left is the right's mirror.
+const HAND := {"down": Vector2(-10, -8), "right": Vector2(8, -8), "up": Vector2(10, -8)}
+const TIP := {"down": Vector2(-5, -10), "right": Vector2(9, -10), "up": Vector2(4, -14)}
+const ROD := Color("b07d4c")
 const ASIDE := 15.0
 
 signal dipped
@@ -85,6 +89,7 @@ static func cast(world: World, spot: Dictionary) -> FishingLine:
 ## E while the line is out: on the dip it lands the catch, before it the
 ## fish never came.
 func pull() -> void:
+	world.player.drawing.spring_from(Juice.SET_OFF)
 	if state == DIPPED:
 		_land()
 	elif state == SITTING:
@@ -106,6 +111,9 @@ func _process(_delta: float) -> void:
 		dipped.emit()
 	elif state == DIPPED and now >= dip_at + window:
 		_slip("late")
+	var pose := world.player.sprite.animation
+	if state != OVER and (pose.begins_with("idle") or pose.begins_with("reach")):
+		world.player.drawing.hold_out("reach")
 	queue_redraw()
 
 
@@ -140,6 +148,7 @@ func _draw() -> void:
 	if state == OVER:
 		if not still:
 			_splash((now - over_at) / RINGS_S)
+			_rod(-4.0)
 		return
 	var sunk := 0.0
 	if not still:
@@ -148,12 +157,30 @@ func _draw() -> void:
 		if state == DIPPED:
 			_rings(clampf((now - dip_at) / RINGS_S, 0.0, 1.0))
 	var tip := Vector2(0, sunk - 4.0)
-	draw_line(to_local(world.player.global_position + HAND), tip, CORD, 1.0)
+	draw_line(_rod(3.0 if state == DIPPED and not still else 0.0), tip, CORD, 1.0)
 	# Under the water line nothing shows: the float's white is what sinks.
 	var white := 3.0 - sunk
 	draw_rect(Rect2(-3, sunk - 5.0, 6, 3.0 + white), RIM)
 	draw_rect(Rect2(-2, sunk - 4.0, 4, 2), GOLD if state == DIPPED else RED)
 	draw_rect(Rect2(-2, sunk - 2.0, 4, white), GOLD.lightened(0.5) if state == DIPPED else WHITE)
+
+
+## The rod in the hero's hand, a pixel at a time, its end `bent` down so far
+## by what pulls on it; gives its tip.
+func _rod(bent: float) -> Vector2:
+	var way := world.player.dir_name()
+	var side := Vector2(-1.0 if way == "left" else 1.0, 1.0)
+	var drawn := "right" if way == "left" else way
+	var hand: Vector2 = to_local(world.player.global_position) + HAND[drawn] * side
+	var out: Vector2 = TIP[drawn] * side
+	var tip := hand
+	# Its dark side first, whole, then the wood.
+	for tone: Color in [RIM, ROD]:
+		for i in 15:
+			var along := i / 14.0
+			tip = (hand + out * along + Vector2(0, bent * along * along)).round()
+			draw_rect(Rect2(tip, Vector2.ONE * (2.0 if tone == RIM else 1.0)), tone)
+	return tip
 
 
 ## The water's rings round a float pulled under, opening as they fade: flat,
