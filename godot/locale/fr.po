@@ -2897,6 +2897,10 @@ msgid "A stairwell in each room goes down to the cave, and going into the dark i
 msgstr "Un escalier dans chaque pièce descend vers la grotte, et descendre dans le noir est un choix : l'escalier vous le demande d'abord"
 
 #: assets/data/changelog.json
+msgid "A storm is worth stopping for. The land turns deep green and blue instead of grey, the rain falls in two curtains, and every lamp and window is lit until it has passed. The sparrows are the first to leave"
+msgstr "Un orage mérite qu'on s'arrête. Le pays devient vert sombre et bleu au lieu de gris, la pluie tombe en deux rideaux, et toutes les lampes et les fenêtres sont allumées tant qu'il dure. Les moineaux sont les premiers à partir"
+
+#: assets/data/changelog.json
 msgid "A story talk left early with Esc or a step moves nothing on: in the Night of Ash, Maren, Sela and Bram stay where they were and the next E tells it again, letters and keepsakes are handed over only once their answer is heard, and the Hollow Captain's and Morvax's last words can't be left"
 msgstr "Une conversation du récit quittée en cours avec Échap ou un pas ne fait plus rien avancer : pendant la Nuit des Cendres, Maren, Sela et Bram restent où ils en étaient et le prochain E la reprend, lettres et souvenirs ne sont remis qu'une fois leur réponse écoutée, et les derniers mots du Capitaine Creux et de Morvax ne se quittent pas"
 
@@ -4705,6 +4709,10 @@ msgid "From the next day the hall is whole again, lit at night, its feast laid"
 msgstr "Dès le lendemain, la mairie est de nouveau intacte, éclairée la nuit, son festin dressé"
 
 #: assets/data/changelog.json
+msgid "From the road, the village has its street lamps: small ones, lit one by one as evening comes"
+msgstr "Vu de la route, le village a ses réverbères : tout petits, et allumés un par un quand vient le soir"
+
+#: assets/data/changelog.json
 msgid "Fronts of Their Own"
 msgstr "Chacun sa façade"
 
@@ -5189,6 +5197,10 @@ msgid "In-world lettering is TRUE pixel text: door signs on wooden plates, the t
 msgstr "Les inscriptions du monde sont du VRAI texte pixel : les enseignes sur plaques de bois, l'invite de dialogue et les chiffres de dégâts en combat utilisent une police bitmap faite main, nette à tout niveau de zoom"
 
 #: assets/data/changelog.json
+msgid "Indoors, a storm darkens the room, the candles are lit, and the lightning falls through the windows"
+msgstr "À l'intérieur, l'orage assombrit la pièce, les bougies s'allument, et les éclairs tombent par les fenêtres"
+
+#: assets/data/changelog.json
 msgid "Inside, the council's table is bare that night: no feast laid in an empty hall"
 msgstr "À l'intérieur, la table du conseil est nue cette nuit-là : pas de festin dressé dans une salle vide"
 
@@ -5493,6 +5505,10 @@ msgid "Lightning flashes over the land and, at night, throws the shadows of tree
 msgstr "Les éclairs illuminent le pays et, la nuit, projettent un instant les ombres des arbres, des étals et des passants"
 
 #: assets/data/changelog.json
+msgid "Lightning no longer turns the whole screen white, and neither does striking the largest of your foes"
+msgstr "Un éclair ne blanchit plus tout l'écran, et frapper les plus grands de vos ennemis non plus"
+
+#: assets/data/changelog.json
 msgid "Lights Along the Roads"
 msgstr "Lumières sur les routes"
 
@@ -5731,6 +5747,10 @@ msgstr "Les monstres montrent toute leur attaque : Crocgivre et les dragons ne
 #: assets/data/changelog.json
 msgid "Moon and Foam"
 msgstr "Lune et écume"
+
+#: assets/data/changelog.json
+msgid "Moon and Thunder"
+msgstr "Lune et tonnerre"
 
 #: assets/data/changelog.json
 msgid "Morvax keeps count of your lamps on his forge wall, a red stroke each, and tells you what he makes of them; as the ash heals, the map renames the Ash Fields the Greening, then the Lantern Meadows"
@@ -6139,6 +6159,10 @@ msgstr "Les anciennes sauvegardes ne perdent rien : la bifurcation attend simp
 #: assets/data/changelog.json
 msgid "On Its Base"
 msgstr "Sur son socle"
+
+#: assets/data/changelog.json
+msgid "On a clear night the moon comes down between the clouds: silver on the roads and the snow, deep blue under the trees, and a long soft shadow behind everything that stands"
+msgstr "Par nuit claire, la lune descend entre les nuages : de l'argent sur les routes et sur la neige, un bleu profond sous les arbres, et une ombre longue et douce derrière tout ce qui tient debout"
 
 #: assets/data/changelog.json
 msgid "On a computer nothing changes"
@@ -8651,6 +8675,10 @@ msgstr "La flèche d'objectif ne se pose plus sur votre héros à la première m
 #: assets/data/changelog.json
 msgid "The gold float counts up as the coins land, and XP sparks rise to you as the XP float fills"
 msgstr "Le gain d'or se cumule à mesure que les pièces arrivent, et des étincelles d'XP montent vers vous"
+
+#: assets/data/changelog.json
+msgid "The gold in the deepest vault is the colour of gold again. It had been looking rather like lemon"
+msgstr "L'or du caveau le plus profond a retrouvé la couleur de l'or. Il tirait un peu sur le citron"
 
 #: assets/data/changelog.json
 msgid "The great foes are drawn anew at their full size, and at half their health their own cave joins in: the tide comes up, the ice splits, an ore cart breaks loose, an old watch answers its bell. One of them only ever wanted a light"

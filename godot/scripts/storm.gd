@@ -72,8 +72,8 @@ const FIRST := 0.3
 ## The lightning's colour, and its energy by day (the sun is behind the
 ## clouds, the flash whitens the view) and at night (it is the only light).
 const SKY := Color(0.84, 0.91, 1.0)
-const DAY_ENERGY := 0.35
-const NIGHT_ENERGY := 1.25
+const DAY_ENERGY := 0.3
+const NIGHT_ENERGY := 0.7
 ## A strike at the horizon flashes this share as bright as one overhead.
 const FAR_LIGHT := 0.55
 ## The bolt's light stands this far from the middle of the view, beyond

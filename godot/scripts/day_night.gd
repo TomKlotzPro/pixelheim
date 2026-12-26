@@ -29,6 +29,10 @@ const SHADOW_GROWS := 1.5
 ## A shadow's strength is the sun's height to this power: full at noon, a
 ## little fainter by the golden hours, gone with the sun.
 const SHADOW_FADE := 0.4
+## The moon's: how long for each pixel of height, and how dark.
+const MOON_LONG := 0.8
+const MOON_SHADE := 0.85
+const MOON_FROM := 0.78
 
 
 ## Whether it's dark enough for lamps and windows (PIX-149): from dusk's end
@@ -116,3 +120,11 @@ static func sun(steps: float) -> Vector3:
 	var height := sin(PI * up)
 	var cast := SHADOW_WAY.normalized() * minf(SHADOW_NOON / pow(height, SHADOW_GROWS), SHADOW_LONGEST)
 	return Vector3(cast.x, cast.y, pow(height, SHADOW_FADE))
+
+
+## The moon's shadows, as sun(): from where the sun's fall, a middling
+## length all night, coming in as it gets darker (`dark`, 0..1) than the sun
+## leaves it.
+static func moon_cast(dark: float) -> Vector3:
+	var cast := SHADOW_WAY.normalized() * MOON_LONG
+	return Vector3(cast.x, cast.y, MOON_SHADE * smoothstep(MOON_FROM, 1.0, dark))

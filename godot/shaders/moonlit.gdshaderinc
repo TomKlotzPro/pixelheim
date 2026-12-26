@@ -9,7 +9,9 @@
 // less than the grass (a pale ribbon, not a stream), and what stands less
 // again.
 global uniform vec4 world_tone;
-const vec3 MOONLIT = vec3(0.66, 1.03, 1.22);
+const vec3 MOONLIT = vec3(0.76, 1.2, 1.4);
+// On what is palest (a road, sand) it is silver.
+const vec3 MOON_SILVER = vec3(1.2, 1.24, 1.0);
 const float MOONLIT_SHARE = 0.55;
 const float MOONLIT_DIRT = 0.38;
 const float MOONLIT_STANDS = 0.3;
@@ -18,7 +20,7 @@ const float MOON_DEPTH = 1.1;
 // Ground, in the screen's colours.
 vec3 moonlit_land(vec3 c, float share) {
 	float pale = dot(c, vec3(0.299, 0.587, 0.114));
-	return mix(c, pale * (1.0 + MOON_DEPTH * (pale - 0.5)) * MOONLIT, share);
+	return mix(c, pale * (1.0 + MOON_DEPTH * (pale - 0.5)) * mix(MOONLIT, MOON_SILVER, smoothstep(0.5, 0.85, pale)), share);
 }
 
 // How much lighter a figure stands than the land at night, under the open

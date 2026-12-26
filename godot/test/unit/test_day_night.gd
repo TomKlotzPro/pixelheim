@@ -65,6 +65,18 @@ func test_the_sun_is_highest_at_noon_and_gone_at_night() -> void:
 	assert_almost_eq(DayNight.sun(0.3 * day).z, DayNight.sun(3.3 * day).z, 0.001, "every day alike")
 
 
+## The moon's shadows come in after the sun's have gone, and go before the
+## sun's are back: neither pops.
+func test_the_moons_shadows_come_after_the_suns() -> void:
+	for minute in range(DayNight.DAY_CYCLE_STEPS):
+		var dark := Lights.darkness(Lights.outdoor(minute))
+		if DayNight.sun(minute).z == 0.0 and DayNight.sun(minute - 1).z > 0.0 or DayNight.sun(minute + 1).z > 0.0 and DayNight.sun(minute).z == 0.0:
+			assert_almost_eq(DayNight.moon_cast(dark).z, 0.0, 0.01, "none yet at %s" % DayNight.clock(minute))
+	var deep := DayNight.moon_cast(1.0)
+	assert_almost_eq(deep.z, DayNight.MOON_SHADE, 0.001, "whole in the night")
+	assert_almost_eq(Vector2(deep.x, deep.y).normalized().dot(DayNight.SHADOW_WAY.normalized()), 1.0, 0.001, "the way the sun's fall")
+
+
 func test_every_shadow_falls_one_way() -> void:
 	var way := DayNight.SHADOW_WAY.normalized()
 	for share: float in [0.0, 0.1, 0.25, 0.4, 0.55, 0.95]:

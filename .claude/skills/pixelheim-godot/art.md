@@ -231,6 +231,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS` (in `DRAWN` too if the pass over the screen draws it), its mood, its particles, then `test_weather`.
 - Showers and storms come from the world's clock: nothing is saved and nothing rolls dice.
+- The rain's drops and colour are the air's pass (`atmosphere.gdshader`), its light `Weather.RAIN_LIGHT` and `STORM_LIGHT`. It darkens to teal and keeps its colours: a grey veil turns every green to mud.
+- The moon, its shadows and its drifting clouds are `DayNight.moon_cast`, `moonlit.gdshaderinc` and `cloud_shape.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
 - **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
 - Where rain gathers is `PuddlesLayer`, what may be waded is `MapData.shallows`, drawn by `Wading`.
 - A pier's posts are told twice, in `Jetty` and in `reflections.gdshader` (`PILE_FOOT`, `LEG_FOOT`): change both.

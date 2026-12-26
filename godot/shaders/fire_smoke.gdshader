@@ -91,7 +91,7 @@ void fragment() {
 		vec3 tone = side < -0.35 ? HIGH : (side > 0.55 ? SHADOW : BODY);
 		tone *= 1.0 - 0.55 * soot;
 		if (by_hour) {
-			float low = smoothstep(0.6, 1.4, length(sun.xy)) * step(0.001, sun.z);
+			float low = smoothstep(0.6, 1.4, length(sun.xy)) * step(0.001, sun.z) * (1.0 - sun.w);
 			tone = mix(tone, tone * GOLD * 1.35, low * (side < -0.35 ? 0.9 : 0.35));
 			tone = mix(tone, MOONLIT * 0.8 * dot(tone, vec3(1.0)) / dot(BODY, vec3(1.0)), 0.75 * clamp(sun.w, 0.0, 1.0));
 		}

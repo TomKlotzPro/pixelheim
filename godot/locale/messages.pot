@@ -2897,6 +2897,10 @@ msgid "A stairwell in each room goes down to the cave, and going into the dark i
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A storm is worth stopping for. The land turns deep green and blue instead of grey, the rain falls in two curtains, and every lamp and window is lit until it has passed. The sparrows are the first to leave"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A story talk left early with Esc or a step moves nothing on: in the Night of Ash, Maren, Sela and Bram stay where they were and the next E tells it again, letters and keepsakes are handed over only once their answer is heard, and the Hollow Captain's and Morvax's last words can't be left"
 msgstr ""
 
@@ -4705,6 +4709,10 @@ msgid "From the next day the hall is whole again, lit at night, its feast laid"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "From the road, the village has its street lamps: small ones, lit one by one as evening comes"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Fronts of Their Own"
 msgstr ""
 
@@ -5189,6 +5197,10 @@ msgid "In-world lettering is TRUE pixel text: door signs on wooden plates, the t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Indoors, a storm darkens the room, the candles are lit, and the lightning falls through the windows"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Inside, the council's table is bare that night: no feast laid in an empty hall"
 msgstr ""
 
@@ -5493,6 +5505,10 @@ msgid "Lightning flashes over the land and, at night, throws the shadows of tree
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Lightning no longer turns the whole screen white, and neither does striking the largest of your foes"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Lights Along the Roads"
 msgstr ""
 
@@ -5730,6 +5746,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Moon and Foam"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Moon and Thunder"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6138,6 +6158,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On Its Base"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On a clear night the moon comes down between the clouds: silver on the roads and the snow, deep blue under the trees, and a long soft shadow behind everything that stands"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8650,6 +8674,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The gold float counts up as the coins land, and XP sparks rise to you as the XP float fills"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The gold in the deepest vault is the colour of gold again. It had been looking rather like lemon"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -30,6 +30,10 @@ uniform float flash : hint_range(0.0, 1.0) = 0.0;
 // Texels darker than this keep their colour through a flash (PIX-497: the
 // hero's outline, so they read under a bite's spark); 0 flashes all.
 uniform float keep : hint_range(0.0, 1.0) = 0.0;
+// A great foe (`stands`) is half the screen: struck, it pales and keeps its
+// drawing, where a small one goes white whole.
+const float GREAT_FLASH = 0.5;
+const float GREAT_KEEP = 0.215;
 uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 ember : source_color = vec3(1.0, 0.55, 0.2);
 // How wide the glowing rim of the dissolve is.
@@ -88,7 +92,9 @@ void fragment() {
 	// Unflashed, untouched: on the linear canvas the round trip isn't exact.
 	if (flash > 0.0) {
 		vec3 shown = to_display(c.rgb);
-		c.rgb = to_canvas(mix(shown, vec3(1.0), flash * step(keep, max(shown.r, max(shown.g, shown.b)))));
+		float struck = stands > 0.0 ? flash * GREAT_FLASH : flash;
+		float dark = stands > 0.0 ? max(keep, GREAT_KEEP) : keep;
+		c.rgb = to_canvas(mix(shown, vec3(1.0), struck * step(dark, max(shown.r, max(shown.g, shown.b)))));
 	}
 	bool outlined = false;
 	bool past = false;

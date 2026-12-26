@@ -5,7 +5,7 @@ render_mode unshaded, blend_mul;
 // (scenery_shadow.gdshader), so where two meet they are one shadow, not a
 // darker one, and this multiplies the ground under them by the shade, as
 // strongly as the sun says (global `sun`'s z, LightRig: full at noon,
-// fainter low, none at night, under cloud or out of the sky). Multiplied in
+// fainter low, then the moon's; none under cloud or out of the sky). Multiplied in
 // the screen's own colours, as the canopy's shade is (canopy_shade.gdshader):
 // an alpha blend toward black lands weaker on the app's linear canvas by
 // day and stronger at dusk (PIX-447); this darkens alike on both. Unshaded:

@@ -76,6 +76,11 @@ var gale := 0.0
 ## How much of its shade (shaders/clouds.gdshader) a cloud's shadow casts in
 ## full day.
 const CLOUD_SHADE := 0.85
+## How much of the sky a snowfall covers: the sun and the moon come through
+## it, and the trees lay blue shadows on the snow.
+const SNOW_CLOUD := 0.35
+## How far a storm takes a room from its day's light to its night's.
+const STORM_INDOORS := 0.6
 ## Where the lantern the hero carries burns, from their feet: at their feet
 ## since it casts shadows (PIX-490; it was 6 pixels up, at the chest), as
 ## the hero's body keeps their feet out of every wall, and a light inside a
@@ -333,7 +338,6 @@ static func cloud_noise() -> NoiseTexture2D:
 	return texture
 
 
-## The light for the map the hero is on, at this hour.
 ## Whether the map is the village on the Night of Ash, through its dawn too.
 static func ash_night(map: MapData) -> bool:
 	return GameState.progression.prologue != Prologue.DONE and map.id == "town"
@@ -357,6 +361,7 @@ func night(map: MapData) -> float:
 	return moon(map, hour_dark, 0.0)
 
 
+## The light for `map` at this hour.
 func light_for(map: MapData) -> Color:
 	if map == null:
 		return Lights.DAY
@@ -390,12 +395,16 @@ func _process(delta: float) -> void:
 	overcast = 0.0
 	if world.atmosphere != null:
 		rain = world.atmosphere.rain
-		overcast = maxf(rain, maxf(world.atmosphere.weights.get("mire", 0.0), world.atmosphere.weights.get("frost", 0.0)))
-	light = light.lerp(light * Weather.RAIN_LIGHT, rain)
+		overcast = maxf(rain, maxf(world.atmosphere.weights.get("mire", 0.0), SNOW_CLOUD * world.atmosphere.weights.get("frost", 0.0)))
+	# None of a low sun's warmth comes through the rain's cloud.
+	light = light.lerp(Color(minf(light.r, light.g), light.g, maxf(light.b, light.g)) * Weather.RAIN_LIGHT, rain)
 	# A thunderstorm's clouds are darker still (PIX-491), and its wind blows
 	# harder: the trees lean further, the grass ripples more.
 	gale = world.storm.storm if world.storm != null and Lights.under_sky(world.map) else 0.0
 	light = light.lerp(light * Weather.STORM_LIGHT, gale)
+	# Heard from a room, it darkens that too, the candles lit (Weather.lamps_lit).
+	var indoors: float = world.storm.storm if world.storm != null and world.storm.inside else 0.0
+	light = light.lerp(Lights.INDOOR_NIGHT, STORM_INDOORS * indoors)
 	darkness.color = light
 	RenderingServer.global_shader_parameter_set("world_tone", Vector4(light.r, light.g, light.b, night(world.map)))
 	dark = Lights.darkness(light)
@@ -417,13 +426,16 @@ func _process(delta: float) -> void:
 	var at := world_view()
 	_mirror_water(at)
 	_drift_clouds(at, overcast)
-	# The scenery's shadows follow the sun (PIX-449): none indoors or
-	# underground, and none under a sky all cloud. The moon (w) is the
+	# The scenery's shadows follow the sun (PIX-449), and the moon once it is
+	# gone: none indoors or underground, and none under a sky all cloud. The
+	# moon (w) is the
 	# night's dark under the sky (the roofs' rim, PIX-523): none through
 	# cloud, nor through the Night of Ash's smoke.
 	var outside := Lights.under_sky(world.map)
 	var sun := DayNight.sun(GameState.world.steps) if outside else Vector3.ZERO
-	RenderingServer.global_shader_parameter_set("sun", Vector4(sun.x, sun.y, sun.z * (1.0 - overcast), moon(world.map, dark, overcast)))
+	var moonlight := moon(world.map, dark, overcast)
+	var cast := sun if sun.z > 0.0 else DayNight.moon_cast(moon(world.map, dark, 0.0))
+	RenderingServer.global_shader_parameter_set("sun", Vector4(cast.x, cast.y, cast.z * (1.0 - overcast), moonlight))
 	# The lamps and the lantern shape the art, with Light relief on (PIX-528).
 	RenderingServer.global_shader_parameter_set("relief", relief_strength())
 	# And rim what stands on its side facing them, in the dark (PIX-531).
@@ -438,7 +450,7 @@ func _process(delta: float) -> void:
 	var t := GameClock.seconds()
 	# The day through a room's window follows the sky, not the room's dark
 	# (PIX-311), and dims under rain.
-	var day := (1.0 - Lights.darkness(Lights.outdoor(GameState.world.steps))) * (1.0 - 0.5 * rain)
+	var day := (1.0 - Lights.darkness(Lights.outdoor(GameState.world.steps))) * (1.0 - 0.5 * rain) * (1.0 - STORM_INDOORS * indoors)
 	var flames: Array[PointLight2D] = []
 	for node in get_tree().get_nodes_in_group("lights"):
 		var lamp := node as PointLight2D

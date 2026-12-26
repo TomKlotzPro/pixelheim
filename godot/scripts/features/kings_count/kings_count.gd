@@ -16,8 +16,6 @@ extends Node2D
 ## whenever his fight is given up everything is back where it lay. That he
 ## was settled is the story ledger's (Hunts.settled).
 
-## The cup and the shield are drawn in copper: gilded.
-const GILT := {"goblet": Color(1.2, 1.6, 0.65), "plate": Color(1.15, 1.35, 0.8)}
 ## The pile's stacks of coins, and where each thing put back stands on it.
 const COINS: Array[Vector2] = [Vector2(-13, -3), Vector2(13, -3), Vector2(0, -5), Vector2(-7, 3), Vector2(8, 3)]
 const PLACES: Array[Vector2] = [Vector2(-1, -17), Vector2(-14, -13), Vector2(12, -13), Vector2(-23, -5), Vector2(22, -5)]
@@ -71,13 +69,11 @@ func _init(of_view: MapView) -> void:
 		var home := MapView.center(_cell(each))
 		var node := PatchesLayer.pickup(ItemIcons.hoard(icon), _cell(each), 1.0)
 		var item := node.get_node("item") as Sprite2D
-		item.self_modulate = GILT.get(icon, Color.WHITE)
 		item.material = Lights.unshaded()
 		node.add_child(glint())
 		add_child(node)
 		things.append({"icon": icon, "home": home, "node": node})
 		var back := _sprite(ItemIcons.hoard(icon), PLACES[_heap.size()])
-		back.self_modulate = item.self_modulate
 		back.visible = false
 		_gold.add_child(back)
 		_heap.append(back)
@@ -234,7 +230,6 @@ func lift(index: int) -> void:
 	var hero := world.player
 	(things[index]["node"] as Node2D).visible = false
 	var over := _sprite(ItemIcons.hoard(things[index]["icon"]), OVERHEAD)
-	over.self_modulate = GILT.get(things[index]["icon"], Color.WHITE)
 	# Over him too: carried round behind the king, it was gone from sight.
 	over.z_index = 20
 	hero.add_child(over)

@@ -92,7 +92,9 @@ static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictiona
 			if houses.has(cell):
 				continue
 			var tiles := _tiles_in(town.grid, cols[i], rows[j])
-			if "lamp" in tiles:
+			# Its avenue's lamps, seen small, stood in a hedge of posts: none in
+			# the row next to another's.
+			if "lamp" in tiles and not out["lamps"].any(func(other: Vector2i) -> bool: return absi(other.y - cell.y) == 1 and absi(other.x - cell.x) <= 2):
 				out["lamps"].append(cell)
 			if "well" in tiles and ground[cell] == "path":
 				out["objects"][cell] = WELL
