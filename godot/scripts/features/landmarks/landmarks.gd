@@ -105,11 +105,11 @@ const SETS := {
 		".3.",
 	],
 	"seat": [
-		"Joo.",
+		"joo.",
 		".3.3",
 	],
 	"wreck": [
-		"Qoo",
+		"qoo",
 		"4..",
 	],
 	"mile": [
@@ -152,8 +152,8 @@ const PIECES := {
 	"H": {"in": ["standing_stone"], "blocks": 1},
 	"U": {"in": ["shrine_road"], "blocks": 1},
 	"k": {"in": ["milestone"], "blocks": 1},
-	"J": {"in": ["logs_seat"], "blocks": 3},
-	"Q": {"in": ["wreck_cart"], "blocks": 3},
+	"j": {"in": ["logs_seat"], "blocks": 3},
+	"q": {"in": ["wreck_cart"], "blocks": 3},
 	"V": {"in": ["scarecrow_reach"], "blocks": 1},
 	"K": {"in": ["kite_tree"], "blocks": 1},
 	"1": {"in": ["flower_red_1", "flower_red_2"], "flat": true},
