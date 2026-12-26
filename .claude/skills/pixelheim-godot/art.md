@@ -32,6 +32,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | decks of piers and bridges | `things_harbour.py`, run by itself | `decks.png` | `PunyTerrain.deck` |
 | walls, gates, cave mouths, ship | `places.py`, which packs every `places_*.py` | `places` | `Rampart`, `GateArt`, `EntranceArt`, `HouseArt` |
 | houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hubs.py`, `houses_sites.py`, `houses_far.py` | `houses_*` | `HouseArt` |
+| the burnt farms, burnt and come back | `steads.py` (with `ruins.py`, `trees.py`) | `steads` | `AshRuins` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
 | rooms | `rooms.py`, `furniture.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |

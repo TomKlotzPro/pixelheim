@@ -5,15 +5,14 @@ home (progression.json's `remembers`). With them what stood round it: the cart, 
 Run by itself: python steads.py"""
 import sys
 from ruins import *
-from trees import burnt, roots, trim
+from trees import burnt as dead, roots, trim
 from trees import limb
 
 RISE = 50
 
 
 class Farm:
-    """Its floor and its three rows, on canvases all one size. `left`: how many cells of its back wall are gone from the left;
-    `right`: whether its right side is gone too."""
+    """Its floor and its three rows, on canvases all one size. `col`: its door's column."""
 
     def __init__(self, wide, col, seed, green):
         self.floor, self.p = plot(wide, 3, RISE)
@@ -74,8 +73,7 @@ def cut(c, foot, **more):
     x, y = int(xs.min()) - 1, int(ys.min()) - 1
     out = Cel(int(np.ptp(xs)) + 3, int(np.ptp(ys)) + 3)
     out.put(c, -x, -y)
-    facts = {'foot': [foot[0] - x, foot[1] - y], **{k: [v[0] - x, v[1] - y] for k, v in more.items()}}
-    return out, dict(facts, shines=True) if (out.glow >= 0).any() else facts
+    return out, {'foot': [foot[0] - x, foot[1] - y], **{k: [v[0] - x, v[1] - y] for k, v in more.items()}}
 
 
 def footing(f, row, runs):
@@ -225,7 +223,7 @@ def shut(f, name, home, row=2):
     """The farm's pictures, its foot in the ground, and what is put by its door or on its hearth (`home`, among
     what stands on `row`: `off`, how far its foot is from that row's middle)."""
     front, door = f.rows[2], (f.mid - 9, 0, f.mid + 8, 0)
-    rooted(front, f.p.y, f.seed + 60, door, 'grass' if f.green else 'cinders', .5, 6 if f.green else 3)
+    rooted(front, f.p.y, f.seed + 60, door, 'grass' if f.green else 'ashfield', .5, 6 if f.green else 3)
     out = f.pieces(name)
     if f.green:
         one = Cel(f.floor.w, f.floor.h)
@@ -510,7 +508,7 @@ def ana(green):
     else:
         f.coals(22, T + 40, 0)
     footing(f, 0, [(28, 75, foot - 4, foot, [(28, 7), (52, 8), (60, 9), (75, 7)])])
-    f.stand(0, breast, 29, foot, T - 27, 1286, 24, 13, 'hair')
+    f.stand(0, breast, 29, foot, T - 27, 1286, 24, 13, 'oldcopper')
     f.stand(0, lime, 54, 71, foot - 5, [(54, 23), (60, 33), (66, 30), (71, 21)], 1284, (58, foot - 26, 9, 11))
     f.lay(fallen, 15, T + 19, 36, T + 30, 1285, 5, 0)
     footing(f, 1, [(12, 18, T + 18, p.y - 6, [(12, 6), (18, 6)]), (69, 75, foot + 1, p.y - 6, [(69, 8), (75, 8)])])
@@ -557,8 +555,7 @@ def rails(green):
                 c.dot(11 + round(1.6 * np.sin(i * 1.1 + k)), g - 1 - i, C('leaf', 3 + i % 2))
             if name in 'ac':
                 c.map(12 - k, g - high + 2 * k + 1, ['.p.', 'ppp', '.p.'], {'p': C('petal', 4 - k // 2)})
-        wide = Cel(26, 28); wide.put(c, 0, 0)
-        out['rail_%s%s' % (name, tail)] = wide, {'foot': [13, g + 2]}
+        out['rail_%s%s' % (name, tail)] = c, {'foot': [13, g + 2]}
     for k, (x0, y0, x1, y1) in enumerate(((3, 8, 16, 11), (4, 12, 17, 8))):
         c = Cel(22, 20)
         fallen(c, x0, y0, x1, y1, 1330 + k, 3, 0 if green else 1 - k)
@@ -618,10 +615,33 @@ def cart(whose, green):
     return {'cart_%s%s' % (whose, '_green' if green else ''): (c, {'foot': [23, g + 2]})}
 
 
-def orchard():
+def bloom(c, x0, y0, x1, y1, seed):
+    """New leaves in pairs up a dead twig, thicker to its end, and a blossom or two among them."""
+    g = rng(seed)
+    n = max(4, int(np.hypot(x1 - x0, y1 - y0) / 1.3))
+    for i in range(n // 4, n + 3):
+        x, y = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n
+        for side in (-1, 1) if i < n - 1 else (-1, 0, 1):
+            if g.random() < .85:
+                a, b = round(x + side * (1 + 1.4 * g.random())), round(y - 1.8 * g.random() + (side == 0))
+                tone = int(g.integers(3, 5)) + (side < 0)
+                c.map(a - 1, b, ['.aa', 'ab.'] if side > 0 else ['aa.', '.ba'], {'a': C('leaf', tone), 'b': C('leaf', tone - 2)})
+    for _ in range(int(g.integers(1, 4))):
+        t = .5 + .6 * g.random()
+        a, b = round(x0 + (x1 - x0) * t + g.integers(-2, 3)), round(y0 + (y1 - y0) * t + g.integers(-2, 2))
+        c.map(a - 1, b - 1, ['.b.', 'bab', '.d.'], {'a': C('petal', 3), 'b': C('petal', 4), 'd': C('petal', 2)})
+
+
+def orchard(green):
     """Their apple trees, low and spreading as years of pruning made them, dead where they stood: some whole, one split by the heat,
-    one down with its roots in the air, one with the picking ladder still against it, one with a child's swing on its last rope."""
-    out, x, g = {}, 23, 41
+    one down with its roots in the air, one with the picking ladder still against it, one with a child's swing on its last rope.
+    `green`: the same, and the spring in what was not dead after all."""
+    out, ends, x, g = {}, [], 23, 41
+
+    def burnt(w, h, seed, limbs, twigs=(), snapped=()):
+        ends.append(list(twigs) + [(*pts[-2][:2], *pts[-1][:2]) for pts in limbs if pts[-1][2] < 1.3 and pts[-1][1] < g - 6])
+        return dead(w, h, seed, limbs, twigs, snapped)
+
     foot = roots(x, g, 2.6, 5, 5)
     trunk = [(x, g - 1, 3.3), (x - 1, g - 8, 2.8), (x, g - 14, 2.7)]
     out['a'] = burnt(48, 44, 1401, foot + [
@@ -675,9 +695,21 @@ def orchard():
     c.map(35, 33, ['...ab', '..aab', '..ab.', '.aab.', '.ab..', 'aab..', 'ab...'], {'a': C('oak', 4), 'b': C('oak', 2)})
     out['swing'] = c
     done_ = {}
-    for name, c in out.items():
+    for k, ((name, c), tips) in enumerate(zip(out.items(), ends)):
+        top = int(np.nonzero(c.a)[0].min())
         c = trim(c, x)
-        done_['orchard_' + name] = c, {'foot': c.foot}
+        facts = {'foot': c.foot}
+        if green:
+            big = Cel(c.w + 12, c.h + 10)
+            big.put(c, 6, 8)
+            dx, dy = c.foot[0] - x + 6, 2 - top + 8
+            for i, (x0, y0, x1, y1) in enumerate(tips):
+                if (i * 3 + k) % 4:  # a bough here and there stays dead
+                    bloom(big, x0 + dx, y0 + dy, x1 + dx, y1 + dy, 1410 + 20 * k + i)
+            for i in (-7, -2, 5):
+                tuft(big, x + dx + i + k % 3, c.foot[1] + 7, 1600 + 5 * k + i, 5 - (i + k) % 3, n=4)
+            c, facts = cut(big, [c.foot[0] + 6, c.foot[1] + 8])
+        done_['orchard_%s%s' % (name, '_green' if green else '')] = c, facts
     return done_
 
 
@@ -689,11 +721,14 @@ def pieces():
     for farm in FARMS:
         for green in (False, True):
             out.update(farm(green))
-    out.update(orchard())
     for green in (False, True):
+        out.update(orchard(green))
         out.update(rails(green))
         for farm in FARMS:
             out.update(cart(farm.__name__, green))
+    for cel, facts in out.values():
+        if (cel.glow >= 0).any():
+            facts['shines'] = True
     return out
 
 

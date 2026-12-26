@@ -232,15 +232,17 @@ func plan(view: MapView, slices: Slicer) -> void:
 		view.set_meta("ash_ruins", laid))
 
 
-## The farms of `laid` that have come back, all but their orchards (theirs is
-## the healed ground's to say): each whose lamp's ground is whole among
-## `rings`. In `laid`'s "home", those whose keepsake is home too (`entries`).
+## The farms of `laid` that have come back: each whose lamp's ground is whole
+## among `rings`; their dead trees with them, "in_leaf" (a young one stands
+## only where the ground itself has healed). In `laid`'s "home", those whose
+## keepsake is home too (`entries`).
 static func come_back(laid: Dictionary, rings: Array[Dictionary], entries: Dictionary) -> void:
 	laid["home"] = [] as Array[int]
 	for piece: Dictionary in laid["pieces"]:
 		var quest := Quests.keepsake_of(MAP, STEADS[piece["stead"]]["door"])
-		if piece["kind"] != "tree" and Quests.lamp_whole(quest, rings):
-			piece["mended"] = true
+		if Quests.lamp_whole(quest, rings):
+			piece["in_leaf"] = true
+			piece["mended"] = piece["mended"] or piece["kind"] != "tree"
 			if piece["kind"] == "floor" and Quests.remembered(quest, entries, rings) != "":
 				laid["home"].append(piece["stead"])
 
@@ -312,7 +314,7 @@ static func _draw(view: MapView, piece: Dictionary, home := false) -> void:
 			if mended:
 				WoodsLayer.add_wood(view, YOUNG[piece["variant"]], at)
 			else:
-				var dead := _put(view, DEAD % piece["look"], at, view.actors)
+				var dead := _put(view, DEAD % piece["look"] + (GREEN if piece.get("in_leaf", false) else ""), at, view.actors)
 				dead.set_meta("trunk", Woods.TRUNK)
 				var size := dead.texture.get_size() * WoodsLayer.CROWN_SHADOW
 				cast(view, at, size.x, size.y)

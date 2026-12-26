@@ -215,7 +215,11 @@ func test_a_farm_comes_back_with_its_lamp() -> void:
 	assert_eq(AshRuins.STEADS[vex]["farm"] + AshRuins.STEADS[ana]["farm"], "vexana")
 	for i in AshRuins.STEADS.size():
 		assert_eq(i in back.call(), i in [vex, ana], "%s's, by Greyhold's lamp or not" % AshRuins.STEADS[i]["farm"])
-	assert_false(laid["pieces"].any(func(piece: Dictionary) -> bool: return piece["kind"] == "tree" and piece["mended"]), "no orchard with them")
+	for piece: Dictionary in laid["pieces"]:
+		if piece["kind"] == "tree":
+			assert_false(piece["mended"], "no young tree where the ground is still ash")
+			assert_eq(piece.get("in_leaf", false), piece["stead"] in [vex, ana], "the dead one in leaf with its farm")
+			assert_true(WorldArt.has(AshRuins.FAMILY, AshRuins.DEAD % piece["look"] + AshRuins.GREEN), "%s in leaf is drawn" % piece["look"])
 	assert_eq(laid["home"], [vex] as Array[int], "the one whose keepsake is home")
 	for stead: Dictionary in AshRuins.STEADS:
 		for part: String in AshRuins.ROWS + ["floor"]:
