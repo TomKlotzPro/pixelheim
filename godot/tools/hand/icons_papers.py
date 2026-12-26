@@ -7,16 +7,16 @@ SMALL = {
     'chancellors_letter': by_hand('''
         ...........22.
         ......2222221.
-        .2222AAB22214.
-        1222AABBB22144
-        4412ABABBD1444
-        4444ABBBDD4444
-        4444BBBBDD4444
-        .4443BDDD33444
-        .443BBDBB33344
-        .433BD3BBD3333
-        .33BBD33.BBD..
-        ...B.D....B.D.''', ivory='.1234', red='.DBA'),
+        .222222222214.
+        12222AAB222144
+        4412AABBBB1444
+        4444ABABBDD444
+        4444BBAABDD444
+        .444BBBBDDD444
+        .4433BBDDD3344
+        .433BD333BD333
+        .33BD33..BD...
+        ..............''', ivory='.1234', red='EDBA'),
     'letter_wenna': by_hand('''
         .55...........
         .44444t4......
@@ -101,19 +101,17 @@ SMALL = {
         ..55543brk....
         ..44..........''', pale='..b345', umber='.n', rust='.r', char='k'),
     'oak_letter': by_hand('''
-        .........GG...
-        ........GGqGg.
-        ......3GGqGgg.
-        .333333Gqgg...
-        .23333www3255.
-        .5233wWWww255.
-        .552wWwwwx55..
-        ..55wwwwxx55..
-        ..55xwwxwx5...
-        ..554wx4x4....
-        ..544wx444....
-        ..5444x4......
-        ...44.........''', canvas='..2345', straw='..zxw', plaster='.....W', moss='..gGq'),
+        .....3333.....
+        .33333333.....
+        23333wwww3.55.
+        5233wwWWww555.
+        552wwWWwwwx555
+        555wwwwwwxx555
+        .55wwwwwxxx555
+        .55xwwxwwx4455
+        .544wx4wx44444
+        .544wx44x44...
+        .444x44.......''', canvas='.2345', straw='..zxw', plaster='.....W'),
     'watchword': by_hand('''
         ...55.....55..
         .5555.55555555
@@ -223,20 +221,20 @@ MARKS = {
         vvv44443333vvv
         ..VVVVvvVVVV..''', ivory='.n234', flame='.oyY', lilac='V.v', straw='..uwW'),
     'stats/dexterity': by_hand('''
-        .....tttt.....
-        .....tTTTt....
-        WW...44332....
-        WWww.44332....
-        .WWwwww332....
-        uWWwwwwu32....
-        .uwwwwwu332...
-        ..uwwwwu4332..
-        .....uuu433332
-        .....444433333
+        WW............
+        WWWw.tttt.....
+        .WWWwtTTTt....
+        ..WWw44332....
+        WWwwu44332....
+        .WWwu44332....
+        ..Wwu44332....
+        ..uwu44332....
+        ...uu443332...
+        .....444433332
+        .....444333333
         .....443333332
-        .....433333332
         .....sssssssss
-        .....SSSS.....''', moss='01234', plaster='...uwW', chestnut='.Ss', tan='..Tt'),
+        .....SSSS.....''', moss='01234', plaster='..quwW', chestnut='.Ss', tan='..Tt'),
     'stats/defense': by_hand('''
         554444444433
         5bbbbbccccc2
@@ -253,19 +251,19 @@ MARKS = {
         ....4bd2....
         .....42.....''', iron='012345', woad='.dcba', crown='...Gg'),
     'stats/armor': by_hand('''
-        ....222222....
-        ..5420000233..
-        ..5440000332..
-        ..4444003322..
-        .444454333222.
-        54444543333222
-        54444543333222
-        .444454333222.
-        .344454333221.
-        ..3444433221..
-        ..gggggggGGG..
-        .344334332222.
-        34433443322211''', iron='012345', crown='..dGg'),
+        ....322223....
+        .54.310013.32.
+        544.431134.322
+        544.445433.322
+        444.445433.321
+        333.445433.221
+        .2..445433..1.
+        ....444433....
+        ....444332....
+        ....ggggGG....
+        ...44433322...
+        ...444.3332...
+        ...333.2221...''', iron='012345', crown='..dGg'),
     'stats/attack': by_hand('''
         55............
         4555..........
@@ -315,15 +313,15 @@ MARKS = {
         ...........44.
         .444......4113
         44444444434432
-        44gg444rr34432
-        4gggg44rr34432
-        44gg4444434432
-        444444rr434432
-        444rr444434432
-        44r444bb434432
-        44r44bbbb34432
-        444rr4bb434432
-        34444444434432
+        4444444rr34432
+        4ggg444rr34432
+        ggggg444434432
+        44gg444r434432
+        444444r4434432
+        444rr44bb34432
+        44r444bbb34432
+        4444444bb34432
+        3r444444434432
         .333...333432.
         ...........32.''', pale='012345', red='..r', moss='...g', blue='..b'),
     'screens/stats': by_hand('''
@@ -343,17 +341,17 @@ MARKS = {
         ....4443......
         ..44443333....
         .4444333332...
-        .44433333322..
-        4444333322.gg.
-        444333322.gGgg
-        .4333222.gGGGg
+        .4443333332.g.
+        4444333322.ggg
+        444333322.gwgG
+        .4333222.ggGGG
         ..332t2..gGGGd
         ....tt...tGGd.
         ....ttt.tt....
         .....Tttt.....
         .....Ttt......
         .....Ttt......
-        ....TTttu.....''', moss='01234', crown='..dGg', umber='.utT'),
+        ....TTttu.....''', moss='01234', crown='..dGgw', umber='.utT'),
     'screens/codex': by_hand('''
         .abbbbbbbbbc.
         aagbbbbbbbgc.
@@ -474,13 +472,13 @@ MARKS = {
         .bbccgG.......
         gggggGG.......
         GG..GGGg......
-        ......gGgG....
-        ......GgGG....
-        .......GGgG...
-        .........GgG..
-        ..........GgG.
-        ...........GgG
-        ............GG''', crown='.dGg', blue='.cbBW'),
+        .....dGGg.....
+        ......dGg.....
+        .......dGg....
+        .......ddGgg..
+        .........dGg..
+        ..........dGgg
+        ...........dGg''', crown='.dGg', blue='.cbBW'),
     'hoard/plate': by_hand('''
         ....555444....
         ..5554444433..
@@ -724,53 +722,56 @@ def keepsake_recipe(c):
     c.fill(whole & (u > bitten - 2.4), 'rust', 1)
     c.fill(whole & (u > bitten - 1.3), 'char', 0)
     c.shade(whole & ~move(m, 0, -1), -1)
-    ink(c, C('umber', 1), (4, 8, 11, -1), (14, 11, 4, 0), (14, 14, 3, 0), (4, 20, 9, -1), (5, 22, 5, -1))
+    ink(c, C('umber', 1), (4, 8, 12, -1), (14, 11, 4, 0), (4, 21, 9, -1), (5, 23, 5, -1))
     c.map(3, 10, '''
-        ..uuuuu..
-        .uttttuu.
-        u.uuuuu.u
+        ....uu...
+        ..uu..uu.
+        uuuuuuuuu
+        .uTTttTu.
+        .uTttttu.
         .uttttsu.
-        .utttssu.
-        .uttsssu.
+        ..utssu..
         ..uuuuu..
-        ..u...u..'''.split(), key(umber='.uts'))
+        .u.....u.'''.split(), key(umber='.u', hide='...stT'))
 
 
 def oak_letter(c):
-    """Folded small. Something with small teeth has found it first, by the smell."""
-    c.map(15, 1, '''
-        ......GG...
-        ...GG.GGg..
-        ..GGGgqgGG.
-        ..GGGgqgGGg
-        GG.GGqgggg.
-        GGGGgqgg...
-        .GGgqggGGg.
-        ..gqgggGgg.
-        .gqggg.gg..
-        gqggg......'''.split(), key(moss='..gGq'))
-    u, v, m = paper(c, 21, 17, -10, 12.5, 14.5)
-    for x, y, r in ((11.5, 2.6, 2.6), (9.4, 6.6, 2.7), (5.2, 9.4, 2.7)):
+    """Folded small. Something with small teeth has found it first, by the smell; a leaf of the oak has come along."""
+    u, v, m = paper(c, 24, 18, -9, 13.5, 13)
+    for x, y, r in ((9.6, -9.4, 2.9), (12.6, -6.2, 2.6), (12.8, -1.8, 2.1)):
         m &= np.hypot(u - x, v - y) > r
-    near = 1 - np.abs(u) / 10.5
-    c.fill(m, 'canvas', 5)
-    c.fill(m & (v > 8.5 - 9 * near), 'canvas', 4)
-    c.fill(m & (v < 10.5 * near - 7.5), 'canvas', 2)
-    c.fill(m & (v < 10.5 * near - 8.5), 'canvas', 3)
+    near = 1 - np.abs(u) / 12
+    c.fill(m, 'canvas', 4)
+    c.fill(m & (v > 9 - 9.5 * near), 'canvas', 3)
+    c.fill(m & (v < 11 * near - 8), 'canvas', 1)
+    c.fill(m & (v < 11 * near - 9), 'canvas', 2)
     rims(c, m)
-    c.map(6, 9, '''
+    c.map(7, 7, '''
         ...wwww....
-        .wwwWWwwww..
-        wwwWWwwwwx..
-        wwwwwwwwxx..
-        wwwwwwwwxxx.
-        xwwwwwwxxx..
-        xwwxwwxxwx..
-        .wwx.wx.wx..
-        .wwx.wx.xx..
-        ..wx.xx.....
-        ..wx........
-        ..xx........'''.split(), key(straw='..zxw', plaster='.....W'))
+        .wwwWWwwww.
+        wwwWWwwwwwx
+        wwwwwwwwwxx
+        wwwwwwwwxxx
+        xwwwwwwwxxx
+        xwwxwwxxwx.
+        .wwx.wx.wx.
+        .wwx.wx.xx.
+        ..wx.xx....
+        ..wx.......
+        ..xx.......'''.split(), key(straw='..zxw', plaster='.....W'))
+    leaf = Cel(14, 12)
+    leaf.map(1, 1, '''
+        ....GG..GG..
+        .GG.GGG.GGg.
+        .GGGGGGGGgg.
+        ..GGGGgqqqqg
+        GGGGqqqgggg.
+        GGqqgggggg..
+        gqggg.ggg...
+        q.gg..gg....
+        '''.split(), key(moss='..gGq'))
+    leaf.outline(INK)
+    c.put(leaf, 13, 16)
 
 
 def watchword(c):
