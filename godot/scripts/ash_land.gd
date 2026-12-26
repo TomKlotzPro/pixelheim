@@ -17,7 +17,7 @@ class_name AshLand
 ##   at the most (`Burning.bend`, `fray`, PIX-636), round the ridge between
 ##   two maps too (PIX-661). Burnt rock is toned as burnt rock (PunyTerrain.TINTS), no pines crown
 ##   it (KeptGround) and dead trees stand on it in place of the pines the
-##   field grew there (`snag`, AshArt's drawings);
+##   field grew there (Woods.BURNT);
 ## - Blackiron's outcrops are worked (`workings`): timber shoring at their
 ##   faces, an ore cart, a winch or a rock veined with ore beside it, spoil
 ##   heaped at their feet and rails laid between them over the ash.
@@ -31,10 +31,7 @@ class_name AshLand
 ## mountain road's whole region is toned already, pines and all
 ## (PunyTerrain.REGION_TINTS), and keeps its grey ridges.
 const BURNT_REGIONS := ["ash", "mines"]
-## Dead trees stand on this share (%) of burnt rock: about as many as the
-## pines the field grew there, which drew no forest's crowns between them.
-const SNAGS := 34
-## The Puny World boulder among a ridge's pines: it stays, toned.
+## Shade's boulder, which the ash greys in the village's fields (Remembers).
 const BOULDER := 702
 ## How many of the queue's cells a slice of the burn's spread takes.
 const SPREAD_A_SLICE := 400

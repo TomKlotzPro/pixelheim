@@ -145,6 +145,8 @@ const RULED_RIM := 5
 ## How many cells past its half cell the far woods come in over a pad
 ## (_wooded_past, PIX-685).
 const WOODED_IN := 2
+## A cell and the four round it (crowns_on).
+const SIDES: Array[Vector2i] = [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 ## A drawing of a map (its id and variant) -> its KeptGround.
 static var _kept := {}
@@ -158,6 +160,9 @@ static var _props := {}
 static var _skylines := {}
 static var _solids := {}
 static var _camps := {}
+## Plane cell -> whether the forest crowns it (crowns_on): the maps' files
+## never change.
+static var _crowns_on := {}
 
 
 ## `data`'s ground as drawn (`look`: the village far off drawn in on the
@@ -454,6 +459,15 @@ func _crown_kept(cell: Vector2i) -> bool:
 	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 		deep = deep and _walled_in(cell + step if _plane else _clamped(cell + step))
 	return PunyTerrain.crown_kept(_origin + cell, deep)
+
+
+## Whether the forest crowns plane cell `plane` by what lies there alone, the
+## burn aside: _crowned_rows' rule past a drawing's ring (MapView._wooded).
+static func crowns_on(plane: Vector2i) -> bool:
+	if not _crowns_on.has(plane):
+		var walled := func(at: Vector2i) -> bool: return SIDES.all(func(step: Vector2i) -> bool: return ReachPlane.tile(at + step) == "mountain")
+		_crowns_on[plane] = walled.call(plane) and PunyTerrain.crown_kept(plane, SIDES.all(func(step: Vector2i) -> bool: return walled.call(plane + step)))
+	return _crowns_on[plane]
 
 
 ## Whether the forest crowns `cell` past the map's edges on the plane, a cell

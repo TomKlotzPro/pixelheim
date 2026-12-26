@@ -439,7 +439,7 @@ static func _ridge_row(y: int, down: int, look: String) -> void:
 	for x in RIDGE_CELLS:
 		var cell := Vector2i(x, y)
 		var on := func(_step: Vector2i) -> bool: return true
-		var piece := Woods.grows(cell, Woods.of_rock(look == RIDGE_SNOWY), on, on)
+		var piece := Woods.grows(cell, Woods.SNOWY if look == RIDGE_SNOWY else Woods.RIDGE, on, on)
 		if piece != "":
 			trees.append([Vector2(cell * PunyTerrain.TILE) + Woods.foot(cell) + Vector2.ONE * PunyTerrain.TILE / 2.0, piece])
 	trees.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Vector2).y < (b[0] as Vector2).y)

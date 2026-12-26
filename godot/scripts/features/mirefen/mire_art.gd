@@ -1,26 +1,13 @@
 class_name MireArt
 ## areas: field night +mirefen*
-## What the Mirefen stands in that Shade's sheets don't draw (PIX-401): its
-## dead trees (AshArt's snags, their foot in the mud and moss, not the
-## ash), reed beds of cattails, a stilt hut over its pool with a ladder
-## down, and the will-o'-wisps' glow (its boardwalks are Shade's own bridge
-## planks: MireDressing, PIX-519). Drawn here in code in Shade's palette
+## What the Mirefen stands in that Shade's sheets don't draw (PIX-401): a
+## stilt hut over its pool with a ladder down, and the will-o'-wisps' glow
+## (its boardwalks are Shade's own bridge planks: MireDressing, PIX-519; its
+## trees and reeds the woods', Woods, GroundDetail). Drawn here in code in Shade's palette
 ## (HamletArt.INKS) with his dark outline, so they sit beside his art: our
 ## own, drawn in code on purpose.
 
 const TILE := 16
-## The fen's mud and moss at a dead tree's foot, for the ash AshArt heaps
-## there (its Q and U inks).
-const MUD := Color("3b4a2a")
-const MOSS := Color("5d6e3a")
-## A reed bed's stems, dark to light, and a cattail's head.
-const REED_GREENS := [Color("2f5a3a"), Color("4c8a4e"), Color("7bb35a")]
-const CATTAIL := Color("79542d")
-const CATTAIL_LIT := Color("a1753f")
-## How many reed beds there are, picked by the cell.
-const REED_BEDS := 4
-## A reed bed's picture: a cell wide, this tall, its foot the bottom row.
-const REED_SIZE := Vector2i(16, 20)
 ## The stilt hut at the houses' scale (PIX-557: it stood two cells wide,
 ## its door 9 pixels and the hero 14): three cells wide, its picture this
 ## big, its stilts' feet on its cells' foot and its ladder's HUT_BELOW
@@ -124,8 +111,8 @@ const WISP_PEAK := 0.5
 static var _textures := {}
 
 
-## A picture by name, made once a session: "snag_<n>", "reeds_<n>",
-## "hut", "hut_lit" (its window at night), "wisp" (the bright heart).
+## A picture by name, made once a session: "hut", "hut_lit" (its window at
+## night), "wisp" (the bright heart).
 static func texture(name: String) -> Texture2D:
 	if not _textures.has(name):
 		_textures[name] = ImageTexture.create_from_image(draw(name))
@@ -134,10 +121,6 @@ static func texture(name: String) -> Texture2D:
 
 ## Picture `name`, drawn.
 static func draw(name: String) -> Image:
-	if name.begins_with("snag_"):
-		return snag(int(name.trim_prefix("snag_")))
-	if name.begins_with("reeds_"):
-		return reeds(int(name.trim_prefix("reeds_")))
 	match name:
 		"hut":
 			return hut()
@@ -145,51 +128,6 @@ static func draw(name: String) -> Image:
 			return hut_window()
 		_:
 			return wisp()
-
-
-## AshArt's dead tree `n` with its foot in the fen's mud and moss.
-static func snag(n: int) -> Image:
-	var image := AshArt.draw("snag_%d" % n)
-	var ash: Color = AshArt.INKS["Q"]
-	var pale: Color = AshArt.INKS["U"]
-	for y in image.get_height():
-		for x in image.get_width():
-			var c := image.get_pixel(x, y)
-			if c.is_equal_approx(ash):
-				image.set_pixel(x, y, MUD)
-			elif c.is_equal_approx(pale):
-				image.set_pixel(x, y, MOSS)
-	return image
-
-
-## Reed bed `n`: a clump of stems rising from a dark tuft, the tallest with
-## a cattail's brown head, seeded by `n`.
-static func reeds(n: int) -> Image:
-	var image := Image.create(REED_SIZE.x, REED_SIZE.y, false, Image.FORMAT_RGBA8)
-	image.fill(Color(0, 0, 0, 0))
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 401 + n * 7919
-	var foot := REED_SIZE.y - 1
-	var stems := 7 + n % 3
-	for stem in stems:
-		# Spread across the bed, a pixel off either way: drawn anywhere,
-		# one bed's stems piled up as one stake (PR #466's review).
-		var x := clampi(2 + stem * (REED_SIZE.x - 5) / stems + rng.randi_range(-1, 1), 2, REED_SIZE.x - 3)
-		var tall := rng.randi_range(7, REED_SIZE.y - 3)
-		var lean := rng.randi_range(-1, 1)
-		var green: Color = REED_GREENS[rng.randi_range(0, 2)]
-		for rise in tall:
-			var at := x + (lean if rise > tall * 2 / 3 else 0)
-			image.set_pixel(at, foot - rise, green)
-		if rng.randf() < 0.45:
-			var top := x + lean
-			for dy in 3:
-				image.set_pixel(top, foot - tall - dy, CATTAIL if dy > 0 else CATTAIL_LIT)
-	# A dark tuft at their foot.
-	for x in range(3, REED_SIZE.x - 3):
-		if (x + n) % 3 != 0:
-			image.set_pixel(x, foot, REED_GREENS[0])
-	return _outlined(image)
 
 
 ## The stilt hut (HUT's rows drawn).
@@ -239,22 +177,3 @@ static func halo(tint := WISP, radius := WISP_HALO, peak := WISP_PEAK) -> Textur
 				image.set_pixel(x, y, Color(tint, peak * pow(1.0 - d, 2.2)) if d < 1.0 else Color(0, 0, 0, 0))
 		_textures[key] = ImageTexture.create_from_image(image)
 	return _textures[key]
-
-
-## Shade's dark outline on every clear pixel beside the figure, in place.
-static func _outlined(image: Image) -> Image:
-	var ink: Color = HamletArt.INKS["o"]
-	var size := image.get_size()
-	var marks: Array[Vector2i] = []
-	for y in size.y:
-		for x in size.x:
-			if image.get_pixel(x, y).a > 0.0:
-				continue
-			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				var next := Vector2i(x, y) + step
-				if next.x >= 0 and next.y >= 0 and next.x < size.x and next.y < size.y and image.get_pixelv(next).a > 0.0 and image.get_pixelv(next) != ink:
-					marks.append(Vector2i(x, y))
-					break
-	for cell in marks:
-		image.set_pixelv(cell, ink)
-	return image

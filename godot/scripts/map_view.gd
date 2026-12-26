@@ -966,7 +966,7 @@ func _add_field_decor(cell: Vector2i) -> void:
 	if bare.has(cell) or worked.has(cell) or clearing.has(cell):
 		return
 	if data.grid[cell] == Woods.FOREST:
-		var piece := _grown(cell, Woods.SNOWY if _snowy(cell) else Woods.of_region(data.regions.get(cell, "")))
+		var piece := _grown(cell, _kinds(cell))
 		if piece != "":
 			woods[cell] = piece
 			add_wood(piece, Vector2(cell * TILE) + Woods.foot(_plane(cell)))
@@ -1008,7 +1008,7 @@ func _add_field_decor(cell: Vector2i) -> void:
 func _decor_rims(cells: Array[Vector2i]) -> void:
 	var plane := ReachPlane.holds(data.id)
 	for cell: Vector2i in cells:
-		var piece := _grown(cell, Woods.of_rock(_snowy(cell), data.regions.get(cell, "")))
+		var piece := _grown(cell, _kinds(cell))
 		if piece == "":
 			continue
 		var map_id := data.id
@@ -1028,27 +1028,51 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 		add_wood(piece, Vector2(cell * TILE) + Woods.foot(_plane(cell)), "" if map_id == data.id else map_id, "" if nearest == data.id else nearest, true)
 
 
+## The kinds of the wood at `cell`, the map's or past its edges: the forest's
+## own there, or the ridge's.
+func _kinds(cell: Vector2i) -> Dictionary:
+	if _snowy(cell):
+		return Woods.SNOWY
+	var region: String = data.regions.get(cell.clamp(Vector2i.ZERO, data.size - Vector2i.ONE), "")
+	if not data.grid.has(cell) and ReachPlane.holds(data.id):
+		var there := ReachPlane.at(_plane(cell))
+		region = "" if there.is_empty() else MapData.region_by_id(there["map"], there["cell"])
+	if _lies(cell) == Woods.FOREST:
+		return Woods.of_region(region)
+	return Woods.HIGH if region == Woods.HIGH_REGION or Woods.BELOW_SNOW.any(func(step: Vector2i) -> bool: return _snowy(cell + step)) else Woods.RIDGE
+
+
 ## What the woods grow at `cell`, of the kinds in `kinds` (Woods.grows): the
 ## wood runs on over the forest and the rock it crowns alike, a burnt one
 ## over the burnt rock, and past what this drawing knows.
 func _grown(cell: Vector2i, kinds: Dictionary) -> String:
+	var far := not _wooded(cell)
 	var runs_on := (func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step)) if kinds == Woods.BURNT \
-		else (func(step: Vector2i) -> bool: return _wooded(cell + step))
-	var over := func(step: Vector2i) -> bool: return _wooded(cell + step) or (data.grid.has(cell + step) and data.grid[cell + step] in OVERGROWN)
+		else (func(step: Vector2i) -> bool: return _wooded(cell + step, far))
+	var over := func(step: Vector2i) -> bool: return _wooded(cell + step, far) or _lies(cell + step) in OVERGROWN
 	var in_sight := func(step: Vector2i) -> bool: return bare.has(cell + step) or clearing.has(cell + step) or worked.has(cell + step) or patches.has(cell + step)
-	var wet := func() -> bool: return WET.any(func(step: Vector2i) -> bool: return data.grid.get(cell + step, "") == "water")
+	var wet := func() -> bool: return WET.any(func(step: Vector2i) -> bool: return _lies(cell + step) == "water")
 	return Woods.grows(_plane(cell), kinds, runs_on, over, in_sight, wet)
 
 
-## Whether a wood covers `cell`, the map's or past its edges.
-func _wooded(cell: Vector2i) -> bool:
-	if data.grid.get(cell, "") == Woods.FOREST:
+## Whether a wood covers `cell`, the map's or past its edges: there as the
+## map that lies there reads it, `far` with the woods that come in over that
+## map's open ground while it isn't drawn (KeptGround._wooded_past).
+func _wooded(cell: Vector2i, far := false) -> bool:
+	if _lies(cell) == Woods.FOREST:
 		return true
 	if kept == null:
 		return false
+	if not data.grid.has(cell) and ReachPlane.holds(data.id) and (not far or kept.past(cell)):
+		return KeptGround.crowns_on(_plane(cell)) and not kept.burnt_read.has(cell)
+	return kept.crowned_at(cell) or kept.past(cell)
+
+
+## What lies at `cell`, the map's or past its edges (rock off the plane).
+func _lies(cell: Vector2i) -> String:
 	if data.grid.has(cell):
-		return kept.crowned_at(cell)
-	return kept.crowned_at(cell) or kept.past(cell) or (ReachPlane.holds(data.id) and ReachPlane.tile(_plane(cell)) == Woods.FOREST)
+		return data.grid[cell]
+	return ReachPlane.tile(_plane(cell)) if ReachPlane.holds(data.id) else "mountain"
 
 
 ## Whether the snow lies on `cell`, the map's or past its edges.

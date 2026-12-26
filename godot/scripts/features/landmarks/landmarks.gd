@@ -119,7 +119,7 @@ const PIECES := {
 	"N": {"in": ["rock_1"], "blocks": 1},
 	"l": {"in": ["stump_2"], "blocks": 1},
 	"R": {"in": ["rock_1", "rock_2", "rock_4"], "blocks": 1},
-	"S": {"in": ["rock_3"], "blocks": 1},
+	"S": {"in": ["stone_1", "rock_3", "stone_2", "stone_3"], "blocks": 1},
 	"W": {"in": [""], "blocks": 2},
 	"1": {"in": ["flower_red_1", "flower_red_2"], "flat": true},
 	"2": {"in": ["flower_lilac_1", "flower_lilac_2"], "flat": true},

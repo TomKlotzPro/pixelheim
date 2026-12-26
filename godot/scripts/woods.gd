@@ -42,9 +42,9 @@ const LOOKS := {
 		"slim": true,
 		"great": ["snow_1", "snow_2", "snow_3", "snow_4"],
 		"small": ["snow_small_1", "snow_small_2"],
-		"low": ["bush_snow", "snow_small_2"],
-		"front": [["bush_snow"], ["snow_small_2", "bush_snow"]],
-		"fallen": ["rock_snow_1", "rock_snow_2"],
+		"low": ["bush_snow", "snow_small_2", "bush_snow_2"],
+		"front": [["bush_snow_2", "bush_snow"], ["snow_small_2", "bush_snow_2"], ["bush_snow_2"]],
+		"fallen": ["stump_1_snow", "rock_snow_1", "log_2_snow", "stump_2_snow", "rock_snow_2"],
 	},
 	"mire": {
 		"great": ["mire_1", "mire_2"],
@@ -55,7 +55,7 @@ const LOOKS := {
 	},
 	"burnt": {
 		"slim": true,
-		"great": ["dead_1", "dead_2", "dead_3", "dead_4"],
+		"great": ["dead_1", "dead_2", "dead_3", "dead_1", "dead_2", "dead_3", "dead_4"],
 		"small": ["dead_small_1", "dead_small_2"],
 		"low": ["bush_burnt", "dead_small_2"],
 		"front": [["bush_burnt"]],
@@ -76,10 +76,13 @@ const REGIONS := {
 const RIDGE := {"groves": ["pines", "pines", "pines", "green"], "autumn": 0.2}
 const HIGH := {"groves": ["pines"], "autumn": 0.0}
 const HIGH_REGION := "road"
+## No oak stands on a ridge with the snow this near: its pines go up to it.
+const BELOW_SNOW := [Vector2i(0, -8), Vector2i(8, 0), Vector2i(-8, 0)]
 const SNOWY := {"groves": ["snowy"], "autumn": 0.0}
 const BURNT := {"groves": ["burnt"], "autumn": 0.0}
-## What a grove of oaks turns to in autumn, and what stands in it by the water.
-const AUTUMN := ["autumn_1", "autumn_2", "autumn_3", "autumn_4"]
+## What a grove of oaks turns to in autumn (the half-bare one seldom), and
+## what stands in it by the water.
+const AUTUMN := ["autumn_1", "autumn_2", "autumn_3", "autumn_1", "autumn_2", "autumn_3", "autumn_4"]
 const BIRCHES := ["birch_1", "birch_2"]
 ## The Deepwood's old giants, set out this far apart where the wood runs on
 ## round them.
@@ -152,25 +155,23 @@ static func material(kind := "") -> ShaderMaterial:
 	return _materials[kind]
 
 
-## The woods of `region`'s forests, and of a ridge's rock, `snowy` or not.
+## The woods of `region`'s forests.
 static func of_region(region: String) -> Dictionary:
 	return REGIONS.get(region, REGIONS[""])
-
-
-static func of_rock(snowy: bool, region := "") -> Dictionary:
-	return SNOWY if snowy else (HIGH if region == HIGH_REGION else RIDGE)
 
 
 ## What stands where `piece` would, under the snow, or burnt (its rocks
 ## alone stand on burnt rock).
 static func under_snow(piece: String) -> String:
+	if not WorldArt.about(FAMILY, piece + "_snow").is_empty():
+		return piece + "_snow"
 	if piece in Scatter.BOULDERS:
-		return "rock_snow_%d" % (1 + piece.length() % 2)
-	return "snow_small_2" if piece.begins_with("pine") else "bush_snow"
+		return "rock_snow_1" if piece in ["rock_1", "rock_3"] else "rock_snow_2"
+	return "snow_small_2" if piece.begins_with("pine") else "bush_snow_2"
 
 
 static func burnt(piece: String) -> String:
-	return "rock_burnt_%d" % (1 + piece.length() % 2)
+	return "rock_burnt_1" if piece in ["rock_1", "rock_3"] else "rock_burnt_2"
 
 
 ## `piece` standing with its foot at its origin, in the wind if it bends.
@@ -288,7 +289,7 @@ static func _of(pieces: Array, pick: int) -> Variant:
 static func _hides(piece: String, in_sight: Callable) -> bool:
 	var drawn := size(piece)
 	var wide := ceili((drawn.x / 2.0 - TILE) / TILE + 0.25)
-	for up in range(0, floori((drawn.y - FOOT.y - 4.0) / TILE) + 1):
+	for up in range(0, floori((drawn.y - FOOT.y + 2.0) / TILE) + 1):
 		for x in range(-wide, wide + 1):
 			if (x != 0 or up != 0) and in_sight.call(Vector2i(x, -up)):
 				return true

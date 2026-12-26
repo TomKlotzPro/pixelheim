@@ -7,13 +7,14 @@ class_name Scatter
 
 ## Picked by cell hash: tile id -> [density %, [the kinds, each the pictures
 ## it comes in]]. The ridges' rims carry boulders and a small pine (RIM),
-## fields the odd stone or stump, and crops stand in rows of wheat.
+## fields the odd stone or stump, and crops stand in rows of ripe wheat (a
+## field of mixed ages is patchwork).
 const SCATTER := {
 	"mountain": [0, [["rock_1", "rock_3"], ["rock_2", "rock_4"], ["rock_4", "rock_1", "boulder"], ["bush_2"], ["fern_1", "fern_2"], ["pine_small_2"]]],
 	"grass": [3, [["rock_1", "rock_2", "rock_3"], ["fern_1", "log_1", "fern_2", "bush_3"], ["bush_2", "bush_1"], ["bush_1", "stump_1", "bush_2", "stump_2"]]],
 	"ash": [6, [["rock_burnt_1", "rock_burnt_2"], ["bush_burnt"], ["dead_small_1"], ["dead_small_2"], ["bush_burnt"]]],
 	"marsh": [10, [["grass_tall_2", "log_1", "grass_tall_1"], ["mire_1", "mire_2"], ["grass_tall_1", "grass_tall_2", "grass_tall_3"]]],
-	"crops": [100, [["wheat_4"], ["wheat_3"], ["wheat_4"]]],
+	"crops": [100, [["wheat_4"]]],
 }
 ## Which of a tile's kinds stand in the way (a stone, a bush, stumps, dead
 ## trees, a marsh tree), by their place in its list. The others (a fern, a
@@ -129,8 +130,7 @@ static func _kind(grid: Dictionary, cell: Vector2i) -> int:
 	var tile: String = grid.get(cell, "")
 	if not SCATTER.has(tile):
 		return -1
-	# A field is sown a strip at a time: some stand ripe, some still green.
-	var h := absi(hash(cell if tile != "crops" else Vector2i(0, floori(cell.y / 4.0))))
+	var h := absi(hash(cell))
 	var share: int = _rim_share(grid, cell) if tile == "mountain" else SCATTER[tile][0]
 	if h % 100 >= share or (tile == "grass" and not _by_woods(grid, cell)):
 		return -1

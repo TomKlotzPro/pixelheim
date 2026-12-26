@@ -33,6 +33,10 @@ PAINTBOX = {
     'lilac':   ['4a3a78', '7563aa', 'a695d0', 'd2c6ea', 'f4effa'],
     'hair':    ['7a2c38', 'b84a2e', 'e67a34', 'fbb050', 'ffdd8a'],
     'flame':   ['a8402e', 'ea7a2e', 'fbb440', 'ffe07a', 'fffbd8'],
+    'snow':    ['41508a', '6d86ba', '9fbbdc', 'cde0ee', 'eff5f4', 'fffdf2'],  # the hubs' own, tone for tone
+    'amber':   [PLUM, '7d4a3c', 'b8742f', 'e0a032', 'f5cd4e', 'fdee94'],
+    'cinder':  ['2c2340', '40344f', '5b4d62', '80717d', 'aa9b9d', 'd3c7ba'],
+    'mire':    [DEEP, '27443f', '43614a', '6a8455', '98aa66', 'c9d08c'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

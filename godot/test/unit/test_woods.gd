@@ -10,7 +10,7 @@ extends GutTest
 
 ## A great tree is this tall (px); what is snowy in the family.
 const GREAT := 56.0
-const SNOWY := ["snow", "bush_snow", "rock_snow"]
+const SNOWY := ["snow", "bush_snow", "rock_snow", "boulder_snow", "log_1_snow", "log_2_snow", "stump_1_snow", "stump_2_snow"]
 
 
 func before_all() -> void:
@@ -127,6 +127,9 @@ func test_two_maps_stand_the_same_woods_along_their_line() -> void:
 			var owner: MapView = views[other]
 			for cell: Vector2i in view.woods_beside[other]:
 				var there := ReachPlane.to_plane(map_id, cell) - ReachPlane.origin(other)
+				# (Over its open ground the far woods come in, which it takes off.)
+				if owner.data.grid[there] not in ["mountain", Woods.FOREST]:
+					continue
 				stood += 1
 				same += int(view.woods_beside[other][cell] == owner.rim_woods.get(there, owner.woods.get(there, "")))
 			var nodes: Array = view.beside_nodes[other]
