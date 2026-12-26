@@ -34,7 +34,7 @@ shader_type canvas_item;
 //
 // The ice in the open air (PIX-398: the Frostgate's lake) is the ice cave's
 // (frozen.gdshaderinc), drawn over the ground layer (`ice_life`) from a mask
-// of the map's own (`ice_map`, `ice_pixels`, read from `map_origin` alone:
+// of the map's own (`ice_plan`, `ice_pixels`, read from `map_origin` alone:
 // no map beside it has ice), its shore rounded and bent off the grid, the
 // snow under it a ghost and its frost over the snow by the shore.
 //
@@ -63,8 +63,21 @@ uniform bool planks = false;
 // pixels in every layer drawn with it, so it goes as one picture.
 uniform float dissolve = 0.0;
 uniform bool ice_life = false;
-uniform sampler2D ice_map : filter_linear, repeat_disable;
 uniform vec2 ice_pixels = vec2(1.0);
+// The map's other plans on one sheet (GroundPlans: a browser reads eight
+// pictures here and no more), each its first texel and its size.
+uniform sampler2D plans : filter_linear, repeat_disable;
+uniform vec4 meadow_plan;
+uniform vec4 rock_plan;
+uniform vec4 ice_plan;
+uniform vec4 paved_plan;
+uniform vec4 floor_plan;
+
+// The plan `at` at `uv` of its own size, as texture() would read it alone.
+vec4 plan_read(vec4 at, vec2 uv) {
+	return texture(plans, (at.xy + clamp(uv, vec2(0.0), vec2(1.0)) * at.zw) / vec2(textureSize(plans, 0)));
+}
+
 // Light relief's form (Relief.PLAIN, CARVED, DOMED: the ground plain) and
 // whether this draws a tile layer.
 uniform int relief_form = 0;
@@ -114,6 +127,7 @@ const float EDGE_SEAM = 3.0;
 // inland water's bank lies, as the reflections read it too.
 #include "res://shaders/water_bank.gdshaderinc"
 #include "res://shaders/light_pool.gdshaderinc"
+#define RELIEF_NO_JOINTS
 #include "res://shaders/relief.gdshaderinc"
 
 // Shade's water, river and sea: blue-green with little red.
@@ -432,7 +446,7 @@ void fragment() {
 		// hole's rim of shelf ice, which stays bare. Its own shore wandered
 		// round the hole's cells, and its blue lip showed as a bar under the
 		// hole once the hole's bank was drawn inside them.
-		float reach = inland == INLAND_BANK ? float(drawn_back) : texture(ice_map, (ice_shore_at(px) - map_origin) / ice_pixels).r;
+		float reach = inland == INLAND_BANK ? float(drawn_back) : plan_read(ice_plan, (ice_shore_at(px) - map_origin) / ice_pixels).r;
 		vec4 ice = ice_over(base.rgb, px, reach, OPEN_ICE);
 		if (ice.a > 0.0) {
 			base.rgb = ice.rgb;

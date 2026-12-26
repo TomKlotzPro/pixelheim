@@ -125,9 +125,6 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# The land's sheets (Meadow), by which every toned layer's edges fray.
 	for sheet: String in Meadow.SHEETS:
 		view.ground_tint.set_shader_parameter(sheet, load(Meadow.SHEETS[sheet]))
-	# Light relief's stone, for what of it carves the Medieval Age's sheet
-	# (PIX-529); the ground itself stays plain, as each copy does unless told.
-	view.ground_tint.set_shader_parameter("relief_joints", Relief.joints())
 	# Laid past the map's edges on the plane (KeptGround.mask_margin).
 	view.ground_tint.set_shader_parameter("map_pixels", Vector2((view.data.size + Vector2i.ONE * 2 * view.kept.mask_margin) * TILE))
 	view.ground_tint.set_shader_parameter("mask_origin", -Vector2.ONE * view.kept.mask_margin * TILE)
@@ -169,6 +166,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	water.set_shader_parameter("ground_life", true)
 	view.kept.grow_meadow(water)
 	view.kept.raise_cliffs(water)
+	view.ground_plans = {"meadow": view.kept.meadow_image, "rock": view.kept.rock_image}
 	water.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_tint.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_layer.material = water
@@ -180,7 +178,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	var ice := DungeonLayer.ice_mask(view.data)
 	if ice != null:
 		water.set_shader_parameter("ice_life", true)
-		water.set_shader_parameter("ice_map", ice)
+		view.ground_plans["ice"] = ice.get_image()
 		water.set_shader_parameter("ice_pixels", Vector2(view.data.size * TILE))
 		view.frozen = water
 		DungeonLayer.light_ice(view, root)
@@ -306,11 +304,21 @@ static func _plan_streets(view: MapView) -> void:
 	view.streets = Streets.plan(view.data.id, view.data.grid, tier)
 	view.worn_paving = Streets.worn(view.data.id, view.data.grid, view.streets, tier)
 	var laid := view.streets.merged(Farmland.tilled(view.data, tier))
-	if laid.is_empty():
-		return
 	var ground := view.ground_layer.material as ShaderMaterial
-	ground.set_shader_parameter("paved_life", true)
-	ground.set_shader_parameter("paved_map", Streets.laid(laid, view.data.size, view.worn_paving, Streets.trodden(view.data.id), view.kept.crowns_toned))
+	# A floor painted whole (the town's square) lies over the bare ground of
+	# its cells, which no look paves.
+	var painted := Streets.floor_of(view.data.id, tier)
+	if not painted.is_empty():
+		for cell: Vector2i in view.streets:
+			if (painted["rect"] as Rect2i).has_point(cell):
+				laid.erase(cell)
+		ground.set_shader_parameter("floor_life", true)
+		ground.set_shader_parameter("floor_origin", Vector2(painted["at"] * MapView.TILE))
+		view.ground_plans["floor"] = (load(painted["art"]) as Texture2D).get_image()
+	if not laid.is_empty():
+		ground.set_shader_parameter("paved_life", true)
+		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, Streets.trodden(view.data.id), view.kept.crowns_toned)
+	GroundPlans.lay(ground, view.ground_plans)
 
 
 ## What stands on the ground but the objects: the village far off's wells,

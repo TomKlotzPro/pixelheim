@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ductxk1vrtrxl"
-path="res://.godot/imported/land_marks.png-97184eb3822f58c4590e9d712771ef86.ctex"
+uid="uid://buxighqwycp1s"
+path="res://.godot/imported/square_2.png-07bdb472f74f08a9db4dbe20b2d47775.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/land_marks.png"
-dest_files=["res://.godot/imported/land_marks.png-97184eb3822f58c4590e9d712771ef86.ctex"]
+source_file="res://assets/world/square_2.png"
+dest_files=["res://.godot/imported/square_2.png-07bdb472f74f08a9db4dbe20b2d47775.ctex"]
 
 [params]
 

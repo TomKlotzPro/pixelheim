@@ -430,7 +430,7 @@ static func water_rows(image: Image, grid: Dictionary, from: int, to: int, above
 				if cells == 1:
 					_mark_bank(image, grid, cell, tone, tiles, wet_above)
 			else:
-				# The sea (its depth is KeptGround.rock_map's): a pier's own cell
+				# The sea (its depth is KeptGround.rock_image's): a pier's own cell
 				# a span (tone 0) for its posts.
 				code = SPAN_BIT if tile == "dock" else 0
 			image.set_pixelv(cell, Color(1.0, mini(above[x], 255) / 255.0, depth, code / 255.0))

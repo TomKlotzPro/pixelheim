@@ -162,8 +162,8 @@ const CANDLE_HALO := 7
 
 ## Where the fountain's light pools, from its cell's corner (the basin's
 ## middle), how far and how bright: about a lamp's, a little dimmer.
-const FOUNTAIN_POOL := Vector2(16, 18)
-const FOUNTAIN_REACH := 64.0
+const FOUNTAIN_POOL := Vector2(8, 10)
+const FOUNTAIN_REACH := 72.0
 const FOUNTAIN_ENERGY := 0.34
 
 
