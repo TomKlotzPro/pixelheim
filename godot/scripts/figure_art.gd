@@ -98,7 +98,7 @@ static func texture(spec: Dictionary) -> Texture2D:
 static func lit(spec: Dictionary) -> SpriteFrames:
 	var path := FOLDER + String(spec["sheet"]) + "_lit.png"
 	if not _lit.has(path):
-		_lit[path] = cut(load(path), PunyArt._mirrored(load(path)), about(spec["sheet"])) if ours(spec) and ResourceLoader.exists(path) else null
+		_lit[path] = cut(load(path), PunyArt.mirrored(load(path)), about(spec["sheet"])) if ours(spec) and ResourceLoader.exists(path) else null
 	return _lit[path]
 
 

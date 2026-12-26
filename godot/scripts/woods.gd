@@ -223,7 +223,7 @@ static func grows(at: Vector2i, woods: Dictionary, runs_on: Callable, over: Call
 		if thickness(at) < GLADE:
 			return "" if h % 100 >= GLADE_GROWS else (_of(LOOKS[look]["low"], h >> 7) if h % 3 == 0 else _front(at, look, h))
 		pick = _great(at, h, look, woods, runs_on, wet)
-		if in_sight.is_valid() and _hides(pick, in_sight):
+		if in_sight.is_valid() and hides(pick, in_sight):
 			pick = _of(LOOKS[look]["small"], h >> 6)
 	elif before >= BEHIND:
 		# Its far edge and its sides: bushes, then small trees before the great
@@ -242,9 +242,9 @@ static func grows(at: Vector2i, woods: Dictionary, runs_on: Callable, over: Call
 			pick = _front(at, _look(at, woods), h)
 	elif behind == 0 and posmod(at.x + before / SMALL.y, SMALL.x) == 1 and h % 100 < BACK:
 		pick = _of(LOOKS[_look(at, woods)]["low"], h >> 7)
-	if pick != "" and in_sight.is_valid() and _hides(pick, in_sight):
+	if pick != "" and in_sight.is_valid() and hides(pick, in_sight):
 		pick = _front(at, _look(at, woods), h)
-		if _hides(pick, in_sight):
+		if hides(pick, in_sight):
 			return ""
 	return pick
 
@@ -288,7 +288,7 @@ static func _of(pieces: Array, pick: int) -> Variant:
 
 ## Whether `piece` standing on a cell would hide something `in_sight`: what
 ## lies in the rows its picture rises over, as wide as it is.
-static func _hides(piece: String, in_sight: Callable) -> bool:
+static func hides(piece: String, in_sight: Callable) -> bool:
 	var drawn := size(piece)
 	var wide := ceili((drawn.x / 2.0 - TILE) / TILE + 0.25)
 	for up in range(0, floori((drawn.y - FOOT.y + 2.0) / TILE) + 1):
