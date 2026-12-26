@@ -233,6 +233,7 @@ class Digger(Goblin):
                     .w.
                     WwV
                     W.V'''}
+    planted = (15, -10, -86)
     lies = '''..........ff..........
               .........kddc.........
               .....LLIIiik..........
@@ -336,6 +337,7 @@ class Spear(Goblin):
                       ddddddcc
                       rrrrrxxx
                       r.xr.x.x'''}
+    planted = (17, -15, -80)
     lies = '''....RRRr....................
               ...Rr.rrr...................
               ......AABB..................
@@ -447,6 +449,7 @@ class Skeleton(Foe):
                       ...43...
                       .dddcc..
                       .cdccbb.'''}
+    planted = (12, -11, -118)
     lies = '''..........55554.........
               .........5555544........
               ........555555544.......
@@ -466,7 +469,7 @@ class Skeleton(Foe):
         self.paste('54\n43', *j)
 
     def held(self, x, y, turn, p):
-        sword(self, x, y, turn, 11, 'stone')
+        sword(self, x, y, turn, 11)
 
     def second(self, x, y, turn, p):
         """A shield; from the side one sees its edge."""
@@ -493,10 +496,10 @@ class Skeleton(Foe):
         super().head(f, p, x, y)
 
 
-def sword(foe, x, y, turn, long, ramp, guard=('flame', 2)):
+def sword(foe, x, y, turn, long):
     """A straight blade, its edge to the light."""
-    foe.tool(x, y, turn, [('line', -2, 0, 0, 1, 'timber', 2), ('poly', [(2, -1), (long - 2, -1), (long, 0), (long - 2, 1), (2, 1)], ramp, 4),
-                          ('line', 1, 1, 0, 3, guard[0], guard[1])])
+    foe.tool(x, y, turn, [('line', -2, 0, 0, 1, 'timber', 2), ('poly', [(2, -1), (long - 2, -1), (long, 0), (long - 2, 1), (2, 1)], 'stone', 4),
+                          ('poly', [(.5, -2.4), (1.5, -2.4), (1.5, 2.4), (.5, 2.4)], 'flame', 2)])
 
 
 class Orc(Foe):
@@ -594,6 +597,7 @@ class Orc(Foe):
                       .cccddcccccba.
                       ..bccccbbbba..
                       ..bbbbbaaaa...'''}
+    planted = (18, -13, -76)
     lies = '''...............................
               .....jIi.......................
               ...jjjIiJ...44444..............
@@ -723,6 +727,7 @@ class Pirate(Foe):
                       .XxxXXxXX.
                       .XXx..XXX.'''}
     drop = 2
+    planted = (16, -11, -66)
     lies = '''...........................
               .........................d.
               ........................ddc
@@ -860,6 +865,7 @@ class Gunner(Pirate):
                       jJJJlJJlll
                       jJJJlJJlll
                       .JJ...ll..'''}
+    planted = (17, -13, -84)
     lies = '''...........................
               ........................d..
               .....JJ...............WWdd.
@@ -1166,6 +1172,7 @@ class Boneknight(Foe):
                       .iijjjjJJJl.
                       .JJJJJJJlll.
                       .iijj..jJJl.'''}
+    planted = (15, -12, -78)
     lies = '''........................
               ............nn..........
               ........iiiijnn.........
@@ -1309,6 +1316,7 @@ class Turncoat(Foe):
                       rrrr..xxxx'''}
     drop = 3
     rest_off = {FRONT: (1., .75), SIDE: (1., .45), BACK: (-1., .75)}
+    planted = (20, -10, -122)
     lies = '''...........W..................
               ...........WwwwwW...........
               ...........Wwwwww...........
@@ -1322,7 +1330,7 @@ class Turncoat(Foe):
               ..jjjjjJJ.N33.mmmmmmxx..cccb'''
 
     def held(self, x, y, turn, p):
-        sword(self, x, y, turn, 11, 'stone')
+        sword(self, x, y, turn, 11)
 
     def second(self, x, y, turn, p):
         """A shield; from the side one sees its edge."""
@@ -1570,6 +1578,7 @@ class Cutthroat(Foe):
                       .rx.xX.X.'''}
     drop = 2
     key = {'w': (C('plaster', 5), C('plaster', 4))}  # at night there is nothing of him but the eyes
+    planted = (20, -6, -122)
     lies = '''.............................
               ......PRRr..................
               ....RRRrrrrr......edd........
@@ -1581,10 +1590,10 @@ class Cutthroat(Foe):
               rrxxxxxxxxXXXXdd.IIIL...g..gG'''
 
     def held(self, x, y, turn, p):
-        sword(self, x, y, turn, 8, 'stone')
+        sword(self, x, y, turn, 8)
 
     def second(self, x, y, turn, p):
-        sword(self, x, y, turn, 8, 'stone')
+        sword(self, x, y, turn, 8)
 
     def ease(self, f, anim, i):
         p = super().ease(f, anim, i)
@@ -1824,10 +1833,7 @@ class Imp(Foe):
                         nNnnNnn.
                         nN.Nn...
                         N..N....'''}
-    lies = '''......M.............
-              .....MNM............
-              ....NNMMM...........
-              .....MM..........M..
+    lies = '''.................M..
               ..w......+......MN..
               .wW..g..+*g..MNNM...
               ..Wvg*+**ggy.vWMM...
@@ -1909,7 +1915,20 @@ class Imp(Foe):
         self.paste('32\n21' if near else '22\n11', x, y)
 
     def fallen(self, i):
+        """A last flare, then ashes, and his horns."""
         self.cel = self.new()
+        if i == 2:
+            self.paste('''.....-.....
+                          ....--.....
+                          ....-*-..-.
+                          .-..-*-....
+                          ...-**--...
+                          .---*+*--..
+                          .-**++*-.-.
+                          --*+++**-..
+                          -**++++*--.
+                          -*+++++**-.
+                          .-*++++*-..''', -1, -4)
         self.paste(self.lies, 0, 0)
         self.cel.outline()
         return self.cel
@@ -2198,6 +2217,7 @@ class Troll(Foe):
                       ...rrrrrrrxrxxxxX.....
                       ....rr.rxx..xxX.......'''}
     drop = 5
+    planted = (28, -16, -80)
     lies = '''..................4444444...................
               ................44444444443.................
               ..............5444444444444rr...............

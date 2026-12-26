@@ -69,6 +69,12 @@ func test_blows_take_the_time_they_took() -> void:
 		assert_almost_eq(count / frames.get_animation_speed("attack_down"), 0.3, 0.001, "%d frames" % count)
 
 
+func test_what_fell_lies_a_moment() -> void:
+	var sheet := _sheet(3)
+	var frames := FigureArt.cut(sheet, sheet, {"cell": [SIZE, SIZE], "columns": {"death": {"at": 0, "frames": 3, "fps": 8, "loop": false}}})
+	assert_eq(range(3).map(func(i: int) -> float: return frames.get_frame_duration("death_down", i)), [1.0, 1.0, FigureArt.LIES])
+
+
 func test_every_sheet_is_as_its_json_says() -> void:
 	var seen := 0
 	for folder: String in DirAccess.get_directories_at(FigureArt.FOLDER) if DirAccess.dir_exists_absolute(FigureArt.FOLDER) else PackedStringArray():

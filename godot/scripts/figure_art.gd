@@ -39,6 +39,9 @@ const BLOWS := {
 	"bow": [[1, 1.0], [2, 1.0], [3, 1.0], [0, 1.0]],
 	"staff": [[1, 1.0], [2, 1.0], [3, 1.0]],
 }
+## What fell lies there this many times a frame before it dissolves
+## (Enemy.lie_down): its painter's last picture, seen.
+const LIES := 3.0
 ## The one table every person's columns are in, and the frames of three breaths
 ## idle: the last of the four, a blink, comes once.
 const RIG := "hero/rig.json"
@@ -141,6 +144,8 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 	for action: String in said["columns"]:
 		var column: Dictionary = said["columns"][action]
 		var played: Array = column.get("played", BLOWS.get(action, range(int(column["frames"])).map(func(i: int) -> Array: return [i, 1.0])))
+		if action == "death":
+			played[-1][1] = LIES
 		var shares := 0.0
 		for beat: Array in played:
 			shares += beat[1]

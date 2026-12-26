@@ -560,9 +560,10 @@ func _idle(dir: String) -> void:
 	sprite.play(_resting(dir))
 
 
-## How they stand still: the cat and the dog sleep at night.
+## How they stand still: the cat and the dog sleep at night, until the hero
+## comes up to them.
 func _resting(dir: String) -> String:
-	var asleep := sprite.sprite_frames.has_animation("sleep_down") and DayNight.is_night(GameState.world.steps)
+	var asleep := not prompted and sprite.sprite_frames.has_animation("sleep_down") and DayNight.is_night(GameState.world.steps)
 	return PunyArt.pick(sprite.sprite_frames, "sleep" if asleep else "idle", dir)
 
 

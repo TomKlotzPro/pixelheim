@@ -180,6 +180,7 @@ class Foe:
     fps = {}
     key = {}
     carry = {FRONT: (-1., .75, -70), SIDE: (0, .85, -35), BACK: (1., .75, -70)}
+    planted = None                        # its weapon once it has fallen: the hand's x, y, and where it points
     tweak = {}                            # (facing, 0..4): what this foe does its own way in a blow
     chin = False                          # seen from the front, it stands before the shoulders
     neckx = 1                             # the head leans out over the chest, seen from the side
@@ -491,10 +492,11 @@ class Foe:
             p.hand, p.off, p.turn = (s * 1.1, -.4), (-s * 1.1, -.5), 90 - s * 45
 
     def death(self, f, p, i):
-        if i == 0:
-            self.hurt(f, p, 0)
+        self.hurt(f, p, 0)
+        if i == 0:  # off its feet
+            p.hip = (p.hip[0], p.hip[1] - 3)
+            p.feet = [(x, y - 3) for x, y in p.feet]
         else:  # the knees go
-            self.hurt(f, p, 0)
             p.hip = (p.hip[0] - (f == SIDE), 3)
             p.chest = (p.chest[0] - (f == SIDE), 1)
             p.head = (p.head[0] - (f == SIDE), 1)
@@ -505,9 +507,13 @@ class Foe:
         return self.figure(f, self.pose(f, anim, i))
 
     def fallen(self, i):
-        """On the ground: first the bounce, then still."""
-        self.cel = self.new()
-        self.paste(self.lies, 0, -(i == 2))
+        """On the ground: first the bounce, what it held still turning in the air; then rest, and that stuck in the ground beside it."""
+        self.f, self.p, self.cel = SIDE, self.pose(SIDE, 'death', 1), self.new()
+        if self.planted:
+            x, y, turn = self.planted
+            self.held(*((x - 4, y - 9, turn - 130) if i == 2 else (x, y, turn)), self.p)
+            self.cel.c[self.ground - 1:] = -1
+        self.paste(self.lies, 0, -3 * (i == 2))
         self.cel.outline()
         return self.cel
 
