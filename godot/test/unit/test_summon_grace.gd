@@ -149,11 +149,11 @@ func test_a_summons_bite_leaves_the_callers_bite_to_land() -> void:
 	var summon := _foe("wolf", true)
 	var caller := _foe("wolf")
 	var full := GameState.hero.hp
-	summon._bite(Vector2.ZERO)
+	summon.attack.bite(Vector2.ZERO)
 	var after_nip := GameState.hero.hp
 	assert_lt(after_nip, full, "the nip lands")
 	assert_false(_world.player.invulnerable, "and starts no grace")
-	caller._bite(Vector2.ZERO)
+	caller.attack.bite(Vector2.ZERO)
 	assert_lt(GameState.hero.hp, after_nip, "the caller's bite right after still lands")
 	assert_true(_world.player.invulnerable, "and it starts the grace")
 
@@ -162,24 +162,24 @@ func test_two_ordinary_bites_in_one_half_second_count_once() -> void:
 	var first := _foe("wolf")
 	var second := _foe("slime")
 	var full := GameState.hero.hp
-	first._bite(Vector2.ZERO)
+	first.attack.bite(Vector2.ZERO)
 	var after_first := GameState.hero.hp
 	assert_lt(after_first, full, "the first bite lands")
-	second._bite(Vector2.ZERO)
+	second.attack.bite(Vector2.ZERO)
 	assert_eq(GameState.hero.hp, after_first, "the second, in the grace, does nothing")
 	# A summon's nip in that grace is shrugged off too.
-	_foe("wolf", true)._bite(Vector2.ZERO)
+	_foe("wolf", true).attack.bite(Vector2.ZERO)
 	assert_eq(GameState.hero.hp, after_first, "nor a summon's")
 
 
 func test_two_summons_in_one_half_second_count_once() -> void:
 	var full := GameState.hero.hp
-	_foe("wolf", true)._bite(Vector2.ZERO)
+	_foe("wolf", true).attack.bite(Vector2.ZERO)
 	var after_first := GameState.hero.hp
 	assert_lt(after_first, full, "the first summon's bite lands")
-	_foe("wolf", true)._bite(Vector2.ZERO)
+	_foe("wolf", true).attack.bite(Vector2.ZERO)
 	assert_eq(GameState.hero.hp, after_first, "the second's, in the same half-second, does nothing")
-	_foe("wolf")._bite(Vector2.ZERO)
+	_foe("wolf").attack.bite(Vector2.ZERO)
 	assert_lt(GameState.hero.hp, after_first, "the caller's still lands through the summons' guard")
 
 

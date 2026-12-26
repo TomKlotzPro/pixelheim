@@ -87,7 +87,7 @@ func _ready() -> void:
 	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", rest_face))
 	# Offset the idle phase per villager so the square doesn't breathe in unison.
 	sprite.frame = Npcs.id_hash(data["id"]) % 2
-	add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, size, sprite.position.y))
+	add_child(EnemyDrawing.ground_shadow(sprite, size, sprite.position.y))
 	# Their feet block the street lamps' light (PIX-490).
 	add_child(NightShadowsLayer.occluder_of(NightShadows.FEET, NightShadows.FOLK))
 	add_child(sprite)

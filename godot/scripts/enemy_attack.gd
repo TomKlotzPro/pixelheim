@@ -1,0 +1,242 @@
+class_name EnemyAttack
+extends RefCounted
+## areas: combat
+## Whom a foe fights, and its blows at them (Enemy.attack): the hero, their
+## companion or an escort's wagon; the bite, told by a crouch before it
+## lands; a shooter's shot, told by a glow before it flies; and its blow
+## drawn back while any move is told, its brains' among them.
+
+## From one bite to the next.
+const CONTACT_COOLDOWN := 0.9
+## The bite's wind-up: how far it leans back and tilts away.
+const LEAN_BACK := 3.0
+const LEAN_SKEW := 0.22
+
+var foe: Enemy
+## Whether it goes for the wagon now (Enemy.quarry), nearer than the hero.
+var _at_quarry := false
+## Whether it goes for the hero's companion now rather than the hero
+## (Fought.goes_for_companion), until when it keeps to the one it picked, and
+## when each of them last struck it (EnemyWounds).
+var at_companion := false
+var _keeps_until := -100.0
+var hero_struck := -100.0
+var companion_struck := -100.0
+## Seconds until a told bite lands; negative while no bite is coming. It is
+## told once the hero is within EnemyStance.bite_tell, and lands if they're
+## still within bite_lands. Whether it may tell another yet
+## (CONTACT_COOLDOWN).
+var tell_left := -1.0
+var can_bite := true
+## Its shot (Reach.shot), {} for a foe that only bites; seconds till it may
+## loose the next, and till the one it is telling flies (negative while none
+## is told).
+var shot := {}
+var shot_left := 0.0
+var aim_left := -1.0
+## The bite's or the shot's tell as it shows (a stun breaks them): the
+## sprite's tween, and its band on the ground under clear warnings.
+var _tell_tween: Tween
+var _tell_mark: Node2D
+
+
+func _init(of: Enemy) -> void:
+	foe = of
+
+
+## Who it fights now: the hero, or the companion walking with them. Its
+## bite, its shot and its moves are all aimed at this one.
+func target() -> Node2D:
+	return foe.world.companion if at_companion and Fought.up(foe.world.companion) else foe.world.player
+
+
+## Looks again at who to fight: whoever struck it last, else the hero
+## (Fought.goes_for_companion), never in the middle of a bite, a shot or a
+## trick it has told. One called up by a named foe came for the hero: drawn
+## off by the companion, Greymaw's wolves left a warrior who stood still to
+## win one fight in seven.
+func pick() -> void:
+	if foe.called or not Fought.up(foe.world.companion):
+		at_companion = false
+		return
+	var now := GameClock.played()
+	if now < _keeps_until or tell_left >= 0.0 or aim_left >= 0.0 or (foe.trick != null and foe.trick.state != ""):
+		return
+	var on := Fought.goes_for_companion(now - hero_struck, now - companion_struck)
+	if on != at_companion:
+		at_companion = on
+		_keeps_until = now + (Fought.ON_COMPANION_SECONDS if on else Fought.ON_HERO_SECONDS)
+
+
+## Where the chase goes: who it fights, or the wagon when that is nearer
+## than the hero.
+func aim(to_player: Vector2) -> Vector2:
+	_at_quarry = false
+	if foe.hunts_wagon():
+		var to_wagon := foe.quarry.global_position - foe.global_position
+		if to_wagon.length() < to_player.length():
+			_at_quarry = true
+			return to_wagon
+		return to_player
+	return target().global_position - foe.global_position
+
+
+## The bite's tell: it crouches to spring with a red glint and a blip,
+## leaning back away from its mark so it reads at a glance; under clear
+## warnings a band on the ground shows where it will land.
+func tell_bite(toward: Vector2) -> void:
+	tell_left = float(Packs.rules()["biteTellSeconds"])
+	draw_back()
+	var rest := foe.sprite.scale
+	var at := foe.sprite.position
+	var back := -toward.normalized() * LEAN_BACK
+	var tell := foe.sprite.create_tween().set_parallel()
+	_tell_tween = tell
+	# A boss draws back in its own drawing: it only warms, or its colours went flat red.
+	tell.tween_property(foe.sprite, "modulate", Color(1.4, 0.95, 0.8) if foe.boss_like else Color(1.8, 0.75, 0.6), tell_left * 0.6)
+	tell.tween_property(foe.sprite, "scale", rest * Vector2(1.12, 0.88), tell_left * 0.6)
+	tell.tween_property(foe.sprite, "position", at + back, tell_left * 0.6).set_ease(Tween.EASE_OUT)
+	tell.tween_property(foe.sprite, "skew", LEAN_SKEW * signf(back.x), tell_left * 0.6)
+	tell.chain().tween_property(foe.sprite, "modulate", Color.WHITE, tell_left * 0.4)
+	tell.tween_property(foe.sprite, "scale", rest, tell_left * 0.4)
+	# The spring: forward again, fast.
+	tell.tween_property(foe.sprite, "position", at, tell_left * 0.4).set_ease(Tween.EASE_IN)
+	tell.tween_property(foe.sprite, "skew", 0.0, tell_left * 0.4)
+	Sound.play("tell")
+	if GameState.settings.clear_warnings:
+		var hero := Rect2(target().global_position + Foes.HERO.position, Foes.HERO.size)
+		_tell_mark = Telegraph.mark(foe.world, Telegraph.band_beside(foe.global_position, foe.global_position + toward, foe.stance.bite_lands(toward), 12.0, hero), tell_left, Callable(), false)
+
+
+## The told bite lands, or misses a hero no longer in its reach.
+func bite(to_player: Vector2) -> void:
+	var bitten := target()
+	if not _at_quarry and bitten == foe.world.player:
+		(foe.world.player as Player).judge_roll(bites_at)
+	if to_player.length() > foe.stance.bite_lands(to_player):
+		if foe.trick != null:
+			foe.trick.bit(false)
+		return
+	can_bite = false
+	Sound.play(Sound.voice_for(String(foe.fighter["id"]), "attack", "foe_bite"))
+	foe.play("attack" if foe.sprite.sprite_frames.has_animation("attack_" + foe.facing) else "sword")
+	# At the wagon the bite lands on it (the escort counts it).
+	if _at_quarry:
+		foe.get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
+		return
+	var took := Fought.hurt(foe.world, bitten, foe.fighter, 1.0, foe.global_position, foe.fighter.get("inflicts"), not foe.called)
+	# Whether it drew blood is its trick's to know (a goblin's snatch, out of
+	# the hero's purse and nobody else's).
+	if foe.trick != null:
+		foe.trick.bit(took > 0 and bitten == foe.world.player)
+	foe.get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
+
+
+## Whether its bite landing now strikes a hero standing at `spot`.
+func bites_at(spot: Vector2) -> bool:
+	var to := spot - foe.global_position
+	return to.length() <= foe.stance.bite_lands(to)
+
+
+## A shooter's turn: while it has the hero beyond a bite and within its
+## shot's reach and sight, it holds there (out of the ring round them) and,
+## ready, tells a shot - a glow, and under clear warnings its line on the
+## ground - then looses it at where the hero stands. False when it should
+## close in as any foe does: out of reach or sight, at the wagon, or near
+## enough to bite.
+func shoots(to_player: Vector2, delta: float) -> bool:
+	shot_left -= delta
+	if aim_left >= 0.0:
+		foe.velocity = Vector2.ZERO
+		aim_left -= delta
+		if aim_left < 0.0:
+			_loose(to_player)
+		return true
+	var apart := to_player.length()
+	if _at_quarry or tell_left >= 0.0 or apart <= foe.stance.bite_lands(to_player) or apart > Reach.px(shot):
+		return false
+	if not Packs.shot_clear(foe.world.map, Packs.cell_of(foe.global_position), Packs.cell_of(foe.global_position + to_player)):
+		return false
+	foe.velocity = Vector2.ZERO
+	foe.facing = Gait.steer(foe.facing, to_player)
+	if shot_left <= 0.0:
+		aim_left = float(shot["tell"])
+		draw_back()
+		Sound.play("tell")
+		_tell_tween = foe.sprite.create_tween()
+		_tell_tween.tween_property(foe.sprite, "modulate", Color(1.6, 1.1, 0.6), aim_left)
+		_tell_tween.tween_property(foe.sprite, "modulate", Color.WHITE, 0.1)
+		if GameState.settings.clear_warnings:
+			_tell_mark = Telegraph.mark(foe.world, Telegraph.band(foe.global_position, foe.global_position + to_player, _flies(), Firebolt.REACH * 2.0), aim_left, Callable(), false)
+	return true
+
+
+## How far its shot flies: its reach and two cells more (the warning band
+## shows all of it).
+func _flies() -> float:
+	return Reach.px(shot) + 2.0 * Reach.TILE
+
+
+## The told shot flies (Firebolt) from about its chest at where the hero
+## stands now, as far as _flies.
+func _loose(to_player: Vector2) -> void:
+	shot_left = float(shot["every"])
+	# The way the shot goes, not the way it faced as it took aim: its gun
+	# flashed to the left of a ball flying up.
+	foe.face(to_player)
+	var drawn := foe.sprite.sprite_frames.has_animation("attack_" + foe.facing)
+	foe.play("attack" if drawn else "sword")
+	var bolt := Firebolt.new()
+	# A sheet's own attack has its gun's flash drawn in (the gunner's): a
+	# second one from the chest a frame before it read as two shots.
+	bolt.flash = not drawn
+	bolt.world = foe.world
+	bolt.caster = foe.fighter.duplicate()
+	bolt.look = String(shot["look"])
+	bolt.flies = _flies()
+	bolt.position = foe.global_position + Vector2(0, -6)
+	bolt.heading = to_player.normalized()
+	bolt.speed = float(shot["speed"])
+	foe.world.add_child(bolt)
+	var fire := bolt.look == "flame"
+	Sound.play("firebolt_cast" if fire else "shoot")
+
+
+## Its blow drawn back while it is told, where its sheet draws that
+## (`windup`), so the swing itself is on screen as it lands; or its `roar`.
+func draw_back(anim := "windup") -> void:
+	if foe.sprite.sprite_frames.has_animation(anim + "_" + foe.facing):
+		foe.play(anim)
+
+
+func drawn_back() -> bool:
+	return foe.sprite.animation.begins_with("windup") or foe.sprite.animation.begins_with("roar")
+
+
+## A move told on the ground is drawn back towards the one it is aimed at,
+## and falls with the first of its marks.
+func draw_back_at(anim := "windup") -> void:
+	foe.face(target().global_position - foe.global_position)
+	draw_back(anim)
+
+
+func let_fall() -> void:
+	if drawn_back():
+		foe.play("attack")
+
+
+## Its bite's or its shot's tell let go, the sprite back to its own shape;
+## true if one was being told. A stun's (EnemyWounds.interrupt), and a
+## trick's that takes the foe out of its bite.
+func drop_tell() -> bool:
+	var told := tell_left >= 0.0 or aim_left >= 0.0
+	tell_left = -1.0
+	aim_left = -1.0
+	Telegraph.cancel(_tell_mark)
+	if _tell_tween != null and _tell_tween.is_running():
+		_tell_tween.kill()
+		foe.sprite.modulate = Color.WHITE
+		foe.sprite.scale = foe.rest_scale
+		foe.sprite.position = foe.rest_at
+		foe.sprite.skew = 0.0
+	return told

@@ -216,7 +216,7 @@ func dress() -> void:
 func _lay_shadow() -> void:
 	if _shadow != null:
 		_shadow.free()
-	_shadow = preload("res://scripts/enemy.gd").ground_shadow(sprite, 1.0, PunyArt.lift(art))
+	_shadow = EnemyDrawing.ground_shadow(sprite, 1.0, PunyArt.lift(art))
 	_shadow.visible = not dead
 	add_child(_shadow)
 	move_child(_shadow, sprite.get_index())
@@ -351,7 +351,7 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 		weight *= float(craft.rules["timing"]["damage"])
 		_counter_landed()
 	# A finisher into a back or on a stunned foe (the rogue's).
-	var opened := struck_by.has("opening") and body.open_from(global_position)
+	var opened := struck_by.has("opening") and body.wounds.open_from(global_position)
 	if opened:
 		weight *= float(struck_by["opening"])
 		world.fx.skills.play("backstab", body)
@@ -930,7 +930,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 
 ## Thrown into a wall on black ice: no blow of its own but the end of the one
 ## that threw them, whose half-second of grace doesn't spare them it, as
-## nothing spares a foe (Enemy.chip).
+## nothing spares a foe (EnemyWounds.chip).
 func _slam(cost: int) -> void:
 	Sound.play("hit_blunt")
 	GameState.upkeep.hurt(cost)
@@ -1015,7 +1015,7 @@ func cast(index: int) -> void:
 		# round it, the blow from here, as far as a blade reaches.
 		if skill["reach"] == "step" and not targets.is_empty():
 			open = _may_land.bind(targets[0], foes)
-			landing = Reach.landing(global_position, targets[0].global_position, targets[0].edge, open)
+			landing = Reach.landing(global_position, targets[0].global_position, targets[0].stance.edge, open)
 			if landing == global_position:
 				targets = skill_targets(skill.merged({"reach": "melee"}, true), foes)
 		if targets.is_empty():
@@ -1113,7 +1113,7 @@ func _may_land(spot: Vector2, target: Node, foes: Array) -> bool:
 	if not Packs.step_clear(world.map, global_position, spot, BODY_AT):
 		return false
 	# Asked as the hero crosses too (_step_to): a foe gone since is no bar.
-	return foes.all(func(foe: Variant) -> bool: return not is_instance_valid(foe) or foe == target or spot.distance_to(foe.global_position) >= foe.edge)
+	return foes.all(func(foe: Variant) -> bool: return not is_instance_valid(foe) or foe == target or spot.distance_to(foe.global_position) >= foe.stance.edge)
 
 
 ## Shadowstep's crossing (PIX-455): the hero fades and is carried to `spot`

@@ -190,10 +190,10 @@ func test_where_a_last_bolt_goes_on_to() -> void:
 func test_a_back_or_a_stun_stands_open() -> void:
 	var foe: Enemy = autofree(Enemy.new())
 	foe.facing = "right"
-	assert_true(foe.open_from(Vector2(-16, 0)), "from behind")
-	assert_false(foe.open_from(Vector2(16, 0)), "to its face")
+	assert_true(foe.wounds.open_from(Vector2(-16, 0)), "from behind")
+	assert_false(foe.wounds.open_from(Vector2(16, 0)), "to its face")
 	foe.ailments.inflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0}, func() -> float: return 0.0)
-	assert_true(foe.open_from(Vector2(16, 0)), "stunned")
+	assert_true(foe.wounds.open_from(Vector2(16, 0)), "stunned")
 
 
 ## The heals (the audit): a paladin's mend with their strength, enough to

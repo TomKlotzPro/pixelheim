@@ -322,8 +322,8 @@ func _due() -> float:
 		if not mark.has_meta("struck") and Geometry2D.is_point_in_polygon(hero, mark.polygon):
 			due = minf(due, float(mark.get_meta("strikes_at")) - GameClock.played())
 	for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
-		if mob.tell_left >= 0.0 and not mob.dying and mob.bites_at(hero):
-			due = minf(due, mob.tell_left)
+		if mob.attack.tell_left >= 0.0 and not mob.dying and mob.attack.bites_at(hero):
+			due = minf(due, mob.attack.tell_left)
 	var carts := _carts()
 	return due if carts == null else minf(due, carts.due(hero))
 

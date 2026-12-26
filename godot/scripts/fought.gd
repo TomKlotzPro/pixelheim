@@ -4,7 +4,7 @@ class_name Fought
 ## the one way a foe's blow lands on them. Bites, marks, charges, shots and
 ## a boss's fire all ask `caught` who stands where they strike, then `hurt`
 ## each: nothing drawn on the ground spares the one it wasn't aimed at. Who
-## a foe goes for is its own (Enemy.target, by `goes_for_companion`).
+## a foe goes for is its own (EnemyAttack.target, by `goes_for_companion`).
 
 ## How long a companion's blow is held against them, and how long a foe
 ## keeps to the one it picked, longer to the hero: a mind changed at every

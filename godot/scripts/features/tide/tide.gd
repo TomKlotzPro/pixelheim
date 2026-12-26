@@ -309,7 +309,7 @@ func _catch(world: World, turning: bool) -> void:
 		if foe == null:
 			continue
 		if turning:
-			foe.ground_changed()
+			foe.route.ground_changed()
 		if not foe.dying and foe.is_physics_processing() and not _dry(foe, turning):
 			_wash_foe(foe)
 
@@ -354,7 +354,7 @@ func _wash_foe(foe: Enemy) -> void:
 	_carry(foe).tween_callback(foe.set_physics_process.bind(true))
 	if foe.hunting:
 		washed[1] += 1
-		foe.chip(_cost(int(foe.fighter["maxHp"])), Color(0.75, 0.9, 1.0), "fish_cast")
+		foe.wounds.chip(_cost(int(foe.fighter["maxHp"])), Color(0.75, 0.9, 1.0), "fish_cast")
 
 
 ## `body` carried to its bank.

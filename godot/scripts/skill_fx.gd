@@ -75,7 +75,7 @@ func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds:
 	return fly(strip, from, target, end, seconds, "", tint)
 
 
-## A landed blow's small impact on whoever took it (Enemy.take_hit,
+## A landed blow's small impact on whoever took it (EnemyWounds.take_hit,
 ## Player.take_hit), a little faint under its flash.
 func impact(who: Node2D, alpha := IMPACT_ALPHA) -> void:
 	if impacts_held:

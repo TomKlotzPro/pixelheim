@@ -470,7 +470,7 @@ func _ground_changed(world: World) -> void:
 		world.companion.ground_changed()
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		if node is Enemy:
-			(node as Enemy).ground_changed()
+			(node as Enemy).route.ground_changed()
 
 
 ## Seconds until a cart on its way reaches one standing at `spot`, INF when
