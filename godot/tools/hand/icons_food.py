@@ -116,15 +116,15 @@ FESTIVAL_PIE = rows('''
 
 # ------------------------------------------------------------------ cheeses
 
-def cut_wheel(c, cx, cy, rx, ry, h, a0, a1, rind, paste, top=4, side=3):
-    """A cheese lying down, the wedge between `a0` and `a1` gone (degrees: 0 to the right, 90 to us): the two faces show its inside."""
+def cut_wheel(c, cx, cy, rx, ry, h, rind, paste):
+    """A cheese lying down, a wedge of it gone: the two faces show its inside. `paste`: the lit one, the one in shade."""
     yy, xx = across(c)
     half = np.sqrt(np.clip(1 - ((xx - cx) / rx) ** 2, 0, 1))
     body = (np.abs(xx - cx) <= rx) & (yy >= cy) & (yy <= cy + h + ry * half)
     q = (xx - cx) / rx
-    c.fill(body, rind, np.select([q < -.72, q < .1, q < .62], [side, side, side - 1], side - 2))
-    c.fill(ellipse(c.h, c.w, cx, cy, rx, ry), rind, top)
-    (x0, y0), (x1, y1) = [(cx + rx * np.cos(np.radians(a)), cy + ry * np.sin(np.radians(a))) for a in (a0, a1)]
+    c.fill(body, rind, np.select([q < .1, q < .62], [2, 1], 0))
+    c.fill(ellipse(c.h, c.w, cx, cy, rx, ry), rind, 3)
+    (x0, y0), (x1, y1) = [(cx + rx * np.cos(np.radians(a)), cy + ry * np.sin(np.radians(a))) for a in (18, 104)]  # 0 to the right, 90 to us
     c.c[poly(c.h, c.w, [(cx, cy), (x0, y0), (x0, c.h), (x1, c.h), (x1, y1)])] = -1
     c.fill(poly(c.h, c.w, [(cx, cy), (x1, y1), (x1, y1 + h), (cx, cy + h)]), *paste[1])
     c.fill(poly(c.h, c.w, [(cx, cy), (x0, y0), (x0, y0 + h), (cx, cy + h)]), *paste[0])
@@ -217,6 +217,19 @@ class Body:
             self.c.line(*k, *n, code)
 
 
+MOSS_EEL = rows('''
+...mMMm.......
+.hbmMmmbb.....
+hhhbn.nfbb....
+hkhl...lfb....
+hhl....lfbb...
+.l.....lfMm..b
+.......lfmmM.b
+.......llfmnbb
+........lffbb.
+.........lll..''', bog='.bfhl', dry='.nmM', ink='k')
+
+
 class Fish:
     """One fish for both its pictures, told in the small one's pixels (1 to 14): the large is drawn again at its own size, with what only it has room for."""
 
@@ -294,26 +307,18 @@ def smug_pike(c):
     f.b.spots([(.4, -.05), (.52, -.05), (.64, -.05), (.76, -.05)], C('moss', 4), 1 + f.large, 1)
     if f.large:
         f.b.spots([(.46, -.55), (.58, -.55), (.7, -.55)], C('moss', 4), 2, 1)
-    f.face(.2, -.4 if f.large else .1, C('moss', 1), C('khaki', 4))
+    f.face(*((.2, -.4) if f.large else (.3, 0)), C('moss', 1), C('khaki', 4))
 
 
 def moss_eel(c):
     """A ribbon that never lies straight, under its moss, and still dripping."""
-    large = c.w > 16
-    z = 26 / 14 if large else 1
-    way = (curve((2, 6.4), (3.6, 3.8), (6.2, 4), (7.4, 7.2), (8.6, 10.6), (11.2, 11), (13, 8.4)) - 7.5) * z + (c.w - 1) / 2
-    if large:  # one long fin, down to the tip of the tail
-        b = Body(c, way, [(0, 1), (.3, 2), (.4, 3.4), (.8, 2.8), (1, .8)], [(0, 1), (1, .7)])
-        b.bands((2, 'bog', 3))
-    b = Body(c, way, [(0, .9 * z), (.07, 1.35 * z), (.6, 1.2 * z), (1, .4 * z)])
+    way = (curve((2, 6.4), (3.6, 3.8), (6.2, 4), (7.4, 7.2), (8.6, 10.6), (11.2, 11), (13, 8.4)) - 7.5) * 26 / 14 + 13.5
+    Body(c, way, [(0, 1), (.3, 2), (.4, 3.4), (.8, 2.8), (1, .8)], [(0, 1), (1, .7)]).bands((2, 'bog', 3))  # one long fin, down to the tip of the tail
+    b = Body(c, way, [(0, 1.7), (.07, 2.5), (.6, 2.2), (1, .75)])
     b.bands((-.1, 'bog', 1), (.5, 'bog', 2), (2, 'bog', 4))
-    if large:
-        for x, y, rows_ in ((6, 3, ['..MMm..', '.MMmmm.', 'mMmmmmn', 'm.nm.nn', 'n..n..n', '...n...']), (12, 11, ['.Mm..', 'MMmm.', 'mmmmn', 'n.mn.', '..n..']), (17, 18, ['.MM.', 'Mmmm', 'mnmn', 'n..n'])):
-            c.map(x, y, rows_, key(dry='.nmM'))
-        c.map(9, 19, ['.d', 'dd', 'dD'], key(water='...Dd'))
-    else:
-        for x, y, rows_ in ((4, 2, ['.Mm.', 'Mmmn', 'n.n.']), (7, 7, ['Mm', 'mn']), (10, 11, ['Mm', 'nn'])):
-            c.map(x, y, rows_, key(dry='.nmM'))
+    for x, y, moss in ((6, 3, ['..MMm..', '.MMmmm.', 'mMmmmmn', 'm.nm.nn', 'n..n..n', '...n...']), (12, 11, ['.Mm..', 'MMmm.', 'mmmmn', 'n.mn.', '..n..']), (17, 18, ['.MM.', 'Mmmm', 'mnmn', 'n..n'])):
+        c.map(x, y, moss, key(dry='.nmM'))
+    c.map(9, 19, ['.d', 'dd', 'dD'], key(water='...Dd'))
     c.fill(b.m & (b.t < .13) & (b.q < .3), 'bog', 3)  # the head, paler: its eye shows
     c.dot(*b.at(.07, -.15), INK)
 
@@ -506,7 +511,7 @@ def honey_loaf(c):
 def cheese_wheel(c):
     """It has rolled: its rind is scuffed, and it brought some of the meadow along."""
     yy, xx = across(c)
-    cut_wheel(c, 13.5, 9, 12.4, 6.6, 9.4, 18, 104, 'crown', (('crown', 5), ('crown', 4)), 3, 2)
+    cut_wheel(c, 13.5, 9, 12.4, 6.6, 9.4, 'crown', (('crown', 5), ('crown', 4)))
     c.fill(c.a & ellipse(28, 28, 8.6, 6.8, 3.6, 1.6), 'crown', 4)
     side = c.c == C('crown', 2)
     c.fill(side & (yy + .4 * xx > 23.6), 'crown', 1)
@@ -530,7 +535,7 @@ Gg.Ggg
 def shaft_cheese(c):
     """Black rind, and through the white of it something of the seams it lay beside."""
     yy, xx = across(c)
-    cut_wheel(c, 13.5, 6.6, 11.4, 5, 14, 18, 104, 'blackiron', (('ivory', 4), ('ivory', 3)), 3, 2)
+    cut_wheel(c, 13.5, 6.6, 11.4, 5, 14, 'blackiron', (('ivory', 4), ('ivory', 3)))
     c.fill(c.a & ellipse(28, 28, 8.8, 5.2, 3.6, 1.4), 'blackiron', 4)
     side = c.c == C('blackiron', 2)
     c.fill(side & (xx > 6), 'blackiron', 1)
@@ -802,7 +807,7 @@ bbbb.bbbss
 
 
 SMALL = {'apple': APPLE, 'bread': BREAD, 'branns_lunch': BRANNS_LUNCH, 'honey_loaf': HONEY_LOAF, 'cheese_wheel': CHEESE_WHEEL,
-         'fresh_fish': fresh_fish, 'icefin': icefin, 'bridge_trout': bridge_trout, 'smug_pike': smug_pike, 'moss_eel': moss_eel, 'sunfin': sunfin,
+         'fresh_fish': fresh_fish, 'icefin': icefin, 'bridge_trout': bridge_trout, 'smug_pike': smug_pike, 'moss_eel': MOSS_EEL, 'sunfin': sunfin,
          'dried_meat': DRIED_MEAT, 'hunters_stew': HUNTERS_STEW, 'lamplighters_supper': lamplighters_supper, 'fountain_roast': FOUNTAIN_ROAST, 'city_banquet': CITY_BANQUET,
          'spiced_sausage': SPICED_SAUSAGE, 'festival_pie': FESTIVAL_PIE, 'last_biscuit': LAST_BISCUIT, 'shaft_cheese': SHAFT_CHEESE, 'smugglers_rum': SMUGGLERS_RUM}
 LARGE = {name: globals()[name] for name in SMALL}
