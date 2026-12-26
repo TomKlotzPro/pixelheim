@@ -24244,33 +24244,33 @@ msgstr "Reprendre"
 msgid "Saves"
 msgstr "Sauvegardes"
 
-#: scripts/player.gd
-msgid "All ailments are purged!"
-msgstr "Tous les maux sont purgés !"
-
-#: scripts/player.gd
+#: scripts/player_health.gd
 msgid "Just in time!"
 msgstr "Juste à temps !"
 
-#: scripts/player.gd
-msgid "No foe in reach for %s."
-msgstr "Aucun ennemi à portée pour %s."
-
-#: scripts/player.gd
-msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
-msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
-
-#: scripts/player.gd
+#: scripts/player_health.gd
 msgid "You're already at full health."
 msgstr "Vous êtes déjà en pleine santé."
 
-#: scripts/player.gd
+#: scripts/player_health.gd
 msgid "dodged"
 msgstr "esquivé"
 
-#: scripts/player.gd
+#: scripts/player_health.gd
 msgid "warded"
 msgstr "paré"
+
+#: scripts/player_skills.gd
+msgid "All ailments are purged!"
+msgstr "Tous les maux sont purgés !"
+
+#: scripts/player_skills.gd
+msgid "No foe in reach for %s."
+msgstr "Aucun ennemi à portée pour %s."
+
+#: scripts/player_skills.gd
+msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
+msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
 
 #: scripts/rankup_screen.gd
 msgid "+%d max %s"

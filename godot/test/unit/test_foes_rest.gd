@@ -54,9 +54,9 @@ func test_a_resting_foe_wakes_before_the_screen_reaches_it() -> void:
 	foe.rest(view)
 	assert_true(foe.resting)
 	# The hero walks at it, the screen with them, a tick at a time.
-	var step := Player.SPEED / 60.0
+	var step := PlayerMoves.SPEED / 60.0
 	while foe.resting and view.end.x < foe.global_position.x:
 		view.position.x += step
 		foe.rest(view)
 	assert_false(foe.resting, "awake")
-	assert_gt(foe.global_position.x - view.end.x, Player.SPEED / 2.0, "more than half a second's walk off the screen")
+	assert_gt(foe.global_position.x - view.end.x, PlayerMoves.SPEED / 2.0, "more than half a second's walk off the screen")

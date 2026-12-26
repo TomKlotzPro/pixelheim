@@ -317,16 +317,16 @@ func _physics_process(delta: float) -> void:
 
 
 ## Whether the hero's blow finds `cart` this tick: as it would a foe there
-## (Player.struck), a shot stopped by a wall or by a foe standing nearer.
+## (PlayerSwing.struck), a shot stopped by a wall or by a foe standing nearer.
 func _struck(hero: Player, cart: Cart) -> bool:
-	if not (hero.attacking and hero.striking):
+	if not (hero.attacking and hero.swing.striking):
 		return false
 	var at := Packs.middle(cart.cells[cart.at])
 	var from := hero.global_position
 	var swing := Reach.swing(hero.art["attack"])
 	return Reach.lands(from, hero.facing, at, RADIUS, swing) \
 		and Packs.can_see(view.data, Packs.cell_of(from), cart.cells[cart.at]) \
-		and not (swing.get("shot", false) and hero.struck().any(func(foe: Enemy) -> bool: return from.distance_to(foe.global_position) < from.distance_to(at)))
+		and not (swing.get("shot", false) and hero.swing.struck().any(func(foe: Enemy) -> bool: return from.distance_to(foe.global_position) < from.distance_to(at)))
 
 
 ## Its sprite where it is now, rattling before it goes (not with Reduce

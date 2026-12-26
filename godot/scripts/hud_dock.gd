@@ -231,7 +231,7 @@ func wake() -> void:
 func busy() -> bool:
 	var hero := GameState.hero
 	var story := GameState.progression
-	return world.foes.in_fight() or not world.player.skill_ready \
+	return world.foes.in_fight() or not world.player.skills.skill_ready \
 		or hero.hp * 2 < int(hero.stats["maxHp"]) \
 		or (world.messages != null and world.messages.hint_up().begins_with("skill")) \
 		or story.prologue != Prologue.DONE or story.bells != Bells.NONE \
@@ -354,7 +354,7 @@ func _skills() -> HBoxContainer:
 	row.add_theme_constant_override("separation", 0)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for index in Controls.SKILL_KEYS.size():
-		slots.append(_slot(row, func() -> void: world.player.press_skill(index), "stamp"))
+		slots.append(_slot(row, func() -> void: world.player.skills.press_skill(index), "stamp"))
 		_key_tag(index)
 	# The potion the heal key drinks (PIX-694), a little apart: how many are
 	# left stands on its pocket.
@@ -362,7 +362,7 @@ func _skills() -> HBoxContainer:
 	gap.custom_minimum_size.x = 8
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(gap)
-	potion = _slot(row, func() -> void: world.player.press_heal(), "pocket_back")
+	potion = _slot(row, func() -> void: world.player.health.press_heal(), "pocket_back")
 	return row
 
 
@@ -546,7 +546,7 @@ func _build_menu() -> void:
 	for index: int in [3, 4, 5]:
 		var cast := func() -> void:
 			_close_menu()
-			world.player.press_skill(index)
+			world.player.skills.press_skill(index)
 		var row := _menu_line(lines, cast, null)
 		row["skill"] = index
 		row["id"] = "skill%d" % (index + 1)
@@ -665,7 +665,7 @@ func _process(delta: float) -> void:
 	_sweep(skills)
 	_show_potion()
 	var states := skills.map(func(skill: Dictionary) -> bool:
-		return not skill.is_empty() and Skills.cast_block(hero, skill) == "" and world.player.skill_ready
+		return not skill.is_empty() and Skills.cast_block(hero, skill) == "" and world.player.skills.skill_ready
 	)
 	# Each cost and whether the hero is short of it, on its tag.
 	var costs := skills.map(func(skill: Dictionary) -> Array:
@@ -718,7 +718,7 @@ func _stand_aside(delta: float) -> void:
 func _show_potion() -> void:
 	var id: String = _potion_now[0]
 	var gives: int = _potion_now[2]
-	var wait: float = world.player.drink_wait()
+	var wait: float = world.player.health.drink_wait()
 	var turn := float(Bestiary.drink_rules()["cooldown"])
 	var art: TextureRect = potion["art"]
 	art.position.y = 8.0 + veil_height(26.0, turn - wait, turn)
@@ -766,14 +766,14 @@ func refuse(index: int) -> void:
 	on["flash"] = flash
 
 
-## The skills' shared turn after a cast (Player.SKILL_TURN): a veil over
+## The skills' shared turn after a cast (PlayerSkills.SKILL_TURN): a veil over
 ## each skill's icon, drawing back up as the turn runs out.
 func _sweep(skills: Array) -> void:
-	if world.player.skill_ready:
+	if world.player.skills.skill_ready:
 		_turn_from = -1.0
 	elif _turn_from < 0.0:
 		_turn_from = GameClock.played()
-	var high := veil_height(FACE.size.y, GameClock.played() - _turn_from, world.player.SKILL_TURN) if _turn_from >= 0.0 else 0.0
+	var high := veil_height(FACE.size.y, GameClock.played() - _turn_from, PlayerSkills.SKILL_TURN) if _turn_from >= 0.0 else 0.0
 	for index in slots.size():
 		var veil: ColorRect = slots[index]["veil"]
 		var has: bool = index < skills.size() and not (skills[index] as Dictionary).is_empty()

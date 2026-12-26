@@ -86,7 +86,7 @@ func test_what_matters_brings_them_back_at_once() -> void:
 			GameState.pack.items["potion_hp"] = int(GameState.pack.items.get("potion_hp", 0)) + 1
 			dock.refresh(), func() -> void: pass],
 		"a key pressed for nothing": [func() -> void: dock.refuse(HudDock.POTION), func() -> void: pass],
-		"a cast": [func() -> void: dock.world.player.skill_ready = false, func() -> void: dock.world.player.skill_ready = true],
+		"a cast": [func() -> void: dock.world.player.skills.skill_ready = false, func() -> void: dock.world.player.skills.skill_ready = true],
 		"the menu opened": [func() -> void: dock.toggle_menu(), func() -> void: dock.toggle_menu()],
 	}
 	for cause: String in causes:

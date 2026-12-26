@@ -57,7 +57,7 @@ func _drawn_at(level: int) -> Dictionary:
 			return [uniform["name"], material.get_shader_parameter(uniform["name"])]),
 		"parts": hero.get_children().map(func(child: Node) -> String: return child.get_class()),
 		# The lantern they carry hangs on the sprite (PIX-530), at every rank alike.
-		"inside": sprite.get_children().filter(func(child: Node) -> bool: return child != (hero as Player).held).size(),
+		"inside": sprite.get_children().filter(func(child: Node) -> bool: return child != (hero as Player).drawing.held).size(),
 	}
 	hero.free()
 	return drawn

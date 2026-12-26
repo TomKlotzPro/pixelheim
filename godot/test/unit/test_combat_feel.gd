@@ -441,13 +441,13 @@ func test_a_hemmed_in_step_strikes_from_where_the_hero_stands() -> void:
 	var others := [_foe(foe.global_position + Vector2(0, -16)), _foe(foe.global_position + Vector2(0, 16))]
 	var mp: int = GameState.hero.mp
 	hero.global_position = MapView.center(Vector2i(3, 5))
-	hero.cast(0)
+	hero.skills.cast(0)
 	assert_eq(hero.refused, "No foe in reach for Shadowstep.", "three cells off, out of a blade's reach")
 	assert_eq(GameState.hero.mp, mp, "and it costs nothing")
 	assert_eq(hero.world.hud.learnt, [] as Array[String], "nor teaches its key")
 	var at := MapView.center(Vector2i(5, 5))
 	hero.global_position = at
-	hero.cast(0)
+	hero.skills.cast(0)
 	assert_eq(hero.world.hud.learnt, ["skill:rogue_shadowstep"] as Array[String], "used: « press 1 to use it » is learnt")
 	assert_false(hero.stepping, "no step")
 	assert_eq(hero.global_position, at, "the hero stays put")
@@ -460,7 +460,7 @@ func test_a_hemmed_in_step_strikes_from_where_the_hero_stands() -> void:
 func test_a_blow_while_the_hero_steps_is_dodged() -> void:
 	var hero := _rogue()
 	var foe := _foe(MapView.center(Vector2i(8, 5)))
-	hero.cast(0)
+	hero.skills.cast(0)
 	assert_true(hero.stepping, "the hero is crossing")
 	var hp: int = GameState.hero.hp
 	hero.take_hit(5, foe.global_position)
@@ -475,13 +475,13 @@ func test_a_blow_while_the_hero_steps_is_dodged() -> void:
 ## PIX-439: a press the hero can't honour yet waits for them.
 func test_a_press_during_a_swing_fires_when_the_hero_is_free() -> void:
 	var hero := _hero()
-	hero.attack()
-	hero._press(hero.can_attack, hero.attack)
+	hero.swing.attack()
+	hero.press(hero.swing.can_attack, hero.swing.attack)
 	assert_gt(hero._kept_until, 0.0, "the press waits")
-	hero._end_swing()
+	hero.swing.end_swing()
 	hero._fire_kept()
 	assert_false(hero.attacking, "the swing's cooldown still counts")
-	hero.attack_ready = true
+	hero.swing.attack_ready = true
 	hero._fire_kept()
 	assert_true(hero.attacking, "it fires as soon as the hero can")
 	assert_eq(hero._kept_until, -1.0, "once")
@@ -491,8 +491,8 @@ func test_a_kept_press_goes_stale_and_only_the_last_is_kept() -> void:
 	var hero := _hero()
 	var fired := []
 	var open := [false]
-	hero._press(func() -> bool: return open[0], func() -> void: fired.append("first"))
-	hero._press(func() -> bool: return open[0], func() -> void: fired.append("last"))
+	hero.press(func() -> bool: return open[0], func() -> void: fired.append("first"))
+	hero.press(func() -> bool: return open[0], func() -> void: fired.append("last"))
 	open[0] = true
 	hero._kept_until = GameClock.played() - 0.01
 	hero._fire_kept()
@@ -506,36 +506,36 @@ func test_a_kept_press_goes_stale_and_only_the_last_is_kept() -> void:
 ## PIX-439: a roll never costs a swing its blow.
 func test_a_roll_waits_for_the_end_of_the_strike() -> void:
 	var hero := _hero()
-	hero.attack()
+	hero.swing.attack()
 	for frame in [0, 1, 2]:
 		hero.sprite.frame = frame
-		hero.dodge()
+		hero.moves.dodge()
 		assert_false(hero.dodging, "no roll on frame %d" % frame)
 		assert_true(hero.attacking, "the swing stands on frame %d" % frame)
-	assert_true(hero.striking, "the blade still bites on the last strike frame")
+	assert_true(hero.swing.striking, "the blade still bites on the last strike frame")
 
 
 ## PIX-439: and nothing of the swing outlives the roll that cut it.
 func test_a_roll_past_the_strike_clears_the_swing() -> void:
 	var hero := _hero()
-	hero.attack()
+	hero.swing.attack()
 	hero.sprite.frame = 3
 	hero.casting = true
-	hero.hit_this_swing.append(hero)
-	hero.squash = Vector2(1.3, 0.7)
-	assert_true(hero.can_dodge(), "the follow-through gives way")
-	hero.dodge(Vector2.LEFT)
+	hero.swing.hit_this_swing.append(hero)
+	hero.drawing.squash = Vector2(1.3, 0.7)
+	assert_true(hero.moves.can_dodge(), "the follow-through gives way")
+	hero.moves.dodge(Vector2.LEFT)
 	assert_true(hero.dodging, "the roll starts")
 	assert_eq((hero.world.stage as FakeStage).did, ["dodge"] as Array[String], "and the night's hounds beat hears of it (PIX-506)")
 	assert_eq((hero.world.hud as FakeHud).learnt, ["dodge"] as Array[String], "and the roll's hint is learnt: gone for good (PIX-657)")
 	assert_false(hero.attacking, "the swing is over")
 	assert_false(hero.casting, "a cast too")
-	assert_false(hero.striking, "it can't bite")
-	assert_eq(hero.hit_this_swing.size(), 0, "nothing held from it")
-	assert_eq(hero.squash, Juice.TUCK, "not its squash either: the roll's own tuck (PIX-583)")
-	assert_eq(hero.dodge_dir, Vector2.LEFT, "the way it was pressed, the key since let go")
+	assert_false(hero.swing.striking, "it can't bite")
+	assert_eq(hero.swing.hit_this_swing.size(), 0, "nothing held from it")
+	assert_eq(hero.drawing.squash, Juice.TUCK, "not its squash either: the roll's own tuck (PIX-583)")
+	assert_eq(hero.moves.dodge_dir, Vector2.LEFT, "the way it was pressed, the key since let go")
 	hero.sprite.frame = 1
-	assert_false(hero.striking, "a blow never lands after the roll has started")
+	assert_false(hero.swing.striking, "a blow never lands after the roll has started")
 
 
 ## Before PIX-439 a swing begun in a roll locked the hero for good: the
@@ -543,10 +543,10 @@ func test_a_roll_past_the_strike_clears_the_swing() -> void:
 func test_no_swing_or_cast_starts_during_a_roll() -> void:
 	var hero := _hero()
 	hero.dodging = true
-	hero.attack()
+	hero.swing.attack()
 	assert_false(hero.attacking, "no swing")
-	assert_false(hero.can_cast(), "no cast")
-	hero._press(hero.can_attack, hero.attack)
+	assert_false(hero.skills.can_cast(), "no cast")
+	hero.press(hero.swing.can_attack, hero.swing.attack)
 	assert_gt(hero._kept_until, 0.0, "kept for when the roll ends")
 	hero.dodging = false
 	hero._fire_kept()
@@ -559,7 +559,7 @@ func test_a_stun_a_death_or_a_screen_drops_the_kept_press() -> void:
 	var open := [false]
 	var keep := func() -> void:
 		open[0] = false
-		hero._press(func() -> bool: return open[0], func() -> void: fired[0] = true)
+		hero.press(func() -> bool: return open[0], func() -> void: fired[0] = true)
 		open[0] = true
 	keep.call()
 	hero.ailments.inflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0}, func() -> float: return 0.0)
@@ -568,7 +568,7 @@ func test_a_stun_a_death_or_a_screen_drops_the_kept_press() -> void:
 	hero._fire_kept()
 	assert_false(fired[0], "a stun landing drops it")
 	keep.call()
-	hero._die()
+	hero.die()
 	hero.dead = false
 	hero._fire_kept()
 	assert_false(fired[0], "a death drops it")
@@ -584,7 +584,7 @@ func test_a_stun_a_death_or_a_screen_drops_the_kept_press() -> void:
 
 func test_holding_the_attack_key_keeps_no_press() -> void:
 	var hero := _hero()
-	hero.attack()
+	hero.swing.attack()
 	var press := InputMap.action_get_events("attack")[0].duplicate() as InputEventKey
 	press.pressed = true
 	press.echo = true
@@ -734,7 +734,7 @@ func test_a_roll_goes_through_the_foes_round_the_hero() -> void:
 	for beside: Vector2 in [Vector2(-10.2, 0), Vector2(10.2, 0), Vector2(0, 11.2)]:
 		_yeti(hero, at + beside)
 	await wait_physics_frames(2)
-	hero.dodge(Vector2.DOWN)
+	hero.moves.dodge(Vector2.DOWN)
 	for i in 10:
 		await _tick(hero, [], Vector2.DOWN)
 	assert_gt(hero.global_position.y, at.y + 20.0, "out through the yeti below")
@@ -754,7 +754,7 @@ func test_a_roll_into_a_foe_leaves_it_where_it_stood() -> void:
 	var at := hero.global_position
 	var foe := _yeti(hero, at + Vector2(32, 0), "orc")
 	await wait_physics_frames(2)
-	hero.dodge(Vector2.RIGHT)
+	hero.moves.dodge(Vector2.RIGHT)
 	# The roll's twelve ticks (0.2 s), whatever the machine's clock says.
 	for i in 12:
 		hero.dodging = true
@@ -811,11 +811,11 @@ func test_a_cornered_foe_turns_only_on_a_hero_come_close_and_lets_go() -> void:
 func test_a_skill_pressed_during_a_swing_fires_when_the_hero_is_free() -> void:
 	var hero := _rogue()
 	_foe(MapView.center(Vector2i(8, 5)))
-	hero.attack()
-	hero.press_skill(0)
+	hero.swing.attack()
+	hero.skills.press_skill(0)
 	assert_false(hero.casting, "mid-swing: not yet")
 	assert_almost_eq(hero._kept_until, GameClock.played() + hero.SKILL_KEPT_SECONDS, 0.01, "the press waits, longer than a roll's")
-	hero._end_swing()
+	hero.swing.end_swing()
 	hero._fire_kept()
 	assert_true(hero.casting, "it goes as the swing ends")
 	assert_eq((hero.world.stage as FakeStage).did, ["skill"] as Array[String], "the night's embers beat hears of the cast, not the press (PIX-506)")
@@ -828,16 +828,16 @@ func test_a_skill_pressed_in_the_turn_waits_late_and_is_refused_early() -> void:
 	var hero := _rogue()
 	_foe(MapView.center(Vector2i(8, 5)))
 	var dock: FakeDock = hero.world.hud.dock
-	hero.skill_ready = false
-	hero._skill_ready_at = GameClock.played() + 0.8
-	hero.press_skill(0)
+	hero.skills.skill_ready = false
+	hero.skills._skill_ready_at = GameClock.played() + 0.8
+	hero.skills.press_skill(0)
 	assert_eq(dock.refused, [0] as Array[int], "0.8 s to go: its slot flashes now")
 	assert_eq(hero._kept_until, -1.0, "and no press waits")
-	hero._skill_ready_at = GameClock.played() + 0.4
-	hero.press_skill(0)
+	hero.skills._skill_ready_at = GameClock.played() + 0.4
+	hero.skills.press_skill(0)
 	assert_eq(dock.refused.size(), 1, "0.4 s to go: no refusal")
 	assert_gt(hero._kept_until, 0.0, "the press waits")
-	hero.skill_ready = true
+	hero.skills.skill_ready = true
 	hero._fire_kept()
 	assert_true(hero.casting, "and goes when the turn is over")
 
@@ -849,7 +849,7 @@ func test_a_skill_pressed_while_stunned_is_refused_at_once() -> void:
 	var dock: FakeDock = hero.world.hud.dock
 	hero.ailments.stun_for(2)
 	assert_true(hero.ailments.is_stunned())
-	hero.press_skill(0)
+	hero.skills.press_skill(0)
 	assert_eq(dock.refused, [0] as Array[int], "its slot flashes now")
 	assert_eq(hero._kept_until, -1.0, "and no press waits out the stun")
 
@@ -859,20 +859,20 @@ func test_a_skill_pressed_while_stunned_is_refused_at_once() -> void:
 func test_a_skill_that_cant_go_flashes_its_slot_once() -> void:
 	var hero := _rogue()
 	var dock: FakeDock = hero.world.hud.dock
-	hero.skill_ready = false
-	hero._skill_ready_at = GameClock.played() + 0.4
-	hero.press_skill(0)
+	hero.skills.skill_ready = false
+	hero.skills._skill_ready_at = GameClock.played() + 0.4
+	hero.skills.press_skill(0)
 	hero._kept_until = GameClock.played() - 0.01
 	hero._fire_kept()
 	hero._fire_kept()
 	assert_eq(dock.refused, [0] as Array[int], "the wait up, the turn still running: said once")
 	assert_false(hero.casting)
-	hero.skill_ready = true
-	hero.press_skill(0)
+	hero.skills.skill_ready = true
+	hero.skills.press_skill(0)
 	assert_eq(hero.refused, "No foe in reach for Shadowstep.", "no foe: the plate says why")
 	assert_eq(dock.refused, [0, 0] as Array[int], "and its slot flashes")
 	hero.dead = true
-	hero.press_skill(0)
+	hero.skills.press_skill(0)
 	assert_eq(dock.refused.size(), 2, "a fallen hero's keys say nothing")
 
 
@@ -891,16 +891,16 @@ func test_a_heal_at_full_health_is_refused_at_no_cost() -> void:
 	var hero := _hero()
 	var dock: FakeDock = hero.world.hud.dock
 	GameState.hero.hp = int(GameState.hero.stats["maxHp"])
-	hero.cast(0)
+	hero.skills.cast(0)
 	assert_eq(hero.refused, "You're already at full health.")
 	assert_eq(GameState.hero.mp, 50, "no mana spent")
 	assert_eq(dock.refused, [0] as Array[int], "its slot flashes")
-	assert_true(hero.skill_ready, "and the turn is not taken")
+	assert_true(hero.skills.skill_ready, "and the turn is not taken")
 	# Sanctuary purges: poisoned, at full health, it goes.
 	GameState.hero.skill_nodes.append("cleric_sanctuary")
 	GameState.hero.skill_dock.assign(["cleric_sanctuary"])
-	hero.afflict({"kind": "poison", "chance": 1.0, "turns": 3, "power": 1})
-	hero.cast(0)
+	hero.health.afflict({"kind": "poison", "chance": 1.0, "turns": 3, "power": 1})
+	hero.skills.cast(0)
 	assert_lt(GameState.hero.mp, 50, "a purge with an ailment to purge is paid for")
 	assert_true(hero.ailments.kinds().is_empty(), "and purges it")
 
@@ -911,23 +911,23 @@ func test_a_heal_at_full_health_is_refused_at_no_cost() -> void:
 func test_the_hero_is_told_of_poison_once_and_wears_its_colour() -> void:
 	var hero := _hero()
 	var poison := {"kind": "poison", "chance": 1.0, "turns": 3, "power": 1}
-	assert_false(hero.afflict(null), "a blow with no ailment")
-	assert_true(hero.afflict(poison))
+	assert_false(hero.health.afflict(null), "a blow with no ailment")
+	assert_true(hero.health.afflict(poison))
 	assert_eq(hero.world.messages.said, ["You are poisoned!"] as Array[String])
-	assert_eq(hero.sprite.modulate, hero.AILING_TINTS["poison"], "the hero in poison's green")
+	assert_eq(hero.sprite.modulate, hero.drawing.AILING_TINTS["poison"], "the hero in poison's green")
 	# PIX-614: a pale green, the robe still its own red and blue, not an
 	# olive shape among the goblins.
-	assert_gte(minf(hero.AILING_TINTS["poison"].r, hero.AILING_TINTS["poison"].b), 0.8, "a pale green")
-	assert_true(hero.afflict(poison))
+	assert_gte(minf(hero.drawing.AILING_TINTS["poison"].r, hero.drawing.AILING_TINTS["poison"].b), 0.8, "a pale green")
+	assert_true(hero.health.afflict(poison))
 	assert_eq(hero.world.messages.said.size(), 1, "renewed: not said again")
 	hero.sprite.modulate.a = 0.45
-	hero.afflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0})
+	hero.health.afflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0})
 	assert_eq(hero.world.messages.said[-1], "You are stunned!")
-	assert_eq(hero.sprite.modulate, Color(hero.AILING_TINTS["poison"], 0.45), "a roll's blur keeps its alpha")
+	assert_eq(hero.sprite.modulate, Color(hero.drawing.AILING_TINTS["poison"], 0.45), "a roll's blur keeps its alpha")
 	hero.ailments.clear()
-	hero._show_ailment()
+	hero.drawing.show_ailment()
 	assert_eq(hero.sprite.modulate, Color(1, 1, 1, 0.45), "cured: their own colours")
-	hero.afflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0})
+	hero.health.afflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0})
 	assert_eq(hero.sprite.modulate, Color(1, 1, 1, 0.45), "a stun alone wears on no health")
 	assert_eq(Ailments.told("burn"), "You are burning!")
 
@@ -967,7 +967,7 @@ func test_an_overloaded_hero_walks_slower_and_rolls_as_far() -> void:
 	var pelts: int = (Skills.carry_capacity(lent.hero, lent.pack) - lent.pack.carried_weight()) / 3 + 1
 	lent.pack.add_item("wolf_pelt", pelts)
 	var heavy := await _walked(hero)
-	assert_true(hero.overloaded, "the hero carries too much")
+	assert_true(hero.moves.overloaded, "the hero carries too much")
 	assert_almost_eq(heavy / light, Skills.OVERLOADED_PACE, 0.02, "a modest step slower")
 	assert_eq(hero.world.messages.said, ["Too heavy: slower"] as Array[String], "told as it takes hold")
 	await _walked(hero)
@@ -975,7 +975,7 @@ func test_an_overloaded_hero_walks_slower_and_rolls_as_far() -> void:
 	assert_almost_eq(await _rolled(hero), rolled, 0.01, "a roll goes as far")
 	lent.pack.remove_item("wolf_pelt", pelts)
 	assert_almost_eq(await _walked(hero), light, 0.01, "lighter, whole again")
-	assert_false(hero.overloaded)
+	assert_false(hero.moves.overloaded)
 	for ghost: Node in get_children().filter(func(node: Node) -> bool: return node is Sprite2D):
 		ghost.free()
 
@@ -992,7 +992,7 @@ func _walked(hero: CharacterBody2D) -> float:
 ## ticks (0.2 s), whatever the machine's clock says.
 func _rolled(hero: CharacterBody2D) -> float:
 	hero.global_position = CORNER + Vector2(0, 40)
-	hero.dodge_dir = Vector2.RIGHT
+	hero.moves.dodge_dir = Vector2.RIGHT
 	for i in 12:
 		hero.dodging = true
 		hero._physics_process(1.0 / 60.0)
@@ -1018,15 +1018,15 @@ func _thirsty() -> CharacterBody2D:
 func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 	var hero := _thirsty()
 	var seconds := float(Bestiary.drink_rules()["seconds"])
-	hero.press_heal()
+	hero.health.press_heal()
 	assert_eq(hero.drinking, "potion_hp")
-	hero._tick_drink(seconds * 0.9)
+	hero.health.tick_drink(seconds * 0.9)
 	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [5, 3], "nothing till it is down")
-	assert_false(hero.can_attack() or hero.can_dodge() or hero.can_cast(), "both hands taken")
+	assert_false(hero.swing.can_attack() or hero.moves.can_dodge() or hero.skills.can_cast(), "both hands taken")
 	GameState.upkeep.hurt(1)
 	hero.ailments.stun_for(1)
 	hero._held_by_stun()
-	hero._tick_drink(seconds * 0.2)
+	hero.health.tick_drink(seconds * 0.2)
 	assert_eq(hero.drinking, "")
 	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [29, 2], "drunk, hit and stunned or not")
 	assert_has((hero.world.hud as FakeHud).learnt, "heal")
@@ -1036,20 +1036,20 @@ func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 ## blow's press took its place, and the hero fell with three potions left.
 func test_a_blow_never_takes_a_waiting_drinks_place() -> void:
 	var hero := _thirsty()
-	hero.attack()
-	hero.press_heal()
-	hero._press(hero.can_attack, hero.attack)
-	hero._end_swing()
-	hero.attack_ready = true
+	hero.swing.attack()
+	hero.health.press_heal()
+	hero.press(hero.swing.can_attack, hero.swing.attack)
+	hero.swing.end_swing()
+	hero.swing.attack_ready = true
 	hero._fire_kept()
 	assert_eq([hero.attacking, hero.drinking], [false, "potion_hp"])
 
 
 func test_a_hero_who_falls_mid_drink_keeps_the_potion() -> void:
 	var hero := _thirsty()
-	hero.press_heal()
-	hero._die()
-	hero._tick_drink(1.0)
+	hero.health.press_heal()
+	hero.die()
+	hero.health.tick_drink(1.0)
 	assert_eq([hero.drinking, GameState.pack.items["potion_hp"]], ["", 3])
 
 
@@ -1057,24 +1057,24 @@ func test_a_hero_who_falls_mid_drink_keeps_the_potion() -> void:
 func test_the_next_drink_in_a_fight_waits() -> void:
 	var hero := _thirsty()
 	var dock: FakeDock = hero.world.hud.dock
-	hero.press_drink("potion_hp")
-	hero._tick_drink(float(Bestiary.drink_rules()["seconds"]))
-	assert_false(hero.may_drink())
-	hero.press_heal()
+	hero.health.press_drink("potion_hp")
+	hero.health.tick_drink(float(Bestiary.drink_rules()["seconds"]))
+	assert_false(hero.health.may_drink())
+	hero.health.press_heal()
 	assert_eq([hero.drinking, dock.refused], ["", [HudDock.POTION] as Array[int]], "its slot flashes")
-	hero._drink_ready_at = GameClock.played()
-	hero.press_heal()
+	hero.health._drink_ready_at = GameClock.played()
+	hero.health.press_heal()
 	assert_eq(hero.drinking, "potion_hp")
 
 
 func test_a_drink_with_nothing_to_mend_or_none_left_is_refused_with_a_word() -> void:
 	var hero := _thirsty()
 	GameState.hero.hp = int(GameState.hero.stats["maxHp"])
-	hero.press_heal()
+	hero.health.press_heal()
 	assert_eq([hero.drinking, hero.refused], ["", "You're already at full health."])
 	GameState.hero.hp = 5
 	GameState.pack.items = {"bread": 2, "antidote": 1}
-	hero.press_heal()
+	hero.health.press_heal()
 	assert_eq([hero.drinking, hero.refused], ["", "No potions left."])
 	assert_eq((hero.world.hud.dock as FakeDock).refused, [HudDock.POTION, HudDock.POTION] as Array[int])
 
@@ -1091,7 +1091,7 @@ func test_a_drinking_hero_walks_at_the_drinks_pace() -> void:
 	var walked: float = hero.velocity.length()
 	assert_gt(walked, 0.0, "they walk")
 	hero.drinking = "potion_hp"
-	hero._drink_left = 1.0
+	hero.health._drink_left = 1.0
 	hero._physics_process(1.0 / 60.0)
 	assert_almost_eq(hero.velocity.length(), walked * 0.4, 0.1)
 	hero.drinking = ""
@@ -1101,36 +1101,36 @@ func test_a_drinking_hero_walks_at_the_drinks_pace() -> void:
 func test_a_held_bow_waits_for_its_key_and_gives_way_to_a_roll() -> void:
 	var hero := _hero()
 	hero.art = hero.art.merged({"attack": "bow"}, true)
-	hero.attack()
-	hero.craft.rules = Bestiary.craft("ranger", "bow")
-	hero.blow = hero.craft.blow(GameClock.played() - 0.6)
-	hero.holding = true
+	hero.swing.attack()
+	hero.swing.craft.rules = Bestiary.craft("ranger", "bow")
+	hero.swing.blow = hero.swing.craft.blow(GameClock.played() - 0.6)
+	hero.swing.holding = true
 	hero.sprite.frame = 1
-	assert_true(hero.drawing, "drawn")
+	assert_true(hero.swing.drawn, "drawn")
 	assert_false(hero.sprite.is_playing(), "and held")
-	assert_true(hero.can_dodge(), "a roll lets it go")
-	hero._hold_draw()
-	assert_true(hero.drawing, "while the key is down")
+	assert_true(hero.moves.can_dodge(), "a roll lets it go")
+	hero.swing._hold_draw()
+	assert_true(hero.swing.drawn, "while the key is down")
 	hero.scripted_dir = Vector2.UP
-	hero._hold_draw()
+	hero.swing._hold_draw()
 	assert_eq([hero.facing, hero.sprite.frame, hero.sprite.is_playing()], [Vector2.UP, 1, false], "turned, still drawn")
-	hero.holding = false
-	hero._hold_draw()
-	assert_false(hero.drawing)
+	hero.swing.holding = false
+	hero.swing._hold_draw()
+	assert_false(hero.swing.drawn)
 	assert_true(hero.sprite.is_playing(), "loosed")
-	assert_eq(hero.blow, hero.craft.rules["draw"]["sure"], "let go at its best")
+	assert_eq(hero.swing.blow, hero.swing.craft.rules["draw"]["sure"], "let go at its best")
 	hero.sprite.frame = 2
-	assert_true(hero.striking, "the arrow lands")
+	assert_true(hero.swing.striking, "the arrow lands")
 
 
 ## A tap looses at once, as it always has.
 func test_a_tapped_bow_never_waits() -> void:
 	var hero := _hero()
 	hero.art = hero.art.merged({"attack": "bow"}, true)
-	hero.attack()
-	hero.craft.rules = Bestiary.craft("ranger", "bow")
+	hero.swing.attack()
+	hero.swing.craft.rules = Bestiary.craft("ranger", "bow")
 	hero.sprite.frame = 1
-	assert_false(hero.drawing)
+	assert_false(hero.swing.drawn)
 	assert_true(hero.sprite.is_playing())
 
 
@@ -1138,13 +1138,13 @@ func test_a_tapped_bow_never_waits() -> void:
 ## that lands on something, and waits through one that finds no one.
 func test_a_strike_that_lands_spends_the_counter_blow() -> void:
 	var hero := _rogue()
-	hero.craft.rules = Bestiary.craft("rogue", "dagger")
-	hero.counter_until = GameClock.played() + 2.0
-	hero.cast(0)
-	assert_eq(hero.counters, 0, "no foe in reach: still readied")
-	assert_gt(hero.counter_until, GameClock.played())
+	hero.swing.craft.rules = Bestiary.craft("rogue", "dagger")
+	hero.swing.counter_until = GameClock.played() + 2.0
+	hero.skills.cast(0)
+	assert_eq(hero.swing.counters, 0, "no foe in reach: still readied")
+	assert_gt(hero.swing.counter_until, GameClock.played())
 	var foe := _foe(MapView.center(Vector2i(6, 5)))
-	hero._unleash(Skills.docked(GameState.hero)[0], [foe])
+	hero.skills._unleash(Skills.docked(GameState.hero)[0], [foe])
 	assert_eq(foe.hits, 1)
-	assert_eq(hero.counters, 1, "spent on it")
-	assert_eq(hero.counter_until, 0.0)
+	assert_eq(hero.swing.counters, 1, "spent on it")
+	assert_eq(hero.swing.counter_until, 0.0)

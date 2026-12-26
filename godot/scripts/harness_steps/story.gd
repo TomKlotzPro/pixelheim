@@ -32,7 +32,7 @@ func step_story() -> void:
 ## came home, moved on to beat N.
 func step_bells() -> void:
 	# Nothing bites the throwaway hero tonight unless `hurt` says so.
-	world.player.invulnerable = not flags.has("hurt")
+	world.player.health.invulnerable = not flags.has("hurt")
 	world.night.jump_to(int(flags.value("--bells")))
 	# What the beats skipped said isn't the shot's to show.
 	world.messages.clear()
@@ -204,7 +204,7 @@ func _fell(species: String, quest_id: String) -> bool:
 			continue
 		world.player.scripted_dir = Vector2.ZERO
 		world.player.face(foe.position - hero)
-		world.player.attack()
+		world.player.swing.attack()
 		await h.get_tree().create_timer(0.45).timeout
 	world.player.scripted_dir = Vector2.ZERO
 	return false

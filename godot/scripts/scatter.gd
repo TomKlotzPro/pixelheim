@@ -33,7 +33,7 @@ const FOOT := Rect2(3, 6, 10, 10)
 const STUMPS := ["bush_1", "bush_2", "stump_1", "stump_2", "dead_small_1", "dead_small_2"]
 const STUMP_FOOT := Rect2(5, 11, 6, 3)
 ## A stump's body, which a hero walking up into it steps round
-## (Player.STUMP_REACH, PIX-672).
+## (PlayerMoves.STUMP_REACH, PIX-672).
 const STUMP_BODIES := &"stumps"
 ## The small things in open ground (PIX-305): clover and flowers in drifts
 ## (_drift) and the odd pebble in the grass, whose tufts are the meadow's own

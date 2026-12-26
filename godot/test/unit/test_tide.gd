@@ -75,7 +75,7 @@ func test_every_state_leads_to_every_way_out() -> void:
 ## Time enough, and to spare: the widest channel is crossed at an overloaded
 ## hero's walk in a third of what the sea leaves open.
 func test_a_crossing_takes_a_third_of_the_tide_at_most() -> void:
-	var slow: float = preload("res://scripts/player.gd").SPEED * 0.6
+	var slow: float = PlayerMoves.SPEED * 0.6
 	for map_id: String in FLOORS:
 		var map := _floor(map_id)
 		for tile: String in [Tide.FORD, Tide.RAFT]:

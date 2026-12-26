@@ -23,20 +23,20 @@ func _past_the_feet(shadow: Sprite2D, sprite: AnimatedSprite2D, rest_y: float, s
 
 func test_the_hero_stands_on_one_shadow_the_squash_leaves_planted() -> void:
 	var hero := _hero()
-	var shadow: Sprite2D = hero._shadow
+	var shadow: Sprite2D = hero.drawing._shadow
 	assert_lt(shadow.get_index(), hero.sprite.get_index(), "drawn under them")
 	assert_eq(_past_the_feet(shadow, hero.sprite, PunyArt.lift(hero.art)), 1.0, "a pixel past their feet")
 	var at := shadow.position
-	hero.squash = Vector2(1.3, 0.7)
+	hero.drawing.squash = Vector2(1.3, 0.7)
 	assert_eq(shadow.position, at, "the squash leaves it where it lies")
 	assert_ne(hero.sprite.position.y, PunyArt.lift(hero.art), "though the sprite moved")
 
 
 func test_a_new_sheet_lays_one_new_shadow() -> void:
 	var hero := _hero()
-	hero._lay_shadow()
-	assert_eq(hero.get_children().filter(func(node: Node) -> bool: return node is Sprite2D and (node as Sprite2D).texture == hero._shadow.texture).size(), 1, "one shadow, no double")
-	assert_lt(hero._shadow.get_index(), hero.sprite.get_index(), "still under them")
+	hero.drawing._lay_shadow()
+	assert_eq(hero.get_children().filter(func(node: Node) -> bool: return node is Sprite2D and (node as Sprite2D).texture == hero.drawing._shadow.texture).size(), 1, "one shadow, no double")
+	assert_lt(hero.drawing._shadow.get_index(), hero.sprite.get_index(), "still under them")
 
 
 func test_a_villager_at_any_size_stands_on_theirs() -> void:

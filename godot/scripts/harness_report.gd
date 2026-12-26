@@ -158,7 +158,7 @@ func field_cell() -> String:
 
 func field_hp() -> String:
 	# Under the opening's village the hero in hand's (GameState.stage_opening).
-	return str(GameState.hero_in_hand().hp if GameState.staged() else world.player.hp)
+	return str(GameState.hero_in_hand().hp if GameState.staged() else world.player.health.hp)
 
 
 func field_gold() -> String:
@@ -344,7 +344,7 @@ func field_cpu() -> String:
 func field_craft() -> String:
 	if world.player == null:
 		return ""
-	return "finishers:%d,counters:%d,slipped:%d" % [world.player.finishers, world.player.counters, world.player.slipped]
+	return "finishers:%d,counters:%d,slipped:%d" % [world.player.swing.finishers, world.player.swing.counters, world.player.health.slipped]
 
 
 func field_creation() -> String:
@@ -463,10 +463,10 @@ func field_dressed() -> String:
 
 
 func field_drunk() -> String:
-	if world.player == null or world.hud.dock == null or (world.player.drunk == 0 and not flags.has("--potions")):
+	if world.player == null or world.hud.dock == null or (world.player.health.drunk == 0 and not flags.has("--potions")):
 		return ""
 	var slot: Dictionary = world.hud.dock.potion
-	return "%d dock %s %s" % [world.player.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"] as Label).text.trim_prefix("x")]
+	return "%d dock %s %s" % [world.player.health.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"] as Label).text.trim_prefix("x")]
 
 
 func field_ending() -> String:
@@ -1234,7 +1234,7 @@ func field_skillrow() -> String:
 
 func field_slow() -> String:
 	# As the walk last found the load (PIX-679).
-	return str(Skills.OVERLOADED_PACE) if world.player.overloaded else ""
+	return str(Skills.OVERLOADED_PACE) if world.player.moves.overloaded else ""
 
 
 func field_soundtrack() -> String:
@@ -1481,7 +1481,7 @@ func field_waiting() -> String:
 	var hero := world.player
 	if hero == null:
 		return ""
-	var on := {"swing": hero.attack_ready, "roll": hero.dodge_ready, "skill": hero.skill_ready, "drink": hero.drink_wait() <= 0.0}
+	var on := {"swing": hero.swing.attack_ready, "roll": hero.moves.dodge_ready, "skill": hero.skills.skill_ready, "drink": hero.health.drink_wait() <= 0.0}
 	return ",".join(on.keys().filter(func(what: String) -> bool: return not on[what]))
 
 

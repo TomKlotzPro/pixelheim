@@ -43,13 +43,13 @@ func step_wear() -> void:
 ## to mend.
 func step_wounded() -> void:
 	GameState.upkeep.hurt(int(GameState.hero.stats["maxHp"]) - maxi(1, int(GameState.hero.stats["maxHp"]) / 4))
-	world.player.heal()
+	world.player.health.heal()
 
 
 ## `--ail poison` (PIX-484): the hero afflicted, sure to take, as a foe's
 ## blow would.
 func step_ail() -> void:
-	world.player.afflict({"kind": flags.value("--ail"), "chance": 1.0, "turns": 30, "power": 1})
+	world.player.health.afflict({"kind": flags.value("--ail"), "chance": 1.0, "turns": 30, "power": 1})
 	await h.get_tree().create_timer(0.3).timeout
 
 
@@ -59,7 +59,7 @@ func step_mimic() -> void:
 	world.player.position = MapView.center(Vector2i(42, 13))
 	world.camera_rig.cut()
 	world.player_cell = Vector2i(42, 13)
-	world.player.invulnerable = true
+	world.player.health.invulnerable = true
 	world.player.face(Vector2.UP)
 	world.interaction.interact()
 
@@ -78,18 +78,18 @@ func step_cast() -> void:
 	var index := int(flags.value("--skill", "1")) - 1
 	var docked: Array = Skills.docked(GameState.hero)
 	var at: Vector2i = world.player_cell + Vector2i(1 if index < docked.size() and docked[index].get("reach", "") in ["melee", "sweep"] else 2, 0)
-	world.player.invulnerable = true
+	world.player.health.invulnerable = true
 	world.foes.spawn_enemy("orc", at, world.map.region_at(at))
 	world.player.face(Vector2.RIGHT)
 	await h.get_tree().create_timer(0.2).timeout
-	world.player.cast(index)
+	world.player.skills.cast(index)
 	await h.get_tree().create_timer(0.15).timeout
 
 
 func step_fight() -> void:
 	# `--foe <species>` picks the opponent (default orc); `hurt` lets it bite.
 	var foe := flags.value("--foe", "orc")
-	world.player.invulnerable = not flags.has("hurt")
+	world.player.health.invulnerable = not flags.has("hurt")
 	# `--foe-distance N` stands it N cells off (an elite's opener from range);
 	# by default where the hero's swing reaches it (PIX-410): a step off for
 	# a blade, two for a bow or a staff (two for every swing until the
@@ -197,12 +197,12 @@ func step_fight() -> void:
 			await _close_on(standing[0])
 			if is_instance_valid(standing[0]):
 				world.player.face(standing[0].global_position - world.player.global_position)
-		world.player.attack()
+		world.player.swing.attack()
 		i += 1
 		if flags.has("kill") or i < swings:
-			await h.get_tree().create_timer(minf(Player.ATTACK_COOLDOWN, float(world.player.blow.get("cooldown", Player.ATTACK_COOLDOWN)))).timeout
+			await h.get_tree().create_timer(minf(PlayerSwing.ATTACK_COOLDOWN, float(world.player.swing.blow.get("cooldown", PlayerSwing.ATTACK_COOLDOWN)))).timeout
 			# A finisher takes longer to recover from (PIX-693).
-			while not world.player.attack_ready:
+			while not world.player.swing.attack_ready:
 				await h.get_tree().physics_frame
 		# Down when it fell or stood down, not when something else did
 		# (PIX-379: a bone knight beside the Bone Abbot).
@@ -254,7 +254,7 @@ func step_rollaway() -> void:
 		if mob.hunting and not mob.dying:
 			away = (hero - mob.global_position).normalized()
 	for i in 2:
-		world.player.dodge(away)
+		world.player.moves.dodge(away)
 		await h.get_tree().create_timer(0.6).timeout
 
 
@@ -346,7 +346,7 @@ func _cart_at(foe: Enemy) -> bool:
 	var opened: bool = (foe.brain as EliteBrain).telling == "spent" and foe.state == EnemyState.CAST
 	# Open, it is struck while it lasts; on its way, the cart is waited for.
 	if cart.way != 0 or (opened and hero.global_position.distance_to(foe.global_position) < 4.0 * MapView.TILE):
-		return cart.way != 0 and not opened and hero.struck().is_empty()
+		return cart.way != 0 and not opened and hero.swing.struck().is_empty()
 	var from := cart.cells[cart.at]
 	var beside: Array[Vector2i] = []
 	for step in BlackIce.WAYS:
@@ -361,7 +361,7 @@ func _cart_at(foe: Enemy) -> bool:
 	var ahead := Vector2(cart.cells[MineCarts.end_of(cart.cells, MineCarts.way_of(cart.cells, cart.at, {}))] - from).normalized()
 	if to_foe.dot(ahead) > 0.0 and absf(to_foe.dot(ahead.orthogonal())) < (Enemy.body_of(foe.fighter).x + MineCarts.WIDE.y) / 2.0:
 		carts.send(cart)
-	return hero.struck().is_empty()
+	return hero.swing.struck().is_empty()
 
 
 ## Whether a `carting` hero has a cart to keep clear of, and the way off its
@@ -396,7 +396,7 @@ func _wants_potion() -> bool:
 	var hero := world.player
 	if not flags.has("--drink") or GameState.hero.hp * 2 >= int(GameState.hero.stats["maxHp"]) or not hero.can_act() or hero.attacking:
 		return false
-	return GameState.upkeep.potions_left() > 0 and hero.may_drink()
+	return GameState.upkeep.potions_left() > 0 and hero.health.may_drink()
 
 
 ## `skilled`: the hero's skills used as a player does who presses what they
@@ -405,11 +405,11 @@ func _wants_potion() -> bool:
 ## never into a raised guard. True when one went.
 func _cast_skill() -> bool:
 	var hero := world.player
-	if not flags.has("skilled") or not hero.can_cast():
+	if not flags.has("skilled") or not hero.skills.can_cast():
 		return false
 	var missing := int(GameState.hero.stats["maxHp"]) - GameState.hero.hp
 	var hurt := missing * 2 > int(GameState.hero.stats["maxHp"])
-	var foes: Array = hero.living_foes().filter(func(foe: Enemy) -> bool: return foe.hunting and not foe.turns_blows())
+	var foes: Array = hero.swing.living_foes().filter(func(foe: Enemy) -> bool: return foe.hunting and not foe.turns_blows())
 	var best := -1
 	var worth := 0.0
 	var docked := Skills.docked(GameState.hero)
@@ -423,12 +423,12 @@ func _cast_skill() -> bool:
 			# Over any strike's; past what is missing, less is better.
 			value = 0.0 if not hurt else 1000.0 + (mended if mended < missing else 2.0 * missing - mended * 0.001)
 		else:
-			value = float(skill["multiplier"]) * hero.skill_targets(skill, foes).size()
+			value = float(skill["multiplier"]) * hero.skills.skill_targets(skill, foes).size()
 		if value > worth:
 			worth = value
 			best = index
 	if best >= 0:
-		hero.cast(best)
+		hero.skills.cast(best)
 		casts += int(hero.casting)
 	report.note("casts", str(casts))
 	return hero.casting
@@ -443,7 +443,7 @@ var casts := 0
 func _drink() -> void:
 	world.player.scripted_dir = Vector2.ZERO
 	if flags.value("--drink") == "key":
-		world.player.press_heal()
+		world.player.health.press_heal()
 		return
 	world.open_inventory()
 	var pack := world.get_children().filter(func(node: Node) -> bool: return node is InventoryScreen)[-1] as InventoryScreen
@@ -481,7 +481,7 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 	var share := float(flags.value("--reads", "1"))
 	var read := share
 	var was_due := INF
-	hero.craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
+	hero.swing.craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
 	while GameClock.played() - since < KILL_SECONDS and not hero.dead:
 		var standing := pack.filter(func(member: Variant) -> bool: return is_instance_valid(member) and not member.dying)
 		if standing.is_empty():
@@ -497,26 +497,26 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		hero.scripted_dir = Vector2.ZERO
 		# A bow is drawn behind a guard and held till it is at its best and the
 		# guard down; a roll lets the string go.
-		var draws: bool = hero.craft.rules.has("draw")
-		if hero.drawing and not foe.turns_blows() and due > lead + 0.28 and GameClock.played() - hero.craft._drawn_at >= float(hero.craft.rules["draw"]["full"]):
-			hero.holding = false
+		var draws: bool = hero.swing.craft.rules.has("draw")
+		if hero.swing.drawn and not foe.turns_blows() and due > lead + 0.28 and GameClock.played() - hero.swing.craft._drawn_at >= float(hero.swing.craft.rules["draw"]["full"]):
+			hero.swing.holding = false
 		if due == INF and _wants_potion():
 			await _drink()
-		elif read >= 1.0 and due <= lead and due > lead - LEAD_SLACK and hero.can_dodge():
-			hero.dodge(to_foe if not _cart_comes() else _off_the_rail())
+		elif read >= 1.0 and due <= lead and due > lead - LEAD_SLACK and hero.moves.can_dodge():
+			hero.moves.dodge(to_foe if not _cart_comes() else _off_the_rail())
 			if not flags.has("kill"):
 				break
 		elif due > lead + 0.28 and _cart_at(foe):
 			pass
-		elif hero.can_act() and due > lead + Player.ATTACK_COOLDOWN:
+		elif hero.can_act() and due > lead + PlayerSwing.ATTACK_COOLDOWN:
 			hero.face(to_foe)
 			if _cast_skill():
 				pass
-			elif hero.struck().is_empty():
+			elif hero.swing.struck().is_empty():
 				hero.scripted_dir = to_foe.normalized()
-			elif hero.can_attack() and (draws or not foe.turns_blows()):
-				hero.holding = draws
-				hero.attack()
+			elif hero.swing.can_attack() and (draws or not foe.turns_blows()):
+				hero.swing.holding = draws
+				hero.swing.attack()
 		await h.get_tree().physics_frame
 	hero.scripted_dir = Vector2.ZERO
 	GameState.hp_changed.disconnect(count)

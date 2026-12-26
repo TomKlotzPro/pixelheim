@@ -33,7 +33,7 @@ class StubWorld extends "res://test/bare_world.gd":
 		messages = Messages.new()
 		foes = StubFoes.new()
 		player = preload("res://test/bare_hero.gd").new()
-		player.attack_ready = true
+		player.swing.attack_ready = true
 		add_child(player)
 		map = MapData.load_by_id(FLOOR)
 		view = MapView.new(map, null)
@@ -125,12 +125,12 @@ func test_both_hands_are_full_and_one_thing_is_all_they_hold() -> void:
 	assert_true(_count.interact())
 	assert_eq(_count.describe(), "0/5 carries ring put 0 lost 0")
 	assert_eq(_said(), [String(Depths.idea(FLOOR)["back"])] as Array[String])
-	assert_false(hero.can_attack(), "no swing")
-	assert_false(hero.can_cast(), "no skill")
+	assert_false(hero.swing.can_attack(), "no swing")
+	assert_false(hero.skills.can_cast(), "no skill")
 	assert_true(_count.interact(), "E anywhere else sets it down")
 	assert_eq(_count.describe(), "0/5 put 0 lost 0")
 	assert_eq((_count.things[0]["node"] as Node2D).position, MapView.center(Vector2i(47, 11)), "where the hero stands")
-	assert_true(hero.can_attack())
+	assert_true(hero.swing.can_attack())
 
 
 func test_nothing_is_lifted_before_his_fight() -> void:

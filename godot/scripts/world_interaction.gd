@@ -233,7 +233,7 @@ func interact() -> void:
 		else:
 			var towards := -(beside["side"] as Vector2i)
 			if _changes_hands(beside["npc"]["id"]):
-				world.player.hold_out()
+				world.player.drawing.hold_out()
 				(beside["who"] as Npc).hold_out(towards)
 			else:
 				(beside["who"] as Npc).look_to(towards)

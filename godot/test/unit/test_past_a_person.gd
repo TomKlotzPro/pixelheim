@@ -3,7 +3,7 @@ extends GutTest
 ## at the roadside, Rook by his strongbox). A villager's body reaches 6 px
 ## into the row under them (Npc.BODY_FOOT), so a hero that row's middle
 ## walks past clears it, but one nudged up from the middle met their side
-## head on, deeper than the hair Player._past_body stepped round (CATCH). A
+## head on, deeper than the hair PlayerMoves._past_body stepped round (CATCH). A
 ## hero stopped walking along a row now steps back to their own row's
 ## middle when that frees the way, past anyone a row up or down; never round
 ## someone standing in their own row.
@@ -44,7 +44,7 @@ func _person(cell: Vector2i) -> void:
 func _step(cell: Vector2i, off: Vector2, way: Vector2) -> Vector2:
 	_hero.position = MapView.center(cell) + off
 	await wait_physics_frames(2)
-	return _hero._past_body(way)
+	return _hero.moves._past_body(way)
 
 
 func test_a_hero_nudged_up_slides_past_a_person_a_row_up() -> void:
@@ -109,15 +109,15 @@ func test_a_hero_walking_up_into_a_stump_steps_round_it() -> void:
 		_hero.position = Vector2(x, under)
 		await wait_physics_frames(2)
 		assert_true(_hero.test_move(_hero.global_transform, Vector2.UP), "%s: its foot in the way" % x)
-		var step := _hero._past_body(Vector2.UP)
+		var step := _hero.moves._past_body(Vector2.UP)
 		assert_ne(step, Vector2.ZERO, "%s: a way round" % x)
 		assert_eq(step.y, 0.0, "%s: across" % x)
-		assert_lte(absf(step.x), float(Player.STUMP_REACH), "%s: no further than its foot" % x)
+		assert_lte(absf(step.x), float(PlayerMoves.STUMP_REACH), "%s: no further than its foot" % x)
 		assert_false(_hero.test_move(_hero.global_transform.translated(step), Vector2.UP), "%s: and on up past it" % x)
 	_hero.position = Vector2(foot.end.x + Player.BODY.x / 2.0 + 0.5, foot.get_center().y - Player.BODY_AT.y)
 	await wait_physics_frames(2)
 	assert_true(_hero.test_move(_hero.global_transform, Vector2.LEFT), "beside it, its foot in the way")
-	assert_eq(_hero._past_body(Vector2.LEFT), Vector2.ZERO, "walking straight at it from the side: stopped")
+	assert_eq(_hero.moves._past_body(Vector2.LEFT), Vector2.ZERO, "walking straight at it from the side: stopped")
 
 
 ## PIX-689: at Greyhold 19,25 Fenwick, pacing the cell beside a hero who

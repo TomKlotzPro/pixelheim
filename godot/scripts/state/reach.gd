@@ -5,8 +5,8 @@ class_name Reach
 ## the swing drawn, a skill by its kind, a foe's bite and its shot, from
 ## combat.json's "reach", in cells on the ground. Melee is contact, the cell
 ## in front and its corners, never two cells off; a bow, a staff, a spell or
-## a foe's shot reaches from afar and is seen flying there. Pure; player.gd
-## and enemy.gd ask it who a blow lands on.
+## a foe's shot reaches from afar and is seen flying there. Pure; the hero's
+## pieces and enemy.gd ask it who a blow lands on.
 
 const TILE := 16.0
 ## Half a piercing bolt's breadth, in pixels.

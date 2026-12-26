@@ -15,7 +15,7 @@ func field_glasshall(report: HarnessReport) -> String:
 
 
 func field_slid(report: HarnessReport) -> String:
-	var ice: BlackIce = report.world.player.ice
+	var ice: BlackIce = report.world.player.moves.ice
 	var foes := 0
 	for node: Node in report.world.get_tree().get_nodes_in_group("mobs"):
 		if node is Enemy:
@@ -74,9 +74,9 @@ func step_stand_still(h: Harness) -> void:
 		var spot := ice[i * ice.size() / asked]
 		hero.global_position = MapView.center(spot)
 		hero.reset_physics_interpolation()
-		hero.ice = BlackIce.new()
+		hero.moves.ice = BlackIce.new()
 		GameState.hero.hp = int(GameState.hero.stats["maxHp"])
-		hero.heal()
+		hero.health.heal()
 		world.camera_rig.cut()
 		await h.get_tree().create_timer(1.0, false).timeout
 		# Its home the firm ground nearest four cells off or more.

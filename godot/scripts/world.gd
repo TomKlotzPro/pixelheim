@@ -1271,7 +1271,7 @@ func _build_hud() -> void:
 	GameState.message.connect(messages.flash)
 	# A quest's count, the Post's words: they wait out a fight (PIX-334).
 	GameState.noted.connect(messages.log_lines.bind(true))
-	GameState.healed.connect(func() -> void: player.heal())
+	GameState.healed.connect(func() -> void: player.health.heal())
 	GameState.ranked_up.connect(stage.ascend)
 	GameState.prologue_dawn.connect(stage.play_dawn)
 	GameState.skill_learned.connect(hud.skill_learned)

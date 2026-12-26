@@ -17,7 +17,8 @@ const MEASURES := ["perf_probe.gd", "map_view.gd", "harness.gd", "slicer.gd", "h
 const RUN_ON := ["saves_screen.gd", "screen.gd", "sound.gd", "world_camera.gd", "lookbook.gd", "harness.gd"]
 ## What a fight is timed in: they read `played` alone.
 const FIGHT := [
-	"player.gd", "enemy.gd", "trick_brain.gd", "elite_brain.gd", "boss_brain.gd", "telegraph.gd", "firebolt.gd", "world_foes.gd",
+	"player.gd", "player_drawing.gd", "player_swing.gd", "player_skills.gd", "player_health.gd", "player_moves.gd",
+	"enemy.gd", "trick_brain.gd", "elite_brain.gd", "boss_brain.gd", "telegraph.gd", "firebolt.gd", "world_foes.gd",
 	"world_bells.gd", "world_soundscape.gd", "escort.gd", "weapon_craft.gd", "upkeep.gd", "fishing_line.gd",
 ]
 

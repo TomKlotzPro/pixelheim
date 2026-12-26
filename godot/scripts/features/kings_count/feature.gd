@@ -62,9 +62,9 @@ func step_putback(h: Harness) -> void:
 		if was_due != INF and (due == INF or due > was_due + 0.02):
 			read = fmod(read, 1.0) + share
 		was_due = due
-		if read >= 1.0 and due <= lead and hero.can_dodge():
+		if read >= 1.0 and due <= lead and hero.moves.can_dodge():
 			# Through him to his gold, or out of the way.
-			hero.dodge(hero.global_position.direction_to(pile) if count.carried >= 0 else way)
+			hero.moves.dodge(hero.global_position.direction_to(pile) if count.carried >= 0 else way)
 		elif hero.can_act() and hero.global_position.distance_to(goal) < MapView.TILE * 1.2 and count.target().has_area():
 			world.interaction.interact()
 		await h.get_tree().physics_frame

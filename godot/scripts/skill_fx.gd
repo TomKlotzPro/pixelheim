@@ -19,9 +19,9 @@ const POOL := 24
 ## the feet, or the middle of a foe's own body (_on).
 const ON_BODY := Vector2(0, -4)
 const Z := 6
-## A skill's blow lands as it's cast (Player.cast deals it at once): its bolt
-## crosses in the white flash the blow gives the foe, so it reaches the foe
-## while the foe still flashes.
+## A skill's blow lands as it's cast (PlayerSkills.cast deals it at once): its
+## bolt crosses in the white flash the blow gives the foe, so it reaches the
+## foe while the foe still flashes.
 const FLIGHT := Juice.FLASH_SECONDS
 ## The impact sits under the blow's flash, knockback and stop.
 const IMPACT_ALPHA := 0.8
@@ -29,7 +29,7 @@ const IMPACT_ALPHA := 0.8
 ## it hid them whole under a bite), so they show through it.
 const HERO_IMPACT_ALPHA := 0.45
 
-## Held while a skill deals its blows (Player.cast): its own strips are its
+## Held while a skill deals its blows (PlayerSkills.cast): its own strips are its
 ## impact.
 var impacts_held := false
 ## The strips asked for on this visit, each once, in order, and how many

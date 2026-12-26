@@ -34,7 +34,7 @@ const BEAST := {
 ## the frames and the fps its painter gave it. The rest plays at its own.
 const SECONDS := {"attack": 0.3, "sword": 4 / 14.0, "bow": 4 / 12.0, "staff": 0.3, "drink": 0.4, "hurt": 0.25}
 ## The hero's blows by the frames they play, each with its share of that time:
-## the strike (Player.STRIKE_FRAMES) falls when it always fell. An arrow
+## the strike (PlayerSwing.STRIKE_FRAMES) falls when it always fell. An arrow
 ## leaves the full draw; a staff is up from the first.
 const BLOWS := {
 	"sword": [[0, 1.0], [1, 1.0], [2, 1.0], [3, 0.5], [4, 0.5]],

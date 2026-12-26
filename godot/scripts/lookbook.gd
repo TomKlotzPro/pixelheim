@@ -138,7 +138,7 @@ func run() -> void:
 	# The same picture every time: no first-time hints over the scene, and a
 	# hero no foe can fell while a shot is taken or its frames are timed.
 	GameState.settings.hints = false
-	world.player.invulnerable = true
+	world.player.health.invulnerable = true
 	# The town at its fullest: every age built, its lamps and roofs up.
 	GameState.settlement.town_tier = Town.MAX_TIER
 	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
@@ -536,8 +536,8 @@ func _film(shot_name: String, strike := false) -> void:
 ## staged, wherever the foe has stepped.
 func _blow(crit: bool) -> void:
 	world.player.face(_foe.global_position - world.player.global_position)
-	world.player.attack_ready = true
-	world.player.attack()
+	world.player.swing.attack_ready = true
+	world.player.swing.attack()
 	_foe.take_hit(STAGED_BLOW, world.player.global_position, null, crit)
 
 

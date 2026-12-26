@@ -93,7 +93,7 @@ func test_no_strip_both_flies_and_lands() -> void:
 ## turned a quarter to fly right, then goes back to the pool.
 func test_a_bolt_lands_in_the_blows_time() -> void:
 	assert_true(SkillFx.FLIGHT <= Juice.FLASH_SECONDS, "a skill's bolt lands while its foe still flashes from the blow")
-	assert_gt(int(preload("res://scripts/player.gd").STRIKE_FRAMES["bow"][0]), 0, "the bow has a frame to fly its arrow in")
+	assert_gt(int(PlayerSwing.STRIKE_FRAMES["bow"][0]), 0, "the bow has a frame to fly its arrow in")
 	var fx: SkillFx = add_child_autofree(SkillFx.new())
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = SpriteFrames.new()

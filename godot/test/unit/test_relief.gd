@@ -146,8 +146,8 @@ func test_dress_leaves_the_characters() -> void:
 	assert_true(Relief.on_character(icon))
 	assert_false(Relief.on_character(root))
 	root.free()
-	var code := FileAccess.get_file_as_string("res://scripts/player.gd")
-	assert_string_contains(code.substr(code.find("func _ghost()")), "ghost.use_parent_material = true", "the dodge's ghost, added among the actors")
+	var code := FileAccess.get_file_as_string("res://scripts/player_drawing.gd")
+	assert_string_contains(code.substr(code.find("func leave_ghost()")), "ghost.use_parent_material = true", "the dodge's ghost, added among the actors")
 
 
 ## Whatever the town draws with no material of its own wears the relief's,

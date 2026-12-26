@@ -53,8 +53,8 @@ func heal_hero(amount: int) -> int:
 
 
 ## The rest ticks that fill an empty hero's mana or energy, whatever the
-## level: twelve seconds of them (Player.REST_TICK). At a twentieth a tick a
-## mage stood 35 seconds between two fights.
+## level: twelve seconds of them (PlayerHealth.REST_TICK). At a twentieth a
+## tick a mage stood 35 seconds between two fights.
 const REST_TICKS := 6
 
 

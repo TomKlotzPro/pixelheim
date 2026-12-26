@@ -809,7 +809,7 @@ func _keep_off(to_player: Vector2, delta: float) -> void:
 
 
 ## Its move for the tick. A hero rolling through it is no body to it
-## (PIX-596): the hero's slide passes through it (player.gd's _slide), and
+## (PIX-596): the hero's slide passes through it (PlayerMoves._slide), and
 ## its own then pushed it out of the hero's body, tick after tick, the way
 ## the roll went - an orc standing idle was carried two cells ahead.
 func _move() -> void:
@@ -1040,7 +1040,7 @@ func _hunts_wagon() -> bool:
 func _bite(to_player: Vector2) -> void:
 	var bitten := target()
 	if not _at_quarry and bitten == world.player:
-		(world.player as Player).judge_roll(bites_at)
+		(world.player as Player).health.judge_roll(bites_at)
 	if to_player.length() > bite_lands(to_player):
 		if trick != null:
 			trick.bit(false)
