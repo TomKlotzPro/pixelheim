@@ -505,20 +505,6 @@ static func tab(chosen: bool, padding := 6) -> StyleBoxTexture:
 	return style
 
 
-## A button that is a tab (the pack's, the counter's): lit under the mouse,
-## dimmed when it can't be chosen (PIX-388: it fell back to the button's dark
-## plank).
-static func tab_button(button: Button, chosen: bool) -> void:
-	focus(button, chosen)
-	button.add_theme_stylebox_override("normal", tab(chosen))
-	for state: String in ["hover", "pressed"]:
-		button.add_theme_stylebox_override(state, tab(true))
-		button.add_theme_color_override("font_%s_color" % state, plank_ink(true))
-	var dimmed := tab(false)
-	dimmed.modulate_color = Color(1, 1, 1, 0.55)
-	button.add_theme_stylebox_override("disabled", dimmed)
-
-
 ## A key's small cap on a frame's edge (PIX-388): a skill's key over its
 ## stamp, a tab's count. 20 tall whatever it says, its words, whose line is
 ## taller than their letters, on the face.
@@ -547,25 +533,6 @@ static func tag_text(node: Panel, text: String) -> void:
 	var words := node.get_node("words") as Label
 	words.text = text
 	node.custom_minimum_size = Vector2(ceilf(maxf(22.0, words.get_minimum_size().x + 10.0) / 2.0) * 2.0, 22.0)
-
-
-## One of Shade's 16 px icons at 2x in a row too low for it (PIX-442): a
-## square of `room` the row's height keeps to, the icon over the row's
-## padding; the room empty for a row with none, so names keep one edge.
-static func row_icon(texture: Texture2D, room := 24.0) -> Control:
-	var cell := Control.new()
-	cell.custom_minimum_size = Vector2(room, room)
-	cell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var art := TextureRect.new()
-	art.texture = texture
-	art.size = Vector2(32, 32)
-	art.position = (Vector2(room, room) - art.size) / 2.0
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cell.add_child(art)
-	return cell
 
 
 ## A slot that holds an icon (PIX-385: what's worn): a stamp, its ground and
@@ -1045,24 +1012,6 @@ static func arrow() -> TextureRect:
 		_frames["arrow"] = _texture(art)
 	var node := TextureRect.new()
 	node.texture = _frames["arrow"]
-	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return node
-
-
-## A number's way against what's worn (PIX-336): a small arrow, up in
-## GAIN's green, down in LAMP's red, outlined like the page's arrow.
-static func trend(up: bool) -> TextureRect:
-	var key := "trend_up" if up else "trend_down"
-	if not _frames.has(key):
-		var art := Image.create(7, 5, false, Image.FORMAT_RGBA8)
-		art.fill(Color(0, 0, 0, 0))
-		for row in 4:
-			for x in range(row, 7 - row):
-				art.set_pixel(x, 4 - row if up else row, (GAIN if up else LAMP) if row < 3 and x > row and x < 6 - row else NIGHT)
-		_frames[key] = _texture(art)
-	var node := TextureRect.new()
-	node.texture = _frames[key]
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return node

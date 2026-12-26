@@ -109,7 +109,7 @@ func step_turning() -> void:
 	await _turning()
 
 
-## `lookbook [perf] [film] [--only NAME] [--out DIR] [--looks a,b]`: the
+## `lookbook [perf] [film] [--only NAME] [--half 1] [--out DIR] [--looks a,b]`: the
 ## look book (PIX-220), every staged scene saved and on one sheet, in each
 ## of the app's looks named (PIX-227); tools/lookbook.sh runs it.
 func step_lookbook() -> void:
@@ -120,6 +120,7 @@ func step_lookbook() -> void:
 	# would stop the hero's animations for the whole book.
 	book.with_motion = flags.has("film")
 	book.only = flags.list("--only")
+	book.half = int(flags.value("--half", "0"))
 	book.looks = Lookbook.looks_from(flags)
 	book.out_dir = flags.value("--out", book.out_dir)
 	world.add_child(book)

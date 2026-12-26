@@ -77,26 +77,6 @@ static func view(page: Dictionary, big: bool, stamped: bool) -> TextureRect:
 	return node
 
 
-## The cancellation's three wavy lines, in the page's ink, beside a big
-## stamp.
-static func waves_view(page: Dictionary) -> TextureRect:
-	var key := "waves:%s" % page.get("place", "")
-	if not _made.has(key):
-		var art := Image.create(40, 22, false, Image.FORMAT_RGBA8)
-		art.fill(Color(0, 0, 0, 0))
-		var ink := ink_of(page)
-		for line in 3:
-			for x in 40:
-				var y := 4 + line * 7 + roundi(1.6 * sin(TAU * x / 13.0))
-				_dab(art, Vector2i(x, y), ink, String(page.get("place", "")))
-		_made[key] = _blown_up(art)
-	var node := TextureRect.new()
-	node.texture = _made[key]
-	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return node
-
-
 static func texture(page: Dictionary, big: bool, stamped: bool) -> ImageTexture:
 	var key := "%s:%s:%s" % [page.get("place", ""), big, stamped]
 	if not _made.has(key):

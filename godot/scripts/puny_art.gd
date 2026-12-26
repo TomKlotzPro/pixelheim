@@ -233,15 +233,6 @@ static func rises(sheet: SpriteFrames, anim: String) -> PackedInt32Array:
 	return out
 
 
-## The speed_scale for a walk crossing a screen outside the world at `pace`
-## px a second, drawn at `scale`: a figure on the title or the rank-up steps
-## with the ground it covers too (within Gait's limits).
-static func walk_speed_scale(spec: Dictionary, pace: float, scale := 1.0) -> float:
-	var walk := walk_of(spec)
-	var fps := clampf(pace / (float(walk["stride"]) * scale), Gait.MIN_FPS, Gait.MAX_FPS)
-	return fps / float(walk["fps"])
-
-
 ## The animation to play for `anim` facing `dir`, falling back to walking and
 ## idling when a sheet doesn't draw that action.
 static func pick(sheet: SpriteFrames, anim: String, dir: String) -> String:

@@ -25073,14 +25073,6 @@ msgid "Music"
 msgstr "Musique"
 
 #: scripts/state/ailments.gd
-msgid "Poison"
-msgstr "Le poison"
-
-#: scripts/state/ailments.gd
-msgid "The burn"
-msgstr "La brûlure"
-
-#: scripts/state/ailments.gd
 msgid "You are burning!"
 msgstr "Vous brûlez !"
 
