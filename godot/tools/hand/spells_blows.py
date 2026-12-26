@@ -223,7 +223,7 @@ def slash(cel, i):
         tail, head, wide = at(i, (.04, .86, 5.4), (0, 1, 6.6), (.26, 1.02, 4.6), (.46, 1.05, 3.2))
         stroke(cel, path, tail, head, wide, STEEL)
     else:
-        slivers(cel, path, (i - 3) / 4, ((.4, .09, 2.4), (.66, .15, 3.4), (.93, .08, 3)), at(i - 4, STEEL[1:], STEEL[2:3]))
+        slivers(cel, path, (i - 3) / 4, ((.4, .09, 2.4), (.66, .15, 3.4), (.88, .08, 3)), at(i - 4, STEEL[1:], STEEL[2:3]))
 
 
 def cleave(cel, i):
@@ -240,20 +240,20 @@ def cleave(cel, i):
 
 def crude_slash(cel, i):
     """An axe's: short, thick, chipped all along its back. It bites the ground, which spits fire and sparks the way it fell."""
-    path = arc(10, 16, 21, 24, -56, 64)
-    chipped = ((.3, .06, .7), (.52, .09, .5), (.72, .05, .7))
+    path = arc(10, 20, 21, 24, -56, 64)
     if i < 3:
         tail, head, wide = at(i, (.08, 1, 9), (0, 1, 12), (.22, 1, 9))
+        chipped = ((.3, .06, .7), (.52, .09, .5), (.72, .05, .7))
         stroke(cel, path, tail, head, wide, RAW, peak=.7, notches=chipped, blunt=.62, bands=(.42, .56, .74, .9))
     elif i < 7:
         k = (i - 2) / 5
-        for where, half, w in ((.2, .08, 5), (.41, .1, 8), (.62, .09, 9), (.86, .1, 9)):
-            stroke(cel, path, where - half * (1 - k) + .05 * k, where + half * (1 - k) + .05 * k, w * (1 - k),
-                   at(i - 3, RAW[1:], RAW[2:], RAW[2:], RAW[3:]), out=2 * k, blunt=.5)
-    spilt(cel, i - 1, 6, ((22, 1, 6, 6, 0), (22, 34, 2.4, 3.6, 1)), 43, RAW)
-    spilt(cel, i - 1, 3, ((19, 6, 14, 5, 0), (12, 3, 9, 3, 1)), 43, RAW[:4])
+        for where, half, w in ((.14, .1, 4), (.4, .1, 7), (.62, .08, 6), (.87, .11, 8)):  # it breaks where it was chipped
+            where, half = where + .1 * k, half * (1 - .6 * k)
+            stroke(cel, path, where - half, where + half, w * (1 - k) ** 1.4, at(i - 3, RAW[1:], RAW[2:], RAW[2:], RAW[3:]), out=2 * k, cool=0, blunt=.6)
+    spilt(cel, i - 1, 6, ((22, 1, 6, 6, 0), (22, 34, 2.4, 3.6, 1)), 47, RAW[1:])
+    spilt(cel, i - 1, 3, ((19, 6, 14, 5, 0), (12, 3, 9, 3, 1)), 47, RAW[1:4])
     if i > 1:
-        sparks(cel, 18, 38, (i - 1) / 7, ((-164, 18, 5), (-138, 20, 4), (-112, 15, 4), (-30, 15, 4)), at(i - 2, RAW[:3], RAW[1:3], RAW[1:3], RAW[2:]), falls=8)
+        sparks(cel, 18, 42, (i - 1) / 7, ((-164, 18, 5), (-138, 20, 4), (-112, 15, 4), (-30, 15, 4)), at(i - 2, RAW[:3], RAW[1:3], RAW[1:3], RAW[2:]), falls=8)
 
 
 def quad_slash(cel, i):
@@ -432,7 +432,7 @@ SPELLS = {
     'impact': {'frames': reel(3, 24, 24, impact), 'fps': 16, 'glow': False, 'at': [8, 14]},
     'slash': {'frames': reel(8, 32, 32, slash), 'fps': 18, 'glow': False, 'at': [17, 17]},
     'cleave': {'frames': reel(8, 48, 32, cleave), 'fps': 18, 'glow': False, 'at': [24, 19]},
-    'crude_slash': {'frames': reel(8, 40, 48, crude_slash), 'fps': 17, 'glow': False, 'at': [21, 29]},
+    'crude_slash': {'frames': reel(8, 40, 48, crude_slash), 'fps': 17, 'glow': False, 'at': [21, 33]},
     'quad_slash': {'frames': reel(11, 32, 32, quad_slash), 'fps': 20, 'glow': False},
     'punch': {'frames': reel(6, 32, 32, punch), 'fps': 18, 'glow': False, 'at': [15, 16]},
     'backstab': {'frames': reel(7, 32, 32, backstab), 'fps': 18, 'glow': False},
