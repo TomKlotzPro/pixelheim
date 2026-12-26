@@ -252,7 +252,7 @@ func test_the_next_line_reads_through_chapter_four() -> void:
 	assert_eq(lead["map_id"], "keep", "to his table")
 	assert_true(Letters.reading_rect(Letters.reading("hale_order_book")).has_point(lead["cell"]))
 	state.mark_seen("hale_order_book")
-	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Read Maren's letter to the Hollow Captain")
+	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Best the Hollow Captain in his hall")
 	lead = Bearing.main(state.progression, state.settlement, state.pack.items)
 	assert_eq([lead["map_id"], lead["cell"]], ["cellars_hall", Hunts.lair(Hunts.named("hollow_captain"))], "three floors down")
 	# The arrow on each floor points at the way on down.

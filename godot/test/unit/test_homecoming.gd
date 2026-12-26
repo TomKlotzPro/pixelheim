@@ -177,6 +177,7 @@ func test_the_city_is_the_age_after_the_night_of_bells() -> void:
 	# City stands open on the board.
 	state.settlement.projects.assign(Town.projects_through(2) + ["slate_hall", "moss_cottage"])
 	state.questing.bells_dawn()
+	state.questing.bells_day()
 	assert_false(_city_blocked(), "the dragon freed")
 	assert_eq(state.settlement.town_tier, 3)
 	assert_has(state.reveals, "opens:4", "the tour ends at the board: a City now")

@@ -120,7 +120,8 @@ func build(view: MapView, slices: Slicer) -> void:
 		slices.add("bench", func() -> void:
 			# He sits on its left half, the other kept for company.
 			var bench := WorldArt.sprite("things", "bench_wide")
-			bench.position = MapView.center(Homecoming.bench()) + Vector2(TILE / 2.0, 6)
+			bench.position = MapView.center(Homecoming.bench()) + Vector2(TILE / 2.0, -1)
+			bench.offset.y += 5
 			bench.material = MapLayer.see_through_material()
 			bench.add_to_group("decor")
 			view.actors.add_child(bench)

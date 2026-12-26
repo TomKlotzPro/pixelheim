@@ -1063,11 +1063,11 @@ func _actor(step: Dictionary) -> void:
 	if named != "" and cast.has(named) and is_instance_valid(cast[named]):
 		if _placed:
 			# In a place the actor is stood anew as this step says, what it
-			# was kept: Fafnyr, lying on the square, takes off.
+			# was kept but what it says anew: Fafnyr, his collar off, takes off.
 			var was: Node = cast[named]
 			var again: Dictionary = (was.get_meta("step") as Dictionary).merged(step, true)
 			was.queue_free()
-			_stand(again, was.get_meta("spec"))
+			_stand(again, look_of(step) if step.has("sheet") else was.get_meta("spec"))
 			return
 		_direct(cast[named], step)
 		return
