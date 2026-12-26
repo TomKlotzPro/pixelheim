@@ -244,9 +244,9 @@ func test_the_map_grows_a_new_days_patches_while_the_hero_is_there() -> void:
 	view.plan(map.spawn)
 	var first := view.patches.duplicate()
 	assert_eq_deep(first, Gathering.patches_on(view.patch_decks, 5, map.id))
-	assert_false(view.deal_patches(5), "dealt already")
+	assert_false(PatchesLayer.deal_patches(view, 5), "dealt already")
 	GameState.world.steps = 6 * DAY + 1.0
-	assert_true(view.deal_patches(Gathering.day_of(GameState.world.steps)), "a new day")
+	assert_true(PatchesLayer.deal_patches(view, Gathering.day_of(GameState.world.steps)), "a new day")
 	assert_eq(view.patch_day, 6)
 	assert_eq_deep(view.patches, Gathering.patches_on(view.patch_decks, 6, map.id))
 	for cell: Vector2i in first:

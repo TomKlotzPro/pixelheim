@@ -65,12 +65,6 @@ static func see_through_material() -> ShaderMaterial:
 	return _see_through
 
 
-## How each kind of thing moves in the wind (shaders/sway.gdshader's
-## uniforms, PIX-521): a reed bed from its foot, see-through round the hero
-## as before. Our own things' cloth and nets are their pictures' own to say
-## (sway_thing), a tent's flaps too (TentArt.pitch).
-const SWAY_REEDS := {"see": true, "reach": 2.0, "span": 20.0}
-
 ## One of our own things' cloth in the wind, by its `sway` boxes: hung from the
 ## top of each (a third box and more go with the second), and seen through
 ## round a hero behind it - but for a garland's: a string and a few flags hide
@@ -92,11 +86,10 @@ static func sway_thing(item: CanvasItem, art: String, lit := false) -> void:
 
 static var _sways := {}
 
-## `sprite` moved by the world's wind as `look` says (SWAY_*; PIX-521,
-## shaders/sway.gdshader): its rows sheared in whole pixels from where it is
-## held, still with Reduce motion. One material a look. A reed bed is made
-## see-through first (`see_through`), which puts its origin on its foot. What
-## shines of a cloth at night moves with it (`lit`: the dark doesn't touch it).
+## `sprite` moved by the world's wind as `look` says (shaders/sway.gdshader's
+## uniforms, PIX-521): its rows sheared in whole pixels from where it is held,
+## still with Reduce motion. One material a look. What shines of a cloth at
+## night moves with it (`lit`: the dark doesn't touch it).
 static func sway(sprite: CanvasItem, look: Dictionary) -> void:
 	if not _sways.has(look):
 		var made := ShaderMaterial.new()

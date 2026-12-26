@@ -319,7 +319,7 @@ func take_post() -> void:
 		return
 	Sound.play("post_taken")
 	world.messages.flash(said)
-	world.view.show_post_box()
+	PatchesLayer.show_post_box(world.view)
 
 
 ## What the hero's hands meet on a cell: the furniture drawn over it (a
@@ -886,7 +886,7 @@ func _carry_water(water: Dictionary) -> void:
 		world.messages.flash(String(fires["empty"]))
 		return
 	prologue_bucket = false
-	world.view.douse_ruin(ruin)
+	CampsLayer.douse_ruin(world.view, ruin)
 	Sound.play("douse")
 	world.messages.flash(GameState.questing.prologue_douse(ruin))
 	if GameState.progression.prologue == Prologue.EMBERS:
@@ -1012,7 +1012,7 @@ func _gather_at(cell: Vector2i, over := WorldFx.OVER_HERO) -> void:
 	Sound.play(Sound.gather_for(String(patch["item"])))
 	world.messages.log_lines(picked["lines"])
 	world.fx.show_gains(picked["gains"], MapView.center(cell) + over)
-	world.view.refresh_patches()
+	PatchesLayer.refresh_patches(world.view)
 
 
 ## Treasure underfoot (a glint on the road, herbs): picked up, and what it

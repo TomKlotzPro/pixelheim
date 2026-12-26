@@ -128,7 +128,7 @@ func set_out() -> void:
 		var roofs := Bells.roofs()
 		for i in roofs.size():
 			if i not in doused:
-				_fires[i] = world.view.burn(roofs[i])
+				_fires[i] = CampsLayer.burn(world.view, roofs[i])
 		_spawn_embers()
 	elif beat() == Bells.HOLD:
 		_land()
@@ -195,7 +195,7 @@ func _embers_come() -> void:
 	embers_left = Bells.ember_cells().size()
 	var roofs := Bells.roofs()
 	for i in roofs.size():
-		_fires[i] = world.view.burn(roofs[i])
+		_fires[i] = CampsLayer.burn(world.view, roofs[i])
 	_spawn_embers()
 	world.camera_rig.shake(4.0, 0.5)
 	world.messages.log_lines([String(Bells.embers()["come"])])
@@ -247,7 +247,7 @@ func _douse(roof: int) -> void:
 	doused.append(roof)
 	GameState.mark_dirty()
 	if _fires.has(roof):
-		world.view.douse(int(_fires[roof]))
+		CampsLayer.douse(world.view, int(_fires[roof]))
 	Sound.play("douse")
 	var fires: Dictionary = Bells.data()["fires"]
 	var all := Bells.roofs().size()
@@ -642,7 +642,7 @@ func is_lit(cell: Vector2i) -> bool:
 func _pitch_tent() -> void:
 	var tent := Bells.job("heal", GameState.settlement.settlers, GameState.town_tier())
 	if not tent.is_empty() and tent.has("tent"):
-		world.view.pitch_tent(Bells.cell(tent["tent"]))
+		CampsLayer.pitch_tent(world.view, Bells.cell(tent["tent"]))
 
 
 ## The Next line tonight.

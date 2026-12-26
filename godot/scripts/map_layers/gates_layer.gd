@@ -40,7 +40,7 @@ static func _plan_gates(view: MapView) -> void:
 			view.data.covered[cell] = true
 	view.patches = {}
 	view.patch_day = -1
-	view.deal_patches(Gathering.day_of(GameState.world.steps))
+	PatchesLayer.deal_patches(view, Gathering.day_of(GameState.world.steps))
 
 
 ## The gates, the ways in and the workings, drawn.

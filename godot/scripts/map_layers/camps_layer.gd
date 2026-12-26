@@ -901,7 +901,7 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		ShadowsLayer.cast_art(view, thing, Vector2(cell * TILE) + Vector2(TILE * (1 - HamletArt.cells_wide(thing)) / 2.0 + STEPS[thing], TILE))
 		if piece["kind"] == "post":
 			view.post_box = PatchesLayer.add_post(root, at)
-			view.show_post_box()
+			PatchesLayer.show_post_box(view)
 		return
 	if piece["kind"] == "desk":
 		var desk := WorldArt.sprite("furniture", "desk_counting")

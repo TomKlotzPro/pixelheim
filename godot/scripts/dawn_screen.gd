@@ -155,7 +155,7 @@ func _fires() -> void:
 		return _fire_at(a).distance_to(start) < _fire_at(b).distance_to(start))
 	for n in order.size():
 		var index: int = order[n]
-		_flow.tween_callback(func() -> void: world.view.douse(index, 0.2 if still else 1.4)) \
+		_flow.tween_callback(func() -> void: CampsLayer.douse(world.view, index, 0.2 if still else 1.4)) \
 			.set_delay(0.4 + (FIRES_SECONDS - 1.2) * n / maxf(1.0, order.size() - 1))
 	var sky: ColorRect = world.hud.sky_overlay
 	_flow.tween_property(sky, "color", DAWN_GREY, FIRES_SECONDS)
@@ -367,7 +367,7 @@ func jump_to(beat: int) -> void:
 	if _flow != null:
 		_flow.kill()
 	for i in world.view.fires.size():
-		world.view.douse(i, 0.01)
+		CampsLayer.douse(world.view, i, 0.01)
 	_black.color.a = 0.0
 	_place_everyone()
 	_phase = "talk"

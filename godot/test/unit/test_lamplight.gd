@@ -291,7 +291,7 @@ func test_a_garlands_lanterns_go_with_the_street_lamps() -> void:
 	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
 	GameState.world.steps = 0.25 * DayNight.DAY_CYCLE_STEPS
 	var view := _view(MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1))
-	view.pitch_tent(Bells.cell(Bells.job("heal", ["settler_iva"], Town.MAX_TIER)["tent"]))
+	CampsLayer.pitch_tent(view, Bells.cell(Bells.job("heal", ["settler_iva"], Town.MAX_TIER)["tent"]))
 	var tent := view.hut_glows.filter(func(glow: Node2D) -> bool: return not glow.has_meta("candle"))
 	assert_gt(tent.size(), 0, "Iva's tent glows")
 	var lit := func(night: bool) -> int:

@@ -481,8 +481,8 @@ static func crowns_on(plane: Vector2i) -> bool:
 ## line, the tile's trees cut along it, a block of them in a rectangle. From
 ## the pad's half cell past its last (the pad of the map nearest it) the woods
 ## come in over it, a cell or two more by turns along that edge, never the
-## same three cells on end (WOODED_IN), and end on small trees in front
-## (MapView._edges). Read from the plane alone, so every map's pad over the
+## same three cells on end (WOODED_IN), and end on small trees in front.
+## Read from the plane alone, so every map's pad over the
 ## cell agrees; never over water, nor over that map's rock, crowned as it
 ## crowns it (PIX-691: its rim's lip crowned here and stood in for, which it
 ## drawn leaves bare, and by the ridge between two maps crowned with nothing

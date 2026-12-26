@@ -271,7 +271,7 @@ func test_a_fire_put_out_goes_and_its_ruin_smoulders() -> void:
 	var view: MapView = root.get_meta("view")
 	var parts := _parts(root)
 	var before: int = parts["flames"].size()
-	view.douse_ruin(0, 0.01)
+	CampsLayer.douse_ruin(view, 0, 0.01)
 	await wait_seconds(0.2)
 	var after := _parts(root)
 	assert_lt(after["flames"].size(), before, "its flames gone")

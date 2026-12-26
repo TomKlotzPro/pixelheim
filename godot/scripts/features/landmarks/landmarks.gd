@@ -306,7 +306,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 	# under one (PatchesLayer.deal_patches).
 	slices.add("plan_landmark_patches", func() -> void:
 		view.patch_day = -1
-		view.deal_patches(Gathering.day_of(GameState.world.steps)))
+		PatchesLayer.deal_patches(view, Gathering.day_of(GameState.world.steps)))
 
 
 static func _drawn(cells: Dictionary, tile: String) -> Dictionary:

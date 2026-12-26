@@ -176,7 +176,7 @@ func test_the_view_lays_them_and_says_so() -> void:
 		assert_false(view.solid_scatter.has(cell), "%s: no bush under it" % cell)
 	var drawn := _cells(view.get_meta("landmarks"))
 	for day in 30:
-		view.deal_patches(day)
+		PatchesLayer.deal_patches(view, day)
 		assert_eq(view.patches.size(), Gathering.patches_on(KeptGround.decks(map), day, "saltmere").size(), "day %d's patches all grow" % day)
 		for cell: Vector2i in view.patches:
 			assert_false(cell in drawn, "day %d's at %s clear of them" % [day, cell])

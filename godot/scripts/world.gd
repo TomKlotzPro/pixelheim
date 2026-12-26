@@ -327,9 +327,9 @@ func _process(delta: float) -> void:
 	if respawn_check <= 0:
 		respawn_check = 1.0
 		foes.keep_hours()
-		view.refresh_patches()
+		PatchesLayer.refresh_patches(view)
 		# The post box's pennant goes up with the morning's post (PIX-320).
-		view.show_post_box()
+		PatchesLayer.show_post_box(view)
 		folk.keep_hours()
 		hud.hint_boards()
 		for feature in Features.all():

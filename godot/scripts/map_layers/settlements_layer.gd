@@ -346,7 +346,7 @@ static func _decor_routes(view: MapView) -> void:
 				"door": cell, "name": Routes.fork_name(piece["fork"], GameState.post),
 				"about": Routes.fork_about(piece["fork"], GameState.post), "node": null, "over": HamletArt.size("signpost").y - TILE + 4,
 			})
-	view.show_post_box()
+	PatchesLayer.show_post_box(view)
 
 
 ## A waystation's ember lamp (PIX-322): a shard of the mountain's warmth in

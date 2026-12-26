@@ -123,7 +123,7 @@ func _process(delta: float) -> void:
 			for id: String in drawn:
 				if drawn[id]["state"] == "ready":
 					drawn[id]["view"].set_night(DayNight.is_night(GameState.world.steps))
-					drawn[id]["view"].refresh_patches()
+					PatchesLayer.refresh_patches(drawn[id]["view"])
 	_work()
 
 
