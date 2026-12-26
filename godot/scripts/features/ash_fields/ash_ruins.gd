@@ -314,7 +314,10 @@ static func _draw(view: MapView, piece: Dictionary, home := false) -> void:
 			if mended:
 				WoodsLayer.add_wood(view, YOUNG[piece["variant"]], at)
 			else:
-				var dead := _put(view, DEAD % piece["look"] + (GREEN if piece.get("in_leaf", false) else ""), at, view.actors)
+				# In leaf again, it moves in the wind again.
+				var in_leaf: bool = piece.get("in_leaf", false)
+				var dead := _put(view, DEAD % piece["look"] + (GREEN if in_leaf else ""), at, view.actors)
+				dead.material = Woods.material("" if in_leaf else "still")
 				dead.set_meta("trunk", Woods.TRUNK)
 				var size := dead.texture.get_size() * WoodsLayer.CROWN_SHADOW
 				cast(view, at, size.x, size.y)
