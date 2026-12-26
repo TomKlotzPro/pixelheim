@@ -1,6 +1,6 @@
 # Our hand: how anything in the world is drawn
 
-Read this before drawing, redrawing or adding a picture of the world. `art.md` says which script paints what, and how the game stands and lights it; this page is the hand itself. A player must believe one person drew it all.
+Read this before drawing, redrawing or adding a picture of the world. `art.md` says which script paints what and how the game stands it, `land.md` how it is lit; this page is the hand itself. A player must believe one person drew it all.
 
 **The look to hold is `target/day.png` and `target/night.png`**, in this folder: look at them at 3x before starting, and set your piece beside them after.
 

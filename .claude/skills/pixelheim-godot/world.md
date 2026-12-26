@@ -2,7 +2,7 @@
 
 Read before touching a map, a data table, a way between places, a foe, loot, a shop, a quest, the night, the weather, a dungeon, the village's growth or the Post.
 
-How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are `story.md`. What a frame or a door may cost is `perf.md`.
+How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and endings are `story.md`. What a frame or a door may cost is `perf.md`.
 
 ## The tables
 
@@ -147,7 +147,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Never use `hash("name:%d" % day)` as the throw: from one day to the next it moves by one, and deals the same for weeks. Hash an array, `hash([SEED, day])`, or seed a `RandomNumberGenerator`.
 - A pack of the night is a `spawns` row with `"hours": "night"`. It is stronger and pays better (`packs.night`), and never rises inside a lit lamp's ring (`Lamps.keeps_off`).
 - An event is a feature whose `every_second` watches the day or the hour: `features/lantern_night/` and `features/market_day/` show how. If it begins with the hero in the village, draw it again with `Passage.REDRAW`. None falls on the story's two nights.
-- The showers and the storms are worked out from the steps as well (`Weather`). Adding an air, and the limit on lightning, are in `art.md`.
+- The showers and the storms are worked out from the steps as well (`Weather`). Adding an air, and the limit on lightning, are in `land.md`.
 - Lamps, windows, sparrows and the herd follow `Weather.lamps_lit`: the night, or a storm where it rains.
 - To see an hour: `--day 3`, `--hour 21:30`, `dusk`, `night`, `storm`. A shower: `--day 4 --hour 09:25`.
 

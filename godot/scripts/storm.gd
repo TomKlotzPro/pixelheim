@@ -114,7 +114,7 @@ func _ready() -> void:
 	# In a shadow none of the bolt's light is left: the sky's is.
 	bolt.shadow_color = Color(0, 0, 0, 0)
 	# On the floor alone, from what stands and from the folk's feet, as the
-	# lamps' shadows are (art.md, PIX-490); never from a hole's outline.
+	# lamps' shadows are (land.md, PIX-490); never from a hole's outline.
 	bolt.shadow_item_cull_mask = NightShadows.SKY
 	world.add_child(bolt)
 	wild = not HarnessFlags.given().has("--strike")

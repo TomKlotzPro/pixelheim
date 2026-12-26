@@ -105,7 +105,8 @@ Any change a player sees also needs:
 - `verify.md`: checks, CI, the harness and its flags, flows, report fields, the look book.
 - `ui.md`: any menu, the HUD, type, lists, input, sound.
 - `hand.md`: before drawing or redrawing any picture.
-- `art.md`: icons, houses, rooms, props, the ground, light, shaders, walks, the camera.
+- `art.md`: icons, houses, rooms, props, people, beasts, faces, walks, the camera.
+- `land.md`: the ground, roads, woods, water, weather, light, shadows, particles, shaders.
 - `world.md`: maps, doors, foes and their brains, great foes, balance, the hero's skills, loot, shops, quests, night, weather, dungeons, the village's growth, the Post.
 - `story.md`: scenes, letters, the two story nights, the regions' chapters.
 - `perf.md`: what a frame, a door, a save and a boot may cost, and how to measure it.

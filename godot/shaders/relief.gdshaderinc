@@ -211,7 +211,7 @@ vec3 relief_domed(vec4 c, vec4 l, vec4 r, vec4 u, vec4 d, vec3 la, vec3 ra, vec3
 }
 
 // TEXTURE is read here, in the fragment() the macro is written in, never in a
-// function of our own (art.md). `keep` as relief_texel's.
+// function of our own (land.md). `keep` as relief_texel's.
 #define RELIEF_TAP(dx, dy, keep) texelFetch(TEXTURE, relief_texel(UV, TEXTURE_PIXEL_SIZE, REGION_RECT, vec2(dx, dy), keep), 0)
 #define RELIEF_H(dx, dy, keep) relief_h(RELIEF_TAP(dx, dy, keep))
 #define RELIEF_RUN(dx, dy, keep) vec3(RELIEF_H(dx, dy, keep), RELIEF_H(2.0 * (dx), 2.0 * (dy), keep), RELIEF_H(3.0 * (dx), 3.0 * (dy), keep))
