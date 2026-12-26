@@ -10601,6 +10601,10 @@ msgid "Beasts"
 msgstr "Bêtes"
 
 #: assets/data/combat.json
+msgid "Behind it: a miner's lamp of solid gold."
+msgstr "Derrière elle : une lampe de mineur en or massif."
+
+#: assets/data/combat.json
 msgid "Berserk costs only 4 HP."
 msgstr "Furie ne coûte que 4 PV."
 
@@ -10929,6 +10933,10 @@ msgid "Fleet Foot"
 msgstr "Pied léger"
 
 #: assets/data/combat.json
+msgid "Folded under its robe: the banner of a grey tower."
+msgstr "Pliée sous sa robe : la bannière d'une tour grise."
+
+#: assets/data/combat.json
 msgid "Foresight"
 msgstr "Prescience"
 
@@ -11139,6 +11147,10 @@ msgstr "Œil du chasseur"
 #: assets/data/combat.json
 msgid "Immovable"
 msgstr "Indéracinable"
+
+#: assets/data/combat.json
+msgid "In its cold furnace: a silver sled bell."
+msgstr "Dans son fourneau froid : une clochette de traîneau en argent."
 
 #: assets/data/combat.json
 msgid "Inferno"
@@ -11691,6 +11703,10 @@ msgstr "Les ombres portent plainte. +6 DEF, +12 % de critique, inébranlable."
 #: assets/data/combat.json
 msgid "Shatter"
 msgstr "Éclatement"
+
+#: assets/data/combat.json
+msgid "She was sitting on a silver cup with a fish on it."
+msgstr "Elle couvait une coupe d'argent ornée d'un poisson."
 
 #: assets/data/combat.json
 msgid "Shieldbreaker"
@@ -26191,6 +26207,10 @@ msgstr "%s n'est plus."
 #: scripts/world_foes.gd
 msgid "Boss slayer: +%d%% damage for %d minutes."
 msgstr "Tueur de boss : +%d %% de dégâts pendant %d minutes."
+
+#: scripts/world_foes.gd
+msgid "Fafnyr will send it up with the morning's post."
+msgstr "Fafnyr l'enverra là-haut avec le courrier du matin."
 
 #: scripts/world_foes.gd
 msgid "Pack scattered: another comes after a long walk or a night's rest."

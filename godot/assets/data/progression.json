@@ -1963,7 +1963,7 @@
             "id": "vault_door",
             "when": {"kind": "seen", "sceneId": "vault_door"},
             "mapId": "mountain_road",
-            "at": [12, 3],
+            "at": [12, 5],
             "text": "See the door under the summit",
             "hint": "Not everything in the kings' hoard has corners: Fafnyr remembers a small brass lamp, the first off Pixelheim's own gate. The door is under the summit, at the top of the mountain road.",
             "elderHint": "The first lamp? My gran said it hung on the gate till the kings came for it. I thought she'd made it up. Up the road, courier, under the summit."

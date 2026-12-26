@@ -227,7 +227,7 @@
       "region": "vault",
       "wind": "deepwind",
       "entrance": {"x": 3, "y": 9},
-      "out": {"kind": "map", "mapId": "mountain_road", "x": 12, "y": 3},
+      "out": {"kind": "map", "mapId": "mountain_road", "x": 12, "y": 5},
       "opens": {"kind": "chapterDone", "chapter": 7},
       "barred": "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners.",
       "idea": {
@@ -236,7 +236,7 @@
         "pile": {"x": 46, "y": 9},
         "bed": {"x": 50, "y": 9},
         "things": [
-          {"icon": "hat", "x": 48, "y": 10},
+          {"icon": "ring", "x": 48, "y": 10},
           {"icon": "goblet", "x": 42, "y": 8},
           {"icon": "sceptre", "x": 50, "y": 8},
           {"icon": "plate", "x": 41, "y": 11},
@@ -345,7 +345,7 @@
         "x": 46,
         "y": 7,
         "look": "stair",
-        "to": {"kind": "map", "mapId": "mountain_road", "x": 12, "y": 3},
+        "to": {"kind": "map", "mapId": "mountain_road", "x": 12, "y": 5},
         "opened": "Behind the Hollow King's throne the bars on the old kings' own stair swing open: a straight way up, out of the door under the summit and into the mountain air.",
         "fell": "Where the Hollow King stood, the gold slides off an old stair: straight up to the door under the summit.",
         "sign": "Up to the mountain road"

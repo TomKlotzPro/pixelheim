@@ -111,6 +111,17 @@ func set_bounds(rect: Rect2, cut := true) -> void:
 	camera.reset_smoothing()
 
 
+## The bounds widened to a view of `at`, over the dark round a dungeon's
+## floor: the Bone Abbot, at the end of his hall, made his entrance in a
+## corner of the picture. They ease back in once the camera is the hero's.
+func look_past(at: Vector2) -> void:
+	var half := Touch.view_size(world) / 2.0 / camera.zoom.x
+	# From where the view stands, not from where its bounds hold it back.
+	camera.global_position = view_centre()
+	_held = _held.merge(Rect2(at - half, half * 2.0))
+	_hold()
+
+
 ## The limits for the bounds as they're held now, and the dock as it stands
 ## (it is laid out after the first map is entered, and its height in the
 ## world changes with the zoom).
@@ -343,12 +354,15 @@ func view_rect(margin := 0.0) -> Rect2:
 	if camera == null:
 		return Rect2()
 	var view := Touch.view_size(world)
-	var half := view / 2.0 / camera.zoom.x
-	# Where the camera stands, held inside the map as its limits hold it.
-	var center := Vector2(
+	return Rect2(view_centre() - view / 2.0 / camera.zoom.x, Vector2(view.x, view.y - (720.0 - dock_top())) / camera.zoom.x).grow(margin)
+
+
+## Where the camera stands, held inside the map as its limits hold it.
+func view_centre() -> Vector2:
+	var half := Touch.view_size(world) / 2.0 / camera.zoom.x
+	return Vector2(
 		held(camera.global_position.x, camera.limit_left, camera.limit_right, half.x),
 		held(camera.global_position.y, camera.limit_top, camera.limit_bottom, half.y))
-	return Rect2(center - half, Vector2(view.x, view.y - (720.0 - dock_top())) / camera.zoom.x).grow(margin)
 
 
 ## Where the camera's middle stands on one axis, `half` the view each way,

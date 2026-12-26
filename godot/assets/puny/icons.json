@@ -683,7 +683,7 @@
     "sceptre": "free/gold-weapons.png@5,10",
     "plate": "survival-rpg-icons/Armour/Metal-Shield-04.png",
     "chain": "jewelry-rpg-icons/Necklaces/Necklace-55.png",
-    "hat": "armour-rpg-icons/headgear.png@12,28"
+    "ring": "jewelry-rpg-icons/Rings/Ring-20.png"
   },
   "screens": {
     "inventory": "survival-rpg-icons/Tools/Backpack-05.png",

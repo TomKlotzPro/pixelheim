@@ -6352,6 +6352,7 @@
       "where": "the Kings' Strongroom, two floors down the Kings' Vault",
       "notice": "",
       "seen": "Grimshade peels itself off the wall!",
+      "fallen": "Behind it: a miner's lamp of solid gold.",
       "homecoming": "Grimshade is gone from the Kings' Strongroom. Odo swears the shadows in his cellar are smaller now."
     },
     "bone_abbot": {
@@ -6447,6 +6448,7 @@
       "where": "the Tombs of the Kings, three floors down the Kings' Vault",
       "notice": "",
       "seen": "The Bone Abbot raises its hand, and the floor answers.",
+      "fallen": "Folded under its robe: the banner of a grey tower.",
       "homecoming": "The Bone Abbot's congregation is dust, down among the stone kings. Brother Teo rang Greyhold's bell for you."
     },
     "hollowmother": {
@@ -6532,6 +6534,7 @@
       "where": "the foot of the Kings' Vault's stair, one floor under the summit",
       "notice": "",
       "seen": "Hollowmother unfolds, all limbs and hunger.",
+      "fallen": "She was sitting on a silver cup with a fish on it.",
       "homecoming": "Hollowmother is slain, down in the kings' vault. The children have stopped daring each other to look down the well."
     },
     "ironheart": {
@@ -6620,6 +6623,7 @@
       "where": "the Kings' Armoury, four floors down the Kings' Vault",
       "notice": "",
       "seen": "Ironheart's furnace roars open!",
+      "fallen": "In its cold furnace: a silver sled bell.",
       "homecoming": "Ironheart's furnace is cold. Hilda has hung its grips over her anvil and won't let anyone touch them."
     },
     "hollow_king": {

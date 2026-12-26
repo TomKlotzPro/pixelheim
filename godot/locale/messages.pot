@@ -10601,6 +10601,10 @@ msgid "Beasts"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Behind it: a miner's lamp of solid gold."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Berserk costs only 4 HP."
 msgstr ""
 
@@ -10929,6 +10933,10 @@ msgid "Fleet Foot"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Folded under its robe: the banner of a grey tower."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Foresight"
 msgstr ""
 
@@ -11138,6 +11146,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Immovable"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "In its cold furnace: a silver sled bell."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11690,6 +11702,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Shatter"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "She was sitting on a silver cup with a fish on it."
 msgstr ""
 
 #: assets/data/combat.json
@@ -26190,6 +26206,10 @@ msgstr ""
 
 #: scripts/world_foes.gd
 msgid "Boss slayer: +%d%% damage for %d minutes."
+msgstr ""
+
+#: scripts/world_foes.gd
+msgid "Fafnyr will send it up with the morning's post."
 msgstr ""
 
 #: scripts/world_foes.gd

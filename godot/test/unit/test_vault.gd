@@ -11,7 +11,7 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const STEPS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 const FLOORS := ["vault_1", "vault_2", "vault_3", "vault_4", "vault_5"]
 const GUARDIANS := ["hollowmother", "grimshade", "bone_abbot", "ironheart", "hollow_king"]
-const DOOR := Vector2i(12, 2)
+const DOOR := Vector2i(12, 4)
 
 var state: Node
 
@@ -98,8 +98,8 @@ func test_the_stairs_go_both_ways_and_the_first_leads_out() -> void:
 	var first := MapData.load_by_id("vault_1")
 	var stairs: Vector2i = Depths.plan("vault_1")["stairs"]
 	assert_eq(first.tile_at(stairs), "cave")
-	assert_eq(first.portals[stairs], {"kind": "map", "mapId": "mountain_road", "x": 12, "y": 3}, "the first floor's stair leads back out of the door")
-	assert_true(MapData.load_by_id("mountain_road").is_walkable(Vector2i(12, 3)), "onto the road below it")
+	assert_eq(first.portals[stairs], {"kind": "map", "mapId": "mountain_road", "x": 12, "y": 5}, "the first floor's stair leads back out of the door")
+	assert_true(MapData.load_by_id("mountain_road").is_walkable(Vector2i(12, 5)), "onto the road below it")
 
 
 func test_each_floor_is_harder_and_forges_deeper() -> void:

@@ -1291,8 +1291,8 @@ bells-roof-beside | --map town --bells 2 --at 21,24 --keys s,e --wait 0.5 --lang
 # opens; his word, the scene; down a floor of the Vault; its last floor
 # cleared, the Hollow King down, the kings' stair out and a way out where
 # he fell.
-vault-shut | --map mountain_road --at 12,4 --walk u,u --wait 0.3 | map=mountain_road cell=\(12, 3\) barred=vault | travel story dungeon
-vault-open | --map mountain_road --seen bells_collar --at 12,4 --walk u,u --wait 0.6 | map=mountain_road scene=vault_door | travel story dungeon
+vault-shut | --map mountain_road --at 12,6 --walk u,u --wait 0.3 | map=mountain_road cell=\(12, 5\) barred=vault | travel story dungeon
+vault-open | --map mountain_road --seen bells_collar --at 12,6 --walk u,u --wait 0.6 | map=mountain_road scene=vault_door | travel story dungeon
 vault-word | --map mountain_road --story vault_door --wait 1.5 | map=mountain_road scene=vault_door | story
 vault-down | --map vault_1 --at 61,9 --walk r --keys s,e --wait 0.4 | map=vault_2 cell=\(3, 9\) floor=2/5 | dungeon travel
 vault-hoard | --map vault_5 clear --wait 0.6 | map=vault_5 floor=5/5 fell=1 shortcut=open wayout=\(46, 7\) | dungeon combat

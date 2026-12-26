@@ -48,6 +48,9 @@ func _open() -> void:
 	GameState.mark_seen(seen_id(String(enemy.named["id"])))
 	var still := GameState.settings.reduce_motion
 	var rig := world.camera_rig
+	var frame := enemy.global_position + Vector2(0, -8)
+	if not still and Depths.floor_line(world.map.id) != "":
+		rig.look_past(frame)
 	rig.follows = false
 	rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	_light(Node.PROCESS_MODE_ALWAYS)
@@ -59,9 +62,9 @@ func _open() -> void:
 	card.modulate.a = 0.0
 	_show = create_tween()
 	if not still:
-		# The whole screen is the world's now: the foe stands a little above
-		# its middle, over the card.
-		_show.tween_property(rig.camera, "global_position", enemy.global_position + Vector2(0, 16), PAN).set_trans(Tween.TRANS_SINE)
+		# The whole screen is the world's now: the foe stands on its middle,
+		# over the card, the tallest with room for both arms raised.
+		_show.tween_property(rig.camera, "global_position", frame, PAN).set_trans(Tween.TRANS_SINE)
 	_show.tween_callback(_perform.bind(still))
 	_show.tween_property(card, "modulate:a", 1.0, 0.0 if still else 0.2)
 	_show.tween_interval(HOLD)

@@ -938,7 +938,13 @@ func boss_fell(boss: Node) -> void:
 	# One that kept a relic: what it leaves, said here and not among the lines
 	# that follow (nineteen seconds later, or never to who took the way up).
 	var prize := Relics.kept_by(String(boss.fighter.get("named", "")))
-	world.hud.title_card(Text.t("Victory"), Text.t("%s is no more.") % boss.fighter["name"] if prize == "" else Text.t("%s leaves you %s!") % [boss.fighter["name"], Catalog.item_name(prize)])
+	# One of the Vault's: the stolen thing it sat on, home by the next post.
+	var fallen := String(Hunts.named(String(boss.fighter.get("named", ""))).get("fallen", ""))
+	if fallen == "":
+		fallen = Text.t("%s is no more.") % boss.fighter["name"] if prize == "" else Text.t("%s leaves you %s!") % [boss.fighter["name"], Catalog.item_name(prize)]
+	else:
+		world.messages.log_lines([Text.t("Fafnyr will send it up with the morning's post.")], true)
+	world.hud.title_card(Text.t("Victory"), fallen)
 	world.messages.make_way()
 	world.messages.log_lines([Text.t("Boss slayer: +%d%% damage for %d minutes.") % [roundi(Spoils.SLAYER_DAMAGE * 100), roundi(Spoils.SLAYER_SECONDS / 60.0)]], true)
 	Sound.stop_music()
