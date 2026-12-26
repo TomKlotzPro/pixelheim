@@ -16,7 +16,9 @@ shader_type canvas_item;
 // (PIX-551, sand_shape.gdshaderinc).
 //
 // Under the ridges' woods (`canopy`) the crown layer is the dark between
-// their trunks; what grows has a shader of its own (tree.gdshader). On the
+// their trunks, or the Ash's own ground in their shade where the fire went
+// through them (Woods.fire_image); what grows has a shader of its own
+// (tree.gdshader). On the
 // ground (`water_life`) the water swells with light, glints here and there,
 // and foam laps where PunyTerrain.water_map's water meets the land; inland
 // (PIX-306, inland_water.gdshaderinc) rivers, ponds and pools are drawn
@@ -52,6 +54,7 @@ uniform float strength = 0.85;
 uniform bool canopy = false;
 const vec3 CANOPY_DARK = vec3(0.122, 0.227, 0.173);
 const vec3 CANOPY_SNOW = vec3(0.294, 0.416, 0.525);
+const vec3 CANOPY_CHAR = vec3(0.52, 0.47, 0.52);
 uniform bool water_life = false;
 uniform bool ground_life = false;
 uniform sampler2D water_map : filter_linear, repeat_disable;
@@ -352,6 +355,11 @@ void fragment() {
 	vec3 road = road_edge(art, broad.b, fine, level);
 	bool on_road = road.x < 0.0;
 	vec4 tint = region_tone(art, broad, fine, on_road);
+	bool charred = canopy && tone_kind(tint.a) == KIND_TONE && tinted(tint.rgb, ASH_TINT);
+	if (charred) {
+		base.rgb = CLIFF_GRASS;  // drawn as the land is, darkened under its trunks below
+		on_road = false;
+	}
 	ivec2 block = ivec2(floor(world_pos / 2.0)) & ivec2(3);
 	float threshold = (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
 	if (threshold < dissolve) {
@@ -474,7 +482,9 @@ void fragment() {
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
 	}
-	if (canopy) {
+	if (charred) {
+		base.rgb *= CANOPY_CHAR;
+	} else if (canopy) {
 		base.rgb = kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT) ? CANOPY_SNOW : CANOPY_DARK;
 		base.rgb = meadow_life ? wood_floor(art, broad, fine, base.rgb) : base.rgb;
 	}
