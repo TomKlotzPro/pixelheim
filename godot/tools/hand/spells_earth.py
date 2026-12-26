@@ -385,29 +385,37 @@ def shaft(cel, x, y, tall):
         cel.dot(x, round(y - tall / 2) + j, C('gold', 5 if u < .35 else 4 if u < .7 else 3))
 
 
+def hoop(cel, y, r, belly, tones):
+    """A hoop of light about the hero: a crescent before them, thick in its belly and fine at its ends, a thread behind."""
+    for a in np.arange(0, TURN, .7 / r):
+        x, py, near = 16 + r * math.cos(a), y + r * .3 * math.sin(a), math.sin(a)
+        if near >= -.1:
+            thick = max(1, round(belly * max(0, near) ** .7))
+            for j in range(thick):
+                cel.dot(math.floor(x), math.floor(py) - j, C('gold', tones[0] if j == thick - 1 or thick < 3 and j == 0 else tones[1]))
+        elif abs(x - 16) > 6.5 or y < 10 or y > 33:
+            cel.dot(math.floor(x), math.floor(py), C('gold', tones[2]))
+
+
 def divine_heal(t):
-    """A hoop of gold light rises round the hero, threads of light standing up with it, and breaks into rays over the head."""
+    """A hoop of gold light rises round the hero, threads of light ahead of it, and opens into rays over the head."""
     back, cel = Cel(32, 40), Cel(32, 40)
     for x, late, tall in ((2, .1, 9), (6, 0, 15), (10, .14, 7), (22, .05, 9), (25, -.03, 16), (29, .13, 10)):
         p = (t - late) / .5
         if 0 < p < 1:
             shaft(back, x, 32 - 30 * p ** .75, tall * math.sin(math.pi * min(1, .15 + p * .85)))
-    y, r = key(t, (0, 35), (.09, 33), (.55, 7)), key(t, (0, 10), (.12, 14), (.4, 12), (.55, 7))
     if t < .57:
-        ring(cel, y + 1, r, r * .3, C('gold', 3), C('gold', 3), thick=1)
-        ring(cel, y, r, r * .3, C('gold', 4), C('gold', 3), thick=1)
-        ring(cel, y - 1, r, r * .3, C('gold', 5), C('gold', 4), thick=1)
-        if t < .15:
-            ring(back, 35, r + 1.4, r * .3 + 1.2, C('gold', 3), C('gold', 3))
+        hoop(cel, key(t, (0, 35), (.09, 33), (.55, 7)), key(t, (0, 10), (.12, 14), (.4, 12), (.55, 7)), 3, (5, 4, 3))
     else:
         p = (t - .57) / .43
-        for k in range(11):
-            a = math.pi * (.02 + .096 * k)
-            near, long = 8.5 + 4.5 * p ** .7, (6 if k % 2 == 0 else 3.5) * max(0, 1 - p) ** .8
+        for k in range(13):
+            a, great = math.pi * (.08 + .07 * k), k % 2 == 0
+            near, long = 8.5 + 4.5 * p ** .7, (7.5 if great else 3.5) * max(0, 1 - p) ** .8
+            ux, uy = -math.cos(a), -math.sin(a)
             if long > .7:
-                x0, y0, x1, y1 = 16 - math.cos(a) * near, 12.5 - math.sin(a) * near, 16 - math.cos(a) * (near + long), 12.5 - math.sin(a) * (near + long)
-                cel.line(math.floor(x0), math.floor(y0), math.floor(x1), math.floor(y1), C('gold', 4 if p < .5 else 3))
-                cel.line(math.floor(x0), math.floor(y0), math.floor(x0 * .6 + x1 * .4), math.floor(y0 * .6 + y1 * .4), C('gold', 5 if p < .7 else 4))
+                wide = 1.1 * (1 - p) if great else .5
+                facet(cel, [(16 + ux * near - uy * wide, 12.5 + uy * near + ux * wide), (16 + ux * (near + long), 12.5 + uy * (near + long)), (16 + ux * near + uy * wide, 12.5 + uy * near - ux * wide)], 'gold', 4)
+                cel.line(math.floor(16 + ux * near), math.floor(12.5 + uy * near), math.floor(16 + ux * (near + long * .7)), math.floor(12.5 + uy * (near + long * .7)), C('gold', 5 if p < .6 else 4 if p < .85 else 3))
     for x, late in ((7.5, .3), (25, .42), (4.5, .55), (28, .5), (12, .62), (21, .7)):
         p = (t - late) / .42
         if 0 < p < 1:
@@ -484,21 +492,20 @@ def light_barrier(t):
             thick = (3 if side < 0 else 1.4) * math.sin(math.pi * u) * (1 - gone * 1.6)  # the light in the glass, most of it to the left
             for j in range(1, round(thick) + 1):
                 glass.dot(math.floor(x) - side * j, math.floor(y), C('gold', 3 if j == 1 else 2))
-    if .2 < t < .92:  # the rays, a light running up them from the foot
+    if .2 < t < .92:  # the beads it is set in, a light running up them from the foot
         for side in (-1, 1):
-            for k in range(7):
-                u = (k + .5) / 7
+            for k in range(8):
+                u = (k + .6) / 8.2
                 far, y = edge(u)
                 slope = high * (1 - 2 * u) / bend
-                wave = math.cos(TURN * (u * .8 - (t - .2) * 1.5))
-                long = (2.4 if k % 2 else 1) * (.8 + .4 * wave) * (1 if gone < .3 else .6)
-                flat = math.sqrt(1 - min(.99, slope * slope))
-                x0, y0 = 16 + side * (far + flat * (2.6 + 2 * gone)) - (side > 0), y + slope * (2.6 + 2 * gone)
-                cel.line(math.floor(x0), math.floor(y0), math.floor(x0 + side * flat * long), math.floor(y0 + slope * long), C('gold', 5 if wave > .5 else 4 if gone < .4 else 3))
-    if .2 < t < .5:
-        long = key(t, (.2, 2), (.27, 6), (.5, 1))
-        for dx, dy in ((1, 0), (-1, 0), (0, 1)):
-            cel.line(16 - (dx < 0), 2, round(16 - (dx < 0) + dx * long), round(2 + dy * long), C('gold', 5))
+                away, wave = 3.4 + 2.4 * gone, math.cos(TURN * (u * .9 - (t - .2) * 1.7))
+                lit = wave > .35 and gone < .55
+                star(cel, 16 + side * (far + away * math.sqrt(1 - min(.99, slope * slope))) - (side > 0) * .01, y + slope * away, 2 if lit else 1, C('gold', 5 if lit else 4), C('gold', 3))
+    if .2 < t < .5:  # where they met
+        long = key(t, (.2, 3), (.3, 2), (.5, 1))
+        for x in (15, 16):
+            cel.line(x, 1, x, round(2 + long), C('gold', 5))
+        cel.line(round(16 - long), 2, round(15 + long), 2, C('gold', 5))
     return over(glass, cel)
 
 
@@ -585,8 +592,8 @@ def haste(t):
 
 # What hangs over a foe's head, and the mound of one that digs.
 
-HORN = ['m.........', 'mi........', '.hi.....gg', '.hhi....gG', '.dhbiiiigG', '..dbhhhhgG', '...dbhhhgG', '.....dddgg']
-BLAST = [((12, 7), (12, 8), (12, 9), (12, 10)), ((13, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (14, 10), (14, 11), (14, 12), (13, 13))]
+HORN = ['m........', 'mi.......', '.hi....gg', '.hhi...gG', '.dhbiiigG', '..dbhhhgG', '...dbhhgG', '.....ddgg']
+BLAST = [((11, 6), (12, 7), (12, 8), (12, 9), (12, 10), (11, 11)), ((12, 3), (13, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (14, 10), (14, 11), (14, 12), (13, 13), (12, 14))]
 
 
 def roar_mark(t):
@@ -596,7 +603,7 @@ def roar_mark(t):
         for x, y in blast if tones[beat] else ():
             air.dot(x, y, C('red', tones[beat]))
     air.outline()
-    cel.map(1, 4 if beat in (0, 1) else 5, HORN, {'g': C('gilt', 3), 'G': C('gilt', 1), 'b': C('gilt', 2), 'm': C('gilt', 3), 'i': C('ivory', 4), 'h': C('ivory', 2), 'd': C('ivory', 1)})
+    cel.map(1, 4 if beat in (1, 2) else 5, HORN, {'g': C('gilt', 3), 'G': C('gilt', 1), 'b': C('gilt', 2), 'm': C('gilt', 3), 'i': C('ivory', 4), 'h': C('ivory', 2), 'd': C('ivory', 1)})
     cel.outline()
     return over(air, cel)
 
