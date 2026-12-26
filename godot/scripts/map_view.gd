@@ -1270,10 +1270,11 @@ func light_lamps(lit: int, from := Vector2i.ZERO) -> void:
 
 
 ## The garlands' lanterns and the candles out with the street lamps, or free
-## to burn again at set_night's next second.
+## to burn again at set_night's next second. A tent stays lit: on the Night of
+## Bells Iva's shows the hero where to be healed.
 func _hold_dark(dark: bool) -> void:
 	for glow in hut_glows:
-		if is_instance_valid(glow):
+		if is_instance_valid(glow) and glow.has_meta("candle"):
 			glow.set_meta("dark", dark)
 			glow.visible = glow.visible and not dark
 

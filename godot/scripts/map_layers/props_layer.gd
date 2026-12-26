@@ -163,6 +163,7 @@ static func burn(view: MapView, root: Node2D, still: Node2D, art: String) -> voi
 		glows.append(view._add_halo(root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, MapView.LAMP_HALO_PEAK))
 	for glow in glows:
 		glow.set_meta("cell", Vector2i(root.position / TILE))
+		glow.set_meta("candle", true)
 	view.hut_glows.append_array(glows)
 
 

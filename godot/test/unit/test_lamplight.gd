@@ -329,17 +329,21 @@ func test_the_huts_windows_light_one_by_one_as_the_towns() -> void:
 
 ## The square's paper lanterns light with the evening, before the night, and
 ## go out with the street lamps: the first lamp's scene holds them all dark,
-## then gives them back, and Aske puts them out for good.
+## then gives them back, and Aske puts them out for good - but not Iva's tent,
+## where the hero is healed that night.
 func test_a_garlands_lanterns_go_with_the_street_lamps() -> void:
 	GameState.progression.prologue = Prologue.DONE
 	GameState.settlement.town_tier = Town.MAX_TIER
 	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
 	GameState.world.steps = 0.25 * DayNight.DAY_CYCLE_STEPS
 	var view := _view(MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1))
+	view.pitch_tent(Bells.cell(Bells.job("heal", ["settler_iva"], Town.MAX_TIER)["tent"]))
+	var tent := view.hut_glows.filter(func(glow: Node2D) -> bool: return not glow.has_meta("candle"))
+	assert_gt(tent.size(), 0, "Iva's tent glows")
 	var lit := func(night: bool) -> int:
 		view.set_night(night)
-		return view.hut_glows.filter(func(glow: Node2D) -> bool: return glow.visible).size()
-	var all := view.hut_glows.size()
+		return view.hut_glows.filter(func(glow: Node2D) -> bool: return glow.visible and glow not in tent).size()
+	var all := view.hut_glows.size() - tent.size()
 	assert_gt(all, 4, "the City's garlands hang lanterns all year")
 	assert_eq(lit.call(false), 0, "cold by day")
 	GameState.world.steps = 13.8 / 24.0 * DayNight.DAY_CYCLE_STEPS
@@ -352,6 +356,7 @@ func test_a_garlands_lanterns_go_with_the_street_lamps() -> void:
 	assert_eq(lit.call(true), all, "and back with them")
 	view.lamps_out()
 	assert_eq(lit.call(true), 0, "put out with them")
+	assert_true(tent.all(func(glow: Node2D) -> bool: return glow.visible), "Iva's tent still lit")
 
 
 ## PIX-535: on the Night of Ash the empty hall's hearth and candles still
