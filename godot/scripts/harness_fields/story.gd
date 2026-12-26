@@ -5,7 +5,7 @@ extends HarnessFields
 
 
 func field_barred() -> String:
-	return world.barred_said
+	return world.departure.barred_said
 
 
 func field_book() -> String:

@@ -61,7 +61,7 @@ func test_played_stands_still_while_a_screen_holds_the_world() -> void:
 ## A timer started in play waits with the game (PIX-694: the pack opened
 ## mid-fight readied the roll, the swing and the skills): create_timer runs on
 ## through a pause unless told `false`. One that must run on goes in RUN_ON,
-## or says `true` on the save's line in world.gd.
+## or says `true` on the save's line in world_hand_over.gd.
 func test_a_timer_in_play_waits_with_the_game() -> void:
 	var timer := RegEx.create_from_string("[^\\n]*create_timer\\([^\\n]*")
 	var seen := 0

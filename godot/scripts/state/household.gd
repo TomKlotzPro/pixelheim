@@ -169,7 +169,7 @@ func buy_improvement(id: String) -> String:
 
 
 ## The improvements bought since the hero was last home, shown once as they
-## walk in (World.enter_house), then forgotten (`seen_all`).
+## walk in (Departure.enter_house), then forgotten (`seen_all`).
 func unseen() -> Array:
 	return owner.settlement.house.get("unseen", [])
 

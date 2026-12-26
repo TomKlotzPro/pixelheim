@@ -129,7 +129,7 @@ func step_inventory() -> void:
 	GameState.pack.items.merge({"potion_hp": 3, "antidote": 1, "wolf_pelt": 2})
 	if flags.has("heavy"):
 		_overload()
-	world.open_inventory()
+	world.screens.open_inventory()
 	# `--tab <name>` opens another tab by its key (craft, potions...): by name,
 	# so a tab removed later fails the flow instead of wrapping it to All.
 	if flags.has("--tab"):
@@ -248,7 +248,7 @@ func step_saves() -> void:
 	# folder (PIX-230: the cards' lines widened the window off the screen
 	# only once heroes filled them; PIX-303: the cards of saves it can't
 	# read), instead of the player's own.
-	world.open_saves()
+	world.screens.open_saves()
 	await h.get_tree().create_timer(0.3).timeout
 
 
@@ -305,7 +305,7 @@ func _sheet(sheet: String) -> void:
 func _pause_menu() -> void:
 	if flags.has("scanlines"):
 		GameState.settings.scanlines = true
-		world.apply_video()
+		world.screens.apply_video()
 	var pause := preload("res://scripts/pause_screen.gd").new()
 	pause.world = world
 	world.add_child(pause)

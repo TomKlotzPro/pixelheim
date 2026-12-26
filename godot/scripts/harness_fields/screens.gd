@@ -152,7 +152,7 @@ func field_story() -> String:
 	var screen := _map_screen()
 	if screen == null:
 		return ""
-	var story: Vector2i = screen.painting.story_cell()
+	var story: Vector2i = screen.painting.places.story_cell()
 	return "%d,%d" % [story.x, story.y] if story != Bearing.NOWHERE else ""
 
 

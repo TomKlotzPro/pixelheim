@@ -639,7 +639,7 @@ func _make_entrance() -> void:
 	var foe := instance_from_id(_enters) as Enemy
 	_enters = 0
 	# Nor while a door takes the hero elsewhere: the foe goes with the place.
-	if foe == null or foe.is_queued_for_deletion() or foe.dying or foe.stood_down or world.player.dead or world._passing:
+	if foe == null or foe.is_queued_for_deletion() or foe.dying or foe.stood_down or world.player.dead or world.crossing.passing:
 		return
 	var entrance := BossEntrance.new()
 	entrance.world = world

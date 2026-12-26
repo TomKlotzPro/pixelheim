@@ -699,10 +699,11 @@ func test_a_held_stick_does_not_pass_an_entrance() -> void:
 func test_a_foe_left_behind_a_door_makes_no_entrance() -> void:
 	_world.foes.world = _world
 	var foe := _named("greymaw")
-	_world._passing = true
+	_world.crossing = Crossing.new()
+	_world.crossing.passing = true
 	_world.foes._enters = foe.get_instance_id()
 	_world.foes._make_entrance()
-	_world._passing = false
+	_world.crossing.passing = false
 	foe.queue_free()
 	_world.foes._enters = foe.get_instance_id()
 	_world.foes._make_entrance()

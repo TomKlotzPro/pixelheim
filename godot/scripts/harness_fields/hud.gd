@@ -45,7 +45,7 @@ func field_gather() -> String:
 		mark = "patch"
 	var screen := _map_screen()
 	if screen != null:
-		mark += " named" if String(lead["place"]) in screen.painting.names() else " unnamed"
+		mark += " named" if String(lead["place"]) in screen.painting.names.written() else " unnamed"
 	# The arrow standing over it on the screen.
 	if world.hud.arrow != null and world.hud.arrow.visible and world.hud.arrow_over:
 		mark += " arrowed"

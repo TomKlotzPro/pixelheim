@@ -1269,7 +1269,7 @@ func _die() -> void:
 	Sound.play("hero_death")
 	_end_swing()
 	_play("death")
-	world.on_player_died()
+	world.departure.on_player_died()
 
 ## A stun holds the hero still and cuts a swing or a cast short: under the
 ## stun's idle the swing's animation never finishes, and a swing left open

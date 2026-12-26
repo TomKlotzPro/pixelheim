@@ -47,7 +47,7 @@ func test_the_stamps_are_where_the_sheet_holds_them() -> void:
 			assert_true(art.get_region(Rect2i(box.end.x, y, 1, shape[2])).is_invisible(), "%s %d clear of the next" % [kind, variant])
 		y += int(shape[2]) + 1
 	assert_eq(y, art.get_height(), "and no row the game doesn't know")
-	assert_eq(int(MapGround.STAMPS["mark"][3]), MapScreen.Painting.MARKS.size(), "a stamp for every mark")
+	assert_eq(int(MapGround.STAMPS["mark"][3]), MapPainting.MARKS.size(), "a stamp for every mark")
 	assert_eq(int(MapGround.STAMPS["sign"][3]), MapGround.SIGNS.size(), "and for every shop")
 
 

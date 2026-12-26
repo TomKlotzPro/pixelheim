@@ -653,7 +653,7 @@ func _primary() -> void:
 		var gate := _town_gate()
 		if not gate.is_empty() and world != null:
 			close()
-			world.travel_to(gate)
+			world.departure.travel_to(gate)
 			world.messages.flash(Text.t("You travel to %s.") % gate["name"])
 		return
 	if row["kind"] == "recipe":

@@ -72,9 +72,9 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - **Read each cell once**, into bytes, then work on the bytes. `sand_shape.gd` read each cell again for every neighbour, and one mask was 37 ms.
 - **Roll the dice before looking round a cell**, not after. Most cells grow nothing, and `Hamlet.fits` looks at a whole ring.
 - **Work a ground out once a session** and keep it in `KeptGround`. A first visit costs far more than a return: measure both.
-- **Read a picture back from the graphics card once, ahead of its use**: `get_image()` on a sheet is about 10 ms in the browser. `PunySheet.tile_texture` keeps its cuts, `World._draw_ahead` cuts the next map's foes and folk.
+- **Read a picture back from the graphics card once, ahead of its use**: `get_image()` on a sheet is about 10 ms in the browser. `PunySheet.tile_texture` keeps its cuts, `Arrival.draw_ahead` cuts the next map's foes and folk.
 - **Over a line, folk come a few a frame** (`Folk.COME_A_FRAME`) and foes a pack a frame, after them (`Foes.COME_AFTER`): each new face is dyed as it is made.
-- **A story scene that changes place builds it in one frame** (`World.set_scene`), about 100 ms: change it where the screen is dark.
+- **A story scene that changes place builds it in one frame** (`Arrival.set_scene`), about 100 ms: change it where the screen is dark.
 
 ## Shaders
 

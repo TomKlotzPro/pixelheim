@@ -45,7 +45,7 @@ func field_mapped() -> String:
 	var screen := _map_screen()
 	if screen == null:
 		return ""
-	var roads: Array[String] = screen.painting.mapped()
+	var roads: Array[String] = screen.painting.places.mapped()
 	return ",".join(roads) if not roads.is_empty() else "none"
 
 
@@ -55,7 +55,7 @@ func field_post() -> String:
 	var counts := "box:%d,bag:%d,sent:%d" % [GameState.posting.in_box().size(), GameState.post.bag.size(), GameState.post.delivered.size()]
 	var screen := _map_screen()
 	if screen != null:
-		counts += ",marked:%d" % screen.painting.post_cells().size()
+		counts += ",marked:%d" % screen.painting.places.post_cells().size()
 	return ("standing," + counts) if world.view.post_box != null and is_instance_valid(world.view.post_box) else counts
 
 

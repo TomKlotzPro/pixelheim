@@ -17,7 +17,7 @@ func field_paused() -> String:
 
 
 func field_ahead() -> String:
-	return str(world.ahead_frames) if flags.has("ahead") else ""
+	return str(world.arrival.ahead_frames) if flags.has("ahead") else ""
 
 
 func field_beside() -> String:
@@ -31,7 +31,7 @@ func field_beside() -> String:
 func field_change() -> String:
 	if not flags.has("fades"):
 		return ""
-	var change: String = world.scene_change
+	var change: String = world.crossing.scene_change
 	return change if change != "" else "none"
 
 
