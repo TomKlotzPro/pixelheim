@@ -56,7 +56,7 @@ func _show_choice() -> void:
 	var m: Dictionary = marks["board"]
 	var shown := int(m["shown"])
 	first = selected / shown * shown
-	if rows.size() <= int(m["wide"]):
+	if not rows.is_empty() and rows.size() <= int(m["wide"]):
 		# A board with room left: the board itself on the square, under them.
 		on.add_child(Book.drawn(art("ledger/bounties"), Vector2(m["view"][0], m["view"][1])))
 	for index in range(first, mini(first + shown, rows.size())):
