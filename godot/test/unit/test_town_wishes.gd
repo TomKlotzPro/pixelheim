@@ -77,7 +77,7 @@ func test_each_piece_stands_at_every_age_from_its_own() -> void:
 				laid[piece["wish"]] = true
 		assert_eq(laid.keys().size(), TownYards.wishes_through(age).size(), "age %d: every wish of its ages laid" % age)
 		for piece: Dictionary in town["planned"]["pieces"].filter(func(laid_piece: Dictionary) -> bool: return laid_piece.get("art", "") == "window_box_cat"):
-			var middle: Vector2 = Vector2(piece["cell"] * MapView.TILE) + Vector2(int(piece["shift"]) + 8, 0)
+			var middle: Vector2 = Vector2(piece["cell"] * MapView.TILE) + Vector2(piece["shift"].x + 8, 0)
 			for house in HouseArt.plan("town", town["map"].grid):
 				if (house["rect"] as Rect2i).has_point(piece["cell"]):
 					assert_true(HouseArt.panes(house["piece"]).any(func(pane: Rect2i) -> bool:

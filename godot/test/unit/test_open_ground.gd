@@ -90,6 +90,7 @@ func test_small_things_grow_by_region_where_no_decor_does() -> void:
 		for cell: Vector2i in fields:
 			grid[cell] = tile
 		var grown := 0
+		var lying := 0
 		var open := 0
 		for cell: Vector2i in grid:
 			var kind := Scatter.detail(grid, cell)
@@ -99,6 +100,7 @@ func test_small_things_grow_by_region_where_no_decor_does() -> void:
 			open += 1
 			if kind != "":
 				grown += 1
+				lying += int(GroundDetail.LIES.has(kind))
 				assert_has(Scatter.DETAIL[tile][1], kind)
 				assert_eq(Scatter.detail(grid, cell), kind, "the same every time")
 		var share := grown * 100.0 / open
@@ -108,7 +110,10 @@ func test_small_things_grow_by_region_where_no_decor_does() -> void:
 		# the marram a line along a beach's edge (PIX-543), the fen's reeds
 		# a marsh patch's forty cells (PIX-571).
 		if tile not in ["meadow", "grove", "bank", "dune", "fen"]:
-			assert_between(share, 6.0, 14.0, "denser than the field's old 3%%, never a carpet")
+			# The mire's moss and puddles lie in its ground, as many again.
+			var stands := (grown - lying) * 100.0 / open
+			assert_between(stands, 6.0, 14.0, "%s: denser than the field's old 3%%, never a carpet" % tile)
+			assert_lt(share - stands, 16.0, "%s: ground still, between its puddles" % tile)
 	assert_eq(Scatter.detail({Vector2i.ZERO: "path"}, Vector2i.ZERO), "", "nothing on a road")
 	assert_eq(Scatter.detail({Vector2i.ZERO: "forest"}, Vector2i.ZERO), "", "nor under the trees")
 
@@ -167,7 +172,7 @@ func test_every_small_thing_is_drawn_whole_in_its_cell() -> void:
 		var drawing: Array = GroundDetail.DRAWINGS[kind]
 		for line: String in drawing:
 			for ink in line:
-				assert_true(ink == "." or GroundDetail.INKS.has(ink), "%s's %s is one of Shade's colours" % [kind, ink])
+				assert_true(ink == "." or GroundDetail.INKS.has(ink), "%s's %s is one of the paintbox's" % [kind, ink])
 		for variant in GroundDetail.VARIANTS.size():
 			var spot: Vector2i = GroundDetail.VARIANTS[variant]
 			assert_lte(spot.y + drawing.size(), GroundDetail.TILE, "%s fits its cell at %s" % [kind, spot])
@@ -176,6 +181,10 @@ func test_every_small_thing_is_drawn_whole_in_its_cell() -> void:
 			var at := GroundDetail.coords(kind, variant)
 			assert_false(seen.has(at), "a tile of its own")
 			seen[at] = true
+	for kind: String in GroundDetail.LIES:
+		for piece: String in GroundDetail.LIES[kind]:
+			var drawn := WorldArt.size("nature", piece) - Vector2i.ONE * GroundDetail.CLEAR * 2
+			assert_true(drawn.x <= GroundDetail.TILE and drawn.y <= GroundDetail.TILE, "%s fits its cell (%s)" % [piece, drawn])
 	var source := GroundDetail.tileset().get_source(0) as TileSetAtlasSource
 	for at: Vector2i in seen:
 		assert_true(source.has_tile(at), "made with the tileset, never later (One Reach)")
