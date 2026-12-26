@@ -14217,6 +14217,10 @@ msgid "Lamps to the mountain gate! I walked it last night just to see. Twice."
 msgstr "Des réverbères jusqu'à la porte de la montagne ! J'y suis allé hier soir, juste pour voir. Deux fois."
 
 #: assets/data/npcs.json
+msgid "Last Thursday Rimefang had blown its candle out in its sleep, and looked very guilty about it. I left it a longer one."
+msgstr "Jeudi dernier, Crocgivre avait soufflé sa bougie en dormant, et il en prenait un air très coupable. Je lui en ai laissé une plus longue."
+
+#: assets/data/npcs.json
 msgid "Liane paid me to keep her lamp oil dry and her door shut. Fifty years on, I'm still doing it. Nobody told me to stop."
 msgstr "Liane m'a payé pour garder son huile à lampe au sec et sa porte fermée. Cinquante ans plus tard, je le fais encore. Personne ne m'a dit d'arrêter."
 
@@ -14397,8 +14401,8 @@ msgid "Old Pell and his canary have moved in above Hilda's forge."
 msgstr "Le vieux Pell et son canari se sont installés au-dessus de la forge de Hilda."
 
 #: assets/data/npcs.json
-msgid "Old Pell is packing for Pixelheim, canary and all: a forge with a room over it, and nobody digging under his bed."
-msgstr "Le vieux Pell fait ses bagages pour Pixelheim, canari compris : une forge avec une chambre au-dessus, et personne pour creuser sous son lit."
+msgid "Old Pell is packing for Pixelheim: a forge with a room over it, nobody digging under his bed, and a nail by the window for a cage."
+msgstr "Le vieux Pell fait ses bagages pour Pixelheim : une forge avec une chambre au-dessus, personne pour creuser sous son lit, et un clou près de la fenêtre pour une cage."
 
 #: assets/data/npcs.json
 msgid "Old Pike the Ferryman"
@@ -14507,10 +14511,6 @@ msgstr "Rebâtissez-nous, ramenez les reliques, et ensuite nous parlerons de la 
 #: assets/data/npcs.json
 msgid "Rested on Tam's stew: more XP for %d fights."
 msgstr "Le ragoût de Tam : plus d'XP pour %d combats."
-
-#: assets/data/npcs.json
-msgid "Rimefang had blown its candle out in its sleep, and was looking very guilty about it. I left it a longer one."
-msgstr "Crocgivre avait soufflé sa bougie en dormant, et prenait un air très coupable. J'en ai laissé une plus longue."
 
 #: assets/data/npcs.json
 msgid "Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang."
@@ -15113,6 +15113,10 @@ msgid "Uncle Perrin's sword! \"Back by supper,\" he said. He married a cheesemak
 msgstr "L'épée de l'oncle Perrin ! « Je rentre souper », qu'il disait. Il a épousé une fromagère dans la vallée. On y soupait mieux."
 
 #: assets/data/npcs.json
+msgid "We felled {beast}, you and me. I've told the wall twice. It wants to hear it from you."
+msgstr "On a abattu {beast}, vous et moi. Je l'ai dit deux fois au mur. Il veut l'entendre de votre bouche."
+
+#: assets/data/npcs.json
 msgid "Welcome, welcome! Finest goods this side of the mountain. The counter is always open."
 msgstr "Bienvenue, bienvenue ! Les meilleures marchandises de ce côté-ci de la montagne. Le comptoir est toujours ouvert."
 
@@ -15213,8 +15217,8 @@ msgid "You knocked on every door in the Reach. Now they all write to me! To comp
 msgstr "Vous avez frappé à toutes les portes, et on m'écrit de partout ! Des réclamations ! De TROIS villes !"
 
 #: assets/data/npcs.json
-msgid "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
-msgstr "Vous avez laissé votre bougie à Crocgivre ? Alors je lui en porterai une neuve le jeudi. Pas un mot à Gunnar. Il compte les bougies."
+msgid "You left Rimefang your candle! I take it a fresh one on Thursdays now. Don't tell Gunnar. He counts the candles."
+msgstr "Vous avez laissé votre bougie à Crocgivre ! Je lui en porte une neuve le jeudi, maintenant. Pas un mot à Gunnar. Il compte les bougies."
 
 #: assets/data/npcs.json
 msgid "You left a dragon your candle? And you'll write your letters in the dark now, I suppose. That's very like you."
@@ -17861,6 +17865,10 @@ msgid "Best manners, even with the armour."
 msgstr "De bonnes manières, même avec les armures."
 
 #: assets/data/progression.json
+msgid "Best the Hollow Captain in his hall"
+msgstr "Vaincre le Capitaine Creux dans sa grande salle"
+
+#: assets/data/progression.json
 msgid "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't."
 msgstr "De grosses brutes grises, tout au bout des Bois-Profonds. J'ai couru. Mon meilleur panier, non."
 
@@ -18181,8 +18189,8 @@ msgid "Down the keep's stair, through the crypt, to the captain's hall. That's w
 msgstr "Descendez l'escalier du donjon, traversez la crypte, jusqu'à la salle du capitaine. C'est là qu'était accroché le bouclier d'Oskar. Ce qui s'y trouve l'a gardé pendant tout ce temps."
 
 #: assets/data/progression.json
-msgid "Down the stair in Captain Hale's hall: the cellars run three floors down to the Captain's Hall, where the Hollow Captain still guards Oskar's shield."
-msgstr "Par l'escalier de la salle du capitaine Hale : les caves descendent sur trois étages jusqu'à la grande salle du capitaine, où le Capitaine Creux garde toujours le bouclier d'Oskar."
+msgid "Down the stair in Captain Hale's hall: the cellars run three floors down to the Captain's Hall, where the Hollow Captain still guards Oskar's shield. He won't hear a letter from anyone he hasn't lost to."
+msgstr "Par l'escalier de la salle du capitaine Hale : les caves descendent sur trois étages jusqu'à la grande salle du capitaine, où le Capitaine Creux garde toujours le bouclier d'Oskar. Il n'écoutera la lettre que de qui l'aura vaincu."
 
 #: assets/data/progression.json
 msgid "Dressed for It"
@@ -18385,8 +18393,8 @@ msgid "Five lanterns on the square. Street by street, Pixelheim puts its lamps o
 msgstr "Cinq lanternes sur la place. Rue après rue, Pixelheim éteint ses lampes. Il descendra là où vous l'attendez."
 
 #: assets/data/progression.json
-msgid "Five lanterns stand on the square, between the two boards. Light them all: every other lamp in Pixelheim goes out then, and the dragon comes down where you're ready."
-msgstr "Cinq lanternes attendent sur la place, entre les deux tableaux. Allumez-les toutes : les autres lampes de Pixelheim s'éteindront alors, et le dragon descendra là où vous l'attendez."
+msgid "Five lanterns stand in a ring on the square. Light them all: every other lamp in Pixelheim goes out then, and the dragon comes down where you're ready."
+msgstr "Cinq lanternes attendent en cercle sur la place. Allumez-les toutes : les autres lampes de Pixelheim s'éteindront alors, et le dragon descendra là où vous l'attendez."
 
 #: assets/data/progression.json
 msgid "Five lanterns, courier, one for each of us who climbed. Light them. He'll come where the light is."
@@ -18457,8 +18465,8 @@ msgid "Four of the diggers, and the crew can get out. The shaft mouth's at the n
 msgstr "Quatre de ces terrassiers, et l'équipe pourra sortir. L'entrée du puits est au nord de la vallée."
 
 #: assets/data/progression.json
-msgid "Four of them, and the caravan can breathe again. They den west of the lake."
-msgstr "Quatre d'entre eux, et la caravane pourra enfin respirer. Leur tanière est à l'ouest du lac."
+msgid "Four of the wolves, and the caravan can breathe again. They den west of the lake."
+msgstr "Quatre de ces loups, et la caravane pourra enfin respirer. Leur tanière est à l'ouest du lac."
 
 #: assets/data/progression.json
 msgid "Fresh fish brought"
@@ -19025,6 +19033,18 @@ msgid "Make it bigger"
 msgstr "En rajouter"
 
 #: assets/data/progression.json
+msgid "Maren is at the shrine in Pixelheim. Five marks are stamped in that iron, and one of them is hers."
+msgstr "Maren est au sanctuaire de Pixelheim. Cinq marques sont frappées dans ce fer, et l'une d'elles est la sienne."
+
+#: assets/data/progression.json
+msgid "Maren is at the shrine in Pixelheim. She last saw that ladle in Tam's hand, and it was pointed at her."
+msgstr "Maren est au sanctuaire de Pixelheim. La dernière fois qu'elle a vu cette louche, Tam la tenait, et la pointait sur elle."
+
+#: assets/data/progression.json
+msgid "Maren is at the shrine in Pixelheim. She'll want to hear how the Captain took it."
+msgstr "Maren est au sanctuaire de Pixelheim. Elle voudra savoir comment le Capitaine a pris la chose."
+
+#: assets/data/progression.json
 msgid "Maren keeps this one. It has no address."
 msgstr "Maren garde celle-ci. Elle n'a pas d'adresse."
 
@@ -19105,12 +19125,12 @@ msgid "Morvax's choice: does Pixelheim want him back?"
 msgstr "Le choix de Morvax : Pixelheim veut-il encore de lui ?"
 
 #: assets/data/progression.json
-msgid "Morvax: \"...Is the stew still on?\""
-msgstr "Morvax : « …Le ragoût est toujours sur le feu ? »"
-
-#: assets/data/progression.json
 msgid "Morvax: \"Then I'll go up and tell the three. They'll want to know how it all came out.\""
 msgstr "Morvax : « Alors je monte le dire aux trois. Ils voudront savoir comment tout ça a fini. »"
+
+#: assets/data/progression.json
+msgid "Morvax: “...Is the stew still on?”"
+msgstr "Morvax : « …Le ragoût est toujours sur le feu ? »"
 
 #: assets/data/progression.json
 msgid "My father wore Greyhold's badge till the day the fort fell. They laid the garrison in the crypt under the cellars. If his badge is down there with them, I'd like it home."
@@ -19357,10 +19377,6 @@ msgid "Read Liane's sums in her room"
 msgstr "Lire les calculs de Liane dans sa chambre"
 
 #: assets/data/progression.json
-msgid "Read Maren's letter to the Hollow Captain"
-msgstr "Lire la lettre de Maren au Capitaine Creux"
-
-#: assets/data/progression.json
 msgid "Real, and terrible, and the regulars will love it. Your drinks are on the house. Well - the first one."
 msgstr "Authentique, et infect, et les habitués vont adorer. Vos verres sont offerts par la maison. Enfin - le premier."
 
@@ -19507,6 +19523,18 @@ msgstr "Elle m'a dit de garder sa porte fermée jusqu'à ce que quelqu'un vienne
 #: assets/data/progression.json
 msgid "She's eating! Look at her go. You can keep the bones."
 msgstr "Il mange ! Regarde-le dévorer. Tu peux garder les arêtes."
+
+#: assets/data/progression.json
+msgid "Show Maren Oskar's shield"
+msgstr "Montrer à Maren le bouclier d'Oskar"
+
+#: assets/data/progression.json
+msgid "Show Maren Tam's ladle"
+msgstr "Montrer à Maren la louche de Tam"
+
+#: assets/data/progression.json
+msgid "Show Maren the last ingot"
+msgstr "Montrer à Maren le dernier lingot"
 
 #: assets/data/progression.json
 msgid "Since the fire, the town cat eats nothing but fresh fish, and Pip has none."
@@ -20605,10 +20633,6 @@ msgid "And Aske kept her door fifty years. ...She'd have told him off for it, an
 msgstr "Et Aske a gardé sa porte cinquante ans. …Elle l'aurait grondé pour ça, et elle en aurait été contente."
 
 #: assets/data/story.json
-msgid "Art by Shade (merchant-shade.itch.io)"
-msgstr "Graphismes de Shade (merchant-shade.itch.io)"
-
-#: assets/data/story.json
 msgid "Aske: \"Dusk I light them. Dawn I put them out.\""
 msgstr "Aske : « Au crépuscule, je les allume. À l'aube, je les éteins. »"
 
@@ -20717,8 +20741,8 @@ msgid "He isn't working. He is looking down at the valley, counting lamps."
 msgstr "Il ne travaille pas. Il regarde la vallée tout en bas, et il compte les lampes."
 
 #: assets/data/story.json
-msgid "He leaves a scale in the fountain, still warm, and flies home to the mountain. Free."
-msgstr "Il laisse une écaille dans la fontaine, encore tiède, et rentre chez lui sur la montagne. Libre."
+msgid "He leaves a scale for the fountain, still warm, and flies home to the mountain. Free."
+msgstr "Il laisse une écaille pour la fontaine, encore tiède, et rentre chez lui sur la montagne. Libre."
 
 #: assets/data/story.json
 msgid "He made the seal on that collar, and mended it every spring since. He knows the lock."
@@ -20739,6 +20763,10 @@ msgstr "Les petits feux, je ne sais pas faire. …Rapportez-la."
 #: assets/data/story.json
 msgid "I was so proud of that mark. Look at it. Still there."
 msgstr "J'étais si fière de cette marque. Regardez-la. Toujours là."
+
+#: assets/data/story.json
+msgid "Icons by Shade (merchant-shade.itch.io)"
+msgstr "Icônes : Shade (merchant-shade.itch.io)"
 
 #: assets/data/story.json
 msgid "It is for the lamp man. I am no good with small fires."
@@ -23413,10 +23441,6 @@ msgid "Worn: nothing there"
 msgstr "Porté : rien"
 
 #: scripts/inventory_screen.gd
-msgid "You can't drink again yet."
-msgstr "Trop tôt pour boire à nouveau."
-
-#: scripts/inventory_screen.gd
 msgid "You craft %s%s. %s"
 msgstr "Vous fabriquez %s%s. %s"
 
@@ -23439,6 +23463,10 @@ msgstr "Vous rejoignez %s."
 #: scripts/inventory_screen.gd
 msgid "You'd better hold on to that."
 msgstr "Mieux vaut garder ça."
+
+#: scripts/inventory_screen.gd
+msgid "You've only just had one."
+msgstr "Vous venez d'en prendre."
 
 #: scripts/inventory_screen.gd
 msgid "You: %s"
@@ -23813,6 +23841,10 @@ msgid "Lair"
 msgstr "Repaire"
 
 #: scripts/map_screen.gd
+msgid "Map %d / %d"
+msgstr "Carte %d / %d"
+
+#: scripts/map_screen.gd
 msgid "Not found yet"
 msgstr "Pas encore trouvé"
 
@@ -24181,16 +24213,16 @@ msgid "+%d stats"
 msgstr "+%d carac."
 
 #: scripts/rankup_screen.gd
+msgid "+1 bonus"
+msgstr "+1 bonus"
+
+#: scripts/rankup_screen.gd
+msgid "+1 bonus skill point"
+msgstr "+1 point de compétence en bonus"
+
+#: scripts/rankup_screen.gd
 msgid "+1 bonus skill point, to spend beyond the tree (Stats)"
 msgstr "+1 point de compétence bonus, à dépenser au-delà de l'arbre (Stats)"
-
-#: scripts/rankup_screen.gd
-msgid "+1 skill"
-msgstr "+1 comp."
-
-#: scripts/rankup_screen.gd
-msgid "+1 skill point"
-msgstr "+1 point de compétence"
 
 #: scripts/rankup_screen.gd
 msgid "By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"
