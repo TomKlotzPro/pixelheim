@@ -546,16 +546,16 @@ func _set_guard(on: bool) -> void:
 	(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", GUARD_RIM if on else Color.TRANSPARENT)
 
 
-## Stands still and glows for the tell, then does `then`.
+## Stands still, its outline heating for the tell, then does `then`.
 func _flash(move: Dictionary, then: Callable) -> void:
 	var calls := String(move.get("move", "")) == "howl"
 	enemy.begin_cast()
 	enemy.attack.draw_back_at("roar" if calls else "windup")
 	telling = String(move.get("move", ""))
 	_glow = enemy.sprite.create_tween()
-	_glow.tween_property(enemy.sprite, "modulate", Color(1.8, 1.0, 0.5), float(move["tell"]))
+	_glow.tween_method(Juice.heats(enemy.sprite), 0.0, 1.0, float(move["tell"]))
 	_glow.tween_callback(func() -> void:
-		enemy.sprite.modulate = Color.WHITE
+		Juice.heats(enemy.sprite).call(0.0)
 		if enemy.dying:
 			return
 		_told += 1
@@ -591,7 +591,7 @@ func interrupt() -> bool:
 		_rise()
 	if _glow != null and _glow.is_running():
 		_glow.kill()
-		enemy.sprite.modulate = Color.WHITE
+		Juice.heats(enemy.sprite).call(0.0)
 		broke = true
 	if enemy.guarding:
 		_shine.kill()

@@ -1,9 +1,9 @@
 shader_type canvas_item;
-// A fighter's sprite (PIX-226): a hit flashes it pure white, a clean
-// silhouette rather than a brightened tint; a death dissolves it pixel by
-// pixel, the pixels about to go glowing like embers. Both by the sprite's own
-// texels, so the art stays crisp. The fighter sets `flash` and `dissolve`
-// (0..1) on its own copy of the material; the villagers share one, never
+// A fighter's sprite (PIX-226): a hit flashes it white, its ink kept; about
+// to strike, its outline heats; a death dissolves it pixel by pixel, the
+// pixels about to go glowing like embers. All by the sprite's own texels, so
+// the art stays crisp. The fighter sets `flash`, `heat` and `dissolve` (0..1)
+// on its own copy of the material; the villagers share one, never
 // flashed (Npc). On the desktop app's linear canvas (PIX-227) the flash fades
 // as it does in the browser; `ember`, a colour, reaches it already linear.
 // In the dark the lights rim its edge on the side facing them (PIX-531,
@@ -27,13 +27,22 @@ uniform float stands = 0.0;
 // it (StairRise), nor a hero on a screen no night reaches (RankupScreen).
 uniform bool relief_rimmed = true;
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
-// Texels darker than this keep their colour through a flash (PIX-497: the
-// hero's outline, so they read under a bite's spark); 0 flashes all.
-uniform float keep : hint_range(0.0, 1.0) = 0.0;
-// A great foe (`stands`) is half the screen: struck, it pales and keeps its
-// drawing, where a small one goes white whole.
-const float GREAT_FLASH = 0.5;
-const float GREAT_KEEP = 0.215;
+// Struck, a figure goes white and its ink stays: what is darker than INK
+// keeps its colour, what is lighter pales the more the lighter it is, so it
+// is a drawing still and no blot. A great foe (`stands`) is half the screen,
+// and pales less.
+const float INK = 0.215;
+const float LIT = 0.75;
+const float FLASHED = 0.95;
+const float GREAT_FLASHED = 0.5;
+// About to strike, a figure heats (Juice.heat): its outline goes from ink
+// through ember to gold as the blow comes, its own fire at any hour, and
+// lights what lies just inside it. A tint over it all hid the drawing.
+uniform float heat : hint_range(0.0, 1.0) = 0.0;
+const vec3 HEAT_DULL = vec3(0.66, 0.16, 0.14);
+const vec3 HEAT_EMBER = vec3(0.98, 0.42, 0.14);
+const vec3 HEAT_GOLD = vec3(1.0, 0.76, 0.28);
+const vec3 HEAT_ON = vec3(1.35, 0.92, 0.72);
 uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 ember : source_color = vec3(1.0, 0.55, 0.2);
 // How wide the glowing rim of the dissolve is.
@@ -92,12 +101,24 @@ void fragment() {
 	// Unflashed, untouched: on the linear canvas the round trip isn't exact.
 	if (flash > 0.0) {
 		vec3 shown = to_display(c.rgb);
-		float struck = stands > 0.0 ? flash * GREAT_FLASH : flash;
-		float dark = stands > 0.0 ? max(keep, GREAT_KEEP) : keep;
-		c.rgb = to_canvas(mix(shown, vec3(1.0), struck * step(dark, max(shown.r, max(shown.g, shown.b)))));
+		float light = max(shown.r, max(shown.g, shown.b));
+		c.rgb = to_canvas(mix(shown, vec3(1.0), flash * (stands > 0.0 ? GREAT_FLASHED : FLASHED) * smoothstep(INK, LIT, light)));
 	}
+	// Its own light: neither the night nor a lamp changes it.
 	bool outlined = false;
 	bool past = false;
+	if (heat > 0.0 && c.a > 0.5) {
+		vec3 fire = mix(mix(HEAT_DULL, HEAT_EMBER, smoothstep(0.0, 0.5, heat)), HEAT_GOLD, smoothstep(0.55, 1.0, heat));
+		vec3 shown = to_display(c.rgb);
+		if (dot(RIM_SIDES(1.0, 0), vec4(1.0)) > 0.0) {
+			outlined = true;
+			vec3 tone = max(to_canvas(world_tone.rgb), vec3(0.05));
+			c.rgb = to_canvas(mix(to_display(c.rgb * tone), fire, smoothstep(0.0, 0.3, heat))) / tone;
+		} else {
+			float near = dot(RIM_CORNERS(1.0, 0) + RIM_SIDES(2.0, 0), vec4(1.0)) > 0.0 ? 0.55 : 0.2;
+			c.rgb = to_canvas(mix(shown, min(shown * HEAT_ON + fire * 0.12, vec3(1.0)), heat * near));
+		}
+	}
 	if (outline.a > 0.0) {
 		vec2 texel = floor(UV / TEXTURE_PIXEL_SIZE);
 		vec2 lo = round(REGION_RECT.xy / TEXTURE_PIXEL_SIZE);
@@ -106,10 +127,12 @@ void fragment() {
 		if (past) {
 			c = vec4(0.0);
 		}
+		bool round_it = false;
 		if (dissolve == 0.0 && FRAME_A(texel) < 0.5) {
-			outlined = max(max(FRAME_A(texel + vec2(-1.0, 0.0)), FRAME_A(texel + vec2(1.0, 0.0))), max(FRAME_A(texel + vec2(0.0, -1.0)), FRAME_A(texel + vec2(0.0, 1.0)))) >= 0.5;
+			round_it = max(max(FRAME_A(texel + vec2(-1.0, 0.0)), FRAME_A(texel + vec2(1.0, 0.0))), max(FRAME_A(texel + vec2(0.0, -1.0)), FRAME_A(texel + vec2(0.0, 1.0)))) >= 0.5;
 		}
-		if (outlined) {
+		if (round_it) {
+			outlined = true;
 			c = vec4(outline.rgb / max(to_canvas(world_tone.rgb), vec3(0.05)), outline.a * shown_alpha);
 		}
 	}

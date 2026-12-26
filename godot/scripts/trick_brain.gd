@@ -74,9 +74,8 @@ const MOUND_RISE := -6.0
 const DIG := Vector2(1.2, 0.6)
 const DIG_SINK := 5.0
 ## A reloading gunner tamps its charge, squashed down twice (held there
-## with motion reduced); taking aim it glows as its shot's tell does.
+## with motion reduced); taking aim it heats as any foe about to strike.
 const TAMP := Vector2(1.1, 0.85)
-const AIM_GLOW := Color(1.6, 1.1, 0.6)
 ## Over a reloading gunner's head, a clock whose hand sweeps round while it
 ## reloads: held a quarter round with motion reduced.
 const CLOCK := "clock_mark"
@@ -1226,7 +1225,7 @@ func _take_aim() -> void:
 	var sprite: AnimatedSprite2D = enemy.sprite
 	enemy.play("windup")
 	_pose = sprite.create_tween()
-	_pose.tween_property(sprite, "modulate", AIM_GLOW, tell)
+	_pose.tween_method(Juice.heats(sprite), 0.0, 1.0, tell)
 	_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _fire)
 
 
@@ -1269,6 +1268,7 @@ func _rest_pose() -> void:
 	enemy.sprite.position = enemy.rest_at
 	enemy.sprite.scale = enemy.rest_scale
 	enemy.sprite.modulate = Color.WHITE
+	Juice.heats(enemy.sprite).call(0.0)
 	if _aura != null:
 		_aura.queue_free()
 		_aura = null

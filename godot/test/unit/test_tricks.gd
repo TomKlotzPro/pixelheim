@@ -1384,7 +1384,7 @@ func test_a_gunner_reloads_then_fires_a_volley_down_a_marked_lane() -> void:
 	assert_eq(gunner.trick.state, "spent")
 	assert_eq(GameState.hero.hp, hp - 1, "a hero who stayed in it is struck")
 	assert_eq(gunner.attack.shot_left, float(gunner.attack.shot["every"]), "its next shot a whole while off")
-	assert_eq(gunner.sprite.modulate, Color.WHITE)
+	assert_eq(gunner.sprite.material.get_shader_parameter("heat"), 0.0)
 	_run(gunner, float(trick["winded"]) - 0.2)
 	assert_eq(gunner.mode, "cast", "its gun spent a moment: the hero's turn")
 	_run(gunner, 0.2 + TICK)
@@ -1465,7 +1465,7 @@ func test_taking_aim_a_blow_doesnt_stop_it_and_a_stun_does() -> void:
 	gunner.take_hit(1, HERO_AT, {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
 	assert_eq(gunner.trick.state, "", "a stun breaks it")
 	assert_has(_world.fx.words, Text.t("Interrupted!"))
-	assert_eq(gunner.sprite.modulate, Color.WHITE)
+	assert_eq(gunner.sprite.material.get_shader_parameter("heat"), 0.0)
 	await wait_physics_frames(2)
 	assert_eq(_marks().size(), 0, "its lane taken back")
 

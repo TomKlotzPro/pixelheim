@@ -271,7 +271,7 @@ func test_a_stun_breaks_a_told_bolt_its_glow_and_its_marks() -> void:
 	brain._keep(Telegraph.mark(_world, _over_hero(), TELL, Callable(), false))
 	brain._flash({"tell": TELL}, func() -> void: flown[0] = true)
 	_stun(foe)
-	assert_eq(foe.sprite.modulate, Color.WHITE, "the glow let go")
+	assert_eq(foe.sprite.material.get_shader_parameter("heat"), 0.0, "its outline cools")
 	await wait_seconds(STRUCK_BY)
 	assert_false(flown[0], "the bolt never flew")
 	assert_eq(_marks_left(), 0, "its way off the ground")
@@ -296,7 +296,7 @@ func test_a_stun_breaks_a_common_foes_bite_and_the_foe_stands_as_it_was() -> voi
 	_stun(foe)
 	assert_lt(foe.attack.tell_left, 0.0, "no bite is coming")
 	assert_eq(foe.sprite.position, at, "out of its crouch")
-	assert_eq(foe.sprite.modulate, Color.WHITE)
+	assert_eq(foe.sprite.material.get_shader_parameter("heat"), 0.0, "its outline cools")
 	assert_eq(_world.fx.words.size(), 1, "the word rises")
 
 

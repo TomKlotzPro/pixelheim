@@ -198,7 +198,7 @@ func _ready() -> void:
 	rest_at = sprite.position
 	# Its own flash and dissolve; the week's legend outlined in its lair's gold
 	# on the map, the one to hunt in its pack.
-	sprite.material = Juice.fighter_material(0.0, UiStyle.GOLD if fighter.has("legend") else Color.TRANSPARENT)
+	sprite.material = Juice.fighter_material(UiStyle.GOLD if fighter.has("legend") else Color.TRANSPARENT)
 	gait = Gait.new(sprite, art)
 	play("idle")
 	stance.take()

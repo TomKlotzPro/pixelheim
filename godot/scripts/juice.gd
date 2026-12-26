@@ -1,7 +1,7 @@
 class_name Juice
 ## areas: combat
-## How a fight feels (PIX-226): a pure-white flash when a blow lands, a
-## death that dissolves pixel by pixel into embers, a squash and stretch on
+## How a fight feels (PIX-226): a foe's outline heating as its blow comes, a
+## white flash when one lands, a death that dissolves pixel by pixel into embers, a squash and stretch on
 ## the hero, and a slash's arc trailing every swing in the weapon's colour.
 ## Pure helpers and constants; the fighters and the world call them.
 
@@ -10,10 +10,6 @@ const FIGHTER_SHADER := preload("res://shaders/fighter.gdshader")
 const FLASH_SECONDS := 0.1
 const KILL_FLASH_SECONDS := 0.18
 const DISSOLVE_SECONDS := 0.45
-## The hero's flash leaves texels darker than this as they are (PIX-497):
-## our outline, 2e2036, so the hero keeps their shape under a bite's spark
-## where a foe goes white whole.
-const HERO_KEEP := 0.215
 ## The hero's shapes: setting off (taller, with the walk's first frame, the
 ## rise off the back foot: PIX-243), settling when the walk stops (a little
 ## wider, the weight coming down onto both feet), landing a roll (wider), a
@@ -91,15 +87,22 @@ static func heavy(lost: int, max_hp: int) -> bool:
 
 ## A fighter's own copy of the flash-and-dissolve material, outlined in
 ## `outline` (the week's legend's gold, PIX-678) or not at all.
-static func fighter_material(keep := 0.0, outline := Color.TRANSPARENT) -> ShaderMaterial:
+static func fighter_material(outline := Color.TRANSPARENT) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = FIGHTER_SHADER
-	material.set_shader_parameter("keep", keep)
 	material.set_shader_parameter("outline", outline)
 	return material
 
 
-## Flashes `sprite` pure white and back over `seconds`; not with reduced
+## How near its blow a figure is, 0 to 1, set on it: its outline heats from ink
+## to gold as the blow comes, its drawing kept (fighter.gdshader's `heat`). To
+## be tweened over what warns of a blow, and called with 0 once it falls or is
+## let go.
+static func heats(sprite: CanvasItem) -> Callable:
+	return _setter(sprite.material as ShaderMaterial, "heat")
+
+
+## Flashes `sprite` white, its ink kept, and back over `seconds`; not with reduced
 ## motion (PIX-583: the option promised no flashes, and a blow still flashed).
 static func flash(sprite: CanvasItem, seconds := FLASH_SECONDS) -> void:
 	var material := sprite.material as ShaderMaterial
