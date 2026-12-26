@@ -11,7 +11,8 @@ func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
 	var files := DirAccess.get_files_at(FOLDER) if DirAccess.dir_exists_absolute(FOLDER) else PackedStringArray()
 	for file: String in files:
 		var name := file.get_basename()
-		if file.get_extension() != "json" or not ResourceLoader.exists(WorldArt.SHEET % name):
+		# The fights' strips stand on no foot: ItemIcons.effect reads them (test_skill_fx).
+		if file.get_extension() != "json" or name == "spells" or not ResourceLoader.exists(WorldArt.SHEET % name):
 			continue
 		families += 1
 		var sheet := _image(WorldArt.SHEET % name)
