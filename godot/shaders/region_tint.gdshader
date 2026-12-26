@@ -69,6 +69,7 @@ uniform vec2 ice_pixels = vec2(1.0);
 uniform sampler2D plans : filter_linear, repeat_disable;
 uniform vec4 meadow_plan;
 uniform vec4 rock_plan;
+uniform vec4 bed_plan;
 uniform vec4 ice_plan;
 uniform vec4 paved_plan;
 uniform vec4 floor_plan;
@@ -381,7 +382,8 @@ void fragment() {
 		inland = INLAND_NONE;
 	}
 	bool drawn_back = inland == INLAND_LAND;
-	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb) : SEA_NONE;
+	float lift = 0.0;
+	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb, lift) : SEA_NONE;
 	// A bank's own turf, earth and stones, the rock's and the beach's: toned
 	// as the land is, never drawn over as its grass or its dirt.
 	bool turf = inland == INLAND_BANK || rock == CLIFF_ROCK || rock == CLIFF_TURF || sea == SEA_BEACH;

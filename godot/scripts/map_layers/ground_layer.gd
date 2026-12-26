@@ -153,6 +153,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.kept.grow_meadow(water)
 	view.kept.raise_cliffs(water)
 	view.ground_plans = {"meadow": view.kept.meadow_image, "rock": view.kept.rock_image}
+	if view.kept.bed_image != null:
+		view.ground_plans["bed"] = view.kept.bed_image
 	water.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_tint.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_layer.material = water

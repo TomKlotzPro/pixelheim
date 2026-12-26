@@ -39,11 +39,21 @@ const float STORM_SURF = 0.5;
 // How far up the beach the weed lies, and how far the sea draws the land.
 const float WEED_AT = 9.0;
 const float BEACH = 13.0;
-// The swell: this many pixels from crest to crest, so many crests a second,
-// and how far along one a crest holds.
-const float ROLL = 27.0;
+// The sea's depth in tones from the beach to the deep, how far (in tones) its
+// long bends move them, and at which the bed is lost to sight.
+const float SEA_LEVELS = 3.2;
+const float SEA_BENT = 0.9;
+const float BED_SEEN = 1.3;
+// How tall a row of weed may grow, and a stone's own patch of the bed, in
+// pixels.
+const float WEED_ROW = 9.0;
+const vec2 BED_STONES = vec2(41.0, 23.0);
+// The swell: this many pixels from crest to crest and so many crests a
+// second, coming in to the land; and the long one of the deep.
+const float ROLL = 29.0;
 const float ROLL_PACE = 0.09;
-const float ROLL_LONG = 46.0;
+const float ROLL_FAR = 58.0;
+const float ROLL_FAR_PACE = 0.035;
 // A pier's posts: one each POST_EVERY pixels under each side, a half-gap
 // from the cell's ends so no ring is cut there. A post froths only near its
 // swell's top (past POST_PEAK), and on each swell only some do (POST_QUIET
@@ -111,6 +121,20 @@ bool pier_posts(vec2 px, vec2 local_px) {
 	return false;
 }
 
+// The wind's combing of sand, the water's under it: which row of a furrow the
+// plane pixel `px` lies on (0 its dark, 1 its light), -1 for flat sand;
+// `share` more of it combed than on the beach.
+int furrow(vec2 px, float share) {
+	float combed = value_noise(px / vec2(47.0, 31.0) + 41.3) - 0.56 + share;
+	if (combed <= 0.0) {
+		return -1;
+	}
+	float line = px.y + 2.2 * sin(px.x * 0.13 + value_noise(px / 23.0) * 6.0);
+	float row = floor(line / 5.0);
+	// Each furrow starts and ends where it likes near the patch's edge.
+	return combed > 0.12 * hash(vec2(row, floor((px.x + row * 7.0) / 11.0))) ? int(line - row * 5.0) : 5;
+}
+
 // Dry sand at the plane pixel `px`: broad flat tones, the wind's combing on
 // some of it, a shell or a pebble in a few places.
 vec3 sand_at(vec2 px) {
@@ -141,52 +165,94 @@ vec3 sand_at(vec2 px) {
 	}
 	float broad = value_noise(px / vec2(61.0, 37.0) + 8.8);
 	int tone = broad > 0.62 ? 4 : 3;
-	float combed = value_noise(px / vec2(47.0, 31.0) + 41.3) - 0.56;
-	if (combed > 0.0) {
-		float line = px.y + 2.2 * sin(px.x * 0.13 + value_noise(px / 23.0) * 6.0);
-		float row = floor(line / 5.0);
-		float into = floor(line - row * 5.0);
-		// Each furrow starts and ends where it likes near the patch's edge.
-		if (combed > 0.12 * hash(vec2(row, floor((px.x + row * 7.0) / 11.0)))) {
-			tone = into < 1.0 ? 2 : (into < 2.0 ? 4 : tone);
-		}
-	} else if (hash(floor(px / vec2(2.0, 1.0)) + 0.9) > 0.988) {
+	int combed = furrow(px, 0.0);
+	if (combed == 0) {
+		tone = 2;
+	} else if (combed == 1) {
+		tone = 4;
+	} else if (combed < 0 && hash(floor(px / vec2(2.0, 1.0)) + 0.9) > 0.988) {
 		tone -= 1;
 	}
 	return INK_SAND[tone];
 }
 
-// The sea's ink at the plane pixel `px`, `shore` pixels out from the water's
-// line at rest, `deep` 0 (the shallows) to 1.
-int sea_tone(vec2 px, float shore, float deep) {
-	// Level strokes where two depths meet.
-	float band = value_noise(vec2((px.x - floor(world_time * 1.5)) / 29.0, px.y / 3.0) + 17.7) - 0.5;
-	float level = deep * 2.0 + band * 0.75;
-	int tone = level > 1.45 ? 1 : (level > 0.55 ? 2 : 3);
-	if (tone == 3 && shore + band * 9.0 < 6.0) {
-		tone = 4;
+// What lies on the bed at `px`, seen through `level` of water (0 by the shore,
+// BED_SEEN where it is lost), over which the water's own tone is `tone`.
+vec3 bed_ink(vec2 px, float level, int tone) {
+	bool near = level < 0.8;
+	// Weed: a bed of it here and there, frond by frond on its row, leaning
+	// further towards its tip.
+	float row = floor(px.y / WEED_ROW);
+	float up = (row + 1.0) * WEED_ROW - 1.0 - px.y;
+	float lean = floor(up * 0.4 * sin(world_time * 0.9 + row * 1.7 + px.x * 0.05) + 0.5);
+	float frond = floor((px.x - lean + row * 2.0) / 2.0);
+	float grown = value_noise(vec2(frond * 2.0, row * WEED_ROW) / vec2(31.0, 17.0) + 77.1) - 0.6;
+	if (grown > 0.0 && up < 2.0 + 14.0 * grown + 3.0 * hash(vec2(frond, row)) && mod(px.x - lean + row * 2.0, 2.0) < 1.0) {
+		return near ? INK_GRASS[0] : INK_WATER[max(tone - 1, 1)];
 	}
-	// The swell, its crests long and bent, each a while and then the next.
-	float line = px.y + 9.0 * value_noise(px / vec2(90.0, 60.0) + 3.1) + 5.0 * sin(px.x * 0.031 + 1.7);
-	float at = line / ROLL - world_time * ROLL_PACE;
-	float row = floor(at);
-	float behind = floor((at - row) * ROLL);
-	float holds = value_noise(vec2((px.x + row * 37.0) / ROLL_LONG, row * 5.3)) - 0.52;
-	if (holds > 0.0 && shore > 14.0) {
-		float thick = 1.0 + floor(holds * 7.0);
-		if (behind < thick) {
-			tone += 1;
-		} else if (behind >= ROLL - 2.0 - thick && behind < ROLL - 1.0 && tone > 1) {
-			tone -= 1;
+	// A stone, lit from the upper left, its dark under it.
+	vec2 place = floor(px / BED_STONES);
+	float found = hash(place + 61.7);
+	if (found > 0.62) {
+		vec2 off = px - (place + vec2(0.3) + 0.4 * vec2(hash(place + 1.9), hash(place + 7.3))) * BED_STONES;
+		vec2 size = vec2(2.5 + 9.0 * (found - 0.62), 1.6 + 4.0 * (found - 0.62));
+		float round = length(off / size);
+		if (round < 1.0) {
+			return INK_WATER[near ? (off.y < -0.4 * size.y && off.x < 1.0 ? tone : max(tone - 2, 1)) : max(tone - 1, 1)];
 		}
 	}
-	return tone;
+	int combed = furrow(px, 0.3 - 0.22 * level);
+	return INK_WATER[combed == 0 ? min(tone + 1, 5) : tone];
+}
+
+// How a crest of the swell stands at `px`: 1 on its shoulder, where the light
+// lies, -1 in the trough under it, 0 between crests. They come in one behind
+// the other, `apart` pixels, at `pace` crests a second, each long and bent
+// and thinning out at its ends, as many as `most` lets be (0 to 1).
+float crest_at(float line, float along, float apart, float pace, float most) {
+	float at = line / apart + world_time * pace;
+	float row = floor(at);
+	float under = floor((at - row) * apart);
+	float holds = value_noise(vec2((along + row * 37.0) / (apart * 1.7), row * 5.3)) - 1.0 + most;
+	if (holds <= 0.0) {
+		return 0.0;
+	}
+	float light = 1.0 + floor(holds * apart * 0.09);
+	return under < light ? 1.0 : (under < light + floor(holds * apart * 0.36) ? -1.0 : 0.0);
+}
+
+// The sea's ink at the plane pixel `px`, `shore` pixels out from the water's
+// line at rest, over a bed `deep` down (0 to 1), and how the swell stands
+// there (`lift`: crest_at's), `white` of a storm on it (0 to 1).
+vec3 sea_ink(vec2 px, float shore, float deep, float white, out float lift) {
+	lift = 0.0;
+	// The bed falls away in long bends, and one depth meets the next in level
+	// strokes.
+	float bent = value_noise(px / vec2(83.0, 57.0) + 5.7) - 0.5;
+	float stroke = value_noise(vec2((px.x - floor(world_time * 1.5)) / 29.0, px.y / 3.0) + 17.7) - 0.5;
+	float level = deep * SEA_LEVELS + bent * min(deep * 6.0, 1.0) * SEA_BENT + stroke * 0.5;
+	int tone = level > 2.0 ? 1 : (level > 0.9 ? 2 : (level > 0.25 || shore + stroke * 9.0 > 20.0 ? 3 : 4));
+	if (level < BED_SEEN) {
+		// Through the shallows: the sand still combed, a stone, weed. What lies
+		// there slips a pixel aside and back as the water moves over it.
+		vec2 bed = px + vec2(floor(1.2 * sin(px.y * 0.45 + world_time * 1.1) + 0.5), 0.0);
+		return bed_ink(bed, level, tone);
+	}
+	float line = px.y + px.x * 0.12 + 13.0 * value_noise(px / vec2(110.0, 70.0) + 3.1) + 5.0 * sin(px.x * 0.031 + 1.7);
+	lift = crest_at(line, px.x, ROLL, ROLL_PACE, 0.42 + 0.2 * white - 0.35 * step(2.0, level));
+	if (level > 1.6) {
+		float far = crest_at(line * 0.8 + px.x * 0.1, px.x, ROLL_FAR, ROLL_FAR_PACE, min(0.5, (level - 1.6) * 0.9) + 0.15 * white);
+		lift = far != 0.0 ? far : lift;
+	}
+	return INK_WATER[clamp(tone + int(lift), 0, 5)];
 }
 
 // Saltmere's sea and its beach at map pixel `p` (`px` its place in the
-// plane), `base` the ground as Shade drew it, then as it is now.
-int sea_at(vec2 p, vec2 px, inout vec3 base) {
-	vec3 here = plan_read(rock_plan, (p - rock_origin) / rock_pixels).rgb;
+// plane), `base` the ground as Shade drew it, then as it is now, `lift` how
+// the swell stands there (crest_at).
+int sea_at(vec2 p, vec2 px, inout vec3 base, out float lift) {
+	lift = 0.0;
+	vec2 here = plan_read(rock_plan, (p - rock_origin) / rock_pixels).rg;
 	vec4 east = vec4(plan_read(rock_plan, (p + vec2(8.0, 8.0) - rock_origin) / rock_pixels).rg, plan_read(rock_plan, (p + vec2(8.0, -8.0) - rock_origin) / rock_pixels).rg);
 	vec4 west = vec4(plan_read(rock_plan, (p + vec2(-8.0, 8.0) - rock_origin) / rock_pixels).rg, plan_read(rock_plan, (p - vec2(8.0, 8.0) - rock_origin) / rock_pixels).rg);
 	// How much sea lies round the pixel, and rock.
@@ -214,17 +280,17 @@ int sea_at(vec2 p, vec2 px, inout vec3 base) {
 	if (shore >= -up || (steep && drawn)) {
 		float edge = shore + up;
 		bool foam = false;
-		int tone;
+		vec3 ink;
 		if (shore < 0.0 && !steep) {
 			// The wash on the sand: its lip, a lace behind it, thin water.
 			foam = edge < 1.0 + float(c < RUN_IN) && broken > (c < RUN_IN ? 0.12 : 0.3 + c * 0.35);
-			tone = edge < 4.0 && grain < 0.25 * (1.0 - c) ? 5 : 4;
+			ink = INK_WATER[edge < 4.0 && grain < 0.25 * (1.0 - c) ? 5 : 4];
 		} else {
-			tone = sea_tone(px, shore, plan_read(rock_plan, (p + (vec2(value_noise(px / 41.0 + 13.1), value_noise(px / 41.0 + 71.9)) - 0.5) * 22.0 - rock_origin) / rock_pixels).b);
+			ink = sea_ink(px, shore, plan_read(bed_plan, (p - rock_origin) / rock_pixels).r, white, lift);
 			if (steep) {
 				// It slaps the rock and falls back.
 				foam = shore < 1.5 + 2.0 * swept * run + 2.0 * white && broken > 0.3;
-				tone = !foam && shore < 4.0 && grain < 0.4 * swept ? 4 : tone;
+				ink = !foam && shore < 4.0 && grain < 0.4 * swept ? INK_WATER[4] : ink;
 			} else {
 				// The next wave: a pale back a way out, breaking as it comes.
 				float front = SURF_FROM * (1.0 - c) * run + (broken - 0.5) * 2.0;
@@ -233,7 +299,7 @@ int sea_at(vec2 p, vec2 px, inout vec3 base) {
 				if (run > 0.0 && holds > 0.42 - 0.4 * c - 0.3 * white) {
 					foam = off >= 0.0 && off < 0.8 + 1.4 * c + 2.0 * white && c > 0.25;
 					if (!foam && off >= -1.0 && off < 2.5 + 2.0 * c) {
-						tone = off < 0.0 ? max(tone - 1, 1) : (c > 0.25 && grain < 0.3 ? 5 : 4);
+						ink = INK_WATER[off < 0.0 ? 3 : (c > 0.25 && grain < 0.3 ? 5 : 4)];
 					}
 				}
 				foam = foam || (up < 0.5 && shore < 1.0 && broken > 0.3);
@@ -248,7 +314,7 @@ int sea_at(vec2 p, vec2 px, inout vec3 base) {
 		if (!foam && !steep) {
 			foam = pier_posts(px, p - mask_origin);
 		}
-		base = foam ? moonlit(INK_ICE[5]) : (glint ? (beam > 0.0 ? INK_FLAME[4] : INK_WATER[5]) : INK_WATER[tone]);
+		base = foam ? moonlit(INK_ICE[5]) : (glint ? (beam > 0.0 ? INK_FLAME[4] : INK_WATER[5]) : ink);
 		return SEA_WATER;
 	}
 	bool sand = drawn || distance(base, SAND_INKS[3]) < 0.03 || shore > -BEACH * 0.5;
