@@ -242,6 +242,12 @@ static func rim_strength(dark_now: float) -> float:
 	return Lights.RIM * smoothstep(Lights.RIM_DUSK, Lights.LANTERN_DARK, dark_now) if rim_on else 0.0
 
 
+## The sun's rim, as strong as the shadows it casts are (`strength`,
+## DayNight.sun's z under this sky): so none in a room, by night or in rain.
+static func sun_rim(strength: float) -> float:
+	return smoothstep(0.0, 0.5, strength) if rim_on else 0.0
+
+
 ## The moon's rim (PIX-545), as the shaders make it of `light_rim` and the
 ## sun's w: a clear night's under the sky, none through cloud, underground,
 ## indoors or through the Night of Ash's smoke.
@@ -417,6 +423,7 @@ func _process(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("relief", relief_strength())
 	# And rim what stands on its side facing them, in the dark (PIX-531).
 	RenderingServer.global_shader_parameter_set("light_rim", rim_strength(dark))
+	RenderingServer.global_shader_parameter_set("sun_rim", sun_rim(sun.z * (1.0 - overcast)))
 	var still: bool = GameState.settings.reduce_motion
 	_warm.visible = _warm_frames > 0
 	if _warm.visible and is_instance_valid(lantern):

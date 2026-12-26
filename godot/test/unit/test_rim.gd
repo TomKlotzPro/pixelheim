@@ -44,6 +44,7 @@ func test_the_setting_is_remembered_and_takes_every_rim_off() -> void:
 	assert_false(GameState.settings.rim, "flipped off")
 	assert_false(LightRig.rim_on, "the rig's one switch")
 	assert_eq(LightRig.rim_strength(1.0), 0.0, "light_rim: none at night")
+	assert_eq(LightRig.sun_rim(1.0), 0.0, "sun_rim: none at noon")
 	assert_eq(LightRig.flash_rim(1.0, 1.0, false), 0.0, "rim_flash: none at a strike's height")
 	var rig := LightRig.new()
 	assert_eq(rig.moon_rim(MapData.load_by_id("town"), 1.0, 0.0), 0.0, "nor the moon's")
@@ -119,3 +120,11 @@ func test_the_villagers_share_the_fighters_shader() -> void:
 	assert_eq(Npc.rim_material(), folk, "one for every villager")
 	assert_string_contains(FileAccess.get_file_as_string("res://scripts/npc.gd"), "sprite.material = rim_material()")
 	assert_ne(Juice.fighter_material(), Juice.fighter_material(), "a fighter's own")
+
+
+## The sun rims what stands by day, as strongly as it casts shadows: none at
+## night, indoors or under a covered sky.
+func test_the_sun_rims_by_day() -> void:
+	assert_true(ProjectSettings.has_setting("shader_globals/sun_rim"), "a global the shaders read")
+	assert_eq(LightRig.sun_rim(0.0), 0.0, "no sun, no rim")
+	assert_eq(LightRig.sun_rim(DayNight.sun(DayNight.DAY_CYCLE_STEPS * 0.25).z), 1.0, "whole by a clear day")
