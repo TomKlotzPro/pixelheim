@@ -35,7 +35,7 @@ var _world: StubWorld
 
 
 class StubSkills extends SkillFx:
-	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0) -> void:
+	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0, _great := false) -> void:
 		pass
 
 
@@ -901,16 +901,14 @@ func test_a_troll_left_alone_mends_and_a_blow_stops_it() -> void:
 	_run(troll, TICK)
 	assert_eq(troll.trick.state, "mend", "left alone, it mends")
 	assert_eq(troll.mode, "cast", "standing still: the hero's turn")
-	assert_not_null(troll.trick._aura, "a pale ring under it, off its own green")
-	assert_eq(troll.trick._aura.get_child_count(), 1, "the ring alone without clear warnings")
+	assert_null(troll.trick._aura, "no ring without clear warnings")
 	_run(troll, 1.0 + 2.0 * TICK)
 	assert_eq(int(troll.fighter["hp"]), hp + 2 * Tricks.mended(int(troll.fighter["maxHp"]), TrickBrainScript.MEND_TICK, trick), "its wounds closing")
 	troll.take_hit(1, HERO_AT)
 	assert_eq(troll.trick.state, "", "a blow stops it")
 	assert_eq(troll.mode, "chase")
 	assert_has(_world.fx.words, Text.t("Interrupted!"))
-	assert_eq(troll.sprite.modulate, Color.WHITE, "its glow gone")
-	assert_null(troll.trick._aura, "and its ring")
+	assert_eq((troll.sprite.material.get_shader_parameter("sheen") as Color).a, 0.0, "its glow gone")
 	assert_eq(_world.foes.tricks_shown, {"mend": 1})
 	GameClock.origin = origin
 
@@ -924,8 +922,7 @@ func test_reduced_motion_holds_a_mending_trolls_glow() -> void:
 	GameClock.origin -= 200
 	_run(troll, 1.2 + TICK)
 	assert_eq(troll.trick.state, "mend")
-	assert_eq(troll.sprite.modulate, TrickBrainScript.MEND_TINT, "its glow, held, no pulse")
-	assert_eq(troll.trick._aura.scale, Vector2.ONE, "its ring whole and still")
+	assert_eq(troll.sprite.material.get_shader_parameter("sheen"), TrickBrainScript.MEND_SHEEN, "its glow, held, no pulse")
 	GameClock.origin = origin
 	GameState.settings.reduce_motion = still
 
@@ -942,6 +939,8 @@ func test_clear_warnings_outline_the_mends_ring_and_mark_it() -> void:
 	var drawn: Array = troll.trick._aura.get_children()
 	assert_eq(drawn.filter(func(node: Node) -> bool: return node is Line2D).size(), 2, "a dark outline under the ring")
 	assert_eq(drawn.filter(func(node: Node) -> bool: return node is Sprite2D).size(), 2, "a + at each side: a shape, not a colour")
+	troll.take_hit(1, HERO_AT)
+	assert_null(troll.trick._aura, "gone with the mending")
 	GameClock.origin = origin
 	GameState.settings.clear_warnings = plain
 
@@ -1384,7 +1383,7 @@ func test_a_gunner_reloads_then_fires_a_volley_down_a_marked_lane() -> void:
 	assert_eq(gunner.trick.state, "spent")
 	assert_eq(GameState.hero.hp, hp - 1, "a hero who stayed in it is struck")
 	assert_eq(gunner.attack.shot_left, float(gunner.attack.shot["every"]), "its next shot a whole while off")
-	assert_eq(gunner.sprite.modulate, Color.WHITE)
+	assert_eq(gunner.sprite.material.get_shader_parameter("heat"), 0.0)
 	_run(gunner, float(trick["winded"]) - 0.2)
 	assert_eq(gunner.mode, "cast", "its gun spent a moment: the hero's turn")
 	_run(gunner, 0.2 + TICK)
@@ -1465,7 +1464,7 @@ func test_taking_aim_a_blow_doesnt_stop_it_and_a_stun_does() -> void:
 	gunner.take_hit(1, HERO_AT, {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
 	assert_eq(gunner.trick.state, "", "a stun breaks it")
 	assert_has(_world.fx.words, Text.t("Interrupted!"))
-	assert_eq(gunner.sprite.modulate, Color.WHITE)
+	assert_eq(gunner.sprite.material.get_shader_parameter("heat"), 0.0)
 	await wait_physics_frames(2)
 	assert_eq(_marks().size(), 0, "its lane taken back")
 

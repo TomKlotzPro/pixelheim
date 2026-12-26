@@ -22,7 +22,7 @@ var _world: StubWorld
 
 
 class StubSkills extends SkillFx:
-	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0) -> void:
+	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0, _great := false) -> void:
 		pass
 
 
@@ -271,7 +271,7 @@ func test_a_stun_breaks_a_told_bolt_its_glow_and_its_marks() -> void:
 	brain._keep(Telegraph.mark(_world, _over_hero(), TELL, Callable(), false))
 	brain._flash({"tell": TELL}, func() -> void: flown[0] = true)
 	_stun(foe)
-	assert_eq(foe.sprite.modulate, Color.WHITE, "the glow let go")
+	assert_eq(foe.sprite.material.get_shader_parameter("heat"), 0.0, "its outline cools")
 	await wait_seconds(STRUCK_BY)
 	assert_false(flown[0], "the bolt never flew")
 	assert_eq(_marks_left(), 0, "its way off the ground")
@@ -296,7 +296,7 @@ func test_a_stun_breaks_a_common_foes_bite_and_the_foe_stands_as_it_was() -> voi
 	_stun(foe)
 	assert_lt(foe.attack.tell_left, 0.0, "no bite is coming")
 	assert_eq(foe.sprite.position, at, "out of its crouch")
-	assert_eq(foe.sprite.modulate, Color.WHITE)
+	assert_eq(foe.sprite.material.get_shader_parameter("heat"), 0.0, "its outline cools")
 	assert_eq(_world.fx.words.size(), 1, "the word rises")
 
 
@@ -327,10 +327,10 @@ func test_a_blow_is_drawn_back_until_it_lands() -> void:
 
 
 func test_a_mark_long_gone_is_no_tell_either() -> void:
-	# A band left over from a bite told and struck (clear warnings), freed.
+	# A band left over from a bite told and struck, freed.
 	var foe := _foe()
 	foe.attack._tell_mark = Telegraph.mark(_world, _over_hero(), TELL, Callable(), false)
-	await wait_seconds(TELL + 0.4)
+	await wait_seconds(TELL + Telegraph.COOLS + 0.1)
 	assert_eq(_marks_left(), 0, "faded out")
 	_stun(foe)
 	assert_eq(_world.fx.words.size(), 0)
@@ -400,9 +400,11 @@ func test_a_stun_takes_a_kept_guards_rim_with_it() -> void:
 	brain._set_guard(true)
 	var rim := func() -> Color: return (foe.sprite.material as ShaderMaterial).get_shader_parameter("outline")
 	assert_eq(rim.call(), EliteBrain.GUARD_RIM, "rimmed behind it")
+	assert_eq(foe.sprite.modulate, Color.WHITE, "in its own colours")
 	_stun(foe)
 	assert_false(foe.guarding, "the guard drops")
 	assert_eq(rim.call(), Color.TRANSPARENT, "and its rim with it")
+	assert_eq((foe.sprite.material.get_shader_parameter("sheen") as Color).a, 0.0, "and its sheen")
 
 
 func test_a_fall_takes_a_kept_guards_rim_with_it() -> void:

@@ -366,6 +366,31 @@ def rock_shards(t):
     return over(ground, dust, cel, front) if t > .15 else over(ground, dust, front, cel)
 
 
+# What a blade brought down on the ground throws up: the angle it goes, how far, how high, its size, when it leaves.
+CLODS = [(-2.75, 17, 15, 2.6, 0), (-.35, 19, 12, 2.4, .02), (-1.9, 8, 20, 2.1, 0), (-1.1, 11, 17, 1.7, .05), (2.6, 14, 8, 1.8, .03), (.5, 16, 7, 2., 0)]
+
+
+def thud(t):
+    """A great blow that came down on the ground: it cracks, clods jump and a low roll of dust goes out either side."""
+    ground, dust, cel, front = Cel(48, 40), Cel(48, 40), Cel(48, 40), Cel(48, 40)
+    cx, cy = 24, 29
+    if t < .75:
+        reach = key(t, (0, .7), (.12, 1), (.35, 1), (.75, .1))
+        for a, long, wide in ((-3., 17, 1.7), (-2.1, 9, 1.2), (-.7, 11, 1.4), (-.1, 18, 1.8), (.9, 11, 1.6), (2.3, 13, 1.6)):
+            x, y = math.cos(a) * long * reach, math.sin(a) * long * reach * .5
+            nx, ny = -math.sin(a) * wide * reach, math.cos(a) * wide * reach * .7
+            facet(ground, [(cx - nx, cy - ny), (cx + x * .45 + nx * 1.1, cy + y * .45 + ny * 1.4), (cx + x, cy + y), (cx + x * .55 - nx * .3, cy + y * .55 - ny * .1), (cx + nx, cy + ny)], 'ink', 0)
+    for a, r, late, low in ((-2.95, 3.6, 0, 0), (-.2, 3.9, 0, 0), (-1.7, 2.4, .06, 0), (.45, 2.7, .04, 1), (2.7, 3., .03, 1)):
+        p = max(0, t - late)
+        puff(front if low else dust, cx + math.cos(a) * (6 + 13 * p ** .55), cy + math.sin(a) * (2 + 5 * p ** .55) - 4 * p, r * (.75 + .6 * p ** .5), 'cinders', (3, 5, 6), max(0, p - .2) * 1.5, a + 2.2)
+    for k, (a, far, high, size, late) in enumerate(CLODS):
+        p = (t - late) / .78
+        if 0 <= p < 1:
+            chunk(cel, cx + math.cos(a) * far * p ** .7, cy + math.sin(a) * far * .4 * p - 4 * high * p * (1 - p), size * key(p, (.7, 1), (1, .5)), k + 5 * p, 'soil', (1, 3, 4), k)
+    cel.outline()
+    return over(ground, dust, cel, front)
+
+
 # What rises round the hero: 32 x 40, their chest at (16, 24), their feet at y 35, the top of their head at y 9. The gold is
 # laid, not added: added light turns white on grass by day and is lost on snow.
 
@@ -665,6 +690,7 @@ SPELLS = {
     'ice_crystals': {'frames': [ice_crystals(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 18], 'ground': 10},
     'rock_spike': {'frames': [rock_spike(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 26], 'ground': 10},
     'rock_shards': {'frames': [rock_shards(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [24, 27], 'ground': 9},
+    'thud': {'frames': [thud((i + 1) / 8.6) for i in range(6)], 'fps': 18, 'glow': False, 'at': [24, 24], 'ground': 5},
     'divine_heal': {'frames': [divine_heal(i / 11) for i in range(11)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'vitality_heal': {'frames': [vitality_heal(i / 12) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'light_barrier': {'frames': [light_barrier(i / 13) for i in range(13)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},

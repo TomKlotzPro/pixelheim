@@ -397,8 +397,11 @@ void light() {
 #ifdef RELIEF_RIM
 	// The art without the moon's tone: no light brightens that.
 	vec3 art = COLOR.rgb - rim_sky;
+	// An edge in a light of its own (rim_out.z below 0): no lamp dims it.
+	bool own_light = rim_out.z < 0.0;
 #else
 	vec3 art = COLOR.rgb;
+	bool own_light = false;
 #endif
 	vec3 lamp = LIGHT_COLOR.rgb;
 	LIGHT = vec4(lamp * art * LIGHT_ENERGY * shade, LIGHT_IS_DIRECTIONAL ? 1.0 : LIGHT_COLOR.a);
@@ -437,7 +440,7 @@ void light() {
 			LIGHT = share > 0.0 ? vec4(lamp_added(to_canvas(shown) - to_canvas(night_land)) / share, share) : vec4(0.0);
 		}
 #endif
-		if (!flat_ground && world_tone.w > 0.0) {
+		if (!flat_ground && !own_light && world_tone.w > 0.0) {
 			LIGHT.rgb = mix(LIGHT.rgb, lamp_added(art * to_canvas(flame) * shade - COLOR.rgb * to_canvas(world_tone.rgb)) * burn, world_tone.w);
 			LIGHT.a *= 2.0 - LIGHT.a;
 		}

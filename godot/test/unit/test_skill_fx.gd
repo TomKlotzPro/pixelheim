@@ -17,6 +17,16 @@ func _catalogue() -> Array[Dictionary]:
 	return skills
 
 
+## Every chain's last blow that bursts into something of its own.
+func _finishers() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for rhythm: Dictionary in Bestiary._data()["craft"]["rhythms"].values():
+		for blow: Dictionary in rhythm.get("chain", {}).get("blows", []):
+			if blow.has("lands"):
+				out.append(blow)
+	return out
+
+
 ## A strip of ours: drawn, moving, its frames whole on the sheet.
 func _assert_strip(strip: String, loop: bool, what: String) -> void:
 	var said := ItemIcons.spell(strip)
@@ -49,7 +59,12 @@ func test_every_skill_plays_strips_of_ours() -> void:
 func test_the_weapons_and_the_blows_have_theirs() -> void:
 	for weapon: String in ["bow", "staff"]:
 		_assert_strip(ItemIcons.shot(weapon), true, weapon)
-	_assert_strip(ItemIcons.impact(), false, "impact")
+	_assert_strip(ItemIcons.lands("staff"), false, "a staff's bolt landing")
+	for great: bool in [false, true]:
+		_assert_strip(ItemIcons.impact(great), false, "impact, great %s" % great)
+	_assert_strip("thud", false, "the finisher's landing")
+	for blow: Dictionary in _finishers():
+		_assert_strip(blow["lands"], false, "a finisher")
 
 
 ## A skill that reaches from afar is seen crossing the gap (PIX-410): it
@@ -70,7 +85,7 @@ func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
 ## What flies goes round without an end, what lands goes out: none does both.
 func test_no_strip_both_flies_and_lands() -> void:
 	var flown: Array[String] = []
-	var landed: Array[String] = [ItemIcons.impact()]
+	var landed: Array[String] = [ItemIcons.impact(), ItemIcons.impact(true), ItemIcons.lands("staff"), "thud"]
 	for skill: Dictionary in _catalogue():
 		var look := ItemIcons.skill_look(skill["name"])
 		if look["fly"] != "":
@@ -139,6 +154,16 @@ func test_the_ground_is_lit_under_the_strips() -> void:
 		var added := fx.get_children().slice(before)
 		assert_eq(added.filter(func(node: Node) -> bool: return node is PointLight2D).size(), 1, "the ground lit, glow %s" % glow)
 		assert_eq(added.filter(func(node: Node) -> bool: return node is Sprite2D).size(), 1 if glow else 0, "the burst only without strips")
+
+
+## A finisher, a crit or the blow that fells bursts wider than the others.
+func test_a_great_blow_bursts_wider() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	fx.impact(foe, Vector2(-16, 0))
+	fx.impact(foe, Vector2(-16, 0), SkillFx.IMPACT_ALPHA, true)
+	assert_eq(fx.asked, [ItemIcons.impact(), ItemIcons.impact(true)] as Array[String])
+	assert_gt(float(ItemIcons.spell(ItemIcons.impact(true))["cell"][2]), float(ItemIcons.spell(ItemIcons.impact())["cell"][2]))
 
 
 ## A skill's strips are its impact; with motion reduced nothing is drawn

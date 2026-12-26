@@ -120,7 +120,7 @@ static func _gear_dyes(worn: Dictionary) -> Dictionary:
 static func ring(anim: String, frame: int) -> Variant:
 	var way := anim.get_slice("_", 1)
 	var said := FigureArt.table("hero/hero.json")
-	var at: Variant = said["lantern"][FACINGS[way]][int(said["table"][anim.get_slice("_", 0)]["at"]) + frame]
+	var at: Variant = said["lantern"][FACINGS[way]][FigureArt.drawn(anim.get_slice("_", 0), frame)]
 	if at == null:
 		return null
 	var from := Vector2(at[0], at[1]) - Vector2.ONE * CELL / 2.0

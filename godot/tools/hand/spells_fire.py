@@ -268,18 +268,28 @@ def divine_fire():
 
 
 def sun_burst():
-    """A disc of light that opens from within into a ring, thick on the side the light comes from, its flares running round it; what is left draws back there."""
+    """A small sun over the foe: a white heart in a crown of rays, long and short in turn. The heart opens into a thin ring, the
+    crown turning with it; the rays run out of it and burn down to points."""
     n, frames, c = 8, [], 23.5
     for i in range(n):
-        cel = Cel(48, 48)
-        r = (10, 17.5, 19.6, 21, 22, 22.7, 23, 23.3)[i]
-        hole, off = (0, 0, 10.5, 16, 18.6, 21.2, 22.9, 24.4)[i], (0, 0, 3.4, 3.7, 3.1, 3.1, 2.9, 2.8)[i]
-        rim = np.minimum(ball(cel, c, c, r), -ball(cel, c + off, c + off, hole)) if hole else ball(cel, c, c, r)
-        if 0 < i < 5:
-            for a, long, high, wide in ((250, 74, 4.4, 3.4), (20, 40, 3, 2.4), (95, 62, 3.6, 2.6), (170, 34, 2.4, 2))[:5 - i]:
-                a += 16 * i
-                rim = np.maximum(rim, deep(cel, arc(c, c, r - 2, min(r + high, 23.2), a, a + long), [wide, wide * .8, .7]))
-        bands(cel, rim, LIGHT if i < 4 else LIGHT[:4] if i < 6 else LIGHT[:3] if i < 7 else LIGHT[1:2], (0, 1, 1.9, 3, 4.6) if i else (0, 1, 1.8, 2.6, 3.6))
+        cel, go = Cel(48, 48), ease(max(i - 1, 0) / (n - 2))
+        ring = (5.4, 9.2, 12.4, 15.2, 17.4, 19, 20.2, 21)[i]
+        depth = np.full((48, 48), -9.)
+        if i < 5:
+            depth = ball(cel, c, c, ring)
+            if i > 1:
+                depth = np.minimum(depth, -ball(cel, c, c, ring - (3.4, 2.4, 1.6)[i - 2]))
+        else:  # it breaks between the rays
+            for j in range(6):
+                depth = np.maximum(depth, deep(cel, arc(c, c, ring, ring, 60 * j + 14 + 26 * go, 60 * j + 14 + 26 * go + (30, 20, 9)[i - 5]), [.6, (1, .9, .8)[i - 5], .6]))
+        for j in range(12):
+            long, turn = j % 2 == 0, 30 * j + 26 * go
+            near = ring - 1 + (0 if long else -.6)
+            far = min(near + ((9, 15.4) if long else (5, 9))[min(i, 1)] * (1 - .86 * go), 21.8)
+            if i > 3 and not long:
+                continue
+            depth = np.maximum(depth, deep(cel, arc(c, c, near, max(far, near + 1.4), turn, turn), [(2.5 if long else 2) * (1.05 - .55 * go), (1.7 if long else 1.3) * (1.05 - .5 * go), .6]))
+        bands(cel, depth, LIGHT if i < 5 else LIGHT[:3] if i < 7 else LIGHT[:2], (0, .8, 1.5, 2.3, 3.6) if i < 2 else (0, .5, 1, 1.5, 9))
         frames.append(clean(cel))
     return {'frames': frames, 'fps': 18, 'glow': False, 'at': [24, 24]}
 
@@ -314,6 +324,26 @@ def spark():
         bands(cel, np.max([tail, left, right, point], 0), ARCANE[1:], (0, .9, 1.9, 2.7))
         frames.append(clean(cel))
     return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [8, 7]}
+
+
+def spark_burst():
+    """Where the staff's bolt lands: the white point opens, a ring of violet runs out of it and its wisps go out one by one."""
+    n, frames, x, y = 6, [], 15.5, 15.5
+    wisps = [(20, 13, 1.), (75, 11, .8), (130, 13.5, .95), (195, 11, .75), (250, 13, 1.), (310, 12, .85)]  # where to, how far, how thick
+    for i in range(n):
+        cel, u = Cel(32, 32), i / (n - 1)
+        if i < 2:
+            arms = [deep(cel, arc(x, y, 0, r * (.62, .95)[i], a, a), [(3.6, 3.2)[i], (2.2, 1.7)[i], .7]) for a, r, _ in wisps]
+            bands(cel, np.maximum(np.max(arms, 0), ball(cel, x, y, (5.6, 5.2)[i])), ARCANE[1:], (0, .9, 1.9, 2.7))
+        else:
+            for a, r, k in wisps:
+                go, long = r * (.62 + .5 * ease(u)), 5.5 * (1 - u)
+                bands(cel, deep(cel, arc(x, y, go - long, go, a - 18 * u, a), [.7, 2.5 * k * (1.12 - u), .7]), ARCANE[(1 if i < 4 else 0):], (0, .7, 1.5, 2.1))
+            if i < 4:  # the ring, open where it has begun to go
+                for a in (10, 130, 250):
+                    bands(cel, deep(cel, arc(x, y, 5.5 + 2.6 * i, 5.5 + 2.6 * i, a, a + (100, 62)[i - 2]), [.7, (1.7, 1.2)[i - 2], .7]), ARCANE[1:], (0, .8))
+        frames.append(clean(cel))
+    return {'frames': frames, 'fps': 20, 'glow': False, 'at': [16, 16]}
 
 
 def thunder():
@@ -363,4 +393,4 @@ def thunder():
     return {'frames': frames, 'fps': 20, 'glow': False, 'at': [20, 34], 'ground': 9}
 
 
-SPELLS = {f.__name__: f() for f in (flame, embers, smoke, fireball, fire_arrow, fire_burst, divine_fire, sun_burst, light_ring, spark, thunder)}
+SPELLS = {f.__name__: f() for f in (flame, embers, smoke, fireball, fire_arrow, fire_burst, divine_fire, sun_burst, light_ring, spark, spark_burst, thunder)}

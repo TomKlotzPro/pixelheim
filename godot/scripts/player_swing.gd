@@ -8,9 +8,19 @@ extends RefCounted
 ## counter-blow a last-instant roll readies is spent here.
 
 const ATTACK_COOLDOWN := 0.45
-## Frames of each attack where the weapon bites; wind-up and follow-through
-## are safe.
-const STRIKE_FRAMES := {"sword": [1, 2], "staff": [1, 2], "bow": [2, 3]}
+## Frames of each drawn blow (FigureArt.BLOWS) where the weapon bites; wind-up
+## and follow-through are safe.
+const STRIKE_FRAMES := {"sword": [1, 2], "backhand": [1, 3], "slam": [2, 3], "staff": [2, 3], "bow": [3, 4]}
+## Where a shot leaves the hero: this far before them and this high (over where
+## SkillFx has it fly), out of their hands.
+const MUZZLE := 8.0
+const HANDS := Vector2(0, -6)
+## A chain's blows as they are drawn: a cut, its backhand, and the finisher's
+## leap; a swing out of a chain is a cut.
+const CHAIN: Array[String] = ["sword", "backhand", "slam"]
+## Where the finisher's blade comes down, from the hero's feet: the ground
+## breaks there.
+const THUDS := {"down": Vector2(0, 14), "up": Vector2(0, -20), "right": Vector2(22, 2), "left": Vector2(-22, 2)}
 ## How long a leaping bolt takes from one foe to the next.
 const LEAP_SECONDS := 0.12
 ## How long a dodge that primes the next blow to crit holds.
@@ -58,17 +68,16 @@ func attack() -> void:
 	hero.velocity = Vector2.ZERO
 	craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
 	blow = craft.blow(GameClock.played())
+	# One way, back the other, then up for the finisher, which leaps and comes
+	# down.
+	var nth := 2 if blow.get("heavy", false) else craft.nth % 2
 	if blow.is_empty():
 		hero.drawing.spring_from(Juice.SWING)
 	else:
-		# One way, back the other, then up for the finisher.
-		var nth := 2 if blow.get("heavy", false) else craft.nth % 2
 		hero.drawing.spring_from(Juice.CHAIN[nth][0], Juice.CHAIN[nth][1])
-	hero.drawing.play(hero.art["attack"], float(blow.get("pace", 1.0)))
+	var drawn_as: String = hero.art["attack"]
+	hero.drawing.play(CHAIN[nth] if drawn_as == "sword" else drawn_as, float(blow.get("pace", 1.0)))
 	_loosed = false
-	# A staff bites on its second frame: its bolt leaves now.
-	if STRIKE_FRAMES.get(hero.art["attack"], [1, 2])[0] == 1:
-		_loose()
 	Sound.play(Sound.swing_for(GameState.pack.worn_items().get("weapon", "")))
 	if blow.get("heavy", false):
 		Sound.play("cast_melee")
@@ -100,7 +109,8 @@ func _hold_draw() -> void:
 		if blow.get("heavy", false):
 			Sound.play("cast_melee")
 		sprite.play()
-		_loose()
+		# Let go at once, whatever was left of the draw: the arrow leaves.
+		sprite.frame += 1
 		return
 	if not _full_told and craft.sweet(GameClock.played()):
 		_full_told = true
@@ -117,27 +127,31 @@ func _hold_draw() -> void:
 		sprite.frame = at
 
 
+## The striking frames of the blow the hero is drawn in.
+func _strike() -> Array:
+	return STRIKE_FRAMES.get(String(hero.sprite.animation).get_slice("_", 0), [1, 2])
+
+
 ## The weapon only bites on the striking frames, matching what the sheet
-## shows; a blade or a staff leaves its arc on the first.
+## shows; a blade leaves its sweep on the first.
 func on_frame_changed() -> void:
 	if not hero.attacking or hero.casting:
 		return
 	var frame := hero.sprite.frame
-	var strike: Array = STRIKE_FRAMES.get(hero.art["attack"], [1, 2])
+	var strike := _strike()
 	striking = frame >= strike[0] and frame <= strike[1]
 	if drawn:
 		return
-	if frame == strike[0] - 1 and frame > 0:
-		if holding and craft.rules.has("draw"):
-			drawn = true
-			_full_told = false
-			hero.sprite.pause()
-		else:
-			_loose()
+	if frame == strike[0] - 2 and frame > 0 and holding and craft.rules.has("draw"):
+		drawn = true
+		_full_told = false
+		hero.sprite.pause()
+	if frame == strike[0] - 1:
+		_loose()
 	if frame == strike[0]:
 		strikes(Reach.struck.bind(Reach.swing(hero.art["attack"])))
 		if hero.art["attack"] != "bow" and not _loosed:
-			_slash()
+			_sweep()
 
 
 func on_animation_finished() -> void:
@@ -151,7 +165,7 @@ func on_animation_finished() -> void:
 ## The swing or cast has done what it came to do: only its follow-through is
 ## left (a bow's or staff's strike runs to its last frame, so it has none).
 func past_strike() -> bool:
-	return hero.sprite.frame > int(STRIKE_FRAMES.get(hero.art["attack"], [1, 2])[1])
+	return hero.sprite.frame > int(_strike()[1])
 
 
 ## A swing or a cast over: the blade stops biting and the hero is free.
@@ -170,11 +184,11 @@ func cut_swing() -> void:
 	hero.drawing.straighten()
 
 
-## The bow's arrow, the staff's bolt: loosed a frame before the weapon bites
-## and flying that frame, so it lands as the blow does, at the foe the swing
+## The bow's arrow, the staff's bolt: loosed the frame before the weapon bites
+## and flying all of it, so it lands as the blow does, at the foe the swing
 ## reaches (Reach.struck: the nearest a shot does) or as far as it reaches, a
 ## miss. The blow is still the swing's; a staff with no bolt drawn (motion
-## reduced) keeps its crescent.
+## reduced) leaves a crescent.
 func _loose() -> void:
 	var weapon: String = hero.art["attack"]
 	# A blade looses nothing.
@@ -182,39 +196,28 @@ func _loose() -> void:
 		return
 	var sprite := hero.sprite
 	var at := hero.global_position
-	var frame_seconds := 1.0 / (sprite.sprite_frames.get_animation_speed(sprite.animation) * maxf(absf(sprite.get_playing_speed()), 0.01))
+	var frame_seconds := sprite.sprite_frames.get_frame_duration(sprite.animation, sprite.frame) / (sprite.sprite_frames.get_animation_speed(sprite.animation) * maxf(absf(sprite.get_playing_speed()), 0.01))
 	var in_reach := struck()
 	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
-	var miss := at + hero.facing * Reach.px(Reach.swing(weapon))
+	var miss := at + HANDS + hero.facing * Reach.px(Reach.swing(weapon))
 	var own := String(blow.get("fly", ""))
 	# A piercing bolt flies on through its foe as far as it reaches.
 	if (blow.get("spread", {}) as Dictionary).get("kind", "") == "pierce":
 		miss = at + (hero.facing if foe == null else at.direction_to(foe.global_position)) * Reach.px(blow["spread"])
 		foe = null
-	_loosed = hero.world.fx.skills.swing(weapon, at, foe, miss if foe == null else foe.global_position, frame_seconds, own)
+	_loosed = hero.world.fx.skills.swing(weapon, at + HANDS + hero.facing * MUZZLE, foe, miss if foe == null else foe.global_position, frame_seconds, own)
 
 
-## The swing's arc, a breath long, in the weapon's colour.
-func _slash() -> void:
-	var trail := Sprite2D.new()
-	var heavy: bool = blow.get("heavy", false)
-	trail.texture = Juice.arc(heavy)
-	trail.material = Lights.glow()
-	var weapon := GameState.pack.gear_by_uid(String(GameState.pack.equipped.get("weapon", "")))
-	trail.modulate = Juice.slash_color(hero.art["attack"], String(weapon.get("rarity", "")))
-	trail.rotation = Juice.arc_turn(hero.facing)
-	trail.position = hero.facing * Juice.SLASH_REACH + Vector2(0, -8)
-	trail.z_index = Juice.SLASH_Z
-	hero.add_child(trail)
-	var fade := trail.create_tween()
-	# The chain's first two sweep across, one each way; the finisher's hangs.
-	if not blow.is_empty() and not heavy and not GameState.settings.reduce_motion:
-		var across := hero.facing.orthogonal() * (Juice.SWEEP if craft.nth % 2 == 0 else -Juice.SWEEP)
-		trail.position -= across
-		fade.tween_property(trail, "position", trail.position + across * 2.0, Juice.SLASH_SECONDS)
-		fade.parallel()
-	fade.tween_property(trail, "modulate:a", 0.0, Juice.SLASH_SECONDS * (1.6 if heavy else 1.0))
-	fade.tween_callback(trail.queue_free)
+## What the blade leaves in the air, in the weapon's own colour (Sweep); a
+## staff with no bolt drawn, a caster's violet.
+func _sweep() -> void:
+	var worn := Catalog.item(GameState.pack.worn_items().get("weapon", ""))
+	var gear := GameState.pack.gear_by_uid(String(GameState.pack.equipped.get("weapon", "")))
+	var paint := Sweep.EPIC if hero.art["attack"] == "staff" else Sweep.paint_of(String(gear.get("rarity", "")), Figures.tint_of(worn, Color.WHITE))
+	var drawn_as := String(hero.sprite.animation).get_slice("_", 0)
+	Sweep.swing(hero, drawn_as, hero.dir_name(), String(worn.get("sprite", "")), paint, blow.get("heavy", false))
+	if drawn_as == "slam":
+		hero.world.fx.skills.play("thud", null, hero.global_position + THUDS[hero.dir_name()])
 
 
 ## `struck_by` (the swing's blow) landing on `body`, `first` of those it lands
@@ -234,8 +237,11 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 	if opened:
 		weight *= float(struck_by["opening"])
 		world.fx.skills.play("backstab", body, Vector2.ZERO, 1.0, body.global_position - hero.global_position)
-	if struck_by.has("lands"):
-		world.fx.skills.play(String(struck_by["lands"]), body, Vector2.ZERO, 1.0, body.global_position - hero.global_position)
+	# What the blow bursts into on them: its own (a chain's last), or its
+	# weapon's in place of the plain impact.
+	var lands := String(struck_by.get("lands", ItemIcons.lands(hero.art["attack"])))
+	if lands != "":
+		world.fx.skills.play(lands, body, Vector2.ZERO, 1.0, body.global_position - hero.global_position)
 	# Once a swing, however many it lands on.
 	if first:
 		GameState.upkeep.gain_energy(craft.earned(struck_by))
@@ -254,7 +260,9 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 	var had := int(body.fighter["hp"])
 	# Asked now: the blow may fell it.
 	var onward := _spread(body, struck_by["spread"]) if first and struck_by.has("spread") else []
+	world.fx.skills.impacts_held = lands != ""
 	body.take_hit(dealt, hero.global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"] or opened, Sound.blow_for(GameState.pack.worn_items().get("weapon", "")), counter or struck_by.get("heavy", false))
+	world.fx.skills.impacts_held = false
 	# What it took, not what a guard turned aside: a hero who stood swinging
 	# at a raised guard would heal as if every blow landed.
 	steal_life(maxi(0, had - int(body.fighter["hp"])))
@@ -294,7 +302,7 @@ func counter_landed() -> void:
 ## The gold rim while a counter-blow waits, a pale one while a held arrow is
 ## at its best.
 func show_counter() -> void:
-	var rim := UiStyle.GOLD if GameClock.played() < counter_until else Juice.STEEL if drawn and craft.sweet(GameClock.played()) else Color.TRANSPARENT
+	var rim := UiStyle.GOLD if GameClock.played() < counter_until else Sweep.STEEL[1] if drawn and craft.sweet(GameClock.played()) else Color.TRANSPARENT
 	(hero.sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT if hero.dead else rim)
 
 

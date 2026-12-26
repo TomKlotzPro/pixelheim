@@ -1,19 +1,15 @@
 class_name Juice
 ## areas: combat
-## How a fight feels (PIX-226): a pure-white flash when a blow lands, a
-## death that dissolves pixel by pixel into embers, a squash and stretch on
-## the hero, and a slash's arc trailing every swing in the weapon's colour.
-## Pure helpers and constants; the fighters and the world call them.
+## How a fight feels (PIX-226): a foe's outline heating as its blow comes, a
+## white flash when one lands, a death that dissolves pixel by pixel into
+## embers, a squash and stretch on the hero. Pure helpers and constants; the
+## fighters and the world call them.
 
 const FIGHTER_SHADER := preload("res://shaders/fighter.gdshader")
 ## How long a hit's flash and a death's dissolve take.
 const FLASH_SECONDS := 0.1
 const KILL_FLASH_SECONDS := 0.18
 const DISSOLVE_SECONDS := 0.45
-## The hero's flash leaves texels darker than this as they are (PIX-497):
-## our outline, 2e2036, so the hero keeps their shape under a bite's spark
-## where a foe goes white whole.
-const HERO_KEEP := 0.215
 ## The hero's shapes: setting off (taller, with the walk's first frame, the
 ## rise off the back foot: PIX-243), settling when the walk stops (a little
 ## wider, the weight coming down onto both feet), landing a roll (wider), a
@@ -37,16 +33,6 @@ const SPRING_SECONDS := 0.16
 ## foes still come from (FigureArt.feet says it of ours): a squash keeps them
 ## on the ground.
 const FEET := 7.0
-## The slash's arc: how far ahead of the hero, how long it lingers, and its
-## colour by the weapon in hand (a staff's arcane, a blade's by its rarity).
-const SLASH_REACH := 13.0
-const SLASH_SECONDS := 0.14
-## How far a chain's blow carries its arc across, either side (PIX-693).
-const SWEEP := 4.0
-## Over the fighters, under the world's words.
-const SLASH_Z := 5
-const STEEL := Color(0.86, 0.93, 1.0)
-const ARCANE := Color(0.72, 0.56, 1.0)
 
 
 ## A blow's weight (PIX-583), one scale for all it sets off: the hit stop
@@ -91,15 +77,31 @@ static func heavy(lost: int, max_hp: int) -> bool:
 
 ## A fighter's own copy of the flash-and-dissolve material, outlined in
 ## `outline` (the week's legend's gold, PIX-678) or not at all.
-static func fighter_material(keep := 0.0, outline := Color.TRANSPARENT) -> ShaderMaterial:
+static func fighter_material(outline := Color.TRANSPARENT) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = FIGHTER_SHADER
-	material.set_shader_parameter("keep", keep)
 	material.set_shader_parameter("outline", outline)
 	return material
 
 
-## Flashes `sprite` pure white and back over `seconds`; not with reduced
+## How near its blow a figure is, 0 to 1, set on it: its outline heats from ink
+## to gold as the blow comes, its drawing kept (fighter.gdshader's `heat`). To
+## be tweened over what warns of a blow, and called with 0 once it falls or is
+## let go.
+static func heats(sprite: CanvasItem) -> Callable:
+	return _setter(sprite.material as ShaderMaterial, "heat")
+
+
+## How strongly a figure is edged in `color`, 0 to 1, set on it: its outline
+## alone, its drawing kept (fighter.gdshader's `sheen`); `steel`, a raised
+## guard's, with a glint running over it but with motion reduced.
+static func sheens(sprite: CanvasItem, color: Color, steel := false) -> Callable:
+	var material := sprite.material as ShaderMaterial
+	material.set_shader_parameter("glint", 1.0 if steel and not GameState.settings.reduce_motion else 0.0)
+	return func(much: float) -> void: material.set_shader_parameter("sheen", Color(color, much))
+
+
+## Flashes `sprite` white, its ink kept, and back over `seconds`; not with reduced
 ## motion (PIX-583: the option promised no flashes, and a blow still flashed).
 static func flash(sprite: CanvasItem, seconds := FLASH_SECONDS) -> void:
 	var material := sprite.material as ShaderMaterial
@@ -138,57 +140,6 @@ static func remains_color(family: String) -> Color:
 		"fireborn":
 			return Color(1.0, 0.55, 0.2)
 	return Color(0.86, 0.78, 0.6)
-
-
-## The slash's colour for the weapon in hand: a staff's arcane, a blade
-## white steel, gold for fine and violet for epic.
-static func slash_color(attack: String, rarity: String) -> Color:
-	if attack == "staff":
-		return ARCANE
-	match rarity:
-		"fine":
-			return UiStyle.FINE
-		"epic":
-			return UiStyle.EPIC
-	return STEEL
-
-
-static var _arcs := {}
-
-
-## A crescent of pixels sweeping across the way the hero faces (drawn facing
-## down: the caller turns it by quarter turns, so the pixels stay square).
-## Four pixels thick in the middle of the sweep and tapering to its tips
-## (PIX-583: under three it was a hairline at play zoom, lost on sand).
-## `heavy`, the finisher's (PIX-693): half as big again and thicker, on the
-## same pixels.
-static func arc(heavy := false) -> Texture2D:
-	if not _arcs.has(heavy):
-		var size := Vector2i(36, 19) if heavy else Vector2i(24, 14)
-		var near := 14.0 if heavy else 12.0
-		var most := 6.4 if heavy else 4.2
-		var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-		var middle := Vector2(size.x / 2.0, -4.0)
-		for y in size.y:
-			for x in size.x:
-				var reach := (Vector2(x + 0.5, y + 0.5) - middle).length()
-				# A band between two radii, thickest in the middle of the sweep.
-				var thick := most - absf(x + 0.5 - size.x / 2.0) / size.x * 7.0
-				if reach > near and reach < near + thick:
-					image.set_pixel(x, y, Color(1, 1, 1, 1.0 if reach < near + thick - 1.0 else 0.55))
-		_arcs[heavy] = ImageTexture.create_from_image(image)
-	return _arcs[heavy]
-
-
-## The quarter turn that points the arc (drawn facing down) along `facing`.
-static func arc_turn(facing: Vector2) -> float:
-	if facing == Vector2.UP:
-		return PI
-	if facing == Vector2.LEFT:
-		return PI / 2.0
-	if facing == Vector2.RIGHT:
-		return -PI / 2.0
-	return 0.0
 
 
 ## A frightened foe's cue (PIX-251): its "!" in a pale, cold blue instead

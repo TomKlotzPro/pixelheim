@@ -27,10 +27,12 @@ extends Node
 const TILE := 16.0
 ## A faded ghost, see-through.
 const FADED := 0.3
-## A crab's claws up, as its own windup draws them: its shell's cold shine,
-## how it stretches as it throws them, and the glint on the front one, so far
-## from its middle (PIX-493's playtest: the weakest of the six tells).
-const SHELL_TINT := Color(0.75, 0.9, 1.4)
+## What edges a ghost about to fade (Juice.sheens).
+const FADE_SHEEN := Color(0.86, 0.8, 1.0)
+## A crab's claws up, as its own windup draws them, its shell edged in a raised
+## guard's steel: how it stretches as it throws them, and the glint on the
+## front one, so far from its middle (PIX-493's playtest: the weakest of the
+## six tells).
 const SHELL_THROWN := Vector2(0.95, 1.15)
 const CLAW := 14.0
 const GLINT_SIZE := 5
@@ -51,11 +53,11 @@ const AWAY_SECONDS := 1.0
 const STAMP := Vector2(1.15, 0.85)
 ## How high a swooping wyvern flies over its shadow, in pixels.
 const ALOFT := 22.0
-## A mending troll's glow, how often its wounds close a little, and the
-## green its numbers rise in (a hero's heal's). The glow is near white and a
-## pale ring spreads on the ground under it, never darkened: the first tell,
-## a green pulse on a troll already yellow-green, was lost in the Deepwood.
-const MEND_TINT := Color(1.5, 1.9, 1.5)
+## What edges a mending troll (Juice.sheens), how often its wounds close a
+## little, and the green its numbers rise in (a hero's heal's). The edge is
+## near white and never darkened: the first tell, a green pulse on a troll
+## already yellow-green, was lost in the Deepwood.
+const MEND_SHEEN := Color(0.8, 1.0, 0.72)
 const MEND_RING := Color(0.88, 1.0, 0.9)
 const MEND_TICK := 0.5
 const MEND_FLOAT := Color(0.5, 1, 0.6)
@@ -74,9 +76,8 @@ const MOUND_RISE := -6.0
 const DIG := Vector2(1.2, 0.6)
 const DIG_SINK := 5.0
 ## A reloading gunner tamps its charge, squashed down twice (held there
-## with motion reduced); taking aim it glows as its shot's tell does.
+## with motion reduced); taking aim it heats as any foe about to strike.
 const TAMP := Vector2(1.1, 0.85)
-const AIM_GLOW := Color(1.6, 1.1, 0.6)
 ## Over a reloading gunner's head, a clock whose hand sweeps round while it
 ## reloads: held a quarter round with motion reduced.
 const CLOCK := "clock_mark"
@@ -313,8 +314,9 @@ func hurt() -> void:
 	world.foes.showed(enemy, "fade")
 	Sound.play("dodge")
 	_pose = enemy.sprite.create_tween().set_loops(2)
-	_pose.tween_property(enemy.sprite, "modulate", Color(1.5, 1.7, 2.0, 1.0), left / 4.0)
-	_pose.tween_property(enemy.sprite, "modulate", Color(1.0, 1.0, 1.0, 0.5), left / 4.0)
+	_pose.tween_method(Juice.sheens(enemy.sprite, FADE_SHEEN), 0.0, 1.0, left / 4.0)
+	_pose.parallel().tween_property(enemy.sprite, "modulate:a", 1.0, left / 4.0)
+	_pose.tween_property(enemy.sprite, "modulate:a", 0.5, left / 4.0)
 
 
 ## Whether its fall is no death yet: a skeleton falls to a pile of bones,
@@ -579,6 +581,7 @@ func _fade(delta: float) -> void:
 		left = float(trick["seconds"])
 		enemy.vanish()
 		enemy.sprite.modulate = Color.WHITE
+		Juice.sheens(enemy.sprite, FADE_SHEEN).call(0.0)
 	# Whatever else moved it on (a stun wearing off), it bides until it is back.
 	enemy.begin_cast()
 	enemy.modulate.a = FADED
@@ -623,7 +626,7 @@ func _shell(delta: float) -> void:
 		# Thrown up in the tell's first half and held: as long a tell, read
 		# from its first frames.
 		_pose = sprite.create_tween().set_parallel()
-		_pose.tween_property(sprite, "modulate", SHELL_TINT, left * 0.5)
+		_pose.tween_method(Juice.sheens(sprite, EliteBrain.GUARD_RIM, true), 0.0, 1.0, left * 0.5)
 		_pose.tween_property(sprite, "scale", enemy.rest_scale * SHELL_THROWN, left * 0.5).set_ease(Tween.EASE_OUT)
 		_pose.chain().tween_property(sprite, "scale", enemy.rest_scale, left * 0.5)
 		_glint()
@@ -675,7 +678,7 @@ func _lower() -> void:
 	_pose = enemy.sprite.create_tween().set_parallel()
 	_pose.tween_property(enemy.sprite, "position", enemy.rest_at, 0.12)
 	_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale, 0.12)
-	_pose.tween_property(enemy.sprite, "modulate", Color.WHITE, 0.12)
+	_pose.tween_method(Juice.sheens(enemy.sprite, EliteBrain.GUARD_RIM, true), 1.0, 0.0, 0.12)
 	enemy.end_cast()
 	enemy.play("idle")
 
@@ -817,8 +820,8 @@ func _drop_on(shape: PackedVector2Array) -> void:
 
 
 ## The troll, hurt and left alone a moment, stands and mends (the tell: a
-## pale glow and a ring under it, pulsing unless motion is reduced, and its
-## wounds closing in green numbers): a blow stops it (hurt), and nothing
+## pale glow along its edge, pulsing unless motion is reduced, and its wounds
+## closing in green numbers): a blow stops it (hurt), and nothing
 ## closes while it burns or is poisoned.
 func _regrow(delta: float) -> void:
 	if state == "":
@@ -833,16 +836,14 @@ func _regrow(delta: float) -> void:
 		enemy.begin_cast()
 		world.foes.showed(enemy, "mend")
 		Sound.play("cast_nature")
-		_ring()
+		if GameState.settings.clear_warnings:
+			_ring()
 		if GameState.settings.reduce_motion:
-			enemy.sprite.modulate = MEND_TINT
+			Juice.sheens(enemy.sprite, MEND_SHEEN).call(1.0)
 		else:
 			_pose = enemy.sprite.create_tween().set_loops(ceili(left / MEND_TICK))
-			_pose.tween_property(enemy.sprite, "modulate", MEND_TINT, MEND_TICK / 2.0)
-			_pose.tween_property(enemy.sprite, "modulate", Color.WHITE, MEND_TICK / 2.0)
-			# The ring spreads out from its feet at each tick.
-			var spread := _aura.create_tween().set_loops()
-			spread.tween_property(_aura, "scale", Vector2.ONE, MEND_TICK).from(Vector2.ONE * 0.6).set_ease(Tween.EASE_OUT)
+			_pose.tween_method(Juice.sheens(enemy.sprite, MEND_SHEEN), 0.2, 1.0, MEND_TICK / 2.0)
+			_pose.tween_method(Juice.sheens(enemy.sprite, MEND_SHEEN), 1.0, 0.2, MEND_TICK / 2.0)
 		return
 	if state != "mend":
 		return
@@ -863,9 +864,9 @@ func _regrow(delta: float) -> void:
 		_settle()
 
 
-## The ring on the ground under a mending troll, round its feet and never
-## darkened. Under clear warnings it wears a dark outline and a "+" at each
-## side, as a mark wears its stripes: read by shape, not by its colour.
+## Under clear warnings, the ring on the ground round a mending troll's feet,
+## with a dark outline and a "+" at each side as a mark wears its stripes:
+## read by shape, not by its colour.
 func _ring() -> void:
 	_aura = Node2D.new()
 	_aura.show_behind_parent = true
@@ -873,8 +874,7 @@ func _ring() -> void:
 	var oval := Telegraph.circle(Vector2.ZERO, reach)
 	for i in oval.size():
 		oval[i].y *= 0.5
-	var clear := GameState.settings.clear_warnings
-	for width: float in [5.0, 2.0] if clear else [2.0]:
+	for width: float in [5.0, 2.0]:
 		var drawn := Line2D.new()
 		drawn.points = oval
 		drawn.closed = true
@@ -882,13 +882,12 @@ func _ring() -> void:
 		drawn.default_color = UiStyle.NIGHT if width > 2.0 else MEND_RING
 		Lights.unshade(drawn)
 		_aura.add_child(drawn)
-	if clear:
-		for side: float in [-1.0, 1.0]:
-			var plus := Sprite2D.new()
-			plus.texture = plus_texture()
-			plus.position = Vector2(side * reach, 0)
-			Lights.unshade(plus)
-			_aura.add_child(plus)
+	for side: float in [-1.0, 1.0]:
+		var plus := Sprite2D.new()
+		plus.texture = plus_texture()
+		plus.position = Vector2(side * reach, 0)
+		Lights.unshade(plus)
+		_aura.add_child(plus)
 	enemy.add_child(_aura)
 
 
@@ -1226,7 +1225,7 @@ func _take_aim() -> void:
 	var sprite: AnimatedSprite2D = enemy.sprite
 	enemy.play("windup")
 	_pose = sprite.create_tween()
-	_pose.tween_property(sprite, "modulate", AIM_GLOW, tell)
+	_pose.tween_method(Juice.heats(sprite), 0.0, 1.0, tell)
 	_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _fire)
 
 
@@ -1269,6 +1268,8 @@ func _rest_pose() -> void:
 	enemy.sprite.position = enemy.rest_at
 	enemy.sprite.scale = enemy.rest_scale
 	enemy.sprite.modulate = Color.WHITE
+	Juice.heats(enemy.sprite).call(0.0)
+	Juice.sheens(enemy.sprite, Color.WHITE).call(0.0)
 	if _aura != null:
 		_aura.queue_free()
 		_aura = null

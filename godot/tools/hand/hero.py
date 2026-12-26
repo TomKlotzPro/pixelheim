@@ -28,7 +28,7 @@ def wave(p):
 
 def streams(p):
     """Whether they move fast enough for cloth to fly."""
-    return p['action'] in ('walk', 'sword', 'hurt')
+    return p['action'] in ('walk', 'sword', 'slam', 'hurt')
 
 
 def scarf(c, p, when):

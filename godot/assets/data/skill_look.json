@@ -1,5 +1,5 @@
 {
-  "about": "What each skill plays when it is cast (ItemIcons.skill_look, SkillFx), by its strips' names in assets/world/spells.json (tools/hand/spells.py). 'of' gives a skill its theme, which its strips and its sound (audio.json's casts) go by; 'themes' says what a theme plays: 'fly' a bolt from the hero to the foe, 'hit' what lands on the foe, 'self' what rises round the hero for a heal, 'light' the colour the ground is lit where it lands; 'skills' what one skill has of its own over its theme's ('' for none). A skill that reaches from afar (combat.json's reach 'ranged') flies something to its foe unless its blow falls from the sky; one up close flies nothing. 'swings' are the weapons' own, 'impact' every landed blow's.",
+  "about": "What each skill plays when it is cast (ItemIcons.skill_look, SkillFx), by its strips' names in assets/world/spells.json (tools/hand/spells.py). 'of' gives a skill its theme, which its strips and its sound (audio.json's casts) go by; 'themes' says what a theme plays: 'fly' a bolt from the hero to the foe, 'hit' what lands on the foe, 'self' what rises round the hero for a heal, 'light' the colour the ground is lit where it lands; 'skills' what one skill has of its own over its theme's ('' for none). A skill that reaches from afar (combat.json's reach 'ranged') flies something to its foe unless its blow falls from the sky; one up close flies nothing. 'swings' are the weapons' own shots and 'lands' what one bursts into, in place of 'impact', which every other landed blow plays, or 'great_impact': a crit's, a finisher's and the one that fells.",
   "of": {
     "Power Strike": "Melee",
     "Shield Slam": "Melee",
@@ -150,5 +150,7 @@
     "Worldsplitter": {"hit": "rock_shards"}
   },
   "swings": {"bow": "arrow", "staff": "spark"},
-  "impact": "impact"
+  "lands": {"staff": "spark_burst"},
+  "impact": "impact",
+  "great_impact": "great_impact"
 }

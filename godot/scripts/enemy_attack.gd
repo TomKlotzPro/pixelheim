@@ -81,7 +81,7 @@ func aim(to_player: Vector2) -> Vector2:
 	return target().global_position - foe.global_position
 
 
-## The bite's tell: it crouches to spring with a red glint and a blip,
+## The bite's tell: it crouches to spring, its outline heating, with a blip,
 ## leaning back away from its mark so it reads at a glance; under clear
 ## warnings a band on the ground shows where it will land.
 func tell_bite(toward: Vector2) -> void:
@@ -92,16 +92,16 @@ func tell_bite(toward: Vector2) -> void:
 	var back := -toward.normalized() * LEAN_BACK
 	var tell := foe.sprite.create_tween().set_parallel()
 	_tell_tween = tell
-	# A boss draws back in its own drawing: it only warms, or its colours went flat red.
-	tell.tween_property(foe.sprite, "modulate", Color(1.4, 0.95, 0.8) if foe.boss_like else Color(1.8, 0.75, 0.6), tell_left * 0.6)
+	tell.tween_method(Juice.heats(foe.sprite), 0.0, 0.6, tell_left * 0.6)
 	tell.tween_property(foe.sprite, "scale", rest * Vector2(1.12, 0.88), tell_left * 0.6)
 	tell.tween_property(foe.sprite, "position", at + back, tell_left * 0.6).set_ease(Tween.EASE_OUT)
 	tell.tween_property(foe.sprite, "skew", LEAN_SKEW * signf(back.x), tell_left * 0.6)
-	tell.chain().tween_property(foe.sprite, "modulate", Color.WHITE, tell_left * 0.4)
+	tell.chain().tween_method(Juice.heats(foe.sprite), 0.6, 1.0, tell_left * 0.4)
 	tell.tween_property(foe.sprite, "scale", rest, tell_left * 0.4)
 	# The spring: forward again, fast.
 	tell.tween_property(foe.sprite, "position", at, tell_left * 0.4).set_ease(Tween.EASE_IN)
 	tell.tween_property(foe.sprite, "skew", 0.0, tell_left * 0.4)
+	tell.chain().tween_callback(Juice.heats(foe.sprite).bind(0.0))
 	Sound.play("tell")
 	if GameState.settings.clear_warnings:
 		var hero := Rect2(target().global_position + Foes.HERO.position, Foes.HERO.size)
@@ -140,7 +140,7 @@ func bites_at(spot: Vector2) -> bool:
 
 ## A shooter's turn: while it has the hero beyond a bite and within its
 ## shot's reach and sight, it holds there (out of the ring round them) and,
-## ready, tells a shot - a glow, and under clear warnings its line on the
+## ready, tells a shot - its outline heats, and under clear warnings its line on the
 ## ground - then looses it at where the hero stands. False when it should
 ## close in as any foe does: out of reach or sight, at the wagon, or near
 ## enough to bite.
@@ -164,8 +164,8 @@ func shoots(to_player: Vector2, delta: float) -> bool:
 		draw_back()
 		Sound.play("tell")
 		_tell_tween = foe.sprite.create_tween()
-		_tell_tween.tween_property(foe.sprite, "modulate", Color(1.6, 1.1, 0.6), aim_left)
-		_tell_tween.tween_property(foe.sprite, "modulate", Color.WHITE, 0.1)
+		_tell_tween.tween_method(Juice.heats(foe.sprite), 0.0, 1.0, aim_left)
+		_tell_tween.tween_callback(Juice.heats(foe.sprite).bind(0.0))
 		if GameState.settings.clear_warnings:
 			_tell_mark = Telegraph.mark(foe.world, Telegraph.band(foe.global_position, foe.global_position + to_player, _flies(), Firebolt.REACH * 2.0), aim_left, Callable(), false)
 	return true
@@ -235,7 +235,7 @@ func drop_tell() -> bool:
 	Telegraph.cancel(_tell_mark)
 	if _tell_tween != null and _tell_tween.is_running():
 		_tell_tween.kill()
-		foe.sprite.modulate = Color.WHITE
+		Juice.heats(foe.sprite).call(0.0)
 		foe.sprite.scale = foe.rest_scale
 		foe.sprite.position = foe.rest_at
 		foe.sprite.skew = 0.0

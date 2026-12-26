@@ -77,7 +77,7 @@ func _show_blow(from: Vector2, crit: bool, blocked: bool, heavy: bool) -> void:
 	var fell := foe.dying and not foe.stood_down
 	# A clean white flash, longer on the killing blow.
 	Juice.flash(foe.sprite, Juice.KILL_FLASH_SECONDS if fell else Juice.FLASH_SECONDS)
-	foe.world.fx.skills.impact(foe, from)
+	foe.world.fx.skills.impact(foe, from, SkillFx.IMPACT_ALPHA, (crit or heavy or fell) and not blocked)
 	# Its own voice with it: a cry, or its death call over the thud.
 	if fell:
 		Sound.play(Sound.of_family("kill", String(foe.fighter["id"])))
@@ -91,9 +91,9 @@ func _show_blow(from: Vector2, crit: bool, blocked: bool, heavy: bool) -> void:
 		foe.world.foes.boss_fell(foe)
 	else:
 		foe.world.camera_rig.hit_stop(Juice.stop_seconds(crit, fell, blocked, heavy))
-	# The camera answers a crit or a killing blow with a little punch and a
-	# rock along the blow; a plain one leaves it be.
-	if fell or crit:
+	# The camera answers a crit, a finisher or a killing blow with a little
+	# punch and a rock along the blow; a plain one leaves it be.
+	if fell or crit or (heavy and not blocked):
 		foe.world.camera_rig.shake(2.5, 0.1, foe.global_position - from)
 		foe.world.camera_rig.punch(foe.global_position - from)
 
@@ -157,7 +157,7 @@ func take_help(damage: int, from: Vector2, heavy: bool) -> void:
 	if heavy:
 		_push(from, Juice.shove(true, false))
 		Juice.flash(foe.sprite, Juice.KILL_FLASH_SECONDS)
-		foe.world.fx.skills.impact(foe, from)
+		foe.world.fx.skills.impact(foe, from, SkillFx.IMPACT_ALPHA, true)
 		foe.world.camera_rig.shake(2.5, 0.1, foe.global_position - from)
 	chip(_turned(damage, from), Companion.BLOW, "cheese_thud")
 	if foe.dying and not foe.stood_down and foe.boss_like:

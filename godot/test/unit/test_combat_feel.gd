@@ -403,7 +403,7 @@ func after_each() -> void:
 	_kept.clear()
 
 
-## A hero with a sword (strikes on frames 1 and 2 of 0..3), stepped by hand.
+## A hero with a sword (PlayerSwing.STRIKE_FRAMES), stepped by hand.
 func _hero() -> CharacterBody2D:
 	Controls.apply({})
 	var hero: CharacterBody2D = preload("res://scripts/player.gd").new()
@@ -1139,7 +1139,8 @@ func test_a_held_bow_waits_for_its_key_and_gives_way_to_a_roll() -> void:
 	assert_false(hero.swing.drawn)
 	assert_true(hero.sprite.is_playing(), "loosed")
 	assert_eq(hero.swing.blow, hero.swing.craft.rules["draw"]["sure"], "let go at its best")
-	hero.sprite.frame = 2
+	assert_eq([hero.sprite.frame, hero.swing.striking], [2, false], "at once, and on its way")
+	hero.sprite.frame = 3
 	assert_true(hero.swing.striking, "the arrow lands")
 
 

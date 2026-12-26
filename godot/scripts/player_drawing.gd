@@ -57,7 +57,7 @@ func raise_figure() -> void:
 	sprite.sprite_frames = Figures.frames(hero.art)
 	sprite.position = Vector2(0, Figures.lift(hero.art))
 	# A clean white flash when struck, the outline kept.
-	sprite.material = Juice.fighter_material(Juice.HERO_KEEP)
+	sprite.material = Juice.fighter_material()
 	hero.add_child(sprite)
 	# On the sprite, so it takes its squash and lift, but neither its tint
 	# nor its flash (its own material).

@@ -32,15 +32,20 @@ const BEAST := {
 }
 ## The seconds a blow, a hurt and a drink take: the fight's rules', whatever
 ## the frames and the fps its painter gave it. The rest plays at its own.
-const SECONDS := {"attack": 0.3, "sword": 4 / 14.0, "bow": 4 / 12.0, "staff": 0.3, "drink": 0.4, "hurt": 0.25}
+const SECONDS := {"attack": 0.3, "sword": 4 / 14.0, "backhand": 4 / 14.0, "slam": 4 / 14.0, "bow": 4 / 12.0, "staff": 0.3, "drink": 0.4, "hurt": 0.25}
 ## The hero's blows by the frames they play, each with its share of that time:
-## the strike (PlayerSwing.STRIKE_FRAMES) falls when it always fell. An arrow
-## leaves the full draw; a staff is up from the first.
+## the strike (PlayerSwing.STRIKE_FRAMES) falls when it always fell. The chain's
+## second blow goes back up the way the first came down, on the same pictures
+## (OF); its last leaps. A bow's arrow leaves as the string is let go, a
+## staff's bolt as it is thrust, and either lands on the next frame.
 const BLOWS := {
-	"sword": [[0, 1.0], [1, 1.0], [2, 1.0], [3, 0.5], [4, 0.5]],
-	"bow": [[1, 1.0], [2, 1.0], [3, 1.0], [0, 1.0]],
-	"staff": [[1, 1.0], [2, 1.0], [3, 1.0]],
+	"sword": [[0, 1.0], [1, 0.5], [2, 1.5], [3, 0.5], [4, 0.5]],
+	"backhand": [[3, 1.0], [2, 0.5], [1, 0.5], [0, 1.0], [4, 1.0]],
+	"slam": [[0, 0.5], [1, 0.5], [2, 1.0], [3, 1.0], [4, 1.0]],
+	"bow": [[1, 0.5], [2, 0.5], [3, 1.0], [3, 1.0], [0, 1.0]],
+	"staff": [[1, 0.4], [2, 0.6], [2, 1.0], [3, 1.0]],
 }
+const OF := {"backhand": "sword"}
 ## The blow of a great beast (a cell over the wolves') begins where it lands:
 ## its painter drew it coming down first, which is seen last, as it rises.
 const LANDS := [[1, 1.0], [2, 1.0], [0, 1.0]]
@@ -85,12 +90,18 @@ static func table(file: String) -> Dictionary:
 static func _person(line: Dictionary) -> Dictionary:
 	var rig := table(RIG)
 	var columns := {}
-	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "bow", "staff", "drink", "hurt", "death"]:
-		columns[action] = rig[action]
+	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "backhand", "slam", "bow", "staff", "drink", "hurt", "death"]:
+		columns[action] = rig[OF.get(action, action)]
 	columns["idle"] = (rig["idle"] as Dictionary).merged({"played": BREATHS})
 	if line.has("task"):
 		columns["task"] = {"at": rig["sword"]["at"], "frames": line["task"], "fps": line["fps"], "loop": true}
 	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns}
+
+
+## The rig's column a person's `frame` of `action` is drawn in.
+static func drawn(action: String, frame: int) -> int:
+	var played: Array = BLOWS.get(action, BREATHS if action == "idle" else [])
+	return int(table(RIG)[OF.get(action, action)]["at"]) + (int(played[frame][0]) if frame < played.size() else frame)
 
 
 static func texture(spec: Dictionary) -> Texture2D:

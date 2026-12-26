@@ -20,6 +20,7 @@ const MOST := 0.97
 const SHORE := 0.6
 const SLOPE := 0.15
 const EBB_S := 1.2
+const TELLS_S := 0.25
 
 var numbers: Dictionary
 ## The rim's floor: each cell's red, how readily the sea takes it; and the
@@ -71,7 +72,7 @@ func _begin() -> void:
 	clock = float(numbers["low"]) - float(numbers["tell"])
 	phase = "told"
 	Sound.play("mark")
-	queue_redraw()
+	_tell(true)
 
 
 func _go_on(delta: float) -> void:
@@ -79,7 +80,7 @@ func _go_on(delta: float) -> void:
 	var now := Tide.at(numbers, clock)
 	if now["phase"] != phase and not (phase == "told" and now["phase"] == "low"):
 		if phase == "told":
-			queue_redraw()
+			_tell(false)
 		phase = now["phase"]
 		if phase == "rise":
 			Sound.play("bucket_fill")
@@ -116,8 +117,9 @@ func _strand() -> void:
 
 ## The sea goes out for good, and the floor dries.
 func _end() -> void:
+	if phase == "told":
+		_tell(false)
 	phase = ""
-	queue_redraw()
 	_ebb = create_tween()
 	_ebb.tween_method(_stand, level, 0.0, 0.0 if GameState.settings.reduce_motion else EBB_S)
 	_ebb.tween_callback(func() -> void:
@@ -126,11 +128,10 @@ func _end() -> void:
 	)
 
 
-## Told on the ground, as the glass hall's bands are.
-func _draw() -> void:
-	if phase == "told":
-		for cell: Vector2i in rim:
-			draw_rect(Rect2(cell * MapView.TILE, Vector2.ONE * MapView.TILE), Telegraph.TURN)
+## The way the sea is about to take told in blue, or no more (the shader's
+## `told`).
+func _tell(on: bool) -> void:
+	create_tween().tween_method(func(much: float) -> void: view.stone.set_shader_parameter("told", much), 0.0 if on else 1.0, 1.0 if on else 0.0, TELLS_S)
 
 
 ## The report's flood=.

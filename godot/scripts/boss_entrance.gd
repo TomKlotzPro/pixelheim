@@ -104,8 +104,8 @@ func _perform(still: bool) -> void:
 				body.modulate.a = 0.0
 				_act.tween_property(body, "modulate:a", 1.0, 0.5)
 			"glow":
-				_act.tween_property(body, "modulate", Color(1.9, 1.1, 0.6), 0.2)
-				_act.tween_property(body, "modulate", Color.WHITE, 0.3)
+				_act.tween_method(Juice.heats(body), 0.0, 1.0, 0.2)
+				_act.tween_method(Juice.heats(body), 1.0, 0.0, 0.3)
 			_:
 				_act.tween_callback(func() -> void:
 					body.stop()
@@ -152,6 +152,7 @@ func close() -> void:
 		enemy.sprite.scale = enemy.rest_scale
 		enemy.sprite.position = enemy.rest_at
 		enemy.sprite.modulate = Color.WHITE
+		Juice.heats(enemy.sprite).call(0.0)
 		enemy.sprite.speed_scale = 1.0
 		enemy.sprite.stop()
 		enemy.play("idle")

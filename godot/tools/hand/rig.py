@@ -24,7 +24,7 @@ FACINGS = ('front', 'side', 'back')
 TABLE, COLUMNS = {}, 0
 for _name, _n, _fps, _loop in (('idle', 4, 4, True), ('walk', 6, 10, True), ('give', 2, 6, False), ('sword', 5, 14, False),
                                ('bow', 4, 10, False), ('staff', 4, 10, False), ('drink', 2, 5, False),
-                               ('hurt', 2, 10, False), ('death', 4, 7, False)):
+                               ('hurt', 2, 10, False), ('death', 4, 7, False), ('slam', 5, 14, False)):
     TABLE[_name] = {'at': COLUMNS, 'frames': _n, 'fps': _fps, 'loop': _loop}
     COLUMNS += _n
 
@@ -62,18 +62,26 @@ FRONT = {
         _p(main=(7, 0), off=(1, -3), lean=-1, drop=1, angle=300, over='m', feet=((-1, 0), (1, 0))),
         _p(main=(5, -1), off=(0, -1), drop=1, angle=285, over='m'),
         _p(main=(1, 0), angle=260, over='m')],
-    'bow': [
-        _p(main=(5, -3), off=(-5, -2), over='mo', angle=270), _p(main=(6, -4), off=(-6, 1), over='mo', angle=270),
-        _p(main=(6, -5), off=(-6, 1), over='mo', angle=270), _p(main=(3, -5), off=(-6, 1), over='mo', angle=270)],
-    'staff': [
+    'bow': [  # let down again; half drawn, full drawn, let go
+        _p(main=(3, -1), off=(-5, 0), over='mo', angle=270), _p(main=(6, -3), off=(-6, 1), over='mo', angle=270),
+        _p(main=(6, -6), off=(-6, 1), over='mo', angle=270, feet=((-1, 0), (1, 0))),
+        _p(main=(1, -7), off=(-6, 2), over='mo', angle=270, drop=1, feet=((-1, 0), (1, 0)))],
+    'staff': [  # up, brought down on them, up again
         _p(main=(-3, -5), angle=90), _p(main=(-3, -11), off=(2, -9), angle=90, shut=True),
-        _p(main=(-2, -5), off=(2, -4), drop=1, angle=112), _p(main=(-2, -3), angle=95)],
+        _p(main=(-3, -3), off=(2, -4), lean=-1, drop=1, angle=268, over='m', feet=((-1, 0), (1, 0))), _p(main=(-2, -3), angle=112)],
     'drink': [_p(main=(5, -6), over='m', angle=70), _p(main=(5, -8), head=(0, -1), over='m', angle=40, shut=True)],
     'hurt': [_p(lean=1, head=(1, 1), main=(-3, -5), off=(2, -4), shut=True, feet=((-1, 0), (1, 0))),
              _p(main=(-1, -2), off=(1, -2), shut=True)],
     'death': [_p(drop=1, head=(1, 1), main=(-1, -2), off=(1, -2), shut=True),
               _p(drop=4, head=(0, 1), main=(1, -3), off=(-1, -3), shut=True, kneel=True),
               _p(lie=3, main=(0, -1), off=(0, -1), shut=True), _p(lie=1, main=(0, -1), off=(0, -1), shut=True)],
+    # both hands on it: gathered low, off the ground with it overhead, down on the foe, held there, up again
+    'slam': [
+        _p(main=(-2, -9), off=(-9, -9), drop=2, lean=1, angle=75, over='o', feet=((-1, 0), (1, 0))),
+        _p(main=(5, -20), off=(-5, -20), drop=-4, angle=90, over='mo', feet=((-1, 5), (1, 4))),
+        _p(main=(5, -1), off=(-5, -1), drop=2, angle=270, over='mo', feet=((-2, 0), (2, 0))),
+        _p(main=(5, 0), off=(-5, 0), drop=3, angle=270, over='mo', feet=((-2, 0), (2, 0))),
+        _p(main=(3, -1), off=(-1, -1), drop=1, angle=262, over='m')],
 }
 SIDE = {
     'idle': [_p(), _p(drop=1), _p(drop=1), _p(shut=True)],
@@ -92,12 +100,12 @@ SIDE = {
         _p(main=(8, 0), off=(-3, -2), lean=1, drop=1, angle=-50, feet=((-3, 0), (3, 0))),
         _p(main=(3, 0), angle=-60, feet=((-1, 0), (1, 0)))],
     'bow': [
-        _p(main=(6, -4), off=(8, -3), angle=0), _p(main=(1, -5), off=(10, -4), angle=0, feet=((-2, 0), (2, 0))),
-        _p(main=(-1, -5), off=(10, -4), angle=0, feet=((-2, 0), (2, 0))),
-        _p(main=(-3, -4), off=(10, -4), angle=0, feet=((-2, 0), (2, 0)))],
+        _p(main=(3, -1), off=(8, -2), angle=0), _p(main=(4, -5), off=(10, -4), angle=0, feet=((-2, 0), (2, 0))),
+        _p(main=(-1, -6), off=(10, -4), lean=-1, angle=0, feet=((-3, 0), (3, 0))),
+        _p(main=(-6, -6), off=(11, -4), angle=0, feet=((-3, 0), (3, 0)))],
     'staff': [
-        _p(main=(8, -4), angle=90), _p(main=(9, -9), off=(5, -7), angle=100, shut=True),
-        _p(main=(10, -4), off=(5, -4), lean=1, angle=60, feet=((-2, 0), (3, 0))), _p(main=(8, -3), angle=80)],
+        _p(main=(8, -4), angle=90), _p(main=(6, -10), off=(5, -7), lean=-1, angle=108, shut=True, feet=((-1, 0), (2, 0))),
+        _p(main=(11, -4), off=(-3, -3), lean=2, angle=22, feet=((-3, 0), (4, 0))), _p(main=(8, -3), lean=1, angle=66, feet=((-1, 0), (2, 0)))],
     'drink': [_p(main=(6, -6), angle=60), _p(main=(7, -8), head=(-1, 0), angle=20, shut=True)],
     'hurt': [_p(lean=-2, head=(-1, 1), main=(4, -5), off=(5, -5), shut=True, feet=((-1, 0), (2, 0))),
              _p(lean=-1, main=(2, -2), off=(2, -2), shut=True)],
@@ -105,19 +113,34 @@ SIDE = {
               _p(drop=4, lean=1, head=(1, 1), main=(3, -2), off=(3, -2), shut=True, kneel=True),
               _p(lie=3, head=(3, 0), main=(3, -4), off=(2, -3), shut=True),
               _p(lie=1, head=(3, 0), main=(2, -1), off=(2, -1), shut=True)],
+    'slam': [
+        _p(main=(-6, -8), off=(-4, -9), lean=-2, drop=2, angle=150, feet=((-3, 0), (3, 0))),
+        _p(main=(-1, -14), off=(1, -13), drop=-4, angle=112, feet=((-4, 5), (3, 4))),
+        _p(main=(11, -1), off=(9, -2), lean=3, drop=2, angle=-28, feet=((-5, 0), (5, 0))),
+        _p(main=(11, 0), off=(9, -1), lean=3, drop=3, angle=-36, feet=((-5, 0), (5, 0))),
+        _p(main=(7, 0), off=(0, -1), lean=1, drop=1, angle=-50, feet=((-2, 0), (3, 0)))],
 }
 
 # From behind, everything is the front turned round, but a blow goes away from us: up the picture. (Written as the front
 # is, main hand on the left; `pose` turns it.)
 BACK = dict(FRONT, sword=[
-    _p(main=(-3, -10), off=(1, -2), lean=1, angle=115),
-    _p(main=(-2, -10), off=(1, -3), angle=140, over='m'),
-    _p(main=(6, -13), off=(1, -3), lean=-1, angle=75, over='m', feet=((-1, 0), (1, 0))),
-    _p(main=(14, -8), off=(0, -1), angle=35, over='mo'),
+    _p(main=(-3, -10), off=(1, -2), lean=1, angle=125),
+    _p(main=(6, -13), off=(1, -3), angle=75, over='m', feet=((-1, 0), (1, 0))),
+    _p(main=(14, -8), off=(0, -1), lean=-1, angle=35, over='mo', feet=((-1, 0), (1, 0))),
+    _p(main=(14, -6), off=(0, -1), angle=22, over='mo'),
     _p(main=(1, -2), angle=225, over='m')],
     bow=[
-    _p(main=(1, -8), off=(-1, -9), angle=90), _p(main=(-2, -9), off=(-1, -11), angle=90),
-    _p(main=(-3, -9), off=(-1, -11), angle=90), _p(main=(-2, -7), off=(-1, -11), angle=90)])
+    _p(main=(1, -4), off=(-1, -5), angle=90), _p(main=(-1, -8), off=(-1, -11), angle=90),
+    _p(main=(-3, -9), off=(-1, -11), angle=90, feet=((-1, 0), (1, 0))), _p(main=(-5, -7), off=(-1, -12), angle=90, feet=((-1, 0), (1, 0)))],
+    staff=[
+    _p(main=(-3, -5), angle=90), _p(main=(-3, -9), off=(2, -9), angle=100, shut=True),
+    _p(main=(0, -13), off=(2, -3), drop=-1, angle=78, feet=((-1, 0), (1, 0))), _p(main=(-2, -4), angle=92)],
+    slam=[
+    _p(main=(-2, -9), off=(-9, -9), drop=2, lean=1, angle=105, over='o', feet=((-1, 0), (1, 0))),
+    _p(main=(5, -20), off=(-5, -20), drop=-4, angle=90, over='mo', feet=((-1, 5), (1, 4))),
+    _p(main=(5, -14), off=(-5, -14), drop=1, angle=90, over='mo', feet=((-2, 0), (2, 0))),
+    _p(main=(5, -13), off=(-5, -13), drop=2, angle=90, over='mo', feet=((-2, 0), (2, 0))),
+    _p(main=(2, -3), angle=222, over='m')])
 
 
 def action(column):
