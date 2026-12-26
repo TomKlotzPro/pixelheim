@@ -11,6 +11,6 @@
 # 11).
 farmland-ashes | --map overworld --town-tier 0 --at 42,38 | map=overworld farmland=0:soil8 | travel field
 farmland-hamlet | --map overworld --town-tier 1 --at 42,38 | map=overworld farmland=1:farmstead1,field8,soil8 | travel field
-farmland-village | --map overworld --town-tier 2 --at 48,38 | map=overworld farmland=2:farmstead2,field24,pasture17,soil24,wayside2 animals=2:sheep2 | travel field
-farmland-town | --map overworld --town-tier 3 --at 48,58 | map=overworld farmland=3:farmstead6,field32,orchard6,pasture17,soil32,wayside2 animals=3:hen2,sheep3 | travel field
-farmland-city-night | --map overworld --town-tier 4 --at 48,38 night | map=overworld farmland=4:farmstead10,field48,orchard10,pasture32,soil48,wayside4 animals=4:bull1,cow2,hen2,sheep3:asleep lamplight=posts 11/11 .* | travel field night
+farmland-village | --map overworld --town-tier 2 --at 48,38 | map=overworld farmland=2:farmstead2,field24,pasture17,soil24,wayside2 animals=2:horse1,sheep2 | travel field
+farmland-town | --map overworld --town-tier 3 --at 48,58 | map=overworld farmland=3:farmstead6,field32,orchard6,pasture17,soil32,wayside2 animals=3:hen2,horse1,sheep3 | travel field
+farmland-city-night | --map overworld --town-tier 4 --at 48,38 night | map=overworld farmland=4:farmstead10,field48,orchard10,pasture32,soil48,wayside4 animals=4:bull1,cow2,hen2,horse1,sheep3:asleep lamplight=posts 11/11 .* | travel field night

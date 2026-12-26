@@ -13,11 +13,12 @@ extends MapLayer
 ## into them and they step aside from him (Herd, PIX-389); they're no
 ## foes. On the Reach (PIX-397) a few graze the farmland round the walls
 ## (Farmland): sheep in the pasture by the north road from the Village,
-## hens in the farmstead's yard, cows and the bull in the City. Drawn by our
-## own hand (assets/world/beasts/). The plan is pure (`plan_herd`).
+## hens in the farmstead's yard, cows and the bull in the City; and Wren's
+## horse, wherever Wren is. Drawn by our own hand (assets/world/beasts/). The
+## plan is pure (`plan_herd`).
 
 ## Each sheet's kind, as the report counts them.
-const KINDS := {"hen_white": "hen", "hen_brown": "hen", "chick": "chick", "sheep": "sheep", "pig": "pig", "cow": "cow", "bull": "bull"}
+const KINDS := {"hen_white": "hen", "hen_brown": "hen", "chick": "chick", "sheep": "sheep", "pig": "pig", "cow": "cow", "bull": "bull", "horse": "horse"}
 
 ## Their patches: Maren's back yard; inside the sty fenced between the east
 ## field, the road and the wall (the town map's, its gate on the road); the
@@ -80,16 +81,22 @@ const REACH := [
 ]
 ## Each map's herd.
 const HERDS := {"town": HERD, "overworld": REACH}
+## Wren's horse, at every age: beside Wren on the Reach until they move in
+## (npcs.json), then by their post in the town.
+const WREN := "settler_wren"
+const WRENS_HORSE := {"overworld": Rect2i(52, 37, 2, 3), "town": Rect2i(35, 3, 2, 4)}
 
 
 ## The town's animals at `age` (GameState.town_tier) on `map`, clear of
-## `kept` (`kept_on`): {sheet, kind, cell (where it starts), area (the cells
+## `kept` (`kept_on`), with those who've moved in (`settlers`): {sheet, kind, cell (where it starts), area (the cells
 ## it may stand on)}, each on a cell of its own.
-static func plan_herd(map: MapData, age: int, kept: Dictionary) -> Array[Dictionary]:
+static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not HERDS.has(map.id):
 		return out
 	var herd: Array = HERDS[map.id]
+	if map.id == ("town" if WREN in settlers else "overworld"):
+		herd = herd + [{"sheet": "horse", "pen": WRENS_HORSE[map.id], "age": 0}]
 	var taken := {}
 	for index in herd.size():
 		var entry: Dictionary = herd[index]
@@ -183,12 +190,14 @@ func build(view: MapView, slices: Slicer) -> void:
 			var flocks := Sparrows.new(view.data, kept, view.actors)
 			view.actors.add_child(flocks)
 			view.set_meta("sparrows", flocks)
-		var herd := plan_herd(view.data, GameState.town_tier(), kept)
+		var herd := plan_herd(view.data, GameState.town_tier(), kept, GameState.settlement.settlers)
 		if herd.is_empty():
 			return
 		var node := Herd.new(herd, view.actors)
 		view.actors.add_child(node)
-		view.set_meta("herd", node))
+		view.set_meta("herd", node)
+		if view.data.id == "overworld":
+			GameState.settlers_changed.connect(node.see_off_horse))
 
 
 ## Asleep where they stand from dusk's end to dawn, the sparrows gone to

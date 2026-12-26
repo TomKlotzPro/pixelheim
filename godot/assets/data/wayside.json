@@ -153,7 +153,7 @@
       "look": "wat",
       "prop": {"animal": "cow"},
       "news": true,
-      "at": [["overworld", 15, 21, 16, 21], ["overworld", 35, 34, 36, 34], ["frostgate", 11, 39, 12, 39]],
+      "at": [["overworld", 15, 21, 17, 21], ["overworld", 35, 34, 37, 34], ["frostgate", 11, 39, 13, 39]],
       "lines": [
         "She won't move. I've asked nicely. I've asked rudely. I've asked in verse.",
         "She's called Buttercup. She was called Daisy until this morning. She's not happy about it."

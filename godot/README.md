@@ -11,20 +11,16 @@ godot --path godot            # play (or open godot/ in the Godot editor)
 
 ### Paid art
 
-The town's houses and the props outdoors
-(wells, the fountain, torches, fences, stalls, chests) come from Shade's paid
-**Puny World Medieval Age** pack (`scripts/puny_town.gd`, `puny_props.gd`;
-PIX-133, PIX-137); the rooms behind their doors are our own (`scripts/room_art.gd`). Item, skill and ailment icons come from
-his paid Survival, Armor, Jewelry and Puny Skills packs and his free CC0 icon
+Everything in the world is drawn for this game and is in this repository
+(`tools/hand/`, `assets/world/`). What was bought is the item, skill and
+ailment icons, from Shade's paid Survival, Armor, Jewelry and Puny Skills
+packs, a few cut from his **Puny World Medieval Age** and his free CC0 icon
 sheets, mapped in `assets/puny/icons.json` (`scripts/item_icons.gd`,
 PIX-138). Their licences forbid redistributing the packs, so they are not in
 this repository: they live in the private `TomKlotzPro/pixelheim-assets` repo
 under `retro-rpg/shade/`. `scripts/fetch-private-art.sh`
 installs the atlas into `godot/assets/puny/medieval/` and every icon
-`icons.json` names into `godot/assets/puny/shade/`, and
-ninth-jedi's paid Farm Animals (the town's
-hens, sheep, pigs and cattle, `retro-rpg/ninth-jedi/farm-animals/`, PIX-387)
-into `godot/assets/puny/animals/`, and Leohpaz's paid sound packs as the
+`icons.json` names into `godot/assets/puny/shade/`, and Leohpaz's paid sound packs as the
 game plays them (`retro-rpg/leohpaz/pixelheim/`, PIX-411) and his RPG music
 (`retro-rpg/leohpaz/music/`, PIX-416) into
 `godot/assets/audio/paid/` (all git-ignored) with your GitHub login; the deploy and the Godot CI run the same script on a checkout

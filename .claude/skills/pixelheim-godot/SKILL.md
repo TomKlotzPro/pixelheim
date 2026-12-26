@@ -72,6 +72,7 @@ Steps 3 and 5-8 can go in the feature's folder instead (above). In the shared re
 - `saves.md`: GameState's sections, the v5 format, codes, slots and backups, the quill, the Saves screen, fixture slots, where a save wakes.
 - `verify.md`: check.sh and its areas, CI's jobs, the harness and its flags, flows, report fields, look book shots, strings, determinism.
 - `ui.md`: Screen (and the HUD put aside), UiStyle, type, lists that fit, the HUD and marks, TextBudget, the loading screen, input, sound.
+- `hand.md`: how anything in the world is drawn (the look, the scale, the paintbox, grown-up first): before drawing or redrawing a picture.
 - `art.md`: paid art and icons, houses, rooms, props, settlements, dungeon looks, characters and walks, the ground, linear light, shaders, fire, collision, the camera.
 - `world.md`: data and its tests, world.gd's pieces, the Reach's plane and streaming, scene changes, gates, dungeon floors and ways out, the Kings' Vault, the Post, routes, lamps, hubs and the post house.
 - `story.md`: cutscenes, the Night of Ash, the letters, the Night of Bells, Coming Home, settlers home, the regions' chapters, foes that stand down, pacing.

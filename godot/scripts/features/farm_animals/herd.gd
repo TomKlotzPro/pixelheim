@@ -14,7 +14,7 @@ extends Node
 ## or asleep, so none ever shuts the way (a pig at the sty's gate by night).
 
 ## Each kind's pace, in pixels a second: a cell in two to three seconds.
-const SPEED := {"hen": 7.0, "chick": 6.0, "sheep": 6.0, "pig": 6.0, "cow": 5.0, "bull": 5.0}
+const SPEED := {"hen": 7.0, "chick": 6.0, "sheep": 6.0, "pig": 6.0, "cow": 5.0, "bull": 5.0, "horse": 5.0}
 ## Ours are drawn at the world's own size.
 ## shortcut: only test_puny_art still asks, drop it when that file does.
 const SCALE := 1.0
@@ -27,7 +27,7 @@ const FOOT := Vector2(8, 13)
 const REST_MARGIN := 6.0 * MapView.TILE
 ## Each kind's body, in pixels: its feet, inside its cell with room
 ## between two side by side.
-const BODY := {"hen": Vector2(8, 6), "chick": Vector2(6, 5), "sheep": Vector2(12, 6), "pig": Vector2(12, 6), "cow": Vector2(14, 6), "bull": Vector2(14, 6)}
+const BODY := {"hen": Vector2(8, 6), "chick": Vector2(6, 5), "sheep": Vector2(12, 6), "pig": Vector2(12, 6), "cow": Vector2(14, 6), "bull": Vector2(14, 6), "horse": Vector2(14, 6)}
 
 ## {sprite, body, kind, cell, area, dice, wait, goal (while it walks),
 ## shooed (walking off from the hero), resting}.
@@ -79,6 +79,18 @@ func sleep(night: bool) -> void:
 		_pose(sprite, "sleep" if night else ("walk" if animal.has("goal") else "idle"))
 		if animal["resting"]:
 			sprite.pause()
+
+
+## Wren's horse leaves the Reach with Wren, the day they move in.
+func see_off_horse() -> void:
+	if FarmAnimals.WREN not in GameState.settlement.settlers:
+		return
+	for animal in animals.filter(func(each: Dictionary) -> bool: return each["kind"] == "horse"):
+		animal["sprite"].queue_free()
+		animal["body"].queue_free()
+		_taken.erase(animal["cell"])
+		_taken.erase(animal.get("goal"))
+		animals.erase(animal)
 
 
 ## The report's animals=: the town's age, how many of each kind, and

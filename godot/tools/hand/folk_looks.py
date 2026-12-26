@@ -2319,33 +2319,6 @@ WHO['loras'] = dict(
     task=[{'things': [('up', 'r', 1)], 'air': [(10, 17, R('.WW .W. WW.'))]}, {'face': 'sing', 'air': [(9, 14, R('.WW .W. WW.'))]},
           {'things': [('up', 'r', 1)], 'face': 'sing', 'head': (-1, 0), 'air': [(8, 11, R('.WW .W. WW.')), (11, 20, R('WWW W.W W.W'))]}, {'head': (-1, 0), 'air': [(10, 17, R('WWW W.W W.W'))]}])
 
-HORSE = R('''...........uu...
-               ..........uKuU..
-               .....tuuuuuuKKU.
-               ..vvtruueeuuuKK.
-               .vvvtruueeuuUKK.
-               .vkvuruuuuuUUKKU
-               ..vvUrUUuuuUUKKU
-               .........uuuUKKU
-               .........tuuUKKU
-               ........ttuuUUKU
-               ........tuuuUUKU
-               .......ttuuuUUUU
-               .......tuuuuuUUU
-               ......ttuuuuuUUU
-               ......tuuuuuuUUU
-               .....ttuuuuuuUUU
-               .....tuuuuuuuUUU
-               .....tuuuuuuuUUU
-               .....tuuuuuuuUUU
-               .....tuuuuuuUUUU
-               .....tuuuuuuUUU.
-               .....tuU..uuUU..
-               .....tuU..uuU...
-               .....tuU...uU...
-               .....tuU...uU...
-               .....WWv...WWv..
-               .....KKK...KKK..''')
 HOOD = R('''.........WWw...
                    .....XXx..WWw..
                    ...XXXxxxx.Ww..
@@ -2392,8 +2365,7 @@ WHO['wren'] = dict(
                    ...zzzzzzzzzZ..'''))),
     over={0: (-4, 0, R('...55... ..A43b..'))},
     rest={0: {'r': [(29, 29), (31, 32), (32, 30)]}, 1: {'r': [(21, 29), (25, 32), (30, 31)]}}, held={0: [('carrot', 'r', 0)], 1: [('carrot', 'r', 0)]}, give='l', gives='carrot',
-    behind={0: (6, -16, HORSE), 1: (-22, -16, [r[::-1] for r in HORSE]), 2: (6, -16, HORSE)}, heads={'plucked': [r.translate(str.maketrans('Wwv', '...')) for r in HOOD]},
-    task=[{'behind': (4, -16, HORSE)}, {'behind': (4, -16, HORSE), 'face': 'shut'}, {'behind': (4, -16, HORSE), 'face': 'plucked', 'air': [(28, 16, R('WW.. .Ww.'))]}, {'face': 'plucked', 'head': (0, 1), 'air': [(30, 17, R('WWw'))]}])
+    task=[{}, {'r': [(29, 29), (32, 30), (33, 26)]}, {'r': [(29, 29), (32, 29), (34, 25)], 'head': (1, 0)}, {'r': [(29, 29), (32, 30), (33, 26)], 'face': 'shut'}])
 
 WHO['brenna'] = dict(
     build='woman', skin='brown', H=('stone', 4), A=('blue', 3), C=('blue', 3), X=('plaster', 5), props={'fish': (R('.....rrrr........ ..RRRRRRRrr....rr .RRRRRRRRRRrr.rr. RkWRPRPRPRPRrrrr. RRRPRPRPRPrrrrrr. .WWWWWWWwwrrr.rr. ...FFf...FFf...rr'), (13, 5)),
@@ -2913,46 +2885,6 @@ WHO['hennie'] = dict(
     rest={0: {'l': [(18, 30), (17, 32), (20, 33)], 'r': [(28, 30), (29, 32), (26, 33)]}, 1: {'r': [(24, 30), (26, 32), (28, 32)]}}, held={0: [('knit', 'c', 0)]}, give='l',
     task=[{'l': [(18, 30), (17, 32), (20, 32)]}, {'things': [('knit2', 'c', 0)], 'r': [(28, 30), (29, 32), (26, 32)]}, {'l': [(18, 30), (17, 32), (20, 32)], 'face': 'shut'}, {'things': [('knit2', 'c', 0)], 'r': [(28, 30), (29, 32), (26, 32)]}])
 
-COW = R('''.T.........t.
-           .Tt.WWWw.tt..
-           ..XxWWWwxz...
-           PXXxWWWwxxzE.
-           EPXxWWWwxxEP.
-           ..XxWWWWxxz..
-           ..xeWWWWWez..
-           ..xeWWWWWez..
-           ..WWWWWWWww..
-           ..PPPPPPPPE..
-           .PPmPPPPPmPE.
-           .PPPPPPPPPEE.
-           ..EEPPPPEEE..
-           ...WWWwwww...
-           ..XXxWWwwwv..
-           ..XxxWWwwxz..
-           ..XxxWWwwxz..
-           ..XxWWwwwxz..
-           ..WW.....wv..
-           ..22.....11..''')
-CHEW = R('''.T.........t.
-            .Tt.WWWw.tt..
-            ..XxWWWwxz...
-            PXXxWWWwxxzE.
-            EPXxWWWwxxEP.
-            ..XxWWWWxxz..
-            ..xfWWWWWfz..
-            ..xeWWWWWez..
-            ..WWWWWWWww..
-            ..PPPPPPPPE..
-            .PPmPPPPPmPE.
-            .PPPPPPPPPEE.
-            ..EmmPPPPEEgg
-            ...WWWwwww...
-            ..XXxWWwwwv..
-            ..XxxWWwwxz..
-            ..XxxWWwwxz..
-            ..XxWWwwwxz..
-            ..WW.....wv..
-            ..22.....11..''')
 WHO['wat'] = dict(
     build='man', skin='brown', H=('thatch', 5), A=('leaf', 3), C=('timber', 3), X=('jet', 3),
     head=(R('''....HhHHh....
@@ -2995,10 +2927,9 @@ WHO['wat'] = dict(
                ....ssss.....
                ....ssss.....''')),
     over={0: (-5, 0, R('..n.fsn... ...n.n.... ...o...... ....o.....')), 1: (-3, 0, R('.n.ff.'))},
-    behind={0: (5, -9, COW), 1: (-19, -9, COW), 2: (5, -9, COW)},
     rest={0: {'r': [(29, 29), (30, 32), (30, 33)]}},
     faces={'sigh': [(4, 7, R('fffff')), (3, 8, R('eefffee')), (3, 10, R('ffmmff'))]},
-    task=[{}, {'behind': (5, -9, CHEW)}, {'face': 'sigh', 'down': 1}, {'behind': (5, -9, CHEW), 'l': [(17, 29), (15, 30), (18, 27)]}])
+    task=[{}, {'head': (0, 1)}, {'face': 'sigh', 'down': 1}, {'l': [(17, 29), (15, 30), (18, 27)]}])
 
 WHO['goblin_pedlar'] = dict(
     build='child', skin='goblin', H=('leaf', 3), A=('red', 2), C=('timber', 2),

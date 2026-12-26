@@ -595,6 +595,74 @@ def bull(row, act, i):
     return s.done()
 
 
+# ---------------------------------------------------------------- Wren's horse: a bay, one white sock, the post's blanket on its back
+
+def blanket(s, m, hx, hy, sx, sy, row):
+    """The post's green blanket under a saddle, and the letters' bag behind it."""
+    x0, x1, top = hx + 1.6, sx - (.6 if row else 2.2), min(hy, sy) - 8
+    cloth = m & (s.x >= x0) & (s.x <= x1) & (s.y <= top + 10)
+    s.c.fill(cloth, 'leaf', np.where(s.x < x0 + 1.2, 3, 2))
+    hem = cloth & ~move(cloth, 0, -1)
+    s.c.fill(hem, 'thatch', 4)
+    s.c.fill(cloth & (s.x > x1 - 1), 'leaf', 1)
+
+
+def bay_head(s, row, nx, ny, sx, sy, shut, flick):
+    crest = s.limb((sx - 1, sy - 2, 4.6), ((sx + nx) / 2 + .6, (sy + ny) / 2 - .4, 3.7), (nx - .4, ny + .6, 2.9))
+    s.form(crest, 'umber', (3, 2, 2, 1), (.22, .55, .85), 0 if row else 1)
+    head = s.limb((nx, ny, 2.9), (nx + 3.6, ny + 3.2, 2.3), (nx + 6.4, ny + 6.4, 1.7))
+    s.form(head, 'umber', (4, 3, 2, 1), (.2, .6, .88))
+    muzzle = head & (s.x + s.y > nx + ny + 10.6)
+    s.c.fill(muzzle, 'soot', 2)
+    s.c.fill(muzzle & ~move(muzzle, 1, 1), 'soot', 3)
+    long = np.hypot(nx - sx, ny - sy)
+    ux, uy = (ny - sy) / long, (sx - nx) / long  # square off the neck, up
+    mane = s.limb((nx + ux * 2.6, ny + uy * 2.6, 1.2), ((sx + nx) / 2 + ux * 3.6, (sy + ny) / 2 + uy * 3.2, 1.7), (sx - 3.4 + ux, sy - 5.2, 1.3))
+    s.form(mane, 'soot', (3, 2, 1, 1), (.25, .6, .9), 0)
+    x, y = round(nx), round(ny)
+    ear = {'3': C('umber', 3), '2': C('umber', 2), '1': C('umber', 1), 'h': C('soot', 2), 'H': C('soot', 3)}
+    s.map(x - 2, y - 5, ('..2..', '.32.2', '.3232') if not flick else ('.....', '.22.2', '33232'), ear)
+    s.map(x + 1, y - 3, ('H.', 'hH', '.h'), ear)  # the forelock
+    if row:
+        return
+    k = {'k': INK, 'l': C('umber', 1), 'L': C('umber', 4), 't': C('leaf', 1), 'T': C('leaf', 2), 'g': C('gilt', 3)}
+    s.map(x + 1, y, ('.l', 'l.') if shut else ('kL', 'k.'), k)
+    # its halter: the noseband, the cheek strap, the ring they meet in
+    s.map(x - 1, y - 1, ('t.....', 'T.....', 't....T', '.T..T.', '.tgt..'), k)
+    s.c.dot(x + 7, y + 6, INK)  # its nostril
+
+
+def horse(row, act, i):
+    s = Stage()
+    walk, asleep = act == 'walk', act == 'sleep'
+    a, b, c, d = stride(i, 4, 1.15) if walk else ((0, 0),) * 4
+    bob = (0, 1, 0, 1)[i] * .7 if walk else 0
+    swing = (0, 1.4, 0, -1.4)[i] if walk else i * 1.7
+    low = 7 + i * .5 if asleep else (1 if act == 'idle' and i else 0)
+    hip, sho = (-7.6, 19 + bob), (4.6, 19 + bob - asleep * .4)
+    feet = ((5 + a[0], a[1]), (8 + b[0], b[1]), (-10.6 + c[0], c[1] + asleep * 1.4), (-7 + d[0], d[1]))
+    tail = [(-13, 21.4 + bob, 1.2), (-15.2, 18, 1.7), (-15.8 - swing * .4, 12.6, 2.), (-15.4 - swing, 7.6, 1.2)]
+    p = Pose(hip, sho, (12, 27 - low), feet, tail)
+    fore = 3 if row else 0
+    X, Y = lambda x: s.mid + x, lambda y: s.floor - y
+    at = (row, X(12.4 - (asleep or 0) * .8), Y(27.4 + bob * 1.3 - low + fore * .8), X(4.6), Y(19 + bob + fore * .6), asleep, act == 'idle' and i)
+    if row:
+        bay_head(s, *at)
+    on_four(s, row, p, {'ramp': 'umber', 'tones': (4, 3, 2, 1), 'cuts': (.12, .56, .86), 'round': (5.8, 5.2, 5.8), 'leg': (2.5, 1.45, 1.1), 'paw': .5, 'heads': {'calm': ((), (0, 0)), 'back': ((), (0, 0))}, 'key': {}, 'coat': blanket,
+                        'hoof': 'soot', 'paws': (3, 2, 1, 1), 'thigh': 1.5, 'tail': 'soot', 'knee': .5, 'hock': 1.8, 'sag': .5})
+    # black to the knee, but for one white sock
+    shin = s.c.a & (s.y > s.floor - 7)
+    dark = shin & (s.c.c // 8 == RAMP['umber'])
+    s.c.fill(dark, 'soot', np.clip(s.c.c % 8 - 1, 0, 2))
+    fx, fy = X(feet[2][0] if not row else feet[3][0]), Y(feet[2][1] if not row else feet[3][1]) - (0 if row else 2)
+    leg = np.isin(s.c.c // 8, (RAMP['umber'], RAMP['soot']))
+    s.c.fill(leg & (np.abs(s.x - fx) < 2.4) & (s.y <= fy - 1.4) & (s.y > fy - 5), 'plaster', np.where(s.x < fx, 4, 2))
+    if not row:
+        bay_head(s, *at)
+    s.c.shade(s.c.a & (s.c.c // 8 == RAMP['soot']) & (s.c.c % 8 > 2), -1)
+    return s.done()
+
+
 # ---------------------------------------------------------------- the frog and the sparrow
 
 GREEN = coat('leaf', a=C('leaf', 4), A=C('leaf', 5), b=C('leaf', 3), B=C('leaf', 2), c=C('leaf', 6))
@@ -674,6 +742,7 @@ CAST = {
     'pig': (pig, FARM, [4, 12, 24, 16], ()),
     'cow': (cow, FARM, [5, 15, 37, 25], ()),
     'bull': (bull, FARM, [5, 13, 38, 27], ()),
+    'horse': (horse, FARM, [5, 5, 40, 35], ()),
     'frog': (frog, FARM, [10, 20, 12, 8], ('walk',)),
     'sparrow': (sparrow, BIRD, [11, 20, 10, 8], ('walk', 'fly')),
 }

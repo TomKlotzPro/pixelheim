@@ -141,7 +141,7 @@ func test_the_animals_graze_inside_their_fences() -> void:
 		var map: MapData = reach["map"]
 		var herd := FarmAnimals.plan_herd(map, age, FarmAnimals.kept_on(map, null, reach["planned"]["pieces"]))
 		var pens := FarmAnimals.REACH.filter(func(entry: Dictionary) -> bool: return int(entry["age"]) <= age)
-		assert_eq(herd.size(), pens.size(), "age %d: every animal finds a cell" % age)
+		assert_eq(herd.size(), pens.size() + 1, "age %d: every animal finds a cell, and Wren's horse" % age)
 		for animal: Dictionary in herd:
 			for cell: Vector2i in animal["area"]:
 				assert_false(cell in reach["planned"]["blocks"], "age %d: %s grazes off the fences" % [age, cell])

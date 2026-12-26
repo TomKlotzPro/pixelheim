@@ -60,6 +60,39 @@ func test_none_ever_stands_where_it_must_not() -> void:
 					assert_false(map.tile_at(cell + Vector2i.LEFT) == "water" or map.tile_at(cell + Vector2i.RIGHT) == "water", why + ": by the water")
 
 
+## Wren's horse stands on the Reach until Wren moves in, then by their post,
+## off both their places; it leaves the Reach with Wren, and only it.
+func test_wrens_horse_is_where_wren_is() -> void:
+	var horses := func(plan: Array) -> Array: return plan.filter(func(animal: Dictionary) -> bool: return animal["kind"] == "horse")
+	var reach := MapData.load_by_id("overworld")
+	MapView.new(reach, null).plan(reach.spawn)
+	var open := FarmAnimals.kept_on(reach, null, [])
+	assert_eq(horses.call(FarmAnimals.plan_herd(reach, 0, open, [FarmAnimals.WREN])), [], "gone from the Reach")
+	for age in Town.MAX_TIER + 1:
+		var town := _herd(age)
+		assert_eq(horses.call(town["plan"]), [], "age %d: not in the town before Wren" % age)
+		var out := {"overworld": FarmAnimals.plan_herd(reach, age, open), "town": FarmAnimals.plan_herd(town["map"], age, town["kept"], [FarmAnimals.WREN])}
+		for where: String in out:
+			var found: Array = horses.call(out[where])
+			assert_eq(found.size(), 1, "age %d: one horse on %s" % [age, where])
+			for horse: Dictionary in found:
+				assert_gt(horse["area"].size(), 3, "age %d: room to graze on %s, %s" % [age, where, horse["area"]])
+				var wren := Npcs.by_id(FarmAnimals.WREN, [] if where == "overworld" else [FarmAnimals.WREN])
+				for offset in Npcs.LOOP:
+					assert_does_not_have(horse["area"], Vector2i(int(wren["x"]), int(wren["y"])) + offset, "age %d: off Wren's own steps on %s" % [age, where])
+	var actors: Node2D = _screen().get_child(0)
+	var herd := Herd.new(FarmAnimals.plan_herd(reach, Town.MAX_TIER, open), actors)
+	actors.add_child(herd)
+	var before := herd.animals.size()
+	herd.see_off_horse()
+	assert_eq(herd.animals.size(), before, "still there while Wren is")
+	GameState.settlement.settlers.append(FarmAnimals.WREN)
+	herd.see_off_horse()
+	GameState.settlement.settlers.erase(FarmAnimals.WREN)
+	assert_eq(herd.animals.size(), before - 1, "gone with Wren")
+	_assert_cells_kept(herd)
+
+
 func test_the_pigs_keep_to_their_sty() -> void:
 	var herd := _herd(Town.MAX_TIER)
 	var map: MapData = herd["map"]

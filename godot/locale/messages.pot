@@ -20665,10 +20665,6 @@ msgid "Fafnyr: \"Wood. ...Round wood. I can do round wood.\""
 msgstr ""
 
 #: assets/data/story.json
-msgid "Farm Animals by ninth-jedi"
-msgstr ""
-
-#: assets/data/story.json
 msgid "Fifty years ago five of the village climbed up to keep it that way. Only one came home, and she never talked about it."
 msgstr ""
 
@@ -20814,6 +20810,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Something very large lay down here for a night. First it pushed every stone out to the edge."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Sounds and music by Leohpaz"
 msgstr ""
 
 #: assets/data/story.json

@@ -20665,10 +20665,6 @@ msgid "Fafnyr: \"Wood. ...Round wood. I can do round wood.\""
 msgstr "Fafnyr : « Du bois. …Du bois rond. Le bois rond, je sais faire. »"
 
 #: assets/data/story.json
-msgid "Farm Animals by ninth-jedi"
-msgstr "« Farm Animals » de ninth-jedi"
-
-#: assets/data/story.json
 msgid "Fifty years ago five of the village climbed up to keep it that way. Only one came home, and she never talked about it."
 msgstr "Il y a cinquante ans, cinq villageois sont montés pour que ça dure. Une seule est revenue, et elle n'en a jamais parlé."
 
@@ -20815,6 +20811,10 @@ msgstr "Quelqu'un a promis de vous laisser partir."
 #: assets/data/story.json
 msgid "Something very large lay down here for a night. First it pushed every stone out to the edge."
 msgstr "Quelque chose d'immense s'est couché ici, le temps d'une nuit. Avant, il a repoussé tous les cailloux sur les bords, un par un."
+
+#: assets/data/story.json
+msgid "Sounds and music by Leohpaz"
+msgstr "Sons et musique de Leohpaz"
 
 #: assets/data/story.json
 msgid "Starring"
