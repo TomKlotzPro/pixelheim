@@ -433,17 +433,17 @@ def divine_heal(t):
     return over(back, cel)
 
 
-LEAVES = {  # a leaf that points up, up and to the right, and right, great, middling and small: a the upper half, r its rib, b the lower half, s its stem
-    'n': (['.r.', 'ar.', 'arb', 'arb', 'arb', '.rb', '.s.'], ['.r.', 'arb', 'arb', '.rb', '.s.'], ['r', 'r', 's']),
-    'ne': (['....ar', '..aarb', '.aarbb', '.arbb.', '.rbb..', 's.....'], ['..ar', '.arb', '.rb.', 's...'], ['.r', 's.']),
-    'e': (['..aaa..', 'saaaaa.', '.rrrrrr', '..bbb..'], ['.aaa.', 'srrrr', '..bb.'], ['srr']),
+LEAVES = {  # a leaf that points up, up and to the right, and right, open and in bud: a the upper half, r its rib, b the lower half, s its stem
+    'n': (['.r.', 'arb', 'arb', '.rb', '.s.'], ['r', 'r', 's']),
+    'ne': (['..ar', '.arb', '.rb.', 's...'], ['.r', 's.']),
+    'e': (['.aaa.', 'srrrr', '..bb.'], ['srr']),
 }
 
 
-def leaf(cel, x, y, way, size, lit=False):
+def leaf(cel, x, y, way, bud, lit=False):
     """A leaf about (x, y) that points `way` (a turn from straight up), its upper half in the light; a dark line parts it from the ones behind."""
     eighth = round(way / TURN * 8) % 8
-    rows = LEAVES[('n', 'ne', 'e', 'ne', 'n', 'ne', 'e', 'ne')[eighth]][size]
+    rows = LEAVES[('n', 'ne', 'e', 'ne', 'n', 'ne', 'e', 'ne')[eighth]][bud]
     if eighth in (5, 6, 7):
         rows = [r[::-1] for r in rows]
     if eighth in (3, 4, 5):
@@ -475,7 +475,7 @@ def vitality_heal(t):
             if u < grown and p < 1:
                 x, y, way = on(u)
                 way += (.8 if k % 2 else -.8) + 1.6 * p
-                leaf(cel, 15.99 + side * (x + 2.3 * math.sin(way) + 2.4 * math.sin(3 * p)), y - 2.3 * math.cos(way) - 7 * p, side * way, 2 if grown - u < .07 or p > .55 else 1, abs(u - (t - .26) * 3) < .12)
+                leaf(cel, 15.99 + side * (x + 2.3 * math.sin(way) + 2.4 * math.sin(3 * p)), y - 2.3 * math.cos(way) - 7 * p, side * way, grown - u < .07 or p > .55, abs(u - (t - .26) * 3) < .12)
     cel.outline()
     for x, late in ((8, .1), (24, .25), (12, .4), (21, .5), (9, .62), (19, .7)):
         p = (t - late) / .33
@@ -539,11 +539,11 @@ def heat(size, beat, long=1.):
     for (way, tall, when), lo, hi in zip(TONGUES, dips, dips[1:]):
         tall *= long * (1 + .22 * math.sin(TURN * (beat + when)))
         bx, by = body(way)
+        rise, fall = ((.7, .37), (.7, .3)) if way > 0 else ((.3, .73), (.3, .63))  # how far to the tip each side bends, across and up
         tip = (bx + math.sin(way) * tall * .28, by - math.cos(way) * tall * .3 - tall * .75)
-        for start, end, pull in ((body(lo), tip, .7), (tip, body(hi), .3)):
-            mid = (start[0] * pull + end[0] * (1 - pull), start[1] * (1 - pull) * .9 + end[1] * (1 - (1 - pull) * .9))
-            if way > 0:
-                mid = (start[0] * (1 - pull) + end[0] * pull, start[1] * pull * .9 + end[1] * (1 - pull * .9)) if pull == .7 else (start[0] * (1 - pull) + end[0] * pull, start[1] * pull + end[1] * (1 - pull))
+        for foot, x, y, rising in ((body(lo), *rise, True), (body(hi), *fall, False)):
+            mid = (foot[0] * (1 - x) + tip[0] * x, foot[1] * (1 - y) + tip[1] * y)
+            start, end = (foot, tip) if rising else (tip, foot)
             for u in (0, .25, .5, .75):
                 edge.append(tuple((1 - u) ** 2 * p + 2 * u * (1 - u) * m + u * u * q for p, m, q in zip(start, mid, end)))
     return edge + [(25, 38), (7, 38)]
@@ -588,14 +588,12 @@ def haste(t):
     tail = min(.72, turned * .9) * (1 - .5 * out)
     for wide, share, tone in ((2, 1, 2), (1.4, .62, 3), (.8, .3, 4)):  # the light behind the hand, thick by it and drawn to a point
         cel.fill((behind < tail * share) & (np.abs(far - 12.6) < wide * np.clip(1 - behind / (tail * share), 0, 1) ** .8 * (1 - out * .7)), 'blue', tone)
-    if out < .7:
-        for k in range(12):  # the hours
-            a = TURN * k / 12
-            r = 12.6 + 1.2 * out
-            x, y = math.floor(cx + r * math.sin(a)), math.floor(cy - r * math.cos(a))
-            big = k % 3 == 0
-            cel.rect(x, y, x + big, y + big, C('blue', 4 if (turned - k / 12) % 1 < .2 and turned > k / 12 else 3))
-        for a, long, wide, tone in ((TURN * (turned / 12 + .8), 8.5, 1.1, 3), (TURN * turned, 14.6, 1.5, 4)):  # its hands, from the heart out
+    for k in range(0, 12, 3 if out > .5 else 1):  # the hours, at the end only the quarters
+        a, r, big = TURN * k / 12, 12.6 + 1.2 * out, k % 3 == 0 and out < .5
+        x, y = math.floor(cx + r * math.sin(a)), math.floor(cy - r * math.cos(a))
+        cel.rect(x, y, x + big, y + big, C('blue', 4 if (turned - k / 12) % 1 < .2 and turned > k / 12 else 3))
+    if out < 1:
+        for a, long, wide, tone in ((TURN * (turned / 12 + .8), 8.5 * (1 - .5 * out), 1.1, 3), (TURN * turned, 14.6 * (1 - .5 * out), 1.5, 4)):  # its hands, from the heart out
             piece, along, across = Cel(32, 40), (math.sin(a), -math.cos(a)), (math.cos(a), math.sin(a))
             facet(piece, [(cx + along[0] * r + across[0] * w, cy + along[1] * r + across[1] * w) for r, w in ((0, .5), (long * .72, wide), (long, 0), (long * .72, -wide), (0, -.5))], 'blue', tone)
             for r in np.arange(1, long - .5, .5):
