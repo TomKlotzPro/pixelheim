@@ -258,7 +258,7 @@ def boat():
 def boat_sail():
     """The smack: her sail furled on the yard, a lantern at the mast, a patch where the rock was."""
     c = Cel(60, 64)
-    x0, x1, y, g = 6, 51, 50, 56
+    x0, x1, y, g = 6, 49, 50, 56
     hull(c, x0, x1, y, 'blue', band=(P, 4), deep=6, sheer=4)
     c.rect(18, 53, 22, 55, C(T, 4)); c.rect(18, 55, 22, 55, C(T, 2)); c.dot(19, 54, C(D, 1)); c.dot(21, 54, C(D, 1))
     thwart(c, 14, 47, 49)
@@ -375,7 +375,7 @@ def fish_rack():
     for x in (x0, x1):                                        # lashings
         c.rect(x, top, x + 2, top, C(HEMP, 4)); c.rect(x, top + 2, x + 2, top + 2, C(HEMP, 2))
     ink(c)
-    return done(c, 20, sway=[10, top + 3, 22, 16])
+    return done(c, 20, sway=[10, top + 3, 21, 16])
 
 
 def mesh(c, m, top, t=2):
@@ -414,7 +414,7 @@ def nets():
         c.rect(x, top + 1, x + 2, top + 1, C(HEMP, 5)); c.rect(x, top + 2, x + 2, top + 2, C(HEMP, 2))
     solid_ = c.a & ~(m & np.isin(c.c // 8, [RAMP['mire']]))
     c.c = np.where(grow(solid_) & ~c.a, INK, c.c)             # the line round wood and corks; a net has none
-    return done(c, 29, sway=[[9, top + 3, 19, 24], [31, top + 3, 19, 24]])
+    return done(c, 29, sway=[[10, top + 3, 17, 24], [32, top + 3, 17, 24]])
 
 
 def wall_net():
@@ -431,7 +431,7 @@ def wall_net():
         c.rect(x - 1, 3, x, 5, C(T, 4)); c.dot(x, 5, C(T, 1))
     for x in (7, 18):
         lay(c, lambda n, x=x: n.map(x, 6, ['54', '43', '32'], key(rust='012345')), line=('rust', 1))
-    c.map(11, 11, ['..5..', '..4..', '54443', '.444.', '43.32'], key(hair='.12345'[0:1] + '12345'))
+    c.map(11, 11, ['..5..', '..4..', '54443', '.444.', '43.32'], key(hair='.12345'))
     solid_ = c.a & ~(m & np.isin(c.c // 8, [RAMP['mire']]))
     c.c = np.where(grow(solid_) & ~c.a & (yy < 9), INK, c.c)
     return done(c, 13, sway=[3, 7, 21, 16])

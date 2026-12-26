@@ -58,7 +58,7 @@ func test_every_letter_has_its_piece() -> void:
 					assert_has(Landmarks.PIECES, row[i], "%s's %s" % [set_name, row[i]])
 	for letter: String in Landmarks.PIECES:
 		for piece: String in Landmarks.PIECES[letter]["in"]:
-			assert_true(piece == "" or not WorldArt.about(Woods.FAMILY, piece).is_empty(), "%s is a %s of our own" % [letter, piece])
+			assert_true(piece == Landmarks.WELL and HamletArt.ours(piece) or not WorldArt.about(Woods.FAMILY, piece).is_empty(), "%s is a %s of our own" % [letter, piece])
 
 
 func test_every_landmark_is_laid() -> void:

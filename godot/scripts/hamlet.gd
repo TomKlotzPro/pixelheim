@@ -52,10 +52,10 @@ const STORES := {
 ## - `store`: what a barrel's or a crate's cell is drawn as here.
 const DRESSING := {
 	"saltmere": [
-		{"art": "boat", "cell": Vector2i(29, 26), "moored": true},
-		{"art": "boat", "cell": Vector2i(33, 29), "moored": true},
+		{"art": "boat_sail", "cell": Vector2i(28, 26), "moored": true},
+		{"art": "boat", "cell": Vector2i(33, 30), "moored": true},
 		{"art": "nets", "cell": Vector2i(35, 20)},
-		{"art": "fish_rack", "cell": Vector2i(37, 21)},
+		{"art": "fish_rack", "cell": Vector2i(39, 21)},
 		{"art": "creels", "cell": Vector2i(44, 18)},
 		{"art": "stall_fish", "cell": Vector2i(42, 17)},
 		{"art": "washing_1", "line": 3, "cell": Vector2i(29, 14)},
@@ -67,9 +67,9 @@ const DRESSING := {
 		{"art": "crates_stack", "cell": Vector2i(34, 23)},
 		{"art": "barrel", "cell": Vector2i(35, 23)},
 		{"art": "barrel", "cell": Vector2i(34, 27)},
-		{"art": "fish_rack", "cell": Vector2i(23, 21)},
-		{"art": "fish_rack", "cell": Vector2i(29, 21)},
-		{"art": "boat", "cell": Vector2i(40, 27), "moored": true},
+		{"art": "fish_rack", "cell": Vector2i(24, 20)},
+		{"art": "fish_rack", "cell": Vector2i(27, 19)},
+		{"art": "boat_pots", "cell": Vector2i(40, 27), "moored": true},
 	],
 	"greyhold": [
 		{"art": "kitchen_garden_1", "cell": Vector2i(17, 22), "flat": true},
@@ -84,15 +84,15 @@ const DRESSING := {
 		{"art": "trough", "cell": Vector2i(33, 6)},
 		{"art": "barrel", "cell": Vector2i(47, 5)},
 		{"art": "crate", "cell": Vector2i(47, 6)},
-		{"tile": ARMOUR, "cell": Vector2i(42, 10)},
-		{"tile": POLEARMS, "cell": Vector2i(49, 14)},
-		{"tile": SPEARS, "cell": Vector2i(49, 16)},
-		{"tile": SWORDS, "cell": Vector2i(49, 17)},
-		{"tile": POLEARMS, "cell": Vector2i(25, 20)},
-		{"tile": SWORDS, "cell": Vector2i(25, 21)},
+		{"art": "armour_1", "cell": Vector2i(47, 8)},
+		{"art": "rack_polearms", "cell": Vector2i(49, 9)},
+		{"art": "rack_swords", "cell": Vector2i(49, 12)},
+		{"art": "rack_spears", "cell": Vector2i(49, 16)},
+		{"art": "rack_polearms", "cell": Vector2i(25, 20)},
+		{"art": "rack_swords", "cell": Vector2i(25, 25)},
 		{"art": "anvil", "cell": Vector2i(38, 23)},
 		{"art": "grindstone", "cell": Vector2i(42, 23)},
-		{"tile": DUMMY, "cell": Vector2i(33, 21)},
+		{"art": "dummy", "cell": Vector2i(33, 21)},
 		{"art": "handcart", "cell": Vector2i(26, 14)},
 	],
 	"frostgate": [
@@ -115,41 +115,28 @@ const DRESSING := {
 		{"art": "ore_cart", "cell": Vector2i(28, 15)},
 	],
 }
-## The Medieval Age's own pieces Greyhold's fort is dressed in (PIX-399):
-## weapon racks (polearms, spears, swords), armour on its stand, the
-## training dummy, and banners two tiles tall, the rod on top: the
-## turncoats' red and the fort's own teal.
-const POLEARMS := 1466
-const SPEARS := 1467
-const SWORDS := 1465
-const ARMOUR := 1907
-const DUMMY := 3006
-## The pack's pieces two tiles tall, by the tile that stands: the tile
-## drawn a cell above it, blocking nothing (a rack's weapon heads, the
-## dummy's straw). Plan gives such a piece its `top`.
-const TOPS := {POLEARMS: 1246, SPEARS: 1247, DUMMY: 2786}
-const BANNERS := {"red": [9152, 9372], "teal": [11792, 12012]}
 ## Who holds a settlement, by map (PIX-399): `by` until the quest `until`
 ## is handed in (GameState.progression.quests), `then` after, and the
 ## dressing each lays under its name. Greyhold's keep hangs the turncoats'
 ## red until Ulla's "The Turncoats" is done ("The yard's quiet"); then the
 ## fort's teal goes up on the keep and the barracks and its garrison's
-## drill fills the yard. A `banner` hangs on the wall at its cell, its rod
-## a cell above.
+## drill fills the yard. A `banner` hangs on the house over its cell, `shift`
+## pixels off its foot there.
 const HELD := {
 	"greyhold": {
 		"until": "ulla_turncoats", "by": "turncoats", "then": "garrison",
 		"turncoats": [
-			{"banner": "red", "cell": Vector2i(34, 12)},
-			{"banner": "red", "cell": Vector2i(40, 12)},
+			{"banner": "red", "cell": Vector2i(35, 12), "shift": Vector2i(-4, -19)},
+			{"banner": "red", "cell": Vector2i(39, 12), "shift": Vector2i(6, -19)},
+			{"banner": "red", "cell": Vector2i(43, 7), "shift": Vector2i(2, -10)},
 		],
 		"garrison": [
-			{"banner": "teal", "cell": Vector2i(34, 12)},
-			{"banner": "teal", "cell": Vector2i(40, 12)},
-			{"banner": "teal", "cell": Vector2i(43, 7)},
-			{"tile": DUMMY, "cell": Vector2i(35, 21)},
-			{"tile": ARMOUR + 1, "cell": Vector2i(42, 12)},
-			{"tile": SPEARS, "cell": Vector2i(25, 23)},
+			{"banner": "teal", "cell": Vector2i(35, 12), "shift": Vector2i(-4, -19)},
+			{"banner": "teal", "cell": Vector2i(39, 12), "shift": Vector2i(6, -19)},
+			{"banner": "teal", "cell": Vector2i(43, 7), "shift": Vector2i(2, -10)},
+			{"art": "dummy", "cell": Vector2i(35, 21)},
+			{"art": "armour_2", "cell": Vector2i(42, 13)},
+			{"art": "rack_spears", "cell": Vector2i(49, 25)},
 			{"tile": Yards.HAY, "cell": Vector2i(25, 6)},
 		],
 	},
@@ -195,26 +182,20 @@ static func holder(map_id: String, quests: Dictionary) -> String:
 
 
 ## The dressing of whoever holds map `map_id` now (HELD), as Hamlet.plan's
-## `grown` entries: a banner as its two tiles hung on the wall, the rod's
-## a cell above its own.
+## `grown` entries, a banner hung on the wall.
 static func held(map_id: String, quests: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var by := holder(map_id, quests)
 	if by == "":
 		return out
 	for entry: Dictionary in HELD[map_id][by]:
-		if not entry.has("banner"):
-			out.append(entry)
-			continue
-		var tiles: Array = BANNERS[entry["banner"]]
-		out.append({"tile": tiles[0], "cell": entry["cell"] + Vector2i.UP, "wall": true, "banner": entry["banner"]})
-		out.append({"tile": tiles[1], "cell": entry["cell"], "wall": true, "banner": entry["banner"]})
+		out.append(entry.merged({"art": "banner_" + String(entry["banner"]), "wall": true}) if entry.has("banner") else entry)
 	return out
 
 
 ## The dressing `map` takes: {"look", "pieces": [piece], "blocks": [cells]}.
 ## Each piece is DRESSING's, with its "cells" and "kind" ("stand", "flat",
-## "moored", "wall", "line", "on"), a piece two tiles tall its "top" (TOPS); a
+## "moored", "wall", "line", "on"); a
 ## standing piece that doesn't fit (`fits`) is left out. `kept`: cells a piece
 ## must leave open (where a villager stands, the hero arrives, a chest...). `grown`: what the
 ## place's hub has grown since (PIX-324, Hubs.dressing), laid after it.
@@ -233,8 +214,6 @@ static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) 
 		# was lost, a barrel hidden).
 		if entry.get("art", "") in ["lodge_half", "lodge_up"]:
 			piece["cells"] = Routes.hut_cells(map, entry["cell"])
-		if TOPS.has(entry.get("tile", -1)):
-			piece["top"] = TOPS[entry["tile"]]
 		if piece["kind"] == "stand":
 			if not fits(map, piece["cells"], kept, blocks, entry.get("paved", false)):
 				continue
