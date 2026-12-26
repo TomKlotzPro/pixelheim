@@ -262,7 +262,7 @@ def bridge_trout(c):
     n = 2 if f.large else 1
     spots = [(.36, -.15), (.5, -.6), (.6, -.05), (.8, -.35)]
     f.b.spots(spots, C('ember', 3), n, n)
-    f.fin([(4.8, 7), (7.2, 7.6), (6, 9)], 'khaki', 3)
+    f.fin([(5.2, 7.4), (7.4, 8.2), (6, 8.6)], 'khaki', 3)
     f.face(.13, -.25, C('khaki', 2), C('straw', 4))
     if f.large:
         c.map(1, 11, ['23', '12'], key(crown='.123'))
@@ -297,8 +297,8 @@ def moss_eel(c):
     else:
         for x, y, rows_ in ((4, 2, ['.Mm.', 'Mmmn', 'n.n.']), (7, 7, ['Mm', 'mn']), (10, 11, ['Mm', 'nn'])):
             c.map(x, y, rows_, key(dry='.nmM'))
-    b.spots([(.06, -.1)], C('bog', 4), 2 if large else 1, 2)
-    c.dot(*b.at(.06, -.1), INK)
+    c.fill(b.m & (b.t < .13) & (b.q < .3), 'bog', 3)  # the head, paler: its eye shows
+    c.dot(*b.at(.07, -.15), INK)
 
 
 def sunfin(c):
@@ -575,9 +575,9 @@ def dried_meat(c):
     """Three strips on a cord. Somebody has tried the middle one: the marks of the teeth are there, and so is all the meat."""
     yy, xx = across(c)
     for spine, wide, streaks in (
-            (bend((5.4, 3), (4, 12), (6, 22.6)), [(0, 2.4), (.14, 3), (.5, 3.4), (.8, 2.6), (1, 1.4)], (-.1, .5)),
-            (bend((13.4, 2.6), (14.6, 10), (13, 19)), [(0, 2.2), (.16, 2.8), (.5, 2.4), (.85, 2.8), (1, 1.6)], (.1,)),
-            (bend((21.6, 3), (21, 12), (22.6, 24.4)), [(0, 2.4), (.12, 3.2), (.4, 2.8), (.7, 3.6), (1, 1.2)], (-.2, .45))):
+            (bend((5, 4.2), (4, 12), (6, 22.6)), [(0, 3.2), (.14, 3.1), (.5, 3.4), (.8, 2.8), (1, 1.6)], (-.1, .5)),
+            (bend((13.4, 4), (14.6, 10), (13, 19)), [(0, 3), (.16, 2.8), (.5, 2.4), (.85, 2.8), (1, 1.8)], (.1,)),
+            (bend((21.6, 4.2), (21, 12), (22.6, 23.8)), [(0, 3.2), (.12, 3.2), (.4, 2.8), (.7, 3.5), (1, 1.6)], (-.2, .45))):
         b = Body(c, spine, wide)
         b.bands((-.62, 'oxblood', 2), (.5, 'oxblood', 3), (2, 'oxblood', 4))
         for q in streaks:
