@@ -325,6 +325,52 @@ def meadow():
     return out
 
 
+TWIGS = {'twig_snow_1': '''
+.......T...
+.T.....t...
+..t...T..T.
+..Tt.wt.t..
+....ttT....
+.....tT.tT.
+......tt...
+......tT...
+....wwtTv..
+..wwwvtvuu.
+...vvuuuu..''', 'twig_snow_2': '''
+..T........
+...t...ww..
+.T..t.tT...
+..tt.tT..T.
+....tT..t..
+.....tTt...
+.....tT....
+...wwtTvv..
+.wwwvvuuuu.
+...vvuuu...'''}
+
+
+def wintered():
+    """What the snow has not covered: last summer's grass, gone to straw, and the odd twig, a little drift at the foot of each."""
+    out = {}
+    for n, blades in enumerate((
+            ((3, 8, -3), (5, 12, -2), (6, 7, 2), (8, 13, 2), (9, 9, 4)), ((3, 7, -2), (5, 10, -2), (7, 13, 1), (9, 8, 3)),
+            ((4, 9, -3), (5, 6, 2), (7, 11, 2)))):
+        c = Cel(19, 19)
+        for k, (x, tall, lean) in enumerate(blades):
+            blade(c, x + 3, 15, tall, lean, ((1, 2, 3), (1, 2, 3, 4), (0, 1, 2))[k % 3], ramp='straw')
+            if k % 2:  # an empty ear
+                c.dot(x + 3 + lean, 15 - tall, C('straw', 3)); c.dot(x + 4 + lean, 16 - tall, C('straw', 2)); c.dot(x + 4 + lean, 17 - tall, C('straw', 1))
+        left, right = blades[0][0], blades[-1][0] + 6
+        for x in range(left, right + 1):
+            c.dot(x, 15, C('snowfield', 5 if x < (left + right) / 2 else 3))
+        for x in range(left - 1, right + 2):
+            c.dot(x, 16, C('snowfield', 4 if x < left + 3 else 2))
+        out['straw_%d' % (n + 1)] = trim(c, line=False)
+    key = {'T': C('timber', 1), 't': C('timber', 3), 'w': C('snowfield', 5), 'v': C('snowfield', 3), 'u': C('snowfield', 2)}
+    out.update({n: drawn(rows, key) for n, rows in TWIGS.items()})
+    return out
+
+
 def bush(w, h, seed, lumps, ramp='leaf', dots=(), snow=False, **look):
     """A crown that sits on the ground. `dots` (x, y, rows, key): its flowers or berries."""
     c = crown(w, h, lumps, seed, ramp, **look)
@@ -550,7 +596,7 @@ def pieces():
     """{name: (cel, facts)}: its foot (the middle of its base, on the row the outline ends) and what of it sways."""
     out = {}
     wood = trees()
-    for name, c in {**wood, **tufts(), **flowers(), **reeds(), **meadow(), **low(), **rocks(), **fields()}.items():
+    for name, c in {**wood, **tufts(), **flowers(), **reeds(), **meadow(), **wintered(), **low(), **rocks(), **fields()}.items():
         facts = {'foot': c.foot}
         if name in wood:
             facts['sway'] = crown_box(c)

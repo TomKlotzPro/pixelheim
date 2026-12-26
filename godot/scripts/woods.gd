@@ -97,7 +97,7 @@ const GIANTS := Vector2i(12, 8)
 
 ## The dark between the trunks where the crowns close, over the ridges' rock
 ## and past the maps (Seam): [green, under the snow].
-const DEPTHS := {false: Color("1f3a2c"), true: Color("4b6a86")}
+const DEPTHS := {false: Color("1f3a2c"), true: Color("5f6ea3")}
 
 ## How the trees are set out: a great one every GREAT cells across and rows
 ## down (SLIM the narrow ones), a small one every SMALL, each row half a step

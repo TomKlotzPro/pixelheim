@@ -22,6 +22,8 @@ uniform vec4 meadow_plan;
 uniform vec4 paved_plan;
 const vec4 floor_plan = vec4(0.0);
 const bool mire_patches = false;
+// Its snow's crests throw noon's short shade, whatever the hour.
+const vec4 sun = vec4(0.0);
 const float FEN_POOL = 1.0;
 
 float fen_depth(vec2 at) {

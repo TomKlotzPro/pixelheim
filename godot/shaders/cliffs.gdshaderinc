@@ -95,8 +95,8 @@ int cliff_face(float x, float up, out bool grown) {
 
 // The rock over the ground's pixel at map pixel `p` (`px` its place in the
 // plane), `base` its colour as shown; `shade` how dark the ground under it
-// lies, 0 to 1.
-int cliff_at(vec2 p, vec2 px, inout vec3 base, out float shade) {
+// lies, 0 to 1. `snowed`: snow lies over its back, stones and all.
+int cliff_at(vec2 p, vec2 px, bool snowed, inout vec3 base, out float shade) {
 	shade = 0.0;
 	float near = rock_read(p);
 	if (near <= 0.0) {
@@ -139,7 +139,7 @@ int cliff_at(vec2 p, vec2 px, inout vec3 base, out float shade) {
 		if (south > 0.3 * abs(east)) {
 			// The plateau's back, seen from above: its turf's own edge, dark
 			// against the land behind, a few stones sunk in it.
-			float sunk = value_noise(vec2(px.x / 5.0, 33.1));
+			float sunk = snowed ? 0.0 : value_noise(vec2(px.x / 5.0, 33.1));
 			if (inside >= (sunk > 0.66 ? 2.0 : 1.0)) {
 				return CLIFF_TOP;
 			}

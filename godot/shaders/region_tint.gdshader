@@ -51,7 +51,7 @@ uniform vec2 mask_origin = vec2(0.0);
 uniform float strength = 0.85;
 uniform bool canopy = false;
 const vec3 CANOPY_DARK = vec3(0.122, 0.227, 0.173);
-const vec3 CANOPY_SNOW = vec3(0.294, 0.416, 0.525);
+const vec3 CANOPY_SNOW = vec3(0.373, 0.431, 0.639);
 uniform bool water_life = false;
 uniform bool ground_life = false;
 uniform sampler2D water_map : filter_linear, repeat_disable;
@@ -230,6 +230,9 @@ const float SNOW_FRAY = 0.45;
 const float SNOW_FRAYS = 0.7;
 const vec3 SNOW_TINT = vec3(0.80, 0.84, 0.90);
 const vec3 MOON_SNOW = vec3(1.22, 1.2, 1.02);
+// Of its pixels, how many glint at a time, and how often they change.
+const float GLINTS = 0.0004;
+const float GLINTS_S = 1.6;
 const vec3 STONE_TINT = vec3(0.56, 0.56, 0.58);
 const vec3 TRODDEN_TINT = vec3(0.62, 0.52, 0.4);
 const vec3 HEALED_TINT = vec3(0.50, 0.40, 0.31);
@@ -259,6 +262,12 @@ vec2 snow_frayed(vec2 read, vec2 at) {
 	return laid_tone(here) != laid_tone(there) && !road_tone(here) && !road_tone(there) ? read + fray : read;
 }
 
+// Whether the cell of the art pixel `px` is the snow's, or a road's through it.
+bool snow_lies(vec2 px) {
+	vec4 mask = texture(tint_map, (floor((px + 0.5 - map_origin - mask_origin) / CELL) + 0.5) * CELL / map_pixels);
+	return mask.a > 0.9 && (tinted(mask.rgb, SNOW_TINT) || tinted(mask.rgb, STONE_TINT));
+}
+
 // Whether ash lies beside the road's art pixel `px`, two cells and a half off
 // it either way (and a little up and down that side, or a gate's step
 // between its rocks, a road's end, stayed red earth): a road of no region's
@@ -275,12 +284,26 @@ bool ash_beside(vec2 px, vec3 broad, vec4 fine) {
 	return false;
 }
 
+// Where a road's own tone over the art pixel `px` is read, in map pixels: where
+// it comes out of the snow, up to ROAD_THAW cells off along it, so that it
+// thaws in patches (on a map that holds snow, and never off the road).
+const float ROAD_THAW = 1.6;
+
+vec2 road_frayed(vec2 px, vec3 broad, vec4 fine) {
+	vec2 at = px + 0.5 - map_origin;
+	if (!snow_edge) {
+		return at;
+	}
+	vec2 there = at + (vec2(broad.r, broad.g) * 0.7 + fine.bg * 0.3 - 0.5) * 2.0 * ROAD_THAW * CELL;
+	return road_texel(ivec2(floor(there / CELL))).r > 0.0 ? there : at;
+}
+
 // The tone over the art pixel `px`: the mask's texel (hue, and the kind in
 // its alpha) of the one cell it's read from (tone_bent), the snow's edge
 // frayed (snow_frayed). Where a country road meets open ground, the road's
 // own edge decides which (PIX-404, road_toned).
 vec4 region_tone(vec2 px, vec3 broad, vec4 fine, bool on_road) {
-	vec2 read = on_road ? px + 0.5 - map_origin - mask_origin : snow_frayed(tone_bent(px, broad, fine), px);
+	vec2 read = on_road ? road_frayed(px, broad, fine) - mask_origin : snow_frayed(tone_bent(px, broad, fine), px);
 	vec2 texel = road_toned(floor(read / CELL) + 0.5, read + mask_origin, on_road);
 	return texture(tint_map, texel * CELL / map_pixels);
 }
@@ -348,8 +371,11 @@ void fragment() {
 	vec2 art = floor(world_pos);
 	vec3 broad = land_broad(art);
 	vec4 fine = land_fine(art);
+	// Snow stands in no blades over an edge: it lies on it in soft lumps.
+	bool snowed_in = snow_edge && snow_lies(art);
+	fine.a = snowed_in ? floor(fine.b * 4.5) : fine.a;
 	vec2 level;
-	vec3 road = road_edge(art, broad.b, fine, level);
+	vec3 road = road_edge(art, broad.b, fine, snowed_in, level);
 	bool on_road = road.x < 0.0;
 	vec4 tint = region_tone(art, broad, fine, on_road);
 	ivec2 block = ivec2(floor(world_pos / 2.0)) & ivec2(3);
@@ -362,7 +388,7 @@ void fragment() {
 	// The rock that walls the map stands over whatever ground is at its foot;
 	// the plateau on it, and what of Shade's rock is left bare, are his grass.
 	float under_rock = 0.0;
-	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb, under_rock) : CLIFF_NONE;
+	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), snowed_in, base.rgb, under_rock) : CLIFF_NONE;
 	bool plain = rock == CLIFF_TOP || (rock_life && rock == CLIFF_NONE && rock_tile(UV / TEXTURE_PIXEL_SIZE));
 	if (plain) {
 		base.rgb = CLIFF_GRASS;
@@ -425,6 +451,8 @@ void fragment() {
 			land = LAND_CINDER;
 		} else if (land == LAND_RIME && paved_life && paved_at(ivec2(floor((art - map_origin) / CELL))).b != 2) {
 			land = LAND_CINDER;  // a courtyard's dust, no snow on it (Greyhold)
+		} else if (land == LAND_RIME && !on_road) {
+			land = LAND_SNOW;  // a yard's: its stones come up through it, no rim of its own
 		}
 		puddle = ground_life && land == LAND_MIRE && puddled(art);
 		vec3 laid;
@@ -441,6 +469,9 @@ void fragment() {
 			bool damp = land == LAND_MIRE && fen >= 0.0 && fen < 1.0;
 			base.rgb = land_at(art, damp ? 0 : land, broad - vec3(damp ? 0.25 : 0.0, 0.0, 0.0), fine, road.x, road.yz, dirt);
 		}
+	} else if (meadow_life && rock == CLIFF_TURF && tinted(tint.rgb, SNOW_TINT)) {
+		// What hangs over it is snow: a lip in the light, blue under.
+		base.rgb = land_ink(LAND_SNOW, base.g > 0.55 ? 5 : (base.g > 0.42 ? 4 : 3));
 	} else if (!water && (kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && dirt))) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
 		// Snow lies on the rock's ledges, its stone stays bare.
@@ -475,17 +506,22 @@ void fragment() {
 		NORMAL_MAP = RELIEF_FLAT;
 	}
 	if (canopy) {
-		base.rgb = kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT) ? CANOPY_SNOW : CANOPY_DARK;
-		base.rgb = meadow_life ? wood_floor(art, broad, fine, base.rgb) : base.rgb;
+		bool white = kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT);
+		base.rgb = white ? CANOPY_SNOW : CANOPY_DARK;
+		base.rgb = meadow_life ? wood_floor(art, broad, fine, base.rgb, white) : base.rgb;
 	}
 	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {
 		base.rgb = moonlit_land(base.rgb, (dirt || turf ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
 	}
 	float moon = smoothstep(0.5, 1.0, sun.w);
-	// Snow gives the moon back.
-	if (sun.w > 0.0 && kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT)) {
+	// Snow gives the moon back, and here and there a crystal catches a light.
+	if (kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT) && !iced && rock == CLIFF_NONE) {
 		base.rgb *= mix(vec3(1.0), MOON_SNOW, sun.w);
+		float slot = floor(world_time * GLINTS_S + ground_hash(art) * 9.0);
+		if (ground_hash(art + slot * 3.1) < GLINTS) {
+			base.rgb = vec3(1.0) / max(world_tone.rgb, vec3(0.35));
+		}
 	}
 	// (Never over its foam, its lip or its reeds.)
 	bool open_water = !iced && (inland == INLAND_WATER || sea == SEA_WATER);

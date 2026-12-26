@@ -321,6 +321,7 @@ static func _canopy_shade(view: MapView) -> Sprite2D:
 	shade.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://shaders/canopy_shade.gdshader")
+	material.set_shader_parameter("snowy", view.kept.snowy)
 	shade.material = material
 	return shade
 

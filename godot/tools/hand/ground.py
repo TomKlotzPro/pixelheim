@@ -2,11 +2,12 @@
 
 python -B ground.py   writes godot/assets/world/land_*.png:
   land_shapes  the broad shapes, 4 art pixels a texel, seamless: red the grass's drifts, green how trodden a road's
-               stretch is, blue how its edge swings;
+               stretch is, blue how its edge swings, alpha the snow's crests (over a half the slope the wind and the
+               light come up, under it the shade behind);
   land_grain   an art pixel a texel, seamless: red the drifts' ragged borders (a tuft tall and a blade wide), green a
                road's clods, blue an edge's fray (its top five bits) and how tall the blade there stands (its low three);
   land_sheet   the marks, what lies on it, a tone or a colour of the marks' row a pixel (CODE apart): red tufts, 32 px blocks from
-               bare (top row) to thick, green the ash's cracks and embers, 128 px blocks, blue the snow's combing, 64 px;
+               bare (top row) to thick, green the ash's cracks and embers, 128 px blocks, blue who crossed the snow, 64 px;
                its right half what lies on a road, red, 32 px blocks; under them, on the same sheet (a browser's shader
                reads eight pictures at most),
   the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
@@ -36,16 +37,16 @@ CODE = 16  # between two codes in a channel: 0 nothing, 1..7 a tone of the land'
 N = 256
 
 
-def wrapped(scale, seed, sy=None, warp=0.0):
-    """noise() that comes round every N: 0..1, stretched to its full reach."""
+def wrapped(scale, seed, sy=None, warp=0.0, n=N):
+    """noise() that comes round every `n`: 0..1, stretched to its full reach."""
     sy = sy or scale
-    nx, ny = max(2, round(N / scale)), max(2, round(N / sy))
+    nx, ny = max(2, round(n / scale)), max(2, round(n / sy))
     g = rng(seed).random((ny, nx))
-    y, x = np.mgrid[0:N, 0:N].astype(float)
+    y, x = np.mgrid[0:n, 0:n].astype(float)
     if warp:
-        a = 2 * np.pi / N
+        a = 2 * np.pi / n
         x, y = x + warp * np.sin(y * a * 3 + seed) + warp * .5 * np.sin(y * a * 7), y + warp * .5 * np.sin(x * a * 4 + seed * 2)
-    x, y = x / N * nx, y / N * ny
+    x, y = x / n * nx, y / n * ny
     xi, yi = np.floor(x).astype(int), np.floor(y).astype(int)
     fx, fy = x - xi, y - yi
     fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
@@ -63,7 +64,48 @@ def shapes():
     drift = .72 * wrapped(62 / 4, 5, 32 / 4, 3) + .28 * wrapped(150 / 4, 6, 90 / 4, 5)
     worn = wrapped(52 / 4, 8, 17 / 4, 2)
     swing = .7 * wrapped(74 / 4, 3) + .3 * wrapped(38 / 4, 13)
-    return np.dstack([byte((v - v.min()) / (v.max() - v.min())) for v in (drift, worn, swing)])
+    crests = snowdrifts().reshape(N, 4, N, 4).mean(axis=(1, 3))
+    # An import takes a clear texel's colours from its neighbours: none is.
+    return np.dstack([byte((v - v.min()) / (v.max() - v.min())) for v in (drift, worn, swing)] + [byte(LEAST + (1 - LEAST) * crests)])
+
+
+LEAST = 1 / 8  # the alpha the deepest shade behind a crest is told by
+
+
+def smooth(v):
+    v = np.clip(v, 0, 1)
+    return v * v * (3 - 2 * v)
+
+
+def crested(size, rows, slant, bend, shade, light, stands, seed, knot):
+    """Crests across a seamless square of `size`: `rows` of them down it, each climbing `slant` rows as it crosses,
+    so that they are one line wound round it, whose height rises and dies along its length (`stands`: from which to
+    which of its noise, knots `knot` px apart). Returns the shade behind it and the light on it, 1 at the crest to 0
+    that share of a row (`shade`, `light`) off."""
+    y, x = np.mgrid[0:size, 0:size]
+    across = y / size * rows + x / size * slant + bend
+    line = np.floor(across).astype(int)
+    past = across - line
+    knots = rng(seed).random(round(size * rows / knot))
+    at = np.arange(size * rows) / (size * rows) * len(knots)
+    i = np.floor(at).astype(int)
+    tall = knots[i] + (knots[(i + 1) % len(knots)] - knots[i]) * smooth(at - i)
+    tall = smooth((tall - stands[0]) / (stands[1] - stands[0]))
+    turn = pow(slant, -1, rows)
+    height = lambda line: np.maximum(tall[(-line * turn % rows) * size + x], 1e-3)
+    return np.clip(1 - past / (shade * height(line)), 0, 1), np.clip(1 - (1 - past) / (light * height(line + 1)), 0, 1)
+
+
+def snowdrifts():
+    """The snow as the wind left it, an art pixel a texel, 4 N a side: 1 on a crest's lit side falling to a half where
+    it lies flat, 0 in the shade right behind a crest rising to a half as that runs out."""
+    size = 4 * N
+    bend = 1.7 * wrapped(300, 31, 210, n=size) + .55 * wrapped(118, 32, 80, n=size) + .17 * wrapped(37, 33, 26, n=size)
+    shade, light = crested(size, 13, 2, bend, .46, .62, (.36, .80), 34, 118)
+    # Small ripples along the same wind, where no drift lies.
+    far, near = crested(size, 41, 7, 3 * bend + .5 * wrapped(60, 36, 40, n=size), .5, .5, (.56, 1.0), 37, 44)
+    calm = np.clip(1 - 2.2 * np.maximum(shade, light), 0, 1)
+    return .5 + .5 * np.maximum(light, .62 * near * calm) - .5 * np.maximum(shade, .46 * far * calm)
 
 
 def grain():
@@ -178,28 +220,28 @@ def cracks():
     return whole
 
 
-def combed():
-    """The snow: level strokes where the wind combed it, a hare's track, much of it bare."""
+def crossed():
+    """The snow, most of it bare: a hare's leaps, a fox's one straight line of prints, a crow's steps where it looked for
+    crumbs. Sunk prints: shade, and a lit rim on the far side."""
     whole = np.zeros((N, N), int)
     for k in range(16):
         g = rng(500 + k)
         block = np.zeros((64, 64), int)
-        if k % 8 == 7:
-            x, y = 6, int(g.integers(20, 40))
-            while x < 54:
-                block[y, x:x + 2] = 3
-                block[y + 2, x + 1:x + 3] = 3
-                block[y + 1, x + 5] = block[y + 1, x + 6] = 3
-                x += 11
+        y = int(g.integers(22, 42))
+        if k % 8 == 7:  # the hare: two long feet ahead of two small ones
+            for x in range(6, 54, 11):
+                block[y, x:x + 2] = block[y + 2, x + 1:x + 3] = 3
+                block[y + 1, x + 5:x + 7] = 3
                 y += int(g.integers(-2, 3))
-        elif k % 2:
-            for _ in range(int(g.integers(2, 5))):
-                x, y = int(g.integers(3, 40)), int(g.integers(4, 58))
-                for line in range(int(g.integers(1, 4))):
-                    n = int(g.integers(5, 17))
-                    at = min(x + line * 3, 60 - n)
-                    if y + line * 2 < 62:
-                        block[y + line * 2, at:at + n] = 6 if k % 4 == 1 else 4
+        elif k == 4:  # the fox, each foot in the print of the last
+            for i, x in enumerate(range(5, 58, 6)):
+                at = y + round(3 * np.sin(i * .5)) + i % 2
+                block[at, x:x + 2] = 3
+                block[at + 1, x] = 4
+        elif k == 9:  # the crow: three toes ahead, one behind, about nothing
+            for i in range(7):
+                x, at = 10 + i * 6, y + (0, 3)[i % 2] + (0, 0, 1, 2, 4, 5, 7)[i]
+                block[at, x:x + 3] = block[at - 1, x + 2] = block[at + 1, x + 2] = 3
         whole[k // 4 * 64:k // 4 * 64 + 64, k % 4 * 64:k % 4 * 64 + 64] = block
     return whole
 
@@ -410,7 +452,7 @@ def inks():
 
 def make(folder=WORLD):
     os.makedirs(folder, exist_ok=True)
-    marks = np.hstack([np.dstack([tufts(), cracks(), combed()]), np.dstack([pebbles(), np.zeros((N, N, 2), int)])]) * CODE
+    marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([pebbles(), np.zeros((N, N, 2), int)])]) * CODE
     sheet = np.vstack([marks.astype(np.uint8), stones(), np.pad(inks(), ((0, 0), (0, 2 * N - 8), (0, 0)))])
     for name, a in (('shapes', shapes()), ('grain', grain()), ('sheet', sheet)):
         Image.fromarray(a).save(os.path.join(folder, 'land_%s.png' % name))

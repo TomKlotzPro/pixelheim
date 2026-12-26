@@ -126,8 +126,8 @@ vec3 road_cells_field(vec2 p) {
 // pixels (under 0: on the road), and which way the road's middle is from
 // there; `level` becomes its field and its slope per pixel where carts run
 // (the mask's blue). `swing` and `fine` are the land's there (land_broad,
-// land_fine).
-vec3 road_edge(vec2 px, float swing, vec4 fine, out vec2 level) {
+// land_fine); `soft`: nothing leans over it from the sides (the snow).
+vec3 road_edge(vec2 px, float swing, vec4 fine, bool soft, out vec2 level) {
 	level = vec2(0.0);
 	vec2 p = px + 0.5 - map_origin;
 	vec4 here = road_life ? road_texel(ivec2(floor(p / CELL))) : vec4(0.0);
@@ -144,7 +144,8 @@ vec3 road_edge(vec2 px, float swing, vec4 fine, out vec2 level) {
 	out_px -= min(road_worn(p, swing) + (swing - 0.5) * ROAD_SWING + bitten * ROAD_BITTEN + (fine.b - 0.5) * ROAD_FRAY, ROAD_OUT);
 	level = here.b > 0.5 ? vec2(field.x, slope) : vec2(0.0);
 	// Blades stand over it from the near side, and lean over it from the sides.
-	return vec3(out_px + fine.a * max(-way.y, 0.0) + max(land_fine(px.yx).a - 1.0, 0.0) * abs(way.x) * 0.8, way);
+	float lean = soft ? 0.0 : max(land_fine(px.yx).a - 1.0, 0.0) * abs(way.x) * 0.8;
+	return vec3(out_px + fine.a * max(-way.y, 0.0) + lean, way);
 }
 
 // The cell whose tone the tint mask's texel `texel` (read at map pixel `p`)
