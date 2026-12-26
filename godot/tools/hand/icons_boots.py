@@ -55,14 +55,14 @@ def pair(name, text, step, back=None, over=None, **ramps):
 
 # someone walked far in these: low, slack at the ankle, a sole come loose
 pair('worn_boots', '''
-......4443.
+......5443.
 .....5kkkk3
-....L54kk32
-...5L544432
-.555L443322
-5T44443qq22
-4T333333222
-STSSSs.SSss''', (3, 6), hide='.12345', plaster='...L', umber='...pq', drift='..sS', straw='.tT')
+.....54kk32
+...L5544432
+..5L4444332
+.5554443322
+55444333222
+SSSSSs.SSss''', (3, 6), hide='.12345', plaster='...L', cocoa='.sS')
 
 # the border guard's: a turned cuff, a buckle, a sole to outlast him
 pair('marchers_boots', '''
@@ -119,14 +119,14 @@ pair('blackiron_sabatons', '''
 ....4443322
 ....4433322
 ....oooooee
-.....44332.
-.....43322.
-....1111111
+....G44332.
+...GGg3322.
+...Gnn11111
 ...14433322
 ..414143322
 .4414143322
 44141433222
-oooooo..ooe''', (3, 0), blackiron='.1234', rust='..eo')
+oooooo..ooe''', (3, 0), blackiron='.1234', rust='..eo', gilt='.ngG')
 
 # the wall's own: its cuff cut like a battlement, a steel toe
 pair('warden_boots', '''
@@ -147,37 +147,37 @@ nnnn..nnnn''', (4, 0), slate='.12345', tide='..uTt', iron='..jIi', jet='.n')
 
 # yeti fur, and spikes for the ice
 pair('frost_boots', '''
-...FFGGG..
-..FGkkkkHH
-.FFFGFGGHJ
-.FFGFFGGHH
-..FFGFGHJ.
-..F.4G3H..
+...FFGG...
+..FkkkkHH.
+.FFFFFGHHJ
+.FFHFFGJHJ
+.FFFFGGHJJ
+..FF.FG.J.
 ...44332..
-...bbbBB..
+...bbBBb..
 ..444332..
 .44443332.
 4444333322
-FFFFGFGGHH
+FFHFFGHHJJ
 jjjjjjjjjj
 j.j.j..j.j''', (4, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', woad='k')
 
 # the woodcutter's: a sock still in them, the laces undone, and he a mile off
 pair('appointment_boots', '''
-..55.......
-..554.4433.
-...54kkkk32
-...54WWWv32
-...54RRRx32
-...L4WWWv32
-...4LwvwV32
-...L4322222
-..54L333322
-.554L333322
-5544L333322
-44333333222
-SSSSSS.SSSs
-sssss..ssss''', (3, 0), timber='.12345', madder='.xrR', plaster='.VvwW', ivory='....L', soot='.sS')
+..5........
+..54.4433..
+..54kkkk3..
+..54kWWWk3.
+..L5WWWWwv.
+..54WWWWwv.
+..L5RRRRrx.
+..54RRRRrx.
+..L5wvwvwv.
+..54433v3..
+.5L5443322.
+55L44433322
+44433333222
+SSSSSs.SSSs''', (3, 0), timber='.12345', madder='.xrR', plaster='.VvwW', ivory='....L', soot='.sS')
 
 # the smugglers': tops turned down, and a tide table where only they look
 pair('bone_dry_boots', '''
@@ -200,15 +200,15 @@ SSSS..SSSS''', (4, 0), oldhide='.12345', plaster='..VvwW', slate='..n', jet='..S
 thing('old_boot', '''
 ....4443333...
 ...4kkkkkk33..
-...44kkkk333..
-...544443322..
-....5443322...
-....g443322...
-....Gg43322...
-...5.Gg3322...
-.55444G33322..
-5554444g33322.
-444443333G3222
+...gGkkkk332..
+...GGg443322..
+....gG43322...
+....GGg3322...
+...5gGg3322...
+...5GGg4322...
+.5554GGg3322..
+55544gGG33222.
+444443gGg33222
 .1111133333222
 SSSs..1111SSSS
 .SSSSs...SSSSs''', peat='.12345', leaf='...gG', drift='..sS')
@@ -241,11 +241,11 @@ thing('home_bed', '''
 .4vvvvvvvvv21.
 .4WWWWWWWWw21.
 RRRRRRRRRrrrxx
+oooooooooQQQqq
 RRRRRRRRRrrrxx
-RoRooRooRorrxx
-RRRRRRRRRrrrxx
+YYYYYYYYYyyycc
 .444444444433.
-.3..........2.''', timber='.12345', plaster='..vwW', madder='.xrR', tile='...o')
+.3..........2.''', timber='.12345', plaster='..vwW', madder='.xrR', tile='.qQo', straw='.cyY')
 
 # the kitchen fire: a mantel, a pot on its hook, the logs well caught
 thing('home_hearth', '''
@@ -266,12 +266,12 @@ dddddcccccbbbb''', timber='.12345', stone='.abcd', flame='.oOyY', pelt='.qQP', j
 
 # where it is all written down before one forgets
 thing('home_study', '''
-............y.
-............Y.
-.rb........w..
-.rRbg......W..
-.rRbgWWWvwWw..
-.rRbgWWWvwww..
+...........y..
+..........yY..
+.rb........W..
+.rRbg......Ww.
+.rRbgWWvWW.Ww.
+.rRbWWWvWWwGg.
 55444444444443
 44433333333332
 21111111111111
@@ -279,7 +279,7 @@ thing('home_study', '''
 .43G3.....G22.
 .433322222322.
 .2221......11.
-.2........1.1.''', timber='.12345', plaster='..vwW', madder='..r.R', woad='..b', pine='...g', flame='..yY', gilt='...G')
+.2..........1.''', timber='.12345', plaster='..vwW', madder='..r.R', woad='..b', pine='...g', flame='..yY', gilt='..gG')
 
 # iron, and it glints when it is opened
 thing('home_strongbox', '''
@@ -380,8 +380,8 @@ pair('worn_boots', '''
 4444T3333333Lpp322221
 3333t3333333222222211
 SSSSTSSSSSSSs.sSSSSss
-SSSStSSSSSss..sssssss
-.ssstsssss.....sssss.''', (5, 9), hide='.12345', plaster='..lL', umber='...pq', drift='..sS', straw='.tT')
+sssstssssssn..nssssnn
+.nnntnnnnn.....nnnnn.''', (5, 9), hide='.12345', plaster='..lL', umber='...pq', cocoa='nsS', straw='.tT')
 
 #theborderguard's:scuffedleather,twostraps,andnailsenoughforthreewars
 pair('marchers_boots', '''
@@ -529,55 +529,56 @@ Nnnnnnnnnnnn.nnnnnn
 # yeti fur and lily-woven cloth; one spike short, hence the "mostly"
 pair('frost_boots', '''
 .......FFFGGGG.....
-.....FFGGGGGHHHH...
+.....FFFFGGGGHHH...
 ....FFGkkkkkkkkHJ..
 ...FFGkkkkkkkkkkHJ.
-...FFFGkkkkkkkkHHJ.
-...FFFFFFGGFGGHHHJJ
-...FFGFFFFGFFGGHHJJ
-...FFFFGFFFGGGHHJJ.
-....FGFFFGGFGHHJJJ.
-....F.FGFFGGGHHJ.J.
-......FG4FG3GH2J...
-.......bb333BB2....
-.......54bb3B32....
-.......543bB332....
-.......54BB3bb2....
+...FFFGkkkkkkkkHHJJ
+..FFFFFFFFFGGGGHHJJ
+...FFHFFFFFFGGJHHJ.
+...FHHFFFHFFGJJHHJJ
+..FFFFFFHHFFGGHHHJJ
+...FFFFFFFFGGGHHJJ.
+...FF.FFFF.GGH.JJ..
+....F..FF...G...J..
+.......4443332.....
+.......bb43BB2.....
+.......4bb33B2.....
+.......44bB332.....
+.......4BB3bb2.....
 ......5BB433bbb2...
-......5444333322...
-....555444333322...
-..555544433333222..
-.55554444333333322.
-5544444433333332222
-FFFGFFFGGFGGGHGHHJJ
-GFGGFGGGHGGHHJHHJJJ
+.....55444333322...
+..5555544433333222.
+.555544443333333222
+5554444433333332222
+FFFHFFFGGHGGGHJHHJJ
+FHFFFHGGGGHGHHHJHJJ
 jjjjjjjjjjjjjjjjjjj
-.jj..jj.......jj.jj''', (7, 1), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', woad='k')
+.jj..jj.......jj.jj''', (7, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', woad='k')
 
 # the woodcutter's: socks still in them, laces still flying, a tuft of what he heard
 pair('appointment_boots', '''
-....55.............
-....554...44433....
-....5554kkkkkkk33..
-.....554kkkWWwkk32.
-.....5544kWWWWwv32.
-.....k554WWWWwwv322
-......544RRRRrrx322
-......k44WWWWwwv321
-......544WWWWwwv321
-......L44RRRRrrx321
-......4L4RRRRrrx321
-......kL4WWWWwwv321
-......4L4wvwvwvV321
-......L443v3wvV2221
-.....5L443332222221
-....554L44333332221
-...5554L44333332221
-..5555L444333333221
-.5555L4443333332221
-5554444L44333322221
-5444444L33333222211
-4433333333322222211
+....5..............
+....54..44333......
+....554kkkkkk33....
+....554kkkkkkkk3...
+....554kkWWWWkkk3..
+.....54kWWWWWWwk32.
+.....k44WWWWWWwwk2.
+.....L544WWWWWWwv..
+......k54WWWWWWwwv.
+......L543WWWWWwwv.
+......k543RRRRRrrx.
+......L543RRRRRrrx.
+......k543wvwvwvwv.
+......L543wvwvwvwv.
+.....L55443v3wvwvV.
+....L5554433322....
+...55L54444332221..
+..555L544443332221.
+.5555L4444433332221
+55544L4444333332221
+5444L44433333322221
+4433333333333222211
 SSSSSSSSSSSS.SSSSSs
 SsSSsSSsSSss.sSSsSs
 ssssssssssss.ssssss''', (7, 1), timber='.12345', madder='.xrR', plaster='.VvwW', ivory='....L', soot='.sS')
@@ -871,33 +872,33 @@ thing('deed', '''
 vwWWWWWWWWWWWWWWWWwwvV
 VvwwwwwwwwwwwwwwwwwvVV
 .VWWWWWWWWWWWWWWWWwVV.
-..WWWWWWWtTWWWWWWWw...
-..WWWWWWttTTWWWWWWw...
-..WWWWWttTTTTWWWWWw...
-..WWWWttTTTTTTWWWWw...
-..WWWttTTTTTTTTWWWw...
-..WWWWbWWWWWWbWWWWw...
-..WWWWbWooWbbbWWWWw...
-..WWWWbWooWbBbWWWWw...
-..WWWWbWWWWbBbWWWWw...
-..WWWbbbbbbbbbbWWWw...
+..WWWWWWttWWWWWWWWw...
+..WWWWWttTTWWWWWWWw...
+..WWWWttTTTTWWWWWWw...
+..WWWttTTTTTTWWWWWw...
+..WWttTTTTTTTTWWWWw...
+..WWWbWWWWWWbWWWWWw...
+..WWWbWooWbbbWWWWWw...
+..WWWbWooWbBbWWWWWw...
+..WWbbbbbbbbbbWWWWw...
 ..WWWWWWWWWWWWWWWWw...
+..WWvvvvvvvvWWWWWWw...
 ..WWWWWWWWWWWWWWWWw...
-..WbbWbbbWbWWWWWWWw...
-..WWbbbWbbbWWWWWWWw...
+..WWvvvvvvvWWWWWWWw...
+..WWWWWWWWWWWWWWWWw...
 .wWWWWWWWWWWWWWWWWwwv.
 vwWWWWWWWWWWWWWWWWwwvV
 VwwwwwwwwwwwwwwwwwwvvV
 .VvvvvvvvvvvvvvvvvvVV.''', (15, 16, '''
 ..RRRR..
-.RQQQRR.
-RQRrrRRr
-RQrRRxRr
-RRrRRxRr
-RRRxxRrr
-.RRRRrr.
-.UrrrrU.
-uUU..UUu
+.RQQRRR.
+RQQRRRRr
+RQRRRRrr
+RRRRRrrr
+RRRRrrrx
+.RrrrrU.
+uUrrrUUu
+uUU..uUU
 UU....UU'''), askew=.09, plaster='..VvwW', tile='.Tt', timber='..Bb', flame='...o', red='.xrRQ', blue='.uU')
 
 
