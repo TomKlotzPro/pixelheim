@@ -255,7 +255,7 @@ def ways(ramp, tones, seed):
     return out
 
 
-def coping(ramp, tone, seed0, trim=None, dark=INK):
+def coping(ramp, tone, seed0, dark, trim=None):
     """The top of a wall that was built: flat stones along its edge, long and short, some with their back gone and some gone; behind them the core, and the dark.
     One a single cell thick has its stones laid right across: two edges and the dark between them made a ladder of it."""
     def paint(deep, side, seed):
@@ -339,8 +339,7 @@ def crypt_rock():
     for x, y, n in ((34, 27, 10), (98, 27, 8), (57, 28, 5), (22, 20, 4), (120, 28, 4)):
         moss(b, x, y, n)
     out = faces(b, *ends(((9, 9, 3), (6, 6, 2), (8, 10, 3), (9, 7, 2)), S, 2190))
-    out.update(caps(coping(S, 2, 2200), wave=1.1, r=3, south=1))
-    out['deep'] = (tile16(np.full((16, 16), INK)), TILE)
+    out.update(caps(coping(S, 2, 2200, C('mould', 0)), wave=1.1, r=3, south=1))
 
     # what has come down, and what the damp has done with it
     f = Band(24)
@@ -464,9 +463,8 @@ def sea_rock():
         sun = (side == 0) | (side == 3)
         n = noise(16, 16, 5, 300 + seed, 3)
         t = np.select([deep < 1, deep < 2 + 1.6 * n, deep < 4 + 3 * n, deep < 6.4 + 3 * n], [np.where(sun, 4, 3), np.where(sun, 3, 2), 2, 1], 0)
-        return np.where(deep < 0, INK, C('reef', 0) + t)
+        return np.where(deep < 0, INK, np.where(t > 0, C('reef', 0) + t, C('abyss', 0)))
     out.update(caps(cap, wave=2, r=6))
-    out['deep'] = (tile16(np.full((16, 16), C('reef', 0))), TILE)
 
     f = Band(24)
     bank = line_of(18, 9, 3.4, 9.6)
@@ -532,9 +530,8 @@ def mine_rock():
         sun = (side == 0) | (side == 3)
         n = np.kron(rng(700 + seed).random((4, 4)), np.ones((4, 4)))  # broken in steps, not worn
         t = np.select([deep < 1, deep < 2 + 2.4 * n, deep < 4.4 + 3.4 * n], [np.where(sun, 4, 3), np.where(sun, 3, 2), 1], 0)
-        return np.where(deep < 0, INK, C('pit', 0) + t)
+        return np.where(deep < 0, INK, np.where(t > 0, C('pit', 0) + t, C('lode', 0)))
     out.update(caps(cap, wave=2.4, r=3))
-    out['deep'] = (tile16(np.full((16, 16), C('pit', 0))), TILE)
 
     f = Band(24)
     f.fill((f.yy >= 8) & (f.yy < 9 + line_of(68, 17, 0, 2.4)), 'pit', 0)
@@ -546,7 +543,7 @@ def mine_rock():
     out.update(feet(f))
 
     b = Band(W)
-    b.fill(b.yy >= 0, 'pit', 3)
+    ground(b, 'tread', 3, 74)
     spoil(b, ((14, 22, 8, 2), (54, 9, 5, 1), (92, 31, 9, 3), (30, 63, 6, 0), (75, 74, 7, 2), (113, 90, 5, 1), (49, 109, 8, 1), (9, 101, 4, 1), (103, 57, 4, 0)), 'pit', 3, 75)
     out.update(floors(b))
     out.update(ways('pit', (4, 3, 2), 76))
@@ -587,9 +584,8 @@ def ice_rock():
     def cap(deep, side, seed):
         n = noise(16, 16, 5, 800 + seed, 4)
         t = np.select([deep < 2 + 1.6 * n, deep < 3.4 + 2.6 * n, deep < 5 + 3 * n, deep < 7 + 3 * n], [5, np.where((side == 1) | (side == 2), 3, 4), 2, 1], 0)
-        return np.where(deep < 0, INK, C('glacier', 0) + t)
+        return np.where(deep < 0, INK, np.where(t > 0, C('glacier', 0) + t, C('floe', 0)))
     out.update(caps(cap, wave=1.8, r=6))
-    out['deep'] = (tile16(np.full((16, 16), C('glacier', 0))), TILE)
 
     f = Band(24)
     f.fill((f.yy >= 7) & (f.yy < 10), 'glacier', 1)
@@ -696,8 +692,7 @@ def vault_rock():
             c.rect(6 if right else 2, y, 15 if right else 11, y, C(R, t - right))
         sides.append(framed(c))
     out = faces(b, *sides)
-    out.update(caps(coping(R, 3, 1040, trim=(G, 1)), wave=.8, r=3, south=1))
-    out['deep'] = (tile16(np.full((16, 16), INK)), TILE)
+    out.update(caps(coping(R, 3, 1040, C('marble', 0), trim=(G, 1)), wave=.8, r=3, south=1))
 
     f = Band(24)
     f.fill((f.yy >= 8) & (f.yy < 9), R, 0)
@@ -739,6 +734,14 @@ def trodden(ramp, tone, seed):
                 code[y:y + h, x:x + w] = C(ramp, tone - 1); code[y + h, x:x + w] = C(ramp, tone + 1)
             out['worn_%d%s' % (m, '_%d' % (v + 1) if v else '')] = (tile16(code, deep >= 0), dict(TILE, **OVER))
     return out
+
+
+def ground(b, ramp, tone, seed):
+    """Earth trodden hard: hollows where the damp stays, and dust where nobody walks."""
+    lie = .6 * ring(W, 14, 5, seed) + .4 * ring(W, 27, 11, seed + 1)
+    t = np.select([lie < .37, lie > .69], [tone - 1, tone + 1], tone)
+    b.fill(b.yy >= 0, ramp, b.whole(t))
+    tidy_band(b, 3)
 
 
 def spoil(b, places, ramp, tone, seed):

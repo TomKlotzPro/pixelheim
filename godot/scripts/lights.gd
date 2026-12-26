@@ -123,6 +123,10 @@ const FLOOR := 1 << 10
 ## the shadows' bits (NightShadows.FOLK, WALLS), or a lamp's shadows would
 ## fall on the signs.
 const SIGN := 1 << 13
+## The ground round a room and what stands on it (RoomYard) answer to this bit
+## alone: a room's candles shine on its floor, never through its walls, and
+## what falls from its door at night lies on its yard.
+const YARD := 1 << 15
 ## A boss's own light bit (PIX-606): its body alone answers to it, so the
 ## light of its own colour that shows it in a cave's dark (EnemyDrawing's
 ## limelight) lights neither the hero beside it nor the floor. Clear of the

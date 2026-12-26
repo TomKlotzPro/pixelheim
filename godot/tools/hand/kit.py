@@ -113,6 +113,7 @@ PAINTBOX = {
     'reef':    ['16243f', '1f3f55', '2f6068', '4a857d', '7aac93', 'b9d3ae'],
     'silt':    ['2f2c4c', '514c68', '78707f', 'a2948f', 'cbbca2', 'eee2bd'],
     'pit':     ['2b1c36', '4b2f41', '71474a', '996755', 'c28f64', 'e6bf8a'],
+    'tread':   ['5e3b46', '71474a', '87594f', '996755', 'ab7759', 'c28f64'],  # its floor, in half steps round the third
     'glacier': ['1d2559', '35478f', '5f79c4', '9aaee8', 'c6d6f7', 'f3f9fd'],
     'regal':   ['1c1736', '302851', '4a3f6e', '6c5f8e', '9688ad', 'c5bace'],
     'oldgold': ['33233a', '64452f', '98703a', 'c49c50', 'e0c684', 'f5ecc4'],
@@ -142,6 +143,14 @@ PAINTBOX = {
     'votive':  ['2b1650', '56308a', '8f58c8', 'c49cec', 'f3e6ff'],
     'scorched': ['4a1a38', '6e2039', '982a3a', 'c13f38', 'e3673f', 'fba465'],
     'umbra':   ['2a1550', '4f2a96', '7d4ad6', 'ae86ff', 'e6d6ff'],
+    # the rock the rooms under the ground were cut in, seen past their walls (dungeon_deep.py): from each one's dark up, in half steps.
+    # Its dark is a hair off that of any other ramp: the game lays the rock wherever a wall's picture has it (dungeon.gdshader)
+    'mould':   ['2d2036', '40303f', '543f48', '6d5350', '8c6d5e', 'b19377'],
+    'lode':    ['2a1c36', '42293d', '583747', '754b4a', '965f50', 'bd8a62'],
+    'abyss':   ['15243f', '1c3a53', '255265', '326c70', '4a8a83', '7fb39c'],
+    'floe':    ['1c2559', '2a3a80', '384ea2', '5069c0', '7a93dc', 'b4c9f4'],
+    'sunk':    ['1b1f42', '34375f', '535881', '7b84a8', 'aab6cc'],  # wood, seen through an arm's length of ice
+    'marble':  ['2d2037', '3a2d4b', '4a3a5d', '5f4f74', '80709a', 'ab9cc0'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

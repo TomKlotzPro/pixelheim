@@ -97,7 +97,13 @@ static func ease_out(image: Image) -> void:
 
 ## Wears trail `i` of a map into its eased `image`.
 static func wear(image: Image, map_id: String, i: int, ring: int) -> void:
-	var bends: Array = TRAILS[map_id][i].map(func(cell: Vector2i) -> Vector2: return (Vector2(cell) + Vector2.ONE * (ring + 0.5)) * FINE)
+	tread(image, TRAILS[map_id][i].map(func(cell: Vector2i) -> Vector2: return (Vector2(cell) + Vector2.ONE * (ring + 0.5)) * FINE), i, TRAIL_WIDE)
+
+
+## Wears a trail into an eased `image` along `bends` (its texels), `wide` of
+## them either side of its middle, which wanders `off` the straight line as the
+## `i`-th of its map does.
+static func tread(image: Image, bends: Array, i: int, wide: float, off := WANDER) -> void:
 	var walked := 0.0
 	for leg in bends.size() - 1:
 		var from: Vector2 = bends[leg]
@@ -107,11 +113,11 @@ static func wear(image: Image, map_id: String, i: int, ring: int) -> void:
 		for step in int(steps):
 			walked += 1.0
 			# None at a leg's ends, where the next begins.
-			var stray := minf(minf(step, steps - step) / 8.0, 1.0) * WANDER * (0.65 * sin(walked * 0.11 + i) + 0.35 * sin(walked * 0.29 + i * 2.0))
+			var stray := minf(minf(step, steps - step) / 8.0, 1.0) * off * (0.65 * sin(walked * 0.11 + i) + 0.35 * sin(walked * 0.29 + i * 2.0))
 			var at := from.cubic_interpolate(to, bends[maxi(leg - 1, 0)], bends[mini(leg + 2, bends.size() - 1)], step / steps) + across * stray
-			for y in range(floori(at.y - TRAIL_WIDE), ceili(at.y + TRAIL_WIDE) + 1):
-				for x in range(floori(at.x - TRAIL_WIDE), ceili(at.x + TRAIL_WIDE) + 1):
-					var worn := 1.0 - smoothstep(0.5, 1.0, Vector2(x, y).distance_to(at) / TRAIL_WIDE)
+			for y in range(maxi(floori(at.y - wide), 0), mini(ceili(at.y + wide) + 1, image.get_height())):
+				for x in range(maxi(floori(at.x - wide), 0), mini(ceili(at.x + wide) + 1, image.get_width())):
+					var worn := 1.0 - smoothstep(0.5, 1.0, Vector2(x, y).distance_to(at) / wide)
 					if worn > 0.0:
 						var was := image.get_pixel(x, y)
 						image.set_pixel(x, y, Color(minf(was.r, 0.5 + TRAIL * 0.5 * worn), minf(was.g, 1.0 - worn), 0.0))

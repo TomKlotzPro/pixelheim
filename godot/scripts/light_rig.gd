@@ -377,6 +377,32 @@ func light_for(map: MapData) -> Color:
 	return Lights.outdoor(GameState.world.steps)
 
 
+## `light` under the rain's cloud, none of a low sun's warmth coming through
+## it, and a thunderstorm's, darker still (PIX-491).
+static func clouded(under: Color, rain: float, storm: float) -> Color:
+	under = under.lerp(Color(minf(under.r, under.g), under.g, maxf(under.b, under.g)) * Weather.RAIN_LIGHT, rain)
+	return under.lerp(under * Weather.STORM_LIGHT, storm)
+
+
+## The hour and the weather on the ground round a room: the village's on the
+## Night of Ash red with its fires.
+func _light_yard(yard: RoomYard, storm: float) -> void:
+	var steps := GameState.world.steps
+	var village := world.map.id.begins_with("town_")
+	var hour := Lights.outdoor(steps)
+	var burning := village and GameState.progression.prologue != Prologue.DONE
+	if burning:
+		hour = Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn)
+	elif world.map.id in RoomArt.WINDOWLESS:
+		hour = RoomYard.ROCK_LIGHT
+	var rain := Weather.rain_at(steps) if Weather.under_roof(world.map) else 0.0
+	yard.shine(clouded(hour, rain, storm), light, {
+		"rain": rain, "gale": storm, "snow": 1.0 if world.map.id == "observatory" else 0.0,
+		"fireflies": Motes.fireflies_at(Lights.darkness(hour), rain) if village and Weather.village_rains() else 0.0,
+		"shade": RoomYard.BURNING if burning else RoomYard.BLUE,
+	})
+
+
 func _process(delta: float) -> void:
 	light = light_for(world.map)
 	# The lantern burns up as the hero goes under the ground (PIX-547).
@@ -396,15 +422,15 @@ func _process(delta: float) -> void:
 	if world.atmosphere != null:
 		rain = world.atmosphere.rain
 		overcast = maxf(rain, maxf(world.atmosphere.weights.get("mire", 0.0), SNOW_CLOUD * world.atmosphere.weights.get("frost", 0.0)))
-	# None of a low sun's warmth comes through the rain's cloud.
-	light = light.lerp(Color(minf(light.r, light.g), light.g, maxf(light.b, light.g)) * Weather.RAIN_LIGHT, rain)
-	# A thunderstorm's clouds are darker still (PIX-491), and its wind blows
-	# harder: the trees lean further, the grass ripples more.
+	# A thunderstorm's wind blows harder (PIX-491): the trees lean further, the
+	# grass ripples more.
 	gale = world.storm.storm if world.storm != null and Lights.under_sky(world.map) else 0.0
-	light = light.lerp(light * Weather.STORM_LIGHT, gale)
+	light = clouded(light, rain, gale)
 	# Heard from a room, it darkens that too, the candles lit (Weather.lamps_lit).
 	var indoors: float = world.storm.storm if world.storm != null and world.storm.inside else 0.0
 	light = light.lerp(Lights.INDOOR_NIGHT, STORM_INDOORS * indoors)
+	if world.view != null and world.view.yard != null:
+		_light_yard(world.view.yard, indoors)
 	darkness.color = light
 	RenderingServer.global_shader_parameter_set("world_tone", Vector4(light.r, light.g, light.b, night(world.map)))
 	dark = Lights.darkness(light)

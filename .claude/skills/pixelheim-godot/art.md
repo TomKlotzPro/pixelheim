@@ -33,6 +33,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | walls, gates, cave mouths, ship | `places.py`, which packs every `places_*.py` | `places` | `Rampart`, `GateArt`, `EntranceArt`, `HouseArt` |
 | houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hubs.py`, `houses_sites.py`, `houses_far.py` | `houses_*` | `HouseArt` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
+| what a story scene lays down | `story.py` | `story` | `Cutscene` (a `prop` step) |
 | rooms | `rooms.py`, `furniture.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
@@ -94,6 +95,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - The json of a piece says how it stands: `hung`, `flat`, `flame`, `panes`, `cells`. A piece laid over a fixture of the grid (a bed, a counter) is that fixture.
 - What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`.
+- Past its walls lies its yard (`RoomYard`), never black: `yard` in interiors.json holds the `land` (grass, snow, rock), the `paving` by the town's age, the `court`, and `things` by their feet, clear of the shell and of the door's way (`test_room_yard`).
+- A yard takes the hour and the weather through a blue dusk that keeps the room the brightest thing. What stands there is lit by `Lights.YARD` alone, so no candle shines through a wall.
 
 ## A dungeon's look
 
@@ -101,8 +104,10 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 2. In `DungeonLook`: its dungeon in `LOOKS`, then `STANDS` (what each blocking cell is drawn as) and `LITTER`.
 3. A colour for its stairs in `DungeonLayer.STAIR_HUE`: a look without one stops the drawing.
 4. Its way in: `EntranceArt.LOOKS`. Then `test_dungeon_look`, which fails for a piece nobody drew and for what blocks unseen.
+5. The rock it was cut in, half seen past its walls: a seamless sheet in `dungeon_deep.py`, and what lies caught in it in `dungeon_caught.py`, the first of each look's `CAUGHT` its one great thing, on `DungeonArt.GREAT_ON`'s floor.
 
 - The plan only reads the map, and never changes it.
+- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk. Redraw whatever looks back (an eye, a mask, a grin).
 - An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
@@ -120,6 +125,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - One rig for all: cells of 48, the ground line at 40, rows for front, right side and back. The left is the right mirrored: no letter, no scar on one side only.
 - The hero is layers on that rig: `body_<item id>`, `head_<item id>`, `weapon_<sprite>`, `shield_<shape>`, `hand`. A new item that shows needs its layer in `hero.py` (`test_outfit`).
+- In a walk, the foot that stands goes back by the sheet's `stride` a frame (the hero's run 6 px, a villager 4, the others' in their json): change the two together, or the feet slide. A scene's walkers step by it too (`Cutscene._stand`). The farm's animals walk by the clock: `Herd.SPEED` is that step times their frames a second.
 - The game dyes weapons, gloves and boots by the exact tones of the steel, wood, gem, skin and boot matters: draw them in no other (`test_outfit`).
 
 ## A beast, a foe, a great foe

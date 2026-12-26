@@ -1,0 +1,5 @@
+{
+  "collar_open": {"at": [32, 0, 45, 22], "frames": 1, "foot": [17, 21]},
+  "lamp_crooked": {"at": [0, 0, 32, 43], "frames": 1, "foot": [9, 42], "flame": [26, 16]},
+  "scale_warm": {"at": [77, 0, 14, 17], "frames": 1, "foot": [7, 16]}
+}

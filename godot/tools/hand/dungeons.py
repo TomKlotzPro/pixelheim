@@ -1,8 +1,10 @@
 """What five places under the ground are made of: a sea cave, a garrison's crypt, a mine, an ice cave, the kings' vault.
-python dungeons.py [look]   packs dungeon_<look>.png, _lit.png and .json in assets/world."""
+python dungeons.py [look]   packs dungeon_<look>.png, _lit.png and .json in assets/world, and with no look the forge's rock too."""
 import sys
 from kit import *
 from dungeon_rock import *
+from dungeon_deep import deep, forge
+from dungeon_caught import caught
 from dungeon_things import *
 
 LOOKS = ('sea', 'crypt', 'mine', 'ice', 'vault')
@@ -19,7 +21,7 @@ EVERYWHERE = (['face_left', 'face_right', 'deep', 'lamp', 'stair_down', 'stair_u
 
 
 def pieces(look):
-    out = dict(WALLS[look](), **THINGS[look]())
+    out = dict(WALLS[look](), **THINGS[look](), **deep(look), **caught(look))
     assert set(EVERYWHERE) <= set(out), (look, sorted(set(EVERYWHERE) - set(out)))
     for name in SCATTER[look]:
         out[name][1]['scatter'] = True
@@ -31,3 +33,5 @@ if __name__ == '__main__':
         got = pieces(look)
         pack('dungeon_' + look, got)
         print(look, len(got))
+    if not sys.argv[1:]:
+        forge()

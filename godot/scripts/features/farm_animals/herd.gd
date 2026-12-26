@@ -13,8 +13,9 @@ extends Node
 ## steps into him or a villager, and one he stands facing steps aside, awake
 ## or asleep, so none ever shuts the way (a pig at the sty's gate by night).
 
-## Each kind's pace, in pixels a second: a cell in two to three seconds.
-const SPEED := {"hen": 7.0, "chick": 6.0, "sheep": 6.0, "pig": 6.0, "cow": 5.0, "bull": 5.0, "horse": 5.0}
+## Each kind's pace, in pixels a second: what its drawn foot goes back in a
+## frame of its walk, times the frames a second, so no foot slides.
+const SPEED := {"hen": 14.0, "chick": 7.0, "sheep": 9.6, "pig": 9.6, "cow": 10.8, "bull": 10.8, "horse": 13.8}
 ## Ours are drawn at the world's own size.
 ## shortcut: only test_figures still asks, drop it when that file does.
 const SCALE := 1.0
@@ -45,7 +46,7 @@ func _init(plan: Array[Dictionary], actors: Node2D) -> void:
 		var dice := RandomNumberGenerator.new()
 		dice.seed = hash([index, entry["cell"]])
 		var sprite := FarmAnimals.stand(entry["sheet"], "right" if dice.randi() % 2 == 0 else "left")
-		# No two peck or chew in time.
+		# No two peck, chew or walk in time.
 		sprite.speed_scale = dice.randf_range(0.8, 1.2)
 		sprite.position = foot(entry["cell"])
 		sprite.add_to_group("decor")
@@ -151,7 +152,7 @@ func _live(animal: Dictionary, delta: float) -> void:
 	var body: AnimatableBody2D = animal["body"]
 	if animal.has("goal"):
 		var goal := foot(animal["goal"])
-		var to := sprite.position.move_toward(goal, SPEED[animal["kind"]] * delta)
+		var to := sprite.position.move_toward(goal, SPEED[animal["kind"]] * sprite.speed_scale * delta)
 		# Held while the hero or a villager stands in its way.
 		if body.test_move(body.global_transform, to - sprite.position):
 			return

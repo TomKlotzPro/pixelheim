@@ -260,9 +260,48 @@ func test_a_floor_is_painted_with_no_hole_in_it() -> void:
 			var middle := (cell + Vector2i.ONE * DungeonArt.EDGE) * DungeonArt.TILE + Vector2i(8, 12)
 			var open := cell != door and (not DungeonLook.solid(map.grid, cell) or DungeonLook.is_pillar(map.grid, cell))
 			assert_eq(rock.get_pixelv(middle).a == 0.0, open, "%s: open ground or rock at %s" % [map.id, cell])
-			# A room's rock shows a cell of coping, over a face two cells high.
-			if range(15).all(func(i: int) -> bool: return DungeonLook.solid(map.grid, cell + Vector2i(i % 3 - 1, i / 3 - 1))):
+			# A room's rock shows a cell of coping, over a face two cells high;
+			# past it is the rock itself, but for what it holds.
+			var held := (painted["caught"] as Array[Rect2i]).any(func(thing: Rect2i) -> bool: return thing.has_point(middle))
+			if not held and range(15).all(func(i: int) -> bool: return DungeonLook.solid(map.grid, cell + Vector2i(i % 3 - 1, i / 3 - 1))):
 				assert_eq(rock.get_pixelv(middle), painted["dark"], "%s: the dark at %s" % [map.id, cell])
+
+
+## How far into the rock a cell lies: nothing where one can stand, a step more
+## for every cell of it between there and here.
+func test_the_rock_is_deeper_the_farther_it_lies() -> void:
+	for map: MapData in _floors():
+		var painted := DungeonArt.paint(map, DungeonLook.plan(map))
+		var buried: Image = painted["buried"]
+		assert_eq(buried.get_size(), map.size + Vector2i.ONE * DungeonArt.EDGE * 2, map.id)
+		var steepest := 0
+		for y in buried.get_height():
+			for x in range(1, buried.get_width()):
+				steepest = maxi(steepest, absi(buried.get_pixel(x, y).r8 - buried.get_pixel(x - 1, y).r8))
+		assert_eq(steepest, DungeonArt.NEXT, "%s: no cell of rock deeper than a step past the one beside it" % map.id)
+		assert_eq(buried.get_pixelv(map.spawn + Vector2i.ONE * DungeonArt.EDGE).r8, 0, "%s: none where a hero stands" % map.id)
+
+
+## What the rock holds lies in it whole, on the map (the view stops at its
+## edge), and none over another; a dungeon has one great thing.
+func test_the_rock_holds_what_nobody_dug_out() -> void:
+	var great := {}
+	for map: MapData in _floors():
+		var plan := DungeonLook.plan(map)
+		var painted := DungeonArt.paint(map, plan)
+		var held: Array[Rect2i] = painted["caught"]
+		assert_gt(held.size(), 2, "%s holds a few" % map.id)
+		for i in held.size():
+			assert_true(Rect2i(Vector2i.ZERO, map.size * DungeonArt.TILE).grow(DungeonArt.EDGE * DungeonArt.TILE).encloses(held[i]), "%s: on the map, %s" % [map.id, held[i]])
+			for j in i:
+				assert_false(held[i].intersects(held[j]), "%s: %s apart from %s" % [map.id, held[i], held[j]])
+			for y in range(held[i].position.y, held[i].end.y, DungeonArt.TILE):
+				for x in range(held[i].position.x, held[i].end.x, DungeonArt.TILE):
+					var cell := Vector2i(x, y) / DungeonArt.TILE - Vector2i.ONE * DungeonArt.EDGE
+					assert_true(DungeonLook.solid(map.grid, cell), "%s: rock at %s" % [map.id, cell])
+		if held[0].size.x > 64:
+			great[plan["look"]] = int(great.get(plan["look"], 0)) + 1
+	assert_eq(great, {"sea": 1, "mine": 1, "crypt": 1, "ice": 1, "vault": 1})
 
 
 func test_the_dressing_is_the_same_every_visit() -> void:

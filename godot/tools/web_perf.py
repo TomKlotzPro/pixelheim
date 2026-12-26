@@ -49,7 +49,8 @@ EXPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "export"
 # motion, which holds the shake, the hit stop and the flashes back (`fight`,
 # `fight-still`); and the painted title (`title`).
 # The City's square at a festival's noon, the sun's rim on everyone, and
-# without it (`noon`, `noon-norim`).
+# without it (`noon`, `noon-norim`). The hero's first house on a night of
+# storm, the most of its yard showing round it (`room`).
 # test_harness_flags reads these lines.
 RUNS = {
     "storm": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 night storm cpu perf --wait 2 --shot user://web_perf.png",
@@ -70,6 +71,7 @@ RUNS = {
     "square": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 --at 40,24 --hour 19:30 cpu perf --wait 2 --shot user://web_perf.png",
     "fight": "--fixed-fps 60 -- --screenshot --role ranger --level 10 cpu fight kill pack --foe goblin perf --shot user://web_perf.png",
     "fight-still": "--fixed-fps 60 -- --screenshot --role ranger --level 10 still cpu fight kill pack --foe goblin perf --shot user://web_perf.png",
+    "room": "--fixed-fps 60 -- --screenshot --map town_house --house-tier 1 night storm cpu perf --wait 2 --shot user://web_perf.png",
     "title": "--fixed-fps 60 -- --screenshot title cpu perf --wait 2 --shot user://web_perf.png",
     "coast": "--fixed-fps 60 -- --screenshot --map saltmere --routes saltmere:7 --at 33,27 --hour 23:00 clear cpu perf --wait 2 --shot user://web_perf.png",
 }
