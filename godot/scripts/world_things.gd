@@ -143,8 +143,8 @@ func takes(cell: Vector2i) -> StringName:
 ## E on the `kind` of thing on `cell`.
 func use(kind: StringName, cell: Vector2i) -> void:
 	if not (rows[kind].has("later") and _not_tonight()):
-		if kind in TAKEN_BY_HAND and not world.player.gait.walking:
-			world.player.drawing.play("reach")
+		if kind in TAKEN_BY_HAND:
+			world.player.drawing.reach()
 		rows[kind]["use"].call(cell)
 
 

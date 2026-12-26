@@ -145,8 +145,14 @@ func hold_out(pose := "give") -> void:
 	hero.sprite.frame = 1
 
 
-## Down to a thing they take and up with it, or a rod held out: they stand
-## again after.
+## Down to a thing they take and up with it; not on their way past, nor with
+## reduced motion, nor never drawn (a test's bare hero).
+func reach() -> void:
+	if hero.gait != null and not hero.gait.walking and not GameState.settings.reduce_motion:
+		play("reach")
+
+
+## Whether that, or a rod held out, plays on: they stand again after.
 func reaching() -> bool:
 	return hero.sprite.animation.begins_with("reach") and hero.sprite.is_playing()
 
