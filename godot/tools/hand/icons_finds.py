@@ -763,11 +763,9 @@ def medal_reach_lit(c):
     c.fill(peak, 'slate', np.where(XX < 13 + (YY - 11) // 4, 3, 1))
     c.map(10, 11, ['..ww..', '.wwwv.', '.wwwvv', 'ww.wv.', 'w...v.'], key(snow='..v.w'))
     c.fill(f & (YY > 18), 'regal', 2)
-    c.fill(poly(28, 28, [(6, 19), (8, 19), (20, 23), (17, 25), (13, 26)]) & f, 'regal', 3)  # the road: it goes a long way
-    for x, foot in ((11, 20), (14, 21), (18, 22)):
-        c.rect(x, 19, x, foot, C('blackiron', 0))
-    c.map(7, 17, ['o', 'x'], key(flame='xo')); c.map(9, 17, ['y', 'o'], key(flame='.oy')); c.map(11, 17, ['Yy', 'yo'], key(flame='.oyY'))
-    c.map(13, 16, ['.y.', 'yYy', '.o.'], key(flame='.oyY')); c.map(17, 15, ['.y.', 'yWy', 'yYo', '.o.'], key(flame='.oyYW'))
+    c.fill(f & poly(28, 28, [(11, 26), (14, 23), (18, 22), (12, 21), (11, 20), (14, 18), (14, 20), (19, 21), (19, 23), (16, 26)]), 'regal', 3)  # the post road
+    for x, y, lamp in ((8, 18, 'y o'), (17, 18, 'y o'), (11, 18, 'Y y o'), (9, 21, 'Yy yo'), (15, 20, '.yy. yWYy yYYo .oo.')):
+        c.map(x, y, lamp.split(), key(flame='.oyYW'))
 
 
 def medal_keepsakes(c):
