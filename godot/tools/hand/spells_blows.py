@@ -154,41 +154,43 @@ LIGHT = tones('flame4 flame3 gold3 gold2')
 def impact(cel, i):
     """The point struck, white hot, and what flies from it the way the blow went (to the right, a little up): one long streak,
     three short. Every landed blow of the game plays it, so its pixels are placed by hand."""
-    cel.map(0, (4, 3, 2)[i], (('....................cc..',
-                               '..........c.......cbb...',
-                               '.........cb.....cbaab...',
-                               '........cb....cbaaab....',
-                               '........c...cbaaaab.....',
-                               '......ccbbaaaaaaab......',
-                               '....cbbaaaaaaaaab.......',
-                               '...cbaaaaaaaaaab........',
-                               '...baaaaaaaaaab.........',
-                               '...baaaaaaaabb..........',
-                               '...cbaaaaabbc...ccc.....',
-                               '....cbbbbbcc..cbbcc.....',
-                               '.....cccc...cbbc........',
-                               '............cc..........'),
+    cel.map(0, (4, 3, 2)[i], (('......................cc',
+                               '....................cbb.',
+                               '...................bab..',
+                               '.................baab...',
+                               '..........c....cbaab....',
+                               '.........cb...baaab.....',
+                               '.........bb.cbaaab......',
+                               '........babbaaaab.......',
+                               '.......baaaaaaab........',
+                               '......baaaaaaabbbbcc....',
+                               '.....baaaaaaaaabbc......',
+                               '.....baaaaaabc..........',
+                               '......baaaabbbc.........',
+                               '.......bbbc.cbbc........',
+                               '..............cc........'),
                               ('......................bb',
                                '....................bab.',
-                               '.........c........baab..',
-                               '........cb......baaab...',
-                               '........bc....cbaaab....',
-                               '........c.....baab......',
+                               '..........c.......baab..',
+                               '.........cb.....baaab...',
+                               '.........bc...cbaaab....',
+                               '.........c....baab......',
                                '..............bb........',
-                               '.......cbbc.............',
-                               '.....cbaaab.............',
-                               '...cbaaaaab...cbaabbcc..',
-                               '...baaaaabc....cccc.....',
-                               '...baaabc...............',
-                               '...cbbc....c............',
-                               '....c......cbc..........',
-                               '............cbbc........',
-                               '..............cc........'),
+                               '........................',
+                               '........................',
+                               '.........cbb..cbaabbcc..',
+                               '.......cbaac...cccc.....',
+                               '......baabc.............',
+                               '....cbabc...............',
+                               '....cbc......c..........',
+                               '.............cbc........',
+                               '..............cbbc......',
+                               '................cc......'),
                               ('......................cc',
-                               '....................cbc.',
-                               '...................cbc..',
+                               '..........d.........cbc.',
+                               '.........dc........cbc..',
                                '.........d........cc....',
-                               '........dc..............',
+                               '........................',
                                '........................',
                                '........................',
                                '........................',
@@ -198,9 +200,11 @@ def impact(cel, i):
                                '........................',
                                '........................',
                                '........................',
-                               '..............cc........',
-                               '...............dc.......',
-                               '................d.......'))[i], dict(zip('abcd', LIGHT)))
+                               '........................',
+                               '........................',
+                               '................cc......',
+                               '.................dc.....',
+                               '..................d.....'))[i], dict(zip('abcd', LIGHT)))
     deepen(cel, LIGHT[1:], LIGHT[3])
 
 
@@ -253,15 +257,16 @@ def crude_slash(cel, i):
 
 
 def quad_slash(cel, i):
-    """Four cuts one after the other, no two swung the same way; each is going out when the next lands. The last, flat, is the
-    heaviest."""
+    """Four cuts one after the other, no two swung the same way; each is gone soon after the next lands. The last, flat, is the
+    heaviest, and the only one that is seen to break."""
     for j, (ends, bow, wide) in enumerate((((26, 2, 2, 19), 5, 4.8), ((4, 3, 28, 28), 6, 5.2), ((9, 30, 29, 3), 6, 5.4), ((31, 21, 0, 14), 7, 7))):
         age, path = i - j * 2, line(*ends, bow)
         if 0 <= age < 3:
             tail, head, w = at(age, (0, .92, .8), (0, 1, 1), (.34, 1.02, .6))
             stroke(cel, path, tail, head, wide * w, at(age, COLD, COLD, COLD[1:]), peak=.56)
-        elif 3 <= age < 6:
-            slivers(cel, path, (age - 2) / 4, ((.5, .15, 2.6), (.9, .1, 2.2)), at(age - 3, COLD[1:], COLD[2:]), travel=.14, away=1)
+        elif age == 3 or j == 3 < age:
+            bits = ((.3, .09, 2.2), (.58, .15, 3), (.92, .08, 2.4))[0 if j == 3 else 1:]  # none where the next cut crosses
+            slivers(cel, path, (age - 2) / 4, bits, at(age - 3, COLD[1:], COLD[2:3]), travel=.14, away=1)
 
 
 # ---- a fist ----
@@ -269,33 +274,14 @@ KNOCK = tones('plaster5 amber5 amber4 amber2')
 
 
 def punch(cel, i):
-    """The knock itself, no fist: a blunt head with four streaks behind it, a knuckle each, and the air it squeezed, that goes
-    on through the body to the right in two heavy bows."""
+    """The knock itself, no fist: the air it squeezed, a heavy cap at first with three uneven streaks behind it, then two bows
+    that go on through the body to the right."""
     x, y, way = 8, 16, -8
-    if i == 0:
-        cel.map(1, 8, ('................cbb...',
-                       '.........ccbbbaaaaab..',
-                       '......cbbaaaaaaaaaaab.',
-                       '..........ccbaaaaaaaab',
-                       '................baaaab',
-                       '......ccbbaaaaaaaaaaaa',
-                       '..ccbbaaaaaaaaaaaaaaaa',
-                       '........cbbaaaaaaaaaaa',
-                       '...............caaaaaa',
-                       '....cccbbaaaaaaaaaaaaa',
-                       'ccbbaaaaaaaaaaaaaaaaab',
-                       '.......ccbbaaaaaaaaaab',
-                       '...............caaaab.',
-                       '.......ccbbbaaaaaaaab.',
-                       '...........ccbbaaaab..',
-                       '.................bc...'), dict(zip('abc', KNOCK)))
-        deepen(cel, KNOCK[:3], C('amber', 3))
-        return
-    for row, x0, x1 in ((10, 3, 9), (14, 0, 7), (18, 1, 6), (21, 6, 11)):  # the streaks, going out from behind
-        if i == 1:
-            stroke(cel, line(x0 + 3, row, x1 + 3, row - .8), 0, 1, 1.8, KNOCK[1:3], peak=.8, both=True, bands=(.8,))
-    for late, turned, bows in ((0, 0, ((0, 0, 0), (14, 62, 8.4), (18, 48, 5.4), (20.8, 38, 3), (22, 28, 1.4), (22.6, 12, 1))),
-                               (1, 13, ((8, 58, 6), (11.6, 46, 4), (14.6, 34, 2.4), (16.4, 24, 1.2), (17, 10, 1)))):
+    for row, x0, x1 in ((9, 4, 9), (14, -2, 8), (20, 1, 8)):
+        if x0 + 6 * i < x1 + i:  # they go out from behind
+            stroke(cel, line(x0 + 6 * i, row, x1 + i, row - .8), 0, 1, 2.4 - .8 * i, KNOCK[i:3], peak=.8, both=True, cool=4, bands=(1.8, 3.2))
+    for late, turned, bows in ((0, 0, ((11.4, 64, 8.8), (15, 62, 7.4), (18, 48, 5.4), (20.8, 38, 3), (22, 28, 1.4), (22.6, 12, 1))),
+                               (1, 13, ((7, 66, 4.4), (11.6, 46, 4), (14.6, 34, 2.4), (16.4, 24, 1.2), (17, 10, 1)))):
         if 0 <= i - late < len(bows):
             far, half, wide = bows[i - late]
             stroke(cel, arc(x, y, far, far, way + turned - half, way + turned + half), 0, 1, wide, KNOCK[at(i, 0, 0, 0, 1, 2):], peak=.44, cool=0, blunt=.6)
@@ -313,17 +299,20 @@ def backstab(cel, i):
     if i < 5:
         for out, a, b in ((4.3, .06, .42), (-4.3, .2, .62)):
             stroke(cel, path, a + .15 * i, b + .09 * i, 1, [at(i, lit, violet, violet, deep)], out=out)
-        tail, wide = at(i, (0, 4.2), (0, 5.6), (.3, 4.6), (.52, 3.8), (.72, 2.8))
-        needle = stroke(cel, path, tail, 1.02, wide, [at(i, white, white, lit)], peak=.78, both=True, blunt=1)
+    if i < 4:
+        tail, wide, peak = at(i, (0, 4.2, .78), (0, 5.6, .78), (.3, 4.6, .7), (.5, 3.8, .5))
+        needle = stroke(cel, path, tail, 1.02, wide, [at(i, white, white, lit)], peak=peak, both=True, blunt=1)
         cel.c = np.where(needle & ~move(needle, 1, 0), at(i, lit, lit, violet), cel.c)
-        cel.c = np.where(needle & ~move(needle, -1, 0), at(i, violet, violet, violet, deep), cel.c)
-        cel.c = np.where(move(needle, 1, 0) & ~needle, at(i, deep, deep, deep, deep, violet), cel.c)
-        if i < 3:
-            for n in range(3):  # its point
-                cel.dot(26 + n, 6 - n, at(i, lit, white, lit))
+        cel.c = np.where(needle & ~move(needle, -1, 0), violet, cel.c)
+        cel.c = np.where(move(needle, 1, 0) & ~needle, deep, cel.c)
+    if i < 3:
+        for n in range(3):  # its point
+            cel.dot(26 + n, 6 - n, at(i, lit, white, lit))
     if i > 1:
-        where, half, w = at(i - 2, (.54, .12, 2.8), (.76, .12, 2.6), (.98, .11, 2.4), (1.1, .08, 1.8), (1.17, .04, 1))
-        stroke(cel, path, where - half, where + half, w, [white], peak=.5, both=True)
+        where, half, w = at(i - 2, (.54, .12, 2.8), (.76, .12, 2.6), (.94, .19, 2), (1.05, .14, 1.6), (1.14, .08, 1))
+        gleam = stroke(cel, path, where - half, where + half, w, [white], peak=.5, both=True)
+        if i > 3:
+            cel.c = np.where(move(gleam, 1, 0) & ~gleam, violet, cel.c)
 
 
 VENOM = tones('plaster5 fel3 fel2 fel1 fel0')
