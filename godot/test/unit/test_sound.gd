@@ -11,6 +11,13 @@ extends GutTest
 const DOC := "res://assets/data/audio.json"
 
 
+## The mixer as the player set it: a jingle that a test before this one
+## played may still hold the music back, letting go by the machine's clock.
+func before_each() -> void:
+	if Sound._duck != null and Sound._duck.is_valid():
+		Sound._duck.custom_step(60.0)
+
+
 func after_each() -> void:
 	Sound.withheld = false
 
