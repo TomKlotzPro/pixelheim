@@ -250,8 +250,12 @@ def hollow_guard():
     """Still on duty. Nobody told him it was over, and a spider has made up her mind about him."""
     p, L, T, W = Beast(), R('wraith'), R('pool')[1:5], R('timber')
     D = L[1:] + ['27305a']
-    for a, t in ((((56, 68, 7), (61, 82, 3.6), (69, 93, .5)), D), (((40, 68, 7), (37, 84, 3.4), (41, 96, .5)), D), (((49, 68, 8), (50, 84, 3.8), (57, 98, .5)), L[1:]), (((36, 66, 5), (31, 80, 2.6), (33, 91, .4)), L[1:])):
+    for a, t in ((((56, 68, 7), (62, 78, 3.6), (71, 84, .5)), D), (((40, 68, 7), (37, 84, 3.4), (41, 96, .5)), D), (((49, 68, 8), (50, 84, 3.8), (57, 98, .5)), L[1:]), (((36, 66, 5), (31, 80, 2.6), (33, 91, .4)), L[1:])):
         p.form(tube(*a), t, rough=.3, flow=75, grit=(9, 2))  # what is left of him below: mist, in shreds
+    # his bones, where they fell: he gets up out of them once
+    bone(p, (55, 94), (74.6, 91), 2.8, BONE[1:])
+    k = p.form(fill([(61, 87.6), (62.8, 84), (67, 82.8), (71, 84.2), (72.6, 87.8), (71.6, 91.2), (69.8, 92, 1), (69.6, 95, 1), (63.4, 95, 1), (63.2, 92, 1), (61.4, 90.8)]), BONE[1:], cast=2)
+    p.put(oval(64.2, 88.6, 1.8, 2) | oval(69, 88.6, 1.6, 2) | {(66, 91), (67, 91), (65, 94), (67, 94), (69, 94)}, INK, k)
     B = R('umber')  # the shield on his back
     m = p.form(oval(64, 55, 12, 14), B, rough=.14, flow=88, grit=(10, 2), cast=2)
     for x in (59, 65, 71):

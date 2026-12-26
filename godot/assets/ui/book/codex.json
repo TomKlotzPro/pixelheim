@@ -162,7 +162,7 @@
    37
   ],
   "codex/told_hollow_guard.png": [
-   87,
+   91,
    50
   ],
   "codex/told_frost_wolf.png": [
@@ -757,10 +757,10 @@
      88
     ],
     "part": [
-     49,
-     78
+     54,
+     79
     ],
-    "ring": 7
+    "ring": 8
    },
    "frost_wolf": {
     "drawing": [
