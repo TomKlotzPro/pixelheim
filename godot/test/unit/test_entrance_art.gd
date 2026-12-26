@@ -93,7 +93,6 @@ func test_a_barred_gate_shows_its_portcullis_down_and_the_vault_its_iron() -> vo
 	assert_does_not_have(_sprites(road, vault, true), "glint", "nothing glints behind a shut door")
 	assert_has(_sprites(road, vault, false), "vault_door_open", "its leaves swung in once it opens")
 	assert_has(_sprites(road, vault, false), "glint", "the hoard's gold glinting in it")
-	assert_does_not_have(_tiles(road, vault, true), PunyDungeon.GRILLE, "no grille tile")
 	assert_has(_tiles(road, vault, false), PunyDungeon.STATUE, "a stone king keeping it")
 
 

@@ -127,6 +127,11 @@ float relief_h(vec4 c) {
 // on: a joint on its top row is the row under the tile above's too).
 ivec2 relief_texel(vec2 uv, vec2 px, vec4 region, vec2 off, int keep) {
 	vec2 texel = floor(uv / px);
+#ifdef RELIEF_WHOLE_SHEET
+	// One picture laid in blocks (dungeon.gdshader): what lies beside the
+	// pixel there lies beside it on the screen.
+	return ivec2(clamp(texel + off, vec2(0.0), round(1.0 / px) - 1.0));
+#endif
 	if (keep == 0) {
 		vec2 lo = round(region.xy / px);
 		return ivec2(clamp(texel + off, lo, lo + round(abs(region.zw) / px) - 1.0));

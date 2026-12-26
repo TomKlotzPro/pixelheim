@@ -109,6 +109,13 @@ PAINTBOX = {
     # paint on a house after ten winters: red lead and woad (masonry.py); tone for tone 'red' and 'blue'
     'madder':  ['451f38', '6f2d3e', '9a4343', 'bd6450', 'dfa27a'],
     'woad':    ['28295a', '39508a', '5580ac', '88b0ca', 'c8e0e2'],
+    # under the ground (dungeon_rock.py): the sea cave's rock and its sand, the mine, the ice cave, the kings' stone and what is left of their gold
+    'reef':    ['16243f', '1f3f55', '2f6068', '4a857d', '7aac93', 'b9d3ae'],
+    'silt':    ['2f2c4c', '514c68', '78707f', 'a2948f', 'cbbca2', 'eee2bd'],
+    'pit':     ['2b1c36', '4b2f41', '71474a', '996755', 'c28f64', 'e6bf8a'],
+    'glacier': ['1d2559', '35478f', '5f79c4', '9aaee8', 'c6d6f7', 'f3f9fd'],
+    'regal':   ['1c1736', '302851', '4a3f6e', '6c5f8e', '9688ad', 'c5bace'],
+    'oldgold': ['33233a', '64452f', '98703a', 'c49c50', 'e0c684', 'f5ecc4'],
     # what a tent is made of (tents.py): hemp canvas after a few summers
     'canvas':  ['47384f', '6c5a62', '97806f', 'bfa585', 'dcc79d', 'f3e6c1'],
     # the bosses (bosses.py, bosses_foundry.py)

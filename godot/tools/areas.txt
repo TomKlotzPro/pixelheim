@@ -30,7 +30,7 @@ title: shaders/title_hours.* assets/title/* tools/title/.gdignore
 travel: assets/data/plane.json assets/map/* shaders/map_paper.*
 travel story +overworld*: assets/data/gates.json
 dungeon travel +seacave* +shafts* +cellars* +icecave* +vault*: assets/data/depths.json
-dungeon +vault*: assets/puny/dungeon/*
+field travel combat: assets/puny/dungeon/*
 combat field dungeon gathering +vault*: assets/data/combat.json
 trade: assets/data/economy.json
 field combat travel +overworld* +deepwood* +mirefen* +saltmere* +blackiron* +greyhold* +frostgate* +mountain_road*: assets/data/camp_stashes.json
@@ -45,7 +45,7 @@ dungeon field +icecave* +frostgate*: shaders/frozen.*
 town field night dungeon rooms: shaders/relief.*
 town field night +saltmere*: shaders/lamp_halo.* shaders/light_pool.* shaders/mist.* shaders/moonlit.* shaders/noise.*
 town field title combat story night: shaders/fighter.*
-dungeon +seacave* +shafts* +cellars* +icecave* +vault*: shaders/dungeon.* shaders/torch_motes.*
+dungeon +seacave* +shafts* +cellars* +icecave* +vault*: shaders/dungeon.* shaders/torch_motes.* assets/world/dungeon_*
 rooms +observatory*: shaders/stair_frost.*
 travel field +deepwood* +blackiron* +mirefen* +saltmere* +mountain_road* +overworld*: shaders/road_shape.*
 travel field +saltmere*: shaders/sand_shape.*

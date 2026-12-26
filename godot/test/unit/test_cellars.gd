@@ -156,11 +156,11 @@ func test_the_north_stair_opens_once_the_captain_stands_down() -> void:
 	var door: Dictionary = Depths.shortcut_on("cellars_hall")
 	var cell: Vector2i = door["cell"]
 	assert_eq(hall.tile_at(cell), "sealed", "barred while he keeps his watch")
-	assert_eq(hall.pieces[cell], PunyDungeon.GRILLE)
+	assert_eq(hall.pieces[cell], "gate_shut")
 	assert_false(Depths.open_shortcut(hall, []))
 	assert_true(Depths.open_shortcut(hall, ["hollow_captain"]))
 	assert_true(hall.is_walkable(cell))
-	assert_eq(hall.pieces[cell], PunyDungeon.STAIRS, "a stair up")
+	assert_eq(hall.pieces[cell], "stair_up", "a stair up")
 	assert_eq(hall.portals[cell], door["to"])
 	# Up to the foot of the keep's stair: the cellars' entrance.
 	var to: Dictionary = door["to"]
