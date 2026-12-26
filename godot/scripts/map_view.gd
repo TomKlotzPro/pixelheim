@@ -918,19 +918,20 @@ func show_finds() -> void:
 	for chest: Dictionary in Interactables.chests_on(data.id):
 		if chest_sprites.has(chest["id"]) or not Interactables.lies_out(chest, GameState.progression.quests):
 			continue
-		var texture := treasure_texture(chest, GameState.spoils.is_opened(chest))
-		if texture == null:
+		var opened := GameState.spoils.is_opened(chest)
+		if opened and chest["look"] != "chest":
 			continue
 		var cell := Vector2i(int(chest["x"]), int(chest["y"]))
 		if chest["look"] != "chest":
 			# A pouch on the road, herbs in the grass: picked up, the size
 			# of what lies about (PIX-286).
-			var lying := _quest_find(chest, cell) if chest.has("quest") else PatchesLayer.pickup(texture, cell)
+			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.pickup(PunyProps.texture(PunyProps.HERB), cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "pouch"), cell, 1.0))
 			actors.add_child(lying)
 			chest_sprites[chest["id"]] = lying
 			continue
 		var sprite := Sprite2D.new()
-		sprite.texture = texture
+		sprite.set_meta("snow", PropsLayer.snowy(self, cell))
+		show_chest(sprite, opened)
 		sprite.position = center(cell)
 		sprite.add_to_group("decor")
 		actors.add_child(sprite)
@@ -1175,8 +1176,9 @@ func _bare_cells() -> Dictionary:
 		if chest.get("mark", "") == "oak":
 			cells.append(at + Vector2i.UP)
 		# A find in a clearing has no crown over it, as a camp's fire hasn't
-		# (Tomas's basket, in the thick of the Deepwood).
-		for side: Vector2i in CampsLayer.CLEARING if chest.get("clearing", false) else []:
+		# (Tomas's basket, in the thick of the Deepwood), nor any chest a
+		# crown before it.
+		for side: Vector2i in CampsLayer.CLEARING if chest.get("clearing", false) else [Vector2i.DOWN]:
 			cells.append(at + side)
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
@@ -1414,7 +1416,10 @@ func _add_solid_decor(choice: String, cell: Vector2i) -> void:
 ## steads' glint (AshRuins, PIX-457: lit day and night), and a jarred wisp
 ## (its `mark`) in the fen's wisps' halo and light.
 func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
-	var lying := PatchesLayer.pickup(ItemIcons.texture(String(chest["loot"]["itemId"])), cell, 1.0)
+	var item := String(chest["loot"]["itemId"])
+	# A letter is our own hand's, seen on the grass; the pack's icon stays its.
+	var art := WorldArt.texture("things", "letter") if ItemIcons.source(item) == "drawn@letter" else ItemIcons.texture(item)
+	var lying := PatchesLayer.pickup(art, cell, 1.0)
 	var glint := AnimatedSprite2D.new()
 	glint.sprite_frames = AshRuins.glint_frames()
 	glint.centered = false
@@ -1431,11 +1436,13 @@ func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
 	return lying
 
 
-## A chest or ground treasure as it stands: Shade's chest, pouch or herbs
-## (PunyProps). Null when it's gone.
-static func treasure_texture(chest: Dictionary, opened: bool) -> Texture2D:
-	var tile := PunyProps.treasure_tile(chest["look"], opened)
-	return PunyProps.texture(tile) if tile >= 0 else null
+## `sprite`, in the middle of its cell, drawn as a chest shut or open, its
+## foot on the cell's: the lid stands up over it, so an open one is taller.
+static func show_chest(sprite: Sprite2D, opened: bool) -> void:
+	var art := "chest_open" if opened else ("chest_snow" if sprite.get_meta("snow", false) else "chest")
+	sprite.texture = WorldArt.texture("things", art)
+	sprite.centered = false
+	sprite.offset = Vector2(0, TILE / 2.0) - WorldArt.foot("things", art)
 
 
 ## Door signs float above the world, outside the y-sort: Shade's hanging

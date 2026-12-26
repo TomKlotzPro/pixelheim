@@ -15,7 +15,7 @@ class_name GateArt
 ## and the bank are drawn here in code in Shade's palette (his Puny World
 ## rock, HamletArt's inks: Shade draws rocks a tile's size only, and a heap
 ## of them read as a wall); the pine is the Medieval Age's, its snapped
-## trunk ours; the fence, the posts and the crates are the Medieval Age's.
+## trunk ours; the fence, the posts and the crates are WorldArt's things.
 ## Pure but for texture(): MapView draws the pieces, and its bodies stop the
 ## hero on the gate's cells.
 
@@ -30,13 +30,6 @@ const TILE := 16
 ## to the west; `day`: shown by day only; `cast`: ours, standing on the
 ## ground, casting the sun's shadow.
 const DRIFTWOOD := 703
-## Shade's log fence down a run (PunyProps.FENCE by N=1, S=4): its top,
-## middle and bottom posts; his crate.
-const FENCE_TOP := 3643
-const FENCE_RUN := 3863
-const FENCE_END := 4083
-const POST := 4303
-const CRATE := 1024
 ## How dark a burnt post is.
 const CHARRED := Color(0.42, 0.34, 0.3)
 
@@ -154,6 +147,13 @@ static func _piece(cell: Vector2i, sheet: String, tile: int, at: Vector2, tone :
 	return {"cell": cell, "sheet": sheet, "tile": tile, "sprite": "", "at": at, "tone": tone, "flat": flat}
 
 
+## One of our own things (HamletArt.texture), `at` px from its place on `cell`.
+static func _thing(cell: Vector2i, name: String, at: Vector2, tone := "") -> Dictionary:
+	var piece := _piece(cell, "hamlet", -1, at, tone)
+	piece["sprite"] = name
+	return piece
+
+
 ## One of ours, drawn here (texture()), casting unless it lies flat.
 static func _ours(cell: Vector2i, name: String, at: Vector2, flat := false) -> Dictionary:
 	var piece := _piece(cell, "gate", -1, at, "", flat)
@@ -180,7 +180,7 @@ static func _burnt_bridge(cells: Array[Vector2i]) -> Array[Dictionary]:
 	var west := cells[0].x
 	for cell: Vector2i in cells:
 		var side := -6.0 if cell.x == west else 6.0
-		out.append(_piece(cell, "props", POST, Vector2(side, -3 + (absi(hash(cell)) >> 4) % 6), "charred"))
+		out.append(_thing(cell, "fence_0", Vector2(side, -3 + (absi(hash(cell)) >> 4) % 6), "charred"))
 	out.append(_piece(cells[-1], "world", DRIFTWOOD, Vector2(-9, -6), "charred", true))
 	return out
 
@@ -192,10 +192,9 @@ static func _barricade(cells: Array[Vector2i]) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in cells.size():
 		var cell := cells[i]
-		var fence := FENCE_RUN if i > 0 and i < cells.size() - 1 else (FENCE_TOP if i == 0 else FENCE_END)
-		out.append(_piece(cell, "props", fence, Vector2(4, 0)))
+		out.append(_thing(cell, PunyProps.fence(cells, cell), Vector2(4, 0)))
 		if i != cells.size() / 2:
-			out.append(_piece(cell, "props", CRATE, Vector2(-2, 1)))
+			out.append(_thing(cell, "crate", Vector2(-2, 1)))
 	var guard := _piece(cells[cells.size() / 2], "villager", -1, Vector2(-1, 0))
 	guard["sprite"] = "guard"
 	out.append(guard)

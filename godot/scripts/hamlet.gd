@@ -80,10 +80,10 @@ const SHEDS := {"frostgate": [Vector2i(17, 38)]}
 ## opened or a sack and a basket of apples, a keg or a pair of them; under
 ## the Frostgate's snow, the crates shut (no apples in the snow).
 const STORES := {
-	"": {"barrel": ["keg", "barrels"], "crate": ["box", "crate_ajar", "sack_basket"]},
-	"frost": {"barrel": ["keg", "barrels"], "crate": ["box"]},
-	"smithy": {"barrel": ["tub"], "crate": ["coal"]},
-	"mine": {"barrel": ["keg"], "crate": ["coal"]},
+	"": {"barrel": ["barrel"], "crate": ["crate", "crate_open", "crate_open_2"]},
+	"frost": {"barrel": ["barrel"], "crate": ["crate"]},
+	"smithy": {"barrel": ["barrel_open"], "crate": ["coal"]},
+	"mine": {"barrel": ["barrel"], "crate": ["coal"]},
 }
 ## Set dressing by map, placed by hand: each a HamletArt piece (`art`) at
 ## `cell` (its left cell; a piece wider than a cell stands on the cells to
@@ -105,72 +105,69 @@ const DRESSING := {
 		{"art": "nets", "cell": Vector2i(35, 20)},
 		{"art": "fish_rack", "cell": Vector2i(37, 21)},
 		{"art": "creels", "cell": Vector2i(44, 18)},
-		{"art": "fish_stall", "cell": Vector2i(42, 17)},
-		{"line": 2, "cell": Vector2i(40, 14)},
+		{"art": "stall_fish", "cell": Vector2i(42, 17)},
+		{"art": "washing_1", "line": 3, "cell": Vector2i(29, 14)},
 		{"art": "wall_net", "cell": Vector2i(24, 14), "wall": true},
 		{"art": "wall_net", "cell": Vector2i(39, 14), "wall": true},
 		{"art": "wall_net", "cell": Vector2i(42, 14), "wall": true},
 		# PIX-400: a lantern by each door, on bare wall as the nets are (never
-		# over a window: test_wall_pieces_hang_on_bare_wall); the jetty's head a quay (a keg,
-		# a handcart with the catch on it); fish racks down the beach
+		# over a window: test_wall_pieces_hang_on_bare_wall); the jetty's head a quay (its
+		# crates and barrels); fish racks down the beach
 		# and a boat drawn up on the point's shore.
-		{"art": "lantern", "cell": Vector2i(21, 14), "wall": true},
-		{"art": "lantern", "cell": Vector2i(36, 14), "wall": true},
-		{"art": "lantern", "cell": Vector2i(45, 14), "wall": true},
-		{"art": "handcart", "cell": Vector2i(34, 23)},
-		{"art": "fish_crate", "cell": Vector2i(34, 23), "on": Vector2i(11, -5)},
-		{"art": "keg", "cell": Vector2i(34, 27)},
+		{"art": "lamp_wall", "cell": Vector2i(21, 14), "wall": true},
+		{"art": "lamp_wall", "cell": Vector2i(36, 14), "wall": true},
+		{"art": "lamp_wall", "cell": Vector2i(45, 14), "wall": true},
+		{"art": "crates_stack", "cell": Vector2i(34, 23)},
+		{"art": "barrel", "cell": Vector2i(35, 23)},
+		{"art": "barrel", "cell": Vector2i(34, 27)},
 		{"art": "fish_rack", "cell": Vector2i(23, 21)},
 		{"art": "fish_rack", "cell": Vector2i(29, 21)},
 		{"art": "boat", "cell": Vector2i(40, 27), "moored": true},
 	],
 	"greyhold": [
-		{"art": "garden", "cell": Vector2i(17, 22), "flat": true},
-		{"art": "garden", "cell": Vector2i(13, 24), "flat": true},
-		{"art": "garden", "cell": Vector2i(14, 24), "flat": true},
+		{"art": "kitchen_garden_1", "cell": Vector2i(17, 22), "flat": true},
+		{"art": "kitchen_garden_2", "cell": Vector2i(13, 24), "flat": true},
+		{"art": "kitchen_garden_3", "cell": Vector2i(14, 24), "flat": true},
 		# The fort lived in (PIX-399): hay and a trough by the stable, stores
 		# by the barracks and armour on its stand, racks along the walls, the
 		# smithy's anvil and grindstone, a dummy in the drill yard, a
 		# supply cart in from the west gate, a lantern by each new door.
 		{"tile": Yards.HAY, "cell": Vector2i(25, 5)},
 		{"tile": Yards.HAY, "cell": Vector2i(26, 5)},
-		{"art": "tub", "cell": Vector2i(33, 6)},
-		{"art": "lantern", "cell": Vector2i(31, 7), "wall": true},
-		{"art": "keg", "cell": Vector2i(47, 5)},
-		{"art": "box", "cell": Vector2i(47, 6)},
-		{"art": "lantern", "cell": Vector2i(46, 7), "wall": true},
+		{"art": "trough", "cell": Vector2i(33, 6)},
+		{"art": "lamp_wall", "cell": Vector2i(31, 7), "wall": true},
+		{"art": "barrel", "cell": Vector2i(47, 5)},
+		{"art": "crate", "cell": Vector2i(47, 6)},
+		{"art": "lamp_wall", "cell": Vector2i(46, 7), "wall": true},
 		{"tile": ARMOUR, "cell": Vector2i(42, 10)},
 		{"tile": POLEARMS, "cell": Vector2i(49, 14)},
 		{"tile": SPEARS, "cell": Vector2i(49, 16)},
 		{"tile": SWORDS, "cell": Vector2i(49, 17)},
 		{"tile": POLEARMS, "cell": Vector2i(25, 20)},
 		{"tile": SWORDS, "cell": Vector2i(25, 21)},
-		{"tile": Yards.ANVIL, "cell": Vector2i(38, 23)},
-		{"tile": Yards.GRINDSTONE, "cell": Vector2i(42, 23)},
-		{"art": "lantern", "cell": Vector2i(41, 22), "wall": true},
+		{"art": "anvil", "cell": Vector2i(38, 23)},
+		{"art": "grindstone", "cell": Vector2i(42, 23)},
+		{"art": "lamp_wall", "cell": Vector2i(41, 22), "wall": true},
 		{"tile": DUMMY, "cell": Vector2i(33, 21)},
 		{"art": "handcart", "cell": Vector2i(26, 13)},
-		{"tile": Yards.FLOUR, "cell": Vector2i(26, 13), "on": Vector2i(2, -6)},
 	],
 	"frostgate": [
-		{"store": "woodpile_snow", "cell": Vector2i(7, 38)},
 		# PIX-400: lanterns by the hermit's and the observatory's doors,
 		# firewood stacked by his hut and his woodshed, a sledge loaded with
 		# it by the road and another at Gunnar's camp.
-		{"art": "lantern", "cell": Vector2i(11, 38), "wall": true},
-		{"art": "lantern", "cell": Vector2i(26, 6), "wall": true},
-		{"art": "lantern", "cell": Vector2i(16, 38), "wall": true},
+		{"art": "lamp_wall", "cell": Vector2i(11, 38), "wall": true},
+		{"art": "lamp_wall", "cell": Vector2i(26, 6), "wall": true},
+		{"art": "lamp_wall", "cell": Vector2i(16, 38), "wall": true},
 		{"art": "woodpile_snow", "cell": Vector2i(13, 38)},
 		{"art": "woodpile_snow", "cell": Vector2i(19, 38)},
 		{"art": "sledge_wood", "cell": Vector2i(20, 39)},
 		{"art": "sledge", "cell": Vector2i(31, 38)},
-		{"art": "woodpile_snow", "cell": Vector2i(34, 37)},
 	],
 	"blackiron": [
-		{"art": "lantern", "cell": Vector2i(20, 15), "wall": true},
-		{"art": "lantern", "cell": Vector2i(33, 23), "wall": true},
+		{"art": "lamp_wall", "cell": Vector2i(20, 15), "wall": true},
+		{"art": "lamp_wall", "cell": Vector2i(33, 23), "wall": true},
 		{"art": "ore", "cell": Vector2i(16, 14)},
-		{"art": "cart", "cell": Vector2i(22, 14)},
+		{"art": "ore_cart", "cell": Vector2i(22, 14)},
 		{"art": "coal", "cell": Vector2i(35, 22)},
 		{"art": "ore", "cell": Vector2i(29, 22)},
 		# PIX-400: the forge west of the old face, its stack smoking and its
@@ -178,9 +175,9 @@ const DRESSING := {
 		# at the shaft's path.
 		{"art": "forge_stack", "cell": Vector2i(6, 14), "roof": true},
 		{"glow": true, "cell": Vector2i(7, 15)},
-		{"art": "tub", "cell": Vector2i(5, 15)},
+		{"art": "barrel_open", "cell": Vector2i(5, 15)},
 		{"art": "coal", "cell": Vector2i(10, 15)},
-		{"art": "cart", "cell": Vector2i(28, 15)},
+		{"art": "ore_cart", "cell": Vector2i(28, 15)},
 	],
 	"mountain_road": [
 		{"art": "forge_stack", "cell": Vector2i(19, 3), "roof": true},

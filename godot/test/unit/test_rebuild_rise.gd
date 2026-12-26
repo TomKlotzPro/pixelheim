@@ -84,7 +84,7 @@ func _cells(rect: Rect2i) -> Array[Vector2i]:
 func _props(plan: Dictionary) -> Dictionary:
 	var out := {}
 	for prop: Dictionary in plan["props"]:
-		out[prop["cell"]] = "%s %s" % [prop["kind"], prop["tiles"]]
+		out[prop["cell"]] = "%s %s" % [prop["kind"], prop["art"]]
 	for cell: Vector2i in plan["flat"]:
 		out[cell] = plan["flat"][cell]
 	return out

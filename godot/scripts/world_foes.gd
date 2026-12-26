@@ -582,7 +582,7 @@ func mimic_wakes(sprite: Sprite2D, chest: Dictionary) -> void:
 	await shudder.finished
 	if world.view != visit:
 		return
-	sprite.texture = MapView.treasure_texture(chest, true)
+	MapView.show_chest(sprite, true)
 	Sound.play("chest_open")
 	Sound.play("mimic_wake")
 	var at := Vector2i(int(chest["x"]), int(chest["y"]))

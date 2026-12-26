@@ -43,7 +43,7 @@ func _ready() -> void:
 	hp = max_hp
 	# The load rides behind the beast: one of the Frostgate's own crates.
 	crate = Sprite2D.new()
-	crate.texture = PunyProps.texture(PunyProps.CRATE)
+	crate.texture = WorldArt.texture("things", "crate")
 	crate.position = Vector2(0, -14)
 	add_child(crate)
 	var art := {"sheet": "mini/Mammoth.png", "family": "mini", "scale": 1.5}

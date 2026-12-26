@@ -51,29 +51,46 @@ static var _see_through: ShaderMaterial
 ## sorted on, which the shader compares with the hero's. Trees see through
 ## in their own material (region_tint).
 static func see_through(sprite: Sprite2D) -> void:
+	sprite.offset.y += sprite.position.y
+	sprite.position.y = 0.0
+	sprite.material = see_through_material()
+
+
+## The one material of all that is see-through: for a sprite whose origin is
+## its foot already (WorldArt.sprite).
+static func see_through_material() -> ShaderMaterial:
 	if _see_through == null:
 		_see_through = ShaderMaterial.new()
 		_see_through.shader = preload("res://shaders/see_through.gdshader")
-	sprite.offset.y += sprite.position.y
-	sprite.position.y = 0.0
-	sprite.material = _see_through
+	return _see_through
 
 
 ## How each kind of thing moves in the wind (shaders/sway.gdshader's
 ## uniforms, PIX-521): a reed bed from its foot, see-through round the hero
-## as before; a line's wash under its rope (HamletArt.washing: the rows
-## its rope is tied at held, its sag's lowest hardly moved); a net hung on
-## a wall; a banner two tiles tall (its lower tile
+## as before; a net hung on a wall; a banner two tiles tall (its lower tile
 ## `from_row` 16); since PIX-581 the drying rack's nets too, two
 ## under its rail, each on its own, its posts held (an edge pixel of a part
 ## is drawn again as it moves). A tent's flaps are its own (TentArt.pitch).
 const SWAY_REEDS := {"see": true, "reach": 2.0, "span": 20.0}
-const SWAY_WASH := {"hung": true, "reach": 1.5, "span": 5.0, "part": Rect2(0, 5, 256, 11)}
 const SWAY_NET := {"hung": true, "reach": 1.5, "span": 12.0, "part": Rect2(3, 3, 10, 11)}
 const SWAY_BANNER := {"hung": true, "reach": 2.0, "span": 28.0}
 const SWAY_RACK := {"hung": true, "reach": 1.5, "span": 9.0, "part": Rect2(4, 5, 10, 9), "part_too": Rect2(16, 5, 13, 9)}
 ## The pieces drawn by name that move, and how (HamletArt's and HubArt's).
 const SWAY_ART := {"wall_net": SWAY_NET, "nets": SWAY_RACK}
+
+## One of our own things' cloth in the wind, by its `sway` boxes: hung from the
+## top of each (a third box and more go with the second), and seen through
+## round a hero behind it.
+static func sway_thing(item: CanvasItem, art: String) -> void:
+	var boxes: Array = WorldArt.about("things", art)["sway"]
+	if not boxes[0] is Array:
+		boxes = [boxes]
+	var parts: Array = boxes.map(func(box: Array) -> Rect2: return Rect2(box[0], box[1], box[2], box[3]))
+	var look := {"hung": true, "see": true, "reach": 1.5, "span": (parts[0] as Rect2).size.y, "part": parts[0]}
+	for part: Rect2 in parts.slice(1):
+		look["part_too"] = part.merge(look.get("part_too", part))
+	sway(item, look)
+
 
 static var _sways := {}
 
@@ -82,7 +99,7 @@ static var _sways := {}
 ## held, still with Reduce motion. One material a look. A reed bed is made
 ## see-through first (`see_through`), which puts its origin on its foot. What
 ## shines of a cloth at night moves with it (`lit`: the dark doesn't touch it).
-static func sway(sprite: Sprite2D, look: Dictionary) -> void:
+static func sway(sprite: CanvasItem, look: Dictionary) -> void:
 	if not _sways.has(look):
 		var made := ShaderMaterial.new()
 		made.shader = preload("res://shaders/sway_lit.gdshader") if look.get("lit", false) else preload("res://shaders/sway.gdshader")

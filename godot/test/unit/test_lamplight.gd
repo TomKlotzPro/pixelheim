@@ -42,48 +42,29 @@ func after_each() -> void:
 
 
 ## Each cell of `rows` that isn't clear.
-static func _drawn(rows: Array) -> Array[Vector2i]:
-	var out: Array[Vector2i] = []
-	for y in rows.size():
-		for x in String(rows[y]).length():
-			if String(rows[y])[x] != ".":
-				out.append(Vector2i(x, y))
-	return out
 
 
+## Our own dragon's lamps (WorldArt's `things`): cold by day, their flame
+## where the picture says it is.
 func test_a_lamp_is_a_post_with_its_lantern() -> void:
-	var size := LampArt.size()
-	assert_eq(size, Vector2i(16, 32), "a cell wide, two tall: taller than the hero, standing in its cell")
-	for row: String in LampArt.POST:
-		assert_eq(row.length(), size.x)
-		for key in row:
-			assert_true(key == "." or LampArt.PALETTE.has(key), "%s is in Shade's palette" % key)
-	# What stands on the ground is inside the foot the hero is stopped by.
-	var pixels := _drawn(LampArt.POST)
-	var bottom := pixels.map(func(at: Vector2i) -> int: return at.y).max() as int
-	for at: Vector2i in pixels:
-		if at.y == bottom:
-			assert_between(at.x, int(PunyProps.LAMP_FOOT.position.x), int(PunyProps.LAMP_FOOT.end.x) - 1, "its foot at x %d" % at.x)
-	assert_eq(bottom, size.y - 2, "on the ground: the post's foot on its cell's bottom")
-	assert_eq(LampArt.post().get_size(), Vector2(size))
+	for name: String in LampArt.LOOKS:
+		var art: String = LampArt.LOOKS[name]
+		var look := LampArt.look(name)
+		var size := WorldArt.size("things", art)
+		assert_gt(size.y, 16, "%s: taller than its cell" % art)
+		assert_true(Rect2(Vector2.ZERO, size).has_point(look["foot"]), "%s: its foot on its picture" % art)
+		assert_eq((look["halos"] as Array).size(), 2 if name == "double" else 1, "%s: a halo a lantern" % art)
+		for halo: Vector2 in look["halos"]:
+			assert_true(Rect2(Vector2.ZERO, size).has_point(halo), "%s: its halo at its own flame, %s" % [art, halo])
+	assert_gt(WorldArt.size("things", "lamp_post").y, 32, "a street lamp stands over the folk's heads")
 
 
+## By night a lamp's flame moves in its glass and nothing else of it does.
 func test_only_the_lanterns_glass_lights_up() -> void:
-	var glass := Rect2i(LampArt.GLASS_AT, Vector2i(4, LampArt.LIT[0].size()))
-	assert_true(Rect2(glass).has_point(LampArt.HALO_AT), "the halo round the glass")
-	var frames := LampArt.glass()
-	assert_eq(frames.get_frame_count("default"), LampArt.LIT.size(), "the flame's beats")
-	for i in frames.get_frame_count("default"):
-		var image := frames.get_frame_texture("default", i).get_image()
-		assert_eq(image.get_size(), LampArt.size(), "laid over the post")
-		for y in image.get_height():
-			for x in image.get_width():
-				if image.get_pixel(x, y).a > 0.0:
-					assert_true(glass.has_point(Vector2i(x, y)), "beat %d lights (%d, %d), on the glass" % [i, x, y])
-	# The post's glass is cold glass by day: no flame drawn into it.
-	for y in range(glass.position.y, glass.end.y):
-		for x in range(glass.position.x, glass.end.x):
-			assert_false(String(LampArt.POST[y])[x] in ["y", "Y", "a", "r"], "cold at (%d, %d)" % [x, y])
+	for name: String in LampArt.LOOKS:
+		var lit: SpriteFrames = LampArt.look(name)["lit"]
+		assert_gt(lit.get_frame_count("default"), 1, "%s: the flame's beats" % name)
+		assert_eq(lit.get_frame_texture("default", 0).get_size(), WorldArt.size("things", LampArt.LOOKS[name]) as Vector2, "%s: laid over its post" % name)
 
 
 func test_a_windows_light_falls_on_the_ground_below_it() -> void:
@@ -234,10 +215,11 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 		for look: String in LampArt.LOOKS:
 			if (lamp["unlit"] as Sprite2D).texture == LampArt.look(look)["cold"]:
 				looks[look] = int(looks.get(look, 0)) + 1
-	assert_eq(looks.get("bracket", 0), hung.size(), "a lamp on a wall on its bracket")
+	assert_eq(int(looks.get("bracket", 0)) + int(looks.get("bracket_left", 0)), hung.size(), "a lamp on a wall on its bracket")
+	assert_gt(int(looks.get("post_left", 0)), 0, "the avenue's dragons look at one another")
 	var grand := Yards.SQUARE_LAMPS.size() if GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE else 0
 	assert_eq(looks.get("double", 0), grand, "the square's corners a lantern either side, from the Town age")
-	assert_eq(int(looks.get("post", 0)) + int(looks.get("bracket", 0)) + int(looks.get("double", 0)), view.lamps.size(), "every lamp in a look of its own")
+	assert_eq(looks.values().reduce(func(sum: int, count: int) -> int: return sum + count, 0), view.lamps.size(), "every lamp in a look of its own")
 
 
 ## The street lamps a scene holds dark (the first lamp's night) come back,

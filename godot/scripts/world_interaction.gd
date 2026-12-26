@@ -830,7 +830,7 @@ func open_chest(chest: Dictionary) -> void:
 	if result["mimic"]:
 		world.foes.mimic_wakes(sprite, chest)
 		return
-	sprite.texture = MapView.treasure_texture(chest, true)
+	MapView.show_chest(sprite, true)
 	Sound.play("chest_open")
 	# What it held rises out of it (PIX-245).
 	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING, true, true)
@@ -906,15 +906,15 @@ func _bucket_full() -> bool:
 	return prologue_bucket if GameState.progression.prologue == Prologue.FIRES else world.night.bucket
 
 
-## The cells the well is drawn over (PIX-460: Shade's stands two wide under
-## its roof, and E took only its one cell).
+## The cells the well is drawn over (PIX-460: it stands two wide under its
+## roof, and E took only its one cell).
 func _well_cells() -> Rect2i:
 	var cell := Prologue.well()
 	var drawn := Rect2i(cell, Vector2i.ONE)
 	for prop: Dictionary in world.view.outdoor_props["props"]:
 		if prop["cell"] == cell:
-			for tile: Array in prop["tiles"]:
-				drawn = drawn.merge(Rect2i(cell + Vector2i(tile[0]), Vector2i.ONE))
+			for own: Vector2i in prop["covers"]:
+				drawn = drawn.merge(Rect2i(own, Vector2i.ONE))
 	return drawn
 
 
@@ -1089,9 +1089,9 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 	while (over.has(top) or over.has(top + Vector2i.UP)) and _tile_in_hand(top + Vector2i.UP) == _tile_in_hand(cell):
 		top += Vector2i.UP
 	var rise: float = {
-		&"post_box": HamletArt.size("post_box_full").y - MapView.TILE,
-		&"bench": RouteArt.size("bench").y - MapView.TILE,
-		&"signpost": RouteArt.size("signpost").y - MapView.TILE,
+		&"post_box": HamletArt.size("post_box").y - MapView.TILE,
+		&"bench": HamletArt.size("bench").y - MapView.TILE,
+		&"signpost": HamletArt.size("signpost").y - MapView.TILE,
 	}.get(kind, 0.0)
 	var rect := _pixels(Rect2i(top, Vector2i(1, cell.y - top.y + 1))).grow_side(SIDE_TOP, maxf(rise, 0.0))
 	# A sign hung over the door (the house's, PIX-692: the cap stood on its

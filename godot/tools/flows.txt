@@ -127,17 +127,17 @@ log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poiso
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
 # Pixelheim's yards and square by its age (PIX-382): what each household
 # keeps by its house, the square's rims, the City's bunting lit at night.
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line3,on4,stand31,wall10 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line7,on15,stand88,wall43 | town night
+yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,stand25,wall10 | town
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line4,stand68,wall44 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
 # Town; in the City the butcher's and the bookseller's stalls, the cart from
 # the coast by the stalls and the square worn only where its folk walk.
 lived-hamlet | --map town --town-tier 1 --at 49,25 | map=town lived=1:market1,street0,green0,worn0 | town
-lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market6,street0,green0,worn122 | town
-lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market12,street2,green5,worn188 | town
-lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market23,street3,green11,worn258 | town night
+lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market1,street0,green0,worn122 | town
+lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market3,street2,green5,worn188 | town
+lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market4,street3,green9,worn258 | town night
 # Pixelheim grows with each age (PIX-382 step 3): every age stands more
 # houses than the one before (the Town and the City stood the same 13
 # before): the Ashes' hall alone, the
@@ -1002,12 +1002,12 @@ mouth-road | --map mountain_road --at 13,5 | map=mountain_road entrance=mountain
 # smithy (PIX-312): Saltmere's boats, nets, creels, stall and washing line,
 # Greyhold's beds, Blackiron's ore, coal, cart and lanterns, the forge's
 # stack and the fire under its door.
-hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,on1,stand8,wall6 | travel field
+hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,stand9,wall6 | travel field
 # The fort keeps clear of its camps' stashes (PIX-554): one
 # of its standing pieces (two once the garrison holds it) finds no room.
 hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand14,wall7 | travel field
 hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:glow1,roof1,stand7,wall2 | travel field
-hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand5,wall3 | travel field
+hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand4,wall3 | travel field
 hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy:glow1,roof1 | travel field story
 # Saltmere, Blackiron and the Frostgate lived in (PIX-400): three houses
 # each, no two alike, a lamp by every door (a fire under the forge's), and
@@ -1022,13 +1022,13 @@ homes-coast-grown | --map saltmere --routes saltmere:7 --at 33,17 night | map=sa
 # the miners' camp, Mabel's tent become a market, Gunnar's lodge with its
 # fire lit at night; and a piece handed over at Saltmere that makes it grow
 # redraws it round the hero.
-hub-lighthouse | --map saltmere --routes saltmere:3 --at 34,27 | map=saltmere hub=saltmere:1:keg\+box\+lighthouse_dark | travel field
-hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:keg\+box\+lighthouse\+fish_rack\+fish_rack\+lamp_post\+lamp_post | travel field night
+hub-lighthouse | --map saltmere --routes saltmere:3 --at 34,27 | map=saltmere hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel field
+hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:barrel\+crate\+lighthouse\+fish_rack\+fish_rack\+lamp_post\+lamp_post | travel field night
 hub-tour | --map saltmere --routes saltmere:7 hubtour --wait 1.6 | open=reveal_screen tour=.*Saltmere.* | travel story
-hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:cart\+keg\+box\+ore\+ore_stall\+lamp_post | travel field
-hub-market | --map greyhold --routes greyhold:7 --at 18,29 | map=greyhold hub=greyhold:3:mabel\+market_stall\+market_stall_blue | travel field
+hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:ore_cart\+barrel\+crate\+ore\+ore_stall\+lamp_post | travel field
+hub-market | --map greyhold --routes greyhold:7 --at 18,29 | map=greyhold hub=greyhold:3:mabel\+stall_bread\+stall_greens | travel field
 hub-lodge | --map frostgate --routes frostgate:7 --at 37,40 night | map=frostgate hub=frostgate:3:woodpile_snow\+lodge\+sledge_wood\+lamp_post | travel field night
-hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:keg\+box\+lighthouse_dark | travel story quest
+hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel story quest
 mouth-ice | --map observatory --at 12,8 | map=observatory entrance=ice_stair | rooms
 # The roads beyond the village (PIX-307): the Reach's road south of the
 # river rutted, Greyhold's courtyard laid as the Town's square is (PIX-593:

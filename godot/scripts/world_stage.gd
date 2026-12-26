@@ -507,7 +507,7 @@ func run_clocks(delta: float) -> void:
 		if world.view.chest_sprites.has(chest_id):
 			for chest: Dictionary in Interactables._data()["chests"]:
 				if chest["id"] == chest_id:
-					world.view.chest_sprites[chest_id].texture = MapView.treasure_texture(chest, false)
+					MapView.show_chest(world.view.chest_sprites[chest_id], false)
 	# A find picked off the ground here (Pike's wisp, PIX-584) lies there again.
 	if not ticked["rearmed"].is_empty():
 		world.view.show_finds()
