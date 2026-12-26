@@ -230,12 +230,12 @@ SMALL = {
         '.ew...........',
         '.dew..........',
         '.cdew.........',
-        '..cde.........',
-        '..bcdew.......',
-        '...bcdee..G...',
-        '....bcdewgG...',
-        '.....bcdgG....',
-        '......bgGtT...',
+        '..cdew........',
+        '...cde........',
+        '....cdew..G...',
+        '...bccdewgG...',
+        '...bbccdgG....',
+        '....bbbgGtT...',
         '.....gG.stT...',
         '.....g...rstT.',
         '..........stT.',
@@ -244,14 +244,14 @@ SMALL = {
         'h.............',
         '.vh...........',
         '.jvh..........',
-        '..jkvh........',
-        '..jjkvh.......',
-        '...jjkvh......',
-        '....jjkvh.....',
-        '.....jjvh.....',
-        '.......jv.....',
-        '........bB....',
-        '.........brRR.',
+        '.jjkvh........',
+        '..jjkvvh......',
+        '..jjjkvvh.....',
+        '...jjjkvh.....',
+        '.....jjkvh....',
+        '.......jjv....',
+        '.........bB...',
+        '..........rRR.',
         '..........r..R',
         '..........r..R',
         '...........rr.'], kjvh=('gloom', 1), bB=('jet', 2), rR=('regal', 3)),
@@ -346,20 +346,20 @@ SMALL = {
         '...........jhH',
         '............jh'], dml=('iron', 2), bB=('iron', 1), n=('gilt', 3), k=('iron', 0), jhH=('timber', 1)),
     'mossback_maul': small([
-        '...gG.........',
-        '..gGGgmm......',
-        '.gGGgmmmd.....',
-        'gGgmmlmmdd....',
-        'gmmmllmmdd....',
-        '.mmlldmddr....',
-        'dmmmddddrRh...',
-        '.dmmdddrRhH...',
-        '..dddd.rjhhH..',
+        '...GGGGg......',
+        '.gGGGGGgmm....',
+        '.GGGgGgmmmm...',
+        'gGGgllmmmmd...',
+        'GGgllllmmmd...',
+        'GgllllmmmdD...',
+        'gllllmmmmd....',
+        'lllllmmmdD....',
+        '.lllmmmdrRh...',
+        '..mmmdD.RrhH..',
         '.........jhhH.',
         '..........jhhH',
         '...........jhh',
-        '............jj',
-        '..............'], dml=('boulder', 1), gG=('moss', 3), rR=('canvas', 3), jhH=('timber', 1)),
+        '............jj'], Ddml=('boulder', 0), gG=('moss', 2), rR=('canvas', 3), jhH=('timber', 1)),
     'steel_axe': small([
         '...hH.........',
         '..mhHH........',
@@ -520,9 +520,9 @@ def knights_broadsword(c):
 
 def supper_sword(c):
     blade(c, 3, 33, lambda s: 4 if s > 6 else s - 2, 9, [C('moult', t) for t in (2, 3, 4, 5)])
-    dots(c, C('moult', 2), (15, 14), (16, 15), (15, 16), (17, 15))
     pole(c, tube([(19, 19), (22, 23), (24, 25)], 1.8, 2.2), 'hide', 3)
-    dots(c, C('gilt', 3), (21, 21), (22, 23), (24, 24))
+    dots(c, C('hide', 1), (21, 21), (22, 21), (21, 23), (22, 23))
+    dots(c, C('gilt', 3), (23, 24), (24, 24))
     bar(c, 33, 36, 4, [C('gilt', t) for t in (3, 2, 2, 1)])
     c.map(12, 13, [  # its napkin, knotted there
         '.........ww..',
@@ -542,9 +542,13 @@ def supper_sword(c):
 
 
 def worn_dagger(c):
-    blade(c, 7, 31, lambda s: 4 if s < 21 else 5, .6, [C('cinders', t) for t in (2, 3, 4, 5)])
-    chip(c, (13, 9), (14, 10), (10, 14))
-    dots(c, C('cinders', 2), (13, 10), (13, 11), (14, 11), (10, 13), (11, 14), (8, 8), (9, 9), (10, 10))
+    # the stone has eaten its edge hollow; only the heel is as wide as it was
+    steel = across((6, 0), (10, 3), (14, 4), (31, 4), (31, -7), (28, -7), (24, -3), (18, -2), (12, -2))
+    c.fill(steel, 'cinders', 3)
+    slant(c, lambda s, d: None if not steel[1 + (s - d) // 2, 1 + (s + d) // 2] else C('cinders', 5) if d > 2 else C('cinders', 4) if d > 0 else None)
+    c.fill(steel & ~move(steel, 1, -1), 'cinders', 2)
+    chip(c, (13, 9), (14, 10))
+    dots(c, C('cinders', 2), (13, 10), (13, 11), (14, 11), (9, 7), (10, 8))
     bar(c, 31, 34, 9, [C('rust', t) for t in (3, 2, 2, 1)])
     grip(c, 35, 44, 2, 'tan', 2, 3)
     form(c, disc(23.5, 23.5, 2.7), 'rust', 2)
@@ -592,13 +596,12 @@ def tidecutter(c):
 
 
 def stalker_knife(c):
-    slant(c, lambda s, d: None if not 5 <= s <= 32 or not 4 - min(3, (s - 5) * .5) <= d <= 7 - max(0, 16 - s) * .2 else C('frost', 5 if d > 5 else 4 if d > 3 else 3))
+    slant(c, lambda s, d: None if not 5 <= s <= 32 or not 5 - min(3, (s - 5) * .4) <= d <= 7 - max(0, 16 - s) * .2 else C('frost', 5 if d > 5 else 4 if d > 3 else 3))
     form(c, across((31, 0), (31, 7), (33, 7), (33, 0)), 'gilt', 2)
-    slant(c, lambda s, d: C('jet', 1 + (d > 2) + (d > 4)) if 34 <= s <= 46 and 1 <= d <= 6 else None)
-    sheath = across((9, -8), (11, -12), (29, -12), (29, -6), (11, -6))
-    form(c, sheath, 'cocoa', 2)
-    slant(c, lambda s, d: C('chestnut', 4) if d == -9 and 13 < s < 26 and s % 4 == 1 else None)
-    form(c, across((26, -13), (26, -5), (30, -5), (30, -13)), 'chestnut', 3)
+    slant(c, lambda s, d: C('jet', 1 + (d > 2) + (d > 4)) if 34 <= s <= 47 and 1 <= d <= 6 else None)
+    form(c, across((8, -7), (12, -12), (30, -12), (30, -6), (11, -6)), 'cocoa', 2)
+    slant(c, lambda s, d: C('chestnut', 4) if d in (-10, -9) and 13 < s < 27 and (s + d) % 4 < 2 and s % 4 > 1 else None)
+    form(c, across((28, -13), (28, -6), (32, -6), (32, -13)), 'chestnut', 3)
 
 
 def thursday_billhook(c):
@@ -620,21 +623,21 @@ def war_hammer(c):
     slant(c, lambda s, d: C('iron', 1 + (s < 11) - (s > 22)) if 9 <= s <= 24 and abs(d) <= 3 else None)
     form(c, disc(9, 9, 1.4), 'gilt', 2)
     dots(c, C('iron', 2), (13, 5), (14, 5), (14, 6), (4, 12), (5, 12), (5, 13))
-    grip(c, 40, 48, 2, 'boot', 1)
+    grip(c, 40, 50, 2, 'boot', 1)
 
 
 def mossback_maul(c):
     pole(c, tube([(13, 13), (19, 18), (25, 25)], 1.8, 1.8), 'timber', 2)
-    rock = shape((6, 1), (12, 2), (16, 4), (18, 9), (16, 14), (12, 17), (7, 16), (2, 14), (1, 8), (3, 3))
+    rock = shape((4, 1), (11, 1), (17, 3), (18, 8), (15, 12), (12, 16), (7, 18), (2, 16), (1, 11), (2, 5))
     c.fill(rock, 'boulder', 3)
-    c.fill(shape((6, 1), (12, 2), (9, 8), (1, 9), (3, 3)) & rock, 'boulder', 4)
-    c.fill(shape((16, 4), (18, 9), (16, 14), (12, 17), (7, 16), (12, 13), (13, 8)) & rock, 'boulder', 2)
-    c.fill(shape((18, 9), (16, 14), (12, 17), (14, 13)) & rock, 'boulder', 1)
-    for crack in ([(9, 8), (8, 11), (10, 13)], [(13, 8), (15, 10)]):
+    c.fill(shape((4, 1), (12, 1), (9, 7), (1, 11), (2, 5)) & rock, 'boulder', 4)
+    c.fill(shape((17, 3), (18, 8), (15, 12), (12, 16), (7, 18), (10, 13), (13, 8)) & rock, 'boulder', 2)
+    c.fill(shape((18, 8), (15, 12), (12, 16), (7, 18), (13, 13)) & rock, 'boulder', 1)
+    for crack in ([(9, 8), (7, 11), (8, 14)], [(13, 7), (15, 8)]):
         c.fill(tube(crack, .1) & rock, 'boulder', 1)
-    moss = shape((5, 1), (12, 2), (14, 4), (12, 6), (10, 4), (8, 6), (7, 9), (5, 7), (3, 9), (3, 12), (1, 9), (2, 3))
+    moss = shape((4, 1), (11, 1), (14, 2), (12, 5), (10, 4), (8, 6), (7, 9), (5, 7), (4, 10), (3, 13), (1, 11), (2, 5))
     form(c, moss, 'moss', 3)
-    for rope in ([(9, 17), (17, 9)], [(11, 18), (18, 11)]):
+    for rope in ([(10, 16), (16, 10)], [(12, 17), (17, 12)]):
         form(c, tube(rope, .7) & (rock | c.a), 'canvas', 3, 1, 1)
     form(c, tube([(18, 17), (20, 18)], .8) & c.a, 'moss', 3)
 
@@ -665,7 +668,7 @@ def blackiron_axe(c):
     edge = shape((1, 9), (1, 20), (8, 20), (3, 11))
     c.fill(bit & ~move(bit, 2, -1) & edge, 'frost', 3)
     c.fill(bit & ~move(bit, 1, 0) & edge, 'frost', 5)
-    grip(c, 40, 48, 2, 'jet', 1)
+    grip(c, 40, 50, 2, 'jet', 1)
 
 
 def ashsteel_greataxe(c):
@@ -675,8 +678,9 @@ def ashsteel_greataxe(c):
         edge = across(*((s, d * side) for s, d in ((12, 11), (13, 16), (19, 19), (29, 19), (35, 16), (36, 11), (31, 14), (24, 15), (17, 14))))
         form(c, bit, 'ash', 2)
         c.fill(bit & edge, 'oldgold', 4)
+        c.fill(bit & edge & ~move(bit, -side, side), 'oldgold', 5)
     form(c, across((20, -4), (20, 4), (28, 4), (28, -4)), 'blackiron', 2)
-    grip(c, 40, 48, 2, 'cocoa', 1)
+    grip(c, 40, 50, 2, 'cocoa', 1)
 
 
 def keepsake_hammer(c):
