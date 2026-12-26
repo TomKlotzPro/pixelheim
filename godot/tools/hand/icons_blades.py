@@ -54,7 +54,8 @@ def grip(c, s0, s1, wide, ramp, first, turn=3):
 
 
 def form(c, m, ramp, mid, up=1, down=1):
-    """A thing in the round: its upper left edge a tone lighter, its lower right one a tone darker."""
+    """A thing in the round: its upper left edge a tone lighter, its lower right one a tone darker; no pixel by a corner alone."""
+    m = m & (move(m, 1, 0) | move(m, -1, 0) | move(m, 0, 1) | move(m, 0, -1))
     c.fill(m, ramp, mid + up * (m & ~move(m, 1, 1)).astype(int) - down * (m & ~move(m, -1, -1) & move(m, 1, 1)).astype(int))
 
 
@@ -545,8 +546,8 @@ def worn_dagger(c):
     chip(c, (13, 9), (14, 10), (10, 14))
     dots(c, C('cinders', 2), (13, 10), (13, 11), (14, 11), (10, 13), (11, 14), (8, 8), (9, 9), (10, 10))
     bar(c, 31, 34, 9, [C('rust', t) for t in (3, 2, 2, 1)])
-    grip(c, 35, 44, 3, 'tan', 1, 3)
-    pole(c, across((43, -4), (43, 4), (47, 4), (47, -4)), 'rust', 2)
+    grip(c, 35, 44, 2, 'tan', 2, 3)
+    form(c, disc(23.5, 23.5, 2.7), 'rust', 2)
 
 
 def shadow_dagger(c):
@@ -592,12 +593,12 @@ def tidecutter(c):
 
 def stalker_knife(c):
     slant(c, lambda s, d: None if not 5 <= s <= 32 or not 4 - min(3, (s - 5) * .5) <= d <= 7 - max(0, 16 - s) * .2 else C('frost', 5 if d > 5 else 4 if d > 3 else 3))
-    form(c, across((31, 0), (31, 6), (33, 6), (33, 0)), 'gilt', 2)
+    form(c, across((31, 0), (31, 7), (33, 7), (33, 0)), 'gilt', 2)
     slant(c, lambda s, d: C('jet', 1 + (d > 2) + (d > 4)) if 34 <= s <= 46 and 1 <= d <= 6 else None)
-    sheath = across((10, -10), (12, -12), (33, -12), (33, -5), (12, -7))
+    sheath = across((9, -8), (11, -12), (29, -12), (29, -6), (11, -6))
     form(c, sheath, 'cocoa', 2)
-    slant(c, lambda s, d: C('chestnut', 4) if d == -10 and 13 < s < 30 and s % 4 == 0 else None)
-    form(c, across((30, -13), (30, -4), (34, -4), (34, -13)), 'chestnut', 3)
+    slant(c, lambda s, d: C('chestnut', 4) if d == -9 and 13 < s < 26 and s % 4 == 1 else None)
+    form(c, across((26, -13), (26, -5), (30, -5), (30, -13)), 'chestnut', 3)
 
 
 def thursday_billhook(c):
@@ -608,7 +609,7 @@ def thursday_billhook(c):
     c.fill(steel & across((1, 0), (9, -9), (13, -14), (12, -9), (6, 1)), 'linen', 3)
     pole(c, tube([(19, 19), (23, 23), (25, 25)], 1.8, 2.3), 'timber', 3)
     form(c, across((34, -4), (34, 4), (37, 4), (37, -4)), 'moss', 3)
-    dots(c, C('timber', 0), (22, 21), (23, 22), (24, 23), (22, 23), (23, 24))
+    dots(c, C('timber', 1), (21, 20), (22, 21), (23, 22), (24, 23), (22, 23), (23, 24))
 
 
 def war_hammer(c):
