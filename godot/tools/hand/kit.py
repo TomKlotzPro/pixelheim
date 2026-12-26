@@ -118,12 +118,8 @@ PAINTBOX = {
     'oldgold': ['33233a', '64452f', '98703a', 'c49c50', 'e0c684', 'f5ecc4'],
     # what a tent is made of (tents.py): hemp canvas after a few summers
     'canvas':  ['47384f', '6c5a62', '97806f', 'bfa585', 'dcc79d', 'f3e6c1'],
-    # the walls, gates and mouths of the places (places.py): Greyhold's stone, a reef's rock, its silt, the mine's earth, old ice, the kings' stone and their gold
+    # the walls, gates and mouths of the places (places.py), with the rock under the ground above: Greyhold's stone, the kings' gold
     'keep':    ['28243f', '413f5e', '5d5f7d', '7e839b', 'a3a8b5', 'cbcdc8'],
-    'reef':    ['16243f', '1f3f55', '2f6068', '4a857d', '7aac93', 'b9d3ae'],
-    'silt':    ['2f2c4c', '514c68', '78707f', 'a2948f', 'cbbca2', 'eee2bd'],
-    'pit':     ['2b1c36', '4b2f41', '71474a', '996755', 'c28f64', 'e6bf8a'],
-    'regal':   ['1c1736', '302851', '4a3f6e', '6c5f8e', '9688ad', 'c5bace'],
     'crown':   ['55283a', '914d31', 'cd8833', 'f2be4a', 'fde28a', 'fff8cf'],
     # the bosses (bosses.py, bosses_foundry.py)
     'robe':    ['2a1533', '47203f', '692c46', '8a3f4c', 'a85c58', 'c98a74'],
