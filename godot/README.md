@@ -497,7 +497,7 @@ fr.po, and no msgstr has a plain or no-break space where U+202F belongs.
 
 - `scenes/main.tscn` — entry scene; all other nodes are built in code
 - `assets/fonts/` — Alegreya (OFL, cut for the screen by `tools/type_cut.py`) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
-- `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): characters (hero, villagers, bestiary) from [Puny Characters + PunyMonsters](https://merchant-shade.itch.io/16x16-puny-characters) and [Mini World Sprites](https://merchant-shade.itch.io/16x16-mini-world-sprites), the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_art.gd` assigns who wears which sheet; `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
+- `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
 - `assets/ui/opening/` — the opening's paintings and the strip of paper under them, drawn by `tools/opening/`; `opening.json` says how each lies and plays
 - `assets/map/ink.png` — the map screen's stamps (mountains, trees, landmarks, marks), drawn by `tools/map_ink.py`
 - `assets/ui/book/` — the courier's book, the hero's pages: the open book, each class's tree, the climb, the medallions and marks, drawn by `tools/book_art.py`; `book.json` says where each lies. The bestiary's layers (`codex/`, `codex.json`) are `tools/codex_art.py`'s, the big beasts (`beasts/`) `tools/beasts/draw.py`'s
@@ -635,7 +635,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/firebolt.gd` — A foe's shot in flight: a fireborn elite's firebolt (PIX-155), or a shooter's arrow, ball or flame (PIX-410, Reach.shot).
 - `scripts/first_page.gd` — The first page of the courier's book, « This book belongs to… », which hero creation and the saves both are
 - `scripts/fought.gd` — Whoever a foe can fight, the hero and the companion walking with them, and the one way a foe's blow lands on them.
-- `scripts/gait.gd` — How the cast walks (PIX-243): the hero, the villagers, the monsters and the wagon all step through their sheet's walk (PunyArt.WALKS) by the ground they cover, not by the clock, so their feet keep pace with the ground at any speed
+- `scripts/gait.gd` — How the cast walks (PIX-243): the hero, the villagers, the monsters and the wagon all step through their sheet's walk (FigureArt.walk_of) by the ground they cover, not by the clock, so their feet keep pace with the ground at any speed
 - `scripts/game_clock.gd` — The game's own clock (PIX-276): the time the world has lived, counted in its physics ticks, sixty a second.
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
 - `scripts/goods_page.gd` — What the pack and a counter are both made of, as tools/pack_art.py draws them
@@ -707,7 +707,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/play_bridge.gd` — The bridge tools/play.py plays the web build through (PIX-423): an agent's keys in, what the game knows out, one command at a time.
 - `scripts/player.gd` — The action hero, drawn from Shade's Puny sheet for the hero's role (PunyArt, PIX-130)
 - `scripts/postmark.gd` — The courier's book's postmarks (PIX-321)
-- `scripts/puny_art.gd` — Who wears which of Shade's CC0 sheets (assets/puny, PIX-130), and how each sheet family is laid out.
+- `scripts/puny_art.gd` — Which sheet of our own hand draws whom (assets/world/, FigureArt), and what the game asks of a figure whoever it is: its frames, its walk, where its feet stand.
 - `scripts/puny_dungeon.gd` — Shade's Puny Dungeon (assets/puny/dungeon, CC0, PIX-130)
 - `scripts/puny_interior.gd` — The rooms behind the town's doors in Shade's Puny World Medieval Age (PIX-133), the way his sample cottages and smithy are furnished
 - `scripts/puny_props.gd` — What stands on the outdoor ground where a map says so (PIX-137)

@@ -50,7 +50,7 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 			if step["kind"] == "actor":
 				var look := Cutscene.look_of(step)
 				var sheet: String = look["sheet"]
-				assert_true(FigureArt.ours(look) or ResourceLoader.exists(PunyArt.path(sheet)), "%s is drawn" % sheet)
+				assert_not_null(FigureArt.texture(look), "%s is drawn" % sheet)
 				for item: String in Cutscene._story()["five"].get(step.get("worn", ""), {}).values():
 					assert_false(Catalog.item(item).is_empty(), "%s is a thing one wears" % item)
 				assert_true(step.has("at") or step.has("cell") or step.has("path") or (step.has("from") and step.has("to")), "an actor stands, crosses or walks a path")

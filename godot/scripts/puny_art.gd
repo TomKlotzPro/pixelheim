@@ -1,144 +1,10 @@
 class_name PunyArt
 ## areas: combat town title
-## Who wears which of Shade's CC0 sheets (assets/puny, PIX-130), and how each
-## sheet family is laid out. Everyone is drawn at 1x on the 16px grid, so the
-## hero, the villagers and the bestiary finally share one style.
-##
-## Families:
-## - "puny": Puny Characters, 32px cells, 8 direction rows clockwise from down
-##   (down 0, right 2, up 4, left 6), 24 columns of idle/walk/sword/bow/staff/
-##   throw/hurt/death.
-## - "beast": PunyMonsters, 32px cells, 8 rows clockwise like the characters
-##   (down 0, right 2, up 4, left 6: the rat's tail trails left in row 2, the
-##   wolf's fangs bite right); walk 0-5, bite 6-8, hurt 9-11.
-## - "mini": Mini World, 16px cells (32 for dragons), rows down 0 / up 1 /
-##   right 2 / left 3 for walking (the face, and the swing's arc, on the right
-##   in row 2), the attack rows 4 below: the blow drawn back (`windup`, held
-##   while it is told), then the blow itself from its white arc on (`attack`,
-##   played as it lands). Some sheets are laid out apart from the rest
-##   (LAYOUTS).
-## (PIX-243 found the beasts' and Mini World's sides swapped: everything that
-## walked left or right walked backwards. Check a sheet's facing on the art.)
-## - "strip": one row of frames, no directions (the slime).
+## Which sheet of our own hand draws whom (assets/world/, FigureArt), and what
+## the game asks of a figure whoever it is: its frames, its walk, where its
+## feet stand. Everyone is drawn at 1x on the 16px grid.
 
 const DIRS := ["down", "right", "up", "left"]
-## The actions drawn the ways between the four too, where a family draws
-## them (its `between` rows, PIX-293).
-const BETWEEN_ANIMS := ["idle", "walk"]
-const FAMILIES := {
-	"puny": {
-		"frame": 32, "rows": {"down": 0, "right": 2, "up": 4, "left": 6},
-		# The ways between, drawn in the rows between (PIX-293): walked and
-		# stood in, a diagonal and a turn's middle (Gait).
-		"between": {"down_right": 1, "up_right": 3, "up_left": 5, "down_left": 7},
-		"anims": {
-			"idle": [0, 2, 4.0, true], "sword": [4, 4, 14.0, false],
-			"bow": [8, 4, 12.0, false], "staff": [12, 3, 10.0, false],
-			# The throw's arm drawn back to the shoulder, empty-handed: a
-			# flask at the lips (PIX-694).
-			"drink": [15, 2, 5.0, false], "hurt": [18, 3, 12.0, false],
-			"death": [21, 3, 6.0, false],
-		},
-	},
-	"beast": {
-		"frame": 32, "rows": {"down": 0, "right": 2, "up": 4, "left": 6},
-		"anims": {"idle": [0, 2, 3.0, true], "attack": [6, 3, 10.0, false], "hurt": [9, 3, 12.0, false]},
-	},
-	"mini": {
-		"frame": 16, "rows": {"down": 0, "up": 1, "right": 2, "left": 3}, "attack_row_offset": 4,
-		"anims": {"idle": [0, 2, 3.0, true], "windup": [0, 1, 2.5, false], "attack": [1, 3, 10.0, false]},
-	},
-	# The slime's strip: six frames of bounce, its white hit flash at 6 and 9
-	# (never in a loop, or every hop flashes white), and a splat from 9.
-	"strip": {"frame": 32, "anims": {"idle": [0, 3, 5.0, true], "death": [9, 6, 12.0, false]}},
-}
-
-## How each family walks (PIX-243): the columns of one cycle, the frame rate
-## a walk plays at where nothing moves it (a figure walking in place on a
-## screen), and its stride: the ground, in the sheet's pixels, one frame of
-## the walk carries the walker, so in the world the frames step with the
-## ground covered (Gait) and the feet don't skate.
-## - Puny Characters draw two steps (columns 2 and 3) and a breath up
-##   (column 1): Shade's own Mini World walks put that rise between the steps
-##   (stand, rise, step, rise, step), so the hero passes through it too - a
-##   four-beat walk with the body a pixel up as the feet pass, from his frames.
-##   Six pixels a frame is a twelve-pixel step: the hero's 95 px a second is
-##   about 16 frames a second, eight steps (the two-frame walk took six steps
-##   of 16 px, its feet skating a whole cell each).
-## - Mini World's walkers stand in column 0 and walk 1-4 (rise, step, rise,
-##   the other step): the old 0-3 never put the second foot down.
-## - The beasts' six-frame trot and the slime's hop cover 24 px a cycle.
-## `level`: the cycle's rise is the walk's bob, and Reduce motion holds the
-## body level instead (Gait): feet on one line, the head still.
-const WALKS := {
-	"puny": {"cycle": [1, 2, 1, 3], "fps": 12.0, "stride": 6.0, "level": true},
-	"beast": {"cycle": [0, 1, 2, 3, 4, 5], "fps": 10.0, "stride": 4.0, "level": false},
-	"mini": {"cycle": [1, 2, 3, 4], "fps": 8.0, "stride": 4.0, "level": true},
-	"strip": {"cycle": [0, 1, 2, 3, 4, 5], "fps": 10.0, "stride": 4.0, "level": false},
-}
-
-## Mini World's dragons face left in row 2 and right in row 3, the old way
-## round (the head and its red eye lead), and their attacks follow suit: two
-## frames, the head out to bite, then drawn back (its tail's tip from the
-## front a pixel over the cell).
-const _DRAGON := {
-	"walk": [0, 1, 2, 3], "rows": {"down": 0, "up": 1, "left": 2, "right": 3}, "level": false,
-	"windup": [1], "attack": [0, 1], "cells": {"down": {1: [Vector2i(1, 4), Vector2i(0, -1)]}},
-}
-## Casters and archers swing left in their third attack row, right in the
-## fourth (the eye and the bow lead), unlike the blades.
-const _CASTER_ATTACKS := {"down": 4, "up": 5, "left": 6, "right": 7}
-## Sheets Shade laid out apart from their family (PIX-243), by sheet: their own
-## walk cycle, rows and attack rows, `mirror` drawing a direction he didn't as
-## another's row flipped; the columns of its `windup` and `attack`, played in
-## the time its family's take; and `cells`, the attack frames drawn out of
-## their row or past their cell: by direction and column, the cell the body
-## stands in and the pixels drawn past it that way (_add).
-const LAYOUTS := {
-	# Four frames, a step at 1 and 3 between two rises.
-	"mini/Wendigo.png": {"walk": [0, 1, 2, 3], "windup": [0, 1, 2], "attack": [3, 4, 5]},
-	"mini/Yeti.png": {"windup": [0, 1, 2], "attack": [3, 4, 5]},
-	"mini/RedDemon.png": {"windup": [0, 1, 2], "attack": [3, 4, 5]},
-	"mini/ArmouredRedDemon.png": {"windup": [0, 1, 2], "attack": [3, 4, 5]},
-	"mini/PirateGrunt.png": {"windup": [0, 1], "attack": [2, 3, 4]},
-	"mini/PirateCaptain.png": {"windup": [0, 1], "attack": [2, 3]},
-	"mini/ClubGoblin.png": {"attack": [1, 2]},
-	# Its attacks stand in columns, a direction each (down, up, right, left),
-	# three frames down each, the spear thrust out past the cell.
-	"mini/SpearGoblin.png": {
-		"attack": [1, 2],
-		"cells": {
-			"down": {0: [Vector2i(0, 4), Vector2i.ZERO], 1: [Vector2i(0, 6), Vector2i(0, 8)], 2: [Vector2i(0, 8), Vector2i(0, 8)]},
-			"up": {0: [Vector2i(1, 5), Vector2i.ZERO], 1: [Vector2i(1, 7), Vector2i(0, -8)], 2: [Vector2i(1, 9), Vector2i(0, -8)]},
-			"right": {0: [Vector2i(2, 7), Vector2i.ZERO], 1: [Vector2i(2, 8), Vector2i(8, 0)], 2: [Vector2i(2, 9), Vector2i(8, 0)]},
-			"left": {0: [Vector2i(3, 4), Vector2i.ZERO], 1: [Vector2i(3, 5), Vector2i(-8, 0)], 2: [Vector2i(3, 6), Vector2i(-8, 0)]},
-		},
-	},
-	# Side on to the right and left, then front and back.
-	"mini/Mammoth.png": {"walk": [0, 1, 2, 3], "rows": {"right": 0, "left": 1, "down": 2, "up": 3}, "attack": [1, 2]},
-	# Three walking rows (down, up, right) and four of attacks after them.
-	"mini/Minotaur.png": {
-		"walk": [0, 1, 2, 3], "rows": {"down": 0, "up": 1, "right": 2}, "mirror": {"left": "right"},
-		"attack_rows": {"down": 3, "up": 4, "right": 5, "left": 6}, "windup": [0, 1, 2], "attack": [3, 4, 5],
-	},
-	# Stand, rise and two steps.
-	"mini/MagePurple.png": {"walk": [1, 2, 1, 3]},
-	"mini/GiantCrab.png": {"walk": [0, 1, 2], "rows": {"down": 0, "up": 1, "left": 2, "right": 3}},
-	# The whole hop, not cut off at the top of it.
-	"mini/KingSlimeBlue.png": {"walk": [0, 1, 2, 3, 4, 5], "level": false},
-	"mini/RedDragon.png": _DRAGON,
-	"mini/WhiteDragon.png": _DRAGON,
-	"mini/YellowDragon.png": _DRAGON,
-	"mini/Necromancer.png": {"attack_rows": _CASTER_ATTACKS},
-	"mini/BowmanRed.png": {"attack_rows": _CASTER_ATTACKS, "attack": [1, 2]},
-	# Two takes of each swing: down 4-5, up 6-7, right 8-9, left 10-11.
-	"mini/AssasinRed.png": {"attack_rows": {"down": 4, "up": 6, "right": 8, "left": 10}},
-	# From behind, its three-quarter back (PIX-606): Shade's straight back
-	# view is a plain grey hide with no leg, tail or eye, and Old Greymaw at
-	# twice the size, biting a hero north of it, was a featureless slab.
-	"beasts/Gray-Wolf-32x32.png": {"rows": {"down": 0, "right": 2, "up": 3, "left": 6}},
-}
-
 ## How each role strikes with no weapon in hand: blades swing, casters cast,
 ## rangers draw.
 const ROLE_ATTACKS := {
@@ -164,20 +30,6 @@ const PETS := {
 ## Who stands in for a sprite nobody drew.
 const ANYONE := "wat"
 
-
-## Sheets retouched as they load (PIX-393: Tom found the dog didn't match
-## ninth-jedi's farm animals, chunky, flat and outlined in black beside
-## Shade's finer, softly shaded fur): the tones each merges, its own hex to
-## another of its own, and an OUTLINE round every frame (restyle). Wherever
-## the sheet is drawn: the town, a cutscene, a portrait.
-const RESTYLED := {
-	# Its coat's mid into its light, a clean blonde; its two browns as one shade.
-	"beasts/Blonde-Dog-32x32.png": {"dd993a": "f7bd4a", "5b411f": "976523"},
-	# Its yellow and its brown into its orange; its darkest brown the shade.
-	"beasts/Orange-Cat-32x32.png": {"dca93b": "bd7a2a", "8e5b2a": "bd7a2a"},
-}
-## The farm animals' outline, sampled once from ninth-jedi's frames.
-const OUTLINE := Color.BLACK
 
 ## The bestiary by monster id, drawn by our own hand (FigureArt): one sheet a
 ## kind, at the world's 1x. A named one has a sheet of its own (`fighter`),
@@ -219,10 +71,6 @@ const MONSTERS := {
 static var _frames_cache := {}
 
 
-static func path(sheet: String) -> String:
-	return "res://assets/puny/" + sheet
-
-
 ## The hero as dressed: plain clothes under whatever is worn (`worn`: slot ->
 ## item id, HeroArt), and the blow of the weapon in hand (PIX-172), else their
 ## role's own.
@@ -248,7 +96,7 @@ static func tint_of(item: Dictionary, fallback: Color) -> Color:
 	return Color(float(shade[0]), float(shade[1]), float(shade[2]))
 
 
-## A colour's ramp, light to dark, for recolouring Shade's ramps over it.
+## A colour's ramp, light to dark.
 static func _ramp(tint: Color, steps: int) -> Array[Color]:
 	var out: Array[Color] = []
 	for i in steps:
@@ -324,129 +172,29 @@ static func small(spec: Dictionary) -> Dictionary:
 
 
 static func frame_size(spec: Dictionary) -> int:
-	if FigureArt.ours(spec):
-		return FigureArt.cell(spec).x
-	return int(spec.get("frame", FAMILIES[spec["family"]]["frame"]))
+	return FigureArt.cell(spec).x
 
 
-## A spec's whole sheet: ours, or the drawn one's, retouched (RESTYLED).
-static func sheet_texture(spec: Dictionary) -> Texture2D:
-	if FigureArt.ours(spec):
-		return FigureArt.texture(spec)
-	var drawn: Texture2D = load(path(spec["sheet"]))
-	if RESTYLED.has(spec["sheet"]):
-		return ImageTexture.create_from_image(restyle(drawn.get_image(), frame_size(spec), RESTYLED[spec["sheet"]]))
-	return drawn
-
-
-## `image`, a sheet of `size` px frames, retouched (RESTYLED): each opaque
-## tone `merge` names (hex to hex) drawn as the one it maps to, then OUTLINE
-## on every clear pixel beside an opaque one in its own frame, so an outline
-## never spills into the next frame. The sheet keeps its size: its figures
-## must leave their frames' edges clear (test_puny_art). Only each figure
-## and the pixel round it are looked at: once a session, a sheet ~10 ms.
-static func restyle(image: Image, size: int, merge: Dictionary) -> Image:
-	var out := image.duplicate() as Image
-	out.convert(Image.FORMAT_RGBA8)
-	for top in range(0, image.get_height(), size):
-		for left in range(0, image.get_width(), size):
-			var frame := Rect2i(left, top, size, size)
-			var used := image.get_region(frame).get_used_rect()
-			if not used.has_area():
-				continue
-			var near := Rect2i(used.position + frame.position, used.size).grow(1).intersection(frame)
-			for y in range(near.position.y, near.end.y):
-				for x in range(near.position.x, near.end.x):
-					var colour := image.get_pixel(x, y)
-					if colour.a > 0.0:
-						var hex := colour.to_html(false)
-						if merge.has(hex):
-							out.set_pixel(x, y, Color(merge[hex]))
-						continue
-					for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-						if frame.has_point(Vector2i(x, y) + side) and image.get_pixelv(Vector2i(x, y) + side).a > 0.0:
-							out.set_pixel(x, y, OUTLINE)
-							break
-	return out
-
-
-## SpriteFrames with "<anim>_<dir>" animations (or "<anim>" for strips) for a
-## spec; cached per sheet so a pack of twelve shares one set of frames.
+## A spec's "<anim>_<dir>" animations, cut once a sheet: a pack of twelve
+## shares one set of frames.
 static func frames(spec: Dictionary) -> SpriteFrames:
-	var key: String = "%s|%s|%d" % [look_of(spec), spec["family"], frame_size(spec)]
-	if _frames_cache.has(key):
-		return _frames_cache[key]
-	if FigureArt.ours(spec):
-		var drawn := sheet_texture(spec)
-		_frames_cache[key] = FigureArt.cut(drawn, mirrored(drawn), FigureArt.about(spec["sheet"]))
-		return _frames_cache[key]
-	var family: Dictionary = FAMILIES[spec["family"]]
-	var layout: Dictionary = LAYOUTS.get(spec["sheet"], {})
-	var size := frame_size(spec)
-	var texture := sheet_texture(spec)
-	var columns := texture.get_width() / size
-	var sheet := SpriteFrames.new()
-	sheet.remove_animation("default")
-	# Every family's actions as [columns, fps, loop], the walk from WALKS.
-	var anims := {}
-	for anim: String in family["anims"]:
-		var def: Array = family["anims"][anim]
-		var own: Array = layout.get(anim, range(def[0], def[0] + def[1]))
-		anims[anim] = [own, float(def[2]) * own.size() / float(def[1]), def[3]]
-	var walk := walk_of(spec)
-	anims["walk"] = [walk["cycle"], walk["fps"], true]
-	var rows: Dictionary = layout.get("rows", family.get("rows", {}))
-	var mirror: Dictionary = layout.get("mirror", {})
-	for anim: String in anims:
-		var def: Array = anims[anim]
-		var drawn: Array = (def[0] as Array).filter(func(column: int) -> bool: return column < columns)
-		if spec["family"] == "strip":
-			_add(sheet, anim, texture, size, 0, drawn, def[1], def[2])
-			continue
-		for dir: String in DIRS:
-			# A sheet's own attack rows are drawn every way; its other rows
-			# borrow the mirrored side where Shade drew one.
-			var attacks: bool = anim in ["windup", "attack"]
-			var own_attack: bool = attacks and layout.has("attack_rows")
-			var flipped: bool = mirror.has(dir) and not own_attack
-			var row: int = int(rows.get(mirror[dir] if flipped else dir, -1))
-			if own_attack:
-				row = int(layout["attack_rows"].get(dir, -1))
-			elif attacks and row >= 0 and family.has("attack_row_offset"):
-				row += int(family["attack_row_offset"])
-			if row < 0 or (row + 1) * size > texture.get_height():
-				continue
-			_add(sheet, "%s_%s" % [anim, dir], mirrored(texture) if flipped else texture, size, row, drawn, def[1], def[2], flipped, layout.get("cells", {}).get(dir, {}) if attacks else {})
-		# The ways between the four, where the family draws them: only the
-		# walk and the stand (a swing, a hurt, a fall face one of the four).
-		if anim in BETWEEN_ANIMS and not layout.has("rows"):
-			var between: Dictionary = family.get("between", {})
-			for dir: String in between:
-				if (int(between[dir]) + 1) * size <= texture.get_height():
-					_add(sheet, "%s_%s" % [anim, dir], texture, size, int(between[dir]), drawn, def[1], def[2])
-	_frames_cache[key] = sheet
-	return sheet
+	var key := look_of(spec)
+	if not _frames_cache.has(key):
+		var sheet := FigureArt.texture(spec)
+		_frames_cache[key] = FigureArt.cut(sheet, mirrored(sheet), FigureArt.about(spec["sheet"]))
+	return _frames_cache[key]
 
 
-## How `spec`'s sheet walks (WALKS, its LAYOUTS entry over its family's):
-## cycle, fps, stride (at the sheet's 1x, its frame size counted) and level.
+## How `spec` walks: its cycle, fps, stride (the ground a frame carries it,
+## in the sheet's pixels) and level.
 static func walk_of(spec: Dictionary) -> Dictionary:
-	if FigureArt.ours(spec):
-		return FigureArt.walk_of(spec)
-	var walk: Dictionary = WALKS[spec["family"]].duplicate()
-	var layout: Dictionary = LAYOUTS.get(spec["sheet"], {})
-	if layout.has("walk"):
-		walk["cycle"] = layout["walk"]
-	walk["level"] = layout.get("level", walk["level"])
-	# A dragon's 32 px cells in a 16 px family stride twice as far.
-	walk["stride"] = float(walk["stride"]) * frame_size(spec) / float(FAMILIES[spec["family"]]["frame"])
-	return walk
+	return FigureArt.walk_of(spec)
 
 
 static var _flipped := {}
 
 
-## A sheet mirrored left to right, for the directions Shade drew one side of.
+## A sheet mirrored left to right: everyone is drawn going right.
 static func mirrored(texture: Texture2D) -> Texture2D:
 	if not _flipped.has(texture):
 		# A copy: headless, get_image hands back the texture's own image,
@@ -455,26 +203,6 @@ static func mirrored(texture: Texture2D) -> Texture2D:
 		image.flip_x()
 		_flipped[texture] = ImageTexture.create_from_image(image)
 	return _flipped[texture]
-
-
-## One animation from `row`'s `columns`, or from its sheet's own `cells`
-## (LAYOUTS): a frame drawn past its cell has as much clear room on the other
-## side (the atlas's margin), so the body stays where the other frames' is.
-static func _add(sheet: SpriteFrames, anim: String, texture: Texture2D, size: int, row: int, columns: Array, fps: float, loop: bool, flipped := false, cells := {}) -> void:
-	sheet.add_animation(anim)
-	sheet.set_animation_speed(anim, fps)
-	sheet.set_animation_loop(anim, loop)
-	for column: int in columns:
-		var atlas := AtlasTexture.new()
-		atlas.atlas = texture
-		# A mirrored sheet holds column c at the far end.
-		var x: int = texture.get_width() - (column + 1) * size if flipped else column * size
-		atlas.region = Rect2(x, row * size, size, size)
-		if cells.has(column):
-			var past: Vector2i = cells[column][1]
-			atlas.region = Rect2(cells[column][0] * size + past.mini(0), Vector2i(size, size) + past.abs())
-			atlas.margin = Rect2(past.maxi(0), past.abs())
-		sheet.add_frame(anim, atlas)
 
 
 ## How far above the walk's lowest frame each frame of `anim` stands (its
@@ -523,15 +251,12 @@ static func pick(sheet: SpriteFrames, anim: String, dir: String) -> String:
 	return sheet.get_animation_names()[0]
 
 
-## How far to lift a sprite so its feet stand on the node: Shade's figures sit
-## low in their cells (about 3/4 down in 32px cells, at the bottom of 16px ones).
+## How far to lift a sprite so its feet stand on the node.
 static func lift(spec: Dictionary) -> float:
-	if FigureArt.ours(spec):
-		return FigureArt.lift(spec)
-	return -4.0 if frame_size(spec) == 32 else -3.0
+	return FigureArt.lift(spec)
 
 
 ## From a sprite's middle down to its feet, which a squash keeps where they
 ## stand.
 static func feet(spec: Dictionary) -> float:
-	return FigureArt.feet(spec) if FigureArt.ours(spec) else Juice.FEET
+	return FigureArt.feet(spec)

@@ -425,7 +425,7 @@ func update_card() -> void:
 	# Off a foe's label too (PIX-602), but only out of a fight: in one the
 	# foes run about, and the card would be moved about by them.
 	var on_label := world.foes != null and not world.foes.in_fight() and (_foe_labels() + _folk_marked()).any(func(label: Rect2) -> bool: return plate.intersects(label))
-	if on_label or (world.player != null and plate.intersects(hero_on_screen())) or _door_plate().intersects(plate):
+	if on_label or (world.player != null and plate.intersects(hero_on_screen())) or _door_plate().intersects(plate) or _on_the_bar().intersects(plate):
 		_stand_clear(_card)
 
 
@@ -446,6 +446,8 @@ func _card_clear_of() -> Array[Rect2]:
 		taken.append(hero_on_screen())
 	taken.append_array(_foe_labels())
 	taken.append_array(_folk_marked())
+	if _on_the_bar().has_area():
+		taken.append(_on_the_bar())
 	# What lies down under it: a boss's fall says so while its body dissolves.
 	for foe: Enemy in get_tree().get_nodes_in_group("mobs"):
 		if (foe.dying or foe.stood_down) and Bestiary.fights_like_boss(foe.fighter):
@@ -457,6 +459,13 @@ func _card_clear_of() -> Array[Rect2]:
 	if next_rect().has_area():
 		taken.append(next_rect())
 	return taken
+
+
+## The boss on the bar as it stands on the screen, or nothing: Fafnyr lands
+## under his own name, and the card hid his first wind-up.
+func _on_the_bar() -> Rect2:
+	var foe: Enemy = boss_bar.target as Enemy if boss_bar.following() and is_instance_valid(boss_bar.target) else null
+	return to_screen(foe.drawing.figure()) if foe != null and foe.drawing != null else Rect2()
 
 
 ## Where the Next line stands while it shows, or nothing.

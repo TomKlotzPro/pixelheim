@@ -32,7 +32,6 @@ travel story +overworld*: assets/data/gates.json
 dungeon travel +seacave* +shafts* +cellars* +icecave* +vault*: assets/data/depths.json
 dungeon +vault*: assets/puny/dungeon/*
 combat field dungeon gathering +vault*: assets/data/combat.json
-combat town title: assets/puny/characters/* assets/puny/beasts/* assets/puny/mini/*
 trade: assets/data/economy.json
 field combat travel +overworld* +deepwood* +mirefen* +saltmere* +blackiron* +greyhold* +frostgate* +mountain_road*: assets/data/camp_stashes.json
 field travel story +overworld* +saltmere* +greyhold* +deepwood* +frostgate*: assets/data/wayside.json

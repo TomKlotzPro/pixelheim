@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+from functools import partial
 
 import numpy as np
 
@@ -311,18 +312,55 @@ ICE = {'W': C('frostfur', 5), 'b': C('frostfur', 3), 'B': C('frostfur', 2), 'w':
 HANG = ((7, -2, 0), (11, -10, 0), (10.5, -19, 0), (12, -26, 0), (16, -27, 0))
 
 
-def mammoth(clay, away, low=0, rear=0, side=0, roll=0, nod=0, look=0, feet=((0, 0), (0, 0), (0, 0), (0, 0)), trunk=HANG, eye='open', tail=0, puff=0, chips=(), folded=False, fwd=0, over=0):
-    """`rear`: up on its hind legs; `over`: down on its side, its legs towards us or away; `feet`: how far forward and how high, fore right, fore left, hind right, hind left; `trunk`: its bends, held by the head."""
+def bordered(clay, cel, m, v):
+    """A woven rug: a pale band near each end, a dark stripe within it."""
+    p, _ = clay.own(m)
+    f = np.abs(p[..., 0])
+    cel.fill(m & (f > 6.2) & (f < 8.2), 'thatch', 2 + (v > .1).astype(int) + (v > .6))
+    cel.shade(m & (f > 3) & (f < 4.2), -1)
+
+
+RUG = Skin('red', 0, (-.35, .1, .55, .92), group='rug', over=bordered)
+SACK = Skin('plaster', 1, (-.3, .1, .5, .86), group='sack')
+WOOD = Skin('timber', 1, (-.2, .25, .8), group='crate', line=0)
+BATTEN = Skin('timber', 3, (-.2, .4), group='crate', line=0)
+ROPE = Skin('timber', 0, (.1,), group='rope', line=0)
+FELT = Skin('fen', 1, (-.3, .15, .6), group='roll')
+
+
+def packs(clay, back):
+    """What it hauls: a rug on its back, a sack on each flank, a crate and a roll of felt on top."""
+    clay.ball(back.to(-6, 25, 0), (10, 12.4, 13), RUG)
+    for k in (1, -1):
+        clay.ball(back.to(-6, 21.5, 13.4 * k), (5.2, 5.6, 3.6), SACK.like(group='sack%d' % k))
+        clay.limb([back(-6, 26.5, 13.6 * k), back(-6, 29, 13.4 * k)], (1.4, 2.4), SACK.like(group='sack%d' % k))
+        clay.limb([back(-6, 37, 5 * k), back(-6, 33.5, 11.6 * k), back(-6, 27.6, 15 * k)], (.7, .7, .7), ROPE)
+    a, b = (-11, 36.5, -5.5), (0, 46, 5.5)
+    at = lambda f, u, s: back(b[0] if f else a[0], b[1] if u else a[1], b[2] if s else a[2])
+    for side in (((0, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1)), ((0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)), ((0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)),
+                 ((1, 0, 0), (1, 0, 1), (1, 1, 1), (1, 1, 0)), ((0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0))):
+        clay.sheet([at(*c) for c in side], WOOD)
+        for one, two in zip(side, side[1:] + side[:1]):
+            clay.limb([at(*one), at(*two)], (1.1, 1.1), BATTEN, smooth=False)
+    clay.limb([back(-15.4, 37.4, -8), back(-15.4, 38, 0), back(-15.4, 37.4, 8)], (3.1, 3.1, 3.1), FELT)
+
+
+def mammoth(clay, away, low=0, rear=0, side=0, roll=0, nod=0, look=0, feet=((0, 0), (0, 0), (0, 0), (0, 0)), trunk=HANG, eye='open', tail=0, puff=0, chips=(), folded=False, fwd=0, over=0, load=False):
+    """`rear`: up on its hind legs; `over`: down on its side, its legs towards us or away; `feet`: how far forward and how high, fore right, fore left, hind right, hind left; `trunk`: its bends, held by the head; `load`: the traders' old one, under its packs and no snow."""
     root = Joint((-3 + fwd + 5 * over * away, 3.5 * over / 1.4, side + 13 * over / 1.4 - 7)).to(0, 0, 0, roll=-over).to(0, 0, 7)
     back = root.to(-14, 0, 0, pitch=rear).to(14, low, 0, roll=roll)
     for f, u, size, skin in ((-2, 25, (17, 11 + puff, 11 + puff), COAT), (7, 28, (11, 12 + puff, 11), COAT), (-14, 23, (9, 11.5, 10.5), COAT), (-3, 16.5, (17.5, 8, 11.8), SKIRT)):
         clay.ball(back.to(f, u, 0), size, skin)
-    clay.ball(back.to(6, 39 + puff, 0), (8.5, 2.8, 8), SNOWCAP)
-    clay.ball(back.to(-6, 35.4 + puff, 0), (6, 2.2, 6), SNOWCAP)
+    if load:
+        packs(clay, back.to(0, puff, 0))
+    else:
+        clay.ball(back.to(6, 39 + puff, 0), (8.5, 2.8, 8), SNOWCAP)
+        clay.ball(back.to(-6, 35.4 + puff, 0), (6, 2.2, 6), SNOWCAP)
     head = back.to(20, 33, 0, pitch=-nod - rear * .5, yaw=look)
     clay.ball(head, (8.5, 9.5, 8.5), COAT.like(group='head'))
     clay.ball(head.to(-2, 7.5, 0), (6.5, 6, 7), COAT.like(group='head'))
-    clay.ball(head.to(-2.5, 12.4, 0), (6, 2.6, 6.2), SNOWCAP)
+    if not load:
+        clay.ball(head.to(-2.5, 12.4, 0), (6, 2.6, 6.2), SNOWCAP)
     for s, f, u, r in ((-6.4, .5, 0, 2), (-3.4, 3.6, -2.5, 2.2), (0, 4.6, 1, 2.3), (3.4, 3.8, -1, 2.2), (6.6, 1.2, 1.5, 1.9)):
         clay.limb([head(1.5, 12, s * .4), head(4 + f, 7, s * .9), head(4.6 + f, u, s * 1.1)], (1.8, r, .5), LOCK.like(group='lock%d' % (s * 10)))
     for k in (1, -1):
@@ -344,7 +382,7 @@ def mammoth(clay, away, low=0, rear=0, side=0, roll=0, nod=0, look=0, feet=((0, 
         for t in (-3, 0, 3):
             clay.ball(base.to(4.4 - abs(t) * .35, -1.3, t), (1.5, 1.5, 1.3), TUSK.like(group=None))
     clay.limb([back(-22, 27, 0), back(-26, 21, tail), back(-26, 13, tail * 2)], (1.8, 1.3, 2), COAT.like(group='tail'))
-    for f, u, s in ((3, 8, 11), (-6, 8.5, 11.5), (-13, 9.5, 11), (-4, 8, -11), (5, 8, -11)) if over < .3 else ():
+    for f, u, s in ((3, 8, 11), (-6, 8.5, 11.5), (-13, 9.5, 11), (-4, 8, -11), (5, 8, -11)) if over < .3 and not load else ():
         clay.face(back(f, u + abs(low) * .3, s), ICICLE if f % 2 else ICICLE[2:], ICE, near=5)
     for f, u, s, r in chips:
         clay.ball(Joint((f, u, s)), (r, r, r), SNOWCAP.like(rag=None, group=None))
@@ -668,9 +706,6 @@ def plated(ramp, lo, glow=None, hot='flame'):
     return over
 
 
-REDHIDE = Skin('ember', 1, (-.3, .08, .5, .9), grain=scales(5, 4, .2), group='hide')
-REDSAIL = Skin('ember', 1, (-.3, .2, .75), grain=folded, group='sail', line=0)
-REDBONE = Skin('ember', 2, (-.3, .1, .7), group='sail', line=0)
 
 
 def aged(clay, cel, m, v):
@@ -678,9 +713,6 @@ def aged(clay, cel, m, v):
     cel.shade(m & (np.mod(clay.ly, 3.5) < 1), -1)
 
 
-OLDHORN = Skin('ivory', 1, (-.15, .3, .75), group='horn', over=aged)
-GREY = Skin('earth', 2, (-.2, .35, .85), group='head', line=1)
-FROSTED = Skin('ivory', 1, (-.3, .2, .7), group='brow', line=0)
 PINK = Skin('petal', 1, (-.2, .3, .8), group='muzzle', line=0)
 WHITEHIDE = Skin('plaster', 1, (-.35, .02, .42, .82), grain=scales(5, 4, .22), group='hide')
 LILAC = Skin('lilac', 0, (-.6, -.2, .25, .8), grain=folded, group='sail', line=0)
@@ -690,9 +722,6 @@ FROST = Skin('frostfur', 3, (0, .5), group='fire')
 FOLD = [(0, 0, 0), (-6, 7, 4), (3, 14, 5), (-33, 3, 7), (-25, -7, 9), (-11, -9, 9.5), (-8, 0, 5)]
 LOW = ((8, 5, 0), (17, 9, 0), (24, 8, 0))
 STYLE = {
-    'dragon': dict(k=1.0, hide=REDHIDE, belly=('gold', 2), sail=REDSAIL, bone=REDBONE, horn=OLDHORN, spike=Skin('ember', 1, (0, .6), group=None), jaw=Skin('ember', 2, (-.1, .5), group='jaw'), breath=FIRE, head=1.42,
-                   eye={'open': ['.hhhhh.', 'hHHHHHh', 'kkkkkkk', 'kywpyyk', '.kyykk.', '..hh...'], 'wide': ['HHk....', 'hHHkk..', 'kkkhHkk', 'kywpyyk', '.kypyk.', '..kkk..'], 'shut': ['.......', '.hhhhh.', 'hHHHHHh', 'kHHHHHk', '.kkkkk.', '.......']},
-                   key={'k': C('ember', 0), 'h': C('ember', 2), 'H': C('ember', 4), 'y': (C('flame', 2), C('flame', 3)), 'w': (C('flame', 4), C('flame', 4)), 'p': INK}),
     'frost_drake': dict(k=.76, hide=WHITEHIDE, belly=('frostfur', 2), sail=LILAC, bone=LILACBONE, horn=Skin('gold', 1, (-.15, .3, .75), group='horn'), spike=Skin('frostfur', 2, (0, .6), group=None),
                         jaw=Skin('plaster', 2, (-.1, .5), group='jaw'), breath=FROST, head=1.25,
                         eye={'open': ['.kkkk.', 'kbwpbk', 'kbbpbk', '.kkkk.'], 'wide': ['kk....', '.kkkk.', 'kbwpbk', '.kbpk.', '..kk..'], 'shut': ['......', 'hhhhhh', 'kkkkkk', '......']},
@@ -720,10 +749,8 @@ def great_wyrm(kind):
         spine = [chest(*P_(0, 0, 0))] + [chest(*P_(*p)) for p in neck]
         clay.limb(spine, tuple(np.array((9, 7, 5.6, 5)) * z), hide.like(over=throat(st, blaze, fire)) if shown else hide)
         head = Joint(spine[-1], root.r).to(2 * z, 1 * z, 0, pitch=-nod, yaw=look)
-        skull(clay, head, st['head'] * z, hide.like(group='head'), st['jaw'], st['horn'], jaw, away, st['eye'][eye], st['key'], st['breath'], nose=GREY if kind == 'dragon' else PINK,
-              **(dict(old=FROSTED, horns=((-1, 3.2, 2), (-5.5, 5.4, 4.2), (-8.6, 9.4, 5.2), (-8, 13.4, 4.8))) if kind == 'dragon' else {}))
-        if kind == 'frost_drake':
-            clay.face(head(12.5, -3.4, 1), ['bB', 'bB', '.b', '.B'], ICE, near=4)
+        skull(clay, head, st['head'] * z, hide.like(group='head'), st['jaw'], st['horn'], jaw, away, st['eye'][eye], st['key'], st['breath'], nose=PINK)
+        clay.face(head(12.5, -3.4, 1), ['bB', 'bB', '.b', '.B'], ICE, near=4)
         ends = [back(*P_(-21, 19, 0)), root(*P_(-32, 9 - rest, 2 + tail * .4)), root(*P_(-39, 4.2 - rest * 1.5, 10 + tail)), root(*P_(-38, 6 - rest * 3, 20 + tail * 1.6))]
         clay.limb(ends, tuple(np.array((8, 5, 3, 1.3)) * z), hide.like(group='tail'))
         way = np.array(ends[3]) - ends[2]
@@ -736,8 +763,6 @@ def great_wyrm(kind):
         for a, b in ((0, 1), (1, 2), (2, 3)):
             mid = np.array(mix(spine[a], spine[b], .6)) + np.array((-4, 5.2 - a * .5, 0)) * z
             clay.limb([mid, mid + np.array((-2.5, 3.2, 0)) * z], (1.7 * z, .4), st['spike'])
-        if kind == 'dragon' and away:  # a letter he has not noticed
-            clay.face(back(-15, 31, 0), LETTER, {'w': C('ivory', 4), 'c': C('ivory', 2), 'b': C('ivory', 2), 'r': C('red', 2)}, near=8)
         shape = wings or FOLD
         for k in (1, -1):
             wing(clay, back.to(*P_(6, 27, 6.5 * k), yaw=facing(clay, away, show)), k, [np.array(p) * z for p in shape], st['sail'], st['bone'], st['horn'])
@@ -755,15 +780,7 @@ def great_wyrm(kind):
             for t in (-2.4, 0, 2.4):
                 toe = np.array(foot) + np.array((2.6, -.4, t)) * z
                 clay.limb([toe, toe + np.array((2.4, -1, t * .2)) * z], (1.6 * z, .5), st['horn'].like(group=None))
-            if n == 2 and kind == 'dragon':
-                clay.limb([np.array(foot) + (-5, 4, 4), np.array(foot) + (-1, 5, 4.5), np.array(foot) + (2, 4, 3)], (1.8, 1.8, 1.8), SHACKLE)
-                clay.face(np.array(foot) + (-8, .6, 5), LINK, {'s': C('stone', 3), 'S': C('stone', 4), 'd': C('stone', 1)}, near=4, mid=(6, 3))
     return draw
-
-
-LINK = ['..SSSs....', '.SssssSSs.', '.Ss..sS.ss', '.ss..ss..s', '..ssssdsss', '....dddd..']
-LETTER = ['wwwwwwww', 'wbwwwwbw', 'wwbrrbww', 'wwwrrwww', 'cccccccc']
-SHACKLE = Skin('stone', 1, (-.1, .3, .7), group='shackle')
 
 
 def throat(st, blaze, fire):
@@ -779,8 +796,6 @@ def throat(st, blaze, fire):
 
 
 def wyrm_pose(kind):
-    big = kind == 'dragon'
-
     def pose(anim, i):
         if anim == 'idle':
             s = (0, 1, 0, -1)[i]
@@ -794,7 +809,7 @@ def wyrm_pose(kind):
             return dict(low=(0, -2, .4)[i % 3], roll=.05 * np.sin(go), nod=(.05, .16, .08)[i % 3], tail=6 * c, neck=((8, 5, 0), (17, 9 - (0, 1.5, 0)[i % 3], c), (24, 8 - (0, 2.5, .5)[i % 3], 1.5 * c)),
                         feet=(step(0), step(np.pi), step(np.pi * 1.35), step(np.pi * .35)))
         coil = ((1, 9, 0), (-1, 17, 0), (3, 23, 0))
-        size = 1.15 if big else 1.1
+        size = 1.1
         if anim == 'windup':
             return [dict(low=-2, neck=((6, 8, 0), (11, 14, 0), (18, 16, 0)), wings=between(FOLD, spread(.9, 1.1, size), .45), show=.3, puff=.8, eye='wide', tail=3, blaze=0),
                     dict(rear=.12, neck=coil, wings=spread(.6, .95, size), show=.85, puff=1.8, eye='wide', tail=5, nod=-.05, jaw=.3, blaze=1, feet=((-1, 0), (-1, 0), (1, 0), (1, 0)), fwd=-3),
@@ -817,10 +832,13 @@ def wyrm_pose(kind):
 KINDS = {'golem': (golem, golem_pose, (80, 80), (39, 66), (.98, -.9), [18, 24, 46, 46]),
          'yeti': (yeti, yeti_pose, (80, 80), (38, 66), (.95, -.9), [18, 30, 42, 40]),
          'frost_mammoth': (mammoth, mammoth_pose, (80, 80), (37, 63), (.62, -.6), [11, 23, 54, 46]),
+         'pack_mammoth': (partial(mammoth, load=True), mammoth_pose, (80, 80), (37, 63), (.62, -.6), [11, 23, 54, 46]),
          'wendigo': (wendigo, wendigo_pose, (80, 80), (39, 66), (1.12, -1.05), [27, 28, 28, 38]),
          'wyvern': (wyvern, wyvern_pose, (96, 96), (50, 82), (.85, -.8), [32, 38, 36, 28]),
-         'frost_drake': (great_wyrm('frost_drake'), wyrm_pose('frost_drake'), (96, 80), (50, 63), (.62, -.6), [28, 32, 50, 37]),
-         'dragon': (great_wyrm('dragon'), wyrm_pose('dragon'), (112, 96), (58, 78), (.62, -.6), [26, 38, 72, 48])}
+         'frost_drake': (great_wyrm('frost_drake'), wyrm_pose('frost_drake'), (96, 80), (50, 63), (.62, -.6), [28, 32, 50, 37])}
+
+
+HAULS = {'pack_mammoth': 2}  # stands and walks, and never fights: how many of COLUMNS it has
 
 
 def sheet(kind):
@@ -828,7 +846,7 @@ def sheet(kind):
     rows = []
     for away, yaw in enumerate(yaws):
         row = []
-        for anim, n, _ in COLUMNS:
+        for anim, n, _ in COLUMNS[:HAULS.get(kind)]:
             for i in range(n):
                 clay = Clay(w, h, foot, yaw)
                 paint(clay, away, **pose(anim, i))
@@ -847,7 +865,7 @@ def told():
         at += n
     for name, (_, pose, cell, _, _, body) in KINDS.items():
         ground = [cell[0] // 2, 68 if cell[1] == 80 else 84]
-        about[name] = {'cell': cell, 'foot': ground, 'rows': ['towards', 'away'], 'columns': columns, 'body': body, 'lift': 0, 'lit': True}
+        about[name] = {'cell': cell, 'foot': ground, 'rows': ['towards', 'away'], 'columns': dict(list(columns.items())[:HAULS.get(name)]), 'body': body, 'lift': 0, 'lit': True}
         if name == 'wyvern':  # how high its claws are over its shadow, a frame at a time
             high = lambda p: max(0, round(.94 * (17 + p.get('up', 0) - p.get('down', 0))))
             about[name]['lift'] = {anim: [high(pose(anim, i)) for i in range(n)] for anim, n, _ in COLUMNS}

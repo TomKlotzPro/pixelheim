@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi15mb1qgqkil"
-path="res://.godot/imported/FarmerRed.png-922a31fc94a638511e401f65d071e2bf.ctex"
+uid="uid://5k881g3mekrq"
+path="res://.godot/imported/pack_mammoth.png-e36606abc6fc57fb61af9dd37f63ce56.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/puny/mini/FarmerRed.png"
-dest_files=["res://.godot/imported/FarmerRed.png-922a31fc94a638511e401f65d071e2bf.ctex"]
+source_file="res://assets/world/great/pack_mammoth.png"
+dest_files=["res://.godot/imported/pack_mammoth.png-e36606abc6fc57fb61af9dd37f63ce56.ctex"]
 
 [params]
 

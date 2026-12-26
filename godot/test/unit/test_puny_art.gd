@@ -1,5 +1,5 @@
 extends GutTest
-## Everyone on screen has a Puny sheet (PIX-130): every role, every villager the
+## Everyone on screen has a sheet (PIX-130): every role, every villager the
 ## web game names, every species in the bestiary, with the animations the
 ## scene scripts ask for in all four directions.
 
@@ -7,11 +7,8 @@ const DIRS := ["down", "right", "up", "left"]
 
 
 func _assert_walks_everywhere(spec: Dictionary, who: String) -> void:
-	assert_true(FigureArt.ours(spec) or ResourceLoader.exists(PunyArt.path(spec["sheet"])), "%s: missing %s" % [who, spec["sheet"]])
+	assert_not_null(FigureArt.texture(spec), "%s: missing %s" % [who, spec["sheet"]])
 	var frames := PunyArt.frames(spec)
-	if spec["family"] == "strip":
-		assert_true(frames.has_animation("walk"), "%s: no walk" % who)
-		return
 	for dir in DIRS:
 		assert_true(frames.has_animation("walk_" + dir), "%s: no walk_%s" % [who, dir])
 		assert_gt(frames.get_frame_count("walk_" + dir), 1, "%s: walk_%s doesn't move" % [who, dir])
@@ -59,8 +56,7 @@ func test_frames_are_shared_per_sheet() -> void:
 	assert_same(PunyArt.frames(PunyArt.monster("skeleton")), PunyArt.frames(PunyArt.monster("skeleton")))
 
 
-## No loop holds a sheet's white hit flash (Slime.png keeps one in its strip
-## at frame 6): walking monsters never blink white.
+## No loop holds a white frame: walking monsters never blink.
 func test_no_loop_flashes_white() -> void:
 	for monster_id: String in PunyArt.MONSTERS:
 		var frames := PunyArt.frames(PunyArt.monster(monster_id))
@@ -276,31 +272,6 @@ func test_everyone_walks_their_own_way() -> void:
 		assert_gt(_unlike(frames.get_frame_texture("walk_up", 0).get_image(), frames.get_frame_texture("walk_down", 0).get_image()), 20, "%s: its back" % id)
 
 
-## PIX-393: the retouch on two 4 px frames side by side, a light, a mid and
-## a shade in the first, the shade on its right edge; the second clear.
-func test_restyle_outlines_clear_pixels_and_merges_tones() -> void:
-	var image := Image.create(8, 4, false, Image.FORMAT_RGBA8)
-	image.set_pixel(1, 1, Color("f7bd4a"))
-	image.set_pixel(2, 1, Color("dd993a"))
-	image.set_pixel(3, 1, Color("976523"))
-	var out := PunyArt.restyle(image, 4, {"dd993a": "f7bd4a"})
-	assert_eq(out.get_size(), image.get_size(), "the frames keep their size")
-	assert_eq(_tones(image), 3, "three tones drawn")
-	assert_eq(_tones(out), 2, "the mid merged into the light")
-	assert_eq(out.get_pixel(2, 1), Color("f7bd4a"), "drawn as the light")
-	var frame := Rect2i(0, 0, 4, 4)
-	for y in 4:
-		for x in 8:
-			var opaque := image.get_pixel(x, y).a > 0.0
-			var beside := false
-			for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				var by := Vector2i(x, y) + side
-				beside = beside or (frame.has_point(Vector2i(x, y)) and frame.has_point(by) and image.get_pixelv(by).a > 0.0)
-			var outlined := out.get_pixel(x, y) == PunyArt.OUTLINE
-			assert_eq(outlined, not opaque and beside, "(%d, %d): outlined only clear beside the figure" % [x, y])
-	assert_eq(out.get_pixel(4, 1).a, 0.0, "never spilling into the next frame")
-
-
 ## The town's dog and cat beside the farm animals (PIX-393): of one hand, so
 ## a pixel of theirs is a pixel of the cow's, they stand on one ground line,
 ## and each picture is clear of its cell's edges: the rim's light has room.
@@ -315,14 +286,3 @@ func test_the_dog_and_cat_match_the_farm_animals() -> void:
 			for i in frames.get_frame_count(anim):
 				var image := frames.get_frame_texture(anim, i).get_image()
 				assert_true(Rect2i(Vector2i.ZERO, image.get_size()).encloses(image.get_used_rect().grow(1)), "%s %s frame %d: room round it" % [id, anim, i])
-
-
-## How many opaque colours `image` draws, its outline aside.
-func _tones(image: Image) -> int:
-	var seen := {}
-	for y in image.get_height():
-		for x in image.get_width():
-			var colour := image.get_pixel(x, y)
-			if colour.a > 0.0 and colour != PunyArt.OUTLINE:
-				seen[colour] = true
-	return seen.size()

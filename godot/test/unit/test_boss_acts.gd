@@ -113,6 +113,9 @@ class StubFoes extends Foes:
 	func on_enemy_noticed(_foe: Node) -> void:
 		pass
 
+	func on_enemy_died(_foe: Node) -> void:
+		pass
+
 	func spawn_enemy(_species: String, _cell: Vector2i, _region := "", _spawn_id := "", _elite := false, _wild := true, _home := Vector2i(-1, -1), _lift := 0, _held := {}) -> Node:
 		called += 1
 		var one := Called.new()
@@ -817,3 +820,38 @@ func test_a_charge_that_meets_a_column_lays_rimefang_out() -> void:
 		assert_eq(foe.ailments.is_stunned(), not stays, "dazed for a breath")
 		assert_eq(int(foe.fighter["hp"]), whole if stays else whole - ceili(BlackIce.slam(hall, whole) / 2.0))
 		assert_lt(foe.position.x, 32 * TILE, "it never stands in the column")
+
+
+## The bar says its name, so its head does not say it again; and a head that
+## would stand behind the bar has the view look up to it.
+func test_the_bar_alone_says_its_name_and_the_view_looks_up_to_its_head() -> void:
+	var foe := _named("hollowmother")
+	foe.hunting = true
+	var bar: BossBar = add_child_autofree(BossBarScript.new())
+	bar.follow(foe)
+	bar._process(0.1)
+	assert_false(foe.drawing.name_plate.visible, "said by the bar")
+	var rig := _world.camera_rig
+	_world.hud = autofree(Hud.new())
+	_world.hud.boss_bar = bar
+	rig.world = _world
+	rig.camera.zoom = Vector2.ONE * CameraRig.ZOOM
+	foe.position = HERO + Vector2(0, 2) * TILE
+	assert_eq(rig._head_room(), 0.0, "below the hero: its head is well in the view")
+	foe.position = HERO + Vector2(0, -8) * TILE
+	assert_eq(rig._head_room(), CameraRig.LOOK_UP, "far above: up, and no further")
+	foe.hunting = false
+	bar._process(0.1)
+	assert_true(foe.drawing.name_plate.visible, "given up, it has its name again")
+
+
+## One already down marks nothing: what it was telling pulsed on round its
+## body, and flashed as if it had struck.
+func test_a_fallen_foes_marks_leave_the_ground_with_it() -> void:
+	var foe := _named("mossback")
+	assert_true(_tell(foe, Hunts.named("mossback")["move"]))
+	var marks := _brain(foe).marks.duplicate()
+	assert_false(marks.is_empty(), "told on the ground")
+	foe._die()
+	for mark: Node in marks:
+		assert_true(mark.is_queued_for_deletion(), "gone as it falls")

@@ -545,7 +545,7 @@ func _weigh() -> void:
 	limelight.range_item_cull_mask = Lights.OWN
 	foe.sprite.light_mask |= Lights.OWN
 	foe.add_child(limelight)
-	if FigureArt.ours(foe.art) and FigureArt.about(foe.art["sheet"]).has("lamp"):
+	if FigureArt.about(foe.art["sheet"]).has("lamp"):
 		lamp = Lights.make(Vector2.ZERO, LAMP_REACH, Color.WHITE, 0.0, true)
 		foe.sprite.add_child(lamp)
 		foe.sprite.frame_changed.connect(_carry_lamp)

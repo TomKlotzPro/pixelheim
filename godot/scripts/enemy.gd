@@ -1788,6 +1788,10 @@ func _die() -> void:
 	if trick != null and trick.falls():
 		return
 	dying = true
+	# Its marks leave the ground with it: they pulsed on, and flashed as they
+	# would have struck, round one already down.
+	if brain != null:
+		brain.interrupt()
 	if trick != null:
 		trick.died()
 	world.foes.on_enemy_died(self)

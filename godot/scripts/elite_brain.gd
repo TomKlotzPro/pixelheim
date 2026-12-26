@@ -548,7 +548,7 @@ func _set_guard(on: bool) -> void:
 
 ## Stands still and glows for the tell, then does `then`.
 func _flash(move: Dictionary, then: Callable) -> void:
-	var calls := String(move["move"]) == "howl"
+	var calls := String(move.get("move", "")) == "howl"
 	enemy.begin_cast()
 	enemy.draw_back_at("roar" if calls else "windup")
 	telling = String(move.get("move", ""))

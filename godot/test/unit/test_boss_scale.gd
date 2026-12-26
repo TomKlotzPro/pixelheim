@@ -246,3 +246,18 @@ func test_a_bosses_glow_is_its_own_colour() -> void:
 	var rimefang := EnemyDrawing.aura_color(Hunts.fighter("rimefang"))
 	assert_gt(rimefang.b, rimefang.r, "Rimefang's ice")
 	assert_eq(EnemyDrawing.aura_color(Bells.fafnyr()), Lights.FIRE, "Fafnyr's fire")
+
+
+## The Hollow King's lamp hangs dark while he rests and is lit as he lifts it:
+## its light goes with the picture. In a second half every fire burns higher.
+func test_a_lamp_lights_what_stands_by_it_while_it_is_drawn_lit() -> void:
+	var king := _foe(Hunts.fighter("hollow_king"))
+	var lamp: PointLight2D = king.drawing.lamp
+	king.sprite.play("idle_down")
+	assert_true(lamp.get_meta("unlit"), "dark while he rests")
+	king.sprite.play("windup_down")
+	king.sprite.frame = 2
+	assert_false(lamp.get_meta("unlit"), "lit as he lifts it")
+	var energy: float = lamp.get_meta("energy")
+	king.drawing.burn(1.4)
+	assert_almost_eq(float(lamp.get_meta("energy")), energy * 1.4, 0.001, "higher in his second half")

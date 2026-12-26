@@ -2,7 +2,7 @@ class_name Gait
 extends RefCounted
 ## areas: combat town title
 ## How the cast walks (PIX-243): the hero, the villagers, the monsters and the
-## wagon all step through their sheet's walk (PunyArt.WALKS) by the ground they
+## wagon all step through their sheet's walk (FigureArt.walk_of) by the ground they
 ## cover, not by the clock, so their feet keep pace with the ground at any
 ## speed - a wolf ambling home steps slowly, the same wolf on the hunt quickly,
 ## a hero against a wall barely. The cycle carries on through a turn instead
@@ -50,7 +50,7 @@ var sprite: AnimatedSprite2D
 ## Ground per frame of the walk, in the world's pixels (the sheet's stride at
 ## the sprite's size).
 var stride := 6.0
-## Whether Reduce motion holds this walk level (PunyArt.WALKS' `level`).
+## Whether Reduce motion holds this walk level (FigureArt.walk_of's `level`).
 var level := false
 var walking := false
 ## Where in the cycle the walker is, in frames.
