@@ -75,7 +75,13 @@ jobs:
       - name: Import assets
         run: godot --headless --path godot --import
 
+      # The pull requests run them a dozen files to a Godot (gut.sh): what one
+      # file leaves to another further on shows here, before the lone runs.
+      - name: Every GUT file in one Godot
+        run: J=1 AT_ONCE=1000 bash godot/tools/gut.sh
+
       - name: Every GUT file alone
+        if: success() || failure()
         run: |
           mkdir -p results
           failed=0
