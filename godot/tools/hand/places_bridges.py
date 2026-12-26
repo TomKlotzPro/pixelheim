@@ -20,12 +20,12 @@ def planking(across, first, last, kind=0):
             n.rect(x, y0, x + wide - 2, y1, C(ramp, t + 1)); n.rect(x + 1, y0 + 1, x + wide - 2, y1 - 1, C(ramp, min(5, t + 1 + (t < 3))))
             y = int(g.integers(11, 13)); n.rect(x + 1, y, x + 1, y + 2, C(ramp, t - 1))
         for y in (2, 13):                                     # tied down, each on its own
-            n.rect(x, y, x + wide - 2, y, C(HEMP, 4 if y < 8 else 3)); n.rect(x, y + 1, x + wide - 2, y + 1, C(HEMP, 1))
+            n.rect(x, y, x + wide - 2, y, C(HEMP, 5)); n.rect(x, y + 1, x + wide - 2, y + 1, C(HEMP, 3))
         x += wide
     if kind:                                                  # the third has lost its end
         for x, y in ((8, 11), (9, 12), (10, 10)):
             n.c[y:, x] = -1
-        n.c[13:15, 8:11] = C(HEMP, 3); n.c[14, 8:11] = C(HEMP, 1)
+        n.c[13, 8:11] = C(HEMP, 5); n.c[14, 8:11] = C(HEMP, 3)
     if first or last:                                         # where it comes to land: stones, let in the bank
         for on, x in ((first, 0), (last, 13)):
             if on:
@@ -46,26 +46,41 @@ def stake(n, x, y0, y1):
     n.rect(x, y0 + 2, x + 2, y0 + 2, C(HEMP, 5)); n.rect(x, y0 + 3, x + 2, y0 + 3, C(HEMP, 2)); n.rect(x, y0 + 4, x + 2, y0 + 4, C(HEMP, 4))
 
 
-def rope_across(last):
-    """The rail of a bridge one crosses west to east, a cell of it: a post on its west side, one slack rope to the next. It stands on
-    the cell's near edge, and again on its far one."""
-    c = Cel(30, 20)
-    lay(c, lambda q: rope(q, slack(3, 5, 19, 5, 5), 2, 4))
-    for x in (2, 18)[:1 + last]:
-        lay(c, stake, x, 3, 13)
-    n = Cel(20 + last * 3, 16)
-    n.c[1:-1, 1:-1] = c.c[1:15, 1:n.w - 1]
+def rope_across(west, east):
+    """The rail of a bridge one crosses west to east, a cell of it: one slack rope from the post at its `west` end to the one at its
+    `east` end, low between them, a cord down to the boards. It stands on the cell's near edge, and again on its far one."""
+    c = Cel(26, 20)
+    u = (np.arange(3, 21) - 3) / 16
+    if west and east:
+        y = 5 + 5 * np.sin(np.clip(u, 0, 1) * np.pi)
+    else:
+        y = np.full(18, 9.) - (4 * (1 - u) ** 2 if west else 4 * np.clip(u, 0, 1) ** 2 if east else 0)
+    lay(c, lambda q: rope(q, [(x + 3, int(round(v))) for x, v in enumerate(y)], 2, 4))
+    low = int(np.nonzero(c.a[:, 11])[0].max()) + 1
+    c.rect(11, low, 11, 14, C(HEMP, 3))
+    for there, x in ((west, 2), (east, 18)):
+        if there:
+            lay(c, stake, x, 3, 13)
+    c.c[:, :0 if west else 3] = -1; c.c[:, 22 if east else 19:] = -1
+    n = Cel(23, 16)
+    n.c[1:-1, 1:-1] = c.c[1:15, 1:22]
     return n, dict(foot=[11, 14], cells=[1, 1])
 
 
-def rope_along():
-    """The same beside a bridge one crosses north to south: a post at the cell's far edge, its rope coming towards us."""
-    c = Cel(9, 30)
-    lay(c, lambda q: rope(q, [(3 + (7 < y < 19), y) for y in range(5, 24)], 2, 4))
-    lay(c, stake, 3, 3, 13)
-    n = Cel(8, 23)
-    n.c[1:-1, 1:-1] = c.c[1:22, 1:7]
-    return n, dict(foot=[4, 14], cells=[1, 1])
+def rope_along(north, south):
+    """The same beside a bridge one crosses north to south, 9 to its left and 9 to its right: a post at the cell's far edge, or its near
+    one, or none. Its foot is the cell's."""
+    c, g = Cel(11, 34), 29
+    lay(c, lambda q: rope(q, [(4, y) for y in range(g - 23 if north else g - 21, g - 8 if south else g - 3)], 2, 4))
+    for there, y in ((north, g - 15), (south, g)):
+        if there:
+            lay(c, stake, 3, y - 10, y - 1)
+    c.c[:0 if north else g - 20] = -1
+    if not south:
+        c.c[g - 4:] = -1
+    n = Cel(9, 32)
+    n.c[1:-1, 1:-1] = c.c[1:31, 1:8]
+    return n, dict(foot=[4, g], cells=[1, 1])
 
 
 def pieces():
@@ -74,7 +89,8 @@ def pieces():
         out['bridge_' + name] = planking(across, first, last)
         out['jetty_' + name] = deck(bool(across), bool(first) and not last, False, True)
     out.update(bridge_x_b=planking(1, 0, 0, 1), bridge_y_b=planking(0, 0, 0, 1))
-    for name, last in (('x_w', 0), ('x', 0), ('x_e', 1), ('x_one', 1)):
-        out['bridge_rope_' + name] = rope_across(last)
-    out['bridge_rope_y'] = rope_along()
+    for name, first, last in (('_w', 1, 0), ('', 0, 0), ('_e', 0, 1), ('_one', 1, 1)):
+        out['bridge_rope_x' + name] = rope_across(first, last)
+    for name, first, last in (('_n', 1, 0), ('', 0, 0), ('_s', 0, 1), ('_one', 1, 1)):
+        out['bridge_rope_y' + name] = rope_along(first, last)
     return out

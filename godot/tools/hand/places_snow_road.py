@@ -1,6 +1,6 @@
 """The pass and the old road: what winter leaves standing, and what people leave behind."""
 from places_matter import *
-from places_ways import crust, tuft
+from places_ways import crust
 import trees
 import places_walls as walls
 
@@ -33,12 +33,14 @@ def sledge():
     g = 41
 
     def runner(n, dx, dy, t):
-        pts = [(5 + dx, g - 3 + dy), (8 + dx, g - 1 + dy), (38 + dx, g - 1 + dy)] + [(38 + dx + 9 * np.sin(a), g - 1 + dy - 9 * (1 - np.cos(a))) for a in np.linspace(.2, 1.8, 9)]
-        m = rod(n, pts, 1.2, 'cocoa', t)
-        n.fill(m & ~move(m, 0, -1) & (xx < 44 + dx), 'blackiron', t)
+        pts = [(5 + dx, g - 3 + dy), (8 + dx, g - 1 + dy), (39 + dx, g - 1 + dy)]
+        if t > 1:                                             # its nose, bent over steam by somebody who knew how
+            pts += [(39 + 9 * np.sin(a), g - 1 - 9 * (1 - np.cos(a))) for a in np.linspace(.15, 2.5, 14)]
+        m = rod(n, pts, 1.1, 'cocoa', t)
+        n.fill(m & ~move(m, 0, -1) & (yy > g - 3) & (xx < 43 + dx), 'blackiron', t)
         for x in (11, 22, 33):
             post(n, x + dx, g - 9 + dy, g - 3 + dy, (t, t - 2), 'cocoa')
-    lay(c, runner, 4, -4, 2); lay(c, runner, 0, 0, 3)
+    lay(c, runner, 3, -3, 1); lay(c, runner, 0, 0, 3)
     lay(c, lambda n: (plank(n, 4, g - 11, 40, g - 9, 3, 'cocoa'), [n.rect(x, g - 11, x, g - 9, C('cocoa', 1)) for x in (12, 21, 32)]))
 
     def load(n):                                              # under a sheet, lashed, and snowed on since the last halt
@@ -54,7 +56,6 @@ def sledge():
         capped(n, m, 4, 6)
     lay(c, load)
     lay(c, lambda n: n.map(31, g - 22, SACK, key(hide='..cba') | {'h': C(HEMP, 4), 'H': C(HEMP, 2), 'R': C('wine', 2), 'r': C('wine', 3)}))
-    lay(c, lambda n: rope(n, slack(47, g - 10, 55, g - 1, 2), 1, 4))
     c.c[g + 1:] = -1
     return stand(c, 23, [2, 1], soil='snow')
 
@@ -73,14 +74,14 @@ def snowman():
         q = np.hypot((xx - cx) / rx + .42, (yy - cy) / ry + .5) + n
         c.fill(m, 'snow', np.select([q < .55, q < 1, q < 1.32], tones[:3], tones[3]))
         return m
-    for pts in (((14, 32), (6, 28)), ((9, 29), (5, 32)), ((8, 29), (5, 24))):
+    for pts in (((19, 33), (7, 28)), ((11, 30), (6, 33)), ((9, 29), (6, 24))):
         c.line(*pts[0], *pts[1], C('cocoa', 2))
     mass(24, g - 5, 14, 8.5, 1); mass(34, g - 1, 9, 4, 2); mass(16, g - 1, 8, 3.4, 9)
     mass(25.5, g - 17, 8.4, 7.6, 3)
     c.c[g - 21:g - 14, 33:] = np.where(np.hypot((xx - 35) / 3.4, (yy - g + 18) / 4)[g - 21:g - 14, 33:] < 1, -1, c.c[g - 21:g - 14, 33:])
     c.shade((np.hypot((xx - 27) / 7, (yy - g + 23) / 2.4) < 1) & c.a, -1)
     mass(28.5, g - 28, 6, 5.6, 4)
-    for x, y in ((25, g - 30), (31, g - 27), (24, g - 17), (25, g - 11)):   # coal: one eye is on its way down
+    for x, y in ((25, g - 31), (31, g - 30), (24, g - 17), (25, g - 11)):   # coal, what is left of it
         c.rect(x, y, x + 1, y + 1, INK); c.dot(x, y, C('blackiron', 3))
     c.map(28, g - 28, ['oo...', 'xoOo.', '..xoO', '...xx'], {'O': C('hair', 3), 'o': C('hair', 2), 'x': C('hair', 1)})
     q = Cel(c.w, c.h)                                         # a scarf that was blue
@@ -112,9 +113,9 @@ def ice_block():
         n.fill(front & ((yy == top) | (xx == x0)), 'ice', 5); n.fill(front & (yy >= foot - 1), 'ice', 1); n.fill(front & (xx == x1), 'ice', 4)
         n.dot(x0, top, C('ice', 3)); n.dot(x1, foot - 4, C('ice', 2)); n.dot(x1, foot - 5, C('ice', 2))
     lay(c, block, 8, 28, 18, g, 6, 6, 3)
-    letter = poly(c.h, c.w, [(14, 28), (22, 25), (24, 30), (16, 33)])
-    c.fill(letter, 'ice', 4); c.shade(letter & ~move(letter, 0, -1), -2); c.line(14, 28, 20, 29, C('ice', 2)); c.line(20, 29, 22, 25, C('ice', 2))
-    for pts in (((23, 18), (22, 23)), ((22, 23), (25, 28)), ((25, 28), (24, 32))):   # a crack, and the air it let in
+    letter = poly(c.h, c.w, [(12, 28), (20, 26), (21, 31), (13, 33)])
+    c.fill(letter, 'ice', 4); c.shade(letter & ~move(letter, 0, -1), -2); c.line(12, 28, 17, 30, C('ice', 2)); c.line(17, 30, 20, 26, C('ice', 2))
+    for pts in (((25, 18), (24, 22)), ((24, 22), (26, 26)), ((26, 26), (25, 33))):   # a crack, and the air it let in
         c.line(*pts[0], *pts[1], C('ice', 5))
     for x, y in ((11, 24), (11, 27), (12, 35), (18, 36)):
         c.rect(x, y, x, y + 1, C('ice', 4))
@@ -146,69 +147,96 @@ def cairn():
 
 def ski_rack():
     """Three pairs and a half. There is a story about the half."""
-    c, yy, xx = canvas(54, 60)
-    g = 52
-    for x in (6, 42):
-        lay(c, lambda n: (post(n, x, 20, g, (4, 3, 1), GREY), n.rect(x, 19, x + 1, 19, C(GREY, 5))))
-    lay(c, lambda n: plank(n, 4, 27, 47, 29, 3, 'cocoa'))
+    c, yy, xx = canvas(60, 62)
+    g = 54
+    for x in (5, 49):
+        lay(c, lambda n: (post(n, x, 24, g, (4, 3, 1), GREY), n.rect(x, 23, x + 1, 23, C(GREY, 5))))
+    lay(c, lambda n: plank(n, 3, 31, 54, 33, 3, 'cocoa'))
 
-    def ski(n, x, top, lean, ramp, t, tip=None, snapped=False):
+    def pair(n, x, top, lean, ramp, t, tip=None):
+        """Strapped sole to sole and seen from their edge: they bow apart at the waist, and their tips part."""
         for y in range(top, g + 1):
-            a = x + round(lean * (g - y) / (g - top))
-            wide = 2 if y > top + 2 or snapped else 1 if y > top else 0
-            n.rect(a + (wide < 2), y, a + (2 if wide == 2 else 1), y, C(ramp, t)); n.dot(a + (wide < 2), y, C(ramp, t + 1))
-            if wide == 2:
-                n.dot(a + 2, y, C(ramp, t - 2))
-            if tip and y < top + 8:
-                n.rect(a + (wide < 2), y, a + (2 if wide == 2 else 1), y, C(tip, 2)); n.dot(a + (wide < 2), y, C(tip, 3))
-        if snapped:
-            n.c[top:top + 2, x + round(lean) + 1:x + round(lean) + 3] = -1; n.c[top, x + round(lean)] = -1; n.dot(x + round(lean), top + 1, C(ramp, 4))
-        a = x + round(lean * (g - 41) / (g - top))
-        n.rect(a, 40, a + 2, 43, C('cocoa', 1)); n.rect(a, 40, a + 2, 40, C('cocoa', 3))
-    for x, top, lean, ramp, t, tip, snapped in ((10, 9, 1, 'umber', 3, 'wine', False), (14, 8, -1, 'umber', 3, 'wine', False), (20, 5, 2, 'hide', 4, None, False), (24, 6, 1, 'hide', 4, None, False),
-                                                (30, 12, -2, GREY, 3, None, False), (33, 11, 0, GREY, 3, None, False), (38, 25, -1, 'umber', 2, None, True)):
-        lay(c, ski, x, top, lean, ramp, t, tip, snapped)
-    lay(c, lambda n: plank(n, 4, 34, 47, 36, 3, 'cocoa'))
-    for x in (6, 42):
-        lay(c, lambda n: (n.rect(x - 1, 33, x + 3, 33, C(HEMP, 5)), n.rect(x - 1, 34, x + 3, 34, C(HEMP, 2)), n.rect(x - 1, 35, x + 3, 35, C(HEMP, 4)), n.rect(x - 1, 36, x + 3, 36, C(HEMP, 1))))
-    for x0, x1 in ((3, 9), (17, 20), (27, 31), (41, 48)):     # what has settled on its rail
-        n = Cel(c.w, c.h); drift(n, x0, x1, 33 if 10 < x0 < 40 else 18 if x0 != 27 else 33, 2.4); c.put(n, 0, 0)
+            a, v = x + round(lean * (g - y) / (g - top)), (y - top) / (g - top)
+            out = int(round(3.2 * np.clip(1 - v / .22, 0, 1) ** 1.8)) + (.34 < v < .8)
+            for s, x0 in ((-1, a - 1 - out), (1, a + 1 + out)):
+                r, tone = (tip, 3) if tip and v < .24 else (ramp, t)
+                n.dot(x0, y, C(r, tone + 1 if r == ramp else tone)); n.dot(x0 + 1, y, C(r, tone - 1))
+                if y == top:                                  # pointed
+                    n.c[y, x0 + (s < 0)] = -1
+        for v in (.26, .86):                                  # its two straps
+            y = round(top + v * (g - top)); a = x + round(lean * (1 - v))
+            n.rect(a - 1, y, a + 2, y + 1, C('cocoa', 1)); n.rect(a - 1, y, a, y, C('cocoa', 3))
+        y = round(top + .58 * (g - top)); a = x + round(lean * .42)
+        for x0 in (a - 4, a + 4):                             # bindings
+            n.rect(x0, y - 1, x0 + 1, y + 2, C('cocoa', 3)); n.rect(x0, y + 2, x0 + 1, y + 2, C('cocoa', 1))
+
+    def faced(n, foot, tip, top, ramp, t):
+        """One board from the front, leaning: its point turned up, a loop of leather for the toe."""
+        for y in range(top, g + 1):
+            k, a = y - top, tip + round((foot - tip) * (y - top) / (g - top))
+            tones = (None, t, None) if k == 0 else (t + 1, t, None) if k == 1 else (t + 1, t + 1, t) if k < 7 else (t - 1, t - 1, t - 2) if k == 7 else (t + 1, t, t - 1)
+            for x, tone in enumerate(tones):
+                if tone is not None:
+                    n.dot(a + x, y, C(ramp, min(5, tone)))
+            if k in (28, 29, 34):
+                n.rect(a, y, a + 2, y, C('cocoa', {28: 3, 29: 1, 34: 1}[k]))
+
+    def half(n):                                              # and the one that came home without its end
+        for y in range(29, g + 1):
+            n.dot(44, y, C('hide', 4)); n.dot(45, y, C('hide', 2))
+        n.dot(45, 29, -1); n.c[29, 45] = -1; n.dot(44, 28, C('hide', 5)); n.rect(46, 38, 47, 41, C('cocoa', 3)); n.rect(46, 41, 47, 41, C('cocoa', 1))
+    lay(c, half)
+    lay(c, pair, 12, 14, 1, 'umber', 3, 'wine'); lay(c, pair, 40, 12, -1, GREY, 3)
+    for x0, x1 in ((21, 19), (32, 35)):                       # a pair of poles, a hoop of withy near the foot of each
+        lay(c, lambda n: (n.line(x0, 17, x1, g, C('umber', 4)), n.rect(x0, 17, x0, 20, C('cocoa', 2)), n.rect(x1 - 2, g - 5, x1 + 2, g - 5, C('hide', 4)), n.rect(x1 - 1, g - 4, x1 + 1, g - 4, C('hide', 2))))
+    lay(c, faced, 31, 20, 7, 'hide', 3); lay(c, faced, 22, 33, 4, 'hide', 4)
+    for x0, x1, y in ((3, 10, 24), (47, 54, 24), (41, 47, 31)):
+        n = Cel(c.w, c.h); drift(n, x0, x1, y, 2.4); c.put(n, 0, 0)
     ink(c)
-    return stand(c, 26, [3, 1], soil='snow')
-
-
-def pelt(n, cx, y, half, ramp, t, seed, tip=0):
-    """A skin hung by its nose: `half` of its width, row by row. Dark down its spine, its hair lying downwards, its edge where it
-    likes. `tip`: how much of its tail is white."""
-    g = rng(seed)
-    for j, w in enumerate(half):
-        a, b = round(cx - w - (g.random() < .35)), round(cx + w + (g.random() < .3))
-        for x in range(a, b + 1):
-            f = (x - cx) / max(1, w)
-            tone = t + (f < -.42) - (f > .38) - (abs(x - cx) < 1.1 and 4 < j < len(half) - 9)
-            n.dot(x, y + j, C('ash', 5 if f < .2 else 3) if j >= len(half) - tip else C(ramp, max(0, tone)))
-    for _ in range(len(half) // 3):
-        j = int(g.integers(6, len(half) - 9))
-        x = cx + int(g.choice((-1, 1)) * g.integers(2, max(3, int(half[j]))))
-        n.rect(x, y + j, x, y + j + 1, C(ramp, max(0, t - 1)))
+    return stand(c, 29, [3, 1], soil='snow')
 
 
 def fur_rack():
-    """A wolf, a fox, a hare: a winter's work, and all of it still smells."""
-    c, yy, xx = canvas(54, 56)
-    g = 48
-    for x in (6, 42):
-        lay(c, lambda n: (post(n, x, 9, g, (4, 3, 1), GREY), n.rect(x - 1, 7, x - 1, 9, C(GREY, 4)), n.rect(x + 3, 7, x + 3, 9, C(GREY, 2))))
-    lay(c, lambda n: (rod(n, [(8, 42), (42, 38)], 1, GREY, 2)))
-    for args in ((16, 14, (1.5, 2, 2.5, 3, 3, 3, 4, 6, 7, 6, 5, 5, 5, 5, 5, 6, 7, 7, 6, 4, 2, 2, 2.4, 3, 3, 2.6, 2, 1), 'pelt', 3, 5), (28, 14, (1, 1, 2, 2, 2, 2, 3, 4.6, 5.4, 4, 3.4, 3.4, 3.4, 3.6, 4.6, 5.4, 4.6, 3, 1.6, 1.6, 2, 2.6, 3, 3, 2.6, 2, 1), 'tan', 2, 8, 5),
-                 (38, 14, (1, 1, 1.4, 1, 2, 2.4, 3, 3.4, 3, 2.6, 2.6, 3, 3.4, 3, 2, 1.6, 1.4, 1.4, 1, .6), 'ash', 4, 11)):
-        lay(c, pelt, *args)
-    lay(c, lambda n: plank(n, 3, 11, 48, 13, 3, GREY))
-    for x in (6, 42, 15, 27, 37):
-        lay(c, lambda n: (n.rect(x, 10, x + 2, 10, C(HEMP, 5)), n.rect(x, 11, x + 2, 11, C(HEMP, 2)), n.rect(x, 12, x + 2, 12, C(HEMP, 4)), n.rect(x, 13, x + 2, 13, C(HEMP, 1))))
-    n = Cel(c.w, c.h); drift(n, 19, 25, 10, 2.4); drift(n, 45, 49, 10, 2); c.put(n, 0, 0)
+    """An elk's hide, laced and scraped, and a wolf thrown over the rail beside it: a winter's work, and all of it still smells."""
+    c, yy, xx = canvas(64, 58)
+    g = 50
+    for x in (6, 40):
+        lay(c, lambda n: (post(n, x, 8, g, (4, 3, 1), GREY), n.rect(x, 7, x + 1, 7, C(GREY, 5))))
+    lay(c, lambda n: rod(n, [(4, 43), (45, 41)], 1.2, GREY, 3))
+    hide = [(21, 15), (26, 14), (29, 18), (36, 16), (38, 19), (34, 23), (33, 29), (35, 34), (38, 37), (35, 39), (30, 36), (25, 38), (20, 36), (14, 40), (12, 37), (16, 32), (15, 25), (11, 21), (13, 17), (19, 19)]
+    skin = poly(c.h, c.w, hide)
+    for (x0, y0), (x1, y1) in (((21, 15), (18, 12)), ((26, 14), (27, 12)), ((36, 16), (39, 14)), ((38, 19), (40, 21)), ((34, 24), (40, 27)), ((33, 30), (40, 32)), ((38, 37), (40, 38)), ((35, 39), (36, 41)), ((30, 36), (31, 41)),
+                               ((25, 38), (24, 42)), ((20, 36), (19, 42)), ((14, 40), (13, 42)), ((12, 37), (9, 39)), ((16, 31), (9, 33)), ((15, 25), (9, 27)), ((11, 21), (9, 20)), ((13, 17), (9, 14))):
+        c.line(x0, y0, x1, y1, C(HEMP, 5))                    # laced to its frame, tight here, slack there
+    def elk(n):
+        k, rim = noise(c.h, c.w, 7, 5, 6), skin & ~move(skin, 1, 1) | skin & ~move(skin, -1, -1) | skin & ~move(skin, 1, -1) | skin & ~move(skin, -1, 1)
+        n.fill(skin, 'hide', np.where(np.hypot((xx - 22) / 9, (yy - 24) / 8) < .7 + k * .5, 5, np.where(xx + yy * .5 < 41 + k * 6, 4, 3)))
+        n.fill(rim, 'cocoa', np.where(xx + yy < 52, 3, 2))    # the hair shows round its edge
+        for x0, y0, x1, y1 in ((23, 19, 24, 26), (24, 26, 23, 32), (18, 21, 20, 23), (30, 21, 28, 24), (18, 34, 20, 31), (31, 33, 29, 31)):
+            n.line(x0, y0, x1, y1, C('hide', 3))
+        n.line(26, 26, 29, 31, C('cocoa', 1))                    # where the arrow went in, sewn up
+        for x0, y0 in ((25, 28), (28, 27), (27, 30), (30, 30)):
+            n.dot(x0, y0, C(P, 5))
+    lay(c, elk)
+    lay(c, lambda n: rod(n, [(3, 11), (58, 13)], 1.3, GREY, 3))
+    lay(c, lambda n: post(n, 54, 10, g, (4, 3, 1), GREY))
+
+    def wolf(n):                                              # doubled over the rail: dark along the back, pale down its sides, the hind legs and the tail hanging
+        back, hair = np.abs(xx - 48), (yy + xx * 2) % 5
+        m = (back <= 5 + (hair == 0)) & (yy >= 9 + (back == 5)) & (yy <= 21 + np.array([4, 2, 3, 0, 1, 3, 2, 0, 4, 2, 3, 4])[np.clip(xx - 43, 0, 11)])
+        legs = (back >= 3) & (back <= 5) & (yy > 18) & (yy <= 33 - (xx > 48) * 3 - (back == 5))
+        wide = 3.3 * np.sin(np.clip((yy - 19) / 27, 0, 1) ** 1.3 * np.pi) ** .7
+        tail = (np.abs(xx - 48 - (yy > 36)) <= wide + (hair == 1) * .7 - .3) & (yy > 21) & (yy < 45)
+        n.fill(m | legs, 'pelt', np.where(back <= 1 + (hair < 2), 1, np.where(xx < 48, 4, 3)) + (yy < 11)); n.fill(legs & (yy > 28 - (xx > 48) * 3), 'pelt', 5)
+        n.fill(m & (yy == 15), 'pelt', np.where(back <= 2, 0, 2))
+        n.fill(grow(tail) & ~tail & (yy > 24) & (m | legs), 'ink', 0)
+        n.fill(tail, 'pelt', np.where(yy > 38 - (hair < 2), 1, np.where(xx < 48 + (hair < 2), 4, 2)))
+    lay(c, wolf)
+    for x in (6, 40):
+        lay(c, lambda n: (n.rect(x - 1, 9, x + 3, 9, C(HEMP, 5)), n.rect(x - 1, 10, x + 3, 10, C(HEMP, 2)), n.rect(x - 1, 11, x + 3, 11, C(HEMP, 4)), n.rect(x - 1, 12, x + 3, 12, C(HEMP, 1))))
+    n = Cel(c.w, c.h); drift(n, 13, 24, 9, 2.4); drift(n, 29, 35, 10, 2); c.put(n, 0, 0)
     ink(c)
-    return stand(c, 25, [2, 1], soil='snow')
+    return stand(c, 30, [3, 1], soil='snow')
 
 
 # ------------------------------------------------------------------ the old road
@@ -246,25 +274,25 @@ def logs_seat():
 def kite_tree():
     """It has been up there since the spring before last."""
     tree = trees.small_oaks()['oak_small_2']
-    c = Cel(tree.w + 16, tree.h + 12)
-    c.put(tree, 6, 11)
+    c = Cel(tree.w + 16, tree.h + 14)
+    c.put(tree, 6, 13)
     yy, xx = M.grid_of(c)
-    A, B, D, E = (22, 3), (31, 12), (21, 25), (13, 9)         # its corners: it hangs askew
+    A, B, D, E = (25, 3), (33, 14), (18, 28), (14, 10)        # its corners: it hangs askew
 
-    def kite(n):
-        m = poly(c.h, c.w, [A, B, D, E]) & ~poly(c.h, c.w, [(32, 13), (25, 13), (26, 18), (24, 22), (33, 22)])
-        right, low = (xx - A[0]) * (D[1] - A[1]) - (yy - A[1]) * (D[0] - A[0]) > 0, (yy - E[1]) * (B[0] - E[0]) - (xx - E[0]) * (B[1] - E[1]) > 0
-        n.fill(m, 'wine', np.where(right, 2, 3)); n.fill(m & ~low, 'hide', np.where(right, 4, 5))
-        n.fill(m & low & (noise(c.h, c.w, 4, 9) > .68), 'wine', 4)
-        n.line(*E, *B, C(GREY, 4)); n.line(*A, *D, C(GREY, 3))
-        patch(n, 16, 11, 4, 4, 'hide', 4)
+    def kite(n):                                              # one flat cloth on two sticks, a corner of it gone
+        m = poly(c.h, c.w, [A, B, D, E]) & ~poly(c.h, c.w, [(34, 13), (28, 14), (26, 17), (27, 19), (23, 22), (26, 28)])
+        low = (yy - E[1]) * (B[0] - E[0]) - (xx - E[0]) * (B[1] - E[1]) > 0
+        n.fill(m, 'wine', np.where(low, 2, 3)); n.fill(m & ~low & (xx + yy < 34), 'wine', 4)
+        n.fill(m & low & ~move(low, 0, 1), 'wine', 1)         # the stick's shadow on it
+        n.line(*E, *B, C(GREY, 5)); n.line(*A, *D, C(GREY, 4))
+        n.line(17, 13, 17, 15, C('hide', 4)); n.line(18, 12, 18, 14, C('hide', 5)); n.dot(16, 14, C('hide', 4))   # a patch: it has been mended before
     lay(c, kite)
-    tail = slack(21, 26, 26, 33, 0) + slack(26, 34, 23, 44, 0)
+    tail = slack(18, 29, 24, 36, 0) + slack(24, 37, 21, 46, 0)
     for x, y in tail:
         c.dot(x, y, C('ivory', 3)); c.dot(x, y + 1, C('leaf', 1)) if 0 < y + 1 < c.h and c.c[y + 1, x] >= 0 else None
-    for (x, y), ramp, t in (((23, 28), 'slate', 3), ((25, 35), 'hide', 5), ((22, 41), 'wine', 3)):   # what is left of its rags
+    for (x, y), ramp, t in (((19, 31), 'slate', 3), ((23, 38), 'hide', 5), ((20, 44), 'wine', 3)):   # what is left of its rags
         lay(c, lambda n: (n.rect(x, y, x + 1, y, C(ramp, t)), n.rect(x + 1, y + 1, x + 2, y + 1, C(ramp, t - 1)), n.dot(x + 3, y, C(ramp, t))))
-    return stand(c, tree.foot[0] + 6, [1, 1], sway=[[8, 11, tree.w - 3, 28]])
+    return stand(c, tree.foot[0] + 6, [1, 1], sway=[[8, 13, tree.w - 3, 28]])
 
 
 HAT = ['......aaab.......', '.....aaaabb......', '.....aaaabbb.....', '.....ccccccc.....', '.aaaaabbbbbbbb...', 'aaabbbbbbbbbbbbb.', '...ccc....ccccbbb']
@@ -311,58 +339,62 @@ def scarecrow_reach():
 
 def wreck_cart():
     """It lost a wheel, then an axle, then its owner. Bindweed has the lease."""
-    c, yy, xx = canvas(72, 56)
-    g = 47
-    rows = ((13, 7), (24, 8), (35, 11), (45, 16))             # its hoops
-    for k, (x, y) in enumerate(rows):
-        lay(c, lambda n: rod(n, [(x - 1, 32), (x - 1, y + 5), (x + 1, y)] if k < 3 else [(x - 1, 34), (x, y + 6), (x + 3, y + 2)], 1, GREY, 2))
-    far = (xx > 13) & (xx < 37) & (yy > 14) & (yy < 28)       # the dark one sees through its tears
-    c.fill(far & ~c.a, 'ink', 0)
+    c, yy, xx = canvas(76, 58)
+    g = 49
+    hoops = ((12, 8), (25, 9), (38, 13), (49, 18))
+    for x, y in hoops:
+        lay(c, lambda n: rod(n, [(x - 2, 35), (x - 2, y + 6), (x, y + 1), (x + 2, y)], 1, GREY, 2))
+    ragged = np.array([0, 1, 1, -1, -3, -2, 0, 1, 2, 2, 0, -2, -5, -3, -1, 0, 1])[xx % 17]
 
     def cover(n):
-        top = 6 + (xx - 10) * .17 + 1.8 * np.sin((xx - 13) / 11 * np.pi) ** 2
-        low = 27 + np.array([0, 1, 0, -2, -4, -1, 0, 1, 1, -1, 0, -3, -6, -2, 0])[xx % 15]
-        m = (xx >= 9) & (xx <= 36) & (yy >= top) & (yy <= low)
-        m &= ~poly(c.h, c.w, [(27, 13), (33, 11), (35, 17), (31, 22), (32, 27), (28, 24)]) & ~((xx > 34 - (yy % 5)) & (yy > 19)) & ~poly(c.h, c.w, [(15, 28), (17, 19), (20, 28)])
-        u, v = np.clip((xx - 9) / 28, 0, 1), np.clip((yy - top) / np.maximum(1, 27 - top), 0, 1)
-        hang(n, m, u, v, ((-.1, -.1), (.13, .1), (.3, .27), (.52, .54), (.72, .7), (1, 1.04)), 'silt', 3)
-        n.shade(m & (v < .1), 1); n.shade(m & (v > .82), -1)
-        n.fill(m & (v > .74) & (noise(c.h, c.w, 5, 7) > .6), 'moss', 3)
-        patch(n, 17, 13, 6, 5, 'slate', 3, .2)
+        """Canvas on its hoops: it peaks at each, sags between them, and has let go of its hem."""
+        top = np.interp(xx, (8, 11, 18, 24, 31, 37, 42), (12, 7, 10, 8, 12, 12, 16))
+        low = 28 + ragged + (xx > 30) * -3
+        m = (xx >= 8) & (xx <= 41) & (yy >= np.round(top)) & (yy <= low)
+        n.fill(m & (yy > top + 3), 'ink', 0)                  # through its tears one sees the dark
+        m &= ~poly(c.h, c.w, [(28, 14), (33, 15), (36, 20), (33, 23), (35, 28), (29, 28), (30, 22)]) & ~poly(c.h, c.w, [(14, 30), (16, 21), (18, 30)]) & ~((xx > 38) & (yy > 20 + (xx % 3) * 2))
+        t = 4 - (xx > 14) * (xx < 24) * (yy < top + 5) * 1 - (xx > 26) - (xx > 38)
+        t = creased(t, n, 11, 8, ((82, 17), (58, 15)))
+        t = creased(t, n, 24, 9, ((112, 17), (84, 19), (62, 9)))
+        t = creased(t, n, 37, 13, ((105, 14),))
+        n.fill(m, 'silt', tidy(np.clip(t - (yy > low - 2), 1, 5), m, 2))
+        n.fill(m & (yy > 23) & (noise(c.h, c.w, 5, 7) > .62), 'moss', 3)
+        patch(n, 17, 15, 6, 5, 'slate', 3, .2)
+        for x, y0, y1 in ((32, 15, 21), (33, 21, 25)):        # a strip of it still hangs
+            n.rect(x, y0, x + 1, y1, C('silt', 3)); n.rect(x + 1, y0, x + 1, y1, C('silt', 2))
     lay(c, cover)
 
     def bed(n):
-        d = yy - np.round(25 + (xx - 7) * .2)
-        m = (xx >= 6) & (xx <= 50) & (d >= 0) & (d < 11)
-        gone = poly(c.h, c.w, [(29, 35), (38, 36), (36, 42), (28, 41)])
-        n.fill(m, GREY, np.select([d < 1, d < 4, d < 5, d < 9, d < 10], [4, 3, 1, 2, 0], 1) - (xx > 40)); n.shade(m & (noise(c.h, c.w, 7, 12, 2) > .7) & (d > 0) & (d < 9), -1)
-        n.fill(gone & m, 'ink', 0)                            # a board is gone
-        for x in (8, 22, 37, 48):
+        d = yy - np.round(27 + (xx - 7) * .2)
+        m = (xx >= 6) & (xx <= 53) & (d >= 0) & (d < 11)
+        n.fill(m, GREY, np.select([d < 1, d < 4, d < 5, d < 9, d < 10], [4, 3, 1, 2, 0], 1) - (xx > 42)); n.shade(m & (noise(c.h, c.w, 7, 12, 2) > .7) & (d > 0) & (d < 9), -1)
+        n.fill(m & (d > 4) & (d < 9) & (xx > 30 + d % 3) & (xx < 38 + d % 2), 'ink', 0)      # a board is gone
+        for x in (8, 23, 39, 51):
             n.fill(m & (xx >= x) & (xx <= x + 1), GREY, np.where(xx == x, 4, 1))
         n.fill(m & (d < 2) & (noise(c.h, c.w, 5, 22, 90)[0][None, :] > .6), 'moss', np.where(d < 1, 4, 3))
+    lay(c, lambda n: rod(n, [(50, 41), (58, g - 1), (62, g)], 1.1, GREY, 2))
     lay(c, bed)
-    lay(c, lambda n: rod(n, [(49, 36), (55, 41), (60, g - 1)], 1.2, GREY, 3))
-    n = Cel(c.w, c.h); rod(n, [(48, 40), (54, g - 1)], 1.1, GREY, 2); ink(n); c.put(n, 0, 0)
+    lay(c, lambda n: rod(n, [(52, 38), (60, 43), (67, g - 1)], 1.2, GREY, 3))
 
-    def wheel(n, cx, cy, rx, ry, missing=(), broken=None):
-        rim = ellipse(c.h, c.w, cx, cy, rx, ry) & ~ellipse(c.h, c.w, cx, cy, rx - 2.7, ry - 2.7)
-        tyre = rim & ~ellipse(c.h, c.w, cx, cy, rx - 1, ry - 1)
+    def wheel(n, cx, cy, r, squash, missing=(), broken=None):
+        rx = r * squash
+        a = np.degrees(np.arctan2((cy - yy) / r, (xx - cx) / rx)) % 360
+        rim = ellipse(c.h, c.w, cx, cy, rx, r) & ~ellipse(c.h, c.w, cx, cy, rx - 2.4, r - 2.4)
         if broken:
-            a = np.degrees(np.arctan2(cy - yy, xx - cx)) % 360
-            rim &= ~((a > broken[0]) & (a < broken[1])); tyre &= ~((a > broken[0]) & (a < broken[1]))
-        n.fill(rim, 'cocoa', np.where(xx + yy < cx + cy, 3, 2)); n.fill(tyre, 'rust', np.where(xx + yy < cx + cy - 3, 3, 1))
-        for a in range(0, 360, 45):
-            if a not in missing:
-                n.line(cx, cy, round(cx + (rx - 2) * np.cos(np.radians(a + 12))), round(cy - (ry - 2) * np.sin(np.radians(a + 12))), C('cocoa', 3 if a % 90 else 4))
-        n.rect(cx - 1, cy - 1, cx + 1, cy + 1, C('cocoa', 2)); n.rect(cx - 1, cy - 1, cx, cy - 1, C('cocoa', 4)); n.dot(cx + 1, cy + 1, C('cocoa', 0))
-    lay(c, wheel, 16, g - 9, 9.4, 9.4, (225,))
-    lay(c, wheel, 43, g - 7, 6, 8.6, (90, 135, 0), (60, 118))
+            rim &= ~((a > broken[0]) & (a < broken[1]))
+        n.fill(rim, 'cocoa', np.where(xx + yy < cx + cy, 4, 3)); n.fill(rim & ~ellipse(c.h, c.w, cx, cy, rx - 1, r - 1), 'blackiron', np.where(xx + yy < cx + cy - 3, 3, 2))
+        for k in range(8):
+            if k not in missing:
+                b = np.radians(k * 45 + 10)
+                n.line(cx, cy, round(cx + (rx - 2) * np.cos(b)), round(cy - (r - 2) * np.sin(b)), C('cocoa', 3))
+        n.rect(cx - 1, cy - 1, cx + 1, cy + 1, C('cocoa', 3)); n.rect(cx - 1, cy - 1, cx, cy - 1, C('cocoa', 4)); n.dot(cx, cy, C('blackiron', 3)); n.dot(cx + 1, cy + 1, C('cocoa', 1))
+    lay(c, wheel, 17, g - 9, 10, 1, (5,))
+    lay(c, wheel, 45, g - 7, 9, .72, (1, 2, 3, 0), (40, 128))
     c.c[g + 1:] = -1
-    M.leafy(c, [(47, 20, 2.6, 9), (47, 27, 2.8, 11), (45, 34, 3, 12), (25, g - 3, 3, 12), (6, g - 3, 2.6, 9), (55, g - 2, 2.6, 9)], 6, (2, 3, 4, 5))
-    for x, y in ((46, 18), (49, 25), (44, 31), (24, g - 6)):   # its flowers
-        c.map(x, y, ['pq', 'qp'], {'p': C('ivory', 4), 'q': C('ivory', 3)})
+    for k, (x, y) in enumerate(((49, 38), (50, 34), (48, 31), (49, 27), (47, 24), (49, 21), (50, 17), (46, 28), (52, 24), (51, 30), (8, 40), (6, 43), (8, 46), (27, 47), (29, 44))):  # bindweed
+        c.map(x, y, (['ab.', 'bbc', '.c.'], ['.ab', 'abb', '.cc'], ['pa.', 'abc', '.b.'])[k % 3], {'a': C(LEAF, 4), 'b': C(LEAF, 3), 'c': C(LEAF, 2), 'p': C('ivory', 4)})
     ink(c)
-    return stand(c, 30, [3, 1])
+    return stand(c, 32, [3, 1])
 
 
 def stairs_rock():

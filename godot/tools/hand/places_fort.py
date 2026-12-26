@@ -314,10 +314,13 @@ def tent_mess():
     q = 'silt'
     # inside: the fire, the pot on its chain, and the bowls waiting on a plank
     room = (xx >= 26) & (xx <= 65) & (yy >= 38) & (yy <= g)
-    c.fill(room, 'ink', 0); c.glow = np.where(room, C('ember', 0), c.glow)
-    for r, t in ((1, 1), (.72, 2)):
-        warm = room & (np.hypot((xx - 46) / 19, (yy - 62) / 17) < r)
-        c.fill(warm, 'cocoa', t - 1); c.glow = np.where(warm, C('ember', t), c.glow)
+    c.fill(room, 'ink', 0)
+    far = np.hypot((xx - 46) / 21, (yy - 62) / 19) + (noise(80, 92, 7, 41) - .5) * .36
+    for r, day, night in ((9, None, C('cocoa', 0)), (1, 0, C('cocoa', 1)), (.72, 1, C('cocoa', 2)), (.4, 2, C('cocoa', 3))):
+        warm = room & (far < r)
+        if day is not None:
+            c.fill(warm, 'cocoa', day)
+        c.glow = np.where(warm, night, c.glow)
     c.rect(46, 38, 46, 50, C('blackiron', 2))
     pot = ellipse(80, 92, 46, 57, 8, 6.4) & (yy > 51)
     iron(c, pot, 5, 2, .7, round_(xx, 46, 8)); c.rect(37, 51, 55, 52, C('blackiron', 3)); c.rect(37, 51, 46, 51, C('blackiron', 4)); c.rect(39, 51, 53, 51, C('hide', 3))
@@ -371,7 +374,8 @@ def mined():
     """The mine's own things, above ground as below: its winch and its heap, their rope older and their stones no longer jewels."""
     out = dict(ore_cart=tub(False), ore_cart_full=tub(True))
     for n, (c, about) in dict(ore_heap=below.ore_heap(), winch=below.winch()).items():
-        recode(c, 'thatch', HEMP if n == 'winch' else 'gilt'); recode(c, 'blue', 'slate')
+        for old, new in (('thatch', HEMP if n == 'winch' else 'gilt'), ('blue', 'slate'), ('pit', 'timber'), ('crown', 'gilt')):
+            recode(c, old, new)
         big_ = Cel(c.w + 8, c.h + 2); big_.put(c, 4, 1)
         out[n] = stand(big_, about['foot'][0] + 4, about['cells'], soil='slag')
     out.update({'rail_%d' % m: (below.rails(m)[0], dict(foot=[9, 17], cells=[1, 1], flat=True)) for m in range(16)})

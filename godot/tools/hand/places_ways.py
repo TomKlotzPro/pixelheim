@@ -178,11 +178,15 @@ def cellar_door(opened=False):
     """A trapdoor in its stone frame: two leaves and a ring. Open, steps go down, and one smells apples."""
     c, yy, xx = canvas(44, 36)
     x0, x1, y0, g = 6, 37, 16, 31
-    c.rect(x0, y0, x1, g, C(S, 3))
-    for x in range(x0, x1, 8):
-        for y in (y0, g - 1):
-            c.rect(x, y, x + 6, y + 1, C(S, 4)); c.rect(x + 7, y, x + 7, y + 1, C(S, 1))
-    c.rect(x0, y0, x1, y0, C(S, 5)); c.rect(x0, y0, x0 + 1, g, C(S, 4)); c.rect(x1 - 1, y0, x1, g, C(S, 2)); c.rect(x0, g, x1, g, C(S, 1))
+    kerb = [(6, 15, 13, 18, 3), (14, 16, 20, 18, 4), (21, 15, 30, 18, 3), (31, 16, 38, 18, 2),                       # the far stones, then the sides, then the near ones:
+            (5, 19, 8, 23, 4), (6, 24, 8, 28, 3), (35, 19, 37, 21, 2), (35, 22, 38, 28, 3),                          # no two in line, and one has sunk
+            (5, 29, 12, 32, 3), (13, 29, 22, 31, 4), (23, 29, 29, 32, 3), (30, 29, 37, 31, 2)]
+    for u0, v0, u1, v1, k in kerb:
+        c.rect(u0, v0, u1, v1, C(S, k)); c.rect(u0, v0, u1 - 1, v0, C(S, k + 1)); c.rect(u0, v0, u0, v1 - 1, C(S, k + 1))
+        c.rect(u0 + 1, v1, u1, v1, C(S, k - 1)); c.rect(u1, v0, u1, v1, C(S, k - 2))
+    for x, y in ((6, 15), (38, 16), (5, 32), (12, 32), (23, 32), (37, 31), (5, 19), (30, 15)):                       # corners gone
+        c.c[y, x] = -1
+    c.line(17, 29, 18, 31, C(S, 1)); c.line(25, 15, 24, 17, C(S, 1))
     a, b, t, f = x0 + 3, x1 - 3, y0 + 2, g - 3
     if opened:
         c.rect(a, t, b, f, INK)
@@ -199,8 +203,10 @@ def cellar_door(opened=False):
         for y in (t + 1, f - 2):
             c.rect(a, y, 18, y + 1, C(S, 1)); c.rect(a, y, 18, y, C(S, 4)); c.rect(25, y, b, y + 1, C(S, 1)); c.rect(25, y, b, y, C(S, 3))
         c.map(17, t + 4, ['.aa', 'a..', 'a.b', '.bb'], {'a': C(S, 5), 'b': C(S, 2)}); c.map(24, t + 4, ['aa.', '..b', 'a.b', 'bb.'], {'a': C(S, 5), 'b': C(S, 2)})
-    tuft(c, 5, g, 3, n=3); tuft(c, 34, g, 8, n=3)
+    c.fill((xx > 28) & (xx < 34) & (yy < 18) & c.a, 'moss', np.where(yy < 17, 4, 2)); c.fill((xx < 8) & (yy > 24) & (yy < 28) & c.a, 'moss', np.where(xx < 7, 3, 2))
     ink(c)
+    for x, y, seed, n in ((3, g, 3, 4), (10, g + 2, 6, 3), (20, g + 1, 5, 3), (33, g + 1, 8, 5), (38, 24, 4, 2), (2, 22, 9, 2)):   # the grass closes over it
+        tuft(c, x, y, seed, n=n, t=3)
     return stand(c, 21.5, [2, 1], flat=not opened)
 
 

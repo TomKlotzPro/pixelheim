@@ -65,18 +65,6 @@ def turns(c, xa, xb, y, n, t=4, ramp=HEMP):
             c.dot(x, y + 2 * k + dy, C(ramp, t - dim + ((x + k) % 4 == 0))); c.dot(x, y + 2 * k + dy + 1, C(ramp, max(0, t - 2 - dim)))
 
 
-def coil(c, cx, y, r, n, t=4, ramp=HEMP):
-    """A rope laid down in rounds, the last on top."""
-    yy, xx = M.grid_of(c)
-    for k in range(n):
-        cy, x, rx = y - r * .4 - 2 * k, cx + (k % 2), r - .4 * k
-        ring = ellipse(c.h, c.w, x, cy, rx, rx * .42)
-        c.fill(move(ring, 0, 1) & ~ring, ramp, 1)
-        a = np.arctan2((yy - cy) / .42, xx - x) * rx / 2
-        c.fill(ring, ramp, t - (np.floor(a) % 3 == 0) - (xx > x + rx * .3))
-    c.fill(ellipse(c.h, c.w, cx + (n - 1) % 2, y - r * .4 - 2 * (n - 1), r * .45, r * .17), ramp, 0)
-
-
 def iron(c, m, seed, t=2, rust=.58, light=None):
     """Old iron: dark, a hard light on its upper left edge, rust where the water stays. `light`: a map of steps, for what is round."""
     n, step = noise(c.h, c.w, 5, seed, 4), 0 if light is None else light

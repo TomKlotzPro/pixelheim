@@ -19,5 +19,11 @@
   "frostgate": [
     {"name": "the road to the observatory", "ground": ["path"], "from": {"0": "cobbles"}},
     {"name": "the observatory's yard", "rect": [21, 7, 13, 4], "ground": ["stone", "lamp"], "from": {"0": "flags"}}
+  ],
+  "deepwood": [
+    {"name": "the courtyard", "ground": ["floor"], "from": {"0": "mossy"}}
+  ],
+  "mirefen": [
+    {"name": "the shrine", "ground": ["floor", "shrine"], "from": {"0": "mossy"}}
   ]
 }

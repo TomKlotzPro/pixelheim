@@ -26,52 +26,13 @@ const SKY: Array[String] = ["town", "overworld", "mountain_road"]
 ## What is lit of the lamp (its glass, halo and light), shown as the scene
 ## lights it.
 const LIT := &"gate_lamp"
-## The lamp as rows of LampArt's characters, hung from the gate's keystone:
-## its ring, a cone of brass with a small house on it, its glass cold.
-const ROWS := [
-	"....ooo....",
-	"....o.o....",
-	"....ooo....",
-	"....oeo....",
-	"...oeqpo...",
-	"..oeqqqpo..",
-	".oeqqqqqPo.",
-	"oeepqeqpPPo",
-	"oeepqeqpPPo",
-	"ooooooooooo",
-	"..oGgggko..",
-	"..oGgggko..",
-	"...oggko...",
-	"....ooo....",
-]
-const GLASS := [
-	"...........",
-	"...........",
-	"...........",
-	"...........",
-	"...........",
-	"...........",
-	"...........",
-	".....Y.....",
-	".....Y.....",
-	"...........",
-	"...aYyYa...",
-	"...aYYYa...",
-	"....rar....",
-	"...........",
-]
-## Where it hangs from the gate cell's corner, in pixels, and the middle of
-## its glass in the picture.
-const HOOK := Vector2(2, 0)
-const FLAME := Vector2(5.5, 11.5)
+## The lamp's picture among the gate's own (WorldArt), and where it hangs from
+## them: the gate's `hook`, the iron eye under its keystone.
+const LAMP := "gate_lamp"
 ## How far it lights the road, in pixels: a little short of a street lamp,
 ## or one light too many reaches the ground before the houses
 ## (test_night_light).
 const POOL := 56.0
-
-static var _cold: Texture2D
-static var _glass: Texture2D
-
 
 ## What the chapter does now with the hero at `cell` of `map_id`, or "":
 ## "scene", "found", "brings" or "asks".
@@ -105,30 +66,31 @@ func build(view: MapView, slices: Slicer) -> void:
 
 
 static func _hang(view: MapView, lit: bool) -> void:
-	if _cold == null:
-		_cold = ImageTexture.create_from_image(LampArt.picture(ROWS))
-		_glass = ImageTexture.create_from_image(LampArt.picture(GLASS))
-	var lamp := Sprite2D.new()
-	lamp.texture = _cold
-	lamp.centered = false
-	var root := stand_on(view, lamp, GATE, HOOK)
+	var gate: Dictionary = view.rampart["gates"][0]
+	var root := Node2D.new()
+	root.position = HouseArt.foot_of(Rect2i(gate["cells"][0], Vector2i(gate["cells"].size(), 1)))
+	root.add_to_group("decor")
+	view.actors.add_child(root)
+	var hook := HouseArt.point(gate["piece"], root.position, HouseArt.about(gate["piece"])["hook"]) - root.position
+	var lamp := WorldArt.sprite(Rampart.FAMILY, LAMP)
+	lamp.position = hook
+	root.add_child(lamp)
 	var flame := Node2D.new()
-	flame.position = lamp.position
+	flame.position = hook
 	flame.visible = lit
 	flame.add_to_group(LIT)
 	root.add_child(flame)
-	var glass := Sprite2D.new()
-	glass.texture = _glass
-	glass.centered = false
+	var glass := WorldArt.sprite(Rampart.FAMILY, LAMP, true)
 	glass.material = Lights.unshaded()
 	flame.add_child(glass)
 	# A halo as wide as a street lamp's, but by day too, as its glass is.
+	var at := HouseArt.point(LAMP, Vector2.ZERO, HouseArt.about(LAMP)["flame"])
 	var halo := Sprite2D.new()
 	halo.texture = Lights.soft()
 	halo.scale = Vector2.ONE * MapView.LAMP_HALO * 2.0 / Lights.TEXTURE_PX
 	halo.material = Lights.glow()
 	halo.modulate = Color(MapView.HALO_TINT, MapView.LAMP_HALO_PEAK)
-	halo.position = FLAME
+	halo.position = at
 	halo.z_index = 5
 	flame.add_child(halo)
-	flame.add_child(Lights.make(FLAME, POOL, Lights.LAMP, Lights.LAMP_ENERGY, true))
+	flame.add_child(Lights.make(at, POOL, Lights.LAMP, Lights.LAMP_ENERGY, true))

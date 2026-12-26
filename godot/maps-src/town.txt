@@ -63,9 +63,9 @@ map
 ..FFF.....FF........"""""""""""".......===..""""""""""""....FF.....~~~~.....FFF.....
 .FFF..........FF...."""""""""""".......===..""""""""""""......F....~~~~......FF.....
 .######################################DDD#########################~~~~############.
-.#^^^^^^**^**^^^FF....................l===l.TTTTTTTTTTTTT.......FF.~~~~..FFFFFFFF.#.
+.#^^^^^^**^**^^^FF.....................===..TTTTTTTTTTTTT.......FF.~~~~..FFFFFFFF.#.
 .#^^^^FF======FFFF.....................===..TTTTTTTTTTTTT.......FF~~~~~..F*F*F*FF.#.
-.#^^^^====h=====FF........RRRRRRRRR....===..TTTTTTTTTTTTT.......FF~~~~~..FFFFFFFF.#.
+.#^^^^====h=====FF........RRRRRRRRR...l===l.TTTTTTTTTTTTT.......FF~~~~~..FFFFFFFF.#.
 .#^^^^==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..F*F*F*FF.#.
 .#^^^.==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..FFFFFFFF.#.
 .#^^^.==========FF.MMMMMM.RRRRRRRRR....===..TTTTTTTTTTTTT.RRRRRRFF.~~~~..F*F*F*FF.#.

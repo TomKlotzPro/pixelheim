@@ -261,7 +261,8 @@ func plan(view: MapView, slices: Slicer) -> void:
 		if not laid["water"].is_empty():
 			view.drawn_as = view.drawn_as.merged(_drawn(laid["water"], "water"))
 		if not laid["walls"].is_empty():
-			_wall_up(view, laid)
+			# Old stone, stood with the ruins' (RuinsLayer).
+			view.ruins.append_array(Ruins.raised(laid["walls"], laid["floors"], false))
 		view.set_meta("landmarks", laid))
 	# The day's patches dealt again, now these stand: one in seven would grow
 	# under one (PatchesLayer.deal_patches).
@@ -284,21 +285,6 @@ static func _cells(laid: Dictionary) -> Array:
 		for one: Dictionary in laid[part]:
 			out.append(one["cell"])
 	return out
-
-
-## The crofts' and the rings' walls, old stone as the ruins' are (Ruins),
-## laid with them (RuinsLayer).
-static func _wall_up(view: MapView, laid: Dictionary) -> void:
-	var grid := {}
-	for cell: Vector2i in laid["walls"]:
-		for dy in range(-1, 2):
-			for dx in range(-1, 2):
-				grid[cell + Vector2i(dx, dy)] = view.data.tile_at(cell + Vector2i(dx, dy))
-	grid.merge(_drawn(laid["floors"], "floor"), true)
-	grid.merge(_drawn(laid["walls"], "wall"), true)
-	var ruins := Ruins.plan(grid)
-	for part: String in ["walls", "ground"]:
-		(view.ruins[part] as Dictionary).merge(ruins[part])
 
 
 func build(view: MapView, slices: Slicer) -> void:

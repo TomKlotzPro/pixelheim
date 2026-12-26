@@ -227,9 +227,9 @@ var skyline := {}
 ## The wall and its gatehouse (PIX-248, Rampart.plan): the town's own, the
 ## ring round the village far off, or Greyhold's; empty elsewhere.
 var rampart := {}
-## The old stone ruins in the open (PIX-381, Ruins.plan): their walls' and
-## the ground's pieces; empty on a map without any.
-var ruins := {}
+## The old stone ruins in the open (PIX-381, Ruins.plan) and the crofts'
+## (Landmarks): what stands; empty on a map without any.
+var ruins: Array[Dictionary] = []
 ## What a building rising on the town's tour lifts out and puts back
 ## (PIX-264): the flat flowers' layer ("flowers"), and each outdoor prop's node
 ## by its cell.
@@ -545,7 +545,6 @@ func building(root: Node, slices: Slicer) -> void:
 	_layers["ground"].build(self, slices)
 	slices.add("blockers_setup", _blockers_setup)
 	slices.add_each("blockers_rows", ceili(data.size.y / float(BLOCK)), _blocker_rows)
-	_layers["ruins"].build(self, slices)
 	slices.add("signs", func() -> void:
 		props = _build_props(data)
 		under.add_child(props)
@@ -758,12 +757,15 @@ func sign_way_out(cell: Vector2i) -> void:
 func _decor_units(slices: Slicer) -> void:
 	slices.add_each("decor_houses", homes.size(), func(i: int) -> void: HouseArt.raise(self, homes[i]))
 	slices.add_each("decor_frames", frames.size(), func(i: int) -> void: HouseArt.lay(self, frames[i]))
+	if not rampart.is_empty():
+		slices.add("decor_rampart", func() -> void: Rampart.raise(self))
 	_layers["camps"].build(self, slices)
 	_layers["patches"].build(self, slices)
 	slices.add("decor_lights", _decor_lights)
 	slices.add("decor_shafts", _decor_shafts)
 	slices.add("decor_chests", _decor_chests)
 	_layers["props"].build(self, slices)
+	_layers["ruins"].build(self, slices)
 	_layers["gates"].build(self, slices)
 	_layers["settlements"].build(self, slices)
 	slices.add_each("decor_field", ceili(data.size.y / float(DECOR_ROWS)), _field_rows)
@@ -1436,13 +1438,10 @@ func _build_props(data: MapData) -> Node2D:
 ## layer, then a band of rows a unit (a band of its physics quadrants).
 func _blockers_setup() -> void:
 	tile_layer = tile_layer_of(_blockers())
-	# The ruins' stone is floor (Lights.FLOOR): a shadow lies on it.
-	tile_layer.light_mask |= Lights.FLOOR
 	under.add_child(tile_layer)
 
 
 func _blocker_rows(i: int) -> void:
-	var ruins := PunyTerrain.is_outdoor(data.grid)
 	# The gatehouse's towers block a cell above the wall too (PIX-248).
 	var towers: Array = rampart.get("covers", [])
 	for y in range(i * BLOCK, mini((i + 1) * BLOCK, data.size.y)):
@@ -1452,28 +1451,15 @@ func _blocker_rows(i: int) -> void:
 				continue
 			var tile: String = data.grid[cell]
 			var prop: bool = outdoor_props["drawn"].has(cell)
-			if ruins and (tile == "floor" or (prop and [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].any(
-				func(step: Vector2i) -> bool: return data.grid.get(cell + step, "") == "floor"
-			))):
-				# Plain stone with the odd worn slab, as a dungeon's floor
-				# (PIX-381).
-				var slab := PunyDungeon.floor_tile(cell)
-				tile_layer.set_cell(cell, STONE_SOURCE, Vector2i(slab % PunyDungeon.COLUMNS, slab / PunyDungeon.COLUMNS) - STONE_BLOCK.position)
-				continue
 			if (not prop and not WorldTiles.is_walkable(tile)) or cell in towers:
-				tile_layer.set_cell(cell, BLOCKER_SOURCE, Vector2i.ZERO)
+				tile_layer.set_cell(cell, 0, Vector2i.ZERO)
 	if sliced:
 		tile_layer.update_internals()
 
 
-## The blockers' tileset, made once a session: the ruins' stone, and an
-## invisible tile with a box the size of its cell.
+## The blockers' tileset, made once a session: an invisible tile with a box the
+## size of its cell.
 static var _blocker_set: TileSet
-const STONE_SOURCE := 0
-const BLOCKER_SOURCE := 1
-## The block of Shade's dungeon sheet the ruins' floor slabs come from
-## (PunyDungeon.FLOORS), in tiles.
-const STONE_BLOCK := Rect2i(4, 0, 4, 4)
 
 
 static func _blockers() -> TileSet:
@@ -1485,19 +1471,11 @@ static func _blockers() -> TileSet:
 	var box := PackedVector2Array([
 		Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8),
 	])
-	var stone := TileSetAtlasSource.new()
-	var sheet: Image = (load(PunyDungeon.SHEET) as Texture2D).get_image()
-	stone.texture = ImageTexture.create_from_image(sheet.get_region(Rect2i(STONE_BLOCK.position * TILE, STONE_BLOCK.size * TILE)))
-	stone.texture_region_size = Vector2i(TILE, TILE)
-	for y in STONE_BLOCK.size.y:
-		for x in STONE_BLOCK.size.x:
-			stone.create_tile(Vector2i(x, y))
-	tileset.add_source(stone, STONE_SOURCE)
 	var blocker := TileSetAtlasSource.new()
 	blocker.texture = ImageTexture.create_from_image(Image.create(TILE, TILE, false, Image.FORMAT_RGBA8))
 	blocker.texture_region_size = Vector2i(TILE, TILE)
 	blocker.create_tile(Vector2i.ZERO)
-	tileset.add_source(blocker, BLOCKER_SOURCE)
+	tileset.add_source(blocker)
 	var blocker_tile := blocker.get_tile_data(Vector2i.ZERO, 0)
 	blocker_tile.add_collision_polygon(0)
 	blocker_tile.set_collision_polygon_points(0, 0, box)

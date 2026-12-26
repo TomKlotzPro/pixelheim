@@ -67,8 +67,6 @@ static func _ground_units(view: MapView, slices: Slicer) -> void:
 	slices.add_each("ground_objects", ceili(view.data.size.y / float(MapView.BLOCK)), func(i: int) -> void: _object_rows(view, i))
 	slices.add_each("ground_detail", ceili(view.data.size.y / float(MapView.BLOCK)), func(i: int) -> void: _detail_rows(view, i))
 	slices.add("ground_pieces", func() -> void: _ground_pieces(view))
-	if not view.rampart.is_empty():
-		slices.add("rampart", func() -> void: Rampart.raise(view))
 
 
 ## The units of a tile layer (BLOCK square) that `rect` (of its cells)

@@ -165,7 +165,7 @@ def dress(c, kind, y0=WALK + 4):
     if kind == 'jackdaw':
         c.put(lined(JACKDAW, {'n': C('lilac', 0), 'N': C('ink', 1), 'k': INK}), 4, 11)
     if kind == 'cat':                                        # asleep on the walk, on the guard's own spot
-        c.put(lined(CAT, {'o': C('hair', 2), 'O': C('hair', 1), 'k': INK, 'w': C(P, 5)}), 3, 26)
+        c.put(lined(CAT, {'o': C('hair', 2), 'O': C('hair', 1), 'k': INK, 'w': C(P, 5)}), 3, 11)
     if kind == 'arrows':
         for x, y in ((5, 33), (10, 30), (12, 38)):
             c.line(x, y, x - 3, y - 4, C(T, 4)); c.dot(x, y, INK); c.dot(x - 3, y - 4, C('red', 2)); c.dot(x - 4, y - 4, C('red', 3)); c.dot(x - 3, y - 5, C('red', 3))
@@ -334,24 +334,25 @@ def tower(storks=False):
 
 # ------------------------------------------------------------------ gates
 
-GREAT_LAMP = '''
-....i....
-...i.i...
-...iij...
-..iIIij..
-.iIIiijj.
-iIiiijjJJ
-.jGYYyYJ.
-.jGYyyYJ.
-.jGyffyJ.
-.jYyffyJ.
-.jYyffYJ.
-.jYYyYYJ.
-iIiiijjJJ
-..ijjjJ..'''.split()
-BRASS = {'i': C(S, 3), 'I': C(S, 5), 'j': C(S, 1), 'J': C(S, 0), 'G': (C(P, 5), C('flame', 3)), 'Y': (C(P, 4), C('flame', 3)),
-         'y': (C('flame', 3), C('flame', 4)), 'f': (C('flame', 2), C('flame', 4))}
-SOOTY = {**BRASS, 'G': C(S, 4), 'Y': C(S, 2), 'y': C(S, 1), 'f': C(S, 0)}
+GATE_LAMP = '''
+.....i.....
+....i.j....
+....ijj....
+....Iij....
+...hIiij...
+..hIikijj..
+..IikkkijJ.
+.hIkkkkkjJ.
+.Iiikhkijj.
+IIiikhkijjJ
+jjjjjjjjJJJ
+..GYYYYyJ..
+..GYyfyYJ..
+..GYyfyYJ..
+..YYyyyYJ..
+...ijjjJ...'''.split()
+BRASS = {'h': C('crown', 5), 'I': C('crown', 4), 'i': C('crown', 3), 'j': C('crown', 2), 'J': C('crown', 1), 'k': C('crown', 0),
+         'G': (C(S, 5), C('flame', 3)), 'Y': (C(S, 4), C('flame', 3)), 'y': (C(S, 3), C('flame', 4)), 'f': (C(S, 2), C('flame', 4))}
 
 
 def lined(rows, letters):
@@ -366,6 +367,13 @@ def arched(c, cx, half, crown, spring, foot):
     """The hole of an arch: a half round on two straight sides."""
     yy, xx = M.grid_of(c)
     return (np.abs(xx - cx) <= half) & (yy <= foot) & ((yy >= spring) | (((xx - cx) / (half + .4)) ** 2 + ((yy - spring) / (spring - crown + .4)) ** 2 <= 1))
+
+
+def gate_lamp():
+    """The small brass lamp of Pixelheim's gate, a house stamped on its shade: the old kings took it, and it is hung back at the very end
+    (features/first_lamp). Its foot is its ring, where it hangs from the gate's `hook`."""
+    c, about = done(lined(GATE_LAMP, BRASS), 6, flame=[6, 14])
+    return c, dict(about, foot=[7, 2], cells=[1, 1])
 
 
 def voussoirs(c, cx, half, crown, spring, foot, wide, seed, base=4):
@@ -444,7 +452,7 @@ def roses(c, spots, blooms, seed):
 
 
 def scorched(c, g, hole, crown):
-    """The same gate the morning after: soot in tongues over every opening, a door gone, the lamp out, and the rose already back."""
+    """The same gate the morning after: soot in tongues over every opening, a door gone, and the rose already back."""
     yy, xx = M.grid_of(c)
     wood, clay, stone, lime = (c.a & (c.c // 8 == RAMP[r]) for r in (T, 'tile', S, P))
     n = noise(c.h, c.w, 6, 31, 11)
@@ -460,25 +468,24 @@ def scorched(c, g, hole, crown):
     for x, y in ((29, g - 20), (31, g - 12)):
         c.line(x, y, x, y + 6, C(T, 0))
     keystone(c, g - 45)
-    c.put(lined(GREAT_LAMP, SOOTY), 42, g - 39)
     for x, y, x2, y2 in ((77, g - 1, 78, g - 12), (78, g - 12, 75, g - 22), (75, g - 22, 77, g - 30)):
         c.line(x, y, x2, y2, C(T, 0))
     roses(c, [(77, g - 4, 2.2, 6)], [(76, g - 7), (78, g - 4)], 4)
     ink(c)
-    return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g))
+    return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g), hook=[47, g - 38])
 
 
 def keystone(c, y):
     """The stone that holds the arch: the arch's own, one shade lighter, the mason's one cut in it, and an iron eye under it."""
     for j in range(10):
         a, b = 43 + (j > 3) + (j > 7), 52 - (j > 3) - (j > 7)
-        c.rect(a, y + j, b, y + j, C(S, 5 if j < 9 else 4)); c.rect(b - 1, y + j, b, y + j, C(S, 4 if j < 9 else 3)); c.dot(a - 1, y + j, C(S, 2)); c.dot(b + 1, y + j, C(S, 2))
-    c.rect(45, y + 10, 50, y + 10, C(S, 2)); c.line(46, y + 5, 49, y + 2, C(S, 3)); c.rect(47, y + 8, 48, y + 10, INK)
+        c.rect(a, y + j, b, y + j, C(S, 4 if j else 5)); c.dot(a, y + j, C(S, 5)); c.rect(b - 1, y + j, b, y + j, C(S, 3)); c.dot(a - 1, y + j, C(S, 1)); c.dot(b + 1, y + j, C(S, 1))
+    c.rect(45, y + 10, 50, y + 10, C(S, 1)); c.line(46, y + 5, 49, y + 2, C(S, 2)); c.rect(47, y + 8, 48, y + 10, INK)
 
 
 def gate(state='open'):
-    """The town's: two old round towers, a room over the arch where somebody always waits up, and under its keystone the lamp one leaves
-    by. A rose climbs one side."""
+    """The town's: two old round towers, a room over the arch where somebody always waits up, and under its keystone the eye the lamp one leaves
+    by hung from. A rose climbs one side."""
     c, yy, xx = canvas(96, 108)
     g, cx, half = 100, 47.5, 13.5
     crown, spring, burnt = g - 35, g - 24, state == 'burnt'
@@ -534,9 +541,8 @@ def gate(state='open'):
     roses(c, [(77, g - 4, 3.2, 14), (78, g - 12, 2.6, 12), (77, g - 20, 2.8, 12), (75, g - 27, 2.6, 10), (77, g - 34, 2.4, 9), (74, g - 40, 2.2, 7)],
           [(76, g - 6), (78, g - 14), (75, g - 20), (77, g - 25), (74, g - 30), (77, g - 35), (73, g - 41), (79, g - 9)], 4)
     keystone(c, g - 45)
-    c.put(lined(GREAT_LAMP, BRASS), 42, g - 39)
     ink(c)
-    return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g), flame=[47, g - 29], sway=[[53, g - 63, 9, 9]])
+    return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g), hook=[47, g - 38], sway=[[53, g - 63, 9, 9]])
 
 
 def corbels(c, x0, x1, y, mask=True):
@@ -670,7 +676,7 @@ def pieces():
     out['tower'], out['tower_storks'], out['fort_tower'] = tower(), tower(True), fort_tower()
     for state in ('shut', 'open', 'burnt'):
         out['gate_town_' + state] = gate(state)
-    out['fort_gate_shut'], out['fort_gate_open'] = fort_gate(True), fort_gate(False)
+    out['fort_gate_shut'], out['fort_gate_open'], out['gate_lamp'] = fort_gate(True), fort_gate(False), gate_lamp()
     return out
 
 

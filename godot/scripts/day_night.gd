@@ -16,9 +16,8 @@ const MORNING_MINUTE := 360
 ## the scenery's shadows go as the lamps come on; highest halfway, at noon.
 const SUNRISE := -0.08
 const SUNSET := 0.58
-## Every shadow falls this way, east and a little south, all day: Shade
-## lights his art from the upper left, and the ruins' and walls' shadows
-## fall south and east (RuinArt).
+## Every shadow falls this way, east and a little south, all day: our art is
+## lit from the upper left.
 const SHADOW_WAY := Vector2(0.94, 0.34)
 ## How far a shadow reaches for each pixel of what casts it, with the sun at
 ## its height, and at most with the sun low; and how much longer it grows as
