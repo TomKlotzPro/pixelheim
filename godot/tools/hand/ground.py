@@ -12,7 +12,8 @@ python -B ground.py   writes godot/assets/world/land_*.png:
   the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
                green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is;
-  the inks     and last a row a country of the land (LANDS), a column a tone: kit.py's own colours, so no shader names one.
+  the inks     and last a row a country of the land (LANDS), a column a tone, then the marks', the stones' and the moss's:
+               kit.py's own colours, so no shader names one.
 Nothing in a block touches its border, so the shader deals them by a hash, mirrored or not, and no field repeats.
 """
 from kit import *
@@ -26,7 +27,7 @@ LOOKS = {  # joint, shaded side, three of its face, lit side, gleam
     'cobbles':   [('stone', 2), ('rime', 2), ('rime', 3), ('stone', 3), ('stone', 3), ('stone', 4), ('stone', 5)],
     'flags':     [('stone', 2), ('rime', 2), ('rime', 3), ('stone', 3), ('stone', 3), ('stone', 4), ('stone', 5)],
     'sandstone': [('earth', 3), ('earth', 4), ('earth', 5), ('plaster', 3), ('plaster', 3), ('plaster', 4), ('plaster', 5)],
-    'mossy':     [('stone', 2), ('stone', 3), ('stone', 3), ('stone', 4), ('stone', 4), ('stone', 5), ('stone', 5)],
+    'mossy':     [('rime', 2), ('stone', 3), ('rime', 3), ('rime', 4), ('stone', 4), ('stone', 4), ('rime', 5)],
     'setts':     [('rime', 1), ('stone', 2), ('stone', 2), ('rime', 2), ('rime', 2), ('rime', 3), ('stone', 4)],
     'basket':    [('earth', 3), ('earth', 3), ('earth', 4), ('earth', 4), ('timber', 4), ('earth', 5), ('plaster', 4)],
     'soil':      [('soil', 1), ('soil', 1), ('soil', 2), ('soil', 2), ('soil', 3), ('soil', 4), ('soil', 5)],
@@ -297,6 +298,31 @@ class Paving:
                 x += w
             y += h
 
+    def ashlar(self, tall, wide, round_by, rough, cracked=.2):
+        """Slabs of every size fitted together, no joint running on past three of them: an old court's floor."""
+        ys, xs = self.cut(*tall), self.cut(*wide)
+        down, across = (np.concatenate([[0], np.cumsum(k)]) for k in (ys, xs))
+        taken = np.zeros((len(ys), len(xs)), bool)
+        for j in range(len(ys)):
+            for i in range(len(xs)):
+                if taken[j, i]:
+                    continue
+                # As wide as it finds room, seldom a square: a slab, not a tile.
+                n = int(self.g.choice([1, 2, 2, 3]))
+                m = int(self.g.choice([1, 1, 2] if n > 1 else [1, 2]))
+                while i + n > len(xs) or taken[j, i:i + n].any() or across[i + n] - across[i] > 30:
+                    n -= 1  # (a pixel tells its stone's middle within 16)
+                while j + m > len(ys) or taken[j:j + m, i:i + n].any():
+                    m -= 1
+                taken[j:j + m, i:i + n] = True
+                x, y = int(across[i]), int(down[j])
+                w, h = int(across[i + n]) - x, int(down[j + m]) - y
+                mx, my = self.stone(x, y, w - 1, h - 1, round_by, rough)
+                if min(w, h) > 8 and self.g.random() < cracked:
+                    cx = x + int(self.g.integers(4, max(5, w - 4)))
+                    for k in range(int(self.g.integers(3, h))):
+                        self.dot(cx + k // 2, y + k, 2, mx, my)
+
     def sheet(self):
         return np.dstack([self.code * CODE, (self.off[..., 0] + 16) * 8, (self.off[..., 1] + 16) * 8]).astype(np.uint8)
 
@@ -362,22 +388,23 @@ def basket():
 def stones():
     cobbles, flags, sand, mossy, setts = (Paving(k) for k in (801, 802, 803, 804, 805))
     cobbles.courses((6, 8), (7, 12), 2, .7)
-    flags.courses((10, 13), (14, 24), 1, .5, .2)
+    flags.ashlar((6, 9), (8, 12), 1, .5)
     sand.courses((11, 15), (15, 25), 1, .7, .16)
-    mossy.courses((10, 14), (13, 23), 1, .6, .2)
+    mossy.ashlar((7, 10), (9, 13), 1, .6)
     setts.courses((5, 6), (6, 8), 1, .5)
     looks = [gravel(), cobbles, flags, sand, mossy, setts, basket(), soil()]
     return np.vstack([np.hstack([p.sheet() for p in looks[k:k + 4]]) for k in (0, 4)])
 
 
 def inks():
-    out = np.zeros((len(LANDS) + 2 + len(LOOKS), 8, 3), np.uint8)
+    out = np.zeros((len(LANDS) + 2 + len(LOOKS) + 1, 8, 3), np.uint8)
     for j, name in enumerate(LANDS):
         for tone in range(8):
             out[j, tone] = DAY[C(name, tone)]
     out[len(LANDS):len(LANDS) + 2] = [[DAY[c] for c in row] for row in (MARKS, STONES)]
-    out[len(LANDS) + 2:, 1:] = [[DAY[C(*c)] for c in row] for row in LOOKS.values()]
-    out[-1, 0] = DAY[C('soil', 0)]  # a field's far lip
+    out[len(LANDS) + 2:-1, 1:] = [[DAY[C(*c)] for c in row] for row in LOOKS.values()]
+    out[-2, 0] = DAY[C('soil', 0)]  # a field's far lip
+    out[-1] = [DAY[C('moss', t)] for t in range(8)]  # what grows in a court's joints
     return out
 
 

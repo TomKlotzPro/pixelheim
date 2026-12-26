@@ -19,7 +19,7 @@ func _sheet(rows: int) -> ImageTexture:
 
 func _cut(rows: int) -> SpriteFrames:
 	var sheet := _sheet(rows)
-	return FigureArt.cut(sheet, PunyArt._mirrored(sheet), {
+	return FigureArt.cut(sheet, PunyArt.mirrored(sheet), {
 		"cell": [SIZE, SIZE], "foot": [4, 7], "columns": {
 			"idle": {"at": 0, "frames": 1, "fps": 4, "loop": true}, "walk": {"at": 1, "frames": 2, "fps": 9, "loop": true},
 			"task": {"at": 3, "frames": 1, "fps": 4, "loop": true},
