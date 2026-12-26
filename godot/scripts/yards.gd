@@ -141,8 +141,8 @@ const PIECES := [
 	{"lamp": true, "cell": Vector2i(51, 18), "wall": true, "by": FORGE, "age": 3},
 	{"tile": HAY, "cell": Vector2i(73, 10), "by": FARM, "age": 3},
 	{"art": "chopping_block", "cell": Vector2i(62, 22), "by": LAWN, "age": 3},
-	# Pip's kite, where the wind left it.
-	{"art": "kite", "cell": Vector2i(59, 23), "roof": true, "by": LAWN, "age": 3},
+	# A kite, where the wind left it: caught on the eave.
+	{"art": "kite", "cell": Vector2i(60, 25), "wall": true, "by": LAWN, "age": 3},
 	# The City: dressed for the whole Reach to see.
 	{"art": "lamp_wall", "cell": Vector2i(39, 19), "wall": true, "by": HALL, "age": 4},
 	{"art": "lamp_wall", "cell": Vector2i(41, 19), "wall": true, "by": HALL, "age": 4},
