@@ -553,6 +553,17 @@ func test_no_swing_or_cast_starts_during_a_roll() -> void:
 	assert_true(hero.attacking, "and it fires then")
 
 
+## A reload frees the hero mid-roll, its tween still holding the piece that
+## draws them: what waited to call a piece goes with the hero (Player._run).
+func test_a_hero_freed_mid_roll_leaves_nothing_to_call() -> void:
+	var hero := _hero()
+	hero.moves.dodge(Vector2.RIGHT)
+	hero.free()
+	GameState.inventory_changed.emit()
+	await wait_seconds(float(Bestiary.dodge_rules()["seconds"]) + 0.1)
+	assert_engine_error_count(0, "no piece called without its hero")
+
+
 func test_a_stun_a_death_or_a_screen_drops_the_kept_press() -> void:
 	var hero := _hero()
 	var fired := [false]
