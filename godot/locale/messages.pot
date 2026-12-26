@@ -3937,6 +3937,10 @@ msgid "Each improvement keeps the old furniture's bonus, and the village and the
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Each keepsake you win is Maren's to see first, and the road says so. When she tells you what really happened on the mountain, she isn't smiling any more"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Each kill's gold, XP and loot rise where the foe fell again, mid-fight too, and LEVEL UP rises over the hero once more (Tom's playtest: it was fun to see)"
 msgstr ""
 
@@ -4481,6 +4485,10 @@ msgid "First Steps"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "First Walk"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "First look at the open world: walk the Ashenreach from town (beta)"
 msgstr ""
 
@@ -4630,6 +4638,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Four Walls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Four of us walked the new world from end to end, and this release is what we tripped over. Roads are clear of trees and huts, nobody stands behind their own chimney, and a foe going home squeezes past the next one instead of blocking the way"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5109,6 +5121,10 @@ msgid "In a conversation, Esc now says « quitter » in French"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In a fight you always see yourself: great beasts fade round you, name plates get out of the way, a charging mammoth faces where it charges, and your blows land where the beast is drawn. A potion drunk mid-swing always goes down, and under the ground, a faint light follows whoever came without a lantern"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come up at the foe's side rather than over your head, and a level-up's burst is drawn behind you"
 msgstr ""
 
@@ -5138,6 +5154,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In the City, a rosette of woven terracotta brick surrounds the fountain, with a path of it up to the hall's door"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In the Kings' Vault, the great door stands in full view, every guardian turns out to have been sitting on something stolen, and the Hollow King has sat for a new portrait"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5953,6 +5973,10 @@ msgid "Nothing Wasted"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Nothing a shop sells can be sold on for more than it costs. Our apologies to the lantern trade"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Nothing by day, and the same with the Light relief on or off"
 msgstr ""
 
@@ -6057,6 +6081,10 @@ msgid "Old Pell comes home with his canary and takes the room above Hilda's forg
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Old Pell takes his canary back himself, and she is on him the moment you hand her over. Bram remembers what you two did together, and walks home on his own feet. Sela keeps her inn in a tent sewn from its own curtains until the roof is back"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Old Scores"
 msgstr ""
 
@@ -6158,6 +6186,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8189,6 +8221,10 @@ msgid "The Night of Ash's dawn comes grey, its street lamps going out as it brea
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Night of Bells: five lanterns stand in a ring on the square, a ribbon on each. Fafnyr lies down on the roof like an old cat, his collar really comes off, and the fountain waits for the morning"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Open World"
 msgstr ""
 
@@ -8601,6 +8637,10 @@ msgid "The great foes are drawn anew at their full size, and at half their healt
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The great foes make their entrance whole, and a blow struck too early no longer cuts them short. The last chapter's lamp is yours to take with your own hands, and the last scene shows it lit from top to toe"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The ground healed around a lamp now frays where it meets the ash instead of ending in a clean disc"
 msgstr ""
 
@@ -8837,6 +8877,10 @@ msgid "The mountain's gate is a real gatehouse, the burnt steads keep their chim
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The mouse goes everywhere the keys do: a right click closes a page, the words at a page's foot can be clicked, so can the flags on the map, and the Menu has its Pause. A first click only chooses, and a class path asks before you take it for good"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The music and the sound effects arrive just after, in the background; until then you hear the game's own sounds"
 msgstr ""
 
@@ -8902,6 +8946,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The pad's Back button opens the dock's menu with a line chosen: every screen, and skills four to six, so a pad player can spend points and reach everything"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The pages read better: dates and sums are written out as they are said, the map's list tells you when it goes on, and a recipe counts all you carry. Some forty lines of the French were written again, and on a French keyboard the browser shows your own letters from the start"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9621,6 +9669,10 @@ msgid "Unfrozen"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Until the dragon gives his scale, the fountain is a proper building site: a basin half dug, a stone on the hoist, and a slate where the mason has drawn what he has in mind"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "VILLAGE PROJECTS: the town's charters are gone - each age of Pixelheim is now a handful of projects you fund one by one, with gold and a material from the wilds"
 msgstr ""
 
@@ -9870,6 +9922,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whoever talks to you has a face: seventy of them, drawn one by one"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whoever you talk to turns to face you. The hole in the ice can be fished from every side, fur boots hold on black ice, and a runaway cart flattens whatever stands before it"
 msgstr ""
 
 #: assets/data/changelog.json

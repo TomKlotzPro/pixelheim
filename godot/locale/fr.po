@@ -3937,6 +3937,10 @@ msgid "Each improvement keeps the old furniture's bonus, and the village and the
 msgstr "Chaque amélioration garde le bonus des anciens meubles, et le village comme le journal parlent de votre maison ; les meubles des anciennes sauvegardes disparaissent"
 
 #: assets/data/changelog.json
+msgid "Each keepsake you win is Maren's to see first, and the road says so. When she tells you what really happened on the mountain, she isn't smiling any more"
+msgstr "Chaque souvenir gagné se montre d'abord à Maren, et la piste à suivre le dit. Et quand elle raconte ce qui s'est vraiment passé là-haut, elle ne sourit plus"
+
+#: assets/data/changelog.json
 msgid "Each kill's gold, XP and loot rise where the foe fell again, mid-fight too, and LEVEL UP rises over the hero once more (Tom's playtest: it was fun to see)"
 msgstr "L'or, l'XP et le butin de chaque ennemi vaincu remontent de nouveau là où il est tombé, même en plein combat, et NIVEAU SUPÉRIEUR s'élève à nouveau au-dessus du héros (test de jeu de Tom : c'était chouette à voir)"
 
@@ -4481,6 +4485,10 @@ msgid "First Steps"
 msgstr "Premiers pas"
 
 #: assets/data/changelog.json
+msgid "First Walk"
+msgstr "Première promenade"
+
+#: assets/data/changelog.json
 msgid "First look at the open world: walk the Ashenreach from town (beta)"
 msgstr "Premier aperçu du monde ouvert : parcourez la Marche des Cendres depuis la ville (bêta)"
 
@@ -4631,6 +4639,10 @@ msgstr "Quarante lanternes"
 #: assets/data/changelog.json
 msgid "Four Walls"
 msgstr "Quatre murs"
+
+#: assets/data/changelog.json
+msgid "Four of us walked the new world from end to end, and this release is what we tripped over. Roads are clear of trees and huts, nobody stands behind their own chimney, and a foe going home squeezes past the next one instead of blocking the way"
+msgstr "Quatre d'entre nous ont traversé le nouveau monde de bout en bout, et cette version corrige ce sur quoi on a trébuché. Les routes sont dégagées, plus personne ne se tient derrière sa propre cheminée, et un ennemi qui rentre chez lui se faufile au lieu de barrer le passage"
 
 #: assets/data/changelog.json
 msgid "Four roles: Warrior, Mage, Rogue, Cleric"
@@ -5109,6 +5121,10 @@ msgid "In a conversation, Esc now says « quitter » in French"
 msgstr "Dans une conversation, la touche Échap indique désormais « quitter » en français"
 
 #: assets/data/changelog.json
+msgid "In a fight you always see yourself: great beasts fade round you, name plates get out of the way, a charging mammoth faces where it charges, and your blows land where the beast is drawn. A potion drunk mid-swing always goes down, and under the ground, a faint light follows whoever came without a lantern"
+msgstr "En plein combat, vous vous voyez toujours : les grandes bêtes s'effacent autour de vous, les panneaux se retirent, un mammouth qui charge regarde où il va, et vos coups portent là où la bête est dessinée. Une potion bue en plein élan passe toujours, et sous terre, une faible lueur accompagne qui est venu sans lanterne"
+
+#: assets/data/changelog.json
 msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come up at the foe's side rather than over your head, and a level-up's burst is drawn behind you"
 msgstr "En combat, le « ! » d'un ennemi se place au-dessus de lui, les nombres de vos coups apparaissent à côté de l'ennemi plutôt qu'au-dessus de votre tête, et l'éclat d'un niveau gagné se dessine derrière vous"
 
@@ -5139,6 +5155,10 @@ msgstr "Dans le navigateur"
 #: assets/data/changelog.json
 msgid "In the City, a rosette of woven terracotta brick surrounds the fountain, with a path of it up to the hall's door"
 msgstr "Dans la Cité, une rosace de briques tressées entoure la fontaine, avec une allée jusqu'à la porte de la mairie"
+
+#: assets/data/changelog.json
+msgid "In the Kings' Vault, the great door stands in full view, every guardian turns out to have been sitting on something stolen, and the Hollow King has sat for a new portrait"
+msgstr "Au Caveau des rois, la grande porte se voit enfin, chaque gardien couvait un objet volé, et le Roi Creux a posé pour un nouveau portrait"
 
 #: assets/data/changelog.json
 msgid "In the Mirefen, the narrow tips of four pools are now marsh you can walk on"
@@ -5953,6 +5973,10 @@ msgid "Nothing Wasted"
 msgstr "Rien de perdu"
 
 #: assets/data/changelog.json
+msgid "Nothing a shop sells can be sold on for more than it costs. Our apologies to the lantern trade"
+msgstr "Plus rien ne se revend plus cher qu'à l'achat. Toutes nos excuses au trafic de lanternes"
+
+#: assets/data/changelog.json
 msgid "Nothing by day, and the same with the Light relief on or off"
 msgstr "Rien de jour, et pareil avec le Relief des lumières activé ou non"
 
@@ -6057,6 +6081,10 @@ msgid "Old Pell comes home with his canary and takes the room above Hilda's forg
 msgstr "Le vieux Pell rentre avec son canari et s'installe dans la chambre au-dessus de la forge de Hilda ; ses améliorations coûtent un peu moins cher"
 
 #: assets/data/changelog.json
+msgid "Old Pell takes his canary back himself, and she is on him the moment you hand her over. Bram remembers what you two did together, and walks home on his own feet. Sela keeps her inn in a tent sewn from its own curtains until the roof is back"
+msgstr "Le vieux Pell reprend lui-même son canari, et l'a avec lui dès que vous le lui rendez. Bram se souvient de ce que vous avez fait ensemble, et rentre chez lui à pied. Et en attendant son toit, Sela tient l'auberge sous une tente cousue dans ses rideaux"
+
+#: assets/data/changelog.json
 msgid "Old Scores"
 msgstr "Vieux comptes"
 
@@ -6159,6 +6187,10 @@ msgstr "Pendant la Nuit des Cloches, le puits et les toits en feu affichent dés
 #: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
 msgstr "La première nuit, les maisons en feu éclairent la place en halos doux : fini les zones claires et sombres coupées en lignes droites"
+
+#: assets/data/changelog.json
+msgid "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it"
+msgstr "Sur la route de la montagne, les bois brûlés laissent place aux pins vivants au-dessus de la porte. Dans la Salle de verre, Crocgivre dort tout blanc près de votre bougie, et quand un escalier s'élève après un boss, le jour en descend"
 
 #: assets/data/changelog.json
 msgid "On the town's tour, a rebuilt building rises at its stop: the ruin gives way in a cloud of dust, the walls go up row by row, and it lands under confetti"
@@ -8189,6 +8221,10 @@ msgid "The Night of Ash's dawn comes grey, its street lamps going out as it brea
 msgstr "L'aube de la Nuit des Cendres se lève grise et ses réverbères s'éteignent ; cette nuit-là, la tente de Sela est une vraie tente et le four de la mairie est froid"
 
 #: assets/data/changelog.json
+msgid "The Night of Bells: five lanterns stand in a ring on the square, a ribbon on each. Fafnyr lies down on the roof like an old cat, his collar really comes off, and the fountain waits for the morning"
+msgstr "La Nuit des Cloches : cinq lanternes attendent en cercle sur la place, un ruban à chacune. Fafnyr se couche sur le toit comme un vieux chat, son collier tombe pour de bon, et la fontaine attend le matin"
+
+#: assets/data/changelog.json
 msgid "The Open World"
 msgstr "Le Monde ouvert"
 
@@ -8601,6 +8637,10 @@ msgid "The great foes are drawn anew at their full size, and at half their healt
 msgstr "Les grands ennemis sont redessinés à leur vraie taille, et à la moitié de leur vie leur propre caverne s'en mêle : la marée monte, la glace se fend, un wagonnet se détache, une vieille garde répond à sa cloche. L'un d'eux ne voulait qu'un peu de lumière"
 
 #: assets/data/changelog.json
+msgid "The great foes make their entrance whole, and a blow struck too early no longer cuts them short. The last chapter's lamp is yours to take with your own hands, and the last scene shows it lit from top to toe"
+msgstr "Les plus grands ennemis font leur entrée tout entiers, et un coup donné trop tôt ne les interrompt plus. La lampe du dernier chapitre se prend de vos propres mains, et la dernière scène la montre de la tête aux pieds"
+
+#: assets/data/changelog.json
 msgid "The ground healed around a lamp now frays where it meets the ash instead of ending in a clean disc"
 msgstr "La terre guérie autour d'une lanterne s'effiloche désormais au contact de la cendre, au lieu de s'arrêter en un disque net"
 
@@ -8837,6 +8877,10 @@ msgid "The mountain's gate is a real gatehouse, the burnt steads keep their chim
 msgstr "La porte de la montagne est un vrai corps de garde, les fermes brûlées gardent leur cheminée et leurs poutres, et le chemin de la Porte-Givre a son talus de neige"
 
 #: assets/data/changelog.json
+msgid "The mouse goes everywhere the keys do: a right click closes a page, the words at a page's foot can be clicked, so can the flags on the map, and the Menu has its Pause. A first click only chooses, and a class path asks before you take it for good"
+msgstr "La souris va partout où vont les touches : un clic droit referme la page, les mots du bas de page se cliquent, les drapeaux de la carte aussi, et le Menu a sa Pause. Un premier clic ne fait que choisir, et une voie de classe pose la question avant d'être prise pour de bon"
+
+#: assets/data/changelog.json
 msgid "The music and the sound effects arrive just after, in the background; until then you hear the game's own sounds"
 msgstr "La musique et les bruitages arrivent juste après, en arrière-plan ; d'ici là, vous entendez les sons du jeu lui-même"
 
@@ -8903,6 +8947,10 @@ msgstr "Les lignes du sac tiennent de nouveau dans leur cadre : les noms trop 
 #: assets/data/changelog.json
 msgid "The pad's Back button opens the dock's menu with a line chosen: every screen, and skills four to six, so a pad player can spend points and reach everything"
 msgstr "Le bouton Retour de la manette ouvre le menu du dock avec une ligne choisie : chaque écran, et les compétences quatre à six, pour qu'on puisse tout atteindre et dépenser ses points à la manette"
+
+#: assets/data/changelog.json
+msgid "The pages read better: dates and sums are written out as they are said, the map's list tells you when it goes on, and a recipe counts all you carry. Some forty lines of the French were written again, and on a French keyboard the browser shows your own letters from the start"
+msgstr "Les pages se lisent mieux : les dates et les sommes s'écrivent comme on les dit, la liste de la carte prévient quand elle continue, et une recette compte tout ce que vous portez. Une quarantaine de phrases ont été réécrites, et sur un clavier AZERTY, le navigateur montre vos lettres dès le début"
 
 #: assets/data/changelog.json
 msgid "The paladin's heals grow with strength and are worth casting; the cleric's Mend heals less and costs more, and the great heals, a path's too, ask a share of the mana pool"
@@ -9621,6 +9669,10 @@ msgid "Unfrozen"
 msgstr "Dégelé"
 
 #: assets/data/changelog.json
+msgid "Until the dragon gives his scale, the fountain is a proper building site: a basin half dug, a stone on the hoist, and a slate where the mason has drawn what he has in mind"
+msgstr "Tant que le dragon n'a pas donné son écaille, la fontaine est un vrai chantier : un bassin à moitié creusé, une pierre au bout du palan, et une ardoise où le maçon a dessiné ce qu'il a en tête"
+
+#: assets/data/changelog.json
 msgid "VILLAGE PROJECTS: the town's charters are gone - each age of Pixelheim is now a handful of projects you fund one by one, with gold and a material from the wilds"
 msgstr "CHANTIERS DU VILLAGE : adieu les chartes du village - chaque âge de Pixelheim est désormais une poignée de chantiers à financer un par un, avec de l'or et un matériau des terres sauvages"
 
@@ -9871,6 +9923,10 @@ msgstr "Qui a du travail"
 #: assets/data/changelog.json
 msgid "Whoever talks to you has a face: seventy of them, drawn one by one"
 msgstr "Tous ceux qui vous parlent ont un visage : soixante-dix, dessinés un par un"
+
+#: assets/data/changelog.json
+msgid "Whoever you talk to turns to face you. The hole in the ice can be fished from every side, fur boots hold on black ice, and a runaway cart flattens whatever stands before it"
+msgstr "La personne à qui vous parlez se tourne vers vous. Le trou dans la glace se pêche de tous les côtés, les bottes fourrées tiennent sur la glace noire, et un wagonnet lancé renverse tout ce qui est devant lui"
 
 #: assets/data/changelog.json
 msgid "Whole Lines"
