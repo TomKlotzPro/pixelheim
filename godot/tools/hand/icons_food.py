@@ -67,14 +67,14 @@ cccccc33bbbbba
 
 BRANNS_LUNCH = rows('''
 ..........gG..
-.....44...gGG.
-...444444.gGGh
-.4444444443gGh
-34444444433gGh
-y334444332ygGh
-yyy3332yyy2ghb
-3yyyyyyysSSbbB
-b333yy2sStSSwB
+....332...gGG.
+..3344433.gGGh
+33444444433gGh
+23344444332gGh
+y223443322ygGh
+yyy2332yyyyghb
+3yyy22yysSSbbB
+b33yyy3sStSSwB
 wbB333sStSSsb.
 .wwBb2sSSStsb.
 ..bwwBBsssBb..
@@ -96,21 +96,6 @@ FESTIVAL_PIE = rows('''
 ..edddddddDD..
 ....ddddDD....''', crown='.1234', ember='...r', madder='...F', slate='..Dde')
 
-LAST_BISCUIT = rows('''
-....3444......
-..34444333....
-.3444433333...
-.344333o332...
-34433333322w..
-343o333332w...
-33333333wwn...
-3333333wn.....
-233o3333wwww..
-23333333o3321.
-.233333332221.
-.22233332221..
-..1222222111.4
-....11111..32.''', pale='..1234', sand='..n..w', umber='..o')
 
 
 # ------------------------------------------------------------------ cheeses
@@ -169,6 +154,13 @@ def bend(*p, n=90):
     u = np.linspace(0, 1, n)[:, None]
     a, b, d = [np.array(q, float) for q in p]
     return (1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * d
+
+
+def curve(*p):
+    """A spine through every one of these points."""
+    p = np.array([p[0], *p, p[-1]], float)
+    u = np.linspace(0, 1, 60, endpoint=False)[:, None]
+    return np.concatenate([(2 * b + (d - a) * u + (2 * a - 5 * b + 4 * d - e) * u ** 2 + (3 * b - a - 3 * d + e) * u ** 3) / 2 for a, b, d, e in zip(p, p[1:], p[2:], p[3:])] + [p[-1:]])
 
 
 class Body:
@@ -292,19 +284,20 @@ def moss_eel(c):
     """A ribbon that never lies straight, under its moss, and still dripping."""
     large = c.w > 16
     z = 26 / 14 if large else 1
-    u = np.linspace(0, 1, 240)
-    wave = 1.2 * np.sin(u * 2 * np.pi * 1.9 + .3)
-    x, y = 2.6 + 9.6 * u + wave, 3.4 + 8.8 * u - wave
-    b = Body(c, np.stack([(x - 7.5) * z + (c.w - 1) / 2, (y - 7.5) * z + (c.h - 1) / 2], 1), [(0, 1.1 * z), (.08, 1.7 * z), (.3, 1.5 * z), (.65, 1.4 * z), (1, .4 * z)])
+    way = (curve((2, 6.4), (3.6, 3.8), (6.2, 4), (7.4, 7.2), (8.6, 10.6), (11.2, 11), (13, 8.4)) - 7.5) * z + (c.w - 1) / 2
+    if large:  # one long fin, down to the tip of the tail
+        b = Body(c, way, [(0, 1), (.3, 2), (.4, 3.4), (.8, 2.8), (1, .8)], [(0, 1), (1, .7)])
+        b.bands((2, 'bog', 3))
+    b = Body(c, way, [(0, .9 * z), (.07, 1.35 * z), (.6, 1.2 * z), (1, .4 * z)])
     b.bands((-.1, 'bog', 1), (.5, 'bog', 2), (2, 'bog', 4))
     if large:
-        for x, y, rows_ in ((11, 8, ['.mM..', 'mmMM.', 'nmmmM', '.n.n.', '.n...']), (8, 13, ['mM.', 'mmM', 'nmm', '.n.', '.n.']), (17, 13, ['.MM.', 'Mmmm', 'nmmn', '.n..', '.n..'])):
+        for x, y, rows_ in ((6, 3, ['..MMm..', '.MMmmm.', 'mMmmmmn', 'm.nm.nn', 'n..n..n', '...n...']), (12, 11, ['.Mm..', 'MMmm.', 'mmmmn', 'n.mn.', '..n..']), (17, 18, ['.MM.', 'Mmmm', 'mnmn', 'n..n'])):
             c.map(x, y, rows_, key(dry='.nmM'))
-        c.map(10, 21, ['.d', 'dd', 'dD'], key(water='...Dd'))
+        c.map(9, 19, ['.d', 'dd', 'dD'], key(water='...Dd'))
     else:
-        for x, y, rows_ in ((6, 4, ['mM.', 'nmM', '.n.']), (4, 7, ['mM', 'nm']), (10, 7, ['mM', 'nm', '.n'])):
+        for x, y, rows_ in ((4, 2, ['.Mm.', 'Mmmn', 'n.n.']), (7, 7, ['Mm', 'mn']), (10, 11, ['Mm', 'nn'])):
             c.map(x, y, rows_, key(dry='.nmM'))
-    c.dot(*b.at(.05, -.35), INK)
+    c.dot(*b.at(.05, -.3), INK)
 
 
 def sunfin(c):
@@ -353,17 +346,17 @@ HUNTERS_STEW = rows('''
 ...222211111..''', plaster='....w', oxblood='..D.mM', rust='...r', timber='.1234', dryish='..gG')
 
 FOUNTAIN_ROAST = rows('''
-...........w.w
-...3333...wwww
-..344333..yww.
-.34433333.32..
-.343333334322.
-34333333433221
-33333334332221
-33322343322211
-23322233222211
-.2233222222211
-..2222211111..
+..........w.w.
+.........wwwww
+...333....wwy.
+..34433...yy..
+.3443333..32..
+.34333333343..
+34333333343221
+33333333433221
+33223334332221
+23332243322211
+.2222222222111
 lLbbbbbbbbbgGb
 bBbbbbbbbbbbBb
 ..BBBBBBBBBB..''', gold='.1234', ivory='...yw', leaf='...gG', amber='...lL', woad='..Bb')
@@ -740,22 +733,29 @@ def festival_pie(c):
 
 def last_biscuit(c):
     """The marks are a goblin's: small, close, and in no hurry."""
+    large = c.w > 16
+    z = 1 if large else 26 / 14
     yy, xx = across(c)
-    disc = ellipse(28, 28, 13, 12.8, 11.6, 10.6)
-    whole = disc | move(disc, 0, 1) | move(disc, 0, 2)
-    bite = np.min([np.hypot(xx - x, yy - y) - r for x, y, r in ((24.6, 4, 4), (21.4, 8.6, 3.4), (18.6, 13, 3.4), (21, 17.6, 3.2), (25, 21, 3.4), (25, 12, 5))], axis=0)
+    x, y = (xx - (c.w - 1) / 2) * z + 13.5, (yy - (c.h - 1) / 2) * z + 13.5
+    q = np.hypot((x - 13) / 11.6, (y - 12.8) / 10.6)
+    disc = q <= 1
+    whole = disc | move(disc, 0, 1) | (move(disc, 0, 2) & large)
+    bite = np.min([np.hypot(x - a, y - b) - r for a, b, r in ((24.6, 4, 4), (21.4, 8.6, 3.4), (18.6, 13, 3.4), (21, 17.6, 3.2), (25, 21, 3.4), (25, 12, 5))], axis=0)
     left = whole & (bite > 0)
     c.fill(left, 'pale', 1)
     c.fill(left & disc, 'pale', 3)
-    q = np.hypot((xx - 13) / 11.6, (yy - 12.8) / 10.6)
     c.fill(left & disc & (q > .82), 'pale', 2)
-    c.fill(left & disc & (q > .8) & (xx + yy < 22), 'pale', 4)
-    c.fill(left & disc & (bite < 1.5), 'ivory', 4)
-    c.fill(left & disc & (bite < 1.5) & (yy > 14), 'ivory', 3)
-    for x, y in ((8, 7), (13, 6), (5, 12), (11, 12), (8, 17), (14, 18)):
-        c.rect(x, y, x + 1, y, C('pale', 1)); c.rect(x, y + 1, x + 1, y + 1, C('pale', 4))
-    c.map(21, 12, ['.ww', '.wp', '...', '...'], key(pale='..p', ivory='....w'))
-    c.map(20, 22, ['..ww', '..wp', '....', 'wp..'], key(pale='..p', ivory='....w'))
+    c.fill(left & disc & (q > .8) & (x + y < 22), 'pale', 4)
+    c.fill(left & disc & (bite < 1.5 * z), 'ivory', np.where(y > 14, 3, 4))
+    if large:
+        for a, b in ((8, 7), (13, 6), (5, 12), (11, 12), (8, 17), (14, 18)):
+            c.rect(a, b, a + 1, b, C('pale', 1)); c.rect(a, b + 1, a + 1, b + 1, C('pale', 4))
+        c.map(21, 12, ['.ww', '.wp'], key(pale='..p', ivory='....w'))
+        c.map(20, 22, ['..ww', '..wp', '....', 'wp..'], key(pale='..p', ivory='....w'))
+    else:
+        for a, b in ((4, 5), (8, 4), (4, 9), (7, 8), (8, 11)):
+            c.dot(a, b, C('pale', 1))
+        c.map(11, 7, ['wp'], key(pale='..p', ivory='....w'))
 
 
 def smugglers_rum(c):
@@ -794,5 +794,5 @@ bbbb.bbbss
 SMALL = {'apple': APPLE, 'bread': BREAD, 'branns_lunch': BRANNS_LUNCH, 'honey_loaf': HONEY_LOAF, 'cheese_wheel': CHEESE_WHEEL,
          'fresh_fish': fresh_fish, 'icefin': icefin, 'bridge_trout': bridge_trout, 'smug_pike': smug_pike, 'moss_eel': moss_eel, 'sunfin': sunfin,
          'dried_meat': DRIED_MEAT, 'hunters_stew': HUNTERS_STEW, 'lamplighters_supper': lamplighters_supper, 'fountain_roast': FOUNTAIN_ROAST, 'city_banquet': CITY_BANQUET,
-         'spiced_sausage': SPICED_SAUSAGE, 'festival_pie': FESTIVAL_PIE, 'last_biscuit': LAST_BISCUIT, 'shaft_cheese': SHAFT_CHEESE, 'smugglers_rum': SMUGGLERS_RUM}
+         'spiced_sausage': SPICED_SAUSAGE, 'festival_pie': FESTIVAL_PIE, 'last_biscuit': last_biscuit, 'shaft_cheese': SHAFT_CHEESE, 'smugglers_rum': SMUGGLERS_RUM}
 LARGE = {name: globals()[name] for name in SMALL}
