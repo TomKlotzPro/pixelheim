@@ -604,7 +604,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/mine_carts/mine_carts.gd` — The mine's carts (the Blackiron Shafts' idea to play with): an ore cart stands at the end of its rail (a map's `track` cells, its own the `cart` one).
 - `scripts/features/mine_carts/mine_carts_layer.gd` — The mine's carts laid on a floor that has any (MineCarts), their rails under everyone who walks there.
 - `scripts/features/mirefen/feature.gd` — The Mirefen alive in the harness (PIX-401)
-- `scripts/features/mirefen/mire_art.gd` — What the Mirefen stands in that Shade's sheets don't draw (PIX-401)
+- `scripts/features/mirefen/mire_art.gd` — The will-o'-wisps' glow over the Mirefen (PIX-401)
 - `scripts/features/mirefen/mire_dressing.gd` — The Mirefen alive (PIX-401, the v0.307 world audit: « a uniform fen of puddles and a few shrubs, one ruin and two camps »)
 - `scripts/features/near_sounds/feature.gd` — The pieces heard where they stand (PIX-585: v0.420's jetty at Saltmere, its cloth in the wind and the burnt steads were silent)
 - `scripts/features/night_shadows/feature.gd` — The lamps' shadows in the harness (PIX-490)
@@ -671,7 +671,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/juice.gd` — How a fight feels (PIX-226): a pure-white flash when a blow lands, a death that dissolves pixel by pixel into embers, a squash and stretch on the hero, and a slash's arc trailing every swing in the weapon's colour.
 - `scripts/kept_ground.gd` — A map's ground as its first visit this session worked it out (One Reach, PIX-269, step 4)
 - `scripts/keycap.gd` — A key the player can press, drawn as one (PIX-193)
-- `scripts/lamp_art.gd` — Lamps and lit windows (PIX-311).
+- `scripts/lamp_art.gd` — Lamps (PIX-311).
 - `scripts/layout.gd` — Where a screen's pieces may go (Solid Ground, PIX-229/230): inside the canvas the player sees.
 - `scripts/ledger_screen.gd` — A ledger of the village, a page of the courier's book (GoodsPage)
 - `scripts/light_rig.gd` — The world's light, frame by frame (PIX-221)
