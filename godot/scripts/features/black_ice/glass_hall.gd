@@ -15,13 +15,15 @@ extends SecondHalf
 ## it, on this visit and every later one.
 
 ## Its bed before the ribs, and the candle between its paws, in pixels: just
-## where its picture still holds the lantern the hero took home.
+## where it held the lantern the hero took home.
 const NEST := Vector2(28.0, 14.9) * 16.0
 const CANDLE := Vector2(4, 4)
 const SNORE := Vector2(-34, -30)
 ## The picture of its fall it sleeps in: curled up.
 const LIES := 5
 const CRAWL_S := 1.4
+## Paler than a fire: in its orange a white wyrm lay there brown as a boulder.
+const CANDLELIGHT := Color(1.0, 0.88, 0.7)
 
 ## The cells the bands lie on, and how they stand: "" firm, "told", "black".
 var cells: Array[Vector2i] = []
@@ -113,10 +115,10 @@ func _sleep(crawls: bool) -> void:
 	glow.material = Lights.glow()
 	glow.position = Vector2(0, -8)
 	candle.add_child(glow)
-	candle.add_child(Lights.make(Vector2(0, -8), 110.0, Lights.FIRE, 0.8, true))
+	candle.add_child(Lights.make(Vector2(0, -8), 64.0, CANDLELIGHT, 0.5, true))
 	var bed := Node2D.new()
 	bed.position = _lay if crawls else NEST
-	bed.add_child(EnemyDrawing.sleeper(boss(), "left", LIES))
+	bed.add_child(EnemyDrawing.sleeper(boss(), "left", LIES, "bosses/rimefang_free"))
 	bed.add_child(EnemyDrawing.sleep_cue(SNORE))
 	add_child(bed)
 	add_child(candle)

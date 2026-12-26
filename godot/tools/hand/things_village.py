@@ -408,11 +408,10 @@ def chest(opened=False):
         c.fill(back & (yy == 12), wood, 0)
         for x in straps:
             c.fill(back & (xx >= x) & (xx <= x + 2) & (yy > 9), IRON, np.where(yy < 15, 2, 1))
-        gold = ellipse(h, w, 14.5, 23.4, 8.4, 4) & (yy < y)
-        c.fill(gold, 'gilt', np.where((xx - 14.5) / 8 + (yy - 21) / 4 < -.2, 2, 1)); c.fill(gold & ((xx + yy * 2) % 5 == 0), 'gilt', 0)
-        c.rect(10, 21, 12, 21, C('gilt', 3)); c.rect(17, 22, 18, 22, C('gilt', 3))
-        glints = {'w': (C('gilt', 4), C('gilt', 4)), 'y': (C('gilt', 3), C('gilt', 3))}
-        c.map(9, 20, ['.w.', 'wwy', '.y.'], glints); c.map(18, 21, ['ww', 'yy'], glints)
+        # emptied: its red lining, and the one coin nobody could reach
+        lining = ellipse(h, w, 15, 23.4, 9.2, 3.6) & (yy < y)
+        c.fill(lining, 'red', np.where(xx < 11, 1, 0)); c.fill(lining & (yy < 21), wood, 0)
+        c.dot(21, 23, C('gilt', 3)); c.dot(22, 23, C('gilt', 1))
     else:
         dome = lid_at(14)
         c.fill(dome, wood, np.select([yy < 16, yy < 19, yy < 22], [4, 3, 2], 1) - (xx > 23))

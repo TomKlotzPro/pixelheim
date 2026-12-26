@@ -881,10 +881,10 @@
       ],
       "deedLines": {
         "outfit:frostweave": "All five pieces of Frostweave! I knitted for a whole winter once and got one mitten.",
-        "hunt:rimefang": "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
+        "hunt:rimefang": "You left Rimefang your candle! I take it a fresh one on Thursdays now. Don't tell Gunnar. He counts the candles."
       },
       "linesWhen": [
-        {"when": {"kind": "hunted", "named": "rimefang"}, "lines": ["Rimefang had blown its candle out in its sleep, and was looking very guilty about it. I left it a longer one.", "Frost lilies only open in the snow. Vex in Pixelheim swears by them."]},
+        {"when": {"kind": "hunted", "named": "rimefang"}, "lines": ["Last Thursday Rimefang had blown its candle out in its sleep, and looked very guilty about it. I left it a longer one.", "Frost lilies only open in the snow. Vex in Pixelheim swears by them."]},
         {"when": {"kind": "project", "projectId": "waystation_frostgate"}, "lines": ["My frost lilies, in the road's lamp, and the ash heals twice as fast. Vex says it was her idea."]},
         {"when": {"kind": "delivered", "questId": "letter_aske"}, "lines": ["Aske opened Liane's door for your letter. Fifty years shut, and he's complaining about the draught."]}
       ]

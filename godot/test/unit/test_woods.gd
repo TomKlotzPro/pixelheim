@@ -60,8 +60,14 @@ func test_each_region_grows_its_own() -> void:
 	var burnt := _view("blackiron").snags
 	assert_gt(burnt.size(), 10, "dead trees on the burnt rock")
 	assert_eq(of.call(burnt, ["dead", "bush_burnt", "rock_burnt"]), [], "and nothing green")
-	var high := _view("mountain_road").rim_woods
+	var road := _view("mountain_road")
+	var high := {}
+	var low := {}
+	for cell: Vector2i in road.rim_woods:
+		(high if road.data.size.y - cell.y >= Woods.FIRE_ROWS else low)[cell] = road.rim_woods[cell]
 	assert_eq(of.call(high, ["pine", "fern", "bush", "mushroom", "stump", "log", "rock"]), [], "pines up the mountain")
+	var dead: int = low.size() - of.call(low, ["dead", "bush_burnt", "rock_burnt"]).size()
+	assert_between(dead, low.size() / 4, low.size() * 9 / 10, "burnt ones among them above the gate (%d of %d)" % [dead, low.size()])
 
 
 ## No leaf in the snow: whatever the woods stand on ground under it, a map's

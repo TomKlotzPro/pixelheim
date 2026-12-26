@@ -860,8 +860,10 @@ func sleep(on: bool) -> void:
 ## A named foe asleep for good in its room (the Hollow King on his gold,
 ## Rimefang round its candle): the `lies`th picture of its fall, still, its
 ## feet where it is put.
-static func sleeper(named_id: String, faces: String, lies: int) -> AnimatedSprite2D:
+static func sleeper(named_id: String, faces: String, lies: int, sheet := "") -> AnimatedSprite2D:
 	var art := PunyArt.fighter(Hunts.fighter(named_id))
+	if sheet != "":
+		art = art.merged({"sheet": sheet}, true)
 	var asleep := AnimatedSprite2D.new()
 	asleep.sprite_frames = PunyArt.frames(art)
 	asleep.offset = Vector2(0, PunyArt.lift(art))

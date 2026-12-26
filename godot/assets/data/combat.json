@@ -6771,6 +6771,7 @@
       "mapId": "frostgate",
       "x": 39,
       "y": 24,
+      "hole": [[39, 23], [40, 23]],
       "catches": [
         [
           "icefin",

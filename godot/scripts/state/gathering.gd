@@ -328,11 +328,20 @@ static func _shuffle(cells: Array, key: String) -> void:
 
 ## The places to fish from: stand there facing the water and press E. A
 ## spot `w` cells wide runs east from its cell (PIX-614: Saltmere's jetty
-## head, two planks wide, fished from its west plank alone).
-static func fishing_spot_at(map_id: String, cell: Vector2i) -> Dictionary:
+## head, two planks wide, fished from its west plank alone); one with a `hole`
+## is fished from any side of those cells, whichever way `faced` lies.
+static func fishing_spot_at(map_id: String, cell: Vector2i, faced := Vector2i(-1, -1)) -> Dictionary:
 	for spot: Dictionary in Bestiary.fishing_spots():
 		var east := cell.x - int(spot["x"])
-		if spot["mapId"] == map_id and cell.y == int(spot["y"]) and east >= 0 and east < int(spot.get("w", 1)):
+		if spot["mapId"] == map_id and (cell.y == int(spot["y"]) and east >= 0 and east < int(spot.get("w", 1)) or [faced.x, faced.y] in spot.get("hole", [])):
+			return spot
+	return {}
+
+
+## The fishing spot whose own water gives `item_id`, empty if none does.
+static func fished_at(item_id: String) -> Dictionary:
+	for spot: Dictionary in Bestiary.fishing_spots():
+		if spot.get("catches", []).any(func(each: Array) -> bool: return each[0] == item_id):
 			return spot
 	return {}
 

@@ -28,6 +28,7 @@ const SINK := 2.0
 const RINGS_S := 0.45
 ## Where the line leaves the hero: about their hand, from their feet.
 const HAND := Vector2(0, -6)
+const ASIDE := 15.0
 
 signal dipped
 ## How it ended: "landed", "early" or "late".
@@ -63,6 +64,10 @@ static func cast(world: World, spot: Dictionary) -> FishingLine:
 	line.from = world.player_cell
 	line.cell = world.interaction.facing_cell()
 	line.position = MapView.center(line.cell)
+	# Cast north, it lies to one side: the hero's back hid the float and its dip.
+	if line.cell.y < line.from.y:
+		var east := world.map.tile_at(line.cell + Vector2i.RIGHT) in PunyTerrain.WATERS
+		line.position.x += ASIDE if east else -ASIDE
 	# Bright at night too, as the words over the world (PIX-221): the dip is
 	# read by the float's colour, which the dark dulled to nothing.
 	line.material = Lights.unshaded()

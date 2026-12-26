@@ -39,6 +39,9 @@ const CORNERS := [3, 6, 9, 12]
 ## a layer is one canvas item, and Godot lights one by a few lights only
 ## (MapView.LIGHT_BLOCK).
 const SPAN := MapView.LIGHT_BLOCK
+## How many rows of the fort's yard its south wall stands before: nobody walks
+## there, where the hero and the turncoats fought inside the masonry.
+const HIDES := 2
 
 static var _tiles: TileSet
 static var _sources := {}
@@ -47,7 +50,7 @@ static var _sources := {}
 ## The wall on `grid` (its cells of PunyTerrain.RAMPART), as drawn: {"pieces":
 ## {cell: its picture}, "towers": {corner cell: its picture}, "gates": [`gates`'
 ## and the "piece" each is], "covers": [cells past the wall a gatehouse stands
-## on]}. `ashen`: the town still lies in its ruins (Town.ruins).
+## on, and the fort's yard its wall hides]}. `ashen`: the town still lies in its ruins (Town.ruins).
 static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary:
 	var out := {"pieces": {}, "towers": {}, "gates": gates(grid), "covers": []}
 	var stone: String = STONE[map_id]
@@ -61,6 +64,10 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 			out["towers"][cell] = once.get(cell, TOWER[stone])
 		elif once.has(cell):
 			out["pieces"][cell] = once[cell]
+		if stone == "fort" and sides == ACROSS:
+			for up in range(1, HIDES + 1):
+				if grid.get(cell + Vector2i.UP * up, "") == "stone":
+					out["covers"].append(cell + Vector2i.UP * up)
 	for gate: Dictionary in out["gates"]:
 		gate["piece"] = BURNT if ashen else GATE[stone]
 		out["covers"].append_array(gate["tops"])

@@ -33,6 +33,8 @@ const BRASS := Color("fbe08a")
 ## How far it leans as it swings (half as far, held, with Reduce motion on),
 ## in radians, how fast, and over how long it settles, in seconds.
 const LEANS := 0.6
+## How far behind its cell's south edge a bell's two posts stand, in pixels.
+const DEEP := 9.0
 const SWINGS := 7.0
 const SETTLES := 8.0
 ## How thick a blow finds it, and where its words rise, off its middle.
@@ -154,10 +156,13 @@ static func mark() -> Texture2D:
 
 ## The bell on `cell`: its frame, and the bell on the frame's hook.
 func _hang(cell: Vector2i) -> Sprite2D:
-	var frame := DungeonLayer.stand(view, "bell_frame", DungeonLayer.foot_of(cell))
+	# Its two posts stand across its cell's middle: whoever is beside it, or
+	# answers it there, is in front of them.
+	var frame := DungeonLayer.stand(view, "bell_frame", DungeonLayer.foot_of(cell) - Vector2(0, DEEP))
+	frame.offset.y += DEEP
 	var bell := WorldArt.sprite(DungeonArt.MORE, "bell_hung")
 	var hook: Array = WorldArt.about(DungeonArt.MORE, "bell_frame")["hook"]
-	bell.position = Vector2(float(hook[0]), float(hook[1])) - WorldArt.foot(DungeonArt.MORE, "bell_frame")
+	bell.position = Vector2(float(hook[0]), float(hook[1]) + DEEP) - WorldArt.foot(DungeonArt.MORE, "bell_frame")
 	frame.add_child(bell)
 	return bell
 

@@ -34,6 +34,8 @@ const EDGE := Color(1.0, 0.95, 0.85, 0.3)
 ## The daylight flares as the stair opens, by this share of the way out's
 ## lamp at its height, and settles to it.
 const FLARE := 1.2
+## The daylight over the last step, in pixels.
+const DAY := Vector2i(34, 58)
 
 ## The slabs give (Delve shakes the view and raises the dust).
 signal sinking
@@ -48,6 +50,7 @@ var _cracks: Array[Vector2i] = []
 var _shown := 0
 var _stair: Sprite2D
 var _glow: PointLight2D
+var _day: Sprite2D
 
 
 func _ready() -> void:
@@ -62,9 +65,28 @@ func _ready() -> void:
 	# A floor: the lights never rim it (PIX-531), its corner's notch nor its glow.
 	_stair.material.set_shader_parameter("relief_rimmed", false)
 	add_child(_stair)
+	# The day it climbs to: without it the last step led to a pale slab.
+	_day = Sprite2D.new()
+	_day.texture = _daylight()
+	_day.position = Vector2(TILE / 2.0, TILE - WorldArt.size(found[0], found[1]).y + 4.0 - DAY.y / 2.0)
+	_day.material = Lights.glow()
+	_day.modulate.a = 0.0
+	add_child(_day)
 	_glow = Lights.make(Vector2(TILE, TILE) / 2.0, DungeonLayer.WAY_OUT_GLOW, Lights.WAY_OUT, 0.0)
 	_glow.set_meta("pulse", true)
 	add_child(_glow)
+
+
+## A shaft of day, wider and fainter as it goes up, soft at its sides.
+static func _daylight() -> Texture2D:
+	var out := Image.create_empty(DAY.x, DAY.y, false, Image.FORMAT_RGBA8)
+	for y in DAY.y:
+		var low := (y + 1.0) / DAY.y
+		var half := lerpf(DAY.x / 2.0, 9.0, low)
+		for x in DAY.x:
+			var side := absf(x + 0.5 - DAY.x / 2.0) / half
+			out.set_pixel(x, y, Color(Lights.WAY_OUT, 0.8 * low * low * clampf((1.0 - side) * 1.6, 0.0, 1.0)))
+	return ImageTexture.create_from_image(out)
 
 
 ## Where it stands: "cracking", "sinking", then "open".
@@ -87,6 +109,7 @@ func _process(delta: float) -> void:
 		sinking.emit()
 	var sunk := clampf((t - CRACK_S) / SINK_S, 0.0, 1.0)
 	_stair.material.set_shader_parameter("dissolve", 1.0 - sunk)
+	_day.modulate.a = sunk
 	_glow.set_meta("energy", Lights.WAY_OUT_ENERGY * (sunk + FLARE * sin(PI * sunk)))
 	if phase() == "open":
 		Depths.open_way_out(map, cell)

@@ -555,6 +555,12 @@ func hold_out(side: Vector2i) -> void:
 	sprite.frame = 1
 
 
+## Turned to the hero on `side` of them, who has a word with them.
+func look_to(side: Vector2i) -> void:
+	_look_left = LOOK_SECONDS
+	_idle(Gait.dir_of(Vector2(side)))
+
+
 func _idle(dir: String) -> void:
 	_facing = dir
 	sprite.play(_resting(dir))

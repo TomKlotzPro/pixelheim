@@ -1117,12 +1117,12 @@ def foot(clay, at, way, n, skin, nail, shaggy=False):
 
 
 def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8, 9, 0), (17, 20, 0), (27, 25, 0)), nod=.12, look=0., jaw=0., eye='half', tail=((-14, -4, 0), (-31, -15, 0), (-46, -17, 3), (-57, -7, 6)),
-             paws=None, hind=((-19, 0, 11), (-15, 0, -11)), swing=0., shards=(), breath=0, bits=(), curl=None, thaw=10, lamp=None):
+             paws=None, hind=((-19, 0, 11), (-15, 0, -11)), swing=0., shards=(), breath=0, bits=(), curl=None, thaw=10, lamp=None, free=False):
     """`hip`: where it stands from; `pitch`: how far it has reared; `paws`: the right fore and the left, on the ground unless told; `shards`: the ice that breaks out where it lands (forward, side, height);
     `curl`: it has lain down round its lantern, breathing (0..1)."""
     clay.warm_wide = thaw
     if curl is not None:
-        return curled(clay, curl, eye)
+        return curled(clay, curl, eye, free)
     hips, trunk, chest, pts, spine, elbows = prowler(clay, PELT, RUFF, NAIL, hip, pitch, roll, puff, neck, tail, paws, hind, 33, .9, .84, (7.4, 5.2, 3.4, 2.2, 1.2), (-7, 8), True)
     way = spine[-1] - spine[-2]
     way = way / np.linalg.norm(way)
@@ -1149,7 +1149,7 @@ def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8
         crystal(clay, (f, u, s), way, 1.8)
 
 
-def curled(clay, b, eye):
+def curled(clay, b, eye, free=False):
     """Round the lantern, with its back to the cold: drawn as it lies on the screen, the same from both sides."""
     c, s = clay.view[0, 0], -clay.view[0, 2]
     on = lambda x, z, u: np.array((c * x + s * z, u, -s * x + c * z))  # right on the screen, towards us, up
@@ -1176,7 +1176,8 @@ def curled(clay, b, eye):
     clay.ball(h.to(-6, 13, -7), (6, 2.6, 4), Skin('frost', 4, (.2,)))
     clay.face(h(7, .6, -8), EYES[eye], COLD_EYE, near=6, flip=True)
     clay.face(h(21, .2, -4), ['kk.', '.kk'], KEY, near=5)
-    hang_lantern(clay, on(-3, 19, 11.5), near=30)
+    if not free:
+        hang_lantern(clay, on(-3, 19, 11.5), near=30)
 
 
 def rime_pose(anim, i, away):
@@ -1770,6 +1771,7 @@ KINDS = {'hollow_king': (king, king_pose, (144, 128), (72, 112), (.95, -.9), [48
          'fafnyr_free': (partial(dragon, free=True), fafnyr_pose, (208, 144), (104, 126), (.6, -.6), [60, 60, 90, 66], 0),
          'tidecaller': (tidecaller, tide_pose, (128, 128), (64, 106), (.95, -.9), [32, 48, 64, 62], 0),
          'rimefang': (rimefang, rime_pose, (160, 128), (80, 108), (.6, -.6), [38, 48, 84, 58], 0),
+         'rimefang_free': (partial(rimefang, free=True), rime_pose, (160, 128), (80, 108), (.6, -.6), [38, 48, 84, 58], 0),  # asleep: the lantern has gone home
          'greymaw': (greymaw, wolf_pose, (160, 128), (80, 108), (.6, -.6), [42, 48, 76, 58], 0),
          'hollowmother': (hollowmother, mother_pose, (160, 160), (80, 138), (.95, -.9), [54, 60, 52, 78], 0),
          'bone_abbot': (abbot, abbot_pose, (160, 160), (80, 138), (.95, -.9), [58, 50, 44, 88], 0)}

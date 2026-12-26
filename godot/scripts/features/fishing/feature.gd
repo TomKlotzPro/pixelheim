@@ -12,9 +12,13 @@ func flags_after() -> String:
 
 
 ## On a spot, facing its water, the E cap over the water (PIX-692: E takes
-## it here, after the core's, so its cap is here too).
+## it here, after the core's, so its cap is here too); with a line out, only
+## once it is bitten.
 func prompt_at(world: World, cell: Vector2i) -> Variant:
-	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE) if world.interaction.fishing_here() else null
+	var line := FishingLine.of(world)
+	if not world.interaction.fishing_here() or line != null and line.state == FishingLine.SITTING:
+		return null
+	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE)
 
 
 ## E on a spot, facing its water: a line out is pulled, else one is cast
@@ -26,7 +30,7 @@ func interact(world: World, _cell: Vector2i) -> bool:
 	if line != null:
 		line.pull()
 		return true
-	var spot := Gathering.fishing_spot_at(world.map.id, world.player_cell)
+	var spot := Gathering.fishing_spot_at(world.map.id, world.player_cell, world.interaction.facing_cell())
 	if Gathering.fish_ready(GameState.world, spot["id"]):
 		FishingLine.cast(world, spot)
 	else:

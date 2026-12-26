@@ -695,7 +695,7 @@ func _stands_for_the_hood() -> bool:
 func fall_in(bell: Vector2, place: Vector2, seconds: float, rests: float) -> void:
 	deaf_until = GameClock.played() + rests
 	_wake()
-	_interrupt()
+	_interrupt(false)
 	if not enter(EnemyState.ATTENTION):
 		return
 	bell_at = bell
@@ -1600,7 +1600,7 @@ func take_help(damage: int, from: Vector2, heavy: bool) -> void:
 ## shot's, and whatever its brain has marked or raised. The blow never comes
 ## and it stands dazed for its turns, then chases again. The guard on stuns
 ## (Ailments.stun_guard) keeps this to one a window on a boss or an elite.
-func _interrupt() -> void:
+func _interrupt(told := true) -> void:
 	var broke := drop_tell()
 	if brain != null and brain.interrupt():
 		broke = true
@@ -1608,7 +1608,7 @@ func _interrupt() -> void:
 		broke = true
 	# Its marks taken back, nothing will end its cast but this.
 	end_cast()
-	if broke:
+	if broke and told:
 		# In "dodged" and "blocked"'s blue: gold is lost on sand and straw.
 		world.fx.float_text(Text.t("Interrupted!"), global_position + Vector2(0, minf(-26.0, drawing.bar_at)), Color(0.75, 0.9, 1.0), true, self)
 

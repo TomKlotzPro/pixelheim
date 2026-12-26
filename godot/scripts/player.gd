@@ -242,7 +242,9 @@ func _physics_process(delta: float) -> void:
 			_ghost()
 		return
 	# Black ice carries whoever is on it, a swing or no (BlackIce).
-	if ice.carries(world.map, global_position, dodge_dir if dodging else (Vector2.ZERO if attacking or casting else _heading()), delta, false, dodging, float(Bestiary.dodge_rules()["speed"])):
+	if _sure_footed():
+		pass
+	elif ice.carries(world.map, global_position, dodge_dir if dodging else (Vector2.ZERO if attacking or casting else _heading()), delta, false, dodging, float(Bestiary.dodge_rules()["speed"])):
 		velocity = ice.velocity
 		_slide(get_tree().get_nodes_in_group("mobs") if dodging else _inside(Vector2(ice.way)))
 		if not attacking:
@@ -458,6 +460,13 @@ func _inside(heading: Vector2) -> Array:
 	return get_tree().get_nodes_in_group("mobs").filter(func(foe: Node) -> bool:
 		var at: Vector2 = (foe as Node2D).global_position
 		return feet.intersects(Rect2(at - foot / 2.0, foot)) and heading.dot((at - feet.get_center()).normalized()) < 0.5)
+
+
+## Frostweave's fur boots "never slip on ice. Mostly.": their own steps hold,
+## and only a blow still sends them sliding.
+func _sure_footed() -> bool:
+	return ice.way == Vector2i.ZERO and GameState.pack.worn_items().get("feet", "") == "frost_boots"
+
 
 ## The swing and the skills answer key events, so a key that closed a
 ## conversation (Space) never swings the sword behind it.

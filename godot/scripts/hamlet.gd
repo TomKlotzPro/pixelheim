@@ -98,7 +98,7 @@ const DRESSING := {
 		{"art": "rack_swords", "cell": Vector2i(49, 12)},
 		{"art": "rack_spears", "cell": Vector2i(49, 16)},
 		{"art": "rack_polearms", "cell": Vector2i(25, 20)},
-		{"art": "rack_swords", "cell": Vector2i(25, 25)},
+		{"art": "rack_swords", "cell": Vector2i(25, 23)},
 		{"art": "anvil", "cell": Vector2i(38, 23)},
 		{"art": "grindstone", "cell": Vector2i(42, 23)},
 		{"art": "dummy", "cell": Vector2i(33, 21)},
@@ -107,7 +107,7 @@ const DRESSING := {
 		# at the pass.
 		{"art": "tent_mess", "cell": Vector2i(44, 16)},
 		{"art": "campfire", "cell": Vector2i(42, 17)},
-		{"art": "ballista", "cell": Vector2i(29, 24)},
+		{"art": "ballista", "cell": Vector2i(29, 23)},
 	],
 	"frostgate": [
 		# PIX-400: firewood stacked by the hermit's hut and his woodshed, a
@@ -161,7 +161,7 @@ const HELD := {
 			{"art": "standard_grey", "cell": Vector2i(39, 17)},
 			{"art": "dummy", "cell": Vector2i(35, 21)},
 			{"art": "armour_2", "cell": Vector2i(42, 13)},
-			{"art": "rack_spears", "cell": Vector2i(49, 25)},
+			{"art": "rack_spears", "cell": Vector2i(49, 23)},
 			{"grows": "hay_bale", "cell": Vector2i(25, 6)},
 		],
 	},

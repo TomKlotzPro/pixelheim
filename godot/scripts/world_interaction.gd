@@ -223,9 +223,12 @@ func interact() -> void:
 			world.add_child(preload("res://scripts/bank_screen.gd").new())
 			world.hud.hint("bank")
 		else:
+			var towards := -(beside["side"] as Vector2i)
 			if _changes_hands(beside["npc"]["id"]):
 				world.player.hold_out()
-				(beside["who"] as Npc).hold_out(-(beside["side"] as Vector2i))
+				(beside["who"] as Npc).hold_out(towards)
+			else:
+				(beside["who"] as Npc).look_to(towards)
 			talk(beside["npc"])
 		return
 
@@ -463,7 +466,7 @@ func _station_at(cell: Vector2i) -> String:
 ## On a fishing spot, facing the water (PIX-165): E casts there, and pulls
 ## the line once it's out (PIX-620, features/fishing/).
 func fishing_here() -> bool:
-	if Gathering.fishing_spot_at(world.map.id, world.player_cell).is_empty():
+	if Gathering.fishing_spot_at(world.map.id, world.player_cell, facing_cell()).is_empty():
 		return false
 	return world.map.tile_at(facing_cell()) in PunyTerrain.WATERS
 
