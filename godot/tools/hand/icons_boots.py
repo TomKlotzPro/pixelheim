@@ -287,7 +287,7 @@ thing('home_study', '''
 .43G3.....G22.
 .433322222322.
 .2221......11.
-.2..........1.''', timber='.12345', plaster='..vwW', madder='..r.R', woad='..b', pine='...g', flame='..yY', gilt='..gG')
+.2..........1.''', timber='.12345', plaster='..vwW', madder='..r.R', woad='..b', flame='..yY', gilt='..gG')
 
 # iron, and it glints when it is opened
 thing('home_strongbox', '''
@@ -743,17 +743,17 @@ thing('home_hearth', '''
 ......dccccbdcccccbccb....
 ...y..bbbbbbbbbbbbbbba....
 ...Y..dddbdddddbdccccb....
-...W..dccbdccccbccccLLj...
-...W..bbbbbbbbbbbbbaLlj...
-..gWG.dcccbcccccbcccLlj...
+...W..dccbdccccbcccc442...
+...W..bbbbbbbbbbbbba432...
+..wWw.dcccbcccccbccc432...
 55544444444444444444444433
 43333333333333333333333332
 .111111111111111111111111.
 .ddddcbddddcbdddcbdccccbb.
 .dcccbbdcccbbccbbbccccbba.
 .bbbbaaaaaaaaaaaaaaaabbba.
-.dddcakkkkkkkhkkkkkkkaccb.
-.dccbakkkkkkPhPkkkkkkacbb.
+.dddcakkkkkkkPkkkkkkkaccb.
+.dccbakkkkkkPPPkkkkkkacbb.
 .bbbbakkkkkPkkkPkkkkkabba.
 .dccbakkkPPPPQQQQqkkkaccb.
 .dccbakkkkPQQQQQqkkkkacbb.
@@ -764,7 +764,7 @@ thing('home_hearth', '''
 .dccbaoOyOOyYyOOyYyOoaccb.
 .dccbaOyYYyYYYyyYYYyOacbb.
 dddddc233234432333221ccbbb
-bbbbbbbbbbbbbbbbbbbbaaaaaa''', timber='.12345', stone='.abcd', flame='.oOyY', pelt='.qQP', slate='..h', tide='..jlL', plaster='....W', gilt='..gG')
+bbbbbbbbbbbbbbbbbbbbaaaaaa''', timber='.12345', stone='.abcd', flame='.oOyY', pelt='.qQP', plaster='...wW')
 
 # where it is all written down before one forgets
 thing('home_study', '''
@@ -773,15 +773,15 @@ thing('home_study', '''
 .RRr.........WWwv....YYo..
 .RRrBBb......WWv.....yYo..
 .GGgBBb.....WWw......WWv..
-.RRrGGgNn...Wv.......WWv..
-.RRrBBbNn...v........Wwv..
-.RRrBBbNn..iiI.......WWv..
-.RRrBBbNn..kkIi......WWv..
-5RRrBBbNn4WWWWw.wWWWWggGg.
+.RRrGGgGg...Wv.......WWv..
+.RRrBBbGg...v........Wwv..
+.RRrBBbGg..bbB.......WWv..
+.RRrBBbGg..00Bb......WWv..
+5RRrBBbGg4WWWWw.wWWWWggGg.
 5GGgBBbGgWWWWWWvWWWWWwgg43
-5RRrBBbNnWcccWWvWcccWw4443
-5RRrBBbNnWWWWWWvWWWWWw3333
-544444444WcccWwvWcccWw3432
+5RRrBBbGgWvvvWWvWvvvWw4443
+5RRrBBbGgWWWWWWvWWWWWw3333
+544444444WvvvWwvWvvvWw3432
 5444444443wwwwwvvwwwww3332
 43333333333333333333333322
 22222222222222222222222211
@@ -792,7 +792,7 @@ thing('home_study', '''
 .322222222211111132222221.
 .432.................4321.
 .43...................321.
-.32...................21..''', timber='012345', plaster='..vwW', ash='....c', madder='..rR', woad='.bB', pine='..nN', gilt='..gG', flame='.oyY', slate='...iI', jet='k')
+.32...................21..''', timber='012345', plaster='..vwW', madder='..rR', woad='.bB', gilt='..gG', flame='.oyY')
 
 # three of the best stand in it, heads up
 thing('home_rack', '''
