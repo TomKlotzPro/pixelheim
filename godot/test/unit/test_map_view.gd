@@ -36,7 +36,7 @@ func test_a_dungeon_floor_plans_no_houses_or_scatter() -> void:
 	var map := MapData.load_by_id("vault_1")
 	var view := MapView.new(map, null)
 	view.plan(map.spawn)
-	assert_true(view.buildings["pieces"].is_empty())
+	assert_true(view.room.is_empty())
 	assert_true(view.solid_scatter.is_empty())
 
 

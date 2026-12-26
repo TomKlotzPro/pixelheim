@@ -287,41 +287,6 @@ const PIECES := {
 		".oooooooooo.obbo",
 		".............oo.",
 	],
-	## A wild pack's fire's ring (PIX-554): stones round a bed of ash and coals, two
-	## charred logs across it, the flame (FireArt's) standing over its middle
-	## (CAMP_FLAME). 16x9, foot on the bottom row.
-	"camp_fire": [
-		"....oooooooo....",
-		"..oohhloohhloo..",
-		".ohllozZZzZolho.",
-		"ohlio1zrCz21oilo",
-		"olio21CaaC12oilo",
-		"ohlioZzrrzZoilho",
-		".olhhlohhlohhlo.",
-		"..oiiioiiiioio..",
-		"...oooooooooo...",
-	],
-	## A bedroll laid out by the tent (PIX-554): a checked blue wool
-	## blanket, its top turned back, on a mat, a canvas roll for a pillow.
-	## 16x6, foot on the bottom row.
-	"bedroll": [
-		"..ooooooooooooo.",
-		".oBBossUUUuUUUuo",
-		"oBBbosSuuuuuuuuo",
-		"obbbosSUUUuUUUuo",
-		".ooooSSggggggggo",
-		"..oo2222222222o.",
-	],
-	## A log to sit on by the fire (PIX-554): its bark in Shade's woods, its
-	## end sawn, rings showing. 16x6, foot on the bottom row.
-	"camp_log": [
-		"..ooooooooooooo.",
-		".o443444344o656o",
-		"o3333433343o545o",
-		"o2332333233o656o",
-		".o222232222oooo.",
-		"..ooooooooooo...",
-	],
 	## The cat's window box (PIX-642): the window box's planks with no
 	## flowers in them, a gingham cushion filling it, a ball of red yarn on
 	## it and its thread down the front. Not one plant (PIX-657: catmint at
@@ -473,9 +438,19 @@ static var _afloat := {}
 static var _glint: SpriteFrames
 
 
+## A wild pack's camp (PIX-554), drawn on the tents' sheet: the ring its fire
+## burns in, a bedroll, a log to sit on.
+const CAMP := ["camp_fire", "bedroll", "camp_log"]
+
+
+## The sheet one of our own things is on (WorldArt).
+static func family(name: String) -> String:
+	return TentArt.FAMILY if name in CAMP else "things"
+
+
 ## Whether `name` is one of our own things.
 static func ours(name: String) -> bool:
-	return WorldArt.has("things", name)
+	return WorldArt.has(family(name), name)
 
 
 ## Piece `name`'s rows, for one that isn't in `things` yet: these, or what the
@@ -503,7 +478,7 @@ static func picture(name: String) -> Image:
 ## Piece `name` as a texture, drawn once a session.
 static func texture(name: String) -> Texture2D:
 	if ours(name):
-		return WorldArt.texture("things", name)
+		return WorldArt.texture(family(name), name)
 	if not _textures.has(name):
 		_textures[name] = ImageTexture.create_from_image(picture(name))
 	return _textures[name]
@@ -512,7 +487,7 @@ static func texture(name: String) -> Texture2D:
 ## How big piece `name` is, in pixels.
 static func size(name: String) -> Vector2i:
 	if ours(name):
-		return WorldArt.size("things", name)
+		return WorldArt.size(family(name), name)
 	var rows := rows_of(name)
 	return Vector2i(String(rows[0]).length(), rows.size())
 
@@ -535,7 +510,7 @@ static func cells_wide(name: String) -> int:
 ## stands on; one in rows on its bottom row.
 static func corner(name: String) -> Vector2:
 	if ours(name):
-		return Vector2(cells_wide(name) * TILE / 2.0, TILE) - WorldArt.foot("things", name)
+		return Vector2(cells_wide(name) * TILE / 2.0, TILE) - WorldArt.foot(family(name), name)
 	return Vector2(0, TILE - size(name).y)
 
 

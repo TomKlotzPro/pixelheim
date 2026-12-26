@@ -36,7 +36,7 @@ const ASH_DAWN := Color(0.8, 0.79, 0.84)
 ## day and only a little darker at night; PIX-582: at 0.4 the night still
 ## lit every corner as the candles did, and they seemed to light nothing).
 const INDOOR_DAY := Color(0.86, 0.82, 0.77)
-const INDOOR_NIGHT := Color(0.3, 0.26, 0.32)
+const INDOOR_NIGHT := Color(0.36, 0.32, 0.4)
 ## [position in the day's wheel 0..1 (DayNight: hours after six over 24),
 ## the world's light then]. The night's end stays at 0.86 and the dawn at
 ## 0.93, where the Night of Bells' dawn reads them (Bells.sky_at: 0.91).
@@ -149,7 +149,7 @@ static func indoor(steps: float) -> Color:
 
 ## Whether the sky is over the map: not indoors, not under the ground.
 static func under_sky(map: MapData) -> bool:
-	return map != null and not underground(map) and not PunyInterior.is_room(map.id)
+	return map != null and not underground(map) and not RoomArt.is_room(map.id)
 
 
 ## Whether the map is under the ground: a cave, a mine, the deep, a dungeon.

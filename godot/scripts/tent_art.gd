@@ -1,22 +1,19 @@
 class_name TentArt
 ## areas: field town travel combat
 ## The tents people and packs sleep in, one to each folk, pitched in the
-## world. Ours, drawn by tools/tents/draw.py into assets/tents: one flat
-## triangle in four cloths stood for every camp (Tom: « je les trouve pas
-## belles »); now who sleeps there decides the tent, so a camp says whose it
-## is before its pack is seen.
+## world. Ours, drawn by tools/hand/tents.py into WorldArt's "tents": who
+## sleeps there decides the tent, so a camp says whose it is before its pack
+## is seen.
 ##
-## A picture is 48x48: its last row its ground line, the two cells it stands
-## on its columns 8 to 39, its pegs, ropes and small things past them. What
-## tents.json says of each, in its pixels: the cloth the wind moves ("flaps",
-## each from its top row), its lantern ("lamp") and its smoke hole ("smoke"),
-## null without, its doorway's columns ("door"), and how "wide" and "tall" it
-## stands, for its shadow. `<name>_lit` is what shines of it at night.
+## A tent stands with its foot in the middle of its two cells' lower edge and
+## reaches past them at the sides and above. What tents.json says of each, in
+## its pixels: the cloth the wind moves ("flaps", a box each from where it
+## hangs), its lantern ("lamp") and its smoke hole ("smoke"), null without,
+## its way in ("door", a box), and how "wide" and "tall" it stands, for its
+## shadow.
 
-const ART := "res://assets/tents/%s.png"
+const FAMILY := "tents"
 const TILE := MapView.TILE
-## Its picture's top left, from its west cell's.
-const AT := Vector2(-8, -32)
 ## How far a flap's foot goes in the wind, in pixels (MapLayer.sway).
 const FLAP := 1.5
 ## Whose tent each kind that camps pitches. Any other is a beast (a slime, a
@@ -33,20 +30,30 @@ const SNOWY := ["frostgate", "mountain_road"]
 ## How much of its night's light shows: whole, the desktop's bloom burnt the
 ## inside of Sela's to white, her pots with it.
 const LIT := Color(0.88, 0.88, 0.88)
-## Its lantern's light on the ground before its door: how wide and deep, and
-## how strong at its heart. Paint, not a light (PIX-221: no camp adds one).
-const SPILL := Vector2(52, 28)
+## Its lantern's light on the ground before its door: how far past the door's
+## sides (both together) and how deep, and how strong at its heart. Paint, not
+## a light (PIX-221: no camp adds one).
+const SPILL := Vector2(32, 30)
 const SPILL_PEAK := 0.3
 
-static var _about := {}
 static var _spill: Texture2D
 
 
-## What tents.json says of `name`'s tent, {} for what is no tent.
+## What tents.json says of `name`'s tent, {} for what is no tent (a camp's
+## fire, log and bedroll are drawn on the same sheet: HamletArt).
 static func about(name: String) -> Dictionary:
-	if _about.is_empty():
-		_about = JSON.parse_string(FileAccess.get_file_as_string("res://assets/tents/tents.json"))
-	return _about.get(name, {})
+	var facts := WorldArt.about(FAMILY, name)
+	return facts if facts.has("door") else {}
+
+
+## Every tent there is.
+static func names() -> Array:
+	return WorldArt.named(FAMILY).filter(func(name: String) -> bool: return not about(name).is_empty())
+
+
+## Where its picture's top left goes, from the top left of its west cell.
+static func corner(name: String) -> Vector2:
+	return Vector2(TILE, TILE) - WorldArt.foot(FAMILY, name)
 
 
 ## The tent a pack of `species` sleeps in on map `map_id`.
@@ -67,19 +74,21 @@ static func pitch(view: MapView, root: Node2D, cell: Vector2i, name: String, spa
 		var box: Array = flaps[i]
 		look[["part", "part_too"][i]] = Rect2(float(box[0]), float(box[1]), float(box[2]), float(box[3]))
 	var ground := Vector2(cell * TILE) - root.position
-	var lit := _cloth(name + "_lit", ground, look.merged({"lit": true}))
+	var at := corner(name)
+	var lit := _cloth(name, true, ground, look.merged({"lit": true}))
 	lit.self_modulate = LIT
 	var glows: Array[Sprite2D] = [lit]
 	if facts["lamp"] != null:
 		# Under the cloth: only what falls before the tent shows.
+		var door: Array = facts["door"]
 		var spill := Sprite2D.new()
 		spill.texture = _spilt()
 		spill.material = Lights.glow()
-		spill.scale = SPILL / spill.texture.get_size()
-		spill.position = ground + Vector2(AT.x + (float(facts["door"][0]) + float(facts["door"][1]) + 1.0) / 2.0, TILE)
+		spill.scale = Vector2(float(door[2]) + SPILL.x, SPILL.y) / spill.texture.get_size()
+		spill.position = ground + Vector2(at.x + float(door[0]) + float(door[2]) / 2.0, TILE)
 		root.add_child(spill)
 		glows.append(spill)
-	root.add_child(_cloth(name, ground, look))
+	root.add_child(_cloth(name, false, ground, look))
 	root.add_child(lit)
 	for glow in glows:
 		glow.visible = false
@@ -87,24 +96,25 @@ static func pitch(view: MapView, root: Node2D, cell: Vector2i, name: String, spa
 		glow.set_meta("spawn", spawn)
 		view.hut_glows.append(glow)
 	if facts["smoke"] != null:
-		SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + AT + Vector2(float(facts["smoke"][0]), float(facts["smoke"][1])), "camp")
+		SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + at + Vector2(float(facts["smoke"][0]), float(facts["smoke"][1])), "camp")
 	MapLayer.cast(view, Vector2(cell * TILE) + Vector2(TILE, TILE), float(facts["wide"]), float(facts["tall"]))
 
 
-## A tent's picture `art`, its origin at the top of its two cells: what
-## stands north of it is behind the tent, and seen through it there
-## (see_through.gdshaderinc); one beside it is not, and takes no bite of it.
-static func _cloth(art: String, ground: Vector2, look: Dictionary) -> Sprite2D:
+## `name`'s picture, or what shines of it (`lit`), its origin at the top of
+## its two cells: what stands north of it is behind the tent, and seen through
+## it there (see_through.gdshaderinc); one beside it is not, and takes no bite
+## of it.
+static func _cloth(name: String, lit: bool, ground: Vector2, look: Dictionary) -> Sprite2D:
 	var sprite := Sprite2D.new()
-	sprite.texture = load(ART % art) as Texture2D
+	sprite.texture = WorldArt.texture(FAMILY, name, 0, lit)
 	sprite.centered = false
 	sprite.position = ground
-	sprite.offset = AT
+	sprite.offset = corner(name)
 	MapLayer.sway(sprite, look)
 	return sprite
 
 
 static func _spilt() -> Texture2D:
 	if _spill == null:
-		_spill = Lights.glow_texture(int(SPILL.x) / 2, Lights.FIRE, SPILL_PEAK, 4)
+		_spill = Lights.glow_texture(26, Lights.FIRE, SPILL_PEAK, 4)
 	return _spill

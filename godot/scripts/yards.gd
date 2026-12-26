@@ -212,7 +212,7 @@ const WISHES := [
 	{"art": "kennel", "cell": Vector2i(45, 30), "wish": "wish_ana_kennel"},
 	{"art": "window_box_cat", "cell": Vector2i(58, 10), "wall": true, "shift": Vector2i(7, 0), "wish": "wish_cat_box"},
 	{"art": "swing", "cell": Vector2i(31, 31), "wish": "wish_pip_swing"},
-	{"art": "tag_bell", "cell": Vector2i(48, 31), "wish": "wish_nell_bell"},
+	{"art": "tag_bell", "cell": Vector2i(45, 32), "wish": "wish_nell_bell"},
 	{"art": "dye_tubs", "cell": Vector2i(8, 19), "wish": "wish_mira_dye"},
 	{"art": "sundial", "cell": Vector2i(38, 10), "wish": "wish_tomas_sundial"},
 	{"art": "bird_table", "cell": Vector2i(11, 10), "wish": "wish_hessa_birds"},

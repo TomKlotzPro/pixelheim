@@ -9,13 +9,10 @@ extends MapLayer
 ## The foot of a notice board on the square (PIX-145).
 const BOARD_FOOT := Rect2(1, 8, 14, 8)
 ## Mirelle's counting table (PIX-338): both its cells, its foot the length
-## of it, and where its candle burns (RoomArt's bank_desk).
+## of it.
 const DESK_FOOT := Rect2(1, 2, 14, 30)
-const DESK_FLAME := Vector2(7.5, 14)
-## Where a camp's fire's flame stands in its ring, from its cell's top
-## left, and FireArt's flame it burns with. Its light reaches as far as the
+## FireArt's flame a camp's fire burns with. Its light reaches as far as the
 ## torch's it took the place of (PIX-221), so no light was added to a map.
-const CAMP_FLAME := Vector2(8, 12)
 const CAMP_FIRE := "lick"
 const CAMP_LIGHT := 72.0
 ## How many of a camp's fire's coals breathe (shaders/fire_coals.gdshader):
@@ -48,6 +45,9 @@ const LOG_AT := [
 	Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.UP,
 	Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1),
 ]
+## How far a log is drawn off the fire beside it: both are wider than their
+## cells.
+const LOG_STEP := 5
 ## What lies low in a camp: it blocks, but casts nothing at night, nor
 ## keeps the fire beside it from casting (NightShadowsLayer).
 const LOW := ["fire", "bedroll", "log"]
@@ -144,7 +144,7 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 		var desk := Town.bank_desk().position
 		if GameState.holdings.is_settled("settler_mirelle") and view.data.is_walkable(desk) and view.data.is_walkable(desk + Vector2i.DOWN) \
 				and not view.camps.has(desk) and not view.camps.has(desk + Vector2i.DOWN):
-			view.camps[desk] = {"kind": "desk", "art": "bank_desk"}
+			view.camps[desk] = {"kind": "desk"}
 			view.data.covered[desk + Vector2i.DOWN] = true
 	# The post box past the bounty board, once Maren's first letter reaches
 	# Saltmere (PIX-320).
@@ -903,19 +903,26 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 			view.post_box = PatchesLayer.add_post(root, at)
 			view.show_post_box()
 		return
-	var art: String = DRAWN.get(piece["kind"], "")
+	if piece["kind"] == "desk":
+		var desk := WorldArt.sprite("furniture", "desk_counting")
+		desk.position.x = TILE / 2.0
+		root.add_child(desk)
+		# Her ledger read by its candle at night.
+		var flame: Array = WorldArt.about("furniture", "desk_counting")["flame"]
+		view._add_candle(root.position + desk.position + desk.offset + Vector2(float(flame[0]), float(flame[1])))
+		# It casts as the trees do (PIX-524); what lies low in a camp doesn't.
+		var size := WorldArt.size("furniture", "desk_counting")
+		cast(view, root.position + desk.position, size.x - 2.0, size.y)
+		return
+	var art: String = DRAWN[piece["kind"]]
 	var sprite := Sprite2D.new()
 	sprite.centered = false
-	sprite.position = Vector2(0, -foot.end.y)
-	if art != "":
-		sprite.texture = HamletArt.texture(art)
-	else:
-		sprite.texture = RoomArt.texture(piece["art"])
-		# Her ledger read by its candle at night.
-		if piece["kind"] == "desk":
-			view._add_candle(Vector2(cell * TILE) + DESK_FLAME)
-	if art != "":
-		sprite.position.y = TILE - HamletArt.size(art).y - foot.end.y
+	sprite.texture = HamletArt.texture(art)
+	sprite.position = HamletArt.corner(art) - Vector2(0, foot.end.y)
+	if piece["kind"] == "log":
+		for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
+			if view.camps.get(cell + side, {}).get("kind", "") == "fire":
+				sprite.position.x -= side.x * LOG_STEP
 	if piece["kind"] == "bedroll":
 		sprite.position += root.position
 		sprite.add_to_group("decor")
@@ -923,24 +930,26 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 	else:
 		root.add_child(sprite)
 	if piece["kind"] == "fire":
-		add_fire(view, root, cell)
-	# A desk casts as the trees do (PIX-524), as a tent does; what lies low in
-	# a camp doesn't.
-	if sprite.texture != null and piece["kind"] not in LOW:
-		var drawn := sprite.texture.get_size()
-		cast(view, root.position + sprite.position + Vector2(drawn.x / 2.0, drawn.y), drawn.x - 2.0, drawn.y)
+		_add_camp_fire(view, root, cell)
 
 
-## A camp's fire in its ring (PIX-554: it was a street torch on a stake):
-## FireArt's flame standing in it, unshaded, at its own pace (calmer with
-## Reduce motion); the torch's light, so no light was added to a map
-## (PIX-221); sparks rising (PIX-225); a few coals breathing in its bed and
-## a thread of smoke going up (shaders/fire_*.gdshader), as off a house. The
-## square's burns in its bowl (Yards.FESTIVAL): `foot`, the flame's from the
-## cell's corner.
-static func add_fire(view: MapView, root: Node2D, cell: Vector2i, foot := CAMP_FLAME) -> void:
-	var at := Vector2(cell * TILE) + foot - root.position
-	var coals := _fire_air(view, "", Rect2(at + Vector2(-4, -2), Vector2(9, 3)), preload("res://shaders/fire_coals.gdshader"), 0, {
+## A camp's fire in its ring, where tents.json says it burns.
+static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
+	var ring := WorldArt.about(TentArt.FAMILY, "camp_fire")
+	var corner := Vector2(cell * TILE) + HamletArt.corner("camp_fire") - root.position
+	var bed := Rect2(corner + Vector2(float(ring["bed"][0]), float(ring["bed"][1])), Vector2(float(ring["bed"][2]), float(ring["bed"][3])))
+	add_fire(view, root, cell, corner + Vector2(float(ring["flame"][0]), float(ring["flame"][1])), bed)
+
+
+## A fire burning at `at` on `root`, its coals over `bed`: a camp's (PIX-554:
+## it was a street torch on a stake) or the square's in its bowl
+## (Yards.FESTIVAL). FireArt's flame standing in it, unshaded, at its own
+## pace (calmer with Reduce motion); the torch's light, so no light was added
+## to a map (PIX-221); sparks rising (PIX-225); a few coals breathing in its
+## bed and a thread of smoke going up (shaders/fire_*.gdshader), as off a
+## house.
+static func add_fire(view: MapView, root: Node2D, cell: Vector2i, at: Vector2, bed: Rect2) -> void:
+	var coals := _fire_air(view, "", bed, preload("res://shaders/fire_coals.gdshader"), 0, {
 		"seed": float(absi(hash(cell)) % 97) / 9.7, "share": CAMP_COALS,
 	})
 	# Laid in the ring, under the flame (`at` is the ring's own).
@@ -962,4 +971,4 @@ static func add_fire(view: MapView, root: Node2D, cell: Vector2i, foot := CAMP_F
 	embers.position = at - Vector2(0, size.y)
 	embers.z_index = 6
 	root.add_child(embers)
-	SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + foot - Vector2(0, size.y - 4), "camp")
+	SettlementsLayer.add_smoke_thread(view, root.position + at - Vector2(0, size.y - 4), "camp")

@@ -37,10 +37,10 @@ func _load(id: String) -> MapData:
 ## room's furniture blocks, and props cover their feet.
 func _as_entered(id: String) -> MapData:
 	var data := _load(id)
-	if id.begins_with("town") and not PunyInterior.is_room(data.id):
+	if id.begins_with("town") and not RoomArt.is_room(data.id):
 		HouseArt.block(data.grid, PunyTown.houses(data.grid))
-	if PunyInterior.is_room(data.id):
-		for cell: Vector2i in PunyInterior.plan(data.id, data.grid)["blocked"]:
+	if RoomArt.is_room(data.id):
+		for cell: Vector2i in RoomArt.plan(data.id + data.variant, data.grid)["blocked"]:
 			data.grid[cell] = "wall"
 	if PunyTerrain.is_outdoor(data.grid):
 		for prop: Dictionary in PunyProps.plan(data.grid)["props"]:
