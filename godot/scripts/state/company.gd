@@ -28,7 +28,10 @@ static func data() -> Dictionary:
 static func open(progression: ProgressionState, settlement: SettlementState) -> bool:
 	if progression.prologue != Prologue.DONE or progression.bells != Bells.NONE or String(data()["ends"]) in progression.hunted:
 		return false
-	return int(MainQuest.next_step(progression, settlement).get("chapter_number", 0)) == int(data()["chapter"])
+	# The errand that ends the chapter before (Tam's ladle, shown to Maren)
+	# holds nobody back.
+	var chapter := int(data()["chapter"])
+	return MainQuest.chapter_done(chapter - 1, progression, settlement) and MainQuest.chapter_at(progression, settlement) <= chapter
 
 
 ## Whether he has gone home for good, his rail left behind him.

@@ -107,7 +107,7 @@ const DRESSING := {
 		# at the pass.
 		{"art": "tent_mess", "cell": Vector2i(44, 16)},
 		{"art": "campfire", "cell": Vector2i(42, 17)},
-		{"art": "ballista", "cell": Vector2i(29, 23)},
+		{"art": "ballista", "cell": Vector2i(35, 23)},
 	],
 	"frostgate": [
 		# PIX-400: firewood stacked by the hermit's hut and his woodshed, a
