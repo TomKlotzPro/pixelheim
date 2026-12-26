@@ -260,6 +260,8 @@ def shield(shape, facing, column):
         x, y = p['off_hand']
         if p['action'] == 'slam':  # the hand is on the hilt: it hangs on the arm
             x, y = p['off_shoulder'][0] + (facing == 'front'), p['off_shoulder'][1] + 5
+        if p['action'] in ('idle', 'walk') and facing == 'side':  # held before them: at the arm's end it was lost behind their body
+            x = max(x, p['off_shoulder'][0] + 4)
         x += {'front': 2, 'side': 3, 'back': -1}[facing]
         if shape == 'orb':
             x, y = x + {'front': 4, 'side': 5, 'back': -4}[facing], y - 9 + int(round(math.sin(column * math.pi / 2)))
