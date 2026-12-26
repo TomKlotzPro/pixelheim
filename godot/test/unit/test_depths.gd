@@ -203,7 +203,9 @@ func test_the_next_line_leads_down_the_floors_through_chapter_two() -> void:
 	assert_eq(Bearing.way_out("seacave", "seacave_grotto"), Depths.stairs("seacave")["down"]["cell"])
 	assert_eq(Bearing.way_out("seacave_galleries", "seacave_grotto"), Depths.stairs("seacave_galleries")["down"]["cell"])
 	_win("tidecaller")
-	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "letter_pell", "chapter two told")
+	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "ladle_home", "chapter two told: Maren sees the ladle")
+	state.mark_seen("maren_tam")
+	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "letter_pell", "and the road goes on")
 	assert_eq(Letters.satchel(state.progression)[0], {"quest": Quests.by_id("letter_wenna"), "delivered": true})
 
 

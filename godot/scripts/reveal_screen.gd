@@ -89,6 +89,10 @@ func _line(label: Label) -> Label:
 	return label
 
 
+func _is_scene() -> bool:
+	return true
+
+
 func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack"):
 		return _next

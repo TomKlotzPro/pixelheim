@@ -123,7 +123,7 @@ func test_both_hands_are_full_and_one_thing_is_all_they_hold() -> void:
 	_at(Vector2i(47, 11))
 	assert_true(_count.target().has_area(), "E has something to say")
 	assert_true(_count.interact())
-	assert_eq(_count.describe(), "0/5 carries hat put 0 lost 0")
+	assert_eq(_count.describe(), "0/5 carries ring put 0 lost 0")
 	assert_eq(_said(), [String(Depths.idea(FLOOR)["back"])] as Array[String])
 	assert_false(hero.can_attack(), "no swing")
 	assert_false(hero.can_cast(), "no skill")
@@ -150,7 +150,7 @@ func test_the_pile_is_his_till_he_is_drawn_off_it() -> void:
 	assert_false(_count.target().has_area(), "no cap over it")
 	assert_true(_count.interact())
 	assert_eq(_said()[-1], Depths.idea(FLOOR)["mine"])
-	assert_eq(_count.describe(), "0/5 carries hat put 0 lost 0", "still in hand")
+	assert_eq(_count.describe(), "0/5 carries ring put 0 lost 0", "still in hand")
 	_king.position = MapView.center(Vector2i(43, 9))
 	assert_true(_count.target().has_area())
 	assert_true(_count.interact())
@@ -173,6 +173,16 @@ func test_a_blow_on_the_hero_drops_it_and_one_on_him_costs_him_one() -> void:
 	_world.player.blow_taken.emit()
 	assert_eq(_count.describe(), "1/5 put 2 lost 1", "out of the hero's hands")
 	assert_null(_world.player.carrying)
+
+
+## Asked twice in a breath, he printed twice over himself.
+func test_he_says_a_thing_once_while_it_is_up() -> void:
+	var before := _said().size()
+	_count._say("Mine!")
+	_count._say("Mine!")
+	assert_eq(_said().size(), before + 1)
+	_count._say("Mine too!")
+	assert_eq(_said().size(), before + 2)
 
 
 func test_at_five_he_stands_down_and_his_guards_with_him() -> void:

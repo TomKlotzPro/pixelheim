@@ -5,8 +5,8 @@ extends Screen
 ## it, it does something of its own (`entrance` in combat.json's "named": its
 ## sheet's frames, a hop, a shake of the ground...) under a card with its name
 ## and its place, and the fight is on. The world is held meanwhile, as under
-## any screen. Any key moves on; it is never seen twice (`seen_id`), so not on
-## the way back after a fall. With Reduce motion the camera and the foe's body
+## any screen. A key moves on, but none of the fight's own; it is never seen
+## twice (`seen_id`), so not on the way back after a fall. With Reduce motion the camera and the foe's body
 ## keep still: its frames play, and the card shows.
 
 const PAN := 0.45
@@ -14,6 +14,7 @@ const PAN := 0.45
 const HOLD := 1.55
 ## A key on its way as it began (a swing at the foe) doesn't pass it unseen.
 const GRACE := 0.3
+const FIGHTING: Array[String] = ["attack", "dodge", "heal", "skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "move_up", "move_down", "move_left", "move_right"]
 ## Its frames play a little slower than in the fight.
 const SLOW := 0.6
 const CARD_FOOT := 560.0
@@ -47,6 +48,9 @@ func _open() -> void:
 	GameState.mark_seen(seen_id(String(enemy.named["id"])))
 	var still := GameState.settings.reduce_motion
 	var rig := world.camera_rig
+	var frame := enemy.global_position + Vector2(0, -8)
+	if not still and Depths.floor_line(world.map.id) != "":
+		rig.look_past(frame)
 	rig.follows = false
 	rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	_light(Node.PROCESS_MODE_ALWAYS)
@@ -58,9 +62,9 @@ func _open() -> void:
 	card.modulate.a = 0.0
 	_show = create_tween()
 	if not still:
-		# The whole screen is the world's now: the foe stands a little above
-		# its middle, over the card.
-		_show.tween_property(rig.camera, "global_position", enemy.global_position + Vector2(0, 16), PAN).set_trans(Tween.TRANS_SINE)
+		# The whole screen is the world's now: the foe stands on its middle,
+		# over the card, the tallest with room for both arms raised.
+		_show.tween_property(rig.camera, "global_position", frame, PAN).set_trans(Tween.TRANS_SINE)
 	_show.tween_callback(_perform.bind(still))
 	_show.tween_property(card, "modulate:a", 1.0, 0.0 if still else 0.2)
 	_show.tween_interval(HOLD)
@@ -122,10 +126,13 @@ func _wants_tap_bar() -> bool:
 	return false
 
 
-## Any key, button or tap. A stick is swallowed: walking in with it held, it
-## reports pressed each time it moves.
+## Any key, button or tap but a fighting hand's: a foe that wakes in the
+## middle of a fight (the Hollow King, as his guards fall) finds the hero
+## swinging, and its entrance was passed before it was seen. A stick is
+## swallowed too: walking in with it held, it reports pressed each time it
+## moves.
 func _command(event: InputEvent) -> Callable:
-	if event is InputEventJoypadMotion:
+	if event is InputEventJoypadMotion or FIGHTING.any(func(action: String) -> bool: return event.is_action(action)):
 		return func() -> void: pass
 	if not event.is_pressed() or event.is_echo():
 		return Callable()

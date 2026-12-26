@@ -149,12 +149,17 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			# (PIX-560: the inn's reeds, and no word of the marsh).
 			var project := Town.project(String(when.get("projectId", "")))
 			var asked: Dictionary = project.get("cost", {}).get("items", {})
+			var price := int(project.get("cost", {}).get("gold", 0))
 			var lacking := _at_growth(lead, asked, items)
-			if lacking != "":
+			if lacking == "" and GameState.pack.gold < price:
+				# All of it in hand but the gold: how much, and how far along.
+				lead["step"] = Text.t("%s: %s") % [step["text"], Text.coins(price)]
+				lead["progress"] = "%d/%d" % [GameState.pack.gold, price]
+			elif lacking != "":
 				# Which board, which project and its price (PIX-614: the bounty
 				# board beside it was tried first, and the 150 gold never said).
 				lead["step"] = Text.t("%s: %s and %s") % [
-					step["text"], Text.coins(int(project["cost"]["gold"])), Catalog.item_name(lacking)]
+					step["text"], Text.coins(price), Catalog.item_name(lacking)]
 		"hunted":
 			_at_lair(lead, Hunts.named(when["named"]))
 		"seen":
@@ -163,8 +168,8 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			# be read (PIX-255: Hale's order book on his table).
 			if when["sceneId"] == Letters.scene_id():
 				_at_tin(lead, progression, settlement)
-			elif when["sceneId"] == Letters.confession_id():
-				_at_npc(lead, "elder", progression, settlement)
+			elif when["sceneId"] == Letters.confession_id() or step.has("who"):
+				_at_npc(lead, String(step.get("who", "elder")), progression, settlement)
 			else:
 				var reading := Letters.reading(String(when["sceneId"]))
 				if not reading.is_empty():
@@ -178,6 +183,12 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			else:
 				_at_tin(lead, progression, settlement)
 		"bells":
+			# The first lantern still dark, for the arrow and the map.
+			if progression.bells == Bells.LANTERNS:
+				for i in Bells.lanterns().size():
+					if i not in progression.bells_lit:
+						_at(lead, "town", Bells.lanterns()[i])
+						break
 			# The embers gone, the roofs they lit (Bells.objective's words).
 			if progression.bells == Bells.EMBERS and progression.bells_embers <= 0 and step.has("textFires"):
 				lead["step"] = String(step["textFires"])
@@ -212,7 +223,13 @@ static func _at_posted(lead: Dictionary, pieces: Array, progression: Progression
 		if id not in progression.post.delivered and keeper not in progression.hunted:
 			_at_lair(lead, Hunts.named(keeper))
 			return
-	_at_lair(lead, Hunts.named(Depths.boss(Vault.DUNGEON)))
+	var king := Hunts.named(Depths.boss(Vault.DUNGEON))
+	_at_lair(lead, king)
+	# His done, and the lamp still where it stands: "Carry it home" named a
+	# thing nobody had shown.
+	if FirstLamp.PIECE in pieces and king["id"] in progression.hunted:
+		lead["step"] = Text.t("Take the first lamp from beside the throne")
+		lead["cell"] = FirstLamp.BESIDE
 
 
 ## A main step waiting on `quest` done: its own way once it's taken, else
@@ -288,7 +305,8 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 					# What it's made of first, where that grows (PIX-560).
 					var lacking := _at_growth(lead, entry["needs"], items)
 					if lacking != "":
-						lead["step"] = Text.t("To gather: %s") % Catalog.item_name(lacking)
+						# For whom: once the inn stood, reeds again and no word why.
+						lead["step"] = Text.t("To gather for %s: %s") % [Text.mid(String(Npcs.by_id(quest["giver"], settlement.settlers)["name"])), Catalog.item_name(lacking)]
 						break
 					var station: Dictionary = Economy.job_station(entry["job"]["id"])
 					var keeper := Npcs.keeper_of(String(station.get("mapId", "")))
@@ -341,14 +359,22 @@ static func _at(lead: Dictionary, map_id: String, cell: Vector2i) -> void:
 ## At where the first of `needs` (item -> how many) the pack is short of
 ## grows (PIX-560), named by its region as the map names it, with how many
 ## are in hand: the item, or "" when the pack has them all or no patch
-## grows what's short. `gather` and `region` say so to the HUD, which leads
+## grows what's short and no water gives it. `gather` and `region` say so to the HUD, which leads
 ## to today's nearest patch, and to the map, which names the region.
 static func _at_growth(lead: Dictionary, needs: Dictionary, items: Dictionary) -> String:
 	for item_id: String in needs:
 		var have := Catalog.held(items, item_id)
 		var home := Economy.grows_at(item_id)
-		if have >= int(needs[item_id]) or home.is_empty():
+		if have >= int(needs[item_id]):
 			continue
+		if home.is_empty():
+			# Or it bites there: Linnea's icefin, at the hole in the ice.
+			var water := Gathering.fished_at(item_id)
+			if water.is_empty():
+				continue
+			_at(lead, water["mapId"], Vector2i(int(water["x"]), int(water["y"])))
+			lead["progress"] = "%d/%d" % [have, int(needs[item_id])]
+			return item_id
 		_at(lead, home["mapId"], home["cell"])
 		# As the map writes it today (the ash healed is the Greening there).
 		lead["place"] = Economy.grown_name(item_id)

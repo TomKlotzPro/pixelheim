@@ -115,7 +115,7 @@ func test_a_recipient_wears_the_gold_mark_only_while_their_letter_is_carried() -
 		assert_eq(_mark(npc_id), "letter", "%s: Maren's letter is in the satchel" % npc_id)
 	assert_ne(_mark("elder"), "letter", "not the one who wrote them")
 	state.pack.remove_item("letter_pell")
-	assert_eq(_mark("mines_pell"), "", "no letter in the pack, no mark")
+	assert_ne(_mark("mines_pell"), "letter", "no letter in the pack: his canary's mark")
 	state.questing.finish_dialogue("saltmere_wenna")
 	assert_ne(_mark("saltmere_wenna"), "letter", "delivered: nothing more of the story with her")
 	assert_eq(Npc.mark_tone("letter", false), "gold", "gold")
@@ -252,6 +252,8 @@ func test_each_chapter_card_is_due_once() -> void:
 	state.questing.finish_dialogue("saltmere_wenna")
 	assert_eq(MainQuest.card_due(state.progression, state.settlement), 0, "still chapter two: the ladle")
 	state.spoils.defeat_monster(Hunts.fighter("tidecaller"), "seacave", "", 10)
+	assert_eq(MainQuest.card_due(state.progression, state.settlement), 0, "still chapter two: Maren sees it")
+	state.mark_seen("maren_tam")
 	assert_eq(MainQuest.card_due(state.progression, state.settlement), 3)
 	assert_has(state.progression.story_seen, "chapter_2", "kept in the story ledger")
 
@@ -259,6 +261,7 @@ func test_each_chapter_card_is_due_once() -> void:
 func test_a_hero_who_ran_ahead_sees_only_the_chapter_they_are_in() -> void:
 	for named: String in ["tidecaller", "seam_warden", "hollow_captain"]:
 		state.progression.hunted.append(named)
+	state.mark_seen("maren_oskar")
 	assert_eq(MainQuest.card_due(state.progression, state.settlement), 5, "the Frostgate's, not the three before it")
 	state.mark_seen(Story.ending_scene(Homecoming.HOME))
 	assert_eq(MainQuest.card_due(state.progression, state.settlement), 9, "the first lamp's, after the credits")

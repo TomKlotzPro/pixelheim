@@ -463,6 +463,9 @@ func apply(state: Dictionary) -> void:
 	# A save that won a keepsake before its family could come home finds
 	# them home (PIX-255: Wenna at Sela's inn, with the ladle won).
 	holdings.come_home(true)
+	# One made while the dawn's scenes played finds the fountain built.
+	if Bells.over(progression):
+		holdings.scale_in_fountain()
 	# Another hero: the last one's boss slayer's edge isn't theirs.
 	spoils.slayer_left = 0.0
 	loaded.emit()

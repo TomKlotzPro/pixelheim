@@ -86,6 +86,8 @@ const LANTERN_REACH := 96.0
 ## And under the ground (PIX-547), where it is the hero's light: a pool
 ## five or six cells across where the surface's is three.
 const LANTERN_REACH_UNDER := 144.0
+const BARE_REACH := 72.0
+const BARE_ENERGY := 0.45
 ## Whether the lantern is tended for a map under the ground now.
 var _under := false
 ## How much of its light the lantern gives now (PIX-559): it fades in over
@@ -292,11 +294,14 @@ static func lantern_energy(under: bool) -> float:
 
 
 ## The lantern trimmed as far as Aske keeps it, and lit only while the
-## hero carries one: at energy 0 the frame keeps it hidden.
+## hero carries one: at energy 0 the frame keeps it hidden. Without one,
+## under the ground, eyes used to the dark still make out who stands within
+## arm's reach: goblins and hero were one black shape in the mine's corners.
 func _tend_lantern() -> void:
 	if is_instance_valid(lantern):
-		Lights.reach(lantern, lantern_reach(GameState.holdings.settler_share("lantern"), _under))
-		lantern.set_meta("energy", lantern_energy(_under) if Lights.carried(GameState.pack.items) else 0.0)
+		var carried := Lights.carried(GameState.pack.items)
+		Lights.reach(lantern, lantern_reach(GameState.holdings.settler_share("lantern"), _under) if carried or not _under else BARE_REACH)
+		lantern.set_meta("energy", lantern_energy(_under) if carried else BARE_ENERGY if _under else 0.0)
 
 
 ## A map was just drawn (World._draw_map): its lit shaders warmed under

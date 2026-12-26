@@ -111,7 +111,7 @@ func _switch_row(at: int, label: String, setting: String, says: String) -> Dicti
 func _build() -> Array[Dictionary]:
 	var settings := GameState.settings
 	var out: Array[Dictionary] = []
-	out.append({"tab": 0, "label": "Sound", "switch": not settings.muted, "value": "Muted" if settings.muted else "On", "adjust": _flip.bind("muted"), "help": "Everything the game plays, at once. Muted silences it and keeps your three volumes."})
+	out.append({"tab": 0, "label": "Sound", "switch": not settings.muted, "value": "Off" if settings.muted else "On", "adjust": _flip.bind("muted"), "help": "Everything the game plays, at once. Off silences it and keeps your three volumes."})
 	out.append({"tab": 0, "label": "Music volume", "share": settings.music_volume, "value": Text.percent(roundi(settings.music_volume * 100)), "adjust": _volume.bind("music"), "help": "The music alone. At its lowest the world is left to its own sounds."})
 	out.append({"tab": 0, "label": "Effects volume", "share": settings.sfx_volume, "value": Text.percent(roundi(settings.sfx_volume * 100)), "adjust": _volume.bind("sfx"), "help": "Fights, spells, the menus and the short jingles. The slider ticks at the level it sets."})
 	out.append({"tab": 0, "label": "Ambience volume", "share": settings.ambience_volume, "value": Text.percent(roundi(settings.ambience_volume * 100)), "adjust": _volume.bind("ambience"), "help": "The weather, the birds and the fires. Lower it when a long rain wears on you."})
@@ -279,6 +279,7 @@ func _on_row_click(event: InputEvent, index: int) -> void:
 		return
 	selected = index
 	on_tabs = false
+	listening = ""
 	if not _slides(rows[index]):
 		_act(1)
 		return
@@ -300,6 +301,7 @@ func _on_tab_click(event: InputEvent, at: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	super(event)
 	# While a rebind is armed the next key is the binding, before anything
 	# else can take it (Escape cancels).
 	var pressed := event as InputEventKey
@@ -349,6 +351,7 @@ func _command(event: InputEvent) -> Callable:
 ## The tab `by` on from the one shown, the tabs chosen.
 func turn(by: int) -> void:
 	tab = wrapi(tab + by, 0, TABS.size())
+	listening = ""
 	on_tabs = true
 	selected = 0
 	status.text = ""

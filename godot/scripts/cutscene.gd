@@ -213,7 +213,12 @@ func _open() -> void:
 	catcher.mouse_filter = Control.MOUSE_FILTER_STOP
 	catcher.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
-			advance = true)
+			# On the keys it names, that key: a click on "skip" skips.
+			var key := UiStyle.key_at(self, catcher.get_global_transform_with_canvas() * (event as InputEventMouse).position)
+			if key == KEY_NONE:
+				advance = true
+			else:
+				Controls.press(key))
 	add_child(catcher)
 	_play.call_deferred()
 
@@ -278,6 +283,10 @@ func _raise_strip(rows: int) -> void:
 		return
 	_rising = create_tween()
 	_rising.tween_method(func(at: float) -> void: strip.position.y = VIEW.y - roundf((VIEW.y - at) / Book.PX) * Book.PX, from, to, STRIP_S if rows > 0 else STRIP_S / 2.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+
+
+func _is_scene() -> bool:
+	return true
 
 
 func _command(event: InputEvent) -> Callable:
@@ -787,13 +796,16 @@ static func _px(at: Array) -> Vector2:
 	return (_cell(at) + Vector2(0.5, 0.5)) * World.TILE
 
 
-## The camera on `cell`, on a whole screen pixel, kept inside the map.
+## The camera on `cell`, on a whole screen pixel, kept inside the map: what
+## the black bars hide may lie past its edge, or a gate built on that edge
+## stays under them (the first lamp, lit unseen).
 func _look(cell: Vector2) -> void:
 	var camera := world.camera_rig.camera
 	var half := get_viewport().get_visible_rect().size / camera.zoom / 2.0
 	var size := Vector2(world.map.size * World.TILE)
 	var at := (cell + Vector2(0.5, 0.5)) * World.TILE
 	at.x = clampf(at.x, minf(half.x, size.x / 2.0), maxf(size.x - half.x, size.x / 2.0))
+	half.y -= BAR / camera.zoom.y
 	at.y = clampf(at.y, minf(half.y, size.y / 2.0), maxf(size.y - half.y, size.y / 2.0))
 	camera.global_position = (at * camera.zoom.x).round() / camera.zoom.x
 	camera.reset_smoothing()
@@ -911,7 +923,8 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 			leg += 1
 		var way := points[leg] - points[leg - 1]
 		body.position = points[leg - 1] + way.normalized() * (along - lengths[leg - 1])
-		var dir := ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")
+		# `dir`: a step back, still facing what they step back from.
+		var dir := String(step.get("dir", ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")))
 		var wanted := PunyArt.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
 		if sprite.animation != wanted:
 			sprite.play(wanted), body, false, still)
@@ -1063,11 +1076,11 @@ func _actor(step: Dictionary) -> void:
 	if named != "" and cast.has(named) and is_instance_valid(cast[named]):
 		if _placed:
 			# In a place the actor is stood anew as this step says, what it
-			# was kept: Fafnyr, lying on the square, takes off.
+			# was kept but what it says anew: Fafnyr, his collar off, takes off.
 			var was: Node = cast[named]
 			var again: Dictionary = (was.get_meta("step") as Dictionary).merged(step, true)
 			was.queue_free()
-			_stand(again, was.get_meta("spec"))
+			_stand(again, look_of(step) if step.has("sheet") else was.get_meta("spec"))
 			return
 		_direct(cast[named], step)
 		return

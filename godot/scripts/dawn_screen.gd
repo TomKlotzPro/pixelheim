@@ -394,6 +394,10 @@ func _process(delta: float) -> void:
 		world.camera_rig.camera.offset = Vector2(randf_range(-3, 3), randf_range(-3, 3)) if _shake_left > 0.0 else Vector2.ZERO
 
 
+func _is_scene() -> bool:
+	return true
+
+
 func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack"):
 		if _phase == "talk":

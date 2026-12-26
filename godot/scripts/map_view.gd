@@ -836,9 +836,9 @@ func show_finds() -> void:
 			continue
 		var cell := Vector2i(int(chest["x"]), int(chest["y"]))
 		if chest["look"] != "chest":
-			# A pouch on the road, herbs in the grass: picked up, the size
-			# of what lies about (PIX-286).
-			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.find("forest_herb", cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "pouch"), cell, 1.0))
+			# A pouch on the road, herbs in the grass, a canary in her cage:
+			# picked up, the size of what lies about (PIX-286).
+			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.find("forest_herb", cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "find_canary" if chest["look"] == "cage" else "pouch"), cell, 1.0))
 			actors.add_child(lying)
 			chest_sprites[chest["id"]] = lying
 			continue
@@ -953,6 +953,8 @@ func _kinds(cell: Vector2i) -> Dictionary:
 		region = "" if there.is_empty() else MapData.region_by_id(there["map"], there["cell"])
 	if _lies(cell) == Woods.FOREST:
 		return Woods.of_region(region)
+	if data.id == Woods.SINGED_MAP and data.size.y - cell.y <= hash(cell) % Woods.FIRE_ROWS:
+		return Woods.SINGED
 	return Woods.HIGH if region == Woods.HIGH_REGION or Woods.BELOW_SNOW.any(func(step: Vector2i) -> bool: return _snowy(cell + step)) else Woods.RIDGE
 
 

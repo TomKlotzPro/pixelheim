@@ -71,8 +71,7 @@ static func bench() -> Vector2i:
 ## fountain for good)}. At his forge as step 8 left him; by the fountain
 ## once the collar is off, waiting with his question; home, by the
 ## fountain; staying, at his forge, and by the fountain on festival days.
-## No bench is drawn under him (PIX-627): Shade's folk have no sitting pose,
-## and an empty bench jutting from beside a man standing read as dropped.
+## The bench itself is Remembers'.
 static func place(progression: ProgressionState, festival := false) -> Dictionary:
 	var forge := Npcs.by_id(MORVAX, [])
 	var at_forge := {"mapId": String(forge["mapId"]), "x": int(forge["x"]), "y": int(forge["y"]), "bench": false}

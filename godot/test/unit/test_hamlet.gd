@@ -50,13 +50,17 @@ func test_every_settlement_has_its_look() -> void:
 	assert_eq(looks.size(), MAPS.size(), "no two settlements alike")
 
 
+## On the map as it is laid, its ramparts and camps too: a yard its wall hides
+## the south of lost its anvil and its grindstone.
 func test_every_piece_stands_where_it_is_placed() -> void:
 	for map_id: String in Hamlet.DRESSING:
 		var map := MapData.load_by_id(map_id)
-		var planned := Hamlet.plan(map, Hamlet.kept_on(map))
-		var wanted: Array = Hamlet.DRESSING[map_id].filter(func(entry: Dictionary) -> bool: return not entry.has("store"))
-		assert_eq(planned["pieces"].size(), wanted.size(), "%s: no piece left out" % map_id)
-		for piece: Dictionary in planned["pieces"]:
+		var view := MapView.new(map, autofree(Node2D.new()))
+		view.plan(map.spawn)
+		var laid: Array = view.hamlet["pieces"].map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+		for entry: Dictionary in Hamlet.DRESSING[map_id]:
+			assert_true(entry.has("store") or entry["cell"] in laid, "%s: %s stands" % [map_id, entry])
+		for piece: Dictionary in view.hamlet["pieces"]:
 			if piece.has("art"):
 				assert_true(HamletArt.ours(piece["art"]) or HouseArt.family_of(piece["art"]) != "", "%s: %s is drawn" % [map_id, piece["art"]])
 

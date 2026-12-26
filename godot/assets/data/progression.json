@@ -903,7 +903,6 @@
       },
       "accepted": "The west gallery, one floor down, last I heard her. Small cage. Mind your fingers.",
       "completed": "There's my girl! Cross as ever. Thank you - the air's safe to breathe as long as she's singing.",
-      "opensAfter": "garrick_crew",
       "timed": {
         "seconds": 60,
         "clock": "Pell's canary",
@@ -1047,7 +1046,7 @@
         "gold": 90,
         "xp": 40
       },
-      "accepted": "Four of them, and the caravan can breathe again. They den west of the lake.",
+      "accepted": "Four of the wolves, and the caravan can breathe again. They den west of the lake.",
       "completed": "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in."
     },
     {
@@ -1690,6 +1689,17 @@
             "text": "Bring Tam's ladle up from the wreck",
             "hint": "The sea cave runs three floors down under Saltmere's headland. The boat that carried Tam's things home went down there, and something at the bottom kept them.",
             "elderHint": "Tam's ladle. He'd want it back in a kitchen, not under the sea. Wenna will tell you where the boat went down."
+          },
+          {
+            "id": "ladle_home",
+            "when": {
+              "kind": "seen",
+              "sceneId": "maren_tam"
+            },
+            "who": "elder",
+            "text": "Show Maren Tam's ladle",
+            "hint": "Maren is at the shrine in Pixelheim. She last saw that ladle in Tam's hand, and it was pointed at her.",
+            "optional": true
           }
         ]
       },
@@ -1717,6 +1727,17 @@
             "text": "Fetch the last ingot from the Black Seam",
             "hint": "The Blackiron shafts run three floors down under the valley. At the bottom, in the Black Seam, something sits on the ingot the five stamped and forgot.",
             "elderHint": "The last ingot. We stamped our five marks on it and left it in the seam for luck. Luck's run out, by the sound of it."
+          },
+          {
+            "id": "ingot_home",
+            "when": {
+              "kind": "seen",
+              "sceneId": "maren_ingot"
+            },
+            "who": "elder",
+            "text": "Show Maren the last ingot",
+            "hint": "Maren is at the shrine in Pixelheim. Five marks are stamped in that iron, and one of them is hers.",
+            "optional": true
           },
           {
             "id": "settler",
@@ -1770,8 +1791,19 @@
               "kind": "hunted",
               "named": "hollow_captain"
             },
-            "text": "Read Maren's letter to the Hollow Captain",
-            "hint": "Down the stair in Captain Hale's hall: the cellars run three floors down to the Captain's Hall, where the Hollow Captain still guards Oskar's shield."
+            "text": "Best the Hollow Captain in his hall",
+            "hint": "Down the stair in Captain Hale's hall: the cellars run three floors down to the Captain's Hall, where the Hollow Captain still guards Oskar's shield. He won't hear a letter from anyone he hasn't lost to."
+          },
+          {
+            "id": "shield_home",
+            "when": {
+              "kind": "seen",
+              "sceneId": "maren_oskar"
+            },
+            "who": "elder",
+            "text": "Show Maren Oskar's shield",
+            "hint": "Maren is at the shrine in Pixelheim. She'll want to hear how the Captain took it.",
+            "optional": true
           }
         ]
       },
@@ -1875,7 +1907,7 @@
             },
             "mapId": "town",
             "text": "Light the five lanterns on the square",
-            "hint": "Five lanterns stand on the square, between the two boards. Light them all: every other lamp in Pixelheim goes out then, and the dragon comes down where you're ready.",
+            "hint": "Five lanterns stand in a ring on the square. Light them all: every other lamp in Pixelheim goes out then, and the dragon comes down where you're ready.",
             "elderHint": "Five lanterns, courier, one for each of us who climbed. Light them. He'll come where the light is."
           },
           {
@@ -1931,7 +1963,7 @@
             "id": "vault_door",
             "when": {"kind": "seen", "sceneId": "vault_door"},
             "mapId": "mountain_road",
-            "at": [12, 3],
+            "at": [12, 5],
             "text": "See the door under the summit",
             "hint": "Not everything in the kings' hoard has corners: Fafnyr remembers a small brass lamp, the first off Pixelheim's own gate. The door is under the summit, at the top of the mountain road.",
             "elderHint": "The first lamp? My gran said it hung on the gate till the kings came for it. I thought she'd made it up. Up the road, courier, under the summit."
@@ -2184,7 +2216,7 @@
       {
         "who": "frost_aske",
         "job": "lamps",
-        "at": [44, 22],
+        "at": [45, 22],
         "lines": [
           "Every lamp but the five. He goes for the lights, so the lights are where we want him.",
           "Fifty years I kept one lamp. Tonight I put out forty."
@@ -2320,7 +2352,7 @@
         "id": "home",
         "label": "Come home.",
         "detail": "He takes a room at the inn and a bench by the fountain, and argues with Maren every day.",
-        "reply": "Morvax: \"...Is the stew still on?\""
+        "reply": "Morvax: \u201c...Is the stew still on?\u201d"
       },
       {
         "id": "stay",

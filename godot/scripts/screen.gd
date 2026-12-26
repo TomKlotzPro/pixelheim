@@ -48,6 +48,8 @@ var _aside := false
 var _dimming := false
 ## The hands this screen's keys were last named for (Controls.pad).
 var _pad := false
+## What the mouse chose last (`clicked_again`), alone in an array; [] before.
+var _clicked := []
 
 
 func _ready() -> void:
@@ -88,6 +90,25 @@ func _hands_changed() -> void:
 ## (on to closing, then to whatever is under the screen).
 func _command(_event: InputEvent) -> Callable:
 	return Callable()
+
+
+## The right button backs out of a page as Esc does, wherever it is pressed:
+## taken here, before a list or a card under it stops the mouse. A scene that
+## passes by itself keeps it from skipping all of it.
+func _input(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_RIGHT and _wants_tap_bar() and not _is_scene() and on_top():
+		get_viewport().set_input_as_handled()
+		Controls.press(KEY_ESCAPE)
+
+
+## Whether the click on `what` follows another on it: the first on a thing
+## only chooses it, lit or not. The book's player sold, drank and took a path
+## at the first touch of the row a page had opened on.
+func clicked_again(what: Variant) -> bool:
+	var again := _clicked == [what]
+	_clicked = [what]
+	return again
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -245,6 +266,12 @@ func _bring_hud_back() -> void:
 ## those only a key reached.
 func _tap_actions() -> Array[Dictionary]:
 	return []
+
+
+## Whether this is a story scene: Esc skips the whole of it, so a right click
+## doesn't.
+func _is_scene() -> bool:
+	return false
 
 
 ## Whether this screen takes the tap bar on a phone; a story scene that

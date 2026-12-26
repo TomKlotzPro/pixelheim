@@ -97,6 +97,11 @@ func test_the_ice_hole_gives_icefin() -> void:
 	var map := MapData.load_by_id("frostgate")
 	assert_true(map.is_walkable(Vector2i(39, 24)), "the hole's edge is ice to stand on")
 	assert_has(PunyTerrain.WATERS, map.tile_at(Vector2i(39, 23)), "and the hole is open water")
+	for side: Vector2i in [Vector2i(38, 23), Vector2i(39, 22), Vector2i(40, 22), Vector2i(41, 23), Vector2i(40, 24)]:
+		var faced := side + (Vector2i.RIGHT if side.x < 39 else Vector2i.LEFT if side.x > 40 else Vector2i(0, 23 - side.y))
+		assert_eq(Gathering.fishing_spot_at("frostgate", side, faced).get("id", ""), "frostgate_hole", "from %s" % side)
+	assert_eq(Gathering.fishing_spot_at("frostgate", Vector2i(41, 23), Vector2i(42, 23)), {}, "not with one's back to it")
+	assert_eq(Gathering.fished_at("icefin")["id"], "frostgate_hole", "where the errand's arrow leads")
 	assert_eq(Gathering.catch(func() -> float: return 0.0, spot), "icefin")
 	assert_eq(Gathering.catch(func() -> float: return 0.0), "fresh_fish", "the sea's catch is unchanged")
 	state.roll = func() -> float: return 0.0

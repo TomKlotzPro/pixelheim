@@ -258,6 +258,7 @@ func switch(index: int) -> void:
 	resting = false
 	amount = 0
 	asking_junk = false
+	_clicked = []
 	status.text = ""
 	Sound.play("ui_tick")
 	_refresh()
@@ -858,11 +859,7 @@ func _on_shelves(event: InputEvent) -> void:
 			var index := shelf * goods + place
 			if tabs[tab] != "Buy":
 				switch(tabs.find("Buy"))
-				_select(index)
-			elif index == selected and not resting:
-				_act()
-			else:
-				_select(index)
+			_pressed_on(index)
 			return
 
 
@@ -870,8 +867,12 @@ func _on_shelves(event: InputEvent) -> void:
 func _touched(index: int) -> void:
 	if tabs[tab] == "Buy":
 		switch(tabs.find("Sell"))
-		_select(index)
-	elif index == selected and not resting:
+	_pressed_on(index)
+
+
+## A press on a thing chooses it, the next on it deals.
+func _pressed_on(index: int) -> void:
+	if clicked_again(rows[index]["key"]) and index == selected and not resting:
 		_act()
 	else:
 		_select(index)
@@ -914,7 +915,7 @@ func _takes(row: Dictionary) -> Array[Dictionary]:
 	if tabs[tab] == "Craft":
 		var needs: Dictionary = Economy.recipe(row["key"])["needs"]
 		for need: String in needs:
-			var have := mini(Catalog.held(pack.items, need), needs[need])
+			var have := Catalog.held(pack.items, need)
 			out.append({"icon": need, "label": Catalog.item_name(need), "words": "%d/%d" % [have, needs[need]], "kind": "lack" if have < int(needs[need]) else ""})
 		return out
 	var piece := pack.gear_by_uid(row["key"])
@@ -1221,7 +1222,7 @@ func _deal() -> void:
 		return
 	if asking_junk:
 		asking_junk = false
-		status.text = Text.t("Sold the junk for %dg.") % GameState.trade.sell_junk()
+		status.text = Text.sum(Text.t("Sold the junk for %dg."), GameState.trade.sell_junk())
 		Sound.play("sell")
 		_refresh()
 		return
@@ -1245,7 +1246,7 @@ func _after(ok: bool, done: String, refused: String) -> void:
 
 
 func _sold(gold: int) -> void:
-	status.text = Text.t("Sold for %dg.") % gold if gold > 0 else "Not for sale."
+	status.text = Text.sum(Text.t("Sold for %dg."), gold) if gold > 0 else "Not for sale."
 	if gold > 0:
 		Sound.play("sell")
 
@@ -1390,7 +1391,7 @@ static func describe_recipe(entry: Dictionary) -> String:
 	for need: String in entry["needs"]:
 		var have := Catalog.held(GameState.pack.items, need)
 		# As the pack's Craft tab counts them, the count held to the name (PIX-484).
-		lines.append("  %s" % Catalog.item_name(need) + char(0xa0) + "%d/%d" % [mini(have, entry["needs"][need]), entry["needs"][need]])
+		lines.append("  %s" % Catalog.item_name(need) + char(0xa0) + "%d/%d" % [have, entry["needs"][need]])
 		# Where a missing one comes from (PIX-143).
 		if have < int(entry["needs"][need]):
 			var sources := Economy.material_sources(need, GameState.town_tier(), GameState.trade.stock_stage())

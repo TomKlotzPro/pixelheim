@@ -144,6 +144,15 @@ func test_maren_smiles_on_the_lines_picked_for_it() -> void:
 	get_tree().paused = false
 
 
+## Her confession isn't told with a smile: only its last line, where she takes
+## the letter from her sleeve, has her as she is drawn, holding it.
+func test_maren_owns_to_it_gravely() -> void:
+	var lines := Letters.confession_lines()
+	var shown := lines.map(func(line: String) -> String: return Faces.of("maren", line, [], lines.slice(0, -1)).resource_path.get_file())
+	assert_eq(shown.count("maren-3.png"), lines.size() - 1, str(shown))
+	assert_eq(shown[-1], "maren.png")
+
+
 ## He tells the hero his canary is down the shafts with her in his hair.
 func test_old_pells_canary_is_there_once_she_is_found() -> void:
 	var quests := GameState.progression.quests.duplicate(true)

@@ -15,7 +15,7 @@ const BINDABLE := {
 	"dodge": ["Dodge roll", KEY_SHIFT],
 	"heal": ["Drink a potion", KEY_H],
 	"interact": ["Talk / interact", KEY_E],
-	"inventory": ["Inventory", KEY_I],
+	"inventory": ["Pack", KEY_I],
 	"map": ["World map", KEY_M],
 	"journal": ["Journal", KEY_Q],
 	"stats": ["Stats", KEY_C],
@@ -190,6 +190,17 @@ static func learn(event: InputEventKey) -> void:
 		learned[event.physical_keycode] = event.key_label
 
 
+## The board's letters as a browser that knows them tells the page
+## (shell.html: Chrome and Edge), {"KeyW": "z"}: a French board read W A S D
+## until its keys were pressed.
+static func learn_board(letters: Dictionary) -> void:
+	for code: String in letters:
+		var letter := String(letters[code]).to_upper()
+		# A letter key's code alone is four long.
+		if code.length() == 4 and letter.length() == 1:
+			learned.get_or_add(code.unicode_at(3), letter.unicode_at(0))
+
+
 ## Notes which hands are on the game (PIX-215): a key or a click, or a pad's
 ## button or a firm push of its stick.
 static func note_device(event: InputEvent) -> void:
@@ -296,6 +307,27 @@ static func say(text: String, bindings: Variant = null) -> String:
 		elif action.begins_with("skill_") and int(action.substr(6)) in range(1, SKILL_KEYS.size() + 1):
 			out = out.replace(found.get_string(), key_label(SKILL_KEYS[int(action.substr(6)) - 1]))
 	return out
+
+
+## The key a footer's name stands for (as `shown` reads it); KEY_NONE for one
+## that names no single key ("1-6").
+static func code_of(name: String) -> int:
+	if not name.begins_with("{key:"):
+		return OS.find_keycode_from_string(Keycap.long_name(name))
+	var action := name.trim_prefix("{key:").trim_suffix("}")
+	if BINDABLE.has(action):
+		return key_for(action, GameState.settings.bindings)
+	return own_key(action) if OWN.has(action) else int(PAGE_KEYS.get(action, KEY_NONE))
+
+
+## `key` pressed and let go, as a hand would: what a click on its cap does.
+static func press(key: int) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = key as Key
+		event.keycode = learned.get(key, key)
+		event.pressed = down
+		Input.parse_input_event(event)
 
 
 ## Rebuilds the InputMap from scratch: primaries, alternates, the pad.

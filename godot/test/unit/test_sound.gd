@@ -1055,7 +1055,7 @@ func test_the_morning_after_the_night_of_bells_is_never_dropped() -> void:
 		GameState.set(section, kept[section])
 	assert_eq(world.asked, [true], "the hush asked as a story's")
 	assert_eq(world.drawn, [["town", Town.square() + Vector2i(0, 4), Passage.CUT]], "the square come to though a change of place held the hush")
-	assert_eq(world.messages.lines.size(), 1, "the day's line said")
+	assert_eq(world.messages.lines.size(), 2, "the day's line said, and the fountain's")
 	assert_true(world.camera_rig.follows)
 
 

@@ -19,6 +19,14 @@ func test_a_key_reads_as_this_keyboard_names_it() -> void:
 	assert_eq(UiStyle.keyed("{key:interact}", "Play"), "E  Play")
 
 
+## Before any key: what Chrome tells the page of a French board.
+func test_a_browser_that_knows_the_board_names_its_keys_at_once() -> void:
+	Controls.learned = {KEY_E: KEY_E}
+	Controls.learn_board({"KeyW": "z", "KeyA": "q", "KeyM": ",", "Digit1": "&", "KeyE": "x"})
+	assert_eq([Controls.shown("{key:move_up}"), Controls.shown("{key:move_left}"), Controls.shown("M")], ["Z", "Q", ","])
+	assert_eq([Controls.shown("1"), Controls.shown("E")], ["1", "E"], "digits as they are, a pressed key as it was learned")
+
+
 func test_a_rebinding_follows_through() -> void:
 	var bound := Controls.rebind({}, "interact", KEY_F)
 	assert_eq(Controls.say("{key:interact}", bound), "F")

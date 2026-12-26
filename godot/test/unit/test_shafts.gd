@@ -180,6 +180,8 @@ func test_the_ore_cage_runs_up_to_the_pithead_once_the_warden_is_down() -> void:
 
 func test_the_next_line_reads_the_plans_through_chapter_three() -> void:
 	_chapter_two_done()
+	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Show Maren Tam's ladle")
+	state.mark_seen("maren_tam")
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Deliver Maren's letter to Old Pell at Blackiron, over the river")
 	state.questing.deliver("mines_pell")
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Fetch the last ingot from the Black Seam")
@@ -192,6 +194,8 @@ func test_the_next_line_reads_the_plans_through_chapter_three() -> void:
 	_win("seam_warden")
 	assert_true(Gates.opened(Gates.by_id("barricade"), state.progression, state.settlement), "and opens on it: Pell has written ahead")
 	assert_eq(int(state.pack.items.get("black_ingot", 0)), 1)
+	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "ingot_home", "home to Maren with it")
+	state.mark_seen("maren_ingot")
 	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "lamps", "then the Village's lamps, on the way to Greyhold")
 	assert_eq(Letters.satchel(state.progression)[1], {"quest": Quests.by_id("letter_pell"), "delivered": true})
 
@@ -253,7 +257,7 @@ func test_pell_comes_home_once_his_letter_is_delivered_and_the_ingot_won() -> vo
 	_win("seam_warden")
 	assert_false(state.holdings.is_settled("mines_pell"), "he waits for his letter")
 	var said: String = state.questing.deliver("mines_pell")
-	assert_string_contains(said, "canary", "packing, canary and all")
+	assert_string_contains(said, "a cage", "packing: her cage hangs there whether she is back or not")
 	assert_true(state.holdings.is_settled("mines_pell"))
 	assert_has(state.reveals, "settler:mines_pell", "the town's tour stops at the forge")
 	var home := Npcs.by_id("mines_pell", state.settlement.settlers)

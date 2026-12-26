@@ -94,6 +94,11 @@ static func stock_stage(relics: int) -> int:
 	return int(steps[clampi(relics, 0, steps.size() - 1)])
 
 
+## Whether any shop ever sells it.
+static func on_sale(item_id: String) -> bool:
+	return _data()["shops"].keys().any(func(id: String) -> bool: return item_id in shop(id).get("stock", []) or age_of(id, item_id) > 0)
+
+
 ## The age that brings an item to a shop, or 0.
 static func age_of(shop_id: String, item_id: String) -> int:
 	return int(shop(shop_id).get("ageStock", {}).get(item_id, 0))
@@ -108,10 +113,14 @@ static func sell_multiplier(town_tier: int) -> float:
 	return 1.2 if town_tier >= 4 else 1.0
 
 
-## Scrap sells at half; specialists pay their listed rate (sellPriceAt).
+## Scrap sells at half; specialists pay their listed rate (sellPriceAt),
+## but never so well for what a shop sells: Odo's lantern, 40 gold, was worth
+## 48 to Vex in the City, over and over.
 static func sell_price_at(shop_id: String, item_id: String, town_tier := 1) -> int:
 	var item := Catalog.item(item_id)
 	var rate: float = shop(shop_id)["buyRates"].get(item["category"], 0.5)
+	if on_sale(item_id):
+		rate = minf(rate, 0.6)
 	return maxi(1, floori(item["value"] * rate * sell_multiplier(town_tier)))
 
 

@@ -6,7 +6,8 @@ extends CanvasLayer
 ## and the first three skills. They speak the game's own actions (the stick
 ## presses the move actions with its strength, a button sends its action as
 ## a key would), so everything else plays as it does by keyboard. They hide
-## while a screen is open; screens have their own tap bar (Screen).
+## while a screen is open; screens have their own tap bar (Screen). And while
+## the dock's menu is: they lay over its rows.
 
 ## Where the stick and buttons go: Touch.pad_plan (PIX-214).
 const DEADZONE := 0.22
@@ -25,7 +26,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	var shown := Screen.holds() == 0
+	var world := get_parent() as World
+	var shown := Screen.holds() == 0 and not (world != null and world.hud.dock.menu.visible)
 	if shown != pad.visible:
 		pad.visible = shown
 		if not shown:

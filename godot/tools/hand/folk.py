@@ -250,7 +250,7 @@ def draw(who, facing, pose):
     if facing == 0:
         rows = patched(who.get('heads', {}).get(pose.get('face'), rows), who.get('faces', {}).get(pose.get('face'), ()))
     hx, hy = pose.get('head', (0, 0))
-    lean = b.get('lean', 0) if facing == 1 else 0
+    lean = who.get('lean', b.get('lean', 0)) if facing == 1 else 0
     x = MID - (wide(rows) + 1) // 2 + dx + hx + lean
     y = top - len(rows) + hy + who.get('drop', 0)
     h = shape(shut(rows) if pose.get('face') == 'shut' and facing != 2 else rows, x, y, k)

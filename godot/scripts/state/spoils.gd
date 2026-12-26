@@ -198,13 +198,16 @@ func hunted(named_id: String) -> Array[String]:
 		prize_name = InventoryState.gear_name(prize)
 	else:
 		owner.pack.add_item(entry["drop"])
-	lines.append(Text.t("%s leaves you %s!") % [entry["name"], prize_name])
+	# A relic is named on the Victory card (Foes.boss_fell).
+	if Relics.kept_by(named_id) == "":
+		lines.append(Text.t("%s leaves you %s!") % [entry["name"], prize_name])
 	if entry.has("homecoming"):
 		owner.reveals.append("hunt:%s" % named_id)
 	# A keepsake home brings its family with it (PIX-255: Wenna, with the ladle).
 	lines.append_array(owner.holdings.come_home())
 	# The fall is the news, the family moving with it (PIX-618).
-	owner.last_deed = {"kind": "settled" if Hunts.settled(named_id, owner.progression.story_seen) else "hunt", "of": named_id, "beast": said}
+	owner.last_deed = {"kind": "settled" if Hunts.settled(named_id, owner.progression.story_seen) else "hunt", "of": named_id, "beast": said,
+		"with": Company.data()["npc"] if Company.walks_on(String(entry["mapId"]), owner.progression) else ""}
 	return lines
 
 

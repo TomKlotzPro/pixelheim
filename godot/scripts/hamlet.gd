@@ -98,16 +98,16 @@ const DRESSING := {
 		{"art": "rack_swords", "cell": Vector2i(49, 12)},
 		{"art": "rack_spears", "cell": Vector2i(49, 16)},
 		{"art": "rack_polearms", "cell": Vector2i(25, 20)},
-		{"art": "rack_swords", "cell": Vector2i(25, 25)},
-		{"art": "anvil", "cell": Vector2i(38, 23)},
-		{"art": "grindstone", "cell": Vector2i(42, 23)},
+		{"art": "rack_swords", "cell": Vector2i(25, 23)},
+		{"art": "anvil", "cell": Vector2i(35, 20)},
+		{"art": "grindstone", "cell": Vector2i(36, 19)},
 		{"art": "dummy", "cell": Vector2i(33, 21)},
 		{"art": "handcart", "cell": Vector2i(26, 14)},
 		# The camp in the yard: the mess tent by its fire, a ballista that looks
 		# at the pass.
 		{"art": "tent_mess", "cell": Vector2i(44, 16)},
 		{"art": "campfire", "cell": Vector2i(42, 17)},
-		{"art": "ballista", "cell": Vector2i(29, 24)},
+		{"art": "ballista", "cell": Vector2i(35, 23)},
 	],
 	"frostgate": [
 		# PIX-400: firewood stacked by the hermit's hut and his woodshed, a
@@ -126,8 +126,8 @@ const DRESSING := {
 	"blackiron": [
 		{"art": "ore_heap", "cell": Vector2i(16, 14)},
 		{"art": "ore_cart_full", "cell": Vector2i(22, 14)},
-		{"art": "slag", "cell": Vector2i(35, 22)},
-		{"art": "ore_heap", "cell": Vector2i(29, 22)},
+		{"art": "slag", "cell": Vector2i(35, 24)},
+		{"art": "ore_heap", "cell": Vector2i(29, 24)},
 		# PIX-400: a quenching tub under the smithy's downpipe, its smelter in
 		# front of the rock beside it; an ore cart up at the shaft's path.
 		{"art": "barrel_open", "cell": Vector2i(10, 15)},
@@ -161,7 +161,7 @@ const HELD := {
 			{"art": "standard_grey", "cell": Vector2i(39, 17)},
 			{"art": "dummy", "cell": Vector2i(35, 21)},
 			{"art": "armour_2", "cell": Vector2i(42, 13)},
-			{"art": "rack_spears", "cell": Vector2i(49, 25)},
+			{"art": "rack_spears", "cell": Vector2i(49, 23)},
 			{"grows": "hay_bale", "cell": Vector2i(25, 6)},
 		],
 	},

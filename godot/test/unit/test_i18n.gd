@@ -110,7 +110,7 @@ func test_no_prose_format_skips_the_translation() -> void:
 ## pack's order, an ailment's name, a stat - speak the player's language.
 func test_tags_and_compact_gold_speak_french() -> void:
 	Text.apply("fr")
-	assert_eq(Text.coins(55), "55 o")
+	assert_eq(Text.coins(55), "55 or")
 	assert_eq(InventoryScreen.sort_name("kind"), "type")
 	assert_eq(Ailments.label("burn"), "brûlure")
 	assert_string_contains(InventoryScreen.stat_line(Catalog.item("iron_sword"), 0), "FOR")
@@ -176,12 +176,12 @@ func test_french_reaches_signs_the_vault_and_the_cutscenes() -> void:
 
 
 ## PIX-590: the 2026-12-01 playtest's French. One word for one thing (the
-## HUD's « À suivre », Vex's « distillerie »); a name the sentence can't
+## HUD's « Objectif », Vex's « distillerie »); a name the sentence can't
 ## give its article stands after a colon; nobody calls the hero « messager »
 ## at a counter; a verb keeps its pronoun on its line.
 func test_french_keeps_one_word_and_no_bare_names() -> void:
 	Text.apply("fr")
-	assert_eq(Text.t("Next"), "À suivre")
+	assert_eq(Text.t("Next"), "Objectif")
 	var catalogue := FileAccess.get_file_as_string("res://locale/fr.po")
 	assert_false("Ensuite »" in catalogue or "(Ensuite," in catalogue or "Ensuite : %s" in catalogue, "no note calls the Next line « Ensuite »")
 	assert_false("officine" in catalogue, "Vex's is the distillerie on every line")

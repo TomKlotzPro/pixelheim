@@ -67,6 +67,11 @@ const ROUTE_SLACK := 4
 ## wall, deaf to the hero, for good) is home at once where nobody sees it,
 ## or settles where it stands.
 const HOME_STUCK_SECONDS := 2.5
+## Held up this long by another foe on its way home, it squeezes past it: two
+## golems met in a neck a cell wide and stood there, each in the other's way.
+const SQUEEZE_SECONDS := 0.6
+## How far to one side a way up or down leans before a beast shows it.
+const LEANS := 0.3
 ## So is one that black ice has carried this many times on its way: sliding
 ## between two rests it is never still (from anywhere in the ice cave's long
 ## gallery, a walk that does come home takes 9 at most).
@@ -102,6 +107,9 @@ const HERO_FEET := 2.0
 ## the eyes from where it stops below them (stop_at): its body opens round
 ## them (fighter.gdshader's `stands`).
 const HERO_TALL := 30.0
+## Nor may one drawn wider than this lie right over them (a hound at its dart,
+## the wyvern's wings).
+const HERO_WIDE := 28.0
 ## How much nearer than it stops a foe must stand for _hold_off to count the
 ## hero as having walked up to it (PIX-463): past a float's error, short of
 ## the hero's step a tick.
@@ -254,6 +262,8 @@ var lost_for := 0.0
 var blocked_for := 0.0
 var held_for := 0.0
 var bound_until := -100.0
+## Whom it squeezes past, until it is home (SQUEEZE_SECONDS).
+var _squeezed: Array[int] = []
 ## How long it has stood at home wounded with the hero out of its notice
 ## (_mend, PIX-493): a pack's foe is whole again only after Packs.mends.
 var out_for := 0.0
@@ -349,7 +359,8 @@ func _ready() -> void:
 	# Its shadow under it, a boss's glow, then its body over them.
 	drawing.lay_shadow()
 	add_child(sprite)
-	if -drawing.measure_head() > HERO_TALL:
+	var head := -drawing.measure_head()
+	if head > HERO_TALL or FigureArt.width(art) > HERO_WIDE:
 		drawing.open_round_hero()
 	chest = FigureArt.chest(art)
 	# Fafnyr and Morvax fight with their own attacks too (PIX-150); an elite
@@ -484,6 +495,7 @@ func _physics_process(delta: float) -> void:
 	# between two (PIX-243).
 	if velocity.length() > 1:
 		facing = Gait.steer(facing, velocity)
+		_lean(velocity)
 	# A trick's pose holds (PIX-489: the crab's claws up).
 	if trick != null and trick.posed():
 		return
@@ -581,7 +593,7 @@ func take_fright(to_player: Vector2) -> void:
 	alert_left = FLINCH_SECONDS
 	world.foes.on_enemy_frightened(self)
 	# It looks at what frightened it, then turns to run.
-	facing = Gait.dir_of(to_player)
+	face(to_player)
 	play("idle")
 	var still := GameState.settings.reduce_motion
 	drawing.fright(still)
@@ -636,7 +648,7 @@ func _flee(to_player: Vector2) -> void:
 			notice()
 		else:
 			velocity = Vector2.ZERO
-			facing = Gait.dir_of(to_player)
+			face(to_player)
 		return
 	velocity = (Packs.middle(here + _step) - global_position).normalized() * FLEE_SPEED
 
@@ -686,7 +698,7 @@ func _stands_for_the_hood() -> bool:
 func fall_in(bell: Vector2, place: Vector2, seconds: float, rests: float) -> void:
 	deaf_until = GameClock.played() + rests
 	_wake()
-	_interrupt()
+	_interrupt(false)
 	if not enter(EnemyState.ATTENTION):
 		return
 	bell_at = bell
@@ -707,7 +719,7 @@ func _stand_to_attention(delta: float) -> void:
 	var to_place := falls_in_at - global_position
 	velocity = _heading(to_place, delta) * CHASE_SPEED if to_place.length() > 3.0 else Vector2.ZERO
 	if velocity == Vector2.ZERO:
-		facing = Gait.dir_of(bell_at - global_position)
+		face(bell_at - global_position)
 	if attention_left <= 0.0:
 		enter(EnemyState.CHASE if hunting else EnemyState.HOMEWARD)
 
@@ -898,7 +910,7 @@ func _loose(to_player: Vector2) -> void:
 	shot_left = float(shot["every"])
 	# The way the shot goes, not the way it faced as it took aim (PIX-470:
 	# its gun flashed to the left of a ball flying up).
-	facing = Gait.dir_of(to_player)
+	face(to_player)
 	var drawn := sprite.sprite_frames.has_animation("attack_" + facing)
 	play("attack" if drawn else "sword")
 	var bolt := Firebolt.new()
@@ -958,7 +970,7 @@ func drawn_back() -> bool:
 ## A move told on the ground is drawn back towards the one it is aimed at,
 ## and falls with the first of its marks.
 func draw_back_at(anim := "windup") -> void:
-	facing = Gait.dir_of(target().global_position - global_position)
+	face(target().global_position - global_position)
 	draw_back(anim)
 
 
@@ -1073,6 +1085,13 @@ func enter(to: int) -> bool:
 		push_error("enemy %s: no way from %s to %s" % [fighter.get("id", ""), mode, EnemyState.name_of(to)])
 		return false
 	match state:
+		EnemyState.HOMEWARD:
+			for id in _squeezed:
+				var other := instance_from_id(id) as PhysicsBody2D
+				if other != null:
+					remove_collision_exception_with(other)
+					other.remove_collision_exception_with(self)
+			_squeezed.clear()
 		EnemyState.PILE:
 			# Up from its bones: its body and its bar back, at the health it has.
 			sprite.visible = true
@@ -1313,8 +1332,20 @@ func _measure_held(walk: Vector2, to_player: Vector2, delta: float) -> void:
 		held_for = held_for + delta if pressing and get_real_velocity().length() < CHASE_SPEED * pace * 0.25 else 0.0
 	elif state == EnemyState.HOMEWARD:
 		held_for = held_for + delta if get_real_velocity().length() < HOMEWARD_SPEED * 0.25 else 0.0
+		if held_for > SQUEEZE_SECONDS:
+			_squeeze_past()
 		if held_for > HOME_STUCK_SECONDS or ice.slides - _slides_before > HOME_SLIDES:
 			_home_at_last()
+
+
+## Whoever of the foes holds it up lets it through, and it them.
+func _squeeze_past() -> void:
+	for i in get_slide_collision_count():
+		var other := get_slide_collision(i).get_collider() as PhysicsBody2D
+		if other != null and other.is_in_group("mobs") and other.get_instance_id() not in _squeezed:
+			_squeezed.append(other.get_instance_id())
+			add_collision_exception_with(other)
+			other.add_collision_exception_with(self)
 
 
 ## Stuck on its way home (PIX-288): home at once while it and its home are
@@ -1572,7 +1603,7 @@ func take_help(damage: int, from: Vector2, heavy: bool) -> void:
 ## shot's, and whatever its brain has marked or raised. The blow never comes
 ## and it stands dazed for its turns, then chases again. The guard on stuns
 ## (Ailments.stun_guard) keeps this to one a window on a boss or an elite.
-func _interrupt() -> void:
+func _interrupt(told := true) -> void:
 	var broke := drop_tell()
 	if brain != null and brain.interrupt():
 		broke = true
@@ -1580,7 +1611,7 @@ func _interrupt() -> void:
 		broke = true
 	# Its marks taken back, nothing will end its cast but this.
 	end_cast()
-	if broke:
+	if broke and told:
 		# In "dodged" and "blocked"'s blue: gold is lost on sand and straw.
 		world.fx.float_text(Text.t("Interrupted!"), global_position + Vector2(0, minf(-26.0, drawing.bar_at)), Color(0.75, 0.9, 1.0), true, self)
 
@@ -1693,6 +1724,20 @@ func quicken(times: float) -> void:
 
 func face(to: Vector2) -> void:
 	facing = Gait.dir_of(to)
+	_lean(to)
+
+
+## A beast going up or down shows the side it leans to, not the one it last
+## turned: a mammoth charged up to the left rump first (FigureArt.side).
+func _lean(way: Vector2) -> void:
+	var now := String(sprite.animation)
+	if facing not in ["up", "down"] or absf(way.x) < absf(way.y) * LEANS or (way.x < 0.0) == now.ends_with("_left"):
+		return
+	var shown := "%s_%s%s" % [now.get_slice("_", 0), facing, "_left" if way.x < 0.0 else ""]
+	if sprite.sprite_frames.has_animation("walk_up_left") and not sprite.sprite_frames.has_animation("walk_up_right") and sprite.sprite_frames.has_animation(shown):
+		var frame := sprite.frame
+		sprite.animation = shown
+		sprite.frame = frame
 
 
 func add_gold(amount: int) -> void:

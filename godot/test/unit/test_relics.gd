@@ -67,9 +67,12 @@ func test_the_relic_steps_follow_the_letters_in_order() -> void:
 	state.progression.quests["herbs_for_vex"] = {"progress": 1, "done": true}
 	assert_eq(_next(), "letter_wenna", "Saltmere first")
 	_win("tidecaller")
+	assert_eq(_next(), "ladle_home", "the ladle is won: Maren sees it first")
+	state.mark_seen("maren_tam")
 	assert_eq(_next(), "letter_pell", "the ladle is home: Wenna's chapter is behind")
 	assert_true(state.holdings.is_settled("saltmere_wenna"), "and Wenna came home with it (PIX-255)")
 	_win("seam_warden")
+	state.mark_seen("maren_ingot")
 	assert_eq(_next(), "lamps", "then the Village's lamps, on the way to Greyhold: Wenna is its settler")
 
 

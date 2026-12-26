@@ -89,7 +89,7 @@ func test_the_dock_shows_the_pads_buttons() -> void:
 			var cap: Keycap = dock.menu_rows[screen]["cap"]
 			caps[screen] = cap.label.text if cap.visible else "-"
 		if pad:
-			assert_eq(caps, {"inventory": "Y", "map": "-", "stats": "-", "skills": "-", "codex": "-", "journal": "-"})
+			assert_eq(caps, {"inventory": "Y", "map": "-", "stats": "-", "skills": "-", "codex": "-", "journal": "-", "menu": "Start"})
 		else:
 			assert_false(caps.values().has("-"), "every screen's key on the keyboard: %s" % caps)
 	Controls.pad = was

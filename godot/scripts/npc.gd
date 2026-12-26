@@ -75,10 +75,11 @@ func _ready() -> void:
 	position = _center(cell)
 	reset_physics_interpolation()
 
-	var art := PunyArt.villager(data["sprite"])
+	var art := PunyArt.villager(Faces.drawn_as(data["sprite"]))
 	var size: float = art.get("scale", 1.0)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(art)
+	GameState.dialogue_closed.connect(_dress)
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(art) * size)
 	sprite.material = rim_material()
@@ -553,6 +554,25 @@ func hold_out(side: Vector2i) -> void:
 	_look_left = LOOK_SECONDS
 	sprite.play(PunyArt.pick(sprite.sprite_frames, "give", _facing))
 	sprite.frame = 1
+
+
+## Turned to the hero on `side` of them, who has a word with them. Lying under
+## a beam they can't: the drawing laid on its back showed the back of a head.
+func look_to(side: Vector2i) -> void:
+	if beam != null:
+		return
+	_look_left = LOOK_SECONDS
+	_idle(Gait.dir_of(Vector2(side)))
+
+
+## Drawn as the talk leaves them: Old Pell has his canary with him from the
+## moment she is given back, not from the next visit.
+func _dress(_who: String) -> void:
+	var frames := PunyArt.frames(PunyArt.villager(Faces.drawn_as(data["sprite"])))
+	if frames != sprite.sprite_frames:
+		var shown := sprite.animation
+		sprite.sprite_frames = frames
+		sprite.play(shown)
 
 
 func _idle(dir: String) -> void:

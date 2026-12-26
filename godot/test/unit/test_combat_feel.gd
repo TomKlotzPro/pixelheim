@@ -1032,6 +1032,19 @@ func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 	assert_has((hero.world.hud as FakeHud).learnt, "heal")
 
 
+## Pressed mid-swing and struck on through, the drink still comes: the next
+## blow's press took its place, and the hero fell with three potions left.
+func test_a_blow_never_takes_a_waiting_drinks_place() -> void:
+	var hero := _thirsty()
+	hero.attack()
+	hero.press_heal()
+	hero._press(hero.can_attack, hero.attack)
+	hero._end_swing()
+	hero.attack_ready = true
+	hero._fire_kept()
+	assert_eq([hero.attacking, hero.drinking], [false, "potion_hp"])
+
+
 func test_a_hero_who_falls_mid_drink_keeps_the_potion() -> void:
 	var hero := _thirsty()
 	hero.press_heal()

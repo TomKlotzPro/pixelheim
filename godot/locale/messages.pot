@@ -2641,10 +2641,6 @@ msgid "A lake behind the square swells and glints, the trees and the hill's pine
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "A last chapter after the credits: the first lamp Pixelheim ever hung on its gate is still at the bottom of the old kings' vault. Bring it home, then be at the gate after dark"
-msgstr ""
-
-#: assets/data/changelog.json
 msgid "A leaping beast now lands beside you instead of on you"
 msgstr ""
 
@@ -3941,6 +3937,10 @@ msgid "Each improvement keeps the old furniture's bonus, and the village and the
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Each keepsake you win is Maren's to see first, and the road says so. When she tells you what really happened on the mountain, she isn't smiling any more"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Each kill's gold, XP and loot rise where the foe fell again, mid-fight too, and LEVEL UP rises over the hero once more (Tom's playtest: it was fun to see)"
 msgstr ""
 
@@ -4485,6 +4485,10 @@ msgid "First Steps"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "First Walk"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "First look at the open world: walk the Ashenreach from town (beta)"
 msgstr ""
 
@@ -4634,6 +4638,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Four Walls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Four of us walked the new world from end to end, and this release is what we tripped over. Roads are clear of trees and huts, nobody stands behind their own chimney, and a foe going home squeezes past the next one instead of blocking the way"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5113,6 +5121,10 @@ msgid "In a conversation, Esc now says « quitter » in French"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In a fight you always see yourself: great beasts fade round you, name plates get out of the way, a charging mammoth faces where it charges, and your blows land where the beast is drawn. A potion drunk mid-swing always goes down, and under the ground, a faint light follows whoever came without a lantern"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come up at the foe's side rather than over your head, and a level-up's burst is drawn behind you"
 msgstr ""
 
@@ -5142,6 +5154,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In the City, a rosette of woven terracotta brick surrounds the fountain, with a path of it up to the hall's door"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In the Kings' Vault, the great door stands in full view, every guardian turns out to have been sitting on something stolen, and the Hollow King has sat for a new portrait"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5941,6 +5957,10 @@ msgid "Nodes you can afford glow. Learning them still feels as permanent as it i
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Not every great foe has to be beaten. One of them would rather have back what he lost: listen to what he says, and look at what lies on the floor"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Nothing Left Hanging"
 msgstr ""
 
@@ -5950,6 +5970,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Nothing Wasted"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Nothing a shop sells can be sold on for more than it costs. Our apologies to the lantern trade"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6057,6 +6081,10 @@ msgid "Old Pell comes home with his canary and takes the room above Hilda's forg
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Old Pell takes his canary back himself, and she is on him the moment you hand her over. Bram remembers what you two did together, and walks home on his own feet. Sela keeps her inn in a tent sewn from its own curtains until the roof is back"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Old Scores"
 msgstr ""
 
@@ -6158,6 +6186,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8065,10 +8097,6 @@ msgid "The Hollow Captain no longer fights to the end: wear him down and read hi
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The Hollow King can be settled without a blow: he is five things short. Draw him off his gold, carry them back one at a time, and he will count every one aloud"
-msgstr ""
-
-#: assets/data/changelog.json
 msgid "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after"
 msgstr ""
 
@@ -8190,6 +8218,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Night of Ash's dawn comes grey, its street lamps going out as it breaks; that night Sela's tent is a real tent, and the hall's oven is cold"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Night of Bells: five lanterns stand in a ring on the square, a ribbon on each. Fafnyr lies down on the roof like an old cat, his collar really comes off, and the fountain waits for the morning"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8605,6 +8637,10 @@ msgid "The great foes are drawn anew at their full size, and at half their healt
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The great foes make their entrance whole, and a blow struck too early no longer cuts them short. The last chapter's lamp is yours to take with your own hands, and the last scene shows it lit from top to toe"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The ground healed around a lamp now frays where it meets the ash instead of ending in a clean disc"
 msgstr ""
 
@@ -8841,6 +8877,10 @@ msgid "The mountain's gate is a real gatehouse, the burnt steads keep their chim
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The mouse goes everywhere the keys do: a right click closes a page, the words at a page's foot can be clicked, so can the flags on the map, and the Menu has its Pause. A first click only chooses, and a class path asks before you take it for good"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The music and the sound effects arrive just after, in the background; until then you hear the game's own sounds"
 msgstr ""
 
@@ -8906,6 +8946,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The pad's Back button opens the dock's menu with a line chosen: every screen, and skills four to six, so a pad player can spend points and reach everything"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The pages read better: dates and sums are written out as they are said, the map's list tells you when it goes on, and a recipe counts all you carry. Some forty lines of the French were written again, and on a French keyboard the browser shows your own letters from the start"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9102,6 +9146,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The storage chest, the bank and the village works keep the row you chose after you take or give something"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The story has one chapter more than it used to: when you think it is over, there is still a lamp to bring home"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9621,6 +9669,10 @@ msgid "Unfrozen"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Until the dragon gives his scale, the fountain is a proper building site: a basin half dug, a stone on the hoist, and a slate where the mason has drawn what he has in mind"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "VILLAGE PROJECTS: the town's charters are gone - each age of Pixelheim is now a handful of projects you fund one by one, with gold and a material from the wilds"
 msgstr ""
 
@@ -9870,6 +9922,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whoever talks to you has a face: seventy of them, drawn one by one"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whoever you talk to turns to face you. The hole in the ice can be fished from every side, fur boots hold on black ice, and a runaway cart flattens whatever stands before it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10157,11 +10213,11 @@ msgid "(Captain Hale lies down on the stone between his knights, and turns to du
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(He settles down on his gold, every piece of it. For once he isn't counting. He's snoring.)"
+msgid "(He holds out a crown. It's his second best.) For the carriage. I always paid carriage."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(He takes off his crown and holds it out.) For the carriage. I always paid carriage."
+msgid "(He settles down on his gold, every piece of it. For once he isn't counting. He's snoring.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10601,6 +10657,10 @@ msgid "Beasts"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Behind it: a miner's lamp of solid gold."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Berserk costs only 4 HP."
 msgstr ""
 
@@ -10929,6 +10989,10 @@ msgid "Fleet Foot"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Folded under its robe: the banner of a grey tower."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Foresight"
 msgstr ""
 
@@ -11138,6 +11202,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Immovable"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "In its cold furnace: a silver sled bell."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11690,6 +11758,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Shatter"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "She was sitting on a silver cup with a fish on it."
 msgstr ""
 
 #: assets/data/combat.json
@@ -14217,6 +14289,10 @@ msgid "Lamps to the mountain gate! I walked it last night just to see. Twice."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Last Thursday Rimefang had blown its candle out in its sleep, and looked very guilty about it. I left it a longer one."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Liane paid me to keep her lamp oil dry and her door shut. Fifty years on, I'm still doing it. Nobody told me to stop."
 msgstr ""
 
@@ -14369,7 +14445,7 @@ msgid "Odo told me about your {improvement}. I'll come round and admire it. With
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Odo, Hilda and Vex trade from the square until they have roofs again. Sela keeps a tent for anyone who needs a bed."
+msgid "Odo, Hilda and Vex trade from the square until they have roofs again. And Sela always has a bed for anyone who needs one."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14397,7 +14473,7 @@ msgid "Old Pell and his canary have moved in above Hilda's forge."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Old Pell is packing for Pixelheim, canary and all: a forge with a room over it, and nobody digging under his bed."
+msgid "Old Pell is packing for Pixelheim: a forge with a room over it, nobody digging under his bed, and a nail by the window for a cage."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14506,10 +14582,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Rested on Tam's stew: more XP for %d fights."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Rimefang had blown its candle out in its sleep, and was looking very guilty about it. I left it a longer one."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15113,6 +15185,10 @@ msgid "Uncle Perrin's sword! \"Back by supper,\" he said. He married a cheesemak
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "We felled {beast}, you and me. I've told the wall twice. It wants to hear it from you."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Welcome, welcome! Finest goods this side of the mountain. The counter is always open."
 msgstr ""
 
@@ -15213,7 +15289,7 @@ msgid "You knocked on every door in the Reach. Now they all write to me! To comp
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
+msgid "You left Rimefang your candle! I take it a fresh one on Thursdays now. Don't tell Gunnar. He counts the candles."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -17861,6 +17937,10 @@ msgid "Best manners, even with the armour."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Best the Hollow Captain in his hall"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't."
 msgstr ""
 
@@ -18181,7 +18261,7 @@ msgid "Down the keep's stair, through the crypt, to the captain's hall. That's w
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Down the stair in Captain Hale's hall: the cellars run three floors down to the Captain's Hall, where the Hollow Captain still guards Oskar's shield."
+msgid "Down the stair in Captain Hale's hall: the cellars run three floors down to the Captain's Hall, where the Hollow Captain still guards Oskar's shield. He won't hear a letter from anyone he hasn't lost to."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18385,7 +18465,7 @@ msgid "Five lanterns on the square. Street by street, Pixelheim puts its lamps o
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Five lanterns stand on the square, between the two boards. Light them all: every other lamp in Pixelheim goes out then, and the dragon comes down where you're ready."
+msgid "Five lanterns stand in a ring on the square. Light them all: every other lamp in Pixelheim goes out then, and the dragon comes down where you're ready."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18457,7 +18537,7 @@ msgid "Four of the diggers, and the crew can get out. The shaft mouth's at the n
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four of them, and the caravan can breathe again. They den west of the lake."
+msgid "Four of the wolves, and the caravan can breathe again. They den west of the lake."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19025,6 +19105,18 @@ msgid "Make it bigger"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Maren is at the shrine in Pixelheim. Five marks are stamped in that iron, and one of them is hers."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Maren is at the shrine in Pixelheim. She last saw that ladle in Tam's hand, and it was pointed at her."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Maren is at the shrine in Pixelheim. She'll want to hear how the Captain took it."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Maren keeps this one. It has no address."
 msgstr ""
 
@@ -19105,11 +19197,11 @@ msgid "Morvax's choice: does Pixelheim want him back?"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Morvax: \"...Is the stew still on?\""
+msgid "Morvax: \"Then I'll go up and tell the three. They'll want to know how it all came out.\""
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Morvax: \"Then I'll go up and tell the three. They'll want to know how it all came out.\""
+msgid "Morvax: “...Is the stew still on?”"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19357,10 +19449,6 @@ msgid "Read Liane's sums in her room"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Read Maren's letter to the Hollow Captain"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Real, and terrible, and the regulars will love it. Your drinks are on the house. Well - the first one."
 msgstr ""
 
@@ -19506,6 +19594,18 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "She's eating! Look at her go. You can keep the bones."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Show Maren Oskar's shield"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Show Maren Tam's ladle"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Show Maren the last ingot"
 msgstr ""
 
 #: assets/data/progression.json
@@ -20605,7 +20705,7 @@ msgid "And Aske kept her door fifty years. ...She'd have told him off for it, an
 msgstr ""
 
 #: assets/data/story.json
-msgid "Art by Shade (merchant-shade.itch.io)"
+msgid "And one courier."
 msgstr ""
 
 #: assets/data/story.json
@@ -20709,6 +20809,10 @@ msgid "Fifty years of tally marks, a stroke for every lamp lit in the valley. Th
 msgstr ""
 
 #: assets/data/story.json
+msgid "Forty-two lamps"
+msgstr ""
+
+#: assets/data/story.json
 msgid "He carried Liane the last mile up and complained the whole way. And Hale kept it fifty years?"
 msgstr ""
 
@@ -20717,7 +20821,7 @@ msgid "He isn't working. He is looking down at the valley, counting lamps."
 msgstr ""
 
 #: assets/data/story.json
-msgid "He leaves a scale in the fountain, still warm, and flies home to the mountain. Free."
+msgid "He leaves a scale for the fountain, still warm, and flies home to the mountain. Free."
 msgstr ""
 
 #: assets/data/story.json
@@ -20738,6 +20842,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "I was so proud of that mark. Look at it. Still there."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Icons by Shade (merchant-shade.itch.io)"
 msgstr ""
 
 #: assets/data/story.json
@@ -22753,10 +22861,6 @@ msgid "Esc"
 msgstr ""
 
 #: scripts/controls.gd
-msgid "Inventory"
-msgstr ""
-
-#: scripts/controls.gd
 msgid "Journal"
 msgstr ""
 
@@ -22778,6 +22882,10 @@ msgstr ""
 
 #: scripts/controls.gd
 msgid "Move up"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "Pack"
 msgstr ""
 
 #: scripts/controls.gd
@@ -22986,6 +23094,10 @@ msgstr ""
 
 #: scripts/features/fishing/fishing_line.gd
 msgid "Too soon"
+msgstr ""
+
+#: scripts/features/kings_count/kings_count.gd
+msgid "Dropped!"
 msgstr ""
 
 #: scripts/features/lookout/lookout.gd
@@ -23225,7 +23337,7 @@ msgid "No potions left."
 msgstr ""
 
 #: scripts/hud_dock.gd
-msgid "Pack"
+msgid "Pause"
 msgstr ""
 
 #: scripts/hud_dock.gd
@@ -23413,10 +23525,6 @@ msgid "Worn: nothing there"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "You can't drink again yet."
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "You craft %s%s. %s"
 msgstr ""
 
@@ -23438,6 +23546,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "You'd better hold on to that."
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "You've only just had one."
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23514,10 +23626,6 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "%d gold"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "%d more"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23741,7 +23849,7 @@ msgid "You've taken today's post. The box fills again in the morning."
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "and %d more"
+msgid "and %s"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23810,6 +23918,10 @@ msgstr ""
 
 #: scripts/map_screen.gd
 msgid "Lair"
+msgstr ""
+
+#: scripts/map_screen.gd
+msgid "Map %d / %d"
 msgstr ""
 
 #: scripts/map_screen.gd
@@ -23925,7 +24037,7 @@ msgid "Every key you can change. The arrows, Enter, Space, Tab and L always work
 msgstr ""
 
 #: scripts/options_screen.gd
-msgid "Everything the game plays, at once. Muted silences it and keeps your three volumes."
+msgid "Everything the game plays, at once. Off silences it and keeps your three volumes."
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -23994,10 +24106,6 @@ msgstr ""
 
 #: scripts/options_screen.gd
 msgid "Music volume"
-msgstr ""
-
-#: scripts/options_screen.gd
-msgid "Muted"
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -24181,15 +24289,15 @@ msgid "+%d stats"
 msgstr ""
 
 #: scripts/rankup_screen.gd
+msgid "+1 bonus"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+1 bonus skill point"
+msgstr ""
+
+#: scripts/rankup_screen.gd
 msgid "+1 bonus skill point, to spend beyond the tree (Stats)"
-msgstr ""
-
-#: scripts/rankup_screen.gd
-msgid "+1 skill"
-msgstr ""
-
-#: scripts/rankup_screen.gd
-msgid "+1 skill point"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24198,6 +24306,10 @@ msgstr ""
 
 #: scripts/rankup_screen.gd
 msgid "Every skill mastered: the bonus point rests"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "For good. Once more to walk it."
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24889,7 +25001,7 @@ msgid "The climb starts at level %d."
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "The tree is whole: spend them beyond it, in Stats."
+msgid "The tree is whole: spend them on the seals, in Stats."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24905,7 +25017,7 @@ msgid "Walked"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "You walk the path of the %s."
+msgid "You walk the path of %s."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -25009,11 +25121,15 @@ msgid "Slay %s in its lair"
 msgstr ""
 
 #: scripts/state/bearing.gd
+msgid "Take the first lamp from beside the throne"
+msgstr ""
+
+#: scripts/state/bearing.gd
 msgid "To deliver: %s"
 msgstr ""
 
 #: scripts/state/bearing.gd
-msgid "To gather: %s"
+msgid "To gather for %s: %s"
 msgstr ""
 
 #: scripts/state/bells.gd
@@ -25761,7 +25877,15 @@ msgid "Your garden ripens: %s."
 msgstr ""
 
 #: scripts/state/text.gd
+msgid "%d more"
+msgstr ""
+
+#: scripts/state/text.gd
 msgid "%d%%"
+msgstr ""
+
+#: scripts/state/text.gd
+msgid "1 more"
 msgstr ""
 
 #: scripts/state/text.gd
@@ -25770,6 +25894,10 @@ msgstr ""
 
 #: scripts/state/text.gd
 msgid "Français"
+msgstr ""
+
+#: scripts/state/text.gd
+msgid "January February March April May June July August September October November December"
 msgstr ""
 
 #: scripts/state/text.gd
@@ -25933,11 +26061,11 @@ msgid "No points to spend"
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "No skill points to spend."
+msgid "No points to spend. Level up for more."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "No stat points to spend. Level up to earn more."
+msgid "No skill points to spend."
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -26142,6 +26270,10 @@ msgstr ""
 
 #: scripts/world_foes.gd
 msgid "Boss slayer: +%d%% damage for %d minutes."
+msgstr ""
+
+#: scripts/world_foes.gd
+msgid "Fafnyr will send it up with the morning's post."
 msgstr ""
 
 #: scripts/world_foes.gd

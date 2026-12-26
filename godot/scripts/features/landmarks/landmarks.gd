@@ -184,7 +184,7 @@ const PLACES := {
 	"greyhold": [
 		["birches", Vector2i(9, 4)], ["boulders", Vector2i(4, 14)], ["oak", Vector2i(13, 11)], ["stones", Vector2i(15, 15)],
 		["felled", Vector2i(22, 31)], ["pond", Vector2i(39, 31)], ["oak", Vector2i(48, 27)], ["poppies", Vector2i(50, 18)],
-		["copse", Vector2i(4, 31)], ["thicket", Vector2i(15, 32)],
+		["lupins", Vector2i(4, 32)], ["thicket", Vector2i(15, 32)],
 	],
 	"deepwood": [
 		["stones", Vector2i(28, 18)], ["felled", Vector2i(25, 27)], ["lupins", Vector2i(32, 27)], ["boulders", Vector2i(34, 21)],

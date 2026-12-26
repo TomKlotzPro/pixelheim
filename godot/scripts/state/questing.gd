@@ -58,8 +58,19 @@ func quest_to_hand_in(giver_id: String) -> Dictionary:
 	for quest: Dictionary in Quests.for_giver(giver_id):
 		if owner.progression.quests.get(quest["id"], {}).get("done", false):
 			continue
-		return quest if not quest.has("choice") and Quests.is_ready(quest, owner.progression.quests, owner.pack.items) else {}
+		if quest.has("choice"):
+			return {}
+		return quest if Quests.is_ready(quest, owner.progression.quests, owner.pack.items) or _found_first(quest) else {}
 	return {}
+
+
+## Whether the hero carries what `quest` would send them for before its giver
+## asked: a thing there is one of (Pell's canary, met on the way to the Black
+## Seam), never a good anyone sells. The first word hands it over.
+func _found_first(quest: Dictionary) -> bool:
+	var asked: Dictionary = quest["objective"]
+	return asked["kind"] == "deliver" and Catalog.item(asked["itemId"]).get("quest", false) and not owner.progression.quests.has(quest["id"]) \
+		and int(owner.pack.items.get(asked["itemId"], 0)) >= int(asked["count"]) and quest_open(quest)
 
 
 ## Whether the hero's first skill mends rather than strikes (a cleric's Mend):
@@ -178,11 +189,14 @@ func resolve_quests(giver_id: String, take := true) -> String:
 				progress = mini(int(asked["count"]), int(owner.progression.crafted.get(asked["itemId"], 0)))
 				if progress >= int(asked["count"]):
 					owner.noted.emit([progress_line(quest, progress)])
-			entries[quest["id"]] = {"progress": progress, "done": false}
+			var in_hand := _found_first(quest)
+			entry = {"progress": progress, "done": false}
+			entries[quest["id"]] = entry
 			note_deliveries(false)
 			owner.save_now()
 			# The giver's words were just said; the line names the task (PIX-194).
-			return Quests.accepted(quest, "journal" not in owner.settings.hints_seen)
+			if not in_hand:
+				return Quests.accepted(quest, "journal" not in owner.settings.hints_seen)
 		var objective: Dictionary = quest["objective"]
 		# A quest that ends in a choice waits for the hero's answer (PIX-192).
 		if quest.has("choice") and Quests.is_ready(quest, entries, owner.pack.items):
@@ -771,24 +785,22 @@ func bells_talk(npc_id: String) -> String:
 
 ## Fafnyr stood down (PIX-253 step 9): the night is won, for good. The dawn
 ## and the collar go in the story ledger (the collar's is the night's end,
-## Bells.over), his scale goes in the fountain (Holdings.scale_in_fountain),
-## holding the square earns its XP (banked now, its levels come with the
-## day), and it's saved: a hero who quits while the scenes play wakes to
-## the morning after. The world plays the scenes, then bells_day. Returns
-## what the scale built, for the morning ("" when the fountain stood).
-func bells_dawn() -> String:
+## Bells.over), holding the square earns its XP (banked now, its levels come
+## with the day), and it's saved: a hero who quits while the scenes play
+## wakes to the morning after. The world plays the scenes, then bells_day.
+func bells_dawn() -> void:
 	owner.progression.bells = Bells.DAWN
 	owner.mark_seen(Bells.dawn_id())
 	owner.mark_seen(Bells.collar_id())
 	owner.hero.xp += int(Bells.fafnyr_spec()["xp"])
-	var built := owner.holdings.scale_in_fountain()
 	owner.save_now()
-	return built
 
 
 ## The morning after the Night of Bells: the night over, the clock at its
-## dawn, the song done, the levels the night earned. Returns what's said.
-func bells_day() -> String:
+## dawn, the song done, the levels the night earned, and the scale he left
+## in the fountain it builds (only now: it came up behind him mid-scene).
+## Returns what's said.
+func bells_day() -> Array[String]:
 	owner.progression.bells = Bells.NONE
 	owner.progression.bells_lit.clear()
 	owner.progression.bells_doused.clear()
@@ -798,6 +810,10 @@ func bells_day() -> String:
 	var line := Text.t("Pixelheim held: +%d XP.") % int(Bells.fafnyr_spec()["xp"])
 	if owner.spoils.grant_levels() > 0:
 		line += " " + Text.t("Level up: you are now level %d.") % owner.hero.level
+	var said: Array[String] = [line]
+	var built := owner.holdings.scale_in_fountain()
+	if built != "":
+		said.append(built)
 	owner.pack_changed()
 	owner.save_now()
-	return line
+	return said

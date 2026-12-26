@@ -1,6 +1,26 @@
 {
   "releases": [
     {
+      "version": "0.484.0",
+      "date": "2026-12-26",
+      "codename": "First Walk",
+      "notes": [
+        "Four of us walked the new world from end to end, and this release is what we tripped over. Roads are clear of trees and huts, nobody stands behind their own chimney, and a foe going home squeezes past the next one instead of blocking the way",
+        "The Night of Bells: five lanterns stand in a ring on the square, a ribbon on each. Fafnyr lies down on the roof like an old cat, his collar really comes off, and the fountain waits for the morning",
+        "Until the dragon gives his scale, the fountain is a proper building site: a basin half dug, a stone on the hoist, and a slate where the mason has drawn what he has in mind",
+        "Each keepsake you win is Maren's to see first, and the road says so. When she tells you what really happened on the mountain, she isn't smiling any more",
+        "Old Pell takes his canary back himself, and she is on him the moment you hand her over. Bram remembers what you two did together, and walks home on his own feet. Sela keeps her inn in a tent sewn from its own curtains until the roof is back",
+        "In a fight you always see yourself: great beasts fade round you, name plates get out of the way, a charging mammoth faces where it charges, and your blows land where the beast is drawn. A potion drunk mid-swing always goes down, and under the ground, a faint light follows whoever came without a lantern",
+        "Whoever you talk to turns to face you. The hole in the ice can be fished from every side, fur boots hold on black ice, and a runaway cart flattens whatever stands before it",
+        "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it",
+        "The mouse goes everywhere the keys do: a right click closes a page, the words at a page's foot can be clicked, so can the flags on the map, and the Menu has its Pause. A first click only chooses, and a class path asks before you take it for good",
+        "The great foes make their entrance whole, and a blow struck too early no longer cuts them short. The last chapter's lamp is yours to take with your own hands, and the last scene shows it lit from top to toe",
+        "In the Kings' Vault, the great door stands in full view, every guardian turns out to have been sitting on something stolen, and the Hollow King has sat for a new portrait",
+        "The pages read better: dates and sums are written out as they are said, the map's list tells you when it goes on, and a recipe counts all you carry. Some forty lines of the French were written again, and on a French keyboard the browser shows your own letters from the start",
+        "Nothing a shop sells can be sold on for more than it costs. Our apologies to the lantern trade"
+      ]
+    },
+    {
       "version": "0.483.0",
       "date": "2026-12-26",
       "codename": "By Our Own Hand",
@@ -46,8 +66,8 @@
       "date": "2026-12-25",
       "codename": "The First Lamp",
       "notes": [
-        "A last chapter after the credits: the first lamp Pixelheim ever hung on its gate is still at the bottom of the old kings' vault. Bring it home, then be at the gate after dark",
-        "The Hollow King can be settled without a blow: he is five things short. Draw him off his gold, carry them back one at a time, and he will count every one aloud",
+        "The story has one chapter more than it used to: when you think it is over, there is still a lamp to bring home",
+        "Not every great foe has to be beaten. One of them would rather have back what he lost: listen to what he says, and look at what lies on the floor",
         "Watch bells in the Greyhold Cellars: the garrison is fifty years dead and still falls in. Ring one and a guard leaves the door it kept; ring three in the right order and a cell opens",
         "Every line of the game read again in both languages, and over three hundred put right"
       ]

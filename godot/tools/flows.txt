@@ -678,7 +678,8 @@ shove-stair | --map vault_2 --at 3,9 --level 20 fight hurt --foe orc --foe-dista
 # held to walk in, and never seen again.
 entrance | --map seacave_grotto --at 23,12 meeting --zoom play --wait 1.7 | map=seacave_grotto paused=true boss=tidecaller:alert:100% bossbar=none meeting=tidecaller:on | dungeon combat
 entrance-over | --map seacave_grotto --at 23,12 meeting music --zoom play --wait 5 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller music=boss | dungeon combat
-entrance-passed | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,space --wait 0.2 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
+entrance-fought | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,space --wait 0.1 | map=seacave_grotto paused=true boss=tidecaller:.* meeting=tidecaller:on | dungeon combat
+entrance-passed | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,e --wait 0.2 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
 entrance-stick | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,pad_pgdn --wait 0.1 | map=seacave_grotto paused=true boss=tidecaller:.* meeting=tidecaller:on | dungeon combat
 entrance-again | --map seacave_grotto --at 23,12 meeting --seen meet_tidecaller --zoom play --wait 1.7 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
 entrance-still | --map seacave_grotto --at 23,12 meeting still --zoom play --wait 1.7 | map=seacave_grotto paused=true meeting=tidecaller:on | dungeon combat
@@ -1056,6 +1057,9 @@ shafts-up | --map shafts_blackseam --at 4,18 --walk l fades --wait 0.4 | map=sha
 seamwarden | --map shafts_blackseam fight slay --foe seam_warden --wait 0.3 | map=shafts_blackseam fell=1 shortcut=open | dungeon combat
 orecage | --map shafts_blackseam --hunted seam_warden --at 31,5 --walk u --wait 0.4 | map=blackiron cell=\(2[67], [56]\) | dungeon travel
 pell | --map town_smith --hunted seam_warden --talk-to mines_pell --keys e,e,e | map=town_smith open=none home=pell | town story
+# E beside him is a word with him, not Hilda's shop: his canary could never be
+# given back.
+pell-forge | --map town_smith --hunted seam_warden --at 15,5 --keys w,e --lang en | map=town_smith open=dialogue_box said=.*canary.* home=pell | town story
 pell-home | --map town --hunted seam_warden reveal | open=reveal_screen home=pell | town story
 # The Seam Warden's end: its bar gone once it falls (PIX-288), a way out
 # where it fell far from the ore cage, and straight up by it to the
@@ -1171,11 +1175,11 @@ order-book-open | --map keep --delivered letter_hale --at 7,6 --walk u | map=kee
 cellars-down | --map cellars --at 40,3 --walk u --keys s,e fades --wait 0.4 | map=cellars_crypt cell=\(3, 9\) change=dark dark=0 floor=2/3 | dungeon travel
 cellars-deeper | --map cellars_crypt --at 69,10 --walk d,d --keys s,e --wait 0.4 | map=cellars_hall cell=\(3, 19\) floor=3/3 shortcut=shut | dungeon travel
 cellars-up | --map cellars_hall --at 3,19 --walk l fades --wait 0.4 | map=cellars_crypt cell=\(6[78], 1[12]\) change=dissolve dark=0 | dungeon travel
-captain | --map cellars_hall fight slay --foe hollow_captain --keys e,e,e,e --wait 0.5 | map=cellars_hall open=none stood=1 shortcut=open next=letter_aske home=ulla,teo | dungeon combat story
+captain | --map cellars_hall fight slay --foe hollow_captain --keys e,e,e,e --wait 0.5 | map=cellars_hall open=none stood=1 shortcut=open next=shield_home home=ulla,teo | dungeon combat story
 # A hero who falls as the Captain has his say (PIX-503: the inn was built
 # under his words and he was never paid) hears him out first: the hunt, the
 # letter's step and the settlers are kept, then the inn.
-captain-fall | --map cellars_hall fight slay hurt die --foe hollow_captain --keys e,e,e,e --wait 2.0 | map=town_inn stood=1 next=letter_aske home=ulla,teo | dungeon combat story
+captain-fall | --map cellars_hall fight slay hurt die --foe hollow_captain --keys e,e,e,e --wait 2.0 | map=town_inn stood=1 next=shield_home home=ulla,teo | dungeon combat story
 northstair | --map cellars_hall --hunted hollow_captain --at 30,4 --walk u --wait 0.4 | map=cellars cell=\(4, 2[67]\) | dungeon travel
 ulla | --map town --hunted hollow_captain --talk-to greyhold_ulla --keys e,e,e | map=town open=none home=ulla,teo | town story
 teo | --map town_hall --hunted hollow_captain --talk-to greyhold_teo --keys e,e,e | map=town_hall open=none home=ulla,teo | rooms story
@@ -1258,7 +1262,7 @@ bells-home | --map overworld --bells 1 --at 48,39 --walk d,d,d --wait 0.6 | map=
 # save loaded in town by day on that step.
 run-home | --map town --delivered letter_morvax --seen maren_confession,chapter_7 --wait 1.2 | map=town bells=lanterns next=lanterns | story town night
 run-home-load | --load res://test/fixtures/run_home_town.json --wait 0.3 | map=town cell=\(41, 30\) bells=lanterns lit=0 next=lanterns | save story town night
-bells-lantern | --map town --bells 1 --at 40,22 --keys w,e | bells=lanterns lit=1 | story town night
+bells-lantern | --map town --bells 1 --at 36,24 --keys w,e | bells=lanterns lit=1 | story town night
 bells-lanterns | --map town --bells 1 light | bells=embers lit=5 burning=3 mobs=5 next=embers | story town night
 bells-douse | --map town --bells 2 douse | bells=embers burning=0 mobs=5 | story town night
 bells-quiet | --map town --bells 2 clear douse --wait 0.5 | bells=hold mobs=1 next=hold | story town night combat
@@ -1287,8 +1291,8 @@ bells-roof-beside | --map town --bells 2 --at 21,24 --keys s,e --wait 0.5 --lang
 # opens; his word, the scene; down a floor of the Vault; its last floor
 # cleared, the Hollow King down, the kings' stair out and a way out where
 # he fell.
-vault-shut | --map mountain_road --at 12,4 --walk u,u --wait 0.3 | map=mountain_road cell=\(12, 3\) barred=vault | travel story dungeon
-vault-open | --map mountain_road --seen bells_collar --at 12,4 --walk u,u --wait 0.6 | map=mountain_road scene=vault_door | travel story dungeon
+vault-shut | --map mountain_road --at 12,6 --walk u,u --wait 0.3 | map=mountain_road cell=\(12, 5\) barred=vault | travel story dungeon
+vault-open | --map mountain_road --seen bells_collar --at 12,6 --walk u,u --wait 0.6 | map=mountain_road scene=vault_door | travel story dungeon
 vault-word | --map mountain_road --story vault_door --wait 1.5 | map=mountain_road scene=vault_door | story
 vault-down | --map vault_1 --at 61,9 --walk r --keys s,e --wait 0.4 | map=vault_2 cell=\(3, 9\) floor=2/5 | dungeon travel
 vault-hoard | --map vault_5 clear --wait 0.6 | map=vault_5 floor=5/5 fell=1 shortcut=open wayout=\(46, 7\) | dungeon combat
@@ -1648,7 +1652,7 @@ fit-options-display | --map town --keys esc,s,s,e,d overflow --lang fr | top=opt
 fit-options-access | --map town --keys esc,s,s,e,d,d overflow --lang fr | top=options_screen tab=access overflow=0 | screen lang
 fit-options-controls | --map town --keys esc,s,s,e,a overflow --lang fr | top=options_screen tab=controls overflow=0 | screen lang
 fit-options-large | --map town large --keys esc,s,s,e,d,d,s overflow --lang fr | top=options_screen tab=access row Language overflow=0 | screen lang
-fit-options-keys-large | --map town large --keys esc,s,s,e,a,s,d overflow --lang fr | top=options_screen tab=controls row Inventory overflow=0 | screen lang
+fit-options-keys-large | --map town large --keys esc,s,s,e,a,s,d overflow --lang fr | top=options_screen tab=controls row Pack overflow=0 | screen lang
 options-rows-end | --map town --keys esc,s,s,e,s,s,s,s,s,s | top=options_screen tab=sound | screen
 # The Soundtrack (Options, Sound): Orchestral by default, a place's track
 # the orchestral recording's file; E on its row, the last of the tab, and
@@ -1690,9 +1694,9 @@ fit-journal-en | --map town journal --hunted seam_warden --keys w,e overflow --l
 # the longest chapter title, in large reading text, and a third longer.
 fit-satchel | --map town journal overflow --lang fr | open=journal_screen overflow=0 | screen lang quest story
 fit-journal-letters | --map town journal --tab letters overflow --lang fr | open=journal_screen overflow=0 read=2 | screen lang quest story
-fit-chapter | --map town --hunted tidecaller,seam_warden,hollow_captain chapter overflow --lang fr | open=chapter_screen overflow=0 chapter=5 | screen lang story
-fit-chapter-large | --map town --hunted tidecaller,seam_warden,hollow_captain chapter large overflow --lang fr | open=chapter_screen overflow=0 chapter=5 | screen lang story
-fit-chapter-pseudo | --map town --hunted tidecaller,seam_warden,hollow_captain chapter overflow --pseudo | open=chapter_screen overflow=0 chapter=5 | screen lang story
+fit-chapter | --map town --hunted tidecaller,seam_warden,hollow_captain --seen maren_oskar chapter overflow --lang fr | open=chapter_screen overflow=0 chapter=5 | screen lang story
+fit-chapter-large | --map town --hunted tidecaller,seam_warden,hollow_captain --seen maren_oskar chapter large overflow --lang fr | open=chapter_screen overflow=0 chapter=5 | screen lang story
+fit-chapter-pseudo | --map town --hunted tidecaller,seam_warden,hollow_captain --seen maren_oskar chapter overflow --pseudo | open=chapter_screen overflow=0 chapter=5 | screen lang story
 fit-journal-feats | --map town journal --tab feats overflow --lang fr | open=journal_screen overflow=0 | screen lang quest
 # The journal's Post page (PIX-320): the day's post taken, one piece read
 # and its reply carried, in French.
@@ -1746,9 +1750,9 @@ fit-bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e ov
 # name and a key each, on the canvas above the dock; a pad's Back opens it on its first line and the D-pad steers
 # it, up from the first round to the last line shown, past the skills' lines
 # a pad has nothing on yet.
-dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
-dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
-dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,\[codex\],journal fits | screen
+dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
+dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
+dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,codex,\[journal\],menu fits | screen
 # The quiet HUD: in calm play the skills and the potions beside the Menu fade
 # away (HudDock.rests); a fight or a wound keeps them up, and so does Options'
 # HUD always shown, turned on from its row, which keeps the Next line through
@@ -1809,7 +1813,7 @@ pad-hall-large-en | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --
 fit-pack-large | --map town large inventory overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-large-en | --map town large inventory overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # PIX-683: with Large reading text the French Next line ran off both edges
-# of the screen, « À suivre » and the count cut. It wraps at the top left,
+# of the screen, « Objectif » and the count cut. It wraps at the top left,
 # and the dock's menu still opens on the canvas. One line at the normal
 # size, and in English.
 fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
@@ -1918,7 +1922,7 @@ door-cap | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w --wait 0.
 door-e | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w,e --lang en | cell=\(15, 26\) open=none plate=For sale: this house\. The deed costs 1500 gold\. | town
 door-cap-night | --map town --prologue 3 --at 15,26 --keys w --lang en | cell=\(15, 26\) prompt=(?!shown).* | town story
 signpost-cap | --map overworld --routes saltmere:3 --folk-at reach_odile@47,35 --at 46,35 --keys w --wait 0.3 --zoom play --lang en | cell=\(46, 35\) prompt=shown hudclash=none | travel field hud
-lantern-cap | --map town --bells 1 --at 39,20 --keys s --wait 0.3 --zoom play --lang en | cell=\(39, 20\) prompt=shown hudclash=none | story town night hud
+lantern-cap | --map town --bells 1 --at 36,24 --keys w --wait 0.3 --zoom play --lang en | cell=\(36, 24\) prompt=shown hudclash=none | story town night hud
 # The reed errand clear of the wolves (PIX-690): on a new hero's first day the marsh grows
 # its four reeds out of sight of every camp, in its east by the gate's road (day 1's
 # second grew at 15,58, six cells from the wolves' camp), and the line leads to one.

@@ -54,6 +54,8 @@ var world: World
 ## The chosen open waypoint, by its place in `usable`; -1 while none is
 ## (none on the page shown, and choosing one turns the page).
 var selected := -1
+## Where the list stood as a press on a card began: run since, it was a drag.
+var _held := 0
 ## The pages of the maps the hero has found, in the order they turn
 ## (Atlas.pages), and the one shown, by its map's id (the Reach's goes by
 ## the Ashenreach's).
@@ -94,6 +96,8 @@ var room: Control
 ## The top of the row the list's window starts on (`_frame_from`).
 var _top := 0.0
 var _framing := false
+## The pen's marks that the list goes on: up past its window, and down.
+var _more: Array[TextureRect] = []
 ## Every card in the list, in its order: {card, usable, heading (the
 ## place's heading when it's the first under it, else null)}.
 var cards: Array[Dictionary] = []
@@ -140,6 +144,7 @@ func _open() -> void:
 	# over the frame.
 	painting.clip_contents = true
 	painting.lie_on(frame)
+	painting.gui_input.connect(_on_flag_input)
 	frame.add_child(painting)
 
 	# The waypoints, as tall as the frame, over the legend when the title's
@@ -182,6 +187,9 @@ func _open() -> void:
 	# Its window is framed again whenever its rows are laid out: a card's
 	# words wrap a frame after it is built.
 	list.sort_children.connect(_reveal_now)
+	for way: String in ["above", "below"]:
+		_more.append(Book.drawn(Book.texture("shared/more_" + way), Vector2.ZERO))
+		room.add_child(_more[-1])
 	var group := ""
 	for waypoint: Dictionary in Atlas.listed(Routes.every_waypoint(GameState.settlement)):
 		var place_heading: Label = null
@@ -209,8 +217,8 @@ func _open() -> void:
 		cards.append({"card": card, "usable": open, "heading": place_heading})
 		if open:
 			# Pointing at a card chooses it; clicking the chosen one travels.
-			card.mouse_filter = Control.MOUSE_FILTER_STOP
-			card.mouse_entered.connect(_choose.bind(usable.size()))
+			# Passed on to the list, which a finger's drag runs.
+			card.mouse_filter = Control.MOUSE_FILTER_PASS
 			card.gui_input.connect(_on_card_input.bind(usable.size()))
 			usable.append(waypoint)
 
@@ -291,16 +299,37 @@ func _command(event: InputEvent) -> Callable:
 	return Callable()
 
 
-## A click on the card already chosen (pointing at it chose it) travels;
-## on another (a tap, with no pointer to hover) it chooses that one first.
+## Pointing at a card chooses it, once the mouse moves: the page opened by a
+## click chose whatever lay under it, and turned away from where the hero is.
+## A click on the card already chosen travels. A
+## finger points at nothing: its first tap chooses, the next one travels, and
+## a drag over the cards only runs the list (it travelled, 3 times out of 3).
 func _on_card_input(event: InputEvent, index: int) -> void:
+	var move := event as InputEventMouseMotion
+	if move != null and move.relative != Vector2.ZERO and not Touch.enabled():
+		_choose(index)
 	var click := event as InputEventMouseButton
-	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-		get_viewport().set_input_as_handled()
-		if index == selected:
+	if click == null or click.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if click.pressed:
+		_held = scroll.scroll_vertical
+	elif scroll.scroll_vertical == _held:
+		if index == selected and (clicked_again(index) or not Touch.enabled()):
 			_travel()
 		else:
+			clicked_again(index)
 			_choose(index)
+
+
+## An open waypoint's flag on the page answers as its card does.
+func _on_flag_input(event: InputEvent) -> void:
+	var mouse := event as InputEventMouse
+	if mouse == null:
+		return
+	for index in usable.size():
+		if painting.flag_under(usable[index], mouse.position):
+			_on_card_input(event, index)
+			return
 
 
 func _choose(index: int) -> void:
@@ -367,7 +396,8 @@ func _show() -> void:
 	painting.paint(on_page, px, home, destination)
 	title.text = Depths.page_title(page)
 	pager.visible = pages.size() > 1
-	counter.text = "%d / %d" % [pages.find(page) + 1, pages.size()]
+	# "Map" before it: alone beside a dungeon's name it read as its floor.
+	counter.text = Text.t("Map %d / %d") % [pages.find(page) + 1, pages.size()]
 	# The legend's marks are the page's: a choice on it (W or S) keeps them.
 	if _legend_for != page:
 		_legend_for = page
@@ -490,6 +520,10 @@ func _frame_from(top: float) -> void:
 		if list.size.y - row.position.y <= room.size.y:
 			top = minf(top, row.position.y)
 			break
+	# A row's own top in this list: kept from the map before, it cut a card
+	# through its letters.
+	var over := list.get_children().filter(func(row: Control) -> bool: return row.position.y <= top)
+	top = (over[-1] as Control).position.y if not over.is_empty() else 0.0
 	var height := 0.0
 	for entry: Dictionary in cards:
 		var card: Control = entry["card"]
@@ -503,6 +537,10 @@ func _frame_from(top: float) -> void:
 	scroll.scroll_vertical = int(top)
 	_framing = false
 	_top = top
+	_more[0].visible = top > 0.0
+	_more[0].position = Vector2(LIST_WIDTH - _more[0].size.x, -24.0)
+	_more[1].visible = top + height < list.size.y - 1.0
+	_more[1].position = Vector2(floorf((LIST_WIDTH - _more[1].size.x) / 2.0), height + 6.0)
 
 
 ## The wheel, or up and down with nothing to choose: a row a step.
@@ -858,6 +896,11 @@ class Painting extends Control:
 			if holds(waypoint["mapId"]):
 				out.append({"waypoint": waypoint, "cell": Waypoints.cell(waypoint) + at_of(waypoint["mapId"])})
 		return out
+
+	## Whether `at`, on the page, is on `waypoint`'s flag.
+	func flag_under(waypoint: Dictionary, at: Vector2) -> bool:
+		return _waypoints().any(func(entry: Dictionary) -> bool:
+			return entry["waypoint"]["id"] == waypoint["id"] and _center(entry["cell"]).distance_to(at) < 14.0)
 
 	## The lairs of the named monsters the board has posted (PIX-156) on the
 	## page's maps, each on the page.

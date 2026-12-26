@@ -67,6 +67,8 @@ var reader: ScrollContainer
 ## What E did, or why it couldn't, in the place of what it does; the next
 ## choice clears it.
 var status: Label
+## The path asked about ("for good?"), by its id.
+var _asked := ""
 var _marks := {}
 var _pin: Control
 ## The ring, the thread and the card on their way to a new choice.
@@ -183,7 +185,7 @@ func _press_room(room: Rect2, does: Callable) -> void:
 
 ## A press on a place chooses it; on the one chosen, it does what E does.
 func _press(cell: Vector2i) -> void:
-	if cell == selected:
+	if clicked_again(cell) and cell == selected:
 		_act()
 	else:
 		_choose(cell)
@@ -397,7 +399,7 @@ func _write_points(hero: HeroState) -> void:
 	view.add_child(Book.write(Book.ink(count, px, UiStyle.INK if hero.skill_points > 0 else UiStyle.FADED, true), points["words"]))
 	var waiting := Skills.next_skills_note(hero)
 	if Skills.beyond_open(hero):
-		waiting = Text.t("The tree is whole: spend them beyond it, in Stats.")
+		waiting = Text.t("The tree is whole: spend them on the seals, in Stats.")
 	if waiting == "":
 		return
 	var note := Book.ink("\n".join(Book.broken(waiting, 1 if Book.wide(waiting, 18) < 200.0 else 3, 18)), 18, UiStyle.FADED)
@@ -510,7 +512,7 @@ func _climb(hero: HeroState) -> void:
 	var pending := Ranks.pending_tier(hero)
 	var says := Text.t("Your ascension demands a path")
 	if pending == 0:
-		says = Text.t("The climb goes on at level %d." if walked.size() > 0 else "The climb starts at level %d.") % (5 * (walked.size() + 1)) if walked.size() < 3 else Text.t("You walk the path of the %s.") % HeroRules.path_node(walked[-1])["name"]
+		says = Text.t("The climb goes on at level %d." if walked.size() > 0 else "The climb starts at level %d.") % (5 * (walked.size() + 1)) if walked.size() < 3 else Text.t("You walk the path of %s.") % Text.mid(HeroRules.path_node(walked[-1])["name"])
 	view.add_child(Book.write(Book.ink(says, 18, UiStyle.LAMP if pending > 0 else UiStyle.FADED), _marks["ascension"], "center"))
 	var here := "0"
 	var camps := cells.keys().filter(func(cell: Vector2i) -> bool: return cells[cell]["kind"] == "path")
@@ -562,6 +564,9 @@ func _name_camp(cell: Vector2i, flag: String) -> void:
 		lines = Book.broken(name, 2, px, bold)
 		if Book.widest(lines, px, bold) > room.size.x:
 			px -= 1
+	if written["align"] == "right":
+		# One long word (« Pyromancien ») starts further out, never on the ring.
+		room = room.grow_side(SIDE_LEFT, maxf(0.0, Book.widest(lines, px, bold) - room.size.x))
 	var under: String = {"here": Text.t("Current"), "walked": Text.t("Walked"), "ready": Text.t("walk it now"), "far": Text.t("Rank %d") % (cell.x + 1)}[flag]
 	lines.append(under)
 	var lead := 19.0
@@ -579,6 +584,7 @@ func _name_camp(cell: Vector2i, flag: String) -> void:
 
 func _choose(cell: Vector2i) -> void:
 	selected = cell
+	_asked = ""
 	status.text = ""
 	Sound.play("ui_tick")
 	if _moving != null:
@@ -983,6 +989,11 @@ func _act() -> void:
 	var entry: Dictionary = cell["entry"]
 	status.text = ""
 	if cell["kind"] == "path":
+		if _claimable(cell) and _asked != entry["id"]:
+			# No one undoes a path: the first E asks, the next walks it.
+			_asked = entry["id"]
+			_tell("For good. Once more to walk it.")
+			return
 		if GameState.training.choose_path(entry["id"]):
 			Sound.play("path_chosen")
 		else:

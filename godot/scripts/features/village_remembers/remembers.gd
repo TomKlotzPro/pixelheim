@@ -39,11 +39,6 @@ const STONES: Array[Array] = [
 	[Vector2i(27, 5), 1, true], [Vector2i(35, 7), 0, false], [Vector2i(41, 2), 2, false], [Vector2i(55, 6), 0, false], [Vector2i(62, 8), 2, true], [Vector2i(66, 3), 0, true],
 	[Vector2i(90, 5), 2, false], [Vector2i(95, 10), 0, false], [Vector2i(97, 18), 1, true], [Vector2i(94, 32), 2, true], [Vector2i(88, 39), 0, false],
 ]
-## Where the five lanterns stand once they are left on the square: on a ring
-## of its floor, from the fountain's west round behind it to the east. Clear
-## of the way down from the hall's door, of where one reads the boards and of
-## who stands about (test_village_remembers).
-const ARC: Array[Vector2i] = [Vector2i(36, 23), Vector2i(38, 21), Vector2i(42, 21), Vector2i(44, 23), Vector2i(44, 25)]
 ## The five lanterns' one light, as bright on the ground as one each: how far
 ## it reaches, in pixels, the cell it stands on (short of the hall's front,
 ## which has lights enough: test_night_light), how much further it goes
@@ -108,7 +103,10 @@ func plan(view: MapView, slices: Slicer) -> void:
 					if view.solid_scatter.has(cell):
 						view.solid_scatter.erase(cell)
 						view.data.covered.erase(cell))
-	elif _row_stands(view):
+		return
+	if _bench_stands(view):
+		slices.add("plan_bench", func() -> void: view.data.covered[Homecoming.bench() + Vector2i.RIGHT] = true)
+	if _row_stands(view):
 		slices.add("plan_lanterns", func() -> void:
 			for cell in row():
 				view.data.covered[cell] = true)
@@ -117,7 +115,18 @@ func plan(view: MapView, slices: Slicer) -> void:
 func build(view: MapView, slices: Slicer) -> void:
 	if view.data.id == "overworld":
 		slices.add("hollow", func() -> void: _draw_hollow(view))
-	elif _row_stands(view):
+		return
+	if _bench_stands(view):
+		slices.add("bench", func() -> void:
+			# He sits on its left half, the other kept for company.
+			var bench := WorldArt.sprite("things", "bench_wide")
+			bench.position = MapView.center(Homecoming.bench()) + Vector2(TILE / 2.0, -1)
+			bench.offset.y += 5
+			bench.material = MapLayer.see_through_material()
+			bench.add_to_group("decor")
+			view.actors.add_child(bench)
+			block(view, Homecoming.bench() + Vector2i.RIGHT))
+	if _row_stands(view):
 		slices.add("remembers", func() -> void:
 			# One light for the five: with one each, too many reach the hall's
 			# front (test_night_light).
@@ -126,22 +135,29 @@ func build(view: MapView, slices: Slicer) -> void:
 			light.add_to_group("decor")
 			for i in row().size():
 				var post := Stage.lantern(i, 0.0)
-				post.position = MapView.center(row()[i])
 				view.actors.add_child(post)
 				block(view, row()[i])
 			view.actors.add_child(light)
 			show_dragon(view, dragon_up(GameState.progression, GameState.settlement, GameState.world.steps)))
 
 
-## The cells of the five lanterns left on the square.
+## The cells of the five lanterns left on the square: where the Night of Bells
+## had them, clear of the way down from the hall's door, of where one reads
+## the boards and of who stands about (test_village_remembers).
 static func row() -> Array[Vector2i]:
-	return ARC
+	return Town.lanterns()
 
 
 ## Whether the five lanterns are left on the square of `view`: Morvax has his
 ## answer, and it is no Night of Bells (which sets out its own).
 static func _row_stands(view: MapView) -> bool:
 	return view.data.id == "town" and Homecoming.chosen(GameState.progression) != "" and GameState.progression.bells == Bells.NONE
+
+
+## Whether Morvax's bench stands by the fountain: from the morning he waits
+## there with his question, and kept for him whatever he is answered.
+static func _bench_stands(view: MapView) -> bool:
+	return view.data.id == "town" and Homecoming.dragon_done(GameState.progression) and GameState.progression.bells == Bells.NONE
 
 
 ## Fafnyr on the forge or gone from it: made the first time he is there. He

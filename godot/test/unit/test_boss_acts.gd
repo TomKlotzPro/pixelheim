@@ -685,6 +685,13 @@ func test_a_held_stick_does_not_pass_an_entrance() -> void:
 	var button := InputEventJoypadButton.new()
 	button.pressed = true
 	assert_eq(entrance._command(button), entrance.close)
+	# Nor the hand of a hero already fighting as it begins.
+	for action in BossEntrance.FIGHTING:
+		assert_true(InputMap.has_action(action), action)
+		var key := InputEventAction.new()
+		key.action = action
+		key.pressed = true
+		assert_ne(entrance._command(key), entrance.close, action)
 
 
 ## Noticed on the way through a door, a foe goes with its place: an entrance

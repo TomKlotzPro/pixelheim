@@ -130,6 +130,8 @@ func test_walking_passes_no_time_tonight_and_the_sky_turns_as_the_square_is_held
 	assert_true(DayNight.is_night(Bells.sky_at(night, 0.5)), "dark most of the way")
 	assert_almost_eq(Bells.night_start(night), night, 0.001, "a night already begun stays")
 	assert_true(DayNight.is_night(Bells.night_start(0.0)), "a morning's homecoming waits for the night")
+	assert_eq(DayNight.clock(Bells.dusk(0.0)).x, 19, "he wakes as the sun goes down")
+	assert_almost_eq(Bells.dusk(night), night, 0.001)
 
 
 # ---- The town that night ---------------------------------------------------------
@@ -336,16 +338,17 @@ func test_dawn_frees_him_for_good_and_his_scale_builds_the_fountain() -> void:
 		state.questing.bells_on()
 	assert_false(Town.done_projects(state.settlement).has("fountain"))
 	var xp: int = state.hero.xp
-	var built: String = state.questing.bells_dawn()
-	assert_string_contains(built, Town.project("fountain")["name"])
+	state.questing.bells_dawn()
+	assert_false(Town.done_projects(state.settlement).has("fountain"), "not while the scenes play")
 	assert_true(Bells.over(state.progression), "the collar's off, in the ledger")
 	assert_true(state.has_seen(Bells.dawn_id()))
+	assert_true(Town.done_projects(_reloaded().settlement).has("fountain"), "nor lost to who quits there")
+	assert_eq(state.hero.xp, xp + int(Bells.fafnyr_spec()["xp"]), "holding the square earns its XP")
+	assert_eq(_next(), "morvax_choice")
+	assert_string_contains(state.questing.bells_day()[-1], Town.project("fountain")["name"])
 	assert_true(Town.done_projects(state.settlement).has("fountain"), "the scale in the fountain")
 	assert_has(state.reveals, "project:fountain", "the town's tour shows it")
 	assert_eq(int(state.pack.items.get("dragon_scale", 0)), 0, "in the fountain, not the pack")
-	assert_eq(state.hero.xp, xp + int(Bells.fafnyr_spec()["xp"]), "holding the square earns its XP")
-	assert_eq(_next(), "morvax_choice")
-	state.questing.bells_day()
 	assert_eq(state.progression.bells, Bells.NONE)
 	assert_false(DayNight.is_night(state.world.steps), "morning")
 	var back := _reloaded()
@@ -361,6 +364,7 @@ func test_the_fountain_finishes_the_town_when_it_is_the_last_of_it() -> void:
 	_home_from_the_forge()
 	state.settlement.projects.assign(Town.projects_through(2) + ["slate_hall", "moss_cottage"])
 	state.questing.bells_dawn()
+	state.questing.bells_day()
 	assert_eq(state.settlement.town_tier, 3, "Pixelheim is a Town")
 	assert_has(state.reveals, "age:3")
 
@@ -470,7 +474,7 @@ func test_a_light_never_crowds_the_square_that_night() -> void:
 	view.pitch_tent(Bells.cell(Bells.job("heal", ["settler_iva"], 2)["tent"]))
 	var spots := Bells.lanterns()
 	for i in spots.size():
-		var lantern := Night.lantern_at(spots[i])
+		var lantern := LampArt.five(i)
 		actors.add_child(lantern)
 		Night.light(lantern, i)
 	var reaches := NightLight._reaches(root)

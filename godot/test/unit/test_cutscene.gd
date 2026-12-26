@@ -96,7 +96,7 @@ func test_the_collar_is_off_fafnyr_once_it_is_opened() -> void:
 			if step is Dictionary and String(step.get("sheet", "")).begins_with("bosses/fafnyr"):
 				worn.get_or_add(scene_id, []).append(not String(step["sheet"]).ends_with("_free"))
 	assert_eq(worn["dream_corners"], [true])
-	assert_eq(worn["bells_collar"], [true, false], "on as they open it, off as he flies home")
+	assert_eq(worn["bells_collar"], [true, false, false], "on until they open it, off as he speaks and flies home")
 	for scene_id: String in ["vault_door", "lantern_night", "roofs", "first_lamp"]:
 		assert_does_not_have(worn[scene_id], true, scene_id)
 
@@ -112,6 +112,7 @@ func test_esc_skips_to_what_comes_next_once() -> void:
 	assert_eq(calls[0], 1, "what comes next comes once")
 	assert_true(scene.finished)
 	assert_false(scene._closes_on(_press(&"ui_cancel")), "Esc never just closes it")
+	assert_true(scene._is_scene(), "and a right click, Esc on a page, skips nothing")
 
 
 func test_e_moves_on_without_ending() -> void:

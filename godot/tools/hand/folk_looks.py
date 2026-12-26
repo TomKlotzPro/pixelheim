@@ -21,7 +21,7 @@ WHO = {}
 STICK = (R('.tu .Tu ..u ..u ..u ..u ..u ..u ..u ..U ..U ..U ..U'), (2, 6))
 LETTER = R('WWWWWWWW WvWWWWvw WWvRRvWw WWWrrWWw wwwwwwwv')
 WHO['maren'] = dict(
-    build='bent_robe', skin='pale', H=('lilac', 4), A=('lilac', 3), X=('lilac', 4), drop=3, props={'stick': STICK, 'cane': (R('.TTu Tu.u ...u ...u ...u ...U ...U ...U ...U'), (1, 0)), 'letter': (LETTER, (0, 3)), 'low': (LETTER, (1, 2))},
+    build='bent_robe', skin='pale', H=('lilac', 4), A=('lilac', 3), X=('lilac', 4), drop=3, props={'stick': STICK, 'letter': (LETTER, (0, 3))},
     head=(
         (-1, R('''Tt.............
                   TTu............
@@ -72,8 +72,8 @@ WHO['maren'] = dict(
                  ..hhHhHhjjhj...
                  ...jj.hj.j.....'''))),
     over={0: (-3, 0, R('XXxxzz .Xxxz. ..Xz.. ..zz..')), 1: (-3, 0, R('XXxxxz .XXxxz ...Xxz'))},
-    rest={0: {'l': [(18, 30), (15, 32)], 'r': [(28, 30), (30, 32), (31, 31)]}, 1: {'l': [(24, 30), (36, 32)], 'r': [(22, 30), (24, 33), (27, 32)]}, 2: {'r': [(28, 30), (31, 32)]}},
-    held={0: [('stick', 'l', 0), ('letter', 'r', 0)], 1: [('cane', 'l', 0), ('low', 'r', 0)], 2: [('stick', 'r', 0)]}, gives='letter',
+    rest={0: {'l': [(18, 30), (15, 32)], 'r': [(28, 30), (30, 32), (31, 31)]}, 1: {'l': [(25, 30), (33, 31)], 'r': [(22, 30), (23, 34)]}, 2: {'r': [(28, 30), (31, 32)]}},
+    held={0: [('stick', 'l', 0), ('letter', 'r', 0)], 1: [('stick', 'l', 0)], 2: [('stick', 'r', 0)]}, gives='letter', lean=0,
     task=[{}, {'down': 1}, {'down': 1, 'head': (0, 1), 'face': 'shut'}, {'down': 1}])
 
 WHO['sela'] = dict(
@@ -1264,6 +1264,9 @@ WHO['pell'] = dict(
     props={'seed': (R('.y. yYy'), (1, 2))}, rest={0: {'l': [(17, 29), (14, 32), (17, 34)], 'r': [(29, 29), (32, 32), (33, 29)]}, 1: {'r': [(21, 29), (25, 32), (29, 31)]}}, held={0: [('seed', 'r', 0)], 1: [('seed', 'r', 0)]}, give='l',
     task=[{}, {'air': [(37, 12, R('WWW W.W W.W'))]}, {'down': 1, 'face': 'shut'}, {'air': [(38, 9, R('.WW .W. WW.'))]}])
 
+# While his canary is lost down the shafts: the same man, nobody on his shoulder.
+WHO['pell-alone'] = {**WHO['pell'], 'head': tuple((dx, [''.join('.' if ch in 'XxOkz' else ch for ch in row) for row in rows]) for dx, rows in WHO['pell']['head'])}
+
 WHO['snikt'] = dict(
     build='child', skin='goblin', H=('leaf', 3), A=('red', 2), C=('timber', 2), key={'Y': (C('flame', 3), C('flame', 4)), 'y': (C('flame', 2), C('flame', 3))},
     head=((0, R('''.......Y.........
@@ -1920,13 +1923,13 @@ WHO['morvax'] = dict(
                ..WHhHHHHhHhhj..
                ..fHhHHhHHhhjf..
                .ffhHHhhHHhhjsS.
-               .sfhhHrrrhhjjsS.
-               ..ssjhWHHhjss...
-               ....sWHHhhs.....
-               ....sWHhHhs.....
-               .....WHhHh......
-               ......WHhh......
-               .......hj.......''')),
+               .sWhHHhHHHhhjhS.
+               ..WHhHHhHHhhhj..
+               ..WHhHHhHHhHhj..
+               ..WHHhHHhHHhhj..
+               ..HHhHHhHhHhjj..
+               ...HhHHhHhhhj...
+               ...hjhHjhhjhj...''')),
     over={0: (-7, 0, R('...Xx.....xX.. ....Xx...xz... .....XxxXz.... ......xz...... .....Xz.zx.... ....Xz...zx... ..............')), 1: (-6, 0, R('........xX.. .......Xz... ......Xz.... .....Xz..... ....Xz...... ...Xz.......')), 2: (-7, 0, R('....Xx..xz.... .....XxXz..... ......xz...... .....Xzzx..... ....Xz..zx.... ...Xz....zx...'))},
     rest={0: {'l': [(15, 28), (14, 31), (20, 34)], 'r': [(31, 28), (32, 31), (26, 34)]}},
     faces={'down': [(4, 7, R('fffffff eeffffe'))]},

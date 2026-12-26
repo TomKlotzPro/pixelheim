@@ -102,5 +102,16 @@ def opt_keys():
     pw = brush([(-3, 77), (6, 71), (13, 68)], 12, 11, 11); p.put(near(pw), K); p.cel(pw, ['f8b464', 'f0a050', 'c86c34', '9c4c30'], 2); p.put({q for q in pw if q[0] > 11}, 'fff0d4'); p.put({q for q in pw if q[0] in (2, 3, 7)}, 'c86c34'); p.put({(17, y) for y in (64, 65, 66)} | {(18, y) for y in (69, 70, 71)}, K); p.kept |= pw | near(pw)
     return done(p)
 
+def dry(im):
+    """What passes off the sheet (a sleeve, a tail) ends as the wash does, where the brush ran dry, not on a straight edge."""
+    im = im.convert('RGBA'); w, h = im.size; px = im.load(); n = noise(5, 91)
+    for i in range(max(w, h)):
+        far = 1 + int(n(i, 7) * 6)
+        for x, y in [(k, i) for k in range(far)] + [(w - 1 - k, i) for k in range(far)] if i < h else []: px[x, y] = (0, 0, 0, 0)
+        for x, y in [(i, k) for k in range(far)] if i < w else []: px[x, y] = (0, 0, 0, 0)
+    return im
+
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ['line', 'bead', 'on', 'off', 'opt_sound', 'opt_display', 'opt_access', 'opt_keys']: globals()[{'line': 'line_'}.get(n, n)]().image().save(os.path.join(OUT, n + '.png'))
+    for n in sys.argv[1:] or ['line', 'bead', 'on', 'off', 'opt_sound', 'opt_display', 'opt_access', 'opt_keys']:
+        im = globals()[{'line': 'line_'}.get(n, n)]().image()
+        (dry(im) if n in ('opt_access', 'opt_keys') else im).save(os.path.join(OUT, n + '.png'))

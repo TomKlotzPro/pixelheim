@@ -28,6 +28,9 @@ const ROCKS := "rubble"
 
 ## The room a cart takes as it goes: whoever's feet are in it are met.
 const WIDE := Vector2(14, 14)
+## And past it below the rail, for a foe: drawn taller than its feet are, one a
+## row nearer stands before the cart, which was seen to go through it unharmed.
+const BELOW := 12.0
 ## How far to a body's side a blow still finds a cart (Reach).
 const RADIUS := 7.0
 ## How long whoever is bowled over takes to land beside the rail.
@@ -372,7 +375,7 @@ func _standing_in(world: World, room: Rect2) -> Array[Node2D]:
 		# One grown past its kind (a boss) is met by its body's width: a cart
 		# would pass right through one standing beside the rail.
 		var wide := Enemy.FEET if Enemy.growth(foe.fighter) == 1 else Vector2.ONE * Enemy.body_of(foe.fighter).x
-		if room.intersects(Rect2(foe.global_position - wide / 2.0, wide)):
+		if room.grow_side(SIDE_BOTTOM, BELOW).intersects(Rect2(foe.global_position - wide / 2.0, wide)):
 			out.append(foe)
 	return out
 

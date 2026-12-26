@@ -11,7 +11,7 @@ const MOUTHS := {
 	"blackiron": {Vector2i(26, 4): "mine"},
 	"saltmere": {Vector2i(6, 23): "sea_cave"},
 	"overworld": {Vector2i(48, 6): "mountain_gate"},
-	"mountain_road": {Vector2i(17, 30): "mountain_gate", Vector2i(12, 2): "vault_door"},
+	"mountain_road": {Vector2i(17, 30): "mountain_gate", Vector2i(12, 4): "vault_door"},
 }
 ## The ways in `map_id` draws as entrances, as a visit plans them: cell ->
 ## the plan.
@@ -86,7 +86,7 @@ func test_a_barred_gate_shows_its_portcullis_down_and_the_vault_its_iron() -> vo
 	assert_eq(_arts(road, gate, false), ["fort_gate_open"], "open: raised")
 	for flame: String in ["flame", "flame2"]:
 		assert_true(WorldArt.about(Rampart.FAMILY, "fort_gate_shut").has(flame), "a torch on each tower (PIX-312)")
-	var vault := _way_at(road, Vector2i(12, 2))
+	var vault := _way_at(road, Vector2i(12, 4))
 	# PIX-312: a door of black iron in an arch under a carved crown; open, the
 	# dark and the hoard's glint in it.
 	assert_eq(_arts(road, vault, true), ["vault_door"], "nothing glints behind a shut door")

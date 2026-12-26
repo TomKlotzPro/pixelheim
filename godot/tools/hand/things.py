@@ -122,6 +122,55 @@ def lamp_ember(frame=0, lit=True):
     return c, x + 1, [14, 11]
 
 
+# The five on the square, one for each who climbed: knee-high glass on a short post, and each its own ribbon.
+HOUSING = '''
+....iii....
+....i.i....
+....iii....
+....iIj....
+...iIIij...
+..iIIIiij..
+.iIIIiiijj.
+.J.......j.
+.J.......j.
+.J.......j.
+.J.......j.
+.J.......j.
+.J.......j.
+.J.......j.
+.J.......j.
+.iiijjjjjj.
+..ijjjjjj..'''.split()
+WICKS = (['...Y...', '...Y...', '..YWY..', '..YWY..', '..YWY..'], ['.......', '...Y...', '..YY...', '..YWY..', '..YWY..'],
+         ['...Y...', '..YY...', '..YWY..', '..YWY..', '...W...'], ['.......', '...Y...', '...YY..', '..YWY..', '..YWY..'])
+RIBBONS = ('lilac', 'red', 'water', 'leaf', 'flame')
+
+
+def lantern_ring(frame=0, lit=True, ribbon='red'):
+    c, yy, xx = canvas(30, 44)
+    x, g = 13, 37
+    post(c, x, 21, g - 1)
+    plank(c, 10, 20, 18, 21, 3)
+    air = (xx >= 11) & (xx <= 17) & (yy >= 10) & (yy <= 17)
+    if lit:                                                   # the glass full of light, brightest about the wick
+        near = np.hypot(xx - 14, (yy - 14.5) * .8) + (0, .5, -.3, .3)[frame]
+        for tone, reach in ((2, 9), (3, 3.4), (4, 1.9)):
+            m = air & (near < reach)
+            c.fill(m, 'flame', max(1, tone - 1))
+            c.glow = np.where(m, C('flame', tone), c.glow)
+        c.map(11, 12, WICKS[frame], {'Y': (C('flame', 4), C('flame', 4)), 'W': (C('plaster', 5), C('plaster', 5))})
+    else:                                                     # and cold, the sky in it
+        c.fill(air, S, 1)
+        c.fill(air & (xx + yy > 23) & (xx + yy < 27), S, 3)
+        c.fill(air & (xx + yy == 28), S, 2)
+        c.dot(14, 16, C(P, 3)); c.dot(14, 17, C(P, 2))
+    c.map(9, 3, HOUSING, key(stone='Jji.I'))
+    cobble_foot(c, x + 1, g)
+    c.map(9, 23, ['.aa..ab..', 'aabaabab.', '.aabAba..', '..abaab..', '.ab...ab.', '.a....ab.', '......b..'], {'a': C(ribbon, 3), 'A': C(ribbon, 4), 'b': C(ribbon, 2)})
+    ink(c)
+    return c, x + 1, [14, 14]
+
+
 # ------------------------------------------------------------------ boards
 
 PAPER = {'w': C(P, 4), 'v': C(P, 3), 'u': C(P, 2), 'o': C('pale', 4), 'O': C('pale', 3), 'i': C(T, 1), 'j': C(T, 3), 'n': C(S, 1)}
@@ -214,6 +263,8 @@ def pieces():
     for name, draw in (('lamp_post', lamp_post), ('lamp_post_left', partial(lamp_post, left=True)), ('lamp_double', lamp_double),
                        ('lamp_wall', lamp_wall), ('lamp_wall_left', partial(lamp_wall, left=True)), ('lamp_ember', lamp_ember)):
         p[name], p[name + '_off'] = lamp(draw)
+    for i, ribbon in enumerate(RIBBONS):
+        p[f'lantern_{i + 1}'], p[f'lantern_{i + 1}_off'] = lamp(partial(lantern_ring, ribbon=ribbon))
     p.update(notice_board=notice_board(), board_projects=board_projects(), board_wanted=board_wanted())
     return p
 

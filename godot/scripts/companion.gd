@@ -75,6 +75,10 @@ const HEAVY_WHEEL := 1.1
 const WHEEL_DOWN := Vector2(0, -6)
 ## Sitting: his legs folded away (rows of his art), in the brown of them.
 const SEAT := 7
+## Off home: this long on the road before he is out of sight, and fading.
+const HOME_S := 2.6
+const HOME_FADE_S := 1.0
+const NOWHERE := Vector2(-1, -1)
 const LEGS := Color(0.23, 0.13, 0.16)
 
 var world: World
@@ -117,6 +121,8 @@ var _grid_map: MapData
 var _route: Array[Vector2i] = []
 var _route_to := Vector2i(-1, -1)
 var _route_left := 0.0
+## Where he is off to, his goodbye said (walk_home).
+var _homeward := NOWHERE
 
 
 ## Him beside the hero where the story has him walk, and nobody where it
@@ -153,6 +159,24 @@ func go() -> void:
 	fade.tween_callback(queue_free)
 
 
+## Off home on foot, up the road out of here, lost to sight along it; gone
+## where he stands with no such road.
+func walk_home() -> void:
+	var here := Packs.cell_of(global_position)
+	for cell: Vector2i in world.map.portals:
+		if world.map.portals[cell].get("mapId", "") in ["overworld", "town"] and not _plan(here, cell).is_empty():
+			_homeward = Packs.middle(cell)
+			break
+	if _homeward == NOWHERE or GameState.settings.reduce_motion:
+		go()
+		return
+	_close()
+	var off := create_tween()
+	off.tween_interval(HOME_S)
+	off.tween_property(self, "modulate:a", 0.0, HOME_FADE_S)
+	off.tween_callback(queue_free)
+
+
 ## His goodbye: a few words to be heard out (nobody says them twice), and as
 ## they close he goes home to his wall, his rail by the road at Blackiron.
 static func goodbye(on: World) -> void:
@@ -163,7 +187,9 @@ static func goodbye(on: World) -> void:
 	GameState.dialogue_closed.connect(func(_who: String) -> void:
 		GameState.progression.companion = ""
 		GameState.mark_seen(String(Company.data()["sceneId"]))
-		Companion.keep(on)
+		if on.companion != null:
+			on.companion.walk_home()
+			on.companion = null
 		CompanionRail.put_up(on)
 		GameState.save_now(), CONNECT_ONE_SHOT)
 	on.add_child(box)
@@ -229,6 +255,9 @@ func _rested() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _homeward != NOWHERE:
+		_walk_to(_homeward, PACE, delta)
+		return
 	var hero := world.player.global_position
 	_still_for = _still_for + delta if hero.is_equal_approx(_hero_was) else 0.0
 	_hero_was = hero

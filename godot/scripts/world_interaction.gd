@@ -75,7 +75,15 @@ func _chest_at(cell: Vector2i) -> Dictionary:
 
 
 func facing_cell() -> Vector2i:
-	return world.player_cell + Vector2i(world.player.facing)
+	var cell := world.player_cell + Vector2i(world.player.facing)
+	# The square's boards are drawn three cells wide: faced at either post,
+	# they are faced (v0.484: E answered under the middle alone), but for the
+	# post box, which stands by one.
+	if world.map.id == "town" and takes(cell) == &"":
+		for board: Vector2i in [Town.project_board(), Town.bounty_board()]:
+			if cell.y == board.y and absi(cell.x - board.x) == 1:
+				return board
+	return cell
 
 
 ## What the cap stands over ([what E takes faced, the pixels it's drawn in]),
@@ -189,7 +197,7 @@ func interact() -> void:
 	var beside: Dictionary = world.folk.beside()
 	if not beside.is_empty():
 		world.player.face(Vector2(beside["side"]))
-		# Keepers trade instead of chatting: anyone in a shop opens its counter
+		# Keepers trade instead of chatting: a shop's keeper opens its counter
 		# (unless they have a quest to offer or take back: then they talk, and
 		# the next word opens the counter), a settled Mirelle her bank (her
 		# arc's asks first, PIX-157). The
@@ -217,15 +225,18 @@ func interact() -> void:
 				ask_night(Text.t("Sela's tent"), beside["npc"])
 			else:
 				_open_stall(Economy.shop_at(String(Npcs.by_id(beside["npc"]["id"], []).get("mapId", ""))), _counter_word(beside["npc"]))
-		elif GameState.trade.active_shop() != "" and not quest_word:
+		elif GameState.trade.active_shop() != "" and not quest_word and beside["npc"]["id"] == Npcs.keeper_of(world.map.id).get("id", ""):
 			_open_shop("", _counter_word(beside["npc"]))
 		elif beside["npc"]["id"] == "settler_mirelle" and GameState.holdings.is_settled("settler_mirelle") and not quest_word:
 			world.add_child(preload("res://scripts/bank_screen.gd").new())
 			world.hud.hint("bank")
 		else:
+			var towards := -(beside["side"] as Vector2i)
 			if _changes_hands(beside["npc"]["id"]):
 				world.player.hold_out()
-				(beside["who"] as Npc).hold_out(-(beside["side"] as Vector2i))
+				(beside["who"] as Npc).hold_out(towards)
+			else:
+				(beside["who"] as Npc).look_to(towards)
 			talk(beside["npc"])
 		return
 
@@ -463,7 +474,7 @@ func _station_at(cell: Vector2i) -> String:
 ## On a fishing spot, facing the water (PIX-165): E casts there, and pulls
 ## the line once it's out (PIX-620, features/fishing/).
 func fishing_here() -> bool:
-	if Gathering.fishing_spot_at(world.map.id, world.player_cell).is_empty():
+	if Gathering.fishing_spot_at(world.map.id, world.player_cell, facing_cell()).is_empty():
 		return false
 	return world.map.tile_at(facing_cell()) in PunyTerrain.WATERS
 
@@ -532,6 +543,7 @@ func talk(npc: Dictionary) -> void:
 		if GameState.progression.prologue != Prologue.DONE:
 			npc = npc.duplicate()
 			npc["lines"] = Prologue.lines_of(npc, GameState.progression.prologue)
+			npc["grave"] = npc["lines"]
 			# The beam comes off the one pinned as the line that shifts it,
 			# their first, is read (PIX-515). Left before, it stays on them
 			# and the night waits (PIX-671); left after, they are up, and the
@@ -563,6 +575,8 @@ func talk(npc: Dictionary) -> void:
 	if npc["id"] == "elder" and Letters.fifth_due(GameState.progression, GameState.settlement):
 		npc = npc.duplicate()
 		npc["lines"] = Letters.confession_lines()
+		# She tells it with nothing in her hand, until the letter.
+		npc["grave"] = npc["lines"].slice(0, -1)
 		box.npc = npc
 		world.add_child(box)
 		return
@@ -1102,6 +1116,8 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 		var drawn: Rect2 = world.view.drawn_in(desk)
 		return drawn if drawn.has_area() else _pixels(desk.grow_side(SIDE_TOP, 1))
 	if kind == &"lantern":
+		if world.night.is_lit(cell):
+			return Rect2()
 		return Rect2(MapView.center(cell) + Night.LANTERN_DRAWN.position, Night.LANTERN_DRAWN.size)
 	# A room's furniture stands taller than its cell: all of it, but never
 	# past the wall's own top, where the prompt would leave the room.

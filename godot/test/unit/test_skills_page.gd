@@ -214,3 +214,20 @@ func test_the_foot_holds_whatever_it_says() -> void:
 				page._tell(text)
 				assert_lte(page.status.get_line_count(), Book.lines_in(page.status, foot.size.y), "%s %s: %s" % [role, language, text])
 			page.free()
+
+
+## No one undoes a path: E on a lit one asks, and only the next E walks it;
+## another place looked at, it asks afresh.
+func test_a_path_is_asked_about_before_it_is_walked() -> void:
+	var page := _page("mage", 5)
+	page._choose(page.cells.keys().filter(func(cell: Vector2i) -> bool: return page._claimable(page.cells[cell]))[0])
+	var camp := page.selected
+	page._act()
+	assert_true(not GameState.hero.path, "asked, not walked")
+	assert_eq(page.status.text, "For good. Once more to walk it.")
+	page._choose(Vector2i(0, 2))
+	page._choose(camp)
+	page._act()
+	assert_true(not GameState.hero.path, "asked again")
+	page._act()
+	assert_eq(GameState.hero.path.size(), 1, "walked")

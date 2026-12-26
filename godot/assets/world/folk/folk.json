@@ -24,6 +24,7 @@
   "dagny": {"build": "lass", "task": 4, "fps": 4},
   "brann": {"build": "stout", "task": 4, "fps": 4},
   "pell": {"build": "man", "task": 4, "fps": 4},
+  "pell-alone": {"build": "man", "task": 4, "fps": 4},
   "snikt": {"build": "child", "task": 4, "fps": 4},
   "fenwick": {"build": "man", "task": 4, "fps": 4},
   "mabel": {"build": "woman", "task": 4, "fps": 4},

@@ -683,7 +683,7 @@
     "sceptre": "free/gold-weapons.png@5,10",
     "plate": "survival-rpg-icons/Armour/Metal-Shield-04.png",
     "chain": "jewelry-rpg-icons/Necklaces/Necklace-55.png",
-    "hat": "armour-rpg-icons/headgear.png@12,28"
+    "ring": "jewelry-rpg-icons/Rings/Ring-20.png"
   },
   "screens": {
     "inventory": "survival-rpg-icons/Tools/Backpack-05.png",
@@ -691,7 +691,8 @@
     "stats": "survival-rpg-icons/Armour/Metal-Helm-01.png",
     "skills": "puny-skills/Icons/Transparent Background/Buffs&Debuffs/Buff-Icon-006.png",
     "codex": "medieval@2778",
-    "journal": "medieval@2780"
+    "journal": "medieval@2780",
+    "menu": "drawn@lantern"
   },
   "stats": {
     "maxHp": "puny-skills/Icons/Transparent Background/Psychic/Psychic-Icon-002.png",

@@ -54,6 +54,7 @@ var nameplate_door := Vector2i(-1, -1)
 ## How far over its door's cell the nameplate stands, in world pixels: over
 ## a sign's board, or just over a way out (PIX-292: an entry's `over`).
 var nameplate_over := 0.0
+var nameplate_under := false
 ## How long the nameplate takes to fade in or out, in seconds.
 const PLATE_FADE_S := 0.15
 ## Where the hero has come to (PlaceTitle, PIX-269): the place and region
@@ -66,6 +67,9 @@ var _place_named := ""
 ## What was noted before the card up was shown, [place_was, place_shown]:
 ## a fight that begins under it takes it down and puts them back (PIX-601).
 var _place_before: Array = []
+## When it came up, and how long it takes to be read.
+var _place_at := 0.0
+const CARD_READ_S := 1.2
 var _place_map: MapData
 var _place_regions := false
 ## The boss slayer's edge while it lasts (PIX-232): a small plate at the top
@@ -414,10 +418,13 @@ func _stand_clear(card: Control) -> void:
 func update_card() -> void:
 	# A fight begun under a place's card takes it down, unnoted, so the first
 	# step once it is over names the place (PIX-601: « The Whispering Forest »
-	# opened as Old Greymaw rose, and his name showed through it).
+	# opened as Old Greymaw rose, and his name showed through it); one already
+	# read stays noted (« The Old Kings' Hoard » came three times on its floor,
+	# a fight after a fight, the last over the king's face).
 	if is_instance_valid(place_card) and not place_card.is_queued_for_deletion() and not _place_before.is_empty() and world.foes != null and world.foes.in_fight():
-		place_was = _place_before[0]
-		place_shown = _place_before[1]
+		if GameClock.seconds() - _place_at < CARD_READ_S:
+			place_was = _place_before[0]
+			place_shown = _place_before[1]
 		_drop_place_card()
 	if not card_up():
 		return
@@ -587,6 +594,7 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 		return
 	_drop_place_card()
 	_place_before = before
+	_place_at = GameClock.seconds()
 	place_card = title_card(card[0], card[1])
 	# Silent until a take fits (PIX-414: no short clean one in the packs).
 	Sound.play("place_card")
@@ -949,11 +957,12 @@ func _bearing_point() -> Vector2:
 
 ## The nameplate of the sign the hero stands near (two tiles or so): the
 ## place's name and who keeps it, over the board, in the UI's window style.
+## None in a fight: a bell's hid the hero, the inn's the dragon's health.
 func update_nameplate() -> void:
 	const TILE := MapView.TILE
 	var near := {}
 	var best := 2.6 * TILE
-	for entry: Dictionary in world.view.door_signs:
+	for entry: Dictionary in ([] if world.foes.in_fight() else world.view.door_signs):
 		var at := Vector2(entry["door"] * TILE) + Vector2(TILE / 2.0, TILE / 2.0)
 		var distance: float = world.player.position.distance_to(at)
 		if distance < best:
@@ -969,6 +978,9 @@ func update_nameplate() -> void:
 	if near["door"] != nameplate_door:
 		nameplate_door = near["door"]
 		nameplate_over = float(near.get("over", TILE))
+		# Come at from above (a stair down, the way out risen before the
+		# hero), it hangs under: over the door, it hid who stood there.
+		nameplate_under = near.get("node") == null and world.player.position.y < nameplate_door.y * TILE
 		(nameplate.get_child(0).get_child(0) as Label).text = near["name"]
 		(nameplate.get_child(0).get_child(1) as Label).text = near["about"]
 		(nameplate.get_child(0).get_child(1) as Label).visible = near["about"] != ""
@@ -976,9 +988,9 @@ func update_nameplate() -> void:
 		nameplate.show()
 		nameplate.modulate.a = 0.0
 	# Over the board, wherever the camera has the door on screen.
-	var top := Vector2(nameplate_door.x * TILE + TILE / 2.0, nameplate_door.y * TILE - nameplate_over)
+	var top := Vector2(nameplate_door.x * TILE + TILE / 2.0, (nameplate_door.y + 1.25) * TILE if nameplate_under else nameplate_door.y * TILE - nameplate_over)
 	var canvas := get_viewport().get_canvas_transform()
-	var screen := canvas * top
+	var screen := canvas * top + Vector2(0, nameplate.size.y if nameplate_under else 0.0)
 	# A hanging sign's half width on the screen (its bracket's); a signpost,
 	# a hut and a way out have no board to keep clear of.
 	var board := ShopSign.WIDE / 2.0 * canvas.get_scale().x if near.get("node") != null else 0.0

@@ -98,8 +98,9 @@ func _pad(screen: Node, button: JoyButton) -> void:
 func _click(card: Control) -> void:
 	var event := InputEventMouseButton.new()
 	event.button_index = MOUSE_BUTTON_LEFT
-	event.pressed = true
-	card.gui_input.emit(event)
+	for down: bool in [true, false]:
+		event.pressed = down
+		card.gui_input.emit(event)
 
 
 func _staffed_card(screen: Node, index: int) -> Control:
@@ -201,7 +202,11 @@ func test_pointing_chooses_and_a_click_travels() -> void:
 	var screen: Node = opened[0]
 	var world: StandIn = opened[1]
 	var mirefen := _staffed_card(screen, 3)
-	mirefen.mouse_entered.emit()
+	var move := InputEventMouseMotion.new()
+	mirefen.gui_input.emit(move)
+	assert_ne(screen.destination_id(), "mirefen_pass", "a page opened under a still mouse keeps where the hero is")
+	move.relative = Vector2(2, 0)
+	mirefen.gui_input.emit(move)
 	assert_eq(screen.destination_id(), "mirefen_pass", "pointing at a card chooses it")
 	var tag: Control = screen.painting.tag
 	assert_true(Rect2(Vector2.ZERO, screen.painting.custom_minimum_size).encloses(Rect2(tag.position, tag.size)), "its tag kept on the map at the edge")
@@ -210,6 +215,35 @@ func test_pointing_chooses_and_a_click_travels() -> void:
 	assert_true(world.went.is_empty())
 	_click(_staffed_card(screen, 1))
 	assert_eq(world.went.get("id", ""), "mountain_gate", "a click on the chosen card travels")
+
+
+func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
+	var opened := _open("overworld")
+	var screen: MapScreen = opened[0]
+	var world: StandIn = opened[1]
+	for entry: Dictionary in screen.painting._waypoints():
+		if entry["waypoint"]["id"] == "mirefen_pass":
+			var event := InputEventMouseMotion.new()
+			event.position = screen.painting._center(entry["cell"]) + Vector2(6, -5)
+			event.relative = Vector2(1, 0)
+			screen.painting.gui_input.emit(event)
+			assert_eq(screen.destination_id(), "mirefen_pass", "pointing at it chooses it")
+			for down: bool in [true, false]:
+				var click := InputEventMouseButton.new()
+				click.button_index = MOUSE_BUTTON_LEFT
+				click.pressed = down
+				click.position = event.position
+				screen.painting.gui_input.emit(click)
+	assert_eq(world.went.get("id", ""), "mirefen_pass", "and a click on it travels")
+
+
+func test_a_list_that_goes_on_says_so() -> void:
+	var screen: MapScreen = _open("overworld")[0]
+	await wait_process_frames(3)
+	assert_eq(screen._more.map(func(mark: Control) -> bool: return mark.visible), [false, true], "more under it")
+	for step in 40:
+		screen._on_list_scrolled(screen._top + 1.0)
+	assert_eq(screen._more.map(func(mark: Control) -> bool: return mark.visible), [true, false], "at its end, more above")
 
 
 func test_an_unstaffed_post_is_never_chosen() -> void:

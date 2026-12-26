@@ -640,6 +640,11 @@ func _select(index: int) -> void:
 	draw_choice()
 
 
+func _thing(index: int) -> Variant:
+	var row: Dictionary = rows[index]
+	return [tab, row["piece"]["uid"] if row.has("piece") else row.get("item_id", index)]
+
+
 func _primary() -> void:
 	if rows.is_empty():
 		return
@@ -678,7 +683,7 @@ func _primary() -> void:
 				close()
 				world.player.press_drink(item_id)
 			else:
-				_tell("You can't drink again yet.")
+				_tell("You've only just had one.")
 			return
 		var used := GameState.upkeep.use_item(item_id, world.player.ailments.kinds() if world != null else [])
 		if not used["used"]:

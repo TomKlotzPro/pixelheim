@@ -622,7 +622,8 @@ func _bolt(move: Dictionary, heading: Vector2) -> void:
 	Sound.play("firebolt_cast")
 
 
-## Its call answered: `monsterId`s at its side, in the caller's own words
+## Its call answered: `monsterId`s at its side (grown to `level`: the Bone
+## Abbot's dead fell to one swing, three floors down), in the caller's own words
 ## (the move's `says`, PIX-609: the Tidecaller's slimes in the sea cave came
 ## as « the forest answers! », Greymaw's line).
 func _howl(move: Dictionary) -> void:
@@ -635,7 +636,7 @@ func _howl(move: Dictionary) -> void:
 		var spot: Vector2i = cell + offsets[i % offsets.size()]
 		if not world.map.is_walkable(spot):
 			spot = cell
-		var wolf: Node = world.foes.spawn_enemy(move["monsterId"], spot, enemy.region, "", false, true, Vector2i((enemy.home / TILE).floor()))
+		var wolf: Node = world.foes.spawn_enemy(move["monsterId"], spot, enemy.region, "", false, true, Vector2i((enemy.home / TILE).floor()), Bestiary.lift_to(move["monsterId"], int(move.get("level", 0))))
 		wolf.set_called(true)
 		# A boss's fight was tuned on plain adds (PIX-489): no splitting, rising
 		# or hit and run from the foes it calls, and each is counted to its end.

@@ -24,6 +24,7 @@ var who: Companion
 var saying := ""
 var _words: Label
 var _left := 0.0
+var _half := 0.0
 var _quiet := FIRST_S
 var _map := ""
 ## The last kind felled, and what he counts from: what came before he did
@@ -99,6 +100,7 @@ func now() -> Dictionary:
 func say(id: String, line: String) -> void:
 	saying = id
 	_left = UiStyle.reading_seconds(line)
+	_half = _left / 2.0
 	UiStyle.sized(_words, UiStyle.reading(16))
 	_words.text = line
 	var wide := _words.get_theme_font("font").get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, _words.get_theme_font_size("font_size")).x
@@ -125,8 +127,10 @@ func _process(delta: float) -> void:
 		hush()
 		return
 	_left -= delta
-	if _left <= 0.0:
+	# Half its time up is read: cut by a stair, it came again on the next floor.
+	if _left <= _half:
 		GameState.mark_seen(Company.SAID % saying)
+	if _left <= 0.0:
 		_quiet = BETWEEN_S
 		hush()
 		return

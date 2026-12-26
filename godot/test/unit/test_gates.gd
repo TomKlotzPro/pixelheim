@@ -224,6 +224,7 @@ func test_the_story_past_a_shut_gate_leads_to_what_opens_it() -> void:
 	state.questing.finish_dialogue("elder")
 	state.questing.finish_dialogue("saltmere_wenna")
 	_win("tidecaller")
+	state.mark_seen("maren_tam")
 	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "letter_pell")
 	var lead := Bearing.active(state.progression, state.settlement, state.pack.items)
 	assert_eq(lead["gate"], "bridge")

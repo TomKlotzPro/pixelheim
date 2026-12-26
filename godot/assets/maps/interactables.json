@@ -177,7 +177,7 @@
       "mapId": "shafts_gallery",
       "x": -1,
       "y": -1,
-      "look": "chest",
+      "look": "cage",
       "loot": {
         "kind": "item",
         "itemId": "canary",

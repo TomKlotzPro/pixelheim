@@ -241,7 +241,8 @@ static func bust(art: Dictionary) -> Rect2:
 ## (PIX-504): its panels stop the mouse, so it never came to
 ## `_unhandled_input`. At a question the answers' buttons keep their clicks.
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and not _asking():
+	super(event)
+	if event is InputEventMouseButton and event.pressed and not _asking() and UiStyle.key_at(hints, event.position) == KEY_NONE:
 		_unhandled_input(event)
 
 
@@ -338,7 +339,7 @@ func _pick(index: int) -> void:
 func _show() -> void:
 	text.text = npc["lines"][page]
 	if face != null:
-		face.texture = Faces.of(_speaker(), text.text, npc.get("smiles", []))
+		face.texture = Faces.of(_speaker(), text.text, npc.get("smiles", []), npc.get("grave", []))
 		_stir(-FACE_PX, Tween.EASE_IN)
 	var last: bool = page >= npc["lines"].size() - 1
 	counter.text = "" if npc["lines"].size() == 1 else "%d / %d" % [page + 1, npc["lines"].size()]

@@ -31,6 +31,7 @@ const ATTACK_COOLDOWN := 0.45
 ## How long a hit hero can't be hit again (PIX-377: 0.8 s let a pack take
 ## turns at a hero who hardly felt the second bite).
 const INVULNERABLE_SECONDS := 0.5
+const BLINK := 0.6
 ## How long a cast takes: one of the web's battle turns (how far it reaches
 ## is its kind's, Reach.skill).
 const SKILL_TURN := 1.0
@@ -241,7 +242,9 @@ func _physics_process(delta: float) -> void:
 			_ghost()
 		return
 	# Black ice carries whoever is on it, a swing or no (BlackIce).
-	if ice.carries(world.map, global_position, dodge_dir if dodging else (Vector2.ZERO if attacking or casting else _heading()), delta, false, dodging, float(Bestiary.dodge_rules()["speed"])):
+	if _sure_footed():
+		pass
+	elif ice.carries(world.map, global_position, dodge_dir if dodging else (Vector2.ZERO if attacking or casting else _heading()), delta, false, dodging, float(Bestiary.dodge_rules()["speed"])):
 		velocity = ice.velocity
 		_slide(get_tree().get_nodes_in_group("mobs") if dodging else _inside(Vector2(ice.way)))
 		if not attacking:
@@ -458,6 +461,13 @@ func _inside(heading: Vector2) -> Array:
 		var at: Vector2 = (foe as Node2D).global_position
 		return feet.intersects(Rect2(at - foot / 2.0, foot)) and heading.dot((at - feet.get_center()).normalized()) < 0.5)
 
+
+## Frostweave's fur boots "never slip on ice. Mostly.": their own steps hold,
+## and only a blow still sends them sliding.
+func _sure_footed() -> bool:
+	return ice.way == Vector2i.ZERO and GameState.pack.worn_items().get("feet", "") == "frost_boots"
+
+
 ## The swing and the skills answer key events, so a key that closed a
 ## conversation (Space) never swings the sword behind it.
 func _unhandled_input(event: InputEvent) -> void:
@@ -571,6 +581,10 @@ func _tick_drink(delta: float) -> void:
 ## of any press before it, so a roll pressed mid-swing isn't lost; `lapse`
 ## when the wait runs out and the hero still couldn't.
 func _press(can: Callable, act: Callable, seconds := PRESS_KEPT_SECONDS, lapse := Callable()) -> void:
+	# But a swing never takes a waiting drink's: struck on through, the hero
+	# was not healed, and not told.
+	if can == can_attack and _kept_can == _can_drink and GameClock.played() <= _kept_until:
+		return
 	_kept_can = can
 	_kept_act = act
 	_kept_lapse = lapse
@@ -905,9 +919,10 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 		_nipped_until = GameClock.played() + INVULNERABLE_SECONDS
 		return
 	invulnerable = true
-	# The blink lasts as long as the grace: three blinks.
+	# The blink lasts as long as the grace: three blinks, never so faint that
+	# the hero is lost under a great foe's opened body (Rimefang, a yeti).
 	var tween := create_tween().set_loops(3)
-	tween.tween_property(sprite, "modulate:a", 0.3, INVULNERABLE_SECONDS / 6.0)
+	tween.tween_property(sprite, "modulate:a", BLINK, INVULNERABLE_SECONDS / 6.0)
 	tween.tween_property(sprite, "modulate:a", 1.0, INVULNERABLE_SECONDS / 6.0)
 	get_tree().create_timer(INVULNERABLE_SECONDS, false).timeout.connect(
 		func() -> void: invulnerable = false

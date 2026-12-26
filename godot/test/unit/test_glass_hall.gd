@@ -118,3 +118,4 @@ func test_the_town_talks_of_the_candle() -> void:
 	var bram: Dictionary = Npcs.by_id("villager_bram", [])
 	assert_has(said, Npcs.reaction(bram, {"kind": "hunt", "of": "rimefang", "beast": "Rimefang"}))
 	assert_string_contains(Npcs.reaction(bram, {"kind": "hunt", "of": "tidecaller", "beast": "The Tidecaller"}), "They say you felled The Tidecaller")
+	assert_string_contains(Npcs.reaction(bram, {"kind": "hunt", "of": "seam_warden", "beast": "the Seam Warden", "with": "villager_bram"}), "We felled the Seam Warden", "he was there")

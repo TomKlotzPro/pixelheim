@@ -80,6 +80,12 @@ const HIGH_REGION := "road"
 const BELOW_SNOW := [Vector2i(0, -8), Vector2i(8, 0), Vector2i(-8, 0)]
 const SNOWY := {"groves": ["snowy"], "autumn": 0.0}
 const BURNT := {"groves": ["burnt"], "autumn": 0.0}
+## The mountain road's first rows above the Ashenreach: the fire climbed so
+## many, fewer trees of it the higher (the gate stood in burnt woods from below
+## and in green ones once through).
+const SINGED := {"groves": ["burnt"], "autumn": 0.0, "singed": true}
+const SINGED_MAP := "mountain_road"
+const FIRE_ROWS := 14
 ## What a grove of oaks turns to in autumn (the half-bare one seldom), and
 ## what stands in it by the water.
 const AUTUMN := ["autumn_1", "autumn_2", "autumn_3", "autumn_1", "autumn_2", "autumn_3", "autumn_4"]

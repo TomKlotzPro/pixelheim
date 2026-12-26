@@ -72,6 +72,8 @@ const LIGHTS := {
 var title := ""
 var choices: Array = []
 var selected := 0
+## The walk asked about ("for good?"), by its id.
+var _asked := ""
 ## The walk taken here, by name, and how long the chosen one has stood.
 var walked := ""
 var stood := 0.0
@@ -316,7 +318,7 @@ func brings(hero: HeroState) -> Dictionary:
 		note = Text.t("+1 bonus skill point, to spend beyond the tree (Stats)")
 	# Large reading text says them shorter: their pictures say the rest.
 	return {
-		"acorn": Text.t("+1 skill") if _large else Text.t("+1 skill point"),
+		"acorn": Text.t("+1 bonus") if _large else Text.t("+1 bonus skill point"),
 		"heart": ("+%d" if _large else Text.t("+%d max health")) % int(growth["maxHp"]),
 		"bolt": "+%d" % int(growth["maxMp"]) if _large else Text.t("+%d max %s") % [int(growth["maxMp"]), Text.t("Mana" if Catalog.role(hero.role_id)["resource"] == "mana" else "Energy").to_lower()],
 		"star": (Text.t("+%d stats") if _large else Text.t("+%d stat points")) % Bestiary.stat_points_per_level(),
@@ -377,8 +379,9 @@ func _fork() -> void:
 		for i in mini(choices.size(), 2):
 			var room: float = mark["words"][SIDES[i]][2] * Book.PX
 			var blurb := BookSheet.wrapped(String(choices[i]["blurb"]), room, px)
-			var sign := BookSheet.wrapped(Text.t("Signature: %s") % choices[i]["signature"]["name"], room - 9.0, px)
-			said.append({"blurb": blurb, "sign": sign, "lead": lead})
+			var asks: bool = i == selected and _asked == choices[i]["id"]
+			var sign := BookSheet.wrapped(Text.t("For good. Once more to walk it.") if asks else Text.t("Signature: %s") % choices[i]["signature"]["name"], room - 9.0, px, asks)
+			said.append({"blurb": blurb, "sign": sign, "lead": lead, "asks": asks})
 			tall = maxf(tall, 21.0 + (blurb.size() + sign.size()) * lead)
 		if tall <= mark["heights"][-1]:
 			break
@@ -405,7 +408,7 @@ func _fork() -> void:
 		var words: Array = mark["words"][side]
 		var lead: float = said[i]["lead"]
 		BookSheet.say(way, "\n".join(said[i]["blurb"]), Vector2(words[0], y + words[1] + 3.6 * k - 1), px, UiStyle.INK if lit else PALE_INK, false, "left", lead)
-		BookSheet.say(way, "\n".join(said[i]["sign"]), Vector2(words[0], y + tall - 7 - (said[i]["sign"].size() - 1) * lead), px, UiStyle.FADED, false, "left", lead)
+		BookSheet.say(way, "\n".join(said[i]["sign"]), Vector2(words[0], y + tall - 7 - (said[i]["sign"].size() - 1) * lead), px, UiStyle.LAMP if said[i]["asks"] else UiStyle.FADED, said[i]["asks"], "left", lead)
 		var press := Control.new()
 		press.position = Vector2(mark["touch"][side][0], y) * Book.PX
 		press.size = Vector2(mark["touch"][side][2], tall) * Book.PX
@@ -420,7 +423,7 @@ func _on_way(event: InputEvent, index: int) -> void:
 	if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
 		return
 	get_viewport().set_input_as_handled()
-	if index == selected:
+	if clicked_again(choices[index]["id"]) and index == selected:
 		_take()
 	else:
 		_pick(index)
@@ -680,13 +683,20 @@ func skip() -> void:
 
 func _pick(index: int) -> void:
 	selected = wrapi(index, 0, choices.size())
+	_asked = ""
 	_offer()
 
 
-## E on a way: the walk it stands on, once it has stood a BREATH.
+## E on a way, once it has stood a BREATH: asked first, no one undoing a
+## walk, and the walk it stands on at the next.
 func _take() -> void:
 	if stood >= BREATH:
-		_walk()
+		if _asked == choices[selected]["id"]:
+			_walk()
+		else:
+			_asked = choices[selected]["id"]
+			Sound.play("ui_tick")
+			_fork()
 	stood = 0.0
 
 

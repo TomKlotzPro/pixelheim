@@ -27,9 +27,9 @@ extends Node
 
 ## How far a lit lantern's light reaches, in pixels.
 const LANTERN_REACH := 64.0
-## What a lantern is drawn in round its cell's middle: lantern_at's post and
-## cap, light's flame over them (E's cap stands clear of it, PIX-692).
-const LANTERN_DRAWN := Rect2(-8, -16, 16, 18)
+## What a lantern is drawn in round its cell's middle (LampArt.five): E's cap
+## stands clear of it (PIX-692).
+const LANTERN_DRAWN := Rect2(-9, -31, 19, 39)
 
 var world: World
 ## Tonight, while it runs: the lanterns lit and the roofs doused (their
@@ -68,8 +68,6 @@ var _dawning := false
 var _said := {}
 ## Seconds until the next look for a hero in town with the run home next.
 var _watch_left := 0.0
-## What the scale in the fountain built, said once the day begins.
-var _built := ""
 
 
 ## Whether the night runs.
@@ -146,51 +144,18 @@ func _draw_lanterns() -> void:
 	_lanterns.clear()
 	var spots := Bells.lanterns()
 	for i in spots.size():
-		var lantern := lantern_at(spots[i])
+		var lantern := LampArt.five(i)
 		world.actors.add_child(lantern)
+		# Walked up to and faced, never walked through.
+		world.map.covered[spots[i]] = true
 		_lanterns.append(lantern)
 		if i in lit:
 			light(lantern, i)
 
 
-## A lantern on the square: a post and its cap, unlit.
-static func lantern_at(cell: Vector2i) -> Node2D:
-	var lantern := Node2D.new()
-	lantern.position = MapView.center(cell)
-	lantern.add_to_group("decor")
-	var post := ColorRect.new()
-	post.color = Color("4a3426")
-	post.size = Vector2(2, 9)
-	post.position = Vector2(-1, -7)
-	lantern.add_child(post)
-	var cap := ColorRect.new()
-	cap.color = Color("2a1d16")
-	cap.size = Vector2(4, 2)
-	cap.position = Vector2(-2, -9)
-	lantern.add_child(cap)
-	return lantern
-
-
-## A lantern lit: Shade's flame on it (or a warm square) and its light.
+## Lantern `index` lit.
 static func light(lantern: Node2D, index: int) -> void:
-	var frames := ItemIcons.effect("flame", 10.0)
-	if frames != null:
-		var flame := AnimatedSprite2D.new()
-		flame.sprite_frames = frames
-		flame.scale = Vector2.ONE * 0.5
-		flame.position = Vector2(0, -12)
-		flame.frame = index
-		flame.material = Lights.unshaded()
-		flame.play()
-		lantern.add_child(flame)
-	else:
-		var glow := ColorRect.new()
-		glow.color = Color(1.0, 0.75, 0.35)
-		glow.size = Vector2(4, 4)
-		glow.position = Vector2(-2, -13)
-		glow.material = Lights.unshaded()
-		lantern.add_child(glow)
-	lantern.add_child(Lights.make(Vector2(0, -10), LANTERN_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
+	LampArt.five_lit(lantern, index, LANTERN_REACH, Lights.LAMP, Lights.LAMP_ENERGY)
 
 
 ## The lantern faced, if it's one: lit now, or already. True when it was one.
@@ -521,7 +486,7 @@ func jump_to(target: int) -> void:
 # ---- Dawn ---------------------------------------------------------------------
 
 ## Fafnyr stands down (Foes.stood_down): the night is won. The hush, the
-## night's ends tied (the ledger, the fountain: Questing.bells_dawn), and
+## night's ends tied (the ledger: Questing.bells_dawn), and
 ## after a breath the dawn over the square, then the collar, then the day.
 func dragon_spent(enemy: Node) -> void:
 	if _dawning:
@@ -532,7 +497,9 @@ func dragon_spent(enemy: Node) -> void:
 	foes.stood += 1
 	Sound.stop_music()
 	world.soundscape.hush(Foes.BOSS_HUSH_S)
-	_built = GameState.questing.bells_dawn()
+	GameState.questing.bells_dawn()
+	# The fight's last lines go with it (they came up after the credits).
+	world.messages.clear()
 	_slump(enemy)
 	world.messages.flash(String(Bells.data()["won"]))
 	var visit: MapView = world.view
@@ -614,7 +581,7 @@ func _day() -> void:
 	world.camera_rig.follows = true
 	await world.hushed_build(true)
 	world.go(world.load_map("town"), Town.square() + Vector2i(0, 4), Passage.CUT)
-	world.messages.log_lines([said] + ([_built] if _built != "" else []))
+	world.messages.log_lines(said)
 
 
 ## A hero who falls tonight wakes in the inn's doorway, whole, the beat
@@ -667,6 +634,10 @@ func lights(faced: Vector2i) -> bool:
 	return running() and world.map.id == "town" and beat() == Bells.LANTERNS and faced in Bells.lanterns()
 
 
+func is_lit(cell: Vector2i) -> bool:
+	return Bells.lanterns().find(cell) in lit
+
+
 ## Iva's tent on the square's edge.
 func _pitch_tent() -> void:
 	var tent := Bells.job("heal", GameState.settlement.settlers, GameState.town_tier())
@@ -715,16 +686,16 @@ class Wheel:
 	const SPEED := 150.0
 	var target: Node
 	var damage := 0
+	## How far it rolls for an eighth of a turn, in pixels.
+	const EIGHTH := 7.0
 	var _sprite: Sprite2D
+	var _rolled := 0.0
 
 	func _ready() -> void:
 		z_index = 5
-		var icon := ItemIcons.texture("cheese_wheel")
-		if icon != null:
-			_sprite = Sprite2D.new()
-			_sprite.texture = icon
-			_sprite.scale = Vector2.ONE * 0.75
-			add_child(_sprite)
+		_sprite = WorldArt.sprite("things", "cheese")
+		_sprite.position.y = 8.0
+		add_child(_sprite)
 
 	func _physics_process(delta: float) -> void:
 		if not is_instance_valid(target) or target.dying:
@@ -738,9 +709,7 @@ class Wheel:
 			return
 		var step := minf(SPEED * delta, to.length())
 		position += to.normalized() * step
-		rotation += step / 6.0 * signf(to.x if absf(to.x) > 0.1 else 1.0)
-
-	func _draw() -> void:
-		if _sprite == null:
-			draw_circle(Vector2.ZERO, 5.0, Color("e8c45a"))
-			draw_circle(Vector2(1, -1), 1.5, Color("b89434"))
+		_rolled += step / EIGHTH * signf(to.x if absf(to.x) > 0.1 else 1.0)
+		_sprite.texture = WorldArt.texture("things", "cheese", posmod(int(_rolled), 8))
+		# It takes the cobbles as it comes.
+		_sprite.position.y = 8.0 - absf(sin(_rolled * PI / 4.0)) * 3.0

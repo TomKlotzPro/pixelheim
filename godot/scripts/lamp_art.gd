@@ -76,6 +76,52 @@ static func look(name: String, snow := false) -> Dictionary:
 	}
 
 
+## Where a lantern of the five has its foot, from its cell's middle; and its
+## halo, `HALO` pixels round the flame, at `HALO_PEAK` of its light.
+const FIVE_FOOT := Vector2(0, 7)
+const HALO := 20.0
+const HALO_PEAK := 0.45
+
+
+## One of the five lanterns on the square, `i` in Town.lanterns' order: its
+## glass cold (five_lit lights it), its ribbon the climber's it stands for.
+static func five(i: int) -> Node2D:
+	var root := Node2D.new()
+	root.position = MapView.center(Town.lanterns()[i])
+	root.add_to_group("decor")
+	var post := WorldArt.sprite("things", "lantern_%d_off" % (i + 1))
+	post.position = FIVE_FOOT
+	post.material = Relief.lamp_post()
+	root.add_child(post)
+	return root
+
+
+## It lit: the flame in its glass, a halo round it, and its light reaching
+## `reach` pixels (0: none of its own).
+static func five_lit(root: Node2D, i: int, reach: float, tint: Color, energy: float) -> void:
+	var piece := "lantern_%d" % (i + 1)
+	var wick := WorldArt.about("things", piece)["flame"] as Array
+	var heart := FIVE_FOOT - WorldArt.foot("things", piece) + Vector2(wick[0], wick[1])
+	var flame := AnimatedSprite2D.new()
+	flame.sprite_frames = WorldArt.frames("things", piece, LIT_FPS, true)
+	flame.centered = false
+	flame.offset = -WorldArt.foot("things", piece)
+	flame.position = FIVE_FOOT
+	flame.material = Lights.unshaded()
+	flame.play()
+	flame.frame = i % flame.sprite_frames.get_frame_count("default")
+	root.add_child(flame)
+	var halo := Sprite2D.new()
+	halo.texture = Lights.soft()
+	halo.scale = Vector2.ONE * HALO * 2.0 / halo.texture.get_width()
+	halo.self_modulate = Color(MapView.HALO_TINT, HALO_PEAK)
+	halo.material = Lights.glow()
+	halo.position = heart
+	root.add_child(halo)
+	if reach > 0.0:
+		root.add_child(Lights.make(heart, reach, tint, energy, true))
+
+
 ## The Tin Lantern's icon (ICON), 16x16.
 static func icon() -> ImageTexture:
 	if _icon == null:
