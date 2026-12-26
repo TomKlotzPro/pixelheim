@@ -196,7 +196,7 @@ func test_the_main_story_waits_behind_a_side_quest() -> void:
 func test_the_map_keeps_the_main_story_as_a_hollow_diamond() -> void:
 	var world: World = autofree(preload("res://test/bare_world.gd").new())
 	world.hud = Hud.new()
-	var painting = autofree(MapScreen.Painting.new())
+	var painting = autofree(MapPainting.new())
 	painting.world = world
 	painting.map = MapData.load_by_id("town")
 	painting.home = false
@@ -204,18 +204,18 @@ func test_the_map_keeps_the_main_story_as_a_hollow_diamond() -> void:
 	world.map = painting.map
 	var lead := {"who": "", "map_id": "town", "cell": Vector2i(10, 10), "main": false}
 	world.hud.bearing = lead
-	assert_eq(painting.goal_cell(), Vector2i(10, 10))
-	assert_eq(painting.story_cell(), Bearing.NOWHERE, "the story leads itself, or nothing's behind")
+	assert_eq(painting.places.goal_cell(), Vector2i(10, 10))
+	assert_eq(painting.places.story_cell(), Bearing.NOWHERE, "the story leads itself, or nothing's behind")
 	world.hud.story = {"who": "", "map_id": "town", "cell": Vector2i(30, 20), "main": true}
-	assert_eq(painting.story_cell(), Vector2i(30, 20), "the main story's place, kept")
+	assert_eq(painting.places.story_cell(), Vector2i(30, 20), "the main story's place, kept")
 	world.hud.story = {"who": "", "map_id": "overworld", "cell": Vector2i(16, 61), "main": true}
-	assert_eq(painting.story_cell(), Bearing.way_out("town", "overworld"), "on another map: the door that starts the way")
+	assert_eq(painting.places.story_cell(), Bearing.way_out("town", "overworld"), "on another map: the door that starts the way")
 	world.hud.story = {"who": "", "map_id": "town", "cell": Vector2i(10, 10), "main": true}
-	assert_eq(painting.story_cell(), Bearing.NOWHERE, "where the two meet, the goal's diamond says it")
+	assert_eq(painting.places.story_cell(), Bearing.NOWHERE, "where the two meet, the goal's diamond says it")
 	world.hud.story = {"who": "", "map_id": "town", "cell": Vector2i(30, 20), "main": true}
 	var marks := GameState.settings.quest_marks
 	GameState.settings.quest_marks = false
-	assert_eq(painting.story_cell(), Bearing.NOWHERE, "the quest marks turned off")
+	assert_eq(painting.places.story_cell(), Bearing.NOWHERE, "the quest marks turned off")
 	GameState.settings.quest_marks = marks
 
 

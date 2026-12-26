@@ -39,6 +39,6 @@ The mayor as a new player meets him, in the Ashes: `start --role warrior --map t
 - **Do I notice what I won?** Gold, XP, a new item, a level.
 - **Does anything ask for a key without saying which one?**
 
-Two things are meant as they are. The Letters header counts five, the letter Maren keeps among them (journal_screen.gd:617-621, PIX-614). The opening's climb plays with no words from 24.7 s to 48.8 s: the third caption, at 16.5 s, holds 8.2 s over the cuts (story.json `opening`, cutscene.gd:100-102, PIX-575). Look at it once: how long it runs is Tom's. A doubt about how a talk is written, or about a line said again on a later visit, goes in the summary's verdicts.
+Two things are meant as they are. The Letters header counts five, the letter Maren keeps among them (`JournalLetters.fill`, PIX-614). The opening's climb plays with no words from 24.7 s to 48.8 s: the third caption, at 16.5 s, holds 8.2 s over the cuts (story.json `opening`, cutscene.gd:100-102, PIX-575). Look at it once: how long it runs is Tom's. A doubt about how a talk is written, or about a line said again on a later visit, goes in the summary's verdicts.
 
 Also report any bug you meet on the way, as `SKILL.md` describes.

@@ -64,7 +64,7 @@ func field_legend(report: HarnessReport) -> String:
 			# Its own mark at its lair, and the legend's row naming it (PIX-647).
 			var map := screen as MapScreen
 			var home := Grudge.home(wanted)
-			if not home.is_empty() and Vector2i(home["x"], home["y"]) + map.painting.at_of(home["mapId"]) == map.painting.legend_lair():
+			if not home.is_empty() and Vector2i(home["x"], home["y"]) + map.painting.at_of(home["mapId"]) == map.painting.places.legend_lair():
 				var keyed := map.legend.get_children().any(func(entry: Node) -> bool: return (entry.get_child(1) as Label).text == wanted["name"])
 				said.append("marked:%s" % wanted["name"] if keyed else "marked")
 	return " ".join(said)
