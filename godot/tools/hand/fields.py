@@ -271,7 +271,7 @@ def hay():
 
 MIRE = {'h': C('moss', 4), 'a': C('mire', 4), 'b': C('moss', 3), 'c': C('moss', 2), 'd': C('moss', 1), 'e': C('fen', 0), 'f': C('fen', 1), 'g': C('fen', 2), 'S': C('pool', 5), 's': C('pool', 4), 'm': C('pool', 3), 'n': C('pool', 2), 'N': C('pool', 1),
         'l': C('leaf', 5), 'k': C('leaf', 4), 'K': C('leaf', 3), 'r': C('rust', 3), 't': C('cocoa', 4), 'T': C('cocoa', 3), 'u': C('cocoa', 2), 'U': C('cocoa', 1), 'w': C('water', 5), 'W': C('water', 4)}
-MARSH = {  # each lies in a cell, 14 wide at most
+MARSH = {  # each lies within a cell, 16 wide at most
     'moss_1': '...r..r....../..arhar...../.ahhabbah..../ahabbbbabba../abbbbcbbbcbb./dbbccbbccbcd./.dccdccddcd../..d.dd..d....', 'moss_2': '....ahha...../..ahhabbba.../.ahabbbbcbb../.abbcbbccbcd./..dccbcccd.a./...dd.dd.aha./.........abbd/..........dd.',
     'moss_3': '..aa......../.ahba..aha../ahbbbcahbba./dbbccdabbbcd/.dcd..dccd../........d...',
     'puddle_1': '....eeeeee....../..eeNNNNNNee..../.eNNnnnnnnnNee../eNnnnnnnnmmnnNe./.NnnnmmmmmnnnnNe/.NnmmmnnnnmmmnN./..Nssmmmmnnsss../....sSSss..ss...', 'puddle_2': '.....eeeeeee..../...eeNNNNNNNee../..eNnnnnnnnlnNe./.eNnnnmmmnnkKlNe/.NnmmmmnnnnnnkK./..NnnnnnmmmmnN../.lkssmmmnnsss..../..K..ssSSs......',
@@ -293,7 +293,7 @@ def marsh():
 
 
 LIES = ('wheat_cut', 'wheat_trodden', 'moss', 'root', 'puddle', 'bubbles')  # flat: walked over, never before a figure
-WADED = ('wheat_gold', 'wheat_green', 'cabbage', 'carrot', 'beet', 'leek', 'pumpkin', 'sprout')  # it hides nobody
+WADED = ('wheat_gold', 'wheat_green', 'carrot', 'beet', 'leek')  # to the waist of whoever goes in, never opened round him
 STILL = LIES + ('hay', 'stook', 'cabbage', 'pumpkin', 'sprout')
 
 

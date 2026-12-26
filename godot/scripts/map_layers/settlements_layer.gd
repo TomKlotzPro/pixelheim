@@ -143,9 +143,8 @@ static func _decor_hamlet(view: MapView) -> void:
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
-				var grows: String = piece.get("grows", Yards.GROWN.get(piece.get("tile", -1), [""])[0])
-				if grows != "":
-					view.add_wood(grows, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 1))
+				if piece.has("grows"):
+					view.add_wood(piece["grows"], Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 1))
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue

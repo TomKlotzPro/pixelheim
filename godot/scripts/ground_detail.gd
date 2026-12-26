@@ -4,8 +4,9 @@ class_name GroundDetail
 ## at a time: what grows (tufts, clover, flowers, reeds, saplings: GROWS, in
 ## our own hand's pictures, WorldArt's "nature", in the wind), and what lies
 ## (the mire's moss, roots and puddles, LIES, its pictures too; pebbles, twigs,
-## the Ash's char and cinders: DRAWINGS, a pixel a letter, toned with the region). Flat on the ground on two tile layers (MapView),
-## and never in the way.
+## the Ash's char and cinders: DRAWINGS, a pixel a letter, toned with the
+## region). Flat on the ground on two tile layers (MapView), and never in the
+## way.
 
 ## What grows, each kind the pictures it comes in, by turns.
 const GROWS := {
@@ -21,7 +22,9 @@ const GROWS := {
 	"sedge": ["grass_tall_1", "grass_tall_2", "grass_tall_3"],
 	"sapling": ["sapling_1", "sapling_2"],
 }
-## What lies in the mire, kept within its tile.
+## What lies in the mire, kept within its tile; a picture of the sheet has
+## CLEAR empty pixels all round it.
+const CLEAR := 2
 const LIES := {
 	"moss": ["moss_1", "moss_2", "moss_3"],
 	"roots": ["root_1", "root_2"],
@@ -173,8 +176,8 @@ static func tileset() -> TileSet:
 		family.convert(Image.FORMAT_RGBA8)
 		for kind: String in LIES:
 			for variant in spots():
-				# Without the clear pixel round it.
-				var from := Rect2i(WorldArt.texture(Woods.FAMILY, LIES[kind][variant % LIES[kind].size()]).region).grow(-1)
+				# Without the clear pixels round it.
+				var from := Rect2i(WorldArt.texture(Woods.FAMILY, LIES[kind][variant % LIES[kind].size()]).region).grow(-CLEAR)
 				image.blit_rect(family, from, coords(kind, variant) * TILE + spot(variant).min(Vector2i.ONE * TILE - from.size))
 		_tileset = TileSet.new()
 		_tileset.tile_size = Vector2i(TILE, TILE)

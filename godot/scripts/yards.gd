@@ -41,31 +41,6 @@ class_name Yards
 ## where it was placed, never where the player chose.
 ## Pure: MapView draws it.
 
-## The pack's own pieces (Medieval Age tiles): the bushes and small trees of
-## the orchard and the Ash's healed ground.
-const ROSES := 2656
-const LAVENDER := 2657
-const MARIGOLDS := 2658
-const BERRIES := 2660
-const BUSH := 2661
-const BLUEBELLS := 2662
-const BOX_BUSH := 2663
-const TREES := [16, 1338, 1342]
-## What each of them that grows stands as, in our own hand's pictures
-## (Woods): in the ground, and in a planter, where nothing wide would hold.
-const GROWN := {
-	TREES[0]: ["apple_fruit", "sapling_1"],
-	TREES[1]: ["apple_fruit", "sapling_1"],
-	TREES[2]: ["apple_fruit", "sapling_1"],
-	ROSES: ["bush_berry", "flower_red_1"],
-	LAVENDER: ["bush_1", "flower_lilac_1"],
-	MARIGOLDS: ["bush_3", "flower_yellow_1"],
-	BERRIES: ["bush_berry", "flower_red_2"],
-	BUSH: ["bush_3", "flower_white_1"],
-	BLUEBELLS: ["bush_1", "flower_blue_1"],
-	BOX_BUSH: ["bush_2", "flower_white_2"],
-}
-
 ## The houses' doors: a piece by one stands once its house does.
 const MAREN := Vector2i(21, 10)
 const ODO := Vector2i(30, 10)
@@ -88,9 +63,10 @@ const LAWN := Vector2i(57, 25)
 const WEST := Vector2i(6, 18)
 const STEAD := Vector2i(76, 36)
 
-## Each piece placed by hand, as Hamlet.DRESSING's (`art` ours or `tile`
-## the pack's), with the age it comes at. Each door keeps its own stores and
-## every other house splits its wood on a stump (PIX-524).
+## Each piece placed by hand, as Hamlet.DRESSING's (`art` one of our
+## things, `grows` one of what grows), with the age it comes at. Each door
+## keeps its own stores and every other house splits its wood on a stump
+## (PIX-524).
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
 	{"art": "crate", "cell": Vector2i(35, 9), "by": ODO, "age": 1},
@@ -224,13 +200,6 @@ const WISHES := [
 ]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
-
-
-## Whether the pack's `tile` is a young tree or a bush in flower, here or in
-## the farmland's orchard (GROWN): what casts a shadow as a tree does
-## (PIX-449).
-static func grows(tile: int) -> bool:
-	return GROWN.has(tile)
 
 
 ## The town's dressing at `age` (GameState.town_tier) on `map`: Hamlet.plan's

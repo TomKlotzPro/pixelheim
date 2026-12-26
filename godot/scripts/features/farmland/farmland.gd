@@ -16,10 +16,10 @@ class_name Farmland
 ## tools/hand/fields.py; its fences, carts, sacks and well its things), laid
 ## as a settlement's dressing is (Hamlet.plan's `grown`): wheat stands and
 ## bends in the wind, whoever wades in is hidden to the waist, and a field
-## blocks nothing; what else stands blocks open ground and never closes a way. All of
-## it lies in the open ground round the town that no foe region takes, off
-## the roads, the gate's fork, the settlers found there and the spawn, and
-## nothing stands under a fork's signpost or on a lamp's lantern
+## blocks nothing; what else stands blocks open ground and never closes a
+## way. All of it lies in the open ground round the town that no foe region
+## takes, off the roads, the gate's fork, the settlers found there and the
+## spawn, and nothing stands under a fork's signpost or on a lamp's lantern
 ## (test_farmland). The pastures' animals are FarmAnimals'. Pure: MapView
 ## draws it.
 
