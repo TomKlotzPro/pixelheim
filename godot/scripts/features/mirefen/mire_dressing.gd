@@ -19,7 +19,7 @@ extends MapLayer
 ## (MapView.drawn_as, PIX-519: in code it read as a ladder lying in the
 ## grass), that water shallow and waded (MapData.shallows, PIX-548: as the
 ## pools' it read as water that should stop the hero, who walked through
-## it, so the planks looked pointless): Shade's pier planks the way it runs (PunyTerrain.object_at) over
+## it, so the planks looked pointless): a pier's planks the way it runs (PunyTerrain.object_at) over
 ## the fen's own water, his CC0 sheet; the rest is drawn in code (MireArt).
 
 const MAP := "mirefen"
@@ -44,11 +44,11 @@ const WALKS: Array[Rect2i] = [
 const HUTS: Array[Vector2i] = [Vector2i(5, 23), Vector2i(28, 33)]
 const HUT_WIDE := 3
 const HUT_DEEP := 4
-## Its window's light on the ground before it at night (one a hut, small).
-const HUT_REACH := 48.0
 ## The share (per mille) of the fen's open cells growing a dead tree, and a
 ## reed bed: by the water (within REEDS_NEAR cells of it) and out in the fen.
 const TREES := 60
+const TREES_IN := ["mire_1", "dead_small_1", "mire_2", "dead_small_2"]
+const REEDS_IN := ["reed_1", "reed_2", "reed_3", "reed_4"]
 const REEDS_BY_WATER := 300
 const REEDS_OUT := 40
 const REEDS_NEAR := 2
@@ -128,15 +128,15 @@ static func lay(map: MapData, kept: Dictionary, opened := {}, today := {}) -> Di
 			var roll := (h >> 4) % 1000
 			if not tree and roll >= maxi(REEDS_BY_WATER, REEDS_OUT):
 				continue
-			if clear.has(cell) or Scatter.choice(map.grid, cell) >= 0 or not map.is_walkable(cell):
+			if clear.has(cell) or Scatter.choice(map.grid, cell) != "" or not map.is_walkable(cell):
 				continue
 			if tree:
 				var one: Array[Vector2i] = [cell]
 				if Hamlet.fits(map, one, held, blocks):
-					out["trees"][cell] = (h >> 10) % AshArt.SNAGS.size()
+					out["trees"][cell] = (h >> 10) % TREES_IN.size()
 					blocks.append(cell)
 			elif roll < REEDS_OUT or (roll < REEDS_BY_WATER and _by_water(map, cell)):
-				out["reeds"][cell] = (h >> 14) % MireArt.REED_BEDS
+				out["reeds"][cell] = (h >> 14) % REEDS_IN.size()
 	return out
 
 
@@ -238,24 +238,12 @@ func build(view: MapView, slices: Slicer) -> void:
 			_raise_hut(view, hut))
 	slices.add("decor_mire_trees", func() -> void:
 		for cell: Vector2i in laid["trees"]:
-			var tree := _sprite(MireArt.texture("snag_%d" % laid["trees"][cell]))
-			# Turned and set off its cell's middle a little, as the burnt
-			# land's are (MapView._add_field_decor).
-			var h := absi(hash(cell))
-			tree.flip_h = (h >> 20) % 2 == 1
-			stand_on(view, tree, cell, Vector2((h >> 12) % 5 - 2, -AshArt.SNAG_HEIGHT + TILE))
-			cast(view, Vector2(cell * TILE) + Vector2((h >> 12) % 5 - 2 + TILE / 2.0, TILE), MapView.SNAG_SHADOW.x, MapView.SNAG_SHADOW.y)
+			view.add_wood(TREES_IN[laid["trees"][cell]], Vector2(cell * TILE) + Vector2(TILE / 2.0 + absi(hash(cell)) / 4096 % 5 - 2, TILE - 1))
 			block(view, cell))
 	slices.add("decor_mire_reeds", func() -> void:
 		for cell: Vector2i in laid["reeds"]:
-			var bed := _sprite(MireArt.texture("reeds_%d" % laid["reeds"][cell]))
-			var h := absi(hash(cell))
-			bed.flip_h = (h >> 18) % 2 == 1
-			stand_on(view, bed, cell, Vector2((h >> 9) % 7 - 3, TILE - MireArt.REED_SIZE.y))
-			# Walked through, as tall as the hero (PIX-429), and leaning in
-			# the wind from its foot (PIX-521).
-			see_through(bed)
-			sway(bed, SWAY_REEDS))
+			# Walked through, as tall as the hero (PIX-429).
+			view.add_wood(REEDS_IN[laid["reeds"][cell]], Vector2(cell * TILE) + Vector2(TILE / 2.0 + (absi(hash(cell)) >> 9) % 7 - 3, TILE - 1)))
 	slices.add("decor_mire_wisps", func() -> void:
 		var wisps: Array[Node2D] = []
 		for at: Vector2i in WISPS:
@@ -263,38 +251,12 @@ func build(view: MapView, slices: Slicer) -> void:
 		view.set_meta("mire_wisps", wisps))
 
 
-## A stilt hut on its cells over its pool, its ladder reaching down onto
-## the walk before it;
-## its window lit from its evening minute, its light on the ground before
-## it (PIX-557: lit, it threw none).
+## A stilt hut (HouseArt) on its cells over its pool, its steps down to the walk
+## before it, blocking the rows it stands over.
 func _raise_hut(view: MapView, hut: Vector2i) -> void:
-	var at := Vector2(0, TILE + MireArt.HUT_BELOW - MireArt.HUT_SIZE.y)
-	var root := stand_on(view, _sprite(MireArt.texture("hut")), hut, at)
-	var lit := _sprite(MireArt.texture("hut_lit"))
-	lit.position = at - Vector2(0, TILE)
-	var glass := lit.position + Vector2(MireArt.HUT_WINDOW.get_center())
-	var drawn := MireArt.HUT_SIZE - Vector2i(0, MireArt.HUT_BELOW)
-	lit.material = Lights.unshaded()
-	lit.visible = false
-	root.add_child(lit)
-	var halo := _sprite(MireArt.halo(MapView.HALO_TINT, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK))
-	halo.centered = true
-	halo.material = Lights.glow()
-	halo.position = glass
-	halo.visible = false
-	root.add_child(halo)
-	var light := Lights.make(Vector2(hut * TILE) + Vector2(glass.x, TILE), HUT_REACH, Lights.WINDOW, Lights.WINDOW_ENERGY)
-	view.props.add_child(light)
-	halo.set_meta("light", light)
-	# Lit at its own minute of the evening, as the town's windows (PIX-535).
-	for glow: Node2D in [lit, halo]:
-		glow.set_meta("cell", hut)
-		view.hut_glows.append(glow)
+	HouseArt.stand_on_row(view, "stilt_hut", hut, HUT_WIDE)
 	for cell in hut_cells(hut):
 		block(view, cell)
-	# It casts as the trees do (PIX-524), from its stilts' foot on its cells,
-	# not from its ladder's.
-	cast(view, Vector2(hut * TILE) + Vector2(drawn.x / 2.0, TILE), drawn.x - 4, drawn.y)
 
 
 ## A will-o'-wisp over `cell`: its heart, its halo and a soft light, shown

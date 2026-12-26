@@ -116,12 +116,42 @@ func test_no_wanderer_paces_behind_a_prop() -> void:
 		for map in maps:
 			var over := {}
 			for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
-				for tile: Array in prop["tiles"]:
-					if tile[0].y < 0:
-						over[prop["cell"] + tile[0]] = true
+				for offset in _hides(prop):
+					over[prop["cell"] + offset] = true
 			for offset in Npcs.offsets_for(npc, map):
 				var cell := Vector2i(npc["x"], npc["y"]) + offset
 				assert_false(over.has(cell), "%s paces behind a prop at %s" % [npc["id"], cell])
+
+
+var _hidden := {}
+
+
+## The cells behind `prop`, from its own, its picture covers by half or more:
+## a well's roof leaves a head showing, a lamp's post hides nobody.
+func _hides(prop: Dictionary) -> Array[Vector2i]:
+	var art: String = prop["art"]
+	if not _hidden.has(art):
+		var image := WorldArt.texture("things", art).get_image()
+		var stands := Vector2(HamletArt.cells_wide(art) * MapView.TILE / 2.0, (prop["foot"] as Rect2).end.y)
+		var corner := stands - WorldArt.foot("things", art)
+		var ink := {}
+		for y in image.get_height():
+			for x in image.get_width():
+				if image.get_pixel(x, y).a > 0.5:
+					var cell := Vector2i(((corner + Vector2(x, y)) / MapView.TILE).floor())
+					ink[cell] = ink.get(cell, 0) + 1
+		var out: Array[Vector2i] = []
+		out.assign(ink.keys().filter(func(cell: Vector2i) -> bool: return cell.y < 0 and ink[cell] * 2 >= MapView.TILE * MapView.TILE))
+		_hidden[art] = out
+	return _hidden[art]
+
+
+func test_a_wells_roof_hides_who_stands_behind_it() -> void:
+	var by_kind := {}
+	for prop: Dictionary in PunyProps.plan({Vector2i(5, 5): "well", Vector2i(6, 5): "grass", Vector2i(9, 5): "lamp"})["props"]:
+		by_kind[prop["kind"]] = _hides(prop)
+	assert_has(by_kind["well"], Vector2i.UP)
+	assert_eq(by_kind["lamp"].size(), 0, "a post is thinner than anyone")
 
 
 func test_every_villager_stands_on_walkable_ground_with_a_sprite() -> void:
@@ -133,7 +163,7 @@ func test_every_villager_stands_on_walkable_ground_with_a_sprite() -> void:
 	for npc in everyone:
 		var map := MapData.load_by_id(npc["mapId"])
 		assert_true(map.is_walkable(Vector2i(npc["x"], npc["y"])), "%s stands in a wall" % npc["id"])
-		assert_true(PunyArt.VILLAGERS.has(npc["sprite"]), "%s has no Puny sheet" % npc["sprite"])
+		assert_true(PunyArt.drawn(npc["sprite"]), "%s has no Puny sheet" % npc["sprite"])
 		assert_gt(npc["lines"].size(), 0, "%s has nothing to say" % npc["id"])
 
 

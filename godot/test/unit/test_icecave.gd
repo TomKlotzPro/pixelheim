@@ -154,13 +154,13 @@ func test_the_ice_slide_runs_up_to_lianes_stair_once_rimefang_is_down() -> void:
 	var cell: Vector2i = door["cell"]
 	assert_eq(door["look"], "slide")
 	assert_eq(glass.tile_at(cell), "sealed", "plugged while it lives")
-	assert_eq(glass.pieces[cell], PunyDungeon.DOORS["slide"][0], "with a boulder of ice")
+	assert_eq(glass.pieces[cell], "boulder", "with a boulder of ice")
 	assert_false(glass.portals.has(cell))
 	assert_false(Depths.open_shortcut(glass, ["seam_warden"]), "another dungeon's boss opens nothing here")
 	assert_true(Depths.open_shortcut(glass, ["rimefang"]))
 	assert_true(glass.is_walkable(cell), "open once it's down")
 	assert_eq(glass.portals[cell], door["to"])
-	assert_eq(glass.pieces[cell], PunyDungeon.STAIRS, "a way up: the hall is the dungeon's last floor")
+	assert_eq(glass.pieces[cell], "stair_up", "a way up: the hall is the dungeon's last floor")
 	assert_true(Ways.open_ground(glass, cell + Vector2i.DOWN), "walked into from the hall")
 	# Up to the foot of Liane's stair: the dungeon's way in.
 	var to: Dictionary = door["to"]

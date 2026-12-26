@@ -28,8 +28,8 @@ func step_rooms() -> void:
 
 func step_cpu() -> void:
 	# Once the Reach is worked out ahead, early in a session: its bursts
-	# aren't what a frame costs (PIX-355).
-	while not world.neighbours.warmed():
+	# aren't what a frame costs (PIX-355). The painted title has no world.
+	while world.neighbours != null and not world.neighbours.warmed():
 		await h.get_tree().process_frame
 	h.cpu = PerfProbe.clock(h.get_tree())
 
@@ -38,8 +38,8 @@ func step_cpu() -> void:
 ## over a line between two maps too (PIX-269).
 func step_motion() -> void:
 	# `motion` (PIX-135): what the screen shows each rendered frame while
-	# the hero walks right: the hero found by its shirt's reds in the image
-	# (a survivor's worker clothes since PIX-242; it was a helmet's horns)
+	# the hero walks right: the hero found by the front of the scarf (its
+	# ends blow about behind) in the image
 	# (a still frame of the walk, so only motion moves it), and the
 	# world's scroll from the camera. A hero who steps back on screen
 	# while walking forward is the shake that blurred every step.
@@ -50,7 +50,7 @@ func step_motion() -> void:
 	# the walk is the same however fast the machine draws it; it used
 	# to be timed by the wall clock, and a slow frame walked the hero
 	# further. Two things aren't the camera: a cloud's shadow drifting
-	# over the shirt changes its reds, so the sky is kept clear while it
+	# over the scarf changes its reds, so the sky is kept clear while it
 	# walks; and the river stops the walk, the camera catching up as a
 	# step back, so frames count only while the hero still walks.
 	world.lights.clear_sky = true
@@ -60,41 +60,25 @@ func step_motion() -> void:
 	var hero_x: Array[float] = []
 	var scroll_x: Array[float] = []
 	var walking := false
-	# Over a line (`seamless`, PIX-269) the air of the map walked into
-	# tints the shirt (Atmosphere's mood): its reds are matched by hue.
-	var by_hue := flags.has("seamless")
 	for i in roundi(45 * float(flags.value("--fps", "60")) / 60.0):
 		await RenderingServer.frame_post_draw
 		var moving: bool = world.player.get_real_velocity().x >= 1.0
 		if walking and not moving:
 			break
 		walking = walking or moving
+		if not walking:
+			continue
 		var image := h.get_viewport().get_texture().get_image()
-		var sum := 0.0
-		var n := 0
-		# Only near the hero (the town's grass has red flowers too).
+		var front := -1.0  # not found in this frame
+		# Only at the hero's neck: the dog at their heels wears a red collar.
 		var around: Vector2 = (h.get_viewport().get_canvas_transform() * world.player.global_position) * (image.get_width() / h.get_viewport().get_visible_rect().size.x)
-		for y in range(int(around.y) - 90, int(around.y) + 30):
-			for x in range(int(around.x) - 50, int(around.x) + 50):
-				var pixel := image.get_pixel(x, y)
-				if by_hue:
-					if pixel.r < 0.1 or pixel.g > 0.05 or pixel.b > 0.05:
-						continue
-					var seen := DesktopLook.shown(pixel, DesktopLook.linear)
-					if seen.r > 0.4 and seen.g < 0.15 and seen.b < 0.15:
-						sum += x
-						n += 1
-					continue
-				# A pure red, in either light, before the exact test:
-				# turning every pixel into its hex took most of a slow
-				# frame.
-				if pixel.r < 0.15 or pixel.g > 0.002 or pixel.b > 0.002:
-					continue
-				if DesktopLook.shown(pixel, DesktopLook.linear).to_html(false) in ["b60000", "770000"]:
-					sum += x
-					n += 1
-		# -1: not found in this frame.
-		hero_x.append(sum / n if n > 0 else -1.0)
+		for y in range(int(around.y) - 60, int(around.y) - 12):
+			for x in range(int(around.x) - 32, int(around.x) + 32):
+				# By hue: the air of a map walked into tints it (PIX-269).
+				var seen := DesktopLook.shown(image.get_pixel(x, y), DesktopLook.linear)
+				if seen.r > 0.5 and seen.g < seen.r * 0.45 and seen.b < seen.r * 0.55:
+					front = maxf(front, x)
+		hero_x.append(front)
 		scroll_x.append(h.get_viewport().get_canvas_transform().origin.x)
 	world.player.scripted_dir = Vector2.ZERO
 	world.lights.clear_sky = false
@@ -255,16 +239,14 @@ func _reentry() -> void:
 
 ## `rooms` (PIX-318): every room entered in turn as a door enters it, the
 ## room the run began in last (its shot), and counted as drawn: a ROOM line
-## each, with what it's drawn from (MapView.room_drawn: paid or none)
-## and its walls, floor and stairs down; the report's rooms= sums them up:
-## paid walled 9/9 stairs keep,observatory.
+## each, with its shell, its pieces and its stairs down (MapView.room_drawn);
+## the report's rooms= sums them up: furnished 9/9 stairs keep,observatory.
 func _rooms() -> void:
 	var start: String = world.map.id
-	var order: Array = PunyInterior.ROOMS.filter(func(id: String) -> bool: return id != start)
-	if start in PunyInterior.ROOMS:
+	var order: Array = RoomArt.ROOMS.filter(func(id: String) -> bool: return id != start)
+	if start in RoomArt.ROOMS:
 		order.append(start)
-	var arts := {}
-	var walled := 0
+	var furnished := 0
 	var stairs: Array[String] = []
 	for id: String in order:
 		var room: MapData = world.load_map(id)
@@ -273,16 +255,13 @@ func _rooms() -> void:
 		await h.get_tree().process_frame
 		await h.get_tree().process_frame
 		var drawn: Dictionary = world.view.room_drawn()
-		print("ROOM %-14s %-4s walls %3d floor %3d stairs %d" % [id, drawn["art"], drawn["walls"], drawn["floor"], drawn["stairs"]])
-		arts[drawn["art"]] = true
-		if int(drawn["walls"]) > 0 and int(drawn["floor"]) > 0:
-			walled += 1
+		print("ROOM %-14s %-12s pieces %3d stairs %d" % [id, drawn["shell"], drawn["pieces"], drawn["stairs"]])
+		if drawn["shell"] != "none" and int(drawn["pieces"]) > 0:
+			furnished += 1
 		if int(drawn["stairs"]) > 0:
 			stairs.append(id)
 	stairs.sort()
-	var kinds: Array = arts.keys()
-	kinds.sort()
-	report.note("rooms", "%s walled %d/%d stairs %s" % [",".join(kinds), walled, order.size(), ",".join(stairs) if not stairs.is_empty() else "none"])
+	report.note("rooms", "furnished %d/%d stairs %s" % [furnished, order.size(), ",".join(stairs) if not stairs.is_empty() else "none"])
 
 
 ## What drawing each map beside the one the hero stands on takes, its ground

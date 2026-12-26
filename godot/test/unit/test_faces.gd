@@ -1,17 +1,14 @@
 extends GutTest
 ## Everyone who talks has a look of their own (PIX-405): thirty-eight people
-## shared sixteen sheets, Mini World's faceless farmers among them, and Odo
-## was the hero's twin. No two people who can meet look alike, none wears the
-## hero's starting clothes, and the conversation's portrait holds the face.
-## PIX-409 gave the last six theirs: Pip and Nell child-sized on the grid,
-## Morvax, Rook, Teo and Aske in 32 px beside the rest.
+## shared sixteen sheets, and Odo was the hero's twin. No two people who can
+## meet look alike, and the conversation's portrait holds the face.
 
 const DialogueBoxScript := preload("res://scripts/dialogue_box.gd")
 
 
 func test_everyone_who_talks_resolves_to_a_look() -> void:
 	for person: Dictionary in Npcs.people():
-		assert_true(PunyArt.VILLAGERS.has(person["sprite"]), "%s's %s would fall back to a farmer" % [person["id"], person["sprite"]])
+		assert_true(PunyArt.drawn(person["sprite"]), "%s's %s would fall back to a farmer" % [person["id"], person["sprite"]])
 		var frames := PunyArt.frames(PunyArt.villager(person["sprite"]))
 		assert_true(frames.get_frame_texture("idle_down", 0).get_image().get_used_rect().has_area(), "%s is drawn" % person["id"])
 
@@ -26,24 +23,20 @@ func test_no_two_people_who_meet_look_alike() -> void:
 			seen[key] = person["id"]
 
 
-## PIX-409: Morvax in 16 px stood beside a 32 px Maren in the collar's scene.
-func test_everyone_who_talks_is_drawn_in_32_px_at_1x() -> void:
+func test_everyone_who_talks_stands_at_1x() -> void:
 	for person: Dictionary in Npcs.people():
 		var art := PunyArt.villager(person["sprite"])
-		if art["family"] == "beast":
-			continue
-		assert_eq(PunyArt.frame_size(art), 32, "%s in 32 px" % person["id"])
-		assert_eq(float(art.get("scale", 1.0)), 1.0, "%s on the world's grid" % person["id"])
+		if FigureArt.ours(art):
+			assert_eq(float(art.get("scale", 1.0)), 1.0, "%s on the world's grid" % person["id"])
 
 
-## Pip and Nell: a grown-up's figure with CHILD's rows and column cut out,
-## their feet where everyone's stand.
-func test_the_children_are_child_sized_on_the_grid() -> void:
-	var grown := _drawn({"sheet": PunyArt.WORKER, "family": "puny"})
+## Pip and Nell: a head shorter than anyone grown, their feet where
+## everyone's stand.
+func test_the_children_are_child_sized() -> void:
+	var grown := _drawn(PunyArt.villager("sela"))
 	for sprite: String in ["child", "child_alt"]:
 		var drawn := _drawn(PunyArt.villager(sprite))
-		assert_eq(drawn.size.y, grown.size.y - PunyArt.CHILD["rows"].size(), "%s a few rows shorter" % sprite)
-		assert_eq(drawn.size.x, grown.size.x - 1, "%s a column narrower" % sprite)
+		assert_lt(drawn.size.y, grown.size.y, "%s a few rows shorter" % sprite)
 		assert_eq(drawn.end.y, grown.end.y, "%s stands where a grown-up does" % sprite)
 
 
@@ -51,37 +44,13 @@ func _drawn(art: Dictionary) -> Rect2i:
 	return PunyArt.frames(art).get_frame_texture("idle_down", 0).get_image().get_used_rect()
 
 
-func test_no_one_wears_the_heros_starting_clothes() -> void:
-	var plain := PunyArt.look_of(PunyArt.plain("warrior"))
-	for person: Dictionary in Npcs.people():
-		var art := PunyArt.villager(person["sprite"])
-		assert_ne(PunyArt.look_of(art), plain, "%s is the hero's twin" % person["id"])
-		if art["sheet"] == PunyArt.PLAIN:
-			assert_true(art.get("dye", {}).has("cloth"), "%s: the hero's red shirt" % person["id"])
-
-
-func test_a_dye_names_shades_its_sheet_takes() -> void:
-	# The bestiary's too (PIX-669: the frost wolf's coat).
-	for kinds: Dictionary in [PunyArt.VILLAGERS, PunyArt.MONSTERS]:
-		for sprite: String in kinds:
-			var entry: Dictionary = kinds[sprite]
-			for part: String in entry.get("dye", {}):
-				assert_true(PunyArt.SHADES.has(entry["dye"][part]), "%s's %s" % [sprite, part])
-				var takes: bool = PunyArt.DYED.get(entry["sheet"], {}).has(part)
-				assert_true(takes, "%s's %s isn't dyed on its sheet" % [sprite, part])
-
-
-func test_a_dye_recolours_only_its_part() -> void:
+func test_a_dye_recolours_only_its_tones() -> void:
 	var image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
-	# A figure: hair at its top, the same brown as trousers at its feet, a shirt between.
-	image.set_pixel(10, 4, Color("a66e46"))
-	image.set_pixel(10, 20, Color("a66e46"))
+	image.set_pixel(10, 4, Color("808080"))
 	image.set_pixel(10, 14, Color("e1c48b"))
-	var parts := {"head": 8, "hair": ["a66e46"], "dress": ["a66e46"], "cloth": ["e1c48b"]}
-	var out := PunyArt.dyed(image, 32, parts, {"hair": "blonde", "cloth": "green"})
-	assert_ne(out.get_pixel(10, 4), Color("a66e46"), "the hair dyed")
-	assert_eq(out.get_pixel(10, 20), Color("a66e46"), "the trousers below the head left brown")
-	assert_ne(out.get_pixel(10, 14), Color("e1c48b"), "the shirt dyed")
+	var out := PunyArt.dyed(image, 32, PunyArt.swap_of(["555555", "808080", "aaaaaa"], Color("9fb8d4")))
+	assert_ne(out.get_pixel(10, 4), Color("808080"), "the coat dyed")
+	assert_eq(out.get_pixel(10, 14), Color("e1c48b"), "the rest as drawn")
 	assert_eq(out.get_pixel(0, 0).a, 0.0, "clear stays clear")
 
 
@@ -90,7 +59,7 @@ func test_the_portrait_holds_the_face() -> void:
 		var art := PunyArt.villager(person["sprite"])
 		var frames := PunyArt.frames(art)
 		var bust: Rect2 = DialogueBoxScript.bust(art)
-		if art["family"] == "beast":
+		if String(art["sheet"]).begins_with("beasts/"):
 			# The dog and cat whole, as before: Ink.head is a pet's ears.
 			for index in frames.get_frame_count("idle_down"):
 				var frame := frames.get_frame_texture("idle_down", index)

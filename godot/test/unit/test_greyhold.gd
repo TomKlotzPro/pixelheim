@@ -36,8 +36,8 @@ func test_the_fort_and_the_cellars_join_up() -> void:
 
 func test_the_keep_door_is_a_house_door_and_the_gate_a_rampart() -> void:
 	var fort := MapData.load_by_id("greyhold")
-	assert_eq(PunyTerrain.wall_piece(fort.grid, Vector2i(37, 26)), PunyTerrain.GATE, "the south gate")
-	assert_eq(PunyTerrain.wall_piece(fort.grid, Vector2i(37, 12)), -1, "the keep's door stays a door")
+	assert_true(Rampart.is_gate(fort.grid, Vector2i(37, 26)), "the south gate")
+	assert_false(Rampart.is_gate(fort.grid, Vector2i(37, 12)), "the keep's door stays a door")
 	assert_true(fort.is_walkable(Vector2i(37, 26)))
 
 
@@ -47,7 +47,7 @@ func test_the_fort_has_its_own_creatures() -> void:
 		assert_ne(Bestiary.family_of(monster_id), "", "%s has a family" % monster_id)
 		assert_true(PunyArt.MONSTERS.has(monster_id), "%s is drawn" % monster_id)
 	for sprite: String in ["guard", "monk"]:
-		assert_true(PunyArt.VILLAGERS.has(sprite), "%s is drawn" % sprite)
+		assert_true(PunyArt.drawn(sprite), "%s is drawn" % sprite)
 
 
 func test_ullas_chain_ends_in_oskars_shield() -> void:

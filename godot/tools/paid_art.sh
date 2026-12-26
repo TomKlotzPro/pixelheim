@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The paid packs, here and never in git (PIX-558). The game requires them
-# (Shade's Medieval Age and icons, ninth-jedi's farm animals,
-# Leohpaz's sounds and music), and the repository is public, so they live
+# (Shade's Medieval Age and icons, Leohpaz's sounds and music), and the
+# repository is public, so they live
 # git-ignored in the folders below, installed by scripts/fetch-private-art.sh.
 # check.sh and flows.sh run this first:
 #
@@ -20,7 +20,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-PAID=(godot/assets/puny/medieval godot/assets/puny/shade godot/assets/puny/animals godot/assets/audio/paid)
+PAID=(godot/assets/puny/medieval godot/assets/puny/shade godot/assets/audio/paid)
 
 failed=0
 tracked=$(git ls-files -- "${PAID[@]}")

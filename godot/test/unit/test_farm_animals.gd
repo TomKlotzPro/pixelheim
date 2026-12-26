@@ -60,6 +60,39 @@ func test_none_ever_stands_where_it_must_not() -> void:
 					assert_false(map.tile_at(cell + Vector2i.LEFT) == "water" or map.tile_at(cell + Vector2i.RIGHT) == "water", why + ": by the water")
 
 
+## Wren's horse stands on the Reach until Wren moves in, then by their post,
+## off both their places; it leaves the Reach with Wren, and only it.
+func test_wrens_horse_is_where_wren_is() -> void:
+	var horses := func(plan: Array) -> Array: return plan.filter(func(animal: Dictionary) -> bool: return animal["kind"] == "horse")
+	var reach := MapData.load_by_id("overworld")
+	MapView.new(reach, null).plan(reach.spawn)
+	var open := FarmAnimals.kept_on(reach, null, [])
+	assert_eq(horses.call(FarmAnimals.plan_herd(reach, 0, open, [FarmAnimals.WREN])), [], "gone from the Reach")
+	for age in Town.MAX_TIER + 1:
+		var town := _herd(age)
+		assert_eq(horses.call(town["plan"]), [], "age %d: not in the town before Wren" % age)
+		var out := {"overworld": FarmAnimals.plan_herd(reach, age, open), "town": FarmAnimals.plan_herd(town["map"], age, town["kept"], [FarmAnimals.WREN])}
+		for where: String in out:
+			var found: Array = horses.call(out[where])
+			assert_eq(found.size(), 1, "age %d: one horse on %s" % [age, where])
+			for horse: Dictionary in found:
+				assert_gt(horse["area"].size(), 3, "age %d: room to graze on %s, %s" % [age, where, horse["area"]])
+				var wren := Npcs.by_id(FarmAnimals.WREN, [] if where == "overworld" else [FarmAnimals.WREN])
+				for offset in Npcs.LOOP:
+					assert_does_not_have(horse["area"], Vector2i(int(wren["x"]), int(wren["y"])) + offset, "age %d: off Wren's own steps on %s" % [age, where])
+	var actors: Node2D = _screen().get_child(0)
+	var herd := Herd.new(FarmAnimals.plan_herd(reach, Town.MAX_TIER, open), actors)
+	actors.add_child(herd)
+	var before := herd.animals.size()
+	herd.see_off_horse()
+	assert_eq(herd.animals.size(), before, "still there while Wren is")
+	GameState.settlement.settlers.append(FarmAnimals.WREN)
+	herd.see_off_horse()
+	GameState.settlement.settlers.erase(FarmAnimals.WREN)
+	assert_eq(herd.animals.size(), before - 1, "gone with Wren")
+	_assert_cells_kept(herd)
+
+
 func test_the_pigs_keep_to_their_sty() -> void:
 	var herd := _herd(Town.MAX_TIER)
 	var map: MapData = herd["map"]
@@ -102,14 +135,14 @@ func test_a_step_stays_in_the_patch_off_the_others() -> void:
 ## Two hens sharing a row of three cells through Herd's day: they live on
 ## the screen and rest off it, fall asleep mid-step and walk on after, and
 ## never stand on or head for the same cell (Herd._taken). In a viewport of
-## their own, with frames of their own (no pack needed).
+## their own.
 func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 	var screen := _screen()
 	var actors: Node2D = screen.get_child(0)
 	var row: Array[Vector2i] = [Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2)]
 	var plan: Array[Dictionary] = [
-		{"sheet": "test_hen", "kind": "hen", "cell": row[0], "area": row},
-		{"sheet": "test_hen", "kind": "hen", "cell": row[2], "area": row},
+		{"sheet": "hen_white", "kind": "hen", "cell": row[0], "area": row},
+		{"sheet": "hen_white", "kind": "hen", "cell": row[2], "area": row},
 	]
 	var herd := Herd.new(plan, actors)
 	herd.set_process(false)
@@ -126,10 +159,9 @@ func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 			break
 	assert_false(walker.is_empty(), "a hen sets off")
 	if walker.is_empty():
-		FarmAnimals._frames.erase("test_hen")
 		return
 	var sprite: AnimatedSprite2D = walker["sprite"]
-	assert_true(sprite.is_playing() and sprite.animation == "walk", "walking, it plays its walk")
+	assert_true(sprite.is_playing() and sprite.animation.begins_with("walk_"), "walking, it plays its walk")
 	# Off the screen they rest: nothing moves or plays.
 	screen.canvas_transform = Transform2D(0.0, Vector2(-4000, 0))
 	var at := sprite.position
@@ -146,7 +178,7 @@ func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 	for animal: Dictionary in herd.animals:
 		var hen: AnimatedSprite2D = animal["sprite"]
 		assert_false(animal["resting"], "back on the screen they wake from their rest")
-		assert_true(hen.is_playing() and hen.animation == "sleep", "and sleep where they stand")
+		assert_true(hen.is_playing() and hen.animation.begins_with("sleep_"), "and sleep where they stand")
 	for i in 20:
 		herd._process(0.1)
 	assert_eq(sprite.position, at, "asleep, it doesn't move")
@@ -154,7 +186,7 @@ func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 	# Day: it plays its walk again and finishes the step it began.
 	var goal: Vector2i = walker["goal"]
 	herd.sleep(false)
-	assert_true(sprite.is_playing() and sprite.animation == "walk", "awake, it walks on")
+	assert_true(sprite.is_playing() and sprite.animation.begins_with("walk_"), "awake, it walks on")
 	for i in 100:
 		herd._process(0.1)
 		_assert_cells_kept(herd)
@@ -162,7 +194,6 @@ func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 			break
 	assert_eq(walker["cell"], goal, "it ends the step it began")
 	assert_eq(sprite.position, Herd.foot(goal), "standing in its new cell")
-	FarmAnimals._frames.erase("test_hen")
 
 
 ## Each hen's cell and the one it heads for are its own, and held (_taken).
@@ -183,7 +214,7 @@ func test_the_hero_bumps_into_them_and_they_step_aside() -> void:
 	var screen := _screen()
 	var actors: Node2D = screen.get_child(0)
 	var row: Array[Vector2i] = [Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2)]
-	var plan: Array[Dictionary] = [{"sheet": "test_hen", "kind": "hen", "cell": row[1], "area": row}]
+	var plan: Array[Dictionary] = [{"sheet": "hen_white", "kind": "hen", "cell": row[1], "area": row}]
 	var herd := Herd.new(plan, actors)
 	herd.set_process(false)
 	actors.add_child(herd)
@@ -219,23 +250,62 @@ func test_the_hero_bumps_into_them_and_they_step_aside() -> void:
 	assert_eq(hen["cell"], free, "facing her, he sends her to the free cell")
 	assert_eq(hen["body"].position, Herd.foot(free), "her body with her")
 	var sprite: AnimatedSprite2D = hen["sprite"]
-	assert_true(sprite.is_playing() and sprite.animation == "sleep", "where she lies down again")
+	assert_true(sprite.is_playing() and sprite.animation.begins_with("sleep_"), "where she lies down again")
 	_assert_cells_kept(herd)
-	FarmAnimals._frames.erase("test_hen")
 
 
-## A viewport of its own with an actors layer (its first child), and blank
-## frames for the hens (no pack needed).
+## A viewport of its own with an actors layer (its first child).
 func _screen() -> SubViewport:
-	var blank := ImageTexture.create_from_image(Image.create(16, 16, false, Image.FORMAT_RGBA8))
-	var frames := SpriteFrames.new()
-	for anim: String in FarmAnimals.FPS:
-		frames.add_animation(anim)
-		for n in 4:
-			frames.add_frame(anim, blank)
-	FarmAnimals._frames["test_hen"] = frames
 	var screen := SubViewport.new()
 	screen.size = Vector2i(320, 180)
 	add_child_autofree(screen)
 	screen.add_child(Node2D.new())
 	return screen
+
+
+## A sheep, a pig, a cow are drawn two cells long: side by side in a row they
+## were one animal with two heads.
+func test_the_long_ones_keep_elbow_room() -> void:
+	assert_true(FarmAnimals.elbowed("cow", Vector2i(4, 2), {Vector2i(5, 2): true}))
+	assert_false(FarmAnimals.elbowed("cow", Vector2i(4, 2), {Vector2i(5, 2): true}, Vector2i(5, 2)), "its own cell, left behind")
+	assert_false(FarmAnimals.elbowed("cow", Vector2i(4, 2), {Vector2i(4, 3): true}), "one in the row before it")
+	assert_false(FarmAnimals.elbowed("hen", Vector2i(4, 2), {Vector2i(5, 2): true}), "a hen is a cell wide")
+	var plan: Array[Dictionary] = _herd(Town.MAX_TIER)["plan"]
+	for animal in plan:
+		for mate in plan:
+			if mate != animal:
+				assert_false(FarmAnimals.elbowed(animal["kind"], animal["cell"], {mate["cell"]: true}), "%s at %s clear of %s" % [animal["kind"], animal["cell"], mate["cell"]])
+
+
+## A flock pecks, is off as the hero comes at it, stays away while they stand
+## there, and is back on the ground once they have gone.
+func test_sparrows_fly_off_and_come_back() -> void:
+	var screen := _screen()
+	screen.size = Vector2i(2000, 2000)
+	var actors: Node2D = screen.get_child(0)
+	var city := _herd(1)
+	var flocks := Sparrows.new(city["map"], city["kept"], actors)
+	flocks.set_process(false)
+	actors.add_child(flocks)
+	var flock: Dictionary = flocks.flocks[0]
+	assert_gt(flock["birds"].size(), 1, "a flock, not one bird")
+	flocks.hero = Node2D.new()
+	actors.add_child(flocks.hero)
+	flocks.hero.position = flock["spot"] + Vector2(200, 0)
+	for i in 60:
+		flocks._process(0.1)
+	var bird: AnimatedSprite2D = flock["birds"][0]["sprite"]
+	assert_lt(bird.position.distance_to(flock["spot"]), 40.0, "they keep about their spot")
+	flocks.hero.position = flock["spot"] + Vector2(20, 0)
+	flocks._process(0.1)
+	assert_true(bird.animation.begins_with("fly_"), "off as they come")
+	for i in 200:
+		flocks._process(0.1)
+	assert_false(bird.visible, "and never back under their feet")
+	flocks.hero.position = flock["spot"] + Vector2(200, 0)
+	for i in 120:
+		flocks._process(0.1)
+	assert_true(bird.visible and not bird.animation.begins_with("fly_"), "down again once they have gone")
+	assert_lt(bird.position.distance_to(flock["spot"]), 40.0)
+	flocks.sleep(true)
+	assert_false(bird.visible, "to roost at night")

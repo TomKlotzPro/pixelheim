@@ -117,7 +117,6 @@ func test_snikt_is_hired_or_turns_up_in_a_pack_with_branns_lunch() -> void:
 	assert_true(Choices.guest(pack, state.progression).is_empty(), "nor chased")
 	_choose("brann_goblin", "hire")
 	assert_has(_ids(_folk("blackiron")), "mines_snikt", "hired: he digs at Blackiron")
-	assert_true(Npcs.by_id("mines_snikt", []).get("hat", false), "in a hat")
 	assert_true(Choices.guest(pack, state.progression).is_empty())
 	_choose("brann_goblin", "chase")
 	assert_does_not_have(_ids(_folk("blackiron")), "mines_snikt")

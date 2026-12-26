@@ -71,17 +71,6 @@ static func head(frames: SpriteFrames, anim: String, at := Vector2.ZERO, scale :
 	return Rect2(at + drawn.position * scale, drawn.size * scale)
 
 
-## Where the figure's top is in the frame `sprite` shows now, from its
-## centre (`fallback` for an empty frame): something worn on the head rides
-## each squash and hop with it.
-static func top_now(sprite: AnimatedSprite2D, fallback: float) -> float:
-	var frames := sprite.sprite_frames
-	if frames == null or not frames.has_animation(sprite.animation) or sprite.frame >= frames.get_frame_count(sprite.animation):
-		return fallback
-	var drawn := _head(frames.get_frame_texture(sprite.animation, sprite.frame))
-	return drawn.position.y if drawn.has_area() else fallback
-
-
 ## The highest a figure's head reaches in any frame of `anims` (a breath in,
 ## a walk's rise), as a centred sprite at `at` and `scale` draws it: a mark
 ## standing over it never touches it.
@@ -120,21 +109,6 @@ static func used(frame: Texture2D) -> Rect2i:
 	return _used[frame]
 
 
-## What is measured of `small`, a kind's frame, told of `frame`, the same
-## one drawn `size` times as big with `pad` clear pixels round it (GrownArt):
-## its head and feet stay where they were, whatever is drawn over them.
-static func grown(frame: Texture2D, small: Texture2D, size: int, pad: int) -> void:
-	var drawn := _head(small)
-	_heads[frame] = Rect2(drawn.position * size, drawn.size * size)
-	var ink := used(small)
-	_used[frame] = Rect2i(ink.position * size + Vector2i(pad, pad), ink.size * size)
-
-
-## The frame's own pixels, a copy to draw on.
-static func pixels(frame: Texture2D) -> Image:
-	return _image(frame).duplicate()
-
-
 ## The frame's own pixels, its sheet fetched once.
 static func _image(frame: Texture2D) -> Image:
 	if not frame is AtlasTexture:
@@ -142,13 +116,7 @@ static func _image(frame: Texture2D) -> Image:
 	var cut := frame as AtlasTexture
 	if not _sheets.has(cut.atlas):
 		_sheets[cut.atlas] = cut.atlas.get_image()
-	var drawn := (_sheets[cut.atlas] as Image).get_region(Rect2i(cut.region))
-	if cut.margin.size == Vector2.ZERO:
-		return drawn
-	# The clear room round a frame drawn past its cell (PunyArt._add).
-	var whole := Image.create(cut.get_width(), cut.get_height(), false, drawn.get_format())
-	whole.blit_rect(drawn, Rect2i(Vector2i.ZERO, drawn.get_size()), Vector2i(cut.margin.position))
-	return whole
+	return (_sheets[cut.atlas] as Image).get_region(Rect2i(cut.region))
 
 
 ## The idle pose facing the way `anim` faces (a walk's frames bob and lean;

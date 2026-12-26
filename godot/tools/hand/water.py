@@ -1,0 +1,22 @@
+"""The water's own: shaders/paintbox.gdshaderinc, the ramps the ground's shaders draw water, banks, sand and rock in.
+Written from kit.PAINTBOX, so a colour is changed there and nowhere else: `python -B water.py`, and test_paintbox holds it."""
+import os
+from kit import PAINTBOX
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAMPS = ['water', 'fen', 'ice', 'earth', 'grass', 'stone', 'plaster', 'petal', 'flame', 'sand']
+
+
+def shader():
+    out = ['// The world\'s paintbox (tools/hand/kit.py) for the ground\'s shaders: written by tools/hand/water.py, never by hand.',
+           '// Each ramp from dark to light, display colours.', '#ifndef PAINTBOX', '#define PAINTBOX']
+    for name in RAMPS:
+        ramp = PAINTBOX[name]
+        inks = ['vec3(%s)' % ', '.join('%.3f' % (int(h[i:i + 2], 16) / 255) for i in (0, 2, 4)) for h in ramp]
+        out += ['const vec3 INK_%s[%d] = vec3[%d](' % (name.upper(), len(ramp), len(ramp)), '\t' + ',\n\t'.join(inks) + ');']
+    return '\n'.join(out + ['#endif', ''])
+
+
+if __name__ == '__main__':
+    with open(os.path.join(HERE, '../../shaders/paintbox.gdshaderinc'), 'w') as f:
+        f.write(shader())

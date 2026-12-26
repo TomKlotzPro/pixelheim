@@ -73,17 +73,18 @@ static func _maps(outdoor: bool) -> Array[MapData]:
 	return out
 
 
-## What Scatter grows on `data`: cell -> tile; on the rock that burns
-## (`burnt`, PIX-308) its boulders alone, dead trees standing in place of
-## the pines (MapView.snags).
-static func _picked(data: MapData, burnt := {}) -> Dictionary:
+## The cells Scatter grows something on, of `view`'s map; on the rock that
+## burns (PIX-308) its boulders alone, dead trees standing in place of the
+## rest (MapView.snags); under a ridge's wood none, the wood composes itself
+## (MapView.rim_woods).
+static func _picked(view: MapView) -> Dictionary:
 	var out := {}
-	for cell: Vector2i in data.grid:
-		var choice := Scatter.choice(data.grid, cell)
-		if burnt.has(cell) and choice != AshLand.BOULDER:
+	for cell: Vector2i in view.data.grid:
+		var choice := Scatter.choice(view.data.grid, cell)
+		var burns: bool = view.kept.burnt.has(cell)
+		if choice == "" or (burns and choice not in Scatter.BOULDERS) or (not burns and view.data.grid[cell] == "mountain" and view.kept.crowned_at(cell)):
 			continue
-		if choice >= 0:
-			out[cell] = choice
+		out[cell] = choice
 	return out
 
 
@@ -129,30 +130,29 @@ static func _taken(view: MapView) -> Dictionary:
 func test_a_map_in_the_open_air_grows_its_decor_at_once_or_in_slices() -> void:
 	for map_id: String in ReachPlane.maps() + ["town"]:
 		var whole := _draw(MapData.load_by_id(map_id), false)
-		var picked := _picked(whole.data, whole.kept.burnt)
-		# Off what stands there (a camp is five cells since PIX-554).
+		var picked := _picked(whole)
+		# Off what stands there (a camp is five cells since PIX-554), and no
+		# tree before whoever stands behind it.
 		var taken := _taken(whole)
-		var open := picked.keys().filter(func(cell: Vector2i) -> bool: return not taken.has(cell)).size()
+		var open := picked.keys().filter(func(cell: Vector2i) -> bool: return not taken.has(cell) and not (Woods.is_tree(picked[cell]) and Woods.hides(picked[cell], whole.in_sight(cell)))).size()
 		assert_gt(float(whole.field.size()), open * 0.95, "%s grows its field's decor (%d of %d)" % [map_id, whole.field.size(), open])
 		for cell: Vector2i in whole.field:
-			assert_eq(whole.field[cell], picked.get(cell, -1), "%s: %s grows what Scatter picks" % [map_id, cell])
+			assert_true(picked.has(cell), "%s: %s grows where Scatter picks" % [map_id, cell])
 		var sliced := _draw(MapData.load_by_id(map_id), true)
-		assert_eq(sliced.field, whole.field, "%s drawn beside the hero grows the same" % map_id)
-	var deepwood := _draw(MapData.load_by_id("deepwood"), false)
-	var trees := deepwood.field.values().filter(func(tile: int) -> bool: return tile in Scatter.SCATTER["forest"][1])
-	assert_gt(trees.size(), 1000, "the Deepwood is a forest")
+		for grown: String in ["field", "woods", "rim_woods", "snags"]:
+			assert_eq(sliced.get(grown), whole.get(grown), "%s drawn beside the hero grows the same %s" % [map_id, grown])
+	assert_gt(_draw(MapData.load_by_id("deepwood"), false).woods.size(), 300, "the Deepwood is a forest")
 
 
 func test_nothing_grows_where_something_stands_or_a_way_leads() -> void:
 	var spared := 0
 	for data: MapData in _maps(true):
 		var view := _draw(data, false)
-		var picked := _picked(data, view.kept.burnt)
+		var picked := _picked(view)
 		var taken := _taken(view)
 		for cell: Vector2i in taken:
-			assert_false(view.field.has(cell), "%s: nothing grows on %s at %s" % [data.id, taken[cell], cell])
-			if picked.has(cell):
-				spared += 1
+			assert_false(view.field.has(cell) or view.woods.has(cell), "%s: nothing grows on %s at %s" % [data.id, taken[cell], cell])
+			spared += int(picked.has(cell) or data.grid.get(cell, "") == Woods.FOREST)
 		for cell: Vector2i in view.field:
 			var tile: String = data.grid[cell]
 			assert_false(tile.begins_with("door") or tile == "road", "%s: nothing grows on the %s at %s" % [data.id, tile, cell])
@@ -230,8 +230,7 @@ func test_the_town_grows_its_wheat_at_every_age() -> void:
 		for cell: Vector2i in view.data.grid:
 			if view.data.grid[cell] == "crops" and not taken.has(cell):
 				crops += 1
-				if view.field.get(cell, -1) in Scatter.SCATTER["crops"][1]:
-					wheat += 1
+				wheat += int((view.field.get(cell, "") as String).begins_with("wheat"))
 		assert_gt(crops, 100, "the town at age %d has its fields" % tier)
 		assert_eq(wheat, crops, "the town at age %d grows wheat in every field" % tier)
 

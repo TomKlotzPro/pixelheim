@@ -54,43 +54,29 @@ var ground_layer: TileMapLayer
 var rim_layer: TileMapLayer
 var crown_layer: TileMapLayer
 var _objects_layer: TileMapLayer
-var _growth_layer: TileMapLayer
-## The open ground's patches and small things (PIX-305).
-var patch_layer: TileMapLayer
+## The open ground's small things (PIX-305).
 var detail_layer: TileMapLayer
+## What grows of those, in the wind (GroundDetail.growing).
+var growing_layer: TileMapLayer
 ## The Ash's cinders, lit by nothing but themselves (PIX-308).
 var ember_layer: TileMapLayer
-## The dead trees on the burnt rock (AshLand.snag), cell -> which; and the
+## The dead trees on the burnt rock (Woods.BURNT), cell -> which; and the
 ## workings dressing a mining country (AshLand.workings) with the cells
 ## their pieces take, where nothing else is drawn (PIX-308).
 var snags := {}
-## Past its edges, whether one stands at a cell (_snag_at), worked out once:
-## each is asked by six cells of the ridge's woods (PIX-661's review).
-var snags_past := {}
 var workings := {}
 var worked := {}
-## The streets' paving in the Medieval Age's stone, by the town's age, and
-## the roads' wear and verges (PIX-307): the look each street takes
-## (Streets.plan), what of it is paved (with the paid pack: all of it) and
-## each paved cell's tile, and the layers they lie on, over the ground and
-## under the cliffs standing in it.
+## The look each street takes by the town's age (Streets.plan, PIX-307), and
+## the paved cells its traffic has worn (Streets.worn, PIX-382 step 4).
 var streets := {}
-var street_tiles := {}
-var _paved := {}
-## The paved cells the town's traffic has worn (Streets.worn, PIX-382 step 4).
 var worn_paving := {}
-var _street_bands: Array[Dictionary] = []
-var paving_layer: TileMapLayer
-var wear_layer: TileMapLayer
-var verge_layer: TileMapLayer
-## Pixelheim's rampart in the Medieval Age's stone: whole, and scorched.
-var _rampart_layers: Array[TileMapLayer] = []
+## The plans the ground is drawn from (GroundPlans), by name.
+var ground_plans := {}
 ## Every material that reads the region's masks (region_tint.gdshader), to
 ## hand them a neighbour's masks beside their own (set_masks).
 var _toned: Array[ShaderMaterial] = []
-## Houses (PunyTown) or a room (PunyInterior): {"pieces", "decor", "freed"},
-## a room adding "floor", "walls", "void" and "over".
-var buildings := {"pieces": {}, "decor": {}, "freed": []}
+## A room as it is laid out (RoomArt.plan); {} on any other map.
+var room := {}
 ## Outdoor props (PunyProps): {"props", "flat", "drawn"}.
 var outdoor_props := {"props": [], "flat": {}, "drawn": {}}
 ## Field decor that blocks: cell -> Puny World tile.
@@ -103,21 +89,17 @@ var bare := {}
 ## And those round a camp's pieces, where the workings and the patches may
 ## still lie (CampsLayer.clearing).
 var clearing := {}
-## The field decor the drawing grew (PIX-304), cell -> its Puny World tile:
-## the trees, the wheat, the bushes, stumps, stones and tufts. The harness
-## reports how many (decor=).
+## The field decor the drawing grew (PIX-304), cell -> what (Scatter.choice):
+## the wheat, the stumps, stones and logs. The harness reports how many
+## (decor=).
 var field := {}
-## The woods' pieces by cell, as worked out this session (KeptGround.woods).
+## What its woods grew (Woods.grows), cell -> which of the family: the
+## forest's and the ridges' rim's; and over the rock the forest crowns, on
+## the map and past its edges (_decor_rims).
 var woods := {}
-## The cells by the ridge between two maps it stands the woods' trees over
-## (_decor_ridge, PIX-659), cell -> their pieces (Woods.pieces): past its
-## edges, or on them.
-var ridge_woods := {}
-## The woods it stands over the rest of the rock the forest crowns, on the
-## map and past its edges (_decor_rims, PIX-663), cell -> their pieces.
 var rim_woods := {}
-## The same where they take after the map across the ridge, which draws
-## them itself when it's drawn (PIX-659's review): map id -> {cell -> pieces};
+## The same on another map's cells past its edges, which that map draws
+## itself when it's drawn (PIX-659's review): map id -> {cell -> which};
 ## their sprites and their shadows' mesh, which Neighbours hides while that
 ## map is drawn (show_beside); and those shadows (as `casters`).
 var woods_beside := {}
@@ -128,22 +110,19 @@ var beside_casters := {}
 var rim_rows: RimWoods
 var ground: Node2D
 var ground_tint: ShaderMaterial
-## The same toning for what the wind moves (PIX-223): each tree and wheat
-## sheaf leaning on its own beat (decor_sway), the forest's crowns as one
-## sheet (canopy), the town's flowers (flowers_sway).
-var decor_sway: ShaderMaterial
-## The same, but in their own colours: the Medieval Age's trees (PIX-309).
-var woods_sway: ShaderMaterial
+## The same for the dark under the ridges' woods (crown_layer).
 var canopy: ShaderMaterial
-var flowers_sway: ShaderMaterial
 ## The same for the field decor that stands still (a rock, a stump), domed
 ## in Light relief (PIX-529) where the ground stays plain.
 var decor_still: ShaderMaterial
 var tile_layer: TileMapLayer
 ## Door signs, above the world and outside the y-sort.
 var props: Node2D
-## A dungeon floor's torches, barrels and stairs (a cleared floor adds stairs down).
-var dungeon_objects: TileMapLayer
+## A dungeon floor's own (DungeonLayer): what is let into its ground, under
+## the rock (the ice, the stairs down, a boss's paving), and what is set over
+## it, under everyone (its gates, its machines).
+var dungeon_ground: Node2D
+var dungeon_objects: Node2D
 ## Chest id -> its sprite, to open or take it.
 var chest_sprites := {}
 ## The door signs: {door, name, about}, for the nameplate.
@@ -160,10 +139,14 @@ var gate_hides := {}
 ## EntranceArt.plan): its look, pieces and the open cells they block; their
 ## cells' own objects (the plain mouth, the castle gate) go in gate_hides.
 var entrances: Array[Dictionary] = []
-## A settlement's own grammar (Hamlet, PIX-313): its houses' style
-## (PunyTown.plan) and its set dressing as planned (Hamlet.plan); empty
-## elsewhere.
-var house_style := {}
+## The houses that stand on the map, each with the picture it wears
+## (HouseArt.plan), and the town's ruins and frames going up (HouseArt.frames);
+## then, drawn, each one's root by its cells and what its shadow falls from.
+var homes: Array[Dictionary] = []
+var frames: Array[Dictionary] = []
+var houses := {}
+var house_shadows: Array[Rect2] = []
+## A settlement's set dressing as planned (Hamlet.plan); empty elsewhere.
 var hamlet := {"look": "", "pieces": [], "blocks": []}
 ## What the Post's routes put up on the Ashenreach (PIX-322, Routes.plan):
 ## the signposts at their forks and the waystations built, and the cells
@@ -194,8 +177,9 @@ var day_glows: Array[Node2D] = []
 ## through its windows (their lights).
 var panes: Array[Node2D] = []
 ## The lit windows off the town's glass (PIX-535: a waystation hut's, a
-## stilt hut's and its halo, a tent's cloth), lit with `panes` one by one in the evening,
-## each by the `cell` it says (it stands on its hut's root, not on the map).
+## stilt hut's and its halo, a tent's cloth) and the small flames outdoors
+## (PropsLayer.burn), lit with `panes` one by one in the evening, each by the
+## `cell` it says (it stands on its own root, not on the map).
 var hut_glows: Array[Node2D] = []
 var flames: Array[Node2D] = []
 var beams: Array[PointLight2D] = []
@@ -205,7 +189,7 @@ var shafts: Array[PointLight2D] = []
 ## floor's in a cave, PIX-255; the ground's in the open air, PIX-398), null
 ## on a map with none; and the cold lights the ice gives back.
 var frozen: ShaderMaterial
-## A dungeon floor's stone (DungeonLayer): the tide raises its water.
+## A dungeon floor's ground (DungeonLayer): the tide raises its water.
 var stone: ShaderMaterial
 var ice_lights: Array[PointLight2D] = []
 ## The ruins burning on the Night of Ash (PIX-197): [{rect, nodes}], in
@@ -216,9 +200,7 @@ var _night := -1
 ## elsewhere.
 var post_box: Sprite2D
 ## The post house behind it once built (PIX-325); null elsewhere.
-var post_house: Sprite2D
-## The patches over an untended room's fires (PIX-543, PunyInterior.cold).
-var cold_mouths: Array[Sprite2D] = []
+var post_house: Node2D
 ## Morvax's tally marks on his forge's wall (PIX-253 step 8; PIX-325 adds
 ## the courier's lamps); null elsewhere.
 var tally_marks: TallyMarks
@@ -243,18 +225,15 @@ var camps := {}
 ## The village seen from outside (PIX-248, Skyline.plan), on the maps that
 ## hold it as one block (PunyTerrain.SKYLINE_MAPS); empty elsewhere.
 var skyline := {}
-## Pixelheim's rampart and its gatehouse (PIX-248, Rampart.plan): the
-## town's own, or the ring round the village far off; empty elsewhere.
+## The wall and its gatehouse (PIX-248, Rampart.plan): the town's own, the
+## ring round the village far off, or Greyhold's; empty elsewhere.
 var rampart := {}
-## The old stone ruins in the open (PIX-381, Ruins.plan): their walls' and
-## the ground's pieces; empty on a map without any.
-var ruins := {}
-## The other walls standing in the open (PIX-386, StoneWalls.plan): Greyhold's
-## fort, a hut's; empty on a map without any.
-var stone_walls := {}
+## The old stone ruins in the open (PIX-381, Ruins.plan) and the crofts'
+## (Landmarks): what stands; empty on a map without any.
+var ruins: Array[Dictionary] = []
 ## What a building rising on the town's tour lifts out and puts back
-## (PIX-264): the houses' layers and the flat flowers' ("pieces", "decor",
-## "flowers"), and each outdoor prop's node by its cell.
+## (PIX-264): the flat flowers' layer ("flowers"), and each outdoor prop's node
+## by its cell.
 var layers := {}
 var prop_nodes := {}
 ## What each part of `build` took, in ms, when `timed` (the harness's
@@ -293,7 +272,7 @@ const HAMLET_FOOT := Rect2(2, 5, 12, 11)
 const WINDOW_SPILL := 48.0
 const SUN_REACH := 64.0
 ## A candle's or a sconce's light in a room at night, and its halo.
-const CANDLE_REACH := 60.0
+const CANDLE_REACH := 80.0
 const CANDLE_HALO := 6
 const CANDLE_HALO_PEAK := 0.45
 ## A room's hearth's or forge's warmth, how far it reaches (PIX-582: a
@@ -317,58 +296,20 @@ const DARK := Color("0b0a0e")
 ## four whole rendering quadrants (LIGHT_BLOCK), laid and drawn once; the
 ## decor and the objects a few rows at a time; the props a handful.
 const BLOCK := 16
-## The field's decor two rows a unit (PIX-304): four rows of the Deepwood's
-## forest are some two hundred trees, about a millisecond on the desktop and
-## a few times that in the browser, past a frame's budget (Slicer); two rows
-## fit it. Since its woods grow in thickets with undergrowth (PIX-309) a row
-## of them is about what two were: one row a unit.
+## The field's decor a row a unit (PIX-304).
 const DECOR_ROWS := 1
-## The tiles whose decor is the woods' (Woods.pieces): a forest's trees, the
-## ridge's pines and rocks on its rim.
-const WOODED := ["forest", "mountain"]
-## How far from the ridge between two maps the woods stand over walled-in
-## rock too (_decor_ridge, PIX-659's review: east of the Ash's rim the
-## Reach's and the Deepwood's rims below the ridge lay as a block of one
-## pine four cells square).
-const RIDGE_WOODS := 4
-## How many cells of a row by the ridge a unit stands the woods on (a row
-## took up to 1.5 ms on the desktop, a few times that in a browser; twenty
-## cells of two trees each 0.9 ms: PIX-660; ten, with the small trees and
-## bushes where a wood ends, 90th percentile 0.43-0.46 ms against main's
-## 0.24-0.26: PIX-663's review).
-const RIDGE_SPAN := 5
+## What a crown may rise over past its wood: nobody walks there.
+const OVERGROWN := ["water", "mountain", "wall"]
+## How near water a grove of oaks turns to birches.
+const WET: Array[Vector2i] = [Vector2i(-2, 0), Vector2i(2, 0), Vector2i(0, -2), Vector2i(0, 2), Vector2i(0, 3), Vector2i(-3, 1), Vector2i(3, 1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
 ## How many cells the crowns cover a unit stands the rims' woods on
-## (_decor_rims, each asking who draws it: eight were 0.39-0.40 ms at the
-## 90th percentile, 0.6-0.8 at most, over the ridge's on main; four are
-## under it, perf.md).
-const RIM_SPAN := 4
-## The cells round a tree's foot a tall one's crown reaches into: by a dead
-## tree there the trees are short (PIX-659's review). A crown 32 px high
-## reaches 6-11 px into the row two up, where a dead tree's foot stands
-## (PIX-661's review: one row only hid half of four feet), and a foot strays
-## 5 px and a thicket's second stands 7 px aside, into the cells either side
-## (PIX-663: a rim's tree a cell east of one in the Reach's avalanche, its
-## foot lower, stood in front of its foot).
-const NORTH: Array[Vector2i] = [
-	Vector2i.LEFT, Vector2i.RIGHT,
-	Vector2i(-1, -1), Vector2i.UP, Vector2i(1, -1), Vector2i(-1, -2), Vector2i(0, -2), Vector2i(1, -2),
-]
-## How much higher than on open crowns the cover over the field's rock on
-## them stands (_clear_cover): behind the rock, whose foot stands 12 to 18 px
-## down its cell (Woods.pieces).
-const ROCK_LIFT := 5
-## The sides a wood the crowns cover may end on at a cell (_edges), each its
-## step there.
-const SIDES := {Woods.SOUTH: Vector2i.DOWN, Woods.WEST: Vector2i.LEFT, Woods.EAST: Vector2i.RIGHT}
-## The shadow under a tree or a bush of the woods (PIX-449), shares of its
-## picture: about its crown's width, cast from about its crown's height;
-## and under a dead tree of the Ash, a little across, its bare branches
-## high.
-const CROWN_SHADOW := Vector2(1.0, 0.6)
-const SNAG_SHADOW := Vector2(8, 20)
-## How far below its cell's middle (and its stray) a dead tree of the Ash
-## is sorted: its picture's bottom lies 6 px below.
-const SNAG_FOOT := 5
+## (_decor_rims): most grow nothing (Woods.grows).
+const RIM_SPAN := 24
+## Where in its cell a field's sheaf stands.
+const IN_ROWS := Vector2(8, 15)
+## The shadow under what the woods grow (PIX-449), shares of its picture:
+## a little within its crown's width, cast from about its crown's height.
+const CROWN_SHADOW := Vector2(0.8, 0.5)
 ## Each tile layer's rendering quadrant, this many cells a side (PIX-285).
 ## A rendering quadrant is one canvas item, and Godot lights a canvas item
 ## with only the first Lights.PER_ITEM lights that reach it: with quadrants
@@ -430,20 +371,9 @@ func _plan_houses() -> void:
 	patch_decks = KeptGround.decks(data)
 	# Far off (the overworld) the town's block of roofs is the village, small.
 	var near := data.id not in PunyTerrain.SKYLINE_MAPS
-	# Beyond Pixelheim each settlement builds in its own grammar (PIX-313).
-	house_style = Hamlet.house_style(data.id) if near else {}
-	buildings = PunyTown.plan(data.grid, house_style) if near else {"pieces": {}, "decor": {}, "freed": []}
-	# Ivy up the town's older walls, more each age (PIX-525): over the walls,
-	# under no light of their own.
-	if data.id == "town":
-		buildings["decor"].merge(Yards.ivy(buildings["pieces"], GameState.town_tier()))
-	# What a house covers is house: its corners stop the hero and villagers
-	# too; the roof cells it leaves open are ground.
-	for cell: Vector2i in buildings["pieces"]:
-		if not String(data.grid.get(cell, "")).begins_with("door"):
-			data.grid[cell] = "roof"
-	for cell: Vector2i in buildings["freed"]:
-		data.grid[cell] = "grass"
+	homes = HouseArt.plan(data.id, data.grid) if near else ([] as Array[Dictionary])
+	frames = HouseArt.frames(data.grid, GameState.town_tier()) if data.id == "town" else ([] as Array[Dictionary])
+	HouseArt.block(data.grid, homes)
 	# The village as it stands now (PIX-248): its ruins, its rebuilt houses,
 	# what each age added. Only drawn: the block's cells stay as they are.
 	# Kept while the town doesn't change (KeptGround.skyline).
@@ -452,40 +382,31 @@ func _plan_houses() -> void:
 		var done := Town.done_projects(GameState.settlement)
 		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
 		skyline = KeptGround.skyline(data, done, ruins)
-		buildings = {"pieces": skyline["pieces"], "decor": skyline["decor"], "freed": []}
-	# One wall round the village, its gatehouse where the road runs through
-	# (PIX-248): the town's, or the ring round it far off.
+		homes = skyline["houses"]
+	# One wall, its gatehouse where the road runs through (PIX-248): the
+	# town's, the ring round it far off, Greyhold's.
 	rampart = {}
-	if data.id in Rampart.MAPS:
-		rampart = Rampart.plan(data.grid, Rampart.ashen(Town.done_projects(GameState.settlement)))
-	elif data.id in Rampart.GATEHOUSES:
-		rampart = Rampart.plan(data.grid, false, true)
-	elif not skyline.is_empty():
+	if not skyline.is_empty():
 		rampart = skyline["rampart"]
+	elif Rampart.STONE.has(data.id):
+		rampart = Rampart.plan(data.grid, data.id, data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)))
 
 
-## The pixels a piece drawn in code (RoomArt) covers among `cells` of this
-## room, with the pack or without (PIX-338: a ledger lying open on its
-## table, what its prompt stands over); an empty rect for none.
+## The pixels of the piece standing on `cells` of this room (PIX-338: what a
+## prompt stands over: a ledger open on its desk, a shelf taller than its
+## cell); an empty rect for none.
 func drawn_in(cells: Rect2i) -> Rect2:
-	var pieces: Dictionary = buildings.get("art", {}).duplicate()
-	var objects: Dictionary = buildings.get("objects", {})
-	for cell: Vector2i in objects:
-		if objects[cell] is String and String(objects[cell]).begins_with("r:"):
-			pieces[cell] = String(objects[cell]).trim_prefix("r:")
-	for cell: Vector2i in pieces:
-		var rect := Rect2i(cell, RoomArt.cells(pieces[cell]))
-		if rect.intersects(cells):
-			return Rect2(Vector2(rect.position * TILE), Vector2(rect.size * TILE))
+	for piece: Dictionary in room.get("pieces", []):
+		if piece["way"] == "stands" and cells.intersects(piece["cells"]):
+			return Rect2(piece["foot"] - WorldArt.foot(piece["family"], piece["name"]), WorldArt.size(piece["family"], piece["name"])).grow(-1)
 	return Rect2()
 
 
-## How a room is drawn, for the harness (PIX-318): from the paid pack, or
-## not at all (none); its walls, floor and stairs down, counted.
+## How a room is drawn, for the harness (PIX-318): its shell and how many
+## pieces stand, hang and lie in it, its stairs down counted.
 func room_drawn() -> Dictionary:
-	var art := "paid" if buildings.has("floor") else "none"
-	var stairs: Array = buildings.get("pieces", {}).values().filter(func(piece: int) -> bool: return piece == PunyInterior.STAIRWELL)
-	return {"art": art, "walls": buildings.get("walls", {}).size(), "floor": buildings.get("floor", {}).size(), "stairs": stairs.size()}
+	var names: Array = room.get("pieces", []).map(func(piece: Dictionary) -> String: return piece["name"])
+	return {"shell": room.get("shell", "none"), "pieces": names.size(), "stairs": names.count("stairwell")}
 
 
 ## Outdoors, Shade's props stand where the web's did (PunyProps): what they
@@ -495,6 +416,8 @@ func room_drawn() -> Dictionary:
 func _plan_props() -> void:
 	var outdoor := PunyTerrain.is_outdoor(data.grid)
 	outdoor_props = KeptGround.props(data) if outdoor else {"props": [], "flat": {}, "drawn": {}}
+	if not frames.is_empty():
+		outdoor_props = HouseArt.unfenced(outdoor_props, frames)
 	data.covered = {}
 	for prop: Dictionary in outdoor_props["props"]:
 		if (prop["foot"] as Rect2).has_area():
@@ -520,7 +443,7 @@ func _plan_hamlet() -> void:
 	# Pixelheim's yards and square by its age (PIX-382), laid as a
 	# settlement's dressing is, with the townsfolk's wishes built (PIX-642).
 	var day := Gathering.day_of(GameState.world.steps)
-	var yards := Yards.plan(data, buildings["pieces"], GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day)) if data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day), GameState.holdings.festival_on()) if data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))
@@ -615,7 +538,6 @@ func building(root: Node, slices: Slicer) -> void:
 	_layers["ground"].build(self, slices)
 	slices.add("blockers_setup", _blockers_setup)
 	slices.add_each("blockers_rows", ceili(data.size.y / float(BLOCK)), _blocker_rows)
-	_layers["ruins"].build(self, slices)
 	slices.add("signs", func() -> void:
 		props = _build_props(data)
 		under.add_child(props)
@@ -659,9 +581,8 @@ func _setup(root: Node) -> void:
 	actors = stand
 
 
-func _ground_root(node: Node2D) -> void:
+func ground_root(node: Node2D) -> void:
 	ground = node
-	ground.modulate = data.tint
 	under.add_child(ground)
 
 
@@ -777,29 +698,21 @@ func draw_ground(windows: Array[Rect2i]) -> Node2D:
 				seen[cell] = true
 				var choice := Scatter.choice(data.grid, cell)
 				if _is_flat_decor(cell, choice):
-					root.add_child(_flat_decor(cell, choice))
+					var flat := Woods.sprite(choice)
+					flat.position = Vector2(cell * TILE) + Woods.foot(_plane(cell))
+					root.add_child(flat)
 	return root
 
 
-## Field decor drawn flat on the ground (the hero steps over it): not where
-## a prop stands, not what blocks, not in a forest.
-func _is_flat_decor(cell: Vector2i, choice: int) -> bool:
-	return choice >= 0 and not outdoor_props["drawn"].has(cell) and not solid_scatter.has(cell) \
-		and choice in Scatter.FLAT and data.grid[cell] != "forest"
-
-
-func _flat_decor(cell: Vector2i, choice: int) -> Sprite2D:
-	var h := absi(hash(cell))
-	var flat := Sprite2D.new()
-	flat.texture = PunyTerrain.sheet().tile_texture(choice)
-	flat.position = center(cell) + Vector2((h >> 12) % 7 - 3, (h >> 16) % 5 - 2)
-	flat.material = ground_tint
-	flat.add_to_group("decor")
-	return flat
+## Field decor low enough to step over: not where a prop stands, not what
+## blocks, nor what stands on a ridge.
+func _is_flat_decor(cell: Vector2i, choice: String) -> bool:
+	return choice != "" and not outdoor_props["drawn"].has(cell) and not solid_scatter.has(cell) \
+		and not Woods.is_tree(choice) and data.grid[cell] != "mountain"
 
 
 ## The dark under a room or a dungeon, on past the map's edges (DARK_PAD).
-static func _dark_beyond(data: MapData) -> ColorRect:
+static func dark_beyond(data: MapData) -> ColorRect:
 	var dark := ColorRect.new()
 	dark.color = DARK
 	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -813,7 +726,7 @@ static func _dark_beyond(data: MapData) -> ColorRect:
 ## invisible box gone once it's open ground.
 func reopen(cell: Vector2i) -> void:
 	if dungeon_objects != null and data.pieces.has(cell):
-		PunyDungeon.sheet().place(dungeon_objects, cell, int(data.pieces[cell]))
+		DungeonLayer.set_piece(self, cell)
 	if data.is_walkable(cell):
 		tile_layer.erase_cell(cell)
 
@@ -830,21 +743,24 @@ func sign_way_out(cell: Vector2i) -> void:
 
 
 ## Chests and terrain decor live in the y-sorted actors layer: units of the
-## drawing, in order - the camps, the town's ruins, the patches, the lit
+## drawing, in order - the houses, the camps, the town's fires, the patches, the lit
 ## windows and hearths, the chests, the props a handful at a time, the
 ## gates, then the field's decor a few rows at a time.
 func _decor_units(slices: Slicer) -> void:
+	slices.add_each("decor_houses", homes.size(), func(i: int) -> void: HouseArt.raise(self, homes[i]))
+	slices.add_each("decor_frames", frames.size(), func(i: int) -> void: HouseArt.lay(self, frames[i]))
+	if not rampart.is_empty():
+		slices.add("decor_rampart", func() -> void: Rampart.raise(self))
 	_layers["camps"].build(self, slices)
 	_layers["patches"].build(self, slices)
 	slices.add("decor_lights", _decor_lights)
 	slices.add("decor_shafts", _decor_shafts)
 	slices.add("decor_chests", _decor_chests)
 	_layers["props"].build(self, slices)
+	_layers["ruins"].build(self, slices)
 	_layers["gates"].build(self, slices)
 	_layers["settlements"].build(self, slices)
 	slices.add_each("decor_field", ceili(data.size.y / float(DECOR_ROWS)), _field_rows)
-	var ridge_spans := _ridge_spans()
-	slices.add_each("decor_ridge", ridge_spans.size(), func(i: int) -> void: _decor_ridge(ridge_spans[i]))
 	var crowned: Array[Vector2i] = kept.crowned if kept != null else ([] as Array[Vector2i])
 	slices.add_each("decor_rims", ceili(crowned.size() / float(RIM_SPAN)), func(i: int) -> void:
 		_decor_rims(crowned.slice(i * RIM_SPAN, (i + 1) * RIM_SPAN)))
@@ -852,52 +768,16 @@ func _decor_units(slices: Slicer) -> void:
 
 ## The field decor of DECOR_ROWS rows from the `i`-th band down.
 func _field_rows(i: int) -> void:
-	if i == 0:
-		woods = KeptGround.woods(data)
 	for y in range(i * DECOR_ROWS, mini((i + 1) * DECOR_ROWS, data.size.y)):
 		for x in data.size.x:
 			_add_field_decor(Vector2i(x, y))
 
 
-## Lit windows at night, smoke from every finished house (PIX-149). A
-## room's windows are in its walls. The village far off has its own.
+## A room's furniture and its lights; a house lights its own
+## (HouseArt.stand).
 func _decor_lights() -> void:
-	var built: Dictionary = buildings.get("walls", {}).merged(buildings["pieces"], true)
-	var room := buildings.has("floor")
-	for cell: Vector2i in built:
-		var tile: int = built[cell]
-		if room and PunyInterior.is_window(tile):
-			# The day comes in through a room's window and lies on the floor
-			# below it, slanting (PIX-311); its glass is full of the sky
-			# (_build_room).
-			var beam := Lights.daylight(Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
-			props.add_child(beam)
-			beams.append(beam)
-		elif tile == PunyTown.WINDOW:
-			_add_lit_window(cell, not skyline.is_empty())
-		elif PunyInterior.FIRE_TILES.has(tile):
-			# A hearth or a forge warms the room it's in, and embers rise off
-			# it (PIX-225).
-			var fire: Vector2 = Vector2(cell * TILE) + PunyInterior.FIRE_TILES[tile]
-			_add_hearth(fire, fire + Vector2(0, 2))
-			# Out, its mouth is cold too (PIX-543: Shade's tile keeps its
-			# embers), under the same patch every visit.
-			if untended():
-				var cold := Sprite2D.new()
-				cold.texture = PunyInterior.cold(tile)
-				cold.centered = false
-				cold.position = Vector2(cell * TILE)
-				props.add_child(cold)
-				cold_mouths.append(cold)
-		elif tile == PunyTown.DOOR and skyline.is_empty():
-			SettlementsLayer._add_chimney_smoke(self, cell)
-	# A room's candles and sconces burn at night, each warming the floor
-	# round it, the corners left dark (PIX-311).
-	for part: String in ["objects", "tops", "lifted"]:
-		var pieces: Dictionary = buildings.get(part, {})
-		for cell: Vector2i in pieces:
-			if PunyInterior.FLAMES.has(pieces[cell]):
-				_add_candle(Vector2(cell * TILE) + PunyInterior.FLAMES[pieces[cell]] - Vector2(0, 6 if part == "lifted" else 0))
+	if not room.is_empty():
+		RoomsLayer.furnish(self)
 	if not skyline.is_empty():
 		SettlementsLayer._add_village_life(self)
 
@@ -905,82 +785,42 @@ func _decor_lights() -> void:
 ## Whether nobody tends this room's fires (PIX-535): the hall on the Night
 ## of Ash, empty and its table bare (PIX-516), kept its hearth and candles
 ## burning. Out that night; the morning's hall is drawn anew, and they burn.
-## The one place that says so: RoomsLayer bares its table by it.
+## The one place that says so: RoomsLayer draws them cold by it.
 func untended() -> bool:
 	return data.id == "town_hall" and GameState.progression.prologue != Prologue.DONE
 
 
-## A hearth's or a forge's fire (PIX-225): its warmth on the room, its
-## light from `at`, embers rising off it at `embers_at`, and since PIX-402
-## a fire seen burning there (FireArt's lick, its foot on the embers).
-func _add_hearth(at: Vector2, embers_at: Vector2) -> void:
-	if untended():
-		return
+## A hearth's or a forge's fire (PIX-225): its light on the room from `at`,
+## and embers rising off it.
+func add_hearth(at: Vector2) -> void:
 	props.add_child(Lights.make(at, HEARTH_REACH, Lights.FIRE, Lights.HEARTH_ENERGY, true))
 	var embers := _still(Motes.make_embers())
-	embers.position = embers_at
+	embers.position = at
 	embers.z_index = 6
 	props.add_child(embers)
-	var size: Vector2i = FireArt.KINDS["lick"]
-	var flame := AnimatedSprite2D.new()
-	flame.sprite_frames = FireArt.frames("lick", 0)
-	flame.centered = false
-	flame.position = embers_at.floor()
-	flame.offset = Vector2(-(size.x / 2), -size.y)
-	flame.speed_scale = FireArt.pace({"cell": Vector2i(embers_at), "frame": 0}, GameState.settings.reduce_motion)
-	flame.material = Lights.unshaded()
-	# props' own order: over the fire's tile, under the actors standing at it.
-	props.add_child(flame)
-	flame.play()
 
 
-## A candle's or a sconce's flame at `at` (PIX-311): lit at night, a halo
-## round it and its light on the floor round it.
-func _add_candle(at: Vector2) -> void:
-	if untended():
-		return
-	var halo := _add_halo(at, CANDLE_HALO, CANDLE_HALO_PEAK)
-	var light := Lights.make(at + Vector2(0, TILE / 2.0), CANDLE_REACH, Lights.CANDLE, Lights.CANDLE_ENERGY, true)
+## A candle's or a sconce's flame at `at` (PIX-311), or a small fire's of
+## another `color`: lit at night, a halo round it and its light on the floor
+## round it.
+func add_candle(at: Vector2, color := Lights.CANDLE, reach := CANDLE_REACH) -> void:
+	var halo := add_halo(at, CANDLE_HALO, CANDLE_HALO_PEAK, HALO_TINT if color == Lights.CANDLE else color)
+	var light := Lights.make(at + Vector2(0, TILE / 2.0), reach, color, Lights.CANDLE_ENERGY, true)
 	props.add_child(light)
 	halo.set_meta("light", light)
 	flames.append(halo)
 
 
-## A window lit at night (PIX-311: it was a round orb on the wall): its own
-## glass lit amber (LampArt.panes), the dark untouched; and near, its light
-## thrown on the ground below it in the window's shape (Lights.spill). Far
-## off (the village from the Reach) the lit glass alone: its lamps light its
-## streets, and a light for every window crowded the ground's blocks.
-func _add_lit_window(cell: Vector2i, far: bool) -> void:
-	var glass := LampArt.panes()
-	if glass == null:
-		return
-	var pane := Sprite2D.new()
-	pane.texture = glass
-	pane.centered = false
-	pane.position = Vector2(cell * TILE)
-	pane.material = Lights.unshaded()
-	pane.add_to_group("decor")
-	props.add_child(pane)
-	night_glows.append(pane)
-	panes.append(pane)
-	if far:
-		return
-	var light := Lights.make(Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), WINDOW_SPILL, Lights.WINDOW, Lights.WINDOW_ENERGY, false, Lights.spill())
-	props.add_child(light)
-	pane.set_meta("light", light)
-
-
 ## The chests and the treasure on the ground, as they stand; and the old
 ## oak a find lies in the hollow of (its `mark`, PIX-604: no tree at the
-## wood's edge read as Odile's), there before the find and after it: the
-## woods' big round tree, its foot at the top of the find's cell, so the
-## find lies at its roots.
+## wood's edge read as Odile's), there before the find and after it: one of
+## the old giants, its foot at the top of the find's cell, so the find lies
+## at its roots.
 func _decor_chests() -> void:
 	chest_sprites = {}
 	for chest: Dictionary in Interactables.chests_on(data.id):
 		if chest.get("mark", "") == "oak":
-			add_wood({"sheet": Woods.SHEET, "rect": Rect2(Woods.BIG[0] * TILE, Vector2(2 * TILE, 2 * TILE)), "foot": Vector2(TILE / 2.0, 1), "own": true, "tall": true}, Vector2i(int(chest["x"]), int(chest["y"])))
+			add_wood(Woods.GIANT, Vector2(Vector2i(int(chest["x"]), int(chest["y"])) * TILE) + Vector2(TILE / 2.0, 1))
 	show_finds()
 
 
@@ -991,19 +831,22 @@ func show_finds() -> void:
 	for chest: Dictionary in Interactables.chests_on(data.id):
 		if chest_sprites.has(chest["id"]) or not Interactables.lies_out(chest, GameState.progression.quests):
 			continue
-		var texture := treasure_texture(chest, GameState.spoils.is_opened(chest))
-		if texture == null:
+		var opened := GameState.spoils.is_opened(chest)
+		if opened and chest["look"] != "chest":
 			continue
 		var cell := Vector2i(int(chest["x"]), int(chest["y"]))
 		if chest["look"] != "chest":
 			# A pouch on the road, herbs in the grass: picked up, the size
 			# of what lies about (PIX-286).
-			var lying := _quest_find(chest, cell) if chest.has("quest") else PatchesLayer.pickup(texture, cell)
+			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.find("forest_herb", cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "pouch"), cell, 1.0))
 			actors.add_child(lying)
 			chest_sprites[chest["id"]] = lying
 			continue
 		var sprite := Sprite2D.new()
-		sprite.texture = texture
+		sprite.set_meta("snow", PropsLayer.snowy(self, cell))
+		if data.style == "cave":
+			sprite.set_meta("of", DungeonArt.family(dressing["look"]))
+		show_chest(sprite, opened)
 		sprite.position = center(cell)
 		sprite.add_to_group("decor")
 		actors.add_child(sprite)
@@ -1027,318 +870,144 @@ func show_finds() -> void:
 func _add_field_decor(cell: Vector2i) -> void:
 	if bare.has(cell) or worked.has(cell) or clearing.has(cell):
 		return
-	var choice := Scatter.choice(data.grid, cell)
-	# Burnt rock grows dead trees, not pines; its boulders stay (PIX-308).
-	if kept != null and kept.burnt.has(cell) and choice != AshLand.BOULDER:
-		var snag := AshLand.snag(data.grid, cell)
-		if snag >= 0:
-			snags[cell] = snag
-			var h := absi(hash(cell))
-			var sprite := Sprite2D.new()
-			sprite.texture = AshArt.texture("snag_%d" % snag)
-			# Sorted by its foot, a pixel over its picture's bottom (still in its
-			# cell), as the woods are by theirs: sorted 6 px higher, the small
-			# trees in front of a wood's last row, dropped into its row, sorted
-			# after it and hid its top (PIX-691, the snowy woods come down to
-			# the snow's edge on the Reach's burnt rock).
-			sprite.position = center(cell) + Vector2((h >> 12) % 7 - 3, (h >> 16) % 5 - 2 + SNAG_FOOT)
-			sprite.offset = Vector2(0, -AshArt.SNAG_HEIGHT / 2.0 + 6 - SNAG_FOOT)
-			sprite.flip_h = (h >> 20) % 2 == 1
-			sprite.add_to_group("decor")
-			actors.add_child(sprite)
-			MapLayer.cast(self, sprite.position + Vector2(0, 6 - SNAG_FOOT), SNAG_SHADOW.x, SNAG_SHADOW.y)
+	if data.grid[cell] == Woods.FOREST:
+		var piece := _grown(cell, _kinds(cell))
+		if piece != "":
+			woods[cell] = piece
+			add_wood(piece, Vector2(cell * TILE) + Woods.foot(_plane(cell)))
 		return
-	if choice < 0:
+	var burns: bool = kept != null and kept.burnt.has(cell)
+	if data.grid[cell] == "mountain" and not burns and kept != null and kept.crowned_at(cell):
+		return
+	var choice := Scatter.choice(data.grid, cell)
+	# Burnt rock grows dead trees; its boulders stay (PIX-308).
+	if burns and choice not in Scatter.BOULDERS:
+		var dead := _grown(cell, Woods.BURNT)
+		if dead != "":
+			snags[cell] = dead
+			add_wood(dead, Vector2(cell * TILE) + Woods.foot(_plane(cell)))
+		return
+	if choice == "":
+		return
+	if data.grid[cell] == "mountain" and _snowy(cell):
+		choice = Woods.under_snow(choice)
+	elif burns:
+		choice = Woods.burnt(choice)
+	# No tree one walks through grows before what must be seen: a dead one
+	# stood over Brann's face in Blackiron. (What blocks keeps clear of it
+	# already, _solid_scatter.)
+	if Woods.is_tree(choice) and not solid_scatter.has(cell) and Woods.hides(choice, in_sight(cell)):
 		return
 	field[cell] = choice
 	if solid_scatter.has(cell):
 		_add_solid_decor(choice, cell)
-	elif _is_flat_decor(cell, choice):
-		ground.add_child(_flat_decor(cell, choice))
-	elif data.grid[cell] in WOODED:
-		# A tree on rock the forest crowns is the woods' two (_decor_rims,
-		# _decor_ridge, PIX-663: one alone left the crowns' pines round it).
-		if _crowned_tree(cell, choice):
-			return
-		# The woods in clumps, and the ridge's rim (Woods, PIX-309), worked
-		# out once a session (PIX-360).
-		if not woods.has(cell):
-			var pieces := Woods.pieces(data.grid[cell], cell, choice, Woods.look_at(data, cell), false, false, _edges(cell))
-			if ReachPlane.holds(data.id):
-				Woods.whiten(pieces, ReachPlane.origin(data.id) + cell)
-			woods[cell] = pieces
-		for piece: Dictionary in woods[cell]:
-			add_wood(piece, cell)
 	else:
-		_add_decor_sprite(PunyTerrain.SHEET, PunyTerrain.region(choice), cell, absi(hash(cell)))
-		(actors.get_child(-1) as CanvasItem).material = decor_sway if choice in Scatter.SWAYS else decor_still
+		# A field's wheat stands in rows, two a cell and half a clump apart as
+		# the farmland's is (Farmland), nothing else does.
+		var sown: bool = data.grid[cell] == "crops"
+		add_wood(choice, Vector2(cell * TILE) + (IN_ROWS if sown else Woods.foot(_plane(cell))))
+		if sown and data.grid.get(cell + Vector2i.LEFT, "") == "crops":
+			add_wood(Scatter.choice(data.grid, cell + Vector2i.LEFT), Vector2(cell * TILE) + IN_ROWS - Vector2.ONE * TILE / 2.0)
 
 
-## The cells of this drawing near each ridge between two maps (ReachPlane
-## .gaps) in _decor_ridge's units, RIDGE_SPAN of a row each: [the gap's
-## index, the row, its first column] (all at once it took up to 1.6 ms on
-## the desktop, a row with the pad's woods over the map beside 1.5: PIX-659's
-## review).
-func _ridge_spans() -> Array[Vector3i]:
-	var spans: Array[Vector3i] = []
-	if not ReachPlane.holds(data.id):
-		return spans
-	var gaps := ReachPlane.gaps()
-	for i in gaps.size():
-		var near := _ridge_near(gaps[i])
-		for y in range(near.position.y, near.end.y):
-			for x in range(near.position.x, near.end.x, RIDGE_SPAN):
-				spans.append(Vector3i(i, y, x))
-	return spans
-
-
-## The ridge `gap` in this map's cells.
-func _ridge_of(gap: Dictionary) -> Rect2i:
-	return Rect2i((gap["rect"] as Rect2i).position - ReachPlane.origin(data.id), (gap["rect"] as Rect2i).size)
-
-
-## The cells within RIDGE_WOODS of the ridge `gap` this map draws.
-func _ridge_near(gap: Dictionary) -> Rect2i:
-	return _ridge_of(gap).grow(RIDGE_WOODS).intersection(Rect2i(Vector2i.ZERO, data.size).grow(EDGE_PAD))
-
-
-## The woods' trees over the ridge between two maps (ReachPlane.gaps,
-## PIX-659) on `span` (_ridge_spans), each cell as the map it takes after
-## (ReachPlane.between), and over each map's rock on the line beside it and
-## its rock walled in by rock within RIDGE_WOODS cells of it. No map's own,
-## the ridge was drawn by the pads as rock under the forest's one pine, and
-## with each map's rim a block of it six rows deep east of the Ash's rim. A
-## forest's trees stand over the pines as Woods grows them, two a cell
-## (Woods.RIDGE, PIX-660), by the cell's place in the plane, in the look of
-## that map's edge; none on rock that burns as this map reads it, within a
-## tall crown's reach under a dead tree (NORTH, two rows) none taller than
-## its cell and right under it one alone (a tall one's crown hid its foot:
-## `_snag_at`; PIX-661: under all burnt rock, the line through the ridge
-## bent, most of its wood stood short, one a cell, and the crowns' pines
-## showed between them in columns, the green rock's lawn round them), nor
-## where the field stands something already. The cells of the map across
-## the ridge are this one's pad's (`woods_beside`): drawn here while that map
-## isn't, as it draws them, its field's pine or rock where it grows one (the
-## review: from inside Blackiron, with the Mirefen not drawn, they were the
-## pad's one pine in blocks), and hidden while it is (Neighbours).
-func _decor_ridge(span: Vector3i) -> void:
-	if kept == null:
-		return
-	var origin := ReachPlane.origin(data.id)
-	var gap: Dictionary = ReachPlane.gaps()[span.x]
-	var ridge := _ridge_of(gap)
-	# The cells beside it, its ends' and its sides' (no corner).
-	var ends := ridge.grow_individual(1, 0, 1, 0)
-	var sides := ridge.grow_individual(0, 1, 0, 1)
-	for x in range(span.z, mini(span.z + RIDGE_SPAN, _ridge_near(gap).end.x)):
-		var cell := Vector2i(x, span.y)
-		# Whose cell it is, and its cell there it takes after: on the ridge
-		# the edge straight across, else its own.
-		var at := ReachPlane.between(origin + cell) if ridge.has_point(cell) else ReachPlane.at(origin + cell)
-		if at.is_empty():
-			continue
-		var map_id: String = at["map"]
-		var there: Vector2i = at["cell"]
-		# Another map's cells only across the ridge from this one (the
-		# Reach's pad stands in for neither, nor theirs for it): each cell
-		# has one stand-in, not two where three maps meet.
-		if map_id != data.id and not (data.id in gap["maps"] and map_id in gap["maps"]):
-			continue
-		if not ridge.has_point(cell):
-			var tile: String = data.grid[cell] if map_id == data.id else MapData.tile_by_id(map_id, there)
-			if tile != "mountain" or not (ends.has_point(cell) or sides.has_point(cell) or _walled_in(cell, origin)):
-				continue
-		var clear := _kept_clear(cell)
-		if kept.burnt_read.has(cell) or (field.has(cell) and not clear and not _crowned_tree(cell, int(field[cell]))) or (bare.has(cell) and not clear):
-			continue
-		var look := Woods.look_at(data, there) if map_id == data.id else Woods.look_by_id(map_id, there)
-		var under := NORTH.filter(func(step: Vector2i) -> bool: return _snag_at(cell + step, origin))
-		var right_under := under.any(func(step: Vector2i) -> bool: return step.y == -1)
-		# Where that map's field grows a pine or a rock on its rock, it
-		# stands that (_add_field_decor), not the ridge's: a tree of the
-		# ridge's popped into it as that map was drawn (PIX-660).
-		var grown := _field_by_id(map_id, there) if map_id != data.id and not ridge.has_point(cell) else -1
-		grown = -1 if _crowned_tree(cell, grown) else grown
-		var thicket := Woods.over_crowns(look)
-		var pieces := Woods.pieces("mountain", there, grown, look, false, false, _edges(cell)) if grown >= 0 \
-			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), thicket, not under.is_empty(), right_under, _edges(cell))
-		if clear:
-			pieces = _clear_cover(cell, thicket, not under.is_empty(), field.get(cell, -1) == AshLand.BOULDER)
-		elif grown == AshLand.BOULDER and kept.crowned_at(cell):
-			# That map's rock on its crowns, as it draws it (_decor_rims).
-			pieces.append_array(_clear_cover(cell, thicket, not under.is_empty(), true))
-		Woods.whiten(pieces, origin + cell)
-		if map_id == data.id:
-			ridge_woods[cell] = pieces
-		else:
-			(woods_beside.get_or_add(map_id, {}) as Dictionary)[cell] = pieces
-		for piece: Dictionary in pieces:
-			add_wood(piece, cell, "" if map_id == data.id else map_id)
-
-
-## The woods over the rest of the rock the forest crowns (KeptGround
-## .crowned), on the map and past its edges, RIM_SPAN of them a unit
-## (PIX-663): away from the ridge
-## between two maps (_decor_ridge's) every rim and the ground past a map's
-## edge were the crowns' one pine in a ruled grid, the Frostgate's west edge
-## a block of it the screen's height. Two trees a cell as on the ridge
-## (Woods.RIDGE), by the cell's place in the plane, in the look of the map
-## it lies in (off the plane, of this map's edge carried on), within a tall
-## crown's reach of a dead tree short, and right under it one (NORTH), with
-## a bush in front where none is taller than its cell (the crowns showed
-## between them), small ones in front where its wood ends (_edges), on the
-## field's tree too (_crowned_tree: alone it left the crowns' pines round
-## it); low over a gate's flank and behind the field's rock (_kept_clear).
-## The crowns are drawn only where no rock burns, so none stands on burnt
-## rock. Past the edge on the plane,
-## the ridge round the maps is this drawing's own wherever its crowns are, in
-## the look of the nearest map's edge (ReachPlane.nearest), so two maps
-## drawn together stand the same trees on the cells both crown, and their
-## shadows are the nearest's, cast for it here while it isn't drawn: as
-## stand-ins, hidden while that map was shown, they
-## left its crowns bare where the two read the burn apart (west of the
-## Frostgate the Reach reads its corner burnt). Another map's cells this one
-## stands in for (`woods_beside`, as that map draws them: its field's rock
-## where it grows one) only when it is the map nearest after it, so where
-## three meet no cell has two.
+## The woods over the rock the forest crowns (KeptGround.crowned), on the
+## map and past its edges, RIM_SPAN cells of them a unit (PIX-663): composed
+## as the forests are (Woods.grows), by the cell's place in the plane, so two
+## maps drawn together stand the same trees on the cells both crown. The
+## ridge round the maps is this drawing's own wherever its crowns are, its
+## shadows the nearest map's, cast for it here while it isn't drawn. Another
+## map's cells this one stands in for (`woods_beside`) only when it is the
+## map nearest after it, so where three meet no cell has two; hidden while
+## that map is drawn (Neighbours).
 func _decor_rims(cells: Array[Vector2i]) -> void:
 	var plane := ReachPlane.holds(data.id)
-	var origin := ReachPlane.origin(data.id) if plane else Vector2i.ZERO
 	for cell: Vector2i in cells:
+		var piece := _grown(cell, _kinds(cell))
+		if piece == "":
+			continue
 		var map_id := data.id
-		var there := cell
-		var looked := data.id
-		var ridge := false
+		var nearest := ""
 		if plane:
-			var at := ReachPlane.at(origin + cell)
-			if _ridge_draws(cell, at):
-				continue
-			ridge = at.is_empty()
-			if ridge:
-				looked = ReachPlane.nearest(origin + cell)
+			var at := ReachPlane.at(_plane(cell))
+			if at.is_empty():
+				nearest = ReachPlane.nearest(_plane(cell))
 			elif at["map"] != data.id:
 				map_id = at["map"]
-				looked = map_id
-				if ReachPlane.nearest(origin + cell, map_id) != data.id:
+				if ReachPlane.nearest(_plane(cell), map_id) != data.id:
 					continue
-			there = origin + cell - ReachPlane.origin(looked)
-		var inside := there.clamp(Vector2i.ZERO, (ReachPlane.size_of(looked) if looked != data.id else data.size) - Vector2i.ONE)
-		var look := Woods.look_at(data, inside) if looked == data.id else Woods.look_by_id(looked, inside)
-		# On the ridge the woods are snowy as far as the snow lies, as the
-		# ridge's tile past the pad is (PunyTerrain.snows_at, PIX-664).
-		if ridge and PunyTerrain.snows_at(origin + cell):
-			look = Woods.SNOWY
-		elif ridge and look == Woods.SNOWY:
-			look = Seam.RIDGE_LOOK
-		# Where a region tones its pines and its look is Shade's free trees
-		# (the mountain road's ash), the Medieval Age's in their place take
-		# its tone as his did (PIX-686), a pine wood as his were (PIX-691).
-		var toned := look == "" and kept.crowns_toned
-		look = Woods.over_crowns(look, toned)
-		var under := NORTH.filter(func(step: Vector2i) -> bool: return _snag_at(cell + step, origin))
-		var right_under := under.any(func(step: Vector2i) -> bool: return step.y == -1)
-		var grown := AshLand.BOULDER if map_id != data.id and _field_by_id(map_id, there) == AshLand.BOULDER else -1
-		var pieces := Woods.pieces("mountain", there, grown, look, false, false, _edges(cell)) if grown >= 0 \
-			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), look, not under.is_empty(), right_under, _edges(cell))
-		if _kept_clear(cell):
-			pieces = _clear_cover(cell, look, not under.is_empty(), field.get(cell, -1) == AshLand.BOULDER)
-		elif grown >= 0:
-			# Another map's rock on its crowns, as it draws it: the cover too.
-			pieces.append_array(_clear_cover(cell, look, not under.is_empty(), true))
-		if plane:
-			Woods.whiten(pieces, origin + cell)
-		if toned:
-			for piece: Dictionary in pieces:
-				piece["toned"] = true
 		if map_id == data.id:
-			rim_woods[cell] = pieces
+			rim_woods[cell] = piece
 		else:
-			(woods_beside.get_or_add(map_id, {}) as Dictionary)[cell] = pieces
-		for piece: Dictionary in pieces:
-			add_wood(piece, cell, "" if map_id == data.id else map_id, looked if ridge and looked != data.id else "", true)
+			(woods_beside.get_or_add(map_id, {}) as Dictionary)[cell] = piece
+		add_wood(piece, Vector2(cell * TILE) + Woods.foot(_plane(cell)), "" if map_id == data.id else map_id, "" if nearest == data.id else nearest, true)
 
 
-## Whether the crowns at `cell` are kept clear of trees: what stands on it
-## (a gate's flanks: `bare`) or the field's rock (PIX-663's review: their
-## pines showed round them, six in a grid by the mountain's gate).
-func _kept_clear(cell: Vector2i) -> bool:
-	return (bare.has(cell) or field.get(cell, -1) == AshLand.BOULDER) and kept.crowned_at(cell)
+## The kinds of the wood at `cell`, the map's or past its edges: the forest's
+## own there, or the ridge's.
+func _kinds(cell: Vector2i) -> Dictionary:
+	if _snowy(cell):
+		return Woods.SNOWY
+	var region: String = data.regions.get(cell.clamp(Vector2i.ZERO, data.size - Vector2i.ONE), "")
+	if not data.grid.has(cell) and ReachPlane.holds(data.id):
+		var there := ReachPlane.at(_plane(cell))
+		region = "" if there.is_empty() else MapData.region_by_id(there["map"], there["cell"])
+	if _lies(cell) == Woods.FOREST:
+		return Woods.of_region(region)
+	return Woods.HIGH if region == Woods.HIGH_REGION or Woods.BELOW_SNOW.any(func(step: Vector2i) -> bool: return _snowy(cell + step)) else Woods.RIDGE
 
 
-## What stands over the crowns at `cell` kept clear (_kept_clear), or under
-## the field's rock (`rock`: another map's too, stood in): low and wide
-## (Woods.cover, picked by its place in the plane so two drawings stand the
-## same), behind what stands there a pixel higher, behind a rock ROCK_LIFT,
-## with the small tree where its wood ends west or east (Woods.edge_trees:
-## the rock covers its cell, not the crowns' pines past it; not those in
-## front of it on a last row, which hid it; nor by what stands on a gate's
-## flank, a tower's torch, PIX-590); none by a dead tree (`short`: it would
-## reach its foot).
-func _clear_cover(cell: Vector2i, look: String, short: bool, rock: bool) -> Array[Dictionary]:
-	var at := ReachPlane.origin(data.id) + cell if ReachPlane.holds(data.id) else cell
-	if short:
-		return [] as Array[Dictionary]
-	if not rock:
-		return Woods.cover(at, look, 1)
-	var out := Woods.cover(at, look, ROCK_LIFT)
-	out.append_array(Woods.edge_trees(at, look, Woods.ridge_choice(at), _edges(cell) & ~Woods.SOUTH))
-	return out
+## What the woods grow at `cell`, of the kinds in `kinds` (Woods.grows): the
+## wood runs on over the forest and the rock it crowns alike, a burnt one
+## over the burnt rock, and past what this drawing knows.
+func _grown(cell: Vector2i, kinds: Dictionary) -> String:
+	var far := not _wooded(cell)
+	var runs_on := (func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step)) if kinds == Woods.BURNT \
+		else (func(step: Vector2i) -> bool: return _wooded(cell + step, far))
+	var over := func(step: Vector2i) -> bool: return _wooded(cell + step, far) or _lies(cell + step) in OVERGROWN
+	var wet := func() -> bool: return WET.any(func(step: Vector2i) -> bool: return _lies(cell + step) == "water")
+	return Woods.grows(_plane(cell), kinds, runs_on, over, in_sight(cell), wet)
 
 
-## Whether the field's `choice` at `cell` is a tree on rock the forest crowns:
-## the woods' to stand, two a cell, as on the ridge.
-func _crowned_tree(cell: Vector2i, choice: int) -> bool:
-	return choice >= 0 and choice != AshLand.BOULDER and kept != null and kept.crowned_at(cell)
+## Whether something lies that many cells from `cell` that no tree may hide
+## (`bare`, a clearing, a field, today's patches).
+func in_sight(cell: Vector2i) -> Callable:
+	return func(step: Vector2i) -> bool: return bare.has(cell + step) or clearing.has(cell + step) or worked.has(cell + step) or patches.has(cell + step)
 
 
-## Where the wood the crowns cover ends at `cell` (Woods.pieces' `edges`):
-## its last row, the cell south of it bare of them (two small trees in
-## front), its last column west or east (one toward its side: PIX-663's
-## review, a column of the crowns' pines the wood's height at either side).
-## So is a crowned cell whose neighbour there lies on another map of the
-## plane: that map draws its own crowns there by its own read of the burn
-## (PIX-663's review: the Frostgate crowns the Reach's row 0 the Reach burns,
-## and with both drawn its last row's pines stood bare under its trunks);
-## where its crowns do go on, the trees are lost among its own. Not a side
-## a dead tree stands on: the small one would stand in front of its foot.
-func _edges(cell: Vector2i) -> int:
-	if kept == null or not kept.crowned_at(cell):
-		return 0
-	var plane := ReachPlane.holds(data.id)
-	var origin := ReachPlane.origin(data.id) if plane else Vector2i.ZERO
-	var map_id: String = ReachPlane.at(origin + cell).get("map", "") if plane else ""
-	var out := 0
-	for side: int in SIDES:
-		var step: Vector2i = SIDES[side]
-		if side != Woods.SOUTH and _snag_at(cell + step, origin):
-			continue
-		if not kept.crowned_at(cell + step):
-			out |= side
-		elif plane:
-			var there := ReachPlane.at(origin + cell + step)
-			if not there.is_empty() and there["map"] != map_id:
-				out |= side
-	return out
+## Whether a wood covers `cell`, the map's or past its edges: there as the
+## map that lies there reads it, `far` with the woods that come in over that
+## map's open ground while it isn't drawn (KeptGround._wooded_past).
+func _wooded(cell: Vector2i, far := false) -> bool:
+	if _lies(cell) == Woods.FOREST:
+		return true
+	if kept == null:
+		return false
+	if not data.grid.has(cell) and ReachPlane.holds(data.id) and (not far or kept.past(cell)):
+		return KeptGround.crowns_on(_plane(cell)) and not kept.burnt_read.has(cell)
+	return kept.crowned_at(cell) or kept.past(cell)
 
 
-## Whether _decor_ridge stands the woods at `cell` (the map there in the
-## plane: `at`): on a ridge between two maps (theirs alone to draw), or
-## within RIDGE_WOODS of it on this map's rock or the map's across it (the
-## far woods over another map's open ground are the rims', PIX-685).
-func _ridge_draws(cell: Vector2i, at: Dictionary) -> bool:
-	for gap: Dictionary in ReachPlane.gaps():
-		if _ridge_of(gap).has_point(cell):
-			return true
-		if not _ridge_near(gap).has_point(cell):
-			continue
-		if not at.is_empty() and (at["map"] == data.id or (data.id in gap["maps"] and at["map"] in gap["maps"])) \
-				and MapData.tile_by_id(at["map"], at["cell"]) == "mountain":
-			return true
-	return false
+## What lies at `cell`, the map's or past its edges (rock off the plane).
+func _lies(cell: Vector2i) -> String:
+	if data.grid.has(cell):
+		return data.grid[cell]
+	return ReachPlane.tile(_plane(cell)) if ReachPlane.holds(data.id) else "mountain"
+
+
+## Whether the snow lies on `cell`, the map's or past its edges.
+func _snowy(cell: Vector2i) -> bool:
+	if not ReachPlane.holds(data.id):
+		return data.id in PunyTerrain.SNOWFIELDS
+	return ReachPlane.at(_plane(cell)).get("map", "") in PunyTerrain.SNOWFIELDS or PunyTerrain.snows_at(_plane(cell))
+
+
+## `cell`'s place in the plane (its own off it).
+func _plane(cell: Vector2i) -> Vector2i:
+	return ReachPlane.origin(data.id) + cell if ReachPlane.holds(data.id) else cell
 
 
 ## Shows the woods this drawing stands over each map past its edges
-## (_decor_ridge) but for the maps of `shown`, which draw their own
+## (_decor_rims) but for the maps of `shown`, which draw their own
 ## (Neighbours: a map drawn beside it, or the one it's drawn beside).
 func show_beside(shown: Array) -> void:
 	for id: String in beside_nodes:
@@ -1359,69 +1028,19 @@ func stood() -> Array[Node]:
 	return all
 
 
-## What the field grows on map `map_id`'s rock at `cell` as its file has it
-## (Scatter.choice), -1 for none.
-static func _field_by_id(map_id: String, cell: Vector2i) -> int:
-	return Scatter.choice(_round_by_id(map_id, cell), cell)
-
-
-## Map `map_id`'s cells two round `cell` as its file has them: what Scatter
-## reads of a ridge's rim.
-static func _round_by_id(map_id: String, cell: Vector2i) -> Dictionary:
-	var grid := {}
-	for y in range(-2, 3):
-		for x in range(absi(y) - 2, 3 - absi(y)):
-			var tile := MapData.tile_by_id(map_id, cell + Vector2i(x, y))
-			if tile != "":
-				grid[cell + Vector2i(x, y)] = tile
-	return grid
-
-
-## Whether a dead tree stands at `cell`: this map's own (`snags`), or past
-## its edges the one the map there grows on its rock that burns as this map
-## reads it (AshLand.snag; where that map keeps the cell bare it stands
-## none, and the tree here stays short all the same). The ridge grows none.
-func _snag_at(cell: Vector2i, origin: Vector2i) -> bool:
-	if data.grid.has(cell):
-		return snags.has(cell)
-	if not kept.burnt_read.has(cell):
-		return false
-	if not snags_past.has(cell):
-		var at := ReachPlane.at(origin + cell)
-		snags_past[cell] = not at.is_empty() and AshLand.snag(_round_by_id(at["map"], at["cell"]), at["cell"]) >= 0
-	return snags_past[cell]
-
-
-## Whether this map's `cell` and its four neighbours are all rock, past its
-## edges as the plane (origin `origin`) lies: rock under the forest's crown.
-func _walled_in(cell: Vector2i, origin: Vector2i) -> bool:
-	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-		var near := cell + step
-		if (data.grid[near] if data.grid.has(near) else ReachPlane.tile(origin + near)) != ReachPlane.RIDGE:
-			return false
-	return true
-
-
-## A tree, a bush or a rock of the woods (Woods.pieces), its foot where the
-## piece says in `cell`, among the actors: leaning in the wind on its own
-## beat, in its own colours when it's the Medieval Age's (the region's tone
-## would grey its greens and whiten its snow's blue away). `beside`: the map
-## past this one's edges it stands in for (_decor_ridge), "" for its own;
+## `piece` of what grows (Woods.sprite) standing at `foot` among the actors.
+## `beside`: the map past this one's edges it stands in for, "" for its own;
 ## `shade_beside`: the map its shadow is cast for though it stands for this
 ## one, hidden while that map is drawn (the nearest of two standing the same
 ## trees on the ridge round them, _decor_rims: that map casts it then).
-func add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := "", rim := false) -> void:
-	var rect: Rect2 = piece["rect"]
-	var sprite := Sprite2D.new()
-	sprite.texture = _cut(piece["sheet"], rect)
-	sprite.position = Vector2(cell * TILE) + piece["foot"]
-	sprite.offset = Vector2(0, -rect.size.y / 2.0)
-	sprite.material = woods_sway if piece["own"] and not piece.get("toned", false) else decor_sway
+func add_wood(piece: String, foot: Vector2, beside := "", shade_beside := "", rim := false) -> void:
+	var sprite := Woods.sprite(piece)
+	sprite.position = foot
 	sprite.add_to_group("decor")
-	# A tree or a rock blocks the lantern's light, however small its
-	# picture (PIX-490, NightShadowsLayer).
-	if piece.get("tall", false):
-		sprite.set_meta("tall", true)
+	# A tree blocks the lantern's light by its trunk (PIX-490,
+	# NightShadowsLayer).
+	if Woods.is_tree(piece):
+		sprite.set_meta("trunk", Woods.TRUNK)
 	# A rim's wood: no foot of its own where its rock or the map's edge
 	# stands (NightShadowsLayer._foot); in its row, hidden off the screen
 	# (RimWoods, PIX-673).
@@ -1431,20 +1050,17 @@ func add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := "
 			rim_rows = RimWoods.new()
 			rim_rows.add_to_group("decor")
 			actors.add_child(rim_rows)
-		rim_rows.stand(sprite, cell, not NightShadowsLayer.footless(self, sprite.position, rect.size, piece.get("tall", false)))
+		rim_rows.stand(sprite, Vector2i((foot / TILE).floor()), Woods.is_tree(piece) and not NightShadowsLayer.footless(self, foot))
 	else:
 		actors.add_child(sprite)
 	if beside != "":
 		(beside_nodes.get_or_add(beside, []) as Array).append(sprite)
-	# The Medieval Age's trees and bushes have no shadow drawn under them;
-	# Shade's free ones do (PIX-449).
-	if not piece["own"]:
-		return
+	var size := Woods.size(piece) * CROWN_SHADOW
 	var cast_for := beside if beside != "" else shade_beside
 	if cast_for == "":
-		MapLayer.cast(self, sprite.position, rect.size.x * CROWN_SHADOW.x, rect.size.y * CROWN_SHADOW.y)
+		MapLayer.cast(self, foot, size.x, size.y)
 	else:
-		(beside_casters.get_or_add(cast_for, []) as Array).append(Vector4(sprite.position.x, sprite.position.y, rect.size.x * CROWN_SHADOW.x, rect.size.y * CROWN_SHADOW.y))
+		(beside_casters.get_or_add(cast_for, []) as Array).append(Vector4(foot.x, foot.y, size.x, size.y))
 
 
 ## The sun through the canopy's edge into the Deepwood's glades by day
@@ -1489,8 +1105,9 @@ func _bare_cells() -> Dictionary:
 		if chest.get("mark", "") == "oak":
 			cells.append(at + Vector2i.UP)
 		# A find in a clearing has no crown over it, as a camp's fire hasn't
-		# (Tomas's basket, in the thick of the Deepwood).
-		for side: Vector2i in CampsLayer.CLEARING if chest.get("clearing", false) else []:
+		# (Tomas's basket, in the thick of the Deepwood), nor any chest a
+		# crown before it.
+		for side: Vector2i in CampsLayer.CLEARING if chest.get("clearing", false) else [Vector2i.DOWN]:
 			cells.append(at + side)
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
@@ -1576,6 +1193,7 @@ func lamps_out() -> void:
 			if is_instance_valid(glow.get_meta("light")):
 				(glow.get_meta("light") as Node).free()
 			glow.remove_meta("light")
+	_hold_dark(true)
 
 
 ## The street lamps as a story's scene has them (Cutscene's "lamps"): the
@@ -1591,6 +1209,17 @@ func light_lamps(lit: int, from := Vector2i.ZERO) -> void:
 		near[i]["out"] = i >= lit
 		near[i]["flame"].visible = i < lit
 		_show(near[i]["glow"], i < lit)
+	_hold_dark(lit < near.size())
+
+
+## The garlands' lanterns and the candles out with the street lamps, or free
+## to burn again at set_night's next second. A tent stays lit: on the Night of
+## Bells Iva's shows the hero where to be healed.
+func _hold_dark(dark: bool) -> void:
+	for glow in hut_glows:
+		if is_instance_valid(glow) and glow.has_meta("candle"):
+			glow.set_meta("dark", dark)
+			glow.visible = glow.visible and not dark
 
 
 ## The fire on ruin `ruin`, if it still burns, put out (CampsLayer).
@@ -1611,7 +1240,7 @@ const HALO_TINT := Color(1.0, 0.72, 0.38)
 ## A soft halo round a small flame (PIX-311): smooth to nothing at its rim,
 ## not a disc of steps, added onto the night and shown only then; the glow
 ## pass blooms the flame itself.
-func _add_halo(at: Vector2, radius: int, peak: float, tint := HALO_TINT) -> Sprite2D:
+func add_halo(at: Vector2, radius: int, peak: float, tint := HALO_TINT) -> Sprite2D:
 	var key := "%d:%f:%s" % [radius, peak, tint.to_html()]
 	if not _halo_textures.has(key):
 		var size := radius * 2
@@ -1699,17 +1328,16 @@ func pitch_tent(cell: Vector2i) -> void:
 
 ## A bush, stump or tree that blocks: on its cell's centre (no jitter, so the
 ## body sits under it), sorted and stopped at its foot.
-func _add_solid_decor(choice: int, cell: Vector2i) -> void:
+func _add_solid_decor(choice: String, cell: Vector2i) -> void:
 	var foot := Scatter.foot(choice)
 	var root := Node2D.new()
 	root.position = Vector2(cell * TILE) + Vector2(0, foot.end.y)
 	root.add_to_group("decor")
-	var sprite := Sprite2D.new()
-	sprite.texture = PunyTerrain.sheet().tile_texture(choice)
-	sprite.centered = false
-	sprite.position = Vector2(0, -foot.end.y)
-	sprite.material = decor_sway if choice in Scatter.SWAYS else decor_still
+	var sprite := Woods.sprite(choice)
+	sprite.position = Vector2(foot.get_center().x, 0)
 	root.add_child(sprite)
+	var size := Woods.size(choice) * CROWN_SHADOW
+	MapLayer.cast(self, root.position + sprite.position, size.x, size.y)
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -1725,11 +1353,11 @@ func _add_solid_decor(choice: int, cell: Vector2i) -> void:
 
 ## A find a quest sends the hero to (PIX-604: Odile's letter, Ola's comb
 ## and Pike's jar each lay as the road's small brown pouch, among the stumps
-## and pebbles): the thing itself, its icon at full size, under the burnt
+## and pebbles): the thing itself (PatchesLayer.find), under the burnt
 ## steads' glint (AshRuins, PIX-457: lit day and night), and a jarred wisp
 ## (its `mark`) in the fen's wisps' halo and light.
 func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
-	var lying := PatchesLayer.pickup(ItemIcons.texture(String(chest["loot"]["itemId"])), cell, 1.0)
+	var lying := PatchesLayer.find(chest["loot"]["itemId"], cell)
 	var glint := AnimatedSprite2D.new()
 	glint.sprite_frames = AshRuins.glint_frames()
 	glint.centered = false
@@ -1746,43 +1374,19 @@ func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
 	return lying
 
 
-## A chest or ground treasure as it stands: Shade's chest, pouch or herbs
-## (PunyProps). Null when it's gone.
-static func treasure_texture(chest: Dictionary, opened: bool) -> Texture2D:
-	var tile := PunyProps.treasure_tile(chest["look"], opened)
-	return PunyProps.texture(tile) if tile >= 0 else null
+## `sprite`, in the middle of its cell, drawn as a chest shut or open, its
+## foot on the cell's: the lid stands up over it, so an open one is taller. A
+## dungeon's is of its own make (its `of`: DungeonArt's sheets).
+static func show_chest(sprite: Sprite2D, opened: bool) -> void:
+	var of := String(sprite.get_meta("of", "things"))
+	var art := "chest_open" if opened else ("chest_snow" if sprite.get_meta("snow", false) else "chest")
+	sprite.texture = WorldArt.texture(of, art)
+	sprite.centered = false
+	sprite.offset = Vector2(0, TILE / 2.0) - WorldArt.foot(of, art)
 
 
-func _add_decor_sprite(texture_path: String, region: Rect2, cell: Vector2i, h: int) -> void:
-	var sprite := Sprite2D.new()
-	sprite.texture = _cut(texture_path, region)
-	# Feet on the ground with a little organic jitter.
-	sprite.position = center(cell) + Vector2((h >> 12) % 7 - 3, (h >> 16) % 5 - 2)
-	sprite.offset = Vector2(0, -region.size.y / 2 + 6)
-	sprite.add_to_group("decor")
-	actors.add_child(sprite)
-
-
-## A piece of a sheet, cut once a session and shared by every sprite that
-## shows it (PIX-269): a field's hundreds of trees and bushes are a dozen
-## pieces, not a resource made (and freed again) for each one at every
-## visit.
-static var _cuts := {}
-
-
-static func _cut(texture_path: String, region: Rect2) -> AtlasTexture:
-	var key := "%s@%s" % [texture_path, region]
-	if not _cuts.has(key):
-		var atlas := AtlasTexture.new()
-		atlas.atlas = load(texture_path)
-		atlas.region = region
-		_cuts[key] = atlas
-	return _cuts[key]
-
-
-## Door signs float above the world, outside the y-sort: Shade's hanging
-## boards (ShopSign), the place's name rising as the hero walks up. They are
-## the paid pack's; without it the doors stand bare.
+## What each signed door says as the hero walks up: the place's name and who
+## keeps it. Its board hangs on its house once that stands (HouseArt.raise).
 func _build_props(data: MapData) -> Node2D:
 	var root := Node2D.new()
 	door_signs = []
@@ -1792,10 +1396,8 @@ func _build_props(data: MapData) -> Node2D:
 	for sign_def: Dictionary in ShopSign.standing(Interactables.signs_on(data.id, GameState.household.owns_house()), ruins):
 		var door := Vector2i(int(sign_def["x"]), int(sign_def["y"]))
 		var target: Dictionary = data.portals.get(door, {})
-		var board := ShopSign.build(sign_def["label"], door)
-		root.add_child(board)
 		var told := ShopSign.about(sign_def["label"], String(target.get("mapId", "")), GameState.household.owns_house())
-		door_signs.append({"door": door, "name": told["name"], "about": told["about"], "node": board})
+		door_signs.append({"door": door, "name": told["name"], "about": told["about"], "label": sign_def["label"], "node": null})
 	return root
 
 
@@ -1806,13 +1408,10 @@ func _build_props(data: MapData) -> Node2D:
 ## layer, then a band of rows a unit (a band of its physics quadrants).
 func _blockers_setup() -> void:
 	tile_layer = tile_layer_of(_blockers())
-	# The ruins' stone is floor (Lights.FLOOR): a shadow lies on it.
-	tile_layer.light_mask |= Lights.FLOOR
 	under.add_child(tile_layer)
 
 
 func _blocker_rows(i: int) -> void:
-	var ruins := PunyTerrain.is_outdoor(data.grid)
 	# The gatehouse's towers block a cell above the wall too (PIX-248).
 	var towers: Array = rampart.get("covers", [])
 	for y in range(i * BLOCK, mini((i + 1) * BLOCK, data.size.y)):
@@ -1822,28 +1421,15 @@ func _blocker_rows(i: int) -> void:
 				continue
 			var tile: String = data.grid[cell]
 			var prop: bool = outdoor_props["drawn"].has(cell)
-			if ruins and (tile == "floor" or (prop and [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].any(
-				func(step: Vector2i) -> bool: return data.grid.get(cell + step, "") == "floor"
-			))):
-				# Plain stone with the odd worn slab, as a dungeon's floor
-				# (PIX-381).
-				var slab := PunyDungeon.floor_tile(cell)
-				tile_layer.set_cell(cell, STONE_SOURCE, Vector2i(slab % PunyDungeon.COLUMNS, slab / PunyDungeon.COLUMNS) - STONE_BLOCK.position)
-				continue
 			if (not prop and not WorldTiles.is_walkable(tile)) or cell in towers:
-				tile_layer.set_cell(cell, BLOCKER_SOURCE, Vector2i.ZERO)
+				tile_layer.set_cell(cell, 0, Vector2i.ZERO)
 	if sliced:
 		tile_layer.update_internals()
 
 
-## The blockers' tileset, made once a session: the ruins' stone, and an
-## invisible tile with a box the size of its cell.
+## The blockers' tileset, made once a session: an invisible tile with a box the
+## size of its cell.
 static var _blocker_set: TileSet
-const STONE_SOURCE := 0
-const BLOCKER_SOURCE := 1
-## The block of Shade's dungeon sheet the ruins' floor slabs come from
-## (PunyDungeon.FLOORS), in tiles.
-const STONE_BLOCK := Rect2i(4, 0, 4, 4)
 
 
 static func _blockers() -> TileSet:
@@ -1855,19 +1441,11 @@ static func _blockers() -> TileSet:
 	var box := PackedVector2Array([
 		Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8),
 	])
-	var stone := TileSetAtlasSource.new()
-	var sheet: Image = (load(PunyDungeon.SHEET) as Texture2D).get_image()
-	stone.texture = ImageTexture.create_from_image(sheet.get_region(Rect2i(STONE_BLOCK.position * TILE, STONE_BLOCK.size * TILE)))
-	stone.texture_region_size = Vector2i(TILE, TILE)
-	for y in STONE_BLOCK.size.y:
-		for x in STONE_BLOCK.size.x:
-			stone.create_tile(Vector2i(x, y))
-	tileset.add_source(stone, STONE_SOURCE)
 	var blocker := TileSetAtlasSource.new()
 	blocker.texture = ImageTexture.create_from_image(Image.create(TILE, TILE, false, Image.FORMAT_RGBA8))
 	blocker.texture_region_size = Vector2i(TILE, TILE)
 	blocker.create_tile(Vector2i.ZERO)
-	tileset.add_source(blocker, BLOCKER_SOURCE)
+	tileset.add_source(blocker)
 	var blocker_tile := blocker.get_tile_data(Vector2i.ZERO, 0)
 	blocker_tile.add_collision_polygon(0)
 	blocker_tile.set_collision_polygon_points(0, 0, box)
@@ -1890,11 +1468,11 @@ func _add_set_pieces(data: MapData) -> void:
 
 ## Fifty years of tally marks scratched into a wall (PIX-253 step 8): rows of
 ## fives across `rect` (cells), four strokes and the fifth across them, in
-## whole art pixels, dark on the plaster; the newest row runs out part-way
+## whole art pixels, pale where the stone is cut; the newest row runs out part-way
 ## (the counting isn't done), then a red stroke for each of the courier's
 ## lamps (`fresh`, PIX-325), in fives too.
 class TallyMarks extends Node2D:
-	const INK := Color(0.29, 0.2, 0.14, 0.9)
+	const INK := Color(0.8, 0.78, 0.77, 0.9)
 	const FRESH := Color(0.75, 0.27, 0.23, 0.95)
 	var fresh := 0
 	## A stroke's height, and the room a five takes with the gap after it.

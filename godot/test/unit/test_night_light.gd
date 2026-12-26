@@ -76,17 +76,19 @@ func _check(label: String, root: Node, moving := MOVING) -> void:
 	for node in root.find_children("*", "TileMapLayer", true, false):
 		var layer := node as TileMapLayer
 		var block := layer.rendering_quadrant_size
-		assert_eq(block, MapView.LIGHT_BLOCK, "%s: a tile layer drawn in light blocks" % label)
+		# A dungeon's are tiles as big as the block itself (DungeonArt.BLOCK).
+		var tile := layer.tile_set.tile_size.x
+		assert_eq(block * tile, MapView.LIGHT_BLOCK * MapView.TILE, "%s: a tile layer drawn in light blocks" % label)
 		var blocks := {}
 		for cell: Vector2i in layer.get_used_cells():
 			blocks[Vector2i(floori(cell.x / float(block)), floori(cell.y / float(block)))] = true
 		for corner: Vector2i in blocks:
 			# A block's tiles may stand a cell past its cells (tall art).
-			var rect := Rect2(layer.global_position + Vector2(corner * block * MapView.TILE), Vector2.ONE * block * MapView.TILE).grow(MapView.TILE)
+			var rect := Rect2(layer.global_position + Vector2(corner * block * tile), Vector2.ONE * block * tile).grow(MapView.TILE)
 			var reached := reaches.filter(func(reach: Rect2) -> bool: return reach.intersects(rect)).size()
 			if reached > worst:
 				worst = reached
-				at = "the block at cell %s" % (corner * block)
+				at = "the block at cell %s" % (corner * block * tile / MapView.TILE)
 	assert_lte(worst, budget, "%s: %d lights reach %s" % [label, worst, at])
 
 
@@ -153,6 +155,20 @@ func test_the_town_at_night_with_the_five_lanterns() -> void:
 		_check("the town at age %d, its lanterns left and its first lamp lit" % tier, root)
 	GameState.progression.story_seen.erase("ending_home")
 	GameState.progression.story_seen.erase(FirstLamp.SCENE)
+
+
+## A festival's night, its tents, its fire and its garlands on the square.
+func test_a_festivals_night() -> void:
+	GameState.progression.prologue = Prologue.DONE
+	var before: Dictionary = GameState.settlement.festival
+	for tier in range(1, Town.MAX_TIER + 1):
+		GameState.settlement.town_tier = tier
+		var projects := Town.projects_through(tier)
+		GameState.settlement.projects.assign(projects)
+		GameState.settlement.festival = {"until": GameState.world.steps + 60.0, "age": tier}
+		assert_true(GameState.holdings.festival_on())
+		_check("a festival at age %d" % tier, _drawn(MapData.load_tiered("town", projects, 1)))
+	GameState.settlement.festival = before
 
 
 ## The village seen from the Reach at every age (PIX-311): its lamps stand

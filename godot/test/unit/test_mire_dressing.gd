@@ -222,7 +222,7 @@ func test_the_fen_drawn() -> void:
 	for cell: Vector2i in laid["wet"]:
 		assert_eq(String(look[cell]), "water", "the fen's shallows beside a walk at %s" % cell)
 		assert_true(map.is_walkable(cell), "waded through at %s" % cell)
-		assert_ne(view.tile_layer.get_cell_source_id(cell), MapView.BLOCKER_SOURCE, "nothing stops the hero at %s" % cell)
+		assert_eq(view.tile_layer.get_cell_source_id(cell), -1, "nothing stops the hero at %s" % cell)
 		# Drawn shallow, not as the fen's pools, and waded (PIX-548).
 		assert_true(map.shallows.has(cell), "waded at %s" % cell)
 		assert_eq(roundi(view.kept.water_image.get_pixelv(cell).a * 255.0), PunyTerrain.WATER_SHALLOWS * PunyTerrain.TONE_BIT, "drawn shallow at %s" % cell)
@@ -230,8 +230,8 @@ func test_the_fen_drawn() -> void:
 	# Each stilt hut over a pool of the fen's own water, its row and the one
 	# behind, not its shallows (PIX-557: the pool drawn in its picture was too
 	# faint to see); every cell its raised house stands over blocked, never
-	# waded (its review: a hero there was lost behind it); and at night a
-	# small light under its window, one a hut.
+	# waded (its review: a hero there was lost behind it); and at night one
+	# small light before it, its window's or its lantern's.
 	for hut: Vector2i in laid["huts"]:
 		for cell in MireDressing.hut_cells(hut):
 			assert_true(map.covered.has(cell), "blocked under the hut at %s" % cell)
@@ -241,8 +241,9 @@ func test_the_fen_drawn() -> void:
 				continue
 			assert_eq(String(look[cell]), "water", "the hut's pool at %s" % cell)
 			assert_eq(roundi(view.kept.water_image.get_pixelv(cell).a * 255.0) / PunyTerrain.TONE_BIT, PunyTerrain.WATER_MIRE, "the mire's own water at %s" % cell)
-	var windows := view.props.find_children("*", "PointLight2D", true, false).filter(func(light: Node) -> bool: return light.get_meta("tint") == Lights.WINDOW)
-	assert_eq(windows.size(), laid["huts"].size(), "a light under each hut's window")
+		var before := Rect2((hut - Vector2i(1, MireDressing.HUT_DEEP)) * MapView.TILE, Vector2(MireDressing.HUT_WIDE + 2, MireDressing.HUT_DEEP + 3) * MapView.TILE)
+		var lights := view.props.find_children("*", "PointLight2D", true, false).filter(func(light: Node2D) -> bool: return light.get_meta("tint") in [Lights.WINDOW, Lights.LAMP] and before.has_point(light.position))
+		assert_eq(lights.size(), 1, "one light before the hut at %s" % hut)
 	# Never waded on a way, a walk's planks nor the fen's own pools, which
 	# keep the mire's water.
 	for cell: Vector2i in map.grid:
@@ -266,26 +267,7 @@ func test_the_fen_drawn() -> void:
 
 
 func test_the_pictures() -> void:
-	for n in AshArt.SNAGS.size():
-		var snag := MireArt.draw("snag_%d" % n)
-		assert_eq(snag.get_size(), Vector2i(16, AshArt.SNAG_HEIGHT))
-		for y in snag.get_height():
-			for x in snag.get_width():
-				assert_false(snag.get_pixel(x, y).is_equal_approx(AshArt.INKS["Q"]), "no ash at a fen tree's foot")
-	assert_eq(MireArt.draw("reeds_0").get_size(), MireArt.REED_SIZE)
-	# Every bed a clump, its stems spread across it, never one stake: read
-	# just over the tuft, where each stem stands at its own foot before it
-	# leans.
-	for n in MireArt.REED_BEDS:
-		var bed := MireArt.draw("reeds_%d" % n)
-		var columns := 0
-		for x in bed.get_width():
-			var at := bed.get_pixel(x, MireArt.REED_SIZE.y - 2)
-			if MireArt.REED_GREENS.any(func(green: Color) -> bool: return at.is_equal_approx(green)):
-				columns += 1
-		assert_gte(columns, 5, "reed bed %d's stems stand in %d columns" % [n, columns])
-	assert_eq(MireArt.draw("hut").get_size(), MireArt.HUT_SIZE)
-	assert_gt(MireArt.draw("hut").get_pixel(16, 20).a, 0.0, "the hut drawn")
+	assert_eq(MireArt.draw("wisp").get_size(), Vector2i(5, 5))
 
 
 ## The pools by the mire grow Scatter's bank reeds, as the river by grass.

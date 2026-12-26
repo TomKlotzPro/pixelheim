@@ -6,17 +6,13 @@ extends MapLayer
 ## `decor_camps` and `decor_ruins` units, the camps' share of `plan_props`,
 ## the fires burnt and doused and the smoke over the ruins (PIX-359).
 
-## The projects board on the square (PIX-145): a Puny World notice board.
-const PROJECT_BOARD := 846
+## The foot of a notice board on the square (PIX-145).
 const BOARD_FOOT := Rect2(1, 8, 14, 8)
 ## Mirelle's counting table (PIX-338): both its cells, its foot the length
-## of it, and where its candle burns (RoomArt's bank_desk).
+## of it.
 const DESK_FOOT := Rect2(1, 2, 14, 30)
-const DESK_FLAME := Vector2(7.5, 14)
-## Where a camp's fire's flame stands in its ring, from its cell's top
-## left, and FireArt's flame it burns with. Its light reaches as far as the
+## FireArt's flame a camp's fire burns with. Its light reaches as far as the
 ## torch's it took the place of (PIX-221), so no light was added to a map.
-const CAMP_FLAME := Vector2(8, 12)
 const CAMP_FIRE := "lick"
 const CAMP_LIGHT := 72.0
 ## How many of a camp's fire's coals breathe (shaders/fire_coals.gdshader):
@@ -49,6 +45,9 @@ const LOG_AT := [
 	Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.UP,
 	Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1),
 ]
+## How far a log is drawn off the fire beside it: both are wider than their
+## cells.
+const LOG_STEP := 5
 ## What lies low in a camp: it blocks, but casts nothing at night, nor
 ## keeps the fire beside it from casting (NightShadowsLayer).
 const LOW := ["fire", "bedroll", "log"]
@@ -82,8 +81,15 @@ const FIRE_BY := 1
 const FIRE_CLEAR := 2
 const FIRE_ASIDE := 3
 const FIRE_BEFORE := 4
+## The pieces that are our own things, by kind: the works board, the bounty
+## board with its wanted poster, and the post box.
+const THINGS := {"board": "board_projects", "wanted": "board_wanted", "post": "post_box"}
+## A board is wider than its cell and the post box stands in the next one: the
+## boards a step in towards the hall's door, the box a step out, none hides
+## another.
+const STEPS := {"board_projects": 4, "board_wanted": -4, "post_box": 4}
 ## The pieces HamletArt draws, by kind.
-const DRAWN := {"post": "post_box", "post_house": "post_house", "fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
+const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## A burning house lights the ground as a few soft pools (PIX-285): one for
 ## each part of it at most FIRE_POOL cells a side, from the part's middle
 ## to FIRE_REACH pixels past its corners. A light on every flame put three
@@ -116,9 +122,9 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 	# A copy: the town's pieces and the Post's are added to it below.
 	view.camps = camps.duplicate(true)
 	if view.data.id == "town":
-		view.camps[Town.project_board()] = {"kind": "board", "tile": PROJECT_BOARD}
+		view.camps[Town.project_board()] = {"kind": "board"}
 		# Its neighbour wears a wanted poster: the bounties (PIX-156).
-		view.camps[Town.bounty_board()] = {"kind": "board", "tile": PROJECT_BOARD, "wanted": true}
+		view.camps[Town.bounty_board()] = {"kind": "board", "wanted": true}
 		# A festival day's tents (PIX-159), wherever the ground is open, each
 		# whole across two cells (TentArt). Shade's one-tile ones were his
 		# houses' gables, open where the wall goes on below, and on the
@@ -138,7 +144,7 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 		var desk := Town.bank_desk().position
 		if GameState.holdings.is_settled("settler_mirelle") and view.data.is_walkable(desk) and view.data.is_walkable(desk + Vector2i.DOWN) \
 				and not view.camps.has(desk) and not view.camps.has(desk + Vector2i.DOWN):
-			view.camps[desk] = {"kind": "desk", "art": "bank_desk"}
+			view.camps[desk] = {"kind": "desk"}
 			view.data.covered[desk + Vector2i.DOWN] = true
 	# The post box past the bounty board, once Maren's first letter reaches
 	# Saltmere (PIX-320).
@@ -582,38 +588,6 @@ func build(view: MapView, slices: Slicer) -> void:
 		slices.add("decor_ruins", func() -> void: _decor_ruins(view))
 
 
-## The town hall's house in cells (empty where there is none): on the town's
-## map the house whose door leads into it, on the Reach its small self in the
-## village far off (Skyline's `hall`).
-static func hall(view: MapView) -> Rect2i:
-	if view.data.id != "town":
-		return view.skyline.get("hall", Rect2i())
-	for door: Vector2i in view.data.portals:
-		if view.data.portals[door].get("mapId", "") == "town_hall":
-			return PunyTown.house_of(view.data.grid, door)
-	return Rect2i()
-
-
-## The hall on the Night of Ash (PIX-516: it stood whole on the square, its
-## windows warm, on the night nobody is in it): its windows dark and its
-## walls and roof scorched as the gatehouse is (GroundLayer's `ashen` layer).
-## The town is drawn anew after the dawn (Stage.play_dawn), whole and lit.
-func set_night(view: MapView, _night: bool) -> void:
-	if GameState.progression.prologue == Prologue.DONE:
-		return
-	var house := hall(view)
-	for pane: Node2D in view.panes:
-		if is_instance_valid(pane) and house.has_point(Vector2i(pane.position) / TILE):
-			# MapView.set_night keeps a `dark` pane unlit each second after.
-			pane.set_meta("dark", true)
-			pane.visible = false
-			# The LightRig shows a light by its energy: none thrown below it.
-			# A far pane has none (get_meta with a null default still
-			# logs an error for a missing key: PIX-538).
-			if pane.has_meta("light") and is_instance_valid(pane.get_meta("light")):
-				(pane.get_meta("light") as Node).set_meta("energy", 0.0)
-
-
 ## The town's ruins smoking, and on the night of the fire still burning
 ## (PIX-151), but for the ones the hero put out (PIX-197): those smoulder,
 ## as the ruins do the days after.
@@ -706,14 +680,14 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 
 ## What burns over `rect` (cells), for FireArt.plan: the grid's tiles (a
 ## ruin's frame, rubble and ash; a standing house's roof), and a house's
-## windows where its front has them.
+## windows where its picture has them (HouseArt).
 static func _burning(view: MapView, rect: Rect2i) -> Dictionary:
 	var tiles := {}
-	var pieces: Dictionary = view.buildings.get("pieces", {})
+	var glass := view.panes.map(func(pane: Node2D) -> Vector2i: return pane.get_meta("cell") if is_instance_valid(pane) else Vector2i(-1, -1))
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
-			tiles[cell] = "window" if pieces.get(cell, -1) == PunyTown.WINDOW else String(view.data.grid.get(cell, ""))
+			tiles[cell] = "window" if cell in glass else String(view.data.grid.get(cell, ""))
 	return tiles
 
 
@@ -901,6 +875,8 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 	root.add_to_group("decor")
 	if piece["kind"] == "camp":
 		TentArt.pitch(view, root, cell, piece["art"], piece.get("spawn", ""))
+	elif piece["kind"] == "post_house":
+		view.post_house = HouseArt.stand_on_row(view, "post_house", cell, 2)
 	else:
 		_draw_piece(view, root, cell, piece, foot)
 	var body := StaticBody2D.new()
@@ -918,26 +894,35 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 
 ## What `piece` looks like (_add_camp_piece), on its `root`, but a tent.
 static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dictionary, foot: Rect2) -> void:
-	var art: String = DRAWN.get(piece["kind"], "")
+	if THINGS.has(piece["kind"]):
+		var thing: String = THINGS["wanted" if piece.get("wanted", false) else piece["kind"]]
+		var at := Vector2(TILE / 2.0 + STEPS[thing], TILE - foot.end.y)
+		PropsLayer.stand_thing(root, thing, at)
+		ShadowsLayer.cast_art(view, thing, Vector2(cell * TILE) + Vector2(TILE * (1 - HamletArt.cells_wide(thing)) / 2.0 + STEPS[thing], TILE))
+		if piece["kind"] == "post":
+			view.post_box = PatchesLayer.add_post(root, at)
+			view.show_post_box()
+		return
+	if piece["kind"] == "desk":
+		var desk := WorldArt.sprite("furniture", "desk_counting")
+		desk.position.x = TILE / 2.0
+		root.add_child(desk)
+		# Her ledger read by its candle at night.
+		var flame: Array = WorldArt.about("furniture", "desk_counting")["flame"]
+		view.add_candle(root.position + desk.position + desk.offset + Vector2(float(flame[0]), float(flame[1])))
+		# It casts as the trees do (PIX-524); what lies low in a camp doesn't.
+		var size := WorldArt.size("furniture", "desk_counting")
+		cast(view, root.position + desk.position, size.x - 2.0, size.y)
+		return
+	var art: String = DRAWN[piece["kind"]]
 	var sprite := Sprite2D.new()
 	sprite.centered = false
-	sprite.position = Vector2(0, -foot.end.y)
-	if piece["kind"] == "post":
-		# The post box (PIX-320), its pennant up while it holds the day's
-		# post (show_post_box).
-		view.post_box = sprite
-		view.show_post_box()
-	elif art != "":
-		sprite.texture = HamletArt.texture(art)
-		if piece["kind"] == "post_house":
-			view.post_house = sprite
-	else:
-		sprite.texture = RoomArt.texture(piece["art"]) if piece.has("art") else PunyTerrain.sheet().tile_texture(piece["tile"])
-		# Her ledger read by its candle at night.
-		if piece["kind"] == "desk":
-			view._add_candle(Vector2(cell * TILE) + DESK_FLAME)
-	if art != "":
-		sprite.position.y = TILE - HamletArt.size(art).y - foot.end.y
+	sprite.texture = HamletArt.texture(art)
+	sprite.position = HamletArt.corner(art) - Vector2(0, foot.end.y)
+	if piece["kind"] == "log":
+		for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
+			if view.camps.get(cell + side, {}).get("kind", "") == "fire":
+				sprite.position.x -= side.x * LOG_STEP
 	if piece["kind"] == "bedroll":
 		sprite.position += root.position
 		sprite.add_to_group("decor")
@@ -946,27 +931,25 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		root.add_child(sprite)
 	if piece["kind"] == "fire":
 		_add_camp_fire(view, root, cell)
-	# A board, the post box and its house cast as the trees do (PIX-524), as
-	# a tent does; what lies low in a camp doesn't.
-	if sprite.texture != null and piece["kind"] not in LOW:
-		var drawn := sprite.texture.get_size()
-		cast(view, root.position + sprite.position + Vector2(drawn.x / 2.0, drawn.y), drawn.x - 2.0, drawn.y)
-	if piece.get("wanted", false):
-		var poster := Sprite2D.new()
-		poster.texture = _wanted_poster()
-		poster.centered = false
-		poster.position = Vector2(4, 3)
-		sprite.add_child(poster)
 
 
-## A camp's fire in its ring (PIX-554: it was a street torch on a stake):
-## FireArt's flame standing in it, unshaded, at its own pace (calmer with
-## Reduce motion); the torch's light, so no light was added to a map
-## (PIX-221); sparks rising (PIX-225); a few coals breathing in its bed and
-## a thread of smoke going up (shaders/fire_*.gdshader), as off a house.
+## A camp's fire in its ring, where tents.json says it burns.
 static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
-	var at := Vector2(cell * TILE) + CAMP_FLAME - root.position
-	var coals := _fire_air(view, "", Rect2(at + Vector2(-4, -2), Vector2(9, 3)), preload("res://shaders/fire_coals.gdshader"), 0, {
+	var ring := WorldArt.about(TentArt.FAMILY, "camp_fire")
+	var corner := Vector2(cell * TILE) + HamletArt.corner("camp_fire") - root.position
+	var bed := Rect2(corner + Vector2(float(ring["bed"][0]), float(ring["bed"][1])), Vector2(float(ring["bed"][2]), float(ring["bed"][3])))
+	add_fire(view, root, cell, corner + Vector2(float(ring["flame"][0]), float(ring["flame"][1])), bed)
+
+
+## A fire burning at `at` on `root`, its coals over `bed`: a camp's (PIX-554:
+## it was a street torch on a stake) or the square's in its bowl
+## (Yards.FESTIVAL). FireArt's flame standing in it, unshaded, at its own
+## pace (calmer with Reduce motion); the torch's light, so no light was added
+## to a map (PIX-221); sparks rising (PIX-225); a few coals breathing in its
+## bed and a thread of smoke going up (shaders/fire_*.gdshader), as off a
+## house.
+static func add_fire(view: MapView, root: Node2D, cell: Vector2i, at: Vector2, bed: Rect2) -> void:
+	var coals := _fire_air(view, "", bed, preload("res://shaders/fire_coals.gdshader"), 0, {
 		"seed": float(absi(hash(cell)) % 97) / 9.7, "share": CAMP_COALS,
 	})
 	# Laid in the ring, under the flame (`at` is the ring's own).
@@ -988,34 +971,4 @@ static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
 	embers.position = at - Vector2(0, size.y)
 	embers.z_index = 6
 	root.add_child(embers)
-	SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + CAMP_FLAME - Vector2(0, size.y - 4), "camp")
-
-
-static var _poster: ImageTexture
-
-
-## The Slayer's Ledger's bounty pinned over the board's notes (PIX-338): a
-## red pin, the beast's claw raked across it, the reward's line under.
-const POSTER := [
-	"....r....",
-	"ffffrffff",
-	"ffkffkffk",
-	"ffkffkffk",
-	"fkffkffkf",
-	"fkffkffkf",
-	"fffffffff",
-	"fsssssssf",
-	"sssssssss",
-]
-const POSTER_INKS := {"f": "f1e3c0", "s": "c9b48a", "r": "b33a2c", "k": "8a2a20"}
-
-
-static func _wanted_poster() -> ImageTexture:
-	if _poster == null:
-		var art := Image.create(POSTER[0].length(), POSTER.size(), false, Image.FORMAT_RGBA8)
-		for y in POSTER.size():
-			for x: int in POSTER[y].length():
-				if POSTER[y][x] != ".":
-					art.set_pixel(x, y, Color(POSTER_INKS[POSTER[y][x]]))
-		_poster = ImageTexture.create_from_image(art)
-	return _poster
+	SettlementsLayer.add_smoke_thread(view, root.position + at - Vector2(0, size.y - 4), "camp")

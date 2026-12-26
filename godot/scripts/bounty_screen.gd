@@ -92,7 +92,7 @@ func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) 
 	on.add_child(holder)
 	holder.add_child(Book.drawn(art("ledger/poster"), Vector2.ZERO, px))
 	var room := Rect2(Vector2(piece["window"][0], piece["window"][1]) * px, Vector2(piece["window"][2], piece["window"][3]) * px)
-	var beast := art("beasts/" + _kind(row))
+	var beast := _beast(row)
 	var window := Control.new()
 	window.position = room.position
 	window.size = room.size
@@ -100,7 +100,8 @@ func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) 
 	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(window)
 	var drawn := Book.drawn(beast, Vector2.ZERO, px - 1)
-	drawn.position = Vector2(roundf((room.size.x - drawn.size.x) / 2.0), room.size.y - drawn.size.y)
+	# On the window's sill; one too tall for it keeps its head in.
+	drawn.position = Vector2(roundf((room.size.x - drawn.size.x) / 2.0), maxf(room.size.y - drawn.size.y, 2.0 * px))
 	window.add_child(drawn)
 	var slain: bool = not row["enabled"]
 	var ink := UiStyle.FADED if slain else UiStyle.INK
@@ -116,11 +117,23 @@ func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) 
 	return holder
 
 
-## The kind of beast on `row`'s poster.
-func _kind(row: Dictionary) -> String:
+## A named one as it stands in its lair, cut to what is drawn of it.
+static func own_picture(named_id: String) -> Texture2D:
+	var frames := PunyArt.frames(PunyArt.fighter(Hunts.fighter(named_id)))
+	var cell := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0) as AtlasTexture
+	var picture := AtlasTexture.new()
+	picture.atlas = cell.atlas
+	var ink := Rect2(Ink.used(cell))
+	picture.region = Rect2(cell.region.position + ink.position, ink.size)
+	return picture
+
+
+## The beast on `row`'s poster: a grudge's or a legend's kind, a named one
+## itself.
+func _beast(row: Dictionary) -> Texture2D:
 	if row.has("grudge"):
-		return String(GameState.spoils.grudge()["kind"])
-	return Legends.kind(Legends.by_id(row["legend"])) if row.has("legend") else String(Hunts.named(row["named"])["monsterId"])
+		return art("beasts/" + String(GameState.spoils.grudge()["kind"]))
+	return art("beasts/" + Legends.kind(Legends.by_id(row["legend"]))) if row.has("legend") else own_picture(row["named"])
 
 
 ## Along the posters, and down to the board under them where there is one.

@@ -12,6 +12,8 @@ extends Node
 const TILE := 16.0
 ## The shares of its health where each new phase begins (the boss bar's notches).
 const PHASES: Array[float] = [2.0 / 3.0, 1.0 / 3.0]
+## How much higher its own fires burn with each (EnemyDrawing.burn).
+const PHASE_BURN := 0.3
 
 var enemy: Enemy
 var world: Node2D
@@ -58,6 +60,7 @@ func _check_phase() -> void:
 		return
 	phase = now
 	cooldown = minf(cooldown, 1.0)
+	enemy.drawing.burn(1.0 + PHASE_BURN * phase)
 	# A boss may roar its own words where it fights (PIX-253 step 9: the
 	# Night of Bells' Fafnyr, over the square rather than his cave).
 	# Its words show as it roars, ahead of what was said before, and are
@@ -65,6 +68,7 @@ func _check_phase() -> void:
 	world.messages.log_fight(enemy.fighter.get("roars", pattern["roars"])[phase - 1])
 	# A new phase is roared (PIX-210), not bumped.
 	Sound.play("boss_phase")
+	enemy.draw_back("roar")
 	world.camera_rig.shake(6.0, 0.5)
 
 
@@ -80,6 +84,7 @@ static func phase_at(share: float) -> int:
 func _cast(move: String) -> void:
 	var attack: Dictionary = Bestiary.boss_attack(move)
 	enemy.begin_cast()
+	enemy.draw_back_at()
 	telling = move
 	var hero: Vector2 = enemy.target().global_position
 	var at: Vector2 = enemy.global_position
@@ -108,6 +113,7 @@ func _strike(shape: PackedVector2Array, attack: Dictionary) -> void:
 	pending -= 1
 	if not is_instance_valid(enemy) or enemy.dying:
 		return
+	enemy.let_fall()
 	for who in Fought.caught(world, Fought.inside(shape), [enemy.get_instance_id(), turn]):
 		Fought.hurt(world, who, enemy.fighter, float(attack["power"]), shape[0], enemy.fighter.get("inflicts") if attack.get("inflicts", false) else null)
 		world.camera_rig.shake(5.0, 0.3)

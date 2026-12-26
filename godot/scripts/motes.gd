@@ -252,6 +252,18 @@ static func make_leaves() -> CPUParticles2D:
 	return node
 
 
+## A petal, `open` to the eye or on its edge, in white for its particles to
+## colour.
+static func petal(open: bool) -> ImageTexture:
+	var rows := [" XX", "XX."] if open else ["X."]
+	var image := Image.create((rows[0] as String).length(), rows.size(), false, Image.FORMAT_RGBA8)
+	for y in rows.size():
+		for x in (rows[y] as String).length():
+			if rows[y][x] != " ":
+				image.set_pixel(x, y, Color.WHITE if rows[y][x] == "X" else Color(0.82, 0.78, 0.8))
+	return ImageTexture.create_from_image(image)
+
+
 ## Where a room's dust floats (PIX-315): over its floor, in map pixels - the
 ## box round every cell that isn't wall - never in the dark round a room
 ## smaller than the view, where it twinkled like stars.

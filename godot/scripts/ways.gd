@@ -25,11 +25,6 @@ const NOWHERE := Vector2i(-1, -1)
 const STEPS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 ## How far round what is to be covered kept_open looks for a way round it.
 const KEPT_BOX := 3
-## A gate set in the rock (the Ashen Mountain's): Shade's castle gate, its
-## portcullis down while the gate is barred - a story gate the player must
-## read as shut, so it stays built where every other way is bare ground.
-const ROCK_GATE := 802
-const ROCK_GATE_BARRED := 803
 
 
 ## The door a hero at `at`, walking a straight `way` into the wall, has a
@@ -99,7 +94,7 @@ static func on(map: MapData) -> Array[Dictionary]:
 
 ## A room or a hut: four walls round a floor, its door the one way out.
 static func indoors(map: MapData) -> bool:
-	return PunyInterior.is_room(map.id) or (map.style != "cave" and not PunyTerrain.is_outdoor(map.grid))
+	return RoomArt.is_room(map.id) or (map.style != "cave" and not PunyTerrain.is_outdoor(map.grid))
 
 
 ## What a portal cell is, as a way: a cave mouth (the stairs up, in a cave),
@@ -114,8 +109,7 @@ static func kind_of(map: MapData, cell: Vector2i) -> String:
 	if tile.begins_with("door"):
 		if indoors(map):
 			return "door"
-		var walled := PunyTerrain.wall_piece(map.grid, cell) == PunyTerrain.GATE
-		return "gate" if walled or _in_rock(map, cell) else "door"
+		return "gate" if Rampart.is_gate(map.grid, cell) or _in_rock(map, cell) else "door"
 	if cell.x == 0 or cell.y == 0 or cell.x == map.size.x - 1 or cell.y == map.size.y - 1:
 		return "edge"
 	return "door"
@@ -213,7 +207,7 @@ static var _below := {}
 static func below(map_id: String) -> String:
 	if not _below.has(map_id):
 		var under := ""
-		if PunyInterior.is_room(map_id):
+		if RoomArt.is_room(map_id):
 			var room := MapData.load_by_id(map_id)
 			for cell: Vector2i in room.portals:
 				if goes_down(room, cell):

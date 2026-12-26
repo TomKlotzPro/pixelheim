@@ -69,14 +69,9 @@ const STRIP_HEAD := 6
 const LINE_ROOM := 900.0
 const KEY_INK := UiStyle.WOOD_DARK
 const STRIP_S := 0.35
-## How far a heavy step carries one on foot in its idle frames, in pixels.
-const STRIDE := 12.0
 ## A dream's look: what the corners fall into, and how far.
 const DREAM := Color("0b0720")
 const DREAM_EDGE := 0.92
-## How many halves of a dragon's frame are drawn in one of the scene's while
-## it is dark (GrownArt.work: about 4 ms each).
-const DARK_HALVES := 3
 
 ## Which scene to play, and what to do after (skipped or not).
 var scene_id := "opening"
@@ -124,10 +119,6 @@ var _took := {}
 ## Whether the stage now is a place of the world (a "world" stage with a
 ## `map`): its actors stand in the world, not on the screen.
 var _placed := false
-## The dragons its steps stand, drawn anew at their size (_drawn_anew), and
-## the last one stood.
-var _drawings: Array[GrownArt] = []
-var _stood: GrownArt
 ## What that stage moves, each read off the clock: {start, seconds, run
 ## (the share done, 0 to 1), node (gone with it), eased}.
 var _tracks: Array[Dictionary] = []
@@ -172,12 +163,6 @@ func _open() -> void:
 	_put_hud_aside()
 	still = GameState.settings.reduce_motion
 	steps = scenes().get(scene_id, []).filter(func(step: Dictionary) -> bool: return plays(step, GameState.progression, GameState.settlement))
-	for step: Dictionary in steps:
-		var drawing := _drawn_anew(step)
-		if drawing != null and not drawing in _drawings:
-			_drawings.append(drawing)
-			if not follows_score():
-				drawing.finish()
 	shaker = Control.new()
 	shaker.size = VIEW
 	shaker.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -397,7 +382,6 @@ static func follows_score() -> bool:
 func _process(delta: float) -> void:
 	if finished:
 		return
-	_draw_on()
 	clock += delta
 	# Set by the score where the two part (a map built in one long frame;
 	# on the web that frame holds the music up too): the cut stays on the
@@ -549,9 +533,6 @@ func _linger(seconds: float) -> void:
 
 
 func _fade(alpha: float, seconds: float) -> void:
-	# The dark holds until who stands in it is drawn.
-	while alpha == 0.0 and _stood != null and not _stood.whole() and not finished:
-		await get_tree().process_frame
 	if still or _passing or seconds <= 0.0:
 		black.color.a = alpha
 		return
@@ -891,23 +872,13 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	body.add_to_group("decor")
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(spec)
-	# What a pixel of its frames is on the ground.
-	var pixel := size
-	var anew := _drawn_anew(step)
-	if anew != null:
-		_stood = anew
-		sprite.sprite_frames = anew.frames
-		pixel = 1.0
-	sprite.scale = Vector2.ONE * pixel
+	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(spec) * size)
 	sprite.material = Npc.rim_material()
-	body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, pixel, sprite.position.y))
-	if anew != null:
-		EnemyDrawing.shine_on(sprite, anew.shining)
-	# Its feet on that shadow, which its front frame measures: Shade's
-	# dragon is drawn higher in its frame from the side.
-	if not step.get("fly", false):
-		sprite.position.y += (_feet(sprite.sprite_frames, "down") - _feet(sprite.sprite_frames, String(step.get("dir", "down")))) * pixel
+	body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, size, sprite.position.y))
+	var shining := FigureArt.lit(spec)
+	if shining != null:
+		EnemyDrawing.shine_on(sprite, shining)
 	if step.has("tint"):
 		sprite.self_modulate = Color(String(step["tint"]))
 	# Over the roofs (`fly`): Fafnyr going home.
@@ -933,7 +904,6 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	for i in range(1, points.size()):
 		lengths.append(lengths[-1] + points[i - 1].distance_to(points[i]))
 	var anim := String(step.get("anim", "walk"))
-	var ground := sprite.position.y
 	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
 		var along := lengths[-1] * (0.0 if apart else share)
 		var leg := 1
@@ -941,42 +911,10 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 			leg += 1
 		var way := points[leg] - points[leg - 1]
 		body.position = points[leg - 1] + way.normalized() * (along - lengths[leg - 1])
-		# On foot in its idle frames (a dragon's walk is its wings): a pixel
-		# up and down at each stride.
-		if anim == "idle":
-			sprite.position.y = ground - size * roundf(absf(sin(along / STRIDE * PI)))
 		var dir := ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")
 		var wanted := PunyArt.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
 		if sprite.animation != wanted:
 			sprite.play(wanted), body, false, still)
-
-
-## The dragon a step stands bigger than his kind, drawn anew at that size as
-## the Night of Bells' is (GrownArt); null for anybody else.
-static func _drawn_anew(step: Dictionary) -> GrownArt:
-	var size := int(step.get("scale", 1))
-	if size < 2 or step.get("sheet", "") != PunyArt.monster("dragon")["sheet"]:
-		return null
-	return GrownArt.drawn("fafnyr", "dragon", size)
-
-
-## The scene's dragons drawn ahead of their steps: half a frame of him each
-## frame, more while the scene is dark.
-func _draw_on() -> void:
-	if _drawings.is_empty():
-		return
-	var halves := DARK_HALVES if black.color.a == 1.0 else 1
-	for drawing in _drawings:
-		while not drawing.whole():
-			if halves == 0:
-				return
-			drawing.work()
-			halves -= 1
-
-
-## How far down its frame a figure's feet are as it stands facing `dir`.
-static func _feet(frames: SpriteFrames, dir: String) -> int:
-	return Ink.used(frames.get_frame_texture(PunyArt.pick(frames, "idle", dir), 0)).end.y
 
 
 ## A dream's look over the real place (PIX-577): the corners fall into the
@@ -1067,13 +1005,16 @@ func _cast_member(monster_id: String) -> Control:
 	row.add_theme_constant_override("separation", 24)
 	var spec := PunyArt.monster(monster_id)
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(64, 64)
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(spec)
 	sprite.play(PunyArt.pick(sprite.sprite_frames, "walk", "down"))
-	sprite.scale = Vector2.ONE * 2.0 * float(spec.get("scale", 1.0)) * (32.0 / PunyArt.frame_size(spec) if PunyArt.frame_size(spec) < 32 else 1.0)
-	sprite.self_modulate = spec.get("tint", Color.WHITE)
-	sprite.position = Vector2(32, 36)
+	# Twice its size, but the great ones: those fill their place at once, and
+	# the dragon has a place as big as he is.
+	var ink := Vector2(Ink.used(sprite.sprite_frames.get_frame_texture(sprite.animation, 0)).size)
+	var zoom := 2.0 if ink.y <= 32 else 1.0
+	holder.custom_minimum_size = (ink * zoom + Vector2(0, 4)).max(Vector2(96, 64))
+	sprite.scale = Vector2.ONE * zoom
+	sprite.position = Vector2(holder.custom_minimum_size.x / 2.0, holder.custom_minimum_size.y - 2 - FigureArt.feet(spec) * zoom)
 	holder.add_child(sprite)
 	row.add_child(holder)
 	var name := UiStyle.label(String(Bestiary.monster(monster_id)["name"]), 18, UiStyle.CREAM)
@@ -1134,8 +1075,7 @@ func _actor(step: Dictionary) -> void:
 	var moving := step.has("to") or step.has("to_cell")
 	if moving and still and not on_cell:
 		return
-	# A villager by sprite id wears their own look (PIX-405: Maren's).
-	var spec: Dictionary = PunyArt.villager(step["villager"]) if step.has("villager") else {"sheet": step["sheet"], "family": step["family"]}
+	var spec := look_of(step)
 	if step.has("frame"):
 		spec["frame"] = int(step["frame"])
 	if _placed:
@@ -1161,6 +1101,16 @@ func _actor(step: Dictionary) -> void:
 		cast[named] = sprite
 	if moving:
 		_move(sprite, step)
+
+
+## Who an actor is: a villager by sprite id, one of the five who went up the
+## mountain by what they `worn`, or a beast by its sheet.
+static func look_of(step: Dictionary) -> Dictionary:
+	if step.has("villager"):
+		return PunyArt.villager(step["villager"])
+	if step.has("worn"):
+		return PunyArt.dressed("warrior", _story()["five"][step["worn"]])
+	return {"sheet": step["sheet"], "family": step["family"]}
 
 
 ## A named actor's next step: what it does now, and where it goes.

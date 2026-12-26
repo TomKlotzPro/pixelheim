@@ -53,10 +53,9 @@ func test_chests_keep_clear_of_packs_and_a_mimic_stands_in_a_region() -> void:
 			assert_ne(MapData.load_by_id(map_id).region_at(cell), "", "%s: a mimic in an encounter region" % chest["id"])
 
 
-func test_every_treasure_look_has_shades_art() -> void:
-	for look: String in ["chest", "glint", "herb"]:
-		assert_gt(PunyProps.treasure_tile(look, false), -1, look)
-	assert_gt(PunyProps.treasure_tile("chest", true), -1, "an opened chest stays")
+func test_every_treasure_look_has_its_picture() -> void:
+	for art: String in ["chest", "chest_open", "pouch", "find_forest_herb"]:
+		assert_true(WorldArt.has("things", art), art)
 
 
 ## PIX-604: Odile's letter, Ola's comb and Pike's jar each lay as the

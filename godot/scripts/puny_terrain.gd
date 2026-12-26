@@ -35,6 +35,8 @@ const GROUND := {
 	# dirt, toned as earth, not ash.
 	"earth": "dirt",
 }
+## Shade's sea, the shallows first (KeptGround._rock_rows).
+const SEAS := ["seawater-light", "seawater-medium", "seawater-deep"]
 ## Shade pairs every terrain with grass only. Where two others meet at one
 ## corner, the first of these keeps its corners and the rest fall back to
 ## grass: cliffs stand over water, water over roads, roads over sand.
@@ -50,7 +52,7 @@ const TINTS := {
 	# The mountain road's trodden way through the ash (REGION_PATHS).
 	"trodden": Color(0.62, 0.52, 0.4),
 	# Rock by the ash, burnt (PIX-308, AshLand.burnt): a sooty grey-brown,
-	# its grassy top scorched (open_ground.gdshaderinc).
+	# its grassy top the ash's (meadow.gdshaderinc).
 	"burnt_rock": Color(0.43, 0.4, 0.38),
 	# The ash healed to bare earth round a lamp (PIX-323): dark, fresh soil,
 	# neither the ash nor the road's dirt; never scorched.
@@ -97,18 +99,7 @@ const SPANS := ["bridge", "dock"]
 ## Ground the hero can walk out onto; maps with none are interiors.
 const OUTDOOR := ["grass", "forest", "marsh", "ash", "sand", "snow", "stone"]
 
-## Ramparts in Shade's castle pieces: towers on corners and every few steps
-## along a run, crenellated runs across and down, a dark gate in the door.
-const TOWER := 770
-const TOWER_ACROSS := 797
-const WALL_ACROSS := 721
-const WALL_DOWN := 747
-const GATE := 802
-const TOWER_EVERY := 8
-## A cave mouth: Shade's own dark hole in the rock, standing on the cliff
-## the ground draws under it (GROUND), with no frame round it (Tom: the
-## framed mouth and its torches looked stuck on, PIX-269).
-const CAVE_MOUTH := 128
+## A wall and the gates in it (Rampart).
 const RAMPART := ["wall", "door", "door_shut"]
 
 ## Maps that show the whole village as one block of roofs (the overworld):
@@ -123,17 +114,22 @@ static var _sheet: PunySheet
 static func sheet() -> PunySheet:
 	if _sheet == null:
 		_sheet = PunySheet.new(SHEET, TSX, COLUMNS)
+		_sheet.own = DECKS
 		_prepare(_sheet)
 	return _sheet
 
 
-## Bridges' and docks' planks (object_at), and the village far off's well,
-## debris and roofs as icons (Skyline): tiles laid on the objects' layer.
-const OBJECTS := [821, 876, 875, 877, 848, 847, 820, 874]
+## Bridges' and docks' planks, drawn by our own hand (tools/hand/things_harbour.py):
+## a cell a picture, a row a layout of boards (the ways down, then the ways
+## across), a column a side of the deck and a part of its length (`deck`).
+const DECKS := preload("res://assets/world/decks.png")
+const DECK_ROWS := 8
+## The layouts a deck's cells take one after the other, never one twice.
+const BOARDS := [0, 2, 1, 3, 1, 0, 3, 2, 0, 3]
 
 
 ## Makes every tile the ground, the crowns and what stands on them may draw
-## (Shade's corner tiles, the objects, the ramparts, the gates in the rock,
+## (Shade's corner tiles, the objects, the gates in the rock,
 ## the field's growth) before any layer is drawn with the tileset (One
 ## Reach, PIX-269). Made as first used, a tile new to the session changed
 ## the tileset under every layer drawn with it, and they all drew again in
@@ -153,12 +149,8 @@ static func made_ahead(puny: PunySheet) -> Dictionary:
 		for key: String in puny.corners[wangset]:
 			for id: int in puny.corners[wangset][key]:
 				ids[id] = true
-	var more: Array = OBJECTS + [CAVE_MOUTH, TOWER, TOWER_ACROSS, WALL_ACROSS, WALL_DOWN, GATE, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED, Skyline.WELL]
-	more.append_array(Skyline.DEBRIS)
-	for tile: String in Scatter.SCATTER:
-		more.append_array(Scatter.SCATTER[tile][1])
-	for id: int in more:
-		ids[id] = true
+	for at in DECK_ROWS * PunySheet.OWN_COLUMNS:
+		ids[PunySheet.OWN + at] = true
 	return ids
 
 
@@ -366,10 +358,9 @@ static var _wet := {}
 ## out into the water. Green counts the water cells straight above (/255), so
 ## reflections.gdshader finds the bank that a cell's water mirrors. Inland
 ## (PIX-306), blue is how far the bank lies (water_depth / DEPTH_CELLS) and
-## alpha the water's code (water_code / 255); on the sea (PIX-532) blue is
-## how hard it breaks (`surf_at`) and alpha SPAN_BIT on a pier's cell; both
-## 0 on the land. `shallows`: the cells of its water that are waded
-## (MapData.shallows), their tone WATER_SHALLOWS.
+## alpha the water's code (water_code / 255); on the sea blue is 0 and alpha
+## SPAN_BIT on a pier's cell; both 0 on the land. `shallows`: the cells of
+## its water that are waded (MapData.shallows), their tone WATER_SHALLOWS.
 static func water_map(grid: Dictionary, size: Vector2i, map_id := "", shallows := {}) -> ImageTexture:
 	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 	var above := PackedInt32Array()
@@ -424,9 +415,8 @@ static func water_rows(image: Image, grid: Dictionary, from: int, to: int, above
 				if cells == 1:
 					_mark_bank(image, grid, cell, tone, tiles, wet_above)
 			else:
-				# The sea (PIX-532): how hard it breaks here, and a pier's own
-				# cell a span (tone 0) for its posts.
-				depth = 0.0 if tile == "dock" else surf_at(grid, cell, size)
+				# The sea (its depth is KeptGround.rock_image's): a pier's own cell
+				# a span (tone 0) for its posts.
 				code = SPAN_BIT if tile == "dock" else 0
 			image.set_pixelv(cell, Color(1.0, mini(above[x], 255) / 255.0, depth, code / 255.0))
 			above[x] += 1
@@ -451,44 +441,6 @@ static func water_depth(grid: Dictionary, cell: Vector2i, size: Vector2i, west: 
 			if not is_wet(grid.get(_inside(cell + step * reach, size), "")):
 				return reach
 	return depth
-
-
-## How hard the sea breaks on its cell `cell` (PIX-532, the water mask's
-## blue on the sea), 0 to 1: ROCK_SURF by the rock's foot, POST_SURF round
-## a pier's posts, and by a beach as much as open sea lies within two cells
-## (SURF_OPEN, up to BEACH_SURF), so a point breaks white and a cove laps;
-## nothing on a straight beach, nor a cell off the land. The map's edge
-## carried on. Only a rock's foot reaches ROCK_SURF: region_tint reads it as
-## steep, Shade's water beginning at the cell's edge, not 4 px past it.
-const ROCK_SURF := 1.0
-const POST_SURF := 0.6
-const BEACH_SURF := 0.8
-const SURF_OPEN := Vector2(0.62, 0.8)
-
-
-static func surf_at(grid: Dictionary, cell: Vector2i, size: Vector2i) -> float:
-	# Every sea cell asks as its row is worked out (Saltmere's 768, about
-	# 2 ms in all), so the loops read the grid and _wet straight.
-	is_wet("")
-	var surf := 0.0
-	var ashore := false
-	for y in range(maxi(cell.y - 1, 0), mini(cell.y + 2, size.y)):
-		for x in range(maxi(cell.x - 1, 0), mini(cell.x + 2, size.x)):
-			var tile: String = grid.get(Vector2i(x, y), "")
-			if tile == "dock":
-				surf = maxf(surf, POST_SURF)
-			elif not _wet.has(tile):
-				ashore = true
-				if GROUND.get(tile, "") == "cliff":
-					surf = maxf(surf, ROCK_SURF)
-	if not ashore:
-		return surf
-	var open := 0
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
-			var tile: String = grid.get(Vector2i(clampi(cell.x + dx, 0, size.x - 1), clampi(cell.y + dy, 0, size.y - 1)), "")
-			open += int(tile != "dock" and _wet.has(tile))
-	return maxf(surf, BEACH_SURF * smoothstep(SURF_OPEN.x, SURF_OPEN.y, open / 25.0))
 
 
 ## Inland water's code (the mask's alpha) on a cell of tile `tile`: its
@@ -969,28 +921,6 @@ static func is_outdoor(grid: Dictionary) -> bool:
 	return false
 
 
-## The castle piece a rampart cell shows, -1 if the cell isn't one. Ramparts
-## are bands of wall up to three thick: a cell whose band runs across shows
-## a crenellated run, down a side run, both ways (a corner) a tower; a door
-## set in a band is its gate.
-static func wall_piece(grid: Dictionary, cell: Vector2i) -> int:
-	var tile: String = grid.get(cell, "")
-	var gate := tile == "door" or tile == "door_shut"
-	if tile != "wall" and not gate:
-		return -1
-	var across := _run(grid, cell, Vector2i.LEFT, RAMPART) + _run(grid, cell, Vector2i.RIGHT, RAMPART) + 1
-	var down := _run(grid, cell, Vector2i.UP, RAMPART) + _run(grid, cell, Vector2i.DOWN, RAMPART) + 1
-	if gate:
-		return GATE if across > 3 or down > 3 else -1
-	if across > 3 and down > 3:
-		return TOWER
-	if across > 3:
-		return TOWER_ACROSS if cell.x % TOWER_EVERY == 0 else WALL_ACROSS
-	if down > 3:
-		return WALL_DOWN
-	return TOWER
-
-
 ## Cells of `tiles` in a row from `cell` toward `step`, up to 4.
 static func _run(grid: Dictionary, cell: Vector2i, step: Vector2i, tiles: Array) -> int:
 	var count := 0
@@ -1001,27 +931,31 @@ static func _run(grid: Dictionary, cell: Vector2i, step: Vector2i, tiles: Array)
 	return count
 
 
-## Puny objects standing on our cells, -1 where none: bridges and docks as
-## planks the way they span (span_axis: a single plank, or the ends and
-## middles of a run) and cave mouths, every one a way on to somewhere: the
-## dark mouth in the rock, bare (CAVE_MOUTH).
+## What stands on our cells, -1 where nothing does: bridges and docks as
+## planks the way they span (`deck`). A cave's mouth is EntranceArt's.
 static func object_at(grid: Dictionary, cell: Vector2i) -> int:
 	match grid.get(cell, ""):
 		"bridge", "dock":
-			if span_axis(grid, cell) == Vector2i.RIGHT:
-				var west := _run(grid, cell, Vector2i.LEFT, SPANS) > 0
-				var east := _run(grid, cell, Vector2i.RIGHT, SPANS) > 0
-				if not west and not east:
-					return 821
-				return 876 if west and east else (875 if east else 877)
-			var north := _run(grid, cell, Vector2i.UP, SPANS) > 0
-			var south := _run(grid, cell, Vector2i.DOWN, SPANS) > 0
-			if not north and not south:
-				return 848
-			return 847 if north and south else (820 if south else 874)
-		"cave":
-			return CAVE_MOUTH
+			return PunySheet.OWN + deck(grid, cell)
 	return -1
+
+
+## Which picture of DECKS a bridge's or a dock's `cell` is: its boards by how
+## far along the way it lies, so the cells abreast share theirs; its column by
+## which of its sides and of its ends lie open.
+static func deck(grid: Dictionary, cell: Vector2i) -> int:
+	var along := span_axis(grid, cell)
+	var over := Vector2i(along.y, along.x)
+	var row: int = BOARDS[posmod(cell.x if along == Vector2i.RIGHT else cell.y, BOARDS.size())] + (DECK_ROWS / 2 if along == Vector2i.RIGHT else 0)
+	return row * PunySheet.OWN_COLUMNS + _in_run(grid, cell, over) * 4 + _in_run(grid, cell, along)
+
+
+## Where `cell` lies among the planks along `step`: 0 alone, 1 the first of
+## them, 2 between two, 3 the last.
+static func _in_run(grid: Dictionary, cell: Vector2i, step: Vector2i) -> int:
+	var before: bool = grid.get(cell - step, "") in SPANS
+	var after: bool = grid.get(cell + step, "") in SPANS
+	return 2 if before and after else (1 if after else (3 if before else 0))
 
 
 ## Which way the planks of a bridge or dock run through `cell`:

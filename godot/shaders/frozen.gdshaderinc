@@ -5,11 +5,14 @@
 // slow noise bends it off the grid as region_tint's edges are.
 // The ice is pale and flat, what lies under it a ghost, bluer where it lies
 // deep; thin cracks run between its plates here and there; a lip of deeper
-// blue rims it, and frost creeps a little way out past it, thinning in the
-// same 2px Bayer dither as the regions' edges. A few reflections lie on its
+// blue rims it, and frost creeps a little way out past it, thinning pixel by
+// pixel; the wind has laid a little snow in along it. Flat tones of the
+// paintbox, that meet in level strokes. A few reflections lie on its
 // polish, and now and then a glint catches the light and goes out. All of it
 // in whole pixels of the art, so it reads as drawn, not smudged.
 // The shader including it gives hash(vec2), value_noise(vec2) and world_time.
+
+#include "res://shaders/paintbox.gdshaderinc"
 
 const float ICE_CELL = 16.0;
 // How far the shore wanders off the grid, in pixels, and how wide its bends.
@@ -19,12 +22,7 @@ const float ICE_SHORE_BENDS = 1.3;
 // and the ice's lip runs in to LIP.
 const float ICE_HALO = 0.36;
 const float ICE_LIP = 0.56;
-const vec3 ICE_PALE = vec3(0.8, 0.92, 1.0);
-const vec3 ICE_DEEP = vec3(0.6, 0.78, 0.94);
-const vec3 ICE_CRACK = vec3(0.55, 0.71, 0.88);
 const vec3 ICE_LIP_TONE = vec3(0.68, 0.8, 0.94);
-const vec3 ICE_FROST = vec3(0.9, 0.96, 1.0);
-const vec3 ICE_SHEEN = vec3(0.97, 1.0, 1.0);
 // The ice's plates, about this many pixels across, and how much of it is
 // cracked between them.
 const float ICE_PLATE = 30.0;
@@ -85,33 +83,34 @@ vec2 ice_shore_at(vec2 px) {
 }
 
 // The ice over `base` (display colours) at the art pixel `px`, `reach` the
-// mask read at ice_shore_at(px), `threshold` the pixel's Bayer step, its
-// body toned by `tone` (the snow under the open air's is bright, its ghost
-// all but white): the colour, its alpha 0 where neither the ice nor its
-// frost lies.
-vec4 ice_over(vec3 base, vec2 px, float reach, float threshold, vec3 tone) {
+// mask read at ice_shore_at(px), its body toned by `tone` (the snow under
+// the open air's is bright, its ghost all but white): the colour, its alpha
+// 0 where neither the ice nor its frost lies.
+vec4 ice_over(vec3 base, vec2 px, float reach, vec3 tone) {
 	if (reach < ICE_HALO) {
 		return vec4(base, 0.0);
 	}
 	if (reach < 0.5) {
 		// Frost by the shore, thinning out.
 		float out_to = (reach - ICE_HALO) / (0.5 - ICE_HALO);
-		if (out_to * out_to < threshold) {
+		if (out_to * out_to < hash(floor(px) + 0.6)) {
 			return vec4(base, 0.0);
 		}
-		return vec4(mix(base, ICE_FROST, 0.32), 1.0);
+		return vec4(mix(base, INK_ICE[4], 0.32), 1.0);
 	}
-	// Pale, flat ice, bluer where it lies deep (in 2px steps of the
-	// dither), what lies under it only a ghost.
-	float depth = smoothstep(0.4, 0.75, value_noise(px / 44.0 + 3.7));
-	vec3 ice = depth > threshold ? mix(ICE_PALE, ICE_DEEP, 0.4) : ICE_PALE;
+	// Pale, flat ice, bluer where it lies deep and whiter where the snow has
+	// blown over it, what lies under it only a ghost.
+	float stroke = value_noise(vec2(px.x / 23.0, floor(px.y) / 3.0) + 11.4) - 0.5;
+	float depth = value_noise(px / 44.0 + 3.7) + stroke * 0.22;
+	float blown = value_noise(px / vec2(38.0, 17.0) + 27.3) + stroke * 0.3 + (0.62 - min(reach, 0.62)) * 2.2;
+	vec3 ice = blown > 0.8 ? INK_ICE[4] : (depth > 0.6 ? mix(INK_ICE[2], INK_ICE[3], 0.35) : INK_ICE[3]);
 	float luma = dot(base, vec3(0.299, 0.587, 0.114));
-	ice *= (0.86 + 0.28 * luma) * tone;
+	ice *= (0.92 + 0.2 * luma) * tone;
 	// Thin cracks between its plates, across some of it, broken off along
 	// their way.
 	if (value_noise(px / 70.0 + 9.1) > 1.0 - ICE_CRACKED && value_noise(px / 11.0 + 5.3) > 0.3
 			&& ice_plate_edge(px / ICE_PLATE) * ICE_PLATE < 0.7) {
-		ice = ICE_CRACK;
+		ice = INK_ICE[1];
 	}
 	if (reach < ICE_LIP) {
 		ice *= ICE_LIP_TONE;
@@ -126,7 +125,7 @@ vec4 ice_over(vec3 base, vec2 px, float reach, float threshold, vec3 tone) {
 			float x = q.x - float(line) * 3.0;
 			float along = run - float(line) * 2.0;
 			if (along > 1.0 && x >= 0.0 && x < along && q.y == -x) {
-				ice = mix(ice, ICE_SHEEN, 0.6);
+				ice = INK_ICE[5];
 			}
 		}
 	}

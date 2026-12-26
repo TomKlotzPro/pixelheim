@@ -262,11 +262,8 @@ func field_beside() -> String:
 
 
 func field_book() -> String:
-	var pieces: Array = world.view.buildings.get("art", {}).values() + world.view.buildings.get("objects", {}).values()
-	var books := pieces.filter(func(name: Variant) -> bool: return name is String and "_book" in name)
-	if books.is_empty():
-		return ""
-	return "shut" if books.any(func(name: String) -> bool: return "shut_book" in name) else "open"
+	var names: Array = world.view.room.get("pieces", []).map(func(piece: Dictionary) -> String: return piece["name"])
+	return "shut" if names.has("desk_orders_shut") else ("open" if names.has("desk_orders") else "")
 
 
 func field_boss() -> String:
@@ -413,7 +410,7 @@ func field_day() -> String:
 func field_decor() -> String:
 	if world.view == null or not PunyTerrain.is_outdoor(world.map.grid):
 		return ""
-	return str(world.view.field.size())
+	return str(world.view.field.size() + world.view.woods.size())
 
 
 func field_delivered() -> String:
@@ -568,9 +565,8 @@ func field_foes() -> String:
 
 
 ## On a held place (Hamlet.HELD): who holds it, its houses, the banners
-## hung in its holder's colour, its pieces two tiles tall standing whole
-## (Hamlet.TOPS) and its paved cells worn:
-## turncoats:houses5,red2,tops4,worn35 (PIX-399).
+## hung in its holder's colour, its arms out (racks, harness and dummies) and
+## its paved cells worn: turncoats:houses5,red3,arms7,worn35 (PIX-399).
 func field_fort() -> String:
 	if world.map == null or world.view == null:
 		return ""
@@ -578,14 +574,13 @@ func field_fort() -> String:
 	if by == "":
 		return ""
 	var banners := {}
-	var tops := 0
+	var arms := 0
 	for piece: Dictionary in world.view.hamlet["pieces"]:
 		if piece.has("banner"):
 			banners[piece["banner"]] = int(banners.get(piece["banner"], 0)) + 1
-		if piece.has("top"):
-			tops += 1
-	var hung: Array = banners.keys().map(func(colour: String) -> String: return "%s%d" % [colour, banners[colour] / 2])
-	return "%s:houses%d,%stops%d,worn%d" % [by, PunyTown.houses(world.map.grid).size(), "".join(hung.map(func(each: String) -> String: return each + ",")), tops, world.view.worn_paving.size()]
+		arms += int(String(piece.get("art", "")).get_slice("_", 0) in ["rack", "armour", "dummy"])
+	var hung: Array = banners.keys().map(func(colour: String) -> String: return "%s%d" % [colour, banners[colour]])
+	return "%s:houses%d,%sarms%d,worn%d" % [by, PunyTown.houses(world.map.grid).size(), "".join(hung.map(func(each: String) -> String: return each + ",")), arms, world.view.worn_paving.size()]
 
 
 func field_fought() -> String:
@@ -600,28 +595,12 @@ func field_free() -> String:
 	return str(GameState.free_slot()) if flags.has("launch") else ""
 
 
-func field_fronts() -> String:
-	if world.map == null or world.map.id != "town" or world.view == null or world.view.buildings["pieces"].is_empty():
-		return ""
-	var middles := [PunyTown.WALL]
-	for own: Array in Hamlet.FRONTS.values():
-		if not own.is_empty():
-			middles.append(own[1])
-	var worn := {}
-	for tile: int in world.view.buildings["pieces"].values():
-		if tile in middles:
-			worn[tile] = true
-	var ivy: Array = Yards.IVY_RAGGED.values() + Yards.IVY_FULL.values()
-	var climbing: int = world.view.buildings["decor"].values().filter(func(tile: int) -> bool: return tile in ivy).size()
-	return "%d:fronts%d,ivy%d" % [GameState.town_tier(), worn.size(), climbing]
-
-
 func field_frozen() -> String:
 	var view: MapView = world.view
 	if view == null or view.frozen == null:
 		return ""
 	var on := "ground" if view.ground_layer != null and view.ground_layer.material == view.frozen and view.frozen.get_shader_parameter("ice_life") else "floor"
-	var mask := (view.frozen.get_shader_parameter("ice_map") as Texture2D).get_image()
+	var mask := GroundPlans.read(view.frozen, "ice") if on == "ground" else (view.frozen.get_shader_parameter("ice_map") as Texture2D).get_image()
 	var cells := 0
 	for y in mask.get_height():
 		for x in mask.get_width():
@@ -669,16 +648,15 @@ func field_hall() -> String:
 	var view: MapView = world.view
 	if view == null:
 		return ""
-	if world.map.id == "town_hall" and view.buildings.has("tops"):
-		var table := PunyInterior.placed(world.map.id + world.map.variant, "council")
-		var laid := func(cell: Vector2i) -> bool: return table.has_point(cell)
-		return "laid" if (view.buildings["tops"] as Dictionary).keys().any(laid) else "bare"
-	var house := CampsLayer.hall(view)
-	if house.size == Vector2i.ZERO or not view.layers.has("pieces"):
-		return ""
-	var lit := view.panes.filter(func(pane: Node2D) -> bool:
-		return is_instance_valid(pane) and pane.visible and house.has_point(Vector2i(pane.position) / MapView.TILE)).size()
-	return "%s panes %d" % ["scorched" if view.layers.has("ashen") else "whole", lit]
+	if world.map.id == "town_hall":
+		return "cold" if view.untended() else "kept"
+	for house in view.homes:
+		if house["piece"] not in ["hall", "far_hall"] or not view.houses.has(house["rect"]):
+			continue
+		var stood: Node2D = view.houses[house["rect"]]
+		var lit := stood.get_children().filter(func(part: Node) -> bool: return part.has_meta("cell") and (part as CanvasItem).visible).size()
+		return "%s panes %d" % ["whole" if (stood.get_child(0) as CanvasItem).self_modulate == Color.WHITE else "scorched", lit]
+	return ""
 
 
 func field_hamlet() -> String:
@@ -735,14 +713,12 @@ func field_home() -> String:
 func field_homes() -> String:
 	if world.map == null or world.view == null or Hamlet.look_of(world.map.id) == "":
 		return ""
-	# The map as its file has it: by the report, the world's copy holds every roof as plain `roof`.
-	var homes := Hamlet.homes(MapData.load_by_id(world.map.id))
 	var looks := {}
-	for home: String in homes:
-		looks[home] = true
-	var lamps: Array = world.view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool:
-		return piece.get("art", "") in ["lantern", "lamp_post"] or piece.has("glow"))
-	return "%d:looks%d:lamps%d" % [homes.size(), looks.size(), lamps.size()]
+	for home in world.view.homes:
+		looks[home["piece"]] = true
+	var lamps: int = world.view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "lamp_post").size()
+	lamps += world.view.houses.values().filter(func(house: Node2D) -> bool: return house.has_meta("halo")).size()
+	return "%d:looks%d:lamps%d" % [world.view.homes.size(), looks.size(), lamps]
 
 
 func field_hour() -> String:
@@ -859,7 +835,7 @@ func field_lamplight() -> String:
 	if view == null:
 		return ""
 	# A room always says.
-	var room := PunyInterior.is_room(world.map.id)
+	var room := RoomArt.is_room(world.map.id)
 	if not room and view.lamps.is_empty() and view.panes.is_empty() and view.flames.is_empty() and view.beams.is_empty():
 		return ""
 	var lit := view.lamps.filter(func(lamp: Dictionary) -> bool: return is_instance_valid(lamp["flame"]) and lamp["flame"].visible).size()
@@ -1207,12 +1183,12 @@ func field_scorch() -> String:
 		return ""
 	var counts := {
 		"burnt": view.kept.burnt.size(), "snags": view.snags.size(), "cinders": view.ember_layer.get_used_cells().size(),
-		"rails": int(view.workings.get("rails", 0)), "spoil": int(view.workings.get("spoil", 0)), "standing": int(view.workings.get("standing", 0)),
+		"rails": int(view.workings.get("rails", 0)), "standing": int(view.workings.get("standing", 0)),
 	}
 	if counts.values().all(func(n: int) -> bool: return n == 0):
 		return ""
 	var parts: PackedStringArray = []
-	for kind: String in ["burnt", "snags", "cinders", "rails", "spoil", "standing"]:
+	for kind: String in ["burnt", "snags", "cinders", "rails", "standing"]:
 		parts.append("%s%d" % [kind, counts[kind]])
 	return ",".join(parts)
 
@@ -1223,7 +1199,7 @@ func field_shadows() -> String:
 		return ""
 	var group: CanvasItem = view.layers["shadows"]
 	var sun := roundi(DayNight.sun(GameState.world.steps).z * 100.0) if group.visible else 0
-	return "standing %d houses %d sun %d" % [view.casters.size(), ShadowsLayer.houses_of(view.buildings["pieces"]).size() if view.layers.has("pieces") else 0, sun]
+	return "standing %d houses %d sun %d" % [view.casters.size(), view.house_shadows.size(), sun]
 
 
 func field_shortcut() -> String:
@@ -1325,7 +1301,7 @@ func field_street() -> String:
 	var cell: Vector2i = world.player_cell
 	if view.streets.has(cell):
 		return view.streets[cell]
-	return "worn" if view.wear_layer.get_cell_source_id(cell) >= 0 else ""
+	return "worn" if world.map.tile_at(cell) == RoadShape.ROAD else ""
 
 
 func field_tab() -> String:
@@ -1454,7 +1430,7 @@ func field_torches() -> String:
 	if world.view == null or world.map.style != "cave":
 		return ""
 	var torches: Array[Vector2i] = world.view.wall_torches
-	var loose := torches.filter(func(cell: Vector2i) -> bool: return not PunyDungeon.on_face(world.map.grid, cell)).size()
+	var loose := torches.filter(func(cell: Vector2i) -> bool: return not DungeonLook.on_face(world.map.grid, cell)).size()
 	return str(torches.size()) + (" %d loose" % loose if loose > 0 else "")
 
 

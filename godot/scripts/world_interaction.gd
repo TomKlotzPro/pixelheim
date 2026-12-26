@@ -223,8 +223,17 @@ func interact() -> void:
 			world.add_child(preload("res://scripts/bank_screen.gd").new())
 			world.hud.hint("bank")
 		else:
+			if _changes_hands(beside["npc"]["id"]):
+				world.player.hold_out()
+				(beside["who"] as Npc).hold_out(-(beside["side"] as Vector2i))
 			talk(beside["npc"])
 		return
+
+
+## Whether the next word with `id` hands something over: a letter, a piece of
+## the Post's or what a quest asked for.
+static func _changes_hands(id: String) -> bool:
+	return not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
 
 
 ## What E takes facing `cell` ahead of the folk beside, in E's order, or &""
@@ -306,7 +315,7 @@ func take_post() -> void:
 ## bed's foot is the bed: E rests there, nothing can be set on it), else the
 ## web's tile.
 func _tile_in_hand(cell: Vector2i) -> String:
-	return world.view.buildings.get("over", {}).get(cell, world.map.tile_at(cell))
+	return world.view.room.get("over", {}).get(cell, world.map.tile_at(cell))
 
 
 ## Every question asked forgotten (World._enter_map: they go with the
@@ -830,7 +839,7 @@ func open_chest(chest: Dictionary) -> void:
 	if result["mimic"]:
 		world.foes.mimic_wakes(sprite, chest)
 		return
-	sprite.texture = MapView.treasure_texture(chest, true)
+	MapView.show_chest(sprite, true)
 	Sound.play("chest_open")
 	# What it held rises out of it (PIX-245).
 	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING, true, true)
@@ -893,7 +902,7 @@ func _water_beside() -> Dictionary:
 	# built, as the old faced-cell rule allowed (PIX-464's review).
 	if water.is_empty():
 		for side: Vector2i in [Vector2i(world.player.facing)] + Npcs.SIDES:
-			if world.map.tile_at(world.player_cell + side) == "well":
+			if _gives_water(world.player_cell + side):
 				water = {"cell": world.player_cell + side, "ruin": -1}
 				break
 	if not water.is_empty() and water["cell"] != facing_cell() and not world.folk.beside().is_empty():
@@ -901,20 +910,25 @@ func _water_beside() -> Dictionary:
 	return water
 
 
+## Whether `cell` is a well's, or one the fountain's steps lie on.
+func _gives_water(cell: Vector2i) -> bool:
+	return world.map.tile_at(cell) == "well" or world.view.outdoor_props["props"].any(func(prop: Dictionary) -> bool: return prop["kind"] == "fountain" and cell in prop["covers"])
+
+
 ## The night's bucket is full: the Night of Ash's, or the Night of Bells'.
 func _bucket_full() -> bool:
 	return prologue_bucket if GameState.progression.prologue == Prologue.FIRES else world.night.bucket
 
 
-## The cells the well is drawn over (PIX-460: Shade's stands two wide under
-## its roof, and E took only its one cell).
+## The cells the well is drawn over (PIX-460: it stands two wide under its
+## roof, and E took only its one cell).
 func _well_cells() -> Rect2i:
 	var cell := Prologue.well()
 	var drawn := Rect2i(cell, Vector2i.ONE)
 	for prop: Dictionary in world.view.outdoor_props["props"]:
 		if prop["cell"] == cell:
-			for tile: Array in prop["tiles"]:
-				drawn = drawn.merge(Rect2i(cell + Vector2i(tile[0]), Vector2i.ONE))
+			for own: Vector2i in prop["covers"]:
+				drawn = drawn.merge(Rect2i(own, Vector2i.ONE))
 	return drawn
 
 
@@ -1074,6 +1088,9 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 		return Rect2()
 	if kind in LATER and GameState.progression.prologue != Prologue.DONE:
 		return Rect2()
+	# A boss stands before its hoard: the cap sat on the boss all through the fight.
+	if kind == &"chest" and world.hud.boss_bar.following():
+		return Rect2()
 	if kind == &"reading":
 		var reading := Letters.reading_at(map.id, cell)
 		var book: Rect2 = world.view.drawn_in(Letters.reading_rect(reading))
@@ -1081,25 +1098,27 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 	if kind == &"ledger":
 		var ledger := _ledger_at(cell)
 		var desk: Rect2i = _ledgers()[ledger]
-		return _pixels(desk.grow_side(SIDE_TOP, 1) if ledger == "bank" else desk)
+		# The hall's by its drawing; Mirelle's in town, over her at its head.
+		var drawn: Rect2 = world.view.drawn_in(desk)
+		return drawn if drawn.has_area() else _pixels(desk.grow_side(SIDE_TOP, 1))
 	if kind == &"lantern":
 		return Rect2(MapView.center(cell) + Night.LANTERN_DRAWN.position, Night.LANTERN_DRAWN.size)
-	var top := cell
-	var over: Dictionary = world.view.buildings.get("over", {})
-	while (over.has(top) or over.has(top + Vector2i.UP)) and _tile_in_hand(top + Vector2i.UP) == _tile_in_hand(cell):
-		top += Vector2i.UP
+	# A room's furniture stands taller than its cell: all of it, but never
+	# past the wall's own top, where the prompt would leave the room.
+	var stands: Rect2 = world.view.drawn_in(Rect2i(cell, Vector2i.ONE))
+	if stands.has_area():
+		return stands.grow_side(SIDE_TOP, minf(0.0, stands.position.y - MapView.TILE))
 	var rise: float = {
-		&"post_box": HamletArt.size("post_box_full").y - MapView.TILE,
-		&"bench": RouteArt.size("bench").y - MapView.TILE,
-		&"signpost": RouteArt.size("signpost").y - MapView.TILE,
+		&"post_box": HamletArt.size("post_box").y - MapView.TILE,
+		&"bench": HamletArt.size("bench").y - MapView.TILE,
+		&"signpost": HamletArt.size("signpost").y - MapView.TILE,
 	}.get(kind, 0.0)
-	var rect := _pixels(Rect2i(top, Vector2i(1, cell.y - top.y + 1))).grow_side(SIDE_TOP, maxf(rise, 0.0))
-	# A sign hung over the door (the house's, PIX-692: the cap stood on its
-	# key): all of it, so the cap clears it, over it or beside it.
-	for hung: Dictionary in world.view.door_signs:
-		if hung["door"] == cell and hung["node"] != null:
-			var side := (ShopSign.WIDE - MapView.TILE) / 2.0
-			return rect.grow_individual(side, ShopSign.HIGH, side, 0.0)
+	var rect := _pixels(Rect2i(cell, Vector2i.ONE)).grow_side(SIDE_TOP, maxf(rise, 0.0))
+	# A house's door stands taller than its cell (HouseArt): all of it, so the
+	# cap clears it.
+	for house in world.view.homes:
+		if house["door"] == cell:
+			return rect.merge(HouseArt.door_of(house))
 	return rect
 
 
@@ -1216,7 +1235,7 @@ func _show_at(spot: Vector2) -> void:
 ## counting table by it once she's settled ("bank"); their cells.
 func _ledgers() -> Dictionary:
 	if world.map.id == "town_hall":
-		return {"hall": PunyInterior.placed(world.map.id + world.map.variant, "ledger_desk")}
+		return {"hall": RoomArt.placed(world.map.id + world.map.variant, "desk")}
 	if world.map.id == "town" and GameState.holdings.is_settled("settler_mirelle"):
 		return {"bank": Town.bank_desk()}
 	return {}

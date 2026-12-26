@@ -1,7 +1,7 @@
 extends GutTest
 ## The open country's grass (Meadow): the land pushes it tall by the trees
 ## and the water, short on a road, and feet tread it bare at a pack's home
-## and along a trail; and the shader reads the noise at the size it's made.
+## and along a trail; and the shader reads its sheets as they are drawn.
 
 
 ## What a map's land does at the middle of each of `cells`: [how much
@@ -9,7 +9,7 @@ extends GutTest
 static func _pushes(map_id: String, cells: Array) -> Array:
 	var map := MapData.load_by_id(map_id)
 	var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
-	var image := kept.meadow_map.get_image()
+	var image := kept.meadow_image
 	assert(image.get_size() == (map.size + Vector2i.ONE * 2 * kept._ring) * Meadow.FINE)
 	return cells.map(func(cell: Vector2i) -> Array:
 		var at := image.get_pixelv(Vector2i((Vector2(cell) + Vector2.ONE * (kept._ring + 0.5)) * Meadow.FINE))
@@ -39,6 +39,16 @@ func test_the_trails_are_worn_from_end_to_end() -> void:
 				assert_lt(pushes[i][0], -0.2, "%s: worn at %s" % [map_id, bends[i]])
 
 
-func test_the_shader_reads_the_noise_at_its_size() -> void:
-	assert_eq(Meadow.noise().get_size(), Vector2.ONE * Meadow.SHEET)
-	assert_string_contains(FileAccess.get_file_as_string("res://shaders/meadow.gdshaderinc"), "(NOISE_TEXEL * %d.0)" % Meadow.SHEET)
+## The land's sheets (tools/hand/ground.py) hold what the shader counts on: a
+## row of inks a country, then the marks', the stones', each paving's and the
+## moss's.
+func test_the_shader_reads_the_sheets_as_they_are_drawn() -> void:
+	var shader := FileAccess.get_file_as_string("res://shaders/meadow.gdshaderinc")
+	for sheet: String in Meadow.SHEETS:
+		assert_string_contains(shader, "uniform sampler2D %s" % sheet)
+	var rows := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_height() - Meadow.INKS_ROW
+	assert_string_contains(shader, "const int STONES_ROW = %d;" % Meadow.STONES_ROW)
+	assert_string_contains(shader, "const int INKS_ROW = %d;" % Meadow.INKS_ROW)
+	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - 1 - Streets.LOOKS.size()))
+	assert_string_contains(shader, "const int LAND_MOSS = %d;" % (rows - 1))
+	assert_string_contains(shader, "const int SOIL_LOOK = %d;" % (Streets.LOOKS.find("soil") + 1))

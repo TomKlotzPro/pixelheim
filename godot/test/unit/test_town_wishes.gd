@@ -67,8 +67,7 @@ func test_funded_it_stands_the_next_morning() -> void:
 
 ## Each wish's piece lies by its owner's haunt and never takes a yard's
 ## place: laid with every yard of its age and the ages after (test_yards
-## holds them clear of everyone's way), and the cat's box takes its
-## window's flowered one away.
+## holds them clear of everyone's way), and the cat's box is under a window.
 func test_each_piece_stands_at_every_age_from_its_own() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
 		var town := TownYards._town(age)
@@ -77,5 +76,9 @@ func test_each_piece_stands_at_every_age_from_its_own() -> void:
 			if piece.has("wish"):
 				laid[piece["wish"]] = true
 		assert_eq(laid.keys().size(), TownYards.wishes_through(age).size(), "age %d: every wish of its ages laid" % age)
-		var cat: Array = town["planned"]["pieces"].filter(func(piece: Dictionary) -> bool: return piece["cell"] == Vector2i(59, 10) and piece["kind"] == "wall")
-		assert_eq(cat.map(func(piece: Dictionary) -> String: return piece.get("art", "")), ["window_box_cat"], "age %d: one box under the cat's window" % age)
+		for piece: Dictionary in town["planned"]["pieces"].filter(func(laid_piece: Dictionary) -> bool: return laid_piece.get("art", "") == "window_box_cat"):
+			var middle: Vector2 = Vector2(piece["cell"] * MapView.TILE) + Vector2(piece["shift"].x + 8, 0)
+			for house in HouseArt.plan("town", town["map"].grid):
+				if (house["rect"] as Rect2i).has_point(piece["cell"]):
+					assert_true(HouseArt.panes(house["piece"]).any(func(pane: Rect2i) -> bool:
+						return Rect2(HouseArt.point(house["piece"], HouseArt.foot_of(house["rect"]), [pane.position.x, pane.position.y]), pane.size).grow(1).has_point(middle - Vector2(0, 4))), "age %d: the cat's box under a window" % age)

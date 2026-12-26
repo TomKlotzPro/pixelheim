@@ -7,20 +7,8 @@ extends GutTest
 ## Liane's observatory a bedroom. Now: a post with its lantern drawn in
 ## Shade's palette, its glass alone lit at night; a window's own glass lit
 ## and its light thrown on the ground below it; a room's day through its
-## windows and its candles at night; patterned rugs; a telescope, a chart
-## of the sky and a globe of it in the observatory.
-
-## The rug bands of the Medieval Age atlas that are a plain colour, by their
-## first row (each four rows, columns 119 to 130): green, red, teal.
-const PLAIN_RUG_ROWS := [24, 36, 48]
-const RUG_COLUMNS := Vector2i(119, 130)
-## The rooms and their furnished layouts (interiors.json's keys).
-const ROOMS := {
-	"town_inn": ["town_inn", 1], "town_shop": ["town_shop", 1], "town_smith": ["town_smith", 1],
-	"town_alchemist": ["town_alchemist", 1], "town_hall": ["town_hall", 1],
-	"town_house": ["town_house", 1], "town_house@2": ["town_house", 2], "town_house@3": ["town_house", 3],
-	"observatory": ["observatory", 1], "keep": ["keep", 1], "morvax_forge": ["morvax_forge", 1],
-}
+## windows and its candles at night; a telescope, a chart of the sky and a
+## globe of it in the observatory.
 
 var _saved := {}
 
@@ -42,48 +30,29 @@ func after_each() -> void:
 
 
 ## Each cell of `rows` that isn't clear.
-static func _drawn(rows: Array) -> Array[Vector2i]:
-	var out: Array[Vector2i] = []
-	for y in rows.size():
-		for x in String(rows[y]).length():
-			if String(rows[y])[x] != ".":
-				out.append(Vector2i(x, y))
-	return out
 
 
+## Our own dragon's lamps (WorldArt's `things`): cold by day, their flame
+## where the picture says it is.
 func test_a_lamp_is_a_post_with_its_lantern() -> void:
-	var size := LampArt.size()
-	assert_eq(size, Vector2i(16, 32), "a cell wide, two tall: taller than the hero, standing in its cell")
-	for row: String in LampArt.POST:
-		assert_eq(row.length(), size.x)
-		for key in row:
-			assert_true(key == "." or LampArt.PALETTE.has(key), "%s is in Shade's palette" % key)
-	# What stands on the ground is inside the foot the hero is stopped by.
-	var pixels := _drawn(LampArt.POST)
-	var bottom := pixels.map(func(at: Vector2i) -> int: return at.y).max() as int
-	for at: Vector2i in pixels:
-		if at.y == bottom:
-			assert_between(at.x, int(PunyProps.LAMP_FOOT.position.x), int(PunyProps.LAMP_FOOT.end.x) - 1, "its foot at x %d" % at.x)
-	assert_eq(bottom, size.y - 2, "on the ground: the post's foot on its cell's bottom")
-	assert_eq(LampArt.post().get_size(), Vector2(size))
+	for name: String in LampArt.LOOKS:
+		var art: String = LampArt.LOOKS[name]
+		var look := LampArt.look(name)
+		var size := WorldArt.size("things", art)
+		assert_gt(size.y, 16, "%s: taller than its cell" % art)
+		assert_true(Rect2(Vector2.ZERO, size).has_point(look["foot"]), "%s: its foot on its picture" % art)
+		assert_eq((look["halos"] as Array).size(), 2 if name == "double" else 1, "%s: a halo a lantern" % art)
+		for halo: Vector2 in look["halos"]:
+			assert_true(Rect2(Vector2.ZERO, size).has_point(halo), "%s: its halo at its own flame, %s" % [art, halo])
+	assert_gt(WorldArt.size("things", "lamp_post").y, 32, "a street lamp stands over the folk's heads")
 
 
+## By night a lamp's flame moves in its glass and nothing else of it does.
 func test_only_the_lanterns_glass_lights_up() -> void:
-	var glass := Rect2i(LampArt.GLASS_AT, Vector2i(4, LampArt.LIT[0].size()))
-	assert_true(Rect2(glass).has_point(LampArt.HALO_AT), "the halo round the glass")
-	var frames := LampArt.glass()
-	assert_eq(frames.get_frame_count("default"), LampArt.LIT.size(), "the flame's beats")
-	for i in frames.get_frame_count("default"):
-		var image := frames.get_frame_texture("default", i).get_image()
-		assert_eq(image.get_size(), LampArt.size(), "laid over the post")
-		for y in image.get_height():
-			for x in image.get_width():
-				if image.get_pixel(x, y).a > 0.0:
-					assert_true(glass.has_point(Vector2i(x, y)), "beat %d lights (%d, %d), on the glass" % [i, x, y])
-	# The post's glass is cold glass by day: no flame drawn into it.
-	for y in range(glass.position.y, glass.end.y):
-		for x in range(glass.position.x, glass.end.x):
-			assert_false(String(LampArt.POST[y])[x] in ["y", "Y", "a", "r"], "cold at (%d, %d)" % [x, y])
+	for name: String in LampArt.LOOKS:
+		var lit: SpriteFrames = LampArt.look(name)["lit"]
+		assert_gt(lit.get_frame_count("default"), 1, "%s: the flame's beats" % name)
+		assert_eq(lit.get_frame_texture("default", 0).get_size(), WorldArt.size("things", LampArt.LOOKS[name]) as Vector2, "%s: laid over its post" % name)
 
 
 func test_a_windows_light_falls_on_the_ground_below_it() -> void:
@@ -121,52 +90,16 @@ func test_the_day_through_a_window_follows_the_sky() -> void:
 	assert_gt(Lights.darkness(Lights.INDOOR_NIGHT), 0.85, "and dark at night but for its candles")
 
 
-func test_every_room_has_a_patterned_rug() -> void:
-	var families: Dictionary = PunyInterior.interiors()["rugFamilies"]
-	for room_key: String in ROOMS:
-		var rugs: Array = PunyInterior.interiors()["rooms"][room_key].get("rugs", [])
-		assert_gt(rugs.size(), 0, "%s has a rug" % room_key)
-		for rug: Array in rugs:
-			assert_true(families.has(rug[0]), "%s: %s is a rug" % [room_key, rug[0]])
-	for family: String in families:
-		for tile: int in families[family]:
-			var row := tile / PunyTown.COLUMNS
-			var column := tile % PunyTown.COLUMNS
-			assert_between(column, RUG_COLUMNS.x, RUG_COLUMNS.y, "%s is a rug tile" % family)
-			for plain: int in PLAIN_RUG_ROWS:
-				assert_false(row >= plain and row < plain + 4, "%s: tile %d is one of the plain bands" % [family, tile])
-
-
 func test_lianes_observatory_keeps_the_stars() -> void:
 	var map := MapData.load_tiered("observatory", [], 1)
-	var dressed := PunyInterior.furnish("observatory", map.grid, PunyInterior.reserved(map))
-	assert_eq(dressed["skipped"], [], "every piece fits")
-	var art: Dictionary = dressed["art"]
-	for piece: String in ["telescope", "star_chart", "star_globe"]:
-		assert_true(art.values().has(piece), "the %s" % piece)
-	for cell: Vector2i in art:
-		var big := RoomArt.cells(art[cell])
-		for dy in big.y:
-			for dx in big.x:
-				var at: Vector2i = cell + Vector2i(dx, dy)
-				if art[cell] == "star_chart":
-					assert_eq(map.grid[at], "wall", "the chart hangs on the back wall")
-				else:
-					assert_has(dressed["blocked"], at, "the %s stands in the way at %s" % [art[cell], at])
-
-
-func test_pieces_drawn_in_code_take_whole_cells_in_shades_palette() -> void:
-	for piece: String in RoomArt.PIECES:
-		var rows: Array = RoomArt.PIECES[piece]
-		var size := Vector2i(String(rows[0]).length(), rows.size())
-		assert_eq(size.x % 16, 0, piece)
-		assert_eq(size.y % 16, 0, piece)
-		assert_eq(RoomArt.cells(piece), size / 16, piece)
-		for row: String in rows:
-			assert_eq(row.length(), size.x, piece)
-			for key in row:
-				assert_true(key == "." or LampArt.PALETTE.has(key), "%s: %s is in Shade's palette" % [piece, key])
-		assert_eq(RoomArt.texture(piece).get_size(), Vector2(size))
+	var plan := RoomArt.plan("observatory", map.grid)
+	for piece: String in ["telescope", "star_chart", "globe"]:
+		var there: Array = plan["pieces"].filter(func(laid: Dictionary) -> bool: return laid["name"] == piece)
+		assert_eq(there.size(), 1, "the %s" % piece)
+		if piece == "star_chart":
+			assert_eq(there[0]["way"], "hung", "the chart hangs on the back wall")
+		else:
+			assert_has(plan["blocked"], there[0]["cells"].position, "the %s stands in the way" % piece)
 
 
 func test_a_rooms_dust_floats_over_its_floor() -> void:
@@ -195,7 +128,7 @@ func _view(map: MapData) -> MapView:
 func test_a_rooms_windows_and_candles() -> void:
 	GameState.world.steps = 0.2 * DayNight.DAY_CYCLE_STEPS
 	var view := _view(MapData.load_tiered("town_inn", [], 1))
-	var windows: Array = view.buildings["walls"].values().filter(func(tile: int) -> bool: return tile == PunyTown.WINDOW)
+	var windows: Array = view.room["pieces"].filter(func(piece: Dictionary) -> bool: return WorldArt.about(piece["family"], piece["name"]).has("panes"))
 	assert_gt(windows.size(), 0)
 	assert_eq(view.beams.size(), windows.size(), "the day in through every window")
 	assert_eq(view.day_glows.size(), windows.size(), "every window's glass full of the sky")
@@ -216,17 +149,23 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 	GameState.settlement.town_tier = Town.MAX_TIER
 	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
 	var view := _view(MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1))
-	var windows: Array = view.buildings["pieces"].keys().filter(func(cell: Vector2i) -> bool: return view.buildings["pieces"][cell] == PunyTown.WINDOW)
-	assert_gt(windows.size(), 0)
-	assert_eq(view.panes.size(), windows.size(), "every window's glass lit")
-	for pane: Sprite2D in view.panes:
-		assert_eq(pane.texture, LampArt.panes(), "the window's own glass, lit")
-		assert_true(windows.has(Vector2i(pane.position / MapView.TILE)), "over its window")
-		var light: PointLight2D = pane.get_meta("light")
-		assert_eq(light.texture, Lights.spill(), "its light thrown on the ground below it")
-		assert_gt(light.position.y, pane.position.y + MapView.TILE - 1.0, "from the foot of the wall")
-	# The map's lamps and the yards' lamps on brackets at houses' corners
-	# (PIX-524).
+	var shining := 0
+	for rect: Rect2i in view.houses:
+		var root: Node2D = view.houses[rect]
+		var panes := root.get_children().filter(func(part: Node) -> bool: return view.panes.has(part))
+		assert_gt(panes.size(), 0, "the house at %s has its windows lit" % rect)
+		shining += panes.size()
+		for pane: Sprite2D in panes:
+			assert_true(pane.texture is AtlasTexture, "a window's own glass, of its house's night picture")
+			assert_lt(pane.texture.get_size().x, rect.size.x * MapView.TILE / 2.0, "a window, not the house")
+			if pane.has_meta("light"):
+				var light: PointLight2D = pane.get_meta("light")
+				assert_eq(light.texture, Lights.spill(), "its light thrown on the ground below it")
+				assert_eq(light.position.y, float(rect.end.y * MapView.TILE), "from the foot of the wall")
+	var walls: Array = view.panes.filter(func(pane: Node) -> bool: return (pane.texture as AtlasTexture).atlas == WorldArt.texture(Rampart.FAMILY, "tower", 0, true).atlas)
+	assert_eq(view.panes.size(), shining + walls.size(), "and nothing else shines as a window but the wall's own, its slits, towers and gate")
+	assert_false(walls.any(func(pane: Node) -> bool: return pane.has_meta("light")), "too high up to light the ground")
+	# The map's lamps and what hangs among the hamlet's pieces (PIX-524).
 	var hung: Array = view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lamp", false))
 	assert_eq(view.lamps.size(), view.outdoor_props["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").size() + hung.size(), "every lamp a lamp")
 	var looks := {}
@@ -234,10 +173,11 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 		for look: String in LampArt.LOOKS:
 			if (lamp["unlit"] as Sprite2D).texture == LampArt.look(look)["cold"]:
 				looks[look] = int(looks.get(look, 0)) + 1
-	assert_eq(looks.get("bracket", 0), hung.size(), "a lamp on a wall on its bracket")
+	assert_eq(int(looks.get("bracket", 0)) + int(looks.get("bracket_left", 0)), hung.size(), "a lamp on a wall on its bracket")
+	assert_gt(int(looks.get("post_left", 0)), 0, "the avenue's dragons look at one another")
 	var grand := Yards.SQUARE_LAMPS.size() if GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE else 0
 	assert_eq(looks.get("double", 0), grand, "the square's corners a lantern either side, from the Town age")
-	assert_eq(int(looks.get("post", 0)) + int(looks.get("bracket", 0)) + int(looks.get("double", 0)), view.lamps.size(), "every lamp in a look of its own")
+	assert_eq(looks.values().reduce(func(sum: int, count: int) -> int: return sum + count, 0), view.lamps.size(), "every lamp in a look of its own")
 
 
 ## The street lamps a scene holds dark (the first lamp's night) come back,
@@ -262,7 +202,7 @@ func test_lamps_held_dark_for_a_scene_all_come_back() -> void:
 	view.light_lamps(2, FirstLamp.GATE)
 	var pair: Array = burning.call()
 	pair.sort()
-	assert_eq(pair, [Vector2i(38, 3), Vector2i(42, 3)], "the gate's own two first")
+	assert_eq(pair, [Vector2i(38, 4), Vector2i(42, 4)], "the gate's own two first")
 	view.light_lamps(view.lamps.size())
 	assert_eq(burning.call().size(), view.lamps.size(), "none left dark")
 	view.set_night(false)
@@ -341,33 +281,81 @@ func test_the_huts_windows_light_one_by_one_as_the_towns() -> void:
 	GameState.post = kept_post
 
 
+## The square's paper lanterns light with the evening, before the night, and
+## go out with the street lamps: the first lamp's scene holds them all dark,
+## then gives them back, and Aske puts them out for good - but not Iva's tent,
+## where the hero is healed that night.
+func test_a_garlands_lanterns_go_with_the_street_lamps() -> void:
+	GameState.progression.prologue = Prologue.DONE
+	GameState.settlement.town_tier = Town.MAX_TIER
+	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
+	GameState.world.steps = 0.25 * DayNight.DAY_CYCLE_STEPS
+	var view := _view(MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1))
+	view.pitch_tent(Bells.cell(Bells.job("heal", ["settler_iva"], Town.MAX_TIER)["tent"]))
+	var tent := view.hut_glows.filter(func(glow: Node2D) -> bool: return not glow.has_meta("candle"))
+	assert_gt(tent.size(), 0, "Iva's tent glows")
+	var lit := func(night: bool) -> int:
+		view.set_night(night)
+		return view.hut_glows.filter(func(glow: Node2D) -> bool: return glow.visible and glow not in tent).size()
+	var all := view.hut_glows.size() - tent.size()
+	assert_gt(all, 4, "the City's garlands hang lanterns all year")
+	assert_eq(lit.call(false), 0, "cold by day")
+	GameState.world.steps = 13.8 / 24.0 * DayNight.DAY_CYCLE_STEPS
+	assert_eq(lit.call(false), all, "lit before the night")
+	GameState.world.steps = 0.75 * DayNight.DAY_CYCLE_STEPS
+	assert_eq(lit.call(true), all, "and through it")
+	view.light_lamps(0)
+	assert_eq(lit.call(true), 0, "held dark with the lamps")
+	view.light_lamps(view.lamps.size())
+	assert_eq(lit.call(true), all, "and back with them")
+	view.lamps_out()
+	assert_eq(lit.call(true), 0, "put out with them")
+	assert_true(tent.all(func(glow: Node2D) -> bool: return glow.visible), "Iva's tent still lit")
+
+
 ## PIX-535: on the Night of Ash the empty hall's hearth and candles still
-## burnt. Out that night; the next day they burn again.
+## burnt. Out that night, their mouths and wicks cold (PIX-543); the next day
+## they burn again.
 func test_the_halls_fires_are_out_on_the_night_of_ash() -> void:
-	var fires := func(view: MapView) -> int:
-		return view.props.find_children("*", "AnimatedSprite2D", true, false).size() + view.flames.size()
 	GameState.progression.prologue = 6
 	var ash := _view(MapData.load_tiered("town_hall", [], 1))
-	assert_eq(fires.call(ash), 0, "no hearth, no candle in the empty hall")
+	assert_eq(_burning(ash), 0, "no hearth, no candle in the empty hall")
 	assert_eq(ash.props.find_children("*", "PointLight2D", true, false).size(), ash.beams.size(), "and no light but the windows'")
-	var drawn: Array = []
-	for part: String in ["objects", "tops", "lifted"]:
-		drawn += (ash.buildings[part] as Dictionary).values()
-	for tile: int in drawn:
-		assert_does_not_have(PunyInterior.FLAMES, tile, "no flame left in Shade's tiles")
-	assert_has(drawn, PunyInterior.UNLIT[808], "the candelabra stands unlit by the thrones")
-	assert_has(drawn, PunyInterior.UNLIT[588], "and the ledger desk's candle")
-	# PIX-543: Shade's oven keeps embers in its tile; a patch draws them cold.
-	assert_eq(ash.cold_mouths.size(), 1, "the hearth's mouth is patched cold")
-	var patch := PunyInterior.cold(2565).get_image()
-	var cold := 0
-	for y in patch.get_height():
-		for x in patch.get_width():
-			var ink := patch.get_pixel(x, y)
-			cold += int(ink.a > 0.5)
-			assert_true(ink.a < 0.5 or ink.s < PunyInterior.EMBER_ABOVE, "no ember left at %d,%d" % [x, y])
-	assert_between(cold, 4, 24, "only the mouth's embers are painted over")
+	var cold := _glows(ash).filter(func(glow: Node2D) -> bool: return glow.self_modulate == RoomsLayer.COLD)
+	var fires := (ash.room["pieces"] as Array).filter(func(piece: Dictionary) -> bool: return WorldArt.about(piece["family"], piece["name"]).has("flame"))
+	assert_gt(fires.size(), 3, "a hearth, the desk's candle and the candelabra")
+	assert_eq(cold.size(), fires.size(), "every one of them drawn cold")
 	GameState.progression.prologue = Prologue.DONE
-	assert_gt(fires.call(_view(MapData.load_tiered("town_hall", [], 1))), 1, "the next day they burn again")
+	assert_gt(_burning(_view(MapData.load_tiered("town_hall", [], 1))), 1, "the next day they burn again")
 	GameState.progression.prologue = 6
-	assert_gt(fires.call(_view(MapData.load_tiered("town_inn", [], 1))), 0, "Sela's hearth burns that night")
+	assert_gt(_burning(_view(MapData.load_tiered("town_inn", [], 1))), 0, "Sela's hearth burns that night")
+
+
+## Morvax's forge is as his story has it: the iron ran out and no fire burns
+## in it; he works by his candles.
+func test_morvaxs_forge_is_cold() -> void:
+	var view := _view(MapData.load_tiered("morvax_forge", [], 1))
+	var cold := _glows(view).filter(func(glow: Node2D) -> bool: return glow.self_modulate == RoomsLayer.COLD)
+	assert_eq(cold.size(), 1, "its forge")
+	assert_gt(view.flames.size(), 1, "and candles")
+
+
+## What holds a flame stays whole when the hero stands behind it: seen through,
+## it left its candles hanging in the air.
+func test_no_flame_without_its_candle() -> void:
+	for id: String in RoomArt.ROOMS:
+		var burning := _glows(_view(MapData.load_tiered(id, [], 1))).filter(func(glow: Node2D) -> bool: return glow.material == Lights.unshaded())
+		assert_gt(burning.size(), 0, id)
+		for glow: Node2D in burning:
+			var stands: Node2D = glow.get_parent().get_child(0)
+			assert_ne(stands.material, MapLayer.see_through_material(), "%s at %s" % [id, stands.global_position])
+
+
+## The fires that burn in a room: hearths and pots playing, candles.
+func _burning(view: MapView) -> int:
+	return view.actors.find_children("*", "AnimatedSprite2D", true, false).filter(func(fire: AnimatedSprite2D) -> bool: return fire.is_playing()).size() + view.flames.size()
+
+
+## Every piece drawn over another: what shines of it.
+func _glows(view: MapView) -> Array:
+	return view.actors.find_children("*", "Node2D", true, false) + view.props.find_children("*", "Node2D", true, false)

@@ -328,37 +328,32 @@ static func lantern(i: int, reach := 40.0) -> Node2D:
 	return root
 
 
-## The festival's colours, and a building's as it stands (PIX-264).
-const CONFETTI: Array[Color] = [Color("f2c14e"), Color("d8433f"), Color("4f7cff"), Color("5cbf4a")]
+## The festival's petals, and what falls on a building as it stands (PIX-264):
+## apple blossom, dog rose, poppy and buttercup.
+const PETALS: Array[Color] = [Color("f3e4d3"), Color("dfa09c"), Color("bd5d55"), Color("dcb964")]
 ## A building's stop on the tour looks a little below its middle (PIX-264),
 ## so it stands above its name and what it brings rather than behind them.
 const BUILDING_FRAMING := Vector2(0, 24)
 
 
-## Confetti over the square: the town's festival, until the hero leaves.
+## Petals over the square: the town's festival, until the hero leaves. Someone
+## empties a basket from the balcony now and then, and the wind has the rest.
 func festival() -> void:
 	if GameState.settings.reduce_motion:
 		return
-	for color: Color in CONFETTI:
-		var confetti := CPUParticles2D.new()
-		confetti.position = MapView.center(Town.square() + Vector2i(0, -4))
-		confetti.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-		confetti.emission_rect_extents = Vector2(14 * MapView.TILE, MapView.TILE)
-		confetti.amount = 18
-		confetti.lifetime = 4.0
-		confetti.direction = Vector2.DOWN
-		confetti.spread = 25.0
-		confetti.gravity = Vector2(0, 14)
-		confetti.initial_velocity_min = 4.0
-		confetti.initial_velocity_max = 10.0
-		confetti.scale_amount_min = 1.0
-		confetti.scale_amount_max = 2.0
-		confetti.color = color
-		confetti.z_index = 7
-		confetti.add_to_group("decor")
+	for i in PETALS.size():
+		var petals := Motes.over_view(9, 9.0, Vector2(0.5, 1.0), 20.0, Vector2(5, 11), Vector2(1, 1))
+		petals.position = MapView.center(Town.square() + Vector2i(-3, -5))
+		petals.emission_rect_extents = Vector2(14 * MapView.TILE, 2 * MapView.TILE)
+		petals.texture = Motes.petal(i % 2 == 0)
+		petals.tangential_accel_min = -3.0
+		petals.tangential_accel_max = 3.0
+		petals.color = PETALS[i]
+		petals.z_index = 7
+		petals.add_to_group("decor")
 		# Falling on under the ending's scene, which holds the world (PIX-577).
-		confetti.process_mode = Node.PROCESS_MODE_ALWAYS
-		world.add_child(confetti)
+		petals.process_mode = Node.PROCESS_MODE_ALWAYS
+		world.add_child(petals)
 
 
 ## Back from the board with something built: the town redraws around the
@@ -397,7 +392,8 @@ func play_hub_tour() -> void:
 	var stops: Array[Dictionary] = []
 	for grown: Dictionary in news:
 		# The middle of what stood up, which rises from its foot.
-		var size := HamletArt.size(grown["art"])
+		var art: String = grown["art"]
+		var size := Vector2(HouseArt.cells_wide(art) * MapView.TILE, HouseArt.rise(art) + MapView.TILE) if HouseArt.family_of(art) != "" else Vector2(HamletArt.size(art))
 		stops.append({
 			"at": MapView.center(grown["cell"]) + Vector2(size.x / 2.0 - MapView.TILE / 2.0, (MapView.TILE - size.y) / 2.0),
 			"line": grown["news"], "detail": grown["line"], "dust": true,
@@ -507,7 +503,7 @@ func run_clocks(delta: float) -> void:
 		if world.view.chest_sprites.has(chest_id):
 			for chest: Dictionary in Interactables._data()["chests"]:
 				if chest["id"] == chest_id:
-					world.view.chest_sprites[chest_id].texture = MapView.treasure_texture(chest, false)
+					MapView.show_chest(world.view.chest_sprites[chest_id], false)
 	# A find picked off the ground here (Pike's wisp, PIX-584) lies there again.
 	if not ticked["rearmed"].is_empty():
 		world.view.show_finds()

@@ -14,10 +14,13 @@ extends SecondHalf
 ## round goes home, and it sleeps round the stub of candle the hero lit from
 ## it, on this visit and every later one.
 
-## Its bed before the ribs, and the candle by its nose, in pixels.
+## Its bed before the ribs, and the candle between its paws, in pixels: just
+## where its picture still holds the lantern the hero took home.
 const NEST := Vector2(28.0, 14.9) * 16.0
-const CANDLE := Vector2(-24, 9)
-const SNORE := Vector2(-20, -26)
+const CANDLE := Vector2(4, 4)
+const SNORE := Vector2(-34, -30)
+## The picture of its fall it sleeps in: curled up.
+const LIES := 5
 const CRAWL_S := 1.4
 
 ## The cells the bands lie on, and how they stand: "" firm, "told", "black".
@@ -34,8 +37,6 @@ func _init(of_view: MapView) -> void:
 	super(of_view)
 	name = "glass_hall"
 	cells = bands_of(view.data)
-	# Its sleep is drawn under the map's black, not as it lies down.
-	GrownArt.asleep(Hunts.fighter(boss()), "left")
 	if boss() in GameState.progression.hunted:
 		_sleep(false)
 
@@ -104,22 +105,21 @@ func _end() -> void:
 ## burning by its nose.
 func _sleep(crawls: bool) -> void:
 	asleep = true
-	var candle := Sprite2D.new()
-	candle.texture = BossRoomArt.texture("candle")
-	candle.position = NEST + CANDLE
+	var candle := WorldArt.sprite(DungeonArt.MORE, "candle")
+	candle.position = NEST + CANDLE + Vector2(0, 5)
 	candle.material = Lights.unshaded()
-	add_child(candle)
 	var glow := Sprite2D.new()
 	glow.texture = Lights.glow_texture(34, Lights.FIRE, 0.4, 6, true)
 	glow.material = Lights.glow()
-	glow.position = Vector2(0, -3)
+	glow.position = Vector2(0, -8)
 	candle.add_child(glow)
-	candle.add_child(Lights.make(Vector2(0, -3), 110.0, Lights.FIRE, 0.8, true))
+	candle.add_child(Lights.make(Vector2(0, -8), 110.0, Lights.FIRE, 0.8, true))
 	var bed := Node2D.new()
 	bed.position = _lay if crawls else NEST
-	bed.add_child(EnemyDrawing.sleeper(boss(), "left"))
+	bed.add_child(EnemyDrawing.sleeper(boss(), "left", LIES))
 	bed.add_child(EnemyDrawing.sleep_cue(SNORE))
 	add_child(bed)
+	add_child(candle)
 	if crawls:
 		bed.create_tween().tween_property(bed, "position", NEST, CRAWL_S).set_trans(Tween.TRANS_SINE)
 

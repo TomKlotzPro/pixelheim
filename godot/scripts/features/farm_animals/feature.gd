@@ -9,8 +9,13 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"farm_animals": FarmAnimals.new()}
 
 
-## An animal the hero stands facing steps aside (Herd.shoo, PIX-389).
+## An animal the hero stands facing steps aside (Herd.shoo, PIX-389); the
+## sparrows know who to fly from.
 func every_second(world: World) -> void:
+	if world.view != null and world.view.has_meta("sparrows"):
+		var sparrows: Variant = world.view.get_meta("sparrows")
+		if is_instance_valid(sparrows):
+			sparrows.hero = world.player
 	var herd: Variant = _herd(world.view)
 	if is_instance_valid(herd):
 		herd.shoo(world.player_cell, world.player_cell + Vector2i(world.player.facing.round()))

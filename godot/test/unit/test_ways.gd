@@ -33,19 +33,14 @@ func _load(id: String) -> MapData:
 	return MapData.load_by_id(id)
 
 
-## The map as the world enters it: houses block and free their cells, a
+## The map as the world enters it: houses block their cells, a
 ## room's furniture blocks, and props cover their feet.
 func _as_entered(id: String) -> MapData:
 	var data := _load(id)
-	if id.begins_with("town") and not PunyInterior.is_room(data.id):
-		var houses := PunyTown.plan(data.grid)
-		for cell: Vector2i in houses["pieces"]:
-			if not String(data.grid[cell]).begins_with("door"):
-				data.grid[cell] = "roof"
-		for cell: Vector2i in houses["freed"]:
-			data.grid[cell] = "grass"
-	if PunyInterior.is_room(data.id):
-		for cell: Vector2i in PunyInterior.plan(data.id, data.grid)["blocked"]:
+	if id.begins_with("town") and not RoomArt.is_room(data.id):
+		HouseArt.block(data.grid, PunyTown.houses(data.grid))
+	if RoomArt.is_room(data.id):
+		for cell: Vector2i in RoomArt.plan(data.id + data.variant, data.grid)["blocked"]:
 			data.grid[cell] = "wall"
 	if PunyTerrain.is_outdoor(data.grid):
 		for prop: Dictionary in PunyProps.plan(data.grid)["props"]:
@@ -424,12 +419,6 @@ func test_the_ground_carries_on_past_the_edge() -> void:
 	var road: Array = PunyTerrain._combos()["grass,dirt,dirt,grass"]
 	assert_true(tiles[Vector2i(1, 5)] in road, "the road goes on below the map")
 	assert_true(tiles[Vector2i(1, -2)] in road, "and above it")
-
-
-func test_a_cave_mouth_is_the_rock_s_own() -> void:
-	# Shade's plain mound with its dark mouth (tile 128), not the mine
-	# entrance in its timber frame (127) that looked stuck on.
-	assert_eq(PunyTerrain.object_at({Vector2i.ZERO: "cave"}, Vector2i.ZERO), 128, "a dark mouth in the rock, unframed")
 
 
 ## A shoulder over a door counts (PIX-434): the Inn's door is cell (50, 10),

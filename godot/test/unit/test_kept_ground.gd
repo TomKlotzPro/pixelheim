@@ -221,6 +221,24 @@ func test_a_map_drawn_differently_is_worked_out_again() -> void:
 	assert_same(KeptGround.of(grown, grown.grid, MapView.EDGE_PAD), anew, "and that kept in its place")
 
 
+## The rock and the sea, a texel a cell of the ring round the map, that the
+## ground's shader draws its cliffs and its shore by.
+func test_the_rock_and_the_sea_have_their_map() -> void:
+	var map := MapData.load_by_id("saltmere")
+	var image := KeptGround.of(map, map.grid, MapView.EDGE_PAD).rock_image
+	var ring := Vector2i.ONE * ((image.get_width() - map.size.x) / 2)
+	var wrong: Array[Vector2i] = []
+	var deepest := 0.0
+	for cell: Vector2i in map.grid:
+		var texel := image.get_pixelv(cell + ring)
+		var terrain := PunyTerrain.ground_at(map.grid, cell)
+		if (texel.r > 0.5) != (terrain == "cliff") or (texel.g > 0.5) != (terrain in PunyTerrain.SEAS):
+			wrong.append(cell)
+		deepest = maxf(deepest, texel.b)
+	assert_eq(wrong, [] as Array[Vector2i], "red on the rock alone, green on the sea alone")
+	assert_eq(deepest, 1.0, "and blue to its full where the sea is deep")
+
+
 func test_what_is_kept_stays_small() -> void:
 	for map_id: String in ["overworld", "town", "saltmere", "blackiron", "mirefen", "greyhold", "deepwood", "frostgate"]:
 		var map := MapData.load_by_id(map_id)
@@ -229,12 +247,10 @@ func test_what_is_kept_stays_small() -> void:
 	assert_lt(KeptGround.bytes(), 2.5 * 1024 * 1024, "the whole Reach kept in under 2.5 MB, the meadow's push half a megabyte of it")
 
 
-## The woods (Woods.pieces, the slowest part of drawing the Deepwood) are
-## worked out on a map's first drawing and taken from there on the next,
-## which stands every tree where it stood; a map whose ground changed works
-## its own out again (PIX-360).
-func test_the_woods_are_worked_out_once() -> void:
-	var views: Array[MapView] = []
+## The woods are picked by their cells' places: every drawing of a map
+## stands every tree where the last one did (PIX-360).
+func test_a_map_drawn_again_stands_the_same_woods() -> void:
+	var trees: Array = []
 	for visit in 2:
 		var root := Node2D.new()
 		add_child_autofree(root)
@@ -243,14 +259,6 @@ func test_the_woods_are_worked_out_once() -> void:
 		var view := MapView.new(MapData.load_by_id("deepwood"), standing)
 		view.plan(view.data.spawn)
 		view.build(root)
-		views.append(view)
-	assert_gt(views[0].woods.size(), 1000, "the Deepwood's woods worked out on its first drawing")
-	assert_same(views[1].woods, views[0].woods, "and taken from what was kept on the next")
-	var trees: Array = views.map(func(view: MapView) -> Array:
-		return view.stood().filter(func(node: Node) -> bool: return node is Sprite2D and node.material in [view.decor_sway, view.woods_sway]) \
-			.map(func(sprite: Sprite2D) -> Array: return [sprite.texture, sprite.position, sprite.offset, sprite.material == view.woods_sway]))
-	assert_gt((trees[0] as Array).size(), 2000, "its trees drawn")
+		trees.append(view.stood().filter(func(node: Node) -> bool: return node is Sprite2D).map(func(sprite: Sprite2D) -> Array: return [sprite.texture, sprite.position]))
+	assert_gt((trees[0] as Array).size(), 400, "its trees drawn")
 	assert_eq(trees[1], trees[0], "the same trees, where they stood")
-	var changed := MapData.load_by_id("deepwood")
-	changed.grid[Vector2i(10, 3)] = "grass"
-	assert_false(is_same(KeptGround.woods(changed), views[0].woods), "a map whose ground changed works its woods out again")

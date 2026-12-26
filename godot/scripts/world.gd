@@ -372,12 +372,12 @@ func _process(delta: float) -> void:
 
 ## The step a foot makes on `cell`: by the ground under it and what's laid
 ## over it, a street's paving or a cave's rock (PIX-411). A stone room's
-## floor is its flags (PunyInterior.STONE_ROOMS), not boards. The ground as
+## floor is its flags (RoomArt.STONE_ROOMS), not boards. The ground as
 ## a feature draws it first: the Mirefen's walks are planks, its shallows
 ## water (MapView.drawn_as, PIX-519).
 func step_at(cell: Vector2i) -> String:
 	var under: String = view.drawn_as.get(cell, map.tile_at(cell))
-	var over: String = view.streets.get(cell, "stone" if map.id in PunyInterior.STONE_ROOMS else map.style)
+	var over: String = view.streets.get(cell, "stone" if map.id in RoomArt.STONE_ROOMS else map.style)
 	return Sound.step_for(under, over)
 
 ## Maps as the town has grown: the village and the house redraw per tier.
@@ -596,15 +596,11 @@ func _draw_ahead(place: MapData, arrival: Vector2i) -> void:
 	for spawn: Dictionary in Bestiary.spawns_on(place.id):
 		var kind := Bestiary.species_of(spawn, place.region_at(Vector2i(spawn["x"], spawn["y"])))
 		_ahead.also("art_foes", func() -> void: PunyArt.frames(PunyArt.monster(kind)))
-	# A dungeon's named one is drawn anew at its size, a step a unit
-	# (GrownArt); the open country's, far from its gates, as the hero walks.
-	if not ReachPlane.holds(place.id):
-		var ahead := _ahead
-		for entry in Hunts.living_on(place.id, GameState.questing.board_floors(), GameState.progression.hunted):
-			ahead.also("art_grown_sheet", func() -> void:
-				var grown := GrownArt.of(Hunts.fighter(entry["id"]))
-				for i in grown.left():
-					ahead.also("art_grown", grown.work))
+	# Its named ones too, and what shines of them.
+	for entry in Hunts.living_on(place.id, GameState.questing.board_floors(), GameState.progression.hunted):
+		var look := PunyArt.fighter(Hunts.fighter(entry["id"]))
+		_ahead.also("art_foes", func() -> void: PunyArt.frames(look))
+		_ahead.also("art_foes", func() -> void: FigureArt.lit(look))
 	add_child(_ahead)
 	if not sliced():
 		_ahead.finish()
@@ -825,7 +821,9 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	folk.keep_hours(true)
 	# Held to the map at once, or eased back to it where nothing cuts (the
 	# maps beside a map drawn again come back in a moment).
-	camera_rig.set_bounds(Rect2(Vector2.ZERO, Vector2(next.size * TILE)), Passage.does(how, Passage.PLACED))
+	# A room is drawn a row over its cells, its back wall's coping.
+	var bounds := Rect2(Vector2.ZERO, Vector2(next.size * TILE)).grow_side(SIDE_TOP, TILE if RoomArt.is_room(next.id) else 0)
+	camera_rig.set_bounds(bounds, Passage.does(how, Passage.PLACED))
 	if staged:
 		await _held_frame()
 	# What the hero's back brings (a frame's end from now: an arrival under
@@ -1195,9 +1193,9 @@ const NEW_CORNER_S := 1.5
 ## a thing built, and their names on the plate.
 func show_new_corners() -> void:
 	var fresh := GameState.household.unseen()
-	if fresh.is_empty() or map.id != PunyInterior.HOME:
+	if fresh.is_empty() or map.id != RoomArt.HOME:
 		return
-	var corners: Dictionary = view.buildings.get("corners", {})
+	var corners: Dictionary = view.room.get("corners", {})
 	var names: Array[String] = []
 	for id: String in fresh:
 		names.append(String(Town.improvement_step(id, GameState.household.improved(id)).get("name", "")))

@@ -25,14 +25,14 @@ global uniform vec4 foes_after;
 // fight there was two faint shapes in a small hole).
 const float SEE_THROUGH_LEFT = 0.0;
 // The oval's half width and height, in art pixels, and how far its middle
-// stands above the feet: the hero's figure (14 px square, its feet 2 px
-// below their place) and a hand round it.
-const vec2 SEE_THROUGH_REACH = vec2(16.0, 19.0);
-const float SEE_THROUGH_RISE = 5.0;
+// stands above the feet: the hero's figure (17 px wide and 26 high, its feet
+// 4 px below their place) and a hand round it.
+const vec2 SEE_THROUGH_REACH = vec2(20.0, 28.0);
+const float SEE_THROUGH_RISE = 9.0;
 // The share of the oval, from its middle, drawn clear: the whole figure
 // stands in it (test_hero_seen), and the piece comes back from there out
 // to the oval's edge.
-const float SEE_THROUGH_WHOLE = 0.6;
+const float SEE_THROUGH_WHOLE = 0.7;
 // Over these few pixels below the feet a foot's piece comes to draw over them.
 const float SEE_THROUGH_EASE = 4.0;
 
@@ -47,4 +47,15 @@ float see_through(vec2 pixel, float foot) {
 	float open = max(see_through_round(pixel, foot, hero_at), max(see_through_round(pixel, foot, foes_at.xy), see_through_round(pixel, foot, foes_at.zw)));
 	open = max(open, max(see_through_round(pixel, foot, foes_after.xy), see_through_round(pixel, foot, foes_after.zw)));
 	return 1.0 - open * (1.0 - SEE_THROUGH_LEFT);
+}
+
+// A great foe opens round the hero alone (Rimefang: they vanished behind it,
+// level with it or north), this share of its body gone there, never all of
+// it: it is there, and it is the one to strike. Level with it the hero is
+// under it too: it opens this many pixels early. `foot`: where it stands.
+const float BODY_OPENS = 0.85;
+const float BODY_LEVEL = 4.0;
+
+float body_left(vec2 pixel, float foot) {
+	return 1.0 - BODY_OPENS * see_through_round(pixel, foot + BODY_LEVEL, hero_at);
 }

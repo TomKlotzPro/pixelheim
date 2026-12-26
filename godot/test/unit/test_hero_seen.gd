@@ -45,15 +45,14 @@ func _opaque(item: CanvasItem, local: Vector2) -> bool:
 
 
 ## Whether `item` turns see-through round the hero: a prop's own material,
-## a tent's or a reed bed's (swaying cloth told to `see`), or a tree's
-## (region_tint standing alone).
+## a tent's (swaying cloth told to `see`), or what grows (tree.gdshader).
 func _sees_through(item: CanvasItem) -> bool:
 	var material := item.material as ShaderMaterial
 	if material == null:
 		return false
 	if material.shader.resource_path == "res://shaders/see_through.gdshader" or material.get_shader_parameter("see") == true:
 		return true
-	return material.shader.resource_path == "res://shaders/region_tint.gdshader" and material.get_shader_parameter("sway_alone") == true
+	return material.shader.resource_path == "res://shaders/tree.gdshader"
 
 
 ## What the view draws among the actors: [the y it is sorted on, the item,
@@ -129,15 +128,17 @@ func test_no_walkable_cell_hides_the_hero() -> void:
 		var view := _view(map_id, root)
 		var buckets := _drawn(view)
 		var lost := []
+		# An animal bars the cell it stands on (Wren's horse, on the Reach).
+		var herd: Array = view.get_meta("herd").animals.map(func(animal: Dictionary) -> Vector2i: return animal["cell"]) if view.has_meta("herd") else []
 		for cell: Vector2i in view.data.grid:
 			# A gate or a door takes the hero on before they stand in it.
-			if view.data.is_walkable(cell) and not view.data.portals.has(cell) and _hidden(buckets, figure, cell) >= LOST:
+			if view.data.is_walkable(cell) and not view.data.portals.has(cell) and not herd.has(cell) and _hidden(buckets, figure, cell) >= LOST:
 				lost.append(cell)
 		assert_eq(lost, [], "%s: the hero lost there" % map_id)
 		if map_id == "town@0":
 			# The grove the playtest lost the hero under: there still,
 			# seen through. The well's roof is stood beside (PIX-505).
-			assert_gte(_hidden(buckets, figure, Vector2i(9, 16), false), LOST, "the hero under the grove")
+			assert_gt(_hidden(buckets, figure, Vector2i(9, 16), false), 0.5, "the hero under the grove")
 			for cell: Vector2i in [Vector2i(34, 29), Vector2i(35, 30)]:
 				assert_true(view.data.covered.has(cell), "no hero under the well's roof at %s" % cell)
 		root.free()

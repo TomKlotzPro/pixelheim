@@ -96,27 +96,6 @@ func test_burnt_rock_is_toned_and_crowned_by_no_pines() -> void:
 	assert_true(range(green.crowns.size()).any(func(i: int) -> bool: return green.crowns[i] >= 0), "the green ridges keep their pines")
 
 
-func test_dead_trees_stand_on_burnt_rock_in_place_of_pines() -> void:
-	var grid := {}
-	for y in 60:
-		for x in 60:
-			grid[Vector2i(x, y)] = "mountain"
-	var grown := 0
-	for cell: Vector2i in grid:
-		var snag := AshLand.snag(grid, cell)
-		if Scatter.choice(grid, cell) == AshLand.BOULDER:
-			assert_eq(snag, -1, "a boulder stays a boulder at %s" % cell)
-		if snag >= 0:
-			grown += 1
-			assert_between(snag, 0, AshArt.SNAGS.size() - 1)
-			assert_eq(AshLand.snag(grid, cell), snag, "the same every time")
-	assert_almost_eq(grown * 100.0 / grid.size(), float(AshLand.SNAGS), 3.0, "about as many as the pines were")
-	for i in AshArt.SNAGS.size():
-		var image := AshArt.draw("snag_%d" % i)
-		assert_eq(image.get_size(), Vector2i(AshArt.TILE, AshArt.SNAG_HEIGHT))
-		assert_gt(image.get_pixel(7, AshArt.SNAG_HEIGHT - 3).a, 0.0, "dead tree %d stands on its foot" % i)
-
-
 func test_the_ash_grows_burnt_things_and_cinders_glow_apart() -> void:
 	var kinds := {}
 	for y in 80:
@@ -141,15 +120,15 @@ func test_blackiron_is_worked_and_nothing_it_lays_blocks() -> void:
 	var plan := AshLand.workings(data, {})
 	assert_eq([data.grid.hash(), data.covered.hash()], before, "planning changes nothing on the map")
 	assert_eq(plan["rails"], lines, "every rail laid")
-	assert_gt(plan["spoil"], 5, "spoil heaped")
-	assert_gt(plan["standing"], 10, "shoring, carts, winches and ore stand at the faces")
+	assert_gt(plan["standing"], 8, "winches, ore, carts and slag stand at the faces")
 	for piece: Dictionary in plan["pieces"]:
 		var cell: Vector2i = piece["cell"]
 		if piece["flat"]:
 			assert_true(data.is_walkable(cell) and data.tile_at(cell) in ["ash", "grass"], "flat on open ground at %s" % cell)
 			assert_false(data.portals.has(cell), "never on a way on")
 		else:
-			assert_eq(data.tile_at(cell), "mountain", "standing on the rock, which blocks already, at %s" % cell)
+			for x in int(piece["wide"]):
+				assert_eq(data.tile_at(cell + Vector2i(x, 0)), "mountain", "%s stands on the rock, which blocks already, at %s" % [piece["art"], cell])
 	# A cell where something stands is left alone.
 	var first: Vector2i = AshLand.rail_cells(AshLand.WORKINGS["blackiron"][0]["rails"])[0]
 	var kept_clear := AshLand.workings(data, {first: true})

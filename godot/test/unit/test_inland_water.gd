@@ -197,51 +197,22 @@ func test_land_away_from_the_water_and_the_sea_carry_nothing() -> void:
 			coast[Vector2i(x, y)] = "sea" if y >= 3 else ("shore" if y == 2 else "sand")
 	var sea := _mask(coast, Vector2i(6, 6), "saltmere")
 	for cell: Vector2i in [Vector2i(3, 1), Vector2i(3, 2), Vector2i(3, 4)]:
-		assert_eq(_code(sea, cell), 0, "the sea keeps Shade's depths, tone 0; a straight beach breaks nowhere: %s" % cell)
+		assert_eq(_code(sea, cell), 0, "the sea is no inland water, tone 0: %s" % cell)
 		assert_eq(sea.get_pixelv(cell).b, 0.0)
 
 
-## The sea's surf (PIX-532, its blue): white where it breaks on what juts
-## into it (a point, the rock's foot, a pier's posts), a lap in a cove.
-func test_the_sea_breaks_on_what_juts_into_it() -> void:
+## A pier's cells on the sea are told by their span bit, for its posts.
+func test_a_pier_spans_the_sea() -> void:
 	var saltmere := MapData.load_by_id("saltmere")
 	var mask := _mask(saltmere.grid, saltmere.size, "saltmere")
-	var surf := func(cell: Vector2i) -> float: return mask.get_pixelv(cell).b
-	assert_gte(surf.call(Vector2i(5, 26)), PunyTerrain.ROCK_SURF - 0.01, "the west headland's foot")
-	for cell: Vector2i in [Vector2i(30, 27), Vector2i(33, 28)]:
-		assert_gte(surf.call(cell), PunyTerrain.POST_SURF - 0.01, "round the jetty's posts: %s" % cell)
-	assert_gt(surf.call(Vector2i(37, 30)), 0.5, "the point's tip")
-	assert_gt(surf.call(Vector2i(36, 30)), 0.3, "its flank")
-	assert_lt(surf.call(Vector2i(17, 21)), 0.1, "a cove laps")
-	assert_eq(surf.call(Vector2i(20, 31)), 0.0, "the open sea")
 	for cell: Vector2i in [Vector2i(31, 27), Vector2i(32, 28)]:
 		assert_eq(_code(mask, cell), PunyTerrain.SPAN_BIT, "the jetty spans the sea: its posts, at %s" % cell)
-		assert_eq(surf.call(cell), 0.0)
 	assert_eq(PunyTerrain.water_near(mask, Vector2i(33, 30), 8), "", "and the sea is still no inland water")
-	# region_tint reads a sea over BEACH_SURF as a rock's steep foot, its
-	# waterline at the cell's edge: never a beach's, however open.
-	for y in saltmere.size.y:
-		for x in saltmere.size.x:
-			var breaks: float = surf.call(Vector2i(x, y))
-			if breaks > PunyTerrain.BEACH_SURF + 0.01:
-				assert_almost_eq(breaks, PunyTerrain.ROCK_SURF, 0.01, "steep only by a rock: %s" % Vector2i(x, y))
-	# A straight beach with a point a cell out of it, and a rock by the sea.
-	var grid := {}
-	for y in 9:
-		for x in 12:
-			grid[Vector2i(x, y)] = "sand" if y < 3 else ("shore" if y == 3 else "sea")
-	grid[Vector2i(5, 3)] = "sand"
-	grid[Vector2i(11, 3)] = "mountain"
-	var coast := _mask(grid, Vector2i(12, 9), "saltmere")
-	assert_eq(coast.get_pixel(1, 3).b, 0.0, "a straight beach laps")
-	assert_gt(coast.get_pixel(5, 4).b, 0.0, "off the point's tip it breaks")
-	assert_gt(coast.get_pixel(4, 4).b, 0.0, "and off its flank")
-	assert_almost_eq(coast.get_pixel(10, 3).b, PunyTerrain.ROCK_SURF, 0.01, "white by the rock")
 
 
-## No inland water lies within two cells of the sea, on any map: the shaders
-## read the sea's blue as how hard it breaks and inland water's as how far
-## its bank lies, and the mask read smoothly between them would mix the two.
+## No inland water lies within two cells of the sea, on any map: the
+## shaders read inland water's blue as how far its bank lies, the sea's is 0,
+## and the mask read smoothly between them would mix the two.
 func test_no_inland_water_meets_the_sea() -> void:
 	var coasts := 0
 	for entry: Array in _maps():
@@ -379,23 +350,22 @@ func test_water_is_drawn_between_its_banks() -> void:
 	assert_string_contains(shader, "float here = water_red(local_px + bend, mire && !landing ? MIRE_SOFT : 0.0);")
 	assert_string_contains(shader, "float in_water = (here - 0.5) * CELL + mix(LANDING_IN, -bank_lie(tone), ease);")
 	assert_string_contains(shader, "return BANK_IN + bank_wander(tone);")
-	assert_string_contains(shader, "if (abs(in_water - lap) < 0.5")
 	var rim := _shader_number(shader, "BANK_IN")
-	# Past the lip and as far as the foam laps: open water.
-	var foam := _shader_number(shader, "LAP_OUT") + _shader_number(shader, "LAP_SWING") + 0.5
 	var tile := float(PunyTerrain.TILE)
 	var waters := {
-		"town": [_shader_number(shader, "BANK_WANDER"), 0.0, 3],
-		"mirefen": [_shader_number(shader, "MIRE_WANDER"), _shader_number(shader, "MIRE_SOFT"), 3],
-		"frostgate": [_shader_number(shader, "ICE_WANDER"), 0.0, 1],
+		"town": [_shader_number(shader, "BANK_WANDER"), 0.0, 3, _shader_number(shader, "BANK_FACE")],
+		"mirefen": [_shader_number(shader, "MIRE_WANDER"), _shader_number(shader, "MIRE_SOFT"), 3, _shader_number(shader, "MIRE_FACE")],
+		"frostgate": [_shader_number(shader, "ICE_WANDER"), 0.0, 1, _shader_number(shader, "ICE_FACE")],
 	}
 	for map_id: String in waters:
 		var wander: float = waters[map_id][0]
 		var soft: float = waters[map_id][1]
 		var thick: int = waters[map_id][2]
+		# Past the foot of the bank's face: open water.
+		var face: float = waters[map_id][3]
 		var mask := _mask(_river(12, thick), Vector2i(12, thick + 2), map_id)
 		var x := 6.5 * tile
-		assert_gt(_in_water(mask, Vector2(x, (1.0 + thick * 0.5) * tile), Vector2.ZERO, rim + wander, soft), foam, "%s: open water down the middle, %d thick" % [map_id, thick])
+		assert_gt(_in_water(mask, Vector2(x, (1.0 + thick * 0.5) * tile), Vector2.ZERO, rim + wander, soft), face, "%s: open water down the middle, %d thick" % [map_id, thick])
 		for bend in _bends(wander):
 			var deepest := -INF
 			var wide := 0
@@ -405,12 +375,12 @@ func test_water_is_drawn_between_its_banks() -> void:
 				wide += int(inside >= 0.0)
 				if y < PunyTerrain.TILE or y >= (thick + 1) * PunyTerrain.TILE:
 					assert_lt(inside, 0.0, "%s: no water over the land at %d, bent %s" % [map_id, y, bend])
-			assert_gt(deepest, foam, "%s: open water wherever its banks wander (%s)" % [map_id, bend])
+			assert_gt(deepest, face, "%s: open water wherever its banks wander (%s)" % [map_id, bend])
 			assert_gte(wide, (thick * PunyTerrain.TILE) / 3, "%s: and a third of its cells at the least (%s)" % [map_id, bend])
-	# Two cells thick, clear water never gets past its foam and the mire's
+	# Two cells thick, clear water never gets past its bank's face and the mire's
 	# is no water at all: why the maps keep to three.
 	var thin := _mask(_river(12, 2), Vector2i(12, 4), "town")
-	assert_lt(_in_water(thin, Vector2(6.5 * tile, 2.0 * tile), Vector2.ZERO, rim + waters["town"][0]), foam)
+	assert_lt(_in_water(thin, Vector2(6.5 * tile, 2.0 * tile), Vector2.ZERO, rim + waters["town"][0]), waters["town"][3])
 	thin = _mask(_river(12, 2), Vector2i(12, 4), "mirefen")
 	assert_lt(_in_water(thin, Vector2(6.5 * tile, 2.0 * tile), Vector2.ZERO, rim + waters["mirefen"][0], waters["mirefen"][1]), 0.0)
 	# A nub a cell out of a stream's bank, three cells long (the village's):
@@ -420,7 +390,7 @@ func test_water_is_drawn_between_its_banks() -> void:
 		for x in 7:
 			grid[Vector2i(x, y)] = "water" if x >= 2 and x <= 5 or (x == 1 and y >= 3 and y <= 5) else "grass"
 	var nub := _mask(grid, Vector2i(7, 9), "town")
-	assert_gt(_in_water(nub, Vector2(2.0 * tile - 1.0, 4.5 * tile), Vector2.ZERO, rim + waters["town"][0]), foam, "a nub's middle")
+	assert_gt(_in_water(nub, Vector2(2.0 * tile - 1.0, 4.5 * tile), Vector2.ZERO, rim + waters["town"][0]), waters["town"][3], "a nub's middle")
 
 
 ## A bank's reeds (Scatter's `bank`, PIX-390) stand in their water's first
@@ -430,7 +400,7 @@ func test_water_is_drawn_between_its_banks() -> void:
 func test_a_banks_reeds_stand_in_the_water() -> void:
 	var shader := _shader()
 	var clear := int(_shader_number(shader, "BANK_IN") + 2.0 * _shader_number(shader, "BANK_WANDER")) - 1
-	var sheet := (GroundDetail.tileset().get_source(0) as TileSetAtlasSource).texture.get_image()
+	var sheet := (GroundDetail.growing().get_source(0) as TileSetAtlasSource).texture.get_image()
 	var last := GroundDetail.TILE - 1
 	var seen := {}
 	for sides in range(1, 16):
@@ -445,26 +415,19 @@ func test_a_banks_reeds_stand_in_the_water() -> void:
 			var variant := GroundDetail.bank_variant(west, east, north, south, pick)
 			assert_gte(variant, GroundDetail.VARIANTS.size(), "a bank's own spot")
 			seen[variant] = true
-			var tile := GroundDetail.coords("reeds", variant) * GroundDetail.TILE
-			# The inked pixels' first and last, across and down.
-			var low := Vector2i(GroundDetail.TILE, GroundDetail.TILE)
-			var high := Vector2i(-1, -1)
-			for y in GroundDetail.TILE:
-				for x in GroundDetail.TILE:
-					if sheet.get_pixel(tile.x + x, tile.y + y).a > 0.0:
-						low = low.min(Vector2i(x, y))
-						high = high.max(Vector2i(x, y))
+			var drawn := sheet.get_region(Rect2i(GroundDetail.coords("reeds", variant) * GroundDetail.SPREAD, GroundDetail.SPREAD)).get_used_rect()
 			var where := "%s for land %s" % [GroundDetail.spot(variant), sides]
-			assert_eq(high - low, Vector2i(5, 5), "the reeds are drawn whole at %s" % where)
-			if west:
-				assert_gte(low.x, clear, "off the west bank: %s" % where)
-			if east:
-				assert_gte(last - high.x, clear, "off the east bank: %s" % where)
+			assert_true(Rect2i(Vector2i.ONE, GroundDetail.SPREAD - Vector2i.ONE * 2).encloses(drawn), "the reeds are drawn whole at %s (%s)" % [where, drawn])
 			# A reed rises over the bank behind it: its foot stands clear.
+			var foot := GroundDetail.spot(variant) + GroundDetail.STANDS
+			if west:
+				assert_gte(foot.x, clear, "off the west bank: %s" % where)
+			if east:
+				assert_gte(last - foot.x, clear, "off the east bank: %s" % where)
 			if north:
-				assert_gte(high.y, clear, "its foot off the north bank: %s" % where)
+				assert_gte(foot.y, clear, "off the north bank: %s" % where)
 			if south:
-				assert_gte(last - high.y, clear, "its foot off the south bank: %s" % where)
+				assert_gte(last - foot.y, clear, "off the south bank: %s" % where)
 	assert_gt(seen.size(), 8, "and not one spot for all")
 	# Scatter asks for them by the land round the cell, the same every time.
 	var grid := _river(40, 2)
@@ -557,7 +520,5 @@ func test_a_piles_foam_eases_in_and_out() -> void:
 			assert_between(went[-1] - went[0], 0.5, 1.0, "seconds from a wake's first pixel gone to its last, %d rows" % rows)
 			for i in range(1, went.size()):
 				assert_gt(went[i] - went[i - 1], 2.0 / 30.0, "and never two in the same 30th of a second, nor in two running")
-	# The rest of the river's foam: its grain turns over a pixel at a time,
-	# and a still post's ring frays out by a hash a pixel, not the Bayer step.
-	assert_string_contains(shader, "float grain = hash(px + vec2(floor(world_time * 1.5 + hash(px + 3.1)) * 7.3, 0.4));")
+	# And a still post's ring frays out by a hash a pixel, not the Bayer step.
 	assert_string_contains(shader, "if (abs(ring - r) < 0.5 && hash(px + 5.7) > max(r / (RIPPLE + 1.0), 1.0 - (r - 1.0) * 2.0)) {", "and frays in: none at its start, all its share half a pixel out")

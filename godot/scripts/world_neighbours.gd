@@ -310,7 +310,7 @@ func _finished(beside: Dictionary) -> void:
 
 
 ## Each map shown stands the woods over the ridge and the rock of a map past
-## its edges (MapView._decor_ridge) only while that map isn't shown too,
+## its edges (MapView._decor_rims) only while that map isn't shown too,
 ## drawing its own there (PIX-659's review): set as a map is shown or let go.
 func _hand_back() -> void:
 	var views := _stitched()
@@ -630,7 +630,6 @@ static func plane_units(slices: Slicer) -> void:
 	# The snow round the snowfields, a unit of its own (0.7 ms on the desktop,
 	# once a session), ahead of the first ground that asks it.
 	slices.add("plan_snow", PunyTerrain.snow_mask)
-	slices.add_each("plan_ruin_art", RuinArt.LOOKS.size(), RuinArt.draw_look)
 
 
 ## The next map of the Reach to work out ahead: those beside the hero's

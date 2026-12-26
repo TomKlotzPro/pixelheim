@@ -131,9 +131,9 @@ def from_scripts(out):
         name = os.path.relpath(path, ROOT)
         # The harness, its flags' table (PIX-262), its report's (PIX-273),
         # its boot and its steps (PIX-357), play.py's bridge (PIX-423) and the missing
-        # packs' error (PIX-558) speak to developers only; the grown foes'
-        # looks are colours and drawings (GrownLooks).
-        if name.endswith(("harness.gd", "harness_flags.gd", "harness_report.gd", "harness_boot.gd", "play_bridge.gd", "paid_art.gd", "grown_looks.gd")) or "harness_steps" in name:
+        # packs' error (PIX-558) speak to developers only; the hero doll's
+        # are the names of its drawings.
+        if name.endswith(("harness.gd", "harness_flags.gd", "harness_report.gd", "harness_boot.gd", "play_bridge.gd", "paid_art.gd", "hero_doll.gd")) or "harness_steps" in name:
             continue
         # The file, not the line: see the top.
         where = name

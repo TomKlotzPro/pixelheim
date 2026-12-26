@@ -305,6 +305,17 @@ static func stands(map: MapData, spawn: Dictionary) -> Array[Vector2i]:
 	return cells
 
 
+## Where the one of a pack that stands on `cell` is put: its cell's middle,
+## ELBOW further from its `home` where the ground is open. Our own beasts are
+## drawn up to two cells long: on neighbouring cells three wolves were a heap.
+const ELBOW := 10.0
+
+static func elbow_room(map: MapData, home: Vector2i, cell: Vector2i) -> Vector2:
+	var middle := (Vector2(cell) + Vector2(0.5, 0.5)) * TILE
+	var off := middle + Vector2(cell - home) * ELBOW
+	return off if walks_straight(map, middle, off) else middle
+
+
 ## A foe's feet, centred on its position (enemy.gd's collision box).
 const FEET := Vector2(10, 8)
 

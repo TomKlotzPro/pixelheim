@@ -32,7 +32,7 @@ func test_a_stall_more_with_each_age_and_each_one_stands() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
 		var town: Dictionary = TownYards._town(age)
 		var map: MapData = town["map"]
-		var laid: Array = Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, true))["pieces"]
+		var laid: Array = Hamlet.plan(map, town["kept"], Yards.plan(map, age, true))["pieces"]
 		var stalls := laid.filter(func(piece: Dictionary) -> bool: return piece.get("market", false))
 		assert_eq(stalls.size(), MarketDay.stalls(age).size(), "age %d: every stall fits the square" % age)
 		assert_gt(stalls.size(), before, "age %d: more than the age before" % age)
@@ -50,7 +50,7 @@ func test_a_stall_more_with_each_age_and_each_one_stands() -> void:
 
 
 func test_no_stall_on_another_day() -> void:
-	var plain := Yards.plan(TownYards._town(4)["map"], {}, 4)
+	var plain := Yards.plan(TownYards._town(4)["map"], 4)
 	assert_false(plain.any(func(piece: Dictionary) -> bool: return piece.get("market", false)))
 
 
@@ -79,7 +79,7 @@ func test_the_visitors_look_like_no_one_in_town() -> void:
 		if "town" in person["maps"]:
 			seen[PunyArt.look_of(PunyArt.villager(person["sprite"]))] = person["id"]
 	for keeper: Dictionary in MarketDay.keepers(Town.MAX_TIER):
-		assert_true(PunyArt.VILLAGERS.has(keeper["sprite"]), String(keeper["id"]))
+		assert_true(PunyArt.drawn(keeper["sprite"]), String(keeper["id"]))
 		var look := PunyArt.look_of(PunyArt.villager(keeper["sprite"]))
 		assert_false(seen.has(look), "%s and %s look alike" % [keeper["id"], seen.get(look, "")])
 		seen[look] = keeper["id"]
@@ -116,8 +116,7 @@ func test_the_barker_cries_now_and_then() -> void:
 ## they've risen, keep clear of every keeper, the hero (as far as WorldFx's
 ## pass keeps a big word off them: nearer, it lifted the cry east of him
 ## onto Odette), the plate (PIX-680 review: over his head the cry hid it)
-## and the City's fountain (PIX-639); in the City, over his head, it stays
-## under the fountain.
+## and the City's fountain (PIX-639).
 func test_the_barkers_cry_keeps_clear_of_the_next_villager() -> void:
 	var locale := TranslationServer.get_locale()
 	var jory := _figure("jory", Town.festival("barker"))
@@ -167,8 +166,6 @@ func test_the_barkers_cry_keeps_clear_of_the_next_villager() -> void:
 					assert_false(risen.grow_individual(lift_air.x, lift_air.y, lift_air.x, lift_air.y).intersects(hero), "%s never lifted off the hero" % where)
 					# Within a cell of him: its near edge, as a long cry beside him reaches far.
 					assert_true(risen.grow(MapView.TILE).intersects(jory), "%s by him" % where)
-					if age >= 3 and by == "two cells under":
-						assert_lt(words.end.y, jory.position.y, "%s over his head" % where)
 	TranslationServer.set_locale(locale)
 
 

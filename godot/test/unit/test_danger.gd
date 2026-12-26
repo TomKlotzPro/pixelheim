@@ -59,13 +59,15 @@ func test_the_boss_bar_follows_a_boss_and_lets_go_when_it_falls() -> void:
 	assert_false(bar.following())
 
 
-func test_a_named_foe_has_the_bar_without_notches() -> void:
-	var bar: Control = BossBarScript.new()
-	add_child_autofree(bar)
-	var foe: Foe = autofree(Foe.new())
-	foe.fighter = {"id": "wolf", "name": "Old Grey", "hp": 40, "maxHp": 40, "named": "old_grey"}
-	bar.follow(foe)
-	assert_false(bar.notches.any(func(notch: ColorRect) -> bool: return notch.visible))
+## Only a boss of the story fights in phases: a named foe's bar has its act's
+## notch at half (test_boss_acts), none of theirs.
+func test_a_named_foe_has_the_bar_without_a_bosss_notches() -> void:
+	for named_id in Bestiary.named_foes():
+		var bar: BossBar = add_child_autofree(BossBarScript.new())
+		var foe: Foe = autofree(Foe.new())
+		foe.fighter = Hunts.fighter(named_id)
+		bar.follow(foe)
+		assert_false(bar.notches.slice(0, BossBrain.PHASES.size()).any(func(notch: ColorRect) -> bool: return notch.visible), named_id)
 
 
 func test_low_health_is_below_a_quarter() -> void:

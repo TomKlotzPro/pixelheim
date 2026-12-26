@@ -1,6 +1,6 @@
 extends GutTest
-## PunyProps stands Shade's Medieval Age props where the web's were (PIX-137).
-## The plan is pure tile ids and feet: which prop each web tile becomes, how big ones claim their cells,
+## PunyProps stands our own things (WorldArt's `things`) where the web's props were (PIX-137).
+## The plan is pure names and feet: which thing each web tile becomes, how big ones claim their cells,
 ## fences joined to their neighbours, and that every foot keeps the hero's
 ## position out of the cells it blocks, on every town tier.
 
@@ -36,7 +36,10 @@ func test_a_well_in_the_paving_is_the_fountain() -> void:
 	])))
 	assert_eq(fountain["kind"], "fountain")
 	assert_eq(fountain["cell"], Vector2i(2, 1))
-	assert_eq(fountain["covers"], [Vector2i(2, 1), Vector2i(3, 1), Vector2i(2, 2), Vector2i(3, 2)], "a 2x2 basin")
+	assert_eq(fountain["covers"].size(), 9, "the basin and its steps")
+	for y in 3:
+		for x in 3:
+			assert_has(fountain["covers"], Vector2i(1 + x, y), "three by three, the well's cell in the middle")
 
 
 func test_a_well_on_the_grass_is_the_roofed_well() -> void:
@@ -46,11 +49,10 @@ func test_a_well_on_the_grass_is_the_roofed_well() -> void:
 		".W..",
 	])))
 	assert_eq(well["kind"], "well")
-	assert_eq(well["tiles"], PunyProps.WELL)
+	assert_eq(well["art"], "well")
 	# PIX-505: only the base blocked, and the hero stood on the roof.
 	assert_eq(well["covers"], [Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2), Vector2i(2, 2)], "all it is drawn over blocks, roof and rim")
-	for tile: Array in PunyProps.WELL:
-		assert_true(Vector2i(1, 2) + Vector2i(tile[0]) in well["covers"], "the tile at %s is stood beside, never on" % [tile[0]])
+	assert_gt(WorldArt.size("things", "well").y, 2 * 16, "its roof reaches the third cell up")
 	# Its body is the rim and the roof over it; only the rim is its foot,
 	# which the night's shadows are cast from.
 	assert_eq((well["foot"] as Rect2).size.y, 16.0, "the foot is the rim, a cell tall")
@@ -59,7 +61,7 @@ func test_a_well_on_the_grass_is_the_roofed_well() -> void:
 
 func test_a_cramped_well_stays_one_cell() -> void:
 	var well := _only(PunyProps.plan(_grid(["=W="])))
-	assert_eq(well["tiles"], [[Vector2i.ZERO, PunyProps.SMALL_WELL]])
+	assert_eq(well["art"], "well_small")
 	assert_eq(well["covers"], [Vector2i(1, 0)])
 
 
@@ -67,24 +69,26 @@ func test_a_counter_and_its_crate_are_one_stall() -> void:
 	var plan := PunyProps.plan(_grid(["Cc.Cb.C"]))
 	var stalls: Array = plan["props"]
 	assert_eq(stalls.size(), 3, "the crate and barrel joined their counters")
-	assert_eq(stalls[0]["tiles"], [[Vector2i.ZERO, PunyProps.STALLS[0][0]], [Vector2i.RIGHT, PunyProps.STALLS[0][1]]])
-	assert_eq(stalls[1]["tiles"][0][1], PunyProps.STALLS[1][0], "the next stall sells something else")
-	assert_eq(stalls[2]["tiles"], [[Vector2i.ZERO, PunyProps.STALL_SINGLE]], "a lone counter")
+	assert_eq([stalls[0]["art"], stalls[0]["covers"]], [PunyProps.STALLS[0], [Vector2i(0, 0), Vector2i(1, 0)]])
+	assert_eq(stalls[1]["art"], PunyProps.STALLS[1], "the next stall sells something else")
+	assert_eq(stalls[2]["art"], "crate_open", "a lone counter")
 
 
 func test_fences_join_their_neighbours() -> void:
-	var tiles := {}
+	var arts := {}
 	for prop: Dictionary in PunyProps.plan(_grid([
 		"###.",
 		"#...",
 		"###.",
 	]))["props"]:
-		tiles[prop["cell"]] = prop["tiles"][0][1]
-	assert_eq(tiles[Vector2i(0, 0)], PunyProps.FENCE[6], "corner: east and south")
-	assert_eq(tiles[Vector2i(1, 0)], PunyProps.FENCE[10], "a run")
-	assert_eq(tiles[Vector2i(2, 0)], PunyProps.FENCE[8], "the run's end")
-	assert_eq(tiles[Vector2i(0, 1)], PunyProps.FENCE[5], "upright")
-	assert_eq(tiles[Vector2i(0, 2)], PunyProps.FENCE[3], "corner: north and east")
+		arts[prop["cell"]] = prop["art"]
+	assert_eq(arts[Vector2i(0, 0)], "fence_6", "corner: east and south")
+	assert_eq(arts[Vector2i(1, 0)], "fence_10", "a run")
+	assert_eq(arts[Vector2i(2, 0)], "fence_8", "the run's end")
+	assert_eq(arts[Vector2i(0, 1)], "fence_5", "upright")
+	assert_eq(arts[Vector2i(0, 2)], "fence_3", "corner: north and east")
+	for cell: Vector2i in arts:
+		assert_eq(PunyProps.fence(arts.keys(), cell), arts[cell], "%s: joined the same by hand" % cell)
 
 
 func test_flowers_lie_flat_and_never_block() -> void:
@@ -94,19 +98,22 @@ func test_flowers_lie_flat_and_never_block() -> void:
 	assert_true(plan["drawn"].has(Vector2i(2, 0)), "the web's flowers are replaced")
 
 
-func test_the_shrine_is_the_dungeon_sheets_stone_knight_and_blocks() -> void:
+func test_the_shrine_stands_and_blocks() -> void:
 	var shrine := _only(PunyProps.plan(_grid([".S."])))
-	assert_eq(shrine["sheet"], "dungeon")
-	assert_eq(shrine["tiles"], [[Vector2i.ZERO, PunyProps.STATUE]])
+	assert_eq(shrine["art"], "shrine")
 	assert_true((shrine["foot"] as Rect2).has_area())
 
 
-func test_treasure_shows_as_the_web_shows_it() -> void:
-	assert_eq(PunyProps.treasure_tile("chest", false), PunyProps.CHEST)
-	assert_eq(PunyProps.treasure_tile("chest", true), PunyProps.CHEST_OPEN)
-	assert_eq(PunyProps.treasure_tile("glint", false), PunyProps.POUCH)
-	assert_eq(PunyProps.treasure_tile("herb", false), PunyProps.HERB)
-	assert_eq(PunyProps.treasure_tile("herb", true), -1, "picked: nothing left")
+## Every prop the plan may stand has its picture in `things`, whole and with
+## its foot on it.
+func test_every_prop_has_its_picture() -> void:
+	var arts := PunyProps.STALLS + ["lamp_post", "shrine", "barrel", "crate", "crate_open", "fountain", "well", "well_small", "chest", "chest_open", "pouch"]
+	for joins in 16:
+		arts.append("fence_%d" % joins)
+	for art: String in arts:
+		assert_true(WorldArt.has("things", art), art)
+		var foot := WorldArt.foot("things", art)
+		assert_true(Rect2(Vector2.ZERO, WorldArt.size("things", art)).has_point(foot), "%s: its foot on its picture" % art)
 
 
 ## The rule every foot keeps: each cell it blocks has its middle-bottom inside

@@ -99,16 +99,42 @@ func test_a_ridges_crown_has_a_ragged_edge() -> void:
 	assert_eq(PunyTerrain.crown_kept(Vector2i(7, 6), false), PunyTerrain.crown_kept(Vector2i(7, 6), false), "the same every time")
 
 
+## The planks at `cell`: whether they run across, which of their long sides are
+## open (0 both, 1 north or west, 2 none, 3 south or east), and which ends.
+static func _deck(grid: Dictionary, cell: Vector2i) -> Array:
+	var id := PunyTerrain.object_at(grid, cell) - PunySheet.OWN
+	var column := id % PunySheet.OWN_COLUMNS
+	return [id / PunySheet.OWN_COLUMNS >= PunyTerrain.DECK_ROWS / 2, column / 4, column % 4]
+
+
 func test_bridges_follow_their_span() -> void:
 	var across := _grid(["~~~~", ".BB.", "~~~~"])
-	assert_eq(PunyTerrain.object_at(across, Vector2i(1, 1)), 875, "west end")
-	assert_eq(PunyTerrain.object_at(across, Vector2i(2, 1)), 877, "east end")
+	assert_eq(_deck(across, Vector2i(1, 1)), [true, 0, 1], "west end")
+	assert_eq(_deck(across, Vector2i(2, 1)), [true, 0, 3], "east end")
 	var down := _grid(["~=~", "~B~", "~B~", "~B~", "~=~"])
-	assert_eq(PunyTerrain.object_at(down, Vector2i(1, 1)), 820, "north end")
-	assert_eq(PunyTerrain.object_at(down, Vector2i(1, 2)), 847)
-	assert_eq(PunyTerrain.object_at(down, Vector2i(1, 3)), 874, "south end")
-	assert_eq(PunyTerrain.object_at(_grid(["~~", ".B", "~~"]), Vector2i(1, 1)), 821, "one plank over a stream")
+	assert_eq(_deck(down, Vector2i(1, 1)), [false, 0, 1], "north end")
+	assert_eq(_deck(down, Vector2i(1, 2)), [false, 0, 2])
+	assert_eq(_deck(down, Vector2i(1, 3)), [false, 0, 3], "south end")
+	assert_eq(_deck(_grid(["~~", ".B", "~~"]), Vector2i(1, 1)), [true, 0, 0], "one plank over a stream")
 	assert_eq(PunyTerrain.object_at(down, Vector2i(0, 0)), -1)
+
+
+## The planks are our own hand's: a picture for every cell of a deck, boards
+## that run on over the cells abreast, and never the same laid twice in a row.
+func test_every_deck_is_drawn() -> void:
+	var sheet := PunyTerrain.DECKS.get_image()
+	assert_eq(sheet.get_size(), Vector2i(PunySheet.OWN_COLUMNS, PunyTerrain.DECK_ROWS) * PunySheet.TILE)
+	for row in PunyTerrain.DECK_ROWS:
+		for column in PunySheet.OWN_COLUMNS:
+			assert_false(sheet.get_region(Rect2i(Vector2i(column, row) * PunySheet.TILE, Vector2i.ONE * PunySheet.TILE)).is_invisible(), "row %d, column %d" % [row, column])
+	var wide := {}
+	for y in 24:
+		for x in 2:
+			wide[Vector2i(x, y)] = "dock"
+	for y in 23:
+		var boards := PunyTerrain.deck(wide, Vector2i(0, y)) / PunySheet.OWN_COLUMNS
+		assert_eq(PunyTerrain.deck(wide, Vector2i(1, y)) / PunySheet.OWN_COLUMNS, boards, "row %d: the same boards across" % y)
+		assert_ne(PunyTerrain.deck(wide, Vector2i(0, y + 1)) / PunySheet.OWN_COLUMNS, boards, "row %d: others under them" % y)
 
 
 ## PIX-235: the web's shapes laid planks along a river; they run from land
@@ -116,12 +142,14 @@ func test_bridges_follow_their_span() -> void:
 func test_planks_run_between_the_banks() -> void:
 	var tall := _grid(["~~~~", ".BB.", ".BB.", ".BB.", "~~~~"])
 	assert_eq(PunyTerrain.span_axis(tall, Vector2i(1, 2)), Vector2i.RIGHT, "taller than wide, still across")
-	assert_eq(PunyTerrain.object_at(tall, Vector2i(1, 2)), 875, "west end")
-	assert_eq(PunyTerrain.object_at(tall, Vector2i(2, 2)), 877, "east end")
+	assert_eq(_deck(tall, Vector2i(1, 2)), [true, 2, 1], "west end, planks either side")
+	assert_eq(_deck(tall, Vector2i(2, 2)), [true, 2, 3], "east end")
 	var pier := _grid(["=====", "~KKK~", "~KKK~", "~~~~~"])
 	assert_eq(PunyTerrain.span_axis(pier, Vector2i(2, 1)), Vector2i.DOWN, "a pier runs out from its bank")
-	assert_eq(PunyTerrain.object_at(pier, Vector2i(2, 1)), 820, "its landing")
-	assert_eq(PunyTerrain.object_at(pier, Vector2i(2, 2)), 874, "its end, out over the water")
+	assert_eq(_deck(pier, Vector2i(2, 1)), [false, 2, 1], "its landing")
+	assert_eq(_deck(pier, Vector2i(2, 2)), [false, 2, 3], "its end, out over the water")
+	assert_eq(_deck(pier, Vector2i(1, 2)), [false, 1, 3], "its west side open")
+	assert_eq(_deck(pier, Vector2i(3, 2)), [false, 3, 3], "and its east")
 	var long := _grid(["~~~~~~~~~~~~", "=BBBBBBBBBB=", "~~~~~~~~~~~~"])
 	assert_eq(PunyTerrain.span_axis(long, Vector2i(1, 1)), Vector2i.RIGHT, "a span longer than a run's reach")
 	assert_eq(PunyTerrain.span_end(long, Vector2i(1, 1), Vector2i.RIGHT), Vector2i(11, 1))
@@ -135,24 +163,6 @@ func test_a_dock_stands_in_the_water_around_it() -> void:
 	var coast := _grid(["sss", "SKS", "SKS", "SSS"])
 	assert_eq(PunyTerrain.ground_at(coast, Vector2i(1, 2)), "seawater-light", "the coast's over its shallows")
 	assert_eq(PunyTerrain.ground_at(coast, Vector2i(1, 0)), "sand")
-
-
-func test_ramparts_raise_towers_runs_and_a_gate() -> void:
-	var grid := _grid([
-		"######D######",
-		"#...........#",
-		"#...........#",
-		"#...........#",
-		"#############",
-	])
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(0, 0)), PunyTerrain.TOWER, "corner")
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(3, 0)), PunyTerrain.WALL_ACROSS)
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(8, 4)), PunyTerrain.TOWER_ACROSS, "every 8th step")
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(0, 2)), PunyTerrain.WALL_DOWN)
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(6, 0)), PunyTerrain.GATE)
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(3, 2)), -1, "inside the walls")
-	var house := _grid(["RRR", "RDR", "..."])
-	assert_eq(PunyTerrain.wall_piece(house, Vector2i(1, 1)), -1, "a house door is no gate")
 
 
 func test_interiors_are_not_outdoors() -> void:

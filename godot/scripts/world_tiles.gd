@@ -5,7 +5,7 @@ class_name WorldTiles
 ## characters (the sketches' keys name them).
 
 ## Tile id -> walkable. Every tile is drawn by Shade's art now (PunyTerrain,
-## PunyTown, PunyInterior, PunyProps, PunyDungeon); this only says what the
+## PunyTown, PunyProps, PunyDungeon); this only says what the
 ## hero may walk on.
 const TILE_INFO := {
 	"grass": true, "forest": true, "mountain": false, "water": false, "path": true,

@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>A retro pixel-art open-world RPG in Godot 4.7: a village the dragon burned, the courier who stayed, the Reach's regions and the relics they keep - and the mountain last.</b><br />
-  Currently v0.482 - 1.0 has to be earned.
+  Currently v0.483 - 1.0 has to be earned.
 </p>
 
 ---
@@ -85,11 +85,10 @@ godot --headless --path godot -s res://addons/gut/gut_cmdln.gd # the unit tests 
 godot/tools/flows.sh                                          # the release flows, with screenshots (--quiet: headless)
 godot/tools/flows.sh --boot                                   # every map booted, by day and at night
 python3 godot/tools/synth.py                                  # re-render the generated sounds and themes
-python3 godot/tools/vignettes.py <pixelheim-assets checkout>  # re-lift Shade's furnished corners for the rooms
 python3 godot/tools/mapgen.py                                 # maps from their sketches in godot/maps-src/
 ```
 
-**Paid art.** The town's houses, props and rooms use Shade's paid _Puny World Medieval Age_ pack, and the item, skill and ailment icons come from his paid icon packs (with his free CC0 ones); the town's farm animals are ninth-jedi's paid _Farm Animals_ (`retro-rpg/ninth-jedi/farm-animals/`). None of the paid art may be redistributed, so it lives in the private `TomKlotzPro/pixelheim-assets` repository (`retro-rpg/shade/`). `scripts/fetch-private-art.sh` installs it with your GitHub login, and the deploy fetches it with a read-only deploy key. The game requires it (PIX-558): every build players get has it, so a checkout without it stops at boot and names the script.
+**Paid art.** The world, its people, beasts, bosses and rooms are drawn for this game (`godot/tools/hand/`, committed). The item, skill and ailment icons come from Shade's paid packs (with his free CC0 ones), the sounds and music from Leohpaz's. None of what was bought may be redistributed, so it lives in the private `TomKlotzPro/pixelheim-assets` repository. `scripts/fetch-private-art.sh` installs it with your GitHub login, and the deploy fetches it with a read-only deploy key. The game requires it (PIX-558): every build players get has it, so a checkout without it stops at boot and names the script.
 
 More on the Godot project - the save format, the screenshot harness, the release flows, web export - in [`godot/README.md`](godot/README.md).
 
@@ -103,12 +102,12 @@ godot/                 the game (Godot 4.7, GDScript)
     world.gd           the play: actors, the HUD, interaction, combat, music
     map_view.gd        a map as drawn: ground, houses, rooms, dungeons, props, chests
     *_screen.gd        menus and screens, all styled by ui_style.gd
-    puny_*.gd          Shade's art laid over the maps: terrain, dungeons, the town, props, rooms
+    puny_*.gd          Shade's art laid over the maps: terrain, dungeons, the town, props
   assets/              art (Shade's CC0 packs), fonts, audio, and the game's data:
     data/              items, monsters, quests, villagers, the town, the changelog (JSON)
     maps/              every map, one row of tiles per line (JSON); new ones drawn as sketches in godot/maps-src/
   test/unit/           GUT tests
-  tools/               the release flows, the icon, the sound synth, the room vignettes
+  tools/               the release flows, the icon, the sound synth, the painters of our own art (`hand/`)
 scripts/               fetch-private-art.sh, which installs the paid art
 docs/                  screenshots, and the reports behind two big changes (Solid Ground, the Undermountain)
 ```
@@ -139,4 +138,4 @@ Pixelheim began as a React + TypeScript + PixiJS game in the browser. It moved t
 
 ## License
 
-The code is MIT. The art in `godot/assets/puny/` is Shade's CC0 work (see its `LICENSE.txt`); his paid packs (Medieval Age and the icon packs) are licensed to the author and kept private, as are ninth-jedi's Farm Animals (credited in the game's credits), and Leohpaz's sound and music bundles. Fonts: Alegreya (OFL, cut for the game by `godot/tools/type_cut.py`), Pixeloid (OFL) and Press Start 2P (OFL).
+The code is MIT. The art in `godot/assets/puny/` is Shade's CC0 work (see its `LICENSE.txt`); his paid packs (Medieval Age and the icon packs) are licensed to the author and kept private, as are Leohpaz's sound and music bundles; everything else drawn is this repository's own. Fonts: Alegreya (OFL, cut for the game by `godot/tools/type_cut.py`), Pixeloid (OFL) and Press Start 2P (OFL).

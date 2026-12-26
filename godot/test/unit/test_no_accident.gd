@@ -120,7 +120,7 @@ func test_the_cap_and_e_take_the_same_target() -> void:
 			if target.has("note"):
 				world.map.notes[at] = target["note"]
 			if target.has("over"):
-				world.view.buildings["over"] = {at: target["over"]}
+				world.view.room["over"] = {at: target["over"]}
 			if target.has("gate"):
 				world.view.gates.append(Gates.by_id(target["gate"]))
 			if target.has("patch"):
@@ -686,3 +686,21 @@ func test_thanks_read_in_the_talk_are_not_repeated_on_the_plate() -> void:
 	state.pack.add_item("cheese_wheel")
 	state.questing.thanked = "cheese_run"
 	assert_eq(state.questing.resolve_quests("villager_bram", false), "Quest complete: The Cheese Run. +25 gold, +10 XP.")
+
+
+## A boss stands before its hoard: the chest's cap hung over the boss all
+## through the fight. It waits until no foe has the boss's bar.
+func test_a_hoards_cap_waits_out_the_boss() -> void:
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.new()
+	world.map.id = "seacave_grotto"
+	world.view = MapView.new(world.map, null)
+	world.hud = Hud.new()
+	world.hud.boss_bar = add_child_autofree(preload("res://scripts/boss_bar.gd").new())
+	var interaction := Interaction.new()
+	world.interaction = interaction
+	interaction.world = world
+	assert_true(interaction._prompt_target(Vector2i(5, 5), &"chest").has_area(), "a cap over a chest")
+	world.hud.boss_bar.modulate.a = 1.0
+	assert_false(interaction._prompt_target(Vector2i(5, 5), &"chest").has_area(), "none while a boss has the bar")
+	assert_true(interaction._prompt_target(Vector2i(5, 5), &"gate").has_area(), "what a fight is won with keeps its own")

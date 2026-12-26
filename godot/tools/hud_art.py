@@ -8,9 +8,9 @@ One pixel here is two on the canvas, as on the desk: the pieces are saved at
 twice their size. hud.json says where their parts lie, on the canvas: "at" the
 glass of each tube, "hero" each layer of the hero on the medallion.
 
-The hero in the medallion is the book's (doll_art.py) at half its size: the
-layers of assets/ui/book/doll halved here, the body cut to the window, the
-head free to stand out of it.
+The hero in the medallion is the book's (doll_art.py): the layers of
+assets/ui/book/doll, the body cut to the window, the head free to stand out of
+it.
 
 Run from godot/: python3 tools/hud_art.py [OUT] (needs Pillow).
 """
@@ -19,7 +19,6 @@ import math
 import os
 import random
 import sys
-from collections import Counter
 
 from PIL import Image
 
@@ -29,6 +28,7 @@ from desk_art import (AND, BRASS, CARD, DUSKY, LEATHER, LINE, LINEN, OR, RED, SU
 OUT = "assets/ui/hud"
 DOLL = "assets/ui/book/doll"
 BEASTS = "assets/ui/book/beasts"
+WORLD = "assets/world/bosses"
 SCALE = 2
 
 INK = hx("2b1a10")
@@ -146,40 +146,11 @@ def medallion() -> None:
         save(img, "window_" + name)
 
 
-def halved(im: Image.Image, corner: tuple) -> tuple:
-    """`im`, whose corner lies at `corner` of its page, at half the size on the
-    page's own grid: four pixels to one, ink kept wherever it was two of them.
-    The picture and its corner."""
-    x0, y0 = corner[0] // 2, corner[1] // 2
-    padded = sheet(im.width + corner[0] % 2 + 1, im.height + corner[1] % 2 + 1)
-    padded.paste(im, (corner[0] % 2, corner[1] % 2))
-    small = sheet(padded.width // 2, padded.height // 2)
-
-    def light(c: tuple) -> float:
-        return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
-
-    for y in range(small.height):
-        for x in range(small.width):
-            four = [padded.getpixel((2 * x + i, 2 * y + j)) for j in (0, 1) for i in (0, 1)]
-            solid = [c for c in four if c[3] > 127]
-            if len(solid) < 2:
-                continue
-            dark = [c for c in solid if light(c) < 46]
-            if len(dark) > 1:
-                color = min(dark, key=light)
-            else:
-                rest = [c for c in solid if light(c) >= 46]
-                color, count = Counter(rest).most_common(1)[0]
-                if count < 2:
-                    mean = [sum(c[i] for c in rest) / len(rest) for i in range(3)]
-                    color = min(rest, key=lambda c: sum((c[i] - mean[i]) ** 2 for i in range(3)))
-            small.putpixel((x, y), color[:3] + (255,))
-    return small, (x0, y0)
-
-
-# Where the book's page lies in the medallion, at half size: the face's middle
-# on the window's, a little low, the shoulders cut by its foot.
-SEAT = (-29, -6)
+# Where the book's page lies in the medallion: the face's middle on the
+# window's, a little low, the shoulders cut by its foot.
+SEAT = (-87, -7)
+# How far a hat may stand out of the medallion.
+ROOM = 16
 
 
 def hero() -> None:
@@ -190,18 +161,17 @@ def hero() -> None:
         kind = name.split("/")[0]
         if kind not in ("head", "body", "blink"):
             continue
-        small, at = halved(Image.open(os.path.join(DOLL, name + ".png")).convert("RGBA"), tuple(corner))
-        whole = sheet(ROUND + 20, ROUND + 20)
-        whole.paste(small, (at[0] + SEAT[0] + 10, at[1] + SEAT[1] + 10))
+        whole = sheet(ROUND + 2 * ROOM, ROUND + 2 * ROOM)
+        whole.paste(Image.open(os.path.join(DOLL, name + ".png")).convert("RGBA"), (corner[0] + SEAT[0] + ROOM, corner[1] + SEAT[1] + ROOM))
         if kind == "body":
             cut = none(*whole.size)
-            cut.paste(window, (10, 10))
+            cut.paste(window, (ROOM, ROOM))
             whole.putalpha(AND(whole.getchannel("A"), cut))
         box = whole.getbbox()
         if box is None:
             continue
         save(whole.crop(box), "hero/" + name)
-        DOC["hero"][name] = spot(box[0] - 10, box[1] - 10)
+        DOC["hero"][name] = spot(box[0] - ROOM, box[1] - ROOM)
 
 
 def seal() -> None:
@@ -252,22 +222,38 @@ def ranks() -> None:
 # The middle of each beast's face in its picture for the bestiary
 # (tools/beasts/): what looks out of the medallion by the boss's tube.
 FACES = {
-    "boneknight": (57, 24), "crab": (56, 42), "cutthroat": (35, 36), "dragon": (36, 66), "frost_drake": (74, 26), "frost_mammoth": (32, 46),
-    "frost_wolf": (69, 28), "ghost": (24, 30), "goblin": (52, 24), "goblin_digger": (60, 40), "goblin_spear": (46, 42), "golem": (60, 38),
-    "hollow_guard": (48, 32), "imp": (46, 31), "iron_demon": (53, 28), "king_slime": (69, 43), "mimic": (53, 36), "orc": (54, 44), "pirate": (33, 26),
-    "pirate_captain": (54, 32), "pirate_gunner": (54, 30), "shade": (52, 52), "skeleton": (50, 24), "slime": (36, 28), "troll": (56, 32),
-    "turncoat": (42, 24), "turncoat_bowman": (56, 25), "wendigo": (37, 27), "wolf": (28, 44), "wyvern": (74, 58), "yeti": (64, 30),
+    "boneknight": (37, 19), "crab": (54, 42), "cutthroat": (38, 24), "frost_drake": (32, 18), "frost_mammoth": (32, 33),
+    "frost_wolf": (21, 34), "ghost": (29, 24), "goblin": (30, 32), "goblin_digger": (48, 28), "goblin_spear": (42, 22), "golem": (46, 32),
+    "hollow_guard": (33, 24), "imp": (52, 30), "iron_demon": (50, 28), "king_slime": (70, 62), "mimic": (52, 37), "orc": (27, 26), "pirate": (48, 18),
+    "pirate_captain": (46, 24), "pirate_gunner": (62, 23), "shade": (49, 32), "skeleton": (41, 17), "slime": (25, 24), "troll": (36, 42),
+    "turncoat": (43, 17), "turncoat_bowman": (55, 20), "wendigo": (28, 30), "wolf": (20, 24), "wyvern": (18, 52), "yeti": (28, 34),
+}
+# Where a named foe's head is on the first cell of its own sheet in the world,
+# what shines of it over it. Fafnyr is the only dragon.
+BOSSES = {
+    "greymaw": (110, 80), "drowned_knight": (79, 64), "cinderjaw": (90, 70), "mossback": (85, 86), "gulp": (78, 76), "tidecaller": (67, 66),
+    "seam_warden": (82, 76), "hollow_captain": (75, 50), "rimefang": (118, 62), "grimshade": (82, 66), "bone_abbot": (87, 70),
+    "hollowmother": (98, 68), "ironheart": (78, 68), "hollow_king": (83, 54), "fafnyr": (152, 62),
 }
 
 
 def foes() -> None:
-    """Each beast's head, cut to the medallion's window."""
-    window = disc((ROUND, ROUND), MID, MID, WINDOW)
-    for name, (x, y) in FACES.items():
-        img = sheet(ROUND, ROUND)
-        img.paste(Image.open(os.path.join(BEASTS, name + ".png")).convert("RGBA"), (ROUND // 2 - x, ROUND // 2 - y))
-        img.putalpha(AND(img.getchannel("A"), window))
-        save(img, "foe/" + name)
+    """Each foe's head, cut to the medallion's window: its kind's from the
+    codex's page, a named one's from its sheet in the world."""
+    with open(os.path.join(WORLD, "bosses.json"), encoding="utf-8") as f:
+        cells = {name: line["cell"] for name, line in json.load(f).items()}
+    for name, at in FACES.items():
+        head(name, Image.open(os.path.join(BEASTS, name + ".png")).convert("RGBA"), at)
+    for name, at in BOSSES.items():
+        body, lit = (Image.open(os.path.join(WORLD, name + end)).convert("RGBA").crop((0, 0, *cells[name])) for end in (".png", "_lit.png"))
+        head("dragon" if name == "fafnyr" else name, Image.alpha_composite(body, lit), at)
+
+
+def head(name: str, drawn: Image.Image, at: tuple) -> None:
+    img = sheet(ROUND, ROUND)
+    img.paste(drawn, (ROUND // 2 - at[0], ROUND // 2 - at[1]))
+    img.putalpha(AND(img.getchannel("A"), disc((ROUND, ROUND), MID, MID, WINDOW)))
+    save(img, "foe/" + name)
 
 
 # --- tubes ------------------------------------------------------------------

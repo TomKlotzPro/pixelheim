@@ -5,20 +5,19 @@ extends Node2D
 ## the board "an empty screen": the camera stopped on a finished house with
 ## a line under it. Now a project's stop shows the town as it stood a moment
 ## before - the ruin's ash with its burnt fence and rubble, or a plot's
-## stakes - from the moment the tour opens; at the stop the ruin gives way
-## in a cloud of dust, the building goes up out of it course by course and
-## its props spring up, and it lands with a squash and a burst of confetti;
-## then its name and what it brings. With Reduce motion the ruin gives way
-## to the building after a beat: a plain cut.
+## frame - from the moment the tour opens; at the stop the ruin gives way
+## in a cloud of dust to a frame of new timber, the house goes up over it
+## from its foot to its roof and its props spring up, and it lands with a
+## squash and a burst of confetti; then its name and what it brings. With
+## Reduce motion the ruin gives way to the building after a beat: a plain cut.
 ##
 ## The town's own drawing is never rebuilt. The town as it stood is drawn
 ## over it from the plan (MapView.draw_ground on the map without the
 ## project), a little past the project so the ground's soft tones meet, and
 ## dissolves in the ground's own 2px Bayer blocks, every layer of it the
 ## same pixels at once (a fade let its ground show through its houses); the
-## new houses' cells are lifted out of the town's layers into courses of
-## their own and put back as it lands; its props, signs and lights wait
-## hidden. The old ground covers the new until the new is going up on it,
+## new houses wait hidden, a copy of each going up in their place; its props
+## and lights wait hidden too. The old ground covers the new until the new is going up on it,
 ## so the stop never shows an empty plot or a black frame. It runs while
 ## the tour holds the world (PROCESS_MODE_ALWAYS), under the actors like the
 ## houses.
@@ -35,13 +34,11 @@ const MARGIN := 2
 const HOLD := 0.25
 const GIVE_SECONDS := 0.45
 ## The building goes up RISE_FROM into the stop and stands RISE_SECONDS
-## later: each course drops COURSE_DROP pixels into place over
-## COURSE_SECONDS, the bottom one first; each prop springs up over
-## POP_SECONDS.
+## later, dust off both its ends every COURSE pixels; each prop springs up
+## over POP_SECONDS.
 const RISE_FROM := 0.45
 const RISE_SECONDS := 0.9
-const COURSE_SECONDS := 0.16
-const COURSE_DROP := 6.0
+const COURSE := 24
 const POP_SECONDS := 0.3
 ## As it lands: squashed on its footing, springing back.
 const SQUASH := Vector2(1.04, 0.9)
@@ -65,15 +62,16 @@ var _past: Node2D
 var _past_materials: Array[ShaderMaterial] = []
 ## The ruin's own props (burnt fence, rubble, a plot's stakes), to sink.
 var _rubble: Array[Node2D] = []
-## Each new building: {"root": its footing's middle, "courses": bottom first}.
+## Each new building: {"root": on its foot, "house": its picture, "whole": all
+## of it on its sheet, "frame": the timber it goes up on (null for none)}.
 var _buildings: Array[Dictionary] = []
 ## Each new flat flower in a node of its own, standing on its cell's foot.
 var _blooms: Array[Node2D] = []
 ## The town's own props in the footprint (lamps, stalls, the fountain).
 var _props: Array[Node2D] = []
-## [layer, cell, source, coords, alternative] lifted out of the town's layers.
+## [layer, cell, source, coords, alternative] lifted out of the town's flowers.
 var _lifted: Array = []
-## Signs, window lights, glows and chimney smoke waiting: node -> was visible.
+## The houses, window lights, glows and chimney smoke waiting: node -> was visible.
 var _hidden := {}
 ## The rise's own timeline and the props' springs, stopped if it's stood at
 ## once.
@@ -94,25 +92,6 @@ func _ready() -> void:
 ## From play() until it stands: when its name shows.
 static func seconds() -> float:
 	return STILL_BEAT if GameState.settings.reduce_motion else RISE_FROM + RISE_SECONDS
-
-
-## The rows of `cells` as courses, bottom first: [[cells of the lowest row],
-## ...], each row left to right.
-static func courses(cells: Array) -> Array[Array]:
-	var rows := {}
-	for cell: Vector2i in cells:
-		if not rows.has(cell.y):
-			rows[cell.y] = []
-		rows[cell.y].append(cell)
-	var ys: Array = rows.keys()
-	ys.sort()
-	ys.reverse()
-	var out: Array[Array] = []
-	for y: int in ys:
-		var row: Array = rows[y]
-		row.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.x < b.x)
-		out.append(row)
-	return out
 
 
 ## The stop has come: the ruin gives way and the building goes up (or,
@@ -187,11 +166,21 @@ func _draw_past() -> void:
 		windows.append(rect.grow(MARGIN))
 	_past = past.draw_ground(windows)
 	add_child(_past)
+	var burnt: Array[Sprite2D] = []
+	for frame in past.frames:
+		if _inside((frame["rect"] as Rect2i).position):
+			var parts := HouseArt.slabs(frame)
+			burnt.append(parts.pop_back())
+			for part in parts:
+				_past.add_child(part)
 	for prop: Dictionary in past.outdoor_props["props"]:
 		if _inside(prop["cell"]):
 			var piece := _still_prop(past, prop)
 			_past.add_child(piece)
 			_rubble.append(piece)
+	# Its front posts before the rubble inside.
+	for part in burnt:
+		_past.add_child(part)
 	# What it draws untoned (houses, spans, the rubble) takes the ground's
 	# shader at no strength, so all of it can dissolve as one.
 	var plain := past.ground_tint.duplicate() as ShaderMaterial
@@ -214,59 +203,36 @@ func _still_prop(past: MapView, prop: Dictionary) -> Node2D:
 	var sort_y := foot.end.y if foot.has_area() else float(TILE)
 	var root := Node2D.new()
 	root.position = Vector2(prop["cell"] * TILE) + Vector2(0, sort_y)
+	var art: String = prop["art"]
 	if prop["kind"] == "lamp":
-		var drawn := LampArt.look(PropsLayer.look_of(past, prop["cell"]))
-		var size: Vector2i = drawn["size"]
-		var post := Sprite2D.new()
-		post.texture = drawn["cold"]
-		post.centered = false
-		post.position = Vector2((TILE - size.x) / 2.0, TILE - size.y - sort_y)
-		root.add_child(post)
-		return root
-	for piece: Array in prop["tiles"]:
-		var tile: int = piece[1]
-		var sprite := Sprite2D.new()
-		sprite.texture = PunyDungeon.sheet().tile_texture(tile) if prop["sheet"] == "dungeon" else PunyProps.texture(tile)
-		sprite.centered = false
-		sprite.position = Vector2(piece[0] * TILE) - Vector2(0, sort_y)
-		root.add_child(sprite)
+		art = String(LampArt.LOOKS[PropsLayer.look_of(past, prop["cell"])]) + "_off"
+	var sprite := WorldArt.sprite("things", art)
+	sprite.position = Vector2(HamletArt.cells_wide(prop["art"]) * TILE / 2.0, 0)
+	root.add_child(sprite)
 	return root
 
 
-## The new houses' cells, out of the town's layers and into courses that
-## can drop into place one by one; each building stands on the middle of
-## its footing, where it squashes as it lands.
+## The new houses hidden, a copy of each on its foot to go up, on the frame of
+## new timber of its size.
 func _lift_houses() -> void:
 	for rect in _footprint:
-		var found := {}
-		for part: String in ["pieces", "decor"]:
-			var layer: TileMapLayer = _view.layers.get(part)
-			if layer == null:
-				continue
-			for cell in _cells(rect):
-				if layer.get_cell_source_id(cell) >= 0:
-					found[cell] = true
-		if found.is_empty():
+		var stood: Node2D = _view.houses.get(rect)
+		if stood == null:
 			continue
-		var bottom: int = found.keys().reduce(func(low: int, cell: Vector2i) -> int: return maxi(low, cell.y), rect.position.y)
+		_hide(stood)
 		var root := Node2D.new()
-		root.position = Vector2((rect.position.x + rect.size.x / 2.0) * TILE, (bottom + 1) * TILE)
+		root.position = stood.position
+		root.visible = false
 		add_child(root)
-		var rising: Array[Node2D] = []
-		for row: Array in courses(found.keys()):
-			var course := Node2D.new()
-			course.visible = false
-			course.set_meta("ends", [MapView.center(row[0]) + Vector2(-6, 6), MapView.center(row[-1]) + Vector2(6, 6)])
-			for part: String in ["pieces", "decor"]:
-				var layer: TileMapLayer = _view.layers.get(part)
-				if layer != null:
-					var copy := _lift(layer, row)
-					if copy != null:
-						copy.position = -root.position
-						course.add_child(copy)
-			root.add_child(course)
-			rising.append(course)
-		_buildings.append({"root": root, "courses": rising})
+		var timber := HouseArt.sized("raised", rect, 0)
+		var frame: Sprite2D = null
+		if timber != "":
+			frame = WorldArt.sprite(HouseArt.family_of(timber), timber)
+			root.add_child(frame)
+		var house := (stood.get_child(0) as Sprite2D).duplicate() as Sprite2D
+		house.texture = house.texture.duplicate()
+		root.add_child(house)
+		_buildings.append({"root": root, "house": house, "whole": (house.texture as AtlasTexture).region, "offset": house.offset, "frame": frame})
 
 
 ## The flat flowers it plants, each lifted into a node standing on its
@@ -311,7 +277,7 @@ func _lift(layer: TileMapLayer, cells: Array) -> TileMapLayer:
 
 
 ## What else of the new building the town shows waits until it stands:
-## its props, its door's sign, its window lights, glows and chimney smoke.
+## its props, its window lights, glows and chimney smoke.
 func _hold_back() -> void:
 	for cell: Vector2i in _view.prop_nodes:
 		var prop: Node2D = _view.prop_nodes[cell]
@@ -320,9 +286,6 @@ func _hold_back() -> void:
 			prop.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 			_hide(prop)
 			_props.append(prop)
-	for door_sign: Dictionary in _view.door_signs:
-		if _inside(door_sign["door"]):
-			_hide(door_sign["node"])
 	for node: Node in _view.props.get_children():
 		if node is Node2D and _inside(Vector2i(((node as Node2D).position / TILE).floor())):
 			_hide(node as Node2D)
@@ -352,24 +315,36 @@ func _give_way() -> void:
 			fx.dust(Vector2(x * TILE + TILE / 2.0, rect.end.y * TILE - 2), true)
 
 
-## Each course drops into place out of the dust, the lowest first.
+## The frame stands as the ruin gives way, then the house goes up over it, from
+## its foot to the top of its chimneys, dust off its ends on the way.
 func _raise(building: Dictionary) -> void:
-	var rising: Array = building["courses"]
-	var step := (RISE_SECONDS - COURSE_SECONDS) / maxf(1.0, rising.size() - 1)
+	var root: Node2D = building["root"]
+	var house: Sprite2D = building["house"]
+	var whole: Rect2 = building["whole"]
 	var fx: WorldFx = world.fx
-	for i in rising.size():
-		var course: Node2D = rising[i]
-		course.position.y = -COURSE_DROP
-		course.modulate.a = 0.0
-		var drop := course.create_tween()
-		drop.tween_interval(RISE_FROM + i * step)
-		drop.tween_callback(course.show)
-		# Whole pixels on the way down, as the art is drawn.
-		drop.tween_method(func(y: float) -> void: course.position.y = roundf(y), -COURSE_DROP, 0.0, COURSE_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		drop.parallel().tween_property(course, "modulate:a", 1.0, COURSE_SECONDS * 0.6)
-		drop.tween_callback(func() -> void:
-			for end: Vector2 in course.get_meta("ends"):
-				fx.dust(end, true))
+	var up := func(high: float) -> void:
+		var shown := roundf(high)
+		(house.texture as AtlasTexture).region = Rect2(whole.position + Vector2(0, whole.size.y - shown), Vector2(whole.size.x, shown))
+		house.offset = (building["offset"] as Vector2) + Vector2(0, whole.size.y - shown)
+	up.call(1.0)
+	house.visible = false
+	var rise := create_tween()
+	_tweens.append(rise)
+	rise.tween_interval(HOLD)
+	rise.tween_callback(root.show)
+	rise.tween_interval(RISE_FROM - HOLD)
+	rise.tween_callback(house.show)
+	rise.tween_method(up, 1.0, whole.size.y, RISE_SECONDS)
+	rise.tween_callback(func() -> void:
+		if building["frame"] != null:
+			(building["frame"] as Sprite2D).hide())
+	for i in floori(whole.size.y / COURSE):
+		var puff := create_tween()
+		_tweens.append(puff)
+		puff.tween_interval(RISE_FROM + RISE_SECONDS * i * COURSE / whole.size.y)
+		puff.tween_callback(func() -> void:
+			for side: float in [-1.0, 1.0]:
+				fx.dust(root.position + Vector2(side * (whole.size.x / 2.0 - 14.0), -i * COURSE), true))
 
 
 ## The props and flowers spring up out of the ground one after another.
@@ -440,7 +415,7 @@ func _confetti(rect: Rect2i) -> void:
 	var colors := Gradient.new()
 	colors.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
 	colors.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75])
-	colors.colors = PackedColorArray(Stage.CONFETTI)
+	colors.colors = PackedColorArray(Stage.PETALS)
 	var confetti := CPUParticles2D.new()
 	confetti.position = Vector2((rect.position.x + rect.size.x / 2.0) * TILE, rect.position.y * TILE)
 	confetti.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE

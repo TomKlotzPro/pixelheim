@@ -18,7 +18,7 @@ func test_the_pass_and_the_ice_cave_join_up() -> void:
 	var pass_map := MapData.load_by_id("frostgate")
 	var cave := MapData.load_by_id("icecave")
 	assert_eq(cave.style, "cave")
-	assert_ne(cave.tint, Color.WHITE, "the ice cave has its frost")
+	assert_eq(DungeonLook.of(cave.id), "ice", "the ice cave is cut in ice")
 	var into: Array = pass_map.portals.values().map(func(to: Dictionary) -> String: return to.get("mapId", ""))
 	# The observatory's door opens onto Liane's room, and the ice cave is
 	# down its stair (PIX-256).
@@ -40,7 +40,7 @@ func test_the_pass_has_its_own_creatures() -> void:
 		assert_false(Bestiary.monster(monster_id).is_empty(), monster_id)
 		assert_ne(Bestiary.family_of(monster_id), "", "%s has a family" % monster_id)
 		assert_true(PunyArt.MONSTERS.has(monster_id), "%s is drawn" % monster_id)
-	assert_true(PunyArt.VILLAGERS.has("hermit"))
+	assert_true(PunyArt.drawn("hermit"))
 	# Rimefang's bolts are frost, not fire.
 	assert_true(Hunts.named("rimefang")["move"].has("tint"))
 

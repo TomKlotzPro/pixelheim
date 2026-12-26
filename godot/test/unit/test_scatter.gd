@@ -7,16 +7,11 @@ extends GutTest
 const MAPS := ["town", "town@2", "town@3", "town@4", "overworld", "deepwood", "mirefen"]
 
 
-## The map as world.gd enters it: houses block and free their cells, props
-## cover theirs.
+## The map as world.gd enters it: houses block their cells, props cover theirs.
 func _as_entered(id: String) -> MapData:
 	var data := _load(id)
-	var houses := PunyTown.plan(data.grid) if id.begins_with("town") else {"pieces": {}, "freed": []}
-	for cell: Vector2i in houses["pieces"]:
-		if not String(data.grid[cell]).begins_with("door"):
-			data.grid[cell] = "roof"
-	for cell: Vector2i in houses["freed"]:
-		data.grid[cell] = "grass"
+	if id.begins_with("town"):
+		HouseArt.block(data.grid, PunyTown.houses(data.grid))
 	for prop: Dictionary in PunyProps.plan(data.grid)["props"]:
 		if (prop["foot"] as Rect2).has_area():
 			for cell: Vector2i in prop["covers"]:
@@ -59,7 +54,7 @@ func test_only_field_decor_blocks_and_never_where_kept() -> void:
 	assert_false(Scatter.solid(data, {some: true}, {}).has(some), "a kept cell (an arrival, a home, a chest)")
 	for cell: Vector2i in everything:
 		assert_true(data.grid[cell] in Scatter.FIELDS)
-		assert_true(everything[cell] in Scatter.SOLID)
+		assert_true(Scatter.blocks(data.grid, cell))
 
 
 func test_a_solid_foot_covers_the_middle_of_its_cell() -> void:
@@ -69,10 +64,12 @@ func test_a_solid_foot_covers_the_middle_of_its_cell() -> void:
 ## What stops the hero is what is drawn (PIX-571): every solid piece's foot
 ## lies inside its art's own pixels, a stump's as any other.
 func test_a_solid_foot_lies_inside_what_is_drawn() -> void:
-	for tile: int in Scatter.SOLID:
-		var drawn := PunyTerrain.sheet().tile_texture(tile).get_image().get_used_rect()
-		var foot := Scatter.foot(tile)
-		assert_true(Rect2(drawn).encloses(foot), "%d: foot %s, drawn %s" % [tile, foot, drawn])
+	for tile: String in Scatter.SOLID:
+		for kind: int in Scatter.SOLID[tile]:
+			for piece: String in Scatter.SCATTER[tile][1][kind]:
+				var foot := Scatter.foot(piece)
+				var drawn := Rect2(Vector2(foot.get_center().x, foot.end.y) - WorldArt.foot(Woods.FAMILY, piece), Woods.size(piece))
+				assert_true(drawn.encloses(foot), "%s: foot %s, drawn %s" % [piece, foot, drawn])
 
 
 ## A town as grown through an age ("town@3"), or any other map by id.

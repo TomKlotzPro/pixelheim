@@ -1,122 +1,391 @@
-// The open country's grass, for region_tint.gdshader (`meadow_life`): one
-// lime green from end to end, Shade's one tuft stamped in every cell of it.
-// Here it stands taller and shorter in broad natural shapes, each a step of
-// one ramp of greens - his Medieval Age's own five, warm where the grass is
-// short and dry, cool where it is deep - so two greens that meet are always
-// neighbours. Where one ends the taller grass ends in blades: whole pixels,
-// its tips lit, its foot in its own shade. His tufts grow in clumps and
-// drifts, not a cell each. What the land holds pushes the shapes about
-// (Meadow, `meadow_map`): deep by the trees and the water, short by a road
-// and round a camp, trodden to bare earth where feet pass.
+// The land, drawn by our own hand, for region_tint.gdshader (`meadow_life`:
+// the ground, and the tops of the cliffs standing in it). Shade's tiles say
+// what lies where, a region's tone which country it is; every colour is
+// kit.py's, from the sheets tools/hand/ground.py makes (land_*.png). Calm
+// stretches of one tone, lighter and darker drifts across them whose edges
+// break into blades, tufts in families where the land holds them (Meadow,
+// `meadow_plan`); a road lies a little lower than its turf, its far lip in
+// shadow, the near one's blades standing over it. The grass is spring's by
+// the town, dry in the south, blue-green by the Deepwood (land_climate);
+// the mire, the snow and the ash are drawn the same way, each in its inks.
 //
 // Included by region_tint.gdshader after open_ground.gdshaderinc.
 
 uniform bool meadow_life = false;
-// The ground itself, drawn; off, what grows on it (a road's verge, clover),
-// which only takes the green of the grass it stands in.
-uniform bool meadow_ground = true;
-// The shapes' noise (Meadow.noise(): one seamless sheet a session,
-// NOISE_TEXEL pixels a texel, on the plane), and what the land holds, over
-// the map and a margin past it: red how much taller (over a half) or
-// shorter the grass stands, green how thick its tufts grow.
-uniform sampler2D meadow_noise : filter_linear, repeat_enable;
-uniform sampler2D meadow_map : filter_linear, repeat_disable;
+// The drawings read texel by texel, on one sheet: the marks, under them the
+// stones (STONES_ROW), under those the inks (INKS_ROW: a row a country, a
+// column a tone, dark to light; then two rows of marks).
+uniform sampler2D land_sheet : filter_nearest, repeat_disable;
+const int STONES_ROW = 256;
+const int INKS_ROW = 512;
+// What the drawing is laid from, on the plane's pixels: the broad shapes,
+// SHAPE_TEXEL pixels a texel (red the drifts, green how trodden, blue how an
+// edge swings), the fine ones, a pixel each (red the drifts' borders, green
+// clods, blue an edge's fray and how tall the blade there stands), and the
+// marks lying on it, dealt in blocks (a code a texel, LAND_CODE apart).
+uniform sampler2D land_shapes : filter_linear, repeat_enable;
+uniform sampler2D land_grain : filter_nearest, repeat_enable;
+// What the land holds, over the map and a margin past it: red how much
+// taller (over a half) or shorter the grass stands, green how thick its
+// tufts grow.
 uniform vec2 meadow_origin = vec2(0.0);
 uniform vec2 meadow_pixels = vec2(1.0);
 
-const float NOISE_TEXEL = 4.0;
-// The grass's heights, over the base green Shade draws every tile in
-// (#85a643): earth, dry, short, meadow, tall, deep.
-const vec3 HEIGHTS[6] = vec3[6](
-	vec3(1.361, 1.0, 1.134),
-	vec3(1.165, 1.0, 1.239),
-	vec3(1.023, 0.982, 1.119),
-	vec3(0.887, 0.934, 1.03),
-	vec3(0.759, 0.873, 1.075),
-	vec3(0.632, 0.837, 1.119)
-);
-const float RISES[5] = float[5](0.06, 0.26, 0.42, 0.6, 0.76);
-// How thick each height's tufts grow, of the lattice's places.
-const float GROWS[6] = float[6](0.0, 0.3, 0.55, 0.85, 1.0, 0.8);
-// Shade's grass and his tufts' three inks (display colours).
-const vec3 GRASS = vec3(0.5216, 0.651, 0.2627);
-const vec3 BLADE_LIT = vec3(0.6235, 0.7176, 0.2784);
-const vec3 BLADE = vec3(0.5882, 0.6941, 0.2745);
-const vec3 BLADE_DARK = vec3(0.4941, 0.6196, 0.2471);
-// His four tufts, a row an int, two bits a pixel from the left (0 none,
-// 1 lit, 2 blade, 3 dark), TUFT.x by TUFT.y; the lattice they grow on.
-const ivec2 TUFT = ivec2(9, 4);
-const int TUFTS[16] = int[16](
-	3328, 15733, 6075, 14848,
-	256, 3392, 7045, 254124,
-	64, 92, 949, 39,
-	4, 54, 94, 1000
-);
-const vec2 TUFT_LATTICE = vec2(11.0, 7.0);
+const float SHAPE_TEXEL = 4.0;
+const float LAND_SHEET = 256.0;
+const int LAND_CODE = 16;
+// The rows of the inks (ground.py's LANDS): the grass's five climates lead.
+const int LAND_MIRE = 5;
+const int LAND_SNOW = 6;
+const int LAND_ASH = 7;
+const int LAND_EARTH = 8;
+const int LAND_RIME = 9;
+const int LAND_CINDER = 10;
+const int LAND_SOIL = 11;
+const int LAND_POOL = 12;
+const int LAND_MARKS = 13;
+const int LAND_PAVED = 15;
+const int LAND_MOSS = 23;
+// Under this the drifts' noise is the darker tone, over that the lighter;
+// what the grass's height moves it by; and worn this far down, bare earth.
+const float DRIFT_DARK = 0.37;
+const float DRIFT_LIGHT = 0.6;
+const float DRIFT_PUSH = 0.25;
+const float WORN_BARE = -0.4;
+// The road's: trodden pale over WORN_PALE, dull under WORN_DULL and duller
+// under WORN_DARK, more so over its last WORN_EDGE pixels; its ruts lie where
+// the road's field reads these, a lane of one cell's and a wider road's (some
+// 6 pixels either side of its middle).
+const float WORN_PALE = 0.66;
+const float WORN_DULL = 0.45;
+const float WORN_DARK = 0.28;
+const float WORN_EDGE = 11.0;
+const float RUT_LANE = 0.553;
+const float RUT_ROAD = 0.888;
 
-// How tall the grass stands at an art pixel, 0..5: the noise and the land's
-// push, each column of blades reaching up a pixel to three into the shorter
-// grass above it, each pair of rows leaning a pixel either way.
-int meadow_height(vec2 px, float push) {
-	float up = floor(ground_hash(floor(px / vec2(2.0, 16.0)) + 0.5) * 2.99) + floor(ground_hash(vec2(px.x, floor(px.y / 16.0) + 9.0) + 0.5) * 1.99);
-	float lean = floor(ground_hash(floor(px.yx / vec2(2.0, 16.0)) + vec2(3.5, 8.5)) * 2.99) - 1.0;
-	// Never bare by the noise alone: only feet wear it to the earth.
-	float n = max(texture(meadow_noise, (px + vec2(lean, up)) / (NOISE_TEXEL * 256.0)).r, 0.1) + push;
-	int height = 0;
-	for (int i = 0; i < 5; i++) {
-		height += int(n > RISES[i]);
-	}
-	return height;
+vec3 land_broad(vec2 px) {
+	return texture(land_shapes, (px + 0.5) / (SHAPE_TEXEL * LAND_SHEET)).rgb;
 }
 
-// The tuft's ink at an art pixel (0 none), `grows` thick there.
-int meadow_tuft(vec2 px, float grows) {
-	float row = floor(px.y / TUFT_LATTICE.y);
-	float shift = floor(ground_hash(vec2(row, 4.5)) * TUFT_LATTICE.x);
-	float column = floor((px.x + shift) / TUFT_LATTICE.x);
-	float pick = ground_hash(vec2(column, row) + 0.5);
-	vec2 middle = (vec2(column, row) + 0.5) * TUFT_LATTICE - vec2(shift, 0.0);
-	// In clumps: the same noise read finer.
-	float clump = texture(meadow_noise, middle / (NOISE_TEXEL * 150.0) + 0.37).r;
-	if (pick > grows * clamp((clump - 0.48) * 6.0, 0.04, 1.0)) {
-		return 0;
-	}
-	vec2 stray = floor(vec2(ground_hash(vec2(column + 17.5, row)), ground_hash(vec2(column, row + 41.5))) * (TUFT_LATTICE - vec2(TUFT) + 0.99));
-	ivec2 at = ivec2(vec2(px.x + shift, px.y) - vec2(column, row) * TUFT_LATTICE - stray);
-	if (at.x < 0 || at.y < 0 || at.x >= TUFT.x || at.y >= TUFT.y) {
-		return 0;
-	}
-	float which = fract(pick * 57.31) * 8.0;
-	if (fract(which) < 0.5) {
-		at.x = TUFT.x - 1 - at.x;
-	}
-	return (TUFTS[int(which * 0.5) * 4 + at.y] >> (at.x * 2)) & 3;
+// Red and green as they are; blue the fray, 0..1, and alpha the blade.
+vec4 land_fine(vec2 px) {
+	vec3 fine = texelFetch(land_grain, ivec2(px) & ivec2(int(LAND_SHEET) - 1), 0).rgb;
+	int packed = int(fine.b * 255.0 + 0.5);
+	return vec4(fine.rg, float(packed >> 3) / 31.0, float(packed & 7));
 }
 
-// The meadow at an art pixel of the plane, `c` Shade's green there; `plain`
-// on his plain grass, whose stamped tufts give way to the meadow's own.
-vec3 meadow_at(vec3 c, vec2 px, bool plain) {
-	vec2 land = texture(meadow_map, (px + 0.5 - map_origin - meadow_origin) / meadow_pixels).rg;
-	float push = (land.r - 0.5) * 2.0;
-	int height = meadow_height(px, push);
-	if (!meadow_ground) {
-		return min(c * HEIGHTS[height], vec3(1.0));
+vec3 land_ink(int land, int tone) {
+	return texelFetch(land_sheet, ivec2(clamp(tone, 0, 7), INKS_ROW + land), 0).rgb;
+}
+
+vec2 land_grown(vec2 px) {
+	return plan_read(meadow_plan, (px + 0.5 - map_origin - meadow_origin) / meadow_pixels).rg;
+}
+
+// The grass's climate, 0..1: a half is spring's, by the town; to 0 as it
+// dries down the south to Saltmere, to 1 as it deepens east to the Deepwood
+// (Greyhold's moor half as much).
+float land_climate(vec2 px) {
+	vec2 at = px / CELL;
+	float deep = smoothstep(82.0, 104.0, at.x) * mix(0.45, 1.0, smoothstep(8.0, 28.0, at.y));
+	return 0.5 + 0.5 * deep - 0.42 * smoothstep(40.0, 62.0, at.y) * (1.0 - deep);
+}
+
+// How much taller the grass stands (under 0, shorter), -1..1.
+float land_push(vec2 px) {
+	return (land_grown(px).r - 0.5) * 2.0;
+}
+
+// The block of side `side` an art pixel lies in (each row of them shifted
+// by its own hash), and where in it.
+vec4 land_block(vec2 px, float side) {
+	float row = floor(px.y / side);
+	float shift = floor(ground_hash(vec2(row, side + 4.5)) * side);
+	float column = floor((px.x + shift) / side);
+	return vec4(column, row, px.x + shift - column * side, px.y - row * side);
+}
+
+// The code at `block`'s pixel in the marks' sheet: the block `at` (in
+// blocks) of its own size, mirrored by the hash `pick`.
+int land_mark(vec4 block, float side, vec2 at, float pick, int channel) {
+	float x = fract(pick * 57.31) < 0.5 ? side - 1.0 - block.z : block.z;
+	return int(texelFetch(land_sheet, ivec2(at * side + vec2(x, block.w)), 0)[channel] * 255.0 + 0.5) / LAND_CODE;
+}
+
+// The ink of a mark's code over `land` (none: `tone`'s own).
+vec3 land_marked(int code, int land, int tone, int marks) {
+	if (code == 0) {
+		return land_ink(land, tone);
 	}
-	int above = meadow_height(px - vec2(0.0, 1.0), push);
-	int beside = meadow_height(px - vec2(1.0, 0.0), push);
-	if (plain) {
-		int ink = meadow_tuft(px, GROWS[height] * land.g * 2.0);
-		c = ink == 0 ? GRASS : (ink == 1 ? BLADE_LIT : (ink == 2 ? BLADE : BLADE_DARK));
+	return code < 8 ? land_ink(land, code - 1) : land_ink(marks, code - 8);
+}
+
+// Open country at an art pixel: `land` its inks (under LAND_MIRE, grass,
+// of its climate), `out_px` how far out of a road's edge it
+// lies and `way` which way that road is. `bare` becomes whether feet have
+// worn it to the earth.
+vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, out bool bare) {
+	vec2 grown = land_grown(px);
+	float push = (grown.r - 0.5) * 2.0;
+	bool grass = land < LAND_MIRE;
+	bare = false;
+	if (grass && push < WORN_BARE + 0.3) {
+		// Trodden to the earth, its edges the road's: the turf's shadow on the
+		// far side, its blades up over the near one.
+		float edge = WORN_BARE + (fine.b - 0.5) * 0.16 + (broad.b - 0.5) * 0.2;
+		float below = land_push(px + vec2(0.0, 1.0 + fine.a));
+		if (push < edge && below < edge) {
+			bare = true;
+			float worn = 0.7 * broad.g + 0.3 * fine.g;
+			int tone = worn > WORN_PALE ? 5 : (worn < WORN_DULL ? 3 : 4);
+			if (land_push(px - vec2(0.0, 1.0)) >= edge) {
+				tone = 2;
+			} else if (land_push(px - vec2(0.0, 2.0)) >= edge) {
+				tone = 3;
+			}
+			return land_ink(LAND_EARTH, tone);
+		}
+		if (push < edge) {
+			out_px = land_push(px + vec2(0.0, fine.a)) < edge ? 0.5 : out_px;
+			way = vec2(0.0, -1.0);
+		} else if (below < edge && land_push(px + vec2(0.0, 1.0)) < edge) {
+			out_px = 0.5;
+			way = vec2(0.0, 1.0);
+		}
 	}
-	float grain = ground_hash(vec2(px.x, floor(px.y / 3.0)) + 0.5);
-	if (above < height && grain < 0.6) {
-		c = BLADE_LIT;
-	} else if (above > height || (beside > height && grain < 0.6)) {
-		c = BLADE_DARK;
+	if (grass) {
+		land = clamp(int(floor(land_climate(px) * 4.0 + (broad.b - 0.5) * 1.3 + 0.5)), 0, 4);
 	}
-	c *= HEIGHTS[height];
-	if (height >= 4 && rippled(px)) {
-		c = c * (1.0 + SHEEN) + vec3(0.01, 0.01, 0.0);
+	float n = 0.62 * broad.r + 0.38 * fine.r;
+	if (land == LAND_SNOW) {
+		int tone = n < DRIFT_DARK - 0.11 ? 2 : (n < DRIFT_DARK + 0.04 ? 3 : (n > DRIFT_LIGHT ? 5 : 4));
+		vec4 block = land_block(px, 64.0);
+		float pick = ground_hash(block.xy + 0.5);
+		int code = tone == 4 ? land_mark(block, 64.0, vec2(floor(pick * 4.0), floor(fract(pick * 13.7) * 4.0)), pick, 2) : 0;
+		return land_marked(code, land, tone, LAND_MARKS);
 	}
-	return min(c, vec3(1.0));
+	if (land == LAND_ASH) {
+		int tone = n < DRIFT_DARK - 0.12 ? 1 : (n < DRIFT_DARK + 0.06 ? 2 : (n > DRIFT_LIGHT ? 4 : 3));
+		vec4 block = land_block(px, 128.0);
+		float pick = ground_hash(block.xy + 0.5);
+		int code = land_mark(block, 128.0, vec2(floor(pick * 2.0), floor(fract(pick * 13.7) * 2.0)), pick, 1);
+		// An ember breathes: now dull, now bright.
+		if (code == 14 && fract(world_time * 0.13 + ground_hash(floor(px / 3.0))) < 0.3) {
+			code = 15;
+		}
+		return land_marked(code, land, tone, LAND_MARKS);
+	}
+	n -= max(push, 0.0) * DRIFT_PUSH + min(push, 0.0) * DRIFT_PUSH * 0.5;
+	int tone = n < DRIFT_DARK ? 2 : (n > DRIFT_LIGHT ? 4 : 3);
+	// The turf over a road's far side ends in its own shadow; past its near
+	// one the blades catch the light.
+	if (out_px < 2.0 && way.y > 0.3) {
+		return land_ink(land, out_px < 1.0 ? 1 : 2);
+	}
+	if (out_px < 1.0 && way.x > 0.3) {
+		return land_ink(land, 2);
+	}
+	if (out_px < 1.0 && (way.y < -0.3 || (way.x < -0.3 && fine.g > 0.45))) {
+		return land_ink(land, fine.a > 1.5 && way.y < -0.3 ? 5 : 4);
+	}
+	vec4 block = land_block(px, 32.0);
+	float pick = ground_hash(block.xy + 0.5);
+	// In families: rich where the ground's broad green is, bare elsewhere.
+	vec2 middle = px - block.zw + 16.0;
+	float thick = land_grown(middle).g * 2.0 * (0.4 + 1.2 * land_broad(middle + 300.0).g);
+	float row = clamp(floor(thick * 3.2 + fract(pick * 13.7) * 3.0 - 1.0), 0.0, 7.0);
+	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), row), pick, 0);
+	if (land == LAND_MIRE && code > 7) {
+		code = 0;  // no meadow flower in the mire
+	}
+	if (code == 0 && tone == 2 && rippled(px)) {
+		tone = 3;
+	}
+	return land_marked(code, land, tone, LAND_MARKS);
+}
+
+// The floor of a wood where its crowns close, `dark` the tone between its
+// trunks (Woods.DEPTHS): needles in drifts, a fern where some light comes down.
+vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec3 dark) {
+	vec4 block = land_block(px, 32.0);
+	float pick = ground_hash(block.xy + 0.5);
+	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), 2.0 + floor(fract(pick * 13.7) * 5.0)), pick, 0);
+	bool drift = 0.62 * broad.r + 0.38 * fine.r < DRIFT_DARK + 0.06;
+	return dark * (code > 4 && code < 8 ? 1.4 : (drift ? 0.8 : 1.0));
+}
+
+// A road at an art pixel, `deep` pixels in from its edge, `way` its middle's
+// side, `field` the road's field there and its slope; `land` its inks.
+vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec2 field) {
+	// The far turf's shadow on it, and a thinner one from the west.
+	if (deep < 2.0 * max(way.y, 0.0) + 1.2 * max(way.x, 0.0)) {
+		return land_ink(land, way.y > 0.5 && deep < 1.0 ? 2 : 3);
+	}
+	float worn = 0.74 * broad.g + 0.26 * fine.g;
+	float edge = max(1.0 - deep / WORN_EDGE, 0.0);
+	worn -= edge * edge * (0.24 + 0.16 * max(way.x + way.y, 0.0));
+	int tone = worn > WORN_PALE ? 6 : (worn > WORN_DULL ? 5 : (worn > WORN_DARK ? 4 : 3));
+	// The ruts, broken: a groove and the light on its far side.
+	if (field.y > 0.0 && broad.b < 0.6 && fine.g > 0.34) {
+		float rut = (field.x - (field.x < 0.72 && field.y < 0.04 ? RUT_LANE : RUT_ROAD)) / field.y + (broad.g - 0.5) * 5.0;
+		if (abs(rut) < 0.75) {
+			return land_ink(land, tone - 1);
+		}
+		if (abs(rut - 1.25 * sign(way.x + way.y)) < 0.5) {
+			return land_ink(land, min(tone + 1, 6));
+		}
+	}
+	vec4 block = land_block(px, 32.0);
+	float pick = ground_hash(block.xy + 7.5);
+	int code = land_mark(block, 32.0, vec2(8.0 + floor(pick * 8.0), floor(fract(pick * 13.7) * 8.0)), pick, 0);
+	return land_marked(code, land, tone, LAND_MARKS + 1);
+}
+
+// A puddle's pixel: the bank's shadow along its top, the sky along its near
+// edge and in a streak under the bank, and now and then a glint.
+vec3 puddle_color(vec2 px) {
+	if (!puddled(px - vec2(0.0, 2.0))) {
+		return land_ink(LAND_POOL, 0);
+	}
+	if (!puddled(px + vec2(0.0, 1.0))) {
+		return land_ink(LAND_POOL, 4);
+	}
+	vec3 puddle = puddle_of(px);
+	vec2 off = px + 0.5 - puddle.xy;
+	if (abs(off.y) < 0.6 && off.x < 0.0 && off.x > -puddle.z * 0.55) {
+		return land_ink(LAND_POOL, 5);
+	}
+	float slot = floor(world_time * 0.9 + ground_hash(px) * 7.0);
+	if (ground_hash(px + slot * 3.1) > 0.993) {
+		return land_ink(LAND_POOL, 5);
+	}
+	return land_ink(LAND_POOL, off.y > 0.6 ? 3 : 2);
+}
+
+// What is laid over the land (streets.gd): `paved_plan`, a cell a texel, red
+// which paving (its row of inks from LAND_PAVED, counted from 1; 0 none),
+// green whether traffic has worn it, blue what lies in its joints (1 grass,
+// 2 snow). A stone is laid whole where its own middle lies on its paving, so
+// a street ends on its stones, and two pavings meet stone by stone.
+uniform bool paved_life = false;
+const int STONES = 128;
+// The gravel and Farmland's soil among them (Streets.LOOKS).
+const int GRAVEL_LOOK = 1;
+const int SOIL_LOOK = 8;
+// A floor laid as one picture over them all (Streets.floor_of: the town's
+// square, tools/hand/square.py), its corner `floor_origin` pixels from the
+// map's: clear where the ground shows between its stones and past the last.
+uniform bool floor_life = false;
+uniform vec2 floor_origin = vec2(0.0);
+
+ivec3 paved_at(ivec2 cell) {
+	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, ivec2(paved_plan.zw)))) {
+		return ivec3(0);
+	}
+	return ivec3(texelFetch(plans, ivec2(paved_plan.xy) + cell, 0).rgb * 255.0 + 0.5);
+}
+
+// Whether paving lies over the art pixel `px`, in `ink`.
+bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
+	ink = vec3(0.0);
+	if (floor_life) {
+		ivec2 at = ivec2(px - map_origin - floor_origin);
+		if (all(greaterThanEqual(at, ivec2(0))) && all(lessThan(at, ivec2(floor_plan.zw)))) {
+			vec4 set = texelFetch(plans, ivec2(floor_plan.xy) + at, 0);
+			if (set.a > 0.5) {
+				ink = set.rgb;
+				return true;
+			}
+		}
+	}
+	if (!paved_life) {
+		return false;
+	}
+	ivec2 p = ivec2(px - map_origin);
+	ivec2 cell = ivec2(floor(vec2(p) / CELL));
+	ivec2 into = p - cell * int(CELL);
+	ivec2 near = ivec2(into.x < 8 ? -1 : 1, into.y < 8 ? -1 : 1);
+	bool aside = abs(into.x * 2 - 15) > abs(into.y * 2 - 15);
+	ivec3 own = paved_at(cell);
+	ivec3 laid = own;
+	ivec3 stone = ivec3(0);
+	bool whole = false;
+	// Its own cell's stones, then those that hang over from the nearest; where
+	// neither reaches, its own cut to fit (i 4), as a mason cuts them.
+	for (int i = 0; i < 5 && !whole; i++) {
+		ivec2 step = i == 3 ? near : ((i == 1) == aside ? ivec2(near.x, 0) : ivec2(0, near.y));
+		int look = i == 0 || i == 4 ? own.r : paved_at(cell + step).r;
+		if (look == 0) {
+			continue;
+		}
+		stone = ivec3(texelFetch(land_sheet, (p & ivec2(STONES - 1)) + ivec2((look - 1) & 3, (look - 1) >> 2) * STONES + ivec2(0, STONES_ROW), 0).rgb * 255.0 + 0.5);
+		ivec2 middle = ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL));
+		laid = i == 4 ? own : paved_at(middle);
+		whole = laid.r == look && stone.r >= LAND_CODE;
+		if (i == 4 && whole && paved_at(middle).r == 0) {
+			// Cut along its kerbs only: a street's end is left as its stones fall.
+			ivec2 across = middle.x == cell.x ? ivec2(1, 0) : ivec2(0, 1);
+			whole = paved_at(cell + across).r > 0 && paved_at(cell - across).r > 0;
+		}
+		if (i == 4 && floor_life) {  // but none cut on the line where the painted floor's ground begins
+			vec2 in_floor = (vec2(middle) + 0.5) * CELL - floor_origin;
+			whole = whole && (paved_at(middle).r > 0 || any(lessThan(in_floor, vec2(0.0))) || any(greaterThan(in_floor, floor_plan.zw)));
+		}
+	}
+	if (!whole) {
+		return false;
+	}
+	if (laid.r == GRAVEL_LOOK && 0.74 * broad.g + 0.26 * fine.g > WORN_PALE) {
+		return false;  // trodden into the dirt
+	}
+	if (laid.b == 2) {
+		// The snow has the road's weak places back, its verges first: stones
+		// come up through it in stretches, never a strip cut with a rule.
+		ivec2 stands = p + stone.gb / 8 - 16;
+		ivec2 home = ivec2(floor(vec2(stands) / CELL));
+		ivec2 side = ivec2(stands.x - home.x * int(CELL) < 8 ? -1 : 1, stands.y - home.y * int(CELL) < 8 ? -1 : 1);
+		bool verge = paved_at(home + ivec2(side.x, 0)).r == 0 || paved_at(home + ivec2(0, side.y)).r == 0;
+		if (land_broad(vec2(stands) * 1.7 + map_origin).r > (verge ? 0.42 : 0.62)) {
+			return false;
+		}
+	}
+	int row = LAND_PAVED + laid.r - 1;
+	int code = stone.r / LAND_CODE;
+	// What has blown or grown in: thickest where the land's drifts lie.
+	float grown = 0.55 * broad.r + 0.45 * fine.r;
+	bool edge = code == 1 || ((code == 2 || code == 6) && grown > 0.62);
+	if (laid.r == SOIL_LOOK) {
+		// Dug a little lower than its turf, whose blades stand over its near side.
+		if (into.y + int(fine.a) + 1 >= int(CELL) && paved_at(cell + ivec2(0, 1)).r != SOIL_LOOK) {
+			return false;
+		}
+		// Each furrow ends where the hoe turned, no two on a line.
+		int in_from = into.x < 8 ? into.x : 15 - into.x;
+		if (own.r != SOIL_LOOK || (paved_at(cell + ivec2(near.x, 0)).r != SOIL_LOOK && in_from < int(ground_hash(vec2(float(cell.x * 2 + near.x), floor(float(p.y) / 4.0))) * 5.0))) {
+			return false;
+		}
+		if (paved_at(cell - ivec2(0, 1)).r != SOIL_LOOK) {
+			// The turf hangs ragged over its far side, and shades it.
+			int under = into.y - int(ground_hash(vec2(floor(float(p.x) / 3.0), float(cell.y) + 0.3)) * 4.0);
+			if (under < 2) {
+				ink = land_ink(row, max(under, 0));
+				return under >= 0;
+			}
+		}
+	}
+	if (code > 2 && code < 6) {
+		// No two of a kind side by side, and the walked ones polished.
+		float pick = ground_hash(vec2(p + stone.gb / 8) + 0.5);
+		code = clamp(code + int(pick > 0.75) - int(pick < 0.2) + int(laid.g > 0 && fract(pick * 7.7) < 0.35), 3, 6);
+	}
+	ink = land_ink(row, code);
+	if (laid.b == 1 && edge && grown > 0.53) {
+		ink = land_ink(LAND_MOSS, code == 1 ? 2 : 3);
+	} else if (laid.b == 2 && (edge || grown > 0.68)) {
+		ink = land_ink(LAND_SNOW, code == 1 ? 3 : 4);
+	} else if (laid.g > 0 && code == 1 && fine.g > 0.5) {
+		// Dust trodden into the joints.
+		ink = land_ink(row, 2);
+	}
+	return true;
 }

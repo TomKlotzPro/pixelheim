@@ -33,11 +33,9 @@ const FRONTS := {
 }
 ## What stands two deep on a shelf.
 const PILED := ["bread", "cheese_wheel", "dried_meat"]
-## Where the hero stands on the last board, between its goods and the cat,
-## and how far under the middle of their picture their feet are.
+## Where the hero stands on the last board, between its goods and the cat.
 const TRIES := 134.0
 const TRIES_LARGE := 146.0
-const HERO_FEET := 8.0
 ## Where a bought thing flies: the satchel over the list, or with more tabs
 ## than leave it room, the Sell tab's.
 const SATCHEL := Vector2(339, 10)
@@ -725,9 +723,8 @@ func _try_on(on: Control, item_id: String) -> void:
 	on.add_child(stamp("shop/shade", at.x, at.y))
 	var hero := AnimatedSprite2D.new()
 	hero.sprite_frames = PunyArt.frames(look)
-	hero.self_modulate = look["tint"]
 	hero.scale = Vector2(Book.PX, Book.PX)
-	hero.position = (at - Vector2(0, HERO_FEET)) * Book.PX
+	hero.position = (at - Vector2(0, PunyArt.feet(look))) * Book.PX
 	hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	hero.animation = PunyArt.pick(hero.sprite_frames, "idle", "down")
 	if not GameState.settings.reduce_motion:

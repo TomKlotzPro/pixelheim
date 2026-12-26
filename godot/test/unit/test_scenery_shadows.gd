@@ -39,9 +39,8 @@ func test_the_village_lays_its_shadows_on_the_ground() -> void:
 	var group: CanvasGroup = view.layers["shadows"]
 	assert_eq(group.get_parent(), view.ground, "on the ground, under every actor")
 	assert_lt(group.get_index(), view.rim_layer.get_index(), "under the cliffs and the forest's crowns")
-	if view.layers.has("pieces"):
-		assert_lt(group.get_index(), (view.layers["pieces"] as Node).get_index(), "under the houses")
-		assert_gt(ShadowsLayer.houses_of(view.buildings["pieces"]).size(), 0, "the houses cast theirs")
+	for rect: Rect2i in view.houses:
+		assert_has(view.house_shadows, Rect2(rect.position * MapView.TILE, rect.size * MapView.TILE), "the house at %s casts its own" % rect)
 	for child: Node in view.ground.get_children().slice(group.get_index() + 1):
 		assert_true(child is TileMapLayer, "%s, lying flat, is under the shadows" % child)
 
@@ -58,18 +57,6 @@ func test_they_go_at_night_and_come_back_by_day() -> void:
 func test_a_room_casts_none() -> void:
 	var view := _draw("town_inn")
 	assert_false(view.layers.has("shadows"))
-
-
-func test_houses_that_touch_cast_one_shadow() -> void:
-	var pieces := {}
-	# A house with a wing down its east side, and one apart.
-	for cell: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(2, 2)]:
-		pieces[cell] = 1
-	pieces[Vector2i(6, 0)] = 1
-	var houses := ShadowsLayer.houses_of(pieces)
-	assert_eq(houses.size(), 2)
-	assert_has(houses, Rect2i(0, 0, 3, 3), "the house and its wing, by their bounds")
-	assert_has(houses, Rect2i(6, 0, 1, 1), "the one apart")
 
 
 ## Where `view`'s casters stand: the cells their feet are on the bottom of.
@@ -106,7 +93,7 @@ func test_the_dressing_casts() -> void:
 			assert_gt(standing.size(), 5, "Saltmere's quay dressed")
 		for piece: Dictionary in standing:
 			var cells: Array = piece["cells"]
-			assert_true(cells.any(func(cell: Vector2i) -> bool: return feet.has(cell)), "%s's %s at %s casts" % [id, piece["art"], piece["cell"]])
+			assert_true(_shades(view, piece["cell"]) if HouseArt.family_of(piece["art"]) != "" else cells.any(func(cell: Vector2i) -> bool: return feet.has(cell)), "%s's %s at %s casts" % [id, piece["art"], piece["cell"]])
 		for prop: Dictionary in view.outdoor_props["props"]:
 			if prop["kind"] in ["barrel", "crate", "well", "shrine", "stall"]:
 				var covers: Array = prop["covers"]
@@ -137,25 +124,25 @@ func test_the_roads_and_the_fen_cast() -> void:
 		assert_has(kinds, kind, "the road has its %s" % kind)
 	for piece: Dictionary in reach.routes["pieces"]:
 		var cells: Array = piece["cells"]
-		assert_true(cells.any(func(cell: Vector2i) -> bool: return feet.has(cell)), "the road's %s at %s casts" % [piece["kind"], piece["cell"]])
-	# PIX-556: the shut gates' heap and bank cast from their feet (the
-	# heap's in the cell below its own), the pine lying on the bank casts
-	# nothing, and the snow's sparkles go at night.
+		assert_true(_shades(reach, piece["cell"]) if piece["kind"] == "hut" else cells.any(func(cell: Vector2i) -> bool: return feet.has(cell)), "the road's %s at %s casts" % [piece["kind"], piece["cell"]])
+	# PIX-556: the shut gates' heap and bank cast from their feet, and the
+	# snow's sparkles go at night.
 	var shut: Array = reach.gates.map(func(gate: Dictionary) -> String: return gate["id"])
 	assert_has(shut, "cliff", "the rockfall is shut")
 	assert_has(shut, "avalanche", "the avalanche is shut")
 	var sparkles := 0
-	var casting: Array[String] = []
 	for gate: Dictionary in reach.gates:
 		for piece: Dictionary in GateArt.plan(gate)["pieces"]:
-			var cell: Vector2i = piece["cell"]
-			if piece.get("cast", false):
-				casting.append(piece["sprite"])
-				assert_true(feet.has(cell) or feet.has(cell + Vector2i.DOWN), "%s's %s casts" % [gate["id"], piece["sprite"]])
+			if piece["art"] in ["rockfall", "avalanche"]:
+				var foot := HouseArt.foot_of(Rect2i(piece["cell"], Vector2i(piece["wide"], 1)))
+				assert_true(reach.house_shadows.any(func(rect: Rect2) -> bool: return rect.grow(1.0).has_point(foot)), "%s's %s casts" % [gate["id"], piece["art"]])
 			sparkles += int(piece.get("day", false))
-	casting.sort()
-	assert_eq(casting, ["avalanche", "rockfall"] as Array[String], "the heap and the bank cast, the pine on the bank doesn't")
 	assert_eq(reach.day_glows.size(), sparkles, "the avalanche's sparkles are the day's")
-	var fen := _feet(_draw("mirefen"))
+	var fen := _draw("mirefen")
 	for hut: Vector2i in MireDressing.HUTS:
-		assert_true(fen.has(hut) or fen.has(hut + Vector2i.RIGHT), "the Mirefen's stilt hut at %s casts" % hut)
+		assert_true(_shades(fen, hut), "the Mirefen's stilt hut at %s casts" % hut)
+
+
+## Whether what stands on `cell` of `view` casts a house's shadow (HouseArt).
+func _shades(view: MapView, cell: Vector2i) -> bool:
+	return view.house_shadows.any(func(cast: Rect2) -> bool: return cast.has_point(MapView.center(cell)))

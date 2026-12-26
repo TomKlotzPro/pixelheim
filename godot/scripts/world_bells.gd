@@ -65,7 +65,6 @@ var _lanterns: Array[Node2D] = []
 var _plate: PanelContainer
 var _away_at := -100.0
 var _dawning := false
-var _drawing: GrownArt
 var _said := {}
 ## Seconds until the next look for a hero in town with the run home next.
 var _watch_left := 0.0
@@ -120,6 +119,10 @@ func set_out() -> void:
 		return
 	_draw_lanterns()
 	_pitch_tent()
+	# Fafnyr's frames are cut now, not in the one he lands in (30 ms).
+	var look := PunyArt.fighter(Bells.fafnyr())
+	PunyArt.frames(look)
+	FigureArt.lit(look)
 	if beat() >= Bells.EMBERS:
 		world.view.lamps_out()
 	_fires.clear()
@@ -326,8 +329,9 @@ func _land() -> void:
 	world.fx.appear(enemy)
 	Sound.play("dragon_roar")
 	world.camera_rig.shake(7.0, 0.9)
-	world.hud.title_card(String(spec["card"]), String(spec["cardLine"]))
 	enemy.notice()
+	# Once he is on the bar: the card stands clear of him.
+	world.hud.title_card(String(spec["card"]), String(spec["cardLine"]))
 	hold_left = Bells.dawn_seconds()
 	night_steps = GameState.world.steps
 	_clocks.clear()
@@ -364,8 +368,6 @@ func _physics_process(delta: float) -> void:
 		_watch(delta)
 		return
 	_tend_tent()
-	if beat() < Bells.HOLD:
-		_draw_dragon()
 	if beat() != Bells.HOLD or not is_instance_valid(dragon) or dragon.dying:
 		return
 	if Bells.holding(world.player_cell):
@@ -395,16 +397,6 @@ func _physics_process(delta: float) -> void:
 				_bowl(entry)
 	if hold_left <= 0.0:
 		dragon.stand_down()
-
-
-## Fafnyr drawn at his size while the town lights its lanterns (GrownArt), a
-## step every few ticks: he is whole well before he lands.
-func _draw_dragon() -> void:
-	if Engine.get_physics_frames() % 4 != 0:
-		return
-	if _drawing == null:
-		_drawing = GrownArt.of(Bells.fafnyr())
-	_drawing.tick()
 
 
 func _process(_delta: float) -> void:
@@ -471,7 +463,7 @@ func _bowl(entry: Dictionary) -> void:
 		return
 	var restored := GameState.upkeep.heal_hero(int(entry["mend"]))
 	Sound.play("heal")
-	world.fx.float_number(restored, world.player.global_position + Vector2(0, -22), Color(0.5, 1, 0.6), false, world.player)
+	world.fx.float_number(restored, world.player.global_position + Player.OVER, Color(0.5, 1, 0.6), false, world.player)
 	_note("shelter", String(entry["log"]))
 
 
@@ -568,6 +560,7 @@ func _slump(enemy: Node) -> void:
 	var sprite: AnimatedSprite2D = enemy.sprite
 	if enemy.level_tag != null:
 		enemy.level_tag.visible = false
+	sprite.play(PunyArt.pick(sprite.sprite_frames, "death", "down"))
 	sprite.speed_scale = 0.35
 	sprite.modulate = Color(0.78, 0.74, 0.76)
 	enemy.process_mode = Node.PROCESS_MODE_ALWAYS

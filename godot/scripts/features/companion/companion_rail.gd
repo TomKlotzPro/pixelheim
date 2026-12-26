@@ -5,7 +5,7 @@ extends MapLayer
 ## lengths of Shade's log fence, the ones his own fence in Pixelheim is
 ## built from, at elbow height, where `Company.mark` says; E leans on it.
 
-const RAIL := [4304, 4305, 4306]
+const RAIL := ["fence_2", "fence_10", "fence_8"]
 
 
 ## Its ground kept clear while it may yet be put up under the hero's eyes.
@@ -48,9 +48,9 @@ static func _stand(view: MapView) -> void:
 	for i in RAIL.size():
 		var sprite := Sprite2D.new()
 		sprite.centered = false
-		sprite.texture = PunyProps.texture(RAIL[i])
+		sprite.texture = HamletArt.texture(RAIL[i])
 		view.data.covered[cells()[i]] = true
-		stand_on(view, sprite, cells()[i], Vector2(0, TILE - sprite.texture.get_height()))
+		stand_on(view, sprite, cells()[i], HamletArt.corner(RAIL[i]))
 		block(view, cells()[i])
 
 

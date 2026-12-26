@@ -97,7 +97,7 @@ func reading() -> String:
 func follow(enemy: Node) -> void:
 	target = enemy
 	name_label.text = enemy.fighter["name"]
-	_face.texture = HudArt.texture("foe/" + String(enemy.fighter["id"]))
+	_face.texture = HudArt.texture("foe/" + String(enemy.fighter.get("named", enemy.fighter["id"])))
 	var phased: bool = not Bestiary.boss_pattern(enemy.fighter["id"]).is_empty()
 	var acts: bool = Hunts.named(String(enemy.fighter.get("named", ""))).has("act")
 	for i in notches.size():
@@ -137,6 +137,10 @@ func _process(delta: float) -> void:
 	if modulate.a == 0.0 and not _live():
 		target = null
 		return
+	# Its name is on the bar: not over its head as well.
+	var foe: Enemy = target as Enemy if is_instance_valid(target) else null
+	if foe != null and foe.drawing != null and foe.drawing.name_plate != null:
+		foe.drawing.name_plate.visible = not _live()
 	var now := _health()
 	if now < share:
 		hold = GHOST_HOLD

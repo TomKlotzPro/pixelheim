@@ -27,7 +27,7 @@ const RIM := Color(0.11, 0.07, 0.04, 0.85)
 const SINK := 2.0
 const RINGS_S := 0.45
 ## Where the line leaves the hero: about their hand, from their feet.
-const HAND := Vector2(0, -9)
+const HAND := Vector2(0, -6)
 
 signal dipped
 ## How it ended: "landed", "early" or "late".

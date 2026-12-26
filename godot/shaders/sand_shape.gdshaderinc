@@ -12,6 +12,8 @@
 //
 // Included by region_tint.gdshader after road_shape.gdshaderinc.
 
+#include "res://shaders/paintbox.gdshaderinc"
+
 uniform sampler2D sand_map : filter_nearest, repeat_disable;
 uniform bool sand_ground = false;
 uniform vec2 sand_origin = vec2(0.0);
@@ -37,7 +39,7 @@ const vec3 SAND_INKS[4] = vec3[4](
 );
 const vec3 SAND_FLECKS[2] = vec3[2](vec3(0.718, 0.635, 0.282), vec3(0.776, 0.678, 0.353));
 // How far the road's dirt edge wanders out over the sand (art pixels; in, at
-// most the road's ROAD_IN, clear of RoadWear's ruts), on bends as the sand's
+// most the road's ROAD_IN, clear of its ruts), on bends as the sand's
 // own: some 5.5 pixels past the road's cells, it stays inside the sand's.
 // Where the mask's alpha is SandShape.WORN_IN (the sea a cell off) only in.
 const float SAND_ROAD_OUT = 6.0;
@@ -146,10 +148,11 @@ vec3 sand_ground_at(vec3 ground, vec2 p) {
 		+ (vec2(value_noise(cells / SAND_FRAYS + 3.9), value_noise(cells / SAND_FRAYS + 12.3)) - 0.5) * 2.0 * SAND_FRAY;
 	vec3 field = sand_field(p + bend * sand_between(p).b);
 	float out_px = (SAND_EDGE - field.x) / max(length(field.yz), 0.002);
-	float edge = out_px + (art_dither(p) - 0.5) * 1.5;
+	// The turf ends in blades, its dark hem over the sand in their shade.
+	float edge = out_px + (hash(vec2(floor(p.x), floor(p.y / 4.0))) - 0.5) * 2.6;
 	int ink = edge > 2.0 ? 0 : edge > 1.0 ? 1 : edge > 0.0 ? 2 : 3;
 	if ((grass && ink == 0) || (edging && here.g < 0.75 && !by_road && ink != 3)) {
 		return ground;
 	}
-	return SAND_INKS[ink];
+	return ink == 1 ? INK_GRASS[1] : (ink == 2 ? INK_SAND[2] : SAND_INKS[ink]);
 }

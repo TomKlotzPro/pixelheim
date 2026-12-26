@@ -42,8 +42,6 @@ const KNOCK_TIME := 0.12
 ## The bite's wind-up (PIX-226): how far it leans back and tilts away.
 const LEAN_BACK := 3.0
 const LEAN_SKEW := 0.22
-## Where a blow lands on a foe, from its feet: about its chest (the sparks).
-const SPARK_LIFT := Vector2(0, -12)
 ## Asleep (PIX-252): its idle played this much slower, a sleeper's breath.
 const SLEEP_BREATH := 0.35
 ## A foe on the hunt. Every foe (PIX-475) gives the chase up once it has
@@ -100,9 +98,10 @@ const HERO_HALF := 7.0
 ## two pixels lower): a foe below them, drawn in front, may hide their feet
 ## and no more (stop_at, PIX-459).
 const HERO_FEET := 2.0
-## A foe whose head stands higher than this over its feet hides the hero
-## whole: its body opens round them (fighter.gdshader's `stands`).
-const HERO_TALL := 24.0
+## A foe whose head stands higher than this over its feet hides the hero to
+## the eyes from where it stops below them (stop_at): its body opens round
+## them (fighter.gdshader's `stands`).
+const HERO_TALL := 30.0
 ## How much nearer than it stops a foe must stand for _hold_off to count the
 ## hero as having walked up to it (PIX-463): past a float's error, short of
 ## the hero's step a tick.
@@ -238,8 +237,6 @@ var rest_scale := Vector2.ONE
 var rest_at := Vector2.ZERO
 ## How far its feet are under its sprite's middle, in the world's pixels.
 var feet := Juice.FEET
-## Its drawing at its size, a grown one's (_grow), or null.
-var grown: GrownArt
 ## Its walk (PIX-243): stepping with the ground it covers, wandering slowly
 ## or hunting fast.
 var gait: Gait
@@ -306,6 +303,8 @@ var farthest := 0.0
 var shot := {}
 var shot_left := 0.0
 var aim_left := -1.0
+## The middle of its body as drawn, from its feet: where blows land on it.
+var chest := Vector2.ZERO
 ## The bite's or the shot's tell as it shows (a stun breaks them, PIX-440):
 ## the sprite's tween, and its band on the ground under clear warnings.
 var _tell_tween: Tween
@@ -316,18 +315,12 @@ func _ready() -> void:
 	# Placed before entering the tree: start interpolating from here.
 	reset_physics_interpolation()
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	art = PunyArt.monster(fighter["id"])
-	# A slime's half (PIX-489): its kind's sheet at half its size.
+	art = PunyArt.fighter(fighter)
+	# A slime's half (PIX-489): its kind's own small one.
 	if fighter.get("small", false):
 		art = PunyArt.small(art)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(art)
-	# How much bigger than its kind (drawn_size, PIX-314: whole sizes only):
-	# a named monster twice its kind or more and in its own colour
-	# (PIX-156), an elite its kind's size in gold.
-	var size := drawn_size(fighter)
-	var tint: Color = art.get("tint", Color.WHITE)
-	sprite.self_modulate = tint * ELITE_TINT if fighter["elite"] else tint
 	boss_like = Bestiary.fights_like_boss(fighter)
 	shot = Reach.shot(String(fighter["id"]))
 	waits_in_ring = not fighter["elite"] or Packs.waits_in_ring(Bestiary.elite_moves(Bestiary.family_of(fighter["id"])))
@@ -335,32 +328,30 @@ func _ready() -> void:
 		named = Hunts.named(fighter["named"])
 		of_the_wilds = Hunts.of_the_wilds(fighter["named"])
 		hall = Hunts.hall(named)
-		var own: Array = named["tint"]
-		# Its own colour may brighten past its kind's (Greymaw's silver).
-		sprite.self_modulate = tint * Color(float(own[0]), float(own[1]), float(own[2]))
-	sprite.scale = Vector2.ONE * size
-	sprite.position = Vector2(0, PunyArt.lift(art) * size)
-	feet = Juice.FEET * size
-	if growth(fighter) > 1:
-		_grow()
+	elif fighter["elite"]:
+		sprite.self_modulate = ELITE_TINT
+	sprite.position = Vector2(0, PunyArt.lift(art))
+	feet = PunyArt.feet(art)
 	rest_scale = sprite.scale
 	rest_at = sprite.position
 	# Its own flash and dissolve (PIX-226); the week's legend outlined in its
 	# lair's gold on the map, the one to hunt in its pack (PIX-678).
 	sprite.material = Juice.fighter_material(0.0, UiStyle.GOLD if fighter.has("legend") else Color.TRANSPARENT)
-	gait = Gait.new(sprite, art, size)
+	gait = Gait.new(sprite, art)
 	play("idle")
-	# Its shadow under it, a boss's glow, then its body over them.
+	# How near it comes is the rules' (Reach.stands), whatever it is drawn as.
 	var near := float(Packs.rules()["ring"]["near"])
-	edge = edge_of(drawing.lay_shadow(roundi(rest_scale.x)), body_of(fighter).x / 2.0)
+	var stands := stands_of(fighter)
+	edge = edge_of(stands.x, body_of(fighter).x / 2.0)
 	beyond = maxf(0.0, edge - near)
 	farthest = body_of(fighter).x / 2.0 + near
+	depth = HERO_FEET + stands.y
+	# Its shadow under it, a boss's glow, then its body over them.
+	drawing.lay_shadow()
 	add_child(sprite)
-	# Its words over its head as drawn, and over what it wears on it.
-	var head := drawing.measure_head(roundi(rest_scale.x))
-	depth = HERO_FEET - head
-	if -head > HERO_TALL:
-		(sprite.material as ShaderMaterial).set_shader_parameter("stands", -rest_at.y)
+	if -drawing.measure_head() > HERO_TALL:
+		drawing.open_round_hero()
+	chest = FigureArt.chest(art)
 	# Fafnyr and Morvax fight with their own attacks too (PIX-150); an elite
 	# has its family's one trick (PIX-155), a named monster one of its own
 	# besides (PIX-156).
@@ -386,18 +377,6 @@ func _ready() -> void:
 	drawing.raise_bars()
 
 
-## Drawn anew at its size on the world's own pixels (GrownArt), its sprite
-## at 1x of them, in its look's own colours and no tint (a ghost is still seen
-## through). Until its last frame is drawn it wears its kind's pixels.
-func _grow() -> void:
-	grown = GrownArt.of(fighter)
-	sprite.sprite_frames = grown.frames
-	sprite.scale = Vector2.ONE
-	sprite.self_modulate = Color(1.0, 1.0, 1.0, sprite.self_modulate.a)
-	if world == null or not world.sliced():
-		grown.finish()
-
-
 ## What the world asks of its drawing (Foes, each frame): the words over its
 ## head make way for a hero standing under them, and its tag reads the
 ## pack's level (EnemyDrawing).
@@ -410,8 +389,6 @@ func show_level(level: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if grown != null:
-		grown.tick()
 	# A foe crossing a map's shallows wades as the hero does (PIX-548).
 	var waded: Dictionary = world.map.shallows
 	if not waded.is_empty() or has_meta(&"waded"):
@@ -510,12 +487,11 @@ func _physics_process(delta: float) -> void:
 	# A trick's pose holds (PIX-489: the crab's claws up).
 	if trick != null and trick.posed():
 		return
-	# Its blow stays drawn back until it lands or is let go.
-	if sprite.animation.begins_with("windup"):
-		if tell_left >= 0.0 or aim_left >= 0.0:
-			return
-	# Let a bite or a hurt finish before walking resumes.
-	elif sprite.is_playing() and not sprite.sprite_frames.get_animation_loop(sprite.animation):
+	# Its blow stays drawn back, its roar out, until it lands or is let go.
+	if drawn_back() and (state == EnemyState.CAST or tell_left >= 0.0 or aim_left >= 0.0):
+		return
+	# Let a bite, a roar or a hurt finish before walking resumes.
+	if not sprite.animation.begins_with("windup") and sprite.is_playing() and not sprite.sprite_frames.get_animation_loop(sprite.animation):
 		return
 	if velocity.length() > 1:
 		gait.walk(facing, (global_position - from).length(), delta)
@@ -523,9 +499,10 @@ func _physics_process(delta: float) -> void:
 		play("idle")
 
 
-## How many times its kind's size it is grown (PIX-314): as the story sizes
-## it (the Night of Bells' Fafnyr, `size`), as a named monster (its own
-## `scale`), or not at all. Whole: twice its kind, not one and a half.
+## How many times its kind it is to fight (PIX-314): as the story sizes it
+## (the Night of Bells' Fafnyr, `size`), as a named monster (its own `scale`),
+## or no more than any. The rules' alone, since each has a drawing of its own:
+## the body a blade reaches and how near it comes are what they were tuned at.
 static func growth(fighter: Dictionary) -> int:
 	if fighter.has("size"):
 		return roundi(float(fighter["size"]))
@@ -534,19 +511,17 @@ static func growth(fighter: Dictionary) -> int:
 	return 1
 
 
-## How big it is drawn (PIX-314): its kind's sheet at its whole scale
-## (PunyArt), grown. Whole, so each of the art's pixels is a square of whole
-## world pixels, every one the same: grown by fractions (the Tidecaller at
-## 2.86) a boss's pixels came out uneven and fatter than everything round it.
-static func drawn_size(fighter: Dictionary) -> int:
-	return roundi(float(PunyArt.monster(fighter["id"]).get("scale", 1))) * growth(fighter)
-
-
-## Its body for blows: its kind's grown with its drawing, an elite's a
-## little bigger.
+## Its body for blows: its kind's grown, an elite's a little bigger, and as
+## much wider as its kind stands (Reach.wider).
 static func body_of(fighter: Dictionary) -> Vector2:
 	var times := growth(fighter)
-	return BODY * (ELITE_BODY if times == 1 and fighter["elite"] else float(times))
+	return BODY * (ELITE_BODY if times == 1 and fighter["elite"] else float(times)) + Vector2(2.0 * Reach.wider(fighter), 0)
+
+
+## How wide it stands either side of its feet, and how high (Reach.stands),
+## grown with it.
+static func stands_of(fighter: Dictionary) -> Vector2:
+	return Reach.stands(fighter) * growth(fighter) + Vector2(Reach.wider(fighter), 0)
 
 
 ## How near the hero's feet a foe `foot` wide either side of its feet as
@@ -901,7 +876,7 @@ func _shoots(to_player: Vector2, delta: float) -> bool:
 	facing = Gait.steer(facing, to_player)
 	if shot_left <= 0.0:
 		aim_left = float(shot["tell"])
-		_draw_back()
+		draw_back()
 		Sound.play("tell")
 		_tell_tween = sprite.create_tween()
 		_tell_tween.tween_property(sprite, "modulate", Color(1.6, 1.1, 0.6), aim_left)
@@ -947,13 +922,14 @@ func _loose(to_player: Vector2) -> void:
 ## under clear warnings a band on the ground shows where it will land.
 func _tell_bite(toward: Vector2) -> void:
 	tell_left = float(Packs.rules()["biteTellSeconds"])
-	_draw_back()
+	draw_back()
 	var rest := sprite.scale
 	var at := sprite.position
 	var back := -toward.normalized() * LEAN_BACK
 	var tell := sprite.create_tween().set_parallel()
 	_tell_tween = tell
-	tell.tween_property(sprite, "modulate", Color(1.8, 0.75, 0.6), tell_left * 0.6)
+	# A boss draws back in its own drawing: it only warms, or its colours went flat red.
+	tell.tween_property(sprite, "modulate", Color(1.4, 0.95, 0.8) if boss_like else Color(1.8, 0.75, 0.6), tell_left * 0.6)
 	tell.tween_property(sprite, "scale", rest * Vector2(1.12, 0.88), tell_left * 0.6)
 	tell.tween_property(sprite, "position", at + back, tell_left * 0.6).set_ease(Tween.EASE_OUT)
 	tell.tween_property(sprite, "skew", LEAN_SKEW * signf(back.x), tell_left * 0.6)
@@ -968,11 +944,27 @@ func _tell_bite(toward: Vector2) -> void:
 		_tell_mark = Telegraph.mark(world, Telegraph.band_beside(global_position, global_position + toward, bite_lands(toward), 12.0, hero), tell_left, Callable(), false)
 
 
-## Its blow drawn back while it is told, where its sheet draws that (PunyArt's
-## `windup`), so the swing itself is on screen as it lands.
-func _draw_back() -> void:
-	if sprite.sprite_frames.has_animation("windup_" + facing):
-		play("windup")
+## Its blow drawn back while it is told, where its sheet draws that
+## (`windup`), so the swing itself is on screen as it lands; or its `roar`.
+func draw_back(anim := "windup") -> void:
+	if sprite.sprite_frames.has_animation(anim + "_" + facing):
+		play(anim)
+
+
+func drawn_back() -> bool:
+	return sprite.animation.begins_with("windup") or sprite.animation.begins_with("roar")
+
+
+## A move told on the ground is drawn back towards the one it is aimed at,
+## and falls with the first of its marks.
+func draw_back_at(anim := "windup") -> void:
+	facing = Gait.dir_of(target().global_position - global_position)
+	draw_back(anim)
+
+
+func let_fall() -> void:
+	if drawn_back():
+		play("attack")
 
 
 ## Whether it takes a place in the ring round the hero (PIX-377,
@@ -1472,14 +1464,14 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	damage = _turned(damage, from)
 	var blocked := guarding or damage < whole
 	if blocked:
-		world.fx.float_text(Text.t("blocked"), global_position + Vector2(0, -26), Color(0.7, 0.85, 1.0))
+		world.fx.float_text(Text.t("blocked"), global_position + Vector2(0, minf(-26.0, drawing.bar_at)), Color(0.7, 0.85, 1.0))
 	Sound.play("hit_blocked" if blocked else "hit_crit" if crit else blow)
 	# A crit lands with a thud under its ring (PIX-583), as a kill does.
 	if (crit or heavy) and not blocked:
 		Sound.play("strike")
 	# Steel on armour throws sparks where the blow lands (PIX-225).
 	if Motes.sparks_off(String(fighter["id"])) and world.get("atmosphere") != null:
-		world.atmosphere.sparks(global_position + (from - global_position).normalized() * 6.0 + SPARK_LIFT)
+		world.atmosphere.sparks(global_position + (from - global_position).normalized() * 6.0 + chest)
 	# Shoved by the blow's weight (PIX-583); the one that fells it carries
 	# its body instead (_drop). Not while its trick plants it (PIX-617: a
 	# charge's winded moment, a swoop's landing, a mend).
@@ -1539,6 +1531,15 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 			_interrupt()
 	if not dying and trick != null:
 		trick.hurt()
+	_wince()
+
+
+## Struck on its way it winces (our own sheets draw it), never in a blow, a
+## tell or a trick's pose: those are read off its picture. The picture alone:
+## it closes in as it did.
+func _wince() -> void:
+	if FigureArt.ours(art) and state == EnemyState.CHASE and tell_left < 0.0 and aim_left < 0.0 and (trick == null or not trick.posed()) and sprite.sprite_frames.get_animation_loop(sprite.animation):
+		play("hurt")
 
 
 ## What is left of a blow of `damage` from `from` past a raised guard, or a
@@ -1735,7 +1736,7 @@ func daze(seconds: int) -> void:
 
 func _lose(damage: int, color: Color, crit := false) -> void:
 	fighter["hp"] = maxi(0, int(fighter["hp"]) - damage)
-	world.fx.float_number(damage, global_position + Vector2(0, -18), color, crit, self)
+	world.fx.float_number(damage, global_position + Vector2(0, minf(-18.0, chest.y * 2.0)), color, crit, self)
 	# One that yields at a share of its health (PIX-255: the Hollow Captain)
 	# stands down there, even under a blow that would have felled it.
 	if Hunts.yields(fighter):
@@ -1788,6 +1789,10 @@ func _die() -> void:
 	if trick != null and trick.falls():
 		return
 	dying = true
+	# Its marks leave the ground with it: they pulsed on, and flashed as they
+	# would have struck, round one already down.
+	if brain != null:
+		brain.interrupt()
 	if trick != null:
 		trick.died()
 	world.foes.on_enemy_died(self)
@@ -1803,7 +1808,7 @@ func lie_down() -> void:
 	collision_mask = 0
 	drawing.lie_down()
 	gait.halt()
-	var death := "death_" + facing
+	var death := "death_" + FigureArt.side(sprite, facing)
 	if not sprite.sprite_frames.has_animation(death):
 		death = "death"
 	# It falls, then dissolves into embers or dust (PIX-226).
@@ -1845,7 +1850,7 @@ func _dissolve() -> void:
 	var color := Juice.remains_color(Bestiary.family_of(fighter["id"]))
 	if world.get("atmosphere") != null:
 		# Where the body lies: carried from where it fell (_drop).
-		world.atmosphere.remains(global_position + sprite.position - rest_at + Vector2(0, -8), color)
+		world.atmosphere.remains(global_position + sprite.position - rest_at + chest, color)
 	drawing.dissolve()
 	Juice.dissolve(sprite, color).tween_callback(queue_free)
 
@@ -1853,6 +1858,6 @@ func _dissolve() -> void:
 ## Anything but the walk (the gait's, PIX-243) takes it out of its stride.
 func play(anim: String) -> void:
 	gait.halt()
-	var name := PunyArt.pick(sprite.sprite_frames, anim, facing)
+	var name := PunyArt.pick(sprite.sprite_frames, anim, FigureArt.side(sprite, facing))
 	if sprite.animation != name or not sprite.is_playing():
 		sprite.play(name)

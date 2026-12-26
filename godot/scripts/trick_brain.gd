@@ -27,19 +27,17 @@ extends Node
 const TILE := 16.0
 ## A faded ghost, see-through.
 const FADED := 0.3
-## A crab's claws up: its shell's cold shine, how far it rears and how
-## tall it stands as it does (the claws thrown up, then held), and where
-## the glint catches them, over its sprite's top (PIX-493's playtest: the
-## weakest of the six tells, a slow 2 px lift and a tint).
+## A crab's claws up, as its own windup draws them: its shell's cold shine,
+## how it stretches as it throws them, and the glint on the front one, so far
+## from its middle (PIX-493's playtest: the weakest of the six tells).
 const SHELL_TINT := Color(0.75, 0.9, 1.4)
-const SHELL_LIFT := 3.0
-const SHELL_THROWN := Vector2(1.0, 1.3)
-const SHELL_HELD := Vector2(1.0, 1.15)
+const SHELL_THROWN := Vector2(0.95, 1.15)
+const CLAW := 14.0
 const GLINT_SIZE := 5
 ## A crouching wolf's eyes, as its sheet draws them, and how bright they
 ## shine in the dark (PIX-493's playtest: black on dark, the crouch could
 ## not be read at night).
-const EYE := Color8(243, 214, 0)
+const EYE := Color8(251, 180, 64)
 const EYE_SHINE := Color(1.0, 0.95, 0.55)
 ## Where a goblin holds the coin it took, from its feet.
 const COIN_AT := Vector2(7, -9)
@@ -107,7 +105,7 @@ var carried := 0
 var _coin: Sprite2D
 ## A skeleton's bones where they lie, and whether it has risen (once).
 var risen := false
-var _pile: Sprite2D
+var _pile: AnimatedSprite2D
 var _pile_at := Vector2.ZERO
 var _rattled := false
 ## When the last blows landed on a ghost, when it last came back, and where
@@ -240,9 +238,9 @@ func may_bite() -> bool:
 
 
 ## Whether the enemy's sprite is held in a pose of the trick's: a crab's
-## claws, a gunner's aim down its lane.
+## claws, a wolf's crouch, a gunner's aim down its lane.
 func posed() -> bool:
-	return (kind == "shell" and state != "") or (kind == "volley" and state == "volley")
+	return (kind == "shell" and state != "") or (kind == "hitrun" and state == "crouch") or (kind == "volley" and state == "volley")
 
 
 ## Whether it stands its ground under a blow (no shove): winded after a
@@ -443,9 +441,8 @@ func _hit_and_run(delta: float) -> void:
 				left = float(trick["crouch"])
 				world.foes.showed(enemy, "dart")
 				Sound.play(Sound.of_family("foe_noticed", String(enemy.fighter["id"])))
-				_pose = enemy.sprite.create_tween()
-				_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale * Vector2(1.15, 0.85), left * 0.7)
-				_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale, left * 0.3)
+				# Its windup is a crouch, teeth bared.
+				enemy.play("windup")
 				_shine()
 		"crouch":
 			_shine()
@@ -563,40 +560,15 @@ func _rattle(delta: float) -> void:
 	hop.tween_property(enemy.sprite, "position:y", rest.y, 0.2).set_ease(Tween.EASE_IN)
 
 
-## The bones where it fell, made of its own pixels (pile_image), on the
-## ground its feet stood on.
+## It falls to the heap its own death ends in, where it stood.
 func _lay_pile() -> void:
-	var frames: SpriteFrames = enemy.sprite.sprite_frames
-	var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0)
-	var drawn := frame.get_image()
-	var image := pile_image(drawn)
-	var size: Vector2 = enemy.rest_scale
-	_pile = Sprite2D.new()
-	_pile.texture = ImageTexture.create_from_image(image)
-	_pile.centered = false
-	_pile.scale = size
-	var ground: float = enemy.rest_at.y + (drawn.get_used_rect().end.y - drawn.get_height() / 2.0) * size.y
-	_pile_at = Vector2(-roundf(image.get_width() * size.x / 2.0), ground - image.get_height() * size.y)
+	_pile = AnimatedSprite2D.new()
+	_pile.sprite_frames = enemy.sprite.sprite_frames
+	_pile.scale = enemy.rest_scale
+	_pile_at = enemy.rest_at
 	_pile.position = _pile_at
+	_pile.play("death_" + FigureArt.side(enemy.sprite, enemy.facing))
 	enemy.add_child(_pile)
-
-
-## A fallen figure's bones, from its standing frame `drawn`: its head and
-## shoulders set on the ground at the left, the rest of it, every other row,
-## heaped behind at the right - its own pixels, whatever sheet it wears.
-static func pile_image(drawn: Image) -> Image:
-	var frame := drawn.duplicate() as Image
-	frame.decompress()
-	frame.convert(Image.FORMAT_RGBA8)
-	var used := frame.get_used_rect()
-	var head := used.size.y / 2 + 1
-	var out := Image.create(used.size.x + 6, head, false, Image.FORMAT_RGBA8)
-	var row := head - 1
-	for y in range(used.end.y - 1, used.position.y + head - 1, -2):
-		out.blit_rect(frame, Rect2i(used.position.x, y, used.size.x, 1), Vector2i(6, row))
-		row -= 1
-	out.blend_rect(frame, Rect2i(used.position.x, used.position.y, used.size.x, head), Vector2i.ZERO)
-	return out
 
 
 ## The ghost shimmers, goes see-through - no blow finds it, nothing meets
@@ -651,19 +623,14 @@ func _shell(delta: float) -> void:
 		enemy.face(to_hero)
 		world.foes.showed(enemy, "shell")
 		Sound.play("guard_raise")
-		# Its claws at their highest: the walk's second frame, held.
+		enemy.play("windup")
 		var sprite: AnimatedSprite2D = enemy.sprite
-		enemy.gait.halt()
-		sprite.play(PunyArt.pick(sprite.sprite_frames, "walk", enemy.facing))
-		sprite.pause()
-		sprite.frame = mini(1, sprite.sprite_frames.get_frame_count(sprite.animation) - 1)
 		# Thrown up in the tell's first half and held: as long a tell, read
 		# from its first frames.
 		_pose = sprite.create_tween().set_parallel()
-		_pose.tween_property(sprite, "position", enemy.rest_at + Vector2(0, -SHELL_LIFT), left * 0.5).set_ease(Tween.EASE_OUT)
 		_pose.tween_property(sprite, "modulate", SHELL_TINT, left * 0.5)
 		_pose.tween_property(sprite, "scale", enemy.rest_scale * SHELL_THROWN, left * 0.5).set_ease(Tween.EASE_OUT)
-		_pose.chain().tween_property(sprite, "scale", enemy.rest_scale * SHELL_HELD, left * 0.5)
+		_pose.chain().tween_property(sprite, "scale", enemy.rest_scale, left * 0.5)
 		_glint()
 		return
 	left -= delta
@@ -676,13 +643,15 @@ func _shell(delta: float) -> void:
 		_lower()
 
 
-## A glint off the claws as they rise: a small star over the crab's top
-## opening and going out within the tell, bright at night too.
+## A glint off the claws as they rise: a small star on the front one, opening
+## and going out within the tell, bright at night too.
 func _glint() -> void:
 	var star := Sprite2D.new()
 	star.texture = star_texture()
 	star.material = Lights.unshaded()
-	star.position = Vector2(0, EnemyDrawing.crown_of(enemy.sprite.sprite_frames, enemy.rest_at, enemy.rest_scale.x) - SHELL_LIFT)
+	var sprite: AnimatedSprite2D = enemy.sprite
+	var raised := String(sprite.animation)
+	star.position = Vector2(-CLAW if raised.ends_with("left") else CLAW, Ink.crown(sprite.sprite_frames, [raised], enemy.rest_at, enemy.rest_scale))
 	star.z_index = 10
 	star.scale = Vector2.ONE * 0.4
 	enemy.add_child(star)

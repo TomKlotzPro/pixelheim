@@ -2,9 +2,8 @@ extends GutTest
 ## A country road's ends and turns (PIX-404): the mask the ground's shader
 ## draws them from. A lane narrows over its last two cells where it ends in
 ## the open, and runs on whole into a door, water, stone or the map beside;
-## on Shade's grass the ground is drawn again round an end or a turn, and a
-## turn's inside may fill; on the ash the tone alone follows the road; a
-## paved street and the grid never change.
+## carts run along a lane, not over a crossing or a square; the grid never
+## changes.
 
 
 ## A meadow (or `ground`) with `roads` in it, 12 cells square.
@@ -64,6 +63,7 @@ func test_a_road_into_a_door_water_stone_or_the_map_beside_runs_on_whole() -> vo
 		grid[Vector2i(8, 5)] = end
 		var image := RoadShape.image_of(grid, _past("grass", [4, 5]), Vector2i(12, 12))
 		assert_eq(_texel(image, Vector2i(7, 4)).r, 1.0, "a road up to %s runs on" % end)
+		assert_eq([_texel(image, Vector2i(7, 4)).b, _texel(image, Vector2i(5, 4)).b], [0.0, 1.0], "but its ruts stop short, never in a ring by %s" % end)
 	# Off the map's edge the plane's road runs on: no end at the line.
 	var off := RoadShape.image_of(_field(_rect(Vector2i(4, 4), Vector2i(11, 5))), func(cell: Vector2i) -> String:
 		return "path" if cell.x >= 12 and (cell.y == 4 or cell.y == 5) else "grass", Vector2i(12, 12))
@@ -83,74 +83,74 @@ func test_a_lane_ending_beside_one_running_on_narrows_into_it() -> void:
 		assert_eq(_texel(image, Vector2i(x, 4)).r, 1.0, "the lane running on, at %d" % x)
 
 
-## An L on grass: drawn again round the turn, its inside corner free to fill;
-## a straight edge far from any turn or end keeps Shade's own.
-func test_a_turn_on_grass_is_drawn_again_and_fills_inside() -> void:
-	var grid := _field(_rect(Vector2i(0, 2), Vector2i(7, 3)) + _rect(Vector2i(6, 4), Vector2i(7, 11)))
-	var image := RoadShape.image_of(grid, _past("grass", [2, 3]), Vector2i(12, 12))
-	assert_eq(_texel(image, Vector2i(5, 4)).b, RoadShape.FILLS, "the grass inside the turn may fill")
-	assert_almost_eq(_texel(image, Vector2i(8, 1)).b, RoadShape.ZONE, 0.01, "the grass round its outside is drawn again")
-	assert_almost_eq(_texel(image, Vector2i(7, 2)).b, RoadShape.ZONE, 0.01, "and the road's corner")
-	assert_eq(_texel(image, Vector2i(1, 2)).b, 0.0, "a straight edge away from the turn keeps Shade's")
-	assert_eq(_texel(image, Vector2i(1, 1)).b, 0.0)
-
-
 ## How far the road may wander at `cell` (the mask's alpha's low seven bits).
 func _calm(image: Image, cell: Vector2i) -> float:
 	return (roundi(_texel(image, cell).a * 255.0) % 128) / 127.0
 
 
-## The Reach's long roads wander (PIX-397, RoadShape.WANDERS) only where the
-## tone draws them: the mask's alpha keeps whether the tone follows the road
-## (its top bit) and carries how far it may wander (its low seven bits): all
-## of it along a straight lane on the ash, none by its end or round a turn
-## (PIX-404's shape), none on Shade's grass, drawn there as where roads
-## don't wander.
-func test_where_roads_wander_only_a_straight_lane_on_the_ash() -> void:
-	var lane := _rect(Vector2i(0, 4), Vector2i(11, 5))
-	var ash := RoadShape.image_of(_field(lane, "ash"), _past("ash", [4, 5]), Vector2i(12, 12), {}, true)
-	for cell: Vector2i in [Vector2i(3, 3), Vector2i(3, 4), Vector2i(5, 6)]:
-		assert_almost_eq(_calm(ash, cell), 1.0, 0.01, "a straight lane wanders at %s" % cell)
-		assert_gte(_texel(ash, cell).a, 0.5, "and the tone follows it at %s" % cell)
-	assert_eq(_calm(ash, Vector2i(11, 4)), 0.0, "not by its end")
-	assert_lt(_texel(ash, Vector2i(3, 9)).a, 0.5, "away from it the tone is the cell's")
-	var bend := _rect(Vector2i(0, 4), Vector2i(5, 5)) + _rect(Vector2i(4, 6), Vector2i(5, 11))
-	var turn := RoadShape.image_of(_field(bend, "ash"), _past("ash", [4, 5]), Vector2i(12, 12), {}, true)
-	for cell: Vector2i in [Vector2i(3, 6), Vector2i(6, 5)]:
-		assert_eq(_calm(turn, cell), 0.0, "nor round a turn, at %s" % cell)
-	var grass := RoadShape.image_of(_field(lane), _past("grass", [4, 5]), Vector2i(12, 12), {}, true)
-	var still := RoadShape.image_of(_field(lane), _past("grass", [4, 5]), Vector2i(12, 12))
-	for y in 12:
-		for x in 12:
-			var cell := Vector2i(x, y)
-			var drawn := [_texel(grass, cell).r, _texel(grass, cell).b, _texel(grass, cell).a >= 0.5]
-			assert_eq(_calm(grass, cell), 0.0, "never on grass, at %s" % cell)
-			assert_eq(drawn, [_texel(still, cell).r, _texel(still, cell).b, _texel(still, cell).a >= 0.5], "drawn as where roads don't wander, at %s" % cell)
+## The Reach's long roads wander (PIX-397, RoadShape.WANDERS): the mask's
+## alpha keeps whether the road meets open ground (its top bit) and carries
+## how far it may wander (its low seven bits): all of it along a straight
+## lane, none by its end or round a turn (PIX-404's shape).
+func test_where_roads_wander_only_a_straight_lane() -> void:
+	for ground: String in ["ash", "grass"]:
+		var lane := RoadShape.image_of(_field(_rect(Vector2i(0, 4), Vector2i(11, 5)), ground), _past(ground, [4, 5]), Vector2i(12, 12), true)
+		for cell: Vector2i in [Vector2i(3, 3), Vector2i(3, 4), Vector2i(5, 6)]:
+			assert_almost_eq(_calm(lane, cell), 1.0, 0.01, "a straight lane wanders at %s" % cell)
+			assert_gte(_texel(lane, cell).a, 0.5, "and the ground follows it at %s" % cell)
+		assert_eq(_calm(lane, Vector2i(11, 4)), 0.0, "not by its end")
+		assert_lt(_texel(lane, Vector2i(3, 9)).a, 0.5, "away from it the ground is the cell's")
+		var bend := _rect(Vector2i(0, 4), Vector2i(5, 5)) + _rect(Vector2i(4, 6), Vector2i(5, 11))
+		var turn := RoadShape.image_of(_field(bend, ground), _past(ground, [4, 5]), Vector2i(12, 12), true)
+		for cell: Vector2i in [Vector2i(3, 6), Vector2i(6, 5)]:
+			assert_eq(_calm(turn, cell), 0.0, "nor round a turn, at %s" % cell)
 
 
-func test_grass_between_two_roads_never_fills() -> void:
-	for wanders: bool in [false, true]:
-		_never_fills_between(wanders)
+## Which way a road runs and where in it a cell lies: carts leave their ruts
+## (the mask's blue) along a lane, never over a square.
+func test_carts_run_along_a_lane_not_over_a_square() -> void:
+	var down := _field(_rect(Vector2i(4, 0), Vector2i(6, 11)))
+	for x: int in [4, 5, 6]:
+		assert_eq(RoadShape.lane_of(down, _past(), Vector2i(x, 6)), [RoadShape.DOWN, 3, x - 4])
+	var across := _field(_rect(Vector2i(0, 3), Vector2i(11, 4)))
+	assert_eq(RoadShape.lane_of(across, _past(), Vector2i(6, 4)), [RoadShape.ACROSS, 2, 1], "the second of two, running across")
+	var square := _field(_rect(Vector2i(2, 2), Vector2i(9, 9)))
+	assert_eq(RoadShape.lane_of(square, _past(), Vector2i(5, 5)), [], "a square's middle")
+	var crossing := _field(_rect(Vector2i(5, 0), Vector2i(5, 11)) + _rect(Vector2i(0, 6), Vector2i(11, 6)))
+	assert_eq(RoadShape.lane_of(crossing, _past(), Vector2i(5, 6)), [], "where two roads cross")
+	assert_eq(_texel(RoadShape.image_of(down, _past(), Vector2i(12, 12)), Vector2i(5, 6)).b, 1.0, "ruts down the lane")
+	assert_eq(_texel(RoadShape.image_of(square, _past(), Vector2i(12, 12)), Vector2i(5, 5)).b, 0.0, "none over the square")
+	var stub := RoadShape.image_of(_field(_rect(Vector2i(4, 0), Vector2i(6, 8))), _past("grass", [4, 5, 6]), Vector2i(12, 12))
+	assert_eq(_texel(stub, Vector2i(5, 3)).b, 1.0, "down a lane that ends in the grass")
+	for y: int in [6, 7, 8]:
+		assert_eq(_texel(stub, Vector2i(5, y)).b, 0.0, "but none by its end, where they would run in rings (row %d)" % y)
 
 
-func _never_fills_between(wanders: bool) -> void:
-	var grid := _field(_rect(Vector2i(2, 3), Vector2i(7, 3)) + _rect(Vector2i(4, 5), Vector2i(9, 5)))
-	var image := RoadShape.image_of(grid, _past(), Vector2i(12, 12), {}, wanders)
-	for x in range(4, 8):
-		assert_ne(_texel(image, Vector2i(x, 4)).b, RoadShape.FILLS, "the strip at %d stays grass" % x)
-
-
-## On the ash (Shade's dirt, as the road is) the ground isn't drawn again:
-## the tone follows the road where it meets the ash.
-func test_on_the_ash_the_tone_alone_follows_the_road() -> void:
-	var grid := _field(_rect(Vector2i(0, 4), Vector2i(7, 5)), "ash")
-	var image := RoadShape.image_of(grid, _past("ash"), Vector2i(12, 12))
-	assert_almost_eq(_texel(image, Vector2i(7, 4)).r, 0.45, 0.01, "it narrows as on grass")
-	for cell: Vector2i in [Vector2i(7, 4), Vector2i(8, 4), Vector2i(3, 6), Vector2i(3, 3)]:
-		assert_eq(_texel(image, cell).b, 0.0, "no ground drawn again at %s" % cell)
-		assert_eq(_texel(image, cell).a, 1.0, "the tone follows the road at %s" % cell)
-	assert_eq(_texel(image, Vector2i(3, 8)).a, 0.0, "away from it the tone is the cell's")
-	assert_eq(_texel(image, Vector2i(3, 8)).g, 1.0, "open ground")
+## A road running out over a map's edge into the map beside reads as the
+## same road from both sides of the line (One Reach, PIX-269), so its ruts
+## meet.
+func test_the_ruts_run_on_across_the_line() -> void:
+	var plane_at := func(origin: Vector2i) -> Callable:
+		return func(cell: Vector2i) -> String: return ReachPlane.tile(origin + cell)
+	var crossings := 0
+	for map_id: String in ReachPlane.maps():
+		var data := MapData.load_by_id(map_id)
+		for cell: Vector2i in data.grid:
+			if data.grid[cell] != "path":
+				continue
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var beyond := ReachPlane.beyond(map_id, cell, step)
+				if beyond.is_empty() or beyond["map"] == map_id:
+					continue
+				var other := MapData.load_by_id(beyond["map"])
+				if other.grid.get(beyond["cell"], "") != "path":
+					continue
+				crossings += 1
+				assert_eq(
+					RoadShape.lane_of(data.grid, plane_at.call(ReachPlane.origin(map_id)), cell),
+					RoadShape.lane_of(other.grid, plane_at.call(ReachPlane.origin(beyond["map"])), beyond["cell"]),
+					"%s %s and %s %s" % [map_id, cell, beyond["map"], beyond["cell"]])
+	assert_gt(crossings, 0, "roads cross the lines")
 
 
 ## Greyhold's sand cross through its courtyard (PIX-399's): a road meeting
@@ -161,29 +161,16 @@ func test_a_road_through_stone_keeps_its_cells() -> void:
 	for y in 12:
 		for x in 12:
 			var texel := _texel(image, Vector2i(x, y))
-			assert_eq([texel.b, texel.a], [0.0, 0.0], "nothing drawn again at %s" % Vector2i(x, y))
+			assert_eq(texel.a, 0.0, "it meets no open ground at %s" % Vector2i(x, y))
 	assert_eq(_texel(image, Vector2i(2, 5)).r, 1.0, "its arm runs on whole into the stone")
 
 
-## A street paved with the pack's stone (the Frostgate's cobbles) keeps its
-## cells' shape: its stone is drawn to them.
-func test_a_paved_street_keeps_its_cells() -> void:
-	var road := _rect(Vector2i(0, 4), Vector2i(7, 5))
-	var paved := {}
-	for cell: Vector2i in road:
-		paved[cell] = "cobbles"
-	var image := RoadShape.image_of(_field(road), _past(), Vector2i(12, 12), paved)
-	for cell: Vector2i in road + [Vector2i(8, 4), Vector2i(3, 3)]:
-		assert_eq([_texel(image, cell).b, _texel(image, cell).a], [0.0, 0.0], "nothing drawn again at %s" % cell)
-	assert_eq(_texel(image, Vector2i(7, 4)).r, 1.0, "whole to its end")
-
-
-## Every country map's mask is worked out with its ground and kept; the
-## village's streets keep their cells' shape.
-func test_country_maps_keep_their_roads_shape_and_the_village_none() -> void:
+## Every map's mask is worked out with its ground and kept, the village's
+## streets too.
+func test_maps_keep_their_roads_shape() -> void:
 	KeptGround.forget()
 	var town := MapData.load_by_id("town")
-	assert_null(KeptGround.of(town, town.grid, MapView.EDGE_PAD).road_map, "the village's streets")
+	assert_not_null(KeptGround.of(town, town.grid, MapView.EDGE_PAD).road_map, "the village's streets")
 	var map := MapData.load_by_id("deepwood")
 	var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
 	assert_not_null(kept.road_map)

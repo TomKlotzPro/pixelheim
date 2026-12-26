@@ -20,7 +20,7 @@
     {
       "id": "pip_frog",
       "npc": "kid_pip",
-      "prop": {"art": "frog"},
+      "prop": {"animal": "frog"},
       "news": true,
       "at": [["overworld", 32, 34, 33, 34], ["overworld", 28, 34, 29, 34]],
       "lines": [
@@ -53,7 +53,7 @@
       "id": "goblin_maps",
       "name": "Grizzle",
       "look": "goblin_pedlar",
-      "prop": {"art": "box"},
+      "prop": {"art": "crate"},
       "news": true,
       "at": [["overworld", 26, 10, 27, 10], ["overworld", 89, 14, 90, 14], ["frostgate", 31, 42, 32, 42]],
       "lines": [
@@ -153,7 +153,7 @@
       "look": "wat",
       "prop": {"animal": "cow"},
       "news": true,
-      "at": [["overworld", 15, 21, 16, 21], ["overworld", 35, 34, 36, 34], ["frostgate", 11, 39, 12, 39]],
+      "at": [["overworld", 15, 21, 17, 21], ["overworld", 35, 34, 37, 34], ["frostgate", 11, 39, 13, 39]],
       "lines": [
         "She won't move. I've asked nicely. I've asked rudely. I've asked in verse.",
         "She's called Buttercup. She was called Daisy until this morning. She's not happy about it."

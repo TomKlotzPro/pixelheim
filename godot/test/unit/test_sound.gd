@@ -789,11 +789,12 @@ func test_every_ground_has_its_step() -> void:
 			var map := MapData.load_by_id(String(floor_def["mapId"]))
 			assert_eq(Sound.step_for("floor", map.style), "step_stone", map.id)
 	# A stone room's floor is stone, as world.gd reads it (PIX-411's review).
-	for room_id: String in PunyInterior.STONE_ROOMS:
+	for room_id: String in RoomArt.STONE_ROOMS:
 		assert_eq(Sound.step_for("floor", "stone"), "step_stone", room_id)
-	# A paved street is stone; gravel, packed in the dirt, stays the dirt's.
+	# A paved street is stone; gravel, packed in the dirt, stays the dirt's,
+	# as a field's soil is.
 	for look: String in Streets.LOOKS:
-		assert_eq(Sound.step_for("path", look), "step_dirt" if look == "gravel" else "step_stone", look)
+		assert_eq(Sound.step_for("path", look), "step_dirt" if look in ["gravel", "soil"] else "step_stone", look)
 
 
 ## PIX-411: a jingle steps the music and the weather back, in a blink, and

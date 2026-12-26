@@ -1,4 +1,11 @@
 {
+  "five": {
+    "knight": {"body": "knights_mail", "weapon": "knights_broadsword", "offhand": "steel_shield"},
+    "captain": {"body": "city_plate", "head": "iron_helm", "weapon": "steel_axe"},
+    "mage": {"body": "mage_robe", "weapon": "apprentice_staff"},
+    "archer": {"body": "ranger_jerkin", "head": "leather_cap", "weapon": "hunting_bow"},
+    "guard": {"body": "warden_hauberk", "head": "warden_helm", "weapon": "iron_sword", "offhand": "warden_kite"}
+  },
   "scenes": {
     "opening": [
       {
@@ -617,13 +624,11 @@
       },
       {
         "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
-        "anim": "walk",
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
+        "anim": "death",
         "dir": "right",
         "last": true,
-        "scale": 3,
         "cell": [
           46,
           13.6
@@ -742,8 +747,8 @@
       {
         "kind": "actor",
         "name": "cat",
-        "sheet": "beasts/Orange-Cat-32x32.png",
-        "family": "beast",
+        "sheet": "beasts/cat",
+        "family": "ours",
         "anim": "walk",
         "dir": "left",
         "scale": 0.6666666666666666,
@@ -876,13 +881,11 @@
       },
       {
         "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "name": "fafnyr",
         "anim": "idle",
         "dir": "left",
-        "scale": 3,
         "cell": [
           40,
           27.4
@@ -951,11 +954,10 @@
       },
       {
         "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr_free",
+        "family": "ours",
         "name": "fafnyr",
-        "anim": "walk",
+        "anim": "fly",
         "dir": "up",
         "fly": true,
         "path": [
@@ -1079,7 +1081,7 @@
           "",
           "A game by Tom Klotz",
           "Art by Shade (merchant-shade.itch.io)",
-          "Farm Animals by ninth-jedi",
+          "Sounds and music by Leohpaz",
           "",
           "Starring"
         ],
@@ -1252,7 +1254,7 @@
           "",
           "A game by Tom Klotz",
           "Art by Shade (merchant-shade.itch.io)",
-          "Farm Animals by ninth-jedi",
+          "Sounds and music by Leohpaz",
           "",
           "Starring"
         ],
@@ -1305,12 +1307,11 @@
       },
       {
         "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
-        "anim": "idle",
+        "sheet": "bosses/fafnyr_free",
+        "family": "ours",
+        "anim": "death",
+        "last": true,
         "dir": "down",
-        "scale": 2,
         "fly": true,
         "cell": [
           17,
@@ -1382,19 +1383,17 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
-        "anim": "walk",
+        "sheet": "bosses/fafnyr_free",
+        "family": "ours",
+        "anim": "fly",
         "dir": "right",
-        "scale": 1,
         "cell": [
           -15,
-          -3
+          1
         ],
         "to_cell": [
           15,
-          -4
+          0
         ],
         "seconds": 7.0
       },
@@ -1429,12 +1428,10 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
-        "anim": "idle",
+        "sheet": "bosses/fafnyr_free",
+        "family": "ours",
+        "anim": "walk",
         "dir": "left",
-        "scale": 2,
         "path": [
           [
             29,
@@ -1532,12 +1529,10 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr_free",
+        "family": "ours",
         "anim": "idle",
         "dir": "right",
-        "scale": 2,
         "cell": [35.3, 5.4]
       },
       {"kind": "actor", "villager": "hermit", "name": "aske", "anim": "idle", "dir": "up", "cell": [40, 3.4]},
@@ -1596,11 +1591,9 @@
       {
         "kind": "actor",
         "name": "cat",
-        "sheet": "beasts/Orange-Cat-32x32.png",
-        "family": "beast",
+        "villager": "cat",
         "anim": "idle",
         "dir": "left",
-        "scale": 0.6666666666666666,
         "cell": [36.4, 6.4]
       },
       {"kind": "fade", "to": "clear", "seconds": 1.2},
@@ -1677,7 +1670,7 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "anim": "idle",
+        "anim": "walk",
         "path": [[35.3, 5.4], [36.9, 4.1]],
         "seconds": 1.3,
         "t": 12.6
@@ -1836,12 +1829,10 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr_free",
+        "family": "ours",
         "anim": "idle",
         "dir": "right",
-        "scale": 2,
         "cell": [36.9, 4.1],
         "when": {"kind": "chosen", "ending": "stay"}
       },

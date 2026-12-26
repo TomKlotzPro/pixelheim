@@ -18,7 +18,7 @@ func test_every_tent_and_the_racks_nets_sway() -> void:
 	assert_true(nets.all(MapLayer.sways), "the rack's nets move in the wind")
 	# Each tent pitched on the beach, its night's light on the same flaps as
 	# its cloth, from the same place: they move as one.
-	for name: String in TentArt._about:
+	for name: String in TentArt.names():
 		var stand := MapLayer.stand_on(view, Node2D.new(), Vector2i(36, 23), Vector2.ZERO)
 		TentArt.pitch(view, stand, Vector2i(36, 23), name)
 		var cloths := stand.get_children().filter(func(node: Node) -> bool: return MapLayer.sways(node))
@@ -33,13 +33,19 @@ func test_every_tent_and_the_racks_nets_sway() -> void:
 
 
 func test_what_stands_with_the_cloth_holds_still() -> void:
-	# The rack's three posts beside its two nets, down the rows the nets
-	# hang in (HamletArt's "nets": the left's columns 1-3, the middle's
-	# 14-15, the right's 29-31), held.
-	var rows: Array = HamletArt.PIECES["nets"]
-	for x: int in [1, 2, 3, 14, 15, 29, 30, 31]:
-		assert_has(["o", "4"], String(rows[9])[x], "column %d is a post's" % x)
-		for part: String in ["part", "part_too"]:
-			var rect: Rect2 = MapLayer.SWAY_RACK[part]
-			for y in range(5, 14):
-				assert_false(rect.has_point(Vector2(x, y)), "the post at %d,%d held (%s)" % [x, y, part])
+	# The nets' three posts and the fish rack's two: whatever is wood down
+	# the rows that swing is held.
+	for name: String in ["nets", "fish_rack"]:
+		var image := HamletArt.picture(name)
+		var foot := int(WorldArt.foot("things", name).y) - 3
+		var parts: Array = WorldArt.about("things", name)["sway"]
+		if parts[0] is not Array:
+			parts = [parts]
+		var posts := 0
+		for x in image.get_width():
+			if image.get_pixel(x, foot).a == 0.0:
+				continue
+			posts += 1
+			for part: Array in parts:
+				assert_false(Rect2(part[0], part[1], part[2], part[3]).has_point(Vector2(x, part[1])), "%s: the post's column %d held" % [name, x])
+		assert_gt(posts, 8, "%s stands on its posts" % name)

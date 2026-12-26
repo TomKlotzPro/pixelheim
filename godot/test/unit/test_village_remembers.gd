@@ -126,8 +126,9 @@ func test_the_wood_stands_at_every_age_with_marens_house() -> void:
 		var grown: Array[Dictionary] = town["grown"]
 		var laid: Dictionary = Hamlet.plan(town["map"], town["kept"], grown + Remembers.WOOD)
 		assert_eq(laid["pieces"].filter(func(piece: Dictionary) -> bool: return piece.has("given")).size(), Remembers.WOOD.size(), "age %d" % age)
+		var hers: Array = PunyTown.houses(town["map"].grid).filter(func(house: Dictionary) -> bool: return house["door"] == Yards.MAREN)
 		for piece in Remembers.WOOD:
-			assert_true(town["built"]["pieces"].has(piece["cell"] + Vector2i.RIGHT), "age %d: %s against her wall" % [age, piece["cell"]])
+			assert_true((hers[0]["rect"] as Rect2i).has_point(Hamlet.cells_of(piece)[-1] + Vector2i.RIGHT), "age %d: %s against her wall" % [age, piece["cell"]])
 		for piece in grown:
 			assert_false(String(piece.get("art", "")).begins_with("woodpile") and piece.get("by") == Yards.MAREN, "age %d: that wall was bare till then" % age)
 
@@ -152,9 +153,13 @@ func test_the_five_lanterns_block_and_leave_the_way_open() -> void:
 		var after := Hamlets._reach(map, map.spawn)
 		for cell: Vector2i in before:
 			assert_true(after.has(cell) or cell in Remembers.row(), "age %d: %s still reached" % [age, cell])
-		for y in range(Yards.HALL.y + 1, Remembers.THIRD.y):
-			assert_true(map.is_walkable(Vector2i(Yards.HALL.x, y)), "age %d: straight down from the hall's door, row %d" % [age, y])
-	assert_false(Yards.kept().has(Remembers.THIRD), "nobody ever stands there")
+		for y in range(Yards.HALL.y + 1, 23):
+			assert_true(map.is_walkable(Vector2i(Yards.HALL.x, y)), "age %d: straight down from the hall's door to the fountain, row %d" % [age, y])
+		for board: Vector2i in [Town.project_board(), Town.bounty_board()]:
+			assert_true(map.is_walkable(board + Vector2i.DOWN), "age %d: room to read the board at %s" % [age, board])
+	var kept := Yards.kept()
+	for cell in Remembers.row():
+		assert_true(cell in Town.lanterns() or not kept.has(cell), "nobody ever stands at %s" % cell)
 
 
 ## Nothing of the hollow lies on the road below it, which starts up to half a
@@ -196,20 +201,33 @@ func test_a_settler_home_keeps_their_words_and_their_evening() -> void:
 		assert_eq(Npcs.as_npc(recruit, false)["once"], [], "%s, not home yet" % recruit["id"])
 
 
-func test_the_hollow_leaves_the_fields_boulder_as_it_was() -> void:
-	var boulder := PunyTerrain.sheet().tile_texture(AshLand.BOULDER)
-	var before := boulder.get_image().get_data()
-	Remembers._hollow = null
-	Remembers.hollow_texture()
-	assert_eq(boulder.get_image().get_data(), before)
-
-
 func test_the_chimney_and_the_mornings() -> void:
 	var state := _through(8)
 	state.settlement.projects.assign(Town.projects_through(1))
 	assert_true(Remembers.dragon_up(state.progression, state.settlement, 1440.0 * 3 + 60))
 	assert_false(Remembers.dragon_up(state.progression, state.settlement, 1440.0 * 3 + 600), "gone by the afternoon")
 	assert_false(Remembers.dragon_up(_through(7).progression, state.settlement, 60), "not before the ending")
+
+
+## "Fafnyr warms his belly on Hilda's new forge": over its slates for all to
+## see, the endings' tour stops there. A redrawn smithy had hidden him.
+func test_he_lies_over_the_forge_and_all_of_him_on_it() -> void:
+	var root: Node2D = add_child_autofree(Node2D.new())
+	var view := MapView.new(MapData.load_tiered("town", Town.projects_through(1), 1), root)
+	view.plan(view.data.spawn)
+	view.build(root)
+	Remembers.show_dragon(view, true)
+	var dragon := Remembers.dragon_of(view)
+	var forge := Remembers._forge(view)
+	assert_not_null(forge, "Hilda has her forge")
+	assert_eq(dragon.get_parent(), forge, "drawn with it, wherever the hero stands")
+	assert_gt(dragon.get_index(), 0, "and over its picture")
+	var frame := dragon.sprite_frames.get_frame_texture(dragon.animation, dragon.frame)
+	var drawn := Rect2(Ink.used(frame))
+	drawn.position += dragon.position + dragon.offset - frame.get_size() / 2.0
+	assert_true((forge.get_child(0) as Sprite2D).get_rect().encloses(drawn), "nose to tail on the roof: %s" % drawn)
+	Remembers.show_dragon(view, false)
+	assert_false(dragon.visible, "gone by the afternoon")
 
 
 func _grown(age: int, settled: bool) -> GameStateScript:

@@ -39,13 +39,14 @@ func _lay_wood(world: World) -> void:
 		world.go(world.load_map("town"), world.player_cell, Passage.REDRAW)
 
 
-## Fafnyr comes and goes out of sight.
+## Fafnyr comes and goes out of sight, all of him: his muzzle lies seven
+## cells from his own.
 func _keep_chimney(world: World) -> void:
 	if world.map.id != "town":
 		return
 	var up := Remembers.dragon_up(GameState.progression, GameState.settlement, GameState.world.steps)
 	var dragon := Remembers.dragon_of(world.view)
-	if up != (dragon != null and dragon.visible) and not world.camera_rig.in_view(MapView.center(Homecoming.dragon_cell()), World.TILE * 3):
+	if up != (dragon != null and dragon.visible) and not world.camera_rig.in_view(MapView.center(Homecoming.dragon_cell()), World.TILE * 7):
 		Remembers.show_dragon(world.view, up)
 
 

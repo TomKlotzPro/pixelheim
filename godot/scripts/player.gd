@@ -14,6 +14,8 @@ const SPEED := 95.0
 const BODY := Vector2(10, 8)
 ## Where that body sits, from the hero's feet.
 const BODY_AT := Vector2(0, 3)
+## Where the words that rise from the hero begin: a hand over their head.
+const OVER := Vector2(0, -33)
 ## How far a body's corner may catch the hero's and still be stepped round
 ## (_past_body): a hair's catch, never a way round what stands before them.
 const CATCH := 3
@@ -103,7 +105,6 @@ var striking := false
 var drinking := ""
 var _drink_left := 0.0
 var _drink_ready_at := 0.0
-var _flask: Sprite2D
 ## Drinks taken so far, for the harness's report.
 var drunk := 0
 ## Poison, burn and stun on the hero (web turns run on a 1s clock).
@@ -141,18 +142,19 @@ func _ready() -> void:
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(art)
 	sprite.position = Vector2(0, PunyArt.lift(art))
-	sprite.self_modulate = art["tint"]
 	# A clean white flash when struck (PIX-226), the outline kept (PIX-497).
 	sprite.material = Juice.fighter_material(Juice.HERO_KEEP)
 	add_child(sprite)
 	# On the sprite, so it takes its squash and lift, but neither its tint
 	# nor its flash (its own material).
 	held = Sprite2D.new()
-	held.texture = LampArt.hand()
+	held.texture = HeroArt.lantern()
+	held.hframes = HeroArt.LANTERN_FRAMES
 	held.centered = false
 	held.visible = false
 	held_glass = Sprite2D.new()
-	held_glass.texture = LampArt.hand_glass()
+	held_glass.texture = HeroArt.lantern_glass()
+	held_glass.hframes = HeroArt.LANTERN_FRAMES
 	held_glass.centered = false
 	held_glass.material = Lights.unshaded()
 	# Unshaded, it takes no light, so no lit variant of it compiles in the
@@ -187,7 +189,7 @@ func _ready() -> void:
 	sprite.frame_changed.connect(_on_frame_changed)
 	sprite.animation_changed.connect(_hold_lantern)
 	ailment_icon = Sprite2D.new()
-	ailment_icon.position = Vector2(0, -22)
+	ailment_icon.position = OVER
 	ailment_icon.visible = false
 	add_child(ailment_icon)
 
@@ -543,14 +545,6 @@ func _drink(item_id := "") -> void:
 	world.messages.withdraw(refused)
 	refused = ""
 	Sound.play("item_use")
-	_flask = Sprite2D.new()
-	_flask.texture = ItemIcons.texture(drinking)
-	_flask.position = Vector2(0, -22)
-	add_child(_flask)
-	if not GameState.settings.reduce_motion:
-		var tip := _flask.create_tween()
-		tip.tween_property(_flask, "position:y", -26.0, _drink_left * 0.3).set_ease(Tween.EASE_OUT)
-		tip.tween_property(_flask, "rotation", deg_to_rad(-120.0 if facing == Vector2.LEFT else 120.0), _drink_left * 0.4)
 
 
 ## The drink going down, through a hit or a stun: neither wastes it.
@@ -561,7 +555,7 @@ func _tick_drink(delta: float) -> void:
 	if _drink_left > 0.0:
 		return
 	var item_id := drinking
-	_put_flask_away()
+	drinking = ""
 	var was := GameState.hero.hp
 	# Kept if they were made whole meanwhile.
 	if not GameState.upkeep.use_item(item_id)["used"]:
@@ -570,14 +564,7 @@ func _tick_drink(delta: float) -> void:
 	if Catalog.item(item_id)["category"] == "potions":
 		world.hud.hint_learnt("heal")
 	world.fx.skill_flash(global_position, Color(0.5, 1.0, 0.6), true)
-	world.fx.float_number(GameState.hero.hp - was, global_position + Vector2(0, -22), Color(0.5, 1, 0.6), false, self)
-
-
-func _put_flask_away() -> void:
-	drinking = ""
-	if _flask != null:
-		_flask.queue_free()
-		_flask = null
+	world.fx.float_number(GameState.hero.hp - was, global_position + OVER, Color(0.5, 1, 0.6), false, self)
 
 
 ## A press (PIX-439): done now if the hero can, else kept `seconds` in place
@@ -802,7 +789,7 @@ func _slip() -> void:
 	counter_until = _slipped_at + float(timing["lasts"])
 	world.camera_rig.hit_stop(float(timing["seconds"]), float(timing["slow"]))
 	Sound.play("ward", false, 1.3)
-	world.fx.float_text(Text.t("Just in time!"), global_position + Vector2(0, -22), UiStyle.GOLD, true, self)
+	world.fx.float_text(Text.t("Just in time!"), global_position + OVER, UiStyle.GOLD, true, self)
 	if GameState.settings.flashes:
 		Juice.flash(sprite, Juice.KILL_FLASH_SECONDS)
 	if world.companion != null:
@@ -872,13 +859,13 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 		# A last-instant roll has said its own words (_slip).
 		if _slipped_at == GameClock.played():
 			return
-		world.fx.float_text(Text.t("dodged"), global_position + Vector2(0, -22), Color(0.75, 0.9, 1.0))
+		world.fx.float_text(Text.t("dodged"), global_position + OVER, Color(0.75, 0.9, 1.0))
 		return
 	# The Aegis of the Ash takes a fight's first blow whole (PIX-376).
 	if GameState.upkeep.wards(GameClock.played()):
 		# Steel taking the blow: the equip's two clinks.
 		Sound.play("ward")
-		world.fx.float_text(Text.t("warded"), global_position + Vector2(0, -22), Color(1.0, 0.72, 0.45))
+		world.fx.float_text(Text.t("warded"), global_position + OVER, Color(1.0, 0.72, 0.45))
 		return
 	var was := GameState.hero.hp
 	GameState.upkeep.hurt(damage)
@@ -886,7 +873,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	Juice.flash(sprite)
 	world.hud.hurt_edge.struck(float(was - hp) / float(GameState.hero.stats["maxHp"]))
 	world.fx.skills.impact(self, SkillFx.HERO_IMPACT_ALPHA)
-	world.fx.float_number(damage, global_position + Vector2(0, -22), Color(1, 0.35, 0.35), false, self)
+	world.fx.float_number(damage, global_position + OVER, Color(1, 0.35, 0.35), false, self)
 	world.camera_rig.hit_stop(Juice.STOP)
 	# Only a heavy blow shakes the view, along the way it came (PIX-583):
 	# shaken by every nip, a pack's bites were one long rattle.
@@ -933,7 +920,7 @@ func _slam(cost: int) -> void:
 	Sound.play("hit_blunt")
 	GameState.upkeep.hurt(cost)
 	hp = GameState.hero.hp
-	world.fx.float_number(cost, global_position + Vector2(0, -22), Color(1, 0.35, 0.35), false, self)
+	world.fx.float_number(cost, global_position + OVER, Color(1, 0.35, 0.35), false, self)
 	if hp == 0:
 		_die()
 
@@ -1060,7 +1047,7 @@ func _unleash(skill: Dictionary, targets: Array) -> void:
 		# ground lit either way.
 		var shown: bool = world.fx.skills.cast(skill, self, [])
 		world.fx.skill_flash(global_position, Color(light) if shown and light != "" else Color(0.5, 1.0, 0.6), not shown)
-		world.fx.float_number(restored, global_position + Vector2(0, -22), Color(0.5, 1, 0.6), false, self)
+		world.fx.float_number(restored, global_position + OVER, Color(0.5, 1, 0.6), false, self)
 		return
 	# An area skill (PIX-190) strikes every foe in its area, not just the
 	# nearest (Reach.targets). Its own strips on each, the soft glow without
@@ -1089,7 +1076,7 @@ func _unleash(skill: Dictionary, targets: Array) -> void:
 	var drained := roundi(dealt * float(skill.get("drain", 0.0)))
 	if drained > 0:
 		var restored := GameState.upkeep.heal_hero(drained)
-		world.fx.float_number(restored, global_position + Vector2(0, -22), Color(0.5, 1, 0.6), false, self)
+		world.fx.float_number(restored, global_position + OVER, Color(0.5, 1, 0.6), false, self)
 	_steal_life(dealt)
 
 
@@ -1166,7 +1153,7 @@ func _steal_life(damage: int) -> void:
 		return
 	var restored := GameState.upkeep.heal_hero(maxi(1, roundi(damage * share)))
 	if restored > 0:
-		world.fx.float_number(restored, global_position + Vector2(0, -22), Color(0.5, 1, 0.6), false, self)
+		world.fx.float_number(restored, global_position + OVER, Color(0.5, 1, 0.6), false, self)
 
 
 ## Every foe still standing.
@@ -1228,7 +1215,7 @@ func _tick_ailments(delta: float) -> void:
 	for tick in ailments.tick(delta):
 		GameState.upkeep.hurt(tick["damage"])
 		hp = GameState.hero.hp
-		world.fx.float_number(tick["damage"], global_position + Vector2(0, -22), Color(0.75, 0.5, 1), false, self)
+		world.fx.float_number(tick["damage"], global_position + OVER, Color(0.75, 0.5, 1), false, self)
 		if hp == 0:
 			ailments.clear()
 			_die()
@@ -1262,7 +1249,7 @@ func _die() -> void:
 	dead = true
 	_shadow.visible = false
 	_kept_until = -1.0
-	_put_flask_away()
+	drinking = ""
 	Sound.play("defeat")
 	Sound.play("hero_death")
 	_end_swing()
@@ -1339,26 +1326,25 @@ func _strikes(reaches: Callable) -> void:
 		feature.struck(world, finds)
 
 
-## The Tin Lantern in hand (PIX-530) where this frame holds it
-## (PunyArt.held_at: the template's 32 px cells), put away while the hand
-## swings or the hero falls or carries none; its glass lit while its light
-## burns (the LightRig's: in the real dark, Lights.LANTERN_DARK), cold by
-## day and in a room by day.
+## The Tin Lantern at the hero's belt (PIX-530), where this frame has it
+## (HeroArt.ring), gone while they carry something over their head or lie on
+## the ground; its glass lit while its light burns (the LightRig's: in the
+## real dark, Lights.LANTERN_DARK), cold by day and in a room by day.
 func _hold_lantern() -> void:
 	if held == null:
 		return
-	var frame := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame) as AtlasTexture
-	var hand := PunyArt.held_at(int(frame.region.position.y) / 32, int(frame.region.position.x) / 32) if frame != null and carrying == null and Lights.carried(GameState.pack.items) else {}
-	held.visible = not hand.is_empty()
+	var ring: Variant = HeroArt.ring(sprite.animation, sprite.frame)
+	held.visible = ring != null and carrying == null and Lights.carried(GameState.pack.items)
 	if held.visible:
-		# The sprite is centred on its 32 px cell.
-		held.position = Vector2(hand["at"] as Vector2i) - Vector2(16, 16) + Vector2(0, Wading.sunk(sprite))
-		# Down with the hand when the shader sinks the hero (Wading, PIX-548).
-		held.show_behind_parent = not hand["front"]
+		held.show_behind_parent = HeroArt.ring_behind(sprite.animation)
+		# Down with them when the shader sinks the hero (Wading, PIX-548).
+		held.position = ring - HeroArt.LANTERN_RING + Vector2(0, Wading.sunk(sprite))
 		held_glass.visible = world != null and world.lights != null and is_instance_valid(world.lights.lantern) and world.lights.lantern.visible
 		# Fading in and out with its light (PIX-559).
 		if held_glass.visible:
 			held_glass.modulate.a = world.lights.lantern_lit
+			if not GameState.settings.reduce_motion:
+				held_glass.frame = int(GameClock.played() * 6.0) % HeroArt.LANTERN_FRAMES
 
 
 ## This swing's arrow or bolt was drawn (PIX-396).
@@ -1396,7 +1382,7 @@ func _slash() -> void:
 	var weapon := GameState.pack.gear_by_uid(String(GameState.pack.equipped.get("weapon", "")))
 	trail.modulate = Juice.slash_color(art["attack"], String(weapon.get("rarity", "")))
 	trail.rotation = Juice.arc_turn(facing)
-	trail.position = facing * Juice.SLASH_REACH + Vector2(0, -6)
+	trail.position = facing * Juice.SLASH_REACH + Vector2(0, -8)
 	trail.z_index = Juice.SLASH_Z
 	add_child(trail)
 	var fade := trail.create_tween()
@@ -1433,7 +1419,7 @@ func _shape() -> void:
 	if sprite == null:
 		return
 	sprite.scale = squash
-	sprite.position.y = PunyArt.lift(art) + Juice.FEET * (1.0 - squash.y)
+	sprite.position.y = PunyArt.lift(art) + PunyArt.feet(art) * (1.0 - squash.y)
 
 
 ## The press waiting for the hero (PIX-439): whether it can happen yet, what
@@ -1453,6 +1439,13 @@ func _dir_name() -> String:
 ## gait's (PIX-243); anything else played takes the hero out of it. The hero
 ## stands the way the walk left them, a diagonal too (PIX-293); a swing, a
 ## hurt or a fall turns them to the way they face.
+## A hand out to who they face, as a letter or a thing changes hands
+## (Npc.hold_out).
+func hold_out() -> void:
+	_play("give")
+	sprite.frame = 1
+
+
 func _play(anim: String, pace := 1.0) -> void:
 	gait.halt()
 	var way := _dir_name()

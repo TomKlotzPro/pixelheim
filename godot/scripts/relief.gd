@@ -3,26 +3,18 @@ class_name Relief
 ## Light relief's materials and the stone it carves (PIX-528, PIX-529): what
 ## a map draws with no material of its own wears shaders/relief.gdshader, a
 ## sprite standing among the actors (a prop, a lamp post, a crate, a stall,
-## a cart, a room's furniture) domed from its outline, a tile layer (the
-## town's flags, a keep's stone walls, the rampart) carved from its stones'
-## joints, so the lamps and the lantern shape them by their forms
-## (shaders/relief.gdshaderinc). Which of the Medieval Age's tiles are stone
-## (carved()) is worked out from their ids alone, never from the pack's
-## pixels. MapView dresses its drawing once it stands, and what comes to
-## stand among the actors later.
+## a cart, a room's furniture) domed from its outline, a tile layer carved
+## from its stones' joints (a dungeon's stone alone), so the lamps and the
+## lantern shape them by their forms (shaders/relief.gdshaderinc). MapView
+## dresses its drawing once it stands, and what comes to stand among the
+## actors later.
 
 ## The forms, as relief.gdshaderinc's RELIEF_PLAIN, CARVED and DOMED.
 const PLAIN := 0
 const CARVED := 1
 const DOMED := 2
-## How much darker than a stone its joint is: one tone step (the
-## sandstone's 10%, the walls' more).
-const JOINT := 0.08
-## The pavings carved: great flags, each stone wider than its bevels.
-const FLAGS := ["flags", "sandstone", "mossy"]
 
 static var _materials := {}
-static var _joints: ImageTexture
 ## lamp_post()'s key among the materials, past every form's two.
 const LAMP_POST := 6
 
@@ -36,7 +28,6 @@ static func material(form: int, tiles: bool) -> ShaderMaterial:
 		made.shader = preload("res://shaders/relief.gdshader")
 		made.set_shader_parameter("relief_form", form)
 		made.set_shader_parameter("relief_tiles", tiles)
-		made.set_shader_parameter("relief_joints", joints())
 		_materials[key] = made
 	return _materials[key]
 
@@ -88,38 +79,3 @@ static func worn(node: Node) -> int:
 	if ours.is_empty():
 		return 0
 	return node.find_children("*", "", true, false).filter(func(piece: Node) -> bool: return piece is CanvasItem and (piece as CanvasItem).material in ours).size()
-
-
-## The Medieval Age's stone, tile id -> how much darker its joints are:
-## the great flags' fills (FLAGS), the keep's and Morvax's stone walls (not
-## the town's plaster), the rampart's walls and towers. All else lies flat,
-## as PIX-529's pictures had it: the gravel (pebbles, no joints); the
-## cobbles, the setts and every set's edge stones (a mottle: lumped, a
-## band of slanted dark hatch strokes round the City's basket and the
-## observatory yard's rim); the basket's bricks, a room's stone floor and
-## planks (3-px rows: pillowed, a bright row over a dark one, a
-## corrugation).
-static func carved() -> Dictionary:
-	var out := {}
-	for look: String in FLAGS:
-		for fill: Array in Streets.LOOKS[look]["fill"]:
-			out[int(fill[1]) * PunyTown.COLUMNS + int(fill[0])] = JOINT
-	var walls: Array = []
-	for offset: int in PunyInterior.WALL_SETS.values():
-		walls.append_array(PunyInterior.WALLS.values().map(func(tile: int) -> int: return tile + offset))
-	for tile: int in walls + Rampart.WALL.values() + Rampart.TOWER:
-		out[tile] = JOINT
-	return out
-
-
-## carved() as a texture, a texel a tile of the sheet (its red the step, 0
-## for no stone), for the shaders' `relief_joints`: made from ids, with the
-## pack or without.
-static func joints() -> ImageTexture:
-	if _joints == null:
-		var map := Image.create(PunyTown.COLUMNS, PunyTown.ROWS, false, Image.FORMAT_R8)
-		var stone := carved()
-		for tile: int in stone:
-			map.set_pixel(tile % PunyTown.COLUMNS, tile / PunyTown.COLUMNS, Color(stone[tile], 0.0, 0.0))
-		_joints = ImageTexture.create_from_image(map)
-	return _joints

@@ -20,33 +20,33 @@ extends MapLayer
 ## wide, "." open ground).
 const SETS := {
 	"oak": [
-		"b..Oo.B.",
+		"b..Oo...",
 		"..f22f..",
-		".22.2.2.",
+		".22.2.2B",
 		"...2.2..",
 	],
 	"birches": [
-		".YA.Y..",
-		"Y.YYbA.",
-		".4y4.Y4",
+		".Y..A..",
+		"...Yb..",
+		".4y4..4",
 		"4.44.4.",
 	],
 	"copse": [
-		"..PTP..",
-		".TPBTPb",
-		"bTtPTt.",
-		".3bT.B3",
+		"..P.T..",
+		".T....b",
+		"b.t.P..",
+		".3.T.t3",
 		"..33.3.",
 	],
 	"thicket": [
 		".b.t.B.",
-		"aVbyfb.",
-		".3a.b3a",
+		"a..y.b.",
+		".3a..3f",
 		"..3.3..",
 	],
 	"felled": [
 		"..s.LMN",
-		"b...4..",
+		"b......",
 		"4.Go.f.",
 		".44..l.",
 	],
@@ -57,24 +57,24 @@ const SETS := {
 		"11.1..",
 	],
 	"stones": [
-		"..R.R..",
-		".R.2..R",
+		"..H.S..",
+		".S.2..S",
 		"..222..",
-		"R.22..R",
-		"..R.R..",
+		"S.22..S",
+		"..S.S..",
 	],
 	"croft": [
 		"###.##.",
 		"#__t_#.",
 		"._T__..",
-		"#___B#b",
+		"#____#b",
 		"##.###.",
 	],
 	"pond": [
 		".Ff~~~.",
 		"b~~~~~f",
 		"R~~~~~B",
-		".f~~~F.",
+		".F~~~F.",
 	],
 	"well": [
 		"b..Wo..",
@@ -88,6 +88,33 @@ const SETS := {
 		".111.1.1",
 		"..1.1...",
 	],
+	"scarecrow": [
+		"..1.11..",
+		".1111.1.",
+		"11.1V11.",
+		".111.1.1",
+		"..1.1...",
+	],
+	"kite": [
+		".K..",
+		"3.33",
+		"..3.",
+	],
+	"shrine": [
+		"3U3",
+		".3.",
+	],
+	"seat": [
+		"joo.",
+		".3.3",
+	],
+	"wreck": [
+		"qoo",
+		"4..",
+	],
+	"mile": [
+		"k",
+	],
 	"lupins": [
 		"...2.2..",
 		".2.222..",
@@ -96,37 +123,45 @@ const SETS := {
 		"..2.2...",
 	],
 }
-## What a letter stands for: its picture on the Medieval Age's sheet, in its
-## cells; how many cells it blocks (none: walked through, or flat); whether
-## it is taller than its hero (it stops a lantern's light, NightShadowsLayer),
-## leans in the wind, lies flat.
+## What a letter stands for: the pictures of the family it comes in (Woods, or
+## the old road's own things among WorldArt's `places`),
+## how many cells it blocks (none: walked through, or flat), whether it lies
+## flat. The well is one of our own things (WELL).
 const PIECES := {
-	"O": {"at": Rect2i(16, 13, 2, 2), "blocks": 2, "tall": true, "sways": true},
-	"T": {"at": Rect2i(16, 1, 1, 2), "tall": true, "sways": true},
-	"P": {"at": Rect2i(20, 1, 1, 2), "tall": true, "sways": true},
-	"Y": {"at": Rect2i(23, 7, 1, 2), "tall": true, "sways": true},
-	"A": {"at": Rect2i(22, 7, 1, 2), "tall": true, "sways": true},
-	"t": {"at": Rect2i(16, 0, 1, 1), "sways": true},
-	"y": {"at": Rect2i(23, 6, 1, 1), "sways": true},
-	"b": {"at": Rect2i(23, 12, 1, 1), "sways": true},
-	"B": {"at": Rect2i(20, 12, 1, 1), "sways": true},
-	"a": {"at": Rect2i(21, 12, 1, 1), "sways": true},
-	"V": {"at": Rect2i(22, 12, 1, 1), "sways": true},
-	"f": {"at": Rect2i(19, 5, 1, 1), "sways": true},
-	"F": {"at": Rect2i(19, 3, 1, 1), "sways": true},
-	"G": {"at": Rect2i(20, 14, 2, 1), "blocks": 2},
-	"s": {"at": Rect2i(17, 2, 1, 1), "blocks": 1},
-	"L": {"at": Rect2i(149, 10, 1, 1), "blocks": 1},
-	"M": {"at": Rect2i(144, 4, 1, 1), "blocks": 1},
-	"N": {"at": Rect2i(149, 11, 1, 1), "blocks": 1},
-	"l": {"at": Rect2i(145, 4, 1, 1), "blocks": 1},
-	"R": {"at": Rect2i(204, 8, 1, 1), "blocks": 1},
-	"W": {"at": Rect2i(145, 14, 2, 2), "blocks": 2},
-	"1": {"at": Rect2i(16, 12, 1, 1), "flat": true},
-	"2": {"at": Rect2i(17, 12, 1, 1), "flat": true},
-	"3": {"at": Rect2i(18, 12, 1, 1), "flat": true},
-	"4": {"at": Rect2i(19, 12, 1, 1), "flat": true},
+	"O": {"in": [Woods.GIANT], "blocks": 2},
+	"T": {"in": ["oak_1", "oak_4"]},
+	"P": {"in": ["oak_small_1", "oak_small_3"]},
+	"Y": {"in": ["birch_1"]},
+	"A": {"in": ["birch_2"]},
+	"t": {"in": ["sapling_1", "oak_small_2"]},
+	"y": {"in": ["sapling_1"]},
+	"b": {"in": ["bush_1", "bush_3"]},
+	"B": {"in": ["bush_2"]},
+	"a": {"in": ["bush_berry"]},
+	"f": {"in": ["fern_1", "fern_2"]},
+	"F": {"in": ["reed_1", "reed_2", "reed_3", "reed_4"]},
+	"G": {"in": ["log_1"], "blocks": 2},
+	"s": {"in": ["stump_1"], "blocks": 1},
+	"L": {"in": ["stump_2"], "blocks": 1},
+	"M": {"in": ["log_2"], "blocks": 1},
+	"N": {"in": ["rock_1"], "blocks": 1},
+	"l": {"in": ["stump_2"], "blocks": 1},
+	"R": {"in": ["rock_1", "rock_2", "rock_4"], "blocks": 1},
+	"S": {"in": ["stone_1", "rock_3", "stone_2", "stone_3"], "blocks": 1},
+	"W": {"in": [WELL], "blocks": 2},
+	"H": {"in": ["standing_stone"], "blocks": 1},
+	"U": {"in": ["shrine_road"], "blocks": 1},
+	"k": {"in": ["milestone"], "blocks": 1},
+	"j": {"in": ["logs_seat"], "blocks": 3},
+	"q": {"in": ["wreck_cart"], "blocks": 3},
+	"V": {"in": ["scarecrow_reach"], "blocks": 1},
+	"K": {"in": ["kite_tree"], "blocks": 1},
+	"1": {"in": ["flower_red_1", "flower_red_2"], "flat": true},
+	"2": {"in": ["flower_lilac_1", "flower_lilac_2"], "flat": true},
+	"3": {"in": ["flower_white_1", "flower_white_2"], "flat": true},
+	"4": {"in": ["flower_yellow_1", "flower_yellow_2"], "flat": true},
 }
+const WELL := "well_old"
 const WALL := "#"
 const FLOOR := "_"
 const WATER := "~"
@@ -134,10 +169,13 @@ const WATER := "~"
 const PLACES := {
 	"overworld": [
 		["pond", Vector2i(26, 38)], ["birches", Vector2i(8, 44)], ["boulders", Vector2i(3, 48)], ["croft", Vector2i(28, 49)],
-		["oak", Vector2i(18, 52)], ["copse", Vector2i(33, 57)], ["felled", Vector2i(18, 57)], ["stones", Vector2i(2, 52)],
+		["oak", Vector2i(18, 52)], ["copse", Vector2i(33, 57)], ["kite", Vector2i(31, 45)], ["felled", Vector2i(18, 57)], ["stones", Vector2i(2, 52)],
 		["oak", Vector2i(64, 42)], ["lupins", Vector2i(66, 46)], ["boulders", Vector2i(74, 45)], ["pond", Vector2i(84, 47)],
 		["birches", Vector2i(77, 52)], ["croft", Vector2i(64, 55)], ["felled", Vector2i(75, 57)], ["copse", Vector2i(86, 37)],
-		["poppies", Vector2i(82, 55)], ["well", Vector2i(87, 53)],
+		["scarecrow", Vector2i(82, 55)], ["well", Vector2i(87, 53)],
+		# The old roads' own: a candle at the fork, a seat for who waits for the
+		# coach, a milestone on each, and a cart nobody came back for.
+		["shrine", Vector2i(17, 35)], ["seat", Vector2i(51, 34)], ["mile", Vector2i(44, 34)], ["mile", Vector2i(15, 46)], ["wreck", Vector2i(18, 45)],
 	],
 	"saltmere": [
 		["oak", Vector2i(8, 3)], ["pond", Vector2i(29, 3)], ["thicket", Vector2i(9, 8)], ["boulders", Vector2i(9, 20)],
@@ -160,7 +198,7 @@ const STAND_A_SLICE := 24
 
 
 ## A map's landmarks as they are laid: {"sites": [[set, cell]], "stand":
-## [{piece, cell, foot}], "blooms": the same, flat, "water", "walls",
+## [{piece, cell, foot (on the map)}], "blooms": the same, flat, "water", "walls",
 ## "floors", "blocks": cells}. `kept`: cells nothing may stand on. One that
 ## doesn't fit whole is left out whole.
 static func lay(map: MapData, kept: Dictionary) -> Dictionary:
@@ -201,8 +239,9 @@ static func _lay_one(out: Dictionary, place: Array, map: MapData, kept: Dictiona
 				var piece: Dictionary = PIECES[letter]
 				var h := absi(hash(cell))
 				var stray := Vector2i.ZERO if piece.has("blocks") else STRAY
-				var foot := Vector2((piece["at"] as Rect2i).size.x * TILE / 2.0 + h % (2 * stray.x + 1) - stray.x, TILE - 1 + (h >> 6) % (2 * stray.y + 1) - stray.y)
-				out["blooms" if piece.get("flat", false) else "stand"].append({"piece": piece, "cell": cell, "foot": foot})
+				var foot := Vector2(maxi(1, piece.get("blocks", 0)) * TILE / 2.0 + h % (2 * stray.x + 1) - stray.x, TILE - 2 + (h >> 6) % (2 * stray.y + 1) - stray.y)
+				var comes: Array = piece["in"]
+				out["blooms" if piece.get("flat", false) else "stand"].append({"piece": comes[(h >> 9) % comes.size()], "cell": cell, "foot": Vector2(cell * TILE) + foot})
 
 
 ## Whether a landmark's cells (`drawn`) all lie on open ground nothing
@@ -260,7 +299,8 @@ func plan(view: MapView, slices: Slicer) -> void:
 		if not laid["water"].is_empty():
 			view.drawn_as = view.drawn_as.merged(_drawn(laid["water"], "water"))
 		if not laid["walls"].is_empty():
-			_wall_up(view, laid)
+			# Old stone, stood with the ruins' (RuinsLayer).
+			view.ruins.append_array(Ruins.raised(laid["walls"], laid["floors"], false))
 		view.set_meta("landmarks", laid))
 	# The day's patches dealt again, now these stand: one in seven would grow
 	# under one (PatchesLayer.deal_patches).
@@ -285,21 +325,6 @@ static func _cells(laid: Dictionary) -> Array:
 	return out
 
 
-## The crofts' and the rings' walls, old stone as the ruins' are (Ruins),
-## laid with them (RuinsLayer).
-static func _wall_up(view: MapView, laid: Dictionary) -> void:
-	var grid := {}
-	for cell: Vector2i in laid["walls"]:
-		for dy in range(-1, 2):
-			for dx in range(-1, 2):
-				grid[cell + Vector2i(dx, dy)] = view.data.tile_at(cell + Vector2i(dx, dy))
-	grid.merge(_drawn(laid["floors"], "floor"), true)
-	grid.merge(_drawn(laid["walls"], "wall"), true)
-	var ruins := Ruins.plan(grid)
-	for part: String in ["walls", "ground"]:
-		(view.ruins[part] as Dictionary).merge(ruins[part])
-
-
 func build(view: MapView, slices: Slicer) -> void:
 	if not view.has_meta("landmarks"):
 		return
@@ -307,7 +332,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_landmark_beds", func() -> void:
 		var beds := Blooms.new()
 		beds.laid = laid["blooms"]
-		beds.material = view.flowers_sway
+		beds.material = Woods.material("strewn")
 		beds.add_to_group("decor")
 		view.under.add_child(beds)
 		for cell: Vector2i in laid["blocks"]:
@@ -315,16 +340,18 @@ func build(view: MapView, slices: Slicer) -> void:
 	var stand: Array = laid["stand"]
 	slices.add_each("decor_landmarks", ceili(stand.size() / float(STAND_A_SLICE)), func(i: int) -> void:
 		for one: Dictionary in stand.slice(i * STAND_A_SLICE, (i + 1) * STAND_A_SLICE):
-			var piece: Dictionary = one["piece"]
-			view.add_wood({"sheet": Woods.SHEET, "rect": _rect(piece), "foot": one["foot"], "own": true, "tall": piece.get("tall", false)}, one["cell"])
-			if not piece.get("sways", false):
-				(view.actors.get_child(-1) as CanvasItem).material = view.decor_still)
-
-
-## A piece's picture on the sheet, in pixels.
-static func _rect(piece: Dictionary) -> Rect2:
-	var at: Rect2i = piece["at"]
-	return Rect2(at.position * TILE, at.size * TILE)
+			if HouseArt.family_of(one["piece"]) != "":
+				HouseArt.stand(view, one["piece"], one["foot"])
+				continue
+			if one["piece"] != WELL:
+				view.add_wood(one["piece"], one["foot"])
+				continue
+			var well := Node2D.new()
+			well.position = one["foot"]
+			well.add_to_group("decor")
+			PropsLayer.stand_thing(well, WELL, Vector2.ZERO)
+			view.actors.add_child(well)
+			cast(view, well.position, HamletArt.size(WELL).x - 2.0, TILE))
 
 
 ## The flowers, flat on the ground (the hero walks through them), drawn as
@@ -333,10 +360,8 @@ class Blooms extends Node2D:
 	var laid: Array = []
 
 	func _draw() -> void:
-		var sheet: Texture2D = load(Woods.SHEET)
 		for one: Dictionary in laid:
-			var rect := Landmarks._rect(one["piece"])
-			draw_texture_rect_region(sheet, Rect2(Vector2(one["cell"] * TILE) + one["foot"] - Vector2(rect.size.x / 2.0, rect.size.y), rect.size), rect)
+			draw_texture(WorldArt.texture(Woods.FAMILY, one["piece"]), one["foot"] - WorldArt.foot(Woods.FAMILY, one["piece"]))
 
 
 ## The report's landmarks=: how many of each set stand, and the cells they

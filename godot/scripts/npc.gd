@@ -1,10 +1,10 @@
 class_name Npc
 extends AnimatableBody2D
 ## areas: town story
-## A villager: their Puny sheet (PunyArt, PIX-130), a body the hero bumps
-## into, and — for wanderers — an amble around the pacing loop, walking the
-## way they step. Who they are and where they may step comes from Npcs; the
-## world only hosts them.
+## A villager: their own sheet (PunyArt.villager), a body the hero bumps
+## into, their work while they stand to the street, and — for wanderers — an
+## amble around the pacing loop, walking the way they step. Who they are and
+## where they may step comes from Npcs; the world only hosts them.
 
 const TILE := 16
 ## A pace every four beats: villagers amble roughly every 1.6 s.
@@ -14,32 +14,6 @@ const STEP_SECONDS := 0.35
 ## to face the street (PIX-243: they used to snap round the moment they
 ## stopped).
 const LOOK_SECONDS := 0.5
-## A villager's hat (`hat` in their data, PIX-623: Snikt's): a brown felt
-## hat with a red band, a row a line, our own, drawn in code in Shade's
-## palette (HamletArt.INKS) as the lookout's spyglass is.
-const HAT := [
-	"...ooo...",
-	"..o444o..",
-	"..o343o..",
-	".oRRRRRo.",
-	"o4444444o",
-	".ooooooo.",
-]
-static var _hat: Texture2D
-
-## The hat in HamletArt's inks, drawn once a session.
-static func hat_texture() -> Texture2D:
-	if _hat == null:
-		var image := Image.create(String(HAT[0]).length(), HAT.size(), false, Image.FORMAT_RGBA8)
-		for y in HAT.size():
-			var row := String(HAT[y])
-			for x in row.length():
-				if row[x] != ".":
-					image.set_pixel(x, y, HamletArt.INKS[row[x]])
-		_hat = ImageTexture.create_from_image(image)
-	return _hat
-
-
 ## The body the hero bumps into (_ready says why this shape), at its
 ## shortest; body_of is each villager's own.
 const BODY := Vector2(20, 17)
@@ -52,8 +26,8 @@ const BODY_FOOT := 14.0
 const BODY_TOP := -8.0
 ## A figure's width (the hero's and every Puny villager's, at most), and
 ## how far under its middle its feet are drawn.
-const FIGURE_WIDE := 14.0
-const FIGURE_FOOT := 3.0
+const FIGURE_WIDE := 16.0
+const FIGURE_FOOT := FigureArt.GROUND
 
 var world: World
 var data: Dictionary
@@ -125,25 +99,14 @@ func _ready() -> void:
 	# whose box is only their feet, stops a step away instead of standing half
 	# inside them (from the south the hero's sprite covered the villager's).
 	# It ends 6 px into the cell below: the hero, standing there to talk or
-	# walking past along that row, clears it by a pixel. From there the
-	# hero's head still hid a villager's feet (a Mini World one's whole
-	# lower half): they're drawn over the hero instead (stands_over).
+	# walking past along that row, clears it by a pixel, their head over the
+	# villager's legs, never their face.
 	# Either side it runs 10 px (PIX-484): the hero's feet stop 15 px off,
-	# a pixel clear of a figure 14 px wide, and still walk the next column.
-	# At 6 px (as wide as a Mini World villager, before everyone who talks
-	# got a Puny figure of the hero's size, PIX-405) the hero stopped 11 px
-	# off, half over Bram, Vex and Odo.
+	# clear of a figure 16 px wide, and still walk the next column.
 	# Over them it runs as high as their head does (PIX-515, body_of): the
 	# hero came 10 px off from above, whoever they were, and stood half
 	# over Maren, Bram and Sela, behind them and under their "!".
 	_crown = Ink.crown(sprite.sprite_frames, _poses(sprite.sprite_frames), sprite.position, sprite.scale)
-	# A hat of their own (PIX-623: Snikt's, the day he was hired), its brim
-	# on the top of the head.
-	if data.get("hat", false):
-		var hat := Sprite2D.new()
-		hat.texture = hat_texture()
-		hat.position = Vector2(0, _crown + 1)
-		add_child(hat)
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	var box := body_of(_crown)
@@ -170,7 +133,7 @@ func _ready() -> void:
 ## burning fence post standing by a lump); FireArt's flames stand on its
 ## middle, clear of him and of its east end, with a blaze's light of its own.
 ## Where the figure's frame stands on the cell, turned.
-const TURNED_AT := Vector2(-3, 4)
+const TURNED_AT := Vector2(-8, 2)
 ## Where the beam lies from his middle, where each flame stands on it (from
 ## its middle), and how far its light reaches.
 const BEAM_AT := Vector2(9, 3)
@@ -179,7 +142,7 @@ const BEAM_LIGHT := 44.0
 ## Where his mark's tail points, from the cell's middle: the top of his
 ## chest, as low as it goes without hiding him (a head higher, as over a
 ## villager standing, it was on the face of a hero come down the road).
-const PINNED_MARK := Vector2(-3, 0)
+const PINNED_MARK := Vector2(-6, -6)
 ## The beam's going (unpin): it shifts, then rolls away east, so far, fading.
 const SHIFT := 2.0
 const SHIFT_SECONDS := 0.25
@@ -344,14 +307,6 @@ var _mark_shown := ""
 var _mark_left := 0.0
 
 
-## Whether a villager at `at` is drawn over the hero at `hero` (PIX-348):
-## the hero right below them, where the hero's head hid Maren, Hessa and
-## Bram as they spoke.
-static func stands_over(at: Vector2, hero: Vector2) -> bool:
-	var below := hero - at
-	return absf(below.x) < TILE and below.y > 0.0 and below.y <= TILE * 1.5
-
-
 ## Gone for the night, or back: back means at home, wherever the evening
 ## left them, or `at` a cell of its own.
 func set_away(gone: bool, at := NOWHERE) -> void:
@@ -381,8 +336,6 @@ func place_at(at: Vector2i) -> void:
 func _process(delta: float) -> void:
 	if away:
 		return
-	if world.player != null:
-		z_index = 1 if stands_over(position, world.player.position) else 0
 	_mark_left -= delta
 	if _mark_left <= 0.0:
 		_mark_left = MARK_SECONDS
@@ -571,16 +524,53 @@ func _physics_process(delta: float) -> void:
 			var via := Gait.through(_facing, rest_face)
 			_idle(via if via != "" else rest_face)
 			_look_left = Gait.TURN_SECONDS
+	elif not gait.walking:
+		_work()
+
+
+## A bout of their own work (folk.json's "task"), and the rest after it, in
+## seconds.
+const BOUT_S := 3.0
+const REST_S := 4.0
+
+
+## Standing to the street with nobody to talk to, they go about their work,
+## each on their own clock: never on the nights of the story, at a fête or
+## with motion reduced.
+func _work() -> void:
+	var busy := _facing == "down" and sprite.sprite_frames.has_animation("task_down") and not prompted and gather_at == NOWHERE \
+			and not GameState.settings.reduce_motion and GameState.progression.prologue == Prologue.DONE and GameState.progression.bells == Bells.NONE \
+			and fmod(GameClock.seconds() + Npcs.id_hash(data["id"]) % 70 / 10.0, BOUT_S + REST_S) < BOUT_S
+	var wanted := "task_down" if busy else _resting(_facing)
+	if sprite.animation != wanted:
+		sprite.play(wanted)
+
+
+## A hand out to the hero on `side` of them, as a letter or a thing changes
+## hands: the talk holds the world, and the two of them, still.
+func hold_out(side: Vector2i) -> void:
+	_facing = Gait.dir_of(Vector2(side))
+	_look_left = LOOK_SECONDS
+	sprite.play(PunyArt.pick(sprite.sprite_frames, "give", _facing))
+	sprite.frame = 1
 
 
 func _idle(dir: String) -> void:
 	_facing = dir
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", dir))
+	sprite.play(_resting(dir))
+
+
+## How they stand still: the cat and the dog sleep at night, until the hero
+## comes up to them.
+func _resting(dir: String) -> String:
+	var asleep := not prompted and sprite.sprite_frames.has_animation("sleep_down") and DayNight.is_night(GameState.world.steps)
+	return PunyArt.pick(sprite.sprite_frames, "sleep" if asleep else "idle", dir)
 
 
 func _beat() -> int:
 	return int(GameClock.seconds() / BEAT_SECONDS)
 
 
+## The middle of `at`, or on their spot on the square, in toward their group.
 func _center(at: Vector2i) -> Vector2:
-	return Vector2(at * TILE) + Vector2(TILE, TILE) / 2.0
+	return Vector2(at * TILE) + Vector2(TILE, TILE) / 2.0 + (Town.gathering_lean(at, world.map) if at == gather_at else Vector2.ZERO)

@@ -33,7 +33,7 @@ static func of(view: MapView) -> WatchBells:
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var bells := of(world.view)
 	var bell := bells.at_cell(cell) if bells != null else null
-	return Rect2(Vector2(cell * MapView.TILE) + WatchBells.STANDS, Vector2(16, 32)) if bell != null and bells.is_ready(bell) else null
+	return Rect2(DungeonLayer.foot_of(cell) - WorldArt.foot(DungeonArt.MORE, "bell_frame"), WorldArt.size(DungeonArt.MORE, "bell_frame")) if bell != null and bells.is_ready(bell) else null
 
 
 func interact(world: World, cell: Vector2i) -> bool:

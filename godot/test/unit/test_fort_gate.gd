@@ -8,7 +8,7 @@ extends GutTest
 const GATE := Vector2i(37, 26)
 const TOWERS := [Vector2i(36, 26), Vector2i(38, 26)]
 const TOPS := [Vector2i(36, 25), Vector2i(38, 25)]
-const LAMPS := [Vector2i(35, 27), Vector2i(39, 27)]
+const LAMPS := [Vector2i(35, 29), Vector2i(39, 29)]
 ## The road through: up from the Reach's road to the yard's crossing.
 const ROAD := [Vector2i(37, 29), Vector2i(37, 28), Vector2i(37, 27), GATE, Vector2i(37, 25), Vector2i(37, 24)]
 
@@ -26,12 +26,12 @@ func test_a_gatehouse_in_the_fort_wall() -> void:
 	assert_eq(gates.size(), 1, "one gate in the fort's wall")
 	assert_eq(gates[0]["cells"], [GATE])
 	assert_eq(gates[0]["towers"], TOWERS, "between two towers")
-	assert_eq(view.rampart["pieces"][GATE], Rampart.GATE, "its portcullis up")
-	for side in 2:
-		assert_eq(view.rampart["pieces"][TOWERS[side]], Rampart.TOWER[side])
-		assert_eq(view.rampart["pieces"][TOPS[side]], Rampart.ROOF[side], "a roof on each tower")
-		assert_true(view.data.covered.has(TOPS[side]), "the tower's top blocks where it stands")
-	assert_eq(view.rampart["pieces"].size(), 5, "the gatehouse alone: the rest of the wall stays Shade's castle run")
+	assert_eq(gates[0]["piece"], Rampart.GATE["fort"], "its portcullis up")
+	for top: Vector2i in TOPS:
+		assert_true(view.data.covered.has(top), "the tower's top blocks where it stands")
+	for cell: Vector2i in view.data.grid:
+		if view.data.grid[cell] == "wall":
+			assert_string_starts_with(view.rampart["pieces"].get(cell, ""), "fort_", "the fort's own stone at %s" % cell)
 
 
 func test_the_way_through_is_open() -> void:

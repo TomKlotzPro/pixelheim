@@ -2,20 +2,18 @@
 // they light, its depth from the forms drawn, never from its pattern (a
 // pixel's own light and dark turned the snow, the City's basket paving and
 // a stall's stripes into grain). Three forms:
-// - carved (RELIEF_CARVED): great flags, stone walls and the rampart, each
+// - carved (RELIEF_CARVED): great flags and stone walls, each
 //   stone bevelled from its joints, rising from the joint to a flat top
 //   within two pixels; a course's top and foot fade towards the stone's
 //   ends, while an end bevels the stone's full height, only its corner pixel
 //   at half (a stone's top its own, never a course's ruled line). A joint is a short run of pixels
-//   a step darker than this one (the Medieval Age's stone sets' own step in
-//   `relief_joints`, Relief.joints(): 0 there for a tile that is no stone;
-//   RELIEF_OTHER_JOINT on any other sheet, none unless the shader asks); a
-//   dark band wider than that (a wall's face, the dark beyond a room, the
+//   a step darker than this one (RELIEF_OTHER_JOINT, none unless the shader
+//   asks); a dark band wider than that (a wall's face, the dark beyond a room, the
 //   air) is none. A stone five pixels or less across (a wall's thin
 //   course) is a pillow instead. Only great stones carve: the cobbles and
 //   every set's edge stones (a mottle: hatch strokes round a paving's rim)
 //   and the 3-px brick rows (the basket, a room's floor: a corrugation)
-//   lie flat (Relief.carved());
+//   lie flat;
 // - domed (RELIEF_DOMED): what stands (props, lamps, stalls, crates, trees),
 //   rounded from its outline: low by an edge (a texel under half alpha
 //   within six pixels), high in the middle;
@@ -39,7 +37,8 @@
 // four taps on its piece, set in fragment() as `rim_open = RIM_OPEN(keep);`),
 // so the rim is one whole art pixel thick and never outside the silhouette;
 // it needs none of the relief's normals and shows with Light relief on or
-// off. Nothing by day (the `light_rim` global, LightRig) or at a light's heart.
+// off. No lamp's by day (the `light_rim` global, LightRig), nor at a light's
+// heart: by day the sun takes the moon's place below, in gold (`sun_rim`).
 // Close to a light (PIX-545) the texel just inside the edge lights too,
 // dimmer, so a figure by a fire looks lit by it: two art pixels there, one
 // far off. Under a clear night's moon (the `sun` global's w) the top edge
@@ -53,9 +52,6 @@
 // 0 with Light relief off, Lights.RELIEF on (LightRig).
 global uniform float relief;
 #include "res://shaders/moonlit.gdshaderinc"
-// Each Medieval Age tile's joint step, a texel a tile (Relief.joints()): set
-// on the materials that carve its sheet, read only on that sheet.
-uniform sampler2D relief_joints : filter_nearest;
 // How steep one tone's step makes the surface.
 const float RELIEF_K = 20.0;
 // Steps of tone under this are the drawing's grain, not its shape: cored out.
@@ -81,9 +77,8 @@ const float RELIEF_PITCH = 18.0;
 // A joint is this much darker than the stone by it (the sandstone's 10%, the
 // floors' more): the CC0 dungeons' stone's (dungeon.gdshader).
 const float RELIEF_JOINT = 0.08;
-// The joint step on a sheet with no step map (the CC0 sheets): none, so their
-// tile layers lie flat (a ruin's thin bricks turned to a checker), unless the shader defines it before its include
-// (dungeon.gdshader: the dungeons' stone reads clean).
+// The joint step of what carves: none, so tile layers lie flat, unless the
+// shader defines it before its include (dungeon.gdshader: the dungeons' stone).
 #ifndef RELIEF_OTHER_JOINT
 #define RELIEF_OTHER_JOINT 0.0
 #endif
@@ -124,6 +119,11 @@ float relief_h(vec4 c) {
 // on: a joint on its top row is the row under the tile above's too).
 ivec2 relief_texel(vec2 uv, vec2 px, vec4 region, vec2 off, int keep) {
 	vec2 texel = floor(uv / px);
+#ifdef RELIEF_WHOLE_SHEET
+	// One picture laid in blocks (dungeon.gdshader): what lies beside the
+	// pixel there lies beside it on the screen.
+	return ivec2(clamp(texel + off, vec2(0.0), round(1.0 / px) - 1.0));
+#endif
 	if (keep == 0) {
 		vec2 lo = round(region.xy / px);
 		return ivec2(clamp(texel + off, lo, lo + round(abs(region.zw) / px) - 1.0));
@@ -133,16 +133,6 @@ ivec2 relief_texel(vec2 uv, vec2 px, vec4 region, vec2 off, int keep) {
 		return ivec2(clamp(texel + off, lo, lo + 15.0));
 	}
 	return ivec2(vec2(clamp(texel.x + off.x, lo.x, lo.x + 15.0), lo.y + mod(texel.y + off.y - lo.y, 16.0)));
-}
-
-// How much darker a joint is by the pixel at `uv` on a sheet `sheet` texels
-// wide: the Medieval Age's step for its tile on a tile layer (0: no stone),
-// RELIEF_OTHER_JOINT on any other.
-float relief_joint(ivec2 sheet, vec2 uv, vec2 px, bool tiles) {
-	if (tiles && all(equal(sheet, textureSize(relief_joints, 0) * int(RELIEF_PITCH)))) {
-		return texelFetch(relief_joints, ivec2(floor(floor(uv / px) / RELIEF_PITCH)), 0).r;
-	}
-	return RELIEF_OTHER_JOINT;
 }
 
 // The step from height `b` to `a`, its grain cored out and capped by how dark
@@ -234,18 +224,20 @@ vec3 relief_domed(vec4 c, vec4 l, vec4 r, vec4 u, vec4 d, vec3 la, vec3 ra, vec3
 #define RELIEF_H(dx, dy, keep) relief_h(RELIEF_TAP(dx, dy, keep))
 #define RELIEF_RUN(dx, dy, keep) vec3(RELIEF_H(dx, dy, keep), RELIEF_H(2.0 * (dx), 2.0 * (dy), keep), RELIEF_H(3.0 * (dx), 3.0 * (dy), keep))
 #define RELIEF_ALPHAS(dx, dy, keep) vec3(RELIEF_TAP(2.0 * (dx), 2.0 * (dy), keep).a, RELIEF_TAP(4.0 * (dx), 4.0 * (dy), keep).a, RELIEF_TAP(6.0 * (dx), 6.0 * (dy), keep).a)
-#define RELIEF_JOINT_HERE(tiles) relief_joint(textureSize(TEXTURE, 0), UV, TEXTURE_PIXEL_SIZE, tiles)
-#define RELIEF_CARVE_NORMAL(tiles) relief_carved(RELIEF_H(0.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(-1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, -1.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, 1.0, (tiles) ? 2 : 0), RELIEF_JOINT_HERE(tiles), REGION_RECT)
+#define RELIEF_CARVE_NORMAL(tiles) relief_carved(RELIEF_H(0.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(-1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, -1.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, 1.0, (tiles) ? 2 : 0), RELIEF_OTHER_JOINT, REGION_RECT)
 #define RELIEF_DOME_NORMAL(tiles) relief_domed(RELIEF_TAP(0.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(-1.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(1.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(0.0, -1.0, (tiles) ? 1 : 0), RELIEF_TAP(0.0, 1.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(-1.0, 0.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(1.0, 0.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(0.0, -1.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(0.0, 1.0, (tiles) ? 1 : 0), REGION_RECT)
 // The normal for `form` (`tiles`: a tile layer), carved only where the sheet
 // has a joint step there; only the branch taken is read.
-#define RELIEF_SHAPE(form, tiles) ((form) == RELIEF_DOMED ? RELIEF_DOME_NORMAL(tiles) : ((form) == RELIEF_CARVED && RELIEF_JOINT_HERE(tiles) > 0.0 ? RELIEF_CARVE_NORMAL(tiles) : RELIEF_FLAT))
+#define RELIEF_SHAPE(form, tiles) ((form) == RELIEF_DOMED ? RELIEF_DOME_NORMAL(tiles) : ((form) == RELIEF_CARVED && RELIEF_OTHER_JOINT > 0.0 ? RELIEF_CARVE_NORMAL(tiles) : RELIEF_FLAT))
 
 #ifdef RELIEF_RIM
 // 0 by day, Lights.RIM in the dark (LightRig.rim_strength). Not `rim`:
 // relief_domed's local of that name then read the global, and the web's
 // shader failed to compile.
 global uniform float light_rim;
+// The sun's by day (LightRig.sun_rim): how much of it the edges on its side
+// take, 0 under cloud, a roof or the night.
+global uniform float sun_rim;
 // Which sides of this texel lie open (1 where the neighbour left, right, up
 // or down on the screen is under half alpha), from fragment() to light();
 // light() lights no foot (below), but a piece flipped upside down needs it.
@@ -288,9 +280,8 @@ const float RIM_LINE = 1.3;
 const float RIM_LINE_FAR = 0.08;
 const float RIM_LINE_NEAR = 0.3;
 const float RIM_SILVER = 0.7;
-// The moon's tone (the roofs', roof_light) and how much of it the edge
-// takes before the night's own light dims it; it falls from the upper left,
-// as the roofs' moon does.
+// The moon's tone and how much of it the edge takes before the night's own
+// light dims it; it falls from the upper left.
 const vec3 RIM_MOON = vec3(0.7, 0.82, 1.0);
 #ifndef RIM_MOON_GLOW
 #define RIM_MOON_GLOW 0.35
@@ -315,12 +306,12 @@ vec4 rim_sides(vec4 a, vec4 a2, vec4 region) {
 	return open;
 }
 
-// This texel's open sides (none for a texel under half alpha, or by day),
+// This texel's open sides (none for a texel under half alpha),
 // its taps kept on its piece (`keep` as relief_texel's: a frame's or a
 // piece's cut is no edge). So a side drawn flush with its piece's cut is
 // never rimmed: read past the region as air, a boarded ruin's long straight
 // side took a ruled line. TEXTURE is read inline, in fragment().
-#define RIM_OPEN(keep) (light_rim > 0.0 && RELIEF_TAP(0.0, 0.0, keep).a >= 0.5 ? rim_sides(vec4(RELIEF_TAP(-1.0, 0.0, keep).a, RELIEF_TAP(1.0, 0.0, keep).a, RELIEF_TAP(0.0, -1.0, keep).a, RELIEF_TAP(0.0, 1.0, keep).a), vec4(RELIEF_TAP(-2.0, 0.0, keep).a, RELIEF_TAP(2.0, 0.0, keep).a, RELIEF_TAP(0.0, -2.0, keep).a, 1.0), REGION_RECT) : vec4(0.0))
+#define RIM_OPEN(keep) (light_rim + sun_rim > 0.0 && RELIEF_TAP(0.0, 0.0, keep).a >= 0.5 ? rim_sides(vec4(RELIEF_TAP(-1.0, 0.0, keep).a, RELIEF_TAP(1.0, 0.0, keep).a, RELIEF_TAP(0.0, -1.0, keep).a, RELIEF_TAP(0.0, 1.0, keep).a), vec4(RELIEF_TAP(-2.0, 0.0, keep).a, RELIEF_TAP(2.0, 0.0, keep).a, RELIEF_TAP(0.0, -2.0, keep).a, 1.0), REGION_RECT) : vec4(0.0))
 
 // How dark a texel is shown: a dark edge (Shade's outline) takes a rim
 // whole, a light one less.
@@ -328,10 +319,26 @@ float rim_dark(vec3 c) {
 	return 1.0 - clamp(dot(to_display(c), vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
 }
 
-// What the moon adds to the edge texel `c`: on its top and its left.
+// What the sky adds to the texel `c`, on its top and its left: whole on the
+// edge, a share on the texel inside it, so the light has a body on fine art.
+// The moon's silver; the sun's gold, orange while it is low (its shadows long).
+const float RIM_BODY = 0.35;
+const vec3 RIM_NOON = vec3(1.0, 0.8, 0.4);
+const vec3 RIM_LOW = vec3(1.0, 0.66, 0.34);
+#ifndef RIM_SUN_MOST
+#define RIM_SUN_MOST 0.4
+#endif
 vec3 rim_moon(vec4 open, vec3 c) {
-	float lit = max(step(0.75, open.x), step(0.75, open.z)) * light_rim * clamp(sun.w, 0.0, 1.0);
-	return lit > 0.0 ? to_canvas(to_display(c) + RIM_MOON * RIM_MOON_GLOW * lit * rim_dark(c)) - c : vec3(0.0);
+	float side = max(open.x, open.z);
+	float edge = side > 0.75 ? 1.0 : (side > 0.25 ? RIM_BODY : 0.0);
+	float lit = edge * light_rim * clamp(sun.w, 0.0, 1.0);
+	float day = edge * sun_rim * RIM_SUN_MOST;
+	if (lit + day <= 0.0) {
+		return vec3(0.0);
+	}
+	vec3 shown = to_display(c);
+	shown = mix(shown, max(shown, mix(RIM_NOON, RIM_LOW, smoothstep(0.9, 2.2, length(sun.xy)))), day);
+	return to_canvas(shown + RIM_MOON * RIM_MOON_GLOW * lit * rim_dark(c)) - c;
 }
 
 // In fragment(), once rim_open is set and COLOR is final.
@@ -403,6 +410,16 @@ void light() {
 			vec3 ember = glass.r > glass.b * 1.25 ? mix(LAMP_EMBER, vec3(1.0), share) : vec3(1.0);
 			vec3 lit = own_land * flame * ember * min(shade, 1.3);
 			lit *= min(1.0, LAMP_MOST / max(max(lit.r, max(lit.g, lit.b)), 0.01));
+			if (flat_here > 1.5) {
+				// On open water its pool is faint, and the lamp itself lies on it.
+				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at)) : -1.0;
+				share *= WATER_POOL;
+				if (heat >= 0.0) {
+					// A flame's own inks, gold to ember; another light's own hue.
+					lit = glass.r > glass.b * 1.25 && glass.g > 0.45 ? INK_FLAME[int(heat * 3.99)] : pow(glass, vec3(mix(2.4, 0.8, heat))) * mix(0.6, 1.05, heat);
+					share = burn;
+				}
+			}
 			vec3 shown = mix(night_land, lit, share);
 			LIGHT = share > 0.0 ? vec4(lamp_added(to_canvas(shown) - to_canvas(night_land)) / share, share) : vec4(0.0);
 		}

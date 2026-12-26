@@ -17,6 +17,9 @@ signal lost
 const THREAT := 3.0 * 16
 const BITE_REACH := 16.0
 const BITE_EVERY := 1.2
+## The old mammoth under its packs, and its bar over them.
+const BEAST := {"sheet": "great/pack_mammoth", "family": FigureArt.FAMILY}
+const BAR := Vector2(-13, -61)
 
 var world: World
 var def: Dictionary
@@ -26,7 +29,6 @@ var hp := 0
 var max_hp := 0
 var done := false
 var sprite: AnimatedSprite2D
-var crate: Sprite2D
 var bar: ColorRect
 var bitten_at := {}
 ## The mammoth's walk (PIX-243): its slow, heavy steps by the ground it
@@ -41,23 +43,21 @@ func _ready() -> void:
 	position = route[0]
 	max_hp = int(def["hp"])
 	hp = max_hp
-	# The load rides behind the beast: one of the Frostgate's own crates.
-	crate = Sprite2D.new()
-	crate.texture = PunyProps.texture(PunyProps.CRATE)
-	crate.position = Vector2(0, -14)
-	add_child(crate)
-	var art := {"sheet": "mini/Mammoth.png", "family": "mini", "scale": 1.5}
 	sprite = AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(art)
-	sprite.scale = Vector2.ONE * 1.5
-	sprite.position = Vector2(0, PunyArt.lift(art) * 1.5)
+	sprite.sprite_frames = PunyArt.frames(BEAST)
+	sprite.position = Vector2(0, PunyArt.lift(BEAST))
 	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", "down"))
+	add_child(EnemyDrawing.ground_shadow(sprite, 1.0, sprite.position.y))
+	# It stands taller than the hero who walks behind it: it opens round them.
+	var material := Juice.fighter_material()
+	material.set_shader_parameter("stands", -sprite.position.y)
+	sprite.material = material
 	add_child(sprite)
-	gait = Gait.new(sprite, art, 1.5)
+	gait = Gait.new(sprite, BEAST)
 	var back := ColorRect.new()
 	back.color = Color(0.1, 0.06, 0.05, 0.8)
 	back.size = Vector2(26, 3)
-	back.position = Vector2(-13, -34)
+	back.position = BAR
 	add_child(back)
 	bar = ColorRect.new()
 	bar.color = Color("8fd16a")
@@ -108,8 +108,6 @@ func _physics_process(delta: float) -> void:
 	global_position += to.normalized() * step
 	_heading = Gait.steer(_heading, to)
 	gait.walk(_heading, step, delta)
-	# The crates trail behind the way it walks.
-	crate.position = -to.normalized() * 12 + Vector2(0, -4)
 
 
 ## Standing, facing down the pass.
@@ -137,7 +135,7 @@ func _hurt(amount: int) -> void:
 	hp = maxi(0, hp - amount)
 	bar.size.x = 26.0 * hp / max_hp
 	bar.color = Color("8fd16a") if hp > max_hp / 3 else Color("ff5a4a")
-	world.fx.float_number(amount, global_position + Vector2(0, -30), Color(1, 0.5, 0.4), false, self)
+	world.fx.float_number(amount, global_position + Vector2(0, BAR.y + 4.0), Color(1, 0.5, 0.4), false, self)
 	if hp == 0:
 		done = true
 		lost.emit()

@@ -732,6 +732,20 @@ func test_a_title_card_stands_clear_of_a_boss_as_it_falls() -> void:
 	assert_false(card.get_rect().intersects(body), "the card %s, the body %s" % [card.get_rect(), body])
 
 
+## Fafnyr lands under his own name: the card hid his first wind-up.
+func test_a_title_card_stands_clear_of_the_boss_on_the_bar() -> void:
+	var boss: Enemy = autofree(Enemy.new())
+	boss.world = world
+	boss.fighter = Bells.fafnyr()
+	world.add_child(boss)
+	boss.global_position = hud.get_viewport().get_canvas_transform().affine_inverse() * Vector2(640, Hud.CARD_TOP + 60)
+	boss.hunting = true
+	hud.boss_bar.follow(boss)
+	var card := hud.title_card("Fafnyr the Ashen", "He came for the lights. He found the village.")
+	var body := hud.to_screen(boss.drawing.figure())
+	assert_false(card.get_rect().intersects(body), "the card %s, the body %s" % [card.get_rect(), body])
+
+
 ## PIX-378: « Rect2 size is negative » at the start of fights. A message's
 ## plate not laid out yet (Messages.fit sets it to no size, and its wrapping
 ## words measure at no width, a letter a line) stood far over the top of the

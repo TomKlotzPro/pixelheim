@@ -14,63 +14,22 @@ extends MapLayer
 ## PunyTerrain.span_axis lays them); and a rope from each moored boat
 ## (Hamlet's `moored` pieces) to the pile beside it, or to a stake in the
 ## sand where it is drawn up on a shore. Pure but for the drawing: `lay`.
-## The piles, legs, bollard and stake are drawn here in code, in Shade's
-## woods (ART), and so are the shade and the ropes.
+## The piles, legs, bollards and stake are our own things (WorldArt); the
+## shade and the ropes are drawn here in code.
 
-## Its pieces, a pixel a letter in HamletArt's inks (Shade's woods, drawn
-## in code on purpose: he has no pile): a pile standing in the sea beside
-## the deck, its head lit from the top left, dark where it meets the water;
-## a leg under an end, his planks' own carried down into the water; a
-## bollard on the head, a stout post with a mooring line's turns round its
-## waist; a stake driven in the sand.
-const ART := {
-	"pile": [
-		".oo.",
-		"o65o",
-		"o54o",
-		"o43o",
-		"o43o",
-		"o32o",
-		"o21o",
-		".11.",
-	],
-	"leg": [
-		"o4o",
-		"o3o",
-		"o3o",
-		"o2o",
-		".1.",
-	],
-	"bollard": [
-		"..oooo..",
-		".o6665o.",
-		".o5544o.",
-		"..o54o..",
-		".oBbBbo.",
-		".obBbBo.",
-		"..o43o..",
-		"..o32o..",
-		".oo32oo.",
-		"..oooo..",
-	],
-	"stake": [
-		".o.",
-		"o5o",
-		"o4o",
-		"o3o",
-		"o2o",
-		".o.",
-	],
-}
-## Where a pile stands in the cell beside the deck: its top row, and how
-## wide and tall it is drawn (ART's "pile"). Its foot, the first
+## Where a pile stands in the cell beside the deck: its top row there (it
+## rises over it), and what it takes of the water. Its foot, the first
 ## row of water under it, is where reflections.gdshader mirrors it
 ## (PILE_FOOT there: PILE_AT + PILE_SIZE.y).
 const PILE_AT := 4
-const PILE_SIZE := Vector2i(4, 8)
-## Where the legs under an end stand across its cell (ART's "leg", LEG_FOOT
-## rows of it in the water: reflections.gdshader's).
-const LEGS_AT: Array[int] = [2, 10]
+const PILE_SIZE := Vector2i(6, 8)
+## The piles' pictures, dealt by where each stands; how far up one its rope
+## is made fast.
+const PILES := ["pile_1", "pile_2", "pile_3"]
+const PILE_ROPE := 13
+## Where the leg under an end stands: its foot's place in the cell
+## (reflections.gdshader's LEG_FOOT).
+const LEG_AT := Vector2i(8, 5)
 ## The deck's shade on the water: how far it reaches east of the deck and
 ## south of an end, in pixels, its tone, and how dark it is by the deck.
 const SHADE_REACH := Vector2i(8, 5)
@@ -79,30 +38,30 @@ const SHADE_DEPTH := 0.42
 ## Where a run of shade begins (no shade on the cell before it), it comes
 ## in over this many pixels: no ruled corner on the water.
 const SHADE_EASE := 5.0
-## Where a bollard stands on its cell of the head, from the cell's top left.
-const BOLLARD_AT := Vector2(4, 1)
-## Where a rope is made fast on a boat, from its hull's top left: at its
-## stern (west) and its bow (east), HamletArt's "boat".
-const CLEATS: Array[Vector2i] = [Vector2i(6, 6), Vector2i(25, 6)]
+## Where a bollard's foot is on its cell of the head; the second has company.
+const BOLLARD_AT := Vector2(8, 12)
+const BOLLARDS := ["bollard", "bollard_gull"]
 ## How far from a boat with no pier beside it its stake may stand, in
-## cells, and where in its cell, from the cell's top left (toward the boat).
+## cells, and where in its cell its foot is (toward the boat); how far up it
+## its rope is tied.
 const STAKE_REACH := 3
-const STAKE_AT := Vector2i(11, 5)
+const STAKE_AT := Vector2i(12, 12)
+const STAKE_ROPE := 7
 ## A rope's inks (HamletArt's): its pale hemp, and every third pixel its
 ## twist (his wood's tones were lost on a hull).
 const ROPE := ["B", "b"]
 
-static var _textures := {}
 static var _shades := {}
 static var _ropes := {}
 
 
 ## What stands at `map`'s piers: {"piles": [their top-left pixels], "legs":
-## [the same], "shade": [the cells of water east of the deck], "under":
+## [their feet], "shade": [the cells of water east of the deck], "under":
 ## [the cells of water south of an end], "bollards": [cells], "ropes":
-## [{"from", "to": pixels, "stake": the stake's top-left pixel, if any}]}.
+## [{"from", "to": pixels, "stake": the stake's foot, if any}]}.
 ## `moored`: the boats afloat there, each {"cell", "wide", "at": its hull's
-## top-left pixel} (boats_of).
+## top-left pixel, "cleats": where a rope is made fast on it, from there: at
+## its stern (west) and its bow (east)} (boats_of).
 static func lay(map: MapData, moored: Array[Dictionary] = []) -> Dictionary:
 	var piles: Array[Vector2i] = []
 	var legs: Array[Vector2i] = []
@@ -124,19 +83,20 @@ static func lay(map: MapData, moored: Array[Dictionary] = []) -> Dictionary:
 			shade.append(cell + Vector2i.RIGHT)
 		if _open(grid, cell + Vector2i.DOWN):
 			under.append(cell + Vector2i.DOWN)
-			for x: int in LEGS_AT:
-				legs.append((cell + Vector2i.DOWN) * TILE + Vector2i(x, 0))
+			legs.append((cell + Vector2i.DOWN) * TILE + LEG_AT)
 		# Its head's two ends: where its planks run across, at the end of a run.
 		if PunyTerrain.span_axis(grid, cell) == Vector2i.RIGHT and west != east:
 			bollards.append(cell)
 	for boat: Dictionary in moored:
 		var cell: Vector2i = boat["cell"]
 		var hull: Vector2i = boat["at"]
+		var cleats: Array[Vector2i] = boat["cleats"]
+		var tied := Vector2i(PILE_SIZE.x / 2, PILE_SIZE.y - PILE_ROPE)
 		var last := cell + Vector2i(int(boat["wide"]) - 1, 0)
 		if on_sea(grid, cell + Vector2i.LEFT):
-			ropes.append({"from": pile_at(cell + Vector2i.LEFT, 1) + Vector2i(1, 1), "to": hull + CLEATS[0]})
+			ropes.append({"from": pile_at(cell + Vector2i.LEFT, 1) + tied, "to": hull + cleats[0]})
 		elif on_sea(grid, last + Vector2i.RIGHT):
-			ropes.append({"from": pile_at(last + Vector2i.RIGHT, -1) + Vector2i(2, 1), "to": hull + CLEATS[1]})
+			ropes.append({"from": pile_at(last + Vector2i.RIGHT, -1) + tied, "to": hull + cleats[1]})
 		else:
 			# Drawn up on a shore: a stake in the nearest dry ground, west then east.
 			for side in 2:
@@ -146,8 +106,8 @@ static func lay(map: MapData, moored: Array[Dictionary] = []) -> Dictionary:
 				for reach in range(1, STAKE_REACH + 1):
 					var ground := from + step * reach
 					if map.is_walkable(ground) and not PunyTerrain.is_wet(map.tile_at(ground)) and not map.portals.has(ground):
-						var stake := ground * TILE + (STAKE_AT if side == 0 else Vector2i(TILE - STAKE_AT.x - String(ART["stake"][0]).length(), STAKE_AT.y))
-						ropes.append({"from": stake + Vector2i(1, 1), "to": hull + CLEATS[side], "stake": stake})
+						var stake := ground * TILE + (STAKE_AT if side == 0 else Vector2i(TILE - STAKE_AT.x, STAKE_AT.y))
+						ropes.append({"from": stake - Vector2i(0, STAKE_ROPE), "to": hull + cleats[side], "stake": stake})
 						found = true
 						break
 				if found:
@@ -177,12 +137,20 @@ static func _open(grid: Dictionary, cell: Vector2i) -> bool:
 static func boats_of(view: MapView) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for piece: Dictionary in view.hamlet.get("pieces", []):
-		if piece["kind"] != "moored":
+		# The ship and the buoy ride at anchor (HouseArt), tied to no deck.
+		if piece["kind"] != "moored" or HouseArt.family_of(piece["art"]) != "":
 			continue
-		var cell: Vector2i = piece["cell"]
-		var wide := HamletArt.cells_wide(String(piece["art"]))
-		out.append({"cell": cell, "wide": wide, "at": cell * TILE + Vector2i(SettlementsLayer.mooring(view.data.grid, cell, wide), TILE - HamletArt.size(String(piece["art"])).y - 1 + HamletArt.AFLOAT_SINK)})
+		out.append(boat_at(view.data.grid, piece["art"], piece["cell"]))
 	return out
+
+
+## The boat `art` afloat at `cell`, as `lay` asks for it.
+static func boat_at(grid: Dictionary, art: String, cell: Vector2i) -> Dictionary:
+	var wide := HamletArt.cells_wide(art)
+	var cleats: Array[Vector2i] = []
+	for at: Array in WorldArt.about("things", art)["cleats"]:
+		cleats.append(Vector2i(int(at[0]), int(at[1])))
+	return {"cell": cell, "wide": wide, "cleats": cleats, "at": cell * TILE + Vector2i(HamletArt.corner(art)) + Vector2i(SettlementsLayer.mooring(grid, cell, wide), HamletArt.AFLOAT_SINK)}
 
 
 # --- The layer ------------------------------------------------------------------
@@ -214,18 +182,16 @@ func build(view: MapView, slices: Slicer) -> void:
 				var shade := _flat(view, shade_texture(part[1], part[2], begins), cell * TILE)
 				view.day_glows.append(shade)
 		for at: Vector2i in laid["piles"]:
-			_flat(view, texture("pile"), at)
+			_post(view, PILES[absi(hash(at)) % PILES.size()], at + Vector2i(PILE_SIZE.x / 2, PILE_SIZE.y))
 		for at: Vector2i in laid["legs"]:
-			_flat(view, texture("leg"), at)
+			_post(view, "leg", at)
 		for cell: Vector2i in laid["bollards"]:
-			var bollard := Sprite2D.new()
-			bollard.centered = false
-			bollard.texture = texture("bollard")
-			stand_on(view, bollard, cell, BOLLARD_AT)
+			var root := stand_on(view, Node2D.new(), cell, Vector2.ZERO)
+			PropsLayer.stand_thing(root, BOLLARDS[laid["bollards"].find(cell) % BOLLARDS.size()], BOLLARD_AT - Vector2(0, TILE))
 			block(view, cell)
 		for rope: Dictionary in laid["ropes"]:
 			if rope.has("stake"):
-				_flat(view, texture("stake"), rope["stake"])
+				_post(view, "stake", rope["stake"])
 			var from: Vector2i = rope["from"]
 			var to: Vector2i = rope["to"]
 			var line := Sprite2D.new()
@@ -241,18 +207,9 @@ func build(view: MapView, slices: Slicer) -> void:
 			view.actors.add_child(root))
 
 
-## Piece `name` (ART) as a texture, drawn once a session.
-static func texture(name: String) -> Texture2D:
-	if not _textures.has(name):
-		var rows: Array = ART[name]
-		var image := Image.create(String(rows[0]).length(), rows.size(), false, Image.FORMAT_RGBA8)
-		for y in rows.size():
-			var row := String(rows[y])
-			for x in row.length():
-				if row[x] != ".":
-					image.set_pixel(x, y, HamletArt.INKS[row[x]])
-		_textures[name] = ImageTexture.create_from_image(image)
-	return _textures[name]
+## Our own `art` driven in the ground or the sea bed, its foot at pixel `at`.
+static func _post(view: MapView, art: String, at: Vector2i) -> void:
+	_flat(view, HamletArt.texture(art), at - Vector2i(WorldArt.foot("things", art)))
 
 
 ## `drawn` lying flat on the ground at pixel `at`.

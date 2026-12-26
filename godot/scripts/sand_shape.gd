@@ -101,7 +101,7 @@ func read_rows(from: int, to: int) -> void:
 	for row in range(from, mini(to, read_count())):
 		var first := row * _across
 		for col in _across:
-			_kinds[first + col] = KINDS.get(PunyTerrain.ground_of(RoadWear.ground_at(_look, _beyond, Vector2i(col - RING - 2, row - RING - 2))), ROCK)
+			_kinds[first + col] = KINDS.get(PunyTerrain.ground_of(RoadShape.ground_at(_look, _beyond, Vector2i(col - RING - 2, row - RING - 2))), ROCK)
 		for col in _across:
 			var by := 0
 			for x in range(maxi(col - 2, 0), mini(col + 3, _across)):

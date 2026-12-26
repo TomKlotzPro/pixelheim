@@ -3,9 +3,6 @@ Universal (public domain): free for any use, commercial or not, modification
 and redistribution allowed, no attribution required. The author states no
 generative AI was used.
 
-- characters/  "Free 16x16 Puny Character Sprites"   https://merchant-shade.itch.io/16x16-puny-characters
-- beasts/      "PunyMonsters" (same page)
-- mini/        "Free 16x16 Mini World Sprites"       https://merchant-shade.itch.io/16x16-mini-world-sprites
 - world/       "Free 16x16 Puny World Tileset"       https://merchant-shade.itch.io/16x16-puny-world
 - dungeon/     "Free 16x16 Puny Dungeon Tileset"     https://merchant-shade.itch.io/16x16-puny-dungeon
 - icons/       "Free 16x16 Weapon RPG Icons"         https://merchant-shade.itch.io/free-16x16-weapon-rpg-icons
@@ -14,23 +11,17 @@ generative AI was used.
                (armours, chests; its weapons.png renamed
                assorted-weapons.png)
 
-Files are unmodified copies, the Tiled tilesets (.tsx) included, except
-two looks made from his sheets by swapping colours (godot/tools/outfits.py,
-for worn gear): characters/Archer-Leather.png (the green archer in leather
-browns) and characters/Warrior-Wyrm.png (the warrior's helm in green dragon
-scale, gilded). Unmodified otherwise (their image
+Files are unmodified copies, the Tiled tilesets (.tsx) included (their image
 paths point one folder up, as in Shade's zips; Pixelheim reads only the wang
-and animation data). Pixelheim picks which sheet plays which role in
-scripts/puny_art.gd and lays the tilesets over its maps in
-scripts/puny_terrain.gd.
+and animation data). scripts/puny_terrain.gd lays the tilesets over the maps.
 
 Not in this repository, Shade's paid packs, licensed to Tom Klotz for use in
 commercial projects, modification allowed, no redistribution or resale.
 They live in the private TomKlotzPro/pixelheim-assets repository under
 retro-rpg/shade/, are fetched by scripts/fetch-private-art.sh (run it
 locally; a deploy key in CI) and git-ignored here:
-- medieval/  "16x16 Puny World Tileset Medieval Age": the town's houses
-  (scripts/puny_town.gd), their rooms (scripts/puny_interior.gd), the
+- medieval/  "16x16 Puny World Tileset Medieval Age": the town's
+  rampart and gatehouse (scripts/puny_town.gd, scripts/rampart.gd), the
   outdoor props (scripts/puny_props.gd) and shop signs.
 - shade/     the icons icons.json names from "16x16 Survival RPG Icons",
   "16x16 Armor RPG Icons", "16x16 Jewelry RPG Icons" and "16x16 RPG Puny

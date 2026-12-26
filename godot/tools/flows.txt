@@ -43,7 +43,7 @@ lamps-night | --map town --at 40,13 night | lamplight=posts ([1-9]\d*)/\1 panes 
 shadows-noon | --map town --at 40,13 noon | map=town shadows=standing [1-9]\d* houses \d+ sun 100 | town
 shadows-dusk | --map town --at 40,13 dusk | map=town shadows=standing [1-9]\d* houses \d+ sun [1-9]\d | town
 shadows-night | --map town --at 40,13 night | map=town shadows=standing [1-9]\d* houses \d+ sun 0 | town night
-shadows-wood | --map deepwood noon | map=deepwood shadows=standing [1-9]\d* houses 0 sun 100 | field
+shadows-wood | --map deepwood noon | map=deepwood shadows=standing [1-9]\d* houses [1-9]\d* sun 100 | field
 # The golden hours (PIX-526): dawn's mist over the town's river and the
 # Reach's grass (still with Reduce motion), none by day nor over the Ash;
 # at 19:30 the windows lighting one by one with every street lamp still
@@ -62,7 +62,7 @@ lamps-dusk | --map town --at 40,13 --hour 19:30 | lamplight=posts [1-9]\d*/[1-9]
 lamps-dark | --map town --at 40,13 --hour 20:30 | lamplight=posts ([1-9]\d*)/\1 panes \d+ flames 0 beams 0 | town night
 # At half past seven some street lamps burn already (one by one, PIX-574),
 # their pools with them; the night's shadows wait for the night.
-pools-dusk | --map town --town-tier 4 --at 40,24 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps [1-9]\d* feet [1-9]\d* walls [1-9]\d* | town night
+pools-dusk | --map town --town-tier 4 --at 40,27 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps [1-9]\d* feet [1-9]\d* walls [1-9]\d* | town night
 # Through the nearest door into one of its rooms (PIX-129).
 portal | --map town portal | map=town_.* | town travel
 # A shoulder over a door (PIX-434): two steps along the wall stop the hero
@@ -79,9 +79,7 @@ streets-hamlet | --map town --town-tier 1 --at 40,12 | map=town street=worn | to
 streets-village | --map town --town-tier 2 --at 40,12 | map=town street=gravel | town
 streets-town | --map town --town-tier 3 --at 40,12 | map=town street=cobbles | town
 streets-city | --map town --town-tier 4 --at 36,22 | map=town street=sandstone | town
-streets-fountain | --map town --town-tier 4 --at 39,24 | map=town street=basket | town
 streets-square-town | --map town --town-tier 3 --at 36,22 | map=town street=mossy | town
-streets-square-border | --map town --town-tier 3 --at 32,22 | map=town street=setts | town
 # The river's bank below the south street at every age (PIX-390): the hero
 # stands on the grass between the kerb and the water, unpaved, and no
 # street cell on the map has water at a side.
@@ -126,18 +124,18 @@ hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=
 log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
 # Pixelheim's yards and square by its age (PIX-382): what each household
-# keeps by its house, the square's rims, the City's bunting lit at night.
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line3,on4,stand31,wall10 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line7,on15,stand88,wall43 | town night
+# keeps by its house, the square's oak, the City's garlands lit at night.
+yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,on1,stand26 | town
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,hung2,line3,on1,stand68,wall1 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
 # Town; in the City the butcher's and the bookseller's stalls, the cart from
 # the coast by the stalls and the square worn only where its folk walk.
 lived-hamlet | --map town --town-tier 1 --at 49,25 | map=town lived=1:market1,street0,green0,worn0 | town
-lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market6,street0,green0,worn122 | town
-lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market12,street2,green5,worn188 | town
-lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market23,street3,green11,worn258 | town night
+lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market1,street0,green0,worn122 | town
+lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market3,street2,green5,worn188 | town
+lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market4,street3,green9,worn264 | town night
 # Pixelheim grows with each age (PIX-382 step 3): every age stands more
 # houses than the one before (the Town and the City stood the same 13
 # before): the Ashes' hall alone, the
@@ -149,13 +147,6 @@ houses-hamlet | --map town --town-tier 1 | map=town houses=1:10 | town
 houses-village | --map town --town-tier 2 --at 76,10 | map=town cell=\(76, 10\) houses=2:12 | town
 houses-town | --map town --town-tier 3 --at 57,26 | map=town cell=\(57, 26\) houses=3:15 | town
 houses-city | --map town --town-tier 4 --at 76,37 | map=town cell=\(76, 37\) houses=4:17 | town
-# House fronts of their own (PIX-525): the Ashes' hall alone in the fort's
-# stone, from the Hamlet on no two neighbours alike (timber plain, crossed or
-# in diamonds, planks light and dark, the hall and the forge in stone), ivy
-# up the older walls from the Village, more each age.
-fronts-ashes | --map town --town-tier 0 | map=town fronts=0:fronts1,ivy0 | town
-fronts-village | --map town --town-tier 2 | map=town fronts=2:fronts7,ivy3 | town
-fronts-city-night | --map town --town-tier 4 night | map=town fronts=4:fronts7,ivy16 | town night
 # Out of the village through its gate and back in (PIX-248: one rampart,
 # the gate three wide between its towers): up the gate road, through the
 # middle of the gate and through its side, onto the road just past the gate
@@ -227,7 +218,7 @@ inn-day | --map town_inn | lamplight=posts 0/0 panes 0 flames 0 beams \d+ | room
 inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 0 | rooms night
 # Every room entered (PIX-318): each drawn from the Medieval Age, walls and
 # a floor, the stair down in the keep and the observatory.
-rooms | --map observatory rooms | map=observatory rooms=paid walled 9/9 stairs keep,observatory | rooms
+rooms | --map observatory rooms | map=observatory rooms=furnished 9/9 stairs keep,observatory | rooms
 # E at a cauldron or a forge opens its counter on the craft tab (PIX-234).
 station | --map town_alchemist station | open=shop_screen tab=Craft | rooms trade screen
 forge | --map town_smith station | open=shop_screen tab=Craft | rooms trade screen
@@ -769,12 +760,12 @@ fright | --map overworld --at 59,34 --zoom play --level 20 --wait 3 | map=overwo
 field-day | --map overworld --at 67,46 | map=overworld cell=\(67, 46\) packs=slime,goblin,wolf | field
 field-night | --map overworld --at 67,46 night | map=overworld cell=\(67, 46\) packs=slime,goblin:asleep,wolf,wolf,skeleton | field night
 # The field's decor (PIX-304: from One Land, v0.219, no map grew any): the
-# Deepwood's forest, Pixelheim's woods and its fields of wheat (some 660
-# with the wheat, at every age; 530 without), and the Deepwood drawn beside
+# Deepwood's forest, Pixelheim's woods and its fields of wheat (some 360
+# with the wheat, at every age; 230 without), and the Deepwood drawn beside
 # the Reach, a few rows a frame, then walked into over the line.
-decor-wood | --map deepwood --at 44,10 | map=deepwood decor=1[0-9]{3} | field
-decor-wheat | --map town --at 76,25 | map=town decor=6[0-9]{2} | town field
-decor-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless decor=1[0-9]{3} | field travel
+decor-wood | --map deepwood --at 44,10 | map=deepwood decor=5[0-9]{2} | field
+decor-wheat | --map town --at 76,25 | map=town decor=3[0-9]{2} | town field
+decor-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless decor=5[0-9]{2} | field travel
 # Open ground (PIX-305): the small things in the grass, the snow and the
 # mire (detail=), and how the region's tone takes the hero's cell (tone=):
 # the Reach's meadow untoned, the Ash whole and its road through it left
@@ -782,16 +773,16 @@ decor-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwo
 # toned over its dirt alone, the mire's murk and puddles, the Frostgate's
 # snow; and the small things of the Deepwood drawn beside the Reach, a few
 # rows a frame, then walked into over the line.
-ground-meadow | --map overworld --at 70,40 | map=overworld detail=2[0-9]{2} tone=none | field
+ground-meadow | --map overworld --at 70,40 | map=overworld detail=1[0-9]{2} tone=none | field
 ground-ash | --map overworld --at 30,15 | map=overworld cell=\(30, 15\) tone=tone | field
 ground-road | --map overworld --at 30,11 | map=overworld cell=\(30, 11\) tone=none | field
 ground-fringe | --map overworld --at 69,9 | map=overworld cell=\(69, 9\) tone=fringe | field
 ground-mire | --map mirefen --at 30,20 | map=mirefen detail=2[0-9]{2} tone=mire | field
 # A marsh patch on the Reach (PIX-571): the mire's tone on its cells, and
 # reeds standing thick in it (the Reach's small things, a few more).
-ground-fen | --map overworld --at 8,36 | map=overworld cell=\(8, 36\) detail=2[0-9]{2} tone=mire | field
-ground-snow | --map frostgate --at 14,40 | map=frostgate detail=1[0-9]{2} tone=tone | field
-ground-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless detail=[4-9][0-9] | field travel
+ground-fen | --map overworld --at 8,36 | map=overworld cell=\(8, 36\) detail=1[0-9]{2} tone=mire | field
+ground-snow | --map frostgate --at 14,40 | map=frostgate detail=[5-9][0-9] tone=tone | field
+ground-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless detail=[1-9][0-9]* | field travel
 # Ice drawn frozen wherever it lies (PIX-398, frozen=): the Frostgate's lake
 # by the ground's own shader over the snow, every cell of it, with its few
 # cold lights for the night, the hero walking out onto it from the shore;
@@ -812,9 +803,9 @@ snow-line-past | --map overworld --at 68,9 | map=overworld cell=\(68, 9\) tone=n
 # cells, by its south line, stay green as the Mirefen's rock across it does;
 # PIX-661: bent round the ridge there, eighteen. PIX-691: no fire went under
 # the Frostgate's snow, so the Reach burns 90 rock cells fewer (852 to 762).
-ground-scorched | --map overworld --at 18,22 | map=overworld scorch=burnt7[0-9]{2},snags[2-4][0-9]{2},cinders[1-9][0-9]+,rails0,spoil0,standing0 | field
-ground-road-ash | --map mountain_road --at 17,8 | map=mountain_road scorch=burnt0,snags0,cinders[1-9][0-9]*,rails0,spoil0,standing0 tone=tone | field
-mines-worked | --map blackiron --at 20,16 | map=blackiron scorch=burnt545,snags1[0-9]{2},cinders[1-9][0-9]+,rails57,spoil[1-9][0-9]*,standing21 | field
+ground-scorched | --map overworld --at 18,22 | map=overworld scorch=burnt7[0-9]{2},snags[2-4][0-9]{2},cinders[1-9][0-9]+,rails0,standing0 | field
+ground-road-ash | --map mountain_road --at 17,8 | map=mountain_road scorch=burnt0,snags0,cinders[1-9][0-9]*,rails0,standing0 tone=tone | field
+mines-worked | --map blackiron --at 20,16 | map=blackiron scorch=burnt545,snags[12][0-9]{2},cinders[1-9][0-9]+,rails57,standing12 | field
 # Night falling while the hero watches the goblins' camp: nothing changes
 # on the screen - the goblins stay up, the wolves whose home is in view
 # wait - and the dead come out off it. From a few steps west of the camp
@@ -999,22 +990,23 @@ mouth-seacave | --map saltmere --at 6,25 | map=saltmere entrance=sea_cave | trav
 mouth-gate | --map overworld --at 48,9 | map=overworld entrance=mountain_gate | travel story
 mouth-road | --map mountain_road --at 13,5 | map=mountain_road entrance=mountain_gate,vault_door | travel story
 # Each settlement beyond Pixelheim dressed as its own (PIX-313) and Morvax's
-# smithy (PIX-312): Saltmere's boats, nets, creels, stall and washing line,
-# Greyhold's beds, Blackiron's ore, coal, cart and lanterns, the forge's
-# stack and the fire under its door.
-hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,on1,stand8,wall6 | travel field
-# The fort keeps clear of its camps' stashes (PIX-554): one
-# of its standing pieces (two once the garrison holds it) finds no room.
-hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand14,wall7 | travel field
-hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:glow1,roof1,stand7,wall2 | travel field
-hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand5,wall3 | travel field
-hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy:glow1,roof1 | travel field story
+# smithy (PIX-312): Saltmere's boats, ship, nets, creels, stall and washing
+# line, Greyhold's beds and mess tent, Blackiron's ore, slag and cart, the
+# Frostgate's sledge, cairns and furs; their houses' lanterns,
+# stacks and fires are in their pictures (HouseArt).
+hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored5,stand10,wall3 | travel field
+# The fort keeps clear of its camps' stashes (PIX-554), and every one of its
+# pieces finds its room.
+hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand20,wall3 | travel field
+hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:stand8 | travel field
+hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand9 | travel field
+hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy: | travel field story
 # Saltmere, Blackiron and the Frostgate lived in (PIX-400): three houses
-# each, no two alike, a lamp by every door (a fire under the forge's), and
+# each, no two alike, a lamp by the doors (the hermit's hut has none), and
 # Saltmere's quay lamps lit once its road has carried seven pieces.
 homes-coast | --map saltmere --at 31,15 | map=saltmere homes=3:looks3:lamps3 | travel field
 homes-mines | --map blackiron --at 25,18 | map=blackiron homes=3:looks3:lamps3 | travel field
-homes-frost | --map frostgate --at 14,39 | map=frostgate homes=3:looks3:lamps3 | travel field
+homes-frost | --map frostgate --at 14,39 | map=frostgate homes=3:looks3:lamps2 | travel field
 homes-coast-grown | --map saltmere --routes saltmere:7 --at 33,17 night | map=saltmere homes=3:looks3:lamps5 hub=saltmere:3:.* | travel field night
 # The hubs grow as their post roads fill (PIX-324): three pieces carried
 # and Saltmere's lighthouse stands mended on the point; seven, and it's lit
@@ -1022,13 +1014,13 @@ homes-coast-grown | --map saltmere --routes saltmere:7 --at 33,17 night | map=sa
 # the miners' camp, Mabel's tent become a market, Gunnar's lodge with its
 # fire lit at night; and a piece handed over at Saltmere that makes it grow
 # redraws it round the hero.
-hub-lighthouse | --map saltmere --routes saltmere:3 --at 34,27 | map=saltmere hub=saltmere:1:keg\+box\+lighthouse_dark | travel field
-hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:keg\+box\+lighthouse\+fish_rack\+fish_rack\+lamp_post\+lamp_post | travel field night
+hub-lighthouse | --map saltmere --routes saltmere:3 --at 34,27 | map=saltmere hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel field
+hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:barrel\+crate\+lighthouse_lit\+fish_rack\+fish_rack\+lamp_post\+lamp_post | travel field night
 hub-tour | --map saltmere --routes saltmere:7 hubtour --wait 1.6 | open=reveal_screen tour=.*Saltmere.* | travel story
-hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:cart\+keg\+box\+ore\+ore_stall\+lamp_post | travel field
-hub-market | --map greyhold --routes greyhold:7 --at 18,29 | map=greyhold hub=greyhold:3:mabel\+market_stall\+market_stall_blue | travel field
-hub-lodge | --map frostgate --routes frostgate:7 --at 37,40 night | map=frostgate hub=frostgate:3:woodpile_snow\+lodge\+sledge_wood\+lamp_post | travel field night
-hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:keg\+box\+lighthouse_dark | travel story quest
+hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:ore_cart\+barrel\+crate\+ore_heap\+stall_ore\+lamp_post | travel field
+hub-market | --map greyhold --routes greyhold:7 --at 18,29 | map=greyhold hub=greyhold:3:mabel\+stall_bread\+stall_greens | travel field
+hub-lodge | --map frostgate --routes frostgate:7 --at 37,40 night | map=frostgate hub=frostgate:3:woodpile_snow\+lodge_up\+sledge\+lamp_post | travel field night
+hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel story quest
 mouth-ice | --map observatory --at 12,8 | map=observatory entrance=ice_stair | rooms
 # The roads beyond the village (PIX-307): the Reach's road south of the
 # river rutted, Greyhold's courtyard laid as the Town's square is (PIX-593:
@@ -1049,9 +1041,9 @@ fort-gate | --map greyhold --at 37,28 --walk u,u,u,u,u | map=greyhold cell=\(37,
 # turncoats' red on the keep until Ulla's The Turncoats is handed in and
 # the fort's teal after, the racks and dummies whole (tops), its paths worn
 # into the flags, lamps at its gates and every window lit at night.
-fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red2,tops4,worn35 hamlet=fort:flat3,stand14,wall7 street=flags | travel field
-fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,tops6,worn35 hamlet=fort:flat3,stand18,wall9 | travel field story
-fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [06] flames 0 beams 0 | travel field night
+fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red3,arms7,worn35 hamlet=fort:flat3,stand20,wall3 street=flags | travel field
+fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,arms10,worn35 hamlet=fort:flat3,stand24,wall3 | travel field story
+fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [1-9]\d* flames 0 beams 0 | travel field night
 # The Blackiron shafts in three floors (PIX-255, PIX-253 step 5): down the
 # upper shafts' stair (it asks; going down keeps the dark) to the west
 # gallery, down past Pell's canary to the Black Seam, and back up (it
@@ -1111,7 +1103,7 @@ line-motion | --map overworld --at 94,33 seamless motion --fps 144 | map=deepwoo
 # numbers need a window): cpu= is ms median/95th percentile of the frames
 # from the Reach worked out ahead to the report, paced= the median in rounds
 # of a fixed piece of work timed between the frames (PIX-445). The overworld
-# at night (its 45 monsters out), the Deepwood (its 1427 pieces of decor) and
+# at night (its 45 monsters out), the Deepwood (its 530 pieces of decor) and
 # a walk over the line between them. Each held in paces, since CI's runners
 # are four or five kinds of machine up to 2.1 times apart in ms (cpu-night
 # 0.73 to 1.56 on one build) and the ms budgets failed the slowest with no
@@ -1163,11 +1155,11 @@ keep-up | --map cellars --at 4,28 --walk l --wait 0.4 | map=keep | travel rooms
 keep-down-and-up | --map keep --at 13,7 --walk u,u --keys s,e --then-walk d,l --wait 0.4 --lang en | map=keep card= toast= | travel rooms dungeon
 # Captain Hale's order book on his table, read once Maren's letter is
 # delivered: the Next line moves on to the Hollow Captain (PIX-255).
-order-book | --map keep --delivered letter_hale --at 8,6 --walk l --keys e,e,e --wait 0.3 | map=keep open=none next=shield | rooms story quest
+order-book | --map keep --delivered letter_hale --at 7,6 --walk u --keys e,e,e --wait 0.3 | map=keep open=none next=shield | rooms story quest
 # The order book drawn shut on Hale's table while its line says it's shut,
 # and open once the letter is delivered (PIX-348).
-order-book-shut | --map keep --at 8,6 --walk l --keys e --wait 0.3 | map=keep book=shut | rooms story
-order-book-open | --map keep --delivered letter_hale --at 8,6 --walk l | map=keep book=open | rooms story
+order-book-shut | --map keep --at 7,6 --walk u --keys e --wait 0.3 | map=keep book=shut | rooms story
+order-book-open | --map keep --delivered letter_hale --at 7,6 --walk u | map=keep book=open | rooms story
 # The Greyhold cellars in three floors (PIX-255): down the cells' stair
 # where the Hollow Captain used to stand (it asks; going down keeps the
 # dark) to the garrison's crypt, down past its stone knights to the
@@ -1354,10 +1346,10 @@ pool-sliver | --map seacave --at 7,24 --walk u | map=seacave cell=\(7, 23\) pool
 pool-room | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet | dungeon
 # PIX-614: heroes, bosses and slimes stood in the pools as on the floor:
 # they wade them, as the Mirefen's shallows.
-pool-wade | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet wade=1 | dungeon
+pool-wade | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet wade=2 | dungeon
 look-shafts | --map shafts_gallery | map=shafts_gallery dressed=mine:.*props\d+,rail\d+ | dungeon
 look-cellars | --map cellars_crypt | map=cellars_crypt dressed=crypt:bones\d+,.*niches\d+,webs\d+ | dungeon
-look-icecave | --map icecave | map=icecave dressed=ice | dungeon
+look-icecave | --map icecave | map=icecave dressed=ice:icicles\d+ | dungeon
 # The kings' urns and suits of armour where a cellar's barrels and pots
 # stood (PIX-582).
 look-vault | --map vault_3 | map=vault_3 dressed=vault:armour\d+,banners\d+,rugs\d+,urns\d+ | dungeon
@@ -1440,19 +1432,19 @@ ash-board-shut | --map town --prologue 9 --at 37,22 --keys w,e --wait 0.5 --lang
 ash-ledger-shut | --map town_hall --prologue 9 --at 12,5 --keys w,e --wait 0.5 --lang en | map=town_hall open=none plate=That can wait for morning\. Tonight, the village comes first\. | story night rooms
 # The hall is the night's hall too (PIX-516: it stood whole on the square,
 # windows warm, a feast laid inside for nobody; its door opens that night):
-# outside dark and scorched, inside the council table bare; with the dawn
-# whole again, and any night after lit and laid (in the Ashes, the age the
+# outside dark and scorched, inside its hearth and candles out; with the dawn
+# whole again, and any night after lit and kept (in the Ashes, the age the
 # dawn leaves); from the Reach its small self is dark and scorched too.
 ash-hall-far | --prologue 1 | map=overworld hall=scorched panes 0 | story night travel
 day-hall-far | --map overworld --town-tier 0 night | map=overworld hall=whole panes [1-9]\d* | story travel night
 ash-hall-dark | --map town --prologue 5 --at 40,22 | night=5 hall=scorched panes 0 | story night town
-ash-hall-bare | --map town --prologue 9 --at 40,21 --walk u,u,u | map=town_hall night=9 hall=bare | story night rooms
+ash-hall-bare | --map town --prologue 9 --at 40,21 --walk u,u,u | map=town_hall night=9 hall=cold | story night rooms
 # PIX-535: and its hearth and candles are out that night (they burnt on in
 # the empty hall); any other night they burn.
 ash-hall-fires-out | --map town_hall --prologue 9 | map=town_hall night=9 lamplight=posts 0/0 panes 0 flames 0 beams 0 | story night rooms
 dawn-hall-whole | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e,wait,esc --wait 2 | map=town open=none night=0 hall=whole panes 0 | story screen night town
-day-hall-lit | --map town --town-tier 0 --at 40,22 night | night=0 hall=whole panes 2 | story town night
-day-hall-laid | --map town_hall | map=town_hall night=0 hall=laid | story rooms
+day-hall-lit | --map town --town-tier 0 --at 40,22 night | night=0 hall=whole panes 6 | story town night
+day-hall-laid | --map town_hall | map=town_hall night=0 hall=kept | story rooms
 # On the night itself nobody but the survivors is about (PIX-510: E on the
 # banker by the road got her caravans), and a shut gate says the night's
 # line, not the story's after it (PIX-514: the bridge "burned on the Night
@@ -1470,9 +1462,9 @@ ash-music-over | --map town music | map=town night=0 music=town | story town
 motion | --map town motion --fps 144 | backsteps=[01] | motion
 # Turning in the walk (PIX-293): down then right holding both keys a moment,
 # up then left, down then right with no overlap, a diagonal let go of one
-# key, a stick wobbling near a diagonal's edge - every turn passes the way
-# between (no quarter turn in one frame) and nothing flickers. Headless.
-turning | --map town turning | jumps=0 turns=[1-6] | town
+# key, a stick wobbling near a diagonal's edge - nothing flickers (the hero
+# is drawn four ways, so a quarter turn is one frame). Headless.
+turning | --map town turning | turns=[1-6] | town
 # Hero creation's first night skipped with Tab while the name field has the keys (PIX-228).
 firstnight | create --keys tab | open=create_screen firstnight=skip | title story
 # The Night of Ash's hounds and embers (PIX-129).

@@ -1,68 +1,65 @@
 // Water inland (PIX-306): the rivers, the ponds, the Deepwood's lake and the
-// Mirefen's pools, held to the sea. Shade drew them one flat cyan with a
-// ruler-straight bank, so here they're drawn again from the water mask
-// (PunyTerrain.water_map): red where the water lies (a half on its cells'
-// edge, read smoothly), blue how far its bank is (deep down the middle),
-// alpha its code - its tone, whether it runs and which way, a bridge
-// standing in it - and on the land beside it the tone and the land's
-// ground.
+// Mirefen's pools, in the paintbox (paintbox.gdshaderinc), drawn from the
+// water mask (PunyTerrain.water_map): red where the water lies (a half on its
+// cells' edge, read smoothly), blue how far its bank is (deep down the
+// middle), alpha its code - its tone, whether it runs and which way, a bridge
+// standing in it - and on the land beside it the tone and the land's ground.
 //
-// The bank bends off the grid as a region's edge does: the mask is read
-// where a slow noise moves it, a few pixels either way, and the bank is
-// drawn on that line - Shade's dark bank earth, the water's dark edge and
-// its light lip - with the land's own tile where it draws back over what
-// Shade drew as water (and the grass he set between a road and it). The
-// water deepens from its banks in its tone's four colours, dithered into
-// each other in whole pixels of the art as the sea's depths are, its deep
-// channel wandering; a swell of light rolls over it and glints catch. Foam
-// laps a little way out from the bank (a river's in Shade's white water);
-// a river's streaks drift downstream, it heaps white at a bridge's piles
-// (Shade's legs, every PILE_EVERY pixels) and trails a wake past them, and
-// froths in its bends; on still water each post rings on its own beat
-// (PIX-532). Each region has its own water: clear in the Reach and the
-// village, dark teal in the Deepwood, murky olive in the Mirefen with lily
-// pads, duckweed and reeds, icy in the Frostgate.
+// The water is flat tones, lighter where it is shallow and darker down the
+// middle, that meet along level streaks; long level strokes of light lie on
+// it in families and slide with the current. It lies lower than the land, so
+// the bank north of it is seen from the front: turf hanging over its edge,
+// its earth, a line of wet stones at its foot and its own dark on the water
+// under it; the bank south of it is the tips of its grass, standing before
+// the water; a bank to the side is its earth, lit or not. Foam only where the
+// water meets a bridge's piles. Each region has its own: clear in the Reach
+// and the village, a tone darker in the Deepwood, green over black and still
+// in the Mirefen, with lily pads, duckweed, reeds and a bubble now and then,
+// icy in the Frostgate.
 //
-// Included by region_tint.gdshader after its BAYER, CELL, WHITE_WATER,
-// moonlit (foam catching the moon) and water_bank.gdshaderinc (where the
-// bank lies, which the reflections read too), reading its water_map,
-// map_origin, mask_origin and map_pixels. All of it in whole pixels of the
-// art, and only within a cell and a half of inland water (one read of the
-// mask everywhere else).
+// Included by region_tint.gdshader after its BAYER, CELL, moonlit (foam
+// catching the moon) and water_bank.gdshaderinc (where the bank lies, which
+// the reflections read too), reading its water_map, map_origin, mask_origin
+// and map_pixels. All of it in whole pixels of the art, and only within a
+// cell and a half of inland water (one read of the mask everywhere else).
+
+#include "res://shaders/paintbox.gdshaderinc"
 
 // What inland_water made of a pixel: nothing (no inland water near), the
-// bank (to be toned as the land is), the water (drawn, kept as it is), or
-// the land under where Shade's water was (its sheet's pixel to read in the
-// colour's red and green, then toned as the bank is).
+// bank (to be toned as the land is), the water (drawn, kept as it is), the
+// land under where Shade's water was (its sheet's pixel to read in the
+// colour's red and green, then toned as the bank is), or what floats or
+// stands in the water (kept as it is; no moon or lamp comes apart on it).
 const int INLAND_NONE = 0;
 const int INLAND_BANK = 1;
 const int INLAND_WATER = 2;
 const int INLAND_LAND = 3;
+const int INLAND_THING = 4;
 
 // How far past his water's cells Shade drew his water (about 4) and his
 // bank, which the land's own tile covers where the bank draws back.
 const float SHADE_BANK = 9.5;
+// How far below the turf the water lies, seen from the front, in pixels: a
+// river's bank, the marsh's low one, the ice's shelf.
+const float BANK_FACE = 6.0;
+const float MIRE_FACE = 3.0;
+const float ICE_FACE = 4.0;
+// How far the bank darkens the water under it, at the most.
+const float BANK_SHADE = 5.0;
 // The mask's blue (cells from the bank / 3) where the water starts to
-// deepen, and over how much more it reaches its deepest; how far its deep
-// channel wanders off the cells, in pixels, and over how many; where each
-// colour gives way to the next, and how wide their dither.
+// deepen, and over how much more it reaches its deepest.
 const float DEPTH_FROM = 0.17;
 const float DEPTH_OVER = 0.5;
-const float DEPTH_WANDER = 11.0;
-const float DEPTH_BENDS = 44.0;
-const float BAND_AT[3] = float[3](0.16, 0.42, 0.72);
-const float BAND_DITHER = 0.07;
-// The foam's line, this many pixels out from the bank, lapping in and out.
-const float LAP_OUT = 2.5;
-const float LAP_SWING = 1.2;
-// A river's streaks: lanes this many pixels apart, drifting this fast
-// (pixels a second) downstream, a dash every so many pixels.
-const float STREAK_LANE = 5.0;
+// How far its deep channel wanders off the cells, in pixels, and over how
+// many.
+const float DEPTH_WANDER = 13.0;
+const float DEPTH_BENDS = 40.0;
+// How wide a bank to the side shows its earth, in pixels.
+const float BANK_SIDE = 3.0;
+// How fast a river's tones slide, and its strokes of light over them (pixels
+// a second); how far apart the strokes lie, across and down.
+const float DRIFT_SPEED = 4.0;
 const float STREAK_SPEED = 9.0;
-const float STREAK_EVERY = 26.0;
-// Shade's river rim (overworld tiles 270-281): the body of a heap at a
-// pile, a wake, a bend's froth (PIX-532).
-const vec3 RIVER_LIP = vec3(0.506, 0.898, 0.937);
 // A bridge's piles stand every PILE_EVERY pixels, as Shade's legs under his
 // planks (875-877), the heap at each swelling to about PILE_R and sinking
 // to nothing, each its own size, beat, pace and quiet spells (all alike, a
@@ -88,84 +85,20 @@ const float RIPPLE = 3.5;
 // length alone, its rows all went within a quarter of a second.
 const float QUIET_EASE = 0.25;
 const float WAKE_EASE = 0.36;
-// A river's lap is white only where it is a line, the bank's distance
-// growing LAP_LINE a pixel or more (a straight bank's grows 1), read from
-// the art's pixels beside (fwidth read it across the screen's: a hairline
-// on the art pixel's edge): where it flattens (a convex corner) the band
-// spread into a white triangle, so there it thins to his rim's colour by
-// how steep it still is.
-const float LAP_LINE = 0.6;
-// A running river froths in a bend: within BEND_FROTH of the corner its
-// banks turn round (fading out inside the cell), out to BEND_BANK past the
-// lap's line.
-const float BEND_FROTH = 13.0;
-const float BEND_BANK = 3.0;
 
-// Each tone's water from its shallows to its deep (sRGB).
-const vec3 CLEAR_WATER[4] = vec3[4](
-	vec3(0.17, 0.75, 0.73), vec3(0.08, 0.67, 0.72), vec3(0.016, 0.61, 0.70), vec3(0.012, 0.51, 0.65));
-const vec3 MIRE_WATER[4] = vec3[4](
-	vec3(0.37, 0.39, 0.24), vec3(0.29, 0.32, 0.2), vec3(0.22, 0.26, 0.17), vec3(0.16, 0.2, 0.14));
-// The mire's shallows (PIX-548, TONE_SHALLOWS): ankle-deep, so lighter and
-// muddier than any band of its pools, the mud under it showing through in
-// patches and a darker silt in others; reed tufts stand all over it, where
-// a pool's keep to its banks, and no lily pad floats on it.
-const vec3 SHALLOWS_WATER = vec3(0.42, 0.47, 0.33);
-const vec3 SHALLOWS_MUD = vec3(0.52, 0.46, 0.3);
-const vec3 SHALLOWS_SILT = vec3(0.34, 0.39, 0.26);
-const vec3 SHALLOWS_GLINT = vec3(0.62, 0.68, 0.5);
-const vec3 DEEP_WATER[4] = vec3[4](
-	vec3(0.15, 0.58, 0.55), vec3(0.09, 0.47, 0.48), vec3(0.055, 0.37, 0.42), vec3(0.035, 0.28, 0.35));
-const vec3 ICE_WATER[4] = vec3[4](
-	vec3(0.42, 0.64, 0.78), vec3(0.3, 0.52, 0.7), vec3(0.2, 0.4, 0.6), vec3(0.13, 0.3, 0.5));
-
-vec3 water_colour(int tone, int band) {
+// A water's ink, 0 its deepest to 5 a stroke of light, by its region's tone:
+// the Deepwood's is the clear one a tone down, its lights kept.
+vec3 water_ink(int tone, int ink) {
 	if (tone == TONE_MIRE) {
-		return MIRE_WATER[band];
-	} else if (tone == TONE_DEEP) {
-		return DEEP_WATER[band];
+		return INK_FEN[ink];
 	} else if (tone == TONE_ICE) {
-		return ICE_WATER[band];
+		return INK_ICE[ink];
 	}
-	return CLEAR_WATER[band];
+	return INK_WATER[tone == TONE_DEEP && ink > 0 ? ink - 1 : ink];
 }
 
-// The light lip at the water's edge, its foam, and the dark wet line under
-// the bank, by tone.
-vec3 water_lip(int tone) {
-	if (tone == TONE_MIRE) {
-		return vec3(0.56, 0.6, 0.38);
-	} else if (tone == TONE_DEEP) {
-		return vec3(0.33, 0.7, 0.66);
-	} else if (tone == TONE_ICE) {
-		return vec3(0.9, 0.97, 1.0);
-	}
-	return vec3(0.11, 0.8, 0.8);
-}
-
-vec3 water_foam(int tone) {
-	if (tone == TONE_MIRE) {
-		return vec3(0.66, 0.7, 0.5);
-	} else if (tone == TONE_DEEP) {
-		return vec3(0.6, 0.85, 0.82);
-	}
-	return vec3(0.86, 0.98, 0.95);
-}
-
-vec3 water_wet(int tone) {
-	if (tone == TONE_MIRE) {
-		return vec3(0.2, 0.22, 0.14);
-	} else if (tone == TONE_DEEP) {
-		return vec3(0.04, 0.3, 0.32);
-	} else if (tone == TONE_ICE) {
-		return vec3(0.55, 0.72, 0.8);
-	}
-	return vec3(0.055, 0.5, 0.55);
-}
-
-// The bank's rim: Shade's dark bank earth; in the cold, shelf ice.
-vec3 bank_rim(int tone) {
-	return tone == TONE_ICE ? vec3(0.78, 0.88, 0.94) : vec3(0.36, 0.38, 0.22);
+float bank_face(int tone) {
+	return tone == TONE_MIRE ? MIRE_FACE : (tone == TONE_ICE ? ICE_FACE : BANK_FACE);
 }
 
 // Shade's full tiles of the land a bank may stand on (PunyTerrain
@@ -174,11 +107,6 @@ const int GRASS_TILES[9] = int[9](0, 1, 2, 27, 28, 29, 54, 55, 56);
 const int DIRT_TILE = 38;
 const int SAND_TILE = 50;
 const float SHEET_COLUMNS = 27.0;
-
-float bayer_at(vec2 px) {
-	ivec2 b = ivec2(mod(px, 4.0));
-	return (BAYER[b.y * 4 + b.x] + 0.5) / 16.0;
-}
 
 // The land by the bank where it bends back over what Shade drew as water:
 // his own tile of that land's ground (marked on the land's cells by the
@@ -225,48 +153,30 @@ vec2 bank_land(vec2 local_px, vec2 map_px, vec2 sheet_pixel, int fallback, vec2 
 	return origin + in_tile + 0.5;
 }
 
-// How many pixels the mire's bank lies from `at` (mask pixels) into the
-// water, read where the bank's bend moves it: below 0 on the land side.
-// Only the mire's lily pads and reeds ask, so it reads the mire's soft bank
-// (`tone`: the mire's or its shallows', whose bank lies nearer their edge).
-float bank_depth(vec2 at, vec2 bend, int tone) {
-	return (water_red(at + bend, MIRE_SOFT) - 0.5) * CELL - bank_lie(tone);
-}
+#include "res://shaders/water_ink.gdshaderinc"
 
-// A lily pad on still water, if one floats over `px` (plane pixels): its
-// colour, alpha 1; alpha 0 if none. One may float in each patch of 17 by
-// 14 pixels, well out from the bank, a notch cut in it, some flowering.
-vec4 lily_pad(vec2 px, vec2 local_px, vec2 bend) {
-	vec2 patch_size = vec2(17.0, 14.0);
-	vec2 patch = floor(px / patch_size);
-	if (hash(patch + 7.3) < 0.72) {
+// A lily pad on the water, if one floats over `px` (plane pixels): its
+// colour, alpha 1; alpha 0 if none. They float in a few close families,
+// `most` of a family's places taken, one in a place of 12 by 8 pixels, every
+// other row of places half a place over, a notch cut in each, some in flower.
+vec4 lily_pad(vec2 px, float in_water, float most) {
+	float shift = mod(floor(px.y / 8.0), 2.0) * 6.0;
+	vec2 place = floor((px + vec2(shift, 0.0)) / vec2(12.0, 8.0));
+	if (hash(place + 7.3) > most || value_noise(place / vec2(4.3, 5.1) + 61.7) < 0.7) {
 		return vec4(0.0);
 	}
-	vec2 centre = patch * patch_size + vec2(5.0) + floor(vec2(hash(patch + 1.9), hash(patch + 4.4)) * (patch_size - 10.0)) + 0.5;
-	float radius = hash(patch + 2.6) > 0.5 ? 4.0 : 3.0;
-	vec2 d = px - centre;
-	if (dot(d / vec2(radius + 0.5, radius - 0.2), d / vec2(radius + 0.5, radius - 0.2)) > 1.0) {
+	vec2 centre = place * vec2(12.0, 8.0) - vec2(shift, 0.0) + vec2(4.0, 2.0) + floor(vec2(hash(place + 1.9), hash(place + 4.4)) * vec2(4.99, 3.99));
+	vec2 wide = hash(place + 2.6) > 0.45 ? vec2(4.0, 2.6) : vec2(3.0, 1.7);
+	vec2 d = floor(px) - centre;
+	float turn = hash(place + 8.8) > 0.5 ? 1.0 : -1.0;
+	if (in_water < 3.0 || dot(d / wide, d / wide) > 1.0 || (d.x * turn > 0.5 && d.y == 0.0)) {
 		return vec4(0.0);
 	}
-	// The notch, toward a side of its own.
-	float turn = hash(patch + 8.8) > 0.5 ? 1.0 : -1.0;
-	if (d.x * turn > 0.5 && abs(d.y) <= abs(d.x) * 0.35) {
-		return vec4(0.0);
+	if (hash(place + 5.5) > 0.7 && abs(d.x + turn) + abs(d.y + 1.0) < 1.5) {
+		return vec4(INK_PETAL[d.x + turn == 0.0 && d.y == -1.0 ? 4 : (d.y < -1.0 ? 3 : 2)], 1.0);
 	}
-	// Only where the water is deep enough to float in.
-	if (bank_depth(local_px + (centre - px), bend, TONE_MIRE) < radius + 3.0) {
-		return vec4(0.0);
-	}
-	if (hash(patch + 5.5) > 0.82 && abs(d.x + turn) < 1.0 && abs(d.y + 1.0) < 1.0) {
-		return vec4(0.93, 0.66, 0.78, 1.0);
-	}
-	vec3 pad = vec3(0.38, 0.56, 0.23);
-	if (d.x + d.y < -radius * 0.5) {
-		pad = vec3(0.5, 0.68, 0.29);
-	} else if (d.x + d.y > radius * 0.9) {
-		pad = vec3(0.23, 0.37, 0.16);
-	}
-	return vec4(pad, 1.0);
+	float shade = d.y * 2.0 + d.x * 0.5;
+	return vec4(INK_GRASS[shade < -2.0 ? 4 : (shade < 1.5 ? 3 : 1)], 1.0);
 }
 
 // Reeds along a bank in the mire, if a stem stands over `px`: its colour,
@@ -282,7 +192,7 @@ vec4 reeds(vec2 px, vec2 local_px, vec2 bend, int tone) {
 			continue;
 		}
 		vec2 root = patch * patch_size + floor(vec2(hash(patch + 6.1) * 5.0 + 2.0, hash(patch + 0.7) * 3.0 + 4.0)) + 0.5;
-		float in_water = bank_depth(local_px + (root - px), bend, tone);
+		float in_water = (water_red(local_px + (root - px) + bend, MIRE_SOFT) - 0.5) * CELL - bank_lie(tone);
 		if (in_water < 0.5 || (in_water > 6.0 && tone != TONE_SHALLOWS)) {
 			continue;
 		}
@@ -298,13 +208,78 @@ vec4 reeds(vec2 px, vec2 local_px, vec2 bend, int tone) {
 			float bent = rise > tall * 0.6 ? lean : 0.0;
 			if (abs(px.x - (x + bent)) < 0.5) {
 				if (stem == 1 && rise > tall - 2.0) {
-					return vec4(0.52, 0.33, 0.17, 1.0);
+					return vec4(INK_EARTH[rise > tall - 1.0 ? 2 : 1], 1.0);
 				}
-				return vec4(stem == 0 ? vec3(0.3, 0.42, 0.18) : vec3(0.48, 0.6, 0.26), 1.0);
+				return vec4(stem == 0 ? INK_FEN[3] : INK_FEN[4], 1.0);
 			}
 		}
 	}
 	return vec4(0.0);
+}
+
+// A bubble in the mire, now and then: it swells under the surface, stands
+// round a moment and leaves a ring that widens. 0 none, else its ink.
+int mire_bubble(vec2 at) {
+	vec2 place = floor(at / vec2(41.0, 29.0));
+	float beat = world_time * 0.22 + hash(place + 3.3);
+	float turn = floor(beat);
+	if (hash(place + turn * 7.1) < 0.6) {
+		return 0;
+	}
+	float age = fract(beat) * 4.5;
+	vec2 off = at - place * vec2(41.0, 29.0) - floor(vec2(6.0) + vec2(hash(place + turn + 1.1), hash(place + turn + 2.2)) * vec2(29.0, 17.0));
+	float far = length(off * vec2(1.0, 1.5));
+	if (age < 0.5) {
+		return off == vec2(0.0) ? 4 : 0;
+	} else if (age < 1.2) {
+		return far < 2.2 ? (off.y < 0.0 || off.x < 0.0 ? 5 : 3) : 0;
+	} else if (age < 2.4) {
+		return abs(far - (age - 0.2) * 3.0) < 0.6 && hash(at + 0.7) > (age - 1.2) * 0.6 ? 4 : 0;
+	}
+	return 0;
+}
+
+// The bank's earth, 0 its dark foot to 3 in the sun; the marsh's is peat.
+vec3 bank_earth(int tone, int ink) {
+	return tone == TONE_MIRE ? INK_FEN[ink] : INK_EARTH[ink];
+}
+
+// The bank's face at the art pixel `px`, `row` pixels down it (0 at its
+// turf): grass hanging over it by blades and, here and there, in a long
+// tuft; its earth in two tones, darker at its foot; a line of wet stones.
+// `foot`: how far down the water lies. Alpha 0 past the face where no stone
+// stands in the water.
+vec4 bank_front(vec2 px, float row, float foot, int tone) {
+	float column = floor(px.x);
+	if (tone == TONE_ICE) {
+		// A shelf of ice, its lip snowed.
+		return row >= foot ? vec4(0.0) : vec4(INK_ICE[row < 1.0 ? 5 : (row > foot - 1.0 ? 2 : 3)], 1.0);
+	}
+	float slot = floor(px.x / 9.0);
+	float pick = hash(vec2(slot, 3.3));
+	if (pick > (tone == TONE_MIRE ? 0.8 : 0.36)) {
+		vec2 stone = vec2(1.6 + floor(hash(vec2(slot, 6.1)) * 3.0), 1.3 + floor(hash(vec2(slot, 8.2)) * 2.0));
+		vec2 off = vec2(px.x - slot * 9.0 - 4.5 - floor((hash(vec2(slot, 1.7)) - 0.5) * 3.0), row - foot + 0.4) / stone;
+		if (dot(off, off) < 1.0) {
+			float shade = off.y * 1.4 + off.x * 0.6;
+			return vec4(shade < -0.75 ? INK_STONE[4] : (shade < 0.1 ? INK_STONE[3] : (off.y > 0.55 ? INK_WATER[1] : INK_STONE[shade < 0.65 ? 2 : 1])), 1.0);
+		}
+	}
+	if (row >= foot) {
+		return vec4(0.0);
+	}
+	float blade = floor(hash(vec2(floor(column / (1.0 + floor(hash(vec2(floor(column / 5.0), 4.1)) * 2.0))), 9.4)) * 3.4);
+	float tuft = floor(px.x / 21.0);
+	if (hash(vec2(tuft, 5.8)) > 0.5) {
+		float off = abs(column - tuft * 21.0 - 5.0 - floor(hash(vec2(tuft, 2.4)) * 11.0));
+		blade = max(blade, min(floor(foot + 0.5 - off * 0.9 + hash(vec2(column, 7.7)) * 1.6), foot + 1.0));
+	}
+	if (row < max(blade, 1.0)) {
+		return vec4(INK_GRASS[row < 1.0 ? 4 : (row > blade - 1.0 ? 1 : (hash(vec2(column, 1.9)) > 0.5 ? 3 : 2))], 1.0);
+	}
+	bool clod = value_noise(vec2(px.x / 6.0, floor(px.y) / 2.5) + 41.0) > 0.55;
+	int earth = row > foot - 2.0 ? (clod ? 1 : 0) : (row < blade + 1.0 ? 1 : (clod ? 3 : 2));
+	return vec4(bank_earth(tone, earth), 1.0);
 }
 
 // How much of a pile's foam is up, 0..1: its beat's sine, eased `ease`
@@ -333,25 +308,33 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	if (shallows) {
 		tone = TONE_MIRE;
 	}
-	ivec2 cell = ivec2(floor(local_px / CELL));
-	float threshold = bayer_at(px);
-	// Foam's own dither (PIX-532): a hash a pixel, new every so often; a
-	// Bayer step drew a bend's froth as a checkerboard. Each pixel turns
-	// over on its own beat (PIX-544): all at once, the whole river's lap
-	// and froth jumped every two thirds of a second.
-	float grain = hash(px + vec2(floor(world_time * 1.5 + hash(px + 3.1)) * 7.3, 0.4));
+	// Which way its bank faces, near one: how far into the water the pixel a
+	// face's height up lies, by the mask's own slope (the whole of
+	// bank_in_water asked again was 2 ms of a frame). Under the bank north of
+	// the water that is less by as much (the land itself, on the face), over
+	// the south one more.
+	float foot = shallows ? 0.0 : bank_face(tone);
+	float above = in_water;
+	vec2 mask_at = local_px + bend;
+	float soft = tone == TONE_MIRE ? MIRE_SOFT : 0.0;
+	float red = 0.0;
+	bool by_bank = !shallows && in_water > -1.0 && in_water < foot + BANK_SHADE;
+	if (by_bank) {
+		red = water_red(mask_at, soft);
+		above += (water_red(mask_at - vec2(0.0, foot), soft) - red) * CELL;
+	}
+	float turned = by_bank ? clamp((in_water - above) / foot, -1.0, 1.0) : 0.0;
 	if (in_water < 0.0) {
 		vec4 reed = tone == TONE_MIRE && in_water > -9.0 ? reeds(px, local_px, bend, lies) : vec4(0.0);
 		if (reed.a > 0.0) {
 			base = reed.rgb;
-			return INLAND_WATER;
+			return INLAND_THING;
 		}
-		if (in_water >= -1.0) {
-			base = water_wet(tone);
-			return INLAND_WATER;
-		}
-		if (in_water >= -2.0) {
-			base = bank_rim(tone);
+		// The turf's lip in the sun; the marsh's is duller, and the near bank
+		// has its blades alone.
+		if (in_water >= -1.0 && (turned > -0.35 || tone == TONE_ICE)) {
+			bool sunny = hash(floor(px / vec2(3.0, 2.0)) + 0.3) > 0.55;
+			base = tone == TONE_ICE ? INK_ICE[5] : (tone == TONE_MIRE ? INK_FEN[sunny ? 4 : 3] : INK_GRASS[sunny ? 4 : 3]);
 			return INLAND_BANK;
 		}
 		// The land's own ground where the bank draws back over Shade's water
@@ -362,89 +345,112 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 		}
 		return INLAND_NONE;
 	}
-	// The water deepens from its banks, its deep channel wandering, in its
-	// tone's colours dithered into each other.
-	vec2 meander = (vec2(value_noise(floor(px) / DEPTH_BENDS + 13.1), value_noise(floor(px) / DEPTH_BENDS + 71.9)) - 0.5) * 2.0 * DEPTH_WANDER;
-	float deep = clamp((texture(water_map, (local_px + meander) / map_pixels).b - DEPTH_FROM) / DEPTH_OVER, 0.0, 1.0);
-	deep += (value_noise(floor(px) / 19.0 + 5.3) - 0.5) * 0.14;
-	// Never darker than the shallows right by the bank.
-	deep = min(deep, in_water / 6.0);
-	int band = 0;
-	for (int i = 0; i < 3; i++) {
-		if (deep > BAND_AT[i] + (threshold - 0.5) * 2.0 * BAND_DITHER) {
-			band = i + 1;
+	// How far down the bank's face the pixel lies, or past its foot in the
+	// water; and how far out from the waterline.
+	float row = above < 0.0 ? foot * in_water / max(in_water - above, 0.01) : foot + above;
+	bool under = above < 0.0 || turned > 0.35;
+	float out_px = under ? row - foot : in_water;
+	if (under && by_bank) {
+		vec4 front = bank_front(px, row, foot, tone);
+		if (front.a > 0.0) {
+			base = front.rgb;
+			return INLAND_BANK;
 		}
-	}
-	vec3 water = water_colour(tone, band);
-	bool still = code % 8 == 0;
-	vec2 flow = flow_of(code);
-	if (shallows) {
-		// Ankle-deep: one light, muddy colour, the mud showing through in
-		// patches and silt lying in others, whole pixels that keep still.
-		float bed = value_noise(floor(px) / 6.0 + 23.7) + (threshold - 0.5) * 0.16;
-		water = bed > 0.7 ? SHALLOWS_MUD : (bed < 0.34 ? SHALLOWS_SILT : SHALLOWS_WATER);
-		// Short level dashes of light on it, each showing a while by turns:
-		// what says water where the colour says mud.
-		vec2 dash = vec2(floor(px.x / 4.0), floor(px.y));
-		float turn = floor(world_time * 0.6 + hash(dash + 2.3) * 5.0);
-		if (in_water > 2.0 && mod(dash.y, 3.0) == 0.0 && hash(dash + turn * 3.1) > 0.9) {
-			water = SHALLOWS_GLINT;
-		}
-	} else if (tone == TONE_MIRE) {
-		// The mire's murk: darker patches drifting over it, slowly.
-		float murk = value_noise(floor(px) / 17.0 + vec2(world_time * 0.05, 0.0));
-		if (murk > 0.66 + threshold * 0.2) {
-			water *= 0.9;
-		}
-	}
-	// A slow swell of light rolling over it, gentler on still water.
-	float swell = 0.6 * sin(world_time * (still ? 0.7 : 1.1) + px.x * 0.09 + px.y * 0.17)
-		+ 0.4 * sin(world_time * (still ? 0.45 : 0.7) - px.x * 0.05 + px.y * 0.13);
-	water *= 1.0 + (still ? 0.03 : 0.045) * swell;
-	// The light lip at its edge, and a broken line of foam lapping a little
-	// way out.
-	if (in_water < 1.0) {
-		water = water_lip(tone);
-	} else {
-		float lap = LAP_OUT + LAP_SWING * sin(world_time * (still ? 0.9 : 1.6) + (px.x + px.y) * 0.15);
-		vec2 drift = flow * world_time * STREAK_SPEED * 0.5;
-		float broken = sin((px.x + drift.x) * 0.35 - (px.y + drift.y) * 0.2 - world_time * 1.3)
-			+ sin((px.x + drift.x) * 0.13 + (px.y + drift.y) * 0.31 + world_time * 0.7);
-		if (abs(in_water - lap) < 0.5 && broken > (still ? 0.2 : -0.4)) {
-			if (still) {
-				water = moonlit(mix(water, water_foam(tone), 0.35));
-			} else {
-				int near_code;
-				vec2 near_bend;
-				int near_ground;
-				float slope = max(abs(bank_in_water(px + vec2(1.0, 0.0), local_px + vec2(1.0, 0.0), near_code, near_bend, near_ground) - in_water),
-					abs(bank_in_water(px + vec2(0.0, 1.0), local_px + vec2(0.0, 1.0), near_code, near_bend, near_ground) - in_water));
-				if (slope > LAP_LINE) {
-					water = moonlit(WHITE_WATER);
-				} else if (grain < slope * 0.4) {
-					water = moonlit(RIVER_LIP);
+	} else if (by_bank && tone != TONE_ICE) {
+		if (turned < -0.35) {
+			// The near bank: its blades stand before the water, tips lit.
+			float blade = floor(hash(vec2(floor(px.x), 3.9)) * 3.6);
+			float tuft = floor(px.x / 26.0);
+			float off = abs(floor(px.x) - tuft * 26.0 - 6.0 - floor(hash(vec2(tuft, 2.9)) * 14.0));
+			if (hash(vec2(tuft, 6.6)) > 0.55 && off < 4.0) {
+				blade = max(blade, floor(5.5 - off + hash(vec2(floor(px.x), 7.1)) * 2.0));
+			}
+			// How far up from the bank, where it runs aslant.
+			float over = in_water / -turned;
+			if (texture(water_map, (local_px + vec2(0.0, over + 8.0)) / map_pixels).r > 0.5) {
+				blade = 0.0;
+			}
+			if (over < blade) {
+				int leaf = over > blade - 1.0 ? (hash(vec2(floor(px.x), 1.1)) > 0.65 ? 4 : 3) : 2;
+				base = tone == TONE_MIRE ? INK_FEN[leaf] : INK_GRASS[leaf];
+				return INLAND_BANK;
+			}
+			if (over < blade + 1.0) {
+				base = water_ink(tone, 1);
+				return INLAND_WATER;
+			}
+		} else {
+			// A bank to the side: its earth, in the sun where it looks west.
+			float east = water_red(mask_at + vec2(BANK_SIDE, 0.0), soft);
+			float west = water_red(mask_at - vec2(BANK_SIDE, 0.0), soft);
+			bool lit = east < west;
+			if (in_water < BANK_SIDE * 2.0) {
+				float beside = in_water + (min(east, west) - red) * CELL;
+				if (beside < 0.0) {
+					float from = BANK_SIDE * in_water / max(in_water - beside, 0.01);
+					float over = floor(hash(vec2(floor(px.y / 2.0), lit ? 5.1 : 8.7)) * 2.9);
+					base = from < over ? (tone == TONE_MIRE ? INK_FEN[lit ? 4 : 2] : INK_GRASS[lit ? 3 : 2]) : bank_earth(tone, from < 2.0 ? (lit ? 2 : 1) : (lit ? 1 : 0));
+					return INLAND_BANK;
 				}
 			}
+			out_px -= min(foot + BANK_SHADE - in_water, BANK_SIDE);
+		}
+	}
+	ivec2 cell = ivec2(floor(local_px / CELL));
+	bool still = code % 8 == 0;
+	vec2 flow = flow_of(code);
+	vec2 meander = (vec2(value_noise(floor(px) / DEPTH_BENDS + 13.1), value_noise(floor(px) / DEPTH_BENDS + 71.9)) - 0.5) * 2.0 * DEPTH_WANDER;
+	float deep = clamp((texture(water_map, (local_px + meander) / map_pixels).b - DEPTH_FROM) / DEPTH_OVER, 0.0, 1.0);
+	// The water's own place, carried along by the current.
+	vec2 w = floor(px) - floor(flow * world_time * DRIFT_SPEED);
+	int ink = water_tone(w, under ? out_px - BANK_SHADE : out_px, deep);
+	if (still && tone != TONE_ICE && deep > 0.55) {
+		// Dark at its heart: a pool one can't see the bottom of.
+		ink = deep > 0.55 + 0.5 * value_noise(w / vec2(31.0, 6.0) + 17.2) ? max(ink - 1, 0) : ink;
+	}
+	vec3 water = water_ink(tone, ink);
+	int made = INLAND_WATER;
+	if (shallows) {
+		// Ankle-deep: the mud showing through in patches, silt in others.
+		float bed = value_noise(floor(px) / vec2(9.0, 4.0) + 23.7);
+		water = INK_FEN[bed > 0.66 ? 1 : (bed < 0.36 ? 2 : 3)];
+	} else if (under && out_px < 1.0) {
+		// The waterline under the bank, broken, lapping along it.
+		water = water_ink(tone, value_noise(vec2(px.x / 7.0 + world_time * 0.35, 5.5)) > 0.42 ? 4 : 2);
+	} else if (under && out_px < 1.5 + (BANK_SHADE - 1.0) * value_noise(w / vec2(6.0, 2.0) + 54.0)) {
+		water = water_ink(tone, 1);
+	}
+	// Light on it: the strokes sliding with the current, a glint in one place
+	// and then another, a small cross of light.
+	if (out_px > 2.0 && !(under && out_px < BANK_SHADE)) {
+		vec2 s = floor(px) - floor(flow * world_time * STREAK_SPEED);
+		int stroke = tone == TONE_MIRE && !shallows ? (water_stroke(s) > 2 ? 1 : 0) : water_stroke(s);
+		if (stroke > 0) {
+			water = stroke > 2 ? INK_PLASTER[5] : water_ink(tone, 3 + stroke);
+		} else if (tone != TONE_MIRE) {
+			vec2 spark = floor(s / vec2(37.0, 23.0));
+			float turn = floor(world_time * 1.1 + hash(spark) * 9.0);
+			if (hash(spark + turn * 3.7) > 0.72) {
+				vec2 off = abs(s - spark * vec2(37.0, 23.0) - floor(vec2(3.0) + vec2(hash(spark + turn), hash(spark + turn + 4.0)) * vec2(31.0, 17.0)));
+				water = off.x + off.y < 0.5 ? INK_PLASTER[5] : (off.x + off.y < 1.5 ? water_ink(tone, 5) : water);
+			}
+		} else {
+			int bubble = mire_bubble(floor(px));
+			water = bubble > 0 ? INK_FEN[bubble] : water;
 		}
 	}
 	// Where it meets a bridge's piles (PIX-532): on a river a heap white at
 	// each pile upstream and a wake trailing downstream; on still water (the
 	// mire's boardwalks) a ring round each post in the water's own lip, each
-	// on its own beat. And which sides are land, for a bend's froth below:
-	// W 1, E 2, N 4, S 8. One fetch a side.
+	// on its own beat. One fetch a side.
 	vec2 into = local_px - vec2(cell) * CELL;
 	ivec2 size = textureSize(water_map, 0);
 	bool spanned = span_at(cell);
-	float churn = sin(world_time * 3.1 + (px.x + px.y) * 0.9) + sin(world_time * 1.7 - (px.x - px.y) * 0.5);
-	int land = 0;
 	for (int side = 0; side < 4; side++) {
 		ivec2 toward = side == 0 ? ivec2(-1, 0) : (side == 1 ? ivec2(1, 0) : (side == 2 ? ivec2(0, -1) : ivec2(0, 1)));
 		ivec2 next = cell + toward;
 		bool inside = next.x >= 0 && next.y >= 0 && next.x < size.x && next.y < size.y;
 		vec4 texel = texelFetch(water_map, clamp(next, ivec2(0), size - 1), 0);
-		if (inside && texel.r < 0.5) {
-			land |= 1 << side;
-		}
 		bool span = !spanned && inside && texel.r > 0.5 && (int(round(texel.a * 255.0)) / 8) % 2 == 1;
 		if (!span) {
 			continue;
@@ -467,7 +473,8 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 			float r = 1.0 + RIPPLE * fract(world_time * 0.35 + beat);
 			float ring = length(vec2(off, edge));
 			if (abs(ring - r) < 0.5 && hash(px + 5.7) > max(r / (RIPPLE + 1.0), 1.0 - (r - 1.0) * 2.0)) {
-				water = moonlit(water_lip(tone));
+				made = INLAND_THING;
+				water = moonlit(water_ink(tone, 4));
 			}
 		} else if (dot(vec2(toward), flow) > 0.5) {
 			// Heaped against the pile, taller than wide, each its own size,
@@ -475,10 +482,12 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 			// and now and then a pile quiet a while, its heap drawn in to
 			// nothing first.
 			float up = foam_up(sin(world_time * 0.7 + pace * TAU + 1.3), -0.2, QUIET_EASE);
+			float churn = sin(world_time * 3.1 + (px.x + px.y) * 0.9) + sin(world_time * 1.7 - (px.x - px.y) * 0.5);
 			float heap = up * (PILE_R * (0.6 + 0.6 * pace) * (0.2 + 0.8 * sin(world_time * (1.6 + 1.4 * pace) + beat * TAU)) + 0.25 * churn + 1.0) - 1.0;
 			float ring = length(vec2(off * 1.3, edge));
 			if (ring < heap + 1.0) {
-				water = moonlit(ring > heap ? WHITE_WATER : RIVER_LIP);
+				made = INLAND_THING;
+				water = moonlit(ring > heap ? INK_PLASTER[5] : INK_WATER[5]);
 			}
 		} else if (dot(vec2(toward), flow) < -0.5 && edge > 1.0 && edge < WAKE_LONG) {
 			// Two arms opening downstream from the leg's sides in dashes,
@@ -490,70 +499,44 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 			float arm = abs(abs(off) - (0.5 + (edge - 0.5) * WAKE_SPREAD));
 			float dash = fract((edge - world_time * STREAK_SPEED) / (WAKE_DASH * (0.6 + 0.8 * beat)) + beat);
 			if (arm < 0.5 && dash < 0.6 && edge < reach && up > gone) {
-				water = moonlit(RIVER_LIP);
+				made = INLAND_THING;
+				water = moonlit(INK_WATER[5]);
 			}
 		}
 	}
-	// A running river froths in a bend: in a cell with land on one side
-	// across and one along, fading out from the corner they meet in.
-	if (!still && (land & 3) != 0 && (land & 3) != 3 && (land & 12) != 0 && (land & 12) != 12) {
-		vec2 corner = vec2((land & 2) != 0 ? CELL : 0.0, (land & 8) != 0 ? CELL : 0.0);
-		float from = length(into - corner);
-		if (from < BEND_FROTH && in_water < LAP_OUT + BEND_BANK && grain > from / BEND_FROTH && churn > -0.5) {
-			water = moonlit(in_water < LAP_OUT ? WHITE_WATER : RIVER_LIP);
-		}
-	}
-	// A river's streaks drifting downstream, mid-stream, in lanes.
-	if (!still && in_water > 4.0 && deep > 0.3) {
-		// Each lane wavers a pixel either way along the stream, so a streak
-		// reads as a current, not a fall of rain.
-		vec2 across = vec2(-flow.y, flow.x);
-		float lane_at = dot(floor(px), across);
-		float lane = floor(lane_at / STREAK_LANE + 0.5);
-		float waver = floor(0.9 * sin(dot(floor(px), flow) * 0.21 + hash(vec2(lane, 1.7)) * 6.28) + 0.5);
-		if (lane_at == lane * STREAK_LANE + waver) {
-			float speed = STREAK_SPEED * (0.8 + 0.5 * hash(vec2(lane, 3.3)));
-			float along = dot(floor(px), flow) - world_time * speed + hash(vec2(lane, 9.1)) * 97.0;
-			float dash = floor(along / STREAK_EVERY);
-			float into_dash = along - dash * STREAK_EVERY;
-			float dash_length = 2.0 + floor(hash(vec2(lane, dash)) * 5.0);
-			if (hash(vec2(dash, lane) + 0.37) > 0.68 && into_dash < dash_length) {
-				water = mix(water, water_foam(tone), into_dash > dash_length - 1.0 ? 0.4 : 0.22);
-			}
-		}
-	}
-	// Glints: a short streak catches the light for a moment, here and there
-	// (dull in the murk, often on the cold water).
-	float glinting = tone == TONE_MIRE ? 0.9992 : (tone == TONE_ICE ? 0.995 : 0.9965);
-	vec2 streak = vec2(floor(px.x / 3.0), floor(px.y));
-	float slot = floor(world_time * 1.8 + hash(streak) * 9.0);
-	if (hash(streak + slot * 13.7) > glinting) {
-		float middle = mod(floor(px.x), 3.0) == 1.0 ? 0.7 : 0.4;
-		water = mix(water, vec3(0.9, 1.0, 1.0), middle);
-	}
-	// The mire's lily pads, duckweed in its shallows and reeds by its banks;
-	// a leaf or two drifting on the Deepwood's lake.
-	if (tone == TONE_MIRE) {
-		vec4 pad = shallows ? vec4(0.0) : lily_pad(px, local_px, bend);
+	// What floats and stands in it: lily pads in families where it lies still
+	// or by the bank, the mire's duckweed and reeds, a leaf or two drifting on
+	// the Deepwood's lake.
+	if (!shallows && tone != TONE_ICE && (still || in_water < 22.0)) {
+		vec4 pad = lily_pad(px, out_px, still ? 0.62 : 0.4);
 		if (pad.a > 0.0) {
-			water = pad.rgb;
-		} else if (in_water < 9.0 && hash(floor(px) + 0.31) > 0.975 - (9.0 - in_water) * 0.004) {
-			water = mix(water, vec3(0.5, 0.62, 0.26), 0.8);
+			base = pad.rgb;
+			return INLAND_THING;
+		}
+	}
+	if (tone == TONE_MIRE) {
+		if (!shallows && in_water < 9.0 && value_noise(floor(px) / vec2(5.0, 2.0) + 31.0) > 0.74 && hash(floor(px) + 0.31) > 0.4) {
+			water = INK_FEN[4];
+			made = INLAND_THING;
 		}
 		if (in_water < 7.0 || shallows) {
 			vec4 reed = reeds(px, local_px, bend, lies);
 			if (reed.a > 0.0) {
 				water = reed.rgb;
+				made = INLAND_THING;
 			}
 		}
 	} else if (tone == TONE_DEEP && in_water > 6.0) {
 		vec2 drifting = floor(px + vec2(world_time * 0.6, sin(world_time * 0.3) * 1.5));
 		vec2 leaf = floor(drifting / 19.0);
-		vec2 spot = leaf * 19.0 + floor(vec2(hash(leaf + 2.2), hash(leaf + 4.9)) * 15.0) + 2.0;
-		if (hash(leaf + 0.9) > 0.86 && (drifting == spot || drifting == spot + vec2(1.0, 0.0))) {
-			water = hash(leaf + 6.6) > 0.5 ? vec3(0.72, 0.52, 0.2) : vec3(0.45, 0.58, 0.22);
+		if (hash(leaf + 0.9) > 0.86) {
+			vec2 spot = leaf * 19.0 + floor(vec2(hash(leaf + 2.2), hash(leaf + 4.9)) * 15.0) + 2.0;
+			if (drifting == spot || drifting == spot + vec2(1.0, 0.0)) {
+				water = hash(leaf + 6.6) > 0.5 ? INK_EARTH[4] : INK_GRASS[4];
+				made = INLAND_THING;
+			}
 		}
 	}
 	base = water;
-	return INLAND_WATER;
+	return made;
 }

@@ -47,7 +47,9 @@ EXPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "export"
 # lighting (`square`); `coast` has the lighthouse's beam; the desktop's
 # cpu-fight, a pack of goblins felled, with its blows' juice and with Reduce
 # motion, which holds the shake, the hit stop and the flashes back (`fight`,
-# `fight-still`); and the title over its living village (`title`).
+# `fight-still`); and the painted title (`title`).
+# The City's square at a festival's noon, the sun's rim on everyone, and
+# without it (`noon`, `noon-norim`).
 # test_harness_flags reads these lines.
 RUNS = {
     "storm": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 night storm cpu perf --wait 2 --shot user://web_perf.png",
@@ -57,6 +59,8 @@ RUNS = {
     "town": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 night --relief on cpu perf --wait 2 --shot user://web_perf.png",
     "town-flat": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 night --relief off cpu perf --wait 2 --shot user://web_perf.png",
     "town-norim": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 night --relief off --rim off cpu perf --wait 2 --shot user://web_perf.png",
+    "noon": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 --at 40,24 --hour 12:00 festival cpu perf --wait 2 --shot user://web_perf.png",
+    "noon-norim": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 --at 40,24 --hour 12:00 festival --rim off cpu perf --wait 2 --shot user://web_perf.png",
     "line": "--fixed-fps 60 -- --screenshot --map overworld --at 93,33 seamless --walk r,r,r cpu crossing --wait 1 --shot user://web_perf.png",
     "cave": "--fixed-fps 60 -- --screenshot --map seacave handlantern --relief on cpu perf --wait 2 --shot user://web_perf.png",
     "reach": "--fixed-fps 60 -- --screenshot --map overworld --hour 22:00 --at 93,33 seamless --walk r,r,r cpu crossing perf --wait 1 --shot user://web_perf.png",
@@ -94,6 +98,10 @@ def measure(browser, url, args, timeout_s):
     except Exception:
         print("\n".join(said[-30:]), file=sys.stderr)
         raise
+    # A shader the browser refuses draws nothing there, and the numbers look fine.
+    refused = [line for line in said if "linking failed" in line or "compilation failed" in line or "SHADER ERROR" in line]
+    if refused:
+        raise SystemExit("the browser refused %d shaders:\n%s" % (len(refused), refused[0][:2000]))
     numbers = page.evaluate("window.pixelheimPerf")
     numbers["seconds"] = round(time.monotonic() - began, 1)
     # The crossing's own lines (its longest frames, what the maps beside did when), for --out.

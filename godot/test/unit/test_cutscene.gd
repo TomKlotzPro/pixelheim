@@ -42,16 +42,17 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 				assert_true(step.has("to") or step.has("to_cell") or step.has("anim") or step.has("dir"), "%s: %s does something" % [scene_id, step["name"]])
 				continue
 			# A villager (PIX-405: Maren) comes dressed as they are in the world.
-			var dressed := step.has("villager")
-			if dressed:
-				assert_true(PunyArt.VILLAGERS.has(step["villager"]), "%s: %s is a villager" % [scene_id, step["villager"]])
+			var dressed := step.has("villager") or step.has("worn")
+			if step.has("villager"):
+				assert_true(PunyArt.drawn(step["villager"]), "%s: %s is a villager" % [scene_id, step["villager"]])
 			for field: String in [] if dressed else needs.get(step["kind"], []):
 				assert_true(step.has(field), "%s: a %s step needs %s" % [scene_id, step["kind"], field])
 			if step["kind"] == "actor":
-				# Brother Teo's is drawn from two sheets: his habit's.
-				var look: Dictionary = PunyArt.villager(step["villager"]) if dressed else step
-				var sheet: String = look.get("body", look["sheet"])
-				assert_true(ResourceLoader.exists(PunyArt.path(sheet)), "%s is one of Shade's sheets" % sheet)
+				var look := Cutscene.look_of(step)
+				var sheet: String = look["sheet"]
+				assert_not_null(FigureArt.texture(look), "%s is drawn" % sheet)
+				for item: String in Cutscene._story()["five"].get(step.get("worn", ""), {}).values():
+					assert_false(Catalog.item(item).is_empty(), "%s is a thing one wears" % item)
 				assert_true(step.has("at") or step.has("cell") or step.has("path") or (step.has("from") and step.has("to")), "an actor stands, crosses or walks a path")
 				# On the world's stage an actor stands on a cell of it, or walks its cells.
 				assert_eq(step.has("cell") or step.has("path"), on_world, "%s: %s stands where its stage is" % [scene_id, sheet])
@@ -78,11 +79,26 @@ func test_fafnyr_on_the_ground_stands_on_his_shadow() -> void:
 		scene._stand(step, step)
 		var sprite: AnimatedSprite2D = (scene.cast["fafnyr"] as Node).find_children("*", "AnimatedSprite2D", true, false)[0]
 		var shadow: Sprite2D = (scene.cast["fafnyr"] as Node).find_children("*", "Sprite2D", true, false)[0]
-		var frame := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
-		assert_string_starts_with(sprite.animation, "idle", "%s: not in his walk, which is his wings" % scene_id)
-		var feet := sprite.position.y + (Ink.used(frame).end.y - frame.get_height() / 2.0) * sprite.scale.y
-		var below := shadow.position.y + shadow.texture.get_height() * shadow.scale.y / 2.0 - feet
-		assert_true(below > 0.0 and below <= sprite.scale.y, "%s: a pixel of shadow under his feet (%s)" % [scene_id, below])
+		var below := func(anim: String) -> float:
+			var frame := sprite.sprite_frames.get_frame_texture(anim, 0)
+			var feet := sprite.position.y + (Ink.used(frame).end.y - frame.get_height() / 2.0) * sprite.scale.y
+			return shadow.position.y + shadow.texture.get_height() * shadow.scale.y / 2.0 - feet
+		var stands: float = below.call("idle_left")
+		assert_true(stands > 0.0 and stands <= sprite.scale.y, "%s: a pixel of shadow under his feet (%s)" % [scene_id, stands])
+		assert_true(below.call(sprite.animation) <= sprite.scale.y, "%s: nor over it on his way there" % scene_id)
+
+
+## He wears it until Maren and Morvax open it, and never again.
+func test_the_collar_is_off_fafnyr_once_it_is_opened() -> void:
+	var worn := {}
+	for scene_id: String in Cutscene.scenes():
+		for step: Variant in Cutscene.scenes()[scene_id]:
+			if step is Dictionary and String(step.get("sheet", "")).begins_with("bosses/fafnyr"):
+				worn.get_or_add(scene_id, []).append(not String(step["sheet"]).ends_with("_free"))
+	assert_eq(worn["dream_corners"], [true])
+	assert_eq(worn["bells_collar"], [true, false], "on as they open it, off as he flies home")
+	for scene_id: String in ["vault_door", "lantern_night", "roofs", "first_lamp"]:
+		assert_does_not_have(worn[scene_id], true, scene_id)
 
 
 func test_esc_skips_to_what_comes_next_once() -> void:

@@ -19,11 +19,11 @@ extends MapLayer
 ## waystation (Blackiron's, Greyhold's) so they half mend as a ring grows;
 ## every frame, cart and fence lies past the widest ring's reach and stays
 ## burnt (a piece laid on healed ground would mend as well: the char gone,
-## the wood weathered, a floor gone). The Medieval Age's log fence
-## (PunyProps.FENCE, joined to the posts beside it) and its kegs and crates
-## are the pack's, and its young tree; so is the sooty floor, which without
-## a frame round it read as a bare grey rectangle in the ash. The dead trees
-## and the charred logs are AshArt's and the handcart HamletArt's.
+## the wood weathered, a floor gone). The fence (PunyProps.fence, joined to
+## the posts beside it), its barrels, crates and cart are our own things
+## (WorldArt) and the young tree the pack's; the sooty floor without a frame
+## round it read as a bare grey rectangle in the ash. The dead trees and the
+## charred logs are AshArt's.
 ## What stands blocks open ground only, never a road, a portal, a pack's
 ## home, a chest or a way (Hamlet.fits, piece by piece in order: no way
 ## closed), and keeps clear of every waystation's and signpost's cell
@@ -68,16 +68,13 @@ const STEADS: Array[Dictionary] = [
 ## what has mended, weathered grey-brown.
 const CHARRED := Color(0.5, 0.42, 0.38)
 const WEATHERED := Color(0.86, 0.8, 0.74)
-## A log lying where a wall or a fence fell: AshArt's charred log (Shade's
-## fallen log is drawn in his rock's olive greys, and any tint left it a
-## mossy blob); once mended, his log (Skyline's debris, CC0) weathered.
-const LOG := 703
-## A young tree where a dead one stood, once the ground has healed: the
-## Medieval Age's small tree (Farmland's orchard's).
-const YOUNG := 16
+## What stands dead by a ruin, and the young tree in its place once the
+## ground has healed (Woods.sprite).
+const DEAD := ["dead_small_1", "dead_small_2", "dead_2"]
+const YOUNG := ["sapling_2", "sapling_1", "apple"]
 ## What lay on the floor: a keg or a crate (HamletArt's, at the Puny folk's
 ## scale).
-const RUBBLE := ["keg", "box"]
+const RUBBLE := ["barrel", "crate"]
 ## Where a fallen beam lies in its cell (AshArt's "beam", 20 px: on over the
 ## next cell), and which of the cinders' spots its ember glows at
 ## (GroundDetail.VARIANTS: just under the beam's lower edge).
@@ -336,17 +333,19 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 			block(view, cell)
 			return
 		"log":
-			sprite.texture = PunyTerrain.sheet().tile_texture(LOG) if mended else AshArt.texture("log")
+			sprite.texture = HamletArt.texture("camp_log") if mended else AshArt.texture("log")
 			sprite.flip_h = h % 2 == 1
 			sprite.position = Vector2(cell * TILE) + Vector2(h % 5 - 2, (h >> 3) % 3)
 			if mended:
+				sprite.position += HamletArt.corner("camp_log")
 				sprite.modulate = WEATHERED
 			sprite.add_to_group("decor")
 			view.ground.add_child(sprite)
 			return
 		"post":
-			sprite.texture = PunyProps.texture(PunyProps.FENCE[piece["mask"]])
-			var root := stand_on(view, sprite, cell, Vector2.ZERO)
+			var fence := "fence_%d" % piece["mask"]
+			sprite.texture = HamletArt.texture(fence)
+			var root := stand_on(view, sprite, cell, HamletArt.corner(fence))
 			if piece.get("tall", false):
 				# A corner post over the wall's logs, charred in its own art.
 				var post := Sprite2D.new()
@@ -359,22 +358,16 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 				cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), 6.0, post.texture.get_height())
 		"rubble":
 			sprite.texture = HamletArt.texture(piece["art"])
-			stand_on(view, sprite, cell, Vector2(0, TILE - HamletArt.size(piece["art"]).y))
+			stand_on(view, sprite, cell, HamletArt.corner(piece["art"]))
 		"cart":
 			sprite.texture = HamletArt.texture("handcart")
 			sprite.flip_h = h % 2 == 1
-			stand_on(view, sprite, cell, Vector2(0, TILE - HamletArt.size("handcart").y))
+			stand_on(view, sprite, cell, HamletArt.corner("handcart"))
 		"tree":
-			if mended:
-				sprite.texture = PunyProps.texture(YOUNG)
-				stand_on(view, sprite, cell, Vector2.ZERO)
-				cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), TILE * MapView.CROWN_SHADOW.x, TILE * MapView.CROWN_SHADOW.y)
-			else:
-				# Standing as it died, a pixel or two off its row.
-				sprite.texture = AshArt.texture("snag_%d" % piece["variant"])
-				sprite.flip_h = h % 2 == 1
-				stand_on(view, sprite, cell, Vector2(h % 3 - 1, TILE - AshArt.SNAG_HEIGHT))
-				cast(view, Vector2(cell * TILE) + Vector2(h % 3 - 1 + TILE / 2.0, TILE), MapView.SNAG_SHADOW.x, MapView.SNAG_SHADOW.y)
+			# Standing as it died, or its young one, a pixel or two off its row.
+			var comes := YOUNG if mended else DEAD
+			view.add_wood(comes[int(piece["variant"]) % comes.size()], Vector2(cell * TILE) + Vector2(h % 3 - 1 + TILE / 2.0, TILE - 1))
+			sprite.free()
 	if piece["kind"] != "tree":
 		sprite.modulate = WEATHERED if mended else CHARRED
 	for taken: Vector2i in piece["cells"]:

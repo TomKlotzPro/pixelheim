@@ -25,10 +25,6 @@ func _village(age: int) -> Dictionary:
 	return Skyline.plan(MapData.load_by_id("overworld").grid, MapData.load_tiered("town", done, 1), ruins)
 
 
-func _count(tiles: Dictionary, tile: int) -> int:
-	return tiles.values().filter(func(each: int) -> bool: return each == tile).size()
-
-
 func test_the_block_is_the_roofs_and_the_rampart_round_them() -> void:
 	var grid := _grid([
 		"..........",
@@ -70,45 +66,33 @@ func test_one_ring_of_the_towns_rampart_with_its_gatehouse() -> void:
 	var rampart: Dictionary = village["rampart"]
 	var pieces: Dictionary = rampart["pieces"]
 	assert_eq(village["block"], OUTER)
-	for x in [47, 48, 49]:
-		assert_eq(pieces[Vector2i(x, 42)], Rampart.GATE, "the gate three wide where the road comes in (%d)" % x)
 	assert_eq(rampart["gates"].size(), 1, "one gate")
-	assert_eq(pieces[Vector2i(46, 42)], Rampart.TOWER[0], "a tower either side")
-	assert_eq(pieces[Vector2i(50, 42)], Rampart.TOWER[1])
-	assert_eq(pieces[Vector2i(46, 41)], Rampart.ROOF[0], "their roofs a cell above the wall")
-	assert_eq(pieces[Vector2i(50, 41)], Rampart.ROOF[1])
-	assert_eq(rampart["covers"], [Vector2i(46, 41), Vector2i(50, 41)], "which block")
-	assert_true(rampart["scorched"].is_empty(), "the Hamlet mended it")
-	assert_eq(pieces[OUTER.position], Rampart.WALL[6], "the stone turns the corners")
-	assert_eq(pieces[OUTER.end - Vector2i.ONE], Rampart.WALL[9])
-	assert_eq(pieces[Vector2i(41, 55)], Rampart.WALL[10], "a run across")
-	assert_eq(pieces[Vector2i(36, 48)], Rampart.WALL[5], "a run down")
+	assert_eq(rampart["gates"][0]["cells"], [Vector2i(47, 42), Vector2i(48, 42), Vector2i(49, 42)], "three wide where the road comes in")
+	assert_eq(rampart["gates"][0]["towers"], [Vector2i(46, 42), Vector2i(50, 42)], "a tower either side")
+	assert_eq(rampart["gates"][0]["piece"], Rampart.GATE["rampart"], "mended by the Hamlet")
+	assert_eq(rampart["covers"], [Vector2i(46, 41), Vector2i(50, 41)], "their tops a cell above the wall, which block")
+	assert_eq(pieces[OUTER.position], "rampart_6", "the stone turns the corners")
+	assert_eq(pieces[OUTER.end - Vector2i.ONE], "rampart_9")
+	assert_string_starts_with(pieces[Vector2i(41, 55)], "rampart_10", "a run across")
+	assert_eq(pieces[Vector2i(36, 48)], "rampart_5", "a run down")
 	for cell: Vector2i in pieces:
 		assert_false(OUTER.grow(-1).has_point(cell), "one ring: no wall inside it (%s)" % cell)
 	assert_eq(village["ground"][GATE + Vector2i.DOWN], "path", "the road goes on in through the gate")
-	var ashes: Dictionary = _village(0)["rampart"]
-	assert_eq(ashes["pieces"][Vector2i(46, 41)], Rampart.ROOF_BURNT, "after the fire the west tower's roof is gone")
-	assert_true(ashes["scorched"].has(GATE), "and the gate scorched")
+	assert_eq(_village(0)["rampart"]["gates"][0]["piece"], Rampart.BURNT, "after the fire, as it left it")
 
 
-func test_every_house_stands_in_its_own_roof_with_a_window_and_a_door() -> void:
+## Each house its own picture: test_house_art.
+func test_every_house_stands_inside_the_rampart_in_its_own_roof() -> void:
 	var town := MapData.load_tiered("town", Town.projects_through(1), 1)
-	var houses := PunyTown.houses(town.grid)
 	var village := _village(1)
-	var pieces: Dictionary = village["pieces"]
-	var room := OUTER.grow(-1)
-	assert_eq(_count(pieces, PunyTown.DOOR), houses.size(), "every house of the town, each with its door")
-	assert_gte(_count(pieces, PunyTown.WINDOW), houses.size(), "and a window to light at night")
-	var stacks := _count(village["decor"], Skyline.CHIMNEY)
-	assert_gt(stacks, 0, "chimneys on the tall roofs")
-	assert_eq(village["smoke"].size(), stacks, "and smoke only from a chimney")
-	for cell: Vector2i in pieces:
-		assert_true(room.has_point(cell), "inside the rampart (%s)" % cell)
-	for house: Dictionary in houses:
-		var shift: int = PunyTown.ROOF_ROWS[house["kind"]] * PunyTown.COLUMNS
-		var eaves: Array = PunyTown.WING_EAVE.map(func(tile: int) -> int: return tile + shift)
-		assert_true(pieces.values().any(func(tile: int) -> bool: return tile in eaves), "a roof of %s" % house["kind"])
-	assert_has(village["decor"].values(), Skyline.CHIMNEY, "a stack on the inn's tall roof")
+	var stood := {}
+	for house: Dictionary in village["houses"]:
+		assert_true(OUTER.grow(-1).encloses(house["rect"]), "inside the rampart (%s)" % house["rect"])
+		for other: Rect2i in stood:
+			assert_false(other.intersects(house["rect"]), "clear of its neighbour (%s)" % house["rect"])
+		stood[house["rect"]] = true
+	for house: Dictionary in PunyTown.houses(town.grid):
+		assert_has(village["roofs"].values(), house["kind"], "a roof of %s" % house["kind"])
 
 
 ## The river and its bridge, whole: the bridge lands on ground both ways
@@ -139,16 +123,18 @@ func test_it_grows_as_the_town_is_rebuilt() -> void:
 	var ashes := _village(0)
 	var hamlet := _village(1)
 	var city := _village(Town.MAX_TIER)
-	var houses := func(village: Dictionary) -> int: return _count(village["pieces"], PunyTown.DOOR)
+	var houses := func(village: Dictionary) -> int: return village["houses"].size()
 	assert_eq(houses.call(ashes), 1, "after the fire only the hall stands")
 	assert_false(ashes["ruins"].is_empty(), "the rest smoulders")
 	assert_has(ashes["ground"].values(), "ash")
-	assert_true(ashes["objects"].values().any(func(tile: int) -> bool: return tile in Skyline.DEBRIS), "burnt logs where they stood")
+	assert_true(ashes["objects"].values().any(func(thing: String) -> bool: return thing in Skyline.DEBRIS), "burnt logs where they stood")
 	assert_true(hamlet["ruins"].is_empty(), "rebuilt")
 	assert_false(hamlet["ground"].values().has("ash"))
 	assert_gt(houses.call(city), houses.call(hamlet), "the ages' cottages and the slate hall")
 	assert_gt(city["lamps"].size(), hamlet["lamps"].size(), "the street lamps and the grand avenue's")
 	assert_has(city["objects"].values(), Skyline.WELL, "the fountain on the square")
+	for thing: String in Skyline.DEBRIS + [Skyline.WELL]:
+		assert_true(HamletArt.ours(thing), "%s is one of ours" % thing)
 
 
 ## The canopy's shade lies on every cell of wood (Woods.shade_rows): on five

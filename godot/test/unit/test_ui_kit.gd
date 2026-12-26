@@ -203,7 +203,8 @@ func test_a_slim_cap_holds_a_named_keys_french() -> void:
 	Text.apply("en")
 
 
-## The boss's bar wears a head for every kind of foe (tools/hud_art.py).
+## The boss's bar wears a head for every kind of foe, and a named one's own
+## (tools/hud_art.py).
 func test_every_kind_of_foe_has_its_head_on_the_bar() -> void:
-	for kind: String in PunyArt.MONSTERS:
+	for kind: String in PunyArt.MONSTERS.keys() + Bestiary.named_foes().keys():
 		assert_true(ResourceLoader.exists(HudArt.DIR + "foe/%s.png" % kind), kind)

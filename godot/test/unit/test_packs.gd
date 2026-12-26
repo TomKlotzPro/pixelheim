@@ -70,6 +70,19 @@ func test_walls_block_sight_and_water_does_not() -> void:
 	assert_true(Packs.can_see(map, Vector2i(4, 1), Vector2i(8, 1)), "standing in a doorway, it still sees out")
 
 
+## Drawn up to two cells long, three beasts on neighbouring cells were a heap.
+func test_a_pack_stands_with_elbow_room() -> void:
+	var map := MapData.new()
+	for x in 4:
+		for y in 4:
+			map.grid[Vector2i(x, y)] = "grass"
+	var home := Vector2i(1, 1)
+	assert_eq(Packs.elbow_room(map, home, home), Vector2(24, 24), "its first on its home")
+	assert_eq(Packs.elbow_room(map, home, Vector2i(2, 1)), Vector2(40 + Packs.ELBOW, 24))
+	map.covered[Vector2i(1, 3)] = true
+	assert_eq(Packs.elbow_room(map, home, Vector2i(1, 2)), Vector2(24, 40), "none where its camp stands")
+
+
 func test_a_shot_needs_ground_it_could_cross() -> void:
 	var map := MapData.new()
 	for x in 10:

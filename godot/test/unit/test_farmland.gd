@@ -119,8 +119,9 @@ func test_every_fork_keeps_its_signpost() -> void:
 
 
 func test_each_age_keeps_the_last_and_adds_to_it() -> void:
+	# In the Ashes, one plot's bare soil (the ground's own, `tilled`).
 	var before := {}
-	for age in Town.MAX_TIER + 1:
+	for age in range(1, Town.MAX_TIER + 1):
 		var cells := {}
 		for piece: Dictionary in _reach(age)["planned"]["pieces"]:
 			cells[piece["cell"]] = true
@@ -140,7 +141,7 @@ func test_the_animals_graze_inside_their_fences() -> void:
 		var map: MapData = reach["map"]
 		var herd := FarmAnimals.plan_herd(map, age, FarmAnimals.kept_on(map, null, reach["planned"]["pieces"]))
 		var pens := FarmAnimals.REACH.filter(func(entry: Dictionary) -> bool: return int(entry["age"]) <= age)
-		assert_eq(herd.size(), pens.size(), "age %d: every animal finds a cell" % age)
+		assert_eq(herd.size(), pens.size() + 1, "age %d: every animal finds a cell, and Wren's horse" % age)
 		for animal: Dictionary in herd:
 			for cell: Vector2i in animal["area"]:
 				assert_false(cell in reach["planned"]["blocks"], "age %d: %s grazes off the fences" % [age, cell])
@@ -149,11 +150,25 @@ func test_the_animals_graze_inside_their_fences() -> void:
 
 func test_nothing_off_the_reach() -> void:
 	assert_eq(Farmland.plan(MapData.load_by_id("saltmere"), Town.MAX_TIER).size(), 0)
+	assert_true(Farmland.tilled(MapData.load_by_id("saltmere"), Town.MAX_TIER).is_empty())
 
 
-func test_every_tile_is_the_pack_s() -> void:
-	for piece: Dictionary in Farmland.plan(MapData.load_by_id(Farmland.MAP), Town.MAX_TIER):
-		if piece.has("tile"):
-			assert_between(int(piece["tile"]), 0, PunyTown.COLUMNS * PunyTown.ROWS - 1, "%s: a tile of the pack" % piece["cell"])
-		elif piece.has("art"):
-			assert_gt(HamletArt.rows_of(piece["art"]).size(), 0, "%s: one of ours" % piece["art"])
+## The soil under each field, dug from the age it's dug at (the ground's
+## shader lays it: Streets.laid).
+func test_the_fields_are_tilled_at_their_age() -> void:
+	var map := MapData.load_by_id(Farmland.MAP)
+	for age in Town.MAX_TIER + 1:
+		var tilled := Farmland.tilled(map, age)
+		for field: Dictionary in Farmland.FIELDS:
+			assert_eq(tilled.has((field["rect"] as Rect2i).position), int(field["age"]) <= age, "age %d: %s" % [age, field["rect"]])
+		assert_eq(tilled.values().filter(func(look: String) -> bool: return look != "soil").size(), 0)
+
+
+func test_every_piece_is_our_own() -> void:
+	for piece: Dictionary in range(Town.MAX_TIER + 1).reduce(func(all: Array, age: int) -> Array: return all + Farmland.plan(MapData.load_by_id(Farmland.MAP), age), []):
+		assert_false(piece.has("tile"), "%s: no tile of the pack" % piece["cell"])
+		if piece.has("art"):
+			assert_true(HamletArt.ours(piece["art"]), "%s: one of ours" % piece["art"])
+		var grows: Variant = piece.get("grows", [])
+		for name: String in ([grows] if grows is String else grows.map(func(one: Array) -> String: return one[0])):
+			assert_true(WorldArt.has(Woods.FAMILY, name), "%s: drawn" % name)

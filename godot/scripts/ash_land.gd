@@ -4,8 +4,8 @@ class_name AshLand
 ## empty": the whole north of the Reach, all of Blackiron and the mountain
 ## road's flats were Shade's dirt toned one grey-brown, their outcrops green
 ## grass mesas with green pines, and Blackiron a mining country with no
-## mining in it). The ground's shader scorches the ash (patches of char and
-## pale ash, cracks, cinders: shaders/open_ground.gdshaderinc); here, the
+## mining in it). The ground's shader draws the ash (drifts of char and
+## pale ash, cracks, embers: shaders/meadow.gdshaderinc); here, the
 ## rules for what stands on it:
 ## - the rock beside the ash is burnt (`burnt`): each rock cell takes the
 ##   burn of the open ground nearest it, through the rock, so an outcrop in
@@ -17,25 +17,18 @@ class_name AshLand
 ##   at the most (`Burning.bend`, `fray`, PIX-636), round the ridge between
 ##   two maps too (PIX-661). Burnt rock is toned as burnt rock (PunyTerrain.TINTS), no pines crown
 ##   it (KeptGround) and dead trees stand on it in place of the pines the
-##   field grew there (`snag`, AshArt's drawings);
-## - Blackiron's outcrops are worked (`workings`): timber shoring at their
-##   faces, an ore cart, a winch or a rock veined with ore beside it, spoil
-##   heaped at their feet and rails laid between them over the ash.
-## Nothing here changes what anyone walks on: rails and spoil lie flat on
-## open ground, never on a road, a way on or a cell something stands on
+##   field grew there (Woods.BURNT);
+## - Blackiron's outcrops are worked (`workings`): a winch or a heap of ore at
+##   their faces, a cart beside it and the slag, and rails laid between them
+##   over the ash.
+## Nothing here changes what anyone walks on: rails lie flat on open ground, never on a road, a way on or a cell something stands on
 ## (MapView.bare); what stands up stands on rock, which already blocks.
-## Pure: MapView draws the pieces (EntranceArt's: a cell, a sheet, a tile, a
-## pixel offset, a tone, flat or standing on its cell's foot).
+## Pure: GatesLayer draws the pieces (GateArt.piece's).
 
 ## Regions whose ground is burnt: the Reach's Ash and Blackiron's mines. The
 ## mountain road's whole region is toned already, pines and all
 ## (PunyTerrain.REGION_TINTS), and keeps its grey ridges.
 const BURNT_REGIONS := ["ash", "mines"]
-## Dead trees stand on this share (%) of burnt rock: about as many as the
-## pines the field grew there, which drew no forest's crowns between them.
-const SNAGS := 34
-## The Puny World boulder among a ridge's pines: it stays, toned.
-const BOULDER := 702
 ## How many of the queue's cells a slice of the burn's spread takes.
 const SPREAD_A_SLICE := 400
 ## A rock cell is held back up to one less than this many turns as the burn
@@ -51,7 +44,7 @@ const HELD_BACK := 4
 ## burn takes some 10 ms more, in its slices (the Reach's 16 ms for 5).
 const ACROSS := 6
 ## How many cells the line between green and burnt rock runs straight at
-## the most, as a meadow patch's side (OpenGround.STRAIGHT; PIX-636: the
+## the most, so no side of it is ruled (PIX-636: the
 ## pines behind the mountain's gate stood on a block, its west side ruled
 ## down six rows against the ash; the hold-back wanders the line where two
 ## fronts meet, not round the gate's lone door, which cools the rock about
@@ -71,7 +64,7 @@ const EDGE := 2
 
 ## Each map's workings: the rock face (an outcrop's bottom row, open ground
 ## below it) and the rails laid from its foot, as the corners of a line;
-## `side` a winch ("winch") or a rock of ore ("ore") beside its shoring.
+## `side` a winch ("winch") or a heap of ore ("ore") at it.
 const WORKINGS := {
 	"blackiron": [
 		{"face": Vector2i(12, 12), "rails": [Vector2i(12, 13), Vector2i(12, 17), Vector2i(15, 17)], "side": "winch"},
@@ -81,10 +74,6 @@ const WORKINGS := {
 		{"face": Vector2i(44, 28), "rails": [], "side": "winch"},
 	],
 }
-## The Medieval Age's ore carts (full, empty) and rocks veined with ore
-## (DungeonLook's).
-const CARTS := [1079, 853]
-const ORE := [1743, 1744, 1745]
 
 
 ## Whether open ground burns: in a burnt region, or the ash itself where
@@ -352,8 +341,7 @@ class Burning:
 				_edge[cell + side] = true
 
 	## Once the spread is done, burns the green rock that keeps its line with
-	## the burnt straight past STRAIGHT cells (PIX-636), as OpenGround frays
-	## a meadow patch: along each such run, two cells in every STRAIGHT + 2,
+	## the burnt straight past STRAIGHT cells (PIX-636): along each such run, two cells in every STRAIGHT + 2,
 	## counted by their place in the plane from the line's own offset, so
 	## the maps either side of a line let the same cells go; walled rock only
 	## (`_walled`), as bend. A staircase of single steps is a straight line
@@ -446,65 +434,36 @@ static func _lattice(at: Vector2i) -> float:
 	return float(absi(hash(Vector3i(at.x, at.y, 636))) % 1000) / 1000.0
 
 
-## The dead tree a burnt rock cell grows (one of AshArt.SNAGS), or -1: on
-## its own hash, never where the field grew a boulder.
-static func snag(grid: Dictionary, cell: Vector2i) -> int:
-	if Scatter.choice(grid, cell) == BOULDER:
-		return -1
-	var h := absi(hash(Vector3i(cell.x, cell.y, 308)))
-	if h % 100 >= SNAGS:
-		return -1
-	return (h >> 8) % AshArt.SNAGS.size()
-
-
-## The workings dressing `map`: {pieces: [piece], rails: n, spoil: n,
+## The workings dressing `map`: {pieces: [piece], rails: n,
 ## standing: n}, every piece on a cell not in `bare`; flat ones on open
 ## ground off the roads, standing ones on the rock.
 static func workings(map: MapData, bare: Dictionary) -> Dictionary:
 	var pieces: Array[Dictionary] = []
-	var out := {"pieces": pieces, "rails": 0, "spoil": 0, "standing": 0}
+	var out := {"pieces": pieces, "rails": 0, "standing": 0}
 	var laid := {}
 	for working: Dictionary in WORKINGS.get(map.id, []):
 		var face: Vector2i = working["face"]
 		if not _rock(map, bare, face):
 			continue
-		# Its shoring at the face, and beside it a cart on one side and a
-		# winch or ore on the other, where the rock runs on.
-		_stand(out, _piece(face, "ash", "shoring"))
-		var west := face + Vector2i.LEFT
-		var east := face + Vector2i.RIGHT
-		if _rock(map, bare, west):
-			var full := absi(hash(face)) % 3 != 0
-			_stand(out, _piece(west, "props", CARTS[0] if full else CARTS[1], Vector2(1, 1)))
-		if _rock(map, bare, east):
-			if working["side"] == "winch":
-				_stand(out, _piece(east, "dungeon", PunyDungeon.POST, Vector2(-2, 2)))
-				_stand(out, _piece(east, "dungeon", PunyDungeon.POST, Vector2(10, 2)))
-				_stand(out, _piece(east, "dungeon", PunyDungeon.WHEEL, Vector2(4, -3)))
-			else:
-				_stand(out, _piece(east, "props", ORE[absi(hash(east)) % ORE.size()], Vector2(-1, 1)))
+		# Its winch or its ore at the face, and a cart beside it where the rock
+		# runs on; its slag at the other end.
+		var winch: bool = working["side"] == "winch"
+		_stand(out, _ours(face, "winch" if winch else "ore_heap"))
+		var full := absi(hash(face)) % 3 != 0
+		if _rock(map, bare, face + Vector2i.LEFT):
+			_stand(out, _ours(face + Vector2i.LEFT, "ore_cart_full" if full else "ore_cart"))
+		var far := face + Vector2i(2 if winch else 1, 0)
+		if _rock(map, bare, far):
+			_stand(out, _ours(far, "slag"))
 		# The rails out from its foot.
 		var line := rail_cells(working["rails"])
 		for i in line.size():
 			var cell := line[i]
 			if not _open(map, bare, cell) or laid.has(cell):
 				continue
-			var ways := 0
-			for j: int in [i - 1, i + 1]:
-				if j < 0 or j >= line.size():
-					continue
-				var step := line[j] - cell
-				ways |= {Vector2i.UP: DungeonArt.N, Vector2i.RIGHT: DungeonArt.E, Vector2i.DOWN: DungeonArt.S, Vector2i.LEFT: DungeonArt.W}[step]
 			laid[cell] = true
-			pieces.append(_piece(cell, "art", DungeonArt.rail(ways), Vector2.ZERO, true))
+			pieces.append(_ours(cell, "rail_%d" % DungeonLook.ways_of(line, i), true))
 			out["rails"] += 1
-		# Spoil heaped at its foot, either side of the rails.
-		for side: Vector2i in [Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-2, 2)]:
-			var cell := face + side
-			if _open(map, bare, cell) and not laid.has(cell):
-				laid[cell] = true
-				pieces.append(_piece(cell, "ash", "spoil_a" if (cell.x + cell.y) % 2 == 0 else "spoil_b", Vector2.ZERO, true))
-				out["spoil"] += 1
 	return out
 
 
@@ -534,8 +493,10 @@ static func rail_cells(corners: Array) -> Array[Vector2i]:
 	return line
 
 
-static func _piece(cell: Vector2i, sheet: String, tile: Variant, at := Vector2.ZERO, flat := false) -> Dictionary:
-	return {"cell": cell, "sheet": sheet, "tile": tile, "sprite": "", "at": at, "tone": "", "flat": flat}
+static func _ours(cell: Vector2i, name: String, flat := false) -> Dictionary:
+	var piece := GateArt.piece(cell, Rampart.FAMILY, name, Vector2.ZERO, flat)
+	piece["wide"] = HouseArt.cells_wide(name)
+	return piece
 
 
 static func _stand(out: Dictionary, piece: Dictionary) -> void:
