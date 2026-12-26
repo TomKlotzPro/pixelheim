@@ -26,6 +26,10 @@ PAINTBOX = {
     'timber':  ['35203a', '55303e', '7b4a42', 'a26a4a', 'c98f5c', 'e9bd80'],
     'stone':   ['3b3656', '5a5678', '7f7d98', 'a6a5b2', 'cbc8c4', 'ebe6d8'],
     'water':   ['1b2f57', '1f5078', '2a7a92', '46a5a4', '80cdb6', 'c6efd0'],
+    # water.py's: the fen's water, green over black; the ice; the beach
+    'fen':     ['182c3a', '213d3c', '31543f', '4c6f49', '7d9457', 'b9c47e'],
+    'ice':     ['2f4a7c', '4f7db0', '84b2d4', 'b4d8e8', 'dcf0f4', 'fbffff'],
+    'sand':    ['7d5c60', 'ad8671', 'cfa67a', 'e7c78f', 'f3dcaa', 'fdf1cf'],
     'skin':    ['7a3b45', 'b0654c', 'dc9866', 'f6c795', 'ffe6c2'],
     'petal':   ['6a3f6e', 'ad6a94', 'e29ab4', 'f8c8ce', 'fff1ea'],
     'red':     ['5a1a40', '98264a', 'd63a48', 'f46c56', 'ffab84'],
@@ -44,7 +48,6 @@ PAINTBOX = {
     'ash':     ['2e2434', '493e4a', '665a62', '857a7c', 'a39a97', 'c4bcb4'],
     'cinder':  ['3a2a40', '5a4450', '78605f', '977d73', 'b39a88', 'ccb59c', 'e2d0b5'],
     'soil':    ['3f2a40', '5a3c47', '78524f', '976d5c', 'b48a6e', 'd0aa86'],
-    'fen':     ['182c3a', '213d3c', '31543f', '4c6f49', '7d9457', 'b9c47e'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

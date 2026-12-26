@@ -403,6 +403,16 @@ void light() {
 			vec3 ember = glass.r > glass.b * 1.25 ? mix(LAMP_EMBER, vec3(1.0), share) : vec3(1.0);
 			vec3 lit = own_land * flame * ember * min(shade, 1.3);
 			lit *= min(1.0, LAMP_MOST / max(max(lit.r, max(lit.g, lit.b)), 0.01));
+			if (flat_here > 1.5) {
+				// On open water its pool is faint, and the lamp itself lies on it.
+				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at)) : -1.0;
+				share *= WATER_POOL;
+				if (heat >= 0.0) {
+					// A flame's own inks, gold to ember; another light's own hue.
+					lit = glass.r > glass.b * 1.25 && glass.g > 0.45 ? INK_FLAME[int(heat * 3.99)] : pow(glass, vec3(mix(2.4, 0.8, heat))) * mix(0.6, 1.05, heat);
+					share = burn;
+				}
+			}
 			vec3 shown = mix(night_land, lit, share);
 			LIGHT = share > 0.0 ? vec4(lamp_added(to_canvas(shown) - to_canvas(night_land)) / share, share) : vec4(0.0);
 		}

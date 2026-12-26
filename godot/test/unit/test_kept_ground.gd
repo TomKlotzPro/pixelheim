@@ -221,6 +221,24 @@ func test_a_map_drawn_differently_is_worked_out_again() -> void:
 	assert_same(KeptGround.of(grown, grown.grid, MapView.EDGE_PAD), anew, "and that kept in its place")
 
 
+## The rock and the sea, a texel a cell of the ring round the map, that the
+## ground's shader draws its cliffs and its shore by.
+func test_the_rock_and_the_sea_have_their_map() -> void:
+	var map := MapData.load_by_id("saltmere")
+	var image := KeptGround.of(map, map.grid, MapView.EDGE_PAD).rock_map.get_image()
+	var ring := Vector2i.ONE * ((image.get_width() - map.size.x) / 2)
+	var wrong: Array[Vector2i] = []
+	var deepest := 0.0
+	for cell: Vector2i in map.grid:
+		var texel := image.get_pixelv(cell + ring)
+		var terrain := PunyTerrain.ground_at(map.grid, cell)
+		if (texel.r > 0.5) != (terrain == "cliff") or (texel.g > 0.5) != (terrain in PunyTerrain.SEAS):
+			wrong.append(cell)
+		deepest = maxf(deepest, texel.b)
+	assert_eq(wrong, [] as Array[Vector2i], "red on the rock alone, green on the sea alone")
+	assert_eq(deepest, 1.0, "and blue to its full where the sea is deep")
+
+
 func test_what_is_kept_stays_small() -> void:
 	for map_id: String in ["overworld", "town", "saltmere", "blackiron", "mirefen", "greyhold", "deepwood", "frostgate"]:
 		var map := MapData.load_by_id(map_id)

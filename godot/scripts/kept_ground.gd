@@ -58,6 +58,13 @@ var sand_map: ImageTexture
 ## worked out, then its texture alone.
 var meadow_image: Image
 var meadow_map: ImageTexture
+## The rock that walls the map (red, cliffs.gdshaderinc) and the sea (green,
+## and how deep, blue: sea.gdshaderinc), a cell a texel from cell (-`_ring`,
+## -`_ring`): its image while it's worked out, then its texture alone.
+var rock_image: Image
+var rock_map: ImageTexture
+var _rocky := false
+var _salty := false
 ## Whether the region tones the pines on its ridges too (PIX-169: under
 ## snow), so a map beside it tones its own along the line alike.
 var crowns_toned := false
@@ -240,6 +247,12 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_ring", ring_slices, func(i: int) -> void: kept._ring_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_crowned", ring_slices, func(i: int) -> void: kept._crowned_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_corners", ceili(corner_rows / float(ROWS_A_SLICE)), func(i: int) -> void: kept._corner_rows(i * ROWS_A_SLICE - pad))
+	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_RGB8)
+	slices.add_each("kept_rock", ring_slices, func(i: int) -> void:
+		kept._rock_rows(i * ROWS_A_SLICE - kept._ring)
+		if i == ring_slices - 1:
+			kept.rock_map = ImageTexture.create_from_image(kept.rock_image)
+			kept.rock_image = null)
 	slices.add_each("kept_tint", cell_slices, func(i: int) -> void:
 		PunyTerrain.tint_rows(kept.tint_image, look, data.regions, i * ROWS_A_SLICE, mini((i + 1) * ROWS_A_SLICE, data.size.y), kept.burnt, data.id))
 	slices.add_each("kept_tint_fringe", cell_slices, func(i: int) -> void:
@@ -358,6 +371,21 @@ func _detail_rows(from: int) -> void:
 			var kind := Scatter.detail(_look, cell, _data.regions.get(cell, ""))
 			if kind != "":
 				details[cell] = GroundDetail.coords(kind, Scatter.detail_variant(_look, cell))
+
+
+## The rock and the sea on the ring's cells (rock_map), rows [from,
+## from + ROWS_A_SLICE) (from -_ring).
+func _rock_rows(from: int) -> void:
+	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y + _ring)):
+		for x in range(-_ring, _data.size.x + _ring):
+			var terrain := _terrain[_index(Vector2i(x, y))]
+			var deep := PunyTerrain.SEAS.find(terrain)
+			if terrain == "cliff":
+				rock_image.set_pixel(x + _ring, y + _ring, Color.RED)
+				_rocky = true
+			elif deep >= 0:
+				rock_image.set_pixel(x + _ring, y + _ring, Color(0.0, 1.0, deep * 0.5))
+				_salty = true
 
 
 ## What each cell of the ring does to the grass round it (Meadow.PUSH), rows
@@ -729,6 +757,16 @@ func grow_meadow(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("meadow_pixels", Vector2(meadow_map.get_size()) / Meadow.FINE * MapView.TILE)
 
 
+## Has `material` (region_tint) draw the rock that walls the map
+## (cliffs.gdshaderinc) and its sea (sea.gdshaderinc), where it has any.
+func raise_cliffs(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("rock_life", _rocky)
+	material.set_shader_parameter("sea_life", _salty)
+	material.set_shader_parameter("rock_map", rock_map)
+	material.set_shader_parameter("rock_origin", -Vector2.ONE * _ring * MapView.TILE)
+	material.set_shader_parameter("rock_pixels", Vector2(rock_map.get_size()) * MapView.TILE)
+
+
 ## The dual grid's corners as a rect.
 func corners() -> Rect2i:
 	return Rect2i(corner, Vector2i(width, ground.size() / width))
@@ -790,6 +828,7 @@ static func bytes() -> int:
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
 		total += kept.meadow_map.get_width() * kept.meadow_map.get_height() * 2
+		total += kept.rock_map.get_width() * kept.rock_map.get_height() * 3
 	for drawing: String in _decks:
 		for deck: Array in (_decks[drawing]["decks"] as Dictionary).values():
 			total += deck.size() * 24
