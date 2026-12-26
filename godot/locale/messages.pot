@@ -2549,6 +2549,10 @@ msgid "A first-time tip now shows while the thing it's about is there, and waits
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A foe about to strike heats up along its edge like iron in a forge, from dull red to gold"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A foe gives you longer to see its bite coming, and shows it: it crouches with a red glint and a sound. With Clear warnings on, a band on the ground marks where the bite lands"
 msgstr ""
 
@@ -2798,6 +2802,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A question's answers stack in a column so long French answers fit, and Ola and five other villagers no longer pace into the sea, a roof or a fence"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A raised guard gleams like polished steel, and a troll that is mending glows green round the edges. Both are worth noticing"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -3337,6 +3345,10 @@ msgid "Blackiron's road east to the Ash Fields is a clear way again: the two roc
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Blow by Blow"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Blows land with weight: the one struck flashes pure white, an arc in your weapon's colour trails every swing, and the camera punches on crits and killing blows"
 msgstr ""
 
@@ -3362,6 +3374,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Bosses hit a little softer and the fire-breathers mark their bolts on the ground, so dodging is the skill and potions the backup"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Bows bend, and spring back as the arrow leaves. Staffs are thrust forward, and their bolts burst in violet"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4274,6 +4290,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every step now sounds of the ground under it, grass, dirt, sand, stone, wood, snow, ice or shallow water, from Leohpaz's retro RPG sounds, and blows land with their own impact by weapon; each moment of the game has its own sound to fill, never the same take twice running"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every swing now leaves its light in the air: a cut, a backhand, and a third blow you leap into, hard enough to crack the ground. The light is the colour of your weapon"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9949,6 +9969,10 @@ msgid "Where a bridge lands, the bank now curves in to meet it, instead of leavi
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Where a great foe is about to hit, the ground cracks open first. When the cracks reach the edge, be somewhere else"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Where a monster is found only after dark, the places it lives say so"
 msgstr ""
 
@@ -9974,6 +9998,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Who Has Work"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whoever is struck keeps their face: a blow lights them up instead of turning them into a white shape"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -2549,6 +2549,10 @@ msgid "A first-time tip now shows while the thing it's about is there, and waits
 msgstr "Une première astuce s'affiche désormais pendant que la chose dont elle parle est là, et attend une meilleure occasion sinon : plus d'astuce de roulade après le combat, ni de tableau d'avis dans la salle"
 
 #: assets/data/changelog.json
+msgid "A foe about to strike heats up along its edge like iron in a forge, from dull red to gold"
+msgstr "Un ennemi sur le point de frapper chauffe le long de sa silhouette comme le fer à la forge, du rouge sombre à l'or"
+
+#: assets/data/changelog.json
 msgid "A foe gives you longer to see its bite coming, and shows it: it crouches with a red glint and a sound. With Clear warnings on, a band on the ground marks where the bite lands"
 msgstr "Un ennemi vous laisse plus de temps pour voir venir sa morsure, et la montre : il se ramasse avec une lueur rouge et un son. Avec les Avertissements clairs, une bande au sol marque où elle tombera"
 
@@ -2799,6 +2803,10 @@ msgstr "Un point d'interrogation ou un tiret ne commence plus jamais une ligne t
 #: assets/data/changelog.json
 msgid "A question's answers stack in a column so long French answers fit, and Ola and five other villagers no longer pace into the sea, a roof or a fence"
 msgstr "Les réponses à une question s'empilent en colonne pour que les longues réponses en français tiennent, et Ola et cinq autres villageois ne marchent plus dans la mer, un toit ou une clôture"
+
+#: assets/data/changelog.json
+msgid "A raised guard gleams like polished steel, and a troll that is mending glows green round the edges. Both are worth noticing"
+msgstr "Une garde levée brille comme l'acier poli, et un troll qui se soigne luit de vert sur les bords. Les deux méritent un coup d'œil"
 
 #: assets/data/changelog.json
 msgid "A ranger can hold the string and let go when the hero lights up, for a stronger arrow"
@@ -3337,6 +3345,10 @@ msgid "Blackiron's road east to the Ash Fields is a clear way again: the two roc
 msgstr "La route de Fernoir vers les Champs de Cendres est de nouveau dégagée : les deux rochers qui ne laissaient qu'une case pour se faufiler ont disparu, et plus aucun pin vert ne pousse sur la roche brûlée le long de la limite (test de jeu de Tom)"
 
 #: assets/data/changelog.json
+msgid "Blow by Blow"
+msgstr "Coup sur coup"
+
+#: assets/data/changelog.json
 msgid "Blows land with weight: the one struck flashes pure white, an arc in your weapon's colour trails every swing, and the camera punches on crits and killing blows"
 msgstr "Les coups ont du poids : la cible s'illumine d'un blanc pur, un arc de la couleur de votre arme suit chaque coup, et la caméra tressaille sur les coups critiques et les coups de grâce"
 
@@ -3363,6 +3375,10 @@ msgstr "Les boss et les monstres nommés n'abandonnent plus la poursuite pour al
 #: assets/data/changelog.json
 msgid "Bosses hit a little softer and the fire-breathers mark their bolts on the ground, so dodging is the skill and potions the backup"
 msgstr "Les boss frappent un peu moins fort et les cracheurs de feu marquent le chemin de leurs traits au sol : l'esquive devient l'art, et les potions le recours"
+
+#: assets/data/changelog.json
+msgid "Bows bend, and spring back as the arrow leaves. Staffs are thrust forward, and their bolts burst in violet"
+msgstr "Les arcs ploient, et se détendent quand la flèche part. Les bâtons se tendent d'un coup, et leurs traits éclatent en violet"
 
 #: assets/data/changelog.json
 msgid "Bram no longer paces behind the well's roof with only his head showing"
@@ -4275,6 +4291,10 @@ msgstr "Chaque objet debout projette son ombre le jour, sur toutes les cartes 
 #: assets/data/changelog.json
 msgid "Every step now sounds of the ground under it, grass, dirt, sand, stone, wood, snow, ice or shallow water, from Leohpaz's retro RPG sounds, and blows land with their own impact by weapon; each moment of the game has its own sound to fill, never the same take twice running"
 msgstr "Chaque pas sonne désormais selon le sol, herbe, terre, sable, pierre, bois, neige, glace ou eau peu profonde, avec les sons rétro de Leohpaz, et les coups ont leur propre impact selon l'arme ; chaque moment du jeu a désormais son propre son, jamais deux fois la même prise d'affilée"
+
+#: assets/data/changelog.json
+msgid "Every swing now leaves its light in the air: a cut, a backhand, and a third blow you leap into, hard enough to crack the ground. The light is the colour of your weapon"
+msgstr "Chaque coup laisse désormais sa lumière dans l'air : une taille, un revers, et un troisième coup porté en sautant, assez fort pour fendre le sol. La lumière a la couleur de votre arme"
 
 #: assets/data/changelog.json
 msgid "Every tenth depth a warden guards the stair down, a boss with its own attacks: the Deep Warden, then the Hollow King"
@@ -9949,6 +9969,10 @@ msgid "Where a bridge lands, the bank now curves in to meet it, instead of leavi
 msgstr "Là où un pont touche la rive, la berge s'arrondit désormais jusqu'à lui, au lieu de laisser un bloc de terre carré à son pied"
 
 #: assets/data/changelog.json
+msgid "Where a great foe is about to hit, the ground cracks open first. When the cracks reach the edge, be somewhere else"
+msgstr "Là où un grand ennemi va frapper, le sol se fend d'abord. Quand les fissures atteignent le bord, soyez ailleurs"
+
+#: assets/data/changelog.json
 msgid "Where a monster is found only after dark, the places it lives say so"
 msgstr "Là où un monstre ne se trouve qu'après la tombée de la nuit, les lieux où il vit l'indiquent"
 
@@ -9975,6 +9999,10 @@ msgstr "Tant que Pixelheim est encore en cendres, les habitants des autres villa
 #: assets/data/changelog.json
 msgid "Who Has Work"
 msgstr "Qui a du travail"
+
+#: assets/data/changelog.json
+msgid "Whoever is struck keeps their face: a blow lights them up instead of turning them into a white shape"
+msgstr "Quand un coup porte, on garde son visage : il s'éclaire, au lieu de devenir une forme blanche"
 
 #: assets/data/changelog.json
 msgid "Whoever talks to you has a face: seventy of them, drawn one by one"
