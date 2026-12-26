@@ -22,9 +22,12 @@ def fenn():
     for i in range(5): x, y = 48 + i * 2.6, 35 - i * 1.7; s.lock(2.6, W, (x, y), (x + 1.6, y - 3.2), (x + 4, y - 4.6), ink=INK); s.lock(2.6, W, (x, y), (x + 2.8, y + .8), (x + 5, y - .4), ink=INK)
     return s
 
-def goose(s, x, y):
-    s.cel(brush([(x + 6, 68), (x + 9, y + 32), (x + 3, y + 19), (x + 5, y + 8)], 13, 5.6, 6.4), SNOW, lines=[(2, 2, (x + 7, y + 36), (x + 8, y + 30), (x + 5, y + 22))]); h = s.cel(oval(x + 4, y + 5, 5.4, 4.6), SNOW)
-    b = s.cel([(x + 1, y + 2.6), (x - 5, y + 5), (x - 7, y + 7, 1), (x - 1, y + 8.6), (x + 2, y + 7)], RUST, edge=(1, 1)); s.put(stroke([(x - 5, y + 6.4), (x, y + 6)]), RUST[3], b); s.put({(x + 4, y + 3), (x + 5, y + 3), (x + 5, y + 4)}, PUPIL); s.put(stroke([(x + 2, y + 1.6), (x + 7, y + 2.6)]), SNOW[3], h)
+def goose(s, x, y, side=-1, body=()):
+    """side -1 she looks left, 1 right; her head round (x + 4, y + 5)."""
+    P = lambda *q: [(x + 4 - side * a, y + b, *r) for a, b, *r in q]
+    for q in body: s.cel(q, SNOW, lines=[(2, 2.4, *q[1:4])])
+    s.cel(brush(P((2, 68 - y), (5, 32), (-1, 19), (1, 8)), 13, 5.6, 6.4), SNOW, lines=[(2, 2, *P((3, 36), (4, 30), (1, 22)))]); h = s.cel(oval(x + 4, y + 5, 5.4, 4.6), SNOW)
+    b = s.cel(P((-3, 2.6), (-9, 5), (-11, 7, 1), (-5, 8.6), (-2, 7)), RUST, edge=(1, 1)); s.put(stroke(P((-9, 6.4), (-4, 6))), RUST[3], b); s.put({(x + 4, y + 3), (x + 4 - side, y + 3), (x + 4 - side, y + 4)}, PUPIL); s.put(stroke(P((-2, 1.6), (3, 2.6))), SNOW[3], h)
 
 def child():
     """He fights monsters. Mostly the goose, who has come to watch."""
