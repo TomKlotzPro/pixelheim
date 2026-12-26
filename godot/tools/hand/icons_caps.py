@@ -102,7 +102,7 @@ SMALL = {
         ...43kkkkk32..
         ....4.....2...'''),
     # old Greymaw's grey head laid over the brow, the forest gone quiet under it
-    'greymaw_hood': small(K('pelt', p=C('chest', 2), t=C('ivory', 4), n=C('jet', 1)), '''
+    'greymaw_hood': small(K('pelt', p=C('chest', 2), t=C('ivory', 4), n=C('jet', 1), h=C('boot', 1)), '''
         .4..........2.
         .54........32.
         .5p4.4544.3p2.
@@ -111,12 +111,12 @@ SMALL = {
         .5443454433222
         5443t4nn3t3222
         5443k4333k3322
-        5443kkkkkk3322
-        4433kkkkkk3222
-        5443kkkkkk3322
-        4443kkkkkk3222
-        4.43kkkkkk32.2
-        ..4.kkkkkk.2..'''),
+        5443kkkkkh3322
+        4433kkkkkh3222
+        5443kkkkkh3322
+        4443kkkkkh3222
+        4.43kkkkkh32.2
+        ..4.kkkkkh.2..'''),
     # waxed sailcloth, its peak fallen back, bound with rope
     'oilskin_hood': small(K('woad', s=C('plaster', 3), c=C('tile', 3), C=C('tile', 4), **BRASS), '''
         32............
@@ -554,7 +554,10 @@ def greymaw_hood(c):
                 (1, 26), (1, 5, 7, 9, 18, 20, 22, 26), (2, 4, 7, 8, 19, 20, 23, 25), (3, 3, 24, 24))
     ball(c, fur, 'pelt', (8, 8), (17, 20), (.45, .9), 4)
     edges(c, fur, 1, 1)
-    hollow(c, 13, (11, 16), (9, 18), (9, 18), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19))
+    hood = spans(c, 13, (11, 16), (10, 17), (9, 18), *[(9, 18)] * 9)
+    c.fill(hood, 'jet', 0)
+    c.fill(hood & ~move(hood, -2, 0), 'boot', 1)
+    c.fill(hood & ~move(hood, -1, 0), 'boot', 0)
     c.map(6, 5, rows('''
         .....5443.....
         2....5443....1
@@ -711,13 +714,18 @@ def frost_hood(c):
               (4, 5, 7, 11, 19, 23, 25, 26), (8, 9, 20, 21))
     ball(c, m, 'frostfur', (9, 5), (17, 20), (.55, 1), 5)
     edges(c, m, 1, 1)
-    hole = spans(c, 11, (14, 17), (12, 19), (11, 20), (11, 20), (10, 21), (10, 21), (10, 21), (10, 21), (10, 21), (10, 21), (11, 21), (11, 20), (12, 20), (13, 19))
-    c.fill(grow(hole) & c.a, 'frostfur', 5)
+    hole = spans(c, 11, (14, 17), (13, 18), (12, 19), (11, 19), (11, 20), (10, 20), (10, 20), (10, 20), (10, 20), (10, 20), (11, 20), (11, 20), (11, 19), (12, 19))
+    trim = grow(hole) & ~hole
+    c.fill(trim & c.a, 'frostfur', 5)
+    c.fill(grow(trim) & ~trim & ~hole & c.a & (np.mgrid[0:28, 0:28][1] > 15), 'frostfur', 3)
     c.fill(hole, 'jet', 0)
     lining = hole & ~move(hole, -3, -1)
     c.fill(lining, 'blue', 2)
     c.fill(lining & ~move(hole, -1, 0), 'blue', 1)
-    c.c[hole & ~move(hole, 1, 1)] = C('blue', 1)
+    c.fill(lining & move(hole, -2, -1) & ~move(hole, -1, 0), 'blue', 1)
+    c.map(12, 11, rows('''
+        5.5.4.4
+        .5...4.'''), K('frostfur'))  # the fur hangs over the edge
     for x, y, t in ((9, 8, 4), (7, 15, 4), (8, 20, 4), (14, 7, 4), (19, 8, 3), (22, 12, 2), (23, 17, 2), (20, 4, 3), (12, 4, 4)):
         c.map(x, y, ['1.', '11', '.1'], {'1': C('frostfur', t)})
     c.map(2, 9, rows('''
