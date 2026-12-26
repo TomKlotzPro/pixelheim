@@ -1,0 +1,67 @@
+class_name WorldArt
+## areas: field town travel rooms dungeon
+## What stands in the world, drawn by our own hand in one paintbox
+## (tools/hand/kit.py): a sheet a family, assets/world/<family>.png, what
+## shines of it at night in <family>_lit.png where anything does, and
+## <family>.json, a line a piece: where it lies ("at": x, y, wide and high of
+## its first frame, its "frames" side by side) and what the game needs of it,
+## in the piece's own pixels: its "foot" (the middle of its base, on the ground
+## line), a flame, a door, a chimney, what the wind moves.
+
+const SHEET := "res://assets/world/%s.png"
+const LIT := "res://assets/world/%s_lit.png"
+const FACTS := "res://assets/world/%s.json"
+
+static var _facts := {}
+static var _cuts := {}
+
+
+## Every piece of `family` with what is said of it.
+static func family(name: String) -> Dictionary:
+	if not _facts.has(name):
+		_facts[name] = JSON.parse_string(FileAccess.get_file_as_string(FACTS % name))
+	return _facts[name]
+
+
+## What is said of `piece`, {} for none of the family's.
+static func about(name: String, piece: String) -> Dictionary:
+	return family(name).get(piece, {})
+
+
+## The family's pieces whose names begin with `start`, in order: the four
+## oaks for "oak_".
+static func named(name: String, start := "") -> Array:
+	var out := family(name).keys().filter(func(piece: String) -> bool: return piece.begins_with(start))
+	out.sort()
+	return out
+
+
+## One of `piece`'s pictures, or what shines of it at night (`lit`: null where
+## nothing of the family does).
+static func texture(name: String, piece: String, frame := 0, lit := false) -> AtlasTexture:
+	var key := "%s/%s/%d/%s" % [name, piece, frame, lit]
+	if not _cuts.has(key):
+		var sheet := (LIT if lit else SHEET) % name
+		var cut: AtlasTexture = null
+		if ResourceLoader.exists(sheet):
+			var at: Array = about(name, piece)["at"]
+			cut = AtlasTexture.new()
+			cut.atlas = load(sheet)
+			cut.region = Rect2(float(at[0]) + frame * float(at[2]), float(at[1]), float(at[2]), float(at[3]))
+		_cuts[key] = cut
+	return _cuts[key]
+
+
+static func foot(name: String, piece: String) -> Vector2:
+	var at: Array = about(name, piece)["foot"]
+	return Vector2(float(at[0]), float(at[1]))
+
+
+## `piece` with its foot at its origin, so a root on the ground line sorts it
+## there and see_through and sway hold it by its foot.
+static func sprite(name: String, piece: String, lit := false) -> Sprite2D:
+	var out := Sprite2D.new()
+	out.texture = texture(name, piece, 0, lit)
+	out.centered = false
+	out.offset = -foot(name, piece)
+	return out

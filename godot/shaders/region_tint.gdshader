@@ -15,10 +15,8 @@ shader_type canvas_item;
 // road_shape.gdshaderinc), as Saltmere's sand has where it meets the grass
 // (PIX-551, sand_shape.gdshaderinc).
 //
-// And what moves in the open air (PIX-223): `sway` leans the top of each quad
-// it draws (a tree, a wheat sheaf, a flower) while its foot stays put - one
-// sprite as one (`sway_alone`, its own beat) or a layer's tiles together;
-// `canopy` sways a whole forest's crowns as one sheet, in pixels. On the
+// Under the ridges' woods (`canopy`) the crown layer is the dark between
+// their trunks; what grows has a shader of its own (tree.gdshader). On the
 // ground (`water_life`) the water swells with light, glints here and there,
 // and foam laps where PunyTerrain.water_map's water meets the land; inland
 // (PIX-306, inland_water.gdshaderinc) rivers, ponds and pools are drawn
@@ -46,15 +44,14 @@ shader_type canvas_item;
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
-#include "res://shaders/see_through.gdshaderinc"
 uniform sampler2D tint_map : filter_linear, repeat_disable;
 uniform vec2 map_pixels;
 uniform vec2 map_origin = vec2(0.0);
 uniform vec2 mask_origin = vec2(0.0);
 uniform float strength = 0.85;
-uniform float sway = 0.0;
-uniform bool sway_alone = false;
-uniform float canopy = 0.0;
+uniform bool canopy = false;
+const vec3 CANOPY_DARK = vec3(0.122, 0.227, 0.173);
+const vec3 CANOPY_SNOW = vec3(0.294, 0.416, 0.525);
 uniform bool water_life = false;
 uniform bool ground_life = false;
 uniform sampler2D water_map : filter_linear, repeat_disable;
@@ -77,10 +74,6 @@ const vec3 OPEN_ICE = vec3(0.9, 0.95, 0.98);
 
 // Where the pixel lies in the plane (see above).
 varying vec2 world_pos;
-// A sprite standing alone (a tree): the y it is sorted on (its foot), in
-// the canvas, so it turns see-through round the hero while it stands over
-// them (PIX-430, see_through.gdshaderinc).
-varying float sorted_on;
 
 const float BAYER[16] = float[16](
 	0.0, 8.0, 2.0, 10.0,
@@ -130,18 +123,7 @@ bool is_water(vec3 c) {
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy + plane_origin;
-	sorted_on = MODEL_MATRIX[3].y;
 	POOL_VERTEX;
-	float lean = canopy * wind_lean(world_pos - plane_origin, 0.0);
-	if (sway > 0.0 && top_corner(VERTEX_ID)) {
-		if (sway_alone) {
-			vec2 foot = MODEL_MATRIX[3].xy;
-			lean += sway * wind_lean(foot, hash(foot + plane_origin) * 6.2832);
-		} else {
-			lean += sway * wind_lean(world_pos - plane_origin, 0.0);
-		}
-	}
-	VERTEX.x += lean;
 }
 
 // A marsh lying in patches among the grass (the Reach's two, PIX-571;
@@ -335,6 +317,11 @@ vec4 moon_stroke(vec2 px) {
 void fragment() {
 	vec4 base = COLOR;  // already the texel times the modulate
 	base.rgb = to_display(base.rgb);
+	if (canopy) {
+		// Nothing but the dark between the trunks: the trees over it are the
+		// woods' (Woods.DEPTHS).
+		base.rgb = CANOPY_DARK;
+	}
 	vec2 art = floor(world_pos);
 	vec3 broad = land_broad(art);
 	vec4 fine = land_fine(art);
@@ -456,9 +443,6 @@ void fragment() {
 	if (rock == CLIFF_ROCK) {
 		base.rgb *= mix(vec3(1.0), CLIFF_NIGHT, world_tone.w);
 	}
-	if (sway_alone) {
-		base.a *= see_through(world_pos - plane_origin, sorted_on);
-	}
 	// Light relief (PIX-528, PIX-529), of the art as it is drawn here, in its
 	// form: none on the water, a puddle, the ice or a bank drawn again over
 	// Shade's.
@@ -466,6 +450,9 @@ void fragment() {
 		NORMAL_MAP = RELIEF_SHAPE(relief_form, relief_tiles);
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
+	}
+	if (canopy && toned && tinted(tint.rgb, SNOW_TINT)) {
+		base.rgb = CANOPY_SNOW;
 	}
 	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {

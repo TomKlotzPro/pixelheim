@@ -43,11 +43,15 @@ PAINTBOX = {
     'deep':    ['1f4a52', '2a6358', '3c7f5e', '579a66', '7db572', 'b5d693'],
     'deepish': ['265c51', '377752', '4f9154', '6eaa58', '93c263', 'cadf8e'],
     'peat':    ['2b3540', '434a45', '5d604a', '7a7753', '9a9264', 'c2b98a'],
-    'snow':    ['5f6ea3', '8296c4', 'a9bfdf', 'cbdcee', 'e6eff5', 'fbfcf8'],
+    'snowfield': ['5f6ea3', '8296c4', 'a9bfdf', 'cbdcee', 'e6eff5', 'fbfcf8'],
     'rime':    ['4b4a6b', '6c6c8a', '8b8ca6', 'a9abbf', 'c3c6d3', 'd9dbe2', 'ecedee'],
     'ash':     ['2e2434', '493e4a', '665a62', '857a7c', 'a39a97', 'c4bcb4'],
-    'cinder':  ['3a2a40', '5a4450', '78605f', '977d73', 'b39a88', 'ccb59c', 'e2d0b5'],
+    'cinders': ['3a2a40', '5a4450', '78605f', '977d73', 'b39a88', 'ccb59c', 'e2d0b5'],
     'soil':    ['3f2a40', '5a3c47', '78524f', '976d5c', 'b48a6e', 'd0aa86'],
+    'snow':    ['41508a', '6d86ba', '9fbbdc', 'cde0ee', 'eff5f4', 'fffdf2'],  # the hubs' own, tone for tone
+    'amber':   [PLUM, '7d4a3c', 'b8742f', 'e0a032', 'f5cd4e', 'fdee94'],
+    'cinder':  ['2c2340', '40344f', '5b4d62', '80717d', 'aa9b9d', 'd3c7ba'],
+    'mire':    [DEEP, '27443f', '43614a', '6a8455', '98aa66', 'c9d08c'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

@@ -138,6 +138,12 @@ static func _foot(node: Node, lights: PackedVector2Array, flames: Array, solid :
 		var size := NightShadows.foot_of_body((shape.shape as RectangleShape2D).size)
 		var middle := shape.position + (_place(body, node) if body != node else Vector2.ZERO)
 		box = Rect2(middle - size / 2.0, size)
+	elif node.has_meta("trunk"):
+		# What grows, its foot its origin (MapView.add_wood).
+		var trunk: Vector2 = node.get_meta("trunk")
+		box = Rect2(Vector2(-trunk.x / 2.0, -trunk.y), trunk)
+	elif node is Sprite2D and (node as Sprite2D).material in [Woods.material(), Woods.material("still")]:
+		return false
 	elif node is Sprite2D and (node as Sprite2D).texture != null:
 		box = _picture_foot((node as Sprite2D).get_rect(), node.get_meta("tall", false))
 		if not box.has_area():
@@ -167,18 +173,16 @@ static func _picture_foot(drawn: Rect2, tall: bool) -> Rect2:
 	return Rect2(Vector2(drawn.get_center().x - foot.x / 2.0, drawn.end.y - foot.y), foot)
 
 
-## Whether `_foot` lays none for a rim's wood, its sprite at `at` showing a
-## picture `size` pixels (`tall` or not), whatever the lights: too low, or
-## its foot in a cell NightShadows.solid holds (rock or the like that blocks,
-## no prop on it; a house's tile may be a roof, which it doesn't) or past
-## the map's cells. RimWoods hands only the others to _foot, and keeps
+## Whether `_foot` lays none for a rim's tree standing at `at`, whatever the
+## lights: its foot in a cell NightShadows.solid holds (rock or the like that
+## blocks, no prop on it; a house's tile may be a roof, which it doesn't) or
+## past the map's cells. RimWoods hands only the others to _foot, and keeps
 ## their rows shown off the screen too (PIX-673: a foot past the screen
 ## casts onto it).
-static func footless(view: MapView, at: Vector2, size: Vector2, tall: bool) -> bool:
-	var box := _picture_foot(Rect2(Vector2(0, -size.y / 2.0) - size / 2.0, size), tall)
-	if not box.has_area() or not NightShadows.on_map(view.data):
+static func footless(view: MapView, at: Vector2) -> bool:
+	if not NightShadows.on_map(view.data):
 		return true
-	var cell := Vector2i((Rect2(at + box.position, box.size).get_center() / TILE).floor())
+	var cell := Vector2i(((at - Vector2(0, Woods.TRUNK.y / 2.0)) / TILE).floor())
 	if not Rect2i(Vector2i.ZERO, view.data.size).has_point(cell):
 		return true
 	var tile: String = view.data.grid.get(cell, "")

@@ -637,7 +637,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/game_clock.gd` — The game's own clock (PIX-276): the time the world has lived, counted in its physics ticks, sixty a second.
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
 - `scripts/goods_page.gd` — What the pack and a counter are both made of, as tools/pack_art.py draws them
-- `scripts/ground_detail.gd` — The small things in the grass (PIX-305): tufts, clover, flowers, pebbles, twigs, and the mire's reeds and sedge, which Scatter.detail picks a cell at a time.
+- `scripts/ground_detail.gd` — The small things in the grass (PIX-305), which Scatter.detail picks a cell at a time
 - `scripts/grown_art.gd` — The foes drawn bigger than their kind (Enemy.growth: the fourteen named ones, Fafnyr on the Night of Bells), drawn anew at that size on the world's own pixels.
 - `scripts/grown_looks.gd` — How each grown foe is drawn (GrownArt): its own stuff in place of its kind's colours, and what the story puts on it.
 - `scripts/grown_pen.gd` — What draws on one frame of a grown foe (GrownArt)
@@ -727,7 +727,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/ruins.gd` — The old stone ruins standing in the open (PIX-381, Tom: « can you revamp this, there are many across the full map, it's super ugly »)
 - `scripts/sand_shape.gd` — Where Saltmere's sand meets its grass and its road (PIX-551), as a mask the ground's shader reads (shaders/sand_shape.gdshaderinc).
 - `scripts/saves_screen.gd` — The saves screen (Esc, and Saves on the title): the first page of each courier's book (FirstPage).
-- `scripts/scatter.gd` — Puny World objects scattered on terrain (PIX-130), and which of them stand in the way (PIX-137).
+- `scripts/scatter.gd` — What grows and lies scattered on open ground (PIX-130), in our own hand's pictures (WorldArt's "nature"), and which of it stands in the way (PIX-137).
 - `scripts/screen.gd` — What every screen shares (PIX-136): the menus, pages and conversations that open over the world.
 - `scripts/seam.gd` — The lines between the Reach's maps (One Reach, PIX-269, steps 5 and 6).
 - `scripts/shader_warm.gd` — Every shader compiled before it is first seen
@@ -821,8 +821,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/waypoints.gd` — Fast travel's choice on the map screen (PIX-241: "on a waypoint, show where it takes you")
 - `scripts/ways.gd` — The ways between maps (PIX-269: "it isn't clear where to walk to go on").
 - `scripts/weather.gd` — Each region's air and the sky's weather (PIX-224).
-- `scripts/woods.gd` — The woods as they stand (PIX-309).
+- `scripts/woods.gd` — The woods as they stand, in the trees our own hand drew (WorldArt's "nature"): composed, not multiplied.
 - `scripts/world.gd` — World orchestration: loads the maps (assets/maps), builds their TileMapLayer, moves the hero through portals and doors, and runs the frame.
+- `scripts/world_art.gd` — What stands in the world, drawn by our own hand in one paintbox (tools/hand/kit.py)
 - `scripts/world_bells.gd` — The Night of Bells on the town map (PIX-253 step 9): Bells holds its rules, this plays them.
 - `scripts/world_camera.gd` — The world's camera (Solid Ground, PIX-260: moved out of world.gd as it was).
 - `scripts/world_delve.gd` — The dungeons' floors as the hero walks them (Solid Ground, PIX-260: moved out of world.gd as they were)

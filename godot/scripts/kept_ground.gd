@@ -150,6 +150,8 @@ const RULED_RIM := 5
 ## How many cells past its half cell the far woods come in over a pad
 ## (_wooded_past, PIX-685).
 const WOODED_IN := 2
+## A cell and the four round it (crowns_on).
+const SIDES: Array[Vector2i] = [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 ## A drawing of a map (its id and variant) -> its KeptGround.
 static var _kept := {}
@@ -163,8 +165,9 @@ static var _props := {}
 static var _skylines := {}
 static var _solids := {}
 static var _camps := {}
-## The same drawing -> its woods: {"fingerprint", "value"} (woods).
-static var _woods := {}
+## Plane cell -> whether the forest crowns it (crowns_on): the maps' files
+## never change.
+static var _crowns_on := {}
 
 
 ## `data`'s ground as drawn (`look`: the village far off drawn in on the
@@ -470,6 +473,15 @@ func _crown_kept(cell: Vector2i) -> bool:
 	return PunyTerrain.crown_kept(_origin + cell, deep)
 
 
+## Whether the forest crowns plane cell `plane` by what lies there alone, the
+## burn aside: _crowned_rows' rule past a drawing's ring (MapView._wooded).
+static func crowns_on(plane: Vector2i) -> bool:
+	if not _crowns_on.has(plane):
+		var walled := func(at: Vector2i) -> bool: return SIDES.all(func(step: Vector2i) -> bool: return ReachPlane.tile(at + step) == "mountain")
+		_crowns_on[plane] = walled.call(plane) and PunyTerrain.crown_kept(plane, SIDES.all(func(step: Vector2i) -> bool: return walled.call(plane + step)))
+	return _crowns_on[plane]
+
+
 ## Whether the forest crowns `cell` past the map's edges on the plane, a cell
 ## of another map, as the far woods do (PIX-685): past every pad, where no
 ## map is drawn, the ridge's tile stands woods on rock whatever map lies
@@ -700,16 +712,6 @@ static func solid(data: MapData, kept: Dictionary, drawn: Dictionary) -> Diction
 		func() -> Dictionary: return Scatter.solid(data, kept, drawn))
 
 
-## What the woods stand on `data` (Woods.pieces in the look Woods.look_at
-## gives it): cell -> its pieces, empty at first, MapView filling it a cell
-## at a time as it draws them and reading it back on every drawing after.
-## A cell's pieces follow from the map's ground and its regions alone (hashes, no dice), so it's kept while those don't change: a
-## village that grows, its ground another, starts its own.
-static func woods(data: MapData) -> Dictionary:
-	return _keep(_woods, data.id + data.variant, hash([data.grid.hash(), data.regions.hash()]),
-		func() -> Dictionary: return {})
-
-
 static func _keep(store: Dictionary, drawing: String, fingerprint: int, work: Callable) -> Dictionary:
 	var kept: Dictionary = store.get(drawing, {})
 	if not kept.is_empty() and int(kept["fingerprint"]) == fingerprint:
@@ -777,9 +779,15 @@ func ground_at(cell: Vector2i) -> int:
 	return _at(ground, cell)
 
 
+## Whether `cell` lies past all this drawing reads (its ring): the ridge
+## runs on there.
+func past(cell: Vector2i) -> bool:
+	var at := cell + Vector2i(_ring, _ring)
+	return at.x < 0 or at.y < 0 or at.x >= _across or at.y * _across >= _crowned.size()
+
+
 ## Whether the forest crowns `cell` (the map's, or past its edges as far as
-## its corners read): the woods' last row over it stands two small trees in
-## front (MapView._edge, PIX-663).
+## its corners read): the woods run on over it (MapView._wooded).
 func crowned_at(cell: Vector2i) -> bool:
 	var at := cell + Vector2i(_ring, _ring)
 	return at.x >= 0 and at.y >= 0 and at.x < _across and at.y * _across < _crowned.size() and _crowned[_index(cell)] == 1
@@ -848,4 +856,3 @@ static func forget() -> void:
 	_skylines.clear()
 	_solids.clear()
 	_camps.clear()
-	_woods.clear()

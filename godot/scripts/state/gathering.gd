@@ -123,7 +123,7 @@ static func deal_cells(dealing: Dictionary, count: int) -> bool:
 		var region: String = map.regions[cell]
 		if not ground.has(region) or map.tile_at(cell) not in ground[region] or kept.has(cell):
 			continue
-		if Scatter.choice(map.grid, cell) >= 0 or not _in_the_open(map, cell):
+		if Scatter.choice(map.grid, cell) != "" or not _in_the_open(map, cell):
 			continue
 		if not out.has(region):
 			out[region] = []

@@ -34,7 +34,8 @@ const STALLS := [[1241, 1243], [1461, 1463], [1681, 1683]]
 const STALL_SINGLE := 1236
 ## The shrine's stone knight comes from the CC0 Puny Dungeon sheet.
 const STATUE := 491
-const FLOWERS := [2656, 2657, 2658, 2659]
+## A bed's flowers, a kind a cell (GroundDetail.GROWS).
+const FLOWERS := ["flowers_red", "flowers_lilac", "flowers_yellow", "flowers_white"]
 const CHEST := 355
 const CHEST_OPEN := 356
 ## A planter on Pixelheim's streets (PIX-382 step 4, Yards' `pot`): the
@@ -83,7 +84,7 @@ const BLOCKS := ["lamp", "well", "shrine", "barrel", "crate", "counter", "fence"
 ## Every prop on an outdoor map, with what it covers:
 ## {"props": [{"kind", "cell", "tiles": [[offset, tile]], "sheet",
 ##   "frames", "foot": Rect2 (no size: walk through), "covers": [cells]}],
-##  "flat": {cell: tile} (flowers, drawn on the ground under everyone),
+##  "flat": {cell: kind} (FLOWERS, drawn on the ground under everyone),
 ##  "drawn": {cell: true} (web prop cells these replace)}.
 static func plan(grid: Dictionary) -> Dictionary:
 	var props: Array = []

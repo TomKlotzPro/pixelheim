@@ -90,6 +90,8 @@ static func chimney_of(door: Vector2i, decor: Dictionary) -> Vector2i:
 static func _add_village_life(view: MapView) -> void:
 	for at: Vector2 in view.skyline["smoke"]:
 		add_smoke_thread(view, at, "far")
+	for cell: Vector2i in view.skyline["growth"]:
+		view.add_wood(view.skyline["growth"][cell], Vector2(cell * TILE) + Woods.foot(cell))
 	for ruin: Rect2i in view.skyline["ruins"]:
 		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
 	# Every lamp glows, but the town's lamps stand close here, small: one
@@ -202,12 +204,17 @@ static func _decor_hamlet(view: MapView) -> void:
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
+				var potted: bool = piece.get("pot", false)
+				if piece.has("tile") and Yards.grows(piece["tile"]) and not potted:
+					view.add_wood(Yards.GROWN[piece["tile"]][0], Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 1))
+					for taken: Vector2i in piece["cells"]:
+						block(view, taken)
+					continue
 				var still := Sprite2D.new()
 				still.centered = false
 				# One of the pack's own stands a tile high (PIX-382, the town's
-				# bushes, sacks and scarecrows); ours as tall as it's drawn.
-				# A planter is the pack's tub, its plant growing out of it.
-				var potted: bool = piece.get("pot", false)
+				# sacks and scarecrows); ours as tall as it's drawn. A planter is
+				# the pack's tub, its plant growing out of it.
 				still.texture = PunyProps.texture(PunyProps.TUB if potted else piece["tile"]) if piece.has("tile") else HamletArt.texture(art)
 				var tall := TILE if piece.has("tile") else HamletArt.size(art).y
 				var root := stand_on(view, still, cell, Vector2(0, TILE - tall))
@@ -237,19 +244,13 @@ static func _decor_hamlet(view: MapView) -> void:
 					awning.use_parent_material = true
 					root.add_child(awning)
 					awnings[cell] = awning
-				var plant := still
+				# A planter's plant and the street lamps cast a shadow (PIX-449).
 				if potted:
-					plant = Sprite2D.new()
-					plant.centered = false
-					plant.texture = PunyProps.texture(piece["tile"])
-					plant.position = still.position - Vector2(0, PunyProps.POT_RISE)
+					var grown: String = Yards.GROWN[piece["tile"]][1]
+					var plant := Woods.sprite(grown)
+					plant.position = still.position + Vector2(TILE / 2.0, TILE - PunyProps.POT_RISE)
 					root.add_child(plant)
-				# The pack's young trees and bushes, a planter's tree and
-				# the street lamps cast a shadow (PIX-449); what grows is toned
-				# as the field's trees are, blue under the moon with them.
-				if piece.has("tile") and Yards.grows(piece["tile"]):
-					plant.material = view.decor_still
-					cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), TILE * MapView.CROWN_SHADOW.x, (TILE + (PunyProps.POT_RISE if potted else 0)) * MapView.CROWN_SHADOW.y)
+					cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), Woods.size(grown).x * MapView.CROWN_SHADOW.x, (Woods.size(grown).y + PunyProps.POT_RISE) * MapView.CROWN_SHADOW.y)
 				elif art == "lamp_post":
 					PropsLayer.lamp_shadow(view, cell, HamletArt.size(art))
 				if piece["kind"] == "stand":

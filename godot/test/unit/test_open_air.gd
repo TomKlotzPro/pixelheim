@@ -15,12 +15,11 @@ func after_each() -> void:
 	GameState.settings.reduce_motion = _reduce_motion
 
 
-func test_the_wind_moves_trees_and_wheat_not_stones() -> void:
-	for tile: int in Scatter.SWAYS:
-		var grows := Scatter.SCATTER.values().any(func(entry: Array) -> bool: return tile in entry[1])
-		assert_true(grows, "tile %d is scattered somewhere" % tile)
-	for still: int in [702, 703, 730, 784, 811, 838]:
-		assert_false(still in Scatter.SWAYS, "a boulder, a log, a twig or a stump stands still")
+func test_the_wind_moves_what_grows_not_stones() -> void:
+	for piece: String in ["oak_1", "pine_2", "bush_1", "wheat_4", "reed_1"]:
+		assert_same((autofree(Woods.sprite(piece)) as Sprite2D).material, Woods.material(), "%s in the wind" % piece)
+	for piece: String in ["boulder", "rock_1", "log_1", "stump_2", "mushroom_1"]:
+		assert_same((autofree(Woods.sprite(piece)) as Sprite2D).material, Woods.material("still"), "%s stands still" % piece)
 
 
 func test_the_water_map_finds_rivers_seas_and_what_spans_them() -> void:

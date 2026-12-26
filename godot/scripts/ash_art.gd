@@ -1,9 +1,8 @@
 class_name AshArt
 ## areas: travel field +blackiron* +overworld* +mountain_road*
 ## What burnt land and a mine stand in that Shade's sheets don't draw
-## (PIX-308): dead trees, black and bare, on the burnt rock where his pines
-## stood; the timber shoring at a working's face, boarded across; spoil
-## heaped at its foot. Drawn here a pixel a letter in his manner (a dark
+## (PIX-308): the timber shoring at a working's face, boarded across; spoil
+## heaped at its foot; what is left standing of a burnt stead. Drawn here a pixel a letter in his manner (a dark
 ## outline, light from the top left) and in his dungeon sheet's woods, so
 ## they sit beside his art as his: our own, drawn in code on purpose.
 
@@ -18,75 +17,6 @@ const INKS := {
 	"E": Color("e0743a"), "F": Color("e8b04a"),
 	"G": Color("4b474c"), "H": Color("6b676a"), "J": Color("8d8986"),
 }
-## Dead trees, their foot on the bottom row: tall and broken, short and
-## split, forked, and a stump with an ember in its crack.
-const SNAGS := [
-	[
-		".......K........",
-		"......KPK.......",
-		"......KPK.......",
-		"..K...KXK...K...",
-		"...K..KPK..K....",
-		"....KKKXKKK.....",
-		"......KPK.......",
-		"......KXK.......",
-		"..K...KPK..K....",
-		"...KK.KXK.K.....",
-		".....KKPKK......",
-		"......KPXK......",
-		"......KPXK......",
-		"......KPXK..K...",
-		"......KPXKKK....",
-		"......KPXK......",
-		"......KPXK......",
-		".....KPPXNK.....",
-		".....KPXXNK.....",
-		"....KPXXNNNK....",
-		"...UQKKKKKKQQ...",
-		"....UQQQQQQQ....",
-	],
-	[
-		".........K......",
-		"........KP......",
-		"....K...KX......",
-		".....K..KPK.....",
-		"......KKKXK.....",
-		"......KPXK......",
-		"......KPXK.K....",
-		"......KPXKK.....",
-		"......KPXK......",
-		".....KPPXNK.....",
-		"....KPPXXNNK....",
-		"...UQKKKKKKQ....",
-		"....UQQQQQQ.....",
-	],
-	[
-		"..K.......K.....",
-		"..KK.....KK.....",
-		"...KP...KP......",
-		"....KP.KPK......",
-		".....KPPXK......",
-		"......KPXK......",
-		"......KPXK......",
-		"......KPXK..K...",
-		"......KPXKKK....",
-		"......KPXK......",
-		"......KPXK......",
-		".....KPXXNK.....",
-		"....KPXXXNNK....",
-		"...UQKKKKKKQQ...",
-		"....UQQQQQQQ....",
-	],
-	[
-		"......KKK.......",
-		".....KPXNK......",
-		".....KPENK......",
-		".....KPXNK......",
-		"....KPPXNNK.....",
-		"...UQKKKKKKQ....",
-		"....UQQQQQ......",
-	],
-]
 ## A working's face: timber posts and a lintel shoring the rock, the way
 ## in boarded across.
 const SHORING := [
@@ -242,22 +172,20 @@ const DOORFRAME := [
 	"UQKKKQ....UQKKQQ",
 ]
 const TILE := 16
-## A dead tree's picture is two cells tall, its foot at the bottom.
-const SNAG_HEIGHT := 32
 
 static var _textures := {}
 
 
 ## A piece's picture by name: "shoring", "spoil_a", "spoil_b", "log", "beam",
-## "chimney", "post", "doorframe", or "snag_<n>" (SNAGS), made once a session.
+## "chimney", "post" or "doorframe", made once a session.
 static func texture(name: String) -> Texture2D:
 	if not _textures.has(name):
 		_textures[name] = ImageTexture.create_from_image(draw(name))
 	return _textures[name]
 
 
-## Piece `name`, drawn: 16 px wide, a cell tall (a dead tree two); the
-## beam and a stead's standing pieces their own rows and no more.
+## Piece `name`, drawn: 16 px wide, a cell tall; the beam and a stead's
+## standing pieces their own rows and no more.
 static func draw(name: String) -> Image:
 	var rows: Array = []
 	var height := TILE
@@ -273,12 +201,9 @@ static func draw(name: String) -> Image:
 		"beam":
 			rows = BEAM
 			height = rows.size()
-		"chimney", "post", "doorframe":
+		_:
 			rows = {"chimney": CHIMNEY, "post": POST, "doorframe": DOORFRAME}[name]
 			height = rows.size()
-		_:
-			rows = SNAGS[int(name.trim_prefix("snag_")) % SNAGS.size()]
-			height = SNAG_HEIGHT
 	var image := Image.create((rows[0] as String).length(), height, false, Image.FORMAT_RGBA8)
 	image.fill(Color(0, 0, 0, 0))
 	# Feet on the bottom row (the heaps one up, on the ground's middle).

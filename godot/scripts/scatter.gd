@@ -1,35 +1,36 @@
 class_name Scatter
 ## areas: travel field
-## Puny World objects scattered on terrain (PIX-130), and which of them stand
-## in the way (PIX-137). Pure: world.gd draws what these pick.
+## What grows and lies scattered on open ground (PIX-130), in our own hand's
+## pictures (WorldArt's "nature"), and which of it stands in the way
+## (PIX-137). The woods compose themselves (Woods). Pure: MapView draws what
+## these pick.
 
-## Picked by cell hash: tile id -> [density %, [Puny World tile ids]].
-## Forests grow pines and round trees (in clumps: their density is Woods'),
-## the ridges' rims carry pines and boulders (RIM), fields the odd stone or
-## stump, and crops stand in rows of wheat.
+## Picked by cell hash: tile id -> [density %, [the kinds, each the pictures
+## it comes in]]. The ridges' rims carry boulders and a small pine (RIM),
+## fields the odd stone or stump, and crops stand in rows of ripe wheat (a
+## field of mixed ages is patchwork).
 const SCATTER := {
-	"forest": [0, [197, 224, 251, 206, 233, 260, 705, 729, 732, 783, 810]],
-	"mountain": [0, [197, 224, 251, 783, 810, 702]],
-	"grass": [3, [702, 703, 730, 784]],
-	"ash": [6, [702, 703, 784, 811, 838]],
-	"marsh": [10, [703, 732, 838]],
-	"crops": [100, [756, 757]],
+	"mountain": [0, [["rock_1", "rock_2", "rock_3", "rock_4", "boulder"], ["bush_2"], ["fern_1", "fern_2"], ["pine_small_2"], ["bush_1", "bush_3"]]],
+	"grass": [3, [["rock_1", "rock_2", "rock_3"], ["fern_1", "log_1", "fern_2", "bush_3"], ["bush_2", "bush_1"], ["bush_1", "stump_1", "bush_2", "stump_2"]]],
+	"ash": [6, [["rock_burnt_1", "rock_burnt_2"], ["bush_burnt"], ["dead_small_1"], ["dead_small_2"], ["bush_burnt"]]],
+	"marsh": [10, [["grass_tall_2", "log_1", "grass_tall_1"], ["mire_1", "mire_2"], ["grass_tall_1", "grass_tall_2", "grass_tall_3"]]],
+	"crops": [100, [["wheat_4"]]],
 }
-## Field decor that stands in the way (a bush, stumps, a marsh tree), and
-## what lies flat to step over (a log, a twig). Forests and crops stay walk-
-## through, as the web's are.
-const SOLID := [702, 730, 732, 784, 811]
-const FLAT := [703, 838]
+## Which of a tile's kinds stand in the way (a stone, a bush, stumps, dead
+## trees, a marsh tree), by their place in its list. The others (a fern, a
+## log) are stepped over; forests and crops stay walk-through, as the web's
+## are.
+const SOLID := {"grass": [0, 2, 3], "ash": [0, 2, 3], "marsh": [1]}
 const FIELDS := ["grass", "ash", "marsh"]
-## What the wind moves (PIX-223): the trees, and the wheat in the fields.
-const SWAYS := [197, 224, 251, 206, 233, 260, 705, 729, 732, 783, 810, 756, 757]
+## The rock and the boulders, which the burnt rock keeps (PIX-308).
+const BOULDERS := ["rock_1", "rock_2", "rock_3", "rock_4", "boulder"]
 ## A solid one's foot, in pixels from its cell's top-left: it covers the
 ## middle-bottom of the cell, as PunyProps' feet do.
 const FOOT := Rect2(3, 6, 10, 10)
 ## The stumps are six pixels wide in the middle of their cell: what stops
 ## the hero is their base, no wider than they are drawn (PIX-571: FOOT's ten
 ## by ten stopped a hero whose feet passed clear above one, on open grass).
-const STUMPS := [730, 784, 811]
+const STUMPS := ["bush_1", "bush_2", "stump_1", "stump_2", "dead_small_1", "dead_small_2"]
 const STUMP_FOOT := Rect2(5, 11, 6, 3)
 ## A stump's body, which a hero walking up into it steps round
 ## (Player.STUMP_REACH, PIX-672).
@@ -100,34 +101,40 @@ const DUNES := ["grass", "flowers", "forest", "path"]
 ## rock's cells facing open ground, and of those a row behind them, grow a
 ## pine or a boulder stepping out of the forest's crown; deeper in, the crown
 ## covers the rock and nothing stands over it.
-const RIM := 45
-const BEHIND_RIM := 18
+const RIM := 32
+const BEHIND_RIM := 14
 
 
-## The foot of the solid decor `tile`: a stump's own base, else FOOT.
-static func foot(tile: int) -> Rect2:
-	return STUMP_FOOT if tile in STUMPS else FOOT
+## The foot of the solid decor `piece`: a stump's own base, else FOOT.
+static func foot(piece: String) -> Rect2:
+	return STUMP_FOOT if piece in STUMPS else FOOT
 
 
-## The Puny World decor a cell grows, or -1. A forest grows in clumps, glades
-## and thickets (Woods.forest_choice, PIX-309); a ridge on its rim.
-static func choice(grid: Dictionary, cell: Vector2i) -> int:
+## What a cell grows (one of the family's pictures), "" for nothing; a ridge
+## on its rim. A forest's trees are the woods' (Woods.grows).
+static func choice(grid: Dictionary, cell: Vector2i) -> String:
+	var kind := _kind(grid, cell)
+	if kind < 0:
+		return ""
+	var comes: Array = SCATTER[grid[cell]][1][kind]
+	return comes[(absi(hash(cell)) >> 11) % comes.size()]
+
+
+## Whether what a cell grows stands in the way.
+static func blocks(grid: Dictionary, cell: Vector2i) -> bool:
+	return _kind(grid, cell) in SOLID.get(grid.get(cell, ""), [])
+
+
+## Which of its tile's kinds (SCATTER) a cell grows, -1 for none.
+static func _kind(grid: Dictionary, cell: Vector2i) -> int:
 	var tile: String = grid.get(cell, "")
 	if not SCATTER.has(tile):
 		return -1
-	if tile == "forest":
-		return Woods.forest_choice(cell, SCATTER[tile][1])
 	var h := absi(hash(cell))
-	if tile == "mountain":
-		var share := _rim_share(grid, cell)
-		if h % 100 >= share:
-			return -1
-		var picks: Array = SCATTER[tile][1]
-		return picks[(h >> 7) % picks.size()]
-	if h % 100 >= SCATTER[tile][0] or (tile == "grass" and not _by_woods(grid, cell)):
+	var share: int = _rim_share(grid, cell) if tile == "mountain" else SCATTER[tile][0]
+	if h % 100 >= share or (tile == "grass" and not _by_woods(grid, cell)):
 		return -1
-	var choices: Array = SCATTER[tile][1]
-	return choices[(h >> 7) % choices.size()]
+	return (h >> 7) % (SCATTER[tile][1] as Array).size()
 
 
 ## The share (%) of a ridge's cell that grows a pine or a rock: RIM on its
@@ -154,7 +161,7 @@ static func detail(grid: Dictionary, cell: Vector2i, region := "") -> String:
 		tile = "bank"
 	elif _dune(grid, cell):
 		tile = "dune"
-	if not DETAIL.has(tile) or choice(grid, cell) >= 0:
+	if not DETAIL.has(tile) or _kind(grid, cell) >= 0:
 		return ""
 	if tile == "marsh" and region == FEN_REGION:
 		tile = "fen"
@@ -228,7 +235,7 @@ static func _detail_hash(cell: Vector2i) -> int:
 	return absi(hash(Vector3i(cell.x, cell.y, 305)))
 
 
-## The field decor that blocks on a map: cell -> tile. Only a bush, stump or
+## The field decor that blocks on a map: cell -> what. Only a bush, stump or
 ## tree on open ground whose every neighbour, corners too, stays open, so one
 ## never closes a way; never on a `kept` cell (where the hero arrives, a
 ## villager's home, a chest) or where a prop stands (`drawn`).
@@ -239,7 +246,7 @@ static func solid(data: MapData, kept: Dictionary, drawn: Dictionary) -> Diction
 	for cell: Vector2i in cells:
 		if data.grid[cell] not in FIELDS or kept.has(cell) or drawn.has(cell):
 			continue
-		if choice(data.grid, cell) not in SOLID:
+		if not blocks(data.grid, cell):
 			continue
 		var open := true
 		for dy: int in [-1, 0, 1]:

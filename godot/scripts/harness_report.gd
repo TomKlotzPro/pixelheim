@@ -413,7 +413,7 @@ func field_day() -> String:
 func field_decor() -> String:
 	if world.view == null or not PunyTerrain.is_outdoor(world.map.grid):
 		return ""
-	return str(world.view.field.size())
+	return str(world.view.field.size() + world.view.woods.size())
 
 
 func field_delivered() -> String:

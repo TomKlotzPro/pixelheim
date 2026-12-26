@@ -120,15 +120,13 @@ func test_every_tile_the_reach_draws_is_made_ahead() -> void:
 			for tile: int in [PunyTerrain.object_at(look, cell), PunyTerrain.wall_piece(view.data.grid, cell)]:
 				if tile >= 0:
 					used[tile] = true
-		for part: String in ["objects", "growth"]:
-			for tile: int in view.skyline.get(part, {}).values():
-				used[tile] = true
+		for tile: int in view.skyline.get("objects", {}).values():
+			used[tile] = true
 		for tile: int in used:
 			assert_true(terrain.has(tile), "%s draws Puny World tile %d, made ahead" % [map_id, tile])
-		var built: Array = view.buildings["pieces"].values() + view.buildings["decor"].values() + view.outdoor_props["flat"].values() \
-			+ view.rampart.get("pieces", {}).values()
+		var built: Array = view.buildings["pieces"].values() + view.buildings["decor"].values() + view.rampart.get("pieces", {}).values()
 		for tile: int in built:
-			assert_true(town.has(tile), "%s draws house or flower tile %d, made ahead" % [map_id, tile])
+			assert_true(town.has(tile), "%s draws house tile %d, made ahead" % [map_id, tile])
 
 
 ## PIX-659's review, PIX-660: a map stands the woods over the map across a
