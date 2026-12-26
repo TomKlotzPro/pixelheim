@@ -524,7 +524,7 @@ WHO['child_alt'] = dict(
                .....sssss.....''')),
     over={0: (-4, 0, R('.WWwWWw.')), 1: (-3, 0, R('.WWWw.'))},
     rest={0: {'l': [(18, 32), (17, 34), (20, 35)], 'r': [(27, 32), (30, 33), (31, 30)]}}, give='l',
-    faces={'one': [(4, 5, R('fffffff eefffef'))], 'glad': [(4, 5, R('fefffef efefefe'))]},
+    faces={'glad': [(4, 5, R('fefffef efefefe'))]},
     task=[{'l': [(18, 32), (18, 34), (21, 34)], 'r': [(27, 32), (28, 34), (24, 34)], 'front': 'l'}, {'l': [(18, 32), (17, 34), (17, 32)], 'r': [(27, 32), (28, 34), (28, 32)], 'face': 'glad'},
           {'l': [(18, 32), (18, 34), (21, 34)], 'r': [(27, 32), (28, 34), (24, 34)], 'front': 'l'}, {'l': [(18, 32), (16, 32), (15, 29)], 'r': [(27, 32), (29, 32), (30, 29)], 'face': 'glad'}])
 
@@ -574,7 +574,7 @@ WHO['tomas'] = dict(
     task=[{'face': 'doze', 'down': 1, 'head': (0, 1)}, {'face': 'doze', 'down': 1}, {'face': 'snore', 'air': [(34, 14, R('WWW ..W .W. WWW'))]}, {'face': 'snore', 'air': [(34, 11, R('WWWW ...W ..W. .W.. WWWW'))]}])
 
 WHO['mira'] = dict(
-    build='woman', skin='fair', H=('soot', 3), A=('lilac', 1), C=('lilac', 1), X=('thatch', 4), props={'glove': (R('.W. lL. IlL iIl .i.'), (1, 3))},
+    build='woman', skin='fair', H=('soot', 3), A=('lilac', 1), C=('lilac', 1), X=('thatch', 4), props={'glove': (R('l.i liI liI .iI .iI .iI'), (1, 2))},
     head=(R('''......HHhj..Rr.
                .....HhhhjjTu..
                .....HhhjjTt...
@@ -624,7 +624,7 @@ WHO['mira'] = dict(
                ..jhj.hj.hjj...
                ...j..j...j....''')),
     over={0: (-4, 0, R('XXXxxxzz .XxXxxz. ..yXzz..')), 1: (-4, 0, R('.XXxxxz. ..xXxxz.')), 2: (-4, 0, R('XXXxxxzz .XxXxxz.'))},
-    rest={0: {'r': [(28, 29), (31, 31), (31, 28)]}, 1: {'r': [(21, 29), (26, 32), (31, 30)]}}, held={0: [('glove', 'r', 1)], 1: [('glove', 'r', 1)]}, give='l',
+    rest={0: {'r': [(28, 29), (32, 29), (32, 25)]}, 1: {'r': [(21, 29), (25, 32), (30, 32), (31, 28)]}}, held={0: [('glove', 'r', 1)], 1: [('glove', 'r', 1)]}, give='l',
     task=[{'r': [(28, 29), (30, 31), (28, 29)], 'more': [(26, 27, R('YY'))]}, {'r': [(28, 29), (31, 30), (32, 27)], 'more': [(25, 27, R('YYYY... ....YYY'))]},
           {'r': [(28, 29), (32, 28), (33, 23)], 'more': [(25, 23, R('.......Y ......Y. .....Y.. ...YY... YYY.....'))]},
           {'r': [(28, 29), (31, 30), (32, 27)], 'more': [(25, 27, R('YYYY... ....YYY'))]}])
@@ -724,13 +724,12 @@ WHO['fenn'] = dict(
                    ....ssssss....'''))),
     over={0: (-4, 0, R('.uffFfu. .u.ff.U. .u....U. .u....U. .u....U. MMMYyMMK')), 1: (-3, 0, R('...u... ..u.... ..u.... ..u.... ..u....')), 2: (-4, 0, R('.u....U. ..u..U.. ...uU... ..u..U.. .u....U.'))},
     rest={0: {'l': [(17, 29), (16, 31), (19, 31)], 'r': [(29, 29), (30, 31), (27, 31)]}},
-    faces={'nod': [(3, 7, R('fffffff eefffee'))], 'up': [(8, 9, R('...... mfffff ffffff')), (13, 8, R('.Yy'))]},
+    faces={'nod': [(3, 7, R('fffffff eefffee'))]},
     task=[{'face': 'nod'}, {'face': 'nod', 'head': (0, 1)}, {'face': 'nod', 'head': (0, 1), 'down': 1}, {'head': (1, 0)}])
 
 WHO['keeper'] = dict(
     build='stout_robe', skin='fair', H=('lilac', 4), A=('lilac', 3), X=('lilac', 3),
-    props={'broom': (R('...tu... ...tu... ...tu... ...tu... ...tu... ...tu... ..rrrq.. .YyyyOo. .YyyOyo. YyYyoyoo YyoYyoOo YoyYo.oo'), (3, 4)),
-           'broom_up': (R('Y.oY.y.o YyoYyoyo .YyOyyoo .Yyyyoo. ..rrrq.. ...tu... ...tu... ...tu... ...tu... ...tu... ...tu... ...tu... ...tu...'), (3, 9))},
+    props={'broom': (R('...tu... ...tu... ...tu... ...tu... ...tu... ...tu... ..rrrq.. .YyyyOo. .YyyOyo. YyYyoyoo YyoYyoOo YoyYo.oo'), (3, 4))},
     head=((0, R('''.........XXxx....
                    .......XXxxxxz...
                    ......XXxxxzz.z..
@@ -786,7 +785,7 @@ WHO['keeper'] = dict(
 
 # ---------------------------------------------------------------- Saltmere
 WHO['brin'] = dict(
-    build='man', skin='brown', H=('soot', 3), A=('blue', 1), C=('blue', 1), X=('blue', 3), props={'glass': (R('yY..... oyyYY.. .oooyLL ....oLL'), (1, 1)), 'glass_up': (R('..LL .yLL .Yy. .yo. Yy.. yo..'), (0, 4))},
+    build='man', skin='brown', H=('soot', 3), A=('blue', 1), C=('blue', 1), X=('blue', 3), props={'glass': (R('yY..... oyyYY.. .oooyLL ....oLL'), (1, 1))},
     head=(R('''....HHhhh....
                ..HHhhhhhhj..
                .HHhhhhhhhhj.
@@ -913,7 +912,7 @@ WHO['ola'] = dict(
 
 WHO['marta'] = dict(
     build='woman', skin='fair', H=('tile', 3), A=('plaster', 4), C=('timber', 3), sleeve='wvV', line='V', bare=.45,
-    props={'can': (R('.....4y ....43. ...43.. .4443.. 4544332 4544332 3433322'), (2, 6)), 'mallet': (R('uTTTu uttUU ..t.. ..t.. ..u..'), (2, 4))},
+    props={'can': (R('.....4y ....43. ...43.. .4443.. 4544332 4544332 3433322'), (2, 6))},
     head=(R('''.....HHHhh.....
                ...HHHjhhhhj...
                ..HHhhjhhhhhj..
@@ -1564,23 +1563,23 @@ WHO['monk'] = dict(
 # ---------------------------------------------------------------- the Frostgate, and those who live alone
 WHO['gunnar'] = dict(
     build='stout', skin='pale', H=('thatch', 5), A=('blue', 3), C=('timber', 3), X=('timber', 3), drop=2,
-    head=(R('''.....WWWWww....
-               ...WWWWWWWwv...
-               ..WWWWWWWwwwv..
-               ..WvWWvWWvwwv..
-               .HWvhhWhhvhwj..
-               .HhvffWfffhhjJ.
-               .HhHHhffHHhsjJ.
-               .hhfefffefssjJ.
-               .hhfefffefssjj.
-               .hhpfRRffpssjj.
-               .HHHhRrhhhhhjj.
-               .HhHhhmmhhhhjj.
-               ..HhhWhhhWhjj..
-               ..hhhWhhhvhjj..
-               ...hWhhhWhjj...
-               ....vhhhvjj....
-               ......hjj......'''),
+    head=(R('''.......WWWWww......
+               .....WWWWWWWwv.....
+               ....WWWWWWWwwwv....
+               ....WvWWvWWvwwv....
+               ...HWvhhWhhvhwj....
+               ...HhvffWfffhhjJ...
+               ...HhHHhffHHhsjJ...
+               ...hhfefffefssjJ...
+               ...hhfefffefssjj...
+               ...hhpfRRffpssjj...
+               ...HHHhRrhhhhhjj...
+               ..XHhHhhmmhhhhjjx..
+               .XxXHhhWhhhWhjjXxz.
+               XxXzhhhWhhhvhjjxXxz
+               .xXxzhWhhhWhjjzxxz.
+               ..xzxzvhhhvjjzxzz..
+               ....zz..hjj..zz....'''),
           R('''....WWWWww.....
                ..WWWWWWWwwv...
                .WWWWWWWWwwwv..
@@ -1658,7 +1657,7 @@ WHO['linnea'] = dict(
                ...jssssssjj...''')),
     over={0: (-4, 0, R('.lLffLl. ..ILLI.. ...Yy... ...IB... ...Yy...')), 1: (-3, 0, R('.lLLff. ....LL.'))},
     rest={0: {'r': [(28, 29), (31, 32), (32, 30)]}, 1: {'r': [(21, 29), (26, 32), (30, 31)]}}, held={0: [('ball', 'r', 0)], 1: [('ball', 'r', 0)]},
-    faces={'up': [(5, 5, R('fefffef fefffef fffffff'))], 'glad': [(5, 6, R('fefffef efefefe'))]},
+    faces={'glad': [(5, 6, R('fefffef efefefe'))]},
     task=[{}, {'r': [(28, 29), (31, 32), (32, 29)], 'things': [], 'more': [(31, 19, R('.WW. WWWw WWwv .wv.'))]}, {'r': [(28, 29), (31, 32), (32, 29)], 'things': [], 'more': [(31, 14, R('.WW. WWWw WWwv .wv.'))], 'face': 'glad'},
           {'r': [(28, 29), (31, 32), (32, 30)], 'things': [], 'more': [(31, 21, R('.WW. WWWw WWwv .wv.'))], 'face': 'glad'}])
 
@@ -1782,7 +1781,7 @@ WHO['odile'] = dict(
 WHO['bertil'] = dict(
     build='stout', skin='fair', H=('hair', 2), A=('pine', 3), C=('timber', 3), drop=5,
     props={'axe': (R('.tu.... .tu554. .tu5544 .tu4443 .tu4433 .tu333. .tu.... .tu.... .tu.... .tu.... .tu.... .tu.... .tu.... .tU.... .uU....'), (1, 9)),
-           'axe_down': (R('...443. ..54433 ..54333 .554433 ..tu332 .tu.... tu..... u......'), (0, 6)), 'stone': (R('5444 4332'), (1, 1)),
+           'stone': (R('5444 4332'), (1, 1)),
            'back': SHOULDERED},
     head=(R('''.....HHHhhh....
                ...HHHhHhhhhj..

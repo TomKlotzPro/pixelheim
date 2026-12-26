@@ -1196,12 +1196,12 @@
         "mapId": "overworld",
         "x": 54,
         "y": 40,
-        "wander": true
+        "wander": false
       },
       "home": {
         "x": 38,
         "y": 4,
-        "wander": true
+        "wander": false
       },
       "ask": {
         "kind": "deliver",

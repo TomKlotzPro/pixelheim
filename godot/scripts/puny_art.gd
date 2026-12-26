@@ -163,7 +163,7 @@ const PETS := {
 	"dog": {"sheet": "beasts/Blonde-Dog-32x32.png", "family": "beast", "scale": 2.0 / 3.0},
 }
 ## Who stands in for a sprite nobody drew.
-const ANYONE := "wat"
+const ANYONE := "ivo"
 
 ## The grey wolf's coat, light to dark, its outline left dark: a spec's `dye`
 ## is the middle of the ramp drawn in its place.

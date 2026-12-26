@@ -167,7 +167,8 @@ def stride(rows):
 
 
 def draw(who, facing, pose):
-    """One frame. `pose`: down (the breath, in rows), step (of a walk or None), l and r (each arm's points), face, head [dx, dy], and what is held."""
+    """One frame. `pose`: down (the breath, in rows), step (of a walk or None), l and r (each arm's points), front (the arm before the head), face, head
+    (its dx, dy); things and behind, what is held and what stands behind if not the usual; more and air, maps laid on top, air with no line round it."""
     b, k = BUILDS[who['build']], key(who)
     c = Cel(CELL, CELL)
     down, step = pose.get('down', 0), pose.get('step')

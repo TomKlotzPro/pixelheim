@@ -151,7 +151,6 @@
       "id": "stuck_cow",
       "name": "Wat the Farmer",
       "look": "wat",
-      "prop": {"animal": "cow"},
       "news": true,
       "at": [["overworld", 15, 21, 16, 21], ["overworld", 35, 34, 36, 34], ["frostgate", 11, 39, 12, 39]],
       "lines": [
