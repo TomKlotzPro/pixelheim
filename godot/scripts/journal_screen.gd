@@ -128,7 +128,10 @@ func _command(event: InputEvent) -> Callable:
 		if page.is_valid():
 			return page
 	if event.is_action_pressed("move_left") or event.is_action_pressed("move_right"):
-		return _switch.bind(-1 if event.is_action_pressed("move_left") else 1)
+		var side := -1 if event.is_action_pressed("move_left") else 1
+		# The postmarks lie in rows: across one first, then the next tab.
+		var beside := _place_beside(side) if tab == "book" else -1
+		return _choose.bind(beside) if beside >= 0 else _switch.bind(side)
 	# A held key runs down a list, and stops at its end.
 	var held := event.is_echo()
 	var by := -1 if event.is_action_pressed("move_up", true) else (1 if event.is_action_pressed("move_down", true) else 0)
@@ -1022,13 +1025,15 @@ func _thread() -> void:
 		if row >= 0:
 			_art.stamp(over, "shared/bow", [at, standing[row]["mid"]])
 	elif rows.any(func(thread: Dictionary) -> bool: return thread["id"] == followed):
-		# Run out of the window, it is tied at the edge it left by.
+		# Run out of the window, the thread goes over the edge it left by, its
+		# bow with it (tied there, it was read as the next row's).
 		var window: Array = _list["window"]
 		var order := rows.find_custom(func(thread: Dictionary) -> bool: return thread["id"] == followed)
-		var y: float = standing[row]["mid"] if row >= 0 else (window[1] + 14.0 if standing.is_empty() or order < standing[0]["index"] else float(window[1] + window[3]))
+		var y: float = standing[row]["mid"] if row >= 0 else (float(window[1]) + 3.0 if standing.is_empty() or order < standing[0]["index"] else float(window[1] + window[3]))
 		_art.lay(over, "journal/thread_rows")
 		_art.stretch(over, "journal/thread_fall", Vector2(at, 33), 0.0, maxf(2.0, y - 33.0))
-		_art.stamp(over, "shared/bow", [at, y])
+		if row >= 0:
+			_art.stamp(over, "shared/bow", [at, y])
 		over.add_child(Book.stamp("pin", mark["pin_right"]))
 	if fresh and not GameState.settings.reduce_motion:
 		over.modulate.a = 0.0
@@ -1382,6 +1387,22 @@ func _place_by(by: int) -> int:
 			if Post.book()[at]["place"] in places:
 				order.append(Post.book()[at]["place"])
 	return places.find(order[wrapi(order.find(places[selected]) + by, 0, order.size())])
+
+
+## The known place to the left or right of the chosen one on its row, -1 past
+## the last.
+func _place_beside(by: int) -> int:
+	if places.is_empty():
+		return -1
+	var book := Post.book()
+	var columns := int(_art.marks["postmarks"]["columns"])
+	var at := book.find_custom(func(page: Dictionary) -> bool: return page["place"] == places[selected])
+	var to := at + by
+	while to >= 0 and to < book.size() and to / columns == at / columns:
+		if book[to]["place"] in places:
+			return places.find(book[to]["place"])
+		to += by
+	return -1
 
 
 ## The chosen place's page: its postmark, the day it was first stamped, who

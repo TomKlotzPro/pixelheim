@@ -599,7 +599,7 @@ func _rows() -> Array[Dictionary]:
 			"enabled": hero.stat_points > 0,
 			"does": Text.t("raise it to %d") % (int(hero.stats[stat]) + 1),
 			"rests": "",
-			"why": Text.t("No stat points to spend. Level up to earn more."),
+			"why": Text.t("No points to spend. Level up for more."),
 			"action": _spend.bind(stat),
 		})
 	# Beyond a whole tree (PIX-217): its spare skill points buy ranks here.

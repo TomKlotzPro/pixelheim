@@ -8,8 +8,10 @@ firstlamp-asks-fr | --firstlamp far --map town --at 40,26 --seen maren_tin,bells
 firstlamp-asks-once | --firstlamp far --map town --at 40,26 --seen maren_tin,bells_collar,ending_home,fafnyr_lamp --wait 2 | map=town open=none | town story
 firstlamp-asks-early | --firstlamp far --map town --at 40,26 --seen maren_tin,bells_collar --hunted hollow_king --wait 2 | map=town open=none next=morvax_choice | town story
 firstlamp-brings | --firstlamp far --map mountain_road --at 21,9 --seen maren_tin,bells_collar,vault_door,ending_stay,fafnyr_lamp --hunted hollow_king --post open --wait 2 --lang en | map=mountain_road open=dialogue_box said=Courier\. You went all the way down, and you left the lamp\..* post=.*bag:1.* next=lamp_home | story travel
-# Beside the throne once the King has let go of it, then to Aske.
-firstlamp-found | --firstlamp far --map vault_5 --seen maren_tin,bells_collar,vault_door,ending_home,fafnyr_lamp --hunted hollow_king --post open --wait 2 --lang en | map=vault_5 open=none post=.*bag:1.* plate=By the throne stands one small brass lamp.* next=lamp_home | dungeon story
+# Beside the throne once the King has let go of it, there to be taken, then to
+# Aske.
+firstlamp-waits | --firstlamp far --map vault_5 --at 45,14 --seen maren_tin,bells_collar,vault_door,ending_home,fafnyr_lamp --hunted hollow_king --post open --wait 2 --lang en | map=vault_5 open=none post=.*bag:0.* nextsays=Take the first lamp from beside the throne.* | dungeon story
+firstlamp-found | --firstlamp far --map vault_5 --seen maren_tin,bells_collar,vault_door,ending_home,fafnyr_lamp --hunted hollow_king --post open --at 45,14 --keys wait,wait,wait,wait,wait,wait,w,e --wait 1 --lang en | map=vault_5 open=none post=.*bag:1.* plate=By the throne stands one small brass lamp.* next=lamp_home | dungeon story
 firstlamp-aske | --map town --town-tier 4 --delivered letter_aske --post heir_gate --hunted rimefang,hollow_king --seen vault_door,ending_home --keys e,e,e,e --lang en | map=town post=.*bag:0,sent:1.* next=lamp_lit | town story quest
 # The first night by the gate after that, wherever the save stood in the
 # Vault: the scene, dark but for the windows, and skipped or not no street

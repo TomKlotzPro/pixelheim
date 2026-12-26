@@ -175,6 +175,16 @@ func test_a_blow_on_the_hero_drops_it_and_one_on_him_costs_him_one() -> void:
 	assert_null(_world.player.carrying)
 
 
+## Asked twice in a breath, he printed twice over himself.
+func test_he_says_a_thing_once_while_it_is_up() -> void:
+	var before := _said().size()
+	_count._say("Mine!")
+	_count._say("Mine!")
+	assert_eq(_said().size(), before + 1)
+	_count._say("Mine too!")
+	assert_eq(_said().size(), before + 2)
+
+
 func test_at_five_he_stands_down_and_his_guards_with_him() -> void:
 	var guard := _foe(Bestiary.spawn("boneknight", false, 0), Vector2i(44, 11))
 	guard.spawn_id = _king.named["guards"]

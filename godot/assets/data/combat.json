@@ -6437,6 +6437,7 @@
             7.0
           ],
           "monsterId": "skeleton",
+          "level": 10,
           "says": "%s raises its hand - the floor answers!",
           "count": 1,
           "max": 2,
@@ -6716,7 +6717,7 @@
         "lines": [
           "(The Hollow King looks at the five of them in a row, and counts them once more to be sure.)",
           "It's all here. A hundred years of thieves, and one courier.",
-          "(He takes off his crown and holds it out.) For the carriage. I always paid carriage.",
+          "(He holds out a crown. It's his second best.) For the carriage. I always paid carriage.",
           "(He settles down on his gold, every piece of it. For once he isn't counting. He's snoring.)"
         ],
         "card": "All there",

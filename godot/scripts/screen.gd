@@ -97,7 +97,7 @@ func _command(_event: InputEvent) -> Callable:
 ## passes by itself keeps it from skipping all of it.
 func _input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
-	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_RIGHT and _wants_tap_bar() and on_top():
+	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_RIGHT and _wants_tap_bar() and not _is_scene() and on_top():
 		get_viewport().set_input_as_handled()
 		Controls.press(KEY_ESCAPE)
 
@@ -266,6 +266,12 @@ func _bring_hud_back() -> void:
 ## those only a key reached.
 func _tap_actions() -> Array[Dictionary]:
 	return []
+
+
+## Whether this is a story scene: Esc skips the whole of it, so a right click
+## doesn't.
+func _is_scene() -> bool:
+	return false
 
 
 ## Whether this screen takes the tap bar on a phone; a story scene that

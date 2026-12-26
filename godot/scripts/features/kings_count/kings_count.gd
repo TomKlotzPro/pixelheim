@@ -31,6 +31,7 @@ const ROLL_S := 0.5
 const STRIDE_S := 0.25
 const FADE_S := 0.4
 const SLIDE_S := 1.4
+const SAID_S := 1.6
 
 var view: MapView
 var world: World
@@ -52,6 +53,8 @@ var _fought := false
 var _since := 0.0
 var _told := false
 var _shouted := false
+var _said := ""
+var _said_at := 0.0
 var _over := false
 
 
@@ -70,7 +73,7 @@ func _init(of_view: MapView) -> void:
 		var item := node.get_node("item") as Sprite2D
 		item.self_modulate = GILT.get(icon, Color.WHITE)
 		item.material = Lights.unshaded()
-		node.add_child(_glint())
+		node.add_child(glint())
 		add_child(node)
 		things.append({"icon": icon, "home": home, "node": node})
 		var back := _sprite(ItemIcons.hoard(icon), PLACES[_heap.size()])
@@ -78,7 +81,7 @@ func _init(of_view: MapView) -> void:
 		back.visible = false
 		_gold.add_child(back)
 		_heap.append(back)
-	_pile_glint = _glint()
+	_pile_glint = glint()
 	_pile_glint.position.y -= 8.0
 	_pile_glint.visible = false
 	_gold.add_child(_pile_glint)
@@ -111,7 +114,7 @@ static func _sprite(texture: Texture2D, at: Vector2) -> Sprite2D:
 
 
 ## The glint a quest's find lies under (MapView._quest_find).
-static func _glint() -> AnimatedSprite2D:
+static func glint() -> AnimatedSprite2D:
 	var glint := AnimatedSprite2D.new()
 	glint.sprite_frames = AshRuins.glint_frames()
 	glint.centered = false
@@ -152,8 +155,8 @@ func _meet() -> void:
 		if mob.fighter.get("named", "") == _boss():
 			_king = mob
 			_king.blow_taken.connect(lose_count)
-			if not world.player.blow_taken.is_connected(drop):
-				world.player.blow_taken.connect(drop)
+			if not world.player.blow_taken.is_connected(_knocked):
+				world.player.blow_taken.connect(_knocked)
 
 
 ## Whether E has anything to do with it now: only in his fight, which his
@@ -232,6 +235,8 @@ func lift(index: int) -> void:
 	(things[index]["node"] as Node2D).visible = false
 	var over := _sprite(ItemIcons.hoard(things[index]["icon"]), OVERHEAD)
 	over.self_modulate = GILT.get(things[index]["icon"], Color.WHITE)
+	# Over him too: carried round behind the king, it was gone from sight.
+	over.z_index = 20
 	hero.add_child(over)
 	hero.carrying = over
 	hero.carry_pace = float(_numbers()["pace"])
@@ -239,6 +244,13 @@ func lift(index: int) -> void:
 	if not _shouted:
 		_shouted = true
 		_say(String(_numbers()["back"]))
+
+
+## Out of their hands by a blow, and said so.
+func _knocked() -> void:
+	if carried >= 0:
+		world.fx.float_text(Text.t("Dropped!"), world.player.global_position + OVERHEAD, UiStyle.CREAM, false, world.player)
+	drop()
 
 
 ## Out of the hero's hands, on the ground where they stand.
@@ -320,8 +332,12 @@ func _empty_hands() -> void:
 		world.player.carrying = null
 
 
-## His words, over his head.
+## His words, over his head; not the same again over themselves.
 func _say(words: String) -> void:
+	if words == _said and GameClock.played() - _said_at < SAID_S:
+		return
+	_said = words
+	_said_at = GameClock.played()
 	world.fx.float_text(words, _king.global_position + Vector2(0, minf(-26.0, _king.drawing.bar_at)), UiStyle.GOLD, true, _king)
 
 

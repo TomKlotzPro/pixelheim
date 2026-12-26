@@ -581,6 +581,10 @@ func _tick_drink(delta: float) -> void:
 ## of any press before it, so a roll pressed mid-swing isn't lost; `lapse`
 ## when the wait runs out and the hero still couldn't.
 func _press(can: Callable, act: Callable, seconds := PRESS_KEPT_SECONDS, lapse := Callable()) -> void:
+	# But a swing never takes a waiting drink's: struck on through, the hero
+	# was not healed, and not told.
+	if can == can_attack and _kept_can == _can_drink and GameClock.played() <= _kept_until:
+		return
 	_kept_can = can
 	_kept_act = act
 	_kept_lapse = lapse

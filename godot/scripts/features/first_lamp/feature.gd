@@ -1,9 +1,13 @@
 extends Feature
 ## areas: town story travel night +town-age* +mountain_road* +vault*
-## The First Lamp, in the world: Fafnyr's words and the lamp found, then the
-## night it is hung back on the gate (the rules and the lamp are FirstLamp's);
+## The First Lamp, in the world: Fafnyr's words and the lamp taken from beside
+## the throne (E), then the night it is hung back on the gate (the rules and the lamp are FirstLamp's);
 ## `--firstlamp` and the report's gatelamp=, and their flows in
 ## tools/flows.d/first_lamp.txt.
+
+
+## How near the throne's lamp E takes it, in cells.
+const REACH := 1.45
 
 
 func layers() -> Dictionary[String, MapLayer]:
@@ -19,6 +23,32 @@ func before_first_map(flags: HarnessFlags) -> void:
 			GameState.post.delivered.append(FirstLamp.PIECE)
 
 
+## The lamp by the throne, once it may be taken; null for none.
+func _beside(world: World) -> Node2D:
+	if world.view == null or FirstLamp.due(world.map.id, world.player_cell, GameState.progression, GameState.world.steps) != "found":
+		return null
+	return world.view.actors.get_node_or_null("first_lamp") as Node2D
+
+
+func prompt_at(world: World, _cell: Vector2i) -> Variant:
+	var lamp := _beside(world)
+	if lamp == null or lamp.position.distance_to(world.player.global_position) > MapView.TILE * REACH:
+		return null
+	return Rect2(lamp.position - Vector2(8, 20), Vector2(16, 20))
+
+
+func interact(world: World, cell: Vector2i) -> bool:
+	if prompt_at(world, cell) == null:
+		return false
+	var lamp := _beside(world)
+	lamp.name = "taken"
+	lamp.queue_free()
+	GameState.posting.find(FirstLamp.PIECE)
+	Sound.play("pickup")
+	world.messages.flash(Story.lamp()["found"])
+	return true
+
+
 ## The chapter's next beat while the world is free: no fight on, no screen
 ## up, the chapter's card shown.
 func every_second(world: World) -> void:
@@ -31,11 +61,11 @@ func every_second(world: World) -> void:
 	if due == "scene":
 		_light(world)
 		return
-	if due in ["found", "brings"]:
-		GameState.posting.find(FirstLamp.PIECE)
 	if due == "found":
-		world.messages.flash(Story.lamp()["found"])
+		_beside(world).get_node("glint").show()
 	elif due != "":
+		if due == "brings":
+			GameState.posting.find(FirstLamp.PIECE)
 		GameState.mark_seen(FirstLamp.WORDS)
 		var box := DialogueBox.new()
 		box.npc = {"id": "fafnyr", "name": Story.lamp()["name"], "lines": Story.lamp()[due]}
@@ -55,7 +85,7 @@ func _light(world: World) -> void:
 	if world.map.id != "town":
 		return
 	world.go(world.load_map("town"), FirstLamp.PLACE, Passage.CUT)
-	world.player.facing = Vector2.UP
+	world.player.face(Vector2.UP)
 	# Skipped, the scene may not have lit it.
 	world.stage.play_story(FirstLamp.SCENE, func() -> void: world.get_tree().call_group(FirstLamp.LIT, "show"))
 

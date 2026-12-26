@@ -285,6 +285,10 @@ func _raise_strip(rows: int) -> void:
 	_rising.tween_method(func(at: float) -> void: strip.position.y = VIEW.y - roundf((VIEW.y - at) / Book.PX) * Book.PX, from, to, STRIP_S if rows > 0 else STRIP_S / 2.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 
 
+func _is_scene() -> bool:
+	return true
+
+
 func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
 		return finish
@@ -792,13 +796,16 @@ static func _px(at: Array) -> Vector2:
 	return (_cell(at) + Vector2(0.5, 0.5)) * World.TILE
 
 
-## The camera on `cell`, on a whole screen pixel, kept inside the map.
+## The camera on `cell`, on a whole screen pixel, kept inside the map: what
+## the black bars hide may lie past its edge, or a gate built on that edge
+## stays under them (the first lamp, lit unseen).
 func _look(cell: Vector2) -> void:
 	var camera := world.camera_rig.camera
 	var half := get_viewport().get_visible_rect().size / camera.zoom / 2.0
 	var size := Vector2(world.map.size * World.TILE)
 	var at := (cell + Vector2(0.5, 0.5)) * World.TILE
 	at.x = clampf(at.x, minf(half.x, size.x / 2.0), maxf(size.x - half.x, size.x / 2.0))
+	half.y -= BAR / camera.zoom.y
 	at.y = clampf(at.y, minf(half.y, size.y / 2.0), maxf(size.y - half.y, size.y / 2.0))
 	camera.global_position = (at * camera.zoom.x).round() / camera.zoom.x
 	camera.reset_smoothing()
@@ -916,7 +923,8 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 			leg += 1
 		var way := points[leg] - points[leg - 1]
 		body.position = points[leg - 1] + way.normalized() * (along - lengths[leg - 1])
-		var dir := ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")
+		# `dir`: a step back, still facing what they step back from.
+		var dir := String(step.get("dir", ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")))
 		var wanted := PunyArt.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
 		if sprite.animation != wanted:
 			sprite.play(wanted), body, false, still)

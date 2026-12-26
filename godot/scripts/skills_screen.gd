@@ -512,7 +512,7 @@ func _climb(hero: HeroState) -> void:
 	var pending := Ranks.pending_tier(hero)
 	var says := Text.t("Your ascension demands a path")
 	if pending == 0:
-		says = Text.t("The climb goes on at level %d." if walked.size() > 0 else "The climb starts at level %d.") % (5 * (walked.size() + 1)) if walked.size() < 3 else Text.t("You walk the path of the %s.") % HeroRules.path_node(walked[-1])["name"]
+		says = Text.t("The climb goes on at level %d." if walked.size() > 0 else "The climb starts at level %d.") % (5 * (walked.size() + 1)) if walked.size() < 3 else Text.t("You walk the path of %s.") % Text.mid(HeroRules.path_node(walked[-1])["name"])
 	view.add_child(Book.write(Book.ink(says, 18, UiStyle.LAMP if pending > 0 else UiStyle.FADED), _marks["ascension"], "center"))
 	var here := "0"
 	var camps := cells.keys().filter(func(cell: Vector2i) -> bool: return cells[cell]["kind"] == "path")

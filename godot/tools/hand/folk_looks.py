@@ -1923,13 +1923,13 @@ WHO['morvax'] = dict(
                ..WHhHHHHhHhhj..
                ..fHhHHhHHhhjf..
                .ffhHHhhHHhhjsS.
-               .sfhhHrrrhhjjsS.
-               ..ssjhWHHhjss...
-               ....sWHHhhs.....
-               ....sWHhHhs.....
-               .....WHhHh......
-               ......WHhh......
-               .......hj.......''')),
+               .sWhHHhHHHhhjhS.
+               ..WHhHHhHHhhhj..
+               ..WHhHHhHHhHhj..
+               ..WHHhHHhHHhhj..
+               ..HHhHHhHhHhjj..
+               ...HhHHhHhhhj...
+               ...hjhHjhhjhj...''')),
     over={0: (-7, 0, R('...Xx.....xX.. ....Xx...xz... .....XxxXz.... ......xz...... .....Xz.zx.... ....Xz...zx... ..............')), 1: (-6, 0, R('........xX.. .......Xz... ......Xz.... .....Xz..... ....Xz...... ...Xz.......')), 2: (-7, 0, R('....Xx..xz.... .....XxXz..... ......xz...... .....Xzzx..... ....Xz..zx.... ...Xz....zx...'))},
     rest={0: {'l': [(15, 28), (14, 31), (20, 34)], 'r': [(31, 28), (32, 31), (26, 34)]}},
     faces={'down': [(4, 7, R('fffffff eeffffe'))]},

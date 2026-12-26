@@ -2641,10 +2641,6 @@ msgid "A lake behind the square swells and glints, the trees and the hill's pine
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "A last chapter after the credits: the first lamp Pixelheim ever hung on its gate is still at the bottom of the old kings' vault. Bring it home, then be at the gate after dark"
-msgstr ""
-
-#: assets/data/changelog.json
 msgid "A leaping beast now lands beside you instead of on you"
 msgstr ""
 
@@ -5941,6 +5937,10 @@ msgid "Nodes you can afford glow. Learning them still feels as permanent as it i
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Not every great foe has to be beaten. One of them would rather have back what he lost: listen to what he says, and look at what lies on the floor"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Nothing Left Hanging"
 msgstr ""
 
@@ -8065,10 +8065,6 @@ msgid "The Hollow Captain no longer fights to the end: wear him down and read hi
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The Hollow King can be settled without a blow: he is five things short. Draw him off his gold, carry them back one at a time, and he will count every one aloud"
-msgstr ""
-
-#: assets/data/changelog.json
 msgid "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after"
 msgstr ""
 
@@ -9102,6 +9098,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The storage chest, the bank and the village works keep the row you chose after you take or give something"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The story has one chapter more than it used to: when you think it is over, there is still a lamp to bring home"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10157,11 +10157,11 @@ msgid "(Captain Hale lies down on the stone between his knights, and turns to du
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(He settles down on his gold, every piece of it. For once he isn't counting. He's snoring.)"
+msgid "(He holds out a crown. It's his second best.) For the carriage. I always paid carriage."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(He takes off his crown and holds it out.) For the carriage. I always paid carriage."
+msgid "(He settles down on his gold, every piece of it. For once he isn't counting. He's snoring.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -14373,7 +14373,7 @@ msgid "Odo told me about your {improvement}. I'll come round and admire it. With
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Odo, Hilda and Vex trade from the square until they have roofs again. Sela keeps a tent for anyone who needs a bed."
+msgid "Odo, Hilda and Vex trade from the square until they have roofs again. And Sela always has a bed for anyone who needs one."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -20633,6 +20633,10 @@ msgid "And Aske kept her door fifty years. ...She'd have told him off for it, an
 msgstr ""
 
 #: assets/data/story.json
+msgid "And one courier."
+msgstr ""
+
+#: assets/data/story.json
 msgid "Aske: \"Dusk I light them. Dawn I put them out.\""
 msgstr ""
 
@@ -20730,6 +20734,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Fifty years of tally marks, a stroke for every lamp lit in the valley. The newest row says forty."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Forty-two lamps"
 msgstr ""
 
 #: assets/data/story.json
@@ -23016,6 +23024,10 @@ msgstr ""
 msgid "Too soon"
 msgstr ""
 
+#: scripts/features/kings_count/kings_count.gd
+msgid "Dropped!"
+msgstr ""
+
 #: scripts/features/lookout/lookout.gd
 msgid "By day the Reach is only ash and roads from up here. Come back after dark, when the lamps are lit."
 msgstr ""
@@ -24929,7 +24941,7 @@ msgid "Walked"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "You walk the path of the %s."
+msgid "You walk the path of %s."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -25033,11 +25045,15 @@ msgid "Slay %s in its lair"
 msgstr ""
 
 #: scripts/state/bearing.gd
+msgid "Take the first lamp from beside the throne"
+msgstr ""
+
+#: scripts/state/bearing.gd
 msgid "To deliver: %s"
 msgstr ""
 
 #: scripts/state/bearing.gd
-msgid "To gather: %s"
+msgid "To gather for %s: %s"
 msgstr ""
 
 #: scripts/state/bells.gd
@@ -25965,11 +25981,11 @@ msgid "No points to spend"
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "No skill points to spend."
+msgid "No points to spend. Level up for more."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "No stat points to spend. Level up to earn more."
+msgid "No skill points to spend."
 msgstr ""
 
 #: scripts/stats_screen.gd

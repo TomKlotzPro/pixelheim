@@ -67,6 +67,9 @@ var _place_named := ""
 ## What was noted before the card up was shown, [place_was, place_shown]:
 ## a fight that begins under it takes it down and puts them back (PIX-601).
 var _place_before: Array = []
+## When it came up, and how long it takes to be read.
+var _place_at := 0.0
+const CARD_READ_S := 1.2
 var _place_map: MapData
 var _place_regions := false
 ## The boss slayer's edge while it lasts (PIX-232): a small plate at the top
@@ -415,10 +418,13 @@ func _stand_clear(card: Control) -> void:
 func update_card() -> void:
 	# A fight begun under a place's card takes it down, unnoted, so the first
 	# step once it is over names the place (PIX-601: « The Whispering Forest »
-	# opened as Old Greymaw rose, and his name showed through it).
+	# opened as Old Greymaw rose, and his name showed through it); one already
+	# read stays noted (« The Old Kings' Hoard » came three times on its floor,
+	# a fight after a fight, the last over the king's face).
 	if is_instance_valid(place_card) and not place_card.is_queued_for_deletion() and not _place_before.is_empty() and world.foes != null and world.foes.in_fight():
-		place_was = _place_before[0]
-		place_shown = _place_before[1]
+		if GameClock.seconds() - _place_at < CARD_READ_S:
+			place_was = _place_before[0]
+			place_shown = _place_before[1]
 		_drop_place_card()
 	if not card_up():
 		return
@@ -588,6 +594,7 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 		return
 	_drop_place_card()
 	_place_before = before
+	_place_at = GameClock.seconds()
 	place_card = title_card(card[0], card[1])
 	# Silent until a take fits (PIX-414: no short clean one in the packs).
 	Sound.play("place_card")

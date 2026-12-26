@@ -678,7 +678,8 @@ shove-stair | --map vault_2 --at 3,9 --level 20 fight hurt --foe orc --foe-dista
 # held to walk in, and never seen again.
 entrance | --map seacave_grotto --at 23,12 meeting --zoom play --wait 1.7 | map=seacave_grotto paused=true boss=tidecaller:alert:100% bossbar=none meeting=tidecaller:on | dungeon combat
 entrance-over | --map seacave_grotto --at 23,12 meeting music --zoom play --wait 5 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller music=boss | dungeon combat
-entrance-passed | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,space --wait 0.2 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
+entrance-fought | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,space --wait 0.1 | map=seacave_grotto paused=true boss=tidecaller:.* meeting=tidecaller:on | dungeon combat
+entrance-passed | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,e --wait 0.2 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
 entrance-stick | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,pad_pgdn --wait 0.1 | map=seacave_grotto paused=true boss=tidecaller:.* meeting=tidecaller:on | dungeon combat
 entrance-again | --map seacave_grotto --at 23,12 meeting --seen meet_tidecaller --zoom play --wait 1.7 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
 entrance-still | --map seacave_grotto --at 23,12 meeting still --zoom play --wait 1.7 | map=seacave_grotto paused=true meeting=tidecaller:on | dungeon combat

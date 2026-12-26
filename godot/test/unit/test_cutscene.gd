@@ -112,6 +112,7 @@ func test_esc_skips_to_what_comes_next_once() -> void:
 	assert_eq(calls[0], 1, "what comes next comes once")
 	assert_true(scene.finished)
 	assert_false(scene._closes_on(_press(&"ui_cancel")), "Esc never just closes it")
+	assert_true(scene._is_scene(), "and a right click, Esc on a page, skips nothing")
 
 
 func test_e_moves_on_without_ending() -> void:

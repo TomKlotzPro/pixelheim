@@ -223,7 +223,13 @@ static func _at_posted(lead: Dictionary, pieces: Array, progression: Progression
 		if id not in progression.post.delivered and keeper not in progression.hunted:
 			_at_lair(lead, Hunts.named(keeper))
 			return
-	_at_lair(lead, Hunts.named(Depths.boss(Vault.DUNGEON)))
+	var king := Hunts.named(Depths.boss(Vault.DUNGEON))
+	_at_lair(lead, king)
+	# His done, and the lamp still where it stands: "Carry it home" named a
+	# thing nobody had shown.
+	if FirstLamp.PIECE in pieces and king["id"] in progression.hunted:
+		lead["step"] = Text.t("Take the first lamp from beside the throne")
+		lead["cell"] = FirstLamp.BESIDE
 
 
 ## A main step waiting on `quest` done: its own way once it's taken, else
@@ -299,7 +305,8 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 					# What it's made of first, where that grows (PIX-560).
 					var lacking := _at_growth(lead, entry["needs"], items)
 					if lacking != "":
-						lead["step"] = Text.t("To gather: %s") % Catalog.item_name(lacking)
+						# For whom: once the inn stood, reeds again and no word why.
+						lead["step"] = Text.t("To gather for %s: %s") % [Text.mid(String(Npcs.by_id(quest["giver"], settlement.settlers)["name"])), Catalog.item_name(lacking)]
 						break
 					var station: Dictionary = Economy.job_station(entry["job"]["id"])
 					var keeper := Npcs.keeper_of(String(station.get("mapId", "")))

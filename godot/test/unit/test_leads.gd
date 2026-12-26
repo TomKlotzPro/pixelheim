@@ -180,9 +180,9 @@ func test_the_first_brew_says_what_to_gather_before_it_says_to_brew() -> void:
 	state.progression.quests["herbs_for_vex"] = {"progress": 0, "done": false}
 	var brew := MainQuest.step("first_brew")
 	var lead := Bearing.of_step(brew, state.progression, state.settlement, {})
-	assert_eq(Bearing.line(lead), "To gather: Forest Herb\u00a0- The Whispering Forest (0/1)")
+	assert_eq(Bearing.line(lead), "To gather for Alchemist Vex: Forest Herb\u00a0- The Whispering Forest (0/1)")
 	lead = Bearing.of_step(brew, state.progression, state.settlement, {"forest_herb": 1})
-	assert_eq(Bearing.line(lead), "To gather: Marsh Reed\u00a0- The Sunken Marsh (0/1)")
+	assert_eq(Bearing.line(lead), "To gather for Alchemist Vex: Marsh Reed\u00a0- The Sunken Marsh (0/1)")
 	assert_eq([lead["gather"], lead["region"], lead["main"]], ["marsh_reed", "marsh", true], "the HUD and the map are told")
 	lead = Bearing.of_step(brew, state.progression, state.settlement, {"forest_herb": 1, "marsh_reed": 1})
 	assert_eq([lead["step"], lead["gather"], lead["map_id"]], [brew["text"], "", "town"], "with both, to Vex")

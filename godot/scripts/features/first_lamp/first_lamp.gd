@@ -4,7 +4,7 @@ extends MapLayer
 ## The First Lamp, the main story's last chapter, once Morvax has his answer:
 ## the small brass lamp the old kings took off Pixelheim's gate, a house
 ## stamped on its shade. Fafnyr, who sat by it a hundred years, remembers it
-## (story.json's `lamp`: `asks`); it goes in the satchel beside the throne
+## (story.json's `lamp`: `asks`); it stands beside the throne, E to take it
 ## once the Hollow King is settled with, and Fafnyr has carried it up himself
 ## for a hero who left it there (`brings`); and the first night the courier
 ## comes by the gate after Aske has it, it is hung back and lit (the scene
@@ -21,6 +21,8 @@ const WORDS := "fafnyr_lamp"
 const GATE := Vector2i(40, 2)
 const REACH := 9.0
 const PLACE := Vector2i(40, 8)
+## Where it stands down there, at the foot of the throne.
+const BESIDE := Vector2i(45, 13)
 ## Where Fafnyr finds the hero: the open sky over his mountain.
 const SKY: Array[String] = ["town", "overworld", "mountain_road"]
 ## What is lit of the lamp (its glass, halo and light), shown as the scene
@@ -35,7 +37,7 @@ const LAMP := "gate_lamp"
 const POOL := 56.0
 
 ## What the chapter does now with the hero at `cell` of `map_id`, or "":
-## "scene", "found", "brings" or "asks".
+## "scene", "found" (there to be taken), "brings" or "asks".
 static func due(map_id: String, cell: Vector2i, progression: ProgressionState, steps: float) -> String:
 	if Homecoming.chosen(progression) == "" or SCENE in progression.story_seen or PIECE in progression.post.bag:
 		return ""
@@ -61,8 +63,31 @@ static func hung(progression: ProgressionState, steps: float) -> bool:
 # --- The layer ------------------------------------------------------------------
 
 func build(view: MapView, slices: Slicer) -> void:
-	if view.data.id == "town" and hung(GameState.progression, GameState.world.steps):
-		slices.add("first_lamp", func() -> void: _hang(view, SCENE in GameState.progression.story_seen))
+	var progression := GameState.progression
+	if view.data.id == "town" and hung(progression, GameState.world.steps):
+		slices.add("first_lamp", func() -> void: _hang(view, SCENE in progression.story_seen))
+	elif view.data.id == Hunts.named(Depths.boss(Vault.DUNGEON))["mapId"] and Homecoming.chosen(progression) != "" \
+			and PIECE not in progression.post.bag + progression.post.delivered:
+		slices.add("first_lamp", func() -> void: _stand(view))
+
+
+## Cold by the throne, the first time anyone sees it; a glint on it once it
+## may be taken (the feature's every_second).
+static func _stand(view: MapView) -> void:
+	var root := Node2D.new()
+	root.name = "first_lamp"
+	root.position = HouseArt.foot_of(Rect2i(BESIDE, Vector2i.ONE))
+	root.add_to_group("decor")
+	view.actors.add_child(root)
+	# Drawn from the ring it hangs by: stood on its base.
+	var lamp := WorldArt.sprite(Rampart.FAMILY, LAMP)
+	lamp.position.y = -lamp.texture.get_height() - lamp.offset.y
+	root.add_child(lamp)
+	var glint := KingsCount.glint()
+	glint.name = "glint"
+	glint.position.y -= 4.0
+	glint.hide()
+	root.add_child(glint)
 
 
 static func _hang(view: MapView, lit: bool) -> void:
