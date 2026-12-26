@@ -1,0 +1,688 @@
+"""What closes a place and what opens it: ramparts, towers, gates."""
+import masonry as M
+from things_shapes import *
+
+LEAF = 'leaf'
+
+
+# Loose ground: its ramp and its tone, its pebbles' ramp and theirs.
+LOOSE = {'shingle': ('sand', 2, 'ash', 4), 'slag': ('soil', 2, 'keep', 2), 'yard': ('soil', 3, 'ash', 3)}
+
+
+def loose(c, r, stood, soil):
+    """Wet sand or trodden earth against a foot, and the stones that lie in it: a little beyond it on both sides, never in a line."""
+    ground, t, stone, up = LOOSE[soil]
+    at = dict(stood)
+    x0, x1 = min(at), max(at)
+
+    def base(x):
+        near = min(at, key=lambda q: abs(q - x))
+        return at[near] if abs(near - x) < 4 and 1 <= x <= c.w - 2 else None
+    for _ in range(max(2, (x1 - x0) // 8)):
+        wide = int(r.integers(6, 14))
+        a = int(r.integers(x0 - 3, max(x0 - 2, x1 - wide // 2 + 2)))
+        for i in range(wide):
+            b, k = base(a + i), int(round(1.7 * np.sin(np.pi * (i + .5) / wide)))
+            if b is not None:
+                c.rect(a + i, b - k, a + i, b, C(ground, t)); c.dot(a + i, b - k, C(ground, t + 1)); c.dot(a + i, b, C(ground, t - 1))
+    for _ in range(max(2, (x1 - x0) // 8)):
+        x, wide = int(r.integers(x0 - 3, x1 + 2)), int(r.integers(2, 4))
+        if base(x) is not None and base(x + wide - 1) is not None:
+            b = base(x) - int(r.integers(0, 2))
+            c.rect(x, b - 1, x + wide - 1, b - 1, C(stone, up)); c.rect(x, b, x + wide - 1, b, C(stone, up - 2))
+
+
+def sink(c, seed, soil='grass', join=False):
+    """Where a thing meets the ground: its foot uneven by a pixel or two, grass (or snow) over it in places, never a line ruled under it.
+    `join`: a cell of a wall, whose two sides stay level for its neighbour's."""
+    r, h, w = rng(seed), c.h, c.w
+    n, m = noise(4, w, 4, seed, 3)[0], noise(4, w, 5, seed + 1, 3)[0]
+    y = int(np.nonzero(c.a.any(1))[0].max())
+    green = c.a & np.isin(c.c // 8, [RAMP[LEAF], RAMP['grass'], RAMP['pine']])
+    own = grow(c.a & (c.c != INK) & ~green)
+    c.c[(np.mgrid[0:h, 0:w][0] > y - 8) & (c.c == INK) & ~own] = -1   # grass has no outline
+    under, stood = {'grass': C('grass', 0), 'snow': C('snow', 1), 'sand': C('earth', 1), 'shingle': C('sand', 0), 'slag': C('soil', 0), 'yard': C('soil', 0)}.get(soil, C('ink', 1)), []
+    y = int(np.nonzero(c.a.any(1))[0].max())
+    for x in range(w):
+        col = np.nonzero(c.a[:, x])[0]
+        if not len(col) or col.max() < y - 3:
+            continue
+        level = join and not 3 <= x <= w - 4
+        b = int(col.max()) - (0 if level else int(n[x] * (1.8 if soil in LOOSE else 3)))
+        c.c[b + 1:, x] = c.glow[b + 1:, x] = -1
+        c.c[b, x] = under if level or m[x] > .38 else INK
+        stood.append((x, b))
+    if soil in LOOSE:
+        loose(c, r, stood, soil)
+    for _ in range(max(1, len(stood) // 7) if soil in ('grass', 'snow') else 0):
+        i0, wide = int(r.integers(len(stood))), int(r.integers(3, 7) if soil == 'grass' else r.integers(6, 13))
+        for i, (x, b) in enumerate(stood[i0:i0 + wide]):
+            if x != stood[i0][0] + i or (join and not 2 <= x <= w - 3):
+                break
+            up = np.sin(np.pi * (i + .5) / wide)
+            if soil == 'snow':
+                k = int(round(3.4 * up))
+                c.rect(x, b - k, x, b, C('snow', 4)); c.dot(x, b - k, C('snow', 5)); c.dot(x, b, C('snow', 3))
+                continue
+            k, lean = 1 + int(2.8 * up + r.random() * 1.6), int(r.integers(-1, 2))
+            for j in range(k + 1):
+                c.dot(int(np.clip(x + (lean if j > 2 else 0), 1, w - 2)), b - j, C('grass', 1 if j == 0 else 2 + i % 2 + (j == k)))
+
+
+def stand(c, foot, cells, hole=None, soil='grass', **facts):
+    """`done`, for what stands in `soil` (None: bare ground), and may have a way through it: `hole` (its name, x0, y0, x1, y1)."""
+    if hole:
+        facts[hole[0]] = [list(hole[1:3]), list(hole[3:5])]
+    if 'water' not in facts and not facts.get('flat'):
+        for cel in c if isinstance(c, list) else [c]:
+            sink(cel, int(foot * 2) + cells[0] * 7, soil)
+    c, about = done(c, foot, **facts)
+    if hole:
+        about[hole[0]] = about[hole[0]][0] + about[hole[0]][1]
+    return c, dict(cells=cells, **about)
+
+
+def stones(c, x0, y0, x1, y1, seed, courses, base=3, awake=.4, wide=(7, 12), within=True, join=False):
+    """Old stones laid in `courses` (their heights, from the top), none of them level: the beds wander, no two stones have one length
+    or one age, corners are gone, a few are split, moss sits in the low beds. `join`: the wall goes on past both sides, so the beds are
+    level there and what crosses them is the same stone in every cell."""
+    g, h, w = rng(seed), c.h, c.w
+    yy, xx = M.grid_of(c)
+    box = (xx >= x0) & (xx <= x1) & (yy >= y0) & (yy <= y1) & within
+    calm = np.sqrt(np.sin(np.clip((xx - x0) / max(1, x1 - x0), 0, 1) * np.pi)) if join else 1.
+    beds = y0 + np.cumsum([0] + list(courses))
+    row = np.clip(np.searchsorted(beds, yy + np.round((noise(h, w, 7, seed + 2, 6) - .5) * 4.4 * calm), 'right') - 1, 0, len(courses) - 1)
+    lab, plain = np.zeros((h, w), int), []
+    for k in range(len(courses)):
+        cuts = [x0 - (0 if k % 2 == 0 else 5)]
+        while cuts[-1] <= x1:
+            cuts.append(cuts[-1] + int(g.integers(*wide)))
+        if join:                                              # the cell's own cuts, then its neighbour's first one
+            cuts = [x0, x0 + int(g.integers(6, 10)), x1 + 1] if k % 2 == 0 else [x0 - 5, x0 + 5, x1 - 4, x1 + 6]
+            plain += [k * 64 + i + 1 for i, (a, b) in enumerate(zip(cuts, cuts[1:])) if a < x0 or b > x1 + 1]
+        col = np.searchsorted(cuts, xx + np.round((noise(h, w, 4, seed + k * 3 + 9, 4) - .5) * 2.6 * calm), 'right')
+        lab = np.where(row == k, k * 64 + col, lab)
+    age = g.choice([-1, -1, 0, 0, 0, 0, 1], 64 * len(courses) + 64)
+    age[plain] = 0
+    up, down, left, right = (lab != move(lab, dx, dy, -9) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)))
+    seam, worn = down | right, noise(h, w, 6, seed + 5, 4)
+    t = base + age[lab]
+    v = t + (up & (worn > .3)) + (left & (age[lab] > 0)) - (move(seam, 0, -1) & (worn > .45))
+    v = np.where(seam | (up & left), t - np.where(worn > .34, 2, 1), v)
+    c.fill(box, S, np.clip(v, 0, 5))
+    alive = [n for n in np.unique(lab[box]) if n not in plain]
+    for n in g.choice(alive, max(1, len(alive) // 9), replace=False):   # a frost has split it
+        ys, xs = np.nonzero((lab == n) & box)
+        x, high = int(xs.min() + (xs.max() - xs.min()) * g.uniform(.3, .7)), int((ys.max() - ys.min()) * .8)
+        for j in range(high):
+            i = x + (j // 2) % 2
+            if box[ys.min() + j, min(i + 1, w - 1)]:
+                c.dot(i, int(ys.min()) + j, C(S, max(0, base - 2))); c.dot(i + 1, int(ys.min()) + j, C(S, min(5, base + 1)))
+    damp = box & (up | move(up, 0, 1)) & (yy > y1 - (y1 - y0) * .42) & (noise(h, w, 5, seed + 8, 4) > .66) & ((xx > x0 + 2) & (xx < x1 - 2) if join else True)
+    c.fill(damp, 'moss', np.where(up, 3, 2))
+
+
+def recode(c, old, new):
+    """The same picture in another matter."""
+    for a in (c.c, c.glow):
+        a[(a >= 0) & (a // 8 == RAMP[old])] += (RAMP[new] - RAMP[old]) * 8
+
+
+WALK = 23  # the row of the rampart's walk at its outer edge, 26 above the ground
+
+
+CHALK = '''
+w.w.w.w..
+w.w.w.ww.
+w.w.www..
+w.www.w..
+www.w.w..
+w.w.w.w..
+.........
+w.w......
+w.w......
+w.w......'''.split()
+JACKDAW = ['.nnn...', 'kn.nn..', '.nnNNn.', '.nNNNNn', '..nNNnn', '...k.k.']
+CAT = ['.o.o.....', '.ooooooo.', 'okokOooOo', '.wooOooOo', '..ooooooO', '.OOOOOOO.']
+
+
+def dress(c, kind, y0=WALK + 4):
+    """What the years did to one cell of the wall. Nothing crosses its sides."""
+    yy, xx = M.grid_of(c)
+    if kind == 'ivy':
+        M.leafy(c, [(6, 46, 3.4, 16), (7, 40, 3, 14), (9, 34, 2.8, 12), (8, 28, 2.4, 9), (10, 23, 1.8, 6), (12, 45, 2.4, 9)], 11, (2, 3, 4, 5))
+        c.c[49:, :] = -1; c.c[:, [0, 17]] = -1
+    if kind == 'mended':                                     # here the dragon came through; there were bricks left from the bakery
+        for k, (a, b) in enumerate(((7, 14), (5, 15), (3, 15), (2, 13), (2, 11), (4, 9))):
+            y = y0 + 1 + k * 3
+            c.rect(a, y, b, y + 2, C(S, 1))
+            for x in range(a - (k % 2) * 3, b, 6):
+                t = 2 + ((x * 5 + k * 3) % 4 == 1)
+                for i in range(max(a, x), min(b, x + 4) + 1):
+                    c.dot(i, y, C('tile', t + (i < x + 3))); c.dot(i, y + 1, C('tile', t - (i == x + 4)))
+    if kind == 'chalk':                                      # the days of a siege, or of a dull winter
+        c.map(4, 34, CHALK, {'w': C(S, 5)})
+    if kind == 'jackdaw':
+        c.put(lined(JACKDAW, {'n': C('lilac', 0), 'N': C('ink', 1), 'k': INK}), 4, 11)
+    if kind == 'cat':                                        # asleep on the walk, on the guard's own spot
+        c.put(lined(CAT, {'o': C('hair', 2), 'O': C('hair', 1), 'k': INK, 'w': C(P, 5)}), 3, 11)
+    if kind == 'arrows':
+        for x, y in ((5, 33), (10, 30), (12, 38)):
+            c.line(x, y, x - 3, y - 4, C(T, 4)); c.dot(x, y, INK); c.dot(x - 3, y - 4, C('red', 2)); c.dot(x - 4, y - 4, C('red', 3)); c.dot(x - 3, y - 5, C('red', 3))
+    if kind == 'crack':
+        for x, y in ((8, 27), (8, 28), (9, 29), (9, 30), (8, 31), (7, 32), (7, 33), (8, 34), (9, 35), (9, 36), (10, 37), (10, 38), (6, 34), (5, 35)):
+            c.dot(x, y, C(S, 0)); c.dot(x + 1, y + 1, C(S, 4))
+        c.map(8, 38, ['.g.g', 'ggg.', '.gG.'], {'g': C(LEAF, 4), 'G': C(LEAF, 2)})
+
+
+def rampart(n, seed=0, tiled=True, kind=None):
+    """One cell of rampart, 16 wide, its face 34 high; n: which neighbours are rampart too (N=1, E=2, S=4, W=8). A merlon stands
+    astride each side of the cell, under its own cap of roof tiles; the gap between them is the cell's middle. `kind`: see `dress`."""
+    c, yy, xx = canvas(18, 51)
+    north, east, south, west = (bool(n & b) for b in (1, 2, 4, 8))
+    a, b = (1 if west else 2), (16 if east else 15)
+    inside = (xx >= a) & (xx <= b)
+    merlon, cap = inside & ((xx <= 4) | (xx >= 13)), inside & ((xx <= 5) | (xx >= 12))
+    roof = 'tile' if tiled else S
+    c.fill(inside & (yy >= 8) & (yy < 49), S, 4)
+    # the walk: flags, worn pale along the middle
+    walk = inside & (yy >= 8) & (yy <= WALK)
+    for y0, y1, x in ((8, 12, 7), (14, 18, 10), (20, 23, 5)):
+        c.rect(a, y1 + 1, b, y1 + 1, C(S, 3)); c.rect(x, y0, x, y1, C(S, 3))
+    c.shade(walk & (yy >= 14) & (yy < 19) & (xx < 9), 1)
+
+    def parapet(y, foot, back):
+        """Merlons from row `y`, their caps, the low wall between them down to `foot`."""
+        c.fill(inside & (yy >= foot - 3) & (yy <= foot), S, np.where(yy < foot - 2, 4, 2 if back else 3))
+        c.fill(merlon & (yy >= y + 3) & (yy <= foot), S, 2 if back else 3)
+        c.fill(inside & (xx == 5) & (yy >= foot - 3) & (yy <= foot), S, 1)
+        c.fill(cap & (yy >= y) & (yy < y + 3), roof, np.where(yy == y, 4, np.where(yy == y + 1, 3, 2)) - (xx == 5) - back * (yy > y))
+        c.fill(cap & (yy == y + 2) & ((xx == 2) | (xx == 14)), roof, 1)
+        c.fill(merlon & (yy == y + 3), S, 1)
+        c.fill(cap & (yy == y - 1), 'ink', 0)
+        c.fill(inside & ~cap & (yy == foot - 4), 'ink', 0)
+        c.fill(((xx == 6) | (xx == 11)) & inside & (yy >= y) & (yy < foot - 3), 'ink', 0)
+        c.fill(((xx == 5) | (xx == 12)) & inside & (yy >= y + 3) & (yy < foot - 3), 'ink', 0)
+
+    if not north:
+        parapet(2, 9, True)
+        c.shade(walk & (yy > 9) & (yy < 12), -1)
+    for x0, x1, on, dim in ((2, 4, west, 0), (13, 15, east, 1)):  # its sides, where it runs north and south: caps from above, a merlon's face, a gap
+        if on:
+            continue
+        side, r = (xx >= x0) & (xx <= x1) & (yy >= 1 + (not north)) & (yy <= 16), (yy - 1) % 16
+        c.fill(side, S, np.where(r < 9, 2, 5) - dim)
+        c.fill(side & ((r < 5) | (r >= 11)), roof, np.where(xx == x0, 4, np.where(xx == x1, 2, 3)) - dim - (r == 4))
+        c.fill((side & (r == 10)), 'ink', 0)
+        if x0 == 2:
+            c.shade((xx >= 5) & (xx <= 6) & (yy >= 9 + (not north)) & (yy <= WALK), -1)
+    if not south:
+        stones(c, a, WALK + 4, b, 48, 40 + n + seed * 20, (5, 5, 6, 6), awake=.15 if kind == 'chalk' else .4, join=True)
+        parapet(15, WALK - 1, False)
+        for y, t in ((WALK, 5), (WALK + 1, 4), (WALK + 2, 1), (WALK + 3, 2)):
+            c.rect(a, y, b, y, C(S, t))
+        c.shade(inside & (yy > 45) & (yy < 49), -1)
+        if not west:
+            c.shade((xx == 2) & (yy > WALK) & (yy < 49), 1)
+        if not east:
+            c.shade((xx >= 14) & (yy > WALK) & (yy < 49), -1)
+    for x, on in ((1, west), (16, east)):
+        if not on:
+            c.rect(x, 1 if north else 2, x, 49, INK)
+    if kind == 'slit':
+        slit(c, 7, 31)
+    dress(c, kind)
+    if not south:
+        c.rect(a, 49, b, 49, C(S, 1)); sink(c, 60 + n + seed * 17 + len(kind or ''), join=True)
+    return c
+
+
+# ------------------------------------------------------------------ towers
+
+def cone(c, cx, tip, foot, half, seed, ramp='tile', lean=0, busy=.75):
+    """A round tower's hat: its courses bend round it, and so does the light. `tip`, `foot`: rows; `half`: half its width at the eave;
+    `lean`: how far its tip has drifted. Returns its mask."""
+    yy, xx = M.grid_of(c)
+    f = np.clip((yy - tip) / (foot - tip), 0, 1)
+    mid, wide = cx + lean * (1 - f) ** 1.6, .8 + (half - .8) * (.82 * f + .18 * f ** 4)
+    u = np.clip((xx - mid) / wide, -1, 1)
+    round_ = np.sqrt(1 - u ** 2)
+    m = (np.abs(xx - mid) <= wide) & (yy >= tip) & (yy <= foot + 3 * round_ - .5)
+    light = 4.5 - 3.1 * np.clip(u + .3, 0, 2) - 1.2 * np.clip(-.6 - u, 0, 1)
+    M.tiled(c, m, yy - tip - 3 * round_ * f + 60, np.arcsin(u) * wide * .92 + 70, light, seed, ramp, busy)
+    under = m & ~move(m, 0, -1) & (yy > foot - 3)
+    c.shade(under, -2)
+    c.fill(move(under, 0, 1) & ~m, 'ink', 0)
+    for k in range(2, 6):
+        c.shade(move(under, 0, k) & ~m & ~move(under, 0, 1), -1 - (k < 4))
+    return m
+
+
+def shaft(c, cx, half, y0, y1, seed, courses=None, base=3):
+    """A round tower's wall, its foot bowed towards us; light goes round it from the left."""
+    yy, xx = M.grid_of(c)
+    u = np.clip((xx - cx) / (half + .5), -1, 1)
+    m = (np.abs(xx - cx) <= half) & (yy >= y0) & (yy <= y1 - 2 + 2 * np.sqrt(1 - u ** 2) + .3)
+    high = y1 - y0 + 1
+    stones(c, int(cx - half), y0, int(cx + half + .5), y1, seed, courses or [5 + (k * 7 + seed) % 3 for k in range(high // 5 + 1)], base, .5, (6, 11), m)
+    c.shade(m & (u < -.55) & (u > -.92), 1)
+    c.shade(m & (u > .3), -1); c.shade(m & (u > .72), -1)
+    return m
+
+
+def band(c, cx, half, y, m):
+    """The ledge that runs round a tower at the rampart's walk."""
+    yy, xx = M.grid_of(c)
+    u = np.clip((xx - cx) / (half + 1.5), -1, 1)
+    d = yy - y - np.round(2 * np.sqrt(1 - u ** 2)) + 2
+    side = np.abs(xx - cx) <= half + 1
+    c.fill(side & (d >= 0) & (d < 2), S, np.where(d < 1, 5, 4) - (u > .2) - (u > .7))
+    c.shade(m & (d == 2), -2); c.shade(m & (d == 3), -1)
+
+
+PENNANT = '''
+rrrr......
+RRRrrrr...
+RRRRrrrrr.
+RrrrrrrrrR
+rrrrrrrr..
+rrrrrx....
+xxxx......'''.split()
+
+
+STORK = '''
+.....www......
+....wwkww.....
+....wwwrrr....
+....wWw..rrr..
+....wWw.......
+...wwWww......
+..wwwwwwww....
+..WwwwwwwwWk..
+...WwwwWWkkkk.
+....WWWWkkk...
+......r.r.....
+......r..r....
+......r...r...
+......r.......
+.....rr.......'''.split()
+
+
+def tower(storks=False):
+    c, yy, xx = canvas(48, 104)
+    cx, g = 23.5, 98
+    m = shaft(c, cx, 15.5, 52, g, 7 + storks * 6)
+    band(c, cx, 15.5, g - 26, m)
+    M.window(c, 21, 58, M.SLIT)
+    cone(c, cx, 27, 53, 20, 5 + storks, lean=0 if storks else 2)
+    if storks:                                                # they came back the spring after the fire: the whole town came out to look
+        c.c[:36] = -1
+        for k, (x0, x1) in enumerate(((15, 33), (14, 34), (15, 33), (17, 31), (19, 29))):
+            for x in range(x0, x1):
+                c.dot(x, 31 + k, C('thatch', (3, 1, 4, 2, 1, 3, 2)[(x * 3 + k * 5) % 7] - (k > 2)))
+        for x, y, x2, y2 in ((12, 31, 18, 33), (35, 30, 30, 33), (13, 35, 18, 34), (36, 34, 31, 34)):
+            c.line(x, y, x2, y2, C('thatch', 2))
+        c.put(lined(STORK, {'w': C(P, 5), 'W': C(P, 3), 'k': INK, 'r': C('red', 3)}), 18, 16)
+        c.map(16, 28, ['.ww.', 'wkwr', 'www.'], {'w': C(P, 4), 'k': INK, 'r': C('hair', 2)})
+        ink(c)
+        return stand(c, 24, [2, 2])
+    c.rect(25, 16, 25, 28, C(T, 3)); c.rect(26, 16, 26, 28, C(T, 1)); c.dot(25, 15, C(S, 4)); c.dot(26, 15, C(S, 2))
+    c.map(27, 17, PENNANT, key(red='.xrR'))
+    ink(c)
+    return stand(c, 24, [2, 2], sway=[[27, 16, 12, 9]])
+
+
+# ------------------------------------------------------------------ gates
+
+GATE_LAMP = '''
+.....i.....
+....i.j....
+....ijj....
+....Iij....
+...hIiij...
+..hIikijj..
+..IikkkijJ.
+.hIkkkkkjJ.
+.Iiikhkijj.
+IIiikhkijjJ
+jjjjjjjjJJJ
+..GYYYYyJ..
+..GYyfyYJ..
+..GYyfyYJ..
+..YYyyyYJ..
+...ijjjJ...'''.split()
+BRASS = {'h': C('crown', 5), 'I': C('crown', 4), 'i': C('crown', 3), 'j': C('crown', 2), 'J': C('crown', 1), 'k': C('crown', 0),
+         'G': (C(S, 5), C('flame', 3)), 'Y': (C(S, 4), C('flame', 3)), 'y': (C(S, 3), C('flame', 4)), 'f': (C(S, 2), C('flame', 4))}
+
+
+def lined(rows, letters):
+    """Pixels placed by hand, with their own dark line: what must be read in front of a wall."""
+    c = Cel(len(rows[0]) + 2, len(rows) + 2)
+    c.map(1, 1, rows, letters)
+    ink(c)
+    return c
+
+
+def arched(c, cx, half, crown, spring, foot):
+    """The hole of an arch: a half round on two straight sides."""
+    yy, xx = M.grid_of(c)
+    return (np.abs(xx - cx) <= half) & (yy <= foot) & ((yy >= spring) | (((xx - cx) / (half + .4)) ** 2 + ((yy - spring) / (spring - crown + .4)) ** 2 <= 1))
+
+
+def gate_lamp():
+    """The small brass lamp of Pixelheim's gate, a house stamped on its shade: the old kings took it, and it is hung back at the very end
+    (features/first_lamp). Its foot is its ring, where it hangs from the gate's `hook`."""
+    c, about = done(lined(GATE_LAMP, BRASS), 6, flame=[6, 14])
+    return c, dict(about, foot=[7, 2], cells=[1, 1])
+
+
+def voussoirs(c, cx, half, crown, spring, foot, wide, seed, base=4):
+    """The ring of dressed stones round an arch and down its sides, each cut like a slice of cake."""
+    yy, xx = M.grid_of(c)
+    g = rng(seed)
+    hole = arched(c, cx, half, crown, spring, foot)
+    ring = arched(c, cx, half + wide, crown - wide, spring, foot) & ~hole
+    a = np.degrees(np.arctan2(spring - yy, (xx - cx) * (spring - crown) / half)) % 360
+    n = np.where(yy >= spring, np.where(xx < cx, 20 + (yy - spring) // 6, 40 + (yy - spring) // 6), (a / 180 * 11).astype(int))
+    age = g.choice([0, 0, 0, 1, -1], 64)
+    c.fill(ring, S, base + age[np.clip(n, 0, 63)] - (xx > cx + half * .5))
+    joint = ring & ((n != move(n, 1, 0)) | (n != move(n, 0, 1)))
+    c.shade(joint, -2)
+    c.fill(ring & move(hole, 0, -1) & (yy < spring), S, 2)
+    c.shade(ring & ~move(ring | hole, 0, 1) & (xx < cx + 4), 1)
+    return hole
+
+
+def planks(c, m, cx, seed, dim=0, ramp=T):
+    """Oak boards on a mask, a leaf either side of `cx`."""
+    yy, xx = M.grid_of(c)
+    g = rng(seed)
+    xs = np.nonzero(m.any(0))[0]
+    x, left = int(xs.min()), True
+    while x <= xs.max():
+        w = int(g.integers(4, 6))
+        if x <= cx < x + w:
+            w = int(cx) - x + 1
+        t = 3 + int(g.choice([0, 0, -1])) - dim - (x > cx + 6)
+        c.fill(m & (xx >= x) & (xx < x + w), ramp, t)
+        c.fill(m & (xx == x), ramp, t + 1); c.fill(m & (xx == x + w - 1), ramp, max(0, t - 2))
+        if g.random() < .6:
+            k = int(g.integers(50, 80)); c.fill(m & (xx == x + 2) & (yy > k) & (yy < k + 9), ramp, t - 1)
+        x += w
+
+
+def strap(c, x0, x1, y, left=True):
+    """An iron strap on a door, its hinge on one side, its end forked."""
+    c.rect(x0, y, x1, y + 1, C(S, 1)); c.rect(x0, y, x1, y, C(S, 3))
+    for x in range(x0 + 1, x1, 4):
+        c.dot(x, y, C(S, 5))
+    e, s = (x1, 1) if left else (x0, -1)
+    c.dot(e + s, y - 1, C(S, 2)); c.dot(e + s, y + 2, C(S, 1))
+
+
+def leaf(c, x0, x1, top, foot, left):
+    """A door's leaf swung out against the wall: seen from its edge, so a narrow one. It rises towards its hinge."""
+    for x in range(x0, x1 + 1):
+        k = (x - x0) if left else (x1 - x)                    # 0 at its free edge
+        y = top + max(0, 5 - k * 2) + (k < 1) * 2
+        t = ((4, 3, 3, 1, 4, 3, 3, 2) if left else (3, 2, 2, 0, 3, 2, 2, 1))[k % 8]
+        c.rect(x, y, x, foot, C(T, t)); c.dot(x, y, C(T, 5 if left else 4))
+    for y in (top + 9, foot - 7):
+        c.rect(x0 + left, y, x1 - (not left), y + 1, C(S, 1)); c.rect(x0 + left, y, x1 - (not left), y, C(S, 4 if left else 3))
+
+
+def slit(c, x, y, lit=True):
+    """A loophole with somebody's candle behind it."""
+    c.rect(x - 1, y - 2, x + 3, y + 8, C(S, 2)); c.rect(x - 1, y - 2, x + 3, y - 1, C(S, 5)); c.rect(x - 1, y + 8, x + 3, y + 8, C(S, 4))
+    c.rect(x, y, x + 2, y + 7, C('blue', 0)); c.rect(x, y, x + 2, y, INK); c.rect(x + 2, y, x + 2, y + 7, INK)
+    c.dot(x, y + 2, C('blue', 2)); c.dot(x, y + 3, C('blue', 1))
+    if lit:
+        c.glow[y + 1:y + 8, x:x + 2] = C('flame', 3); c.glow[y + 1:y + 3, x:x + 2] = C('flame', 2); c.glow[y + 1:y + 8, x + 2] = C('flame', 1)
+
+
+ROSE = [((0, 0, 4), (1, 0, 3), (0, 1, 3), (1, 1, 1)), ((0, 0, 3), (1, 0, 3), (0, 1, 2), (1, 1, 1))]
+
+
+def roses(c, spots, blooms, seed):
+    """A climber in flower."""
+    M.leafy(c, spots, seed, (2, 3, 4, 5))
+    for k, (x, y) in enumerate(blooms):
+        for dx, dy, t in ROSE[k % 2]:
+            c.dot(x + dx, y + dy, C('petal', t))
+
+
+def scorched(c, g, hole, crown):
+    """The same gate the morning after: soot in tongues over every opening, a door gone, and the rose already back."""
+    yy, xx = M.grid_of(c)
+    wood, clay, stone, lime = (c.a & (c.c // 8 == RAMP[r]) for r in (T, 'tile', S, P))
+    n = noise(c.h, c.w, 6, 31, 11)
+    c.shade(wood, -2)
+    c.shade(clay & (n > .42), -1); c.shade(clay & (n > .56), -1); c.shade(clay & (n > .7), -2)
+    above = np.abs(xx - 47.5) < 20 - (g - 24 - yy) * .22
+    c.shade((stone | lime) & above & (yy < g - 24) & (n > .34), -1); c.shade((stone | lime) & above & (yy < g - 28) & (n > .52), -1)
+    for x in (24, 70):
+        c.shade((stone | lime) & (np.abs(xx - x) < 5) & (yy < g - 38) & (n > .36), -2)
+    bare = (yy < g - 52) & (np.hypot((xx - 60) / 1.2, yy - g + 66) + n * 5 < 9) & clay  # a hole in the gable's roof, its laths showing
+    c.fill(bare, T, np.where((xx + yy) % 5 < 2, 1, 0))
+    c.map(26, g - 31, ['k...kk..', 'kk.kkkk.', 'kkkkkkkk'], {'k': -1})   # what the fire ate of the door that is left
+    for x, y in ((29, g - 20), (31, g - 12)):
+        c.line(x, y, x, y + 6, C(T, 0))
+    keystone(c, g - 45)
+    for x, y, x2, y2 in ((77, g - 1, 78, g - 12), (78, g - 12, 75, g - 22), (75, g - 22, 77, g - 30)):
+        c.line(x, y, x2, y2, C(T, 0))
+    roses(c, [(77, g - 4, 2.2, 6)], [(76, g - 7), (78, g - 4)], 4)
+    ink(c)
+    return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g), hook=[47, g - 38])
+
+
+def keystone(c, y):
+    """The stone that holds the arch: the arch's own, one shade lighter, the mason's one cut in it, and an iron eye under it."""
+    for j in range(10):
+        a, b = 43 + (j > 3) + (j > 7), 52 - (j > 3) - (j > 7)
+        c.rect(a, y + j, b, y + j, C(S, 4 if j else 5)); c.dot(a, y + j, C(S, 5)); c.rect(b - 1, y + j, b, y + j, C(S, 3)); c.dot(a - 1, y + j, C(S, 1)); c.dot(b + 1, y + j, C(S, 1))
+    c.rect(45, y + 10, 50, y + 10, C(S, 1)); c.line(46, y + 5, 49, y + 2, C(S, 2)); c.rect(47, y + 8, 48, y + 10, INK)
+
+
+def gate(state='open'):
+    """The town's: two old round towers, a room over the arch where somebody always waits up, and under its keystone the eye the lamp one leaves
+    by hung from. A rose climbs one side."""
+    c, yy, xx = canvas(96, 108)
+    g, cx, half = 100, 47.5, 13.5
+    crown, spring, burnt = g - 35, g - 24, state == 'burnt'
+    # the wall over the arch, then the room's front under its gable
+    stones(c, 30, g - 48, 65, g, 9, (5, 6, 6, 7, 7, 7, 7, 7), awake=.5)
+    top = g - 67
+    front = M.gable(c, 47, top, 20, 13, 21)
+    face, plaster = (yy > front + 2) & (np.abs(xx - 47) < 18) & (yy <= g - 42), Cel(c.w, c.h)
+    M.wall(plaster, 28, top, 66, g - 42, 3, shade_to=0)
+    c.c = np.where(face, plaster.c, c.c)
+    c.shade(face & (yy < front + 6), -1)
+    for x in (34, 58):
+        M.beam(c, x, g - 50, x, g - 43, 3)
+    M.beam(c, 30, g - 44, 64, g - 44, 3)
+    M.barge(c, 47, top, 20)
+    M.window(c, 42, g - 60, M.ATTIC, lit=not burnt)
+    # the arch
+    hole = voussoirs(c, cx, half, crown, spring, g, 4, 6)
+    for a in (c.c, c.glow):
+        a[hole] = -1
+    # the towers, over the ends of all that
+    for tx, seed, tip, lean in ((24.5, 11, g - 80, 2.5), (70.5, 14, g - 76, -1.5)):
+        body = shaft(c, tx, 8.5, g - 47, g, seed)
+        band(c, tx, 8.5, g - 26, body)
+        if burnt and tx < 50:                                 # its hat went first: the rafters are left, and the stones' broken edge
+            hat = Cel(c.w, c.h)
+            for x, y in ((15, 58), (24, 66), (34, 63)):       # drawn first, seen through what is left of the tiles
+                c.line(x, g - 48, x, g - y, C(T, 5)); c.line(x + 1, g - 48, x + 1, g - y, C(T, 3))
+            c.line(15, g - 55, 35, g - 59, C(T, 5)); c.line(15, g - 54, 35, g - 58, C(T, 3))
+            cone(hat, tx, tip, g - 47, 12.3, seed, lean=lean)
+            for a in (hat.c, hat.glow):
+                a[yy < g - 52 + 3 * np.sin(xx / 1.9) - (np.abs(xx - 31) < 5) * 3] = -1
+            ink(hat); c.put(hat, 0, 0)
+        else:
+            cone(c, tx, tip, g - 47, 12.3, seed, lean=lean)
+            c.rect(int(tx + lean), tip - 4, int(tx + lean), tip + 1, C(T, 3)); ball(c, int(tx + lean), tip - 5, 1.4, 1.4, S, (4, 3, 1, 0))
+        slit(c, int(tx) - 1, g - 39, lit=not burnt)
+    # its doors
+    if state == 'shut':
+        planks(c, hole, cx, 8)
+        c.shade(hole & (yy < crown + 5), -1)
+        for y in (spring + 1, g - 7):
+            strap(c, 34, 43, y); strap(c, 52, 61, y, False)
+        c.rect(47, crown, 47, g, C(T, 0))
+        for x in (45, 49):
+            c.map(x - 1, g - 16, ['.a.', 'a.b', '.b.'], {'a': C(S, 4), 'b': C(S, 2)})
+    else:
+        leaf(c, 26, 33, spring - 6, g - 1, True)
+        if not burnt:
+            leaf(c, 62, 69, spring - 6, g - 1, False)
+    if burnt:
+        return scorched(c, g, hole, crown)
+    roses(c, [(77, g - 4, 3.2, 14), (78, g - 12, 2.6, 12), (77, g - 20, 2.8, 12), (75, g - 27, 2.6, 10), (77, g - 34, 2.4, 9), (74, g - 40, 2.2, 7)],
+          [(76, g - 6), (78, g - 14), (75, g - 20), (77, g - 25), (74, g - 30), (77, g - 35), (73, g - 41), (79, g - 9)], 4)
+    keystone(c, g - 45)
+    ink(c)
+    return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g), hook=[47, g - 38], sway=[[53, g - 63, 9, 9]])
+
+
+def corbels(c, x0, x1, y, mask=True):
+    """The brow of a fort: a heavy course that leans out on small brackets."""
+    c.rect(x0, y, x1, y + 1, C(S, 5)); c.rect(x0, y + 2, x1, y + 4, C(S, 3)); c.rect(x0, y + 5, x1, y + 5, C(S, 1))
+    for x in range(x0 + 1, x1 - 1, 5):
+        c.rect(x, y + 5, x + 2, y + 8, C(S, 3)); c.rect(x, y + 5, x, y + 8, C(S, 4)); c.rect(x + 2, y + 6, x + 2, y + 8, C(S, 1))
+        c.rect(x + 3, y + 6, x + 4, y + 7, C(S, 0))
+
+
+def merlons(c, x0, x1, y, foot, wide, gap):
+    """Teeth along a top, their upper sides in the light."""
+    x = x0
+    while x <= x1:
+        b = min(x + wide - 1, x1)
+        c.rect(x, y, b, foot, C(S, 3)); c.rect(x, y, b, y + 1, C(S, 5)); c.rect(x, y + 2, x, foot, C(S, 4)); c.rect(b, y + 2, b, foot, C(S, 1))
+        x += wide + gap
+
+
+def square(c, x0, x1, y0, g, seed):
+    """A square tower's face in dressed stone."""
+    stones(c, x0, y0, x1, g, seed, (6, 6, 7, 6, 7, 7, 7, 7, 7, 7, 7), awake=.45, wide=(8, 13))
+    c.rect(x0, y0, x0 + 1, g, C(S, 4)); c.shade((M.grid_of(c)[1] > x1 - 3) & (M.grid_of(c)[1] <= x1) & (M.grid_of(c)[0] >= y0), -1)
+
+
+CREST = '''
+rrrrrrrrr
+rRRRrxxxx
+rRwRwxwxx
+rRwwwwwxx
+rRRwwwxxx
+rRRwwwxxx
+.rRwwwxx.
+.rRRwxxx.
+..rRRxx..
+...rRx...
+....r....'''.split()
+
+
+def fort_tower():
+    """Greyhold's: square, slate on its head, and a banner nobody has washed since the siege."""
+    c, yy, xx = canvas(52, 100)
+    g, x0, x1 = 94, 9, 40
+    for k in range(17):                                       # a low hat of slate behind the teeth
+        half = 1 + k * .85
+        c.rect(int(24.5 - half), 24 + k, int(24.5 + half), 24 + k, C(S, 2 if k % 5 == 4 else 3)); c.rect(int(24.5 + half * .3), 24 + k, int(24.5 + half), 24 + k, C(S, 1 if k % 5 == 4 else 2))
+    square(c, x0 + 1, x1 - 1, 50, g, 5)
+    corbels(c, x0 - 1, x1 + 1, 45)
+    merlons(c, x0 - 1, x1 + 1, 38, 45, 7, 2)
+    c.rect(x0 + 1, g - 26, x1 - 1, g - 26, C(S, 5)); c.rect(x0 + 1, g - 25, x1 - 1, g - 25, C(S, 4)); c.rect(x0 + 1, g - 24, x1 - 1, g - 24, C(S, 1))
+    for x in (17, 30):
+        slit(c, x, 57)
+    c.rect(24, 8, 24, 25, C(T, 3)); c.rect(25, 8, 25, 25, C(T, 1)); c.dot(24, 7, C('flame', 2)); c.dot(25, 7, C('flame', 1))
+    c.map(26, 9, [r.replace('R', 'q') for r in TATTERS], {'r': C('red', 1), 'q': C('red', 2), 'x': C('red', 0)})
+    ink(c)
+    recode(c, S, 'keep')
+    return stand(c, 25, [2, 2], sway=[[26, 8, 15, 10]])
+
+
+TATTERS = '''
+qqqrr.........
+rqqqrrrr......
+rrqqqrrrrxx...
+rrrqqqrrrrrxx.
+xrrrrrqrrrr...
+rrrrxrrr.xrr..
+rr.rrx........
+x...x.........'''.split()
+
+
+def fort_gate(shut):
+    """Greyhold's: two square towers, a portcullis, no welcome."""
+    c, yy, xx = canvas(96, 100)
+    g, cx, half = 94, 47.5, 13.5
+    crown, spring = g - 34, g - 26
+    stones(c, 30, g - 58, 65, g, 19, (6, 7, 7, 7, 7, 7, 7, 7, 7), awake=.4, wide=(8, 13))
+    corbels(c, 32, 63, g - 57); merlons(c, 33, 62, g - 65, g - 57, 6, 2)
+    hole = voussoirs(c, cx, half, crown, spring, g, 4, 6)
+    for a in (c.c, c.glow):
+        a[hole] = -1
+    if shut:
+        c.fill(hole, 'ink', 0)
+        c.fill(hole & (yy < g - 8), 'ink', 2)
+    bars = hole & ((yy <= g) if shut else (yy < crown + 9))
+    foot = g if shut else crown + 9
+    for x in range(36, 62, 5):                                # the portcullis: down, or up with its teeth showing
+        c.fill(bars & (xx == x) & (yy < foot - 2), S, 3); c.fill(bars & (xx == x + 1) & (yy < foot - 2), S, 1)
+        c.rect(x, foot - 3, x, foot - 1, C(S, 4)); c.dot(x + 1, foot - 3, C(S, 1))
+    for y in range(foot - 5, crown, -6):
+        c.fill(bars & (yy == y), S, 3); c.fill(bars & (yy == y + 1), S, 1)
+        for x in range(36, 62, 5):
+            c.fill(bars & (yy == y) & (xx == x), S, 5)
+    for x0, x1, seed in ((16, 33, 3), (62, 79, 8)):
+        square(c, x0 + 1, x1 - 1, g - 62, g, seed)
+        corbels(c, x0 - 1, x1 + 1, g - 66); merlons(c, x0 - 1, x1 + 1, g - 73, g - 66, 5, 2)
+        c.rect(x0 + 1, g - 26, x1 - 1, g - 26, C(S, 5)); c.rect(x0 + 1, g - 25, x1 - 1, g - 25, C(S, 4)); c.rect(x0 + 1, g - 24, x1 - 1, g - 24, C(S, 1))
+    slit(c, 23, g - 50); slit(c, 70, g - 50)
+    c.put(lined(CREST, {'r': C('red', 2), 'R': C('red', 3), 'x': C('red', 1), 'w': C(P, 4)}), 42, g - 50)
+    recode(c, S, 'keep')
+    ink(c)
+    flames = {}
+    for k, x in (('flame', 25), ('flame2', 70)):              # a torch on each cheek
+        c.rect(x - 1, g - 21, x + 1, g - 14, C(T, 2)); c.rect(x - 1, g - 21, x - 1, g - 14, C(T, 4)); c.rect(x - 2, g - 22, x + 2, g - 21, C('keep', 3))
+        flames[k] = [x, g - 26]
+        for a, b, w in ((g - 30, 1, 0), (g - 28, 2, 1), (g - 26, 3, 2), (g - 24, 2, 2)):
+            for i in range(-w, w + 1):
+                for j in (0, 1):
+                    t = 4 - abs(i) - (b == 1)
+                    c.dot(x + i, a + j, C('flame', max(1, t))); c.glow[a + j, x + i] = C('flame', max(2, t))
+    return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g), **flames)
+
+
+# other faces for the cells one sees most: two plain ones, then what happened there
+FACES = [('rampart_10_b', 10, 1, True, None), ('rampart_10_c', 10, 2, True, None), ('rampart_10_ivy', 10, 1, True, 'ivy'), ('rampart_10_mended', 10, 2, True, 'mended'),
+         ('rampart_10_chalk', 10, 0, True, 'chalk'), ('rampart_10_jackdaw', 10, 2, True, 'jackdaw'), ('rampart_10_slit', 10, 1, True, 'slit'), ('rampart_5_cat', 5, 1, True, 'cat'),
+         ('fort_10_b', 10, 4, False, None), ('fort_10_c', 10, 5, False, None), ('fort_10_arrows', 10, 4, False, 'arrows'), ('fort_10_crack', 10, 5, False, 'crack'), ('fort_10_slit', 10, 3, False, 'slit')]
+
+
+def pieces():
+    out = {}
+    for n in range(16):
+        out['rampart_%d' % n] = (rampart(n), dict(foot=[9, 50], cells=[1, 1]))
+        fort = rampart(n, 3, False)
+        recode(fort, S, 'keep')
+        out['fort_%d' % n] = (fort, dict(foot=[9, 50], cells=[1, 1]))
+    for name, n, seed, tiled, kind in FACES:
+        c = rampart(n, seed, tiled, kind)
+        if not tiled:
+            recode(c, S, 'keep')
+        out[name] = (c, dict(foot=[9, 50], cells=[1, 1]))
+    out['tower'], out['tower_storks'], out['fort_tower'] = tower(), tower(True), fort_tower()
+    for state in ('shut', 'open', 'burnt'):
+        out['gate_town_' + state] = gate(state)
+    out['fort_gate_shut'], out['fort_gate_open'], out['gate_lamp'] = fort_gate(True), fort_gate(False), gate_lamp()
+    return out
+
+
+if __name__ == '__main__':
+    H = os.path.dirname(os.path.abspath(__file__))
+    im, x = Image.new('RGBA', (480, 110), (132, 185, 75, 255)), 4
+    for n in ('gate_town_open', 'gate_town_burnt', 'fort_gate_shut', 'fort_gate_open', 'tower', 'fort_tower'):
+        q = pieces()[n][0].image(); im.alpha_composite(q, (x, 108 - q.height)); x += q.width + 4
+    big(im.convert('RGB'), 3).save(H + '/_look/walls.png')

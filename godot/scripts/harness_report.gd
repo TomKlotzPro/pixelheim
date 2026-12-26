@@ -1183,12 +1183,12 @@ func field_scorch() -> String:
 		return ""
 	var counts := {
 		"burnt": view.kept.burnt.size(), "snags": view.snags.size(), "cinders": view.ember_layer.get_used_cells().size(),
-		"rails": int(view.workings.get("rails", 0)), "spoil": int(view.workings.get("spoil", 0)), "standing": int(view.workings.get("standing", 0)),
+		"rails": int(view.workings.get("rails", 0)), "standing": int(view.workings.get("standing", 0)),
 	}
 	if counts.values().all(func(n: int) -> bool: return n == 0):
 		return ""
 	var parts: PackedStringArray = []
-	for kind: String in ["burnt", "snags", "cinders", "rails", "spoil", "standing"]:
+	for kind: String in ["burnt", "snags", "cinders", "rails", "standing"]:
 		parts.append("%s%d" % [kind, counts[kind]])
 	return ",".join(parts)
 

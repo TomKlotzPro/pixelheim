@@ -57,7 +57,7 @@ const SETS := {
 		"11.1..",
 	],
 	"stones": [
-		"..S.S..",
+		"..H.S..",
 		".S.2..S",
 		"..222..",
 		"S.22..S",
@@ -88,6 +88,33 @@ const SETS := {
 		".111.1.1",
 		"..1.1...",
 	],
+	"scarecrow": [
+		"..1.11..",
+		".1111.1.",
+		"11.1V11.",
+		".111.1.1",
+		"..1.1...",
+	],
+	"kite": [
+		".K..",
+		"3.33",
+		"..3.",
+	],
+	"shrine": [
+		"3U3",
+		".3.",
+	],
+	"seat": [
+		"joo.",
+		".3.3",
+	],
+	"wreck": [
+		"qoo",
+		"4..",
+	],
+	"mile": [
+		"k",
+	],
 	"lupins": [
 		"...2.2..",
 		".2.222..",
@@ -96,7 +123,8 @@ const SETS := {
 		"..2.2...",
 	],
 }
-## What a letter stands for: the pictures of the family it comes in (Woods),
+## What a letter stands for: the pictures of the family it comes in (Woods, or
+## the old road's own things among WorldArt's `places`),
 ## how many cells it blocks (none: walked through, or flat), whether it lies
 ## flat. The well is one of our own things (WELL).
 const PIECES := {
@@ -121,6 +149,13 @@ const PIECES := {
 	"R": {"in": ["rock_1", "rock_2", "rock_4"], "blocks": 1},
 	"S": {"in": ["stone_1", "rock_3", "stone_2", "stone_3"], "blocks": 1},
 	"W": {"in": [WELL], "blocks": 2},
+	"H": {"in": ["standing_stone"], "blocks": 1},
+	"U": {"in": ["shrine_road"], "blocks": 1},
+	"k": {"in": ["milestone"], "blocks": 1},
+	"j": {"in": ["logs_seat"], "blocks": 3},
+	"q": {"in": ["wreck_cart"], "blocks": 3},
+	"V": {"in": ["scarecrow_reach"], "blocks": 1},
+	"K": {"in": ["kite_tree"], "blocks": 1},
 	"1": {"in": ["flower_red_1", "flower_red_2"], "flat": true},
 	"2": {"in": ["flower_lilac_1", "flower_lilac_2"], "flat": true},
 	"3": {"in": ["flower_white_1", "flower_white_2"], "flat": true},
@@ -134,10 +169,13 @@ const WATER := "~"
 const PLACES := {
 	"overworld": [
 		["pond", Vector2i(26, 38)], ["birches", Vector2i(8, 44)], ["boulders", Vector2i(3, 48)], ["croft", Vector2i(28, 49)],
-		["oak", Vector2i(18, 52)], ["copse", Vector2i(33, 57)], ["felled", Vector2i(18, 57)], ["stones", Vector2i(2, 52)],
+		["oak", Vector2i(18, 52)], ["copse", Vector2i(33, 57)], ["kite", Vector2i(31, 45)], ["felled", Vector2i(18, 57)], ["stones", Vector2i(2, 52)],
 		["oak", Vector2i(64, 42)], ["lupins", Vector2i(66, 46)], ["boulders", Vector2i(74, 45)], ["pond", Vector2i(84, 47)],
 		["birches", Vector2i(77, 52)], ["croft", Vector2i(64, 55)], ["felled", Vector2i(75, 57)], ["copse", Vector2i(86, 37)],
-		["poppies", Vector2i(82, 55)], ["well", Vector2i(87, 53)],
+		["scarecrow", Vector2i(82, 55)], ["well", Vector2i(87, 53)],
+		# The old roads' own: a candle at the fork, a seat for who waits for the
+		# coach, a milestone on each, and a cart nobody came back for.
+		["shrine", Vector2i(17, 35)], ["seat", Vector2i(51, 34)], ["mile", Vector2i(44, 34)], ["mile", Vector2i(15, 46)], ["wreck", Vector2i(18, 45)],
 	],
 	"saltmere": [
 		["oak", Vector2i(8, 3)], ["pond", Vector2i(29, 3)], ["thicket", Vector2i(9, 8)], ["boulders", Vector2i(9, 20)],
@@ -261,7 +299,8 @@ func plan(view: MapView, slices: Slicer) -> void:
 		if not laid["water"].is_empty():
 			view.drawn_as = view.drawn_as.merged(_drawn(laid["water"], "water"))
 		if not laid["walls"].is_empty():
-			_wall_up(view, laid)
+			# Old stone, stood with the ruins' (RuinsLayer).
+			view.ruins.append_array(Ruins.raised(laid["walls"], laid["floors"], false))
 		view.set_meta("landmarks", laid))
 	# The day's patches dealt again, now these stand: one in seven would grow
 	# under one (PatchesLayer.deal_patches).
@@ -286,21 +325,6 @@ static func _cells(laid: Dictionary) -> Array:
 	return out
 
 
-## The crofts' and the rings' walls, old stone as the ruins' are (Ruins),
-## laid with them (RuinsLayer).
-static func _wall_up(view: MapView, laid: Dictionary) -> void:
-	var grid := {}
-	for cell: Vector2i in laid["walls"]:
-		for dy in range(-1, 2):
-			for dx in range(-1, 2):
-				grid[cell + Vector2i(dx, dy)] = view.data.tile_at(cell + Vector2i(dx, dy))
-	grid.merge(_drawn(laid["floors"], "floor"), true)
-	grid.merge(_drawn(laid["walls"], "wall"), true)
-	var ruins := Ruins.plan(grid)
-	for part: String in ["walls", "ground"]:
-		(view.ruins[part] as Dictionary).merge(ruins[part])
-
-
 func build(view: MapView, slices: Slicer) -> void:
 	if not view.has_meta("landmarks"):
 		return
@@ -316,6 +340,9 @@ func build(view: MapView, slices: Slicer) -> void:
 	var stand: Array = laid["stand"]
 	slices.add_each("decor_landmarks", ceili(stand.size() / float(STAND_A_SLICE)), func(i: int) -> void:
 		for one: Dictionary in stand.slice(i * STAND_A_SLICE, (i + 1) * STAND_A_SLICE):
+			if HouseArt.family_of(one["piece"]) != "":
+				HouseArt.stand(view, one["piece"], one["foot"])
+				continue
 			if one["piece"] != WELL:
 				view.add_wood(one["piece"], one["foot"])
 				continue

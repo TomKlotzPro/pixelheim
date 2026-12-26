@@ -165,24 +165,6 @@ func test_a_dock_stands_in_the_water_around_it() -> void:
 	assert_eq(PunyTerrain.ground_at(coast, Vector2i(1, 0)), "sand")
 
 
-func test_ramparts_raise_towers_runs_and_a_gate() -> void:
-	var grid := _grid([
-		"######D######",
-		"#...........#",
-		"#...........#",
-		"#...........#",
-		"#############",
-	])
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(0, 0)), PunyTerrain.TOWER, "corner")
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(3, 0)), PunyTerrain.WALL_ACROSS)
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(8, 4)), PunyTerrain.TOWER_ACROSS, "every 8th step")
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(0, 2)), PunyTerrain.WALL_DOWN)
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(6, 0)), PunyTerrain.GATE)
-	assert_eq(PunyTerrain.wall_piece(grid, Vector2i(3, 2)), -1, "inside the walls")
-	var house := _grid(["RRR", "RDR", "..."])
-	assert_eq(PunyTerrain.wall_piece(house, Vector2i(1, 1)), -1, "a house door is no gate")
-
-
 func test_interiors_are_not_outdoors() -> void:
 	assert_false(PunyTerrain.is_outdoor(_grid(["###", "#_#", "#D#"])))
 	assert_true(PunyTerrain.is_outdoor(_grid(["#.#"])))

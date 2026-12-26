@@ -1,77 +1,54 @@
 class_name Ruins
 ## areas: travel field
-## The old stone ruins standing in the open (PIX-381, Tom: « can you revamp
-## this, there are many across the full map, it's super ugly »): a map's
-## walls round a stone floor under the sky, the Mirefen's shrine and the
-## Deepwood's courtyard. They were Shade's overworld castle pieces (a town's
-## wall seen from afar), pale, striped and stacked in a hard grid. Now each is
-## a weathered ruin in his Puny Dungeon stone: low walls with their tops and
-## faces by the dungeon sheet's grammar (base_of), knocked about on
-## their open sides and grown over the region's way (moss in the woods, murk
-## in the mire, snow in the north, soot in the ash), their shadow on the
-## ground south and east of them, rubble at their foot and tufts in the
-## floor's cracks. Each cell's piece is seeded by the cell, so no two ruins
-## are alike. Pure: RuinsLayer lays the pieces RuinArt draws; the grid is
-## untouched, so what blocks still blocks and the ways in stay open.
+## The old stone ruins standing in the open (PIX-381): a map's walls round a
+## stone floor under the sky, the Mirefen's shrine and the Deepwood's courtyard,
+## and the crofts a tree has taken (Landmarks). Each is put together from our own
+## broken walls, windows and pillars (WorldArt's `places`): every cell that
+## blocks lies under one of them, so nothing stops the hero that he doesn't see;
+## knee high between him and the floor, tall behind it and down its sides, and an
+## arch over a way in of two cells. The same map raises the same ruin every time,
+## and no two are alike. Pure: RuinsLayer stands them.
 
-## Each ruin's look by the ground round it, the first of these found there
-## at least `LOOK_CELLS` times: else the woods' moss.
-const GROUND_LOOKS := [["snow", "snow"], ["ash", "ash"], ["marsh", "mire"]]
-const LOOK_CELLS := 3
-## Of a wall's outer course (no floor beside it), the share fallen into a
-## heap of its stones; the course lining the floor always stands.
-const FALLEN := 60
-## Of a standing wall's cells, the share grown over and the share knocked
-## about (on an open side); the rest plain stone.
-const GROWN := 30
-const CHIPPED := 28
-## Of the open cells at a wall's foot, the share with rubble lying there, and
-## of the floor's other cells the share with a tuft in a crack.
-const RUBBLE := 40
-const TUFTS := 22
-
-const STEPS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+const FAMILY := Rampart.FAMILY
+## What stands tall, what lies low, and what only an old court had.
+const TALL: Array[String] = ["ruin_wall_1", "ruin_wall_3", "ruin_wall_2"]
+const LOW: Array[String] = ["ruin_wall_4", "ruin_wall_2"]
+const PILLAR := "ruin_pillar_1"
+const FALLEN := "ruin_pillar_2"
+const ARCH := "ruin_arch"
+## What lies in a gap one cell wide where a niche stands close by: a stone of
+## the country's own (Woods).
+const STONE := "rock_1"
+## How near, in cells, the same piece never stands twice.
+const APART := 5
+## The way in an arch spans, in cells, and how far behind a wall its floor
+## still lies under it.
+const SPAN := 2
+const BEHIND := 3
+const STEPS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
 
-## The ruins on `grid` (an outdoor map's): every wall touching a floor, and
-## the walls joined to it. {"walls": {cell: RuinArt tile}, "ground": {cell:
-## RuinArt tile} (the shadow, rubble and tufts on open cells), "looks":
-## [one per run of wall]}, all of them empty on a map without ruins.
-static func plan(grid: Dictionary) -> Dictionary:
-	var out := {"walls": {}, "ground": {}, "looks": []}
+## The ruins on `grid` (an outdoor map's), every wall touching a floor and the
+## walls joined to it: [{"piece", "cell" (the west one of its foot), "wide"}].
+## Told by its floor, for a way in on two sides parts its wall in two.
+static func plan(grid: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	var seen := {}
 	# A map's grid is read in rows (MapData.in_rows): the same order each time.
 	for start: Vector2i in grid:
-		if seen.has(start) or grid[start] != "wall":
+		if seen.has(start) or grid[start] != "floor":
 			continue
-		var walls := joined(grid, start, ["wall"])
-		for cell: Vector2i in walls:
-			seen[cell] = true
-		var floor_cells := {}
-		for cell: Vector2i in walls:
-			for step: Vector2i in STEPS:
-				if grid.get(cell + step, "") == "floor" and not floor_cells.has(cell + step):
-					floor_cells.merge(joined(grid, cell + step, ["floor"]))
-		if floor_cells.is_empty():
-			continue
-		var look := look_of(grid, walls)
-		out["looks"].append(look)
-		_lay(grid, walls, floor_cells, RuinArt.LOOKS.find(look), out)
+		var floors := joined(grid, start, ["floor"])
+		seen.merge(floors)
+		var walls := {}
+		for cell: Vector2i in floors:
+			for step in STEPS:
+				if grid.get(cell + step, "") == "wall" and not seen.has(cell + step):
+					var run := joined(grid, cell + step, ["wall"])
+					walls.merge(run)
+					seen.merge(run)
+		out.append_array(raised(walls, floors, true))
 	return out
-
-
-## The look of the ruin standing on `walls`: by the ground round it.
-static func look_of(grid: Dictionary, walls: Dictionary) -> String:
-	var counts := {}
-	for cell: Vector2i in walls:
-		for y in range(-1, 2):
-			for x in range(-1, 2):
-				var tile: String = grid.get(cell + Vector2i(x, y), "")
-				counts[tile] = int(counts.get(tile, 0)) + 1
-	for pair: Array in GROUND_LOOKS:
-		if int(counts.get(pair[0], 0)) >= LOOK_CELLS:
-			return pair[1]
-	return "wood"
 
 
 ## Every cell of `tiles` joined to `start` side by side, as a set.
@@ -80,7 +57,7 @@ static func joined(grid: Dictionary, start: Vector2i, tiles: Array) -> Dictionar
 	var todo: Array[Vector2i] = [start]
 	while not todo.is_empty():
 		var cell: Vector2i = todo.pop_back()
-		for step: Vector2i in STEPS:
+		for step in STEPS:
 			var next: Vector2i = cell + step
 			if not out.has(next) and grid.get(next, "") in tiles:
 				out[next] = true
@@ -88,82 +65,69 @@ static func joined(grid: Dictionary, start: Vector2i, tiles: Array) -> Dictionar
 	return out
 
 
-## One ruin's pieces into `out`: each wall's, then the ground's at its foot
-## and on its floor.
-static func _lay(grid: Dictionary, walls: Dictionary, floor_cells: Dictionary, look: int, out: Dictionary) -> void:
-	var standing := {}
-	for cell: Vector2i in walls:
-		if inner(grid, cell) or cell_dice(cell, "fall") % 100 >= FALLEN:
-			standing[cell] = true
-	var foot := {}
-	for cell: Vector2i in walls:
-		if standing.has(cell):
-			out["walls"][cell] = RuinArt.wall(look, base_of(standing, cell), _variant(standing, cell))
-		else:
-			out["walls"][cell] = RuinArt.mound(look, cell_dice(cell, "mound") % RuinArt.MOUNDS)
-		for y in range(-1, 2):
-			for x in range(-1, 2):
-				var next := cell + Vector2i(x, y)
-				if not walls.has(next) and grid.has(next):
-					foot[next] = true
-	for cell: Vector2i in floor_cells:
-		foot[cell] = true
-	for cell: Vector2i in foot:
-		var shadow := (1 if standing.has(cell + Vector2i.UP) else 0) + (2 if standing.has(cell + Vector2i.LEFT) else 0)
-		var litter := 0
-		var dice := cell_dice(cell, "litter")
-		# Nothing lies under what stands on the floor (the shrine's knight).
-		if grid[cell] in ["floor", "grass", "forest", "marsh", "snow", "ash", "sand", "path"]:
-			var by_wall := STEPS.any(func(step: Vector2i) -> bool: return walls.has(cell + step))
-			if by_wall and dice % 100 < RUBBLE:
-				litter = RuinArt.RUBBLE_A + (dice >> 8) % 2
-			elif grid[cell] == "floor" and dice % 100 < TUFTS + (RUBBLE if by_wall else 0):
-				litter = RuinArt.TUFT_A + (dice >> 8) % 2
-		if shadow > 0 or litter > 0:
-			out["ground"][cell] = RuinArt.ground(look, shadow, litter)
+## What stands on `walls` round `floors`, from the south up, each piece hiding
+## the rows of wall behind it. `court`: an old court, with pillars and an arch;
+## else a croft's.
+static func raised(walls: Dictionary, floors: Dictionary, court: bool) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var hidden := {}
+	if court:
+		var ways := walls.keys().filter(func(cell: Vector2i) -> bool: return _spans(walls, floors, cell))
+		if not ways.is_empty():
+			out.append({"piece": ARCH, "cell": ways[0], "wide": SPAN + 2})
+			for up in rows_of(ARCH):
+				hidden[ways[0] + Vector2i(0, -up)] = true
+				hidden[ways[0] + Vector2i(SPAN + 1, -up)] = true
+	var cells: Array = walls.keys()
+	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y > b.y or (a.y == b.y and a.x < b.x))
+	for cell: Vector2i in cells:
+		if hidden.has(cell):
+			continue
+		var room := 1
+		while walls.has(cell + Vector2i(room, 0)) and not hidden.has(cell + Vector2i(room, 0)):
+			room += 1
+		var before := range(1, BEHIND).any(func(up: int) -> bool: return floors.has(cell + Vector2i(0, -up)))
+		var some: Array[String] = LOW.duplicate() if before and room > 1 else TALL.duplicate()
+		if court:
+			some.append(FALLEN if before and room > 1 else PILLAR)
+		some.assign(some.filter(func(piece: String) -> bool: return HouseArt.cells_wide(piece) <= room))
+		# None beside its like, along the wall or up it; where every one that
+		# fits stands near, the one farthest off, or a stone in a lone cell.
+		var off := some.map(func(piece: String) -> int: return _off(out, piece, cell))
+		var far: Array[String] = []
+		far.assign(some.filter(func(piece: String) -> bool: return off[some.find(piece)] >= APART))
+		var piece := some[off.find(off.max())]
+		if not far.is_empty():
+			piece = far[absi(hash([cell.x, cell.y, "ruin"])) % far.size()]
+		elif room == 1:
+			piece = STONE
+		var wide := 1 if piece == STONE else HouseArt.cells_wide(piece)
+		out.append({"piece": piece, "cell": cell, "wide": wide})
+		for up in 1 if piece == STONE else rows_of(piece):
+			for x in wide:
+				hidden[cell + Vector2i(x, -up)] = true
+	return out
 
 
-## Whether a wall cell lines the ruin's floor (its inner course, always
-## standing): the floor or the shrine beside it, even diagonally.
-static func inner(grid: Dictionary, cell: Vector2i) -> bool:
-	for y in range(-1, 2):
-		for x in range(-1, 2):
-			if grid.get(cell + Vector2i(x, y), "") in ["floor", "shrine"]:
-				return true
-	return false
+## How far from `cell`, in cells, the nearest `piece` of `stands` is.
+static func _off(stands: Array[Dictionary], piece: String, cell: Vector2i) -> int:
+	var near := 99
+	for one: Dictionary in stands:
+		if one["piece"] == piece:
+			var way: Vector2i = (one["cell"] - cell).abs()
+			near = mini(near, way.x + way.y)
+	return near
 
 
-## A standing wall cell's stone by the dungeon sheet's grammar, every
-## wall of the ruin seen: its top, its face where its south is open, a lone
-## column's foot. An index into RuinArt.BASES.
-static func base_of(walls: Dictionary, cell: Vector2i) -> int:
-	var east := walls.has(cell + Vector2i.RIGHT)
-	var west := walls.has(cell + Vector2i.LEFT)
-	var column := (1 if east and not west else 0) + (2 if east and west else 0) + (3 if west and not east else 0)
-	var north := walls.has(cell + Vector2i.UP)
-	if not walls.has(cell + Vector2i.DOWN):
-		return RuinArt.BASES.find(PunyDungeon.COLUMN_FOOT if north and column == 0 else PunyDungeon.FACE[column])
-	return RuinArt.BASES.find(PunyDungeon.TOP_RUN[column] if north else PunyDungeon.TOP_END[column])
+## Whether an arch stands with its west leg on `cell`: a way in SPAN cells wide
+## lies east of it, open before and behind, and walls end on both its sides.
+static func _spans(walls: Dictionary, floors: Dictionary, cell: Vector2i) -> bool:
+	var other := cell + Vector2i(SPAN + 1, 0)
+	if not walls.has(other) or walls.has(cell + Vector2i.DOWN) or walls.has(other + Vector2i.DOWN):
+		return false
+	return range(1, SPAN + 1).all(func(x: int) -> bool: return floors.has(cell + Vector2i(x, 0)))
 
 
-## How weathered a wall cell is (RuinArt.PLAIN, GROWN or a CHIP_*): knocked
-## about only on a side it has open, by its own dice.
-static func _variant(walls: Dictionary, cell: Vector2i) -> int:
-	var dice := cell_dice(cell, "wall")
-	var roll := dice % 100
-	if roll < GROWN:
-		return RuinArt.GROWN
-	if roll < GROWN + CHIPPED:
-		var open: Array[int] = []
-		for pair: Array in [[Vector2i.UP, RuinArt.CHIP_N], [Vector2i.LEFT, RuinArt.CHIP_W], [Vector2i.RIGHT, RuinArt.CHIP_E]]:
-			if not walls.has(cell + pair[0]):
-				open.append(pair[1])
-		if not open.is_empty():
-			return open[(dice >> 8) % open.size()]
-	return RuinArt.PLAIN
-
-
-## A cell's own throw for `what`: the same every time (StoneWalls throws
-## them too).
-static func cell_dice(cell: Vector2i, what: String) -> int:
-	return absi(hash([cell.x, cell.y, what]))
+## How many rows of wall `piece` hides from its foot up.
+static func rows_of(piece: String) -> int:
+	return maxi(1, roundi(WorldArt.foot(FAMILY, piece).y / MapView.TILE - 0.3))

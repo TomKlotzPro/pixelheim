@@ -47,7 +47,7 @@ EXPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "export"
 # lighting (`square`); `coast` has the lighthouse's beam; the desktop's
 # cpu-fight, a pack of goblins felled, with its blows' juice and with Reduce
 # motion, which holds the shake, the hit stop and the flashes back (`fight`,
-# `fight-still`); and the title over its living village (`title`).
+# `fight-still`); and the painted title (`title`).
 # The City's square at a festival's noon, the sun's rim on everyone, and
 # without it (`noon`, `noon-norim`).
 # test_harness_flags reads these lines.

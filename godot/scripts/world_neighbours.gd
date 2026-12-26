@@ -630,7 +630,6 @@ static func plane_units(slices: Slicer) -> void:
 	# The snow round the snowfields, a unit of its own (0.7 ms on the desktop,
 	# once a session), ahead of the first ground that asks it.
 	slices.add("plan_snow", PunyTerrain.snow_mask)
-	slices.add_each("plan_ruin_art", RuinArt.LOOKS.size(), RuinArt.draw_look)
 
 
 ## The next map of the Reach to work out ahead: those beside the hero's

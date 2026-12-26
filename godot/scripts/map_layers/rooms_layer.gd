@@ -39,7 +39,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 ## ground's slot.
 func build(view: MapView, slices: Slicer) -> void:
 	if not view.room.is_empty():
-		slices.add("ground_room", func() -> void: view._ground_root(_build_room(view, view.data)))
+		slices.add("ground_room", func() -> void: view.ground_root(_build_room(view, view.data)))
 
 
 ## What the furniture stands on blocks.
@@ -60,7 +60,7 @@ static func _plan_room(view: MapView) -> void:
 ## hangs on the walls; the ice cave's stair frosts the floor round it.
 static func _build_room(view: MapView, data: MapData) -> Node2D:
 	var root := Node2D.new()
-	root.add_child(MapView._dark_beyond(data))
+	root.add_child(MapView.dark_beyond(data))
 	var frost := _stair_frost(view, data, root)
 	_lay_shell(root, view.room["shell"], frost)
 	for way: String in ["flat", "hung"]:
@@ -209,13 +209,13 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 	if window:
 		_let_the_day_in(view, root, piece, corner)
 	elif piece["name"] in HEARTHS:
-		view._add_hearth(root.position + corner + _point(said["flame"]))
+		view.add_hearth(root.position + corner + _point(said["flame"]))
 		for candle: Array in said.get("candles", []):
-			view._add_candle(root.position + corner + _point(candle))
+			view.add_candle(root.position + corner + _point(candle))
 	else:
 		for flame: String in ["flame", "flame2"]:
 			if said.has(flame):
-				view._add_candle(root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else MapView.CANDLE_REACH)
+				view.add_candle(root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else MapView.CANDLE_REACH)
 
 
 static func _point(at: Array) -> Vector2:

@@ -112,10 +112,10 @@ func test_a_hub_grows_a_step_at_each_mark_a_later_piece_in_place_of_the_one_befo
 	assert_eq(Hubs.dressing("greyhold", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["mabel", "stall_bread", "stall_greens"],
 		"Mabel's tent, a stall beside it, then a second: a market")
 	_carried("blackiron", 7)
-	assert_eq(Hubs.dressing("blackiron", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["ore_cart", "barrel", "crate", "ore", "ore_stall", "lamp_post"],
+	assert_eq(Hubs.dressing("blackiron", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["ore_cart", "barrel", "crate", "ore_heap", "stall_ore", "lamp_post"],
 		"goods and a cart come down, then ore and the trestle that becomes a stall, then a lamp by the road")
 	_carried("frostgate", 7)
-	assert_eq(Hubs.dressing("frostgate", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["woodpile_snow", "lodge_up", "sledge_wood", "lamp_post"],
+	assert_eq(Hubs.dressing("frostgate", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["woodpile_snow", "lodge_up", "sledge", "lamp_post"],
 		"firewood, a sledge of it and a lamp by Gunnar's lodge, its fire lit")
 	assert_true(Hubs.dressing("town", GameState.post).is_empty(), "nowhere else grows")
 	assert_true(Hubs.dressing("overworld", GameState.post).is_empty())
@@ -220,25 +220,17 @@ func test_every_step_shows_on_the_street() -> void:
 			assert_true(near, "%s: step %d shows on the street" % [place, i + 1])
 
 
-func test_hub_art_is_drawn_on_the_grid_in_shade_s_inks() -> void:
-	for art: String in HubArt.PIECES:
-		assert_false(HamletArt.PIECES.has(art), "%s: one name for one piece" % art)
-		var rows: Array = HubArt.PIECES[art]
-		var width := String(rows[0]).length()
-		assert_eq(width % HamletArt.TILE, 0, "%s: whole cells wide" % art)
-		assert_eq(String(rows[-1]).replace(".", "") != "", true, "%s: its foot on its bottom row" % art)
-		for row: String in rows:
-			assert_eq(row.length(), width, "%s: every row as wide" % art)
-			for key in row:
-				assert_true(key == "." or HamletArt.INKS.has(key), "%s: %s is one of the inks" % [art, key])
+func test_every_piece_a_hub_grows_is_drawn() -> void:
 	for place: String in Hubs.places():
 		for grown: Dictionary in Hubs.steps(place):
 			for piece: Dictionary in grown["pieces"]:
-				assert_true(HamletArt.ours(piece["art"]) or HamletArt.PIECES.has(piece["art"]) or HubArt.PIECES.has(piece["art"]) or not TentArt.about(piece["art"]).is_empty() or not HouseArt.about(piece["art"]).is_empty(), "%s: %s is drawn" % [place, piece["art"]])
+				assert_true(HamletArt.ours(piece["art"]) or HouseArt.family_of(piece["art"]) != "" or not TentArt.about(piece["art"]).is_empty(), "%s: %s is drawn" % [place, piece["art"]])
 				if HouseArt.HUBS.has(piece["art"]):
 					if piece.get("lit", false):
 						assert_false(HouseArt.panes(piece["art"]).is_empty(), "%s: something burns in %s at night" % [place, piece["art"]])
 						assert_eq(HouseArt.about(piece["art"]).has("beam"), piece["art"] == "lighthouse_lit", "%s: the lighthouse lit throws its beam" % place)
+				elif HouseArt.family_of(piece["art"]) != "":
+					assert_eq(HouseArt.about(piece["art"]).has("flame"), piece.get("lit", false), "%s: a flame in %s once it's lit" % [place, piece["art"]])
 				elif piece.get("lit", false):
 					var burns := HamletArt.shine(piece["art"]).get_image().get_used_rect()
 					assert_gt(burns.get_area(), 0, "%s: something burns in %s at night" % [place, piece["art"]])

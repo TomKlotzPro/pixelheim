@@ -137,7 +137,8 @@ static func _open(grid: Dictionary, cell: Vector2i) -> bool:
 static func boats_of(view: MapView) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for piece: Dictionary in view.hamlet.get("pieces", []):
-		if piece["kind"] != "moored":
+		# The ship and the buoy ride at anchor (HouseArt), tied to no deck.
+		if piece["kind"] != "moored" or HouseArt.family_of(piece["art"]) != "":
 			continue
 		out.append(boat_at(view.data.grid, piece["art"], piece["cell"]))
 	return out

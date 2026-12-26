@@ -80,7 +80,7 @@ func build(view: MapView, slices: Slicer) -> void:
 static func _cast_dressing(view: MapView) -> void:
 	for piece: Dictionary in view.hamlet["pieces"]:
 		var art: String = piece.get("art", "")
-		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.has("grows") or art == "lamp_post" or art.begins_with("fence_") or HouseArt.HUBS.has(art) or not TentArt.about(art).is_empty():
+		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.has("grows") or art == "lamp_post" or art.begins_with("fence_") or HouseArt.family_of(art) != "" or not TentArt.about(art).is_empty():
 			continue
 		cast_art(view, art, Vector2(piece["cell"] * TILE) + Vector2(0, TILE))
 	for piece: Dictionary in view.routes["pieces"]:

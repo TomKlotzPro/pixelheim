@@ -25,6 +25,9 @@ func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
 				var said := _wrong(sheet, night, box)
 				if not Rect2i(Vector2i.ZERO, box.size + Vector2i.ONE).has_point(Vector2i(WorldArt.foot(name, piece))):
 					said = "stands outside its picture"
+				# A trodden way's cell, or a lost rail's, may have nothing left on it.
+				if said == "empty" and (piece.begins_with("worn_") or piece.begins_with("sleepers_")):
+					continue
 				if said != "":
 					fail_test("%s's %s, frame %d: %s" % [name, piece, frame, said])
 	pass_test("%d families" % families)

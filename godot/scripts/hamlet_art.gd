@@ -2,9 +2,8 @@ class_name HamletArt
 ## areas: town travel field +blackiron* +saltmere* +greyhold* +frostgate* +mountain_road*
 ## The things the world is dressed in, by name (PIX-313): our own hand's
 ## (WorldArt's `things`: barrels, stalls, lamps, carts, washing...), and what
-## has no picture there yet, drawn here in code in Shade's palette: coal and
-## ore, the Frostgate's sledges,
-## the Kings' Vault's black iron door. Those are rows of characters,
+## has no picture there yet, drawn here in code in Shade's palette: two things
+## of the pack, a sealed letter and Rolf's nightcap. Those are rows of characters,
 ## one a pixel, keyed in INKS; such a piece's foot is its bottom row, one of
 ## ours stands on its own (`corner`).
 
@@ -57,194 +56,6 @@ const WIDE := {
 }
 
 const PIECES := {
-	## A crate of coal, and one of charcoal sacks.
-	"coal": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"......oo.oo.....",
-		"....ooZzoZzo....",
-		"...oZzzZzzZzo...",
-		"..oooooooooooo..",
-		"..o5444444443o..",
-		"..o4ooooooo23o..",
-		"..o4444444443o..",
-		"..o4ooooooo23o..",
-		"..o3222222221o..",
-		"..oooooooooooo..",
-	],
-	## Iron ore heaped by the miners' door: grey rock, rust in it.
-	"ore": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		".......ooo......",
-		"......ohhlo.....",
-		"....ooljrlloo...",
-		"...ohjllloCrlo..",
-		"..ohlrClhjlllo..",
-		"..olllliilrClio.",
-		".oilCrliiillliio",
-		".oiiiiiiiiiiiio.",
-		"..oooooooooooo..",
-	],
-	## An ore cart on a stub of rail.
-	"ore_cart": [
-		"................",
-		"................",
-		"................",
-		".....oooooo.....",
-		"...ooljrlCloo...",
-		"..olhjlrClhjlo..",
-		".ooooooooooooooo",
-		".okhhhhhhhhhhhko",
-		"..okllllllllko..",
-		"..okiillliiiko..",
-		"...okkkkkkkko...",
-		"..oZzo....oZzo..",
-		".o3ozo3333ozo3o.",
-		".o3333333333333o",
-		"..o.o..o..o..o..",
-		"................",
-	],
-	## A sledge at the Frostgate (PIX-400), bow to the east: a deck of planks
-	## on iron-shod runners curling up at the bow, snow on its back corner.
-	"sledge": [
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"...ooooooooooooooooooooooo......",
-		"..oss6666666666666666666o.......",
-		"..o553553553553553553553o.......",
-		"..o444444444444444444443o.......",
-		"..o333333333333333333333o..oo...",
-		"...oo2oooooooooooooo2oo...ohko..",
-		"....oko.............oko..ohlo...",
-		".ollllllllllllllllllllllllo.....",
-		".oooooooooooooooooooooooooo.....",
-	],
-	## The same loaded with firewood, roped down.
-	"sledge_wood": [
-		"................................",
-		"................................",
-		".....ooooooorooooooooooooo......",
-		"....oss44444r44444444o5665o.....",
-		"....o3333333r33333333o6c36o.....",
-		"...s44444444r44444444oo56oo.....",
-		"...o33333333r33333333o5665o.....",
-		"...o22222222r22222222o6c36o.....",
-		"..osooooooooroooooooooooooo.....",
-		"..o553553553553553553553o.......",
-		"..o444444444444444444443o.......",
-		"..o333333333333333333333o..oo...",
-		"...oo2oooooooooooooo2oo...ohko..",
-		"....oko.............oko..ohlo...",
-		".ollllllllllllllllllllllllo.....",
-		".oooooooooooooooooooooooooo.....",
-	],
-	## The Kings' Vault's door (PIX-312): two leaves of black iron studded and
-	## banded, a ring on each, in a doorway cut in the rock, a carved step.
-	## Two cells tall (PIX-521: at one it stood shorter than the hero).
-	"vault_door": [
-		"....oooooooo....",
-		"..oollhhhhlloo..",
-		".olhhoooooohhlo.",
-		".olhokkkkkkohlo.",
-		"olhokzZkkZzkohlo",
-		"olhokhzkkzhkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokiiiiiikohlo",
-		"olhokzZkkZzkohlo",
-		"olhokhzkkzhkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokiiiiiikohlo",
-		"olhokzZkkZzkohlo",
-		"olhokhzkkzhkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokzjkkjzkohlo",
-		"olhokzjkkjzkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokiiiiiikohlo",
-		"olhokzZkkZzkohlo",
-		"olhokhzkkzhkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokiiiiiikohlo",
-		"olhokzZkkZzkohlo",
-		"olhokhzkkzhkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokzZkkZzkohlo",
-		"olhokzZkkZzkohlo",
-		"ohjjjjjjjjjjjjho",
-		"oooooooooooooooo",
-	],
-	## Open: the leaves swung in against the jambs, the dark beyond, the hoard's
-	## gold catching what light comes in.
-	"vault_door_open": [
-		"....oooooooo....",
-		"..oollhhhhlloo..",
-		".olhhoooooohhlo.",
-		".olhokinnnikohlo",
-		"olhokznnnnzkohlo",
-		"olhokznnnnzkohlo",
-		"olhokinnnnikohlo",
-		"olhokznnnnzkohlo",
-		"olhokznnnnzkohlo",
-		"olhokznnnnzkohlo",
-		"olhokinnnnikohlo",
-		"olhokznnnnzkohlo",
-		"olhokznnnnzkohlo",
-		"olhokznnnnzkohlo",
-		"olhokinnnnikohlo",
-		"olhokznnnnzkohlo",
-		"olhokznnnnzkohlo",
-		"olhokznnnnzkohlo",
-		"olhokinnnnikohlo",
-		"olhokzNnnNzkohlo",
-		"olhokzNNNNzkohlo",
-		"olhokzNNNNzkohlo",
-		"olhokiNNNNikohlo",
-		"olhokzNNNNzkohlo",
-		"olhokzNNNNzkohlo",
-		"olhokiNNNNikohlo",
-		"olhokzN6QNzkohlo",
-		"olhokz6QaQzkohlo",
-		"olhokzQa6Qzkohlo",
-		"olhokiQa6aikohlo",
-		"ohjjjjjjjjjjjjho",
-		"oooooooooooooooo",
-	],
-	## The carved lintel over it: the old kings' crown cut in the rock.
-	"vault_lintel": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		".....o.oo.o.....",
-		"....oQoQQoQo....",
-		"....oQQaaQQo....",
-		"....oQQQQQQo....",
-		"...oooooooooo...",
-		"..olhhhhhhhhlo..",
-		".olhjjjjjjjjhlo.",
-		"olhhllllllllhhlo",
-		"olhlhhhhhhhhlhlo",
-	],
 	## A sealed letter lying flat, its back up: the flap's fold to a red wax
 	## seal (PIX-639: Shade's papers are curled hides, and Odile's letter in
 	## the oak read as a tan sack). ItemIcons' "drawn@letter". 16x16.
@@ -309,10 +120,9 @@ static func ours(name: String) -> bool:
 	return WorldArt.has(family(name), name)
 
 
-## Piece `name`'s rows, for one that isn't in `things` yet: these, or what the
-## hubs grow (HubArt, PIX-324).
+## Piece `name`'s rows, for one that isn't in `things` yet.
 static func rows_of(name: String) -> Array:
-	return PIECES[name] if PIECES.has(name) else HubArt.PIECES[name]
+	return PIECES[name]
 
 
 ## Piece `name` drawn (a "." clear), as an image.

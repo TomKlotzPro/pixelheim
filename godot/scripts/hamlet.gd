@@ -35,8 +35,8 @@ const LOOKS := {
 const STORES := {
 	"": {"barrel": ["barrel"], "crate": ["crate", "crate_open", "crate_open_2"]},
 	"frost": {"barrel": ["barrel"], "crate": ["crate"]},
-	"smithy": {"barrel": ["barrel_open"], "crate": ["coal"]},
-	"mine": {"barrel": ["barrel"], "crate": ["coal"]},
+	"smithy": {"barrel": ["barrel_open"], "crate": ["crate"]},
+	"mine": {"barrel": ["barrel"], "crate": ["crate"]},
 }
 ## Set dressing by map, placed by hand: each a HamletArt piece (`art`) at
 ## `cell` (its left cell; a piece wider than a cell stands on the cells to
@@ -74,6 +74,11 @@ const DRESSING := {
 		{"art": "fish_rack", "cell": Vector2i(24, 20)},
 		{"art": "fish_rack", "cell": Vector2i(27, 19)},
 		{"art": "boat_pots", "cell": Vector2i(40, 27), "moored": true},
+		# The mail ship lying off in deep water, a bell on the shoal before her,
+		# and the anchor she lost here once.
+		{"art": "ship", "cell": Vector2i(20, 31), "moored": true},
+		{"art": "buoy", "cell": Vector2i(36, 31), "moored": true},
+		{"art": "anchor", "cell": Vector2i(39, 25)},
 	],
 	"greyhold": [
 		{"art": "kitchen_garden_1", "cell": Vector2i(17, 22), "flat": true},
@@ -98,24 +103,36 @@ const DRESSING := {
 		{"art": "grindstone", "cell": Vector2i(42, 23)},
 		{"art": "dummy", "cell": Vector2i(33, 21)},
 		{"art": "handcart", "cell": Vector2i(26, 14)},
+		# The camp in the yard: the mess tent by its fire, a ballista that looks
+		# at the pass.
+		{"art": "tent_mess", "cell": Vector2i(44, 16)},
+		{"art": "campfire", "cell": Vector2i(42, 17)},
+		{"art": "ballista", "cell": Vector2i(29, 24)},
 	],
 	"frostgate": [
 		# PIX-400: firewood stacked by the hermit's hut and his woodshed, a
 		# sledge loaded with it by the road and another at Gunnar's camp.
 		{"art": "woodpile_snow", "cell": Vector2i(13, 38)},
 		{"art": "woodpile_snow", "cell": Vector2i(19, 38)},
-		{"art": "sledge_wood", "cell": Vector2i(20, 39)},
-		{"art": "sledge", "cell": Vector2i(31, 38)},
+		{"art": "sledge", "cell": Vector2i(21, 39)},
+		{"art": "ski_rack", "cell": Vector2i(20, 36)},
+		{"art": "snowman", "cell": Vector2i(14, 42)},
+		{"art": "fur_rack", "cell": Vector2i(38, 44)},
+		# Ice cut by the lake for the summer, and the pass's own way marks.
+		{"art": "ice_block", "cell": Vector2i(31, 24)},
+		{"art": "cairn", "cell": Vector2i(28, 12)},
+		{"art": "cairn", "cell": Vector2i(25, 26)},
 	],
 	"blackiron": [
-		{"art": "ore", "cell": Vector2i(16, 14)},
-		{"art": "ore_cart", "cell": Vector2i(22, 14)},
-		{"art": "coal", "cell": Vector2i(35, 22)},
-		{"art": "ore", "cell": Vector2i(29, 22)},
-		# PIX-400: a quenching tub and coal by the forge west of the old face;
-		# an ore cart up at the shaft's path.
-		{"art": "barrel_open", "cell": Vector2i(5, 15)},
-		{"art": "coal", "cell": Vector2i(10, 15)},
+		{"art": "ore_heap", "cell": Vector2i(16, 14)},
+		{"art": "ore_cart_full", "cell": Vector2i(22, 14)},
+		{"art": "slag", "cell": Vector2i(35, 22)},
+		{"art": "ore_heap", "cell": Vector2i(29, 22)},
+		# PIX-400: a quenching tub under the smithy's downpipe, its smelter in
+		# front of the rock beside it; an ore cart up at the shaft's path.
+		{"art": "barrel_open", "cell": Vector2i(10, 15)},
+		{"art": "forge_stack", "cell": Vector2i(2, 18)},
+		{"art": "slag", "cell": Vector2i(10, 17)},
 		{"art": "ore_cart", "cell": Vector2i(28, 15)},
 	],
 }
@@ -133,11 +150,15 @@ const HELD := {
 			{"banner": "red", "cell": Vector2i(35, 12), "shift": Vector2i(-4, -19)},
 			{"banner": "red", "cell": Vector2i(39, 12), "shift": Vector2i(6, -19)},
 			{"banner": "red", "cell": Vector2i(43, 7), "shift": Vector2i(2, -10)},
+			{"art": "standard_red", "cell": Vector2i(35, 17)},
+			{"art": "standard_red", "cell": Vector2i(39, 17)},
 		],
 		"garrison": [
 			{"banner": "teal", "cell": Vector2i(35, 12), "shift": Vector2i(-4, -19)},
 			{"banner": "teal", "cell": Vector2i(39, 12), "shift": Vector2i(6, -19)},
 			{"banner": "teal", "cell": Vector2i(43, 7), "shift": Vector2i(2, -10)},
+			{"art": "standard_grey", "cell": Vector2i(35, 17)},
+			{"art": "standard_grey", "cell": Vector2i(39, 17)},
 			{"art": "dummy", "cell": Vector2i(35, 21)},
 			{"art": "armour_2", "cell": Vector2i(42, 13)},
 			{"art": "rack_spears", "cell": Vector2i(49, 25)},
@@ -242,9 +263,9 @@ static func cells_of(entry: Dictionary) -> Array[Vector2i]:
 	if entry.has("line"):
 		wide = int(entry["line"])
 	elif entry.has("art"):
-		wide = int(HouseArt.HUBS.get(entry["art"], 0))
-		if wide == 0:
-			wide = HamletArt.cells_wide(entry["art"])
+		if HouseArt.family_of(entry["art"]) != "":
+			return HouseArt.cells_from(entry["art"], entry["cell"])
+		wide = HamletArt.cells_wide(entry["art"])
 	var out: Array[Vector2i] = []
 	for i in wide:
 		out.append(entry["cell"] + Vector2i(i, 0))

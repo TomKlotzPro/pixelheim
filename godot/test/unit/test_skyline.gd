@@ -66,25 +66,19 @@ func test_one_ring_of_the_towns_rampart_with_its_gatehouse() -> void:
 	var rampart: Dictionary = village["rampart"]
 	var pieces: Dictionary = rampart["pieces"]
 	assert_eq(village["block"], OUTER)
-	for x in [47, 48, 49]:
-		assert_eq(pieces[Vector2i(x, 42)], Rampart.GATE, "the gate three wide where the road comes in (%d)" % x)
 	assert_eq(rampart["gates"].size(), 1, "one gate")
-	assert_eq(pieces[Vector2i(46, 42)], Rampart.TOWER[0], "a tower either side")
-	assert_eq(pieces[Vector2i(50, 42)], Rampart.TOWER[1])
-	assert_eq(pieces[Vector2i(46, 41)], Rampart.ROOF[0], "their roofs a cell above the wall")
-	assert_eq(pieces[Vector2i(50, 41)], Rampart.ROOF[1])
-	assert_eq(rampart["covers"], [Vector2i(46, 41), Vector2i(50, 41)], "which block")
-	assert_true(rampart["scorched"].is_empty(), "the Hamlet mended it")
-	assert_eq(pieces[OUTER.position], Rampart.WALL[6], "the stone turns the corners")
-	assert_eq(pieces[OUTER.end - Vector2i.ONE], Rampart.WALL[9])
-	assert_eq(pieces[Vector2i(41, 55)], Rampart.WALL[10], "a run across")
-	assert_eq(pieces[Vector2i(36, 48)], Rampart.WALL[5], "a run down")
+	assert_eq(rampart["gates"][0]["cells"], [Vector2i(47, 42), Vector2i(48, 42), Vector2i(49, 42)], "three wide where the road comes in")
+	assert_eq(rampart["gates"][0]["towers"], [Vector2i(46, 42), Vector2i(50, 42)], "a tower either side")
+	assert_eq(rampart["gates"][0]["piece"], Rampart.GATE["rampart"], "mended by the Hamlet")
+	assert_eq(rampart["covers"], [Vector2i(46, 41), Vector2i(50, 41)], "their tops a cell above the wall, which block")
+	assert_eq(pieces[OUTER.position], "rampart_6", "the stone turns the corners")
+	assert_eq(pieces[OUTER.end - Vector2i.ONE], "rampart_9")
+	assert_string_starts_with(pieces[Vector2i(41, 55)], "rampart_10", "a run across")
+	assert_eq(pieces[Vector2i(36, 48)], "rampart_5", "a run down")
 	for cell: Vector2i in pieces:
 		assert_false(OUTER.grow(-1).has_point(cell), "one ring: no wall inside it (%s)" % cell)
 	assert_eq(village["ground"][GATE + Vector2i.DOWN], "path", "the road goes on in through the gate")
-	var ashes: Dictionary = _village(0)["rampart"]
-	assert_eq(ashes["pieces"][Vector2i(46, 41)], Rampart.ROOF_BURNT, "after the fire the west tower's roof is gone")
-	assert_true(ashes["scorched"].has(GATE), "and the gate scorched")
+	assert_eq(_village(0)["rampart"]["gates"][0]["piece"], Rampart.BURNT, "after the fire, as it left it")
 
 
 ## Each house its own picture: test_house_art.

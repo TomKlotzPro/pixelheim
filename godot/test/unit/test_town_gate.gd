@@ -108,7 +108,7 @@ func test_the_road_runs_on_through_the_gate() -> void:
 
 
 func test_a_torch_either_side_lit_at_night() -> void:
-	for spot: Array in [["town", [Vector2i(38, 3), Vector2i(42, 3)]], ["overworld", [Vector2i(45, 41), Vector2i(51, 41)]]]:
+	for spot: Array in [["town", [Vector2i(38, 4), Vector2i(42, 4)]], ["overworld", [Vector2i(45, 39), Vector2i(51, 39)]]]:
 		var map := MapData.load_by_id(spot[0])
 		var lamps: Array = PunyProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").map(func(prop: Dictionary) -> Vector2i: return prop["cell"])
 		for cell: Vector2i in spot[1]:
@@ -116,28 +116,23 @@ func test_a_torch_either_side_lit_at_night() -> void:
 			assert_has(lamps, cell, "%s: one of the lamps that light at night" % spot[0])
 
 
+func test_no_lamp_stands_behind_the_gatehouse() -> void:
+	# The avenue's first pair stood where the gatehouse's towers now are.
+	for age: int in AGES:
+		var town := _town(age)
+		for cell: Vector2i in town.grid:
+			if town.grid[cell] == "lamp":
+				assert_false(Rect2i(37, 0, 7, 4).has_point(cell), "age %d: the lamp at %s is seen" % [age, cell])
+
+
 func test_the_same_gatehouse_in_town_and_from_the_reach() -> void:
 	for ashen: bool in [false, true]:
-		var inside := _gatehouse(Rampart.plan(MapData.load_by_id("town").grid, ashen))
+		var inside: Dictionary = Rampart.plan(MapData.load_by_id("town").grid, "town", ashen)["gates"][0]
 		var done := Town.projects_through(0 if ashen else 1)
 		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
-		var ring: Dictionary = Skyline.plan(MapData.load_by_id("overworld").grid, _town(0 if ashen else 1), ruins)["rampart"]
-		assert_eq(_gatehouse(ring), inside, "the same towers, roofs and gate (ashen: %s)" % ashen)
-		assert_false(inside.is_empty())
-
-
-## A plan's gatehouse, by cell from the gate's middle: its pieces and what
-## the fire left darker.
-func _gatehouse(plan: Dictionary) -> Dictionary:
-	var out := {}
-	var gate: Dictionary = plan["gates"][0]
-	var middle: Vector2i = gate["cells"][gate["cells"].size() / 2]
-	var cells: Array = []
-	for part: String in ["cells", "towers", "tops"]:
-		cells.append_array(gate[part])
-	for cell: Vector2i in cells:
-		out[cell - middle] = [plan["pieces"][cell], plan["scorched"].has(cell)]
-	return out
+		var ring: Dictionary = Skyline.plan(MapData.load_by_id("overworld").grid, _town(0 if ashen else 1), ruins)["rampart"]["gates"][0]
+		assert_eq(ring["piece"], inside["piece"], "the same picture (ashen: %s)" % ashen)
+		assert_eq(ring["cells"].size(), inside["cells"].size(), "as wide")
 
 
 func test_ulla_keeps_the_gate_beside_it_not_in_it() -> void:
@@ -148,7 +143,7 @@ func test_ulla_keeps_the_gate_beside_it_not_in_it() -> void:
 	assert_eq(home["mapId"], "town")
 	for age: int in AGES:
 		var town := _planned(_town(age))
-		var plan := Rampart.plan(town.grid)
+		var plan := Rampart.plan(town.grid, "town")
 		assert_true(town.is_walkable(cell), "age %d: Ulla at %s on open ground" % [age, cell])
 		assert_false(town.portals.has(cell), "age %d: not in the gate" % age)
 		assert_false(plan["pieces"].has(cell), "age %d: not in the wall or a tower" % age)
@@ -172,8 +167,8 @@ func test_through_the_gate_never_over_the_wall() -> void:
 	for cell: Vector2i in GATE:
 		assert_true(Rampart.entered(town.grid, cell, Vector2(cell * 16) + Vector2(8, 15.9)), "from the village at once at %s" % cell)
 	assert_true(Rampart.entered(town.grid, Vector2i(30, 10), Vector2(30 * 16 + 8, 160.5)), "a house's door at once")
-	# The arch's stone stands among the actors on the gate's foot, so a hero
-	# whose feet are in the gate is drawn under it.
+	# The gatehouse stands among the actors on its cells' foot, so a hero
+	# whose feet are in the gate is drawn under its arch.
 	var root := Node2D.new()
 	add_child_autofree(root)
 	var actors := Node2D.new()
@@ -182,12 +177,8 @@ func test_through_the_gate_never_over_the_wall() -> void:
 	var view := MapView.new(map, actors)
 	view.plan(map.spawn)
 	view.build(root)
-	var arches := {}
-	for sprite: Sprite2D in view.actors.find_children("*", "Sprite2D", true, false):
-		if sprite.region_enabled and int(sprite.region_rect.size.y) == Rampart.ARCH:
-			arches[Vector2i((sprite.get_parent() as Node2D).position / 16.0) - Vector2i.DOWN] = sprite
-	for cell: Vector2i in GATE:
-		assert_true(arches.has(cell), "the arch over %s, sorted on its foot" % cell)
+	var foot := HouseArt.foot_of(Rect2i(GATE[0], Vector2i(3, 1)))
+	assert_true(view.actors.find_children("*", "Node2D", true, false).any(func(node: Node2D) -> bool: return node.position == foot), "the gatehouse, sorted on its foot")
 
 
 func test_the_towers_tops_block_where_they_stand() -> void:
@@ -203,34 +194,49 @@ func test_the_towers_tops_block_where_they_stand() -> void:
 
 func test_the_gate_after_the_fire_and_mended() -> void:
 	for age: int in AGES:
-		var done := Town.projects_through(age)
 		var map := _town(age)
-		var ashen := Rampart.ashen(done)
+		var ashen := Rampart.ashen(Town.projects_through(age))
 		assert_eq(ashen, age == 0, "age %d" % age)
-		var plan := Rampart.plan(map.grid, ashen)
+		var piece: String = Rampart.plan(map.grid, "town", ashen)["gates"][0]["piece"]
+		assert_eq(piece, Rampart.BURNT if age == 0 else Rampart.GATE["rampart"], "age %d: as the fire left it, or mended" % age)
+		assert_true(WorldArt.has(Rampart.FAMILY, piece), "age %d: drawn" % age)
 		for cell: Vector2i in GATE:
 			assert_true(map.portals.has(cell), "age %d: the gate opens" % age)
-			assert_eq(plan["pieces"][cell], Rampart.GATE, "age %d: its portcullis up" % age)
-		if age == 0:
-			assert_eq(plan["pieces"][Vector2i(38, 1)], Rampart.ROOF_BURNT, "the west tower's roof burnt off")
-			assert_eq(plan["pieces"][Vector2i(42, 1)], Rampart.ROOF[1], "the east tower's still on")
-			for cell: Vector2i in GATE + [Vector2i(38, 1), Vector2i(42, 1)]:
-				assert_true(plan["scorched"].has(cell), "scorched at %s" % cell)
-			assert_false(plan["scorched"].has(Vector2i(38, 2)), "its stone stood")
-		else:
-			assert_eq(plan["pieces"][Vector2i(38, 1)], Rampart.ROOF[0], "age %d: mended" % age)
-			assert_true(plan["scorched"].is_empty(), "age %d: nothing burnt" % age)
 
 
 func test_the_wall_is_one_piece_a_cell() -> void:
-	var plan := Rampart.plan(MapData.load_by_id("town").grid)
-	assert_eq(plan["pieces"][Vector2i(1, 2)], Rampart.WALL[6], "the north-west corner")
-	assert_eq(plan["pieces"][Vector2i(82, 2)], Rampart.WALL[12], "the north-east corner")
-	assert_eq(plan["pieces"][Vector2i(1, 43)], Rampart.WALL[3], "the south-west corner")
-	assert_eq(plan["pieces"][Vector2i(20, 2)], Rampart.WALL[10], "a run across, its face to the south")
-	assert_eq(plan["pieces"][Vector2i(1, 20)], Rampart.WALL[5], "a run down")
-	assert_eq(plan["pieces"][Vector2i(66, 2)], Rampart.WALL[8], "ending at the river")
-	assert_eq(plan["pieces"][Vector2i(71, 2)], Rampart.WALL[2], "and on past it")
+	var plan := Rampart.plan(MapData.load_by_id("town").grid, "town")
+	var pieces: Dictionary = plan["pieces"]
+	for corner: Array in [[Vector2i(1, 2), "rampart_6"], [Vector2i(82, 2), "rampart_12"], [Vector2i(1, 43), "rampart_3"], [Vector2i(82, 43), "rampart_9"]]:
+		assert_eq(pieces[corner[0]], corner[1], "the stone turns the corner at %s" % corner[0])
+		assert_true(plan["towers"].has(corner[0]), "a tower on it")
+	assert_eq(plan["towers"].size(), 4, "and nowhere else")
+	assert_string_starts_with(pieces[Vector2i(20, 2)], "rampart_10", "a run across, its face to the south")
+	assert_eq(pieces[Vector2i(1, 20)], "rampart_5", "a run down")
+	assert_eq(pieces[Vector2i(66, 2)], "rampart_8", "ending at the river")
+	assert_eq(pieces[Vector2i(71, 2)], "rampart_2", "and on past it")
+
+
+## The painted faces don't repeat: no plain one beside its like, one with
+## something to say in eight at most, and what is there once is there once.
+func test_no_two_stretches_of_wall_are_alike() -> void:
+	var cats := 0
+	for map_id: String in ["town", "greyhold"]:
+		var plan := Rampart.plan(MapData.load_by_id(map_id).grid, map_id)
+		var pieces: Dictionary = plan["pieces"]
+		var across := 0
+		var telling := 0
+		for cell: Vector2i in pieces:
+			var piece: String = pieces[cell]
+			assert_true(WorldArt.has(Rampart.FAMILY, piece), "%s is drawn" % piece)
+			cats += int(piece.ends_with("_cat"))
+			if not piece.contains("_10"):
+				continue
+			across += 1
+			telling += int(piece.trim_prefix(Rampart.STONE[map_id] + "_10") in Rampart.TOLD[Rampart.STONE[map_id]])
+			assert_ne(piece, pieces.get(cell + Vector2i.RIGHT, ""), "%s: %s twice side by side at %s" % [map_id, piece, cell])
+		assert_between(telling * Rampart.TELLING, 1, across + Rampart.TELLING * 4, "%s: a telling face in eight" % map_id)
+	assert_eq(cats, 1, "one cat, on the town's east wall")
 
 
 func test_a_save_from_before_wakes_inside_the_walls() -> void:

@@ -1195,12 +1195,12 @@
       "found": {
         "mapId": "overworld",
         "x": 54,
-        "y": 40,
+        "y": 37,
         "wander": true
       },
       "home": {
-        "x": 38,
-        "y": 4,
+        "x": 37,
+        "y": 5,
         "wander": true
       },
       "ask": {

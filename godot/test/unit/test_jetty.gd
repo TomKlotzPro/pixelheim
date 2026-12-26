@@ -9,7 +9,7 @@ static func _laid() -> Dictionary:
 	var map := MapData.load_by_id("saltmere")
 	var boats: Array[Dictionary] = []
 	for piece: Dictionary in Hamlet.plan(map, {})["pieces"]:
-		if piece["kind"] == "moored":
+		if piece["kind"] == "moored" and HouseArt.family_of(piece["art"]) == "":
 			boats.append(Jetty.boat_at(map.grid, piece["art"], piece["cell"]))
 	return {"map": map, "boats": boats, "laid": Jetty.lay(map, boats)}
 

@@ -2,20 +2,18 @@
 // they light, its depth from the forms drawn, never from its pattern (a
 // pixel's own light and dark turned the snow, the City's basket paving and
 // a stall's stripes into grain). Three forms:
-// - carved (RELIEF_CARVED): great flags, stone walls and the rampart, each
+// - carved (RELIEF_CARVED): great flags and stone walls, each
 //   stone bevelled from its joints, rising from the joint to a flat top
 //   within two pixels; a course's top and foot fade towards the stone's
 //   ends, while an end bevels the stone's full height, only its corner pixel
 //   at half (a stone's top its own, never a course's ruled line). A joint is a short run of pixels
-//   a step darker than this one (the Medieval Age's stone sets' own step in
-//   `relief_joints`, Relief.joints(): 0 there for a tile that is no stone;
-//   RELIEF_OTHER_JOINT on any other sheet, none unless the shader asks); a
-//   dark band wider than that (a wall's face, the dark beyond a room, the
+//   a step darker than this one (RELIEF_OTHER_JOINT, none unless the shader
+//   asks); a dark band wider than that (a wall's face, the dark beyond a room, the
 //   air) is none. A stone five pixels or less across (a wall's thin
 //   course) is a pillow instead. Only great stones carve: the cobbles and
 //   every set's edge stones (a mottle: hatch strokes round a paving's rim)
 //   and the 3-px brick rows (the basket, a room's floor: a corrugation)
-//   lie flat (Relief.carved());
+//   lie flat;
 // - domed (RELIEF_DOMED): what stands (props, lamps, stalls, crates, trees),
 //   rounded from its outline: low by an edge (a texel under half alpha
 //   within six pixels), high in the middle;
@@ -54,11 +52,6 @@
 // 0 with Light relief off, Lights.RELIEF on (LightRig).
 global uniform float relief;
 #include "res://shaders/moonlit.gdshaderinc"
-// Each Medieval Age tile's joint step, a texel a tile (Relief.joints()): set
-// on the materials that carve its sheet, read only on that sheet.
-#ifndef RELIEF_NO_JOINTS
-uniform sampler2D relief_joints : filter_nearest;
-#endif
 // How steep one tone's step makes the surface.
 const float RELIEF_K = 20.0;
 // Steps of tone under this are the drawing's grain, not its shape: cored out.
@@ -84,9 +77,8 @@ const float RELIEF_PITCH = 18.0;
 // A joint is this much darker than the stone by it (the sandstone's 10%, the
 // floors' more): the CC0 dungeons' stone's (dungeon.gdshader).
 const float RELIEF_JOINT = 0.08;
-// The joint step on a sheet with no step map (the CC0 sheets): none, so their
-// tile layers lie flat (a ruin's thin bricks turned to a checker), unless the shader defines it before its include
-// (dungeon.gdshader: the dungeons' stone reads clean).
+// The joint step of what carves: none, so tile layers lie flat, unless the
+// shader defines it before its include (dungeon.gdshader: the dungeons' stone).
 #ifndef RELIEF_OTHER_JOINT
 #define RELIEF_OTHER_JOINT 0.0
 #endif
@@ -141,18 +133,6 @@ ivec2 relief_texel(vec2 uv, vec2 px, vec4 region, vec2 off, int keep) {
 		return ivec2(clamp(texel + off, lo, lo + 15.0));
 	}
 	return ivec2(vec2(clamp(texel.x + off.x, lo.x, lo.x + 15.0), lo.y + mod(texel.y + off.y - lo.y, 16.0)));
-}
-
-// How much darker a joint is by the pixel at `uv` on a sheet `sheet` texels
-// wide: the Medieval Age's step for its tile on a tile layer (0: no stone),
-// RELIEF_OTHER_JOINT on any other.
-float relief_joint(ivec2 sheet, vec2 uv, vec2 px, bool tiles) {
-#ifndef RELIEF_NO_JOINTS
-	if (tiles && all(equal(sheet, textureSize(relief_joints, 0) * int(RELIEF_PITCH)))) {
-		return texelFetch(relief_joints, ivec2(floor(floor(uv / px) / RELIEF_PITCH)), 0).r;
-	}
-#endif
-	return RELIEF_OTHER_JOINT;
 }
 
 // The step from height `b` to `a`, its grain cored out and capped by how dark
@@ -244,12 +224,11 @@ vec3 relief_domed(vec4 c, vec4 l, vec4 r, vec4 u, vec4 d, vec3 la, vec3 ra, vec3
 #define RELIEF_H(dx, dy, keep) relief_h(RELIEF_TAP(dx, dy, keep))
 #define RELIEF_RUN(dx, dy, keep) vec3(RELIEF_H(dx, dy, keep), RELIEF_H(2.0 * (dx), 2.0 * (dy), keep), RELIEF_H(3.0 * (dx), 3.0 * (dy), keep))
 #define RELIEF_ALPHAS(dx, dy, keep) vec3(RELIEF_TAP(2.0 * (dx), 2.0 * (dy), keep).a, RELIEF_TAP(4.0 * (dx), 4.0 * (dy), keep).a, RELIEF_TAP(6.0 * (dx), 6.0 * (dy), keep).a)
-#define RELIEF_JOINT_HERE(tiles) relief_joint(textureSize(TEXTURE, 0), UV, TEXTURE_PIXEL_SIZE, tiles)
-#define RELIEF_CARVE_NORMAL(tiles) relief_carved(RELIEF_H(0.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(-1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, -1.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, 1.0, (tiles) ? 2 : 0), RELIEF_JOINT_HERE(tiles), REGION_RECT)
+#define RELIEF_CARVE_NORMAL(tiles) relief_carved(RELIEF_H(0.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(-1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(1.0, 0.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, -1.0, (tiles) ? 2 : 0), RELIEF_RUN(0.0, 1.0, (tiles) ? 2 : 0), RELIEF_OTHER_JOINT, REGION_RECT)
 #define RELIEF_DOME_NORMAL(tiles) relief_domed(RELIEF_TAP(0.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(-1.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(1.0, 0.0, (tiles) ? 1 : 0), RELIEF_TAP(0.0, -1.0, (tiles) ? 1 : 0), RELIEF_TAP(0.0, 1.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(-1.0, 0.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(1.0, 0.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(0.0, -1.0, (tiles) ? 1 : 0), RELIEF_ALPHAS(0.0, 1.0, (tiles) ? 1 : 0), REGION_RECT)
 // The normal for `form` (`tiles`: a tile layer), carved only where the sheet
 // has a joint step there; only the branch taken is read.
-#define RELIEF_SHAPE(form, tiles) ((form) == RELIEF_DOMED ? RELIEF_DOME_NORMAL(tiles) : ((form) == RELIEF_CARVED && RELIEF_JOINT_HERE(tiles) > 0.0 ? RELIEF_CARVE_NORMAL(tiles) : RELIEF_FLAT))
+#define RELIEF_SHAPE(form, tiles) ((form) == RELIEF_DOMED ? RELIEF_DOME_NORMAL(tiles) : ((form) == RELIEF_CARVED && RELIEF_OTHER_JOINT > 0.0 ? RELIEF_CARVE_NORMAL(tiles) : RELIEF_FLAT))
 
 #ifdef RELIEF_RIM
 // 0 by day, Lights.RIM in the dark (LightRig.rim_strength). Not `rim`:

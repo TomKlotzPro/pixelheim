@@ -393,7 +393,7 @@ func play_hub_tour() -> void:
 	for grown: Dictionary in news:
 		# The middle of what stood up, which rises from its foot.
 		var art: String = grown["art"]
-		var size := Vector2(HouseArt.HUBS[art] * MapView.TILE, HouseArt.rise(art) + MapView.TILE) if HouseArt.HUBS.has(art) else Vector2(HamletArt.size(art))
+		var size := Vector2(HouseArt.cells_wide(art) * MapView.TILE, HouseArt.rise(art) + MapView.TILE) if HouseArt.family_of(art) != "" else Vector2(HamletArt.size(art))
 		stops.append({
 			"at": MapView.center(grown["cell"]) + Vector2(size.x / 2.0 - MapView.TILE / 2.0, (MapView.TILE - size.y) / 2.0),
 			"line": grown["news"], "detail": grown["line"], "dust": true,

@@ -11,7 +11,6 @@ shader_type canvas_item;
 
 #include "res://shaders/linear.gdshaderinc"
 // A joint is a step darker than its stone, wherever one is drawn.
-#define RELIEF_NO_JOINTS
 #define RELIEF_OTHER_JOINT RELIEF_JOINT
 #define RELIEF_WHOLE_SHEET
 #include "res://shaders/relief.gdshaderinc"

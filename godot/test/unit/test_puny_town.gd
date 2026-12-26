@@ -1,6 +1,5 @@
 extends GutTest
-## PunyTown reads a map's houses off its cells, and lends Shade's Medieval Age
-## sheet as a tile set.
+## PunyTown reads a map's houses off its cells.
 
 
 ## A grid from rows of letters: R roof, S slate, D door, . grass.
@@ -32,13 +31,3 @@ func test_every_roof_colour_is_a_tile_with_its_map_colour() -> void:
 		if kind.begins_with("roof"):
 			assert_false(WorldTiles.is_walkable(kind), "%s blocks" % kind)
 			assert_true(Atlas.ROOFS.has(kind), "%s has its colour on the map" % kind)
-
-
-func test_the_pack_draws_when_installed() -> void:
-	var sheet: Texture2D = load(PunyTown.SHEET)
-	assert_eq(sheet.get_size(), Vector2(PunyTown.COLUMNS * 16, PunyTown.ROWS * 16), "the whole atlas")
-	var layer := TileMapLayer.new()
-	layer.tile_set = PunyTown.tileset()
-	PunyTown.place(layer, Vector2i(3, 4), Rampart.GATE)
-	assert_eq(layer.get_cell_atlas_coords(Vector2i(3, 4)), Vector2i(Rampart.GATE % PunyTown.COLUMNS, Rampart.GATE / PunyTown.COLUMNS))
-	layer.free()

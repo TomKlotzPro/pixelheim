@@ -53,12 +53,13 @@ func test_every_letter_has_its_piece() -> void:
 			assert_eq(row.length(), (rows[0] as String).length(), "%s's rows as wide as each other" % set_name)
 			for i in row.length():
 				if row[i] == "o":
-					assert_eq(Landmarks.PIECES[row[i - 1]]["blocks"], 2, "%s: an o after a wide piece" % set_name)
+					var wide := row.left(i).rstrip("o").length() - 1
+					assert_gt(int(Landmarks.PIECES[row[wide]]["blocks"]), i - wide, "%s: an o after a wide piece" % set_name)
 				elif row[i] not in [".", Landmarks.WALL, Landmarks.FLOOR, Landmarks.WATER]:
 					assert_has(Landmarks.PIECES, row[i], "%s's %s" % [set_name, row[i]])
 	for letter: String in Landmarks.PIECES:
 		for piece: String in Landmarks.PIECES[letter]["in"]:
-			assert_true(piece == Landmarks.WELL and HamletArt.ours(piece) or not WorldArt.about(Woods.FAMILY, piece).is_empty(), "%s is a %s of our own" % [letter, piece])
+			assert_true(piece == Landmarks.WELL and HamletArt.ours(piece) or HouseArt.family_of(piece) != "" or not WorldArt.about(Woods.FAMILY, piece).is_empty(), "%s is a %s of our own" % [letter, piece])
 
 
 func test_every_landmark_is_laid() -> void:

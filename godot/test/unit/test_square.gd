@@ -99,8 +99,10 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 ## tent of its own drawn whole (TentArt) across two cells, at every age, on
 ## a festival and on one that falls on market day: both cells open when the camps are laid and on one paving (never
 ## half on the border and half on the flags), nothing standing in the row
-## over it (its flag alone reaches past), a cell clear of the post box, the
-## lamps and the square's spots, within two cells of the square. And neither cell nor the
+## over it, a cell clear of the post box, the
+## lamps and the square's spots, its peak at the square's edge, and nobody
+## gathered nor anything set out behind what shows of it (`_shown`: they rise
+## four rows, and at 46,30 one hid whoever stood by the fire). And neither cell nor the
 ## one it rises into is a way (`_way`): v0.436 stood them at the square's
 ## top corners, across the mouths of the two streets down to it from Upper
 ## Street, their peaks in the streets.
@@ -114,7 +116,7 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 		var art := String(stall.get("art", ""))
 		assert_false(stall.has("tile"), "a tent drawn whole, not a tile of a sheet")
 		assert_false(TentArt.about(art).is_empty(), "%s: a tent" % art)
-		assert_true(_tent(stall).any(func(cell: Vector2i) -> bool: return square.grow(2).has_point(cell)), "%s by the square" % art)
+		assert_true(Rect2(square.grow(1).position * MapView.TILE, square.grow(1).size * MapView.TILE).intersects(_shown(stall)), "%s by the square" % art)
 	for age in range(1, Town.MAX_TIER + 1):
 		var paved := Streets.plan("town", TownYards._town(age)["map"].grid, age)
 		for market: bool in [false, true]:
@@ -133,6 +135,9 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 						assert_false(_way(bare, paved, square, at), "%s: the tent on a way at %s" % [said, at])
 						assert_false(lamps.any(func(lamp: Vector2i) -> bool: return _near(at, lamp)), "%s: %s a cell clear of the lamps" % [said, at])
 				assert_eq(paved.get(cells[0], ""), paved.get(cells[1], ""), "%s: the tent at %s on one paving" % [said, cells[0]])
+				var hidden := Town.gathering_spots(map).filter(func(spot: Vector2i) -> bool: return _shown(stall).intersects(Rect2(spot * MapView.TILE - Vector2i(0, HEAD), Vector2(MapView.TILE, MapView.TILE + HEAD))))
+				hidden += map.covered.keys().filter(func(at: Vector2i) -> bool: return at.y < cells[0].y and at not in lamps and _shown(stall).intersects(Rect2(at * MapView.TILE, Vector2.ONE * MapView.TILE)))
+				assert_eq(hidden, [], "%s: nobody and nothing behind the tent at %s" % [said, cells[0]])
 
 
 ## What the market's visitors set down (MarketDay.GOODS) keeps off the
@@ -255,6 +260,17 @@ func _closed(gathered: Array[Dictionary], map: MapData) -> Dictionary:
 ## Whether one on `spot` faces another of `spots`, near enough to talk.
 static func _faces_someone(spot: Vector2i, spots: Array[Vector2i]) -> bool:
 	return spots.any(func(other: Vector2i) -> bool: return other != spot and (other - spot).length() <= 4.5 and _faces(spot, Town.gathering_face(spot), other))
+
+
+## How far a figure's head rises over its cell.
+const HEAD := 10
+
+
+## What shows of a festival's tent on the map, up from its foot (TentArt).
+func _shown(stall: Dictionary) -> Rect2:
+	var facts := TentArt.about(String(stall["art"]))
+	var size := Vector2(float(facts["wide"]), float(facts["tall"]))
+	return Rect2(Vector2(_tent(stall)[1] * MapView.TILE) + Vector2(-size.x / 2.0, MapView.TILE - size.y), size)
 
 
 ## The two cells a festival's tent stands across, from its left.

@@ -57,7 +57,7 @@ const DEBRIS := ["far_burnt_1", "far_burnt_2", "far_burnt_3"]
 ## - rampart: the ring round it and its gatehouse, as Rampart.plan draws
 ##   them (scorched while `ruins` stand);
 ## - objects: cell -> the thing of ours that stands there (wells, burnt logs);
-## - growth: cell -> his trees and wheat;
+## - growth: cell -> its trees and wheat;
 ## - houses: each house as MapView.homes has a town's: its "rect", its "door",
 ##   its "piece" (HouseArt.far_of);
 ## - roofs: cell -> the roof kind of the house standing on it (the map
@@ -193,7 +193,7 @@ static func _rampart(grid: Dictionary, outer: Rect2i, ashen: bool) -> Dictionary
 	for side: int in [SIDE_TOP, SIDE_BOTTOM, SIDE_LEFT, SIDE_RIGHT]:
 		for cell in _edge(outer, side):
 			ring[cell] = grid.get(cell, "wall") if grid.get(cell, "") in PunyTerrain.RAMPART else "wall"
-	return Rampart.plan(ring, ashen)
+	return Rampart.plan(ring, "overworld", ashen)
 
 
 ## The town's tiles over `cols` x `rows`, each once.

@@ -224,7 +224,7 @@
 # Each dungeon's way in, in its setting (PIX-290): the shafts' mine mouth
 # in the cliff, its rails and winch, by day and by night; the sea cave's
 # arch at the cliff's foot by the beach; the Ashen Mountain's gatehouse in
-# the rock; the Kings' Vault's black iron door between its stone kings.
+# the rock; the Kings' Vault's black iron door under the old kings' crown.
 {"shot": "mine_mouth", "area": "ways", "map": "blackiron", "cell": [26, 7], "time": "day"}
 {"shot": "mine_mouth_night", "area": "ways", "map": "blackiron", "cell": [26, 7], "time": "night"}
 {"shot": "sea_cave_mouth", "area": "ways", "map": "saltmere", "cell": [7, 26], "time": "day"}
