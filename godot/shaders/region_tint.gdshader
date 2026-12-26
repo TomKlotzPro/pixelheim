@@ -126,6 +126,8 @@ const float CELL = 16.0;
 const float EDGE_WANDER = 0.4;
 const float EDGE_BENDS = 2.6;
 const float EDGE_SEAM = 3.0;
+// And how far its sides go in and out besides, quicker, in art pixels.
+const float EDGE_SIDES = 11.0;
 
 // hash and value_noise (the slow bends of a region's edge), and where an
 // inland water's bank lies, as the reflections read it too.
@@ -208,7 +210,7 @@ float fen_depth(vec2 at) {
 vec2 tone_bent(vec2 px, vec3 broad, vec4 fine) {
 	vec2 bend = (vec2(broad.b, broad.r) - 0.5) * 2.0 * EDGE_WANDER * CELL;
 	// The masks are the map's own, from its corner in the plane.
-	return px + 0.5 + bend + vec2((fine.b - 0.5) * EDGE_SEAM, fine.a) - map_origin - mask_origin;
+	return px + 0.5 + bend + vec2((broad.g - 0.5) * EDGE_SIDES + (fine.b - 0.5) * EDGE_SEAM, fine.a) - map_origin - mask_origin;
 }
 
 vec2 tone_read(vec2 at) {
