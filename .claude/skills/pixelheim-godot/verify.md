@@ -10,7 +10,7 @@ Several agents share this laptop. Run what your change touches while you work, `
 |---|---|---|
 | a rule, data, a screen | `gut.sh`, with its test files | seconds, and it says which line |
 | what happens in play | `flows.sh --quiet <names>` | the real world, driven key by key |
-| a map, or what draws maps | `flows.sh --boot town town-night <map>` | no unit test stands the whole world up |
+| a map, or what draws maps | `flows.sh --boot town town-night <map>` | the unit tests never start the world |
 | how something looks | `shot.sh`, by day and at night | nothing else judges a picture |
 | words | `i18n.py`, then `said.py` | it names the flows and tests that still expect the old words |
 | nothing, you merged main | `gut.sh test_everything_loads` | a function renamed on one side, called by its old name on the other |
@@ -34,7 +34,7 @@ godot/tools/shot.sh --lang fr --map town night --shot /tmp/town.png  # a picture
 - **Trust `gut.sh`, not a bare GUT**: GUT skips a file that doesn't parse and still exits 0. `gut.sh` fails on it.
 - **A picture goes through `shot.sh` alone.** It opens in the background, without sound. Any other windowed run comes up over the person's work, and a hook refuses it.
 - **Where the output is kept**: `godot/flows/gut/<n>.txt` for the unit tests, `godot/flows/runs/<name>/` for a flow, `godot/flows/boot/<name>/` for a boot, `godot/flows/check/` for each step of `check.sh`.
-- `check.sh full` is all of CI on this laptop. It is for the day CI is down.
+- `check.sh full` is all that CI runs without a window. It is for the day CI is down.
 
 ## How `quick` picks its flows
 
@@ -77,7 +77,7 @@ Each is one line in a table and one function. In a feature's folder the files ha
 | a look book shot | `scripts/lookbook_shots.jsonl` | none |
 
 - Read a flag through `HarnessFlags.given()`. `test_harness_flags`, `test_harness_report` and `test_registries` name what is missing or there twice.
-- **These files merge by union**: two branches that add at one place both keep their line, and a line both changed comes out twice. Keep one.
+- **These files merge by union, and the flows' and the areas' with them**: two branches that add at one place both keep their line. A line both changed comes out twice: keep one.
 
 ## Adding a unit test
 
@@ -117,7 +117,7 @@ A flow gives the same report on any machine, alone or in a crowd, in a window or
 4. The flow passes here? Run it many times on CI's machines: `gh workflow run flakes.yml --ref <branch> -f flows="<name>"`.
 5. A share stopped by its time limit: the `still running` lines name the flow that hung. The limits are there to stop a hang, no flow is judged on speed but the `cpu-` ones (`perf.md`).
 
-**At night**, on main: `Steady flows` runs every flow over and over under load, and `Tests alone` each unit test file by itself. Red there means a flow that isn't steady, or a test that leans on the one before it.
+**At night**, on main: `Steady flows` runs every flow over and over under load, `Tests alone` the unit tests all in one Godot, then each file by itself. Red there means a flow that isn't steady, or a test that leans on another.
 
 ## CI's jobs
 
@@ -127,4 +127,6 @@ A flow gives the same report on any machine, alone or in a crowd, in a window or
 - `desktop`: the Mac and Windows apps, exported.
 - `godot`: the name main requires. Keep its name and its `if: always()`: a skipped job passes a required check.
 
-To add a share, add its number to the matrix in `.github/workflows/godot.yml` and to `CHECKS` in `.claude/mods/pixelheim/hooks/register.js`, which counts what a pull request must show. GitHub runs twenty of the account's jobs at once: a share more is one the next pull request waits for.
+To add a share, add its number to the matrix in `.github/workflows/godot.yml` (a windowed one's total is in its command too), and one to `CHECKS` in `.claude/mods/pixelheim/hooks/register.js`.
+
+GitHub runs twenty of the account's jobs at once. One pull request takes nearly all of them, so a second one waits.
