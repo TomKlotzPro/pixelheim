@@ -23932,14 +23932,6 @@ msgstr ""
 msgid "your workbench"
 msgstr ""
 
-#: scripts/item_icons.gd
-msgid "Buff"
-msgstr ""
-
-#: scripts/item_icons.gd
-msgid "Buffs&Debuffs"
-msgstr ""
-
 #: scripts/journal_letters.gd
 msgid "A courier never reads the post."
 msgstr ""

@@ -876,24 +876,6 @@ def piece(img, kind):
         dots(img, [(44, 39), (45, 40), (47, 40), (48, 39)], LAMP)
 
 
-def medal(img, won):
-    """A feat's medal; the game lays the trophy's own icon in its middle."""
-    x, y = 60, 60
-    ribbon = [poly([(x - 9, y - 17), (x - 2, y - 17), (x + 3, y - 4), (x - 4, y - 4)]), poly([(x + 2, y - 17), (x + 9, y - 17), (x + 4, y - 4), (x - 3, y - 4)])]
-    if won:
-        for i, m in enumerate(ribbon):
-            part(img, m, RED if i else [hx("e58a62"), hx("c9553a"), hx("9c3a26"), hx("6a2116")], 1, INK)
-        put(img, disc(x + 1, y + 2, 13), hx("c9a86c"))
-        part(img, disc(x, y, 12), [hx("fff0b8"), hx("f0c050"), hx("c98a34"), hx("8a5a20")], 2, INK)
-        put(img, disc(x, y, 9), hx("fbeecb"))
-        dots(img, ring(x, y, 9), hx("a06a24"))
-    else:
-        for m in ribbon + [disc(x, y, 12)]:
-            put(img, m, hx("f8ebc8"))
-            put(img, AND(SUB(m, shrink(m)), over(noise(3, 32), 60)), PENCIL)
-        dots(img, ring(x, y, 9), PENCIL_LT, 3, 2)
-
-
 def big_mark(img, place, struck=True):
     """A page of the courier's album: the place's mark, or the ring that waits."""
     x, y = 60, 60
@@ -966,8 +948,6 @@ def journal(out):
         page.stamp("journal/album_" + place, lambda i: big_mark(i, place), (60, 60))
     page.stamp("journal/album_empty", lambda i: big_mark(i, "", False), (60, 60))
     page.stamp("journal/album_chosen", lambda i: stroke(i, [(60 + (20.5 + a / 200) * math.cos(math.radians(a - 100)), 60 + (19.5 + a / 200) * math.sin(math.radians(a - 100))) for a in range(0, 396, 6)], LAMP, n=3), (60, 60))
-    page.stamp("journal/medal", lambda i: medal(i, True), (60, 60))
-    page.stamp("journal/medal_pencil", lambda i: medal(i, False), (60, 60))
     page.save(JOURNAL)
 
 
@@ -1021,7 +1001,7 @@ JOURNAL = {
              "face": [223, 27], "sheet": [286, 25, 124, 70], "sheet_words": [296, 32, 106, 56], "addressed": [222, 101, 186, 10], "thread": [222, 111, 186, 8], "said_heading": [222, 122, 186, 8], "said_words": [222, 131, 186, 74]},
     "postmarks": {"count": [80, 14, 126, 8], "grid": [19, 28], "cell": [62, 60], "columns": 3, "rows": 3, "mark": [27, 22], "ring": [27, 22], "name": [0, 43, 60, 16],
                   "mark_at": [246, 52], "place": [290, 36, 118, 12], "dated": [290, 50, 118, 16], "post_for": [222, 82, 186, 16], "kept": [222, 102, 186, 34], "delivered": [222, 140, 186, 66]},
-    "feats": {"columns": [[19, 30], [219, 28]], "size": [187, 36], "rows": 5, "medal": [14, 17], "icon": [-8, -8], "name": [32, 3, 118, 9], "count": [154, 3, 32, 9], "line": [32, 12, 154, 14], "brings": [32, 26, 154, 8], "large": {"rows": 4, "size": [187, 45], "name": [32, 1, 114, 10], "count": [146, 1, 40, 10], "line": [32, 12, 154, 18]}},
+    "feats": {"columns": [[19, 30], [219, 28]], "size": [187, 36], "rows": 5, "medal": [1, 3], "name": [32, 3, 118, 9], "count": [154, 3, 32, 9], "line": [32, 12, 154, 14], "brings": [32, 26, 154, 8], "large": {"rows": 4, "size": [187, 45], "name": [32, 1, 114, 10], "count": [146, 1, 40, 10], "line": [32, 12, 154, 18]}},
 }
 
 

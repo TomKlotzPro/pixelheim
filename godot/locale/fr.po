@@ -23932,14 +23932,6 @@ msgstr "poids"
 msgid "your workbench"
 msgstr "votre établi"
 
-#: scripts/item_icons.gd
-msgid "Buff"
-msgstr "Buff"
-
-#: scripts/item_icons.gd
-msgid "Buffs&Debuffs"
-msgstr "Buffs&Debuffs"
-
 #: scripts/journal_letters.gd
 msgid "A courier never reads the post."
 msgstr "Un messager ne lit jamais le courrier."

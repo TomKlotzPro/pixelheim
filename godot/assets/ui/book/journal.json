@@ -89,9 +89,7 @@
   "journal/album_frostgate.png": [18, 18],
   "journal/album_morvax_forge.png": [18, 18],
   "journal/album_empty.png": [17, 17],
-  "journal/album_chosen.png": [22, 21],
-  "journal/medal.png": [13, 18],
-  "journal/medal_pencil.png": [12, 17]
+  "journal/album_chosen.png": [22, 21]
  },
  "strips": {
   "journal/zzz.png": [11, 12, 3],
@@ -407,8 +405,7 @@
    ],
    "size": [187, 36],
    "rows": 5,
-   "medal": [14, 17],
-   "icon": [-8, -8],
+   "medal": [1, 3],
    "name": [32, 3, 118, 9],
    "count": [154, 3, 32, 9],
    "line": [32, 12, 154, 14],

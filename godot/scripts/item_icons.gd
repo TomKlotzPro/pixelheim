@@ -22,6 +22,7 @@ static var _cache := {}
 static func groups() -> Dictionary:
 	if _lies.is_empty():
 		_lies = JSON.parse_string(FileAccess.get_file_as_string(OURS + "icons.json"))
+		_lies.erase("about")
 	return _lies
 
 
