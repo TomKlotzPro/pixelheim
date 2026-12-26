@@ -176,17 +176,19 @@ MARKS = {
         ...52......
         ..52.......''', crown='012345'),
     'stats/endurance': by_hand('''
-        .gggggg.......
-        gBBbbbbg....g.
+        ..gggg........
+        .gbBBbg.......
+        gbbbbbbg...g..
         GggggggG...gG.
-        .IIiiih....ss.
-        .IIiiih....sS.
-        .IIiiihh..hsS.
-        ..IIiihhhhhsS.
-        ..IIiihhhhsS..
-        ...Iiihhhsss..
-        ....iihhsss...
-        ......ssss....''', ivory='...iI', hide='..Ssh', crown='..dGg', blue='..bB'),
+        .GGGGGGd...Ss.
+        .IIiihh....Ss.
+        .IIiiihh..hSs.
+        .IIiiihhh.hSs.
+        ..IIiigGhhhSs.
+        ..IIiiigGhSs..
+        ...IiiigGSs...
+        ....iihhSs....
+        ......hSs.....''', ivory='...iI', hide='.ksSh', crown='..dGg', blue='..bB'),
     'stats/strength': by_hand('''
         ....54.54....
         .54.43143.43.
@@ -436,16 +438,17 @@ MARKS = {
         ..rooyyo..
         ...oooo...''', flame='royF'),
     'ailments/stun': by_hand('''
-        .......y......
-        ......yYyddd..
-        ....dd.y....d.
-        ..dd.........l
-        .d..........y.
+        ......yy......
+        .....yYyddd...
+        .....yy....dd.
+        ..dd.........y
+        .d..........yY
         .l.........yYy
-        .l..........y.
-        ..ly.....ll...
-        ..yYyllll.....
-        ...y..........''', lilac='..dl', crown='...yY'),
+        .l.........yy.
+        ..l......ll...
+        .yy..llll.....
+        yYylll........
+        yy............''', lilac='..dl', crown='...yY'),
     'hoard/goblet': by_hand('''
         .55444433.
         5111111113
@@ -556,32 +559,32 @@ def chancellors_letter(c):
     """The Crown's wax on the Crown's ribbon; the flap's left corner has been tried by somebody, who thought better of it."""
     envelope(c, 24, 17, -8, cy=11.5)
     silk = key(ember='.DBA')
-    c.map(5, 16, '''
-        ....ABBD
-        ...ABBBD
-        ..ABBBD.
-        ..ABBD..
-        .ABBD...
-        .ABBD...
-        ABBD....
-        A..D....'''.split(), silk)
-    c.map(15, 15, '''
-        ABBBD...
-        .ABBD...
-        .ABBBD..
-        ..ABBD..
-        ..ABBBD.
-        ...ABBD.
-        ...ABBBD
-        ....A..D'''.split(), silk)
+    c.map(14, 15, '''
+        ABBD.....
+        .ABBBD...
+        ..ABBBD..
+        ...ABBBD.
+        ....ABBBD
+        .....AB.D
+        .....A..D'''.split(), silk)
+    c.map(8, 16, '''
+        ..ABBD
+        ..ABBD
+        ..ABBD
+        .ABBD.
+        .ABBD.
+        .ABBD.
+        ABBD..
+        AB.D..
+        A..D..'''.split(), silk)
     c.map(8, 7, '''
         ....AAA....
-        ..AABBBBB..
-        .ABBBBBBBB.
+        ..AABLBBB..
         .ALBBLBBLB.
-        ABLLBLBLLBD
+        .ALLBLBLLBD
         ABLLLLLLLBD
-        ABLAAAAAABD
+        ABBLLLLLBBD
+        ABBAAAAABBD
         .BBBBBBBBD.
         .BBBBBBBDD.
         ..DBBBDDD..
@@ -632,6 +635,7 @@ def letter_pell(c):
         .....q............'''.split(), key(crown='..qYy'))
     for x, y in ((12, 14), (11, 15), (8, 18), (7, 19), (6, 20)):
         c.dot(x, y, C('crown', 2)); c.dot(x, y + 1, C('ivory', 1))
+    c.c[10, 21] = -1  # the corner of the paper that peeped out behind the vane
 
 
 def letter_hale(c):
