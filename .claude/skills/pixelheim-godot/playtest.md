@@ -25,6 +25,7 @@ python3 -m venv /tmp/pw && /tmp/pw/bin/pip install playwright==1.56.0
 play.py start --dir /tmp/play                      # a new player, from the title
 play.py start --role mage --level 10 --map overworld --at 93,33 --flags "night fight --foe orc"
 play.py keys "right:1.2, e, up+left:0.5, wait:2"   # held 1.2 s, tapped, two together, nothing for 2 s
+play.py point "click 640,360; wheel 900,400 300; wait .4"   # the mouse
 play.py look                                       # a picture, and what the game knows, as JSON
 play.py stop
 ```
@@ -42,11 +43,12 @@ play.py stop
 - **A word is typed a letter at a time**: `R,o,b,i,n`. `Robin` is the name of no key: nothing is played, and `error` says so.
 - **`keys` waits out a fade or a reload**, for 5 s of the game at most. If `fading` is still true, send `wait:1` before you trust the rest.
 - **Time a fight by `played`.** `seconds` runs on behind an open screen.
-- The tool has a keyboard only: no mouse, no finger, no pad.
+- **`point` is the mouse**: `move`, `click`, `right`, `drag`, `wheel`, a `;` between two. After a start with `--touch` it is a finger too: `tap`, `hold`, `swipe`.
+- **A phone** is `--view 844x390 --scale 3 --touch`. `point` counts in the page's pixels, so divide by the scale what you measure on the picture.
 
 ## What the answer says
 
-`keys` and `look` both print the state. Picture and state are of one frame, so when they disagree the game is wrong, but for the quarter second a door takes to dissolve.
+`keys`, `point` and `look` all print the state. Picture and state are of one frame, so when they disagree the game is wrong, but for the quarter second a door takes to dissolve.
 
 | Field | What it holds |
 |---|---|
@@ -65,17 +67,17 @@ play.py stop
 - `errors`, the page's errors since the last look, each once with its count. An error the player never sees is still a bug.
 - `webgl`, a count of headless Chrome's own complaints. They are not the game's.
 
-`keys` adds how its frames went:
+`keys` and `point` add how their frames went:
 
-- `frames`, how many it ran, and `worst`, the longest in ms.
+- `frames`, how many they ran, and `worst`, the longest in ms.
 - `long`, each frame over 20 ms, with what the browser did in it: shaders compiled, sounds decoded, pictures read back, saves written. `perf.md` says what each one means.
 
 A foe's `mode`, as `PlayBridge.mode_of` names it:
 
-- Out of a fight: `idle`, `alert`, `homeward`, `flee` (a goblin off with your gold, too).
+- Out of a fight: `idle`, `alert`, `attention` (a bell was rung), `homeward`, `flee` (a goblin off with your gold, too).
 - In one: `chase`, `bite` as a bite comes, `aim` as an archer draws, `guard` behind a raised guard, `cast` for a move without a name.
 - A great foe's move, by its name in `combat.json`: `cleave`, `lunge`, `leap`, `firefan` and the like.
-- A trick: a wolf's `crouch` and `dart`, a ghost's `shimmer` and `faded`, a skeleton's `pile`, a digger's `dig` and `under`, a yeti's `stamp` and `winded`, a wyvern's `lift` and `aloft`, a troll's `mend`, a gunner's `reload` and `volley`, an orc's `roar`.
+- A trick: a wolf's `crouch` and `dart`, a ghost's `shimmer` and `faded`, a skeleton's `pile`, a digger's `dig` and `under`, a yeti's `stamp` and `winded`, a wyvern's `lift` and `aloft`, a troll's `mend`, a gunner's `reload` and `volley`, an orc's `roar`. `away`, `landed`, `spent` and `loud` come after.
 
 ## It looks wrong, and isn't
 
