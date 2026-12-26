@@ -299,9 +299,19 @@ static var _glint: SpriteFrames
 const BUNTING_SAG := 7
 
 
+## A wild pack's camp (PIX-554), drawn on the tents' sheet: the ring its fire
+## burns in, a bedroll, a log to sit on.
+const CAMP := ["camp_fire", "bedroll", "camp_log"]
+
+
+## The sheet one of our own things is on (WorldArt).
+static func family(name: String) -> String:
+	return TentArt.FAMILY if name in CAMP else "things"
+
+
 ## Whether `name` is one of our own things.
 static func ours(name: String) -> bool:
-	return WorldArt.has("things", name)
+	return WorldArt.has(family(name), name)
 
 
 ## Piece `name`'s rows, for one that isn't in `things` yet: these, or what the
@@ -329,7 +339,7 @@ static func picture(name: String) -> Image:
 ## Piece `name` as a texture, drawn once a session.
 static func texture(name: String) -> Texture2D:
 	if ours(name):
-		return WorldArt.texture("things", name)
+		return WorldArt.texture(family(name), name)
 	if not _textures.has(name):
 		_textures[name] = ImageTexture.create_from_image(picture(name))
 	return _textures[name]
@@ -338,7 +348,7 @@ static func texture(name: String) -> Texture2D:
 ## How big piece `name` is, in pixels.
 static func size(name: String) -> Vector2i:
 	if ours(name):
-		return WorldArt.size("things", name)
+		return WorldArt.size(family(name), name)
 	var rows := rows_of(name)
 	return Vector2i(String(rows[0]).length(), rows.size())
 
@@ -361,7 +371,7 @@ static func cells_wide(name: String) -> int:
 ## stands on; one in rows on its bottom row.
 static func corner(name: String) -> Vector2:
 	if ours(name):
-		return Vector2(cells_wide(name) * TILE / 2.0, TILE) - WorldArt.foot("things", name)
+		return Vector2(cells_wide(name) * TILE / 2.0, TILE) - WorldArt.foot(family(name), name)
 	return Vector2(0, TILE - size(name).y)
 
 

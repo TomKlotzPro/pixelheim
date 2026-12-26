@@ -1,4 +1,4 @@
-"""What lies on the ground to be picked up, what a band leaves round its fire, and what is left where one burnt. things.py packs them.
+"""What lies on the ground to be picked up, and what is left where a fire has been. things.py packs them.
 A find is as big as it is: a handful, half a cell at most, never its icon out of the pack."""
 from things_shapes import *
 from things_village import grain, wheel, basket
@@ -254,63 +254,6 @@ def sought():
     return dict(mermaid_comb=little(COMB, plaster='...345', moss='...Gg'), biscuit_tin=tin(), lighthouse_lens=lens(), tomas_basket=basket('mushrooms'), black_ice_lily=little(BLACK_LILY, slate='.cd.e', ice='.....Y'), wisp_jar=jar())
 
 
-# ------------------------------------------------------------------ a band's night: its fire, a bed, a log
-
-def camp_fire():
-    """A ring of whatever stones were near, black inside; the ash of more than one night. The flame stands on x 8, y 12 of its cell."""
-    c, yy, xx = canvas(28, 24)
-    cx, cy = 13.5, 14
-    c.fill(ellipse(24, 28, cx, cy, 6.6, 3.2), 'cinder', 2); c.fill(ellipse(24, 28, cx - .5, cy, 4.8, 2.1), 'cinder', 3); c.fill(ellipse(24, 28, cx - 1, cy - .3, 3, 1.1), 'cinder', 4)
-    round_it = [(100, 1.9, 1.5, 3), (62, 2.2, 1.7, 2), (138, 2.4, 1.8, 3), (20, 2.3, 1.9, 2), (176, 2.4, 2, 4), (-22, 2.5, 2, 2), (212, 2.6, 2.1, 4), (-62, 2.7, 2.1, 2), (246, 2.4, 1.8, 3), (-90, 2, 1.6, 3)]
-    for a, rx, ry, t in round_it[:5]:
-        x, y = cx + 7 * np.cos(np.radians(a)), cy - 3.7 * np.sin(np.radians(a))
-        lay(c, ball, x, y, rx, ry, S, (t + 1, t, t - 1, max(0, t - 2)))
-        c.dot(int(round(x)), int(round(y + ry - .5)), C('cinder', 1))      # soot, on the side it looks at the fire
-    lay(c, rod, [(8, 15.2), (16.5, 12.4)], .9, 'cocoa', 1); lay(c, rod, [(11, 11.8), (18.6, 15)], .9, 'cocoa', 1)
-    c.rect(15, 12, 16, 12, C('ember', 4)); c.rect(17, 14, 18, 14, C('ember', 3))   # their ends still hold it
-    for a, rx, ry, t in round_it[5:]:
-        x, y = cx + 7 * np.cos(np.radians(a)), cy - 3.7 * np.sin(np.radians(a))
-        lay(c, ball, x, y, rx, ry, S, (t + 1, t, t - 1, max(0, t - 2)))
-    ink(c)
-    return done(c, 13.5)
-
-
-def bedroll():
-    """A blanket somebody got up from, and a sack of straw for a pillow."""
-    c, yy, xx = canvas(28, 20)
-    bed = (xx >= 10) & (xx <= 21) & (yy >= 6 + (xx > 17)) & (yy <= 14 - (xx < 12))
-    c.fill(bed, 'woad', 1); c.fill(bed & (yy < 8 + (xx > 17)), 'woad', 2); c.fill(bed & (yy > 12), 'woad', 0)
-    c.fill(bed & (xx < 13), 'drift', 4); c.fill(bed & (xx == 12), 'drift', 3); c.fill(bed & (xx < 13) & (yy > 11), 'drift', 2)   # turned down: its worn side
-    for x in (17, 19):                                        # two stripes, once white
-        c.fill(bed & (xx == x), 'drift', 4); c.fill(bed & (xx == x) & (yy > 12), 'drift', 2)
-    c.line(13, 11, 16, 9, C('woad', 0)); c.line(14, 13, 16, 12, C('woad', 0)); c.line(14, 9, 15, 8, C('woad', 3))
-    for y in (8, 10, 12):
-        c.rect(22, y, 22, y, C('drift', 4))                   # its fringe
-    lay(c, ball, 7.6, 10, 2.9, 4, 'drift', (5, 4, 3, 2))
-    c.line(7, 8, 8, 10, C('drift', 3)); c.line(6, 12, 8, 12, C('drift', 2))
-    ink(c)
-    return done(c, 13.5)
-
-
-def camp_log():
-    """Dragged here to be sat on; the top worn flat by those who did."""
-    c, yy, xx = canvas(28, 20)
-    lay(c, rod, [(11, 8), (9, 5)], .9, 'cocoa', 2)            # the stub of a branch
-    body = (xx >= 6) & (xx <= 20) & (yy >= 7) & (yy <= 14)
-    c.fill(body, 'cocoa', 2); c.fill(body & (yy < 9), O_SEAT[0], O_SEAT[1]); c.fill(body & (yy == 9), 'cocoa', 3); c.fill(body & (yy > 12), 'cocoa', 1)
-    c.fill(body & (yy == 7), O_SEAT[0], O_SEAT[1] + 1); grain(c, body & (yy == 8), 3, 3)
-    for x, y, n in ((7, 11, 4), (12, 10, 3), (13, 13, 4), (17, 11, 2)):
-        c.rect(x, y, x + n, y, C('cocoa', 0))
-    c.rect(8, 10, 10, 10, C('cocoa', 4)); c.rect(15, 11, 16, 11, C('cocoa', 4))
-    c.map(9, 12, ['.gg.', 'gGGg'], {'g': C('moss', 3), 'G': C('moss', 2)})
-    lay(c, lambda n: (n.fill(ellipse(20, 28, 21, 10.6, 2.5, 4), 'hide', 4), n.fill(ellipse(20, 28, 21, 10.6, 1.5, 2.7), 'hide', 3), n.fill(ellipse(20, 28, 21, 10.6, .7, 1.4), 'hide', 2)))
-    ink(c)
-    return done(c, 13.5)
-
-
-O_SEAT = ('oak', 4)
-
-
 # ------------------------------------------------------------------ what the fire left
 
 def chip(c, pts, ramp, t):
@@ -354,7 +297,7 @@ def far_well():
 
 def pieces():
     p = {'find_' + name: piece for name, piece in {**wild(), **left(), **sought()}.items()}
-    p.update(camp_fire=camp_fire(), bedroll=bedroll(), camp_log=camp_log(), far_well=far_well())
+    p['far_well'] = far_well()
     for n in range(3):
         p['ash_stone_%d' % (n + 1)], p['far_burnt_%d' % (n + 1)] = ash_stones(n), far_burnt(n)
     return p
