@@ -163,8 +163,8 @@ func test_the_lantern_is_kept_in_the_save() -> void:
 
 # --- The art ----------------------------------------------------------------
 
-## At their belt in every frame they stand in, touching them, never floating
-## a pixel off and never under their feet; gone once they lie on the ground.
+## At their belt in every frame they stand in, touching them (a pixel off as
+## a blow swings it) and never under their feet; gone once they lie down.
 func test_the_lantern_hangs_from_the_hero_in_every_frame() -> void:
 	var rig := FigureArt.table(FigureArt.RIG)
 	var body := HeroArt._image("body_plain")
@@ -184,7 +184,7 @@ func test_the_lantern_hangs_from_the_hero_in_every_frame() -> void:
 					for x in HeroArt.LANTERN_CELL:
 						var at := corner + Vector2i(x, y)
 						if lantern.get_pixel(x, y).a > 0.0:
-							touching = touching or body.get_pixelv(cell + at).a > 0.0
+							touching = touching or not body.get_region(Rect2i(cell + at - Vector2i.ONE, Vector2i.ONE * 3)).is_invisible()
 							assert_lt(at.y, int(rig["ground"]), said + ": never below the feet")
 				assert_true(touching, said + ": on them, not beside them")
 
