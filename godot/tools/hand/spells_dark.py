@@ -100,10 +100,10 @@ def broken(cel, seeds, how, tall=1):
             cel.c = np.where(inside & (part[fy, fx] == k) & (was[fy, fx] >= 0), was[fy, fx], cel.c)
 
 
-def curl(x, y, a, long, turn, n=36):
-    """The way of a rag of smoke: it leaves (x, y) toward `a` and rolls up on itself by `turn`."""
+def curl(x, y, a, long, turn, late=1.6, n=36):
+    """The way of a rag of smoke: it leaves (x, y) toward `a` and rolls up on itself by `turn`, the later the more `late`."""
     u = np.linspace(0, 1, n)
-    head = a + turn * u ** 1.6
+    head = a + turn * u ** late
     step = long / n * (1.4 - .9 * u)
     return np.stack([x + np.cumsum(step * np.cos(head)), y + np.cumsum(step * np.sin(head))], 1)
 
@@ -225,36 +225,41 @@ JAW = [
     '......oooooooo......']
 
 
+TONGUES = ((9, .02), (12.4, .12), (15.6, 0), (18.6, .1), (21.4, .04), (24.6, .14), (27.6, 0))  # across, how late it goes
+
+
 def poison_skull(cel, i, t):
-    """A skull of green vapour: it goes up through them, hangs clear above their head, and the air takes it apart there."""
+    """A skull of green vapour: it goes up through them, hangs clear above their head, and the air combs it into smoke."""
     key = {'o': C('gel', 0), 'h': C('gel', 5), 'l': C('gel', 4), 'm': C('gel', 3), 'd': C('gel', 2), '#': C('bog', 0)}
-    y = (25, 10, 4, 3, 3, 3, 3, 3, 3, 3)[i]
-    s = max(0, i - 3) / 6.5
-    for k, (side, foot, wide) in enumerate(((-5, 47, 4.6), (4.5, 45, 4))):
-        top, foot = y + 20, foot - 24 * max(0, t - .1)
-        if foot > top + 5:
-            u = np.linspace(0, 1, 20)
-            sway = np.sin(2 * pi * (u * .8 - t * 1.6) + k * 2.6) * 3.2 * u
-            tail = ribbon(cel, np.stack([18 + side * (1 - .3 * u) + sway, top + (foot - top) * u], 1), lambda a: wide * (1 - t) * (1 - a) ** .7)
+    y = (22, 12, 9, 8, 8, 8, 8, 8, 8, 8)[i]
+    s = max(0, i - 3) / 6.4
+    if i < 6:
+        for k, (side, foot, wide) in enumerate(((-5, 47, 4.6), (4.5, 46, 4))):
+            top, u = y + 20, np.linspace(0, 1, 20)
+            sway = np.sin(2 * pi * (u * .8 - t * 1.6) + k * 2.6) * 2.4 * u
+            tail = ribbon(cel, np.stack([18 + side * (1 - .3 * u) + sway, top + (foot - top) * u], 1), lambda a: wide * (1 - 1.5 * t) * (1 - a) ** .7)
             cel.fill(tail, 'gel', 1)
             cel.fill(rim(tail, -1, 0), 'gel', 4)
-    if i < 7:
-        cel.map(8, y + 16 + (0, 1, 3, 3, 4, 5, 6)[i], JAW, key)
-        cel.map(8, y, SKULL, key)
+    cel.map(8, y + 16 + (0, 1, 2, 3, 3, 3, 3, 3, 3, 3)[i], JAW, key)
+    cel.map(8, y, SKULL, key)
     if s:
-        seeds = [(13, 6), (20, 5), (26, 9), (12, 13), (22, 13), (17, 17), (26, 16), (16, 21), (22, 21), (14, 27), (23, 26)]
-        go = [(-3, -1), (3, -2), (9, -1), (-7, 1), (5, 1), (-2, 3), (11, 2), (-5, 2), (5, 4), (-8, 3), (8, 3)]
-        broken(cel, seeds, lambda k: (go[k][0] * out(s), go[k][1] * s, 1 + .5 * s, 1 - 1.7 * s, 0))
-        cel.c = np.stack([np.roll(cel.c[j], round(2 * s * sin(j / 2.6 + 7 * s))) for j in range(cel.h)])
-        u = np.linspace(0, 1, 36)
-        for x, y0, a, long, turn, wide, late in ((9.5, 17, -1.5, 25, 3.4, 3.4, 0), (27, 6, .3, 20, 2.4, 3.2, .05), (13, 14, -.3, 11, 2.2, 2.8, .1), (22, 13, .1, 12, 2, 2.8, .02), (13, 24, .5, 14, -2.6, 2.6, .08), (24, 25, .6, 11, -3.4, 2.4, .12)):
-            v = s - late
-            if v > .1:
-                way = curl(x + (x - 18) * .25 * v, y0 - 1.5 * v, a, long, turn * (1 - .8 * v) + 1.4 * v * (1 if x > 18 else -1))
-                way[:, 1] += 1.8 * v * np.sin(7 * u + 5 * v)
-                line = ribbon(cel, way, lambda b: wide * min(1, 4 * v) * (1 - v) ** .7 * sin(pi * b ** .8) ** .6)
-                cel.fill(line, 'gel', 2)
-                cel.fill(rim(line, -1, -1) | rim(line, 0, -1), 'gel', 4 if v > .5 else 5)
+        was, cel.c = cel.c, np.full_like(cel.c, -1)
+        low = y + 25
+        for x, late in TONGUES:
+            u = min(1, max(0, s - late * .6) * 1.12)
+            half = 2.1 * (1 - u) ** .75
+            for j in range(cel.h):
+                src = low - (low - j - 9 * u) / (1 + .25 * u)  # drawn out upward
+                if 0 <= src < cel.h and j < low - 9 * u - 4 * (x % 3) * u:
+                    end = min(1, (j - (y - 9 * u)) / 5 + .4) if j < y + 4 else 1
+                    sway = 2.6 * u ** .7 * sin(j / 3.4 + x + 6 * u)
+                    for px in range(cel.w):
+                        if abs(px + .5 - x - sway) < half * max(0, end):
+                            from_ = int(px - sway)
+                            if 0 <= from_ < cel.w and was[int(src), from_] >= 0:
+                                cel.c[j, px] = was[int(src), from_] if u < .45 else C('gel', 4)
+        if s > .4:
+            cel.fill(rim(cel.a, 1, 0), 'gel', 2)
 
 
 def cloud(cel, puffs, tones, eaten=0, heart=None):
@@ -276,24 +281,17 @@ def cloud(cel, puffs, tones, eaten=0, heart=None):
     cel.c = np.where(hollow, -1, cel.c)
 
 
-GAS = ((-1, 9, 9, 6.4), (1, 8, 8.5, 5.8), (1, 1, 9, 5), (-1, 14, 5, 6), (1, 14.5, 4.6, 6.4), (-1, 5, 4, 6.2), (1, 6, 3.6, 5.4), (-1, 11, 1.4, 4.4), (1, 11.5, 1.6, 4.6), (1, .5, 1.5, 4.8))  # side, how far, how high, r: the back ones first
-SCROLLS = ((-1, 30, 4.2, 5.6), (1, 28, 4.6, -5.4), (-1, 17, 3.4, 5.2), (1, 18, 3.4, -5.8))  # side, how long, how thick, its roll
+GAS = ((-1, 0, 21.5, 26, 5.4, 5.4), (1, 2, 20.5, 24, 5, -5.6), (1, -3, 25, 36, 6.4, -5.2), (-1, 1, 26, 31, 6.2, 5.5), (-1, -4, 30.5, 22, 5.4, 5.6), (1, 0, 31, 23, 5.8, -5.4))  # side, from, ground, how far, how thick, its roll
 
 
 def poison_gas(cel, i, t):
-    """A low bank of gas that rolls out along the ground from under their feet, hollows, and thins to scrolls."""
-    k, ground = out(t), 29
-    if i < 7:
-        grown = (.72, 1, 1.06, 1.06, 1, .92, .8)[i]
-        puffs = [(24 + side * off * (.62 + .5 * k), ground - high * (.8 if i == 0 else 1 - .3 * t) - .3 * r, r * grown) for side, off, high, r in GAS]
-        cloud(cel, puffs, (C('gel', 1), C('bog', 3), C('gel', 4), C('gel', 5) if i < 3 else 0), (0, 0, .42, .66, .84, .96, 1.06)[i], (24, ground - 2))
-    if i > 1:
-        for side, long, wide, turn in SCROLLS:
-            way = curl(24 + side * (3 + 7 * k), ground - 1.5, 0 if side > 0 else pi, long * (.34 + .3 * k), turn * (.75 + .3 * t))
-            rag(cel, way, wide * 1.25 * (1 - t ** 1.6) ** .8, 'gel', (1, 4, 5) if i < 8 else (1, 2, 4))
+    """Low scrolls of gas that slide out along the ground from under their feet, roll up at their ends, and thin."""
+    for k, (side, start, ground, long, wide, turn) in enumerate(GAS):
+        way = curl(24 + side * (start + 3 * t), ground, 0 if side > 0 else pi, long * (.6 + .42 * out(t)), turn * (.75 + .3 * t), 2.6)
+        rag(cel, way, wide * (.85 + .25 * min(1, 4 * t)) * (1 - t ** 1.9), 'gel', (2, 3, 4) if k < 2 else (2, 4, 5))
 
 
-LOBES = ((2.35, 9, 5), (.7, 9.5, 5), (1.5, 8, 6), (-.1, 11.5, 6.4), (3.2, 11.5, 6.8), (-.85, 10.5, 5.2), (3.95, 10, 5), (-1.7, 8.5, 7.6), (.3, 1.5, 8))  # toward, how far, r: the back ones first
+LOBES = ((2.35, 9, 5), (.7, 9.5, 5), (1.5, 8, 6), (-.1, 11.5, 6.4), (3.2, 11.5, 6.8), (-.85, 10.5, 5.2), (3.95, 10, 5), (-1.7, 8.5, 7.6), (.9, 3, 5.6))  # toward, how far, r: the back ones first
 CURLS = ((-2.4, 22, 5), (-1.3, 21, -4.8), (-.45, 22, 5), (.55, 19, -4.8), (2.7, 19, 4.8), (3.6, 22, -5))  # toward, how long, its roll
 
 
@@ -303,60 +301,52 @@ def smoke_vanish(cel, i, t):
     if i < 6:
         apart, grown = (.8, 1.05, 1.18, 1.28, 1.36, 1.42)[i], (.8, 1.1, 1.12, 1.02, .92, .8)[i]
         puffs = [(x + off * apart * cos(a), y + off * apart * sin(a) * .9, r * grown) for a, off, r in LOBES]
-        crown = C('lilac', 4) if i == 0 else C('soot', 5) if i < 3 else 0
-        cloud(cel, puffs, (C('shroud', 3 if i == 0 else 2), C('soot', 4 if i == 0 else 3), C('soot', 5 if i == 0 else 4), crown), (0, 0, .5, .8, .95, 1.08)[i], (x, y))
+        fresh = i < 2
+        tones = C('shroud', 3 if fresh else 2), C('soot', 4 if fresh else 3), C('soot', 5 if fresh else 4), C('lilac', 4) if fresh else C('soot', 5) if i == 2 else 0
+        cloud(cel, puffs, tones, (0, .3, .6, .8, .95, 1.08)[i], (x, y))
     if i > 2:
         for a, long, turn in CURLS:
             near = 4 + 9 * k
             rag(cel, curl(x + near * cos(a), y + near * sin(a) * .9, a, long * (.5 + .35 * k), turn * (.8 + .3 * t)), 6 * (1 - t) ** .6, 'soot', (2, 3, 4))
 
 
-def fang(cel, x, y, tip_x, tip_y, base, bow=0):
-    """A tooth, its root at (x, y): lit on its left, shaded on its right; `bow`, how far its middle swells aside."""
-    u = np.linspace(0, 1, 14)
+def fang(cel, x, y, tip_x, tip_y, base, bow=0, root=1.):
+    """A tooth, its root at (x, y), as wide there as `root` of its widest: lit on its left, shaded on its right; `bow`, how
+    far its middle swells aside."""
+    u = np.linspace(0, 1, 18)
     way = np.stack([x + (tip_x - x) * u + bow * np.sin(pi * u), y + (tip_y - y) * u], 1)
 
     def wide(v):
-        return base * (1 - v ** 1.7) ** .8
-    down = 1 if tip_y > y else -1
-    whole = ribbon(cel, way, wide)
+        return base * min(1, root + 3.4 * v) * (1 - v ** 1.35) ** .95
+    down = tip_y > y
+    whole = ribbon(cel, way, wide, .4)
     cel.fill(grow(whole), 'ink', 0)
     cel.fill(whole, 'ivory', 3)
-    cel.fill(ribbon(cel, way, wide, .5, (-1, -.35) if down > 0 else (.35, 1)), 'ivory', 1)
-    cel.fill(ribbon(cel, way, wide, .5, (.25, 1) if down > 0 else (-1, -.25)), 'ivory', 4)
-
-
-def drop(cel, x, y, a, r):
-    """A drop of blood going toward `a`, its tail behind it."""
-    whole = disc(cel, x, y, r) | ribbon(cel, np.linspace((x, y), (x - 3.2 * r * cos(a), y - 3.2 * r * sin(a)), 8), lambda v: 1.9 * r * (1 - v))
-    cel.fill(grow(whole), 'wine', 0)
-    cel.fill(whole, 'red', 1)
-    cel.fill(disc(cel, x - .2, y - .3, r * .72), 'red', 2)
-    if r > 1.7:
-        cel.dot(x - .7 * r, y - .7 * r, C('red', 4))
+    cel.fill(ribbon(cel, way, wide, .5, (-1, -.3) if down else (.3, 1)) & whole, 'ivory', 1)
+    cel.fill(ribbon(cel, way, wide, .5, (.25, 1) if down else (-1, -.25)) & whole, 'ivory', 4)
 
 
 def vampiric_bite(cel, i, t):
     """Two long fangs sink in from above, two red points open, and what they drew flies back to the one who bit."""
     flesh = 27
     if i < 4:
-        sunk, wide = (0, 7, 7.5, 5)[i], (5.4, 5.6, 5.4, 3.2)[i]
+        sunk, wide = (0, 6, 6.5, 4)[i], (5.6, 5.8, 5.6, 3.4)[i]
         for side in (-1, 1):
             tooth = Cel(cel.w, cel.h)
-            fang(tooth, 22 + side * 5, 6 + sunk, 22 + side * 3, 28 + sunk, wide, side * 1.6)
-            root = np.arange(cel.h)[:, None] < 9 + sunk
-            tooth.c = np.where(root & (tooth.c == C('ivory', 4)), C('ivory', 3), np.where(root & (tooth.c == C('ivory', 3)), C('ivory', 1), tooth.c))
-            tooth.c = np.where(np.arange(cel.h)[:, None] < flesh + (2 if i == 0 else 0), tooth.c, -1)
+            fang(tooth, 22 + side * 5.4, 4 + sunk, 22 + side * 3, 28 + sunk, wide, side * 1.2, .35)
+            tooth.c = np.where(np.arange(cel.h)[:, None] < flesh + 2 * (i == 0), tooth.c, -1)
             cel.put(tooth, 0, 0)
     if 0 < i < 8:
-        r = (0, 2.6, 3.2, 2.9, 2.4, 2, 1.5, 1)[i]
+        r = (0, 1.7, 2.3, 2.1, 1.9, 1.7, 1.4, 1)[i]
         for side in (-1, 1):
-            x = 22 + side * 3.3
-            cel.fill(disc(cel, x, flesh, r + 1, r * .8 + 1), 'wine', 0)
-            cel.fill(disc(cel, x, flesh, r, r * .8), 'red', 1)
-            cel.fill(disc(cel, x - .3, flesh - .3, r * .6, r * .5), 'red', 3 if i < 4 else 2)
+            x = 22 + side * 3.2
+            run = ribbon(cel, np.linspace((x, flesh - .5), (x, flesh + 1.6 * i), 8), lambda v: 1.9 * (1 - v ** 3)) if i > 1 else np.zeros((cel.h, cel.w), bool)
+            hole = disc(cel, x, flesh, r, r * .8) | run
+            cel.fill(grow(hole), 'wine', 0)
+            cel.fill(hole, 'red', 1)
+            cel.fill(disc(cel, x - .2, flesh - .3, r * .7, r * .5), 'red', 3 if i < 4 else 2)
     if i > 2:
-        for (x, y), (bx, by), (tx, ty), late, wide in (((25, 27), (24, 0), (4, 11), .13, 4.4), ((19, 27), (11, 7), (4, 19), 0, 5.2)):
+        for (x, y), (bx, by), (tx, ty), late, wide in (((25, 27), (24, 0), (4, 11), .13, 3.8), ((19, 27), (11, 7), (4, 19), 0, 4.4)):
             head = (i - 2 - late * 4) / 6
 
             def on(u):
@@ -373,19 +363,19 @@ def vampiric_bite(cel, i, t):
             cel.fill(whole & move(whole, 0, 1) & move(whole, 1, 0) | thin(whole), 'red', 2)
 
 
-UPPER = ((-17, 4, 4), (-13, 6.5, 4.8), (13.6, 5.5, 4.6), (-4.6, 3.4, 3.2), (-1.5, 4.8, 3.4), (1.8, 3.8, 3.2), (-8.6, 13, 5.8), (8.8, 12, 5.6))  # x, how long, how wide at its root: two long ones, small ones, a gap or two
-LOWER = ((-10.6, 5, 4.4), (11.4, 6.5, 4.8), (15.6, 4.2, 4), (-2.6, 3.4, 3.2), (.6, 4.4, 3.2), (-6, 10.5, 5.2), (5.4, 11.5, 5.4))
+UPPER = ((-16.6, 5, 4.6), (-12.6, 7.5, 5.2), (12.8, 6.5, 5), (16.8, 4, 4.2), (-4.4, 4, 3.4), (-1.2, 5.4, 3.6), (4.6, 4.4, 3.4), (-8.4, 14.5, 6.2), (8.6, 13.5, 6))  # x, how long, how wide at its root: two long ones, small ones, a gap or two
+LOWER = ((-14.6, 4.6, 4.4), (-10.4, 6, 4.8), (10.6, 7, 5), (15, 4.6, 4.2), (-2.4, 4, 3.4), (1, 5, 3.4), (-6, 11.5, 5.6), (5.8, 12.5, 5.8))
 
 
 def row(cel, up, y0):
     """A row of a wolf's teeth, the upper one (1) or the lower one (-1), on a thin torn line of gum, open at its ends."""
     def gum(x):
-        return y0 - up * (x / 19) ** 2 * 3.5
-    for a, b in (((-19, -11), (-9.6, 2.6), (6.4, 16)) if up > 0 else ((-13, -4.4), (-3.4, 7.4), (9.4, 18))):
-        cel.fill(ribbon(cel, [(20 + x, gum(x) - up * .8) for x in np.linspace(a, b, 12)], lambda v: 3 * sin(pi * v) ** .4), 'wine', 0)
-        cel.fill(ribbon(cel, [(20 + x, gum(x) - up * 1.2) for x in np.linspace(a + 1, b - 1, 12)], lambda v: 1.3), 'wine', 2)
+        return y0 + up * (x / 18) ** 2 * 1.6
+    for a, b in (((-19, -10.6), (-10, 2), (3, 14), (15, 19)) if up > 0 else ((-17, -8), (-7.4, 3), (4.2, 17))):
+        cel.fill(ribbon(cel, [(20 + x, gum(x) - up * .6) for x in np.linspace(a, b, 12)], lambda v: 3.4 * sin(pi * v) ** .3), 'wine', 0)
+        cel.fill(ribbon(cel, [(20 + x, gum(x) - up * .9) for x in np.linspace(a + 1, b - 1, 12)], lambda v: 1.2), 'wine', 2)
     for x, long, base in (UPPER if up > 0 else LOWER):
-        fang(cel, 20 + x, gum(x), 20 + x * .94, gum(x) + up * long, base, .06 * x)
+        fang(cel, 20 + x, gum(x) + up * .4, 20 + x * .95, gum(x) + up * long, base, .05 * x)
 
 
 GASHES = ((11, 13.5, 1.05, 9, .6), (28.5, 14, 2.05, 9, -.6), (14.5, 24.5, -1, 8, -.6), (25.5, 25, -2.1, 8, .6), (20.5, 18.5, 1.3, 6, .3))  # x, y, its slant, how long, its bow
@@ -404,13 +394,13 @@ def bite(cel, i, t):
             cel.fill(rim(gash, 1, 1) | rim(gash, 1, 0), 'red', 3 if i < 6 else 2)
     if i < 5:
         teeth = Cel(cel.w, cel.h)
-        open_ = (13, 5.6, 6.2, 9, 12)[i]
+        open_ = (14, 6.4, 7, 9.5, 12.5)[i]
         row(teeth, -1, 19 + open_)
         row(teeth, 1, 19 - open_)
         if i > 2:
             s = (i - 2) / 3
             parts = ((10, 8), (21, 7), (31, 8), (12, 30), (22, 31), (32, 30))
-            broken(teeth, parts, lambda k: ((-3, 0, 3)[k % 3] * s, (-1 if k < 3 else 1) * 2 * s, 1 - .6 * s, 1 - .3 * s, (-.3, .1, .3, .3, -.1, -.3)[k] * s))
+            broken(teeth, parts, lambda k: ((-3, 0, 3)[k % 3] * s, (-1 if k < 3 else 1) * 1.5 * s, 1 - .5 * s, 1 - .4 * s, (.3, -.1, -.3, -.3, .1, .3)[k] * s))
         cel.put(teeth, 0, 0)
     cel.c = move(cel.c, 1, 1, -1)
 
@@ -460,13 +450,12 @@ def debuff(cel, i, t):
         lean = tip * out(u) * 1.1
         turned = (ring - mid) * (1 - .45 * u) @ np.array([[cos(lean), sin(lean)], [-sin(lean), cos(lean)]]) + mid
         turned += away * (1.4 * (i > 0) + 3 * u) + (0, -1.5 * (i == 1) + (38 - mid[1]) * min(1, u ** 1.7))
-        thick = 2.6 + 1.7 * max(0, sin(a.mean()))
-        piece = ribbon(cel, turned, lambda v: thick * (1 - .45 * u) * (1 if .08 < v < .92 or not i else .7))
+        thick = 2.3 + 1.1 * max(0, sin(a.mean()))
+        piece = ribbon(cel, turned, lambda v: thick * (1 - .3 * u) * (.75 + .5 * v if tip > 0 else 1.25 - .5 * v))
         if u < 1:
-            old = 0 if u < .3 else 1 if u < .65 else 2
-            cel.fill(piece, *(('red', 2), ('red', 1), ('wine', 1))[old])
-            cel.fill(rim(piece, 0, -1), *(('red', 4 if i < 2 else 3), ('madder', 2), ('wine', 2))[old])
-            cel.fill(rim(piece, 0, 1), *(('red', 1), ('wine', 1), ('wine', 0))[old])
+            old = 0 if i < 2 else 1 if u < .4 else 2 if u < .7 else 3
+            cel.fill(piece, *(('red', 2), ('madder', 2), ('wine', 1), ('wine', 0))[old])
+            cel.fill(rim(piece, 0, -1), *(('red', 4), ('madder', 3), ('madder', 2), ('wine', 1))[old])
 
 
 def petal(cel, x, y, a, long, wide):
@@ -531,9 +520,9 @@ def rose_burst(cel, i, t):
 SPELLS = {
     'dark_ring': strip(24, 24, 6, dark_ring, fps=18, loop=True, at=[12, 9]),
     'blood_ring': strip(24, 24, 8, blood_ring, 8, C('wine', 0), fps=18, loop=True, at=[12, 9]),
-    'dark_spike': strip(34, 48, 9, dark_spike, 5, fps=18, at=[17, 31]),
-    'poison_skull': strip(36, 48, 10, poison_skull, fps=15, at=[18, 37]),
-    'poison_gas': strip(48, 34, 10, poison_gas, 8, C('bog', 1), fps=15, at=[24, 18]),
+    'dark_spike': strip(34, 48, 9, dark_spike, 5, fps=18, at=[17, 31], ground=12),
+    'poison_skull': strip(36, 48, 10, poison_skull, fps=15, at=[18, 45]),
+    'poison_gas': strip(48, 36, 10, poison_gas, 8, C('gel', 0), fps=15, at=[24, 21], ground=12),
     'smoke_vanish': strip(48, 48, 9, smoke_vanish, 5, C('shroud', 1), fps=18, at=[24, 28]),
     'vampiric_bite': strip(40, 38, 10, vampiric_bite, fps=16, at=[22, 25]),
     'bite': strip(42, 40, 8, bite, fps=16, at=[21, 20]),
