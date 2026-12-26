@@ -268,7 +268,7 @@ class Pose:
 
 
 STRIDE = {6: ((4, 0), (1.3, 0), (-1.6, 0), (-4, 1), (0, 3), (3.4, 2)), 4: ((3, 0), (0, 0), (-3, 1), (0, 2))}
-TROT = ('cat', 'dog', 'wolf', 'frost_wolf')  # who takes it by the ground they cover (Gait): 3 px a frame, as the foot that stands goes back
+STEPS = {'cat': 3, 'dog': 3, 'wolf': 3, 'frost_wolf': 3, 'crab': 4, 'mimic': 4}  # the ground a frame covers (Gait): about what the foot that stands goes back
 
 
 def stride(i, frames, reach=1.):
@@ -1082,8 +1082,8 @@ def draw(names=(), folder=HERE):
         cols = table(columns)
         facts[kind] = {'cell': [n, n], 'foot': [n // 2, ground], 'rows': ['towards', 'away'], 'columns': cols, 'body': body, 'lit': os.path.exists(path + '_lit.png'),
                        'lift': {act: [over(cols[act]['at'] + i) for i in range(cols[act]['frames'])] for act in aloft}}  # read off the drawing
-        if kind in TROT:
-            facts[kind]['stride'] = 3
+        if kind in STEPS:
+            facts[kind]['stride'] = STEPS[kind]
     with open(os.path.join(folder, 'beasts.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(k), json.dumps(facts[k])) for k in sorted(facts)) + '\n}\n')
 

@@ -85,7 +85,9 @@ func test_a_bigger_walker_strides_further() -> void:
 	var troll := Figures.monster("troll")
 	var sprite: AnimatedSprite2D = autofree(AnimatedSprite2D.new())
 	sprite.sprite_frames = Figures.frames(troll)
-	assert_eq(Gait.new(sprite, troll, 1.25).stride, 12.5, "an 80 px cell's 10 px stride at 1.25")
+	var stride: float = Figures.walk_of(troll)["stride"]
+	assert_gt(stride, float(Figures.walk_of(Figures.monster("goblin"))["stride"]), "a troll's step is longer than a goblin's")
+	assert_almost_eq(Gait.new(sprite, troll, 1.25).stride, stride * 1.25, 0.001, "and longer again drawn bigger")
 	var wyvern := Figures.monster("wyvern")
 	sprite.sprite_frames = Figures.frames(wyvern)
 	assert_eq(Gait.new(sprite, wyvern).stride, 2.0 * Gait.new(_hero(), Figures.plain("warrior")).stride, "a wyvern's 96 px cell strides twice as far as the hero's 48")
