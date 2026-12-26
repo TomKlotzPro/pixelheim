@@ -146,20 +146,40 @@ static func _row_stands(view: MapView) -> bool:
 	return view.data.id == "town" and Homecoming.chosen(GameState.progression) != "" and GameState.progression.bells == Bells.NONE
 
 
-## Fafnyr on the forge or gone from it: made the first time he is there.
+## Fafnyr on the forge or gone from it: made the first time he is there. He
+## lies over its slates (`roof` in its facts) and goes with its picture:
+## sorted by a cell of his own, he was hidden behind its ridge.
 static func show_dragon(view: MapView, up: bool) -> void:
 	var dragon := dragon_of(view)
 	if dragon == null and up:
 		dragon = AnimatedSprite2D.new()
 		dragon.sprite_frames = PunyArt.frames(FREED)
-		dragon.position = MapView.center(Homecoming.dragon_cell()) + Vector2(0, DRAGON_FOOT - FigureArt.feet(FREED))
+		dragon.offset.y = -FigureArt.feet(FREED)
 		dragon.animation = "death_left"
 		dragon.frame = dragon.sprite_frames.get_frame_count(dragon.animation) - 1
 		dragon.add_to_group("decor")
-		view.actors.add_child(dragon)
+		var forge := _forge(view)
+		if forge != null:
+			var slates := HouseArt.point("smith", Vector2.ZERO, HouseArt.about("smith")["roof"])
+			dragon.position.x = slates.x
+			dragon.offset.y += slates.y
+			dragon.material = MapLayer.see_through_material()
+			forge.add_child(dragon)
+		else:
+			# An ending before Hilda has her roof back: on the ground there.
+			dragon.position = MapView.center(Homecoming.dragon_cell()) + Vector2(0, DRAGON_FOOT)
+			view.actors.add_child(dragon)
 		view.set_meta("forge_dragon", dragon)
 	if dragon != null:
 		dragon.visible = up
+
+
+## Hilda's forge as it stands, null while it is a ruin.
+static func _forge(view: MapView) -> Node2D:
+	for rect: Rect2i in view.houses:
+		if rect.has_point(Homecoming.dragon_cell()):
+			return view.houses[rect]
+	return null
 
 
 static func dragon_of(view: MapView) -> AnimatedSprite2D:

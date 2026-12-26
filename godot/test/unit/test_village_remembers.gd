@@ -209,6 +209,27 @@ func test_the_chimney_and_the_mornings() -> void:
 	assert_false(Remembers.dragon_up(_through(7).progression, state.settlement, 60), "not before the ending")
 
 
+## "Fafnyr warms his belly on Hilda's new forge": over its slates for all to
+## see, the endings' tour stops there. A redrawn smithy had hidden him.
+func test_he_lies_over_the_forge_and_all_of_him_on_it() -> void:
+	var root: Node2D = add_child_autofree(Node2D.new())
+	var view := MapView.new(MapData.load_tiered("town", Town.projects_through(1), 1), root)
+	view.plan(view.data.spawn)
+	view.build(root)
+	Remembers.show_dragon(view, true)
+	var dragon := Remembers.dragon_of(view)
+	var forge := Remembers._forge(view)
+	assert_not_null(forge, "Hilda has her forge")
+	assert_eq(dragon.get_parent(), forge, "drawn with it, wherever the hero stands")
+	assert_gt(dragon.get_index(), 0, "and over its picture")
+	var frame := dragon.sprite_frames.get_frame_texture(dragon.animation, dragon.frame)
+	var drawn := Rect2(Ink.used(frame))
+	drawn.position += dragon.position + dragon.offset - frame.get_size() / 2.0
+	assert_true((forge.get_child(0) as Sprite2D).get_rect().encloses(drawn), "nose to tail on the roof: %s" % drawn)
+	Remembers.show_dragon(view, false)
+	assert_false(dragon.visible, "gone by the afternoon")
+
+
 func _grown(age: int, settled: bool) -> GameStateScript:
 	var state := _fresh()
 	state.settlement.town_tier = age

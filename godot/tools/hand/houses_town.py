@@ -472,7 +472,7 @@ def smith():
     stood(c, 32, p.y - 21, stand, 15, 24)
     stood(c, 51, p.y - 14, lambda o: wheel(o, 8, 7), 17, 16)
     c.outline(); rooted(c, p.y, int(c.a.sum()), d)
-    return c, p.facts(d, [smoke], lamp, sign)
+    return c, p.facts(d, [smoke], lamp, sign, roof=[98, 88])  # the slates, where Fafnyr warms his belly
 
 
 def awning(c, x0, x1, y, h=11):

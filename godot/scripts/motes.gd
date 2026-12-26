@@ -253,14 +253,14 @@ static func make_leaves() -> CPUParticles2D:
 
 
 ## A petal, `open` to the eye or on its edge, in white for its particles to
-## colour.
+## colour. No letters: i18n.py would ask for "Xx" in French.
 static func petal(open: bool) -> ImageTexture:
-	var rows := [" XX", "XXx"] if open else ["Xx"]
+	var rows := [" ##", "##+"] if open else ["#+"]
 	var image := Image.create((rows[0] as String).length(), rows.size(), false, Image.FORMAT_RGBA8)
 	for y in rows.size():
 		for x in (rows[y] as String).length():
 			if rows[y][x] != " ":
-				image.set_pixel(x, y, Color.WHITE if rows[y][x] == "X" else Color(0.82, 0.78, 0.8))
+				image.set_pixel(x, y, Color.WHITE if rows[y][x] == "#" else Color(0.82, 0.78, 0.8))
 	return ImageTexture.create_from_image(image)
 
 
