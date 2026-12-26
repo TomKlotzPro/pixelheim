@@ -100,7 +100,7 @@ static func _nest(view: MapView, room: Node2D) -> void:
 	# The six are the hall's cold light: with the ice's own as well a block of
 	# its ground had more lights on it than it can take.
 	for light in view.ice_lights:
-		light.queue_free()
+		light.free()
 	view.ice_lights.clear()
 	for cell: Vector2i in view.data.grid:
 		if DungeonLook.is_pillar(view.data.grid, cell):
@@ -128,8 +128,9 @@ static func _hoard(view: MapView, room: Node2D) -> void:
 	var seat := Vector2i(46, 12)
 	_flat(view.dungeon_ground, MORE, "dais", Vector2(46.5, 14))
 	_instead(view, seat, "throne")
-	_flat(room, "dungeon_vault", "gold_heap", Vector2(43, 15))
-	_flat(room, "dungeon_vault", "gold_heap", Vector2(50, 15)).flip_h = true
+	for side: int in [43, 50]:
+		_flat(room, MORE, "gold_spill", Vector2(side, 15.6)).flip_h = side == 50
+		_flat(room, "dungeon_vault", "gold_heap", Vector2(side, 15)).flip_h = side == 50
 	_light(room, Vector2(46.5, 12.5), 130.0, GOLD, 0.6)
 
 

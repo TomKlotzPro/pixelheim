@@ -167,7 +167,7 @@ static func _regional(laid: Dictionary, spec: Dictionary) -> void:
 ## A set piece's letters, but for those that are the map's own tiles
 ## (_set_piece): a wreck's hull (four cells wide), a rib of it and its anchor;
 ## a line's rails torn up (two cells), a fallen rock, a lever; a strongbox.
-const PIECES := {"H": "wreck", "R": "rib", "A": "anchor", "=": "rail_bent", "r": "boulder", "l": "lever", "h": "strongbox", "+": ""}
+const PIECES := {"w": "wreck", "i": "rib", "a": "anchor", "=": "rail_bent", "r": "boulder", "l": "lever", "h": "strongbox", "+": ""}
 
 
 ## The set piece's rows laid in `room`'s lower half, centred, a row of
