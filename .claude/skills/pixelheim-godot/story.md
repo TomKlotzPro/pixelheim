@@ -96,6 +96,7 @@ All but the last are in `assets/data/`.
 
 - `evening` is where somebody goes after dark, and what they say there. Ask `Evenings.at` where they are, never their row: the arrow, the map and the Post's leads do.
 - Whoever the story or a letter waits for stays up (`Evenings.waited_on`), so nobody it needs is ever missing (`test_village_remembers`).
+- Somebody the story brings home is a row in `recruits` with a `comesHome` (`Holdings.come_home`).
 - Stand somebody on their cell before they enter the tree. Moved after it while a screen holds the world, their body stays at the map's corner.
 
 ## A quest's words
@@ -124,7 +125,6 @@ All but the last are in `assets/data/`.
 - A new kind of step reads its movement off the scene's clock, so a slow frame never parts it from the music.
 - A line stays for its `hold`, or until it is typed and read if that takes longer. A French line too long pushes what follows off its phrase.
 - E goes to the next line and Esc to the end, so what must happen after a scene is in `on_done`, never in a step.
-- `when` and `unless` on a step let one scene tell what this hero did.
 - The opening's paintings are a script each in `tools/opening/`: `preview.py` shows one at a given second, `pack.py` makes them ready, 400 KB in all.
 
 ## The Night of Ash
