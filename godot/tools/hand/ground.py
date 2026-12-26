@@ -1,17 +1,18 @@
 """The ground of the world, for shaders/land.gdshaderinc: no picture of a field, but what its shader lays it from.
 
 python -B ground.py   writes godot/assets/world/land_*.png:
-  land_inks    a row a country of the land (LANDS), a column a tone: kit.py's own colours, so no shader names one;
   land_shapes  the broad shapes, 4 art pixels a texel, seamless: red the grass's drifts, green how trodden a road's
                stretch is, blue how its edge swings;
   land_grain   an art pixel a texel, seamless: red the drifts' ragged borders (a tuft tall and a blade wide), green a
                road's clods, blue an edge's fray (its top five bits) and how tall the blade there stands (its low three);
-  land_marks   what lies on it, a tone or a colour of the marks' row a pixel (CODE apart): red tufts, 32 px blocks from
+  land_sheet   the marks, what lies on it, a tone or a colour of the marks' row a pixel (CODE apart): red tufts, 32 px blocks from
                bare (top row) to thick, green the ash's cracks and embers, 128 px blocks, blue the snow's combing, 64 px;
-               its right half what lies on a road, red, 32 px blocks;
-  land_stones  the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
+               its right half what lies on a road, red, 32 px blocks; under them, on the same sheet (a browser's shader
+               reads eight pictures at most),
+  the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
-               green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is.
+               green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is;
+  the inks     and last a row a country of the land (LANDS), a column a tone: kit.py's own colours, so no shader names one.
 Nothing in a block touches its border, so the shader deals them by a hash, mirrored or not, and no field repeats.
 """
 from kit import *
@@ -383,7 +384,8 @@ def inks():
 def make(folder=WORLD):
     os.makedirs(folder, exist_ok=True)
     marks = np.hstack([np.dstack([tufts(), cracks(), combed()]), np.dstack([pebbles(), np.zeros((N, N, 2), int)])]) * CODE
-    for name, a in (('inks', inks()), ('shapes', shapes()), ('grain', grain()), ('marks', marks.astype(np.uint8)), ('stones', stones())):
+    sheet = np.vstack([marks.astype(np.uint8), stones(), np.pad(inks(), ((0, 0), (0, 2 * N - 8), (0, 0)))])
+    for name, a in (('shapes', shapes()), ('grain', grain()), ('sheet', sheet)):
         Image.fromarray(a).save(os.path.join(folder, 'land_%s.png' % name))
 
 

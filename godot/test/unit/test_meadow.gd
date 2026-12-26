@@ -9,7 +9,7 @@ extends GutTest
 static func _pushes(map_id: String, cells: Array) -> Array:
 	var map := MapData.load_by_id(map_id)
 	var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
-	var image := kept.meadow_map.get_image()
+	var image := kept.meadow_image
 	assert(image.get_size() == (map.size + Vector2i.ONE * 2 * kept._ring) * Meadow.FINE)
 	return cells.map(func(cell: Vector2i) -> Array:
 		var at := image.get_pixelv(Vector2i((Vector2(cell) + Vector2.ONE * (kept._ring + 0.5)) * Meadow.FINE))
@@ -45,6 +45,8 @@ func test_the_shader_reads_the_sheets_as_they_are_drawn() -> void:
 	var shader := FileAccess.get_file_as_string("res://shaders/meadow.gdshaderinc")
 	for sheet: String in Meadow.SHEETS:
 		assert_string_contains(shader, "uniform sampler2D %s" % sheet)
-	var rows := (load(Meadow.SHEETS["land_inks"]) as Texture2D).get_height()
+	var rows := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_height() - Meadow.INKS_ROW
+	assert_string_contains(shader, "const int STONES_ROW = %d;" % Meadow.STONES_ROW)
+	assert_string_contains(shader, "const int INKS_ROW = %d;" % Meadow.INKS_ROW)
 	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - Streets.LOOKS.size()))
 	assert_string_contains(shader, "const int SOIL_LOOK = %d;" % (Streets.LOOKS.find("soil") + 1))

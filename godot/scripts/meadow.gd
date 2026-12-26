@@ -52,12 +52,13 @@ const WANDER := 2.6
 
 ## The land's sheets, made by tools/hand/ground.py: the uniform each is.
 const SHEETS := {
-	"land_inks": "res://assets/world/land_inks.png",
+	"land_sheet": "res://assets/world/land_sheet.png",
 	"land_shapes": "res://assets/world/land_shapes.png",
 	"land_grain": "res://assets/world/land_grain.png",
-	"land_marks": "res://assets/world/land_marks.png",
-	"land_stones": "res://assets/world/land_stones.png",
 }
+## The rows of the sheet the stones and the inks begin at (the marks lead).
+const STONES_ROW := 256
+const INKS_ROW := 512
 
 
 ## A push's colour: red how much taller than a half, green how thick.

@@ -1,5 +1,5 @@
 // The rock that walls the maps, in the paintbox: from the rock's own mask
-// (KeptGround's `rock_map`, a cell a texel, from `rock_origin`, a map pixel),
+// (KeptGround's rock, `rock_plan`, a cell a texel, from `rock_origin`, a map pixel),
 // read smoothly, so a cliff bends off its cells' corners and a slow noise
 // wanders it, always inside the cells that stop the hero. It is seen from the
 // front: a crest of turf in the sun, hanging over a face of two beds of stone
@@ -14,7 +14,6 @@
 #include "res://shaders/paintbox.gdshaderinc"
 
 uniform bool rock_life = false;
-uniform sampler2D rock_map : filter_linear, repeat_disable;
 uniform vec2 rock_origin = vec2(0.0);
 uniform vec2 rock_pixels = vec2(1.0);
 
@@ -42,7 +41,7 @@ const vec3 CLIFF_NIGHT = vec3(0.92, 0.88, 0.72);
 const vec3 CLIFF_GRASS = vec3(0.5216, 0.651, 0.2627);
 
 float rock_read(vec2 p) {
-	return texture(rock_map, (p - rock_origin) / rock_pixels).r;
+	return plan_read(rock_plan, (p - rock_origin) / rock_pixels).r;
 }
 
 // Whether the tile drawn at `texel` of his padded sheet is one of Shade's

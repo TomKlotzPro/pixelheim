@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkqee8rfldav7"
-path="res://.godot/imported/land_stones.png-5a2b446881159fb56e5da8a743964db6.ctex"
+uid="uid://cgsxe4a5vjvn0"
+path="res://.godot/imported/land_sheet.png-f64db7239e24777a45edbefa3c9f7d44.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/land_stones.png"
-dest_files=["res://.godot/imported/land_stones.png-5a2b446881159fb56e5da8a743964db6.ctex"]
+source_file="res://assets/world/land_sheet.png"
+dest_files=["res://.godot/imported/land_sheet.png-f64db7239e24777a45edbefa3c9f7d44.ctex"]
 
 [params]
 

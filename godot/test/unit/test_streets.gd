@@ -188,13 +188,13 @@ func test_greyhold_and_the_frostgate_are_paved_at_any_age() -> void:
 ## its square of the sheet, its stones no wider than the shader looks for
 ## them, and each cell says its look, its wear and what lies in its joints.
 func test_the_stones_are_drawn_and_the_map_says_where_they_lie() -> void:
-	var sheet := (load(Meadow.SHEETS["land_stones"]) as Texture2D).get_image()
-	assert_eq(sheet.get_size(), Vector2i(4, 2) * 128)
+	var sheet := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_image()
+	assert_eq(sheet.get_size().x, 4 * 128)
 	for look in Streets.LOOKS.size():
 		var stones := 0
 		for y in 128:
 			for x in 128:
-				var texel := sheet.get_pixel(look % 4 * 128 + x, look / 4 * 128 + y)
+				var texel := sheet.get_pixel(look % 4 * 128 + x, Meadow.STONES_ROW + look / 4 * 128 + y)
 				assert(texel.r8 / 16 <= 7)
 				if texel.r8 >= 16:
 					stones += 1
@@ -203,13 +203,13 @@ func test_the_stones_are_drawn_and_the_map_says_where_they_lie() -> void:
 		assert_gt(stones, 1000, "%s has stones" % Streets.LOOKS[look])
 	var yard := {Vector2i(0, 0): "mossy", Vector2i(1, 0): "mossy", Vector2i(2, 0): "cobbles"}
 	var walked := {Vector2i(1, 0): true}
-	var map := Streets.laid(yard, Vector2i(4, 1), {Vector2i(2, 0): false}, walked, false).get_image()
+	var map := Streets.laid(yard, Vector2i(4, 1), {Vector2i(2, 0): false}, walked, false)
 	var look_of := func(look: String) -> int: return Streets.LOOKS.find(look) + 1
 	assert_eq([map.get_pixel(0, 0).r8, map.get_pixel(0, 0).g8, map.get_pixel(0, 0).b8], [look_of.call("mossy"), 0, 1], "grass in the flags' joints")
 	assert_eq(map.get_pixel(1, 0).b8, 0, "but where folk walk")
 	assert_eq([map.get_pixel(2, 0).r8, map.get_pixel(2, 0).g8, map.get_pixel(2, 0).b8], [look_of.call("cobbles"), 1, 0], "the street worn")
 	assert_eq(map.get_pixel(3, 0).r8, 0, "nothing laid past them")
-	var snowed := Streets.laid(yard, Vector2i(4, 1), {}, walked, true).get_image()
+	var snowed := Streets.laid(yard, Vector2i(4, 1), {}, walked, true)
 	assert_eq([snowed.get_pixel(1, 0).b8, snowed.get_pixel(3, 0).b8], [2, 2], "snow in every joint under the snow, and past them")
 
 
