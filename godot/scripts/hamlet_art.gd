@@ -3,7 +3,7 @@ class_name HamletArt
 ## The things the world is dressed in, by name (PIX-313): our own hand's
 ## (WorldArt's `things`: barrels, stalls, lamps, carts, washing...), and what
 ## has no picture there yet, drawn here in code in Shade's palette: coal and
-## ore, Saltmere's boat, nets, creels and fish rack, the Frostgate's sledges,
+## ore, the Frostgate's sledges,
 ## the Kings' Vault's black iron door, the wild packs' camps (PIX-554) and
 ## some of the townsfolk's wishes (PIX-642). Those are rows of characters,
 ## one a pixel, keyed in INKS; such a piece's foot is its bottom row, one of
@@ -30,9 +30,8 @@ const INKS := {
 	"C": Color("e0884a"), "z": Color("1d1b22"), "Z": Color("3b3944"), "a": Color("f8ac34"), "Y": Color("fbe08a"),
 	"q": Color("fff4c0"), "Q": Color("e8b84a"), "g": Color("4d587a"), "G": Color("5e769e"), "w": Color("596b7a"),
 	"W": Color("8ea6b8"), "m": Color("3e9e94"), "M": Color("8fd8c8"),
-	# The sea breaking (PIX-532): his white water (overworld tiles 598-601,
-	# his falls) and his sea foam (his sand shore's ring, 282-286).
-	"A": Color("9dfffe"), "J": Color("9feadd"),
+	# The sea breaking (PIX-532): white, and its foam, the paintbox's.
+	"A": Color("fffbec"), "J": Color("c6efd0"),
 	# Rolf's nightcap: the purples of the hood it is worn as.
 	"P": Color("8c4a86"), "O": Color("b671ab"), "V": Color("65325f"),
 }
@@ -43,16 +42,17 @@ const GLINT_FPS := 7.0
 ## Where on the open door the glints catch, in its pixels, in turn.
 const GLINT_AT := [Vector2i(8, 12), Vector2i(6, 11), Vector2i(10, 13)]
 ## A boat afloat rises and settles a pixel on the swell, this many times a
-## second; its frames have this much room either side for the ripples at
-## its waterline (this far up from its keel), and it rides this far down
-## in its cells.
+## second; its frames have this much room either side for the ripples along
+## its waterline (within so many rows of its picture's last), and it rides
+## this far down in its cells.
 const AFLOAT_FPS := 1.2
 const AFLOAT_PAD := 2
-const WATERLINE := 4
-const AFLOAT_SINK := 2
+const WATERLINE := 6
+const AFLOAT_SINK := 1
 ## Our own things that stand on more than a cell: how many across.
 const WIDE := {
 	"well": 2, "fountain": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
+	"boat": 3, "boat_sail": 3, "boat_pots": 3, "nets": 3, "fish_rack": 2, "creels": 2,
 	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2,
 }
@@ -115,71 +115,6 @@ const PIECES := {
 		"..o.o..o..o..o..",
 		"................",
 	],
-	## Lobster pots stacked on the sand: woven cages, a rope's eye on top.
-	"creels": [
-		"................",
-		"................",
-		"................",
-		"................",
-		".......oo.......",
-		"......o5co......",
-		".....oooooo.....",
-		"....o5o5o5oo....",
-		"....o4o4o43o....",
-		"....oooooooo....",
-		"..oooooooooooo..",
-		"..o5o5o5o5o5co..",
-		"..o4o4o4o4o43o..",
-		"..o4o4o4o4o43o..",
-		"..o3o3o3o3o32o..",
-		"..oooooooooooo..",
-	],
-	## Fish drying on a rack: two posts, a pole, four fish hung by the tail.
-	"fish_rack": [
-		"................",
-		"................",
-		".oo..........oo.",
-		".o5oooooooooo5o.",
-		".o4o4444444443o.",
-		".o4ooooooooooo4.",
-		".o4o.o..o..o.o4.",
-		".o4ojojojojo.o4.",
-		".o4ojhjojhjo.o4.",
-		".o4ohWhohWho.o4.",
-		".o4ohWhohWho.o4.",
-		".o4ohWhohWho.o4.",
-		".o4ohhhohhho.o4.",
-		".o4o.oho.oho.o4.",
-		".o4o..o...o..o4.",
-		".o3o.........o3.",
-		".o3o.........o3.",
-		".o3o.........o3.",
-		".o2o.........o2.",
-		".ooo.........ooo",
-	],
-	## Nets drying on a rack: three posts and a rail, the net sagging between
-	## them, its cork floats along the top.
-	"nets": [
-		"................................",
-		"................................",
-		".oo............oo............oo.",
-		".o5oooooooooooo5ooooooooooooo5o.",
-		".o4o4444444444o4o44444444444o4o.",
-		".o4ooroooorooo.4ooroooorooooo4o.",
-		".o4TtTtTtTtTtTo4TtTtTtTtTtTtTo4o",
-		".o4tTtTtTtTtTto4tTtTtTtTtTtTto4o",
-		".o4TtTtTtTtTtTo4TtTtTtTtTtTtTo4o",
-		".o4otTtTtTtTtoo4otTtTtTtTtTtoo4o",
-		".o4ooTtTtTtTo.o4.oTtTtTtTtTo.o4o",
-		".o4o.otTtTtoo.o4.ootTtTtTtoo.o4o",
-		".o4o..ooTtoo..o4..oooTtTtoo..o4o",
-		".o4o....oo....o4.....oooo....o4o",
-		".o3o..........o3o............o3o",
-		".o3o..........o3o............o3o",
-		".o3o..........o3o............o3o",
-		".o2o..........o2o............o2o",
-		".ooo..........ooo............ooo",
-	],
 	## A sledge at the Frostgate (PIX-400), bow to the east: a deck of planks
 	## on iron-shod runners curling up at the bow, snow on its back corner.
 	"sledge": [
@@ -218,26 +153,6 @@ const PIECES := {
 		"....oko.............oko..ohlo...",
 		".ollllllllllllllllllllllllo.....",
 		".oooooooooooooooooooooooooo.....",
-	],
-	## A rowing boat, bow to the east: its strakes, its thwarts, a pair of oars
-	## shipped along it. 32x16, its keel on the bottom rows.
-	"boat": [
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		".......oooooooooooooooooo.......",
-		"....ooo566666666666666665ooo....",
-		"..oo5662222222222222222222665oo.",
-		".o5621111o4o11111111o4o111112665",
-		"o5621111o445o1111111o45o1111126o",
-		"o4621111o4o11111111o4o111111264o",
-		".o45622222222222222222222226543o",
-		"..o3445555555555555555555544433o",
-		"...oo33444444444444444444433oo..",
-		".....oo2222222222222222222oo....",
-		".......ooooooooooooooooooo......",
-		"................................",
 	],
 	## The Kings' Vault's door (PIX-312): two leaves of black iron studded and
 	## banded, a ring on each, in a doorway cut in the rock, a carved step.
@@ -330,25 +245,6 @@ const PIECES := {
 		".olhjjjjjjjjhlo.",
 		"olhhllllllllhhlo",
 		"olhlhhhhhhhhlhlo",
-	],
-	## A net hung to dry on a fisher's wall, its corks along the top.
-	"wall_net": [
-		"................",
-		"..oo........oo..",
-		"..o4oooooooo4o..",
-		"...orTrTrTrTo...",
-		"...oTtTtTtTto...",
-		"...otTtTtTtTo...",
-		"...oTtTtTtTto...",
-		"....oTtTtTtTo...",
-		"....otTtTtTo....",
-		".....oTtTtTo....",
-		".....otTtTo.....",
-		"......oTtTo.....",
-		"......otTo......",
-		".......oo.......",
-		"................",
-		"................",
 	],
 	## A sealed letter lying flat, its back up: the flap's fold to a red wax
 	## seal (PIX-639: Shade's papers are curled hides, and Odile's letter in
@@ -595,6 +491,10 @@ static func rows_of(name: String) -> Array:
 
 ## Piece `name` drawn (a "." clear), as an image.
 static func picture(name: String) -> Image:
+	if ours(name):
+		var own := texture(name).get_image()
+		own.convert(Image.FORMAT_RGBA8)
+		return own
 	var rows := rows_of(name)
 	var image := Image.create(String(rows[0]).length(), rows.size(), false, Image.FORMAT_RGBA8)
 	for y in rows.size():
@@ -716,10 +616,10 @@ static func bunting(cells: int) -> Texture2D:
 
 ## Boat `name` afloat (Saltmere's at the jetty, PIX-313): two beats, riding
 ## a pixel higher then lower on the swell, the sea breaking along its
-## waterline (PIX-532): Shade's foam on every pixel of water by the hull
-## there, broken on the row under it, white at its bow and stern as it
-## settles (a spray over them) and drawn back as it rises, in whole pixels,
-## AFLOAT_PAD clear either side.
+## waterline (PIX-532): foam under the last of its hull in each column, in
+## broken runs that shift with the beat, white at its bow and stern as it
+## settles and drawn back as it rises, in whole pixels, AFLOAT_PAD clear
+## either side.
 static func afloat(name: String) -> SpriteFrames:
 	if not _afloat.has(name):
 		var frames := SpriteFrames.new()
@@ -731,30 +631,26 @@ static func afloat(name: String) -> SpriteFrames:
 		for beat in 2:
 			var image := Image.create(size.x + AFLOAT_PAD * 2, size.y + 1, false, Image.FORMAT_RGBA8)
 			image.blend_rect(hull, Rect2i(Vector2i.ZERO, size), Vector2i(AFLOAT_PAD, beat))
-			var placed := image.duplicate() as Image
-			var water := size.y - WATERLINE + beat
-			var width := image.get_width()
-			for row: int in [water, water + 1]:
-				for x in width:
-					if _drawn_at(placed, x, row) or (row == water + 1 and (x + beat) % 2 != 0):
-						continue
-					if _drawn_at(placed, x - 1, row) or _drawn_at(placed, x + 1, row) or _drawn_at(placed, x, row - 1):
-						image.set_pixel(x, row, foam)
-			for x: int in [1, width - 2]:
+			# The hull's last row in each column of its waterline, west to east.
+			var low: Array[Vector2i] = []
+			for x in image.get_width():
+				for y in range(image.get_height() - 2, image.get_height() - 2 - WATERLINE, -1):
+					if image.get_pixel(x, y).a > 0.0:
+						low.append(Vector2i(x, y))
+						break
+			for at in low:
+				if (at.x + beat * 3) % 7 < 5:
+					image.set_pixel(at.x, at.y + 1, foam)
+			for end: Array in [[low[0], -1], [low[-1], 1]]:
+				var at: Vector2i = end[0]
+				var out: Vector2i = Vector2i(end[1], 0)
+				image.set_pixelv(at + out, white if beat == 1 else foam)
 				if beat == 1:
-					image.set_pixel(x - 1 if x == 1 else x + 1, water, white)
-					image.set_pixel(x, water, white)
-					image.set_pixel(x, water - 1, white)
-				else:
-					image.set_pixel(x, water + 1, foam)
+					image.set_pixelv(at + out * 2 + Vector2i.DOWN, white)
+					image.set_pixelv(at + out + Vector2i.DOWN, white)
 			frames.add_frame("default", ImageTexture.create_from_image(image))
 		_afloat[name] = frames
 	return _afloat[name]
-
-
-## Whether `image` has a pixel drawn at (x, y); none off its edges.
-static func _drawn_at(image: Image, x: int, y: int) -> bool:
-	return x >= 0 and y >= 0 and x < image.get_width() and y < image.get_height() and image.get_pixel(x, y).a > 0.0
 
 
 ## The glint over the open Vault's gold: GLINT_BEATS beats, a small star

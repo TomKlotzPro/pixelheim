@@ -568,9 +568,8 @@ func field_foes() -> String:
 
 
 ## On a held place (Hamlet.HELD): who holds it, its houses, the banners
-## hung in its holder's colour, its pieces two tiles tall standing whole
-## (Hamlet.TOPS) and its paved cells worn:
-## turncoats:houses5,red2,tops4,worn35 (PIX-399).
+## hung in its holder's colour, its arms out (racks, harness and dummies) and
+## its paved cells worn: turncoats:houses5,red3,arms7,worn35 (PIX-399).
 func field_fort() -> String:
 	if world.map == null or world.view == null:
 		return ""
@@ -578,14 +577,13 @@ func field_fort() -> String:
 	if by == "":
 		return ""
 	var banners := {}
-	var tops := 0
+	var arms := 0
 	for piece: Dictionary in world.view.hamlet["pieces"]:
 		if piece.has("banner"):
 			banners[piece["banner"]] = int(banners.get(piece["banner"], 0)) + 1
-		if piece.has("top"):
-			tops += 1
-	var hung: Array = banners.keys().map(func(colour: String) -> String: return "%s%d" % [colour, banners[colour] / 2])
-	return "%s:houses%d,%stops%d,worn%d" % [by, PunyTown.houses(world.map.grid).size(), "".join(hung.map(func(each: String) -> String: return each + ",")), tops, world.view.worn_paving.size()]
+		arms += int(String(piece.get("art", "")).get_slice("_", 0) in ["rack", "armour", "dummy"])
+	var hung: Array = banners.keys().map(func(colour: String) -> String: return "%s%d" % [colour, banners[colour]])
+	return "%s:houses%d,%sarms%d,worn%d" % [by, PunyTown.houses(world.map.grid).size(), "".join(hung.map(func(each: String) -> String: return each + ",")), arms, world.view.worn_paving.size()]
 
 
 func field_fought() -> String:

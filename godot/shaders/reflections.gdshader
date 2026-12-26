@@ -56,9 +56,9 @@ const float STEP_FADE = 10.0;
 
 // A pier's piles (Jetty.PILE_AT + PILE_SIZE.y: the first row of water under
 // one, in its cell beside the deck; PILE_SIZE.x wide) and the legs under its
-// end (a "jetty_leg"'s rows), and how far down the water mirrors them.
+// end (Jetty.LEG_AT), and how far down the water mirrors them.
 const float PILE_FOOT = 12.0;
-const float PILE_WIDE = 4.0;
+const float PILE_WIDE = 6.0;
 const float LEG_FOOT = 5.0;
 const float PILE_REACH = 6.0;
 const float PILE_STRENGTH = 0.5;

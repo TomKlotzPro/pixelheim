@@ -125,13 +125,18 @@ static var _sheet: PunySheet
 static func sheet() -> PunySheet:
 	if _sheet == null:
 		_sheet = PunySheet.new(SHEET, TSX, COLUMNS)
+		_sheet.own = DECKS
 		_prepare(_sheet)
 	return _sheet
 
 
-## Bridges' and docks' planks (object_at), and the village far off's well,
-## debris and roofs as icons (Skyline): tiles laid on the objects' layer.
-const OBJECTS := [821, 876, 875, 877, 848, 847, 820, 874]
+## Bridges' and docks' planks, drawn by our own hand (tools/hand/things_harbour.py):
+## a cell a picture, a row a layout of boards (the ways down, then the ways
+## across), a column a side of the deck and a part of its length (`deck`).
+const DECKS := preload("res://assets/world/decks.png")
+const DECK_ROWS := 8
+## The layouts a deck's cells take one after the other, never one twice.
+const BOARDS := [0, 2, 1, 3, 1, 0, 3, 2, 0, 3]
 
 
 ## Makes every tile the ground, the crowns and what stands on them may draw
@@ -155,7 +160,9 @@ static func made_ahead(puny: PunySheet) -> Dictionary:
 		for key: String in puny.corners[wangset]:
 			for id: int in puny.corners[wangset][key]:
 				ids[id] = true
-	var more: Array = OBJECTS + [CAVE_MOUTH, TOWER, TOWER_ACROSS, WALL_ACROSS, WALL_DOWN, GATE, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED, Skyline.WELL]
+	for at in DECK_ROWS * PunySheet.OWN_COLUMNS:
+		ids[PunySheet.OWN + at] = true
+	var more: Array = [CAVE_MOUTH, TOWER, TOWER_ACROSS, WALL_ACROSS, WALL_DOWN, GATE, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED, Skyline.WELL]
 	more.append_array(Skyline.DEBRIS)
 	for id: int in more:
 		ids[id] = true
@@ -961,27 +968,34 @@ static func _run(grid: Dictionary, cell: Vector2i, step: Vector2i, tiles: Array)
 	return count
 
 
-## Puny objects standing on our cells, -1 where none: bridges and docks as
-## planks the way they span (span_axis: a single plank, or the ends and
-## middles of a run) and cave mouths, every one a way on to somewhere: the
+## What stands on our cells, -1 where nothing does: bridges and docks as
+## planks the way they span (`deck`) and cave mouths, every one a way on to somewhere: the
 ## dark mouth in the rock, bare (CAVE_MOUTH).
 static func object_at(grid: Dictionary, cell: Vector2i) -> int:
 	match grid.get(cell, ""):
 		"bridge", "dock":
-			if span_axis(grid, cell) == Vector2i.RIGHT:
-				var west := _run(grid, cell, Vector2i.LEFT, SPANS) > 0
-				var east := _run(grid, cell, Vector2i.RIGHT, SPANS) > 0
-				if not west and not east:
-					return 821
-				return 876 if west and east else (875 if east else 877)
-			var north := _run(grid, cell, Vector2i.UP, SPANS) > 0
-			var south := _run(grid, cell, Vector2i.DOWN, SPANS) > 0
-			if not north and not south:
-				return 848
-			return 847 if north and south else (820 if south else 874)
+			return PunySheet.OWN + deck(grid, cell)
 		"cave":
 			return CAVE_MOUTH
 	return -1
+
+
+## Which picture of DECKS a bridge's or a dock's `cell` is: its boards by how
+## far along the way it lies, so the cells abreast share theirs; its column by
+## which of its sides and of its ends lie open.
+static func deck(grid: Dictionary, cell: Vector2i) -> int:
+	var along := span_axis(grid, cell)
+	var over := Vector2i(along.y, along.x)
+	var row: int = BOARDS[posmod(cell.x if along == Vector2i.RIGHT else cell.y, BOARDS.size())] + (DECK_ROWS / 2 if along == Vector2i.RIGHT else 0)
+	return row * PunySheet.OWN_COLUMNS + _in_run(grid, cell, over) * 4 + _in_run(grid, cell, along)
+
+
+## Where `cell` lies among the planks along `step`: 0 alone, 1 the first of
+## them, 2 between two, 3 the last.
+static func _in_run(grid: Dictionary, cell: Vector2i, step: Vector2i) -> int:
+	var before: bool = grid.get(cell - step, "") in SPANS
+	var after: bool = grid.get(cell + step, "") in SPANS
+	return 2 if before and after else (1 if after else (3 if before else 0))
 
 
 ## Which way the planks of a bridge or dock run through `cell`:
