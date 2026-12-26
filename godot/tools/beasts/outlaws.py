@@ -75,7 +75,7 @@ def tricorn(p, x, y, k=1., plume=False):
 
 def pirate():
     """Waiting to be paid. The box was the post's; he sits on the seal."""
-    p, L, V, K = Beast(), R('linen')[:5], R('cocoa'), R('skin')[1:] + ['4e2740']
+    p, L, V = Beast(), R('linen')[:5], R('cocoa')
     S, W, T = ['f0b984', 'd48f62', 'ad674e', '824646', '5a2f42'], ['cf6a50', 'a94343', '7a2f43', '4e2240'], R('timber')
     # the strongbox
     p.block([(56, 70), (62, 64), (106, 64), (110, 70), (110, 73), (56, 73)], T, 1, .2, 1, 1)
@@ -116,7 +116,7 @@ def pirate():
     # the near leg
     leg(p, (80, 65), (58, 66), (60, 97), CLOTH, R('boot'), 1.04)
     # the near arm, on his knee
-    a = sleeve(p, L, (84, 42, 7), (88, 55, 6.4), (80, 60, 5.4), folds=[(3, 1.8, (86, 40), (90, 50), (86, 60)), (3, 1.5, (80, 48), (84, 54), (80, 58)), (0, 1.5, (80, 40), (83, 48), (82, 54))])
+    sleeve(p, L, (84, 42, 7), (88, 55, 6.4), (80, 60, 5.4), folds=[(3, 1.8, (86, 40), (90, 50), (86, 60)), (3, 1.5, (80, 48), (84, 54), (80, 58)), (0, 1.5, (80, 40), (83, 48), (82, 54))])
     p.form(tube((80, 60, 4.6), (66, 59, 3.8)), S, cast=2)
     p.folds(set(p.px), S, (3, 1.3, (77, 62), (72, 62), (67, 61)))
     fist(p, 61, 59, S, .86, 60)
@@ -162,10 +162,10 @@ def pirate_gunner():
     for y in (46, 53, 60, 67):
         p.put({(73, y), (74, y)}, G[1])
         p.put({(74, y + 1)}, G[3])
-    b = p.form(brush([(64, 70), (78, 73), (94, 67)], 4.4, 4.8, 4.4), R('boot'), cast=2)
+    p.form(brush([(64, 70), (78, 73), (94, 67)], 4.4, 4.8, 4.4), R('boot'), cast=2)
     p.form(box(68, 69, 6, 6), G, cast=1)
     p.put(box(70, 71, 2, 2), INK)
-    h = p.form(fill([(84, 70), (91, 69), (97, 74), (99, 84, 1), (93, 82), (86, 77)]), R('ivory')[1:], cast=2)  # his powder
+    p.form(fill([(84, 70), (91, 69), (97, 74), (99, 84, 1), (93, 82), (86, 77)]), R('ivory')[1:], cast=2)  # his powder
     p.form(brush([(83, 69), (87, 73), (87, 78)], 3, 3.4, 3), G, cast=1)
     # his head, down on the stock
     p.form(tube((72, 41, 5), (69, 33, 5)), S[1:] + ['3a2036'], cast=1)
@@ -180,14 +180,14 @@ def pirate_gunner():
         p.folds(f, F, (3, 1.3, *a))
     tricorn(p, 66, 16, .96)
     # the gun
-    st = p.form(fill([(54, 41, 1), (66, 40), (76, 42), (86, 44, 1), (87, 55, 1), (77, 51), (66, 48), (54, 47, 1)]), W, rough=.2, flow=8, grit=(9, 1.6), cast=3)
+    p.form(fill([(54, 41, 1), (66, 40), (76, 42), (86, 44, 1), (87, 55, 1), (77, 51), (66, 48), (54, 47, 1)]), W, rough=.2, flow=8, grit=(9, 1.6), cast=3)
     for i, y in enumerate((39, 40, 41, 42, 43, 44, 45, 46)):
         p.put({(x, y) for x in range(24, 60)}, (I[1], I[0], I[1], I[2], I[2], I[3], I[4], I[4])[i])
     p.before({(x, y) for x in range(24, 60) for y in range(39, 47)}, None, 2)
     for x in (34, 47):
         p.put(box(x, 39, 3, 8), G[2])
         p.put(box(x, 39, 3, 2), G[0])
-    bl = p.form(fill([(30, 38, 1), (22, 36), (14, 31, 1), (13, 53, 1), (22, 49), (30, 47, 1)]), I, (.92, .7, .4, .1, -.2), cast=2)
+    p.form(fill([(30, 38, 1), (22, 36), (14, 31, 1), (13, 53, 1), (22, 49), (30, 47, 1)]), I, (.92, .7, .4, .1, -.2), cast=2)
     p.form(oval(14, 42, 3.6, 11), I[1:], cast=0)
     p.put(oval(13.6, 42, 2.4, 9), INK)
     p.put(brush([(15, 41.4), (9, 39.4)], 2, 2, 2), I[1])
@@ -204,7 +204,7 @@ def pirate_gunner():
 
 def pirate_captain():
     """Forty years at sea, and one leg of elm. The gull has never been wrong about the weather."""
-    p, G, I = Beast(), R('gilt'), R('stone')
+    p, G = Beast(), R('gilt')
     S = ['f2bf92', 'd89a70', 'b27058', '8a4e4c', '603444']
     D = COAT[1:] + ['26122a']
     # behind: the far skirt of his coat, a leg, and one of elm
@@ -247,17 +247,17 @@ def pirate_captain():
     fist(p, 70, 65, S, .8, 60)
     # his head, his beard
     p.form(tube((62, 36, 5), (61, 30, 5)), S[1:] + ['45273a'], cast=1)
-    m, at = face(p, 57, 24, S, .98, hair='e6dfe4', brow=1.3)
+    m, _ = face(p, 57, 24, S, .98, hair='e6dfe4', brow=1.3)
     B = ['fffaf0', 'e3dbe0', 'b9aebd', '877b98', '5f5277']
     d = p.form(fill([(64, 22), (67, 26), (67, 36), (63, 46), (56, 54, 1), (50, 48), (47, 39), (47.6, 32), (52, 30.6), (57, 32), (61, 28)]) | tufts([(66, 38), (57, 53), (48, 42)], 6, 5, 4, 20, 2), B, rough=.24, flow=84, grit=(9, 2), cast=3)
     p.folds(d, B, (3, 1.6, (60, 34), (58, 42), (56, 51)), (3, 1.5, (54, 35), (53, 42), (54, 48)), (0, 1.5, (50, 34), (50, 40), (53, 46)))
     p.form(brush([(47, 31.6), (52, 30), (59, 33)], 2, 4, 1.4), B[:4], cast=1)
     p.put(fill([(51, 34), (54, 33.6), (55, 35), (52, 35.4)]), B[4], d)
     p.form(oval(65, 24, 2.2, 3), S[1:], cast=1)
-    at = tricorn(p, 58, 15, 1.04)
-    s = p.stamp(53, 5, '.aaaa.\naaaaaa\nakaaka\naaaaab\n.akab.', {'a': 'efe6d6', 'k': INK, 'b': 'b3a59f'})
+    tricorn(p, 58, 15, 1.04)
+    p.stamp(53, 5, '.aaaa.\naaaaaa\nakaaka\naaaaab\n.akab.', {'a': 'efe6d6', 'k': INK, 'b': 'b3a59f'})
     # the gull
-    w = p.form(fill([(74, 33), (73, 26), (76, 20), (80, 16), (85, 17), (86, 22), (91, 27), (99, 31, 1), (90, 34), (81, 36)]), ['fffaf0', 'e3dbe0', 'b9aebd', '877b98'], cast=2)
+    p.form(fill([(74, 33), (73, 26), (76, 20), (80, 16), (85, 17), (86, 22), (91, 27), (99, 31, 1), (90, 34), (81, 36)]), ['fffaf0', 'e3dbe0', 'b9aebd', '877b98'], cast=2)
     q = p.form(fill([(81, 24), (88, 26), (100, 32, 1), (90, 33), (82, 31)]), ['a6a5b2', '7f7d98', '5a5678', '3b3656'], cast=1)
     p.form(fill([(84, 18), (92, 19.4), (92, 22, 1), (85, 21.6)]), ['f6c865', 'd9953f', '9c5f3c'], cast=1)
     p.put({(83, 19), (84, 19)}, INK)
@@ -290,7 +290,6 @@ PALE = ['f8f2f6', 'd9cfe0', 'b3a5c0', '87789c', '5d5077', '40365a']
 def turncoat():
     """He wore it the other way out last week: look at the pockets. His visor is up a finger, the better to be heard."""
     p, I, B = Beast(), R('stone')[1:], R('umber')
-    D = I[1:] + ['2e2a4a']
     # the sword, held back
     m = p.form(poly((90, 56), (94.6, 57), (107, 17), (105.6, 12), (101.6, 16)), R('stone')[:5], (.92, .7, .3, -.1), puff=.5, cast=0)
     p.line([(92.6, 55), (104, 16)], R('stone')[4], m)
@@ -338,7 +337,7 @@ def turncoat():
 
 def turncoat_bowman():
     """He gives the orders from behind, where the view is better."""
-    p, I, C, W = Beast(), R('stone')[1:], SEA, R('timber')
+    p, I, W = Beast(), R('stone')[1:], R('timber')
     M = ['8b8ca6', '6c6c8a', '4b4a6b', '35324f', '241f38']
     # the quiver
     for x, y, c in ((86, 13, 'cf6a50'), (92, 9, 'efe2c0'), (97, 14, 'a94343')):
@@ -417,7 +416,6 @@ def cutthroat():
         p.form(poly((x, y - 4), (x + 3, y - 3), (x + 2, y + 5), (x - 1, y + 4)), R('boot')[1:], cast=1)
         p.put({(x + 1, y - 5), (x + 2, y - 5)}, I[1])
     # the purse
-    st = brush([(23, 46), (21, 52), (22, 57)], 1.8, 1.8, 1.8)
     u = p.form(fill([(17, 58), (21, 56), (27, 56), (31, 59), (36, 68), (35, 77), (28, 81), (18, 81), (11, 76), (12, 67)]), ['7f93c4', '53669e', '38467c', '27305a', '1c1f40'], rough=.06, cast=1)
     p.folds(u, ['7f93c4', '53669e', '38467c', '27305a', '1c1f40'], (4, 1.6, (22, 59), (18, 66), (16, 74)), (4, 1.6, (26, 59), (27, 68), (27, 78)), (0, 1.5, (20, 60), (15, 67), (14, 73)))
     p.form(fill([(18, 57), (16, 51, 1), (21, 54), (24, 50, 1), (27, 54), (32, 51, 1), (30, 58)]), ['7f93c4', '53669e', '38467c', '27305a', '1c1f40'], cast=1)

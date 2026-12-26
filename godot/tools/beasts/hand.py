@@ -144,7 +144,7 @@ def wing(p, arm, tips, foot, skin, bone, w=3., sag=.24, tears=(), cast=3, hook=N
 def claws(p, tones, *ways):
     """Long fingers, a nail at the end of each."""
     for c in ways:
-        f = p.form(brush(c, 3.2, 2.8, 1.8), tones, cast=1)
+        p.form(brush(c, 3.2, 2.8, 1.8), tones, cast=1)
         p.put({(round(c[-1][0]), round(c[-1][1]))}, 'efe0bd')
 
 
