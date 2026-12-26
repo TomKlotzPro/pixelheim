@@ -98,13 +98,13 @@ STONE = Skin('stone', 0, (-.3, .06, .46, .86), over=chipped)
 MOSS = STONE.like(over=mossy())
 FISSURED = STONE.like(over=fissured)
 OTHER = STONE.like(ramp='soot', base=1, steps=(-.3, .06, .46, .86))
-HOLLOW = Skin('ink', 0, (.2,))
+HOLLOW = Skin('ink', 0, ())
 ROOT = Skin('hide', 0, (-.2, .2, .75), group='root')
 SPLIT = {8: 7, 9: 7, 10: 6, 11: 5}
 RING = ['.dd..', '.dd..', '.rrd.', 'r...d', 'r...d', '.rrd.']  # some horse was tied to it once
 RING_KEY = {'d': C('hide', 0), 'r': C('hide', 1)}
 FERN = ['..l..l', 'l.ml.m', '.mmdm.', '..dm..']
-GLINT = {0: ['kk'], 1: ['cC'], 2: ['CW', 'cC']}
+GLINT = {0: ['kkk'], 1: ['cCC', '.c.'], 2: ['CWW', 'cCC']}  # the near eye; the far one is narrower
 GLINT_KEY = {'k': INK, 'c': (C('ice', 1), C('ice', 2)), 'C': (C('ice', 2), C('ice', 3)), 'W': (C('ice', 4), C('ice', 5))}
 
 
@@ -131,8 +131,8 @@ def golem(clay, away, hip=(0, 0, 0), lean=0, roll=0, twist=0, feet=((0, 0), (0, 
                    ('shoulder' + side, shoulder, (7.6, 7.4, 7.2), 53 + n, .9, MOSS), ('elbow' + side, elbow, (4.6, 5.6, 4.6), 61 + n, .82, STONE if n else OTHER),
                    ('fist' + side, hand, (6.4, 7.4, 6.2), 71 + n, .92, FISSURED)]
         if n:  # what is left of the battlement
-            stones += [('merlon', shoulder.to(-.4, 9.6, -.6), (6.2, 3, 6.8), 81, .95, MOSS), ('coping', shoulder.to(.2, 15.4, 2.4), (5.2, 3.6, 4), 84, .97, MOSS), ('stump', shoulder.to(-1.4, 13.6, -4.4), (3, 1.8, 2.2), 85, .9, STONE)]
-    stones += [('jaw', head.to(-2.5, -4, 0), (6, 2.6, 6), 23, .88, OTHER), ('hollow', head.to(-1.5, 0, 0), (6.2, 4, 6.8), 24, .9, HOLLOW), ('brow', head.to(0, 4.6, 0), (7.4, 3.2, 8.4), 22, .9, MOSS)]
+            stones += [('merlon', shoulder.to(-.6, 9.2, -2.2), (6, 3, 5.4), 81, .95, MOSS), ('coping', shoulder.to(0, 15, -3.2), (5, 3.6, 3.8), 84, .97, MOSS), ('stump', shoulder.to(-1, 13, 1.8), (3, 1.6, 1.8), 85, .9, STONE)]
+    stones += [('jaw', head.to(-2.5, -4.6, 0), (6, 2.4, 6), 23, .88, OTHER), ('hollow', head.to(-1.2, .2, 0), (6.4, 4.8, 7), 24, .9, HOLLOW), ('brow', head.to(0, 5.4, 0), (7.6, 3.2, 8.6), 22, .9, MOSS)]
     for name, j, size, seed, cut, skin in stones:
         if heap:
             to, spin = HEAP[name]
@@ -140,8 +140,8 @@ def golem(clay, away, hip=(0, 0, 0), lean=0, roll=0, twist=0, feet=((0, 0), (0, 
             j = Joint(mix(j.at, to, k), j.r @ Joint().to(0, 0, 0, roll=spin * k, pitch=-spin * .4 * k).r)
         clay.rock(j, size, skin, seed, cut)
         if name == 'hollow' and not away:
-            for k in (1, -1):
-                clay.face(j(6, 0, 3 * k), GLINT[light], GLINT_KEY, near=3)
+            clay.face(j(6, -.4, 3), GLINT[light], GLINT_KEY, near=3)
+            clay.face(j(6, -.4, -3), [r[1:] for r in GLINT[light]], GLINT_KEY, near=3)
         if name == 'chest' and away:
             clay.face(j(-9.8, 2.5, 3.5), RING, RING_KEY)
         if name == 'coping':
