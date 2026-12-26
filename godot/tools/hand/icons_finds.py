@@ -454,9 +454,13 @@ wwkwwsssssww
 def old_steel(c):
     """Rust on all of it, but for one place where somebody with a file has been to see."""
     rag = poly(28, 28, [(1, 13), (4, 11), (9, 13), (16, 20), (17, 24), (14, 26), (11, 24), (8, 26), (5, 25), (3, 26), (1, 22)])
-    c.fill(rag, 'rust', np.where(XX + YY < 25, 3, 2)); c.fill(rag & ~move(rag, 1, 1), 'rust', 4); c.fill(rag & ~move(rag, -1, -1), 'rust', 1)
-    for x, y in ((3, 15), (8, 15), (6, 18), (11, 18), (3, 20), (9, 21), (14, 21), (6, 23)):  # its links show where the light goes over it
-        c.map(x, y, ['1..1', '1441', '.11.'], key(rust='.1..4' if x + y < 25 else '.1.4'))
+    fold = np.mod(XX - YY * .3 + 1, 7)
+    c.fill(rag, 'rust', np.select([fold < 1.2, fold < 4.6], [3, 2], 1))
+    c.fill(rag & ~move(rag, 1, 1), 'rust', 4); c.fill(rag & (XX + YY > 37), 'rust', 1)
+    for y, x0, link in ((20, 3, 'rust'), (23, 1, 'iron')):  # it falls in folds; at the hem one sees what it is made of, and that it is steel
+        for x in range(x0, 15, 4):
+            c.map(x, y, ['.oo.', 'o..r', 'o..r', '.rr.'], key(**{link: '..r.o'}))
+            c.rect(x + 1, y + 1, x + 2, y + 2, INK)
     for blade, mid, spots in (([(12, 5), (13, 3), (14, 4), (15, 1), (18, 2), (26, 10), (24, 12), (25, 14), (22, 14)], 11, ([(12, 5), (16, 3), (19, 8), (16, 9)], [(22, 9), (26, 10), (24, 12), (25, 14), (22, 14)])), ([(1, 1), (5, 2), (19, 16), (17, 17), (18, 19), (16, 18), (15, 20), (2, 6)], 0, ([(5, 3), (8, 5), (8, 8), (4, 8)], [(11, 14), (15, 13), (19, 16), (17, 17), (18, 19), (15, 20)]))):
         m, v = poly(28, 28, blade), XX - YY - mid
         c.fill(grow(m) & ~m & c.a, 'ink', 0)
@@ -470,11 +474,11 @@ def old_steel(c):
 
 
 def blackiron_ore(c):
-    ore(c, 28, 1, [(8, 1), (17, 0), (23, 6), (25, 15), (21, 23), (7, 24), (0, 17), (2, 7)], (13, 8), (11, 17))
+    ore(c, 28, 1, [(8, 0), (17, 0), (23, 6), (25, 15), (21, 24), (8, 24), (0, 17), (2, 7)], (13, 8), (11, 17))
     cut(c, 28, [(14, 9), (24, 7), (25, 11), (17, 14)], 'blackiron', 2)
     cut(c, 28, [(10, 24), (13, 18), (20, 21), (20, 24)], 'blackiron', 0)
     cut(c, 28, [(2, 17), (8, 15), (11, 19), (8, 23)], 'blackiron', 1)
-    cut(c, 28, [(10, 2), (17, 2), (14, 5)], 'slate', 4)
+    cut(c, 28, [(10, 1), (17, 1), (14, 4)], 'slate', 4)
     for dx, code in ((2, C('blackiron', 0)), (1, C('ember', 3)), (0, C('ember', 4))):
         for (x0, y0), (x1, y1) in (((15, 8), (12, 12)), ((12, 12), (14, 15)), ((14, 15), (10, 21))):
             c.line(x0 + dx, y0, x1 + dx, y1, code)
@@ -601,25 +605,22 @@ def medal_every_bounty(c):
 
 
 def medal_slayer(c):
-    """Under it hang a tooth, a claw and a talon, no two from the same family."""
+    """Under it hang a claw, a tooth and a talon, no two from the same family."""
     ribbon(c, ('robe', 2), ('robe', 1), ('oxblood', 4), ('oxblood', 3))
-    for x, y, way, ramp in ((7, 19, -1, 'pelt'), (19, 19, 1, 'copper'), (13.5, 21, 0, 'ivory')):
-        for j in range(7 if way else 6):
-            half = (2.2, 2.2, 1.8, 1.4, 1.1, .8, .5)[j]
-            at = x - way * (j * j) * .06
-            for i in range(int(round(at - half)), int(round(at + half)) + 1):
-                c.dot(i, y + j, C(ramp, 4 if i < at else 3 if i < at + half * .6 else 2))
-    coin(c, 13.5, 15, 7.6, 'iron', ('jet', 2))
-    c.map(8, 10, '''
+    c.map(6, 19, ['.443', '4443', '4432', '443.', '442.', '43..', '4...'], key(pelt='..234'))
+    c.map(17, 19, ['443.', '4433', '4432', '.443', '.432', '..43', '...3'], key(copper='..234'))
+    c.map(12, 20, ['4433', '4433', '4433', '.43.', '.43.', '.4..'], key(ivory='..234'))
+    f = coin(c, 13.5, 14.5, 7.6, 'iron', ('jet', 2))
+    c.map(8, 9, '''
 ...bb..bb...
 ...bb..bb...
 .b.bB..bB.b.
-bb.BB..BB.bb
+bb.B....B.bb
 bB...bb...bB
 .B.bbbbbb.B.
 ..bbbbbbbB..
 ..bbbbbbBB..
-...BB..BB...'''.split(), key(straw='..Bb'))
+...bBBBBB...'''.split(), key(straw='..Bb'))
 
 
 def medal_dressed(c):
@@ -682,7 +683,7 @@ def medal_letters(c):
     c.fill(seal, 'red', 2); c.fill(seal & ~move(seal, -1, -1), 'red', 1); c.fill(seal & ~move(seal, 1, 1), 'red', 3)
     c.map(12, 17, ['.33.', '3..1', '3..1', '.11.'], key(red='.1.3'))
     for i in range(5):
-        c.map(3 + i * 5 - (i > 2), 23, ['32', '21'], key(red='.123'))
+        c.map(3 + i * 5, 23, ['32', '21'], key(red='.123'))
 
 
 def medal_full_house(c):
@@ -763,13 +764,12 @@ def medal_reach_lit(c):
     peak = poly(28, 28, [(13, 9), (14, 9), (22, 21), (5, 21)]) & f
     c.fill(peak, 'slate', np.where(XX < 14 + (YY - 9) // 5, 3, 1))
     c.map(10, 9, ['...ww...', '..wwww..', '..wwwv..', '.wwwwvv.', 'www.wv.v', 'w....v..'], key(snow='..v.w'))
-    c.fill(f & (YY > 18), 'regal', 2); c.fill(f & (YY > 18) & (YY < 20) & (XX < 18), 'regal', 3)
-    c.fill(poly(28, 28, [(7, 19), (9, 19), (22, 24), (14, 26)]) & f, 'regal', 4)  # the road, and it goes a long way
-    c.map(6, 17, ['.o', 'oy'], key(flame='.oy'))
-    c.map(8, 17, ['.y.', 'oYo', '.o.'], key(flame='.oyY'))
-    c.map(11, 17, ['.y.', 'oYy', 'oyo'], key(flame='.oyY'))
-    c.map(14, 17, ['.yy.', 'oYYy', 'oYyy', '.oo.'], key(flame='.oyY'))
-    c.map(18, 17, ['.yyy.', 'yYWYo', 'yWYYo', 'oYYyo', '.ooo.'], key(flame='.oyYW'))
+    c.fill(f & (YY > 18), 'regal', 2)
+    c.fill(poly(28, 28, [(6, 19), (8, 19), (20, 23), (17, 25), (13, 26)]) & f, 'regal', 3)  # the road: it goes a long way
+    for x, y, foot in ((11, 19, 20), (15, 19, 21), (19, 19, 22)):
+        c.rect(x, y, x, foot, C('blackiron', 0))
+    c.dot(6, 18, C('flame', 2)); c.map(8, 17, ['y', 'o'], key(flame='.oy')); c.map(11, 17, ['Yy', 'yo'], key(flame='.oyY'))
+    c.map(14, 16, ['.y.', 'yYy', 'yyo'], key(flame='.oyY')); c.map(18, 15, ['.yy.', 'yWYy', 'yYYo', '.yo.'], key(flame='.oyYW'))
 
 
 def medal_keepsakes(c):
@@ -781,21 +781,22 @@ def medal_keepsakes(c):
     c.fill(m, 'char', 1)
     c.fill(m & ~move(m, 1, 1), 'char', 2); c.fill(m & ~move(m, -1, -1), 'char', 0)
     c.fill(r < 7, 'char', np.where(XX + YY < 30, 0, 1)); c.fill((r < 7) & (r > 6) & (XX + YY > 32), 'char', 3)
-    c.map(8, 10, '''
-...444433...
-..4......3..
-.4........3.
-.4........3.
-455555555443
-3kkkkkkkkkk2
-.4555444332.
-.4554444332.
-.1111111100.
-.4554444332.
-..45444332..
-..11111100..
-..45444322..
-...333322...'''.split(), key(silver='01234', iron='.....5', char='k'))
+    c.fill(r < 7, 'char', 1); c.fill((r < 7.4) & (r > 6.4), 'char', np.where(XX + YY < 30, 0, 3))
+    c.map(9, 10, '''
+...3322...
+..3....2..
+.3......1.
+.3......1.
+3444433322
+4001111102
+3444433322
+.34433322.
+.34433321.
+.22221110.
+.34433321.
+..344332..
+..222110..
+..344331..'''.split(), key(silver='01234'))
     for x, y in ((5, 14), (21, 21), (12, 25), (20, 11)):
         c.map(x, y, ['e.', 'fe'], key(ember='....e', flame='.f'))
 
