@@ -44,7 +44,7 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 			# A villager (PIX-405: Maren) comes dressed as they are in the world.
 			var dressed := step.has("villager") or step.has("worn")
 			if step.has("villager"):
-				assert_true(PunyArt.drawn(step["villager"]), "%s: %s is a villager" % [scene_id, step["villager"]])
+				assert_true(Figures.drawn(step["villager"]), "%s: %s is a villager" % [scene_id, step["villager"]])
 			for field: String in [] if dressed else needs.get(step["kind"], []):
 				assert_true(step.has(field), "%s: a %s step needs %s" % [scene_id, step["kind"], field])
 			if step["kind"] == "actor":

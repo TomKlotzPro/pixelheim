@@ -47,10 +47,9 @@ func test_every_skill_plays_strips_of_ours() -> void:
 
 
 func test_the_weapons_and_the_blows_have_theirs() -> void:
-	var fx := ItemIcons.skill_fx()
 	for weapon: String in ["bow", "staff"]:
-		_assert_strip(fx["swings"][weapon], true, weapon)
-	_assert_strip(fx["impact"], false, "impact")
+		_assert_strip(ItemIcons.shot(weapon), true, weapon)
+	_assert_strip(ItemIcons.impact(), false, "impact")
 
 
 ## A skill that reaches from afar is seen crossing the gap (PIX-410): it
@@ -71,13 +70,13 @@ func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
 ## What flies goes round without an end, what lands goes out: none does both.
 func test_no_strip_both_flies_and_lands() -> void:
 	var flown: Array[String] = []
-	var landed: Array[String] = [String(ItemIcons.skill_fx()["impact"])]
+	var landed: Array[String] = [ItemIcons.impact()]
 	for skill: Dictionary in _catalogue():
 		var look := ItemIcons.skill_look(skill["name"])
 		if look["fly"] != "":
 			flown.append(look["fly"])
 		landed.append_array([look["hit"], look["self"]])
-	flown.append_array(ItemIcons.skill_fx()["swings"].values())
+	flown.append_array([ItemIcons.shot("bow"), ItemIcons.shot("staff")])
 	for strip in flown:
 		assert_false(strip in landed, "%s both flies and lands" % strip)
 

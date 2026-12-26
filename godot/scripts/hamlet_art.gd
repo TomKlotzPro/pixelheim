@@ -1,38 +1,16 @@
 class_name HamletArt
 ## areas: town travel field +blackiron* +saltmere* +greyhold* +frostgate* +mountain_road*
-## The things the world is dressed in, by name (PIX-313): our own hand's
-## (WorldArt's `things`: barrels, stalls, lamps, carts, washing...), and what
-## has no picture there yet, drawn here in code in Shade's palette: two things
-## of the pack, a sealed letter and Rolf's nightcap. Those are rows of characters,
-## one a pixel, keyed in INKS; such a piece's foot is its bottom row, one of
-## ours stands on its own (`corner`).
+## The things the world is dressed in, by name (PIX-313): barrels, stalls,
+## lamps, carts, washing... each a picture of our own hand's (WorldArt's
+## `things`), standing on its foot (`corner`).
 
 const TILE := 16
-## Shade's palette, a character a colour: o his outline; woods dark to
-## light (1-6); irons and greys (k i l h j); snow (y s S); a net's tarred
-## twine (t T); cork and cloth (r R e, u U, b B); the dark of a doorway
-## (n N); leaves (f F v) and carrots (c C); coal (z Z); flame and gold
-## (a Y q Q); slate (g G) and water (w W); sea glass (m M, PIX-324: the
-## coast's shallows' greens); and, sampled off the Medieval Age's own sacks,
-## baskets and cloth (PIX-524), burlap (x X d D), wicker (E H K) and a red's
-## highlight (p), so a store or an awning takes four tones as his do.
-const INKS := {
-	"x": Color("574442"), "X": Color("766855"), "d": Color("968662"), "D": Color("ada56f"),
-	"E": Color("6e5139"), "H": Color("96793f"), "K": Color("c5ab63"), "p": Color("e55e4d"),
-	"o": Color("2e2036"), "1": Color("4a3132"), "2": Color("644227"), "3": Color("79542d"), "4": Color("a1753f"),
-	"5": Color("c18f4f"), "6": Color("d6a555"), "k": Color("2d2d2d"), "i": Color("484849"), "l": Color("6f6f70"),
-	"h": Color("9a9b9e"), "j": Color("b5b7bb"), "y": Color("ffffff"), "s": Color("d7e3ec"), "S": Color("a9bfd0"),
-	"t": Color("1f3d46"), "T": Color("3a6466"), "r": Color("d5773b"), "R": Color("c0463b"), "e": Color("8f2d2d"),
-	"u": Color("4f6d96"), "U": Color("7d9bc4"), "n": Color("141318"), "N": Color("26252b"), "b": Color("b3aa8f"),
-	"B": Color("e8e2cc"), "f": Color("2f5a3a"), "F": Color("4c8a4e"), "v": Color("7bb35a"), "c": Color("8a4a32"),
-	"C": Color("e0884a"), "z": Color("1d1b22"), "Z": Color("3b3944"), "a": Color("f8ac34"), "Y": Color("fbe08a"),
-	"q": Color("fff4c0"), "Q": Color("e8b84a"), "g": Color("4d587a"), "G": Color("5e769e"), "w": Color("596b7a"),
-	"W": Color("8ea6b8"), "m": Color("3e9e94"), "M": Color("8fd8c8"),
-	# The sea breaking (PIX-532): white, and its foam, the paintbox's.
-	"A": Color("fffbec"), "J": Color("c6efd0"),
-	# Rolf's nightcap: the purples of the hood it is worn as.
-	"P": Color("8c4a86"), "O": Color("b671ab"), "V": Color("65325f"),
-}
+## The sea breaking round a hull (PIX-532): its foam, and white.
+const FOAM := Color("c6efd0")
+const WHITE := Color("fffbec")
+## A glint on gold: its heart and its rays.
+const GLINT := Color("fff4c0")
+const GLINT_RAY := Color("fbe08a")
 ## A glint's beats over the Vault's gold once its door stands open: most
 ## beats dark, then a star that opens and closes.
 const GLINT_BEATS := 14
@@ -55,52 +33,6 @@ const WIDE := {
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2, "long_table": 3,
 }
 
-const PIECES := {
-	## A sealed letter lying flat, its back up: the flap's fold to a red wax
-	## seal (PIX-639: Shade's papers are curled hides, and Odile's letter in
-	## the oak read as a tan sack). ItemIcons' "drawn@letter". 16x16.
-	"sealed_letter": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"..oooooooooooo..",
-		"..obBBBBBBBBbo..",
-		"..oBbBBBBBBbBo..",
-		"..oBBbBBBBbBBo..",
-		"..oBBBbRRbBBBo..",
-		"..oBBBBReBBBBo..",
-		"..oBBBbBBbBBBo..",
-		"..oBBbBBBBbBBo..",
-		"..obbbbbbbbbbo..",
-		"..oooooooooooo..",
-		"................",
-		"................",
-	],
-	## Rolf's nightcap in the pack, its bobble hanging (no icon of Shade's is
-	## one). ItemIcons' "drawn@nightcap". 16x16.
-	"nightcap": [
-		"................",
-		".....ooooo......",
-		"...ooPPPPPoo....",
-		"..oPOOPPPPPPo...",
-		"..oPOPPPPPPVPo..",
-		".oPOOPPPPPVooPo.",
-		".oPOPPPPPPVo.oPo",
-		".oPPPPPPPVVo.oPo",
-		"oPPPPPPPPVVo.oVo",
-		"oPPPPPPPVVVo.oVo",
-		"ooooooooooooooo.",
-		"oyyBBBBBBBbooyBo",
-		"oyBBBBBBBBboyBBo",
-		"oBBBBBBBBBboBBbo",
-		".oooooooooo.obbo",
-		".............oo.",
-	],
-}
-
-
-static var _textures := {}
 static var _afloat := {}
 static var _glint: SpriteFrames
 
@@ -120,42 +52,20 @@ static func ours(name: String) -> bool:
 	return WorldArt.has(family(name), name)
 
 
-## Piece `name`'s rows, for one that isn't in `things` yet.
-static func rows_of(name: String) -> Array:
-	return PIECES[name]
-
-
-## Piece `name` drawn (a "." clear), as an image.
+## Piece `name` drawn, as an image.
 static func picture(name: String) -> Image:
-	if ours(name):
-		var own := texture(name).get_image()
-		own.convert(Image.FORMAT_RGBA8)
-		return own
-	var rows := rows_of(name)
-	var image := Image.create(String(rows[0]).length(), rows.size(), false, Image.FORMAT_RGBA8)
-	for y in rows.size():
-		var row := String(rows[y])
-		for x in row.length():
-			if row[x] != ".":
-				image.set_pixel(x, y, INKS[row[x]])
-	return image
+	var own := texture(name).get_image()
+	own.convert(Image.FORMAT_RGBA8)
+	return own
 
 
-## Piece `name` as a texture, drawn once a session.
 static func texture(name: String) -> Texture2D:
-	if ours(name):
-		return WorldArt.texture(family(name), name)
-	if not _textures.has(name):
-		_textures[name] = ImageTexture.create_from_image(picture(name))
-	return _textures[name]
+	return WorldArt.texture(family(name), name)
 
 
 ## How big piece `name` is, in pixels.
 static func size(name: String) -> Vector2i:
-	if ours(name):
-		return WorldArt.size(family(name), name)
-	var rows := rows_of(name)
-	return Vector2i(String(rows[0]).length(), rows.size())
+	return WorldArt.size(family(name), name)
 
 
 ## The piece `name` is another picture of: the same under last night's snow
@@ -166,69 +76,31 @@ static func plain(name: String) -> String:
 
 ## How many cells across piece `name` stands: a tent (TentArt), two.
 static func cells_wide(name: String) -> int:
-	if ours(name):
-		return WIDE.get(plain(name), 1)
-	return ceili(size(name).x / float(TILE)) if TentArt.about(name).is_empty() else 2
+	return WIDE.get(plain(name), 1) if TentArt.about(name).is_empty() else 2
 
 
 ## Where the top left of piece `name`'s picture goes, from the top left of
-## its (left) cell: one of ours on its foot, in the middle of the cells it
-## stands on; one in rows on its bottom row.
+## its (left) cell: on its foot, in the middle of the cells it stands on.
 static func corner(name: String) -> Vector2:
-	if ours(name):
-		return Vector2(cells_wide(name) * TILE / 2.0, TILE) - WorldArt.foot(family(name), name)
-	return Vector2(0, TILE - size(name).y)
+	return Vector2(cells_wide(name) * TILE / 2.0, TILE) - WorldArt.foot(family(name), name)
 
 
-static var _inked := {}
-
-## Where piece `name` is drawn in its picture: the bounds of its inked
-## pixels (what casts its shadow, PIX-524), read off its rows, once.
+## Where piece `name` is drawn in its picture (what casts its shadow,
+## PIX-524): whole but for the clear pixel round it.
 static func inked(name: String) -> Rect2i:
-	if ours(name):
-		# Whole but for the clear pixel round it.
-		return Rect2i(Vector2i.ZERO, size(name)).grow(-1)
-	if not _inked.has(name):
-		var rows := rows_of(name)
-		var bounds := Rect2i()
-		for y in rows.size():
-			var row := String(rows[y])
-			for x in row.length():
-				if row[x] != ".":
-					bounds = Rect2i(x, y, 1, 1) if bounds.size == Vector2i.ZERO else bounds.merge(Rect2i(x, y, 1, 1))
-		_inked[name] = bounds
-	return _inked[name]
+	return Rect2i(Vector2i.ZERO, size(name)).grow(-1)
 
 
-## What burns in a lit piece at night (PIX-324: the stall's lantern): its flame's
-## pixels alone, a step brighter, drawn over it unshaded.
-const SHINE := {"a": "Y", "Y": "q", "q": "q", "m": "a", "M": "Y"}
-
-
+## What burns in a lit piece at night (PIX-324: the stall's lantern): its
+## flame's pixels alone, drawn over it unshaded.
 static func shine(name: String) -> Texture2D:
-	if ours(name):
-		return WorldArt.texture("things", name, 0, true)
-	var key := "shine:" + name
-	if not _textures.has(key):
-		var rows := rows_of(name)
-		var image := Image.create(String(rows[0]).length(), rows.size(), false, Image.FORMAT_RGBA8)
-		for y in rows.size():
-			var row := String(rows[y])
-			for x in row.length():
-				if SHINE.has(row[x]):
-					image.set_pixel(x, y, INKS[SHINE[row[x]]])
-		_textures[key] = ImageTexture.create_from_image(image)
-	return _textures[key]
+	return WorldArt.texture("things", name, 0, true)
 
 
-## Where a lit piece's light stands, in its pixels: the middle of what
-## burns in it.
+## Where a lit piece's light stands, in its pixels: the middle of its flame.
 static func shine_at(name: String) -> Vector2:
-	if ours(name):
-		var flame: Array = WorldArt.about("things", name)["flame"]
-		return Vector2(flame[0], flame[1])
-	var image := (shine(name) as ImageTexture).get_image()
-	return Rect2(image.get_used_rect()).get_center()
+	var flame: Array = WorldArt.about("things", name)["flame"]
+	return Vector2(flame[0], flame[1])
 
 
 ## Boat `name` afloat (Saltmere's at the jetty, PIX-313): two beats, riding
@@ -243,8 +115,6 @@ static func afloat(name: String) -> SpriteFrames:
 		frames.set_animation_speed("default", AFLOAT_FPS)
 		var hull := picture(name)
 		var size := hull.get_size()
-		var foam: Color = INKS["J"]
-		var white: Color = INKS["A"]
 		for beat in 2:
 			var image := Image.create(size.x + AFLOAT_PAD * 2, size.y + 1, false, Image.FORMAT_RGBA8)
 			image.blend_rect(hull, Rect2i(Vector2i.ZERO, size), Vector2i(AFLOAT_PAD, beat))
@@ -257,14 +127,14 @@ static func afloat(name: String) -> SpriteFrames:
 						break
 			for at in low:
 				if (at.x + beat * 3) % 7 < 5:
-					image.set_pixel(at.x, at.y + 1, foam)
+					image.set_pixel(at.x, at.y + 1, FOAM)
 			for end: Array in [[low[0], -1], [low[-1], 1]]:
 				var at: Vector2i = end[0]
 				var out: Vector2i = Vector2i(end[1], 0)
-				image.set_pixelv(at + out, white if beat == 1 else foam)
+				image.set_pixelv(at + out, WHITE if beat == 1 else FOAM)
 				if beat == 1:
-					image.set_pixelv(at + out * 2 + Vector2i.DOWN, white)
-					image.set_pixelv(at + out + Vector2i.DOWN, white)
+					image.set_pixelv(at + out * 2 + Vector2i.DOWN, WHITE)
+					image.set_pixelv(at + out + Vector2i.DOWN, WHITE)
 			frames.add_frame("default", ImageTexture.create_from_image(image))
 		_afloat[name] = frames
 	return _afloat[name]
@@ -286,6 +156,6 @@ static func glint() -> SpriteFrames:
 				for point: Vector2i in star[steps[lit] if lit >= 0 else 0]:
 					var at: Vector2i = spot + point
 					if Rect2i(0, 0, TILE, TILE).has_point(at):
-						image.set_pixel(at.x, at.y, INKS["q"] if point == Vector2i.ZERO else INKS["Y"])
+						image.set_pixel(at.x, at.y, GLINT if point == Vector2i.ZERO else GLINT_RAY)
 				_glint.add_frame("default", ImageTexture.create_from_image(image))
 	return _glint

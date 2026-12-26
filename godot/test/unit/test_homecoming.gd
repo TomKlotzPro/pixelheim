@@ -190,7 +190,7 @@ func test_the_city_is_the_age_after_the_night_of_bells() -> void:
 func test_morvax_has_a_face_of_his_own_beside_maren() -> void:
 	var morvax: Dictionary = Npcs.by_id(Homecoming.MORVAX, [])
 	var maren: Dictionary = Npcs.by_id("elder", [])
-	assert_ne(PunyArt.look_of(PunyArt.villager(morvax["sprite"])), PunyArt.look_of(PunyArt.villager(maren["sprite"])))
+	assert_ne(Figures.look_of(Figures.villager(morvax["sprite"])), Figures.look_of(Figures.villager(maren["sprite"])))
 
 
 # ---- After the credits ----------------------------------------------------------

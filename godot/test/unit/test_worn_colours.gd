@@ -42,7 +42,7 @@ func test_worn_gear_wears_its_icons_colour() -> void:
 ## isn't the plain clothes' or the bare head, or the tint of the rest.
 func _worn(item_id: String, slot: String) -> Array[Color]:
 	if slot not in ["head", "body"]:
-		return [PunyArt.tint_of(Catalog.item(item_id), Color.WHITE)]
+		return [Figures.tint_of(Catalog.item(item_id), Color.WHITE)]
 	var sheet := HeroArt._image("%s_%s" % [slot, item_id])
 	var plain := HeroArt._image("body_plain" if slot == "body" else "head_bare")
 	var out: Array[Color] = []

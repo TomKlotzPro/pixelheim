@@ -253,7 +253,7 @@ static func _lay_spans(grid: Dictionary, room: Rect2i, cols: Array[Vector2i], ro
 ## after it fitted round them. Returns the cells they stand on.
 static func _houses(town: MapData, room: Rect2i, cols: Array[Vector2i], rows: Array[Vector2i], out: Dictionary) -> Dictionary:
 	var taken := {}
-	var houses := PunyTown.houses(town.grid)
+	var houses := MapHouses.houses(town.grid)
 	houses.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (a["rect"] as Rect2i).get_area() > (b["rect"] as Rect2i).get_area())
 	for house: Dictionary in houses:
 		var want := _at_least_two(_shrink(house["rect"], room, cols, rows), room)

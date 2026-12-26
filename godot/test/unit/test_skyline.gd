@@ -91,7 +91,7 @@ func test_every_house_stands_inside_the_rampart_in_its_own_roof() -> void:
 		for other: Rect2i in stood:
 			assert_false(other.intersects(house["rect"]), "clear of its neighbour (%s)" % house["rect"])
 		stood[house["rect"]] = true
-	for house: Dictionary in PunyTown.houses(town.grid):
+	for house: Dictionary in MapHouses.houses(town.grid):
 		assert_has(village["roofs"].values(), house["kind"], "a roof of %s" % house["kind"])
 
 

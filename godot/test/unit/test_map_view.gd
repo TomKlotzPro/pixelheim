@@ -57,8 +57,8 @@ func test_a_pickup_lies_half_a_cell() -> void:
 	assert_eq(size, Vector2.ONE * MapView.TILE / 2.0, "half a cell")
 	var corner: Vector2 = root.position + item.position - size / 2.0
 	assert_eq(corner, corner.round(), "on the art's grid")
-	# The hero's head: the figure's top seven rows (PunyArt.HEADS' cut).
-	var figure := PunyArt.frames(PunyArt.plain("warrior")).get_frame_texture("idle_down", 0).get_image()
+	# The hero's head: the figure's top seven rows (Figures.HEADS' cut).
+	var figure := Figures.frames(Figures.plain("warrior")).get_frame_texture("idle_down", 0).get_image()
 	var used := figure.get_used_rect()
 	var head := figure.get_region(Rect2i(used.position, Vector2i(used.size.x, 7))).get_used_rect()
 	assert_lt(size.x, float(head.size.x), "narrower than the hero's head")
@@ -106,7 +106,7 @@ func test_packs_camp_beside_their_homes() -> void:
 					var kind: String = view.camps.get(cell + side, {}).get("kind", "")
 					assert_false(kind in ["fire", "log"], "no %s by %s's foe at %s" % [kind, spawn["id"], cell])
 		var fires := 0
-		var houses := PunyTown.houses(map.grid)
+		var houses := MapHouses.houses(map.grid)
 		var rails: Array[Vector2i] = []
 		for working: Dictionary in AshLand.WORKINGS.get(map_id, []):
 			rails.append_array(AshLand.rail_cells(working["rails"] as Array))

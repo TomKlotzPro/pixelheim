@@ -20,7 +20,7 @@ static func rules() -> Dictionary:
 	return Bestiary.reach_rules()
 
 
-## The hero's swing with `attack` in hand, by the swing PunyArt draws
+## The hero's swing with `attack` in hand, by the swing Figures draws
 ## (sword, bow or staff): {cells, arc, shot}.
 static func swing(attack: String) -> Dictionary:
 	var swings: Dictionary = rules()["swings"]

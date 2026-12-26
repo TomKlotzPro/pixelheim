@@ -1,4 +1,4 @@
-class_name PunyProps
+class_name MapProps
 ## areas: town +town-age*
 ## What stands on the outdoor ground where a map says so (PIX-137): the
 ## roofed well, the square's fountain, the lamps, the shrines, barrels,
@@ -157,16 +157,3 @@ static func fence(cells: Array, cell: Vector2i) -> String:
 		if (cell + bit[0]) in cells:
 			mask |= bit[1]
 	return "fence_%d" % mask
-
-
-static var _textures := {}
-
-
-## One tile of the Medieval Age atlas as a texture (cached).
-static func texture(tile: int) -> AtlasTexture:
-	if not _textures.has(tile):
-		var region := AtlasTexture.new()
-		region.atlas = load(PunyTown.SHEET)
-		region.region = Rect2((tile % PunyTown.COLUMNS) * 16, (tile / PunyTown.COLUMNS) * 16, 16, 16)
-		_textures[tile] = region
-	return _textures[tile]

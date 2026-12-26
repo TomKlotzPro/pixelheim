@@ -260,7 +260,7 @@ func test_summary_says_what_the_hero_wears() -> void:
 	state.pack.equipped["body"] = armor["uid"]
 	slots.write(1, state.to_dict())
 	assert_eq(slots.summary(1)["worn"].get("body"), "iron_armor")
-	var spec := PunyArt.dressed(slots.summary(1)["roleId"], slots.summary(1)["worn"])
+	var spec := Figures.dressed(slots.summary(1)["roleId"], slots.summary(1)["worn"])
 	assert_eq(spec["worn"]["body"], "iron_armor", "drawn in the armour")
 
 

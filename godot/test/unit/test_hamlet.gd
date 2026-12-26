@@ -192,12 +192,12 @@ func test_barrels_and_crates_are_at_the_folk_s_scale() -> void:
 		for map_id: String in ["town", "overworld"] + MAPS:
 			for x in 6:
 				var art := Hamlet.store(map_id, kind, Vector2i(x, 0))
-				assert_true(HamletArt.ours(art) or HamletArt.PIECES.has(art), "%s's %s is drawn" % [map_id, kind])
+				assert_true(HamletArt.ours(art), "%s's %s is drawn" % [map_id, kind])
 				assert_lte(HamletArt.inked(art).size.y, 26, "%s's %s (%s) at the folk's scale" % [map_id, kind, art])
 				assert_eq(HamletArt.cells_wide(art), 1, "%s on its one cell" % art)
 				# PIX-515: a hero stopped at the top of its cell is drawn with
 				# their feet 3 px down it; the store's picture reaches them.
-				var top := HamletArt.corner(art).y + HamletArt.inked(art).position.y - PunyProps.STORE_RISE
+				var top := HamletArt.corner(art).y + HamletArt.inked(art).position.y - MapProps.STORE_RISE
 				assert_lte(top, 3.0, "%s's %s (%s) is drawn beside a hero it stops" % [map_id, kind, art])
 	assert_eq(Hamlet.store("mountain_road", "barrel", Vector2i.ZERO), "barrel_open", "the smith quenches in a tub")
 	assert_eq(Hamlet.store("mountain_road", "crate", Vector2i.ZERO), "crate")
@@ -214,17 +214,7 @@ func test_a_door_keeps_its_own_stores() -> void:
 	assert_gte(kept.size(), 2, "a crate shut and opened, a barrel: %s" % [kept.keys()])
 
 
-## Until our own hand draws them too: what still is rows of letters.
-func test_every_piece_is_drawn_on_the_grid_in_shade_s_inks() -> void:
-	for art: String in HamletArt.PIECES:
-		assert_false(HamletArt.ours(art), "%s: one picture for one piece" % art)
-		var rows: Array = HamletArt.PIECES[art]
-		var width := String(rows[0]).length()
-		assert_eq(width % HamletArt.TILE, 0, "%s: whole cells wide" % art)
-		for row: String in rows:
-			assert_eq(row.length(), width, "%s: every row as wide" % art)
-			for key in row:
-				assert_true(key == "." or HamletArt.INKS.has(key), "%s: %s is one of the inks" % [art, key])
+func test_what_moves_has_its_frames() -> void:
 	for name: String in BOATS:
 		assert_eq(HamletArt.afloat(name).get_frame_count("default"), 2, "%s rides the swell" % name)
 	assert_eq(HamletArt.glint().get_frame_count("default"), HamletArt.GLINT_BEATS * HamletArt.GLINT_AT.size())
@@ -257,7 +247,7 @@ func test_a_boat_breaks_the_sea_along_its_waterline() -> void:
 func _breaks_the_sea(name: String) -> void:
 	var frames := HamletArt.afloat(name)
 	var hull := HamletArt.picture(name)
-	var foams: Array[Color] = [HamletArt.INKS["A"], HamletArt.INKS["J"]]
+	var foams: Array[Color] = [HamletArt.WHITE, HamletArt.FOAM]
 	for beat in frames.get_frame_count("default"):
 		var image := frames.get_frame_texture("default", beat).get_image()
 		var whites := [0, 0]
@@ -273,7 +263,7 @@ func _breaks_the_sea(name: String) -> void:
 				assert_true(foams.any(func(one: Color) -> bool: return one.is_equal_approx(colour)), "%s, beat %d: %s at %s is the sea's foam" % [name, beat, colour.to_html(), Vector2i(x, y)])
 				assert_gte(y, image.get_height() - HamletArt.WATERLINE - 2, "%s, beat %d: at its waterline" % [name, beat])
 				foam += 1
-				if colour.is_equal_approx(HamletArt.INKS["A"]):
+				if colour.is_equal_approx(HamletArt.WHITE):
 					whites[0 if x < image.get_width() / 2 else 1] += 1
 		assert_gt(foam, image.get_width() / 3, "%s, beat %d: along its hull" % [name, beat])
 		if beat == 1:
@@ -312,7 +302,7 @@ func test_boats_ride_still_with_reduce_motion() -> void:
 ## reach the keep's door: a column stays open either side of the keep.
 func test_greyhold_fort_lived_in() -> void:
 	var map := MapData.load_by_id("greyhold")
-	var houses := PunyTown.houses(map.grid)
+	var houses := MapHouses.houses(map.grid)
 	assert_eq(houses.size(), 5, "the keep, the cottage, the barracks, the stable and the smithy")
 	for door: Vector2i in [Vector2i(30, 7), Vector2i(45, 7), Vector2i(40, 22)]:
 		assert_eq(map.tile_at(door), "door_shut", "%s shut: no room behind it" % door)

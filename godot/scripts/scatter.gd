@@ -25,7 +25,7 @@ const FIELDS := ["grass", "ash", "marsh"]
 ## The rock and the boulders, which the burnt rock keeps (PIX-308).
 const BOULDERS := ["rock_1", "rock_2", "rock_3", "rock_4", "boulder"]
 ## A solid one's foot, in pixels from its cell's top-left: it covers the
-## middle-bottom of the cell, as PunyProps' feet do.
+## middle-bottom of the cell, as MapProps' feet do.
 const FOOT := Rect2(3, 6, 10, 10)
 ## The stumps are six pixels wide in the middle of their cell: what stops
 ## the hero is their base, no wider than they are drawn (PIX-571: FOOT's ten

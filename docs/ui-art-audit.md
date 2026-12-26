@@ -284,7 +284,7 @@ This follows the paid-art pattern:
 - the art lives in the private `pixelheim-assets` repo;
 - `scripts/fetch-private-art.sh` installs it git-ignored;
 - a committed JSON names what goes where, with no art in it (like `icons.json`);
-- the code falls back to drawing when the art is absent or withheld (`cc0`, as `PunyTown.available()` does).
+- the code falls back to drawing when the art is absent or withheld (`cc0`, as `MapHouses.available()` does).
 
 1. **Prepare the art, once, into the private repo.** The kit can't be used raw. The licence forbids redistributing even modified art, so the prepared pieces live beside it in the private repo, under `retro-rpg/gegx/pixel-ui-kit/pixelheim/`. A committed tool (no art in it; GDScript run headless, since the Mac's Python has no imaging library) writes them. For each piece the manifest names, it:
    - erases the baked label: it fills the label box from a clean column of the same piece;
@@ -299,7 +299,7 @@ This follows the paid-art pattern:
    - `tab`, `tab_chosen`;
    - `bar_frame` (wood `bar_empty`).
 4. **`UiStyle` changes** (`scripts/ui_style.gd`):
-   - **New:** `static var withheld` and `static func _kit(piece) -> StyleBoxTexture`. It loads the manifest once and builds a `StyleBoxTexture` from the installed PNG **at scale 1** (not through `_texture`, which doubles), with the manifest's margins. It returns null when the file isn't installed or `withheld` is set. `HarnessBoot`'s `cc0` sets `withheld`, as it holds back `PunyTown`.
+   - **New:** `static var withheld` and `static func _kit(piece) -> StyleBoxTexture`. It loads the manifest once and builds a `StyleBoxTexture` from the installed PNG **at scale 1** (not through `_texture`, which doubles), with the manifest's margins. It returns null when the file isn't installed or `withheld` is set. `HarnessBoot`'s `cc0` sets `withheld`, as it holds back `MapHouses`.
    - **`box(fill, rim, padding)`** asks `_kit` first, by a small table from the (fill, rim, padding) pairs the 33 calls use to a piece:
      - `CARD` with padding 12 or more becomes `window`;
      - a `LAMP` rim on a 48–50 slot becomes `slot_focus`;

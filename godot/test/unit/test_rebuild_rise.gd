@@ -55,12 +55,12 @@ func test_all_a_project_changes_is_lifted_at_its_stop() -> void:
 		for cell: Vector2i in after.grid:
 			if after.grid[cell] != before.grid.get(cell) and not elsewhere.has(cell):
 				assert_true(_inside(footprint, cell), "%s changes %s inside its footprint" % [project_id, cell])
-		var stood := PunyTown.houses(before.grid)
-		for house: Dictionary in PunyTown.houses(after.grid):
+		var stood := MapHouses.houses(before.grid)
+		for house: Dictionary in MapHouses.houses(after.grid):
 			if house not in stood and not elsewhere.has(house["rect"].position):
 				assert_has(footprint, house["rect"], "%s's house at %s is lifted whole" % [project_id, house["door"]])
-		var props_after := _props(PunyProps.plan(after.grid))
-		var props_before := _props(PunyProps.plan(before.grid))
+		var props_after := _props(MapProps.plan(after.grid))
+		var props_before := _props(MapProps.plan(before.grid))
 		for cell: Vector2i in props_after:
 			if props_after[cell] != props_before.get(cell, "") and not elsewhere.has(cell):
 				assert_true(_inside(footprint, cell), "%s's prop at %s springs up" % [project_id, cell])

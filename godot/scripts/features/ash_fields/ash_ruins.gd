@@ -19,7 +19,7 @@ extends MapLayer
 ## waystation (Blackiron's, Greyhold's) so they half mend as a ring grows;
 ## every frame, cart and fence lies past the widest ring's reach and stays
 ## burnt (a piece laid on healed ground would mend as well: the char gone,
-## the wood weathered, a floor gone). The fence (PunyProps.fence, joined to
+## the wood weathered, a floor gone). The fence (MapProps.fence, joined to
 ## the posts beside it), its barrels, crates and cart are our own things
 ## (WorldArt) and the young tree the pack's; the sooty floor without a frame
 ## round it read as a bare grey rectangle in the ash. The dead trees and the
@@ -95,6 +95,7 @@ const EDGE := 6
 const GLINT_BEATS := [2, 2, 2, 2, 2, 2, 2, 3, 3, 3]
 const GLINT_FPS := 6.0
 const GLINT_AT := Vector2i(8, 9)
+const GLINT_WARM := Color("f8ac34")
 
 static var _floors := {}
 static var _glint: SpriteFrames
@@ -384,11 +385,11 @@ static func glint_frames() -> SpriteFrames:
 		for reach: int in GLINT_BEATS:
 			var image := Image.create(TILE, TILE, false, Image.FORMAT_RGBA8)
 			for corner: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
-				image.set_pixelv(GLINT_AT + corner, Color(HamletArt.INKS["a"], 0.5))
-			image.set_pixelv(GLINT_AT, HamletArt.INKS["q"])
+				image.set_pixelv(GLINT_AT + corner, Color(GLINT_WARM, 0.5))
+			image.set_pixelv(GLINT_AT, HamletArt.GLINT)
 			for way: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 				for step in range(1, reach + 1):
-					image.set_pixelv(GLINT_AT + way * step, HamletArt.INKS["Y"] if step < reach else Color(HamletArt.INKS["a"], 0.6))
+					image.set_pixelv(GLINT_AT + way * step, HamletArt.GLINT_RAY if step < reach else Color(GLINT_WARM, 0.6))
 			_glint.add_frame("default", ImageTexture.create_from_image(image))
 	return _glint
 

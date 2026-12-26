@@ -17,8 +17,6 @@ const MOTH_S := 0.15
 const CARD_MIDDLE := 317.0
 ## Words on a stamp's dark foot, and on the tab that is open.
 const LIT := Color("fff6df")
-## The icons the book draws itself: two of the game's are a smudge this big.
-const OWN_ICONS := {"bread": "shared/bread", "cheese_wheel": "shared/cheese"}
 
 ## The page's json (pack.json, shop.json), and its marks with Large reading
 ## text's own laid over them.
@@ -161,15 +159,6 @@ static func icon(picture: Texture2D, x: float, y: float) -> TextureRect:
 		node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		return node
 	return Book.drawn(picture, Vector2(x, y) - (size / 2.0).round())
-
-
-func icon_of(item_id: String) -> Texture2D:
-	return art(OWN_ICONS[item_id]) if OWN_ICONS.has(item_id) else ItemIcons.texture(item_id)
-
-
-## The same thing large, for the stamp of the chosen one.
-func large_of(item_id: String) -> Texture2D:
-	return art(OWN_ICONS[item_id]) if OWN_ICONS.has(item_id) else ItemIcons.large(item_id)
 
 
 ## `text` written on `on` as `mark` has it, `by` art pixels further: at the

@@ -64,7 +64,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 2. Its packs in `spawns`: a home on open ground. `hours` is `night` or `day` when it isn't always out, `sleeps` is `night` for a camp that goes to bed.
 3. Its picture, its tent if it camps, its plate in the bestiary and its face: `art.md`.
 4. Its voice in `voices` of `audio.json`.
-5. `gut.sh test_puny_art test_tricks test_codex_page test_combat_feel test_loot` says what is missing. Then fight it (below).
+5. `gut.sh test_figures test_tricks test_codex_page test_combat_feel test_loot` says what is missing. Then fight it (below).
 
 ## How a foe behaves
 

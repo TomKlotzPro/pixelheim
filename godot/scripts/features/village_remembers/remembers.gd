@@ -167,7 +167,7 @@ static func show_dragon(view: MapView, up: bool) -> void:
 	var dragon := dragon_of(view)
 	if dragon == null and up:
 		dragon = AnimatedSprite2D.new()
-		dragon.sprite_frames = PunyArt.frames(FREED)
+		dragon.sprite_frames = Figures.frames(FREED)
 		dragon.offset.y = -FigureArt.feet(FREED)
 		dragon.animation = "death_left"
 		dragon.frame = dragon.sprite_frames.get_frame_count(dragon.animation) - 1

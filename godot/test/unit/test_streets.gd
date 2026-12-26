@@ -122,7 +122,7 @@ func test_the_square_is_one_painted_floor() -> void:
 ## under a quarter of its basin): the picture's middle is the steps'.
 func test_the_fountain_sits_at_the_heart_of_the_rings() -> void:
 	var grid := MapData.load_tiered("town", ["fountain"], 1).grid
-	var fountain: Dictionary = PunyProps.plan(grid)["props"].filter(func(p: Dictionary) -> bool: return p["kind"] == "fountain")[0]
+	var fountain: Dictionary = MapProps.plan(grid)["props"].filter(func(p: Dictionary) -> bool: return p["kind"] == "fountain")[0]
 	var steps := Rect2(Vector2(fountain["cell"] * 16), Vector2(16, 16))
 	for covered: Vector2i in fountain["covers"]:
 		steps = steps.merge(Rect2(Vector2(covered * 16), Vector2(16, 16)))

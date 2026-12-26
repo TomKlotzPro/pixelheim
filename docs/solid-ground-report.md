@@ -78,7 +78,7 @@ graphify's Leiden clustering found 65 communities, and they come out the same on
 | 2 | Quests and story | 78 | Prologue, Quests, Story, MainQuest, Relics, ProgressionState, journal screen |
 | 3 | Saves and slots | 65 | SaveCodec, SaveSlots, Catalog, saves screen, `GameState.new_game/apply` |
 | 4 | Trade and crafting | 57 | Economy, GameState's shop, forge and craft funcs |
-| 5 | Characters and villagers | 55 | PunyArt, Npcs, npc.gd |
+| 5 | Characters and villagers | 55 | Figures, Npcs, npc.gd |
 | 6 | GameState core and settlement | 50 | the GameState node, SettlementState, `save_now`, `_pack_changed`, the inn, house buying |
 | 7 | World loop, camera and hits | 48 | world.gd's node, `_process`, camera, shake, floating words, reveal screen, the brains' strikes |
 | 8 | Map travel and staging | 42 | `_enter_map`, `enter_floor`, `_play_ending`, `_cell_center`, `_keep_hours`, map screen, Discovery, the harness |
@@ -108,7 +108,7 @@ graphify's Leiden clustering found 65 communities, and they come out the same on
 | 32 | Ledger screens | 16 | ledger_screen.gd, `UiStyle.purse` |
 | 33 | Controls | 15 | Controls |
 | 34 | Deeds and mastery | 15 | Deeds, Bestiary's damage and mastery formulas |
-| 35 | Town buildings | 15 | PunyTown |
+| 35 | Town buildings | 15 | MapHouses |
 | 36 | Screen base | 15 | Screen |
 | 37 | Phones | 15 | Touch, touch_controls.gd |
 | 38 | Character creation | 14 | create_screen.gd |
@@ -119,7 +119,7 @@ graphify's Leiden clustering found 65 communities, and they come out the same on
 | 43 | Keycaps | 13 | Keycap, `UiStyle.keycap` |
 | 44 | Settings | 13 | GameSettings, `GameState.boot`, volumes, `apply_video` |
 | 45 | Home and trophies | 12 | home screen, GameState's trophies |
-| 46 | Outdoor props | 12 | PunyProps |
+| 46 | Outdoor props | 12 | MapProps |
 | 47 | Packs | 12 | Packs, `world.can_notice` |
 | 48 | Dungeon tiles | 11 | PunyDungeon, `MapView._build_dungeon` |
 | 49 | Dialogue box | 11 | dialogue_box.gd |

@@ -1,4 +1,4 @@
-class_name PunyArt
+class_name Figures
 ## areas: combat town title
 ## Which sheet of our own hand draws whom (assets/world/, FigureArt), and what
 ## the game asks of a figure whoever it is: its frames, its walk, where its

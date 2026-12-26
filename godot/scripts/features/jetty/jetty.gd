@@ -49,7 +49,7 @@ const STAKE_AT := Vector2i(12, 12)
 const STAKE_ROPE := 7
 ## A rope's inks (HamletArt's): its pale hemp, and every third pixel its
 ## twist (his wood's tones were lost on a hull).
-const ROPE := ["B", "b"]
+const ROPE := [Color("e8e2cc"), Color("b3aa8f")]
 
 static var _shades := {}
 static var _ropes := {}
@@ -253,7 +253,7 @@ static func rope_texture(span: Vector2i) -> Texture2D:
 		for i in steps + 1:
 			var t := i / float(maxi(steps, 1))
 			var at := Vector2(from) + Vector2(span) * t + Vector2(0, sag * 4.0 * t * (1.0 - t))
-			image.set_pixelv(Vector2i(at.round()), HamletArt.INKS[ROPE[1] if i % 3 == 2 else ROPE[0]])
+			image.set_pixelv(Vector2i(at.round()), ROPE[1] if i % 3 == 2 else ROPE[0])
 		_ropes[span] = ImageTexture.create_from_image(image)
 	return _ropes[span]
 

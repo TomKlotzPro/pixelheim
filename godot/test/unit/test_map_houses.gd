@@ -1,5 +1,5 @@
 extends GutTest
-## PunyTown reads a map's houses off its cells.
+## MapHouses reads a map's houses off its cells.
 
 
 ## A grid from rows of letters: R roof, S slate, D door, . grass.
@@ -13,7 +13,7 @@ func _grid(rows: Array) -> Dictionary:
 
 
 func test_a_house_is_its_cluster_of_roof_with_its_door() -> void:
-	var houses := PunyTown.houses(_grid([
+	var houses := MapHouses.houses(_grid([
 		"RRRR.SSS",
 		"RRRR.SSS",
 		"RDRR.SSS",

@@ -39,7 +39,7 @@ func field_fort() -> String:
 			banners[piece["banner"]] = int(banners.get(piece["banner"], 0)) + 1
 		arms += int(String(piece.get("art", "")).get_slice("_", 0) in ["rack", "armour", "dummy"])
 	var hung: Array = banners.keys().map(func(colour: String) -> String: return "%s%d" % [colour, banners[colour]])
-	return "%s:houses%d,%sarms%d,worn%d" % [by, PunyTown.houses(world.map.grid).size(), "".join(hung.map(func(each: String) -> String: return each + ",")), arms, world.view.worn_paving.size()]
+	return "%s:houses%d,%sarms%d,worn%d" % [by, MapHouses.houses(world.map.grid).size(), "".join(hung.map(func(each: String) -> String: return each + ",")), arms, world.view.worn_paving.size()]
 
 
 ## A dressing's pieces counted by how each stands, in its name's order:
@@ -81,7 +81,7 @@ func field_homes() -> String:
 func field_houses() -> String:
 	if world.map == null or world.map.id != "town":
 		return ""
-	return "%d:%d" % [GameState.town_tier(), PunyTown.houses(world.map.grid).size()]
+	return "%d:%d" % [GameState.town_tier(), MapHouses.houses(world.map.grid).size()]
 
 
 func field_hub() -> String:

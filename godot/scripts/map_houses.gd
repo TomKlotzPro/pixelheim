@@ -1,15 +1,7 @@
-class_name PunyTown
+class_name MapHouses
 ## areas: town +town-age*
 ## The houses of a map, read off its cells (`houses`: a cluster of roof, its
-## doors and its signs on the bottom row; HouseArt stands a picture on each),
-## and where Shade's Puny World Medieval Age lies (PIX-133), which some icons
-## and props are still cut from.
-## The pack is paid and lives outside the public repository (assets/puny/
-## medieval/, fetched from the private pixelheim-assets repo by
-## scripts/fetch-private-art.sh); the game requires it (PaidArt).
-
-const SHEET := "res://assets/puny/medieval/punyworld-atlas.png"
-const COLUMNS := 220
+## doors and its signs on the bottom row; HouseArt stands a picture on each).
 
 
 ## The cells that make houses: roofs, and the doors and signs set in them.

@@ -186,7 +186,7 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 ## The relief's taps keep to a tile at RELIEF_PITCH 18 on a tile layer's
 ## sheet: a TileSet pads each 16 px tile with a copy of its edge.
 func test_the_tile_sheets_are_padded_as_the_relief_reads_them() -> void:
-	var sets: Array[TileSet] = [PunyTerrain.tileset(), GroundDetail.tileset(), PunyDungeon.sheet().tileset]
+	var sets: Array[TileSet] = [PunyTerrain.tileset(), GroundDetail.tileset()]
 	for tileset: TileSet in sets:
 		for i: int in tileset.get_source_count():
 			var source := tileset.get_source(tileset.get_source_id(i)) as TileSetAtlasSource

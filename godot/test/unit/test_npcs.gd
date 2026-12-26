@@ -115,7 +115,7 @@ func test_no_wanderer_paces_behind_a_prop() -> void:
 				maps.append(MapData.load_tiered("town", Town.projects_through(tier), 1))
 		for map in maps:
 			var over := {}
-			for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
+			for prop: Dictionary in MapProps.plan(map.grid)["props"]:
 				for offset in _hides(prop):
 					over[prop["cell"] + offset] = true
 			for offset in Npcs.offsets_for(npc, map):
@@ -148,7 +148,7 @@ func _hides(prop: Dictionary) -> Array[Vector2i]:
 
 func test_a_wells_roof_hides_who_stands_behind_it() -> void:
 	var by_kind := {}
-	for prop: Dictionary in PunyProps.plan({Vector2i(5, 5): "well", Vector2i(6, 5): "grass", Vector2i(9, 5): "lamp"})["props"]:
+	for prop: Dictionary in MapProps.plan({Vector2i(5, 5): "well", Vector2i(6, 5): "grass", Vector2i(9, 5): "lamp"})["props"]:
 		by_kind[prop["kind"]] = _hides(prop)
 	assert_has(by_kind["well"], Vector2i.UP)
 	assert_eq(by_kind["lamp"].size(), 0, "a post is thinner than anyone")
@@ -163,7 +163,7 @@ func test_every_villager_stands_on_walkable_ground_with_a_sprite() -> void:
 	for npc in everyone:
 		var map := MapData.load_by_id(npc["mapId"])
 		assert_true(map.is_walkable(Vector2i(npc["x"], npc["y"])), "%s stands in a wall" % npc["id"])
-		assert_true(PunyArt.drawn(npc["sprite"]), "%s has no Puny sheet" % npc["sprite"])
+		assert_true(Figures.drawn(npc["sprite"]), "%s has no Puny sheet" % npc["sprite"])
 		assert_gt(npc["lines"].size(), 0, "%s has nothing to say" % npc["id"])
 
 

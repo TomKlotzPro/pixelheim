@@ -2,7 +2,7 @@ class_name SkillFx
 extends Node2D
 ## areas: combat
 ## Each skill's own look and the weapons' (PIX-396), in strips of our own hand
-## (tools/hand/spells.py), as icons.json's skill_fx maps them: a skill plays its
+## (tools/hand/spells.py), as skill_look.json maps them: a skill plays its
 ## theme's - a bolt flying from the hero to each foe it strikes and what lands
 ## on it, or what rises round the hero for a heal - the bow looses an arrow,
 ## the staff a small bolt, and every landed blow plays a small impact. Drawn
@@ -59,14 +59,14 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> bool:
 	return shown
 
 
-## The weapon's own (skill_fx's swings: the bow's arrow, the staff's bolt)
+## The weapon's own (skill_look.json's swings: the bow's arrow, the staff's bolt)
 ## from the hero to `target` (or `end`, a miss) in `seconds`
 ## (PIX-410: a blow from afar is seen crossing the gap). False when the
 ## weapon has none, or with motion reduced.
 ## `strip` in place of the weapon's own (a chain's last bolt).
 func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds: float, strip := "") -> bool:
 	if strip == "":
-		strip = String(ItemIcons.skill_fx().get("swings", {}).get(weapon, ""))
+		strip = ItemIcons.shot(weapon)
 	_note(strip)
 	if strip == "" or GameState.settings.reduce_motion:
 		return false
@@ -78,7 +78,7 @@ func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds:
 func impact(who: Node2D, from: Vector2, alpha := IMPACT_ALPHA) -> void:
 	if impacts_held:
 		return
-	var strip := String(ItemIcons.skill_fx().get("impact", ""))
+	var strip := ItemIcons.impact()
 	_note(strip)
 	play(strip, who, Vector2.ZERO, alpha, who.global_position - from)
 

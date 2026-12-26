@@ -4,7 +4,7 @@ extends RefCounted
 ## How the hero is drawn: their sprite, what hangs on it (the lantern in
 ## their hand, the shadow under their feet, an ailment's icon over their
 ## head), the squash it springs back from, and the ghosts a roll leaves. The
-## sprite is Shade's Puny sheet for the hero's role (PunyArt): idle, walk,
+## sprite is Shade's Puny sheet for the hero's role (Figures): idle, walk,
 ## hurt and death in four directions, and the attack of the weapon in hand
 ## (sword, staff or bow; the role's own when bare-handed), which carries the
 ## weapon. The player and its other pieces say when; this builds the nodes as
@@ -54,8 +54,8 @@ func raise_figure() -> void:
 	hero.art = GameState.upkeep.hero_art()
 	var sprite := AnimatedSprite2D.new()
 	hero.sprite = sprite
-	sprite.sprite_frames = PunyArt.frames(hero.art)
-	sprite.position = Vector2(0, PunyArt.lift(hero.art))
+	sprite.sprite_frames = Figures.frames(hero.art)
+	sprite.position = Vector2(0, Figures.lift(hero.art))
 	# A clean white flash when struck, the outline kept.
 	sprite.material = Juice.fighter_material(Juice.HERO_KEEP)
 	hero.add_child(sprite)
@@ -101,8 +101,8 @@ func dress() -> void:
 	var sprite := hero.sprite
 	var playing := sprite.animation
 	var at := sprite.frame
-	sprite.sprite_frames = PunyArt.frames(hero.art)
-	sprite.play(playing if sprite.sprite_frames.has_animation(playing) else PunyArt.pick(sprite.sprite_frames, "idle", "down"))
+	sprite.sprite_frames = Figures.frames(hero.art)
+	sprite.play(playing if sprite.sprite_frames.has_animation(playing) else Figures.pick(sprite.sprite_frames, "idle", "down"))
 	sprite.frame = at
 	_lay_shadow()
 
@@ -111,7 +111,7 @@ func dress() -> void:
 func _lay_shadow() -> void:
 	if _shadow != null:
 		_shadow.free()
-	_shadow = EnemyDrawing.ground_shadow(hero.sprite, 1.0, PunyArt.lift(hero.art))
+	_shadow = EnemyDrawing.ground_shadow(hero.sprite, 1.0, Figures.lift(hero.art))
 	_shadow.visible = not hero.dead
 	hero.add_child(_shadow)
 	hero.move_child(_shadow, hero.sprite.get_index())
@@ -133,7 +133,7 @@ func play(anim: String, pace := 1.0) -> void:
 		way = hero.gait.shown
 	else:
 		hero.gait.face(way)
-	var name := PunyArt.pick(hero.sprite.sprite_frames, anim, way)
+	var name := Figures.pick(hero.sprite.sprite_frames, anim, way)
 	if hero.sprite.animation != name or not hero.sprite.is_playing():
 		hero.sprite.play(name, pace)
 
@@ -178,7 +178,7 @@ func _shape() -> void:
 	if hero.sprite == null:
 		return
 	hero.sprite.scale = squash
-	hero.sprite.position.y = PunyArt.lift(hero.art) + PunyArt.feet(hero.art) * (1.0 - squash.y)
+	hero.sprite.position.y = Figures.lift(hero.art) + Figures.feet(hero.art) * (1.0 - squash.y)
 
 
 ## The Tin Lantern at the hero's belt, where this frame has it

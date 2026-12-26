@@ -44,9 +44,9 @@ func _ready() -> void:
 	max_hp = int(def["hp"])
 	hp = max_hp
 	sprite = AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(BEAST)
-	sprite.position = Vector2(0, PunyArt.lift(BEAST))
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", "down"))
+	sprite.sprite_frames = Figures.frames(BEAST)
+	sprite.position = Vector2(0, Figures.lift(BEAST))
+	sprite.play(Figures.pick(sprite.sprite_frames, "idle", "down"))
 	add_child(EnemyDrawing.ground_shadow(sprite, 1.0, sprite.position.y))
 	# It stands taller than the hero who walks behind it: it opens round them.
 	var material := Juice.fighter_material()
@@ -113,7 +113,7 @@ func _physics_process(delta: float) -> void:
 ## Standing, facing down the pass.
 func _idle() -> void:
 	gait.halt()
-	var wanted := PunyArt.pick(sprite.sprite_frames, "idle", "down")
+	var wanted := Figures.pick(sprite.sprite_frames, "idle", "down")
 	if sprite.animation != wanted or not sprite.is_playing():
 		sprite.play(wanted)
 

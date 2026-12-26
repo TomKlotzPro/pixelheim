@@ -170,7 +170,7 @@ static func step(area: Array[Vector2i], cell: Vector2i, taken: Dictionary, dice:
 static func stand(sheet: String, way: String) -> AnimatedSprite2D:
 	var spec := {"sheet": "beasts/" + sheet, "family": FigureArt.FAMILY}
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(spec)
+	sprite.sprite_frames = Figures.frames(spec)
 	sprite.offset.y = -FigureArt.feet(spec)
 	sprite.material = Npc.rim_material()
 	sprite.play("idle_" + way)

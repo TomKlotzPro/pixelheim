@@ -5,30 +5,16 @@ extends MapLayer
 ## each of Choices' marks on the map, by its `look`, on its cell among the
 ## actors, and E at it says its line of the week on the plate. Bertil's oak
 ## with the little door in its roots (the woods' big round tree, its foot on
-## its cell, the door our own, drawn in code in Shade's palette as the
-## lookout's spyglass is), its stump with the axe
-## left in it once it's felled, this week's letter in the hollow of Odile's,
+## its cell), its stump with the axe left in it once it's felled, this week's
+## letter in the hollow of Odile's,
 ## a strongbox by Rook or the captain's take open on Saltmere's quay, and a
 ## notice on a post. A mark is drawn as the map is: an answer given on its
 ## own map shows the next time the hero comes there.
 
-## The little door in the oak's roots, a row a line (HamletArt.INKS): its
-## planks, a brass knocker, and the mat.
-const DOOR := [
-	".oooo.",
-	"o3443o",
-	"o34Q3o",
-	"o3443o",
-	"o3443o",
-	"oooooo",
-	"eReReR",
-]
+const DOOR := "oak_door"
 ## Looks that stand on their cell and block it; a letter lies at the roots
 ## of Odile's oak, walked over.
 const SOLID := ["oak", "stump", "chest", "chest_open", "notice"]
-
-static var _door: Texture2D
-
 
 ## Each mark's cell kept clear of the field's decor, and taken when what
 ## stands there is solid.
@@ -62,10 +48,10 @@ func _stand(view: MapView, mark: Dictionary) -> void:
 			WoodsLayer.add_wood(view, Woods.GIANT, foot)
 			# The door at the foot of the trunk, sorted just before it.
 			var door := Sprite2D.new()
-			door.texture = door_texture()
+			door.texture = HamletArt.texture(DOOR)
 			door.centered = false
-			door.position = foot + Vector2(-DOOR[0].length() / 2.0, 1)
-			door.offset = Vector2(0, -DOOR.size())
+			door.position = foot + Vector2(0, 1)
+			door.offset = -WorldArt.foot("things", DOOR)
 			door.add_to_group("decor")
 			view.actors.add_child(door)
 			block(view, cell)
@@ -92,19 +78,6 @@ func _stand(view: MapView, mark: Dictionary) -> void:
 ## The marks' pictures by look; a notice is a board with its papers pinned up,
 ## the square's (PIX-639: a fingerpost showed no notice).
 const THINGS := {"stump": "chopping_block", "notice": "notice_board", "chest": "chest", "chest_open": "chest_open"}
-
-
-## The little door in HamletArt's inks, drawn once a session.
-static func door_texture() -> Texture2D:
-	if _door == null:
-		var image := Image.create(String(DOOR[0]).length(), DOOR.size(), false, Image.FORMAT_RGBA8)
-		for y in DOOR.size():
-			var row := String(DOOR[y])
-			for x in row.length():
-				if row[x] != ".":
-					image.set_pixel(x, y, HamletArt.INKS[row[x]])
-		_door = ImageTexture.create_from_image(image)
-	return _door
 
 
 static func _cell(mark: Dictionary) -> Vector2i:

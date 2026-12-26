@@ -201,7 +201,7 @@ static func tilled(map: MapData, age: int) -> Dictionary:
 
 
 ## A pasture's fence round `rect`, open at `gate`: joined to its neighbours
-## (PunyProps.fence), each cell of it a standing piece, laid from the gate
+## (MapProps.fence), each cell of it a standing piece, laid from the gate
 ## round to its other side.
 static func fence(rect: Rect2i, gate: Vector2i) -> Array[Dictionary]:
 	var ring: Array[Vector2i] = []
@@ -217,7 +217,7 @@ static func fence(rect: Rect2i, gate: Vector2i) -> Array[Dictionary]:
 	var posts := ring.slice(start + 1) + ring.slice(0, start)
 	var out: Array[Dictionary] = []
 	for cell: Vector2i in posts:
-		out.append({"art": PunyProps.fence(posts, cell), "cell": cell, "set": "pasture", "age": 0})
+		out.append({"art": MapProps.fence(posts, cell), "cell": cell, "set": "pasture", "age": 0})
 	return out
 
 

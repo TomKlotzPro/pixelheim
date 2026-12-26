@@ -39,7 +39,7 @@ const JITTER := 3
 ## sill, the ash.
 const RAIL_TOP := 6
 const POST_TOP := 5
-const RUBBLE_TOP := 6 - PunyProps.STORE_RISE
+const RUBBLE_TOP := 6 - MapProps.STORE_RISE
 const ROOF_AT := 10
 const SILL := 11
 const ASH_AT := 12

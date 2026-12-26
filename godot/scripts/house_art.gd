@@ -8,7 +8,7 @@ class_name HouseArt
 ## with the fire's ruins and the frames of what is being built, and the
 ## settlements beyond.
 ##
-## A house is still its map's cluster of roof cells (PunyTown.houses): that is
+## A house is still its map's cluster of roof cells (MapHouses.houses): that is
 ## what blocks, whole but for its door, and its picture stands on the middle of
 ## it, as wide, its door on its door. What is said of each: how many "cells" it
 ## stands on, its "door", its "chimneys" (where smoke leaves), the flame of the
@@ -97,7 +97,7 @@ static func about(piece: String) -> Dictionary:
 ## Every house on `grid`, map `map_id`'s, with the picture it wears:
 ## [{"rect", "door", "kind" (its roof cells'), "piece"}].
 static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
-	var out := PunyTown.houses(grid)
+	var out := MapHouses.houses(grid)
 	for house in out:
 		house["piece"] = STANDS.get(map_id, {}).get(house["door"], "")
 	return out
@@ -129,7 +129,7 @@ static func frames(grid: Dictionary, age: int) -> Array[Dictionary]:
 	return out.filter(func(frame: Dictionary) -> bool: return frame["piece"] != "" and grid.get((frame["rect"] as Rect2i).position, "") == "fence")
 
 
-## The props planned on the town (PunyProps.plan) without the log fence round
+## The props planned on the town (MapProps.plan) without the log fence round
 ## `frames`: their own pictures stand there, and what the fence blocked the
 ## map's own cells do.
 static func unfenced(planned: Dictionary, frames: Array[Dictionary]) -> Dictionary:

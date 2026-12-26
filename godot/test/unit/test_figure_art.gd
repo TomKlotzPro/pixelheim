@@ -19,7 +19,7 @@ func _sheet(rows: int) -> ImageTexture:
 
 func _cut(rows: int) -> SpriteFrames:
 	var sheet := _sheet(rows)
-	return FigureArt.cut(sheet, PunyArt.mirrored(sheet), {
+	return FigureArt.cut(sheet, Figures.mirrored(sheet), {
 		"cell": [SIZE, SIZE], "foot": [4, 7], "columns": {
 			"idle": {"at": 0, "frames": 1, "fps": 4, "loop": true}, "walk": {"at": 1, "frames": 2, "fps": 9, "loop": true},
 			"task": {"at": 3, "frames": 1, "fps": 4, "loop": true},
@@ -68,7 +68,7 @@ func test_a_folded_sheet_is_the_same_figure() -> void:
 	for column in 4:
 		folded.blit_rect(whole, Rect2i(column * SIZE, 0, SIZE, SIZE * 2), Vector2i(column % 2 * SIZE, column / 2 * SIZE * 2))
 	var sheet := ImageTexture.create_from_image(folded)
-	var frames := FigureArt.cut(sheet, PunyArt.mirrored(sheet), {
+	var frames := FigureArt.cut(sheet, Figures.mirrored(sheet), {
 		"cell": [SIZE, SIZE], "foot": [4, 7], "line": 2, "rows": ["towards", "away"], "columns": {
 			"idle": {"at": 0, "frames": 1, "fps": 4, "loop": true}, "walk": {"at": 1, "frames": 2, "fps": 9, "loop": true},
 		},
@@ -109,8 +109,8 @@ func test_every_sheet_is_as_its_json_says() -> void:
 			var cell := FigureArt.cell(spec)
 			var image := FigureArt.texture(spec).get_image()
 			assert_eq(image.get_size() % cell, Vector2i.ZERO, "%s: whole cells" % name)
-			var frames := PunyArt.frames(spec)
-			for way: String in PunyArt.DIRS:
+			var frames := Figures.frames(spec)
+			for way: String in Figures.DIRS:
 				for anim: String in ["idle_" + way, "walk_" + way]:
 					assert_true(frames.has_animation(anim), "%s: no %s" % [name, anim])
 					for i in frames.get_frame_count(anim):

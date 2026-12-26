@@ -145,7 +145,7 @@ func test_the_main_storys_mark_is_gold() -> void:
 	assert_eq(gold.texture, Marks.talk("!", "gold"))
 	assert_eq(plain.texture, Marks.talk("!", "plain"))
 	assert_ne(gold.texture, plain.texture, "told apart")
-	var frames := PunyArt.frames(PunyArt.villager("villager"))
+	var frames := Figures.frames(Figures.villager("villager"))
 	assert_eq(Npc.mark_spot(gold.texture.get_size(), frames, "idle_down", Vector2(0, -3), Vector2.ONE), Npc.mark_spot(plain.texture.get_size(), frames, "idle_down", Vector2(0, -3), Vector2.ONE), "and stand alike")
 
 

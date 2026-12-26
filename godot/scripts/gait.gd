@@ -66,7 +66,7 @@ var _turn_left := 0.0
 
 func _init(on: AnimatedSprite2D, spec: Dictionary, scale := 1.0) -> void:
 	sprite = on
-	var walk := PunyArt.walk_of(spec)
+	var walk := Figures.walk_of(spec)
 	stride = float(walk["stride"]) * scale
 	level = walk["level"]
 
@@ -83,7 +83,7 @@ func walk(dir: String, moved: float, delta: float) -> void:
 		_turn_left = 0.0
 	_settle_left = SETTLE_SECONDS
 	_steer(dir, delta)
-	var anim := PunyArt.pick(sprite.sprite_frames, "walk", FigureArt.side(sprite, shown))
+	var anim := Figures.pick(sprite.sprite_frames, "walk", FigureArt.side(sprite, shown))
 	var count := sprite.sprite_frames.get_frame_count(anim)
 	phase = fposmod(phase + frames_for(moved, stride, delta) * sprite.speed_scale, float(count))
 	if sprite.is_playing():
@@ -244,6 +244,6 @@ func _lift(anim: String, frame: int) -> void:
 		return
 	var rise := 0
 	if GameState.settings.reduce_motion:
-		var rises := PunyArt.rises(sprite.sprite_frames, anim)
+		var rises := Figures.rises(sprite.sprite_frames, anim)
 		rise = rises[frame] if frame < rises.size() else 0
 	sprite.offset.y = float(rise)

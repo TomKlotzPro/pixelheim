@@ -42,7 +42,7 @@ func test_each_age_brings_stock_and_a_signature_to_each_shop() -> void:
 			var own := fresh.filter(func(item_id: String) -> bool: return Catalog.item(item_id).get("signature", false))
 			assert_eq(own.size(), 1, "%s: one signature at age %d" % [shop_id, age])
 			assert_eq(Economy.age_of(shop_id, own[0]), age)
-			assert_ne(ItemIcons.source(own[0]), "", "%s has an icon" % own[0])
+			assert_not_null(ItemIcons.texture(own[0]), "%s has an icon" % own[0])
 			signatures.append(own[0])
 			before = now
 		assert_eq(signatures.size(), 3)

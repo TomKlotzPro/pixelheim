@@ -118,8 +118,8 @@ func set_out() -> void:
 	_draw_lanterns()
 	_pitch_tent()
 	# Fafnyr's frames are cut now, not in the one he lands in (30 ms).
-	var look := PunyArt.fighter(Bells.fafnyr())
-	PunyArt.frames(look)
+	var look := Figures.fighter(Bells.fafnyr())
+	Figures.frames(look)
 	FigureArt.lit(look)
 	if beat() >= Bells.EMBERS:
 		LightsLayer.lamps_out(world.view)
@@ -527,7 +527,7 @@ func _slump(enemy: Node) -> void:
 	var sprite: AnimatedSprite2D = enemy.sprite
 	if enemy.level_tag != null:
 		enemy.level_tag.visible = false
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "death", "down"))
+	sprite.play(Figures.pick(sprite.sprite_frames, "death", "down"))
 	sprite.speed_scale = 0.35
 	sprite.modulate = Color(0.78, 0.74, 0.76)
 	enemy.process_mode = Node.PROCESS_MODE_ALWAYS

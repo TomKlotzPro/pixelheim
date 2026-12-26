@@ -113,7 +113,7 @@ func _hold_draw() -> void:
 	if hero.facing != was:
 		hero.gait.face(hero.dir_name())
 		var at := sprite.frame
-		sprite.animation = PunyArt.pick(sprite.sprite_frames, hero.art["attack"], hero.dir_name())
+		sprite.animation = Figures.pick(sprite.sprite_frames, hero.art["attack"], hero.dir_name())
 		sprite.frame = at
 
 
@@ -178,7 +178,7 @@ func cut_swing() -> void:
 func _loose() -> void:
 	var weapon: String = hero.art["attack"]
 	# A blade looses nothing.
-	if not ItemIcons.skill_fx().get("swings", {}).has(weapon):
+	if ItemIcons.shot(weapon) == "":
 		return
 	var sprite := hero.sprite
 	var at := hero.global_position

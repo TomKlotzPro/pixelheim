@@ -102,7 +102,7 @@ Nothing else reaches it: no NPC, quest or sign sends the player to (24,10), and 
 | `scripts/state/progression_state.gd:24-26`, `:47`, `:71-72` | `deepest`, saved as `deepHunt` only once > 0 | D |
 | `scripts/state/save_codec.gd:158-162` | opens floor `max cleared + 1`, capped at `Catalog.level_count()` (15, `assets/data/catalog.json:2145`) | U |
 | `scripts/state/text.gd:113` | `Text.forget` clears `Dungeons._deep` (deep names are translated) | D |
-| `scripts/puny_art.gd:170-171` | sprites for `boneknight` and `lich` (Mini World Skeleton-Soldier, Necromancer) | U |
+| `scripts/figures.gd:170-171` | sprites for `boneknight` and `lich` (Mini World Skeleton-Soldier, Necromancer) | U |
 | `scripts/title_screen.gd:95` | the title's tagline: "Fifteen floors. One dragon. Worse things below." | U |
 
 `Dungeons.floor_count()` is called 20 times in 7 scripts, and `graphify affected` reaches 36 functions in 10 scripts from it (through `is_deep`, `is_final`, `floor_def`, `drop_floor`). It means four different things today: "Fafnyr's floor is not the last" (`is_final`), "where the Deep Hunt begins" (`is_deep`, `depth_of`, `deep_def`, `Hunts`), "the deepest loot pool" (`drop_floor`, `roll_drop`, `material_sources`, `_floor_span`) and "how many floors to list" (`dungeon_screen`, `harness`). **Removing floors 11-15 from `levels` without touching the code silently makes floor 10 the final floor, starts the Deep Hunt at floor 11, and plays Morvax's throne and ending after Fafnyr.** See 3.5, step 1.

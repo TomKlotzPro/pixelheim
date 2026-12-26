@@ -16,7 +16,7 @@ extends Node
 ## Each kind's pace, in pixels a second: a cell in two to three seconds.
 const SPEED := {"hen": 7.0, "chick": 6.0, "sheep": 6.0, "pig": 6.0, "cow": 5.0, "bull": 5.0, "horse": 5.0}
 ## Ours are drawn at the world's own size.
-## shortcut: only test_puny_art still asks, drop it when that file does.
+## shortcut: only test_figures still asks, drop it when that file does.
 const SCALE := 1.0
 ## Seconds standing between two steps.
 const STAND := Vector2(2.0, 7.0)

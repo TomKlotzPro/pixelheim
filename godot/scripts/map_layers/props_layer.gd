@@ -2,7 +2,7 @@ class_name PropsLayer
 extends MapLayer
 ## areas: town rooms travel +town-age*
 ## What stands outdoors where the map says so, the street lamps among it
-## (PunyProps, LampArt, PIX-163, PIX-311): MapView's `plan_props` and
+## (MapProps, LampArt, PIX-163, PIX-311): MapView's `plan_props` and
 ## `decor_props` units, and the lamps lit at night (PIX-359).
 
 ## The props drawn a unit (Slicer): a handful.
@@ -13,7 +13,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 	slices.add("plan_props", func() -> void: _plan_props(view))
 
 
-## Outdoors, Shade's props stand where the web's did (PunyProps): what they
+## Outdoors, Shade's props stand where the web's did (MapProps): what they
 ## stand on blocks, even ground the web left open (the fountain's basin).
 ## The packs' camps and the town's boards, stalls and tent follow
 ## (CampsLayer.planning).
@@ -55,7 +55,7 @@ func set_night(view: MapView, night: bool) -> void:
 			lamp["flame"].visible = night
 
 
-## One of the map's props among the actors (PunyProps): sorted on the bottom
+## One of the map's props among the actors (MapProps): sorted on the bottom
 ## of its foot, so the hero passes behind it from the north and in front from
 ## the south, with a body exactly where the foot is.
 static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
@@ -69,10 +69,10 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 		_add_lamp_post(view, root, prop["cell"], sort_y)
 	else:
 		# A barrel's and a crate's as the settlement keeps them (Hamlet.store),
-		# its picture up the cell with the folk's (PunyProps.STORE_RISE).
+		# its picture up the cell with the folk's (MapProps.STORE_RISE).
 		var stored := kind in ["barrel", "crate"]
 		var art := in_snow(view, prop["cell"], Hamlet.store(view.data.id, kind, prop["cell"]) if stored else prop["art"])
-		var rise := PunyProps.STORE_RISE if stored else 0
+		var rise := MapProps.STORE_RISE if stored else 0
 		var still := stand_thing(root, art, Vector2(HamletArt.cells_wide(art) * TILE / 2.0, sort_y - rise) - Vector2(0, sort_y))
 		if kind == "fountain":
 			_light_fountain(view, root, still, prop["cell"])

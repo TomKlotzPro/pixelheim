@@ -3,8 +3,8 @@ extends RefCounted
 ## areas: town rooms travel +town-age*
 ## One of Shade's 16px tilesets with its Tiled tileset (.tsx): the animation
 ## and corner-wang tables read from the .tsx, and a TileSet over the sheet
-## whose tiles are created on first use. PunyTerrain (Puny World) and
-## PunyDungeon each hold one.
+## whose tiles are created on first use. PunyTerrain holds the one left
+## (Puny World, CC0).
 
 const TILE := 16
 ## A tile's id from here on is one of our own hand's, laid on the same layers:

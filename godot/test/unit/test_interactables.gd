@@ -68,7 +68,7 @@ func test_a_quests_find_on_the_ground_is_drawn_as_itself() -> void:
 			assert_false(chest.has("mark"), "%s: only a quest's find on the ground is marked" % chest["id"])
 			continue
 		assert_eq(chest["loot"]["kind"], "item", "%s is a thing" % chest["id"])
-		assert_ne(ItemIcons.source(String(chest["loot"]["itemId"])), "", "%s has its icon" % chest["id"])
+		assert_not_null(ItemIcons.texture(chest["loot"]["itemId"]), "%s has its icon" % chest["id"])
 		marks[chest["id"]] = chest.get("mark", "")
 	assert_eq(marks, {"oak_letter": "oak", "rocks_comb": "", "slope_tin": "", "creek_lens": "", "stones_basket": "", "lake_lily": "", "reeds_wisp": "wisp"}, "the old oak, the bare point, the slope, the wet sand, the stones' corner, the ice, the wisp's glow")
 

@@ -8,7 +8,7 @@ const DIRS := ["down", "right", "up", "left"]
 
 func _assert_walks_everywhere(spec: Dictionary, who: String) -> void:
 	assert_not_null(FigureArt.texture(spec), "%s: missing %s" % [who, spec["sheet"]])
-	var frames := PunyArt.frames(spec)
+	var frames := Figures.frames(spec)
 	for dir in DIRS:
 		assert_true(frames.has_animation("walk_" + dir), "%s: no walk_%s" % [who, dir])
 		assert_gt(frames.get_frame_count("walk_" + dir), 1, "%s: walk_%s doesn't move" % [who, dir])
@@ -16,10 +16,10 @@ func _assert_walks_everywhere(spec: Dictionary, who: String) -> void:
 
 func test_every_role_fights_in_four_directions() -> void:
 	for role_id: String in Catalog._data()["roles"]:
-		var spec := PunyArt.plain(role_id)
-		assert_true(PunyArt.ROLE_ATTACKS.has(role_id), "%s falls back to the sword" % role_id)
+		var spec := Figures.plain(role_id)
+		assert_true(Figures.ROLE_ATTACKS.has(role_id), "%s falls back to the sword" % role_id)
 		_assert_walks_everywhere(spec, role_id)
-		var frames := PunyArt.frames(spec)
+		var frames := Figures.frames(spec)
 		for anim in ["idle", spec["attack"], "hurt", "death"]:
 			for dir in DIRS:
 				assert_true(frames.has_animation("%s_%s" % [anim, dir]), "%s: no %s_%s" % [role_id, anim, dir])
@@ -32,34 +32,34 @@ func test_every_villager_the_web_names_has_a_sheet() -> void:
 	for recruit: Dictionary in Npcs._data()["recruits"]:
 		sprites[recruit["sprite"]] = true
 	for sprite: String in sprites:
-		assert_true(PunyArt.drawn(sprite), "%s would fall back" % sprite)
-		_assert_walks_everywhere(PunyArt.villager(sprite), sprite)
+		assert_true(Figures.drawn(sprite), "%s would fall back" % sprite)
+		_assert_walks_everywhere(Figures.villager(sprite), sprite)
 
 
 func test_every_species_has_a_sheet() -> void:
 	for id: String in Bestiary._data()["monsters"]:
-		assert_true(PunyArt.MONSTERS.has(id), "%s would fall back to the slime" % id)
-		_assert_walks_everywhere(PunyArt.monster(id), id)
+		assert_true(Figures.MONSTERS.has(id), "%s would fall back to the slime" % id)
+		_assert_walks_everywhere(Figures.monster(id), id)
 
 
 func test_pick_falls_back_to_what_the_sheet_draws() -> void:
-	var slime := PunyArt.frames(PunyArt.monster("slime"))
-	assert_eq(PunyArt.pick(slime, "attack", "left"), "attack_left", "a beast strikes to either side")
-	var child := PunyArt.frames(PunyArt.villager("child"))
-	assert_eq(PunyArt.pick(child, "attack", "left"), "walk_left", "a villager fights nobody: their walk, that way")
-	var hero := PunyArt.frames(PunyArt.plain("warrior"))
-	assert_eq(PunyArt.pick(hero, "sword", "up"), "sword_up")
-	assert_eq(PunyArt.pick(hero, "attack", "up"), "walk_up", "heroes swing their weapon instead")
+	var slime := Figures.frames(Figures.monster("slime"))
+	assert_eq(Figures.pick(slime, "attack", "left"), "attack_left", "a beast strikes to either side")
+	var child := Figures.frames(Figures.villager("child"))
+	assert_eq(Figures.pick(child, "attack", "left"), "walk_left", "a villager fights nobody: their walk, that way")
+	var hero := Figures.frames(Figures.plain("warrior"))
+	assert_eq(Figures.pick(hero, "sword", "up"), "sword_up")
+	assert_eq(Figures.pick(hero, "attack", "up"), "walk_up", "heroes swing their weapon instead")
 
 
 func test_frames_are_shared_per_sheet() -> void:
-	assert_same(PunyArt.frames(PunyArt.monster("skeleton")), PunyArt.frames(PunyArt.monster("skeleton")))
+	assert_same(Figures.frames(Figures.monster("skeleton")), Figures.frames(Figures.monster("skeleton")))
 
 
 ## No loop holds a white frame: walking monsters never blink.
 func test_no_loop_flashes_white() -> void:
-	for monster_id: String in PunyArt.MONSTERS:
-		var frames := PunyArt.frames(PunyArt.monster(monster_id))
+	for monster_id: String in Figures.MONSTERS:
+		var frames := Figures.frames(Figures.monster(monster_id))
 		for anim: String in frames.get_animation_names():
 			if not frames.get_animation_loop(anim):
 				continue
@@ -83,23 +83,23 @@ func _all_white(texture: Texture2D) -> bool:
 
 ## A step on each foot, whoever walks: the walk's two halves differ.
 func test_everyone_puts_both_feet_down() -> void:
-	for spec: Dictionary in [PunyArt.plain("warrior"), PunyArt.villager("sela")]:
-		var frames := PunyArt.frames(spec)
+	for spec: Dictionary in [Figures.plain("warrior"), Figures.villager("sela")]:
+		var frames := Figures.frames(spec)
 		for dir in DIRS:
 			var half := frames.get_frame_count("walk_" + dir) / 2
 			assert_ne(frames.get_frame_texture("walk_" + dir, 0).get_image().get_data(), frames.get_frame_texture("walk_" + dir, half).get_image().get_data(), dir)
-	assert_eq(PunyArt.frames(PunyArt.monster("king_slime")).get_frame_count("walk_down"), 6, "the king slime's whole hop, not cut at the top")
+	assert_eq(Figures.frames(Figures.monster("king_slime")).get_frame_count("walk_down"), 6, "the king slime's whole hop, not cut at the top")
 
 
 func test_every_walk_frame_is_drawn() -> void:
 	var specs := {}
-	specs["hero"] = PunyArt.plain("warrior")
-	for id: String in FigureArt.table("folk/folk.json").keys() + PunyArt.PETS.keys():
-		specs[id] = PunyArt.villager(id)
-	for id: String in PunyArt.MONSTERS:
-		specs[id] = PunyArt.monster(id)
+	specs["hero"] = Figures.plain("warrior")
+	for id: String in FigureArt.table("folk/folk.json").keys() + Figures.PETS.keys():
+		specs[id] = Figures.villager(id)
+	for id: String in Figures.MONSTERS:
+		specs[id] = Figures.monster(id)
 	for who: String in specs:
-		var frames := PunyArt.frames(specs[who])
+		var frames := Figures.frames(specs[who])
 		for anim: String in frames.get_animation_names():
 			if not anim.begins_with("walk"):
 				continue
@@ -124,7 +124,7 @@ func _white_side(image: Image) -> float:
 ## with its fangs to the right in row 2 (and walks in the bite's row), so the
 ## beasts no longer walk backwards.
 func test_beasts_face_the_way_they_walk() -> void:
-	var frames := PunyArt.frames(PunyArt.monster("wolf"))
+	var frames := Figures.frames(Figures.monster("wolf"))
 	assert_gt(_white_side(frames.get_frame_texture("attack_right", 0).get_image()), 0.0, "fangs to the right")
 	assert_lt(_white_side(frames.get_frame_texture("attack_left", 0).get_image()), 0.0, "fangs to the left")
 
@@ -134,8 +134,8 @@ func test_beasts_face_the_way_they_walk() -> void:
 ## legs apart under it.
 func test_a_wolf_from_behind_shows_its_legs() -> void:
 	for id in ["wolf", "frost_wolf"]:
-		var spec := PunyArt.monster(id)
-		var frames := PunyArt.frames(spec)
+		var spec := Figures.monster(id)
+		var frames := Figures.frames(spec)
 		for anim in ["idle_up", "walk_up", "attack_up", "hurt_up"]:
 			var frame := frames.get_frame_texture(anim, 0) as AtlasTexture
 			assert_eq(frame.region.position.y, float(FigureArt.cell(spec).y), "%s %s: the row going away" % [id, anim])
@@ -171,8 +171,8 @@ func _reach(image: Image, foot: Vector2i) -> Vector2i:
 ## held it back; and their left is their right in a mirror.
 func test_fighters_face_the_way_they_walk() -> void:
 	for id in ["pirate", "goblin_digger", "imp", "iron_demon", "wendigo"]:
-		var spec := PunyArt.monster(id)
-		var frames := PunyArt.frames(spec)
+		var spec := Figures.monster(id)
+		var frames := Figures.frames(spec)
 		var foot := _foot(spec)
 		var walk := frames.get_frame_texture("walk_right", 0) as AtlasTexture
 		var blow := frames.get_frame_texture("attack_right", 0) as AtlasTexture
@@ -198,8 +198,8 @@ func _shown(frame: AtlasTexture) -> Image:
 ## spear tip: every frame a foe plays is on its sheet and draws a whole body,
 ## at least half of what it draws standing, its middle where it stands.
 func test_no_foe_vanishes_in_any_frame() -> void:
-	for id: String in PunyArt.MONSTERS:
-		var frames := PunyArt.frames(PunyArt.monster(id))
+	for id: String in Figures.MONSTERS:
+		var frames := Figures.frames(Figures.monster(id))
 		for anim: String in frames.get_animation_names():
 			# A slime's splat is meant to leave nothing.
 			if anim.begins_with("death"):
@@ -224,9 +224,9 @@ func test_no_foe_vanishes_in_any_frame() -> void:
 func test_the_swipe_shows_as_the_blow_lands() -> void:
 	var swing := ["troll", "yeti", "ghost", "wendigo", "shade", "imp", "iron_demon", "golem", "frost_mammoth",
 		"skeleton", "boneknight", "turncoat", "hollow_guard", "cutthroat", "pirate", "pirate_captain", "goblin_digger"]
-	for id: String in PunyArt.MONSTERS:
-		var spec := PunyArt.monster(id)
-		var frames := PunyArt.frames(spec)
+	for id: String in Figures.MONSTERS:
+		var spec := Figures.monster(id)
+		var frames := Figures.frames(spec)
 		for dir: String in DIRS:
 			if not frames.has_animation("windup_" + dir):
 				assert_does_not_have(swing, id, "%s draws its blow back" % id)
@@ -263,8 +263,8 @@ func _unlike(one: Image, other: Image) -> int:
 ## PIX-243: nobody walks backwards. Their left is their right in a mirror,
 ## frame for frame, and going away is never drawn as coming towards us.
 func test_everyone_walks_their_own_way() -> void:
-	for id: String in PunyArt.MONSTERS:
-		var frames := PunyArt.frames(PunyArt.monster(id))
+	for id: String in Figures.MONSTERS:
+		var frames := Figures.frames(Figures.monster(id))
 		for i in frames.get_frame_count("walk_right"):
 			var mirrored := frames.get_frame_texture("walk_right", i).get_image()
 			mirrored.flip_x()
@@ -278,10 +278,10 @@ func test_everyone_walks_their_own_way() -> void:
 func test_the_dog_and_cat_match_the_farm_animals() -> void:
 	var cow := {"sheet": "beasts/cow", "family": "ours"}
 	for id: String in ["dog", "cat"]:
-		var art := PunyArt.villager(id)
+		var art := Figures.villager(id)
 		assert_eq(float(art.get("scale", 1.0)), Herd.SCALE, "%s: at the herd's size" % id)
 		assert_eq([FigureArt.cell(art), _foot(art)], [FigureArt.cell(cow), _foot(cow)], "%s: in the cow's cell, on its line" % id)
-		var frames := PunyArt.frames(art)
+		var frames := Figures.frames(art)
 		for anim: String in frames.get_animation_names():
 			for i in frames.get_frame_count(anim):
 				var image := frames.get_frame_texture(anim, i).get_image()

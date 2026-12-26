@@ -328,9 +328,9 @@ func _sprites() -> void:
 ## a pixel of it one of the art's: of one bigger than the pane, its face
 ## (round its eyes where they shine: a mammoth's back stands over its head).
 func _little(kind: String) -> TextureRect:
-	var spec := PunyArt.monster(kind)
-	var frames := PunyArt.frames(spec)
-	var idle := PunyArt.pick(frames, "idle", "down")
+	var spec := Figures.monster(kind)
+	var frames := Figures.frames(spec)
+	var idle := Figures.pick(frames, "idle", "down")
 	var frame := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Ink.used(frame)
 	var pane := Vector2i(marks["stamps"]["pane"][0], marks["stamps"]["pane"][1])

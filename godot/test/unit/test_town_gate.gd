@@ -110,7 +110,7 @@ func test_the_road_runs_on_through_the_gate() -> void:
 func test_a_torch_either_side_lit_at_night() -> void:
 	for spot: Array in [["town", [Vector2i(38, 4), Vector2i(42, 4)]], ["overworld", [Vector2i(45, 39), Vector2i(51, 39)]]]:
 		var map := MapData.load_by_id(spot[0])
-		var lamps: Array = PunyProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").map(func(prop: Dictionary) -> Vector2i: return prop["cell"])
+		var lamps: Array = MapProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").map(func(prop: Dictionary) -> Vector2i: return prop["cell"])
 		for cell: Vector2i in spot[1]:
 			assert_eq(map.tile_at(cell), "lamp", "%s: a torch at %s" % spot)
 			assert_has(lamps, cell, "%s: one of the lamps that light at night" % spot[0])

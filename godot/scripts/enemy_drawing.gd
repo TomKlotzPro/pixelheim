@@ -543,7 +543,7 @@ func _weigh() -> void:
 	# armour was a smear beside a hero who showed plainly; standing in its
 	# own glow it reads from every side). Steady, its whole body in its
 	# middle: the breath is the floor's.
-	limelight = Lights.make(foe.rest_at, PunyArt.frame_size(foe.art) * LIMELIGHT_REACH, aura_color(foe.fighter), LIMELIGHT_ENERGY)
+	limelight = Lights.make(foe.rest_at, Figures.frame_size(foe.art) * LIMELIGHT_REACH, aura_color(foe.fighter), LIMELIGHT_ENERGY)
 	limelight.range_item_cull_mask = Lights.OWN
 	foe.sprite.light_mask |= Lights.OWN
 	foe.add_child(limelight)
@@ -628,7 +628,7 @@ static func shadow_texture(wide: int) -> Texture2D:
 ## whoever stands below them.
 static func ground_shadow(sprite: AnimatedSprite2D, size: float, rest_y: float) -> Sprite2D:
 	var frames := sprite.sprite_frames
-	var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0)
+	var frame := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)
 	var ink := Ink.used(frame)
 	var half := Vector2i(frame.get_size()) / 2
 	var shadow := Sprite2D.new()
@@ -861,12 +861,12 @@ func sleep(on: bool) -> void:
 ## Rimefang round its candle): the `lies`th picture of its fall, still, its
 ## feet where it is put.
 static func sleeper(named_id: String, faces: String, lies: int, sheet := "") -> AnimatedSprite2D:
-	var art := PunyArt.fighter(Hunts.fighter(named_id))
+	var art := Figures.fighter(Hunts.fighter(named_id))
 	if sheet != "":
 		art = art.merged({"sheet": sheet}, true)
 	var asleep := AnimatedSprite2D.new()
-	asleep.sprite_frames = PunyArt.frames(art)
-	asleep.offset = Vector2(0, PunyArt.lift(art))
+	asleep.sprite_frames = Figures.frames(art)
+	asleep.offset = Vector2(0, Figures.lift(art))
 	asleep.animation = "death_" + faces
 	asleep.frame = lies
 	shine_on(asleep, FigureArt.lit(art))

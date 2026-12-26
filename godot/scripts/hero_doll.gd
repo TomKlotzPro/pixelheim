@@ -127,7 +127,7 @@ static func layers(worn: Dictionary) -> Array[Dictionary]:
 		if doc()["at"].has(name):
 			var tint := Color.WHITE
 			if entry.has("tint"):
-				tint = PunyArt.tint_of(Catalog.item(worn.get(entry["tint"], "")), Color.WHITE).lightened(float(entry["lighten"]))
+				tint = Figures.tint_of(Catalog.item(worn.get(entry["tint"], "")), Color.WHITE).lightened(float(entry["lighten"]))
 			out.append({"name": name, "tint": tint})
 	return out
 

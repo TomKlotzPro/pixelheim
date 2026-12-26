@@ -70,7 +70,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_waysides", func() -> void:
 		var first := view.lamps.size()
 		for cell: Vector2i in view.get_meta("waysides").values():
-			PropsLayer.add_puny_prop(view, PunyProps.plan({cell: "lamp"})["props"][0])
+			PropsLayer.add_puny_prop(view, MapProps.plan({cell: "lamp"})["props"][0])
 		# Lit and put out with the town's (PropsLayer); kept to report.
 		view.set_meta("wayside_lamps", view.lamps.slice(first)))
 

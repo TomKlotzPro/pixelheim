@@ -245,7 +245,7 @@ static func beat_met(when: Dictionary, progression: ProgressionState, settlement
 	return MainQuest.holds(when, progression, settlement)
 
 
-## Everyone who talks: their name, sprite and look (PunyArt.look_of), and
+## Everyone who talks: their name, sprite and look (Figures.look_of), and
 ## the maps they can stand on - their own, the square while their trade has
 ## no roof, a settler where they were found and the town, a builder by their
 ## site in town.
@@ -274,8 +274,8 @@ static func _person(who: Dictionary, maps: Array) -> Dictionary:
 
 
 static func _look(sprite: String) -> String:
-	var art := PunyArt.villager(sprite)
-	return "%s@%s" % [PunyArt.look_of(art), art.get("scale", 1.0)]
+	var art := Figures.villager(sprite)
+	return "%s@%s" % [Figures.look_of(art), art.get("scale", 1.0)]
 
 
 ## A recruit as a walking villager: where they wait, or where they live once

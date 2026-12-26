@@ -3,7 +3,7 @@ extends GutTest
 ## waterline and rings spread from under it as it moves, in whole pixels,
 ## none with Reduce motion; out of them it stands as it did.
 
-var STANDS := Vector2(0, PunyArt.lift(PunyArt.plain("warrior")))
+var STANDS := Vector2(0, Figures.lift(Figures.plain("warrior")))
 var _motion: bool
 
 
@@ -24,7 +24,7 @@ func _figure() -> Node2D:
 	var figure := Node2D.new()
 	ground.add_child(figure)
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(GameState.upkeep.hero_art())
+	sprite.sprite_frames = Figures.frames(GameState.upkeep.hero_art())
 	sprite.material = Juice.fighter_material()
 	sprite.position = STANDS
 	figure.add_child(sprite)
@@ -44,7 +44,7 @@ func test_feet_sink_in_the_shallows_and_stand_out_of_them() -> void:
 	var material := sprite.material as ShaderMaterial
 	assert_eq(float(material.get_shader_parameter("wade_foot")), Wading.foot(sprite), "the waterline where its soles stood")
 	# The hero's soles: the last inked row of the frame they stand in.
-	assert_eq(Wading.foot(sprite), PunyArt.feet(PunyArt.plain("warrior")), "the hero's soles, from the sprite's middle")
+	assert_eq(Wading.foot(sprite), Figures.feet(Figures.plain("warrior")), "the hero's soles, from the sprite's middle")
 	Wading.tread(figure, sprite, false)
 	assert_eq(Wading.sunk(sprite), 0, "and out of them again")
 	assert_eq(sprite.position, STANDS, "the sprite itself never moved: the shader draws it lower")

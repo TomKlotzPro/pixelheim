@@ -314,10 +314,10 @@ func _fafnyr() -> void:
 	if GameState.settings.reduce_motion:
 		return
 	_shake_left = 0.8
-	var frames := PunyArt.frames(PunyArt.monster("dragon"))
+	var frames := Figures.frames(Figures.monster("dragon"))
 	_shadow = AnimatedSprite2D.new()
 	_shadow.sprite_frames = frames
-	_shadow.play(PunyArt.pick(frames, "fly", "left"))
+	_shadow.play(Figures.pick(frames, "fly", "left"))
 	_shadow.modulate = Color(0, 0, 0, 0.42)
 	_shadow.scale = Vector2.ONE * CameraRig.ZOOM
 	_shadow.position = Vector2(1500, 160)

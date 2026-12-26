@@ -20,10 +20,10 @@ const OUT_OF_SIGHT := 0.7
 ## draws it.
 func _figure() -> Array[Vector2]:
 	var art := GameState.upkeep.hero_art()
-	var frames := PunyArt.frames(art)
-	var texture := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0)
+	var frames := Figures.frames(art)
+	var texture := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)
 	var image := texture.get_image()
-	var corner := Vector2(0, PunyArt.lift(art)) - texture.get_size() / 2.0
+	var corner := Vector2(0, Figures.lift(art)) - texture.get_size() / 2.0
 	var out: Array[Vector2] = []
 	for y in image.get_height():
 		for x in image.get_width():

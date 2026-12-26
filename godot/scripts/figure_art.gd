@@ -2,7 +2,7 @@ class_name FigureArt
 ## areas: combat town title
 ## People and beasts drawn by our own hand (tools/hand/): a sheet of cells, a
 ## facing a row and a frame a column, and the json beside it that says which
-## columns are what, cut into the SpriteFrames the game plays. PunyArt hands
+## columns are what, cut into the SpriteFrames the game plays. Figures hands
 ## over here every spec whose family is "ours", so nothing that draws a figure
 ## knows whose hand drew it: {"sheet": "beasts/wolf", "family": "ours"} is
 ## assets/world/beasts/wolf.png, the line "wolf" of beasts/beasts.json.
@@ -102,7 +102,7 @@ static func texture(spec: Dictionary) -> Texture2D:
 static func lit(spec: Dictionary) -> SpriteFrames:
 	var path := FOLDER + String(spec["sheet"]) + "_lit.png"
 	if not _lit.has(path):
-		_lit[path] = cut(load(path), PunyArt.mirrored(load(path)), about(spec["sheet"])) if ours(spec) and ResourceLoader.exists(path) else null
+		_lit[path] = cut(load(path), Figures.mirrored(load(path)), about(spec["sheet"])) if ours(spec) and ResourceLoader.exists(path) else null
 	return _lit[path]
 
 

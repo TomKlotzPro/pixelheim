@@ -98,7 +98,7 @@ func _perform(still: bool) -> void:
 				_act.parallel().tween_property(body, "position", enemy.rest_at, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			"turn":
 				for way: String in ["left", "up", "right", enemy.facing]:
-					_act.tween_callback(func() -> void: body.play(PunyArt.pick(body.sprite_frames, "walk", way)))
+					_act.tween_callback(func() -> void: body.play(Figures.pick(body.sprite_frames, "walk", way)))
 					_act.tween_interval(0.13)
 			"fade":
 				body.modulate.a = 0.0
@@ -109,7 +109,7 @@ func _perform(still: bool) -> void:
 			_:
 				_act.tween_callback(func() -> void:
 					body.stop()
-					body.play(PunyArt.pick(body.sprite_frames, beat, enemy.facing), SLOW))
+					body.play(Figures.pick(body.sprite_frames, beat, enemy.facing), SLOW))
 				_act.tween_interval(0.4)
 
 

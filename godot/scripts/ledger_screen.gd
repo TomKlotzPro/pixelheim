@@ -294,7 +294,7 @@ func _takes(row: Control, cost: Dictionary) -> void:
 		parts.append([stamp("shared/coin", at.x, at.y), Text.thousands(int(cost["gold"])), GameState.pack.gold >= int(cost["gold"]), m["part"]])
 	var items: Dictionary = cost.get("items", {})
 	for id: String in items:
-		var picture := icon_of(id)
+		var picture := ItemIcons.texture(id)
 		var drawn := Book.drawn(picture, at - picture.get_size() / Book.PX, 2) if picture != null else Book.drawn(null, at)
 		parts.append([drawn, "%d" % int(items[id]), Catalog.held(GameState.pack.items, id) >= int(items[id]), m["thing"]])
 	var by := 0.0

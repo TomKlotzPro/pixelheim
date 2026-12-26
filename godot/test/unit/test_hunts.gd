@@ -64,7 +64,7 @@ func test_each_is_its_kind_grown_with_a_move_and_a_drop_of_its_own() -> void:
 		var drop := Catalog.item(entry["drop"])
 		assert_true(drop.has("slot"), "%s drops gear" % entry["id"])
 		assert_string_contains(String(drop["description"]), "Hunted, never sold")
-		assert_ne(ItemIcons.source(entry["drop"]), "", "%s's drop has an icon" % entry["id"])
+		assert_not_null(ItemIcons.texture(entry["drop"]), "%s's drop has an icon" % entry["id"])
 	var moves := _board().map(func(entry: Dictionary) -> String: return entry["move"]["move"])
 	assert_eq(moves.size(), 5)
 	for move: String in moves:
