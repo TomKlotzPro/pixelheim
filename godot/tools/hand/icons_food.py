@@ -37,17 +37,17 @@ APPLE = rows('''
 
 BREAD = rows('''
 ....33333333..
-..3344w444w43.
-.3333334w44433
-3cccccc3444332
+..3344ww44w43.
+.33334ww4ww433
+3cccccc4ww4332
 3cwwwcc2333322
-3cwcwcc2222221
-.3cwwcc222222.
-.3ccwcc222221.
-.3cwccc222221.
-.3cccoc222211.
+3cwccwc2222221
+.3cwwwc222222.
+.3cwwcc222221.
+.3cccwc222221.
+.3cwwcc222211.
 .3ccccc22211..
-.222222211....''', crown='.12345', ivory='...cw', pale='...o')
+.222222211....''', crown='.12345', ivory='...cw')
 
 
 HONEY_LOAF = rows('''
@@ -285,13 +285,22 @@ def smug_pike(c):
 
 
 def moss_eel(c):
+    """An S under its moss, and still dripping."""
     large = c.w > 16
     z = 26 / 14 if large else 1
     u = np.linspace(0, 1, 160)
     wave = 3 * np.sin(u * 8.4 + .3)
-    x, y = 2.8 + 9.6 * u + wave * .62, 3.6 + 7.6 * u - wave * .7
+    x, y = 2.8 + 9.6 * u + wave * .62, 4.9 + 6.6 * u - wave * .72
     b = Body(c, np.stack([(x - 7.5) * z + (c.w - 1) / 2, (y - 7.5) * z + (c.h - 1) / 2], 1), [(0, 1.1 * z), (.08, 1.6 * z), (.6, 1.4 * z), (1, .4 * z)])
     b.bands((-.1, 'bog', 1), (.5, 'bog', 2), (2, 'bog', 4))
+    if large:
+        for t, q, rows_ in ((.13, -1.1, ['.mM..', 'mmMM.', 'nmmmM', '.n.n.']), (.36, -.9, ['.Mm', 'Mmm', 'mmn', '.n.']), (.56, .2, ['mM..', 'mmMM', '.nmm', '..n.']), (.76, -1, ['.MM.', 'Mmmm', '.nn.'])):
+            c.map(*(k - 1 for k in b.at(t, q)), rows_, key(dry='.nmM'))
+        c.map(9, 23, ['.d.', 'ddD', '.D.'], key(water='...Dd'))
+    else:
+        for t, q, rows_ in ((.2, -.8, ['mM', 'nm']), (.46, -.2, ['mM', '.n']), (.72, -.9, ['MM', 'mn'])):
+            c.map(*b.at(t, q), rows_, key(dry='.nmM'))
+    c.dot(*b.at(.045, -.35), INK)
 
 
 def sunfin(c):
@@ -322,14 +331,14 @@ sssSsssSssssSs
 ...........32.''', oxblood='.12345', straw='..Ss')
 
 HUNTERS_STEW = rows('''
+.......ww.....
 ......ww......
-.....ww.......
 ......ww......
-......ww......
-...DDmmMMDDD..
-.DDmMMMrrgGDD.
-3rrMMmrrrGgrr3
-43rrrrMMrrrr32
+.......ww.....
+...DDDDwwDDD..
+.DDmMMDwwGgDD.
+3rrMMmrrrgGrr3
+43rrrrrMMrrr32
 44333333322221
 .443333322221.
 .443333222211.
@@ -753,11 +762,11 @@ def smugglers_rum(c):
     tone = np.select([f < -.55, f < .15, f < .68], [4, 3, 2], 1)
     seam = np.min([abs(xx - 13.5 - k * half) for k in (-.78, -.4, 0, .4, .78)], axis=0) < .5
     c.fill(body, 'oak', tone - seam)
-    for y in (6.6, 18.6):
-        hoop = body & (yy >= y + 2.6 * round_) & (yy < y + 2.6 * round_ + 2)
-        c.fill(move(hoop, 0, 1) & body, 'oak', np.maximum(tone - 2, 0))
-        c.fill(hoop, 'blackiron', np.select([f < -.5, f < .3], [4, 3], 2))
-        c.fill(hoop & move(hoop, 0, 1), 'blackiron', np.select([f < -.5, f < .3], [3, 2], 1))
+    for y in (7, 20):
+        sag = np.where(abs(xx[0] - 13.5) < 7, 1, 0)[None, :]
+        c.fill(body & (yy == y + sag + 2), 'oak', np.maximum(tone - 2, 0))
+        c.fill(body & (yy == y + sag), 'blackiron', np.select([f < -.5, f < .3], [4, 3], 2))
+        c.fill(body & (yy == y + sag + 1), 'blackiron', np.select([f < -.5, f < .3], [3, 2], 1))
     lid = ellipse(28, 28, 13.5, 4.6, 9, 3)
     c.fill(lid, 'oak', 5); c.fill(lid & (xx > 15), 'oak', 4)
     c.fill(ellipse(28, 28, 13.5, 4.8, 7.4, 2), 'oak', 2)
