@@ -116,13 +116,7 @@ static func _image(frame: Texture2D) -> Image:
 	var cut := frame as AtlasTexture
 	if not _sheets.has(cut.atlas):
 		_sheets[cut.atlas] = cut.atlas.get_image()
-	var drawn := (_sheets[cut.atlas] as Image).get_region(Rect2i(cut.region))
-	if cut.margin.size == Vector2.ZERO:
-		return drawn
-	# The clear room round a frame drawn past its cell (PunyArt._add).
-	var whole := Image.create(cut.get_width(), cut.get_height(), false, drawn.get_format())
-	whole.blit_rect(drawn, Rect2i(Vector2i.ZERO, drawn.get_size()), Vector2i(cut.margin.position))
-	return whole
+	return (_sheets[cut.atlas] as Image).get_region(Rect2i(cut.region))
 
 
 ## The idle pose facing the way `anim` faces (a walk's frames bob and lean;

@@ -112,6 +112,8 @@ func test_a_slain_legend_heads_the_slain_on_the_board() -> void:
 	var board: BountyScreen = autofree(BountyScreen.new())
 	var labels := func() -> Array: return board._rows().map(func(row: Dictionary) -> String: return "%s:%s" % [row["label"], row["enabled"]])
 	assert_eq(labels.call(), ["Old Biscuit:true", "The Drowned Knight:true", "Old Greymaw:false"], "wanted, it leads the wanted")
+	for row: Dictionary in board._rows():
+		assert_not_null(board._beast(row), "%s: drawn on its poster" % row["label"])
 	state.world.legend = Legends.after_fall("old_biscuit", 0, state.progression, state.settlement)
 	assert_eq(labels.call(), ["The Drowned Knight:true", "Old Biscuit:false", "Old Greymaw:false"], "slain, it heads the slain")
 	assert_eq(board._rows()[1]["note"], "LEGEND SLAIN", "a legend's own word")
