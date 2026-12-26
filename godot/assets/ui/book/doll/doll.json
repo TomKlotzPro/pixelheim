@@ -98,11 +98,11 @@
   ],
   "head/Guard-Iron": [
    80,
-   5
+   6
   ],
   "head/Warrior-Wyrm": [
    82,
-   5
+   7
   ],
   "head/Archer-Greymaw": [
    92,
@@ -110,19 +110,19 @@
   ],
   "head/Archer-Oilskin": [
    82,
-   5
+   7
   ],
   "head/Warrior-Blackiron": [
    82,
-   5
+   7
   ],
   "head/Guard-Warden": [
    80,
-   5
+   6
   ],
   "head/Mage-Frost": [
    81,
-   5
+   6
   ],
   "head/Archer-Brakeman": [
    72,
@@ -130,7 +130,7 @@
   ],
   "head/Archer-Purple": [
    83,
-   5
+   7
   ],
   "body/Human-Worker-Red_wind": [
    54,
@@ -178,7 +178,7 @@
   ],
   "body/Archer-Traveler_arm": [
    82,
-   49
+   48
   ],
   "body/Archer-Shadow_wind": [
    48,
@@ -193,7 +193,7 @@
    39
   ],
   "body/Archer-Shadow_arm": [
-   82,
+   80,
    48
   ],
   "body/Archer-Oilskin_wind": [
@@ -225,7 +225,7 @@
    39
   ],
   "body/Archer-Ranger_arm": [
-   82,
+   80,
    48
   ],
   "body/Mage-Midnight_wind": [
@@ -322,7 +322,7 @@
   ],
   "body/Soldier-Blue_arm": [
    82,
-   49
+   48
   ],
   "body/Warrior-Scaled_wind": [
    48,
@@ -473,8 +473,8 @@
    41
   ],
   "weapon/wand_rest": [
-   54,
-   40
+   59,
+   47
   ],
   "shield/buckler": [
    135,
@@ -504,32 +504,32 @@
  "leads": {
   "attack": {
    "sword": [
-    84,
-    78
+    75,
+    100
    ],
    "axe": [
-    85,
-    78
+    66,
+    126
    ],
    "hammer": [
-    85,
-    78
+    83,
+    108
    ],
    "dagger": [
-    84,
-    83
+    78,
+    100
    ],
    "bow": [
-    71,
-    39
+    73,
+    100
    ],
    "staff": [
-    71,
-    30
+    85,
+    100
    ],
    "wand": [
-    54,
-    45
+    77,
+    78
    ],
    "none": [
     81,
