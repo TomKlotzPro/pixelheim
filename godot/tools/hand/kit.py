@@ -97,6 +97,11 @@ PAINTBOX = {
     # the greenskins, grown up (foes_who.py): the orc's and the goblins' hide, the troll's bark and wet stone
     'greenskin': ['27303c', '3f4d4a', '5c6c56', '818b62', 'a9ae78', 'd0cd9a'],
     'oldhide': ['2c2740', '494452', '686459', '888271', 'aaa48c', 'cfcab0'],
+    # wood the sea and the rain have washed grey (things_harbour.py)
+    'drift':   ['33283f', '55434d', '7a665f', 'a08a74', 'c5b18f', 'e6d8b6'],
+    # paint on a house after ten winters: red lead and woad (masonry.py); tone for tone 'red' and 'blue'
+    'madder':  ['451f38', '6f2d3e', '9a4343', 'bd6450', 'dfa27a'],
+    'woad':    ['28295a', '39508a', '5580ac', '88b0ca', 'c8e0e2'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

@@ -93,7 +93,7 @@
         "station": {"work": "waystation_saltmere", "name": "The Saltmere Waystation", "hut": [19, 48], "lamp": [17, 48], "box": [17, 50], "bench": [21, 49], "arrival": [19, 49], "kind": "sea_glass", "find": [18, 49], "visit": [22, 49]},
         "grows": [
           {"news": "Saltmere's lighthouse is mended, new stones on the point.", "line": "Brin says it's only a tower until it's lit. He says it every morning.", "pieces": [{"art": "barrel", "cell": [36, 23]}, {"art": "crate", "cell": [37, 23]}, {"art": "lighthouse_dark", "cell": [35, 29]}]},
-          {"news": "Sea glass in the lantern of Saltmere's lighthouse.", "line": "Every pane picked off the beach by Pip, who wants it known.", "pieces": [{"art": "fish_rack", "cell": [43, 22]}, {"art": "fish_rack", "cell": [45, 22]}, {"art": "lighthouse_mended", "cell": [35, 29]}]},
+          {"news": "Sea glass in the lantern of Saltmere's lighthouse.", "line": "Every pane picked off the beach by Pip, who wants it known.", "pieces": [{"art": "fish_rack", "cell": [38, 23]}, {"art": "fish_rack", "cell": [46, 21]}, {"art": "lighthouse_mended", "cell": [35, 29]}]},
           {"news": "Saltmere's lighthouse is lit again.", "line": "Every boat in the bay saw it. So did Bram, from Pixelheim, he says.", "pieces": [{"art": "lamp_post", "cell": [30, 22], "lit": true}, {"art": "lamp_post", "cell": [42, 21], "lit": true}, {"art": "lighthouse_lit", "cell": [35, 29], "lit": true}]}
         ]
       },

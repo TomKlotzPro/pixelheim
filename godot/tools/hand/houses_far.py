@@ -67,8 +67,8 @@ def walls(c, p, kind, tall=12, seed=1):
         rubble(c, x0, y - tall, x1, y, seed, 3, 3, (3, 6))
     elif kind == 'ashlar':
         ashlar(c, x0, y - tall, x1, y, seed, 4, 4, 8)
-    elif kind in ('timber', 'red'):
-        boards(c, x0, y - tall, x1, y, seed, kind, 3, 3, upright=kind == 'red')
+    elif kind in ('timber', 'madder'):
+        boards(c, x0, y - tall, x1, y, seed, kind, 3, 3, upright=kind == 'madder')
     else:
         c.rect(x0, y - tall, x1, y, C('plaster', 4)); c.rect(x1 - 5, y - tall, x1, y, C('plaster', 3))
         for x in (x0, x1):
@@ -98,8 +98,9 @@ def begin(w, h, col):
 
 
 def end(c, p, cx, chimneys=(), **more):
-    c.outline()
-    return c, p.facts([cx - 3, p.y - 8, cx + 2, p.y], chimneys, **more)
+    d = [cx - 3, p.y - 8, cx + 2, p.y]
+    c.outline(); rooted(c, p.y, int(c.a.sum()), d, wild=.5, tall=2)
+    return c, p.facts(d, chimneys, **more)
 
 
 def far_inn():
@@ -129,7 +130,7 @@ def far_hall():
     c.rect(cx - 3, p.top - 9, cx + 2, p.top - 5, C('timber', 0)); c.rect(cx - 1, p.top - 7, cx, p.top - 6, C('flame', 3))
     for i in range(6):
         c.rect(cx - 5 + i, p.top - 10 - i, cx - 1, p.top - 10 - i, C('stone', 3)); c.rect(cx, p.top - 10 - i, cx + 4 - i, p.top - 10 - i, C('stone', 1))
-    leaf(c, cx, y, 'red', 3)
+    leaf(c, cx, y, 'madder', 3)
     for x in (cx - 14, cx + 14):
         c.map(x - 2, y - 8, WINDOW, PANE); c.rect(x - 4, y - 8, x - 3, y - 5, C('water', 3)); c.rect(x + 3, y - 8, x + 4, y - 5, C('water', 2))
     return end(c, p, cx)
@@ -156,7 +157,7 @@ def far_shop():
     leaf(c, cx, y, 'water', 2); c.map(p.x0 + 4, y - 8, WINDOW, PANE)
     c.rect(cx + 6, y - 6, p.x1 - 3, y - 4, C('timber', 0))
     for i, x in enumerate(range(cx + 5, p.x1, 2)):  # Odo's awning over his fruit
-        c.rect(x, y - 10, x + 1, y - 7, C('red', 3) if i % 2 else C('plaster', 5))
+        c.rect(x, y - 10, x + 1, y - 7, C('madder', 3) if i % 2 else C('plaster', 4))
     for i, x in enumerate(range(cx + 6, p.x1 - 3, 2)):
         c.rect(x, y - 4, x + 1, y - 4, (C('red', 3), C('leaf', 4), C('flame', 2))[i % 3])
     c.rect(cx + 6, y - 3, p.x1 - 3, y, C('timber', 3)); c.rect(cx + 6, y - 1, p.x1 - 3, y - 1, C('timber', 1))
@@ -179,8 +180,8 @@ def far_home_wide():
     c, p, cx, y = begin(3, 2, 1)
     walls(c, p, 'plaster'); rubble(c, p.x0 + 2, y - 12, cx - 9, y, 51, 3, 3, (3, 6)); boards(c, cx + 14, y - 12, p.x1 - 2, y, 52, 'timber', 3, 3)
     roof(c, p.x0, p.x1, p.top + 5, y - 12, 53); roof(c, cx - 12, cx + 12, p.top, y - 13, 54, hip=1)
-    a, b = stack(c, p.x0 + 5, 13, 28), stack(c, cx - 3, 6, 22, 'red')
-    leaf(c, cx, y, 'red', 3); c.map(p.x0 + 5, y - 8, WINDOW, PANE); c.map(p.x1 - 8, y - 8, WINDOW, PANE)
+    a, b = stack(c, p.x0 + 5, 13, 28), stack(c, cx - 3, 6, 22, 'madder')
+    leaf(c, cx, y, 'madder', 3); c.map(p.x0 + 5, y - 8, WINDOW, PANE); c.map(p.x1 - 8, y - 8, WINDOW, PANE)
     return end(c, p, cx, [a, b])
 
 
@@ -201,7 +202,7 @@ def far_lawn_house():
 def far_crimson_house():
     c, p, cx, y = begin(3, 2, 1)
     walls(c, p, 'ashlar')
-    roof(c, p.x0, p.x1, p.top + 1, y - 12, 71, 'red', 3)
+    roof(c, p.x0, p.x1, p.top + 1, y - 12, 71, 'wine', 3)
     for x in range(p.x0 + 5, p.x1 - 3, 2):
         c.dot(x, p.top - 1, C('stone', 1))
     a, b = stack(c, cx - 9, 10, 21, 'stone', 5), stack(c, cx + 5, 10, 21, 'stone', 5)
@@ -218,7 +219,7 @@ def far_farmhouse():
     c, p, cx, y = begin(2, 2, 1)
     walls(c, p, 'timber', 12, 81)
     straw_hat(c, p.x0 - 1, p.x1 + 1, p.top, y - 10, 82, brow=cx)
-    smoke = stack(c, p.x0 + 6, 9, 22, 'red')
+    smoke = stack(c, p.x0 + 6, 9, 22, 'madder')
     leaf(c, cx, y, 'water', 2); c.map(p.x0 + 5, y - 8, WINDOW, PANE)
     c.rect(p.x1 - 5, y - 4, p.x1, y, C('thatch', 4)); c.rect(p.x1 - 5, y - 2, p.x1, y - 2, C('thatch', 2))
     return end(c, p, cx, [smoke])
@@ -242,10 +243,10 @@ def far_home_tile():
     c, p, cx, y = begin(2, 2, 0)
     walls(c, p, 'plaster')
     roof(c, p.x0, p.x1, p.top + 1, y - 12, 101)
-    smoke = stack(c, p.x0 + 5, 8, 23, 'red')
+    smoke = stack(c, p.x0 + 5, 8, 23, 'madder')
     front(c, cx + 15, y - 19, 8, y, 102, ('plaster', 5))
     c.map(cx + 13, y - 9, WINDOW, PANE); c.rect(cx + 12, y - 4, cx + 18, y - 4, C('leaf', 4)); c.dot(cx + 14, y - 4, C('red', 4)); c.dot(cx + 17, y - 4, C('red', 4))
-    leaf(c, cx, y, 'blue', 2)
+    leaf(c, cx, y, 'woad', 2)
     return end(c, p, cx, [smoke])
 
 
@@ -271,7 +272,7 @@ def far_cottage_moss():
     for x, yy in ((18, 27), (24, 24), (31, 28), (36, 25), (28, 32), (21, 33)):
         c.dot(x, yy, C('red', 4) if x % 2 else C('plaster', 5))
     c.rect(p.x1 - 8, 12, p.x1 - 7, 24, C('stone', 2)); c.rect(p.x1 - 9, 11, p.x1 - 6, 12, C('stone', 3))
-    leaf(c, cx, y, 'tile', 3); c.map(cx + 11, y - 8, ROUND, PANE)
+    leaf(c, cx, y, 'copper', 2); c.map(cx + 11, y - 8, ROUND, PANE)
     return end(c, p, cx, [[p.x1 - 7, 11]])
 
 
@@ -281,7 +282,7 @@ def far_cottage_thatch():
     straw_hat(c, p.x0 - 1, p.x1 + 1, p.top + 1, y - 10, 131, brow=cx + 15)
     smoke = stack(c, p.x0 + 7, 9, 23, 'plaster')
     c.map(p.x1 - 12, p.top - 3, ['....aa', 'aaaab.', '.aab..'], {'a': C('thatch', 5), 'b': C('thatch', 3)})  # its straw bird
-    leaf(c, cx, y, 'lilac', 3)
+    leaf(c, cx, y, 'earth', 2)
     c.map(cx + 13, y - 9, ROUND, PANE)
     for x in (cx + 9, cx + 14, cx + 19):  # the hives
         c.rect(x, y - 3, x + 2, y - 1, C('thatch', 4)); c.dot(x + 1, y - 1, INK)
@@ -294,11 +295,11 @@ def far_barn():
     dx = np.abs(xx - m)
     line = p.top - 6 + np.where(dx < 8, dx * .9, 7 + (dx - 8) * 1.9)
     body = (yy >= line) & (yy <= y) & (dx <= 13)
-    c.fill(body, 'red', np.where((xx - m) % 3 == 0, 1, np.where(xx > m + 6, 2, 3)))
+    c.fill(body, 'madder', np.where((xx - m) % 3 == 0, 1, np.where(xx > m + 6, 2, 3)))
     hat = (yy >= line - 4) & (yy < line + 1) & (dx <= 15)
     c.fill(hat, 'stone', np.where(xx < m, 3, 2) + (yy < line - 3))
     c.rect(m - 3, y - 20, m + 3, y - 15, C('timber', 0)); c.rect(m - 3, y - 16, m + 3, y - 13, C('thatch', 4)); c.rect(m - 4, y - 21, m + 4, y - 21, C('plaster', 5))
-    c.rect(m - 7, y - 9, m + 6, y, C('plaster', 5)); c.rect(m - 6, y - 8, m - 1, y, C('red', 3)); c.rect(m, y - 8, m + 5, y, C('red', 2))
+    c.rect(m - 7, y - 9, m + 6, y, C('plaster', 5)); c.rect(m - 6, y - 8, m - 1, y, C('madder', 3)); c.rect(m, y - 8, m + 5, y, C('madder', 2))
     for i in range(6):
         for x in (m - 6 + i, m + i):
             c.dot(x, y - 7 + i, C('plaster', 5)); c.dot(x, y - 2 - i, C('plaster', 4))
@@ -324,17 +325,17 @@ def far_cottage_east():
 def far_blue_house():
     c, p, cx, y = begin(2, 2, 0)
     walls(c, p, 'plaster')
-    roof(c, p.x0, p.x1 - 6, p.top + 2, y - 12, 151, 'blue')
+    roof(c, p.x0, p.x1 - 6, p.top + 2, y - 12, 151, 'woad')
     smoke = stack(c, p.x0 + 4, 10, 24, 'stone', 5)
     t = p.x1 - 7  # the tower, its telescope and its star
     c.rect(t - 6, y - 18, t + 5, y, C('plaster', 5)); c.rect(t + 2, y - 18, t + 5, y, C('plaster', 3))
     for i in range(16):
         k = 8 * (15 - i) // 15
-        c.rect(t - k, y - 18 - i, t, y - 18 - i, C('blue', 4 if i % 3 else 3)); c.rect(t, y - 18 - i, t + k - 1, y - 18 - i, C('blue', 2 if i % 3 else 1))
+        c.rect(t - k, y - 18 - i, t, y - 18 - i, C('woad', 4 if i % 3 else 3)); c.rect(t, y - 18 - i, t + k - 1, y - 18 - i, C('woad', 2 if i % 3 else 1))
     c.map(t - 3, y - 39, ['..a..', 'aabaa', '.aaa.', '.a.a.'], {'a': (C('flame', 3), C('flame', 3)), 'b': (C('flame', 4), C('flame', 4))})
-    c.rect(t - 6, y - 17, t + 5, y - 17, C('blue', 0)); c.map(t - 3, y - 14, ROUND, PANE)
+    c.rect(t - 6, y - 17, t + 5, y - 17, C('woad', 0)); c.map(t - 3, y - 14, ROUND, PANE)
     c.line(t + 1, y - 12, t + 7, y - 15, C('flame', 2)); c.line(t + 1, y - 11, t + 7, y - 14, C('timber', 2))
-    c.map(t - 3, y - 7, WINDOW, PANE); leaf(c, cx, y, 'tile', 3)
+    c.map(t - 3, y - 7, WINDOW, PANE); leaf(c, cx, y, 'timber', 3)
     return end(c, p, cx, [smoke])
 
 

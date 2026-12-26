@@ -31,6 +31,7 @@ class_name Streets
 ## its paving, so a street ends on its stones, never on a ruled line.
 
 const DATA := "res://assets/data/streets.json"
+const FLOOR := "res://assets/world/%s.png"
 ## The looks, in the order the ground's sheets hold them (ground.py's LOOKS):
 ## gravel strewn in the dirt; the streets' cobbles; a castle's grey flags;
 ## the City's sandstone; the Town square's flags; the small setts of a
@@ -132,6 +133,19 @@ static func trodden(map_id: String) -> Dictionary:
 				for x in range(int(r[0]), int(r[0]) + int(r[2])):
 					out[Vector2i(x, y)] = true
 	return out
+
+
+## The floor painted whole for one of `map_id`'s areas at the town's age
+## `tier` (its `floor`: the picture by age, and the cell its corner lies on;
+## tools/hand/square.py): {"art": its path, "at": Vector2i, "rect": the
+## area's cells}, {} for none.
+static func floor_of(map_id: String, tier: int) -> Dictionary:
+	for area: Dictionary in areas(map_id):
+		var painted: Dictionary = area.get("floor", {})
+		var art := look_at(painted, tier)
+		if art != "":
+			return {"art": FLOOR % art, "at": Vector2i(int(painted["at"][0]), int(painted["at"][1])), "rect": _rect(area)}
+	return {}
 
 
 ## An area's look at the town's age `tier`: its look from the newest age it

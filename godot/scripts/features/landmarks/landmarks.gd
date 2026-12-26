@@ -98,7 +98,7 @@ const SETS := {
 }
 ## What a letter stands for: the pictures of the family it comes in (Woods),
 ## how many cells it blocks (none: walked through, or flat), whether it lies
-## flat. The well is still the Medieval Age's own (WELL).
+## flat. The well is one of our own things (WELL).
 const PIECES := {
 	"O": {"in": [Woods.GIANT], "blocks": 2},
 	"T": {"in": ["oak_1", "oak_4"]},
@@ -120,13 +120,13 @@ const PIECES := {
 	"l": {"in": ["stump_2"], "blocks": 1},
 	"R": {"in": ["rock_1", "rock_2", "rock_4"], "blocks": 1},
 	"S": {"in": ["stone_1", "rock_3", "stone_2", "stone_3"], "blocks": 1},
-	"W": {"in": [""], "blocks": 2},
+	"W": {"in": [WELL], "blocks": 2},
 	"1": {"in": ["flower_red_1", "flower_red_2"], "flat": true},
 	"2": {"in": ["flower_lilac_1", "flower_lilac_2"], "flat": true},
 	"3": {"in": ["flower_white_1", "flower_white_2"], "flat": true},
 	"4": {"in": ["flower_yellow_1", "flower_yellow_2"], "flat": true},
 }
-const WELL := Rect2(2320, 224, 32, 32)
+const WELL := "well_old"
 const WALL := "#"
 const FLOOR := "_"
 const WATER := "~"
@@ -316,20 +316,15 @@ func build(view: MapView, slices: Slicer) -> void:
 	var stand: Array = laid["stand"]
 	slices.add_each("decor_landmarks", ceili(stand.size() / float(STAND_A_SLICE)), func(i: int) -> void:
 		for one: Dictionary in stand.slice(i * STAND_A_SLICE, (i + 1) * STAND_A_SLICE):
-			if one["piece"] != "":
+			if one["piece"] != WELL:
 				view.add_wood(one["piece"], one["foot"])
 				continue
-			var well := Sprite2D.new()
-			var cut := AtlasTexture.new()
-			cut.atlas = load(PunyTown.SHEET)
-			cut.region = WELL
-			well.texture = cut
+			var well := Node2D.new()
 			well.position = one["foot"]
-			well.offset = Vector2(0, -WELL.size.y / 2.0)
-			well.material = view.decor_still
 			well.add_to_group("decor")
+			PropsLayer.stand_thing(well, WELL, Vector2.ZERO)
 			view.actors.add_child(well)
-			cast(view, well.position, WELL.size.x, WELL.size.y / 2.0))
+			cast(view, well.position, HamletArt.size(WELL).x - 2.0, TILE))
 
 
 ## The flowers, flat on the ground (the hero walks through them), drawn as
