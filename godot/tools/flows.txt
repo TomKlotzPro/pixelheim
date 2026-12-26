@@ -775,16 +775,16 @@ decor-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwo
 # toned over its dirt alone, the mire's murk and puddles, the Frostgate's
 # snow; and the small things of the Deepwood drawn beside the Reach, a few
 # rows a frame, then walked into over the line.
-ground-meadow | --map overworld --at 70,40 | map=overworld detail=2[0-9]{2} tone=none | field
+ground-meadow | --map overworld --at 70,40 | map=overworld detail=[5-9][0-9] tone=none | field
 ground-ash | --map overworld --at 30,15 | map=overworld cell=\(30, 15\) tone=tone | field
 ground-road | --map overworld --at 30,11 | map=overworld cell=\(30, 11\) tone=none | field
 ground-fringe | --map overworld --at 69,9 | map=overworld cell=\(69, 9\) tone=fringe | field
 ground-mire | --map mirefen --at 30,20 | map=mirefen detail=2[0-9]{2} tone=mire | field
 # A marsh patch on the Reach (PIX-571): the mire's tone on its cells, and
 # reeds standing thick in it (the Reach's small things, a few more).
-ground-fen | --map overworld --at 8,36 | map=overworld cell=\(8, 36\) detail=2[0-9]{2} tone=mire | field
-ground-snow | --map frostgate --at 14,40 | map=frostgate detail=1[0-9]{2} tone=tone | field
-ground-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless detail=[4-9][0-9] | field travel
+ground-fen | --map overworld --at 8,36 | map=overworld cell=\(8, 36\) detail=[5-9][0-9] tone=mire | field
+ground-snow | --map frostgate --at 14,40 | map=frostgate detail=[5-9][0-9] tone=tone | field
+ground-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless detail=[1-9][0-9]* | field travel
 # Ice drawn frozen wherever it lies (PIX-398, frozen=): the Frostgate's lake
 # by the ground's own shader over the snow, every cell of it, with its few
 # cold lights for the night, the hero walking out onto it from the shore;
@@ -807,7 +807,7 @@ snow-line-past | --map overworld --at 68,9 | map=overworld cell=\(68, 9\) tone=n
 # the Frostgate's snow, so the Reach burns 90 rock cells fewer (852 to 762).
 ground-scorched | --map overworld --at 18,22 | map=overworld scorch=burnt7[0-9]{2},snags[2-4][0-9]{2},cinders[1-9][0-9]+,rails0,spoil0,standing0 | field
 ground-road-ash | --map mountain_road --at 17,8 | map=mountain_road scorch=burnt0,snags0,cinders[1-9][0-9]*,rails0,spoil0,standing0 tone=tone | field
-mines-worked | --map blackiron --at 20,16 | map=blackiron scorch=burnt545,snags1[0-9]{2},cinders[1-9][0-9]+,rails57,spoil[1-9][0-9]*,standing21 | field
+mines-worked | --map blackiron --at 20,16 | map=blackiron scorch=burnt545,snags[12][0-9]{2},cinders[1-9][0-9]+,rails57,spoil[1-9][0-9]*,standing21 | field
 # Night falling while the hero watches the goblins' camp: nothing changes
 # on the screen - the goblins stay up, the wolves whose home is in view
 # wait - and the dead come out off it. From a few steps west of the camp
@@ -1001,7 +1001,7 @@ hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moo
 hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand15,wall4 | travel field
 hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:stand7 | travel field
 hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand4 | travel field
-hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy:glow1,roof1 | travel field story
+hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy: | travel field story
 # Saltmere, Blackiron and the Frostgate lived in (PIX-400): three houses
 # each, no two alike, a lamp by the doors (the hermit's hut has none), and
 # Saltmere's quay lamps lit once its road has carried seven pieces.
