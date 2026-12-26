@@ -54,6 +54,7 @@ var nameplate_door := Vector2i(-1, -1)
 ## How far over its door's cell the nameplate stands, in world pixels: over
 ## a sign's board, or just over a way out (PIX-292: an entry's `over`).
 var nameplate_over := 0.0
+var nameplate_under := false
 ## How long the nameplate takes to fade in or out, in seconds.
 const PLATE_FADE_S := 0.15
 ## Where the hero has come to (PlaceTitle, PIX-269): the place and region
@@ -970,6 +971,9 @@ func update_nameplate() -> void:
 	if near["door"] != nameplate_door:
 		nameplate_door = near["door"]
 		nameplate_over = float(near.get("over", TILE))
+		# Come at from above (a stair down, the way out risen before the
+		# hero), it hangs under: over the door, it hid who stood there.
+		nameplate_under = near.get("node") == null and world.player.position.y < nameplate_door.y * TILE
 		(nameplate.get_child(0).get_child(0) as Label).text = near["name"]
 		(nameplate.get_child(0).get_child(1) as Label).text = near["about"]
 		(nameplate.get_child(0).get_child(1) as Label).visible = near["about"] != ""
@@ -977,9 +981,9 @@ func update_nameplate() -> void:
 		nameplate.show()
 		nameplate.modulate.a = 0.0
 	# Over the board, wherever the camera has the door on screen.
-	var top := Vector2(nameplate_door.x * TILE + TILE / 2.0, nameplate_door.y * TILE - nameplate_over)
+	var top := Vector2(nameplate_door.x * TILE + TILE / 2.0, (nameplate_door.y + 1.25) * TILE if nameplate_under else nameplate_door.y * TILE - nameplate_over)
 	var canvas := get_viewport().get_canvas_transform()
-	var screen := canvas * top
+	var screen := canvas * top + Vector2(0, nameplate.size.y if nameplate_under else 0.0)
 	# A hanging sign's half width on the screen (its bracket's); a signpost,
 	# a hut and a way out have no board to keep clear of.
 	var board := ShopSign.WIDE / 2.0 * canvas.get_scale().x if near.get("node") != null else 0.0

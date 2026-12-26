@@ -257,7 +257,7 @@ func test_pell_comes_home_once_his_letter_is_delivered_and_the_ingot_won() -> vo
 	_win("seam_warden")
 	assert_false(state.holdings.is_settled("mines_pell"), "he waits for his letter")
 	var said: String = state.questing.deliver("mines_pell")
-	assert_string_contains(said, "canary", "packing, canary and all")
+	assert_string_contains(said, "a cage", "packing: her cage hangs there whether she is back or not")
 	assert_true(state.holdings.is_settled("mines_pell"))
 	assert_has(state.reveals, "settler:mines_pell", "the town's tour stops at the forge")
 	var home := Npcs.by_id("mines_pell", state.settlement.settlers)

@@ -338,7 +338,7 @@ func _pick(index: int) -> void:
 func _show() -> void:
 	text.text = npc["lines"][page]
 	if face != null:
-		face.texture = Faces.of(_speaker(), text.text, npc.get("smiles", []))
+		face.texture = Faces.of(_speaker(), text.text, npc.get("smiles", []), npc.get("grave", []))
 		_stir(-FACE_PX, Tween.EASE_IN)
 	var last: bool = page >= npc["lines"].size() - 1
 	counter.text = "" if npc["lines"].size() == 1 else "%d / %d" % [page + 1, npc["lines"].size()]

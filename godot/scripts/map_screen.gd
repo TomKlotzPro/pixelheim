@@ -367,7 +367,8 @@ func _show() -> void:
 	painting.paint(on_page, px, home, destination)
 	title.text = Depths.page_title(page)
 	pager.visible = pages.size() > 1
-	counter.text = "%d / %d" % [pages.find(page) + 1, pages.size()]
+	# "Map" before it: alone beside a dungeon's name it read as its floor.
+	counter.text = Text.t("Map %d / %d") % [pages.find(page) + 1, pages.size()]
 	# The legend's marks are the page's: a choice on it (W or S) keeps them.
 	if _legend_for != page:
 		_legend_for = page

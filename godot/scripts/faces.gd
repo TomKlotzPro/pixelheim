@@ -11,11 +11,12 @@ const ART := "res://assets/ui/faces/%s.png"
 ## `sprite`'s face as they say `line`, null while nobody has drawn them.
 ## `<sprite>-2` is a second mood, for a line that laughs or shouts (« ! ») or
 ## that their record picks by hand (npcs.json `smiles`: Maren teases without
-## raising her voice).
-static func of(sprite: String, line := "", smiles := []) -> Texture2D:
+## raising her voice). `<sprite>-3` is a third, for the `grave` ones: what
+## Maren owns to at the shrine.
+static func of(sprite: String, line := "", smiles := [], grave := []) -> Texture2D:
 	sprite = drawn_as(sprite)
-	var second := ART % (sprite + "-2")
-	var path := second if ("!" in line or line in smiles) and ResourceLoader.exists(second) else ART % sprite
+	var mood := ART % (sprite + ("-3" if line in grave else "-2"))
+	var path := mood if ("!" in line or line in smiles or line in grave) and ResourceLoader.exists(mood) else ART % sprite
 	return load(path) as Texture2D if ResourceLoader.exists(path) else null
 
 

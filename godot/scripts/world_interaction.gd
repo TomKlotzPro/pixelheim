@@ -566,6 +566,8 @@ func talk(npc: Dictionary) -> void:
 	if npc["id"] == "elder" and Letters.fifth_due(GameState.progression, GameState.settlement):
 		npc = npc.duplicate()
 		npc["lines"] = Letters.confession_lines()
+		# She tells it with nothing in her hand, until the letter.
+		npc["grave"] = npc["lines"].slice(0, -1)
 		box.npc = npc
 		world.add_child(box)
 		return

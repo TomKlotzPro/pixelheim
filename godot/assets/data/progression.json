@@ -2352,7 +2352,7 @@
         "id": "home",
         "label": "Come home.",
         "detail": "He takes a room at the inn and a bench by the fountain, and argues with Maren every day.",
-        "reply": "Morvax: \"...Is the stew still on?\""
+        "reply": "Morvax: \u201c...Is the stew still on?\u201d"
       },
       {
         "id": "stay",

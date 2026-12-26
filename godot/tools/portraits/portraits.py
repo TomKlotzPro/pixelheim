@@ -1,13 +1,13 @@
 """Maren, Bram and Pell: the three to look at before drawing another. README.md goes with them."""
 from sitter import *
 
-def maren(second=False):
-    """The one who kept the letters: a quill behind her ear, the last one still in her hand."""
-    s = Sitter('pale', (32, 23), 5, jaw=-1.2, chin=.2, cheek=-.5); H = SNOW
+def maren(second=False, grave=False):
+    """The one who kept the letters: a quill behind her ear, the last one still in her hand. `grave`: what she has to say isn't in a letter."""
+    s = Sitter('pale', (32, 24 if grave else 23), 9 if grave else 5, jaw=-1.2, chin=.2, cheek=-.5); H = SNOW
     s.cel([(38, 8), (43.6, 13), (45, 24), (45, 34), (48, 44), (44, 49, 1), (38, 44), (38, 20)], H, lines=[(3, 1, (43, 28), (43, 37), (45, 45)), (2, 3, (41, 30), (41, 38), (43, 46))])
     s.bust(VIOLET, y=1); s.neck(-1.6)
     s.cel([(20, 43, 1), (25, 49), (31, 53, 1), (38, 48), (42, 44, 1), (44, 47), (39, 55), (32, 60, 1), (24, 56), (17, 47)], VIOLET, lines=[(2, 2, (22, 49), (27, 54), (31, 57))])
-    s.face(2); s.eyes('glad' if second else 'calm', '6a78a0'); s.nose(.6, .2, .5); s.brows(SNOW[1:] + [SNOW[3]], w=1.8); s.mouth('smile', .5); s.put(fill(s.T([(-9.6, 8.4), (-6.4, 10), (-7.4, 13.4), (-9.6, 11.6)])), s.S[2], s.f)
+    s.face(2); s.eyes('glad' if second else 'low' if grave else 'calm', '6a78a0'); s.nose(.6, .2, .5); s.brows(SNOW[1:] + [SNOW[3]], *([((-10.4, -2.6), (-6.4, -4.8), (-2, -5.4)), ((1.8, -5.6), (4.4, -4.8), (7.2, -2.8))] if grave else []), w=1.8); s.mouth('down' if grave else 'smile', .5); s.put(fill(s.T([(-9.6, 8.4), (-6.4, 10), (-7.4, 13.4), (-9.6, 11.6)])), s.S[2], s.f)
     for lens in ([(-9.6, 3.2), (-8.8, 5.6), (-5.6, 6.8), (-2.4, 5.6), (-1.6, 3.2)], [(2.4, 3.2), (2.8, 5.4), (4.6, 6.4), (6.6, 5.2), (7.2, 3.2)]):  # half-moons, low on the nose
         s.put(fill(s.T(lens)), mix(s.S[0], 'd8eef4', .6), s.f); s.put(stroke(s.T(lens)), BRASS[2], s.f); s.put(stroke(s.T([lens[0], lens[-1]])), BRASS[1], s.f)
     s.put(stroke(s.T([(-1.6, 3.2), (.4, 2.4), (2.4, 3.2)])) | stroke(s.T([(-9.6, 3.2), (-13, 1.4)])), BRASS[2], s.f)
@@ -15,6 +15,7 @@ def maren(second=False):
     l = s.cel([(33, 6), (25, 5.4), (17, 10), (14.4, 19), (13.6, 31), (9.6, 44), (5, 55), (5.6, 66, 1), (15, 66, 1), (19, 55), (22, 44), (21, 33), (21.4, 25), (24, 17), (29, 12), (34, 10.4, 1)], H,
               [[(21, 26), (19, 36), (19, 48), (13, 62), (16, 66), (24, 48), (23, 30)]], lines=[(3, 1.6, (17.6, 24), (17, 36), (13, 50), (11, 62)), (0, 2.4, (23, 11), (17.6, 20), (16, 32), (11, 47)), (2, 2, (28, 9), (21, 15), (18.6, 24)), (3, 1, (31, 8), (24, 12), (20.6, 20)), (2, 2, (14, 38), (10, 48), (8, 58))])
     r = s.cel([(33, 6), (40, 8), (44, 14), (45, 23), (44.6, 32, 1), (42.6, 25), (40.6, 17), (37.6, 12), (34, 10.4, 1)], H, [[(41, 12), (46, 20), (45, 32), (42, 24)]], lines=[(3, 1, (36, 9), (40.6, 13), (43, 21))]); s.cast(l | r)
+    if grave: return s
     s.letter((51, 52), -9); s.cel([(62, 66, 1), (45, 66, 1), (42, 63), (45, 60.6), (55, 61), (63, 58, 1)], VIOLET, edge=(1, 1)); s.hand('hold', 36, 54); return s
 
 def cheese(s):
@@ -58,4 +59,4 @@ def pell(bird=True):
             s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'a'}, Y[0]); s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'b'}, Y[1]); s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'c'}, Y[2])
     return s
 
-CAST = {'maren': maren, 'maren-2': lambda: maren(True), 'bram': bram, 'bram-2': lambda: bram(True), 'pell': pell, 'pell-alone': lambda: pell(False)}
+CAST = {'maren': maren, 'maren-2': lambda: maren(True), 'maren-3': lambda: maren(grave=True), 'bram': bram, 'bram-2': lambda: bram(True), 'pell': pell, 'pell-alone': lambda: pell(False)}
