@@ -3841,6 +3841,10 @@ msgid "Dungeons are cut in rock: past the walls the stone goes dark block by blo
 msgstr "Les donjons sont taillés dans la roche : derrière les murs, la pierre s'enfonce dans le noir bloc par bloc, le sol est usé là où l'on marche, et les torches brûlent plus fort sur la roche mouillée et le minerai"
 
 #: assets/data/changelog.json
+msgid "Dungeons are no longer cut out of the dark: past their walls there is rock now, and old things asleep in it. Look twice in the Sea Cave"
+msgstr "Les donjons ne sont plus découpés dans le noir : derrière leurs murs il y a la roche, et de vieilles choses endormies dedans. Regardez-y à deux fois dans la Grotte marine"
+
+#: assets/data/changelog.json
 msgid "Dungeons live in the world now: walk to the mountain gate to climb"
 msgstr "Les donjons font désormais partie du monde : marchez jusqu'à la porte de la montagne pour grimper"
 
@@ -4175,6 +4179,10 @@ msgstr "Chaque ennemi a désormais sa propre voix quand il mord, encaisse un cou
 #: assets/data/changelog.json
 msgid "Every hero starts as a survivor of the Night of Ash: plain worker's clothes in the colour you chose, whatever the role; hero creation still shows the role's full kit, what you'll become, and gear shows on you as you put it on"
 msgstr "Chaque héros commence en rescapé de la Nuit des Cendres : des habits d'ouvrier dans la couleur choisie, quel que soit le rôle ; la création du héros montre toujours l'équipement complet du rôle, ce que vous deviendrez, et l'équipement apparaît sur vous à mesure que vous l'enfilez"
+
+#: assets/data/changelog.json
+msgid "Every house has its yard: Vex keeps bees behind the shop, the inn its cart and its trough. And the rain falls out there, not on your bed"
+msgstr "Chaque maison a sa cour : Vex élève des abeilles derrière la boutique, l'auberge range là sa charrette et son abreuvoir. Et la pluie tombe dehors, pas sur votre lit"
 
 #: assets/data/changelog.json
 msgid "Every interior doubled: your house is a real home now, and the shops have proper floors to browse"
@@ -6575,6 +6583,10 @@ msgstr "Au-delà de dix"
 #: assets/data/changelog.json
 msgid "Past the Frostgate the far ridge is snowy too, the rock beside it is toned as snow or burnt rock instead of a lime lawn, and no ridge burns under the snow"
 msgstr "Au-delà de la Porte-Givre la crête lointaine est enneigée elle aussi, la roche voisine prend le ton de la neige ou de la roche brûlée au lieu d'une pelouse vert citron, et aucune crête ne brûle sous la neige"
+
+#: assets/data/changelog.json
+msgid "Past the Walls"
+msgstr "Derrière les murs"
 
 #: assets/data/changelog.json
 msgid "Paths claim the wardrobe: every path dyes your garb in its colours, deepening with each rank - a Warlord finally LOOKS like a Warlord"
@@ -9233,6 +9245,10 @@ msgid "The story says what really happened: five of the village climbed to mend 
 msgstr "L'histoire dit ce qui s'est vraiment passé : cinq villageois sont montés réparer le sceau et une seule est revenue, le rêve compte trois torches, et Fafnyr est éveillé sur son trésor"
 
 #: assets/data/changelog.json
+msgid "The story's dreams and its great scenes are staged anew: closer, slower, and lit by lanterns where it matters"
+msgstr "Les rêves et les grandes scènes de l'histoire sont remis en scène : de plus près, plus lentement, à la lueur des lanternes quand il le faut"
+
+#: assets/data/changelog.json
 msgid "The stray stubs of plaster wall standing in the town's rooms are gone: the smithy's furnaces and the shop's shelves stand side by side, and the split counters are joined into one"
 msgstr "Les bouts de mur en plâtre qui traînaient dans les pièces du village ont disparu : les fourneaux de la forge et les étagères de la boutique sont côte à côte, et les comptoirs coupés en deux n'en font plus qu'un"
 
@@ -9777,6 +9793,10 @@ msgid "Village projects write Odo, Hilda and Vex with capitals, the Night of Bel
 msgstr "Les Chantiers du village écrivent Odo, Hilda et Vex avec une majuscule, la Nuit des Cloches ne répète plus Objectif, et l'en-tête des Stats décompte les points à mesure que vous les dépensez"
 
 #: assets/data/changelog.json
+msgid "Villagers and beasts put their feet down where they walk. You bend to what you pick up, chests spring open, and fishing has a rod at last"
+msgstr "Villageois et bêtes posent vraiment les pieds par terre. Vous vous baissez pour ramasser, les coffres s'ouvrent d'un coup, et la pêche a enfin sa canne"
+
+#: assets/data/changelog.json
 msgid "Villagers and foes drawn like you turn smoothly too"
 msgstr "Les villageois et les ennemis dessinés comme vous tournent eux aussi en douceur"
 
@@ -10199,6 +10219,10 @@ msgstr "Vous pouvez posséder une MAISON. La porte close au sud du village annon
 #: assets/data/changelog.json
 msgid "You hear planks under your feet on the jetty and the boardwalks, the sea at the piles and the boats creaking by night, cloth in the wind and a burnt stead's embers"
 msgstr "On entend les planches sous ses pieds sur la jetée et les pontons, la mer contre les pieux et les barques qui grincent la nuit, le linge au vent et les braises d'une ferme brûlée"
+
+#: assets/data/changelog.json
+msgid "You run now instead of skating, and a roll is a real roll, head over heels"
+msgstr "Vous courez pour de bon au lieu de patiner, et une roulade est une vraie roulade, la tête la première"
 
 #: assets/data/changelog.json
 msgid "You step on and off a boardwalk at its ends: the water beside it is deep enough to stop you"
@@ -20845,8 +20869,8 @@ msgid "Black iron with our five marks on it. We dug the seal's iron at Blackiron
 msgstr "Du fer noir, frappé de nos cinq marques. Le fer du sceau, nous l'avons extrait nous-mêmes à Fernoir."
 
 #: assets/data/story.json
-msgid "By noon the wood is back against the wall, and there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling."
-msgstr "À midi, le bois est de retour contre le mur, et il n'y a pas un coin dedans. Maren n'a pas dit merci. Elle a demandé du petit bois."
+msgid "By noon there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling."
+msgstr "À midi, il n'y a pas un coin dedans. Maren n'a pas dit merci. Elle a demandé du petit bois."
 
 #: assets/data/story.json
 msgid "By the throne stands one small brass lamp, a house stamped on its shade. It goes in the satchel."
@@ -20875,6 +20899,10 @@ msgstr "Tout le monde recule d'un pas. Sauf Maren."
 #: assets/data/story.json
 msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
 msgstr "Fafnyr est allongé au soleil sur le sommet, libre, et entrouvre un œil en vous voyant."
+
+#: assets/data/story.json
+msgid "Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
+msgstr "Fafnyr s'affaisse sur la place, à bout de forces, et le collier le tire : vers le nord, toujours vers le nord."
 
 #: assets/data/story.json
 msgid "Fafnyr, overhead"
@@ -20929,8 +20957,16 @@ msgid "Fifty years of tally marks, a stroke for every lamp lit in the valley. Th
 msgstr "Cinquante ans de bâtons, un trait pour chaque lampe allumée dans la vallée. La dernière rangée dit quarante."
 
 #: assets/data/story.json
+msgid "Five keepsakes, five lanterns: Tam's ladle, Liane's lantern, Oskar's shield, Maren's promise, the last ingot."
+msgstr "Cinq souvenirs : la louche de Tam, la lanterne de Liane, le bouclier d'Oskar, la promesse de Maren, le dernier lingot."
+
+#: assets/data/story.json
 msgid "Forty-two lamps"
 msgstr "Quarante-deux lampes"
+
+#: assets/data/story.json
+msgid "Ground tiles by Shade (merchant-shade.itch.io)"
+msgstr "Tuiles du sol : Shade (merchant-shade.itch.io)"
 
 #: assets/data/story.json
 msgid "He carried Liane the last mile up and complained the whole way. And Hale kept it fifty years?"
@@ -20963,10 +20999,6 @@ msgstr "Les petits feux, je ne sais pas faire. …Rapportez-la."
 #: assets/data/story.json
 msgid "I was so proud of that mark. Look at it. Still there."
 msgstr "J'étais si fière de cette marque. Regardez-la. Toujours là."
-
-#: assets/data/story.json
-msgid "Icons by Shade (merchant-shade.itch.io)"
-msgstr "Icônes : Shade (merchant-shade.itch.io)"
 
 #: assets/data/story.json
 msgid "It is for the lamp man. I am no good with small fires."
@@ -21117,10 +21149,6 @@ msgid "The mountain is quiet, the tavern isn't, and the cheese has never tasted 
 msgstr "La montagne est calme, la taverne beaucoup moins, et le fromage n'a jamais été aussi bon."
 
 #: assets/data/story.json
-msgid "The sky turns grey behind the mountain. Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
-msgstr "Le ciel grisaille derrière la montagne. Fafnyr s'affaisse sur la place, à bout de forces, et le collier le tire : vers le nord, toujours vers le nord."
-
-#: assets/data/story.json
 msgid "The tally marks"
 msgstr "Les bâtons"
 
@@ -21167,10 +21195,6 @@ msgstr "Vous rêvez de la montagne dans le noir, et tout là-haut d'une seule la
 #: assets/data/story.json
 msgid "You dream you are very large, very old, and lying on something with too many corners."
 msgstr "Vous rêvez que vous êtes une bête immense, très vieille, couchée sur quelque chose qui a beaucoup trop de coins."
-
-#: assets/data/story.json
-msgid "You set the five keepsakes in the five lanterns: Tam's ladle, the last ingot, Oskar's shield, Liane's lantern and Maren's promise."
-msgstr "Vous posez les cinq souvenirs dans les cinq lanternes : la louche de Tam, le dernier lingot, le bouclier d'Oskar, la lanterne de Liane et la promesse de Maren."
 
 #: assets/data/story.json
 msgid "You wake to Hilda's hammer across the square, and a canary telling it off."

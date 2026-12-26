@@ -25,6 +25,12 @@ extends Screen
 ## clock, in place of the world, and what is told is written in ink on a
 ## strip of the book's paper along its foot, in place of the letterbox.
 ##
+## Who acts in a place is told their next gesture by `name`, and keeps who they
+## are and where their walk ended (stood_anew): an `anim` played, held on a
+## `frame` or on its `last`, run `back` or at a `speed`. The world's own hero
+## only stands: a `hero` actor, dressed as they are, acts for them. A "prop"
+## lays one of our pieces there, a "strip" plays one of the world's effects.
+##
 ## A step may ask something of the save: `when` it holds, or `unless` it does
 ## (a main quest step's conditions, MainQuest.holds), so one scene tells what
 ## this hero did.
@@ -37,7 +43,7 @@ const TYPE_S := 0.035
 ## The least a line stands whole once it has typed itself out (s).
 const WHOLE_S := 1.2
 ## What a step can be.
-const KINDS := ["stage", "fade", "caption", "card", "tint", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "glow", "sound", "dream", "show", "lamps"]
+const KINDS := ["stage", "fade", "caption", "card", "tint", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "glow", "sound", "dream", "show", "lamps", "prop", "strip"]
 ## The longest a scene holds its frame for its theme's pack (the web's,
 ## PIX-518), in seconds: past them it plays to the game's own tune.
 const THEME_WAIT_S := 6.0
@@ -485,6 +491,12 @@ func _run(step: Dictionary) -> void:
 			if _placed:
 				_took["lamps"] = true
 				LightsLayer.light_lamps(world.view, int(step.get("lit", world.view.lamps.size())), Vector2i(_cell(step.get("from", [0, 0]))))
+		"prop":
+			_prop(step)
+		"strip":
+			# One of the world's own effects, once, on `cell`: a puff of smoke, a burst of sparks.
+			if _placed and not _passing:
+				world.fx.skills.play(step["strip"], null, _px(step["cell"]))
 		"fade":
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
@@ -659,7 +671,8 @@ func _place(step: Dictionary) -> void:
 		camera.limit_top = -10000000
 		camera.limit_right = 10000000
 		camera.limit_bottom = 10000000
-	if world.map.id != String(step["map"]):
+	# Or drawn again as it stands since (`anew`: the wood by Maren's wall).
+	if world.map.id != String(step["map"]) or step.get("anew", false):
 		world.arrival.set_scene(world.load_map(String(step["map"])))
 	# What a night or an ending set out in the place, set out again in the
 	# place drawn anew (`set`: the Night of Bells' lanterns, an ending's).
@@ -700,7 +713,7 @@ func _place(step: Dictionary) -> void:
 ## again, at the end.
 func _alive() -> void:
 	var modes: Dictionary = _took["modes"]
-	for node: Node in [world.actors, world.view.props, world.lights, world.atmosphere, world.camera_rig.camera]:
+	for node: Node in [world.actors, world.view.props, world.lights, world.atmosphere, world.fx, world.camera_rig.camera]:
 		if node == null:
 			continue
 		if not modes.has(node.get_instance_id()):
@@ -779,10 +792,11 @@ func _give_back() -> void:
 	_took = {}
 
 
-## The world's steps at `hour` ("21:30") of the scenes' dry day.
+## The world's steps at `hour` ("21:30") of the scenes' dry day: the small
+## hours are its last, not those of the day before, where it may rain.
 static func steps_at(hour: String) -> float:
 	var parts := hour.split(":")
-	return DRY_DAY * DayNight.DAY_CYCLE_STEPS + int(parts[0]) * 60 + int(parts[1]) - DayNight.MORNING_MINUTE
+	return DRY_DAY * DayNight.DAY_CYCLE_STEPS + posmod(int(parts[0]) * 60 + int(parts[1]) - DayNight.MORNING_MINUTE, 1440)
 
 
 ## A cell given in a step, whole or part-way between two ([12.5, 17]).
@@ -827,7 +841,8 @@ func _turn(step: Dictionary) -> void:
 	if not _placed:
 		return
 	var from := GameState.world.steps
-	var to := steps_at(String(step["to"]))
+	# Forward, past six in the morning too, where the day's count starts again.
+	var to := from + fposmod(steps_at(String(step["to"])) - from, DayNight.DAY_CYCLE_STEPS)
 	var night := [DayNight.is_night(from)]
 	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
 		GameState.world.steps = lerpf(from, to, share)
@@ -915,6 +930,8 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	for i in range(1, points.size()):
 		lengths.append(lengths[-1] + points[i - 1].distance_to(points[i]))
 	var anim := String(step.get("anim", "walk"))
+	# Folk step here too by the ground they cover (Gait), where the sheet says how far a step goes: by the clock they ran on the spot.
+	var stride := float(FigureArt.about(spec["sheet"]).get("stride", 0.0)) * size
 	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
 		var along := lengths[-1] * (0.0 if apart else share)
 		var leg := 1
@@ -925,8 +942,41 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 		# `dir`: a step back, still facing what they step back from.
 		var dir := String(step.get("dir", ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")))
 		var wanted := Figures.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
+		# `last`: moved as it lies (the collar's pull on Fafnyr).
+		if step.get("last", false):
+			return
 		if sprite.animation != wanted:
-			sprite.play(wanted), body, false, still)
+			sprite.play(wanted)
+		if stride > 0.0 and wanted.begins_with("walk"):
+			sprite.pause()
+			sprite.frame = int(along / stride) % sprite.sprite_frames.get_frame_count(wanted), body, false, still)
+
+
+## Something laid in the place itself, its foot on `cell`: a `piece` of our
+## own things, or of another `family` of them (WorldArt), sorted among its
+## houses and folk. Named, a later step of that name takes it away (`gone`).
+func _prop(step: Dictionary) -> void:
+	if not _placed:
+		return
+	var named := String(step.get("name", ""))
+	if step.get("gone", false):
+		(cast[named] as Node).queue_free()
+		return
+	var family := String(step.get("family", "things"))
+	var piece := WorldArt.sprite(family, step["piece"])
+	piece.position = _px(step["cell"]) + LampArt.FIVE_FOOT
+	# On something of the place: that many pixels up, still sorted by its foot.
+	piece.offset.y -= float(step.get("lift", 0.0))
+	# What shines of it, the night on it or not.
+	var shines := WorldArt.sprite(family, step["piece"], true)
+	shines.offset = piece.offset
+	shines.material = Lights.unshaded()
+	piece.add_child(shines)
+	piece.add_to_group(STAGED)
+	piece.add_to_group("decor")
+	world.actors.add_child(piece)
+	if named != "":
+		cast[named] = piece
 
 
 ## A dream's look over the real place (PIX-577): the corners fall into the
@@ -1077,7 +1127,7 @@ func _actor(step: Dictionary) -> void:
 			# In a place the actor is stood anew as this step says, what it
 			# was kept but what it says anew: Fafnyr, his collar off, takes off.
 			var was: Node = cast[named]
-			var again: Dictionary = (was.get_meta("step") as Dictionary).merged(step, true)
+			var again := stood_anew(was.get_meta("step"), step)
 			was.queue_free()
 			_stand(again, look_of(step) if step.has("sheet") else was.get_meta("spec"))
 			return
@@ -1088,8 +1138,6 @@ func _actor(step: Dictionary) -> void:
 	if moving and still and not on_cell:
 		return
 	var spec := look_of(step)
-	if step.has("frame"):
-		spec["frame"] = int(step["frame"])
 	if _placed:
 		_stand(step, spec)
 		return
@@ -1115,9 +1163,26 @@ func _actor(step: Dictionary) -> void:
 		_move(sprite, step)
 
 
+## What a named actor in a place is told next: who it is and the way it looks
+## kept from `before`, its gesture this step's alone, and its place the end of
+## the road that brought it there unless this step has one.
+static func stood_anew(before: Dictionary, step: Dictionary) -> Dictionary:
+	var again := before.merged(step, true)
+	for gesture: String in ["anim", "last", "frame", "back", "speed"]:
+		if not step.has(gesture):
+			again.erase(gesture)
+	if not step.has("path"):
+		again.erase("path")
+		again["cell"] = step.get("cell", (before["path"] as Array)[-1] if before.has("path") else before["cell"])
+	return again
+
+
 ## Who an actor is: a villager by sprite id, one of the five who went up the
-## mountain by what they `worn`, or a beast by its sheet.
+## mountain by what they `worn`, the `hero` as they are dressed tonight (one
+## who acts: the hero of the world only stands), or a beast by its sheet.
 static func look_of(step: Dictionary) -> Dictionary:
+	if step.get("hero", false):
+		return GameState.upkeep.hero_art()
 	if step.has("villager"):
 		return Figures.villager(step["villager"])
 	if step.has("worn"):
@@ -1135,11 +1200,18 @@ func _direct(sprite: AnimatedSprite2D, step: Dictionary) -> void:
 
 func _animate(sprite: AnimatedSprite2D, step: Dictionary) -> void:
 	var anim := Figures.pick(sprite.sprite_frames, step.get("anim", "idle"), step.get("dir", "down"))
-	if step.get("last", false):
+	var frames := sprite.sprite_frames.get_frame_count(anim)
+	if step.get("last", false) or step.has("frame"):
 		sprite.animation = anim
-		sprite.frame = sprite.sprite_frames.get_frame_count(anim) - 1
+		sprite.frame = int(step.get("frame", frames - 1))
+	elif still and not sprite.sprite_frames.get_animation_loop(anim):
+		# Reduce motion: where the gesture ends.
+		sprite.animation = anim
+		sprite.frame = 0 if step.get("back", false) else frames - 1
 	else:
-		sprite.play(anim)
+		# `back`: from its end to its start, Fafnyr getting up.
+		sprite.play(anim, -1.0 if step.get("back", false) else 1.0, step.get("back", false))
+	sprite.speed_scale = float(step.get("speed", 1.0))
 
 
 ## Crosses to `to` (the screen's pixels) or `to_cell` (the world's) over

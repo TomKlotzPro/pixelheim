@@ -21,6 +21,7 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 		"stage": ["stage"], "fade": ["to"], "caption": ["text"], "tint": ["color"],
 		"actor": ["sheet", "family"], "card": ["text"], "credits": ["seconds"],
 		"camera": ["to", "seconds"], "clock": ["to", "seconds"], "sound": ["event"], "theme": ["name"],
+		"prop": ["piece", "cell"], "strip": ["strip", "cell"],
 	}
 	for scene_id: String in Cutscene.scenes():
 		var steps: Array = Cutscene.scenes()[scene_id]
@@ -41,8 +42,12 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 			if step["kind"] == "actor" and cast.has(String(step.get("name", ""))):
 				assert_true(step.has("to") or step.has("to_cell") or step.has("anim") or step.has("dir"), "%s: %s does something" % [scene_id, step["name"]])
 				continue
-			# A villager (PIX-405: Maren) comes dressed as they are in the world.
-			var dressed := step.has("villager") or step.has("worn")
+			# A villager (PIX-405: Maren) comes dressed as they are in the world, and so does the hero.
+			var dressed := step.has("villager") or step.has("worn") or step.has("hero")
+			if step["kind"] == "prop":
+				assert_true(WorldArt.has(step.get("family", "things"), step["piece"]), "%s: %s is drawn" % [scene_id, step["piece"]])
+			if step["kind"] == "strip":
+				assert_false(ItemIcons.spell(step["strip"]).is_empty(), "%s: %s is drawn" % [scene_id, step["strip"]])
 			if step.has("villager"):
 				assert_true(Figures.drawn(step["villager"]), "%s: %s is a villager" % [scene_id, step["villager"]])
 			for field: String in [] if dressed else needs.get(step["kind"], []):
@@ -88,6 +93,25 @@ func test_fafnyr_on_the_ground_stands_on_his_shadow() -> void:
 		assert_true(below.call(sprite.animation) <= sprite.scale.y, "%s: nor over it on his way there" % scene_id)
 
 
+## By the clock their legs went at twice the road's pace, and the ending opens
+## on Morvax walking home.
+func test_folk_in_a_scene_step_by_the_ground_they_cover() -> void:
+	var world: World = autofree(FakeWorld.new())
+	world.actors = autofree(Node2D.new())
+	var scene: Cutscene = autofree(Cutscene.new())
+	scene.world = world
+	var step := {"kind": "actor", "villager": "morvax", "name": "him", "seconds": 8.0, "path": [[0, 0], [10, 0]]}
+	var spec := Cutscene.look_of(step)
+	scene._stand(step, spec)
+	var sprite: AnimatedSprite2D = (scene.cast["him"] as Node).find_children("*", "AnimatedSprite2D", true, false)[0]
+	var go: Callable = scene._tracks[-1]["run"]
+	go.call(0.26)
+	var steps := int(0.26 * 10 * MapView.TILE / float(Figures.walk_of(spec)["stride"]))
+	assert_eq([String(sprite.animation), sprite.frame, sprite.is_playing()], ["walk_right", steps % 6, false])
+	go.call(1.0)
+	assert_eq([String(sprite.animation), sprite.is_playing()], ["idle_right", true], "there, they stand and breathe")
+
+
 ## He wears it until Maren and Morvax open it, and never again.
 func test_the_collar_is_off_fafnyr_once_it_is_opened() -> void:
 	var worn := {}
@@ -95,10 +119,31 @@ func test_the_collar_is_off_fafnyr_once_it_is_opened() -> void:
 		for step: Variant in Cutscene.scenes()[scene_id]:
 			if step is Dictionary and String(step.get("sheet", "")).begins_with("bosses/fafnyr"):
 				worn.get_or_add(scene_id, []).append(not String(step["sheet"]).ends_with("_free"))
-	assert_eq(worn["dream_corners"], [true])
-	assert_eq(worn["bells_collar"], [true, false, false], "on until they open it, off as he speaks and flies home")
+	assert_does_not_have(worn["dream_corners"], false, "he dreams with it on")
+	var opened: int = worn["bells_collar"].find(false)
+	assert_gt(opened, 0, "on until they open it")
+	assert_does_not_have(worn["bells_collar"].slice(opened), true, "off as he speaks and flies home")
 	for scene_id: String in ["vault_door", "lantern_night", "roofs", "first_lamp"]:
 		assert_does_not_have(worn[scene_id], true, scene_id)
+
+
+## Told a new gesture, one in a place keeps who they are and where their walk
+## ended, and nothing of the gesture before.
+func test_a_new_gesture_leaves_the_rest_of_an_actor_as_it_was() -> void:
+	var lay := {"kind": "actor", "name": "a", "sheet": "x_free", "path": [[1, 2], [3, 4]], "anim": "death", "last": true, "speed": 0.5}
+	var up := Cutscene.stood_anew(lay, {"kind": "actor", "name": "a", "anim": "idle", "dir": "left"})
+	assert_eq(up, {"kind": "actor", "name": "a", "sheet": "x_free", "cell": [3, 4], "anim": "idle", "dir": "left"})
+	assert_eq(Cutscene.stood_anew(lay, {"name": "a", "cell": [9, 9]})["cell"], [9, 9], "unless told where to stand")
+
+
+## The small hours of a scene were those of the night before its dry day, and
+## it rained on Morvax's lantern while the square below was dry.
+func test_it_is_dry_at_every_hour_a_scene_names() -> void:
+	for scene_id: String in Cutscene.scenes():
+		for step: Dictionary in Cutscene.scenes()[scene_id]:
+			for hour: String in [step.get("hour", ""), step["to"] if step["kind"] == "clock" else ""]:
+				if hour != "":
+					assert_eq(Weather.rain_at(Cutscene.steps_at(hour)), 0.0, "%s, %s" % [scene_id, hour])
 
 
 func test_esc_skips_to_what_comes_next_once() -> void:

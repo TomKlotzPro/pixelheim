@@ -150,7 +150,7 @@ def bow(c, p):
 
 def on_back(kind, p):
     """Where a weapon rides when it isn't in hand: (fist, angle), as if somebody held it there."""
-    f, y = p['facing'], p['top'] - 26
+    f, y = p['facing'], min(p['top'] - 26, 1)  # crouched, its foot keeps out of the ground
     x = p['lean']
     low = {'dagger': ((32, 31), 195), 'wand': ((32, 30), 195)}
     if kind in low:
@@ -177,6 +177,8 @@ def slung(p):
 def weapon(kind, facing, column):
     p = rig.pose(facing, column)
     act, frame = p['action'], p['frame']
+    if act == 'roll' and frame in (1, 2):  # they are rolled up over it
+        return Cel(rig.CELL, rig.CELL)
     lead = 1 if facing == 'front' else -1
     if act == 'death' and frame > 0:  # it has slipped from their hand, and lies before them
         (x, y), angle = {1: ((33, 38), 195), 2: ((33, 41), 182), 3: ((33, 42), 180)}[frame]
@@ -194,7 +196,7 @@ def weapon(kind, facing, column):
             c.c[y:y + 2, x:x + 2] = c.glow[y:y + 2, x:x + 2] = -1
         return c
     elif kind != 'bow':
-        return held(kind, *on_back(kind, p), lead, True)
+        return rig.turned(held(kind, *on_back(kind, p), lead, True), p)
     else:
         pts = slung(p)
     c = Cel(rig.CELL, rig.CELL)
@@ -202,7 +204,7 @@ def weapon(kind, facing, column):
     m = rig.limb(pts, 2)
     c.fill(m, 'timber', 3 + (m & ~move(m, 1, 0)).astype(int))
     c.outline()
-    return c
+    return rig.turned(c, p)
 
 
 def behind(kind, facing):
@@ -244,10 +246,10 @@ SHIELDS = {
 
 
 def shield(shape, facing, column):
-    """On the off hand; put away while both hands are busy; it lies by them when they fall."""
+    """On the off hand; put away while both hands are busy or on the ground; it lies by them when they fall."""
     p = rig.pose(facing, column)
     c = Cel(rig.CELL, rig.CELL)
-    if p['action'] in ('bow', 'staff'):
+    if p['action'] in ('bow', 'staff') or (p['action'] == 'roll' and p['frame'] < 3):
         return c
     fallen = p['action'] == 'death' and p['frame'] > 0
     rows = SHIELDS[shape]['front' if fallen else facing]
@@ -258,9 +260,13 @@ def shield(shape, facing, column):
         x, y = p['off_hand']
         if p['action'] == 'slam':  # the hand is on the hilt: it hangs on the arm
             x, y = p['off_shoulder'][0] + (facing == 'front'), p['off_shoulder'][1] + 5
+        if p['action'] in ('idle', 'walk') and facing == 'side':  # held before them: at the arm's end it was lost behind their body
+            x = max(x, p['off_shoulder'][0] + 4)
         x += {'front': 2, 'side': 3, 'back': -1}[facing]
         if shape == 'orb':
             x, y = x + {'front': 4, 'side': 5, 'back': -4}[facing], y - 9 + int(round(math.sin(column * math.pi / 2)))
+    if p['action'] in ('roll', 'reach'):  # crouched, it stands on the ground
+        y = min(y, rig.GROUND - 2 - h + h // 2)
     c.map(x - w // 2, y + 1 - h // 2, rows, S)
     c.outline()
     return c

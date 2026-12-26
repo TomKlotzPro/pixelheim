@@ -96,8 +96,8 @@ func _stride(input: Vector2, from: Vector2, delta: float) -> void:
 	var gait := hero.gait
 	if input != Vector2.ZERO:
 		# Setting off: the stretch lands with the walk's first frame, the
-		# rise off the back foot.
-		if not gait.walking:
+		# rise off the back foot; out of a roll, its landing plays out.
+		if not gait.walking and not hero.drawing.springing():
 			hero.drawing.spring_from(Juice.SET_OFF)
 		# A diagonal holds the way the hero faces (a swing, a word) rather
 		# than flickering; the walk is drawn eight ways, a diagonal facing it
@@ -112,7 +112,8 @@ func _stride(input: Vector2, from: Vector2, delta: float) -> void:
 		hero.drawing.play("idle" if hero.drinking == "" else "drink")
 	elif not gait.walking:
 		if hero.drinking == "":
-			hero.drawing.play("idle")
+			if not hero.drawing.reaching():
+				hero.drawing.play("idle")
 		elif not hero.sprite.animation.begins_with("drink"):
 			hero.drawing.play("drink")
 
@@ -128,7 +129,8 @@ func on_ice(delta: float) -> bool:
 		_slide(hero.get_tree().get_nodes_in_group("mobs") if hero.dodging else _inside(Vector2(ice.way)))
 		if not hero.attacking:
 			hero.turn(Vector2(ice.way))
-			if hero.gait.rest(delta) or not hero.gait.walking:
+			# A slide is stood through; a roll tumbles on.
+			if (hero.gait.rest(delta) or not hero.gait.walking) and not (hero.dodging and hero.sprite.animation.begins_with("roll")):
 				hero.drawing.play("idle")
 		return true
 	if ice.hits():
@@ -220,11 +222,15 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	# The roll's lesson learnt: its hint gone for good (left unread, it would
 	# come back after the roll, and stay up with no foe near).
 	hero.world.hud.hints.hint_learnt("dodge")
-	# A blur: the hero half-seen, a puff of dust where they left from.
-	var blur := hero.sprite.create_tween()
-	blur.tween_property(hero.sprite, "modulate:a", 0.45, 0.05)
-	blur.tween_interval(float(rules["seconds"]))
-	blur.tween_property(hero.sprite, "modulate:a", 1.0, 0.08)
+	# Head over heels, on pictures of its own, a puff of dust where they left
+	# from. With Reduce motion they run on (roll), half-seen: a blur.
+	if GameState.settings.reduce_motion:
+		var blur := hero.sprite.create_tween()
+		blur.tween_property(hero.sprite, "modulate:a", 0.45, 0.05)
+		blur.tween_interval(float(rules["seconds"]))
+		blur.tween_property(hero.sprite, "modulate:a", 1.0, 0.08)
+	else:
+		hero.drawing.play("roll")
 	hero.world.fx.dust(hero.global_position)
 	hero.drawing.spring_from(Juice.TUCK)
 	hero.drawing.leave_ghost()
@@ -246,7 +252,8 @@ func roll(delta: float) -> void:
 	var from := hero.global_position
 	hero.drawing.trail()
 	_slide(hero.get_tree().get_nodes_in_group("mobs"))
-	hero.gait.walk(hero.gait.drawn_way(dodge_dir, hero.dir_name()), (hero.global_position - from).length(), delta)
+	if GameState.settings.reduce_motion:
+		hero.gait.walk(hero.gait.drawn_way(dodge_dir, hero.dir_name()), (hero.global_position - from).length(), delta)
 
 
 func give_iframes(seconds: float) -> void:

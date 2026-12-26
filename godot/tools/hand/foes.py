@@ -536,6 +536,7 @@ class Foe:
             cols[anim] = {'at': at, 'frames': n, 'fps': self.fps.get(anim, FPS[anim]), 'loop': anim in ('idle', 'walk')}
             at += n
         return {'cell': self.cell, 'foot': [mid, self.ground], 'columns': cols, 'rows': ['front', 'side', 'back'],
+                'stride': round(self.cell / (8 if self.hover else 12), 1),  # about what the foot that stands goes back in a frame
                 'body': [mid - half, top, 2 * half, self.ground - self.hover - top], 'lift': self.hover,
                 'lit': any((cel.glow >= 0).any() for row in sheet for cel in row)}
 

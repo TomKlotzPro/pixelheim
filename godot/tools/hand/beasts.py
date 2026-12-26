@@ -14,6 +14,7 @@ HERE = os.path.join(WORLD, 'beasts')
 FIGHT = (('idle', 4, 5, True), ('walk', 6, 10, True), ('windup', 2, 6, True), ('attack', 3, 12, False), ('hurt', 1, 8, False), ('death', 5, 9, False))
 PET = (('idle', 4, 4, True), ('walk', 6, 9, True), ('sleep', 2, 1.5, True))
 FARM = (('idle', 2, 2, True), ('walk', 4, 7, True), ('sleep', 2, 1.5, True))
+GRAZE = (('idle', 2, 2, True), ('walk', 4, 4, True), ('sleep', 2, 1.5, True))  # on four legs: longer steps, taken slowly (Herd.SPEED)
 BIRD = FARM + (('fly', 4, 14, True),)
 HOP, FLOAT = ('walk', 'attack'), ('idle', 'walk', 'windup', 'attack', 'hurt')
 
@@ -267,6 +268,7 @@ class Pose:
 
 
 STRIDE = {6: ((4, 0), (1.3, 0), (-1.6, 0), (-4, 1), (0, 3), (3.4, 2)), 4: ((3, 0), (0, 0), (-3, 1), (0, 2))}
+STEPS = {'cat': 3, 'dog': 3, 'wolf': 3, 'frost_wolf': 3, 'crab': 4, 'mimic': 4}  # the ground a frame covers (Gait): about what the foot that stands goes back
 
 
 def stride(i, frames, reach=1.):
@@ -1080,6 +1082,8 @@ def draw(names=(), folder=HERE):
         cols = table(columns)
         facts[kind] = {'cell': [n, n], 'foot': [n // 2, ground], 'rows': ['towards', 'away'], 'columns': cols, 'body': body, 'lit': os.path.exists(path + '_lit.png'),
                        'lift': {act: [over(cols[act]['at'] + i) for i in range(cols[act]['frames'])] for act in aloft}}  # read off the drawing
+        if kind in STEPS:
+            facts[kind]['stride'] = STEPS[kind]
     with open(os.path.join(folder, 'beasts.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(k), json.dumps(facts[k])) for k in sorted(facts)) + '\n}\n')
 

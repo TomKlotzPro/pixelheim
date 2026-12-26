@@ -24,7 +24,7 @@ FACINGS = ('front', 'side', 'back')
 TABLE, COLUMNS = {}, 0
 for _name, _n, _fps, _loop in (('idle', 4, 4, True), ('walk', 6, 10, True), ('give', 2, 6, False), ('sword', 5, 14, False),
                                ('bow', 4, 10, False), ('staff', 4, 10, False), ('drink', 2, 5, False),
-                               ('hurt', 2, 10, False), ('death', 4, 7, False), ('slam', 5, 14, False)):
+                               ('hurt', 2, 10, False), ('death', 4, 7, False), ('slam', 5, 14, False), ('roll', 4, 20, False), ('reach', 2, 6, False)):
     TABLE[_name] = {'at': COLUMNS, 'frames': _n, 'fps': _fps, 'loop': _loop}
     COLUMNS += _n
 
@@ -48,13 +48,13 @@ def _p(**k):
 # main side's and the other's; over: the arms that pass before the chest; under: behind it.
 FRONT = {
     'idle': [_p(), _p(drop=1), _p(drop=1), _p(shut=True)],
-    'walk': [
-        _p(feet=((0, 0), (0, 2)), main=(0, -1), off=(-2, -2), under='m', over='o'),
-        _p(feet=((0, 0), (0, 3)), main=(0, 0), off=(-1, -1), drop=1, over='o'),
-        _p(feet=((0, 0), (-1, 2))),
-        _p(feet=((0, 2), (0, 0)), main=(2, -2), off=(0, -1), under='o', over='m'),
-        _p(feet=((0, 3), (0, 0)), main=(1, -1), off=(0, 0), drop=1, over='m'),
-        _p(feet=((1, 2), (0, 0)))],
+    'walk': [  # a run: a foot lands, takes the weight, and throws them off the ground; then the other
+        _p(feet=((1, 0), (0, 4)), main=(-1, -2), off=(-2, -2), under='m', over='o'),
+        _p(feet=((1, 0), (0, 3)), main=(0, 0), off=(-1, -1), drop=1, lean=-1, over='o'),
+        _p(feet=((0, 3), (0, 1)), main=(1, -1), off=(0, -1), drop=-1),
+        _p(feet=((0, 4), (-1, 0)), main=(3, -4), off=(1, -2), under='o', over='m'),
+        _p(feet=((0, 3), (-1, 0)), main=(1, -2), off=(0, 0), drop=1, lean=1, over='m'),
+        _p(feet=((0, 1), (0, 3)), main=(0, -1), off=(-1, -1), drop=-1)],
     'give': [_p(main=(-2, -3), angle=180), _p(main=(-4, -5), angle=180, lean=-1)],
     'sword': [
         _p(main=(-3, -12), off=(1, -2), lean=1, angle=100),
@@ -82,16 +82,23 @@ FRONT = {
         _p(main=(5, -1), off=(-5, -1), drop=2, angle=270, over='mo', feet=((-2, 0), (2, 0))),
         _p(main=(5, 0), off=(-5, 0), drop=3, angle=270, over='mo', feet=((-2, 0), (2, 0))),
         _p(main=(3, -1), off=(-1, -1), drop=1, angle=262, over='m')],
+    # head first, over (from the front it is their back we see, upside down), sat on the ground, up again
+    'roll': [
+        _p(main=(2, 3), off=(-2, 3), drop=4, head=(0, 4), over='mo', feet=((0, 3), (0, 3)), shut=True),
+        _p(main=(3, -2), off=(-3, -2), drop=6, head=(0, 3), over='mo', feet=((1, 2), (-1, 2)), turn=2, shut=True),
+        _p(main=(0, -1), off=(0, -1), drop=5, head=(0, 2), feet=((-1, 0), (1, 1)), shut=True, tuck=True),
+        _p(main=(-2, -1), off=(2, -1), drop=3, head=(0, 1), feet=((-1, 0), (1, 0)))],
+    'reach': [_p(main=(-2, 2), off=(1, 0), drop=4, lean=-1, head=(0, 2), feet=((-1, 0), (1, 0)), angle=180), _p(main=(-4, -5), angle=180, lean=-1)],  # down to a thing, then up with it
 }
 SIDE = {
     'idle': [_p(), _p(drop=1), _p(drop=1), _p(shut=True)],
-    'walk': [
-        _p(feet=((5, 0), (-5, 0)), main=(-5, -2), off=(5, -2)),
-        _p(feet=((2, 0), (-5, 2)), main=(-4, -1), off=(3, -1), drop=1),
-        _p(feet=((-1, 0), (1, 2)), main=(-1, 0), off=(1, 0)),
-        _p(feet=((-5, 0), (5, 0)), main=(5, -2), off=(-4, -2)),
-        _p(feet=((-5, 2), (2, 0)), main=(3, -1), off=(-3, -1), drop=1),
-        _p(feet=((1, 2), (-1, 0)), main=(1, 0), off=(-1, 0))],
+    'walk': [  # the foot on the ground goes back by the 6 px the ground does a frame (Gait), so it never slides
+        _p(feet=((4, 0), (-10, 3)), main=(-6, -4), off=(6, -3), lean=1),
+        _p(feet=((-2, 0), (-1, 3)), main=(-4, -2), off=(4, -2), lean=2, drop=1),
+        _p(feet=((-8, 1), (5, 3)), main=(1, -2), off=(-1, -2), lean=2, drop=-1),
+        _p(feet=((-9, 3), (3, 0)), main=(6, -4), off=(-6, -4), lean=1),
+        _p(feet=((0, 3), (-3, 0)), main=(4, -2), off=(-4, -2), lean=2, drop=1),
+        _p(feet=((6, 3), (-9, 1)), main=(-1, -2), off=(1, -2), lean=2, drop=-1)],
     'give': [_p(main=(6, -4), angle=0), _p(main=(9, -5), angle=0, lean=1)],
     'sword': [
         _p(main=(-7, -11), off=(3, -3), lean=-1, angle=125, feet=((-2, 0), (2, 0))),
@@ -119,6 +126,13 @@ SIDE = {
         _p(main=(11, -1), off=(9, -2), lean=3, drop=2, angle=-28, feet=((-5, 0), (5, 0))),
         _p(main=(11, 0), off=(9, -1), lean=3, drop=3, angle=-36, feet=((-5, 0), (5, 0))),
         _p(main=(7, 0), off=(0, -1), lean=1, drop=1, angle=-50, feet=((-2, 0), (3, 0)))],
+    # drawn standing, and turned (`turn`, in quarters): a dive with both hands ahead, a ball on its head, on its back, up again
+    'roll': [
+        _p(main=(3, -21), off=(6, -19), head=(1, 1), lean=2, feet=((-3, 1), (-1, 0)), turn=1),
+        _p(main=(8, -3), off=(8, -3), drop=6, lean=3, head=(1, 2), feet=((6, 1), (7, 1)), turn=2, shut=True, tuck=True),
+        _p(main=(8, -3), off=(8, -3), drop=6, lean=3, head=(1, 2), feet=((6, 1), (7, 1)), turn=3, shut=True, tuck=True),
+        _p(main=(9, 2), off=(-5, -4), drop=4, lean=4, head=(1, 1), feet=((-5, 0), (4, 0)))],
+    'reach': [_p(main=(9, 3), off=(-3, -1), drop=4, lean=3, head=(1, 2), feet=((-4, 0), (3, 0)), angle=0), _p(main=(9, -5), angle=0, lean=1)],
 }
 
 # From behind, everything is the front turned round, but a blow goes away from us: up the picture. (Written as the front
@@ -156,7 +170,9 @@ def pose(facing, column, build='medium'):
     b = BUILDS[build]
     name, frame = action(column)
     m = dict(dict(drop=0, lean=0, head=(0, 0), main=(0, 0), off=(0, 0), feet=((0, 0), (0, 0)), over='', under='',
-                  angle=-80, shut=False, lie=0, kneel=False), **{'side': SIDE, 'back': BACK, 'front': FRONT}[facing][name][frame])
+                  angle=-80, shut=False, lie=0, kneel=False, turn=0, tuck=False), **{'side': SIDE, 'back': BACK, 'front': FRONT}[facing][name][frame])
+    if m['turn'] and facing != 'side':  # over their head: the other side of them is towards us
+        facing = 'back' if facing == 'front' else 'front'
     k = min(1, (b['leg'] + b['chest']) / 13)  # a child's gestures are shorter
     s = lambda v: tuple(int(math.copysign(math.floor(abs(a) * k + .5), a)) for a in v)
     main, off, back = s(m['main']), s(m['off']), facing == 'back'
@@ -251,6 +267,8 @@ def leg(c, p, i, clothes):
     x, up = p['feet'][i]
     legs, boots = clothes.get('legs', ('timber', 2)), clothes.get('boots', BOOTS)
     far = 1 if (side and i == 1) or (not side and up > 1) else 0
+    if p['tuck'] and side:  # the knee drawn up before the chest
+        paint(c, limb([(x - 7, GROUND - 4), (x + 1, GROUND - 9), (x, GROUND - 4)], 3), (legs[0], legs[1] - i))
     if p['kneel']:
         m = np.zeros((CELL, CELL), bool)
         x0 = 18 if side else (24 - b['half'] if x < 23 else 23 + b['half'] - 3)
@@ -270,15 +288,18 @@ def leg(c, p, i, clothes):
     paint(c, m, (legs[0], legs[1] - far))
     s = np.zeros((CELL, CELL), bool)
     high = min(3, b['leg'] - 1)
-    if side and x < 19 and up < 3:  # on its toe, the heel up
+    toe = side and x < 19 and up < 3
+    if toe:  # on its toe, the heel up
         s[foot - 2, x:x + 3] = s[foot - 1, x:x + 4] = s[foot, x + 2:x + 5] = True
+    elif side and p['action'] == 'walk' and x < 16:  # thrown up behind them, its toe hanging
+        s[foot - 3:foot - 1, x:x + 3] = s[foot - 2:foot + 1, x + 1:x + 4] = True
     elif side:
         s[foot - high + 1:foot + 1, x:x + w] = True
         s[foot, x + w] = True
     else:
         s[foot - high + 1:foot + 1, x:x + w] = True
     paint(c, s, (boots[0], boots[1] - far), edge=False)
-    if not (side and x < 19 and up < 3):  # its cuff
+    if not toe:  # its cuff
         c.shade(s & ~move(s, 0, 1), 1)
 
 
@@ -305,8 +326,12 @@ def gown(p, clothes):
     extra, flare = SKIRTS[clothes.get('skirt')]
     if p['kneel'] and extra:
         extra = 3
-    walks = p['action'] == 'walk'
-    sway = 0 if not walks or not extra else -1.4 if p['facing'] == 'side' else 1.4 * math.sin((p['frame'] - .5) * math.pi / 3)
+    sway = 0
+    if p['action'] == 'walk' and extra:
+        if p['facing'] != 'side':
+            sway = 1.4 * math.sin((p['frame'] - .5) * math.pi / 3)
+        else:  # the wind holds it back, and the legs open a robe as they part
+            sway, flare = (-.6, -2, -1.4)[p['frame'] % 3], flare + (extra > 3 and p['frame'] % 3 != 1)
     return chest(p, min(extra, p['build']['leg'] - 1) if extra > 3 else extra, flare, sway)
 
 
@@ -340,15 +365,18 @@ def body(facing, column, clothes, build='medium', skin='skin', extra=None):
     c = Cel(CELL, CELL)
     add = extra or (lambda *_: None)
     add(c, p, 'under')
-    side, back = facing == 'side', facing == 'back'
+    side, back = p['facing'] == 'side', p['facing'] == 'back'
     behind = 'o' if side else p['under']
     for w in 'mo':
         if w in behind:
             arm(c, p, w, clothes, skin)
     order = (1, 0) if side else ((0, 1) if p['feet'][0][1] > p['feet'][1][1] else (1, 0))
+    if p['tuck'] and not back:  # their legs are before them
+        trunk(c, p, clothes)
     for i in order:
         leg(c, p, i, clothes)
-    trunk(c, p, clothes)
+    if not p['tuck'] or back:
+        trunk(c, p, clothes)
     add(c, p, 'chest')
     near = 'm' if side else p['over']  # the arms before everything: what hangs at the hip goes under them
     for w in 'om':
@@ -363,10 +391,25 @@ def body(facing, column, clothes, build='medium', skin='skin', extra=None):
     return down(c, p)
 
 
+def turned(c, p):
+    """Someone rolling, so many quarters over about their middle; towards us or away, half a turn is upside down."""
+    if not p['turn']:
+        return c
+    out = Cel(CELL, CELL)
+    ys, xs = np.nonzero(c.a)
+    y0 = 26.5 if p['turn'] == 1 else 30.5  # their middle: stretched out, or in a ball
+    x, y, to = xs - 23.5, ys - y0, {1: 28.5, 2: 32.5, 3: 30.5}[p['turn']]
+    dx, dy = {1: (-y, x), 2: (x if p['facing'] != 'side' else -x, -y), 3: (y, -x)}[p['turn']]
+    nx, ny = (23.5 + dx).astype(int), (to + dy).astype(int)
+    ok = (nx > 0) & (nx < CELL - 1) & (ny > 0) & (ny < CELL - 1)
+    out.c[ny[ok], nx[ok]], out.glow[ny[ok], nx[ok]] = c.c[ys[ok], xs[ok]], c.glow[ys[ok], xs[ok]]
+    return out
+
+
 def down(c, p):
     """Someone who fell lies along the ground: the whole cell a quarter turn (`lie`: how far above the ground it still is)."""
     if not p['lie']:
-        return c
+        return turned(c, p)
     out = Cel(CELL, CELL)
     ys, xs = np.nonzero(c.a)
     nx, ny = (ys - 3, 58 - xs) if p['facing'] == 'side' else (50 - ys, xs + 7)

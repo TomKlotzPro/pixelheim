@@ -85,7 +85,9 @@ func test_a_bigger_walker_strides_further() -> void:
 	var troll := Figures.monster("troll")
 	var sprite: AnimatedSprite2D = autofree(AnimatedSprite2D.new())
 	sprite.sprite_frames = Figures.frames(troll)
-	assert_eq(Gait.new(sprite, troll, 1.25).stride, 12.5, "an 80 px cell's 10 px stride at 1.25")
+	var stride: float = Figures.walk_of(troll)["stride"]
+	assert_gt(stride, float(Figures.walk_of(Figures.monster("goblin"))["stride"]), "a troll's step is longer than a goblin's")
+	assert_almost_eq(Gait.new(sprite, troll, 1.25).stride, stride * 1.25, 0.001, "and longer again drawn bigger")
 	var wyvern := Figures.monster("wyvern")
 	sprite.sprite_frames = Figures.frames(wyvern)
 	assert_eq(Gait.new(sprite, wyvern).stride, 2.0 * Gait.new(_hero(), Figures.plain("warrior")).stride, "a wyvern's 96 px cell strides twice as far as the hero's 48")
@@ -229,16 +231,20 @@ func test_a_walk_rises_as_the_feet_pass() -> void:
 
 
 ## Our people keep a foot on the ground line in every step, whoever walks and
-## whichever way, so there is nothing to level with Reduce motion on.
+## whichever way. The hero runs: each foot lands on it, stands there a second
+## frame, and both are off it on the third, levelled with Reduce motion on.
 func test_our_people_walk_on_their_ground_line() -> void:
-	var specs: Array = [Figures.plain("warrior")] + FigureArt.table("folk/folk.json").keys().map(Figures.villager)
+	var hero := Figures.plain("warrior")
+	var specs: Array = [hero] + FigureArt.table("folk/folk.json").keys().map(Figures.villager)
 	for spec: Dictionary in specs:
 		var frames := Figures.frames(spec)
 		for way: String in Figures.DIRS:
 			var walk := "walk_" + way
 			for i in frames.get_frame_count(walk):
 				var bottom := frames.get_frame_texture(walk, i).get_image().get_used_rect().end.y
-				assert_eq(bottom, int(FigureArt.about(spec["sheet"])["foot"][1]), "%s %s frame %d" % [spec["sheet"], walk, i])
+				var off := 1 if spec == hero and i % 3 == 2 else 0
+				assert_eq(bottom, int(FigureArt.about(spec["sheet"])["foot"][1]) - off, "%s %s frame %d" % [spec["sheet"], walk, i])
+	assert_true(Figures.walk_of(hero)["level"], "the hero's hop is set down with Reduce motion")
 
 
 func test_reduce_motion_walks_level() -> void:

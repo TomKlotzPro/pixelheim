@@ -93,3 +93,15 @@ static func show_chest(sprite: Sprite2D, opened: bool) -> void:
 	sprite.texture = WorldArt.texture(of, art)
 	sprite.centered = false
 	sprite.offset = Vector2(0, TILE / 2.0) - WorldArt.foot(of, art)
+
+
+## The lid thrown open pulls the chest up tall a moment, its foot on the
+## ground, and it settles; not with Reduce motion.
+static func spring_open(sprite: Sprite2D) -> void:
+	if GameState.settings.reduce_motion:
+		return
+	var at := sprite.position.y
+	var stretch := func(by: float) -> void:
+		sprite.scale = Vector2(1.0 - by / 2.0, 1.0 + by)
+		sprite.position.y = at - by * TILE / 2.0
+	sprite.create_tween().tween_method(stretch, 0.25, 0.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

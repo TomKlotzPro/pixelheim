@@ -3841,6 +3841,10 @@ msgid "Dungeons are cut in rock: past the walls the stone goes dark block by blo
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Dungeons are no longer cut out of the dark: past their walls there is rock now, and old things asleep in it. Look twice in the Sea Cave"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Dungeons live in the world now: walk to the mountain gate to climb"
 msgstr ""
 
@@ -4174,6 +4178,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every hero starts as a survivor of the Night of Ash: plain worker's clothes in the colour you chose, whatever the role; hero creation still shows the role's full kit, what you'll become, and gear shows on you as you put it on"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every house has its yard: Vex keeps bees behind the shop, the inn its cart and its trough. And the rain falls out there, not on your bed"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6574,6 +6582,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Past the Frostgate the far ridge is snowy too, the rock beside it is toned as snow or burnt rock instead of a lime lawn, and no ridge burns under the snow"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Past the Walls"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9233,6 +9245,10 @@ msgid "The story says what really happened: five of the village climbed to mend 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The story's dreams and its great scenes are staged anew: closer, slower, and lit by lanterns where it matters"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The stray stubs of plaster wall standing in the town's rooms are gone: the smithy's furnaces and the shop's shelves stand side by side, and the split counters are joined into one"
 msgstr ""
 
@@ -9777,6 +9793,10 @@ msgid "Village projects write Odo, Hilda and Vex with capitals, the Night of Bel
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Villagers and beasts put their feet down where they walk. You bend to what you pick up, chests spring open, and fishing has a rod at last"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Villagers and foes drawn like you turn smoothly too"
 msgstr ""
 
@@ -10198,6 +10218,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "You hear planks under your feet on the jetty and the boardwalks, the sea at the piles and the boats creaking by night, cloth in the wind and a burnt stead's embers"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "You run now instead of skating, and a roll is a real roll, head over heels"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -20845,7 +20869,7 @@ msgid "Black iron with our five marks on it. We dug the seal's iron at Blackiron
 msgstr ""
 
 #: assets/data/story.json
-msgid "By noon the wood is back against the wall, and there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling."
+msgid "By noon there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling."
 msgstr ""
 
 #: assets/data/story.json
@@ -20874,6 +20898,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
 msgstr ""
 
 #: assets/data/story.json
@@ -20929,7 +20957,15 @@ msgid "Fifty years of tally marks, a stroke for every lamp lit in the valley. Th
 msgstr ""
 
 #: assets/data/story.json
+msgid "Five keepsakes, five lanterns: Tam's ladle, Liane's lantern, Oskar's shield, Maren's promise, the last ingot."
+msgstr ""
+
+#: assets/data/story.json
 msgid "Forty-two lamps"
+msgstr ""
+
+#: assets/data/story.json
+msgid "Ground tiles by Shade (merchant-shade.itch.io)"
 msgstr ""
 
 #: assets/data/story.json
@@ -20962,10 +20998,6 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "I was so proud of that mark. Look at it. Still there."
-msgstr ""
-
-#: assets/data/story.json
-msgid "Icons by Shade (merchant-shade.itch.io)"
 msgstr ""
 
 #: assets/data/story.json
@@ -21117,10 +21149,6 @@ msgid "The mountain is quiet, the tavern isn't, and the cheese has never tasted 
 msgstr ""
 
 #: assets/data/story.json
-msgid "The sky turns grey behind the mountain. Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
-msgstr ""
-
-#: assets/data/story.json
 msgid "The tally marks"
 msgstr ""
 
@@ -21166,10 +21194,6 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "You dream you are very large, very old, and lying on something with too many corners."
-msgstr ""
-
-#: assets/data/story.json
-msgid "You set the five keepsakes in the five lanterns: Tam's ladle, the last ingot, Oskar's shield, Liane's lantern and Maren's promise."
 msgstr ""
 
 #: assets/data/story.json

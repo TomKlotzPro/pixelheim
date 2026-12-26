@@ -132,6 +132,14 @@ func test_a_step_stays_in_the_patch_off_the_others() -> void:
 	assert_eq(FarmAnimals.step(area, Vector2i(2, 0), {Vector2i(1, 0): true}, dice), Vector2i(2, 0), "boxed in, it stays")
 
 
+## Their feet hold the ground: each covers a pixel to four of it a frame of
+## its walk, as its legs are drawn to (PIX-387's ran nearly on the spot).
+func test_the_herds_pace_is_its_walks() -> void:
+	for kind: String in Herd.SPEED:
+		var walk := FigureArt.walk_of({"sheet": "beasts/" + ("hen_white" if kind == "hen" else kind)})
+		assert_between(Herd.SPEED[kind] / float(walk["fps"]), 1.0, 4.0, kind)
+
+
 ## Two hens sharing a row of three cells through Herd's day: they live on
 ## the screen and rest off it, fall asleep mid-step and walk on after, and
 ## never stand on or head for the same cell (Herd._taken). In a viewport of
