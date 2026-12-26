@@ -501,14 +501,16 @@ def debuff(cel, i, t):
         mid = ring.mean(0)
         away = np.array([mid[0] - 20, 0]) / 15.5
         lean = tip * out(u) * 1.1
-        turned = (ring - mid) * (1 - .3 * u) @ np.array([[cos(lean), sin(lean)], [-sin(lean), cos(lean)]]) + mid
+        turned = (ring - mid) * (1 - .15 * u) @ np.array([[cos(lean), sin(lean)], [-sin(lean), cos(lean)]]) + mid
         turned += away * (1.2 * (i > 0) + .3 * u) + (0, -1.5 * (i == 1) + (38 - mid[1]) * min(1, u ** 1.7))
         thick = 2 + max(0, sin(a.mean()))
-        piece = ribbon(cel, turned, lambda v: thick * (1 - .4 * u) * (1.15 - min(1, 5 * u) * (.85 * (1 - v) if tip > 0 else .85 * v) ** 1.3))
+        piece = ribbon(cel, turned, lambda v: thick * (1.7 if i > 2 else 1) * (1 - .3 * u - .35 * u ** 5) * (1.15 - min(1, 5 * u) * (.9 * (1 - v) if tip > 0 else .9 * v) ** 1.3))
         if u < 1:
             old = 0 if i < 2 else 1 if u < .4 else 2 if u < .7 else 3
             cel.fill(piece, *(('red', 2), ('madder', 2), ('wine', 1), ('wine', 0))[old])
             cel.fill(rim(piece, 0, -1), *(('red', 4), ('madder', 3), ('madder', 2), ('wine', 1))[old])
+            if i > 2:
+                cel.fill(rim(piece, 0, 1), 'wine', 0)
 
 
 def petal(cel, x, y, a, long, wide):
@@ -580,6 +582,6 @@ SPELLS = {
     'vampiric_bite': strip(40, 38, 10, vampiric_bite, fps=16, at=[22, 25]),
     'bite': strip(42, 40, 8, bite, fps=16, at=[21, 20]),
     'fear': strip(48, 48, 9, fear, 3, fps=16, at=[24, 28]),
-    'debuff': strip(40, 40, 9, debuff, 8, C('wine', 0), fps=16, at=[20, 25]),
+    'debuff': strip(40, 40, 9, debuff, 3, C('wine', 0), fps=16, at=[20, 25]),
     'rose_burst': strip(48, 48, 11, rose_burst, 4, fps=18, at=[24, 26]),
 }
