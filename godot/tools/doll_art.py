@@ -224,7 +224,7 @@ def face(p, brows=True):
 
 def lids(p):
     """Both eyes shut, for a blink: laid over any head."""
-    p.put(NEAR_EYE + FAR_EYE + [(x, 34) for x in (114, 115, 116, 117, 118, 122, 123)], SKIN[2])
+    p.put(NEAR_EYE + FAR_EYE + [(x, 34) for x in (114, 115, 116, 117, 118, 122, 123)], "b5765a")
     p.put([(113, 34), (114, 35), (115, 35), (116, 35), (117, 35), (118, 35), (122, 35), (123, 35)], INK)
 
 
