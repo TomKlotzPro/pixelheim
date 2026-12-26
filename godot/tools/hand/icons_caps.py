@@ -118,21 +118,21 @@ SMALL = {
         4.43kkkkkk32.2
         ..4.kkkkkk.2..'''),
     # waxed sailcloth, its peak fallen back, bound with rope
-    'oilskin_hood': small(K('woad', s=C('plaster', 4), S=C('plaster', 3), **BRASS), '''
-        2.............
-        32...3332.....
-        .333233221....
-        .33323322211..
-        ..333332yG211.
-        .333334Gg3221.
-        .33334kkks221.
-        .3333skkkk321.
-        .33324kkkk321.
-        .33324kkkks21.
-        .3332skkkk321.
-        .333224kk3211.
-        33322222222110
-        .3222221111100'''),
+    'oilskin_hood': small(K('woad', s=C('plaster', 3), c=C('tile', 3), C=C('tile', 4), **BRASS), '''
+        32............
+        .332..433.....
+        ..33333332....
+        ...43333222...
+        ...4333yG221..
+        ...4334Ggg21..
+        ..43334kk3221.
+        ..4333skkks21.
+        ..4334kkkk221.
+        ..3334kkkk221.
+        .33332skks221.
+        .333224k32C.c.
+        333222222cccc1
+        .3222211110c0.'''),
     # the seam's own iron, dark as a cellar, and its fire not out
     'blackiron_helm': small(K('blackiron', y=C('flame', 3), o=C('flame', 1), e=C('rust', 2), d=C('rust', 1), c=C('rust', 3), f=C('rust', 4)), '''
         y............y
@@ -353,8 +353,8 @@ for name, make in {
         ..tTTTTTuuu''', palm=K('boulder')),
     # yeti fur at the wrist, the hand open to shape a spell
     'frost_mitts': gloves(K('ice', F=C('frostfur', 5), G=C('frostfur', 4), H=C('frostfur', 3), J=C('frostfur', 2)), '''
-        ....F.FG.G.
-        ....FkkkkkH
+        .....FFG...
+        ....FFFGGH.
         F...FFFGGHJ
         FG..4F3G3H2
         44..4433332
@@ -839,12 +839,12 @@ HAND_CUT = '''
     .....33333333333222.
     ......333333333222..'''
 MITTEN_CUT = '''
-    ......FF.FFF.GG.GH..
-    ......FFkkkkkkkkGHH.
-    ......FkkkkkkkkkkkH.
-    .FF...FFFkkkkkkGGHJ.
-    FkkG..FFFFFFGGGGGHJ.
-    FFGG..FF4FF3GG3GHHJ2
+    .........FFFGG......
+    .......FFFFFFGGG....
+    ......FFFGFFGGGGHH..
+    ......FFFFFFFGGHGHJ.
+    .FF...FGFFGFFGHGHHJ.
+    FFFG..4FF44FG3GH3HJ2
     4443..44333333333332
     4443..44333333333332
     .4443.44333333333322
@@ -948,15 +948,19 @@ LARGE.update({
         4443333333322222
         CCccccccccdddddD''', (6, 4, '''
         222.2222.222.
-        443.4433.433.'''), (6, 7, '''
-        44414444133313
-        44314433133212
-        43314333132212
-        11111111111111
-        44443333333322
-        43333333332222
-        11111111111111
-        .4333333333222''')),
+        443.4433.433.'''), (5, 7, '''
+        444404444033303
+        433303333032202
+        322202222021101
+        .11111111111111
+        .44443333333322
+        .33333333332222
+        .11111111111111
+        ..333333333222.'''), (3, 19, '''
+        ..c....d....d.
+        ..............
+        ..............
+        .c.....d....D.''')),
     # steel on the back, soft in the palm
     'warden_gloves': pair(K('slate', t=C('tide', 4), T=C('tide', 3), u=C('tide', 2)), HAND, '''
         ....tTTTTTTuu...
