@@ -37,11 +37,13 @@ const OPEN := ["grass", "forest", "flowers", "crops", "ash", "marsh", "snow", "s
 ## worn tip. A one-cell path's end, already round, barely gives.
 const TAPER := {1: [0.8, 1.0], 2: [0.45, 0.8], 3: [0.4, 0.75]}
 ## The mask's channels: red the cell's weight in the road (0 off it), green
-## whether it's OPEN ground, blue where carts run and leave their ruts (a
+## whether it's OPEN ground (1), or a road's cell where a lane runs DOWN the
+## screen (RUNS_DOWN: its wear is drawn out along it), blue where carts run and leave their ruts (a
 ## lane's cells and those beside them: round its bends, a little way into a
 ## square, but not by its end, where the field closes in rings), alpha where the road meets open ground within a cell (the ground
 ## is drawn to the field there).
 
+const RUNS_DOWN := 0.4
 ## The maps whose long straight roads wander (PIX-397, the Reach's: seen
 ## whole a ruler-drawn grid), as the shader reads the field (road_worn):
 ## each edge bends out off its cells by up to this many pixels and a little
@@ -64,11 +66,14 @@ var _beyond: Callable
 var _size: Vector2i
 ## Whether the map's roads wander (WANDERS).
 var _wanders: bool
-## What the first pass read: open ground, the road's cells and their weights, the cells beside it, those by a lane and those by its end.
+## What the first pass read: open ground, the road's cells and their weights,
+## the cells beside it, those by a lane, its own where it runs DOWN, and those
+## by its end.
 var _open := {}
 var _weights := {}
 var _near := {}
 var _rutted := {}
+var _down := {}
 var _ended := {}
 ## The second pass's: the vertex rows looked at.
 var _vertex_rows := {}
@@ -117,6 +122,8 @@ func read_rows(from: int, to: int) -> void:
 			if tile == ROAD:
 				var lane := lane_of(_look, _beyond, cell)
 				_weights[cell] = weight(_look, _beyond, cell, lane)
+				if not lane.is_empty() and lane[0] == DOWN:
+					_down[cell] = true
 				# Its end in the open, or against a gate, a door or a bridge.
 				var stops: bool = _weights[cell] < 1.0
 				if not lane.is_empty() and not stops:
@@ -153,7 +160,8 @@ func draw_rows(from: int, to: int) -> void:
 				for dy in range(-1, 2):
 					for dx in range(-1, 2):
 						edge = edge or _open.has(cell + Vector2i(dx, dy))
-			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), 1.0 if open else 0.0, 1.0 if _rutted.has(cell) and not _ended.has(cell) else 0.0, _alpha(cell, edge)))
+			var green := 1.0 if open else (RUNS_DOWN if _down.has(cell) else 0.0)
+			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), green, 1.0 if _rutted.has(cell) and not _ended.has(cell) else 0.0, _alpha(cell, edge)))
 
 
 ## The vertices of row `vy` where the road's outline corners: each cell's

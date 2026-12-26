@@ -470,6 +470,9 @@ void fragment() {
 			base.rgb = laid;
 			dirt = true;
 		} else if (on_road || land >= LAND_EARTH) {
+			if (road_life && on_road) {
+				road_along(art, broad, fine);
+			}
 			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level);
 			dirt = true;
 		} else {

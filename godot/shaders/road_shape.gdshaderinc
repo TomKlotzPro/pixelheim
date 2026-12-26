@@ -102,6 +102,30 @@ float road_worn(vec2 p, float swing) {
 	return mix(-ROAD_IN, road_wander, smoothstep(0.3, 0.72, swing)) * still;
 }
 
+// The green of a road's cell where it runs down the screen
+// (RoadShape.RUNS_DOWN).
+const float RUNS_DOWN = 0.4;
+
+// A road's wear at art pixel `px` where it runs down the screen: the land's
+// level strokes lay across it in bands, ruled now and then, so there they are
+// drawn out along it, turning over a cell where its way does.
+void road_along(vec2 px, inout vec3 broad, inout vec4 fine) {
+	vec2 at = (px + 0.5 - map_origin) / CELL - 0.5;
+	vec2 f = at - floor(at);
+	vec2 runs = vec2(0.0, 0.001);
+	for (int i = 0; i < 4; i++) {
+		ivec2 step = ivec2(i & 1, i >> 1);
+		vec4 cell = road_texel(ivec2(floor(at)) + step);
+		float near = cell.r * (step.x == 1 ? f.x : 1.0 - f.x) * (step.y == 1 ? f.y : 1.0 - f.y);
+		runs += near * vec2(cell.g / RUNS_DOWN, 1.0);
+	}
+	float down = runs.x / runs.y;
+	if (down > 0.0) {
+		broad.g = mix(broad.g, land_broad(px.yx).g, down);
+		fine.g = mix(fine.g, land_fine(px.yx).g, down);
+	}
+}
+
 // The road's field at map pixel `p` as its cells lie, and its slope per art
 // pixel.
 vec3 road_cells_field(vec2 p) {
