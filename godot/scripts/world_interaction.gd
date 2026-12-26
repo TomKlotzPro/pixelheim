@@ -77,8 +77,9 @@ func _chest_at(cell: Vector2i) -> Dictionary:
 func facing_cell() -> Vector2i:
 	var cell := world.player_cell + Vector2i(world.player.facing)
 	# The square's boards are drawn three cells wide: faced at either post,
-	# they are faced (v0.484: E answered under the middle alone).
-	if world.map.id == "town":
+	# they are faced (v0.484: E answered under the middle alone), but for the
+	# post box, which stands by one.
+	if world.map.id == "town" and takes(cell) == &"":
 		for board: Vector2i in [Town.project_board(), Town.bounty_board()]:
 			if cell.y == board.y and absi(cell.x - board.x) == 1:
 				return board

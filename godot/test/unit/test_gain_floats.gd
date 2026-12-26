@@ -108,7 +108,7 @@ func test_gains_speak_french() -> void:
 	win["gold"] = 5
 	Gains.add_item(win, "wolf_pelt", 2)
 	var texts := _texts(win)
-	assert_eq(Gains.line(Gains.rows(win)[0]), "+5 or · +12 XP", "Tom's « +36 or · +7 XP »")
+	assert_eq(Gains.line(Gains.rows(win)[0]), "+5\u00a0or · +12 XP", "Tom's « +36 or · +7 XP »")
 	assert_string_ends_with(texts[1], " x2")
 	assert_ne(texts[1], "Wolf Pelt x2", "the item's name in French")
 

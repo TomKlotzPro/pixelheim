@@ -11,6 +11,20 @@ Each entry holds:
 
 ## Runs
 
+### 2026-12-26, v0.483.0 and its v0.484 build (the whole game in eight legs, no workflow)
+
+**Players:** eight agents, one leg each, 50 minutes and about 90 looks. Mine, fort, snow and nights played v0.483.0 in the morning, the day the whole world was redrawn. Vault, french, book and deep played in the afternoon, on a build that already held the morning's fixes. Nobody hit a limit, but the four afternoon legs waited for one to pass. Nothing was filed (Linear is at its free issue limit): the main session triaged each report against the code and the pictures, and fixed what held in one bundle, v0.484.
+
+**What held:** no crash and nobody stuck for good. The story's end, the fights and the pages were praised in every report that reached them. The worst findings were things the redraw had moved: a hut on Blackiron's road over the quest giver, a copse on Greyhold's road, a hero lost under a great foe, beasts turned the wrong way, the collar still on Fafnyr's neck after the scene that takes it off, the last scene cutting its lamp in half. The mouse gave the rest: a first click sold, drank, and took a class path for good.
+
+**What it taught:**
+- **After a redraw, look at every story scene and every great foe's entrance again** (`--story <id> --wait N`, `--at` by the lair) before the players do. They are framed for the old sizes, and no flow sees it. Owner: the main session.
+- **`play.py` has no mouse and no finger.** The book's player made itself a copy with both, and found five things no key can find. Give the next menus player a way to click, tap and swipe. Owner: the main session, in the clean-up release.
+- **A test for each kind of finding, not for the one found:** every villager in plain sight, every road walkable, no shop's good worth more than it costs. Each of those tests found more than the players had.
+- **"Too easy" is measured before it is believed.** The deep player felled the Hollow King without dodging. Six classes standing still were timed against him: all fall but a warrior built to stand. Left as it is.
+- **A key's letter depends on the board.** On a French Mac the map's key is the comma, and its cap read as a full stop. Look at the footers once with an AZERTY board.
+- Told and left: Ironheart's bands over the walls, floors of the Vault that share a hall, « Large » shortening the rank-up's gains, the thumb buttons over the book on a 16:9 phone (no phone work for now).
+
 ### 2026-12-22, v0.466.0 (the fifteenth run: a focus on v0.455 to v0.466, five players on Fable)
 
 **Players:** all five, on Fable (claude-fable-5-2 in each transcript), with 70 looks each and no comparison. The focus covered v0.455 to v0.466:

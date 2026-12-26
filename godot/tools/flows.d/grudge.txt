@@ -8,7 +8,7 @@
 grudge-fall | --map overworld --at 60,34 felled --lang en | map=town_inn gold=20 grudge=[A-Z][a-z]+:slime:10@forest_1 plate=You wake at the inn, 10 gold lighter\. [A-Z][a-z]+ the slime has it: see the bounty board\. | combat quest
 # Its notice heads the bounty board, with what it pays; in French too.
 grudge-notice | --map town --at 43,22 --grudge forest_1:slime:20 --keys w,e --lang en | open=bounty_screen grudge=Nigel:slime:20@forest_1 notice:WANTED: Nigel / Slime\. Has your gold\. .* / Last seen: the Whispering Forest\. / Slay Nigel for 30g: your gold, and half again\. | town quest screen
-grudge-notice-fr | --map town --at 43,22 --grudge forest_1:slime:20 --keys w,e --lang fr | open=bounty_screen grudge=Nigel:slime:20@forest_1 notice:AVIS DE RECHERCHE.: Nigel / Gelée\. A votre or\. .* / Abattez Nigel pour 30.o.: votre or, et la moitié en plus\. | town quest screen lang
+grudge-notice-fr | --map town --at 43,22 --grudge forest_1:slime:20 --keys w,e --lang fr | open=bounty_screen grudge=Nigel:slime:20@forest_1 notice:AVIS DE RECHERCHE.: Nigel / Gelée\. A votre or\. .* / Abattez Nigel pour 30.or.: votre or, et la moitié en plus\. | town quest screen lang
 # Its home is marked on the map, its own mark apart from the hunts' lairs
 # and the legend's gold, named in the legend with its kind (PIX-658: one
 # more plain Lair square, and the player guessed which); in French too.
