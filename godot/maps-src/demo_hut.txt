@@ -1,0 +1,12 @@
+id demo_hut
+spawn 3 3
+portal 3 4 map demo 17 5
+key # wall -
+key . floor -
+key D door -
+map
+########
+#......#
+#......#
+#......#
+###D####

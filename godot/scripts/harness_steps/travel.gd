@@ -42,7 +42,7 @@ func step_seamless() -> void:
 
 func step_walk() -> void:
 	# A timed walk waits for the web's audio packs (PIX-603): mounting one is
-	# a frame of 13-17 ms wherever its download ends (perf.md, PIX-518), and
+	# a frame of 13-17 ms wherever its download ends (PIX-518), and
 	# on a page a few seconds old that was in the walk, read as the line's.
 	# Frames run back to back there, some 3 ms each: a minute of them at most.
 	for frame in 20000:

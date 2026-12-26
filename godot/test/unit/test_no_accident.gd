@@ -62,13 +62,13 @@ func test_the_cap_stands_over_what_e_takes_first() -> void:
 	var interaction := Interaction.new()
 	world.interaction = interaction
 	interaction.world = world
-	interaction.build_prompt()
-	interaction.update_prompt()
-	assert_true(interaction.prompt_label.visible, "a cap over the board")
-	assert_null(interaction.capped, "not over the villager beside")
+	interaction.prompt.build_prompt()
+	interaction.prompt.update_prompt()
+	assert_true(interaction.prompt.prompt_label.visible, "a cap over the board")
+	assert_null(interaction.prompt.capped, "not over the villager beside")
 	world.player.facing = Vector2.DOWN
-	interaction.update_prompt()
-	assert_eq(interaction.capped, folk.who, "facing away from it, over the villager")
+	interaction.prompt.update_prompt()
+	assert_eq(interaction.prompt.capped, folk.who, "facing away from it, over the villager")
 	folk.who.free()
 	GameState.progression = kept
 
@@ -83,10 +83,10 @@ class SaidMessages extends Messages:
 
 ## PIX-692: E took the house door, a signpost, a gate or a lantern ahead of
 ## the villager beside, and the cap stood over the villager. E and the cap
-## read one list (Interaction.takes): each of E's targets ahead of the folk,
+## read one list (Things.rows): each of E's targets ahead of the folk,
 ## faced with a villager at the hero's side, is what E takes and wears the
 ## cap over its own column, the villager none; E said its line, not theirs.
-## On the Night of Ash what waits for morning (Interaction.LATER) wears no
+## On the Night of Ash what waits for morning (a row's `later`) wears no
 ## cap, and the villager beside none either: E there only says it can wait.
 func test_the_cap_and_e_take_the_same_target() -> void:
 	var kept: ProgressionState = GameState.progression
@@ -106,11 +106,12 @@ func test_the_cap_and_e_take_the_same_target() -> void:
 		{"kind": &"gate", "map": "overworld", "at": Gates.cells_of(Gates.by_id("cliff"))[0], "gate": "cliff", "says": true},
 		{"kind": &"patch", "map": "overworld", "at": Vector2i(5, 5), "patch": true},
 	]
+	var rows := (autofree(Things.new()) as Things).rows
 	for night: bool in [false, true]:
 		GameState.progression.prologue = 3 if night else Prologue.DONE
 		GameState.progression.bells = Bells.NONE if night else Bells.LANTERNS
 		for target in targets:
-			if night and target["kind"] not in Interaction.LATER:
+			if night and not rows[target["kind"]].has("later"):
 				continue
 			var at: Vector2i = target["at"]
 			var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
@@ -138,17 +139,17 @@ func test_the_cap_and_e_take_the_same_target() -> void:
 			var interaction := Interaction.new()
 			world.interaction = interaction
 			interaction.world = world
-			interaction.build_prompt()
+			interaction.prompt.build_prompt()
 			var what := "%s%s" % [target["kind"], " on the Night of Ash" if night else ""]
-			assert_eq(interaction.takes(at), target["kind"], "%s: what E takes" % what)
-			interaction.update_prompt()
-			assert_null(interaction.capped, "%s: no cap over the villager beside" % what)
+			assert_eq(interaction.things.takes(at), target["kind"], "%s: what E takes" % what)
+			interaction.prompt.update_prompt()
+			assert_null(interaction.prompt.capped, "%s: no cap over the villager beside" % what)
 			if night:
-				assert_false(interaction.prompt_label.visible, "%s: no cap over it" % what)
+				assert_false(interaction.prompt.prompt_label.visible, "%s: no cap over it" % what)
 			else:
-				assert_true(interaction.prompt_label.visible, "%s: a cap" % what)
+				assert_true(interaction.prompt.prompt_label.visible, "%s: a cap" % what)
 				var middle: float = (at.x + 0.5) * MapView.TILE
-				assert_almost_eq(interaction.prompt_label.position.x + interaction.prompt_label.size.x / 2.0, middle, 1.0, "%s: over its column" % what)
+				assert_almost_eq(interaction.prompt.prompt_label.position.x + interaction.prompt.prompt_label.size.x / 2.0, middle, 1.0, "%s: over its column" % what)
 			if night or target.has("says"):
 				interaction.interact()
 				assert_eq(messages.said.size(), 1, "%s: E said its line" % what)
@@ -451,12 +452,12 @@ func test_marens_relic_story_left_early_is_told_again() -> void:
 	var interaction: Interaction = autofree(Interaction.new())
 	interaction.world = world
 	var maren := {"id": "elder", "name": "Maren", "lines": ["Hm."]}
-	interaction.talk(maren)
+	interaction.talks.talk(maren)
 	var box: Node = world.get_child(-1)
 	assert_eq(box.npc["lines"], Story.elder_story([], ["tidecaller"])["lines"], "Tam's ladle")
 	box._unhandled_input(_press(&"ui_cancel"))
 	assert_false(GameState.has_seen("maren_tam"), "left on its first line: not told")
-	interaction.talk(maren)
+	interaction.talks.talk(maren)
 	box = world.get_child(-1)
 	assert_eq(box.npc["lines"].size(), 3, "so she tells it again")
 	for line in 3:
@@ -479,13 +480,13 @@ func test_a_talk_left_early_opens_nothing() -> void:
 		return world.get_children().filter(func(node: Node) -> bool: return (node is RingTossScreen or node is TownHallScreen) and not node.is_queued_for_deletion())
 	for npc: Dictionary in [Npcs.festival_barker(), Npcs.by_id("mayor", [])]:
 		for left: StringName in [&"ui_cancel", &"move_down"]:
-			interaction.talk(npc)
+			interaction.talks.talk(npc)
 			var box: DialogueBox = world.get_child(-1)
 			assert_gt(box.npc["lines"].size(), 1, "%s says more than a line" % npc["id"])
 			box._unhandled_input(_press(left))
 			assert_true(box.is_queued_for_deletion(), "%s on the first line leaves %s" % [left, npc["id"]])
 			assert_eq(opened.call(), [], "and opens nothing")
-		interaction.talk(npc)
+		interaction.talks.talk(npc)
 		var heard: DialogueBox = world.get_child(-1)
 		for line: String in heard.npc["lines"]:
 			heard._unhandled_input(_press(&"interact"))
@@ -546,12 +547,12 @@ func test_a_page_left_early_is_read_again() -> void:
 	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
 	var interaction: Interaction = autofree(Interaction.new())
 	interaction.world = world
-	interaction.read(reading)
+	interaction.things.read(reading)
 	var box: DialogueBox = world.get_child(-1)
 	assert_gt(box.npc["lines"].size(), 1, "a page of more than a line")
 	box._unhandled_input(_press(&"ui_cancel"))
 	assert_false(GameState.has_seen(reading["sceneId"]), "left on its first line: not read")
-	interaction.read(reading)
+	interaction.things.read(reading)
 	box = world.get_child(-1)
 	for line: String in box.npc["lines"]:
 		box._unhandled_input(_press(&"interact"))
@@ -621,7 +622,7 @@ func test_a_talk_left_on_its_last_line_leads_on() -> void:
 		return world.get_children().filter(func(node: Node) -> bool: return (node is RingTossScreen or node is TownHallScreen) and not node.is_queued_for_deletion())
 	for npc: Dictionary in [Npcs.festival_barker(), Npcs.by_id("mayor", [])]:
 		for left: StringName in [&"ui_cancel", &"move_down"]:
-			interaction.talk(npc)
+			interaction.talks.talk(npc)
 			var box: DialogueBox = world.get_child(-1)
 			for line in box.npc["lines"].size() - 1:
 				box._unhandled_input(_press(&"interact"))
@@ -659,7 +660,7 @@ func test_marens_thanks_for_the_relics_are_said_after_her_story() -> void:
 		var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
 		var interaction: Interaction = autofree(Interaction.new())
 		interaction.world = world
-		interaction.talk({"id": "elder", "name": "Maren", "lines": ["Hm."]})
+		interaction.talks.talk({"id": "elder", "name": "Maren", "lines": ["Hm."]})
 		var box: Node = world.get_child(-1)
 		assert_eq(box.npc["lines"], Array(Story.elder_story([], ["rimefang"])["lines"]) + [thanks], "Liane's story, then her thanks")
 		if heard:
@@ -700,7 +701,7 @@ func test_a_hoards_cap_waits_out_the_boss() -> void:
 	var interaction := Interaction.new()
 	world.interaction = interaction
 	interaction.world = world
-	assert_true(interaction._prompt_target(Vector2i(5, 5), &"chest").has_area(), "a cap over a chest")
+	assert_true(interaction.things.cap_over(&"chest", Vector2i(5, 5)).has_area(), "a cap over a chest")
 	world.hud.boss_bar.modulate.a = 1.0
-	assert_false(interaction._prompt_target(Vector2i(5, 5), &"chest").has_area(), "none while a boss has the bar")
-	assert_true(interaction._prompt_target(Vector2i(5, 5), &"gate").has_area(), "what a fight is won with keeps its own")
+	assert_false(interaction.things.cap_over(&"chest", Vector2i(5, 5)).has_area(), "none while a boss has the bar")
+	assert_true(interaction.things.cap_over(&"gate", Vector2i(5, 5)).has_area(), "what a fight is won with keeps its own")

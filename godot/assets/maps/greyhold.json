@@ -2,51 +2,12 @@
   "id": "greyhold",
   "width": 60,
   "height": 40,
-  "spawn": {
-    "x": 2,
-    "y": 30
-  },
+  "spawn": {"x": 2, "y": 30},
   "portals": [
-    {
-      "x": 0,
-      "y": 30,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 93,
-        "y": 15
-      }
-    },
-    {
-      "x": 37,
-      "y": 12,
-      "to": {
-        "kind": "map",
-        "mapId": "keep",
-        "x": 8,
-        "y": 8
-      }
-    },
-    {
-      "x": 0,
-      "y": 29,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 93,
-        "y": 15
-      }
-    },
-    {
-      "x": 0,
-      "y": 31,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 93,
-        "y": 15
-      }
-    }
+    {"x": 0, "y": 30, "to": {"kind": "map", "mapId": "overworld", "x": 93, "y": 15}},
+    {"x": 37, "y": 12, "to": {"kind": "map", "mapId": "keep", "x": 8, "y": 8}},
+    {"x": 0, "y": 29, "to": {"kind": "map", "mapId": "overworld", "x": 93, "y": 15}},
+    {"x": 0, "y": 31, "to": {"kind": "map", "mapId": "overworld", "x": 93, "y": 15}}
   ],
   "tiles": [
     ["mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain"],

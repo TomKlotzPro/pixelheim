@@ -1,0 +1,65 @@
+id deepwood
+spawn 32 36
+portal 0 5 map overworld 92 32
+portal 0 6 map overworld 92 32
+portal 0 7 map overworld 92 32
+key ^ mountain -
+key T forest deepwood
+key . grass deepwood
+key : path -
+key p path deepwood
+key ~ water deepwood
+key g grass -
+key s shrine deepwood
+key f forest -
+key # wall deepwood
+key l floor deepwood
+map
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^T^^^T^^T^^^.^^.^^^TT^^^T^^TT^^TT^^T^^TT^^^T^^TT^^^TT^^^^
+^^TTTTTTTTTTTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT^^
+^^TTTTTTTTTTTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT^^
+^^TTTTTT....TTTTTTTTTT....TTTTTTTTTTTT....TTTTTTTTTTTTTTTT^^
+::ppTTTT....TTTTTTTTTT....TTTTTTTTTTTT....TTTTTTTTTTTTTTTT^^
+::ppTT..~~~~~~TTTT..TTTTTTTT..TTTTTTTTTT..TTTTTTTTTTTTTTTT^^
+ggppTT..~~~~~~TTTT..TTTTTTTT..TTTTTTTTTT..TTTTTTTTTTTTTTTT^^
+^^ppTT~~~~~~~~~~TT....TTTTTT..TTTT............TTTTTTTTTTTT^^
+^^ppTT~~~~~~~~~~TT....TTTTTT..TTTT............TTTTTTTTTTTT^^
+^gppTT~~~~~~~~~~TTTT..TTTT....TTTT..TTTTTTTT..TTTTTTTTTTTT^^
+^^ppTT~~~~~~~~~~TTTT..TTTT....TTTT..TTTTTTTT..TTTTTTTTTTTT^^
+^^ppTTTT~~~~~~TTTT....TT..TTTTTT..TTTTTTTTTT..TTTTTTTTTTTT^^
+^^ppTTTT~~~~~~TTTT....TT..TTTTTT..TTTTTTTTTT..TTTTTTTTTTTT^^
+^gppTTTTTT..TTTT....TTTT..TTTT....TTTTTT......TTTTTTTTTTTT^^
+^^ppTTTTTT..TTTT....TTTT..TTTT....TTTTTT......TTTTTTTTTTTT^^
+^^ppTT..........TTTT..TT....TT..TTTTTTTT..TTTTTTTTTTTTTTTT^^
+^gppTT..........TTTT..TT....TT..TTTTTTTT..TTTTTTTTTTTTTTTT^^
+^gppTT..TTTTTTTT..TTTT..................TTTTTT....TTTTTTTT^^
+^^ppTT..TTTTTTTT..TTTT..................TTTTTT....TTTTTTTT^^
+^^pp....TTTTTT..TTTT......................TTTT..TTTTTTTTTT^^
+^^pp....TTTTTT..TTTT......................TTTT..TTTTTTTTTT^^
+^gpp..TTTT....TTTT........TTTTTTTTTT........TTTT..TTTTTTTT^^
+^^pp..TTTT....TTTT........TTTTTTTTTT........TTTT..TTTTTTTT^^
+^^pppppppppppppppppppppppp....s.......pppppppppp..TTTTTTTT^^
+^^pppppppppppppppppppppppp............pppppppppp..TTTTTTTT^^
+^fTT..TTTT....TTTTTT......................TTTTTT..TTTTTTTT^^
+^fTT..TTTT....TTTTTT......................TTTTTT..TTTTTTTT^^
+^^TTTT..TTTTTT..TTTT......................TTTT..TTTTTTTTTT^^
+^^TTTT..TTTTTT..TTTT......................TTTT..TTTTTTTTTT^^
+^fTTTTTT..TTTT....TTTTTT..............TTTTTT....TTTTTTTTTT^^
+^^TTTTTT..TTTT....TTTTTT..............TTTTTT....TTTTTTTTTT^^
+^^TTTT....TTTTTTTTTT..TT..########ll########....TTTTTTTTTT^^
+^^TTTT....TTTTTTTTTT..TT..########ll########....TTTTTTTTTT^^
+^fTT..TTTTTTTT....TTTT....##llllllllllll##..TTTT..TTTTTTTT^^
+^fTT..TTTTTTTT....TTTT....##llllllllllll##..TTTT..TTTTTTTT^^
+^^TTTT..TTTT..TTTTTTTT....##llllllllllll##....TTTTTTTTTTTT^^
+^^TTTT..TTTT..TTTTTTTT....##llllllllllll##....TTTTTTTTTTTT^^
+^fTTTTTT......TTTTTTTT....##llllllllllll##..TTTTTTTTTTTTTT^^
+^^TTTTTT......TTTTTTTT....##llllllllllll##..TTTTTTTTTTTTTT^^
+^^TTTTTTTT..TTTTTTTTTTTT..######llll######....TTTTTTTTTTTT^^
+^^TTTTTTTT..TTTTTTTTTTTT..######llll######....TTTTTTTTTTTT^^
+^fTTTT..TTTTTTTTTTTT..TTTT......TTTT....TTTT..TTTTTTTTTTTT^^
+^^TTTT..TTTTTTTTTTTT..TTTT......TTTT....TTTT..TTTTTTTTTTTT^^
+^^TTTTTTTTTTTT....TTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTT^^
+^^TTTTTTTTTTTT....TTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTT^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

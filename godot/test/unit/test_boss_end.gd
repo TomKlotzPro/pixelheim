@@ -65,7 +65,7 @@ func test_the_bar_fades_out_after_a_boss_stands_down() -> void:
 	bar._process(0.1)
 	foe.fighter["hp"] = 66
 	bar._process(0.1)
-	# Standing down (enemy.stand_down): out of the fight, still standing.
+	# Standing down (EnemyWounds.stand_down): out of the fight, still standing.
 	foe.dying = true
 	foe.hunting = false
 	for i in 60:

@@ -63,16 +63,22 @@ class SpyBar extends BossBar:
 		let += 1
 
 
-class SpyHud extends Hud:
+class SpyCards extends HudCards:
 	## Each naming: whether it was only noted (quiet).
 	var named: Array = []
-	var hints: Array = []
 
 	func name_place(_map: MapData, _cell: Vector2i, quiet := false) -> void:
 		named.append(quiet)
 
+
+class SpyHud extends Hud:
+	var hinted: Array = []
+
+	func _init() -> void:
+		cards = SpyCards.new(self)
+
 	func hint(id: String, _values := {}, _key := "") -> void:
-		hints.append(id)
+		hinted.append(id)
 
 
 class SpySoundscape extends Soundscape:
@@ -182,11 +188,9 @@ class Air extends Atmosphere:
 		pass
 
 
-## world.gd with nothing of the world built, and no map drawn: `_draw_map` only
-## notes the drawing and may say the hero's cell was built over.
+## world.gd with nothing of the world built, and what its arrivals drew.
 class ModeWorld extends "res://scripts/world.gd":
 	var log: Array = []
-	var built_over := Ways.NOWHERE
 
 	func _ready() -> void:
 		pass
@@ -197,12 +201,18 @@ class ModeWorld extends "res://scripts/world.gd":
 	func _unhandled_input(_event: InputEvent) -> void:
 		pass
 
-	func _draw_ahead(_place: MapData, _arrival: Vector2i) -> void:
+
+## No map drawn: `_draw_map` only notes the drawing and may say the hero's cell
+## was built over.
+class SpyArrival extends Arrival:
+	var built_over := Ways.NOWHERE
+
+	func draw_ahead(_place: MapData, _arrival: Vector2i) -> void:
 		pass
 
 	func _draw_map(next: MapData, arrival: Vector2i) -> Vector2i:
-		log.append("draw")
-		view = MapView.new(next, actors)
+		(world as ModeWorld).log.append("draw")
+		world.view = MapView.new(next, world.actors)
 		return built_over if built_over != Ways.NOWHERE else arrival
 
 
@@ -272,6 +282,12 @@ func _world() -> ModeWorld:
 	world.night = autofree(SpyNight.new())
 	world.delve = autofree(SpyDelve.new())
 	world.neighbours = autofree(SpyNeighbours.new())
+	world.crossing = Crossing.new()
+	world.arrival = SpyArrival.new()
+	world.hand_over = HandOver.new()
+	for piece: Node in [world.crossing, world.arrival, world.hand_over]:
+		piece.set("world", world)
+		world.add_child(piece)
 	world.fx = autofree(WorldFx.new())
 	world.fx.loot = autofree(SpyLoot.new())
 	world.atmosphere = autofree(Air.new())
@@ -293,7 +309,7 @@ func _gone(who: String) -> bool:
 	return not is_instance_valid(_cast[who]) or _cast[who].is_queued_for_deletion()
 
 
-## The darks a fade runs on (world.gd's _fade_rect) still up over `world`.
+## The darks a fade runs on (Crossing._fade_rect) still up over `world`.
 func _darks(world: ModeWorld) -> int:
 	return world.hud.root.get_children().filter(func(node: Node) -> bool:
 		return node.has_meta("fade") and not node.is_queued_for_deletion()).size()
@@ -323,7 +339,7 @@ func _did(world: ModeWorld, went: Dictionary) -> Array:
 		Passage.AILMENTS: world.player.ailments.effects.is_empty(),
 		Passage.PLACED: world.camera_rig.cuts > 0,
 		Passage.SAVE: not _saves.is_empty(),
-		Passage.NAME: world.hud.named == [false],
+		Passage.NAME: world.hud.cards.named == [false],
 		Passage.ARRIVAL: world.stage.arrived > 0,
 		Passage.NEWS: world.stage.shown > 0 and world.stage.toured > 0,
 		Passage.FADE: _darks(world) > 0,
@@ -374,7 +390,7 @@ func test_each_way_does_its_own_of_a_doors_work() -> void:
 			var went: Dictionary = await _go(world, place, at, how)
 			if how == Passage.SEAMLESS:
 				# Its save follows a moment after the line (SAVE_AFTER_S).
-				await wait_seconds(world.SAVE_AFTER_S + 0.1)
+				await wait_seconds(HandOver.SAVE_AFTER_S + 0.1)
 			assert_true(went["there"], "%s: there" % name)
 			assert_eq(_did(world, went), _row(how, web), "%s does this of a door's work" % name)
 			assert_eq(world.map, place, "%s: the hero's map" % name)
@@ -389,13 +405,13 @@ func test_each_way_does_its_own_of_a_doors_work() -> void:
 			assert_eq(world.foes.hunted_at, 5.0 if redraw or not built else -100.0, "%s: the hunt" % name)
 			assert_eq(world.hud.boss_bar.let, 1 if built and not redraw else 0, "%s: a boss's bar" % name)
 			assert_eq(world.night.arrived + world.delve.arrived, 2 if built and not redraw else 0, "%s: the night's and the floor's arrival" % name)
-			assert_eq(world.hud.hints, ["dodge"] if built and not redraw else [], "%s: the dodge taught where packs roam" % name)
+			assert_eq(world.hud.hinted, ["dodge"] if built and not redraw else [], "%s: the dodge taught where packs roam" % name)
 			assert_eq(world.neighbours.forgot, 1 if built else 0, "%s: the maps beside" % name)
 			if built:
 				assert_eq(world.camera_rig.bounds_cut, [not redraw], "%s: the camera's bounds held at once or eased" % name)
 			if redraw:
 				assert_eq(world.player.position, hero_was, "redraw: the hero where they stood")
-				assert_eq(world.hud.named, [true], "redraw: the place only noted")
+				assert_eq(world.hud.cards.named, [true], "redraw: the place only noted")
 			elif built:
 				assert_eq(world.player.position, MapView.center(at), "%s: the hero on the arrival" % name)
 				assert_eq(_saves, [GameState.MOMENT], "%s: a moment kept" % name)
@@ -408,7 +424,7 @@ func test_each_way_does_its_own_of_a_doors_work() -> void:
 func test_a_redraw_moves_only_a_hero_built_over() -> void:
 	Sound.hushes_builds = false
 	var world := _world()
-	world.built_over = Vector2i(9, 9)
+	(world.arrival as SpyArrival).built_over = Vector2i(9, 9)
 	var went: Dictionary = await _go(world, _map("overworld"), HERE, Passage.REDRAW)
 	assert_eq(world.player_cell, Vector2i(9, 9))
 	assert_eq(world.player.position, MapView.center(Vector2i(9, 9)), "stood on open ground")
@@ -432,7 +448,7 @@ func test_a_redraw_under_a_night_or_of_another_map_is_a_cut() -> void:
 		if case == "ash":
 			# The dodge and the place's packs wait for the night's end; the
 			# rest of an arrival is told.
-			assert_eq(world.hud.hints, [])
+			assert_eq(world.hud.hinted, [])
 		assert_eq(_did(world, went), row, case)
 		world.free()
 
@@ -460,7 +476,7 @@ func test_a_door_waits_on_its_map_drawn_ahead() -> void:
 		var place := _map("deepwood")
 		var ahead: HeldAhead = autofree(HeldAhead.new())
 		ahead.view = MapView.new(place, world.actors)
-		world._ahead = ahead
+		world.arrival._ahead = ahead
 		var over: Array = []
 		var run := func() -> void: over.append(await world.go(place, THERE, how))
 		run.call()
@@ -473,8 +489,8 @@ func test_a_door_waits_on_its_map_drawn_ahead() -> void:
 		assert_eq(over, [true], "%d: there once it is" % how)
 		assert_eq(world.map.id, "deepwood")
 		assert_eq(world.process_mode, Node.PROCESS_MODE_INHERIT, "%d: the world held through the arrival is let go" % how)
-		assert_false(world._passing, "%d: and the change of place is over" % how)
-		world._ahead = null
+		assert_false(world.crossing.passing, "%d: and the change of place is over" % how)
+		world.arrival._ahead = null
 		world.free()
 
 

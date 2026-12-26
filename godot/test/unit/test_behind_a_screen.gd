@@ -106,7 +106,10 @@ func test_a_world_held_from_its_first_frame_is_lit_for_its_hour() -> void:
 	assert_eq(world.lights.darkness.color, Color.WHITE, "the light is set frame by frame, and none has run")
 	# As World._ready rebuilds it in a language: the menu holds it at once.
 	OptionsScreen.back_at = 0
-	world.back_to_options()
+	world.screens = WorldScreens.new()
+	world.screens.world = world
+	world.add_child(world.screens)
+	world.screens.back_to_options()
 	assert_true(get_tree().paused, "held by the pause menu")
 	assert_eq(world.lights.darkness.color, Lights.outdoor(GameState.world.steps), "the night's, before a frame is drawn")
 	assert_gt(world.lights.dark, Lights.LANTERN_DARK, "dark enough for the lamps")

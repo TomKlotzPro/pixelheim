@@ -1,3 +1,3 @@
 # The village remembers' report field: `field | says`, as the core's
-# (scripts/harness_report.txt), which it joins after its head, by name.
+# (scripts/harness_fields/), which it joins after its head, by name.
 remembers | what the village keeps: the traces come on (trace:hollow) and the words said once (said:after_ana), then on the town the wood Fafnyr stacked (wood), him on Hilda's chimney (chimney) and the lanterns left on the square (lanterns5), and each villager come to where they spend the evening (villager_bram@10,4)

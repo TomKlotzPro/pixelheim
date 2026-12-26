@@ -80,13 +80,13 @@ func test_the_dock_shows_the_pads_buttons() -> void:
 		Controls.pad = pad
 		dock.refresh()
 		var tags := []
-		for slot: Dictionary in dock.slots:
+		for slot: Dictionary in dock.skills_row.slots:
 			var key: Panel = slot["key"]
 			tags.append((key.get_node("words") as Label).text if key.visible else "-")
 		assert_eq(tags, ["LB", "LT", "RT", "-", "-", "-"] if pad else ["1", "2", "3", "4", "5", "6"])
 		var caps := {}
-		for screen: String in dock.menu_rows:
-			var cap: Keycap = dock.menu_rows[screen]["cap"]
+		for screen: String in dock.menu.menu_rows:
+			var cap: Keycap = dock.menu.menu_rows[screen]["cap"]
 			caps[screen] = cap.label.text if cap.visible else "-"
 		if pad:
 			assert_eq(caps, {"inventory": "Y", "map": "-", "stats": "-", "skills": "-", "codex": "-", "journal": "-", "menu": "Start"})

@@ -426,7 +426,7 @@ func _flip(_direction: int, setting: String) -> void:
 	settings.save_file()
 	Sound.apply_volumes()
 	if world != null:
-		world.apply_video()
+		world.screens.apply_video()
 
 
 func _reset_keys() -> void:

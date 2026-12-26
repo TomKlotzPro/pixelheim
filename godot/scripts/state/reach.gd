@@ -5,8 +5,8 @@ class_name Reach
 ## the swing drawn, a skill by its kind, a foe's bite and its shot, from
 ## combat.json's "reach", in cells on the ground. Melee is contact, the cell
 ## in front and its corners, never two cells off; a bow, a staff, a spell or
-## a foe's shot reaches from afar and is seen flying there. Pure; player.gd
-## and enemy.gd ask it who a blow lands on.
+## a foe's shot reaches from afar and is seen flying there. Pure; the hero's
+## pieces and enemy.gd ask it who a blow lands on.
 
 const TILE := 16.0
 ## Half a piercing bolt's breadth, in pixels.
@@ -177,7 +177,7 @@ static func spread(from: Vector2, spots: Array[Vector2], radii: Array[float], fi
 
 
 ## Where a step from `from` to the foe at `to` lands (Shadowstep, PIX-455):
-## `edge` past its feet, where it would stand by the hero (Enemy.edge_of),
+## `edge` past its feet, where it would stand by the hero (EnemyStance.edge_of),
 ## on its far side, else round it to beside it: the first spot `open` takes.
 ## `from` when it takes none, the blow struck from where the hero stands.
 static func landing(from: Vector2, to: Vector2, edge: float, open: Callable) -> Vector2:

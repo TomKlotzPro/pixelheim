@@ -194,8 +194,8 @@ func test_the_camps_are_planned_a_pack_at_a_time_and_once() -> void:
 	KeptGround.forget()
 	var bare := MapView.new(MapData.load_by_id("saltmere"), null)
 	# What the plan has done to the map by the time it comes to the camps.
-	bare._plan_houses()
-	bare._plan_props()
+	SettlementsLayer.plan_houses(bare)
+	PropsLayer._plan_props(bare)
 	assert_true(KeptGround.camps_kept(bare.data).is_empty(), "none kept yet")
 	var whole := CampsLayer.plan_camps(bare.data)
 	assert_gt(whole.size(), 10)
@@ -259,6 +259,6 @@ func test_a_map_drawn_again_stands_the_same_woods() -> void:
 		var view := MapView.new(MapData.load_by_id("deepwood"), standing)
 		view.plan(view.data.spawn)
 		view.build(root)
-		trees.append(view.stood().filter(func(node: Node) -> bool: return node is Sprite2D).map(func(sprite: Sprite2D) -> Array: return [sprite.texture, sprite.position]))
+		trees.append(WoodsLayer.stood(view).filter(func(node: Node) -> bool: return node is Sprite2D).map(func(sprite: Sprite2D) -> Array: return [sprite.texture, sprite.position]))
 	assert_gt((trees[0] as Array).size(), 400, "its trees drawn")
 	assert_eq(trees[1], trees[0], "the same trees, where they stood")

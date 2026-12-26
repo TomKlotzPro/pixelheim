@@ -46,7 +46,7 @@ func test_a_wood_is_composed() -> void:
 		if Woods.size(piece).y >= GREAT:
 			great += 1
 			for up in range(1, Woods.BEHIND):
-				assert_true(view._wooded(cell + Vector2i.UP * up), "%s at %s: the wood goes on behind it" % [piece, cell])
+				assert_true(WoodsLayer._wooded(view, cell + Vector2i.UP * up), "%s at %s: the wood goes on behind it" % [piece, cell])
 	assert_between(trees, forest.size() / 6, forest.size() / 3, "few trees, and a wood still")
 	assert_gt(great, trees / 4, "great ones where it is deep (%d of %d)" % [great, trees])
 	assert_gt(view.woods.size() - trees, trees / 6, "something low before the trunks and in the glades")
@@ -139,9 +139,9 @@ func test_two_maps_stand_the_same_woods_along_their_line() -> void:
 				stood += 1
 				same += int(view.woods_beside[other][cell] == owner.rim_woods.get(there, owner.woods.get(there, "")))
 			var nodes: Array = view.beside_nodes[other]
-			view.show_beside([map_id, other])
+			WoodsLayer.show_beside(view, [map_id, other])
 			assert_true(nodes.all(func(node: CanvasItem) -> bool: return not node.visible), "%s beside %s: its woods there hidden" % [map_id, other])
-			view.show_beside([map_id])
+			WoodsLayer.show_beside(view, [map_id])
 			assert_true(nodes.all(func(node: CanvasItem) -> bool: return node.visible), "%s alone: shown" % map_id)
 	gut.p("stand-ins %d, %d the owner's own" % [stood, same])
 	assert_gt(stood, 300, "woods past the maps' edges")
@@ -235,7 +235,7 @@ func test_the_reachs_pines_whiten_toward_the_frostgate() -> void:
 	assert_not_null(kept.crown_map, "but its pines by the Frostgate whiten")
 	assert_eq(kept.crown_image.get_pixel(68, 0).a, PunyTerrain.KIND_TONE)
 	assert_eq(kept.crown_image.get_pixel(68, 20).a, 0.0)
-	assert_true(_view("overworld")._snowy(Vector2i(66, 0)), "and the pines on its rim there are snowy")
+	assert_true(WoodsLayer.snowy(_view("overworld"), Vector2i(66, 0)), "and the pines on its rim there are snowy")
 
 
 ## PIX-598: at the mountain road's gate the green pines met the snowy ones
@@ -396,8 +396,8 @@ func test_only_a_map_whose_masks_hold_snow_frays_its_edge() -> void:
 		var view := MapView.new(MapData.load_by_id(id), standing)
 		view.plan(view.data.spawn)
 		view.build(root)
-		assert_gt(view._toned.size(), 1, "%s tones its ground" % id)
-		for material: ShaderMaterial in view._toned:
+		assert_gt(view.toned.size(), 1, "%s tones its ground" % id)
+		for material: ShaderMaterial in view.toned:
 			assert_eq(material.get_shader_parameter("snow_edge"), id == "frostgate", "%s: its ground frays the snow's edge" % id)
 
 

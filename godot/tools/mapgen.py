@@ -1,23 +1,22 @@
-# Maps from sketches (PIX-164): a region map is drawn as text, one character
-# per tile, and this turns it into the game's map JSON (assets/maps/<id>.json,
-# one row of tiles per line, with its regions layer, spawn and portals).
-#
-# A sketch (godot/maps-src/<id>.txt):
-#   id saltmere
-#   style cave                           (optional: drawn in dungeon stone)
-#   tint 0.8 0.92 1.1                    (optional: a cast over the ground)
-#   spawn 4 20
-#   portal 0 20 map overworld 16 61      (x y map <mapId> <x> <y>)
-#   portal 22 2 map vault_1 3 9 barred vault   (a way the story keeps shut:
-#                                        Ways.barred, PIX-257)
-#   key . grass coast                    (char, tile, region or -)
-#   key ~ shore -
-#   map
-#   ^^^^^^^^
-#   ^..~~..^
-#   ...
-# Every row as long as the first; every character keyed.
-#   python3 godot/tools/mapgen.py [ids...]    (all sketches by default)
+"""mapgen.py: every map as text, a character a cell, to read whole and to draw on.
+
+    python3 godot/tools/mapgen.py [names]          the maps from their sketches
+    python3 godot/tools/mapgen.py --read [names]   the sketches from their maps, for one edited as JSON
+
+A map is assets/maps/<name>.json, which the game reads; its sketch is maps-src/<name>.txt. test_mapgen.py holds the two
+together, so change either and run the way that brings the other up to it. A sketch:
+
+    # What the place is, and why it stands as it does (kept by --read).
+    id saltmere
+    style cave                                  drawn in dungeon stone
+    spawn 4 20
+    portal 0 20 map overworld 16 61             x y, the map it leads to, x y there
+    portal 22 2 map vault_1 3 9 barred vault    a way the story keeps shut, and for what (Ways.barred)
+    key . grass coast                           a character, its tile, its region or -
+    map
+    ^^..~~
+
+Every row as long as the first, every character with its key."""
 import json
 import os
 import sys
@@ -25,79 +24,123 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SKETCHES = os.path.join(ROOT, "maps-src")
 MAPS = os.path.join(ROOT, "assets", "maps")
+# What a tile is drawn as when its sketch doesn't say; the others take a letter of their name.
+USUAL = {"grass": ".", "path": ":", "forest": "T", "mountain": "^", "water": "~", "wall": "#", "floor": ".", "snow": ",", "ash": ".", "sea": "=",
+         "deep_sea": "%", "shore": "~", "sand": ",", "ice": "*", "lamp": "L", "fence": "F", "door": "D", "door_shut": "d", "crops": '"', "bridge": "H", "rock": "o"}
 
 
-def parse(path):
-    doc = {"keys": {}, "portals": [], "rows": []}
-    reading = False
-    for raw in open(path).read().splitlines():
-        if reading:
-            if raw.strip():
-                doc["rows"].append(raw.rstrip())
-            continue
-        line = raw.split("#", 1)[0].strip() if not raw.startswith("key") else raw.strip()
-        if not line:
-            continue
+def names_of(folder, end):
+    return sorted(f[: -len(end)] for f in os.listdir(folder) if f.endswith(end) and f != "interactables.json")
+
+
+def parse(text, name):
+    """The map a sketch draws, as the game reads it."""
+    doc, keys, rows, portals, lines = {}, {}, [], [], text.splitlines()
+    start = lines.index("map")
+    for line in lines[:start]:
         word = line.split()
-        if word[0] == "id":
-            doc["id"] = word[1]
-        elif word[0] == "style":
-            doc["style"] = word[1]
-        elif word[0] == "tint":
-            doc["tint"] = [float(w) for w in word[1:4]]
+        if not word or line.startswith("#"):
+            continue
+        if word[0] in ("id", "style"):
+            doc[word[0]] = word[1]
         elif word[0] == "spawn":
             doc["spawn"] = {"x": int(word[1]), "y": int(word[2])}
         elif word[0] == "portal":
-            at = {"x": int(word[1]), "y": int(word[2])}
             if word[3] != "map":
-                raise SystemExit("%s: a portal leads to a map, not %s" % (path, word[3]))
-            at["to"] = {"kind": "map", "mapId": word[4], "x": int(word[5]), "y": int(word[6])}
-            if len(word) > 8 and word[7] == "barred":
-                at["to"]["barred"] = word[8]
-            doc["portals"].append(at)
+                raise SystemExit("%s: a portal leads to a map, not %s" % (name, word[3]))
+            to = {"kind": "map", "mapId": word[4], "x": int(word[5]), "y": int(word[6])}
+            if word[7:8] == ["barred"]:
+                to["barred"] = word[8] if len(word) > 8 else True
+            portals.append({"x": int(word[1]), "y": int(word[2]), "to": to})
         elif word[0] == "key":
-            char = raw.split()[1]
-            doc["keys"][char] = (word[2], None if word[3] == "-" else word[3])
-        elif word[0] == "map":
-            reading = True
-    width = len(doc["rows"][0])
-    for y, row in enumerate(doc["rows"]):
-        if len(row) != width:
-            raise SystemExit("%s: row %d is %d wide, not %d" % (path, y, len(row), width))
+            keys[word[1]] = (word[2], None if word[3] == "-" else word[3])
+        else:
+            raise SystemExit("%s: what is « %s »?" % (name, line))
+    rows = [row.rstrip() for row in lines[start + 1:] if row.strip()]
+    for y, row in enumerate(rows):
+        if len(row) != len(rows[0]):
+            raise SystemExit("%s: row %d is %d wide, not %d" % (name, y, len(row), len(rows[0])))
         for x, char in enumerate(row):
-            if char not in doc["keys"]:
-                raise SystemExit("%s: '%s' at %d,%d has no key" % (path, char, x, y))
-    return doc
+            if char not in keys:
+                raise SystemExit("%s: '%s' at %d,%d has no key" % (name, char, x, y))
+    out = {"id": doc["id"], "width": len(rows[0]), "height": len(rows)}
+    if "style" in doc:
+        out["style"] = doc["style"]
+    out.update(spawn=doc["spawn"], portals=portals, tiles=[[keys[c][0] for c in row] for row in rows])
+    if any(keys[c][1] for row in rows for c in row):
+        out["regions"] = [[keys[c][1] for c in row] for row in rows]
+    return out
 
 
-def write(doc):
-    rows = doc["rows"]
-    tiles = [[doc["keys"][c][0] for c in row] for row in rows]
-    regions = [[doc["keys"][c][1] for c in row] for row in rows]
-    out = ["{", '  "id": %s,' % json.dumps(doc["id"]), '  "width": %d,' % len(rows[0]), '  "height": %d,' % len(rows)]
-    if doc.get("style"):
-        out.append('  "style": %s,' % json.dumps(doc["style"]))
-    if doc.get("tint"):
-        out.append('  "tint": %s,' % json.dumps(doc["tint"]))
-    out.append('  "spawn": %s,' % json.dumps(doc["spawn"], indent=2).replace("\n", "\n  "))
-    out.append('  "portals": %s,' % json.dumps(doc["portals"], indent=2).replace("\n", "\n  "))
-    out.append('  "tiles": [')
-    out.append(",\n".join("    " + json.dumps(row) for row in tiles))
-    out.append("  ],")
-    out.append('  "regions": [')
-    out.append(",\n".join("    " + json.dumps(row) for row in regions))
-    out.append("  ]")
-    out.append("}")
-    path = os.path.join(MAPS, doc["id"] + ".json")
-    open(path, "w").write("\n".join(out) + "\n")
-    print("wrote %s (%dx%d)" % (path, len(rows[0]), len(rows)))
+def regions_of(doc):
+    return doc.get("regions") or [[None] * doc["width"] for _ in range(doc["height"])]
 
 
-def main():
-    names = sys.argv[1:] or [f[:-4] for f in sorted(os.listdir(SKETCHES)) if f.endswith(".txt")]
-    for name in names:
-        write(parse(os.path.join(SKETCHES, name + ".txt")))
+def sketch(doc, old=""):
+    """The sketch of a map; what the old one said of the place and its characters stay."""
+    told, chars = [], {}
+    for line in old.splitlines():
+        if line == "map":
+            break
+        word = line.split()
+        if line.startswith("#"):
+            told.append(line)
+        elif word and word[0] == "key":
+            chars[(word[2], None if word[3] == "-" else word[3])] = word[1]
+    cells = [list(zip(tiles, regions)) for tiles, regions in zip(doc["tiles"], regions_of(doc))]
+    used = {cell for row in cells for cell in row}
+    for cell in (cell for row in cells for cell in row):
+        if cell not in chars:
+            taken = [char for held, char in chars.items() if held in used]
+            tile = cell[0]
+            chars[cell] = next(c for c in USUAL.get(tile, "") + tile + tile.upper() + "+-/\\|<>()[]{}&$!?;'`0123456789" if c not in taken and c != "_")
+    out = told + ["id " + doc["id"]]
+    if "style" in doc:
+        out.append("style " + doc["style"])
+    out.append("spawn %d %d" % (doc["spawn"]["x"], doc["spawn"]["y"]))
+    for way in doc["portals"]:
+        to = way["to"]
+        why = to.get("barred")
+        barred = "" if not why else " barred" if why is True else " barred " + why
+        out.append("portal %d %d map %s %d %d%s" % (way["x"], way["y"], to["mapId"], to["x"], to["y"], barred))
+    out += ["key %s %s %s" % (char, cell[0], cell[1] or "-") for cell, char in chars.items() if cell in used]
+    out.append("map")
+    out += ["".join(chars[cell] for cell in row) for row in cells]
+    return "\n".join(out) + "\n"
+
+
+def form(doc):
+    """A map's file: a line a field, a way and a row."""
+    lines = []
+    for key, value in doc.items():
+        if key in ("portals", "tiles", "regions"):
+            lines.append("  %s: [\n    %s\n  ]" % (json.dumps(key), ",\n    ".join(json.dumps(row) for row in value)) if value else "  %s: []" % json.dumps(key))
+        else:
+            lines.append("  %s: %s" % (json.dumps(key), json.dumps(value)))
+    return "{\n" + ",\n".join(lines) + "\n}\n"
+
+
+def load(name):
+    with open(os.path.join(MAPS, name + ".json"), encoding="utf-8") as file:
+        return json.load(file)
+
+
+def drawn(name):
+    path = os.path.join(SKETCHES, name + ".txt")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as file:
+        return file.read()
+
+
+def main(words):
+    reading = "--read" in words
+    for name in [w for w in words if w != "--read"] or names_of(MAPS if reading else SKETCHES, ".json" if reading else ".txt"):
+        path, text = (os.path.join(SKETCHES, name + ".txt"), sketch(load(name), drawn(name))) if reading else (os.path.join(MAPS, name + ".json"), form(parse(drawn(name), name)))
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(text)
+        print("wrote", os.path.relpath(path))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

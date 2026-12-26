@@ -9,7 +9,7 @@ extends MapLayer
 ## wall from then on; and once Morvax has his answer, Fafnyr on Hilda's
 ## chimney every morning and the five lanterns left standing on the square.
 ## The rules are pure; what stands is drawn here, the wood by the town's
-## yards (MapView._plan_hamlet).
+## yards (SettlementsLayer._plan_hamlet).
 
 const SCENE := "roofs"
 ## Where the scene waits for the hero: this near Maren's door.

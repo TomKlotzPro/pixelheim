@@ -96,7 +96,7 @@ static func mends(out_for: float) -> bool:
 ## the hero runs instead of charging. An elite counts fleeEliteLevels above
 ## its kind, as it hits half again as hard and lasts longer: a slime (level
 ## 1) runs from a level-7 hero, an elite slime from a level-9 one. Which
-## monsters may run at all is the enemy's to say (Enemy.flees_from).
+## monsters may run at all is the enemy's to say (EnemyFlight.flees_from).
 static func outmatched(level: int, elite: bool, hero_level: int) -> bool:
 	var counts := level + (int(rules()["fleeEliteLevels"]) if elite else 0)
 	return hero_level - counts >= int(rules()["fleeLevels"])

@@ -1,5 +1,5 @@
 # The pieces heard where they stand (PIX-585): `field | says`, as the
-# core's (scripts/harness_report.txt), which it joins after its head, by
+# core's (scripts/harness_fields/), which it joins after its head, by
 # name; each one's function is `field_<name>(report)` in feature.gd.
 ears | with heard=, where those pieces fade from: hero, whose AudioListener2D listens, never the screen's centre, which stops with the camera at a map's edge (PIX-593)
 footstep | after a --walk, the step the hero's last cell makes by its ground and what's laid over it (World.step_at): step_planks on a jetty, a bridge or a boardwalk (PIX-585)

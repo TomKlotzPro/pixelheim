@@ -8,324 +8,64 @@
   },
   "scenes": {
     "opening": [
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "1"
-      },
-      {
-        "kind": "theme",
-        "name": "opening",
-        "then": "title"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 1.4,
-        "t": 0.0,
-        "on": "village"
-      },
-      {
-        "kind": "caption",
-        "text": "Pixelheim. A village under a mountain, and glad of it.",
-        "hold": 4.4,
-        "t": 1.5
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.6,
-        "t": 6.3
-      },
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "2",
-        "t": 6.92
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.7,
-        "t": 7.24,
-        "on": "theme"
-      },
-      {
-        "kind": "caption",
-        "text": "On top of the mountain a dragon sleeps on a chain. Everyone agrees this is the best place for him.",
-        "hold": 7.4,
-        "t": 8.0
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.35,
-        "t": 15.6
-      },
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "3",
-        "t": 15.98,
-        "on": "third"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.35
-      },
+      {"kind": "stage", "stage": "picture", "picture": "1"},
+      {"kind": "theme", "name": "opening", "then": "title"},
+      {"kind": "fade", "to": "clear", "seconds": 1.4, "t": 0.0, "on": "village"},
+      {"kind": "caption", "text": "Pixelheim. A village under a mountain, and glad of it.", "hold": 4.4, "t": 1.5},
+      {"kind": "fade", "to": "black", "seconds": 0.6, "t": 6.3},
+      {"kind": "stage", "stage": "picture", "picture": "2", "t": 6.92},
+      {"kind": "fade", "to": "clear", "seconds": 0.7, "t": 7.24, "on": "theme"},
+      {"kind": "caption", "text": "On top of the mountain a dragon sleeps on a chain. Everyone agrees this is the best place for him.", "hold": 7.4, "t": 8.0},
+      {"kind": "fade", "to": "black", "seconds": 0.35, "t": 15.6},
+      {"kind": "stage", "stage": "picture", "picture": "3", "t": 15.98, "on": "third"},
+      {"kind": "fade", "to": "clear", "seconds": 0.35},
       {
         "kind": "caption",
         "text": "Fifty years ago five of the village climbed up to keep it that way. Only one came home, and she never talked about it.",
         "hold": 8.2,
         "t": 16.5
       },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.3,
-        "t": 20.0
-      },
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "3b",
-        "t": 20.35,
-        "on": "fourth"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.3
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.3,
-        "t": 25.1
-      },
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "4",
-        "t": 25.44,
-        "on": "loss"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.5
-      },
-      {
-        "kind": "caption",
-        "text": "They set out with five lanterns, one hammer and stew for five.",
-        "hold": 5.2,
-        "t": 26.2
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.3,
-        "t": 32.2
-      },
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "5",
-        "t": 32.54,
-        "on": "turn"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.5
-      },
-      {
-        "kind": "caption",
-        "text": "One by one the lanterns went out. The mountain kept quiet about it.",
-        "hold": 5.5,
-        "t": 34.0
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.25,
-        "t": 42.34,
-        "on": "breath"
-      },
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "6a",
-        "bare": true,
-        "t": 42.94,
-        "on": "after"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.4
-      },
-      {
-        "kind": "shake",
-        "strength": 5,
-        "seconds": 0.4,
-        "t": 44.66
-      },
-      {
-        "kind": "sound",
-        "event": "forge_strike"
-      },
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "6b",
-        "bare": true,
-        "t": 45.5,
-        "on": "rise"
-      },
-      {
-        "kind": "shake",
-        "strength": 3,
-        "seconds": 2.1
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.22,
-        "t": 47.66
-      },
-      {
-        "kind": "stage",
-        "stage": "picture",
-        "picture": "7",
-        "bare": true,
-        "t": 47.95
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.12,
-        "t": 48.2,
-        "on": "wake"
-      },
-      {
-        "kind": "shake",
-        "strength": 3,
-        "seconds": 1.5
-      },
-      {
-        "kind": "sound",
-        "event": "alarm_bell"
-      },
-      {
-        "kind": "caption",
-        "text": "Tonight, the dragon woke up.",
-        "hold": 5.2,
-        "t": 48.8
-      },
-      {
-        "kind": "sound",
-        "event": "alarm_bell",
-        "t": 50.4
-      },
-      {
-        "kind": "sound",
-        "event": "alarm_bell",
-        "t": 52.6
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.5,
-        "t": 54.0
-      },
-      {
-        "kind": "stage",
-        "stage": "dark",
-        "t": 54.6
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.1
-      },
-      {
-        "kind": "logo",
-        "hold": 2.5,
-        "t": 54.8,
-        "on": "logo"
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.8
-      }
+      {"kind": "fade", "to": "black", "seconds": 0.3, "t": 20.0},
+      {"kind": "stage", "stage": "picture", "picture": "3b", "t": 20.35, "on": "fourth"},
+      {"kind": "fade", "to": "clear", "seconds": 0.3},
+      {"kind": "fade", "to": "black", "seconds": 0.3, "t": 25.1},
+      {"kind": "stage", "stage": "picture", "picture": "4", "t": 25.44, "on": "loss"},
+      {"kind": "fade", "to": "clear", "seconds": 0.5},
+      {"kind": "caption", "text": "They set out with five lanterns, one hammer and stew for five.", "hold": 5.2, "t": 26.2},
+      {"kind": "fade", "to": "black", "seconds": 0.3, "t": 32.2},
+      {"kind": "stage", "stage": "picture", "picture": "5", "t": 32.54, "on": "turn"},
+      {"kind": "fade", "to": "clear", "seconds": 0.5},
+      {"kind": "caption", "text": "One by one the lanterns went out. The mountain kept quiet about it.", "hold": 5.5, "t": 34.0},
+      {"kind": "fade", "to": "black", "seconds": 0.25, "t": 42.34, "on": "breath"},
+      {"kind": "stage", "stage": "picture", "picture": "6a", "bare": true, "t": 42.94, "on": "after"},
+      {"kind": "fade", "to": "clear", "seconds": 0.4},
+      {"kind": "shake", "strength": 5, "seconds": 0.4, "t": 44.66},
+      {"kind": "sound", "event": "forge_strike"},
+      {"kind": "stage", "stage": "picture", "picture": "6b", "bare": true, "t": 45.5, "on": "rise"},
+      {"kind": "shake", "strength": 3, "seconds": 2.1},
+      {"kind": "fade", "to": "black", "seconds": 0.22, "t": 47.66},
+      {"kind": "stage", "stage": "picture", "picture": "7", "bare": true, "t": 47.95},
+      {"kind": "fade", "to": "clear", "seconds": 0.12, "t": 48.2, "on": "wake"},
+      {"kind": "shake", "strength": 3, "seconds": 1.5},
+      {"kind": "sound", "event": "alarm_bell"},
+      {"kind": "caption", "text": "Tonight, the dragon woke up.", "hold": 5.2, "t": 48.8},
+      {"kind": "sound", "event": "alarm_bell", "t": 50.4},
+      {"kind": "sound", "event": "alarm_bell", "t": 52.6},
+      {"kind": "fade", "to": "black", "seconds": 0.5, "t": 54.0},
+      {"kind": "stage", "stage": "dark", "t": 54.6},
+      {"kind": "fade", "to": "clear", "seconds": 0.1},
+      {"kind": "logo", "hold": 2.5, "t": 54.8, "on": "logo"},
+      {"kind": "fade", "to": "black", "seconds": 0.8}
     ],
     "dream_courier": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "mountain_road",
-        "hour": "01:30",
-        "folk": false,
-        "camera": [
-          18.5,
-          12.5
-        ]
-      },
-      {
-        "kind": "dream"
-      },
-      {
-        "kind": "tint",
-        "color": "#5b4fc4",
-        "alpha": 0.2,
-        "seconds": 0.0
-      },
-      {
-        "kind": "glow",
-        "name": "lamp",
-        "cell": [
-          22.3,
-          4.3
-        ],
-        "radius": 60,
-        "color": "#ffd9a0",
-        "steady": true,
-        "energy": 0.0
-      },
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "name": "morvax",
-        "anim": "death",
-        "dir": "right",
-        "last": true,
-        "cell": [
-          21.7,
-          6.2
-        ]
-      },
-      {
-        "kind": "theme",
-        "name": "dream"
-      },
-      {
-        "kind": "camera",
-        "to": [
-          19.5,
-          7.5
-        ],
-        "seconds": 9.0,
-        "t": 0.0,
-        "on": "first"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.8
-      },
+      {"kind": "stage", "stage": "world", "map": "mountain_road", "hour": "01:30", "folk": false, "camera": [18.5, 12.5]},
+      {"kind": "dream"},
+      {"kind": "tint", "color": "#5b4fc4", "alpha": 0.2, "seconds": 0.0},
+      {"kind": "glow", "name": "lamp", "cell": [22.3, 4.3], "radius": 60, "color": "#ffd9a0", "steady": true, "energy": 0.0},
+      {"kind": "actor", "villager": "morvax", "name": "morvax", "anim": "death", "dir": "right", "last": true, "cell": [21.7, 6.2]},
+      {"kind": "theme", "name": "dream"},
+      {"kind": "camera", "to": [19.5, 7.5], "seconds": 9.0, "t": 0.0, "on": "first"},
+      {"kind": "fade", "to": "clear", "seconds": 0.8},
       {
         "kind": "caption",
         "text": "You dream of the mountain in the dark, and high on it a single lamp, like a star that forgot to rise.",
@@ -335,10 +75,7 @@
       {
         "kind": "glow",
         "name": "lamp",
-        "cell": [
-          22.3,
-          4.3
-        ],
+        "cell": [22.3, 4.3],
         "radius": 60,
         "color": "#ffd9a0",
         "steady": true,
@@ -347,398 +84,72 @@
         "t": 1.97,
         "on": "second"
       },
-      {
-        "kind": "caption",
-        "text": "Beside it an old man sits up, as if he'd heard you coming.",
-        "hold": 3.4,
-        "t": 4.6
-      },
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "name": "morvax",
-        "anim": "idle",
-        "dir": "down",
-        "last": false,
-        "t": 5.2
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.25,
-        "t": 7.4
-      },
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "mountain_road",
-        "hour": "01:30",
-        "folk": false,
-        "zoom": 4,
-        "t": 7.68,
-        "camera": [
-          21,
-          5
-        ]
-      },
-      {
-        "kind": "dream"
-      },
-      {
-        "kind": "tint",
-        "color": "#5b4fc4",
-        "alpha": 0.2,
-        "seconds": 0.0
-      },
-      {
-        "kind": "glow",
-        "name": "lamp",
-        "cell": [
-          22.3,
-          4.3
-        ],
-        "radius": 60,
-        "color": "#ffd9a0",
-        "steady": true,
-        "energy": 0.8
-      },
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "anim": "idle",
-        "dir": "down",
-        "cell": [
-          21.7,
-          6.2
-        ]
-      },
-      {
-        "kind": "camera",
-        "to": [
-          21,
-          4.4
-        ],
-        "seconds": 7.0
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.3,
-        "t": 7.96,
-        "on": "turn"
-      },
-      {
-        "kind": "caption",
-        "text": "\"You're late, courier. Fifty years late.\"",
-        "hold": 3.4,
-        "t": 8.3
-      },
-      {
-        "kind": "caption",
-        "text": "You wake to the smell of smoke and Sela snoring.",
-        "hold": 3.0,
-        "t": 11.75
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 2.2,
-        "t": 11.96,
-        "on": "fifth"
-      },
-      {
-        "kind": "wait",
-        "seconds": 0.0,
-        "t": 15.4
-      }
+      {"kind": "caption", "text": "Beside it an old man sits up, as if he'd heard you coming.", "hold": 3.4, "t": 4.6},
+      {"kind": "actor", "villager": "morvax", "name": "morvax", "anim": "idle", "dir": "down", "last": false, "t": 5.2},
+      {"kind": "fade", "to": "black", "seconds": 0.25, "t": 7.4},
+      {"kind": "stage", "stage": "world", "map": "mountain_road", "hour": "01:30", "folk": false, "zoom": 4, "t": 7.68, "camera": [21, 5]},
+      {"kind": "dream"},
+      {"kind": "tint", "color": "#5b4fc4", "alpha": 0.2, "seconds": 0.0},
+      {"kind": "glow", "name": "lamp", "cell": [22.3, 4.3], "radius": 60, "color": "#ffd9a0", "steady": true, "energy": 0.8},
+      {"kind": "actor", "villager": "morvax", "anim": "idle", "dir": "down", "cell": [21.7, 6.2]},
+      {"kind": "camera", "to": [21, 4.4], "seconds": 7.0},
+      {"kind": "fade", "to": "clear", "seconds": 0.3, "t": 7.96, "on": "turn"},
+      {"kind": "caption", "text": "\"You're late, courier. Fifty years late.\"", "hold": 3.4, "t": 8.3},
+      {"kind": "caption", "text": "You wake to the smell of smoke and Sela snoring.", "hold": 3.0, "t": 11.75},
+      {"kind": "fade", "to": "black", "seconds": 2.2, "t": 11.96, "on": "fifth"},
+      {"kind": "wait", "seconds": 0.0, "t": 15.4}
     ],
     "dream_lamps": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "morvax_forge",
-        "hour": "01:30",
-        "folk": false,
-        "zoom": 5,
-        "camera": [
-          8,
-          4.5
-        ]
-      },
-      {
-        "kind": "dream"
-      },
-      {
-        "kind": "tint",
-        "color": "#5b4fc4",
-        "alpha": 0.2,
-        "seconds": 0.0
-      },
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "anim": "idle",
-        "dir": "down",
-        "cell": [
-          8,
-          4
-        ]
-      },
-      {
-        "kind": "glow",
-        "name": "coals",
-        "cell": [
-          6,
-          4
-        ],
-        "radius": 56,
-        "color": "#ff8a3a",
-        "energy": 0.3
-      },
-      {
-        "kind": "theme",
-        "name": "dream"
-      },
-      {
-        "kind": "camera",
-        "to": [
-          9.4,
-          4.5
-        ],
-        "seconds": 8.0,
-        "t": 0.0,
-        "on": "first"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.8
-      },
-      {
-        "kind": "caption",
-        "text": "You dream of a forge high up in the cold, and an old man at it, thin as a rake.",
-        "hold": 4.0,
-        "t": 0.6
-      },
-      {
-        "kind": "glow",
-        "name": "coals",
-        "energy": 0.9,
-        "seconds": 3.0,
-        "t": 1.97,
-        "on": "second"
-      },
-      {
-        "kind": "caption",
-        "text": "He isn't working. He is looking down at the valley, counting lamps.",
-        "hold": 3.6,
-        "t": 4.6
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.3,
-        "t": 7.2
-      },
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "town",
-        "hour": "01:30",
-        "folk": false,
-        "zoom": 2,
-        "t": 7.52,
-        "camera": [
-          37,
-          24.5
-        ]
-      },
-      {
-        "kind": "dream"
-      },
-      {
-        "kind": "tint",
-        "color": "#5b4fc4",
-        "alpha": 0.2,
-        "seconds": 0.0
-      },
-      {
-        "kind": "camera",
-        "to": [
-          44,
-          23.5
-        ],
-        "seconds": 8.4
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.2,
-        "t": 7.96,
-        "on": "turn"
-      },
-      {
-        "kind": "caption",
-        "text": "\"Thirty-one. They've a new one by the bridge. Crooked.\"",
-        "hold": 3.8,
-        "t": 8.2
-      },
-      {
-        "kind": "caption",
-        "text": "You wake to Hilda's hammer across the square, and a canary telling it off.",
-        "hold": 3.0,
-        "t": 12.0
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 2.4,
-        "t": 12.0,
-        "on": "fifth"
-      },
-      {
-        "kind": "wait",
-        "seconds": 0.0,
-        "t": 16.0
-      }
+      {"kind": "stage", "stage": "world", "map": "morvax_forge", "hour": "01:30", "folk": false, "zoom": 5, "camera": [8, 4.5]},
+      {"kind": "dream"},
+      {"kind": "tint", "color": "#5b4fc4", "alpha": 0.2, "seconds": 0.0},
+      {"kind": "actor", "villager": "morvax", "anim": "idle", "dir": "down", "cell": [8, 4]},
+      {"kind": "glow", "name": "coals", "cell": [6, 4], "radius": 56, "color": "#ff8a3a", "energy": 0.3},
+      {"kind": "theme", "name": "dream"},
+      {"kind": "camera", "to": [9.4, 4.5], "seconds": 8.0, "t": 0.0, "on": "first"},
+      {"kind": "fade", "to": "clear", "seconds": 0.8},
+      {"kind": "caption", "text": "You dream of a forge high up in the cold, and an old man at it, thin as a rake.", "hold": 4.0, "t": 0.6},
+      {"kind": "glow", "name": "coals", "energy": 0.9, "seconds": 3.0, "t": 1.97, "on": "second"},
+      {"kind": "caption", "text": "He isn't working. He is looking down at the valley, counting lamps.", "hold": 3.6, "t": 4.6},
+      {"kind": "fade", "to": "black", "seconds": 0.3, "t": 7.2},
+      {"kind": "stage", "stage": "world", "map": "town", "hour": "01:30", "folk": false, "zoom": 2, "t": 7.52, "camera": [37, 24.5]},
+      {"kind": "dream"},
+      {"kind": "tint", "color": "#5b4fc4", "alpha": 0.2, "seconds": 0.0},
+      {"kind": "camera", "to": [44, 23.5], "seconds": 8.4},
+      {"kind": "fade", "to": "clear", "seconds": 0.2, "t": 7.96, "on": "turn"},
+      {"kind": "caption", "text": "\"Thirty-one. They've a new one by the bridge. Crooked.\"", "hold": 3.8, "t": 8.2},
+      {"kind": "caption", "text": "You wake to Hilda's hammer across the square, and a canary telling it off.", "hold": 3.0, "t": 12.0},
+      {"kind": "fade", "to": "black", "seconds": 2.4, "t": 12.0, "on": "fifth"},
+      {"kind": "wait", "seconds": 0.0, "t": 16.0}
     ],
     "dream_corners": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "vault_5",
-        "folk": false,
-        "camera": [
-          45,
-          13
-        ]
-      },
-      {
-        "kind": "dream"
-      },
-      {
-        "kind": "tint",
-        "color": "#5b4fc4",
-        "alpha": 0.2,
-        "seconds": 0.0
-      },
-      {
-        "kind": "actor",
-        "sheet": "bosses/fafnyr",
-        "family": "ours",
-        "anim": "death",
-        "dir": "right",
-        "last": true,
-        "cell": [
-          46,
-          13.6
-        ]
-      },
-      {
-        "kind": "glow",
-        "name": "gold",
-        "cell": [
-          46,
-          13
-        ],
-        "radius": 110,
-        "color": "#ffc860",
-        "energy": 0.3
-      },
-      {
-        "kind": "theme",
-        "name": "dream_deep"
-      },
-      {
-        "kind": "camera",
-        "to": [
-          46,
-          12.5
-        ],
-        "seconds": 7.0,
-        "t": 0.0
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.9
-      },
-      {
-        "kind": "caption",
-        "text": "You dream you are very large, very old, and lying on something with too many corners.",
-        "hold": 4.4,
-        "t": 0.8
-      },
-      {
-        "kind": "caption",
-        "text": "Someone promised to let you go.",
-        "hold": 3.2,
-        "t": 5.29,
-        "on": "third"
-      },
-      {
-        "kind": "camera",
-        "to": [
-          47,
-          13
-        ],
-        "seconds": 8.0,
-        "t": 7.96,
-        "on": "fourth"
-      },
-      {
-        "kind": "caption",
-        "text": "Someone always promises.",
-        "hold": 3.4,
-        "t": 8.5
-      },
-      {
-        "kind": "glow",
-        "name": "gold",
-        "energy": 0.9,
-        "seconds": 3.4,
-        "t": 10.63,
-        "on": "pad"
-      },
+      {"kind": "stage", "stage": "world", "map": "vault_5", "folk": false, "camera": [45, 13]},
+      {"kind": "dream"},
+      {"kind": "tint", "color": "#5b4fc4", "alpha": 0.2, "seconds": 0.0},
+      {"kind": "actor", "sheet": "bosses/fafnyr", "family": "ours", "anim": "death", "dir": "right", "last": true, "cell": [46, 13.6]},
+      {"kind": "glow", "name": "gold", "cell": [46, 13], "radius": 110, "color": "#ffc860", "energy": 0.3},
+      {"kind": "theme", "name": "dream_deep"},
+      {"kind": "camera", "to": [46, 12.5], "seconds": 7.0, "t": 0.0},
+      {"kind": "fade", "to": "clear", "seconds": 0.9},
+      {"kind": "caption", "text": "You dream you are very large, very old, and lying on something with too many corners.", "hold": 4.4, "t": 0.8},
+      {"kind": "caption", "text": "Someone promised to let you go.", "hold": 3.2, "t": 5.29, "on": "third"},
+      {"kind": "camera", "to": [47, 13], "seconds": 8.0, "t": 7.96, "on": "fourth"},
+      {"kind": "caption", "text": "Someone always promises.", "hold": 3.4, "t": 8.5},
+      {"kind": "glow", "name": "gold", "energy": 0.9, "seconds": 3.4, "t": 10.63, "on": "pad"},
       {
         "kind": "caption",
         "text": "You wake with a crick in your neck, to the street lamps going out one by one: Aske, on his dawn round.",
         "hold": 3.4,
         "t": 11.9
       },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 1.5,
-        "t": 14.3,
-        "on": "swell"
-      },
-      {
-        "kind": "wait",
-        "seconds": 0.0,
-        "t": 16.0
-      }
+      {"kind": "fade", "to": "black", "seconds": 1.5, "t": 14.3, "on": "swell"},
+      {"kind": "wait", "seconds": 0.0, "t": 16.0}
     ],
     "bells_dawn": [
-      {
-        "kind": "stage",
-        "stage": "world"
-      },
-      {
-        "kind": "theme",
-        "name": "dawn"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.6
-      },
-      {
-        "kind": "tint",
-        "color": "#e0b49a",
-        "alpha": 0.06,
-        "seconds": 2.4
-      },
+      {"kind": "stage", "stage": "world"},
+      {"kind": "theme", "name": "dawn"},
+      {"kind": "fade", "to": "clear", "seconds": 0.6},
+      {"kind": "tint", "color": "#e0b49a", "alpha": 0.06, "seconds": 2.4},
       {
         "kind": "caption",
         "text": "The sky turns grey behind the mountain. Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north.",
@@ -752,180 +163,32 @@
         "anim": "walk",
         "dir": "left",
         "scale": 0.6666666666666666,
-        "cell": [
-          46,
-          29
-        ],
-        "to_cell": [
-          42,
-          28
-        ],
+        "cell": [46, 29],
+        "to_cell": [42, 28],
         "seconds": 3.0
       },
-      {
-        "kind": "wait",
-        "seconds": 3.0
-      },
-      {
-        "kind": "actor",
-        "name": "cat",
-        "anim": "idle",
-        "dir": "left"
-      },
-      {
-        "kind": "caption",
-        "text": "The cat looks at the dragon, then at you, then away. The verdict is in.",
-        "hold": 4.6
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.8
-      }
+      {"kind": "wait", "seconds": 3.0},
+      {"kind": "actor", "name": "cat", "anim": "idle", "dir": "left"},
+      {"kind": "caption", "text": "The cat looks at the dragon, then at you, then away. The verdict is in.", "hold": 4.6},
+      {"kind": "fade", "to": "black", "seconds": 0.8}
     ],
     "bells_collar": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "mountain_road",
-        "hour": "04:55",
-        "camera": [
-          18,
-          8
-        ]
-      },
-      {
-        "kind": "tint",
-        "color": "#e0b49a",
-        "alpha": 0.08,
-        "seconds": 0.0
-      },
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "anim": "walk",
-        "path": [
-          [
-            17,
-            6.6
-          ],
-          [
-            17,
-            9
-          ],
-          [
-            25,
-            9
-          ],
-          [
-            25,
-            15
-          ]
-        ],
-        "seconds": 13.0
-      },
-      {
-        "kind": "theme",
-        "name": "collar"
-      },
-      {
-        "kind": "camera",
-        "to": [
-          21.5,
-          9.5
-        ],
-        "seconds": 8.0,
-        "t": 0.0
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.8
-      },
-      {
-        "kind": "caption",
-        "text": "Down the mountain road, for the first time in fifty years, comes Morvax.",
-        "hold": 4.4,
-        "t": 0.51,
-        "on": "harp"
-      },
-      {
-        "kind": "caption",
-        "text": "He made the seal on that collar, and mended it every spring since. He knows the lock.",
-        "hold": 4.4,
-        "t": 4.95
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.3,
-        "t": 8.0
-      },
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "town",
-        "set": "bells",
-        "hero": true,
-        "t": 8.34,
-        "camera": [
-          40,
-          26
-        ]
-      },
-      {
-        "kind": "tint",
-        "color": "#e0b49a",
-        "alpha": 0.08,
-        "seconds": 0.0
-      },
-      {
-        "kind": "actor",
-        "sheet": "bosses/fafnyr",
-        "family": "ours",
-        "name": "fafnyr",
-        "anim": "idle",
-        "dir": "left",
-        "cell": [
-          40,
-          27.4
-        ]
-      },
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "anim": "idle",
-        "dir": "right",
-        "cell": [
-          36.2,
-          27.4
-        ]
-      },
-      {
-        "kind": "actor",
-        "villager": "maren",
-        "anim": "idle",
-        "dir": "left",
-        "cell": [
-          43.8,
-          27.4
-        ]
-      },
-      {
-        "kind": "camera",
-        "to": [
-          40,
-          25
-        ],
-        "seconds": 14.0
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.34,
-        "t": 8.68,
-        "on": "third"
-      },
+      {"kind": "stage", "stage": "world", "map": "mountain_road", "hour": "04:55", "camera": [18, 8]},
+      {"kind": "tint", "color": "#e0b49a", "alpha": 0.08, "seconds": 0.0},
+      {"kind": "actor", "villager": "morvax", "anim": "walk", "path": [[17, 6.6], [17, 9], [25, 9], [25, 15]], "seconds": 13.0},
+      {"kind": "theme", "name": "collar"},
+      {"kind": "camera", "to": [21.5, 9.5], "seconds": 8.0, "t": 0.0},
+      {"kind": "fade", "to": "clear", "seconds": 0.8},
+      {"kind": "caption", "text": "Down the mountain road, for the first time in fifty years, comes Morvax.", "hold": 4.4, "t": 0.51, "on": "harp"},
+      {"kind": "caption", "text": "He made the seal on that collar, and mended it every spring since. He knows the lock.", "hold": 4.4, "t": 4.95},
+      {"kind": "fade", "to": "black", "seconds": 0.3, "t": 8.0},
+      {"kind": "stage", "stage": "world", "map": "town", "set": "bells", "hero": true, "t": 8.34, "camera": [40, 26]},
+      {"kind": "tint", "color": "#e0b49a", "alpha": 0.08, "seconds": 0.0},
+      {"kind": "actor", "sheet": "bosses/fafnyr", "family": "ours", "name": "fafnyr", "anim": "idle", "dir": "left", "cell": [40, 27.4]},
+      {"kind": "actor", "villager": "morvax", "anim": "idle", "dir": "right", "cell": [36.2, 27.4]},
+      {"kind": "actor", "villager": "maren", "anim": "idle", "dir": "left", "cell": [43.8, 27.4]},
+      {"kind": "camera", "to": [40, 25], "seconds": 14.0},
+      {"kind": "fade", "to": "clear", "seconds": 0.34, "t": 8.68, "on": "third"},
       {
         "kind": "caption",
         "text": "You set the five keepsakes in the five lanterns: Tam's ladle, the last ingot, Oskar's shield, Liane's lantern and Maren's promise.",
@@ -939,25 +202,8 @@
         "t": 15.23,
         "on": "strings"
       },
-      {
-        "kind": "shake",
-        "strength": 6,
-        "seconds": 0.8,
-        "t": 17.41,
-        "on": "bar"
-      },
-      {
-        "kind": "actor",
-        "sheet": "bosses/fafnyr_free",
-        "family": "ours",
-        "name": "fafnyr",
-        "anim": "idle",
-        "dir": "left",
-        "cell": [
-          40,
-          27.4
-        ]
-      },
+      {"kind": "shake", "strength": 6, "seconds": 0.8, "t": 17.41, "on": "bar"},
+      {"kind": "actor", "sheet": "bosses/fafnyr_free", "family": "ours", "name": "fafnyr", "anim": "idle", "dir": "left", "cell": [40, 27.4]},
       {
         "kind": "caption",
         "text": "Fafnyr: \"A hundred years on a pile of gold. Do you know what gold is like to sleep on? Corners. All corners.\"",
@@ -972,225 +218,44 @@
         "anim": "fly",
         "dir": "up",
         "fly": true,
-        "path": [
-          [
-            40,
-            27.4
-          ],
-          [
-            40,
-            9
-          ]
-        ],
+        "path": [[40, 27.4], [40, 9]],
         "seconds": 4.4,
         "t": 26.17,
         "on": "height"
       },
-      {
-        "kind": "camera",
-        "to": [
-          40,
-          22
-        ],
-        "seconds": 5.0
-      },
-      {
-        "kind": "caption",
-        "text": "He leaves a scale for the fountain, still warm, and flies home to the mountain. Free.",
-        "hold": 4.6,
-        "t": 26.4
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.8,
-        "t": 31.0
-      }
+      {"kind": "camera", "to": [40, 22], "seconds": 5.0},
+      {"kind": "caption", "text": "He leaves a scale for the fountain, still warm, and flies home to the mountain. Free.", "hold": 4.6, "t": 26.4},
+      {"kind": "fade", "to": "black", "seconds": 0.8, "t": 31.0}
     ],
     "ending_home": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "town",
-        "hour": "19:20",
-        "gather": true,
-        "hero": true,
-        "camera": [
-          42.5,
-          24.5
-        ]
-      },
-      {
-        "kind": "actor",
-        "villager": "maren",
-        "anim": "idle",
-        "dir": "left",
-        "cell": [
-          45.4,
-          24.2
-        ]
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 1.6
-      },
-      {
-        "kind": "theme",
-        "name": "ending",
-        "then": "victory"
-      },
-      {
-        "kind": "camera",
-        "to": [
-          41.5,
-          24
-        ],
-        "seconds": 8.0,
-        "t": 0.0,
-        "on": "intro"
-      },
-      {
-        "kind": "caption",
-        "text": "Morvax takes a room at the inn and a bench by the fountain, and argues with Maren every day.",
-        "hold": 6.2,
-        "t": 0.05
-      },
-      {
-        "kind": "caption",
-        "text": "{hero} came to Pixelheim with a letter that said no help was coming, and stayed.",
-        "hold": 5.8,
-        "t": 6.25
-      },
-      {
-        "kind": "camera",
-        "to": [
-          40,
-          25.5
-        ],
-        "seconds": 6.0,
-        "t": 8.0,
-        "on": "second"
-      },
-      {
-        "kind": "caption",
-        "text": "The mountain is quiet, the tavern isn't, and the cheese has never tasted better.",
-        "hold": 5.8,
-        "t": 12.05
-      },
-      {
-        "kind": "tint",
-        "color": "#05030a",
-        "alpha": 0.5,
-        "seconds": 1.6,
-        "t": 17.9
-      },
+      {"kind": "stage", "stage": "world", "map": "town", "hour": "19:20", "gather": true, "hero": true, "camera": [42.5, 24.5]},
+      {"kind": "actor", "villager": "maren", "anim": "idle", "dir": "left", "cell": [45.4, 24.2]},
+      {"kind": "fade", "to": "clear", "seconds": 1.6},
+      {"kind": "theme", "name": "ending", "then": "victory"},
+      {"kind": "camera", "to": [41.5, 24], "seconds": 8.0, "t": 0.0, "on": "intro"},
+      {"kind": "caption", "text": "Morvax takes a room at the inn and a bench by the fountain, and argues with Maren every day.", "hold": 6.2, "t": 0.05},
+      {"kind": "caption", "text": "{hero} came to Pixelheim with a letter that said no help was coming, and stayed.", "hold": 5.8, "t": 6.25},
+      {"kind": "camera", "to": [40, 25.5], "seconds": 6.0, "t": 8.0, "on": "second"},
+      {"kind": "caption", "text": "The mountain is quiet, the tavern isn't, and the cheese has never tasted better.", "hold": 5.8, "t": 12.05},
+      {"kind": "tint", "color": "#05030a", "alpha": 0.5, "seconds": 1.6, "t": 17.9},
       {
         "kind": "credits",
         "seconds": 28,
-        "before": [
-          "PIXELHEIM",
-          "",
-          "A game by Tom Klotz",
-          "Icons by Shade (merchant-shade.itch.io)",
-          "Sounds and music by Leohpaz",
-          "",
-          "Starring"
-        ],
-        "after": [
-          "and Infinite Cheese Wheels as themselves",
-          "",
-          "Thank you for staying."
-        ],
+        "before": ["PIXELHEIM", "", "A game by Tom Klotz", "Icons by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz", "", "Starring"],
+        "after": ["and Infinite Cheese Wheels as themselves", "", "Thank you for staying."],
         "t": 18.0
       },
-      {
-        "kind": "camera",
-        "to": [
-          40,
-          22
-        ],
-        "seconds": 12.0,
-        "t": 18.1
-      },
-      {
-        "kind": "clock",
-        "to": "20:40",
-        "seconds": 5.0,
-        "t": 26.75,
-        "on": "theme"
-      },
-      {
-        "kind": "camera",
-        "to": [
-          40,
-          19
-        ],
-        "seconds": 13.0,
-        "t": 32.0,
-        "on": "soft"
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.8,
-        "t": 46.0
-      }
+      {"kind": "camera", "to": [40, 22], "seconds": 12.0, "t": 18.1},
+      {"kind": "clock", "to": "20:40", "seconds": 5.0, "t": 26.75, "on": "theme"},
+      {"kind": "camera", "to": [40, 19], "seconds": 13.0, "t": 32.0, "on": "soft"},
+      {"kind": "fade", "to": "black", "seconds": 0.8, "t": 46.0}
     ],
     "ending_stay": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "mountain_road",
-        "hour": "19:30",
-        "camera": [
-          16,
-          22
-        ]
-      },
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "anim": "walk",
-        "path": [
-          [
-            17,
-            28
-          ],
-          [
-            17,
-            23
-          ],
-          [
-            12,
-            23
-          ],
-          [
-            12,
-            18
-          ]
-        ],
-        "seconds": 11.0,
-        "lantern": true
-      },
-      {
-        "kind": "camera",
-        "to": [
-          14.5,
-          20.5
-        ],
-        "seconds": 6.0
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 1.6
-      },
-      {
-        "kind": "theme",
-        "name": "ending_rest",
-        "then": "victory"
-      },
+      {"kind": "stage", "stage": "world", "map": "mountain_road", "hour": "19:30", "camera": [16, 22]},
+      {"kind": "actor", "villager": "morvax", "anim": "walk", "path": [[17, 28], [17, 23], [12, 23], [12, 18]], "seconds": 11.0, "lantern": true},
+      {"kind": "camera", "to": [14.5, 20.5], "seconds": 6.0},
+      {"kind": "fade", "to": "clear", "seconds": 1.6},
+      {"kind": "theme", "name": "ending_rest", "then": "victory"},
       {
         "kind": "caption",
         "text": "Morvax goes back up the mountain road to the three, at peace. He comes down on festival days.",
@@ -1198,200 +263,41 @@
         "t": 0.05,
         "on": "break"
       },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.3,
-        "t": 3.9
-      },
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "town",
-        "hour": "19:35",
-        "gather": true,
-        "hero": true,
-        "set": "lanterns",
-        "t": 4.22,
-        "camera": [
-          40,
-          25
-        ]
-      },
-      {
-        "kind": "camera",
-        "to": [
-          40,
-          23.5
-        ],
-        "seconds": 9.0
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.35,
-        "t": 4.3
-      },
-      {
-        "kind": "caption",
-        "text": "{hero} came to Pixelheim with a letter that said no help was coming, and stayed.",
-        "hold": 5.05,
-        "t": 5.55
-      },
-      {
-        "kind": "clock",
-        "to": "20:40",
-        "seconds": 5.0,
-        "t": 9.69,
-        "on": "build"
-      },
-      {
-        "kind": "caption",
-        "text": "That night there were five lanterns on the square, and one more up on the mountain.",
-        "hold": 5.15,
-        "t": 10.6
-      },
-      {
-        "kind": "tint",
-        "color": "#05030a",
-        "alpha": 0.5,
-        "seconds": 1.6,
-        "t": 15.6
-      },
+      {"kind": "fade", "to": "black", "seconds": 0.3, "t": 3.9},
+      {"kind": "stage", "stage": "world", "map": "town", "hour": "19:35", "gather": true, "hero": true, "set": "lanterns", "t": 4.22, "camera": [40, 25]},
+      {"kind": "camera", "to": [40, 23.5], "seconds": 9.0},
+      {"kind": "fade", "to": "clear", "seconds": 0.35, "t": 4.3},
+      {"kind": "caption", "text": "{hero} came to Pixelheim with a letter that said no help was coming, and stayed.", "hold": 5.05, "t": 5.55},
+      {"kind": "clock", "to": "20:40", "seconds": 5.0, "t": 9.69, "on": "build"},
+      {"kind": "caption", "text": "That night there were five lanterns on the square, and one more up on the mountain.", "hold": 5.15, "t": 10.6},
+      {"kind": "tint", "color": "#05030a", "alpha": 0.5, "seconds": 1.6, "t": 15.6},
       {
         "kind": "credits",
         "seconds": 30,
-        "before": [
-          "PIXELHEIM",
-          "",
-          "A game by Tom Klotz",
-          "Icons by Shade (merchant-shade.itch.io)",
-          "Sounds and music by Leohpaz",
-          "",
-          "Starring"
-        ],
-        "after": [
-          "and Infinite Cheese Wheels as themselves",
-          "",
-          "Thank you for staying."
-        ],
+        "before": ["PIXELHEIM", "", "A game by Tom Klotz", "Icons by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz", "", "Starring"],
+        "after": ["and Infinite Cheese Wheels as themselves", "", "Thank you for staying."],
         "t": 15.75,
         "on": "full"
       },
-      {
-        "kind": "camera",
-        "to": [
-          40,
-          20
-        ],
-        "seconds": 14.0,
-        "t": 15.8
-      },
-      {
-        "kind": "camera",
-        "to": [
-          40,
-          22.5
-        ],
-        "seconds": 14.0,
-        "t": 30.56,
-        "on": "bells"
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.8,
-        "t": 46.0
-      }
+      {"kind": "camera", "to": [40, 20], "seconds": 14.0, "t": 15.8},
+      {"kind": "camera", "to": [40, 22.5], "seconds": 14.0, "t": 30.56, "on": "bells"},
+      {"kind": "fade", "to": "black", "seconds": 0.8, "t": 46.0}
     ],
     "vault_door": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "mountain_road",
-        "hour": "11:30",
-        "zoom": 4,
-        "hero": true,
-        "camera": [
-          14.5,
-          5.6
-        ]
-      },
-      {
-        "kind": "actor",
-        "sheet": "bosses/fafnyr_free",
-        "family": "ours",
-        "anim": "death",
-        "last": true,
-        "dir": "down",
-        "fly": true,
-        "cell": [
-          17,
-          3.4
-        ]
-      },
-      {
-        "kind": "theme",
-        "name": "vault"
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.5
-      },
-      {
-        "kind": "caption",
-        "text": "Fafnyr lies along the summit in the sun, free, and opens one eye at you.",
-        "hold": 3.2,
-        "t": 0.5
-      },
-      {
-        "kind": "camera",
-        "to": [
-          15.6,
-          5.6
-        ],
-        "seconds": 8.0,
-        "t": 1.4,
-        "on": "voices"
-      },
-      {
-        "kind": "caption",
-        "text": "\"Courier. You'll want the kings' gold, then. A hundred years I lay on it.\"",
-        "hold": 3.4,
-        "t": 3.7
-      },
-      {
-        "kind": "caption",
-        "text": "\"Take it. It's all corners.\"",
-        "hold": 2.1,
-        "t": 7.1
-      },
-      {
-        "kind": "card",
-        "text": "The Kings' Vault",
-        "sub": "Under the summit, the old kings' hoard.",
-        "t": 9.26,
-        "on": "hit"
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.35,
-        "t": 9.8
-      },
-      {
-        "kind": "wait",
-        "seconds": 0.1,
-        "t": 10.17,
-        "on": "door"
-      }
+      {"kind": "stage", "stage": "world", "map": "mountain_road", "hour": "11:30", "zoom": 4, "hero": true, "camera": [14.5, 5.6]},
+      {"kind": "actor", "sheet": "bosses/fafnyr_free", "family": "ours", "anim": "death", "last": true, "dir": "down", "fly": true, "cell": [17, 3.4]},
+      {"kind": "theme", "name": "vault"},
+      {"kind": "fade", "to": "clear", "seconds": 0.5},
+      {"kind": "caption", "text": "Fafnyr lies along the summit in the sun, free, and opens one eye at you.", "hold": 3.2, "t": 0.5},
+      {"kind": "camera", "to": [15.6, 5.6], "seconds": 8.0, "t": 1.4, "on": "voices"},
+      {"kind": "caption", "text": "\"Courier. You'll want the kings' gold, then. A hundred years I lay on it.\"", "hold": 3.4, "t": 3.7},
+      {"kind": "caption", "text": "\"Take it. It's all corners.\"", "hold": 2.1, "t": 7.1},
+      {"kind": "card", "text": "The Kings' Vault", "sub": "Under the summit, the old kings' hoard.", "t": 9.26, "on": "hit"},
+      {"kind": "fade", "to": "black", "seconds": 0.35, "t": 9.8},
+      {"kind": "wait", "seconds": 0.1, "t": 10.17, "on": "door"}
     ],
     "lantern_night": [
-      {
-        "kind": "stage",
-        "stage": "world"
-      },
+      {"kind": "stage", "stage": "world"},
       {
         "kind": "actor",
         "name": "fafnyr",
@@ -1399,44 +305,20 @@
         "family": "ours",
         "anim": "fly",
         "dir": "right",
-        "cell": [
-          -15,
-          1
-        ],
-        "to_cell": [
-          15,
-          0
-        ],
+        "cell": [-15, 1],
+        "to_cell": [15, 0],
         "seconds": 7.0
       },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.4
-      },
+      {"kind": "fade", "to": "clear", "seconds": 0.4},
       {
         "kind": "caption",
         "text": "Lantern Night. A shadow crosses the stars, and down every road of the Reach the lamps catch, one after another.",
         "hold": 4.2
       },
-      {
-        "kind": "caption",
-        "text": "Fafnyr: \"From up here they look like a hoard. The good kind. No corners.\"",
-        "hold": 4.0
-      }
+      {"kind": "caption", "text": "Fafnyr: \"From up here they look like a hoard. The good kind. No corners.\"", "hold": 4.0}
     ],
     "roofs": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "town",
-        "hour": "07:10",
-        "folk": false,
-        "camera": [
-          23,
-          12
-        ]
-      },
+      {"kind": "stage", "stage": "world", "map": "town", "hour": "07:10", "folk": false, "camera": [23, 12]},
       {
         "kind": "actor",
         "name": "fafnyr",
@@ -1444,82 +326,24 @@
         "family": "ours",
         "anim": "walk",
         "dir": "left",
-        "path": [
-          [
-            29,
-            12
-          ],
-          [
-            24.5,
-            12
-          ]
-        ],
+        "path": [[29, 12], [24.5, 12]],
         "seconds": 3.6
       },
-      {
-        "kind": "actor",
-        "name": "maren",
-        "villager": "maren",
-        "anim": "idle",
-        "dir": "right",
-        "cell": [
-          21,
-          11.4
-        ]
-      },
-      {
-        "kind": "camera",
-        "to": [
-          22.5,
-          11.5
-        ],
-        "seconds": 10.0
-      },
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.8
-      },
+      {"kind": "actor", "name": "maren", "villager": "maren", "anim": "idle", "dir": "right", "cell": [21, 11.4]},
+      {"kind": "camera", "to": [22.5, 11.5], "seconds": 10.0},
+      {"kind": "fade", "to": "clear", "seconds": 0.8},
       {
         "kind": "caption",
         "text": "One morning, before the stalls open, Fafnyr comes up the street on foot. He stops at the house Pixelheim had to build twice.",
         "hold": 4.6
       },
-      {
-        "kind": "caption",
-        "text": "Fafnyr: \"There was a light in this window. With the collar on, a light is a hook.\"",
-        "hold": 4.4
-      },
-      {
-        "kind": "caption",
-        "text": "Fafnyr: \"That is a reason. It is not an excuse. I looked for one all the way down.\"",
-        "hold": 4.4
-      },
-      {
-        "kind": "caption",
-        "text": "Maren: \"I'm not going to tell you it's all right.\"",
-        "hold": 3.4
-      },
-      {
-        "kind": "caption",
-        "text": "Fafnyr: \"Good. I would not have believed you.\"",
-        "hold": 3.4
-      },
-      {
-        "kind": "caption",
-        "text": "Maren: \"There was a winter's wood stacked against that wall. You could start there.\"",
-        "hold": 4.2
-      },
-      {
-        "kind": "caption",
-        "text": "Fafnyr: \"Wood. ...Round wood. I can do round wood.\"",
-        "hold": 3.6
-      },
-      {
-        "kind": "fade",
-        "to": "black",
-        "seconds": 0.6
-      },
+      {"kind": "caption", "text": "Fafnyr: \"There was a light in this window. With the collar on, a light is a hook.\"", "hold": 4.4},
+      {"kind": "caption", "text": "Fafnyr: \"That is a reason. It is not an excuse. I looked for one all the way down.\"", "hold": 4.4},
+      {"kind": "caption", "text": "Maren: \"I'm not going to tell you it's all right.\"", "hold": 3.4},
+      {"kind": "caption", "text": "Fafnyr: \"Good. I would not have believed you.\"", "hold": 3.4},
+      {"kind": "caption", "text": "Maren: \"There was a winter's wood stacked against that wall. You could start there.\"", "hold": 4.2},
+      {"kind": "caption", "text": "Fafnyr: \"Wood. ...Round wood. I can do round wood.\"", "hold": 3.6},
+      {"kind": "fade", "to": "black", "seconds": 0.6},
       {
         "kind": "caption",
         "text": "By noon the wood is back against the wall, and there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling.",
@@ -1527,37 +351,12 @@
       }
     ],
     "first_lamp": [
-      {
-        "kind": "stage",
-        "stage": "world",
-        "map": "town",
-        "hour": "21:30",
-        "folk": false,
-        "hero": true,
-        "zoom": 4,
-        "camera": [40, 5.2]
-      },
+      {"kind": "stage", "stage": "world", "map": "town", "hour": "21:30", "folk": false, "hero": true, "zoom": 4, "camera": [40, 5.2]},
       {"kind": "lamps", "lit": 0},
-      {
-        "kind": "actor",
-        "name": "fafnyr",
-        "sheet": "bosses/fafnyr_free",
-        "family": "ours",
-        "anim": "idle",
-        "dir": "right",
-        "cell": [35.3, 5.4]
-      },
+      {"kind": "actor", "name": "fafnyr", "sheet": "bosses/fafnyr_free", "family": "ours", "anim": "idle", "dir": "right", "cell": [35.3, 5.4]},
       {"kind": "actor", "villager": "hermit", "name": "aske", "anim": "idle", "dir": "up", "cell": [40, 3.4]},
       {"kind": "actor", "villager": "maren", "anim": "idle", "dir": "up", "cell": [39.4, 5.0]},
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "name": "morvax",
-        "anim": "idle",
-        "dir": "up",
-        "cell": [41.3, 4.7],
-        "when": {"kind": "chosen", "ending": "home"}
-      },
+      {"kind": "actor", "villager": "morvax", "name": "morvax", "anim": "idle", "dir": "up", "cell": [41.3, 4.7], "when": {"kind": "chosen", "ending": "home"}},
       {"kind": "actor", "villager": "child", "name": "pip", "anim": "idle", "dir": "up", "cell": [40.5, 5.2]},
       {"kind": "actor", "villager": "ulla", "anim": "idle", "dir": "left", "cell": [43, 3.6]},
       {"kind": "actor", "villager": "monk", "anim": "idle", "dir": "left", "cell": [43, 5.2]},
@@ -1568,30 +367,9 @@
       {"kind": "actor", "villager": "odo", "anim": "idle", "dir": "up", "cell": [41.2, 9.3]},
       {"kind": "actor", "villager": "smith", "anim": "idle", "dir": "up", "cell": [38.9, 9.3]},
       {"kind": "actor", "villager": "mayor", "anim": "idle", "dir": "up", "cell": [40.1, 9.4]},
-      {
-        "kind": "actor",
-        "villager": "iva",
-        "anim": "idle",
-        "dir": "left",
-        "cell": [43, 7],
-        "when": {"kind": "settler", "settlerId": "settler_iva"}
-      },
-      {
-        "kind": "actor",
-        "villager": "loras",
-        "anim": "idle",
-        "dir": "right",
-        "cell": [37, 8.9],
-        "when": {"kind": "settler", "settlerId": "settler_loras"}
-      },
-      {
-        "kind": "actor",
-        "villager": "wren",
-        "anim": "idle",
-        "dir": "left",
-        "cell": [43, 8.6],
-        "when": {"kind": "settler", "settlerId": "settler_wren"}
-      },
+      {"kind": "actor", "villager": "iva", "anim": "idle", "dir": "left", "cell": [43, 7], "when": {"kind": "settler", "settlerId": "settler_iva"}},
+      {"kind": "actor", "villager": "loras", "anim": "idle", "dir": "right", "cell": [37, 8.9], "when": {"kind": "settler", "settlerId": "settler_loras"}},
+      {"kind": "actor", "villager": "wren", "anim": "idle", "dir": "left", "cell": [43, 8.6], "when": {"kind": "settler", "settlerId": "settler_wren"}},
       {
         "kind": "actor",
         "villager": "mirelle",
@@ -1600,23 +378,10 @@
         "cell": [36.1, 8.2],
         "when": {"kind": "settler", "settlerId": "settler_mirelle"}
       },
-      {
-        "kind": "actor",
-        "name": "cat",
-        "villager": "cat",
-        "anim": "idle",
-        "dir": "left",
-        "cell": [36.4, 6.4]
-      },
+      {"kind": "actor", "name": "cat", "villager": "cat", "anim": "idle", "dir": "left", "cell": [36.4, 6.4]},
       {"kind": "fade", "to": "clear", "seconds": 1.2},
       {"kind": "theme", "name": "ending_rest"},
-      {
-        "kind": "caption",
-        "text": "Everyone is here. Nobody rang a bell.",
-        "hold": 2.5,
-        "t": 0.05,
-        "on": "break"
-      },
+      {"kind": "caption", "text": "Everyone is here. Nobody rang a bell.", "hold": 2.5, "t": 0.05, "on": "break"},
       {"kind": "camera", "to": [40, 4.0], "seconds": 14.0, "t": 0.1},
       {
         "kind": "caption",
@@ -1632,19 +397,8 @@
         "t": 2.6,
         "unless": {"kind": "seen", "sceneId": "king_settled"}
       },
-      {
-        "kind": "caption",
-        "text": "Aske: \"I've put the others out. ...A hundred-year-old wick. Nobody sneeze.\"",
-        "hold": 3.83,
-        "t": 5.85
-      },
-      {
-        "kind": "caption",
-        "text": "Fafnyr: \"I will do it. Stand back. ...Further.\"",
-        "hold": 2.9,
-        "t": 9.69,
-        "on": "build"
-      },
+      {"kind": "caption", "text": "Aske: \"I've put the others out. ...A hundred-year-old wick. Nobody sneeze.\"", "hold": 3.83, "t": 5.85},
+      {"kind": "caption", "text": "Fafnyr: \"I will do it. Stand back. ...Further.\"", "hold": 2.9, "t": 9.69, "on": "build"},
       {"kind": "actor", "name": "aske", "anim": "walk", "path": [[40, 3.4], [41.1, 4.2]], "seconds": 0.6, "t": 12.6},
       {
         "kind": "actor",
@@ -1655,140 +409,45 @@
         "t": 12.6,
         "when": {"kind": "chosen", "ending": "home"}
       },
-      {
-        "kind": "actor",
-        "name": "pip",
-        "anim": "walk",
-        "path": [[40.5, 5.2], [40.5, 6.1]],
-        "seconds": 0.6,
-        "t": 12.6
-      },
-      {
-        "kind": "actor",
-        "name": "wenna",
-        "anim": "walk",
-        "path": [[39.1, 6.1], [39.1, 7.0]],
-        "seconds": 0.6,
-        "t": 12.6
-      },
-      {
-        "kind": "actor",
-        "name": "pell",
-        "anim": "walk",
-        "path": [[41.2, 6.1], [41.2, 7.0]],
-        "seconds": 0.6,
-        "t": 12.6
-      },
-      {
-        "kind": "actor",
-        "name": "fafnyr",
-        "anim": "walk",
-        "path": [[35.3, 5.4], [36.9, 4.1]],
-        "seconds": 1.3,
-        "t": 12.6
-      },
+      {"kind": "actor", "name": "pip", "anim": "walk", "path": [[40.5, 5.2], [40.5, 6.1]], "seconds": 0.6, "t": 12.6},
+      {"kind": "actor", "name": "wenna", "anim": "walk", "path": [[39.1, 6.1], [39.1, 7.0]], "seconds": 0.6, "t": 12.6},
+      {"kind": "actor", "name": "pell", "anim": "walk", "path": [[41.2, 6.1], [41.2, 7.0]], "seconds": 0.6, "t": 12.6},
+      {"kind": "actor", "name": "fafnyr", "anim": "walk", "path": [[35.3, 5.4], [36.9, 4.1]], "seconds": 1.3, "t": 12.6},
       {"kind": "caption", "text": "Everyone takes a step back. Maren doesn't.", "hold": 2.9, "t": 12.65},
       {"kind": "actor", "name": "aske", "anim": "idle", "dir": "up", "path": [[41.1, 4.2]], "t": 13.2},
-      {
-        "kind": "actor",
-        "name": "morvax",
-        "anim": "idle",
-        "dir": "up",
-        "path": [[41.3, 5.4]],
-        "t": 13.2,
-        "when": {"kind": "chosen", "ending": "home"}
-      },
+      {"kind": "actor", "name": "morvax", "anim": "idle", "dir": "up", "path": [[41.3, 5.4]], "t": 13.2, "when": {"kind": "chosen", "ending": "home"}},
       {"kind": "actor", "name": "pip", "anim": "idle", "dir": "up", "path": [[40.5, 6.1]], "t": 13.2},
       {"kind": "actor", "name": "wenna", "anim": "idle", "dir": "up", "path": [[39.1, 7.0]], "t": 13.2},
       {"kind": "actor", "name": "pell", "anim": "idle", "dir": "up", "path": [[41.2, 7.0]], "t": 13.2},
       {"kind": "actor", "name": "fafnyr", "anim": "idle", "dir": "right", "path": [[36.9, 4.1]], "t": 14.2},
-      {
-        "kind": "glow",
-        "name": "breath",
-        "cell": [38.9, 3.0],
-        "radius": 44,
-        "color": "#ff7a30",
-        "energy": 0.0,
-        "t": 14.25
-      },
+      {"kind": "glow", "name": "breath", "cell": [38.9, 3.0], "radius": 44, "color": "#ff7a30", "energy": 0.0, "t": 14.25},
       {"kind": "glow", "name": "breath", "energy": 1.0, "seconds": 0.9, "t": 14.3},
       {"kind": "glow", "name": "breath", "energy": 0.0, "seconds": 0.6, "t": 15.6},
       {"kind": "show", "group": "gate_lamp", "t": 15.75, "on": "full"},
       {"kind": "sound", "event": "lamp_lit", "t": 15.75},
-      {
-        "kind": "glow",
-        "name": "lamp",
-        "cell": [40, 3.6],
-        "radius": 150,
-        "color": "#ffc070",
-        "energy": 0.0,
-        "t": 15.75
-      },
+      {"kind": "glow", "name": "lamp", "cell": [40, 3.6], "radius": 150, "color": "#ffc070", "energy": 0.0, "t": 15.75},
       {"kind": "glow", "name": "lamp", "energy": 0.55, "haze": 0.1, "seconds": 0.8, "t": 15.75},
-      {
-        "kind": "actor",
-        "name": "fafnyr",
-        "anim": "walk",
-        "dir": "right",
-        "path": [[36.9, 4.1], [35.0, 4.5]],
-        "seconds": 1.6,
-        "t": 16.4
-      },
+      {"kind": "actor", "name": "fafnyr", "anim": "walk", "dir": "right", "path": [[36.9, 4.1], [35.0, 4.5]], "seconds": 1.6, "t": 16.4},
       {"kind": "caption", "text": "Fafnyr: \"There. Small.\"", "hold": 2.6, "t": 18.0},
       {"kind": "actor", "name": "fafnyr", "anim": "idle", "dir": "right", "path": [[35.0, 4.5]], "t": 18.1},
-      {
-        "kind": "caption",
-        "text": "Pell: \"My canary thinks it's morning. First time she's been wrong.\"",
-        "hold": 3.6,
-        "t": 20.7
-      },
+      {"kind": "caption", "text": "Pell: \"My canary thinks it's morning. First time she's been wrong.\"", "hold": 3.6, "t": 20.7},
       {"kind": "caption", "text": "Ulla: \"Gate's lit, Captain. Nothing to report.\"", "hold": 2.9, "t": 24.4},
       {"kind": "glow", "name": "lamp", "energy": 0.0, "haze": 0.1, "seconds": 2.6, "t": 24.9},
       {"kind": "lamps", "lit": 1, "from": [40, 2], "t": 24.9},
       {"kind": "sound", "event": "lamp_lit", "db": -8, "t": 24.9},
       {"kind": "lamps", "lit": 2, "from": [40, 2], "t": 25.7},
       {"kind": "lamps", "lit": 3, "from": [40, 2], "t": 26.5},
-      {
-        "kind": "caption",
-        "text": "Wenna: \"Tam would have burnt his fingers on it. Twice.\"",
-        "hold": 3.15,
-        "t": 27.35
-      },
+      {"kind": "caption", "text": "Wenna: \"Tam would have burnt his fingers on it. Twice.\"", "hold": 3.15, "t": 27.35},
       {"kind": "lamps", "lit": 4, "from": [40, 2], "t": 27.4},
       {"kind": "sound", "event": "lamp_lit", "db": -10, "t": 27.4},
       {"kind": "lamps", "lit": 5, "from": [40, 2], "t": 28.2},
       {"kind": "lamps", "lit": 6, "from": [40, 2], "t": 29.0},
       {"kind": "lamps", "t": 29.8},
       {"kind": "sound", "event": "lamp_lit", "db": -12, "t": 29.8},
-      {
-        "kind": "camera",
-        "to": [40, 4.6],
-        "seconds": 8.0,
-        "t": 30.56,
-        "on": "bells",
-        "when": {"kind": "chosen", "ending": "home"}
-      },
-      {
-        "kind": "caption",
-        "text": "Morvax: \"Forty-two.\"",
-        "hold": 2.1,
-        "t": 30.7,
-        "when": {"kind": "chosen", "ending": "home"}
-      },
-      {
-        "kind": "caption",
-        "text": "Maren: \"That's with the moon.\"",
-        "hold": 2.4,
-        "t": 32.9,
-        "when": {"kind": "chosen", "ending": "home"}
-      },
-      {
-        "kind": "caption",
-        "text": "Morvax: \"There's no moon tonight.\"",
-        "hold": 2.8,
-        "t": 35.4,
-        "when": {"kind": "chosen", "ending": "home"}
-      },
+      {"kind": "camera", "to": [40, 4.6], "seconds": 8.0, "t": 30.56, "on": "bells", "when": {"kind": "chosen", "ending": "home"}},
+      {"kind": "caption", "text": "Morvax: \"Forty-two.\"", "hold": 2.1, "t": 30.7, "when": {"kind": "chosen", "ending": "home"}},
+      {"kind": "caption", "text": "Maren: \"That's with the moon.\"", "hold": 2.4, "t": 32.9, "when": {"kind": "chosen", "ending": "home"}},
+      {"kind": "caption", "text": "Morvax: \"There's no moon tonight.\"", "hold": 2.8, "t": 35.4, "when": {"kind": "chosen", "ending": "home"}},
       {"kind": "fade", "to": "black", "seconds": 0.25, "t": 30.28, "when": {"kind": "chosen", "ending": "stay"}},
       {
         "kind": "stage",
@@ -1811,23 +470,9 @@
         "energy": 0.8,
         "when": {"kind": "chosen", "ending": "stay"}
       },
-      {
-        "kind": "actor",
-        "villager": "morvax",
-        "anim": "idle",
-        "dir": "down",
-        "cell": [21.7, 6.2],
-        "when": {"kind": "chosen", "ending": "stay"}
-      },
+      {"kind": "actor", "villager": "morvax", "anim": "idle", "dir": "down", "cell": [21.7, 6.2], "when": {"kind": "chosen", "ending": "stay"}},
       {"kind": "camera", "to": [21, 4.4], "seconds": 6.0, "when": {"kind": "chosen", "ending": "stay"}},
-      {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.4,
-        "t": 30.56,
-        "on": "bells",
-        "when": {"kind": "chosen", "ending": "stay"}
-      },
+      {"kind": "fade", "to": "clear", "seconds": 0.4, "t": 30.56, "on": "bells", "when": {"kind": "chosen", "ending": "stay"}},
       {
         "kind": "caption",
         "text": "Morvax: \"Forty-two. And there's no moon tonight, Maren.\"",
@@ -1858,22 +503,8 @@
         "cell": [35.0, 4.5],
         "when": {"kind": "chosen", "ending": "stay"}
       },
-      {
-        "kind": "actor",
-        "villager": "hermit",
-        "anim": "idle",
-        "dir": "left",
-        "cell": [41.1, 4.2],
-        "when": {"kind": "chosen", "ending": "stay"}
-      },
-      {
-        "kind": "actor",
-        "villager": "maren",
-        "anim": "idle",
-        "dir": "up",
-        "cell": [39.4, 5.0],
-        "when": {"kind": "chosen", "ending": "stay"}
-      },
+      {"kind": "actor", "villager": "hermit", "anim": "idle", "dir": "left", "cell": [41.1, 4.2], "when": {"kind": "chosen", "ending": "stay"}},
+      {"kind": "actor", "villager": "maren", "anim": "idle", "dir": "up", "cell": [39.4, 5.0], "when": {"kind": "chosen", "ending": "stay"}},
       {"kind": "camera", "to": [40, 4.0], "seconds": 9.0, "when": {"kind": "chosen", "ending": "stay"}},
       {"kind": "fade", "to": "clear", "seconds": 0.4, "t": 36.4, "when": {"kind": "chosen", "ending": "stay"}},
       {"kind": "caption", "text": "Aske: \"Dusk I light them. Dawn I put them out.\"", "hold": 3.0, "t": 38.6},
@@ -1882,10 +513,7 @@
       {"kind": "card", "text": "Forty-two lamps", "sub": "And one courier.", "t": 46.2}
     ]
   },
-  "moments": {
-    "ending:home": "ending_home",
-    "ending:stay": "ending_stay"
-  },
+  "moments": {"ending:home": "ending_home", "ending:stay": "ending_stay"},
   "elderLines": [
     {
       "id": "maren_tam",
@@ -1934,30 +562,13 @@
       ]
     }
   ],
-  "dreams": [
-    {
-      "id": "dream_courier"
-    },
-    {
-      "id": "dream_lamps",
-      "home": "mines_pell"
-    },
-    {
-      "id": "dream_corners",
-      "home": "frost_aske"
-    }
-  ],
+  "dreams": [{"id": "dream_courier"}, {"id": "dream_lamps", "home": "mines_pell"}, {"id": "dream_corners", "home": "frost_aske"}],
   "readings": [
     {
       "about": "PIX-253 step 8: Morvax's forge. Fifty years of tally marks on the back wall (`rect`, the wall cells E reads them from; `look`, MapView draws them), a stroke for every lamp he counted in the valley below. Read once into the story ledger (`sceneId`), `again` after; once the courier has lit an ember lamp, `counted` instead, with Morvax's count of them (PIX-325, progression.json's home.count).",
       "sceneId": "morvax_tally",
       "mapId": "morvax_forge",
-      "rect": [
-        10,
-        1,
-        6,
-        1
-      ],
+      "rect": [10, 1, 6, 1],
       "look": "tally",
       "name": "The tally marks",
       "lines": [
@@ -1991,21 +602,10 @@
         "id": "hollow",
         "chapter": 3,
         "map": "overworld",
-        "at": [
-          43,
-          18
-        ],
+        "at": [43, 18],
         "reach": 5,
-        "when": [
-          {
-            "kind": "chapterDone",
-            "chapter": 2
-          }
-        ],
-        "until": {
-          "kind": "seen",
-          "sceneId": "bells_collar"
-        },
+        "when": [{"kind": "chapterDone", "chapter": 2}],
+        "until": {"kind": "seen", "sceneId": "bells_collar"},
         "name": "A Hollow in the Ash",
         "lines": [
           "Something very large lay down here for a night. First it pushed every stone out to the edge.",
@@ -2016,25 +616,10 @@
         "id": "smoke",
         "chapter": 5,
         "map": "frostgate",
-        "at": [
-          27,
-          8
-        ],
+        "at": [27, 8],
         "reach": 4,
-        "when": [
-          {
-            "kind": "chapterDone",
-            "chapter": 4
-          },
-          {
-            "kind": "hunted",
-            "named": "rimefang"
-          }
-        ],
-        "until": {
-          "kind": "delivered",
-          "questId": "letter_morvax"
-        },
+        "when": [{"kind": "chapterDone", "chapter": 4}, {"kind": "hunted", "named": "rimefang"}],
+        "until": {"kind": "delivered", "questId": "letter_morvax"},
         "name": "A Voice in the Smoke",
         "lines": [
           "The wind turns, and brings the mountain's smoke down the pass. There's a voice in it, very large and mostly asleep.",
@@ -2045,21 +630,10 @@
         "id": "cough",
         "chapter": 6,
         "map": "mountain_road",
-        "at": [
-          24,
-          17
-        ],
+        "at": [24, 17],
         "reach": 4,
-        "when": [
-          {
-            "kind": "questTaken",
-            "questId": "letter_morvax"
-          }
-        ],
-        "until": {
-          "kind": "delivered",
-          "questId": "letter_morvax"
-        },
+        "when": [{"kind": "questTaken", "questId": "letter_morvax"}],
+        "until": {"kind": "delivered", "questId": "letter_morvax"},
         "name": "Under the Rock",
         "lines": [
           "\"Morvax?\" A long breath, somewhere under the road. \"No. Morvax coughs.\"",

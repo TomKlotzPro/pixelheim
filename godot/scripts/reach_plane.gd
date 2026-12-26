@@ -127,7 +127,7 @@ static func open_sea(cell: Vector2i) -> Dictionary:
 ## The map nearest plane cell `cell` (0 on it, the plane's order breaking a
 ## tie), but `but`: on the ridge round the maps, which one draws the woods
 ## over its rock; elsewhere past a map's edge, which one stands them in for
-## the map there while it isn't drawn (MapView._decor_rims, PIX-663), so no
+## the map there while it isn't drawn (WoodsLayer._decor_rims, PIX-663), so no
 ## cell has two.
 static func nearest(cell: Vector2i, but := "") -> String:
 	at(cell)

@@ -1,0 +1,52 @@
+# The Pixelheim Post: its box, its book, its roads and their waystations. How
+# a flow is written: tools/flows.txt.
+
+# The Pixelheim Post (PIX-320): once Maren's first letter reaches Saltmere
+# its box stands on the square past the bounty board, and E there takes the
+# day's post (three pieces of seven threads' between Pixelheim, Saltmere and
+# the Reach's road, PIX-321); the wheel handed to Ola on her jetty, her
+# reply in the satchel to carry back, Saltmere's page stamped in the
+# courier's book; and Bram reading it in town. On the map, faintly, who the
+# satchel's post is for: on the village's page, and on the Reach's.
+post-box | --map town --post box | post=standing,box:0,bag:3,sent:0 open=none | town story quest
+post-deliver | --map saltmere --post club_ola --keys e,e | post=box:3,bag:1,sent:1 stamps=saltmere open=none | story quest
+post-reply | --map town --post club_ola_reply --keys e,e | post=standing,box:3,bag:0,sent:2 stamps=town open=none | town story quest
+post-map | --map town --post read worldmap | open=map_screen post=standing,box:0,bag:3,sent:1,marked:2 | town quest travel screen
+post-map-reach | --map saltmere --post read worldmap | open=map_screen page=overworld post=box:0,bag:3,sent:1,marked:1 | quest travel screen
+# The courier's book (PIX-321): the day's post all delivered, replies too,
+# and the journal open at its Postmarks: Pixelheim's, Saltmere's and the
+# Reach's pages stamped.
+post-book | --map town --post book journal --tab book | open=journal_screen post=standing,box:0,bag:0,sent:5 stamps=town,saltmere,overworld | town quest screen
+# After the story (PIX-326): the Dragon Post, Fafnyr flying the day's
+# furthest piece as E empties the box, Saltmere's page stamped with the
+# hero still on the square; and an heirloom from the Kings' Vault going
+# home, Ola's cup handed over on her jetty once the stair's guardian fell.
+post-dragon | --map town --post box --seen ending_home | post=standing,box:0,bag:\d,sent:1 stamps=saltmere open=none | town story quest
+post-heirloom | --map saltmere --post heir_cup --hunted hollowmother --seen ending_home --keys e,e | post=box:\d,bag:0,sent:1 stamps=saltmere open=none | story quest
+# A settler's page kept (PIX-375): Iva home in the village, Vex's reeds
+# handed over at her door still stamp the Mirefen's page.
+post-settler-page | --settlers iva --map town --post reagents_reeds --talk-to settler_iva --keys e,e,e --wait 0.5 | stamps=mirefen routes=mirefen:1 | town story quest
+# The Post's roads (PIX-322): three pieces carried down the Saltmere road
+# and signposts stand at its forks, Bram's Corner by the gate and Bram's
+# Fork; six, and its waystation is on the town's board; built, it stands
+# halfway down the road, its ember lamp cold by day and lit at night, its
+# bench mending a wounded hero, its post box holding the day's post, and
+# it's a stage the map travels to; the map draws the roads carried in gold.
+route-signs | --map overworld --routes saltmere:3 --at 46,36 | map=overworld routes=saltmere:3:signs signposts=gate,saltmere_fork | travel field quest
+waystation-board | --map town --routes saltmere:6 hall | open=town_hall_screen works=waystation_saltmere routes=saltmere:6:signs:offered | town quest screen
+waystation-day | --map overworld --routes saltmere:6 --built waystation_saltmere --at 19,51 | routes=saltmere:6:signs:built waystations=saltmere:cold signposts=gate,saltmere_fork | travel field quest
+waystation-night | --map overworld --routes saltmere:6 --built waystation_saltmere --at 19,51 night | waystations=saltmere:lit | travel field night
+waystation-bench | --map overworld --routes saltmere:6 --built waystation_saltmere wounded --at 20,49 --walk r --keys e | map=overworld cell=\(20, 49\) hp=42 | travel field quest
+waystation-box | --map overworld --post open --routes saltmere:6 --built waystation_saltmere --at 18,50 --walk l --keys e | map=overworld post=box:0,bag:3,sent:0 | travel quest
+waystation-travel | --map town --routes saltmere:6 --built waystation_saltmere waypoints worldmap --choose waystation_saltmere --keys e --wait 0.6 | map=overworld cell=\(19, 49\) open=none | travel
+route-map | --map overworld --routes saltmere:6,blackiron:3 --built waystation_saltmere charted worldmap | open=map_screen page=overworld mapped=saltmere,blackiron | travel screen
+# The post house (PIX-325): on the town's board once a waystation stands;
+# built, it stands behind the box on the square, Pip's loft on its ridge,
+# and the box holds five pieces a morning.
+post-house-board | --map town --routes saltmere:6 --built waystation_saltmere hall | open=town_hall_screen works=lamp_mirefen,post_house | town quest screen
+post-house | --map town --post box --built waystation_saltmere,post_house | post=standing,box:0,bag:5,sent:0 posthouse=standing open=none | town story quest
+# Morvax keeps count of the courier's lamps (PIX-325): a red stroke on his
+# wall for each of the four waystations' lamps, his count under them as
+# the wall is read again; and after the story, staying, he says it first.
+tally-count | --map morvax_forge --seen morvax_tally --built waystation_saltmere,waystation_blackiron,waystation_greyhold,waystation_frostgate --at 12,2 --walk u --keys e --wait 0.3 | map=morvax_forge tally=fresh:4 open=none | rooms story
+morvax-count | --map morvax_forge --seen ending_stay --built waystation_saltmere,waystation_blackiron --talk-to mountain_morvax --wait 0.6 | map=morvax_forge open=dialogue_box speaker=mountain_morvax tally=fresh:2 | story rooms

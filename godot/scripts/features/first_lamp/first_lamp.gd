@@ -112,9 +112,9 @@ static func _hang(view: MapView, lit: bool) -> void:
 	var at := HouseArt.point(LAMP, Vector2.ZERO, HouseArt.about(LAMP)["flame"])
 	var halo := Sprite2D.new()
 	halo.texture = Lights.soft()
-	halo.scale = Vector2.ONE * MapView.LAMP_HALO * 2.0 / Lights.TEXTURE_PX
+	halo.scale = Vector2.ONE * LightsLayer.LAMP_HALO * 2.0 / Lights.TEXTURE_PX
 	halo.material = Lights.glow()
-	halo.modulate = Color(MapView.HALO_TINT, MapView.LAMP_HALO_PEAK)
+	halo.modulate = Color(LightsLayer.HALO_TINT, LightsLayer.LAMP_HALO_PEAK)
 	halo.position = at
 	halo.z_index = 5
 	flame.add_child(halo)

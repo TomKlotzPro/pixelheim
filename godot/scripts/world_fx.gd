@@ -378,7 +378,7 @@ func shown() -> Array[Rect2]:
 
 
 ## Where what rises over the world may still go (PIX-345: the Victory card
-## stood on a boss's win; Hud.title_card stands clear of it): each of shown
+## stood on a boss's win; HudCards.title_card stands clear of it): each of shown
 ## up as far as it may yet rise and step up.
 func reach() -> Array[Rect2]:
 	var out: Array[Rect2] = []
@@ -582,7 +582,7 @@ func skill_flash(at: Vector2, color: Color, glow := true, under: Node2D = null, 
 	if not glow:
 		return
 	var burst := Sprite2D.new()
-	burst.texture = preload("res://scripts/player.gd")._glow()
+	burst.texture = _glow()
 	burst.material = Lights.glow()
 	burst.modulate = Color(color, 0.85)
 	burst.scale = Vector2(0.4, 0.6)
@@ -599,6 +599,21 @@ func skill_flash(at: Vector2, color: Color, glow := true, under: Node2D = null, 
 	bloom.chain().tween_callback(burst.queue_free)
 
 
+## A soft round glow, wider than it is tall: light lying on the ground.
+static func _glow() -> Texture2D:
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color.WHITE)
+	gradient.set_color(1, Color(1, 1, 1, 0))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	texture.width = 35
+	texture.height = 22
+	return texture
+
+
 ## A level gained (PIX-211): a gold burst on the hero, LEVEL UP over their
 ## head (back in PIX-343, Tom: it was cool to see; it steps up clear of the
 ## tags, keep_clear) and the experience line flashing; its words go on the
@@ -609,7 +624,7 @@ func level_up_burst() -> void:
 	skill_flash(world.player.global_position, UiStyle.GOLD, true, world.player)
 	skill_flash(world.player.global_position + Vector2(0, -12), UiStyle.BRASS_LIGHT, true, world.player)
 	float_text(Text.t("LEVEL UP"), world.player.global_position + Player.OVER - Vector2(0, 18), UiStyle.GOLD, true)
-	world.hud.dock.flash_xp()
+	world.hud.dock.plate.flash_xp()
 
 
 ## A win floating up from where it was won (PIX-245: less to read in the

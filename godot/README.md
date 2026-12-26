@@ -128,9 +128,10 @@ rather than writing over anyone.
 Maps (`assets/maps/<id>.json`, one row of tiles per line) and the data
 tables (`assets/data/*.json`: items, monsters and their packs, quests,
 villagers, the town, the economy, audio, the story, the dungeons' floors, the
-changelog) are the source: edit them directly, keeping their shape. A region
-map can be drawn as a sketch in `maps-src/` and written by `tools/mapgen.py`.
-Nothing regenerates them, so the unit tests keep them whole:
+changelog) are the source: edit them directly, keeping their shape. Every
+map has a sketch in `maps-src/`, a character a cell, that `tools/mapgen.py`
+writes it from (`--read` the other way), and a test keeps the two together.
+The unit tests keep them whole:
 
 - `test_map_files.gd` reads every file in `assets/maps/`: a rectangle of
   known tiles (`WorldTiles.TILE_INFO`), its id its file's name, its spawn on
@@ -163,7 +164,7 @@ Config in `.gutconfig.json`; tests live in `test/unit/`.
 Headless Godot cannot render, so visual verification drives a real window
 briefly, saves `screenshot.png` into `godot/` (or where `--shot <file>` says),
 and quits. It lives in
-`scripts/harness.gd`, which `world.gd` adds only when `--screenshot` is
+`scripts/harness.gd`, which `world_boot.gd` adds only when `--screenshot` is
 passed. Harness runs play a fresh throwaway hero and never touch save slots
 unless `--slot N` is passed. Every flag is declared once, with its argument
 and what it does, a line each in `scripts/harness_flags.txt` (`flag | takes |
@@ -208,7 +209,7 @@ godot --path godot -- --screenshot inventory --keys i # press keys at whatever s
 godot --path godot -- --screenshot --map town --look browser   # the desktop renderer in another of the app's looks (below)
 ```
 
-The final `print` line reports the map id, hero cell, HP, gold, the save's place, draw calls, whether the world is held still (`paused=`) and which screens are open (`open=`), for assertions, then whatever else the run has, by name: after anything was won, what floated up from where it was won (`floats=+13 XP;+14 gold`) and how many lines the battle log showed (`logged=`); a gate's line (`gate=`), the packs on a wild map (`packs=`), and so on. Every field is a line of `scripts/harness_report.txt` (`field | says`, PIX-273, PIX-356) with its own function in `scripts/harness_report.gd`, `field_<name>()`, which returns its text, or nothing when the run has none: a new field is a row in its place by name (after the head) and its function in the same place. harness.gd never writes a field itself; a value it knows only part-way through (the clock as the hero wakes) it hands over with `report.note("clock", ...)`.
+The final `print` line reports the map id, hero cell, HP, gold, the save's place, draw calls, whether the world is held still (`paused=`) and which screens are open (`open=`), for assertions, then whatever else the run has, by name: after anything was won, what floated up from where it was won (`floats=+13 XP;+14 gold`) and how many lines the battle log showed (`logged=`); a gate's line (`gate=`), the packs on a wild map (`packs=`), and so on. Every field is a line of its subject's table in `scripts/harness_fields/` (`hero.txt`, `foes.txt`, `map.txt`, `screens.txt`...: `field | says`) with its own function in the script beside it (`hero.gd`), `field_<name>()`, which returns its text, or nothing when the run has none: a new field is a row in its place by name and its function in the same place. `scripts/harness_report.gd` finds them by name and joins them; a feature brings its own (`scripts/features/`). harness.gd never writes a field itself; a value it knows only part-way through (the clock as the hero wakes) it hands over with `report.note("clock", ...)`.
 
 ### Release flows
 
@@ -220,8 +221,9 @@ through the harness. Each one checks the harness's report line and leaves its
 picture in `godot/flows/<name>.png` (gitignored). `godot/tools/flows.sh fight die`
 runs just those.
 
-The flows are `godot/tools/flows.txt`, one a line under a comment saying
-what it walks through (PIX-273):
+The flows are in `godot/tools/flows.d/`, a file a subject and a file a feature,
+one a line under a comment saying what it walks through (`godot/tools/flows.txt`
+says how one is written):
 
 ```
 # A named boss falls as a boss does, and holds the way out while it hunts (PIX-232).
@@ -290,14 +292,14 @@ against `origin/main` could break, in under a minute and with nothing on the
 screen: the release, catalogue and layout checks, the import when art or scripts
 changed, GUT beside a boot of the town and of the maps the diff touches, and
 the flows tagged with the areas it touches. Each flow ends on its tags in
-`flows.txt` (town, rooms, travel, field, combat, dungeon, trade, story, quest,
+`tools/flows.d/` (town, rooms, travel, field, combat, dungeon, trade, story, quest,
 screen, lang, save, gathering, title, rank, night). A script says which areas
 it touches on an `## areas:` line under its `class_name`/`extends`, and
 `tools/areas.txt` says it for every other file (PIX-353); a file neither
 names runs every flow. `--plan` shows what it would run and why. `check.sh full` runs
 everything CI runs. Neither opens the motion flows' window: `quick` says when
 a change to the hero's sprite, walk, the camera or the hand-over at a line
-between two maps calls for `godot/tools/flows.sh motion line-motion`.
+between two maps calls for the windowed walk, which CI's jobs take on the PR.
 
 What needs a window runs in CI too (PIX-275), beside the checks: a virtual
 display (xvfb) with Mesa's software rendering (the flows on the desktop
@@ -352,7 +354,7 @@ own cut of Alegreya Bold (the page loads nothing but itself and the picture);
 nothing is in the markup, so nothing shows in the wrong language before the
 title (PIX-295), and the tab and the window are titled just "Pixelheim".
 Reduced motion keeps only the progress. The game tells the page when its
-first screen is up (`window.pixelheimShown`, from `world.gd`), and the page
+first screen is up (`window.pixelheimShown`, from `world_boot.gd`), and the page
 fades off the title, which is the same picture come alive; titles after it
 (back from the pause menu) rise out of the night's colour.
 `python3 godot/tools/splash.py` lays the picture again and writes the page's

@@ -34,7 +34,7 @@ const BEAST := {
 ## the frames and the fps its painter gave it. The rest plays at its own.
 const SECONDS := {"attack": 0.3, "sword": 4 / 14.0, "bow": 4 / 12.0, "staff": 0.3, "drink": 0.4, "hurt": 0.25}
 ## The hero's blows by the frames they play, each with its share of that time:
-## the strike (Player.STRIKE_FRAMES) falls when it always fell. An arrow
+## the strike (PlayerSwing.STRIKE_FRAMES) falls when it always fell. An arrow
 ## leaves the full draw; a staff is up from the first.
 const BLOWS := {
 	"sword": [[0, 1.0], [1, 1.0], [2, 1.0], [3, 0.5], [4, 0.5]],
@@ -48,7 +48,7 @@ const LANDS := [[1, 1.0], [2, 1.0], [0, 1.0]]
 const FALLS := [[0, 0.5], [1, 1.5], [2, 1.0], [3, 1.0]]
 const WOLVES := 48
 ## What fell lies there this many times a frame before it dissolves
-## (Enemy.lie_down): its painter's last picture, seen.
+## (EnemyWounds.lie_down): its painter's last picture, seen.
 const LIES := 3.0
 ## The one table every person's columns are in, and the frames of three breaths
 ## idle: the last of the four, a blink, comes once.

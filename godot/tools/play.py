@@ -3,6 +3,7 @@ hands on the web build in headless Chrome, for playtests.
 
     play.py start [--port N] [--dir D] [--lang xx] [--role r --level n] [--map id --at x,y] [--export D] [--kbps N]
     play.py keys "right:1.2, e, esc"      # held 1.2 s, tapped, tapped; its answer lists the stutters
+    play.py point "click 640,360; wait .4"  # the mouse; with start --touch, a finger too
     play.py look [--out D]                # a screenshot and what the game knows, as JSON
     play.py stop
 
@@ -22,6 +23,9 @@ command is done), so thinking costs it nothing, and stepped at 60 a frame
 is a sixtieth of a second however slowly Chrome draws it. A key is a Godot
 key name (e, esc, enter, space, up, right, shift, 1, R...); `a+b` holds keys
 together, `name:s` holds for s seconds (else a tap), `wait:s` waits.
+`point` takes moves apart by `;`, in the page's pixels: `move x,y`, `click x,y`,
+`right x,y`, `drag x,y x2,y2`, `wheel x,y dy`, `wait s`; for a finger `tap x,y`,
+`hold x,y s`, `swipe x,y x2,y2`. `--view 844x390 --scale 3 --touch` is a phone.
 `keys` also says how the frames went (the stutters a player feels,
 2026-12-04): `frames`, the `worst` one's ms, and `long`, each frame over
 LONG_MS with what the browser did for the game in it (`did`: calls and the
@@ -196,6 +200,30 @@ def parse_keys(text):
     return steps
 
 
+# What a mouse or a finger does, and how many numbers it takes: where, then
+# where to, how far or how long.
+POINTS = {"move": 2, "click": 2, "right": 2, "drag": 4, "wheel": 3, "tap": 2, "hold": 3, "swipe": 4, "wait": 1}
+
+
+def parse_point(text):
+    """`"click 640,360; drag 10,10 200,10; wait .4"` as [name, numbers...] each."""
+    steps = []
+    for part in filter(None, (part.strip() for part in text.split(";"))):
+        name, *numbers = part.replace(",", " ").split()
+        if len(numbers) != POINTS.get(name):
+            raise ValueError("%r: a move and its numbers, one of %s" % (part, ", ".join("%s (%d)" % one for one in POINTS.items())))
+        steps.append([name, *map(float, numbers)])
+    if not steps:
+        raise ValueError("no move given")
+    return steps
+
+
+def view(text):
+    """`1280x720` as [1280, 720]."""
+    width, height = map(int, text.split("x"))
+    return [width, height]
+
+
 def game_args(options):
     """The game's command line for `start`: a plain launch, or with presets
     a harness run's (scripts/harness_flags.txt) that `play` keeps up."""
@@ -241,6 +269,8 @@ def parser():
     start.add_argument("--flags", help='more harness flags, as "fight --foe orc --foe-distance 3" (scripts/harness_flags.txt)')
     start.add_argument("--export", default=EXPORT, help="the web export's folder (default: godot/export/web)")
     start.add_argument("--kbps", type=int, help="the page's downloads held to this many kilobits a second (the audio packs then land mid-play)")
+    point = commands.add_parser("point", help="the mouse's or a finger's moves, the game running only meanwhile")
+    point.add_argument("moves", help='as "click 640,360; wheel 900,400 300; tap 80,650; wait .4"')
     look = commands.add_parser("look", help="a screenshot and the game's state, as JSON")
     look.add_argument("--out", help="the folder the screenshot goes to (default: the session's)")
     keys = commands.add_parser("keys", help="press and hold keys, the game running only meanwhile")
@@ -252,7 +282,11 @@ def parser():
     serve.add_argument("--args", required=True)
     serve.add_argument("--export", default=EXPORT)
     serve.add_argument("--kbps", type=int)
-    for command in (look, keys, commands.choices["stop"], serve):
+    for command in (start, serve):
+        command.add_argument("--view", type=view, default=[1280, 720], help="the page's size, as 844x390 (default: 1280x720)")
+        command.add_argument("--scale", type=float, default=1, help="a screen's pixels to the page's one (a phone's 3)")
+        command.add_argument("--touch", action="store_true", help="a screen a finger touches")
+    for command in (look, keys, point, commands.choices["stop"], serve):
         command.add_argument("--port", type=int, default=FIRST_PORT, help="the session's port (default: %d)" % FIRST_PORT)
     return top
 
@@ -280,8 +314,9 @@ def start(options):
     with open(log, "w") as out:
         daemon = subprocess.Popen(
             [sys.executable, os.path.abspath(__file__), "serve", "--port", str(port), "--dir", folder,
-             "--lang", options.lang or "", "--args", json.dumps(args), "--export", os.path.abspath(options.export)]
-            + (["--kbps", str(options.kbps)] if options.kbps else []),
+             "--lang", options.lang or "", "--args", json.dumps(args), "--export", os.path.abspath(options.export),
+             "--view", "%dx%d" % tuple(options.view), "--scale", str(options.scale)]
+            + (["--kbps", str(options.kbps)] if options.kbps else []) + (["--touch"] if options.touch else []),
             stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
     # The daemon binds its port at once and answers once the game has booted: is it this one?
     for _ in range(300):
@@ -394,13 +429,45 @@ class Session:
                     raise SystemExit(refused[0])
         return self.wait(1)
 
+    def run(self, steps):
+        """The page let go until the bridge has done `steps`, then frozen again."""
+        self.page.evaluate("(command) => { window.pixelheimPlay.command = command; window.pixelheimPlay.thaw(); }", json.dumps(steps))
+        return self.wait(60 + 20 * sum(step["seconds"] or 0.1 for step in steps))
+
+    def point(self, steps):
+        """The mouse's or a finger's moves, the game running a little between
+        the parts of each: it sees a press, then a release."""
+        mouse, cdp, state = self.page.mouse, self.page.context.new_cdp_session(self.page), {}
+        go = lambda seconds: self.run([{"keys": [], "seconds": seconds}])
+        finger = lambda kind, *at: cdp.send("Input.dispatchTouchEvent", {
+            "type": kind, "touchPoints": [{"x": at[0], "y": at[1], "id": 1}] if at else []})
+        for name, *n in steps:
+            if name == "wait":
+                state = go(n[0])
+                continue
+            touch, button = name in ("tap", "hold", "swipe"), "right" if name == "right" else "left"
+            if not touch:
+                mouse.move(*n[:2])
+                go(0.05)
+            if name == "wheel":
+                for _ in range(max(1, int(abs(n[2]) // 100))):
+                    mouse.wheel(0, 100 if n[2] > 0 else -100)
+                    go(0.05)
+            elif name != "move":
+                finger("touchStart", *n[:2]) if touch else mouse.down(button=button)
+                go(n[2] if name == "hold" else 0.06)
+                for i in range(1, 9) if len(n) == 4 else []:
+                    at = n[0] + (n[2] - n[0]) * i / 8, n[1] + (n[3] - n[1]) * i / 8
+                    finger("touchMove", *at) if touch else mouse.move(*at)
+                    go(0.03)
+                finger("touchEnd") if touch else mouse.up(button=button)
+            state = go(0.4 if name == "swipe" else 0.2)
+        return state
+
     def answer(self, request):
         command = request["command"]
-        if command == "keys":
-            seconds = sum(step["seconds"] or 0.1 for step in request["steps"])
-            self.page.evaluate("(command) => { window.pixelheimPlay.command = command; window.pixelheimPlay.thaw(); }",
-                               json.dumps(request["steps"]))
-            state = self.wait(60 + 20 * seconds)
+        if command in ("keys", "point"):
+            state = (self.run if command == "keys" else self.point)(request["steps"])
             # The command's frames, and each over LONG_MS with what the browser did in it.
             return {**state, **self.page.evaluate(
                 "(() => { const p = window.pixelheimPlay, out = {frames: p.frames, worst: Math.round(p.worst * 10) / 10, did: p.did, long: p.long};"
@@ -463,7 +530,8 @@ def serve(options):
         with sync_playwright() as playwright:
             # Unseen and unheard, uncapped frames, WebGL in software where there's no GPU.
             context = playwright.chromium.launch_persistent_context(
-                profile, channel="chrome", headless=True, viewport={"width": 1280, "height": 720},
+                profile, channel="chrome", headless=True, viewport={"width": options.view[0], "height": options.view[1]},
+                device_scale_factor=options.scale, has_touch=options.touch,
                 locale=options.lang or "en-US",
                 args=["--mute-audio", "--disable-frame-rate-limit", "--disable-gpu-vsync", "--enable-unsafe-swiftshader"])
             page = context.pages[0] if context.pages else context.new_page()
@@ -515,9 +583,9 @@ def main(argv=None):
         serve(options)
     else:
         request = {"command": options.command}
-        if options.command == "keys":
+        if options.command in ("keys", "point"):
             try:
-                request["steps"] = parse_keys(options.keys)
+                request["steps"] = parse_keys(options.keys) if options.command == "keys" else parse_point(options.moves)
             except ValueError as error:
                 raise SystemExit(str(error))
         if options.command == "look" and options.out:

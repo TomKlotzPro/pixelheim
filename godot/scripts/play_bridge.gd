@@ -2,7 +2,7 @@ class_name PlayBridge
 extends Node
 ## areas: none
 ## The bridge tools/play.py plays the web build through (PIX-423): an agent's
-## keys in, what the game knows out, one command at a time. world.gd hangs
+## keys in, what the game knows out, one command at a time. WorldBoot hangs
 ## it from the root on the web when the page asks (`play` in its
 ## window.pixelheimArgs), never otherwise.
 ##
@@ -143,7 +143,7 @@ func _ticks(count: int) -> void:
 
 
 ## Whether the screen is on its way somewhere: the dark of a door, a sleep
-## or a new map (world.gd's _fade_rect), a change of place waiting on the
+## or a new map (Crossing._fade_rect), a change of place waiting on the
 ## music's hush, a screen that asked for a reload (Screen.reload_world), no
 ## world at all between two, or the title's veil lifting after one.
 func fading() -> bool:
@@ -152,7 +152,7 @@ func fading() -> bool:
 		return _had_world
 	_had_world = true
 	var world := scene as World
-	if world != null and world._passing:
+	if world != null and world.crossing != null and world.crossing.passing:
 		return true
 	var hud: Hud = world.hud if world != null else null
 	if hud != null and hud.root != null and hud.root.get_children().any(func(node: Node) -> bool: return node is ColorRect and node.has_meta("fade")):
@@ -176,9 +176,9 @@ static func mode_of(mob: Node) -> String:
 		return mob.brain.telling if mob.brain != null and mob.brain.telling != "" else mode
 	if mob.guarding:
 		return "guard"
-	if mob.aim_left >= 0.0:
+	if mob.attack.aim_left >= 0.0:
 		return "aim"
-	return "bite" if mob.tell_left >= 0.0 else mode
+	return "bite" if mob.attack.tell_left >= 0.0 else mode
 
 
 ## What the game knows now, for play.py's look: the hero, the hour, and on
@@ -225,9 +225,9 @@ func state() -> Dictionary:
 	said["cell"] = [cell.x, cell.y]
 	said["ailments"] = world.player.ailments.kinds() if world.player != null else []
 	var on_hud: PackedStringArray = []
-	words(hud.root, on_hud, [hud.dock, hud.clock_plate, hud.objective_box, hud.quill])
+	words(hud.root, on_hud, [hud.dock, hud.clock_plate, hud.next.objective_box, hud.quill])
 	said["hud"] = on_hud
-	said["quest"] = hud.objective_label.text
+	said["quest"] = hud.next.objective_label.text
 	said["tracked"] = GameState.progression.tracked
 	var foes: Array = []
 	for mob in get_tree().get_nodes_in_group("mobs"):

@@ -267,9 +267,9 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 			_spawn_pack(world.map, spawn, asleep)
 			made += 1
 			continue
-		if hidden and members.any(func(member: Node) -> bool: return member.asleep != asleep):
+		if hidden and members.any(func(member: Node) -> bool: return member.peace.asleep != asleep):
 			for member: Node in members:
-				member.set_asleep(asleep)
+				member.peace.set_asleep(asleep)
 	return made
 
 
@@ -298,7 +298,7 @@ func come_in() -> void:
 ## (WorldFx.keep_clear, PIX-345). Out of a fight
 ## each foe's tag reads its own level again.
 ## And the packs of a map walked into over a line come, a pack a frame; and
-## each foe rests or wakes by the screen (Enemy.rest, PIX-360).
+## each foe rests or wakes by the screen (EnemyPeace.rest, PIX-360).
 ## The feet the trees open round (see_through.gdshaderinc), SEEN of them:
 ## of `seen` ([feet, hunting] for each foe hunting the hero or showing its
 ## level), those hunting first, then the nearest `hero`; NOBODY for the rest.
@@ -340,8 +340,8 @@ func _process(_delta: float) -> void:
 	var figures: Array[Rect2] = [Rect2(hero + HERO.position, HERO.size)]
 	var marks: Array[Rect2] = []
 	for enemy in get_tree().get_nodes_in_group("mobs"):
-		enemy.rest(view)
-		enemy.make_way(hero, _delta)
+		enemy.peace.rest(view)
+		enemy.drawing.make_way(hero, _delta)
 		var mark: Rect2 = enemy.drawing.mark_rect()
 		if mark.has_area():
 			figures.append(mark)
@@ -382,7 +382,7 @@ func _process(_delta: float) -> void:
 		if leads[index] != index:
 			shown[index].level_tag.visible = false
 			continue
-		shown[index].show_level(top[index])
+		shown[index].drawing.show_level(top[index])
 		kept.append(shown[index])
 		var rect := (shown[index].level_tag as Control).get_global_rect()
 		# A named one's name under its tag is theirs too, what another's tag
@@ -403,7 +403,7 @@ func _process(_delta: float) -> void:
 	var reserved: Array[Rect2] = []
 	for index in kept.size():
 		if keep[index]:
-			# One that made way for the hero (Enemy.make_way) holds no place.
+			# One that made way for the hero (EnemyDrawing.make_way) holds no place.
 			if kept[index].level_tag.modulate.a > 0.5:
 				reserved.append(rects[index])
 		else:
@@ -485,8 +485,8 @@ func wake_pack(spawn_id: String) -> void:
 	if spawn_id == "":
 		return
 	for member: Node in _standing().get(spawn_id, []):
-		if member.asleep:
-			member.set_asleep(false)
+		if member.peace.asleep:
+			member.peace.set_asleep(false)
 
 
 ## The packs standing on the map, in the spawns' order, as the harness
@@ -500,7 +500,7 @@ func standing_report(region := "") -> PackedStringArray:
 		if members.is_empty() or (region != "" and world.map.region_at(Vector2i(spawn["x"], spawn["y"])) != region):
 			continue
 		var kind := Bestiary.species_of(spawn, world.map.region_at(Vector2i(spawn["x"], spawn["y"])))
-		out.append(kind + (":asleep" if members[0].asleep else ""))
+		out.append(kind + (":asleep" if members[0].peace.asleep else ""))
 	return out
 
 
@@ -564,11 +564,11 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 			enemy.fighter.merge({"name": guest["name"], "carries": guest["carries"]}, true)
 		# One posted keeps to its spot, facing the way it guards.
 		if spawn.has("post"):
-			enemy.feeding = true
-			enemy.post = spawn["post"]
+			enemy.peace.feeding = true
+			enemy.peace.post = spawn["post"]
 			enemy.facing = spawn["post"]
 		if asleep:
-			enemy.set_asleep(true)
+			enemy.peace.set_asleep(true)
 	pack_alive[spawn["id"]] = cells.size()
 
 
@@ -584,7 +584,7 @@ func mimic_wakes(sprite: Sprite2D, chest: Dictionary) -> void:
 	await shudder.finished
 	if world.view != visit:
 		return
-	MapView.show_chest(sprite, true)
+	ChestsLayer.show_chest(sprite, true)
 	Sound.play("chest_open")
 	Sound.play("mimic_wake")
 	var at := Vector2i(int(chest["x"]), int(chest["y"]))
@@ -612,7 +612,7 @@ func can_notice(enemy: Node) -> bool:
 		return false
 	var at: Vector2 = enemy.global_position
 	# At its meal or asleep by its fire (PIX-252), only a hero at arm's length.
-	if (enemy.feeding or enemy.asleep) and at.distance_to(world.player.global_position) > MapView.TILE * 1.5:
+	if (enemy.peace.feeding or enemy.peace.asleep) and at.distance_to(world.player.global_position) > MapView.TILE * 1.5:
 		return false
 	if guarded(enemy as Enemy):
 		return false
@@ -639,7 +639,7 @@ func _make_entrance() -> void:
 	var foe := instance_from_id(_enters) as Enemy
 	_enters = 0
 	# Nor while a door takes the hero elsewhere: the foe goes with the place.
-	if foe == null or foe.is_queued_for_deletion() or foe.dying or foe.stood_down or world.player.dead or world._passing:
+	if foe == null or foe.is_queued_for_deletion() or foe.dying or foe.stood_down or world.player.dead or world.crossing.passing:
 		return
 	var entrance := BossEntrance.new()
 	entrance.world = world
@@ -655,7 +655,7 @@ func on_enemy_noticed(enemy: Node) -> void:
 	# Held while a boss makes its entrance (PIX-341: Hud.hint).
 	world.hud.hint("dodge")
 	# Then the weapon's rhythm and the last-instant roll, a fight apart (PIX-693).
-	world.hud.hint_craft()
+	world.hud.hints.hint_craft()
 	# A named monster or a boss roars (PIX-158, PIX-210); anything else bumps.
 	if fights_like_boss(enemy):
 		Sound.play("boss_sighted")
@@ -906,14 +906,14 @@ func stood_down(enemy: Node) -> void:
 			GameState.mark_seen(String(said["seen"]))
 		on_enemy_died(foe)
 		GameState.spoils.slay_boss()
-		world.hud.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))
+		world.hud.cards.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))
 		world.messages.make_way()
 		Sound.play("stood_down")
 		# One that sleeps there from now on is its room's to draw (GlassHall).
 		if said.get("sleeps", false):
 			foe.queue_free()
 		else:
-			foe.lie_down()
+			foe.wounds.lie_down()
 	var lines: Array = said.get("lines", [])
 	if lines.is_empty():
 		heard.call("")
@@ -944,7 +944,7 @@ func boss_fell(boss: Node) -> void:
 		fallen = Text.t("%s is no more.") % boss.fighter["name"] if prize == "" else Text.t("%s leaves you %s!") % [boss.fighter["name"], Catalog.item_name(prize)]
 	else:
 		world.messages.log_lines([Text.t("Fafnyr will send it up with the morning's post.")], true)
-	world.hud.title_card(Text.t("Victory"), fallen)
+	world.hud.cards.title_card(Text.t("Victory"), fallen)
 	world.messages.make_way()
 	world.messages.log_lines([Text.t("Boss slayer: +%d%% damage for %d minutes.") % [roundi(Spoils.SLAYER_DAMAGE * 100), roundi(Spoils.SLAYER_SECONDS / 60.0)]], true)
 	Sound.stop_music()

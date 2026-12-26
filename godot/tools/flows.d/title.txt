@@ -1,0 +1,41 @@
+# The title and hero creation. How a flow is written: tools/flows.txt.
+
+# Hero creation's first night skipped with Tab while the name field has the keys (PIX-228).
+firstnight | create --keys tab | open=create_screen firstnight=skip | title story
+# Tom (2026-10-10): Options on the title did nothing; each screen the title opens is drawn over it.
+title-options | title --keys s,s,e | top=options_screen | screen title
+title-saves | title --keys s,e | top=saves_screen | screen title
+title-whatsnew | title --keys s,s,s,e | top=changelog_screen | screen title
+# PIX-427, PIX-428: Esc on a screen the title opened goes back to the title, no further.
+title-options-back | title --keys s,s,e,esc | open=title_screen top= | screen title
+title-saves-back | title --keys s,e,esc | open=title_screen top= | screen title
+title-whatsnew-back | title --keys s,s,s,e,esc | open=title_screen top= | screen title
+# PIX-392: a launch's entrance (the name struck, the menu last) settles
+# into the menu; a key while it plays skips it and does nothing else (the
+# first S doesn't move the choice, so S, E open the saves); Reduce motion
+# has none; the title fits the canvas while its planks slide in.
+title-entrance | title --title-at 9 | open=title_screen titlebeat=settled | title
+title-entrance-skip | title --title-at 1 --keys s,s,e | top=saves_screen titlebeat=settled | screen title
+title-entrance-still | title still --title-at 1 | open=title_screen titlebeat=settled | title
+fit-title-entrance | title --title-at 2.6 overflow --lang fr | open=title_screen overflow=0 titlebeat=menu | screen lang title
+# The title is a painting, no world behind it: it opens at the golden hour,
+# falls to dusk and to night with its lamps lit one by one; with Reduce
+# motion it stands still; for a hero whose story is over it is dawn.
+title-scene | title | open=title_screen paused=true mobs=0 titlescene=golden 0.00 lamps 0/\d+ | title
+title-night | title --title-clock 100 | open=title_screen titlescene=night 2.00 lamps [1-9]\d+/\d+ | title
+title-still | title still --title-clock 40 --wait 2 | open=title_screen titlescene=dusk 1.00 lamps [1-9]\d*/\d+ | title
+title-told | title told --title-clock 9 | open=title_screen titlescene=dawn 3.00 lamps [1-9]\d*/\d+ | title
+# New Game: the world is built for its opening, which is skipped into
+# creation; Esc there comes back to the title.
+title-newgame | title --keys e,wait,wait,wait,esc,wait | map=town open=title_screen top=create_screen | title story
+title-newgame-back | title --keys e,wait,wait,wait,esc,wait,esc,wait | map=town open=title_screen top= | title story
+fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen lang title
+# Its English twin (PIX-228): the first night's two words and the ribbon
+# laid out in the other words.
+fit-create-en | create overflow --lang en | open=create_screen overflow=0 | screen lang title
+# Hero creation without the looks (PIX-391): the paladin's longest skill
+# name in French keeps to the canvas; PgDn, past the name field, reads the
+# next skill.
+fit-create-paladin | create --role paladin overflow --lang fr | open=create_screen overflow=0 creation=paladin skill 1/3 | screen lang title
+create-skill | create --role rogue --keys pgdn,pgdn | open=create_screen creation=rogue skill 3/3 | title
+fit-whatsnew | title whatsnew overflow --lang fr | overflow=0 | screen lang title

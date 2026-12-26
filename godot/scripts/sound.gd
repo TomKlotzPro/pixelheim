@@ -252,8 +252,8 @@ func _ready() -> void:
 		# Streamed on the web too, where a player is a sample by default: a
 		# bundle's track was decoded whole on the main thread at its first
 		# play (the Deepwood's froze the crossing 135 ms), kept as PCM for
-		# good and looped from where it began, not its loopBegin (PIX-416
-		# review, perf.md). The desktop always streams.
+		# good and looped from where it began, not its loopBegin (PIX-416).
+		# The desktop always streams.
 		player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_paid = paid_takes(PAID)
 	var web := OS.has_feature("web")
@@ -1102,7 +1102,7 @@ func set_bed(name: String, hushed := false) -> void:
 ## The long loops made ready before they are first heard: played as a sample
 ## (the web), a take is decoded whole in the frame of its first play, about
 ## 0.25 ms a second of it there (the river's 43.5 s bed some 10 ms: a frame
-## of 21-25 ms on the walk, once a take a session; perf.md). At most `most`
+## of 21-25 ms on the walk, once a take a session). At most `most`
 ## of them (all by default: 110 ms the first time the takes are there, then
 ## nothing is left to do). How many it readied.
 func warm(most := -1) -> int:

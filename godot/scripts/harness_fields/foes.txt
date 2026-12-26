@@ -1,0 +1,18 @@
+# The report line's fields that foes.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+mobs | monsters standing (not dying)
+act | the named monsters standing in their second act, each as id:the move it added (PIX-624)
+boss | the bosses and named monsters standing on the map, each as id:what it does (alert, chase, cast, homeward, idle):its share of health, when there are any (PIX-288)
+fell | bosses fallen, when one fell (PIX-232)
+fled | monsters that ran from a hero far above them, when any did (PIX-251)
+foes | with rollaway: each wounded foe standing, its health of its whole and what it is doing, or none: 61/122 chase (PIX-493)
+fought | with fight kill: the fight's game seconds from the first swing until the foe (its pack) fell or stood down and the health its blows took from the hero (a level-up's heal giving none back), or until the hero fell, then fell: 12.4s -18 (PIX-410)
+meeting | with meeting: the named foes whose entrance this hero has seen, by id, `:on` after the one on the screen now
+nameplates | the named foes standing (a named monster, the week's legend, the one keeping the hero's gold) and how their words read, each as name:its level tag (- while it doesn't show):where its words stand - over (its head), under (its feet), left or right (of its figure: the hero stands where they would be over its head, and another foe under its feet, PIX-649) or faded: Duchess:Lv 6:left
+packs | on a wild map: the packs standing in the hero's region, :asleep by their fire (PIX-252)
+ring | while foes stand in the ring round the hero (Foes.ring_spot, PIX-377): how many, then onhero and how many of them it found no room for round the hero and sent onto their own place: 3, 3 onhero1 (PIX-682: the orcs waiting their turn at the Ash Fields' tent)
+rising | with fight kill pack: the wins rising over the world once the first of the pack fell, the rest still standing (PIX-343: at each kill, not held to the fight's end)
+stood | named foes that stood down rather than fell, when one did (PIX-255)
+tags | after a fight on this visit: the most foes' level tags shown at once while it was on (PIX-340: one a pack)
+tells | the marks foes' tricks show now (a loud one's arm, a reloading gunner's clock), each as its trick's state:where it reads - head (on its head), left or right (of its head: the hero stands on its head, PIX-667) or faded - then +tag when a level tag shown lies on it (PIX-666) and +hero when it lies on the hero's figure: reload:head
+tricks | the tricks foes showed on this visit, each counted by what it did: split, dart, snatch, pile, rose, fade, shell (PIX-489), charge, swoop, mend (PIX-617), rally, hushed (a loud one struck), burrow (PIX-644), volley (PIX-646)

@@ -65,7 +65,6 @@ static func see_through_material() -> ShaderMaterial:
 	return _see_through
 
 
-
 ## One of our own things' cloth in the wind, by its `sway` boxes: hung from the
 ## top of each (a third box and more go with the second), and seen through
 ## round a hero behind it - but for a garland's: a string and a few flags hide
@@ -87,11 +86,10 @@ static func sway_thing(item: CanvasItem, art: String, lit := false) -> void:
 
 static var _sways := {}
 
-## `sprite` moved by the world's wind as `look` says (SWAY_*; PIX-521,
-## shaders/sway.gdshader): its rows sheared in whole pixels from where it is
-## held, still with Reduce motion. One material a look. A reed bed is made
-## see-through first (`see_through`), which puts its origin on its foot. What
-## shines of a cloth at night moves with it (`lit`: the dark doesn't touch it).
+## `sprite` moved by the world's wind as `look` says (shaders/sway.gdshader's
+## uniforms, PIX-521): its rows sheared in whole pixels from where it is held,
+## still with Reduce motion. One material a look. What shines of a cloth at
+## night moves with it (`lit`: the dark doesn't touch it).
 static func sway(sprite: CanvasItem, look: Dictionary) -> void:
 	if not _sways.has(look):
 		var made := ShaderMaterial.new()
@@ -119,6 +117,14 @@ static func sways(node: Node) -> bool:
 ## lamp. Not for Shade's Puny World pieces, which carry their own.
 static func cast(view: MapView, foot: Vector2, wide: float, tall: float) -> void:
 	view.casters.append(Vector4(foot.x, foot.y, wide, tall))
+
+
+## A drawing's motes rise in its own space (One Reach): handed over at a line,
+## the drawing moves under them, and what was already in the air moves with it.
+## They never move otherwise, so they look the same.
+static func _still(motes: CPUParticles2D) -> CPUParticles2D:
+	motes.local_coords = true
+	return motes
 
 
 ## A box on `cell` (PIX-313's dressing): covering the middle of the bottom

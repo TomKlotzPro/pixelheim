@@ -484,7 +484,7 @@ func _run(step: Dictionary) -> void:
 			# all without it. The scene over, they all burn (_give_back).
 			if _placed:
 				_took["lamps"] = true
-				world.view.light_lamps(int(step.get("lit", world.view.lamps.size())), Vector2i(_cell(step.get("from", [0, 0]))))
+				LightsLayer.light_lamps(world.view, int(step.get("lit", world.view.lamps.size())), Vector2i(_cell(step.get("from", [0, 0]))))
 		"fade":
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
@@ -635,7 +635,7 @@ func _rest_world(resting: bool) -> void:
 
 
 ## The world set at a place for the scene (PIX-575): the `map` drawn with no
-## hero come to it (World.set_scene), at its `hour` ("21:30") of a
+## hero come to it (Arrival.set_scene), at its `hour` ("21:30") of a
 ## dry day (DRY_DAY), the camera at `camera` (a cell), at `zoom` (the game's own unless
 ## given). The first one takes the world as it stood, to give back at the
 ## end (`_give_back`): the hero out of sight, the camera the scene's, and
@@ -661,7 +661,7 @@ func _place(step: Dictionary) -> void:
 		camera.limit_right = 10000000
 		camera.limit_bottom = 10000000
 	if world.map.id != String(step["map"]):
-		world.set_scene(world.load_map(String(step["map"])))
+		world.arrival.set_scene(world.load_map(String(step["map"])))
 	# What a night or an ending set out in the place, set out again in the
 	# place drawn anew (`set`: the Night of Bells' lanterns, an ending's).
 	match String(step.get("set", "")):
@@ -735,7 +735,7 @@ func _give_back() -> void:
 		node.queue_free()
 	_tracks.clear()
 	if _took.has("lamps"):
-		world.view.light_lamps(world.view.lamps.size())
+		LightsLayer.light_lamps(world.view, world.view.lamps.size())
 	var camera := world.camera_rig.camera
 	camera.offset = Vector2.ZERO
 	camera.zoom = _took["zoom"]
@@ -760,7 +760,7 @@ func _give_back() -> void:
 	var home := String(_took["map"])
 	if GameState.staged():
 		if world.map.id != home:
-			world.set_scene(world.load_map(home))
+			world.arrival.set_scene(world.load_map(home))
 	else:
 		GameState.world.steps = _took["steps"]
 		if world.map.id != home:
@@ -887,7 +887,7 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(spec) * size)
 	sprite.material = Npc.rim_material()
-	body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, size, sprite.position.y))
+	body.add_child(EnemyDrawing.ground_shadow(sprite, size, sprite.position.y))
 	var shining := FigureArt.lit(spec)
 	if shining != null:
 		EnemyDrawing.shine_on(sprite, shining)
@@ -957,7 +957,7 @@ func _card(text: String, sub: String) -> void:
 	Sound.play("cutscene_card")
 	_card_until = maxf(_due, clock) + line_seconds(text + sub, 0.0)
 	# The HUD's title card, its title a size up.
-	var plate := Hud.card_plate(text, sub)
+	var plate := HudCards.card_plate(text, sub)
 	UiStyle.titled(plate.get_child(-1).get_child(0), true)
 	plate.resized.connect(func() -> void: plate.position = ((VIEW - plate.size) / 2.0).round())
 	# Gone with its stage, as the actors are.

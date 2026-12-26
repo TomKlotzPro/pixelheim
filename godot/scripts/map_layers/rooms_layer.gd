@@ -17,6 +17,8 @@ const BREW := Color(0.62, 1.0, 0.55)
 const HEARTHS := ["hearth", "hearth_home", "forge_hearth", "coal_bed"]
 const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE}
 const POT_REACH := 40.0
+## How far the day through a window lies on the floor (Lights.shaft).
+const SUN_REACH := 64.0
 ## A fire gone out (PIX-543): what glowed of it, dark as the mouth round it.
 const COLD := Color(0.13, 0.1, 0.17)
 ## The short shade a piece throws on the floor, down and to its right, as the
@@ -178,9 +180,16 @@ static func furnish(view: MapView) -> void:
 		_burn(view, root, piece, still)
 
 
+## Whether nobody tends this room's fires: the hall on the Night of Ash,
+## empty and its table bare. Out that night; the morning's hall is drawn anew,
+## and they burn.
+static func untended(view: MapView) -> bool:
+	return view.data.id == "town_hall" and GameState.progression.prologue != Prologue.DONE
+
+
 ## What shines of `piece`: a hearth's fire and a pot's by day too, candles and
 ## a window's glass by night, each with its light on the room; the day through
-## a window until then. In a room nobody tends (MapView.untended) every fire
+## a window until then. In a room nobody tends (untended) every fire
 ## is out, its mouth and its wicks cold; so is Morvax's forge, his iron run out.
 static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D) -> void:
 	var said := WorldArt.about(piece["family"], piece["name"])
@@ -189,7 +198,7 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 		return
 	var at: Vector2 = still.position if still != null else Vector2.ZERO
 	var corner := at - WorldArt.foot(piece["family"], piece["name"])
-	var out: bool = not window and (view.untended() or (view.data.id == "morvax_forge" and piece["name"] in HEARTHS))
+	var out: bool = not window and (untended(view) or (view.data.id == "morvax_forge" and piece["name"] in HEARTHS))
 	var always: bool = piece["name"] in HEARTHS or POTS.has(piece["name"])
 	var lit := _draw(root, piece, true)
 	lit.position = at
@@ -209,13 +218,13 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 	if window:
 		_let_the_day_in(view, root, piece, corner)
 	elif piece["name"] in HEARTHS:
-		view.add_hearth(root.position + corner + _point(said["flame"]))
+		LightsLayer.add_hearth(view, root.position + corner + _point(said["flame"]))
 		for candle: Array in said.get("candles", []):
-			view.add_candle(root.position + corner + _point(candle))
+			LightsLayer.add_candle(view, root.position + corner + _point(candle))
 	else:
 		for flame: String in ["flame", "flame2"]:
 			if said.has(flame):
-				view.add_candle(root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else MapView.CANDLE_REACH)
+				LightsLayer.add_candle(view, root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else LightsLayer.CANDLE_REACH)
 
 
 static func _point(at: Array) -> Vector2:
@@ -236,7 +245,7 @@ static func _let_the_day_in(view: MapView, root: Node2D, window: Dictionary, cor
 	glass.material = Lights.unshaded()
 	root.add_child(glass)
 	view.day_glows.append(glass)
-	var beam := Lights.daylight(root.position, MapView.SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
+	var beam := Lights.daylight(root.position, SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
 	view.props.add_child(beam)
 	view.beams.append(beam)
 

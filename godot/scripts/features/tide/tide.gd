@@ -309,7 +309,7 @@ func _catch(world: World, turning: bool) -> void:
 		if foe == null:
 			continue
 		if turning:
-			foe.ground_changed()
+			foe.route.ground_changed()
 		if not foe.dying and foe.is_physics_processing() and not _dry(foe, turning):
 			_wash_foe(foe)
 
@@ -335,14 +335,14 @@ func _wash_hero(world: World) -> void:
 	var hero := world.player
 	washed[0] += 1
 	Sound.play("fish_cast")
-	# As a step no blow can reach (player.gd's Shadowstep), never the last
+	# As a step no blow can reach (PlayerSkills's Shadowstep), never the last
 	# point of their health.
 	hero.stepping = true
 	_carry(hero).tween_callback(func() -> void: hero.stepping = false)
 	var cost := mini(_cost(int(GameState.hero.stats["maxHp"])), GameState.hero.hp - 1)
 	if cost > 0:
 		GameState.upkeep.hurt(cost)
-		hero.hp = GameState.hero.hp
+		hero.health.hp = GameState.hero.hp
 		world.fx.float_number(cost, hero.global_position + Player.OVER, Color(1, 0.35, 0.35), false, hero)
 	world.fx.float_text(Text.t("Washed ashore"), hero.global_position + Player.OVER - Vector2(0, 12), Color(0.75, 0.9, 1.0))
 
@@ -354,7 +354,7 @@ func _wash_foe(foe: Enemy) -> void:
 	_carry(foe).tween_callback(foe.set_physics_process.bind(true))
 	if foe.hunting:
 		washed[1] += 1
-		foe.chip(_cost(int(foe.fighter["maxHp"])), Color(0.75, 0.9, 1.0), "fish_cast")
+		foe.wounds.chip(_cost(int(foe.fighter["maxHp"])), Color(0.75, 0.9, 1.0), "fish_cast")
 
 
 ## `body` carried to its bank.

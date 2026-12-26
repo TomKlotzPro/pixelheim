@@ -177,7 +177,7 @@ func test_ivas_tent_leaves_her_room(tier: int = use_parameters(range(1, Town.MAX
 	for own: Vector2i in [cell, cell + Vector2i.RIGHT]:
 		assert_true(view.data.is_walkable(own) and not view.data.covered.has(own), "%s open for it" % own)
 		assert_false(view.data.covered.has(own + Vector2i.DOWN), "%s hidden by nothing" % own)
-	view.pitch_tent(cell)
+	CampsLayer.pitch_tent(view, cell)
 	for own: Vector2i in [cell, cell + Vector2i.RIGHT]:
 		assert_true(view.data.covered.has(own), "%s blocked" % own)
 		for job: Dictionary in Bells.all_jobs():

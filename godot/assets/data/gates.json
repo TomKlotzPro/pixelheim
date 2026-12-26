@@ -7,9 +7,7 @@
       "look": "rockfall",
       "cells": [[15, 62], [16, 62], [17, 62]],
       "mark": "Rockfall",
-      "opens": [
-        {"step": "tin", "line": "A rockfall has shut the cliff road to Saltmere. Bram's crew will clear it once Maren has letters to send."}
-      ]
+      "opens": [{"step": "tin", "line": "A rockfall has shut the cliff road to Saltmere. Bram's crew will clear it once Maren has letters to send."}]
     },
     {
       "id": "bridge",
@@ -38,9 +36,7 @@
       "look": "avalanche",
       "cells": [[67, 4], [68, 4], [69, 4], [67, 5], [68, 5], [69, 5]],
       "mark": "Avalanche",
-      "opens": [
-        {"step": "shield", "line": "An avalanche buries the Frostgate road. Ulla's wardens will dig it out once Greyhold's captain stands down."}
-      ]
+      "opens": [{"step": "shield", "line": "An avalanche buries the Frostgate road. Ulla's wardens will dig it out once Greyhold's captain stands down."}]
     }
   ]
 }

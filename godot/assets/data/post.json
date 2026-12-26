@@ -4,7 +4,11 @@
   "opened": "Word has reached Pixelheim: its courier delivers anything, even fifty years late. A post box goes up on the square, beside the bounty board.",
   "box": {"mapId": "town", "x": 44, "y": 21},
   "bag": 3,
-  "house": {"about": "PIX-325: the post house, a work on the town's board (town.json's works entry `work`): built, Wren's riders bring the post in at dawn and the box holds `bag` pieces a morning, and Pip's loft opens a thread of its own (the_loft).", "work": "post_house", "bag": 5},
+  "house": {
+    "about": "PIX-325: the post house, a work on the town's board (town.json's works entry `work`): built, Wren's riders bring the post in at dawn and the box holds `bag` pieces a morning, and Pip's loft opens a thread of its own (the_loft).",
+    "work": "post_house",
+    "bag": 5
+  },
   "seed": 320,
   "kinds": {
     "letter": {"sealed": "SEALED", "delivered": "DELIVERED"},
@@ -90,11 +94,38 @@
         "path": [[48, 41], [48, 33], [16, 33], [16, 62]],
         "forks": ["gate", "saltmere_fork"],
         "hub": [30, 14],
-        "station": {"work": "waystation_saltmere", "name": "The Saltmere Waystation", "hut": [19, 48], "lamp": [17, 48], "box": [17, 50], "bench": [21, 49], "arrival": [19, 49], "kind": "sea_glass", "find": [18, 49], "visit": [22, 49]},
+        "station": {
+          "work": "waystation_saltmere",
+          "name": "The Saltmere Waystation",
+          "hut": [19, 48],
+          "lamp": [17, 48],
+          "box": [17, 50],
+          "bench": [21, 49],
+          "arrival": [19, 49],
+          "kind": "sea_glass",
+          "find": [18, 49],
+          "visit": [22, 49]
+        },
         "grows": [
-          {"news": "Saltmere's lighthouse is mended, new stones on the point.", "line": "Brin says it's only a tower until it's lit. He says it every morning.", "pieces": [{"art": "barrel", "cell": [36, 23]}, {"art": "crate", "cell": [37, 23]}, {"art": "lighthouse_dark", "cell": [35, 29]}]},
-          {"news": "Sea glass in the lantern of Saltmere's lighthouse.", "line": "Every pane picked off the beach by Pip, who wants it known.", "pieces": [{"art": "fish_rack", "cell": [38, 23]}, {"art": "fish_rack", "cell": [46, 21]}, {"art": "lighthouse_mended", "cell": [35, 29]}]},
-          {"news": "Saltmere's lighthouse is lit again.", "line": "Every boat in the bay saw it. So did Bram, from Pixelheim, he says.", "pieces": [{"art": "lamp_post", "cell": [30, 22], "lit": true}, {"art": "lamp_post", "cell": [42, 21], "lit": true}, {"art": "lighthouse_lit", "cell": [35, 29], "lit": true}]}
+          {
+            "news": "Saltmere's lighthouse is mended, new stones on the point.",
+            "line": "Brin says it's only a tower until it's lit. He says it every morning.",
+            "pieces": [{"art": "barrel", "cell": [36, 23]}, {"art": "crate", "cell": [37, 23]}, {"art": "lighthouse_dark", "cell": [35, 29]}]
+          },
+          {
+            "news": "Sea glass in the lantern of Saltmere's lighthouse.",
+            "line": "Every pane picked off the beach by Pip, who wants it known.",
+            "pieces": [{"art": "fish_rack", "cell": [38, 23]}, {"art": "fish_rack", "cell": [46, 21]}, {"art": "lighthouse_mended", "cell": [35, 29]}]
+          },
+          {
+            "news": "Saltmere's lighthouse is lit again.",
+            "line": "Every boat in the bay saw it. So did Bram, from Pixelheim, he says.",
+            "pieces": [
+              {"art": "lamp_post", "cell": [30, 22], "lit": true},
+              {"art": "lamp_post", "cell": [42, 21], "lit": true},
+              {"art": "lighthouse_lit", "cell": [35, 29], "lit": true}
+            ]
+          }
         ]
       },
       {
@@ -102,11 +133,33 @@
         "path": [[48, 41], [48, 20], [1, 20]],
         "forks": ["gate", "river_fork"],
         "hub": [35, 20],
-        "station": {"work": "waystation_blackiron", "name": "The Blackiron Waystation", "hut": [24, 18], "lamp": [23, 19], "box": [28, 19], "bench": [26, 19], "arrival": [24, 19], "find": [22, 19], "visit": [27, 19]},
+        "station": {
+          "work": "waystation_blackiron",
+          "name": "The Blackiron Waystation",
+          "hut": [24, 18],
+          "lamp": [23, 19],
+          "box": [28, 19],
+          "bench": [26, 19],
+          "arrival": [24, 19],
+          "find": [22, 19],
+          "visit": [27, 19]
+        },
         "grows": [
-          {"news": "Crates come down the road to the miners' camp at Blackiron.", "line": "Garrick counts them twice. The post brought more than letters.", "pieces": [{"art": "ore_cart", "cell": [43, 23]}, {"art": "barrel", "cell": [37, 22]}, {"art": "crate", "cell": [41, 22]}]},
-          {"news": "A trestle at the miners' camp, ore laid out on it.", "line": "Brann calls it a shop. Dagny calls it a table.", "pieces": [{"art": "ore_heap", "cell": [45, 23]}, {"art": "bench_ore", "cell": [38, 22]}]},
-          {"news": "A stall at the miners' camp, under an awning of its own.", "line": "Ore, ingots and coal for whoever walks in, lit till the last shift comes up.", "pieces": [{"art": "lamp_post", "cell": [40, 19], "lit": true}, {"art": "stall_ore", "cell": [38, 22], "lit": true}]}
+          {
+            "news": "Crates come down the road to the miners' camp at Blackiron.",
+            "line": "Garrick counts them twice. The post brought more than letters.",
+            "pieces": [{"art": "ore_cart", "cell": [43, 23]}, {"art": "barrel", "cell": [37, 22]}, {"art": "crate", "cell": [41, 22]}]
+          },
+          {
+            "news": "A trestle at the miners' camp, ore laid out on it.",
+            "line": "Brann calls it a shop. Dagny calls it a table.",
+            "pieces": [{"art": "ore_heap", "cell": [45, 23]}, {"art": "bench_ore", "cell": [38, 22]}]
+          },
+          {
+            "news": "A stall at the miners' camp, under an awning of its own.",
+            "line": "Ore, ingots and coal for whoever walks in, lit till the last shift comes up.",
+            "pieces": [{"art": "lamp_post", "cell": [40, 19], "lit": true}, {"art": "stall_ore", "cell": [38, 22], "lit": true}]
+          }
         ]
       },
       {
@@ -114,11 +167,33 @@
         "path": [[48, 41], [48, 15], [94, 15]],
         "forks": ["gate", "river_fork", "greyhold_fork"],
         "hub": [12, 27],
-        "station": {"work": "waystation_greyhold", "name": "The Greyhold Waystation", "hut": [65, 13], "lamp": [64, 14], "box": [69, 14], "bench": [67, 14], "arrival": [65, 14], "find": [63, 14], "visit": [68, 14]},
+        "station": {
+          "work": "waystation_greyhold",
+          "name": "The Greyhold Waystation",
+          "hut": [65, 13],
+          "lamp": [64, 14],
+          "box": [69, 14],
+          "bench": [67, 14],
+          "arrival": [65, 14],
+          "find": [63, 14],
+          "visit": [68, 14]
+        },
         "grows": [
-          {"news": "Mabel's tent is pitched at Greyhold.", "line": "\"An army marches on its stomach. Mine marches on my tent.\"", "pieces": [{"art": "mabel", "cell": [15, 27]}]},
-          {"news": "A stall beside Mabel's tent at Greyhold.", "line": "Fenwick has put himself in charge of the awning.", "pieces": [{"art": "stall_bread", "cell": [18, 27]}]},
-          {"news": "Mabel's tent is a market now.", "line": "A tent, two stalls and Mabel calling the prices. Greyhold calls it the Sutler's Row.", "pieces": [{"art": "stall_greens", "cell": [21, 27]}]}
+          {
+            "news": "Mabel's tent is pitched at Greyhold.",
+            "line": "\"An army marches on its stomach. Mine marches on my tent.\"",
+            "pieces": [{"art": "mabel", "cell": [15, 27]}]
+          },
+          {
+            "news": "A stall beside Mabel's tent at Greyhold.",
+            "line": "Fenwick has put himself in charge of the awning.",
+            "pieces": [{"art": "stall_bread", "cell": [18, 27]}]
+          },
+          {
+            "news": "Mabel's tent is a market now.",
+            "line": "A tent, two stalls and Mabel calling the prices. Greyhold calls it the Sutler's Row.",
+            "pieces": [{"art": "stall_greens", "cell": [21, 27]}]
+          }
         ]
       },
       {
@@ -127,11 +202,34 @@
         "forks": ["gate", "river_fork", "greyhold_fork", "mountain_fork"],
         "hub": [33, 40],
         "stationAt": 5,
-        "station": {"work": "waystation_frostgate", "name": "The Frostgate Waystation", "hut": [57, 8], "lamp": [56, 9], "box": [61, 9], "bench": [59, 9], "arrival": [57, 9], "kind": "frost_lily", "find": [55, 9], "visit": [60, 9]},
+        "station": {
+          "work": "waystation_frostgate",
+          "name": "The Frostgate Waystation",
+          "hut": [57, 8],
+          "lamp": [56, 9],
+          "box": [61, 9],
+          "bench": [59, 9],
+          "arrival": [57, 9],
+          "kind": "frost_lily",
+          "find": [55, 9],
+          "visit": [60, 9]
+        },
         "grows": [
-          {"news": "Timber for a lodge at Gunnar's camp on the Frostgate.", "line": "Gunnar says the horses chose the spot.", "pieces": [{"art": "woodpile_snow", "cell": [32, 39]}, {"art": "lodge_down", "cell": [37, 38]}]},
-          {"news": "The lodge's walls are up at Gunnar's camp.", "line": "Logs from the pass, and snow on the roof by nightfall.", "pieces": [{"art": "sledge", "cell": [33, 41]}, {"art": "lodge_half", "cell": [37, 38]}]},
-          {"news": "Gunnar's lodge is open, a fire in it.", "line": "Linnea swears the stew is hers. Gunnar swears a lot.", "pieces": [{"art": "lamp_post", "cell": [34, 39], "lit": true}, {"art": "lodge_up", "cell": [37, 38], "lit": true}]}
+          {
+            "news": "Timber for a lodge at Gunnar's camp on the Frostgate.",
+            "line": "Gunnar says the horses chose the spot.",
+            "pieces": [{"art": "woodpile_snow", "cell": [32, 39]}, {"art": "lodge_down", "cell": [37, 38]}]
+          },
+          {
+            "news": "The lodge's walls are up at Gunnar's camp.",
+            "line": "Logs from the pass, and snow on the roof by nightfall.",
+            "pieces": [{"art": "sledge", "cell": [33, 41]}, {"art": "lodge_half", "cell": [37, 38]}]
+          },
+          {
+            "news": "Gunnar's lodge is open, a fire in it.",
+            "line": "Linnea swears the stew is hers. Gunnar swears a lot.",
+            "pieces": [{"art": "lamp_post", "cell": [34, 39], "lit": true}, {"art": "lodge_up", "cell": [37, 38], "lit": true}]
+          }
         ]
       },
       {
@@ -141,18 +239,8 @@
         "signsAt": 2,
         "lamp": {"work": "lamp_mirefen", "at": [5, 34], "kind": "grave_moss", "find": [6, 35], "visit": [4, 35]}
       },
-      {
-        "place": "deepwood",
-        "path": [[48, 41], [48, 33], [94, 33]],
-        "forks": ["gate"],
-        "signsAt": 2
-      },
-      {
-        "place": "morvax_forge",
-        "path": [[48, 41], [48, 7]],
-        "forks": ["gate", "river_fork", "greyhold_fork", "mountain_fork"],
-        "signsAt": 2
-      }
+      {"place": "deepwood", "path": [[48, 41], [48, 33], [94, 33]], "forks": ["gate"], "signsAt": 2},
+      {"place": "morvax_forge", "path": [[48, 41], [48, 7]], "forks": ["gate", "river_fork", "greyhold_fork", "mountain_fork"], "signsAt": 2}
     ]
   },
   "threads": [
@@ -184,10 +272,7 @@
           "addressed": "Reply for Bram",
           "note": "From Ola, in Saltmere. It smells of the harbour.",
           "words": ["Dear Bram. Best cheese in Saltmere. Only cheese in Saltmere. The gulls got the rind. Send another, and a lid. - Ola"],
-          "said": [
-            "A lid! Why didn't I think of a lid?",
-            "The club has its first member, courier. Two, with me. Three, if you count the gulls."
-          ]
+          "said": ["A lid! Why didn't I think of a lid?", "The club has its first member, courier. Two, with me. Three, if you count the gulls."]
         },
         {
           "id": "club_garrick",
@@ -198,10 +283,7 @@
           "addressed": "Parcel for Foreman Garrick",
           "note": "A wheel of cheese, with a lid on it this time.",
           "words": ["Bram's Cheese Club, wheel number two. Members get a wheel a week. Membership is free. You're a member now. No refunds."],
-          "said": [
-            "We didn't join anything. ...Is that smoked?",
-            "Lads! Down tools! Cheese!"
-          ]
+          "said": ["We didn't join anything. ...Is that smoked?", "Lads! Down tools! Cheese!"]
         },
         {
           "id": "club_mabel",
@@ -227,11 +309,10 @@
           "gift": "cheese_wheel",
           "addressed": "The garrison's reply for Bram",
           "note": "Signed by Mabel and eleven soldiers. Two of them signed with a cross.",
-          "words": ["Dear Mister Bram. The garrison thanks the Cheese Club. Nobody threw it at anyone. The lads want to know: does the club have a song? - Mabel, and the lads"],
-          "said": [
-            "A song. The club needs a song.",
-            "Give me a week. Give me two. Here, courier, for your trouble: a wheel of your own. You're a member."
-          ]
+          "words": [
+            "Dear Mister Bram. The garrison thanks the Cheese Club. Nobody threw it at anyone. The lads want to know: does the club have a song? - Mabel, and the lads"
+          ],
+          "said": ["A song. The club needs a song.", "Give me a week. Give me two. Here, courier, for your trouble: a wheel of your own. You're a member."]
         },
         {
           "id": "club_morvax",
@@ -262,11 +343,10 @@
           "tip": 5,
           "addressed": "Letter for Old Wenna",
           "note": "From Sela, at the inn. It smells of onions.",
-          "words": ["Mistress Wenna. A question from the inn's kitchen: how much salt goes in Tam's stew? I'd like to get it right before you taste it. - Sela"],
-          "said": [
-            "How much salt? Tell her: until the spoon stands up on its own.",
-            "Tam salted it like the sea. That's how you know it's from Saltmere."
-          ]
+          "words": [
+            "Mistress Wenna. A question from the inn's kitchen: how much salt goes in Tam's stew? I'd like to get it right before you taste it. - Sela"
+          ],
+          "said": ["How much salt? Tell her: until the spoon stands up on its own.", "Tam salted it like the sea. That's how you know it's from Saltmere."]
         },
         {
           "id": "canary_bite",
@@ -276,11 +356,10 @@
           "tip": 8,
           "addressed": "Letter for Old Pell",
           "note": "From Wenna. Tam's sister's hand, firm and round.",
-          "words": ["To Old Pell, who had the canary. Maren's courier says you're still alive, and so is the bird. Tam wrote me once that she bit Morvax. Is it true? - Wenna, Tam's sister"],
-          "said": [
-            "(He reads it twice.) Tam's sister. Tam's sister!",
-            "Wait there, courier. This wants an answer, and the canary wants a say."
-          ]
+          "words": [
+            "To Old Pell, who had the canary. Maren's courier says you're still alive, and so is the bird. Tam wrote me once that she bit Morvax. Is it true? - Wenna, Tam's sister"
+          ],
+          "said": ["(He reads it twice.) Tam's sister. Tam's sister!", "Wait there, courier. This wants an answer, and the canary wants a say."]
         },
         {
           "id": "canary_bite_reply",
@@ -291,10 +370,10 @@
           "tip": 4,
           "addressed": "Reply for Old Wenna",
           "note": "From Pell. Smudged with coal, with a small peck through one corner.",
-          "words": ["Mistress Wenna. She bit Morvax twice, and Maren once, by mistake. That was this one's great-great-grandmother. This one bites too. It runs in the family. - Pell"],
-          "said": [
-            "\"It runs in the family.\" Ha! So does salt, in mine."
-          ]
+          "words": [
+            "Mistress Wenna. She bit Morvax twice, and Maren once, by mistake. That was this one's great-great-grandmother. This one bites too. It runs in the family. - Pell"
+          ],
+          "said": ["\"It runs in the family.\" Ha! So does salt, in mine."]
         },
         {
           "id": "canary_song",
@@ -302,17 +381,11 @@
           "from": "wenna",
           "to": "pell",
           "tip": 3,
-          "when": [
-            {"kind": "settler", "settlerId": "saltmere_wenna"},
-            {"kind": "settler", "settlerId": "mines_pell"}
-          ],
+          "when": [{"kind": "settler", "settlerId": "saltmere_wenna"}, {"kind": "settler", "settlerId": "mines_pell"}],
           "addressed": "Note for Old Pell",
           "note": "From the inn, next door. Written in a hurry.",
           "words": ["Mister Pell. Your canary sang all night under my window. Every song she knows, twice. - W."],
-          "said": [
-            "That's her welcome song. She likes Wenna.",
-            "Gods help her. Hold on, courier. The canary has something to add."
-          ]
+          "said": ["That's her welcome song. She likes Wenna.", "Gods help her. Hold on, courier. The canary has something to add."]
         },
         {
           "id": "canary_song_reply",
@@ -324,10 +397,7 @@
           "addressed": "Reply for Old Wenna",
           "note": "From Pell, over the forge. A yellow feather is tucked in the fold.",
           "words": ["Mistress Wenna. The canary finds your stew too salty. The canary has never been wrong. - P."],
-          "said": [
-            "Too salty. TOO SALTY.",
-            "Tam salted it like that for forty years and nobody died. Well. Not of the stew."
-          ]
+          "said": ["Too salty. TOO SALTY.", "Tam salted it like that for forty years and nobody died. Well. Not of the stew."]
         },
         {
           "id": "canary_supper",
@@ -338,10 +408,7 @@
           "addressed": "Invitation for Old Pell",
           "note": "From Wenna. Folded twice, very neatly.",
           "words": ["Mister Pell. A pot with no salt in it at all, tonight at six. Bring the bird. She can say it to my face. - W."],
-          "said": [
-            "Supper. With Tam's sister.",
-            "...I'll wear the good coat. The canary will wear what she always wears: an opinion."
-          ]
+          "said": ["Supper. With Tam's sister.", "...I'll wear the good coat. The canary will wear what she always wears: an opinion."]
         }
       ]
     },
@@ -357,11 +424,10 @@
           "tip": 4,
           "addressed": "Letter for Old Wenna",
           "note": "From Pip. There's a fish drawn on the envelope. Or a boot.",
-          "words": ["Dear Old Wenna. You come from the sea, so you know about fish. Does a dragon like fish? I am asking for a friend. The friend is a dragon. From Pip."],
-          "said": [
-            "A dragon. Of course it is.",
-            "Well, a question deserves an answer. Take this back to the child."
-          ]
+          "words": [
+            "Dear Old Wenna. You come from the sea, so you know about fish. Does a dragon like fish? I am asking for a friend. The friend is a dragon. From Pip."
+          ],
+          "said": ["A dragon. Of course it is.", "Well, a question deserves an answer. Take this back to the child."]
         },
         {
           "id": "dragon_fish_reply",
@@ -373,10 +439,7 @@
           "addressed": "Reply for Pip",
           "note": "From Old Wenna. It smells of the sea, and a little of stew.",
           "words": ["Hello, Pip. Everything likes fish, except other fish. Ask your cat. - Old Wenna"],
-          "said": [
-            "\"Ask your cat.\" I did. The cat said yes.",
-            "The cat says yes to everybody's fish. That's not science."
-          ]
+          "said": ["\"Ask your cat.\" I did. The cat said yes.", "The cat says yes to everybody's fish. That's not science."]
         },
         {
           "id": "dragon_letter",
@@ -403,10 +466,7 @@
           "addressed": "Reply for Pip, from the dragon",
           "note": "Scorched round the edges. Still warm.",
           "words": ["Small human. Fish: acceptable. Cat: suspicious. Do not send the cat. - F."],
-          "said": [
-            "He wrote back! It's all burnt at the edges!",
-            "\"Do not send the cat.\" ...I wasn't going to send the cat. Was I going to send the cat?"
-          ]
+          "said": ["He wrote back! It's all burnt at the edges!", "\"Do not send the cat.\" ...I wasn't going to send the cat. Was I going to send the cat?"]
         },
         {
           "id": "dragon_cat",
@@ -417,10 +477,7 @@
           "addressed": "Letter for Mister Dragon, care of Hilda's chimney",
           "note": "From Pip. There are paw prints on it.",
           "words": ["Dear Mister Dragon. I did not send the cat. The cat went by itself. Sorry. From Pip."],
-          "said": [
-            "So that's what's been on my chimney all morning.",
-            "(Another rumble on the roof, a long one. A letter flutters down, smoking a little.)"
-          ]
+          "said": ["So that's what's been on my chimney all morning.", "(Another rumble on the roof, a long one. A letter flutters down, smoking a little.)"]
         },
         {
           "id": "dragon_cat_reply",
@@ -432,9 +489,7 @@
           "addressed": "Reply for Pip, from the dragon",
           "note": "Scorched round the edges. A cat's hair is stuck in the wax.",
           "words": ["Small human. The cat sleeps on my tail. It is warm. I have decided to allow it. Do not tell the cat. - F."],
-          "said": [
-            "I won't tell. ...The cat knows."
-          ]
+          "said": ["I won't tell. ...The cat knows."]
         }
       ]
     },
@@ -465,11 +520,10 @@
           "tip": 3,
           "addressed": "Reply for Elder Maren",
           "note": "From Old Wenna. It smells of the sea.",
-          "words": ["Maren. The weather here is wet. It has been wet for fifty years. Tam would have made a joke about it. I can't think of one either. - Wenna"],
-          "said": [
-            "No joke. Tam always had one.",
-            "...I'll find one. I'll find one of his."
-          ]
+          "words": [
+            "Maren. The weather here is wet. It has been wet for fifty years. Tam would have made a joke about it. I can't think of one either. - Wenna"
+          ],
+          "said": ["No joke. Tam always had one.", "...I'll find one. I'll find one of his."]
         },
         {
           "id": "else_joke",
@@ -494,11 +548,10 @@
           "tip": 3,
           "addressed": "Reply for Elder Maren",
           "note": "From Old Wenna. There's a tear stain on it, or a splash of stew.",
-          "words": ["Maren. Another of his: \"Why did the cheese climb the mountain? Because Maren said not to.\" He wrote me that one. It isn't funny. I laughed for a week. - W."],
-          "said": [
-            "(Her shoulders shake.) It isn't funny at all.",
-            "It was his joke about me. He had a hundred of them."
-          ]
+          "words": [
+            "Maren. Another of his: \"Why did the cheese climb the mountain? Because Maren said not to.\" He wrote me that one. It isn't funny. I laughed for a week. - W."
+          ],
+          "said": ["(Her shoulders shake.) It isn't funny at all.", "It was his joke about me. He had a hundred of them."]
         },
         {
           "id": "else_salt",
@@ -510,10 +563,7 @@
           "addressed": "Note for Old Wenna",
           "note": "From Elder Maren, across the square.",
           "words": ["Wenna. Now you're across the square, I've nothing left to write. Come and argue about salt instead. - M."],
-          "said": [
-            "Across the square, and she still writes.",
-            "Tell her I'll argue about salt any day she likes. I'm right about salt."
-          ]
+          "said": ["Across the square, and she still writes.", "Tell her I'll argue about salt any day she likes. I'm right about salt."]
         }
       ]
     },
@@ -530,10 +580,7 @@
           "addressed": "Letter for Merchant Odo",
           "note": "From Saltmere. Sealed with tar, and someone has tried to scrape a skull off the wax.",
           "words": ["Merchant. I have forty barrels of something. You have a shop. Let's talk. - A friend"],
-          "said": [
-            "Forty barrels of WHAT?",
-            "Wait there, courier. An honest merchant asks his questions in writing."
-          ]
+          "said": ["Forty barrels of WHAT?", "Wait there, courier. An honest merchant asks his questions in writing."]
         },
         {
           "id": "rope_ask_reply",
@@ -545,10 +592,7 @@
           "addressed": "Reply for Rook",
           "note": "From Merchant Odo. The question is underlined twice.",
           "words": ["Dear Friend. Forty barrels of what? - Odo, merchant (honest)"],
-          "said": [
-            "\"Of what?\" Ha! He's interested.",
-            "Never answer the first question, courier. Make them ask two."
-          ]
+          "said": ["\"Of what?\" Ha! He's interested.", "Never answer the first question, courier. Make them ask two."]
         },
         {
           "id": "rope_wet",
@@ -559,10 +603,7 @@
           "addressed": "Letter for Merchant Odo",
           "note": "From Saltmere again. The tar is still a little sticky.",
           "words": ["Merchant. Rope. Very good rope, a little wet. It fell off a boat. - Your friend in Saltmere"],
-          "said": [
-            "It FELL off a boat.",
-            "...Rope's the thing this year, with all this building. Wait there."
-          ]
+          "said": ["It FELL off a boat.", "...Rope's the thing this year, with all this building. Wait there."]
         },
         {
           "id": "rope_wet_reply",
@@ -574,10 +615,7 @@
           "addressed": "Reply for Rook",
           "note": "From Merchant Odo. Neatly written, with prices.",
           "words": ["Friend. Rope does not fall off boats. Rope is what keeps things ON boats. Ten coils. Dry ones. - Odo"],
-          "said": [
-            "Dry! He wants them dry.",
-            "MARTA! Have we got any dry rope?"
-          ]
+          "said": ["Dry! He wants them dry.", "MARTA! Have we got any dry rope?"]
         },
         {
           "id": "rope_coils",
@@ -588,10 +626,7 @@
           "addressed": "Parcel for Merchant Odo",
           "note": "Ten coils of rope, mostly dry, and a small cask nobody ordered.",
           "words": ["Merchant. Ten coils, dry-ish. The cask is a present. Don't open it near a candle. Pleasure doing honest business. - Rook"],
-          "said": [
-            "(He sniffs the cask, and his eyes water.) Smugglers' rum.",
-            "...Top shelf. For emergencies. Very small emergencies."
-          ]
+          "said": ["(He sniffs the cask, and his eyes water.) Smugglers' rum.", "...Top shelf. For emergencies. Very small emergencies."]
         }
       ]
     },
@@ -608,10 +643,7 @@
           "addressed": "Letter for Mayor Aldric",
           "note": "From Mirelle the Banker. The envelope is very crisp.",
           "words": ["Mayor Aldric. A gentle reminder: interest. - Mirelle"],
-          "said": [
-            "Interest? We don't owe her anything.",
-            "(He checks the ledger. Twice.) We don't. She means we could be earning it. ...Hm."
-          ]
+          "said": ["Interest? We don't owe her anything.", "(He checks the ledger. Twice.) We don't. She means we could be earning it. ...Hm."]
         },
         {
           "id": "interest_rook",
@@ -621,11 +653,10 @@
           "tip": 5,
           "addressed": "Letter for Rook",
           "note": "From Mirelle the Banker. Crisp, and a little perfumed.",
-          "words": ["Master Rook. Gold in a cave earns nothing. Gold in my vault earns interest. No questions asked. Some questions asked. A gentle reminder: interest. - M."],
-          "said": [
-            "\"No questions. Some questions.\" Make up your mind, banker.",
-            "I like her. Don't tell her I like her."
-          ]
+          "words": [
+            "Master Rook. Gold in a cave earns nothing. Gold in my vault earns interest. No questions asked. Some questions asked. A gentle reminder: interest. - M."
+          ],
+          "said": ["\"No questions. Some questions.\" Make up your mind, banker.", "I like her. Don't tell her I like her."]
         },
         {
           "id": "interest_odo",
@@ -636,10 +667,7 @@
           "addressed": "Letter for Merchant Odo",
           "note": "From Mirelle the Banker. Crisp, and underlined in red.",
           "words": ["Merchant Odo. Your strongbox is under the counter, behind the third barrel. Everyone knows. A gentle reminder: interest. - M."],
-          "said": [
-            "Everyone KNOWS?",
-            "(He moves the strongbox. Then he moves it back.)"
-          ]
+          "said": ["Everyone KNOWS?", "(He moves the strongbox. Then he moves it back.)"]
         },
         {
           "id": "interest_brann",
@@ -650,10 +678,7 @@
           "addressed": "Letter for Quartermaster Brann",
           "note": "From Mirelle the Banker. Not a crease on it.",
           "words": ["Quartermaster. You pay in iron. Iron rusts. Gold grows. A gentle reminder: interest. - M."],
-          "said": [
-            "The mine pays in iron. I sell in iron. I'll save in iron.",
-            "...Does iron earn interest? Ask her that. No, don't."
-          ]
+          "said": ["The mine pays in iron. I sell in iron. I'll save in iron.", "...Does iron earn interest? Ask her that. No, don't."]
         },
         {
           "id": "interest_gunnar",
@@ -664,10 +689,7 @@
           "addressed": "Letter for Gunnar",
           "note": "From Mirelle the Banker. Crisp, even up here.",
           "words": ["Master Gunnar. Three wagons up, one wagon down. Have you thought about insurance? A gentle reminder: interest. - M."],
-          "said": [
-            "Insurance. Against yetis.",
-            "...How much? Wait. I'll ask her myself."
-          ]
+          "said": ["Insurance. Against yetis.", "...How much? Wait. I'll ask her myself."]
         },
         {
           "id": "interest_gunnar_reply",
@@ -680,10 +702,7 @@
           "addressed": "Reply for Mirelle the Banker",
           "note": "From Gunnar's caravan. It smells of wet fur.",
           "words": ["Banker. Insure me a wagon against yetis, wolves, avalanches and Bergit stopping dead. If you dare. - Gunnar"],
-          "said": [
-            "Yetis, wolves, avalanches and Bergit. I dare.",
-            "Here, courier: interest, on all that walking. My bank pays its couriers."
-          ]
+          "said": ["Yetis, wolves, avalanches and Bergit. I dare.", "Here, courier: interest, on all that walking. My bank pays its couriers."]
         }
       ]
     },
@@ -715,10 +734,7 @@
           "addressed": "Parcel for Alchemist Vex",
           "note": "A jar of seawater, corked, labelled in Marta's hand.",
           "words": ["Alchemist. One jar, the saltiest. It's the same as the rest, but I picked the wave myself. Two coppers. - Marta"],
-          "said": [
-            "(She tastes it.) Oh, that IS the saltiest.",
-            "Marta has a gift. Don't tell her."
-          ]
+          "said": ["(She tastes it.) Oh, that IS the saltiest.", "Marta has a gift. Don't tell her."]
         },
         {
           "id": "reagents_reeds",
@@ -729,10 +745,7 @@
           "addressed": "Letter for Iva the Healer",
           "note": "From Alchemist Vex. A pressed reed is stuck inside.",
           "words": ["Healer. They say the fen grows reeds as thick as your arm. I pay full price. - Vex"],
-          "said": [
-            "Full price! For reeds!",
-            "I bind wounds with them, and she brews them. We should talk. Hold on."
-          ]
+          "said": ["Full price! For reeds!", "I bind wounds with them, and she brews them. We should talk. Hold on."]
         },
         {
           "id": "reagents_reeds_reply",
@@ -744,10 +757,7 @@
           "addressed": "Reply for Alchemist Vex",
           "note": "From Iva the Healer. It smells of the fen, and of mint.",
           "words": ["Alchemist. Reeds, yes, as many as the fen will spare. In return: what do you put in a fever draught? Mine taste of boots. - Iva"],
-          "said": [
-            "Boots! Ha. Everyone's tastes of boots.",
-            "Honey. Tell her honey. Don't tell anyone else."
-          ]
+          "said": ["Boots! Ha. Everyone's tastes of boots.", "Honey. Tell her honey. Don't tell anyone else."]
         },
         {
           "id": "reagents_lilies",
@@ -758,10 +768,7 @@
           "addressed": "Letter for Linnea",
           "note": "From Alchemist Vex. Written small, to fit a lot of questions.",
           "words": ["Herbalist. Your frost lilies keep a spell cold. Mine wilt before they reach the gate. How? Why? What am I doing wrong? - Vex"],
-          "said": [
-            "Snow. You keep them in snow. Up here that's the answer to everything.",
-            "Wait there. She'll want it written down properly."
-          ]
+          "said": ["Snow. You keep them in snow. Up here that's the answer to everything.", "Wait there. She'll want it written down properly."]
         },
         {
           "id": "reagents_lilies_reply",
@@ -774,7 +781,9 @@
           "recipe": "craft_frost_mitts",
           "addressed": "Reply for Alchemist Vex",
           "note": "From Linnea. A pressed lily, still cold, and a recipe.",
-          "words": ["Alchemist. Snow, mostly. And mittens: a yeti fur and a frost lily, worked at a cauldron. Warm hands don't crush petals. Recipe enclosed. - Linnea"],
+          "words": [
+            "Alchemist. Snow, mostly. And mittens: a yeti fur and a frost lily, worked at a cauldron. Warm hands don't crush petals. Recipe enclosed. - Linnea"
+          ],
           "said": [
             "Mittens. She's sent me a mitten recipe.",
             "...They're very good mittens. Here, courier: copy it into your book, and take the lily. Your hands are colder than mine."
@@ -795,10 +804,7 @@
           "addressed": "Letter for Smith Hilda",
           "note": "From Wren the Stablemaster. There's straw in the fold.",
           "words": ["Smith. Eight horseshoes, please. On account. - Wren"],
-          "said": [
-            "On account. Everybody wants on account.",
-            "Eight shoes for two horses. Tell her I'll take apples. Wait there."
-          ]
+          "said": ["On account. Everybody wants on account.", "Eight shoes for two horses. Tell her I'll take apples. Wait there."]
         },
         {
           "id": "shoes_ask_reply",
@@ -810,10 +816,7 @@
           "addressed": "Reply for Wren the Stablemaster",
           "note": "From Smith Hilda. Short and sooty.",
           "words": ["Wren. Eight shoes for eight apples. An apple a shoe. The horses can pay. - Hilda"],
-          "said": [
-            "Apples! She'll take apples.",
-            "The horses will be thrilled. I'm thrilled. Odo won't be: I still owe him for the last lot."
-          ]
+          "said": ["Apples! She'll take apples.", "The horses will be thrilled. I'm thrilled. Odo won't be: I still owe him for the last lot."]
         },
         {
           "id": "shoes_snow",
@@ -824,10 +827,7 @@
           "addressed": "Letter for Wren the Stablemaster",
           "note": "From Gunnar's caravan, up on the Frostgate. Frost on the seal.",
           "words": ["To the stablemaster. I need a horse that likes snow. - Gunnar"],
-          "said": [
-            "A horse that likes snow.",
-            "(She laughs until she has to sit down on a bucket.) Wait. I'll answer him properly."
-          ]
+          "said": ["A horse that likes snow.", "(She laughs until she has to sit down on a bucket.) Wait. I'll answer him properly."]
         },
         {
           "id": "shoes_snow_reply",
@@ -839,10 +839,7 @@
           "addressed": "Reply for Gunnar",
           "note": "From Wren the Stablemaster. It smells of hay and apples.",
           "words": ["Gunnar. There's no horse that likes snow. There are horses that hate it quietly. I'm sending you two. - Wren"],
-          "said": [
-            "Hate it quietly. That's all I ask of anyone up here.",
-            "Bergit hates it loudly. She'll be glad of the company."
-          ]
+          "said": ["Hate it quietly. That's all I ask of anyone up here.", "Bergit hates it loudly. She'll be glad of the company."]
         },
         {
           "id": "shoes_turnip",
@@ -853,10 +850,7 @@
           "addressed": "Letter for Wren the Stablemaster",
           "note": "From Gunnar's caravan. There's a mitten in it, chewed.",
           "words": ["Wren. The quiet ones came. One of them ate a yeti's mitten. The yeti is upset. The horse is not. - G."],
-          "said": [
-            "That's Turnip. Turnip eats everything.",
-            "Tell him Turnip's on loan. Turnip is always on loan. Nobody keeps Turnip."
-          ]
+          "said": ["That's Turnip. Turnip eats everything.", "Tell him Turnip's on loan. Turnip is always on loan. Nobody keeps Turnip."]
         }
       ]
     },
@@ -873,10 +867,7 @@
           "addressed": "Parcel for Smith Hilda",
           "note": "Heavy for its size. Something wrapped in an old sock.",
           "words": ["Smith. That's Blackiron ore, the real thing. Smile if you like it. Nobody's looking. - Dagny"],
-          "said": [
-            "(She weighs it in her palm. Something happens to her face.)",
-            "That was not a smile. Tell her it was not a smile. Wait there."
-          ]
+          "said": ["(She weighs it in her palm. Something happens to her face.)", "That was not a smile. Tell her it was not a smile. Wait there."]
         },
         {
           "id": "smile_ore_reply",
@@ -888,10 +879,7 @@
           "addressed": "Reply for Dagny",
           "note": "From Smith Hilda. Short, with a sooty thumbprint.",
           "words": ["Dagny. It was not a smile. Send ten more. - Hilda"],
-          "said": [
-            "Ten more! She smiled. I knew she'd smile.",
-            "Garrick! The smith in Pixelheim wants ten!"
-          ]
+          "said": ["Ten more! She smiled. I knew she'd smile.", "Garrick! The smith in Pixelheim wants ten!"]
         },
         {
           "id": "smile_sack",
@@ -902,10 +890,7 @@
           "addressed": "Parcel for Smith Hilda",
           "note": "A sack of ore with a note pinned to it. It clanks.",
           "words": ["Smith. Ten lumps. Garrick says that's a cartload, and a cartload costs. I told him you smile once a year. He said worth it. - D."],
-          "said": [
-            "...Who told her once a year?",
-            "Bram. It's always Bram."
-          ]
+          "said": ["...Who told her once a year?", "Bram. It's always Bram."]
         },
         {
           "id": "smile_bellows",
@@ -917,10 +902,7 @@
           "addressed": "Letter for Dagny",
           "note": "From Smith Hilda. Longer than anything she has ever written.",
           "words": ["Dagny. I've a new man on the bellows, an old one: your Pell. The canary sends her regards, loudly. Come and see the forge. - H."],
-          "said": [
-            "Pell's at her forge? With the bird?",
-            "I'm going. Not for Hilda. For the bird. ...Wait, I'll tell her when."
-          ]
+          "said": ["Pell's at her forge? With the bird?", "I'm going. Not for Hilda. For the bird. ...Wait, I'll tell her when."]
         },
         {
           "id": "smile_bellows_reply",
@@ -932,10 +914,7 @@
           "addressed": "Reply for Smith Hilda",
           "note": "From Dagny. It smells of the shafts.",
           "words": ["Smith. Festival day. Have the forge hot and your face ready. - D."],
-          "said": [
-            "My face is always ready.",
-            "(It isn't. She practises at the anvil when she thinks nobody's looking.)"
-          ]
+          "said": ["My face is always ready.", "(It isn't. She practises at the anvil when she thinks nobody's looking.)"]
         }
       ]
     },
@@ -968,10 +947,7 @@
           "addressed": "Report for Sergeant Ulla",
           "note": "From Fenwick, at Greyhold. Every line starts with a capital.",
           "words": ["Sergeant. Report, day one. Water: fetched. Mabel: selling. Turncoats: gone. Morale: good. Me: in charge. - Fenwick (in charge)"],
-          "said": [
-            "\"In charge\", twice. He'll be fine.",
-            "\"Morale: good.\" Thirty years, and I never once wrote that."
-          ]
+          "said": ["\"In charge\", twice. He'll be fine.", "\"Morale: good.\" Thirty years, and I never once wrote that."]
         },
         {
           "id": "charge_bell",
@@ -982,11 +958,10 @@
           "when": [{"kind": "settler", "settlerId": "greyhold_teo"}],
           "addressed": "Letter for Fenwick",
           "note": "From Brother Teo. It smells of candle wax.",
-          "words": ["Fenwick. The bell hangs in Pixelheim's hall now, and the mayor jumps every time I ring it. I tell him it's practice. Ring something for me at Greyhold. - Brother Teo"],
-          "said": [
-            "Ring something? There's nothing left to ring.",
-            "(He finds an old helmet and a spoon.) There. That'll ring. Not well, but it'll ring."
-          ]
+          "words": [
+            "Fenwick. The bell hangs in Pixelheim's hall now, and the mayor jumps every time I ring it. I tell him it's practice. Ring something for me at Greyhold. - Brother Teo"
+          ],
+          "said": ["Ring something? There's nothing left to ring.", "(He finds an old helmet and a spoon.) There. That'll ring. Not well, but it'll ring."]
         },
         {
           "id": "charge_recruit",
@@ -996,11 +971,10 @@
           "tip": 7,
           "addressed": "Report for Sergeant Ulla",
           "note": "From Fenwick. A report, with a drawing of a helmet.",
-          "words": ["Sergeant. Report, day forty. Water: fetched. Helmet: rung. A lad from the valley asked to join the garrison. I said yes. Was that allowed? - Fenwick (in charge, with one soldier)"],
-          "said": [
-            "One soldier. He's raising a garrison one lad at a time.",
-            "Wait there, courier. This one gets an answer."
-          ]
+          "words": [
+            "Sergeant. Report, day forty. Water: fetched. Helmet: rung. A lad from the valley asked to join the garrison. I said yes. Was that allowed? - Fenwick (in charge, with one soldier)"
+          ],
+          "said": ["One soldier. He's raising a garrison one lad at a time.", "Wait there, courier. This one gets an answer."]
         },
         {
           "id": "charge_recruit_reply",
@@ -1012,10 +986,7 @@
           "addressed": "Reply for Fenwick",
           "note": "From Sergeant Ulla. Short, and stamped with her seal.",
           "words": ["Fenwick. Yes. It was always allowed. Carry on. - U."],
-          "said": [
-            "\"Carry on.\"",
-            "(He reads it again, and again.) Nobody's said that to me since the red cloak."
-          ]
+          "said": ["\"Carry on.\"", "(He reads it again, and again.) Nobody's said that to me since the red cloak."]
         }
       ]
     },
@@ -1033,10 +1004,7 @@
           "addressed": "Letter for Loras the Bard",
           "note": "From Bram. There's a cheese drawn on it, wearing a crown.",
           "words": ["Dear Mister Bard. The Cheese Club needs a song. The garrison at Greyhold asked. Can you do cheese? - Bram"],
-          "said": [
-            "Can I do cheese? Friend, I can do anything.",
-            "Cheese is merely... difficult. Let me write back."
-          ]
+          "said": ["Can I do cheese? Friend, I can do anything.", "Cheese is merely... difficult. Let me write back."]
         },
         {
           "id": "song_ask_reply",
@@ -1048,10 +1016,7 @@
           "addressed": "Reply for Bram",
           "note": "From Loras the Bard. Several words are crossed out.",
           "words": ["Dear Bram. What rhymes with cheese? I have tried everything. Please write back. - Loras, a bard in some distress"],
-          "said": [
-            "What rhymes with cheese... Knees. Trees. Please.",
-            "Sneeze! Hold on, courier, I'm making a list."
-          ]
+          "said": ["What rhymes with cheese... Knees. Trees. Please.", "Sneeze! Hold on, courier, I'm making a list."]
         },
         {
           "id": "song_rhymes",
@@ -1062,10 +1027,7 @@
           "addressed": "Letter for Loras the Bard",
           "note": "From Bram. It's mostly a list.",
           "words": ["Dear Loras. Knees. Trees. Please. Breeze. Sneeze. Also Greyhold, which doesn't rhyme, but they asked first. - Bram"],
-          "said": [
-            "Sneeze! Of course. A sneeze is a cheese's applause.",
-            "Nothing rhymes with Greyhold. I'll make something. Wait there."
-          ]
+          "said": ["Sneeze! Of course. A sneeze is a cheese's applause.", "Nothing rhymes with Greyhold. I'll make something. Wait there."]
         },
         {
           "id": "song_verse",
@@ -1076,11 +1038,10 @@
           "tip": 4,
           "addressed": "Song for Bram",
           "note": "From Loras the Bard. Written out fair, with the tune in the margin.",
-          "words": ["\"The Ballad of the Cheese Club\", verse one. A wheel came down the cliff road / on a fair and salty breeze, / and the gulls cried out in Saltmere: / It is cheese! It's cheese! It's cheese! - L."],
-          "said": [
-            "(He sings it. All of it. Twice.)",
-            "Courier, you're in the chorus. Everybody's in the chorus. That's how a club works."
-          ]
+          "words": [
+            "\"The Ballad of the Cheese Club\", verse one. A wheel came down the cliff road / on a fair and salty breeze, / and the gulls cried out in Saltmere: / It is cheese! It's cheese! It's cheese! - L."
+          ],
+          "said": ["(He sings it. All of it. Twice.)", "Courier, you're in the chorus. Everybody's in the chorus. That's how a club works."]
         },
         {
           "id": "song_garrison",
@@ -1113,10 +1074,7 @@
           "addressed": "Letter for Elder Maren",
           "note": "From Morvax. One word, and it's a number.",
           "words": ["Forty-one. - M."],
-          "said": [
-            "(She barely unfolds it.) Forty-one. Of course.",
-            "Wait there, courier. The answer's short."
-          ]
+          "said": ["(She barely unfolds it.) Forty-one. Of course.", "Wait there, courier. The answer's short."]
         },
         {
           "id": "count_lamps_reply",
@@ -1128,10 +1086,7 @@
           "addressed": "Reply for Morvax",
           "note": "From Elder Maren. Folded once, hard.",
           "words": ["Forty. It's the moon, you old goat. - M."],
-          "said": [
-            "The moon. She always says the moon.",
-            "...It's a very bright lamp, the moon."
-          ]
+          "said": ["The moon. She always says the moon.", "...It's a very bright lamp, the moon."]
         },
         {
           "id": "count_bridge",
@@ -1142,10 +1097,7 @@
           "addressed": "Letter for Elder Maren",
           "note": "From Morvax. Longer this time: two lines.",
           "words": ["Forty-one. I went and looked. It isn't the moon. There's a new lamp by the bridge. Ask your lamplighter. - Morvax"],
-          "said": [
-            "A new lamp by the bridge?",
-            "(She shades her eyes and counts under her breath.) ...Don't tell him he's right. Wait there."
-          ]
+          "said": ["A new lamp by the bridge?", "(She shades her eyes and counts under her breath.) ...Don't tell him he's right. Wait there."]
         },
         {
           "id": "count_bridge_reply",
@@ -1157,10 +1109,7 @@
           "addressed": "Reply for Morvax",
           "note": "From Elder Maren. There's a smudge where something was crossed out.",
           "words": ["Forty-one, then. Forty-two with the moon. And you still owe me a game of cards. - M."],
-          "said": [
-            "I owe her? She keeps the queen up her sleeve.",
-            "(He laughs, a big rusty laugh that turns into a cough, then back into a laugh.)"
-          ]
+          "said": ["I owe her? She keeps the queen up her sleeve.", "(He laughs, a big rusty laugh that turns into a cough, then back into a laugh.)"]
         },
         {
           "id": "count_moon",
@@ -1192,11 +1141,10 @@
           "when": [{"kind": "project", "projectId": "post_house"}],
           "addressed": "Letter for Elder Maren",
           "note": "From Pip. There's a feather tucked in the fold, for proof.",
-          "words": ["Dear Elder Maren. The post house has a loft and the loft has doves and I am in charge of the doves. The doves have not been told. From Pip."],
-          "said": [
-            "(She reads it twice.) In charge of the doves.",
-            "Heaven help the doves. Wait there, courier: someone in charge deserves a proper answer."
-          ]
+          "words": [
+            "Dear Elder Maren. The post house has a loft and the loft has doves and I am in charge of the doves. The doves have not been told. From Pip."
+          ],
+          "said": ["(She reads it twice.) In charge of the doves.", "Heaven help the doves. Wait there, courier: someone in charge deserves a proper answer."]
         },
         {
           "id": "loft_doves_reply",
@@ -1208,10 +1156,7 @@
           "addressed": "Reply for Pip",
           "note": "From Elder Maren. Folded into a very official square.",
           "words": ["Dear Pip. Every post house needs someone in charge of the doves. Teach them to carry the letters, not to eat them. - Elder Maren"],
-          "said": [
-            "\"Not to eat them.\" They only ate one.",
-            "It was a short one. It was from Bram."
-          ]
+          "said": ["\"Not to eat them.\" They only ate one.", "It was a short one. It was from Bram."]
         },
         {
           "id": "loft_steve",
@@ -1221,11 +1166,10 @@
           "tip": 4,
           "addressed": "Letter for Wren the Stablemaster",
           "note": "From Pip. A list, numbered, with a blot at number nine.",
-          "words": ["Dear Wren. Your riders bring the post in at dawn and my doves sit on their hats. That is teamwork. I have named the doves. They are all called Steve. From Pip."],
-          "said": [
-            "All of them Steve.",
-            "(She laughs.) Well, it saves shouting. Wait there: the riders want to write back."
-          ]
+          "words": [
+            "Dear Wren. Your riders bring the post in at dawn and my doves sit on their hats. That is teamwork. I have named the doves. They are all called Steve. From Pip."
+          ],
+          "said": ["All of them Steve.", "(She laughs.) Well, it saves shouting. Wait there: the riders want to write back."]
         },
         {
           "id": "loft_steve_reply",
@@ -1236,11 +1180,10 @@
           "tip": 3,
           "addressed": "Reply for Pip",
           "note": "From Wren the Stablemaster. A grey feather is stuck in the wax.",
-          "words": ["Pip. My riders thank you for the doves on their hats. They don't, but they would if they were nicer. One Steve rode all the way to Saltmere on Turnip's head. - Wren"],
-          "said": [
-            "All the way to Saltmere! On Turnip!",
-            "That's the bravest Steve. ...They're all the bravest Steve."
-          ]
+          "words": [
+            "Pip. My riders thank you for the doves on their hats. They don't, but they would if they were nicer. One Steve rode all the way to Saltmere on Turnip's head. - Wren"
+          ],
+          "said": ["All the way to Saltmere! On Turnip!", "That's the bravest Steve. ...They're all the bravest Steve."]
         }
       ]
     },
@@ -1275,11 +1218,10 @@
           "tip": 7,
           "addressed": "Letter for Foreman Garrick",
           "note": "From Elder Maren. \"Week two\", it says at the top.",
-          "words": ["Foreman. Your shafts dug the iron that held the dragon for fifty years, and nobody ever thanked Blackiron. Thank you. Week two of fifty years. - Maren"],
-          "said": [
-            "Fifty years and a thank-you. Lads! We've been thanked!",
-            "(Somewhere down the shaft, a cheer, and a pick dropped on a foot.)"
-          ]
+          "words": [
+            "Foreman. Your shafts dug the iron that held the dragon for fifty years, and nobody ever thanked Blackiron. Thank you. Week two of fifty years. - Maren"
+          ],
+          "said": ["Fifty years and a thank-you. Lads! We've been thanked!", "(Somewhere down the shaft, a cheer, and a pick dropped on a foot.)"]
         },
         {
           "id": "catch_fenwick",
@@ -1289,11 +1231,10 @@
           "tip": 8,
           "addressed": "Letter for Fenwick",
           "note": "From Elder Maren. Week three. The seal is pressed very hard.",
-          "words": ["Fenwick. Oskar wore the red cloak before you did, and he asked where the pay went too. They never threw him in the cells: he was too big to fit. Keep asking. - Maren"],
-          "said": [
-            "Oskar wore it? The same cloak?",
-            "(He stands a little straighter, and then a little straighter again.) I'll keep asking. I'll ask louder."
-          ]
+          "words": [
+            "Fenwick. Oskar wore the red cloak before you did, and he asked where the pay went too. They never threw him in the cells: he was too big to fit. Keep asking. - Maren"
+          ],
+          "said": ["Oskar wore it? The same cloak?", "(He stands a little straighter, and then a little straighter again.) I'll keep asking. I'll ask louder."]
         },
         {
           "id": "catch_gunnar",
@@ -1303,7 +1244,9 @@
           "tip": 9,
           "addressed": "Letter for Gunnar",
           "note": "From Elder Maren. Week four. There's a drawing of a mammoth, not a good one.",
-          "words": ["Gunnar. Liane crossed your pass with a brass star and a bag of sums, and your father carried the bag and complained all the way up. She wrote it all down. He complained in very good order. - Maren"],
+          "words": [
+            "Gunnar. Liane crossed your pass with a brass star and a bag of sums, and your father carried the bag and complained all the way up. She wrote it all down. He complained in very good order. - Maren"
+          ],
           "said": [
             "\"In very good order.\" That's Father all over.",
             "He told that story every winter, and we never believed the bag. Wait. I want to ask her something."
@@ -1319,10 +1262,7 @@
           "addressed": "Reply for Elder Maren",
           "note": "From Gunnar's caravan. It smells of wet fur and woodsmoke.",
           "words": ["Maren. Father swore that bag was heavier than Bergit. Was it sums or stones? - Gunnar"],
-          "said": [
-            "Sums. Liane's sums weighed more than stones.",
-            "...And a brass star. And her socks. She packed a great many socks."
-          ]
+          "said": ["Sums. Liane's sums weighed more than stones.", "...And a brass star. And her socks. She packed a great many socks."]
         },
         {
           "id": "catch_wenna",
@@ -1356,11 +1296,10 @@
           "tip": 9,
           "addressed": "Letter for Foreman Garrick",
           "note": "From Morvax, on the bench by the fountain. There are splashes on it: the fountain.",
-          "words": ["Foreman. Fifty years I came down your road for iron and paid in coppers and grumbling. The grumbling wasn't about you. The coppers were nine short. Enclosed: nine coppers. - Morvax, on a bench"],
-          "said": [
-            "Nine coppers! Fifty years late!",
-            "(He counts them twice.) That's interest owing, that is. Wait, courier. He's getting a bill."
-          ]
+          "words": [
+            "Foreman. Fifty years I came down your road for iron and paid in coppers and grumbling. The grumbling wasn't about you. The coppers were nine short. Enclosed: nine coppers. - Morvax, on a bench"
+          ],
+          "said": ["Nine coppers! Fifty years late!", "(He counts them twice.) That's interest owing, that is. Wait, courier. He's getting a bill."]
         },
         {
           "id": "bench_coppers_reply",
@@ -1372,10 +1311,7 @@
           "addressed": "Reply for Morvax",
           "note": "From Foreman Garrick. Written on the back of an ore ledger.",
           "words": ["Morvax. Nine coppers received. Fifty years of interest owing: one visit, and you stand the first round. - Garrick"],
-          "said": [
-            "One visit. And the first round.",
-            "(He looks up at the mountain, then down the road.) ...Maren says I need the walk."
-          ]
+          "said": ["One visit. And the first round.", "(He looks up at the mountain, then down the road.) ...Maren says I need the walk."]
         },
         {
           "id": "bench_stew",
@@ -1385,11 +1321,10 @@
           "tip": 5,
           "addressed": "Letter for Old Wenna",
           "note": "From Morvax, twelve steps from the inn's door. He has counted them.",
-          "words": ["Wenna. Tam told me your stew could raise the dead. I was too proud to come down and try it. I'm on the bench by the fountain now. Twelve steps from your door. I counted. - Morvax"],
-          "said": [
-            "Twelve steps, and he writes.",
-            "(She ladles out a bowl and salts it like the sea.) Wait there, courier. He's having it with a note."
-          ]
+          "words": [
+            "Wenna. Tam told me your stew could raise the dead. I was too proud to come down and try it. I'm on the bench by the fountain now. Twelve steps from your door. I counted. - Morvax"
+          ],
+          "said": ["Twelve steps, and he writes.", "(She ladles out a bowl and salts it like the sea.) Wait there, courier. He's having it with a note."]
         },
         {
           "id": "bench_stew_reply",
@@ -1401,10 +1336,7 @@
           "addressed": "Stew for Morvax",
           "note": "A bowl of Tam's stew under a cloth, a note pinned to the cloth. Still hot.",
           "words": ["Morvax. Tam's stew, the way he made it. If you salt it before you taste it, I will hear about it. - Wenna"],
-          "said": [
-            "(He tastes it first. Then he salts it.)",
-            "...Don't tell her. She'll know. She always knows."
-          ]
+          "said": ["(He tastes it first. Then he salts it.)", "...Don't tell her. She'll know. She always knows."]
         }
       ]
     },
@@ -1421,11 +1353,10 @@
           "tip": 6,
           "addressed": "Letter for Pip",
           "note": "From Morvax, up at his forge. Written in very large letters, the way Pip writes.",
-          "words": ["Small one. Fafnyr says you write to him. When he flies up here he tells the three what you wrote. Tam laughs at the cat every time. - Morvax"],
-          "said": [
-            "The dragon tells my letters to the three? Who are the three?",
-            "(Pip thinks about it very hard.) I'll write bigger. So they can hear."
-          ]
+          "words": [
+            "Small one. Fafnyr says you write to him. When he flies up here he tells the three what you wrote. Tam laughs at the cat every time. - Morvax"
+          ],
+          "said": ["The dragon tells my letters to the three? Who are the three?", "(Pip thinks about it very hard.) I'll write bigger. So they can hear."]
         },
         {
           "id": "forge_fire",
@@ -1436,10 +1367,7 @@
           "addressed": "Letter for Smith Hilda",
           "note": "From Morvax, up at his forge. It smells of cold iron.",
           "words": ["Smith. They say your forge is the warmest in the Reach. Mine has been cold for fifty years. What do you burn? - Morvax, the old forge"],
-          "said": [
-            "What do I burn? Coal. And a dragon, every morning.",
-            "Wait there. Smiths don't write much, but when they do they write it right."
-          ]
+          "said": ["What do I burn? Coal. And a dragon, every morning.", "Wait there. Smiths don't write much, but when they do they write it right."]
         },
         {
           "id": "forge_fire_reply",
@@ -1450,11 +1378,10 @@
           "tip": 4,
           "addressed": "Reply for Morvax",
           "note": "From Smith Hilda. Short, sooty, and underlined.",
-          "words": ["Morvax. Coal, a good draught, and a cheese wheel a day for the lump on my roof. Light yours. Bring a horseshoe down on festival day and we'll see whose forge is hotter. - Hilda"],
-          "said": [
-            "(He reads it at the cold forge. Then he lights it.)",
-            "Whose forge is hotter. Ha! She's never seen this one lit."
-          ]
+          "words": [
+            "Morvax. Coal, a good draught, and a cheese wheel a day for the lump on my roof. Light yours. Bring a horseshoe down on festival day and we'll see whose forge is hotter. - Hilda"
+          ],
+          "said": ["(He reads it at the cold forge. Then he lights it.)", "Whose forge is hotter. Ha! She's never seen this one lit."]
         },
         {
           "id": "forge_tam",
@@ -1464,7 +1391,9 @@
           "tip": 6,
           "addressed": "Letter for Bram",
           "note": "From Morvax, up at his forge. A strip of rind is tied round it, for the crows.",
-          "words": ["Bram. The three asked about the cheese again. I told them the club has a song now. Tam would like to be a member. Is that allowed, after fifty years? - Morvax"],
+          "words": [
+            "Bram. The three asked about the cheese again. I told them the club has a song now. Tam would like to be a member. Is that allowed, after fifty years? - Morvax"
+          ],
           "said": [
             "Allowed? He's a FOUNDING member.",
             "(Bram writes TAM in the club's book, in his biggest letters.) Tell Morvax membership is free. No refunds. Not even for him."
@@ -1486,10 +1415,7 @@
           "addressed": "Letter for Bram, from the dragon",
           "note": "Scorched round the edges. It smells of toasted cheese.",
           "words": ["Cheese man. The wheel Hilda gives me is good. It is not great. A great cheese has a crust you can hear. - F."],
-          "said": [
-            "A crust you can HEAR?",
-            "(Bram goes very pale, then very determined.) Wait there, courier. The Cheese Club has an answer for that."
-          ]
+          "said": ["A crust you can HEAR?", "(Bram goes very pale, then very determined.) Wait there, courier. The Cheese Club has an answer for that."]
         },
         {
           "id": "cheese_crust_reply",
@@ -1515,10 +1441,7 @@
           "addressed": "Letter for Ola the Fisher, from the dragon",
           "note": "Scorched round the edges. A gull has already had a go at it.",
           "words": ["Fish woman. Bram says your gulls eat the rind. The rind is the best part. Your gulls are right. Tell them. - F."],
-          "said": [
-            "The dragon agrees with my gulls.",
-            "They're going to be unbearable about this."
-          ]
+          "said": ["The dragon agrees with my gulls.", "They're going to be unbearable about this."]
         },
         {
           "id": "cheese_wing",
@@ -1564,7 +1487,9 @@
           "when": [{"kind": "hunted", "named": "hollowmother"}],
           "addressed": "Parcel for Ola the Fisher, from the hoard",
           "note": "A silver cup, black with age, a fish worked into its handle. There's a dent in it the shape of a dragon.",
-          "words": ["Fish woman. This cup has a fish on it. The kings took it from your village when the sea was young. I sat on it for a hundred years. It is yours. Sorry about the dent. - F."],
+          "words": [
+            "Fish woman. This cup has a fish on it. The kings took it from your village when the sea was young. I sat on it for a hundred years. It is yours. Sorry about the dent. - F."
+          ],
           "said": [
             "Gran's cup. Gran's gran's cup. That fish on the handle is ours.",
             "(She turns it over and finds the dent.) We'll drink from it on festival days. Mind the dent."
@@ -1596,7 +1521,9 @@
           "when": [{"kind": "hunted", "named": "bone_abbot"}],
           "addressed": "Parcel for Fenwick, from the hoard",
           "note": "A banner folded small, moth-eaten at the edges. A grey tower on it, still bright.",
-          "words": ["Water man. A flag with a tower on it. I did not sit on this one. It was too thin. I used it to wipe my nose. Only twice. It is yours. - F."],
+          "words": [
+            "Water man. A flag with a tower on it. I did not sit on this one. It was too thin. I used it to wipe my nose. Only twice. It is yours. - F."
+          ],
           "said": [
             "Greyhold's own banner. From before the red cloaks.",
             "(He holds it up to the light, finds the two spots, and decides not to ask.) It goes over the gate. Morale: excellent."
@@ -1636,7 +1563,9 @@
           "when": [{"kind": "hunted", "named": "hollow_king"}],
           "addressed": "Parcel for Aske, from the hoard",
           "note": "A lamp of old brass, the kind that hung over a village gate. A little house is stamped on its shade.",
-          "words": ["Lamp man. The kings took the first lamp off Pixelheim's gate. It has a house on it. It was the only light in the hoard. I looked at it a great deal. It is yours. Light it. - F."],
+          "words": [
+            "Lamp man. The kings took the first lamp off Pixelheim's gate. It has a house on it. It was the only light in the hoard. I looked at it a great deal. It is yours. Light it. - F."
+          ],
           "said": [
             "Pixelheim's first lamp. Fifty years I kept one door and one lamp, and this one was the first of all.",
             "(He polishes the shade with his sleeve, very slowly.) It goes back on the gate tonight. Where it belongs."
@@ -1654,18 +1583,10 @@
           "from": "snikt",
           "to": "sela",
           "tip": 5,
-          "when": [
-            {
-              "kind": "choice",
-              "questId": "brann_goblin",
-              "option": "hire"
-            }
-          ],
+          "when": [{"kind": "choice", "questId": "brann_goblin", "option": "hire"}],
           "addressed": "Letter for Innkeeper Sela",
           "note": "From Blackiron, in huge careful capitals. Every word is spelled right.",
-          "words": [
-            "DEAR INN LADY. SNIKT HAS JOB NOW. HAS HAT. NEEDS BISCUITS. WILL PAY IN ROCKS. GOOD ROCKS. - SNIKT (DIGGER)"
-          ],
+          "words": ["DEAR INN LADY. SNIKT HAS JOB NOW. HAS HAT. NEEDS BISCUITS. WILL PAY IN ROCKS. GOOD ROCKS. - SNIKT (DIGGER)"],
           "said": [
             "Rocks. He's offering to pay me in rocks. ...Mind you, he's spelled it all right. That's more than Bram manages.",
             "Wait there, courier. Nobody who asks that nicely goes without."
@@ -1680,13 +1601,8 @@
           "tip": 4,
           "addressed": "Sela's parcel for Snikt",
           "note": "A tin of biscuits, still warm. There's a note tied to the lid.",
-          "words": [
-            "Dear Mr Snikt. Keep your rocks. The first tin is on the house. After that it's a copper a dozen, same as anyone. - Sela"
-          ],
-          "said": [
-            "(He reads it twice, lips moving.) SAME AS ANYONE.",
-            "(He puts the note in his hat, very carefully. The biscuits are already gone.)"
-          ]
+          "words": ["Dear Mr Snikt. Keep your rocks. The first tin is on the house. After that it's a copper a dozen, same as anyone. - Sela"],
+          "said": ["(He reads it twice, lips moving.) SAME AS ANYONE.", "(He puts the note in his hat, very carefully. The biscuits are already gone.)"]
         },
         {
           "id": "biscuits_rock",
@@ -1696,9 +1612,7 @@
           "tip": 6,
           "addressed": "Parcel for Innkeeper Sela",
           "note": "A rock, wrapped in a page of very neat capitals. It has a sparkly bit.",
-          "words": [
-            "DEAR SELA. IS BEST ROCK. NOT PAY. PRESENT. P.S. MORE BISCUITS PLEASE. WILL PAY COPPERS. SNIKT HAS WAGES NOW. - SNIKT"
-          ],
+          "words": ["DEAR SELA. IS BEST ROCK. NOT PAY. PRESENT. P.S. MORE BISCUITS PLEASE. WILL PAY COPPERS. SNIKT HAS WAGES NOW. - SNIKT"],
           "said": [
             "It's... actually a nice rock. Look at that sparkly bit.",
             "It's going on the shelf behind the bar, next to the good mugs. Don't tell him. He'll send more."
@@ -1716,13 +1630,7 @@
           "from": "hob",
           "to": "fenwick",
           "tip": 6,
-          "when": [
-            {
-              "kind": "choice",
-              "questId": "fenwick_locket",
-              "option": "spare"
-            }
-          ],
+          "when": [{"kind": "choice", "questId": "fenwick_locket", "option": "spare"}],
           "addressed": "Letter for Fenwick",
           "note": "From Saltmere, in a soldier's square hand. A fish scale is stuck in the seal.",
           "words": [
@@ -1742,9 +1650,7 @@
           "tip": 4,
           "addressed": "Reply for Hob",
           "note": "From Fenwick, at Greyhold. The ink has run where a bucket slopped on it.",
-          "words": [
-            "Hob. I'm staying. Somebody has to fetch the water. Tell Pim he still owes me four coppers, and now a slice of wedding cake. - Fen"
-          ],
+          "words": ["Hob. I'm staying. Somebody has to fetch the water. Tell Pim he still owes me four coppers, and now a slice of wedding cake. - Fen"],
           "said": [
             "He's staying to fetch water. That's Fen. Give him a bucket and he'll make a career of it.",
             "We'll send the cake. Pim's wife catches crabs barehanded. Nobody's going to argue with her about cake."

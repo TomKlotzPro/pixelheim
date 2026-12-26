@@ -13,7 +13,7 @@ class_name NightShadows
 ## lights frame by frame.
 
 ## How many lamps cast, in the browser as on the desktop (three cost the
-## web build's frame about 0.3 ms of 16.7: perf.md).
+## web build's frame about 0.3 ms of 16.7).
 const LAMPS := 3
 ## A lamp casts only within this many pixels of the hero's feet (past the
 ## screen's edge), and its shadows come and go over this many seconds, so

@@ -1,0 +1,243 @@
+class_name PlayerDrawing
+extends RefCounted
+## areas: combat town title
+## How the hero is drawn: their sprite, what hangs on it (the lantern in
+## their hand, the shadow under their feet, an ailment's icon over their
+## head), the squash it springs back from, and the ghosts a roll leaves. The
+## sprite is Shade's Puny sheet for the hero's role (PunyArt): idle, walk,
+## hurt and death in four directions, and the attack of the weapon in hand
+## (sword, staff or bow; the role's own when bare-handed), which carries the
+## weapon. The player and its other pieces say when; this builds the nodes as
+## the player's own children, in the order they have always stood.
+##
+## The hero is the same size at every rank: a rank shows only in the
+## ascension and the title (Tom found an aura ugly and the ranked hero too
+## big; gear is what shows).
+
+## The roll's trail: a ghost of the hero every GHOST_GAP pixels along it,
+## three in a roll, each fading in GHOST_S.
+const GHOST_GAP := 15.0
+const GHOST_S := 0.2
+const GHOST_ALPHA := 0.4
+## The hero's sprite while an ailment wears on their health (the icon over
+## the head is a few pixels). Poison's a pale green that leaves the robe its
+## colour: any deeper, a mage blinking from a hit is a flat olive shape among
+## the goblins, face and robe lost.
+const AILING_TINTS := {"poison": Color(0.85, 1.0, 0.8), "burn": Color(1.0, 0.7, 0.5)}
+
+## The hero it draws: every node here is a child of theirs.
+var hero: Player
+## The sprite's shape: squashed or stretched for a moment, the feet kept on
+## the ground.
+var squash := Vector2.ONE:
+	set(value):
+		squash = value
+		_shape()
+## The lantern in the hero's hand and its glass, lit when the lamps are: the
+## pool round them always has a source to see.
+var held: Sprite2D
+var held_glass: Sprite2D
+var ailment_icon: Sprite2D
+var _spring: Tween
+## On the ground under their feet: stays there through the squash.
+var _shadow: Sprite2D
+## Where the last ghost was left.
+var _ghost_at := Vector2.ZERO
+
+
+func _init(of: Player) -> void:
+	hero = of
+
+
+## The hero's sprite, its lantern and its shadow, standing.
+func raise_figure() -> void:
+	hero.art = GameState.upkeep.hero_art()
+	var sprite := AnimatedSprite2D.new()
+	hero.sprite = sprite
+	sprite.sprite_frames = PunyArt.frames(hero.art)
+	sprite.position = Vector2(0, PunyArt.lift(hero.art))
+	# A clean white flash when struck, the outline kept.
+	sprite.material = Juice.fighter_material(Juice.HERO_KEEP)
+	hero.add_child(sprite)
+	# On the sprite, so it takes its squash and lift, but neither its tint
+	# nor its flash (its own material).
+	held = Sprite2D.new()
+	held.texture = HeroArt.lantern()
+	held.hframes = HeroArt.LANTERN_FRAMES
+	held.centered = false
+	held.visible = false
+	held_glass = Sprite2D.new()
+	held_glass.texture = HeroArt.lantern_glass()
+	held_glass.hframes = HeroArt.LANTERN_FRAMES
+	held_glass.centered = false
+	held_glass.material = Lights.unshaded()
+	# Unshaded, it takes no light, so no lit variant of it compiles in the
+	# frame its own light first reaches it.
+	held_glass.light_mask = 0
+	held.add_child(held_glass)
+	sprite.add_child(held)
+	hero.gait = Gait.new(sprite, hero.art)
+	play("idle")
+	_lay_shadow()
+
+
+## An ailment's icon over their head, hidden till one holds.
+func raise_icon() -> void:
+	ailment_icon = Sprite2D.new()
+	ailment_icon.position = Player.OVER
+	ailment_icon.visible = false
+	hero.add_child(ailment_icon)
+
+
+## Puts on what is worn now: a new helmet or armour shows at once, mid-step.
+func dress() -> void:
+	var next := GameState.upkeep.hero_art()
+	# The swing follows the weapon even when the look doesn't change (a bow
+	# for a staff keeps the sheet, not the draw).
+	var same_look: bool = next["sheet"] == hero.art["sheet"]
+	hero.art = next
+	if same_look:
+		return
+	var sprite := hero.sprite
+	var playing := sprite.animation
+	var at := sprite.frame
+	sprite.sprite_frames = PunyArt.frames(hero.art)
+	sprite.play(playing if sprite.sprite_frames.has_animation(playing) else PunyArt.pick(sprite.sprite_frames, "idle", "down"))
+	sprite.frame = at
+	_lay_shadow()
+
+
+## The shadow for the sheet worn now, under the sprite.
+func _lay_shadow() -> void:
+	if _shadow != null:
+		_shadow.free()
+	_shadow = EnemyDrawing.ground_shadow(hero.sprite, 1.0, PunyArt.lift(hero.art))
+	_shadow.visible = not hero.dead
+	hero.add_child(_shadow)
+	hero.move_child(_shadow, hero.sprite.get_index())
+
+
+## Fallen, the hero has no shadow; up again, they do.
+func show_shadow(shown: bool) -> void:
+	_shadow.visible = shown
+
+
+## Plays `anim` the way the hero faces. Shade draws all four directions, so
+## there's no mirroring. The walk is the gait's; anything else played takes
+## the hero out of it. The hero stands the way the walk left them, a diagonal
+## too; a swing, a hurt or a fall turns them to the way they face.
+func play(anim: String, pace := 1.0) -> void:
+	hero.gait.halt()
+	var way := hero.dir_name()
+	if anim == "idle":
+		way = hero.gait.shown
+	else:
+		hero.gait.face(way)
+	var name := PunyArt.pick(hero.sprite.sprite_frames, anim, way)
+	if hero.sprite.animation != name or not hero.sprite.is_playing():
+		hero.sprite.play(name, pace)
+
+
+## A hand out to who they face, as a letter or a thing changes hands
+## (Npc.hold_out).
+func hold_out() -> void:
+	play("give")
+	hero.sprite.frame = 1
+
+
+## Squashes or stretches the hero to `shape`, leaning `lean` toward the way
+## they face (a chain's blow), and springs back; not with reduced motion.
+func spring_from(shape: Vector2, lean := 0.0) -> void:
+	if GameState.settings.reduce_motion:
+		return
+	if _spring != null:
+		_spring.kill()
+	squash = shape
+	hero.sprite.skew = lean * (-1.0 if hero.facing == Vector2.LEFT else 1.0)
+	# On physics ticks, with the walk's frames and the interpolated body.
+	_spring = hero.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_spring.tween_property(self, "squash", Vector2.ONE, Juice.SPRING_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_spring.parallel().tween_property(hero.sprite, "skew", 0.0, Juice.SPRING_SECONDS)
+
+
+func springing() -> bool:
+	return _spring != null and _spring.is_running()
+
+
+## Out of a squash at once, its lean too.
+func straighten() -> void:
+	if _spring != null:
+		_spring.kill()
+	squash = Vector2.ONE
+	hero.sprite.skew = 0.0
+
+
+## The sprite at the squash, its feet where they stand at rest: squashed
+## about its middle, the feet would sink below the ground.
+func _shape() -> void:
+	if hero.sprite == null:
+		return
+	hero.sprite.scale = squash
+	hero.sprite.position.y = PunyArt.lift(hero.art) + PunyArt.feet(hero.art) * (1.0 - squash.y)
+
+
+## The Tin Lantern at the hero's belt, where this frame has it
+## (HeroArt.ring), gone while they carry something over their head or lie on
+## the ground; its glass lit while its light burns (the LightRig's: in the
+## real dark, Lights.LANTERN_DARK), cold by day and in a room by day.
+func hold_lantern() -> void:
+	if held == null:
+		return
+	var ring: Variant = HeroArt.ring(hero.sprite.animation, hero.sprite.frame)
+	held.visible = ring != null and hero.carrying == null and Lights.carried(GameState.pack.items)
+	if held.visible:
+		held.show_behind_parent = HeroArt.ring_behind(hero.sprite.animation)
+		# Down with them when the shader sinks the hero (Wading).
+		held.position = ring - HeroArt.LANTERN_RING + Vector2(0, Wading.sunk(hero.sprite))
+		var lights: LightRig = hero.world.lights if hero.world != null else null
+		held_glass.visible = lights != null and is_instance_valid(lights.lantern) and lights.lantern.visible
+		# Fading in and out with its light.
+		if held_glass.visible:
+			held_glass.modulate.a = lights.lantern_lit
+			if not GameState.settings.reduce_motion:
+				held_glass.frame = int(GameClock.played() * 6.0) % HeroArt.LANTERN_FRAMES
+
+
+## What ails the hero now: its icon over their head, its colour on them.
+func show_ailment() -> void:
+	var kinds := hero.ailments.kinds()
+	ailment_icon.visible = not kinds.is_empty()
+	if ailment_icon.visible:
+		ailment_icon.texture = ItemIcons.ailment(kinds[0])
+	# The roll's and a hit's blinks tween the alpha alone.
+	hero.sprite.modulate = Color(AILING_TINTS.get(hero.ailments.wearing(), Color.WHITE), hero.sprite.modulate.a)
+
+
+## A ghost behind a hero carried on, one each GHOST_GAP of the way.
+func trail() -> void:
+	if hero.global_position.distance_to(_ghost_at) >= GHOST_GAP:
+		leave_ghost()
+
+
+## A ghost of the hero's frame now where they stand, fading behind the roll:
+## its feet where the hero's are, sorted among the actors as the hero is,
+## without the hero's white flash, gone once faded. Not with reduced motion.
+func leave_ghost() -> void:
+	_ghost_at = hero.global_position
+	if GameState.settings.reduce_motion:
+		return
+	var sprite := hero.sprite
+	var ghost := Sprite2D.new()
+	ghost.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	ghost.offset = sprite.position
+	ghost.position = hero.position
+	ghost.self_modulate = sprite.self_modulate
+	ghost.modulate.a = GHOST_ALPHA
+	# Lit as the hero is, never dressed in Light relief among the actors.
+	ghost.use_parent_material = true
+	# It stays put: nothing to smooth between physics ticks.
+	ghost.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	hero.get_parent().add_child(ghost)
+	var fade := ghost.create_tween()
+	fade.tween_property(ghost, "modulate:a", 0.0, GHOST_S)
+	fade.tween_callback(ghost.queue_free)

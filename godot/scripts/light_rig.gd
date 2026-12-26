@@ -304,7 +304,7 @@ func _tend_lantern() -> void:
 		lantern.set_meta("energy", lantern_energy(_under) if carried else BARE_ENERGY if _under else 0.0)
 
 
-## A map was just drawn (World._draw_map): its lit shaders warmed under
+## A map was just drawn (Arrival._draw_map): its lit shaders warmed under
 ## its build, and the lantern as lit as the dark there says.
 func warm() -> void:
 	_warm_frames = WARM_FRAMES
@@ -453,7 +453,7 @@ func _process(delta: float) -> void:
 		# (lantern_lit, PIX-559), and goes out at once as the fallen hero puts
 		# it away (PIX-530): the glass in their hand is lit by this
 		# (lantern.visible), so the pool never burns round a cold one.
-		# A lamp's or a window's pool waits for its glass (MapView._show, PIX-526).
+		# A lamp's or a window's pool waits for its glass (LightsLayer._show, PIX-526).
 		if lamp.get_meta("unlit", false) or (lamp == lantern and (lantern.get_parent() as Player).dead):
 			energy = 0.0
 		elif lamp == lantern:

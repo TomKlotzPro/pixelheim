@@ -45,11 +45,11 @@ func test_a_foes_tag_and_bar_make_way_for_the_hero_above_it() -> void:
 	var over: Array = [foe.level_tag, foe.drawing.health_bar, foe.drawing.health_bar_back]
 	assert_gt(foe.level_tag.get_global_rect().size.y, 0.0, "a tag laid out")
 	for step in 3:
-		foe.make_way(foe.global_position + Vector2(0, -TILE), 0.2)
+		foe.drawing.make_way(foe.global_position + Vector2(0, -TILE), 0.2)
 	for words: CanvasItem in over:
 		assert_eq(words.modulate.a, 0.0, "gone under the hero")
 	for step in 3:
-		foe.make_way(foe.global_position + Vector2(0, TILE), 0.2)
+		foe.drawing.make_way(foe.global_position + Vector2(0, TILE), 0.2)
 	for words: CanvasItem in over:
 		assert_eq(words.modulate.a, 1.0, "back with the hero below")
 	# PIX-602: its labels as the HUD's card keeps off them, only while shown.
@@ -255,14 +255,14 @@ func test_a_legends_words_step_under_its_feet_for_the_hero() -> void:
 	var north: Vector2 = legend.global_position + Vector2(0, -2.0 * TILE)
 	assert_true(head.any(func(words: Rect2) -> bool: return Foes.hero_under(words, north)), "the hero two cells north under her words")
 	for step in 3:
-		legend.make_way(north, 0.2)
+		legend.drawing.make_way(north, 0.2)
 	for words: Control in [legend.level_tag, plate]:
 		assert_eq(words.modulate.a, 1.0, "read")
 		assert_gt(words.get_global_rect().position.y, legend.global_position.y, "under her feet")
 		assert_false(Foes.hero_under(words.get_global_rect(), north), "off the hero")
 	assert_eq(legend.drawing.health_bar.modulate.a, 0.0, "her bar makes way")
 	for step in 3:
-		legend.make_way(legend.global_position + Vector2(0, TILE), 0.2)
+		legend.drawing.make_way(legend.global_position + Vector2(0, TILE), 0.2)
 	# Moved and back, a Control's size keeps a float's crumb (31 to 30.999998).
 	var back: Array[Control] = [legend.level_tag, plate]
 	for at in back.size():
@@ -330,7 +330,7 @@ func test_a_legends_words_keep_off_its_packs_figures() -> void:
 	var plate: Label = legend.drawing.name_plate
 	var north: Vector2 = legend.global_position + Vector2(0, -2.0 * TILE)
 	for step in 3:
-		legend.make_way(north, 0.2)
+		legend.drawing.make_way(north, 0.2)
 	assert_lt(legend.drawing.aside.x, 0.0, "beside her, left, where no figure stands")
 	for words: Control in [legend.level_tag, plate]:
 		assert_eq(words.modulate.a, 1.0, "read")
@@ -340,7 +340,7 @@ func test_a_legends_words_keep_off_its_packs_figures() -> void:
 	# One on her left too: no room, so over her head, and faded.
 	await _foe(legend.global_position + Vector2(-TILE, 0))
 	for step in 3:
-		legend.make_way(north, 0.2)
+		legend.drawing.make_way(north, 0.2)
 	assert_eq(legend.drawing.aside, Vector2.ZERO, "over her head")
 	assert_eq(plate.modulate.a, 0.0, "faded")
 
@@ -838,9 +838,9 @@ func test_a_foes_mark_has_its_tags_place_and_makes_way_for_the_hero() -> void:
 	fx.float_number(13, foe.global_position + Vector2(0, -18), Color.WHITE, false, foe)
 	var number: Rect2 = fx.shown()[0]
 	assert_false(number.grow_individual(0.0, WorldFx.NUMBER_RISE, 0.0, 0.0).intersects(burst), "%s and its rise off the mark %s" % [number, burst])
-	foe.make_way(foe.global_position + Vector2(0, -TILE), 0.2)
+	foe.drawing.make_way(foe.global_position + Vector2(0, -TILE), 0.2)
 	assert_eq(mark.self_modulate.a, 0.0, "gone under the hero")
-	foe.make_way(foe.global_position + Vector2(0, TILE), 0.2)
+	foe.drawing.make_way(foe.global_position + Vector2(0, TILE), 0.2)
 	assert_eq(mark.self_modulate.a, 1.0, "back with the hero below")
 	mark.modulate.a = 0.0
 	assert_false(foe.drawing._marked(), "faded: the tag's turn")

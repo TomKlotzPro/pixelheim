@@ -468,10 +468,10 @@ func test_a_light_never_crowds_the_square_that_night() -> void:
 	var view := MapView.new(map, actors)
 	view.plan(map.spawn)
 	view.build(root)
-	view.lamps_out()
+	LightsLayer.lamps_out(view)
 	for roof in Bells.roofs():
-		view.burn(roof)
-	view.pitch_tent(Bells.cell(Bells.job("heal", ["settler_iva"], 2)["tent"]))
+		CampsLayer.burn(view, roof)
+	CampsLayer.pitch_tent(view, Bells.cell(Bells.job("heal", ["settler_iva"], 2)["tent"]))
 	var spots := Bells.lanterns()
 	for i in spots.size():
 		var lantern := LampArt.five(i)

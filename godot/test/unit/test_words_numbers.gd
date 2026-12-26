@@ -25,7 +25,7 @@ func test_the_card_says_a_potions_heal_once() -> void:
 	var heal := RegEx.create_from_string(HEAL)
 	for item_id: String in ["potion_hp", "greater_potion", "elixir", "antidote", "troll_salve", "city_banquet"]:
 		var item := Catalog.item(item_id)
-		var card := ShopScreen._describe(item_id)
+		var card := HomeScreen._describe(item_id)
 		var said := heal.search_all(card).size()
 		var restores := int(item.has("restoreHp")) + int(item.has("restoreMp"))
 		assert_eq(said, restores, "%s: each heal once, in %s" % [item_id, card])

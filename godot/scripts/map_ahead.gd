@@ -10,7 +10,7 @@ extends Node
 ## Neighbours runs them for a map beside the hero's, but with the frame to
 ## itself: `BUDGET_MS` of it by the clock, and a kind of unit not yet timed
 ## run wherever its turn comes (Slicer.eager), so a door opens within its
-## fade. World takes the drawing once it is whole (`World._draw_map`) and
+## fade. Arrival takes the drawing once it is whole (`_draw_map`) and
 ## shows it in the old one's place.
 ## It works while the tree is paused, and under a world held still (the
 ## first map of a world started over, built under Loading's dark).
@@ -72,7 +72,7 @@ func _process(_delta: float) -> void:
 
 
 ## One more unit of work to do ahead with the drawing (the art of who will
-## stand in it, World._draw_ahead).
+## stand in it, Arrival.draw_ahead).
 func also(kind: String, run: Callable) -> void:
 	_slices.add(kind, run)
 
