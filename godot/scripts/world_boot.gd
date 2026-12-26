@@ -1,11 +1,11 @@
 class_name WorldBoot
 ## areas: all
-## How a launch starts and is handed on, asked by World._ready in its order:
-## the runs with no game in them (`refused`), the window (`open_window`), the
-## hero, their settings and what is made ready before anything is drawn
-## (`wake`), then, once a first screen stands, the web page told (`shown`)
-## and whoever plays unseen put at the keys (`hand_over`). A harness run's own
-## hero and presets are HarnessBoot's.
+## How a launch starts, step by step as World._ready asks: the runs with no
+## game in them (`refused`), the window (`open_window`), the hero, their
+## settings and what is made ready before anything is drawn (`wake`); then,
+## once a first screen stands, the web page told (`shown`) and the harness or
+## a played session put at the keys (`drive`). A harness run's own hero and
+## presets are HarnessBoot's.
 
 
 ## Whether this launch has no game to start: `--help`, the paid packs missing,
@@ -96,7 +96,7 @@ static func shown() -> void:
 
 
 ## The harness's driver on a harness run, and tools/play.py's session.
-static func hand_over(world: World, flags: HarnessFlags) -> void:
+static func drive(world: World, flags: HarnessFlags) -> void:
 	if world.harness and not HarnessBoot.failed_to_load(world.get_tree(), [preload("res://scripts/harness.gd")]):
 		var driver := preload("res://scripts/harness.gd").new()
 		driver.world = world

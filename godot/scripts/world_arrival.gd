@@ -4,8 +4,8 @@ extends Node
 ## The place the hero comes to: its map drawn, ahead of a door while its fade
 ## runs or all at once, and what coming there does, by the way they came
 ## (enter_map, Passage.does). A new thing a door does goes here, with its row
-## in Passage. Only Crossing comes in through it; a story's place with no
-## hero come to it is `set_scene`.
+## in Passage: in `_tell`, or in `_wake` if it is deferred to the frame's end,
+## unless it has to be seen with the map.
 
 var world: World
 ## How many frames the last map drawn ahead and shown took to draw (the

@@ -1,11 +1,9 @@
 class_name HandOver
 extends Node
 ## areas: travel
-## Walking on over a line of the Reach: the hand-over of the hero to the map
-## drawn beside theirs (Neighbours), with no door between. The whole world
-## moves back by where that map lies, in the tick they crossed in, so nothing
-## jumps on screen; what lives on the map left fades, what lives on the new
-## one comes.
+## Walking on over a line of the Reach: the hero handed over to the map drawn
+## beside theirs (Neighbours), with no door between, and the whole world moved
+## back under them in the same tick, so nothing jumps on screen.
 
 ## How long what's left behind at a line takes to fade, and what comes to
 ## fade in; and how long after crossing it the save follows.

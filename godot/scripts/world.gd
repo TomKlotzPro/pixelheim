@@ -106,7 +106,7 @@ func _ready() -> void:
 			# over opens again, and they over it.
 			screens.back_to_options()
 	WorldBoot.shown()
-	WorldBoot.hand_over(self, flags)
+	WorldBoot.drive(self, flags)
 
 
 ## The world itself: its pieces, its HUD and its first map, where the save in
