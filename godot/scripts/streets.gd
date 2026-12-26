@@ -190,10 +190,10 @@ static func _rect(area: Dictionary) -> Rect2i:
 ## green whether traffic has worn it (`worn`), blue what lies in its joints:
 ## grass in a MOSSY look off the ways folk walk (`walked`); snow on a `snowy`
 ## map, said of every cell.
-static func laid(paved: Dictionary, size: Vector2i, worn: Dictionary, walked: Dictionary, snowy: bool) -> ImageTexture:
+static func laid(paved: Dictionary, size: Vector2i, worn: Dictionary, walked: Dictionary, snowy: bool) -> Image:
 	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGB8)
 	image.fill(Color8(0, 0, 2 if snowy else 0))
 	for cell: Vector2i in paved:
 		var joints := 2 if snowy else int(paved[cell] in MOSSY and not walked.has(cell))
 		image.set_pixelv(cell, Color8(LOOKS.find(paved[cell]) + 1, int(worn.has(cell)), joints))
-	return ImageTexture.create_from_image(image)
+	return image

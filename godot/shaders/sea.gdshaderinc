@@ -186,9 +186,9 @@ int sea_tone(vec2 px, float shore, float deep) {
 // Saltmere's sea and its beach at map pixel `p` (`px` its place in the
 // plane), `base` the ground as Shade drew it, then as it is now.
 int sea_at(vec2 p, vec2 px, inout vec3 base) {
-	vec3 here = texture(rock_map, (p - rock_origin) / rock_pixels).rgb;
-	vec4 east = vec4(texture(rock_map, (p + vec2(8.0, 8.0) - rock_origin) / rock_pixels).rg, texture(rock_map, (p + vec2(8.0, -8.0) - rock_origin) / rock_pixels).rg);
-	vec4 west = vec4(texture(rock_map, (p + vec2(-8.0, 8.0) - rock_origin) / rock_pixels).rg, texture(rock_map, (p - vec2(8.0, 8.0) - rock_origin) / rock_pixels).rg);
+	vec3 here = plan_read(rock_plan, (p - rock_origin) / rock_pixels).rgb;
+	vec4 east = vec4(plan_read(rock_plan, (p + vec2(8.0, 8.0) - rock_origin) / rock_pixels).rg, plan_read(rock_plan, (p + vec2(8.0, -8.0) - rock_origin) / rock_pixels).rg);
+	vec4 west = vec4(plan_read(rock_plan, (p + vec2(-8.0, 8.0) - rock_origin) / rock_pixels).rg, plan_read(rock_plan, (p - vec2(8.0, 8.0) - rock_origin) / rock_pixels).rg);
 	// How much sea lies round the pixel, and rock.
 	float sea = (east.y + east.w + west.y + west.w) * 0.25;
 	if (sea <= 0.0) {
@@ -220,7 +220,7 @@ int sea_at(vec2 p, vec2 px, inout vec3 base) {
 			foam = edge < 1.0 + float(c < RUN_IN) && broken > (c < RUN_IN ? 0.12 : 0.3 + c * 0.35);
 			tone = edge < 4.0 && grain < 0.25 * (1.0 - c) ? 5 : 4;
 		} else {
-			tone = sea_tone(px, shore, texture(rock_map, (p + (vec2(value_noise(px / 41.0 + 13.1), value_noise(px / 41.0 + 71.9)) - 0.5) * 22.0 - rock_origin) / rock_pixels).b);
+			tone = sea_tone(px, shore, plan_read(rock_plan, (p + (vec2(value_noise(px / 41.0 + 13.1), value_noise(px / 41.0 + 71.9)) - 0.5) * 22.0 - rock_origin) / rock_pixels).b);
 			if (steep) {
 				// It slaps the rock and falls back.
 				foam = shore < 1.5 + 2.0 * swept * run + 2.0 * white && broken > 0.3;

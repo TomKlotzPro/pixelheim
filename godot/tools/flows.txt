@@ -1347,7 +1347,7 @@ pool-sliver | --map seacave --at 7,24 --walk u | map=seacave cell=\(7, 23\) pool
 pool-room | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet | dungeon
 # PIX-614: heroes, bosses and slimes stood in the pools as on the floor:
 # they wade them, as the Mirefen's shallows.
-pool-wade | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet wade=1 | dungeon
+pool-wade | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet wade=2 | dungeon
 look-shafts | --map shafts_gallery | map=shafts_gallery dressed=mine:.*props\d+,rail\d+ | dungeon
 look-cellars | --map cellars_crypt | map=cellars_crypt dressed=crypt:bones\d+,.*niches\d+,webs\d+ | dungeon
 look-icecave | --map icecave | map=icecave dressed=ice | dungeon

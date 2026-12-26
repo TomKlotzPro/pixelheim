@@ -23,7 +23,7 @@ wayside-day-after | --map overworld --post open --day 12 --wayside pedlar_hat:9 
 # What stands beside them, as drawn: a cow that won't move (the herd's,
 # facing her someone), the goblin's crate of genuine maps.
 wayside-cow | --map overworld --post open --day 24 --at 35,35 | wayside=today:stuck_cow@overworld:35,34 here:stuck_cow:waits prop:cow | field story
-wayside-box | --map overworld --post open --day 18 --at 26,11 | wayside=today:goblin_maps@overworld:26,10 here:goblin_maps:waits prop:box | field story
+wayside-box | --map overworld --post open --day 18 --at 26,11 | wayside=today:goblin_maps@overworld:26,10 here:goblin_maps:waits prop:crate | field story
 # The lost courier's answer that stamps the book says so on its row, and
 # not once Saltmere's page has its postmark.
 wayside-stamp-row | --map saltmere --post open --day 26 --at 38,16 --keys w,e,e --lang en | open=dialogue_box answers=Send him to the mayor \(5 XP, a postmark\) / Read the back of the letter \(8 gold\) | field story
