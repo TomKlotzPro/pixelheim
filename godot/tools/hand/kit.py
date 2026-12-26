@@ -94,6 +94,7 @@ PAINTBOX = {
     'ivory':   ['6a5268', 'a18a84', 'd2bb9b', 'f0e0bd', 'fff9e4'],
     'gold':    ['6b2c3c', 'a34e30', 'd9852e', 'f4b63e', 'fcdb68', 'fff4b4'],
     'ember':   ['4a1a38', '6e2039', '982a3a', 'c13f38', 'e3673f', 'fba465'],
+    'pool':    ['1a2c3a', '223f49', '2f5a63', '47787a', '84aea2', 'd3e6d3'],  # the marsh's puddles, the sky low in them
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

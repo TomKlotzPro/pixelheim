@@ -167,7 +167,7 @@ func test_every_small_thing_is_drawn_whole_in_its_cell() -> void:
 		var drawing: Array = GroundDetail.DRAWINGS[kind]
 		for line: String in drawing:
 			for ink in line:
-				assert_true(ink == "." or GroundDetail.INKS.has(ink), "%s's %s is one of Shade's colours" % [kind, ink])
+				assert_true(ink == "." or GroundDetail.INKS.has(ink), "%s's %s is one of the paintbox's" % [kind, ink])
 		for variant in GroundDetail.VARIANTS.size():
 			var spot: Vector2i = GroundDetail.VARIANTS[variant]
 			assert_lte(spot.y + drawing.size(), GroundDetail.TILE, "%s fits its cell at %s" % [kind, spot])
@@ -176,6 +176,10 @@ func test_every_small_thing_is_drawn_whole_in_its_cell() -> void:
 			var at := GroundDetail.coords(kind, variant)
 			assert_false(seen.has(at), "a tile of its own")
 			seen[at] = true
+	for kind: String in GroundDetail.LIES:
+		for piece: String in GroundDetail.LIES[kind]:
+			var drawn := WorldArt.size("nature", piece) - Vector2i(2, 2)
+			assert_true(drawn.x <= GroundDetail.TILE and drawn.y <= GroundDetail.TILE, "%s fits its cell (%s)" % [piece, drawn])
 	var source := GroundDetail.tileset().get_source(0) as TileSetAtlasSource
 	for at: Vector2i in seen:
 		assert_true(source.has_tile(at), "made with the tileset, never later (One Reach)")

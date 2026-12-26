@@ -74,13 +74,13 @@ func build(view: MapView, slices: Slicer) -> void:
 ## Hamlet's (a town's yards, a hub's, the farmland's: stalls, carts, racks,
 ## barrels, crates, woodpiles, sledges), every map, and the roads'
 ## signposts, benches and post boxes. What already casts where it is
-## drawn (the lamps, Mabel's tent, the houses of ours) is passed over; what lies flat, hangs on a
+## drawn (the lamps, what grows, Mabel's tent, the houses of ours) is passed over; what lies flat, hangs on a
 ## wall or floats casts nothing, nor a fence (a run of its posts would lay a
 ## dark band along it). A pack tile's shadow is a cell's (TILE_INK wide).
 static func _cast_dressing(view: MapView) -> void:
 	for piece: Dictionary in view.hamlet["pieces"]:
 		var art: String = piece.get("art", "")
-		if piece["kind"] != "stand" or piece.get("lamp", false) or art == "lamp_post" or art.begins_with("fence_") or HouseArt.HUBS.has(art) or not TentArt.about(art).is_empty():
+		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.has("grows") or art == "lamp_post" or art.begins_with("fence_") or HouseArt.HUBS.has(art) or not TentArt.about(art).is_empty():
 			continue
 		var bottom := Vector2(piece["cell"] * TILE) + Vector2(0, TILE)
 		if piece.has("tile"):

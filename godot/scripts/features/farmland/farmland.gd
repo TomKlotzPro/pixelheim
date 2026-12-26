@@ -12,9 +12,11 @@ class_name Farmland
 ##   farmstead below the south wall (hay, a cart, a well, firewood);
 ## - the City: the full farmland, ripe: a vegetable field, a wheat field and
 ##   a second pasture by the orchard, the orchard's third row, more lamps.
-## Its soil, crops, wheat, small trees and hay are the Medieval Age's, what
-## people made our own things (WorldArt's: fences, carts, sacks, a well), laid
-## as a settlement's dressing is (Hamlet.plan's `grown`): fields lie flat, what stands blocks open ground and never closes a way. All of
+## What grows there and the hay are our own hand's (WorldArt's "nature",
+## tools/hand/fields.py; its fences, carts, sacks and well its things), laid
+## as a settlement's dressing is (Hamlet.plan's `grown`): wheat stands and
+## bends in the wind, whoever wades in is hidden to the waist, and a field
+## blocks nothing; what else stands blocks open ground and never closes a way. All of
 ## it lies in the open ground round the town that no foe region takes, off
 ## the roads, the gate's fork, the settlers found there and the spawn, and
 ## nothing stands under a fork's signpost or on a lamp's lantern
@@ -23,31 +25,38 @@ class_name Farmland
 
 const MAP := "overworld"
 
-## A crop in the furrows as it grows: sprouts, leaves, heads, ripe cabbages;
-## the town's age picks the stage, the Hamlet's sprouts to the City's ripe.
-const CROPS := [3651, 3652, 3653, 3654]
-## Wheat standing in a block, a nine-slice by row (top, middle, bottom) and
-## column (left, middle, right): turning in the
-## Village and the Town, gold in the City. The pack's green stage reads as a
-## lawn, not a field, so it's left out.
-const WHEAT := [
-	[[1748, 1749, 1750], [1968, 1969, 1970], [2188, 2189, 2190]],
-	[[2628, 2629, 2630], [2848, 2849, 2850], [3068, 3069, 3070]],
-]
-## The orchard's young trees, a berry bush and hay.
-const TREES := [16, 1338, 1342]
-const BERRIES := 2660
-const HAY := 2787
+## A wheat field by the ages since it was sown: green, gold, cut.
+const WHEAT := ["green", "gold", "cut"]
+## Its rows, this far apart, a clump every so often, each row half a clump off
+## the last; a lane trodden into it from its near side, all but its last
+## row, its sides this far from its middle.
+const WHEAT_ROW := 8
+const CLUMP := 16
+const LANE := 38
+const LANE_SIDE := 18
+## Cut, its sheaves stand in stooks, where they lie in its rect.
+const STOOKS := {Vector2(11, 13): "stook_1", Vector2(35, 15): "stook_1", Vector2(55, 12): "stook_1", Vector2(24, 29): "stook_2"}
+## What stands of each vegetable in a cell of its row: young, then grown.
+const VEGETABLES := {
+	"cabbage": [[Vector2(4, 7), Vector2(12, 8), Vector2(5, 15), Vector2(13, 14)], [Vector2(8, 14)]],
+	"carrot": [[Vector2(4, 7), Vector2(12, 7), Vector2(4, 15), Vector2(12, 15)], [Vector2(4, 7), Vector2(12, 7), Vector2(4, 15), Vector2(12, 15)]],
+	"beet": [[Vector2(4, 7), Vector2(12, 7), Vector2(4, 15), Vector2(12, 15)], [Vector2(4, 7), Vector2(12, 8), Vector2(4, 15), Vector2(12, 15)]],
+	"leek": [[Vector2(8, 7), Vector2(8, 15)], [Vector2(8, 7), Vector2(8, 15)]],
+	"pumpkin": [[Vector2(4, 8), Vector2(12, 14)], [Vector2(8, 14)]],
+	"bean": [[Vector2(8, 14)], [Vector2(8, 14)]],
+}
+## In the ripe rows one in three is already taken, or not there yet.
+const TAKEN := {"cabbage": "cabbage_cut", "carrot": "carrot_out", "pumpkin": "pumpkin_3"}
 
-## Fields: a rect of tilled soil with its crop in rows (`veg`) or
-## a block of wheat, and the age it's dug at.
+## Fields: a rect of tilled soil sown with wheat, or with vegetables, a kind
+## a row (`rows`), and the age it's dug at.
 const FIELDS := [
-	{"rect": Rect2i(41, 36, 4, 2), "crop": "veg", "age": 0},
-	{"rect": Rect2i(36, 36, 4, 2), "crop": "veg", "age": 2},
-	{"rect": Rect2i(36, 39, 4, 2), "crop": "wheat", "age": 2},
-	{"rect": Rect2i(41, 39, 4, 2), "crop": "wheat", "age": 3},
-	{"rect": Rect2i(52, 60, 4, 2), "crop": "veg", "age": 4},
-	{"rect": Rect2i(57, 60, 4, 2), "crop": "wheat", "age": 4},
+	{"rect": Rect2i(41, 36, 4, 2), "rows": ["cabbage", "carrot"], "age": 0},
+	{"rect": Rect2i(36, 36, 4, 2), "rows": ["bean", "leek"], "age": 2},
+	{"rect": Rect2i(36, 39, 4, 2), "age": 2},
+	{"rect": Rect2i(41, 39, 4, 2), "age": 3},
+	{"rect": Rect2i(52, 60, 4, 2), "rows": ["beet", "pumpkin"], "age": 4},
+	{"rect": Rect2i(57, 60, 4, 2), "age": 4},
 ]
 ## Pastures: a ring of log fence round `rect`, open at `gate`. The ring is
 ## laid from beside the gate round to its other side, so each post leaves
@@ -57,8 +66,8 @@ const PASTURES := [
 	{"rect": Rect2i(56, 35, 5, 6), "gate": Vector2i(58, 40), "age": 2},
 	{"rect": Rect2i(34, 57, 6, 4), "gate": Vector2i(37, 57), "age": 4},
 ]
-## Each piece placed by hand, as Yards' (`tile` the pack's, `art` ours,
-## `flat` lying on the ground), with its set and the age it comes at; a
+## Each piece placed by hand, as Yards' (`art` one of our things, `grows` one
+## of what grows), with its set and the age it comes at; a
 ## `lamp` is the town's street lamp, lit at night.
 const PIECES := [
 	# The Hamlet: a scarecrow over the first plot.
@@ -67,27 +76,27 @@ const PIECES := [
 	# plots (by the road, over the gate's west lamp, it sat on its lantern).
 	{"lamp": true, "cell": Vector2i(46, 37), "set": "wayside", "age": 2},
 	{"lamp": true, "cell": Vector2i(50, 37), "set": "wayside", "age": 2},
-	{"tile": HAY, "cell": Vector2i(40, 38), "set": "farmstead", "age": 2},
+	{"grows": "hay_bale", "cell": Vector2i(40, 38), "set": "farmstead", "age": 2},
 	# The Town: the orchard's first rows and the farmstead's yard below the
 	# south wall.
-	{"tile": TREES[0], "cell": Vector2i(42, 57), "set": "orchard", "age": 3},
-	{"tile": TREES[1], "cell": Vector2i(44, 57), "set": "orchard", "age": 3},
-	{"tile": TREES[2], "cell": Vector2i(46, 57), "set": "orchard", "age": 3},
-	{"tile": TREES[0], "cell": Vector2i(43, 59), "set": "orchard", "age": 3},
-	{"tile": TREES[1], "cell": Vector2i(45, 59), "set": "orchard", "age": 3},
-	{"tile": TREES[2], "cell": Vector2i(47, 59), "set": "orchard", "age": 3},
-	{"tile": HAY, "cell": Vector2i(53, 57), "set": "farmstead", "age": 3},
+	{"grows": "orchard_apple", "cell": Vector2i(42, 57), "set": "orchard", "age": 3},
+	{"grows": "orchard_plum", "cell": Vector2i(44, 57), "set": "orchard", "age": 3},
+	{"grows": "orchard_pear_2", "cell": Vector2i(46, 57), "set": "orchard", "age": 3},
+	{"grows": "orchard_cherry", "cell": Vector2i(43, 59), "set": "orchard", "age": 3},
+	{"grows": "orchard_apple_2", "cell": Vector2i(45, 59), "set": "orchard", "age": 3},
+	{"grows": "orchard_plum", "cell": Vector2i(47, 59), "set": "orchard", "age": 3},
+	{"grows": "hay_rick", "cell": Vector2i(53, 57), "set": "farmstead", "age": 3},
 	{"art": "cart", "cell": Vector2i(55, 57), "set": "farmstead", "age": 3},
 	{"art": "well_small", "cell": Vector2i(59, 57), "set": "farmstead", "age": 3},
 	{"art": "woodpile", "cell": Vector2i(60, 57), "set": "farmstead", "age": 3},
 	# The City: the full farmland.
-	{"tile": TREES[2], "cell": Vector2i(42, 61), "set": "orchard", "age": 4},
-	{"tile": TREES[0], "cell": Vector2i(44, 61), "set": "orchard", "age": 4},
-	{"tile": TREES[1], "cell": Vector2i(46, 61), "set": "orchard", "age": 4},
-	{"tile": BERRIES, "cell": Vector2i(47, 57), "set": "orchard", "age": 4},
+	{"grows": "orchard_pear", "cell": Vector2i(42, 61), "set": "orchard", "age": 4},
+	{"grows": "orchard_plum", "cell": Vector2i(44, 61), "set": "orchard", "age": 4},
+	{"grows": "orchard_apple", "cell": Vector2i(46, 61), "set": "orchard", "age": 4},
+	{"grows": "bush_berry", "cell": Vector2i(47, 57), "set": "orchard", "age": 4},
 	{"art": "handcart", "cell": Vector2i(58, 59), "set": "farmstead", "age": 4},
 	{"art": "basket", "cell": Vector2i(52, 57), "set": "farmstead", "age": 4},
-	{"tile": HAY, "cell": Vector2i(35, 38), "set": "farmstead", "age": 4},
+	{"grows": "hay_rick", "cell": Vector2i(35, 38), "set": "farmstead", "age": 4},
 	{"art": "scarecrow", "cell": Vector2i(56, 60), "set": "farmstead", "age": 4},
 	# Off column 46 at row 35: a lamp there stands its lantern over the
 	# gate fork's signpost at (46, 34) (test_farmland).
@@ -105,7 +114,7 @@ static func plan(map: MapData, age: int) -> Array[Dictionary]:
 		return out
 	for field: Dictionary in FIELDS:
 		if int(field["age"]) <= age:
-			out.append_array(field_pieces(field["rect"], field["crop"], age))
+			out.append_array(field_pieces(field, age))
 	for pasture: Dictionary in PASTURES:
 		if int(pasture["age"]) <= age:
 			out.append_array(fence(pasture["rect"], pasture["gate"]))
@@ -115,20 +124,65 @@ static func plan(map: MapData, age: int) -> Array[Dictionary]:
 	return out
 
 
-## A field's flat pieces at `age`, over its soil (`tilled`): its wheat cell
-## by cell from the nine-slice, or a row of crops along each of its rows, its
-## stage the age's; none in the Ashes, the plot trampled bare.
-static func field_pieces(rect: Rect2i, crop: String, age: int) -> Array[Dictionary]:
+## A field at `age`, a piece a cell over its soil (`tilled`), `grows` what
+## stands or lies in it: [one of "nature", where its foot is in the cell]. Its
+## wheat, or its rows of vegetables; none in the Ashes, the plot trampled bare.
+static func field_pieces(field: Dictionary, age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var slice: Array = WHEAT[clampi(age - 3, 0, WHEAT.size() - 1)]
+	if age == 0:
+		return out
+	var rect: Rect2i = field["rect"]
+	var stands := {}
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
-			var tile: int = CROPS[clampi(age - 1, 0, CROPS.size() - 1)]
-			if crop == "wheat":
-				tile = slice[_part(y, rect.position.y, rect.end.y - 1)][_part(x, rect.position.x, rect.end.x - 1)]
-			elif age == 0:
-				continue
-			out.append({"tile": tile, "cell": Vector2i(x, y), "flat": true, "set": "field", "age": age})
+			var cell := Vector2i(x, y)
+			stands[cell] = _planted(field["rows"][y - rect.position.y], mini(age, 4), cell) if field.has("rows") else []
+			out.append({"grows": stands[cell], "cell": cell, "flat": true, "set": "field", "age": age})
+	if not field.has("rows"):
+		var wheat := _wheat(rect.size * MapView.TILE, WHEAT[mini(age - int(field["age"]), WHEAT.size() - 1)])
+		for one: Array in wheat:
+			var cell: Vector2i = (rect.position + Vector2i(((one[1] as Vector2) / MapView.TILE).floor())).clamp(rect.position, rect.end - Vector2i.ONE)
+			(stands[cell] as Array).append([one[0], one[1] - Vector2((cell - rect.position) * MapView.TILE)])
+	return out
+
+
+## A cell's plants of `kind`: sprouts, leaves, grown, ripe (`stage` 1 to 4),
+## none quite where the string said.
+static func _planted(kind: String, stage: int, cell: Vector2i) -> Array:
+	if stage == 1:
+		return [["sprout_%d" % (1 + cell.x % 2), Vector2(8, 7)], ["sprout_%d" % (1 + (cell.x + cell.y) % 2), Vector2(8, 15)]]
+	var out := []
+	for spot: Vector2 in VEGETABLES[kind][int(stage > 2)]:
+		var piece := "%s_%d" % [kind, stage]
+		if stage == 4 and TAKEN.has(kind) and out.is_empty() and (cell.x + cell.y) % 3 == 1:
+			piece = TAKEN[kind]
+		elif not WorldArt.has(Woods.FAMILY, piece):
+			piece += "_%d" % (1 + hash([cell, spot]) % 2)
+		out.append([piece, spot + Vector2(hash([spot, cell]) % 3 - 1, hash([cell.y, spot, cell.x]) % 2)])
+	return out
+
+
+## What stands in a wheat field of `size` pixels in its `look`: its clumps row
+## by row, ragged at both ends, round the lane; cut, its stubble and stooks.
+static func _wheat(size: Vector2i, look: String) -> Array:
+	var out := []
+	if look == "cut":
+		for y in range(0, size.y, MapView.TILE):
+			for x in range(0, size.x, MapView.TILE):
+				out.append(["wheat_cut_%d" % (1 + (x + y * 2) / MapView.TILE % 3), Vector2(x + 8, y + 15)])
+		for at: Vector2 in STOOKS:
+			out.append([STOOKS[at], at])
+		return out
+	for row in size.y / WHEAT_ROW:
+		var y := row * WHEAT_ROW + 6
+		var last := size.x / CLUMP - 1 + row % 2
+		for i in last + 1:
+			var x := i * CLUMP + (1 if row % 2 == 1 else 8 - i % 2)
+			var which := "end_%d" % (1 + (row + i) % 3) if i == 0 or i == last else str(1 + (i * 2 + row * 3) % 5)
+			var trodden := row > 0 and absi(x - LANE) < CLUMP / 2
+			if row > 0 and not trodden:
+				x += signi(x - LANE) * maxi(0, LANE_SIDE - absi(x - LANE))
+			out.append(["wheat_trodden_%d" % (1 + row % 2) if trodden else "wheat_%s_%s" % [look, which], Vector2(x, y + 4 * int(trodden))])
 	return out
 
 
@@ -144,11 +198,6 @@ static func tilled(map: MapData, age: int) -> Dictionary:
 					for x in range(rect.position.x, rect.end.x):
 						out[Vector2i(x, y)] = "soil"
 	return out
-
-
-## Which third of a nine-slice `at` takes between `first` and `last`.
-static func _part(at: int, first: int, last: int) -> int:
-	return 0 if at == first else (2 if at == last else 1)
 
 
 ## A pasture's fence round `rect`, open at `gate`: joined to its neighbours

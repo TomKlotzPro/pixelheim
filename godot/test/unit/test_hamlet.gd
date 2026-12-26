@@ -147,7 +147,7 @@ func test_a_ware_lies_only_on_what_stands() -> void:
 	for y in 5:
 		for x in 5:
 			map.grid[Vector2i(x, y)] = "grass"
-	var ware := {"tile": Yards.HAY, "cell": Vector2i(2, 2), "on": Vector2i(1, -4)}
+	var ware := {"grows": "hay_bale", "cell": Vector2i(2, 2), "on": Vector2i(1, -4)}
 	var bare: Array[Dictionary] = [ware]
 	assert_eq(Hamlet.plan(map, {}, bare)["pieces"].size(), 0, "nothing to lay it on")
 	var laid: Array[Dictionary] = [{"art": "barrel", "cell": Vector2i(2, 2)}, ware]

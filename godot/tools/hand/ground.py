@@ -17,7 +17,7 @@ Nothing in a block touches its border, so the shader deals them by a hash, mirro
 """
 from kit import *
 
-LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'peat', 'snowfield', 'ashfield', 'earth', 'rime', 'cinders', 'soil', 'fen']
+LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'peat', 'snowfield', 'ashfield', 'earth', 'rime', 'cinders', 'soil', 'pool']
 MARKS = [C('plaster', 5), C('thatch', 5), C('thatch', 3), C('red', 2), C('lilac', 2), C('lilac', 1), C('flame', 0), C('flame', 2)]
 WHITE, GOLD, OCHRE, RED, LILAC, VIOLET, EMBER, FLARE = range(8, 16)
 STONES = [C('stone', t) for t in (1, 2, 3, 4, 5)] + [C('grass', 2), C('grass', 3), C('grass', 4)]
@@ -100,7 +100,7 @@ CLUMPS = [
     '...a...../.a.b..a../.b.cb.b.a/.cbcb.bcb/a.cbccbc./bcccbcbcb/.cdccdcc./..ddcdd..',
     '.....a.a...../..a..b.b..a../a.b.cb.cb.b.a/.bcb.ccbc.cb./..ccbccbccbc./.cbcccdcccc../...ccddcdc.../....d.dd.....',
 ]
-FLOWERS = ['.w./wyw/.w./.s.', 'ww/wy/.s', '.y./yoy/.y./.s.', 'w', 'w.w/...', 'l../ll./vls/.vs/..s', '.r./rrr/.r./.s.']
+FLOWERS = ['.w./wyw/.w./.s.', 'ww/wy/.s', '.y../yoy./.ys./..s.', 'w', 'w.w/...', 'l../ll./vls/.vs/..s', 'rr./rrr/.rs/..s']
 TONE = {'a': 6, 'b': 5, 'c': 3, 'd': 2, 's': 2, 'w': WHITE, 'y': GOLD, 'o': OCHRE, 'r': RED, 'l': LILAC, 'v': VIOLET}
 TUFT = {'a': 5, 'c': 3, 'd': 2, 'b': 4}
 

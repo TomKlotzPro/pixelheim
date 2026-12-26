@@ -1,6 +1,8 @@
-"""All that grows and all that lies: the trees (trees.py), bushes, ferns, stumps, flowers, tufts, reeds, wheat, rocks.
+"""All that grows and all that lies: the trees (trees.py), bushes, ferns, stumps, flowers, tufts, reeds, rocks, and
+what is sown (fields.py).
 python nature.py [folder]    draws every piece from nothing and packs the family `nature`, in assets/world or there"""
 import sys
+from fields import LIES, STILL as SOWN_STILL, WADED, fields
 from trees import *
 
 GREEN = {'h': C('grass', 5), 'a': C('grass', 4), 'g': C('grass', 2), 's': C('grass', 1), 'd': C('grass', 0),
@@ -304,7 +306,7 @@ def reeds():
 
 
 def meadow():
-    """Tall grass in seed, heather, and wheat at its four ages."""
+    """Tall grass in seed, and heather."""
     out = {}
     for n, blades in enumerate((
             ((2, 8, -2), (4, 14, -2), (5, 10, 1), (7, 16, 1), (9, 12, -1), (10, 15, 3), (12, 9, 3)), ((3, 12, -3), (4, 9, -1), (6, 15, -1), (8, 11, 2), (9, 17, 2), (12, 13, 2), (12, 7, 3)),
@@ -320,50 +322,7 @@ def meadow():
         out['grass_tall_%d' % (n + 1)] = trim(c, line=False)
     ling = {**GREEN, 'R': C('petal', 2), 'r': C('petal', 1), 'x': C('petal', 0), 'v': C('lilac', 2), 'V': C('lilac', 3)}
     out['heather_1'], out['heather_2'] = (drawn(rows, ling) for rows in HEATHER)
-    for age, (rows, key) in enumerate(((WHEAT['1'], GREEN), (WHEAT['2'], GREEN), (WHEAT['3'], IN_EAR), (WHEAT['3'], RIPE))):  # as wide as a cell: a field closes
-        out['wheat_%d' % (age + 1)] = drawn(rows, key)
     return out
-
-
-WHEAT = {'1': '''
-..h.......h.....
-h.a..h..h.a...h.
-.aga..aha.gah.ag
-.gsg..gsg.sg.gsg
-..s....s...s..s.''', '2': '''
-..h.....h.......
-..a..h..a..h...h
-h.a..a.ha..a..ha
-a.ga.a.ag..ah.ag
-ga.ga.ga.a.ga.ga
-ga.gagga.gaga.gg
-ga.gasgaggagasgg
-ggsgagggagsggsga
-sgsggsgsagsgssgg
-sgsggsgsgdsgsdgs
-dsdsgdsdsdsdsdds''', '3': '''
-....Y...........
-...Yyo......Y...
-.Y.yYo.....Yyo..
-YyoYyo..Y..yYo.Y
-yYoyoo.Yyo.Yyo.y
-Yyo.oT.yYo.yoo.Y
-yoo.tT.Yyo..oT.y
-ToTYtT.yooT.tT.T
-tTtYyo.ToT.Yt.Tt
-tTtyYoYTtT.YyoTt
-tTTYyoyotTTyYoTt
-ttTyooyotTtYyoTt
-tkTtotTotTtyootT
-tkTtkTttkTttokTt
-tkTtkTttkTtkTkTt
-tkttkTtkkttkTktt
-kkttkttkkttkttkt
-kkttkktkkktkttkt
-kdktdktdkktdktdk
-ddkddkddkddkddkd'''}
-RIPE = {'Y': C('amber', 5), 'y': C('amber', 4), 'o': C('amber', 3), 'T': C('thatch', 4), 't': C('thatch', 3), 'k': C('thatch', 2), 'd': C('thatch', 1)}
-IN_EAR = {'Y': C('grass', 5), 'y': C('grass', 4), 'o': C('grass', 3), 'T': C('grass', 3), 't': C('grass', 2), 'k': C('grass', 1), 'd': C('grass', 0)}
 
 
 def bush(w, h, seed, lumps, ramp='leaf', dots=(), snow=False, **look):
@@ -491,26 +450,6 @@ def fallen():
     return out
 
 
-def drape(c, ramp, x0, x1, deep, seed, tones=(5, 4, 3, 2)):
-    """What lies along a top and hangs a little over it, moss or snow, from `x0` to `x1`; `deep`: how far down it comes."""
-    g = rng(seed)
-    solid = c.a.copy()
-    drop = 0
-    for x in range(x0, x1 + 1):
-        ys = np.nonzero(solid[:, x])[0] if 0 <= x < c.w else []
-        if not len(ys):
-            continue
-        end = min(x - x0, x1 - x)  # thin at both ends
-        if (x - x0) % 2 == 0:
-            drop = int(g.integers(-1, 3))
-        n = max(1, min(deep + drop, 1 + end))
-        for j in range(n):
-            f = j / max(1, n - 1) if n > 1 else 0
-            t = tones[0] if j == 0 else tones[min(len(tones) - 1, 1 + int(f * (len(tones) - 2) + (x - x0) / (x1 - x0) * .8))]
-            if ys[0] + j < c.h and solid[ys[0] + j, x]:
-                c.dot(x, ys[0] + j, C(ramp, t))
-
-
 def rock(w, h, facets, ridges=(), tuck=(3, 1, 1), lifts=(), ramp='stone', moss=(), snow=(), extra=()):
     """Planes cut by hand: `facets` (tone, its corners), each over the last; `ridges` (x0, y0, x1, y1, tone): edges that
     catch the light, and cracks; `tuck`: how much its lowest rows draw in; `lifts` (x, wide): where grass has got under
@@ -604,19 +543,22 @@ def crown_box(c):
     return [int(xs.min()) - 1, int(ys.min()) - 1, int(np.ptp(xs)) + 3, int(np.ptp(ys)) + 3]
 
 
-STILL = ('stump', 'log', 'rock', 'stone', 'boulder', 'mushroom')
+STILL = ('stump', 'log', 'rock', 'stone', 'boulder', 'mushroom') + SOWN_STILL
 
 
 def pieces():
     """{name: (cel, facts)}: its foot (the middle of its base, on the row the outline ends) and what of it sways."""
     out = {}
     wood = trees()
-    for name, c in {**wood, **tufts(), **flowers(), **reeds(), **meadow(), **low(), **rocks()}.items():
+    for name, c in {**wood, **tufts(), **flowers(), **reeds(), **meadow(), **low(), **rocks(), **fields()}.items():
         facts = {'foot': c.foot}
         if name in wood:
             facts['sway'] = crown_box(c)
         elif not name.startswith(STILL):
             facts['sway'] = 'whole'
+        for fact, names in (('lies', LIES), ('wade', WADED)):
+            if name.startswith(names):
+                facts[fact] = True
         out[name] = (c, facts)
     return out
 
