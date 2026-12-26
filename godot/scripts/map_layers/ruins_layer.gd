@@ -19,6 +19,6 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add_each("ruins", ceili(view.ruins.size() / float(A_SLICE)), func(i: int) -> void:
 		for one: Dictionary in view.ruins.slice(i * A_SLICE, (i + 1) * A_SLICE):
 			if one["piece"] == Ruins.STONE:
-				view.add_wood(Ruins.STONE, HouseArt.foot_of(Rect2i(one["cell"], Vector2i.ONE)))
+				WoodsLayer.add_wood(view, Ruins.STONE, HouseArt.foot_of(Rect2i(one["cell"], Vector2i.ONE)))
 			else:
 				HouseArt.stand_on_row(view, one["piece"], one["cell"], one["wide"]))

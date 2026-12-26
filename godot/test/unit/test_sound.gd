@@ -11,6 +11,13 @@ extends GutTest
 const DOC := "res://assets/data/audio.json"
 
 
+## The mixer as the player set it: a jingle that a test before this one
+## played may still hold the music back, letting go by the machine's clock.
+func before_each() -> void:
+	if Sound._duck != null and Sound._duck.is_valid():
+		Sound._duck.custom_step(60.0)
+
+
 func after_each() -> void:
 	Sound.withheld = false
 
@@ -848,7 +855,7 @@ func test_the_web_hushes_the_music_around_a_build() -> void:
 		Sound._ease_hush(1.0 / 60.0)
 	assert_almost_eq(level.call("Music"), music, 0.01, "back where the player set it")
 	assert_eq(Sound.hushed, 0.0)
-	assert_true(preload("res://scripts/world.gd").DOOR_FADE >= Sound.HUSH_S, "a dark fade is long enough to hush under")
+	assert_true(Crossing.DOOR_FADE >= Sound.HUSH_S, "a dark fade is long enough to hush under")
 	Sound.hushes_builds = false
 	Sound.hush()
 	Sound._ease_hush(0.1)
@@ -864,6 +871,12 @@ class BareWorld extends World:
 		hud.root = CanvasLayer.new()
 		add_child(hud)
 		add_child(hud.root)
+		crossing = Crossing.new()
+		crossing.world = self
+		add_child(crossing)
+		arrival = Arrival.new()
+		arrival.world = self
+		add_child(arrival)
 
 	func _process(_delta: float) -> void:
 		pass
@@ -881,7 +894,7 @@ func test_the_hero_is_gone_into_the_door_before_the_place_changes() -> void:
 	for web: bool in [false, true]:
 		Sound.hushes_builds = web
 		var seen: Array = []
-		world._through_door(func() -> void: seen.append(world.player.modulate.a))
+		world.crossing._through_door(func() -> void: seen.append(world.player.modulate.a))
 		await wait_until(func() -> bool: return not seen.is_empty(), 2.0)
 		assert_almost_eq(seen[0], 0.0, 0.1, "gone as the place changes, web: %s" % web)
 		assert_eq(world.player.modulate.a, 1.0, "back in the new place, web: %s" % web)
@@ -929,7 +942,7 @@ func test_a_map_built_without_a_door_waits_on_the_hush_too() -> void:
 ## the Night of Bells: World.hushed_build(true)) asked while a change of
 ## place holds the hush isn't dropped, the story having moved on: it waits
 ## for that change to end, then hushes and builds. Off the web too, behind a
-## dark fade (_through_dark holds _passing there).
+## dark fade (_through_dark holds `passing` there).
 func test_a_story_build_waits_out_a_change_of_place() -> void:
 	var world: BareWorld = add_child_autofree(BareWorld.new())
 	var was: bool = Sound.hushes_builds
@@ -944,11 +957,11 @@ func test_a_story_build_waits_out_a_change_of_place() -> void:
 	await wait_until(func() -> bool: return built.size() == 2, 2.0)
 	assert_eq(built, ["door", "story"] as Array[String], "the story's built after the change under way, not dropped")
 	Sound.hushes_builds = false
-	world._passing = true
+	world.crossing.passing = true
 	build.call("dawn", true)
 	await wait_process_frames(3)
 	assert_eq(built.size(), 2, "not built while the dark fade runs")
-	world._passing = false
+	world.crossing.passing = false
 	await wait_until(func() -> bool: return built.size() == 3, 1.0)
 	assert_eq(built[-1], "dawn", "built once it has")
 	Sound.hushes_builds = was

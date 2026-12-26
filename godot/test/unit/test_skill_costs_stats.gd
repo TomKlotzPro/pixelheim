@@ -47,16 +47,16 @@ func test_a_slot_shows_its_cost_and_goes_red_when_the_hero_cant_pay() -> void:
 	var cost := int(Skills.docked(hero)[0]["mpCost"])
 	hero.mp = cost
 	dock._process(0.0)
-	var tag: Label = dock.slots[0]["cost"]
+	var tag: Label = dock.skills_row.slots[0]["cost"]
 	assert_true(tag.visible)
 	assert_eq(tag.text, str(cost), "digits alone, so French fits")
 	assert_eq(tag.get_theme_color("font_color"), HudDockScript.PRINT)
 	hero.mp = cost - 1
 	dock._process(0.0)
-	assert_eq(tag.get_theme_color("font_color"), HudDockScript.TOO_DEAR, "too dear: red")
-	assert_eq(dock.slots[0]["slot"].modulate.a, 1.0, "the slot dims its art, not the cost")
-	assert_lt(dock.slots[0]["art"].modulate.a, 1.0)
-	assert_false(dock.slots[5]["cost"].is_visible_in_tree(), "no skill on key 6, no cost")
+	assert_eq(tag.get_theme_color("font_color"), HudSlots.TOO_DEAR, "too dear: red")
+	assert_eq(dock.skills_row.slots[0]["slot"].modulate.a, 1.0, "the slot dims its art, not the cost")
+	assert_lt(dock.skills_row.slots[0]["art"].modulate.a, 1.0)
+	assert_false(dock.skills_row.slots[5]["cost"].is_visible_in_tree(), "no skill on key 6, no cost")
 
 
 ## PIX-694: the potion's slot, the heal key's name and how many are left.
@@ -65,13 +65,13 @@ func test_the_dock_counts_the_potions_left() -> void:
 	GameState.pack.items = {"potion_hp": 2, "greater_potion": 1, "bread": 4}
 	var dock := _dock()
 	dock._process(0.0)
-	assert_eq(_words(dock.potion["key"]).text, "H")
-	assert_eq(dock.potion["cost"].text, "x3", "every health potion, no bread")
+	assert_eq(_words(dock.skills_row.potion["key"]).text, "H")
+	assert_eq(dock.skills_row.potion["cost"].text, "x3", "every health potion, no bread")
 	GameState.pack.items = {}
 	dock.refresh()
 	dock._process(0.0)
-	assert_eq(dock.potion["cost"].text, "x0")
-	assert_eq(dock.potion["cost"].get_theme_color("font_color"), HudDockScript.LOW, "red")
+	assert_eq(dock.skills_row.potion["cost"].text, "x0")
+	assert_eq(dock.skills_row.potion["cost"].get_theme_color("font_color"), HudDockScript.LOW, "red")
 
 
 func test_cant_pay_counts_the_health_a_skill_takes_too() -> void:
@@ -97,7 +97,7 @@ func test_six_costs_stand_clear_of_the_keys_and_the_icons() -> void:
 	dock._process(0.0)
 	await wait_process_frames(3)
 	var seen: Array[Rect2] = []
-	for slot: Dictionary in dock.slots:
+	for slot: Dictionary in dock.skills_row.slots:
 		var cost := (slot["cost"] as Control).get_global_rect()
 		assert_false(cost.intersects((slot["key"] as Control).get_global_rect()), "clear of its key")
 		assert_false(cost.intersects((slot["art"] as Control).get_global_rect()), "clear of its icon")
@@ -255,7 +255,7 @@ func test_every_stat_has_its_icon() -> void:
 func test_the_hp_bar_wears_an_ailments_colour_while_it_lasts() -> void:
 	_lend("rogue")
 	var dock := _dock()
-	var fill: TextureRect = dock.bars["hp"]["tube"].fill
+	var fill: TextureRect = dock.plate.bars["hp"]["tube"].fill
 	dock._process(0.0)
 	assert_eq(fill.texture, HudArt.texture("fill_hp"), "whole: red")
 	var ailments: Ailments = dock.world.player.ailments
@@ -268,7 +268,7 @@ func test_the_hp_bar_wears_an_ailments_colour_while_it_lasts() -> void:
 	ailments.clear()
 	dock._process(0.0)
 	assert_eq(fill.texture, HudArt.texture("fill_hp"), "cured: red again")
-	for kind: String in HudDockScript.AILING:
+	for kind: String in HudCorner.AILING:
 		for other: String in ["hp", "en", "mp"]:
 			assert_ne(HudArt.texture("fill_" + kind).get_image().get_data(), HudArt.texture("fill_" + other).get_image().get_data(), "%s: no other tube's colour (%s)" % [kind, other])
 
@@ -277,11 +277,11 @@ func test_the_hp_bar_wears_an_ailments_colour_while_it_lasts() -> void:
 func test_a_refused_slot_flashes_and_settles() -> void:
 	_lend("mage")
 	var dock := _dock()
-	var slot: Control = dock.slots[1]["slot"]
-	dock.refuse(1)
-	dock.refuse(1)
-	assert_eq(slot.modulate, HudDockScript.REFUSED, "lit at once")
-	assert_eq(dock.slots[0]["slot"].modulate, Color.WHITE, "its own slot only")
-	dock.refuse(9)
-	await wait_seconds(HudDockScript.REFUSED_S + 0.1)
+	var slot: Control = dock.skills_row.slots[1]["slot"]
+	dock.skills_row.refuse(1)
+	dock.skills_row.refuse(1)
+	assert_eq(slot.modulate, HudSlots.REFUSED, "lit at once")
+	assert_eq(dock.skills_row.slots[0]["slot"].modulate, Color.WHITE, "its own slot only")
+	dock.skills_row.refuse(9)
+	await wait_seconds(HudSlots.REFUSED_S + 0.1)
 	assert_eq(slot.modulate, Color.WHITE, "and back")

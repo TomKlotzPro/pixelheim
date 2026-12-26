@@ -109,7 +109,7 @@ func step_turning() -> void:
 	await _turning()
 
 
-## `lookbook [perf] [film] [--only NAME] [--out DIR] [--looks a,b]`: the
+## `lookbook [perf] [film] [--only NAME] [--half 1] [--out DIR] [--looks a,b]`: the
 ## look book (PIX-220), every staged scene saved and on one sheet, in each
 ## of the app's looks named (PIX-227); tools/lookbook.sh runs it.
 func step_lookbook() -> void:
@@ -120,6 +120,7 @@ func step_lookbook() -> void:
 	# would stop the hero's animations for the whole book.
 	book.with_motion = flags.has("film")
 	book.only = flags.list("--only")
+	book.half = int(flags.value("--half", "0"))
 	book.looks = Lookbook.looks_from(flags)
 	book.out_dir = flags.value("--out", book.out_dir)
 	world.add_child(book)
@@ -149,7 +150,7 @@ func step_overflow() -> void:
 	# And the HUD's own lines, which no screen holds (PIX-683:
 	# the French Next line ran off both edges in Large reading text).
 	var canvas := Rect2(Vector2.ZERO, Touch.view_size(world)).grow(Layout.SLACK)
-	for piece: Array in [["next", world.hud.objective_box], ["plate", world.messages.message_box]] if world.view != null else []:
+	for piece: Array in [["next", world.hud.next.objective_box], ["plate", world.messages.message_box]] if world.view != null else []:
 		var box: Control = piece[1]
 		var rect := Rect2(box.get_global_rect().position + world.hud.root.offset, box.size)
 		if box.is_visible_in_tree() and box.modulate.a > 0.0 and not canvas.encloses(rect):

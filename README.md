@@ -85,7 +85,7 @@ godot --headless --path godot -s res://addons/gut/gut_cmdln.gd # the unit tests 
 godot/tools/flows.sh                                          # the release flows, with screenshots (--quiet: headless)
 godot/tools/flows.sh --boot                                   # every map booted, by day and at night
 python3 godot/tools/synth.py                                  # re-render the generated sounds and themes
-python3 godot/tools/mapgen.py                                 # maps from their sketches in godot/maps-src/
+python3 godot/tools/mapgen.py                                 # maps from their sketches in godot/maps-src/ (--read: the other way)
 ```
 
 **Paid art.** The world, its people, beasts, bosses and rooms are drawn for this game (`godot/tools/hand/`, committed). The item, skill and ailment icons come from Shade's paid packs (with his free CC0 ones), the sounds and music from Leohpaz's. None of what was bought may be redistributed, so it lives in the private `TomKlotzPro/pixelheim-assets` repository. `scripts/fetch-private-art.sh` installs it with your GitHub login, and the deploy fetches it with a read-only deploy key. The game requires it (PIX-558): every build players get has it, so a checkout without it stops at boot and names the script.
@@ -100,7 +100,7 @@ godot/                 the game (Godot 4.7, GDScript)
     state/             the rules and the save: GameState (autoload) and pure static classes
                        - SaveCodec, Bestiary, Economy, Skills, Quests, Town... - tested with GUT
     world.gd           the play: actors, the HUD, interaction, combat, music
-    map_view.gd        a map as drawn: ground, houses, rooms, dungeons, props, chests
+    map_view.gd        a map as drawn: the order its parts go in, each a layer in map_layers/ (ground, props, lights...)
     *_screen.gd        menus and screens, all styled by ui_style.gd
     puny_*.gd          Shade's art laid over the maps: terrain, dungeons, the town, props
   assets/              art (Shade's CC0 packs), fonts, audio, and the game's data:

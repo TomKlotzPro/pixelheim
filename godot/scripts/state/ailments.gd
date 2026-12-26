@@ -7,7 +7,6 @@ extends RefCounted
 ## higher duration and power, never stacking (rollInfliction).
 
 const TURN_SECONDS := 1.0
-const VERBS := {"poison": "Poison", "burn": "The burn"}
 
 ## An ailment's name for the player, in their language (PIX-196): the
 ## kinds are ids.

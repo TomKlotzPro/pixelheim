@@ -1,16 +1,6 @@
 {
   "monsters": {
-    "slime": {
-      "id": "slime",
-      "name": "Slime",
-      "sprite": "slime",
-      "maxHp": 14,
-      "attack": 5,
-      "defense": 0,
-      "xp": 8,
-      "gold": 4,
-      "level": 1
-    },
+    "slime": {"id": "slime", "name": "Slime", "sprite": "slime", "maxHp": 14, "attack": 5, "defense": 0, "xp": 8, "gold": 4, "level": 1},
     "goblin": {
       "id": "goblin",
       "name": "Goblin",
@@ -21,24 +11,9 @@
       "xp": 12,
       "gold": 8,
       "level": 2,
-      "inflicts": {
-        "kind": "poison",
-        "chance": 0.2,
-        "turns": 2,
-        "power": 2
-      }
+      "inflicts": {"kind": "poison", "chance": 0.2, "turns": 2, "power": 2}
     },
-    "skeleton": {
-      "id": "skeleton",
-      "name": "Skeleton",
-      "sprite": "skeleton",
-      "maxHp": 26,
-      "attack": 9,
-      "defense": 2,
-      "xp": 17,
-      "gold": 12,
-      "level": 3
-    },
+    "skeleton": {"id": "skeleton", "name": "Skeleton", "sprite": "skeleton", "maxHp": 26, "attack": 9, "defense": 2, "xp": 17, "gold": 12, "level": 3},
     "wolf": {
       "id": "wolf",
       "name": "Dire Wolf",
@@ -49,24 +24,9 @@
       "xp": 23,
       "gold": 14,
       "level": 4,
-      "drops": [
-        {
-          "itemId": "wolf_pelt",
-          "chance": 0.5
-        }
-      ]
+      "drops": [{"itemId": "wolf_pelt", "chance": 0.5}]
     },
-    "orc": {
-      "id": "orc",
-      "name": "Orc Raider",
-      "sprite": "orc",
-      "maxHp": 42,
-      "attack": 14,
-      "defense": 4,
-      "xp": 30,
-      "gold": 22,
-      "level": 5
-    },
+    "orc": {"id": "orc", "name": "Orc Raider", "sprite": "orc", "maxHp": 42, "attack": 14, "defense": 4, "xp": 30, "gold": 22, "level": 5},
     "ghost": {
       "id": "ghost",
       "name": "Ghost",
@@ -77,12 +37,7 @@
       "xp": 38,
       "gold": 26,
       "level": 6,
-      "inflicts": {
-        "kind": "stun",
-        "chance": 0.25,
-        "turns": 1,
-        "power": 0
-      }
+      "inflicts": {"kind": "stun", "chance": 0.25, "turns": 1, "power": 0}
     },
     "golem": {
       "id": "golem",
@@ -94,12 +49,7 @@
       "xp": 48,
       "gold": 34,
       "level": 7,
-      "inflicts": {
-        "kind": "stun",
-        "chance": 0.3,
-        "turns": 1,
-        "power": 0
-      }
+      "inflicts": {"kind": "stun", "chance": 0.3, "turns": 1, "power": 0}
     },
     "troll": {
       "id": "troll",
@@ -111,12 +61,7 @@
       "xp": 60,
       "gold": 45,
       "level": 8,
-      "inflicts": {
-        "kind": "stun",
-        "chance": 0.25,
-        "turns": 1,
-        "power": 0
-      }
+      "inflicts": {"kind": "stun", "chance": 0.25, "turns": 1, "power": 0}
     },
     "wyvern": {
       "id": "wyvern",
@@ -128,12 +73,7 @@
       "xp": 75,
       "gold": 60,
       "level": 9,
-      "inflicts": {
-        "kind": "poison",
-        "chance": 0.4,
-        "turns": 3,
-        "power": 5
-      }
+      "inflicts": {"kind": "poison", "chance": 0.4, "turns": 3, "power": 5}
     },
     "dragon": {
       "id": "dragon",
@@ -145,20 +85,8 @@
       "xp": 150,
       "gold": 250,
       "level": 10,
-      "drops": [
-        {
-          "itemId": "dragon_scale",
-          "chance": 1.0,
-          "once": "fafnyr_scale",
-          "after": 0.1
-        }
-      ],
-      "inflicts": {
-        "kind": "burn",
-        "chance": 0.45,
-        "turns": 2,
-        "power": 8
-      }
+      "drops": [{"itemId": "dragon_scale", "chance": 1.0, "once": "fafnyr_scale", "after": 0.1}],
+      "inflicts": {"kind": "burn", "chance": 0.45, "turns": 2, "power": 8}
     },
     "boneknight": {
       "id": "boneknight",
@@ -181,24 +109,9 @@
       "xp": 105,
       "gold": 80,
       "level": 12,
-      "inflicts": {
-        "kind": "stun",
-        "chance": 0.3,
-        "turns": 1,
-        "power": 0
-      }
+      "inflicts": {"kind": "stun", "chance": 0.3, "turns": 1, "power": 0}
     },
-    "mimic": {
-      "id": "mimic",
-      "name": "Mimic",
-      "sprite": "mimic",
-      "maxHp": 160,
-      "attack": 37,
-      "defense": 12,
-      "xp": 120,
-      "gold": 100,
-      "level": 13
-    },
+    "mimic": {"id": "mimic", "name": "Mimic", "sprite": "mimic", "maxHp": 160, "attack": 37, "defense": 12, "xp": 120, "gold": 100, "level": 13},
     "imp": {
       "id": "imp",
       "name": "Fire Imp",
@@ -209,18 +122,8 @@
       "xp": 140,
       "gold": 100,
       "level": 14,
-      "drops": [
-        {
-          "itemId": "imp_horn",
-          "chance": 0.3
-        }
-      ],
-      "inflicts": {
-        "kind": "burn",
-        "chance": 0.4,
-        "turns": 2,
-        "power": 9
-      },
+      "drops": [{"itemId": "imp_horn", "chance": 0.3}],
+      "inflicts": {"kind": "burn", "chance": 0.4, "turns": 2, "power": 9},
       "shoots": "flame"
     },
     "crab": {
@@ -233,24 +136,9 @@
       "xp": 18,
       "gold": 8,
       "level": 3,
-      "drops": [
-        {
-          "itemId": "sea_glass",
-          "chance": 0.25
-        }
-      ]
+      "drops": [{"itemId": "sea_glass", "chance": 0.25}]
     },
-    "pirate": {
-      "id": "pirate",
-      "name": "Smuggler",
-      "sprite": "pirate",
-      "maxHp": 30,
-      "attack": 11,
-      "defense": 2,
-      "xp": 22,
-      "gold": 16,
-      "level": 4
-    },
+    "pirate": {"id": "pirate", "name": "Smuggler", "sprite": "pirate", "maxHp": 30, "attack": 11, "defense": 2, "xp": 22, "gold": 16, "level": 4},
     "pirate_gunner": {
       "id": "pirate_gunner",
       "name": "Smuggler Gunner",
@@ -274,17 +162,7 @@
       "gold": 50,
       "level": 6
     },
-    "king_slime": {
-      "id": "king_slime",
-      "name": "King Slime",
-      "sprite": "king_slime",
-      "maxHp": 60,
-      "attack": 13,
-      "defense": 3,
-      "xp": 40,
-      "gold": 20,
-      "level": 6
-    },
+    "king_slime": {"id": "king_slime", "name": "King Slime", "sprite": "king_slime", "maxHp": 60, "attack": 13, "defense": 3, "xp": 40, "gold": 20, "level": 6},
     "goblin_digger": {
       "id": "goblin_digger",
       "name": "Goblin Digger",
@@ -295,12 +173,7 @@
       "xp": 26,
       "gold": 14,
       "level": 5,
-      "drops": [
-        {
-          "itemId": "blackiron_ore",
-          "chance": 0.2
-        }
-      ]
+      "drops": [{"itemId": "blackiron_ore", "chance": 0.2}]
     },
     "goblin_spear": {
       "id": "goblin_spear",
@@ -313,17 +186,7 @@
       "gold": 18,
       "level": 6
     },
-    "iron_demon": {
-      "id": "iron_demon",
-      "name": "Iron Demon",
-      "sprite": "iron_demon",
-      "maxHp": 80,
-      "attack": 18,
-      "defense": 7,
-      "xp": 60,
-      "gold": 30,
-      "level": 8
-    },
+    "iron_demon": {"id": "iron_demon", "name": "Iron Demon", "sprite": "iron_demon", "maxHp": 80, "attack": 18, "defense": 7, "xp": 60, "gold": 30, "level": 8},
     "turncoat": {
       "id": "turncoat",
       "name": "Turncoat",
@@ -334,12 +197,7 @@
       "xp": 40,
       "gold": 34,
       "level": 8,
-      "drops": [
-        {
-          "itemId": "old_steel",
-          "chance": 0.25
-        }
-      ]
+      "drops": [{"itemId": "old_steel", "chance": 0.25}]
     },
     "turncoat_bowman": {
       "id": "turncoat_bowman",
@@ -363,12 +221,7 @@
       "xp": 50,
       "gold": 42,
       "level": 9,
-      "inflicts": {
-        "kind": "poison",
-        "chance": 0.25,
-        "turns": 3,
-        "power": 5
-      }
+      "inflicts": {"kind": "poison", "chance": 0.25, "turns": 3, "power": 5}
     },
     "hollow_guard": {
       "id": "hollow_guard",
@@ -380,12 +233,7 @@
       "xp": 52,
       "gold": 40,
       "level": 9,
-      "drops": [
-        {
-          "itemId": "old_steel",
-          "chance": 0.3
-        }
-      ]
+      "drops": [{"itemId": "old_steel", "chance": 0.3}]
     },
     "frost_wolf": {
       "id": "frost_wolf",
@@ -397,12 +245,7 @@
       "xp": 46,
       "gold": 40,
       "level": 9,
-      "drops": [
-        {
-          "itemId": "wolf_pelt",
-          "chance": 0.4
-        }
-      ]
+      "drops": [{"itemId": "wolf_pelt", "chance": 0.4}]
     },
     "yeti": {
       "id": "yeti",
@@ -414,12 +257,7 @@
       "xp": 58,
       "gold": 48,
       "level": 10,
-      "drops": [
-        {
-          "itemId": "yeti_fur",
-          "chance": 0.35
-        }
-      ]
+      "drops": [{"itemId": "yeti_fur", "chance": 0.35}]
     },
     "wendigo": {
       "id": "wendigo",
@@ -431,12 +269,7 @@
       "xp": 60,
       "gold": 50,
       "level": 10,
-      "inflicts": {
-        "kind": "stun",
-        "chance": 0.2,
-        "turns": 1,
-        "power": 0
-      }
+      "inflicts": {"kind": "stun", "chance": 0.2, "turns": 1, "power": 0}
     },
     "frost_mammoth": {
       "id": "frost_mammoth",
@@ -448,12 +281,7 @@
       "xp": 80,
       "gold": 55,
       "level": 11,
-      "drops": [
-        {
-          "itemId": "yeti_fur",
-          "chance": 0.5
-        }
-      ]
+      "drops": [{"itemId": "yeti_fur", "chance": 0.5}]
     },
     "frost_drake": {
       "id": "frost_drake",
@@ -465,12 +293,7 @@
       "xp": 110,
       "gold": 60,
       "level": 12,
-      "inflicts": {
-        "kind": "stun",
-        "chance": 0.2,
-        "turns": 1,
-        "power": 0
-      }
+      "inflicts": {"kind": "stun", "chance": 0.2, "turns": 1, "power": 0}
     }
   },
   "regions": {
@@ -478,271 +301,96 @@
       "name": "the Whispering Forest",
       "dropFloor": 1,
       "eliteChance": 0.08,
-      "monsters": [
-        {
-          "monsterId": "slime",
-          "weight": 4
-        },
-        {
-          "monsterId": "goblin",
-          "weight": 4
-        },
-        {
-          "monsterId": "wolf",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "slime", "weight": 4}, {"monsterId": "goblin", "weight": 4}, {"monsterId": "wolf", "weight": 2}]
     },
     "marsh": {
       "name": "the Sunken Marsh",
       "dropFloor": 4,
       "eliteChance": 0.12,
-      "monsters": [
-        {
-          "monsterId": "skeleton",
-          "weight": 4
-        },
-        {
-          "monsterId": "ghost",
-          "weight": 3
-        },
-        {
-          "monsterId": "wolf",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "skeleton", "weight": 4}, {"monsterId": "ghost", "weight": 3}, {"monsterId": "wolf", "weight": 2}]
     },
     "ash": {
       "name": "the Ash Fields",
-      "renamed": [
-        {"healed": 50, "name": "the Greening"},
-        {"healed": 160, "name": "the Lantern Meadows"}
-      ],
+      "renamed": [{"healed": 50, "name": "the Greening"}, {"healed": 160, "name": "the Lantern Meadows"}],
       "dropFloor": 7,
       "eliteChance": 0.15,
-      "monsters": [
-        {
-          "monsterId": "orc",
-          "weight": 4
-        },
-        {
-          "monsterId": "wyvern",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "orc", "weight": 4}, {"monsterId": "wyvern", "weight": 2}]
     },
     "deepwood": {
       "name": "the Deepwood",
       "dropFloor": 8,
       "eliteChance": 0.18,
-      "monsters": [
-        {
-          "monsterId": "troll",
-          "weight": 4
-        },
-        {
-          "monsterId": "golem",
-          "weight": 3
-        },
-        {
-          "monsterId": "shade",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "troll", "weight": 4}, {"monsterId": "golem", "weight": 3}, {"monsterId": "shade", "weight": 2}]
     },
     "mire": {
       "name": "the Mirefen",
       "dropFloor": 11,
       "eliteChance": 0.2,
-      "monsters": [
-        {
-          "monsterId": "ghost",
-          "weight": 4
-        },
-        {
-          "monsterId": "skeleton",
-          "weight": 3
-        },
-        {
-          "monsterId": "mimic",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "ghost", "weight": 4}, {"monsterId": "skeleton", "weight": 3}, {"monsterId": "mimic", "weight": 2}]
     },
     "coast": {
       "wildXp": 0.3,
       "name": "the Saltmere coast",
       "dropFloor": 2,
       "eliteChance": 0.1,
-      "monsters": [
-        {
-          "monsterId": "crab",
-          "weight": 4
-        },
-        {
-          "monsterId": "pirate",
-          "weight": 3
-        },
-        {
-          "monsterId": "pirate_gunner",
-          "weight": 1
-        }
-      ]
+      "monsters": [{"monsterId": "crab", "weight": 4}, {"monsterId": "pirate", "weight": 3}, {"monsterId": "pirate_gunner", "weight": 1}]
     },
     "seacave": {
       "wildXp": 0.3,
       "name": "the Sea Cave",
       "dropFloor": 4,
       "eliteChance": 0.15,
-      "monsters": [
-        {
-          "monsterId": "crab",
-          "weight": 3
-        },
-        {
-          "monsterId": "skeleton",
-          "weight": 3
-        },
-        {
-          "monsterId": "slime",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "crab", "weight": 3}, {"monsterId": "skeleton", "weight": 3}, {"monsterId": "slime", "weight": 2}]
     },
     "mines": {
       "wildXp": 0.35,
       "name": "the Blackiron Valley",
       "dropFloor": 6,
       "eliteChance": 0.12,
-      "monsters": [
-        {
-          "monsterId": "goblin_digger",
-          "weight": 4
-        },
-        {
-          "monsterId": "goblin_spear",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "goblin_digger", "weight": 4}, {"monsterId": "goblin_spear", "weight": 2}]
     },
     "shafts": {
       "wildXp": 0.35,
       "name": "the Blackiron Shafts",
       "dropFloor": 7,
       "eliteChance": 0.15,
-      "monsters": [
-        {
-          "monsterId": "goblin_digger",
-          "weight": 3
-        },
-        {
-          "monsterId": "goblin_spear",
-          "weight": 3
-        },
-        {
-          "monsterId": "golem",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "goblin_digger", "weight": 3}, {"monsterId": "goblin_spear", "weight": 3}, {"monsterId": "golem", "weight": 2}]
     },
     "castle": {
       "wildXp": 0.4,
       "name": "Greyhold",
       "dropFloor": 8,
       "eliteChance": 0.12,
-      "monsters": [
-        {
-          "monsterId": "turncoat",
-          "weight": 4
-        },
-        {
-          "monsterId": "turncoat_bowman",
-          "weight": 2
-        },
-        {
-          "monsterId": "cutthroat",
-          "weight": 1
-        }
-      ]
+      "monsters": [{"monsterId": "turncoat", "weight": 4}, {"monsterId": "turncoat_bowman", "weight": 2}, {"monsterId": "cutthroat", "weight": 1}]
     },
     "cellars": {
       "wildXp": 0.4,
       "name": "the Greyhold Cellars",
       "dropFloor": 9,
       "eliteChance": 0.15,
-      "monsters": [
-        {
-          "monsterId": "hollow_guard",
-          "weight": 3
-        },
-        {
-          "monsterId": "skeleton",
-          "weight": 2
-        },
-        {
-          "monsterId": "ghost",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "hollow_guard", "weight": 3}, {"monsterId": "skeleton", "weight": 2}, {"monsterId": "ghost", "weight": 2}]
     },
     "frost": {
       "wildXp": 0.4,
       "name": "the Frostgate Pass",
       "dropFloor": 9,
       "eliteChance": 0.12,
-      "monsters": [
-        {
-          "monsterId": "frost_wolf",
-          "weight": 4
-        },
-        {
-          "monsterId": "yeti",
-          "weight": 2
-        },
-        {
-          "monsterId": "wendigo",
-          "weight": 1
-        }
-      ]
+      "monsters": [{"monsterId": "frost_wolf", "weight": 4}, {"monsterId": "yeti", "weight": 2}, {"monsterId": "wendigo", "weight": 1}]
     },
     "icecave": {
       "wildXp": 0.4,
       "name": "the Ice Cave",
       "dropFloor": 10,
       "eliteChance": 0.15,
-      "monsters": [
-        {
-          "monsterId": "yeti",
-          "weight": 3
-        },
-        {
-          "monsterId": "wendigo",
-          "weight": 2
-        },
-        {
-          "monsterId": "frost_mammoth",
-          "weight": 2
-        }
-      ]
+      "monsters": [{"monsterId": "yeti", "weight": 3}, {"monsterId": "wendigo", "weight": 2}, {"monsterId": "frost_mammoth", "weight": 2}]
     },
     "road": {
       "wildXp": 1.0,
       "name": "the Mountain Road",
       "dropFloor": 10,
       "eliteChance": 0.15,
-      "monsters": [
-        {
-          "monsterId": "wolf",
-          "weight": 3
-        },
-        {
-          "monsterId": "wyvern",
-          "weight": 2
-        }
-      ],
-      "called": {
-        "wolf": "Ash Hound"
-      }
+      "monsters": [{"monsterId": "wolf", "weight": 3}, {"monsterId": "wyvern", "weight": 2}],
+      "called": {"wolf": "Ash Hound"}
     },
     "vault": {
       "wildXp": 0.42,
@@ -750,325 +398,56 @@
       "dropFloor": 15,
       "eliteChance": 0.2,
       "monsters": [
-        {
-          "monsterId": "boneknight",
-          "weight": 3
-        },
-        {
-          "monsterId": "shade",
-          "weight": 3
-        },
-        {
-          "monsterId": "mimic",
-          "weight": 2
-        },
-        {
-          "monsterId": "imp",
-          "weight": 2
-        }
+        {"monsterId": "boneknight", "weight": 3},
+        {"monsterId": "shade", "weight": 3},
+        {"monsterId": "mimic", "weight": 2},
+        {"monsterId": "imp", "weight": 2}
       ]
     }
   },
   "wildRewardMult": 0.65,
   "wildXpMult": 0.25,
   "spawns": [
-    {
-      "id": "ash_1",
-      "mapId": "overworld",
-      "x": 36,
-      "y": 8,
-      "species": "orc"
-    },
-    {
-      "id": "ash_2",
-      "mapId": "overworld",
-      "x": 16,
-      "y": 12,
-      "species": "orc",
-      "sleeps": "night"
-    },
-    {
-      "id": "ash_3",
-      "mapId": "overworld",
-      "x": 58,
-      "y": 25,
-      "species": "orc"
-    },
-    {
-      "id": "ash_4",
-      "mapId": "overworld",
-      "x": 89,
-      "y": 24,
-      "species": "wyvern",
-      "sleeps": "night"
-    },
-    {
-      "id": "ash_night_1",
-      "mapId": "overworld",
-      "x": 42,
-      "y": 23,
-      "species": "wolf",
-      "hours": "night"
-    },
-    {
-      "id": "ash_night_2",
-      "mapId": "overworld",
-      "x": 80,
-      "y": 12,
-      "species": "ghost",
-      "hours": "night"
-    },
-    {
-      "id": "forest_1",
-      "mapId": "overworld",
-      "x": 62,
-      "y": 34,
-      "species": "slime"
-    },
-    {
-      "id": "forest_2",
-      "mapId": "overworld",
-      "x": 82,
-      "y": 42,
-      "species": "goblin",
-      "sleeps": "night"
-    },
-    {
-      "id": "forest_3",
-      "mapId": "overworld",
-      "x": 72,
-      "y": 52,
-      "species": "wolf"
-    },
-    {
-      "id": "forest_night_1",
-      "mapId": "overworld",
-      "x": 72,
-      "y": 40,
-      "species": "wolf",
-      "hours": "night"
-    },
-    {
-      "id": "forest_night_2",
-      "mapId": "overworld",
-      "x": 92,
-      "y": 47,
-      "species": "skeleton",
-      "hours": "night"
-    },
-    {
-      "id": "marsh_1",
-      "mapId": "overworld",
-      "x": 22,
-      "y": 42,
-      "species": "skeleton"
-    },
-    {
-      "id": "marsh_2",
-      "mapId": "overworld",
-      "x": 4,
-      "y": 41,
-      "species": "ghost"
-    },
-    {
-      "id": "marsh_3",
-      "mapId": "overworld",
-      "x": 12,
-      "y": 52,
-      "species": "wolf"
-    },
-    {
-      "id": "marsh_night_1",
-      "mapId": "overworld",
-      "x": 12,
-      "y": 35,
-      "species": "ghost",
-      "hours": "night"
-    },
-    {
-      "id": "deep_1",
-      "mapId": "deepwood",
-      "x": 20,
-      "y": 8,
-      "species": "troll"
-    },
-    {
-      "id": "deep_2",
-      "mapId": "deepwood",
-      "x": 14,
-      "y": 22,
-      "species": "troll",
-      "sleeps": "night"
-    },
-    {
-      "id": "deep_3",
-      "mapId": "deepwood",
-      "x": 20,
-      "y": 42,
-      "species": "troll"
-    },
-    {
-      "id": "deep_4",
-      "mapId": "deepwood",
-      "x": 56,
-      "y": 44,
-      "species": "golem"
-    },
-    {
-      "id": "deep_night_1",
-      "mapId": "deepwood",
-      "x": 42,
-      "y": 8,
-      "species": "shade",
-      "hours": "night"
-    },
-    {
-      "id": "mire_1",
-      "mapId": "mirefen",
-      "x": 4,
-      "y": 16,
-      "species": "ghost"
-    },
-    {
-      "id": "mire_2",
-      "mapId": "mirefen",
-      "x": 39,
-      "y": 19,
-      "species": "skeleton"
-    },
-    {
-      "id": "mire_3",
-      "mapId": "mirefen",
-      "x": 45,
-      "y": 33,
-      "species": "ghost"
-    },
-    {
-      "id": "mire_4",
-      "mapId": "mirefen",
-      "x": 56,
-      "y": 44,
-      "species": "skeleton"
-    },
-    {
-      "id": "mire_night_1",
-      "mapId": "mirefen",
-      "x": 56,
-      "y": 17,
-      "species": "boneknight",
-      "hours": "night"
-    },
-    {
-      "id": "mire_night_2",
-      "mapId": "mirefen",
-      "x": 30,
-      "y": 6,
-      "species": "shade",
-      "hours": "night"
-    },
-    {
-      "id": "coast_1",
-      "mapId": "saltmere",
-      "x": 6,
-      "y": 10,
-      "species": "crab"
-    },
-    {
-      "id": "coast_2",
-      "mapId": "saltmere",
-      "x": 44,
-      "y": 5,
-      "species": "pirate"
-    },
-    {
-      "id": "coast_3",
-      "mapId": "saltmere",
-      "x": 46,
-      "y": 24,
-      "species": "crab"
-    },
-    {
-      "id": "coast_4",
-      "mapId": "saltmere",
-      "x": 9,
-      "y": 15,
-      "species": "pirate_gunner",
-      "sleeps": "night"
-    },
-    {
-      "id": "coast_captain",
-      "mapId": "saltmere",
-      "x": 47,
-      "y": 9,
-      "species": "pirate_captain",
-      "size": 1
-    },
-    {
-      "id": "coast_night_1",
-      "mapId": "saltmere",
-      "x": 32,
-      "y": 22,
-      "species": "pirate",
-      "hours": "night"
-    },
-    {
-      "id": "coast_night_2",
-      "mapId": "saltmere",
-      "x": 22,
-      "y": 19,
-      "species": "skeleton",
-      "hours": "night"
-    },
-    {
-      "id": "seacave_1",
-      "mapId": "seacave",
-      "x": 18,
-      "y": 23,
-      "species": "crab"
-    },
-    {
-      "id": "seacave_2",
-      "mapId": "seacave",
-      "x": 8,
-      "y": 13,
-      "species": "skeleton"
-    },
-    {
-      "id": "seacave_3",
-      "mapId": "seacave",
-      "x": 20,
-      "y": 11,
-      "species": "slime"
-    },
-    {
-      "id": "seacave_4",
-      "mapId": "seacave",
-      "x": 34,
-      "y": 21,
-      "species": "skeleton"
-    },
-    {
-      "id": "seacave_grotto_1",
-      "mapId": "seacave_grotto",
-      "x": 6,
-      "y": 7,
-      "species": "crab"
-    },
-    {
-      "id": "seacave_grotto_2",
-      "mapId": "seacave_grotto",
-      "x": 19,
-      "y": 21,
-      "species": "skeleton",
-      "size": 2
-    },
-    {
-      "id": "mines_1",
-      "mapId": "blackiron",
-      "x": 9,
-      "y": 6,
-      "species": "goblin_digger"
-    },
+    {"id": "ash_1", "mapId": "overworld", "x": 36, "y": 8, "species": "orc"},
+    {"id": "ash_2", "mapId": "overworld", "x": 16, "y": 12, "species": "orc", "sleeps": "night"},
+    {"id": "ash_3", "mapId": "overworld", "x": 58, "y": 25, "species": "orc"},
+    {"id": "ash_4", "mapId": "overworld", "x": 89, "y": 24, "species": "wyvern", "sleeps": "night"},
+    {"id": "ash_night_1", "mapId": "overworld", "x": 42, "y": 23, "species": "wolf", "hours": "night"},
+    {"id": "ash_night_2", "mapId": "overworld", "x": 80, "y": 12, "species": "ghost", "hours": "night"},
+    {"id": "forest_1", "mapId": "overworld", "x": 62, "y": 34, "species": "slime"},
+    {"id": "forest_2", "mapId": "overworld", "x": 82, "y": 42, "species": "goblin", "sleeps": "night"},
+    {"id": "forest_3", "mapId": "overworld", "x": 72, "y": 52, "species": "wolf"},
+    {"id": "forest_night_1", "mapId": "overworld", "x": 72, "y": 40, "species": "wolf", "hours": "night"},
+    {"id": "forest_night_2", "mapId": "overworld", "x": 92, "y": 47, "species": "skeleton", "hours": "night"},
+    {"id": "marsh_1", "mapId": "overworld", "x": 22, "y": 42, "species": "skeleton"},
+    {"id": "marsh_2", "mapId": "overworld", "x": 4, "y": 41, "species": "ghost"},
+    {"id": "marsh_3", "mapId": "overworld", "x": 12, "y": 52, "species": "wolf"},
+    {"id": "marsh_night_1", "mapId": "overworld", "x": 12, "y": 35, "species": "ghost", "hours": "night"},
+    {"id": "deep_1", "mapId": "deepwood", "x": 20, "y": 8, "species": "troll"},
+    {"id": "deep_2", "mapId": "deepwood", "x": 14, "y": 22, "species": "troll", "sleeps": "night"},
+    {"id": "deep_3", "mapId": "deepwood", "x": 20, "y": 42, "species": "troll"},
+    {"id": "deep_4", "mapId": "deepwood", "x": 56, "y": 44, "species": "golem"},
+    {"id": "deep_night_1", "mapId": "deepwood", "x": 42, "y": 8, "species": "shade", "hours": "night"},
+    {"id": "mire_1", "mapId": "mirefen", "x": 4, "y": 16, "species": "ghost"},
+    {"id": "mire_2", "mapId": "mirefen", "x": 39, "y": 19, "species": "skeleton"},
+    {"id": "mire_3", "mapId": "mirefen", "x": 45, "y": 33, "species": "ghost"},
+    {"id": "mire_4", "mapId": "mirefen", "x": 56, "y": 44, "species": "skeleton"},
+    {"id": "mire_night_1", "mapId": "mirefen", "x": 56, "y": 17, "species": "boneknight", "hours": "night"},
+    {"id": "mire_night_2", "mapId": "mirefen", "x": 30, "y": 6, "species": "shade", "hours": "night"},
+    {"id": "coast_1", "mapId": "saltmere", "x": 6, "y": 10, "species": "crab"},
+    {"id": "coast_2", "mapId": "saltmere", "x": 44, "y": 5, "species": "pirate"},
+    {"id": "coast_3", "mapId": "saltmere", "x": 46, "y": 24, "species": "crab"},
+    {"id": "coast_4", "mapId": "saltmere", "x": 9, "y": 15, "species": "pirate_gunner", "sleeps": "night"},
+    {"id": "coast_captain", "mapId": "saltmere", "x": 47, "y": 9, "species": "pirate_captain", "size": 1},
+    {"id": "coast_night_1", "mapId": "saltmere", "x": 32, "y": 22, "species": "pirate", "hours": "night"},
+    {"id": "coast_night_2", "mapId": "saltmere", "x": 22, "y": 19, "species": "skeleton", "hours": "night"},
+    {"id": "seacave_1", "mapId": "seacave", "x": 18, "y": 23, "species": "crab"},
+    {"id": "seacave_2", "mapId": "seacave", "x": 8, "y": 13, "species": "skeleton"},
+    {"id": "seacave_3", "mapId": "seacave", "x": 20, "y": 11, "species": "slime"},
+    {"id": "seacave_4", "mapId": "seacave", "x": 34, "y": 21, "species": "skeleton"},
+    {"id": "seacave_grotto_1", "mapId": "seacave_grotto", "x": 6, "y": 7, "species": "crab"},
+    {"id": "seacave_grotto_2", "mapId": "seacave_grotto", "x": 19, "y": 21, "species": "skeleton", "size": 2},
+    {"id": "mines_1", "mapId": "blackiron", "x": 9, "y": 6, "species": "goblin_digger"},
     {
       "id": "mines_2",
       "mapId": "blackiron",
@@ -1078,333 +457,49 @@
       "sleeps": "night",
       "guest": {"when": {"kind": "choice", "questId": "brann_goblin", "option": "chase"}, "name": "Snikt", "carries": "branns_lunch"}
     },
-    {
-      "id": "mines_3",
-      "mapId": "blackiron",
-      "x": 38,
-      "y": 30,
-      "species": "goblin_spear"
-    },
-    {
-      "id": "mines_night_1",
-      "mapId": "blackiron",
-      "x": 24,
-      "y": 28,
-      "species": "wolf",
-      "hours": "night"
-    },
-    {
-      "id": "mines_night_2",
-      "mapId": "blackiron",
-      "x": 52,
-      "y": 3,
-      "species": "ghost",
-      "hours": "night"
-    },
-    {
-      "id": "shafts_1",
-      "mapId": "shafts",
-      "x": 18,
-      "y": 26,
-      "species": "goblin_digger"
-    },
-    {
-      "id": "shafts_2",
-      "mapId": "shafts",
-      "x": 6,
-      "y": 17,
-      "species": "goblin_spear"
-    },
-    {
-      "id": "shafts_3",
-      "mapId": "shafts",
-      "x": 20,
-      "y": 14,
-      "species": "golem"
-    },
-    {
-      "id": "shafts_4",
-      "mapId": "shafts",
-      "x": 37,
-      "y": 24,
-      "species": "goblin_spear"
-    },
-    {
-      "id": "shafts_blackseam_1",
-      "mapId": "shafts_blackseam",
-      "x": 14,
-      "y": 16,
-      "species": "goblin_spear",
-      "size": 2
-    },
-    {
-      "id": "shafts_blackseam_2",
-      "mapId": "shafts_blackseam",
-      "x": 19,
-      "y": 20,
-      "species": "golem",
-      "size": 2
-    },
-    {
-      "id": "greyhold_1",
-      "mapId": "greyhold",
-      "x": 27,
-      "y": 10,
-      "species": "turncoat"
-    },
-    {
-      "id": "greyhold_2",
-      "mapId": "greyhold",
-      "x": 45,
-      "y": 12,
-      "species": "turncoat_bowman",
-      "hours": "day"
-    },
-    {
-      "id": "greyhold_3",
-      "mapId": "greyhold",
-      "x": 30,
-      "y": 22,
-      "species": "cutthroat"
-    },
-    {
-      "id": "greyhold_4",
-      "mapId": "greyhold",
-      "x": 44,
-      "y": 23,
-      "species": "turncoat",
-      "sleeps": "night"
-    },
-    {
-      "id": "greyhold_5",
-      "mapId": "greyhold",
-      "x": 50,
-      "y": 34,
-      "species": "turncoat"
-    },
-    {
-      "id": "greyhold_night_1",
-      "mapId": "greyhold",
-      "x": 35,
-      "y": 32,
-      "species": "hollow_guard",
-      "hours": "night"
-    },
-    {
-      "id": "greyhold_night_2",
-      "mapId": "greyhold",
-      "x": 18,
-      "y": 8,
-      "species": "cutthroat",
-      "hours": "night"
-    },
-    {
-      "id": "cellars_1",
-      "mapId": "cellars",
-      "x": 7,
-      "y": 11,
-      "species": "hollow_guard"
-    },
-    {
-      "id": "cellars_2",
-      "mapId": "cellars",
-      "x": 22,
-      "y": 8,
-      "species": "ghost"
-    },
-    {
-      "id": "cellars_3",
-      "mapId": "cellars",
-      "x": 19,
-      "y": 25,
-      "species": "skeleton"
-    },
-    {
-      "id": "cellars_4",
-      "mapId": "cellars",
-      "x": 40,
-      "y": 25,
-      "species": "hollow_guard"
-    },
-    {
-      "id": "cellars_5",
-      "mapId": "cellars",
-      "x": 28,
-      "y": 4,
-      "species": "ghost"
-    },
-    {
-      "id": "cellars_6",
-      "mapId": "cellars",
-      "x": 12,
-      "y": 26,
-      "species": "hollow_guard",
-      "size": 1,
-      "post": "left"
-    },
-    {
-      "id": "cellars_7",
-      "mapId": "cellars",
-      "x": 43,
-      "y": 27,
-      "species": "skeleton",
-      "size": 2,
-      "level": 8
-    },
-    {
-      "id": "cellars_hall_1",
-      "mapId": "cellars_hall",
-      "x": 5,
-      "y": 6,
-      "species": "ghost",
-      "size": 2
-    },
-    {
-      "id": "cellars_hall_2",
-      "mapId": "cellars_hall",
-      "x": 22,
-      "y": 19,
-      "species": "hollow_guard",
-      "size": 2
-    },
-    {
-      "id": "frost_1",
-      "mapId": "frostgate",
-      "x": 12,
-      "y": 24,
-      "species": "frost_wolf"
-    },
-    {
-      "id": "frost_2",
-      "mapId": "frostgate",
-      "x": 14,
-      "y": 15,
-      "species": "frost_wolf"
-    },
-    {
-      "id": "frost_3",
-      "mapId": "frostgate",
-      "x": 46,
-      "y": 14,
-      "species": "yeti",
-      "sleeps": "night"
-    },
-    {
-      "id": "frost_4",
-      "mapId": "frostgate",
-      "x": 48,
-      "y": 30,
-      "species": "wendigo"
-    },
-    {
-      "id": "frost_night_1",
-      "mapId": "frostgate",
-      "x": 38,
-      "y": 24,
-      "species": "wendigo",
-      "hours": "night"
-    },
-    {
-      "id": "frost_night_2",
-      "mapId": "frostgate",
-      "x": 30,
-      "y": 20,
-      "species": "frost_wolf",
-      "hours": "night"
-    },
-    {
-      "id": "icecave_1",
-      "mapId": "icecave",
-      "x": 20,
-      "y": 24,
-      "species": "yeti"
-    },
-    {
-      "id": "icecave_2",
-      "mapId": "icecave",
-      "x": 20,
-      "y": 4,
-      "species": "wendigo"
-    },
-    {
-      "id": "icecave_3",
-      "mapId": "icecave",
-      "x": 36,
-      "y": 24,
-      "species": "frost_mammoth"
-    },
-    {
-      "id": "icecave_4",
-      "mapId": "icecave",
-      "x": 6,
-      "y": 6,
-      "species": "yeti"
-    },
-    {
-      "id": "icecave_lake_1",
-      "mapId": "icecave_lake",
-      "x": 21,
-      "y": 6,
-      "species": "wendigo",
-      "size": 2
-    },
-    {
-      "id": "icecave_lake_2",
-      "mapId": "icecave_lake",
-      "x": 38,
-      "y": 8,
-      "species": "yeti",
-      "size": 2
-    },
-    {
-      "id": "icecave_lake_3",
-      "mapId": "icecave_lake",
-      "x": 23,
-      "y": 23,
-      "species": "frost_mammoth",
-      "size": 1
-    },
-    {
-      "id": "icecave_glass_1",
-      "mapId": "icecave_glass",
-      "x": 16,
-      "y": 15,
-      "species": "wendigo",
-      "size": 2
-    },
-    {
-      "id": "icecave_glass_2",
-      "mapId": "icecave_glass",
-      "x": 36,
-      "y": 19,
-      "species": "frost_mammoth",
-      "size": 1
-    },
-    {
-      "id": "road_1",
-      "mapId": "mountain_road",
-      "x": 8,
-      "y": 20,
-      "species": "wolf",
-      "level": 13
-    },
-    {
-      "id": "road_2",
-      "mapId": "mountain_road",
-      "x": 29,
-      "y": 12,
-      "species": "wyvern",
-      "size": 2,
-      "level": 13
-    },
-    {
-      "id": "road_3",
-      "mapId": "mountain_road",
-      "x": 26,
-      "y": 8,
-      "species": "wolf",
-      "level": 13
-    }
+    {"id": "mines_3", "mapId": "blackiron", "x": 38, "y": 30, "species": "goblin_spear"},
+    {"id": "mines_night_1", "mapId": "blackiron", "x": 24, "y": 28, "species": "wolf", "hours": "night"},
+    {"id": "mines_night_2", "mapId": "blackiron", "x": 52, "y": 3, "species": "ghost", "hours": "night"},
+    {"id": "shafts_1", "mapId": "shafts", "x": 18, "y": 26, "species": "goblin_digger"},
+    {"id": "shafts_2", "mapId": "shafts", "x": 6, "y": 17, "species": "goblin_spear"},
+    {"id": "shafts_3", "mapId": "shafts", "x": 20, "y": 14, "species": "golem"},
+    {"id": "shafts_4", "mapId": "shafts", "x": 37, "y": 24, "species": "goblin_spear"},
+    {"id": "shafts_blackseam_1", "mapId": "shafts_blackseam", "x": 14, "y": 16, "species": "goblin_spear", "size": 2},
+    {"id": "shafts_blackseam_2", "mapId": "shafts_blackseam", "x": 19, "y": 20, "species": "golem", "size": 2},
+    {"id": "greyhold_1", "mapId": "greyhold", "x": 27, "y": 10, "species": "turncoat"},
+    {"id": "greyhold_2", "mapId": "greyhold", "x": 45, "y": 12, "species": "turncoat_bowman", "hours": "day"},
+    {"id": "greyhold_3", "mapId": "greyhold", "x": 30, "y": 22, "species": "cutthroat"},
+    {"id": "greyhold_4", "mapId": "greyhold", "x": 44, "y": 23, "species": "turncoat", "sleeps": "night"},
+    {"id": "greyhold_5", "mapId": "greyhold", "x": 50, "y": 34, "species": "turncoat"},
+    {"id": "greyhold_night_1", "mapId": "greyhold", "x": 35, "y": 32, "species": "hollow_guard", "hours": "night"},
+    {"id": "greyhold_night_2", "mapId": "greyhold", "x": 18, "y": 8, "species": "cutthroat", "hours": "night"},
+    {"id": "cellars_1", "mapId": "cellars", "x": 7, "y": 11, "species": "hollow_guard"},
+    {"id": "cellars_2", "mapId": "cellars", "x": 22, "y": 8, "species": "ghost"},
+    {"id": "cellars_3", "mapId": "cellars", "x": 19, "y": 25, "species": "skeleton"},
+    {"id": "cellars_4", "mapId": "cellars", "x": 40, "y": 25, "species": "hollow_guard"},
+    {"id": "cellars_5", "mapId": "cellars", "x": 28, "y": 4, "species": "ghost"},
+    {"id": "cellars_6", "mapId": "cellars", "x": 12, "y": 26, "species": "hollow_guard", "size": 1, "post": "left"},
+    {"id": "cellars_7", "mapId": "cellars", "x": 43, "y": 27, "species": "skeleton", "size": 2, "level": 8},
+    {"id": "cellars_hall_1", "mapId": "cellars_hall", "x": 5, "y": 6, "species": "ghost", "size": 2},
+    {"id": "cellars_hall_2", "mapId": "cellars_hall", "x": 22, "y": 19, "species": "hollow_guard", "size": 2},
+    {"id": "frost_1", "mapId": "frostgate", "x": 12, "y": 24, "species": "frost_wolf"},
+    {"id": "frost_2", "mapId": "frostgate", "x": 14, "y": 15, "species": "frost_wolf"},
+    {"id": "frost_3", "mapId": "frostgate", "x": 46, "y": 14, "species": "yeti", "sleeps": "night"},
+    {"id": "frost_4", "mapId": "frostgate", "x": 48, "y": 30, "species": "wendigo"},
+    {"id": "frost_night_1", "mapId": "frostgate", "x": 38, "y": 24, "species": "wendigo", "hours": "night"},
+    {"id": "frost_night_2", "mapId": "frostgate", "x": 30, "y": 20, "species": "frost_wolf", "hours": "night"},
+    {"id": "icecave_1", "mapId": "icecave", "x": 20, "y": 24, "species": "yeti"},
+    {"id": "icecave_2", "mapId": "icecave", "x": 20, "y": 4, "species": "wendigo"},
+    {"id": "icecave_3", "mapId": "icecave", "x": 36, "y": 24, "species": "frost_mammoth"},
+    {"id": "icecave_4", "mapId": "icecave", "x": 6, "y": 6, "species": "yeti"},
+    {"id": "icecave_lake_1", "mapId": "icecave_lake", "x": 21, "y": 6, "species": "wendigo", "size": 2},
+    {"id": "icecave_lake_2", "mapId": "icecave_lake", "x": 38, "y": 8, "species": "yeti", "size": 2},
+    {"id": "icecave_lake_3", "mapId": "icecave_lake", "x": 23, "y": 23, "species": "frost_mammoth", "size": 1},
+    {"id": "icecave_glass_1", "mapId": "icecave_glass", "x": 16, "y": 15, "species": "wendigo", "size": 2},
+    {"id": "icecave_glass_2", "mapId": "icecave_glass", "x": 36, "y": 19, "species": "frost_mammoth", "size": 1},
+    {"id": "road_1", "mapId": "mountain_road", "x": 8, "y": 20, "species": "wolf", "level": 13},
+    {"id": "road_2", "mapId": "mountain_road", "x": 29, "y": 12, "species": "wyvern", "size": 2, "level": 13},
+    {"id": "road_3", "mapId": "mountain_road", "x": 26, "y": 8, "species": "wolf", "level": 13}
   ],
   "packs": {
     "wanderTiles": 3,
@@ -1452,106 +547,41 @@
       "old_steel": 1
     },
     "ground": {
-      "forest": [
-        "grass"
-      ],
-      "marsh": [
-        "grass"
-      ],
-      "ash": [
-        "ash"
-      ],
-      "deepwood": [
-        "forest",
-        "grass"
-      ],
-      "mire": [
-        "marsh"
-      ],
-      "coast": [
-        "grass",
-        "sand"
-      ],
-      "seacave": [
-        "floor"
-      ],
-      "mines": [
-        "ash"
-      ],
-      "shafts": [
-        "floor"
-      ],
-      "castle": [
-        "stone",
-        "grass"
-      ],
-      "cellars": [
-        "floor"
-      ],
-      "frost": [
-        "snow"
-      ],
-      "icecave": [
-        "floor"
-      ]
+      "forest": ["grass"],
+      "marsh": ["grass"],
+      "ash": ["ash"],
+      "deepwood": ["forest", "grass"],
+      "mire": ["marsh"],
+      "coast": ["grass", "sand"],
+      "seacave": ["floor"],
+      "mines": ["ash"],
+      "shafts": ["floor"],
+      "castle": ["stone", "grass"],
+      "cellars": ["floor"],
+      "frost": ["snow"],
+      "icecave": ["floor"]
     }
   },
-  "bossIds": [
-    "dragon"
-  ],
+  "bossIds": ["dragon"],
   "bossPatterns": {
     "dragon": {
-      "every": [
-        3.6,
-        2.9,
-        2.3
-      ],
-      "phases": [
-        [
-          "breath"
-        ],
-        [
-          "breath",
-          "embers"
-        ],
-        [
-          "embers",
-          "breath",
-          "embers"
-        ]
-      ],
-      "roars": [
-        "Fafnyr rears up - the air shimmers with heat!",
-        "Fafnyr's scales split with fire - the cave is burning!"
-      ]
+      "every": [3.6, 2.9, 2.3],
+      "phases": [["breath"], ["breath", "embers"], ["embers", "breath", "embers"]],
+      "roars": ["Fafnyr rears up - the air shimmers with heat!", "Fafnyr's scales split with fire - the cave is burning!"]
     }
   },
   "bossAttacks": {
-    "breath": {
-      "shape": "line",
-      "length": 7,
-      "width": 2.5,
-      "tell": 0.9,
-      "power": 1.4,
-      "inflicts": true
-    },
-    "embers": {
-      "shape": "circles",
-      "count": 4,
-      "radius": 1.2,
-      "spread": 3.0,
-      "tell": 1.1,
-      "power": 0.9
-    }
+    "breath": {"shape": "line", "length": 7, "width": 2.5, "tell": 0.9, "power": 1.4, "inflicts": true},
+    "embers": {"shape": "circles", "count": 4, "radius": 1.2, "spread": 3.0, "tell": 1.1, "power": 0.9}
   },
   "craft": {
     "about": "How each class fights with a weapon's kind (its item's sprite), read by HeroRules.craft and played by WeaponCraft (PIX-693, then every class). `timing`, every hero's with any weapon: a roll begun at most `window` seconds before a blow lands slows time to `slow` for `seconds` and readies, for `lasts` seconds, the next blow, shot or strike to land: `damage` times as hard, and a sure crit when it is a swing. `weapons`: the rhythm each kind has in anyone's hands; `roles`: a class's own in its place. A rhythm has a `hint` (hints.json) and a `chain` or a `draw`. A `chain`: the blows in turn, each its share of a plain swing's `damage`, the `cooldown` until the next, the `pace` its frames play at, the `energy` it gives back landing (fractions add up) and, for the finisher, `heavy` (its shove, stop and sounds); a press later than `within` seconds after a blow is ready starts again, and so does a roll, but for a chain that `rolls` on that many seconds after one. A finisher's `opening` is how much harder it hits a stunned foe or one whose back is turned; its `spread` who else a last bolt reaches (Reach.spread) and for what `share` of it, `fly` and `lands` the strips it wears (icons.json's effects). A `draw`: the attack held; let go before `full` seconds it is the `tap`, within `within` seconds after it the `sure` shot, later the `late` one. Used without thought each deals about what a plain swing every 0.45 s does, 2.2 a second.",
-    "timing": { "window": 0.15, "slow": 0.3, "seconds": 0.25, "lasts": 2.0, "damage": 1.5 },
-    "weapons": { "sword": "sword", "axe": "heavy", "hammer": "heavy", "dagger": "daggers", "bow": "bow", "staff": "burst", "wand": "burst" },
+    "timing": {"window": 0.15, "slow": 0.3, "seconds": 0.25, "lasts": 2.0, "damage": 1.5},
+    "weapons": {"sword": "sword", "axe": "heavy", "hammer": "heavy", "dagger": "daggers", "bow": "bow", "staff": "burst", "wand": "burst"},
     "roles": {
-      "paladin": { "sword": "smite", "axe": "smite", "hammer": "smite" },
-      "cleric": { "staff": "pierce", "wand": "pierce" },
-      "necromancer": { "staff": "leap", "wand": "leap" }
+      "paladin": {"sword": "smite", "axe": "smite", "hammer": "smite"},
+      "cleric": {"staff": "pierce", "wand": "pierce"},
+      "necromancer": {"staff": "leap", "wand": "leap"}
     },
     "rhythms": {
       "sword": {
@@ -1559,9 +589,9 @@
         "chain": {
           "within": 0.35,
           "blows": [
-            { "damage": 0.85, "cooldown": 0.4, "pace": 1.0, "energy": 0.5 },
-            { "damage": 0.85, "cooldown": 0.4, "pace": 1.0, "energy": 0.5 },
-            { "damage": 1.65, "cooldown": 0.65, "pace": 0.6, "energy": 2, "heavy": true }
+            {"damage": 0.85, "cooldown": 0.4, "pace": 1.0, "energy": 0.5},
+            {"damage": 0.85, "cooldown": 0.4, "pace": 1.0, "energy": 0.5},
+            {"damage": 1.65, "cooldown": 0.65, "pace": 0.6, "energy": 2, "heavy": true}
           ]
         }
       },
@@ -1570,9 +600,9 @@
         "chain": {
           "within": 0.4,
           "blows": [
-            { "damage": 1.05, "cooldown": 0.5, "pace": 0.8, "energy": 0.6 },
-            { "damage": 1.05, "cooldown": 0.5, "pace": 0.8, "energy": 0.6 },
-            { "damage": 2.1, "cooldown": 0.8, "pace": 0.5, "energy": 2.4, "heavy": true }
+            {"damage": 1.05, "cooldown": 0.5, "pace": 0.8, "energy": 0.6},
+            {"damage": 1.05, "cooldown": 0.5, "pace": 0.8, "energy": 0.6},
+            {"damage": 2.1, "cooldown": 0.8, "pace": 0.5, "energy": 2.4, "heavy": true}
           ]
         }
       },
@@ -1581,8 +611,8 @@
         "chain": {
           "within": 0.45,
           "blows": [
-            { "damage": 1.05, "cooldown": 0.5, "pace": 0.85, "energy": 0.7 },
-            { "damage": 1.95, "cooldown": 0.85, "pace": 0.5, "energy": 2.3, "heavy": true, "lands": "sun_burst" }
+            {"damage": 1.05, "cooldown": 0.5, "pace": 0.85, "energy": 0.7},
+            {"damage": 1.95, "cooldown": 0.85, "pace": 0.5, "energy": 2.3, "heavy": true, "lands": "sun_burst"}
           ]
         }
       },
@@ -1592,10 +622,10 @@
           "within": 0.35,
           "rolls": 0.7,
           "blows": [
-            { "damage": 0.9, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
-            { "damage": 0.6, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
-            { "damage": 0.6, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
-            { "damage": 1.05, "cooldown": 0.45, "pace": 1.0, "energy": 1.5, "heavy": true, "opening": 2.0 }
+            {"damage": 0.9, "cooldown": 0.27, "pace": 1.5, "energy": 0.4},
+            {"damage": 0.6, "cooldown": 0.27, "pace": 1.5, "energy": 0.4},
+            {"damage": 0.6, "cooldown": 0.27, "pace": 1.5, "energy": 0.4},
+            {"damage": 1.05, "cooldown": 0.45, "pace": 1.0, "energy": 1.5, "heavy": true, "opening": 2.0}
           ]
         }
       },
@@ -1604,9 +634,9 @@
         "draw": {
           "full": 0.55,
           "within": 0.25,
-          "tap": { "damage": 1.0, "energy": 0.5 },
-          "sure": { "damage": 2.0, "energy": 2, "heavy": true },
-          "late": { "damage": 1.3, "energy": 0.8 }
+          "tap": {"damage": 1.0, "energy": 0.5},
+          "sure": {"damage": 2.0, "energy": 2, "heavy": true},
+          "late": {"damage": 1.3, "energy": 0.8}
         }
       },
       "burst": {
@@ -1614,9 +644,18 @@
         "chain": {
           "within": 0.4,
           "blows": [
-            { "damage": 0.95, "cooldown": 0.42, "pace": 1.0, "energy": 1 },
-            { "damage": 0.95, "cooldown": 0.42, "pace": 1.0, "energy": 1 },
-            { "damage": 1.5, "cooldown": 0.62, "pace": 0.8, "energy": 3, "heavy": true, "fly": "fireball", "lands": "fire_burst", "spread": { "kind": "burst", "cells": 1.5, "share": 0.6 } }
+            {"damage": 0.95, "cooldown": 0.42, "pace": 1.0, "energy": 1},
+            {"damage": 0.95, "cooldown": 0.42, "pace": 1.0, "energy": 1},
+            {
+              "damage": 1.5,
+              "cooldown": 0.62,
+              "pace": 0.8,
+              "energy": 3,
+              "heavy": true,
+              "fly": "fireball",
+              "lands": "fire_burst",
+              "spread": {"kind": "burst", "cells": 1.5, "share": 0.6}
+            }
           ]
         }
       },
@@ -1625,9 +664,18 @@
         "chain": {
           "within": 0.4,
           "blows": [
-            { "damage": 0.95, "cooldown": 0.42, "pace": 1.0, "energy": 0.6 },
-            { "damage": 0.95, "cooldown": 0.42, "pace": 1.0, "energy": 0.6 },
-            { "damage": 1.0, "cooldown": 0.62, "pace": 0.8, "energy": 2, "heavy": true, "fly": "dark_ring", "lands": "dark_spike", "spread": { "kind": "leap", "cells": 3.0, "share": 0.75 } }
+            {"damage": 0.95, "cooldown": 0.42, "pace": 1.0, "energy": 0.6},
+            {"damage": 0.95, "cooldown": 0.42, "pace": 1.0, "energy": 0.6},
+            {
+              "damage": 1.0,
+              "cooldown": 0.62,
+              "pace": 0.8,
+              "energy": 2,
+              "heavy": true,
+              "fly": "dark_ring",
+              "lands": "dark_spike",
+              "spread": {"kind": "leap", "cells": 3.0, "share": 0.75}
+            }
           ]
         }
       },
@@ -1636,205 +684,75 @@
         "chain": {
           "within": 0.4,
           "blows": [
-            { "damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 0.5 },
-            { "damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 0.5 },
-            { "damage": 1.6, "cooldown": 0.62, "pace": 0.8, "energy": 1.5, "heavy": true, "fly": "light_ring", "lands": "sun_burst", "spread": { "kind": "pierce", "cells": 5.0, "share": 0.8 } }
+            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 0.5},
+            {"damage": 1.0, "cooldown": 0.42, "pace": 1.0, "energy": 0.5},
+            {
+              "damage": 1.6,
+              "cooldown": 0.62,
+              "pace": 0.8,
+              "energy": 1.5,
+              "heavy": true,
+              "fly": "light_ring",
+              "lands": "sun_burst",
+              "spread": {"kind": "pierce", "cells": 5.0, "share": 0.8}
+            }
           ]
         }
       }
     }
   },
-  "dodge": {
-    "speed": 250,
-    "seconds": 0.2,
-    "iframes": 0.3,
-    "cooldown": 0.7
-  },
-  "drink": {
-    "seconds": 0.6,
-    "pace": 0.4,
-    "cooldown": 4.0
-  },
+  "dodge": {"speed": 250, "seconds": 0.2, "iframes": 0.3, "cooldown": 0.7},
+  "drink": {"seconds": 0.6, "pace": 0.4, "cooldown": 4.0},
   "reach": {
     "about": "PIX-410 (Tom: « je peux toucher les ennemis de loin mais ça fait pas sens si je suis un guerrier »): how far every blow reaches, in cells (16 px) on the ground, read by Reach. The hero's reach runs from their feet to the near edge of a foe's body (a common foe's is half a cell either side of its feet, an elite's or a boss's wider), within `arc` degrees about the way they face (widened by the body's own breadth: a body half in the arc is in it). Melee is contact, the cell in front and its corners, never two cells off; a bow, a staff, a spell or a foe's shot reaches from afar and is seen flying there. A reach with `front` (a melee skill, a sweep) also lands on a foe standing anywhere in the cell in front of the hero's, the way they face (PIX-484: the hero at the foot of their cell, a gunner at the top of the next); the blade's swing has none, so it misses a pack's waiting foes (PIX-377); a `sweep` takes them.",
     "swings": {
       "about": "The hero's swing by the swing drawn (PunyArt.WEAPON_ATTACKS: a sword, an axe, a hammer, a dagger and a bare hand swing the sword's; the bow; the staff and the wand the staff's). A blade lands on every foe it reaches; a shot (the bow's arrow, the staff's bolt) on the nearest it reaches, flying to it, a little further than a foe's shot.",
-      "sword": {
-        "cells": 1.0,
-        "arc": 90
-      },
-      "bow": {
-        "cells": 3.0,
-        "arc": 90,
-        "shot": true
-      },
-      "staff": {
-        "cells": 3.0,
-        "arc": 90,
-        "shot": true
-      }
+      "sword": {"cells": 1.0, "arc": 90},
+      "bow": {"cells": 3.0, "arc": 90, "shot": true},
+      "staff": {"cells": 3.0, "arc": 90, "shot": true}
     },
     "skills": {
       "about": "A damage skill's reach by its kind (each names its `reach`): the hero turns to the nearest foe it reaches (those ahead first) and strikes it. An area skill strikes every foe in its area: a sweep (Cleave, Divine Storm) every foe standing round the hero, the ring's waiting ones (packs.ring's `far`) too, a burst every foe within its cells round the hero, a ranged one every foe within `around` cells of the foe it flies to. A step (Shadowstep, PIX-455) crosses to the far side of the foe it reaches, where that foe would stand by the hero (Reach.landing), and strikes it there.",
-      "melee": {
-        "cells": 1.0,
-        "front": true
-      },
-      "sweep": {
-        "cells": 1.5,
-        "front": true
-      },
-      "ranged": {
-        "cells": 5.0,
-        "around": 2.0
-      },
-      "burst": {
-        "cells": 2.5
-      },
-      "step": {
-        "cells": 4.0
-      }
+      "melee": {"cells": 1.0, "front": true},
+      "sweep": {"cells": 1.5, "front": true},
+      "ranged": {"cells": 5.0, "around": 2.0},
+      "burst": {"cells": 2.5},
+      "step": {"cells": 4.0}
     },
     "stands": {
       "about": "How wide a foe stands for the fight, either side of its feet, and how high, in pixels (a boss's times its `scale`): how near the hero it stops, beside them or below them, and so how far its bite reaches from there (Enemy.edge_of, stop_at). They are what its figure measured when the fights were tuned, never read off the picture it wears: ours are twice as big, and a wider wolf would bite from further off. The third, for the few drawn so wide that they would stand on the hero (their half-width past half of itself): how many pixels further out its flank is, its body for blows, its stop and its bite all moved out by as many, so a blade reaches as far past where it stands, and its bite is as easily stepped out of, as ever (Reach.wider); a named one says its own, `wider`.",
-      "slime": [
-        6,
-        15
-      ],
-      "slime_small": [
-        3,
-        9
-      ],
-      "goblin": [
-        7,
-        11
-      ],
-      "skeleton": [
-        7,
-        10
-      ],
-      "wolf": [
-        7,
-        14,
-        1
-      ],
-      "orc": [
-        7,
-        13
-      ],
-      "ghost": [
-        7,
-        11
-      ],
-      "golem": [
-        7,
-        11,
-        8
-      ],
-      "troll": [
-        7,
-        10,
-        4
-      ],
-      "wyvern": [
-        12,
-        19,
-        5
-      ],
-      "dragon": [
-        12,
-        19,
-        6
-      ],
-      "boneknight": [
-        7,
-        10
-      ],
-      "shade": [
-        8,
-        11
-      ],
-      "mimic": [
-        10,
-        14
-      ],
-      "imp": [
-        7,
-        11
-      ],
-      "crab": [
-        8,
-        11
-      ],
-      "pirate": [
-        7,
-        9
-      ],
-      "pirate_gunner": [
-        7,
-        11
-      ],
-      "pirate_captain": [
-        7,
-        11
-      ],
-      "king_slime": [
-        6,
-        11,
-        8
-      ],
-      "goblin_digger": [
-        6,
-        11
-      ],
-      "goblin_spear": [
-        7,
-        11
-      ],
-      "iron_demon": [
-        7,
-        11
-      ],
-      "turncoat": [
-        7,
-        10
-      ],
-      "turncoat_bowman": [
-        6,
-        11
-      ],
-      "cutthroat": [
-        7,
-        10
-      ],
-      "hollow_guard": [
-        7,
-        10
-      ],
-      "frost_wolf": [
-        7,
-        14,
-        1
-      ],
-      "yeti": [
-        7,
-        11,
-        8
-      ],
-      "wendigo": [
-        8,
-        11
-      ],
-      "frost_mammoth": [
-        7,
-        11,
-        8
-      ],
-      "frost_drake": [
-        12,
-        19,
-        6
-      ]
+      "slime": [6, 15],
+      "slime_small": [3, 9],
+      "goblin": [7, 11],
+      "skeleton": [7, 10],
+      "wolf": [7, 14, 1],
+      "orc": [7, 13],
+      "ghost": [7, 11],
+      "golem": [7, 11, 8],
+      "troll": [7, 10, 4],
+      "wyvern": [12, 19, 5],
+      "dragon": [12, 19, 6],
+      "boneknight": [7, 10],
+      "shade": [8, 11],
+      "mimic": [10, 14],
+      "imp": [7, 11],
+      "crab": [8, 11],
+      "pirate": [7, 9],
+      "pirate_gunner": [7, 11],
+      "pirate_captain": [7, 11],
+      "king_slime": [6, 11, 8],
+      "goblin_digger": [6, 11],
+      "goblin_spear": [7, 11],
+      "iron_demon": [7, 11],
+      "turncoat": [7, 10],
+      "turncoat_bowman": [6, 11],
+      "cutthroat": [7, 10],
+      "hollow_guard": [7, 10],
+      "frost_wolf": [7, 14, 1],
+      "yeti": [7, 11, 8],
+      "wendigo": [8, 11],
+      "frost_mammoth": [7, 11, 8],
+      "frost_drake": [12, 19, 6]
     },
     "bite": {
       "about": "A foe's bite, from its feet to the hero's: told once the hero is within `tell` cells (PIX-377: the ring's nearest close in to 11 px), landing if they're still within `cells` when the tell is done (a blow's shove, some 7 px, never takes a telling foe out of it: test_combat_feel).",
@@ -1843,201 +761,180 @@
     },
     "shots": {
       "about": "A foe that shoots (its kind's `shoots`): it holds where it has the hero within `cells` (feet to feet: never past a bow's or a staff's reach, so the hero can answer it) and in sight, out of the ring round them, and every `every` seconds tells a shot for `tell` seconds (a glow, and its line on the ground under clear warnings) and looses it at where the hero stands then: it flies at `speed` px a second, as far as its cells and two more, and strikes the hero it meets (Firebolt); closer than a bite it bites.",
-      "arrow": {
-        "cells": 3.0,
-        "every": 2.6,
-        "tell": 0.5,
-        "speed": 150
-      },
-      "ball": {
-        "cells": 3.0,
-        "every": 3.0,
-        "tell": 0.6,
-        "speed": 190
-      },
-      "flame": {
-        "cells": 3.0,
-        "every": 2.8,
-        "tell": 0.5,
-        "speed": 120
-      }
+      "arrow": {"cells": 3.0, "every": 2.6, "tell": 0.5, "speed": 150},
+      "ball": {"cells": 3.0, "every": 3.0, "tell": 0.6, "speed": 190},
+      "flame": {"cells": 3.0, "every": 2.8, "tell": 0.5, "speed": 120}
     }
   },
   "tricks": {
     "about": "PIX-489: a common foe's one trick, by monster id (Tricks, trick_brain.gd), so every fight reads differently; an elite of the kind has it besides its family's move (eliteMoves), a boss or a named monster never. Modest on purpose: a fight at the hero's level stays fair. `says` is the Bestiary's line once the hero has seen it. split: slain, it bursts into `count` small ones with `hp` of its health, `attack` of its bite and `xp`/`gold` of its pay each, which never split again. hitrun: it keeps `circle` cells off, and every `every` seconds - one of a pack at a time, `gap` seconds between two - crouches `crouch` seconds, darts in `dash` times as fast, bites after the bite's own tell, stays `linger` seconds and runs back out; a dart that hasn't bitten in `seconds` is given up. snatch: a bite that lands takes `share` of the gold carried, never more than `perLevel` coins a level of the foe, once; it runs `runs` seconds, and slain gives `back` times what it took. rise: slain, it lies a pile of bones for `seconds`, then stands once with `hp` of its health, unless the pile is struck. fade: struck `hits` times within `within` seconds, it shimmers `tell` seconds, can't be hit for `seconds`, and comes back beside the hero, where it holds its bite's tell `holds` seconds (the hero's time to turn); never within `every` seconds of the last. shell: every `every` seconds, the hero within `range` cells, it lifts its claws over `tell` seconds and holds them `seconds`: a blow from within `arc` degrees of its front lands for `front` of its damage, any other whole. PIX-617, every region a trick: charge: every `every` seconds, the hero `range` cells off, it stamps `tell` seconds over a band `width` wide down the way to them and `past` cells beyond, `length` cells at most, then rushes its length in `rush` seconds, biting whoever still stands in it for `power` of its bite, and stands winded `winded` seconds. swoop: every `every` seconds, the hero `range` cells off, it lifts off over `lift` seconds (no blow reaches it), a ring `radius` cells wide is marked where the hero stands and it glides over for `tell` seconds, lands, bites whoever is still in the ring for `power` of its bite and stays down `landed` seconds. regrow: below `below` of its health and unstruck for `wait` seconds, it stands and mends `share` of its health over `seconds`, unless a blow lands, it burns or it is poisoned; never within `every` seconds of the last. PIX-644: rally: every `every` seconds one of a pack waiting its turn (never the one pressing in) roars `tell` seconds (its war cry, a flexing arm over its head) while the pack within `reach` cells of it stops to hear it out, then the pack bites `power` times as hard for `seconds`, unless the hero strikes the loud one first; one loud one a pack at a time, and never a shooter rallied (a pack of bowmen shooting harder felled a hero who stood sooner): a loud bowman rallies the blades round it, its own arrows no harder, and a pack of bowmen alone never. burrow: every `every` seconds, the hero `range` cells off, it digs in over `dig` seconds, then a ring `radius` cells wide is marked behind the hero, where it will come up, and its mound runs there for `tell` seconds (no blow reaches it under the ground); it bursts up, bites whoever is still in the ring for `power` of its bite and stands `landed` seconds. PIX-646: a rise with `reach` stands only the last of its pack still at the hero within `reach` cells (a golem pack's rubble each took a swing while the rest bit, and felled a hero who stood sooner): the rest fall for good. volley: every `every` seconds, the hero `range` cells off and in its sight (never from within its bite), on its pack's turn, it reloads where it stands for `reload` seconds (a blow spoils it) while the guns of its pack within `reach` cells hold their fire (a pack's balls came together and the hero's grace took most of them, so a volley on its own beat made a pack deadlier), then a lane `width` wide is marked from it down the way to the hero and `past` cells beyond, `length` cells at most and short of a wall, for `tell` seconds while it takes aim; the volley strikes the whole lane for `power` of its bite, and it stands `winded` seconds with its gun empty, its next shot a whole `every` of its shot's away.",
     "slime": {"trick": "split", "count": 2, "hp": 0.25, "attack": 0.6, "xp": 0.25, "gold": 0.25, "says": "Splits in two when slain."},
-    "wolf": {"trick": "hitrun", "circle": 2.0, "every": 0.5, "crouch": 0.3, "dash": 2.2, "linger": 1.3, "gap": 0.3, "seconds": 1.6, "says": "Bites and runs. A pack takes turns."},
+    "wolf": {
+      "trick": "hitrun",
+      "circle": 2.0,
+      "every": 0.5,
+      "crouch": 0.3,
+      "dash": 2.2,
+      "linger": 1.3,
+      "gap": 0.3,
+      "seconds": 1.6,
+      "says": "Bites and runs. A pack takes turns."
+    },
     "goblin": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 1.6, "says": "Its bite snatches gold. Slay it for more."},
     "skeleton": {"trick": "rise", "seconds": 3.0, "hp": 0.5, "says": "Rises once. Strike the bones."},
     "ghost": {"trick": "fade", "hits": 2, "within": 1.5, "tell": 0.25, "seconds": 1.0, "holds": 0.4, "every": 5.0, "says": "Struck twice, it fades away."},
-    "crab": {"trick": "shell", "every": 4.0, "tell": 0.3, "seconds": 1.6, "front": 0.25, "arc": 120, "range": 2.5, "says": "Claws up: strike its side or back."},
-    "frost_wolf": {"trick": "hitrun", "circle": 2.0, "every": 0.5, "crouch": 0.3, "dash": 2.2, "linger": 1.3, "gap": 0.3, "seconds": 1.6, "says": "Bites and runs. A pack takes turns."},
-    "goblin_digger": {"trick": "burrow", "every": 4.0, "range": [0, 5.0], "dig": 0.4, "tell": 1.1, "radius": 1.3, "power": 0.4, "landed": 0.8, "says": "Tunnels behind you. Rude. Roll or turn."},
+    "crab": {
+      "trick": "shell",
+      "every": 4.0,
+      "tell": 0.3,
+      "seconds": 1.6,
+      "front": 0.25,
+      "arc": 120,
+      "range": 2.5,
+      "says": "Claws up: strike its side or back."
+    },
+    "frost_wolf": {
+      "trick": "hitrun",
+      "circle": 2.0,
+      "every": 0.5,
+      "crouch": 0.3,
+      "dash": 2.2,
+      "linger": 1.3,
+      "gap": 0.3,
+      "seconds": 1.6,
+      "says": "Bites and runs. A pack takes turns."
+    },
+    "goblin_digger": {
+      "trick": "burrow",
+      "every": 4.0,
+      "range": [0, 5.0],
+      "dig": 0.4,
+      "tell": 1.1,
+      "radius": 1.3,
+      "power": 0.4,
+      "landed": 0.8,
+      "says": "Tunnels behind you. Rude. Roll or turn."
+    },
     "cutthroat": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 1.6, "says": "Cuts purses. Slay it for more."},
     "hollow_guard": {"trick": "rise", "seconds": 3.0, "hp": 0.5, "says": "Rises once. Strike the bones."},
     "boneknight": {"trick": "rise", "seconds": 3.0, "hp": 0.35, "says": "Rises once. Strike the bones."},
     "wendigo": {"trick": "fade", "hits": 2, "within": 1.5, "tell": 0.25, "seconds": 1.0, "holds": 0.4, "every": 5.0, "says": "Struck twice, it fades away."},
     "shade": {"trick": "fade", "hits": 2, "within": 1.5, "tell": 0.25, "seconds": 1.0, "holds": 0.4, "every": 5.0, "says": "Struck twice, it fades away."},
-    "yeti": {"trick": "charge", "every": 5.0, "tell": 0.8, "range": [0, 5.0], "length": 6.0, "past": 1.5, "width": 1.4, "rush": 0.22, "power": 1.0, "winded": 1.0, "says": "Stamps, then charges. Step aside."},
-    "frost_mammoth": {"trick": "charge", "every": 5.5, "tell": 0.9, "range": [0, 5.0], "length": 6.0, "past": 1.5, "width": 1.8, "rush": 0.26, "power": 1.0, "winded": 1.2, "says": "Stamps, then charges. Step aside."},
-    "wyvern": {"trick": "swoop", "every": 9.0, "lift": 0.35, "tell": 0.8, "range": [0, 6.0], "radius": 1.3, "power": 0.6, "landed": 0.8, "says": "Swoops onto its shadow. Move!"},
-    "imp": {"trick": "swoop", "every": 9.0, "lift": 0.3, "tell": 0.75, "range": [0, 6.0], "radius": 1.2, "power": 0.6, "landed": 0.7, "says": "Swoops onto its shadow. Move!"},
+    "yeti": {
+      "trick": "charge",
+      "every": 5.0,
+      "tell": 0.8,
+      "range": [0, 5.0],
+      "length": 6.0,
+      "past": 1.5,
+      "width": 1.4,
+      "rush": 0.22,
+      "power": 1.0,
+      "winded": 1.0,
+      "says": "Stamps, then charges. Step aside."
+    },
+    "frost_mammoth": {
+      "trick": "charge",
+      "every": 5.5,
+      "tell": 0.9,
+      "range": [0, 5.0],
+      "length": 6.0,
+      "past": 1.5,
+      "width": 1.8,
+      "rush": 0.26,
+      "power": 1.0,
+      "winded": 1.2,
+      "says": "Stamps, then charges. Step aside."
+    },
+    "wyvern": {
+      "trick": "swoop",
+      "every": 9.0,
+      "lift": 0.35,
+      "tell": 0.8,
+      "range": [0, 6.0],
+      "radius": 1.3,
+      "power": 0.6,
+      "landed": 0.8,
+      "says": "Swoops onto its shadow. Move!"
+    },
+    "imp": {
+      "trick": "swoop",
+      "every": 9.0,
+      "lift": 0.3,
+      "tell": 0.75,
+      "range": [0, 6.0],
+      "radius": 1.2,
+      "power": 0.6,
+      "landed": 0.7,
+      "says": "Swoops onto its shadow. Move!"
+    },
     "troll": {"trick": "regrow", "below": 0.6, "wait": 1.5, "seconds": 2.0, "share": 0.25, "every": 6.0, "says": "Mends when left alone. Keep at it."},
     "orc": {"trick": "rally", "every": 9.0, "tell": 0.7, "seconds": 5.0, "power": 1.25, "reach": 5.0, "says": "One roars, all hit harder. Shush it!"},
     "turncoat": {"trick": "rally", "every": 9.0, "tell": 0.7, "seconds": 5.0, "power": 1.15, "reach": 5.0, "says": "One shouts, all hit harder. Shush it!"},
-    "turncoat_bowman": {"trick": "rally", "every": 9.0, "tell": 0.7, "seconds": 5.0, "power": 1.15, "reach": 5.0, "says": "Shouts orders from the back. Shush it!"},
-    "goblin_spear": {"trick": "charge", "every": 5.5, "tell": 0.7, "range": [0, 4.0], "length": 5.0, "past": 1.5, "width": 1.2, "rush": 0.2, "power": 0.7, "winded": 1.0, "says": "Charges spear first, thinks later. Dodge!"},
+    "turncoat_bowman": {
+      "trick": "rally",
+      "every": 9.0,
+      "tell": 0.7,
+      "seconds": 5.0,
+      "power": 1.15,
+      "reach": 5.0,
+      "says": "Shouts orders from the back. Shush it!"
+    },
+    "goblin_spear": {
+      "trick": "charge",
+      "every": 5.5,
+      "tell": 0.7,
+      "range": [0, 4.0],
+      "length": 5.0,
+      "past": 1.5,
+      "width": 1.2,
+      "rush": 0.2,
+      "power": 0.7,
+      "winded": 1.0,
+      "says": "Charges spear first, thinks later. Dodge!"
+    },
     "golem": {"trick": "rise", "seconds": 3.0, "hp": 0.25, "reach": 5.0, "says": "Only the last one rises. Hit the rubble."},
     "mimic": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 2.0, "says": "Eats gold. Yours. Slay it for a refund."},
     "pirate": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 2.0, "says": "Your gold, duty-free. Slay it for more."},
-    "pirate_gunner": {"trick": "volley", "every": 10.0, "range": [1.5, 4.0], "reload": 0.9, "tell": 0.8, "length": 5.0, "past": 2.0, "width": 1.2, "power": 0.6, "winded": 1.2, "reach": 5.0, "says": "Shoots down a lane. Don't stand in line!"}
-  },
-  "eliteMoves": {
-    "beasts": {
-      "move": "lunge",
-      "every": 3.2,
-      "tell": 0.45,
-      "range": [
-        1.5,
-        4.5
-      ],
-      "length": 4.5,
-      "width": 1.4,
-      "power": 1.2
-    },
-    "greenskins": {
-      "move": "cleave",
-      "every": 3.8,
-      "tell": 0.6,
-      "range": [
-        0,
-        1.2
-      ],
-      "length": 1.25,
-      "width": 2.6,
-      "power": 1.4
-    },
-    "undead": {
-      "move": "guard",
-      "every": 4.5,
-      "seconds": 1.4,
-      "range": [
-        0,
-        3.0
-      ],
-      "block": 0.2
-    },
-    "constructs": {
-      "move": "stamp",
-      "every": 4.2,
-      "tell": 0.7,
-      "range": [
-        0,
-        2.0
-      ],
-      "radius": 1.9,
-      "power": 1.5
-    },
-    "fireborn": {
-      "move": "firebolt",
-      "every": 3.4,
-      "tell": 0.4,
-      "range": [
-        0.8,
-        6.0
-      ],
-      "speed": 120,
-      "power": 1.0
-    },
-    "outlaws": {
-      "move": "cleave",
-      "every": 3.8,
-      "tell": 0.6,
-      "range": [
-        0,
-        1.2
-      ],
-      "length": 1.25,
-      "width": 2.6,
-      "power": 1.4
+    "pirate_gunner": {
+      "trick": "volley",
+      "every": 10.0,
+      "range": [1.5, 4.0],
+      "reload": 0.9,
+      "tell": 0.8,
+      "length": 5.0,
+      "past": 2.0,
+      "width": 1.2,
+      "power": 0.6,
+      "winded": 1.2,
+      "reach": 5.0,
+      "says": "Shoots down a lane. Don't stand in line!"
     }
   },
+  "eliteMoves": {
+    "beasts": {"move": "lunge", "every": 3.2, "tell": 0.45, "range": [1.5, 4.5], "length": 4.5, "width": 1.4, "power": 1.2},
+    "greenskins": {"move": "cleave", "every": 3.8, "tell": 0.6, "range": [0, 1.2], "length": 1.25, "width": 2.6, "power": 1.4},
+    "undead": {"move": "guard", "every": 4.5, "seconds": 1.4, "range": [0, 3.0], "block": 0.2},
+    "constructs": {"move": "stamp", "every": 4.2, "tell": 0.7, "range": [0, 2.0], "radius": 1.9, "power": 1.5},
+    "fireborn": {"move": "firebolt", "every": 3.4, "tell": 0.4, "range": [0.8, 6.0], "speed": 120, "power": 1.0},
+    "outlaws": {"move": "cleave", "every": 3.8, "tell": 0.6, "range": [0, 1.2], "length": 1.25, "width": 2.6, "power": 1.4}
+  },
   "dropPools": [
-    {
-      "floor": 1,
-      "gearIds": [
-        "rusty_sword",
-        "hunting_bow",
-        "traveler_cloak",
-        "leather_armor"
-      ],
-      "stackIds": [
-        "bread",
-        "apple",
-        "potion_hp",
-        "wolf_pelt"
-      ]
-    },
+    {"floor": 1, "gearIds": ["rusty_sword", "hunting_bow", "traveler_cloak", "leather_armor"], "stackIds": ["bread", "apple", "potion_hp", "wolf_pelt"]},
     {
       "floor": 4,
-      "gearIds": [
-        "iron_sword",
-        "apprentice_staff",
-        "moon_wand",
-        "steel_shield",
-        "leather_armor",
-        "leather_cap",
-        "bone_charm"
-      ],
-      "stackIds": [
-        "potion_hp",
-        "potion_mp",
-        "antidote",
-        "dried_meat",
-        "wolf_pelt"
-      ]
+      "gearIds": ["iron_sword", "apprentice_staff", "moon_wand", "steel_shield", "leather_armor", "leather_cap", "bone_charm"],
+      "stackIds": ["potion_hp", "potion_mp", "antidote", "dried_meat", "wolf_pelt"]
     },
     {
       "floor": 7,
-      "gearIds": [
-        "steel_axe",
-        "longbow",
-        "shadow_dagger",
-        "mage_robe",
-        "iron_armor",
-        "tower_shield",
-        "iron_helm",
-        "runed_grips",
-        "moon_pendant"
-      ],
-      "stackIds": [
-        "potion_hp",
-        "potion_mp",
-        "elixir",
-        "antidote",
-        "ember_salve",
-        "gem"
-      ]
+      "gearIds": ["steel_axe", "longbow", "shadow_dagger", "mage_robe", "iron_armor", "tower_shield", "iron_helm", "runed_grips", "moon_pendant"],
+      "stackIds": ["potion_hp", "potion_mp", "elixir", "antidote", "ember_salve", "gem"]
     },
     {
       "floor": 11,
-      "gearIds": [
-        "war_hammer",
-        "longbow",
-        "arch_staff",
-        "shadow_cloak",
-        "runic_armor",
-        "wyrm_visor",
-        "duelists_ring"
-      ],
-      "stackIds": [
-        "greater_potion",
-        "elixir",
-        "antidote",
-        "ember_salve",
-        "imp_horn",
-        "gem"
-      ]
+      "gearIds": ["war_hammer", "longbow", "arch_staff", "shadow_cloak", "runic_armor", "wyrm_visor", "duelists_ring"],
+      "stackIds": ["greater_potion", "elixir", "antidote", "ember_salve", "imp_horn", "gem"]
     },
     {
       "floor": 15,
@@ -2080,14 +977,7 @@
         "drowned_signet",
         "duelists_ring"
       ],
-      "stackIds": [
-        "greater_potion",
-        "elixir",
-        "phoenix_draught",
-        "gem",
-        "dragon_scale",
-        "imp_horn"
-      ]
+      "stackIds": ["greater_potion", "elixir", "phoenix_draught", "gem", "dragon_scale", "imp_horn"]
     }
   ],
   "gearShare": {
@@ -2097,27 +987,11 @@
     "boss": 1.0
   },
   "rarityWeights": {
-    "normal": {
-      "common": 0.75,
-      "fine": 0.22,
-      "epic": 0.03
-    },
-    "elite": {
-      "common": 0.55,
-      "fine": 0.35,
-      "epic": 0.1
-    },
-    "boss": {
-      "common": 0.3,
-      "fine": 0.5,
-      "epic": 0.2
-    }
+    "normal": {"common": 0.75, "fine": 0.22, "epic": 0.03},
+    "elite": {"common": 0.55, "fine": 0.35, "epic": 0.1},
+    "boss": {"common": 0.3, "fine": 0.5, "epic": 0.2}
   },
-  "dropChance": {
-    "normal": 0.22,
-    "elite": 0.4,
-    "boss": 1
-  },
+  "dropChance": {"normal": 0.22, "elite": 0.4, "boss": 1},
   "regionMaterials": {
     "forest": "forest_herb",
     "marsh": "marsh_reed",
@@ -2166,36 +1040,9 @@
     "frost_mammoth": "beasts",
     "frost_drake": "beasts"
   },
-  "familyNames": {
-    "beasts": "Beasts",
-    "greenskins": "Greenskins",
-    "undead": "Undead",
-    "constructs": "Constructs",
-    "fireborn": "Fireborn",
-    "outlaws": "Outlaws"
-  },
-  "familyOne": {
-    "beasts": "Beast",
-    "greenskins": "Greenskin",
-    "undead": "Undead",
-    "constructs": "Construct",
-    "fireborn": "Fireborn",
-    "outlaws": "Outlaw"
-  },
-  "masteryTiers": [
-    {
-      "kills": 10,
-      "bonus": 0.05
-    },
-    {
-      "kills": 25,
-      "bonus": 0.1
-    },
-    {
-      "kills": 50,
-      "bonus": 0.15
-    }
-  ],
+  "familyNames": {"beasts": "Beasts", "greenskins": "Greenskins", "undead": "Undead", "constructs": "Constructs", "fireborn": "Fireborn", "outlaws": "Outlaws"},
+  "familyOne": {"beasts": "Beast", "greenskins": "Greenskin", "undead": "Undead", "constructs": "Construct", "fireborn": "Fireborn", "outlaws": "Outlaw"},
+  "masteryTiers": [{"kills": 10, "bonus": 0.05}, {"kills": 25, "bonus": 0.1}, {"kills": 50, "bonus": 0.15}],
   "statPointsPerLevel": 3,
   "skillTrees": {
     "warrior": [
@@ -2225,9 +1072,7 @@
         "name": "Power Strike II",
         "description": "Power Strike hits much harder.",
         "kind": "upgrade",
-        "patch": {
-          "multiplier": 2.4
-        }
+        "patch": {"multiplier": 2.4}
       },
       {
         "id": "warrior_executioner",
@@ -2237,9 +1082,7 @@
         "name": "Executioner",
         "description": "+40% damage against enemies below 30% HP.",
         "kind": "passive",
-        "passive": {
-          "lowHpBonus": 0.4
-        }
+        "passive": {"lowHpBonus": 0.4}
       },
       {
         "id": "warrior_shield_slam",
@@ -2255,12 +1098,7 @@
           "kind": "damage",
           "multiplier": 1.1,
           "stat": "strength",
-          "inflicts": {
-            "kind": "stun",
-            "chance": 0.55,
-            "turns": 1,
-            "power": 0
-          },
+          "inflicts": {"kind": "stun", "chance": 0.55, "turns": 1, "power": 0},
           "unlockLevel": 1,
           "reach": "melee"
         }
@@ -2273,9 +1111,7 @@
         "name": "Iron Skin",
         "description": "+2 DEF, always.",
         "kind": "passive",
-        "passive": {
-          "defense": 2
-        }
+        "passive": {"defense": 2}
       },
       {
         "id": "warrior_unshakeable",
@@ -2285,9 +1121,7 @@
         "name": "Unshakeable",
         "description": "You cannot be stunned.",
         "kind": "passive",
-        "passive": {
-          "stunResist": true
-        }
+        "passive": {"stunResist": true}
       },
       {
         "id": "warrior_berserk",
@@ -2316,9 +1150,7 @@
         "name": "Blood Rage",
         "description": "Berserk costs only 4 HP.",
         "kind": "upgrade",
-        "patch": {
-          "hpCost": 4
-        }
+        "patch": {"hpCost": 4}
       },
       {
         "id": "warrior_rampage",
@@ -2328,9 +1160,7 @@
         "name": "Rampage",
         "description": "Kills refund 3 EN.",
         "kind": "passive",
-        "passive": {
-          "killRefundMp": 3
-        }
+        "passive": {"killRefundMp": 3}
       },
       {
         "id": "warrior_skullsplitter",
@@ -2359,12 +1189,8 @@
         "name": "Mountainheart",
         "description": "+30 max HP and +1 DEF, permanently.",
         "kind": "passive",
-        "passive": {
-          "defense": 1
-        },
-        "grantStats": {
-          "maxHp": 30
-        }
+        "passive": {"defense": 1},
+        "grantStats": {"maxHp": 30}
       },
       {
         "id": "warrior_warpath",
@@ -2374,9 +1200,7 @@
         "name": "Warpath",
         "description": "+10% chance to crit for 1.5x damage.",
         "kind": "passive",
-        "passive": {
-          "critChance": 0.1
-        }
+        "passive": {"critChance": 0.1}
       },
       {
         "id": "warrior_cleave",
@@ -2406,12 +1230,8 @@
         "kind": "passive",
         "name": "Shieldwall",
         "description": "+3 DEF and +20 max HP, permanently.",
-        "passive": {
-          "defense": 3
-        },
-        "grantStats": {
-          "maxHp": 20
-        }
+        "passive": {"defense": 3},
+        "grantStats": {"maxHp": 20}
       },
       {
         "id": "warrior_bloodthirst",
@@ -2421,9 +1241,7 @@
         "kind": "passive",
         "name": "Bloodthirst",
         "description": "5% of the damage you deal heals you.",
-        "passive": {
-          "lifeSteal": 0.05
-        }
+        "passive": {"lifeSteal": 0.05}
       },
       {
         "id": "warrior_headsman",
@@ -2433,10 +1251,7 @@
         "kind": "passive",
         "name": "Headsman",
         "description": "+25% more damage against enemies below 30% HP, and +5% crit.",
-        "passive": {
-          "lowHpBonus": 0.25,
-          "critChance": 0.05
-        }
+        "passive": {"lowHpBonus": 0.25, "critChance": 0.05}
       },
       {
         "id": "warrior_rally",
@@ -2465,10 +1280,7 @@
         "kind": "passive",
         "name": "Relentless",
         "description": "+10% move speed, and your dodge is ready a quarter sooner.",
-        "passive": {
-          "moveSpeed": 0.1,
-          "dodgeCooldown": 0.25
-        }
+        "passive": {"moveSpeed": 0.1, "dodgeCooldown": 0.25}
       }
     ],
     "mage": [
@@ -2498,9 +1310,7 @@
         "name": "Fireball II",
         "description": "Fireball burns brighter.",
         "kind": "upgrade",
-        "patch": {
-          "multiplier": 2.8
-        }
+        "patch": {"multiplier": 2.8}
       },
       {
         "id": "mage_cinders",
@@ -2510,14 +1320,7 @@
         "name": "Cinders",
         "description": "Plain attacks have a 20% chance to set enemies burning.",
         "kind": "passive",
-        "passive": {
-          "attackInflict": {
-            "kind": "burn",
-            "chance": 0.2,
-            "turns": 2,
-            "power": 4
-          }
-        }
+        "passive": {"attackInflict": {"kind": "burn", "chance": 0.2, "turns": 2, "power": 4}}
       },
       {
         "id": "mage_ignite",
@@ -2533,12 +1336,7 @@
           "kind": "damage",
           "multiplier": 1.2,
           "stat": "intelligence",
-          "inflicts": {
-            "kind": "burn",
-            "chance": 0.9,
-            "turns": 3,
-            "power": 6
-          },
+          "inflicts": {"kind": "burn", "chance": 0.9, "turns": 3, "power": 6},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -2552,9 +1350,7 @@
         "description": "+15 max MP, permanently.",
         "kind": "passive",
         "passive": {},
-        "grantStats": {
-          "maxMp": 15
-        }
+        "grantStats": {"maxMp": 15}
       },
       {
         "id": "mage_clarity",
@@ -2564,9 +1360,7 @@
         "name": "Clarity",
         "description": "Kills refund 3 MP.",
         "kind": "passive",
-        "passive": {
-          "killRefundMp": 3
-        }
+        "passive": {"killRefundMp": 3}
       },
       {
         "id": "mage_frost_nova",
@@ -2582,12 +1376,7 @@
           "kind": "damage",
           "multiplier": 1.5,
           "stat": "intelligence",
-          "inflicts": {
-            "kind": "stun",
-            "chance": 0.6,
-            "turns": 1,
-            "power": 0
-          },
+          "inflicts": {"kind": "stun", "chance": 0.6, "turns": 1, "power": 0},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -2600,14 +1389,7 @@
         "name": "Deep Freeze",
         "description": "Frost Nova stuns far more reliably.",
         "kind": "upgrade",
-        "patch": {
-          "inflicts": {
-            "kind": "stun",
-            "chance": 0.85,
-            "turns": 1,
-            "power": 0
-          }
-        }
+        "patch": {"inflicts": {"kind": "stun", "chance": 0.85, "turns": 1, "power": 0}}
       },
       {
         "id": "mage_winters_grace",
@@ -2617,9 +1399,7 @@
         "name": "Winter's Grace",
         "description": "Your dodge is ready a fifth sooner.",
         "kind": "passive",
-        "passive": {
-          "dodgeCooldown": 0.2
-        }
+        "passive": {"dodgeCooldown": 0.2}
       },
       {
         "id": "mage_meteor",
@@ -2648,12 +1428,8 @@
         "name": "Archmage",
         "description": "+20 max MP and kills refund 2 more MP.",
         "kind": "passive",
-        "passive": {
-          "killRefundMp": 2
-        },
-        "grantStats": {
-          "maxMp": 20
-        }
+        "passive": {"killRefundMp": 2},
+        "grantStats": {"maxMp": 20}
       },
       {
         "id": "mage_rimeguard",
@@ -2663,10 +1439,7 @@
         "name": "Rimeguard",
         "description": "A sheath of ice: +2 DEF and +5% move speed.",
         "kind": "passive",
-        "passive": {
-          "defense": 2,
-          "moveSpeed": 0.05
-        }
+        "passive": {"defense": 2, "moveSpeed": 0.05}
       },
       {
         "id": "mage_flame_wave",
@@ -2684,12 +1457,7 @@
           "multiplier": 2.0,
           "stat": "intelligence",
           "area": true,
-          "inflicts": {
-            "kind": "burn",
-            "chance": 0.5,
-            "turns": 2,
-            "power": 6
-          },
+          "inflicts": {"kind": "burn", "chance": 0.5, "turns": 2, "power": 6},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -2702,9 +1470,7 @@
         "kind": "passive",
         "name": "Spellweaver",
         "description": "Your skills deal 15% more damage.",
-        "passive": {
-          "skillPower": 0.15
-        }
+        "passive": {"skillPower": 0.15}
       },
       {
         "id": "mage_shatter",
@@ -2714,9 +1480,7 @@
         "kind": "passive",
         "name": "Shatter",
         "description": "+40% damage against enemies below 30% HP.",
-        "passive": {
-          "lowHpBonus": 0.4
-        }
+        "passive": {"lowHpBonus": 0.4}
       },
       {
         "id": "mage_kindled",
@@ -2726,14 +1490,7 @@
         "kind": "passive",
         "name": "Kindled",
         "description": "Plain attacks have a 35% chance to set enemies burning, and it burns hotter.",
-        "passive": {
-          "attackInflict": {
-            "kind": "burn",
-            "chance": 0.35,
-            "turns": 2,
-            "power": 7
-          }
-        }
+        "passive": {"attackInflict": {"kind": "burn", "chance": 0.35, "turns": 2, "power": 7}}
       },
       {
         "id": "mage_arcane_lance",
@@ -2762,12 +1519,8 @@
         "kind": "passive",
         "name": "Glacial Heart",
         "description": "+3 DEF and +20 max HP, permanently.",
-        "passive": {
-          "defense": 3
-        },
-        "grantStats": {
-          "maxHp": 20
-        }
+        "passive": {"defense": 3},
+        "grantStats": {"maxHp": 20}
       }
     ],
     "rogue": [
@@ -2797,9 +1550,7 @@
         "name": "Backstab II",
         "description": "Backstab cuts deeper.",
         "kind": "upgrade",
-        "patch": {
-          "multiplier": 2.5
-        }
+        "patch": {"multiplier": 2.5}
       },
       {
         "id": "rogue_keen_edge",
@@ -2809,9 +1560,7 @@
         "name": "Keen Edge",
         "description": "+15% chance to crit for 1.5x damage.",
         "kind": "passive",
-        "passive": {
-          "critChance": 0.15
-        }
+        "passive": {"critChance": 0.15}
       },
       {
         "id": "rogue_poison_blade",
@@ -2827,12 +1576,7 @@
           "kind": "damage",
           "multiplier": 1.1,
           "stat": "dexterity",
-          "inflicts": {
-            "kind": "poison",
-            "chance": 0.85,
-            "turns": 3,
-            "power": 5
-          },
+          "inflicts": {"kind": "poison", "chance": 0.85, "turns": 3, "power": 5},
           "unlockLevel": 1,
           "reach": "melee"
         }
@@ -2845,14 +1589,7 @@
         "name": "Virulence",
         "description": "Your poison bites much harder.",
         "kind": "upgrade",
-        "patch": {
-          "inflicts": {
-            "kind": "poison",
-            "chance": 0.85,
-            "turns": 3,
-            "power": 8
-          }
-        }
+        "patch": {"inflicts": {"kind": "poison", "chance": 0.85, "turns": 3, "power": 8}}
       },
       {
         "id": "rogue_toxin_ward",
@@ -2862,9 +1599,7 @@
         "name": "Toxin Ward",
         "description": "You cannot be poisoned.",
         "kind": "passive",
-        "passive": {
-          "poisonResist": true
-        }
+        "passive": {"poisonResist": true}
       },
       {
         "id": "rogue_shadowstep",
@@ -2892,9 +1627,7 @@
         "name": "Fleet Foot",
         "description": "+10% move speed.",
         "kind": "passive",
-        "passive": {
-          "moveSpeed": 0.1
-        }
+        "passive": {"moveSpeed": 0.1}
       },
       {
         "id": "rogue_pickpocket",
@@ -2904,9 +1637,7 @@
         "name": "Pickpocket",
         "description": "+25% gold from kills.",
         "kind": "passive",
-        "passive": {
-          "goldBonus": 0.25
-        }
+        "passive": {"goldBonus": 0.25}
       },
       {
         "id": "rogue_deathblow",
@@ -2935,14 +1666,7 @@
         "name": "Venom Master",
         "description": "Plain attacks have a 25% chance to poison.",
         "kind": "passive",
-        "passive": {
-          "attackInflict": {
-            "kind": "poison",
-            "chance": 0.25,
-            "turns": 2,
-            "power": 5
-          }
-        }
+        "passive": {"attackInflict": {"kind": "poison", "chance": 0.25, "turns": 2, "power": 5}}
       },
       {
         "id": "rogue_ghostwalk",
@@ -2952,10 +1676,7 @@
         "name": "Ghostwalk",
         "description": "After a dodge your next strike is a sure crit, and +10% gold.",
         "kind": "passive",
-        "passive": {
-          "dodgeCrit": true,
-          "goldBonus": 0.1
-        }
+        "passive": {"dodgeCrit": true, "goldBonus": 0.1}
       },
       {
         "id": "rogue_fan_of_knives",
@@ -2985,14 +1706,7 @@
         "kind": "passive",
         "name": "Lethal Dose",
         "description": "Plain attacks have a 40% chance to poison, and it bites harder.",
-        "passive": {
-          "attackInflict": {
-            "kind": "poison",
-            "chance": 0.4,
-            "turns": 3,
-            "power": 7
-          }
-        }
+        "passive": {"attackInflict": {"kind": "poison", "chance": 0.4, "turns": 3, "power": 7}}
       },
       {
         "id": "rogue_smoke_and_mirrors",
@@ -3002,9 +1716,7 @@
         "kind": "passive",
         "name": "Smoke and Mirrors",
         "description": "Your dodge is ready a third sooner.",
-        "passive": {
-          "dodgeCooldown": 0.33
-        }
+        "passive": {"dodgeCooldown": 0.33}
       },
       {
         "id": "rogue_killer_instinct",
@@ -3014,10 +1726,7 @@
         "kind": "passive",
         "name": "Killer Instinct",
         "description": "+10% crit and +20% damage against enemies below 30% HP.",
-        "passive": {
-          "critChance": 0.1,
-          "lowHpBonus": 0.2
-        }
+        "passive": {"critChance": 0.1, "lowHpBonus": 0.2}
       },
       {
         "id": "rogue_garrote",
@@ -3034,12 +1743,7 @@
           "kind": "damage",
           "multiplier": 2.8,
           "stat": "dexterity",
-          "inflicts": {
-            "kind": "stun",
-            "chance": 0.6,
-            "turns": 1,
-            "power": 0
-          },
+          "inflicts": {"kind": "stun", "chance": 0.6, "turns": 1, "power": 0},
           "unlockLevel": 1,
           "reach": "melee"
         }
@@ -3052,10 +1756,7 @@
         "kind": "passive",
         "name": "Nightrunner",
         "description": "+10% move speed, and kills refund 3 EN.",
-        "passive": {
-          "moveSpeed": 0.1,
-          "killRefundMp": 3
-        }
+        "passive": {"moveSpeed": 0.1, "killRefundMp": 3}
       }
     ],
     "cleric": [
@@ -3086,9 +1787,7 @@
         "name": "Mend II",
         "description": "Mend restores more.",
         "kind": "upgrade",
-        "patch": {
-          "flat": 18
-        }
+        "patch": {"flat": 18}
       },
       {
         "id": "cleric_martyr",
@@ -3099,9 +1798,7 @@
         "description": "+20 max HP, permanently.",
         "kind": "passive",
         "passive": {},
-        "grantStats": {
-          "maxHp": 20
-        }
+        "grantStats": {"maxHp": 20}
       },
       {
         "id": "cleric_smite",
@@ -3129,9 +1826,7 @@
         "name": "Smite II",
         "description": "Smite sears harder.",
         "kind": "upgrade",
-        "patch": {
-          "multiplier": 2.3
-        }
+        "patch": {"multiplier": 2.3}
       },
       {
         "id": "cleric_zealotry",
@@ -3141,9 +1836,7 @@
         "name": "Zealotry",
         "description": "Kills refund 3 MP.",
         "kind": "passive",
-        "passive": {
-          "killRefundMp": 3
-        }
+        "passive": {"killRefundMp": 3}
       },
       {
         "id": "cleric_sanctuary",
@@ -3172,9 +1865,7 @@
         "name": "Aegis",
         "description": "+2 DEF, always.",
         "kind": "passive",
-        "passive": {
-          "defense": 2
-        }
+        "passive": {"defense": 2}
       },
       {
         "id": "cleric_serenity",
@@ -3184,9 +1875,7 @@
         "name": "Serenity",
         "description": "You cannot be stunned.",
         "kind": "passive",
-        "passive": {
-          "stunResist": true
-        }
+        "passive": {"stunResist": true}
       },
       {
         "id": "cleric_divine_word",
@@ -3235,13 +1924,8 @@
         "name": "Sainthood",
         "description": "+15 max HP, +10 max MP and +2 DEF, permanently.",
         "kind": "passive",
-        "passive": {
-          "defense": 2
-        },
-        "grantStats": {
-          "maxHp": 15,
-          "maxMp": 10
-        }
+        "passive": {"defense": 2},
+        "grantStats": {"maxHp": 15, "maxMp": 10}
       },
       {
         "id": "cleric_blessed_hands",
@@ -3251,9 +1935,7 @@
         "kind": "passive",
         "name": "Blessed Hands",
         "description": "Your heals restore 25% more.",
-        "passive": {
-          "healBonus": 0.25
-        }
+        "passive": {"healBonus": 0.25}
       },
       {
         "id": "cleric_holy_nova",
@@ -3283,10 +1965,7 @@
         "kind": "passive",
         "name": "Halo",
         "description": "+2 DEF, and your dodge is ready a quarter sooner.",
-        "passive": {
-          "defense": 2,
-          "dodgeCooldown": 0.25
-        }
+        "passive": {"defense": 2, "dodgeCooldown": 0.25}
       },
       {
         "id": "cleric_mercy",
@@ -3296,12 +1975,8 @@
         "kind": "passive",
         "name": "Mercy",
         "description": "+20 max HP, and your heals restore 15% more.",
-        "passive": {
-          "healBonus": 0.15
-        },
-        "grantStats": {
-          "maxHp": 20
-        }
+        "passive": {"healBonus": 0.15},
+        "grantStats": {"maxHp": 20}
       },
       {
         "id": "cleric_fervour",
@@ -3311,9 +1986,7 @@
         "kind": "passive",
         "name": "Fervour",
         "description": "Your skills deal 15% more damage.",
-        "passive": {
-          "skillPower": 0.15
-        }
+        "passive": {"skillPower": 0.15}
       },
       {
         "id": "cleric_sunfire",
@@ -3330,12 +2003,7 @@
           "kind": "damage",
           "multiplier": 2.6,
           "stat": "intelligence",
-          "inflicts": {
-            "kind": "burn",
-            "chance": 0.8,
-            "turns": 3,
-            "power": 8
-          },
+          "inflicts": {"kind": "burn", "chance": 0.8, "turns": 3, "power": 8},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -3368,9 +2036,7 @@
         "name": "Aimed Shot II",
         "description": "Aimed Shot bites deeper.",
         "kind": "upgrade",
-        "patch": {
-          "multiplier": 2.4
-        }
+        "patch": {"multiplier": 2.4}
       },
       {
         "id": "ranger_deadeye",
@@ -3380,9 +2046,7 @@
         "name": "Marksman's Eye",
         "description": "+10% chance to crit for 1.5x damage.",
         "kind": "passive",
-        "passive": {
-          "critChance": 0.1
-        }
+        "passive": {"critChance": 0.1}
       },
       {
         "id": "ranger_barbed_arrow",
@@ -3398,12 +2062,7 @@
           "kind": "damage",
           "multiplier": 1.1,
           "stat": "dexterity",
-          "inflicts": {
-            "kind": "poison",
-            "chance": 0.85,
-            "turns": 3,
-            "power": 5
-          },
+          "inflicts": {"kind": "poison", "chance": 0.85, "turns": 3, "power": 5},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -3416,9 +2075,7 @@
         "name": "Fieldcraft",
         "description": "+15 carry weight, always.",
         "kind": "passive",
-        "passive": {
-          "carryBonus": 15
-        }
+        "passive": {"carryBonus": 15}
       },
       {
         "id": "ranger_pathfinder",
@@ -3428,9 +2085,7 @@
         "name": "Pathfinder",
         "description": "+10% move speed.",
         "kind": "passive",
-        "passive": {
-          "moveSpeed": 0.1
-        }
+        "passive": {"moveSpeed": 0.1}
       },
       {
         "id": "ranger_rain",
@@ -3458,9 +2113,7 @@
         "name": "Arrowstorm",
         "description": "Rain of Arrows costs 7 EN.",
         "kind": "upgrade",
-        "patch": {
-          "mpCost": 7
-        }
+        "patch": {"mpCost": 7}
       },
       {
         "id": "ranger_second_wind",
@@ -3470,9 +2123,7 @@
         "name": "Second Wind",
         "description": "Kills refund 3 EN.",
         "kind": "passive",
-        "passive": {
-          "killRefundMp": 3
-        }
+        "passive": {"killRefundMp": 3}
       },
       {
         "id": "ranger_heartseeker",
@@ -3501,12 +2152,8 @@
         "name": "Wolfblood",
         "description": "+20 max HP and poison never touches you.",
         "kind": "passive",
-        "passive": {
-          "poisonResist": true
-        },
-        "grantStats": {
-          "maxHp": 20
-        }
+        "passive": {"poisonResist": true},
+        "grantStats": {"maxHp": 20}
       },
       {
         "id": "ranger_hunters_eye",
@@ -3516,9 +2163,7 @@
         "name": "Hunter's Eye",
         "description": "+40% damage against enemies below 30% HP.",
         "kind": "passive",
-        "passive": {
-          "lowHpBonus": 0.4
-        }
+        "passive": {"lowHpBonus": 0.4}
       },
       {
         "id": "ranger_steady_hand",
@@ -3528,9 +2173,7 @@
         "kind": "passive",
         "name": "Steady Hand",
         "description": "Your skills deal 15% more damage.",
-        "passive": {
-          "skillPower": 0.15
-        }
+        "passive": {"skillPower": 0.15}
       },
       {
         "id": "ranger_trailblazer",
@@ -3540,10 +2183,7 @@
         "kind": "passive",
         "name": "Trailblazer",
         "description": "Your dodge is ready a quarter sooner, and +15 carry weight.",
-        "passive": {
-          "dodgeCooldown": 0.25,
-          "carryBonus": 15
-        }
+        "passive": {"dodgeCooldown": 0.25, "carryBonus": 15}
       },
       {
         "id": "ranger_volley",
@@ -3592,10 +2232,7 @@
         "kind": "passive",
         "name": "Evasion",
         "description": "After a dodge your next strike is a sure crit, and your dodge is ready a fifth sooner.",
-        "passive": {
-          "dodgeCrit": true,
-          "dodgeCooldown": 0.2
-        }
+        "passive": {"dodgeCrit": true, "dodgeCooldown": 0.2}
       },
       {
         "id": "ranger_predator",
@@ -3605,10 +2242,7 @@
         "kind": "passive",
         "name": "Predator",
         "description": "Kills refund 4 more EN, and +5% crit.",
-        "passive": {
-          "killRefundMp": 4,
-          "critChance": 0.05
-        }
+        "passive": {"killRefundMp": 4, "critChance": 0.05}
       }
     ],
     "paladin": [
@@ -3638,9 +2272,7 @@
         "name": "Judgement II",
         "description": "Judgement lands heavier.",
         "kind": "upgrade",
-        "patch": {
-          "multiplier": 2.2
-        }
+        "patch": {"multiplier": 2.2}
       },
       {
         "id": "paladin_retribution",
@@ -3650,9 +2282,7 @@
         "name": "Retribution",
         "description": "+40% damage against enemies below 30% HP.",
         "kind": "passive",
-        "passive": {
-          "lowHpBonus": 0.4
-        }
+        "passive": {"lowHpBonus": 0.4}
       },
       {
         "id": "paladin_lay_on_hands",
@@ -3680,9 +2310,7 @@
         "name": "Bulwark",
         "description": "+2 DEF, always.",
         "kind": "passive",
-        "passive": {
-          "defense": 2
-        }
+        "passive": {"defense": 2}
       },
       {
         "id": "paladin_stalwart",
@@ -3692,9 +2320,7 @@
         "name": "Stalwart",
         "description": "You cannot be stunned.",
         "kind": "passive",
-        "passive": {
-          "stunResist": true
-        }
+        "passive": {"stunResist": true}
       },
       {
         "id": "paladin_consecrate",
@@ -3710,12 +2336,7 @@
           "kind": "damage",
           "multiplier": 1.5,
           "stat": "strength",
-          "inflicts": {
-            "kind": "burn",
-            "chance": 0.85,
-            "turns": 3,
-            "power": 5
-          },
+          "inflicts": {"kind": "burn", "chance": 0.85, "turns": 3, "power": 5},
           "unlockLevel": 1,
           "reach": "melee"
         }
@@ -3728,14 +2349,7 @@
         "name": "Purifier",
         "description": "Consecrate burns hotter.",
         "kind": "upgrade",
-        "patch": {
-          "inflicts": {
-            "kind": "burn",
-            "chance": 0.9,
-            "turns": 3,
-            "power": 8
-          }
-        }
+        "patch": {"inflicts": {"kind": "burn", "chance": 0.9, "turns": 3, "power": 8}}
       },
       {
         "id": "paladin_tithe",
@@ -3745,9 +2359,7 @@
         "name": "Tithe",
         "description": "+15% gold from victories.",
         "kind": "passive",
-        "passive": {
-          "goldBonus": 0.15
-        }
+        "passive": {"goldBonus": 0.15}
       },
       {
         "id": "paladin_wrath",
@@ -3776,12 +2388,8 @@
         "name": "Sanctified",
         "description": "+25 max HP and +1 DEF, permanently.",
         "kind": "passive",
-        "passive": {
-          "defense": 1
-        },
-        "grantStats": {
-          "maxHp": 25
-        }
+        "passive": {"defense": 1},
+        "grantStats": {"maxHp": 25}
       },
       {
         "id": "paladin_absolution",
@@ -3831,9 +2439,7 @@
         "kind": "passive",
         "name": "Devotion",
         "description": "Your heals restore 25% more.",
-        "passive": {
-          "healBonus": 0.25
-        }
+        "passive": {"healBonus": 0.25}
       },
       {
         "id": "paladin_zeal",
@@ -3843,9 +2449,7 @@
         "kind": "passive",
         "name": "Zeal",
         "description": "6% of the damage you deal heals you.",
-        "passive": {
-          "lifeSteal": 0.06
-        }
+        "passive": {"lifeSteal": 0.06}
       },
       {
         "id": "paladin_crusade",
@@ -3855,10 +2459,7 @@
         "kind": "passive",
         "name": "Crusade",
         "description": "+10% crit and +20% damage against enemies below 30% HP.",
-        "passive": {
-          "critChance": 0.1,
-          "lowHpBonus": 0.2
-        }
+        "passive": {"critChance": 0.1, "lowHpBonus": 0.2}
       },
       {
         "id": "paladin_shieldbreaker",
@@ -3875,12 +2476,7 @@
           "kind": "damage",
           "multiplier": 2.6,
           "stat": "strength",
-          "inflicts": {
-            "kind": "stun",
-            "chance": 0.7,
-            "turns": 1,
-            "power": 0
-          },
+          "inflicts": {"kind": "stun", "chance": 0.7, "turns": 1, "power": 0},
           "unlockLevel": 1,
           "reach": "melee"
         }
@@ -3893,10 +2489,7 @@
         "kind": "passive",
         "name": "Holy Vigour",
         "description": "+10% move speed and +3 DEF.",
-        "passive": {
-          "moveSpeed": 0.1,
-          "defense": 3
-        }
+        "passive": {"moveSpeed": 0.1, "defense": 3}
       }
     ],
     "necromancer": [
@@ -3926,9 +2519,7 @@
         "name": "Soul Bolt II",
         "description": "Soul Bolt steals more.",
         "kind": "upgrade",
-        "patch": {
-          "multiplier": 2.6
-        }
+        "patch": {"multiplier": 2.6}
       },
       {
         "id": "necro_grave_touch",
@@ -3938,14 +2529,7 @@
         "name": "Grave Touch",
         "description": "Plain attacks have a 20% chance to poison.",
         "kind": "passive",
-        "passive": {
-          "attackInflict": {
-            "kind": "poison",
-            "chance": 0.2,
-            "turns": 2,
-            "power": 4
-          }
-        }
+        "passive": {"attackInflict": {"kind": "poison", "chance": 0.2, "turns": 2, "power": 4}}
       },
       {
         "id": "necro_blight",
@@ -3961,12 +2545,7 @@
           "kind": "damage",
           "multiplier": 1,
           "stat": "intelligence",
-          "inflicts": {
-            "kind": "poison",
-            "chance": 0.9,
-            "turns": 4,
-            "power": 6
-          },
+          "inflicts": {"kind": "poison", "chance": 0.9, "turns": 4, "power": 6},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -3980,9 +2559,7 @@
         "description": "+15 max MP, permanently.",
         "kind": "passive",
         "passive": {},
-        "grantStats": {
-          "maxMp": 15
-        }
+        "grantStats": {"maxMp": 15}
       },
       {
         "id": "necro_harvest",
@@ -3992,9 +2569,7 @@
         "name": "Harvest",
         "description": "Kills refund 3 MP.",
         "kind": "passive",
-        "passive": {
-          "killRefundMp": 3
-        }
+        "passive": {"killRefundMp": 3}
       },
       {
         "id": "necro_grave_chill",
@@ -4010,12 +2585,7 @@
           "kind": "damage",
           "multiplier": 1.4,
           "stat": "intelligence",
-          "inflicts": {
-            "kind": "stun",
-            "chance": 0.55,
-            "turns": 1,
-            "power": 0
-          },
+          "inflicts": {"kind": "stun", "chance": 0.55, "turns": 1, "power": 0},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -4028,9 +2598,7 @@
         "name": "Pallor",
         "description": "Poison never touches you.",
         "kind": "passive",
-        "passive": {
-          "poisonResist": true
-        }
+        "passive": {"poisonResist": true}
       },
       {
         "id": "necro_deathward",
@@ -4040,9 +2608,7 @@
         "name": "Deathward",
         "description": "+2 DEF, always.",
         "kind": "passive",
-        "passive": {
-          "defense": 2
-        }
+        "passive": {"defense": 2}
       },
       {
         "id": "necro_soul_rend",
@@ -4078,12 +2644,7 @@
           "kind": "damage",
           "multiplier": 1.8,
           "stat": "intelligence",
-          "inflicts": {
-            "kind": "poison",
-            "chance": 0.95,
-            "turns": 5,
-            "power": 8
-          },
+          "inflicts": {"kind": "poison", "chance": 0.95, "turns": 5, "power": 8},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -4097,10 +2658,7 @@
         "description": "+20 max HP and +10 max MP, permanently.",
         "kind": "passive",
         "passive": {},
-        "grantStats": {
-          "maxHp": 20,
-          "maxMp": 10
-        }
+        "grantStats": {"maxHp": 20, "maxMp": 10}
       },
       {
         "id": "necromancer_soul_siphon",
@@ -4110,9 +2668,7 @@
         "kind": "passive",
         "name": "Soul Siphon",
         "description": "8% of the damage you deal heals you.",
-        "passive": {
-          "lifeSteal": 0.08
-        }
+        "passive": {"lifeSteal": 0.08}
       },
       {
         "id": "necromancer_death_cloud",
@@ -4130,12 +2686,7 @@
           "multiplier": 1.6,
           "stat": "intelligence",
           "area": true,
-          "inflicts": {
-            "kind": "poison",
-            "chance": 0.8,
-            "turns": 3,
-            "power": 7
-          },
+          "inflicts": {"kind": "poison", "chance": 0.8, "turns": 3, "power": 7},
           "unlockLevel": 1,
           "reach": "ranged"
         }
@@ -4148,12 +2699,8 @@
         "kind": "passive",
         "name": "Ossified",
         "description": "+3 DEF and +20 max HP, permanently.",
-        "passive": {
-          "defense": 3
-        },
-        "grantStats": {
-          "maxHp": 20
-        }
+        "passive": {"defense": 3},
+        "grantStats": {"maxHp": 20}
       },
       {
         "id": "necromancer_drain_life",
@@ -4183,9 +2730,7 @@
         "kind": "passive",
         "name": "Pestilent",
         "description": "Your skills deal 15% more damage.",
-        "passive": {
-          "skillPower": 0.15
-        }
+        "passive": {"skillPower": 0.15}
       },
       {
         "id": "necromancer_deathless_step",
@@ -4195,10 +2740,7 @@
         "kind": "passive",
         "name": "Deathless Step",
         "description": "+10% move speed, and your dodge is ready a quarter sooner.",
-        "passive": {
-          "moveSpeed": 0.1,
-          "dodgeCooldown": 0.25
-        }
+        "passive": {"moveSpeed": 0.1, "dodgeCooldown": 0.25}
       }
     ]
   },
@@ -4208,10 +2750,7 @@
       "roleId": "warrior",
       "name": "Juggernaut",
       "blurb": "The wall that walks. +3 DEF always, and nothing staggers you.",
-      "passive": {
-        "defense": 3,
-        "stunResist": true
-      },
+      "passive": {"defense": 3, "stunResist": true},
       "signature": {
         "name": "Immovable",
         "description": "Plant your feet: a crushing counter-blow.",
@@ -4231,10 +2770,7 @@
       "roleId": "warrior",
       "name": "Warlord",
       "blurb": "The blade that leads. +12% crit, and the killing gets easier.",
-      "passive": {
-        "critChance": 0.12,
-        "lowHpBonus": 0.2
-      },
+      "passive": {"critChance": 0.12, "lowHpBonus": 0.2},
       "signature": {
         "name": "War Cry",
         "description": "A roar and a wide swing that can stagger.",
@@ -4242,12 +2778,7 @@
         "kind": "damage",
         "multiplier": 1.8,
         "stat": "strength",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.45,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.45, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "melee"
       },
@@ -4260,14 +2791,7 @@
       "roleId": "mage",
       "name": "Pyromancer",
       "blurb": "Everything burns. Plain attacks can ignite; fire answers to you.",
-      "passive": {
-        "attackInflict": {
-          "kind": "burn",
-          "chance": 0.3,
-          "turns": 2,
-          "power": 5
-        }
-      },
+      "passive": {"attackInflict": {"kind": "burn", "chance": 0.3, "turns": 2, "power": 5}},
       "signature": {
         "name": "Inferno",
         "description": "The room becomes a furnace.",
@@ -4275,12 +2799,7 @@
         "kind": "damage",
         "multiplier": 2.4,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "burn",
-          "chance": 0.9,
-          "turns": 3,
-          "power": 7
-        },
+        "inflicts": {"kind": "burn", "chance": 0.9, "turns": 3, "power": 7},
         "unlockLevel": 1,
         "reach": "ranged"
       },
@@ -4293,9 +2812,7 @@
       "roleId": "mage",
       "name": "Stormcaller",
       "blurb": "The sky on a leash. Kills refund 4 MP; lightning stuns.",
-      "passive": {
-        "killRefundMp": 4
-      },
+      "passive": {"killRefundMp": 4},
       "signature": {
         "name": "Thunderlash",
         "description": "A whipcrack of lightning that can stun.",
@@ -4303,12 +2820,7 @@
         "kind": "damage",
         "multiplier": 2,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.55,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.55, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "ranged"
       },
@@ -4321,9 +2833,7 @@
       "roleId": "rogue",
       "name": "Assassin",
       "blurb": "One opening is plenty. +15% crit for 1.5x damage.",
-      "passive": {
-        "critChance": 0.15
-      },
+      "passive": {"critChance": 0.15},
       "signature": {
         "name": "Killing Blow",
         "description": "The artery, found.",
@@ -4343,10 +2853,7 @@
       "roleId": "rogue",
       "name": "Trickster",
       "blurb": "Never where they look. +10% move speed, and escape artistry pays.",
-      "passive": {
-        "moveSpeed": 0.1,
-        "goldBonus": 0.1
-      },
+      "passive": {"moveSpeed": 0.1, "goldBonus": 0.1},
       "signature": {
         "name": "Smoke Bomb",
         "description": "Vanish, strike, reappear grinning. May stun.",
@@ -4354,12 +2861,7 @@
         "kind": "damage",
         "multiplier": 1.6,
         "stat": "dexterity",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.5,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.5, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "melee"
       },
@@ -4372,9 +2874,7 @@
       "roleId": "cleric",
       "name": "Templar",
       "blurb": "Faith in plate. +2 DEF, +20 HP, and the light hits back.",
-      "passive": {
-        "defense": 2
-      },
+      "passive": {"defense": 2},
       "signature": {
         "name": "Radiant Hammer",
         "description": "A hammer of light falls.",
@@ -4394,9 +2894,7 @@
       "roleId": "cleric",
       "name": "Oracle",
       "blurb": "The wound refuses. Kills refund 4 MP; your mending deepens.",
-      "passive": {
-        "killRefundMp": 4
-      },
+      "passive": {"killRefundMp": 4},
       "signature": {
         "name": "Foresight",
         "description": "Heal what was about to happen.",
@@ -4416,9 +2914,7 @@
       "roleId": "ranger",
       "name": "Deadeye",
       "blurb": "One arrow, one ledger line. +15% crit.",
-      "passive": {
-        "critChance": 0.15
-      },
+      "passive": {"critChance": 0.15},
       "signature": {
         "name": "Piercing Shot",
         "description": "Through armour, through excuses.",
@@ -4438,10 +2934,7 @@
       "roleId": "ranger",
       "name": "Beastmaster",
       "blurb": "The wilds walk with you. +20 carry, poison never touches you.",
-      "passive": {
-        "carryBonus": 20,
-        "poisonResist": true
-      },
+      "passive": {"carryBonus": 20, "poisonResist": true},
       "signature": {
         "name": "Wolf Companion",
         "description": "Your shadow has teeth: a savaging that poisons.",
@@ -4449,12 +2942,7 @@
         "kind": "damage",
         "multiplier": 1.7,
         "stat": "dexterity",
-        "inflicts": {
-          "kind": "poison",
-          "chance": 0.9,
-          "turns": 3,
-          "power": 6
-        },
+        "inflicts": {"kind": "poison", "chance": 0.9, "turns": 3, "power": 6},
         "unlockLevel": 1,
         "reach": "ranged"
       },
@@ -4467,10 +2955,7 @@
       "roleId": "paladin",
       "name": "Justicar",
       "blurb": "Verdicts, delivered. +12% crit and richer spoils.",
-      "passive": {
-        "critChance": 0.12,
-        "goldBonus": 0.15
-      },
+      "passive": {"critChance": 0.12, "goldBonus": 0.15},
       "signature": {
         "name": "Final Verdict",
         "description": "The gavel is a warhammer.",
@@ -4490,10 +2975,7 @@
       "roleId": "paladin",
       "name": "Guardian",
       "blurb": "Nothing gets past. +3 DEF, and stuns break on you.",
-      "passive": {
-        "defense": 3,
-        "stunResist": true
-      },
+      "passive": {"defense": 3, "stunResist": true},
       "signature": {
         "name": "Aegis Strike",
         "description": "The shield answers for you.",
@@ -4513,14 +2995,7 @@
       "roleId": "necromancer",
       "name": "Plaguelord",
       "blurb": "Rot with ambition. Plain attacks can poison.",
-      "passive": {
-        "attackInflict": {
-          "kind": "poison",
-          "chance": 0.3,
-          "turns": 3,
-          "power": 5
-        }
-      },
+      "passive": {"attackInflict": {"kind": "poison", "chance": 0.3, "turns": 3, "power": 5}},
       "signature": {
         "name": "Pestilence",
         "description": "A sickness with a name on it.",
@@ -4528,12 +3003,7 @@
         "kind": "damage",
         "multiplier": 1.6,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "poison",
-          "chance": 0.95,
-          "turns": 5,
-          "power": 7
-        },
+        "inflicts": {"kind": "poison", "chance": 0.95, "turns": 5, "power": 7},
         "unlockLevel": 1,
         "reach": "ranged"
       },
@@ -4546,11 +3016,7 @@
       "roleId": "necromancer",
       "name": "Bonelord",
       "blurb": "Death, declined. +2 DEF, poison immunity, kills refund 3 MP.",
-      "passive": {
-        "defense": 2,
-        "poisonResist": true,
-        "killRefundMp": 3
-      },
+      "passive": {"defense": 2, "poisonResist": true, "killRefundMp": 3},
       "signature": {
         "name": "Bone Armour",
         "description": "The dead stand between you and harm, then lash out.",
@@ -4570,17 +3036,10 @@
       "roleId": "warrior",
       "tier": 2,
       "branch": "a",
-      "from": [
-        "juggernaut",
-        "warlord"
-      ],
+      "from": ["juggernaut", "warlord"],
       "name": "Bastion",
       "blurb": "A fortress that marches. +5 DEF, unstaggerable, stronger when bloodied.",
-      "passive": {
-        "defense": 5,
-        "stunResist": true,
-        "lowHpBonus": 0.1
-      },
+      "passive": {"defense": 5, "stunResist": true, "lowHpBonus": 0.1},
       "signature": {
         "name": "Bastion Break",
         "description": "The wall falls forward.",
@@ -4597,16 +3056,10 @@
       "roleId": "warrior",
       "tier": 2,
       "branch": "b",
-      "from": [
-        "juggernaut",
-        "warlord"
-      ],
+      "from": ["juggernaut", "warlord"],
       "name": "Battlelord",
       "blurb": "The war has a favourite. +16% crit, and desperation sharpens you.",
-      "passive": {
-        "critChance": 0.16,
-        "lowHpBonus": 0.3
-      },
+      "passive": {"critChance": 0.16, "lowHpBonus": 0.3},
       "signature": {
         "name": "Rallying Roar",
         "description": "A war cry that armies would follow.",
@@ -4614,12 +3067,7 @@
         "kind": "damage",
         "multiplier": 2.1,
         "stat": "strength",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.55,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.55, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "melee"
       }
@@ -4629,17 +3077,10 @@
       "roleId": "warrior",
       "tier": 3,
       "branch": "a",
-      "from": [
-        "bastion"
-      ],
+      "from": ["bastion"],
       "name": "The Unbroken",
       "blurb": "Nothing has ever knocked you down. +8 DEF, immune to stun and poison.",
-      "passive": {
-        "defense": 8,
-        "stunResist": true,
-        "poisonResist": true,
-        "lowHpBonus": 0.15
-      },
+      "passive": {"defense": 8, "stunResist": true, "poisonResist": true, "lowHpBonus": 0.15},
       "signature": {
         "name": "Worldsplitter",
         "description": "The ground remembers where it landed.",
@@ -4656,16 +3097,10 @@
       "roleId": "warrior",
       "tier": 3,
       "branch": "b",
-      "from": [
-        "battlelord"
-      ],
+      "from": ["battlelord"],
       "name": "Warfather",
       "blurb": "Battles are named after you. +22% crit, fury at the brink, spoils flow.",
-      "passive": {
-        "critChance": 0.22,
-        "lowHpBonus": 0.4,
-        "goldBonus": 0.1
-      },
+      "passive": {"critChance": 0.22, "lowHpBonus": 0.4, "goldBonus": 0.1},
       "signature": {
         "name": "Hundred Wars",
         "description": "Every war you ever won, swung at once.",
@@ -4673,12 +3108,7 @@
         "kind": "damage",
         "multiplier": 2.8,
         "stat": "strength",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.6,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.6, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "melee"
       }
@@ -4688,20 +3118,10 @@
       "roleId": "mage",
       "tier": 2,
       "branch": "a",
-      "from": [
-        "pyromancer",
-        "stormcaller"
-      ],
+      "from": ["pyromancer", "stormcaller"],
       "name": "Cinderlord",
       "blurb": "Ash follows you like a court. Attacks burn far more often.",
-      "passive": {
-        "attackInflict": {
-          "kind": "burn",
-          "chance": 0.4,
-          "turns": 2,
-          "power": 6
-        }
-      },
+      "passive": {"attackInflict": {"kind": "burn", "chance": 0.4, "turns": 2, "power": 6}},
       "signature": {
         "name": "Firestorm",
         "description": "The horizon catches.",
@@ -4709,12 +3129,7 @@
         "kind": "damage",
         "multiplier": 2.8,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "burn",
-          "chance": 0.95,
-          "turns": 3,
-          "power": 8
-        },
+        "inflicts": {"kind": "burn", "chance": 0.95, "turns": 3, "power": 8},
         "unlockLevel": 1,
         "reach": "ranged"
       }
@@ -4724,16 +3139,10 @@
       "roleId": "mage",
       "tier": 2,
       "branch": "b",
-      "from": [
-        "pyromancer",
-        "stormcaller"
-      ],
+      "from": ["pyromancer", "stormcaller"],
       "name": "Tempest",
       "blurb": "Weather with a grudge. Kills refund 6 MP; the bolts bite harder.",
-      "passive": {
-        "killRefundMp": 6,
-        "critChance": 0.08
-      },
+      "passive": {"killRefundMp": 6, "critChance": 0.08},
       "signature": {
         "name": "Stormlash",
         "description": "The sky cracks its whip twice.",
@@ -4741,12 +3150,7 @@
         "kind": "damage",
         "multiplier": 2.4,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.6,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.6, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "ranged"
       }
@@ -4756,20 +3160,10 @@
       "roleId": "mage",
       "tier": 3,
       "branch": "a",
-      "from": [
-        "cinderlord"
-      ],
+      "from": ["cinderlord"],
       "name": "Sun Incarnate",
       "blurb": "You stopped casting fire. You started being it.",
-      "passive": {
-        "attackInflict": {
-          "kind": "burn",
-          "chance": 0.5,
-          "turns": 3,
-          "power": 8
-        },
-        "critChance": 0.1
-      },
+      "passive": {"attackInflict": {"kind": "burn", "chance": 0.5, "turns": 3, "power": 8}, "critChance": 0.1},
       "signature": {
         "name": "Supernova",
         "description": "Daylight, delivered personally.",
@@ -4777,12 +3171,7 @@
         "kind": "damage",
         "multiplier": 3.4,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "burn",
-          "chance": 1,
-          "turns": 3,
-          "power": 10
-        },
+        "inflicts": {"kind": "burn", "chance": 1, "turns": 3, "power": 10},
         "unlockLevel": 1,
         "reach": "ranged"
       }
@@ -4792,16 +3181,10 @@
       "roleId": "mage",
       "tier": 3,
       "branch": "b",
-      "from": [
-        "tempest"
-      ],
+      "from": ["tempest"],
       "name": "Eye of the Storm",
       "blurb": "Perfect calm, catastrophic weather. Kills refund 8 MP, +15% crit.",
-      "passive": {
-        "killRefundMp": 8,
-        "critChance": 0.15,
-        "dodgeCooldown": 0.15
-      },
+      "passive": {"killRefundMp": 8, "critChance": 0.15, "dodgeCooldown": 0.15},
       "signature": {
         "name": "Heavenfall",
         "description": "You point. The sky agrees.",
@@ -4809,12 +3192,7 @@
         "kind": "damage",
         "multiplier": 3,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.65,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.65, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "ranged"
       }
@@ -4824,15 +3202,10 @@
       "roleId": "rogue",
       "tier": 2,
       "branch": "a",
-      "from": [
-        "assassin",
-        "trickster"
-      ],
+      "from": ["assassin", "trickster"],
       "name": "Nightblade",
       "blurb": "The dark keeps your appointments. +22% crit.",
-      "passive": {
-        "critChance": 0.22
-      },
+      "passive": {"critChance": 0.22},
       "signature": {
         "name": "Throatseeker",
         "description": "It knows the way.",
@@ -4849,18 +3222,10 @@
       "roleId": "rogue",
       "tier": 2,
       "branch": "b",
-      "from": [
-        "assassin",
-        "trickster"
-      ],
+      "from": ["assassin", "trickster"],
       "name": "Phantom Jester",
       "blurb": "The joke lands; you don't. A sure crit after a dodge, +10% speed, +20% gold, +8% crit.",
-      "passive": {
-        "dodgeCrit": true,
-        "moveSpeed": 0.1,
-        "goldBonus": 0.2,
-        "critChance": 0.08
-      },
+      "passive": {"dodgeCrit": true, "moveSpeed": 0.1, "goldBonus": 0.2, "critChance": 0.08},
       "signature": {
         "name": "Mirror Feint",
         "description": "They hit the laugh, not the throat.",
@@ -4868,12 +3233,7 @@
         "kind": "damage",
         "multiplier": 1.9,
         "stat": "dexterity",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.55,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.55, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "melee"
       }
@@ -4883,20 +3243,10 @@
       "roleId": "rogue",
       "tier": 3,
       "branch": "a",
-      "from": [
-        "nightblade"
-      ],
+      "from": ["nightblade"],
       "name": "Death's Whisper",
       "blurb": "+30% crit, and your blades carry a rumour of venom.",
-      "passive": {
-        "critChance": 0.3,
-        "attackInflict": {
-          "kind": "poison",
-          "chance": 0.25,
-          "turns": 2,
-          "power": 4
-        }
-      },
+      "passive": {"critChance": 0.3, "attackInflict": {"kind": "poison", "chance": 0.25, "turns": 2, "power": 4}},
       "signature": {
         "name": "Thousand Cuts",
         "description": "Count them later.",
@@ -4913,19 +3263,10 @@
       "roleId": "rogue",
       "tier": 3,
       "branch": "b",
-      "from": [
-        "phantom_jester"
-      ],
+      "from": ["phantom_jester"],
       "name": "The Unseen",
       "blurb": "Officially, you were never there. A sure crit after a dodge, +15% speed, +30% gold, unstunned.",
-      "passive": {
-        "dodgeCrit": true,
-        "moveSpeed": 0.15,
-        "dodgeCooldown": 0.25,
-        "goldBonus": 0.3,
-        "critChance": 0.12,
-        "stunResist": true
-      },
+      "passive": {"dodgeCrit": true, "moveSpeed": 0.15, "dodgeCooldown": 0.25, "goldBonus": 0.3, "critChance": 0.12, "stunResist": true},
       "signature": {
         "name": "Vanishing Act",
         "description": "Applause from an empty room.",
@@ -4933,12 +3274,7 @@
         "kind": "damage",
         "multiplier": 2.4,
         "stat": "dexterity",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.6,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.6, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "melee"
       }
@@ -4948,16 +3284,10 @@
       "roleId": "cleric",
       "tier": 2,
       "branch": "a",
-      "from": [
-        "templar",
-        "oracle"
-      ],
+      "from": ["templar", "oracle"],
       "name": "Crusader of Dawn",
       "blurb": "Morning, weaponised. +4 DEF, +8% crit.",
-      "passive": {
-        "defense": 4,
-        "critChance": 0.08
-      },
+      "passive": {"defense": 4, "critChance": 0.08},
       "signature": {
         "name": "Dawnbreaker",
         "description": "The first light lands like a verdict.",
@@ -4974,15 +3304,10 @@
       "roleId": "cleric",
       "tier": 2,
       "branch": "b",
-      "from": [
-        "templar",
-        "oracle"
-      ],
+      "from": ["templar", "oracle"],
       "name": "Seer",
       "blurb": "You read the next page. Kills refund 6 MP; mending deepens.",
-      "passive": {
-        "killRefundMp": 6
-      },
+      "passive": {"killRefundMp": 6},
       "signature": {
         "name": "Providence",
         "description": "Heal the wound before its echo.",
@@ -4999,16 +3324,10 @@
       "roleId": "cleric",
       "tier": 3,
       "branch": "a",
-      "from": [
-        "dawn_crusader"
-      ],
+      "from": ["dawn_crusader"],
       "name": "Avatar of Light",
       "blurb": "Shadows file complaints. +6 DEF, +12% crit, unstaggerable.",
-      "passive": {
-        "defense": 6,
-        "critChance": 0.12,
-        "stunResist": true
-      },
+      "passive": {"defense": 6, "critChance": 0.12, "stunResist": true},
       "signature": {
         "name": "Judgement Sun",
         "description": "Noon, at midnight, on demand.",
@@ -5025,16 +3344,10 @@
       "roleId": "cleric",
       "tier": 3,
       "branch": "b",
-      "from": [
-        "seer"
-      ],
+      "from": ["seer"],
       "name": "Voice of Fate",
       "blurb": "The book listens back. Kills refund 8 MP, poison-proof, +2 DEF.",
-      "passive": {
-        "killRefundMp": 8,
-        "poisonResist": true,
-        "defense": 2
-      },
+      "passive": {"killRefundMp": 8, "poisonResist": true, "defense": 2},
       "signature": {
         "name": "Rewrite Fate",
         "description": "Cross out the wound. Write 'whole'.",
@@ -5051,15 +3364,10 @@
       "roleId": "ranger",
       "tier": 2,
       "branch": "a",
-      "from": [
-        "deadeye",
-        "beastmaster"
-      ],
+      "from": ["deadeye", "beastmaster"],
       "name": "Hawkeye",
       "blurb": "Distance is a rumour. +22% crit.",
-      "passive": {
-        "critChance": 0.22
-      },
+      "passive": {"critChance": 0.22},
       "signature": {
         "name": "Twin Arrows",
         "description": "Two answers to one question.",
@@ -5076,22 +3384,10 @@
       "roleId": "ranger",
       "tier": 2,
       "branch": "b",
-      "from": [
-        "deadeye",
-        "beastmaster"
-      ],
+      "from": ["deadeye", "beastmaster"],
       "name": "Packlord",
       "blurb": "The forest hunts beside you. +30 carry, venom-proof, attacks poison.",
-      "passive": {
-        "carryBonus": 30,
-        "poisonResist": true,
-        "attackInflict": {
-          "kind": "poison",
-          "chance": 0.25,
-          "turns": 2,
-          "power": 4
-        }
-      },
+      "passive": {"carryBonus": 30, "poisonResist": true, "attackInflict": {"kind": "poison", "chance": 0.25, "turns": 2, "power": 4}},
       "signature": {
         "name": "Alpha's Call",
         "description": "The pack answers before the echo.",
@@ -5099,12 +3395,7 @@
         "kind": "damage",
         "multiplier": 2,
         "stat": "dexterity",
-        "inflicts": {
-          "kind": "poison",
-          "chance": 0.95,
-          "turns": 3,
-          "power": 7
-        },
+        "inflicts": {"kind": "poison", "chance": 0.95, "turns": 3, "power": 7},
         "unlockLevel": 1,
         "reach": "ranged"
       }
@@ -5114,15 +3405,10 @@
       "roleId": "ranger",
       "tier": 3,
       "branch": "a",
-      "from": [
-        "hawkeye"
-      ],
+      "from": ["hawkeye"],
       "name": "Stormbow",
       "blurb": "You shoot where the world will be. +28% crit, +5% move speed.",
-      "passive": {
-        "critChance": 0.28,
-        "moveSpeed": 0.05
-      },
+      "passive": {"critChance": 0.28, "moveSpeed": 0.05},
       "signature": {
         "name": "Arrow of Ages",
         "description": "Loosed once. Arrives always.",
@@ -5139,22 +3425,10 @@
       "roleId": "ranger",
       "tier": 3,
       "branch": "b",
-      "from": [
-        "packlord"
-      ],
+      "from": ["packlord"],
       "name": "Wild Sovereign",
       "blurb": "The wilds crowned you. +40 carry, immune to poison and stun.",
-      "passive": {
-        "carryBonus": 40,
-        "poisonResist": true,
-        "stunResist": true,
-        "attackInflict": {
-          "kind": "poison",
-          "chance": 0.35,
-          "turns": 3,
-          "power": 5
-        }
-      },
+      "passive": {"carryBonus": 40, "poisonResist": true, "stunResist": true, "attackInflict": {"kind": "poison", "chance": 0.35, "turns": 3, "power": 5}},
       "signature": {
         "name": "Stampede",
         "description": "Every hoof, claw and wing you ever spared.",
@@ -5162,12 +3436,7 @@
         "kind": "damage",
         "multiplier": 2.6,
         "stat": "dexterity",
-        "inflicts": {
-          "kind": "poison",
-          "chance": 1,
-          "turns": 4,
-          "power": 8
-        },
+        "inflicts": {"kind": "poison", "chance": 1, "turns": 4, "power": 8},
         "unlockLevel": 1,
         "reach": "ranged"
       }
@@ -5177,16 +3446,10 @@
       "roleId": "paladin",
       "tier": 2,
       "branch": "a",
-      "from": [
-        "justicar",
-        "guardian"
-      ],
+      "from": ["justicar", "guardian"],
       "name": "High Judge",
       "blurb": "The bench is a battlement. +16% crit, +20% gold.",
-      "passive": {
-        "critChance": 0.16,
-        "goldBonus": 0.2
-      },
+      "passive": {"critChance": 0.16, "goldBonus": 0.2},
       "signature": {
         "name": "Sentence",
         "description": "Read aloud, carried out.",
@@ -5203,16 +3466,10 @@
       "roleId": "paladin",
       "tier": 2,
       "branch": "b",
-      "from": [
-        "justicar",
-        "guardian"
-      ],
+      "from": ["justicar", "guardian"],
       "name": "Bulwark of Faith",
       "blurb": "Doubt breaks on you first. +5 DEF, unstaggerable.",
-      "passive": {
-        "defense": 5,
-        "stunResist": true
-      },
+      "passive": {"defense": 5, "stunResist": true},
       "signature": {
         "name": "Aegis Wall",
         "description": "The shield speaks for the whole line.",
@@ -5229,16 +3486,10 @@
       "roleId": "paladin",
       "tier": 3,
       "branch": "a",
-      "from": [
-        "high_judge"
-      ],
+      "from": ["high_judge"],
       "name": "Justice Incarnate",
       "blurb": "The law grew hands. +20% crit, +30% gold, +2 DEF.",
-      "passive": {
-        "critChance": 0.2,
-        "goldBonus": 0.3,
-        "defense": 2
-      },
+      "passive": {"critChance": 0.2, "goldBonus": 0.3, "defense": 2},
       "signature": {
         "name": "Final Dawn",
         "description": "The last case anyone tries.",
@@ -5255,17 +3506,10 @@
       "roleId": "paladin",
       "tier": 3,
       "branch": "b",
-      "from": [
-        "faith_bulwark"
-      ],
+      "from": ["faith_bulwark"],
       "name": "The Undying Shield",
       "blurb": "+8 DEF, immune to stun and poison, fiercer when bloodied.",
-      "passive": {
-        "defense": 8,
-        "stunResist": true,
-        "poisonResist": true,
-        "lowHpBonus": 0.15
-      },
+      "passive": {"defense": 8, "stunResist": true, "poisonResist": true, "lowHpBonus": 0.15},
       "signature": {
         "name": "Last Bastion",
         "description": "Where you stand, the losing stops.",
@@ -5273,12 +3517,7 @@
         "kind": "damage",
         "multiplier": 2.7,
         "stat": "strength",
-        "inflicts": {
-          "kind": "stun",
-          "chance": 0.5,
-          "turns": 1,
-          "power": 0
-        },
+        "inflicts": {"kind": "stun", "chance": 0.5, "turns": 1, "power": 0},
         "unlockLevel": 1,
         "reach": "melee"
       }
@@ -5288,20 +3527,10 @@
       "roleId": "necromancer",
       "tier": 2,
       "branch": "a",
-      "from": [
-        "plaguelord",
-        "bonelord"
-      ],
+      "from": ["plaguelord", "bonelord"],
       "name": "Herald of Rot",
       "blurb": "Decay sends invitations. Attacks poison far more often.",
-      "passive": {
-        "attackInflict": {
-          "kind": "poison",
-          "chance": 0.4,
-          "turns": 3,
-          "power": 6
-        }
-      },
+      "passive": {"attackInflict": {"kind": "poison", "chance": 0.4, "turns": 3, "power": 6}},
       "signature": {
         "name": "Black Harvest",
         "description": "The field reaps itself.",
@@ -5309,12 +3538,7 @@
         "kind": "damage",
         "multiplier": 2,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "poison",
-          "chance": 1,
-          "turns": 5,
-          "power": 8
-        },
+        "inflicts": {"kind": "poison", "chance": 1, "turns": 5, "power": 8},
         "unlockLevel": 1,
         "reach": "ranged"
       }
@@ -5324,17 +3548,10 @@
       "roleId": "necromancer",
       "tier": 2,
       "branch": "b",
-      "from": [
-        "plaguelord",
-        "bonelord"
-      ],
+      "from": ["plaguelord", "bonelord"],
       "name": "Gravelord",
       "blurb": "The dead pay rent. +4 DEF, venom-proof, kills refund 4 MP.",
-      "passive": {
-        "defense": 4,
-        "poisonResist": true,
-        "killRefundMp": 4
-      },
+      "passive": {"defense": 4, "poisonResist": true, "killRefundMp": 4},
       "signature": {
         "name": "Tomb Legion",
         "description": "Your honour guard has been waiting.",
@@ -5351,20 +3568,10 @@
       "roleId": "necromancer",
       "tier": 3,
       "branch": "a",
-      "from": [
-        "rot_herald"
-      ],
+      "from": ["rot_herald"],
       "name": "Plague Incarnate",
       "blurb": "Epidemics cite you. Attacks fester; kills feed the mind.",
-      "passive": {
-        "attackInflict": {
-          "kind": "poison",
-          "chance": 0.5,
-          "turns": 4,
-          "power": 7
-        },
-        "killRefundMp": 3
-      },
+      "passive": {"attackInflict": {"kind": "poison", "chance": 0.5, "turns": 4, "power": 7}, "killRefundMp": 3},
       "signature": {
         "name": "Extinction Bloom",
         "description": "One flower. No survivors.",
@@ -5372,12 +3579,7 @@
         "kind": "damage",
         "multiplier": 2.6,
         "stat": "intelligence",
-        "inflicts": {
-          "kind": "poison",
-          "chance": 1,
-          "turns": 6,
-          "power": 10
-        },
+        "inflicts": {"kind": "poison", "chance": 1, "turns": 6, "power": 10},
         "unlockLevel": 1,
         "reach": "ranged"
       }
@@ -5387,17 +3589,10 @@
       "roleId": "necromancer",
       "tier": 3,
       "branch": "b",
-      "from": [
-        "gravelord"
-      ],
+      "from": ["gravelord"],
       "name": "King in Bone",
       "blurb": "Death filed for retirement. +6 DEF, immune to poison and stun.",
-      "passive": {
-        "defense": 6,
-        "poisonResist": true,
-        "stunResist": true,
-        "killRefundMp": 6
-      },
+      "passive": {"defense": 6, "poisonResist": true, "stunResist": true, "killRefundMp": 6},
       "signature": {
         "name": "Ossuary Throne",
         "description": "Sit. Let the kingdom defend itself.",
@@ -5422,29 +3617,14 @@
     "boss": 12.0,
     "hero": 3.0
   },
-  "xpGap": {
-    "falloff": 0.15,
-    "aboveBonus": 0.05,
-    "aboveCap": 0.25,
-    "floor": 0.1
-  },
-  "skillTierLevels": [
-    1,
-    3,
-    6,
-    9,
-    11,
-    14
-  ],
+  "xpGap": {"falloff": 0.15, "aboveBonus": 0.05, "aboveCap": 0.25, "floor": 0.1},
+  "skillTierLevels": [1, 3, 6, 9, 11, 14],
   "named": {
     "greymaw": {
       "name": "Old Greymaw",
       "monsterId": "wolf",
       "mapId": "overworld",
-      "lair": {
-        "x": 90,
-        "y": 59
-      },
+      "lair": {"x": 90, "y": 59},
       "postedAfter": 2,
       "level": 5,
       "maxHp": 120,
@@ -5456,11 +3636,7 @@
       "drop": "greymaw_hood",
       "scale": 2,
       "wider": 5,
-      "tint": [
-        1.3,
-        1.3,
-        1.4
-      ],
+      "tint": [1.3, 1.3, 1.4],
       "bites": false,
       "also": [
         {
@@ -5468,65 +3644,30 @@
           "every": 2.2,
           "tell": 0.65,
           "spent": 1.4,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.5,
           "width": 2.0,
           "power": 1.5,
           "swings": true,
           "sound": "wolf_attack"
         },
-        {
-          "move": "lunge",
-          "every": 5.0,
-          "tell": 0.6,
-          "spent": 0.8,
-          "range": [
-            1.5,
-            4.5
-          ],
-          "length": 4.5,
-          "width": 1.4,
-          "power": 1.28
-        }
+        {"move": "lunge", "every": 5.0, "tell": 0.6, "spent": 0.8, "range": [1.5, 4.5], "length": 4.5, "width": 1.4, "power": 1.28}
       ],
       "move": {
         "move": "howl",
         "every": 9.0,
         "tell": 0.6,
-        "range": [
-          0,
-          7.0
-        ],
+        "range": [0, 7.0],
         "monsterId": "wolf",
         "says": "%s howls - the forest answers!",
         "count": 1,
         "max": 2
       },
-      "entrance": {
-        "sound": "wolf_attack",
-        "does": [
-          "roar"
-        ]
-      },
+      "entrance": {"sound": "wolf_attack", "does": ["roar"]},
       "act": {
         "roar": "Old Greymaw bristles from nose to tail - now it springs!",
         "hint": "At half health it springs at you from afar.",
-        "move": {
-          "move": "leap",
-          "every": 7.0,
-          "spent": 1.0,
-          "tell": 0.8,
-          "range": [
-            2.0,
-            6.5
-          ],
-          "radius": 1.5,
-          "power": 1.19,
-          "sound": "wolf_attack"
-        }
+        "move": {"move": "leap", "every": 7.0, "spent": 1.0, "tell": 0.8, "range": [2.0, 6.5], "radius": 1.5, "power": 1.19, "sound": "wolf_attack"}
       },
       "where": "the south-east corner of the Whispering Forest",
       "notice": "A grey wolf as big as a pony has taken three sheep from the forest farms, and a shepherd's boot with the shepherd still in it. The old ones call it Greymaw. It howls and the forest answers.",
@@ -5538,10 +3679,7 @@
       "name": "The Drowned Knight",
       "monsterId": "skeleton",
       "mapId": "overworld",
-      "lair": {
-        "x": 28,
-        "y": 58
-      },
+      "lair": {"x": 28, "y": 58},
       "postedAfter": 4,
       "level": 7,
       "maxHp": 190,
@@ -5552,11 +3690,7 @@
       "bounty": 200,
       "drop": "drowned_signet",
       "scale": 2,
-      "tint": [
-        0.6,
-        0.95,
-        1.0
-      ],
+      "tint": [0.6, 0.95, 1.0],
       "bites": false,
       "also": [
         {
@@ -5564,50 +3698,26 @@
           "every": 2.2,
           "tell": 0.7,
           "spent": 0.8,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.5,
           "width": 1.8,
           "power": 0.94,
           "swings": true,
           "sound": "skeleton_attack"
         },
-        {
-          "move": "guard",
-          "every": 5.0,
-          "seconds": 1.2,
-          "range": [
-            0,
-            3.0
-          ]
-        }
+        {"move": "guard", "every": 5.0, "seconds": 1.2, "range": [0, 3.0]}
       ],
       "move": {
         "move": "grasp",
         "every": 6.0,
         "spent": 1.0,
         "tell": 0.85,
-        "range": [
-          0,
-          6.0
-        ],
+        "range": [0, 6.0],
         "radius": 1.3,
         "power": 0.77,
-        "inflicts": {
-          "kind": "stun",
-          "chance": 1.0,
-          "turns": 1,
-          "power": 0
-        }
+        "inflicts": {"kind": "stun", "chance": 1.0, "turns": 1, "power": 0}
       },
-      "entrance": {
-        "sound": "skeleton_attack",
-        "does": [
-          "roar"
-        ]
-      },
+      "entrance": {"sound": "skeleton_attack", "does": ["roar"]},
       "act": {
         "roar": "The Drowned Knight draws his rusted sword - the bog rises with him!",
         "hint": "At half health he draws his sword and sweeps it wide.",
@@ -5616,10 +3726,7 @@
           "every": 7.0,
           "spent": 1.0,
           "tell": 0.8,
-          "range": [
-            0,
-            1.6
-          ],
+          "range": [0, 1.6],
           "length": 1.75,
           "width": 3.4,
           "power": 0.77,
@@ -5636,10 +3743,7 @@
       "name": "Cinderjaw",
       "monsterId": "wyvern",
       "mapId": "overworld",
-      "lair": {
-        "x": 72,
-        "y": 26
-      },
+      "lair": {"x": 72, "y": 26},
       "postedAfter": 7,
       "level": 10,
       "maxHp": 330,
@@ -5650,11 +3754,7 @@
       "bounty": 350,
       "drop": "cinderscale_shield",
       "scale": 2,
-      "tint": [
-        1.5,
-        0.75,
-        0.5
-      ],
+      "tint": [1.5, 0.75, 0.5],
       "bites": false,
       "also": [
         {
@@ -5662,10 +3762,7 @@
           "every": 2.2,
           "tell": 0.65,
           "spent": 1.4,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.6,
           "width": 2.6,
           "power": 1.15,
@@ -5673,28 +3770,8 @@
           "sound": "drake_attack"
         }
       ],
-      "move": {
-        "move": "firefan",
-        "every": 5.0,
-        "spent": 1.4,
-        "tell": 0.55,
-        "range": [
-          0.0,
-          7.0
-        ],
-        "count": 3,
-        "spread": 0.32,
-        "speed": 120,
-        "power": 1.0
-      },
-      "entrance": {
-        "sound": "drake_attack",
-        "does": [
-          "hop",
-          "roar",
-          "glow"
-        ]
-      },
+      "move": {"move": "firefan", "every": 5.0, "spent": 1.4, "tell": 0.55, "range": [0.0, 7.0], "count": 3, "spread": 0.32, "speed": 120, "power": 1.0},
+      "entrance": {"sound": "drake_attack", "does": ["hop", "roar", "glow"]},
       "act": {
         "roar": "Cinderjaw beats its wings - the hollow rains fire!",
         "hint": "At half health it rains embers on the hollow.",
@@ -5703,10 +3780,7 @@
           "every": 12.0,
           "spent": 1.0,
           "tell": 1.1,
-          "range": [
-            0,
-            7.0
-          ],
+          "range": [0, 7.0],
           "count": 4,
           "radius": 1.2,
           "spread": 3.0,
@@ -5725,10 +3799,7 @@
       "name": "Mossback",
       "monsterId": "troll",
       "mapId": "deepwood",
-      "lair": {
-        "x": 33,
-        "y": 37
-      },
+      "lair": {"x": 33, "y": 37},
       "postedAfter": 9,
       "level": 11,
       "maxHp": 420,
@@ -5739,11 +3810,7 @@
       "bounty": 450,
       "drop": "mossback_maul",
       "scale": 2,
-      "tint": [
-        0.7,
-        1.0,
-        0.6
-      ],
+      "tint": [0.7, 1.0, 0.6],
       "bites": false,
       "also": [
         {
@@ -5751,10 +3818,7 @@
           "every": 2.5,
           "tell": 0.8,
           "spent": 1.4,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.7,
           "width": 3.0,
           "power": 1.27,
@@ -5762,41 +3826,12 @@
           "sound": "troll_attack"
         }
       ],
-      "move": {
-        "move": "boulder",
-        "every": 5.5,
-        "spent": 1.0,
-        "tell": 1.0,
-        "range": [
-          1.5,
-          7.0
-        ],
-        "radius": 1.7,
-        "power": 1.51
-      },
-      "entrance": {
-        "sound": "troll_attack",
-        "does": [
-          "roar",
-          "shake"
-        ]
-      },
+      "move": {"move": "boulder", "every": 5.5, "spent": 1.0, "tell": 1.0, "range": [1.5, 7.0], "radius": 1.7, "power": 1.51},
+      "entrance": {"sound": "troll_attack", "does": ["roar", "shake"]},
       "act": {
         "roar": "Mossback stands up straight - the whole glade shakes!",
         "hint": "At half health it stamps till the whole glade shakes.",
-        "move": {
-          "move": "stamp",
-          "every": 7.5,
-          "spent": 1.0,
-          "tell": 0.9,
-          "range": [
-            0,
-            2.5
-          ],
-          "radius": 2.6,
-          "power": 0.86,
-          "sound": "troll_attack"
-        }
+        "move": {"move": "stamp", "every": 7.5, "spent": 1.0, "tell": 0.9, "range": [0, 2.5], "radius": 2.6, "power": 0.86, "sound": "troll_attack"}
       },
       "where": "the walled glade at the heart of the Deepwood",
       "notice": "A troll so old that moss grows on its back sleeps in the walled glade of the Deepwood. When it wakes it throws the glade's stones at whoever woke it.",
@@ -5808,10 +3843,7 @@
       "name": "Grandmother Gulp",
       "monsterId": "mimic",
       "mapId": "mirefen",
-      "lair": {
-        "x": 8,
-        "y": 36
-      },
+      "lair": {"x": 8, "y": 36},
       "postedAfter": 12,
       "level": 14,
       "maxHp": 560,
@@ -5822,11 +3854,7 @@
       "bounty": 700,
       "drop": "gulp_tooth",
       "scale": 2,
-      "tint": [
-        1.45,
-        1.15,
-        0.55
-      ],
+      "tint": [1.45, 1.15, 0.55],
       "bites": false,
       "also": [
         {
@@ -5834,10 +3862,7 @@
           "every": 2.1,
           "tell": 0.65,
           "spent": 1.2,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.6,
           "width": 2.2,
           "power": 1.42,
@@ -5845,26 +3870,8 @@
           "sound": "mimic_attack"
         }
       ],
-      "move": {
-        "move": "leap",
-        "every": 5.0,
-        "spent": 1.0,
-        "tell": 0.8,
-        "range": [
-          2.0,
-          6.5
-        ],
-        "radius": 1.6,
-        "power": 1.85
-      },
-      "entrance": {
-        "sound": "mimic_attack",
-        "does": [
-          "hop",
-          "hop",
-          "roar"
-        ]
-      },
+      "move": {"move": "leap", "every": 5.0, "spent": 1.0, "tell": 0.8, "range": [2.0, 6.5], "radius": 1.6, "power": 1.85},
+      "entrance": {"sound": "mimic_attack", "does": ["hop", "hop", "roar"]},
       "act": {
         "roar": "Grandmother Gulp yawns - and her tongue keeps coming!",
         "hint": "At half health her tongue comes out, and keeps coming.",
@@ -5873,10 +3880,7 @@
           "every": 6.0,
           "spent": 1.0,
           "tell": 0.75,
-          "range": [
-            1.5,
-            5.5
-          ],
+          "range": [1.5, 5.5],
           "length": 6.0,
           "width": 1.2,
           "power": 1.45,
@@ -5893,10 +3897,7 @@
       "name": "The Tidecaller",
       "monsterId": "king_slime",
       "mapId": "seacave_grotto",
-      "lair": {
-        "x": 25,
-        "y": 12
-      },
+      "lair": {"x": 25, "y": 12},
       "postedAfter": 0,
       "board": false,
       "level": 6,
@@ -5908,11 +3909,7 @@
       "bounty": 0,
       "drop": "tams_ladle",
       "scale": 3,
-      "tint": [
-        0.7,
-        1.0,
-        1.1
-      ],
+      "tint": [0.7, 1.0, 1.1],
       "bites": false,
       "also": [
         {
@@ -5920,10 +3917,7 @@
           "every": 2.4,
           "tell": 0.75,
           "spent": 0.9,
-          "range": [
-            0,
-            1.7999999999999998
-          ],
+          "range": [0, 1.7999999999999998],
           "radius": 1.9,
           "power": 1.65,
           "swings": true,
@@ -5934,23 +3928,13 @@
         "move": "howl",
         "every": 8.0,
         "tell": 0.6,
-        "range": [
-          0,
-          7.0
-        ],
+        "range": [0, 7.0],
         "monsterId": "slime",
         "says": "%s calls - the tide pools answer!",
         "count": 2,
         "max": 3
       },
-      "entrance": {
-        "sound": "slime_attack",
-        "does": [
-          "unfold",
-          "roar",
-          "shake"
-        ]
-      },
+      "entrance": {"sound": "slime_attack", "does": ["unfold", "roar", "shake"]},
       "act": {
         "roar": "The Tidecaller swells - the tide floods the grotto!",
         "move": {
@@ -5958,10 +3942,7 @@
           "every": 7.0,
           "spent": 1.0,
           "tell": 1.0,
-          "range": [
-            0,
-            7.0
-          ],
+          "range": [0, 7.0],
           "count": 5,
           "radius": 1.0,
           "spread": 3.0,
@@ -5977,10 +3958,7 @@
       "name": "The Seam Warden",
       "monsterId": "iron_demon",
       "mapId": "shafts_blackseam",
-      "lair": {
-        "x": 26,
-        "y": 11
-      },
+      "lair": {"x": 26, "y": 11},
       "postedAfter": 0,
       "board": false,
       "level": 9,
@@ -5992,11 +3970,7 @@
       "bounty": 0,
       "drop": "black_ingot",
       "scale": 2,
-      "tint": [
-        0.72,
-        0.72,
-        0.82
-      ],
+      "tint": [0.72, 0.72, 0.82],
       "bites": false,
       "also": [
         {
@@ -6004,51 +3978,24 @@
           "every": 2.4,
           "tell": 0.75,
           "spent": 0.9,
-          "range": [
-            0,
-            1.7999999999999998
-          ],
+          "range": [0, 1.7999999999999998],
           "radius": 1.9,
           "power": 0.75,
           "swings": true,
           "sound": "golem_attack"
         }
       ],
-      "move": {
-        "move": "boulder",
-        "every": 5.0,
-        "spent": 1.0,
-        "tell": 0.9,
-        "range": [
-          1.5,
-          7.0
-        ],
-        "radius": 1.6,
-        "power": 1.14
-      },
-      "entrance": {
-        "sound": "golem_attack",
-        "does": [
-          "unfold",
-          "roar",
-          "shake"
-        ]
-      },
+      "move": {"move": "boulder", "every": 5.0, "spent": 1.0, "tell": 0.9, "range": [1.5, 7.0], "radius": 1.6, "power": 1.14},
+      "entrance": {"sound": "golem_attack", "does": ["unfold", "roar", "shake"]},
       "act": {
         "roar": "The Seam Warden strikes the pillars - the roof is coming down!",
-        "cart": {
-          "crush": 0.1,
-          "open": 2.8
-        },
+        "cart": {"crush": 0.1, "open": 2.8},
         "move": {
           "move": "rain",
           "every": 6.5,
           "spent": 1.0,
           "tell": 1.1,
-          "range": [
-            0,
-            7.0
-          ],
+          "range": [0, 7.0],
           "count": 3,
           "radius": 1.5,
           "spread": 2.5,
@@ -6064,10 +4011,7 @@
       "name": "The Hollow Captain",
       "monsterId": "hollow_guard",
       "mapId": "cellars_hall",
-      "lair": {
-        "x": 30,
-        "y": 8
-      },
+      "lair": {"x": 30, "y": 8},
       "postedAfter": 0,
       "board": false,
       "level": 12,
@@ -6079,11 +4023,7 @@
       "bounty": 0,
       "drop": "oskars_shield",
       "scale": 2,
-      "tint": [
-        0.8,
-        0.95,
-        1.15
-      ],
+      "tint": [0.8, 0.95, 1.15],
       "bites": false,
       "also": [
         {
@@ -6091,44 +4031,17 @@
           "every": 2.1,
           "tell": 0.65,
           "spent": 0.8,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.5,
           "width": 2.8,
           "power": 1.49,
           "swings": true,
           "sound": "knight_attack"
         },
-        {
-          "move": "guard",
-          "every": 5.0,
-          "seconds": 1.2,
-          "range": [
-            0,
-            3.0
-          ]
-        }
+        {"move": "guard", "every": 5.0, "seconds": 1.2, "range": [0, 3.0]}
       ],
-      "move": {
-        "move": "leap",
-        "every": 5.5,
-        "spent": 1.0,
-        "tell": 0.85,
-        "range": [
-          2.0,
-          6.5
-        ],
-        "radius": 1.5,
-        "power": 1.9
-      },
-      "entrance": {
-        "sound": "knight_attack",
-        "does": [
-          "roar"
-        ]
-      },
+      "move": {"move": "leap", "every": 5.5, "spent": 1.0, "tell": 0.85, "range": [2.0, 6.5], "radius": 1.5, "power": 1.9},
+      "entrance": {"sound": "knight_attack", "does": ["roar"]},
       "act": {
         "roar": "The Hollow Captain raises Oskar's shield - \"Hold the line!\"",
         "keepsGuard": 0.5,
@@ -6136,10 +4049,7 @@
           "move": "howl",
           "every": 9.0,
           "tell": 0.6,
-          "range": [
-            0,
-            8.0
-          ],
+          "range": [0, 8.0],
           "monsterId": "skeleton",
           "says": "%s calls his watch - and two of them are still up!",
           "count": 2,
@@ -6167,10 +4077,7 @@
       "name": "Rimefang",
       "monsterId": "frost_drake",
       "mapId": "icecave_glass",
-      "lair": {
-        "x": 28,
-        "y": 12
-      },
+      "lair": {"x": 28, "y": 12},
       "postedAfter": 0,
       "board": false,
       "level": 13,
@@ -6183,53 +4090,23 @@
       "drop": "lianes_lantern",
       "scale": 2,
       "wider": 1,
-      "tint": [
-        0.9,
-        0.97,
-        1.1
-      ],
+      "tint": [0.9, 0.97, 1.1],
       "bites": false,
       "also": [
-        {
-          "move": "stamp",
-          "every": 1.7,
-          "tell": 0.75,
-          "spent": 0.9,
-          "range": [
-            0,
-            1.9
-          ],
-          "radius": 2.0,
-          "power": 1.85,
-          "swings": true,
-          "sound": "drake_attack"
-        }
+        {"move": "stamp", "every": 1.7, "tell": 0.75, "spent": 0.9, "range": [0, 1.9], "radius": 2.0, "power": 1.85, "swings": true, "sound": "drake_attack"}
       ],
       "move": {
         "move": "firefan",
         "every": 6.5,
         "tell": 0.55,
-        "range": [
-          0.0,
-          7.0
-        ],
+        "range": [0.0, 7.0],
         "count": 3,
         "spread": 0.32,
         "speed": 110,
         "power": 1.0,
-        "tint": [
-          0.45,
-          0.8,
-          1.6
-        ]
+        "tint": [0.45, 0.8, 1.6]
       },
-      "entrance": {
-        "sound": "drake_attack",
-        "does": [
-          "turn",
-          "roar"
-        ]
-      },
+      "entrance": {"sound": "drake_attack", "does": ["turn", "roar"]},
       "act": {
         "roar": "Rimefang rears up - the glass hall frosts over!",
         "move": {
@@ -6237,10 +4114,7 @@
           "every": 6.5,
           "spent": 1.0,
           "tell": 1.0,
-          "range": [
-            0,
-            8.0
-          ],
+          "range": [0, 8.0],
           "length": 14.0,
           "width": 2.0,
           "speed": 380,
@@ -6266,10 +4140,7 @@
       "name": "Grimshade",
       "monsterId": "shade",
       "mapId": "vault_2",
-      "lair": {
-        "x": 65,
-        "y": 6
-      },
+      "lair": {"x": 65, "y": 6},
       "postedAfter": 0,
       "board": false,
       "bounty": 0,
@@ -6282,11 +4153,7 @@
       "drop": "shadow_cloak",
       "dropRarity": "epic",
       "scale": 2,
-      "tint": [
-        0.7,
-        0.55,
-        1.2
-      ],
+      "tint": [0.7, 0.55, 1.2],
       "bites": false,
       "also": [
         {
@@ -6294,10 +4161,7 @@
           "every": 2.2,
           "tell": 0.7,
           "spent": 0.8,
-          "range": [
-            0,
-            1.7999999999999998
-          ],
+          "range": [0, 1.7999999999999998],
           "radius": 1.9,
           "power": 1.47,
           "swings": true,
@@ -6310,23 +4174,14 @@
         "spent": 1.0,
         "tell": 0.7,
         "step": 0.12,
-        "range": [
-          1.5,
-          7.0
-        ],
+        "range": [1.5, 7.0],
         "count": 5,
         "gap": 1.6,
         "radius": 0.8,
         "power": 1.47,
         "sound": "cast_dark"
       },
-      "entrance": {
-        "sound": "ghost_attack",
-        "does": [
-          "fade",
-          "roar"
-        ]
-      },
+      "entrance": {"sound": "ghost_attack", "does": ["fade", "roar"]},
       "act": {
         "roar": "Grimshade swells to fill the room - the shadows reach for you!",
         "move": {
@@ -6334,18 +4189,10 @@
           "every": 6.0,
           "spent": 1.0,
           "tell": 0.85,
-          "range": [
-            0,
-            6.0
-          ],
+          "range": [0, 6.0],
           "radius": 1.4,
           "power": 1.37,
-          "inflicts": {
-            "kind": "stun",
-            "chance": 1.0,
-            "turns": 1,
-            "power": 0
-          },
+          "inflicts": {"kind": "stun", "chance": 1.0, "turns": 1, "power": 0},
           "sound": "ghost_attack"
         }
       },
@@ -6359,10 +4206,7 @@
       "name": "The Bone Abbot",
       "monsterId": "boneknight",
       "mapId": "vault_3",
-      "lair": {
-        "x": 64,
-        "y": 7
-      },
+      "lair": {"x": 64, "y": 7},
       "postedAfter": 0,
       "board": false,
       "bounty": 0,
@@ -6375,11 +4219,7 @@
       "drop": "grave_ward",
       "dropRarity": "epic",
       "scale": 2,
-      "tint": [
-        0.85,
-        0.8,
-        1.0
-      ],
+      "tint": [0.85, 0.8, 1.0],
       "bites": false,
       "also": [
         {
@@ -6387,56 +4227,24 @@
           "every": 2.1,
           "tell": 0.7,
           "spent": 0.8,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.5,
           "width": 3.0,
           "power": 1.2,
           "swings": true,
           "sound": "skeleton_attack"
         },
-        {
-          "move": "guard",
-          "every": 5.0,
-          "seconds": 1.2,
-          "range": [
-            0,
-            3.0
-          ]
-        }
+        {"move": "guard", "every": 5.0, "seconds": 1.2, "range": [0, 3.0]}
       ],
-      "move": {
-        "move": "ring",
-        "every": 7.0,
-        "spent": 1.0,
-        "tell": 1.0,
-        "range": [
-          2.0,
-          5.0
-        ],
-        "radius": 1.0,
-        "power": 1.17,
-        "sound": "bell_ring"
-      },
-      "entrance": {
-        "sound": "bell_ring",
-        "does": [
-          "roar",
-          "shake"
-        ]
-      },
+      "move": {"move": "ring", "every": 7.0, "spent": 1.0, "tell": 1.0, "range": [2.0, 5.0], "radius": 1.0, "power": 1.17, "sound": "bell_ring"},
+      "entrance": {"sound": "bell_ring", "does": ["roar", "shake"]},
       "act": {
         "roar": "The Bone Abbot lifts its staff - the tombs give up their dead!",
         "move": {
           "move": "howl",
           "every": 10.0,
           "tell": 0.6,
-          "range": [
-            0,
-            7.0
-          ],
+          "range": [0, 7.0],
           "monsterId": "skeleton",
           "level": 10,
           "says": "%s raises its hand - the floor answers!",
@@ -6455,10 +4263,7 @@
       "name": "Hollowmother",
       "monsterId": "wendigo",
       "mapId": "vault_1",
-      "lair": {
-        "x": 57,
-        "y": 7
-      },
+      "lair": {"x": 57, "y": 7},
       "postedAfter": 0,
       "board": false,
       "bounty": 0,
@@ -6471,11 +4276,7 @@
       "drop": "moon_pendant",
       "dropRarity": "epic",
       "scale": 2,
-      "tint": [
-        0.8,
-        0.9,
-        1.15
-      ],
+      "tint": [0.8, 0.9, 1.15],
       "bites": false,
       "also": [
         {
@@ -6483,10 +4284,7 @@
           "every": 2.0,
           "tell": 0.65,
           "spent": 0.8,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.6,
           "width": 2.6,
           "power": 1.6,
@@ -6494,42 +4292,11 @@
           "sound": "wendigo_attack"
         }
       ],
-      "move": {
-        "move": "drain",
-        "every": 6.5,
-        "spent": 1.0,
-        "tell": 0.85,
-        "range": [
-          0,
-          6.5
-        ],
-        "radius": 1.5,
-        "power": 1.03,
-        "sound": "cast_vampiric"
-      },
-      "entrance": {
-        "sound": "wendigo_attack",
-        "does": [
-          "unfold",
-          "turn",
-          "roar"
-        ]
-      },
+      "move": {"move": "drain", "every": 6.5, "spent": 1.0, "tell": 0.85, "range": [0, 6.5], "radius": 1.5, "power": 1.03, "sound": "cast_vampiric"},
+      "entrance": {"sound": "wendigo_attack", "does": ["unfold", "turn", "roar"]},
       "act": {
         "roar": "Hollowmother drops to all fours - she'll run you down!",
-        "move": {
-          "move": "leap",
-          "every": 5.0,
-          "spent": 1.0,
-          "tell": 0.8,
-          "range": [
-            2.0,
-            6.5
-          ],
-          "radius": 1.7,
-          "power": 1.89,
-          "sound": "wendigo_attack"
-        }
+        "move": {"move": "leap", "every": 5.0, "spent": 1.0, "tell": 0.8, "range": [2.0, 6.5], "radius": 1.7, "power": 1.89, "sound": "wendigo_attack"}
       },
       "where": "the foot of the Kings' Vault's stair, one floor under the summit",
       "notice": "",
@@ -6541,10 +4308,7 @@
       "name": "Ironheart",
       "monsterId": "iron_demon",
       "mapId": "vault_4",
-      "lair": {
-        "x": 59,
-        "y": 13
-      },
+      "lair": {"x": 59, "y": 13},
       "postedAfter": 0,
       "board": false,
       "bounty": 0,
@@ -6557,51 +4321,24 @@
       "drop": "runed_grips",
       "dropRarity": "epic",
       "scale": 2,
-      "tint": [
-        1.3,
-        0.9,
-        0.7
-      ],
+      "tint": [1.3, 0.9, 0.7],
       "bites": false,
       "also": [
-        {
-          "move": "stamp",
-          "every": 2.2,
-          "tell": 0.7,
-          "spent": 0.9,
-          "range": [
-            0,
-            1.9
-          ],
-          "radius": 2.0,
-          "power": 1.85,
-          "swings": true,
-          "sound": "demon_attack"
-        }
+        {"move": "stamp", "every": 2.2, "tell": 0.7, "spent": 0.9, "range": [0, 1.9], "radius": 2.0, "power": 1.85, "swings": true, "sound": "demon_attack"}
       ],
       "move": {
         "move": "cross",
         "every": 7.5,
         "spent": 1.0,
         "tell": 0.8,
-        "range": [
-          0,
-          5.5
-        ],
+        "range": [0, 5.5],
         "count": 4,
         "length": 7.0,
         "width": 1.4,
         "power": 0.95,
         "sound": "cast_fire"
       },
-      "entrance": {
-        "sound": "demon_attack",
-        "does": [
-          "glow",
-          "roar",
-          "shake"
-        ]
-      },
+      "entrance": {"sound": "demon_attack", "does": ["glow", "roar", "shake"]},
       "act": {
         "roar": "Ironheart's furnace glows white - it spits fire!",
         "move": {
@@ -6609,10 +4346,7 @@
           "every": 7.0,
           "spent": 1.0,
           "tell": 0.55,
-          "range": [
-            0.0,
-            7.0
-          ],
+          "range": [0.0, 7.0],
           "count": 4,
           "spread": 0.3,
           "speed": 130,
@@ -6630,10 +4364,7 @@
       "name": "The Hollow King",
       "monsterId": "boneknight",
       "mapId": "vault_5",
-      "lair": {
-        "x": 46,
-        "y": 9
-      },
+      "lair": {"x": 46, "y": 9},
       "postedAfter": 0,
       "board": false,
       "bounty": 0,
@@ -6645,12 +4376,8 @@
       "gold": 1818,
       "drop": "lich_crown",
       "scale": 2,
-      "tint": [
-        1.4,
-        1.22,
-        0.62
-      ],
-      "hall": { "x": 41, "y": 8, "w": 11, "h": 4 },
+      "tint": [1.4, 1.22, 0.62],
+      "hall": {"x": 41, "y": 8, "w": 11, "h": 4},
       "guards": "vault_5_3",
       "bites": false,
       "keepsGuard": true,
@@ -6660,10 +4387,7 @@
           "every": 1.9,
           "tell": 0.7,
           "spent": 0.8,
-          "range": [
-            0,
-            1.2
-          ],
+          "range": [0, 1.2],
           "length": 1.5,
           "width": 3.0,
           "power": 1.34,
@@ -6671,38 +4395,15 @@
           "sound": "knight_attack"
         }
       ],
-      "move": {
-        "move": "tiles",
-        "every": 7.0,
-        "spent": 1.4,
-        "tell": 1.0,
-        "step": 0.8,
-        "range": [
-          0,
-          7.0
-        ],
-        "size": 5,
-        "power": 1.18,
-        "sound": "strike"
-      },
-      "entrance": {
-        "sound": "rumble",
-        "does": [
-          "unfold",
-          "shake",
-          "roar"
-        ]
-      },
+      "move": {"move": "tiles", "every": 7.0, "spent": 1.4, "tell": 1.0, "step": 0.8, "range": [0, 7.0], "size": 5, "power": 1.18, "sound": "strike"},
+      "entrance": {"sound": "rumble", "does": ["unfold", "shake", "roar"]},
       "act": {
         "roar": "The Hollow King flings his hoard - it's raining gold!",
         "move": {
           "move": "rain",
           "every": 7.0,
           "tell": 1.0,
-          "range": [
-            0,
-            7.0
-          ],
+          "range": [0, 7.0],
           "count": 6,
           "radius": 0.9,
           "spread": 3.0,
@@ -6738,39 +4439,10 @@
       "x": 31,
       "y": 31,
       "w": 2,
-      "catches": [
-        [
-          "fresh_fish",
-          55
-        ],
-        [
-          "sea_glass",
-          15
-        ],
-        [
-          "pearl",
-          20
-        ],
-        [
-          "old_boot",
-          10
-        ]
-      ]
+      "catches": [["fresh_fish", 55], ["sea_glass", 15], ["pearl", 20], ["old_boot", 10]]
     },
-    {
-      "id": "saltmere_lagoon",
-      "name": "The lagoon",
-      "mapId": "saltmere",
-      "x": 16,
-      "y": 21
-    },
-    {
-      "id": "saltmere_point",
-      "name": "The point",
-      "mapId": "saltmere",
-      "x": 41,
-      "y": 24
-    },
+    {"id": "saltmere_lagoon", "name": "The lagoon", "mapId": "saltmere", "x": 16, "y": 21},
+    {"id": "saltmere_point", "name": "The point", "mapId": "saltmere", "x": 41, "y": 24},
     {
       "id": "frostgate_hole",
       "name": "The ice hole",
@@ -6778,84 +4450,18 @@
       "x": 39,
       "y": 24,
       "hole": [[39, 23], [40, 23]],
-      "catches": [
-        [
-          "icefin",
-          55
-        ],
-        [
-          "fresh_fish",
-          30
-        ],
-        [
-          "old_boot",
-          15
-        ]
-      ]
+      "catches": [["icefin", 55], ["fresh_fish", 30], ["old_boot", 15]]
     },
-    {
-      "id": "town_bridge",
-      "name": "The bridge",
-      "mapId": "town",
-      "x": 66,
-      "y": 21,
-      "catches": [
-        [
-          "bridge_trout",
-          60
-        ],
-        [
-          "lost_hat",
-          20
-        ],
-        [
-          "old_boot",
-          20
-        ]
-      ]
-    },
+    {"id": "town_bridge", "name": "The bridge", "mapId": "town", "x": 66, "y": 21, "catches": [["bridge_trout", 60], ["lost_hat", 20], ["old_boot", 20]]},
     {
       "id": "deepwood_lake",
       "name": "The lake shore",
       "mapId": "deepwood",
       "x": 7,
       "y": 7,
-      "catches": [
-        [
-          "smug_pike",
-          60
-        ],
-        [
-          "fresh_fish",
-          25
-        ],
-        [
-          "old_boot",
-          15
-        ]
-      ]
+      "catches": [["smug_pike", 60], ["fresh_fish", 25], ["old_boot", 15]]
     },
-    {
-      "id": "mirefen_pool",
-      "name": "The pool",
-      "mapId": "mirefen",
-      "x": 17,
-      "y": 13,
-      "catches": [
-        [
-          "moss_eel",
-          60
-        ],
-        [
-          "grave_moss",
-          25
-        ],
-        [
-          "old_boot",
-          15
-        ]
-      ]
-    }
+    {"id": "mirefen_pool", "name": "The pool", "mapId": "mirefen", "x": 17, "y": 13, "catches": [["moss_eel", 60], ["grave_moss", 25], ["old_boot", 15]]}
   ],
   "fishing": {
     "regrowSteps": 120,
@@ -6877,88 +4483,16 @@
       "lost_hat": [24, 38],
       "old_boot": [22, 34]
     },
-    "catches": [
-      [
-        "fresh_fish",
-        70
-      ],
-      [
-        "sea_glass",
-        15
-      ],
-      [
-        "pearl",
-        5
-      ],
-      [
-        "old_boot",
-        10
-      ]
-    ]
+    "catches": [["fresh_fish", 70], ["sea_glass", 15], ["pearl", 5], ["old_boot", 10]]
   },
   "floorLift": {
     "about": "PIX-170: a foe can stand `lift` levels above its kind (a dungeon floor's, the Kings' Vault's the highest, PIX-257; a guardian's). A stat grows by the ratio of its curve (a + b*L + c*L*L) at the lifted level to its curve at the kind's own; XP grows gentler than the rest.",
-    "curves": {
-      "maxHp": [
-        4,
-        10,
-        0
-      ],
-      "attack": [
-        2,
-        2.7,
-        0
-      ],
-      "defense": [
-        1,
-        0.8,
-        0
-      ],
-      "xp": [
-        7,
-        0,
-        0.45
-      ],
-      "gold": [
-        2,
-        0,
-        0.3
-      ]
-    }
+    "curves": {"maxHp": [4, 10, 0], "attack": [2, 2.7, 0], "defense": [1, 0.8, 0], "xp": [7, 0, 0.45], "gold": [2, 0, 0.3]}
   },
   "escorts": {
     "gunnar_wagon": {
       "mapId": "frostgate",
-      "route": [
-        [
-          27,
-          11
-        ],
-        [
-          27,
-          17
-        ],
-        [
-          23,
-          17
-        ],
-        [
-          23,
-          31
-        ],
-        [
-          27,
-          31
-        ],
-        [
-          27,
-          40
-        ],
-        [
-          34,
-          40
-        ]
-      ],
+      "route": [[27, 11], [27, 17], [23, 17], [23, 31], [27, 31], [27, 40], [34, 40]],
       "speed": 26,
       "hp": 220,
       "near": 5,
@@ -6966,66 +4500,20 @@
       "ambushes": [
         {
           "at": 2,
-          "foes": [
-            "frost_wolf",
-            "frost_wolf",
-            "frost_wolf"
-          ],
-          "from": [
-            [
-              16,
-              19
-            ],
-            [
-              16,
-              21
-            ],
-            [
-              16,
-              23
-            ]
-          ],
+          "foes": ["frost_wolf", "frost_wolf", "frost_wolf"],
+          "from": [[16, 19], [16, 21], [16, 23]],
           "line": "Wolves out of the trees - they've smelled the wagon!"
         },
         {
           "at": 4,
-          "foes": [
-            "frost_wolf",
-            "frost_wolf",
-            "yeti"
-          ],
-          "from": [
-            [
-              32,
-              30
-            ],
-            [
-              34,
-              33
-            ],
-            [
-              33,
-              35
-            ]
-          ],
+          "foes": ["frost_wolf", "frost_wolf", "yeti"],
+          "from": [[32, 30], [34, 33], [33, 35]],
           "line": "A yeti and its wolves come down off the lake shore!"
         },
         {
           "at": 5,
-          "foes": [
-            "wendigo",
-            "frost_wolf"
-          ],
-          "from": [
-            [
-              20,
-              42
-            ],
-            [
-              21,
-              43
-            ]
-          ],
+          "foes": ["wendigo", "frost_wolf"],
+          "from": [[20, 42], [21, 43]],
           "line": "Something tall moves in the pines by the road. Keep the wagon going!"
         }
       ],
@@ -7034,72 +4522,14 @@
     },
     "mirelle_wagon": {
       "mapId": "deepwood",
-      "route": [
-        [
-          31,
-          25
-        ],
-        [
-          20,
-          25
-        ],
-        [
-          9,
-          25
-        ],
-        [
-          3,
-          25
-        ],
-        [
-          3,
-          15
-        ],
-        [
-          3,
-          6
-        ],
-        [
-          1,
-          6
-        ]
-      ],
+      "route": [[31, 25], [20, 25], [9, 25], [3, 25], [3, 15], [3, 6], [1, 6]],
       "speed": 26,
       "hp": 220,
       "near": 5,
       "where": "Walk it from the Deepwood's shrine to the west gate.",
       "ambushes": [
-        {
-          "at": 2,
-          "foes": [
-            "troll"
-          ],
-          "from": [
-            [
-              6,
-              28
-            ]
-          ],
-          "line": "A troll steps into the road, palm out. The toll is one wagon."
-        },
-        {
-          "at": 4,
-          "foes": [
-            "troll",
-            "troll"
-          ],
-          "from": [
-            [
-              3,
-              8
-            ],
-            [
-              8,
-              17
-            ]
-          ],
-          "line": "Two more at the bend, with a sign: TOLE. Keep them off the wagon!"
-        }
+        {"at": 2, "foes": ["troll"], "from": [[6, 28]], "line": "A troll steps into the road, palm out. The toll is one wagon."},
+        {"at": 4, "foes": ["troll", "troll"], "from": [[3, 8], [8, 17]], "line": "Two more at the bend, with a sign: TOLE. Keep them off the wagon!"}
       ],
       "lost": "The wagon's on its side and the trolls are sharing out the crates. Mirelle's sending another to the shrine.",
       "arrived": "The wagon's at the gate! Somewhere behind you, a troll is doing sums."
@@ -7108,27 +4538,9 @@
   "beyondTree": {
     "about": "PIX-217: once a hero's whole tree is learned, spare skill points buy ranks here (in Stats), each track capped.",
     "tracks": [
-      {
-        "id": "power",
-        "name": "Deeper power",
-        "line": "+3% skill power a rank",
-        "skillPower": 0.03,
-        "cap": 10
-      },
-      {
-        "id": "steal",
-        "name": "Blood price",
-        "line": "+1% of damage dealt comes back as health, a rank",
-        "lifeSteal": 0.01,
-        "cap": 5
-      },
-      {
-        "id": "vigor",
-        "name": "Iron constitution",
-        "line": "+8 HP a rank",
-        "maxHp": 8,
-        "cap": 20
-      }
+      {"id": "power", "name": "Deeper power", "line": "+3% skill power a rank", "skillPower": 0.03, "cap": 10},
+      {"id": "steal", "name": "Blood price", "line": "+1% of damage dealt comes back as health, a rank", "lifeSteal": 0.01, "cap": 5},
+      {"id": "vigor", "name": "Iron constitution", "line": "+8 HP a rank", "maxHp": 8, "cap": 20}
     ]
   }
 }

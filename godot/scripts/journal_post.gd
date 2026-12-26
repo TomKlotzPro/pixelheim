@@ -1,0 +1,112 @@
+class_name JournalPost
+extends RefCounted
+## areas: quest
+## The journal's Post: what the box on the square holds this morning, then the
+## pieces carried, sealed, and those delivered, newest first; the chosen one
+## read on the right as the letters are.
+
+const LEFT_ENDS := JournalScreen.LEFT_ENDS
+
+var journal: JournalScreen
+
+
+func _init(of: JournalScreen) -> void:
+	journal = of
+
+
+func fill() -> void:
+	var post := GameState.post
+	var pages := journal.pages
+	var list := journal.list
+	var mark: Dictionary = journal.art.marks["post"]
+	var waiting := GameState.posting.in_box().size()
+	var box_line := Text.t("Nothing in the post box today. Fresh post comes in the morning.")
+	if waiting == 1:
+		box_line = Text.t("The post box on the square holds one piece this morning.")
+	elif waiting > 1:
+		box_line = Text.t("The post box on the square holds %d pieces this morning.") % waiting
+	elif post.taken >= GameState.posting.today():
+		box_line = Text.t("You've taken today's post. The box fills again in the morning.")
+	journal.art.stamp(journal.content, "journal/post_box", mark["box"], 1 if waiting > 0 else 0)
+	# Clear of the box's flag.
+	var said_at: float = mark["said"][0] + 4.0
+	BookSheet.write(journal.content, box_line, [said_at, mark["said"][1], LEFT_ENDS - said_at, 0], journal.sizes([20, 18, 17, 16]), UiStyle.INK, false, "left", 5 if journal.large else 4)
+	var all: Array[Dictionary] = [list.head(Text.t("In your satchel"))]
+	for id: String in post.bag:
+		if not Post.piece(id).is_empty():
+			pages.append({"entry": Post.piece(id), "delivered": false})
+			all.append(list.row(pages.size() - 1))
+	if pages.is_empty():
+		all.append(list.note(Text.t("Nothing to deliver just now.")))
+	if not post.delivered.is_empty():
+		all.append(list.head(Text.t("Delivered: %d") % post.delivered.size()))
+	for at in range(post.delivered.size() - 1, -1, -1):
+		if not Post.piece(post.delivered[at]).is_empty():
+			pages.append({"entry": Post.piece(post.delivered[at]), "delivered": true})
+			all.append(list.row(pages.size() - 1))
+	list.start(all, _post_row)
+	if pages.is_empty():
+		# Nothing to read yet: the notice the Post went up with.
+		journal.tin.stretch(journal.about, "letters/sheet", Vector2(253, 52), 0.0, 100.0)
+		BookSheet.write(journal.about, Post.opened_line(), [263, 60, 104, 0], journal.sizes([20, 18]), UiStyle.INK, false, "left", 9)
+		return
+	journal.choose(0)
+
+
+## A piece of the post on its row: what it is (a letter, a note, a parcel),
+## whose, and a tick once it's delivered.
+func _post_row(index: int, x: float, mid: float) -> float:
+	var marks := journal.list.marks
+	var entry: Dictionary = journal.pages[index]["entry"]
+	var kind := "journal/post_" + String(entry["kind"])
+	journal.art.stamp(journal.listed, kind if ResourceLoader.exists(Book.DIR + kind + ".png") else "journal/post_letter", [x + marks["piece"][0], mid])
+	if journal.pages[index]["delivered"]:
+		journal.art.stamp(journal.listed, "shared/tick", [x + marks["state"][0] - 10, mid + 1])
+	return journal.list.write_name(String(entry["addressed"]), x + marks["name"][0], mid, marks["name"][2])
+
+
+## The chosen piece: sealed, what its outside says (a courier never reads
+## the post); delivered, its words beside its sender's face, and what was
+## said as it was handed over. Its thread, and where it goes or went.
+func show_piece() -> void:
+	var about := journal.about
+	Layout.clear(about)
+	var entry: Dictionary = journal.pages[journal.selected]["entry"]
+	var delivered: bool = journal.pages[journal.selected]["delivered"]
+	var mark: Dictionary = journal.art.marks["post"]
+	var title := String(Post.thread(Post.thread_of(String(entry["id"]))).get("title", ""))
+	var where := Post.where(entry, GameState.progression, GameState.settlement)
+	var went := String(GameState.post.places.get(entry["id"], ""))
+	if delivered and went != "":
+		where = Catalog.place_name(went)
+	var written := "\n".join(entry["words"]) if delivered else String(entry["note"])
+	var room: Array = mark["sheet_words"]
+	var sheet: Array = mark["sheet"]
+	var sizes := journal.sizes([20, 19, 18, 17, 16])
+	var k := 1.35 if journal.large else 1.0
+	var fit := sizes.find_custom(func(px: int) -> bool: return BookSheet.wrapped(written, room[2] * Book.PX, px).size() * 8.0 * k + 14.0 <= 82.0)
+	var px: int = sizes[fit]
+	var words := BookSheet.wrapped(written, room[2] * Book.PX, px)
+	var lead := 8.0 * k if fit >= 0 else BookSheet.leading(px)
+	var tall := maxf(68.0, words.size() * lead + 14.0)
+	journal.tin.stretch(about, "letters/sheet", Vector2(sheet[0], sheet[1]), 0.0, tall + 3.0)
+	BookSheet.say(about, "\n".join(words), Vector2(room[0], room[1] + 4), px, UiStyle.INK if delivered else UiStyle.FADED, false, "left", lead)
+	journal.portrait(String(Npcs.by_id(Post.sender(entry), GameState.settlement.settlers).get("sprite", "")), mark["face"])
+	# Under them, from as big as it goes: whose, its thread, what was said.
+	var top := maxf(sheet[1] + tall, 95.0) + 4.0
+	var under := Control.new()
+	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	about.add_child(under)
+	var x := JournalScreen.RIGHT_BEGINS
+	var wide := JournalScreen.RIGHT_ENDS - x
+	for size: int in journal.sizes([20, 19, 18, 17, 16]):
+		Layout.clear(under)
+		var small: int = mini(size, journal.sizes([18])[0])
+		var y := BookSheet.write(under, String(entry["addressed"]), [x, top, wide, 0], journal.sizes([24, 22, 20]) if not journal.large else [27, 24], UiStyle.INK, true, "left", 2)
+		y = BookSheet.write(under, "%s (%s)" % [Text.t("%s - %s") % [title, where] if where != "" else title, Post.tags(entry)[1 if delivered else 0].to_lower()], [x, y, wide, 0], [small], UiStyle.FADED)
+		if delivered:
+			y = BookSheet.write(under, Text.t("As it was handed over:"), [x, y + 2, wide, 0], [small], UiStyle.LAMP, true)
+			for said: String in entry["said"]:
+				y = BookSheet.write(under, said, [x, y + 1, wide, 0], [size], UiStyle.INK, false, "left", 99)
+		if y <= 210.0:
+			break

@@ -193,7 +193,7 @@ func test_the_three_uses() -> void:
 func test_it_outruns_a_walk_and_costs_hero_and_foe_the_same_share() -> void:
 	var numbers := Depths.idea(FLOOR)
 	assert_eq(numbers["kind"], "carts")
-	assert_gt(float(numbers["speed"]), Player.SPEED * 1.5, "faster than a walk")
+	assert_gt(float(numbers["speed"]), PlayerMoves.SPEED * 1.5, "faster than a walk")
 	assert_gte(float(numbers["rumble"]), 0.5, "a beat to step off")
 	assert_between(float(numbers["crush"]), 0.15, 0.35, "it hurts, and never fells one unhurt")
 	for other: String in ["shafts_gallery", "seacave", "town"]:

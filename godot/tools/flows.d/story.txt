@@ -1,0 +1,83 @@
+# The main story by day: Maren's letters, the journal and the chapters, coming
+# home, Morvax's choice. How a flow is written: tools/flows.txt.
+
+# In the Ashes Maren digs in front of her house: the tin, its five lines and her ask for the relics,
+# and four letters in the pack; one handed to Old Wenna in Saltmere.
+tin | --map town --town-tier 0 talk --keys e,e,e,e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
+letter | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e | open=none letters=0 delivered=1 | story quest
+# The courier's satchel (PIX-253 step 2): the journal's Letters page reads
+# the two delivered and keeps the rest sealed; a chapter's page as the
+# day begins, its book rising in, and still with Reduce motion; the
+# second chapter's once Wenna has her letter; and on the map, the main
+# story's hollow diamond kept while the slimes are followed.
+letters | --map town journal --tab letters | open=journal_screen read=2 letteropen=3/5 | quest story screen
+# One letter open at a time, the one on the road first; W and S open the
+# others. Before any, there's no page to fill; once all five are home, the last.
+letters-back | --map town journal --tab letters --keys w,w | open=journal_screen read=2 letteropen=1/5 | quest story screen
+letters-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --keys q,d | open=journal_screen read=5 letteropen=5/5 | quest story screen
+# The journal opens on what to do now, for a new hero, midway and after the
+# credits; E there leaves it followed.
+journal-new | --map town --town-tier 0 --keys q,e,esc --lang en | open=none nextsays=Ask Sela.* | quest story screen
+journal-mid | --map town --level 8 --seen maren_tin --delivered letter_wenna,letter_pell --hunted tidecaller --keys q,e,esc --lang en | open=none nextsays=Fetch the last ingot from the Black Seam.* | quest story screen
+# After the credits the Next line was blank: it names what's still open.
+next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home,first_lamp --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --lang en | nextsays=Slay Old Greymaw in its lair.*Ashenreach | quest story town
+fit-next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home,first_lamp --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax large overflow --lang fr | nextsays=Abattre Vieille-Gueule-Grise.* overflow=0 | quest story town lang
+chapter | --map town chapter | open=chapter_screen chapter=1 rose=42 | story screen
+chapter-still | --map town chapter still | open=chapter_screen chapter=1 rose=0 | story screen
+chapter-two | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e chapter | open=chapter_screen chapter=2 rose=42 | story quest screen
+storymap | --map town journal charted --keys s,s,s,s,s,e,esc,m,a | open=map_screen page=overworld story=[0-9]+,[0-9]+ tracked=slime_trouble | travel quest screen
+# Morvax's choice asked outright (PIX-253 step 10; the old throne's,
+# PIX-157): "Stay with them." chosen, and the lanterns ending's tour.
+choice | --map town choice --keys s,s,e --wait 0.5 | open=reveal_screen ending=stay | story screen
+# Coming Home (PIX-253 step 10): the morning after the Night of Bells
+# Morvax waits by the fountain with his question; his words, then the
+# choice; "Come home." and the festival ending's tour, Morvax on his bench
+# by the fountain at its first stop; "Stay with them." and the lanterns
+# ending; the credits' last line; a hero home sees him on his bench by
+# the fountain, one he left up the mountain finds him at his forge, and
+# on festival days on his bench.
+home-waits | --map town --bells 3 daybreak --keys esc,esc --wait 0.5 | map=town bells=done morvax=\(43, 24\) next=morvax_choice | story town
+home-ask | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e | map=town open=throne_screen next=morvax_choice | story town screen
+# E pressed on at a reader's pace answers nothing: only up or down chooses
+# an answer (PIX-486).
+home-ask-e | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e,wait,e,wait,e | map=town open=throne_screen next=morvax_choice | story town screen
+come-home | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e,wait,s,e --wait 0.5 | open=reveal_screen ending=home morvax=\(43, 24\) bench | story town screen
+stay-up | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e,wait,s,s,e --wait 0.5 | open=reveal_screen ending=stay | story town screen
+# Morvax's question left on its first line, with Esc or a step away, opens
+# no choice, and the choice still waits (PIX-665).
+home-ask-left | --map town --seen bells_collar --talk-to mountain_morvax --keys esc,wait | map=town open=none next=morvax_choice | story town screen
+home-ask-walked | --map town --seen bells_collar --talk-to mountain_morvax --keys s,wait | map=town open=none next=morvax_choice | story town screen
+credits | --map town --story ending_home credits --wait 1 --lang en | scene=ending_home credits=Thank you for staying\. | story screen
+morvax-bench | --map town --seen ending_home --wait 0.3 | map=town ending=home morvax=\(43, 24\) bench | story town
+morvax-forge | --map morvax_forge --seen ending_stay --wait 0.3 | map=morvax_forge ending=stay morvax=\(8, 4\) | story rooms
+morvax-festival | --map town --seen ending_stay festival --wait 0.3 | map=town ending=stay morvax=\(43, 24\) bench | story town
+# Captain Hale's order book on his table, read once Maren's letter is
+# delivered: the Next line moves on to the Hollow Captain (PIX-255).
+order-book | --map keep --delivered letter_hale --at 7,6 --walk u --keys e,e,e --wait 0.3 | map=keep open=none next=shield | rooms story quest
+# The order book drawn shut on Hale's table while its line says it's shut,
+# and open once the letter is delivered (PIX-348).
+order-book-shut | --map keep --at 7,6 --walk u --keys e --wait 0.3 | map=keep book=shut | rooms story
+order-book-open | --map keep --delivered letter_hale --at 7,6 --walk u | map=keep book=open | rooms story
+# Maren's letter to Aske at Liane's observatory, who opens her door: her
+# sums on her desk, read once, and the Next line moves on to her lantern
+# (PIX-255, PIX-253 step 7).
+aske-letter | --map frostgate --ready letter_aske --talk-to frost_aske --keys e,e,e | map=frostgate open=none delivered=1 next=sums | story quest
+sums | --map observatory --delivered letter_aske --at 6,7 --walk u --keys e,e,e,e --wait 0.3 | map=observatory open=none next=lantern | rooms story quest
+# The fifth letter (PIX-253 step 8, PIX-257): with the four keepsakes home
+# Maren tells it all at the shrine and gives the fifth letter and her
+# promise; through the mountain's gate, open now, onto the road up to
+# Morvax's forge (its packs out), and back down through it; his tally marks
+# read on the forge's wall; the letter handed to Morvax, and as he says he
+# won't come, the mountain shakes; home, and the Night of Bells begins
+# (night_of_bells.txt).
+confession | --map town --seen maren_tin --delivered maren_relics --talk-to elder --keys e,e,e,e,e --wait 0.3 | map=town open=none letters=1 next=letter_morvax | story quest town
+mountain-gate | --map overworld --seen maren_confession --at 48,8 --walk u,u --wait 0.4 | map=mountain_road cell=\(17, 28\) | travel story
+mountain-road | --map mountain_road --wait 0.3 | map=mountain_road mobs=[5-8] | field travel
+road-down | --map mountain_road --at 17,29 --walk d --wait 0.4 | map=overworld cell=\(48, 8\) | travel
+tally | --map morvax_forge --at 12,2 --walk u --keys e --wait 0.3 | map=morvax_forge open=dialogue_box | rooms story
+morvax | --map morvax_forge --ready letter_morvax --talk-to mountain_morvax --keys e,e,e --wait 1.6 | map=morvax_forge open=dialogue_box delivered=1 next=run_home | story quest rooms
+# The journal's fourth thread (the slimes, under the story's three) chosen,
+# E follows it, and it's still followed once the journal closes (PIX-239).
+# (The letters still out are the story's rows too, PIX-253 step 2; the
+# delivered ones are read on the Letters page.)
+follow | --map town journal --keys s,s,s,s,s,e,esc | open=none tracked=slime_trouble | quest screen

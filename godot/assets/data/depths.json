@@ -6,17 +6,17 @@
       "region": "seacave",
       "idea": {
         "about": "What this dungeon gives the player to play with (features/tide): the sea comes in and goes out, `low`, `rise`, `high` and `fall` seconds each, `start` seconds in as a hero arrives (the sea high, about to turn). A map's `ford` cells are its channels, shut from the end of the rise to the end of the fall; its `raft` cells, over the `sea`, are where a raft floats across then, and at no other time. A planned floor's `fords` are cut across what its seed laid. Whoever is caught is washed to the nearest bank for the share `wash` of their health, hero or foe. The grotto's `flood` is the sea of the Tidecaller's second half (Flood): `tell` seconds told, then in and out over all of the hall but the `island` (cells round `x`, `y`), waded at `pace`; one it leaves on the sand is stranded `daze` seconds.",
-        "kind": "tide", "low": 6.0, "rise": 2.5, "high": 6.0, "fall": 1.5, "start": 12.0, "wash": 0.1
+        "kind": "tide",
+        "low": 6.0,
+        "rise": 2.5,
+        "high": 6.0,
+        "fall": 1.5,
+        "start": 12.0,
+        "wash": 0.1
       },
       "entrance": {"x": 5, "y": 25},
       "floors": [
-        {
-          "mapId": "seacave",
-          "light": [0.3, 0.37, 0.46],
-          "lift": 0,
-          "find": "seacave_rum",
-          "down": {"x": 35, "y": 3, "arrive": {"x": 35, "y": 4}}
-        },
+        {"mapId": "seacave", "light": [0.3, 0.37, 0.46], "lift": 0, "find": "seacave_rum", "down": {"x": 35, "y": 3, "arrive": {"x": 35, "y": 4}}},
         {
           "mapId": "seacave_galleries",
           "lift": 1,
@@ -58,17 +58,15 @@
       "region": "shafts",
       "idea": {
         "about": "What this dungeon gives the player to play with (features/mine_carts): a cart struck, or pushed with E, rumbles for `rumble` seconds, then runs to the other end of its rail (a map's `track` cells, its own the `cart` one) at `speed` pixels a second, breaking any `rubble` on the way. Whoever it meets, hero, companion or foe, loses the share `crush` of their health, lies there `daze` turns and is thrown off the rail.",
-        "kind": "carts", "speed": 180.0, "rumble": 0.6, "crush": 0.25, "daze": 1
+        "kind": "carts",
+        "speed": 180.0,
+        "rumble": 0.6,
+        "crush": 0.25,
+        "daze": 1
       },
       "entrance": {"x": 4, "y": 27},
       "floors": [
-        {
-          "mapId": "shafts",
-          "light": [0.38, 0.33, 0.37],
-          "lift": 0,
-          "find": "shafts_cheese",
-          "down": {"x": 38, "y": 3, "arrive": {"x": 38, "y": 4}}
-        },
+        {"mapId": "shafts", "light": [0.38, 0.33, 0.37], "lift": 0, "find": "shafts_cheese", "down": {"x": 38, "y": 3, "arrive": {"x": 38, "y": 4}}},
         {
           "mapId": "shafts_gallery",
           "lift": 1,
@@ -85,13 +83,7 @@
             "setPiece": "canary"
           }
         },
-        {
-          "mapId": "shafts_blackseam",
-          "lift": 2,
-          "boss": "seam_warden",
-          "light": [0.4, 0.34, 0.37],
-          "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}
-        }
+        {"mapId": "shafts_blackseam", "lift": 2, "boss": "seam_warden", "light": [0.4, 0.34, 0.37], "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}}
       ],
       "shortcut": {
         "mapId": "shafts_blackseam",
@@ -109,7 +101,12 @@
       "region": "cellars",
       "idea": {
         "about": "What this dungeon gives the player to play with (features/watch_bells): a map's `bell` cells are Captain Hale's watch bells. Rung, or struck, a bell is heard `hears` cells round, and whoever of its `watch` hears it falls in: one at peace marches to the bell and stays `stays` seconds in all, one in a fight stands frozen `holds` seconds. The bell then rests `rests` seconds, and whoever answered it is deaf to every other as long. A foe with a name of its own takes no orders. A planned floor's `bells` are hung over what its seed laid. A floor's `notes` are pinned to its walls to be read, and its `roll` is its named bells in the order of their watches: rung in that order, they raise its `bars`.",
-        "kind": "bells", "watch": ["hollow_guard", "skeleton"], "hears": 8, "holds": 2.0, "stays": 10.0, "rests": 20.0
+        "kind": "bells",
+        "watch": ["hollow_guard", "skeleton"],
+        "hears": 8,
+        "holds": 2.0,
+        "stays": 10.0,
+        "rests": 20.0
       },
       "entrance": {"x": 4, "y": 27},
       "floors": [
@@ -151,13 +148,7 @@
             "setPiece": "crypt"
           }
         },
-        {
-          "mapId": "cellars_hall",
-          "lift": 2,
-          "boss": "hollow_captain",
-          "light": [0.31, 0.27, 0.27],
-          "up": {"x": 2, "y": 19, "arrive": {"x": 3, "y": 19}}
-        }
+        {"mapId": "cellars_hall", "lift": 2, "boss": "hollow_captain", "light": [0.31, 0.27, 0.27], "up": {"x": 2, "y": 19, "arrive": {"x": 3, "y": 19}}}
       ],
       "shortcut": {
         "mapId": "cellars_hall",
@@ -175,17 +166,15 @@
       "region": "icecave",
       "idea": {
         "about": "What this dungeon gives the player to play with (features/black_ice): on a map's `glaze` cells whoever steps slides on straight, `speed` pixels a second, until firm ground or something in the way stops them. One thrown by a blow for `slamCells` cells or more into a wall loses the share `slam` of their health, hero or foe; one of a name half of it, but it lies dazed `daze` seconds. The glass hall's `bands` turn to it in the second half of Rimefang's fight (GlassHall), told `bandsTell` seconds first; `bed` is where it sleeps ever after, the ribs behind it.",
-        "kind": "ice", "speed": 165.0, "slam": 0.1, "slamCells": 2, "daze": 2
+        "kind": "ice",
+        "speed": 165.0,
+        "slam": 0.1,
+        "slamCells": 2,
+        "daze": 2
       },
       "entrance": {"x": 4, "y": 25},
       "floors": [
-        {
-          "mapId": "icecave",
-          "light": [0.31, 0.36, 0.5],
-          "lift": 0,
-          "find": "icecave_strongbox",
-          "down": {"x": 38, "y": 2, "arrive": {"x": 38, "y": 3}}
-        },
+        {"mapId": "icecave", "light": [0.31, 0.36, 0.5], "lift": 0, "find": "icecave_strongbox", "down": {"x": 38, "y": 2, "arrive": {"x": 38, "y": 3}}},
         {
           "mapId": "icecave_lake",
           "lift": 1,
@@ -313,12 +302,7 @@
           "light": [0.42, 0.27, 0.2],
           "plan": {
             "seed": 2574,
-            "packs": [
-              {"monsterId": "imp", "size": 2},
-              {"monsterId": "mimic", "size": 2},
-              {"monsterId": "imp", "size": 3},
-              {"monsterId": "mimic", "size": 2}
-            ],
+            "packs": [{"monsterId": "imp", "size": 2}, {"monsterId": "mimic", "size": 2}, {"monsterId": "imp", "size": 3}, {"monsterId": "mimic", "size": 2}],
             "setPiece": "armoury"
           }
         },
@@ -331,11 +315,7 @@
           "light": [0.44, 0.33, 0.2],
           "plan": {
             "seed": 2575,
-            "packs": [
-              {"monsterId": "imp", "size": 2},
-              {"monsterId": "boneknight", "size": 3},
-              {"monsterId": "boneknight", "size": 2}
-            ],
+            "packs": [{"monsterId": "imp", "size": 2}, {"monsterId": "boneknight", "size": 3}, {"monsterId": "boneknight", "size": 2}],
             "setPiece": "hoard"
           }
         }
@@ -370,73 +350,42 @@
   "setPieces": {
     "wreck": {
       "about": "What's left of the fishing boat that was bringing Tam's things home (story chapter 2): her hull (w, four cells wide, and + where she lies over a cell), two of her ribs (i), her anchor (a) and rocks (r), barrels (o) and crates (p) spilled round her, her crate the floor's find (c). Laid in the last room, a free ring round it.",
-      "rows": [
-        "o.+++irp",
-        "aw+++.ir",
-        ".p..c.o."
-      ],
+      "rows": ["o.+++irp", "aw+++.ir", ".p..c.o."],
       "note": "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."
     },
     "canary": {
       "about": "Where Pell's canary got stuck (story chapter 3): rails (=, two cells) buckled under a fall of rock (r), the lever (l) that should have stopped the cart, and the canary's cage, the floor's find (c). Laid in the last room, a free ring round it.",
-      "rows": [
-        "rr.=+.l.",
-        ".r..c..r"
-      ],
+      "rows": ["rr.=+.l.", ".r..c..r"],
       "note": "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."
     },
     "crypt": {
       "about": "Where Greyhold laid its garrison (story chapter 4): a stone knight over each of them (s), iron grilles (#) and urns (p) between, and on the last slab a box with a guard's badge in it, the floor's find (c). Laid in the last room, a free ring round it.",
-      "rows": [
-        "s.s.s.s.s",
-        "#...c...#",
-        "p.s...s.p"
-      ],
+      "rows": ["s.s.s.s.s", "#...c...#", "p.s...s.p"],
       "note": "Greyhold's garrison, laid in rows under their own stone knights. Someone used to leave candles here. Nobody has for a long time."
     },
     "stair_kings": {
       "about": "The Kings' Vault's first floor (PIX-257): two stone kings (s) keep the foot of the stair, urns (p) at their feet, and a chest between them, the floor's find (c).",
-      "rows": [
-        "s.p...p.s",
-        "....c....",
-        "s.......s"
-      ],
+      "rows": ["s.p...p.s", "....c....", "s.......s"],
       "note": "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
     },
     "strongroom": {
       "about": "The Kings' Vault's second floor (PIX-257): the old kings' strongboxes (h) behind iron grilles (#), a stone king at each end (s), urns (p), and the one box the dragon didn't sit on, the floor's find (c).",
-      "rows": [
-        "s.#h#h#.s",
-        "....c....",
-        "p.h...h.p"
-      ],
+      "rows": ["s.#h#h#.s", "....c....", "p.h...h.p"],
       "note": "The old kings' strongboxes, every one dented in the shape of a sleeping dragon and rusted shut. Most of them are empty. Most."
     },
     "tombs": {
       "about": "The Kings' Vault's third floor (PIX-257): the kings themselves in stone (s), row on row between iron grilles (#), and a chest at the feet of the last, the floor's find (c).",
-      "rows": [
-        "s..s.s..s",
-        "#.#.c.#.#",
-        "...s.s..."
-      ],
+      "rows": ["s..s.s..s", "#.#.c.#.#", "...s.s..."],
       "note": "Kings in stone, row on row, each with a hand held out for something that isn't there any more."
     },
     "armoury": {
       "about": "The Kings' Vault's fourth floor (PIX-257): the kings' armoury, racks gone to rust behind grilles (#), strongboxes (h), barrels (o), and one chest the rust missed, the floor's find (c).",
-      "rows": [
-        "#.h.#.h.#",
-        "....c....",
-        "o.o...o.o"
-      ],
+      "rows": ["#.h.#.h.#", "....c....", "o.o...o.o"],
       "note": "The kings' armoury: racks of rust, a hundred years of it. The fire imps like it down here. It's warm."
     },
     "hoard": {
       "about": "The Kings' Vault's last floor (PIX-257): the hoard itself, strongboxes (h) and urns of coin (p) heaped round a stone king (s), and the chest at its heart, the floor's find (c). The Hollow King keeps it.",
-      "rows": [
-        "h.p.s.p.h",
-        ".h..c..h.",
-        "p.h...h.p"
-      ],
+      "rows": ["h.p.s.p.h", ".h..c..h.", "p.h...h.p"],
       "note": "The hoard: a hundred years of the old kings' gold, pressed flat in the shape of a very large dragon. He was right. It's all corners."
     }
   }

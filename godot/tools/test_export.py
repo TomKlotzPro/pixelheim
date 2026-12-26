@@ -17,11 +17,13 @@ PRESETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "export
 LEFT_OUT = ["test/unit/test_story.gd", "test/fixtures/slots/slot_1.json", "addons/gut/gut_cmdln.gd"]
 SHIPPED = ["scripts/world.gd", "scenes/main.tscn", "assets/data/catalog.json", "locale/fr.po"]
 GODOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-# And every feature's rows beside its feature.gd (PIX-361): read as they
-# are, so a feature's flags or fields left out would break the shipped game.
+# And every feature's rows beside its feature.gd (PIX-361), and the harness's
+# report's beside each subject's script: read as they are, so a feature's flags
+# or fields left out would break the shipped game.
+FIELD_ROWS = sorted(os.path.relpath(path, GODOT) for path in glob.glob(os.path.join(GODOT, "scripts", "harness_fields", "*.txt")))
 FEATURE_ROWS = sorted(os.path.relpath(path, GODOT) for path in glob.glob(os.path.join(GODOT, "scripts", "features", "*", "*"))
                       if not path.endswith((".gd", ".uid")))
-NOT_IMPORTED = ["scripts/harness_flags.txt", "scripts/harness_report.txt", "scripts/lookbook_shots.jsonl"] + FEATURE_ROWS
+NOT_IMPORTED = ["scripts/harness_flags.txt", "scripts/lookbook_shots.jsonl"] + FIELD_ROWS + FEATURE_ROWS
 
 
 def matched(path, export_filter):
@@ -40,6 +42,7 @@ class ExportTest(unittest.TestCase):
         presets = [s for s in config.sections() if s.count(".") == 1]
         self.assertGreaterEqual(len(presets), 3, "the Web, macOS and Windows presets")
         self.assertIn("scripts/features/lamps/harness_flags.txt", FEATURE_ROWS, "the features' rows were found")
+        self.assertIn("scripts/harness_fields/hero.txt", FIELD_ROWS, "the report's rows were found")
         for section in presets:
             preset = config[section]
             name = preset.get("name", section).strip('"')

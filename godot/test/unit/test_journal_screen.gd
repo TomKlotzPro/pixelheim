@@ -90,7 +90,7 @@ func _list() -> Control:
 
 
 func _in_list(index: int) -> Vector2:
-	var row: Dictionary = screen.standing.filter(func(shown: Dictionary) -> bool: return shown["index"] == index)[0]
+	var row: Dictionary = screen.list.standing.filter(func(shown: Dictionary) -> bool: return shown["index"] == index)[0]
 	return Vector2(60, row["mid"] * Book.PX - _list().position.y)
 
 
@@ -99,24 +99,24 @@ func _lead() -> Dictionary:
 
 
 func _row_of(id: String) -> int:
-	return screen.rows.map(func(row: Dictionary) -> String: return row["id"]).find(id)
+	return screen.quests.rows.map(func(row: Dictionary) -> String: return row["id"]).find(id)
 
 
 ## The threads a bow is tied on, of the rows that show.
 func _marked() -> Array:
 	var bows: Array = screen.over.get_children().filter(func(node: Node) -> bool: return node is TextureRect and node.texture == Book.texture("shared/bow"))
-	return screen.standing.filter(func(row: Dictionary) -> bool:
+	return screen.list.standing.filter(func(row: Dictionary) -> bool:
 		return bows.any(func(bow: Control) -> bool: return bow.position.x > 600.0 and absf(bow.get_rect().get_center().y - row["mid"] * Book.PX) < 6.0)
-	).map(func(row: Dictionary) -> String: return screen.rows[row["index"]]["id"])
+	).map(func(row: Dictionary) -> String: return screen.quests.rows[row["index"]]["id"])
 
 
 func test_the_top_says_what_the_line_above_the_dock_says() -> void:
 	_open()
 	var lead := _lead()
 	assert_true(lead["main"], "nothing chosen: the main story leads")
-	assert_eq(_flat(screen.now_step), lead["step"], "the step, word for word")
-	assert_string_starts_with(Bearing.line(lead), _flat(screen.now_step), "as the Next line begins")
-	assert_eq(screen.followed, Journal.STORY)
+	assert_eq(_flat(screen.map.now_step), lead["step"], "the step, word for word")
+	assert_string_starts_with(Bearing.line(lead), _flat(screen.map.now_step), "as the Next line begins")
+	assert_eq(screen.quests.followed, Journal.STORY)
 	assert_eq(_marked(), [Journal.STORY], "the story's row is marked followed")
 	assert_eq(screen.selected, 0, "and chosen")
 
@@ -127,17 +127,17 @@ func test_the_keys_choose_and_e_follows() -> void:
 	for i in slimes:
 		_key(KEY_S)
 	assert_eq(screen.selected, slimes)
-	for word: String in String(screen.rows[slimes]["detail"]).replace("(", "").replace(")", "").split(" "):
+	for word: String in String(screen.quests.rows[slimes]["detail"]).replace("(", "").replace(")", "").split(" "):
 		assert_true(_says(word), "the card says what was asked, by whom and where: %s" % word)
 	assert_eq(GameState.progression.tracked, "", "choosing isn't following")
 	_key(KEY_E)
 	assert_eq(GameState.progression.tracked, "slime_trouble", "E follows it")
 	assert_true(GameState.dirty, "and the save will keep it")
 	assert_eq(_marked(), ["slime_trouble"], "the mark moves to it")
-	assert_eq(_flat(screen.now_step), _lead()["step"], "the slip turns to it")
+	assert_eq(_flat(screen.map.now_step), _lead()["step"], "the slip turns to it")
 	assert_eq(_lead()["quest_id"], "slime_trouble", "and so does the Next line")
-	assert_eq(_flat(screen.now_place), _lead()["place"], "with where to go")
-	assert_eq(screen.now_count.text, "2/3", "and how far along it is")
+	assert_eq(_flat(screen.map.now_place), _lead()["place"], "with where to go")
+	assert_eq(screen.map.now_count.text, "2/3", "and how far along it is")
 
 
 func test_following_the_story_again_follows_nothing_else() -> void:
@@ -156,8 +156,8 @@ func test_up_from_the_first_wraps_to_the_last() -> void:
 	_bounty_up()
 	_open()
 	_key(KEY_UP)
-	assert_eq(screen.selected, screen.rows.size() - 1)
-	assert_eq(screen.rows[screen.selected]["group"], "bounties", "the board's notice comes last")
+	assert_eq(screen.selected, screen.quests.rows.size() - 1)
+	assert_eq(screen.quests.rows[screen.selected]["group"], "bounties", "the board's notice comes last")
 
 
 func test_the_pad_chooses_and_a_follows() -> void:
@@ -167,14 +167,14 @@ func test_the_pad_chooses_and_a_follows() -> void:
 	_pad(JOY_BUTTON_A)
 	assert_eq(GameState.progression.tracked, "greymaw", "a bounty followed")
 	assert_eq(_lead()["named"], "greymaw")
-	assert_string_contains(_flat(screen.now_step), Hunts.named("greymaw")["name"])
+	assert_string_contains(_flat(screen.map.now_step), Hunts.named("greymaw")["name"])
 
 
 func test_pointing_chooses_and_a_click_follows() -> void:
 	_open()
 	var cheese := _row_of("cheese_run")
-	screen._choose(cheese)
-	screen._choose(cheese - 1)
+	screen.choose(cheese)
+	screen.choose(cheese - 1)
 	var point := InputEventMouseMotion.new()
 	point.position = _in_list(cheese)
 	_list().gui_input.emit(point)
@@ -201,9 +201,9 @@ func test_a_tap_chooses_and_a_second_follows() -> void:
 func test_ready_says_so_on_the_slip_and_on_its_row() -> void:
 	GameState.progression.tracked = "cheese_run"
 	_open()
-	assert_eq(screen.now_count.text, Text.t("READY"), "READY on the slip")
-	assert_string_starts_with(_flat(screen.now_step), "Hand it in to", "and to whom")
-	assert_false(screen.now_step.text.ends_with("."), "no full stop before the place (PIX-601)")
+	assert_eq(screen.map.now_count.text, Text.t("READY"), "READY on the slip")
+	assert_string_starts_with(_flat(screen.map.now_step), "Hand it in to", "and to whom")
+	assert_false(screen.map.now_step.text.ends_with("."), "no full stop before the place (PIX-601)")
 	var on_list: Array = screen.listed.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
 	assert_has(on_list, Text.t("READY").to_lower(), "and on its row")
 	assert_has(on_list, "25 gold, 10 XP", "with what it pays (PIX-446)")
@@ -214,7 +214,7 @@ func test_the_tabs_turn_and_hold_the_letters_and_feats() -> void:
 	_open()
 	_key(KEY_D)
 	assert_eq(screen.tab, "letters")
-	assert_null(screen.now_step, "the quests' top is the quests'")
+	assert_null(screen.map.now_step, "the quests' top is the quests'")
 	_key(KEY_D)
 	assert_eq(screen.tab, "feats")
 	_key(KEY_D)
@@ -320,13 +320,13 @@ func test_the_main_story_is_the_satchel() -> void:
 	GameState.questing.open_tin()
 	GameState.questing.deliver("saltmere_wenna")
 	_open()
-	var story: Array = screen.rows.filter(func(row: Dictionary) -> bool: return row["group"] == "story").map(func(row: Dictionary) -> String: return row["id"])
+	var story: Array = screen.quests.rows.filter(func(row: Dictionary) -> bool: return row["group"] == "story").map(func(row: Dictionary) -> String: return row["id"])
 	assert_eq(story.slice(0, 4), [Journal.STORY, "letter_pell", "letter_hale", "letter_aske"], "what's left to deliver")
 	assert_true(_says("The courier's satchel"), "named over the letters")
 	assert_eq(_marked(), [Journal.STORY])
-	screen._choose(_row_of("slime_trouble"))
+	screen.choose(_row_of("slime_trouble"))
 	assert_true(_says("Maren's letters delivered: 1."), "the one delivered is a line")
-	screen._choose(0)
+	screen.choose(0)
 	for i in _row_of("letter_pell"):
 		_key(KEY_S)
 	_key(KEY_E)
@@ -402,11 +402,11 @@ func test_the_last_row_brings_the_done_line_into_view() -> void:
 	GameState.progression.quests["mabel_watchword"] = {"progress": int(Quests.by_id("mabel_watchword")["objective"]["count"]), "done": false}
 	_open()
 	assert_false(_says("Done:"), "the list runs past its window")
-	for i in screen.rows.size() - 1 - screen.selected:
+	for i in screen.quests.rows.size() - 1 - screen.selected:
 		_key(KEY_S)
-	assert_eq(screen.selected, screen.rows.size() - 1, "the last row chosen")
+	assert_eq(screen.selected, screen.quests.rows.size() - 1, "the last row chosen")
 	assert_true(_says("Done: 4 quests"), "the Done line in view")
-	assert_eq(screen.standing[-1]["index"], screen.selected, "and the row chosen")
+	assert_eq(screen.list.standing[-1]["index"], screen.selected, "and the row chosen")
 	GameState.settings.large_text = large
 
 
@@ -417,10 +417,10 @@ func test_every_thread_shows_as_it_is_chosen() -> void:
 	for large: bool in [false, true]:
 		GameState.settings.large_text = large
 		_open()
-		var foot: float = screen._list["window"][1] + screen._list["window"][3] + 0.5
+		var foot: float = screen.list.marks["window"][1] + screen.list.marks["window"][3] + 0.5
 		for key: Key in [KEY_S, KEY_W]:
-			for i in screen.rows.size():
-				var at: Array = screen.standing.filter(func(row: Dictionary) -> bool: return row["index"] == screen.selected)
+			for i in screen.quests.rows.size():
+				var at: Array = screen.list.standing.filter(func(row: Dictionary) -> bool: return row["index"] == screen.selected)
 				assert_eq(at.size(), 1, "thread %d shows" % screen.selected)
 				assert_lte(at[0]["y"] + at[0]["tall"], foot, "whole")
 				_key(key)
@@ -434,12 +434,12 @@ func test_every_thread_shows_as_it_is_chosen() -> void:
 func test_one_quest_done_is_said_as_one() -> void:
 	GameState.progression.quests["slime_trouble"]["done"] = true
 	_open()
-	screen._choose(screen.rows.size() - 1)
+	screen.choose(screen.quests.rows.size() - 1)
 	assert_true(_says("Done: 1 quest: Slime Trouble."))
 	GameState.progression.quests["cheese_run"]["done"] = true
 	screen.close()
 	_open()
-	screen._choose(screen.rows.size() - 1)
+	screen.choose(screen.quests.rows.size() - 1)
 	assert_true(_says("Done: 2 quests: Slime Trouble, The Cheese Run."))
 
 
@@ -449,7 +449,7 @@ func test_no_quest_open_is_not_none_taken() -> void:
 	for id: String in ["slime_trouble", "cheese_run", "sela_rum"]:
 		GameState.progression.quests[id]["done"] = true
 	_open()
-	screen._choose(screen.rows.size() - 1)
+	screen.choose(screen.quests.rows.size() - 1)
 	assert_true(_says("No quests open now."))
 	assert_false(_says("No quests taken yet"))
 	assert_true(_says("Done: "))
@@ -460,7 +460,7 @@ func test_a_finished_hero_reads_what_is_still_open() -> void:
 	GameState.progression.quests = {"slime_trouble": {"progress": 0, "done": false}}
 	GameState.progression.story_seen.append_array(["bells_collar", Story.ending_scene(Homecoming.HOME), FirstLamp.SCENE])
 	_open()
-	assert_eq(_flat(screen.now_step), _lead()["step"])
+	assert_eq(_flat(screen.map.now_step), _lead()["step"])
 	assert_eq(_lead()["quest_id"], "slime_trouble")
 	assert_true(_says("The story is told"))
 	assert_eq(_marked(), ["slime_trouble"])

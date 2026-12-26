@@ -363,7 +363,7 @@ func test_a_find_lies_by_its_lamp_and_is_picked_as_a_patch_is() -> void:
 		day += 1
 	GameState.world.steps = day * DayNight.DAY_CYCLE_STEPS + 100.0
 	view.patch_day = -1
-	view.deal_patches(day)
+	PatchesLayer.deal_patches(view, day)
 	var found := Lamps.finds(rings, day)
 	for cell: Vector2i in found:
 		assert_eq(view.patches[cell], found[cell], "the find at %s among the patches" % cell)

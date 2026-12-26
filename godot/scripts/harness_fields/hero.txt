@@ -1,0 +1,17 @@
+# The report line's fields that hero.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+cell | the hero's cell
+hp | the hero's hit points
+gold | the gold in the pack
+ailing | while an ailment wears on the hero: its kind, then what shows it: tint (the hero's sprite in its colour) and bar (the HP bar's fill in its colour): poison:tint,bar (PIX-484)
+backsteps | with motion: frames the hero stepped back on screen while walking forward, lost if found in too few to judge (PIX-135, PIX-275)
+casts | with skilled: the skills the hero cast in the fight
+craft | the hero's way with their weapon (PIX-693): the finishers (a bow's sure shots) and counter-blows landed and the rolls begun at the last instant: finishers:3,counters:1,slipped:1
+drunk | with --potions, or once the hero has drunk mid-play: how many drinks, then the dock's potion as it reads, its key and how many are left: 1 dock H 2 (PIX-694)
+feet | after --walk by water the hero can't walk on (a river, a pool, the sea): dry while the body that stops them, their feet, lies on none of its cells, else wet; the banks are drawn inside those cells (PIX-467)
+hero | with --role or --level: the hero as built, role:level, health/mana, strength, intelligence, dexterity, endurance, skills learned and the weapon in hand: mage:10:91/140:3,28,4,12:skills12:arch_staff (PIX-379)
+jumps | with turning: the hero's drawn way changing more than an eighth of a turn at once, a snap round a corner (PIX-293)
+slow | while the hero walks slower under a pack past what they can carry, as their walk last found it: the share of its pace they keep, 0.78 (PIX-679)
+standoff | after --walk with a villager within two cells: how far the hero's feet stand from the nearest one's, across and down, in whole pixels: 15,0 beside them, clear of their figure (PIX-484)
+turns | with turning: the most times the way the hero is drawn changed in any one second, a flicker showing as many (PIX-293)
+waiting | what the hero still waits on, by name: swing, roll, skill, drink (PIX-694: a screen held open readied them)

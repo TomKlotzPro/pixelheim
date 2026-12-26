@@ -108,6 +108,9 @@ var with_motion := false
 ## Only the shots of these names (none: all), to look at a few quickly: a
 ## before and after of a handful (PIX-314: the bosses).
 var only: PackedStringArray = []
+## The first or the second half of the shots alone (1 or 2; 0: all), for two
+## machines to share the book.
+var half := 0
 ## The shot's foe, to strike while filming.
 var _foe: Node
 ## The bosses' lineup (`bosses`, PIX-314): who stands in it, and how far
@@ -138,7 +141,7 @@ func run() -> void:
 	# The same picture every time: no first-time hints over the scene, and a
 	# hero no foe can fell while a shot is taken or its frames are timed.
 	GameState.settings.hints = false
-	world.player.invulnerable = true
+	world.player.health.invulnerable = true
 	# The town at its fullest: every age built, its lamps and roofs up.
 	GameState.settlement.town_tier = Town.MAX_TIER
 	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
@@ -158,7 +161,9 @@ func run() -> void:
 			push_error("lookbook: no shot is called %s (%s)" % [wanted, ", ".join(ordered())])
 			return
 	var shot_names: PackedStringArray = []
-	for shot_name in ordered():
+	var names := ordered()
+	var middle := ceili(names.size() / 2.0)
+	for shot_name in names if half == 0 else names.slice(0, middle) if half == 1 else names.slice(middle):
 		if not only.is_empty() and not only.has(shot_name):
 			continue
 		shot_names.append(shot_name)
@@ -170,7 +175,7 @@ func run() -> void:
 		_stage(shot)
 		if shot.get("down", false):
 			await get_tree().create_timer(ASK_AFTER).timeout
-			world.interaction.ask_down(world.player_cell + Vector2i.UP)
+			world.interaction.things.ask_down(world.player_cell + Vector2i.UP)
 		await get_tree().create_timer(SETTLE_SECONDS).timeout
 		if shot.get("notice", false) and is_instance_valid(_foe):
 			_foe.notice()
@@ -256,7 +261,7 @@ static func ordered() -> PackedStringArray:
 ## shot's words cleared away.
 func _stage(shot: Dictionary) -> void:
 	world.messages.clear()
-	world.hud.forget_places()
+	world.hud.cards.forget_places()
 	if shot.get("open", false):
 		# The story's ways open, for this shot alone (_unstage): Maren
 		# heard out opens the mountain's gate (Relics.gate_open), the
@@ -283,7 +288,7 @@ func _stage(shot: Dictionary) -> void:
 	world.go(place, at, Passage.CUT)
 	# The card naming the place stands over its own shot only.
 	if not shot.get("card", false):
-		world.hud.forget_places()
+		world.hud.cards.forget_places()
 	world.folk.keep_hours(true)
 	world.lights.time = CLOCK
 	if shot.has("foe"):
@@ -342,7 +347,7 @@ func _stage(shot: Dictionary) -> void:
 	if shot.has("chart"):
 		# The map over a hero who has walked it all, a waypoint chosen.
 		Atlas.walk_all(GameState.world.discovered)
-		world.open_screen("map")
+		world.screens.open_screen("map")
 		for node in world.get_children():
 			if node is MapScreen:
 				(node as MapScreen).show_waypoint(shot["chart"])
@@ -350,7 +355,7 @@ func _stage(shot: Dictionary) -> void:
 		# The saves screen over a folder of fixture slots, for this shot alone.
 		_slots_kept = GameState.slots
 		GameState.slots = SaveSlots.new(shot["slots"], true)
-		world.open_saves()
+		world.screens.open_saves()
 
 
 ## What a shot set up for itself alone taken back, so the shots after it
@@ -536,8 +541,8 @@ func _film(shot_name: String, strike := false) -> void:
 ## staged, wherever the foe has stepped.
 func _blow(crit: bool) -> void:
 	world.player.face(_foe.global_position - world.player.global_position)
-	world.player.attack_ready = true
-	world.player.attack()
+	world.player.swing.attack_ready = true
+	world.player.swing.attack()
 	_foe.take_hit(STAGED_BLOW, world.player.global_position, null, crit)
 
 

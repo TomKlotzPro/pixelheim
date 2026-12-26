@@ -60,7 +60,7 @@ func test_every_treasure_look_has_its_picture() -> void:
 
 ## PIX-604: Odile's letter, Ola's comb and Pike's jar each lay as the
 ## road's small pouch. A quest's find on the ground is drawn as the thing
-## itself (MapView._quest_find), and what marks its place is known.
+## itself (ChestsLayer._quest_find), and what marks its place is known.
 func test_a_quests_find_on_the_ground_is_drawn_as_itself() -> void:
 	var marks := {}
 	for chest: Dictionary in Interactables._data()["chests"]:

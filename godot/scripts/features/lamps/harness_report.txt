@@ -1,5 +1,5 @@
 # The lamps' report fields (PIX-323, PIX-324): `field | says`, as the core's
-# (scripts/harness_report.txt), which they join after its head, by name;
+# (scripts/harness_fields/), which they join after its head, by name;
 # each field's function is `field_<name>(report)` in feature.gd, in the
 # same order.
 air | on a map where an ember lamp burns: the air the hero breathes, ash, or open inside a lamp's ring, where the Ash's heat and embers fade (PIX-323)

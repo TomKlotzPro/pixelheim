@@ -218,7 +218,7 @@ func test_the_fen_drawn() -> void:
 			assert_true(map.is_walkable(cell), "and walked at %s" % cell)
 			assert_ne(map.tile_at(cell), "bridge", "the map's own cell kept at %s" % cell)
 			assert_eq(PunyTerrain.ground_at(look, cell), "river", "the fen's water under its planks at %s" % cell)
-			assert_ne(view._objects_layer.get_cell_source_id(cell), -1, "Shade's planks laid at %s" % cell)
+			assert_ne(view.objects_layer.get_cell_source_id(cell), -1, "Shade's planks laid at %s" % cell)
 	for cell: Vector2i in laid["wet"]:
 		assert_eq(String(look[cell]), "water", "the fen's shallows beside a walk at %s" % cell)
 		assert_true(map.is_walkable(cell), "waded through at %s" % cell)

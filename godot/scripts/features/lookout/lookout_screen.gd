@@ -2,7 +2,7 @@ class_name LookoutScreen
 extends Screen
 ## areas: travel night screen +mountain_road*
 ## The view from the lookout on the mountain road at night (PIX-363): the
-## map screen's page of the Reach (its Painting: the ground the hero has
+## map screen's page of the Reach (MapPainting: the ground the hero has
 ## seen, the village, the region names), drawn for the night, and over it
 ## every lit lamp shining in its kind's colour (RouteArt.light_of) with the
 ## ring of land it has healed (Lamps). Nothing here is a light: halos drawn
@@ -43,7 +43,7 @@ func _open() -> void:
 	frame.add_child(panorama)
 	for sheet: Dictionary in on_page:
 		if sheet["id"] == Routes.MAP and Atlas.found(GameState.world.discovered, "town"):
-			panorama.village = MapScreen.village_at(MapScreen.village_block(reach), sheet["at"])
+			panorama.village = MapPainting.village_at(MapPainting.village_block(reach), sheet["at"])
 	panorama.paint(on_page, Atlas.tile_px(Atlas.page_size(on_page, sizes), BOX), false, {})
 	panorama.light(lit, {} if waits else rings_healed(reach.grid, rings))
 	frame.reset_size()
@@ -82,7 +82,7 @@ static func rings_healed(grid: Dictionary, rings: Array[Dictionary]) -> Dictiona
 
 ## The Reach's page by night: the chart in moonlight, the healed rings and
 ## the lamps over it, the region names on top, lettered in the moon's own.
-class Panorama extends MapScreen.Painting:
+class Panorama extends MapPainting:
 	## What the sheet is seen by.
 	const MOON := Color(0.30, 0.35, 0.56)
 	## A lamp's halo, in cells across, and its rings' strength, outer first.
@@ -95,8 +95,8 @@ class Panorama extends MapScreen.Painting:
 
 	func _init() -> void:
 		night = MOON
-		ways_ink = UiStyle.CREAM
-		region_ink = Color("f0d9a0")
+		names.ways_ink = UiStyle.CREAM
+		names.region_ink = Color("f0d9a0")
 		paper_ink = Color("1b2036")
 
 	func light(lit: Array[Dictionary], rings: Dictionary) -> void:
@@ -118,7 +118,7 @@ class Panorama extends MapScreen.Painting:
 		for cell: Vector2i in healed:
 			var from := MapGround.page_px(cell + at, tile_px)
 			draw_rect(Rect2(Rect2i(from, MapGround.page_px(cell + at + Vector2i.ONE, tile_px) - from)), healed[cell])
-		_draw_labels()
+		names.draw_labels()
 		var still := GameState.settings.reduce_motion
 		for i in lamps.size():
 			var lamp: Dictionary = lamps[i]

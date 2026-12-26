@@ -2,21 +2,9 @@
   "id": "demo",
   "width": 22,
   "height": 14,
-  "spawn": {
-    "x": 8,
-    "y": 8
-  },
+  "spawn": {"x": 8, "y": 8},
   "portals": [
-    {
-      "x": 17,
-      "y": 4,
-      "to": {
-        "kind": "map",
-        "mapId": "demo_hut",
-        "x": 3,
-        "y": 3
-      }
-    }
+    {"x": 17, "y": 4, "to": {"kind": "map", "mapId": "demo_hut", "x": 3, "y": 3}}
   ],
   "tiles": [
     ["mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain"],

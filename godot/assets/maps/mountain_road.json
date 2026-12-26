@@ -2,42 +2,11 @@
   "id": "mountain_road",
   "width": 36,
   "height": 32,
-  "spawn": {
-    "x": 17,
-    "y": 29
-  },
+  "spawn": {"x": 17, "y": 29},
   "portals": [
-    {
-      "x": 17,
-      "y": 30,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 48,
-        "y": 7
-      }
-    },
-    {
-      "x": 17,
-      "y": 5,
-      "to": {
-        "kind": "map",
-        "mapId": "morvax_forge",
-        "x": 8,
-        "y": 8
-      }
-    },
-    {
-      "x": 12,
-      "y": 4,
-      "to": {
-        "kind": "map",
-        "mapId": "vault_1",
-        "x": 3,
-        "y": 9,
-        "barred": "vault"
-      }
-    }
+    {"x": 17, "y": 30, "to": {"kind": "map", "mapId": "overworld", "x": 48, "y": 7}},
+    {"x": 17, "y": 5, "to": {"kind": "map", "mapId": "morvax_forge", "x": 8, "y": 8}},
+    {"x": 12, "y": 4, "to": {"kind": "map", "mapId": "vault_1", "x": 3, "y": 9, "barred": "vault"}}
   ],
   "tiles": [
     ["mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain"],

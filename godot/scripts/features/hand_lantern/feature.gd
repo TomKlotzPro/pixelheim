@@ -4,7 +4,7 @@ extends Feature
 ## preset, the report's handlight= and the hint at the first nightfall that
 ## Odo sells one, their rows beside this script and their flows in
 ## tools/flows.d/hand_lantern.txt. The rule is Lights.carried, the light the
-## LightRig's (`_tend_lantern`), the lantern in hand the Player's.
+## LightRig's (`_tend_lantern`), the lantern in hand PlayerDrawing's.
 
 
 ## After `shadows`, the other light a run turns on.
@@ -23,7 +23,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 ## night, the Ash's or the Bells', never in a cave): Odo sells them. The
 ## rule is the HUD's (hint_there), asked again as the hint shows.
 func every_second(world: World) -> void:
-	if world.hud.hint_there("lantern"):
+	if world.hud.hints.hint_there("lantern"):
 		world.hud.hint("lantern")
 
 

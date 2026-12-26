@@ -25,7 +25,7 @@ import threading
 import time
 
 EXPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "export", "web")
-# The desktop's cpu-night and cpu-line flows (flows.txt), with PerfProbe's
+# The desktop's cpu-night and cpu-line flows (flows.d/cost.txt), with PerfProbe's
 # sample and the crossing's frames, and cpu-town's City at night, where the
 # lamps cast shadows beside the lantern (PIX-490); and that City under a
 # thunderstorm (PIX-491: the rain, the wet ground and its puddles), then

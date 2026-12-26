@@ -1,0 +1,359 @@
+class_name EnemyWounds
+extends RefCounted
+## areas: combat
+## What a blow does to a foe (Enemy.wounds): the health it costs, past a
+## raised guard or a trick; the shove, the wince and the stun that breaks what
+## it was telling; the wall black ice throws it into; and its fall, or its
+## standing down.
+
+## A blow's shove: a push that fades to nothing over KNOCK_TIME, riding on
+## top of the foe's own walk - 6 px all told (v·t/2) for a common foe, half
+## for an elite or a named one, none for a boss. No more: at 10 px it threw a
+## foe telling its bite out of its reach, so a hero swinging every 0.45 s was
+## hardly ever bitten.
+const KNOCK_PUSH := 100.0
+const KNOCK_TIME := 0.12
+
+var foe: Enemy
+## The shove of the last blow, and how long it has left.
+var knock := Vector2.ZERO
+var knock_left := 0.0
+## The walls it has run into down black ice (crash), for the report.
+var crashes := 0
+
+
+func _init(of: Enemy) -> void:
+	foe = of
+
+
+## A landed swing: `damage` is already Bestiary.hero_attack's verdict, and
+## `crit` whether it was one; `infliction` is the hero's afflicting passive,
+## if any; `blow` what it sounds like (the weapon's, a spell's); `heavy` a
+## finisher or a counter-blow (a crit's weight, crit or not).
+func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := false, blow := "hit_blade", heavy := false) -> void:
+	if foe.dying or foe.faded:
+		return
+	foe.attack.hero_struck = GameClock.played()
+	var had := int(foe.fighter["hp"])
+	# Struck in its sleep: up, and its pack with it, even if the blow is its
+	# last.
+	foe.peace.wake()
+	var whole := damage
+	damage = _turned(damage, from)
+	var blocked := foe.guarding or damage < whole
+	if blocked:
+		foe.world.fx.float_text(Text.t("blocked"), foe.global_position + Vector2(0, minf(-26.0, foe.drawing.bar_at)), Color(0.7, 0.85, 1.0))
+	Sound.play("hit_blocked" if blocked else "hit_crit" if crit else blow)
+	# A crit lands with a thud under its ring, as a kill does.
+	if (crit or heavy) and not blocked:
+		Sound.play("strike")
+	# Steel on armour throws sparks where the blow lands.
+	if Motes.sparks_off(String(foe.fighter["id"])) and foe.world.get("atmosphere") != null:
+		foe.world.atmosphere.sparks(foe.global_position + (from - foe.global_position).normalized() * 6.0 + foe.chest)
+	_push(from, Juice.shove(crit or heavy, blocked))
+	lose(damage, Color(1, 0.95, 0.85), crit)
+	if foe.world.companion != null:
+		foe.world.companion.hero_fights(had - int(foe.fighter["hp"]))
+	_show_blow(from, crit, blocked, heavy)
+	_answer()
+	_afflict(infliction)
+	if not foe.dying and foe.trick != null:
+		foe.trick.hurt()
+	_wince()
+
+
+## Shoved by a blow of `weight` (Juice.shove) from `from`; the one that fells
+## it carries its body instead (_drop). Not while its trick plants it: a
+## charge's winded moment, a swoop's landing, a mend.
+func _push(from: Vector2, weight: float) -> void:
+	knock = (foe.global_position - from).normalized() * knock_push(foe.fighter, not foe.named.is_empty()) * weight
+	knock_left = 0.0 if foe.trick != null and foe.trick.planted() else KNOCK_TIME
+
+
+## A blow of the hero's from `from` seen and heard as it lands, its number
+## up already (lose).
+func _show_blow(from: Vector2, crit: bool, blocked: bool, heavy: bool) -> void:
+	# The blow that made it stand down is no killing blow.
+	var fell := foe.dying and not foe.stood_down
+	# A clean white flash, longer on the killing blow.
+	Juice.flash(foe.sprite, Juice.KILL_FLASH_SECONDS if fell else Juice.FLASH_SECONDS)
+	foe.world.fx.skills.impact(foe)
+	# Its own voice with it: a cry, or its death call over the thud.
+	if fell:
+		Sound.play(Sound.of_family("kill", String(foe.fighter["id"])))
+		Sound.play(Sound.voice_for(String(foe.fighter["id"]), "death"))
+	# A skeleton fallen to its pile has had its thud and its call
+	# (TrickBrain.falls).
+	elif not blocked and foe.state != EnemyState.PILE:
+		Sound.play(Sound.voice_for(String(foe.fighter["id"]), "hurt"))
+	# A named monster falls as a boss does, not just a boss.
+	if fell and Bestiary.fights_like_boss(foe.fighter):
+		foe.world.foes.boss_fell(foe)
+	else:
+		foe.world.camera_rig.hit_stop(Juice.stop_seconds(crit, fell, blocked, heavy))
+	# The camera answers a crit or a killing blow with a little punch and a
+	# rock along the blow; a plain one leaves it be.
+	if fell or crit:
+		foe.world.camera_rig.shake(2.5, 0.1, foe.global_position - from)
+		foe.world.camera_rig.punch(foe.global_position - from)
+
+
+## What it does about a blow of the hero's that left it standing.
+func _answer() -> void:
+	# A blow binds a boss to the fight a while, whatever it was about to give
+	# up for.
+	if not foe.dying:
+		foe.blow_taken.emit()
+		foe.route.bound_until = GameClock.played() + EnemyRoute.BOUND_SECONDS
+		foe.route.fresh_hunt()
+	# Struck from anywhere, it turns on the hero at once; struck as it runs,
+	# it stands and fights where it is. Struck as it tells a move, it holds it
+	# (sent chasing, it would walk and bite through its cleave, whose blow the
+	# bite's grace then takes: a hero swinging nonstop never met an elite's
+	# move); a stun breaks it (interrupt). One a bell froze in its fight stays
+	# so (Enemy.fall_in).
+	if not foe.dying and not EnemyState.fighting(foe.state) and foe.state != EnemyState.PILE and not (foe.state == EnemyState.ATTENTION and foe.hunting):
+		foe.enter(EnemyState.CHASE)
+		if not foe.hunting:
+			foe.hunting = true
+			foe.world.foes.on_enemy_noticed(foe)
+
+
+## The hero's afflicting passive takes hold, or not. Nothing ails a pile of
+## bones: poison would end it unseen.
+func _afflict(infliction: Variant) -> void:
+	if not foe.dying and foe.state != EnemyState.PILE and foe.ailments.inflict(infliction, GameState.roll):
+		Sound.play("foe_afflicted")
+		# Said as it lands and only while this foe stands: the line may outlive
+		# it, freed by a door or a fall.
+		foe.world.messages.log_now(Text.t("%s is afflicted by %s!") % [foe.fighter["name"], Ailments.label(infliction["kind"])], func() -> bool: return is_instance_valid(foe) and not foe.dying)
+		if infliction["kind"] == "stun":
+			interrupt()
+
+
+## Struck on its way it winces (our own sheets draw it), never in a blow, a
+## tell or a trick's pose: those are read off its picture. The picture alone:
+## it closes in as it did.
+func _wince() -> void:
+	if FigureArt.ours(foe.art) and foe.state == EnemyState.CHASE and foe.attack.tell_left < 0.0 and foe.attack.aim_left < 0.0 and (foe.trick == null or not foe.trick.posed()) and foe.sprite.sprite_frames.get_animation_loop(foe.sprite.animation):
+		foe.play("hurt")
+
+
+## What is left of a blow of `damage` from `from` past a raised guard, or a
+## trick that turns it (a crab's shell, from the front).
+func _turned(damage: int, from: Vector2) -> int:
+	if foe.guarding:
+		return maxi(1, roundi(damage * foe.lets_past))
+	return foe.trick.takes(damage, from) if foe.trick != null else damage
+
+
+## The companion's blow: turned as the hero's are, the foe theirs to answer.
+## A heavy one flashes and shoves as a finisher does, a plain one takes
+## health and no more, so it never breaks up the hero's own fight.
+func take_help(damage: int, from: Vector2, heavy: bool) -> void:
+	if foe.dying or foe.faded or foe.state == EnemyState.PILE:
+		return
+	foe.attack.companion_struck = GameClock.played()
+	if heavy:
+		_push(from, Juice.shove(true, false))
+		Juice.flash(foe.sprite, Juice.KILL_FLASH_SECONDS)
+		foe.world.fx.skills.impact(foe)
+		foe.world.camera_rig.shake(2.5, 0.1, foe.global_position - from)
+	chip(_turned(damage, from), Companion.BLOW, "cheese_thud")
+	if foe.dying and not foe.stood_down and foe.boss_like:
+		foe.world.foes.boss_fell(foe)
+
+
+## A blow from someone else's hand (Ulla's old guard on the walls, Bram's
+## cheese): the health it takes and its number, and the share a foe yields
+## at, but none of the hero's hit - no flash, no shove, no stop. It never
+## turns a foe on anyone.
+func chip(damage: int, color: Color, blow := "hit_blunt") -> void:
+	if foe.dying:
+		return
+	Sound.play(blow)
+	lose(damage, color)
+
+
+## `damage` off its health, the number up in `color`; at none left it falls.
+func lose(damage: int, color: Color, crit := false) -> void:
+	foe.fighter["hp"] = maxi(0, int(foe.fighter["hp"]) - damage)
+	foe.world.fx.float_number(damage, foe.global_position + Vector2(0, minf(-18.0, foe.chest.y * 2.0)), color, crit, foe)
+	# One that yields at a share of its health (the Hollow Captain) stands
+	# down there, even under a blow that would have felled it.
+	if Hunts.yields(foe.fighter):
+		foe.fighter["hp"] = maxi(1, int(foe.fighter["hp"]))
+		stand_down()
+	# A boss's health is on the boss bar across the screen's top.
+	foe.drawing.show_health(not foe.world.foes.fights_like_boss(foe) and not foe.dying)
+	if foe.fighter["hp"] == 0:
+		_die()
+
+
+## How hard a blow shoves a foe: a boss stands its ground, an elite or a
+## named foe gives half as much.
+static func knock_push(fighter: Dictionary, is_named := false) -> float:
+	if Bestiary.is_boss(fighter["id"]):
+		return 0.0
+	return KNOCK_PUSH * (0.5 if fighter["elite"] or is_named else 1.0)
+
+
+## This tick's share of the shove, fading as it runs out.
+func shove(delta: float) -> Vector2:
+	if knock_left <= 0:
+		return Vector2.ZERO
+	var share := knock * (knock_left / KNOCK_TIME)
+	knock_left -= delta
+	return share
+
+
+## Whether it stands open to a blow struck from `spot`: stunned, or its back
+## turned (a rogue's finisher).
+func open_from(spot: Vector2) -> bool:
+	return foe.ailments.is_stunned() or (Gait.VECTORS[foe.facing] as Vector2).dot(foe.global_position.direction_to(spot)) < -0.5
+
+
+## A stun that took hold breaks what it was telling: its bite's or shot's,
+## and whatever its brain has marked or raised. The blow never comes and it
+## stands dazed for its turns, then chases again. The guard on stuns
+## (Ailments.stun_guard) keeps this to one a window on a boss or an elite.
+func interrupt(told := true) -> void:
+	var broke := foe.attack.drop_tell()
+	if foe.brain != null and foe.brain.interrupt():
+		broke = true
+	if foe.trick != null and foe.trick.interrupt():
+		broke = true
+	# Its marks taken back, nothing will end its cast but this.
+	foe.end_cast()
+	if broke and told:
+		# In "dodged" and "blocked"'s blue: gold is lost on sand and straw.
+		foe.world.fx.float_text(Text.t("Interrupted!"), foe.global_position + Vector2(0, minf(-26.0, foe.drawing.bar_at)), Color(0.75, 0.9, 1.0), true, foe)
+
+
+## Run into a wall down black ice, thrown there or by its own charge
+## (EliteBrain): what the ice says it costs, one of a name half of it, as a
+## blow shoves it half as hard; and that one lies there dazed.
+func crash() -> void:
+	crashes += 1
+	var cost := BlackIce.slam(foe.world.map, int(foe.fighter["maxHp"]))
+	chip(ceili(cost / 2.0) if foe.boss_like else cost, Color(0.75, 0.9, 1.0))
+	if foe.dying or not foe.boss_like:
+		return
+	daze(int(Depths.idea(foe.world.map.id)["daze"]))
+	Sound.play("strike")
+	foe.world.fx.dust(foe.global_position)
+	foe.world.camera_rig.shake(4.0, 0.3)
+
+
+## Laid out by the ground itself for `seconds`, what it was telling let go.
+func daze(seconds: int) -> void:
+	foe.attack.drop_tell()
+	if foe.brain != null:
+		foe.brain.interrupt()
+	foe.end_cast()
+	foe.ailments.stun_for(seconds)
+
+
+## Stands down rather than falls (the Hollow Captain, Fafnyr at dawn): out of
+## the fight at once - no blow lands, it bites and tries its tricks no more,
+## the boss bar lets it go - while the world plays what it says
+## (Foes.stood_down), pays it out as a fall would, and has it lie down.
+func stand_down() -> void:
+	if foe.dying:
+		return
+	if foe.state != EnemyState.IDLE:
+		foe.enter(EnemyState.IDLE)
+	foe.dying = true
+	foe.stood_down = true
+	foe.hunting = false
+	foe.velocity = Vector2.ZERO
+	foe.attack.tell_left = -1.0
+	knock_left = 0.0
+	foe.drawing.hide_marks()
+	foe.play("idle")
+	foe.world.foes.stood_down(foe)
+
+
+## Whoever called it has stood down, and so does it: nothing to say, nothing
+## to pay.
+func dismiss() -> void:
+	if foe.dying:
+		return
+	foe.attack.drop_tell()
+	foe.dying = true
+	foe.stood_down = true
+	foe.hunting = false
+	foe.velocity = Vector2.ZERO
+	foe.drawing.hide_marks()
+	lie_down()
+
+
+func _die() -> void:
+	# Its trick may make this no death yet (a skeleton's bones), and has its
+	# say before the world pays out (a slime's halves, a goblin's loot).
+	if foe.trick != null and foe.trick.falls():
+		return
+	foe.dying = true
+	# Its marks leave the ground with it: they pulsed on, and flashed as they
+	# would have struck, round one already down.
+	if foe.brain != null:
+		foe.brain.interrupt()
+	if foe.trick != null:
+		foe.trick.died()
+	foe.world.foes.on_enemy_died(foe)
+	lie_down()
+
+
+## The fall (or, stood down, lying down at last): out of the way, its bars
+## gone, its death played, then the body dissolves.
+func lie_down() -> void:
+	# While its mask still says what would stop it.
+	_drop()
+	foe.collision_layer = 0
+	foe.collision_mask = 0
+	foe.drawing.lie_down()
+	foe.gait.halt()
+	var death := "death_" + FigureArt.side(foe.sprite, foe.facing)
+	if not foe.sprite.sprite_frames.has_animation(death):
+		death = "death"
+	# It falls, then dissolves into embers or dust.
+	if foe.sprite.sprite_frames.has_animation(death):
+		foe.sprite.play(death)
+		foe.sprite.animation_finished.connect(_dissolve)
+	else:
+		_dissolve()
+
+
+## It hits the ground: what it was telling let go, so the sprite is its own
+## shape; then squashed on its feet for a blink, dust kicked up round them,
+## and carried Juice.FELL times a blow's shove the way the blow that felled
+## it went, unless something stands there. The picture alone moves: the body
+## stays where it fell (moved for real, every kill's frames cost a twentieth
+## more). None of it with reduced motion, nor for one standing down.
+func _drop() -> void:
+	if foe.stood_down:
+		return
+	foe.flight.end_flinch()
+	foe.attack.drop_tell()
+	if GameState.settings.reduce_motion:
+		return
+	var carried := knock * KNOCK_TIME / 2.0 * Juice.FELL if knock_left > 0.0 else Vector2.ZERO
+	if carried != Vector2.ZERO and foe.test_move(foe.global_transform, carried):
+		carried = Vector2.ZERO
+	foe.sprite.scale = foe.rest_scale * Juice.DROP
+	foe.sprite.position = foe.rest_at + Vector2(0, foe.feet * (1.0 - Juice.DROP.y))
+	var spring := foe.sprite.create_tween().set_parallel()
+	spring.tween_property(foe.sprite, "scale", foe.rest_scale, Juice.SPRING_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	spring.tween_property(foe.sprite, "position", foe.rest_at + carried.round(), Juice.SPRING_SECONDS).set_ease(Tween.EASE_OUT)
+	foe.world.fx.dust(foe.global_position)
+
+
+## The last of it: the body dissolves pixel by pixel, what it leaves drifts
+## off, and it's gone.
+func _dissolve() -> void:
+	var color := Juice.remains_color(Bestiary.family_of(foe.fighter["id"]))
+	if foe.world.get("atmosphere") != null:
+		# Where the body lies: carried from where it fell (_drop).
+		foe.world.atmosphere.remains(foe.global_position + foe.sprite.position - foe.rest_at + foe.chest, color)
+	foe.drawing.dissolve()
+	Juice.dissolve(foe.sprite, color).tween_callback(foe.queue_free)

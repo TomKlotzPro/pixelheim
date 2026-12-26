@@ -16,54 +16,58 @@ key . grass castle
 key o stone castle
 key : path castle
 key W wall -
-key g door castle
+key D door castle
 key r roof_slate -
 key d door_shut -
-key D door castle
 key w well -
 key S shrine castle
 key L lamp -
 key F fence -
 key b barrel -
 key k crate -
+key s roof_slate castle
+key h door_shut castle
+key l lamp castle
+key t stone -
+key g grass -
 map
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ^^...T.TTTTTTTTT.TT.TT.....T.T..TTT..T.TTT.TTTTT..TTTT.TTT^^
 ^^...TT...T.TTT...f.T..T.TTTTT..TTTTT.TT.TT....T...TTT..T.^^
 ^^T.....................WWWWWWWWWWWWWWWWooWWWWWWWWW.....T.^^
-^^.T.T...............T..WoooooooooooooooooooooooooW......T^^
-^^.T....................WoooooooooooooooooooooooooW....TT.^^
-^^TT....................WooWoooooooooooooooooooWooW......T^^
+^^.T.T...............T..WooossssooooooooooossssoooW......T^^
+^^.T....................WooossssooooooooooossssoooW....TT.^^
+^^TT....................WooWsshsooooooooooosshsWooW......T^^
 ^^T.....................WoooooooorrrrrrrrrooooooooW.....T.^^
 ^^T..T......f.......f...WoooooooorrrrrrrrrooooooooW.fT..TT^^
 ^^TT..........TT........WoooooooorrrrrrrrrooooooooW..T.f.T^^
 ^^.T..T...............f.WoooooooorrrrrrrrrooooooooW......T^^
 ^^T...........T...T.....WoooooooorrrrDrrrrooooooooW.....T.^^
 ^^.T.f......T..ff.......WoooooooooooL:LoooooooooooW.......^^
-^^.T....................Woooooooooooo:ooooooooooooW.....TT^^
+^^.T....................Wlooooooooooo:ooooooooooooW.....TT^^
 ^^T.........f...........ooooooooooooo:ooooooooooooW..T..TT^^
 ^^T....f.......f........ooooooSoooooo:ooooooooooooW.....T.^^
-^^TT................T...Woooooooooooo:ooooooooooooW.....TT^^
+^^TT................T...Wlooooooooooo:ooooooooooooW.....TT^^
 ^^T.....................Wo:::::::::::::::::::::::oW.....TT^^
-^^TT....................Woooooooooooo:ooooooooooooW......T^^
-^^.T....................Woooooooooooo:oooooowoooooo...T..T^^
-^^........rrrrr.FFF.....Woooooooooooo:ooooooooooooo.....T.^^
-^^TT.....brrrrr.F.F.....Woooooooooooo:ooooooooooooW.....T.^^
+^^TT....................Woooooooooooo:ooooooooooolW......T^^
+^^.T....................Woooooooooooo:sssssowoooooo...T..T^^
+^^........rrrrr.FFF.....Woooooooooooo:sssssoooooooo.....T.^^
+^^TT.....brrrrr.F.F.....Woooooooooooo:sshssoooooolW.....T.^^
 ^^T......krrdrr.FFF.....WooWooooooooo:oooooooooWooW.....T.^^
 ^^TT........:...........Woooooooooooo:ooooooooooooW.T.....^^
-^^T.....b...:..b........WoooooooooooL:LoooooooooooW......T^^
-^^T.....k..L:...........WWWWWWWWWWWWWgWWWWWWWWWWWWW.....T.^^
-^^T.........:......................T.:....................^^
+^^T.....b...:..b........Wooooooooooot:toooooooooooW......T^^
+^^T.....k..L:...........WWWWWWWWWWWWWDWWWWWWWWWWWWW.....T.^^
+^^T.........:........................:....................^^
 ^^..........:......L.................:.............f.....T^^
-............:........................:..............T....T^^
+............:......................l.:.l............T....T^^
 ::::::::::::::::::::::::::::::::::::::.....T............fT^^
 ........................................................T.^^
-^^......T.......f....f..................................T.^^
+^^..............f....f..................................T.^^
 ^^......................................................TT^^
-^^......T...............................................TT^^
+^g......T...............................................TT^^
 ^^.......................................T..............TT^^
 ^^TTTT..TTT.TT...T.Tf...TT.TTTTT..T.TT.T.TTTTTT.T...TTT.TT^^
 ^^TT.T.T...T...T..T.TT....TT....T..T.TTT.T.T......T.T.T.T.^^
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^.T^^.^^T^^^T.^^.^^^.^^^T^^.^^^.^^TT^^^.T^^^.^^T.^^T^^^^^
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

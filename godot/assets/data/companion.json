@@ -30,7 +30,9 @@
     ]
   },
   "mark": {
-    "mapId": "blackiron", "x": 49, "y": 31,
+    "mapId": "blackiron",
+    "x": 49,
+    "y": 31,
     "line": "A rail by the road, at elbow height. Carved on it: BRAM LEANED HERE. You lean a while. He has a point."
   },
   "says": [

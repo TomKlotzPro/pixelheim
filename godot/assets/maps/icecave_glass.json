@@ -3,10 +3,7 @@
   "width": 40,
   "height": 24,
   "style": "cave",
-  "spawn": {
-    "x": 4,
-    "y": 18
-  },
+  "spawn": {"x": 4, "y": 18},
   "portals": [],
   "tiles": [
     ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],

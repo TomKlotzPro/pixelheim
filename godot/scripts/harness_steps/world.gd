@@ -70,7 +70,7 @@ func step_picked() -> void:
 	# pack is as short as it was.
 	for cell: Vector2i in world.view.patches:
 		GameState.world.gathered_at[world.view.patches[cell]["id"]] = int(GameState.world.steps)
-	world.hud.look_again()
+	world.hud.next.look_again()
 
 
 func step_chest() -> void:

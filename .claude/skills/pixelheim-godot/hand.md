@@ -1,42 +1,55 @@
 # Our hand: how anything in the world is drawn
 
-Read before drawing, redrawing or adding a picture of the world (`godot/tools/hand/`, `assets/world/`). What each family of pictures is and how the game stands it is in `art.md`; this page is the hand itself. A player must believe one person drew it all.
+Read this before drawing, redrawing or adding a picture of the world. `art.md` says which script paints what, and how the game stands and lights it; this page is the hand itself. A player must believe one person drew it all.
 
-**The look to hold is `target/day.png` and `target/night.png`**: look at them at 3x before starting, and set your piece beside them after. For anything drawn large (a portrait, a plate, a loading picture) the reference is the paintings of `tools/plates/` and `tools/opening/`.
+**The look to hold is `target/day.png` and `target/night.png`**, in this folder: look at them at 3x before starting, and set your piece beside them after.
+
+For anything drawn large (a portrait, a plate, a loading picture) the reference is the paintings of `tools/plates/` and `tools/opening/`.
 
 ## The look
 
-- **One paintbox**: `tools/hand/kit.py`. A pixel is a matter and a tone, `C('thatch', 4)`, never a loose colour. A matter it lacks: a ramp of 5 or 6 tones at the end of `PAINTBOX`, lights warmer, shades cooler (blue or plum), its darkest near `4a3350` or `182c42`. Run it with a Python that has numpy and Pillow.
-- **Light from the upper left**, every form says so in big flat tones first. Texture lives only where two tones meet; the middles stay quiet. No lone pixel (`tidy`), no gradient, no checkerboard, no noise, never one stamp repeated.
-- **Outline** `2e2036`, one pixel, outside the shape, last (`outline()`); lines inside are the thing's own darker tone. A thing reads as a flat silhouette: at night one line of light describes it.
+- **One paintbox**, `PAINTBOX` in `tools/hand/kit.py`. A pixel is a matter and a tone, `C('thatch', 4)`, never a loose colour.
+- A matter it lacks is a new ramp of 5 or 6 tones at its end: lights warmer, shades cooler (blue or plum), the darkest near `4a3350` or `182c42`.
+- **Light from the upper left.** Every form says so first, in big flat tones. Texture lives only where two tones meet; the middles stay quiet.
+- No lone pixel (`tidy`), no gradient, no chequer, no noise, never one stamp repeated.
+- **Outline** `2e2036`, one pixel, outside the shape, last (`outline()`). Lines inside are the thing's own darker tone. A thing reads as a flat silhouette: at night one line of light describes it.
 - Pixels that matter (a face, a hand, a lock) are placed by hand, in string maps (`Cel.map`).
 - One idea to each thing. The village is warm, stubborn, a little crooked; a dragon burnt it and it was rebuilt.
 
-## Grown-up, and refined to the corners (Tom, 2026-12-26)
+## Grown-up, and refined to the corners
 
-- A building, a beast, a prop reads first as the real thing: its material, its weight, its wear, the light on it. The wink is found at the second look, never the first. No face on an object, no googly eyes, no grin on a foe that is to be feared.
+- A building, a beast, a prop reads first as the real thing: its material, its weight, its wear, the light on it. The wink is found at the second look, never the first.
+- No face on an object, no googly eyes, no grin on a foe that is to be feared.
 - Colours of stone, wood, cloth, hide, rust: no candy. A saturated colour is small and earned (a flame, a banner, a jewel).
+- A house's paint has seen ten winters: doors, shutters, boards and painted roofs take `madder`, `woad` or `wine`. `red` and `blue` are for a flag, a flower, a seal.
+- What is used shows it: wood split along its grain, rust at the rivets, one thing leaning or mended.
 - Shapes with bones: angles, breaks, sag, chipped edges; not balloons.
 - No ruled line where a thing meets the ground, no box round it, no pattern repeating side by side, nothing doubled or mirrored.
+- A house's last stones sit uneven and weeds lean on them (`masonry.rooted`), but never before its step.
 - A dark skin gets the same eyes, lips and teeth as every other: never a caricature.
 
 ## The scale, all to one
 
-- Tiles are 16 x 16; the screen shows 427 x 240 art pixels, each 3 x 3 on the screen. Seen from the front and a little above, no perspective.
-- A grown person is 24 to 26 px tall with the outline, 14 to 17 wide, the head a good third of it; a child 19 to 21. A doorway is at least 27 high and 17 wide, a window about 15 x 12, a street lamp 42, a fence 13, a barrel 17, a table 14, an oak 72.
-- Everything stands on whole cells: its picture's last row but one is its foot on the ground line; it blocks the cells of its base and may rise over the cells behind it (a hero who walks behind is shown through it).
+- Tiles are 16 x 16. The screen shows 427 x 240 art pixels, each 3 x 3 on a 1280 x 720 screen. Seen from the front and a little above, no perspective.
+- A grown person is 24 to 27 px tall with the outline, up to 30 for a giant or under a tall hat, the head a good third of it; a child 20 or 21.
+- A doorway is about 18 wide and 28 high, a window 16 x 13. A crate or a fence is 16 tall, a barrel 21, a signpost 37, a street lamp 41, an oak 71.
+- Everything stands on whole cells. The last row but one of its picture is its foot, on the ground line.
+- It blocks the cells of its base and may rise over the cells behind it: a hero who walks there is shown through it.
 
 ## What the game does itself: never paint it
 
-Shadows on the ground (thrown from your silhouette), pools of light, the rim (gold on the lamp's side, silver under the moon), night's blue, rain, wind (it bends the top of what sways, or a named box of it), smoke, sparks, water's reflections.
+- Shadows on the ground (worked out from the picture's foot and size), pools of light, night's blue, the rim (gold on the lamp's side, silver under the moon).
+- Rain, smoke, sparks, water's reflections, and the wind, which bends the top of what sways or a named box of it.
 
 ## What a picture must be
 
 - Alpha 0 or 255. One empty pixel all round, inside the canvas.
-- `x.png` its day; `x_lit.png`, the same size, only what shines by itself at night (panes, flames, a lantern's glass): `kit.save(cel, path)` writes both.
-- Drawn by a script in `tools/hand/`, its measures (foot, door, flame, chimney) in the json beside the pictures, so nobody types a coordinate twice. Many small things: one sheet and its json rather than a hundred files.
+- `x.png` is its day. `x_lit.png`, the same size, is only what shines by itself at night: panes, flames, a lantern's glass. `kit.save(cel, path)` writes both.
+- Many small things are one sheet, not a hundred files (`art.md`).
 - Never copied, cut, traced or recoloured from a bought pack.
 
 ## How to work
 
-Look after every step: at 1x, at 3x among its neighbours, at 6x on a crop. Ask what is the weakest thing there now, redo that, come back to the whole. Then in the game, day and night (`tools/shot.sh --map M --at x,y [night] --shot X.png`): the real picture is the only judge. What moves is looked at moving.
+1. Look after every step: at 1x, at 3x among its neighbours, at 6x on a corner of it (`python3 look.py day.png x y w h 6` writes `look.png` where you stand: never commit it).
+2. Ask what is the weakest thing there now, redo that, and come back to the whole.
+3. Then in the game, day and night: `godot/tools/shot.sh --map M --at x,y [night] --shot X.png`. The real picture is the only judge. What moves is looked at moving.

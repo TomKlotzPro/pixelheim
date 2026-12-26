@@ -1,0 +1,13 @@
+# The report line's fields that night.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+night | the Night of Ash's step
+beam | on the Night of Ash: whether Bram lies pinned under his burning beam or it is gone and he stands: pinned, gone (PIX-515)
+bells | the Night of Bells' beat while it runs (lanterns, embers, hold, dawn), done once Fafnyr is freed (PIX-253 step 9)
+burning | on the Night of Bells' embers: the roofs still burning (PIX-253 step 9)
+dawn | at the Night of Ash's dawn: its phase (fires, gather, talk, card), then told (the telling's plate up), said (someone's bubble) or quiet, keys once the footer offers "next", dock while the dock still shows, and the flames still drawn while any is: fires quiet flames 189, then talk told keys (PIX-509)
+fires | on a night with houses burning: how many, and what draws their fires: flames standing on what burns, smoke, sparks (none with Reduce motion) and coals (PIX-327)
+hall | the town hall as the Night of Ash leaves it: on the town and from the Reach its house scorched or whole and what shines of it (scorched panes 0 that night, whole panes 6 any night after), in the hall its council table bare or laid (PIX-516)
+hour | at the Night of Ash's dawn: the HUD's clock as it reads, its dial a sun or a moon: 04:48 sun (PIX-346)
+jobs | on the Night of Bells: the townsfolk's jobs that have acted, by kind: arrows,bell,cheese (PIX-253 step 9)
+lit | on the Night of Bells: the lanterns on the square lit (PIX-253 step 9)
+nightline | on the Night of Ash, in the village: the Next line, shown or faded, then fight while one is on: shown fight (PIX-507: it faded in the fights whose key it names)

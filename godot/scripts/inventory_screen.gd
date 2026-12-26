@@ -653,7 +653,7 @@ func _primary() -> void:
 		var gate := _town_gate()
 		if not gate.is_empty() and world != null:
 			close()
-			world.travel_to(gate)
+			world.departure.travel_to(gate)
 			world.messages.flash(Text.t("You travel to %s.") % gate["name"])
 		return
 	if row["kind"] == "recipe":
@@ -679,9 +679,9 @@ func _primary() -> void:
 		# In a fight a drink that mends takes its moment out there, on the
 		# heal key's cooldown (PIX-694): opening the pack is no quicker.
 		if world != null and world.foes.in_fight() and Upkeep.is_mending(Catalog.item(item_id)) and GameState.hero.hp < int(GameState.hero.stats["maxHp"]):
-			if world.player.may_drink():
+			if world.player.health.may_drink():
 				close()
-				world.player.press_drink(item_id)
+				world.player.health.press_drink(item_id)
 			else:
 				_tell("You've only just had one.")
 			return
@@ -769,12 +769,3 @@ static func keeps(row: Dictionary, pack: InventoryState, progression: Progressio
 	if Catalog.item(item_id).get("quest", false) or Prologue.keeps(progression.prologue, item_id):
 		return "You'd better hold on to that."
 	return ""
-
-
-## The card's thing flies to its place on the hero, whose postmark strikes.
-func _put_on(piece: Dictionary) -> void:
-	for slot: String in GameState.pack.equipped:
-		if GameState.pack.equipped[slot] == piece["uid"]:
-			var at: Array = marks["places"][slot]
-			var from: Array = marks["card"]["icon"]
-			fly(icon_of(piece["itemId"]), Vector2(from[0], from[1]), Vector2(at[0], at[1]))

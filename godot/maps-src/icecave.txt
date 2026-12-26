@@ -11,7 +11,6 @@
 # slides from either way in, off its columns and its rocks (r).
 id icecave
 style cave
-tint 0.8 0.92 1.12
 spawn 4 25
 portal 3 26 map observatory 13 7
 key X wall -

@@ -38,11 +38,11 @@ func every_second(world: World) -> void:
 ## What the barker's cry keeps clear of (MarketDay.cry_spot): every other
 ## villager about and their mark, the hero (MarketDay.hero_clear), E's
 ## plate while it shows (PIX-680 review: over his head the cry hid it,
-## Interaction._show_at, for its whole life by the hero talking to him),
+## Prompt._show_at, for its whole life by the hero talking to him),
 ## and the square's fountain (PIX-639: over it the cry could hardly be read).
 static func keep_clear(world: World, barker: Npc) -> Array[Rect2]:
 	var out: Array[Rect2] = [MarketDay.hero_clear(world.player.global_position)]
-	var plate := world.interaction.prompt_label
+	var plate := world.interaction.prompt.prompt_label
 	if plate.visible:
 		# A pixel round it for its bob, as _show_at keeps it clear.
 		out.append(Rect2(plate.position, plate.size).grow(1.0))
@@ -64,7 +64,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 
 ## E facing a stall's counter opens its keeper's shop, as E on the keeper
-## does (Interaction's stall: the shop as if in its building, until the
+## does (Talks' stall: the shop as if in its building, until the
 ## screen closes).
 func interact(world: World, cell: Vector2i) -> bool:
 	var shop := _shop_on(world, cell)

@@ -50,7 +50,7 @@ func every_second(_world: World) -> void:
 
 ## The pixels what E meets facing `cell` is drawn in, for the prompt to
 ## stand over, or null when it's none of this feature's
-## (Interaction._prompt_target, after the core's own).
+## (Prompt._prompt_target, after the core's own).
 func prompt_at(_world: World, _cell: Vector2i) -> Variant:
 	return null
 
@@ -62,7 +62,7 @@ func interact(_world: World, _cell: Vector2i) -> bool:
 	return false
 
 
-## The hero's blow, shot or spell going off (player.gd's _strikes):
+## The hero's blow, shot or spell going off (PlayerSwing.strikes):
 ## `finds.call(at, radius)` says whether it reaches what stands there, as it
 ## would a foe.
 func struck(_world: World, _finds: Callable) -> void:

@@ -1,0 +1,109 @@
+id overworld
+spawn 48 38
+portal 48 6 map mountain_road 17 29 barred
+portal 48 42 map town 40 3
+portal 47 42 map town 40 3
+portal 49 42 map town 40 3
+portal 0 32 map mirefen 56 5
+portal 0 33 map mirefen 56 5
+portal 0 31 map mirefen 56 5
+portal 95 33 map deepwood 2 5
+portal 95 32 map deepwood 2 5
+portal 95 34 map deepwood 2 5
+portal 16 63 map saltmere 16 2
+portal 15 63 map saltmere 16 2
+portal 17 63 map saltmere 16 2
+portal 0 20 map blackiron 53 30
+portal 0 19 map blackiron 53 30
+portal 0 21 map blackiron 53 30
+portal 95 15 map greyhold 2 30
+portal 95 14 map greyhold 2 30
+portal 95 16 map greyhold 2 30
+portal 68 0 map frostgate 28 45
+portal 67 0 map frostgate 28 45
+portal 69 0 map frostgate 28 45
+key ^ mountain -
+key . grass -
+key : path -
+key D door -
+key m mountain ash
+key a ash ash
+key p path ash
+key g grass ash
+key s ash -
+key ~ water -
+key H bridge -
+key r grass marsh
+key h marsh marsh
+key t path marsh
+key G grass forest
+key T forest forest
+key L lamp -
+key # wall -
+key o roof -
+key f forest -
+map
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^D^^^^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^:^^^^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmaaaaaaaaaaaappaaaaaaaaaaaammmmmgpgmmmmmmmmmmmmmmmmmmmmmmmm^^
+^^mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmaaaaaaaaaaaappaaaaaaaaaaaammmmmgpgmmmmmmmmmmmmmmmmmmmmmmmm^^
+^^mmmmmmmmmmmmmmmmmmmmmmmaaaaaaaaaaaaaaaaaaaaaaapppppppppppppppppppppaaammmmmmmmmmmmmmmmmmmmmm^^
+^^mmmmmmmmmmmmmmmmmmmmmmppppppppppppppppppppppppppaaaaaaaaaaaaaaaaaaaaaammmmmmmmmmmmmmmmmmmmmm^^
+^^mmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.....^^
+^^mmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa...^^
+^^mmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..
+^^maaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaapppppppppppppppppppppppppppppppppppppppppppppp::
+^^aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaa..
+^^maaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa...^^
+^^aaaaaaaaaaaaaaaammmmaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.....^^
+ssaaaaaaaaaaaaaaaammmmaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa....a..^^
+::ppppppppppppppppppppppppppppppppppppppppppppppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa....a....^
+ssaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.......^^
+^^aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa...a.^^
+^^maaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa....^
+^^mmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaa...^
+^^maaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa....^^
+^^aaaaaaaaaaaammmmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaammmmaaaaaa.......^
+^^maaaaaaaaaaammmmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaappaaaaaaaaaaaaaaaaaaaaaaaaaaaammmmaaaaaa......^^
+^^^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+^^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+..^^^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+^^rrhhhrrrrrrrrrtrrrrrrrrrrrrrrrrr.............:::............GGGGGGTTTTTTTTGGGGGGGGGGGGGGGGGG..
+^^rhhhhhrhhhrrrrtrrrrrrrrrrrrrrrrr.............:::............GGGGGGTTTTTTTTGGGGGGGGGGGGGGGGGG^^
+^.rhhhhhhhhhhrrrtrrrrrrrrrrrrrrrrr.............:::............GGGGTTTTTTTTTTTTGGGGGGGGGGGGGGGG^^
+^^rrhhhhhhhhhrrrtrrrrrrrrrrrrrrrrr.............:::............GGGGTTTTTTTTTTTTGGGGGGGGGGGGGGGG^^
+^^rrrhhrhhhhhrrrtrrrrrrrrrrrrrrrrr.............:::............GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^.rrrrrrrhhhrrrrtrrrrrrrrrrrrrrrrr...........L.:::.L..........GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr.............:::............GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr.............:::............GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..###########DDD############GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^.rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..############o#############GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^.rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^.rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^.rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##oooooooooooooooooooooo##GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##########################GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^.rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr..##########################GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^.rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr............................GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrhhrrrrrrtrrrrrrrrrrrrrrrrr............................GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^^rrrrhhhhrrrrrrtrrrrrrrrrrrrrrrrr..............ffffffffff....GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.^
+^.rrrrrhhhhrrrrrtrrrrrrrrrrrrrrrrr..............ffffffffff....GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrhhrrrrrrtrrrrrrrrrrrrrrrrr............................GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^rrrrrrrrrrrrrrtrrrrrrrrrrrrrrrrr............................GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG^^
+^^^^.^^^.^^.^^^.:.^^^..^^^..^^.^^..^^^.^^.^^^..^^..^^^.^^^.^^..^^..^^.^^^..^^.^^^..^^..^^^..^^^^
+^^^^^^^^^^^^^^^.:.^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

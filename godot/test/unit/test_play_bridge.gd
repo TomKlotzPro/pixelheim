@@ -147,13 +147,6 @@ func test_the_chosen_ones_words() -> void:
 	assert_eq(_chosen(root), [], "nothing chosen")
 	rows[1].add_theme_stylebox_override("panel", UiStyle.box(UiStyle.CARD, UiStyle.LAMP))
 	assert_eq(_chosen(root), [PackedStringArray(["Sound", "Off"])])
-	var tab := Button.new()
-	tab.text = "All"
-	root.add_child(tab)
-	root.move_child(tab, 0)
-	UiStyle.tab_button(tab, true)
-	assert_eq(_chosen(root), [PackedStringArray(["All"]), PackedStringArray(["Sound", "Off"])], "the lit tab, then the chosen row")
-	UiStyle.tab_button(tab, false)
 	rows[0].add_theme_stylebox_override("panel", UiStyle.box(UiStyle.CARD, UiStyle.RIM))
 	var plank := Button.new()
 	plank.text = "Saves"
@@ -180,8 +173,7 @@ class FakeFighter extends Node2D:
 	var dying := false
 	var state := EnemyState.CHASE
 	var guarding := false
-	var aim_left := -1.0
-	var tell_left := -1.0
+	var attack := {"aim_left": -1.0, "tell_left": -1.0}
 	var trick: FakeBrain
 	var brain: FakeBrain
 
@@ -197,7 +189,7 @@ func _enter() -> FakeWorld:
 	world.hud = autofree(Hud.new())
 	world.hud.root = CanvasLayer.new()
 	world.add_child(world.hud.root)
-	world.hud.objective_label = autofree(Label.new())
+	world.hud.next.objective_label = autofree(Label.new())
 	get_tree().root.add_child(world)
 	get_tree().current_scene = world
 	return world
@@ -213,9 +205,9 @@ func _leave(world: FakeWorld) -> void:
 func test_a_foes_mode_names_its_wind_up() -> void:
 	var foe: FakeFighter = autofree(FakeFighter.new())
 	assert_eq(Bridge.mode_of(foe), "chase")
-	foe.tell_left = 0.2
+	foe.attack.tell_left = 0.2
 	assert_eq(Bridge.mode_of(foe), "bite", "a bite told")
-	foe.aim_left = 0.4
+	foe.attack.aim_left = 0.4
 	assert_eq(Bridge.mode_of(foe), "aim", "a shooter's glow")
 	foe.guarding = true
 	assert_eq(Bridge.mode_of(foe), "guard", "an undead elite's guard")
@@ -238,8 +230,8 @@ func test_a_foes_mode_names_its_wind_up() -> void:
 	foe.trick.state = ""
 	foe.brain = null
 	foe.guarding = false
-	foe.aim_left = -1.0
-	foe.tell_left = -1.0
+	foe.attack.aim_left = -1.0
+	foe.attack.tell_left = -1.0
 	for named: String in ["chase", "cast"]:
 		foe.state = EnemyState.named(named)
 		assert_eq(Bridge.mode_of(foe), named, "a plain " + named)
@@ -374,7 +366,7 @@ func test_the_folk_and_doors_near_are_listed() -> void:
 	var world := FakeWorld.new()
 	world.hud = autofree(Hud.new())
 	world.hud.root = autofree(CanvasLayer.new())
-	world.hud.objective_label = autofree(Label.new())
+	world.hud.next.objective_label = autofree(Label.new())
 	world.map.portals = {Vector2i(12, 10): {"mapId": "inn"}, Vector2i(40, 10): {"mapId": "far"}}
 	for one: Array in [["Maren", Vector2i(9, 10), false], ["Hessa", Vector2i(10, 30), false], ["Ana", Vector2i(11, 11), true]]:
 		var villager := FakeVillager.new()

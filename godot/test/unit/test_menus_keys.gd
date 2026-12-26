@@ -196,7 +196,7 @@ func test_large_reading_text_grows_every_reading_text() -> void:
 	pack.close()
 	GameState.progression.quests.merge({"slime_trouble": {"progress": 2, "done": false}})
 	var journal := _open(JournalScreen.new()) as JournalScreen
-	assert_eq(journal.detail.get_theme_font_size("font_size"), UiStyle.BIG, "the journal's quest text")
+	assert_eq(journal.quests.detail.get_theme_font_size("font_size"), UiStyle.BIG, "the journal's quest text")
 	journal.close()
 	var skills := _open(SkillsScreen.new()) as SkillsScreen
 	assert_eq(skills.details.get_theme_font_size("font_size"), UiStyle.BIG, "the words of the skill chosen")
@@ -231,13 +231,13 @@ func test_the_counters_footer_is_the_questions_while_it_asks_how_many() -> void:
 	var before := _says(counter.footer)
 	assert_has(before, "sell a stack", "Z on a stack")
 	assert_has(before, "tabs")
-	counter._ask(10)
+	counter.selling.ask(10)
 	var asking := _says(counter.footer)
 	for word: String in ["how many", "all", "sell", "keep"]:
 		assert_has(asking, word)
 	for word: String in ["tabs", "choose", "sell a stack", "close"]:
 		assert_does_not_have(asking, word, "nothing the question doesn't take")
-	counter._cancel()
+	counter.selling.cancel()
 	assert_has(_says(counter.footer), "close", "put down, the counter's keys again")
 	counter.switch(0)
 	assert_does_not_have(_says(counter.footer), "sell a stack", "no Z where nothing sells")
@@ -254,7 +254,7 @@ func test_after_a_sale_e_buys_the_row_left_chosen() -> void:
 	var chosen: Dictionary = counter.rows[3]
 	counter.switch(1)
 	counter._select(counter.rows.find_custom(func(row: Dictionary) -> bool: return row.get("stack", "") == "forest_herb"))
-	counter._ask(3)
+	counter.selling.ask(3)
 	counter._command(_action("interact")).call()
 	assert_eq(GameState.trade.sold_here.size(), 1, "three herbs sold, on the shelf")
 	counter.switch(0)
@@ -282,7 +282,7 @@ func test_the_chosen_thing_is_kept_across_tabs_and_a_changed_list() -> void:
 	assert_eq(counter.rows[0]["key"], "junk", "four herbs past what crafting keeps")
 	var at: int = herbs.call()
 	counter._select(at)
-	counter._ask(4)
+	counter.selling.ask(4)
 	counter._act()
 	assert_ne(counter.rows[0]["key"], "junk", "the lot's row gone")
 	assert_eq(herbs.call(), at - 1, "the herbs a row up")
@@ -295,7 +295,7 @@ func test_the_chosen_thing_is_kept_across_tabs_and_a_changed_list() -> void:
 	counter.switch(0)
 	assert_eq(counter.rows[counter.selected]["key"], ware, "and Buy its own")
 	counter.switch(1)
-	counter._ask(6)
+	counter.selling.ask(6)
 	counter._act()
 	assert_eq(herbs.call(), -1, "the last herbs sold")
 	assert_eq(counter.selected, mini(at - 1, counter.rows.size() - 1), "the place, once the thing is gone")
@@ -860,12 +860,12 @@ func test_a_counters_shelves_turn_and_forget_the_thing_left() -> void:
 	counter.status.text = "Still missing: 1 × Marsh Reed."
 	counter._command(_action(&"move_up")).call()
 	var goods := int(counter.marks["shelves"]["goods"])
-	assert_eq(counter.shelf, (counter.rows.size() - 1) / goods, "up from the first board is the last page")
+	assert_eq(counter.shelves.shelf, (counter.rows.size() - 1) / goods, "up from the first board is the last page")
 	assert_eq(counter.selected, ShopScreen.toward(0, Vector2i.UP, counter.rows.size(), goods, 4), "its last board")
 	assert_eq(counter.status.text, "", "what was said of the thing left is gone")
 	counter._command(_action(&"move_down")).call()
 	assert_eq(counter.selected, 0, "and down from the last the first")
-	assert_eq(counter.shelf, 0)
+	assert_eq(counter.shelves.shelf, 0)
 	# Four of ten herbs are junk, in plain words.
 	counter.switch(1)
 	var herbs: Dictionary = counter.rows[counter.rows.find_custom(func(row: Dictionary) -> bool: return row.get("stack", "") == "forest_herb")]
@@ -947,7 +947,7 @@ func test_a_rebinds_word_goes_when_the_choice_moves() -> void:
 ## only quest's), no choosing among one row, no turning an empty page.
 func test_the_journals_footer_names_only_live_keys() -> void:
 	var journal := _open(JournalScreen.new()) as JournalScreen
-	assert_eq(journal.rows.size(), 1, "a new hero's one thread")
+	assert_eq(journal.quests.rows.size(), 1, "a new hero's one thread")
 	var says := _says(journal.footer)
 	assert_does_not_have(says, "follow")
 	assert_does_not_have(says, "choose")
@@ -958,10 +958,10 @@ func test_the_journals_footer_names_only_live_keys() -> void:
 	GameState.progression.quests.merge({"slime_trouble": {"progress": 0, "done": false}, "cheese_run": {"progress": 0, "done": false}})
 	journal = _open(JournalScreen.new()) as JournalScreen
 	assert_has(_says(journal.footer), "choose", "three threads")
-	var other := journal.rows.find_custom(func(row: Dictionary) -> bool: return row["follows"] and row["id"] != journal.followed)
-	journal._choose(other)
+	var other := journal.quests.rows.find_custom(func(row: Dictionary) -> bool: return row["follows"] and row["id"] != journal.quests.followed)
+	journal.choose(other)
 	assert_has(_says(journal.footer), "follow", "on a thread not followed")
-	journal._follow(other)
+	journal.quests.follow(other)
 	assert_does_not_have(_says(journal.footer), "follow", "once followed")
 
 

@@ -15,7 +15,7 @@ extends Node
 ##    shoot from the walls, Bram rolls cheese down Upper Street, Loras plays
 ##    the marching song, Iva heals the hero whole at her tent, and Sela and
 ##    Wenna keep the inn as a shelter. At dawn, or worn down to the share he
-##    yields at, he stands down (enemy.stand_down, Foes.stood_down).
+##    yields at, he stands down (EnemyWounds.stand_down, Foes.stood_down).
 ## Then the dawn and the collar play over the square (Cutscene, story.json)
 ## and the day begins with Fafnyr's scale in the fountain. A hero who falls
 ## tonight wakes in the inn's doorway and the beat begins again. Every way
@@ -122,13 +122,13 @@ func set_out() -> void:
 	PunyArt.frames(look)
 	FigureArt.lit(look)
 	if beat() >= Bells.EMBERS:
-		world.view.lamps_out()
+		LightsLayer.lamps_out(world.view)
 	_fires.clear()
 	if beat() == Bells.EMBERS:
 		var roofs := Bells.roofs()
 		for i in roofs.size():
 			if i not in doused:
-				_fires[i] = world.view.burn(roofs[i])
+				_fires[i] = CampsLayer.burn(world.view, roofs[i])
 		_spawn_embers()
 	elif beat() == Bells.HOLD:
 		_land()
@@ -175,7 +175,7 @@ func _lantern(faced: Vector2i) -> bool:
 		world.messages.flash("%s (%d/%d)" % [Bells.data()["lanterns"]["lit"], lit.size(), Bells.lanterns().size()])
 		return true
 	# The fifth: every other lamp goes out, and the embers come.
-	world.view.lamps_out()
+	LightsLayer.lamps_out(world.view)
 	world.messages.flash(Bells.dark_line(GameState.settlement.settlers, GameState.town_tier()))
 	GameState.questing.bells_on()
 	_embers_come()
@@ -195,7 +195,7 @@ func _embers_come() -> void:
 	embers_left = Bells.ember_cells().size()
 	var roofs := Bells.roofs()
 	for i in roofs.size():
-		_fires[i] = world.view.burn(roofs[i])
+		_fires[i] = CampsLayer.burn(world.view, roofs[i])
 	_spawn_embers()
 	world.camera_rig.shake(4.0, 0.5)
 	world.messages.log_lines([String(Bells.embers()["come"])])
@@ -229,7 +229,7 @@ func ember_fell(_enemy: Node) -> void:
 
 
 ## The well's water (`roof` -1), or burning roof `roof` doused with it:
-## E on the water beside the hero (Interaction._water_beside, PIX-464).
+## E on the water beside the hero (Interaction.water_beside, PIX-464).
 func water(roof: int) -> void:
 	var fires: Dictionary = Bells.data()["fires"]
 	if roof < 0:
@@ -247,7 +247,7 @@ func _douse(roof: int) -> void:
 	doused.append(roof)
 	GameState.mark_dirty()
 	if _fires.has(roof):
-		world.view.douse(int(_fires[roof]))
+		CampsLayer.douse(world.view, int(_fires[roof]))
 	Sound.play("douse")
 	var fires: Dictionary = Bells.data()["fires"]
 	var all := Bells.roofs().size()
@@ -296,7 +296,7 @@ func _land() -> void:
 	world.camera_rig.shake(7.0, 0.9)
 	enemy.notice()
 	# Once he is on the bar: the card stands clear of him.
-	world.hud.title_card(String(spec["card"]), String(spec["cardLine"]))
+	world.hud.cards.title_card(String(spec["card"]), String(spec["cardLine"]))
 	hold_left = Bells.dawn_seconds()
 	night_steps = GameState.world.steps
 	_clocks.clear()
@@ -361,7 +361,7 @@ func _physics_process(delta: float) -> void:
 			"shelter":
 				_bowl(entry)
 	if hold_left <= 0.0:
-		dragon.stand_down()
+		dragon.wounds.stand_down()
 
 
 func _process(_delta: float) -> void:
@@ -629,7 +629,7 @@ func interact(faced: Vector2i) -> bool:
 
 
 ## Whether `faced` is a lantern E lights tonight (or says is lit already):
-## what E takes first and wears its cap (Interaction.takes, PIX-692).
+## what E takes first and wears its cap (Things.takes, PIX-692).
 func lights(faced: Vector2i) -> bool:
 	return running() and world.map.id == "town" and beat() == Bells.LANTERNS and faced in Bells.lanterns()
 
@@ -642,7 +642,7 @@ func is_lit(cell: Vector2i) -> bool:
 func _pitch_tent() -> void:
 	var tent := Bells.job("heal", GameState.settlement.settlers, GameState.town_tier())
 	if not tent.is_empty() and tent.has("tent"):
-		world.view.pitch_tent(Bells.cell(tent["tent"]))
+		CampsLayer.pitch_tent(world.view, Bells.cell(tent["tent"]))
 
 
 ## The Next line tonight.
@@ -669,7 +669,7 @@ class Shot:
 		var aim: Vector2 = target.global_position + Vector2(0, -10)
 		var to := aim - position
 		if to.length() < 8.0:
-			target.chip(damage, Color(0.85, 0.9, 1.0), "hit_arrow")
+			target.wounds.chip(damage, Color(0.85, 0.9, 1.0), "hit_arrow")
 			queue_free()
 			return
 		rotation = to.angle()
@@ -703,7 +703,7 @@ class Wheel:
 			return
 		var to: Vector2 = target.global_position - position
 		if to.length() < 10.0:
-			target.chip(damage, Color(1.0, 0.86, 0.4))
+			target.wounds.chip(damage, Color(1.0, 0.86, 0.4))
 			Sound.play("cheese_thud")
 			queue_free()
 			return

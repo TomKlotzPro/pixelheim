@@ -1,5 +1,5 @@
 # The first page of the courier's book (scripts/first_page.gd): hero creation
-# and the saves, a line each as in flows.txt, which has their older ones.
+# and the saves, a line each as in flows.txt; their other ones are title.txt's and saves.txt's.
 # In Large reading text, and in the pseudo-language's longer words: the
 # longest class with its last skill read, the question before a delete, and
 # the saves the game can't read.

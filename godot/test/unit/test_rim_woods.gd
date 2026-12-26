@@ -35,7 +35,7 @@ func test_every_rim_tree_stands_in_its_row_in_the_order_stood() -> void:
 	for id: String in ["frostgate", "deepwood", "overworld", "mountain_road"]:
 		var view := _draw(id)
 		assert_not_null(view.rim_rows, "%s: its rims' woods" % id)
-		var stood := view.stood()
+		var stood := WoodsLayer.stood(view)
 		var rims := stood.filter(func(node: Node) -> bool: return node.has_meta("rim"))
 		assert_gt(rims.size(), 150, "%s: its rims' trees (%d)" % [id, rims.size()])
 		assert_true(view.actors.get_children().all(func(node: Node) -> bool: return not node.has_meta("rim")), "%s: none among the actors on its own" % id)

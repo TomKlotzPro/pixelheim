@@ -58,12 +58,7 @@ jobs:
           godot --headless --path godot --import
           # The unit tests gate the deploy (GUT exits 0 on a script that fails
           # to parse, so that fails it too).
-          godot --headless --path godot -s res://addons/gut/gut_cmdln.gd 2>&1 | tee gut.log
-          status=${PIPESTATUS[0]}
-          if [ "$status" -ne 0 ] || grep -qE "Parse Error|Failed to load script" gut.log; then
-            echo "::error::unit tests failed"
-            exit 1
-          fi
+          bash godot/tools/gut.sh
           mkdir -p godot/export/web
           godot --headless --path godot --export-release Web export/web/index.html
           # The packs' audio in packs of its own beside the page (PIX-518):

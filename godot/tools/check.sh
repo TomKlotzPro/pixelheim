@@ -15,18 +15,19 @@
 #
 # quick looks at the branch's diff against origin/main: its commits since the
 # two parted, what isn't committed yet and new files. It runs
-# - the release, catalogue, changed lines (said.py) and README layout checks (python, seconds; the
+# - the release, catalogue, and changed lines (said.py) checks (python, seconds; the
 #   tools' own tests too when godot/tools/*.py, the export presets or a
 #   workflow in .claude/workflows/ changed);
 # - the import, only when the diff touches art, sound, fonts, scripts,
 #   shaders, scenes or tests (the data's JSON is read as it is), or a pull
-#   or a rebase changed some since check.sh last imported;
+#   or a rebase changed some since check.sh last imported; and with it
+#   lost_names.py, the names asked of a class that doesn't have them;
 # - GUT headless, failed on a Parse Error too (GUT exits 0 when a test file
 #   doesn't parse, and skips it);
 # - beside GUT, the town booted headless by day and at night, with every map
 #   the diff touches (GUT never loads world.gd nor its world_*.gd pieces, so
 #   a script that breaks only there fails here), then the flows tagged with
-#   the areas the diff touches: each flow's tags end its line in flows.txt,
+#   the areas the diff touches: each flow's tags end its line in flows.d/,
 #   a script's "## areas:" line under its class_name/extends says which areas
 #   it touches, and tools/areas.txt says it for every other file (PIX-353). A
 #   changed map also runs the flows that name it, a changed scripts/<x>.gd
@@ -38,14 +39,14 @@
 # It warns when the main checkout's skill (.claude/skills/pixelheim-godot/
 # SKILL.md, the one agents load) isn't origin/main's (PIX-349).
 # The windowed motion flows never run here: quick says when the diff calls
-# for them (player.gd, gait.gd, juice.gd, puny_art.gd, world_camera.gd,
-# world_neighbours.gd), and CI's windowed jobs walk them in a window on
-# every pull request (PIX-275, stepped since PIX-276: the same walk every
-# time; line-motion walks over a line between two maps, PIX-269);
-# flows.sh motion line-motion watches them here.
+# for them (player.gd, player_moves.gd, player_drawing.gd, gait.gd, juice.gd,
+# puny_art.gd, world_camera.gd, world_neighbours.gd), and CI's windowed jobs
+# walk them in a window on every pull request (PIX-275, stepped since
+# PIX-276: the same walk every time; line-motion walks over a line between
+# two maps, PIX-269).
 #
 # full runs what CI runs: the release script's tests and its check, the
-# catalogue and layout checks, the import, the web export, then GUT beside
+# catalogue check, the import, the web export, then GUT beside
 # every map booted and every flow.
 #
 # Everything runs headless with the audio off (--audio-driver Dummy): no
@@ -58,7 +59,7 @@ cd "$(dirname "$0")/.."
 # between two maps, PIX-269): quick never runs them, and asks for them
 # after a change to these.
 WINDOWED=" motion line-motion "
-MOTION=" scripts/player.gd scripts/gait.gd scripts/juice.gd scripts/puny_art.gd scripts/world_camera.gd scripts/world_neighbours.gd "
+MOTION=" scripts/player.gd scripts/player_moves.gd scripts/player_drawing.gd scripts/gait.gd scripts/juice.gd scripts/puny_art.gd scripts/world_camera.gd scripts/world_neighbours.gd "
 
 mode=${1:-}
 [[ $# -gt 0 ]] && shift
@@ -131,21 +132,14 @@ step() {
 # diff against main doesn't show, and they need importing too.
 stamp=.godot/check-imported
 import_now() {
-	step import "." "${GODOT[@]}" --import && touch "$stamp"
+	step import "." "${GODOT[@]}" --import && touch "$stamp" && step names "is there" python3 tools/lost_names.py
 }
 
-# GUT, failed on a script that didn't parse or load as well as on a test
-# (GUT skips a test file that doesn't load and still exits 0); the line it
-# prints is its totals.
+# The unit tests, side by side; the line it prints is their totals.
 gut() {
-	"${GODOT[@]}" -s res://addons/gut/gut_cmdln.gd >"$out/gut.txt" 2>&1
-	local status=$? broken
-	broken=$(grep -m1 -E "Parse Error|Failed to load script" "$out/gut.txt")
-	if [[ -n $broken ]]; then
-		echo "a script didn't load: $broken"
-		return 1
-	fi
-	plain "$out/gut.txt" | grep -E "^(Tests|Passing Tests|Failing Tests) " | tr -s ' ' | paste -sd ',' - | sed 's/,/, /g'
+	J=$((cores > 8 ? 4 : 2)) bash tools/gut.sh >"$out/gut.txt" 2>&1
+	local status=$?
+	tail -1 "$out/gut.txt"
 	return $status
 }
 
@@ -192,12 +186,7 @@ run_suite() {
 	local status=$?
 	say "$([[ $status == 0 ]] && echo ok || echo FAIL)" gut "$(since "$start")" "$(cat "$out/gut.line")"
 	if [[ $status != 0 ]]; then
-		# GUT's summary names each failed test and why, between its title and
-		# its totals.
-		{
-			plain "$out/gut.txt" | grep -m3 -E "Parse Error|Failed to load script"
-			plain "$out/gut.txt" | awk '/^= Run Summary/ { on = 1; next } /^Totals/ { on = 0 } on && !/^=+$/'
-		} | head -25 | sed 's/^/      /'
+		head -25 "$out/gut.txt" | sed 's/^/      /'
 	fi
 	wait "$lane"
 	ran boot
@@ -215,7 +204,6 @@ if [[ $mode == full ]]; then
 	step pytests "^Ran " python3 -m unittest discover -s tools -p 'test_*.py'
 	step release "release check" python3 tools/release.py --check
 	step i18n "current" python3 tools/i18n.py --check
-	step layout "current" python3 tools/layout.py --check
 	import_now
 	# The export after the import and before the rest: it rewrites Godot's
 	# class and uid caches, which every run beside it would read.
@@ -232,7 +220,7 @@ if [[ $mode == full ]]; then
 	fi
 	echo "GUT beside every map booted, then every flow ($jobs at a time)..."
 	run_suite all all
-	echo "check.sh full: $([[ $failed == 1 ]] && echo FAILED || echo "all ok") in $(since "$started")s; the windowed walk is CI's windowed jobs (or godot/tools/flows.sh motion line-motion)"
+	echo "check.sh full: $([[ $failed == 1 ]] && echo FAILED || echo "all ok") in $(since "$started")s; the windowed walk is CI's windowed jobs"
 	exit $failed
 fi
 
@@ -457,10 +445,10 @@ else
 	echo "flows:   $(wc -w <<<"$flows" | tr -d ' ') of $total: ${flows:-none}"
 fi
 if [[ -n $untagged ]]; then
-	echo "note:    no tag the areas name on ${untagged% }, so they run every time (tag them in flows.txt)"
+	echo "note:    no tag the areas name on ${untagged% }, so they run every time (tag them in tools/flows.d/)"
 fi
 if [[ -n $motion ]]; then
-	echo "motion:  the diff touches ${motion% }: CI's windowed jobs walk it in a window on the PR (or watch it here: godot/tools/flows.sh motion line-motion)"
+	echo "motion:  the diff touches ${motion% }: CI's windowed jobs walk it in a window on the PR"
 fi
 # Agents load the skill from the main checkout (the first worktree), not from
 # their own: a checkout left behind main teaches them removed rules (PIX-349).
@@ -478,11 +466,10 @@ fi
 step release "release check" python3 tools/release.py --check
 step i18n "current" python3 tools/i18n.py --check
 step said "still expected" python3 tools/said.py "$base"
-step layout "current" python3 tools/layout.py --check
 if [[ -n $import ]]; then
 	import_now
 fi
 run_suite "$boot_picked" "$flows"
 echo "check.sh quick: $([[ $failed == 1 ]] && echo FAILED || echo "all ok") in $(since "$started")s; CI runs the rest"
-[[ -n $motion ]] && echo "the windowed walk: CI's windowed jobs, on the PR (or godot/tools/flows.sh motion line-motion)"
+[[ -n $motion ]] && echo "the windowed walk: CI's windowed jobs, on the PR"
 exit $failed

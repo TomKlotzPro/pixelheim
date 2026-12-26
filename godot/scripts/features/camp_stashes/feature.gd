@@ -30,7 +30,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	var stash := CampStashes.shut_at(world.view, cell)
 	if stash.is_empty():
 		return false
-	world.interaction.open_chest(stash)
+	world.interaction.things.open_chest(stash)
 	return true
 
 

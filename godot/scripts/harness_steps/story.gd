@@ -32,7 +32,7 @@ func step_story() -> void:
 ## came home, moved on to beat N.
 func step_bells() -> void:
 	# Nothing bites the throwaway hero tonight unless `hurt` says so.
-	world.player.invulnerable = not flags.has("hurt")
+	world.player.health.invulnerable = not flags.has("hurt")
 	world.night.jump_to(int(flags.value("--bells")))
 	# What the beats skipped said isn't the shot's to show.
 	world.messages.clear()
@@ -49,7 +49,7 @@ func step_douse() -> void:
 	# (world_interaction's _carry_water), and left to burn down and free its
 	# flames: the fire stays in the view's list, as it does at the real dawn.
 	if GameState.progression.prologue != Prologue.DONE:
-		world.view.douse_ruin(0)
+		CampsLayer.douse_ruin(world.view, 0)
 		await h.get_tree().create_timer(1.6).timeout
 		return
 	world.night.douse_all()
@@ -113,9 +113,9 @@ func step_newcomer() -> void:
 		await _word_with(h.villager("innkeeper"))
 		await _word_with(h.villager("alchemist_vex"))
 		await world.go(world.load_map("overworld"), world.load_map("overworld").spawn, Passage.CUT)
-		world.hud.look_again()
+		world.hud.next.look_again()
 		# The reed is the one the arrow stands on, today's nearest.
-		var led: Vector2i = world.hud.bearing["cell"] if world.hud.bearing.get("gather", "") == "marsh_reed" else Bearing.NOWHERE
+		var led: Vector2i = world.hud.next.bearing["cell"] if world.hud.next.bearing.get("gather", "") == "marsh_reed" else Bearing.NOWHERE
 		if await _pick(led):
 			# What stands in sight of the hero picking it: its highest level.
 			var near := 0
@@ -204,7 +204,7 @@ func _fell(species: String, quest_id: String) -> bool:
 			continue
 		world.player.scripted_dir = Vector2.ZERO
 		world.player.face(foe.position - hero)
-		world.player.attack()
+		world.player.swing.attack()
 		await h.get_tree().create_timer(0.45).timeout
 	world.player.scripted_dir = Vector2.ZERO
 	return false
@@ -227,7 +227,7 @@ func step_talk_to() -> void:
 	if npc.is_empty():
 		push_error("--talk-to: no villager %s (assets/data/npcs.json)" % flags.value("--talk-to"))
 		return
-	world.interaction.talk(npc)
+	world.interaction.talks.talk(npc)
 	await h.get_tree().create_timer(0.3).timeout
 	await h.keys(flags)
 
@@ -418,7 +418,7 @@ func _post(step: String) -> void:
 			if villager != null:
 				_face(villager)
 				world.interaction.interact()
-	world.view.show_post_box()
+	PatchesLayer.show_post_box(world.view)
 	await h.get_tree().create_timer(0.3).timeout
 
 

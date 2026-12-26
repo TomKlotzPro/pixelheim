@@ -1,4 +1,4 @@
 # The Greyhold cellars' watch bells: `field | says`, as the core's
-# (scripts/harness_report.txt), which it joins after its head, by name; its
+# (scripts/harness_fields/), which it joins after its head, by name; its
 # function is `field_watch(report)` in feature.gd.
 watch | on a floor with watch bells: how many hang there, how many times one was rung this visit, how many of the watch fell in for them, how many stand to attention now, and the roll call: its bells answered in order, its cell barred or open (6 rung 1 fell in 1 now 1 roll 0/3 barred)

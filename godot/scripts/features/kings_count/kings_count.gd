@@ -113,7 +113,7 @@ static func _sprite(texture: Texture2D, at: Vector2) -> Sprite2D:
 	return sprite
 
 
-## The glint a quest's find lies under (MapView._quest_find).
+## The glint a quest's find lies under (ChestsLayer._quest_find).
 static func glint() -> AnimatedSprite2D:
 	var glint := AnimatedSprite2D.new()
 	glint.sprite_frames = AshRuins.glint_frames()
@@ -274,7 +274,7 @@ func put_back() -> void:
 	_king.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(_king, "global_position", pile(), STRIDE_S)
 	_say(String(_numbers()["counts"][counted.size() - 1]))
 	if counted.size() == things.size():
-		_king.stand_down()
+		_king.wounds.stand_down()
 		_guards_too()
 
 
@@ -285,7 +285,7 @@ func _guards_too() -> void:
 		if guard.spawn_id == _king.named.get("guards", "") and guard.spawn_id != "" and not guard.dying:
 			guard.dying = true
 			guard.stood_down = true
-			guard.lie_down()
+			guard.wounds.lie_down()
 
 
 ## A blow has hurt him: the last one put back rolls out to where it lay.

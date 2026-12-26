@@ -4,7 +4,7 @@ class_name Fought
 ## the one way a foe's blow lands on them. Bites, marks, charges, shots and
 ## a boss's fire all ask `caught` who stands where they strike, then `hurt`
 ## each: nothing drawn on the ground spares the one it wasn't aimed at. Who
-## a foe goes for is its own (Enemy.target, by `goes_for_companion`).
+## a foe goes for is its own (EnemyAttack.target, by `goes_for_companion`).
 
 ## How long a companion's blow is held against them, and how long a foe
 ## keeps to the one it picked, longer to the hero: a mind changed at every
@@ -16,11 +16,12 @@ const ON_HERO_SECONDS := 4.0
 
 ## Who a blow landing now strikes, `covers(spot)` saying whether it strikes
 ## one standing there: the hero first, a last-instant roll judged as it
-## lands (Player.judge_roll, once an `attack`), then the companion on their feet.
+## lands (PlayerHealth.judge_roll, once an `attack`), then the companion on
+## their feet.
 static func caught(world: World, covers: Callable, attack := []) -> Array[Node2D]:
 	var out: Array[Node2D] = []
 	var hero := world.player
-	hero.judge_roll(covers, attack)
+	hero.health.judge_roll(covers, attack)
 	if not hero.dead and covers.call(hero.global_position):
 		out.append(hero)
 	if up(world.companion) and covers.call(world.companion.global_position):

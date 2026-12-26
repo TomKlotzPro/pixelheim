@@ -3,7 +3,7 @@ extends Node2D
 ## areas: travel field
 ## The rims' woods of one drawing in rows, each hidden while it lies off the
 ## screen (PIX-673). PIX-663 stood 12,409 trees on the nine maps with rock
-## (MapView._decor_rims), each a sprite the renderer y-sorted and culled
+## (WoodsLayer._decor_rims), each a sprite the renderer y-sorted and culled
 ## every frame though nearly all lie past the screen's edges: in the browser
 ## they rendered the walk into the Deepwood some 0.3 ms slower. A row is
 ## the trees of one row of cells in COLUMNS of its columns, stood in the

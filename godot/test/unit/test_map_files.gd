@@ -1,8 +1,8 @@
 extends GutTest
-## The maps are edited by hand (assets/maps/*.json, or a sketch in maps-src
-## run through tools/mapgen.py) and nothing regenerates them, so this is what
-## keeps them whole (PIX-301: the checks the web edition's exporter ran as it
-## wrote them): every file is a rectangle of known tiles with its spawn on
+## The maps are edited by hand (their sketches in maps-src, or the JSON:
+## tools/mapgen.py writes either from the other), so this is what keeps them
+## whole (PIX-301: the checks the web edition's exporter ran as it wrote
+## them): every file is a rectangle of known tiles with its spawn on
 ## open ground and its regions known; every way between maps leads to a map
 ## that exists and lands on open ground; every pack stands on open ground in
 ## an encounter region; the Reach's marsh patches have no ruler-straight edge.

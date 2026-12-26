@@ -272,7 +272,7 @@ func test_a_keeper_behind_the_counter_leaves_their_words_room() -> void:
 
 
 ## The longest thing the keeper of `shop` can say over the counter, as it's
-## said in the language now (Interaction._counter_word).
+## said in the language now (Talks.counter_word).
 func _longest_word(shop: Dictionary) -> String:
 	var said: Array = [shop["greeting"]]
 	for person: Dictionary in Npcs.people():

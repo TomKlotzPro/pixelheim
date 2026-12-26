@@ -133,3 +133,8 @@ errand-wagon | --map deepwood --taken mirelle_caravan --level 20 --at 29,25 clea
 errand-verse-ask | --map town --seen maren_tin --settlers loras --delivered loras_lute --ready loras_verse --talk-to settler_loras --keys e --lang en | open=dialogue_box answers=Tell it as it was \(40 gold, 140 XP\) / Make it bigger \(160 gold, 60 XP\) | quest town
 errand-verse-true | --map town --chose loras_verse:true --at 46,14 --keys w,e --wait 0.3 --lang en | marks=loras_verse:true:notice@46,13 plate=Loras's new verse: .THE HERO TRIPPED.* | quest town
 errand-verse-big | --map town --chose loras_verse:big --at 46,14 --keys w,e --wait 0.3 --lang fr | marks=loras_verse:big:notice@46,13 plate=Le nouveau couplet de Loras.*TROIS.* | quest town lang
+# PIX-635: pushed up against Rook's strongbox, the hero stood half a cell
+# into the reach of Rook's body beside it (a villager's runs 6 px into the
+# row under them) and walking east stopped dead at his side; they step back
+# to their row's middle and walk on under him.
+past-rook | --map saltmere --chose rook_captain:split --at 12,20 --walk u,r,r,r | map=saltmere cell=\(1[4-6], 20\) | town field

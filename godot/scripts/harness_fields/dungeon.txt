@@ -1,0 +1,11 @@
+# The report line's fields that dungeon.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+dressed | on a dungeon floor: its look and what it is dressed in, counted by kind: mine:ore3,props6,rail68 (PIX-310)
+floor | on a floor of a region's dungeon: which of how many, 2/3 (PIX-255); on a floor of the Kings' Deep, how deep: deep 6 (PIX-643)
+guards | on the Vault's bottom floor: how many foes stand fewer than Packs' safeTiles cells (across or down) from where a hero comes up its lower stair, or none: the Hollow King and his guards at his feet till he is down, none once the stair is open (PIX-646)
+lower | on the Vault's bottom floor: where its lower stair leads, vault_deep_<day>_<depth>, or shut till the Hollow King is down; on a floor of the Kings' Deep: its depth, the deep tier its finds come forged at, its set piece, its entrance room and its packs' kinds: 6 tier 5 hoard east_arm imp,shade,boneknight,shade (PIX-643)
+pool | after --walk on a sea cave's floor: wet when a pool of the sea lies on the hero's cell, else dry (PIX-571: no pool in a passage or under a torch)
+shortcut | on a dungeon floor with a shortcut out to its way in: open or shut (PIX-255)
+stair | on a dungeon's bottom floor, the way out where its boss fell: waiting (for its fall and its spoils), cracking, sinking, then open (PIX-339)
+torches | on a dungeon floor: its torches on the walls, and N loose for any not hung on a wall's face (PIX-291)
+wayout | on a dungeon's bottom floor: its ways straight out to its way in, by cell, as they opened - the door, then one where its boss fell - or none (PIX-292)

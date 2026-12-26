@@ -203,7 +203,7 @@ func test_a_stun_breaks_an_elites_mark_and_its_blow_never_lands() -> void:
 
 
 ## PIX-457, PIX-463: a leap ends where the beast would have stopped walking
-## up (Enemy.stop), on the side it came from: it landed on a hero who stood.
+## up (EnemyStance.stop), on the side it came from: it landed on a hero who stood.
 ## One already that near stays where it is.
 func test_a_leap_lands_beside_the_hero() -> void:
 	var hero := Vector2(8.5, 8.5) * 16.0
@@ -212,8 +212,8 @@ func test_a_leap_lands_beside_the_hero() -> void:
 	for from: Vector2 in [Vector2(-64, 0), Vector2(48, -48), Vector2(0, 56)]:
 		var foe := _foe()
 		foe.global_position = hero + from
-		var beside: float = foe.stop(-from)
-		assert_gt(beside, Enemy.HERO_HALF, "beside is clear of the hero's body")
+		var beside: float = foe.stance.stop(-from)
+		assert_gt(beside, EnemyStance.HERO_HALF, "beside is clear of the hero's body")
 		_elite_brain(foe)._tell(leap, Telegraph.circle(hero, 24.0), "leap")
 		await wait_seconds(STRUCK_BY + 0.25)
 		var landed: Vector2 = foe.global_position - hero
@@ -291,10 +291,10 @@ func test_a_stun_drops_a_raised_guard() -> void:
 func test_a_stun_breaks_a_common_foes_bite_and_the_foe_stands_as_it_was() -> void:
 	var foe := _foe()
 	var at: Vector2 = foe.sprite.position
-	foe._tell_bite(Vector2.RIGHT)
+	foe.attack.tell_bite(Vector2.RIGHT)
 	await wait_seconds(0.05)
 	_stun(foe)
-	assert_lt(foe.tell_left, 0.0, "no bite is coming")
+	assert_lt(foe.attack.tell_left, 0.0, "no bite is coming")
 	assert_eq(foe.sprite.position, at, "out of its crouch")
 	assert_eq(foe.sprite.modulate, Color.WHITE)
 	assert_eq(_world.fx.words.size(), 1, "the word rises")
@@ -310,7 +310,7 @@ func test_a_blow_is_drawn_back_until_it_lands() -> void:
 		foe.home = foe.global_position
 		foe.facing = "right"
 		var hits: int = _world.player.hits
-		foe._tell_bite(Vector2(20, 0))
+		foe.attack.tell_bite(Vector2(20, 0))
 		var ticks := 0
 		while _world.player.hits == hits and ticks < 60:
 			assert_eq(foe.sprite.animation, &"windup_right", "%s: drawn back at tick %d" % [id, ticks])
@@ -319,7 +319,7 @@ func test_a_blow_is_drawn_back_until_it_lands() -> void:
 		assert_almost_eq(ticks / 60.0, float(Packs.rules()["biteTellSeconds"]), 0.04, "%s: told as long as ever" % id)
 		assert_eq([foe.sprite.animation, foe.sprite.frame], [&"attack_right", 0], "%s: the swing as it lands" % id)
 		foe.sprite.stop()
-		foe._tell_bite(Vector2(20, 0))
+		foe.attack.tell_bite(Vector2(20, 0))
 		_stun(foe)
 		foe._physics_process(1.0 / 60.0)
 		assert_eq(foe.sprite.animation, &"idle_right", "%s: let go, it stands" % id)
@@ -329,7 +329,7 @@ func test_a_blow_is_drawn_back_until_it_lands() -> void:
 func test_a_mark_long_gone_is_no_tell_either() -> void:
 	# A band left over from a bite told and struck (clear warnings), freed.
 	var foe := _foe()
-	foe._tell_mark = Telegraph.mark(_world, _over_hero(), TELL, Callable(), false)
+	foe.attack._tell_mark = Telegraph.mark(_world, _over_hero(), TELL, Callable(), false)
 	await wait_seconds(TELL + 0.4)
 	assert_eq(_marks_left(), 0, "faded out")
 	_stun(foe)

@@ -19,8 +19,6 @@ const CLEAR := &"layout_clear"
 ## where what scrolls has no words to measure.
 const PAGE_KEYS := "{key:page_up}/{key:page_down}"
 const PAGE_LINE := 32
-## Between a paged card's words and its scrollbar.
-const BAR_GAP := 8
 ## What must never start a wrapped line, when a space stands before it.
 const MARKS := "?!:;»-"
 ## A plain, a no-break and a narrow no-break space.
@@ -218,114 +216,6 @@ static func line_of(scroll: ScrollContainer) -> int:
 	return line if line > 0 else PAGE_LINE
 
 
-## `scroll` in a holder that takes its place on the card, its window ending
-## on a whole line (PIX-543: a paged card's last line was cut through its
-## letters wherever the card's foot fell): the window is drawn back to the
-## top of the line its foot would cut. Looked at every frame it is on the
-## tree, not as the scrollbar says its words changed: a label still settles
-## a frame after that (it stood 18 px down as it rewrapped, in the web
-## build, and the window stopped mid-line). A list of rows (a VBoxContainer)
-## ends on its last whole row instead (`whole_rows`). Add what it returns
-## where the scroll would go.
-static func lined(scroll: ScrollContainer) -> Control:
-	var holder := Control.new()
-	holder.size_flags_horizontal = scroll.size_flags_horizontal
-	holder.size_flags_vertical = scroll.size_flags_vertical
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(scroll)
-	# By id (PIX-503's rule): the frame's signal outlives a card freed at once.
-	# A lambda, one each: Godot holds two binds of one method equal whatever
-	# they bind, so a second window on a screen (the ledger's list beside its
-	# card, PIX-657) was never watched.
-	var id := holder.get_instance_id()
-	var fit := func() -> void: Layout._fit_lines(id)
-	holder.resized.connect(fit)
-	holder.tree_entered.connect(Layout._watch_lines.bind(id, fit, true))
-	holder.tree_exiting.connect(Layout._watch_lines.bind(id, fit, false))
-	return holder
-
-
-static func _fit_lines(id: int) -> void:
-	var holder := instance_from_id(id) as Control
-	if holder != null and holder.is_visible_in_tree():
-		var scroll := holder.get_child(0) as ScrollContainer
-		if scroll.get_child_count() > 0 and scroll.get_child(0) is VBoxContainer:
-			scroll.size = Vector2(holder.size.x, whole_rows(scroll, holder.size.y))
-			return
-		scroll.size = Vector2(holder.size.x, whole_lines(scroll, holder.size.y))
-		# The words run on to a whole page (PIX-543: the last page, the
-		# scroll held at its end, began through a line's letters): their
-		# reach past the window a whole number of lines, as a page turns,
-		# by room under them in their `beside_bar` margin.
-		var words := scroll.get_child(0) as MarginContainer
-		if words == null:
-			return
-		var below := words.get_theme_constant("margin_bottom")
-		var over := words.get_minimum_size().y - below - scroll.size.y
-		var pad := roundi(fposmod(-over, line_of(scroll))) if over > SLACK else 0
-		if pad != below:
-			words.add_theme_constant_override("margin_bottom", pad)
-
-
-static func _watch_lines(id: int, fit: Callable, on: bool) -> void:
-	var frame := (instance_from_id(id) as Control).get_tree().process_frame
-	if on and not frame.is_connected(fit):
-		frame.connect(fit)
-	elif not on and frame.is_connected(fit):
-		frame.disconnect(fit)
-
-
-## `words` in a paged card's window, a gap clear of its scrollbar (PIX-543:
-## a full line's last letters met it). The lists keep the slim bar's room.
-static func beside_bar(words: Control) -> MarginContainer:
-	var margin := MarginContainer.new()
-	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_theme_constant_override("margin_right", BAR_GAP)
-	margin.add_child(words)
-	return margin
-
-
-## How much of `room` under `scroll`'s top shows whole lines only, where it
-## stands in its words: `room` less the part of a line its foot would cut.
-static func whole_lines(scroll: ScrollContainer, room: float) -> float:
-	var tall := room
-	for node in scroll.find_children("*", "", true, false):
-		var label := node as Label
-		if label == null or not label.is_visible_in_tree():
-			continue
-		var line := label.get_line_height() + label.get_theme_constant("line_spacing")
-		# From where the words lie in what scrolls: at a page turned the
-		# window hasn't moved them yet.
-		var top := label.global_position.y - (scroll.get_child(0) as Control).global_position.y - scroll.scroll_vertical
-		var cut := floori((room - top) / line)
-		var shown := room - top - cut * line
-		if cut >= 0 and cut < label.get_line_count() and shown > 0.5 and shown < label.get_line_height() - SLACK:
-			tall = minf(tall, top + cut * line)
-	return tall if tall > 0.0 else room
-
-
-## How much of `room` under `scroll`'s top shows whole rows of its list only
-## (PIX-657): to the foot of the last row, or note, wholly in it. A label's
-## line was not enough: a row's frame and a wrapped row (the French board's
-## « Parterres de fleurs ») fell across the foot. As it stood while new
-## rows wait to be laid out; the room where no row fits whole.
-static func whole_rows(scroll: ScrollContainer, room: float) -> float:
-	var from := float(scroll.scroll_vertical)
-	var tall := 0.0
-	var above := 0.0
-	for row: Control in scroll.get_child(0).get_children():
-		if not row.visible:
-			continue
-		# New rows stand on one another at the top until the list sorts.
-		if row.position.y < above - 0.5:
-			return scroll.size.y
-		above = row.get_rect().end.y
-		if row.get_rect().end.y - from <= room + 0.5:
-			tall = maxf(tall, row.get_rect().end.y - from)
-	return tall if tall > 0.0 else room
-
-
 ## A footer's `line` with the page keys named before its own, for a screen
 ## whose card runs long.
 static func paged_footer(line: String) -> String:
@@ -428,40 +318,11 @@ static func ellipsis(label: Label) -> Label:
 	return label
 
 
-## `label` as `ellipsis` makes it, in a row that leaves it `room`: true when
-## its words will be cut, so the whole words can be shown elsewhere (the
-## pack's strip under its list). Measured in the label's own font, so it
-## holds before the label is in the tree.
-static func shortened(label: Label, room: float) -> bool:
-	ellipsis(label)
-	return words_width(label) > room
-
-
-## `label` no wider than `width` (PIX-298): words that run longer wrap onto
-## a second line; shorter, it keeps its own width (unlike `wrapped`). For a
-## row's note beside a name, so a long note (a salvage's materials, a
-## trophy's power) never leaves the name no room.
-static func narrowed(label: Label, width: float) -> Label:
-	if words_width(label) > width:
-		wrapped(label, width)
-	return label
-
-
 ## How wide `label`'s words are on one line, in its font and size, in the
 ## player's language (a label translates what it's given as it draws it).
 static func words_width(label: Label) -> float:
 	var font := label.get_theme_font("font")
 	return font.get_string_size(label.tr(label.text), HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
-
-
-## `control`, standing free on a screen (placed, not in a container), kept
-## to what it holds: a free Control grows with its content but never shrinks
-## back, and a wrapped line measures itself tall for a frame before it knows
-## its width, so the saves window's column stood 1366 px tall round a
-## 530 px window, off the bottom of the canvas (PIX-230).
-static func hugging(control: Control) -> Control:
-	control.minimum_size_changed.connect(control.reset_size)
-	return control
 
 
 ## A row of buttons that flows onto a second line when the words are long
