@@ -265,7 +265,7 @@ def wardrobe():
     under = lambda c, p, when: satchel(c, p, when) if p['facing'] == 'front' else None  # a cloak hides the bag but from the front
     leather = look('timber', 3, sleeve=('plaster', 4), skirt='tunic', belt=('timber', 1))
     iron = look('stone', 3, sleeve=('stone', 1), skirt='tunic', belt=None, legs=('stone', 1))
-    mage = look('blue', 0, skirt='robe', belt=('gilt', 2))
+    mage = look('blue', 1, skirt='robe', belt=('gilt', 2))
     scaled = look('pine', 3, skirt='tunic', sleeve=('timber', 2), belt=('hair', 1))
     runic = look('stone', 2, skirt='tunic', sleeve=('lilac', 0), belt=None, legs=('lilac', 0))
     city = look('gilt', 3, skirt='tunic', sleeve=('blue', 1), belt=None, legs=('blue', 0))

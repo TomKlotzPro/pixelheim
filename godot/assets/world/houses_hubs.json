@@ -13,7 +13,7 @@
   "lighthouse_lit": {"at": [224, 0, 56, 122], "frames": 1, "cells": [2, 2], "foot": [28, 121], "door": [20, 90, 36, 116], "chimneys": [], "lamp": null, "sign": null, "sway": [], "beam": [28, 22]},
   "lighthouse_mended": {"at": [280, 0, 56, 122], "frames": 1, "cells": [2, 2], "foot": [28, 121], "door": [20, 90, 36, 116], "chimneys": [], "lamp": null, "sign": null, "sway": []},
   "lodge_down": {"at": [872, 142, 88, 76], "frames": 1, "cells": [4, 2], "foot": [44, 75], "door": null, "chimneys": [], "lamp": null, "sign": null, "sway": []},
-  "lodge_half": {"at": [0, 232, 88, 76], "frames": 1, "cells": [4, 2], "foot": [44, 75], "door": [43, 46, 60, 69], "chimneys": [], "lamp": null, "sign": null, "sway": []},
+  "lodge_half": {"at": [0, 232, 88, 76], "frames": 1, "cells": [4, 2], "foot": [44, 75], "door": [43, 46, 60, 71], "chimneys": [], "lamp": null, "sign": null, "sway": []},
   "lodge_up": {"at": [88, 232, 88, 76], "frames": 1, "cells": [4, 2], "foot": [44, 75], "door": [44, 44, 60, 70], "chimneys": [[23, 4]], "lamp": [70, 53], "sign": null, "sway": []},
   "morvax_forge": {"at": [336, 0, 136, 106], "frames": 1, "cells": [7, 4], "foot": [68, 105], "door": [57, 73, 78, 103], "chimneys": [[61, 63], [75, 63]], "lamp": [68, 93], "sign": null, "sway": []},
   "observatory": {"at": [472, 0, 136, 106], "frames": 1, "cells": [7, 4], "foot": [68, 105], "door": [60, 74, 76, 100], "chimneys": [], "lamp": [86, 83], "sign": null, "sway": [[43, 20, 6, 11]]},

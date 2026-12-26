@@ -126,8 +126,9 @@ func test_the_wood_stands_at_every_age_with_marens_house() -> void:
 		var grown: Array[Dictionary] = town["grown"]
 		var laid: Dictionary = Hamlet.plan(town["map"], town["kept"], grown + Remembers.WOOD)
 		assert_eq(laid["pieces"].filter(func(piece: Dictionary) -> bool: return piece.has("given")).size(), Remembers.WOOD.size(), "age %d" % age)
+		var hers: Array = PunyTown.houses(town["map"].grid).filter(func(house: Dictionary) -> bool: return house["door"] == Yards.MAREN)
 		for piece in Remembers.WOOD:
-			assert_true(town["built"]["pieces"].has(Hamlet.cells_of(piece)[-1] + Vector2i.RIGHT), "age %d: %s against her wall" % [age, piece["cell"]])
+			assert_true((hers[0]["rect"] as Rect2i).has_point(Hamlet.cells_of(piece)[-1] + Vector2i.RIGHT), "age %d: %s against her wall" % [age, piece["cell"]])
 		for piece in grown:
 			assert_false(String(piece.get("art", "")).begins_with("woodpile") and piece.get("by") == Yards.MAREN, "age %d: that wall was bare till then" % age)
 

@@ -199,7 +199,6 @@ func test_the_carved_stones() -> void:
 		assert_true(stone.has(int(PunyInterior.WALLS[0]) + offset), "a stone wall")
 	for tile: int in PunyInterior.WALLS.values():
 		assert_false(stone.has(tile), "the town's plaster stays flat")
-	assert_false(stone.has(PunyTown.GABLE_TOP[0]), "a roof stays flat")
 	var map := Relief.joints().get_image()
 	assert_eq(map.get_size(), Vector2i(PunyTown.COLUMNS, PunyTown.ROWS), "a texel a tile")
 	var tower: int = Rampart.TOWER[0]

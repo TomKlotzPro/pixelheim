@@ -160,7 +160,8 @@ func test_the_houses_the_ages_raise_stand_clear_of_everything_in_use() -> void:
 		for cell in _cells(entry["pen"]):
 			pens[cell] = true
 	var laid := {}
-	for entry: Dictionary in Yards.PIECES + Yards.hedges():
+	# (What hangs on a wall is on the house itself: the kite in its eave.)
+	for entry: Dictionary in Yards.PIECES.filter(func(piece: Dictionary) -> bool: return not piece.has("wall")) + Yards.hedges():
 		for cell: Vector2i in Hamlet.cells_of(entry):
 			laid[cell] = true
 	var raised := 0

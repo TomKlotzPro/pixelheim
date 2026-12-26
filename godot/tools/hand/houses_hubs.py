@@ -1681,7 +1681,7 @@ def lodge(step):
         crest = line[0] - 4
         snow(c, (yy >= crest) & (yy <= lip) & (xx >= 8) & (xx < 34 - (yy - top) * .25), 172)
         eave(c, x0, x1, foot + 1, 173, 5)
-        c.rect(cx - 9, y - 27, cx + 8, y - 4, C('ink', 0)); beam(c, cx - 12, y - 30, cx + 11, y - 30, 3, lift=1); beam(c, cx - 12, y - 30, cx - 12, y - 4, 3, lift=1); beam(c, cx + 9, y - 30, cx + 9, y - 4, 3, lift=1)
+        c.rect(cx - 9, y - 27, cx + 8, y - 2, C('ink', 0)); beam(c, cx - 12, y - 30, cx + 11, y - 30, 3, lift=1); beam(c, cx - 12, y - 30, cx - 12, y - 2, 3, lift=1); beam(c, cx + 9, y - 30, cx + 9, y - 2, 3, lift=1)
         c.rect(22, y - 22, 34, y - 13, C('ink', 0)); beam(c, 20, y - 24, 36, y - 24, 2, lift=1); beam(c, 20, y - 13, 36, y - 13, 2, lift=1); beam(c, 20, y - 24, 20, y - 13, 2, lift=1); beam(c, 35, y - 24, 35, y - 13, 2, lift=1)
         for r in range(8, y - 1):  # the ladder
             a = 60 + (y - r) * .16
@@ -1690,7 +1690,7 @@ def lodge(step):
             c.dot(a - 1, r, INK); c.dot(a + 10, r, INK)
             if r % 6 == 2:
                 c.rect(round(a) + 2, r, round(a) + 7, r, C('timber', 5)); c.rect(round(a) + 2, r + 1, round(a) + 7, r + 1, C('timber', 1))
-        return done(c, p, [cx - 9, y - 27, cx + 8, y - 4])
+        return done(c, p, [cx - 9, y - 27, cx + 8, y - 2])
     window(c, 19, y - 25, HEARTH, key=SNOWED)
     snow_slope(c, 5, 82, 15, y - 32, 175, 5)
     icicles(c, y - 30, (8, 10, 15, 20, 33, 71, 76, 79), 176)

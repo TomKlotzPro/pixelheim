@@ -120,7 +120,7 @@ func test_the_market_fills_with_each_age() -> void:
 func test_no_stall_stands_over_another() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
 		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
-		var stalls: Array = (PunyProps.plan(map.grid)["props"] + Yards.plan(map, {}, age, true)).filter(func(piece: Dictionary) -> bool: return String(piece.get("art", "")).begins_with("stall_"))
+		var stalls: Array = (PunyProps.plan(map.grid)["props"] + Yards.plan(map, age, true)).filter(func(piece: Dictionary) -> bool: return String(piece.get("art", "")).begins_with("stall_"))
 		for stall: Dictionary in stalls:
 			# But for the tip of an awning.
 			var drawn := Rect2(HamletArt.corner(stall["art"]) + Vector2(stall["cell"] * MapView.TILE), HamletArt.size(stall["art"])).grow(-4.0)

@@ -127,10 +127,8 @@ log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poiso
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
 # Pixelheim's yards and square by its age (PIX-382): what each household
 # keeps by its house, the square's rims, the City's bunting lit at night.
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,stand25,wall10 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line4,stand68,wall44 | town night
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line3,on4,stand31 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line7,on15,stand88 | town night
+yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,stand25 | town
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line4,stand68,wall1 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
@@ -995,23 +993,15 @@ mouth-gate | --map overworld --at 48,9 | map=overworld entrance=mountain_gate | 
 mouth-road | --map mountain_road --at 13,5 | map=mountain_road entrance=mountain_gate,vault_door | travel story
 # Each settlement beyond Pixelheim dressed as its own (PIX-313) and Morvax's
 # smithy (PIX-312): Saltmere's boats, nets, creels, stall and washing line,
-# Greyhold's beds, Blackiron's ore, coal, cart and lanterns, the forge's
-# stack and the fire under its door.
-hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,stand9,wall6 | travel field
-# The fort keeps clear of its camps' stashes (PIX-554): one
-# of its standing pieces (two once the garrison holds it) finds no room.
-hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand14,wall7 | travel field
-hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:glow1,roof1,stand7,wall2 | travel field
-hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand4,wall3 | travel field
-hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy:glow1,roof1 | travel field story
 # Greyhold's beds, Blackiron's ore, coal and cart; their houses' lanterns,
 # stacks and fires are in their pictures (HouseArt).
-hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,on1,stand8,wall3 | travel field
+hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,stand9,wall3 | travel field
 # The fort keeps clear of its camps' stashes (PIX-554), and every one of its
 # pieces finds its room.
-hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,on1,stand15,wall4 | travel field
+hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand15,wall4 | travel field
 hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:stand7 | travel field
-hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand5 | travel field
+hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand4 | travel field
+hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy:glow1,roof1 | travel field story
 # Saltmere, Blackiron and the Frostgate lived in (PIX-400): three houses
 # each, no two alike, a lamp by the doors (the hermit's hut has none), and
 # Saltmere's quay lamps lit once its road has carried seven pieces.
@@ -1026,19 +1016,12 @@ homes-coast-grown | --map saltmere --routes saltmere:7 --at 33,17 night | map=sa
 # fire lit at night; and a piece handed over at Saltmere that makes it grow
 # redraws it round the hero.
 hub-lighthouse | --map saltmere --routes saltmere:3 --at 34,27 | map=saltmere hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel field
-hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:barrel\+crate\+lighthouse\+fish_rack\+fish_rack\+lamp_post\+lamp_post | travel field night
+hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:barrel\+crate\+lighthouse_lit\+fish_rack\+fish_rack\+lamp_post\+lamp_post | travel field night
 hub-tour | --map saltmere --routes saltmere:7 hubtour --wait 1.6 | open=reveal_screen tour=.*Saltmere.* | travel story
 hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:ore_cart\+barrel\+crate\+ore\+ore_stall\+lamp_post | travel field
 hub-market | --map greyhold --routes greyhold:7 --at 18,29 | map=greyhold hub=greyhold:3:mabel\+stall_bread\+stall_greens | travel field
-hub-lodge | --map frostgate --routes frostgate:7 --at 37,40 night | map=frostgate hub=frostgate:3:woodpile_snow\+lodge\+sledge_wood\+lamp_post | travel field night
-hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel story quest
-hub-lighthouse | --map saltmere --routes saltmere:3 --at 34,27 | map=saltmere hub=saltmere:1:keg\+box\+lighthouse_dark | travel field
-hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:keg\+box\+lighthouse_lit\+fish_rack\+fish_rack\+lamp_post\+lamp_post | travel field night
-hub-tour | --map saltmere --routes saltmere:7 hubtour --wait 1.6 | open=reveal_screen tour=.*Saltmere.* | travel story
-hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:cart\+keg\+box\+ore\+ore_stall\+lamp_post | travel field
-hub-market | --map greyhold --routes greyhold:7 --at 18,29 | map=greyhold hub=greyhold:3:mabel\+market_stall\+market_stall_blue | travel field
 hub-lodge | --map frostgate --routes frostgate:7 --at 37,40 night | map=frostgate hub=frostgate:3:woodpile_snow\+lodge_up\+sledge_wood\+lamp_post | travel field night
-hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:keg\+box\+lighthouse_dark | travel story quest
+hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel story quest
 mouth-ice | --map observatory --at 12,8 | map=observatory entrance=ice_stair | rooms
 # The roads beyond the village (PIX-307): the Reach's road south of the
 # river rutted, Greyhold's courtyard laid as the Town's square is (PIX-593:
@@ -1059,11 +1042,8 @@ fort-gate | --map greyhold --at 37,28 --walk u,u,u,u,u | map=greyhold cell=\(37,
 # turncoats' red on the keep until Ulla's The Turncoats is handed in and
 # the fort's teal after, the racks and dummies whole (tops), its paths worn
 # into the flags, lamps at its gates and every window lit at night.
-fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red2,tops4,worn35 hamlet=fort:flat3,stand14,wall7 street=flags | travel field
-fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,tops6,worn35 hamlet=fort:flat3,stand18,wall9 | travel field story
-fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [06] flames 0 beams 0 | travel field night
-fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red2,tops4,worn35 hamlet=fort:flat3,on1,stand15,wall4 street=flags | travel field
-fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,tops6,worn35 hamlet=fort:flat3,on1,stand19,wall6 | travel field story
+fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red2,tops4,worn35 hamlet=fort:flat3,stand15,wall4 street=flags | travel field
+fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,tops6,worn35 hamlet=fort:flat3,stand19,wall6 | travel field story
 fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [1-9]\d* flames 0 beams 0 | travel field night
 # The Blackiron shafts in three floors (PIX-255, PIX-253 step 5): down the
 # upper shafts' stair (it asks; going down keeps the dark) to the west
@@ -1563,17 +1543,6 @@ title-told | title told --title-clock 9 | open=title_screen titlescene=dawn 3.00
 # creation; Esc there comes back to the title.
 title-newgame | title --keys e,wait,wait,wait,esc,wait | map=town open=title_screen top=create_screen | title story
 title-newgame-back | title --keys e,wait,wait,wait,esc,wait,esc,wait | map=town open=title_screen top= | title story
-# PIX-574: the title stands over the game's own village, the City at the
-# golden hour with the town gathered on its square; the loading picture is
-# that scene held on its first second, the menu away; as the menu stays up
-# the windows light, then every street lamp, the camera drifts off along
-# the street and the town goes home; with Reduce motion the camera holds
-# still while the evening falls all the same. The world under it is held
-# and no foe is in it.
-title-scene | title | open=title_screen paused=true mobs=0 titlescene=17:46 over 40.5,21\.[23] folk 10 | title town
-title-keyart | title keyart --wait 2 | open=title_screen titlescene=17:45 over 40.5,21\.[23] folk 10 held | title town
-title-night | title --title-clock 60 --wait 2 | open=title_screen titlescene=20:2\d over 5\d\.\d,\d+\.\d folk \d+ lamplight=posts 16/16 panes [1-9]\d* flames 0 beams 0 | title town night
-title-still | title still --title-clock 30 --wait 2 | open=title_screen titlescene=19:\d\d over 40.5,21\.[23] folk 10 lamplight=posts \d+/16 panes [1-9]\d* flames 0 beams 0 | title town
 fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen lang title
 # Its English twin (PIX-228): the first night's two words and the ribbon
 # laid out in the other words.

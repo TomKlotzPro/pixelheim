@@ -111,7 +111,7 @@ const PIECES := [
 	{"art": "sacks", "cell": Vector2i(36, 9), "by": ODO, "age": 2},
 	{"art": "crate", "cell": Vector2i(64, 9), "by": UPPER, "age": 2},
 	{"art": "barrel", "cell": Vector2i(29, 17), "by": VEX, "age": 2},
-	{"art": "woodpile", "cell": Vector2i(61, 14), "by": FORGE, "age": 2},
+	{"art": "woodpile", "cell": Vector2i(63, 14), "by": FORGE, "age": 2},
 	{"art": "barrel", "cell": Vector2i(3, 25), "by": LANE_WEST, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(29, 22), "by": LANE_EAST, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(4, 31), "by": THATCH, "age": 2},
