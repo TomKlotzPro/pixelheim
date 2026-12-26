@@ -124,7 +124,7 @@ func test_the_roads_and_the_fen_cast() -> void:
 		assert_has(kinds, kind, "the road has its %s" % kind)
 	for piece: Dictionary in reach.routes["pieces"]:
 		var cells: Array = piece["cells"]
-		assert_true(cells.any(func(cell: Vector2i) -> bool: return feet.has(cell)), "the road's %s at %s casts" % [piece["kind"], piece["cell"]])
+		assert_true(_shades(reach, piece["cell"]) if piece["kind"] == "hut" else cells.any(func(cell: Vector2i) -> bool: return feet.has(cell)), "the road's %s at %s casts" % [piece["kind"], piece["cell"]])
 	# PIX-556: the shut gates' heap and bank cast from their feet (the
 	# heap's in the cell below its own), the pine lying on the bank casts
 	# nothing, and the snow's sparkles go at night.
@@ -143,6 +143,11 @@ func test_the_roads_and_the_fen_cast() -> void:
 	casting.sort()
 	assert_eq(casting, ["avalanche", "rockfall"] as Array[String], "the heap and the bank cast, the pine on the bank doesn't")
 	assert_eq(reach.day_glows.size(), sparkles, "the avalanche's sparkles are the day's")
-	var fen := _feet(_draw("mirefen"))
+	var fen := _draw("mirefen")
 	for hut: Vector2i in MireDressing.HUTS:
-		assert_true(fen.has(hut) or fen.has(hut + Vector2i.RIGHT), "the Mirefen's stilt hut at %s casts" % hut)
+		assert_true(_shades(fen, hut), "the Mirefen's stilt hut at %s casts" % hut)
+
+
+## Whether what stands on `cell` of `view` casts a house's shadow (HouseArt).
+func _shades(view: MapView, cell: Vector2i) -> bool:
+	return view.house_shadows.any(func(cast: Rect2) -> bool: return cast.has_point(MapView.center(cell)))

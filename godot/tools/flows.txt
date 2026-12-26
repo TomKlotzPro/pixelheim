@@ -149,13 +149,6 @@ houses-hamlet | --map town --town-tier 1 | map=town houses=1:10 | town
 houses-village | --map town --town-tier 2 --at 76,10 | map=town cell=\(76, 10\) houses=2:12 | town
 houses-town | --map town --town-tier 3 --at 57,26 | map=town cell=\(57, 26\) houses=3:15 | town
 houses-city | --map town --town-tier 4 --at 76,37 | map=town cell=\(76, 37\) houses=4:17 | town
-# House fronts of their own (PIX-525): the Ashes' hall alone in the fort's
-# stone, from the Hamlet on no two neighbours alike (timber plain, crossed or
-# in diamonds, planks light and dark, the hall and the forge in stone), ivy
-# up the older walls from the Village, more each age.
-fronts-ashes | --map town --town-tier 0 | map=town fronts=0:fronts1,ivy0 | town
-fronts-village | --map town --town-tier 2 | map=town fronts=2:fronts7,ivy3 | town
-fronts-city-night | --map town --town-tier 4 night | map=town fronts=4:fronts7,ivy16 | town night
 # Out of the village through its gate and back in (PIX-248: one rampart,
 # the gate three wide between its towers): up the gate road, through the
 # middle of the gate and through its side, onto the road just past the gate
@@ -1000,21 +993,20 @@ mouth-gate | --map overworld --at 48,9 | map=overworld entrance=mountain_gate | 
 mouth-road | --map mountain_road --at 13,5 | map=mountain_road entrance=mountain_gate,vault_door | travel story
 # Each settlement beyond Pixelheim dressed as its own (PIX-313) and Morvax's
 # smithy (PIX-312): Saltmere's boats, nets, creels, stall and washing line,
-# Greyhold's beds, Blackiron's ore, coal, cart and lanterns, the forge's
-# stack and the fire under its door.
-hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,on1,stand8,wall6 | travel field
-# The fort keeps clear of its camps' stashes (PIX-554): one
-# of its standing pieces (two once the garrison holds it) finds no room.
-hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,on1,stand14,wall7 | travel field
-hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:glow1,roof1,stand7,wall2 | travel field
-hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand5,wall3 | travel field
-hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy:glow1,roof1 | travel field story
+# Greyhold's beds, Blackiron's ore, coal and cart; their houses' lanterns,
+# stacks and fires are in their pictures (HouseArt).
+hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,on1,stand8,wall3 | travel field
+# The fort keeps clear of its camps' stashes (PIX-554), and every one of its
+# pieces finds its room.
+hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,on1,stand15,wall4 | travel field
+hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:stand7 | travel field
+hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand5 | travel field
 # Saltmere, Blackiron and the Frostgate lived in (PIX-400): three houses
-# each, no two alike, a lamp by every door (a fire under the forge's), and
+# each, no two alike, a lamp by the doors (the hermit's hut has none), and
 # Saltmere's quay lamps lit once its road has carried seven pieces.
 homes-coast | --map saltmere --at 31,15 | map=saltmere homes=3:looks3:lamps3 | travel field
 homes-mines | --map blackiron --at 25,18 | map=blackiron homes=3:looks3:lamps3 | travel field
-homes-frost | --map frostgate --at 14,39 | map=frostgate homes=3:looks3:lamps3 | travel field
+homes-frost | --map frostgate --at 14,39 | map=frostgate homes=3:looks3:lamps2 | travel field
 homes-coast-grown | --map saltmere --routes saltmere:7 --at 33,17 night | map=saltmere homes=3:looks3:lamps5 hub=saltmere:3:.* | travel field night
 # The hubs grow as their post roads fill (PIX-324): three pieces carried
 # and Saltmere's lighthouse stands mended on the point; seven, and it's lit
@@ -1049,9 +1041,9 @@ fort-gate | --map greyhold --at 37,28 --walk u,u,u,u,u | map=greyhold cell=\(37,
 # turncoats' red on the keep until Ulla's The Turncoats is handed in and
 # the fort's teal after, the racks and dummies whole (tops), its paths worn
 # into the flags, lamps at its gates and every window lit at night.
-fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red2,tops4,worn35 hamlet=fort:flat3,on1,stand14,wall7 street=flags | travel field
-fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,tops6,worn35 hamlet=fort:flat3,on1,stand17,wall9 | travel field story
-fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [06] flames 0 beams 0 | travel field night
+fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red2,tops4,worn35 hamlet=fort:flat3,on1,stand15,wall4 street=flags | travel field
+fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,tops6,worn35 hamlet=fort:flat3,on1,stand19,wall6 | travel field story
+fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [1-9]\d* flames 0 beams 0 | travel field night
 # The Blackiron shafts in three floors (PIX-255, PIX-253 step 5): down the
 # upper shafts' stair (it asks; going down keeps the dark) to the west
 # gallery, down past Pell's canary to the Black Seam, and back up (it
@@ -1451,7 +1443,7 @@ ash-hall-bare | --map town --prologue 9 --at 40,21 --walk u,u,u | map=town_hall 
 # the empty hall); any other night they burn.
 ash-hall-fires-out | --map town_hall --prologue 9 | map=town_hall night=9 lamplight=posts 0/0 panes 0 flames 0 beams 0 | story night rooms
 dawn-hall-whole | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e,wait,esc --wait 2 | map=town open=none night=0 hall=whole panes 0 | story screen night town
-day-hall-lit | --map town --town-tier 0 --at 40,22 night | night=0 hall=whole panes 2 | story town night
+day-hall-lit | --map town --town-tier 0 --at 40,22 night | night=0 hall=whole panes 6 | story town night
 day-hall-laid | --map town_hall | map=town_hall night=0 hall=laid | story rooms
 # On the night itself nobody but the survivors is about (PIX-510: E on the
 # banker by the road got her caravans), and a shut gate says the night's

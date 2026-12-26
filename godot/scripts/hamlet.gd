@@ -93,8 +93,8 @@ const DRESSING := {
 		{"tile": Yards.ANVIL, "cell": Vector2i(38, 23)},
 		{"tile": Yards.GRINDSTONE, "cell": Vector2i(42, 23)},
 		{"tile": DUMMY, "cell": Vector2i(33, 21)},
-		{"art": "handcart", "cell": Vector2i(26, 13)},
-		{"tile": Yards.FLOUR, "cell": Vector2i(26, 13), "on": Vector2i(2, -6)},
+		{"art": "handcart", "cell": Vector2i(26, 14)},
+		{"tile": Yards.FLOUR, "cell": Vector2i(26, 14), "on": Vector2i(2, -6)},
 	],
 	"frostgate": [
 		{"store": "woodpile_snow", "cell": Vector2i(7, 38)},
