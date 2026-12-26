@@ -21,7 +21,6 @@
           "lift": 1,
           "find": "seacave_wreck",
           "fords": [{"x": 8, "y": 9, "w": 2, "h": 2}, {"x": 20, "y": 5, "w": 2, "h": 7}, {"x": 47, "y": 2, "w": 2, "h": 8}],
-          "tint": [0.84, 0.95, 1.06],
           "light": [0.3, 0.35, 0.47],
           "plan": {
             "seed": 2552,
@@ -72,7 +71,6 @@
           "mapId": "shafts_gallery",
           "lift": 1,
           "find": "shafts_canary",
-          "tint": [1.04, 0.97, 0.9],
           "light": [0.33, 0.31, 0.38],
           "plan": {
             "seed": 2553,
@@ -89,7 +87,6 @@
           "mapId": "shafts_blackseam",
           "lift": 2,
           "boss": "seam_warden",
-          "tint": [0.9, 0.88, 0.94],
           "light": [0.4, 0.34, 0.37],
           "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}
         }
@@ -139,7 +136,6 @@
           "lift": 1,
           "find": "cellars_badge",
           "bells": [{"x": 46, "y": 14}],
-          "tint": [0.9, 0.93, 1.02],
           "light": [0.25, 0.26, 0.36],
           "plan": {
             "seed": 4168,
@@ -190,7 +186,6 @@
           "mapId": "icecave_lake",
           "lift": 1,
           "find": "icecave_boots",
-          "tint": [0.78, 0.92, 1.14],
           "light": [0.3, 0.36, 0.48],
           "up": {"x": 3, "y": 16, "arrive": {"x": 4, "y": 16}},
           "down": {"x": 46, "y": 12, "arrive": {"x": 46, "y": 13}}
@@ -207,7 +202,6 @@
           ],
           "bandsTell": 1.5,
           "bed": {"x": 26, "y": 11, "w": 5, "h": 5},
-          "tint": [0.84, 0.95, 1.16],
           "light": [0.34, 0.4, 0.52],
           "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}
         }
@@ -261,7 +255,6 @@
           "lift": 4,
           "forged": 1,
           "find": "vault_bow",
-          "tint": [1.08, 1.0, 0.86],
           "light": [0.36, 0.3, 0.24],
           "plan": {
             "seed": 2571,
@@ -279,7 +272,6 @@
           "lift": 5,
           "forged": 1,
           "find": "vault_blade",
-          "tint": [1.1, 1.0, 0.84],
           "light": [0.36, 0.29, 0.22],
           "plan": {
             "seed": 2572,
@@ -297,7 +289,6 @@
           "lift": 6,
           "forged": 2,
           "find": "vault_armour",
-          "tint": [1.04, 0.98, 0.9],
           "light": [0.3, 0.27, 0.26],
           "plan": {
             "seed": 2573,
@@ -315,7 +306,6 @@
           "lift": 5,
           "forged": 2,
           "find": "vault_staff",
-          "tint": [1.14, 0.96, 0.82],
           "light": [0.42, 0.27, 0.2],
           "plan": {
             "seed": 2574,
@@ -334,7 +324,6 @@
           "forged": 3,
           "find": "vault_hoard",
           "boss": "hollow_king",
-          "tint": [1.16, 1.02, 0.78],
           "light": [0.44, 0.33, 0.2],
           "plan": {
             "seed": 2575,
@@ -376,18 +365,18 @@
   },
   "setPieces": {
     "wreck": {
-      "about": "What's left of the fishing boat that was bringing Tam's things home (story chapter 2): hull beams (=), the mast (|) and the wheel (w) on the dungeon sheet, barrels (o) and pots (p) spilled round her, her crate the floor's find (c). Laid in the last room, a free ring round it.",
+      "about": "What's left of the fishing boat that was bringing Tam's things home (story chapter 2): her hull (H, four cells wide, and + where she lies over a cell), two of her ribs (R), her anchor (A) and a rock (r), barrels (o) and crates (p) spilled round her, her crate the floor's find (c). Laid in the last room, a free ring round it.",
       "rows": [
-        "o.==|==p",
-        "==w==.==",
+        "o.+++Rop",
+        "AH+++.Rr",
         ".p..c.o."
       ],
       "note": "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."
     },
     "canary": {
-      "about": "Where Pell's canary got stuck (story chapter 3): rails (=) buckled under a fall of rock (r), the lever (l) that should have stopped the cart, and the canary's cage, the floor's find (c). Laid in the last room, a free ring round it.",
+      "about": "Where Pell's canary got stuck (story chapter 3): rails (=, two cells) buckled under a fall of rock (r), the lever (l) that should have stopped the cart, and the canary's cage, the floor's find (c). Laid in the last room, a free ring round it.",
       "rows": [
-        "rr.==.l.",
+        "rr.=+.l.",
         ".r..c..r"
       ],
       "note": "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."

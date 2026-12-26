@@ -154,7 +154,7 @@ static func _add_gate_piece(view: MapView, piece: Dictionary) -> void:
 		"props":
 			sprite.texture = PunyProps.texture(piece["tile"])
 		"art":
-			sprite.texture = DungeonArt.texture(piece["tile"])
+			sprite.texture = WorldArt.texture(MineCarts.ART, piece["tile"])
 		"ash":
 			sprite.texture = AshArt.texture(piece["tile"])
 		"hamlet":

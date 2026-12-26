@@ -30,17 +30,12 @@ const NEAR := 2.6
 const FAINT := 0.55
 const DASHES := 40
 const BRASS := Color("fbe08a")
-## Where the bell hangs in tag_bell's picture, and the hook it swings on.
-const HANGS := Rect2i(7, 6, 9, 13)
-const HOOK := Vector2(11, 6)
 ## How far it leans as it swings (half as far, held, with Reduce motion on),
 ## in radians, how fast, and over how long it settles, in seconds.
 const LEANS := 0.6
 const SWINGS := 7.0
 const SETTLES := 8.0
-## Its picture's corner off its cell's, how thick a blow finds it, and where
-## its words rise, off its middle.
-const STANDS := Vector2(0, -16)
+## How thick a blow finds it, and where its words rise, off its middle.
 const THICK := 6.0
 const SAYS := Vector2(0, -34)
 ## How far the bars go up for each watch that answers, in pixels; how long
@@ -81,7 +76,6 @@ var _near: Bell
 var _shown: Array[int] = []
 var _drew := false
 
-static var _art: Array[Texture2D] = []
 
 
 # --- The rule ------------------------------------------------------------------
@@ -153,33 +147,18 @@ func _init(of_view: MapView) -> void:
 		_bar()
 
 
-## tag_bell's pieces, cut once a session: its post, the bell off it, and that
-## bell without its pull, for the heads of those it calls.
-static func _pieces() -> Array[Texture2D]:
-	if _art.is_empty():
-		var post := HamletArt.picture("tag_bell")
-		var bell := post.get_region(HANGS)
-		post.fill_rect(HANGS, Color.TRANSPARENT)
-		for image: Image in [post, bell, bell.get_region(Rect2i(0, 0, 8, 8))]:
-			_art.append(ImageTexture.create_from_image(image))
-	return _art
-
-
+## The small bell over the heads of those it calls.
 static func mark() -> Texture2D:
-	return _pieces()[2]
+	return WorldArt.texture(DungeonArt.MORE, "bell_small")
 
 
+## The bell on `cell`: its frame, and the bell on the frame's hook.
 func _hang(cell: Vector2i) -> Sprite2D:
-	var post := Sprite2D.new()
-	post.texture = _pieces()[0]
-	post.centered = false
-	var root := MapLayer.stand_on(view, post, cell, STANDS)
-	var bell := Sprite2D.new()
-	bell.texture = _pieces()[1]
-	bell.centered = false
-	bell.offset = Vector2(HANGS.position) - HOOK
-	bell.position = post.position + HOOK
-	root.add_child(bell)
+	var frame := DungeonLayer.stand(view, "bell_frame", DungeonLayer.foot_of(cell))
+	var bell := WorldArt.sprite(DungeonArt.MORE, "bell_hung")
+	var hook: Array = WorldArt.about(DungeonArt.MORE, "bell_frame")["hook"]
+	bell.position = Vector2(float(hook[0]), float(hook[1])) - WorldArt.foot(DungeonArt.MORE, "bell_frame")
+	frame.add_child(bell)
 	return bell
 
 
@@ -205,14 +184,7 @@ func _bar() -> void:
 		(shape.shape as RectangleShape2D).size = Vector2(MapView.TILE, MapView.TILE)
 		shape.position = MapView.center(cell)
 		_bars.add_child(shape)
-		var grille := Sprite2D.new()
-		var cut := AtlasTexture.new()
-		cut.atlas = load(PunyDungeon.SHEET)
-		cut.region = Rect2(PunyDungeon.GRILLE % PunyDungeon.COLUMNS * MapView.TILE, PunyDungeon.GRILLE / PunyDungeon.COLUMNS * MapView.TILE, MapView.TILE, MapView.TILE)
-		grille.texture = cut
-		grille.position = MapView.center(cell)
-		add_child(grille)
-		_grilles.append(grille)
+		_grilles.append(DungeonLayer.stand(view, "bars", DungeonLayer.foot_of(cell)))
 	add_child(_bars)
 
 
@@ -364,7 +336,7 @@ func _call_roll(world: World, bell: Bell) -> void:
 		for cell in order:
 			at_cell(cell).again = minf(at_cell(cell).again, GameClock.played() + AGAIN)
 	for grille in _grilles:
-		grille.offset.y = -NOTCH * answered
+		grille.offset.y = -WorldArt.foot(DungeonArt.MORE, "bars").y - NOTCH * answered
 	if answered == order.size():
 		_raise(world)
 

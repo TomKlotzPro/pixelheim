@@ -474,14 +474,9 @@ static func workings(map: MapData, bare: Dictionary) -> Dictionary:
 			var cell := line[i]
 			if not _open(map, bare, cell) or laid.has(cell):
 				continue
-			var ways := 0
-			for j: int in [i - 1, i + 1]:
-				if j < 0 or j >= line.size():
-					continue
-				var step := line[j] - cell
-				ways |= {Vector2i.UP: DungeonArt.N, Vector2i.RIGHT: DungeonArt.E, Vector2i.DOWN: DungeonArt.S, Vector2i.LEFT: DungeonArt.W}[step]
 			laid[cell] = true
-			pieces.append(_piece(cell, "art", DungeonArt.rail(ways), Vector2.ZERO, true))
+			# A tile's own empty pixel all round lies on its neighbours.
+			pieces.append(_piece(cell, "art", "rail_%d" % DungeonLook.ways_of(line, i), -Vector2.ONE, true))
 			out["rails"] += 1
 		# Spoil heaped at its foot, either side of the rails.
 		for side: Vector2i in [Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-2, 2)]:

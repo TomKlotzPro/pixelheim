@@ -121,8 +121,11 @@ var decor_still: ShaderMaterial
 var tile_layer: TileMapLayer
 ## Door signs, above the world and outside the y-sort.
 var props: Node2D
-## A dungeon floor's torches, barrels and stairs (a cleared floor adds stairs down).
-var dungeon_objects: TileMapLayer
+## A dungeon floor's own (DungeonLayer): what is let into its ground, under
+## the rock (the ice, the stairs down, a boss's paving), and what is set over
+## it, under everyone (its gates, its machines).
+var dungeon_ground: Node2D
+var dungeon_objects: Node2D
 ## Chest id -> its sprite, to open or take it.
 var chest_sprites := {}
 ## The door signs: {door, name, about}, for the nameplate.
@@ -188,7 +191,7 @@ var shafts: Array[PointLight2D] = []
 ## floor's in a cave, PIX-255; the ground's in the open air, PIX-398), null
 ## on a map with none; and the cold lights the ice gives back.
 var frozen: ShaderMaterial
-## A dungeon floor's stone (DungeonLayer): the tide raises its water.
+## A dungeon floor's ground (DungeonLayer): the tide raises its water.
 var stone: ShaderMaterial
 var ice_lights: Array[PointLight2D] = []
 ## The ruins burning on the Night of Ash (PIX-197): [{rect, nodes}], in
@@ -598,7 +601,6 @@ func _setup(root: Node) -> void:
 
 func _ground_root(node: Node2D) -> void:
 	ground = node
-	ground.modulate = data.tint
 	under.add_child(ground)
 
 
@@ -742,7 +744,7 @@ static func _dark_beyond(data: MapData) -> ColorRect:
 ## invisible box gone once it's open ground.
 func reopen(cell: Vector2i) -> void:
 	if dungeon_objects != null and data.pieces.has(cell):
-		PunyDungeon.sheet().place(dungeon_objects, cell, int(data.pieces[cell]))
+		DungeonLayer.set_piece(self, cell)
 	if data.is_walkable(cell):
 		tile_layer.erase_cell(cell)
 
@@ -902,6 +904,8 @@ func show_finds() -> void:
 			continue
 		var sprite := Sprite2D.new()
 		sprite.set_meta("snow", PropsLayer.snowy(self, cell))
+		if data.style == "cave":
+			sprite.set_meta("of", DungeonArt.family(dressing["look"]))
 		show_chest(sprite, opened)
 		sprite.position = center(cell)
 		sprite.add_to_group("decor")
@@ -1412,12 +1416,14 @@ func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
 
 
 ## `sprite`, in the middle of its cell, drawn as a chest shut or open, its
-## foot on the cell's: the lid stands up over it, so an open one is taller.
+## foot on the cell's: the lid stands up over it, so an open one is taller. A
+## dungeon's is of its own make (its `of`: DungeonArt's sheets).
 static func show_chest(sprite: Sprite2D, opened: bool) -> void:
+	var of := String(sprite.get_meta("of", "things"))
 	var art := "chest_open" if opened else ("chest_snow" if sprite.get_meta("snow", false) else "chest")
-	sprite.texture = WorldArt.texture("things", art)
+	sprite.texture = WorldArt.texture(of, art)
 	sprite.centered = false
-	sprite.offset = Vector2(0, TILE / 2.0) - WorldArt.foot("things", art)
+	sprite.offset = Vector2(0, TILE / 2.0) - WorldArt.foot(of, art)
 
 
 ## What each signed door says as the hero walks up: the place's name and who

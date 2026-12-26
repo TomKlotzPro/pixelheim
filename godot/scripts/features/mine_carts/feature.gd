@@ -32,7 +32,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var carts := of(world.view)
 	if carts == null or (carts.standing(cell) == null and not carts.buried(cell)):
 		return null
-	return Rect2(Vector2(cell * MapView.TILE) + MineCarts.DRAWN.position, MineCarts.DRAWN.size)
+	return Rect2(DungeonLayer.foot_of(cell) - WorldArt.foot(MineCarts.ART, "cart_full"), WorldArt.size(MineCarts.ART, "cart_full"))
 
 
 func interact(world: World, cell: Vector2i) -> bool:

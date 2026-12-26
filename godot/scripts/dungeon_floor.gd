@@ -164,15 +164,20 @@ static func _regional(laid: Dictionary, spec: Dictionary) -> void:
 	laid["piece_cells"] = placed["cells"]
 
 
+## A set piece's letters, but for those that are the map's own tiles
+## (_set_piece): a wreck's hull (four cells wide), a rib of it and its anchor;
+## a line's rails torn up (two cells), a fallen rock, a lever; a strongbox.
+const PIECES := {"H": "wreck", "R": "rib", "A": "anchor", "=": "rail_bent", "r": "boulder", "l": "lever", "h": "strongbox", "+": ""}
+
+
 ## The set piece's rows laid in `room`'s lower half, centred, a row of
 ## floor all round it, clear of the room's torches and barrels (its top and
-## bottom rows): `=` a hull beam (or a rail), `|` a mast, `w` a wheel, `r`
-## a fallen rock and `l` a lever (the shafts' canary, PIX-255), `h` a
-## strongbox (the Kings' Vault's, PIX-257), drawn on the dungeon sheet over
-## a blocking "wreck" cell; `o` a barrel, `p` a pot; `s`
-## a stone knight and `#` an iron grille (the Greyhold crypt's); `c` the
-## floor's find, a chest's cell; `.` floor. {find, cells (what blocks: the
-## set piece's words go with them), box}.
+## bottom rows): by its letter a piece of the dungeon's own sheet (PIECES,
+## DungeonArt) on a blocking "wreck" cell, `+` a cell that the piece beside or
+## below it covers; `o` what a barrel is there and `p` what a pot is
+## (DungeonLook.STANDS), `s` a statue and `#` a grille; `c` the floor's find, a
+## chest's cell; `.` floor. {find, cells (what blocks: the set piece's words go
+## with them), box}.
 static func _set_piece(map: MapData, room: Rect2i, piece: Dictionary) -> Dictionary:
 	var rows: Array = piece["rows"]
 	var size := Vector2i(String(rows[0]).length(), rows.size())
@@ -185,23 +190,8 @@ static func _set_piece(map: MapData, room: Rect2i, piece: Dictionary) -> Diction
 			var cell := at + Vector2i(x, y)
 			var tile := "wreck"
 			match row[x]:
-				"=":
-					# A beam is two cells long: its left half, then its right.
-					var run := 0
-					while x - run - 1 >= 0 and row[x - run - 1] == "=":
-						run += 1
-					var beam: Array = PunyDungeon.BEAMS[absi(cell.y + x - run) % PunyDungeon.BEAMS.size()]
-					map.pieces[cell] = beam[run % 2]
-				"|":
-					map.pieces[cell] = PunyDungeon.MAST
-				"w":
-					map.pieces[cell] = PunyDungeon.WHEEL
-				"r":
-					map.pieces[cell] = PunyDungeon.BOULDERS[absi(hash(cell)) % PunyDungeon.BOULDERS.size()]
-				"l":
-					map.pieces[cell] = PunyDungeon.LEVER
-				"h":
-					map.pieces[cell] = PunyDungeon.STRONGBOX
+				var letter when PIECES.has(letter):
+					map.pieces[cell] = PIECES[letter]
 				"o":
 					tile = "barrel"
 				"p":

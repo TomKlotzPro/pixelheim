@@ -80,7 +80,6 @@ static func _gate_arches(view: MapView) -> void:
 			var sprite := Sprite2D.new()
 			sprite.centered = false
 			sprite.region_enabled = true
-			sprite.modulate = view.data.tint
 			var piece: int = view.rampart["pieces"][cell]
 			sprite.texture = load(PunyTown.SHEET)
 			sprite.region_rect = Rect2(piece % PunyTown.COLUMNS * TILE, piece / PunyTown.COLUMNS * TILE, TILE, Rampart.ARCH)

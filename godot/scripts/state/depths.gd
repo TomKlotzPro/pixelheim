@@ -147,9 +147,8 @@ static func _deep_floor(map_id: String) -> Dictionary:
 		"forged": int(bottom.get("forged", 0)) + down, "find": like["find"],
 		"plan": {"seed": dice.randi(), "packs": packs, "setPiece": like["plan"]["setPiece"]},
 	}
-	for key: String in ["tint", "light"]:
-		if like.has(key):
-			entry[key] = like[key]
+	if like.has("light"):
+		entry["light"] = like["light"]
 	return entry
 
 
@@ -328,8 +327,6 @@ static func dress(map: MapData) -> MapData:
 	var entry := floor_of(map.id)
 	if entry.is_empty():
 		return map
-	if entry.has("tint"):
-		map.tint = _color(entry["tint"])
 	if entry.has("light"):
 		map.light = _color(entry["light"])
 	# The channels cut across a planned floor (Tide), over what its seed laid.
@@ -359,7 +356,7 @@ static func dress(map: MapData) -> MapData:
 	var door := shortcut_on(map.id)
 	if not door.is_empty():
 		map.grid[door["cell"]] = "sealed"
-		map.pieces[door["cell"]] = PunyDungeon.DOORS[door["look"]][0]
+		map.pieces[door["cell"]] = DungeonLook.DOORS[door["look"]][0]
 	# A deep floor's set piece says nothing (PIX-643 review): its words are
 	# about the floors Fafnyr slept on, and his own speak for the deep.
 	if entry.has("plan") and entry["plan"].has("setPiece") and not entry.has("depth"):
@@ -391,7 +388,7 @@ static func open_lower(map: MapData, hunted: Array, day: int, deepest: int) -> V
 	var at := top(to)
 	map.grid[cell] = "stairwell"
 	map.regions.erase(cell)
-	map.pieces[cell] = PunyDungeon.STAIRS_DOWN
+	map.pieces[cell] = "stair_down"
 	map.portals[cell] = {"kind": "map", "mapId": to, "x": at.x, "y": at.y}
 	return cell
 
@@ -435,7 +432,7 @@ static func boss(dungeon_id: String) -> String:
 
 ## The shortcut out of `map_id`'s dungeon when it's on that floor: {cell,
 ## to (the portal: the dungeon's way in), opened (what's said as it opens),
-## boss, look (PunyDungeon.DOORS: the sea cave's wooden gate, the shafts'
+## boss, look (DungeonLook.DOORS: the sea cave's wooden gate, the shafts'
 ## ore cage, the cellars' north stair), fell (what's said as a way out opens
 ## where the boss fell, PIX-292), sign (where it leads, over a way out as
 ## the hero comes near)}; {} otherwise.
@@ -468,7 +465,7 @@ static func open_shortcut(map: MapData, hunted: Array) -> bool:
 	var door := shortcut_on(map.id)
 	var cell: Vector2i = door["cell"]
 	map.grid[cell] = "cave"
-	map.pieces[cell] = PunyDungeon.DOORS[door["look"]][1]
+	map.pieces[cell] = DungeonLook.DOORS[door["look"]][1]
 	map.portals[cell] = (door["to"] as Dictionary).duplicate()
 	return true
 
@@ -506,7 +503,7 @@ static func open_way_out(map: MapData, cell: Vector2i) -> void:
 	if door.is_empty() or cell == NOWHERE:
 		return
 	map.grid[cell] = "cave"
-	map.pieces[cell] = PunyDungeon.STAIRS
+	map.pieces[cell] = "stair_out"
 	map.portals[cell] = (door["to"] as Dictionary).duplicate()
 
 

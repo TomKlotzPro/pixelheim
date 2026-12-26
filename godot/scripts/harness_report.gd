@@ -1435,7 +1435,7 @@ func field_torches() -> String:
 	if world.view == null or world.map.style != "cave":
 		return ""
 	var torches: Array[Vector2i] = world.view.wall_torches
-	var loose := torches.filter(func(cell: Vector2i) -> bool: return not PunyDungeon.on_face(world.map.grid, cell)).size()
+	var loose := torches.filter(func(cell: Vector2i) -> bool: return not DungeonLook.on_face(world.map.grid, cell)).size()
 	return str(torches.size()) + (" %d loose" % loose if loose > 0 else "")
 
 

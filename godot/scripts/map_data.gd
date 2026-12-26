@@ -33,11 +33,10 @@ var variant := ""
 ## How a map is drawn when it isn't the open air: "cave" draws it in dungeon
 ## stone (the sea cave, PIX-165).
 var style := ""
-## A cast over the whole map's ground (the ice cave's frost, PIX-169).
-var tint := Color.WHITE
 ## A region dungeon's floor (PIX-255): its own dark under the ground (alpha
-## 0: the usual), what the dungeon sheet draws over a cell (a wreck's beams,
-## a door in the rock: cell -> tile), and the words E reads facing a cell.
+## 0: the usual), what stands on a cell besides what its tile says (a wreck's
+## hull, a door in the rock: cell -> the piece's name on its dungeon's sheet,
+## "" under its neighbour's), and the words E reads facing a cell.
 var light := Color(0, 0, 0, 0)
 var pieces := {}
 var notes := {}
@@ -85,9 +84,6 @@ static func load_from(path: String) -> MapData:
 	data.size = Vector2i(int(doc["width"]), int(doc["height"]))
 	data.spawn = Vector2i(int(doc["spawn"]["x"]), int(doc["spawn"]["y"]))
 	data.style = String(doc.get("style", ""))
-	if doc.has("tint"):
-		var tint: Array = doc["tint"]
-		data.tint = Color(float(tint[0]), float(tint[1]), float(tint[2]))
 	var tiles: Array = doc["tiles"]
 	for y in tiles.size():
 		var row: Array = tiles[y]
