@@ -8,27 +8,28 @@ SMALL = {
         ...........22.
         ......2222221.
         .222222222214.
-        12222AAB222144
-        4412AABBBB1444
-        4444ABABBDD444
-        4444BBAABDD444
-        .444BBBBDDD444
-        .4433BBDDD3344
-        .433BD333BD333
-        .33BD33..BD...
-        ..............''', ivory='.1234', red='EDBA'),
+        12222AAA222144
+        4412AALBBB1444
+        4444ALBBBD4444
+        4444ABBBBD4444
+        .444BBBBDD3444
+        .4433BDDD33344
+        .4333sS3sS3333
+        .333sS333sS...
+        ....sS........''', ivory='.1234', red='.DBAL', ember='.Ss'),
     'letter_wenna': by_hand('''
         .55...........
-        .44444t4......
-        .54444t4444444
-        .55TT4t4TT4455
+        .44444444.....
+        .5444444444444
+        .5tT55555TT455
+        .5tTTT5TTTU555
         .5tTTTtTTTU555
-        ttTUTTtTTUTttt
-        555UTTVTTU5555
-        5555TUVUT5555.
-        555TU5T5UT555.
-        rr5U55T555U44.
-        .....rT444444.
+        ttTTTTVTTTUttt
+        55TT5TVU5UU555
+        5555TU5TU5555.
+        555TU555TU555.
+        rr5U55555U444.
+        .....r4444444.
         ...........33.''', thaw='...345', water='.VUTt', rust='....r'),
     'letter_pell': by_hand('''
         ..........yyy.
@@ -323,13 +324,13 @@ MARKS = {
         .333...333432.
         ...........32.''', pale='012345', red='..r', moss='...g', blue='..b'),
     'screens/stats': by_hand('''
-        E............e
-        EE..........ed
+        .E..........e.
         Ee...4443...ed
-        Eee.444333.eed
-        .Ee44w43332ed.
-        .eeg444333Ged.
-        ..d44443333d..
+        Ee..444433..ed
+        Eee44w44333eed
+        .Ee44444333ed.
+        ..g44444333G..
+        ..4444443333..
         ..gggggggggG..
         ..GGGGggGGGd..
         ......gG......
