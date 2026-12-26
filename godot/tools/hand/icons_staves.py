@@ -1,6 +1,6 @@
 """The bows, the staves, the wands and a few odd things, by our own hand (icons.py packs them). A bow lies strung on the
 diagonal, its belly to the upper left, and is told by its limbs; a staff or a wand by its head, at the upper left."""
-from icons_blades import across, bar, chip, disc, dots, flip, form, grip, pole, shape, slant, small, tube
+from icons_blades import across, bar, disc, dots, flip, form, grip, pole, shape, slant, small, tube
 from icons_flasks import bare, petals
 from icons_food import curve
 from things_shapes import *
@@ -158,20 +158,20 @@ SMALL = {
         '..........kkkK',
         '...........kkk'], uV=('umbra', 2), w=('umbra', 4), kK=('blackiron', 2), gG=('gilt', 2)),
     'rime_staff': small([
-        '....ww........',
-        '....wwb..w....',
-        '.ww.iwb.ww....',
-        '..wwbwbwwi....',
-        '..iwwowwib....',
-        '.bbbooobbb....',
-        '.wwwwowwwww...',
-        'wwiibwbiiii...',
-        '....wwib......',
-        '...wwi.bpP....',
-        '...wi...opP...',
-        '.........opP..',
-        '..........opP.',
-        '...........opP'], bi=('ice', 1), w=('ice', 5), o=('gilt', 3), opP=('snow', 2)),
+        '....ii........',
+        '....ib..ww....',
+        '....ib.wwi....',
+        'ww..cbwwi.....',
+        '.wwwwoowi.....',
+        '..iiioocbii...',
+        '....cwwcbbbi..',
+        '..ibcwic......',
+        '.iib.wi.qpP...',
+        '.ib..wi..qpP..',
+        '......w...qpP.',
+        '...........qpP',
+        '............qp',
+        '..............'], cb=('ice', 1), i=('ice', 4), w=('ice', 5), o=('gilt', 3), qpP=('snow', 2)),
     'briarwood_staff': small([
         '....t.........',
         '....bBBb..t...',
@@ -233,20 +233,20 @@ SMALL = {
         '.....mmMmM.abB',
         '............ab'], Mdml=('silver', 0), w=('silver', 4), qoP=('hoar', 2), gG=('silver', 1), abB=('woad', 0), k=('ink', 0)),
     'emberwood_staff': small([
-        '........y.....',
-        'yy.....yor....',
-        '.yoy...yor....',
-        '..yooy.yor....',
-        '..ryooyyor....',
-        '...ryoooork.ff',
-        '....ryoorhhef.',
-        'yyyyyroorhhe..',
-        '.roooohhhhH...',
-        '...rrrkhhhhH..',
-        '....eehhmhhH..',
-        '...ee...mhhhH.',
-        '.........mhhhH',
-        '..........mhhh'], mhH=('timber', 2), k=('timber', 1), ro=('ember', 3), y=('ember', 5), ef=('leaf', 4)),
+        'y.......y.....',
+        '.yY....yY.....',
+        '.Yoo...oYd....',
+        '..roo..ord....',
+        '..droo.ord.ff.',
+        '...drooord.fe.',
+        '....drokrhee..',
+        'yY...drkhhe...',
+        '.YoooodkhhH...',
+        '..rrrrkhhhH...',
+        '...dddk.mhhH..',
+        '.....ee..mhhH.',
+        '....fe....mhhH',
+        '...........mhh'], mhH=('timber', 2), k=('timber', 0), dro=('ember', 2), Yy=('flame', 2), ef=('leaf', 4)),
     'stormglass_wand': small([
         '.gG...........',
         'gGiw..........',
@@ -343,16 +343,18 @@ SMALL = {
 # ------------------------------------------------------------------ the bows, large
 
 def hunting_bow(c):
-    """Four cuts on the upper limb for the family, a green one for the goblins."""
-    half = [(6, 6), (8.5, 4), (13, 3), (18, 3), (23, 4)]
+    """Broad and short, for the woods. Three cuts for the family, a green one for the goblins."""
     string(c, 24, 5)
-    m = limb(half, 1.9, .9) | limb(flip(half), 1.9, .9)
+    out = [(6.4, 6.4), (9.4, 4.6), (13, 3.7)], [(13, 3.7), (18, 3.2), (23.4, 4.2)]
+    m = np.any([limb(way(half), *r) for half, r in zip(out, ((1.5, 2.2), (2.2, .9))) for way in (list, flip)], axis=0)
     form(c, m, 'timber', 3)
     wound(c, m, -5, 5, C('oxblood', 3), C('oxblood', 2))
-    for d in (7, -8, 18, -19):
+    for d in (-6, 6):
+        wound(c, m, d, d, C('canvas', 4))
+    for d in (-18, 18):
         wound(c, m, d, d + 1, C('canvas', 4))
     for x in (11, 13, 15):
-        c.line(x, 2, x, 3, C('timber', 1))
+        c.line(x, 2, x, 3, C('timber', 0))
     c.line(17, 2, 17, 3, C('leaf', 4))
 
 
@@ -595,24 +597,24 @@ def emberwood_staff(c):
 
 def stormglass_wand(c):
     """It has rained in there all morning: look at the bottom."""
-    slant(c, lambda s, d: None if not 3 <= s <= 33 or abs(d) > 6 else C('ice', 5 if d > 4 else 4 if d > 3 else 2 if d < -4 else 3))
+    slant(c, lambda s, d: None if not 8 <= s <= 34 or abs(d) > 6 else C('ice', 5 if d > 4 else 4 if d > 3 else 2 if d < -4 else 3))
     yy, xx = np.mgrid[0:28, 0:28]
-    c.fill((c.c == C('ice', 3)) & (yy > 16), 'woad', 2)
-    c.fill((c.c == C('ice', 2)) & (yy > 16), 'woad', 1)
-    c.map(4, 5, """
+    c.fill((c.c == C('ice', 3)) & (yy > 17), 'woad', 2)
+    c.fill((c.c == C('ice', 2)) & (yy > 17), 'woad', 1)
+    c.map(5, 6, """
         ...ccb.......
         .ccbbba......
         cbbbbbaa.....
         .bbaaaaa.....
-        .aaYYa.a.....
-        ...YYr..r....
-        ..YYYYr..r...
-        ....YY.r.....
-        ...YY...r....
-        ...Y.........""".split(), key(slate='.abc', flame='...Y', woad='..r'))
-    bar(c, 0, 4, 4, [C('gilt', t) for t in (3, 3, 3, 2, 1)])
-    bar(c, 32, 35, 6, [C('gilt', t) for t in (4, 3, 2, 1)])
-    grip(c, 36, 46, 4, 'woad', 0)
+        .aaaYYa......
+        ....YY.r.r...
+        ...YYYY.r.r..
+        .....YY..r...
+        ....YY.r..r..
+        ....Y...r....""".split(), key(slate='.abc', flame='...Y', woad='..r'))
+    bar(c, 5, 9, 5, [C('gilt', t) for t in (4, 3, 3, 2, 1)])
+    bar(c, 33, 36, 6, [C('gilt', t) for t in (4, 3, 2, 1)])
+    grip(c, 37, 46, 4, 'woad', 0)
     bar(c, 46, 50, 4, [C('gilt', t) for t in (3, 3, 2, 1, 1)])
 
 
