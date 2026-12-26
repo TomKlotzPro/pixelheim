@@ -1,6 +1,6 @@
 """Those who wish one no harm: the cat, the dog, the farm's animals, a frog, a sparrow. Drawn by beasts.py, with its forms."""
 import numpy as np
-from beasts import BIRD, FARM, PET, Pose, Stage, on_four, stride
+from beasts import BIRD, FARM, GRAZE, PET, Pose, Stage, on_four, stride
 from kit import *
 
 
@@ -131,7 +131,7 @@ def cat(row, act, i):
             rows = rows[:4] + [rows[4]] + rows[4:]
         s.map(s.mid - 8, s.floor - len(rows) + 1, rows, key)
         return s.done()
-    a, b, c, d = stride(i, 6, .8)
+    a, b, c, d = stride(i, 6, 1)
     bob = (0, .8, .3, 0, .8, .3)[i]
     sway = (0, .8, 1.2, .8, 0, -.4)[i]
     p = Pose((-5.5, 8.2 + bob * .5), (3.5, 7.8 + bob), (6.4, 11.4 + bob), ((3.6 + a[0], a[1]), (3.6 + b[0], b[1]), (-6 + c[0], c[1]), (-5.4 + d[0], d[1])),
@@ -222,7 +222,7 @@ def dog(row, act, i):
         p = Pose((-6, 9.6), (3, 9.6 + (i % 2) * .4), (6, 14 + (i % 2) * .5), ((2.6, 0), (5, 0), (-7.4, 0), (-4.4, 0)),
                  [(-8.4, 11.4, 1.2), (-10.4, 14 + abs(wag), 1.5), (-10.2 + wag * 2.4, 17.6 - abs(wag) * .6, 1.2)], 'pant' if i % 2 else 'calm')
     else:
-        a, b, c, d = stride(i, 6, .95)
+        a, b, c, d = stride(i, 6, 1.1)
         bob, wag = (0, 1, .3, 0, 1, .3)[i], (0, 1, 1, 0, -1, -1)[i]
         p = Pose((-6, 9.6 + bob * .5), (3.4, 9.5 + bob), (6.4, 13.6 + bob), ((3.6 + a[0], a[1]), (3.6 + b[0], b[1]), (-7 + c[0], c[1]), (-6.4 + d[0], d[1])),
                  [(-8.4, 11.4, 1.2), (-10.6, 13.6, 1.5), (-11.4 + wag * 1.2, 17, 1.2)], 'pant' if i in (1, 2, 4, 5) else 'calm')
@@ -372,7 +372,7 @@ def sheep(row, act, i):
     if act == 'sleep':
         p = Pose((-3.6, 5.4 + i * .5), (3, 5.2 + i * .4), (8, 8), ((4, 0), (2, 0), (-4, 0), (-3, 0)), [(-8, 6, 1.4), (-9, 5, 1.4)], 'shut', flat=True)
     else:
-        a, b, c, d = stride(i, 4, .6) if act == 'walk' else ((0, 0),) * 4
+        a, b, c, d = stride(i, 4, .8) if act == 'walk' else ((0, 0),) * 4
         bob = (0, 1, 0, 1)[i] * .7 if act == 'walk' else 0
         p = Pose((-3.6, 8.6 + bob), (3, 8.4 + bob), (8, 11 + bob - (act == 'idle' and i) * .2), ((3 + a[0], a[1]), (5 + b[0], b[1]), (-6 + c[0], c[1]), (-3 + d[0], d[1])),
                  [(-8, 9, 1.5), (-9, 7, 1.5)], 'chew' if act == 'idle' and i else 'calm')
@@ -430,7 +430,7 @@ def pig(row, act, i):
     if act == 'sleep':
         p = Pose((-4, 4.6 + i * .5), (3, 4.4 + i * .4), (7.4, 5.4), ((8, 0), (5, 0), (-3, 0), (-1, 0)), [(x, y - 4, r) for x, y, r in curl], 'shut', flat=True)
     else:
-        a, b, c, d = stride(i, 4, .6) if act == 'walk' else ((0, 0),) * 4
+        a, b, c, d = stride(i, 4, .8) if act == 'walk' else ((0, 0),) * 4
         bob = (0, 1, 0, 1)[i] * .7 if act == 'walk' else 0
         p = Pose((-4, 7 + bob), (3, 6.8 + bob), (7.2, 7.8 + bob - (act == 'idle' and i) * 1.2), ((2.4 + a[0], a[1]), (4.4 + b[0], b[1]), (-6.4 + c[0], c[1]), (-3.4 + d[0], d[1])), curl, 'chew' if act == 'idle' and i else 'calm')
     on_four(s, row, p, {'ramp': 'petal', 'tones': (4, 3, 2, 1), 'cuts': (.1, .55, .84), 'round': (5.1, 5.1, 5.), 'leg': (1.6, 1.3, 1.1), 'paw': .3, 'heads': PIG, 'key': coat('petal'), 'hoof': 'petal', 'paws': (1, 1, 0, 0), 'thigh': 1.1, 'knee': .2, 'hock': .5})
@@ -738,11 +738,11 @@ CAST = {
     'hen_white': (hen('hen_white'), FARM, [9, 13, 14, 15], ()),
     'hen_brown': (hen('hen_brown'), FARM, [9, 13, 14, 15], ()),
     'chick': (chick, FARM, [12, 20, 8, 8], ()),
-    'sheep': (sheep, FARM, [4, 9, 24, 19], ()),
-    'pig': (pig, FARM, [4, 12, 24, 16], ()),
-    'cow': (cow, FARM, [5, 15, 37, 25], ()),
-    'bull': (bull, FARM, [5, 13, 38, 27], ()),
-    'horse': (horse, FARM, [5, 5, 40, 35], ()),
+    'sheep': (sheep, GRAZE, [4, 9, 24, 19], ()),
+    'pig': (pig, GRAZE, [4, 12, 24, 16], ()),
+    'cow': (cow, GRAZE, [5, 15, 37, 25], ()),
+    'bull': (bull, GRAZE, [5, 13, 38, 27], ()),
+    'horse': (horse, GRAZE, [5, 5, 40, 35], ()),
     'frog': (frog, FARM, [10, 20, 12, 8], ('walk',)),
     'sparrow': (sparrow, BIRD, [11, 20, 10, 8], ('walk', 'fly')),
 }
