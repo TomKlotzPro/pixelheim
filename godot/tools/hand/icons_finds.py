@@ -183,6 +183,153 @@ bccb3322bb32cb
 ....4434432ffe
 ......3322eee.
 ..........22..''', ash='..2345', ember='....e', flame='.f'),
+    'medal_every_bounty': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+44444444444443
+4tttttttttttt3
+4tpnptpnptpnp3
+4tppptppptppp3
+4sppqsppqsppq2
+4tttttttttttt2
+4uuuuuuuuuuuu2
+33222222222222''', madder='.rR', copper='..lL', gilt='..234', oak='.stu', canvas='...qp', rust='.n'),
+    'medal_slayer': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+....444433....
+...4kbkkbk3...
+..4bkbkkbkb2..
+..4bkkbbkkb2..
+..4kkbbbbkk2..
+..3kbbbbbbk2..
+...3kbkkbk2...
+...TT3TT2TT...
+...Tt.Tt.Tt...
+....t..t..t...''', robe='.rR', oxblood='...lL', iron='..234', jet='..k', straw='...b', ivory='..tT'),
+    'medal_dressed': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+..5555555554..
+..5BBBBssss3..
+..5BBBBssss3..
+..5BBBBssst3..
+..4ssssBBBb2..
+..4ssssBBbb2..
+...4sssBBb2...
+....4ssBb2....
+.....4sb2.....
+......42......''', woad='.bB', blue='.rR', slate='...lL', iron='..2345', silver='..ts'),
+    'medal_seen_all': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+..www....vvv..
+GwwwwwkvwwwvvG
+GwwjjwkvhhhwvG
+GwjjjJkvwwwwvG
+GwjJJJkvhhwwvG
+GwwwwwkvwwwvvG
+GwbbwwkvhhwvvG
+GvvwwwkvwwvvvG
+GGGGvvkvvGGGGg
+..gGGGkGGGgg..''', pine='.rR', deep='.gG.l', leaf='....L', ivory='...vw', oak='.k.bh', moss='..Jj'),
+    'medal_letters': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+55555555555554
+54333333333342
+54543333334342
+54454333345332
+54445444454332
+54444rRR444332
+54445rrR544332
+54454444454332
+54544444444442
+44333333333332''', iron='..2345', red='.rR', linen='...lL'),
+    'medal_full_house': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+......43......
+....444332....
+...44433322...
+.444444333322.
+44444443333322
+..wyywyywyyv..
+..wyywyywyyv..
+..wwwwwwwwvv..
+..wyywyywyyv..
+..vvvvvvvvvv..''', water='.rR.L', tide='...l', madder='..234', flame='...y', oldcopper='..vw'),
+    'medal_threads': by_hand('''
+.RRR......RRr.
+RLLRR....RLLRr
+RLrrRR..RRrrRr
+RRrrRRLRRRrrRr
+.RRRRRLrRRRRr.
+..RRr.Rr.RRr..
+.RRr.4443.RRr.
+RRr.444333.RRr
+Rr.44RrRr33.Rr
+...44333332...
+...43RrRr32...
+...33333322...
+....332222....''', wine='.rRL', gilt='..234'),
+    'medal_postmaster': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+ww.ww.ww.ww.ww
+wBBBBBBBBBBBBw
+.BBgggBBBBBgB.
+wBgBBBgBBgggBw
+wBgBBBggggggBw
+.BgBBBgBhhhhB.
+wBBghhBBBBhhkw
+wBhBBBBBBBBBkk
+.BBBBBBBBBBkek
+ww.ww.ww.ww.k.''', gilt='..hg', straw='.lr.L', gold='....R', woad='.B', ivory='....w', cinder='.k', ember='....e'),
+    'medal_reach_lit': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+...44444443...
+..4nnnnnnnn3..
+.4nnnnnmnnnn3.
+.4nnnnmMpnnn3.
+.4nnnmMppnnn2.
+.4onnmMpppno2.
+.3ynmMMpppny2.
+.3nnonnnnonn2.
+..3nynnnnyn2..
+...33222222...''', regal='.nrR', lilac='..l', votive='..L', gilt='..234', flame='.oy', slate='..pm', snow='...M'),
+    'medal_keepsakes': by_hand('''
+.RRLRR..rrlrr.
+..RRLRRrrlrr..
+...RRLRrlrr...
+....RRLlrr....
+....kkkkkk....
+...kc4554ck...
+..kc4cccc4ck..
+.kec555543ckk.
+.kcc454432cck.
+.kccc54432cek.
+.kkcc54332ckk.
+..kccc432cck..
+...kkcccckk...
+....kkekkk....''', ash='..rR', cinder='....lL', char='.kc', silver='.2345', ember='....e'),
 }
 
 
