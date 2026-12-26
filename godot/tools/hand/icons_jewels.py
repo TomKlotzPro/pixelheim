@@ -102,20 +102,20 @@ LLLl......llll
 ..c11111000c..
 ...ccccccdd...''', umber='..uU', oldgold='..t.T', ice='.dcbaw', glacier='0123'),
     'rabbit_foot': by_hand('''
-......GGgg....
-.....G....g...
-.....GGGggf...
-......GGgf....
-.....444332...
-.....544332...
-....54443322..
-....5444332...
-...w5544332...
-..wwww44332...
-..wwwww5432...
-..wwvwwv443...
-..wwvwwvww....
-...n..n..n....''', gilt='..fgG', hide='..2345', ivory='...vw', cocoa='.n'),
+........GGgg..
+.......G....g.
+.......g....G.
+.......G....g.
+........GGgf..
+.......554432.
+......5554432.
+.....55544322.
+....55544432..
+..w55544432...
+.wwww554432...
+wwvwww4432....
+wvwwvww3......
+.n.wn.n.......''', gilt='..fgG', hide='..2345', ivory='...vw', cocoa='.n'),
     'fang_necklace': by_hand('''
 ....uUUUUu....
 ..uU......Uu..
@@ -342,16 +342,16 @@ GgggEGhhShhgE.
 ......ggEEE...''', oldgold='.eEgGH', cocoa='..h', skin='..sSX', red='.qrR', ivory='...w', woad='..p'),
     'marens_promise': by_hand('''
 ............44
-....444443.43.
+....444433.43.
 ..4433333333..
-.443111111332.
-.431411114132.
-.4311xyyx1132.
+.435411115432.
+.434411114332.
+.4311xYYx1132.
 4311xYYyyx1132
 4311yYyyyx1122
-.3111xyxx1122.
-.331311112122.
-.333111111222.
+.3111yyxx1122.
+.325411114322.
+.334311113222.
 ..3322222222..
 .33.222222....
 33............''', tarnish='012345', gilt='..xyY'),
@@ -499,26 +499,26 @@ TTTttQQ
 
 def rabbit_foot(c):
     """The rabbit's own opinion is not recorded."""
-    cord(c, 'gilt', tones=(4, 2, 2))
-    c.map(5, 9, """
-.....GGgggff....
-.....GGgggff....
-.....eGeGefe....
-....54444332....
-...554443332....
-...55444433322..
-....5544433322..
-...555444333222.
-..w5554444333...
-.wwww5544433322.
-..wwww554443332.
-.wwwwwww54443322
-wwwwwwwww544332.
-wwwvwwwwvw54332.
-wwwvwwwwvwww32..
-.wwvwwwwvwwv....
-.wv..wwv.wwv....
-..n...n...n.....""".split(), key(gilt='.efgG', hide='..2345', ivory='..vw', cocoa='n'))
+    cord(c, 'gilt', x=14, tones=(4, 2, 2))
+    c.map(1, 9, """
+...............GGGgff
+...............GGgggff
+..............eGGeggef
+.............55e44e33e
+............5554443332
+...........5554444332
+.........555554444332
+.........55554444333222
+.......555555444433322
+......555555444433322
+.....w555554444333222
+...wwww5ww4444333322
+..wwwwwwwww443333222
+.wwwwwwwwwww4433222
+wwwwwwwwwwwwv43322
+wwwwvwwwwwvwww322
+wwvv.wwwwv.wwvv
+.N...vNvv...Nv""".split(), key(gilt='.efgG', hide='..2345', ivory='..vw', jet='...N'))
 
 
 def fang_necklace(c):
