@@ -50,14 +50,6 @@ def ring(h, ny, nx, seed, w=W):
     return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
 
 
-def patches(n, seed, by=22):
-    """Noise for a floor of 128 px, bent so that no grid shows through."""
-    y, x = np.mgrid[0:W, 0:W]
-    dy, dx = by * (ring(W, 5, 5, seed + 1) - .5), by * (ring(W, 5, 5, seed + 2) - .5)
-    at = (np.round(y + dy).astype(int) % W, np.round(x + dx).astype(int) % W)
-    return (.72 * ring(W, n, n, seed) + .28 * ring(W, 3 * n, 3 * n, seed + 3))[at]
-
-
 def tile16(code, where=None):
     """A 16 x 16 map of codes as a piece."""
     c = Cel(18, 18)
@@ -490,7 +482,7 @@ def sea_rock():
     for x, y, w in ((19, 27, 4), (24, 29, 3), (88, 13, 4), (61, 70, 4), (66, 72, 3), (110, 98, 4), (35, 109, 4), (9, 84, 3), (100, 47, 4)):
         pebble(b, x, y, w, 'silt', 2)
     out.update(floors(b))
-    out.update(ways('silt', (4, 3, 2), 49))
+    out.update(trodden('silt', 3, 49))
     return out
 
 
@@ -549,10 +541,7 @@ def mine_rock():
 
     b = Band(W)
     b.fill(b.yy >= 0, 'pit', 3)
-    for i in range(17):  # spoil, trodden in: two or three together
-        x, y = g.integers(0, W, 2)
-        for k in range(int(g.integers(1, 4))):
-            pebble(b, x + k * 4 - 3 + .5, y + int(g.integers(-2, 3)) + .5, float(g.choice([3, 4, 5, 6])), 'pit', 3)
+    spoil(b, ((14, 22, 8, 2), (54, 9, 5, 1), (92, 31, 9, 3), (30, 63, 6, 0), (75, 74, 7, 2), (113, 90, 5, 1), (49, 109, 8, 1), (9, 101, 4, 1), (103, 57, 4, 0)), 'pit', 3, 75)
     out.update(floors(b))
     out.update(ways('pit', (4, 3, 2), 76))
     return out
@@ -605,10 +594,12 @@ def ice_rock():
     out.update(feet(f))
 
     b = Band(W)
-    b.fill(b.yy >= 0, 'glacier', np.where(b.whole(patches(8, 91, 16)) > .57, 4, 3))
+    y, x = np.mgrid[0:W, 0:W]
+    blown = .7 * ring(W, 12, 4, 91) + .3 * ring(W, 25, 9, 92)  # snow the draught has drawn out over the bare ice, all one way
+    b.fill(b.yy >= 0, 'glacier', np.where(b.whole(blown[y, (x + np.round(15 * np.sin(y * np.pi / 64)).astype(int)) % W]) > .5, 4, 3))
     tidy_band(b, 3)
     out.update(floors(b))
-    out.update(ways('glacier', (5, 4, 2), 97))
+    out.update(trodden('glacier', 4, 97))
     return out
 
 
@@ -718,7 +709,38 @@ def vault_rock():
         while x < end - 15:
             row.append(x); x += int(g.choice([22, 26, 30, 34, 39]))
         joints.append(row)
-    courses(b, (0, 21, 43, 64, 86, 107, 128), joints, R, 109, (3,), sag=.5, calm=True, chip=.4)
+    courses(b, (0, 21, 43, 64, 86, 107, 128), joints, R, 109, (3,), sag=.5, calm=True, chip=.25)
+    gone = b.c == C(R, 1)  # a corner that has gone is a shallow place, not a hole: only the joint is deep
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        gone = gone & move(gone, dx, dy)
+    b.fill(grow(gone), R, 2)
     out.update(floors(b))
     out.update(ways('ash', (2, 1, 1), 110))
     return out
+
+
+def trodden(ramp, tone, seed):
+    """A way beaten flat, three of each: what wind and water had drawn is gone from it, and here and there a foot has left its mark."""
+    out = {}
+    for m in range(16):
+        for v in range(3):
+            deep, _ = edge(m, 40 + v, 3, 2.6, 6)
+            g, code = rng(seed + m * 3 + v), np.full((16, 16), C(ramp, tone))
+            upright = m & 5 and not m & 10
+            for k in range(2 - v):  # the right foot, the left foot
+                a, b = (5, 9)[k] + int(g.integers(0, 2)), (2, 10)[k ^ (m % 2)] + int(g.integers(0, 3))
+                x, y, w, h = (a, b, 2, 3) if upright else (b, a, 3, 2)
+                code[y:y + h, x:x + w] = C(ramp, tone - 1); code[y + h, x:x + w] = C(ramp, tone + 1)
+            out['worn_%d%s' % (m, '_%d' % (v + 1) if v else '')] = (tile16(code, deep >= 0), dict(TILE, **OVER))
+    return out
+
+
+def spoil(b, places, ramp, tone, seed):
+    """Stones trodden into a floor, no two places alike: (x, y, width of the great one, how many broke off it)."""
+    g = rng(seed)
+    for i, (x, y, w, n) in enumerate(places):
+        for k in range(n + 1):
+            s = w if not k else g.uniform(2.6, 4)
+            px, py = (x, y) if not k else (x + g.choice([-1, 1]) * (w * .6 + 2.5 * k), y + g.uniform(-3, 4))
+            a = np.linspace(0, 6.28, 7)[:6] + g.uniform(-.35, .35, 6)
+            stone(b, list(zip(px + s / 2 * np.cos(a), py + s * .32 * np.sin(a))), ramp, tone, seed * 20 + i * 5 + k, turn=1, chip=0)

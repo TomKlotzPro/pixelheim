@@ -1,5 +1,5 @@
 {
-  "anchor": {"at": [187, 0, 27, 39], "frames": 1, "foot": [13, 38], "cells": [1, 1], "lies": "stand"},
+  "anchor": {"at": [187, 0, 27, 35], "frames": 1, "foot": [13, 34], "cells": [1, 1], "lies": "stand"},
   "barrel": {"at": [833, 0, 21, 25], "frames": 1, "foot": [10, 24], "cells": [1, 1], "lies": "stand"},
   "boulder": {"at": [854, 0, 27, 25], "frames": 1, "foot": [13, 24], "cells": [1, 1], "lies": "stand"},
   "cap_0": {"at": [923, 0, 18, 18], "frames": 1, "foot": [9, 17], "cell": [1, 1], "over": true},

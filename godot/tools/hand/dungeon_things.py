@@ -140,37 +140,22 @@ def gate(ramp, shut, bar=('blackiron', 3), lock=('oldgold', 2), lip=3, trim=None
     return stand(c, cells=(1, 1) if shut else (0, 0))
 
 
-def chest(wood, band, is_open, tones=3, inside=('oldgold', 3)):
-    """A chest of the place: `wood` and `band` its matters."""
-    c, yy, xx = canvas(22, 28 if is_open else 22)
-    y = c.h - 2
-    B = lambda t: C(band, t)
-    body = 9
-    if is_open:  # the lid thrown back, what it hid shining
-        c.rect(3, y - 23, 18, y - 9, C(wood, tones - 2)); c.rect(3, y - 23, 18, y - 22, B(4)); c.rect(4, y - 21, 17, y - 11, C(wood, 0))
-        for x in (3, 18):
-            c.rect(x, y - 23, x, y - 9, B(3))
-        c.rect(2, y - 11, 19, y - 8, INK)
-        for i, x in enumerate(range(4, 18, 2)):
-            t = (2, 3, 2, 4, 3, 2, 3)[i]
-            for px, py, q in ((x, y - 9, t), (x + 1, y - 9, t - 1), (x, y - 10 - i % 2, min(4, t + 1))):
-                c.dot(px, py, C(inside[0], q)); c.glow[py, px] = C(inside[0], q)
-    else:
-        for j in range(8):  # the lid, a little domed
-            a = 2 if j else 3
-            t = (tones + 2, tones + 1, tones + 1, tones, tones, tones - 1, tones - 1, tones - 2)[j]
-            c.rect(a, y - 17 + j, 21 - a, y - 17 + j, C(wood, t))
-        c.rect(3, y - 17, 18, y - 17, B(5)); c.rect(2, y - 10, 19, y - 9, B(3)); c.rect(2, y - 10, 19, y - 10, B(4)); c.rect(2, y - 9, 19, y - 9, B(1))
-    c.rect(2, y - 8, 19, y, C(wood, tones)); c.rect(2, y - 8, 19, y - 8, C(wood, tones - 2)); c.rect(2, y - 4, 19, y - 4, C(wood, tones - 1)); c.rect(2, y - 3, 19, y - 3, C(wood, tones + 1))
-    c.rect(2, y, 19, y, B(1)); c.rect(2, y - 1, 19, y - 1, B(3))
-    for x, t in ((2, 4), (6, 4), (14, 3), (18, 3)):
-        top = y - 8 if is_open else y - 16
-        c.rect(x, top, x, y, B(t)); c.rect(x + 1, top, x + 1, y, B(t - 2))
-    c.rect(9, y - 11 if not is_open else y - 8, 12, y - 5, B(3)); c.rect(9, y - 11 if not is_open else y - 8, 12, y - 11 if not is_open else y - 8, B(5)); c.rect(10, y - 8, 11, y - 7, INK)
+def chest(wood, band, is_open, tones=3):
+    """A chest that has been carried a long way: two iron bands, irons on its corners, a lid that has sunk a little. `wood` and `band`: its matters."""
+    key = dict({'k': INK, 'l': C(band, 0)}, **{k: C(wood, max(0, tones + d)) for k, d in zip('abcde', (2, 1, 0, -1, -2))}, **{k: C(band, t) for k, t in zip('HIJKL', (5, 4, 3, 2, 1))})
+    key.update({k: C('oldgold', t) for k, t in zip('Gygz', (4, 3, 2, 1))})
+    rows = CHEST_LID + CHEST[9:] if is_open else CHEST
+    c = canvas(22, len(rows) + 4)[0]
+    c.map(2, 2, rows, key)
+    if is_open:  # a coin or two catches what light there is
+        for y, row in enumerate(rows):
+            for x, k in enumerate(row):
+                if k == 'G':
+                    c.glow[y + 2, x + 2] = key['G']
     return stand(c)
 
 
-def barrel(wood=T, tones=0, hoop=S):
+def barrel(wood=T, tones=0):
     c, yy, xx = canvas(20, 24)
     drum(c, 9.5, 4, 22, 6.2, 1.8, hoops=(7, 8, 17, 18), ramp=wood, lift=tones)
     top = ellipse(24, 20, 9.5, 4, 6.6, 2.4)
@@ -180,15 +165,21 @@ def barrel(wood=T, tones=0, hoop=S):
 
 
 def crate(wood=T, tones=0):
+    """Two boards of its front have sprung, and its foot has stood in the wet."""
     c, yy, xx = canvas(20, 22)
     c.rect(2, 3, 17, 20, C(wood, 2 + tones))
     c.rect(2, 3, 17, 7, C(wood, 4 + tones)); c.rect(3, 5, 16, 5, C(wood, 3 + tones)); c.rect(2, 7, 17, 7, C(wood, 1 + tones))  # its lid, from above
+    c.line(11, 3, 12, 6, C(wood, 1 + tones))
     for k in range(3):
         plank(c, 4, 9 + k * 4, 15, 12 + k * 4, 3 + tones - (k == 1), wood)
+    c.fill(poly(22, 20, [(10, 13), (15, 13), (15, 15), (12, 16), (11, 14.6)]), wood, 0); c.dot(11, 13, C(wood, 1 + tones)); c.line(12, 16, 14, 16, C(wood, 4 + tones))
     for i in range(10):  # the brace
         c.dot(5 + i, 19 - i, C(wood, 4 + tones)); c.dot(6 + i, 19 - i, C(wood, 2 + tones)); c.dot(6 + i, 20 - i, C(wood, 1 + tones))
     post(c, 2, 8, 20, (4 + tones, 3 + tones, 1 + tones), wood); post(c, 15, 8, 20, (4 + tones, 3 + tones, 1 + tones), wood)
     c.rect(2, 8, 17, 8, C(wood, 4 + tones)); c.rect(2, 20, 17, 20, C(wood, 1 + tones))
+    c.shade((yy >= 18) & (yy < 20 + np.sin(xx * .9)) & c.a, -1)
+    for x, y in ((3, 10), (3, 18), (16, 10), (16, 18)):
+        c.dot(x, y, C('blackiron', 2))
     return stand(c)
 
 
@@ -344,18 +335,18 @@ def rib(w=26, h=50):
 def anchor():
     """It held."""
     c, yy, xx = canvas(28, 38)
-    rod(c, [(14, 10), (14, 34)], 1.6, S, 2)
+    rod(c, [(14, 14), (14, 34)], 1.6, S, 2)
     rod(c, arc(14, 25, 9, 200, 340, 14), 1.7, S, 2)
     for s in (-1, 1):
         c.fill(poly(38, 28, [(14 + s * 11, 23), (14 + s * 6, 28), (14 + s * 11, 31)]), S, 3 if s < 0 else 1)
-    c.rect(6, 14, 22, 16, C(T, 3)); c.rect(6, 14, 22, 14, C(T, 4)); c.rect(6, 16, 22, 16, C(T, 1)); c.rect(12, 13, 16, 17, C(S, 2)); c.rect(12, 13, 12, 17, C(S, 3))
-    q = np.hypot(xx - 14, yy - 6)
-    c.fill((q < 5) & (q > 3.1), S, np.where(xx + yy < 18, 3, 1))
-    for x, y0, y1 in ((13, 19, 22), (15, 21, 28), (6, 27, 29), (20, 29, 31), (22, 25, 26), (11, 32, 33)):  # it rusts in runs
+    c.rect(6, 17, 22, 19, C(T, 3)); c.rect(6, 17, 22, 17, C(T, 4)); c.rect(6, 19, 22, 19, C(T, 1)); c.rect(12, 16, 16, 20, C(S, 2)); c.rect(12, 16, 12, 20, C(S, 3))
+    q = np.hypot(xx - 14, yy - 10)
+    c.fill((q < 4.7) & (q > 3.1), S, np.where(xx + yy < 22, 3, 1))
+    for x, y0, y1 in ((13, 21, 23), (15, 23, 28), (6, 27, 29), (20, 29, 31), (22, 25, 26), (11, 32, 33)):  # it rusts in runs
         c.fill((xx == x) & (yy >= y0) & (yy <= y1) & c.a, 'rust', np.where(yy < y1, 2, 1))
-    for x, n in ((8, 7), (9, 4), (18, 5)):  # weed, from the last high water
-        for y in range(15, 15 + n):
-            c.dot(x + (y % 5 == 0), y, C('fen', 2 if y < 18 else 1))
+    for x, n in ((8, 6), (9, 4), (18, 5)):  # weed, from the last high water
+        for y in range(18, 18 + n):
+            c.dot(x + (y % 5 == 0), y, C('fen', 2 if y < 21 else 1))
     sand = (yy >= 35) & (yy <= 36) & (np.abs(xx - 14) < 8 + (yy - 35) * 2)
     c.fill(sand, 'silt', np.where(yy < 36, 4, 3))
     return stand(c, bed=sand)
@@ -476,11 +467,11 @@ def niche(rows, x, light=False):
     return hung(c, line=False, **({'flame': [12, 18]} if light else {}))
 
 
-def banner(cloth, sign, seed, torn=True, rod_=T, fringe=None):
+def banner(cloth, sign, rod_=T, fringe=None):
     """Cloth on a rod, its folds straight; its sign sewn on, eight wide."""
     c, yy, xx = canvas(18, 34)
     c.rect(1, 4, 16, 5, C(rod_, 3)); c.rect(1, 4, 16, 4, C(rod_, 5)); c.rect(1, 5, 16, 5, C(rod_, 1))
-    foot = 25 + (np.array([0, 0, 0, 4, 4, 3, 1, 0, 3, 4, 4, 1, 0, 2, 3, 0, 0, 0]) if torn else np.round(3 - np.abs(np.arange(18) - 8.5) * .55).astype(int))
+    foot = 25 + np.array([0, 0, 0, 4, 4, 3, 1, 0, 3, 4, 4, 1, 0, 2, 3, 0, 0, 0])
     m = (yy >= 6) & (yy <= foot[None, :]) & (xx >= 3) & (xx <= 14)
     fold = np.array([0, 0, 0, 1, 0, -1, 0, 1, 0, 0, -1, 0, 1, 0, -1, 0, 0, 0])[None, :]
     r, t = cloth
@@ -489,10 +480,8 @@ def banner(cloth, sign, seed, torn=True, rod_=T, fringe=None):
     c.map(5, 10, sign, {'a': C(fringe or 'cinders', 5), 'b': C(fringe or 'cinders', 4), 'c': C(fringe or 'cinders', 2), 'k': C(r, 0)})
     if fringe:
         c.fill(m & ~move(m, 0, -1), fringe, 4); c.fill(move(m & ~move(m, 0, -1), 0, 1) & (xx % 2 == 0), fringe, 2)
-    if torn:
-        for x, y, n in ((7, 23, 3), (12, 21, 5), (4, 20, 2)):
-            for j in range(n):
-                c.c[y + j, x] = -1
+    for x, y, n in ((7, 23, 3), (12, 21, 5), (4, 20, 2)):  # torn
+        c.c[y:y + n, x] = -1
     for x in (4, 9, 13):
         c.rect(x, 5, x, 6, C(rod_, 4))
     return hung(c)
@@ -688,15 +677,22 @@ def statue():
 
 
 def bones(k):
-    """Nobody put these away."""
+    """Nobody put these away. The one: a skull, and what it rested on. The other: a rib cage gone over on its side."""
     c = Cel(18, 18)
+    key = dict(BONE, a=C('ash', 5), b=C('ash', 4), c=C('ash', 3), d=C('ash', 1))
     if k:
         long_bone(c, 9, 13, 15, 10)
-        c.map(2, 5, SKULL[:8], BONE)
-        c.dot(11, 5, BONE['c']); c.rect(12, 6, 13, 6, BONE['b'])
+        c.map(2, 5, SKULL[:8], key)
+        c.dot(11, 5, key['c']); c.rect(12, 6, 13, 6, key['b'])
     else:
-        long_bone(c, 3, 6, 12, 4); long_bone(c, 5, 13, 11, 8); long_bone(c, 10, 14, 15, 13)
-        c.rect(3, 11, 4, 11, BONE['c']); c.dot(14, 8, BONE['b'])
+        back = [6, 5, 4, 4, 4, 4, 5, 5, 6, 6, 7, 8, 9, 10]
+        for x, n in ((2, 6), (5, 9), (8, 9), (11, 6)):
+            for j in range(n):
+                c.dot(x + 2 + round(1.6 * np.sin(np.pi * j / 9)), back[x] + 1 + j, C('ash', 5 if j < 3 else 4 if j < n - 2 else 3))
+        for x, y in enumerate(back):
+            c.dot(x + 2, y, C('ash', 5 if x % 3 else 4)); c.dot(x + 2, y + 1, C('ash', 3))
+        for x in (2, 5, 8, 11):  # the spine's own thorns
+            c.dot(x + 2, back[x] - 1, C('ash', 4))
     c.outline(C(S, 0))
     return laid(c)
 
@@ -712,7 +708,7 @@ def drain():
     return laid(c)
 
 
-CRACKS = [[[(4, 4), (8, 7), (9, 11), (14, 14)], [(8, 7), (12, 4)]], [[(3, 12), (7, 9), (12, 9), (15, 5)], [(7, 9), (6, 5)], [(12, 9), (14, 13)]], [[(2, 3), (6, 6), (7, 10), (11, 12), (15, 12)], [(7, 10), (4, 14)]]]
+CRACKS = [[[(4, 4), (8, 7), (9, 11), (14, 14)], [(8, 7), (12, 4)]], [[(1, 12), (5, 10), (8, 11), (12, 7), (16, 6)], [(8, 11), (10, 14)]], [[(2, 3), (6, 6), (7, 10), (11, 12), (15, 12)], [(7, 10), (4, 14)]]]
 
 
 def crack(which, dark, light):
@@ -740,10 +736,10 @@ def crypt_things():
     return {'lamp': ([torch(k) for k in range(6)], {'foot': [9, 33], 'cells': [0, 0], 'lies': 'face', 'flame': [9, 9]}),
             'stair_down': stair_down(S), 'stair_up': stair_up(S), 'gate_shut': gate(S, True), 'gate_open': gate(S, False),
             'chest': chest('soil', S, False, 2), 'chest_open': chest('soil', S, True, 2), 'barrel': barrel('soil'), 'crate': crate('soil'), 'boulder': rubble_heap(S, ((8, 23, 11, 8, 2, 1), (21, 23, 12, 7, 2, -1), (15, 16, 12, 8, 3, 2), (25, 24, 6, 4, 3, 1), (4, 24, 5, 4, 1, 0))),
-            'niche_skull': niche(SKULL, 4, light=True), 'niche_urn': niche(URN, 4), 'niche_helm': niche(HELM, 3), 'banner': banner(('slate', 2), TOWER, 4),
+            'niche_skull': niche(SKULL, 4, light=True), 'niche_urn': niche(URN, 4), 'niche_helm': niche(HELM, 3), 'banner': banner(('slate', 2), TOWER),
             'web_left': web(False), 'web_right': web(True), 'tomb': tomb(), 'bell': bell(), 'candles': candles(), 'statue': statue(), 'bones_1': bones(0), 'bones_2': bones(1),
             'drain': drain(), 'crack_1': crack(0, C(S, 0), C(S, 3)), 'crack_2': crack(1, C(S, 0), C(S, 3)), 'crack_3': crack(2, C(S, 0), C(S, 3)), 'damp_1': damp(2, S, 1, 3), 'damp_2': damp(5, S, 1, 3),
-            'broken_1': broken(S, 2, *SHATTERED[0], 900), 'broken_2': broken(S, 2, *SHATTERED[1], 910), 'puddle_1': puddle(18, [(8, 8.6, 5.4, 2.6), (11, 10, 4.4, 2.4)], 7, rim=(S, 1))}
+            'broken_1': broken(S, 2, *SHATTERED[0]), 'broken_2': broken(S, 2, *SHATTERED[1]), 'puddle_1': puddle(18, [(8, 8.6, 5.4, 2.6), (11, 10, 4.4, 2.4)], 7, rim=(S, 1))}
 
 
 # ---- the mine
@@ -759,7 +755,6 @@ def chunk(c, x, y, r, ramp, seed, glint=None):
     low = -1 if ramp == S else 0
     yy, xx = np.mgrid[0:c.h, 0:c.w]
     g = rng(seed)
-    a = np.sort(g.uniform(0, 6.28, 6)) + .2
     m = poly(c.h, c.w, [(x + r * np.cos(k), y + r * .86 * np.sin(k)) for k in np.linspace(0, 6.28, 7)[:6] + g.uniform(-.3, .3, 6)])
     c.fill(grow(m) & ~m & c.a, ramp, 0)
     c.fill(m, ramp, low + np.where(yy - y < -.25 * r - .3 * (xx - x), 4, np.where((xx - x) > .25 * r + .3 * (yy - y), 1, 2 + (g.random() < .4))))
@@ -781,7 +776,7 @@ def mine_lamp(frame):
     return framed(c)
 
 
-def timbering(post_, seed=0):
+def timbering(post_):
     """The gallery's timbers: a cap beam that runs on from cell to cell, and the prop that carries it."""
     c, yy, xx = canvas(18, 34)
     for y, t in ((1, 5), (2, 4), (3, 3), (4, 3), (5, 3), (6, 1)):
@@ -805,21 +800,22 @@ def timbering(post_, seed=0):
 
 
 def prop_free():
-    """A prop in the middle of a hall, driven tight with a wedge: it holds, tonight."""
+    """A prop in the middle of a hall, wedged tight between a board and a sole: it holds, tonight."""
     c, yy, xx = canvas(24, 46)
-    post_ = poly(46, 24, [(8, 9), (15, 9), (16, 42), (8.6, 42)])
-    c.fill(post_, T, np.select([xx < 10 + (yy - 9) * .02, xx < 13, xx < 15], [4, 3, 2], 1))
-    for x, y, n in ((11, 13, 9), (13, 25, 8), (10, 33, 7), (12, 20, 4)):  # it has begun to split
+    c.fill(poly(46, 24, [(8, 6), (16, 6), (15, 43), (8, 43)]), T, np.select([xx < 9, xx < 13, xx < 15], [4, 3, 2], 1))
+    for x, y, n in ((11, 10, 12), (13, 24, 10), (10, 32, 8), (9, 19, 4)):  # it has begun to split
         for j in range(n):
             c.dot(x + (j > n // 2), y + j, C(T, 0 if 1 < j < n - 1 else 1))
-    c.rect(9, 17, 11, 18, C(T, 1)); c.dot(9, 17, C(T, 5))  # a knot
-    stone(c, [(2, 3), (21, 2), (21, 6), (2, 7)], T, 3, 61, turn=0, chip=.6)
-    c.map(6, 7, ['aabbbcc.', '..bbccc.'], {'a': C(T, 5), 'b': C(T, 4), 'c': C(T, 2)})
-    for y in (22, 24):  # a rope's turns, where a lamp hangs on other days
-        c.line(8, y, 15, y + 1, C('cinders', 4)); c.line(8, y + 1, 15, y + 2, C('cinders', 2))
-    c.rect(16, 24, 16, 28, C('cinders', 3))
-    for i, (x, y, w, h, t) in enumerate(((6, 43, 7, 5, 3), (18, 43, 6, 4, 2), (12, 44, 8, 4, 3))):
-        stone(c, [(x - w / 2, y - h * .4), (x - w * .2, y - h), (x + w * .3, y - h * .9), (x + w / 2, y - h * .3), (x + w * .3, y), (x - w * .3, y)], 'pit', t, 610 + i, turn=1, chip=0)
+            if 2 < j < n - 1:
+                c.dot(x + (j > n // 2) + 1, y + j, C(T, 4 if x < 12 else 3))
+    for y in (21, 23):  # a rope's turns, where a lamp hangs on other days
+        c.line(8, y, 15, y + 1, C('cinders', 3)); c.line(8, y + 1, 15, y + 2, C('cinders', 1))
+    c.rect(16, 23, 16, 28, C('cinders', 2))
+    c.fill(poly(46, 24, [(2, 3), (21, 2), (21, 5), (2, 6)]), T, 3); c.line(2, 3, 21, 2, C(T, 5)); c.line(2, 6, 21, 5, C(T, 1)); c.line(5, 5, 11, 5, C(T, 2)); c.rect(19, 3, 21, 3, C(T, 2))
+    c.fill(poly(46, 24, [(12, 7), (19, 6), (19, 8), (13, 9)]), T, 5); c.line(13, 9, 19, 8, C(T, 1))  # the wedge
+    c.fill(poly(46, 24, [(3, 41), (20, 41), (21, 44), (2, 44)]), T, 2); c.line(3, 41, 20, 41, C(T, 4)); c.line(8, 41, 15, 41, C(T, 1)); c.line(2, 44, 21, 44, C(T, 0))
+    for x, y, w, t in ((18, 43, 5, 2), (5, 42, 4, 3)):
+        stone(c, [(x - w / 2, y - 1), (x - w * .2, y - w * .6), (x + w * .3, y - w * .5), (x + w / 2, y), (x + w * .2, y + 1), (x - w * .3, y + 1)], 'pit', t, 610 + x, turn=1, chip=0)
     return stand(c)
 
 
@@ -862,10 +858,10 @@ def tub(full):
 
 
 def ore_heap():
-    """A heap by the rail, waiting for a cart; the good pieces on top, as always."""
+    """What the last shift tipped here and nobody came back for: the great pieces have rolled out along the floor."""
     c = Cel(28, 24)
-    for i, (x, y, r, k) in enumerate(((13, 11, 4, 1), (6, 17, 4, 0), (20, 17, 4.2, 1), (13, 17, 4.4, 2), (4, 20, 2.4, 1), (23, 20, 2.4, 0), (17, 20, 3, 0), (10, 20, 3, 1), (17, 11, 3.4, 0), (9, 12, 3.4, 2), (13, 6, 3.2, 2))):
-        chunk(c, x, y, r, ('stone', 'pit', 'stone')[k], 50 + i, (None, 'oldgold', 'blue')[k])
+    for i, (x, y, r, k) in enumerate(((13, 7.6, 4.6, 0), (8.6, 11.4, 4.4, 0), (17.4, 12.4, 4.2, 0), (5.6, 16.6, 3.6, 1), (12.4, 15.6, 4.8, 0), (20.4, 17, 3.2, 0), (17, 18.4, 3.4, 1), (4.8, 20.2, 2.4, 2), (8.6, 20.2, 3, 0), (13.4, 20.4, 2.6, 2), (22.6, 20.4, 2, 2), (19.4, 20.6, 2.2, 0))):
+        chunk(c, x, y, r, ('blackiron', 'stone', 'pit')[k], 50 + i, 'blue' if i in (0, 4, 5) else None)
     return stand(c)
 
 
@@ -952,13 +948,15 @@ def rails(mask):
     return laid(c, cell=[1, 1])
 
 
-def chips(seed, ramp, n=9, low=1):
-    """Splinters of rock on the ground."""
+def chips(ramp):
+    """What a pick has brought down and nobody has shovelled away: one great splinter, and what flew off it, well apart."""
     c = Cel(18, 18)
-    g = rng(seed)
-    for _ in range(n):
-        c.map(int(g.integers(2, 13)), int(g.integers(3, 14)), [['ab', 'cd'], ['.a.', 'abc', '.d.'], ['ab.', 'cbd'], ['a', 'c']][int(g.integers(4))],
-              {'a': C(ramp, low + 3), 'b': C(ramp, low + 2), 'c': C(ramp, low + 1), 'd': C(ramp, low - 1)})
+    for pts, t in (([(2, 9), (5, 6), (10, 7), (11, 10), (7, 12), (3, 12)], 0), ([(11, 13), (14, 11), (16, 13), (14, 15), (12, 15)], -1), ([(11, 3), (14, 2), (15, 5), (12, 5)], 0)):
+        m = poly(18, 18, pts)
+        c.fill(move(m, 0, 1) & ~m, ramp, 1)
+        c.fill(m, ramp, 3 + t); c.fill(m & ~move(m, 1, 1), ramp, 4 + t); c.fill(m & ~move(m, -1, -1), ramp, 2)
+    for x, y in ((4, 15), (8, 3), (2, 5)):
+        c.dot(x, y, C(ramp, 4)); c.dot(x + 1, y, C(ramp, 2))
     return laid(c)
 
 
@@ -968,14 +966,19 @@ def frame_gate(shut):
     c.rect(6, 7, 23, 36, INK)
     for x in range(6, 24):
         for y in range(7, 37):
-            if (shut or x < 10) and ((x + y) % 7 == 0 or (x - y) % 7 == 0):
-                c.dot(x, y, C(S, 4 if x < 15 else 2))
+            if shut and ((x + y) % 7 == 0 or (x - y) % 7 == 0):
+                c.dot(x, y, C('blackiron', 4 if x < 15 else 3))
                 if y < 36 and c.c[y + 1, x] == INK:
-                    c.dot(x, y + 1, C(S, 0))
+                    c.dot(x, y + 1, C('blackiron', 0))
     if shut:
         for x in (6, 14, 22):
-            c.rect(x, 7, x, 36, C(S, 4)); c.rect(x + 1, 7, x + 1, 36, C(S, 1))
+            c.rect(x, 7, x, 36, C(S, 3)); c.rect(x + 1, 7, x + 1, 36, C(S, 1))
         c.rect(12, 20, 17, 25, C('oldgold', 2)); c.rect(12, 20, 17, 20, C('oldgold', 4)); c.rect(14, 22, 15, 24, INK)
+    else:  # folded away against its post
+        for x, y in ((6, 8), (8, 7), (10, 9)):
+            c.rect(x, y, x, 36, C(S, 2)); c.rect(x + 1, y, x + 1, 36, C(S, 0))
+            for j in range(y + 3, 36, 7):
+                c.dot(x, j, C(S, 4))
     for x in (2, 24):
         post(c, x, 6, 36, (4, 3, 2, 1), T)
     plank(c, 1, 2, 28, 6, 3, T); c.rect(1, 6, 28, 6, C(T, 0))
@@ -993,7 +996,7 @@ def mine_things():
                 'vein_1': quartz(),
                 'vein_2': vein(8, [(1, 26), (6, 20), (10, 18), (16, 9)], [(5, 23, 2.6), (10, 19, 3.1), (13, 13, 2.2), (4, 18, 1.5), (14, 20, 1.5)]), 'vein_3': pocket(),
                 'cart_full': tub(True), 'cart_empty': tub(False), 'ore_heap': ore_heap(), 'winch': winch(), 'cage': cage(), 'tools': tools(),
-                'rubble': chips(5, 'pit', 9, 1), 'board': board(), 'dust_1': damp(3, 'pit', 2, 3), 'dust_2': damp(7, 'pit', 2, 3), 'pebbles_1': pebbles(((5, 7, 5, 'blackiron', 2), (10, 9, 3, 'blackiron', 1), (12, 5, 3, 'pit', 3))), 'pebbles_2': pebbles(((7, 8, 6, 'pit', 2), (12, 11, 4, 'pit', 3), (13, 6, 3, 'blackiron', 2))), 'crack_1': crack(0, C('pit', 1), C('pit', 4)), 'crack_2': crack(1, C('pit', 1), C('pit', 4)),
+                'rubble': chips('pit'), 'board': board(), 'dust_1': damp(3, 'pit', 2, 3), 'dust_2': damp(7, 'pit', 2, 3), 'pebbles_1': pebbles(((5, 7, 5, 'blackiron', 2), (10, 9, 3, 'blackiron', 1), (12, 5, 3, 'pit', 3))), 'pebbles_2': pebbles(((7, 8, 6, 'pit', 2), (12, 11, 4, 'pit', 3), (13, 6, 3, 'blackiron', 2))), 'crack_1': crack(0, C('pit', 1), C('pit', 4)), 'crack_2': crack(1, C('pit', 1), C('pit', 4)),
                 'puddle_1': puddle(18, [(9, 9, 6.2, 3)], 12, rim=('rust', 1))})
     out['boulder'] = stand(block_of('pit'))
     return out
@@ -1410,10 +1413,10 @@ def vault_things():
     out = {'carpet_%d%s' % (k, '_%d' % (v + 1) if v else ''): carpet(k, v) for k in range(1, 10) for v in range(3)}
     out.update({'lamp': ([king_lamp(k) for k in range(6)], {'foot': [9, 33], 'cells': [0, 0], 'lies': 'face', 'flame': [9, 8]}),
                 'stair_down': stair_down(R, trim=trim), 'stair_up': stair_up(R, trim=trim), 'gate_shut': gate(R, True, trim=trim), 'gate_open': gate(R, False, trim=trim),
-                'chest': chest('wine', G, False, 1), 'chest_open': chest('wine', G, True, 1, inside=(G, 3)), 'barrel': barrel('soil', 0, G), 'crate': gilded(crate('pit')), 'boulder': drum_stone(),
-                'armour': armour(True), 'armour_gone': armour(False), 'urn': urn(), 'banner': banner(('wine', 2), KINGS, 6, True, G, G), 'pilaster': column(),
+                'chest': chest(T, G, False, 2), 'chest_open': chest(T, G, True, 2), 'barrel': barrel('soil'), 'crate': gilded(crate('pit')), 'boulder': drum_stone(),
+                'armour': armour(True), 'armour_gone': armour(False), 'urn': urn(), 'banner': banner(('wine', 2), KINGS, G, G), 'pilaster': column(),
                 'gold_heap': hoard(), 'throne': throne(), 'dust_1': gold_dust(1, [(4, 5), (10, 10)]), 'dust_2': gold_dust(5, [(8, 6)]), 'crack_1': crack(0, C(R, 0), C(R, 4)), 'crack_2': crack(1, C(R, 0), C(R, 4)), 'crack_3': crack(2, C(R, 0), C(R, 4)),
-                'broken_1': broken(R, 3, *SHATTERED[0], 920), 'broken_2': broken(R, 3, *SHATTERED[1], 930), 'inlay_1': inlay(.7), 'inlay_2': inlay(.45), 'inlay_3': inlay(None)})
+                'broken_1': broken(R, 3, *SHATTERED[0]), 'broken_2': broken(R, 3, *SHATTERED[1]), 'inlay_1': inlay(.7), 'inlay_2': inlay(.45), 'inlay_3': inlay(None)})
     return out
 
 
@@ -1429,12 +1432,12 @@ def planes(c, faces_, ramp, ridges=(), seams=()):
 
 
 def block_of(ramp, dark=0):
-    """A boulder that came down: a broad top, a front, a side that never sees the light."""
+    """A boulder that came down and has not moved since: broader than it is high, one plane to the lamp, one that never sees it."""
     c = Cel(28, 26)
-    planes(c, (([(7, 7), (14, 3), (22, 6), (16, 11), (9, 11)], 4 - dark), ([(3, 15), (7, 7), (9, 11), (8, 22), (4, 21)], 3 - dark), ([(9, 11), (16, 11), (18, 23), (8, 22)], 2 - dark),
-               ([(16, 11), (22, 6), (25, 14), (23, 21), (18, 23)], 1), ([(4, 21), (8, 17), (10, 22), (7, 23)], 2 - dark)), ramp,
-           (((7, 7, 14, 3), 5 - dark), ((14, 3, 18, 4), 4 - dark), ((9, 11, 15, 11), 3), ((7, 8, 4, 14), 4 - dark), ((9, 12, 8, 17), 3 - dark)),
-           ([(17, 7), (18, 11), (20, 14), (19, 19)],))
+    planes(c, (([(5, 11), (10, 4), (18, 3), (21, 9), (13, 12)], 4 - dark), ([(5, 11), (13, 12), (12, 23), (5, 23), (3, 17)], 3 - dark),
+               ([(13, 12), (21, 9), (20, 23), (12, 23)], 2 - dark), ([(18, 3), (22, 6), (25, 13), (25, 20), (22, 23), (20, 23), (21, 9)], 1)), ramp,
+           (((6, 10, 10, 4), 5 - dark), ((11, 4, 17, 3), 5 - dark), ((6, 12, 13, 12), 4 - dark), ((13, 13, 12, 17), 3 - dark), ((22, 9, 24, 13), 2 - dark), ((4, 18, 5, 21), 2 - dark)),
+           ([(16, 5), (15, 10), (17, 14), (16, 18)],))
     return c
 
 
@@ -1484,9 +1487,13 @@ def barnacles(c, spots):
 
 
 def long_bone(c, x0, y0, x1, y1):
-    c.line(x0, y0 + 1, x1, y1 + 1, BONE['d']); c.line(x0, y0, x1, y1, BONE['b'])
-    for x, y, t in ((x0, y0, 'b'), (x1, y1, 'c')):
-        c.rect(x - (x == x0), y - 1, x + (x == x1), y + 1, BONE[t]); c.dot(x, y + 1, BONE['d'])
+    """A bone between two points: a knuckle at each end, lit from above."""
+    n = int(max(abs(x1 - x0), abs(y1 - y0)))
+    for i in range(n + 1):
+        x, y = round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)
+        c.dot(x, y, C('ash', 5)); c.dot(x, y + 1, C('ash', 3))
+    for x, y in ((x0, y0), (x1, y1)):
+        c.rect(x, y - 1, x + 1, y - 1, C('ash', 5)); c.rect(x, y, x + 1, y, C('ash', 4)); c.rect(x, y + 1, x + 1, y + 1, C('ash', 2))
 
 
 BLACK = {'i': C('blackiron', 2), 'I': C('blackiron', 4), 'j': C('blackiron', 1), 'J': C('blackiron', 0), 'k': INK,
@@ -1642,18 +1649,19 @@ def damp(seed, ramp, tone, light):
     return laid(c)
 
 
-def broken(ramp, tone, hole, shards, seed):
-    """A flag something heavy has come down on: its pieces still lie where it was."""
+def broken(ramp, tone, gap, run):
+    """A flag something heavy has come down on: it has parted along one line, and a side of it has sunk. `gap`: the opening; `run`: where the crack goes on."""
     c = Cel(18, 18)
-    m = poly(18, 18, hole)
-    c.fill(m, ramp, max(0, tone - 2)); c.fill(m & ~move(m, 0, -1), ramp, tone)
-    for i, pts in enumerate(shards):
-        stone(c, pts, ramp, tone - (i == 2), seed + i, calm=True, chip=0)
-    return laid(framed(c))
+    for (x0, y0), (x1, y1) in zip(run, run[1:]):
+        c.line(x0, y0 + 1, x1, y1 + 1, C(ramp, tone + 1)); c.line(x0, y0, x1, y1, C(ramp, max(0, tone - 2)))
+    m = poly(18, 18, gap)
+    c.fill(move(m, 0, 1) & ~m, ramp, tone + 1)
+    c.fill(m, ramp, max(0, tone - 2)); c.fill(m & ~move(m, 0, -1), ramp, max(0, tone - 1))
+    return laid(c)
 
 
-SHATTERED = (([(2, 4), (9, 2), (15, 4), (16, 11), (11, 15), (4, 14), (1, 9)], ([(3, 5), (8, 3), (9, 8), (4, 9)], [(11, 3), (14, 5), (15, 9), (11, 8)], [(4, 11), (9, 10), (10, 14), (5, 13)], [(12, 10), (15, 11), (12, 14)])),
-             ([(2, 6), (6, 2), (14, 3), (16, 8), (14, 14), (7, 15), (2, 12)], ([(3, 6), (6, 3), (10, 4), (7, 8)], [(12, 4), (14, 5), (15, 8), (9, 9)], [(3, 9), (7, 10), (6, 14), (3, 12)], [(9, 11), (14, 10), (13, 13), (8, 14)])))
+SHATTERED = (([(1, 11), (5, 8), (9, 7), (13, 8), (16, 6), (13, 10), (8, 10), (5, 11)], [(9, 9), (10, 12), (8, 15)]),
+             ([(2, 5), (6, 6), (9, 9), (13, 10), (16, 13), (11, 13), (7, 10), (5, 8)], [(8, 9), (11, 6), (15, 5)]))
 
 
 def pebbles(spots):
@@ -1679,9 +1687,9 @@ def inlay(left):
     """A lozenge let into the floor. `left`: how much of its gold has not been trodden or prised out; None: somebody had a chisel."""
     c, yy, xx = canvas(18, 18)
     d = np.abs(xx - 8.5) + np.abs(yy - 8.5)
-    c.fill(d <= 6, R, 1); c.fill(d < 3, R, 2)
+    c.fill(d <= 6, R, 2 if left is None else 1); c.fill(d < 3, R, 2)
     if left is None:
-        c.fill(d <= 5, R, 0); c.fill((d <= 5) & (yy > 8) & ~move(d <= 5, 0, -1), R, 4); c.map(6, 9, ['bc.', '.cb'], {'b': C(R, 3), 'c': C(R, 1)})
+        c.fill((d <= 5) & (yy < 8), R, 1); c.line(5, 10, 8, 13, C(R, 4)); c.line(9, 13, 11, 11, C(R, 4)); c.map(7, 8, ['bbc.', '.ccb', '..bc'], {'b': C(R, 3), 'c': C(R, 1)})
     else:
         c.fill((d == 4) & (noise(18, 18, 3, 140 + int(left * 10)) < left), G, np.where(yy < 8, 3, 2))
     return laid(c)
@@ -1717,3 +1725,42 @@ def pocket():
     for x, y in ((2, 25), (5, 26), (8, 25)):  # the pick's marks, all from one hand
         c.line(x, y, x + 2, y + 2, C('pit', 1)); c.line(x + 1, y, x + 3, y + 2, C('pit', 4))
     return hung(c, line=False)
+
+
+CHEST = """
+..bHJaaaaabbbHJb..
+.aaHJaaaaaaabHJbb.
+aabHJbbbbbbbbHJbbc
+abbIKbbbbbbccIKbcc
+bbbIKbccbbbbbIKccd
+bccIKccHIIJccIKccd
+ccdIKcdIJJKdcIKcdd
+JIIIIIIIkkKIIIIJKL
+kkkkkkkIkkKkkkkkkk
+edeKLeeIJJKeeKLeee
+dccJKcdJKKLdcJKccd
+dcbJKbccddccbJKccd
+dccJKccccbbccJKcdd
+eedKLeedeeeedKLeee
+dbcJKbbcccbbcJKccd
+JccJKcccbcccdJKcdK
+IJdJKcddccdcdJKdKL
+KLLLLeeeeeeeeLLLLL""".split()
+
+
+CHEST_LID = """
+..IIIIIIIIIIIIJJ..
+.IddddddddddddddK.
+IdeKLeeeeeeeeKLeeK
+IeeKLeeeeeeeeKLeeK
+IeeKLkeeeeeeeKLeeK
+JeeKLkkkkkkkkKLekL
+JekKLkkkkkkkkKLkkL
+Jkkkkkkkkkkkkkkkkl
+JkkkkkkkkkkkkkkkkL
+kkkkkkkkzgkkkkkkkk
+kkkkkzgGygzkkzkkkk
+kkkzgygzgyGgzgzkkk
+kkzgyGgyzgzgygyzkk
+kzgzgygzgygzGgzgzk
+JIIIIIIIIIIIIIIJKL""".split()
