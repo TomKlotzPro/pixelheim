@@ -1,1317 +1,1196 @@
 #!/usr/bin/env python3
-"""The hero of the courier's book (the Stats page), big, in layers that follow
-the gear worn. Every pixel is drawn here, none taken from a sheet: the shapes
-and the colours answer PunyArt's small figures, by the same names.
+"""The hero of the courier's book (the pack, the Stats page, the saves), big, in layers that follow the gear worn,
+painted in the hand of the chapters' plates (tools/plates/): a grown person five heads tall, turned to the right, one
+hand on their weapon. Every pixel is drawn here, none taken from a sheet; the shapes and the colours answer the world's
+hero by the same names.
 
-One art pixel is one pixel. Points are told from the middle of the face, which
-stands at (CX, CY) on the 427x240 page. What an item's colour dyes is drawn in
-GREY (a bow's limbs in ASH, for the bow that has no colour of its own) and
-split off by those very tones, so no other part may use them.
-Run from godot/: python3 tools/doll_art.py [folder]
+One art pixel is one pixel, told where it stands on the 427x240 page. The light comes from the upper right (LAMP), the
+moon from the left (MOON). What an item's colour dyes is drawn in METAL (a bow's limbs in ASH) and split off by those
+very tones, so no other part may use them. Needs Pillow. Run from godot/: python3 tools/doll_art.py [folder]
 """
 import json
 import math
 import os
-import random
 import re
 import sys
 
-from PIL import Image, ImageChops, ImageDraw
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(HERE, "opening"))
+from paint import Pic, box, brush, curve, edge, fill, mix, near, oval, poly, shift, stroke  # noqa: E402
 
-W, H, CX, CY = 214, 160, 112, 60
-AND, OR, SUB = ImageChops.darker, ImageChops.lighter, ImageChops.subtract
+W, H = 214, 160
+INK, LAMP, MOON = "2a1a26", "ffd98c", "c3d0ec"
 
 
 def ramp(codes):
-    """Four tones, lit to darkest."""
-    return [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in codes.split()]
+    """Four tones, lit to darkest: the lights go to yellow, the shades to plum."""
+    return codes.split()
 
 
-INK = ramp("3a2414")[0]
-GREY = ramp("ffffff dcdcdc b0b0b0 7c7c7c")
-ASH = ramp("fff0d2 e8cb9a bf9a68 8a6642")
-STEEL = ramp("f4f3ec c3c4cc 8f93a6 5d6278")
-SKIN = ramp("fbd0a0 eda86e c67a4c 94502f")
-HAIR = ramp("b0703e 7d4a29 57311b 371d10")
-LEATHER = ramp("c9925a 966238 6a4024 452714")
-STRAP = ramp("b98048 85552f 5d381f 3d2212")
-BAG = ramp("c08a52 8f5d34 653d22 432613")
-FLAP = ramp("dba566 ad7440 7c4e2a 553218")
-BRASS = ramp("f6dc8a d9a441 8a6420 5e3b1d")
-PAGE = ramp("fffaea f3e2b8 d8bd84 a8854e")
-WAX = ramp("e2734f b03a1e 7c2414 561911")
-WOOD = ramp("d9a86a a8733e 754b26 4c2f17")
-CLOTH = ramp("b9a46c 8f7a48 655432 443820")
-RED = ramp("e0603f ba3a26 852319 58140f")
-OCHRE = ramp("f7d886 e0a83f ae7527 76491a")
+METAL = ramp("fffdf6 dcdae0 a9a6b6 716c82")
+ASH = ramp("fbe6c0 d9b484 a87f5c 6f5144")  # a bow's limbs, for the bow that has no colour of its own
+SKIN = ramp("ffe2b8 efb988 cc8a64 94554c")
+HAIR = ramp("c08a58 87553a 5e3934 3c2530")
+LINEN = ramp("fff6e0 e8dac6 bcabac 87798c")
+MOSS = ramp("b7a56c 7d7049 585144 38333c")
+EARTH = ramp("a98f78 75604f 514142 352b36")
+LEATHER = ramp("d79c60 96603c 684036 41282f")
+RED = ramp("ee6a46 c0392f 8a2636 521a30")
+BRASS = ramp("ffe6a0 d9a441 96663a 5a3a30")
+PAGE = ramp("fffaea f6e8c4 d8bd8c b99a6c")
+WOOD = ramp("d8a670 9c6c46 6e4838 452e30")
+IRON = ramp("eceaf0 b4b3c0 7f7d92 4c4862")
+SLATE = ramp("98a0b6 626a84 464a62 30304a")
+TEAL = ramp("86c4c4 3f8389 2b5a66 1f3a48")
+COPPER = ramp("e0a070 a8623e 74402f 4a2a2a")
+GREEN = ramp("a2b878 66814e 47603e 2f4032")
+VIOLET = ramp("a99bd2 6d5c9e 4b3f74 2f294d")
+ICE = ramp("a4c4e4 6890c0 4a6a98 33486e")
+QUILL = ramp("fffdf2 e8dfd0 bdb0ac 84788a")
+SHADOW = ramp("8a7ca4 57496c 3c3250 272038")
+OCHRE = ramp("e6c284 b98c4a 86613e 563f36")
 
 
-# Masks: an L image, 255 where the shape is.
-def blank():
-    return Image.new("L", (W, H), 0)
+# The brush.
+def cel(p, m, tones, light=(1, -1), turn=2):
+    return p.cel(m, tones, light, turn, INK)
 
 
-def shift(m, dx, dy):
-    out = blank()
-    out.paste(m, (dx, dy))
-    return out
+def folds(p, m, tones, *lines):
+    """Strokes thin at both ends on `m`: (tone, how thick, its points)."""
+    for tone, w, *pts in lines:
+        p.put(brush(pts, 0, w, 0), tones[tone], m)
 
 
-def grow(m, n=1):
-    for _ in range(n):
-        m = OR(OR(OR(OR(m, shift(m, 1, 0)), shift(m, -1, 0)), shift(m, 0, 1)), shift(m, 0, -1))
-    return m
+def line(p, pts, c, on=None):
+    p.put(stroke(pts), c, on)
 
 
-def shrink(m, n=1):
-    return ImageChops.invert(grow(ImageChops.invert(m), n))
+def finish(p, lamp=.5, moon=.35):
+    """The lamp along what looks right, the moon along what looks left, and one line round it all, which lets go in the
+    lamp's light as the plates' does."""
+    whole = set(p.px)
+    for x, y in whole:
+        c = p.px[x, y]
+        if c != INK and (x + 1, y) not in whole:
+            p.px[x, y] = mix(c, LAMP, lamp)
+        elif c != INK and (x - 1, y) not in whole:
+            p.px[x, y] = mix(c, MOON, moon)
+    p.outline(INK)
+    for x, y in near(whole):
+        if (x - 1, y) in whole and p.px[x - 1, y] != INK and (x + 1, y) not in whole and (x, y + 1) not in whole:
+            p.px[x, y] = mix(INK, p.px[x - 1, y], .3)
+    return p
 
 
-def poly(points):
-    m = blank()
-    ImageDraw.Draw(m).polygon([(round(CX + x), round(CY + y)) for x, y in points], fill=255, outline=255)
-    return m
+def sheet():
+    return Pic(W, H)
 
 
-def disc(cx, cy, r, ry=None):
-    r = r - 0.3 if r == int(r) else r  # a whole radius leaves four nubs
-    m, ry = blank(), ry or r
-    px, cx, cy = m.load(), CX + cx, CY + cy
-    for y in range(max(0, int(cy - ry - 1)), min(H, int(cy + ry + 2))):
-        for x in range(max(0, int(cx - r - 1)), min(W, int(cx + r + 2))):
-            if ((x - cx) / r) ** 2 + ((y - cy) / ry) ** 2 <= 1.0:
-                px[x, y] = 255
-    return m
+def painted(paint, *args, **more):
+    p = sheet()
+    paint(p, *args, **more)
+    return finish(p)
 
 
-def spline(pts, n=10, closed=False):
-    """Catmull-Rom through points of any dimension."""
-    out, k = [], len(pts)
-    at = (lambda i: pts[i % k]) if closed else (lambda i: pts[max(0, min(k - 1, i))])
-    for i in range(k if closed else k - 1):
-        a, b, c, d = at(i - 1), at(i), at(i + 1), at(i + 2)
-        for s in range(n):
-            t = s / n
-            out.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - u) * t * t + (3 * q - p - 3 * r + u) * t ** 3)
-                             for p, q, r, u in zip(a, b, c, d)))
-    return out if closed else out + [tuple(pts[-1])]
+def moved(pts, dx, dy):
+    return [(q[0] + dx, q[1] + dy, *q[2:]) for q in pts]
 
 
-def blob(pts, n=8):
-    return poly(spline(pts, n, True))
+# The body under it all. The near arm comes down to the weapon, the far one is bent and holds something out.
+ARM, FAR = [(101, 59), (90, 74), (87, 87)], [(125, 59), (135, 76), (146, 78)]
+NECK = fill([(103, 43), (102, 49), (107, 54.6), (115, 57), (124, 54), (127, 48.6), (125, 44), (115, 40)])
+FAR_LEG = fill([(113, 90, 1), (127, 88, 1), (130, 100), (133, 113), (133, 121), (130.6, 131), (130, 147, 1), (121, 147, 1), (121, 134), (120.6, 121), (117, 108)])
+NEAR_LEG = fill([(98, 90, 1), (118, 90, 1), (118, 102), (114.6, 114), (113, 124), (111, 134), (110.6, 148, 1), (100, 148, 1), (100, 137), (99.6, 124), (98, 110), (97, 99)])
 
 
-def limb(pts, n=14):
-    """A tapering stroke: points (x, y, radius)."""
-    m = blank()
-    n = max([n] + [int(math.dist(a[:2], b[:2])) for a, b in zip(pts, pts[1:])])
-    d = ImageDraw.Draw(m)
-    for x, y, r in spline(pts, n):
-        x, y = CX + x, CY + y
-        if r < 0.8:
-            d.point((round(x), round(y)), fill=255)
-        else:
-            d.ellipse([round(x - r), round(y - r), round(x + r), round(y + r)], fill=255)
-    return m
+def legs(p, tones):
+    cel(p, FAR_LEG, tones[1:] + tones[-1:], (1, -.4), 3)
+    folds(p, FAR_LEG, tones, (1, 2, (127, 94), (130, 108), (130, 119)), (3, 1.5, (121, 122), (126, 125), (130, 123)),
+          (3, 1.4, (121, 140), (126, 142), (129, 139)), (3, 1.3, (122, 133), (125, 134), (128, 132)))
+    cel(p, NEAR_LEG, tones, (1, -.3), 4)
+    folds(p, NEAR_LEG, tones, (3, 1.7, (99, 101), (107, 104), (116, 99)), (2, 2.6, (113, 101), (109, 111), (108, 121)),
+          (3, 1.5, (100, 122), (106, 125), (112, 121)), (2, 1.8, (101, 128), (107, 130), (111, 127)), (3, 1.5, (101, 141), (106, 143), (110, 140)),
+          (0, 1.7, (115, 104), (112, 113), (111, 120)), (0, 1.3, (110, 128), (109.6, 134), (109.6, 139)))
 
 
-def flip(points):
-    return [(-p[0],) + tuple(p[1:]) for p in points]
+def greaves(p, tones, rim=None):
+    """Plate on the shins, a cop on each knee."""
+    legs(p, ramp("8d8797 5f5a6c 454154 2e2a3c"))
+    for m, x, y in ((FAR_LEG, 126, 119), (NEAR_LEG, 106, 121)):
+        shin = {q for q in m if q[1] > y}
+        p.part(shin, tones[1], INK)
+        p.put({q for q in shin if (q[0] - 4, q[1]) not in shin}, tones[2])
+        p.put({q for q in shin if (q[0] + 2, q[1]) not in shin}, tones[0])
+        k = cel(p, fill([(x - 7, y - 3, 1), (x - 2, y - 6), (x + 6, y - 4, 1), (x + 6.6, y + 1, 1), (x + 1, y + 7, 1), (x - 6, y + 2, 1)]), tones, turn=1)
+        p.put({q for q in k if q[0] < x}, tones[2])
+        line(p, [(x, y - 6), (x + 1, y + 6)], tones[3], k)
+        line(p, [(x + 1, y - 6), (x + 2, y + 5)], tones[0], k)
+        p.put({q for q in k if (q[0], q[1] + 1) not in k or (q[0] - 1, q[1] + 1) not in k}, (rim or tones)[1])
 
 
-# Ink and wash.
-def put(img, m, color):
-    img.paste(color + (255,), (0, 0, W, H), m)
-
-
-def cel(img, m, tones, turn=3):
-    """A shape in four tones: lit top left, shaded low right."""
-    put(img, m, tones[1])
-    put(img, SUB(m, shift(m, -turn, -turn)), tones[2])
-    put(img, SUB(m, shift(m, -1, -1)), tones[3])
-    put(img, AND(SUB(shift(m, 1, 1), shift(m, turn, turn)), m), tones[0])
-
-
-def part(img, m, tones, turn=3, heavy=False):
-    """A piece inked round (`heavy`: thicker on its shaded side), then washed."""
-    if heavy:
-        put(img, shift(grow(m), 1, 1), INK)
-    put(img, SUB(grow(m), m), INK)
-    cel(img, m, tones, turn)
-
-
-def hatch(img, m, color, step=3):
-    put(img, AND(m, HATCH[step]), color)
-
-
-HATCH = {}
-for _step in (3, 4):
-    HATCH[_step] = blank()
-    HATCH[_step].putdata([255 if (x + y) % _step == 0 else 0 for y in range(H) for x in range(W)])
-
-
-def line(pts, dash=0, gap=0, n=12):
-    """A one-pixel pen line along a spline, as a mask."""
-    m, last, i = blank(), None, 0
-    px, pts = m.load(), spline(pts, n) if len(pts) > 2 else pts
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        steps = max(1, round(max(abs(x1 - x0), abs(y1 - y0))))
-        for s in range(steps + 1):
-            p = (round(CX + x0 + (x1 - x0) * s / steps), round(CY + y0 + (y1 - y0) * s / steps))
-            if p != last:
-                if (not gap or i % (dash + gap) < dash) and 0 <= p[0] < W and 0 <= p[1] < H:
-                    px[p] = 255
-                last, i = p, i + 1
-    return m
-
-
-def draw(img, pts, color, dash=0, gap=0):
-    put(img, line(pts, dash, gap), color)
-
-
-def dot(img, x, y, color):
-    img.putpixel((round(CX + x), round(CY + y)), color + (255,))
-
-
-def stud(img, x, y, tones=BRASS, r=1.4):
-    put(img, disc(x, y, r), tones[2])
-    dot(img, x, y, tones[0])
-
-
-# The face, the same under every hat.
-def eyes(img, socket=None):
-    for side in (-1, 1):
-        x = side * 11
-        white = disc(x, 5.8, 5.6, 4)
-        if socket:
-            put(img, disc(x, 5.5, 7, 5.2), socket)
-        else:
-            put(img, OR(shift(white, 0, -1), shift(white, side, -1)), INK)
-            put(img, SUB(shift(white, 0, 1), white), SKIN[2])
-        put(img, white, (255, 253, 242))
-        put(img, SUB(white, shift(white, 0, 2)), (217, 216, 204))
-        put(img, disc(x - side * 1.6, 5.8, 2.7, 3.4), (74, 44, 22))
-        put(img, disc(x - side * 1.6, 6, 1.4, 2), (22, 12, 6))
-        dot(img, x - side * 1.6 - 1, 4, (255, 255, 254))
-
-
-def lids(img):
-    """Both eyes shut, for a blink: laid over any head."""
-    for side in (-1, 1):
-        white = disc(side * 11, 5.8, 5.6, 4)
-        lid = OR(white, OR(shift(white, 0, -1), shift(white, side, -1)))
-        put(img, lid, SKIN[1])
-        put(img, SUB(lid, shift(lid, 0, 1)), SKIN[2])
-        put(img, SUB(lid, shift(lid, 0, -1)), INK)
-
-
-def face(img, brows=True, ears=True):
-    if ears:
-        for side in (-1, 1):
-            part(img, blob([(side * 20, 3), (side * 25, 3), (side * 26, 8), (side * 23, 13), (side * 19, 12)]), SKIN, 2)
-            draw(img, [(side * 23, 6), (side * 22, 10)], SKIN[3])
-    skull = blob([(-20, -10), (-21, 5), (-19, 16), (-13, 25), (0, 30), (13, 25), (19, 16), (21, 5), (20, -10), (0, -16)])
-    part(img, skull, SKIN, 3)
-    put(img, AND(disc(-13, 16, 3.8, 2.6), skull), (239, 142, 100))
-    put(img, AND(disc(13, 16, 3.8, 2.6), skull), (214, 116, 76))
-    # A button of a nose, a wry mouth.
-    put(img, disc(0.5, 13, 2.4, 1.8), SKIN[2])
-    put(img, disc(-0.2, 12.4, 1.8, 1.4), SKIN[0])
-    draw(img, [(-5, 21), (0, 23.4), (6, 21), (8, 19)], (106, 44, 26))
-    draw(img, [(-2, 26), (2, 26)], SKIN[2])
-    eyes(img)
-    if brows:
-        for side in (-1, 1):
-            brow = line([(side * 5, -2), (side * 11, -4), (side * 17, -2)])
-            put(img, OR(brow, shift(brow, 0, 1)), HAIR[2])
-
-
-def sideburns(img):
-    """Hair let out at the temples, under a hat."""
-    for side in (-1, 1):
-        part(img, poly([(side * 19, -6), (side * 25, -4), (side * 25, 5), (side * 23, 12), (side * 21, 7), (side * 19, 3)]), HAIR, 2)
-
-
-def head_plain(img):
-    part(img, blob([(-24, -2), (-26, 10), (-22, 17), (0, 14), (22, 17), (26, 10), (24, -2), (0, -20)]), HAIR, 3)
-    face(img)
-    top = OR(poly(spline([(-26, 9), (-28, -4), (-25, -17), (-15, -27), (0, -30), (15, -27), (25, -17), (28, -4), (26, 9)], 8)
-                  + [(23, 4), (20, -5), (17, -1), (11, -8), (7, -2), (-1, -9), (-6, -3), (-13, -8), (-18, 0), (-21, -3), (-23, 4)]),
-             OR(limb([(2, -28, 4), (7, -34, 2.4), (13, -36, 0.7)]), limb([(-5, -28, 3.4), (-4, -34, 1.8), (-7, -37, 0.7)])))
-    part(img, top, HAIR, 4, True)
-    inside = shrink(top)
-    for a in ([(-6, -27), (-14, -18), (-17, -6)], [(0, -26), (-6, -16), (-7, -7)], [(4, -27), (6, -16), (4, -6)], [(8, -25), (16, -16), (17, -5)], [(15, -22), (22, -12), (23, 0)], [(-13, -24), (-22, -14), (-24, 0)]):
-        put(img, AND(line(a), inside), HAIR[3])
-        put(img, AND(shift(line(a), -1, 0), inside), HAIR[1])
-    for a in ([(-19, -17), (-12, -23), (-4, -25)], [(-21, -12), (-19, -15)], [(1, -23), (7, -22)]):
-        put(img, AND(grow(line(a)), inside), HAIR[0])
-
-
-def feather(img, pts, tones, tip=None):
-    """From the band outward; the vane parts here and there; a gull's has a
-    dark `tip`."""
-    spine = spline([q[:2] for q in pts], 20)
-    m = limb(pts, 20)
-    for t, side in ((0.5, 1), (0.66, -1)) + (() if tip else ((0.82, 1),)):
-        i = int(len(spine) * t)
-        (x, y), (x1, y1) = spine[i], spine[i + 3]
-        k = math.dist((x, y), (x1, y1))
-        ax, ay = (x1 - x) / k, (y1 - y) / k  # along, and side on
-        sx, sy = -ay * side, ax * side
-        m = SUB(m, poly([(x + sx, y + sy), (x + sx * 7 + ax * 2, y + sy * 7 + ay * 2), (x + sx * 7 + ax * 4, y + sy * 7 + ay * 4)]))
-    part(img, m, tones, 2)
-    put(img, AND(line([q[:2] for q in pts]), OR(m, disc(*pts[0][:2], 3))), tones[3])
-    if tip:
-        far = AND(m, disc(*pts[-1][:2], math.dist(pts[-1][:2], spine[int(len(spine) * 0.66)])))
-        cel(img, far, [tip[0], tip[1], tip[1], tip[1]], 2)
-
-
-QUILL = ramp("fffdf2 ece4d0 c4b698 8d7f66")
-IRON = ramp("f2f0e8 bab9bc 85879a 565a70")
-
-
-def crest(img, tones):
-    """A horsehair crest, standing and then falling over."""
-    m = OR(limb([(0, -33, 3.4), (0, -40, 5), (7, -45, 5.4), (17, -43, 5.4), (25, -35, 4.6), (30, -25, 2.8), (33, -18, 0.9)]), limb([(12, -40, 4), (22, -33, 3.4), (26, -24, 1.6), (27, -19, 0.7)]))
-    part(img, m, tones, 3, True)
-    inside = shrink(m)
-    for a in ([(-1, -35), (2, -43), (10, -47)], [(1, -35), (5, -41), (15, -43), (24, -33), (29, -23)], [(3, -36), (9, -39), (18, -37), (24, -26)]):
-        put(img, AND(line(a), inside), tones[3])
-        put(img, AND(shift(line(a), 0, -1), inside), tones[0])
-    part(img, poly([(-5, -34), (5, -34), (4, -29), (-4, -29)]), BRASS, 2)
-
-
-def head_guard(img, shell, plume, gem):
-    """An open helm with a flared brim and cheek pieces."""
-    part(img, blob([(-24, 0), (-26, 14), (-20, 24), (0, 20), (20, 24), (26, 14), (24, 0)]), [shell[1], shell[2], shell[3], shell[3]], 3, True)
-    face(img, ears=False)
-    crest(img, plume)
-    dome = blob([(-25, -3), (-25, -12), (-19, -23), (-9, -30), (0, -31), (9, -30), (19, -23), (25, -12), (25, -3), (0, -2)])
-    part(img, dome, shell, 5, True)
-    ridge = poly([(-3, -32), (3, -32), (4, -10), (-4, -10)])
-    part(img, AND(ridge, grow(dome)), [shell[0], shell[0], shell[1], shell[2]], 2)
-    for a in ([(-13, -27), (-16, -18), (-16, -9)], [(13, -27), (16, -18), (16, -9)]):
-        draw(img, a, shell[3])
-        put(img, AND(shift(line(a), 1, 0), dome), shell[0])
-    hatch(img, AND(SUB(dome, shift(dome, -7, -3)), shrink(dome, 2)), shell[3])
-    for side in (-1, 1):
-        cheek = blob([(side * 27, -2), (side * 27, 12), (side * 23, 23), (side * 18, 21), (side * 18.5, 11), (side * 20, 2)])
-        part(img, cheek, shell, 2, side > 0)
-        stud(img, side * 23, 13)
-    brim = blob([(-35, 0), (-27, -8), (-12, -12), (0, -13), (12, -12), (27, -8), (35, 0), (26, 0), (11, -3), (0, -4), (-11, -3), (-26, 0)])
-    part(img, brim, [shell[0], shell[1], shell[2], shell[3]], 3, True)
-    for x, y in ((-26, -4), (-15, -7), (15, -7), (26, -4)):
-        stud(img, x, y)
-    if gem:
-        part(img, poly([(0, -14), (4, -9), (0, -4), (-4, -9)]), gem, 2)
-
-
-def head_horned(img, shell, band, horn, socket, scales, glow=None):
-    """A visor from a dragon's skull: from the mock-up."""
-    jaw = blob([(-17, 8), (-18, 16), (-13, 25), (0, 30), (13, 25), (18, 16), (17, 8), (0, 6)])
-    part(img, jaw, SKIN, 3)
-    put(img, AND(disc(-12, 18, 3.6, 2.6), jaw), (229, 138, 98))
-    put(img, AND(disc(12, 18, 3.6, 2.6), jaw), (208, 112, 76))
-    draw(img, [(-5, 22), (0, 24), (6, 22), (8, 20)], (106, 44, 26))
-    draw(img, [(-1, 27), (3, 27)], SKIN[2])
-    for side in (-1, 1):
-        turn = (lambda p: p) if side > 0 else flip
-        m = limb(turn([(21, -13, 6.4), (31, -15, 5.8), (40, -22, 4.6), (44, -33, 3.2), (42, -43, 1.7), (39, -49, 0.7)]), 22)
-        part(img, m, horn, 3, True)
-        for x, y, dx, dy in ((29, -9, 1, -11), (36, -13, -1, -10), (41, -20, -5, -7)):
-            put(img, AND(line(turn([(x, y), (x + dx * 0.5 + 1, y + dy * 0.5), (x + dx, y + dy)])), shrink(m)), horn[3])
-        if glow:
-            tip = AND(shrink(m), poly(turn([(30, -26), (50, -26), (50, -52), (30, -52)])))
-            put(img, tip, glow[1])
-            put(img, AND(tip, shift(tip, side * 2, 0)), glow[0])
-    dome = blob([(-26, 4), (-26, -9), (-20, -21), (-10, -28), (0, -30), (10, -28), (20, -21), (26, -9), (26, 4), (0, 8)], 10)
-    part(img, dome, shell, 5, True)
-    inside = shrink(dome, 2)
-    if scales:
-        put(img, AND(scaled(-28, 28, -26, -6, 5), inside), shell[3])
-        put(img, AND(shift(scaled(-28, 28, -26, -6, 5), 0, 1), AND(inside, disc(-12, -18, 13))), shell[0])
+def shoe(p, dx, dy, tones, tall=False):
+    at = lambda *q: moved(q, dx, dy)
+    if tall:
+        shaft = cel(p, fill(at((97.6, 127, 1), (113.6, 126, 1), (112.6, 136), (111.6, 147, 1), (99.4, 147, 1), (99, 137))), tones, (1, -.4), 3)
+        folds(p, shaft, tones, (3, 1.5, (100, 140), (106, 142.4), (111, 139)), (2, 1.6, (100, 135), (106, 137), (112, 134)))
+        cel(p, fill(at((97, 125, 1), (106, 127), (114.4, 124, 1), (114, 130, 1), (106, 132.6), (97.4, 131, 1))), tones, turn=2)
+    f = cel(p, fill(at((99.6, 145, 1), (110.8, 144, 1), (111.8, 148.6), (116, 151.6), (119.6, 154), (119, 157, 1), (99.6, 157, 1), (98.4, 152))), tones, turn=3)
+    p.put({q for q in f if q[1] >= 156 + dy}, INK if not tall else tones[3])
+    p.put({q for q in f if q[1] == 155 + dy}, tones[3])
+    line(p, at((100, 148.4), (106, 149), (111, 147.4)), tones[3], f)
+    if tall:
+        folds(p, f, tones, (0, 1.6, *at((108, 150), (112, 151.4), (116, 153))))
     else:
-        for a in ([(-9, -26), (-13, -18), (-12, -9)], [(9, -26), (13, -18), (12, -9)]):
-            put(img, AND(line(a), inside), shell[3])
-            put(img, AND(shift(line(a), 1, 0), inside), shell[0])
-        for a in ([(-24, -9), (-21, -14), (-18, -12), (-15, -20)], [(15, -22), (18, -15), (16, -13), (21, -10)]):
-            put(img, AND(shift(line(a), 1, 0), inside), horn[2])
-            put(img, AND(line(a), inside), glow[1])
-            dot(img, *a[1], glow[0])
-    part(img, AND(poly([(-4, -31), (4, -31), (5, -8), (-5, -8)]), grow(dome, 2)), band, 2)
-    part(img, poly([(-25, -2), (25, -2), (25, 11), (15, 14), (5, 11), (-5, 11), (-15, 14), (-25, 11)]), [shell[1], shell[2], shell[3], socket], 3)
-    eyes(img, socket)
-    for side in (-1, 1):
-        part(img, blob([(side * 27, 0), (side * 27, 14), (side * 22, 25), (side * 16, 21), (side * 18, 12), (side * 21, 6)]), shell, 2, side > 0)
-        stud(img, side * 22, 15)
-    part(img, poly([(-28, -7), (-14, -10), (0, -12), (14, -10), (28, -7), (28, 1), (15, -1), (6, -1), (4, 11), (0, 15), (-4, 11), (-6, -1), (-15, -1), (-28, 1)]), band, 3, True)
-    for x, y in ((-24, -4), (-15, -6), (15, -6), (24, -4), (0, -8)):
-        stud(img, x, y)
-    hatch(img, AND(SUB(dome, shift(dome, -7, -2)), SUB(inside, poly([(-30, -9), (30, -9), (30, 30), (-30, 30)]))), shell[3])
+        line(p, at((107, 150), (112, 149.4)), PAGE[2], f)
+        line(p, at((108.6, 152), (114, 151.4)), PAGE[2], f)
 
 
-def scaled(x0, x1, y0, y1, gap=0):
-    """Rows of overlapping scales, their lower edges."""
-    m = blank()
-    d = ImageDraw.Draw(m)
-    for row, y in enumerate(range(y0, y1, 4)):
-        for x in range(x0 + (row % 2) * 3, x1, 6):
-            if abs(x) > gap or not gap:
-                d.arc([CX + x - 3, CY + y - 3, CX + x + 3, CY + y + 3], 20, 160, fill=255)
-    return m
+def feet(p, tones, tall=False):
+    shoe(p, 21, -2, tones, tall)
+    shoe(p, 0, 0, tones, tall)
 
 
-def head_cap(img, tones):
-    """A hunter's cap, its brim turned up to a point, a feather in it."""
-    face(img)
-    sideburns(img)
-    part(img, blob([(-22, -8), (-22, -19), (-15, -28), (-3, -31), (6, -28), (14, -29), (21, -19), (22, -8), (0, -5)]), tones, 4, True)
-    draw(img, [(-9, -28), (-3, -21), (4, -20), (6, -27)], tones[3])
-    feather(img, [(-15, -11, 1.4), (-19, -23, 4), (-26, -34, 5), (-36, -42, 3.8), (-45, -45, 0.8)], QUILL)
-    brim = blob([(-36, -1), (-27, -10), (-12, -14), (0, -15), (12, -14), (27, -10), (36, -1), (24, 0), (10, -3), (0, -4), (-10, -3), (-24, 0)])
-    part(img, brim, [tones[0], tones[1], tones[2], tones[3]], 3, True)
-    draw(img, [(-30, -3), (-20, -5), (0, -7), (20, -5), (30, -3)], tones[0], 2, 2)
-    part(img, disc(0, -10, 5), IRON, 2)
-    part(img, disc(0, -10, 2), LEATHER, 1)
-
-
-def hood(img, tones, peak=0, fur=False):
-    """A hood round the face, down to the shoulders; returns its cloth."""
-    whole = blob([(-26, 25), (-30, 10), (-29, -8), (-23, -21), (-11, -29), (peak * 3, -30 - peak * 5), (12, -29), (23, -21), (29, -8), (30, 10), (26, 25), (14, 28), (0, 29), (-14, 28)])
-    if fur:
-        rnd = random.Random(4)
-        for i in range(34):
-            a = math.radians(140 + i * 260 / 33)
-            x, y = 29 * math.cos(a), -1 + 28 * math.sin(a)
-            whole = OR(whole, poly([(x * 0.9 - 2.5, y * 0.92), (x * 0.9 + 2.5, y * 0.92), (x * (1.05 + rnd.random() * 0.08), y * 1.05 + 3)]))
-    part(img, whole, [tones[2], tones[2], tones[3], tones[3]], 3, True)
-    face(img, ears=False)
-    opening = blob([(-19, -4), (-20, 8), (-17, 19), (-11, 27), (0, 34), (11, 27), (17, 19), (20, 8), (19, -4), (0, -10)])
-    front = SUB(whole, opening)
-    part(img, front, tones, 4)
-    return front
-
-
-def head_wolf(img, tones):
-    """Old Greymaw's own head, worn as a hood. He looks asleep."""
-    for side in (-1, 1):
-        ear = poly([(side * 27, -14), (side * 28, -30), (side * 25, -42), (side * 16, -35), (side * 9, -26)])
-        part(img, ear, tones, 3, True)
-        put(img, poly([(side * 24, -20), (side * 24, -34), (side * 16, -28)]), ramp("8a5e58")[0])
-        put(img, poly([(side * 24, -20), (side * 23.5, -29), (side * 19, -25)]), ramp("5e3d3c")[0])
-    front = hood(img, tones, 0, True)
-    for a in ([(-25, -2), (-27, 6)], [(-24, 10), (-25, 17)], [(-20, -14), (-24, -9)], [(25, -3), (26, 5)], [(23, 9), (25, 16)], [(19, -15), (23, -10)], [(-21, 20), (-20, 25)], [(21, 19), (20, 24)], [(-6, -29), (-8, -25)], [(6, -29), (8, -25)]):
-        put(img, AND(line(a), front), tones[3])
-        put(img, AND(shift(line(a), -1, 0), front), tones[0])
-    muzzle = blob([(-7, -27), (-10, -16), (-12, -8), (-8, -2), (0, 0), (8, -2), (12, -8), (10, -16), (7, -27), (0, -29)])
-    part(img, muzzle, [ramp("f4f2ea")[0], tones[0], tones[1], tones[2]], 3, True)
-    for side in (-1, 1):
-        part(img, poly([(side * 11, -6), (side * 7, -4), (side * 9.5, -1)]), PAGE, 1)
-        put(img, disc(side * 17, -14.5, 4.6, 3.4), tones[0])
-        draw(img, [(side * 12.5, -14), (side * 17, -11.5), (side * 21.5, -14)], INK)
-        for x in (14, 17, 20):
-            dot(img, side * x, -11 if x == 17 else -12, INK)
-    part(img, blob([(-5, -8), (0, -10), (5, -8), (3, -4), (0, -3), (-3, -4)]), ramp("7a6a68 463a3c 2c2326 1c1518"), 1)
-    dot(img, -2, -8, (214, 206, 200))
-
-
-def head_oilskin(img, tones):
-    """Waxed sailcloth, its peak flopped over, bound in rope; a gull's feather."""
-    feather(img, [(-19, -14, 1.2), (-26, -24, 3.4), (-33, -32, 4.4), (-40, -39, 3.2), (-46, -43, 0.8)], QUILL, ramp("7a7682 3a3844"))
-    whole = blob([(-26, 25), (-30, 10), (-29, -8), (-23, -21), (-11, -31), (4, -37), (17, -40), (27, -36), (30, -29), (24, -27), (29, -8), (30, 10), (26, 25), (14, 28), (0, 29), (-14, 28)])
-    part(img, whole, [tones[2], tones[2], tones[3], tones[3]], 3, True)
-    face(img, ears=False)
-    opening = blob([(-18, -4), (-19.5, 8), (-17, 19), (-11, 27), (0, 34), (11, 27), (17, 19), (19.5, 8), (18, -4), (0, -8)])
-    front = SUB(whole, opening)
-    part(img, front, tones, 4)
-    # Creases where the peak falls, and the light on the wax.
-    for a in ([(24, -27), (15, -30), (8, -27)], [(27, -33), (18, -35)], [(-26, 8), (-28, 14), (-25, 22)], [(26, 6), (28, 14), (25, 22)], [(-6, -32), (-13, -25), (-16, -18)]):
-        put(img, AND(line(a), front), tones[3])
-        put(img, AND(shift(line(a), 0, 1), front), tones[0])
-    put(img, AND(limb([(-23, -13, 1), (-17, -21, 1.6), (-9, -27, 0.9)]), front), ramp("d6ecfa")[0])
-    # The edge rolled round the face, stitched.
-    roll = SUB(grow(opening, 6), opening)
-    part(img, AND(AND(roll, whole), poly([(-40, -40), (40, -40), (40, 25), (-40, 25)])), [tones[0], tones[0], tones[1], tones[2]], 2)
-    seam = AND(SUB(grow(opening, 3), grow(opening, 2)), front)
-    put(img, AND(seam, HATCH[3]), PAGE[1])
-    for x, y in ((17, -19), (24, -13), (-24, 2)):
-        put(img, limb([(x, y, 0.8), (x, y + 2, 1.2)]), ramp("d6ecfa")[0])
-        dot(img, x + 1, y + 3, tones[3])
-    part(img, disc(0, -13, 4), BRASS, 2, True)
-    draw(img, [(0, -15), (0, -11)], BRASS[3])
-    draw(img, [(-2, -12), (0, -11), (2, -12)], BRASS[3])
-
-
-def whole_page():
-    return Image.new("L", (W, H), 255)
-
-
-def head_brakeman(img, tones):
-    """A railwayman's cap, signal red, the wheel on it."""
-    part(img, blob([(-24, -4), (-26, 9), (-22, 16), (0, 14), (22, 16), (26, 9), (24, -4), (0, -14)]), HAIR, 3)
-    face(img, brows=False)
-    sideburns(img)
-    feather(img, [(-17, -13, 1.4), (-23, -25, 4), (-30, -36, 5), (-40, -43, 3.8), (-49, -44, 0.8)], QUILL)
-    crown = blob([(-25, -8), (-31, -19), (-24, -29), (-8, -34), (10, -34), (25, -29), (31, -19), (25, -8), (0, -5)])
-    part(img, crown, tones, 5, True)
-    for a in ([(-20, -30), (-19, -20), (-22, -11)], [(20, -30), (20, -20), (22, -11)]):
-        draw(img, a, tones[3])
-    hatch(img, AND(SUB(crown, shift(crown, -7, -3)), shrink(crown, 2)), tones[3])
-    band = poly([(-25, -13), (-12, -10), (0, -9), (12, -10), (25, -13), (25, -5), (0, -1), (-25, -5)])
-    part(img, band, ramp("5a4a4e 3a2e34 281e24 181116"), 2)
-    draw(img, [(-24, -12), (-12, -9), (0, -8), (12, -9), (24, -12)], BRASS[1])
-    visor = blob([(-24, -7), (-12, -5), (0, -4), (12, -5), (24, -7), (22, -2), (12, 0), (0, 0.6), (-12, 0), (-22, -2)])
-    part(img, visor, ramp("8d8088 41353c 2a2027 181116"), 2, True)
-    draw(img, [(-16, -3), (-6, -2)], ramp("c9bec4")[0])
-    part(img, disc(0, -15, 6), BRASS, 2, True)
-    for a in ([(0, -19), (0, -11)], [(-4, -15), (4, -15)], [(-3, -18), (3, -12)], [(3, -18), (-3, -12)]):
-        draw(img, a, BRASS[3])
-    part(img, disc(0, -15, 1.6), BRASS, 1)
-
-
-def head_nightcap(img, tones):
-    """Rolf's nightcap, its tip fallen on one side with a bobble on it."""
-    face(img, brows=False)
-    sideburns(img)
-    cap = blob([(-24, -8), (-24, -20), (-16, -31), (-2, -37), (13, -36), (25, -28), (32, -15), (34, 0), (31, 9), (27, 9), (26, -1), (22, -10), (0, -5)])
-    part(img, cap, tones, 5, True)
-    inside = shrink(cap)
-    wool = ramp("f4e9ff c9aee6 9c7cc4 6f5398")
-    # Knitted in rings, which turn with the tip.
-    for a in ([(-23, -18), (-8, -23), (8, -22), (20, -14)], [(-14, -31), (0, -29), (14, -25), (25, -14)], [(4, -37), (17, -29), (28, -14)], [(17, -34), (27, -22), (32, -12)], [(25, -3), (34, -6)], [(26, 4), (34, 2)]):
-        put(img, AND(line(a, 2), inside), wool[1])
-        put(img, AND(shift(line(a), 0, 2), inside), tones[3])
-    hatch(img, AND(SUB(cap, shift(cap, -6, -2)), shrink(cap, 2)), tones[3])
-    # Where the wool folds over.
-    draw(img, [(21, -11), (25, -17), (24, -23)], tones[3])
-    cuff = blob([(-27, -6), (-25, -13), (-12, -16), (0, -17), (12, -16), (25, -13), (27, -6), (13, -3), (0, -2), (-13, -3)])
-    part(img, cuff, wool, 3, True)
-    for x in range(-22, 25, 4):
-        put(img, AND(line([(x, -15), (x * 1.04, -4)]), shrink(cuff)), wool[2])
-    part(img, disc(29, 13, 7), ramp("ffffff f2ead8 cbbfa6 94866e"), 3, True)
-    for x, y in ((26, 11), (30, 9), (32, 14), (28, 16)):
-        dot(img, x, y, ramp("cbbfa6")[0])
-
-
-def head_wizard(img, tones, band):
-    """A wizard's hat, its tip bent by the cold, an icicle on it."""
-    face(img)
-    sideburns(img)
-    cone = blob([(-22, -8), (-19, -20), (-13, -33), (-4, -43), (8, -47), (19, -43), (25, -33), (24, -26), (19, -31), (13, -34), (14, -24), (22, -8), (0, -5)])
-    part(img, cone, tones, 5, True)
-    part(img, poly([(22, -25), (26, -25), (24, -16)]), ramp("ffffff c9ecff 7fb8dc 4f86b0"), 1)
-    for a in ([(-15, -28), (-6, -26), (2, -29)], [(12, -34), (8, -38), (2, -39)]):
-        put(img, AND(line(a), shrink(cone)), tones[3])
-        put(img, AND(shift(line(a), 0, 1), shrink(cone)), tones[0])
-    hatch(img, AND(SUB(cone, shift(cone, -6, -2)), shrink(cone, 2)), tones[2])
-    for x, y in ((-9, -33), (3, -21), (13, -41), (-14, -19)):
-        flake(img, x, y, band[2])
-    brim = blob([(-42, -1), (-30, -9), (-14, -13), (0, -14), (14, -13), (30, -9), (42, -1), (28, 1), (12, -3), (0, -4), (-12, -3), (-28, 1)])
-    sash = AND(poly([(-24, -18), (0, -15), (24, -18), (24, -8), (-24, -8)]), grow(cone))
-    part(img, sash, band, 2)
-    part(img, brim, tones, 3, True)
-    draw(img, [(-35, -2), (-22, -5), (0, -7), (22, -5), (35, -2)], band[1], 1, 2)
-    part(img, poly([(-5, -20), (5, -20), (5, -10), (-5, -10)]), IRON, 2)
-    put(img, poly([(-2, -17), (2, -17), (2, -13), (-2, -13)]), band[3])
-
-
-def flake(img, x, y, color):
-    for dx, dy in ((0, 0), (0, -2), (0, 2), (-2, 0), (2, 0), (-1, -1), (1, 1), (1, -1), (-1, 1)):
-        dot(img, x + dx, y + dy, color)
-
-
-# What is worn. Each body is four layers: `wind` (the cloak or the scarf's end,
-# all that the wind moves), `back` (legs), its own (torso, off arm, scarf) and
-# `arm` (the raised one, over the weapon's haft).
-def legs(img, tones):
-    for side in (-1, 1):
-        part(img, limb([(side * 9, 62, 7), (side * 11, 74, 6.6), (side * 12, 86, 6)]), tones, 3)
-
-
-def scarf(img, tones):
-    m = blob([(-19, 24), (-20, 31), (-8, 36), (8, 36), (20, 31), (19, 24), (0, 27)])
-    part(img, m, tones, 3)
-    draw(img, [(-14, 30), (0, 32), (15, 29)], tones[3])
-    return m
-
-
-RAISED = [(-24, 37, 7), (-36, 48, 6.6), (-44.5, 42, 5.8)]
-OFF = [(23, 37, 7), (33, 52, 6.6), (41, 49, 5.6)]
-
-
-def tunic():
-    wind, back, body, arm = canvas(), canvas(), canvas(), canvas()
-    tail(wind, OCHRE)
-    legs(back, CLOTH)
-    sleeves(body, arm, RED)
-    chest = blob([(-22, 29), (-25, 42), (-20, 57), (-24, 71), (-12, 75), (0, 74), (12, 75), (24, 71), (20, 57), (25, 42), (22, 29), (0, 25)])
-    part(body, chest, RED, 5, True)
-    hem = AND(shrink(chest), SUB(chest, shift(chest, 0, -4)))
-    put(body, hem, RED[3])
-    draw(body, [(-19, 70), (0, 71), (19, 70)], OCHRE[1], 3, 2)
-    for a in ([(-12, 63), (-14, 70)], [(2, 64), (2, 70)], [(13, 63), (16, 69)], [(-18, 42), (-14, 48)], [(17, 44), (12, 50)]):
-        draw(body, a, RED[3])
-    # Laced at the neck, patched at the side.
-    put(body, poly([(-4, 34), (4, 34), (0, 46)]), RED[3])
-    for y in (38, 42):
-        draw(body, [(-3, y), (3, y)], PAGE[1])
-    patch = poly([(8, 43), (15, 42), (16, 49), (9, 50)])
-    put(body, patch, OCHRE[2])
-    put(body, SUB(grow(patch), patch), RED[2])
-    for x, y in ((8, 42), (12, 41), (17, 45), (13, 51), (8, 47)):
-        dot(body, x, y, PAGE[1])
-    belt(body)
-    scarf(body, OCHRE)
-    draw(arm, [(-30, 39), (-35, 43)], RED[3])
-    for img, a in ((arm, [(-49, 45), (-40, 38)]), (body, [(37, 43), (43, 55)])):
-        put(img, AND(grow(line(a)), limb(RAISED if img is arm else OFF)), RED[0])
-    return wind, back, body, arm
-
-
-def belt(img, tones=LEATHER):
-    part(img, poly([(-20, 55), (0, 58), (20, 55), (21, 60), (0, 63), (-21, 60)]), tones, 2)
-    part(img, poly([(-4, 56), (4, 56), (4, 64), (-4, 64)]), BRASS, 2)
-    put(img, poly([(-1, 59), (1, 59), (1, 61), (-1, 61)]), BRASS[3])
-
-
-# Hands, feet, and the post.
-def hand(img, x, y, tones, side=-1):
-    """A fist round something upright: four fingers over it, the thumb up."""
-    palm = blob([(x + side * 5, y - 7), (x + side * 7, y + 5), (x, y + 8), (x - side * 7, y + 5), (x - side * 6, y - 6), (x, y - 8)])
-    part(img, palm, tones, 3, True)
-    for i in (-3.5, 0.5, 4.5):
-        draw(img, [(x + side * 7, y + i), (x - side * 1, y + i + 0.4)], tones[3])
-    thumb = limb([(x - side * 5, y + 3, 2.2), (x - side * 4, y - 3, 2.4), (x - side * 1, y - 6, 1.9)])
-    put(img, AND(grow(thumb), palm), tones[3])
-    cel(img, thumb, tones, 2)
-
-
-def hands(img, tones, cuffs):
+def hands(p, tones, cuffs=False):
     if cuffs:
-        part(img, limb([(-41, 47, 7), (-45, 41, 6.8)]), tones, 3, True)
-        part(img, limb([(36, 52, 6.8), (41, 49, 6.6)]), tones, 3, True)
-    hand(img, -47, 33, tones)
-    hand(img, 46, 45, tones, 1)
+        cel(p, fill([(82, 79, 1), (96, 79, 1), (93, 88, 1), (83, 88, 1)]), tones, turn=2)
+        cel(p, fill([(136, 71, 1), (146, 74, 1), (146, 81, 1), (135, 83.6, 1)]), tones, turn=2)
+    m = cel(p, fill([(83.6, 88), (91.6, 88), (93, 92), (91.6, 98), (88, 99.6), (84, 98), (82, 93)]), tones)
+    for y in (91.6, 94.6):
+        line(p, [(88, y), (92.6, y + .3)], tones[2] if tones is SKIN else tones[3], m)
+    line(p, [(84, 90), (86, 93), (86, 96)], tones[2], m)
+    f = cel(p, fill([(145, 74), (150, 72.6), (154, 75), (153.6, 80), (148, 82.4), (144, 80)]), tones)
+    for y in (76, 78.4):
+        line(p, [(149.6, y), (153.6, y - .6)], tones[2] if tones is SKIN else tones[3], f)
 
 
-def feet_plain(img):
-    for side in (-1, 1):
-        shoe = OR(limb([(side * 12, 88, 6), (side * 12, 89, 6)]), blob([(side * 6, 86), (side * 6, 94), (side * 14, 95), (side * 22, 95), (side * 21, 90), (side * 16, 86)]))
-        part(img, shoe, LEATHER, 3, True)
-        for y in (86, 88):
-            draw(img, [(side * 14 - 2, y), (side * 14 + 2, y)], PAGE[2])
+# The scarf, which is red whatever they wear, and the bag.
+def scarf(p):
+    m = cel(p, NECK, RED)
+    folds(p, m, RED, (3, 1.4, (103, 47), (112, 52.6), (125.6, 48.6)), (0, 1.5, (107, 50), (115, 54), (123, 51.6)), (2, 1.6, (105, 51), (113, 56), (120, 55)))
 
 
-def feet_boot(img):
-    for side in (-1, 1):
-        boot = OR(limb([(side * 12, 78, 6.6), (side * 12, 88, 6)]), blob([(side * 6, 84), (side * 6, 94), (side * 14, 95), (side * 23, 95), (side * 22, 89), (side * 17, 84)]))
-        part(img, boot, GREY, 3, True)
-        put(img, AND(boot, poly([(side * 5, 94), (side * 25, 94), (side * 25, 97), (side * 5, 97)])), GREY[3])
-        draw(img, [(side * 12 - 5, 86), (side * 12, 88), (side * 12 + 5, 86)], GREY[3])
-        part(img, poly([(side * 12 - 8, 75), (side * 12 + 8, 75), (side * 12 + 7, 80), (side * 12 - 7, 80)]), GREY, 2)
+def tail(p):
+    """Its two ends, on the wind."""
+    b = cel(p, fill([(106, 45), (96, 48), (87, 53), (77, 54), (67, 50), (58, 51, 1), (61, 54), (56, 57, 1), (66, 59), (77, 62), (89, 60), (99, 54), (107, 52)]), RED[1:] + RED[3:])
+    folds(p, b, RED, (3, 1.2, (100, 51), (88, 57), (72, 56)))
+    a = cel(p, fill([(108, 42), (98, 41), (89, 43), (80, 41), (71, 34), (59, 31, 1), (62, 35), (55, 37, 1), (58, 40), (55, 42, 1), (66, 43), (76, 50), (88, 53), (99, 49), (108, 50)]), RED, turn=3)
+    folds(p, a, RED, (3, 1.5, (104, 46), (90, 48.6), (76, 44), (62, 38)), (0, 2, (104, 43), (92, 45), (81, 43)), (2, 1.5, (72, 38), (80, 45), (90, 51)), (0, 1.2, (72, 37), (66, 34), (62, 33)))
 
 
-def satchel(img):
-    strap = poly([(15, 27), (20, 29), (-19, 63), (-23, 59)])
-    neck = grow(blob([(-19, 24), (-20, 31), (-8, 36), (8, 36), (20, 31), (19, 24), (0, 27)]))
-    under = canvas()
-    part(under, strap, STRAP, 2)
-    img.paste(under, (0, 0), SUB(under.getchannel("A"), OR(neck, poly([(-20, 20), (24, 20), (24, 31), (-20, 31)]))))
-    for dx, dy, tilt in ((-31, 54, 0), (-25, 52, 1)):
-        part(img, poly([(dx - 6, dy), (dx + 6, dy - 2 + tilt), (dx + 7, dy + 12), (dx - 5, dy + 12)]), PAGE, 2)
-    put(img, disc(-24, 56, 2), WAX[1])
-    part(img, blob([(-40, 61), (-40, 78), (-36, 82), (-16, 82), (-13, 78), (-13, 61), (-26, 59)], 6), BAG, 3, True)
-    part(img, blob([(-41, 60), (-40, 69), (-27, 75), (-13, 69), (-12, 60), (-26, 58)], 6), FLAP, 3)
-    draw(img, [(-38, 68), (-27, 73), (-15, 68)], FLAP[3], 2, 1)
-    part(img, disc(-27, 73, 2.4), BRASS, 1)
+def satchel(p):
+    cel(p, brush([(127, 53), (113, 72), (98, 91)], 3.6, 3.6, 3.6) - NECK - near(NECK), LEATHER, turn=1)
+    e = p.part(poly((93, 91), (104, 88), (106, 100), (95, 102)), PAGE[1], INK)
+    line(p, [(93, 91), (99.6, 95), (104, 88)], PAGE[3], e)
+    p.put(box(99, 95, 2, 2), RED[1])
+    cel(p, fill([(89, 95, 1), (108.6, 94, 1), (110, 108), (107.6, 113), (92, 114), (88.6, 110)]), LEATHER[1:] + LEATHER[3:], turn=3)
+    f = cel(p, fill([(88, 94.4, 1), (109.4, 93.4, 1), (109.6, 101), (105, 105.4), (98.6, 107), (92, 105.6), (88, 101.6)]), LEATHER, turn=3)
+    p.put({q for q in stroke([(90, 102), (98.6, 105), (107.6, 101)]) if q[0] % 3}, LEATHER[0], f)
+    folds(p, f, LEATHER, (0, 1.4, (93, 97), (99, 98.4), (105, 96)))
+    k = p.part(box(97, 104, 4, 5), BRASS[1], INK)
+    p.put(edge(k, 0, -1), BRASS[0])
+    p.put(box(98, 106, 2, 1), BRASS[3])
 
 
-def letter(img, x, y, tilt=0):
-    """A sealed letter, 20 wide."""
-    at = lambda dx, dy: (x + dx - tilt * dy, y + dy + tilt * dx)
-    part(img, poly([at(-10, -7), at(10, -7), at(10, 7), at(-10, 7)]), PAGE, 2)
-    draw(img, [at(-10, -7), at(0, 1)], INK)
-    draw(img, [at(0, 1), at(10, -7)], INK)
-    put(img, disc(*at(0, 1), 2.6), WAX[3])
-    put(img, disc(*at(0, 1), 1.8), WAX[1])
+# The head: one face under every hat.
+FACE = fill([(108, 26), (107, 35), (108.6, 40.6), (113, 44.6), (117.6, 47), (121.4, 46.4), (123.2, 43.4), (123.6, 40), (126, 38.4, 1), (124.2, 33.6), (124.6, 31.4), (124, 26), (117, 22)])
+NEAR_EYE, FAR_EYE = [(113, 34), (114, 33), (115, 33), (116, 33), (117, 33), (118, 33)], [(122, 33), (123, 33)]
 
 
-# Weapons: (along, across) from the raised fist, `along` toward the tip.
-LEAN, UPRIGHT, HEAVY = 10.2, 6.5, 15.0
+def eyes(p, white="f8ecdc"):
+    p.put(NEAR_EYE + FAR_EYE, INK)
+    p.put([(114, 34), (115, 34), (118, 34), (122, 34)], white)
+    p.put([(116, 34), (116, 35), (123, 34)], "4a2a24")
+    p.put([(117, 34)], INK)
 
 
-def held(points, lean=LEAN):
-    c, s = -math.sin(math.radians(lean)), -math.cos(math.radians(lean))
-    return [(-47 + c * a - s * b, 33 + s * a + c * b) + tuple(rest) for a, b, *rest in points]
+def face(p, brows=True):
+    neck = cel(p, fill([(107, 37), (118, 42), (119, 50), (107, 50)]), ramp("cc8a64 a8664f 7c4644 5a3340"), turn=3)
+    f = p.part(FACE, SKIN[1], INK)
+    p.put(near(FACE) & neck, "7c4644")  # the jaw's shade, no line
+    p.put(fill([(106, 28), (109, 34), (111.6, 39), (116, 43.6), (121, 46.6), (118, 48), (111, 46), (105, 40)]), SKIN[2], f)
+    p.put(fill([(118, 24), (124.4, 25), (124.6, 30), (119.6, 30)]) | fill([(119, 37.4), (123, 36.6), (123.6, 39), (120, 40)]), SKIN[0], f)
+    p.put(box(113, 32, 12, 1) | {(113, 33), (119, 33), (120, 33), (124, 33)}, SKIN[2], f)  # the brow's shadow
+    if brows:
+        p.put({(112, 32), (113, 31), (118, 31)} | box(114, 30, 4, 1) | box(122, 30, 3, 1), HAIR[2], f)
+        p.put(box(114, 31, 4, 1) | box(122, 31, 2, 1), HAIR[3], f)
+    eyes(p)
+    p.put([(114, 35), (115, 36), (116, 36), (117, 36), (118, 35), (120, 34), (121, 35), (121, 36), (121, 37), (121, 38), (119, 45), (120, 45), (121, 45)], SKIN[2])
+    p.put([(122, 35), (123, 36), (123, 37), (124, 37), (124, 38), (125, 38)], SKIN[0])
+    p.put([(122, 39), (123, 39), (124, 39), (117, 42), (118, 43), (119, 43), (120, 43), (121, 43), (122, 42)], SKIN[3])
+    p.put(box(119, 44, 3, 1), "d98a70")
+    return f
 
 
-def haft(img, low, high, wide=1.9, lean=LEAN):
-    part(img, limb(held([(low, 0, wide), (high, 0, wide)], lean)), WOOD, 2)
-    for a in (-13, -9, 10, 14):  # the grip's binding
-        draw(img, held([(a, -2), (a + 1.5, 2)], lean), LEATHER[3])
+def lids(p):
+    """Both eyes shut, for a blink: laid over any head."""
+    p.put(NEAR_EYE + FAR_EYE + [(x, 34) for x in (114, 115, 116, 117, 118, 122, 123)], "b5765a")
+    p.put([(113, 34), (114, 35), (115, 35), (116, 35), (117, 35), (118, 35), (122, 35), (123, 35)], INK)
 
 
-def sword(img):
-    part(img, limb(held([(-10, 0, 2), (10, 0, 2)])), LEATHER, 2)
-    blade = poly(held([(11, -4.6), (62, -4.2), (74, 0), (62, 4.2), (11, 4.6)]))
-    part(img, blade, GREY, 2, True)
-    put(img, blade, GREY[1])
-    put(img, AND(blade, poly(held([(11, 0), (74, 0), (62, 6), (11, 6)]))), GREY[2])
-    put(img, SUB(blade, shift(blade, 2, 0)), GREY[0])
-    put(img, AND(blade, line(held([(11, 0), (68, 0)]))), GREY[3])
-    part(img, limb(held([(14, -12, 2), (11, -6, 2.2), (10.5, 0, 2.4), (11, 6, 2.2), (14, 12, 2)])), BRASS, 2, True)
-    part(img, disc(*held([(-13, 0)])[0], 3.2), BRASS, 2, True)
+def shaded(p, m, by=.42):
+    """The shade a hat throws on the face."""
+    for q in m:
+        if q in p.px and p.px[q] != INK:
+            p.px[q] = mix(p.px[q], "5a3340", by)
 
 
-def dagger(img):
-    part(img, limb(held([(-10, 0, 2), (10, 0, 2)])), LEATHER, 2)
-    blade = poly(spline(held([(11, 4), (22, 5), (33, 2.4), (45, -6)]), 8) + spline(held([(45, -6), (35, -6.4), (24, -5), (11, -3.6)]), 8))
-    part(img, blade, GREY, 2, True)
-    put(img, blade, GREY[1])
-    put(img, AND(blade, poly(spline(held([(11, 0.6), (22, 0.6), (33, -1.6), (45, -6)]), 8) + held([(40, 8), (11, 8)]))), GREY[2])
-    put(img, SUB(blade, shift(blade, 2, 0)), GREY[0])
-    part(img, limb(held([(12, -7, 1.8), (10.5, 0, 2.2), (9, 7, 1.8)])), BRASS, 2, True)
-    part(img, disc(*held([(-12, 0)])[0], 2.8), BRASS, 2, True)
+def nape(p):
+    """The hair behind, let go by the wind."""
+    m = cel(p, fill([(112, 24), (104, 27), (101, 33), (95, 34.6, 1), (99, 37), (92.6, 40, 1), (100, 41), (96, 45.6, 1), (104, 44), (110, 41), (111, 32)]), HAIR[1:] + HAIR[3:])
+    folds(p, m, HAIR, (1, 1.8, (106, 30), (102, 36), (95, 39.6)), (1, 1.4, (107, 36), (103, 41), (98, 44.6)))
 
 
-def hammer(img):
-    at = lambda points: held(points, HEAVY)
-    haft(img, -36, 46, 1.9, HEAVY)
-    part(img, disc(*at([(-36, 0)])[0], 2.6), BRASS, 1)
-    part(img, limb(at([(49, 0, 2.4), (52, 0, 2.2)])), BRASS, 1)
-    block = poly(at([(26, -15), (49, -15), (49, -10), (47, -9), (47, 9), (49, 10), (49, 15), (26, 15), (26, 10), (28, 9), (28, -9), (26, -10)]))
-    part(img, block, GREY, 4, True)
-    inside = shrink(block)
-    for x in (-8.5, 8.5):
-        band = line(at([(26, x), (49, x)]))
-        put(img, AND(band, block), GREY[3])
-        put(img, AND(shift(band, 1, 0), inside), GREY[0])
-    part(img, disc(*at([(37.5, 0)])[0], 4.4), BRASS, 2)
+def ear(p):
+    p.part(fill([(106.4, 33), (109, 32.6), (110.4, 35), (109.6, 39), (107.6, 40)]), SKIN[1], INK)
+    p.put([(108, 35), (108, 36), (109, 37)], SKIN[3])
 
 
-def axe(img):
-    at = lambda points: held(points, LEAN)
-    haft(img, -36, 50, 1.9, LEAN)
-    part(img, disc(*at([(-36, 0)])[0], 2.6), BRASS, 1)
-    part(img, poly(at([(44, 2), (38, 13), (34, 2)])), GREY, 2, True)
-    blade = poly(at([(46, 2), (47, -5)]) + spline(at([(55, -12), (47, -17), (38, -18.5), (29, -17), (21, -11.5)]), 8) + spline(at([(21, -11.5), (29, -8), (33, -4), (33, 2)]), 6))
-    part(img, blade, GREY, 3, True)
-    edge = AND(blade, SUB(blade, shift(blade, 4, 0)))
-    put(img, edge, GREY[1])
-    put(img, SUB(blade, shift(blade, 2, 0)), GREY[0])
-    put(img, AND(shift(edge, 1, 0), SUB(blade, edge)), GREY[3])
-    part(img, poly(at([(47, -3), (47, 3), (32, 3), (32, -3)])), BRASS, 2)
-    put(img, line(at([(39.5, -2), (39.5, 2)])), BRASS[3])
+def locks(p):
+    """Hair in front of the ear, under a hat."""
+    m = cel(p, fill([(101, 26), (111.6, 26), (110.6, 31), (109.4, 35.6, 1), (107.6, 32), (103, 33), (95.6, 34.6, 1), (99.6, 30)]), HAIR)
+    folds(p, m, HAIR, (3, 1.3, (108, 27), (103, 30), (97, 33.6)))
 
 
-def bow(img):
-    at = lambda points: held(points, 13)
-    arc = [(-46, 13), (-39, 10), (-24, 2), (0, -3), (24, 2), (39, 10), (46, 13)]
-    draw(img, at([(-45, 12), (45, 12)]), PAGE[3])
-    draw(img, at([(-45, 12.8), (45, 12.8)]), INK)
-    wood = limb(at([(a, b, r) for (a, b), r in zip(arc, (1.6, 2.5, 3.2, 3, 3.2, 2.5, 1.6))]))
-    part(img, wood, WOOD, 2, True)
-    cel(img, AND(wood, limb(at([(a, b - 1.9, r) for (a, b), r in zip(arc, (1.3, 2, 2.6, 2.4, 2.6, 2, 1.3))]))), ASH, 2)
-    for end in (-1, 1):
-        part(img, limb(at([(end * 42, 11, 1.9), (end * 47, 12, 1.8), (end * 51, 9, 1)])), ASH, 1)
-        part(img, limb(at([(end * 13, -2.6, 2.7), (end * 15, -2, 2.7)])), BRASS, 1)
-    part(img, limb(at([(-9, -3, 2.8), (9, -3, 2.8)])), LEATHER, 2)
+def head_bare(p):
+    """Hair brushed back by the road, a lock of it over the brow."""
+    nape(p)
+    face(p)
+    ear(p)
+    h = p.part(fill([(124.6, 27.6), (126, 23), (123.6, 18.4), (118, 15), (111, 14.6), (104.6, 17), (101, 21.6), (94.4, 22.4, 1), (99, 26), (92, 29.4, 1), (98.6, 31), (94, 35.6, 1), (101.6, 35), (105.6, 33.4), (108, 30.6), (109, 34.6, 1), (111, 30.4),
+                    (112.4, 26), (117, 23), (121, 23.6), (122.6, 26)]), HAIR[1], INK)
+    folds(p, h, HAIR, (2, 3.4, (120, 21), (111, 21.6), (105, 27), (96, 33)), (0, 2.4, (122, 18.6), (114, 16.6), (106, 20), (97, 23.4)), (0, 1.9, (119, 21), (110, 23), (104, 29), (98, 30)), (3, 1.5, (123, 21), (113, 19.4), (105, 24), (95, 28.6)),
+          (3, 1.5, (113, 25), (108, 28), (102, 33)), (0, 1.2, (112, 26), (110.6, 29), (109.4, 32)))
+    lock = p.part(brush([(116, 21), (121, 23), (122.4, 26), (120.6, 29.6)], 3, 3.4, 1), HAIR[1], INK)
+    folds(p, lock, HAIR, (0, 1.6, (117, 21), (121, 23), (122, 26)))
+    p.put({q for q in near(lock) if q in h}, HAIR[3])
 
 
-def staff(img):
-    at = lambda points: held(points, UPRIGHT)
-    haft(img, -61, 55, 2.2, UPRIGHT)
-    part(img, limb(at([(-62, 0, 2.6), (-58, 0, 2.6)])), GREY, 1)
-    # A crystal standing free in a root's fork.
-    crystal = [(53, 0), (60, -5.4), (67, -5.8), (79, 0), (67, 5.8), (60, 5.4)]
-    part(img, poly(at(crystal)), GREY, 2, True)
-    for facet, tone in (([0, 1, 2], 1), ([2, 3], 0), ([3, 4], 2), ([4, 5, 0], 3)):
-        put(img, poly(at([crystal[i] for i in facet] + [(64, 1)])), GREY[tone])
-    put(img, line(at([(55, 0), (64, 1)])), GREY[0])
-    for side in (-1, 1):
-        part(img, limb(at([(49, side * 1.5, 2.4), (53, side * 6, 2.4), (59, side * 8.8, 1.9), (65, side * 9, 1.3), (69, side * 7.6, 0.8)])), WOOD, 2, True)
-    part(img, limb(at([(46, 0, 3), (50, 0, 3)])), GREY, 1)
-    part(img, limb(at([(30, 1, 1.6), (34, 5, 1.6), (39, 7, 0.9)])), WOOD, 1)
+def feather(p, pts, w=7, tip=None):
+    """From the band outward, its vane parted here and there; a gull's has a dark `tip`."""
+    m = p.part(brush(pts, 1.6, w, 1.4), QUILL[1], INK)
+    (x0, y0), (x1, y1) = pts[len(pts) // 2], pts[-1]
+    folds(p, m, QUILL, (2, 2.2, *moved(pts, .8, 1.6)))
+    line(p, pts, QUILL[3], m)
+    for t in (.2, .5, .8):  # the vane, parted
+        x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+        line(p, [(x, y), (x + 2.6, y + 3.4)], INK, m)
+    if tip:
+        d = math.dist((x0, y0), (x1, y1)) * .75
+        p.put({q for q in m if math.dist(q, (x1, y1)) < d and p.px[q] != INK}, tip)
 
 
-def wand(img):
-    part(img, limb(held([(-14, 0, 2.6), (0, 0, 2.2), (26, 0, 1.6)])), WOOD, 2, True)
-    part(img, disc(*held([(-15, 0)])[0], 2.8), BRASS, 1, True)
-    part(img, limb(held([(24, 0, 2.6), (26, 0, 2.6)])), BRASS, 1, True)
-    x, y = held([(38, 0)])[0]
-    ray = lambda turn, r: (x + r * math.sin(math.radians(turn - LEAN)), y - r * math.cos(math.radians(turn - LEAN)))
-    tips = [ray(i * 36, 12.5 if i % 2 == 0 else 5.6) for i in range(10)]
-    star = poly(tips)
-    part(img, star, GREY, 2, True)
-    for i in range(10):  # five points, each with a lit side and a dark one
-        put(img, AND(star, poly([(x, y), tips[i], tips[(i + 1) % 10]])), GREY[(1, 2, 2, 3, 2, 2, 1, 1, 0, 0)[i]])
-    put(img, disc(x, y, 2), GREY[0])
-    for a, b, r in ((50, -14, 2), (30, -15, 1), (54, 9, 1), (24, 12, 1)):
-        star4(img, *map(round, held([(a, b)])[0]), GREY[0], r)
-        dot(img, *map(round, held([(a, b)])[0]), GREY[1])
+def head_cap(p, tones):
+    """A huntsman's felt hat, its brim to a point before, a gull's quill laid back in the band."""
+    nape(p)
+    f = face(p)
+    ear(p)
+    locks(p)
+    shaded(p, {q for q in f if q[1] < 33 - (q[0] - 108) * .08})
+    crown = cel(p, fill([(100.6, 28), (100, 20), (104, 13), (110, 10.6), (115, 12.6), (121, 11.4), (126, 16), (127, 25), (114, 30)]), tones, (1, -.8), 4)
+    folds(p, crown, tones, (3, 1.8, (107, 12), (114, 16), (121, 13)), (2, 2.6, (105, 16), (105, 22), (108, 27)), (0, 1.6, (119, 14), (123, 18), (124, 23)))
+    band = {q for q in crown if q[1] > 23 - (q[0] - 100) * .06}
+    p.put(band, tones[3])
+    p.put({q for q in band if (q[0], q[1] - 1) not in band}, BRASS[2])
+    feather(p, [(106, 25), (95, 16), (82, 11), (70, 13)], 8)
+    b = cel(p, fill([(91, 28, 1), (97, 25), (108, 25.6), (122, 24), (131, 23), (140, 26, 1), (131, 29), (121, 30.4), (108, 33), (98, 33)]), tones, turn=2)
+    folds(p, b, tones, (0, 1.6, (112, 27.6), (124, 26), (136, 26)), (3, 1.5, (95, 29.6), (106, 31), (120, 29)))
+    k = p.part(oval(119, 24, 2.8, 2.8), BRASS[1], INK)
+    p.put(oval(119, 24, 1.2, 1.2), BRASS[3], k)
 
 
-# Shields, on the free arm; what isn't pure grey keeps its own colour.
-def riveted(img, points):
-    for x, y in points:
-        put(img, disc(x, y, 1.3), GREY[3])
-        dot(img, x, y, GREY[0])
+def crest(p, tones):
+    """Horsehair, standing and then falling back."""
+    m = p.part(fill([(119, 13), (117, 8.4), (108, 7.4), (97, 8.8), (88, 14), (83, 23), (81, 34, 1), (87, 28), (86, 36, 1), (92, 27), (92.6, 32, 1), (98, 22), (106, 16), (114, 15)]), tones[1], INK)
+    folds(p, m, tones, (2, 4, (112, 13), (98, 15), (89, 25), (85, 33)), (0, 2.4, (117, 9), (105, 8.6), (93, 13), (86, 23)), (3, 1.4, (114, 12), (101, 12), (91, 20), (86, 30)), (3, 1.4, (108, 15), (97, 19), (92, 28)), (0, 1.3, (110, 11), (99, 13), (91, 22)))
 
 
-def board_of(img, shape, rim=3):
-    """A rim lit round, a face in it; returns the face."""
-    part(img, shape, [GREY[0], GREY[0], GREY[1], GREY[2]], 2, True)
-    inner = shrink(shape, rim)
-    put(img, SUB(grow(inner), inner), INK)
-    cel(img, inner, [GREY[0], GREY[1], GREY[2], GREY[3]], 4)
-    put(img, inner, GREY[1])
-    put(img, AND(SUB(inner, shift(inner, 3, 2)), inner), GREY[0])
-    return inner
+def head_guard(p, shell, plume, gem=None):
+    """An open helm: a skull, a brow, a hinged cheek piece, lames over the nape."""
+    f = face(p)
+    shaded(p, {q for q in f if q[1] < 34})
+    eyes(p, "e4cdb8")
+    crest(p, plume)
+    for i in (2, 1, 0):  # the nape's lames, one under the other
+        m = cel(p, poly((98 - i, 29 + i * 4.4), (108, 29 + i * 4.4), (108, 35.4 + i * 4.4), (103, 36.4 + i * 4.4), (95 - i, 35.4 + i * 4.4)), shell[1:] + shell[3:], turn=1)
+        p.put({q for q in m if (q[0], q[1] + 2) not in m}, shell[1])
+    dome = cel(p, fill([(98.6, 30), (98, 22), (102.6, 14.6), (110, 11), (118, 12), (124.6, 17), (127, 24), (127, 29), (113, 32)]), shell, (1, -.8), 4)
+    p.put(fill([(98, 31, 1), (98, 21), (103, 14), (107, 13), (104, 22), (106, 32, 1)]), shell[2], dome)
+    folds(p, dome, shell, (0, 2.6, (120, 15), (123, 20), (123, 27)), (3, 1.4, (115, 12), (114, 20), (113, 30)), (0, 1.2, (117, 13), (116, 20), (115, 29)), (3, 1.2, (101, 20), (102, 25), (103, 30)))
+    cheek = cel(p, poly((104, 30), (112, 30), (111.6, 35), (113, 40), (117, 44.6), (113.6, 47), (107.6, 43.6), (104.6, 38)), shell[1:] + shell[3:], turn=1)
+    p.put({q for q in cheek if (q[0] + 1, q[1]) not in cheek or (q[0] + 1, q[1] - 1) not in cheek}, shell[0])
+    line(p, [(106.6, 33), (107, 38), (110, 42), (113, 44.6)], shell[3], cheek)
+    p.put(box(108, 34, 2, 2), BRASS[1])
+    brow = cel(p, brush([(97.6, 30), (111, 31.6), (128.6, 28.6)], 4, 4.6, 4), shell, turn=1)
+    for x, y in ((101, 30), (106, 31), (122, 30)):
+        p.put([(x, y)], shell[3], brow)
+    if gem:
+        g = p.part(poly((116, 26), (119, 30), (116.6, 34.6), (113.6, 30)), gem[1], INK)
+        p.put({q for q in g if q[0] > 116}, gem[0])
+        p.put([(115, 32), (116, 33)], gem[2], g)
 
 
-def kite(img):
-    face_ = board_of(img, blob([(23, 38), (41, 33), (59, 38), (61, 58), (55, 75), (41, 87), (27, 75), (21, 58)]))
-    half = AND(face_, poly([(41, 20), (80, 20), (80, 100), (41, 100)]))
-    put(img, half, GREY[2])
-    put(img, SUB(half, shift(half, -3, -2)), GREY[3])
-    put(img, AND(line([(41, 30), (41, 90)]), face_), INK)
-    riveted(img, [(41, 35), (25, 41), (57, 41), (23, 58), (59, 58), (29, 74), (53, 74), (41, 85)])
-    letter(img, 41, 58)
+def scales(m, x0=60, step=5):
+    """Rows of scales, their lower edges."""
+    out = set()
+    for row, y in enumerate(range(8, 156, 4)):
+        for x in range(x0 + (row % 2) * 2, 180, step):
+            out |= {(x, y), (x + 1, y + 1), (x + 2, y + 1), (x + 3, y)}
+    return out & m
 
 
-def tower(img):
-    face_ = board_of(img, poly(spline([(21, 34), (31, 30), (41, 29), (51, 30), (61, 34)], 6) + spline([(62, 60), (60, 82), (52, 88), (41, 91), (30, 88), (22, 82), (20, 60)], 6)))
-    put(img, SUB(face_, shift(face_, -4, -3)), GREY[2])
-    for x in (31, 51):
-        put(img, AND(line([(x, 28), (x, 92)]), face_), GREY[3])
-        put(img, AND(line([(x + 1, 28), (x + 1, 92)]), face_), GREY[0])
-    for y in (42, 74):  # two iron bands
-        belt_ = AND(poly([(18, y), (64, y), (64, y + 5), (18, y + 5)]), face_)
-        put(img, AND(grow(belt_), face_), INK)
-        cel(img, belt_, GREY, 2)
-        riveted(img, [(27, y + 2), (41, y + 2), (55, y + 2)])
-    letter(img, 41, 59)
+def horn(p, pts, w, tones, glow=None):
+    m = cel(p, brush(pts, *w), tones, turn=2)
+    way = curve(pts, False, 12)
+    for i in range(3, int(len(way) * .7), 4):  # its rings, on the shaded side
+        (x, y), (u, v) = way[i], way[i + 1]
+        k = 5 / (math.hypot(u - x, v - y) or 1)
+        line(p, [(x, y), (x - abs(v - y) * k, y + abs(u - x) * k)], tones[3], m)
+    if glow:
+        x, y = pts[-1]
+        p.put({q for q in m if math.dist(q, (x, y)) < 9}, glow[1])
+        p.put({q for q in m if math.dist(q, (x, y)) < 5}, glow[0])
 
 
-def buckler(img):
-    round_ = disc(45, 47, 18)
-    face_ = board_of(img, round_)
-    put(img, SUB(face_, shift(face_, -4, -4)), GREY[2])
-    for x in (36, 42, 49, 55):  # planks
-        put(img, AND(line([(x, 25), (x, 70)]), face_), GREY[3])
-        put(img, AND(line([(x + 1, 25), (x + 1, 70)]), face_), GREY[0])
-    riveted(img, [(45 + 16 * math.cos(math.radians(a)), 47 + 16 * math.sin(math.radians(a))) for a in range(22, 382, 45)])
-    part(img, disc(45, 47, 7), WAX, 2, True)
-    ring_ = SUB(disc(45, 47, 4.6), disc(45, 47, 3.6))
-    put(img, ring_, WAX[2])
-    draw(img, [(42, 45), (45, 48), (48, 45)], WAX[3])
+def head_horned(p, shell, band, bone, scaled=False, glow=None):
+    """A visor made of a dragon's brow: only the mouth is out of its shade."""
+    face(p, False)
+    horn(p, [(122, 20), (131, 19), (138, 14), (140, 8.4)], (6, 5, 1.4), bone, glow)
+    guard = cel(p, fill([(99, 26), (108, 28), (108, 42), (103, 46), (95, 48, 1), (96, 42), (99, 36)]), shell[1:] + shell[3:], turn=2)
+    folds(p, guard, shell, (3, 1.4, (98, 39), (102, 40.6), (107, 38)), (2, 1.4, (99, 33), (103, 34), (107, 32)))
+    dome = cel(p, fill([(98.6, 29), (98, 22), (102.6, 14.6), (110, 11), (118, 12), (124.6, 17), (127, 25), (113, 31)]), shell, (1, -.8), 4)
+    if scaled:
+        p.put(scales(dome, 61), shell[3])
+        p.put(shift(scales(dome, 61), 0, -1) & {q for q in dome if q[0] > 111}, shell[0])
+    else:
+        folds(p, dome, shell, (3, 1.4, (113, 12), (112, 20), (112, 30)), (0, 2, (119, 15), (122, 20), (122, 26)), (2, 2.4, (105, 14), (102, 21), (103, 28)))
+    if glow and not scaled:
+        for c in ([(104, 25), (107, 21), (106, 17), (109, 14)], [(118, 24), (120, 20), (118.6, 17)]):
+            line(p, c, glow[1], dome)
+    # the visor, its slit, and the eyes in it
+    v = cel(p, fill([(103, 28, 1), (113, 27), (125, 25, 1), (130.6, 30), (133, 37, 1), (127.6, 38.6), (122, 40, 1), (117, 38), (110, 41, 1), (104.6, 38)]), shell, turn=2)
+    p.put(fill([(111, 33, 1), (118, 31.6), (126, 31.6, 1), (126, 35.6, 1), (118, 36.4), (111.6, 36, 1)]), "1e1622", v)
+    eyes(p, "cdb8a8")
+    p.put([(113, 34), (114, 33), (122, 33)], "1e1622")
+    r = cel(p, fill([(108, 13), (112.6, 10.4), (117, 12), (122, 19), (128, 27), (133.6, 37, 1), (126.6, 33), (119.6, 28.6), (113, 22)]), band, turn=1)
+    p.put({(118, 20), (123, 26), (113, 14)}, band[3], r)
+    folds(p, v, shell, (0, 1.4, (106, 30), (113, 29.6), (120, 29)))
+    horn(p, [(106, 25), (94, 25), (86, 18), (84, 9)], (9, 7, 1.4), bone, glow)
 
 
-def orb(img):
-    """A ball of cold light, in the hand; a storm the size of a plum in it."""
-    ball = disc(47, 26, 12)
-    part(img, ball, GREY, 4, True)
-    put(img, SUB(shrink(ball), disc(44, 23, 11)), GREY[3])
-    put(img, AND(disc(43, 22, 9), ball), GREY[0])
-    for a in ([(38, 29), (43, 33), (50, 32), (55, 26), (53, 20), (47, 19), (43, 23), (46, 27), (50, 25)],):
-        put(img, AND(grow(line(a)), ball), GREY[2])
-        put(img, AND(line(a), ball), GREY[0])
+def head_wolf(p, tones):
+    """Old Greymaw's head, worn as a hood. He could be asleep."""
+    far = cel(p, fill([(116, 13), (120, 6.6, 1), (124, 15)]), tones[1:] + tones[3:], turn=1)
+    p.put(shift(far, 0, 3) & far, "5e444a")
+    cowl = p.part(fill([(112, 20), (102, 22), (97.6, 31), (98, 40), (93, 47, 1), (98.6, 47), (94, 54, 1), (102, 53), (103, 58.6, 1), (109, 54), (114, 58, 1), (118, 52), (125, 52.6, 1), (124, 48), (117, 48), (111, 44), (109.6, 36), (112, 28)]), tones[1], INK)
+    folds(p, cowl, tones, (2, 4, (102, 26), (100, 38), (103, 50)), (3, 1.5, (105, 28), (103, 40), (107, 52)), (3, 1.4, (100, 33), (98, 42), (97, 49)), (0, 1.7, (109, 32), (108, 40), (113, 50)), (0, 1.3, (101, 41), (99, 48), (97, 52)))
+    f = face(p, False)
+    shaded(p, {q for q in f if q[1] < 34})
+    eyes(p, "e4cdb8")
+    rim = p.part(fill([(112, 24), (108.6, 32), (109, 40), (113, 46), (119, 50, 1), (112, 50), (105.6, 43), (104.6, 32), (107, 24)]), tones[0], INK)
+    folds(p, rim, tones, (2, 1.6, (106, 30), (106.6, 40), (112, 48)))
+    head = p.part(fill([(98, 30, 1), (99, 21), (104, 13), (112, 10.6), (119, 13), (126, 17.6), (134, 19.6), (140, 23), (139, 27.6), (131, 28.6), (121, 28), (111, 30)]), tones[1], INK)
+    folds(p, head, tones, (0, 4, (112, 13), (122, 18), (134, 22)), (2, 4, (101, 21), (105, 27), (117, 27)), (3, 1.4, (106, 15), (103, 21), (102, 28)), (3, 1.3, (110, 21), (108, 25), (109, 29)), (2, 1.6, (124, 24), (131, 26), (138, 26)), (0, 1.3, (107, 18), (106, 22), (107, 26)))
+    line(p, [(119, 19.6), (122, 21), (125.6, 20)], INK)  # his eye, shut
+    line(p, [(118, 17), (121, 17), (124, 18)], tones[2])
+    cel(p, oval(138, 21.6, 2.8, 2.4), ramp("8a7a80 463a42 2e2530 1c1520"), turn=1)
+    line(p, [(122, 27.6), (130, 26.6), (137, 25.6)], tones[3])
+    for x in (124, 128, 133):
+        p.part(poly((x, 28), (x + 2.6, 28), (x + 1.2, 32)), PAGE[1], INK)
+    e = cel(p, fill([(101, 17), (100, 6.6, 1), (106, 8), (110.6, 14.6), (106, 17)]), tones, turn=1)
+    p.put(fill([(103, 15), (102, 9, 1), (107, 14)]), "6e525a", e)
 
 
-def orb_mark(img):
-    white = ramp("fffef8")[0]
-    put(img, limb([(40, 22, 1), (43, 18, 1.5), (47, 16, 0.8)]), white)
-    dot(img, 40, 26, white)
-    for x, y, r in ((61, 13, 2), (33, 11, 1), (64, 27, 1), (31, 31, 1)):
-        star4(img, x, y, white, r)
+def head_oilskin(p, tones):
+    """Waxed sailcloth, its peak fallen back, bound with rope."""
+    feather(p, [(104, 20), (94, 14), (84, 9)], 6, "6a6272")
+    f = face(p)
+    hood = fill([(123, 19, 1), (116, 13), (107, 12.6), (98, 16), (89, 14.6, 1), (94, 21), (97.6, 27), (97, 38), (94.6, 50, 1), (101, 55), (112, 58), (123, 56.6, 1), (118, 50), (111.6, 44), (109, 36), (111.6, 28), (117, 24.4), (125.6, 25.6, 1)])
+    shaded(p, {q for q in f if q[1] < 31 or q[0] < 112})
+    m = cel(p, hood, tones, (1, -.8), 4)
+    folds(p, m, tones, (2, 5, (104, 18), (101, 32), (103, 50)), (3, 1.6, (96, 18), (104, 20), (106, 30)), (3, 1.5, (100, 30), (99, 42), (99, 51)), (3, 1.4, (107, 40), (107, 49), (113, 56)), (0, 2, (120, 18), (110, 16.6), (101, 18)), (0, 1.5, (104, 33), (103, 42), (105, 51)))
+    roll = cel(p, brush([(125, 22.6), (113, 25), (107.6, 35), (110.6, 44), (119, 51)], 4.4, 4.4, 4), tones, turn=1)
+    p.put({q for q in stroke([(124, 22.6), (113, 25), (107.6, 35), (110.6, 44), (119, 51)]) if sum(q) % 3}, PAGE[1], roll)
+    for x, y in ((112, 15), (117, 17), (102, 25)):  # rain that would not stay
+        p.put([(x, y), (x, y + 1)], "e4f0fa")
+    p.cel(oval(120, 21.6, 2.6, 2.6), BRASS, (1, -1), 1, INK)
 
 
-CLOAK = [(-20, 24), (-34, 44), (-43, 70), (-47, 89), (-28, 84), (-8, 90), (10, 84), (30, 93), (48, 85), (64, 92), (79, 80), (72, 63), (58, 45), (40, 30), (22, 24)]
-MAIL = blank()
-MAIL.putdata([255 if y % 2 == 0 and (x + y // 2 * 2) % 4 == 0 else 0 for y in range(H) for x in range(W)])
+def head_brakeman(p, tones):
+    """A railwayman's cap, its wheel in brass."""
+    nape(p)
+    f = face(p)
+    ear(p)
+    locks(p)
+    shaded(p, {q for q in f if q[1] < 33})
+    feather(p, [(105, 25), (95, 17), (84, 13), (74, 16)], 7)
+    crown = cel(p, fill([(101, 28), (96, 21), (98.6, 15), (108, 11.6), (120, 10.6), (129, 14), (131, 19.6), (126, 26), (113, 29)]), tones, (1, -.9), 4)
+    folds(p, crown, tones, (3, 1.6, (100, 17), (112, 16), (127, 15)), (2, 2.8, (100, 19), (103, 24), (107, 28)), (0, 1.8, (112, 13), (121, 12.6), (127, 15)), (3, 1.3, (106, 18), (106, 23), (107, 28)))
+    band = cel(p, brush([(101, 28.6), (113, 29.4), (126.4, 26)], 5, 5, 5), ramp("6a5c66 40363f 2c2530 1e1824"), turn=1)
+    line(p, [(101, 27.6), (113, 28), (126, 24.6)], BRASS[1], band)
+    v = cel(p, fill([(111, 31.6, 1), (119, 29.6), (127, 27.4), (136, 31.4, 1), (131, 33.6), (121, 32.6), (112, 33.6, 1)]), ramp("9a8c98 4a3f4c 2e2733 1e1824"), turn=1)
+    folds(p, v, ["d8ccd4"], (0, 1.3, (120, 30.6), (126, 29.4), (132, 31)))
+    w = p.part(oval(120.6, 20.6, 4.2, 4.2), BRASS[1], INK)
+    p.put(oval(120.6, 20.6, 2.8, 2.8), BRASS[3], w)
+    p.put({(120, y) for y in range(17, 25)} | {(x, 20) for x in range(117, 125)}, BRASS[0], w)
 
 
-def cloak(img, tones, torn=False):
-    """Thrown back on the wind."""
-    m = blob(CLOAK)
-    if torn:
-        for x, y, w, h in ((-37, 91, 4, 14), (-22, 91, 3, 9), (0, 93, 4, 12), (18, 94, 3, 13), (37, 95, 4, 17), (56, 94, 4, 13), (70, 93, 3, 13)):
-            m = SUB(m, poly([(x - w, y), (x + w, y), (x + 1, y - h)]))
-    part(img, m, tones, 5, True)
-    hatch(img, AND(SUB(m, shift(m, -10, -5)), shrink(m)), tones[3])
-    for a in ([(26, 34), (38, 58), (42, 80)], [(32, 36), (48, 60), (55, 80)], [(-26, 44), (-31, 66), (-28, 80)], [(18, 60), (24, 76), (25, 86)], [(44, 38), (60, 58), (68, 82)]):
-        put(img, AND(line(a), m), tones[3])
-        put(img, AND(shift(line(a, 5, 9), -1, 0), m), tones[0])
+def head_nightcap(p, tones):
+    """Rolf's: knitted, long, and it falls where it likes."""
+    nape(p)
+    face(p)
+    ear(p)
+    locks(p)
+    wool = ramp("f2e8f4 cdb9dc 9c84b8 6a5688")
+    fall = cel(p, brush([(108, 15), (95, 15), (89, 25), (90, 39)], 13, 12, 5), tones, (1, -.8), 4)
+    folds(p, fall, tones, (3, 1.5, (103, 13), (95, 20), (92, 33)), (0, 1.6, (101, 10), (91, 16), (88, 26)))
+    cap = cel(p, fill([(100, 28), (99, 19), (104, 12), (113, 10), (121, 13), (126, 20), (126.6, 26), (113, 30)]), tones, (1, -.8), 4)
+    for y in (15, 20):  # its rings
+        for on, c in ((cap, [(100, y + 2), (112, y), (125, y + 1)]), (fall, [(84, y + 10), (90, y + 8), (99, y + 9)])):
+            p.put({q for q in stroke(c) if q[0] % 3}, wool[2], on)
+            p.put({q for q in stroke(moved(c, 0, 1)) if q[0] % 3}, tones[3], on)
+    cuff = cel(p, brush([(99, 28.6), (112, 30), (127, 26)], 6, 6.4, 6), wool, turn=2)
+    for x in range(100, 128, 3):
+        line(p, [(x, 24), (x + .6, 34)], wool[2], cuff)
+    cel(p, oval(90, 42, 4.8, 4.8), ramp("ffffff ece2ec c0b2c8 8c7e9c"), turn=2)
+    p.put([(88, 41), (91, 43), (90, 40)], "c0b2c8")
+
+
+def flake(p, x, y, c):
+    p.put([(x, y), (x, y - 2), (x, y + 2), (x - 2, y), (x + 2, y), (x - 1, y - 1), (x + 1, y + 1), (x + 1, y - 1), (x - 1, y + 1)], c)
+
+
+def star(p, x, y, c, r=1):
+    p.put({(x + d, y) for d in range(-r, r + 1)} | {(x, y + d) for d in range(-r, r + 1)}, c)
+
+
+def head_wizard(p, tones, band):
+    """A mage's hat, its tip bent by the cold, an icicle on it."""
+    nape(p)
+    f = face(p)
+    ear(p)
+    locks(p)
+    shaded(p, {q for q in f if q[1] < 33})
+    cone = cel(p, fill([(101, 28), (103, 18), (105, 11), (99, 8.4), (90, 11), (83, 18, 1), (88, 8.6), (99, 7.4), (110, 7.4), (118, 10), (123, 18), (126.6, 26), (113, 30)]), tones, (1, -.8), 4)
+    folds(p, cone, tones, (2, 3, (108, 9), (107, 17), (106, 27)), (3, 1.5, (104, 13), (111, 15), (119, 12)), (3, 1.4, (106, 19), (112, 20.6), (117, 19)), (0, 2, (114, 9), (119, 16), (122, 24)))
+    p.part(poly((82, 18), (85, 17), (83.4, 25)), "d8f0fc", INK)
+    sash = {q for q in cone if q[1] > 21.6}
+    p.part(sash, band[1], INK)
+    p.put({q for q in sash if (q[0], q[1] - 1) not in sash}, band[0])
+    flake(p, 112, 13, band[1])
+    b = cel(p, fill([(87, 30, 1), (96, 25.6), (110, 26.6), (125, 24), (137, 22.6), (146, 25, 1), (137, 29.4), (123, 31), (109, 34), (96, 34)]), tones, turn=2)
+    folds(p, b, tones, (3, 1.6, (92, 31), (106, 32), (121, 29.6)), (0, 1.8, (108, 28.6), (124, 26.6), (140, 25)))
+    k = p.part(box(114, 21, 5, 6), IRON[1], INK)
+    p.put(box(115, 23, 3, 2), band[3], k)
+
+
+# What is worn. Each body is four layers: `wind` (cloak and scarf's ends, all that the wind moves), `back` (legs), its
+# own (torso, far arm, scarf) and `arm` (the near one, over the weapon's haft).
+CHEST = [(102, 50), (98, 57), (98, 67), (101, 78), (99, 90), (96.4, 101, 1), (105, 103.6), (117, 103), (131, 100, 1), (128, 89), (126, 78), (130.6, 67), (130, 57), (124, 50), (113, 48)]
+
+
+def far_arm(p, tones, w=(11, 10.5, 7)):
+    s = cel(p, brush(FAR, *w), tones, (1, -.6), 3)
+    folds(p, s, tones, (2, 2.4, (126, 62), (131, 73), (137, 80)), (3, 1.4, (130, 72), (134, 77), (133, 82)), (3, 1.2, (139, 75), (140, 79), (139, 82)), (0, 1.4, (131, 62), (135, 70), (141, 74)))
+    return s
+
+
+def near_arm(p, tones, w=(12.4, 11.4, 7.4), cuff=None):
+    m = cel(p, brush(ARM, *w), tones, (1, -.6), 3)
+    folds(p, m, tones, (2, 3.4, (96, 60), (90, 69), (86, 78)), (3, 1.5, (87, 71), (91, 76.6), (96, 76)), (3, 1.4, (85, 78), (89, 81), (93, 78.6)), (3, 1.2, (100, 66), (97, 71), (96, 75)),
+          (0, 1.9, (104, 59), (100, 66), (96, 72)), (0, 1.4, (93, 79), (92, 82), (91, 84)))
+    if cuff:
+        cel(p, fill([(83, 84.4, 1), (92, 84.4, 1), (92.4, 89, 1), (83.6, 89.4, 1)]), cuff, turn=1)
     return m
 
 
-def tail(img, tones):
-    """A scarf's end on the wind, where no cloak flies."""
-    part(img, OR(limb([(14, 29, 4), (26, 25, 4.4), (38, 15, 4.6), (49, 14, 3.6), (57, 7, 1.4)]), limb([(38, 16, 3), (50, 18, 2.6), (59, 14, 1)])), tones, 3, True)
-    draw(img, [(24, 28), (38, 17), (52, 13)], tones[3])
+def trunk(p, tones, pts=CHEST):
+    """The chest and what falls from it to the thighs: its far side in the light."""
+    chest = fill(pts)
+    cel(p, chest, tones, (1, -.7), 5)
+    p.put(fill([(97, 57), (106, 55), (106, 68), (109, 79), (105, 92), (107, 104), (94, 103, 1), (98, 90), (100, 78), (96, 67)]), tones[2], chest)
+    folds(p, chest, tones, (3, 1.6, (121, 77), (120, 88), (123, 103)), (3, 1.6, (104, 86), (102, 94), (100, 103)), (3, 1.4, (112, 87), (111, 94), (110, 103)), (0, 1.6, (128, 58), (127, 68), (124, 76)),
+          (0, 1.6, (125, 87), (127, 93), (129, 99)), (0, 1.5, (115, 88), (116, 95), (116, 102)), (1, 2, (108, 88), (107, 95), (106, 102)), (3, 1.3, (99, 70), (103, 74), (108, 75)), (2, 1.5, (112, 72), (117, 75), (120, 75)))
+    return chest
 
 
-def sleeves(body, arm, tones, mail=False):
-    for img, pts in ((body, OFF), (arm, RAISED)):
-        m = limb(pts)
-        part(img, m, tones, 3, True)
-        if mail:
-            put(img, AND(MAIL, shrink(m)), tones[3])
+def belt(p, tones=LEATHER, buckle=True):
+    b = cel(p, fill([(100, 78.6, 1), (113, 81), (126, 78, 1), (127, 83, 1), (113, 86), (100, 84, 1)]), tones, turn=1)
+    line(p, [(102, 83), (113, 85), (124, 82)], tones[3], b)
+    if buckle:
+        k = p.part(box(118, 79, 6, 7), BRASS[1], INK)
+        p.put(box(120, 81, 2, 3), tones[3])
+        p.put(edge(k, 0, -1), BRASS[0])
+        p.put(edge(k, 0, 1), BRASS[2])
 
 
-def pauldron(img, side, tones, rim, lames=1):
-    """A shoulder's plate, or several one over the other."""
-    turn = (lambda p: p) if side > 0 else flip
-    for i in range(lames, 0, -1):
-        k = 4 * (i - 1)
-        plate = blob(turn([(14, 26 + k), (26, 23 + k), (38 + k * 0.5, 30 + k), (38 + k * 0.4, 41 + k), (26, 44 + k), (17, 38 + k)]))
-        part(img, plate, tones, 4, i == lames)
-        inner = shrink(plate)
-        put(img, SUB(inner, shift(inner, 0, -2)), rim[1])
-        put(img, SUB(SUB(inner, shift(inner, 0, -2)), poly([(-60, 0), (side * 27, 0), (side * 27, 80), (-60, 80)])), rim[2])
-    return plate
+def shirt(p, chest, tones, dark):
+    """The linen at the neck of what is worn over it."""
+    v = fill([(112, 50, 1), (124, 50, 1), (123, 57), (117.6, 69, 1), (113.6, 60)]) & chest
+    p.put(near(v) & chest, dark)
+    p.put(v, tones[1])
+    p.put({q for q in v if (q[0] - 2, q[1]) not in v}, tones[2])
+    line(p, [(119, 58), (118, 65)], tones[2], v)
 
 
-def mantle(img, side, tones, points=True):
-    """A hood's cape over one shoulder, its edge cut in points."""
-    turn = (lambda p: p) if side > 0 else flip
-    edge = [(10, 40), (14, 46), (18, 41), (23, 48), (27, 42), (33, 47), (35, 39), (39, 40)] if points else [(12, 42), (20, 45), (28, 46), (36, 43)]
-    m = poly(spline(turn([(37, 34), (30, 27), (20, 24), (8, 27), (8, 36)]), 6) + turn(edge))
-    part(img, m, tones, 3, True)
-    put(img, AND(line(turn([(x, y - 3) for x, y in edge])), shrink(m)), tones[3 if points else 0])
-    draw(img, turn([(24, 28), (26, 36)]), tones[3])
+def four(back, body, arm, wind=tail):
+    """The four layers, each finished."""
+    return [painted(lambda p, f=f: f(p)) for f in (wind, back, body, arm)]
 
 
-def jerkin(leather, cloth, wool, shirt=ramp("f2e6c8 d6c299 a98f64 7a6440"), long=True, torn=False, points=True, touch=None):
-    """A laced jerkin; a cloak and its cape, or shoulder pads without one."""
-    wind, back, body, arm = canvas(), canvas(), canvas(), canvas()
-    if long:
-        cloak(wind, cloth, torn)
+def plain():
+    """What they left home in."""
+    def body(p):
+        far_arm(p, LINEN)
+        chest = trunk(p, MOSS)
+        shirt(p, chest, LINEN, MOSS[3])
+        for y in (90, 95):
+            p.put(box(125, y, 2, 1), BRASS[1])
+        belt(p)
+        scarf(p)
+    return four(lambda p: legs(p, EARTH), body, lambda p: near_arm(p, LINEN, cuff=LINEN))
+
+
+def cloak(p, tones, torn=False):
+    """Off the shoulders and out on the wind, over the scarf's ends."""
+    pts = [(102, 50), (92, 58), (84, 74), (74, 96), (62, 116), (49, 131, 1), (57, 136), (62, 144, 1), (74, 141), (82, 149, 1), (95, 145), (106, 150, 1), (120, 145), (134, 149, 1), (138, 122), (135, 90), (130, 62), (124, 50)]
+    m = fill(pts)
+    if torn:
+        for x, y, w, h in ((57, 140, 3, 9), (68, 147, 3, 13), (79, 151, 2.6, 9), (90, 151, 3, 15), (101, 152, 2.6, 11), (114, 151, 3, 12), (128, 151, 2.6, 9)):
+            m -= poly((x - w, y), (x + w, y), (x + 1, y - h))
+    cel(p, m, tones, (1, -.6), 5)
+    folds(p, m, tones, (2, 7, (96, 62), (86, 92), (74, 126)), (3, 2, (98, 60), (88, 94), (70, 138)), (3, 2, (95, 78), (90, 108), (86, 144)), (0, 2.6, (92, 62), (78, 92), (60, 124)), (3, 1.8, (84, 84), (72, 108), (58, 130)),
+          (0, 2.2, (97, 92), (94, 118), (94, 140)), (3, 2, (128, 70), (134, 104), (131, 142)), (0, 1.8, (132, 80), (136, 104), (135, 130)), (2, 5, (112, 100), (114, 122), (114, 146)))
+    if tones is SHADOW:  # stars, few and far
+        for x, y in ((73, 122), (84, 134), (81, 106), (92, 122), (66, 132)):
+            star(p, x, y, "d8c8f4", x % 2)
+    elif tones is OCHRE:  # a patch, sewn by someone in a hurry
+        patch = p.part(poly((76, 118), (85, 116), (87, 126), (78, 128)) & m, tones[2], tones[3])
+        p.put({q for q in near(patch) if sum(q) % 3 == 0}, PAGE[1], m)
+    tail(p)
+
+
+def cape(p, tones, far=True, points=False):
+    """What of a cloak lies over a shoulder, on the body (`far`) or on the arm."""
+    if far:
+        m = cel(p, fill([(103, 50), (100, 57), (106, 60), (115, 59), (124, 61), (133, 66, 1), (133, 58), (126, 50)]), tones, turn=3)
+        folds(p, m, tones, (3, 1.5, (110, 54), (116, 57), (126, 58)), (0, 1.6, (120, 56), (127, 56), (131, 62)))
     else:
-        tail(wind, wool)
-    legs(back, CLOTH if leather is not cloth else ramp("a98a5c 7d6240 574229 392a19"))
-    sleeves(body, arm, shirt)
-    for img, pts in ((arm, [(-36, 48, 7), (-43, 43, 6.6)]), (body, [(35, 52, 7), (40, 50, 6.4)])):
-        part(img, limb(pts), leather, 2)  # bracers
-    chest = blob([(-21, 29), (-24, 42), (-19, 56), (-24, 70), (-13, 75), (-3, 72), (0, 70), (3, 72), (13, 75), (24, 70), (19, 56), (24, 42), (21, 29), (0, 25)])
-    part(body, chest, leather, 5, True)
-    inside = shrink(chest)
-    for x in (-13, 13):
-        put(body, AND(line([(x, 64), (x * 1.1, 75)]), inside), leather[3])
-    put(body, AND(line([(-23, 67), (-12, 71), (0, 67), (12, 71), (23, 67)], 2, 2), inside), leather[0])
-    draw(body, [(0, 34), (0, 72)], leather[3])
-    for y in range(38, 54, 4):
-        draw(body, [(-2, y), (3, y + 2)], PAGE[1])
-        dot(body, -3, y, leather[3])
-        dot(body, 4, y + 2, leather[3])
-    if not long:
-        for x, y in ((-15, 42), (-9, 46), (-15, 50), (10, 42), (16, 46), (10, 50), (-17, 68), (17, 68), (7, 68), (-7, 68)):
-            stud(body, x, y)
-    belt(body, STRAP if leather is not STRAP else LEATHER)
-    for img, side in ((body, 1), (arm, -1)):
-        if long:
-            mantle(img, side, cloth, points)
+        pts = [(109, 51), (101, 49.6), (93.6, 53.6), (88, 62), (82.6, 76, 1), (90, 73), (96, 68.6), (103, 65.6), (108.6, 60, 1)]
+        m = fill(pts) if not points else fill([(109, 51), (101, 49.6), (93.6, 53.6), (88, 62), (81, 74, 1), (88, 70), (88, 78, 1), (94, 70), (97, 75, 1), (101, 67), (106, 70, 1), (108.6, 60, 1)])
+        cel(p, m, tones, turn=3)
+        folds(p, m, tones, (2, 4, (100, 51), (92, 58), (86, 71)), (3, 1.6, (103, 51), (95, 59), (89, 72)), (3, 1.4, (107, 53), (102, 59), (98, 67)), (0, 1.7, (105, 51.6), (99, 58), (94, 68)))
+
+
+def clasp(p, x, y, tones=BRASS, r=2.8):
+    cel(p, oval(x, y, r, r), tones, turn=1)
+
+
+def pauldron(p, tones, rim, lames=1, far=False):
+    """A shoulder's plate, ridged where a blade would slide off, or several one over the other."""
+    for i in reversed(range(lames)):
+        k = i * 4.2
+        if far:
+            m = fill([(121, 51 + k), (127, 50 + k), (133 + k * .3, 55 + k), (136 + k * .3, 64 + k, 1), (128, 62.6 + k), (121, 59 + k)])
+            ridge = [(124, 50 + k), (129, 54 + k), (131, 63 + k)]
         else:
-            pauldron(img, side, leather, BRASS)
-            for x, y in ((22, 31), (28, 29), (32, 34)):
-                stud(img, side * x, y)
-    scarf(body, wool)
-    if touch:
-        touch(wind, body, arm)
-    return wind, back, body, arm
+            m = fill([(109, 52 + k), (102, 49.4 + k), (95 - k * .4, 52.6 + k), (90 - k * .4, 59 + k), (87.6 - k * .4, 67 + k, 1), (97 - k * .4, 68.4 + k), (107 - k * .5, 64 + k, 1)])
+            ridge = [(103, 49 + k), (97 - k * .4, 57 + k), (95 - k * .4, 68 + k)]
+        cel(p, m, tones, turn=3 if not i else 1)
+        if not i:
+            p.put({q for q in m if (q[0] - ridge[1][0]) * 2 + (ridge[1][1] - q[1]) * .5 < 0}, tones[2])
+            line(p, ridge, tones[3], m)
+            line(p, moved(ridge, 1, 0), tones[0], m)
+        p.put({q for q in m if (q[0], q[1] + 1) not in m or (q[0] - 1, q[1] + 1) not in m}, rim[1])
 
 
-def clasp(img, x, y, tones=BRASS, r=3):
-    part(img, disc(x, y, r), tones, 1)
+def bracer(p, tones, far=False):
+    if far:
+        m = cel(p, fill([(135, 71, 1), (145, 74, 1), (145, 81.6, 1), (134, 84, 1)]), tones, turn=2)
+        line(p, [(139, 73), (139, 82)], tones[3], m)
+    else:
+        m = cel(p, fill([(83, 74, 1), (96, 76, 1), (92.4, 89, 1), (83, 89, 1)]), tones, (1, -.4), 3)
+        for y in (78, 84):
+            line(p, [(83, y), (95, y + 1)], tones[3], m)
 
 
-def touch_ranger(wind, body, arm):
-    leaf = blob([(12, 34), (17, 30), (24, 31), (20, 37), (14, 38)])
-    part(body, leaf, ramp("d6e59a 9cbf58 64893a 3e5a25"), 2)
-    draw(body, [(13, 37), (21, 32)], INK)
+def jerkin(hide, cloth=None, linen=LINEN, trousers=EARTH, torn=False, points=False, touch=None):
+    """Laced leather; a cloak over it, or shoulders of the same hide."""
+    def body(p):
+        far_arm(p, linen)
+        bracer(p, hide, True)
+        chest = trunk(p, hide)
+        p.put({q for q in stroke([(97, 100), (105, 102), (117, 101), (130, 98)]) if q[0] % 3}, hide[0], chest)
+        shirt(p, chest, linen, hide[3])
+        for y in (62, 66, 70):
+            line(p, [(117.6, y), (124, y + 1.4)], PAGE[2], chest)
+        if not cloth:
+            for x, y in ((103, 60), (108, 64), (104, 70), (110, 74), (128, 62), (127, 70), (103, 96), (109, 97), (116, 97), (127, 95)):
+                p.put([(x, y)], BRASS[1])
+                p.put([(x, y + 1)], hide[3])
+        belt(p, LEATHER if hide is not LEATHER else WOOD)
+        cape(p, cloth, points=points) if cloth else pauldron(p, hide, hide, far=True)
+        scarf(p)
+        if touch:
+            touch(p)
+
+    def arm(p):
+        near_arm(p, linen)
+        bracer(p, hide)
+        cape(p, cloth, False, points) if cloth else pauldron(p, hide, hide, 2)
+    return four(lambda p: legs(p, trousers), body, arm, (lambda p: cloak(p, cloth, torn)) if cloth else tail)
 
 
-def touch_traveler(wind, body, arm):
-    clasp(body, 14, 37)
-    patch = poly([(56, 66), (65, 64), (67, 73), (58, 75)])
-    put(wind, patch, LEATHER[1])
-    put(wind, SUB(grow(patch), patch), LEATHER[3])
-    for x, y in ((56, 63), (61, 62), (68, 68), (63, 76), (54, 70)):
-        dot(wind, x, y, PAGE[1])
+def touch_traveler(p):
+    clasp(p, 127, 57)
 
 
-def touch_shadow(wind, body, arm):
-    clasp(body, 14, 37, ramp("e9d6ff b48af0 7a4fc0 4b2c80"))
-    for x, y in ((50, 60), (62, 72), (34, 78), (-36, 76)):
-        flake(wind, x, y, ramp("7d6c99")[0]) if (x + y) % 3 == 0 else dot(wind, x, y, ramp("a78bd0")[0])
+def touch_shadow(p):
+    clasp(p, 127, 57, ramp("e6d8fa a98ad8 6f529c 44345e"))
 
 
-def oilcoat(tones, wool):
-    """Waxed sailcloth, buttoned twice over, to the knees."""
-    wind, back, body, arm = canvas(), canvas(), canvas(), canvas()
-    tail(wind, wool)
-    tails = blob([(-18, 54), (-28, 74), (-30, 84), (-14, 87), (0, 82), (14, 87), (32, 84), (29, 74), (18, 54)])
-    part(back, tails, [tones[2], tones[2], tones[3], tones[3]], 4, True)
-    legs(back, ramp("8d8a86 5f5c5c 423f42 2a282c"))
-    sleeves(body, arm, tones)
-    for img, pts in ((arm, [(-41, 45, 7.4), (-43, 43, 7.2)]), (body, [(37, 51, 7.4), (39, 50, 7)])):
-        part(img, limb(pts), [tones[0], tones[0], tones[1], tones[2]], 2)
-    coat = blob([(-22, 29), (-25, 42), (-20, 56), (-27, 72), (-29, 81), (-14, 84), (-3, 80), (2, 64), (7, 80), (17, 84), (30, 81), (27, 72), (20, 56), (25, 42), (22, 29), (0, 25)])
-    part(body, coat, tones, 5, True)
-    inside = shrink(coat)
-    put(body, AND(line([(-27, 78), (-14, 81), (-4, 77)], 2, 2), inside), PAGE[1])
-    put(body, AND(line([(8, 77), (17, 81), (28, 78)], 2, 2), inside), PAGE[1])
-    draw(body, [(4, 34), (4, 56)], tones[3])
-    draw(body, [(3, 34), (3, 56)], tones[0])
-    for y in (41, 48, 68):
-        for x in (-6, 12):
-            part(body, disc(x, y, 1.8), BRASS, 1)
-    belt(body, ramp("8d6a44 5f4429 412d1a 2b1d10"))
-    for img, side in ((body, 1), (arm, -1)):
-        mantle(img, side, tones, False)
-    # A wide collar, turned down.
-    for side in (-1, 1):
-        part(body, poly([(side * 3, 33), (side * 20, 28), (side * 19, 38), (side * 8, 45)]), [tones[0], tones[0], tones[1], tones[2]], 2)
-    scarf(body, wool)
-    return wind, back, body, arm
+def touch_ranger(p):
+    leaf = p.part(fill([(121, 57, 1), (126, 53), (132, 55, 1), (128, 60)]), GREEN[0], INK)
+    line(p, [(122, 57), (131, 55.4)], GREEN[2], leaf)
 
 
-def star4(img, x, y, color, r=2):
-    for d in range(-r, r + 1):
-        dot(img, x + d, y, color)
-        dot(img, x, y + d, color)
+def oilcoat(tones):
+    """Waxed sailcloth to the knee, buttoned twice over."""
+    skirt = [(101, 78), (97, 92), (92, 112), (89, 124, 1), (100, 127), (116, 125, 1), (120, 124, 1), (130, 125), (139, 121, 1), (134, 100), (127, 78)]
+
+    def back(p):
+        legs(p, ramp("8d8890 5f5a66 454150 2e2a3a"))
+
+    def body(p):
+        far_arm(p, tones, (12, 11.4, 9))
+        s = cel(p, fill(skirt), tones, (1, -.5), 5)
+        folds(p, s, tones, (3, 2, (104, 84), (100, 104), (96, 124)), (2, 4, (110, 86), (107, 106), (106, 124)), (0, 1.8, (115, 88), (113, 106), (111, 121)), (3, 1.8, (124, 88), (128, 106), (130, 120)), (0, 2, (128, 88), (133, 104), (136, 117)))
+        flap = {q for q in s if q[0] < 119 - (q[1] - 80) * .02}
+        p.put(near(flap) & s, tones[3])  # one side over the other
+        p.put({q for q in near(near(flap)) & s if q not in flap}, tones[2])
+        p.put({q for q in stroke([(91, 121), (101, 124), (117, 122)]) | stroke([(121, 121.6), (130, 122), (137, 118)]) if q[0] % 3}, PAGE[2], s)
+        chest = cel(p, fill([(102, 50), (98, 57), (98, 67), (101, 79, 1), (113, 82), (127, 79, 1), (131, 67), (130, 57), (124, 50), (113, 48)]), tones, (1, -.7), 5)
+        folds(p, chest, tones, (2, 5, (102, 56), (103, 68), (105, 78)), (0, 1.8, (128, 58), (128, 68), (125, 76)), (3, 1.4, (99, 70), (104, 74), (109, 75)))
+        line(p, [(119, 54), (119, 80)], tones[3], chest)
+        line(p, [(120, 54), (120, 80)], tones[0], chest)
+        for x in (113, 125):
+            for y in (63, 71):
+                clasp(p, x, y, r=1.9)
+        belt(p, ramp("96745a 654a3e 453238 2c212c"))
+        for c in ([(118, 52, 1), (105, 50, 1), (103, 58), (110, 66, 1), (116, 60)], [(121, 52, 1), (129, 50, 1), (131, 58), (126, 64, 1), (122, 59)]):
+            cel(p, fill(c), tones, turn=2)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, tones, (13, 12, 9))
+        cel(p, fill([(82, 80, 1), (95, 80, 1), (94, 89, 1), (82, 89.6, 1)]), tones, turn=2)
+    return four(back, body, arm)
 
 
-def robe(tones, trim, sash, wool, touch, fur=False):
+def robe(tones, trim, sash, touch, fur=False):
     """To the ground, wide sleeves, a band down the front."""
-    wind, back, body, arm = canvas(), canvas(), canvas(), canvas()
-    behind = blob([(-22, 30), (-32, 64), (-37, 85), (-18, 90), (0, 87), (18, 90), (39, 85), (33, 64), (22, 30)])
-    part(back, behind, [tones[2], tones[2], tones[3], tones[3]], 4, True)
-    for img, turn, pts, mouth in (
-            (arm, None, [(-17, 29), (-28, 31), (-37, 36), (-49, 40), (-51, 49), (-46, 62), (-38, 66), (-30, 59), (-22, 50), (-16, 44)], [(-50, 42), (-41, 44), (-36, 54), (-38, 64), (-46, 60)]),
-            (body, None, [(17, 29), (26, 34), (32, 43), (43, 48), (49, 55), (46, 67), (38, 74), (30, 68), (22, 54), (16, 44)], [(47, 56), (40, 54), (35, 62), (38, 72), (45, 66)])):
-        m = blob(pts)
-        part(img, m, tones, 4, True)
-        cuff = AND(m, grow(blob(mouth), 3))
-        part(img, cuff, trim, 2)
-        part(img, blob(mouth), [tones[2], tones[3], tones[3], tones[3]], 2)
-        a = [(-30, 38), (-36, 46), (-37, 52)] if img is arm else [(27, 42), (30, 52), (32, 60)]
-        put(img, AND(line(a), m), tones[3])
-        part(img, limb([(-39, 53, 4.4), (-45, 42, 4.6)] if img is arm else [(38, 60, 4.4), (44, 51, 4.6)]), wool, 2)
-    gown = blob([(-20, 28), (-23, 43), (-18, 56), (-25, 70), (-32, 85), (-16, 89), (0, 86), (16, 89), (33, 85), (26, 70), (18, 56), (23, 43), (20, 28), (0, 25)])
-    part(body, gown, tones, 5, True)
-    inside = shrink(gown)
-    for a in ([(-14, 62), (-20, 74), (-22, 85)], [(14, 62), (20, 74), (22, 85)], [(-10, 64), (-12, 86)], [(11, 64), (13, 86)], [(-19, 38), (-15, 46)], [(19, 38), (15, 46)]):
-        put(body, AND(line(a), inside), tones[3])
-        put(body, AND(shift(line(a, 6, 5), -1, 0), inside), tones[0])
-    hem = AND(gown, SUB(gown, shift(gown, 0, -5)))
-    put(body, AND(grow(hem), inside), INK)
-    cel(body, AND(hem, inside), trim, 2)
-    band = AND(poly([(-5, 28), (5, 28), (6, 60), (8, 92), (-8, 92), (-6, 60)]), inside)
-    part(body, band, trim, 2)
-    part(body, AND(poly([(-3, 28), (3, 28), (4, 60), (5.5, 92), (-5.5, 92), (-4, 60)]), inside), [tones[0], tones[1], tones[1], tones[2]], 2)
-    part(body, poly([(-19, 54), (0, 57), (19, 54), (20, 60), (0, 63), (-20, 60)]), sash, 2)
-    part(body, poly([(2, 61), (8, 60), (12, 76), (8, 79), (5, 75)]), sash, 2)
-    part(body, poly([(-1, 61), (4, 61), (3, 73), (-1, 75), (-4, 71)]), sash, 2)
-    clasp(body, 1, 59, BRASS, 3)
-    if fur:
-        for img, side in ((body, 1), (arm, -1)):
-            m = blank()
-            for x, y, r in ((13, 34, 5), (19, 30, 5), (26, 30, 5.4), (32, 34, 5), (34, 40, 4.4), (28, 38, 5), (20, 38, 5)):
-                m = OR(m, disc(side * x, y, r))
-            part(img, m, ramp("ffffff f1f4f6 c9d6e2 93a9c0"), 3, True)
-            for x, y in ((17, 33), (24, 32), (30, 36), (24, 39), (18, 39)):
-                draw(img, [(side * x, y), (side * (x + 2), y + 2)], ramp("a9bccf")[0])
-    else:
-        for img, side in ((body, 1), (arm, -1)):
-            turn = (lambda p: p) if side > 0 else flip
-            cape = poly(spline(turn([(37, 38), (32, 29), (20, 24), (6, 28), (4, 38)]), 6) + turn([(14, 45), (27, 46)]))
-            part(img, cape, trim, 3, True)
-            part(img, poly(spline(turn([(33, 36), (29, 30), (19, 26), (6, 28), (5, 35)]), 6) + turn([(14, 41), (26, 42)])), tones, 3)
-    scarf(body, wool)
-    touch(wind, body, arm)
-    return wind, back, body, arm
+    gown = [(102, 50), (98, 58), (99, 68), (102, 78), (98, 98), (92, 122), (86, 148, 1), (98, 152), (112, 150), (128, 153), (143, 149, 1), (138, 124), (131, 98), (126, 78), (130.6, 67), (130, 57), (124, 50), (113, 48)]
+
+    def back(p):
+        m = cel(p, fill([(100, 70), (90, 104), (74, 138), (70, 149, 1), (84, 150), (100, 148), (120, 100), (124, 70)]), tones[2:] + tones[3:] * 2, turn=3)
+        folds(p, m, tones, (3, 1.8, (94, 104), (86, 126), (78, 148)))
+
+    def body(p):
+        s = cel(p, fill([(122, 52), (131, 56), (137, 68), (147, 72), (147, 84), (142, 97), (134, 102, 1), (130, 88), (124, 74)]), tones, (1, -.6), 4)
+        folds(p, s, tones, (2, 3, (128, 66), (133, 80), (134, 96)), (3, 1.5, (132, 68), (138, 80), (138, 94)), (0, 1.6, (133, 60), (139, 70), (145, 75)))
+        p.put({q for q in s if (q[0] + 2, q[1] + 1) not in s and q[1] > 72}, trim[1])
+        g = cel(p, fill(gown), tones, (1, -.6), 5)
+        p.put(fill([(97, 57), (106, 55), (107, 78), (103, 104), (98, 130), (96, 152, 1), (82, 150, 1), (92, 116), (99, 84), (96, 68)]), tones[2], g)
+        folds(p, g, tones, (3, 2, (106, 88), (102, 118), (97, 150)), (3, 2, (113, 90), (111, 122), (109, 150)), (2, 5, (109, 92), (106, 122), (103, 150)), (0, 2, (116, 90), (116, 122), (115, 148)), (3, 2, (123, 88), (129, 118), (132, 151)),
+              (0, 2.2, (127, 88), (134, 118), (139, 146)), (0, 1.6, (128, 58), (127, 68), (124, 76)), (3, 1.3, (99, 70), (103, 74), (108, 75)))
+        hem = {q for q in g if (q[0], q[1] + 5) not in g and q[1] > 130}
+        p.put(hem, trim[1])
+        p.put({q for q in hem if (q[0] - 3, q[1]) not in g or q[0] < 104}, trim[2])
+        p.put({q for q in g - hem if (q[0], q[1] + 1) in hem}, tones[3])
+        b = brush([(121, 54), (119, 78), (121, 112), (123, 152)], 5, 5, 7) & g
+        p.put(near(b) & g, tones[3])
+        p.put(b, trim[1])
+        p.put({q for q in b if (q[0] - 2, q[1]) not in b}, trim[2])
+        belt(p, sash, False)
+        for c, k in (([(119, 84), (117, 96), (115, 108)], (4, 5, 4)), ([(121, 84), (123, 94), (122, 103)], (4, 4.6, 4))):
+            cel(p, brush(c, *k), sash, turn=1)
+        clasp(p, 120, 82.6, sash, 3.4)
+        if fur:
+            ruff(p, [(104, 55), (111, 59), (119, 60), (127, 57), (132, 53)])
+        else:
+            cape(p, tones)
+        scarf(p)
+        touch(p)
+
+    def arm(p):
+        s = cel(p, fill([(108, 52), (99, 50.6), (92, 58), (84, 73), (78, 88), (76, 100), (80, 108, 1), (91, 104), (98, 92), (100, 78), (106, 66)]), tones, (1, -.6), 5)
+        folds(p, s, tones, (2, 4, (97, 58), (89, 74), (84, 98)), (3, 1.8, (94, 68), (90, 84), (87, 104)), (0, 2.2, (103, 58), (99, 72), (95, 92)), (3, 1.4, (88, 74), (92, 79), (98, 78)))
+        cuff = {q for q in s if (q[0], q[1] + 4) not in s and q[1] > 90}
+        p.put(cuff, trim[1])
+        p.put({q for q in cuff if q[0] < 84}, trim[2])
+        p.put({q for q in s - cuff if (q[0], q[1] + 1) in cuff}, tones[3])
+        p.part(fill([(82, 86), (93, 86), (95, 92), (92, 99), (84, 101), (80, 95)]) & s, tones[3], INK)
+        if fur:
+            ruff(p, [(107, 54), (100, 54), (95, 59), (92, 66)])
+    return four(back, body, arm)
 
 
-def touch_stars(wind, body, arm):
-    gold = BRASS[0]
-    for x, y in ((-24, 80), (24, 79), (15, 69), (-16, 72)):
-        star4(body, x, y, gold, 1)
-    moon = SUB(disc(0, 44, 4), disc(2, 43, 3.6))
-    put(body, moon, gold)
-    star4(body, 0, 73, gold, 2)
-    for img, x, y in ((body, 24, 35), (arm, -24, 35), (arm, -29, 47), (body, 27, 50)):
-        star4(img, x, y, gold, 1)
+def ruff(p, spots):
+    """Fur, in tufts."""
+    white = ramp("ffffff e6ecf2 b8c8d8 8296b0")
+    m = set().union(*(oval(x, y, 5, 4.4) for x, y in spots))
+    m |= set().union(*(poly((x - 2, y + 2), (x + 2, y + 2), (x - 1.4, y + 7)) for x, y in spots))
+    cel(p, m, white, turn=2)
+    for x, y in spots:
+        line(p, [(x - 2, y), (x - 1, y + 2)], white[2], m)
+        line(p, [(x + 2, y - 1), (x + 2, y + 1)], white[2], m)
 
 
-def touch_frost(wind, body, arm):
-    blue = ramp("5a87c4")[0]
-    for x, y in ((-23, 77), (24, 76), (0, 44), (0, 74)):
-        flake(body, x, y, blue)
-    for x, y in ((-14, 71), (15, 69), (-17, 47), (17, 48)):
-        star4(body, x, y, blue, 1)
-    flake(arm, -29, 48, blue)
+def touch_stars(p):
+    for x, y in ((101, 116), (109, 132), (133, 128), (128, 104), (99, 138), (114, 112), (139, 86), (131, 70)):
+        star(p, x, y, BRASS[0])
+    p.put(oval(126.6, 66, 3, 3) - oval(128, 65, 2.8, 2.8), BRASS[0])
 
 
-def touch_silk(wind, body, arm):
-    silver = ramp("fffdff")[0]
-    for a in ([(-29, 81), (-24, 78), (-19, 81), (-14, 78), (-9, 81)], [(10, 81), (15, 78), (20, 81), (25, 78), (30, 81)]):
-        draw(body, a, silver)
-    for y in (40, 48, 69, 77):
-        star4(body, 0, y, silver, 1)
-    clasp(body, 12, 37, ramp("ffffff dfe3ee a9b0c6 6f7690"))
+def touch_frost(p):
+    for x, y in ((102, 114), (110, 134), (133, 132), (128, 106), (98, 136), (127, 68)):
+        flake(p, x, y, ICE[1])
 
 
-def touch_nobody(wind, body, arm):
+def touch_silk(p):
+    for x, y in ((103, 112), (109, 128), (133, 124), (128, 104), (99, 134), (126, 68)):
+        p.put({(x, y), (x + 1, y - 1), (x + 2, y), (x + 1, y + 1)}, "fffdff")
+
+
+def touch_nobody(p):
     """There's a spoon in the pocket."""
-    spoon = OR(limb([(17, 73, 1), (19, 66, 1)]), disc(20, 62, 3, 3.6))
-    part(body, spoon, STEEL, 2)
-    pocket = poly([(10, 70), (23, 69), (24, 79), (12, 81)])
-    part(body, pocket, ramp("3fbfa9 17806f 0e5750 083a37"), 2)
-    draw(body, [(12, 73), (23, 72)], BRASS[1], 2, 1)
-    clasp(body, 0, 41)
+    cel(p, oval(133.6, 96, 2.6, 3.4), IRON, turn=1)
+    cel(p, brush([(133, 99), (132, 106)], 1.8, 1.8, 1.8), IRON, turn=1)
+    k = cel(p, poly((126, 103), (138, 101), (140, 113), (128, 115)), ramp("6cbcac 2f7a70 20544f 173a3e"), turn=1)
+    p.put({q for q in stroke([(127, 105), (138, 103)]) if q[0] % 3}, BRASS[1], k)
 
 
-def hauberk(cloth, wool, badge, cape=None):
-    """Mail to the knees, a surcoat over it."""
-    wind, back, body, arm = canvas(), canvas(), canvas(), canvas()
-    if cape:
-        cloak(wind, cape)
-    else:
-        tail(wind, wool)
-    legs(back, ramp("9a9488 6f695f 4c4742 302c2a"))
-    sleeves(body, arm, IRON, True)
-    for img, x, y in ((arm, -36, 49), (body, 32, 52)):
-        part(img, disc(x, y, 5), IRON, 2)
-        stud(img, x, y)
-    m = blob([(-23, 29), (-25, 42), (-20, 57), (-26, 74), (-13, 78), (0, 76), (13, 78), (26, 74), (20, 57), (25, 42), (23, 29), (0, 25)])
-    part(body, m, IRON, 5, True)
-    put(body, AND(MAIL, shrink(m)), IRON[3])
-    coat = poly(spline([(-12, 26), (-15, 42), (-13, 57), (-17, 72)], 6) + [(-17, 80), (-9, 77), (0, 82), (9, 77), (17, 80)] + spline([(17, 72), (13, 57), (15, 42), (12, 26)], 6))
-    part(body, coat, cloth, 4)
-    for a in ([(-9, 64), (-12, 77)], [(9, 64), (12, 77)], [(0, 65), (0, 80)]):
-        draw(body, a, cloth[3])
-    draw(body, [(-15, 77), (-9, 74), (0, 79), (9, 74), (15, 77)], cloth[0])
-    badge(body)
-    belt(body)
-    for img, side in ((body, 1), (arm, -1)):
-        pauldron(img, side, IRON, cloth)
-        stud(img, side * 27, 32)
-    scarf(body, wool)
-    return wind, back, body, arm
+def mail(m, step=4):
+    """Its rings, told by a few."""
+    return {(x, y) for x, y in m if y % 2 == 0 and (x + y) % step == 0}
 
 
-def badge_tower(img):
-    part(img, OR(poly([(-3, 69), (3, 69), (3, 76), (-3, 76)]), poly([(-4, 67), (4, 67), (4, 70), (-4, 70)])), PAGE, 1)
-    for x in (-2, 2):
-        dot(img, x, 67, INK)
-    put(img, poly([(-1, 74), (1, 74), (1, 76), (-1, 76)]), INK)
+def hauberk(cloth, badge, over=None):
+    """Mail to the thighs, a surcoat over it."""
+    def body(p):
+        s = far_arm(p, IRON)
+        p.put(mail(s), IRON[3])
+        bracer(p, IRON, True)
+        chest = trunk(p, IRON)
+        p.put(mail(chest), IRON[3])
+        coat = cel(p, fill([(106, 50, 1), (125, 50, 1), (126.6, 62), (124, 78), (127, 96), (129, 112, 1), (120, 108), (112, 113, 1), (102, 109, 1), (105, 94), (107, 78), (104, 62)]), cloth, (1, -.6), 4)
+        folds(p, coat, cloth, (3, 1.7, (112, 86), (110, 98), (109, 111)), (3, 1.5, (121, 87), (122, 97), (124, 108)), (2, 3, (107, 54), (108, 68), (110, 78)), (0, 1.7, (124, 56), (123, 66), (121, 76)), (0, 1.6, (117, 88), (117, 98), (117, 108)))
+        badge(p)
+        belt(p)
+        if over:
+            cape(p, over)
+            clasp(p, 127, 57)
+        else:
+            pauldron(p, IRON, IRON, far=True)
+        scarf(p)
+
+    def arm(p):
+        s = near_arm(p, IRON)
+        p.put(mail(s), IRON[3])
+        bracer(p, IRON)
+        cape(p, over, False) if over else pauldron(p, IRON, IRON, 2)
+    return four(lambda p: legs(p, ramp("8d8890 5f5a66 454150 2e2a3a")), body, arm, (lambda p: cloak(p, over)) if over else tail)
 
 
-def badge_resigned(img):
+def badge_tower(p):
+    p.put(box(119, 66, 5, 8) | box(118, 64, 2, 3) | box(121, 64, 1, 3) | box(123, 64, 2, 3), PAGE[1])
+    p.put(box(121, 71, 1, 3), SLATE[3])
+
+
+def badge_resigned(p):
     """The letter that ended a career, pinned to the chest."""
-    part(img, poly([(-1, 41), (12, 39), (13, 51), (0, 53)]), PAGE, 1)
-    for y in (43, 46, 49):
-        draw(img, [(2, y), (10 - (y == 49) * 4, y - 1)], PAGE[3])
-    put(img, disc(5, 40, 1.4), WAX[1])
+    e = p.part(poly((107, 58), (117, 57), (117.6, 65.6), (107.6, 67)), PAGE[1], INK)
+    for y in (60.6, 63):
+        line(p, [(109, y), (115.6, y - .6)], PAGE[3], e)
+    p.put(box(112, 56, 2, 2), RED[1])
 
 
-def plate(tones, rim, cape, touch, scales=False, torn=False):
-    """The mock-up's: plate over a mail skirt, a cloak behind."""
-    wind, back, body, arm = canvas(), canvas(), canvas(), canvas()
-    cloak(wind, cape, torn)
-    legs(back, tones if scales else ramp("9a9488 6f695f 4c4742 302c2a"))
-    sleeves(body, arm, tones)
-    for img, x, y in ((arm, -36, 49), (body, 32, 52)):
-        part(img, disc(x, y, 5), tones, 2)
-        stud(img, x, y, rim)
-    skirt = blob([(-19, 54), (-25, 71), (-14, 76), (0, 74), (14, 76), (25, 71), (19, 54), (0, 50)])
-    part(body, skirt, tones, 4)
-    put(body, AND(scaled(-30, 30, 56, 78) if scales else MAIL, shrink(skirt)), tones[3])
-    chest = blob([(-24, 30), (-25, 44), (-18, 57), (0, 60), (18, 57), (25, 44), (24, 30), (0, 25)])
-    part(body, chest, tones, 5, True)
-    if scales:
-        put(body, AND(scaled(-30, 30, 30, 60), shrink(chest)), tones[3])
-        put(body, AND(shift(scaled(-30, 30, 30, 60), 0, 1), AND(shrink(chest), disc(-14, 38, 9))), tones[0])
-    else:
-        draw(body, [(0, 28), (1, 44), (0, 58)], tones[3])
-        draw(body, [(1, 28), (2, 44), (1, 58)], tones[0])
-        draw(body, [(-20, 48), (-10, 53), (0, 54), (10, 53), (20, 48)], tones[3])
-        draw(body, [(-19, 49), (-10, 54), (0, 55), (10, 54), (19, 49)], tones[0])
-    belt(body)
-    scarf(body, cape)
-    for img, side in ((body, 1), (arm, -1)):
-        shell = pauldron(img, side, tones, rim)
-        if scales:
-            put(img, AND(scaled(-45, 45, 26, 41), shrink(shell, 2)), tones[3])
-        put(img, disc(side * 27, 32, 1.6), rim[0])
-    touch(wind, body, arm)
-    return wind, back, body, arm
+def plate(tones, rim, over, touch, scaled=False, torn=False):
+    """A breastplate over its skirt, and a cloak behind."""
+    def body(p):
+        s = far_arm(p, tones, (11.6, 11, 8))
+        bracer(p, tones, True)
+        skirt = cel(p, fill([(101, 78), (99, 90), (96, 104, 1), (106, 107), (118, 106), (133, 102, 1), (129, 89), (126, 78)]), tones, (1, -.6), 4)
+        if scaled:
+            p.put(scales(skirt | s), tones[3])
+        else:
+            for c in ([(98, 92), (112, 95), (129, 91)], [(97, 99), (112, 102), (131, 97)]):  # tassets
+                line(p, c, tones[3], skirt)
+                line(p, moved(c, 0, 1), tones[0], skirt)
+            line(p, [(114, 86), (114, 106)], tones[3], skirt)
+        chest = cel(p, fill([(102, 50), (97.6, 57), (98, 67), (102, 79, 1), (113, 82), (126, 79, 1), (131.6, 67), (130.6, 57), (124, 50), (113, 48)]), tones, (1, -.7), 5)
+        folds(p, chest, tones, (2, 5, (101, 56), (103, 67), (107, 77)), (0, 3.4, (126, 58), (127, 66), (123, 73)))
+        if scaled:
+            p.put(scales(chest), tones[3])
+            p.put(shift(scales(chest), 0, -1) & {q for q in chest if q[0] > 114}, tones[0])
+        else:
+            line(p, [(118, 52), (120, 66), (117, 80)], tones[3], chest)
+            line(p, [(119, 52), (121, 66), (118, 80)], tones[0], chest)
+            line(p, [(100, 72), (109, 76), (116, 76), (127, 72)], tones[3], chest)
+        belt(p)
+        pauldron(p, tones, rim, far=True)
+        touch(p)
+        scarf(p)
+
+    def arm(p):
+        s = near_arm(p, tones, (12.8, 11.8, 8.4))
+        if scaled:
+            p.put(scales(s), tones[3])
+        bracer(p, tones)
+        pauldron(p, tones, rim, 2)
+        if touch is touch_ember:
+            line(p, [(96, 60), (99, 57), (98, 54), (102, 52)], "f09040")
+    return four(lambda p: legs(p, tones) if scaled else greaves(p, tones, rim), body, arm, lambda p: cloak(p, over, torn))
 
 
-def touch_none(wind, body, arm):
+def touch_none(p):
     pass
 
 
-def touch_gilded(wind, body, arm):
-    """The city's crest on the breast."""
-    blue = ramp("dfe8ff 7f9cf5 3d5cd0 283d94")
-    part(body, poly([(6, 40), (17, 39), (17, 46), (12, 52), (6, 47)]), [blue[1], blue[2], blue[3], blue[3]], 1)
-    star4(body, 12, 45, BRASS[0], 2)
-    draw(body, [(-19, 38), (-14, 36), (-12, 40), (-16, 43)], BRASS[2])
-    for img, side in ((body, 1), (arm, -1)):
-        part(img, poly([(side * 27, 28), (side * 30, 32), (side * 27, 36), (side * 24, 32)]), blue, 1)
+def touch_gilded(p):
+    """The city's shield, on the breast."""
+    m = p.part(fill([(119, 62, 1), (127, 61, 1), (127, 67), (123, 73.6, 1), (119, 68)]), "4a62a4", INK)
+    p.put({q for q in m if q[0] > 122}, "6f8cd0")
+    star(p, 123, 66, BRASS[0])
 
 
-def touch_ember(wind, body, arm):
-    hot, glow = ramp("ffe28a ff9a34 c8501c 7c2c10")[:2]
-    for a in ([(-17, 38), (-12, 41), (-13, 46), (-8, 50)], [(-12, 41), (-7, 38)], [(12, 50), (16, 45), (14, 41), (19, 37)]):
-        draw(body, a, glow)
-    for x, y in ((-12, 41), (14, 41), (-13, 46)):
-        dot(body, x, y, hot)
-    draw(arm, [(-32, 29), (-28, 34), (-31, 38)], glow)
-    draw(body, [(31, 28), (28, 33), (33, 38)], glow)
-    for x, y in ((-36, 78), (-22, 82), (20, 82), (41, 78), (58, 80), (69, 76), (50, 70)):
-        dot(wind, x, y, glow)
-        dot(wind, x + 1, y - 1, hot)
+def touch_ember(p):
+    for c in ([(103, 58), (107, 62), (106, 67), (110, 72)], [(107, 62), (111, 60)], [(124, 74), (127, 68), (125, 62), (128, 58)], [(104, 92), (108, 97), (107, 103)]):
+        line(p, c, "e07030")
+    p.put([(107, 62), (106, 67), (127, 68), (108, 97)], "ffd98c")
 
 
-def guard(tones, cape, badge, rim=BRASS):
-    """Everything twice as thick: three lames a shoulder, faulds, a tabard."""
-    wind, back, body, arm = canvas(), canvas(), canvas(), canvas()
-    cloak(wind, cape)
-    legs(back, tones)
-    for side in (-1, 1):  # knees
-        part(back, disc(side * 11, 75, 6.4, 5), tones, 2)
-        stud(back, side * 11, 75, rim)
-    sleeves(body, arm, tones)
-    for img, pts in ((arm, [(-35, 49, 7.6), (-42, 44, 7.2)]), (body, [(34, 53, 7.6), (40, 50, 7)])):
-        part(img, limb(pts), tones, 3, True)
-    for i, (y, w) in enumerate(((70, 27), (64, 25), (58, 23))):
-        part(body, poly([(-w + 2, y - 7), (w - 2, y - 7), (w, y + 5), (w * 0.5, y + 7), (0, y + 6), (-w * 0.5, y + 7), (-w, y + 5)]), tones, 3, i == 0)
-    chest = blob([(-26, 30), (-28, 44), (-21, 58), (0, 62), (21, 58), (28, 44), (26, 30), (0, 24)])
-    part(body, chest, tones, 5, True)
-    tabard = poly(spline([(-10, 27), (-12, 42), (-11, 58), (-13, 72)], 6) + [(-13, 82), (0, 88), (13, 82)] + spline([(13, 72), (11, 58), (12, 42), (10, 27)], 6))
-    part(body, tabard, cape, 3)
-    put(body, AND(SUB(shrink(tabard), shrink(tabard, 2)), poly([(-30, 40), (30, 40), (30, 95), (-30, 95)])), rim[1])
-    badge(body)
-    belt(body)
-    part(body, blob([(-19, 24), (-20, 31), (-8, 36), (8, 36), (20, 31), (19, 24), (0, 27)]), tones, 3)
-    draw(body, [(-18, 30), (-8, 34), (8, 34), (18, 30)], rim[1])
-    for img, side in ((body, 1), (arm, -1)):
-        pauldron(img, side, tones, rim, 3)
-        stud(img, side * 27, 32, rim)
-    return wind, back, body, arm
+def guard(tones, over, badge, rim=BRASS):
+    """Everything twice as thick: three lames a shoulder, a tabard, a gorget."""
+    def body(p):
+        far_arm(p, tones, (12.6, 12, 9))
+        bracer(p, tones, True)
+        for y, w in ((97, 21), (90, 19)):
+            cel(p, fill([(115 - w, y - 8, 1), (114 + w * .8, y - 9, 1), (115 + w * .9, y + 6, 1), (115, y + 10), (115 - w, y + 8, 1)]), tones, (1, -.6), 3)
+        chest = cel(p, fill([(101, 50), (95.6, 57), (96, 68), (100, 80, 1), (113, 84), (128, 80, 1), (133, 67), (132, 56), (124, 49), (113, 47)]), tones, (1, -.7), 5)
+        folds(p, chest, tones, (2, 5, (100, 56), (102, 67), (106, 78)), (0, 3.4, (128, 58), (129, 66), (126, 74)))
+        t = cel(p, fill([(108, 52, 1), (124, 52, 1), (124.6, 66), (123, 82), (125, 100), (127, 122, 1), (117, 127, 1), (107, 123, 1), (109, 100), (110, 82), (107, 66)]), over, (1, -.6), 4)
+        folds(p, t, over, (3, 1.7, (114, 88), (112, 104), (111, 122)), (0, 1.7, (121, 88), (122, 104), (123, 118)), (2, 2.6, (109, 56), (110, 68), (112, 80)))
+        inner = {q for q in t if all((q[0] + a, q[1] + b) in t for a, b in ((2, 0), (-2, 0), (0, 2)))}
+        p.put({q for q in near(inner) & t if q[1] > 84}, rim[1])
+        badge(p)
+        belt(p)
+        pauldron(p, tones, rim, 2, True)
+        g = cel(p, fill([(101, 47), (103, 55), (113, 60), (124, 57), (129, 49), (124, 45), (112, 43)]), tones, turn=2)
+        p.put({q for q in g if (q[0], q[1] + 2) not in g}, rim[1])
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, tones, (13.4, 12.4, 9))
+        bracer(p, tones)
+        pauldron(p, tones, rim, 3)
+    return four(lambda p: greaves(p, tones, rim), body, arm, lambda p: cloak(p, over))
 
 
-def badge_rune(img):
-    glow = ramp("f7f0ff a47bef")
-    for x, y, marks in ((6, 45, [((-2, -3), (-2, 4)), ((2, -3), (2, 4)), ((-2, -1), (2, 2))]), (0, 74, [((-2, -6), (-2, 7)), ((-2, -2), (4, -7)), ((-2, 3), (4, -2))])):
-        rune = blank()
-        for (a, b), (c, d) in marks:
-            m = line([(x + a, y + b), (x + c, y + d)])
-            rune = OR(rune, m)
-        put(img, grow(rune), glow[1])
-        put(img, rune, glow[0])
+def badge_rune(p):
+    for x, y, marks in ((116, 68, (((-2, -4), (-2, 5)), ((2, -4), (2, 5)), ((-2, -1), (2, 2)))), (117, 107, (((-1, -7), (-1, 8)), ((-1, -2), (4, -7)), ((-1, 3), (4, -2))))):
+        rune = set().union(*(stroke([(x + a, y + b), (x + c, y + d)]) for (a, b), (c, d) in marks))
+        p.put(near(rune), VIOLET[0])
+        p.put(rune, "f6efff")
 
 
-def badge_lantern(img):
+def badge_lantern(p):
     """Greyhold's lamp."""
-    part(img, poly([(-4, 70), (4, 70), (5, 79), (-5, 79)]), ramp("fffbe0 ffe28a f0b040 b4742a"), 2)
-    for a in ([(-4, 69), (4, 69)], [(-5, 80), (5, 80)], [(0, 70), (0, 79)], [(-2, 67), (0, 66), (2, 67)]):
-        draw(img, a, INK)
+    m = p.part(poly((113, 100), (121, 100), (122, 112), (112, 112)), "ffd878", INK)
+    p.put(oval(117, 107, 2.4, 3.6), "fff6cc", m)
+    p.part(box(112, 97, 10, 2), BRASS[1], INK)
+    p.put(stroke([(114, 96), (117, 93), (120, 96)]), INK)
 
 
-def badge_crown(img):
-    """The crown's own, and a star over it for good marks."""
-    part(img, poly([(-6, 67), (-3, 72), (0, 65), (3, 72), (6, 67), (5, 78), (-5, 78)]), BRASS, 2)
-    draw(img, [(-4, 76), (4, 76)], BRASS[3])
-    dot(img, 0, 73, WAX[0])
-    star4(img, 8, 46, BRASS[0], 2)
+def badge_crown(p):
+    """The crown's own."""
+    m = p.part(poly((110, 97), (113.6, 103), (117, 95), (120.6, 103), (124, 97), (123, 111), (111, 111)), BRASS[1], INK)
+    p.put(box(111, 108, 13, 1), BRASS[3], m)
+    p.put(edge(m, 1, -1), BRASS[0])
+    p.put(box(117, 104, 1, 2), RED[0])
+
+
+# Weapons: at rest under the near hand, which is closed round them at (87, 93).
+def rod(p, pts, w, tones=WOOD):
+    m = cel(p, brush(pts, *w), tones, turn=1)
+    return m
+
+
+def sword(p):
+    m = p.part(poly((82.6, 102), (90, 102), (88, 146), (85.4, 156.6), (82.8, 146)), METAL[1], INK)
+    p.put({q for q in m if q[0] < 85}, METAL[2])
+    line(p, [(86, 103), (85.6, 144)], METAL[3], m)
+    p.put(edge(m, 1, 0), METAL[0])
+    line(p, [(87.6, 108), (87.4, 122)], METAL[0], m)
+    cel(p, brush([(77, 100), (86, 101.6), (96, 99)], 3, 4, 3), BRASS, turn=1)
+    p.put(oval(86.4, 101.4, 1.6, 1.4), BRASS[0])
+    rod(p, [(87.6, 82), (87, 99)], (3, 3, 3), LEATHER)
+    cel(p, oval(88, 80.4, 3.2, 3.2), BRASS, turn=1)
+
+
+def dagger(p):
+    m = p.part(fill([(83, 102, 1), (90, 102, 1), (90.6, 112), (88, 122), (83.6, 131, 1), (83, 118)]), METAL[1], INK)
+    p.put({q for q in m if (q[0] - 3, q[1]) not in m}, METAL[2])
+    p.put(edge(m, 1, 0), METAL[0])
+    line(p, [(86.6, 103), (86.6, 116)], METAL[3], m)
+    cel(p, brush([(80, 100.6), (87, 101.4), (94, 100)], 2.6, 3.4, 2.6), BRASS, turn=1)
+    rod(p, [(87.6, 85), (87, 99)], (3, 3, 3), LEATHER)
+    cel(p, oval(88, 84, 2.6, 2.6), BRASS, turn=1)
+
+
+def axe(p):
+    """Its head on the ground, both their weights on the haft."""
+    rod(p, [(88.6, 80), (86, 112), (83, 154)], (3.4, 3.4, 3.6))
+    cel(p, oval(88.8, 79.6, 2.6, 2.6), BRASS, turn=1)
+    b = cel(p, fill([(84, 135, 1), (76, 134), (67, 126, 1), (61.6, 134), (60, 143), (62, 151), (67, 157, 1), (75, 149), (83, 147, 1)]), METAL, turn=3)
+    p.put({q for q in b if (q[0] - 3, q[1]) not in b}, METAL[0])
+    p.put({q for q in b if (q[0] - 3, q[1]) in b and (q[0] - 4, q[1]) not in b}, METAL[3])
+    cel(p, poly((86, 136), (93, 139), (86, 146)), METAL, turn=1)
+    c = cel(p, poly((81, 133), (87, 133), (86, 149), (80, 149)), BRASS, turn=1)
+    line(p, [(81, 141), (87, 141)], BRASS[3], c)
+
+
+def hammer(p):
+    rod(p, [(88.6, 80), (86, 112), (83, 150)], (3.4, 3.4, 3.6))
+    cel(p, oval(88.8, 79.6, 2.6, 2.6), BRASS, turn=1)
+    b = cel(p, fill([(66, 137, 1), (97, 135, 1), (98, 154, 1), (67, 157, 1)]), METAL, turn=4)
+    for x in (72, 91):
+        line(p, [(x, 136), (x + .6, 157)], METAL[3], b)
+        line(p, [(x + 1, 136), (x + 1.6, 157)], METAL[0], b)
+    c = cel(p, poly((78, 134), (87, 133.4), (87.6, 157), (78.6, 157.6)), BRASS, turn=1)
+    p.put(box(81, 144, 4, 4), BRASS[3], c)
+
+
+def bow(p):
+    line(p, [(77, 43), (75, 92), (75, 143)], PAGE[2])
+    m = cel(p, brush([(77, 41), (86, 58), (89.4, 78), (88, 93)], 2.4, 4.4, 4.6) | brush([(88, 93), (88.6, 110), (84, 128), (74, 145)], 4.6, 4.4, 2.4), ASH, turn=1)
+    p.put({q for q in m if (q[0] - 1, q[1]) not in m}, WOOD[2])
+    for c in ([(77, 42), (73, 39)], [(74, 144), (70, 147)]):
+        cel(p, brush(c, 2.6, 2.6, 1.6), ASH, turn=1)
+    for y in (83, 102):
+        p.put({q for q in m if y <= q[1] < y + 2}, BRASS[1])
+    p.part(brush([(88, 86), (88, 100)], 5, 5, 5), LEATHER[1], INK)
+
+
+def staff(p):
+    m = rod(p, [(93, 157), (88, 100), (84.6, 60), (82, 34)], (3.4, 3.4, 4))
+    line(p, [(90, 128), (88.6, 112)], WOOD[3], m)
+    cel(p, brush([(93, 152), (93.4, 157)], 4, 4, 4), METAL, turn=1)
+    c = p.part(poly((81, 32), (76.6, 24), (78, 16), (81.6, 8), (85.6, 16), (86, 24)), METAL[1], INK)
+    p.put(poly((81, 32), (76.6, 24), (78, 16), (81.6, 8), (81, 20)) & c, METAL[2])
+    p.put(poly((81.6, 8), (85.6, 16), (82, 20)) & c, METAL[0])
+    line(p, [(81.6, 9), (81, 20), (81, 31)], METAL[3], c)
+    for q in ([(82, 36), (76, 33), (72.6, 26), (74.6, 19)], [(82.6, 36), (88, 31), (90, 24), (88, 18)]):  # a root holds it
+        rod(p, q, (3.6, 3, 1.4))
+    rod(p, [(84, 54), (89, 50), (92, 45)], (2.6, 2, 1.2))
+    cel(p, brush([(80, 38), (85.6, 37)], 3, 3, 3), METAL, turn=1)
+
+
+def wand(p):
+    rod(p, [(91.6, 104), (86, 90), (73, 65)], (4, 3.2, 2.4))
+    cel(p, oval(91.8, 105, 2.6, 2.6), BRASS, turn=1)
+    x, y = 69, 56
+    tips = [(x + math.sin(math.radians(i * 36 - 14)) * (9.6 if i % 2 == 0 else 4), y - math.cos(math.radians(i * 36 - 14)) * (9.6 if i % 2 == 0 else 4)) for i in range(10)]
+    s = p.part(poly(*tips), METAL[1], INK)
+    for i in range(10):  # five points, a lit side and a dark one each
+        p.put(poly((x, y), tips[i], tips[(i + 1) % 10]) & s, METAL[(0, 1, 1, 2, 2, 3, 2, 2, 1, 1)[i]])
+    p.put(oval(x + .4, y + .4, 1.6, 1.6), METAL[0])
+    cel(p, brush([(74, 67), (72.4, 64)], 3.4, 3.4, 3.4), BRASS, turn=1)
+
+
+def sparks(p):
+    for a, b, r in ((57, 45, 2), (81, 48, 1), (56, 63, 1), (75, 42, 1)):
+        star(p, a, b, METAL[0], r)
+
+
+# Shields, on the far arm; what isn't METAL keeps its own colour.
+def crest_letter(p, x, y, on):
+    """The courier's own sign, a sealed letter, worn by the road."""
+    m = p.part(poly((x - 7, y - 4.6), (x + 7, y - 5.6), (x + 7, y + 4.4), (x - 7, y + 5.4)) & on, PAGE[1], INK)
+    line(p, [(x - 7, y - 4), (x, y + 1), (x + 7, y - 5)], PAGE[3], m)
+    p.put(box(x - 1, y, 3, 2), RED[1], m)
+    p.put(edge(m, 0, 1), PAGE[2])
+    p.put([(x - 5, y + 2), (x + 4, y - 3), (x + 5, y + 2)], PAGE[2], m)
+
+
+def faced(p, outer, rim=3):
+    """A rim, and the face in it."""
+    cel(p, outer, METAL, turn=2)
+    inner = {q for q in outer if all((q[0] + a, q[1] + b) in outer for a, b in ((rim, 0), (-rim, 0), (0, rim), (0, -rim)))}
+    p.put(near(inner), INK, outer)
+    p.put(inner, METAL[1])
+    return inner
+
+
+def rivets(p, spots):
+    for x, y in spots:
+        p.put([(x, y)], METAL[0])
+        p.put([(x, y + 1), (x - 1, y + 1)], METAL[3])
+
+
+def kite(p):
+    m = faced(p, fill([(133, 69, 1), (142, 67), (150, 63.6), (158, 66), (167, 67, 1), (168, 84), (163, 104), (152, 124, 1), (139, 106), (133, 86)]))
+    p.put({q for q in m if q[0] < 150}, METAL[2])
+    p.put({q for q in m if (q[0] - 3, q[1]) not in m}, METAL[3])
+    line(p, [(150, 66), (151, 96), (152, 122)], INK, m)
+    line(p, [(151, 66), (152, 96), (153, 118)], METAL[0], m)
+    for c in ([(156, 100), (160, 95)], [(158, 104), (161, 100)], [(140, 98), (144, 102)]):
+        line(p, c, METAL[3], m)
+    rivets(p, ((135, 72), (150, 66), (165, 70), (134, 86), (166, 86), (141, 107), (161, 105), (152, 121)))
+    crest_letter(p, 151, 84, m)
+
+
+def tower(p):
+    m = faced(p, fill([(132, 66, 1), (141, 62), (150, 60.6), (160, 61.4), (168, 65, 1), (169, 96), (167, 128, 1), (158, 131), (149, 132), (140, 131), (133, 128, 1), (131, 96)]))
+    p.put({q for q in m if (q[0] - 5, q[1]) not in m}, METAL[2])
+    for x in (142, 151, 160):
+        line(p, [(x, 60), (x, 132)], METAL[3], m)
+        line(p, [(x + 1, 60), (x + 1, 132)], METAL[0], m)
+    for y in (74, 116):  # two bands of iron
+        b = {q for q in m if y <= q[1] < y + 6}
+        p.put(near(b) & m, INK)
+        p.put(b, METAL[1])
+        p.put({q for q in b if q[1] == y}, METAL[0])
+        p.put({q for q in b if q[1] > y + 4}, METAL[3])
+        rivets(p, ((139, y + 2), (150, y + 2), (162, y + 2)))
+    for c in ([(146, 104), (149, 109)], [(154, 86), (158, 84)], [(137, 88), (139, 93)]):
+        line(p, c, METAL[3], m)
+    crest_letter(p, 151, 97, m)
+
+
+def buckler(p):
+    m = faced(p, oval(151, 85, 16, 18), 2)
+    p.put({q for q in m if (q[0] - 5, q[1] + 3) not in m}, METAL[2])
+    for x in (142, 148, 155, 161):  # planks
+        line(p, [(x, 66), (x, 104)], METAL[3], m)
+        line(p, [(x + 1, 66), (x + 1, 104)], METAL[0], m)
+    rivets(p, [(round(151 + 14.4 * math.cos(math.radians(a))), round(85 + 16.4 * math.sin(math.radians(a)))) for a in range(22, 382, 45)])
+    b = cel(p, oval(151.6, 85, 6.4, 7), RED, turn=2)
+    p.put({q for q in stroke([(148, 83), (151.6, 87), (155.6, 82)])}, RED[3], b)
+
+
+def orb(p):
+    """A ball of cold light over the hand, a storm the size of a plum in it."""
+    b = cel(p, oval(151, 60, 10, 10), METAL, turn=3)
+    p.put(oval(153, 57, 6, 6), METAL[1], b)
+    for c in ([(143, 62), (148, 66), (154, 65), (158, 60), (156, 55), (151, 54), (147, 58), (150, 61), (153, 60)],):
+        line(p, moved(c, 0, 1), METAL[2], b)
+        line(p, c, METAL[0], b)
+
+
+def orb_mark(p):
+    p.put(brush([(154, 53), (157, 55), (158, 58)], 1, 2, 1), "ffffff")
+    for x, y, r in ((165, 49, 2), (138, 50, 1), (167, 65, 1), (136, 66, 1), (150, 44, 1)):
+        star(p, x, y, "fffef8", r)
+
+
+def letter(p):
+    m = p.part(poly((147, 64), (166, 60), (169, 71.6), (150, 75.6)), PAGE[1], INK)
+    line(p, [(147, 64), (158.6, 69.4), (166, 60)], PAGE[3], m)
+    p.put(box(158, 69, 2, 2), RED[1])
+    p.put(edge(m, 0, 1) | edge(m, -1, 0), PAGE[2])
 
 
 WEAPONS = {"sword": sword, "axe": axe, "hammer": hammer, "dagger": dagger, "bow": bow, "staff": staff, "wand": wand}
 SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower}
+JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
+STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
+FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")
+SAIL, DEER = ramp("98bcd8 5482aa 3a5c82 283c5c"), ramp("cf9a5c 96653e 694434 42292c")
 HEADS = {
-    "Human-Worker-Red": (head_plain,),
-    "Archer-Leather": (head_cap, ramp("cf9552 9a6231 6d4122 482812")),
-    "Guard-Iron": (head_guard, IRON, ramp("d59a50 9a6428 6a4218 432809"), None),
-    "Warrior-Wyrm": (head_horned, ramp("8fe0ae 3f9e6c 24704a 154a33"), ramp("c8f7dc 6fd6a4 3c9f78 226650"), ramp("fff0b8 e8b95c b57a34 7c4c1e"), (18, 36, 26), True),
-    "Archer-Greymaw": (head_wolf, ramp("c9cad0 8d8f9a 62646f 42434d")),
-    "Archer-Oilskin": (head_oilskin, ramp("7fb4de 3a72ae 275086 18315a")),
-    "Warrior-Blackiron": (head_horned, ramp("9097a8 5b6071 3f4351 292c37"), ramp("b0b6c4 787e90 535868 363a47"), ramp("f2a05a b8531c 7c3210 4a1c08"), (20, 18, 24), False, ramp("ffe28a ff9a34")),
-    "Guard-Warden": (head_guard, ramp("dbe6f2 95a8c0 667a96 445470"), ramp("7fd0d4 3a929c 22656f 12424b"), ramp("c9fff6 4fc4c4 2a868e 175660")),
-    "Mage-Frost": (head_wizard, ramp("ffffff d5e8f7 a3c2de 7496ba"), ramp("8fb8e6 5a87c4 3d629c 27436f")),
-    "Archer-Brakeman": (head_brakeman, ramp("f8786a d63a30 9c1f22 681216")),
-    "Archer-Purple": (head_nightcap, ramp("b26fd0 7d3ba0 56256f 35144a")),
+    "Human-Worker-Red": (head_bare,),
+    "Archer-Leather": (head_cap, DEER),
+    "Guard-Iron": (head_guard, IRON, ramp("d8a468 a06c40 704634 482c2e")),
+    "Warrior-Wyrm": (head_horned, JADE, ramp("d8f0c8 8cc49a 578a74 335a58"), ramp("fff0c4 dcb878 a47c58 684a48"), True),
+    "Archer-Greymaw": (head_wolf, ramp("dcdce2 9c9ca8 6e6c7e 464358")),
+    "Archer-Oilskin": (head_oilskin, SAIL),
+    "Warrior-Blackiron": (head_horned, BLACK, ramp("b2b6c4 7a7e92 545668 383a4c"), ramp("d08a5c 8a4e38 5c3230 3a2028"), False, ("ffe08a", "f09040")),
+    "Guard-Warden": (head_guard, STEEL, TEAL, ramp("d8fff6 62c8c4 34888e 1f5a66")),
+    "Mage-Frost": (head_wizard, FROST, ICE),
+    "Archer-Brakeman": (head_brakeman, ramp("e87a64 b83c34 822838 501c30")),
+    "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
 }
-TEAL, CRIMSON, VIOLET = ramp("74c6ce 2c8590 1b5b66 113c45"), ramp("e0566a ae2438 781626 4c0d18"), ramp("a98af0 6a45c0 472c88 2c1a58")
 BODIES = {
-    "Human-Worker-Red": (tunic,),
-    "Archer-Leather": (jerkin, ramp("cf9552 9a6231 6d4122 482812"), LEATHER, RED, ramp("e6d7a8 c0aa72 93794a 655131"), False),
-    "Archer-Traveler": (jerkin, STRAP, ramp("ffdc90 e2a54a ab712d 70461a"), ramp("a9cbb0 5f9478 3f6a56 28483b"), ramp("f2e6c8 d6c299 a98f64 7a6440"), True, False, False, touch_traveler),
-    "Archer-Shadow": (jerkin, ramp("6f6685 443c54 2d2739 1c1825"), ramp("7d6c99 4a3d60 322842 1e172b"), ramp("a78bd0 7556a3 4f3874 33234d"), ramp("5f5770 3d374b 2a2535 1a1722"), True, True, True, touch_shadow),
-    "Archer-Oilskin": (oilcoat, ramp("7fb4de 3a72ae 275086 18315a"), OCHRE),
-    "Archer-Ranger": (jerkin, ramp("bd9258 896338 5f4224 3e2a15"), ramp("9cbd72 587f45 3a5a31 243b21"), ramp("f0a05a c8662c 8f431b 5c2a10"), ramp("e3dcb4 bdb586 8f885c 635e3d"), True, False, True, touch_ranger),
-    "Mage-Midnight": (robe, ramp("7d9cf0 3a55b8 28408c 182655"), BRASS, BRASS, ramp("5a76d6 2c4297 1f2f6e 141f4a"), touch_stars),
-    "Mage-Frost": (robe, ramp("ffffff d5e8f7 a3c2de 7496ba"), ramp("8fb8e6 5a87c4 3d629c 27436f"), ramp("8fb8e6 5a87c4 3d629c 27436f"), ramp("8fb8e6 5a87c4 3d629c 27436f"), touch_frost, True),
-    "Mage-Silk": (robe, ramp("ece7fb b9aee0 8d80bc 60558a"), ramp("ffffff dfe3ee a9b0c6 6f7690"), ramp("9d8cd0 6d5ba6 4c3e7c 322853"), ramp("9d8cd0 6d5ba6 4c3e7c 322853"), touch_silk),
-    "Mage-Cyan": (robe, ramp("6fe0cc 1f9e8a 136c62 0b4642"), ramp("c9a86a 94703c 654823 422d14"), STRAP, ramp("3fbfa9 17806f 0e5750 083a37"), touch_nobody),
-    "Soldier-Iron": (hauberk, ramp("9aa0b4 626880 454a60 2d3142"), RED, badge_tower),
-    "Soldier-Blue": (hauberk, TEAL, OCHRE, badge_resigned, ramp("5aaab2 236e78 174b55 0e3139")),
-    "Warrior-Scaled": (plate, ramp("8fe0ae 3f9e6c 24704a 154a33"), ramp("f3c79a c98a55 8f5a32 5c371b"), ramp("e39a66 b4643a 7e4124 502614"), touch_none, True),
-    "Warrior-Gilded": (plate, ramp("fff0b0 e3b84e a87f2a 6d4e17"), ramp("fffbe0 fff0b0 d9a441 8a6420"), ramp("7f9cf5 3d5cd0 283d94 182559"), touch_gilded),
-    "Warrior-Blackiron": (plate, ramp("9097a8 5b6071 3f4351 292c37"), ramp("ffc070 d8691c 8f3c10 552208"), ramp("b5502c 7a2c18 501b11 300f0a"), touch_ember, False, True),
-    "Guard-Runic": (guard, ramp("c3c7de 8187a3 5a5f7b 3b3f56"), VIOLET, badge_rune, ramp("efe4ff c39bff 8a63d8 57389c")),
-    "Guard-Warden": (guard, ramp("dbe6f2 95a8c0 667a96 445470"), TEAL, badge_lantern),
-    "Guard-Knight": (guard, ramp("ffffff d6d4d3 a3a0a6 6c6976"), CRIMSON, badge_crown),
+    "Human-Worker-Red": (plain,),
+    "Archer-Leather": (jerkin, DEER),
+    "Archer-Traveler": (jerkin, LEATHER, OCHRE, LINEN, EARTH, False, False, touch_traveler),
+    "Archer-Shadow": (jerkin, ramp("7a7090 4c4560 342e46 221d30"), SHADOW, ramp("8d86a0 5e5872 423c56 2c2740"), ramp("6a6480 45405a 312c42 201c2e"), True, True, touch_shadow),
+    "Archer-Oilskin": (oilcoat, SAIL),
+    "Archer-Ranger": (jerkin, ramp("bd9a68 86683f 5c4736 3a2d30"), GREEN, ramp("ece4c4 c4b896 968a7c 675e62"), EARTH, False, True, touch_ranger),
+    "Mage-Midnight": (robe, NIGHT, BRASS, BRASS, touch_stars),
+    "Mage-Frost": (robe, FROST, ICE, ICE, touch_frost, True),
+    "Mage-Silk": (robe, SILK, ramp("ffffff e2e4ee b0b4ca 777c98"), ramp("a596cc 74649c 524674 362e52"), touch_silk),
+    "Mage-Cyan": (robe, ramp("90d4c4 3d9284 296660 1c4248"), ramp("cbab74 94744a 66503c 42342e"), LEATHER, touch_nobody),
+    "Soldier-Iron": (hauberk, SLATE, badge_tower),
+    "Soldier-Blue": (hauberk, TEAL, badge_resigned, ramp("70aab0 387078 28505a 1c3440")),
+    "Warrior-Scaled": (plate, JADE, ramp("f0c698 bf8656 865840 563634"), COPPER, touch_none, True),
+    "Warrior-Gilded": (plate, ramp("fff0b4 dcb052 a07640 644838"), ramp("fff8dc f0d48c c09850 805e3c"), NIGHT, touch_gilded),
+    "Warrior-Blackiron": (plate, BLACK, ramp("ffc87c d07838 8c4a2c 542a24"), ramp("b4583e 7c3228 522026 301620"), touch_ember, False, True),
+    "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
+    "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
+    "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), ramp("dc6a6c a03040 722238 481830"), badge_crown),
 }
 
 
 # The files.
-def canvas():
-    return Image.new("RGBA", (W, H), (0, 0, 0, 0))
-
-
-def split(img):
+def split(p):
     """What the item's colour dyes, and the rest."""
-    dyed, rest = canvas(), canvas()
-    px, d, r = img.load(), dyed.load(), rest.load()
-    for y in range(H):
-        for x in range(W):
-            if px[x, y][3]:
-                (d if px[x, y][:3] in GREY + ASH else r)[x, y] = px[x, y]
-    return dyed, rest
+    dyed, rest = sheet(), sheet()
+    dyed.px = {q: c for q, c in p.px.items() if c in METAL + ASH}
+    rest.px = {q: c for q, c in p.px.items() if c not in METAL + ASH}
+    return dyed.image(), rest.image()
 
 
-def one(paint, *args):
-    img = canvas()
-    paint(img, *args)
-    return img
+def held(paint, over=None):
+    """A thing whose metal is dyed: no light of ours laid over it but its own. `over`: what has no line round it."""
+    p = sheet()
+    paint(p)
+    p.outline(INK)
+    if over:
+        over(p)
+    return p
+
+
+def bare(paint, *args):
+    """Laid over another layer: no line round it."""
+    p = sheet()
+    paint(p, *args)
+    return p.image()
 
 
 def layers():
-    out = {"blink": one(lids), "satchel": one(satchel), "shield/none_held": one(letter, 48, 31, -0.14),
-           "shield/orb_held": one(orb), "shield/orb_mark": one(orb_mark),
-           "hands/bare": one(hands, SKIN, False), "hands/glove": one(hands, GREY, True),
-           "feet/plain": one(feet_plain), "feet/boot": one(feet_boot)}
-    for name, paint in HEADS.items():
-        out["head/" + name] = one(*paint)
-    for name, (make, *looks) in BODIES.items():
-        out.update(zip(["body/" + name + end for end in ("_wind", "_back", "", "_arm")], make(*looks)))
+    out = {"blink": bare(lids), "satchel": painted(satchel).image(), "shield/none_held": held(letter).image(),
+           "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark),
+           "hands/bare": painted(hands, SKIN).image(), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
+           "feet/plain": painted(feet, LEATHER).image(), "feet/boot": held(lambda p: feet(p, METAL, True)).image()}
+    for name, (paint, *look) in HEADS.items():
+        out["head/" + name] = painted(paint, *look).image()
+    for name, (make, *look) in BODIES.items():
+        for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
+            out["body/" + name + end] = p.image()
     for name, paint in WEAPONS.items():
-        out["weapon/%s_metal" % name], out["weapon/%s_rest" % name] = split(one(paint))
+        out["weapon/%s_metal" % name], out["weapon/%s_rest" % name] = split(held(paint, sparks if name == "wand" else None))
     for name, paint in SHIELDS.items():
-        out["shield/" + name], out["shield/%s_mark" % name] = split(one(paint))
-    return {name: img for name, img in out.items() if img.getbbox()}
+        out["shield/" + name], out["shield/%s_mark" % name] = split(held(paint))
+    return out
 
 
 ABOUT = ("The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` "
-         "isn't drawn; {head} and {body} are the file names of PunyArt's sheets, {weapon} the item's sprite, {shield} its "
+         "isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its "
          "shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's "
          "tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. "
          "`leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, "
-         "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak, or scarf's end.")
+         "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends.")
 ORDER = [
     {"layer": "body/{body}_wind"},
     {"layer": "body/{body}_back"},
@@ -1338,7 +1217,7 @@ def nearest(img, x, y):
 def leads(art):
     """Where the page's three notes point: the weapon, the shield, the bag. The
     ink is asked, not the colour: a wand's sparks are no wand."""
-    attack = {n: nearest(art["weapon/%s_rest" % n], 40, 50) for n in WEAPONS}
+    attack = {n: nearest(art["weapon/%s_rest" % n], 40, 100) for n in WEAPONS}
     armour = {n: nearest(art["shield/%s_mark" % n], 176, 84) for n in SHIELDS}
     attack["none"], armour["none"] = nearest(art["hands/bare"], 40, 80), nearest(art["hands/bare"], 180, 100)
     armour["orb"] = nearest(art["shield/orb_held"], 176, 84)
@@ -1347,7 +1226,7 @@ def leads(art):
 
 def undrawn(art):
     """The helmets and armours HeroDoll names that have no drawing here."""
-    source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../scripts/hero_doll.gd")
+    source = os.path.join(HERE, "../scripts/hero_doll.gd")
     if not os.path.exists(source):
         return []
     text = open(source, encoding="utf-8").read()
@@ -1361,11 +1240,11 @@ def main(folder):
     if undrawn(art):
         sys.exit("no drawing for " + ", ".join(undrawn(art)))
     for name, img in art.items():
-        box = img.getbbox()
+        corner = img.getbbox()
         path = os.path.join(folder, name + ".png")
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        img.crop(box).save(path)
-        at[name] = list(box[:2])
+        img.crop(corner).save(path)
+        at[name] = list(corner[:2])
     with open(os.path.join(folder, "doll.json"), "w") as out:
         json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art)}, out, indent=1)
 

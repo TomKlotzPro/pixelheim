@@ -36,7 +36,10 @@ func test_a_well_in_the_paving_is_the_fountain() -> void:
 	])))
 	assert_eq(fountain["kind"], "fountain")
 	assert_eq(fountain["cell"], Vector2i(2, 1))
-	assert_eq(fountain["covers"], [Vector2i(2, 1), Vector2i(3, 1), Vector2i(2, 2), Vector2i(3, 2)], "a 2x2 basin")
+	assert_eq(fountain["covers"].size(), 9, "the basin and its steps")
+	for y in 3:
+		for x in 3:
+			assert_has(fountain["covers"], Vector2i(1 + x, y), "three by three, the well's cell in the middle")
 
 
 func test_a_well_on_the_grass_is_the_roofed_well() -> void:

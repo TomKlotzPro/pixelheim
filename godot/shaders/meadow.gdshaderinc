@@ -332,9 +332,18 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 		if (into.y + int(fine.a) + 1 >= int(CELL) && paved_at(cell + ivec2(0, 1)).r != SOIL_LOOK) {
 			return false;
 		}
-		if (into.y < 2 && own.r == SOIL_LOOK && paved_at(cell - ivec2(0, 1)).r != SOIL_LOOK) {
-			ink = land_ink(row, into.y);
-			return true;
+		// Each furrow ends where the hoe turned, no two on a line.
+		int in_from = into.x < 8 ? into.x : 15 - into.x;
+		if (own.r != SOIL_LOOK || (paved_at(cell + ivec2(near.x, 0)).r != SOIL_LOOK && in_from < int(ground_hash(vec2(float(cell.x * 2 + near.x), floor(float(p.y) / 4.0))) * 5.0))) {
+			return false;
+		}
+		if (paved_at(cell - ivec2(0, 1)).r != SOIL_LOOK) {
+			// The turf hangs ragged over its far side, and shades it.
+			int under = into.y - int(ground_hash(vec2(floor(float(p.x) / 3.0), float(cell.y) + 0.3)) * 4.0);
+			if (under < 2) {
+				ink = land_ink(row, max(under, 0));
+				return under >= 0;
+			}
 		}
 	}
 	if (code > 2 && code < 6) {

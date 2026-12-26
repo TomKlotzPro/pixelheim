@@ -308,7 +308,7 @@ func _bar(key: String, tube: HudArt.Tube, at: Vector2, wide: float) -> void:
 
 
 ## The hero in the window as they are dressed: the book's drawing of them
-## (HeroDoll) at half its size.
+## (HeroDoll), as large as it is there.
 func _dress() -> void:
 	var worn := GameState.pack.worn_items()
 	if worn == _worn:

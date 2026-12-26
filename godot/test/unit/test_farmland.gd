@@ -164,9 +164,11 @@ func test_the_fields_are_tilled_at_their_age() -> void:
 		assert_eq(tilled.values().filter(func(look: String) -> bool: return look != "soil").size(), 0)
 
 
-func test_every_tile_is_the_pack_s() -> void:
-	for piece: Dictionary in Farmland.plan(MapData.load_by_id(Farmland.MAP), Town.MAX_TIER):
-		if piece.has("tile"):
-			assert_between(int(piece["tile"]), 0, PunyTown.COLUMNS * PunyTown.ROWS - 1, "%s: a tile of the pack" % piece["cell"])
-		elif piece.has("art"):
-			assert_true(HamletArt.ours(piece["art"]) or not HamletArt.rows_of(piece["art"]).is_empty(), "%s: one of ours" % piece["art"])
+func test_every_piece_is_our_own() -> void:
+	for piece: Dictionary in range(Town.MAX_TIER + 1).reduce(func(all: Array, age: int) -> Array: return all + Farmland.plan(MapData.load_by_id(Farmland.MAP), age), []):
+		assert_false(piece.has("tile"), "%s: no tile of the pack" % piece["cell"])
+		if piece.has("art"):
+			assert_true(HamletArt.ours(piece["art"]), "%s: one of ours" % piece["art"])
+		var grows: Variant = piece.get("grows", [])
+		for name: String in ([grows] if grows is String else grows.map(func(one: Array) -> String: return one[0])):
+			assert_true(WorldArt.has(Woods.FAMILY, name), "%s: drawn" % name)

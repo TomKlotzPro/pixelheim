@@ -144,7 +144,8 @@ static var _materials := {}
 ## What every piece of the family is drawn with: the wind, the hero seen
 ## through it, the night's rim (shaders/tree.gdshader). `kind`: "still" for
 ## what the wind leaves alone, "strewn" for many pieces drawn by one node (a
-## tile layer, a bed of flowers), each on its own beat.
+## tile layer, a bed of flowers), each on its own beat, "wade" for what is
+## sown, which hides whoever stands in it to the waist.
 static func material(kind := "") -> ShaderMaterial:
 	if not _materials.has(kind):
 		var out := ShaderMaterial.new()
@@ -177,7 +178,8 @@ static func burnt(piece: String) -> String:
 ## `piece` standing with its foot at its origin, in the wind if it bends.
 static func sprite(piece: String) -> Sprite2D:
 	var out := WorldArt.sprite(FAMILY, piece)
-	out.material = material("" if WorldArt.about(FAMILY, piece).has("sway") else "still")
+	var about := WorldArt.about(FAMILY, piece)
+	out.material = material("wade" if about.has("wade") else ("" if about.has("sway") else "still"))
 	return out
 
 

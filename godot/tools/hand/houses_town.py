@@ -212,8 +212,8 @@ def inn():
     stood(c, 213, p.y - 17, lambda o: barrel(o, 1, 17), 15, 19)
     stood(c, 206, p.y - 28, lambda o: o.map(1, 1, CAT, {'o': C('hair', 2), 'O': C('hair', 1), 'q': C('hair', 0), 'w': C('plaster', 4)}), 14, 14)
     for x, flip in ((42, False), (211, True)):
-        c.map(x, 29, DRAGON, {'a': C('timber', 5 - flip), 'b': C('timber', 4 - flip), 'c': C('timber', 2 - flip), 'k': INK, 'w': C('plaster', 5), 'r': C('red', 2)}, flip=flip)
-    c.outline()
+        c.map(x, 29, DRAGON, {'a': C('timber', 5 - flip), 'b': C('timber', 4 - flip), 'c': C('timber', 2 - flip), 'k': INK, 'w': C('timber', 5), 'r': C('timber', 0)}, flip=flip)
+    c.outline(); rooted(c, p.y, int(c.a.sum()), d)
     return c, p.facts(d, [smoke], lamp, sign)
 
 
@@ -277,7 +277,7 @@ def hall():
         c.rect(x, 131, x, p.y, C('stone', 1))
     for x, whole in ((21, True), (45, True), (141, True), (165, False)):
         window(c, x, 109, lit=whole)
-        shutter(c, x - 4, 109, 12, 4, ramp='blue'); shutter(c, x + 15, 109, 12, 4, False, 'blue')
+        shutter(c, x - 4, 109, 12, 4, ramp='woad'); shutter(c, x + 15, 109, 12, 4, False, 'woad')
     c.line(165, 118, 180, 112, C('timber', 4)); c.line(165, 119, 180, 113, C('timber', 3)); c.line(165, 120, 180, 114, C('timber', 1))  # boarded since that night
     m, rr, cc, _ = slope(c, 6, 193, 54, 100, 31, 'stone', hip=26, lip=SLATE, sag=1.5)
     # ---- the corner the fire reached: tongues of soot, slates gone, the battens showing
@@ -330,8 +330,8 @@ def hall():
     c.fill(cap & (dx <= 0), 'stone', 5); c.fill((yy == 24) & (dx <= 13), 'ink', 0)
     c.rect(cx, 2, cx, 8, C('stone', 2)); c.map(cx - 4, 3, ['..w..ww', 'wwwwwww', '..w..ww'], {'w': C('flame', 2)})
     # ---- the door, two leaves, and the buckets of that night still on their hooks
-    d = door(c, cx, p.y, 'red', stone=True)
-    c.rect(cx - 1, d[1], cx, d[3], C('red', 0)); c.dot(cx - 3, d[1] + 14, C('flame', 3)); c.dot(cx + 2, d[1] + 14, C('flame', 3)); c.dot(d[2] - 2, d[1] + 14, C('red', 1)); c.dot(d[2] - 2, d[1] + 15, C('red', 1))
+    d = door(c, cx, p.y, 'madder', stone=True)
+    c.rect(cx - 1, d[1], cx, d[3], C('madder', 0)); c.dot(cx - 3, d[1] + 14, C('flame', 3)); c.dot(cx + 2, d[1] + 14, C('flame', 3)); c.dot(d[2] - 2, d[1] + 14, C('madder', 1)); c.dot(d[2] - 2, d[1] + 15, C('madder', 1))
     lamp = lantern(c, cx + 14, 109)
     for x in (cx - 24, cx - 17):
         c.map(x, 110, BUCKET, {'k': C('stone', 1), '4': C('hair', 1), '3': C('timber', 3), '2': C('timber', 2), '1': C('timber', 1)})
@@ -339,7 +339,7 @@ def hall():
     for x in (64, 129):
         c.map(x, 104, PENNANT, {'T': C('timber', 2), 'R': C('red', 3), 'r': C('red', 2), 'X': C('red', 1), 'y': C('flame', 2), 'w': C('flame', 3)})
         sway.append([x, 105, 8, 13])
-    c.outline()
+    c.outline(); rooted(c, p.y, int(c.a.sum()), d)
     return c, p.facts(d, [], lamp, sway=sway)
 
 
@@ -471,7 +471,7 @@ def smith():
         o.map(2, 1, HILTS, {'y': C('flame', 2), 'g': C('stone', 4), 'b': C('timber', 2), 'i': C('stone', 3), 'I': C('stone', 5)})
     stood(c, 32, p.y - 21, stand, 15, 24)
     stood(c, 51, p.y - 14, lambda o: wheel(o, 8, 7), 17, 16)
-    c.outline()
+    c.outline(); rooted(c, p.y, int(c.a.sum()), d)
     return c, p.facts(d, [smoke], lamp, sign)
 
 
@@ -482,8 +482,8 @@ def awning(c, x0, x1, y, h=11):
         lean = (x - (x0 + x1) / 2) / (x1 - x0)
         for j in range(h + (0, 1, 2, 2, 1, 0)[(x - x0) % 6]):
             t = 0 if j < 2 else -1 if j >= h - 2 else 0
-            c.dot(x, y + j, C('plaster', 5 + t - (lean > .2)) if k % 2 else C('red', 3 + t - (lean > .2)))
-    c.rect(x0, y + h - 3, x1, y + h - 3, C('red', 1)); c.rect(x0, y, x1, y, C('timber', 4))
+            c.dot(x, y + j, C('plaster', 5 + t - (lean > .2)) if k % 2 else C('madder', 3 + t - (lean > .2)))
+    c.rect(x0, y + h - 3, x1, y + h - 3, C('madder', 1)); c.rect(x0, y, x1, y, C('timber', 4))
 
 
 GOODS = '''
@@ -582,7 +582,7 @@ def shop():
     stood(c, 132, p.y - 13, lambda o: crate(o, 'leaf', (5, 4, 3)), 25, 15)
     stood(c, 46, p.y - 16, lambda o: o.map(1, 1, SACK, {'w': C('plaster', 5), 'x': C('plaster', 3), 'a': C('earth', 5), 'b': C('earth', 4), 'c': C('earth', 3), 'd': C('earth', 2), 'k': C('timber', 3),
                                                       't': C('timber', 4), 'T': C('timber', 3), 'm': C('stone', 3), 'M': C('stone', 2), 'e': INK, 'q': C('petal', 2)}), 25, 18)
-    c.outline()
+    c.outline(); rooted(c, p.y, int(c.a.sum()), d)
     return c, p.facts(d, [smoke], lamp, sign)
 
 
@@ -733,7 +733,7 @@ def alchemist():
     pot.rect(141, 127, 145, 128, C('flame', 2)); pot.dot(141, 129, C('flame', 1))
     pot.outline(); c.put(pot, 0, 0)
     stood(c, 138, p.y - 7, lambda o: o.map(1, 0, FLASK, {'c': C('timber', 3), 'g': (C('leaf', 4), C('leaf', 5)), 'G': (C('leaf', 5), C('leaf', 6)), 'h': (C('plaster', 5), C('plaster', 5)), 'f': (C('leaf', 3), C('leaf', 4))}), 6, 8)
-    c.outline()
+    c.outline(); rooted(c, p.y, int(c.a.sum()), d)
     return c, p.facts(d, [smoke, [130, 17]], lamp, sign)
 
 
