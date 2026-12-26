@@ -6929,6 +6929,10 @@ msgid "Roads and town stay clean-looking because they ARE safe"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Roads are worn the way people walk them, cart ruts and all, and run right up to the foot of every boardwalk"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Rock and Snow"
 msgstr ""
 
@@ -7366,6 +7370,14 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Snow lies in drifts with blue shadows, and the Mirefen is murk, sedge and puddles instead of camouflage dots"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Snow lies in drifts. Roads are trodden through it, paving comes up where the wind has swept, and the sun rises pink over it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Snow, Ash and Sea"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8653,6 +8665,10 @@ msgid "The first walk out of the village and the start after making a hero went 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The five burnt farms were real houses once, and you can tell whose. Light the ember lamps and watch the land come back green around them"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The five dungeons each have their own stone, their own damp and their own light, from the wreck in the Sea Cave to the red carpet of the Kings' Vault"
 msgstr ""
 
@@ -9158,6 +9174,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The screens the menu opens share one frame now: the same margins, tabs that stand clear on the page's edge, a dimmed look for the tabs you can't open, a clearer chosen card at rank-up, 44 px planks on the pause and saves screens, a wider dialogue box with its portrait framed, and the map in line with the rest; the menu no longer hides your next objective, and on a pad the bar and the menu show the pad's buttons"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The sea has a bottom now: sand, weed and stones in the shallows, a long swell over the deep. Boats sit in it, storms whiten it, and far out, once in a while, something large goes by"
 msgstr ""
 
 #: assets/data/changelog.json

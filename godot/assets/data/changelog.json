@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.489.0",
+      "date": "2026-12-27",
+      "codename": "Snow, Ash and Sea",
+      "notes": [
+        "The sea has a bottom now: sand, weed and stones in the shallows, a long swell over the deep. Boats sit in it, storms whiten it, and far out, once in a while, something large goes by",
+        "Snow lies in drifts. Roads are trodden through it, paving comes up where the wind has swept, and the sun rises pink over it",
+        "The five burnt farms were real houses once, and you can tell whose. Light the ember lamps and watch the land come back green around them",
+        "Roads are worn the way people walk them, cart ruts and all, and run right up to the foot of every boardwalk"
+      ]
+    },
+    {
       "version": "0.488.0",
       "date": "2026-12-26",
       "codename": "Past the Walls",
