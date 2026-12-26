@@ -17,8 +17,6 @@ extends GoodsPage
 ## choose. E acts, Z sells a stack (how many asked), Esc closes; everything
 ## takes the mouse or a finger. Pauses the world while open.
 
-## The room a list leaves its scrollbar (the home's fixtures).
-const BAR := 16.0
 ## The tabs that lie open together: Buy the shelves, Sell the pack.
 const PAIRED := ["Buy", "Sell"]
 ## Each tab's colour (tab_<kind>) and what is drawn on it.
