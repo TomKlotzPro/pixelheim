@@ -48,7 +48,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | bestiary plates | `tools/beasts/draw.py [names]` | `ui/book/beasts/` | `CodexScreen` |
 | chapter plates | `tools/plates/ash.py`, `iron.py`, `sea.py` | `ui/book/plates/` | `ChapterScreen` |
 | ledgers' pictures | `tools/ledgers/*.py` | `ui/book/ledger/` | `LedgerScreen` |
-| the opening | its script in `tools/opening/`, then `pack.py` | `ui/opening/` | `StoryPicture` |
+| the opening | all eight scripts of `tools/opening/` (below), then `pack.py` | `ui/opening/` | `StoryPicture` |
 | the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py` | `title/` | `TitlePicture` |
 | flames | `tools/fire.py` | `fire/` | `FireArt` |
 
@@ -140,7 +140,9 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - `doll_art.py` is the hero's face everywhere: after it, run `hud_art.py` and `first_art.py`.
 - A chapter's plate is 184x136.
 - A painting of the opening is 480x270. A 16:9 screen shows its middle 427 columns and last 240 rows, and the strip of words covers the last 38. `pack.py` refuses more than 400 KB in all.
-- `preview.py` of the opening and the title lays one picture together without the game: `preview.py N SECOND OUT.png`, `preview.py HOUR OUT.png`.
+- The opening is eight scripts (`rooftops`, `summit`, `road`, `maren`, `supper`, `climb`, `chain`, `eye`), each painting into folders of `tools/opening/` that git ignores.
+- **Run all eight before `pack.py`** (90 seconds): it takes out of the game every picture whose folder isn't there.
+- Once painted, `preview.py` lays a picture together without the game: `preview.py 4 3 OUT.png` is the fourth at its third second, the title's `preview.py night OUT.png` its night.
 
 ## The ground, a road, a paving
 
