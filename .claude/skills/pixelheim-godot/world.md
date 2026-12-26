@@ -6,7 +6,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 ## The tables
 
-- Maps are `assets/maps/*.json`, one row of tiles a line. Tables are `assets/data/*.json`. Both are the source: edit them by hand and keep their shape. An `about`, in a table or in one of its parts, says how its rows read.
+- Maps are `assets/maps/*.json`, one row of tiles a line. Tables are `assets/data/*.json`. Both are the source, and an `about` in a table says how its rows read. After changing a table, by hand or by a script, run `python3 godot/tools/data_form.py`: a test refuses any other form.
 - **Eight of the eighteen sketches in `maps-src/` are behind their map**, the town's and Saltmere's among them. `tools/mapgen.py` with no name rewrites every map and undoes what was edited since. Edit the JSON. Run a sketch only by its id, once it matches.
 - One class reads each table and answers questions about it (`Bestiary.region(id)`, `Economy.shop_at(map_id)`). Ask it, or give it a new question. Never read another class's `_data()`: `test_codegraph.py` keeps such calls under a ceiling.
 - Read a new table with `SaveCodec.parse_json`, then `Text.localize`. Name it in `DATA` of `tools/i18n.py`. Put any key that holds ids or files in `Text.NOT_WORDS`, since a value with a capital or a space counts as words to translate.
@@ -17,7 +17,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 - In play, take a map from `world.load_map`, never `MapData.load_by_id`. Only the first knows the houses rebuilt, the hero's bigger home and a dungeon's opened way out.
 - Three things stop a walker, and `MapData.is_walkable` reads them all: the tile (`WorldTiles.TILE_INFO`), `covered` (something drawn stands there) and `shut` (something that opens and closes in play).
-- After changing `shut`, call `ground_changed()` on every `Enemy` and on the `Companion`. Otherwise they keep walking their old route.
+- After changing `shut`, call `ground_changed()` for every foe and for the `Companion`. Otherwise they keep walking their old route.
 - Before a prop blocks a cell, ask `Ways.kept_open`. A camp once walled off the forge for good.
 - An edge of rock, marsh or water steps in and out by a cell or two, never more than three cells in a ruled line where the player sees it. `test_map_files` holds the Reach's edges.
 - The outdoor maps lie on one plane, `plane.json`. Move a road out or resize a region, and its origin, its arrivals, the packs and the waypoint near it move too (`test_reach_plane`, `test_waypoints`).
@@ -68,13 +68,14 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 ## How a foe behaves
 
+- `enemy.gd` says what a foe is. How it walks, flees, stops, bites and is hurt is beside it, in `scripts/enemy_*.gd`.
 - `EnemyState` holds what a foe is doing and what may follow. Only `Enemy.enter` changes it. Never rename a state: the harness's report and `play.py` read the names.
 - `TrickBrain`, `EliteBrain` and `BossBrain` ride on an `Enemy` and ask it by name (`begin_cast`, `end_cast`, `vanish`, `fall_to_pile`). They write none of its fields. A new move that needs more is a new method there.
 - Hunters stand in a ring round the hero: one presses in and bites, the rest wait further out (`Packs.ring`). Ask `Foes.ring_place` which it is, never the distance, for a wall can squeeze a waiting foe close.
 - A charge, a swoop or a dart starts only from the pressing place, and only on `Foes.take_turn`. Without both, a pack strikes twice at once and nobody could read it.
-- **Every blow, mark, shot and trap asks `Fought.caught` who stands in it, and hurts them with `Fought.hurt`.** That is where a last-instant roll is judged and the companion is struck. A foe aims at `enemy.target()`.
+- **Every blow, mark, shot and trap asks `Fought.caught` who stands in it, and hurts them with `Fought.hurt`.** That is where a last-instant roll is judged and the companion is struck. A foe aims at its `target()`, never at the hero directly.
 - A stun breaks a move being told. A blow doesn't, unless that is the trick's answer.
-- A leap, a rush or a burst ends where `Enemy.stop` allows: beside the hero, never on them.
+- A leap, a rush or a burst ends where the foe's `stop()` allows: beside the hero, never on them.
 - How far each swing, skill, bite and shot reaches is `reach` in `combat.json`, asked of `Reach`.
 
 ## A trick, or an elite's move
