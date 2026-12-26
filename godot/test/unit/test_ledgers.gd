@@ -87,10 +87,10 @@ func test_the_prompt_stands_under_a_spot_faced_from_above() -> void:
 	var target := _pixels(Rect2i(cell, Vector2i.ONE))
 	var hero := Rect2(MapView.center(cell + Vector2i.UP) + Hud.HERO_BODY.position, Hud.HERO_BODY.size)
 	for bob: int in [-1, 1]:
-		var prompt := Rect2(Interaction.prompt_spot(target, cell, size, true) + Vector2(0, bob), size)
+		var prompt := Rect2(Prompt.prompt_spot(target, cell, size, true) + Vector2(0, bob), size)
 		assert_false(prompt.intersects(target), "clear of the spot, bobbed %d" % bob)
 		assert_false(prompt.intersects(hero), "clear of the hero, bobbed %d" % bob)
-	assert_true(Rect2(Interaction.prompt_spot(target, cell, size), size).intersects(hero), "over the spot it would stand on the hero")
+	assert_true(Rect2(Prompt.prompt_spot(target, cell, size), size).intersects(hero), "over the spot it would stand on the hero")
 
 
 ## The prompt, `size` big, over `target` (pixels) faced from each of
@@ -99,7 +99,7 @@ func _assert_clear(faced: Array, target: Rect2, sprite: Rect2, size: Vector2, wh
 	# But for its outline, past its cells by a pixel or two.
 	assert_true(target.grow(2).encloses(sprite), "%s: drawn inside what the prompt stands over" % what)
 	for cell: Vector2i in faced:
-		var prompt := Rect2(Interaction.prompt_spot(target, cell, size) + Vector2(0, 1), size)
+		var prompt := Rect2(Prompt.prompt_spot(target, cell, size) + Vector2(0, 1), size)
 		assert_false(prompt.intersects(sprite), "%s: the prompt %s faced at %s clear of it %s" % [what, prompt, cell, sprite])
 
 

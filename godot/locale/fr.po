@@ -26300,98 +26300,6 @@ msgstr "Tueur de boss +%d %%  %d:%02d"
 msgid "Saved"
 msgstr "Sauvegardé"
 
-#: scripts/world_interaction.gd
-msgid "%d points"
-msgstr "%d points"
-
-#: scripts/world_interaction.gd
-msgid "%d skills"
-msgstr "%d compétences"
-
-#: scripts/world_interaction.gd
-msgid "1 point"
-msgstr "1 point"
-
-#: scripts/world_interaction.gd
-msgid "1 skill"
-msgstr "1 compétence"
-
-#: scripts/world_interaction.gd
-msgid "A night here costs %d gold."
-msgstr "Une nuit ici coûte %d pièces d'or."
-
-#: scripts/world_interaction.gd
-msgid "A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it."
-msgstr "Un établi pour cette étagère : %d or. Il compte comme un niveau de métier en plus quand vous fabriquez chez vous. Appuyez à nouveau sur {key:interact} pour l'acheter."
-
-#: scripts/world_interaction.gd
-msgid "Forget my skills: %s, %s, %s"
-msgstr "Oublier mes compétences : %s, %s, %s"
-
-#: scripts/world_interaction.gd
-msgid "Forget my skills: none learned yet"
-msgstr "Oublier mes compétences : aucune apprise pour l'instant"
-
-#: scripts/world_interaction.gd
-msgid "Forget my training: %s, %s"
-msgstr "Oublier mon entraînement : %s, %s"
-
-#: scripts/world_interaction.gd
-msgid "Forget my training: no points spent yet"
-msgstr "Oublier mon entraînement : aucun point dépensé pour l'instant"
-
-#: scripts/world_interaction.gd
-msgid "Forgetting that costs %s. You have %s."
-msgstr "Oublier cela coûte %s. Vous avez %s."
-
-#: scripts/world_interaction.gd
-msgid "Forgotten: %d skill point%s to spend again."
-msgstr "C'est oublié : %d point%s de compétence à dépenser de nouveau."
-
-#: scripts/world_interaction.gd
-msgid "Forgotten: %d stat point%s to spend again."
-msgstr "C'est oublié : %d point%s de caractéristique à dépenser de nouveau."
-
-#: scripts/world_interaction.gd
-msgid "No stat points spent to forget yet."
-msgstr "Vous n'avez encore dépensé aucun point de caractéristique."
-
-#: scripts/world_interaction.gd
-msgid "Not today"
-msgstr "Pas aujourd'hui"
-
-#: scripts/world_interaction.gd
-msgid "Not tonight"
-msgstr "Pas ce soir"
-
-#: scripts/world_interaction.gd
-msgid "Nothing learned to forget yet."
-msgstr "Aucune compétence à oublier pour l'instant."
-
-#: scripts/world_interaction.gd
-msgid "Only cinders where the house stood. The board on the square can change that."
-msgstr "Rien que des cendres là où se dressait la maison. Le tableau de la place peut y remédier."
-
-#: scripts/world_interaction.gd
-msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
-msgstr "Le ragoût de Sela mijote sur le feu. Le Ragoût du chasseur se prépare au chaudron de Vex, derrière la porte POTIONS."
-
-#: scripts/world_interaction.gd
-msgid "Sela's tent"
-msgstr "La tente de Sela"
-
-#: scripts/world_interaction.gd
-msgid "Sleep"
-msgstr "Dormir"
-
-#: scripts/world_interaction.gd
-msgid "The deed costs %d gold. Press {key:interact} again to sign it."
-msgstr "Le titre de propriété coûte %d or. Appuyez à nouveau sur {key:interact} pour le signer."
-
-#: scripts/world_interaction.gd
-msgid "free"
-msgstr "gratuit"
-
 #: scripts/world_messages.gd
 msgid "Level up"
 msgstr "Niveau supérieur"
@@ -26435,6 +26343,98 @@ msgstr "Pixelheim passe au rang de %s."
 #: scripts/world_stage.gd
 msgid "Pixelheim, a %s raised from the ashes. Tonight it celebrates %s."
 msgstr "Pixelheim, des cendres au rang de %s. Ce soir, on y fête %s."
+
+#: scripts/world_talks.gd
+msgid "%d points"
+msgstr "%d points"
+
+#: scripts/world_talks.gd
+msgid "%d skills"
+msgstr "%d compétences"
+
+#: scripts/world_talks.gd
+msgid "1 point"
+msgstr "1 point"
+
+#: scripts/world_talks.gd
+msgid "1 skill"
+msgstr "1 compétence"
+
+#: scripts/world_talks.gd
+msgid "Forget my skills: %s, %s, %s"
+msgstr "Oublier mes compétences : %s, %s, %s"
+
+#: scripts/world_talks.gd
+msgid "Forget my skills: none learned yet"
+msgstr "Oublier mes compétences : aucune apprise pour l'instant"
+
+#: scripts/world_talks.gd
+msgid "Forget my training: %s, %s"
+msgstr "Oublier mon entraînement : %s, %s"
+
+#: scripts/world_talks.gd
+msgid "Forget my training: no points spent yet"
+msgstr "Oublier mon entraînement : aucun point dépensé pour l'instant"
+
+#: scripts/world_talks.gd
+msgid "Forgetting that costs %s. You have %s."
+msgstr "Oublier cela coûte %s. Vous avez %s."
+
+#: scripts/world_talks.gd
+msgid "Forgotten: %d skill point%s to spend again."
+msgstr "C'est oublié : %d point%s de compétence à dépenser de nouveau."
+
+#: scripts/world_talks.gd
+msgid "Forgotten: %d stat point%s to spend again."
+msgstr "C'est oublié : %d point%s de caractéristique à dépenser de nouveau."
+
+#: scripts/world_talks.gd
+msgid "No stat points spent to forget yet."
+msgstr "Vous n'avez encore dépensé aucun point de caractéristique."
+
+#: scripts/world_talks.gd
+msgid "Not today"
+msgstr "Pas aujourd'hui"
+
+#: scripts/world_talks.gd
+msgid "Nothing learned to forget yet."
+msgstr "Aucune compétence à oublier pour l'instant."
+
+#: scripts/world_talks.gd
+msgid "Sela's tent"
+msgstr "La tente de Sela"
+
+#: scripts/world_talks.gd
+msgid "free"
+msgstr "gratuit"
+
+#: scripts/world_things.gd
+msgid "A night here costs %d gold."
+msgstr "Une nuit ici coûte %d pièces d'or."
+
+#: scripts/world_things.gd
+msgid "A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it."
+msgstr "Un établi pour cette étagère : %d or. Il compte comme un niveau de métier en plus quand vous fabriquez chez vous. Appuyez à nouveau sur {key:interact} pour l'acheter."
+
+#: scripts/world_things.gd
+msgid "Not tonight"
+msgstr "Pas ce soir"
+
+#: scripts/world_things.gd
+msgid "Only cinders where the house stood. The board on the square can change that."
+msgstr "Rien que des cendres là où se dressait la maison. Le tableau de la place peut y remédier."
+
+#: scripts/world_things.gd
+msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
+msgstr "Le ragoût de Sela mijote sur le feu. Le Ragoût du chasseur se prépare au chaudron de Vex, derrière la porte POTIONS."
+
+#: scripts/world_things.gd
+msgid "Sleep"
+msgstr "Dormir"
+
+#: scripts/world_things.gd
+msgid "The deed costs %d gold. Press {key:interact} again to sign it."
+msgstr "Le titre de propriété coûte %d or. Appuyez à nouveau sur {key:interact} pour le signer."
 
 #: tools/i18n.py
 msgid "%dg"

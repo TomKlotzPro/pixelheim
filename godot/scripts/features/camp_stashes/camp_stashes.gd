@@ -8,7 +8,7 @@ extends MapLayer
 ## opens. It shows while its pack is down (WorldState.slain, which saves),
 ## so a pack back before the hero looked takes its stash with it; once
 ## opened (opened_chests, as any chest) it stands open for good. Shut, it is
-## a chest as the core's are (Interaction's own opening, the chest's look):
+## a chest as the core's are (Things' own opening, the chest's look):
 ## no art of its own.
 
 const DATA := "res://assets/data/camp_stashes.json"
@@ -77,7 +77,7 @@ static func _beside(map: MapData, camps: Dictionary, home: Vector2i, tent: Vecto
 
 
 ## The shut stash a cell holds on the map drawn, as a chest standing there
-## (Interaction's opening raises its find from its cell), or {}.
+## (Things' opening raises its find from its cell), or {}.
 static func shut_at(view: MapView, cell: Vector2i) -> Dictionary:
 	var cells: Dictionary = view.get_meta(META, {})
 	for spawn_id: String in cells:

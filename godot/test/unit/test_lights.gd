@@ -177,8 +177,8 @@ func test_the_e_prompt_stands_over_the_reflections() -> void:
 	var interaction: Interaction = Interaction.new()
 	interaction.world = world
 	world.add_child(interaction)
-	interaction.build_prompt()
-	var layer := interaction.prompt_label.get_parent() as CanvasLayer
+	interaction.prompt.build_prompt()
+	var layer := interaction.prompt.prompt_label.get_parent() as CanvasLayer
 	assert_not_null(layer, "not in the world's canvas")
 	assert_eq(layer.layer, LightRig.GLOW_LAYER, "the passes' layer, under the HUD's")
 	assert_true(layer.follow_viewport_enabled, "moving with the camera")

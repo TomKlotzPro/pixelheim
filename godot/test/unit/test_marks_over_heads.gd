@@ -367,33 +367,33 @@ func test_a_villagers_plate_stands_by_them_and_never_on_the_hero() -> void:
 	var size := Vector2(13, 16)
 	var at := Vector2(104, 104)
 	var figure := Rect2(at.x - Npc.FIGURE_WIDE / 2.0, at.y - 13.0, Npc.FIGURE_WIDE, 13.0 + Npc.FIGURE_FOOT)
-	var over := Rect2(Interaction.folk_spot(figure, size, false), size)
-	assert_eq(over.end.y, figure.position.y - Interaction.PROMPT_CLEAR, "over their head")
+	var over := Rect2(Prompt.folk_spot(figure, size, false), size)
+	assert_eq(over.end.y, figure.position.y - Prompt.PROMPT_CLEAR, "over their head")
 	assert_almost_eq(over.get_center().x, at.x, 0.5, "in its middle")
 	# The hero stopped on their body from above (the tallest role's head).
 	var feet: float = Player.BODY_AT.y + Player.BODY.y / 2.0
 	var hero := Rect2(at.x - Npc.FIGURE_WIDE / 2.0, at.y + Npc.body_of(-13.0).position.y - feet - 17.0, Npc.FIGURE_WIDE, 17.0 + Npc.FIGURE_FOOT)
 	assert_true(over.intersects(hero), "where the hero stands, from above")
-	var side := Rect2(Interaction.folk_spot(figure, size, true), size)
+	var side := Rect2(Prompt.folk_spot(figure, size, true), size)
 	for bob: float in [-1.0, 0.0, 1.0]:
 		var plate := Rect2(side.position + Vector2(0, bob), size)
 		assert_false(plate.intersects(hero), "bobbed %s: off the hero" % bob)
 		assert_false(plate.intersects(figure), "bobbed %s: off the villager" % bob)
-	assert_eq(side.position.x, figure.end.x + Interaction.PROMPT_CLEAR, "right beside them")
+	assert_eq(side.position.x, figure.end.x + Prompt.PROMPT_CLEAR, "right beside them")
 	assert_eq(side.position.y, figure.position.y, "head high, not under their feet")
-	assert_eq(Interaction.folk_spot(figure, size, true, hero), side.position, "and there with the hero drawn above them")
+	assert_eq(Prompt.folk_spot(figure, size, true, hero), side.position, "and there with the hero drawn above them")
 	# PIX-590: a step from the cell under the hero's, they are still drawn
 	# beside the hero, and their side is the hero: over their head then.
 	var beside := Rect2(figure.end.x + 1.0, figure.position.y - 2.0, Npc.FIGURE_WIDE, figure.size.y)
 	assert_true(side.intersects(beside), "at their side the plate covered the hero")
-	var moved := Rect2(Interaction.folk_spot(figure, size, true, beside), size)
+	var moved := Rect2(Prompt.folk_spot(figure, size, true, beside), size)
 	assert_eq(moved.position, over.position, "over their head instead")
 	for bob: float in [-1.0, 0.0, 1.0]:
 		assert_false(Rect2(moved.position + Vector2(0, bob), size).intersects(beside), "bobbed %s: off the hero" % bob)
-	assert_eq(Interaction.folk_spot(figure, size, false, hero), side.position, "and from over their head to their side, the hero drawn there")
+	assert_eq(Prompt.folk_spot(figure, size, false, hero), side.position, "and from over their head to their side, the hero drawn there")
 	# PIX-639: something standing east of them (a pedlar's handcart), the west side.
-	var west := Rect2(Interaction.folk_spot(figure, size, true, Rect2(), true), size)
-	assert_eq(west.end.x, figure.position.x - Interaction.PROMPT_CLEAR, "right beside them, to the west")
+	var west := Rect2(Prompt.folk_spot(figure, size, true, Rect2(), true), size)
+	assert_eq(west.end.x, figure.position.x - Prompt.PROMPT_CLEAR, "right beside them, to the west")
 	assert_eq(west.position.y, side.position.y, "head high")
 	# Their mark waits while the plate has its place.
 	var villager: Npc = autofree(Npc.new())

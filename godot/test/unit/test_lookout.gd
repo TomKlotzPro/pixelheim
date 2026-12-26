@@ -88,7 +88,7 @@ class FakeWorld extends "res://test/bare_world.gd":
 
 
 ## PIX-369: E and its prompt are the feature's hooks, no call in
-## world_interaction.gd: the prompt over the spyglass as tall as it's drawn,
+## world_prompt.gd: the prompt over the spyglass as tall as it's drawn,
 ## and nothing of the lookout's anywhere else.
 func test_its_prompt_and_e_are_the_features_hooks() -> void:
 	var lookout: Feature = Features.all().filter(func(feature: Feature) -> bool: return feature.folder.ends_with("/lookout"))[0]

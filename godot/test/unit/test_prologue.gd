@@ -353,13 +353,13 @@ func test_the_wells_prompt_sits_on_its_roof() -> void:
 	var well := Rect2(Vector2(34, 29) * MapView.TILE, Vector2(2, 3) * MapView.TILE)
 	var roof := Rect2(well.position, Vector2(2, 2) * MapView.TILE)
 	for at: Array in [[Vector2i(35, 31), false], [Vector2i(35, 29), true], [Vector2i(34, 30), false]]:
-		var spot := Interaction.well_spot(well, at[0], size, at[1])
+		var spot := Prompt.well_spot(well, at[0], size, at[1])
 		assert_true(roof.encloses(Rect2(spot, size).grow(1.0)), "on the roof, its bob too, facing %s" % [at[0]])
 		assert_eq(Rect2(spot, size).get_center().x, well.get_center().x, "in its middle")
 	# Without the pack the well is its one cell: the prompt as anything's.
 	var small := Rect2(Vector2(34, 31) * MapView.TILE, Vector2.ONE * MapView.TILE)
 	for below: bool in [false, true]:
-		assert_eq(Interaction.well_spot(small, Vector2i(34, 31), size, below), Interaction.prompt_spot(small, Vector2i(34, 31), size, below))
+		assert_eq(Prompt.well_spot(small, Vector2i(34, 31), size, below), Prompt.prompt_spot(small, Vector2i(34, 31), size, below))
 
 
 ## PIX-506: the hounds, rolled past, give up the chase and stand at the gate

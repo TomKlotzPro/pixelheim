@@ -5,7 +5,7 @@ extends Feature
 ## goodbye at the first calm moment once what he came for is over, a hand up
 ## with E while he sits, and the rail he leaves at Blackiron (CompanionRail).
 ## His walking and fighting are the Companion's; his joining is a talk
-## (Interaction.talk).
+## (Talks.talk).
 
 ## Calm so long (seconds), out under the sky, and he says goodbye.
 const GOODBYE_AFTER := 3

@@ -229,7 +229,7 @@ func ember_fell(_enemy: Node) -> void:
 
 
 ## The well's water (`roof` -1), or burning roof `roof` doused with it:
-## E on the water beside the hero (Interaction._water_beside, PIX-464).
+## E on the water beside the hero (Interaction.water_beside, PIX-464).
 func water(roof: int) -> void:
 	var fires: Dictionary = Bells.data()["fires"]
 	if roof < 0:
@@ -629,7 +629,7 @@ func interact(faced: Vector2i) -> bool:
 
 
 ## Whether `faced` is a lantern E lights tonight (or says is lit already):
-## what E takes first and wears its cap (Interaction.takes, PIX-692).
+## what E takes first and wears its cap (Things.takes, PIX-692).
 func lights(faced: Vector2i) -> bool:
 	return running() and world.map.id == "town" and beat() == Bells.LANTERNS and faced in Bells.lanterns()
 

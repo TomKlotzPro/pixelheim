@@ -227,7 +227,7 @@ func step_talk_to() -> void:
 	if npc.is_empty():
 		push_error("--talk-to: no villager %s (assets/data/npcs.json)" % flags.value("--talk-to"))
 		return
-	world.interaction.talk(npc)
+	world.interaction.talks.talk(npc)
 	await h.get_tree().create_timer(0.3).timeout
 	await h.keys(flags)
 

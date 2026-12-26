@@ -170,7 +170,7 @@ func run() -> void:
 		_stage(shot)
 		if shot.get("down", false):
 			await get_tree().create_timer(ASK_AFTER).timeout
-			world.interaction.ask_down(world.player_cell + Vector2i.UP)
+			world.interaction.things.ask_down(world.player_cell + Vector2i.UP)
 		await get_tree().create_timer(SETTLE_SECONDS).timeout
 		if shot.get("notice", false) and is_instance_valid(_foe):
 			_foe.notice()

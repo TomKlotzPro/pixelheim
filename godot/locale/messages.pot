@@ -26300,98 +26300,6 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: scripts/world_interaction.gd
-msgid "%d points"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "%d skills"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "1 point"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "1 skill"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "A night here costs %d gold."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Forget my skills: %s, %s, %s"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Forget my skills: none learned yet"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Forget my training: %s, %s"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Forget my training: no points spent yet"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Forgetting that costs %s. You have %s."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Forgotten: %d skill point%s to spend again."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Forgotten: %d stat point%s to spend again."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "No stat points spent to forget yet."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Not today"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Not tonight"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Nothing learned to forget yet."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Only cinders where the house stood. The board on the square can change that."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Sela's tent"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "Sleep"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "The deed costs %d gold. Press {key:interact} again to sign it."
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "free"
-msgstr ""
-
 #: scripts/world_messages.gd
 msgid "Level up"
 msgstr ""
@@ -26434,6 +26342,98 @@ msgstr ""
 
 #: scripts/world_stage.gd
 msgid "Pixelheim, a %s raised from the ashes. Tonight it celebrates %s."
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "%d points"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "%d skills"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "1 point"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "1 skill"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Forget my skills: %s, %s, %s"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Forget my skills: none learned yet"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Forget my training: %s, %s"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Forget my training: no points spent yet"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Forgetting that costs %s. You have %s."
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Forgotten: %d skill point%s to spend again."
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Forgotten: %d stat point%s to spend again."
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "No stat points spent to forget yet."
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Not today"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Nothing learned to forget yet."
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "Sela's tent"
+msgstr ""
+
+#: scripts/world_talks.gd
+msgid "free"
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "A night here costs %d gold."
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it."
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "Not tonight"
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "Only cinders where the house stood. The board on the square can change that."
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "Sleep"
+msgstr ""
+
+#: scripts/world_things.gd
+msgid "The deed costs %d gold. Press {key:interact} again to sign it."
 msgstr ""
 
 #: tools/i18n.py

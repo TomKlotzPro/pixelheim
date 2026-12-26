@@ -20,7 +20,7 @@ var owner: GameStateScript
 ## isn't told; one left on its last is (PIX-676, DialogueBox). Not saved.
 var heard_out := true
 ## The quest whose thanks are the last line of the talk in hand (PIX-571;
-## Interaction.talk sets it, DialogueBox clears it when that line was never
+## Talks.talk sets it, DialogueBox clears it when that line was never
 ## shown), so the plate at its close doesn't say them again; any other
 ## hand-in's plate has them. Not saved.
 var thanked := ""

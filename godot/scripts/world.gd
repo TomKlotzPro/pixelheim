@@ -226,7 +226,7 @@ func build() -> void:
 	neighbours.world = self
 	add_child(neighbours)
 	_build_hud()
-	interaction.build_prompt()
+	interaction.prompt.build_prompt()
 	# A world started over is built under Loading's dark (Screen.reload_world),
 	# its first map a few units a frame, and the dark lifts off it (PIX-616).
 	var cover := Loading.over(get_tree())
@@ -307,7 +307,7 @@ func _process(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("hero_at", player.global_position if player != null and player.visible else Foes.NOBODY)
 	if player == null or player.dead:
 		return
-	interaction.update_prompt()
+	interaction.prompt.update_prompt()
 	hud.update_nameplate()
 	stage.run_clocks(delta)
 	messages.update()
@@ -365,7 +365,7 @@ func _process(delta: float) -> void:
 		# The stairs down from a room ask first (PIX-256), as a boss's way out
 		# does: the hero waits beside it, like at a dungeon's gate.
 		_step_back()
-		interaction.ask_down(cell)
+		interaction.things.ask_down(cell)
 	elif map.portals.has(cell) and not neighbours.seamless(cell):
 		# A road out to a map drawn beside this one walks on into it (the
 		# hand-over at the line, Neighbours); every other way is a door.
@@ -764,7 +764,7 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		if messages != null:
 			messages.drop_question()
 		if interaction != null:
-			interaction.forget_asks()
+			interaction.things.forget_asks()
 	for node: Node in stale:
 		# Drawn again, a map keeps who walks it: its foes (not among these),
 		# and the wagon the hero is seeing home (Stage.tend_escort), which
