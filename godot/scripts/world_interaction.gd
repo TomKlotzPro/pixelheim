@@ -1088,6 +1088,9 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 		return Rect2()
 	if kind in LATER and GameState.progression.prologue != Prologue.DONE:
 		return Rect2()
+	# A boss stands before its hoard: the cap sat on the boss all through the fight.
+	if kind == &"chest" and world.hud.boss_bar.following():
+		return Rect2()
 	if kind == &"reading":
 		var reading := Letters.reading_at(map.id, cell)
 		var book: Rect2 = world.view.drawn_in(Letters.reading_rect(reading))

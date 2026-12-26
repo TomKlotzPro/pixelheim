@@ -322,6 +322,11 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 		ivec2 middle = ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL));
 		laid = i == 4 ? own : paved_at(middle);
 		whole = laid.r == look && stone.r >= LAND_CODE;
+		if (i == 4 && whole && paved_at(middle).r == 0) {
+			// Cut along its kerbs only: a street's end is left as its stones fall.
+			ivec2 across = middle.x == cell.x ? ivec2(1, 0) : ivec2(0, 1);
+			whole = paved_at(cell + across).r > 0 && paved_at(cell - across).r > 0;
+		}
 		if (i == 4 && floor_life) {  // but none cut on the line where the painted floor's ground begins
 			vec2 in_floor = (vec2(middle) + 0.5) * CELL - floor_origin;
 			whole = whole && (paved_at(middle).r > 0 || any(lessThan(in_floor, vec2(0.0))) || any(greaterThan(in_floor, floor_plan.zw)));

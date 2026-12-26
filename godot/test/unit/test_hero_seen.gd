@@ -128,9 +128,11 @@ func test_no_walkable_cell_hides_the_hero() -> void:
 		var view := _view(map_id, root)
 		var buckets := _drawn(view)
 		var lost := []
+		# An animal bars the cell it stands on (Wren's horse, on the Reach).
+		var herd: Array = view.get_meta("herd").animals.map(func(animal: Dictionary) -> Vector2i: return animal["cell"]) if view.has_meta("herd") else []
 		for cell: Vector2i in view.data.grid:
 			# A gate or a door takes the hero on before they stand in it.
-			if view.data.is_walkable(cell) and not view.data.portals.has(cell) and _hidden(buckets, figure, cell) >= LOST:
+			if view.data.is_walkable(cell) and not view.data.portals.has(cell) and not herd.has(cell) and _hidden(buckets, figure, cell) >= LOST:
 				lost.append(cell)
 		assert_eq(lost, [], "%s: the hero lost there" % map_id)
 		if map_id == "town@0":

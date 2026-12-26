@@ -928,7 +928,8 @@ func _tell_bite(toward: Vector2) -> void:
 	var back := -toward.normalized() * LEAN_BACK
 	var tell := sprite.create_tween().set_parallel()
 	_tell_tween = tell
-	tell.tween_property(sprite, "modulate", Color(1.8, 0.75, 0.6), tell_left * 0.6)
+	# A boss draws back in its own drawing: it only warms, or its colours went flat red.
+	tell.tween_property(sprite, "modulate", Color(1.4, 0.95, 0.8) if boss_like else Color(1.8, 0.75, 0.6), tell_left * 0.6)
 	tell.tween_property(sprite, "scale", rest * Vector2(1.12, 0.88), tell_left * 0.6)
 	tell.tween_property(sprite, "position", at + back, tell_left * 0.6).set_ease(Tween.EASE_OUT)
 	tell.tween_property(sprite, "skew", LEAN_SKEW * signf(back.x), tell_left * 0.6)

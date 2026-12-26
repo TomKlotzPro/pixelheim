@@ -212,9 +212,10 @@ vec2 tone_read(vec2 at) {
 	return tone_bent(px, land_broad(px), land_fine(px));
 }
 
-// The snow frays into the ground beside it (PIX-664): where the cell read and
-// one a quick noise away (SNOW_FRAY cells at most, its bends SNOW_FRAYS
-// apart) are one under snow and one not, the pixel takes the other's. Its
+// The snow frays into the ground beside it (PIX-664), as the lamps' healed
+// earth does on the Reach: where the cell read and one a quick noise away
+// (SNOW_FRAY cells at most, its bends SNOW_FRAYS apart) are one under snow
+// and one not, the pixel takes the other's. Its
 // edge comes off a cell's steps and wanders in and out of them: a step of
 // the snow's walk (PunyTerrain.snow_mask) a cell long stood as a straight
 // side, snow and ash meeting in squares under the Frostgate. Not along a
@@ -230,9 +231,16 @@ const float SNOW_FRAYS = 0.7;
 const vec3 SNOW_TINT = vec3(0.80, 0.84, 0.90);
 const vec3 STONE_TINT = vec3(0.56, 0.56, 0.58);
 const vec3 TRODDEN_TINT = vec3(0.62, 0.52, 0.4);
+const vec3 HEALED_TINT = vec3(0.50, 0.40, 0.31);
 
 bool snow_tone(vec4 tone) {
 	return tone.a > 0.9 && tinted(tone.rgb, SNOW_TINT);
+}
+
+// What lies over the land, by its tone: 1 the snow, 2 the earth the lamps have
+// healed (Lamps._frayed deals it cell by cell into the ash: squares, unfrayed).
+int laid_tone(vec4 tone) {
+	return snow_tone(tone) ? 1 : (tone.a > 0.9 && tinted(tone.rgb, HEALED_TINT) ? 2 : 0);
 }
 
 bool road_tone(vec4 tone) {
@@ -247,7 +255,7 @@ vec2 snow_frayed(vec2 read, vec2 at) {
 	vec2 fray = (vec2(value_noise(cells / SNOW_FRAYS + 23.1), value_noise(cells / SNOW_FRAYS + 5.3)) - 0.5) * 2.0 * SNOW_FRAY * CELL;
 	vec4 here = texture(tint_map, (floor(read / CELL) + 0.5) * CELL / map_pixels);
 	vec4 there = texture(tint_map, (floor((read + fray) / CELL) + 0.5) * CELL / map_pixels);
-	return snow_tone(here) != snow_tone(there) && !road_tone(here) && !road_tone(there) ? read + fray : read;
+	return laid_tone(here) != laid_tone(there) && !road_tone(here) && !road_tone(there) ? read + fray : read;
 }
 
 // Whether ash lies beside the road's art pixel `px`, two cells and a half off
@@ -278,7 +286,6 @@ vec4 region_tone(vec2 px, vec3 broad, vec4 fine, bool on_road) {
 
 // The land's inks (meadow.gdshaderinc's rows) under a tone of the mask: open
 // country, or the road through it; `dirt` where his tile is dirt off a road.
-const vec3 HEALED_TINT = vec3(0.50, 0.40, 0.31);
 
 int land_of(vec3 hue, int kind, bool on_road, bool dirt) {
 	if (kind == KIND_MIRE) {
