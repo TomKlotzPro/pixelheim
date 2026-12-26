@@ -190,16 +190,16 @@ func test_a_roll_leaves_ghosts_that_go_but_not_with_reduced_motion() -> void:
 	GameState.settings.reduce_motion = false
 	var hero: CharacterBody2D = _world.player
 	var before := _world.get_child_count()
-	hero._ghost()
+	hero.drawing.leave_ghost()
 	assert_eq(_world.get_child_count(), before + 1, "a ghost beside the hero")
 	var ghost: Sprite2D = _world.get_child(-1)
 	assert_not_null(ghost.texture, "the hero's frame")
 	assert_null(ghost.material, "no white flash on it")
-	assert_almost_eq(ghost.modulate.a, PlayerScript.GHOST_ALPHA, 0.0001)
-	await wait_seconds(PlayerScript.GHOST_S + 0.1)
+	assert_almost_eq(ghost.modulate.a, PlayerDrawing.GHOST_ALPHA, 0.0001)
+	await wait_seconds(PlayerDrawing.GHOST_S + 0.1)
 	assert_freed(ghost, "the ghost")
 	GameState.settings.reduce_motion = true
-	hero._ghost()
+	hero.drawing.leave_ghost()
 	assert_eq(_world.get_child_count(), before, "no ghost under reduced motion")
 	GameState.settings.reduce_motion = kept_motion
 
