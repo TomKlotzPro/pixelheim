@@ -45,6 +45,7 @@ const int LAND_SOIL = 11;
 const int LAND_POOL = 12;
 const int LAND_MARKS = 13;
 const int LAND_PAVED = 15;
+const int LAND_MOSS = 23;
 // Under this the drifts' noise is the darker tone, over that the lighter;
 // what the grass's height moves it by; and worn this far down, bare earth.
 const float DRIFT_DARK = 0.37;
@@ -203,6 +204,16 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	return land_marked(code, land, tone, LAND_MARKS);
 }
 
+// The floor of a wood where its crowns close, `dark` the tone between its
+// trunks (Woods.DEPTHS): needles in drifts, a fern where some light comes down.
+vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec3 dark) {
+	vec4 block = land_block(px, 32.0);
+	float pick = ground_hash(block.xy + 0.5);
+	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), 2.0 + floor(fract(pick * 13.7) * 5.0)), pick, 0);
+	bool drift = 0.62 * broad.r + 0.38 * fine.r < DRIFT_DARK + 0.06;
+	return dark * (code > 4 && code < 8 ? 1.4 : (drift ? 0.8 : 1.0));
+}
+
 // A road at an art pixel, `deep` pixels in from its edge, `way` its middle's
 // side, `field` the road's field there and its slope; `land` its inks.
 vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec2 field) {
@@ -322,6 +333,17 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	if (laid.r == GRAVEL_LOOK && 0.74 * broad.g + 0.26 * fine.g > WORN_PALE) {
 		return false;  // trodden into the dirt
 	}
+	if (laid.b == 2) {
+		// The snow has the road's weak places back, its verges first: stones
+		// come up through it in stretches, never a strip cut with a rule.
+		ivec2 stands = p + stone.gb / 8 - 16;
+		ivec2 home = ivec2(floor(vec2(stands) / CELL));
+		ivec2 side = ivec2(stands.x - home.x * int(CELL) < 8 ? -1 : 1, stands.y - home.y * int(CELL) < 8 ? -1 : 1);
+		bool verge = paved_at(home + ivec2(side.x, 0)).r == 0 || paved_at(home + ivec2(0, side.y)).r == 0;
+		if (land_broad(vec2(stands) * 1.7 + map_origin).r > (verge ? 0.42 : 0.62)) {
+			return false;
+		}
+	}
 	int row = LAND_PAVED + laid.r - 1;
 	int code = stone.r / LAND_CODE;
 	// What has blown or grown in: thickest where the land's drifts lie.
@@ -353,7 +375,7 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	}
 	ink = land_ink(row, code);
 	if (laid.b == 1 && edge && grown > 0.53) {
-		ink = land_ink(2, code == 1 ? 1 : 2);
+		ink = land_ink(LAND_MOSS, code == 1 ? 2 : 3);
 	} else if (laid.b == 2 && (edge || grown > 0.68)) {
 		ink = land_ink(LAND_SNOW, code == 1 ? 3 : 4);
 	} else if (laid.g > 0 && code == 1 && fine.g > 0.5) {
