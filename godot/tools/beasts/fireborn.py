@@ -331,25 +331,6 @@ SKIN = ['c65a42', '9d3c3e', '722b3d', '4b2039', '331a37']
 BUFF = ['f6e8c8', 'dcc39a', 'b3917a', '7f6066', '57414f']
 
 
-def scales(p, m, tones, rows, w=5, h=4):
-    """Rows of scales, a few of them, where the light turns."""
-    for x, y, n, dx in rows:
-        for i in range(n):
-            a = x + i * w + (y // h % 2) * w / 2
-            p.line([(a - w * .4, y + i * dx), (a, y + h * .5 + i * dx), (a + w * .4, y + i * dx)], tones, m)
-
-
-def spines(p, pts, n, long, tones, lean=30, seed=0):
-    path = curve(pts, False, 20)
-    for i in range(n):
-        k = int((i + .5) / n * (len(path) - 2))
-        (x, y), (u, v) = path[k], path[k + 1]
-        a = math.atan2(v - y, u - x)
-        b, l = a - math.radians(90 - lean), long * (.7 + .5 * math.sin(math.pi * (i + .5) / n)) * (.85 + .3 * rnd(i, 4, seed))
-        c, s = math.cos(a) * long * .34, math.sin(a) * long * .34
-        p.form(poly((x - c, y - s), (x + c, y + s), (x + math.cos(b) * l, y + math.sin(b) * l)), tones, cast=0, soft=False)
-
-
 def wyvern():
     """High, out of the sun, watching the ground for the only thing that gives it away."""
     p, H = Beast(140, 112), R('ivory')
@@ -431,13 +412,14 @@ def dragon():
     k = p.form(fill([(104, 99, 1), (112, 98, 1), (114, 111, 1), (106, 112, 1)]), I, cast=2)
     p.put({q for q in k if (q[0] - 1, q[1]) not in k}, I[0])
     p.put(spots(k, .6, 4, 3, 2), '90494a')
+    # the letter, under his wing
+    at = lambda *q: turn(q, 24, (117, 50))
+    m = p.part(poly(*at((-8, -6), (8, -6), (8, 7), (-8, 7))), 'f4e4c0', INK)
+    p.put(m - shift(m, -1, 0), 'c9ad8a')
+    p.line(at((-8, -6), (0, 1), (8, -6)), 'a18a84', m)
+    p.put(oval(*at((0, 0))[0], 1.9, 1.8), 'a93a40', m)
     # his wing, laid over him for a blanket
     w = wing(p, ((78, 70, 7), (99, 80, 5), (86, 42, 4.4)), [(148, 66), (143, 84), (128, 97)], (108, 88), ['c5563f', '9b3a3d', '71293c', '4b1f39', '331935'], E, 4, .16, [fill([(124, 76), (129, 78), (126, 83), (122, 80)]), poly((146, 74), (138, 77), (145, 81))], cast=4, hook=(-5, -9))
-    # the letter
-    m = p.part(poly((70, 48), (84, 43), (88, 53), (74, 58)), 'f4e4c0', INK)
-    p.put(m - shift(m, 0, -1), 'c9ad8a')
-    p.line([(71, 48), (80, 51), (84, 44)], 'b59a80', m)
-    p.put(oval(79.6, 50.6, 1.8, 1.7), 'a93a40')
     # the chest and the neck
     c = p.form(fill([(58, 68), (74, 62), (84, 74), (84, 94), (74, 107), (58, 107), (50, 92)]), E, rough=.08, cast=4, fall=.3)
     n = p.form(tube((74, 74, 16), (62, 58, 14), (46, 58, 12), (39, 72, 11)), E, rough=.08, cast=4, fall=.2)

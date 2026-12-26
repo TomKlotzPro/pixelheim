@@ -148,6 +148,25 @@ def claws(p, tones, *ways):
         p.put({(round(c[-1][0]), round(c[-1][1]))}, 'efe0bd')
 
 
+def scales(p, m, tones, rows, w=5, h=4):
+    """Rows of scales, a few of them, where the light turns."""
+    for x, y, n, dx in rows:
+        for i in range(n):
+            a = x + i * w + (y // h % 2) * w / 2
+            p.line([(a - w * .4, y + i * dx), (a, y + h * .5 + i * dx), (a + w * .4, y + i * dx)], tones, m)
+
+
+def spines(p, pts, n, long, tones, lean=30, seed=0):
+    path = curve(pts, False, 20)
+    for i in range(n):
+        k = int((i + .5) / n * (len(path) - 2))
+        (x, y), (u, v) = path[k], path[k + 1]
+        a = math.atan2(v - y, u - x)
+        b, l = a - math.radians(90 - lean), long * (.7 + .5 * math.sin(math.pi * (i + .5) / n)) * (.85 + .3 * rnd(i, 4, seed))
+        c, s = math.cos(a) * long * .34, math.sin(a) * long * .34
+        p.form(poly((x - c, y - s), (x + c, y + s), (x + math.cos(b) * l, y + math.sin(b) * l)), tones, cast=0, soft=False)
+
+
 def hang(a):
     """The pillow that hangs from a shape's edge: round where it is narrow, flat where it is wide."""
     u = np.zeros(a.shape)
@@ -290,12 +309,8 @@ class Beast(Pic):
         im = s.image()
         a = np.array(im.crop(im.getbbox())).astype(int)
         for most in (high, wide):
-            gone = []
-            while a.shape[0] > most:
-                cost = np.abs(a[1:] - a[:-1]).sum((1, 2)).astype(float)
-                for g in gone:
-                    cost[max(0, g - 5):g + 5] = np.inf
-                gone.append(int(cost[4:-4].argmin()) + 4)
-                a = np.delete(a, gone[-1], 0)
+            cost, over = np.abs(a[1:] - a[:-1]).sum((1, 2)), len(a) - most
+            if over > 0:
+                a = np.delete(a, [i + cost[i:j].argmin() for i, j in zip(*[[round(len(cost) * (k + e) / over) for k in range(over)] for e in (0, 1)])], 0)
             a = a.transpose(1, 0, 2)
         return Image.fromarray(a.astype(np.uint8), im.mode)
