@@ -17,7 +17,7 @@ Read before adding anything a hero keeps, or touching `GameState`, `SaveCodec`, 
 2. Give it its place in both `SaveCodec.to_file` and `SaveCodec.from_file`. The file has its own sections and names, so a field left out is lost without a word. Only `post` and the house's record pass whole.
 3. Give its type in `SaveCodec.SHAPE`. Without it, a file holding another type stops a load half-way instead of reading as damaged.
 4. Set it on the hero of `test_every_field_a_hero_can_have_finds_its_place_and_comes_back`. Nothing else notices a field that `to_file` forgot.
-5. When an empty default is right for every hero, you are done. When it isn't (a field renamed, moved, or with a new meaning), raise `SaveCodec.VERSION`: no migration, write the fixtures again, and say in the release note that older saves stop loading.
+5. An empty default that suits every hero needs no more. Otherwise (a field renamed, moved or given a new meaning) raise `SaveCodec.VERSION`: no migration, the fixtures written again, and a word in the release note that older saves stop loading.
 
 Read JSON with `SaveCodec.parse_json`, since Godot's own turns every integer into a float. Write it with `SaveCodec.serialize`, since Godot's own sorts the keys.
 

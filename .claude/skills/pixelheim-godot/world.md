@@ -6,8 +6,9 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 ## The tables
 
-- Maps are `assets/maps/*.json`, one row of tiles a line. Tables are `assets/data/*.json`. Both are the source, and an `about` in a table says how its rows read. After changing a table, by hand or by a script, run `python3 godot/tools/data_form.py`: a test refuses any other form.
-- **Eight of the eighteen sketches in `maps-src/` are behind their map**, the town's and Saltmere's among them. `tools/mapgen.py` with no name rewrites every map and undoes what was edited since. Edit the JSON. Run a sketch only by its id, once it matches.
+- Maps are `assets/maps/*.json`, one row of tiles a line. Tables are `assets/data/*.json`, where an `about` says how its rows read. Both are the source.
+- After changing a table, by hand or by a script, run `python3 godot/tools/data_form.py`: a test refuses any other form.
+- **Eight of the eighteen sketches in `maps-src/` are behind their map**, the town's among them. `tools/mapgen.py` with no name rewrites every map and undoes what was edited since. Edit the JSON, or run one sketch by its id once it matches.
 - One class reads each table and answers questions about it (`Bestiary.region(id)`, `Economy.shop_at(map_id)`). Ask it, or give it a new question. Never read another class's `_data()`: `test_codegraph.py` keeps such calls under a ceiling.
 - Read a new table with `SaveCodec.parse_json`, then `Text.localize`. Name it in `DATA` of `tools/i18n.py`. Put any key that holds ids or files in `Text.NOT_WORDS`, since a value with a capital or a space counts as words to translate.
 - A rule the data must keep becomes a test. `test_map_files` and `test_interactables` read every row there is, so a new map or chest is held the day it is added.
@@ -47,7 +48,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Await `go` and read its answer: false means another change of place was under way and yours was dropped.
 - Crossing a road's line moves the whole world back under the hero. Remember a spot as a node in the world, or as a cell and its map: a point kept in pixels is wrong after the line.
 - Off a door, await `world.hushed_build()` before a `CUT` or a `REDRAW`, or the web's music stutters while the map builds. A story passes `true`, so its scene is never dropped.
-- The map behind a door is drawn while the old place still lives, and the Reach's neighbours beside the hero's own map. So what draws a map adds small units to the `Slicer`, stays under its `MapView`, and never touches the world or the hero.
+- The map behind a door is drawn while the old one still lives, as are the Reach's neighbours. So what draws a map works in small units (`Slicer`), stays under its `MapView` and never touches the world or the hero.
 - A tile the open air has never drawn joins those made ahead (`test_streaming`). Made late, it redraws every layer in the hero's frame.
 
 ## What can be reached, and being shown the way
@@ -73,7 +74,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - `TrickBrain`, `EliteBrain` and `BossBrain` ride on an `Enemy` and ask it by name (`begin_cast`, `end_cast`, `vanish`, `fall_to_pile`). They write none of its fields. A new move that needs more is a new method there.
 - Hunters stand in a ring round the hero: one presses in and bites, the rest wait further out (`Packs.ring`). Ask `Foes.ring_place` which it is, never the distance, for a wall can squeeze a waiting foe close.
 - A charge, a swoop or a dart starts only from the pressing place, and only on `Foes.take_turn`. Without both, a pack strikes twice at once and nobody could read it.
-- **Every blow, mark, shot and trap asks `Fought.caught` who stands in it, and hurts them with `Fought.hurt`.** That is where a last-instant roll is judged and the companion is struck. A foe aims at its `target()`, never at the hero directly.
+- **Every blow, mark, shot and trap asks `Fought.caught` who stands in it, and hurts them with `Fought.hurt`.** There a last-instant roll is judged and the companion is struck. A foe aims at its `target()`, never at the hero directly.
 - A stun breaks a move being told. A blow doesn't, unless that is the trick's answer.
 - A leap, a rush or a burst ends where the foe's `stop()` allows: beside the hero, never on them.
 - How far each swing, skill, bite and shot reaches is `reach` in `combat.json`, asked of `Reach`.
@@ -91,7 +92,8 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 - Its row in `named` holds all of it: `lair`, `level`, its moves (`move`, `also`, `act`), `entrance`, `drop`, and what is said of it. A new kind of move goes in `EliteBrain`.
 - Its bite is off (`bites` false): every blow it has is told, and most leave it open for `spent` seconds when they miss (`test_boss_acts`).
-- At half its health it roars and adds the move of its `act`. Its room may join in through `Feature.act_began` with its dungeon's idea (`features/boss_rooms/`): told on the ground more than a second ahead, never shutting a way, and a hero who ignores it can still win.
+- At half its health it roars and adds the move of its `act`.
+- Its room may join in then with its dungeon's idea (`Feature.act_began`, `features/boss_rooms/`): told on the ground more than a second ahead, never shutting a way. A hero who ignores it can still win.
 - What stands in its room has its foot on cells the map itself blocks. All the rest lies flat, under the marks.
 - `BossEntrance` plays once, at the first meeting. A harness run shows it only with `meeting`.
 - The companion joins in only once the foe has missed the hero (`Enemy.lets_in`). Otherwise a hero who reads nothing wins from behind him.
@@ -99,7 +101,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 ## Balance: measure it
 
-- A row's `maxHp` isn't what a player meets. `Bestiary.spawn` multiplies it by `health_scale` for the level, then an elite's or a night pack's share. Great foes take `boss_health_scale` and `BOSS_ATTACK_SCALE`. Tune the feel there, and a row only against its kin.
+- A row's `maxHp` isn't what a player meets: `Bestiary.spawn` multiplies it by `health_scale` for the level, then by an elite's or a night pack's share. Great foes take `boss_health_scale` and `BOSS_ATTACK_SCALE`. Tune the feel there, not in the row.
 - Play a fight headless with `alone fight hurt kill --foe <id> --role <role> --level <n>`. The report's `fought=` gives its seconds and what it cost.
 - `--roll 0.1` is a hero who reads every blow, `--reads 0.5` one who reads half of them, `skilled` one who casts too. Without `alone`, the foe's neighbours are in the measure.
 - Measure at the foe's own level, with several `--role` and `--dice 0` to `--dice 15`. A single run once hid a foe that lost half its fights.
@@ -124,7 +126,8 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - An item is a row in `items` of `catalog.json`, an icon in `assets/puny/icons.json`, and somewhere to come from: a pool, a foe's `drops`, a chest, a shelf or a recipe.
 - What falls comes from `dropPools`, a region's `dropFloor`, `dropChance` and `gearShare`. `test_loot` refuses loot above its region's foes, `test_dressing` a chapter where a class finds nothing new to buy.
 - A chest is a row of `interactables.json`. The best pieces lie off the road and are found nowhere else (`test_worth_finding`).
-- A shop is a row in `shops` of `economy.json`. An item's number in `stock` is the stage that brings it, by relics won (`stockByRelics`). In `ageStock` it is the village's age. `test_economy` keeps a shop to its trade, and anything it sells from being sold back at a gain.
+- A shop is a row in `shops` of `economy.json`. An item's number in `stock` is the stage that brings it, by relics won (`stockByRelics`), and in `ageStock` the village's age.
+- `test_economy` keeps a shop to its trade, and whatever it sells from being sold back at a gain.
 - What grows is `gathering` in `combat.json`. `Gathering` deals each morning's patches from the day. A reed in a camp's sight is never dealt: a new hero is sent there first.
 - What a piece of gear changes in play is a quirk (`quirks` in `economy.json`), added up with the skills in `HeroRules`.
 
@@ -157,7 +160,8 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Nothing of an idea is saved: a save wakes at the top of its floor.
 - A table keyed by map id asks `Depths.root` for the dungeon a floor belongs to.
 - A great foe's fall opens a way out beside it, or the dungeon's own `shortcut` when that is near.
-- `test_depths` pins the eight story floors laid from a seed, and a great foe's room stands on one by hand. A change to `DungeonFloor` must lay them as before. A chest there has -1, -1 for its cell: the plan places it.
+- `test_depths` pins the eight story floors laid from a seed, and a great foe's room stands on one by hand. A change to `DungeonFloor` must lay them as before.
+- A chest on a floor laid from a seed has -1, -1 for its cell: the plan places it.
 - Under the Kings' Vault, `Depths.deep_id` lays new floors each day from the day and the depth. They have no end, so nothing may list them.
 
 ## The village
