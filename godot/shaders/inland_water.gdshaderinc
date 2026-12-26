@@ -348,16 +348,19 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 		tone = TONE_MIRE;
 	}
 	// Which way its bank faces, near one: how far into the water the pixel a
-	// face's height up lies. Under the bank north of the water that is less
-	// by as much (the land itself, on the face), over the south one more.
+	// face's height up lies, by the mask's own slope (the whole of
+	// bank_in_water asked again was 2 ms of a frame). Under the bank north of
+	// the water that is less by as much (the land itself, on the face), over
+	// the south one more.
 	float foot = shallows ? 0.0 : bank_face(tone);
 	float above = in_water;
+	vec2 mask_at = local_px + bend;
+	float soft = tone == TONE_MIRE ? MIRE_SOFT : 0.0;
+	float red = 0.0;
 	bool by_bank = !shallows && in_water > -1.0 && in_water < foot + BANK_SHADE;
 	if (by_bank) {
-		int up_code;
-		vec2 up_bend;
-		int up_ground;
-		above = bank_in_water(px - vec2(0.0, foot), local_px - vec2(0.0, foot), up_code, up_bend, up_ground);
+		red = water_red(mask_at, soft);
+		above += (water_red(mask_at - vec2(0.0, foot), soft) - red) * CELL;
 	}
 	float turned = by_bank ? clamp((in_water - above) / foot, -1.0, 1.0) : 0.0;
 	if (in_water < 0.0) {
@@ -417,13 +420,11 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 			}
 		} else {
 			// A bank to the side: its earth, in the sun where it looks west.
-			bool lit = texture(water_map, (local_px + vec2(6.0, 0.0)) / map_pixels).r < texture(water_map, (local_px - vec2(6.0, 0.0)) / map_pixels).r;
+			float east = water_red(mask_at + vec2(BANK_SIDE, 0.0), soft);
+			float west = water_red(mask_at - vec2(BANK_SIDE, 0.0), soft);
+			bool lit = east < west;
 			if (in_water < BANK_SIDE * 2.0) {
-				vec2 toward = vec2(lit ? BANK_SIDE : -BANK_SIDE, 0.0);
-				int side_code;
-				vec2 side_bend;
-				int side_ground;
-				float beside = bank_in_water(px + toward, local_px + toward, side_code, side_bend, side_ground);
+				float beside = in_water + (min(east, west) - red) * CELL;
 				if (beside < 0.0) {
 					float from = BANK_SIDE * in_water / max(in_water - beside, 0.01);
 					float over = floor(hash(vec2(floor(px.y / 2.0), lit ? 5.1 : 8.7)) * 2.9);

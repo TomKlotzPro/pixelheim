@@ -847,6 +847,7 @@ static func bytes() -> int:
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
 		total += kept.meadow_map.get_width() * kept.meadow_map.get_height() * 2
+		total += kept.rock_map.get_width() * kept.rock_map.get_height() * 3
 	for drawing: String in _decks:
 		for deck: Array in (_decks[drawing]["decks"] as Dictionary).values():
 			total += deck.size() * 24
