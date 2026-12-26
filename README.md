@@ -60,13 +60,21 @@ A dragon burned Pixelheim in one night, and you - the courier who came up the ro
 - **A UI made of a courier's papers**: a book's type (Alegreya) for the words, with pixel type for the logo and the keys, stained sheets in leather corners on the courier's table and notes pinned over the world, a HUD in small dark corners that leaves the view to the world (your framed bars and gold always, your numbered skills when they matter), its menu listing every screen with an icon and its key, and screens that ease in with the sound of turning paper
 - **Comfort**: rebindable keys, gamepad, options from the title in four tabs (Sound, Display, Access, Controls), music, effects and ambience volumes, reduced motion, CRT scanlines, a fog-of-war map with fast travel
 
-| The village                                | Inside                          |
+| The village at dusk                        | The inn at night                |
 | ------------------------------------------ | ------------------------------- |
 | ![The village square](docs/godot-town.png) | ![The inn](docs/godot-room.png) |
+
+| A fight in the Deepwood                | The Frostgate                          |
+| -------------------------------------- | -------------------------------------- |
+| ![A sword of light](docs/godot-fight.png) | ![Snow on the pass](docs/godot-snow.png) |
 
 | A conversation                               | The pack                               |
 | -------------------------------------------- | -------------------------------------- |
 | ![Talking to the elder](docs/godot-talk.png) | ![Inventory](docs/godot-inventory.png) |
+
+| The paladin's tree                     | The codex                            |
+| -------------------------------------- | ------------------------------------ |
+| ![The skills](docs/godot-skills.png)   | ![The bestiary](docs/godot-codex.png) |
 
 ## Run it
 
