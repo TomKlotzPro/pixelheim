@@ -472,9 +472,9 @@ def chimney(cel, x, top, foot, seed, w=14):
 # ---- where it meets the ground
 
 
-def rooted(cel, y, seed, door=None, ramp='grass', wild=.4):
-    """No wall ends on a ruled line: its last stones sit a little high or low, weeds lean on them (`wild`: how often).
-    `y`: the last row painted, the outline is under it. The `door`'s step (its facts) stays as built."""
+def rooted(cel, y, seed, door=None, ramp='grass', wild=.4, tall=5):
+    """No wall ends on a ruled line: its last stones sit a little high or low, weeds lean on them (`wild`: how often,
+    `tall`: how high). `y`: the last row painted, the outline is under it. The `door`'s step (its facts) stays as built."""
     g = rng(seed)
     x, end = np.flatnonzero(cel.a[y])[[0, -1]]
     while x <= end:
@@ -484,9 +484,9 @@ def rooted(cel, y, seed, door=None, ramp='grass', wild=.4):
         if (door and door[0] - 6 <= run[-1] and run[0] <= door[2] + 6) or not cel.a[y, run].all():
             continue
         if dice < wild:
-            tall = g.integers(2, 6)
+            up = g.integers(2, tall + 1)
             for i, k in enumerate(run):
-                h = max(1, round(tall * np.sin(np.pi * (i + .6) / len(run)) + g.integers(-1, 2)))
+                h = max(1, round(up * np.sin(np.pi * (i + .6) / len(run)) + g.integers(-1, 2)))
                 for j in range(h + 1):
                     cel.dot(k, y + 1 - j, C(ramp, 1 if j == 0 else 2 if j < h else 3 + (i < len(run) * .6)))
         elif dice < wild + .3:

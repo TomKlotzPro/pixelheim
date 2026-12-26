@@ -98,8 +98,9 @@ def begin(w, h, col):
 
 
 def end(c, p, cx, chimneys=(), **more):
-    c.outline()
-    return c, p.facts([cx - 3, p.y - 8, cx + 2, p.y], chimneys, **more)
+    d = [cx - 3, p.y - 8, cx + 2, p.y]
+    c.outline(); rooted(c, p.y, int(c.a.sum()), d, wild=.5, tall=2)
+    return c, p.facts(d, chimneys, **more)
 
 
 def far_inn():
@@ -156,7 +157,7 @@ def far_shop():
     leaf(c, cx, y, 'water', 2); c.map(p.x0 + 4, y - 8, WINDOW, PANE)
     c.rect(cx + 6, y - 6, p.x1 - 3, y - 4, C('timber', 0))
     for i, x in enumerate(range(cx + 5, p.x1, 2)):  # Odo's awning over his fruit
-        c.rect(x, y - 10, x + 1, y - 7, C('red', 3) if i % 2 else C('plaster', 5))
+        c.rect(x, y - 10, x + 1, y - 7, C('madder', 3) if i % 2 else C('plaster', 4))
     for i, x in enumerate(range(cx + 6, p.x1 - 3, 2)):
         c.rect(x, y - 4, x + 1, y - 4, (C('red', 3), C('leaf', 4), C('flame', 2))[i % 3])
     c.rect(cx + 6, y - 3, p.x1 - 3, y, C('timber', 3)); c.rect(cx + 6, y - 1, p.x1 - 3, y - 1, C('timber', 1))
@@ -179,7 +180,7 @@ def far_home_wide():
     c, p, cx, y = begin(3, 2, 1)
     walls(c, p, 'plaster'); rubble(c, p.x0 + 2, y - 12, cx - 9, y, 51, 3, 3, (3, 6)); boards(c, cx + 14, y - 12, p.x1 - 2, y, 52, 'timber', 3, 3)
     roof(c, p.x0, p.x1, p.top + 5, y - 12, 53); roof(c, cx - 12, cx + 12, p.top, y - 13, 54, hip=1)
-    a, b = stack(c, p.x0 + 5, 13, 28), stack(c, cx - 3, 6, 22, 'red')
+    a, b = stack(c, p.x0 + 5, 13, 28), stack(c, cx - 3, 6, 22, 'madder')
     leaf(c, cx, y, 'madder', 3); c.map(p.x0 + 5, y - 8, WINDOW, PANE); c.map(p.x1 - 8, y - 8, WINDOW, PANE)
     return end(c, p, cx, [a, b])
 
@@ -218,7 +219,7 @@ def far_farmhouse():
     c, p, cx, y = begin(2, 2, 1)
     walls(c, p, 'timber', 12, 81)
     straw_hat(c, p.x0 - 1, p.x1 + 1, p.top, y - 10, 82, brow=cx)
-    smoke = stack(c, p.x0 + 6, 9, 22, 'red')
+    smoke = stack(c, p.x0 + 6, 9, 22, 'madder')
     leaf(c, cx, y, 'water', 2); c.map(p.x0 + 5, y - 8, WINDOW, PANE)
     c.rect(p.x1 - 5, y - 4, p.x1, y, C('thatch', 4)); c.rect(p.x1 - 5, y - 2, p.x1, y - 2, C('thatch', 2))
     return end(c, p, cx, [smoke])
@@ -242,7 +243,7 @@ def far_home_tile():
     c, p, cx, y = begin(2, 2, 0)
     walls(c, p, 'plaster')
     roof(c, p.x0, p.x1, p.top + 1, y - 12, 101)
-    smoke = stack(c, p.x0 + 5, 8, 23, 'red')
+    smoke = stack(c, p.x0 + 5, 8, 23, 'madder')
     front(c, cx + 15, y - 19, 8, y, 102, ('plaster', 5))
     c.map(cx + 13, y - 9, WINDOW, PANE); c.rect(cx + 12, y - 4, cx + 18, y - 4, C('leaf', 4)); c.dot(cx + 14, y - 4, C('red', 4)); c.dot(cx + 17, y - 4, C('red', 4))
     leaf(c, cx, y, 'woad', 2)
@@ -271,7 +272,7 @@ def far_cottage_moss():
     for x, yy in ((18, 27), (24, 24), (31, 28), (36, 25), (28, 32), (21, 33)):
         c.dot(x, yy, C('red', 4) if x % 2 else C('plaster', 5))
     c.rect(p.x1 - 8, 12, p.x1 - 7, 24, C('stone', 2)); c.rect(p.x1 - 9, 11, p.x1 - 6, 12, C('stone', 3))
-    leaf(c, cx, y, 'tile', 3); c.map(cx + 11, y - 8, ROUND, PANE)
+    leaf(c, cx, y, 'copper', 2); c.map(cx + 11, y - 8, ROUND, PANE)
     return end(c, p, cx, [[p.x1 - 7, 11]])
 
 
