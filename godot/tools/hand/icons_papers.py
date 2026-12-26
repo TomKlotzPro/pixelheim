@@ -21,13 +21,13 @@ SMALL = {
         .55...........
         .44444t4......
         .54444t4444444
-        .55VV4t4VV4455
-        .5VtTVtVtTV555
-        ttVTVTtTVTVttt
-        555VTTTTTV5555
-        555VTVTVTV555.
-        55VTV5T5VTV55.
-        rr4V44T444V44.
+        .55TT4t4TT4455
+        .5tTTTtTTTU555
+        ttTUTTtTTUTttt
+        555UTTVTTU5555
+        5555TUVUT5555.
+        555TU5T5UT555.
+        rr5U55T555U44.
         .....rT444444.
         ...........33.''', thaw='...345', water='.VUTt', rust='....r'),
     'letter_pell': by_hand('''
@@ -48,14 +48,14 @@ SMALL = {
         ...3333.......
         ...2222333333.
         ...222222222..
-        ...222222222..
-        ...22kkkk222..
-        ..22kssssk22..
-        ..22kskksk22..
-        ..11kskksk22..
-        ..44kskksk11..
-        ..44kskksk4...
-        ..444kskk44...
+        ...2kkkkk222..
+        ..2ksssssk22..
+        ..2kskkksk22..
+        ..2ksksksk22..
+        ..1ksksksk22..
+        ..4ksksksk11..
+        ..4kkkskkk4...
+        ..44kkkkk44...
         ..444444443...
         .4444444433...
         .......3333...''', ivory='.1234', soot='k..s'),
@@ -178,19 +178,17 @@ MARKS = {
         ...52......
         ..52.......''', crown='012345'),
     'stats/endurance': by_hand('''
-        ..gggg........
-        .gbBBbg.......
-        gbbbbbbg...g..
+        .gggggg.......
+        gBBbbbbg....g.
         GggggggG...gG.
-        .GGGGGGd...43.
-        .444332....43.
-        .4443332..432.
-        .44433322.432.
-        ..4443gG24332.
-        ..44433gG332..
-        ...4433gG32...
-        ....33322G....
-        ......222.....''', umber='.1234', crown='..dGg', blue='..bB'),
+        .IIiiih....ss.
+        .IIiiih....sS.
+        .IIiiihh..hsS.
+        ..IIiihhhhhsS.
+        ..IIiihhhhsS..
+        ...Iiihhhsss..
+        ....iihhsss...
+        ......ssss....''', ivory='...iI', hide='..Ssh', crown='..dGg', blue='..bB'),
     'stats/strength': by_hand('''
         ....54.54....
         .54.43143.43.
@@ -211,15 +209,15 @@ MARKS = {
         .....oyyo.....
         .....oYYo.....
         ......wu......
-        44....Wu....33
-        4444..Wu..3333
-        v4444.Wu.3333v
-        v444444333333v
-        v4nnnn43nnnn3v
-        v444444333333v
-        v4nnnn43nnnn3v
-        vvv44443333vvv
-        ..VVVVvvVVVV..''', ivory='.n234', flame='.oyY', lilac='V.v', straw='..uwW'),
+        44....wu....33
+        4444..wu..3333
+        v4444.wu.3333v
+        v444443333333v
+        v4nnn433nnn33v
+        v444443233333v
+        vv4nnn43nnn3vv
+        .vvv443233vvv.
+        ....vvvvvv....''', ivory='.n234', flame='.oyY', gloom='...v', straw='..uwW'),
     'stats/dexterity': by_hand('''
         WW............
         WWWw.tttt.....
@@ -252,18 +250,18 @@ MARKS = {
         .....42.....''', iron='012345', woad='.dcba', crown='...Gg'),
     'stats/armor': by_hand('''
         ....322223....
-        .54.310013.32.
-        544.431134.322
-        544.445433.322
-        444.445433.321
-        333.445433.221
-        .2..445433..1.
-        ....444433....
-        ....444332....
-        ....ggggGG....
-        ...44433322...
-        ...444.3332...
-        ...333.2221...''', iron='012345', crown='..dGg'),
+        ..4431001332..
+        .544431133332.
+        54414445331322
+        44414445331321
+        33214445331221
+        ...44453332...
+        ...34453322...
+        ...ggggggGG...
+        ..4443433322..
+        ..3332222111..
+        .544343332222.
+        .322222111111.''', iron='012345', crown='..dGg'),
     'stats/attack': by_hand('''
         55............
         4555..........
@@ -338,20 +336,20 @@ MARKS = {
         ......gG......
         ......Gd......''', iron='01234w', crown='..dGg', ivory='..deE'),
     'screens/skills': by_hand('''
-        ....4443......
-        ..44443333....
-        .4444333332...
-        .4443333332.g.
-        4444333322.ggg
-        444333322.gwgG
-        .4333222.ggGGG
-        ..332t2..gGGGd
-        ....tt...tGGd.
-        ....ttt.tt....
-        .....Tttt.....
-        .....Ttt......
-        .....Ttt......
-        ....TTttu.....''', moss='01234', crown='..dGgw', umber='.utT'),
+        ....4444......
+        ...444333.....
+        ...4433332....
+        .44.33322..gg.
+        4443..t...gggG
+        43332.t..ggGGG
+        .3322.tt.gGGGd
+        ..tt..Tt..Gdd.
+        ...tt.Tt.tt...
+        ....ttTtt.....
+        .....TTt......
+        .....TTt......
+        .....TTtt.....
+        ....TTTttu....''', moss='01234', crown='..dGgw', umber='.utT'),
     'screens/codex': by_hand('''
         .abbbbbbbbbc.
         aagbbbbbbbgc.
@@ -465,30 +463,30 @@ MARKS = {
         .444rr332.
         4444333322''', crown='012345', red='..r'),
     'hoard/sceptre': by_hand('''
-        .....gG.......
-        .BBBbgG.......
-        .BWbbg........
-        .Bbbcg........
-        .bbccgG.......
-        gggggGG.......
-        GG..GGGg......
-        .....dGGg.....
-        ......dGg.....
+        gG............
+        GgbBbbg.......
+        .bBWBgb.......
+        .BWBgbb.......
+        .bBgbbc.......
+        .bgbbcc.......
+        .gbbccGg......
+        ......GGg.....
         .......dGg....
-        .......ddGgg..
-        .........dGg..
-        ..........dGgg
-        ...........dGg''', crown='.dGg', blue='.cbBW'),
+        ........dGg...
+        ........dGGgg.
+        .........ddGg.
+        ...........dGg
+        ............GG''', crown='.dGg', blue='.cbBW'),
     'hoard/plate': by_hand('''
         ....555444....
-        ..5554444433..
-        .544222222433.
-        54422333333433
-        54423333334432
-        44433333345332
-        .443344455332.
-        ..3333333322..
-        ....222222....''', crown='012345'),
+        ..5555444443..
+        .555422223333.
+        55542233333443
+        54422333333443
+        44443333334532
+        .444333445533.
+        ..4433333322..
+        ....322222....''', crown='012345'),
     'hoard/chain': by_hand('''
         ....425425....
         ..52......45..
@@ -506,18 +504,18 @@ MARKS = {
         .....2222.....''', crown='..2345', red='..r'),
     'hoard/ring': by_hand('''
         ...ggggggg...
-        ..gaaaaabbg..
-        ..gawwbbbcH..
-        ..gabbbbbcH..
-        ..gabbbbccH..
-        ..gbccccccH..
-        ..44HHHHH33..
-        .544.....33G.
-        .54.......3G.
-        .54.......3G.
-        .544.....33G.
-        ..54433333G..
-        ....33GGG....''', crown='..G345', gilt='..H.g', jelly='.cba', plaster='.....w'),
+        ..gaaabbbcg..
+        ..gawabbccg..
+        ...gabbccg...
+        ....gbccg....
+        ..44.ggg.33..
+        .54..333..32.
+        .54.......32.
+        .54.......32.
+        .54.......32.
+        .544.....332.
+        ..544333322..
+        ....33222....''', crown='..2345', jelly='.cba', plaster='.....w', gilt='...g'),
 }
 
 
@@ -557,40 +555,39 @@ def ink(c, code, *lines):
 
 
 def chancellors_letter(c):
-    """The Crown's wax and its ribbon; the flap's left corner has been tried by somebody, who thought better of it."""
+    """The Crown's wax on the Crown's ribbon; the flap's left corner has been tried by somebody, who thought better of it."""
     envelope(c, 24, 17, -8, cy=11.5)
-    wax = key(red='EDBAL')
-    c.map(8, 15, '''
-        ....BBBD
-        ...ABBD.
-        ...ABBD.
-        ..ABBD..
+    silk = key(ember='.DBA')
+    c.map(5, 16, '''
+        ....ABBD
+        ...ABBBD
+        ..ABBBD.
         ..ABBD..
         .ABBD...
         .ABBD...
         ABBD....
-        A..D....'''.split(), wax)
-    c.map(14, 15, '''
-        ABBD...
-        ABBD...
-        .ABBD..
-        .ABBD..
-        .ABBD..
-        ..ABBD.
-        ..ABBD.
-        ..A..D.'''.split(), wax)
+        A..D....'''.split(), silk)
+    c.map(15, 15, '''
+        ABBBD...
+        .ABBD...
+        .ABBBD..
+        ..ABBD..
+        ..ABBBD.
+        ...ABBD.
+        ...ABBBD
+        ....A..D'''.split(), silk)
     c.map(8, 7, '''
         ....AAA....
-        ..AALBBBB..
-        .AABBBBBBB.
-        .ABABABABD.
-        AABAAAAABDD
-        ABBAAAAABDD
-        ABBDDDDDBDD
+        ..AABBBBB..
+        .ABBBBBBBB.
+        .ALBBLBBLB.
+        ABLLBLBLLBD
+        ABLLLLLLLBD
+        ABLAAAAAABD
+        .BBBBBBBBD.
         .BBBBBBBDD.
-        .DBBBBBDD..
-        ..DDBDDD...
-        ....DD.....'''.split(), wax)
+        ..DBBBDDD..
+        ....DDD....'''.split(), key(red='.DBAL'))
     c.map(3, 7, ['wwu', '.ww', '..k'], key(ivory='ku..w'))
 
 
