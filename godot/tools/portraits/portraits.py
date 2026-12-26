@@ -24,14 +24,22 @@ def cheese(s):
     s.put(stroke([(33, 57.6), (40, 57), (48, 56.4), (57, 56.6), (63, 57.6)]), 'fff0b4', c)
     for x, y, a, b in ((37, 60.6, 2.6, 1.9), (45, 62, 1.7, 1.4), (41, 55, 1.8, .9), (60, 61.4, 2.4, 1.8)): m = oval(x, y, a, b); s.put(m, 'a8692e', c); s.put({(p, q) for p, q in m if (p - 1, q - 1) not in m}, '6f4028', c); s.put({(p, q) for p, q in move(m, 1, 1) - m if (p + 1, q) not in m}, 'f3c964', c)
 
-def bram(second=False):
-    """Somebody has to lean on things round here."""
-    s = Sitter('brown', (28, 25), 8, jaw=1.2, chin=.6); H, S = JET, s.S; T = s.T
+def bram(second=False, hurt=False):
+    """Somebody has to lean on things round here. `hurt`: the night the beam leaned on him."""
+    s = Sitter('brown', (30, 27) if hurt else (28, 25), -10 if hurt else 8, jaw=1.2, chin=.6); H, S = JET, s.S; T = s.T
     s.bust(BLUE, 1, 1); s.neck(1); s.cel([(16, 45, 1), (21, 50), (27, 55, 1), (34, 50), (38, 47, 1), (40, 50), (34, 56), (28, 62, 1), (20, 57), (13, 49)], BLUE, lines=[(2, 2, (17, 50), (23, 56), (27, 59))])
-    s.ear(); s.face(1); s.eyes('glad' if second else 'tired', '4a2f28'); s.nose(.2, .2, 0, 1.2); s.brows(H, *([((-10.4, -5), (-6.4, -7.4), (-2, -5.6)), ((1.8, -5.6), (4.4, -7.2), (7.2, -5.2))] if second else []), w=2.4)
+    s.ear(); s.face(2 if hurt else 1); s.eyes('glad' if second else 'up' if hurt else 'tired', '4a2f28'); s.nose(.2, .2, 0, 1.2); s.brows(H, *([((-10.4, -5), (-6.4, -7.4), (-2, -5.6)), ((1.8, -5.6), (4.4, -7.2), (7.2, -5.2))] if second else [((-10.6, -2.6), (-6.4, -5), (-2, -7)), ((1.8, -7), (4.4, -5.6), (7.2, -2.8))] if hurt else []), w=2.4)
     s.on(H, [(-12.4, 1.6), (-12.6, 8), (-9.4, 16), (-3, 20), (3, 19.6), (6, 15.6), (6.6, 10), (4.6, 10.6), (1, 10.6), (-3, 11.4), (-5.6, 13.4), (-8.4, 10.6), (-10, 5), (-10.8, 1.6)], lit=[[(-10, 11), (-7, 14.4), (-4, 17), (-7, 16.4)]], lines=[(3, 2, (-10, 14), (-4, 18.6), (3, 18)), (0, 1, (-11.4, 5), (-11, 9), (-9.4, 12))], cast=False, ink=S[4])
-    s.mouth('smile' if second else 'wry', .55); s.put(brush(T([(-4.4, 12.2), (.6, 10.6), (5.4, 11.8)]), 1, 2, 1), H[1], s.f); s.put(stroke(T([(-3, 11.4), (.4, 10.4)])), H[0], s.f)
+    s.mouth('smile' if second else 'down' if hurt else 'wry', .55); s.put(brush(T([(-4.4, 12.2), (.6, 10.6), (5.4, 11.8)]), 1, 2, 1), H[1], s.f); s.put(stroke(T([(-3, 11.4), (.4, 10.4)])), H[0], s.f)
     s.on(H, [(-11.8, 4, 1), (-13.8, 0), (-14.4, -7), (-10.6, -13.4), (-3, -16.4), (4, -14.8), (8.6, -9.6), (8.4, -4, 1), (6.4, -7.4), (1, -8.6), (-5, -8), (-9.4, -5.4), (-10.6, 0, 1)], [[(4, -13), (9, -8), (8, -4), (4, -8)]], [[(-10, -11), (-4, -14.4), (0, -14), (-6, -11.4), (-10.6, -7)]], [(3, 1, (-8, -7), (-4, -9.4), (1, -10)), (3, 1, (-12, -4), (-10.4, -8), (-7, -10.6))])
+    if hurt:  # soot where the smoke went by, ash in his hair, and a hand to his ribs
+        for m, k in ((fill(T([(-11.6, 4), (-7, 2.8), (-4.4, 5.4), (-6, 8.4), (-10, 9)])), .5), (fill(T([(-5, -8.4), (1, -9.4), (4, -7), (0, -5.4)])), .45), (fill(T([(3.4, 4.6), (6.4, 4), (6.4, 8), (4, 9)])), .5)):
+            for q in m & s.f: s.px[q] = mix(s.px[q], COAL[2], k) if s.px[q] in S[:4] else s.px[q]
+        s.px.update({q: DIM for q, c in s.px.items() if c == WHITE})  # smoke in his eyes
+        s.put(stroke(T([(-9.8, .8), (-8.6, 2.6), (-8.2, 4.4)])), RED[1], s.f)
+        s.lock(2.6, H, T([(-3, -12)])[0], T([(-1.4, -8.6)])[0], T([(1.6, -5.4)])[0])
+        for x, y in ((-8, -11), (-3, -14), (3, -12), (-11, -4), (6, -9), (-6, 15), (1, 17.6), (-10, 10)): s.put({s.dot(x, y)}, ASH[1])
+        s.cel(brush([(3, 58), (14, 63), (26, 61)], 8, 8, 6), BLUE, lines=[(2, 2, (8, 57), (13, 60), (14, 65))]); s.hand('fist', 26, 53, True); return s
     cheese(s); s.cel(brush([(56, 57), (50, 48), (43.6, 40)], 10, 8, 6.6), S, lit=[brush([(50, 53), (46, 47), (43, 42)], 0, 2.4, 1)], edge=(0, 2))
     s.cel([(63, 48), (55, 45.6), (48, 50, 1), (49.6, 57, 1), (63, 58, 1)], BLUE, lines=[(2, 2, (59, 48), (54, 51), (53, 56))]); s.hand('fist', 33, 33); return s
 
@@ -59,4 +67,4 @@ def pell(bird=True):
             s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'a'}, Y[0]); s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'b'}, Y[1]); s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'c'}, Y[2])
     return s
 
-CAST = {'maren': maren, 'maren-2': lambda: maren(True), 'maren-3': lambda: maren(grave=True), 'bram': bram, 'bram-2': lambda: bram(True), 'pell': pell, 'pell-alone': lambda: pell(False)}
+CAST = {'maren': maren, 'maren-2': lambda: maren(True), 'maren-3': lambda: maren(grave=True), 'bram': bram, 'bram-2': lambda: bram(True), 'bram-3': lambda: bram(hurt=True), 'pell': pell, 'pell-alone': lambda: pell(False)}

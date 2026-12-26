@@ -535,6 +535,7 @@ func talk(npc: Dictionary) -> void:
 		if GameState.progression.prologue != Prologue.DONE:
 			npc = npc.duplicate()
 			npc["lines"] = Prologue.lines_of(npc, GameState.progression.prologue)
+			npc["grave"] = npc["lines"]
 			# The beam comes off the one pinned as the line that shifts it,
 			# their first, is read (PIX-515). Left before, it stays on them
 			# and the night waits (PIX-671); left after, they are up, and the

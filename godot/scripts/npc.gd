@@ -556,8 +556,11 @@ func hold_out(side: Vector2i) -> void:
 	sprite.frame = 1
 
 
-## Turned to the hero on `side` of them, who has a word with them.
+## Turned to the hero on `side` of them, who has a word with them. Lying under
+## a beam they can't: the drawing laid on its back showed the back of a head.
 func look_to(side: Vector2i) -> void:
+	if beam != null:
+		return
 	_look_left = LOOK_SECONDS
 	_idle(Gait.dir_of(Vector2(side)))
 

@@ -941,51 +941,57 @@ BOWL = ["..s..s...", ".s..s....", "..s..s...", ".........", "wwwwwwwww", ".wwwww
 
 
 def sela():
-    """The inn's, while there is no inn: two of its burnt beams, a curtain still on its rings, its sign, its kettle on.
-    She stands at its east side and Hilda two steps behind her: nothing of it passes its own cells there, and to the west,
-    where the hero wakes, only what is over a head."""
+    """The inn's, while there is no inn: its curtains hung over two of its burnt beams, its sign, its kettle on, a bed made.
+    She stands at its east side and Hilda two steps behind her: nothing of it passes its own cells there but a rope, nor to the west,
+    where the hero wakes."""
     s = Tent()
     c = s.c
-    s.mouth(area((30, 40, 1), (57, 40, 1), (57, 75, 1), (30, 75, 1)), (46, 57), (3.5, 8, 13, 20, 29))
+    s.mouth(area((44, 29, 1), (57, 52, 1), (58, 75, 1), (30, 75, 1), (31, 52, 1)), (45, 56), (3.5, 8, 13, 20, 29))
     s.lamp()
-    bed = area((32, 67, 1), (44, 67, 1), (44.6, 74.6, 1), (31.6, 74.6, 1))
-    s.sheet(bed, 'plaster', (-.1, .1), [Fold([(39, 67), (40, 74)], (2, 2.4), .5)], base=0, steps=(.05, .4, .7, .97), seed=4)
+    bed = area((31, 67, 1), (43.6, 67, 1), (44.2, 74.6, 1), (30.6, 74.6, 1))
+    s.sheet(bed, 'plaster', (-.1, .1), [Fold([(38, 67), (39, 74)], (2, 2.4), .5)], base=0, steps=(.05, .4, .7, .97), seed=4)
     s.stripes(bed, np.isin((XX - 32) % 6, (2, 3)), 'madder'); s.warm(bed, -1)
-    pillow = area((32, 63.6, 1), (38, 63.2, 1), (38.6, 67.4, 1), (32, 67.8, 1))
+    pillow = area((33, 63.6, 1), (39, 63.2, 1), (39.6, 67.4, 1), (33, 67.8, 1))
     c.fill(pillow, 'plaster', 3); c.shade(pillow & (YY > 65), -1); s.warm(pillow)
-    for x in (30, 57):
-        s.solid(area((x - 2.4, 22, 1), (x + 2, 21, 1), (x + 2.2, 75, 1), (x - 2.2, 75, 1)), 'char', 1, 1)
-        for y in range(29, 58, 5):                             # charred in squares, as oak does
-            c.rect(x - 1, y + (x > 40), x + 1, y + (x > 40), C('char', 0))
-        c.rect(x - 2, 60, x + 1, 74, C('drift', 2)); c.rect(x - 2, 60, x - 2, 74, C('drift', 3)); c.rect(x + 1, 60, x + 1, 74, C('drift', 1))
-        s.dots(((x - 1, 59), (x, 58), (x, 59), (x - 1, 64), (x - 1, 65), (x - 1, 66)), C('char', 1))
-    beam = area((14, 22.6, 1), (15, 24, 1), (14, 25.4, 1), (15, 28.4, 1), (58.6, 25, 1), (60, 23, 1), (58.8, 21.4, 1), (60, 20, 1))
-    s.solid(beam, 'char', 1, 1)
-    for x in range(18, 58, 6):
-        c.rect(x, 23 - (x > 40), x, 26 - (x > 40), C('char', 0)); c.dot(x + 2, 24 - (x > 36), C('char', 3))
-    cloth = area((18, 28, 1), (23, 30.4), (28, 27.6, 1), (33.6, 30), (39, 27, 1), (44, 29.2), (49, 26, 1), (53, 28), (57.6, 25.4, 1), (58.4, 34), (60, 43, 1), (55, 46), (49, 44.6), (42, 47), (35, 45.4), (28, 47.6), (21, 45.6), (14, 45, 1), (16.4, 36))
-    s.sheet(cloth, 'woad', (-.10, .40), [Fold([(18, 28), (18, 36), (16.6, 45)], (1.2, 2.2, 3), .5), Fold([(28, 28), (25, 37), (20, 45)], (1.2, 3, 3.6), .55), Fold([(28, 28), (30, 38), (31, 47)], (1, 2.4, 3.6), .5),
-                                         Fold([(39, 27), (37, 37), (38, 46)], (1.2, 2.6, 3), .6), Fold([(49, 26), (46, 36), (45, 46)], (1.2, 3, 3.6), .55), Fold([(49, 26), (52, 36), (52, 45)], (1, 2.4, 3), .5), Fold([(57.6, 26), (57, 35), (58, 44)], (1.2, 2.2, 2.4), .5),
-                                         Fold([(19, 29), (23, 33), (28, 29)], (1, 2, 1), -.5), Fold([(29, 29), (34, 33), (39, 28)], (1, 2, 1), -.5), Fold([(40, 28), (44, 32), (49, 27)], (1, 2, 1), -.5), Fold([(50, 27), (53, 31), (57, 26)], (1, 2, 1), -.5)],
-            base=0, steps=(.06, .40, .74, .95), lit='pale', seed=6)
-    low = np.array([np.flatnonzero(cloth[:, x])[-1] if cloth[:, x].any() else 0 for x in range(W)])
-    c.fill(cloth & (YY == low - 2), 'plaster', c.c % 8)        # a band of white wool woven along its foot
-    s.patch(area((21, 35, 1), (27, 34, 1), (28, 40, 1), (22, 41, 1)), cloth, 'canvas', 0, ('plaster', 4))
-    for x, y in ((18, 27), (28, 26), (39, 26), (49, 25), (57, 24)):
-        s.dots(((x, y - 1), (x, y), (x, y + 1)), C('gilt', 3), C('gilt', 2), C('gilt', 1))
+    walls = np.zeros((H, W), bool)
+    for k in (-1, 1):                                          # two curtains drawn aside, each in its cord
+        at = lambda x, y, *corner: (44 + k * x, y, *corner)
+        half = area(at(1, 35, 1), at(6, 45), at(13.4, 59.4, 1), at(10.8, 74.8, 1), at(16.4, 74.8, 1), at(16, 53, 1), at(9, 43))
+        s.sheet(half, 'woad', (.24 * k, -.05), [Fold([at(4, 40), at(14.2, 59), at(12.4, 74)], (1, 1, 1.6), .8), Fold([at(15, 61), at(14.8, 74)], (.8, 1.5), .7)], base=0, steps=(.06, .42, .76, .96), wear=(.01, 5, 14), lit='pale', seed=7 + k)
+        s.dots(thread(at(13, 59.6), at(16.4, 58.6)), C('gilt', 3), C('gilt', 2))
+        s.dots(thread(at(13.6, 60.6), at(13.8, 63.4)), C('gilt', 2), C('gilt', 1))
+        walls |= half
+    s.wet(walls, [(27, 71.4), (36, 72.4), (52, 72), (61, 71)])
+    s.solid(area((43, 11, 1), (44, 12.6, 1), (45, 10.2, 1), (45, 21, 1), (43, 21, 1)), 'char', 2, 1)
+    roof = np.zeros((H, W), bool)
+    for k in (-1, 1):                                          # and two over the ridge, pulled out to the ropes
+        at = lambda x, y, *corner: (44 + k * x, y, *corner)
+        side = area(at(0, 17.6, 1), at(4.6, 27.6), at(10, 36.4), at(16.6, 43, 1), at(17.2, 48.6), at(18.6, 55, 1), at(13, 50.4), at(8, 43.8), at(4, 37), at(0, 29.4, 1))
+        s.sheet(side, 'woad', (.30 * k, .22), [Fold([at(1, 21), at(7.6, 34), at(16.4, 44)], (1, 1.9, 2.2), .55, (0, 0)), Fold([at(1, 25), at(8, 38.4), at(17, 49)], (1, 1.7, 2.2), .55, (0, 0))],
+                base=0, steps=(.06, .42, .76, .96), wear=(.01, 5, 14), lit='pale', seed=5 + k)
+        edge = thread(at(0, 30), at(4, 37.4), at(8, 44), at(13, 50.6), at(18, 54.6))
+        s.dots([(x, y - 1) for x, y in edge], C('woad', 1))    # a band of white wool woven along its foot
+        s.dots(edge, C('plaster', 4 if k < 0 else 3))
+        roof |= side
+    s.patch(area((30, 41, 1), (35, 37, 1), (38, 41.4, 1), (33, 45.6, 1)), roof, 'canvas', 0, ('plaster', 4))
+    for y in (19, 23, 27):                                     # still on their rings
+        s.dots(((43, y), (44, y), (43, y + 1), (44, y + 1)), C('gilt', 3), C('gilt', 2), C('gilt', 2), C('gilt', 1))
     c.outline()
     s.glowing((11, 18, 26, 35), 4)
+    s.pennon(46, 11, 'plaster', 9)                             # a strip of clean linen: here somebody binds wounds
+    s.rope((25.6, 54), (23, 61), (21, 69)); s.peg(20, 69, True)
+    s.rope((62.4, 54), (62.8, 61), (62.6, 68)); s.peg(63, 68)
     def sign(n):
-        n.line(34, 48, 34, 50, C('blackiron', 3)); n.line(41, 48, 41, 50, C('blackiron', 3))
-        n.rect(32, 50, 43, 60, C(T, 2)); n.rect(32, 50, 43, 50, C(T, 4)); n.rect(32, 50, 32, 60, C(T, 3)); n.rect(32, 60, 43, 60, C(T, 1)); n.rect(41, 57, 43, 60, C('char', 1)); n.dot(40, 60, C('char', 1)); n.dot(43, 56, C('char', 1))
-        n.map(33, 52, BOWL, {'w': C('plaster', 4), 's': C('plaster', 3)})
+        n.line(40, 38, 40, 40, C('blackiron', 3)); n.line(47, 38, 47, 40, C('blackiron', 3))
+        n.rect(38, 40, 49, 50, C(T, 2)); n.rect(38, 40, 49, 40, C(T, 4)); n.rect(38, 40, 38, 50, C(T, 3)); n.rect(38, 50, 49, 50, C(T, 1)); n.rect(47, 47, 49, 50, C('char', 1)); n.dot(46, 50, C('char', 1)); n.dot(49, 46, C('char', 1))
+        n.map(39, 42, BOWL, {'w': C('plaster', 4), 's': C('plaster', 3)})
     s.front(sign)
     def hearth(n):
-        n.line(52, 47, 52, 58, C('blackiron', 3))              # hung from the beam on its own chain
-        n.map(48, 58, KETTLE, {'k': C('blackiron', 2), 'a': C('blackiron', 4), 'b': C('blackiron', 3), 'c': C('blackiron', 1), 'd': C('blackiron', 4)})
-        n.map(48, 69, FIRE, BURNS)
+        n.line(50, 47, 50, 58, C('blackiron', 3))              # hung from the ridge on its own chain
+        n.map(46, 58, KETTLE, {'k': C('blackiron', 2), 'a': C('blackiron', 4), 'b': C('blackiron', 3), 'c': C('blackiron', 1), 'd': C('blackiron', 4)})
+        n.map(46, 69, FIRE, BURNS)
     s.front(hearth)
-    s.smoke, s.wide, s.flaps = (52, 57), 40, [[14, 37, 47, 10]]
+    s.smoke, s.wide, s.flaps = (50, 57), 40, [[46, 10, 10, 7], [28, 60, 7, 14]]
     return s
 
 
