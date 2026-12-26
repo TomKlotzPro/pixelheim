@@ -153,21 +153,77 @@ def sparks(cel, x, y, k, thrown, codes, falls=0):
               max(long * (1 - k * .7), 1.5), 1.6, codes)
 
 
+def lick(cel, x0, x1, ground, high, wide, codes):
+    """A tongue that runs along the ground from `x0`, flat under it, and lifts its point at `x1`."""
+    left = x1 < x0
+    def path(u, out=0):
+        v = u if left else 1 - u
+        return x0 + (x1 - x0) * v, ground - high * v ** 2.2 - out
+    return stroke(cel, path, 0, 1, wide, codes, .3 if left else .7, cool=0)
+
+
+def spilt(cel, age, lasts, tongues, ground, codes):
+    """What is spilt along the ground: (from, to, how high, how wide, how late), running out, thinning, cooling."""
+    for x0, x1, high, wide, late in tongues:
+        if 0 <= age - late < lasts:
+            k = (age - late) / lasts
+            root, tip = x0 + (x1 - x0) * .8 * k, x0 + (x1 - x0) * min(1, .7 + .3 * (age - late))
+            lick(cel, root, tip, ground, high * (1 - k * .6), max(wide * (1 - k), 1), codes[min(int(k * len(codes)), len(codes) - 2):])
+
+
 # ---- a landed blow ----
 LIGHT = tones('flame4 flame3 gold3 gold2')
 
 
 def impact(cel, t, i):
-    """The point struck, white hot, and what flies from it the way the blow went (to the upper right): one long streak, three short."""
-    x, y = 8, 15
-    for angle, r0, r1, w in ((-30, (0, 3, 11), (11, 16.6, 17.4), (4.6, 3.8, 1.8)), (-66, (0, 3, 8.6), (6.6, 9.4, 10.6), (3.8, 2.8, 1.2)),
-                             (6, (0, 3.6, 9), (5.6, 8.6, 10.8), (3.6, 2.8, 1.2)), (156, (0, 3, 0), (5, 6.4, 0), (3.4, 2.2, 0))):
-        if r1[i]:
-            ray(cel, x, y, angle, r0[i], r1[i], w[i], at(i, LIGHT[:3], LIGHT, LIGHT[1:]), peak=.34)
-    if i == 0:
-        stroke(cel, line(x - 2, y - 4, x + 2.4, y + 4, 1), 0, 1, 7.4, LIGHT[:3], peak=.5, both=True, cool=0, bands=(.7, .9))
-    elif i == 1:
-        stroke(cel, line(x - 1, y - 2, x + 1.4, y + 2.4, 1), 0, 1, 3, LIGHT[:2], peak=.5, both=True, cool=0)
+    """The point struck, white hot, and what flies from it the way the blow went (to the right, a little up): one long needle,
+    three short. Every landed blow of the game plays it, so its pixels are placed by hand."""
+    cel.map(0, (6, 3, 2)[i], (('...................cc...',
+                               '.................cbb....',
+                               '...............cbab.....',
+                               '......cc.....cbaab......',
+                               '.....cbbc..cbaaab.......',
+                               '....cbaabbbaaaab........',
+                               '...cbaaaaaaaaab.........',
+                               '...baaaaaaaaab..........',
+                               '...baaaaaaaabbbbcc......',
+                               '...cbaaaaaabbcc.........',
+                               '....baaaaaab............',
+                               '....cbaaabbbc...........',
+                               '.....cbbcc.cbc..........'),
+                              ('......................bb',
+                               '.........c..........bab.',
+                               '........cb........baab..',
+                               '........bc......baaab...',
+                               '........c.....cbaaab....',
+                               '..............baab......',
+                               '......cc......bb........',
+                               '....cbbbc...............',
+                               '....baaab...............',
+                               '...cbaaabc....cbaabbcc..',
+                               '...cbaaab......cccc.....',
+                               '....baabc...............',
+                               '....cbbc...c............',
+                               '.....cc....cbc..........',
+                               '............cbbc........',
+                               '..............cc........'),
+                              ('......................cc',
+                               '....................cbc.',
+                               '...................cbc..',
+                               '.........d........cc....',
+                               '........dc..............',
+                               '........................',
+                               '........................',
+                               '........................',
+                               '........................',
+                               '...................cccd.',
+                               '........................',
+                               '........................',
+                               '........................',
+                               '........................',
+                               '..............cc........',
+                               '...............dc.......',
+                               '................d.......'))[i], dict(zip('abcd', LIGHT)))
 
 
 # ---- blades ----
@@ -207,8 +263,8 @@ def cleave(cel, t, i):
 
 
 def crude_slash(cel, t, i):
-    """An axe's: short, thick, chipped all along its back. It bites the ground, which spits sparks and three low licks of fire."""
-    path = arc(6, 16, 21, 24, -56, 64)
+    """An axe's: short, thick, chipped all along its back. It bites the ground, which spits fire and sparks the way it fell."""
+    path = arc(10, 16, 21, 24, -56, 64)
     chipped = ((.3, .06, .7), (.52, .09, .5), (.72, .05, .7))
     if i < 3:
         tail, head, wide = at(i, (.08, 1, 9), (0, 1, 12), (.22, 1, 9))
@@ -218,20 +274,15 @@ def crude_slash(cel, t, i):
         for where, half, w in ((.2, .08, 5), (.41, .1, 8), (.62, .09, 9), (.86, .1, 9)):
             stroke(cel, path, where - half * (1 - k) + .05 * k, where + half * (1 - k) + .05 * k, w * (1 - k),
                    at(i - 3, RAW[1:], RAW[2:], RAW[2:], RAW[3:]), out=2 * k, blunt=.5)
-    if i:
-        k = (i - 1) / 7
-        for x0, x1, high, w, bow, late in ((14, 1, 6, 5.4, -3, 0), (19, 28, 11, 5, 3, 0), (23, 38, 3, 4, 2, 1)):  # they run out along the ground
-            age = i - 1 - late
-            if age >= 0 and age < 6:
-                go, left = (x1 - x0) * .16 * age, 1 - age / 6
-                stroke(cel, line(x0 + go, 43, x1 + go * .3, 43 - high * left, bow * left), .1 * age, 1, w * left ** .7,
-                       at(age, RAW, RAW, RAW[1:], RAW[2:], RAW[2:], RAW[3:]), peak=.3, both=True, cool=0)
-        sparks(cel, 17, 40, k, ((-172, 13, 5), (-150, 17, 4), (-38, 19, 5), (-62, 15, 3.5), (-14, 20, 4)), at(i - 1, RAW, RAW, RAW[1:], RAW[1:], RAW[2:], RAW[2:]), falls=9)
+    spilt(cel, i - 1, 6, ((21, 1, 7, 6, 0), (22, 33, 2.4, 3.6, 1)), 43, RAW)
+    spilt(cel, i - 1, 3, ((18, 9, 13, 4, 0),), 43, RAW[:4])
+    if i > 1:
+        sparks(cel, 18, 38, (i - 1) / 7, ((-164, 18, 5), (-138, 20, 4), (-112, 15, 4), (-30, 15, 4)), at(i - 2, RAW[:3], RAW[1:3], RAW[1:3], RAW[2:]), falls=8)
 
 
 def quad_slash(cel, t, i):
     """Four cuts one after the other, each where the last was not; the fourth, the heaviest, lies flat."""
-    for j, (ends, bow, w) in enumerate((((21, 1, 2, 20), 2, 4.8), ((5, 8, 25, 30), 2, 5), ((30, 3, 14, 27), 2.4, 5), ((31, 21, 0, 13), -2.4, 6.4))):
+    for j, (ends, bow, w) in enumerate((((22, 1, 2, 19), 2.6, 5.4), ((4, 7, 25, 30), 2.8, 5.8), ((30, 3, 13, 28), 3, 5.8), ((31, 22, 0, 13), -3, 7.6))):
         age, path = i - j * 2, line(*ends, bow)
         if 0 <= age < 4:
             tail, head, wide = at(age, (0, .9, .7), (0, 1, 1), (.14, 1, .66), (.34, 1, .4))
@@ -246,25 +297,15 @@ DUST = tones('sand4 sand2 sand1')
 
 
 def punch(cel, t, i):
-    """The knock itself: four knuckles' print, and the shock that goes on through the body, up and to the right. Dust stays behind."""
-    x, y, way = 12.5, 18.5, -36
-    a = np.radians(way)
-    if i < 4:
-        for grown, tone in ((1.5, 2), (0, 0)):
-            for j, r in enumerate((3, 3.7, 3.6, 2.7)):
-                v = (j - 1.5) * 4.4
-                r = r * at(i, 1, 1, .74, .4) + grown * at(i, 1, 1, .6, 0)
-                disc(cel, x - np.sin(a) * v, y + np.cos(a) * v, r, r, at(i, KNOCK, KNOCK, KNOCK[1:], KNOCK[2:])[tone if i < 3 else 1])
-    for late, wide, half, long in ((0, 5, 62, 5), (1, 3.4, 44, 4)):  # two bows of air, the first the widest
-        age = i - late
-        if 0 < age <= long:
-            far = 5 + 11 * (1 - (1 - age / long) ** 1.6) - 3 * late
-            ring(cel, x, y, far, far, wide * (1 - (age - 1) / long), KNOCK[at(age - 1, 0, 0, 1, 2, 3):], way - half + 6 * age, way + half - 9 * age)
-    if i > 1:
-        k = (i - 2) / 5
-        for angle, far, r in ((-172, 7, 3.2), (132, 8, 2.6), (96, 9, 3)):
-            b = np.radians(angle)
-            puff(cel, x + np.cos(b) * (3 + far * k ** .6), y + np.sin(b) * (3 + far * k ** .6) - 2 * k, r * (1 - k * .62), DUST)
+    """The knock itself, no fist: a heavy bow of squeezed air that goes on through the body to the right, a second in its wake,
+    and a small one thrown back."""
+    x, y, way = 9, 17, -18
+    for late, turned, bows in ((0, 0, ((9.6, 84, 9.8), (14, 64, 8), (18, 50, 5.4), (20.8, 40, 3), (22, 30, 1.4), (22.6, 12, 1))),
+                               (1, 13, ((7.6, 62, 5), (11.6, 48, 4), (14.6, 36, 2.4), (16.4, 26, 1.2), (17, 10, 1))),
+                               (1, 188, ((5, 50, 3), (7.4, 38, 2.2), (9, 24, 1.2)))):
+        if 0 <= i - late < len(bows):
+            far, half, wide = bows[i - late]
+            ring(cel, x, y, far, far, wide, KNOCK[at(i, 0, 0, 0, 1, 2):], way + turned - half, way + turned + half, peak=.44, blunt=.6)
 
 
 # ---- the back alley ----
@@ -307,8 +348,8 @@ def poison_slash(cel, t, i):
             fall = round(.5 * age ** 1.9)
             if age < 4:
                 cel.line(x, y + 1, x, y + fall, VENOM[2])
-            if age < 6:
-                cel.map(x - 1, y + fall, DROP if big_one and age < 5 else DRIP, key)
+            if age < 5.5:
+                cel.map(x - 1, min(y + fall, 27), DROP if big_one and age < 5 else DRIP, key)
     flip(cel)
 
 
@@ -367,33 +408,32 @@ def sword(cel, x, lit):
 
 
 def divine_sword(cel, t, i):
-    """A great sword of light, planted in the foe: it stands an instant, then goes up in splinters."""
-    x = 24
+    """A great sword of light, planted in the foe: it stands an instant, a gleam runs down it, it flares and goes up in splinters."""
+    x, a, b, c = 24, *DAWN[:3]
     if i < 8:
-        sword(cel, x, at(i, [DAWN[0], DAWN[0], DAWN[0], DAWN[1], DAWN[1]], [DAWN[0], DAWN[0], DAWN[1], DAWN[2], DAWN[2]], DAWN))
-    if i < 6:
-        for x0, x1, high, w, bow, late in ((21, 3, 4, 5, -3, 0), (27, 38, 9, 4.6, 3, 0), (29, 46, 2, 3.6, 2, 1)):  # the light runs along the ground
-            age = i - late
-            if 0 <= age < 5:
-                go, left = (x1 - x0) * .14 * age, 1 - age / 5
-                stroke(cel, line(x0 + go, 45, x1 + go * .2, 45 - high * left, bow * left), .1 * age, 1, w * left ** .7, DAWN[at(age, 0, 0, 1, 2, 3):], peak=.3, both=True, cool=0)
-    if i >= 8:
+        sword(cel, x, at(i, [a] * 5, [a, a, a, b, b], DAWN, DAWN, DAWN, DAWN, DAWN, [a, a, a, b, c]))
+        if 2 < i < 7:
+            for dx in range(-2, 3):
+                for dy in range(4 if abs(dx) < 2 else 3):
+                    if cel.c[14 + 9 * (i - 3) + dy - dx, x + dx] >= 0:
+                        cel.dot(x + dx, 14 + 9 * (i - 3) + dy - dx, a)
+    spilt(cel, i, 6, ((22, 2, 5, 5.4, 0), (27, 37, 10, 4, 0), (28, 46, 2, 3.6, 1)), 45, DAWN)
+    if i > 7:
         k = (i - 7) / 4
-        for px, y0, y1 in ((21, 14, 26), (24, 10, 22), (27, 16, 30), (22, 28, 38), (26, 32, 42), (18, 10, 13), (30, 10, 13)):
-            mid = (y0 + y1) / 2 - 8 * k
-            half = (y1 - y0) / 2 * (1 - k * .7)
-            stroke(cel, line(px, mid + half, px, mid - half), 0, 1, 2.4 * (1 - k * .5), DAWN[at(i - 8, 1, 1, 2, 3):], both=True)
+        for px, y0, y1, w, rise in ((24, 13, 28, 6, 5), (22, 27, 39, 4.6, 9), (26, 35, 46, 4, 6), (17, 5, 14, 2, 9), (31, 8, 15, 2, 5)):
+            mid, half = (y0 + y1) / 2 - rise * k, (y1 - y0) / 2 * (1 - k * .55)
+            stroke(cel, line(px, mid + half, px, mid - half), 0, 1, w * (1 - k * .8), DAWN[at(i - 8, 0, 1, 2, 3):], both=True, cool=0)
 
 
 SPELLS = {
-    'impact': {'frames': reel(3, 24, 24, impact), 'fps': 16, 'glow': False, 'at': [9, 14]},
+    'impact': {'frames': reel(3, 24, 24, impact), 'fps': 16, 'glow': False, 'at': [8, 14]},
     'slash': {'frames': reel(8, 32, 32, slash), 'fps': 18, 'glow': False, 'at': [17, 17]},
     'cleave': {'frames': reel(8, 48, 32, cleave), 'fps': 18, 'glow': False, 'at': [24, 19]},
-    'crude_slash': {'frames': reel(9, 40, 48, crude_slash), 'fps': 16, 'glow': False, 'at': [18, 28]},
+    'crude_slash': {'frames': reel(9, 40, 48, crude_slash), 'fps': 16, 'glow': False, 'at': [21, 29]},
     'quad_slash': {'frames': reel(13, 32, 32, quad_slash), 'fps': 20, 'glow': False},
-    'punch': {'frames': reel(8, 32, 32, punch), 'fps': 18, 'glow': False, 'at': [14, 17]},
+    'punch': {'frames': reel(6, 32, 32, punch), 'fps': 18, 'glow': False, 'at': [14, 16]},
     'backstab': {'frames': reel(7, 32, 32, backstab), 'fps': 18, 'glow': False},
-    'poison_slash': {'frames': reel(10, 32, 32, poison_slash), 'fps': 16, 'glow': False},
+    'poison_slash': {'frames': reel(9, 32, 32, poison_slash), 'fps': 16, 'glow': False},
     'claw': {'frames': reel(7, 32, 32, claw), 'fps': 18, 'glow': False},
     'dark_claws': {'frames': reel(9, 32, 32, dark_claws), 'fps': 14, 'glow': False},
     'divine_sword': {'frames': reel(12, 48, 48, divine_sword), 'fps': 16, 'glow': False, 'at': [24, 32]},
