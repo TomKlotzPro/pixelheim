@@ -16,9 +16,9 @@ def string(c, x, y, ramp='canvas', tone=3):
     c.line(x, y, y, x, C(ramp, tone))
 
 
-def wound(c, m, s0, s1, *tones):
-    """A strap round what `m` holds, from `s0` to `s1` steps away from the middle of a bow (on both sides, or on one: below 0)."""
-    slant(c, lambda s, d: tones[(d - s0) // 2 % len(tones)] if s0 <= d <= s1 and m[1 + (s - d) // 2, 1 + (s + d) // 2] else None)
+def wound(c, m, d0, d1, *tones):
+    """A strap round the wood `m`, from `d0` to `d1` across the diagonal: 0 is the middle of the bow, below it the lower limb."""
+    slant(c, lambda s, d: tones[(d - d0) // 2 % len(tones)] if d0 <= d <= d1 and m[1 + (s - d) // 2, 1 + (s + d) // 2] else None)
 
 
 SMALL = {
@@ -71,9 +71,9 @@ SMALL = {
         '.......ff.....',
         '.ff...fe......',
         '.fee..dccccb..',
-        '..edccccbb..s.',
-        '...ccbba...s..',
-        '..ccba....s...',
+        '..edMmccbb..s.',
+        '...MMmba...s..',
+        '..cMma....s...',
         '..cba....s....',
         '.dcb....s.....',
         'fecb...s......',
@@ -81,7 +81,7 @@ SMALL = {
         '..cb.s........',
         '..bbs.........',
         '...s..........',
-        '..............'], abc=('chestnut', 1), de=('leaf', 3), f=('leaf', 5), s=('canvas', 3)),
+        '..............'], abc=('chestnut', 1), de=('leaf', 3), f=('leaf', 5), mM=('moss', 2), s=('canvas', 3)),
     'thornwood_bow': small([
         '....h...h.....',
         '.h..hm..hmhhh.',
@@ -263,20 +263,20 @@ SMALL = {
         '..........jjkK',
         '...........jj.'], bc=('slate', 1), iw=('ice', 3), y=('flame', 3), gG=('gilt', 2), jkK=('woad', 0)),
     'tams_ladle': small([
-        '...hllh.......',
-        '..laaaah......',
-        '.laaabbmh.....',
-        '.laabbbmh.....',
-        '.habbbcmk.....',
-        '.lmbbcmmk.....',
-        'lh.mmmkkhh....',
-        '.....kk.mhh...',
+        '...lLLl.......',
+        '..Laaaal......',
+        '.Laaabbml.....',
+        '.Laabbbml.....',
+        '.labbbcmh.....',
+        '.lmbbcmmh.....',
+        'Ll.mmmhhhh....',
+        '.....hh.mhh...',
         '.........wWW..',
         '.........vwWW.',
         '..........vwWW',
         '...........vwh',
         '............mh',
-        '...........hh.'], akmhl=('blackiron', 0), bc=('blackiron', 2), vwW=('canvas', 2)),
+        '...........hh.'], abcmh=('blackiron', 0), lL=('iron', 2), vwW=('canvas', 2)),
     'lighthouse_lens': small([
         '...GGGGccbg...',
         '..GiwwiGGccbg.',
@@ -441,9 +441,9 @@ def windrunner_bow(c):
         c.fill(horn, 'ivory', 2)
         c.fill(horn & ~move(m, 1, 1), 'ivory', 3)
     m = limb(half, 2, .8) | limb(flip(half), 2, .8)
-    wound(c, m, -5, 5, C('cocoa', 2), C('cocoa', 3))
+    wound(c, m, -5, 5, C('umber', 1), C('umber', 2))
     for d in (-16, 16):
-        wound(c, m, d, d, C('oxblood', 3))
+        wound(c, m, d, d, C('umber', 2))
     lay(c, Cel.map, 1, 1, """
         .ll.....
         ..lbl...
@@ -570,6 +570,7 @@ def quitters_staff(c):
 
 
 def moon_wand(c):
+    """The stone sits in the moon's lap."""
     haft(c, 17, 'woad', 2, 2)
     moon = disc(10.2, 10.2, 9.2) & ~disc(6.6, 6.6, 7.6)
     form(c, moon, 'silver', 3)
@@ -580,6 +581,7 @@ def moon_wand(c):
 
 
 def emberwood_staff(c):
+    """The shards are still hot at the tip; the wood that holds them is still growing."""
     haft(c, 15, 'timber', 3, 1.9)
     for foot, point, wide in (((17, 14), (16.4, 1), 2.7), ((14, 17), (1, 16.4), 2.7), ((17, 17), (3, 3), 3.7)):
         n = Cel(28, 28)
@@ -688,8 +690,8 @@ def keepsake_pail(c):
     seam = np.any([np.abs(xx - 13.5 - s * half) < .5 for s in (-.72, -.3, .16, .56, .84)], axis=0)
     c.fill(body, 'oak', np.select([u < -.5, u < .24, u < .7], [5, 4, 3], 2) - seam)
     for y in (13, 20):
-        for k, t in ((0, 1), (1, 0)):
-            c.fill(body & (yy == y + dip + k), 'iron', np.select([u < -.4, u < .2, u < .7], [4, 3, 2], 1) - (1 - t))
+        for k in (0, 1):
+            c.fill(body & (yy == y + dip + k), 'iron', np.select([u < -.4, u < .2, u < .7], [4, 3, 2], 1) - k)
     c.fill(ellipse(28, 28, 13.5, 10, 10.6, 3.1), 'oak', np.where(u < .1, 5, 4))
     c.fill(ellipse(28, 28, 13.5, 10, 8.7, 2.1), 'plaster', np.where(yy < 9, 2, np.where(u > .35, 4, 5)))
     c.map(7, 12, ['ww', 'ww', 'wv', 'wv', '.w'], key(plaster='...v.w'))
@@ -731,4 +733,4 @@ def canary(c):
     c.map(7, 15, ['33..', '.33.', '....', '33..', '.33.'], key(gold='...3'))
 
 
-LARGE = {n: lambda c, draw=globals()[n]: (draw(c), bare(c)) for n in SMALL if n in globals()}
+LARGE = {n: lambda c, draw=globals()[n]: (draw(c), bare(c)) for n in SMALL}  # each its own function, by its name
