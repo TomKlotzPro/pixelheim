@@ -178,9 +178,8 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 		assert_eq(stands.get_shader_parameter("relief_tiles"), false, "as sprites")
 	assert_eq(view.canopy.get_shader_parameter("relief_form"), Relief.DOMED, "the forest's crowns domed")
 	assert_true(view.canopy.get_shader_parameter("relief_tiles") in [null, true], "as tiles")
-	# Cloth hangs flat wherever a place hangs it, at any age: the bunting, and a
-	# line's washing in its own shader (PIX-521).
-	assert_string_contains(FileAccess.get_file_as_string("res://scripts/map_layers/settlements_layer.gd"), "day.use_parent_material = true")
+	# Cloth hangs flat wherever a place hangs it, at any age: a garland's and a
+	# line's washing, in the wind's own shader (PIX-521).
 	assert_string_contains(FileAccess.get_file_as_string("res://shaders/sway.gdshaderinc"), "NORMAL_MAP = RELIEF_FLAT;")
 	KeptGround.forget()
 

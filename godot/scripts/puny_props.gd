@@ -15,11 +15,9 @@ class_name PunyProps
 ## The roofed well: two cells wide, blocked as high as its roof hides them.
 const WELL_CELLS: Array[Vector2i] = [Vector2i(0, -2), Vector2i(1, -2), Vector2i(0, -1), Vector2i(1, -1), Vector2i(0, 0), Vector2i(1, 0)]
 ## What the stalls of a map's counters sell, in turn.
-const STALLS := ["stall_greens", "stall_fish", "stall_bread", "stall_cloth"]
+const STALLS := ["stall_fish", "stall_greens", "stall_bread", "stall_cloth"]
 ## A bed's flowers, a kind a cell (GroundDetail.GROWS).
 const FLOWERS := ["flowers_red", "flowers_lilac", "flowers_yellow", "flowers_white"]
-## Wild herbs in the grass: Shade's tile.
-const HERB := 1689
 
 ## Feet, in pixels from the cell's top-left.
 const LAMP_FOOT := Rect2(4, 7, 8, 9)
@@ -42,7 +40,7 @@ const SMALL_WELL_FOOT := Rect2(1, 3, 14, 13)
 ## picture threw the whole well's block of shadow over the green).
 const WELL_FOOT := Rect2(2, 0, 28, 16)
 const WELL_ROOF := Rect2(2, -32, 28, 32)
-const BASIN_FOOT := Rect2(-15, -9, 46, 39)
+const BASIN_FOOT := Rect2(-15, -9, 46, 41)
 const STALL_FOOT := Rect2(0, 2, 32, 14)
 const CHEST_FOOT := Rect2(1, 3, 14, 13)
 

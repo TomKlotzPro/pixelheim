@@ -179,8 +179,9 @@ var day_glows: Array[Node2D] = []
 ## through its windows (their lights).
 var panes: Array[Node2D] = []
 ## The lit windows off the town's glass (PIX-535: a waystation hut's, a
-## stilt hut's and its halo, a tent's cloth), lit with `panes` one by one in the evening,
-## each by the `cell` it says (it stands on its hut's root, not on the map).
+## stilt hut's and its halo, a tent's cloth) and the small flames outdoors
+## (PropsLayer.burn), lit with `panes` one by one in the evening, each by the
+## `cell` it says (it stands on its own root, not on the map).
 var hut_glows: Array[Node2D] = []
 var flames: Array[Node2D] = []
 var beams: Array[PointLight2D] = []
@@ -449,7 +450,7 @@ func _plan_hamlet() -> void:
 	# Pixelheim's yards and square by its age (PIX-382), laid as a
 	# settlement's dressing is, with the townsfolk's wishes built (PIX-642).
 	var day := Gathering.day_of(GameState.world.steps)
-	var yards := Yards.plan(data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day)) if data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day), GameState.holdings.festival_on()) if data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))
@@ -842,7 +843,7 @@ func show_finds() -> void:
 		if chest["look"] != "chest":
 			# A pouch on the road, herbs in the grass: picked up, the size
 			# of what lies about (PIX-286).
-			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.pickup(PunyProps.texture(PunyProps.HERB), cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "pouch"), cell, 1.0))
+			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.find("forest_herb", cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "pouch"), cell, 1.0))
 			actors.add_child(lying)
 			chest_sprites[chest["id"]] = lying
 			continue
@@ -1197,6 +1198,7 @@ func lamps_out() -> void:
 			if is_instance_valid(glow.get_meta("light")):
 				(glow.get_meta("light") as Node).free()
 			glow.remove_meta("light")
+	_hold_dark(true)
 
 
 ## The street lamps as a story's scene has them (Cutscene's "lamps"): the
@@ -1212,6 +1214,17 @@ func light_lamps(lit: int, from := Vector2i.ZERO) -> void:
 		near[i]["out"] = i >= lit
 		near[i]["flame"].visible = i < lit
 		_show(near[i]["glow"], i < lit)
+	_hold_dark(lit < near.size())
+
+
+## The garlands' lanterns and the candles out with the street lamps, or free
+## to burn again at set_night's next second. A tent stays lit: on the Night of
+## Bells Iva's shows the hero where to be healed.
+func _hold_dark(dark: bool) -> void:
+	for glow in hut_glows:
+		if is_instance_valid(glow) and glow.has_meta("candle"):
+			glow.set_meta("dark", dark)
+			glow.visible = glow.visible and not dark
 
 
 ## The fire on ruin `ruin`, if it still burns, put out (CampsLayer).
@@ -1345,14 +1358,11 @@ func _add_solid_decor(choice: String, cell: Vector2i) -> void:
 
 ## A find a quest sends the hero to (PIX-604: Odile's letter, Ola's comb
 ## and Pike's jar each lay as the road's small brown pouch, among the stumps
-## and pebbles): the thing itself, its icon at full size, under the burnt
+## and pebbles): the thing itself (PatchesLayer.find), under the burnt
 ## steads' glint (AshRuins, PIX-457: lit day and night), and a jarred wisp
 ## (its `mark`) in the fen's wisps' halo and light.
 func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
-	var item := String(chest["loot"]["itemId"])
-	# A letter is our own hand's, seen on the grass; the pack's icon stays its.
-	var art := WorldArt.texture("things", "letter") if ItemIcons.source(item) == "drawn@letter" else ItemIcons.texture(item)
-	var lying := PatchesLayer.pickup(art, cell, 1.0)
+	var lying := PatchesLayer.find(chest["loot"]["itemId"], cell)
 	var glint := AnimatedSprite2D.new()
 	glint.sprite_frames = AshRuins.glint_frames()
 	glint.centered = false

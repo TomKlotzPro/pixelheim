@@ -2242,8 +2242,8 @@
       {
         "who": "settler_iva",
         "job": "heal",
-        "at": [31, 25],
-        "tent": [29, 24],
+        "at": [32, 27],
+        "tent": [29, 28],
         "every": 12,
         "said": "Iva's hands glow warm at her tent. Whole again.",
         "lines": [

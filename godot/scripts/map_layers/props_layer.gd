@@ -47,7 +47,7 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 		if kind == "fountain":
 			_light_fountain(view, root, still, prop["cell"])
 		elif WorldArt.about("things", art).has("flame"):
-			_burn(view, root, still, art)
+			burn(view, root, still, art)
 		# A run of fence's posts would lay a dark band, so it casts none.
 		if kind != "fence":
 			ShadowsLayer.cast_art(view, art, Vector2(prop["cell"] * TILE) + Vector2(0, sort_y - rise))
@@ -145,16 +145,26 @@ static func _light_fountain(view: MapView, root: Node2D, basin: Node2D, cell: Ve
 	lit.tree_exiting.connect(light.queue_free)
 
 
-## A thing's small flame at night (a shrine's candle): what shines of it over
-## the dark and a halo round it, no light of its own.
-static func _burn(view: MapView, root: Node2D, still: Node2D, art: String) -> void:
+## A thing's small flames (a shrine's candle, a garland's paper lanterns): what
+## shines of it over the dark, in the wind with it, and a halo round each, no
+## light of their own. Lit of an evening as the huts' windows are, all of a
+## garland's at once.
+static func burn(view: MapView, root: Node2D, still: Node2D, art: String) -> void:
 	var lit := WorldArt.sprite("things", art, true)
 	lit.position = still.position
 	lit.material = Lights.unshaded()
 	lit.visible = false
 	root.add_child(lit)
-	view.night_glows.append(lit)
-	view._add_halo(root.position + still.position - WorldArt.foot("things", art) + HamletArt.shine_at(art), CANDLE_HALO, MapView.LAMP_HALO_PEAK)
+	var glows: Array[Node2D] = [lit]
+	var said := WorldArt.about("things", art)
+	if said.has("sway"):
+		sway_thing(lit, art, true)
+	for flame: Array in said.get("flames", [said.get("flame")]):
+		glows.append(view._add_halo(root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, MapView.LAMP_HALO_PEAK))
+	for glow in glows:
+		glow.set_meta("cell", Vector2i(root.position / TILE))
+		glow.set_meta("candle", true)
+	view.hut_glows.append_array(glows)
 
 
 const CANDLE_HALO := 7
@@ -217,8 +227,8 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 	lamp_shadow(view, cell, WorldArt.size("things", LampArt.LOOKS[look]).y)
 
 
-## How the lamp on `cell` looks (LampArt.LOOKS, PIX-524): at the town square's
-## corners (Yards.SQUARE_LAMPS) from the Town age, a lantern either side;
+## How the lamp on `cell` looks (LampArt.LOOKS, PIX-524): the town square's
+## great one (Yards.SQUARE_LAMPS) from the Town age, a lantern either side;
 ## elsewhere the street lamp. Those either side of a road look at one another,
 ## and two at a door, a step apart, away from it.
 static func look_of(view: MapView, cell: Vector2i) -> String:

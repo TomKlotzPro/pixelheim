@@ -140,10 +140,11 @@ def pirate_gunner():
     p, G, W, I = Beast(), R('gilt'), R('timber'), R('stone')
     S = ['e6a978', 'c68058', '9c5a4a', '733f44', '4e2a3e']
     D = SEA[1:] + ['14122a']
-    # a spoon, first out
-    p.part(brush([(17, 42), (9, 39.4)], 2, 2, 2), I[1])
-    q = p.form(oval(5, 38, 4.6, 3), I[:5], cast=0)
-    p.put({(4, 38), (5, 38)}, I[4])
+    # a fork, first out
+    fork = {(x, y) for x in range(1, 7) for y in (34, 37, 40)} | box(6, 34, 2, 7) | brush([(8, 37.4), (17, 42)], 2, 2, 2)
+    p.part(fork, I[1])
+    p.put({(x, 34) for x in range(1, 8)}, I[0])
+    p.put({(x, 40) for x in range(1, 8)} | {(7, y) for y in range(36, 41)}, I[3])
     # the far leg, planted
     leg(p, (74, 72), (48, 69), (48, 96), CLOTH[1:] + ['211a30'], R('boot')[1:], 1.)
     sleeve(p, D, (64, 46, 6), (52, 57, 5.4), (44, 52, 4.6), folds=[(4, 1.6, (62, 52), (54, 60), (46, 56))])
@@ -190,7 +191,7 @@ def pirate_gunner():
     p.form(fill([(30, 38, 1), (22, 36), (14, 31, 1), (13, 53, 1), (22, 49), (30, 47, 1)]), I, (.92, .7, .4, .1, -.2), cast=2)
     p.form(oval(14, 42, 3.6, 11), I[1:], cast=0)
     p.put(oval(13.6, 42, 2.4, 9), INK)
-    p.put(brush([(15, 41.4), (9, 39.4)], 2, 2, 2), I[1])
+    p.put(brush([(15, 41.2), (9, 38)], 2, 2, 2), I[1])
     p.form(fill([(56, 38), (62, 33), (64, 36), (61, 40)]), I[1:], cast=1)  # its cock
     fist(p, 40, 49, S[1:] + ['3a2036'], .84, 90)
     # the arm that will do it
