@@ -311,8 +311,8 @@ ww.ww.ww.ww.k.''', gilt='..hgG', straw='.lr.L', gold='....R', woad='.B', ivory='
 .4nnnnwwpnnn3.
 .4nnnmMwppnn2.
 .4nnmMMpppnn2.
-.3rorrrrrrrr2.
-.3rrryorYyrr2.
+.3ryrrrrrrrr2.
+.3roryorYyrr2.
 ..3rrrrryor2..
 ...33222222...''', regal='.nrR', lilac='..l', votive='..L', gilt='..234', flame='.oyY', slate='.pmM', snow='....w'),
     'medal_keepsakes': by_hand('''
@@ -320,16 +320,16 @@ ww.ww.ww.ww.k.''', gilt='..hgG', straw='.lr.L', gold='....R', woad='.B', ivory='
 ..RRLRRrrlrr..
 ...RRLRrlrr...
 ....RRLlrr....
-....kk54kk....
-..kkc4cc3ckk..
-.kcc4cccc3cck.
-.kc55555543ce.
-.kckkkkkkkkck.
-.kec555432cck.
-.kkc333322cck.
-..kc554432ck..
-..kkc5432ckk..
-....kkekkk....''', ash='..rR', cinder='....lL', char='.kc', silver='.2345', ember='....e'),
+...iiiiiiii...
+..i.sSSs...i..
+.i..Sssswv..i.
+.i...oowwv..i.
+.BBBBBbbbbbmm.
+.IIIIIiiiiijj.
+..BbmbbbmbmM..
+..BbmbbbmbmM..
+..IIIIiiiijj..
+...BmbbbmbM...''', ash='..rR', cinder='....lL', iron='.jiI', silver='..s.S', oak='.Mmbo', timber='....B', ivory='...vw'),
 }
 
 
@@ -764,39 +764,37 @@ def medal_reach_lit(c):
     c.map(10, 11, ['..ww..', '.wwwv.', '.wwwvv', 'ww.wv.', 'w...v.'], key(snow='..v.w'))
     c.fill(f & (YY > 18), 'regal', 2)
     c.fill(poly(28, 28, [(6, 19), (8, 19), (20, 23), (17, 25), (13, 26)]) & f, 'regal', 3)  # the road: it goes a long way
-    for x, y, foot in ((11, 19, 20), (15, 19, 21), (19, 19, 22)):
-        c.rect(x, y, x, foot, C('blackiron', 0))
+    for x, foot in ((11, 20), (14, 21), (18, 22)):
+        c.rect(x, 19, x, foot, C('blackiron', 0))
     c.map(7, 17, ['o', 'x'], key(flame='xo')); c.map(9, 17, ['y', 'o'], key(flame='.oy')); c.map(11, 17, ['Yy', 'yo'], key(flame='.oyY'))
-    c.map(14, 16, ['.y.', 'yYy', 'yyo'], key(flame='.oyY')); c.map(18, 15, ['.yy.', 'yWYy', 'yYYo', '.yo.'], key(flame='.oyYW'))
+    c.map(13, 16, ['.y.', 'yYy', '.o.'], key(flame='.oyY')); c.map(17, 15, ['.y.', 'yWy', 'yYo', '.o.'], key(flame='.oyYW'))
 
 
 def medal_keepsakes(c):
-    """All round it is what burned. The pail has been polished twice."""
+    """All five of them: the little hammer, the half-burnt card, the mortar, the good boots; and his pail is the fifth."""
+    half = 10.4 - (YY - 15) * .17
+    u = (XX - 13.5) / half
+    dip = np.round(2.2 * np.sqrt(np.clip(1 - u ** 2, 0, 1))).astype(int)
+    r = np.hypot((XX - 13.5) / 10.4, (YY - 15.5) / 8)
+    c.fill((np.abs(r - .95) < .06) & (YY < 16), 'iron', np.where(XX < 12, 3, 2))
     ribbon(c, ('ash', 3), ('ash', 2), ('cinder', 5), ('cinder', 4))
-    a = np.arctan2(YY - 17, XX - 13.5)
-    r = np.hypot(XX - 13.5, YY - 17)
-    m = r < 9.4 + .5 * np.sin(a * 7) + .4 * np.sin(a * 11 + 1)
-    c.fill(m, 'char', 1)
-    c.fill(m & ~move(m, 1, 1), 'char', 2); c.fill(m & ~move(m, -1, -1), 'char', 0)
-    c.fill(r < 7, 'char', np.where(XX + YY < 30, 0, 1)); c.fill((r < 7) & (r > 6) & (XX + YY > 32), 'char', 3)
-    c.fill(r < 7, 'char', 1); c.fill((r < 7.4) & (r > 6.4), 'char', np.where(XX + YY < 30, 0, 3))
-    c.map(9, 10, '''
-...3322...
-..3....2..
-.3......1.
-.3......1.
-3444433322
-4001111102
-3444433322
-.34433322.
-.34433321.
-.22221110.
-.34433321.
-..344332..
-..222110..
-..344331..'''.split(), key(silver='01234'))
-    for x, y in ((5, 14), (21, 21), (12, 25), (20, 11)):
-        c.map(x, y, ['e.', 'fe'], key(ember='....e', flame='.f'))
+    body = (np.abs(u) <= 1) & (YY >= 15) & (YY <= 23 + dip)
+    seam = np.any([np.abs(XX - 13.5 - s * half) < .5 for s in (-.72, -.3, .16, .56, .84)], axis=0)
+    c.fill(body, 'oak', np.select([u < -.5, u < .24, u < .7], [5, 4, 3], 2) - seam)
+    for y in (17, 22):
+        for k in (0, 1):
+            c.fill(body & (YY == y + dip + k), 'iron', np.select([u < -.4, u < .2, u < .7], [4, 3, 2], 1) - k)
+    c.fill(ellipse(28, 28, 13.5, 15, 10.6, 2.7), 'oak', np.where(u < .1, 5, 4))
+    c.fill(ellipse(28, 28, 13.5, 15, 8.9, 1.8), 'ink', 0)
+    c.map(6, 10, '''
+.SSs...........O
+SSSsst.kwww...Oo
+Ssssttewwwv..Oo.
+.oot..wwwwvgmmmg
+..o...wwwwvGGggh
+..o...wwwv..Ggh.'''.split(), key(iron='..tsS', oak='...oO', ivory='...vw', cinder='.k', ember='..e', stone='.hgG', moss='...m'))
+    for x, y, deep in ((20, 16, 1), (16, 17, 0)):  # tied by their laces, over the rim
+        lay(c, lambda n: n.map(x, y, ['.44...', '3333..', '3322..', '3322..', '33222.', '333332', '222222'], {str(t): C('rust', t - deep) for t in (2, 3, 4)}))
 
 
 LARGE = {n: globals()[n] for n in ('gem', 'sea_glass', 'pearl', 'rattles_jawbone', 'black_ingot', 'old_steel', 'blackiron_ore', 'pebbles_pebble', 'dragon_scale', 'ember_shard', 'imp_horn', 'medal_every_bounty', 'medal_slayer', 'medal_dressed', 'medal_seen_all', 'medal_letters', 'medal_full_house', 'medal_threads', 'medal_postmaster', 'medal_reach_lit', 'medal_keepsakes')}
