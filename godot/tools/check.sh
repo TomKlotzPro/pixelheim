@@ -220,7 +220,7 @@ if [[ $mode == full ]]; then
 	fi
 	echo "GUT beside every map booted, then every flow ($jobs at a time)..."
 	run_suite all all
-	echo "check.sh full: $([[ $failed == 1 ]] && echo FAILED || echo "all ok") in $(since "$started")s; the windowed walk is CI's windowed jobs (or godot/tools/flows.sh motion line-motion)"
+	echo "check.sh full: $([[ $failed == 1 ]] && echo FAILED || echo "all ok") in $(since "$started")s; the windowed walk is CI's windowed jobs"
 	exit $failed
 fi
 

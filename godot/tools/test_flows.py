@@ -183,7 +183,7 @@ class RunnerTest(unittest.TestCase):
         # a flow both changed comes out twice, which read_flows refuses.
         with open(os.path.join(TOOLS, "..", "..", ".gitattributes"), encoding="utf-8") as file:
             attributes = file.read()
-        self.assertIn("godot/tools/flows.txt merge=union", attributes)
+        self.assertIn("godot/tools/flows.d/*.txt merge=union", attributes)
         self.assertIn("godot/tools/flows.d/*.txt merge=union", attributes)
 
 
