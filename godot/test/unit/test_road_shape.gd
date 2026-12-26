@@ -63,7 +63,7 @@ func test_a_road_into_a_door_water_stone_or_the_map_beside_runs_on_whole() -> vo
 		grid[Vector2i(8, 5)] = end
 		var image := RoadShape.image_of(grid, _past("grass", [4, 5]), Vector2i(12, 12))
 		assert_eq(_texel(image, Vector2i(7, 4)).r, 1.0, "a road up to %s runs on" % end)
-		assert_eq([_texel(image, Vector2i(7, 4)).b, _texel(image, Vector2i(5, 4)).b], [0.0, 1.0], "but its ruts stop short, never in a ring by %s" % end)
+		assert_eq([_rutted(image, Vector2i(7, 4)), _rutted(image, Vector2i(5, 4))], [false, true], "but its ruts stop short, never in a ring by %s" % end)
 	# Off the map's edge the plane's road runs on: no end at the line.
 	var off := RoadShape.image_of(_field(_rect(Vector2i(4, 4), Vector2i(11, 5))), func(cell: Vector2i) -> String:
 		return "path" if cell.x >= 12 and (cell.y == 4 or cell.y == 5) else "grass", Vector2i(12, 12))
@@ -106,6 +106,30 @@ func test_where_roads_wander_only_a_straight_lane() -> void:
 			assert_eq(_calm(turn, cell), 0.0, "nor round a turn, at %s" % cell)
 
 
+## Whether carts leave their ruts at `cell`: the mask's blue's top bit.
+func _rutted(image: Image, cell: Vector2i) -> bool:
+	return _texel(image, cell).b8 >= 128
+
+
+## How trodden `cell` is, 0..1: its low six.
+func _trodden(image: Image, cell: Vector2i) -> float:
+	return (_texel(image, cell).b8 % 64) / 63.0
+
+
+## Feet keep to a lane's middle, and cross a square from each way into it to
+## each other and to its doors: its corners lie loose.
+func test_feet_wear_the_ways_over_a_square() -> void:
+	var lane := RoadShape.image_of(_field(_rect(Vector2i(4, 0), Vector2i(6, 11))), _past(), Vector2i(12, 12))
+	assert_gt(_trodden(lane, Vector2i(5, 6)), _trodden(lane, Vector2i(4, 6)) + 0.3, "a lane's middle more than its sides")
+	var grid := _field(_rect(Vector2i(1, 1), Vector2i(9, 9)) + [Vector2i(5, 10), Vector2i(5, 11)])
+	grid[Vector2i(5, 0)] = "door"
+	var square := RoadShape.image_of(grid, _past("grass", []), Vector2i(12, 12))
+	for y in range(1, 10):
+		assert_gt(_trodden(square, Vector2i(5, y)), 0.6, "from the lane to the door (row %d)" % y)
+	for corner: Vector2i in [Vector2i(1, 1), Vector2i(9, 1), Vector2i(1, 9), Vector2i(9, 9)]:
+		assert_almost_eq(_trodden(square, corner), RoadShape.LOOSE, 0.02, "loose at %s" % corner)
+
+
 ## Which way a road runs and where in it a cell lies: carts leave their ruts
 ## (the mask's blue) along a lane, never over a square.
 func test_carts_run_along_a_lane_not_over_a_square() -> void:
@@ -118,16 +142,16 @@ func test_carts_run_along_a_lane_not_over_a_square() -> void:
 	assert_eq(RoadShape.lane_of(square, _past(), Vector2i(5, 5)), [], "a square's middle")
 	var crossing := _field(_rect(Vector2i(5, 0), Vector2i(5, 11)) + _rect(Vector2i(0, 6), Vector2i(11, 6)))
 	assert_eq(RoadShape.lane_of(crossing, _past(), Vector2i(5, 6)), [], "where two roads cross")
-	assert_eq(_texel(RoadShape.image_of(down, _past(), Vector2i(12, 12)), Vector2i(5, 6)).b, 1.0, "ruts down the lane")
-	assert_eq(_texel(RoadShape.image_of(square, _past(), Vector2i(12, 12)), Vector2i(5, 5)).b, 0.0, "none over the square")
+	assert_true(_rutted(RoadShape.image_of(down, _past(), Vector2i(12, 12)), Vector2i(5, 6)), "ruts down the lane")
+	assert_false(_rutted(RoadShape.image_of(square, _past(), Vector2i(12, 12)), Vector2i(5, 5)), "none over the square")
 	# Its wear is drawn out down it (the mask's green), and laid level elsewhere.
 	assert_almost_eq(_texel(RoadShape.image_of(down, _past(), Vector2i(12, 12)), Vector2i(5, 6)).g, RoadShape.RUNS_DOWN, 0.01, "worn down the lane")
 	assert_eq(_texel(RoadShape.image_of(across, _past(), Vector2i(12, 12)), Vector2i(6, 4)).g, 0.0, "level along one across")
 	assert_eq(_texel(RoadShape.image_of(square, _past(), Vector2i(12, 12)), Vector2i(5, 5)).g, 0.0, "and over a square")
 	var stub := RoadShape.image_of(_field(_rect(Vector2i(4, 0), Vector2i(6, 8))), _past("grass", [4, 5, 6]), Vector2i(12, 12))
-	assert_eq(_texel(stub, Vector2i(5, 3)).b, 1.0, "down a lane that ends in the grass")
+	assert_true(_rutted(stub, Vector2i(5, 3)), "down a lane that ends in the grass")
 	for y: int in [6, 7, 8]:
-		assert_eq(_texel(stub, Vector2i(5, y)).b, 0.0, "but none by its end, where they would run in rings (row %d)" % y)
+		assert_false(_rutted(stub, Vector2i(5, y)), "but none by its end, where they would run in rings (row %d)" % y)
 
 
 ## A road running out over a map's edge into the map beside reads as the

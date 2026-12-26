@@ -272,36 +272,6 @@ vec3 snow_road_at(vec2 px, vec3 broad, vec4 fine, float deep, vec2 way, vec2 fie
 	return land_ink(LAND_RIME, worn > WORN_DULL ? 6 : (worn > WORN_DARK ? 5 : 4));
 }
 
-// A road at an art pixel, `deep` pixels in from its edge, `way` its middle's
-// side, `field` the road's field there and its slope; `land` its inks.
-vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec2 field) {
-	if (land == LAND_RIME) {
-		return snow_road_at(px, broad, fine, deep, way, field);
-	}
-	// The far turf's shadow on it, and a thinner one from the west.
-	if (deep < 2.0 * max(way.y, 0.0) + 1.2 * max(way.x, 0.0)) {
-		return land_ink(land, way.y > 0.5 && deep < 1.0 ? 2 : 3);
-	}
-	float worn = 0.74 * broad.g + 0.26 * fine.g;
-	float edge = max(1.0 - deep / WORN_EDGE, 0.0);
-	worn -= edge * edge * (0.24 + 0.16 * max(way.x + way.y, 0.0));
-	int tone = worn > WORN_PALE ? 6 : (worn > WORN_DULL ? 5 : (worn > WORN_DARK ? 4 : 3));
-	// The ruts, broken: a groove and the light on its far side.
-	if (field.y > 0.0 && broad.b < 0.6 && fine.g > 0.34) {
-		float rut = (field.x - (field.x < 0.72 && field.y < 0.04 ? RUT_LANE : RUT_ROAD)) / field.y + (broad.g - 0.5) * 5.0;
-		if (abs(rut) < 0.75) {
-			return land_ink(land, tone - 1);
-		}
-		if (abs(rut - 1.25 * sign(way.x + way.y)) < 0.5) {
-			return land_ink(land, min(tone + 1, 6));
-		}
-	}
-	vec4 block = land_block(px, 32.0);
-	float pick = ground_hash(block.xy + 7.5);
-	int code = land_mark(block, 32.0, vec2(8.0 + floor(pick * 8.0), floor(fract(pick * 13.7) * 8.0)), pick, 0);
-	return land_marked(code, land, tone, LAND_MARKS + 1);
-}
-
 // A puddle's pixel: the bank's shadow along its top, the sky along its near
 // edge and in a streak under the bank, and now and then a glint.
 vec3 puddle_color(vec2 px) {

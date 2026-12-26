@@ -476,10 +476,7 @@ void fragment() {
 			base.rgb = laid;
 			dirt = true;
 		} else if (on_road || land >= LAND_EARTH) {
-			if (road_life && on_road) {
-				road_along(art, broad, fine);
-			}
-			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level);
+			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level, road_life && on_road ? road_wear(art, (vec2(broad.r, broad.b) - 0.5) * 18.0 + (vec2(fine.r, fine.b) - 0.5) * 7.0) : vec3(TROD_HALF, 0.0, 0.0));
 			dirt = true;
 		} else {
 			// Damp grass along a marsh patch's shore, the mire further in.

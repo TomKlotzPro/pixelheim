@@ -40,6 +40,8 @@ const LOOKS := ["gravel", "cobbles", "flags", "sandstone", "mossy", "setts", "ba
 ## The looks with grass in their flags' joints off the ways folk walk
 ## (Streets.trodden, PIX-522).
 const MOSSY := ["mossy", "sandstone"]
+## The ground a door's own flat stones are laid on (HouseArt.raise).
+const BARE := ["path", "grass", "ash"]
 
 static var _doc: Dictionary
 

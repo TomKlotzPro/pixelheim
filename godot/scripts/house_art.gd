@@ -193,6 +193,11 @@ static func raise(view: MapView, house: Dictionary) -> void:
 	if empty:
 		(root.get_child(0) as CanvasItem).self_modulate = SCORCHED
 	var door := door_of(house)
+	# Flat stones before it, where no street is paved.
+	var before: Vector2i = house["door"] + Vector2i.DOWN
+	if door.has_area() and view.data.grid.get(before, "") in Streets.BARE and not view.streets.has(before):
+		var step := WorldArt.texture("things", "doorstep_%d" % ((before.x + before.y) % 3))
+		SettlementsLayer._lay(view, step, Vector2(roundf(door.get_center().x - step.get_width() / 2.0), at.y - 1.0))
 	for entry: Dictionary in view.door_signs:
 		if entry["door"] != house["door"]:
 			continue

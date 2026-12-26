@@ -123,6 +123,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# and grass are drawn to it (below).
 	if view.kept.road_map != null:
 		view.ground_tint.set_shader_parameter("road_life", true)
+		view.ground_tint.set_shader_parameter("road_turf", ReachPlane.holds(view.data.id))
 		view.ground_tint.set_shader_parameter("road_map", view.kept.road_map)
 		view.ground_tint.set_shader_parameter("road_origin", Vector2.ONE * -RoadShape.RING * TILE)
 		view.ground_tint.set_shader_parameter("road_texels", Vector2(view.kept.road_image.get_size()))

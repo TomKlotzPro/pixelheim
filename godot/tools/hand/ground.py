@@ -8,7 +8,8 @@ python -B ground.py   writes godot/assets/world/land_*.png:
                road's clods, blue an edge's fray (its top five bits) and how tall the blade there stands (its low three);
   land_sheet   the marks, what lies on it, a tone or a colour of the marks' row a pixel (CODE apart): red tufts, 32 px blocks from
                bare (top row) to thick, green the ash's cracks and embers, 128 px blocks, blue who crossed the snow, 64 px;
-               its right half what lies on a road, red, 32 px blocks; under them, on the same sheet (a browser's shader
+               its right half what lies on a road, red, 32 px blocks (EARTHLY: its earth's tones by how far off they are,
+               stones, blades), where feet pass over where they don't; under them, on the same sheet (a browser's shader
                reads eight pictures at most),
   the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
@@ -62,7 +63,7 @@ def byte(v):
 def shapes():
     """At 4 art pixels a texel: scales in art pixels over 4."""
     drift = .72 * wrapped(62 / 4, 5, 32 / 4, 3) + .28 * wrapped(150 / 4, 6, 90 / 4, 5)
-    worn = wrapped(52 / 4, 8, 17 / 4, 2)
+    worn = .74 * wrapped(44 / 4, 8, 22 / 4, 2) + .26 * wrapped(96 / 4, 21, 60 / 4, 3)
     swing = .7 * wrapped(74 / 4, 3) + .3 * wrapped(38 / 4, 13)
     crests = snowdrifts().reshape(N, 4, N, 4).mean(axis=(1, 3))
     # An import takes a clear texel's colours from its neighbours: none is.
@@ -246,28 +247,83 @@ def crossed():
     return whole
 
 
-PEBBLES = ['ba/c.', '.bba/bccb/.dd.', 'bb/cd', '.ba./bccb/dccd/.ee.', 'b', 'ba']
-ROADTUFTS = ['f.h/.g.', 'g.h.g/.fgf.', 'h/g']
+# What lies on a road, a letter a pixel: m, n, o one, two, three tones under the earth it lies on, p one over it; a to d a
+# stone from its lit side to its shaded one; f, g, h a blade, h its tip.
+EARTHLY = {'m': 3, 'n': 2, 'o': 1, 'p': 5, 'a': 12, 'b': 11, 'c': 10, 'd': 9, 'f': 13, 'g': 14, 'h': 15}
+SCUFFS = ['mmm./.ppp', '.mmm/pp..', 'mmmm./...pp', 'mm./.pp', 'nmm./.ppp', 'mm']
+FLAT = [  # stones pressed in level with the earth, that hold its shade under them
+    '..aabb../.aabbbbc./abbbbbcc/.bbcccd./..nnnn..',
+    '.aabb./abbbbc/bbbccd/.ccdd./..nn..',
+    '...aabbb../.aabbbbbc./abbbbbbccd/bbbbccccdd/.bcccddd../...nnnn...',
+    '.aab/abbc/bccd/.nn.',
+    '..aab../aabbbbc/bbbbccd/.nccdn.',
+    'aab/bcc/.nn',
+]
+PEBBLES = ['ab/bd/.n', '.ab./abbc/bccd/.nn.', 'ab/cd', 'b/n', 'ab/.n', 'a']
+WEEDS = ['h...h/.g.g./h.fg.h/.gffg./..nn..', '.h.h./h.g.g/.gfgh/..nn.', 'h.h/gfg/.n.', '..h..h/h.gh.g/.gffg./..nnn.', 'h../.gh/.f.']
+CLODS = ['.pp./pmmn/.nn.', 'pp/mn', '.ppp./pmmmn/mmnnn', 'p./mn']
+HOLLOWS = [
+    '...nnnn......./..nmmmmnn..../.nmmmmmmmmn../..mmmmmmmmmm./....mmmmm.pp./...pppp......',
+    '..nnn...../.nmmmnn.../nmmmmmmmn./.mmmmmmmmm/...mmmm.p./..ppp.....',
+    '......nnnn...../..nnnnmmmmn..../.nmmmmmmmmmmn../nmmmmmmmmmmmmm./.mmmm.mmmmmmmm./..pp...mmmmm.p./......pppp.....',
+]
+TWIGS = ['n......./.nn..n./...nnnn./.....m.n', '......n./.n..nn../..nnn..../.n......']
 
 
-def pebbles():
-    """What lies on a road: most blocks bare, a stone or two pressed in it, a clod, a blade that took."""
-    key = {'a': 12, 'b': 11, 'c': 10, 'd': 9, 'e': 4, 'f': 13, 'g': 14, 'h': 15}
+def footsteps(g, block, down, hoof):
+    """Somebody's way over it: a boot's sole and heel, left and right in turn, or a horse's shoe."""
+    side = int(g.integers(9, 22))
+    for i, at in enumerate(range(4, 27, 6 if hoof else 7)):
+        off = side + (2 if i % 2 else -2) + int(g.integers(-1, 1))
+        art = ('mmm/m.m/m.m' if down else 'mmm/m../mmm') if hoof else ('mm/mm/../nn' if down else 'mmm.n/mmm.n')
+        rows = art.split('/')
+        x, y = (off, at) if down else (at, off)
+        for j, row in enumerate(rows):
+            for k, ch in enumerate(row):
+                if ch != '.':
+                    block[y + j, x + k] = EARTHLY[ch]
+
+
+def strewn():
+    """What lies on a road, 32 px blocks: the upper four rows where feet pass (their steps, scuffs, a flat stone worn
+    level), the lower four beside their ways (pebbles that rolled there, clods, hollows, weeds that took)."""
     whole = np.zeros((N, N), int)
     for k in range(64):
         g = rng(700 + k)
         block = np.zeros((32, 32), int)
-        kind = k % 8
-        cx, cy = g.integers(8, 24), g.integers(8, 24)
-        if kind in (1, 4):
-            for _ in range(int(g.integers(1, 4))):
-                stamp(block, int(cx + g.normal(0, 5)), int(cy + g.normal(0, 4)), PEBBLES[g.integers(len(PEBBLES))], key, bool(g.integers(2)))
-        elif kind == 6:
-            stamp(block, cx, cy, ROADTUFTS[g.integers(3)], key, bool(g.integers(2)))
-            stamp(block, cx + 6, cy + 2, PEBBLES[4 + g.integers(2)], key, False)
-        elif kind == 3:  # a clod turned by a wheel
-            block[cy, cx:cx + 4] = 6
-            block[cy + 1, cx - 1:cx + 3] = 4
+        pick = lambda arts: arts[int(g.integers(len(arts)))]
+        put = lambda art, x, y: stamp(block, int(x), int(y), art, EARTHLY, bool(g.integers(2)) and 'a' not in art)
+        cx, cy = g.integers(9, 23), g.integers(10, 24)
+        kind = k % 16
+        if k < 32:
+            if kind in (0, 3, 6, 9, 12):
+                for _ in range(int(g.integers(2, 5))):
+                    put(pick(SCUFFS), cx + g.normal(0, 7), cy + g.normal(0, 6))
+            elif kind in (1, 7):
+                footsteps(g, block, k < 16, False)
+            elif kind == 10:
+                footsteps(g, block, k < 16, True)
+            elif kind in (4, 13):
+                put(pick(FLAT), cx, cy)
+                put(pick(FLAT[3:]), cx + g.choice([-9, 9]), cy + g.integers(-3, 4))
+            elif kind == 15:
+                put(pick(PEBBLES), cx, cy)
+        else:
+            if kind in (0, 4, 8, 12, 14):
+                for _ in range(int(g.integers(4, 8))):
+                    put(pick(PEBBLES), cx + g.normal(0, 5.5), cy + g.normal(0, 4))
+            elif kind in (1, 6, 11):
+                put(pick(WEEDS), cx, cy)
+                for _ in range(int(g.integers(0, 3))):
+                    put(pick(WEEDS[2:] + PEBBLES), cx + g.normal(0, 7), cy + g.normal(0, 5))
+            elif kind in (2, 9):
+                put(pick(HOLLOWS), cx, cy)
+                put(pick(PEBBLES), cx + 5, cy + 2)
+            elif kind in (5, 13):
+                for _ in range(int(g.integers(3, 6))):
+                    put(pick(CLODS), cx + g.normal(0, 6), cy + g.normal(0, 5))
+            elif kind == 7:
+                put(pick(TWIGS), cx, cy)
         whole[k // 8 * 32:k // 8 * 32 + 32, k % 8 * 32:k % 8 * 32 + 32] = block
     return whole
 
@@ -452,7 +508,7 @@ def inks():
 
 def make(folder=WORLD):
     os.makedirs(folder, exist_ok=True)
-    marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([pebbles(), np.zeros((N, N, 2), int)])]) * CODE
+    marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([strewn(), np.zeros((N, N, 2), int)])]) * CODE
     sheet = np.vstack([marks.astype(np.uint8), stones(), np.pad(inks(), ((0, 0), (0, 2 * N - 8), (0, 0)))])
     for name, a in (('shapes', shapes()), ('grain', grain()), ('sheet', sheet)):
         Image.fromarray(a).save(os.path.join(folder, 'land_%s.png' % name))

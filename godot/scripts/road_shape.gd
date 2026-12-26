@@ -42,9 +42,10 @@ const WATERS := ["water", "bridge"]
 const TAPER := {1: [0.8, 1.0], 2: [0.45, 0.8], 3: [0.4, 0.75]}
 ## The mask's channels: red the cell's weight in the road (0 off it), green
 ## whether it's OPEN ground (1), or a road's cell where a lane runs DOWN the
-## screen (RUNS_DOWN: its wear is drawn out along it), blue where carts run and leave their ruts (a
+## screen (RUNS_DOWN: its wear is drawn out along it), blue's top bit where carts run and leave their ruts (a
 ## lane's cells and those beside them: round its bends, a little way into a
-## square, but not by its end, where the field closes in rings), alpha where the road meets open ground within a cell (the ground
+## square, but not by its end, where the field closes in rings), its next the
+## lane's own cells and its low six how trodden the cell is (_tread), alpha where the road meets open ground within a cell (the ground
 ## is drawn to the field there).
 
 const RUNS_DOWN := 0.4
@@ -62,6 +63,17 @@ const WANDERS := {"overworld": {"wander": 8.0, "still": [Vector2i(48, 29), Vecto
 ## squared them again.
 const CALM_NEAR := 2.0
 const CALM_FAR := 3.5
+## How trodden a lane's cells are, by its width and the cell's place in it
+## (feet keep to the middle), and what lies off every way across a square.
+const TREAD := {1: [1.0], 2: [0.8, 0.8], 3: [0.45, 1.0, 0.45]}
+const LOOSE := 0.2
+## What people cross a square to: the ways out of it, and what of these
+## opens on it or stands in it.
+const DRAWS := ["door", "well", "shrine", "bridge"]
+## How wide the way they wear is, in cells: all of it this near its line,
+## none of it past that.
+const WAY_NEAR := 0.3
+const WAY_FAR := 1.25
 
 ## The mask, a cell a texel: texel (0, 0) is cell (-RING, -RING).
 var image: Image
@@ -85,6 +97,11 @@ var _vertex_rows := {}
 ## Where roads wander, each cell's distance in cells to the nearest vertex
 ## where the road's outline corners (within CALM_FAR).
 var _cornered := {}
+## Road cell -> how trodden it is, 0..1 (_tread), and the cells of no lane:
+## the squares, crossings and bends.
+var _trodden := {}
+var _wide := {}
+var _drawn_to := {}
 
 
 ## The mask of `look`'s roads (a map's ground as drawn, `size` cells), where
@@ -127,8 +144,12 @@ func read_rows(from: int, to: int) -> void:
 			if tile == ROAD:
 				var lane := lane_of(_look, _beyond, cell)
 				_weights[cell] = weight(_look, _beyond, cell, lane)
-				if not lane.is_empty() and lane[0] == DOWN:
-					_down[cell] = true
+				if lane.is_empty():
+					_wide[cell] = true
+				else:
+					_trodden[cell] = TREAD[lane[1]][lane[2]]
+					if lane[0] == DOWN:
+						_down[cell] = true
 				# Its end in the open, or against a gate, a door or a bridge.
 				var stops: bool = _weights[cell] < 1.0
 				if not lane.is_empty() and not stops:
@@ -145,11 +166,15 @@ func read_rows(from: int, to: int) -> void:
 				_open[cell] = true
 			elif tile in WATERS:
 				_water[cell] = true
+			if tile in DRAWS:
+				_drawn_to[cell] = true
 
 
 ## The second pass, once the first is done, its rows [from, to) (from 0,
 ## the mask's first): each cell's texel.
 func draw_rows(from: int, to: int) -> void:
+	if from == 0:
+		_tread()
 	for row in range(from, mini(to, draw_count())):
 		var y := row - RING
 		# Calm within CALM_FAR of a corner, so four rows either way.
@@ -168,7 +193,71 @@ func draw_rows(from: int, to: int) -> void:
 					for dx in range(-1, 2):
 						edge = edge or _open.has(cell + Vector2i(dx, dy))
 			var green := 1.0 if open else (RUNS_DOWN if _down.has(cell) else 0.0)
-			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), green, 1.0 if _rutted.has(cell) and not _ended.has(cell) else 0.0, _alpha(cell, edge)))
+			var carts := (128 if _rutted.has(cell) and not _ended.has(cell) else 0) + (64 if road and not _wide.has(cell) else 0)
+			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), green, (carts + roundi(_trodden.get(cell, 0.0) * 63.0)) / 255.0, _alpha(cell, edge)))
+
+
+## Where feet have worn each square (its cells of no lane that touch): along
+## the straight ways between what draws them over it (the lanes that leave
+## it, its doors, its well), the busiest where those cross; loose earth
+## elsewhere.
+func _tread() -> void:
+	var left := _wide.duplicate()
+	while not left.is_empty():
+		var square := {}
+		var open: Array = [left.keys()[0]]
+		var ends := {}  # the way out -> the cells it leaves by
+		while not open.is_empty():
+			var cell: Vector2i = open.pop_back()
+			if square.has(cell):
+				continue
+			square[cell] = true
+			left.erase(cell)
+			for step: Vector2i in Rampart.STEPS.values():
+				var next := cell + step
+				if _wide.has(next):
+					open.append(next)
+				elif _trodden.has(next) or _drawn_to.has(next):
+					ends.get_or_add(step, {})[cell] = true
+		var met: Array[Vector2] = []
+		for step: Vector2i in ends:
+			met.append_array(_met(ends[step], step))
+		_wear(square, met)
+	for cell: Vector2i in _wide:
+		_trodden[cell] = maxf(_trodden.get(cell, 0.0), LOOSE)
+
+
+## The middles of the runs of touching cells `ends`, by the side `step` they
+## leave the square on: a way out three cells wide is one end.
+static func _met(ends: Dictionary, step: Vector2i) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	var left := ends.duplicate()
+	while not left.is_empty():
+		var open: Array = [left.keys()[0]]
+		var sum := Vector2.ZERO
+		var count := 0
+		while not open.is_empty():
+			var cell: Vector2i = open.pop_back()
+			if not left.erase(cell):
+				continue
+			sum += Vector2(cell)
+			count += 1
+			open.append(cell + Vector2i(step.y, step.x))
+			open.append(cell - Vector2i(step.y, step.x))
+		out.append(sum / count + Vector2(step) * 0.5)
+	return out
+
+
+## Wears `square`'s cells along the way between each two of `ends`, the more
+## of them pass the more.
+func _wear(square: Dictionary, ends: Array[Vector2]) -> void:
+	for i in ends.size():
+		for j in range(i + 1, ends.size()):
+			for cell: Vector2i in square:
+				var off := Vector2(cell).distance_to(Geometry2D.get_closest_point_to_segment(Vector2(cell), ends[i], ends[j]))
+				if off < WAY_FAR:
+					var here := 0.75 * (1.0 - smoothstep(WAY_NEAR, WAY_FAR, off))
+					_trodden[cell] = 1.0 - (1.0 - _trodden.get(cell, 0.0)) * (1.0 - here)
 
 
 ## The vertices of row `vy` where the road's outline corners: each cell's
