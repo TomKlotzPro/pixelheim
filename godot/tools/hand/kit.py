@@ -275,15 +275,30 @@ def worn(*kept):
     return out
 
 
+WIDEST = 4096  # some phones' browsers take no picture wider or higher
+
+
 def grid(path, rows, colours=None):
-    """A figure's sheet: `rows` of cels all one size (a row a facing, a column a frame) in `path`.png and `path`_lit.png."""
+    """A figure's sheet: `rows` of cels all one size (a row a facing, a column a frame) in `path`.png and `path`_lit.png.
+    One wider than WIDEST is folded: so many columns a line, the rest on further lines of as many rows. Gives that number,
+    which the figure's json tells the game as its `line` (None: not folded)."""
     w, h = rows[0][0].w, rows[0][0].h
-    whole = Cel(w * max(len(r) for r in rows), h * len(rows))
+    columns = max(len(r) for r in rows)
+    lines = -(-columns * w // WIDEST)
+    line = -(-columns // lines)
+    whole = Cel(w * line, h * len(rows) * lines)
     for j, row in enumerate(rows):
         for i, cel in enumerate(row):
             assert (cel.w, cel.h) == (w, h), '%s: row %d, frame %d has its own size' % (path, j, i)
-            whole.put(cel, i * w, j * h)
+            whole.put(cel, i % line * w, (i // line * len(rows) + j) * h)
     save(whole, path, colours)
+    return line if lines > 1 else None
+
+
+def write(path, about):
+    """A family's json, a line a piece."""
+    with open(path, 'w', encoding='utf-8') as out:
+        out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(about[n])) for n in sorted(about)) + '\n}\n')
 
 
 def pack(family, pieces, folder=WORLD, wide=1024):
@@ -310,8 +325,7 @@ def pack(family, pieces, folder=WORLD, wide=1024):
     for c, px, py in placed:
         whole.put(c, px, py)
     save(whole, os.path.join(folder, family))
-    with open(os.path.join(folder, family + '.json'), 'w', encoding='utf-8') as out:
-        out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(about[n])) for n in sorted(about)) + '\n}\n')
+    write(os.path.join(folder, family + '.json'), about)
 
 
 def save_paintbox(folder):
