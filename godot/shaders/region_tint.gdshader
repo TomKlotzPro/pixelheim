@@ -174,7 +174,7 @@ float beacon_on(vec2 at) {
 	return (1.0 - smoothstep(0.0, BEACON_HALF, off)) * (1.0 - far);
 }
 
-// Foam under the moon (sun.w, LightRig): a cool lift, as the roofs' (roof_light).
+// Foam under the moon (sun.w, LightRig): a cool lift.
 global uniform vec4 sun;
 const vec3 MOON_FOAM = vec3(0.7, 0.82, 1.0);
 const float FOAM_MOON = 0.3;

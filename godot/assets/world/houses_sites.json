@@ -1,5 +1,5 @@
 {
-  "raised_4x6": {"at": [0, 0, 88, 138], "frames": 1, "cells": [4, 6], "foot": [44, 137], "door": [43, 104, 60, 135], "chimneys": [], "lamp": null, "sign": null, "sway": [[12, 32, 39, 55], [56, 14, 11, 15]]},
-  "raised_6x4": {"at": [256, 0, 120, 106], "frames": 1, "cells": [6, 4], "foot": [60, 105], "door": [43, 72, 60, 103], "chimneys": [], "lamp": null, "sign": null, "sway": [[40, 14, 11, 15]]},
-  "raised_9x5": {"at": [88, 0, 168, 122], "frames": 1, "cells": [9, 5], "foot": [84, 121], "door": [75, 88, 92, 119], "chimneys": [], "lamp": null, "sign": null, "sway": [[112, 32, 47, 50], [88, 14, 11, 15]]}
+  "raised_4x6": {"at": [0, 0, 88, 138], "frames": 1, "cells": [4, 6], "foot": [44, 137], "door": [43, 104, 60, 135], "chimneys": [], "lamp": [35, 112], "sign": null, "sway": [[12, 32, 42, 52], [56, 14, 11, 15]]},
+  "raised_6x4": {"at": [256, 0, 120, 106], "frames": 1, "cells": [6, 4], "foot": [60, 105], "door": [43, 72, 60, 103], "chimneys": [], "lamp": [35, 80], "sign": null, "sway": [[40, 14, 11, 15]]},
+  "raised_9x5": {"at": [88, 0, 168, 122], "frames": 1, "cells": [9, 5], "foot": [84, 121], "door": [75, 88, 92, 119], "chimneys": [], "lamp": [101, 96], "sign": null, "sway": [[112, 32, 50, 42], [88, 14, 11, 15]]}
 }

@@ -437,14 +437,7 @@ func _plan_houses() -> void:
 	buildings = {"pieces": {}}
 	homes = HouseArt.plan(data.id, data.grid) if near else ([] as Array[Dictionary])
 	frames = HouseArt.frames(data.grid) if data.id == "town" else ([] as Array[Dictionary])
-	# What a house covers is house, but for its door: its corners stop the
-	# hero and villagers too.
-	for house in homes:
-		var rect: Rect2i = house["rect"]
-		for y in range(rect.position.y, rect.end.y):
-			for x in range(rect.position.x, rect.end.x):
-				if not String(data.grid.get(Vector2i(x, y), "")).begins_with("door"):
-					data.grid[Vector2i(x, y)] = "roof"
+	HouseArt.block(data.grid, homes)
 	# The village as it stands now (PIX-248): its ruins, its rebuilt houses,
 	# what each age added. Only drawn: the block's cells stay as they are.
 	# Kept while the town doesn't change (KeptGround.skyline).

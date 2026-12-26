@@ -160,7 +160,7 @@ func test_french_reaches_signs_the_vault_and_the_cutscenes() -> void:
 	var owned: Dictionary = Interactables._data()["signsHouseOwned"]
 	for map_id: String in owned:
 		for sign_def: Dictionary in owned[map_id]:
-			assert_true(ShopSign.ICONS.has(sign_def["label"]), "%s keeps its icon" % sign_def["label"])
+			assert_eq(ShopSign.BOARDS.has(sign_def["label"]), sign_def["label"] != "HALL", "%s keeps its board" % sign_def["label"])
 	var french_vault := String(Depths.dungeon("vault")["name"])
 	Text.apply("en")
 	assert_eq(String(Depths.dungeon("vault")["name"]), "The Kings' Vault")

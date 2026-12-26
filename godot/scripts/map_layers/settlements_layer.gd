@@ -29,13 +29,11 @@ const EMBER_HALO := 12
 const EMBER_HALO_PEAK := 0.36
 const EMBER_POOL := Vector2(8, 12)
 const EMBER_REACH := 80.0
-## How far a miner's lantern and the fire under Morvax's door light the
-## ground at night.
+## How far the lantern by a house's door lights the ground at night (HouseArt).
 const LANTERN_REACH := 44.0
 ## How strongly it burns: less than a street lamp, as the windows either side
 ## throw their own light on the same ground.
 const LANTERN_ENERGY := 0.24
-const FORGE_REACH := 52.0
 ## A burnt house seen small from afar smokes with this share of a ruin's
 ## motes in town (PIX-248).
 const VILLAGE_RUIN_SMOKE := 0.4
@@ -52,10 +50,9 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_routes", func() -> void: _decor_routes(view))
 
 
-## The village far off (PIX-248): smoke from every roof (the houses are the
-## paid pack's) and over what still lies in ruins, and its lamps lit at
-## night (its windows light with the town's). Small glows with small lights:
-## the village is small here.
+## The village far off (PIX-248): smoke over what still lies in ruins, and its
+## lamps lit at night (its houses are HouseArt's, their smoke and their windows
+## with them). Small glows with small lights: the village is small here.
 static func _add_village_life(view: MapView) -> void:
 	for ruin: Rect2i in view.skyline["ruins"]:
 		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
@@ -97,9 +94,9 @@ static func mooring(grid: Dictionary, cell: Vector2i, wide: int) -> int:
 
 ## A settlement's set dressing (Hamlet, PIX-313): what stands sorted among
 ## the actors on its foot with a box on each cell it blocks, what lies flat
-## on the ground, boats afloat on the swell, a washing line between two walls,
-## the fire's light under a forge's door; and Pixelheim's planters, and the
-## wares on its stalls and its cart (PIX-382 step 4).
+## on the ground, boats afloat on the swell, a washing line between two walls;
+## and Pixelheim's planters, and the wares on its stalls and its cart (PIX-382
+## step 4).
 static func _decor_hamlet(view: MapView) -> void:
 	# What stands on each cell, so a ware laid on it is drawn over it, and a
 	# stall's awning drawn again over its wares, so they sit under it.
@@ -130,8 +127,6 @@ static func _decor_hamlet(view: MapView) -> void:
 					# lifts in the wind under the rope (PIX-521).
 					sway(line, SWAY_WASH)
 					stand_on(view, line, cell, Vector2.ZERO)
-			"glow":
-				_add_door_glow(view, cell)
 			"flat":
 				var flat := Sprite2D.new()
 				# The pack's tiles lie flat too (the Reach's fields, PIX-397),
@@ -181,7 +176,7 @@ static func _decor_hamlet(view: MapView) -> void:
 				var potted: bool = piece.get("pot", false)
 				still.texture = PunyProps.texture(PunyProps.TUB if potted else piece["tile"]) if piece.has("tile") else HamletArt.texture(art)
 				var tall := TILE if piece.has("tile") else HamletArt.size(art).y
-				var root := stand_on(view, still, cell, Vector2(0, TILE - tall))
+				var root := stand_on(view, still, cell, Vector2(int(piece.get("shift", 0)), TILE - tall))
 				# What hangs moves in the wind (PIX-521, PIX-581): a net on a
 				# wall or a rack, and a banner's two tiles as one cloth.
 				if SWAY_ART.has(art):
@@ -368,20 +363,3 @@ static func _add_shine(view: MapView, root: Node2D, cell: Vector2i, art: String)
 	var light := Lights.make(at + Vector2(0, TILE * 0.5), MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)
-
-
-## The fire's light under Morvax's door (PIX-312): the gap under it, its
-## keyhole and a warm wash on the step, flickering by day and night (added
-## onto what's under it, never darkened), and at night its light on the
-## ground before the door.
-static func _add_door_glow(view: MapView, door: Vector2i) -> void:
-	var glow := AnimatedSprite2D.new()
-	glow.sprite_frames = HamletArt.door_glow()
-	glow.centered = false
-	glow.material = Lights.glow()
-	glow.position = Vector2(door * TILE)
-	glow.frame = absi(hash(door)) % glow.sprite_frames.get_frame_count("default")
-	glow.play()
-	glow.add_to_group("decor")
-	view.props.add_child(glow)
-	view.props.add_child(Lights.make(Vector2(door * TILE) + Vector2(TILE / 2.0, TILE + 6), FORGE_REACH, Lights.FIRE, Lights.FIRE_ENERGY, true))

@@ -245,23 +245,24 @@ const GREEN := [
 ## three long so it reads as a fence, not a log; the City's stalls stand
 ## either side of the avenue between), the dog's kennel on the green
 ## by his spot, Pip's swing west of the well, Nell's bell by her spot,
-## the cat's window box under the window over its spot by the inn, Mira's dye tubs by her corner, Old Tomas's
-## sundial by Upper Street, a column off his beat (the "!" over his head
-## stood on its foot), Old Hessa's bird table at the shrine's gate
-## and the mayor's flagpole in the hall's west corner, its flag over the
+## the cat's window box under the window over its spot by the inn (`shift`:
+## that far east of its cell, where its house's window is), Mira's dye tubs by
+## her corner, Old Tomas's sundial by Upper Street, a column off his beat (the
+## "!" over his head stood on its foot), Old Hessa's bird table at the shrine's
+## gate and the mayor's flagpole along the hall's west wall, its flag over the
 ## grass, not the roof.
 const WISHES := [
 	{"tile": 4304, "cell": Vector2i(35, 35), "wish": "wish_bram_fence"},
 	{"tile": 4305, "cell": Vector2i(36, 35), "wish": "wish_bram_fence"},
 	{"tile": 4306, "cell": Vector2i(37, 35), "wish": "wish_bram_fence"},
 	{"art": "kennel", "cell": Vector2i(45, 30), "wish": "wish_ana_kennel"},
-	{"art": "window_box_cat", "cell": Vector2i(59, 10), "wall": true, "wish": "wish_cat_box"},
+	{"art": "window_box_cat", "cell": Vector2i(58, 10), "wall": true, "shift": 7, "wish": "wish_cat_box"},
 	{"art": "swing", "cell": Vector2i(32, 31), "wish": "wish_pip_swing"},
 	{"art": "tag_bell", "cell": Vector2i(48, 31), "wish": "wish_nell_bell"},
 	{"art": "dye_tubs", "cell": Vector2i(8, 19), "wish": "wish_mira_dye"},
 	{"art": "sundial", "cell": Vector2i(38, 10), "wish": "wish_tomas_sundial"},
 	{"art": "bird_table", "cell": Vector2i(11, 10), "wish": "wish_hessa_birds"},
-	{"art": "flagpole", "cell": Vector2i(35, 15), "wish": "wish_aldric_flag"},
+	{"art": "flagpole", "cell": Vector2i(34, 16), "wish": "wish_aldric_flag"},
 ]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}

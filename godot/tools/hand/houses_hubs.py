@@ -4,7 +4,6 @@ Each place builds with what it has. Saltmere, a port: tarred boards lapped like 
 Blackiron, a mine on burnt rock: dry stone, iron sheets, pit props, soot. Greyhold, a garrison: dressed stone, slate, banners.
 Frostgate, a pass: logs under deep snow. The mountain road: Morvax's forge, half in the rock.
 """
-import sys
 from masonry import *
 
 SUNNY.update({'slate': 3.1, 'rust': 3.3, 'tar': 2.4})
@@ -24,6 +23,7 @@ def done(cel, p, *facts, **more):
     """Nothing below its ground; the one line round it (what was stuck on the edge has its own already); its facts."""
     cel.c[p.y + 1:] = -1
     cel.c = np.where(grow(cel.a & (cel.c != INK)) & ~cel.a, INK, cel.c)
+    cel.c[p.y + 1] = np.where(cel.a[p.y], INK, cel.c[p.y + 1])
     return cel, p.facts(*facts, **more)
 
 
@@ -52,9 +52,10 @@ ooooooO
 ..ooO..
 ...O...'''.split()
 MOON = '''
-..ooo.
-.ooo..
-ooo...
+..oo..
+.oo...
+oo....
+oo....
 oooo.o
 .ooooO
 ..OOO.'''.split()
@@ -106,8 +107,7 @@ iIIijjj
 .kyyYk.
 .kGyyk.
 .kyyYk.
-iIijjjj
-.i.j.j.'''.split()
+iIijjjj'''.split()
 TURRET_KEY = dict(LANTERN_KEY, k=C('stone', 1))
 SNOW_LAMP = ['..www..', '.wwwWv.', 'wwwWWvv'] + LANTERN[3:]
 SNOW_KEY = dict(LANTERN_KEY, w=C('snow', 5), W=C('snow', 4), v=C('snow', 2))
@@ -146,7 +146,8 @@ def mine_door(cel, cx, y, ramp, days=7):
     d = x0, y0, x1, y1 = leaf(cel, cx, y, ramp)
     for a, b in ((y0 + 4, y0 + 5), (y1 - 8, y1)):
         cel.rect(x0, a, x1, b, C('slate', 2)); cel.rect(x0, a, x1, a, C('slate', 4)); cel.rect(x1 - 3, a, x1, b, C('slate', 1))
-    cel.rect(x0 + 6, y1 - 7, x0 + 9, y1 - 4, C('rust', 2)); cel.rect(x0 + 7, y1 - 3, x0 + 8, y1 - 1, C('rust', 2)); cel.rect(x0 + 6, y1 - 7, x0 + 8, y1 - 7, C('rust', 3))
+    r, n = x0 + 2 + days * 3 % 11, 2 + days % 3  # where it has rusted, and how far it ran
+    cel.rect(r, y1 - 7, r + 3, y1 - 7 + n, C('rust', 2)); cel.rect(r + 1, y1 - 6 + n, r + 1 + days % 2, y1 - 4 + n, C('rust', 2)); cel.rect(r, y1 - 7, r + 2, y1 - 7, C('rust', 3))
     for x in range(x0 + 1, x1, 5):
         for r in (y1 - 6, y1 - 1):
             cel.dot(x, r, C('slate', 5)); cel.dot(x + 1, r, C('slate', 1))
@@ -208,7 +209,7 @@ def post_door(cel, cx, y, ramp):
     d = x0, y0, x1, y1 = leaf(cel, cx, y, ramp)
     for r in (y0 + 5, y1 - 4):
         cel.rect(x0, r, x0 + 8, r + 1, C('slate', 1)); cel.rect(x0, r, x0 + 6, r, C('slate', 4))
-    stuck(cel, cx - 6, y0 + 11, ('aaaaaaaaab', 'akkkkkkkkb', 'awwwwpkkkb', 'bbbbbbbbbb'), {'a': C('flame', 3), 'b': C('hair', 2), 'k': INK, 'w': C('plaster', 5), 'p': C('plaster', 2)})
+    stuck(cel, cx - 6, y0 + 11, ('aaaaaaaaab', 'akkkkkkkkb', 'awwwwpkkkb', 'bbbbbbbbbb'), {'a': C('flame', 3), 'b': C('hair', 2), 'k': (INK, C('flame', 4)), 'w': C('plaster', 5), 'p': C('plaster', 2)})
     cel.dot(x1 - 2, y0 + 18, C('flame', 3)); cel.dot(x1 - 2, y0 + 19, C('flame', 1))
     return d
 
@@ -228,7 +229,6 @@ AkggGggddkB
 .BkgggddkB.
 ..BkkkkkB..
 ...BBBBB...'''.split()
-WHITE_RING = dict(GLASS, A=C('plaster', 5), B=C('plaster', 2))
 BRASS_RING = dict(GLASS, A=C('flame', 3), B=C('hair', 1))
 GULL = '''
 ..www......
@@ -265,11 +265,11 @@ arabbc
 FISH_KEY = {'a': C('slate', 5), 'b': C('slate', 4), 'c': C('slate', 2), 'r': C('red', 3), 'k': INK}
 
 
-def clapboard(cel, x0, y0, x1, y1, seed, ramp='tar', base=2, board=5):
+def clapboard(cel, x0, y0, x1, y1, seed, ramp='tar', base=2):
     """Boards lapped one over the other: each one's foot catches the light and shades the next."""
     g = rng(seed)
-    for y in range(y0, y1 + 1, board):
-        x, d = x0, min(y + board - 1, y1)
+    for y in range(y0, y1 + 1, 5):
+        x, d = x0, min(y + 4, y1)
         while x <= x1:
             n = int(g.integers(20, 46))
             t, b = base + int(g.choice([0, 0, 0, 0, 1, -1])), min(x + n - 1, x1)
@@ -310,7 +310,7 @@ def scales(cel, mask, down, across, base, seed, ramp='water', busy=.6):
 
 def hull(cel, x0, x1, top, foot, seed):
     """A boat turned over for a roof: keel up, bow to the left. Red lead below its water line, sea green above it, a white
-    line between, and the paint going where the weather gets at it. Returns (mask, foot row of each column)."""
+    line between, and the paint going where the weather gets at it. Returns its foot, a row for each column."""
     h, w = cel.h, cel.w
     yy, xx = grid_of(cel)
     x = np.arange(w)
@@ -318,7 +318,7 @@ def hull(cel, x0, x1, top, foot, seed):
     bow = np.clip((x0 + 25 - x) / 25, 0, 1)
     keel = top + 1.5 * ((x - mid) / half) ** 2
     stem = keel + (foot - 4 - top) * (1 - np.sqrt(np.clip(1 - bow ** 2, 0, 1)))
-    rail = foot - 5 * (1 - ((x - mid) / half) ** 2)
+    rail = foot - 5 * (1 - ((np.clip(x, x0 + 1, x1 - 3) - mid) / half) ** 2)
     m = (xx >= x0) & (xx <= x1 - np.clip((foot - yy) / (foot - top), 0, 1) * 6) & (yy >= stem) & (yy <= rail)
     lay = keel + .55 * (stem - keel)  # the strakes draw in towards the bow, and end on the stem
     v = np.clip((yy - lay) / np.maximum(rail - lay, 1) * 9, 0, 8.99)
@@ -346,7 +346,7 @@ def hull(cel, x0, x1, top, foot, seed):
         y = round(keel[i])
         for j in range(4):
             cel.dot(i, y - 3 + j, C('timber', (5, 4, 3, 1)[j] - (i > mid + 12) - ((i + 9) % 37 == 0) * 2))
-    return m, rail
+    return rail
 
 
 NAME = '''
@@ -363,6 +363,7 @@ def post(cel, x, y0, y1):
 
 
 def lifebuoy(cel, cx, cy):
+    """Red and white, 11 across; `cx`, `cy` its middle."""
     yy, xx = grid_of(cel)
     d = np.hypot(xx - cx, yy - cy)
     ring = (d < 5.6) & (d > 2.3)
@@ -404,7 +405,7 @@ def salt_small():
     rubble(c, p.x0 + 1, y - 4, p.x1 - 1, y, 2, 3, 4)
     window(c, 21, y - 25, key=LIME)
     c.rect(20, y - 12, 38, y - 11, C('plaster', 4)); c.rect(20, y - 10, 38, y - 10, C('plaster', 1))
-    m, rail = hull(c, 5, 99, 14, y - 28, 3)
+    rail = hull(c, 5, 99, 14, y - 28, 3)
     for x in range(p.x0 + 2, p.x1 - 1):  # her shade on the wall
         r = round(rail[x])
         c.shade((np.mgrid[0:c.h, 0:c.w][1] == x) & (np.mgrid[0:c.h, 0:c.w][0] > r) & (np.mgrid[0:c.h, 0:c.w][0] <= r + 5), -1)
@@ -463,17 +464,17 @@ aaa....abc
 .aabbbbbcc'''.split()  # a fish that dives into the ridge
 
 
-def shore_slope(c, x0, x1, top, foot, seed, ramp='water', sun=3.3):
+def shore_slope(c, x0, x1, top, foot, seed):
     """A slope of round shingles, its ridge capped with scallop shells."""
     yy, xx = grid_of(c)
     line = top + np.round(2 * np.sin(np.pi * np.clip((xx - x0) / (x1 - x0), 0, 1)) + .8 * np.sin(xx / 17 + seed)).astype(int)
     f = np.clip((yy - line) / (foot - top), 0, 1)
     m = (yy >= line) & (yy <= foot) & (xx >= x0 + 4 * (1 - f)) & (xx <= x1 - 4 * (1 - f))
-    base = sun - (xx - x0) / (x1 - x0) * 1.0 - f * .7 + (noise(c.h, c.w, 30, seed, 14) - .5) * 1.2
-    scales(c, m, yy - line, xx - x0, base, seed + 1, ramp, np.clip(.2 + .8 * noise(c.h, c.w, 20, seed + 2, 12), 0, 1))
+    base = 3.3 - (xx - x0) / (x1 - x0) - f * .7 + (noise(c.h, c.w, 30, seed, 14) - .5) * 1.2
+    scales(c, m, yy - line, xx - x0, base, seed + 1, 'water', np.clip(.2 + .8 * noise(c.h, c.w, 20, seed + 2, 12), 0, 1))
     c.fill((yy > foot) & (yy <= foot + 1) & (xx > x0) & (xx < x1), 'ink', 0)
     eave(c, x0, x1, foot + 1, seed)
-    for i, x in enumerate(range(x0 + 4, x1 - 10, 8)):
+    for x in range(x0 + 4, x1 - 10, 8):
         late = x > (x0 + x1) / 2
         c.map(x, line[0, x + 3] - 4, SHELL, {'a': C('petal', 4), 'b': C('petal', 3 - late), 'c': C('petal', 2), 'd': C('petal', 1)})
     return m
@@ -512,14 +513,14 @@ def thrift(cel, x, y, n, seed):
         cel.rect(a, b, a + 1, b, C('petal', 3)); cel.rect(a, b + 1, a + 1, b + 1, C('petal', 2))
 
 
-def remade(cel, x0, y0, x1, y1, ramp, by=0, of='stone'):
-    """The same thing in that box, in another matter."""
+def remade(cel, x0, y0, x1, y1, ramp, by=0):
+    """What is of stone in that box, in another matter."""
     b = cel.c[y0:y1 + 1, x0:x1 + 1]
-    cel.c[y0:y1 + 1, x0:x1 + 1] = np.where(b // 8 == RAMP[of], C(ramp, 0) + np.clip(b % 8 + by, 0, SIZE[RAMP[ramp]] - 1), b)
+    cel.c[y0:y1 + 1, x0:x1 + 1] = np.where(b // 8 == RAMP['stone'], C(ramp, 0) + np.clip(b % 8 + by, 0, SIZE[RAMP[ramp]] - 1), b)
 
 
 def salt_big():
-    """The harbour house: scales for slates, a ship's lady over the door, a net out to dry."""
+    """The harbour house: scales for slates, a ship's lady over the door, an oilskin left out to dry."""
     c, p = plot(6, 4)
     y, cx = p.y, p.door(3)
     yy, xx = grid_of(c)
@@ -536,7 +537,8 @@ def salt_big():
     dx = np.abs(xx - cx); front = top + dx
     for sun in (True, False):
         m = (yy <= front) & (yy > front - back) & (dx <= half) & ((xx <= cx) if sun else (xx > cx))
-        scales(c, m, dx, yy - front + 70, (3.6 if sun else 1.7) - dx / half * .6, 15 + sun, busy=.5)
+        scales(c, m, yy, xx - cx + 4, (3.9 if sun else 1.9) - dx / half * .7, 15 + sun, busy=.5)
+        c.fill(m & (yy == front - back + 1) & (dx > 1), 'water', 1 if sun else 0)  # the valley
     c.fill((dx <= 1) & (yy <= top) & (yy > top - back), 'plaster', np.where(xx < cx, 5, np.where(xx == cx, 4, 2)))
     face = (yy > front + 2) & (dx <= 23) & (yy <= y - 4)
     keep = Cel(c.w, c.h); clapboard(keep, cx - 23, 30, cx + 23, y - 4, 17, 'plaster', 4)
@@ -558,7 +560,7 @@ def salt_big():
     return done(c, p, d, [smoke], lamp)
 
 
-def locks(cel, edge, x0, x1, seed, ramp='weed'):
+def locks(cel, edge, x0, x1, seed):
     """Seaweed is not cut at the eave: it hangs, in wrung locks, the far ones first."""
     g = rng(seed)
     for deep, tones, step in ((7, (2, 1, 0), 3), (4, (4, 3, 1), 4)):
@@ -568,7 +570,7 @@ def locks(cel, edge, x0, x1, seed, ramp='weed'):
             for i in range(min(w, x1 - x)):
                 y0 = round(edge[x + i]) - 7
                 y1 = round(edge[x + i]) + n - 3 - int(abs(i - (w - 1) / 2) * 1.6)
-                cel.rect(x + i, y0, x + i, y1, C(ramp, tones[0] if i == 0 else tones[2] if i == w - 1 else tones[1]))
+                cel.rect(x + i, y0, x + i, y1, C('weed', tones[0] if i == 0 else tones[2] if i == w - 1 else tones[1]))
             x += int(g.integers(step, step + 2))
 
 
@@ -585,9 +587,9 @@ aawaa.....
 .waawabbb.'''.split()
 
 
-def cat(cel, x, y, ramp, a, b, flip=False):
+def cat(cel, x, y, ramp, a, b):
     """She sits and looks up, `y` her last row."""
-    stuck(cel, x, y - 10, CAT, {'a': C(ramp, a), 'b': C(ramp, b), 'k': INK, 'w': C('plaster', 5)}, flip)
+    stuck(cel, x, y - 10, CAT, {'a': C(ramp, a), 'b': C(ramp, b), 'k': INK, 'w': C('plaster', 5)})
 
 
 def tufts(cel, row, x0, x1, seed, lift):
@@ -684,6 +686,7 @@ def lighthouse(state):
     rubble(c, 9, y - 6, 46, y, 34, 3, 4)
     d = port_door(c, 28, y, 'blue')
     if old:
+        c.glow[:] = -1  # nobody in
         for a, b in ((-16, -11), (-26, -22)):
             beam(c, 18, y + a, 37, y + b, 3)
     # the gallery, on its corbels
@@ -699,7 +702,7 @@ def lighthouse(state):
     if old:
         c.fill(pane, 'ink', 0)
         c.fill(pane & (noise(c.h, c.w, 4, 35) > .62), 'blue', 0)
-        c.map(19, 15, ('ggh...', 'gh....', 'h.....'), {'g': C('blue', 1), 'h': C('blue', 2)}); c.map(31, 25, ('....h', '..hgg', '.hggg', 'hgggg'), {'g': C('blue', 1), 'h': C('blue', 2)})
+        c.map(19, 15, ('ggh...', 'gh....', 'h.....'), {'g': C('blue', 1), 'h': C('blue', 2)})
     else:
         bit = np.array(['water', 'leaf', 'blue', 'water', 'petal', 'water', 'flame', 'blue'])
         for i in range(19, 37, 3):
@@ -777,9 +780,9 @@ CAGE = '''
 ROCK = ('.aab..', 'aabbc.', 'abbbcd', 'bbccdd')
 
 
-def drystone(cel, x0, y0, x1, y1, seed, base=3, course=5):
+def drystone(cel, x0, y0, x1, y1, seed, base=3):
     """Burnt rock laid flat on burnt rock, nothing between but the dark."""
-    rubble(cel, x0, y0, x1, y1, seed, base, course, (7, 15), 0)
+    rubble(cel, x0, y0, x1, y1, seed, base, 5, (7, 15), 0)
     remade(cel, x0, y0, x1, y1, 'basalt')
 
 
@@ -791,7 +794,7 @@ def pitch(cel, x0, x1, top, foot, seed, sag=2.0, hip=4):
     return (yy >= line) & (yy <= foot) & (xx >= x0 + hip * (1 - f)) & (xx <= x1 - hip * (1 - f)), line, f
 
 
-def sheets(cel, mask, down, across, light, seed, tall=17, wide=16, mix=(0, 0, 0, 1, 1, 2)):
+def sheets(cel, mask, down, across, light, seed, tall=17, wide=16):
     """Iron sheets, each its own age: rust, grey, or a colour it had elsewhere. Ribs run down them, and show at the ends;
     each laps the one below, and bleeds on it."""
     g = rng(seed)
@@ -800,12 +803,13 @@ def sheets(cel, mask, down, across, light, seed, tall=17, wide=16, mix=(0, 0, 0,
     a = across + (r * 11) % wide
     v, u = down % tall, a % wide
     key = (r * 41 + a // wide) % 199
-    kind, age = g.choice(mix, 199)[key], g.choice([0, 0, 0, 1, -1], 199)[key]
+    kind, age = g.choice([0, 0, 0, 1, 1, 2], 199)[key], g.choice([0, 0, 0, 1, -1], 199)[key]
     n = noise(cel.h, cel.w, 3, seed, 4)
     t = np.round(light).astype(int) + age
     ends = (v < 4 + 3 * n) | (v > tall - 6 - 4 * n)
-    t = t - ((u % 4 == 3) & (ends | (age < 0))) + ((u % 4 == 0) & (v < 5 + 4 * n) & (age >= 0))
-    t = np.where(u == wide - 1, t - 1, t)
+    rib = (v > 1) & (v < tall - 1)
+    t = t - ((u % 4 == 3) & (ends | (age < 0)) & rib) + ((u % 4 == 0) & (v < 5 + 4 * n) & (age >= 0) & rib)
+    t = np.where((u == wide - 1) & rib, t - 1, t)
     t = np.where(v == 0, t + 1, np.where(v == tall - 1, t - 2, t))
     for k, ramp in enumerate(('rust', 'slate', 'water')):
         cel.fill(mask & (kind == k), ramp, np.clip(t - (k == 2), 0, 4))
@@ -814,12 +818,12 @@ def sheets(cel, mask, down, across, light, seed, tall=17, wide=16, mix=(0, 0, 0,
     cel.shade((v == 1) & (r > 0) & mask, -1)
 
 
-def prop(cel, x, y0, y1, w=5):
+def prop(cel, x, y0, y1):
     """A pit prop: a round trunk with its bark half on, wedged under a plank."""
-    for i in range(w):
-        cel.rect(x + i, y0, x + i, y1, C('timber', (4, 4, 3, 2, 1)[i * 5 // w]))
+    for i, t in enumerate((4, 4, 3, 2, 1)):
+        cel.rect(x + i, y0, x + i, y1, C('timber', t))
     cel.rect(x + 1, y0 + 7, x + 2, y0 + 13, C('timber', 2)); cel.rect(x + 2, y0 + 20, x + 3, y0 + 24, C('timber', 2))
-    cel.rect(x - 2, y0 - 2, x + w + 1, y0, C('timber', 3)); cel.rect(x - 2, y0 - 2, x + w, y0 - 2, C('timber', 5)); cel.rect(x - 2, y0, x + w + 1, y0, C('timber', 1))
+    cel.rect(x - 2, y0 - 2, x + 6, y0, C('timber', 3)); cel.rect(x - 2, y0 - 2, x + 5, y0 - 2, C('timber', 5)); cel.rect(x - 2, y0, x + 6, y0, C('timber', 1))
 
 
 def gable_front(cel, cx, top, half, back, steep):
@@ -831,12 +835,12 @@ def gable_front(cel, cx, top, half, back, steep):
     return front, dx, roof & (xx <= cx), roof & (xx > cx)
 
 
-def rakes(cel, cx, top, half, steep, tones=((5, 4, 3, 1), (3, 2, 2, 0)), ramp='timber'):
+def rakes(cel, cx, top, half, steep, tones=((5, 4, 3, 1), (3, 2, 2, 0))):
     """The boards along such a gable's edge."""
     for i in range(half + 1):
         for j in range(4):
             y = top + round(i * steep) + j
-            cel.dot(cx - i, y, C(ramp, tones[0][j])); cel.dot(cx + i, y, C(ramp, tones[1][j]))
+            cel.dot(cx - i, y, C('timber', tones[0][j])); cel.dot(cx + i, y, C('timber', tones[1][j]))
 
 
 def tub(cel, x, y, seed):
@@ -906,10 +910,11 @@ def iron_long():
     smoke = [stovepipe(c, 24, 2, 20), stovepipe(c, 76, 5, 22, 'rust')]
     for k, x in enumerate((13, 35, 64, 86)):
         prop(c, x, y - 29, y)
-        c.dot(x + 2, y - 23, C('slate', 4))
-        if k != 2:
+        if k == 2:  # one is still down there
+            c.map(x + 1, y - 24, ('.a.', '.a.', 'c.a', 'aab'), {'a': C('slate', 5), 'b': C('slate', 3), 'c': C('slate', 4)})
+        else:
             stuck(c, x - 1, y - 24, DAVY, DAVY_KEY)
-    return done(c, p, d, smoke, None)
+    return done(c, p, d, smoke, [37, y - 17])
 
 
 def iron_thatch():
@@ -919,8 +924,9 @@ def iron_thatch():
     yy, xx = grid_of(c)
     drystone(c, p.x0 + 1, y - 40, p.x1 - 1, y, 61, 3)
     window(c, 20, y - 23, GRATE, key=IRON)
-    m, ridge, edge = straw(c, 4, 99, 14, y - 30, 63, brows=[(52, 14, 5)], hip=20, ramp='blackstraw', sun=-.3)
-    c.shade(m, -1)
+    m, _, edge = straw(c, 4, 99, 14, y - 30, 63, brows=[(52, 14, 5)], hip=20, ramp='blackstraw', sun=.1)
+    c.shade(m & (yy < edge - 5), -1)
+    c.c = np.where(m & (c.c // 8 == RAMP['timber']), C('blackstraw', 4), c.c)  # new rods on old straw
     st, up = noise(c.h, c.w, 1.3, 64, 10), noise(1, c.w, 2, 65)[0]
     new = m & (yy > 26 + 3 * up) & (yy < 42 + 8 * up) & (xx > 21 + 3 * noise(c.h, 1, 1, 66, 3)[:, :1]) & (xx < 43 + 4 * noise(c.h, 1, 1, 67, 3)[:, :1])
     c.fill(new, 'thatch', np.where(st > .6, 4, np.where(st < .25, 2, 3)))
@@ -979,14 +985,14 @@ yyzzz'''.split()
 TOWER_KEY = {'y': C('flame', 3), 'z': C('flame', 2), 'k': C('red', 0)}
 
 
-def banner(cel, x, y, w, h, ramp='red', late=0):
+def banner(cel, x, y, w, h, late=0):
     """The garrison's cloth, hung from a rod: folds, a gold hem, the tower. Returns its box, for the wind."""
     for i in range(w):
         t = (3, 3, 2, 2, 3, 2, 2, 1, 2, 1, 1, 1)[i * 12 // w] - late
         tail = round(4 * (1 - abs(i - (w - 1) / 2) / (w / 2)))
-        cel.rect(x + i, y, x + i, y + h - 1 - tail, C(ramp, t))
+        cel.rect(x + i, y, x + i, y + h - 1 - tail, C('red', t))
         cel.rect(x + i, y + h - 3 - tail, x + i, y + h - 2 - tail, C('flame', 2 - (i > w * .6)))
-    cel.rect(x - 1, y - 1, x + w, y - 1, C('timber', 4)); cel.rect(x, y, x + w - 1, y, C(ramp, 1))
+    cel.rect(x - 1, y - 1, x + w, y - 1, C('timber', 4)); cel.rect(x, y, x + w - 1, y, C('red', 1))
     cel.map(x + w // 2 - 2, y + h // 3, TOWER, TOWER_KEY)
     return [x - 1, y, w + 2, h]
 
@@ -1007,7 +1013,7 @@ def corbels(cel, x0, x1, y, base=3):
         cel.rect(x, y + 2, x + 2, y + 4, C('stone', base)); cel.rect(x, y + 2, x, y + 5, C('stone', base + 1)); cel.rect(x + 2, y + 2, x + 2, y + 4, C('stone', base - 1))
 
 
-def cone(cel, cx, top, foot, half, seed, ramp='slate'):
+def cone(cel, cx, top, foot, half, seed):
     """A witch's hat of slates."""
     yy, xx = grid_of(cel)
     f = np.clip((yy - top) / (foot - top), 0, 1)
@@ -1015,8 +1021,8 @@ def cone(cel, cx, top, foot, half, seed, ramp='slate'):
     sag = np.round(2.5 * np.sqrt(np.clip(1 - ((xx - cx) / half) ** 2, 0, 1)))
     m = (yy >= top) & (yy <= foot + sag - 1) & (np.abs(xx - cx) <= hw)
     u = (xx - cx) / np.maximum(hw, 1)
-    base = SUNNY[ramp] + .8 - (u + 1) * 1.25 + (noise(cel.h, cel.w, 9, seed) - .5) * .6
-    tiled(cel, m, yy - top - sag * f + 6, u * half * 1.15 + 60, base, seed + 1, ramp, .6, SLATE)
+    base = SUNNY['slate'] + .8 - (u + 1) * 1.25 + (noise(cel.h, cel.w, 9, seed) - .5) * .6
+    tiled(cel, m, yy - top - sag * f + 6, u * half * 1.15 + 60, base, seed + 1, 'slate', .6, SLATE)
     cel.shade(m & ~move(m, 0, -1), -2)
     cel.rect(cx - 1, top - 4, cx, top, C('flame', 2)); cel.rect(cx - 1, top - 4, cx - 1, top - 1, C('flame', 4))
     return m
@@ -1046,11 +1052,25 @@ wwwb...wwb
 wwwb..wwwb'''.split()
 
 
-def pennant(cel, x, y, ramp='red', flip=False):
+def pennant(cel, x, y):
     """On its pole, `x`, `y` the pole's top; it flies to the right."""
-    rows = ('aab....', 'aaabb..', 'aaabbbb', 'aaabb..', 'aab....')
-    cel.map(x + 1 if not flip else x - 7, y, rows, {'a': C(ramp, 3), 'b': C(ramp, 2)}, flip)
+    cel.map(x + 1, y, ('aab....', 'aaabb..', 'aaabbbb', 'aaabb..', 'aab....'), {'a': C('red', 3), 'b': C('red', 2)})
     return [x, y, 9, 6]
+
+
+CREST = '''
+aaaaaaaaaaaa
+abbbbbbccccd
+abybybyccccd
+abyyyyyccccd
+abbyzzcccccd
+abbyzzcccccd
+abyyzzzccccd
+.abbbbccccd.
+.abbbbcccdd.
+..abbbcccd..
+...abbccd...
+....addd....'''.split()
 
 
 def keep():
@@ -1061,7 +1081,7 @@ def keep():
     # the old keep behind
     ashlar(c, 56, 30, 112, 90, 71, 3, 6, 11)
     c.shade((xx >= 98) & (xx <= 112) & (yy >= 30) & (yy < 90), -1); c.shade((xx >= 56) & (xx < 62) & (yy >= 30) & (yy < 90), 1)
-    m, line, f = pitch(c, 60, 108, 9, 27, 72, sag=0, hip=17)
+    m, _, _ = pitch(c, 60, 108, 9, 27, 72, sag=0, hip=17)
     tiled(c, m, yy - 9, xx, 4.0 - (xx - 60) / 48 * 1.8, 73, 'slate', .6, SLATE)
     c.rect(77, 7, 91, 9, C('slate', 4)); c.rect(77, 9, 91, 9, C('slate', 2))
     corbels(c, 54, 114, 30); crenels(c, 54, 114, 30, 3, 7, 6, 6)
@@ -1069,7 +1089,7 @@ def keep():
     sway = [pennant(c, 84, 2)]
     for x in (65, 80, 95):
         window(c, x, 41, LANCET, key=DRESSED)
-    leafy(c, [(60, 66, 5, 22), (58, 56, 3.5, 14), (62, 49, 2.6, 8), (68, 70, 4, 14)], 74)
+    leafy(c, [(60, 67, 5, 26), (58, 58, 3.6, 18), (57, 49, 3, 12), (62, 43, 2.4, 8), (70, 71, 4, 16), (64, 60, 2.4, 8)], 74, (2, 3, 4))
     # the wall, and its towers
     ashlar(c, 34, 80, 133, y, 75, 3, 7, 14)
     c.shade((yy > y - 5) & (xx >= 34) & (xx <= 133), -1)
@@ -1091,22 +1111,39 @@ def keep():
     corbels(c, 58, 109, 72, 4); crenels(c, 58, 109, 72, 4, 8, 6, 8)
     c.shade((xx > 107) & (xx < 113) & (yy > 84), -1)
     gate = ((np.abs(xx - cx + .5) < 11) & (yy >= y - 22) & (yy <= y)) | (np.hypot(xx - cx + .5, (yy - (y - 22)) * 1.05) < 11) & (yy <= y - 22)
-    ring = grow(grow(grow(gate))) & (yy <= y)
-    ang = np.degrees(np.arctan2(yy - (y - 22), xx - cx + .5))
-    c.fill(ring, 'stone', np.where(xx < cx, 5, 3) - ((np.where(yy < y - 22, ang // 22, yy // 6) % 2) == 0))
+    far = np.hypot(xx - cx + .5, yy - (y - 22))
+    arch = (far < 16.6) & (yy < y - 22) | (np.abs(xx - cx + .5) < 16) & (yy >= y - 22) & (yy <= y)
+    turn = np.degrees(np.arctan2(y - 22 - yy, cx - .5 - xx))  # 0 at its left foot, 180 at its right
+    stone = np.where(yy < y - 22, 40 + (turn + 10) // 20, (yy - y) // 6)
+    c.fill(arch, 'stone', 1)
+    ring = arch & move(arch, 0, 1) & move(arch, 1, 0) & move(arch, -1, 0) | arch & (yy > y - 3)
+    c.fill(ring, 'stone', np.where(xx < cx + 3, 5, 4) - (stone % 2 == 0))
+    c.fill(ring & ((stone != move(stone, 1, 0)) & (yy < y - 22) | (stone != move(stone, 0, 1)) & ((yy >= y - 22) | (np.abs(xx - cx) > 10))), 'stone', 2)
     c.fill(grow(gate) & (yy <= y), 'stone', 0)
-    warm = np.hypot((xx - cx) / 14, (yy - y) / 26) + (noise(c.h, c.w, 4, 83) - .5) * .4
-    c.fill(gate, 'timber', np.where(warm < .55, 1, 0)); c.fill(gate & (warm > .95), 'ink', 0)
-    c.glow = np.where(gate, np.where(warm < .7, C('flame', 3), np.where(warm < 1.15, C('flame', 2), C('flame', 1))), c.glow)
-    for x in range(cx - 9, cx + 10, 4):  # the portcullis, never quite down
-        r = y - 25 + (abs(x - cx) < 6)
-        c.rect(x, y - 33, x, r, C('slate', 3)); c.rect(x + 1, y - 33, x + 1, r - 1, C('slate', 1)); c.glow[y - 33:r + 1, x:x + 2] = np.where(c.a[y - 33:r + 1, x:x + 2], C('hair', 0), -1)
-    c.rect(cx - 10, y - 28, cx + 9, y - 28, C('slate', 2)); c.glow[y - 28, cx - 10:cx + 10] = C('hair', 0)
-    c.rect(cx - 14, y - 2, cx + 13, y, C('stone', 3)); c.rect(cx - 13, y - 2, cx + 12, y - 2, C('stone', 5)); c.rect(cx - 13, y - 1, cx + 12, y - 1, C('stone', 4))
-    stuck(c, cx - 7, y - 54, ('aaaaaaaaaaaa', 'abbbbbbccccd', 'abybybyccccd', 'abyyyyyccccd', 'abbyzzccccc d'.replace(' ', ''), 'abbyzzcccccd', 'abyyzzzccccd', '.abbbbccccd.', '.abbbbcccdd.', '..abbbcccd..', '...abbccd...', '....addd....'),
-          {'a': C('flame', 3), 'd': C('hair', 2), 'b': C('red', 2), 'c': C('red', 1), 'y': C('flame', 3), 'z': C('flame', 2)})
-    lamp = hang(c, cx + 15, y - 26, TURRET, TURRET_KEY); hang(c, cx - 16, y - 26, TURRET, TURRET_KEY, left=True)
+    # the hall behind it: flags, a runner, a fire at the far end
+    c.fill(gate, 'ink', 0)
+    far = (yy - (y - 13)) / 13  # now 0 at the back of the floor, 1 on the sill
+    floor = gate & (yy >= y - 13)
+    c.fill(floor, 'stone', np.where(far > .55, 1, 0))
+    runner = floor & (np.abs(xx - cx + .5) < 3 + 3.6 * far)
+    c.fill(runner, 'red', np.where(far > .6, 2, np.where(far > .25, 1, 0))); c.fill(runner & ~move(runner, 1, 0) | runner & ~move(runner, -1, 0), 'flame', np.where(far > .6, 2, 0))
+    c.rect(cx - 2, y - 17, cx + 1, y - 14, C('flame', 0)); c.rect(cx - 1, y - 16, cx, y - 14, C('flame', 2))
+    warm = np.hypot((xx - cx + .5) / 12, (yy - y + 15) / 15) + (noise(c.h, c.w, 4, 83) - .5) * .4
+    c.glow = np.where(gate, np.where(warm < .45, C('flame', 4), np.where(warm < .8, C('flame', 3), np.where(warm < 1.2, C('flame', 2), C('flame', 1)))), c.glow)
+    c.glow = np.where(runner, C('red', 2), c.glow)
+    bars = Cel(c.w, c.h)  # the portcullis, never quite down
+    for x in range(cx - 10, cx + 11, 4):
+        r = y - 24 + (abs(x - cx) < 7) * 2
+        bars.rect(x, y - 33, x, r, C('slate', 4)); bars.rect(x + 1, y - 33, x + 1, r - 1, C('slate', 2))
+    for r in (y - 31, y - 27):
+        bars.rect(cx - 11, r, cx + 10, r, C('slate', 3))
+    c.c = np.where(bars.a & gate, bars.c, c.c); c.glow = np.where(bars.a & gate, C('timber', 1), c.glow)
+    c.rect(cx - 17, y - 2, cx + 16, y, C('stone', 3)); c.rect(cx - 16, y - 2, cx + 15, y - 2, C('stone', 5)); c.rect(cx - 16, y - 1, cx + 15, y - 1, C('stone', 4))
+    stuck(c, cx - 7, y - 56, CREST, {'a': C('flame', 3), 'd': C('hair', 2), 'b': C('red', 2), 'c': C('red', 1), 'y': C('flame', 3), 'z': C('flame', 2)})
+    lamp = hang(c, cx + 17, y - 26, TURRET, TURRET_KEY); hang(c, cx - 18, y - 26, TURRET, TURRET_KEY, left=True)
     sway += [banner(c, 43, 88, 11, 34), banner(c, 117, 88, 11, 34, late=0)]
+    for x, r, n in ((13, y, 7), (22, y, 4), (128, y, 6), (148, y, 5), (36, 81, 5), (100, y, 4)):
+        moss(c, x, r, n)
     c.line(113, 62, 126, 64, C('timber', 4))
     sway.append([113, 62, 13, 14])
     stuck(c, 113, 62, DRAWERS, {'w': C('plaster', 5), 'b': C('plaster', 2), 'r': C('red', 2), 't': C('timber', 4)})
@@ -1122,32 +1159,36 @@ def pot(cel, x, y, seed, ramp='red'):
     cel.rect(x, y - 5, x + 8, y - 5, C('flame', 2)); cel.rect(x, y - 5, x + 3, y - 5, C('flame', 3))
 
 
-def shield(cel, cx, cy, r=6):
+def shield(cel, cx, cy):
+    """Round, quartered in gold, 13 across."""
     yy, xx = grid_of(cel)
     d = np.hypot(xx - cx, yy - cy)
     one = Cel(cel.w, cel.h)
     late = xx + yy > cx + cy
-    one.fill(d <= r, 'slate', np.where(late, 2, 4)); one.fill(d <= r - 1.4, 'red', np.where(late, 1, 2)); one.fill((d <= r - 1.4) & ((np.abs(xx - cx) < 1) | (np.abs(yy - cy) < 1)), 'flame', np.where(late, 2, 3))
+    one.fill(d <= 6, 'slate', np.where(late, 2, 4)); one.fill(d <= 4.6, 'red', np.where(late, 1, 2)); one.fill((d <= 4.6) & ((np.abs(xx - cx) < 1) | (np.abs(yy - cy) < 1)), 'flame', np.where(late, 2, 3))
     one.fill(d <= 1.6, 'flame', 3)
     one.outline(); cel.put(one, 0, 0)
 
 
 def spear(cel, x, y0, y1, lean, broom=False):
+    """Its foot at `x`, `y1`; it leans `lean` px a row. A broom is the same thing, better employed."""
+    one = Cel(cel.w, cel.h)
     for y in range(y0, y1 + 1):
-        a = x + (y1 - y) * lean
-        cel.dot(a, y, C('timber', 5)); cel.dot(a + 1, y, C('timber', 2)); cel.dot(a - 1, y, INK); cel.dot(a + 2, y, INK)
+        a = round(x + (y1 - y) * lean)
+        one.dot(a, y, C('timber', 5)); one.dot(a + 1, y, C('timber', 3))
     a = round(x + (y1 - y0) * lean)
     if broom:
-        stuck(cel, a - 4, y0 - 8, ('.bb.bb.', 'abbabbc', 'aabbabc', 'aababbc', '.aabbc.', '..rrr..', '..abc..'), {'a': C('thatch', 5), 'b': C('thatch', 4), 'c': C('thatch', 2), 'r': C('red', 2)})
+        one.map(a - 3, y0 - 7, ('.bb.bb.', 'abbabbc', 'aabbabc', 'aababbc', '.aabbc.', '..rrr..', '..abc..'), {'a': C('thatch', 5), 'b': C('thatch', 4), 'c': C('thatch', 2), 'r': C('red', 2)})
     else:
-        stuck(cel, a - 2, y0 - 8, ('..a..', '..a..', '.aab.', '.aab.', '.aab.', '..b..', '..c..'), {'a': C('slate', 5), 'b': C('slate', 3), 'c': C('flame', 2)})
+        one.map(a - 2, y0 - 7, ('..a...', '..ab..', '.aabb.', '.aabb.', '.aabb.', '..ab..', '..cd..'), {'a': C('slate', 5), 'b': C('slate', 3), 'c': C('flame', 3), 'd': C('hair', 1)})
+    one.outline(); cel.put(one, 0, 0)
 
 
-def slates(cel, x0, x1, top, foot, seed, sag=1.5, hip=4, sun=4.0):
+def slates(cel, x0, x1, top, foot, seed, sag=1.5, hip=4):
     """A slope of blue slates, its ridge of lead."""
     yy, xx = grid_of(cel)
     m, line, f = pitch(cel, x0, x1, top, foot, seed, sag, hip)
-    base = sun - (xx - x0) / (x1 - x0) * 1.3 - f * .6 + (noise(cel.h, cel.w, 28, seed, 13) - .5) * 1.1
+    base = 4 - (xx - x0) / (x1 - x0) * 1.3 - f * .6 + (noise(cel.h, cel.w, 28, seed, 13) - .5) * 1.1
     tiled(cel, m, yy - line, xx - x0, base, seed + 1, 'slate', np.clip(.15 + .8 * noise(cel.h, cel.w, 20, seed + 2, 12), 0, 1), SLATE)
     if hip > 8:
         cel.shade(m & (xx > x1 - (hip + 7) * (1 - f) - 4), -1)
@@ -1179,9 +1220,24 @@ def guard_a():
         c.rect(x, 5, x + 1, 9, C('flame', 2)); c.rect(x, 5, x, 7, C('flame', 4))
     d = guard_door(c, cx, y, 'red')
     lamp = hang(c, cx + 12, y - 26, TURRET, TURRET_KEY)
-    spear(c, 19, y - 21, y - 1, .10); spear(c, 26, y - 22, y - 1, -.02); spear(c, 34, y - 19, y - 1, -.12, True)
-    shield(c, 24, y - 6)
+    for x, broom in ((18, False), (25, False), (32, True)):
+        spear(c, x, y - 21, y - 1, 0, broom)
+    c.rect(15, y - 17, 36, y - 16, C('timber', 4)); c.rect(15, y - 15, 36, y - 15, C('timber', 0))  # the rack
+    shield(c, 23, y - 6)
     return done(c, p, d, [], lamp)
+
+
+BELL = '''
+....k....
+...abb...
+..aabbc..
+..aabbc..
+..aabbc..
+..aabbc..
+.aaabbcc.
+aaaabbccc
+bbbbbcccc
+....k....'''.split()
 
 
 def guard_b():
@@ -1197,7 +1253,7 @@ def guard_b():
     c.rect(17, 14, 39, 15, C('timber', 4)); c.rect(17, 16, 39, 16, C('timber', 1))
     for j in range(9):
         c.rect(27 - j * 14 // 8 - 1, 5 + j, 28, 5 + j, C('slate', 4 - (j % 4 == 3))); c.rect(29, 5 + j, 29 + j * 14 // 8 + 1, 5 + j, C('slate', 2 - (j % 4 == 3)))
-    stuck(c, 23, 15, ('....k....', '...abb...', '..aabbc..', '..aabbc..', '..aabbc..', '..aabbc..', '.aaabbcc.', 'aaaabbccc', 'bbbbbcccc', '....k....'), {'a': C('flame', 3), 'b': C('flame', 2), 'c': C('hair', 1), 'k': C('slate', 1)})
+    stuck(c, 23, 15, BELL, {'a': C('flame', 3), 'b': C('flame', 2), 'c': C('hair', 1), 'k': C('slate', 1)})
     # the turret at the corner
     drum(c, 68, 10, 28, 52, 102, 3)
     for j in range(8):
@@ -1223,7 +1279,7 @@ def steps(cel, x, y0, y1, w, late=0):
 
 
 def grey_house():
-    """The cook's: slates between two stepped gables, and geraniums in her husband's helmet."""
+    """The cook's: moss and slates between two stepped gables, geraniums in two old helmets."""
     c, p = plot(5, 3)
     y, cx = p.y, p.door(2)
     ashlar(c, 13, 48, 90, y, 111, 3, 7, 14)
@@ -1231,6 +1287,8 @@ def grey_house():
     window(c, 17, y - 25, LANCET, key=DRESSED); window(c, 28, y - 25, LANCET, key=DRESSED); window(c, 76, y - 25, LANCET, key=DRESSED)
     slates(c, 12, 91, 15, y - 33, 113, 1.5, 2)
     steps(c, 9, 11, y - 32, 8); steps(c, 87, 11, y - 32, 8, 1)
+    for x, r, n in ((19, 53, 7), (47, 46, 5), (63, 53, 6), (80, 39, 5)):
+        moss(c, x, r, n)
     smoke = chimney(c, 72, 3, 20, 114, 12)
     d = guard_door(c, cx, y, 'blue')
     lamp = hang(c, cx + 12, y - 26, TURRET, TURRET_KEY)
@@ -1270,12 +1328,12 @@ def grey_house_b():
 # ---- Frostgate
 
 
-def logs(cel, x0, y0, x1, y1, seed, base=3, thick=6, left=True, right=True):
+def logs(cel, x0, y0, x1, y1, seed, base=3):
     """Round logs lying one on the other: a lit back, a dark seam, a knot now and then; at the corners, their cut ends."""
     g = rng(seed)
-    for y in range(y0, y1 + 1, thick):
+    for y in range(y0, y1 + 1, 6):
         t = base + int(g.choice([0, 0, 0, 0, 1, -1]))
-        for j, k in enumerate((0, 1, 0, 0, -1, -2)[:thick]):
+        for j, k in enumerate((0, 1, 0, 0, -1, -2)):
             if y + j <= y1:
                 cel.rect(x0, y + j, x1, y + j, C('timber', t + k))
         if y + 2 <= y1:  # the light runs along some of its back
@@ -1283,9 +1341,8 @@ def logs(cel, x0, y0, x1, y1, seed, base=3, thick=6, left=True, right=True):
             cel.rect(a, y + 1, min(x1, a + int(g.integers(8, 26))), y + 1, C('timber', t + 2))
             a = int(g.integers(x0 + 3, x1 - 3))
             cel.rect(a, y + 2, a + 2, y + 3, C('timber', t - 1)); cel.dot(a + 1, y + 2, C('timber', t - 2))
-        for x, on in ((x0 - 3, left), (x1 - 3, right)):
-            if on and y + 5 <= y1 + 1:
-                late = x > x0
+        if y + 5 <= y1 + 1:
+            for x, late in ((x0 - 3, 0), (x1 - 3, 1)):
                 cel.map(x, y, ('ebbbbe', 'baaaac', 'baddac', 'baadac', 'caaaac', 'ecccce'), {'a': C('timber', 5 - late), 'b': C('timber', 3 - late), 'c': C('timber', 1), 'd': C('timber', 3), 'e': C('timber', 0)})
 
 
@@ -1300,11 +1357,11 @@ def lobes(n, base, seed, x0, x1, deep=(2, 6), wide=(5, 10)):
     return out
 
 
-def snow(cel, mask, seed, calm=.5):
+def snow(cel, mask, seed):
     """A thick coat: bright on its back, blue in its hollows, bluer still under its lip."""
     down, up, right = reach(mask, 'down'), reach(mask, 'up'), reach(mask, 'right')
     soft, fine = noise(cel.h, cel.w, 17, seed, 8), noise(cel.h, cel.w, 5, seed + 1, 3)
-    t = np.where(soft > calm + .12, 5, np.where(soft < calm - .16, 3, 4))
+    t = np.where(soft > .62, 5, np.where(soft < .34, 3, 4))
     t = np.where(right < 4 + 7 * fine, np.minimum(t, 3), t)
     t = np.where(down <= 5 + 3 * fine, np.minimum(t, 3), t)
     t = np.where(up <= 2, 5 - (right < 9), t)
@@ -1324,8 +1381,8 @@ def icicles(cel, foot, xs, seed):
                 cel.dot(x + 1, y + j, C('snow', 2))
 
 
-def snow_slope(c, x0, x1, top, foot, seed, thick=5, bare=()):
-    """A front slope of dark shakes under its winter; `bare`: (x, y, rx, ry) where it slid off or melted. Returns the snow."""
+def snow_slope(c, x0, x1, top, foot, seed, thick=5):
+    """A front slope of dark shakes under its winter."""
     yy, xx = grid_of(c)
     m, line, f = pitch(c, x0, x1, top, foot, seed, 2, 5)
     tiled(c, m, yy - line, xx, 2.9 - (xx - x0) / (x1 - x0) * 1.1, seed + 1, 'timber', .7, SLATE)
@@ -1336,11 +1393,8 @@ def snow_slope(c, x0, x1, top, foot, seed, thick=5, bare=()):
     crest = line[0] - thick + 10 * (1 - np.sqrt(1 - (1 - end) ** 2)) + 1.3 * np.sin(x / 7 + seed)
     lip = lobes(c.w, foot - 6, seed + 2, x0 - 2, x1 - 4)
     s = (yy >= crest) & (yy <= lip) & (xx >= x0 - 1 + 4 * (1 - f)) & (xx <= x1 + 1 - 4 * (1 - f))
-    for bx, by, rx, ry in bare:
-        s &= ~ellipse(c.h, c.w, bx, by, rx, ry)
     c.shade(move(s, 0, 2) & ~s & m, -1)
     snow(c, s, seed + 3)
-    return s
 
 
 HEARTH = '''
@@ -1380,6 +1434,35 @@ def woodpile(cel, x, y, n, rows, seed):
     snow(cel, ellipse(cel.h, cel.w, x + n * 3 - .5, top, n * 3 + 1.5, 5.5) & (yy <= top + 1 + (np.sin(xx * .9) > .2)), seed)
 
 
+SKIS = '''
+..a...a......
+.ab..ab......
+abc.abc......
+abc.abc....k.
+abc.abc...k.k
+www.www...kkk
+rrs.rrs....t.
+www.www....t.
+abc.abc....t.
+abc.abc....t.
+abc.abc....t.
+abc.abc....t.
+kkk.kkk....t.
+kiikiik....t.
+kkk.kkk....t.
+abc.abc....t.
+abc.abc....t.
+abc.abc....t.
+abc.abc....t.
+abc.abc...iii
+abc.abc..i.t.i
+abc.abc...iii
+abc.abc....t.
+abc.abc....t.
+abc.abc....t.'''.split()
+SKIS_KEY = {'a': C('blue', 5), 'b': C('blue', 4), 'c': C('blue', 2), 'w': C('plaster', 5), 'r': C('red', 3), 's': C('red', 1), 'k': C('timber', 0), 'i': C('slate', 4), 't': C('timber', 5)}
+
+
 def frost_house():
     """Deep eaves, deeper snow; skis by the door, and a wreath on it because it is always nearly winter's end."""
     c, p = plot(5, 3)
@@ -1416,13 +1499,7 @@ def frost_house():
     w.fill((r < 4.6) & (r > 1.6), 'pine', np.where(xx + yy < cx + y - 18, 4, 2)); w.rect(cx - 2, y - 14, cx + 1, y - 13, C('red', 3)); w.dot(cx - 4, y - 19, C('red', 4)); w.dot(cx + 3, y - 20, C('red', 3))
     c.put(w, 0, 0)
     lamp = hang(c, cx + 12, y - 27, SNOW_LAMP, SNOW_KEY)
-    for k, (a, lean) in enumerate(((77, .06), (82, .02))):  # skis
-        for r_ in range(y - 31, y):
-            b = a + (y - r_) * lean + (2 if r_ < y - 29 else 0)
-            for i, t in enumerate((3, 2, 1)):
-                c.dot(b + i, r_, C('blue', t))
-            c.dot(b - 1, r_, INK); c.dot(b + 3, r_, INK)
-    c.rect(75, y - 17, 87, y - 16, C('rust', 3))
+    stuck(c, 74, y - 27, SKIS, SKIS_KEY)
     return done(c, p, d, [], lamp)
 
 
@@ -1453,7 +1530,7 @@ def frost_hut():
     return done(c, p, d, [smoke], None)
 
 
-def dome(cel, cx, foot, half, tall, seed):
+def dome(cel, cx, foot, half, tall):
     """Copper gone green, in gores, a bright band at its foot; new sheets where the old ones went. Returns its mask."""
     yy, xx = grid_of(cel)
     m = ellipse(cel.h, cel.w, cx, foot, half, tall) & (yy <= foot)
@@ -1466,24 +1543,29 @@ def dome(cel, cx, foot, half, tall, seed):
     t = light - (inside < 22.5 / np.maximum(half * np.cos(np.radians(a - 90)) * .39, 1.2)) - ring
     cel.fill(m, 'water', np.clip(t, 1, 5))
     new = m & (((gore == 5) & (up > .38) & (up < .72)) | ((gore == 1) & (up < .38)))
-    cel.fill(new, 'hair', np.clip(np.where(gore == 5, 2, 3) - ring, 0, 4)); cel.shade(new & (inside < 3), -1)
+    cel.fill(new, 'copper', np.where(gore == 5, 2, 4) - ring - (inside < 3))
     return m
 
 
-def tube(cel, x0, y0, x1, y1, w0, w1, ramp='flame'):
-    """A telescope from its eyepiece to its glass, in three draws, its far end the widest."""
+def scope(cel, x0, y0):
+    """The telescope, from its eyepiece at (`x0`, `y0`) up to the left: three draws of old brass, and a scarf, knitted, because of the wind.
+    Returns the scarf's box, for the same wind."""
     yy, xx = grid_of(cel)
-    n = np.hypot(x1 - x0, y1 - y0)
-    along = ((xx - x0) * (x1 - x0) + (yy - y0) * (y1 - y0)) / n
-    off = ((xx - x0) * (y1 - y0) - (yy - y0) * (x1 - x0)) / n
-    f = along / n
-    wide = np.select([f < .36, f < .70], [w0, (w0 + w1) / 2], w1) + (np.abs(f - .36) < .04) + (np.abs(f - .70) < .04) + (f > .95) * 1.2
-    m = (along >= 0) & (along <= n) & (np.abs(off) <= wide)
-    t = np.select([off > wide * .45, off > -wide * .2, off > -wide * .65], [3, 2, 1], 0) if x1 < x0 else np.select([off < -wide * .45, off < wide * .2, off < wide * .65], [3, 2, 1], 0)
-    cel.fill(m, ramp, t)
-    cel.fill(m & ((np.abs(f - .36) < .04) | (np.abs(f - .70) < .04) | (f > .95)), 'hair', np.clip(t + 1, 0, 4))
-    cel.fill(m & (n - along < 1.6), 'blue', 3)
-    return m
+    far, off = (x0 - xx) + (y0 - yy), (xx - x0) - (yy - y0)
+    half = np.select([far < 9, far < 12, far < 28, far < 32, far < 52], [2, 5, 4, 7, 6], 8)
+    ring = ((far >= 9) & (far < 12)) | ((far >= 28) & (far < 32)) | (far >= 52)
+    m = (far >= 0) & (far <= 58) & (np.abs(off) <= half)
+    f = off / half
+    one = Cel(cel.w, cel.h)
+    one.fill(m, 'thatch', np.select([f > .55, f > .05, f > -.5], [5, 4, 3], 2) - ((far % 58) < 1))
+    one.fill(m & ring, 'copper', np.select([f > .4, f > -.3], [4, 3], 2))
+    one.fill(m & (far > 56), 'blue', np.where(off > 0, 4, 3))
+    wool = (far >= 33) & (far < 45) & (np.abs(off) <= 7)
+    one.fill(wool, 'red', np.where(off > 1, 3, 2)); one.fill(wool & ((far // 2) % 3 == 1), 'plaster', np.where(off > 1, 5, 3))
+    a, b = x0 - 23, y0 - 17
+    one.map(a, b, ('rrrRR', 'wwwvv', 'rrrRR', 'rrrRR', 'wwwvv', '.rrrRR', '.rrrRR', '.wwwvv', '..rrrR', '..rrrR', '..w.wv'), {'r': C('red', 3), 'R': C('red', 1), 'w': C('plaster', 5), 'v': C('plaster', 2)})
+    one.outline(); cel.put(one, 0, 0)
+    return [a, b, 6, 11]
 
 
 STAR = '''
@@ -1512,23 +1594,18 @@ def observatory():
     drum(c, cx, 25, 40, y, 156, 3)
     c.shade((xx > cx + 25) & (xx < cx + 31) & (yy > y - 30), -1)
     corbels(c, cx - 27, cx + 27, 44)
-    for x, late in ((cx - 20, 0), (cx + 12, 1)):
+    for x in (cx - 20, cx + 12):
         window(c, x, 57, LANCET, key=DRESSED)
-    m = dome(c, cx, 40, 30, 31, 157)
+    m = dome(c, cx, 40, 30, 31)
     slit = (np.abs(xx - (cx - 7) + (40 - yy) * .16) < 4.4) & m & (yy < 38) & (yy > 12)
     c.fill(grow(slit) & m, 'rust', np.where(xx < cx - 7, 4, 1)); c.fill(slit, 'ink', 1)
-    c.glow = np.where(slit & (yy > 24), C('flame', 1), c.glow)
-    c.rect(cx - 32, 39, cx + 32, 42, C('hair', 2)); c.rect(cx - 32, 39, cx + 32, 39, C('hair', 4)); c.rect(cx - 32, 42, cx + 32, 42, C('hair', 0)); c.rect(cx + 14, 39, cx + 32, 41, C('hair', 1))
+    c.glow = np.where(slit, np.where(yy > 31, C('flame', 4), np.where(yy > 21, C('flame', 3), C('flame', 2))), c.glow)
+    c.rect(cx - 32, 39, cx + 32, 42, C('copper', 3)); c.rect(cx - 32, 39, cx + 32, 39, C('copper', 5)); c.rect(cx - 32, 42, cx + 32, 42, C('copper', 1)); c.rect(cx + 14, 39, cx + 32, 41, C('copper', 2))
     # what she has not swept yet
     s = m & (xx > cx + 9) & (yy > 22 + 5 * noise(1, c.w, 5, 158)[0]) & (yy < 39) & (((xx - cx) / 30) ** 2 + ((yy - 40) / 31) ** 2 > .52)
     snow(c, s, 159)
     c.rect(cx + 15, 37, cx + 33, 39, C('snow', 4)); c.rect(cx + 15, 39, cx + 33, 39, C('snow', 2))
-    t = Cel(c.w, c.h)
-    body = tube(t, cx - 3, 33, cx - 33, 6, 3.0, 5.0)
-    wrap = body & (np.abs(((xx - cx + 3) * -30 + (yy - 33) * -27) / 40.4 - 20) < 3.2)
-    t.fill(wrap, 'red', np.where((xx - yy) % 4 < 2, 3, 2)); t.map(cx - 21, 24, ('aab', 'aab', 'bbc', 'aab', 'aab', 'bbc', 'aab', 'a.b'), {'a': C('red', 3), 'b': C('red', 2), 'c': C('red', 1)})
-    t.outline(); c.put(t, 0, 0)
-    sway = [[cx - 22, 24, 5, 9]]
+    sway = [scope(c, cx - 2, 37)]
     d = snow_door(c, cx, y, 'blue', MOON)
     stuck(c, cx - 6, y - 43, STAR, {'a': C('flame', 3), 'b': C('flame', 1)})
     lamp = hang(c, cx + 13, y - 27, SNOW_LAMP, SNOW_KEY)
@@ -1536,8 +1613,8 @@ def observatory():
     c.rect(118, 24, 118, 52, C('timber', 4)); c.rect(119, 24, 119, 52, C('timber', 1))
     c.line(111, 25, 126, 23, C('slate', 3))
     for a, b in ((109, 24), (117, 21), (125, 22)):
-        c.map(a, b, ('ab', 'ab', '.b'), {'a': C('hair', 3), 'b': C('hair', 1)})
-    spear(c, 34, 42, 62, -.16, True)
+        c.map(a, b, ('ab', 'ab', '.b'), {'a': C('copper', 4), 'b': C('copper', 2)})
+    spear(c, 31, 44, 62, .16, True)
     return done(c, p, d, [], lamp, sway=sway)
 
 
@@ -1586,7 +1663,7 @@ def lodge(step):
             snow(c, ellipse(c.h, c.w, a + w / 2 - .5, 29 if a < 60 else 27, w / 2 + 1, 3.4) & (yy <= (29 if a < 60 else 27)), 163 + a)
         woodpile(c, 44, y, 5, 2, 165)
         stuck(c, 53, y - 25, AXE, {'a': C('slate', 5), 'b': C('slate', 3), 'c': C('slate', 2), 't': C('timber', 5), 'u': C('timber', 3)})
-        c.map(16, 40, ('ppppppp', 'pkkpkpq', 'pkpppkq', 'pkkkkkq', 'ppppppq', 'pkkpkpq', '.qqqqqq'), {'p': C('plaster', 5), 'q': C('plaster', 3), 'k': C('blue', 1)})
+        stuck(c, 15, 39, ('ppppppppp', 'ppppkpppq', 'pppkkkppq', 'ppkkkkkpq', 'pppkpkppq', 'pppkpkppq', 'ppppppppq', '.qqqqqqqq'), {'p': C('plaster', 5), 'q': C('plaster', 3), 'k': C('blue', 2)})  # the plan of it
         return done(c, p, None)
     logs(c, 16, y - 29, 71, y - 5, 166, 3)
     rubble(c, 13, y - 4, 74, y, 167, 3, 4)
@@ -1600,7 +1677,7 @@ def lodge(step):
             beam(c, x0 + 3, r, x1 - 3, r, 3, lift=1)
         sh = m & (xx < 40 - (yy - top) * .25 + 5 * (noise(c.h, 1, 6, 169)[:, :1] > .5))
         tiled(c, sh, yy - line, xx, 3.4 - f * .5, 170, 'timber', .7, SLATE)
-        s = sh & (yy < foot - 9 + 0 * xx); lip = lobes(c.w, foot - 16, 171, 4, 38)
+        lip = lobes(c.w, foot - 16, 171, 4, 38)
         crest = line[0] - 4
         snow(c, (yy >= crest) & (yy <= lip) & (xx >= 8) & (xx < 34 - (yy - top) * .25), 172)
         eave(c, x0, x1, foot + 1, 173, 5)
@@ -1640,12 +1717,12 @@ def chain(cel, pts):
             stuck(cel, round(x) - 4, round(y) - 3, LINK, key)
 
 
-def hung(x0, y0, x1, y1, dip, step=6.0):
-    """Points `step` px apart along a chain that hangs between two others."""
+def hung(x0, y0, x1, y1, dip):
+    """Points 6 px apart along a chain that hangs between two others."""
     t = np.linspace(0, 1, 400)
     x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + dip * 4 * t * (1 - t)
     run = np.concatenate([[0], np.cumsum(np.hypot(np.diff(x), np.diff(y)))])
-    at = np.arange(0, run[-1], step)
+    at = np.arange(0, run[-1], 6)
     return list(zip(np.interp(at, run, x), np.interp(at, run, y)))
 
 
@@ -1664,30 +1741,68 @@ aabbbbbbbbbbbbb..
 ..tuuutuuutu.....'''.split()
 
 
+TUB = '''
+.........tu...
+........tu.u..
+..aaaaatuaut..
+.awwwwtuWWuac.
+.abWWWWWWWccc.
+.aabbbbbbbbcc.
+.iiiiiiiijjjj.
+.aabbbbbbbbcc.
+.aabbbbbbbbcc.
+.iiiiiiiijjjj.
+.aabbbbbbbbcc.
+..abbbbbbbcc..'''.split()  # tongs left in it
+
+
+def horn(cel, bend, late):
+    """Along the bend of three points, from its root to its tip: ringed, worn, lit from the left."""
+    yy, xx = grid_of(cel)
+    t = np.linspace(0, 1, 90)[:, None, None]
+    (x0, y0), (x1, y1), (x2, y2) = bend
+    px, py = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * x1 + t * t * x2, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * y1 + t * t * y2
+    d = np.hypot(xx - px, yy - py) / (1.2 + 8.6 * (1 - t) ** .85)
+    k = d.argmin(0)
+    one = Cel(cel.w, cel.h)
+    m = d.min(0) <= 1
+    side = (xx - px[k, 0, 0]) / (1.2 + 8.6 * (1 - k / 89) ** .85)
+    turn = (k / 89 * 8.5 + side * side * .35) % 1
+    one.fill(m, 'basalt', np.select([side < -.45, side < .15, side < .6], [5, 4, 3], 2) - late - ((turn < .24) & (k > 3)) * 2 + ((turn > .24) & (turn < .42) & (side < .2)))
+    one.outline(); cel.put(one, 0, 0)
+
+
 def morvax_forge():
     """The old smith cut his forge in the rock, and the rock, he says, was already like that: two tired eyes, horns, a mouth
-    of fire. It breathes its smoke. The chain he made for a dragon hangs over its brow, one link cut."""
+    of fire. It breathes its smoke. He made it spectacles when he made his own; the chain he made for a dragon hangs over
+    its brow, one link cut."""
     c, p = plot(7, 4)
     y, cx = p.y, p.door(3)
     yy, xx = grid_of(c)
     P = lambda *q: poly(c.h, c.w, q)
-    whole = P((5, y), (8, 88), (4, 74), (10, 62), (9, 50), (16, 38), (10, 22), (12, 5), (21, 15), (30, 23), (40, 27), (50, 19), (60, 22), (68, 16), (78, 21),
-              (88, 18), (96, 27), (107, 23), (115, 15), (124, 5), (126, 22), (120, 38), (127, 50), (126, 62), (132, 76), (128, 90), (131, y))
+    whole = P((5, y), (8, 88), (4, 74), (10, 62), (9, 50), (16, 38), (24, 31), (32, 26), (40, 28), (50, 19), (60, 22), (68, 16), (78, 21),
+              (88, 18), (96, 28), (104, 26), (112, 31), (120, 38), (127, 50), (126, 62), (132, 76), (128, 90), (131, y))
     c.fill(whole, 'basalt', 2)
     for t, q in ((3, ((8, 88), (10, 62), (16, 38), (30, 42), (24, 62), (22, 84), (15, y), (5, y))), (4, ((4, 74), (10, 62), (16, 60), (13, 78), (8, 88))),
-                 (4, ((16, 38), (10, 22), (12, 5), (16, 14), (21, 28), (27, 40))), (2, ((12, 5), (21, 15), (30, 23), (40, 27), (27, 40), (21, 28), (16, 14))),
                  (4, ((40, 27), (50, 19), (60, 22), (56, 36), (34, 46), (27, 40))), (3, ((60, 22), (68, 16), (72, 28), (68, 50), (56, 36))), (2, ((68, 16), (78, 21), (82, 38), (68, 50), (72, 28))),
-                 (3, ((78, 21), (88, 18), (96, 27), (109, 42), (100, 46), (82, 38))), (3, ((96, 27), (107, 23), (115, 15), (124, 5), (118, 20), (113, 32), (109, 42))),
-                 (1, ((124, 5), (126, 22), (120, 38), (109, 42), (113, 32), (118, 20))), (1, ((120, 38), (127, 50), (126, 62), (132, 76), (128, 90), (131, y), (117, y), (112, 80), (106, 60), (109, 42))),
+                 (3, ((78, 21), (88, 18), (96, 27), (109, 42), (100, 46), (82, 38))),
+                 (2, ((96, 28), (104, 26), (112, 31), (120, 38), (109, 42))),
+                 (1, ((120, 38), (127, 50), (126, 62), (132, 76), (128, 90), (131, y), (117, y), (112, 80), (106, 60), (109, 42))),
                  (2, ((120, 44), (126, 52), (124, 64), (116, 58))), (2, ((118, 72), (130, 78), (127, 90), (117, 88))),
                  (3, ((34, 46), (56, 36), (68, 50), (62, 62), (52, 72), (30, 74), (24, 62))), (2, ((68, 50), (82, 38), (100, 46), (106, 60), (104, 74), (86, 72), (74, 62)))):
         m = P(*q) & whole
         c.fill(m, 'basalt', t)
         edge = m & (~move(m, 1, 0) | ~move(m, 0, 1))  # the side of a plane that meets the sun
         c.shade(edge & (noise(c.h, c.w, 7, 201 + t, 7) > .42), 1)
+    n = noise(c.h, c.w, 13, 204, 6)  # it has weathered: pale where it flaked, dark where water runs
+    c.shade(whole & (n > .68), 1); c.shade(whole & (n < .27), -1)
+    wet = noise(c.h, c.w, 3.2, 205, 26)
+    c.shade(whole & (wet > .74) & (yy > 60), -1)
+    c.c = np.where(whole, tidy(c.c, whole, 2), c.c)
     for q in (((14, 92), (20, 80), (18, 70)), ((44, 30), (47, 38), (43, 44)), ((90, 24), (93, 34), (100, 38)), ((122, 96), (119, 84), (123, 76)), ((32, 98), (28, 88), (31, 80)), ((104, 96), (108, 86), (105, 78))):
         for (a, b), (d, e) in zip(q, q[1:]):
-            c.line(a, b, d, e, C('basalt', 1 if a < 110 else 0))
+            c.line(a, b, d, e, C('basalt', 1 if a < 110 else 0)); c.line(a + 1, b, d + 1, e, C('basalt', 4 if a < 60 else 3 if a < 110 else 2))
+    horn(c, ((25, 41), (5, 38), (8, 4)), 0); horn(c, ((110, 41), (130, 38), (127, 4)), 1)
     # its eyes: two round grates, heavy lids
     for ex, late in ((44, 0), (92, 1)):
         r = np.hypot(xx - ex, yy - 58)
@@ -1701,12 +1816,19 @@ def morvax_forge():
         s = 1 if late else -1  # the lid falls outwards: it is not angry, it is old
         lid = P((ex - s * 13, 46), (ex + s * 14, 49), (ex + s * 13, 59), (ex + s * 4, 56), (ex - s * 12, 53))
         c.fill(lid, 'basalt', 3 - late); c.fill(lid & ~move(lid, 0, 1), 'basalt', 5 - late); c.fill(lid & ~move(lid, 0, -1), 'basalt', 1 - late)
+    for ex, late in ((44, 0), (92, 1)):  # its spectacles
+        r = np.hypot(xx - ex, yy - 58)
+        c.fill((r < 11.2) & (r >= 9.4), 'slate', np.where(xx + yy < ex + 54, 5, np.where(xx + yy < ex + 64, 4, 3)) - late)
+        c.fill((r < 12.2) & (r >= 11.2) & (yy > 58), 'basalt', 0)
     # its muzzle, and the smoke's way out
     c.fill(P((54, 60), (62, 54), (75, 54), (82, 60), (90, 74), (91, y), (45, y), (46, 74)), 'basalt', 3)
     c.fill(P((72, 54), (75, 54), (82, 60), (90, 74), (91, y), (82, y), (80, 74)), 'basalt', 2)
     c.fill(P((54, 60), (62, 54), (75, 54), (74, 57), (62, 58), (55, 64)), 'basalt', 5)
+    for j, t in enumerate((5, 3, 1)):  # the bridge, across its nose
+        for x in range(54, 83):
+            c.dot(x, 57 - round(3.4 * np.sqrt(max(0, 1 - ((x - 68) / 14.5) ** 2))) + j, C('slate', t - (x > 72) * (j < 2)))
     for x in (61, 75):
-        m = ellipse(c.h, c.w, x, 64, 3.6, 2.3)
+        m = ellipse(c.h, c.w, x, 65, 3.6, 2.3)
         c.fill(grow(m), 'basalt', 1); c.fill(m, 'ink', 0)
         c.glow = np.where(m, C('flame', 0), c.glow)
     # its mouth
@@ -1725,23 +1847,27 @@ def morvax_forge():
         for j in range(7):
             a = x + s * (j // 2 if j < 6 else 2)
             c.rect(min(x, a) if s > 0 else x - (3 - j // 2), y - j, max(x + 3 - j // 2, x) if s > 0 else x, y - j, C('plaster', 4 if s > 0 else 2))
-    chain(c, hung(20, 24, 116, 24, 13)); chain(c, hung(119, 29, 122, 91, -2))
+    chain(c, hung(17, 27, 119, 27, 11)); chain(c, hung(121, 32, 122, 92, -2))
     stuck(c, 113, y - 6, ('.aaaa...', 'aa..aa..', 'a.....b.', 'ab...bb.', '.bbbbb..'), {'a': C('slate', 5), 'b': C('slate', 3)})
+    # what grows on ash, given time; and the tub where hot iron sings
+    for x, r, n_ in ((19, 88, 2), (27, y, 3), (58, 23, 2), (100, 45, 2), (108, y, 3)):
+        for i in range(-n_, n_ + 1):
+            c.line(x + i, r, x + i * 2, r - 6 + abs(i) * 2 - (i == 0), C('weed', 4 - (i > 0) - (x > 90)))
+    stuck(c, 89, y - 13, TUB, {'a': C('timber', 4), 'b': C('timber', 3), 'c': C('timber', 1), 'i': C('slate', 3), 'j': C('slate', 1), 'w': C('water', 4), 'W': C('water', 2), 't': C('slate', 4), 'u': C('slate', 2)})
     stuck(c, 17, y - 13, ANVIL, {'a': C('slate', 5), 'b': C('slate', 3), 'c': C('slate', 1), 't': C('timber', 3), 'u': C('timber', 2)})
-    return done(c, p, [cx - 11, y - 30, cx + 10, y], [(61, 62), (75, 62)], None)
+    return done(c, p, [cx - 11, y - 30, cx + 10, y], [(61, 63), (75, 63)], [cx, y - 10])  # the lamp is its fire
 
 
 # ---- by the way
 
 BOOTS = ('''
-..t...
-.aab..
+aaab..
 .aab..
 .aab..
 .aabb.
 .aaabb
 .kkkkk'''.split(), '''
-..t..
+aaab.
 .aab.
 .aab.
 .aabb
@@ -1763,20 +1889,19 @@ LETTER_KEY = {'T': C('timber', 5), 'R': C('timber', 1), 'w': C('plaster', 5), 'p
 def waystation():
     """The Post's hut, half way along a road. Whoever wears out a pair of boots getting here leaves them under the eave."""
     c, p = plot(3, 2)
-    y, cx = p.y, 23
-    wall(c, 12, y - 34, 59, y - 5, 211, 8)
-    rubble(c, 11, y - 6, 60, y, 212, 3, 4)
-    for x in (11, 38, 58):
+    y, cx = p.y, p.door(0)
+    wall(c, 9, y - 34, 61, y - 5, 211, 8)
+    rubble(c, 8, y - 6, 62, y, 212, 3, 4)
+    for x in (8, 32, 60):
         beam(c, x, y - 32, x, y - 6)
-    window(c, 42, y - 22, ATTIC)
-    c.rect(41, y - 13, 53, y - 12, C('timber', 4)); c.rect(41, y - 11, 53, y - 11, C('timber', 1))
-    straw(c, 3, 68, 9, y - 27, 213, brows=[(cx, 13, 6)], hip=14, sun=.3)
-    for x, kind, ramp, t in ((38, 0, 'timber', 3), (45, 1, 'red', 2), (51, 0, 'slate', 3)):
-        stuck(c, x, y - 1 - len(BOOTS[kind]), BOOTS[kind], {'a': C(ramp, t), 'b': C(ramp, t - 1), 'k': C('timber', 0), 't': C('plaster', 3)})
-    leafy(c, [(48, y - 7, 1.6, 6)], 214); c.rect(47, y - 10, 48, y - 9, C('flame', 3))
-    d = door(c, cx, y, 'blue', w=17, h=27)
+    window(c, 41, y - 28, ATTIC)
+    straw(c, 3, 68, 9, y - 29, 213, brows=[(cx, 13, 6)], hip=14, sun=.3)
+    for x, kind, ramp, t in ((35, 0, 'timber', 4), (43, 1, 'red', 3), (51, 0, 'slate', 4)):
+        stuck(c, x, y - 8 - len(BOOTS[kind]), BOOTS[kind], {'a': C(ramp, t), 'b': C(ramp, t - 1), 'k': C('timber', 0), 't': C('plaster', 3)})
+    leafy(c, [(46, y - 14, 1.4, 5)], 214); c.rect(46, y - 17, 47, y - 16, C('flame', 3))  # one has been here a while
+    d = post_door(c, cx, y, 'blue')
     stuck(c, cx - 9, y - 44, LETTER, LETTER_KEY)
-    lamp = lantern(c, cx + 12, y - 25)
+    lamp = lantern(c, 58, y - 27)
     return done(c, p, d, [], lamp)
 
 
@@ -1791,7 +1916,7 @@ bb...bb'''.split()
 def stilt_hut():
     """Pike the ferryman's: on legs over the mire, his punt tied under it, the roof gone to moss and flowers."""
     c, p = plot(3, 3)
-    y, cx = p.y, 23
+    y, cx = p.y, p.door(0)
     yy, xx = grid_of(c)
     deck = y - 23
     # the legs, and what is between them
@@ -1806,30 +1931,34 @@ def stilt_hut():
     punt.fill(m, 'timber', np.where(yy < y - 6, 3, 2)); punt.rect(27, y - 9, 65, y - 8, C('timber', 5)); punt.rect(33, y - 5, 61, y - 5, C('timber', 1)); punt.rect(30, y - 7, 62, y - 7, C('timber', 0))
     punt.outline(); c.put(punt, 0, 0)
     # the hut leans on its own chimneyless good humour
-    boards(c, 13, deck - 32, 57, deck - 1, 221, 'timber', 2, 5)
-    c.shade((yy > deck - 32) & (yy < deck - 22) & (xx >= 13) & (xx <= 57), -1)
+    boards(c, 9, deck - 32, 57, deck - 1, 221, 'timber', 2, 5)
+    c.shade((yy > deck - 32) & (yy < deck - 22) & (xx >= 9) & (xx <= 57), -1)
     stuck(c, 40, deck - 20, [r.replace('T', 'U').replace('R', 'V') for r in ATTIC], key=dict(GLASS, U=C('timber', 5), V=C('timber', 3)))
     c.rect(39, deck - 9, 53, deck - 8, C('timber', 4)); c.rect(39, deck - 7, 53, deck - 7, C('timber', 1))
-    c.rect(10, deck, 61, deck + 3, C('timber', 3)); c.rect(10, deck, 61, deck, C('timber', 5)); c.rect(10, deck + 3, 61, deck + 3, C('timber', 0))
+    c.rect(7, deck, 61, deck + 3, C('timber', 3)); c.rect(7, deck, 61, deck, C('timber', 5)); c.rect(7, deck + 3, 61, deck + 3, C('timber', 0))
     for x in range(15, 61, 7):
         c.rect(x, deck + 1, x, deck + 2, C('timber', 1))
-    m, ridge, edge = straw(c, 3, 68, 8, deck - 25, 223, brows=[(cx, 13, 5)], hip=16, sun=-.4)
+    m, _, edge = straw(c, 3, 68, 10, deck - 25, 223, brows=[(cx, 13, 5)], hip=16, sun=-.4)
     green = m & (noise(c.h, c.w, 11, 224, 7) > .44) & (yy < edge - 3)
     c.c = np.where(green & (c.c // 8 == RAMP['thatch']), C('leaf', 0) + np.clip(c.c % 8 + 1, 2, 5), c.c)
-    d = door(c, cx, deck - 1, 'water', w=17, h=27, step=False)
+    d = leaf(c, cx, deck - 1, 'water', step=False)
+    c.map(cx - 4, d[1] + 8, PIKE, CUT)
+    for r in (d[1] + 4, d[3] - 5):
+        c.rect(d[0], r, d[0] + 11, r + 1, C('slate', 1)); c.rect(d[0], r, d[0] + 5, r, C('slate', 4))
+    c.dot(d[2] - 2, d[1] + 15, C('flame', 3)); c.dot(d[2] - 2, d[1] + 16, C('flame', 1))
     for r in range(deck - 22, deck):  # a crook, and its light over the water
-        c.dot(61, r, C('timber', 4)); c.dot(62, r, C('timber', 1))
-    c.line(62, deck - 23, 66, deck - 23, C('timber', 4)); c.dot(66, deck - 22, C('timber', 2))
-    one = Cel(9, 11); one.map(1, 1, LANTERN, LANTERN_KEY); one.outline(); c.put(one, 62, deck - 21)
-    lamp = [66, deck - 16]
+        c.dot(59, r, C('timber', 4)); c.dot(60, r, C('timber', 1))
+    c.line(60, deck - 23, 64, deck - 23, C('timber', 4)); c.dot(64, deck - 22, C('timber', 2))
+    one = Cel(9, 11); one.map(1, 1, LANTERN, LANTERN_KEY); one.outline(); c.put(one, 60, deck - 21)
+    lamp = [64, deck - 16]
     stuck(c, 36, deck - 7, FROG, {'a': C('leaf', 5), 'b': C('leaf', 4), 'c': C('leaf', 3), 'w': C('plaster', 5), 'k': INK})
     for x, r in ((17, 20), (30, 26), (44, 17), (52, 28), (58, 22), (38, 12)):  # cotton grass
         c.dot(x, r + 1, C('leaf', 5)); c.rect(x, r - 1, x + 1, r, C('plaster', 5)); c.dot(x + 1, r, C('plaster', 3))
     for r in range(deck + 4, y + 1):  # the ladder
-        for i, t in ((16, 5), (17, 3), (28, 4), (29, 2)):
+        for i, t in ((13, 5), (14, 3), (25, 4), (26, 2)):
             c.dot(i, r, C('timber', t))
         if r % 5 == 1:
-            c.rect(18, r, 27, r, C('timber', 4)); c.rect(18, r + 1, 27, r + 1, C('timber', 1))
+            c.rect(15, r, 24, r, C('timber', 4)); c.rect(15, r + 1, 24, r + 1, C('timber', 1))
     return done(c, p, d, [], lamp)
 
 
@@ -1843,8 +1972,18 @@ ywwwww..
 ...o.o..'''.split()
 
 
+SEAL = '''
+..aaab..
+.aabbbb.
+aabhhbbc
+abhhhhbc
+abbhhbbc
+.bbbbcc.
+..bccc..'''.split()
+
+
 def post_house():
-    """Where letters wait: its front is one, flap, seal and all. A slot for the late ones, a perch for those who bring them."""
+    """Where letters wait: its front is one, flap, seal and all; the seal is red glass, lit all night. A perch for those who bring them."""
     c, p = plot(2, 2, 40)
     y, cx = p.y, p.door(1)
     boards(c, 11, y - 32, 47, y - 5, 231, 'timber', 3, 5, upright=False)
@@ -1853,9 +1992,9 @@ def post_house():
     for x0, x1, late in ((11, 29, 0), (47, 29, 1)):
         beam(c, x0, y - 50, x1, y - 39, 2, lift=-late)
     beam(c, 10, y - 33, 48, y - 33, 3); beam(c, 10, y - 50, 10, y - 33, 2); beam(c, 47, y - 50, 47, y - 33, 2)
-    slope(c, 5, 53, y - 64, y - 50, 233, 'tile', sag=1)
-    stuck(c, 25, y - 43, ('..aaab..', '.aabbbb.', 'aabhhbbc', 'abhhhhbc', 'abbhhbbc', '.bbbbcc.', '..bccc..'), {'a': C('red', 3), 'b': C('red', 2), 'c': C('red', 1), 'h': C('red', 4)})
-    beam(c, 3, y - 35, 10, y - 35, 2); c.map(2, y - 42, DOVE, {'w': C('plaster', 5), 'g': C('slate', 4), 'k': INK, 'y': C('hair', 3), 'o': C('hair', 2)})
+    slope(c, 5, 52, y - 64, y - 50, 233, 'tile', sag=1)
+    stuck(c, 25, y - 43, SEAL, {'a': C('red', 3), 'b': (C('red', 2), C('red', 3)), 'c': (C('red', 1), C('red', 2)), 'h': (C('red', 4), C('flame', 4))})
+    beam(c, 4, y - 35, 10, y - 35, 2); c.map(4, y - 42, DOVE, {'w': C('plaster', 5), 'g': C('slate', 4), 'k': INK, 'y': C('hair', 3), 'o': C('hair', 2)})
     # the box: its flap, a letter that would not go in
     stuck(c, 11, y - 24, ('''
 ..aaaaaaa..
@@ -1876,7 +2015,7 @@ accccccccccc'''.split()), {'a': C('red', 3), 'b': C('red', 2), 'c': C('red', 1),
 .wpwww.'''.split()), {'w': C('plaster', 5), 'p': C('plaster', 2)})
     c.rect(16, y - 11, 18, y - 5, C('timber', 3)); c.rect(16, y - 11, 16, y - 5, C('timber', 5)); c.rect(18, y - 11, 18, y - 5, C('timber', 1))
     d = post_door(c, cx, y, 'red')
-    return done(c, p, d)
+    return done(c, p, d, [], [29, y - 39])
 
 
 HOUSES = {'salt_big': salt_big, 'salt_long': salt_long, 'salt_small': salt_small,
@@ -1889,4 +2028,4 @@ HOUSES = {'salt_big': salt_big, 'salt_long': salt_long, 'salt_small': salt_small
 
 
 if __name__ == '__main__':
-    pack('houses_hubs', {n: f() for n, f in HOUSES.items() if len(sys.argv) < 2 or n in sys.argv[1:]})
+    pack('houses_hubs', {n: f() for n, f in HOUSES.items()})

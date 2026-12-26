@@ -54,6 +54,7 @@ def frame(matter, lift=0, curtain='plaster'):
 
 
 def shutters(c, x, y, h, ramp, span=16):
+    """A pair of them, open, either side of a window `span` wide."""
     shutter(c, x - 5, y, h, 5, True, ramp); shutter(c, x + span, y, h, 5, False, ramp)
 
 
@@ -158,7 +159,7 @@ def pane(c, x, y, matter='timber'):
 def by_tile(m, rr, cc, field, over):
     """The tiles of a roof whose mean of `field` is over `over`, whole: what moss, new clay or slates take."""
     k = rr * 1000 + cc
-    ids, at = np.unique(k[m], return_inverse=True)
+    _, at = np.unique(k[m], return_inverse=True)
     mean = np.bincount(at, field[m]) / np.bincount(at)
     out = np.zeros_like(m)
     out[m] = (mean > over)[at]
@@ -273,7 +274,7 @@ def home_tile():
         beam(c, x, y - 34, x, y - 6)
     window(c, 19, y - 27, CASEMENT, key=frame('timber', 0, 'thatch'))
     flower_box(c, 18, y - 14, 18, 223)
-    m, rr, cc, t = slope(c, 8, 111, 34, y - 34, 224)
+    m, _, _, t = slope(c, 8, 111, 34, y - 34, 224)
     c.shade(m & (xx > 86) & (yy - 40 - (xx - 86) * .7 > 0) & (xx < 108), -1)
     smoke = brick_stack(c, 25, 13, 48, 225, 13, 2)
     front = gable(c, 84, 58, 27, 20, 226)
@@ -381,7 +382,7 @@ def home_wide():
     for x in (58, 71, 95, 117):
         beam(c, x, y - 36, x, y - 6)
     window(c, 100, y - 32, CASEMENT, key=frame('timber', 0, 'lilac'))
-    m, rr, cc, t = slope(c, 52, 125, 31, y - 36, 259)
+    slope(c, 52, 125, 31, y - 36, 259)
     for cx in (72, 105):  # two heads under the roof
         front = gable(c, cx, 53, 11, 9, 260 + cx)
         face = (yy > front + 2) & (np.abs(xx - cx) <= 8) & (yy < 73)
@@ -449,6 +450,7 @@ aaaaaaaa....
 
 
 def bale(c, x, y, straws):
+    """A bale of hay by the wall, and the fork left in it; `y` its foot."""
     yy, xx = grid_of(c)
     c.line(x + 15, y - 24, x + 18, y - 8, C('timber', 5)); c.line(x + 16, y - 24, x + 19, y - 8, C('timber', 2))
     c.map(x + 11, y - 32, ['a..a..a', 'a..a..b', 'a..a..b', 'aa.a.bb', '.aaabb.', '...a...', '...ab..', '...ab..'], {'a': C('stone', 4), 'b': C('stone', 1)})
@@ -669,8 +671,22 @@ def finial(c, x, y):
     c.map(x - 2, y - 9, ['..a..', '..a..', '..b..', '.aab.', 'aaabb', 'aabbb', '.bbb.', '..b..', '.abb.'], {'a': C('flame', 3), 'b': C('flame', 1)})
 
 
+BOX_HEN = '''
+..aa.........
+.aaab........
+aaabb.....a..
+..aab....aab.
+..aabb..aabbb
+..aaabbaabbb.
+..aaabbbbbbc.
+..aabbbbbbcc.
+...abbbbbcc..
+....bbbbcc...
+.....bbcc....'''.split()
+
+
 def lawn_house():
-    """The city's first: two of everything, a shell over the door, and box trees clipped round with a ruler."""
+    """The city's first: two of everything, a shell over the door, and box trees clipped round with a ruler, till the gardener got to the last."""
     c, p = plot(9, 4)
     yy, xx = grid_of(c)
     y = p.y
@@ -682,7 +698,7 @@ def lawn_house():
         c.rect(x - 1, y - 32, x + 13, y - 31, C('stone', 5)); c.rect(x - 1, y - 30, x + 13, y - 30, C('stone', 2))
     slope(c, 7, 160, 24, y - 40, 323, 'water', hip=26, sag=0, sun=.4)
     for x in (52, 107):
-        smoke = chimney(c, x, 12, 38, 324 + x, 10)
+        chimney(c, x, 12, 38, 324 + x, 10)
         stack = (xx >= x - 2) & (xx <= x + 11) & (yy >= 12) & (yy <= 36) & (c.c // 8 == RAMP['stone'])
         c.fill(stack, 'plaster', c.c % 8); pots(c, x, 12, 2)
     for x in (35, 132):
@@ -706,8 +722,12 @@ def lawn_house():
     finial(c, cx, 45)
     for x in (15, 102, 59, 146):  # the box trees
         ball = (xx - x - 3.5) ** 2 + (yy - y + 17) ** 2 <= 31
-        c.rect(x + 3, y - 12, x + 4, y - 6, C('timber', 2)); c.fill(ball, 'leaf', 3)
-        c.fill(ball & ((xx - x - 2) ** 2 + (yy - y + 19) ** 2 <= 9), 'leaf', 5); c.fill(ball & ((xx - x - 5) ** 2 + (yy - y + 15) ** 2 <= 5), 'leaf', 2)
+        c.rect(x + 3, y - 12, x + 4, y - 6, C('timber', 2))
+        if x == 146:
+            c.map(x - 3, y - 24, BOX_HEN, {'a': C('leaf', 5), 'b': C('leaf', 3), 'c': C('leaf', 2)})
+        else:
+            c.fill(ball, 'leaf', 3)
+            c.fill(ball & ((xx - x - 2) ** 2 + (yy - y + 19) ** 2 <= 9), 'leaf', 5); c.fill(ball & ((xx - x - 5) ** 2 + (yy - y + 15) ** 2 <= 5), 'leaf', 2)
         c.rect(x, y - 6, x + 7, y, C('tile', 3)); c.rect(x, y - 6, x + 7, y - 5, C('tile', 4)); c.rect(x + 6, y - 4, x + 7, y, C('tile', 2)); c.rect(x, y - 4, x + 7, y - 4, C('tile', 1))
     close(c, p)
     return c, p.facts(d, [[57, 6], [112, 6]])

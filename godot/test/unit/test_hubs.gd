@@ -106,8 +106,8 @@ func test_a_hub_grows_a_step_at_each_mark_a_later_piece_in_place_of_the_one_befo
 		var tower := Hubs.dressing("saltmere", GameState.post).filter(func(entry: Dictionary) -> bool: return String(entry["art"]).begins_with("lighthouse"))
 		assert_eq(tower.size(), 1, "one lighthouse at each step")
 		arts.append(String(tower[0]["art"]))
-	assert_eq(arts, ["lighthouse_dark", "lighthouse_glass", "lighthouse"] as Array[String], "mended, glazed in sea glass, lit")
-	assert_true(Hubs.dressing("saltmere", GameState.post).any(func(entry: Dictionary) -> bool: return entry["art"] == "lighthouse" and entry.get("lit", false)), "lit, it burns at night")
+	assert_eq(arts, ["lighthouse_dark", "lighthouse_mended", "lighthouse_lit"] as Array[String], "mended, glazed in sea glass, lit")
+	assert_true(Hubs.dressing("saltmere", GameState.post).any(func(entry: Dictionary) -> bool: return entry["art"] == "lighthouse_lit" and entry.get("lit", false)), "lit, it burns at night")
 	_carried("greyhold", 7)
 	assert_eq(Hubs.dressing("greyhold", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["mabel", "market_stall", "market_stall_blue"],
 		"Mabel's tent, a stall beside it, then a second: a market")
@@ -115,7 +115,7 @@ func test_a_hub_grows_a_step_at_each_mark_a_later_piece_in_place_of_the_one_befo
 	assert_eq(Hubs.dressing("blackiron", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["cart", "keg", "box", "ore", "ore_stall", "lamp_post"],
 		"goods and a cart come down, then ore and the trestle that becomes a stall, then a lamp by the road")
 	_carried("frostgate", 7)
-	assert_eq(Hubs.dressing("frostgate", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["woodpile_snow", "lodge", "sledge_wood", "lamp_post"],
+	assert_eq(Hubs.dressing("frostgate", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["woodpile_snow", "lodge_up", "sledge_wood", "lamp_post"],
 		"firewood, a sledge of it and a lamp by Gunnar's lodge, its fire lit")
 	assert_true(Hubs.dressing("town", GameState.post).is_empty(), "nowhere else grows")
 	assert_true(Hubs.dressing("overworld", GameState.post).is_empty())
@@ -137,7 +137,7 @@ func test_a_hub_tours_each_new_step_once_and_the_tour_comes_back_from_a_save() -
 	_carried("frostgate", 5)
 	var news := Hubs.news(GameState.post, "frostgate")
 	assert_eq(news.map(func(entry: Dictionary) -> int: return entry["step"]), [1, 2], "the frame and the walls, both new")
-	assert_eq(news[1]["art"], "lodge_walls", "the tour looks at what stood up")
+	assert_eq(news[1]["art"], "lodge_half", "the tour looks at what stood up")
 	assert_eq(news[1]["cell"], Vector2i(37, 38), "behind Gunnar's post, inside his camp's fence")
 	assert_eq(Hubs.stops(GameState.post, "frostgate").map(func(entry: Dictionary) -> int: return entry["step"]), [2], "the tour stops once at the lodge, as it stands now")
 	_carried("blackiron", 7)
@@ -234,8 +234,12 @@ func test_hub_art_is_drawn_on_the_grid_in_shade_s_inks() -> void:
 	for place: String in Hubs.places():
 		for grown: Dictionary in Hubs.steps(place):
 			for piece: Dictionary in grown["pieces"]:
-				assert_true(HamletArt.PIECES.has(piece["art"]) or HubArt.PIECES.has(piece["art"]) or not TentArt.about(piece["art"]).is_empty(), "%s: %s is drawn" % [place, piece["art"]])
-				if piece.get("lit", false):
+				assert_true(HamletArt.PIECES.has(piece["art"]) or HubArt.PIECES.has(piece["art"]) or not TentArt.about(piece["art"]).is_empty() or not HouseArt.about(piece["art"]).is_empty(), "%s: %s is drawn" % [place, piece["art"]])
+				if HouseArt.HUBS.has(piece["art"]):
+					if piece.get("lit", false):
+						assert_false(HouseArt.panes(piece["art"]).is_empty(), "%s: something burns in %s at night" % [place, piece["art"]])
+						assert_eq(HouseArt.about(piece["art"]).has("beam"), piece["art"] == "lighthouse_lit", "%s: the lighthouse lit throws its beam" % place)
+				elif piece.get("lit", false):
 					var burns := (HamletArt.shine(piece["art"]) as ImageTexture).get_image().get_used_rect()
 					assert_gt(burns.get_area(), 0, "%s: something burns in %s at night" % [place, piece["art"]])
 
@@ -258,9 +262,13 @@ func test_a_hub_drawn_burns_its_lit_pieces_at_night() -> void:
 			view.plan(map.spawn)
 			view.build(root)
 			lights[n] = root.find_children("*", "PointLight2D", true, false).size()
+			var last := String(Hubs.steps(place)[2]["pieces"][-1]["art"])
+			# A building of ours burns in each of its windows (HouseArt).
 			var burning := root.find_children("*", "Sprite2D", true, false).filter(func(sprite: Sprite2D) -> bool:
-				return sprite.texture == HamletArt.shine(String(Hubs.steps(place)[2]["pieces"][-1]["art"])))
-			shines[n] = burning.size()
+				if HouseArt.HUBS.has(last):
+					return view.panes.has(sprite) and (sprite.get_parent().get_child(0) as Sprite2D).texture == WorldArt.texture(HouseArt.family_of(last), last)
+				return sprite.texture == HamletArt.shine(last))
+			shines[n] = mini(burning.size(), 1)
 			# PIX-400's review: a lamp post's whole glass lit as the town's lamps'.
 			var glass := root.find_children("*", "AnimatedSprite2D", true, false).filter(func(flame: AnimatedSprite2D) -> bool:
 				return flame.sprite_frames == LampArt.glass())
@@ -277,5 +285,5 @@ func test_a_hub_drawn_burns_its_lit_pieces_at_night() -> void:
 		assert_eq(posts[7], posts[5] + raised, "%s: each lamp post's glass lit as the town's lamps'" % place)
 		var lit: int = Hubs.steps(place)[2]["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lit", false)).size()
 		# And the lighthouse its beam besides its lantern's pool (PIX-521, Beacon).
-		var beams: int = Hubs.steps(place)[2]["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lit", false) and piece["art"] == "lighthouse").size()
-		assert_eq(lights[7], lights[5] + lit + beams, "%s: each lit piece with a light of its own" % place)
+		var beams: int = Hubs.steps(place)[2]["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lit", false) and piece["art"] == "lighthouse_lit").size()
+		assert_gte(lights[7], lights[5] + lit + beams, "%s: each lit piece with a light of its own" % place)

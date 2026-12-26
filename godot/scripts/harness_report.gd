@@ -718,7 +718,7 @@ func field_homes() -> String:
 	var looks := {}
 	for home in world.view.homes:
 		looks[home["piece"]] = true
-	var lamps: int = world.view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "lamp_post" or piece.has("glow")).size()
+	var lamps: int = world.view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "lamp_post").size()
 	lamps += world.view.houses.values().filter(func(house: Node2D) -> bool: return house.has_meta("halo")).size()
 	return "%d:looks%d:lamps%d" % [world.view.homes.size(), looks.size(), lamps]
 

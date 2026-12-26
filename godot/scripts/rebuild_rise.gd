@@ -170,9 +170,9 @@ func _draw_past() -> void:
 	for frame in past.frames:
 		if _inside((frame["rect"] as Rect2i).position):
 			var parts := HouseArt.slabs(frame)
-			_past.add_child(parts[0])
-			_past.add_child(parts[1])
-			burnt.append(parts[2])
+			burnt.append(parts.pop_back())
+			for part in parts:
+				_past.add_child(part)
 	for prop: Dictionary in past.outdoor_props["props"]:
 		if _inside(prop["cell"]):
 			var piece := _still_prop(past, prop)

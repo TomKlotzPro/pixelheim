@@ -41,7 +41,7 @@ const MAX_TILE := 16
 ## The Reach's page goes by the Ashenreach's id, the plane's middle.
 const REACH := "overworld"
 ## Each roof's colour on the map: Shade's roofs as the town wears them
-## (PunyTown.ROOF_ROWS), terracotta, straw, moss and slate, and the Town's
+## (its cells' own kind), terracotta, straw, moss and slate, and the Town's
 ## and the City's new blue, crimson and teal (PIX-525).
 const ROOFS := {
 	"roof": Color("a4553c"), "roof_awning": Color("a4553c"), "roof_thatch": Color("c49a4a"),

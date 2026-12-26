@@ -39,9 +39,8 @@ func test_the_village_lays_its_shadows_on_the_ground() -> void:
 	var group: CanvasGroup = view.layers["shadows"]
 	assert_eq(group.get_parent(), view.ground, "on the ground, under every actor")
 	assert_lt(group.get_index(), view.rim_layer.get_index(), "under the cliffs and the forest's crowns")
-	if view.layers.has("pieces"):
-		assert_lt(group.get_index(), (view.layers["pieces"] as Node).get_index(), "under the houses")
-		assert_gt(ShadowsLayer.houses_of(view.buildings["pieces"]).size(), 0, "the houses cast theirs")
+	for rect: Rect2i in view.houses:
+		assert_has(view.house_shadows, Rect2(rect.position * MapView.TILE, rect.size * MapView.TILE), "the house at %s casts its own" % rect)
 	for child: Node in view.ground.get_children().slice(group.get_index() + 1):
 		assert_true(child is TileMapLayer, "%s, lying flat, is under the shadows" % child)
 
@@ -58,18 +57,6 @@ func test_they_go_at_night_and_come_back_by_day() -> void:
 func test_a_room_casts_none() -> void:
 	var view := _draw("town_inn")
 	assert_false(view.layers.has("shadows"))
-
-
-func test_houses_that_touch_cast_one_shadow() -> void:
-	var pieces := {}
-	# A house with a wing down its east side, and one apart.
-	for cell: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(2, 2)]:
-		pieces[cell] = 1
-	pieces[Vector2i(6, 0)] = 1
-	var houses := ShadowsLayer.houses_of(pieces)
-	assert_eq(houses.size(), 2)
-	assert_has(houses, Rect2i(0, 0, 3, 3), "the house and its wing, by their bounds")
-	assert_has(houses, Rect2i(6, 0, 1, 1), "the one apart")
 
 
 ## Where `view`'s casters stand: the cells their feet are on the bottom of.

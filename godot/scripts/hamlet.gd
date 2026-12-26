@@ -14,13 +14,13 @@ class_name Hamlet
 ##   nets, creels, fish rack and stall and a washing line between two
 ##   houses; Greyhold's vegetable beds, and its fort's hay, racks, armour,
 ##   anvil, dummy, cart and the colours of whoever holds it (PIX-399, HELD);
-##   Blackiron's ore, coal and a cart; the fire's light under Morvax's door.
-## Its houses are HouseArt's pictures, their lanterns and stacks in them.
+##   Blackiron's ore, coal and a cart.
+## Its houses are HouseArt's pictures, their lanterns, stacks and fires in them.
 ## Nothing moves a house, a door, a path or a villager: what stands blocks
 ## only open ground off the paths, never a villager's place or a door's
 ## step, and never so as to close a way (`fits`: the ground round it stays
-## one); what lies flat, hangs on a wall, stands on a roof or floats on
-## the water blocks nothing. Pure: MapView draws the plan.
+## one); what lies flat, hangs on a wall or floats on the water blocks
+## nothing. Pure: MapView draws the plan.
 
 ## A map's look, by its id.
 const LOOKS := {
@@ -62,10 +62,8 @@ const DRESSING := {
 		{"art": "wall_net", "cell": Vector2i(24, 14), "wall": true},
 		{"art": "wall_net", "cell": Vector2i(39, 14), "wall": true},
 		{"art": "wall_net", "cell": Vector2i(42, 14), "wall": true},
-		# PIX-400: a lantern by each door, on bare wall as the nets are (never
-		# over a window: test_wall_pieces_hang_on_bare_wall); the jetty's head a quay (a keg,
-		# a handcart with the catch on it); fish racks down the beach
-		# and a boat drawn up on the point's shore.
+		# PIX-400: the jetty's head a quay (a keg, a handcart with the catch on
+		# it); fish racks down the beach and a boat drawn up on the point's shore.
 		{"art": "handcart", "cell": Vector2i(34, 23)},
 		{"art": "fish_crate", "cell": Vector2i(34, 23), "on": Vector2i(11, -5)},
 		{"art": "keg", "cell": Vector2i(34, 27)},
@@ -80,7 +78,7 @@ const DRESSING := {
 		# The fort lived in (PIX-399): hay and a trough by the stable, stores
 		# by the barracks and armour on its stand, racks along the walls, the
 		# smithy's anvil and grindstone, a dummy in the drill yard, a
-		# supply cart in from the west gate, a lantern by each new door.
+		# supply cart in from the west gate.
 		{"tile": Yards.HAY, "cell": Vector2i(25, 5)},
 		{"tile": Yards.HAY, "cell": Vector2i(26, 5)},
 		{"art": "tub", "cell": Vector2i(33, 6)},
@@ -100,9 +98,8 @@ const DRESSING := {
 	],
 	"frostgate": [
 		{"store": "woodpile_snow", "cell": Vector2i(7, 38)},
-		# PIX-400: lanterns by the hermit's and the observatory's doors,
-		# firewood stacked by his hut and his woodshed, a sledge loaded with
-		# it by the road and another at Gunnar's camp.
+		# PIX-400: firewood stacked by the hermit's hut and his woodshed, a
+		# sledge loaded with it by the road and another at Gunnar's camp.
 		{"art": "woodpile_snow", "cell": Vector2i(13, 38)},
 		{"art": "woodpile_snow", "cell": Vector2i(19, 38)},
 		{"art": "sledge_wood", "cell": Vector2i(20, 39)},
@@ -114,16 +111,11 @@ const DRESSING := {
 		{"art": "cart", "cell": Vector2i(22, 14)},
 		{"art": "coal", "cell": Vector2i(35, 22)},
 		{"art": "ore", "cell": Vector2i(29, 22)},
-		# PIX-400: the forge west of the old face, its stack smoking and its
-		# fire under the door, a quenching tub and coal by it; an ore cart up
-		# at the shaft's path.
-		{"glow": true, "cell": Vector2i(7, 15)},
+		# PIX-400: a quenching tub and coal by the forge west of the old face;
+		# an ore cart up at the shaft's path.
 		{"art": "tub", "cell": Vector2i(5, 15)},
 		{"art": "coal", "cell": Vector2i(10, 15)},
 		{"art": "cart", "cell": Vector2i(28, 15)},
-	],
-	"mountain_road": [
-		{"glow": true, "cell": Vector2i(17, 5)},
 	],
 }
 ## The Medieval Age's own pieces Greyhold's fort is dressed in (PIX-399):
@@ -225,9 +217,9 @@ static func held(map_id: String, quests: Dictionary) -> Array[Dictionary]:
 
 ## The dressing `map` takes: {"look", "pieces": [piece], "blocks": [cells]}.
 ## Each piece is DRESSING's, with its "cells" and "kind" ("stand", "flat",
-## "moored", "wall", "roof", "line", "glow", "on"), a piece two tiles tall
-## its "top" (TOPS); a standing piece that doesn't fit (`fits`) is left out. `kept`: cells a piece must leave open (where
-## a villager stands, the hero arrives, a chest...). `grown`: what the
+## "moored", "wall", "line", "on"), a piece two tiles tall its "top" (TOPS); a
+## standing piece that doesn't fit (`fits`) is left out. `kept`: cells a piece
+## must leave open (where a villager stands, the hero arrives, a chest...). `grown`: what the
 ## place's hub has grown since (PIX-324, Hubs.dressing), laid after it.
 static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) -> Dictionary:
 	var pieces: Array[Dictionary] = []
@@ -258,7 +250,7 @@ static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) 
 
 ## How a dressing entry stands (DRESSING's keys).
 static func kind_of(entry: Dictionary) -> String:
-	for kind: String in ["flat", "moored", "wall", "roof", "line", "glow", "on"]:
+	for kind: String in ["flat", "moored", "wall", "line", "on"]:
 		if entry.has(kind):
 			return kind
 	return "stand"
@@ -280,7 +272,7 @@ static func cells_of(entry: Dictionary) -> Array[Vector2i]:
 
 
 ## Whether a piece that blocks nothing sits where it says: afloat on water,
-## on a wall or a roof, on what a piece laid before it (`blocks`) or a prop
+## on a wall, on what a piece laid before it (`blocks`) or a prop
 ## already stands, over open ground.
 static func sits(map: MapData, piece: Dictionary, blocks: Array[Vector2i] = []) -> bool:
 	for cell: Vector2i in piece["cells"]:
@@ -292,7 +284,7 @@ static func sits(map: MapData, piece: Dictionary, blocks: Array[Vector2i] = []) 
 			"moored":
 				if tile not in AFLOAT:
 					return false
-			"wall", "roof", "glow":
+			"wall":
 				if not (tile.begins_with("roof") or tile.begins_with("door")):
 					return false
 			_:

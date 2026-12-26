@@ -32,7 +32,7 @@ func test_a_stall_more_with_each_age_and_each_one_stands() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
 		var town: Dictionary = TownYards._town(age)
 		var map: MapData = town["map"]
-		var laid: Array = Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, true))["pieces"]
+		var laid: Array = Hamlet.plan(map, town["kept"], Yards.plan(map, age, true))["pieces"]
 		var stalls := laid.filter(func(piece: Dictionary) -> bool: return piece.get("market", false))
 		assert_eq(stalls.size(), MarketDay.stalls(age).size(), "age %d: every stall fits the square" % age)
 		assert_gt(stalls.size(), before, "age %d: more than the age before" % age)
@@ -50,7 +50,7 @@ func test_a_stall_more_with_each_age_and_each_one_stands() -> void:
 
 
 func test_no_stall_on_another_day() -> void:
-	var plain := Yards.plan(TownYards._town(4)["map"], {}, 4)
+	var plain := Yards.plan(TownYards._town(4)["map"], 4)
 	assert_false(plain.any(func(piece: Dictionary) -> bool: return piece.get("market", false)))
 
 

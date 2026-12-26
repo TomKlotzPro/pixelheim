@@ -284,8 +284,6 @@ func test_the_pictures() -> void:
 			if MireArt.REED_GREENS.any(func(green: Color) -> bool: return at.is_equal_approx(green)):
 				columns += 1
 		assert_gte(columns, 5, "reed bed %d's stems stand in %d columns" % [n, columns])
-	assert_eq(MireArt.draw("hut").get_size(), MireArt.HUT_SIZE)
-	assert_gt(MireArt.draw("hut").get_pixel(16, 20).a, 0.0, "the hut drawn")
 
 
 ## The pools by the mire grow Scatter's bank reeds, as the river by grass.

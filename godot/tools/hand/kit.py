@@ -35,7 +35,7 @@ PAINTBOX = {
     'flame':   ['a8402e', 'ea7a2e', 'fbb440', 'ffe07a', 'fffbd8'],
     'copper':  [PLUM, '7d4350', 'ab5b4d', 'd2835e', 'f0b088', 'ffe6cc'],
     'ash':     ['43354f', '5f5068', '80717f', 'a3969a', 'c6bbb4', 'e6ddcf'],
-    'char':    ['281c32', '3b2c44', '56455a', '7d6a77', 'ab9b9b'],
+    'char':    ['2c2340', '40344f', '5b4d62', '80717d', 'aa9b9d', 'd3c7ba'],
     'pale':    ['6a4048', 'a06c4e', 'cf9a5c', 'ecc07a', 'f9dfa4', 'fff4d2'],
     'rust':    ['3b2542', '613448', '90494a', 'bb6a49', 'de9657', 'f5c98a'],
     'tar':     ['211d38', '2f3353', '45526f', '687a8d', '98a7a8', 'c9d0c2'],

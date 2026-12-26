@@ -5,10 +5,10 @@ class_name HamletArt
 ## crates at the Puny folk's scale (Shade's barrel stood as tall as the
 ## villager beside it), woodpiles, coal and ore, a quenching tub, Saltmere's
 ## boats, drying nets, creels and fish rack, a washing line, a vegetable
-## bed, the light under a forge's door, and the Kings' Vault's black iron door in its carved
+## bed, and the Kings' Vault's black iron door in its carved
 ## surround, shut and open; and Pixelheim's post box (PIX-320), empty or
 ## with the day's post in it. Pixelheim's
-## yards take its window boxes and the City's bunting (PIX-382, Yards), and
+## yards take the City's bunting (PIX-382, Yards), and
 ## its market Mabel's stalls cleared for the pack's wares, a handcart and a
 ## crate of fish (PIX-382 step 4); the Frostgate's sledges, bare and loaded
 ## with firewood, and a street's lamp post (PIX-400); the stores a door keeps
@@ -57,9 +57,6 @@ const GLINT_BEATS := 14
 const GLINT_FPS := 7.0
 ## Where on the open door the glints catch, in its pixels, in turn.
 const GLINT_AT := [Vector2i(8, 12), Vector2i(6, 11), Vector2i(10, 13)]
-## The light under Morvax's door, in three beats of his fire.
-const DOOR_GLOW_FPS := 6.0
-const DOOR_GLOW := [Color(1.0, 0.62, 0.25, 0.85), Color(1.0, 0.7, 0.32, 0.7), Color(1.0, 0.56, 0.2, 0.9)]
 ## A washing line's cloths, pegged along it in turn: [width, height, cloth
 ## ink, its shade].
 const CLOTHS := [[5, 6, "B", "b"], [3, 4, "u", "g"], [7, 7, "B", "b"], [4, 5, "R", "e"], [2, 4, "U", "u"]]
@@ -474,28 +471,6 @@ const PIECES := {
 		".....oo2222222222222222222oo....",
 		".......ooooooooooooooooooo......",
 		"................................",
-	],
-	## A window box (PIX-382, Pixelheim's yards): a planter of planks hung
-	## under a window's sill, its flowers over the glass's foot and spilling
-	## over its edges; red here, the others by TINTS. On the wall, so
-	## it blocks nothing.
-	"window_box": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"...e.....e...e..",
-		"..eRe.F.eRe.eRe.",
-		"..RrRFvFRrRFRrR.",
-		".FvRFfvFvRFvFRvF",
-		".oooooooooooooo.",
-		".o665666656665o.",
-		".o444344443444o.",
-		".o332333323332o.",
-		"..oooooooooooo..",
 	],
 	## A vegetable bed in a fenced yard: dark tilled earth, rows of cabbages
 	## and carrot tops.
@@ -1086,17 +1061,8 @@ static var _lines := {}
 static var _bunting := {}
 static var _afloat := {}
 static var _glint: SpriteFrames
-static var _door_glow: SpriteFrames
 
 
-## A piece in other colours: [whose, inks swapped]. The window box's
-## flowers in the town's other colours (PIX-382): its reds swapped,
-## blossom, shade and highlight.
-const TINTS := {
-	"window_box_gold": ["window_box", {"R": "Y", "e": "a", "r": "q"}],
-	"window_box_white": ["window_box", {"R": "B", "e": "b", "r": "y"}],
-	"window_box_blue": ["window_box", {"R": "U", "e": "u", "r": "s"}],
-}
 ## The bunting strung across the City's square (PIX-382): its pennants'
 ## [ink, shade] in turn, a lantern in place of every LANTERN_EVERY-th, and
 ## how far its rope sags at most.
@@ -1138,14 +1104,6 @@ static func rows_of(name: String) -> Array:
 				row += "." if STALL_HEAPS.has_point(Vector2i(x, y)) else String(swap.get(ink, ink))
 			out.append(row)
 		return out
-	if TINTS.has(name):
-		var swap: Dictionary = TINTS[name][1]
-		var base: Array = PIECES[TINTS[name][0]]
-		return base.map(func(row: String) -> String:
-			var out := ""
-			for ink in row:
-				out += String(swap.get(ink, ink))
-			return out)
 	if PIECES.has(name):
 		return PIECES[name]
 	return HubArt.PIECES[name] if HubArt.PIECES.has(name) else RouteArt.PIECES[name]
@@ -1369,34 +1327,3 @@ static func glint() -> SpriteFrames:
 						image.set_pixel(at.x, at.y, INKS["q"] if point == Vector2i.ZERO else INKS["Y"])
 				_glint.add_frame("default", ImageTexture.create_from_image(image))
 	return _glint
-
-
-## The light under Morvax's door (PIX-312): the gap under it and its
-## keyhole lit by the fire inside (Shade's door's), and a warm wash on the
-## threshold below, flickering through DOOR_GLOW's beats. 16x24: the door's
-## cell and the top half of the cell before it.
-static func door_glow() -> SpriteFrames:
-	if _door_glow == null:
-		_door_glow = SpriteFrames.new()
-		_door_glow.set_animation_speed("default", DOOR_GLOW_FPS)
-		for beat: Color in DOOR_GLOW:
-			var image := Image.create(TILE, TILE + TILE / 2, false, Image.FORMAT_RGBA8)
-			for at: Vector2i in [Vector2i(11, 8), Vector2i(10, 9), Vector2i(11, 9), Vector2i(12, 9)]:
-				image.set_pixel(at.x, at.y, beat)
-			# The gap under the door, and the light along its jambs.
-			for x in range(1, 15):
-				image.set_pixel(x, 13, beat)
-			for y in range(6, 13):
-				var seam := Color(beat, beat.a * 0.55)
-				image.set_pixel(0, y, seam)
-				image.set_pixel(15, y, seam)
-			for y in range(14, TILE + TILE / 2):
-				var fade := 1.0 - (y - 13) / float(TILE / 2 + 3)
-				for x in range(1, 15):
-					var middle := clampf((1.0 - absf(x - 7.5) / 8.0) * 1.6, 0.0, 1.0)
-					var tint := beat
-					tint.a = beat.a * 0.7 * fade * fade * middle
-					if tint.a > 0.02:
-						image.set_pixel(x, y, tint)
-			_door_glow.add_frame("default", ImageTexture.create_from_image(image))
-	return _door_glow

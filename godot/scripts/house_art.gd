@@ -46,6 +46,11 @@ const BURNT := {Yards.VEX: "alchemist_burnt"}
 const HUBS := {"lighthouse_dark": 2, "lighthouse_mended": 2, "lighthouse_lit": 2, "lodge_down": 3, "lodge_half": 3, "lodge_up": 3}
 ## Those that smoke black, a forge's fire under them.
 const FORGES := ["smith", "iron_small", "morvax_forge"]
+## The forges whose fire shows at their door, and how far it lights the ground
+## before it, by day too (PIX-312).
+const FIRES := {"morvax_forge": 96.0, "iron_small": 52.0}
+## How far the candle on Sela's burnt table lights the ash about it.
+const CANDLE_REACH := 30.0
 ## A window this near the ground throws its light on it; one higher, under the
 ## roof, only shines.
 const GROUND_FLOOR := 34.0
@@ -79,6 +84,17 @@ static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
 	for house in out:
 		house["piece"] = STANDS.get(map_id, {}).get(house["door"], "")
 	return out
+
+
+## What `houses` cover of `grid` is house, but for their doors: their corners
+## stop the hero and villagers too.
+static func block(grid: Dictionary, houses: Array[Dictionary]) -> void:
+	for house in houses:
+		var rect: Rect2i = house["rect"]
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				if not String(grid.get(Vector2i(x, y), "")).begins_with("door"):
+					grid[Vector2i(x, y)] = "roof"
 
 
 ## The burnt houses and the frames going up on the plots that `grid`, the
@@ -201,10 +217,15 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	for chimney: Array in facts["chimneys"]:
 		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), smoke)
 	var flame := Vector2i(int(facts["lamp"][0]), int(facts["lamp"][1])) if facts["lamp"] != null else Vector2i(-1, -1)
-	if flame.x >= 0:
+	if FIRES.has(piece):
+		var step := Vector2((float(facts["door"][0]) + float(facts["door"][2])) / 2.0, float(facts["door"][3]) + 6.0)
+		view.props.add_child(Lights.make(point(piece, at, [step.x, step.y]), FIRES[piece], Lights.FIRE, Lights.FIRE_ENERGY, true))
+	# Morvax's lamp is that fire itself, in the mouth of the rock.
+	if flame.x >= 0 and piece != "morvax_forge":
 		root.set_meta("halo", _lantern(view, point(piece, at, facts["lamp"])))
 	for box: Rect2i in panes(piece):
 		var pane := _part(family, piece, box, true, PANE)
+		pane.self_modulate = TentArt.LIT
 		pane.visible = false
 		pane.set_meta("cell", Vector2i((at + pane.offset) / TILE))
 		root.add_child(pane)
@@ -235,32 +256,48 @@ static func rise(piece: String) -> float:
 ## A burnt house or a frame going up (`frames`). A frame stands whole, nobody
 ## walks in it; a ruin is walked round and into: its floor flat on the ground,
 ## its far wall and its near one, knee high, standing among the actors, each on
-## its own foot.
+## its own foot, its coals alight in the dark. What lies on its floor stops
+## nobody, as the ash there never did. A candle burns on Sela's table once the
+## night of the fire is over.
 static func lay(view: MapView, frame: Dictionary) -> void:
 	if frame["door"].x < 0:
 		stand(view, frame["piece"], foot_of(frame["rect"]))
 		return
+	var night := WorldArt.texture(family_of(frame["piece"]), frame["piece"], 0, true)
 	for part: Sprite2D in slabs(frame):
+		var coals := part.duplicate() as Sprite2D
+		coals.texture = part.texture.duplicate()
+		(coals.texture as AtlasTexture).atlas = night.atlas
+		coals.position = Vector2.ZERO
+		coals.material = Lights.unshaded()
+		coals.visible = false
+		part.add_child(coals)
+		view.night_glows.append(coals)
 		if part.has_meta("flat"):
 			view.ground.add_child(part)
 		else:
 			part.add_to_group("decor")
 			view.actors.add_child(part)
+	var candle: Variant = about(frame["piece"])["lamp"]
+	if candle != null and GameState.progression.prologue == Prologue.DONE:
+		_lantern(view, point(frame["piece"], foot_of(frame["rect"]), candle), CANDLE_REACH)
 
 
-## The three parts of `frame`'s picture, the ground's (`flat`), the back's and
-## the front's, each at its place on the map with its foot at its origin.
+## The parts of `frame`'s picture, each at its place on the map with its foot at
+## its origin: a ruin's floor (`flat`), its far wall and its near one; a frame
+## going up, or a house rising in one, is all of it one wall.
 static func slabs(frame: Dictionary) -> Array[Sprite2D]:
 	var piece: String = frame["piece"]
 	var family := family_of(piece)
 	var whole := WorldArt.texture(family, piece)
 	var foot := WorldArt.foot(family, piece)
 	var rect: Rect2i = frame["rect"]
-	# A frame going up (RebuildRise's, a site's) is all of it one wall.
-	var back := float(about(piece).get("back", 0.0))
-	var front := float(about(piece).get("front", 0.0))
+	var facts := about(piece)
+	var spans: Array[Vector2] = [Vector2(0, whole.region.size.y)]
+	if facts.has("back"):
+		spans = [Vector2(facts["back"], facts["front"]), Vector2(0, facts["back"]), Vector2(facts["front"], whole.region.size.y)]
 	var out: Array[Sprite2D] = []
-	for span: Vector2 in [Vector2(back, front), Vector2(0, back), Vector2(front, whole.region.size.y)]:
+	for span in spans:
 		var cut := AtlasTexture.new()
 		cut.atlas = whole.atlas
 		cut.region = Rect2(whole.region.position + Vector2(0, span.x), Vector2(whole.region.size.x, span.y - span.x))
@@ -270,7 +307,7 @@ static func slabs(frame: Dictionary) -> Array[Sprite2D]:
 		var line := minf(span.y, foot.y)
 		part.position = foot_of(rect) + Vector2(0, line - foot.y)
 		part.offset = Vector2(-foot.x, span.x - line)
-		if out.is_empty():
+		if out.is_empty() and spans.size() > 1:
 			part.set_meta("flat", true)
 		out.append(part)
 	return out
@@ -338,9 +375,9 @@ static func _shine(view: MapView, at: Vector2) -> void:
 
 ## The lantern by a door, its flame at `at`: a soft halo round it and its light
 ## on the ground below; its glass is one of the house's panes.
-static func _lantern(view: MapView, at: Vector2) -> Node2D:
+static func _lantern(view: MapView, at: Vector2, reach := SettlementsLayer.LANTERN_REACH) -> Node2D:
 	var halo := view._add_halo(at, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
-	var light := Lights.make(at + Vector2(0, TILE * 0.75), SettlementsLayer.LANTERN_REACH, Lights.LAMP, SettlementsLayer.LANTERN_ENERGY, true)
+	var light := Lights.make(at + Vector2(0, TILE * 0.75), reach, Lights.LAMP, SettlementsLayer.LANTERN_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)
 	return halo

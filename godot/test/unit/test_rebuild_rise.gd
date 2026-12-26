@@ -55,16 +55,10 @@ func test_all_a_project_changes_is_lifted_at_its_stop() -> void:
 		for cell: Vector2i in after.grid:
 			if after.grid[cell] != before.grid.get(cell) and not elsewhere.has(cell):
 				assert_true(_inside(footprint, cell), "%s changes %s inside its footprint" % [project_id, cell])
-		var houses_after := PunyTown.plan(after.grid)
-		var houses_before := PunyTown.plan(before.grid)
-		for part: String in ["pieces", "decor"]:
-			var changed := {}
-			for cell: Vector2i in houses_after[part]:
-				if houses_after[part][cell] != houses_before[part].get(cell, -1):
-					changed[cell] = true
-			for cell: Vector2i in changed:
-				if not elsewhere.has(cell):
-					assert_true(_inside(footprint, cell), "%s's house %s at %s is lifted" % [project_id, part, cell])
+		var stood := PunyTown.houses(before.grid)
+		for house: Dictionary in PunyTown.houses(after.grid):
+			if house not in stood and not elsewhere.has(house["rect"].position):
+				assert_has(footprint, house["rect"], "%s's house at %s is lifted whole" % [project_id, house["door"]])
 		var props_after := _props(PunyProps.plan(after.grid))
 		var props_before := _props(PunyProps.plan(before.grid))
 		for cell: Vector2i in props_after:
@@ -125,12 +119,6 @@ func test_an_age_names_who_moved_in_with_it() -> void:
 		var arrived: Array[String] = []
 		arrived.assign(now.filter(func(person: String) -> bool: return person not in then))
 		assert_eq(Npcs.newcomers(tier), arrived, "age %d: whoever stands in town now and didn't" % tier)
-
-
-func test_a_house_goes_up_bottom_course_first() -> void:
-	var rows := RebuildRise.courses([Vector2i(1, 2), Vector2i(0, 2), Vector2i(0, 3), Vector2i(5, 1)])
-	assert_eq(rows, [[Vector2i(0, 3)], [Vector2i(0, 2), Vector2i(1, 2)], [Vector2i(5, 1)]] as Array[Array])
-	assert_true(RebuildRise.courses([]).is_empty())
 
 
 func test_reduce_motion_cuts_to_the_building_after_a_beat() -> void:
