@@ -74,25 +74,10 @@ func _show_choice() -> void:
 				_touched(index)
 		)
 		if index == selected:
-			poster.add_child(_ring(poster.size))
+			poster.add_child(ring(Rect2(Vector2.ZERO, poster.size / Book.PX).grow(1)))
 	var pages := ceili(float(rows.size()) / shown)
 	for page in pages if pages > 1 else 0:
 		on.add_child(stamp("shop/pip_on" if page == first / shown else "shop/pip", float(m["pips"]["middle"][0]) + (page - (pages - 1) / 2.0) * float(m["pips"]["step"]), m["pips"]["middle"][1]))
-
-
-## The pen's ring round the chosen poster.
-func _ring(size: Vector2) -> Control:
-	var ring := Panel.new()
-	var line := StyleBoxFlat.new()
-	line.draw_center = false
-	line.border_color = UiStyle.LAMP
-	line.set_border_width_all(Book.PX)
-	line.set_expand_margin_all(Book.PX)
-	line.anti_aliasing = false
-	ring.add_theme_stylebox_override("panel", line)
-	ring.size = size
-	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return ring
 
 
 ## `row`'s poster pinned `at`, a pixel of its art `px` of the canvas's: the

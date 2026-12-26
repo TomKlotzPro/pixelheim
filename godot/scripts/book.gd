@@ -40,6 +40,7 @@ static func _read(file: String) -> Dictionary:
 	if not page.has("on"):
 		return page
 	var under := doc(page["on"]).duplicate(true)
+	under["slices"].merge(page["slices"])
 	var marks: Dictionary = under["marks"]
 	marks["large"].merge(page["marks"]["large"], true)
 	page["marks"]["large"] = marks["large"]

@@ -52,6 +52,7 @@ func _tells(mark: Dictionary) -> void:
 	info = Book.ink("", int(mark["size"]), UiStyle.INK)
 	info.add_theme_constant_override("line_spacing", int(mark["pitch"]) - roundi(_height(int(mark["size"]), false)))
 	info_scroll = Layout.reader(info, float(mark["box"][2]) * Book.PX)
+	info.custom_minimum_size.x = info_scroll.custom_minimum_size.x
 	info_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	info_scroll.position = Vector2(mark["box"][0], mark["box"][1]) * Book.PX
 	info_scroll.size.x = info_scroll.custom_minimum_size.x
@@ -106,9 +107,10 @@ func _word_on_choice() -> String:
 	return ""
 
 
-## What E does on the chosen row, for the footer; "" when it does nothing.
+## What E does on the chosen row, for the footer and its card; "" when it does
+## nothing.
 func _verb() -> String:
-	return Text.t("do it")
+	return String(rows[selected].get("verb", Text.t("do it")))
 
 
 ## The keys along the bottom: E only while it does something, and nothing
@@ -125,8 +127,8 @@ func _footer() -> String:
 ## it isn't enabled, and if it has them a `picture` of the book's (a work's
 ## stamp) or an `icon` (a Texture2D) before the label, a `note` under it or
 ## what it takes (`cost`: {gold, items}, ticked while the pack has it), the
-## `gold` it takes where its label says so, and what its card says (`words`,
-## `line`, `kind`).
+## `gold` it takes where its label says so, and what its card says (`name`,
+## its label without one, `line`, `words`, `kind`, and the `verb` E is).
 func _rows() -> Array[Dictionary]:
 	return []
 
@@ -134,9 +136,9 @@ func _rows() -> Array[Dictionary]:
 ## The chosen row's card (GoodsPage.show_card).
 func _card(row: Dictionary) -> Dictionary:
 	var says := {
-		"name": Text.t(String(row["label"])), "line": String(row.get("line", "")), "words": String(row.get("words", "")),
+		"name": Text.t(String(row.get("name", row["label"]))), "line": String(row.get("line", "")), "words": String(row.get("words", "")),
 		"picture": row.get("picture"), "icon": row.get("icon"), "kind": String(row.get("kind", "misc")),
-		"verb": _verb().capitalize(), "enabled": row["enabled"],
+		"verb": _verb(), "enabled": row["enabled"],
 	}
 	# What is left in the purse, as a counter says it (PIX-336).
 	var gold := int(row.get("gold", (row.get("cost", {}) as Dictionary).get("gold", 0)))
@@ -235,7 +237,8 @@ func _show_purse() -> void:
 func _show_view() -> void:
 	var on := sheet("view")
 	Layout.clear(on)
-	on.add_child(Book.drawn(art("ledger/" + _view()), Vector2(marks["view"][0], marks["view"][1])))
+	if _view() != "":
+		on.add_child(Book.drawn(art("ledger/" + _view()), Vector2(marks["view"][0], marks["view"][1])))
 
 
 func _show_choice() -> void:
@@ -295,6 +298,7 @@ func _takes(row: Control, cost: Dictionary) -> void:
 		picture.position.x += by * Book.PX
 		row.add_child(picture)
 		var count := word(row, m["note"], part[1], UiStyle.INK if part[2] else UiStyle.FADED, true, Vector2(by + float(part[3]), 0))
+		count.reset_size()
 		by = span(count).y - float(m["note"]["box"][0]) + float(m["apart"])
 
 

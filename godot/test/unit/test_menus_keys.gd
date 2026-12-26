@@ -186,8 +186,10 @@ func test_large_reading_text_grows_every_reading_text() -> void:
 	# kept their small one under their grown cards.
 	for ledger: LedgerScreen in [TownHallScreen.new(), BountyScreen.new()]:
 		_open(ledger)
-		for label: Label in [ledger.info, ledger.status]:
-			assert_eq(label.get_theme_font_size("font_size"), UiStyle.BIG, "%s: its card and the line under it" % ledger.get_script().get_global_name())
+		ledger.status.text = "Funded."
+		ledger._tell()
+		for label: Label in [ledger.info, ledger.sheet("news").find_children("*", "Label", true, false)[0]]:
+			assert_gte(label.get_theme_font_size("font_size"), 24, "%s: what it tells and its slip" % ledger.get_script().get_global_name())
 		ledger.close()
 	var pack := _open(InventoryScreen.new()) as InventoryScreen
 	assert_gte(pack.about.get_theme_font_size("font_size"), 24, "the pack's description")
@@ -406,7 +408,7 @@ func test_every_fixture_has_a_page_beside_its_list() -> void:
 		var fixture := HomeScreen.new()
 		fixture.mode = mode
 		_open(fixture)
-		assert_true(fixture.info_card.visible, "the %s's page beside its list" % mode)
+		assert_ne(fixture.info.text, "", "the %s's page beside its list" % mode)
 
 
 ## PIX-572: the workbench lists two ways to a Greater Healing Potion under
@@ -685,7 +687,8 @@ func test_options_say_what_each_tab_and_row_does() -> void:
 		for tab in OptionsScreen.TABS.size():
 			assert_eq(options.help.text, Text.t(OptionsScreen.TAB_HELP[tab]), "%s: on the tabs, what the tab holds" % OptionsScreen.TABS[tab])
 			await wait_process_frames(2)
-			assert_true(Rect2(OptionsScreen.PAGE.position, OptionsScreen.PAGE.size).grow(-UiStyle.INSET).encloses(options.help.get_global_rect()), "%s%s: the tab's line inside the page" % [OptionsScreen.TABS[tab], " large, in French" if wide else ""])
+			var room := Book.box(options.marks["help"]["box"])
+			assert_true(room.encloses(options.help.get_global_rect()), "%s%s: the tab's line in its place" % [OptionsScreen.TABS[tab], " large, in French" if wide else ""])
 			for at in options.rows_of(tab).size():
 				options._command(_action(&"move_down")).call()
 				var row := _chosen(options)
@@ -698,10 +701,7 @@ func test_options_say_what_each_tab_and_row_does() -> void:
 					assert_false(said.has(line), "%s: a line of its own" % row["label"])
 					said[line] = true
 				await wait_process_frames(2)
-				var page := Rect2(OptionsScreen.PAGE.position, OptionsScreen.PAGE.size).grow(-UiStyle.INSET)
-				assert_true(page.encloses(options.help.get_global_rect()), "%s%s: the line inside the page, %s" % [row["label"], " large, in French" if wide else "", options.help.get_global_rect()])
-				var word := options.columns[0].get_child(0).get_child(0).get_child(0) as Label
-				assert_eq(options.help.get_global_rect().position.x, word.get_global_rect().position.x, "%s: the line flush with the rows' words" % row["label"])
+				assert_true(room.encloses(options.help.get_global_rect()), "%s%s: the line in its place, %s" % [row["label"], " large, in French" if wide else "", options.help.get_global_rect()])
 			options.turn(1)
 	GameState.settings.large_text = large
 	Text.apply(language)
@@ -722,7 +722,10 @@ func test_options_open_on_their_tabs_and_the_rows_lead_back_to_them() -> void:
 	var seen: Array[String] = []
 	for turn in OptionsScreen.TABS.size():
 		seen.append(OptionsScreen.TABS[options.tab])
-		assert_eq(options.columns[1].visible, seen[-1] == "Controls", "%s: the keys alone fill both columns" % seen[-1])
+		var across := {}
+		for row: Control in options.sheet("rows").get_children():
+			across[row.position.x] = true
+		assert_eq(across.size(), 2 if seen[-1] == "Controls" else 1, "%s: the keys alone fill two columns" % seen[-1])
 		options._command(_action(&"move_right")).call()
 	assert_eq(seen, ["Sound", "Display", "Access", "Controls"])
 	assert_eq(options.tab, 0, "round to the first")
@@ -767,7 +770,7 @@ func test_on_a_key_row_left_and_right_cross_columns_and_only_e_rebinds() -> void
 	options = _options("Move up")
 	options._command(_action(&"interact")).call()
 	assert_eq(options.listening, "move_up", "E arms it")
-	assert_true(options.waiting_footer.visible and not options.footer.visible)
+	assert_has(_says(options.footer), "Press the new key")
 
 
 func test_e_leaves_a_volume_alone_and_flips_a_switch() -> void:

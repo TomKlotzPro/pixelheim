@@ -56,6 +56,10 @@ func _info() -> String:
 				lines.append(Text.t("Nothing yet. Trophies come from the toughest foes."))
 			return "\n".join(lines)
 		"workbench":
+			# The chosen recipe's card, as the counter's Craft tab says it
+			# (PIX-630: whatever the row, it said only the two trades).
+			if not resting and selected < rows.size() and rows[selected].has("recipe"):
+				return Layout.hanging(info, ShopScreen.describe_recipe(rows[selected]["recipe"]))
 			return Text.t("Smithing %d, Alchemy %d") % [GameState.hero.jobs["smithing"]["level"], GameState.hero.jobs["alchemy"]["level"]]
 		"nook":
 			# A page beside the list, as every fixture has (PIX-639: the
@@ -77,10 +81,10 @@ func _rows() -> Array[Dictionary]:
 	match mode:
 		"storage":
 			for id: String in pack.items.keys():
-				out.append(_row_for(id, Text.t("Store %s") % Catalog.item_name(id), "x%d" % pack.items[id], true,
+				out.append(_row_for(id, Text.t("store"), Text.t("Store %s") % Catalog.item_name(id), "x%d" % pack.items[id], true,
 					func() -> String: return "Stored." if GameState.household.store_item(id) else ""))
 			for id: String in GameState.settlement.house["storage"].keys():
-				out.append(_row_for(id, Text.t("Take %s") % Catalog.item_name(id), "x%d" % GameState.settlement.house["storage"][id], true,
+				out.append(_row_for(id, Text.t("take out"), Text.t("Take %s") % Catalog.item_name(id), "x%d" % GameState.settlement.house["storage"][id], true,
 					func() -> String: return "Taken." if GameState.household.take_item(id) else ""))
 		"workbench":
 			# By trade and level, a twin tagged with what it is made from,
@@ -89,7 +93,7 @@ func _rows() -> Array[Dictionary]:
 			for entry: Dictionary in entries:
 				var recipe_id: String = entry["id"]
 				var row := _row_for(
-					entry["itemId"], Text.t("Craft %s") % Catalog.item_name(entry["itemId"]),
+					entry["itemId"], Text.t("craft it"), Text.t("Craft %s") % Catalog.item_name(entry["itemId"]),
 					"%s %d" % [Economy.job_name(entry["job"]["id"]), entry["job"]["level"]],
 					Economy.can_craft(entry, pack.items, GameState.hero.jobs),
 					func() -> String:
@@ -101,31 +105,30 @@ func _rows() -> Array[Dictionary]:
 						return ShopScreen.made_line(result, entry) if result["made"] else "",
 					Economy.craft_refusal(entry, pack.items, GameState.hero.jobs),
 				)
-				# The chosen recipe's card, as the counter's Craft tab says it
-				# (PIX-630: whatever the row, it said only the two trades).
-				row["line"] = row["note"]
-				row["words"] = ShopScreen.describe_recipe(entry)
+				row["recipe"] = entry
+				row["tag"] = Economy.twin_tag(entry, entries)
+				row["line"] = "%s   %s" % [row["note"], row["tag"]]
 				row["note"] = ""
 				row["cost"] = {"items": entry["needs"]}
 				out.append(row)
 		"trophies":
 			for id: String in Town.trophy_buffs():
 				if id in GameState.household.trophies():
-					out.append(_row_for(id, Text.t("Take down %s") % Catalog.item_name(id), "", true,
+					out.append(_row_for(id, Text.t("take down"), Text.t("Take down %s") % Catalog.item_name(id), "", true,
 						func() -> String: return "Back in the pack." if GameState.household.take_trophy(id) else ""))
 				elif pack.items.get(id, 0) > 0:
-					out.append(_row_for(id, Text.t("Display %s") % Catalog.item_name(id), Town.trophy_buffs()[id]["label"], true,
+					out.append(_row_for(id, Text.t("display"), Text.t("Display %s") % Catalog.item_name(id), Town.trophy_buffs()[id]["label"], true,
 						func() -> String: return "On the shelf." if GameState.household.display_trophy(id) else ""))
 		"nook":
 			for combine: Dictionary in Town.nook_combines():
 				var from: String = combine["from"]
 				out.append(_row_for(
-					combine["to"], Text.t("%s into %s") % [Text.count(2, Catalog.item_name(from)), Catalog.item_name(combine["to"])],
+					combine["to"], Text.t("distil"), Text.t("%s into %s") % [Text.count(2, Catalog.item_name(from)), Catalog.item_name(combine["to"])],
 					Text.t("have %d") % pack.items.get(from, 0), pack.items.get(from, 0) >= 2,
 					func() -> String: return GameState.household.combine_potions(from), "It takes two.",
 				))
 	if out.is_empty():
-		out.append(_row_for("", "Nothing to do here yet.", "", false, func() -> String: return "", "Nothing to do here yet."))
+		out.append(_row_for("", "", "Nothing to do here yet.", "", false, func() -> String: return "", "Nothing to do here yet."))
 	return out
 
 
@@ -138,8 +141,11 @@ func _act() -> void:
 			RoomsLayer.hang_trophies(wall as Node2D)
 
 
-func _row_for(item_id: String, label: String, note: String, enabled: bool, action: Callable, why := "Not possible right now.") -> Dictionary:
+## A row for `item_id`: what E does to it is its `verb`, its card the thing's
+## own.
+func _row_for(item_id: String, verb: String, label: String, note: String, enabled: bool, action: Callable, why := "Not possible right now.") -> Dictionary:
+	var item := Catalog.item(item_id)
 	return {
-		"icon": icon_of(item_id), "words": String(Catalog.item(item_id).get("description", "")),
-		"label": label, "note": note, "enabled": enabled, "action": action, "why": why,
+		"icon": icon_of(item_id), "name": item.get("name", label), "kind": String(item.get("category", "misc")), "words": String(item.get("description", "")),
+		"label": label, "note": note, "enabled": enabled, "action": action, "why": why, "verb": verb,
 	}

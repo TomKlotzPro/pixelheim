@@ -33,6 +33,10 @@ func _view() -> String:
 	return "hall_%d" % GameState.town_tier()
 
 
+func _verb() -> String:
+	return Text.t("fund it")
+
+
 ## Where the village stands and what the age it builds asks, then who has come
 ## to live here and what the hero owns: the page scrolls. What the chosen work
 ## is stands on its card (PIX-488: seen whole before you pay for it).

@@ -22285,6 +22285,10 @@ msgid "%s: not yet"
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "All you put in and all it earned, back in your purse."
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr ""
 
@@ -22321,6 +22325,14 @@ msgid "Expansions (+%d%% daily rent each)"
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "Half a day on the road. Two in three come home heavy; raiders have the third."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Her savings pay by the day, whether you call or not. Take them back whenever you like."
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "Idle gold is lazy gold. Savings, a caravan, an expansion: put it to work."
 msgstr ""
 
@@ -22330,6 +22342,10 @@ msgstr ""
 
 #: scripts/bank_screen.gd
 msgid "Mirelle's bank"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "More room and more custom: %d%% more rent, every day from now on."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -22401,7 +22417,27 @@ msgid "Withdrawn: %dg. Mirelle stamps the ledger."
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "collect"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "deposit"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "expand"
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "expanded"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "send"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "withdraw"
 msgstr ""
 
 #: scripts/bounty_screen.gd
@@ -23081,7 +23117,31 @@ msgid "Workbench"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "craft it"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "display"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "distil"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "have %d"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "store"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "take down"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "take out"
 msgstr ""
 
 #: scripts/hud_dock.gd
@@ -23322,10 +23382,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "attack"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "craft it"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23658,6 +23714,14 @@ msgstr ""
 
 #: scripts/layout.gd
 msgid "read"
+msgstr ""
+
+#: scripts/ledger_screen.gd
+msgid "Choose something to see what it is."
+msgstr ""
+
+#: scripts/ledger_screen.gd
+msgid "Gold after"
 msgstr ""
 
 #: scripts/ledger_screen.gd
@@ -24393,10 +24457,6 @@ msgid "Buy the deed"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Choose something to see what it is."
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Deed: %s"
 msgstr ""
 
@@ -24410,10 +24470,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Gives: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Gold after"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -25950,6 +26006,10 @@ msgstr ""
 
 #: scripts/town_hall_screen.gd
 msgid "When it's done: %s."
+msgstr ""
+
+#: scripts/town_hall_screen.gd
+msgid "fund it"
 msgstr ""
 
 #: scripts/trick_brain.gd

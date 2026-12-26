@@ -109,7 +109,7 @@ func sheet(called: String) -> Control:
 func art(layer: String, frame := -1) -> Texture2D:
 	var key := "%s %d" % [layer, frame]
 	if not _art_kept.has(key):
-		var strip: Array = paper["strips"].get(layer + ".png", [])
+		var strip: Array = (paper.get("strips", {}) as Dictionary).get(layer + ".png", [])
 		var whole := Book.texture(layer)
 		if strip.is_empty():
 			_art_kept[key] = whole
@@ -368,6 +368,22 @@ func loop(on: Control, layer: String, x: float, y: float) -> void:
 	on.add_child(_loop)
 
 
+## A pen's line round `room`, in the art's pixels: what is chosen and is no
+## row.
+static func ring(room: Rect2, color := UiStyle.LAMP) -> Panel:
+	var out := Panel.new()
+	var line := StyleBoxFlat.new()
+	line.draw_center = false
+	line.border_color = color
+	line.set_border_width_all(Book.PX)
+	line.anti_aliasing = false
+	out.add_theme_stylebox_override("panel", line)
+	out.position = room.position * Book.PX
+	out.size = room.size * Book.PX
+	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return out
+
+
 ## Nothing to show: an empty drawer, its moth and `says`.
 func show_nothing(says: String) -> void:
 	listed = []
@@ -449,8 +465,8 @@ func _primary() -> void:
 
 # ---- the card --------------------------------------------------------------------------
 
-## The chosen one's card: its "icon", "kind" and "rarity" (or a "picture" of
-## its own in their stamp), its "name", the
+## The chosen one's card: its "icon", "kind" and "rarity" (or a "picture", a
+## stamp of its own), its "name", the
 ## "line" under it, its "words", its "numbers" ({"label", "now"}, with "then"
 ## and "better" where wearing it would change one), what E does to it
 ## ("verb", FADED unless "enabled"), its "worth", and "worn". Numbers there
@@ -473,11 +489,11 @@ func show_card(says: Dictionary) -> void:
 	var rarity := String(says.get("rarity", "common"))
 	if _large == "":
 		on.add_child(piece("shared/card_line"))
-		on.add_child(stamp("shared/stamp_" + (rarity if rarity in ["fine", "epic"] else "common"), m["stamp"][0], m["stamp"][1]))
 		if says.get("picture") != null:
 			var drawn: Texture2D = says["picture"]
-			on.add_child(Book.drawn(drawn, Vector2(m["stamp"][0], m["stamp"][1]) - (drawn.get_size() / 2.0).floor()))
+			on.add_child(Book.drawn(drawn, Vector2(m["stamp"][0], m["stamp"][1]) - drawn.get_size() * 2.0 / Book.PX, 4))
 		else:
+			on.add_child(stamp("shared/stamp_" + (rarity if rarity in ["fine", "epic"] else "common"), m["stamp"][0], m["stamp"][1]))
 			on.add_child(stamp("shared/picture_" + String(says["kind"]), m["stamp"][0], m["stamp"][1]))
 			on.add_child(icon(says["icon"], float(m["icon"][0]), float(m["icon"][1])))
 		if String(says.get("worth", "")) != "":

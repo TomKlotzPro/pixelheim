@@ -269,7 +269,7 @@ func test_a_payable_cost_is_in_ink() -> void:
 	GameState.pack.gold = 20000
 	var bank: LedgerScreen = BankScreen.new()
 	add_child_autofree(bank)
-	var costs := bank.list.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text.ends_with("g"))
+	var costs := bank.sheet("list").find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text == Text.thousands(20000))
 	assert_false(costs.is_empty(), "the bank's costs")
 	for cost: Label in costs:
 		assert_eq(cost.get_theme_color("font_color"), UiStyle.INK, "%s in ink" % cost.text)

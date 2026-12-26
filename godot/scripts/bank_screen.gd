@@ -67,14 +67,14 @@ func _rows() -> Array[Dictionary]:
 	for amount: int in DEPOSITS:
 		out.append({
 			"label": Text.t("Deposit %dg") % amount, "cost": {}, "gold": amount, "enabled": GameState.pack.gold >= amount,
-			"icon": icon_of("gold_pile"), "words": grows,
+			"icon": icon_of("gold_pile"), "words": grows, "verb": Text.t("deposit"),
 			"why": "Not enough gold.",
 			"action": func() -> String: return Text.t("Deposited %dg.") % amount if GameState.holdings.bank_deposit(amount) else "",
 		})
 	var purse := GameState.pack.gold
 	out.append({
 		"label": "Deposit all", "cost": {"gold": purse}, "enabled": purse > 0, "why": "Not a coin to deposit.",
-		"icon": icon_of("gold_pile"), "words": grows,
+		"icon": icon_of("gold_pile"), "words": grows, "verb": Text.t("deposit"),
 		"action": func() -> String:
 			var all := GameState.pack.gold
 			return Text.t("Deposited %dg.") % all if GameState.holdings.bank_deposit(all) else "",
@@ -82,6 +82,7 @@ func _rows() -> Array[Dictionary]:
 	var savings: Dictionary = inv.get("savings", {})
 	out.append({
 		"label": "Withdraw all", "enabled": not savings.is_empty(), "why": "Nothing to withdraw.",
+		"verb": Text.t("withdraw"),
 		"icon": icon_of("home_strongbox"), "words": Text.t("All you put in and all it earned, back in your purse."),
 		"note": "" if savings.is_empty() else Text.coins(Town.savings_value(savings, GameState.holdings.steps_now(), GameState.holdings.perk_grown("settler_mirelle"))),
 		"action": func() -> String: return Text.t("Withdrawn: %dg. Mirelle stamps the ledger.") % GameState.holdings.bank_withdraw(),
@@ -90,14 +91,14 @@ func _rows() -> Array[Dictionary]:
 	if venture.is_empty():
 		var cost := int(Town.bank("ventureCost"))
 		out.append({
-			"label": "Send a caravan", "cost": {"gold": cost}, "enabled": GameState.pack.gold >= cost,
+			"label": "Send a caravan", "verb": Text.t("send"), "cost": {"gold": cost}, "enabled": GameState.pack.gold >= cost,
 			"icon": icon_of("caravan_strongbox"), "words": Text.t("Half a day on the road. Two in three come home heavy; raiders have the third."),
 			"why": Text.t("The caravan needs %dg.") % cost,
 			"action": func() -> String: return "The caravan rolls out. Give it half a day on the road." if GameState.holdings.fund_venture() else "",
 		})
 	else:
 		out.append({
-			"label": "Collect the caravan", "icon": icon_of("caravan_strongbox"),
+			"label": "Collect the caravan", "verb": Text.t("collect"), "icon": icon_of("caravan_strongbox"),
 			"words": Text.t("Half a day on the road. Two in three come home heavy; raiders have the third."),
 			"enabled": Town.venture_ready(venture["at"], GameState.holdings.steps_now()), "why": "It is still on the road.",
 			"action": func() -> String:
@@ -113,7 +114,7 @@ func _rows() -> Array[Dictionary]:
 		var cost := int(Town.bank("expansionCost"))
 		out.append({
 			"label": Text.t("Expand %s") % deed["name"], "note": Text.t("expanded") if done else "", "cost": {"gold": cost},
-			"icon": icon_of("deed"), "words": Text.t("More room and more custom: %d%% more rent, every day from now on.") % roundi(float(Town.rent_terms("expansionBoost")) * 100),
+			"verb": Text.t("expand"), "icon": icon_of("deed"), "words": Text.t("More room and more custom: %d%% more rent, every day from now on.") % roundi(float(Town.rent_terms("expansionBoost")) * 100),
 			"enabled": not done and GameState.pack.gold >= cost,
 			"why": "Already expanded." if done else Text.t("An expansion costs %dg.") % cost,
 			"action": func() -> String: return "The expansion is funded: that business pays richer rent now." if GameState.holdings.expand_property(map_id) else "",
