@@ -185,16 +185,16 @@ SMALL = {
 4............3
 44...4443...33
 .444444433333.
-.4KykkkkkkyK2.
-.4KykkfkkkyK2.
-.4KykffkkkfK2.
-.4KfkfFfkkfK2.
-.4KfkfFFfkfK2.
-.4KfkfFFfkyK2.
-..4ykkfFkkyK..
-..4yKkkkkKy2..
-...4kyKkyk2...
-....4kKk22....
+.4KyKkkKkkyK2.
+.4KyKkykKkyK2.
+.4KykyykykyK2.
+.4yKkyfyykKy2.
+.4yKyffFykKy2.
+.4yKyfFFfyKy2.
+..4yyfFFfyyK..
+..4yKyffykK2..
+...4KkyykK2...
+....4KyK22....
 .....4422.....''', copper='.1234', soot='.kK', flame='.yfF'),
     'unscratched_shield': by_hand('''
 45..44..43....
@@ -297,7 +297,7 @@ iiiiiiiiiiiiij
 33I33bbb3I3222
 33I333333I3222
 22I222222I2221
-jjjjjjjjjjjjjj''', oak='.12345w', iron='.j.iIb'),
+jjjjjjjjjjjjjj''', oak='.12345w', iron='.j.ib', silver='...I'),
     'biscuit_tin': by_hand('''
 ..........ww..
 .........wwWw.
@@ -397,13 +397,13 @@ def tower_shield(c):
     for j, y in enumerate((3, 8, 13, 18, 23)):
         row = face & (YY >= y) & (YY < y + 5)
         c.fill(row & (YY == y), 'stone', 4)
-        for x in (((9, 17), (5, 13, 21))[j % 2]):
+        for x in ((13,), (7, 18))[j % 2]:
             c.fill(row & (XX == x), 'stone', 1); c.fill(row & (XX == x + 1) & (YY < y + 4), 'stone', 4)
             c.fill(row & (XX == x - 1) & (YY > y), 'stone', 2)
         c.fill(row & (YY == y + 4), 'stone', 1)
     c.fill(face & (XX > 18) & (c.c == C('stone', 3)), 'stone', 2)
     c.fill(face & ~move(face, 0, 1), 'stone', 1)
-    for x, y in ((6, 5), (14, 5), (19, 10), (6, 15), (6, 20), (11, 20)):
+    for x, y in ((6, 5), (18, 5), (20, 15), (5, 15), (6, 20), (11, 20)):
         c.dot(x, y, C('stone', 5)); c.dot(x, y + 1, C('stone', 1))
     c.map(8, 8, """
 ...1111...
@@ -688,7 +688,7 @@ def frost_ward(c):
     c.fill(m, 'ice', 3 - lit(XX, YY, 13.5, 11, 5, 12))
     c.fill(m & ~ellipse(28, 28, 15, 12.6, 10, 9.8), 'ice', 4)
     c.fill(ellipse(28, 28, 16.5, 14.5, 7.4, 6.6) & (lit(XX, YY, 16.5, 14.5, 4) == 0), 'ice', 2)
-    c.map(5, 4, """
+    c.map(4, 3, """
 .....w.....
 ...w.w.w...
 .w..www..w.
@@ -700,15 +700,19 @@ def frost_ward(c):
 .w..www..w.
 ...w.w.w...
 .....w.....""".split(), key(snow='.....w'))
-    c.map(14, 13, """
-kk.....
-kKk....
-.kdt...
-...tT..
-....tv.
-.....Vv
-.....vV""".split(), key(tar='.kK', timber='..d.tT', snow='...v.V'))
-    c.map(6, 3, ['..55', '.55.', '55..'], key(ice='.....5'))
+    shot = Cel(28, 28)
+    shot.map(13, 12, """
+KKKk.....
+KKk......
+Kkdt.....
+k..dt.r..
+....dtRr.
+...rRdtR.
+....rRdt.
+.....r.d.""".split(), key(tar='.kK', timber='..d.t', madder='..rR'))
+    shot.c[~inside(m, 1)] = -1
+    c.put(shot, 0, 0)
+    c.map(9, 1, ['.555', '555.'], key(ice='.....5'))
 
 
 MOSS = """
@@ -757,11 +761,11 @@ def tin_lantern(c):
 .......5443.......
 ......554432......
 .....55444322.....
-.....5k44k4k2.....
-....5544444322....
-...554444433322...
-..55444344333222..
-.5544444443333222.
+.....54444322.....
+....5k4k44k3k2....
+...55k4k44k3k22...
+..55443344333222..
+.5544445543333222.
 .4333333332222221.
 ..54oooyyyyooo21..
 ..54oyyyYyyyyo21..
@@ -790,16 +794,16 @@ def lianes_lantern(c):
 .4....554433322....2.
 .3...55544333222...2.
 .3...33333222222...2.
-.3....voyyyyyov....2.
-.3..voyyYYYYYyyov..2.
-.3.voyoyYYFYYYYyov.2.
-.3.vyoooYFFFYYoYyv.2.
-.3.vyYoYYFFFYoooyv.2.
-.3.vyYYYFFFFFYoYyv.2.
-.3.voYYYFFFFFYYyov.2.
-.3.voyYoYFFFYYYyov.2.
-.3..voooyYFYYyyov..2.
-.3....ooyyyyyov....2.
+.3....vooooooov....2.
+.3..vooyyyyyyyoov..2.
+.3.vooyFyyYYyyyyov.2.
+.3.vyyFFFyYFYyyyov.2.
+.3.vyyyFyYFFYyFyyv.2.
+.3.vyyyyyYFFYFFFyv.2.
+.3.vyFyyYFFFFYFyyv.2.
+.3.vFFFyYFFFFYyyov.2.
+.3..vFoyyYFFYyoov..2.
+.3....vooooooov....2.
 .44..55444333222..22.
 ..44554444333332222..
 ....5444433333222211.
@@ -956,27 +960,28 @@ def caravan_strongbox(c):
 
 def biscuit_tin(c):
     """It was somebody's best tin; the note is folded once."""
-    note = poly(28, 28, [(13, 3), (22, 1), (24, 8), (15, 10)])
+    note = poly(28, 28, [(12, 3), (22, 1), (24, 9), (14, 11)])
     c.fill(note, 'ivory', 4); c.fill(note & ~move(note, -1, -1), 'ivory', 2)
-    for x, y, n in ((15, 5, 6), (16, 6, 4)):
-        c.line(x, y, x + n, y - n / 4, C('umber', 2))
-    tin = np.zeros((28, 28), bool); tin[11:27, 3:24] = 1; tin[26, 3] = tin[26, 23] = 0
+    for x, y, n in ((14, 5, 7), (15, 7, 4)):
+        c.line(x, y, x + n, y - n / 5, C('umber', 2))
+    lid, tin = np.zeros((28, 28), bool), np.zeros((28, 28), bool)
+    lid[8, 3:24] = lid[9:13, 2:25] = tin[13:27, 3:24] = 1
+    tin[26, 3] = tin[26, 23] = 0
     c.fill(tin, 'woad', 2); c.fill(tin & (XX < 6), 'woad', 3); c.fill(tin & (XX > 20), 'woad', 1)
-    lid = np.zeros((28, 28), bool); lid[6, 3:24] = lid[7:11, 2:25] = 1
-    lay(c, lambda n: (n.fill(lid, 'woad', np.choose(np.clip(YY - 6, 0, 4), [4, 4, 3, 2, 1])), n.rect(20, 8, 24, 9, C('woad', 1))), line=('ink', 0))
-    c.rect(3, 11, 23, 11, C('woad', 0))
-    c.rect(7, 13, 19, 24, C('ivory', 3)); c.rect(7, 24, 19, 24, C('ivory', 2)); c.rect(19, 13, 19, 24, C('ivory', 2))
-    c.map(8, 14, """
+    lay(c, lambda n: (n.fill(lid, 'woad', np.choose(np.clip(YY - 8, 0, 4), [4, 4, 3, 2, 1])), n.rect(20, 10, 24, 11, C('woad', 1))), line=('ink', 0))
+    c.rect(3, 13, 23, 13, C('woad', 0))
+    c.rect(7, 15, 19, 25, C('ivory', 3)); c.rect(7, 25, 19, 25, C('ivory', 2)); c.rect(19, 15, 19, 25, C('ivory', 2))
+    c.map(8, 16, """
 ...tttt...
 .tTTTTTtt.
-.TTuTTuTt.
+tTTuTTuTtt
 tTTTTTTTtt
-tTuTuTuTts
+tTuTTuTTts
 tTTTTTTtts
-.TTuTTutt.
-.ttTTttts.
+.tTuTTutt.
+.stttttss.
 ...ssss...""".split(), key(umber='.us.', hide='...tT'))
-    for x, y, n in ((3, 24, 2), (3, 23, 1), (21, 25, 2), (22, 13, 1), (12, 7, 3), (2, 9, 1)):
+    for x, y, n in ((3, 24, 2), (3, 23, 1), (21, 25, 2), (22, 15, 1), (9, 9, 3), (2, 11, 1)):
         c.rect(x, y, x + n, y, C('rust', 3)); c.rect(x, min(26, y + 1), x + n - 1, min(26, y + 1), C('rust', 2))
 
 
