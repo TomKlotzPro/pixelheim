@@ -82,36 +82,35 @@ wwBbbsSStSsBww
 .....BBww.....''', pale='..234', crown='...y', mire='..hGg', woad='.bB', plaster='....w', sand='..s.S', umber='..t')
 
 FESTIVAL_PIE = rows('''
-......kFFF....
-......kFFFF...
 ......kFF.....
-...4444k4444..
-.443r44r44r43.
-444r444r444r43
-4r44rr4r4rr443
-44rr44rrr44r33
-344r444r444r32
-23344rr4rr4332
-.222333333222.
+......kFFF....
+....44k444....
+..44rr44rr43..
+.4rr44rr44rr3.
+444rr44rr44r33
+4rr44rr44rr443
+344rr44rr44r32
+2344444444r332
+.222333333322.
 .edddddddddDD.
 ..edddddddDD..
 ....ddddDD....''', crown='.1234', ember='...r', madder='...F', slate='..Dde')
 
 LAST_BISCUIT = rows('''
-....4444......
-..44555444....
-.4455444443...
-.454444o443...
-44444444442w..
-454o444442w...
-44444444wwn...
-4444444wn.....
-344o4444wwww..
-34444444o4432.
-.344444443332.
-.33344443332..
-..2333333222.4
-....22222..43.''', pale='..2345', sand='..n..w', umber='..o')
+....3444......
+..34444333....
+.3444433333...
+.344333o332...
+34433333322w..
+343o333332w...
+33333333wwn...
+3333333wn.....
+233o3333wwww..
+23333333o3321.
+.233333332221.
+.22233332221..
+..1222222111.4
+....11111..32.''', pale='..1234', sand='..n..w', umber='..o')
 
 
 # ------------------------------------------------------------------ cheeses
@@ -307,20 +306,20 @@ def sunfin(c):
 # ------------------------------------------------------------------ meat
 
 DRIED_MEAT = rows('''
-.443..........
-44433..444....
-444333.44433..
-34433324443332
-.3443334443332
-..34433s444332
-...344sSs43332
-....3sSs443332
-..44sSs3344332
-.4443s33334433
-.44333.3334433
-.344333.333332
-..344332..3322
-...33332...22.''', oxblood='.12345', straw='..Ss')
+..44...44..44.
+.4443.443.4443
+sssSsssSssssSs
+.4433.443.4432
+.4343.432.4432
+.4343.432.3432
+44332.432.4332
+43432.332.4343
+43432.432.4343
+.4332.432.4332
+.3432.32..3432
+.332..32..3432
+.32...2...333.
+...........32.''', oxblood='.12345', straw='..Ss')
 
 HUNTERS_STEW = rows('''
 ......ww......
@@ -337,20 +336,6 @@ HUNTERS_STEW = rows('''
 ..4333222211..
 ....2222111...
 ...222211111..''', plaster='....w', oxblood='..D.mM', rust='...r', timber='.1234', dryish='..gG')
-
-LAMPLIGHTERS_SUPPER = rows('''
-...55555......
-.55ddddd44....
-5dd54dddd54...
-5d5443d5443d4.
-4dd4433dd433d3
-4d54d443d54d3.
-3dd443d443d33.
-.3dd43dd43d3..
-..33dddddd33..
-....333333.hh.
-...........hhh
-............hh''', blackiron='.d.345h'.replace('345h', '35').replace('d.', 'dh'), rust='.....'.replace('.....', '...43'))
 
 FOUNTAIN_ROAST = rows('''
 ...........yw.
@@ -402,20 +387,20 @@ rRRwr.........
 
 
 SMUGGLERS_RUM = rows('''
-....444433....
-..4433333322..
-.i4444333322h.
-.iIhhhhhhhhgg.
-.4433332222211
-44331113322211
-44311111322211
-44310101322211
-44331113322211
-44331313322211
-.4433332222211
-.iIhhhhhhhhgg.
-..43333222211.
-...3332221....''', oak='012345', blackiron='..ghiI')
+...45555443...
+..4322222223..
+..5433333332..
+.iIIhhhhhhhgg.
+.4443333322221
+44431113322221
+44311111322221
+44314141322221
+44311115522211
+44431155322211
+.4443553322211
+.iIIhhhhhhhgg.
+..4433333222..
+...33322221...''', oak='012345', blackiron='..ghiI')
 
 
 # ------------------------------------------------------------------ the large ones of what the small ones above are
@@ -482,7 +467,11 @@ def honey_loaf(c):
     low = np.array([0] + LOAF_HONEY + [0])[None, :]
     honey = m & (yy <= low)
     c.fill(m & (yy > low) & (yy <= low + 1), 'chestnut', 1)
-    c.fill(honey, 'gold', np.select([q < .42, q < .86, q < 1.26], [5, 4, 3], 2))
+    c.fill(honey, 'gold', np.select([q < .78, q < 1.2], [4, 3], 2))
+    for x, y, rx, ry in ((14.5, 9.6, 8.4, 4.6), (15.4, 8.4, 3.8, 2)):  # the coil: each turn lit, its foot in the shade of itself
+        turn = ellipse(28, 28, x, y, rx, ry)
+        c.fill(honey & move(turn, 0, 1) & ~turn, 'gold', 2)
+        c.fill(turn & ~move(turn, 1, 1) & (xx < x + 2), 'gold', 5)
     c.fill(honey & ~move(honey, 0, -1), 'gold', 2)
     c.fill(honey & ~move(honey, -1, 0) & (yy > 14), 'gold', 2)
     for x in (9, 16):  # the light in the two longest drops
@@ -493,16 +482,240 @@ def cheese_wheel(c):
     """It has rolled: its rind is scuffed, and it brought some of the meadow along."""
     yy, xx = across(c)
     cut_wheel(c, 13.5, 9, 12.4, 6.6, 9.4, 18, 104, 'crown', (('crown', 5), ('crown', 4)), 3, 2)
+    c.fill(c.a & ellipse(28, 28, 9, 6.4, 5, 2.2) & ~ellipse(28, 28, 10.4, 7.4, 4.6, 2), 'crown', 4)
+    side = c.c == C('crown', 2)
+    c.fill(side & (yy + .4 * xx > 23.6), 'crown', 1)
+    c.fill(side & ~move(side, 0, 1), 'crown', 4)
+    face = (c.c == C('crown', 5)) & (xx > 13)
+    c.fill(face & ~move(face, 0, 1), 'crown', 2)
+    c.fill(face & (xx > 24), 'crown', 2)
+    c.fill(face & (xx > 23) & (xx < 25) & (yy > 10), 'crown', 4)
+    for x, y, w, h in ((16, 12, 3, 2), (21, 13, 2, 2), (18, 16, 2, 2), (15, 17, 2, 1), (22, 17, 2, 1), (12, 17, 1, 2)):
+        c.rect(x, y, x + w - 1, y + h - 1, C('amber', 3)); c.rect(x, y, x + w - 1, y, C('amber', 2))
+    c.map(3, 15, ['..33...', '.33....', '.....33', '....33.'], key(crown='...3'))
+    c.map(1, 17, '''
+.g....
+.gG...
+g.G..g
+Gg.Ggg
+.GgGg.
+..GG..'''.split(), key(grass='..Gg'))
 
 
 def shaft_cheese(c):
     """Black rind, and through the white of it something of the seams it lay beside."""
-    cut_wheel(c, 13.5, 7, 11.4, 5, 13.4, 18, 104, 'blackiron', (('ivory', 4), ('ivory', 3)), 3, 2)
+    yy, xx = across(c)
+    cut_wheel(c, 13.5, 6.6, 11.4, 5, 14, 18, 104, 'blackiron', (('ivory', 4), ('ivory', 3)), 3, 2)
+    c.fill(c.a & ellipse(28, 28, 9, 4.8, 4.6, 1.8) & ~ellipse(28, 28, 10.2, 5.6, 4.4, 1.7), 'blackiron', 4)
+    side = c.c == C('blackiron', 2)
+    c.fill(side & (xx > 6), 'blackiron', 1)
+    c.fill(side & ~move(side, 0, 1), 'blackiron', 4)
+    paste = (c.c == C('ivory', 4)) | (c.c == C('ivory', 3))
+    c.fill(paste & ~(move(paste, 0, 1) & move(paste, 0, 2)) & (xx > 13), 'blackiron', 1)
+    c.fill(paste & (xx > 22), 'blackiron', 1)
+    c.map(11, 9, '''
+..........vV
+........vVV.
+......vVV...
+....vVV.V...
+...vV....Vv.
+..vV......V.
+.vV......vV.
+.V.....vVV..
+.....vVV....
+...vVV.V....
+..vV....Vv..
+.vV......VV.'''.split(), key(water='..Vv'))
+    c.c[~grow(paste) & (xx > 13) & (yy > 8) & (c.c // 8 == RAMP['water'])] = -1
+
+
+def slab(c, x, y, rx, ry, h, ramp, top, side):
+    """A slice lying flat, a corner to us: its top, its two edges."""
+    corner = [(x - rx, y), (x, y - ry), (x + rx, y), (x, y + ry)]
+    c.fill(poly(28, 28, [corner[0], (x, y + ry), (x, y + ry + h), (x - rx, y + h)]), ramp, side)
+    c.fill(poly(28, 28, [(x, y + ry), corner[2], (x + rx, y + h), (x, y + ry + h)]), ramp, side - 1)
+    c.fill(poly(28, 28, corner), ramp, top)
+
+
+def branns_lunch(c):
+    """One biscuit, and the crumbs of the other."""
+    yy, xx = across(c)
+    cloth = poly(28, 28, [(1, 13), (6, 15), (13, 9), (21, 15), (26, 13), (24, 19), (14, 26), (12, 26), (3, 19)])
+    u, v = (xx - 13.5) + (yy - 17) * 1.4, (xx - 13.5) - (yy - 17) * 1.4
+    stripe = (np.floor(u / 3) % 2 == 0).astype(int) + (np.floor(v / 3) % 2 == 0)
+    c.fill(cloth, 'woad', np.array([4, 3, 2])[stripe])
+    c.fill(cloth & (stripe == 0), 'plaster', 4)
+    slab(c, 10.5, 14, 8.5, 4.4, 2, 'pale', 3, 3)
+    slab(c, 10.8, 12, 9.4, 4.6, 1, 'crown', 4, 3)
+    slab(c, 10.5, 8.6, 8.5, 4.4, 2, 'pale', 4, 3)
+    b = Body(c, bend((21, 3), (25, 7), (22.6, 14)), [(0, 1.6), (.3, 2.6), (.7, 2.6), (1, 1.8)])
+    b.bands((-.2, 'mire', 2), (.45, 'mire', 3), (2, 'mire', 4))
+    disc = ellipse(28, 28, 17.6, 18.4, 5, 3.8)
+    c.fill(move(disc, 0, 1), 'sand', 1)
+    c.fill(disc, 'sand', 3)
+    c.fill(disc & ~move(disc, 1, 1), 'sand', 4)
+    for x, y in ((15, 18), (18, 17), (17, 20), (20, 19)):
+        c.dot(x, y, C('sand', 1))
+    for x, y in ((7, 20), (10, 21), (8, 23)):
+        c.rect(x, y, x + 1, y, C('sand', 2))
+
+
+def dried_meat(c):
+    """Three strips on a cord. Somebody has tried the middle one: the marks of the teeth are there, and so is all the meat."""
+    yy, xx = across(c)
+    for spine, wide, streaks in (
+            (bend((5.4, 3), (4, 12), (6, 22.6)), [(0, 2.4), (.14, 3), (.5, 3.4), (.8, 2.6), (1, 1.4)], (-.1, .5)),
+            (bend((13.4, 2.6), (14.6, 10), (13, 19)), [(0, 2.2), (.16, 2.8), (.5, 2.4), (.85, 2.8), (1, 1.6)], (.1,)),
+            (bend((21.6, 3), (21, 12), (22.6, 24.4)), [(0, 2.4), (.12, 3.2), (.4, 2.8), (.7, 3.6), (1, 1.2)], (-.2, .45))):
+        b = Body(c, spine, wide)
+        b.bands((-.62, 'oxblood', 2), (.5, 'oxblood', 3), (2, 'oxblood', 4))
+        for q in streaks:
+            for t0, t1 in ((.24, .5), (.62, .84)):
+                at = [b.at(t, q + .16 * np.sin(t * 16)) for t in np.linspace(t0, t1, 10)]
+                for k, n in zip(at, at[1:]):
+                    c.line(*k, *n, C('oxblood', 5))
+    c.rect(1, 5, 26, 5, C('straw', 3))
+    c.rect(1, 6, 26, 6, C('straw', 1))
+    for x in range(2, 27, 4):
+        c.rect(x, 5, x, 6, C('straw', 2))
+    for x, y in ((11, 14), (13, 15), (15, 14)):
+        c.rect(x, y, x, y + 1, C('oxblood', 1))
+
+
+def hunters_stew(c):
+    """Meat, herbs, and a bone nobody has asked about."""
+    yy, xx = across(c)
+    bowl = (((xx - 13.5) / 12.4) ** 2 + ((yy - 13) / 11) ** 2 <= 1) & (yy >= 13)
+    c.fill(bowl | ((yy > 22) & (yy < 26) & (abs(xx - 13.5) < 6.4)), 'timber', np.select([xx < 6, xx < 14, xx < 21], [4, 3, 2], 1))
+    c.fill(bowl & (yy > 21), 'timber', np.select([xx < 14], [2], 1))
+    rim, pot = ellipse(28, 28, 13.5, 13.4, 12.6, 4.4), ellipse(28, 28, 13.5, 13.6, 10.8, 3.2)
+    c.fill(rim, 'timber', np.where(xx < 9, 5, 4))
+    c.fill(rim & (xx > 19), 'timber', 3)
+    c.fill(pot, 'oxblood', 2)
+    c.fill(pot & move(pot, 0, 1), 'rust', 2)
+    c.fill(pot & move(pot, 0, 2) & (xx < 15), 'rust', 3)
+    for x, y in ((9, 13), (14, 11), (18, 13)):
+        c.map(x, y, ['.55.', '5444', '3443', '.33.'], key(oxblood='.12345'))
+    for x, y in ((13, 15), (17, 11), (21, 13)):
+        c.map(x, y, ['.gG', 'gg.'], key(leaf='...gG'))
+    c.map(4, 5, ['ww.ww', 'wwwwy', '.wwy.', '..wy.', '..wwy', '...wy', '...wy'], key(ivory='...yw'))
+    for x, y, flip in ((12, 1, False), (18, 2, True)):
+        c.map(x, y, ['..ww', '.ww.', 'ww..', 'ww..', '.ww.', '..ww', '..ww', '.ww.'], key(plaster='....w'), flip)
+
+
+def lamplighters_supper(c):
+    """Three in the pan, and at the end of its handle the hook that hangs it from a lamp."""
+    large = c.w > 16
+    z = 26 / 14 if large else 1
+    yy, xx = across(c)
+    x, y = (xx - (c.w - 1) / 2) / z + 7.5, (yy - (c.h - 1) / 2) / z + 7.5
+    side = (x + y) / 2 ** .5
+    grip = (abs(x - y - .1) < 1.25) & (side > 13.5) & (side < 19)
+    c.fill(grip, 'blackiron', np.where(x > y, 3, 2))
+    r = np.hypot((x - 6.6) / 5.9, (y - 6.4) / 5.6)
+    c.fill(r <= 1, 'blackiron', np.where(x + y < 12, 4, 3))
+    c.fill(r <= .84, 'blackiron', 1)
+    c.fill((r <= .84) & (x + y > 15), 'blackiron', 2)
+    for k, half in ((-1, 1.7), (0, 3), (1, 1.9)):
+        a, b = 6.6 + k * 1.95, 6.4 + k * 1.95
+        way, off = ((x - a) - (y - b)) / 2 ** .5, ((x - a) + (y - b)) / 2 ** .5 + .05 * (((x - a) - (y - b)) / 2 ** .5) ** 2
+        m = np.hypot(np.clip(abs(way) - half, 0, None), off) <= 1.12
+        c.fill(m, 'rust', np.select([off < -.35, off < .5], [4, 3], 2))
+        if large:
+            c.fill(m & (abs(abs(way) - half * .5) < .3), 'rust', 1)
+            c.fill(m & (off < -.3) & (off > -.8) & (abs(way + half * .1) < .7), 'rust', 5)
+
+
+def fountain_roast(c):
+    """The platter is the one of that day: a wave runs round it."""
+    yy, xx = across(c)
+
+    def lump(x, y, rx, ry, by=0):
+        m = ellipse(28, 28, x, y, rx, ry)
+        q = np.hypot((xx - x) / rx + .42, (yy - y) / ry + .5)
+        c.fill(m, 'gold', np.select([q < .5, q < .95, q < 1.32], [4, 3, 2], 1) + by)
+        return m
+    dish = ellipse(28, 28, 13.5, 20, 12.6, 4.8)
+    c.fill(move(dish, 0, 1), 'woad', 1)
+    c.fill(dish, 'woad', 3)
+    c.fill(ellipse(28, 28, 13.5, 19.6, 9.8, 3), 'woad', 4)
+    c.line(16, 7, 18, 4, C('ivory', 3)); c.line(17, 7, 19, 4, C('ivory', 3)); c.map(17, 2, ['w.ww', 'wwww'], key(ivory='...yw'))
+    lump(15, 9, 3.2, 3.4, -1)
+    lump(11.6, 13, 10.4, 7.4)
+    c.line(21, 9, 23, 6, C('ivory', 3)); c.line(22, 9, 24, 6, C('ivory', 4)); c.line(23, 9, 25, 6, C('ivory', 3)); c.map(22, 3, ['ww.w', 'wwww', '.wwy'], key(ivory='...yw'))
+    leg = ellipse(28, 28, 18.4, 13.4, 6.2, 5)
+    c.fill(move(leg, -1, 0) & c.a, 'gold', 1)
+    lump(18.4, 13.4, 6.2, 5)
+    lump(20.8, 10, 2.4, 2.6)
+    wing = ellipse(28, 28, 8, 15, 4.4, 2.8)
+    c.fill(move(wing, 1, 1), 'gold', 1)
+    lump(8, 15, 4.4, 2.8)
+
+
+def city_banquet(c):
+    yy, xx = across(c)
+    for i in range(5):
+        x, y = 4 + 4.8 * i, 9.6 + 1.1 * i - .1 * i * i
+        c.fill(poly(28, 28, [(x - 2.6, y - 7), (x - .6, y - 7.4), (x + 1, y + 3), (x - 1.4, y + 3)]), 'ivory', 4)
+        c.line(x - .2, y - 6, x + 1, y + 2, C('ivory', 3))
+    for i in reversed(range(5)):
+        x, y = 4 + 4.8 * i, 9.6 + 1.1 * i - .1 * i * i
+        m = ellipse(28, 28, x, y + 3, 3, 3.4) | ((abs(xx - x) <= 3) & (yy > y + 3) & (yy < 24 - .16 * (x - 13) ** 2 / 10))
+        c.fill(m, 'oxblood', np.select([xx < x - 1.4, xx < x + 1.2], [4, 3], 2))
+        c.fill(m & (yy > 20), 'oxblood', np.select([xx < x + 1], [2], 1))
+        c.fill(ellipse(28, 28, x - .8, y + 4, 1, 2.4), 'oxblood', 5)
+
+
+def spiced_sausage(c):
+    yy, xx = across(c)
+    b = Body(c, bend((5, 5), (11, 9), (18, 17)), [(0, 1.4), (.08, 3), (.3, 4.4), (1, 4.8)])
+    b.bands((-.5, 'wine', 2), (.45, 'wine', 3), (2, 'wine', 4))
+
+    def slice_(x, y, rx, ry):
+        c.fill(ellipse(28, 28, x, y, rx, ry), 'wine', 2)
+        c.fill(ellipse(28, 28, x, y, rx - 1, ry - 1), 'ember', 3)
+        for dx, dy, w, h in ((-2, -2, 2, 1), (1, -3, 1, 2), (1, 0, 2, 2), (-2, 1, 1, 2), (0, 3, 2, 1)):
+            c.rect(round(x + dx), round(y + dy), round(x + dx) + w - 1, round(y + dy) + h - 1, C('ivory', 3))
+    slice_(20, 18.6, 5, 5.6)
+    slice_(6.6, 20.6, 5.2, 5)
+
+
+def festival_pie(c):
+    yy, xx = across(c)
+    dish = ((xx - 13.5) / 11.6) ** 2 + ((yy - 14) / 11) ** 2 <= 1
+    c.fill(dish & (yy >= 14) & (yy < 25), 'slate', np.select([xx < 6, xx < 18], [4, 3], 2))
+    crust, inside = ellipse(28, 28, 13.5, 13, 12.6, 7), ellipse(28, 28, 13.5, 12.6, 10, 5)
+    c.fill(move(crust, 0, 1) & (yy > 13), 'crown', 1)
+    turn = np.arctan2((yy - 13) / 7, (xx - 13.5) / 12.6)
+    c.fill(crust, 'crown', np.where(np.floor(turn * 9 / np.pi) % 2 == 0, 3, 2))
+    c.fill(inside, 'ember', 2)
+    u, v = (xx - 13.5) + (yy - 12.6) * 1.8, (xx - 13.5) - (yy - 12.6) * 1.8
+    c.fill(inside & (u % 7 < 3.4), 'crown', 3)
+    c.fill(inside & (v % 7 < 3.4), 'crown', 4)
+
+
+def last_biscuit(c):
+    yy, xx = across(c)
+    disc = ellipse(28, 28, 13, 13, 12, 11)
+    whole = disc | move(disc, 0, 2)
+    gone = np.zeros((28, 28), bool)
+    for x, y, r in ((24, 5, 4.6), (21.4, 11.6, 4), (24.6, 17, 4.4)):
+        gone |= ellipse(28, 28, x, y, r, r)
+    c.fill(whole & ~gone, 'pale', 1)
+    c.fill(disc & ~gone, 'pale', 3)
+    c.fill(disc & ~gone & ~move(disc, 1, 1), 'pale', 4)
+
+
+def smugglers_rum(c):
+    yy, xx = across(c)
+    half = 9.4 + 3 * np.sin(np.pi * np.clip((yy - 3) / 21, 0, 1))
+    f = (xx - 13.5) / half
+    body = (abs(f) <= 1) & (yy >= 4) & (yy <= 21 + 4 * np.sqrt(np.clip(1 - f * f, 0, 1)))
+    c.fill(body, 'oak', np.select([f < -.55, f < .15, f < .68], [4, 3, 2], 1))
 
 
 SMALL = {'apple': APPLE, 'bread': BREAD, 'branns_lunch': BRANNS_LUNCH, 'honey_loaf': HONEY_LOAF, 'cheese_wheel': CHEESE_WHEEL,
          'fresh_fish': fresh_fish, 'icefin': icefin, 'bridge_trout': bridge_trout, 'smug_pike': smug_pike, 'moss_eel': moss_eel, 'sunfin': sunfin,
-         'dried_meat': DRIED_MEAT, 'hunters_stew': HUNTERS_STEW, 'fountain_roast': FOUNTAIN_ROAST, 'city_banquet': CITY_BANQUET,
+         'dried_meat': DRIED_MEAT, 'hunters_stew': HUNTERS_STEW, 'lamplighters_supper': lamplighters_supper, 'fountain_roast': FOUNTAIN_ROAST, 'city_banquet': CITY_BANQUET,
          'spiced_sausage': SPICED_SAUSAGE, 'festival_pie': FESTIVAL_PIE, 'last_biscuit': LAST_BISCUIT, 'shaft_cheese': SHAFT_CHEESE, 'smugglers_rum': SMUGGLERS_RUM}
-LARGE = {'apple': apple, 'bread': bread, 'honey_loaf': honey_loaf, 'cheese_wheel': cheese_wheel, 'shaft_cheese': shaft_cheese,
-         'fresh_fish': fresh_fish, 'icefin': icefin, 'bridge_trout': bridge_trout, 'smug_pike': smug_pike, 'moss_eel': moss_eel, 'sunfin': sunfin}
+LARGE = {name: globals()[name] for name in SMALL}
