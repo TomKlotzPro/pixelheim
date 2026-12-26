@@ -54,7 +54,7 @@ static func _plan_room(view: MapView) -> void:
 		if steps.has(view.data.grid[cell]) and PunyInterior.HOME_LOOKS.has(view.data.grid[cell]):
 			corners[view.data.grid[cell]] = [cell]
 	view.buildings = {
-		"pieces": room["pieces"], "decor": {}, "freed": [], "floor": room["floor"], "walls": room["walls"], "void": room["void"], "over": room["over"],
+		"pieces": room["pieces"], "floor": room["floor"], "walls": room["walls"], "void": room["void"], "over": room["over"],
 		"rug": dressed["rug"], "objects": dressed["objects"], "tops": dressed["tops"], "lifted": dressed["lifted"], "art": dressed["art"].merged(room["art"]),
 		"shows": dressed["shows"], "corners": corners, "trophies": shields,
 	}

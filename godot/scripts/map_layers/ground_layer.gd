@@ -252,34 +252,6 @@ static func _ground_layers(view: MapView) -> Node2D:
 				stone.modulate = Rampart.SCORCHED
 			root.add_child(stone)
 			view._rampart_layers.append(stone)
-	# The houses, their roofs taking the sun and the moon (PIX-523,
-	# shaders/roof_light.gdshader) or under the snow where a settlement's lie
-	# under it (PIX-313: the Frostgate's, shaders/snowed_roof.gdshader), then
-	# what stands on their roofs (chimneys).
-	for part: String in ["pieces", "snowed", "decor"]:
-		if part == "snowed":
-			if not view.house_style.get("snow", false) or view.buildings["pieces"].is_empty():
-				continue
-		elif view.buildings[part].is_empty():
-			continue
-		var houses := MapView.tile_layer_of(PunyTown.tileset())
-		if part == "pieces":
-			houses.material = PunyTown.roof_light()
-		elif part == "snowed":
-			var snowed := ShaderMaterial.new()
-			snowed.shader = preload("res://shaders/snowed_roof.gdshader")
-			houses.material = snowed
-		root.add_child(houses)
-		view.layers[part] = houses
-		# The hall on the Night of Ash, scorched (PIX-516, CampsLayer): its
-		# pieces on a layer of their own, darkened as the gatehouse's are;
-		# the town is drawn anew after the dawn, without it.
-		if part == "pieces" and GameState.progression.prologue != Prologue.DONE and CampsLayer.hall(view).size != Vector2i.ZERO:
-			var ashen := MapView.tile_layer_of(PunyTown.tileset())
-			ashen.material = PunyTown.roof_light()
-			ashen.modulate = Rampart.SCORCHED
-			root.add_child(ashen)
-			view.layers["ashen"] = ashen
 	return root
 
 
@@ -342,8 +314,8 @@ static func _plan_streets(view: MapView) -> void:
 
 
 ## What stands on the ground but the objects: the village far off's wells,
-## Pixelheim's rampart and its gatehouse, a gate in the rock, growth, the
-## flowers and the houses.
+## Pixelheim's rampart and its gatehouse, a gate in the rock, growth and the
+## flowers.
 static func _ground_pieces(view: MapView) -> void:
 	if not view.skyline.is_empty():
 		for cell: Vector2i in view.skyline["objects"]:
@@ -366,17 +338,6 @@ static func _ground_pieces(view: MapView) -> void:
 	# The town's beds of flowers, flat on the ground.
 	for cell: Vector2i in view.outdoor_props["flat"]:
 		GroundDetail.place(view.growing_layer, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))
-	var hall := CampsLayer.hall(view) if view.layers.has("ashen") else Rect2i()
-	for part: String in ["pieces", "decor"]:
-		if view.layers.has(part):
-			for cell: Vector2i in view.buildings[part]:
-				var tile: int = view.buildings[part][cell]
-				var layer: TileMapLayer = view.layers[part]
-				if part == "pieces" and view.layers.has("snowed") and not PunyTown.is_wall(tile):
-					layer = view.layers["snowed"]
-				elif part == "pieces" and hall.has_point(cell):
-					layer = view.layers["ashen"]
-				PunyTown.place(layer, cell, tile)
 	if view.sliced:
 		for layer: Node in view.ground.get_children():
 			if layer is TileMapLayer and layer not in [view.ground_layer, view.rim_layer, view.crown_layer]:

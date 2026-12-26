@@ -193,7 +193,7 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 		camps.append_array(_tent(stall))
 	for cell in camps:
 		map.covered[cell] = true
-	var laid: Dictionary = Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, market, TownYards.wishes_through(age)))
+	var laid: Dictionary = Hamlet.plan(map, town["kept"], Yards.plan(map, age, market, TownYards.wishes_through(age)))
 	# Every visitor's stall stands, a festival's tents up or not: a keeper by
 	# no stall stood about on the square (PIX-627, the festival's tents in
 	# the way of two of the City's).

@@ -81,7 +81,7 @@ const float BAYER[16] = float[16](
 	3.0, 11.0, 1.0, 9.0,
 	15.0, 7.0, 13.0, 5.0
 );
-// Foam under the moon (sun.w, LightRig): a cool lift, as the roofs' (roof_light).
+// Foam under the moon (sun.w, LightRig): a cool lift.
 global uniform vec4 sun;
 const vec3 MOON_FOAM = vec3(0.7, 0.82, 1.0);
 const float FOAM_MOON = 0.3;

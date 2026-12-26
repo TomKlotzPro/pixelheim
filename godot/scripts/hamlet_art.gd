@@ -4,11 +4,10 @@ class_name HamletArt
 ## (WorldArt's `things`: barrels, stalls, lamps, carts, washing...), and what
 ## has no picture there yet, drawn here in code in Shade's palette: coal and
 ## ore, Saltmere's boat, nets, creels and fish rack, the Frostgate's sledges,
-## Morvax's forge stack and the light under his door, the Kings' Vault's black
-## iron door, the post house (PIX-325), the window boxes, the wild packs' camps
-## (PIX-554) and some of the townsfolk's wishes (PIX-642). Those are rows of
-## characters, one a pixel, keyed in INKS; such a piece's foot is its bottom
-## row, one of ours stands on its own (`corner`).
+## the Kings' Vault's black iron door, the wild packs' camps (PIX-554) and
+## some of the townsfolk's wishes (PIX-642). Those are rows of characters,
+## one a pixel, keyed in INKS; such a piece's foot is its bottom row, one of
+## ours stands on its own (`corner`).
 
 const TILE := 16
 ## Shade's palette, a character a colour: o his outline; woods dark to
@@ -43,9 +42,6 @@ const GLINT_BEATS := 14
 const GLINT_FPS := 7.0
 ## Where on the open door the glints catch, in its pixels, in turn.
 const GLINT_AT := [Vector2i(8, 12), Vector2i(6, 11), Vector2i(10, 13)]
-## The light under Morvax's door, in three beats of his fire.
-const DOOR_GLOW_FPS := 6.0
-const DOOR_GLOW := [Color(1.0, 0.62, 0.25, 0.85), Color(1.0, 0.7, 0.32, 0.7), Color(1.0, 0.56, 0.2, 0.9)]
 ## A boat afloat rises and settles a pixel on the swell, this many times a
 ## second; its frames have this much room either side for the ripples at
 ## its waterline (this far up from its keel), and it rides this far down
@@ -54,8 +50,6 @@ const AFLOAT_FPS := 1.2
 const AFLOAT_PAD := 2
 const WATERLINE := 4
 const AFLOAT_SINK := 2
-## Where the smoke leaves Morvax's forge stack, from its cell's top left.
-const STACK_MOUTH := Vector2(8, 2)
 ## Our own things that stand on more than a cell: how many across.
 const WIDE := {
 	"well": 2, "fountain": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
@@ -245,28 +239,6 @@ const PIECES := {
 		".......ooooooooooooooooooo......",
 		"................................",
 	],
-	## A window box (PIX-382, Pixelheim's yards): a planter of planks hung
-	## under a window's sill, its flowers over the glass's foot and spilling
-	## over its edges; red here, the others by TINTS. On the wall, so
-	## it blocks nothing.
-	"window_box": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"...e.....e...e..",
-		"..eRe.F.eRe.eRe.",
-		"..RrRFvFRrRFRrR.",
-		".FvRFfvFvRFvFRvF",
-		".oooooooooooooo.",
-		".o665666656665o.",
-		".o444344443444o.",
-		".o332333323332o.",
-		"..oooooooooooo..",
-	],
 	## The Kings' Vault's door (PIX-312): two leaves of black iron studded and
 	## banded, a ring on each, in a doorway cut in the rock, a carved step.
 	## Two cells tall (PIX-521: at one it stood shorter than the hero).
@@ -359,46 +331,6 @@ const PIECES := {
 		"olhhllllllllhhlo",
 		"olhlhhhhhhhhlhlo",
 	],
-	## Morvax's forge stack (PIX-312): a broad chimney of soot-black stone, its
-	## mouth glowing, taller than a cottage's.
-	"forge_stack": [
-		"................",
-		"...oooooooooo...",
-		"..ozzzzzzzzzzo..",
-		"..oZnnnnnnnnZo..",
-		"..olhhhhhhhhlo..",
-		"...oZlZlZlZlo...",
-		"...olZlZlZlZo...",
-		"...oZliZlZilo...",
-		"...olZlZiZlZo...",
-		"...oZlZlZlZlo...",
-		"...olZiZlZlZo...",
-		"...oZlZlZiZlo...",
-		"..oolZlZlZlZoo..",
-		".olhlhlhlhlhlhlo",
-		".oiiiiiiiiiiiiio",
-		"..oooooooooooo..",
-	],
-	## The fire's glow in the forge stack's mouth, over it: untouched by the
-	## dark, so it shows red at night.
-	"forge_mouth": [
-		"................",
-		"................",
-		"................",
-		"...CaaYaaYaaC...",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-	],
 	## A net hung to dry on a fisher's wall, its corks along the top.
 	"wall_net": [
 		"................",
@@ -458,57 +390,6 @@ const PIECES := {
 		"oBBBBBBBBBboBBbo",
 		".oooooooooo.obbo",
 		".............oo.",
-	],
-	## The post house behind the box (PIX-325): a slate-roofed timber house
-	## two cells wide, Pip's loft on its ridge (two holes, a dove at one,
-	## another on the perch and one on the ridge: the rest are off seeing
-	## the Reach), a window, the door under Wren's horseshoe, an envelope
-	## sign on its bracket. 32x44, foot on the bottom row.
-	"post_house": [
-		"................................",
-		"...............oo...............",
-		"..............oGGo..............",
-		".............oGGGgo.............",
-		"............oGGGGggo............",
-		"...........oGGGGGgggo...........",
-		"..........oooooooooooo..........",
-		"........oo.o54444443o...........",
-		".......oyyoo4nn44yn3o...........",
-		"......oyyyoo4nn44nn3o..oo.......",
-		".....a22222o44444443o.oyyo......",
-		"...........oooooooooo.oyyyo.....",
-		"...oooooooooooooooooooooooooo...",
-		"..oGGGGGGGGGGGGGGGGGGGGGGGGGGo..",
-		"..oGGGGGGGGGGGGGGGGGGGGGGGGGGo..",
-		".oggggggggggggggggggggggggggggo.",
-		".oGGGGGGGGGGGGGGGGGGGGGGGGGGGGo.",
-		".oGGGGGGGGGGGGGGGGGGGGGGGGGGGGo.",
-		"oggggggggggggggggggggggggggggggo",
-		"oGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGo",
-		"oGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGo",
-		"oggggggggggggggggggggggggggggggo",
-		"oooooooooooooooooooooooooooooooo",
-		".o2222222222222222222222222222o.",
-		".o4bbbbbbbbbbbbbbbbbbbbbbbbbb3o.",
-		".o4BBBBBBBBBBBBBBBBBBBBkkkkkk3o.",
-		".o4BBoooooBBBBBBBBBBBBBBkBBkB3o.",
-		".o4BBouUuoBBBBBBBhBBhBBoooooo3o.",
-		".o4BBoUuuoBBBBBBBhBBhBBobBBbo3o.",
-		".o4BBouUuoBBBBBBBBhhBBBoBbbBo3o.",
-		".o4BBoooooBBBBBBooooooBoBRBBo3o.",
-		".o4BB33333BBBBBBo3443oBoooooo3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o42222222222222o3443o22222223o.",
-		".o4BBBBBBBBBBBBBo344QoBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".ollllllllllllllo3443ollllllllo.",
-		".oiiiiiiiiiiiiiio3443oiiiiiiiio.",
-		".oooooooooooooooooooooooooooooo.",
 	],
 	## A wild pack's fire's ring (PIX-554): stones round a bed of ash and coals, two
 	## charred logs across it, the flame (FireArt's) standing over its middle
@@ -695,17 +576,8 @@ static var _textures := {}
 static var _bunting := {}
 static var _afloat := {}
 static var _glint: SpriteFrames
-static var _door_glow: SpriteFrames
 
 
-## A piece in other colours: [whose, inks swapped]. The window box's
-## flowers in the town's other colours (PIX-382): its reds swapped,
-## blossom, shade and highlight.
-const TINTS := {
-	"window_box_gold": ["window_box", {"R": "Y", "e": "a", "r": "q"}],
-	"window_box_white": ["window_box", {"R": "B", "e": "b", "r": "y"}],
-	"window_box_blue": ["window_box", {"R": "U", "e": "u", "r": "s"}],
-}
 ## How far the bunting over the City's square (PIX-382) sags at most.
 const BUNTING_SAG := 7
 
@@ -715,20 +587,10 @@ static func ours(name: String) -> bool:
 	return WorldArt.has("things", name)
 
 
-## Piece `name`'s rows, for one that isn't in `things` yet: these, what the
-## hubs grow (HubArt, PIX-324), or what the Post's roads put up (RouteArt).
+## Piece `name`'s rows, for one that isn't in `things` yet: these, or what the
+## hubs grow (HubArt, PIX-324).
 static func rows_of(name: String) -> Array:
-	if TINTS.has(name):
-		var swap: Dictionary = TINTS[name][1]
-		var base: Array = PIECES[TINTS[name][0]]
-		return base.map(func(row: String) -> String:
-			var out := ""
-			for ink in row:
-				out += String(swap.get(ink, ink))
-			return out)
-	if PIECES.has(name):
-		return PIECES[name]
-	return HubArt.PIECES[name] if HubArt.PIECES.has(name) else RouteArt.PIECES[name]
+	return PIECES[name] if PIECES.has(name) else HubArt.PIECES[name]
 
 
 ## Piece `name` drawn (a "." clear), as an image.
@@ -802,9 +664,8 @@ static func inked(name: String) -> Rect2i:
 	return _inked[name]
 
 
-## What burns in a lit piece at night (PIX-324: the lighthouse's lantern,
-## the lodge's windows, the stall's lantern): its flame's and its sea
-## glass's pixels alone, a step brighter, drawn over it unshaded.
+## What burns in a lit piece at night (PIX-324: the stall's lantern): its flame's
+## pixels alone, a step brighter, drawn over it unshaded.
 const SHINE := {"a": "Y", "Y": "q", "q": "q", "m": "a", "M": "Y"}
 
 
@@ -915,34 +776,3 @@ static func glint() -> SpriteFrames:
 						image.set_pixel(at.x, at.y, INKS["q"] if point == Vector2i.ZERO else INKS["Y"])
 				_glint.add_frame("default", ImageTexture.create_from_image(image))
 	return _glint
-
-
-## The light under Morvax's door (PIX-312): the gap under it and its
-## keyhole lit by the fire inside (Shade's door's), and a warm wash on the
-## threshold below, flickering through DOOR_GLOW's beats. 16x24: the door's
-## cell and the top half of the cell before it.
-static func door_glow() -> SpriteFrames:
-	if _door_glow == null:
-		_door_glow = SpriteFrames.new()
-		_door_glow.set_animation_speed("default", DOOR_GLOW_FPS)
-		for beat: Color in DOOR_GLOW:
-			var image := Image.create(TILE, TILE + TILE / 2, false, Image.FORMAT_RGBA8)
-			for at: Vector2i in [Vector2i(11, 8), Vector2i(10, 9), Vector2i(11, 9), Vector2i(12, 9)]:
-				image.set_pixel(at.x, at.y, beat)
-			# The gap under the door, and the light along its jambs.
-			for x in range(1, 15):
-				image.set_pixel(x, 13, beat)
-			for y in range(6, 13):
-				var seam := Color(beat, beat.a * 0.55)
-				image.set_pixel(0, y, seam)
-				image.set_pixel(15, y, seam)
-			for y in range(14, TILE + TILE / 2):
-				var fade := 1.0 - (y - 13) / float(TILE / 2 + 3)
-				for x in range(1, 15):
-					var middle := clampf((1.0 - absf(x - 7.5) / 8.0) * 1.6, 0.0, 1.0)
-					var tint := beat
-					tint.a = beat.a * 0.7 * fade * fade * middle
-					if tint.a > 0.02:
-						image.set_pixel(x, y, tint)
-			_door_glow.add_frame("default", ImageTexture.create_from_image(image))
-	return _door_glow

@@ -7,16 +7,11 @@ extends GutTest
 const MAPS := ["town", "town@2", "town@3", "town@4", "overworld", "deepwood", "mirefen"]
 
 
-## The map as world.gd enters it: houses block and free their cells, props
-## cover theirs.
+## The map as world.gd enters it: houses block their cells, props cover theirs.
 func _as_entered(id: String) -> MapData:
 	var data := _load(id)
-	var houses := PunyTown.plan(data.grid) if id.begins_with("town") else {"pieces": {}, "freed": []}
-	for cell: Vector2i in houses["pieces"]:
-		if not String(data.grid[cell]).begins_with("door"):
-			data.grid[cell] = "roof"
-	for cell: Vector2i in houses["freed"]:
-		data.grid[cell] = "grass"
+	if id.begins_with("town"):
+		HouseArt.block(data.grid, PunyTown.houses(data.grid))
 	for prop: Dictionary in PunyProps.plan(data.grid)["props"]:
 		if (prop["foot"] as Rect2).has_area():
 			for cell: Vector2i in prop["covers"]:

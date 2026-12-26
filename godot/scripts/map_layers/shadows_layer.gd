@@ -72,15 +72,15 @@ func build(view: MapView, slices: Slicer) -> void:
 ## lamps and houses casting, a stall or a cart afloat beside an anchored
 ## tree), read off their plans as the houses are: every standing piece of
 ## Hamlet's (a town's yards, a hub's, the farmland's: stalls, carts, racks,
-## barrels, crates, woodpiles, sledges, huts), every map, and the roads'
-## signposts, huts, benches and post boxes. What already casts where it is
-## drawn (the lamps, Mabel's tent) is passed over; what lies flat, hangs on a
+## barrels, crates, woodpiles, sledges), every map, and the roads'
+## signposts, benches and post boxes. What already casts where it is
+## drawn (the lamps, Mabel's tent, the houses of ours) is passed over; what lies flat, hangs on a
 ## wall or floats casts nothing, nor a fence (a run of its posts would lay a
 ## dark band along it). A pack tile's shadow is a cell's (TILE_INK wide).
 static func _cast_dressing(view: MapView) -> void:
 	for piece: Dictionary in view.hamlet["pieces"]:
 		var art: String = piece.get("art", "")
-		if piece["kind"] != "stand" or piece.get("lamp", false) or art == "lamp_post" or art.begins_with("fence_") or not TentArt.about(art).is_empty():
+		if piece["kind"] != "stand" or piece.get("lamp", false) or art == "lamp_post" or art.begins_with("fence_") or HouseArt.HUBS.has(art) or not TentArt.about(art).is_empty():
 			continue
 		var bottom := Vector2(piece["cell"] * TILE) + Vector2(0, TILE)
 		if piece.has("tile"):
@@ -88,7 +88,7 @@ static func _cast_dressing(view: MapView) -> void:
 		else:
 			cast_art(view, art, bottom)
 	for piece: Dictionary in view.routes["pieces"]:
-		if piece["kind"] != "lamp":
+		if piece["kind"] not in ["lamp", "hut"]:
 			cast_art(view, "post_box" if piece["kind"] == "box" else String(piece["kind"]), Vector2(piece["cell"] * TILE) + Vector2(0, TILE))
 
 
@@ -122,10 +122,7 @@ func set_night(view: MapView, night: bool) -> void:
 ## The map's shadows: what stands (laid in `standing`), then the houses, in
 ## one group on the ground.
 static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
-	var houses: Array[Rect2i] = []
-	if view.layers.has("pieces"):
-		houses = houses_of(view.buildings["pieces"])
-	if standing.points.is_empty() and houses.is_empty() and view.beside_casters.is_empty():
+	if standing.points.is_empty() and view.house_shadows.is_empty() and view.beside_casters.is_empty():
 		return
 	var group := CanvasGroup.new()
 	group.material = _group_shade()
@@ -140,8 +137,8 @@ static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
 		var piece := (beside.get(id, _Mesh.new()) as _Mesh).piece(false)
 		group.add_child(piece)
 		(view.beside_nodes.get_or_add(id, []) as Array).append(piece)
-	if not houses.is_empty():
-		group.add_child(_houses(houses))
+	if not view.house_shadows.is_empty():
+		group.add_child(_houses(view.house_shadows))
 	view.ground.add_child(group)
 	_settle(view, group)
 	view.layers["shadows"] = group
@@ -155,38 +152,15 @@ static func _stand(mesh: _Mesh, caster: Vector4) -> void:
 	mesh.add(Vector2(caster.x, caster.y), Vector2i(wide, maxi(2, roundi(wide * FOOT_DEPTH))), roundi(caster.w))
 
 
-## Each house's shadow: its footprint (HOUSE_GROUND of its drawing, at its
-## foot) carried off by the sun as far as HOUSE_RISE of it stands.
-static func _houses(houses: Array[Rect2i]) -> MeshInstance2D:
+## Each house's shadow, by what is drawn of it on the map: its footprint
+## (HOUSE_GROUND of its drawing, at its foot) carried off by the sun as far as
+## HOUSE_RISE of it stands.
+static func _houses(houses: Array[Rect2]) -> MeshInstance2D:
 	var mesh := _Mesh.new()
-	for house: Rect2i in houses:
-		var drawn := Rect2(house.position * TILE, house.size * TILE)
+	for drawn in houses:
 		var ground := roundi(drawn.size.y * HOUSE_GROUND)
 		mesh.add(Vector2(drawn.get_center().x, drawn.end.y - ground / 2.0), Vector2i(roundi(drawn.size.x), ground), roundi(drawn.size.y * HOUSE_RISE))
 	return mesh.piece(true)
-
-
-## Each house in `pieces` (cells of their drawing, PunyTown.compose): the
-## cells of houses that touch drawn as one, by their bounds.
-static func houses_of(pieces: Dictionary) -> Array[Rect2i]:
-	var out: Array[Rect2i] = []
-	var seen := {}
-	for start: Vector2i in pieces:
-		if seen.has(start):
-			continue
-		seen[start] = true
-		var bounds := Rect2i(start, Vector2i.ONE)
-		var todo: Array[Vector2i] = [start]
-		while not todo.is_empty():
-			var cell: Vector2i = todo.pop_back()
-			bounds = bounds.merge(Rect2i(cell, Vector2i.ONE))
-			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				var next := cell + step
-				if pieces.has(next) and not seen.has(next):
-					seen[next] = true
-					todo.append(next)
-		out.append(bounds)
-	return out
 
 
 ## Over the ground and all that lies flat on it, under the cliffs, the

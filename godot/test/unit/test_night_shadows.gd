@@ -283,8 +283,6 @@ func test_shadows_fall_on_the_ground_and_never_on_what_stands() -> void:
 	for flat: TileMapLayer in [view.ground_layer, view.detail_layer]:
 		assert_ne(flat.light_mask & NightShadows.SCENERY, 0, "the ground takes them")
 	assert_eq(view.crown_layer.light_mask & NightShadows.SCENERY, 0, "the forest's crowns don't")
-	if view.layers.has("pieces"):
-		assert_eq((view.layers["pieces"] as CanvasItem).light_mask & NightShadows.SCENERY, 0, "nor the houses")
 	for node: Node in view.actors.find_children("*", "CanvasItem", true, false):
 		assert_eq((node as CanvasItem).light_mask & (NightShadows.SCENERY | NightShadows.FOLK), 0, "nor %s, standing" % node.name)
 	var hero: CanvasItem = autofree(preload("res://scripts/player.gd").new())

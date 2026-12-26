@@ -51,8 +51,7 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 		# A run of fence's posts would lay a dark band, so it casts none.
 		if kind != "fence":
 			ShadowsLayer.cast_art(view, art, Vector2(prop["cell"] * TILE) + Vector2(0, sort_y - rise))
-	# A lamp hung on a wall stands on nothing (PIX-524).
-	if foot.has_area() and not (prop["kind"] == "lamp" and on_wall(view, prop["cell"])):
+	if foot.has_area():
 		var body := StaticBody2D.new()
 		# The foot first: the night's shadows are cast from a body's first
 		# box (NightShadowsLayer._foot), never from the well's roof over it.
@@ -173,16 +172,13 @@ const FOUNTAIN_ENERGY := 0.34
 ## at night its glass lit (the dark doesn't touch it), a soft halo round
 ## the glass and its light pooled on the ground about its foot. In its look
 ## (PIX-524, `look_of`): at the square's corners a lantern either side of a
-## taller post, a halo round each and one light, so the budget holds; hung
-## on a house's wall by its corner, a lantern on a bracket, its halo alone
-## as the keepers' door lanterns have (test_night_light), no shadow on the
-## ground.
+## taller post, a halo round each and one light, so the budget holds
+## (test_night_light).
 static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: float) -> void:
 	var look := look_of(view, cell)
-	var hung := look.begins_with("bracket")
 	var drawn := LampArt.look(look, snowy(view, cell))
 	var foot: Vector2 = drawn["foot"]
-	var bottom := Vector2(TILE / 2.0, TILE - sort_y - (WALL_RISE if hung else 0))
+	var bottom := Vector2(TILE / 2.0, TILE - sort_y)
 	var post := Sprite2D.new()
 	post.texture = drawn["cold"]
 	post.centered = false
@@ -203,8 +199,8 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 	root.add_child(flame)
 	var halo: Sprite2D
 	for glass: Vector2 in drawn["halos"]:
-		var one := view._add_halo(root.position + bottom - foot + glass, MapView.LAMP_HALO - (3 if hung else 0), MapView.LAMP_HALO_PEAK)
-		if not view.house_style.get("snow", false):
+		var one := view._add_halo(root.position + bottom - foot + glass, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
+		if Hamlet.look_of(view.data.id) != "frost":
 			one.material = Lights.lamp_halo()
 		if halo == null:
 			halo = one
@@ -214,8 +210,6 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 			one.reparent(halo)
 			one.z_as_relative = false
 	view.lamps.append({"flame": flame, "unlit": post, "glow": halo, "cell": cell})
-	if hung:
-		return
 	var light := Lights.make(Vector2(cell * TILE) + MapView.LAMP_POOL, MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.tree_exiting.connect(light.queue_free)
@@ -223,15 +217,11 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 	lamp_shadow(view, cell, WorldArt.size("things", LampArt.LOOKS[look]).y)
 
 
-## How the lamp on `cell` looks (LampArt.LOOKS, PIX-524): hung on a house's
-## wall (Yards' corner lamps), on a bracket; at the town square's corners
-## (Yards.SQUARE_LAMPS) from the Town age, a lantern either side; elsewhere
-## the street lamp. A lamp on a wall looks away from its house, those either
-## side of a road at one another, and two at a door, a step apart, away
-## from it.
+## How the lamp on `cell` looks (LampArt.LOOKS, PIX-524): at the town square's
+## corners (Yards.SQUARE_LAMPS) from the Town age, a lantern either side;
+## elsewhere the street lamp. Those either side of a road look at one another,
+## and two at a door, a step apart, away from it.
 static func look_of(view: MapView, cell: Vector2i) -> String:
-	if on_wall(view, cell):
-		return "bracket" if on_wall(view, cell + Vector2i.LEFT) else "bracket_left"
 	if view.data.id == "town" and cell in Yards.SQUARE_LAMPS and GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE:
 		return "double"
 	if view.data.tile_at(cell + Vector2i.RIGHT * 2) == "lamp":
@@ -246,16 +236,8 @@ static func _way_by(view: MapView, cell: Vector2i, side: Vector2i) -> bool:
 	return [side, side * 2, side + Vector2i.UP].any(func(off: Vector2i) -> bool: return Hamlet.is_way(view.data.id, view.data.tile_at(cell + off)))
 
 
-## Whether `cell` is a house's: its roof, or its front's walls and door.
-static func on_wall(view: MapView, cell: Vector2i) -> bool:
-	var tile := view.data.tile_at(cell)
-	return tile.begins_with("roof") or tile.begins_with("door")
-
-
-## How wide a lamp's shadow is: its post's foot and its lantern; and how far
-## up its wall a lamp on a bracket hangs, over the door's lock.
+## How wide a lamp's shadow is: its post's foot and its lantern.
 const LAMP_SHADOW_WIDE := 6.0
-const WALL_RISE := 10
 
 
 ## A lamp's shadow by day (PIX-449): a lamp `tall` pixels high stands in the

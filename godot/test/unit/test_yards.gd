@@ -7,26 +7,20 @@ extends GutTest
 const Hamlets := preload("res://test/unit/test_hamlet.gd")
 
 
-## The town at `age` as MapView plans it: its houses (their cells roof,
-## what they leave open grass), its props' feet covered, and its yards
-## laid with every townsfolk's wish of its ages standing (PIX-642): {map,
-## kept, grown, built, planned}.
+## The town at `age` as MapView plans it: its houses (their cells roof), its
+## props' feet covered, and its yards laid with every townsfolk's wish of its
+## ages standing (PIX-642): {map, kept, grown, planned}.
 static func _town(age: int) -> Dictionary:
 	var map := MapData.load_tiered("town", Town.projects_through(age), 1)
-	var built := PunyTown.plan(map.grid, Hamlet.house_style("town"))
-	for cell: Vector2i in built["pieces"]:
-		if not String(map.grid[cell]).begins_with("door"):
-			map.grid[cell] = "roof"
-	for cell: Vector2i in built["freed"]:
-		map.grid[cell] = "grass"
+	HouseArt.block(map.grid, PunyTown.houses(map.grid))
 	for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
 		if (prop["foot"] as Rect2).has_area():
 			for cell: Vector2i in prop["covers"]:
 				map.covered[cell] = true
 	var kept := Hamlet.kept_on(map)
 	kept.merge(Yards.kept())
-	var grown := Yards.plan(map, built["pieces"], age, false, wishes_through(age))
-	return {"map": map, "kept": kept, "grown": grown, "built": built, "planned": Hamlet.plan(map, kept, grown)}
+	var grown := Yards.plan(map, age, false, wishes_through(age))
+	return {"map": map, "kept": kept, "grown": grown, "planned": Hamlet.plan(map, kept, grown)}
 
 
 ## Every townsfolk's wish of the ages up to `age` (PIX-642).
@@ -76,22 +70,10 @@ func test_nothing_stands_in_anyone_s_way() -> void:
 				assert_true(after.has(cell), "age %d: %s still reached from the spawn" % [age, cell])
 
 
-func test_every_window_is_in_flower_in_the_city() -> void:
-	var windows := {}
-	var city := _town(Town.MAX_TIER)
-	for cell: Vector2i in city["built"]["pieces"]:
-		if city["built"]["pieces"][cell] == PunyTown.WINDOW:
-			windows[cell] = true
-	assert_gt(windows.size(), 10, "the town has windows")
-	var boxed := Yards.window_boxes(city["built"]["pieces"], Town.MAX_TIER)
-	assert_eq(boxed.size(), windows.size(), "every window in flower in the City")
-	assert_lt(Yards.window_boxes(city["built"]["pieces"], 1).size(), windows.size() / 2, "a few in the Hamlet")
-
-
 func test_a_piece_by_a_house_waits_for_the_house() -> void:
 	# In the Ashes only the hall stands: nothing by the ruins.
 	var ashes := MapData.load_tiered("town", [], 1)
-	for entry: Dictionary in Yards.plan(ashes, {}, Town.MAX_TIER):
+	for entry: Dictionary in Yards.plan(ashes, Town.MAX_TIER):
 		assert_eq(entry.get("by", Yards.HALL), Yards.HALL, "%s waits for its house" % entry["cell"])
 
 
@@ -203,26 +185,13 @@ func test_every_piece_is_drawn() -> void:
 			assert_true(HamletArt.ours(piece["art"]) or not HamletArt.rows_of(piece["art"]).is_empty(), "%s is drawn" % piece["art"])
 
 
-## PIX-524: no door keeps the same crate, the wood is split two ways, a
-## lamp on a bracket hangs on bare wall at the end of a house's front (by
-## its corner, never over a window or a door), and the square's corner
-## lamps are lamps of the map that the City's bunting runs between.
+## PIX-524: no door keeps the same crate, the wood is split two ways, and the
+## square's corner lamps are lamps of the map that the City's bunting runs
+## between.
 func test_the_props_are_each_their_own() -> void:
-	var town := _town(Town.MAX_TIER)
-	var built: Dictionary = town["built"]["pieces"]
 	var arts := {}
-	var corners := 0
-	for piece: Dictionary in town["planned"]["pieces"]:
+	for piece: Dictionary in _town(Town.MAX_TIER)["planned"]["pieces"]:
 		arts[piece.get("art", "")] = true
-		if not piece.get("lamp", false):
-			continue
-		var cell: Vector2i = piece["cell"]
-		corners += 1
-		assert_eq(piece["kind"], "wall", "%s: hung on a wall" % cell)
-		assert_does_not_have([PunyTown.WINDOW, PunyTown.DOOR], built.get(cell, -1), "%s: on bare wall" % cell)
-		assert_ne(built.has(cell + Vector2i.LEFT), built.has(cell + Vector2i.RIGHT), "%s: at the end of its house's front" % cell)
-		assert_false(built.has(cell + Vector2i.DOWN), "%s: on a front, the street before it" % cell)
-	assert_eq(corners, 4, "four corners lit")
 	for art: String in ["barrel_open", "barrel_apples", "sacks", "basket", "woodpile", "chopping_block"]:
 		assert_true(arts.has(art), "%s laid" % art)
 	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Town.MAX_TIER)
@@ -248,36 +217,3 @@ func test_nothing_stands_under_the_square_lamps() -> void:
 				for lamp: Vector2i in Yards.SQUARE_LAMPS:
 					var off := cell - lamp
 					assert_false(absi(off.x) <= side and off.y >= -up and off.y <= 0, "age %d: %s stands in the lamp at %s" % [age, cell, lamp])
-
-
-## PIX-525: ivy climbs the older houses' corners from the Village, more
-## each age and keeping the last's: on a front's bare wall, never over a
-## window, a door or what hangs there (a lantern, a lamp, a window box),
-## only on a house that stood the age before, in tiles made up front.
-func test_ivy_climbs_the_older_walls_more_each_age() -> void:
-	var before := {}
-	for age in Town.MAX_TIER + 1:
-		var town := _town(age)
-		var built: Dictionary = town["built"]["pieces"]
-		var ivy := Yards.ivy(built, age)
-		if age < 2:
-			assert_eq(ivy.size(), 0, "age %d: no ivy yet" % age)
-		else:
-			assert_gt(ivy.size(), before.size(), "age %d: more ivy than the age before" % age)
-		for cell: Vector2i in before:
-			assert_true(ivy.has(cell), "age %d keeps the ivy at %s" % [age, cell])
-		var hung := {}
-		for piece: Dictionary in town["planned"]["pieces"]:
-			if piece["kind"] == "wall":
-				for cell: Vector2i in piece["cells"]:
-					hung[cell] = true
-		for cell: Vector2i in ivy:
-			assert_true(built.has(cell) and not built.has(cell + Vector2i.DOWN), "age %d: the ivy at %s on a house's front" % [age, cell])
-			assert_does_not_have([PunyTown.WINDOW, PunyTown.DOOR], built.get(cell, -1), "age %d: the ivy at %s on bare wall" % [age, cell])
-			assert_false(hung.has(cell), "age %d: the ivy at %s clear of what hangs on the wall" % [age, cell])
-			assert_has(PunyTown.pieces(), ivy[cell], "age %d: the ivy at %s made up front" % [age, cell])
-		before = ivy
-	for entry: Dictionary in Yards.IVY:
-		var age := int(entry["age"])
-		assert_gte(age, 2, "%s: from the Village" % entry["cell"])
-		assert_true(_town(age - 1)["built"]["pieces"].has(entry["cell"]), "%s: on a house that stood the age before" % entry["cell"])

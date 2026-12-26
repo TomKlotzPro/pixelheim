@@ -1,12 +1,11 @@
 class_name LampArt
 ## areas: town rooms field night title +town-age*
-## Lamps and lit windows (PIX-311). A street lamp is one of our own things
-## (WorldArt): a crook with a small dragon that holds the lantern, its glass
-## cold by day, lit at night in the beats of its flame (the only part the
-## dark doesn't touch), with a lantern either side at the square's corners
-## and on a bracket by a house's (`look`, PIX-524). A lit window is its own
-## glass lit amber (`panes`), the frame left in the night, and a room's
-## windows by day are its glass full of the sky (`day_panes`).
+## Lamps (PIX-311). A street lamp is one of our own things (WorldArt): a crook
+## with a small dragon that holds the lantern, its glass cold by day, lit at
+## night in the beats of its flame (the only part the dark doesn't touch),
+## with a lantern either side at the square's corners (`look`, PIX-524). A
+## room's windows by day are its glass full of the sky (`day_panes`); a
+## house's own glass is lit in its picture (HouseArt).
 ## The hero's own Tin Lantern hangs in their hand (PIX-530, `hand`), its
 ## glass lit over it in the dark (`hand_glass`).
 ## The hero's lantern and a room's pieces are rows of characters, one a
@@ -25,13 +24,10 @@ const PALETTE := {
 	"f": "8d2c39", "F": "602929",
 }
 ## Each look (`look`): its picture in `things`.
-const LOOKS := {"post": "lamp_post", "post_left": "lamp_post_left", "bracket": "lamp_wall", "bracket_left": "lamp_wall_left", "double": "lamp_double"}
+const LOOKS := {"post": "lamp_post", "post_left": "lamp_post_left", "double": "lamp_double"}
 const LIT_FPS := 5.0
 ## A lit window's glass (the title's too): lamplight above, warmer below,
 ## the glazing bars' shadows amber.
-const PANE_TOP := Color("ffd27a")
-const PANE_LOW := Color("ffbb55")
-const PANE_BARS := Color("c9772e")
 ## A room's window by day: the sky through it, pale, a little deeper below.
 const SKY_TOP := Color("e3f1f6")
 const SKY_LOW := Color("b9d6e4")
@@ -50,7 +46,6 @@ static func picture(rows: Array) -> Image:
 	return image
 
 
-static var _panes: ImageTexture
 static var _day_panes: ImageTexture
 static var _hand: ImageTexture
 static var _hand_glass: ImageTexture
@@ -123,14 +118,6 @@ static func hand_glass() -> ImageTexture:
 	if _hand_glass == null:
 		_hand_glass = ImageTexture.create_from_image(picture(HAND_LIT))
 	return _hand_glass
-
-
-## The window tile's glass lit (the frame stays in the night): drawn over a
-## lit window at night.
-static func panes() -> ImageTexture:
-	if _panes == null:
-		_panes = _glazed(PANE_TOP, PANE_LOW, PANE_BARS)
-	return _panes
 
 
 ## A room's window by day, the sky through its glass.

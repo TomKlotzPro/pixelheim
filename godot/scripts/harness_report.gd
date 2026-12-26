@@ -600,22 +600,6 @@ func field_free() -> String:
 	return str(GameState.free_slot()) if flags.has("launch") else ""
 
 
-func field_fronts() -> String:
-	if world.map == null or world.map.id != "town" or world.view == null or world.view.buildings["pieces"].is_empty():
-		return ""
-	var middles := [PunyTown.WALL]
-	for own: Array in Hamlet.FRONTS.values():
-		if not own.is_empty():
-			middles.append(own[1])
-	var worn := {}
-	for tile: int in world.view.buildings["pieces"].values():
-		if tile in middles:
-			worn[tile] = true
-	var ivy: Array = Yards.IVY_RAGGED.values() + Yards.IVY_FULL.values()
-	var climbing: int = world.view.buildings["decor"].values().filter(func(tile: int) -> bool: return tile in ivy).size()
-	return "%d:fronts%d,ivy%d" % [GameState.town_tier(), worn.size(), climbing]
-
-
 func field_frozen() -> String:
 	var view: MapView = world.view
 	if view == null or view.frozen == null:
@@ -673,12 +657,13 @@ func field_hall() -> String:
 		var table := PunyInterior.placed(world.map.id + world.map.variant, "council")
 		var laid := func(cell: Vector2i) -> bool: return table.has_point(cell)
 		return "laid" if (view.buildings["tops"] as Dictionary).keys().any(laid) else "bare"
-	var house := CampsLayer.hall(view)
-	if house.size == Vector2i.ZERO or not view.layers.has("pieces"):
-		return ""
-	var lit := view.panes.filter(func(pane: Node2D) -> bool:
-		return is_instance_valid(pane) and pane.visible and house.has_point(Vector2i(pane.position) / MapView.TILE)).size()
-	return "%s panes %d" % ["scorched" if view.layers.has("ashen") else "whole", lit]
+	for house in view.homes:
+		if house["piece"] not in ["hall", "far_hall"] or not view.houses.has(house["rect"]):
+			continue
+		var stood: Node2D = view.houses[house["rect"]]
+		var lit := stood.get_children().filter(func(part: Node) -> bool: return part.has_meta("cell") and (part as CanvasItem).visible).size()
+		return "%s panes %d" % ["whole" if (stood.get_child(0) as CanvasItem).self_modulate == Color.WHITE else "scorched", lit]
+	return ""
 
 
 func field_hamlet() -> String:
@@ -735,14 +720,12 @@ func field_home() -> String:
 func field_homes() -> String:
 	if world.map == null or world.view == null or Hamlet.look_of(world.map.id) == "":
 		return ""
-	# The map as its file has it: by the report, the world's copy holds every roof as plain `roof`.
-	var homes := Hamlet.homes(MapData.load_by_id(world.map.id))
 	var looks := {}
-	for home: String in homes:
-		looks[home] = true
-	var lamps: Array = world.view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool:
-		return piece.get("art", "") in ["lamp_wall", "lamp_post"] or piece.has("glow"))
-	return "%d:looks%d:lamps%d" % [homes.size(), looks.size(), lamps.size()]
+	for home in world.view.homes:
+		looks[home["piece"]] = true
+	var lamps: int = world.view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "lamp_post").size()
+	lamps += world.view.houses.values().filter(func(house: Node2D) -> bool: return house.has_meta("halo")).size()
+	return "%d:looks%d:lamps%d" % [world.view.homes.size(), looks.size(), lamps]
 
 
 func field_hour() -> String:
@@ -1223,7 +1206,7 @@ func field_shadows() -> String:
 		return ""
 	var group: CanvasItem = view.layers["shadows"]
 	var sun := roundi(DayNight.sun(GameState.world.steps).z * 100.0) if group.visible else 0
-	return "standing %d houses %d sun %d" % [view.casters.size(), ShadowsLayer.houses_of(view.buildings["pieces"]).size() if view.layers.has("pieces") else 0, sun]
+	return "standing %d houses %d sun %d" % [view.casters.size(), view.house_shadows.size(), sun]
 
 
 func field_shortcut() -> String:

@@ -1094,12 +1094,11 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 		&"signpost": HamletArt.size("signpost").y - MapView.TILE,
 	}.get(kind, 0.0)
 	var rect := _pixels(Rect2i(top, Vector2i(1, cell.y - top.y + 1))).grow_side(SIDE_TOP, maxf(rise, 0.0))
-	# A sign hung over the door (the house's, PIX-692: the cap stood on its
-	# key): all of it, so the cap clears it, over it or beside it.
-	for hung: Dictionary in world.view.door_signs:
-		if hung["door"] == cell and hung["node"] != null:
-			var side := (ShopSign.WIDE - MapView.TILE) / 2.0
-			return rect.grow_individual(side, ShopSign.HIGH, side, 0.0)
+	# A house's door stands taller than its cell (HouseArt): all of it, so the
+	# cap clears it.
+	for house in world.view.homes:
+		if house["door"] == cell:
+			return rect.merge(HouseArt.door_of(house))
 	return rect
 
 

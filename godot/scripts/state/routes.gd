@@ -25,7 +25,7 @@ class_name Routes
 ## The map the routes run across: the Ashenreach, where every road out of
 ## Pixelheim's gate meets the others.
 const MAP := "overworld"
-## A waystation's hut, in cells across and up (PIX-557: its picture's, RouteArt's).
+## A waystation's hut, in cells across and up (PIX-557: its picture's, HouseArt's).
 const HUT := Vector2i(3, 3)
 
 

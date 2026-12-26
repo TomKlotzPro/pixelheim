@@ -69,11 +69,12 @@ func test_the_lit_lighthouse_throws_one_beam_with_no_shadows() -> void:
 	# Out over the bay: the lantern stands on the point, sea within its reach.
 	var map := MapData.load_by_id("saltmere")
 	var cell := Vector2i((beacon.position / MapView.TILE).floor())
+	var reach := int(Beacon.REACH / MapView.TILE)
 	var sea := 0
-	for dy in range(-5, 6):
-		for dx in range(-5, 6):
+	for dy in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
 			sea += int(PunyTerrain.is_wet(map.tile_at(cell + Vector2i(dx, dy))))
-	assert_gt(sea, 40, "the bay lies under it")
+	assert_gt(sea, 150, "the bay lies under it")
 
 
 func test_reduce_motion_holds_a_steady_glow() -> void:

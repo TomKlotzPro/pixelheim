@@ -1,6 +1,6 @@
 extends GutTest
 ## Each settlement beyond Pixelheim its own (PIX-313) and Morvax's smithy
-## (PIX-312): its houses in its own grammar, its barrels and crates at the
+## (PIX-312): its houses its own (test_house_art), its barrels and crates at the
 ## Puny folk's scale, its set dressing placed where it says and never in
 ## anyone's way - no villager's place, door, path or portal taken, no way
 ## closed.
@@ -158,119 +158,25 @@ func test_a_ware_lies_only_on_what_stands() -> void:
 	assert_has(planned["blocks"], Vector2i(2, 2))
 
 
-func test_each_settlement_builds_in_its_own_grammar() -> void:
-	for map_id: String in MAPS:
-		var map := MapData.load_by_id(map_id)
-		var style := Hamlet.house_style(map_id)
-		var plain := PunyTown.plan(map.grid)
-		var own := PunyTown.plan(map.grid, style)
-		assert_false(own["pieces"].is_empty(), "%s has houses" % map_id)
-		assert_eq(own["pieces"].keys(), plain["pieces"].keys(), "%s: every house stands where it stood" % map_id)
-		var walls: Array = []
-		for one: Array in style["walls"]:
-			walls.append_array(one if not one.is_empty() else [PunyTown.WALL_LEFT, PunyTown.WALL, PunyTown.WALL_RIGHT])
-		for cell: Vector2i in own["pieces"]:
-			var was: int = plain["pieces"][cell]
-			if not walls.is_empty() and was in [PunyTown.WALL_LEFT, PunyTown.WALL, PunyTown.WALL_RIGHT]:
-				assert_has(walls, own["pieces"][cell], "%s: its own walls at %s" % [map_id, cell])
-			elif was in [PunyTown.WINDOW, PunyTown.DOOR]:
-				assert_eq(own["pieces"][cell], was, "%s: windows and doors stay" % map_id)
-		# A chimney on every roof, but where a forge's stack stands for it or
-		# over a shed (PIX-400's review: the Frostgate's woodshed).
-		var chimneys: Array = own["decor"].keys().filter(func(cell: Vector2i) -> bool: return own["decor"][cell] == PunyTown.CHIMNEY[1])
-		var stacked := 0
-		for house: Dictionary in PunyTown.houses(map.grid):
-			var rect: Rect2i = house["rect"]
-			var flues := chimneys.filter(func(cell: Vector2i) -> bool: return rect.has_point(cell)).size()
-			if style["stacks"].any(func(cell: Vector2i) -> bool: return rect.has_point(cell)):
-				stacked += 1
-				assert_eq(flues, 0, "%s: no chimney at %s, a forge's stack or a shed" % [map_id, rect])
-				continue
-			assert_eq(flues, 1, "%s: a chimney on the roof at %s" % [map_id, rect])
-			if house["door"].x >= 0:
-				assert_gte(SettlementsLayer.chimney_of(house["door"], own["decor"]).x, 0, "%s: the door at %s smokes from its chimney" % [map_id, house["door"]])
-		assert_eq(stacked, style["stacks"].size(), "%s: every stack stands on a roof" % map_id)
-
-
-## PIX-400: Saltmere's three houses were one thatched cottage three times.
-## Each house now wears a roof and walls its neighbours don't, and a house
-## is as tall or as wide as its own.
-func test_no_two_houses_of_a_hamlet_alike() -> void:
-	for map_id: String in ["saltmere", "blackiron", "frostgate"]:
-		var map := MapData.load_by_id(map_id)
-		var homes := Hamlet.homes(map)
-		assert_gte(homes.size(), 3, "%s: three houses at least" % map_id)
-		var looks := {}
-		for home: String in homes:
-			looks[home] = true
-		assert_eq(looks.size(), homes.size(), "%s: no two houses alike: %s" % [map_id, homes])
-	var sizes := {}
-	for house: Dictionary in PunyTown.houses(MapData.load_by_id("saltmere").grid):
-		sizes[house["rect"].size] = true
-	assert_eq(sizes.size(), 3, "Saltmere's houses each their own size")
-
-
-## PIX-400: a lantern hangs by every door that opens on a hamlet's street,
-## or its fire shows under it (Blackiron's forge), lit at night.
-func test_a_lamp_by_every_door() -> void:
-	for map_id: String in ["saltmere", "blackiron", "frostgate"]:
-		var map := MapData.load_by_id(map_id)
-		var pieces: Array = Hamlet.plan(map, Hamlet.kept_on(map))["pieces"]
-		for house: Dictionary in PunyTown.houses(map.grid):
-			var door: Vector2i = house["door"]
-			if door.x < 0:
-				continue
-			var lit := pieces.any(func(piece: Dictionary) -> bool:
-				var cell: Vector2i = piece["cell"]
-				return cell.y == door.y and absi(cell.x - door.x) <= 1 and (piece.get("art", "") == "lamp_wall" or piece.has("glow")))
-			assert_true(lit, "%s: a lamp by the door at %s" % [map_id, door])
-
-
-## PIX-400 review: what hangs on a wall (a net, a lantern) hangs on bare
-## wall, never over a window lit at night nor a door.
+## PIX-400 review: what hangs on a wall (a net, a banner) hangs on bare wall,
+## never over a window lit at night nor a door.
 func test_wall_pieces_hang_on_bare_wall() -> void:
 	for map_id: String in MAPS:
 		var map := MapData.load_by_id(map_id)
-		var built: Dictionary = PunyTown.plan(map.grid, Hamlet.house_style(map_id))["pieces"]
 		for piece: Dictionary in Hamlet.plan(map, Hamlet.kept_on(map))["pieces"]:
 			if piece["kind"] == "wall":
-				assert_true(built.has(piece["cell"]), "%s: the %s at %s hangs on a house" % [map_id, piece.get("art", ""), piece["cell"]])
-				assert_does_not_have([PunyTown.WINDOW, PunyTown.DOOR], built.get(piece["cell"], -1), "%s: the %s at %s on bare wall" % [map_id, piece.get("art", ""), piece["cell"]])
+				_on_bare_wall(map, piece["cell"], "%s: the %s" % [map_id, piece.get("art", "")])
 
 
-## PIX-525: every house front in town was Shade's cream timber. Each house
-## now wears its own front where it stood, its windows and door where they
-## were, no chimney added, and no two houses three cells apart or less
-## wear the same, at every age.
-func test_pixelheim_s_houses_each_wear_a_front_of_their_own() -> void:
-	assert_eq(Hamlet.look_of("town"), "", "the town keeps no look (its stores, ways and homes)")
-	for age in Town.MAX_TIER + 1:
-		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
-		var plain := PunyTown.plan(map.grid)
-		var own := PunyTown.plan(map.grid, Hamlet.house_style("town"))
-		assert_eq(own["pieces"].keys(), plain["pieces"].keys(), "age %d: every house stands where it stood" % age)
-		assert_eq(own["decor"], plain["decor"], "age %d: no chimney added" % age)
-		for cell: Vector2i in plain["pieces"]:
-			if plain["pieces"][cell] in [PunyTown.WINDOW, PunyTown.DOOR]:
-				assert_eq(own["pieces"][cell], plain["pieces"][cell], "age %d: the window or door at %s stays" % [age, cell])
-		var houses := PunyTown.houses(map.grid)
-		for house: Dictionary in houses:
-			assert_true(Hamlet.FRONTS.has(house["door"]), "age %d: the house at %s has its front" % [age, house["door"]])
-		for a in houses.size():
-			for b in range(a + 1, houses.size()):
-				if (houses[a]["rect"] as Rect2i).grow(4).intersects(houses[b]["rect"]):
-					assert_ne(Hamlet.FRONTS.get(houses[a]["door"]), Hamlet.FRONTS.get(houses[b]["door"]), "age %d: %s and %s wear fronts of their own" % [age, houses[a]["door"], houses[b]["door"]])
-
-
-func test_the_frostgate_roofs_lie_under_snow_and_no_wall_does() -> void:
-	assert_true(Hamlet.house_style("frostgate").get("snow", false))
-	for map_id: String in ["saltmere", "greyhold", "blackiron", "mountain_road"]:
-		assert_false(Hamlet.house_style(map_id).get("snow", false), "%s's roofs are bare" % map_id)
-	for tile: int in [PunyTown.WALL_LEFT, PunyTown.WALL, PunyTown.WALL_RIGHT, PunyTown.WINDOW, PunyTown.DOOR]:
-		assert_true(PunyTown.is_wall(tile))
-	for tile: int in Hamlet.pieces():
-		assert_true(PunyTown.is_wall(tile), "a settlement's wall %d stays bare of snow" % tile)
-	assert_false(PunyTown.is_wall(PunyTown.WING_RIDGE[1]), "a roof takes the snow")
+func _on_bare_wall(map: MapData, cell: Vector2i, said: String) -> void:
+	var houses := HouseArt.plan(map.id, map.grid).filter(func(house: Dictionary) -> bool: return (house["rect"] as Rect2i).has_point(cell))
+	assert_eq(houses.size(), 1, "%s at %s hangs on a house" % [said, cell])
+	for house: Dictionary in houses:
+		var hung := Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE).grow(-3)
+		assert_false(hung.intersects(HouseArt.door_of(house)), "%s at %s off the door" % [said, cell])
+		for pane in HouseArt.panes(house["piece"]):
+			var glass := Rect2(HouseArt.point(house["piece"], HouseArt.foot_of(house["rect"]), [pane.position.x, pane.position.y]), pane.size)
+			assert_false(hung.intersects(glass), "%s at %s off the window at %s" % [said, cell, glass])
 
 
 func test_barrels_and_crates_are_at_the_folk_s_scale() -> void:
@@ -315,11 +221,10 @@ func test_every_piece_is_drawn_on_the_grid_in_shade_s_inks() -> void:
 				assert_true(key == "." or HamletArt.INKS.has(key), "%s: %s is one of the inks" % [art, key])
 	assert_eq(HamletArt.afloat("boat").get_frame_count("default"), 2, "a boat rides the swell")
 	assert_eq(HamletArt.glint().get_frame_count("default"), HamletArt.GLINT_BEATS * HamletArt.GLINT_AT.size())
-	assert_eq(HamletArt.door_glow().get_frame_count("default"), HamletArt.DOOR_GLOW.size())
 
 
 func test_a_settlement_drawn_lays_its_dressing() -> void:
-	for map_id: String in ["saltmere", "mountain_road"]:
+	for map_id: String in ["saltmere", "blackiron"]:
 		var map := MapData.load_by_id(map_id)
 		var root := Node2D.new()
 		add_child_autofree(root)
@@ -400,7 +305,6 @@ func test_greyhold_fort_lived_in() -> void:
 		assert_eq(map.tile_at(door), "door_shut", "%s shut: no room behind it" % door)
 	assert_eq(map.tile_at(Vector2i(37, 12)), "door", "the keep's door opens")
 	assert_true(map.portals.has(Vector2i(37, 12)))
-	var fronts: Dictionary = PunyTown.plan(map.grid, Hamlet.house_style("greyhold"))["pieces"]
 	var kept := Hamlet.kept_on(map)
 	var before := _reach(map, map.spawn)
 	var done := {"ulla_turncoats": {"progress": 5, "done": true}}
@@ -430,7 +334,7 @@ func test_greyhold_fort_lived_in() -> void:
 				colours[piece["banner"]] = true
 				assert_eq(piece["kind"], "wall", "a banner hangs on a wall")
 			if piece["kind"] == "wall":
-				assert_does_not_have([PunyTown.WINDOW, PunyTown.DOOR], fronts.get(piece["cell"], -1), "%s: %s hangs off the windows and doors" % [by, piece["cell"]])
+				_on_bare_wall(map, piece["cell"], by)
 			assert_eq(piece.has("top"), Hamlet.TOPS.has(piece.get("tile", -1)), "%s: %s stands whole" % [by, piece["cell"]])
 			if piece.has("top"):
 				assert_does_not_have(planned["blocks"], piece["cell"] + Vector2i.UP, "%s: %s's top over nothing that stands" % [by, piece["cell"]])

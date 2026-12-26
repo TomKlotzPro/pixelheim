@@ -89,7 +89,7 @@ const THINGS := {"board": "board_projects", "wanted": "board_wanted", "post": "p
 ## another.
 const STEPS := {"board_projects": 4, "board_wanted": -4, "post_box": 4}
 ## The pieces HamletArt draws, by kind.
-const DRAWN := {"post_house": "post_house", "fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
+const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## A burning house lights the ground as a few soft pools (PIX-285): one for
 ## each part of it at most FIRE_POOL cells a side, from the part's middle
 ## to FIRE_REACH pixels past its corners. A light on every flame put three
@@ -588,38 +588,6 @@ func build(view: MapView, slices: Slicer) -> void:
 		slices.add("decor_ruins", func() -> void: _decor_ruins(view))
 
 
-## The town hall's house in cells (empty where there is none): on the town's
-## map the house whose door leads into it, on the Reach its small self in the
-## village far off (Skyline's `hall`).
-static func hall(view: MapView) -> Rect2i:
-	if view.data.id != "town":
-		return view.skyline.get("hall", Rect2i())
-	for door: Vector2i in view.data.portals:
-		if view.data.portals[door].get("mapId", "") == "town_hall":
-			return PunyTown.house_of(view.data.grid, door)
-	return Rect2i()
-
-
-## The hall on the Night of Ash (PIX-516: it stood whole on the square, its
-## windows warm, on the night nobody is in it): its windows dark and its
-## walls and roof scorched as the gatehouse is (GroundLayer's `ashen` layer).
-## The town is drawn anew after the dawn (Stage.play_dawn), whole and lit.
-func set_night(view: MapView, _night: bool) -> void:
-	if GameState.progression.prologue == Prologue.DONE:
-		return
-	var house := hall(view)
-	for pane: Node2D in view.panes:
-		if is_instance_valid(pane) and house.has_point(Vector2i(pane.position) / TILE):
-			# MapView.set_night keeps a `dark` pane unlit each second after.
-			pane.set_meta("dark", true)
-			pane.visible = false
-			# The LightRig shows a light by its energy: none thrown below it.
-			# A far pane has none (get_meta with a null default still
-			# logs an error for a missing key: PIX-538).
-			if pane.has_meta("light") and is_instance_valid(pane.get_meta("light")):
-				(pane.get_meta("light") as Node).set_meta("energy", 0.0)
-
-
 ## The town's ruins smoking, and on the night of the fire still burning
 ## (PIX-151), but for the ones the hero put out (PIX-197): those smoulder,
 ## as the ruins do the days after.
@@ -712,14 +680,14 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 
 ## What burns over `rect` (cells), for FireArt.plan: the grid's tiles (a
 ## ruin's frame, rubble and ash; a standing house's roof), and a house's
-## windows where its front has them.
+## windows where its picture has them (HouseArt).
 static func _burning(view: MapView, rect: Rect2i) -> Dictionary:
 	var tiles := {}
-	var pieces: Dictionary = view.buildings.get("pieces", {})
+	var glass := view.panes.map(func(pane: Node2D) -> Vector2i: return pane.get_meta("cell") if is_instance_valid(pane) else Vector2i(-1, -1))
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
-			tiles[cell] = "window" if pieces.get(cell, -1) == PunyTown.WINDOW else String(view.data.grid.get(cell, ""))
+			tiles[cell] = "window" if cell in glass else String(view.data.grid.get(cell, ""))
 	return tiles
 
 
@@ -907,6 +875,8 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 	root.add_to_group("decor")
 	if piece["kind"] == "camp":
 		TentArt.pitch(view, root, cell, piece["art"], piece.get("spawn", ""))
+	elif piece["kind"] == "post_house":
+		view.post_house = HouseArt.stand_on_row(view, "post_house", cell, 2)
 	else:
 		_draw_piece(view, root, cell, piece, foot)
 	var body := StaticBody2D.new()
@@ -939,8 +909,6 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 	sprite.position = Vector2(0, -foot.end.y)
 	if art != "":
 		sprite.texture = HamletArt.texture(art)
-		if piece["kind"] == "post_house":
-			view.post_house = sprite
 	else:
 		sprite.texture = RoomArt.texture(piece["art"])
 		# Her ledger read by its candle at night.
@@ -956,8 +924,8 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		root.add_child(sprite)
 	if piece["kind"] == "fire":
 		_add_camp_fire(view, root, cell)
-	# The post's house and a desk cast as the trees do (PIX-524), as a tent
-	# does; what lies low in a camp doesn't.
+	# A desk casts as the trees do (PIX-524), as a tent does; what lies low in
+	# a camp doesn't.
 	if sprite.texture != null and piece["kind"] not in LOW:
 		var drawn := sprite.texture.get_size()
 		cast(view, root.position + sprite.position + Vector2(drawn.x / 2.0, drawn.y), drawn.x - 2.0, drawn.y)

@@ -33,17 +33,12 @@ func _load(id: String) -> MapData:
 	return MapData.load_by_id(id)
 
 
-## The map as the world enters it: houses block and free their cells, a
+## The map as the world enters it: houses block their cells, a
 ## room's furniture blocks, and props cover their feet.
 func _as_entered(id: String) -> MapData:
 	var data := _load(id)
 	if id.begins_with("town") and not PunyInterior.is_room(data.id):
-		var houses := PunyTown.plan(data.grid)
-		for cell: Vector2i in houses["pieces"]:
-			if not String(data.grid[cell]).begins_with("door"):
-				data.grid[cell] = "roof"
-		for cell: Vector2i in houses["freed"]:
-			data.grid[cell] = "grass"
+		HouseArt.block(data.grid, PunyTown.houses(data.grid))
 	if PunyInterior.is_room(data.id):
 		for cell: Vector2i in PunyInterior.plan(data.id, data.grid)["blocked"]:
 			data.grid[cell] = "wall"

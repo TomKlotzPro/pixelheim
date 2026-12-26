@@ -197,17 +197,21 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 	GameState.settlement.town_tier = Town.MAX_TIER
 	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
 	var view := _view(MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1))
-	var windows: Array = view.buildings["pieces"].keys().filter(func(cell: Vector2i) -> bool: return view.buildings["pieces"][cell] == PunyTown.WINDOW)
-	assert_gt(windows.size(), 0)
-	assert_eq(view.panes.size(), windows.size(), "every window's glass lit")
-	for pane: Sprite2D in view.panes:
-		assert_eq(pane.texture, LampArt.panes(), "the window's own glass, lit")
-		assert_true(windows.has(Vector2i(pane.position / MapView.TILE)), "over its window")
-		var light: PointLight2D = pane.get_meta("light")
-		assert_eq(light.texture, Lights.spill(), "its light thrown on the ground below it")
-		assert_gt(light.position.y, pane.position.y + MapView.TILE - 1.0, "from the foot of the wall")
-	# The map's lamps and the yards' lamps on brackets at houses' corners
-	# (PIX-524).
+	var shining := 0
+	for rect: Rect2i in view.houses:
+		var root: Node2D = view.houses[rect]
+		var panes := root.get_children().filter(func(part: Node) -> bool: return view.panes.has(part))
+		assert_gt(panes.size(), 0, "the house at %s has its windows lit" % rect)
+		shining += panes.size()
+		for pane: Sprite2D in panes:
+			assert_true(pane.texture is AtlasTexture, "a window's own glass, of its house's night picture")
+			assert_lt(pane.texture.get_size().x, rect.size.x * MapView.TILE / 2.0, "a window, not the house")
+			if pane.has_meta("light"):
+				var light: PointLight2D = pane.get_meta("light")
+				assert_eq(light.texture, Lights.spill(), "its light thrown on the ground below it")
+				assert_eq(light.position.y, float(rect.end.y * MapView.TILE), "from the foot of the wall")
+	assert_eq(view.panes.size(), shining, "and nothing else shines as a window")
+	# The map's lamps and what hangs among the hamlet's pieces (PIX-524).
 	var hung: Array = view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lamp", false))
 	assert_eq(view.lamps.size(), view.outdoor_props["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").size() + hung.size(), "every lamp a lamp")
 	var looks := {}

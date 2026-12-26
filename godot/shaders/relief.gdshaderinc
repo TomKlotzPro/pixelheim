@@ -288,9 +288,8 @@ const float RIM_LINE = 1.3;
 const float RIM_LINE_FAR = 0.08;
 const float RIM_LINE_NEAR = 0.3;
 const float RIM_SILVER = 0.7;
-// The moon's tone (the roofs', roof_light) and how much of it the edge
-// takes before the night's own light dims it; it falls from the upper left,
-// as the roofs' moon does.
+// The moon's tone and how much of it the edge takes before the night's own
+// light dims it; it falls from the upper left.
 const vec3 RIM_MOON = vec3(0.7, 0.82, 1.0);
 #ifndef RIM_MOON_GLOW
 #define RIM_MOON_GLOW 0.35
