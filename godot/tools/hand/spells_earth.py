@@ -554,12 +554,12 @@ def muscle_up(t):
     air, cel = Cel(32, 40), Cel(32, 40)
     if t < .26:
         p = t / .26
-        for k in range(8):  # what is drawn in: long at first, short and hot at the end
+        for k in range(8):  # what is drawn in: it closes round the body, longer and hotter, and stops short of the face
             a = TURN * k / 8 + .3 + .7 * p
-            far, long = 10 - 4 * p, (5 if k % 2 else 3.6) + 1.5 * p
+            far, long = 11.5 - 3 * p, (3.4 if k % 2 else 2.4) + 2.6 * p
             for j in np.arange(0, long, .5):
                 b, r = a - .055 * j, far + j
-                bit(cel, 16 + math.cos(b) * r, 22 + math.sin(b) * r * 1.1, 2 if j < long * .45 else 1, C('red', 4 if j < long * .3 and p > .3 else 3 if j < long * .65 else 2))
+                bit(cel, 16 + math.cos(b) * r, 20.5 + math.sin(b) * r * 1.2, 2 if j < long * .45 else 1, C('red', 4 if j < long * .3 and p > .3 else 3 if j < long * .65 else 2))
         return cel
     p = (t - .26) / .74
     size = key(p, (0, .8), (.12, 1), (1, 1.12))
