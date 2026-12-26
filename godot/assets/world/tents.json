@@ -1,0 +1,20 @@
+{
+  "bandit": {"at": [254, 0, 60, 66], "frames": 1, "foot": [33, 65], "flaps": [[32, 36, 15, 23]], "lamp": [50, 44], "smoke": null, "door": [31, 28, 23, 35], "wide": 48, "tall": 64},
+  "bedroll": {"at": [950, 0, 30, 14], "frames": 1, "foot": [15, 13]},
+  "camp_fire": {"at": [926, 0, 24, 18], "frames": 1, "foot": [12, 17], "flame": [12, 11], "bed": [8, 8, 9, 3]},
+  "camp_log": {"at": [980, 0, 25, 14], "frames": 1, "foot": [12, 13]},
+  "fair_red": {"at": [65, 0, 66, 72], "frames": 1, "foot": [33, 71], "flaps": [[35, 2, 14, 8], [7, 45, 52, 6]], "lamp": [33, 56], "smoke": null, "door": [19, 42, 28, 28], "wide": 46, "tall": 70},
+  "fair_teal": {"at": [418, 0, 65, 65], "frames": 1, "foot": [32, 64], "flaps": [[2, 37, 60, 6]], "lamp": [32, 48], "smoke": null, "door": [6, 34, 52, 29], "wide": 52, "tall": 63},
+  "goblin": {"at": [131, 0, 58, 70], "frames": 1, "foot": [25, 69], "flaps": [[39, 16, 16, 16], [21, 29, 18, 9]], "lamp": [30, 48], "smoke": null, "door": [20, 34, 17, 32], "wide": 46, "tall": 68},
+  "goblin_mine": {"at": [548, 0, 64, 62], "frames": 1, "foot": [32, 61], "flaps": [[49, 23, 11, 11]], "lamp": [31, 59], "smoke": null, "door": [19, 27, 26, 33], "wide": 50, "tall": 60},
+  "grave": {"at": [314, 0, 50, 66], "frames": 1, "foot": [26, 65], "flaps": [[1, 45, 14, 7]], "lamp": [26, 50], "smoke": null, "door": [18, 32, 16, 32], "wide": 46, "tall": 64},
+  "iva": {"at": [612, 0, 66, 62], "frames": 1, "foot": [33, 61], "flaps": [[34, 2, 10, 7]], "lamp": [33, 43], "smoke": null, "door": [25, 31, 16, 29], "wide": 44, "tall": 60},
+  "mabel": {"at": [189, 0, 65, 69], "frames": 1, "foot": [32, 68], "flaps": [[31, 42, 5, 24]], "lamp": [43, 45], "smoke": [20, 1], "door": [35, 32, 17, 35], "wide": 50, "tall": 67},
+  "orc": {"at": [364, 0, 54, 66], "frames": 1, "foot": [24, 65], "flaps": [[31, 5, 6, 11]], "lamp": [24, 57], "smoke": [25, 7], "door": [15, 32, 18, 29], "wide": 44, "tall": 64},
+  "pirate": {"at": [0, 0, 65, 75], "frames": 1, "foot": [32, 74], "flaps": [[38, 27, 14, 10]], "lamp": [34, 54], "smoke": null, "door": [24, 38, 19, 34], "wide": 52, "tall": 73},
+  "sela": {"at": [744, 0, 50, 59], "frames": 1, "foot": [32, 58], "flaps": [[2, 19, 47, 10]], "lamp": [34, 39], "smoke": [40, 39], "door": [18, 22, 27, 35], "wide": 40, "tall": 57},
+  "traveller": {"at": [794, 0, 66, 59], "frames": 1, "foot": [33, 58], "flaps": [[28, 39, 7, 17]], "lamp": [39, 34], "smoke": null, "door": [29, 20, 18, 37], "wide": 48, "tall": 57},
+  "traveller_snow": {"at": [678, 0, 66, 60], "frames": 1, "foot": [33, 59], "flaps": [[28, 39, 7, 17]], "lamp": [39, 34], "smoke": null, "door": [29, 20, 18, 37], "wide": 48, "tall": 58},
+  "troll": {"at": [483, 0, 65, 64], "frames": 1, "foot": [33, 63], "flaps": [[26, 32, 15, 11]], "lamp": [31, 57], "smoke": [34, 3], "door": [21, 30, 24, 31], "wide": 50, "tall": 62},
+  "yeti": {"at": [860, 0, 66, 59], "frames": 1, "foot": [33, 58], "flaps": [[24, 28, 7, 22]], "lamp": [33, 43], "smoke": [35, 34], "door": [23, 25, 20, 29], "wide": 48, "tall": 57}
+}
