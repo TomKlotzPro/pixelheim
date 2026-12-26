@@ -420,12 +420,13 @@ def crystal(c, foot, point, wide, ramp, tones, tip=.35):
 def apprentice_staff(c):
     """A split ash pole, a splinter of blue stone, and a good deal of string."""
     haft(c, 14, 'timber', 3)
-    arm = [(15, 15), (18, 12.5), (18.4, 9), (16.5, 5)]
+    arm = [(14.5, 14.5), (17.6, 12), (17.6, 8), (15, 4), (13, 2.5)]
     for way in (arm, flip(arm)):
-        bent(c, way, 1.8, .8, 'timber', 3)
-    lay(c, crystal, (15.5, 15.5), (1.5, 1.5), 4, 'blue', (3, 2, 1))
-    c.line(4, 3, 8, 7, C('blue', 4))
-    cord = across((26, -5), (26, 5), (33, 4), (33, -4))
+        bent(c, way, 1.9, .8, 'timber', 3)
+    stone = across((2, 0), (9, 6), (16, 6), (25, 1), (25, -1), (16, -6), (9, -6))
+    lay(c, lambda n: slant(n, lambda s, d: None if not stone[1 + (s - d) // 2, 1 + (s + d) // 2] else
+                           C('blue', (4 if d > 1 else 3 if d > -2 else 2) if s < 9 else 3 if d > 2 else 2 if d > -3 else 1)))
+    c.line(9, 5, 11, 7, C('blue', 4))
     slant(c, lambda s, d: C('canvas', 4 - (s + (d > 0)) % 3) if 27 <= s <= 33 and abs(d) <= 4 else None)
     lay(c, bent, [(18, 16), (21, 13.5), (23, 15), (22, 17)], .6, .5, 'canvas', 3)
 
@@ -460,76 +461,186 @@ def starfall_staff(c):
 def rime_staff(c):
     """A lily that froze open; the cold has gone down the wood."""
     haft(c, 15, 'snow', 4)
-    for s in (36, 42, 47):
-        slant(c, lambda a, d: C('snow', 2) if a == s and d < 2 or a == s + 1 and d < 0 and abs(d) < 3 else None)
-    for far, angles, tones in ((10, (0, 60, 120, 180, 240, 300), (3, 2, 1)), (10.6, (30, 90, 150, 210, 270, 330), (5, 4, 2))):
-        for a in angles[::1 if far > 10 else 2]:
-            pass
+    slant(c, lambda s, d: C('snow', 1) if abs(d) < 3 and s > 31 and (s in (35, 41, 47) and d < 2 or s in (36, 42, 48) and d < 0) else None)
     for far, angles, tones in ((10.4, (15, 135, 255), (3, 2, 1)), (11, (75, 195, 315), (5, 4, 2))):
         for a in angles:
             lay(c, petals, 11, 11, [(a, far, 3.3, .45)], 'ice', tones, line=('ice', 0))
-    form(c, disc(11, 11, 1.4), 'ice', 3, 2, 1)
+    form(c, disc(11, 11, 1.4), 'gilt', 3)
 
 
 def briarwood_staff(c):
     """It went round the crystal twice and has not let go."""
-    haft(c, 16, 'oak', 3, 1.6)
-    crystal(c, (15, 15), (4.5, 4.5), 4, 'petal', (3, 2, 1))
-    loop = [(17, 17), (18.5, 12), (16, 6), (10.5, 3), (5, 3.6), (2.6, 7)]
+    haft(c, 16, 'oak', 3, 1.5)
+    slant(c, lambda s, d: C('oak', 1) if s > 34 and abs(d) < 3 and (s + d) % 8 == 0 else None)
+    lay(c, crystal, (15, 15), (4.6, 4.6), 4.4, 'petal', (3, 2, 1), .5)
+    loop = [(17, 17), (18.6, 12), (16.6, 6.5), (11.5, 3.4), (6.5, 3.4), (3.4, 6)]
     for way in (loop, flip(loop)):
-        lay(c, bent, way, 1.7, .8, 'oak', 3)
-    lay(c, bent, [(17, 8.5), (12, 12), (6, 16.5)], .9, .8, 'oak', 3)
+        lay(c, bent, way, 1.5, .7, 'oak', 3)
+    lay(c, bent, [(17, 9), (12.4, 12), (6.4, 16)], .9, .7, 'oak', 3)
+    for thorn in ([(18, 9), (20.6, 7.4)], [(13, 4), (14.6, 1.4)], [(6, 3), (5, 1)], [(3.4, 8), (1, 6.6)], [(5, 14.5), (2.4, 16)], [(9.6, 17.4), (8.4, 20)], [(20, 20), (22.6, 18.6)]):
+        lay(c, lambda n: form(n, tube(thorn, .9, .3), 'oak', 4, 0))
 
 
 def emberheart_staff(c):
     """An iron cage for it, and wool for the hands."""
     haft(c, 16, 'oxblood', 2)
-    w = lambda s: 9.6 * np.sqrt(max(0, 1 - ((s - 15.5) / 13) ** 2))
-    slant(c, lambda s, d: None if abs(d) > w(s) else C('flame', 3 if abs(d) + abs(s - 16) < 5 else 2 if abs(d) * 1.2 + abs(s - 16) < 9 else 1))
-    slant(c, lambda s, d: C('iron', 3 if d > 0 else 2) if abs(d) <= w(s) and (abs(d) > w(s) - 2.2 or abs(abs(d) - w(s) * .3) < .9) else None)
-    form(c, disc(2.6, 2.6, 1.6), 'iron', 3)
-    bar(c, 26, 29, 5, [C('iron', t) for t in (4, 3, 2, 1)])
+    w = lambda s: 10 * np.sqrt(max(0, 1 - ((s - 15.5) / 12.6) ** 2))
+    slant(c, lambda s, d: None if not 3 <= s <= 28 or abs(d) > w(s) else C('flame', 3 if abs(d) + abs(s - 15) < 5 else 2 if abs(d) * 1.2 + abs(s - 15) < 9 else 1))
+    dots(c, C('ember', 2), (12, 5), (13, 6), (13, 7), (12, 6), (5, 12), (6, 13), (6, 12), (7, 13), (14, 11), (13, 11), (11, 14), (11, 13), (6, 5), (5, 6))
+    slant(c, lambda s, d: C('blackiron', 4 if d > 0 else 3) if 3 <= s <= 28 and abs(d) <= w(s) and (abs(d) > w(s) - 2 or abs(abs(d) - w(s) * .34) < .8) else None)
+    form(c, disc(2.6, 2.6, 1.3), 'blackiron', 3)
+    bar(c, 26, 29, 5, [C('blackiron', t) for t in (4, 3, 2, 1)])
+    slant(c, lambda s, d: C('plaster' if s % 5 else 'madder', 3 + (d > 0) + (s % 2) if s % 5 else 2) if 36 <= s <= 45 and abs(d) <= 4 else None)
 
 
 def quitters_staff(c):
     """She left it in the reeds. Somebody has moved in."""
-    bent(c, [(25, 25), (20.5, 20.5), (17.5, 16), (17.5, 9), (13, 4), (7.5, 3), (3.3, 7), (3.6, 13), (7.5, 16)], 1.8, 1.1, 'moss', 3)
-    lay(c, Cel.map, 6, 8, """
-        ..ee....
-        .ekeff..
-        effffff.
-        yyffffee
-        .yefeffe
-        .dd.dddd""".split(), key(leaf='...defy'))
+    bent(c, [(25, 25), (20.5, 20.5), (17.6, 16), (17.6, 9), (13, 3.6), (7.5, 2.8), (3.2, 7), (3.4, 13.4), (7.5, 16.6)], 1.8, 1.2, 'moss', 3)
+    lay(c, Cel.map, 5, 7, """
+        ..ww.....
+        .fwkff...
+        fffffffe.
+        fffffffff
+        dddffeeff
+        .yydfeeee
+        .eeyyddee
+        ee..eee..""".split(), key(leaf='...defy', mist='.....w'))
 
 
 def moon_wand(c):
     haft(c, 17, 'woad', 2, 2)
     moon = disc(10.2, 10.2, 9.2) & ~disc(6.6, 6.6, 7.6)
     form(c, moon, 'silver', 3)
-    lay(c, ball, 10, 10, 2.6, 2.6, 'hoar', (5, 4, 3, 2))
+    lay(c, bent, [(13, 9), (12.5, 12.5), (9, 13)], 1, 1, 'silver', 2)
+    lay(c, ball, 9.6, 9.6, 2.7, 2.7, 'hoar', (5, 4, 3, 2))
+    dots(c, C('silver', 4), (12, 7), (7, 12))
     bar(c, 33, 35, 5, [C('silver', t) for t in (4, 2, 1)])
     form(c, disc(24.6, 24.6, 1.8), 'silver', 3)
 
 
 def emberwood_staff(c):
-    haft(c, 14, 'timber', 3, 2)
-    lay(c, crystal, (15, 14), (13, 1), 2.6, 'ember', (5, 4, 3), line=('ember', 1))
-    lay(c, crystal, (14, 15), (1, 13), 2.6, 'ember', (5, 4, 3), line=('ember', 1))
-    lay(c, crystal, (16, 16), (2.5, 2.5), 3.4, 'ember', (5, 4, 3), line=('ember', 1))
-    for way in ([(17, 17), (18, 13), (16.5, 9.5)], [(17, 17), (13, 18), (9.5, 16.5)], [(17, 17), (14, 13.5), (11.5, 12)]):
-        lay(c, bent, way, 1.6, .7, 'timber', 3, line=('timber', 1))
+    haft(c, 15, 'timber', 3, 1.9)
+    for foot, point, wide in (((15, 14), (15, 1.4), 2.5), ((14, 15), (1.4, 15), 2.5), ((14, 13), (10, 3), 2), ((13, 14), (3, 10), 2), ((16, 16), (4.4, 4.4), 3)):
+        lay(c, crystal, foot, point, wide, 'ember', (5, 4, 3), line=('ember', 1))
+    for way in ([(18, 18), (19, 14), (17, 10)], [(18, 18), (14, 19), (10, 17)], [(18, 18), (15, 14.6), (12, 12.6)]):
+        lay(c, bent, way, 1.7, .7, 'timber', 3, line=('timber', 1))
+    for x, y, rows in ((19, 9, ['..ff', '.ffe', 'ffed', 'ed..']), (12, 20, ['.ed', 'eff', 'ff.', 'f..'])):
+        lay(c, Cel.map, x, y, rows, key(leaf='...def'))
 
 
 def stormglass_wand(c):
-    """Rain at the bottom of it, today."""
-    slant(c, lambda s, d: None if not 2 <= s <= 33 or abs(d) > 6 or s < 3 + abs(d) * .8 else C('ice', 5 if d > 4 else 4 if d > 3 else 2 if d < -4 else 3))
-    slant(c, lambda s, d: C('slate', 1 + (d > 0) + (d > 2)) if 6 <= s <= 15 + (d % 4 > 1) * 2 and abs(d) <= 4 else None)
-    c.map(7, 7, ['.yY..', '..yY.', '.yyYY', '...yY', '....y'], key(flame='..Yy'))
+    """It has rained in there all morning: look at the bottom."""
+    glass = np.zeros((28, 28), bool)
+    slant(c, lambda s, d: None if not 3 <= s <= 33 or abs(d) > 6 else C('ice', 5 if d > 4 else 4 if d > 3 else 2 if d < -4 else 3))
+    c.map(4, 5, """
+        ..bbaa.......
+        .bbaaaa......
+        bbaaaaab.....
+        .aaaaabb.....
+        ..aabbyy.....
+        ...bbyy......
+        ....YYYy.....
+        .....yy......
+        ....yy.......
+        .....y.......""".split(), key(slate='.ab', flame='..yY'))
+    yy, xx = np.mgrid[0:28, 0:28]
+    c.fill((c.c == C('ice', 3)) & (yy > 15), 'woad', 2)
+    c.fill((c.c == C('ice', 2)) & (yy > 15), 'woad', 1)
     bar(c, 0, 4, 4, [C('gilt', t) for t in (3, 3, 3, 2, 1)])
     bar(c, 32, 35, 6, [C('gilt', t) for t in (4, 3, 2, 1)])
     grip(c, 36, 46, 4, 'woad', 0)
     bar(c, 46, 50, 4, [C('gilt', t) for t in (3, 3, 2, 1, 1)])
+
+
+def tams_ladle(c):
+    """Fifty years in the sea: rust on the rim, and a lodger."""
+    pole(c, tube([(13, 13), (24, 24)], 1.2), 'blackiron', 2)
+    form(c, disc(24.4, 24.4, 2) & ~disc(24.4, 24.4, .6), 'blackiron', 2)
+    pole(c, tube([(17.5, 17.5), (22, 22)], 1.9), 'canvas', 3)
+    slant(c, lambda s, d: C('canvas', 2) if 33 <= s <= 43 and abs(d) < 5 and (s - (d > 0)) % 3 == 0 else None)
+    form(c, disc(9.8, 9.8, 7.4) | shape((2, 12), (1, 16), (6, 16)), 'blackiron', 1)
+    form(c, disc(8.6, 8.6, 7.4) | shape((3, 11), (1, 15), (6, 15)), 'blackiron', 3)
+    yy, xx = np.mgrid[0:28, 0:28]
+    q = np.hypot((xx - 8.6) / 5.9 - .42, (yy - 8.6) / 5.9 - .5)
+    c.fill(disc(8.6, 8.6, 5.7), 'blackiron', np.select([q < .45, q < .95, q < 1.35], [3, 2, 1], 0))
+    dots(c, C('rust', 3), (3, 5), (3, 6), (4, 4), (14, 12), (13, 13))
+    dots(c, C('rust', 2), (2, 7), (2, 8), (14, 13), (5, 3))
+    lay(c, Cel.map, 13, 3, ['.ww.', 'wkvw', 'wvvu', '.uu.'], key(plaster='.kuvw'))
+
+
+def lighthouse_lens(c):
+    """A crab went by."""
+    face = lambda dx, k=1: ellipse(28, 28, 11 + dx, 13.5, 9.6 * k, 12.4 * k)
+    for dx, ramp, t in ((6, 'gilt', 1), (5, 'gilt', 2), (4, 'ice', 1), (3, 'ice', 2), (2, 'ice', 2), (1, 'gilt', 1), (0, 'gilt', 3)):
+        c.fill(face(dx), ramp, t)
+    yy, xx = np.mgrid[0:28, 0:28]
+    c.fill(face(0) & (xx + yy > 27), 'gilt', 2)
+    glass = face(0, .8)
+    c.fill(glass, 'ice', 3)
+    for k, t in ((.8, 2), (.71, 4), (.6, 3), (.52, 2), (.46, 4)):
+        c.fill(face(0, k), 'ice', t)
+    c.map(5, 10, """
+        cc.......cc
+        c.c.....c.c
+        ccc.k.k.ccc
+        .c..c.c..c.
+        ..ccccccc..
+        .cdcdcdcdc.
+        c.ccccccc.c
+        .c.c...c.c.""".split(), key(copper='..cd'))
+    c.fill(glass & (np.abs(xx + yy - 15) < 1.6), 'ice', 5)
+
+
+def keepsake_mortar(c):
+    """The green has not dried. The scratches under it say whose."""
+    body = shape((1, 9), (23, 9), (21.5, 17), (19, 21), (21, 25), (4, 25), (6, 21), (2.5, 17))
+    yy, xx = np.mgrid[0:28, 0:28]
+    u = (xx - 12.3) / 10
+    c.fill(body, 'stone', np.select([u < -.62, u < .2, u < .66], [4, 3, 2], 1))
+    c.fill(body & (yy == 21), 'stone', np.where(u < .3, 2, 1))
+    c.fill(body & (yy == 22) & (u < .4), 'stone', 4)
+    rim, well = ellipse(28, 28, 12, 9, 11.2, 3.7), ellipse(28, 28, 12, 9, 8.8, 2.4)
+    c.fill(rim, 'stone', np.where(u < -.2, 5, 4))
+    c.fill(well, 'moss', np.where(yy < 8, 1, np.where(u > .3, 2, 3)))
+    dots(c, C('moss', 4), (6, 10), (7, 10), (8, 10), (9, 11), (10, 11), (11, 11))
+    lay(c, lambda n: form(n, tube([(15, 9), (21, 3.4)], 1.4, 2.1), 'oak', 3))
+    for x, y in ((13, 12), (14, 12), (14, 13), (15, 14), (15, 15), (14, 16), (13, 17), (13, 18), (14, 19), (14, 20)):
+        c.dot(x, y, INK)
+        c.dot(x + 1, y, C('stone', 4))
+    dots(c, C('soot', 1), (19, 19), (20, 18), (20, 17), (19, 18), (18, 20), (17, 20), (18, 19), (19, 24), (20, 24), (18, 24), (19, 23))
+    dots(c, C('stone', 1), (6, 23), (7, 24), (8, 23), (10, 23), (10, 24), (12, 24), (13, 23))
+
+
+def keepsake_pail(c):
+    """Scrubbed, and never a scorch."""
+    yy, xx = np.mgrid[0:28, 0:28]
+    form(c, tube(arc(13.5, 11, 10.6, 0, 180, squash=.86), .7), 'iron', 2)
+    half = 10.4 - (yy - 10) * .17
+    u = (xx - 13.5) / half
+    dip = np.round(2.4 * np.sqrt(np.clip(1 - u ** 2, 0, 1))).astype(int)
+    body = (np.abs(u) <= 1) & (yy >= 10) & (yy <= 23 + dip)
+    seam = np.any([np.abs(xx - 13.5 - s * half) < .5 for s in (-.72, -.3, .16, .56, .84)], axis=0)
+    c.fill(body, 'oak', np.select([u < -.5, u < .24, u < .7], [5, 4, 3], 2) - seam)
+    for y in (13, 20):
+        for k, t in ((0, 1), (1, 0)):
+            c.fill(body & (yy == y + dip + k), 'iron', np.select([u < -.4, u < .2, u < .7], [4, 3, 2], 1) - (1 - t))
+    c.fill(ellipse(28, 28, 13.5, 10, 10.6, 3.1), 'oak', np.where(u < .1, 5, 4))
+    c.fill(ellipse(28, 28, 13.5, 10, 8.7, 2.1), 'plaster', np.where(yy < 9, 2, np.where(u > .35, 4, 5)))
+    c.map(7, 12, ['ww', 'ww', 'wv', 'wv', '.w'], key(plaster='...v.w'))
+    for x in (2, 23):
+        lay(c, lambda n: n.rect(x, 9, x + 1, 13, C('iron', 3 if x < 9 else 2)))
+    lay(c, lambda n: plank(n, 10, 1, 17, 3, 3, 'timber'))
+
+
+def canary(c):
+    """Fluffed to twice her size, which is still very small."""
+    yy, xx = np.mgrid[0:28, 0:28]
+    tail = shape((18, 16), (26, 21), (26, 23), (24, 24), (22, 25), (15, 21))
+    form(c, tail, 'gold', 2)
+    body = ellipse(28, 28, 12.6, 14.8, 8.8, 8) | ellipse(28, 28, 10.6, 8.6, 6.6, 6) | shape((7, 4), (7, 1), (10, 3)) | shape((10, 3), (12, 1), (13, 4)) | shape((12, 4), (16, 2.6), (15, 6))
+    q = (xx - 11.5) / 9 + (yy - 11.5) / 11
+    c.fill(body, 'gold', np.select([q < -.35, q < .55, q < 1.1], [5, 4, 3], 2))
+    c.fill(body & ~move(body, -1, -1), 'gold', 2)
 
 
 LARGE = {n: lambda c, draw=globals()[n]: (draw(c), bare(c)) for n in SMALL if n in globals()}
