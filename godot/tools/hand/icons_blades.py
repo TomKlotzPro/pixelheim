@@ -17,6 +17,9 @@ def small(rows, **ramps):
 
 # The large ones: canvas pixels, 1 to 26. `s` counts the steps along the diagonal from the upper left corner (0 to 50), `d`
 # those across it, above 0 on the lit side: a straight edge there is a clean stair.
+FRAME = np.pad(np.ones((26, 26), bool), 1)
+
+
 def slant(c, f):
     for y in range(1, 27):
         for x in range(1, 27):
@@ -55,9 +58,14 @@ def form(c, m, ramp, mid, up=1, down=1):
     c.fill(m, ramp, mid + up * (m & ~move(m, 1, 1)).astype(int) - down * (m & ~move(m, -1, -1) & move(m, 1, 1)).astype(int))
 
 
+def pole(c, m, ramp, mid):
+    """A long thing that lies on the diagonal: its upper right side lit, its lower left one dark."""
+    c.fill(m, ramp, mid + (m & ~move(m, -1, 1)).astype(int) - (m & ~move(m, 1, -1)).astype(int))
+
+
 def disc(x, y, r):
     yy, xx = np.mgrid[0:28, 0:28]
-    return ((xx - x) ** 2 + (yy - y) ** 2 <= r * r + .3) & (np.minimum(xx, yy) > 0) & (np.maximum(xx, yy) < 27)
+    return ((xx - x) ** 2 + (yy - y) ** 2 <= r * r + .3) & FRAME
 
 
 def tube(points, r0, r1=None):
@@ -72,12 +80,12 @@ def tube(points, r0, r1=None):
 
 
 def shape(*pts):
-    return poly(28, 28, pts)
+    return poly(28, 28, pts) & FRAME
 
 
 def across(*pts):
     """A shape by its (s, d) corners."""
-    return poly(28, 28, [(1 + (s + d) / 2, 1 + (s - d) / 2) for s, d in pts])
+    return shape(*((1 + (s + d) / 2, 1 + (s - d) / 2) for s, d in pts))
 
 
 def flip(points):
@@ -466,10 +474,12 @@ def obsidian_blade(c):
 
 def dragonbane(c):
     blade(c, 0, 34, 3, .5, [C('ember', 1), C('ember', 2), C('ember', 3), C('red', 4)], (7, 31, 1, [C('ember', 1), C('ember', 0), C('ember', 0)]))
-    horn = [(19, 17), (22, 15), (24, 11), (23, 7), (20, 5)]
+    horn = [(19, 17), (22, 15), (24, 11), (23, 8), (20, 5)]
     for arm in (horn, flip(horn)):
-        form(c, tube(arm, 1.6, .6), 'ivory', 2)
-    dots(c, C('ivory', 0), (22, 14), (23, 15), (23, 11), (24, 11), (14, 22), (15, 23), (11, 23), (11, 24))
+        m = tube(arm, 1.4, .6)
+        form(c, m, 'ivory', 2)
+        for ring in ([(22, 13), (24, 15)], [(22, 10), (26, 11)], [(22, 7), (25, 6)]):
+            c.fill(m & tube(ring if arm is horn else flip(ring), .1), 'ivory', 0)
     grip(c, 36, 45, 2, 'blackiron', 2)
     form(c, disc(18, 18, 2), 'gilt', 2)
     dots(c, C('red', 2), (18, 18), (19, 18), (18, 19))
@@ -508,29 +518,33 @@ def knights_broadsword(c):
 
 
 def supper_sword(c):
-    blade(c, 2, 33, 4, 9, [C('moult', t) for t in (2, 3, 4, 5)])
-    chip(c, (3, 1), (1, 3), (2, 2), (4, 1), (1, 4), (3, 2), (2, 3))
-    dots(c, C('moult', 5), (5, 2), (4, 3), (5, 1))
-    dots(c, C('moult', 2), (15, 14), (16, 14), (15, 16), (17, 16))
-    form(c, tube([(19, 19), (22, 23), (24, 25)], 1.8, 2.2), 'ivory', 2)
+    blade(c, 3, 33, lambda s: 4 if s > 6 else s - 2, 9, [C('moult', t) for t in (2, 3, 4, 5)])
+    dots(c, C('moult', 2), (15, 14), (16, 15), (15, 16), (17, 15))
+    pole(c, tube([(19, 19), (22, 23), (24, 25)], 1.8, 2.2), 'ivory', 2)
     dots(c, C('gilt', 1), (20, 20), (22, 22), (23, 24))
     bar(c, 33, 36, 4, [C('gilt', t) for t in (3, 2, 2, 1)])
-    cloth = tube([(20, 17), (17, 20)], 1.4) | shape((15, 20), (18, 21), (15, 25), (11, 26), (12, 23)) | shape((20, 15), (22, 17), (25, 17), (24, 14))
-    yy, xx = np.mgrid[0:28, 0:28]
-    check = (xx // 2 + yy // 2) % 2
-    c.fill(cloth, 'plaster', 4)
-    c.fill(cloth & (check == 1), 'madder', 2)
-    c.shade(cloth & ~move(cloth, -1, -1) & (yy > 19), -1)
+    # its napkin, knotted there
+    c.map(10, 15, [
+        '..........ww.',
+        '.........www.',
+        '........wwv..',
+        '......wrwv...',
+        '....wwwwv....',
+        '...wwwvwu....',
+        '..wwwvwwu....',
+        '.wrwvwrwu....',
+        'wwrrrrvwu....',
+        '.wwwwwwu.....',
+        '...vvuu......'], T(uvw=('plaster', 2), r=('red', 2)))
 
 
 def worn_dagger(c):
-    blade(c, 8, 32, lambda s: 1 + (s - 8) * .19, 9, [C('cinders', t) for t in (2, 3, 4, 5)])
-    chip(c, (12, 9), (13, 10), (10, 13), (17, 13))
-    dots(c, C('cinders', 2), (12, 10), (13, 11), (16, 13), (11, 11), (12, 12), (13, 13), (14, 14))
-    bar(c, 32, 35, 9, [C('rust', t) for t in (3, 2, 2, 1)])
-    form(c, tube([(19, 19), (24, 24)], 2.1, 2.3), 'tan', 2)
-    slant(c, lambda s, d: C('tan', 1) if 36 <= s <= 47 and abs(d) <= 4 and (s - d) % 6 == 0 and c.a[(s - d) // 2 + 1, (s + d) // 2 + 1] else None)
-    form(c, tube([(21, 23), (19, 25), (17, 25)], .7, .5), 'tan', 3, 0)
+    blade(c, 7, 31, lambda s: 4 if s < 21 else 5, .6, [C('cinders', t) for t in (2, 3, 4, 5)])
+    chip(c, (13, 9), (14, 10), (10, 14))
+    dots(c, C('cinders', 2), (13, 10), (13, 11), (14, 11), (10, 13), (11, 14), (8, 8), (9, 9), (10, 10))
+    bar(c, 31, 34, 9, [C('rust', t) for t in (3, 2, 2, 1)])
+    grip(c, 35, 44, 3, 'tan', 1, 3)
+    pole(c, across((43, -4), (43, 4), (47, 4), (47, -4)), 'rust', 2)
 
 
 def shadow_dagger(c):
@@ -540,39 +554,38 @@ def shadow_dagger(c):
 
 
 def moonsteel_dagger(c):
-    blade(c, 0, 31, 2, .3, [C('hoar', 1), C('hoar', 2), C('hoar', 4), C('hoar', 5)])
-    moon = disc(16, 16, 7.2) & ~disc(12.7, 12.7, 7.6)
+    blade(c, 0, 34, 2, .3, [C('hoar', 1), C('hoar', 2), C('hoar', 4), C('hoar', 5)])
+    moon = disc(15.5, 15.5, 7.4) & ~disc(12.6, 12.6, 6.9) & across((14, -30), (14, 30), (50, 30), (50, -30))
     form(c, moon, 'ivory', 3)
-    dots(c, C('ivory', 1), (18, 20), (19, 20), (21, 16))
-    grip(c, 36, 45, 1.5, 'woad', 1)
-    form(c, disc(24.5, 24.5, 1.6), 'silver', 3)
+    dots(c, C('ivory', 1), (18, 21), (19, 21), (22, 16), (22, 17))
+    dots(c, C('ivory', 2), (20, 19), (15, 22), (20, 20))
+    grip(c, 40, 46, 1.5, 'woad', 1)
+    form(c, disc(25, 25, 1.6), 'silver', 3)
 
 
 def wyrmfang_dagger(c):
-    fang = shape((1, 5), (4, 3), (9, 2), (14, 4), (18, 7), (20, 11), (21, 16), (19, 19), (16, 19), (13, 17), (11, 13), (8, 9), (5, 7), (2, 6))
-    form(c, fang, 'tile', 4)
-    inner = fang & ~move(fang, 3, -2)
-    c.fill(inner, 'tile', 5)
-    for a, b in (((9, 2), (7, 9)), ((14, 4), (10, 12)), ((18, 7), (12, 16)), ((20, 12), (15, 19))):
-        mask = np.zeros((28, 28), bool)
-        for i in range(25):
-            t = i / 24
-            mask |= disc(a[0] + (b[0] - a[0]) * t + 2 * t * (1 - t) * 3, a[1] + (b[1] - a[1]) * t + 2 * t * (1 - t) * 3, .3)
-        c.fill(mask & fang, 'tile', 3)
-    form(c, tube([(19, 19), (25, 25)], 2, 1.6), 'umber', 1)
-    form(c, across((34, -6), (34, 6), (38, 5), (38, -5)), 'ivory', 2)
+    fang = shape((1, 5), (5, 2), (10, 2), (15, 4), (19, 8), (21, 12), (21, 17), (19, 20), (16, 19), (14, 16), (12, 12), (9, 9), (5, 7), (2, 7))
+    form(c, fang, 'tile', 3)
+    c.fill(fang & ~move(fang, 2, -1), 'tile', 5)  # the edge, honed
+    c.fill(fang & move(fang, 2, -1) & ~move(fang, 4, -3), 'tile', 4)
+    c.fill(fang & ~move(fang, -2, 1) & move(fang, 1, 1), 'tile', 2)
+    for rib in ([(15, 7), (18, 11), (19, 15)], [(11, 5), (15, 9), (17, 14)]):
+        c.fill(fang & tube(rib, .1), 'tile', 2)
+    pole(c, tube([(19, 19), (25, 25)], 2, 1.6), 'umber', 1)
+    grip(c, 37, 47, 2, 'umber', 1)
+    form(c, across((34, -5), (34, 6), (37, 6), (37, -5)), 'ivory', 2)
 
 
 def tidecutter(c):
     blade(c, 0, 32, lambda s: 5 - abs(s - 21) * .07, .32, [C('water', t) for t in (2, 3, 4, 5)])
     slant(c, lambda s, d: C('water', 5) if d == 0 and 8 < s < 26 else C('mist', 4) if d == 3 and 14 < s < 22 else None)
-    shell = disc(19, 19, 6.2) & across((20, -20), (20, 20), (38, 6), (38, -6))
-    form(c, shell, 'coral', 3)
-    for x, y in ((21, 13), (18, 14), (14, 18), (13, 21)):
-        c.line(20, 20, x, y, C('coral', 2))
-    form(c, shell & ~move(shell, 1, 1), 'coral', 4, 0, 0)
-    for x, y, r in ((21, 21, 2.3), (23.6, 23.6, 1.9), (25.6, 25.6, 1)):
-        form(c, disc(x, y, r), 'plaster', 3)
+    for x in range(9, 24):  # a scallop, open to the point: five ribs from its hinge
+        for y in range(9, 24):
+            far, turn = np.hypot(x - 20.5, y - 20.5), np.degrees(np.arctan2(y - x, 41 - x - y)) / 27 + 2.5
+            if abs(turn - 2.5) < 2.5 and 1 < far < 9.3 - 5 * abs(turn % 1 - .5) ** 2:
+                c.dot(x, y, C('copper', 3 if abs(turn % 1 - .5) > .3 else 5 if turn > 3 and far > 5 else 4))
+    for x, y, r in ((20.5, 20.5, 2.2), (23.3, 23.3, 1.8), (25.5, 25.5, 1)):
+        form(c, disc(x, y, r), 'plaster', 4, 1, 2)
 
 
 def stalker_knife(c):
@@ -586,32 +599,46 @@ def stalker_knife(c):
 
 
 def thursday_billhook(c):
-    steel = shape((6, 2), (9, 1), (12, 2), (15, 5), (17, 9), (19, 14), (20, 18), (18, 20), (15, 18), (12, 14), (10, 10), (7, 8), (4, 9), (2, 13), (1, 12), (1, 8), (3, 4))
-    form(c, steel, 'linen', 3)
-    edge = steel & ~move(steel, 2, -1) & move(steel, -1, 1)
-    form(c, tube([(20, 20), (24, 24), (25, 25)], 2, 2.2), 'timber', 3)
-    form(c, across((35, -5), (35, 5), (38, 5), (38, -5)), 'moss', 3)
+    steel = across((35, 2), (27, 6), (17, 7), (9, 7), (3, 2), (5, -4), (9, -9), (14, -14), (17, -11), (16, -7), (19, -5), (23, -4), (28, -4), (35, -3))
+    form(c, steel, 'linen', 2)
+    c.fill(steel & ~move(steel, 2, -2), 'linen', 4)
+    c.fill(steel & ~move(steel, 1, -1), 'linen', 5)
+    c.fill(steel & across((1, 0), (9, -9), (13, -14), (12, -9), (6, 1)), 'linen', 3)
+    pole(c, tube([(19, 19), (23, 23), (25, 25)], 1.8, 2.3), 'timber', 3)
+    form(c, across((34, -4), (34, 4), (37, 4), (37, -4)), 'moss', 3)
+    dots(c, C('timber', 0), (22, 21), (23, 22), (24, 23), (22, 23), (23, 24))
 
 
 def war_hammer(c):
-    form(c, tube([(3, 3), (25, 25)], 1.5), 'timber', 3)
+    pole(c, tube([(3, 3), (25, 25)], 1.5), 'timber', 3)
     head = across((9, -9), (9, 9), (15, 15), (22, 15), (24, 13), (24, -13), (22, -15), (15, -15))
     form(c, head, 'iron', 3)
+    slant(c, lambda s, d: None if not 9 < s < 24 or not c.a[1 + (s - d) // 2, 1 + (s + d) // 2] else C('iron', 4) if abs(d) in (12, 13) and s < 22 else C('iron', 2) if abs(d) == 11 else None)
     slant(c, lambda s, d: C('iron', 1 + (s < 11) - (s > 22)) if 9 <= s <= 24 and abs(d) <= 3 else None)
     form(c, disc(9, 9, 1.4), 'gilt', 2)
+    dots(c, C('iron', 2), (13, 5), (14, 5), (14, 6), (4, 12), (5, 12), (5, 13))
+    grip(c, 40, 48, 2, 'boot', 1)
 
 
 def mossback_maul(c):
-    form(c, tube([(13, 13), (19, 18), (25, 25)], 1.8, 1.8), 'timber', 2)
-    rock = shape((5, 2), (10, 1), (14, 3), (17, 6), (17, 11), (15, 14), (11, 17), (6, 16), (2, 13), (1, 8), (2, 4))
-    form(c, rock, 'boulder', 3)
-    c.fill(shape((17, 6), (17, 11), (15, 14), (11, 17), (6, 16), (10, 12), (13, 9)) & rock, 'boulder', 2)
-    moss = shape((5, 2), (10, 1), (14, 3), (12, 5), (9, 5), (7, 8), (4, 8), (3, 11), (1, 8), (2, 4))
+    pole(c, tube([(13, 13), (19, 18), (25, 25)], 1.8, 1.8), 'timber', 2)
+    rock = shape((6, 1), (12, 2), (16, 4), (18, 9), (16, 14), (12, 17), (7, 16), (2, 14), (1, 8), (3, 3))
+    c.fill(rock, 'boulder', 3)
+    c.fill(shape((6, 1), (12, 2), (9, 8), (1, 9), (3, 3)) & rock, 'boulder', 4)
+    c.fill(shape((16, 4), (18, 9), (16, 14), (12, 17), (7, 16), (12, 13), (13, 8)) & rock, 'boulder', 2)
+    c.fill(shape((18, 9), (16, 14), (12, 17), (14, 13)) & rock, 'boulder', 1)
+    for crack in ([(9, 8), (8, 11), (10, 13)], [(13, 8), (15, 10)]):
+        c.fill(tube(crack, .1) & rock, 'boulder', 1)
+    moss = shape((5, 1), (12, 2), (14, 4), (12, 6), (10, 4), (8, 6), (7, 9), (5, 7), (3, 9), (3, 12), (1, 9), (2, 3))
     form(c, moss, 'moss', 3)
+    for rope in ([(9, 17), (17, 9)], [(11, 18), (18, 11)]):
+        form(c, tube(rope, .7) & (rock | c.a), 'canvas', 3, 1, 1)
+    form(c, tube([(18, 17), (20, 18)], .8) & c.a, 'moss', 3)
 
 
 def steel_axe(c):
-    form(c, tube([(7, 2), (14, 9), (20, 16), (23, 21), (24, 25)], 1.4, 1.8), 'timber', 3)
+    pole(c, tube([(7, 2), (14, 9), (20, 16), (23, 21), (24, 25)], 1.4, 1.8), 'timber', 3)
+    dots(c, C('timber', 1), (7, 2), (8, 2), (8, 3))
     bit = shape((10, 4), (5, 4), (1, 7), (1, 11), (2, 14), (4, 17), (7, 19), (8, 15), (9, 12), (13, 9))
     form(c, bit, 'slate', 3)
     c.fill(bit & ~move(bit, 2, -1), 'slate', 4)
@@ -619,33 +646,42 @@ def steel_axe(c):
 
 
 def beast_cleaver(c):
-    form(c, tube([(10, 10), (25, 25)], 1.6), 'timber', 2)
-    horn = shape((9, 1), (12, 4), (16, 9), (12, 14), (10, 18), (7, 21), (7, 17), (3, 17), (5, 13), (1, 11), (4, 8), (2, 5), (7, 4))
-    form(c, horn, 'ivory', 2)
-    form(c, tube([(16, 9), (10, 16)], 2.4), 'hide', 2)
+    pole(c, tube([(16, 16), (25, 25)], 1.5, 1.7), 'timber', 2)
+    slab = across((5, 5), (31, 5), (32, -8), (30, -14), (27, -10), (25, -15), (22, -10), (20, -15), (17, -10), (15, -15), (12, -10), (9, -9))
+    form(c, slab, 'ivory', 2)
+    slant(c, lambda s, d: None if not slab[1 + (s - d) // 2, 1 + (s + d) // 2] else C('hide', 4) if d > 3 else C('hide', 3) if d > 0 else C('ivory', 4) if d < -11 else C('ivory', 3) if d < -6 else None)
+    dots(c, C('ink', 0), (7, 6), (8, 6), (7, 7), (8, 7))
+    form(c, shape((17, 13), (20, 15), (20, 18), (19, 21), (16, 21), (13, 18), (15, 18), (13, 16), (17, 16)), 'cocoa', 3)
 
 
 def blackiron_axe(c):
-    form(c, tube([(4, 4), (25, 25)], 1.5), 'oak', 2)
+    pole(c, tube([(4, 4), (25, 25)], 1.5), 'oak', 2)
     form(c, tube([(10, 9), (14, 5), (19, 4), (23, 6), (25, 10)], 2, .5), 'blackiron', 2)
     bit = shape((11, 7), (7, 7), (1, 10), (1, 14), (3, 18), (7, 20), (8, 16), (12, 12))
     form(c, bit, 'blackiron', 2)
-    c.fill(bit & ~move(bit, 1, -1) & shape((1, 9), (1, 20), (8, 20), (3, 11)), 'frost', 4)
+    edge = shape((1, 9), (1, 20), (8, 20), (3, 11))
+    c.fill(bit & ~move(bit, 2, -1) & edge, 'frost', 3)
+    c.fill(bit & ~move(bit, 1, 0) & edge, 'frost', 5)
+    grip(c, 40, 48, 2, 'jet', 1)
 
 
 def ashsteel_greataxe(c):
-    form(c, tube([(4, 4), (25, 25)], 1.4), 'timber', 2)
-    right = shape((14, 1), (17, 1), (21, 4), (24, 8), (25, 12), (20, 12), (15, 13), (12, 10), (14, 6))
-    for bit in (right, right.T):
+    pole(c, tube([(4, 4), (25, 25)], 1.4), 'timber', 2)
+    for side in (1, -1):
+        bit = across(*((s, d * side) for s, d in ((20, 2), (18, 8), (12, 11), (14, 15), (19, 17), (24, 18), (29, 17), (34, 15), (36, 11), (30, 8), (28, 2))))
+        edge = across(*((s, d * side) for s, d in ((12, 11), (13, 16), (19, 19), (29, 19), (35, 16), (36, 11), (31, 14), (24, 15), (17, 14))))
         form(c, bit, 'ash', 2)
-        c.fill(bit & shape(*((14, 1), (17, 1), (21, 4), (24, 8), (25, 12)) if bit is right else ((1, 14), (1, 17), (4, 21), (8, 24), (12, 25))), 'oldgold', 4)
-    form(c, across((20, -4), (20, 4), (27, 4), (27, -4)), 'blackiron', 2)
+        c.fill(bit & edge, 'oldgold', 4)
+    form(c, across((20, -4), (20, 4), (28, 4), (28, -4)), 'blackiron', 2)
+    grip(c, 40, 48, 2, 'cocoa', 1)
 
 
 def keepsake_hammer(c):
-    form(c, tube([(10, 10), (23, 22)], 1.4), 'timber', 3)
-    form(c, tube([(20, 19), (23, 22)], 1.4), 'soot', 1)
-    form(c, across((14, -12), (14, 2), (18, 11), (20, 11), (22, 2), (22, -12)), 'iron', 2)
+    pole(c, tube([(10, 10), (23, 22)], 1.4), 'timber', 3)
+    pole(c, tube([(20, 19), (23, 22)], 1.4), 'soot', 1)
+    form(c, across((13, -13), (13, 4), (17, 12), (19, 12), (22, 4), (23, -5), (22, -13)), 'iron', 2)
+    form(c, across((12, -14), (12, -11), (24, -10), (23, -14)), 'iron', 3)
+    slant(c, lambda s, d: C('iron', 0) if 15 <= s <= 20 and -6 <= d <= -1 and (d in (-6, -5, -2, -1) or s in (17, 18)) else None)
 
 
 LARGE = {n: globals()[n] for n in SMALL}
