@@ -658,7 +658,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/harness_steps/story.gd` — The harness's story steps (PIX-357): story scenes, the Night of Bells, quests, the Post, conversations, the town's tours, the ending.
 - `scripts/harness_steps/travel.gd` — The harness's steps that move the hero or the camera (PIX-357)
 - `scripts/harness_steps/world.gd` — The harness's steps in the world itself (PIX-357): the hour, the festival, the cast's lineup, a chest, a station or a bed used, and the shot held.
-- `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid, chosen as the small hero of the world is dressed (PunyArt.dressed)
+- `scripts/hero_art.gd` — The hero in all they wear, drawn by our own hand (tools/hand/hero.py)
+- `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
 - `scripts/hud_art.gd` — What stands over the world as it is played, drawn by the hand that drew the courier's book (assets/ui/hud/, by tools/hud_art.py)
@@ -699,7 +700,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/marks.gd` — The marks over the world (PIX-284, PIX-289), one family in the UI's palette
 - `scripts/meadow.gd` — The open country's grass: how tall it stands and where its tufts grow (shaders/meadow.gdshaderinc draws it).
 - `scripts/motes.gd` — The small life of the world (PIX-225): fireflies at dusk and night over the grass and in the woods, dawn's mist over the river and the grass (PIX-526), leaves falling in the forests, dust floating in a room's light, embers off forges, hearths and camp fires, dust and splashes under the hero's feet, sparks where steel meets armour.
-- `scripts/npc.gd` — A villager: their Puny sheet (PunyArt, PIX-130), a body the hero bumps into, and — for wanderers — an amble around the pacing loop, walking the way they step.
+- `scripts/npc.gd` — A villager: their own sheet (PunyArt.villager), a body the hero bumps into, their work while they stand to the street, and — for wanderers — an amble around the pacing loop, walking the way they step.
 - `scripts/npcs.gd` — Villagers (assets/data/npcs.json): the fixed townsfolk, tier-gated settlers included, and the recruits who wait in the wilds until they move to town.
 - `scripts/open_ground.gd` — The Medieval Age's snow laid as patches over the snowfields (PIX-305), so the drifts have edges of their own, tufted the way the pack's sample maps lay them
 - `scripts/options_screen.gd` — Options (Options.tsx), in tabs (PIX-546): Sound (music, effects and ambience, PIX-411), Display, Access and Controls, the journal's tabs on the page's top edge.
