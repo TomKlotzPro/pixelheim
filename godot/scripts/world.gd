@@ -372,12 +372,12 @@ func _process(delta: float) -> void:
 
 ## The step a foot makes on `cell`: by the ground under it and what's laid
 ## over it, a street's paving or a cave's rock (PIX-411). A stone room's
-## floor is its flags (PunyInterior.STONE_ROOMS), not boards. The ground as
+## floor is its flags (RoomArt.STONE_ROOMS), not boards. The ground as
 ## a feature draws it first: the Mirefen's walks are planks, its shallows
 ## water (MapView.drawn_as, PIX-519).
 func step_at(cell: Vector2i) -> String:
 	var under: String = view.drawn_as.get(cell, map.tile_at(cell))
-	var over: String = view.streets.get(cell, "stone" if map.id in PunyInterior.STONE_ROOMS else map.style)
+	var over: String = view.streets.get(cell, "stone" if map.id in RoomArt.STONE_ROOMS else map.style)
 	return Sound.step_for(under, over)
 
 ## Maps as the town has grown: the village and the house redraw per tier.
@@ -1195,9 +1195,9 @@ const NEW_CORNER_S := 1.5
 ## a thing built, and their names on the plate.
 func show_new_corners() -> void:
 	var fresh := GameState.household.unseen()
-	if fresh.is_empty() or map.id != PunyInterior.HOME:
+	if fresh.is_empty() or map.id != RoomArt.HOME:
 		return
-	var corners: Dictionary = view.buildings.get("corners", {})
+	var corners: Dictionary = view.room.get("corners", {})
 	var names: Array[String] = []
 	for id: String in fresh:
 		names.append(String(Town.improvement_step(id, GameState.household.improved(id)).get("name", "")))

@@ -315,7 +315,7 @@ func take_post() -> void:
 ## bed's foot is the bed: E rests there, nothing can be set on it), else the
 ## web's tile.
 func _tile_in_hand(cell: Vector2i) -> String:
-	return world.view.buildings.get("over", {}).get(cell, world.map.tile_at(cell))
+	return world.view.room.get("over", {}).get(cell, world.map.tile_at(cell))
 
 
 ## Every question asked forgotten (World._enter_map: they go with the
@@ -1098,16 +1098,17 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 		return _pixels(desk.grow_side(SIDE_TOP, 1) if ledger == "bank" else desk)
 	if kind == &"lantern":
 		return Rect2(MapView.center(cell) + Night.LANTERN_DRAWN.position, Night.LANTERN_DRAWN.size)
-	var top := cell
-	var over: Dictionary = world.view.buildings.get("over", {})
-	while (over.has(top) or over.has(top + Vector2i.UP)) and _tile_in_hand(top + Vector2i.UP) == _tile_in_hand(cell):
-		top += Vector2i.UP
+	# A room's furniture stands taller than its cell: all of it, but never
+	# past the wall's own top, where the prompt would leave the room.
+	var stands: Rect2 = world.view.drawn_in(Rect2i(cell, Vector2i.ONE))
+	if stands.has_area():
+		return stands.grow_side(SIDE_TOP, minf(0.0, stands.position.y - MapView.TILE))
 	var rise: float = {
 		&"post_box": HamletArt.size("post_box").y - MapView.TILE,
 		&"bench": HamletArt.size("bench").y - MapView.TILE,
 		&"signpost": HamletArt.size("signpost").y - MapView.TILE,
 	}.get(kind, 0.0)
-	var rect := _pixels(Rect2i(top, Vector2i(1, cell.y - top.y + 1))).grow_side(SIDE_TOP, maxf(rise, 0.0))
+	var rect := _pixels(Rect2i(cell, Vector2i.ONE)).grow_side(SIDE_TOP, maxf(rise, 0.0))
 	# A house's door stands taller than its cell (HouseArt): all of it, so the
 	# cap clears it.
 	for house in world.view.homes:
@@ -1229,7 +1230,7 @@ func _show_at(spot: Vector2) -> void:
 ## counting table by it once she's settled ("bank"); their cells.
 func _ledgers() -> Dictionary:
 	if world.map.id == "town_hall":
-		return {"hall": PunyInterior.placed(world.map.id + world.map.variant, "ledger_desk")}
+		return {"hall": RoomArt.placed(world.map.id + world.map.variant, "desk")}
 	if world.map.id == "town" and GameState.holdings.is_settled("settler_mirelle"):
 		return {"bank": Town.bank_desk()}
 	return {}

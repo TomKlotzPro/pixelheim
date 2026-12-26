@@ -1,350 +1,168 @@
 class_name RoomArt
-## areas: rooms +observatory*
-## A keeper's room its own (PIX-315): Liane keeps the stars in her
-## observatory, and nothing in Shade's packs is a telescope, a star chart or
-## a globe of the sky. So these are drawn here, a pixel a character in his
-## palette (LampArt.PALETTE), and stand in a room's layout as any piece does
-## (interiors.json: a vignette's `art`, [x, y, name]): the telescope on its
-## tripod aimed up at a window, the chart of the two skies hung on the back
-## wall, the celestial globe on its stand. Each takes whole cells, its top
-## left on the cell it names; what stands on the floor blocks it. And the
-## ledgers read in the world (PIX-338: Hale's order book was a pair of jugs
-## on his table): a book lying open, laid over a table with its keeper's
-## touch beside it. And the canopy over the hero's best bed (PIX-628).
+## areas: rooms +town_house*
+## The rooms one can enter, drawn by our own hand (tools/hand/rooms.py and
+## furniture.py): each an empty shell, one picture of its walls and its worn
+## floor, and the pieces of its layout (assets/data/interiors.json) standing on
+## their cells, hung on the wall or laid on the floor. Pure: what is where and
+## what it blocks; RoomsLayer draws it.
 
-const PIECES := {
-	# A brass telescope on a wooden tripod, its tube up and to the right.
-	"telescope": [
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"............................o...",
-		".........................oooGo..",
-		"........................oeeeho..",
-		"......................ooeeeeyo..",
-		"......................weecccGo..",
-		"...................ooowecbbbGo..",
-		"..................oeeewcbmmmGo..",
-		"...............oooecccwbmwwwoo..",
-		"..............oewecbbbwmwooo....",
-		"...........oooecwcbmmmdwo.......",
-		"..........oeeecbwbmooooo........",
-		".......oooecccbmdmo.............",
-		"......oeewcbbbmoooo.............",
-		"....ooeccwbmmmolllo.............",
-		"...oeecbbwmooooiiio.............",
-		".ooebbbmmdo...oiiio.............",
-		".oebmmmooo....oooooo............",
-		".obmooo.......obwbwo............",
-		".omo.........obwddbwo...........",
-		"..o.........obwoddbwo...........",
-		"............obwoddobwo..........",
-		"...........obwooddoobwo.........",
-		"..........obwo.oddoobwo.........",
-		"..........obwo.oddo.obwo........",
-		".........obwo..oddo.obwo........",
-		"........obwo...oddo..obwo.......",
-		"........obwo...oooo..obwo.......",
-		".......oooo...........oooo......",
-	],
-	# The sky in two halves on a parchment hung from a rod, stars and a
-	# constellation inked in.
-	"star_chart": [
-		"................................",
-		"..oooooooooooooooooooooooooooo..",
-		"..ommwmmmmwmmmmwmmmmwmmmmwmmmo..",
-		"...oPppppppppppppppppppppppPo...",
-		"...oPqqpqqtqqppppppqqttqqpqPo...",
-		"...oPppqttstyqppqpqttsyttqpPo...",
-		"...oPpqtsyssstqpppqtYssstqpPo...",
-		"...oPpqtssssstqppptssuysstpPo...",
-		"...oPpqtsssYstqpqptsssusstpPo...",
-		"...oPpqtYsssstqpppqtyssYtqpPo...",
-		"...oPppqttyttqpqppqttssttqpPo...",
-		"...oPqppqqtqqppppppqqttqqqqPo...",
-		"...oPPPPPPPPPPPPPPPPPPPPPPPPo...",
-		"..oooooooooooooooooooooooooooo..",
-		"..ommwmmmmwmmmmwmmmmwmmmmwmmmo..",
-		"..oooooooooooooooooooooooooooo..",
-	],
-	# A globe of the night sky in its brass ring, on a stand.
-	"star_globe": [
-		".....oooooo.....",
-		"....oeeeecco....",
-		"...oeooGGooco...",
-		"..oeoGyGuuuoco..",
-		"..oeoGGuuYgomo..",
-		"..oeGGuuuggsmo..",
-		"..oeGYuuygssmo..",
-		"..ocouuggYsomo..",
-		"..ocouggsssomo..",
-		"...ocoossoomo...",
-		"....ocmmmmmo....",
-		".....oobmoo.....",
-		"......obmo......",
-		"....obbccmmo....",
-		"....oooooooo....",
-		"................",
-	],
-	# A ledger lying open on a table (PIX-338): two ruled pages written
-	# down, a red ribbon hanging from its spine, and a quill standing in its
-	# inkwell; the table's top left cell is its, the candle clear of it.
-	"open_book": [
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"..............................o.",
-		".............................oy.",
-		"............................oyo.",
-		"....ooooooooo.ooooooooo.....yho.",
-		"...oBBBBBBBBDoDBBBBBBBBo...oyho.",
-		"...oBqqBqqqBDqDBqqqBqqBo...yho..",
-		"...oDDDDDDDDDqDDDDDDDDDo..oyho..",
-		"...oBqqqBqqBDqDBqqBqqqBo..yho...",
-		"...oDDDDDDDDDqDDDDDDDDDo..oDo...",
-		"...oBqBqqqqBDqDBqqqBqBBo.okDko..",
-		"...oDDDDDDDDDqDDDDDDDDDo.oihiko.",
-		"...oBqqBqqBBDqDBqqBBBBBo.oiiiko.",
-		"...oDDDDDDDDDqDDDDDDDDDo.oikkko.",
-		"...oBBBBBBBBDqDBBBBBBBBo..ooooo.",
-		"...owwwwwwwwwRwwwwwwwwwo........",
-		"....oooooooooRooooooooo.........",
-		".............R..................",
-		"............R.R.................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-	],
-	# The same ledger shut (PIX-348: Hale's book lay open while its line
-	# said shut): a brown leather cover, its spine darker, a written label
-	# and a brass clasp, the pages' edge below, the ribbon out of the
-	# bottom; the quill in its inkwell as when it's open.
-	"shut_book": [
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"..............................o.",
-		".............................oy.",
-		"............................oyo.",
-		".....ooooooooooooooo........yho.",
-		".....odmmmmmmmmmmmeo.......oyho.",
-		".....odwwwwwwwwwwwwo.......yho..",
-		".....odwwwwwwwwwwwwo......oyho..",
-		".....odwwoooooooowwo......yho...",
-		".....odwwoBBBBBBoweo......oDo...",
-		".....odwwoBqqqqBoweo.....okDko..",
-		".....odwwoBBBBBBoweo.....oihiko.",
-		".....odwwoooooooowwo.....oiiiko.",
-		".....odwwwwwwwwwwwwo.....oikkko.",
-		".....oddddddddddddeo......ooooo.",
-		".....oBDBDBDBDBDBDBo............",
-		".....owwwwwwRwwwwwwo............",
-		"......ooooooRoooooo.............",
-		"............R...................",
-		"...........R.R..................",
-		"................................",
-		"................................",
-		"................................",
-	],
-	# Captain Hale's map of the mountain road under his dagger, beside his
-	# order book (PIX-338).
-	"map_dagger": [
-		"................................",
-		"...oooooooooooooo...............",
-		"..onnnnnnnnnnnnnPo..............",
-		"..onnGnnnnnnqnnnPo..............",
-		"..onnnGnnnnqnqnnPo..............",
-		"..onnnGGnnnnnnnnPo..............",
-		"..onRnnnGnnnnRnnPo..............",
-		"..onnRnnnoRnRnnnPo..............",
-		"..onnnoooeoooooooo..............",
-		"..onnoewweyyyyyyyo..............",
-		"..oPPoewwehhhhhhhho.............",
-		"...ooooooeoooooooo..............",
-		".........o......................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-	],
-	# The village's plans, rolled, and a seal, beside its ledger in the hall
-	# (PIX-338).
-	"plans": [
-		"................................",
-		"................................",
-		"....oooooooooooo................",
-		"...obBBBBBBBBBBbo...............",
-		"..ombDDDDDDDDDDbmo..............",
-		"..ombBBBBBBBBBBbmo..............",
-		"...omoooooooooooo...............",
-		"....obBBBBBBBBBBoo..............",
-		"...ombDDDDDDDDDoRRo.............",
-		"...ombBBBBBBBBBoRdo.............",
-		"....omoooooooooooo..............",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-	],
-	# Mirelle's counting table by the hall (PIX-338), a cell wide and two
-	# long: her ledger open at its head, a candle between two coin stacks,
-	# the strongbox below.
-	"bank_desk": [
-		"oooooooooooooooo",
-		"ocooooocooooocco",
-		"ooBBBBDoDBBBBobo",
-		"ooBqqBDqDBqqBobo",
-		"ooDDDDDqDDDDDobo",
-		"ooBqBqDqDBqqBobo",
-		"ooDDDDDqDDDDDobo",
-		"ooBqqBDqDBqBBobo",
-		"ooDDDDDqDDDDDobo",
-		"oowwwwwRwwwwwobo",
-		"ocoooooRooooocco",
-		"ocbbbbbRbbbmbbbo",
-		"ocbmbbRmRbbbbbbo",
-		"occoobbYbbbbbbbo",
-		"ocoYaoaYabboobbo",
-		"ocoaeooyoboYaobo",
-		"ocoPeooBoboaeobo",
-		"ocoaeooyoboPeobo",
-		"ocboobmembboobbo",
-		"occcooooooooccco",
-		"ocboihhhhhhiobbo",
-		"occoimmmmmmiobbo",
-		"ocboiiiiiiiiobbo",
-		"ocbowwwoowwwobbo",
-		"ocbowwoeYowwobbo",
-		"occowwoeeowwobbo",
-		"ocbokkkookkkobbo",
-		"ocbboooooooobbbo",
-		"owwwwwwwwwwwwwwo",
-		"oddddddddddddddo",
-		"oowoooooooooowoo",
-		".owo........owo.",
-	],
-	# The canopy over the house's best bed (PIX-628: Shade draws no
-	# four-poster): his red bed's corner posts carried up to a rail, a red
-	# valance hemmed in gold, and curtains tied back to the posts. Laid on
-	# the wall cell over the bed (PunyInterior.HOME_LOOKS), so its posts
-	# meet the headboard's.
-	"canopy": [
-		"................",
-		".oo..........oo.",
-		"oebo........oebo",
-		"oooooooooooooooo",
-		"oeeeeceeeeceeeeo",
-		"obbbbbbbbbbbbbbo",
-		"oooooooooooooooo",
-		"offfFfffFfffFffo",
-		"offfFfffFfffFffo",
-		"offfFfffFfffFffo",
-		"oaPaPaPaPaPaPaPo",
-		"oFffoffooffoffFo",
-		"oFffooo..oooffFo",
-		"oFfo........ofFo",
-		"oFfo........ofFo",
-		"ofoo........oofo",
-		"oaoo........ooao",
-		"oaoo........ooao",
-		"ofoo........oofo",
-		"oFfo........ofFo",
-		"oFfo........ofFo",
-		"oFffo......offFo",
-		"oFffo......offFo",
-		"ooooo......ooooo",
-		"ocmo........ocmo",
-		"ocmo........ocmo",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-	],
-}
+## Every room behind a door: the town's, Liane's over the ice cave and Captain
+## Hale's over the cellars (PIX-256), Morvax's at the top of the mountain road.
+const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "town_house", "observatory", "keep", "morvax_forge"]
+## Those with a floor of flags, for the feet on it (World.step_at).
+const STONE_ROOMS := ["town_smith", "keep", "morvax_forge"]
+## Rooms with no window to the day: Morvax's forge is cut into the rock.
+const WINDOWLESS := ["morvax_forge"]
+## The hero's house: its improvements are laid in it.
+const HOME := "town_house"
+## Fixtures an improvement brings (PIX-628): the manor's cauldron is the herb
+## rack's last step, its cell open floor until then.
+const HOME_FIXTURES := {"cauldron": ["herbs", 3]}
+## The sheets a layout's names are looked up in, in this order.
+const FAMILIES := ["furniture", "rooms", "things"]
+const TILE := 16
+## A piece set aside of its cells blocks the next one once this much of it
+## stands there, in pixels.
+const STANDS_ON := 6
 
-static var _textures := {}
+static var _layouts := {}
 
 
-## Whether `name` is drawn here: a piece, or pieces laid one over the other
-## ("open_book+plans": the ledger and the plans by it, PIX-338).
-static func has(name: String) -> bool:
-	return Array(name.split("+")).all(func(part: String) -> bool: return PIECES.has(part))
+static func is_room(map_id: String) -> bool:
+	return map_id in ROOMS
 
 
-## How many cells `name` takes, across and down (pieces laid over one
-## another take the first's).
-static func cells(name: String) -> Vector2i:
-	var rows: Array = PIECES[name.get_slice("+", 0)]
-	return Vector2i(String(rows[0]).length() / 16, rows.size() / 16)
+## interiors.json, a room by its key (a map's id and its variant, the house's
+## tier): its `shell`, its `pieces` ([name, x, y, dx, dy]: the upper left of
+## its cells and how many pixels it stands off them; a hung one's y is the
+## wall's), and what each improvement of the house stands there (`improved`,
+## "<id>:<step>").
+static func layouts() -> Dictionary:
+	if _layouts.is_empty():
+		_layouts = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/interiors.json"))
+	return _layouts
 
 
-## A letter's answer lies shut on its table until the letter is delivered
-## (PIX-348): in `pieces` (cell -> name), each open book over one of
-## `shut`'s cells is shut.
-static func shut_books(pieces: Dictionary, shut: Array[Rect2i]) -> void:
-	for cell: Vector2i in pieces:
-		var name: Variant = pieces[cell]
-		if name is String and "open_book" in name and shut.any(func(rect: Rect2i) -> bool: return Rect2i(cell, cells(String(name))).intersects(rect)):
-			pieces[cell] = String(name).replace("open_book", "shut_book")
+## Where a room's furniture may not stand: the keepers and the cells about
+## them, the way in from each door and the spawn, a stairwell and the floor
+## round it.
+static func reserved(data: MapData) -> Dictionary:
+	var out := {data.spawn: true}
+	for cell: Vector2i in data.portals:
+		for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.UP * 2]:
+			out[cell + step] = true
+	for npc: Dictionary in Npcs.townsfolk():
+		if npc.get("mapId", "") == data.id:
+			var at := Vector2i(int(npc["x"]), int(npc["y"]))
+			for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+				out[at + step] = true
+	for cell: Vector2i in data.grid:
+		if data.grid[cell] == "stairwell":
+			for dy: int in [-1, 0, 1, 2]:
+				for dx: int in [-1, 0, 1]:
+					out[cell + Vector2i(dx, dy)] = true
+	return out
 
 
-## `name` drawn, once a session; "a+b" is b drawn over a.
-static func texture(name: String) -> ImageTexture:
-	if not _textures.has(name):
-		var parts := name.split("+")
-		var image := LampArt.picture(PIECES[parts[0]])
-		for part: String in parts.slice(1):
-			var over := LampArt.picture(PIECES[part])
-			image.blend_rect(over, Rect2i(Vector2i.ZERO, over.get_size()), Vector2i.ZERO)
-		_textures[name] = ImageTexture.create_from_image(image)
-	return _textures[name]
+## The house's cells for a fixture no improvement has brought yet
+## (HOME_FIXTURES) left as open floor in `grid`; `steps` the improvements'
+## ({id: step}).
+static func unbuilt(grid: Dictionary, steps: Dictionary) -> void:
+	for cell: Vector2i in grid:
+		var needs: Array = HOME_FIXTURES.get(grid[cell], [])
+		if not needs.is_empty() and int(steps.get(needs[0], 0)) < int(needs[1]):
+			grid[cell] = "floor"
+
+
+## What each improvement bought stands in `room_key` (PIX-628), {id: pieces}:
+## its step's own, or the last step's before it that the room lays.
+static func improved(room_key: String, steps: Dictionary) -> Dictionary:
+	var laid: Dictionary = layouts().get(room_key, {}).get("improved", {})
+	var out := {}
+	for id: String in steps:
+		for step in range(int(steps[id]), 0, -1):
+			if laid.has("%s:%d" % [id, step]):
+				out[id] = laid["%s:%d" % [id, step]]
+				break
+	return out
+
+
+## The cells the layout of `room_key` gives `name` (PIX-338: E reads the
+## village's ledger on its desk in the hall); empty when the room has none.
+static func placed(room_key: String, name: String) -> Rect2i:
+	for laid: Array in layouts().get(room_key, {}).get("pieces", []):
+		if laid[0] == name:
+			return piece(laid)["cells"]
+	return Rect2i()
+
+
+## A layout's line as a piece: its name and family, how it is there ("stands",
+## "hung" or "flat"), the cells it takes and its foot, in the room's pixels. A
+## hung one's foot is the wall's, where it meets the floor.
+static func piece(laid: Array) -> Dictionary:
+	var name: String = laid[0]
+	var family: String = FAMILIES.filter(func(sheet: String) -> bool: return WorldArt.has(sheet, name))[0]
+	var said := WorldArt.about(family, name)
+	var cells: Array = said.get("cells", [1, 1])
+	var size := Vector2i(int(cells[0]), maxi(1, int(cells[1])))
+	var way := "hung" if said.get("hung", false) else ("flat" if said.get("flat", false) else "stands")
+	var at := Vector2i(int(laid[1]), int(laid[2]))
+	var off := Vector2i(int(laid[3]) if laid.size() > 3 else 0, int(laid[4]) if laid.size() > 4 else 0)
+	var left := floori((at.x * TILE + off.x + STANDS_ON) / float(TILE))
+	var right := ceili(((at.x + size.x) * TILE + off.x - STANDS_ON) / float(TILE))
+	return {
+		"name": name, "family": family, "way": way, "cells": Rect2i(left, at.y, right - left, size.y),
+		"foot": Vector2(at.x * TILE + size.x * TILE / 2.0 + off.x, 2 * TILE if way == "hung" else (at.y + size.y) * TILE + off.y),
+	}
+
+
+## A room laid out over its `grid`, the house's improvements first (`steps`):
+## what one of them stands on takes the room's own piece's place. `shut`: the
+## readings closed since (Letters.shut_on), their book's table drawn so.
+## {"shell", "pieces" (piece's), "blocked": [floor cells they stand on],
+## "over": {cell: web tile} (the fixture a piece is, over the rest of its
+## cells: a bed's foot, a hearth's other half), "corners": {improvement id:
+## [the cells it took]}, "shows": how many arms the weapon rack holds}.
+static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Rect2i] = []) -> Dictionary:
+	var layout: Dictionary = layouts()[room_key]
+	var out := {"shell": layout["shell"], "pieces": [], "blocked": [], "over": {}, "corners": {}, "shows": 0}
+	var bought := improved(room_key, steps)
+	var laid: Array = []
+	for id: String in bought:
+		out["corners"][id] = []
+		laid.append_array((bought[id] as Array).map(func(line: Array) -> Array: return [line, id]))
+	laid.append_array((layout["pieces"] as Array).map(func(line: Array) -> Array: return [line, ""]))
+	var taken := {}
+	for one: Array in laid:
+		var set_down := piece(one[0])
+		var id: String = one[1]
+		var cells: Array[Vector2i] = []
+		for y in range(set_down["cells"].position.y, set_down["cells"].end.y):
+			for x in range(set_down["cells"].position.x, set_down["cells"].end.x):
+				cells.append(Vector2i(x, y))
+		var stands: bool = set_down["way"] == "stands"
+		if stands and id == "" and cells.any(func(cell: Vector2i) -> bool: return taken.has(cell)):
+			continue
+		if shut.any(func(rect: Rect2i) -> bool: return stands and rect.intersects(set_down["cells"])) and WorldArt.has(set_down["family"], set_down["name"] + "_shut"):
+			set_down["name"] += "_shut"
+		out["pieces"].append(set_down)
+		if id != "":
+			(out["corners"][id] as Array).append_array(cells)
+			for cell in cells if stands else ([] as Array[Vector2i]):
+				taken[cell] = true
+		out["shows"] += (WorldArt.about(set_down["family"], set_down["name"]).get("places", []) as Array).size() if set_down["way"] == "hung" else 0
+		if not stands:
+			continue
+		var fixture := ""
+		for cell in cells:
+			if grid.get(cell, "floor") not in ["floor", "wall"]:
+				fixture = grid[cell]
+		for cell in cells:
+			if grid.get(cell, "") != "floor":
+				continue
+			if fixture != "":
+				out["over"][cell] = fixture
+			# A bed's foot stays walkable: the inn wakes its guests there.
+			if fixture != "bed":
+				out["blocked"].append(cell)
+	return out

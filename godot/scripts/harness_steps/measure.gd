@@ -255,16 +255,14 @@ func _reentry() -> void:
 
 ## `rooms` (PIX-318): every room entered in turn as a door enters it, the
 ## room the run began in last (its shot), and counted as drawn: a ROOM line
-## each, with what it's drawn from (MapView.room_drawn: paid or none)
-## and its walls, floor and stairs down; the report's rooms= sums them up:
-## paid walled 9/9 stairs keep,observatory.
+## each, with its shell, its pieces and its stairs down (MapView.room_drawn);
+## the report's rooms= sums them up: furnished 9/9 stairs keep,observatory.
 func _rooms() -> void:
 	var start: String = world.map.id
-	var order: Array = PunyInterior.ROOMS.filter(func(id: String) -> bool: return id != start)
-	if start in PunyInterior.ROOMS:
+	var order: Array = RoomArt.ROOMS.filter(func(id: String) -> bool: return id != start)
+	if start in RoomArt.ROOMS:
 		order.append(start)
-	var arts := {}
-	var walled := 0
+	var furnished := 0
 	var stairs: Array[String] = []
 	for id: String in order:
 		var room: MapData = world.load_map(id)
@@ -273,16 +271,13 @@ func _rooms() -> void:
 		await h.get_tree().process_frame
 		await h.get_tree().process_frame
 		var drawn: Dictionary = world.view.room_drawn()
-		print("ROOM %-14s %-4s walls %3d floor %3d stairs %d" % [id, drawn["art"], drawn["walls"], drawn["floor"], drawn["stairs"]])
-		arts[drawn["art"]] = true
-		if int(drawn["walls"]) > 0 and int(drawn["floor"]) > 0:
-			walled += 1
+		print("ROOM %-14s %-12s pieces %3d stairs %d" % [id, drawn["shell"], drawn["pieces"], drawn["stairs"]])
+		if drawn["shell"] != "none" and int(drawn["pieces"]) > 0:
+			furnished += 1
 		if int(drawn["stairs"]) > 0:
 			stairs.append(id)
 	stairs.sort()
-	var kinds: Array = arts.keys()
-	kinds.sort()
-	report.note("rooms", "%s walled %d/%d stairs %s" % [",".join(kinds), walled, order.size(), ",".join(stairs) if not stairs.is_empty() else "none"])
+	report.note("rooms", "furnished %d/%d stairs %s" % [furnished, order.size(), ",".join(stairs) if not stairs.is_empty() else "none"])
 
 
 ## What drawing each map beside the one the hero stands on takes, its ground

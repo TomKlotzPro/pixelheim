@@ -360,10 +360,10 @@ func light_for(map: MapData) -> Color:
 		return Color(map.light, 1.0) if map.light.a > 0.0 else Lights.UNDERGROUND
 	if ash_night(map):
 		return Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn)
-	if PunyInterior.is_room(map.id):
+	if RoomArt.is_room(map.id):
 		# A room cut into the rock lets no day in (PIX-582: Morvax's forge
 		# was lit flat by a day it has no window for): its candles light it.
-		return Lights.INDOOR_NIGHT if map.id in PunyInterior.WINDOWLESS else Lights.indoor(GameState.world.steps)
+		return Lights.INDOOR_NIGHT if map.id in RoomArt.WINDOWLESS else Lights.indoor(GameState.world.steps)
 	return Lights.outdoor(GameState.world.steps)
 
 
@@ -400,7 +400,7 @@ func _process(delta: float) -> void:
 	# A room blooms with the night outside, a little less (PIX-311): by its
 	# own dim day its sunlit windows would glow into the dark round it.
 	var glowing := dark
-	if world.map != null and PunyInterior.is_room(world.map.id):
+	if world.map != null and RoomArt.is_room(world.map.id):
 		glowing = ROOM_GLOW * Lights.darkness(Lights.outdoor(GameState.world.steps))
 	if bloom.visible:
 		(bloom.material as ShaderMaterial).set_shader_parameter("strength", lerpf(GLOW_DAY, GLOW_NIGHT, glowing))
