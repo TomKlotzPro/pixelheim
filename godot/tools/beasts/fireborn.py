@@ -391,11 +391,12 @@ def link(p, x, y, r, tones, flat=False, broken=False):
 def dragon():
     """Fafnyr, who was under the mountain. He keeps the first letter anybody ever brought him where he can feel it."""
     p, E, H, I = Beast(170, 124), EMBER, R('ivory'), R('stone')[1:]
+    N = ['ead3a0', 'd3b681', 'b4915f', '8e6b4c', '63473f']  # his horns, as the world has them
     D, B = E[1:] + ['26132c'], ['f0cf80', 'd6a251', 'a97244', '774a42', '4d3040']
     # the far wing, and the tail
     wing(p, ((90, 52, 5), (100, 36, 4), (103, 20, 3)), [(136, 27), (138, 42)], (114, 56), D[1:] + ['1f1028'], D, 3.2, .2, hook=(2, -7))
     p.form(tube((130, 86, 14), (147, 96, 9), (155, 88, 5.6), (151, 76, 3)), E, rough=.08, cast=1)
-    p.form(poly((151, 80), (142, 72), (147, 60), (156, 70)), D, cast=1)
+    p.form(poly((151, 80), (142, 72), (147, 60), (156, 70)), N[1:], cast=1)
     # his flank
     b = p.form(fill([(62, 58), (82, 48), (104, 48), (124, 58), (139, 76), (140, 96), (126, 108), (84, 110), (62, 106), (54, 88), (56, 68)]), E, rough=.08, flow=20, grit=(9, 3), cast=2, fall=.5)
     spines(p, [(80, 49), (102, 47), (122, 56), (138, 74)], 9, 7, D, 40)
@@ -403,15 +404,25 @@ def dragon():
     h = p.form(fill([(98, 78), (112, 67), (128, 70), (139, 85), (136, 101), (120, 110), (104, 109), (95, 96)]), E, rough=.08, cast=4, fall=.3)
     scales(p, h, E[3], ((108, 74, 4, 1), (106, 80, 5, 1), (108, 86, 4, 1)))
     p.folds(h, E, (5, 1.8, (100, 84), (98, 96), (106, 107)), (0, 1.8, (101, 80), (111, 71), (122, 71)))
+    for x, y in ((125, 101), (130, 98), (134, 93)):  # what he slept on
+        p.form(oval(x, y, 1.9, 1.8), GOLD, cast=1)
     f = p.form(fill([(112, 101), (100, 101), (88, 105), (84, 111, 1), (114, 111, 1)]), E, cast=2)
     p.folds(f, E, (5, 1.4, (92, 104), (90, 108), (90, 112)), (5, 1.4, (98, 103), (96, 107), (96, 112)))
     for x in (85, 91, 97):
         p.form(poly((x + 2, 107), (x + 4, 111), (x - 3, 112)), H, cast=0)
-    for x, y, l in ((117, 108, False), (123, 110, True), (130, 109, False)):
-        link(p, x, y, 4, I, l, x == 130)
-    k = p.form(fill([(104, 99, 1), (112, 98, 1), (114, 111, 1), (106, 112, 1)]), I, cast=2)
-    p.put({q for q in k if (q[0] - 1, q[1]) not in k}, I[0])
-    p.put(spots(k, .6, 4, 3, 2), '90494a')
+    # the collar he wore, open now, and the end of its chain
+    for x, y, l in ((128, 108, False), (134, 110, True), (141, 109, False)):
+        link(p, x, y, 4, I, l, x == 141)
+    rim = oval(112, 102, 14, 4.8)
+    gap = {(x, y) for y in range(98, 114) for x in range(105 + y % 2, 110)}
+    band = set().union(*(shift(rim, 0, i) for i in range(6))) - rim
+    k = p.form(band - gap, I, cast=2)
+    p.put(spots(k, .74, 4, 3, 2), '90494a')
+    p.put(band & gap, D[-1])
+    p.put(rim, D[-1])
+    p.put(rim - shift(rim, 0, 4), I[-1])
+    p.put(rim - shift(rim, 0, 1), I[1])
+    p.put(rim - shift(rim, 0, -1) - gap, I[0])
     # the letter, under his wing
     at = lambda *q: turn(q, 24, (117, 50))
     m = p.part(poly(*at((-8, -6), (8, -6), (8, 7), (-8, 7))), 'f4e4c0', INK)
@@ -436,7 +447,7 @@ def dragon():
     for x, y in ((14, 109), (19, 110.4), (31, 110), (36, 111)):
         p.form(poly((x + 4, y - 4), (x + 5, y + 1), (x - 2, y + 1.6)), H, cast=1)
     # the head on it
-    p.form(tube((44, 72, 4), (60, 62, 3.6), (70, 46, 2.6), (71, 32, .9)), H[1:], rough=.12, flow=130, cast=2)
+    p.form(tube((44, 72, 4), (60, 62, 3.6), (70, 46, 2.6), (71, 32, .9)), N[1:], rough=.12, flow=130, cast=2)
     j = p.form(fill([(9, 97), (20, 98), (38, 96), (50, 90), (50, 98), (36, 105), (18, 106), (9, 102.6)]), E, cast=2, fall=.3)
     p.form(tufts([(46, 99), (34, 104), (22, 105)], 6, 6, 4, 10, 3), H[1:], cast=1)
     h = p.form(fill([(54, 82), (48, 72), (38, 69), (27, 72), (18, 80), (9, 84), (5, 90), (6, 97), (14, 100), (28, 99), (42, 97), (52, 92)]), E, rough=.07, cast=4)
@@ -453,9 +464,9 @@ def dragon():
     p.form(poly((19, 98.6), (23, 98.4), (21, 103)), H, cast=1)
     for a, b, l in ((50, 82, 13), (52, 88, 12), (49, 94, 10)):
         p.form(poly((a - 2, b - 2.4), (a - 1, b + 3), (a + l, b + 1 - l * .3)), D, cast=1)
-    r = p.form(tube((48, 76, 5), (64, 71, 4.4), (79, 57, 3.4), (84, 42, 2)), H, rough=.12, flow=130, cast=3)
+    r = p.form(tube((48, 76, 5), (64, 71, 4.4), (79, 57, 3.4), (84, 42, 2)), N, rough=.12, flow=130, cast=3)
     for a in ([(54, 71), (57, 77)], [(60, 69), (64, 75)], [(66, 65), (71, 70)], [(72, 60), (77, 64)], [(77, 54), (82, 57)]):
-        p.line(a, H[3], r)
+        p.line(a, N[3], r)
     for w in ([(4, 84), (1, 79), (5, 74), (3, 68)], [(7, 82), (8, 77), (6, 73)]):
         p.fine.update({z: 'b3a097' for z in brush(w, 2, 1.6, .8)})
     return p
