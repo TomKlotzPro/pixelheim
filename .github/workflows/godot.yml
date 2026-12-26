@@ -153,11 +153,9 @@ jobs:
           path: godot/flows/boot/
           retention-days: 7
 
-  # The release flows (PIX-271), headless, in shares side by side as the
-  # windowed ones: one job took 24 to 41 minutes over 1118 of them, and every
-  # release waited on it. Every Nth flow is within 2% of even (the times of
-  # five runs), so nothing keeps the flows' times; what differs is the
-  # runners, up to twice in speed. Add a share by adding its number.
+  # The release flows, headless, every tenth to a share: about five minutes
+  # each, the runners up to twice as fast one as another. To add a share:
+  # its number here, and the count in the step below.
   headless:
     runs-on: ubuntu-latest
     # A stuck run is killed by flows.sh's watchdog; this is the backstop, for
@@ -261,10 +259,8 @@ jobs:
             exit 1
           fi
 
-  # The web build measured (PIX-361): its own export, beside the
-  # other jobs, in headless Chrome (tools/web_perf.py): what a frame costs
-  # the browser, the overworld at night and over a line. The numbers are in
-  # the log and a small JSON; they fail nothing yet (new, and relative).
+  # What a window is for: the flows that only look, in five shares, and the
+  # look book in two halves.
   windowed:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -274,21 +270,12 @@ jobs:
         share: [1, 2, 3, 4, 5, look-1, look-2]
     env:
       SCREEN: "-screen 0 2560x1440x24"
-      # Software rendering on a slow runner: the watchdog, a backstop for a
-      # run that never quits, waits longer than on a machine with a GPU. A
-      # backstop, not a speed check (PIX-445): dawn, the burning town drawn
-      # beside three other software renderers, took 70 to 146 s in 83 runs
-      # to 2026-11-09 (49-61 s with two beside it), and 150 would soon have
-      # failed it on a slow runner for nothing. A run that never quits fails
-      # headless in a headless share's 60 s anyway.
+      # A backstop for a run that never quits, not a speed check: software
+      # rendering takes up to 146 s over the burning town (PIX-445).
       FLOWS_WATCHDOG: "300"
       SHARE: ${{ matrix.share }}
-      # Mesa's JIT kept off AVX-512 (PIX-452): on Ubuntu 26.04 (Mesa 26.0.8,
-      # LLVM 21.1.8), its AVX-512 code for the ground's shader on the Intel
-      # hosts (Xeon 8370C, 8573C, 6973P-C) found 0.5's bits in the register
-      # meant to hold the road map's -1 texel offset, read 1 GB past the map
-      # and segfaulted on every overworld shot; never on AMD. AVX2 code, as
-      # the EPYC 7763 hosts draw.
+      # Mesa's JIT kept off AVX-512: its code for the ground's shader
+      # segfaults on the Intel hosts (PIX-452, Mesa 26.0.8, LLVM 21.1.8).
       GALLIUM_OVERRIDE_CPU_CAPS: avx
     steps:
       - uses: actions/checkout@v4
@@ -341,25 +328,12 @@ jobs:
       - name: Import assets
         run: godot --headless --path godot --import
 
-      # What a window is for: the flows that only look (flows.py look-only),
-      # each leaving its picture, and the motion flows, which measure pixels.
-      # The others ran here too until 2026-12-24, seven shares of about 20
-      # minutes, after running headless beside them; in the 152 runs since
-      # 12-02 they failed in a window alone ten times, never for a fault of
-      # the game's (a slow runner out of time, or the flow's own words).
-      # Every flow is still drawn each night on main (flakes.yml).
-      # Stepped as every flow is (PIX-276: flows.sh gives Godot --fixed-fps),
-      # a few frames a second of software rendering live the same seconds as
-      # the headless shares' runs, so every report must show what its flow
-      # expects here too: a flow that differs in a window fails the job, the
-      # motion flow's steps back too.
-      #
-      # Into the log as it goes, not after (PIX-445), and stopped short of
-      # the job's limit: #504's share 3 ran out the job's 25 minutes (its
-      # fellows took 7-14) and was cancelled with its output still in a file,
-      # so no one could say where it stalled. Stopped here, the step fails,
-      # flows.sh's "still running" lines name what was running, and the
-      # upload below keeps every run's output.
+      # The flows that only look (flows.py look-only), each leaving its
+      # picture, and the motion flows, which measure pixels; the others run
+      # in a window each night on main (flakes.yml). Stepped by --fixed-fps,
+      # they live the same seconds as headless and must report the same.
+      # Stopped short of the job's own limit, so that the log says what was
+      # running and the upload below keeps every run's output (PIX-445).
       - name: Release flows, windowed
         if: ${{ !startsWith(matrix.share, 'look') }}
         timeout-minutes: 30
