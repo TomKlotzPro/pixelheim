@@ -1750,9 +1750,9 @@ fit-bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e ov
 # name and a key each, on the canvas above the dock; a pad's Back opens it on its first line and the D-pad steers
 # it, up from the first round to the last line shown, past the skills' lines
 # a pad has nothing on yet.
-dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
-dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
-dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,\[codex\],journal fits | screen
+dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
+dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
+dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,codex,\[journal\],menu fits | screen
 # The quiet HUD: in calm play the skills and the potions beside the Menu fade
 # away (HudDock.rests); a fight or a wound keeps them up, and so does Options'
 # HUD always shown, turned on from its row, which keeps the Next line through

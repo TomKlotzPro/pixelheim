@@ -691,7 +691,8 @@
     "stats": "survival-rpg-icons/Armour/Metal-Helm-01.png",
     "skills": "puny-skills/Icons/Transparent Background/Buffs&Debuffs/Buff-Icon-006.png",
     "codex": "medieval@2778",
-    "journal": "medieval@2780"
+    "journal": "medieval@2780",
+    "menu": "drawn@lantern"
   },
   "stats": {
     "maxHp": "puny-skills/Icons/Transparent Background/Psychic/Psychic-Icon-002.png",

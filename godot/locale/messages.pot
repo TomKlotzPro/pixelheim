@@ -23281,6 +23281,10 @@ msgid "No potions left."
 msgstr ""
 
 #: scripts/hud_dock.gd
+msgid "Pause"
+msgstr ""
+
+#: scripts/hud_dock.gd
 msgid "XP %d/%d"
 msgstr ""
 

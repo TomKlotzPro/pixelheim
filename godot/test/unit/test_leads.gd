@@ -80,8 +80,8 @@ func test_the_recruits_ask_what_their_quests_ask() -> void:
 
 
 func test_the_fountains_age_says_it_wants_the_scale() -> void:
-	for age: Dictionary in Town._data()["tiers"]:
-		for project: Dictionary in age.get("projects", []):
+	for age: Dictionary in Town.ages():
+		for project: Dictionary in age["projects"]:
 			if project["cost"].get("items", {}).has("dragon_scale"):
 				var line: String = age["requires"][0]["line"]
 				assert_string_contains(line, "scale", "age %d tells of the scale" % age["tier"])

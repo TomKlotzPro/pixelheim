@@ -63,6 +63,8 @@ const SEEN_THROUGH := 0.35
 const SCREENS := [
 	["inventory", "Pack"], ["map", "Map"], ["stats", "Stats"],
 	["skills", "Skills"], ["codex", "Codex"], ["journal", "Journal"],
+	# Options and the saves, for a finger: it had no way to them.
+	["menu", "Pause"],
 ]
 ## What the menu's icons stand in (32, Shade's 16 at 2x).
 const ICON := 32
@@ -893,7 +895,7 @@ func refresh() -> void:
 ## this menu: their lines carry no cap (PIX-388: they read I, C, K...).
 func _screen_key(screen: String, keys: Dictionary) -> String:
 	if not Controls.pad:
-		return Controls.key_label(Controls.key_for(screen, keys))
+		return Controls.key_label(KEY_ESCAPE if screen == "menu" else Controls.key_for(screen, keys))
 	var button := String(Controls.PAD_NAMES.get(screen, ""))
 	return "" if button == Controls.PAD_NAMES["dock_menu"] else button
 

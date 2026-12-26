@@ -498,6 +498,8 @@ func open_screen(screen: String) -> void:
 			var chart := preload("res://scripts/map_screen.gd").new()
 			chart.world = self
 			add_child(chart)
+		"menu":
+			open_pause()
 		_:
 			add_child(load("res://scripts/%s_screen.gd" % screen).new())
 
