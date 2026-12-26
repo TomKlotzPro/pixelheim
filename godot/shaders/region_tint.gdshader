@@ -451,7 +451,7 @@ void fragment() {
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
 	}
-	if (canopy && toned && tinted(tint.rgb, SNOW_TINT)) {
+	if (canopy && kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT)) {
 		base.rgb = CANOPY_SNOW;
 	}
 	vec3 own = base.rgb;

@@ -47,7 +47,9 @@ func test_every_species_has_a_sheet() -> void:
 
 func test_pick_falls_back_to_what_the_sheet_draws() -> void:
 	var slime := PunyArt.frames(PunyArt.monster("slime"))
-	assert_eq(PunyArt.pick(slime, "attack", "left"), "walk", "a strip has one walk for every way")
+	assert_eq(PunyArt.pick(slime, "attack", "left"), "attack_left", "a beast strikes to either side")
+	var child := PunyArt.frames(PunyArt.villager("child"))
+	assert_eq(PunyArt.pick(child, "attack", "left"), "walk_left", "a villager fights nobody: their walk, that way")
 	var hero := PunyArt.frames(PunyArt.plain("warrior"))
 	assert_eq(PunyArt.pick(hero, "sword", "up"), "sword_up")
 	assert_eq(PunyArt.pick(hero, "attack", "up"), "walk_up", "heroes swing their weapon instead")
@@ -81,14 +83,6 @@ func _all_white(texture: Texture2D) -> bool:
 			if pixel.r < 0.85 or pixel.g < 0.85 or pixel.b < 0.85:
 				return false
 	return opaque > 0
-
-
-## The columns a walk steps through, by its frames' place on the sheet.
-func _columns(frames: SpriteFrames, anim: String, size: int) -> Array:
-	var out := []
-	for i in frames.get_frame_count(anim):
-		out.append(int((frames.get_frame_texture(anim, i) as AtlasTexture).region.position.x) / size)
-	return out
 
 
 ## A step on each foot, whoever walks: the walk's two halves differ.
@@ -139,31 +133,61 @@ func test_beasts_face_the_way_they_walk() -> void:
 	assert_lt(_white_side(frames.get_frame_texture("attack_left", 0).get_image()), 0.0, "fangs to the left")
 
 
-## PIX-606: Shade's wolf from straight behind is a plain grey hide, and Old
-## Greymaw at twice the size a featureless slab: every wolf walking, standing
-## or biting north is drawn from its three-quarter back row, legs and tail
-## in sight.
-func test_a_wolf_from_behind_shows_its_legs_and_tail() -> void:
+## PIX-606: Old Greymaw at twice the size was a featureless slab from behind:
+## every wolf going north is drawn from its own row, the one going away, its
+## legs apart under it.
+func test_a_wolf_from_behind_shows_its_legs() -> void:
 	for id in ["wolf", "frost_wolf"]:
-		var frames := PunyArt.frames(PunyArt.monster(id))
+		var spec := PunyArt.monster(id)
+		var frames := PunyArt.frames(spec)
 		for anim in ["idle_up", "walk_up", "attack_up", "hurt_up"]:
-			assert_eq((frames.get_frame_texture(anim, 0) as AtlasTexture).region.position.y, 3.0 * 32.0, "%s %s: the three-quarter back row" % [id, anim])
+			var frame := frames.get_frame_texture(anim, 0) as AtlasTexture
+			assert_eq(frame.region.position.y, float(FigureArt.cell(spec).y), "%s %s: the row going away" % [id, anim])
+		for anim in ["idle_up", "walk_up"]:
+			assert_gt(_runs(frames.get_frame_texture(anim, 0).get_image(), _foot(spec).y - 5), 1, "%s %s: legs, not a slab" % [id, anim])
 
 
-## PIX-243: Mini World draws a side row's swing on the side it faces, and its
-## walk the same way round: walking right is drawn like swinging right.
-func test_mini_world_fighters_face_the_way_they_walk() -> void:
+## Where a figure of ours stands in its cell.
+func _foot(spec: Dictionary) -> Vector2i:
+	var foot: Array = FigureArt.about(spec["sheet"])["foot"]
+	return Vector2i(int(foot[0]), int(foot[1]))
+
+
+## How many separate stretches of ink row `y` holds.
+func _runs(image: Image, y: int) -> int:
+	var count := 0
+	var inked := false
+	for x in image.get_width():
+		var ink := image.get_pixel(x, y).a > 0.0
+		count += int(ink and not inked)
+		inked = ink
+	return count
+
+
+## How far a figure reaches right of where it stands, and left of it.
+func _reach(image: Image, foot: Vector2i) -> Vector2i:
+	var used := image.get_used_rect()
+	return Vector2i(used.end.x - foot.x, foot.x - used.position.x)
+
+
+## PIX-243: walking right, a fighter faces the side they strike to: both are
+## drawn in one row, the blow reaching out ahead of them, further than they
+## held it back; and their left is their right in a mirror.
+func test_fighters_face_the_way_they_walk() -> void:
 	for id in ["pirate", "goblin_digger", "imp", "iron_demon", "wendigo"]:
-		var frames := PunyArt.frames(PunyArt.monster(id))
-		# The whole swing in that row, the blade's arc on the side it faces.
-		var first := frames.get_frame_texture("attack_right", 0) as AtlasTexture
-		var sheet := first.atlas.get_image()
-		var swing := 0.0
-		for column in sheet.get_width() / 16:
-			swing += _white_side(sheet.get_region(Rect2i(column * 16, int(first.region.position.y), 16, 16)))
-		assert_gt(swing, 0.0, "%s swings right to the right" % id)
-		var right := frames.get_frame_texture("windup_right", 0).get_image()
-		assert_lt(_unlike(frames.get_frame_texture("walk_right", 0).get_image(), right), _unlike(frames.get_frame_texture("walk_left", 0).get_image(), right), "%s walks right facing right" % id)
+		var spec := PunyArt.monster(id)
+		var frames := PunyArt.frames(spec)
+		var foot := _foot(spec)
+		var walk := frames.get_frame_texture("walk_right", 0) as AtlasTexture
+		var blow := frames.get_frame_texture("attack_right", 0) as AtlasTexture
+		assert_eq(walk.region.position.y, blow.region.position.y, "%s walks right in the row that strikes right" % id)
+		var struck := _reach(blow.get_image(), foot)
+		assert_gt(struck.x, _reach(frames.get_frame_texture("windup_right", 0).get_image(), foot).x, "%s strikes out to the right" % id)
+		assert_gt(struck.x, struck.y, "%s: ahead, not behind" % id)
+		for anim in ["walk", "attack"]:
+			var mirrored := frames.get_frame_texture(anim + "_right", 0).get_image()
+			mirrored.flip_x()
+			assert_eq(frames.get_frame_texture(anim + "_left", 0).get_image().get_data(), mirrored.get_data(), "%s's %s to the left" % [id, anim])
 
 
 ## The pixels `frame` puts on screen, its clear margins included.
@@ -197,25 +221,29 @@ func test_no_foe_vanishes_in_any_frame() -> void:
 				assert_gt(_opaque(shown.get_region(cell)), _opaque(rest) / 2, "%s: standing where it stood" % who)
 
 
-## The big ones' claws and every blade's arc are on screen as the blow lands
-## (the attack's first frame), drawn back until then; and however many frames
-## a sheet draws, the blow takes the time it took.
+## The big ones' claws and every blade's arc are out as the blow lands (the
+## attack's first frame), held back until then: never short of the furthest
+## the blow reaches by more than a hand; and however many frames a sheet
+## draws, the blow takes the time it took.
 func test_the_swipe_shows_as_the_blow_lands() -> void:
 	var swing := ["troll", "yeti", "ghost", "wendigo", "shade", "imp", "iron_demon", "golem", "frost_mammoth",
 		"skeleton", "boneknight", "turncoat", "hollow_guard", "cutthroat", "pirate", "pirate_captain", "goblin_digger"]
 	for id: String in PunyArt.MONSTERS:
-		var frames := PunyArt.frames(PunyArt.monster(id))
+		var spec := PunyArt.monster(id)
+		var frames := PunyArt.frames(spec)
 		for dir: String in DIRS:
 			if not frames.has_animation("windup_" + dir):
 				assert_does_not_have(swing, id, "%s draws its blow back" % id)
 				continue
 			var blow := "attack_" + dir
-			assert_almost_eq(frames.get_frame_count(blow) / frames.get_animation_speed(blow), 0.3, 0.001, "%s %s: as long as ever" % [id, blow])
-			if id in swing:
-				var arc := _whites(frames.get_frame_texture(blow, 0).get_image())
-				assert_gt(arc, _whites(frames.get_frame_texture("windup_" + dir, 0).get_image()) + 5, "%s %s: its arc as it lands" % [id, dir])
-				for i in range(1, frames.get_frame_count(blow)):
-					assert_gte(arc, _whites(frames.get_frame_texture(blow, i).get_image()) - 16, "%s %s: the arc first" % [id, dir])
+			var long := range(frames.get_frame_count(blow)).reduce(func(sum: float, i: int) -> float: return sum + frames.get_frame_duration(blow, i), 0.0) as float
+			assert_almost_eq(long / frames.get_animation_speed(blow), 0.3, 0.001, "%s %s: as long as ever" % [id, blow])
+		if id in swing:
+			var foot := _foot(spec)
+			var lands := _reach(frames.get_frame_texture("attack_right", 0).get_image(), foot).x
+			assert_gt(lands, _reach(frames.get_frame_texture("windup_right", 0).get_image(), foot).x, "%s: out as it lands" % id)
+			for i in range(1, frames.get_frame_count("attack_right")):
+				assert_gte(lands, _reach(frames.get_frame_texture("attack_right", i).get_image(), foot).x - 5, "%s: the reach first" % id)
 
 
 func _opaque(image: Image) -> int:
@@ -223,15 +251,6 @@ func _opaque(image: Image) -> int:
 	for y in image.get_height():
 		for x in image.get_width():
 			count += int(image.get_pixel(x, y).a > 0.0)
-	return count
-
-
-func _whites(image: Image) -> int:
-	var count := 0
-	for y in image.get_height():
-		for x in image.get_width():
-			var pixel := image.get_pixel(x, y)
-			count += int(pixel.a > 0.5 and pixel.r > 0.86 and pixel.g > 0.86 and pixel.b > 0.86)
 	return count
 
 
@@ -245,21 +264,16 @@ func _unlike(one: Image, other: Image) -> int:
 	return count
 
 
-## PIX-243: sheets laid out apart from their family (PunyArt.LAYOUTS).
-func test_odd_sheets_walk_their_own_way() -> void:
-	# The troll's sheet draws one side: walking left is its right, mirrored.
-	var troll := PunyArt.frames(PunyArt.monster("troll"))
-	for i in troll.get_frame_count("walk_right"):
-		var mirrored := troll.get_frame_texture("walk_right", i).get_image()
-		mirrored.flip_x()
-		assert_eq(troll.get_frame_texture("walk_left", i).get_image().get_data(), mirrored.get_data(), "troll frame %d" % i)
-	assert_eq(_columns(troll, "walk_right", 16), [0, 1, 2, 3], "not its swing")
-	# The mammoth's first two rows are its sides, mirror images of each other.
-	var mammoth := PunyArt.frames(PunyArt.monster("golem"))
-	var side := mammoth.get_frame_texture("walk_right", 0).get_image()
-	side.flip_x()
-	assert_lt(_unlike(mammoth.get_frame_texture("walk_left", 0).get_image(), side), 40, "side on both ways")
-	assert_gt(_unlike(mammoth.get_frame_texture("walk_down", 0).get_image(), side), 60, "and its front walking down")
+## PIX-243: nobody walks backwards. Their left is their right in a mirror,
+## frame for frame, and going away is never drawn as coming towards us.
+func test_everyone_walks_their_own_way() -> void:
+	for id: String in PunyArt.MONSTERS:
+		var frames := PunyArt.frames(PunyArt.monster(id))
+		for i in frames.get_frame_count("walk_right"):
+			var mirrored := frames.get_frame_texture("walk_right", i).get_image()
+			mirrored.flip_x()
+			assert_eq(frames.get_frame_texture("walk_left", i).get_image().get_data(), mirrored.get_data(), "%s frame %d" % [id, i])
+		assert_gt(_unlike(frames.get_frame_texture("walk_up", 0).get_image(), frames.get_frame_texture("walk_down", 0).get_image()), 20, "%s: its back" % id)
 
 
 ## PIX-393: the retouch on two 4 px frames side by side, a light, a mid and
@@ -287,22 +301,20 @@ func test_restyle_outlines_clear_pixels_and_merges_tones() -> void:
 	assert_eq(out.get_pixel(4, 1).a, 0.0, "never spilling into the next frame")
 
 
-## The town's dog and cat beside the farm animals (PIX-393): drawn at the
-## herd's size, outlined, flatter than Shade drew them, each figure clear of
-## its frame's edges so the outline fits in 32 px.
+## The town's dog and cat beside the farm animals (PIX-393): of one hand, so
+## a pixel of theirs is a pixel of the cow's, they stand on one ground line,
+## and each picture is clear of its cell's edges: the rim's light has room.
 func test_the_dog_and_cat_match_the_farm_animals() -> void:
+	var cow := {"sheet": "beasts/cow", "family": "ours"}
 	for id: String in ["dog", "cat"]:
 		var art := PunyArt.villager(id)
-		assert_eq(float(art["scale"]), Herd.SCALE, "%s: an art pixel two screen pixels, as the herd's" % id)
-		var drawn: Image = load(PunyArt.path(art["sheet"])).get_image()
-		for y in range(0, drawn.get_height(), 32):
-			for x in range(0, drawn.get_width(), 32):
-				var used := drawn.get_region(Rect2i(x, y, 32, 32)).get_used_rect()
-				assert_true(not used.has_area() or Rect2i(0, 0, 32, 32).encloses(used.grow(1)), "%s's frame at (%d, %d): room for its outline" % [id, x, y])
-		var frame := PunyArt.frames(art).get_frame_texture("walk_right", 0) as AtlasTexture
-		assert_eq(frame.region.size, Vector2(32, 32), "%s: its frames' size" % id)
-		assert_lt(_tones(frame.atlas.get_image()), _tones(drawn), "%s: fewer tones" % id)
-		assert_gt(_count(frame.get_image(), PunyArt.OUTLINE), 20, "%s: outlined" % id)
+		assert_eq(float(art.get("scale", 1.0)), Herd.SCALE, "%s: at the herd's size" % id)
+		assert_eq([FigureArt.cell(art), _foot(art)], [FigureArt.cell(cow), _foot(cow)], "%s: in the cow's cell, on its line" % id)
+		var frames := PunyArt.frames(art)
+		for anim: String in frames.get_animation_names():
+			for i in frames.get_frame_count(anim):
+				var image := frames.get_frame_texture(anim, i).get_image()
+				assert_true(Rect2i(Vector2i.ZERO, image.get_size()).encloses(image.get_used_rect().grow(1)), "%s %s frame %d: room round it" % [id, anim, i])
 
 
 ## How many opaque colours `image` draws, its outline aside.
@@ -314,11 +326,3 @@ func _tones(image: Image) -> int:
 			if colour.a > 0.0 and colour != PunyArt.OUTLINE:
 				seen[colour] = true
 	return seen.size()
-
-
-func _count(image: Image, colour: Color) -> int:
-	var count := 0
-	for y in image.get_height():
-		for x in image.get_width():
-			count += int(image.get_pixel(x, y) == colour)
-	return count

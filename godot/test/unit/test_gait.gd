@@ -3,9 +3,9 @@ extends GutTest
 ## clock; the motion check's still frame holds; a walk carries on through a
 ## turn and shows its side turning right round; a diagonal holds the facing;
 ## a stop holds the last step a breath; and Reduce motion walks level. And
-## where the sheet draws eight ways (PIX-293), a diagonal walks facing it, a
-## quarter turn passes the way between, and a stick near a line between two
-## ways doesn't flicker.
+## where a sheet draws eight ways (PIX-293; a hand-made one here: ours draw
+## four), a diagonal walks facing it, a quarter turn passes the way between,
+## and a stick near a line between two ways doesn't flicker.
 
 const TICK := 1.0 / 60.0
 
@@ -27,10 +27,22 @@ func _hero() -> AnimatedSprite2D:
 	return sprite
 
 
-## The orc's sheet still draws the ways between the four and a walk that rises.
-func _orc() -> AnimatedSprite2D:
+## A walker made here: it draws the ways between the four too, and rises a
+## pixel as its feet pass (its first and third frames).
+func _eight() -> AnimatedSprite2D:
+	var sheet := Image.create(32, 16, false, Image.FORMAT_RGBA8)
+	sheet.fill_rect(Rect2i(4, 3, 8, 12), Color.WHITE)
+	sheet.fill_rect(Rect2i(20, 4, 8, 12), Color.WHITE)
+	var atlas := ImageTexture.create_from_image(sheet)
 	var sprite: AnimatedSprite2D = autofree(AnimatedSprite2D.new())
-	sprite.sprite_frames = PunyArt.frames(PunyArt.monster("orc"))
+	sprite.sprite_frames = SpriteFrames.new()
+	for way: String in Gait.EIGHT:
+		sprite.sprite_frames.add_animation("walk_" + way)
+		for i in 4:
+			var frame := AtlasTexture.new()
+			frame.atlas = atlas
+			frame.region = Rect2(16 * (i % 2), 0, 16, 16)
+			sprite.sprite_frames.add_frame("walk_" + way, frame)
 	return sprite
 
 
@@ -73,10 +85,10 @@ func test_a_bigger_walker_strides_further() -> void:
 	var troll := PunyArt.monster("troll")
 	var sprite: AnimatedSprite2D = autofree(AnimatedSprite2D.new())
 	sprite.sprite_frames = PunyArt.frames(troll)
-	assert_eq(Gait.new(sprite, troll, 1.25).stride, 5.0, "a 16 px sheet's 4 px stride at 1.25")
+	assert_eq(Gait.new(sprite, troll, 1.25).stride, 12.5, "an 80 px cell's 10 px stride at 1.25")
 	var wyvern := PunyArt.monster("wyvern")
 	sprite.sprite_frames = PunyArt.frames(wyvern)
-	assert_eq(Gait.new(sprite, wyvern).stride, 8.0, "a dragon's 32 px cells stride twice as far")
+	assert_eq(Gait.new(sprite, wyvern).stride, 2.0 * Gait.new(_hero(), PunyArt.plain("warrior")).stride, "a wyvern's 96 px cell strides twice as far as the hero's 48")
 
 
 func test_the_walk_carries_on_through_a_turn() -> void:
@@ -99,9 +111,10 @@ func test_the_walk_carries_on_through_a_turn() -> void:
 ## through one: down, down and right a moment, right - one smooth step, the
 ## stride carrying on through all three.
 func test_a_quarter_turn_passes_the_way_between() -> void:
-	var sprite := _orc()
-	var gait := Gait.new(sprite, PunyArt.monster("orc"))
-	assert_true(gait.eight_ways(), "his sheet draws eight ways")
+	var sprite := _eight()
+	var gait := Gait.new(sprite, PunyArt.plain("warrior"))
+	assert_true(gait.eight_ways(), "this sheet draws eight ways")
+	assert_false(Gait.new(_hero(), PunyArt.plain("warrior")).eight_ways(), "the hero's four")
 	gait.walk("down", 0.0, 0.0)
 	gait.walk("down", 9.0, 0.1)
 	var phase := gait.phase
@@ -116,8 +129,8 @@ func test_a_quarter_turn_passes_the_way_between() -> void:
 
 
 func test_a_diagonal_is_walked_facing_it() -> void:
-	var sprite := _orc()
-	var gait := Gait.new(sprite, PunyArt.monster("orc"))
+	var sprite := _eight()
+	var gait := Gait.new(sprite, PunyArt.plain("warrior"))
 	gait.walk("up", 0.0, 0.0)
 	# Up, then left held too: an eighth of a turn, at once.
 	gait.walk(gait.drawn_way(Vector2(-1, -1), "up"), 1.5, TICK)
@@ -162,8 +175,8 @@ func test_what_a_turn_passes_through() -> void:
 
 
 func test_a_hand_turn_and_a_stop_settle_the_way() -> void:
-	var sprite := _orc()
-	var gait := Gait.new(sprite, PunyArt.monster("orc"))
+	var sprite := _eight()
+	var gait := Gait.new(sprite, PunyArt.plain("warrior"))
 	gait.walk("down", 0.0, 0.0)
 	gait.walk("right", 1.5, TICK)
 	assert_eq(gait.shown, "down_right", "mid-turn")
@@ -211,13 +224,27 @@ func test_a_stop_holds_the_last_step_a_breath() -> void:
 
 
 func test_a_walk_rises_as_the_feet_pass() -> void:
-	# The orc's four-beat walk: rise, step, rise, the other step, a pixel's bob.
-	assert_eq(PunyArt.rises(_orc().sprite_frames, "walk_right"), PackedInt32Array([1, 0, 1, 0]))
+	# A four-beat walk: rise, step, rise, the other step, a pixel's bob.
+	assert_eq(PunyArt.rises(_eight().sprite_frames, "walk_right"), PackedInt32Array([1, 0, 1, 0]))
+
+
+## Our people keep a foot on the ground line in every step, whoever walks and
+## whichever way, so there is nothing to level with Reduce motion on.
+func test_our_people_walk_on_their_ground_line() -> void:
+	var specs: Array = [PunyArt.plain("warrior")] + FigureArt.table("folk/folk.json").keys().map(PunyArt.villager)
+	for spec: Dictionary in specs:
+		var frames := PunyArt.frames(spec)
+		for way: String in PunyArt.DIRS:
+			var walk := "walk_" + way
+			for i in frames.get_frame_count(walk):
+				var bottom := frames.get_frame_texture(walk, i).get_image().get_used_rect().end.y
+				assert_eq(bottom, int(FigureArt.about(spec["sheet"])["foot"][1]), "%s %s frame %d" % [spec["sheet"], walk, i])
 
 
 func test_reduce_motion_walks_level() -> void:
-	var sprite := _orc()
-	var gait := Gait.new(sprite, PunyArt.monster("orc"))
+	var sprite := _eight()
+	var gait := Gait.new(sprite, PunyArt.plain("warrior"))
+	gait.level = true
 	gait.walk("right", 0.0, 0.0)
 	assert_eq(sprite.offset.y, 0.0, "the rise shows")
 	GameState.settings.reduce_motion = true

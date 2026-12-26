@@ -78,8 +78,10 @@ func test_a_head_is_the_figures_top_rows() -> void:
 	assert_eq(Ink.head(farmer, "idle_down", Vector2(0, -3), Vector2.ONE * 0.75), Rect2(-3.75, -7.5, 7.5, 5.25), "where the sprite draws it")
 	# A pirate's head isn't over his frame's middle, and it moves as he turns.
 	var pirate := PunyArt.frames(PunyArt.monster("pirate"))
-	assert_eq(Ink.head(pirate, "idle_down").get_center().x, -1.0)
-	assert_eq(Ink.head(pirate, "idle_right").get_center().x, -2.0)
+	assert_eq(Ink.head(pirate, "idle_down").get_center().x, 1.0)
+	assert_eq(Ink.head(pirate, "idle_right").get_center().x, -2.5)
+	for anim: String in ["idle_down", "idle_right"]:
+		assert_eq(Ink.head(pirate, anim).get_center().x, _head_middle(pirate, anim, Vector2.ZERO, 1.0), "%s: as its pixels say" % anim)
 	assert_eq(Ink.rest_pose(pirate, "walk_right"), "idle_right", "a step is measured at rest")
 	assert_eq(Ink.crown(farmer, ["idle_down", "walk_down"]), -7.0, "the walk's rise reaches a pixel higher than the idle")
 
