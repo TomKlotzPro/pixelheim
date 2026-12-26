@@ -20845,8 +20845,8 @@ msgid "Black iron with our five marks on it. We dug the seal's iron at Blackiron
 msgstr "Du fer noir, frappé de nos cinq marques. Le fer du sceau, nous l'avons extrait nous-mêmes à Fernoir."
 
 #: assets/data/story.json
-msgid "By noon the wood is back against the wall, and there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling."
-msgstr "À midi, le bois est de retour contre le mur, et il n'y a pas un coin dedans. Maren n'a pas dit merci. Elle a demandé du petit bois."
+msgid "By noon there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling."
+msgstr "À midi, il n'y a pas un coin dedans. Maren n'a pas dit merci. Elle a demandé du petit bois."
 
 #: assets/data/story.json
 msgid "By the throne stands one small brass lamp, a house stamped on its shade. It goes in the satchel."
@@ -20875,6 +20875,10 @@ msgstr "Tout le monde recule d'un pas. Sauf Maren."
 #: assets/data/story.json
 msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
 msgstr "Fafnyr est allongé au soleil sur le sommet, libre, et entrouvre un œil en vous voyant."
+
+#: assets/data/story.json
+msgid "Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
+msgstr "Fafnyr s'affaisse sur la place, à bout de forces, et le collier le tire : vers le nord, toujours vers le nord."
 
 #: assets/data/story.json
 msgid "Fafnyr, overhead"
@@ -20927,6 +20931,10 @@ msgstr "Il y a cinquante ans, cinq villageois sont montés pour que ça dure. Un
 #: assets/data/story.json
 msgid "Fifty years of tally marks, a stroke for every lamp lit in the valley. The newest row says forty."
 msgstr "Cinquante ans de bâtons, un trait pour chaque lampe allumée dans la vallée. La dernière rangée dit quarante."
+
+#: assets/data/story.json
+msgid "Five keepsakes, five lanterns: Tam's ladle, Liane's lantern, Oskar's shield, Maren's promise, the last ingot."
+msgstr "Cinq souvenirs, cinq lanternes : la louche de Tam, la lanterne de Liane, le bouclier d'Oskar, la promesse de Maren, le dernier lingot."
 
 #: assets/data/story.json
 msgid "Forty-two lamps"
@@ -21117,10 +21125,6 @@ msgid "The mountain is quiet, the tavern isn't, and the cheese has never tasted 
 msgstr "La montagne est calme, la taverne beaucoup moins, et le fromage n'a jamais été aussi bon."
 
 #: assets/data/story.json
-msgid "The sky turns grey behind the mountain. Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
-msgstr "Le ciel grisaille derrière la montagne. Fafnyr s'affaisse sur la place, à bout de forces, et le collier le tire : vers le nord, toujours vers le nord."
-
-#: assets/data/story.json
 msgid "The tally marks"
 msgstr "Les bâtons"
 
@@ -21167,10 +21171,6 @@ msgstr "Vous rêvez de la montagne dans le noir, et tout là-haut d'une seule la
 #: assets/data/story.json
 msgid "You dream you are very large, very old, and lying on something with too many corners."
 msgstr "Vous rêvez que vous êtes une bête immense, très vieille, couchée sur quelque chose qui a beaucoup trop de coins."
-
-#: assets/data/story.json
-msgid "You set the five keepsakes in the five lanterns: Tam's ladle, the last ingot, Oskar's shield, Liane's lantern and Maren's promise."
-msgstr "Vous posez les cinq souvenirs dans les cinq lanternes : la louche de Tam, le dernier lingot, le bouclier d'Oskar, la lanterne de Liane et la promesse de Maren."
 
 #: assets/data/story.json
 msgid "You wake to Hilda's hammer across the square, and a canary telling it off."

@@ -1,0 +1,4 @@
+{
+  "collar_open": {"at": [0, 0, 45, 22], "frames": 1, "foot": [17, 21]},
+  "scale_warm": {"at": [45, 0, 14, 17], "frames": 1, "foot": [7, 16]}
+}
