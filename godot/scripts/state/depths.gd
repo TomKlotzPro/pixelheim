@@ -319,7 +319,7 @@ static func _goes_down(entry: Dictionary) -> bool:
 
 
 ## A floor of a dungeon as it stands every visit (MapData.load_by_id): its
-## stone's tint and its own dark, its stair up landing beside the stair
+## own dark, its stair up landing beside the stair
 ## down of the floor above and its stair down beside the stair up of the
 ## one below, the shortcut's door shut (open_shortcut opens it), and its
 ## set piece's words. Any other map comes back as it was.

@@ -12645,6 +12645,10 @@ msgid "A door of black iron in the rock under the summit, warm to the touch. Som
 msgstr "Une porte de fer noir dans la roche, sous le sommet, tiède au toucher. Quelque part derrière, quelque chose de très grand ronchonne à propos des coins."
 
 #: assets/data/depths.json
+msgid "AH+++.Rr"
+msgstr ""
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr "Tout le monde est là. La grille se lève, avec cinquante ans de retard."
 
@@ -12863,6 +12867,10 @@ msgstr "Là où le Gardien du Filon est tombé, un vieil escalier de mineurs app
 #: assets/data/depths.json
 msgid "Where the Tidecaller fell, a stair shows in the rock, salt wind blowing down it: straight up to the beach."
 msgstr "Là où l'Appelle-Marée est tombé, un escalier apparaît dans la roche, le vent salé s'y engouffre : tout droit jusqu'à la plage."
+
+#: assets/data/depths.json
+msgid "o.+++Rrp"
+msgstr ""
 
 #: assets/data/economy.json
 msgid "+10% gold from kills"

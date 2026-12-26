@@ -210,7 +210,7 @@ func test_the_carved_stones() -> void:
 ## The relief's taps keep to a tile at RELIEF_PITCH 18 on a tile layer's
 ## sheet: a TileSet pads each 16 px tile with a copy of its edge.
 func test_the_tile_sheets_are_padded_as_the_relief_reads_them() -> void:
-	var sets: Array[TileSet] = [PunyTerrain.tileset(), GroundDetail.tileset(), PunyDungeon.sheet().tileset, RuinArt.tileset(), DungeonArt.tileset()]
+	var sets: Array[TileSet] = [PunyTerrain.tileset(), GroundDetail.tileset(), PunyDungeon.sheet().tileset, RuinArt.tileset()]
 	sets.append(PunyTown.tileset())
 	for tileset: TileSet in sets:
 		for i: int in tileset.get_source_count():

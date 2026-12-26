@@ -540,9 +540,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/dialogue_box.gd` — A conversation: the speaker's face (Faces) in the window's left and a gold name tab on its edge, one line at a time in the body type, and the keys that move it on (ADVANCE_DIALOGUE).
 - `scripts/discovery.gd` — Fog-of-war bookkeeping, ported from src/world/discover.ts: the hero sees SIGHT_RADIUS tiles around themselves (Chebyshev), and what was seen stays seen.
 - `scripts/dissolve.gd` — A door's dissolve (One Reach, PIX-269; Tom: "crossing is a cut").
-- `scripts/dungeon_art.gd` — The small things a dungeon is dressed in that Shade's sheets don't draw (PIX-310)
+- `scripts/dungeon_art.gd` — A dungeon's floor painted from its look's sheet, by our own hand (WorldArt's family "dungeon_<look>", tools/hand/dungeons.py)
 - `scripts/dungeon_floor.gd` — A dungeon floor laid out from a seed (PIX-126, PIX-255)
-- `scripts/dungeon_look.gd` — Each dungeon dressed as its place (PIX-310, the audit's "five dungeons, one brick look": the sea cave, the shafts, the cellars, the ice cave and the Kings' Vault were the same cut-brick halls in a different tint, on one floor tile).
+- `scripts/dungeon_look.gd` — Each dungeon dressed as its place (PIX-310, the audit's "five dungeons, one brick look"), in the pieces of its own sheet, by our own hand (DungeonArt paints them)
 - `scripts/elite_brain.gd` — An elite's one trick (PIX-155), by its family, told before it lands
 - `scripts/enemy.gd` — A monster in the field: wanders near its home, notices a hero it can see (a "!" and a hop first), chases, bites after a tell, and gives up a chase that strays too far, walking home to heal (PIX-142).
 - `scripts/enemy_drawing.gd` — What is drawn of a foe besides its body (PIX-501, out of enemy.gd)
@@ -556,8 +556,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/black_ice/black_ice.gd` — Black ice (the ice cave's idea to play with): on a `glaze` cell nobody walks.
 - `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw`, `--stand-still` and the report's slid=, thrown=, struck= and glasshall=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
 - `scripts/features/black_ice/glass_hall.gd` — Rimefang's hall in the second half of its fight, and its bed ever after.
-- `scripts/features/boss_rooms/boss_room_art.gd` — What the bosses' rooms (BossRooms) hold that Shade's packs have no piece for
-- `scripts/features/boss_rooms/boss_rooms.gd` — Each story boss's room says whose it is: one centrepiece from Shade's packs (BossRoomArt, what he has no piece for) and a light of its own.
+- `scripts/features/boss_rooms/boss_rooms.gd` — Each story boss's room says whose it is: one centrepiece by our own hand (DungeonArt's sheets) and a light of its own.
 - `scripts/features/boss_rooms/feature.gd` — The story bosses' own rooms (BossRooms): their layer, and the lantern Rimefang sleeps round, gone from its nest once the hero has it.
 - `scripts/features/boss_rooms/second_half.gd` — What a story boss's roar does to its room (GlassHall, Flood)
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
@@ -640,6 +639,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
 - `scripts/goods_page.gd` — What the pack and a counter are both made of, as tools/pack_art.py draws them
 - `scripts/ground_detail.gd` — The small things in the grass (PIX-305), which Scatter.detail picks a cell at a time
+- `scripts/ground_plans.gd` — The plans of a map its ground's shader reads (region_tint)
 - `scripts/grown_art.gd` — The foes drawn bigger than their kind (Enemy.growth: the fourteen named ones, Fafnyr on the Night of Bells), drawn anew at that size on the world's own pixels.
 - `scripts/grown_looks.gd` — How each grown foe is drawn (GrownArt): its own stuff in place of its kind's colours, and what the story puts on it.
 - `scripts/grown_pen.gd` — What draws on one frame of a grown foe (GrownArt)
@@ -683,7 +683,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/map_data.gd` — A world map loaded from its JSON (assets/maps/<id>.json, edited by hand or drawn as a sketch in maps-src and run through tools/mapgen.py)
 - `scripts/map_ground.gd` — The map screen's page as a chart drawn by hand: what its paper is washed with, and every thing drawn on it and where.
 - `scripts/map_layers/camps_layer.gd` — The packs' camps, the town's boards, stalls, tents and post box, and the houses on fire (PIX-142, PIX-145, PIX-197, PIX-327)
-- `scripts/map_layers/dungeon_layer.gd` — A dungeon floor in Shade's Puny Dungeon (PunyDungeon, DungeonLook, PIX-255, PIX-291, PIX-292, PIX-310)
+- `scripts/map_layers/dungeon_layer.gd` — A dungeon's floor in the ground's slot (PIX-255, PIX-291, PIX-292, PIX-310)
 - `scripts/map_layers/gates_layer.gd` — The gates the story still keeps shut, each dungeon's way in drawn in its setting, and a mining country's workings (PIX-254, PIX-290, PIX-308)
 - `scripts/map_layers/ground_layer.gd` — The open air's ground (PunyTerrain, KeptGround, PIX-269, PIX-305, PIX-307)
 - `scripts/map_layers/map_layer.gd` — One kind of what MapView draws, in a script of its own (PIX-359)

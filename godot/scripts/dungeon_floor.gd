@@ -191,7 +191,7 @@ static func _set_piece(map: MapData, room: Rect2i, piece: Dictionary) -> Diction
 			var tile := "wreck"
 			match row[x]:
 				var letter when PIECES.has(letter):
-					map.pieces[cell] = PIECES[letter]
+					map.pieces[cell] = DungeonArt.dealt(PIECES[letter], cell) if letter == "r" else PIECES[letter]
 				"o":
 					tile = "barrel"
 				"p":

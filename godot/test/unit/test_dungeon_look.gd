@@ -6,7 +6,9 @@ extends GutTest
 ## frosted, the Kings' Vault a treasury with its rugs and banners; and the
 ## planned floors no longer all open in the same room. None of it changes a
 ## map: what lies flat lies on open floor off the ways, what hangs hangs on
-## a wall's face, never a torch, and what is swapped already blocked.
+## a wall's face, never a torch, and what stands stands where it already
+## blocked. All of it is painted from the look's own sheet (DungeonArt): not a
+## hole in it, and nothing asked for that isn't drawn.
 
 const PLANNED := ["seacave_galleries", "shafts_gallery", "cellars_crypt", "vault_1", "vault_2", "vault_3", "vault_4", "vault_5"]
 ## Each planned floor's cells east of its entrance room's wall, as they
@@ -46,7 +48,7 @@ func test_each_dungeon_has_a_look_of_its_own() -> void:
 		assert_ne(look, "", "%s has a look" % dungeon_id)
 		assert_false(looks.has(look), "%s's look is its own" % dungeon_id)
 		looks[look] = true
-		assert_true(DungeonLook.SHADER.has(look), "the stone's shader knows %s" % look)
+		assert_true(ResourceLoader.exists(WorldArt.SHEET % DungeonArt.family(look)), "%s is drawn on a sheet of its own" % look)
 		assert_true(DungeonLayer.STAIR_HUE.has(look), "its stairs shine in a hue of their own: %s" % look)
 		for entry: Dictionary in Depths.floors(dungeon_id):
 			assert_eq(DungeonLook.of(entry["mapId"]), look, "%s is dressed as its dungeon" % entry["mapId"])
@@ -89,23 +91,25 @@ func test_every_floor_has_its_rail_line_unbroken_from_the_way_in_to_the_way_on()
 			for other: int in [i - 1, i + 1]:
 				if other >= 0 and other < line.size():
 					ways |= DungeonLook.way_bit(line[other] - line[i])
-			assert_eq(plan["flats"][line[i]]["tile"], DungeonArt.rail(ways, MineCarts.on(map)), "%s: the rail at %s joins its neighbours" % [map.id, line[i]])
+			var laid := String(plan["flats"][line[i]])
+			assert_eq(laid.get_slice("_", 1).to_int(), ways, "%s: the rail at %s joins its neighbours" % [map.id, line[i]])
+			assert_eq(laid.get_slice("_", 0), "sleepers" if MineCarts.on(map) else "rail", "%s: and has its iron or has lost it, %s" % [map.id, line[i]])
 
 
 ## Where a cart can be sent (MineCarts), nothing else looks as if it could:
 ## the line keeps its sleepers alone, and no barrel is drawn as a cart.
 func test_every_rail_and_cart_seen_beside_a_real_one_runs() -> void:
 	for map_id: String in ["shafts", "shafts_blackseam"]:
-		var plan := DungeonLook.plan(MapData.load_by_id(map_id))
-		for piece: Dictionary in plan["flats"].values():
-			assert_true(String(piece["tile"]).begins_with("old_rail_"), "%s: %s" % [map_id, piece["tile"]])
+		var map := MapData.load_by_id(map_id)
+		var plan := DungeonLook.plan(map)
+		var theirs := {}
+		for rail: Array[Vector2i] in MineCarts.rails_of(map):
+			for cell in rail:
+				theirs[cell] = true
+		for cell: Vector2i in plan["flats"]:
+			if String(plan["flats"][cell]).begins_with("rail_"):
+				assert_true(theirs.has(cell), "%s: iron at %s where no cart runs" % [map_id, cell])
 		assert_eq(int(plan["counts"].get("carts", 0)), 0, map_id)
-	var iron: Array[Color] = [DungeonArt.INKS["J"], DungeonArt.INKS["i"]]
-	for piece: String in DungeonArt.PIECES:
-		if piece.contains("rail_"):
-			var drawn := DungeonArt.draw(piece)
-			var seen := range(256).any(func(i: int) -> bool: return iron.any(func(ink: Color) -> bool: return drawn.get_pixel(i % 16, i / 16).is_equal_approx(ink)))
-			assert_eq(seen, not piece.begins_with("old_"), "%s: iron where a cart runs" % piece)
 
 
 func test_dressing_a_floor_leaves_its_map_as_it_was() -> void:
@@ -131,6 +135,7 @@ func test_the_seas_pools_keep_to_the_rooms_and_off_the_torches() -> void:
 		for cell: Vector2i in water:
 			assert_true(DungeonLook.pools(map, cell), "%s: a pool at %s" % [map.id, cell])
 			assert_true(DungeonLook._squared(water, cell), "%s: no sliver at %s" % [map.id, cell])
+			assert_gte(float(water[cell]), DungeonLook.SHALLOWEST, "%s: water inside its shallows at %s" % [map.id, cell])
 	var first := MapData.load_by_id("seacave")
 	for cell: Vector2i in [Vector2i(7, 20), Vector2i(8, 21), Vector2i(8, 22), Vector2i(9, 22)]:
 		assert_false(DungeonLook.pools(first, cell), "the passage, its mouth and the torch's foot at %s" % cell)
@@ -147,13 +152,13 @@ func test_the_vaults_rugs_leave_a_margin_of_floor() -> void:
 			continue
 		var flats: Dictionary = DungeonLook.plan(map)["flats"]
 		for cell: Vector2i in flats:
-			if String(flats[cell].get("kind", "")) != "rug":
+			if not String(flats[cell]).begins_with("carpet_"):
 				continue
 			rugs += 1
 			assert_true(DungeonLook.rooms(map).any(func(room: Rect2i) -> bool: return room.grow(-2).has_point(cell)), "%s: the rug at %s two cells inside its room" % [map.id, cell])
 			for y in range(-1, 2):
 				for x in range(-1, 2):
-					assert_false(PunyDungeon._solid(map.grid, cell + Vector2i(x, y)), "%s: the rug at %s off the wall" % [map.id, cell])
+					assert_false(DungeonLook.solid(map.grid, cell + Vector2i(x, y)), "%s: the rug at %s off the wall" % [map.id, cell])
 	assert_gt(rugs, 100, "the Vault's rugs were looked at")
 
 
@@ -161,111 +166,99 @@ func test_what_lies_flat_lies_on_open_floor_off_the_ways() -> void:
 	for map: MapData in _floors():
 		var chests := Interactables.chests_on(map.id).map(func(chest: Dictionary) -> Vector2i: return Vector2i(int(chest["x"]), int(chest["y"])))
 		var plan := DungeonLook.plan(map)
-		for kind: String in ["flats", "water"]:
+		# The carts' own rails lie on the map's track.
+		var tracks := {}
+		for rail: Array[Vector2i] in MineCarts.rails_of(map):
+			for cell in rail:
+				tracks[cell] = true
+		for kind: String in ["flats", "water", "worn"]:
 			for cell: Vector2i in plan[kind]:
-				assert_false(PunyDungeon._solid(map.grid, cell), "%s: %s at %s on the floor, not a wall" % [map.id, kind, cell])
+				if tracks.has(cell):
+					continue
+				assert_false(DungeonLook.solid(map.grid, cell), "%s: %s at %s on the floor, not a wall" % [map.id, kind, cell])
 				assert_false(map.portals.has(cell) or map.grid[cell] in DungeonLook.WAYS_OUT, "%s: nothing on the way at %s" % [map.id, cell])
 				# A rug lies under what stands on it (a chest, the hoard,
 				# a hero coming in); the rails run from the stair's foot.
-				var piece := String(plan[kind][cell].get("kind", "")) if kind == "flats" else ""
-				if piece == "rug":
+				var piece := String(plan[kind][cell]) if kind == "flats" else ""
+				if piece.begins_with("carpet_"):
 					continue
 				assert_eq(map.grid[cell], "floor", "%s: %s at %s on open floor" % [map.id, kind, cell])
 				assert_true(map.is_walkable(cell), "%s: %s at %s walked over" % [map.id, kind, cell])
 				assert_false(map.pieces.has(cell) or map.notes.has(cell), "%s: nor under the set piece at %s" % [map.id, cell])
 				assert_false(cell in chests, "%s: nor under a chest at %s" % [map.id, cell])
-				if piece != "rail":
+				if kind != "worn" and not piece.begins_with("rail_") and not piece.begins_with("sleepers_"):
 					assert_ne(cell, map.spawn, "%s: nor where a hero comes in" % map.id)
 
 
+## What is wider than its cell (a net, what the ice kept) hangs on faces all
+## the way; only the mine's beams run on over the torches, holding the roof.
 func test_what_hangs_hangs_on_a_walls_face_never_a_torch() -> void:
 	for map: MapData in _floors():
-		for cell: Vector2i in DungeonLook.plan(map)["faces"]:
-			assert_eq(map.grid[cell], "wall", "%s: hung on a wall at %s, not a torch" % [map.id, cell])
-			assert_true(PunyDungeon.on_face(map.grid, cell), "%s: on the wall's face at %s" % [map.id, cell])
+		var plan := DungeonLook.plan(map)
+		for cell: Vector2i in plan["faces"]:
+			for piece: String in plan["faces"][cell]:
+				for i in roundi(WorldArt.size(DungeonArt.family(plan["look"]), piece).x / 16.0):
+					var on := cell + Vector2i(i, 0)
+					assert_true(DungeonLook.on_face(map.grid, on), "%s: %s on the wall's face at %s" % [map.id, piece, on])
+					assert_true(map.grid[on] == "wall" or piece == "beam", "%s: %s hung on a wall at %s, not a torch" % [map.id, piece, on])
 
 
-func test_what_is_drawn_as_something_else_already_blocked() -> void:
+## All that blocks is seen, and what stands blocked already: a barrel, a pot, a
+## stone, a grille and a wall one cell deep (a pillar) by its look (STANDS), a
+## set piece by its floor; a boss's centrepiece is test_boss_acts'.
+func test_what_stands_stands_where_it_blocked_and_all_that_blocks_is_seen() -> void:
 	for map: MapData in _floors():
-		for cell: Vector2i in DungeonLook.plan(map)["swaps"]:
-			assert_has(["barrel", "crate"], map.grid[cell], "%s: a barrel or a pot at %s" % [map.id, cell])
-			assert_false(map.is_walkable(cell), "%s: %s blocked already" % [map.id, cell])
-
-
-func test_each_look_lays_its_own_ground() -> void:
-	for dungeon_id: String in Depths.dungeons():
-		var map := MapData.load_by_id(Depths.floors(dungeon_id)[0]["mapId"])
-		var floors: Dictionary = DungeonLook.plan(map)["floors"]
+		var stands: Dictionary = DungeonLook.plan(map)["stands"]
+		for cell: Vector2i in stands:
+			assert_false(map.is_walkable(cell), "%s: %s at %s blocked already" % [map.id, stands[cell], cell])
+			assert_false(map.pieces.has(cell), "%s: one thing at %s" % [map.id, cell])
 		for cell: Vector2i in map.grid:
-			assert_eq(floors.has(cell), not PunyDungeon._solid(map.grid, cell), "%s: the floor laid under every open cell, %s" % [map.id, cell])
-	var firsts := DungeonLook.FLOORS.values().map(func(block: Array) -> int: return int(block[0]))
-	for i in firsts.size():
-		for j in range(i + 1, firsts.size()):
-			assert_ne(firsts[i], firsts[j], "each look's ground is its own")
+			var tile := String(map.grid[cell])
+			if map.is_walkable(cell) or DungeonLook.solid(map.grid, cell) and not DungeonLook.is_pillar(map.grid, cell):
+				continue
+			if tile == "wreck" and Hunts.living_on(map.id, [], []).size() > 0 or tile in DungeonLook.SEA_WAYS or tile == WatchBells.BELL:
+				continue
+			assert_true(stands.has(cell) or map.pieces.has(cell) or map.portals.has(cell), "%s: %s seen at %s" % [map.id, tile, cell])
+
+
+## Everything a floor asks for is on its look's sheet, or among what they share.
+func test_every_piece_a_floor_asks_for_is_drawn() -> void:
+	for map: MapData in _floors():
+		var plan := DungeonLook.plan(map)
+		var asked := {}
+		for cell: Vector2i in plan["faces"]:
+			for piece: String in plan["faces"][cell]:
+				asked[piece] = true
+		for piece: String in plan["flats"].values() + plan["stands"].values() + map.pieces.values():
+			asked[piece] = true
+		asked.erase("")
+		for piece: String in asked:
+			var found := DungeonArt.find(plan["look"], piece)
+			assert_true(WorldArt.has(found[0], found[1]), "%s: %s is drawn" % [map.id, piece])
+
+
+## A floor painted whole: not a pixel of it left out, open ground seen as open
+## ground, and the rock past the walls one dark.
+func test_a_floor_is_painted_with_no_hole_in_it() -> void:
+	for map: MapData in _floors():
+		var painted := DungeonArt.paint(map, DungeonLook.plan(map))
+		var rock: Image = painted["rock"]
+		var whole := (painted["ground"] as Image).duplicate() as Image
+		whole.blend_rect(rock, Rect2i(Vector2i.ZERO, rock.get_size()), Vector2i.ZERO)
+		assert_eq(whole.detect_alpha(), Image.ALPHA_NONE, "%s: painted all over" % map.id)
+		var door: Vector2i = Depths.shortcut_on(map.id).get("cell", DungeonLook.NOWHERE)
+		for cell: Vector2i in map.grid:
+			var middle := (cell + Vector2i.ONE * DungeonArt.EDGE) * DungeonArt.TILE + Vector2i(8, 12)
+			var open := cell != door and (not DungeonLook.solid(map.grid, cell) or DungeonLook.is_pillar(map.grid, cell))
+			assert_eq(rock.get_pixelv(middle).a == 0.0, open, "%s: open ground or rock at %s" % [map.id, cell])
+			# A room's rock shows a cell of coping, over a face two cells high.
+			if range(15).all(func(i: int) -> bool: return DungeonLook.solid(map.grid, cell + Vector2i(i % 3 - 1, i / 3 - 1))):
+				assert_eq(rock.get_pixelv(middle), painted["dark"], "%s: the dark at %s" % [map.id, cell])
 
 
 func test_the_dressing_is_the_same_every_visit() -> void:
 	for map_id: String in ["seacave", "shafts_gallery", "cellars_crypt", "icecave", "vault_3"]:
 		assert_eq(DungeonLook.plan(MapData.load_by_id(map_id)), DungeonLook.plan(MapData.load_by_id(map_id)), map_id)
-
-
-func test_the_stones_mask_reads_each_cell() -> void:
-	var map := MapData.load_by_id("seacave_galleries")
-	var plan := DungeonLook.plan(map)
-	var mask := DungeonLook.mask(map, plan["water"])
-	for cell: Vector2i in map.grid:
-		var texel := mask.get_pixelv(cell)
-		if not PunyDungeon._solid(map.grid, cell):
-			assert_almost_eq(texel.r, 1.0, 0.01, "open ground at %s" % cell)
-			assert_almost_eq(texel.g, float(plan["water"].get(cell, 0.0)), 0.01, "the sea's depth at %s" % cell)
-		elif not PunyDungeon.is_visible_wall(map.grid, cell):
-			assert_almost_eq(texel.r, 0.0, 0.01, "rock nobody sees at %s" % cell)
-		elif not PunyDungeon._solid(map.grid, cell + Vector2i.DOWN):
-			assert_almost_eq(texel.r, 2.0 / 3.0, 0.01, "a wall's face at %s" % cell)
-		else:
-			assert_almost_eq(texel.r, 1.0 / 3.0, 0.01, "a wall's top at %s" % cell)
-	for cell: Vector2i in plan["water"]:
-		assert_gte(float(plan["water"][cell]), DungeonLook.SHALLOWEST, "a pool's every cell shows water inside its foam")
-
-
-## The rock past the walls goes into the dark a ring of cells at a time, the
-## shader reading how deep off the mask's alpha.
-func test_the_rock_past_the_walls_goes_dark_a_ring_at_a_time() -> void:
-	var code := (load("res://shaders/dungeon.gdshader") as Shader).code
-	assert_string_contains(code, "const float ROCK_REACH = %d.0;" % DungeonLook.ROCK_REACH, "the shader's reach is the mask's")
-	assert_string_contains(code, "const float VOID = %.2f;" % PunyDungeon.VOID_COLOR.r, "and its void the tile's")
-	for map_id: String in ["seacave", "shafts", "cellars_hall", "icecave_lake", "vault_1"]:
-		var map := MapData.load_by_id(map_id)
-		var mask := DungeonLook.mask(map, {})
-		assert_eq(map.grid.size(), map.size.x * map.size.y, "%s: a tile on every cell, the dark drawn only past its edge" % map_id)
-		for cell: Vector2i in map.grid:
-			var near := mask.get_pixelv(cell).a
-			if not PunyDungeon._solid(map.grid, cell) or PunyDungeon.is_visible_wall(map.grid, cell):
-				assert_eq(near, 1.0, "%s: a room and its walls whole at %s" % [map_id, cell])
-				continue
-			var nearest := 0.0
-			for dy in range(-1, 2):
-				for dx in range(-1, 2):
-					var by := cell + Vector2i(dx, dy)
-					if (dx != 0 or dy != 0) and map.grid.has(by):
-						nearest = maxf(nearest, mask.get_pixelv(by).a)
-			assert_almost_eq(near, maxf(nearest - 1.0 / DungeonLook.ROCK_REACH, 0.0), 0.01, "%s: a ring darker than the last at %s" % [map_id, cell])
-
-
-## PIX-588: a sea cave pool four cells square, its cells 0.75 to 0.77 deep,
-## lay whole in the band where the shallows dither into the deep, and the
-## ordered dither drew it one grey checker. Every pool's cell lies past
-## that band: its deep inside its shallows, as every other pool's.
-func test_no_pool_rests_where_its_shallows_dither_into_its_deep() -> void:
-	var code := (load("res://shaders/dungeon.gdshader") as Shader).code
-	var band := RegEx.create_from_string("const float DEEP_TO = ([0-9.]+);").search(code)
-	assert_not_null(band, "the shader names where its deep begins")
-	var deep := band.get_string(1).to_float()
-	assert_string_contains(code, "smoothstep(DEEP_FROM, DEEP_TO, w)")
-	for map_id: String in ["seacave", "seacave_galleries", "seacave_grotto"]:
-		var water: Dictionary = DungeonLook.plan(MapData.load_by_id(map_id))["water"]
-		for cell: Vector2i in water:
-			assert_gte(float(water[cell]), deep, "%s: the pool at %s lies past the dither" % [map_id, cell])
 
 
 # ---- The way in ---------------------------------------------------------------------
@@ -280,7 +273,7 @@ func test_no_two_planned_floors_open_in_the_same_room() -> void:
 		for y in range(entrance.position.y - 1, entrance.end.y + 1):
 			var row := ""
 			for x in range(entrance.position.x - 1, entrance.end.x + 1):
-				row += "#" if PunyDungeon._solid(map.grid, Vector2i(x, y)) else "."
+				row += "#" if DungeonLook.solid(map.grid, Vector2i(x, y)) else "."
 			shape.append(row)
 		var key := "\n".join(shape)
 		assert_false(seen.has(key), "%s opens in a room of its own, not %s's" % [map_id, seen.get(key, "")])
@@ -331,29 +324,28 @@ static func _beyond_entrance(map: MapData) -> String:
 
 # ---- Drawn --------------------------------------------------------------------------
 
-func test_a_floor_is_drawn_dressed_its_stone_worn_and_dust_in_each_torchs_light() -> void:
+## The ground, the rock and the dark past its edge are the dungeon's own shader's,
+## and one node holds the dust in all the torches' light: none of it with
+## Reduce motion.
+func test_a_floor_is_drawn_dressed_with_dust_in_its_torches_light() -> void:
 	var still: bool = GameState.settings.reduce_motion
-	GameState.settings.reduce_motion = false
 	for map_id: String in ["seacave", "shafts_gallery", "cellars_crypt", "icecave", "vault_1"]:
-		var map := MapData.load_by_id(map_id)
-		var root := Node2D.new()
-		add_child_autofree(root)
-		var actors := Node2D.new()
-		root.add_child(actors)
-		var view := MapView.new(map, actors)
-		view.plan(map.spawn)
-		view.build(root)
-		assert_eq(view.dressing["look"], DungeonLook.of(map_id), map_id)
-		var stone := root.find_children("*", "TileMapLayer", true, false).filter(func(layer: Node) -> bool:
-			var material := (layer as TileMapLayer).material as ShaderMaterial
-			return material != null and material.shader == preload("res://shaders/dungeon.gdshader"))
-		assert_gt(stone.size(), 0, "%s's stone is worn as its place" % map_id)
-		var beyond := root.find_children("*", "ColorRect", true, false).filter(func(rect: Node) -> bool:
-			var material := (rect as ColorRect).material as ShaderMaterial
-			return material != null and material.get_shader_parameter("beyond") == true)
-		assert_eq(beyond.size(), 1, "%s's rock runs on past its edge" % map_id)
-		var motes := root.find_children("*", "Sprite2D", true, false).filter(func(node: Node) -> bool:
-			var material := (node as Sprite2D).material as ShaderMaterial
-			return material != null and material.shader == preload("res://shaders/torch_motes.gdshader"))
-		assert_eq(motes.size(), view.wall_torches.size(), "%s: dust in each torch's light" % map_id)
+		for calm: bool in [false, true]:
+			GameState.settings.reduce_motion = calm
+			var map := MapData.load_by_id(map_id)
+			var root := Node2D.new()
+			add_child_autofree(root)
+			var actors := Node2D.new()
+			root.add_child(actors)
+			var view := MapView.new(map, actors)
+			view.plan(map.spawn)
+			view.build(root)
+			assert_eq(view.dressing["look"], DungeonLook.of(map_id), map_id)
+			var by := func(type: String, shader: Shader) -> int:
+				return root.find_children("*", type, true, false).filter(func(node: Node) -> bool:
+					var material := (node as CanvasItem).material as ShaderMaterial
+					return material != null and material.shader == shader).size()
+			assert_eq(by.call("TileMapLayer", preload("res://shaders/dungeon.gdshader")), 2, "%s's ground and its rock" % map_id)
+			assert_eq(by.call("ColorRect", preload("res://shaders/dungeon.gdshader")), 1, "%s's rock runs on past its edge" % map_id)
+			assert_eq(by.call("Node2D", preload("res://shaders/torch_motes.gdshader")), 0 if calm else 1, "%s: dust in the torches' light" % map_id)
 	GameState.settings.reduce_motion = still

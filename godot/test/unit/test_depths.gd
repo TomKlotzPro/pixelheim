@@ -128,7 +128,7 @@ func test_the_wreck_is_the_galleries_set_piece_and_says_whose_it_was() -> void:
 	assert_gt(wreck.size(), 6, "beams, a mast, a wheel")
 	var last: Rect2i = Depths.plan("seacave_galleries")["rooms"][-1]
 	for cell: Vector2i in wreck:
-		assert_true(map.pieces.has(cell), "each drawn on the dungeon sheet")
+		assert_true(map.pieces.has(cell), "each drawn")
 		assert_string_contains(String(map.notes[cell]), "Tam", "and E on it says whose it was")
 		assert_true(last.has_point(cell), "in the last room, by the way down")
 	assert_false(WorldTiles.is_walkable("wreck"))
@@ -144,7 +144,7 @@ func test_the_shortcut_opens_onto_the_beach_once_the_tidecaller_is_down() -> voi
 	assert_true(Depths.open_shortcut(grotto, ["tidecaller"]))
 	assert_true(grotto.is_walkable(cell), "open once he's down")
 	assert_eq(grotto.portals[cell], door["to"])
-	assert_eq(grotto.pieces[cell], PunyDungeon.DOORWAY)
+	assert_eq(grotto.pieces[cell], "gate_open")
 	# Out onto the beach by the cave's mouth: the dungeon's way in.
 	var to: Dictionary = door["to"]
 	var beach := MapData.load_by_id(String(to["mapId"]))

@@ -12645,6 +12645,10 @@ msgid "A door of black iron in the rock under the summit, warm to the touch. Som
 msgstr ""
 
 #: assets/data/depths.json
+msgid "AH+++.Rr"
+msgstr ""
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
@@ -12862,6 +12866,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "Where the Tidecaller fell, a stair shows in the rock, salt wind blowing down it: straight up to the beach."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "o.+++Rrp"
 msgstr ""
 
 #: assets/data/economy.json

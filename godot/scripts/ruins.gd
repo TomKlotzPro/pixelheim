@@ -6,7 +6,7 @@ class_name Ruins
 ## Deepwood's courtyard. They were Shade's overworld castle pieces (a town's
 ## wall seen from afar), pale, striped and stacked in a hard grid. Now each is
 ## a weathered ruin in his Puny Dungeon stone: low walls with their tops and
-## faces by the dungeon's grammar (PunyDungeon.wall_tile), knocked about on
+## faces by the dungeon sheet's grammar (base_of), knocked about on
 ## their open sides and grown over the region's way (moss in the woods, murk
 ## in the mire, snow in the north, soot in the ash), their shadow on the
 ## ground south and east of them, rubble at their foot and tufts in the
@@ -133,7 +133,7 @@ static func inner(grid: Dictionary, cell: Vector2i) -> bool:
 	return false
 
 
-## A standing wall cell's stone by the dungeon's grammar (PunyDungeon.wall_tile), every
+## A standing wall cell's stone by the dungeon sheet's grammar, every
 ## wall of the ruin seen: its top, its face where its south is open, a lone
 ## column's foot. An index into RuinArt.BASES.
 static func base_of(walls: Dictionary, cell: Vector2i) -> int:

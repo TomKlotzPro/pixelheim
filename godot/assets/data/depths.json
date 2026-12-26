@@ -369,9 +369,9 @@
   },
   "setPieces": {
     "wreck": {
-      "about": "What's left of the fishing boat that was bringing Tam's things home (story chapter 2): her hull (H, four cells wide, and + where she lies over a cell), two of her ribs (R), her anchor (A) and a rock (r), barrels (o) and crates (p) spilled round her, her crate the floor's find (c). Laid in the last room, a free ring round it.",
+      "about": "What's left of the fishing boat that was bringing Tam's things home (story chapter 2): her hull (H, four cells wide, and + where she lies over a cell), two of her ribs (R), her anchor (A) and rocks (r), barrels (o) and crates (p) spilled round her, her crate the floor's find (c). Laid in the last room, a free ring round it.",
       "rows": [
-        "o.+++Rop",
+        "o.+++Rrp",
         "AH+++.Rr",
         ".p..c.o."
       ],
