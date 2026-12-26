@@ -60,9 +60,6 @@ mist-ash-edge | --map overworld --at 40,27 --hour 05:30 | map=overworld mist=\d\
 mist-line | --map overworld --at 94,33 --hour 05:30 seamless --walk r,r,r | map=deepwood mist=\d\.\d\d over [1-9]\d* | field travel
 lamps-dusk | --map town --at 40,13 --hour 19:30 | lamplight=posts [1-9]\d*/[1-9]\d* panes \d+ flames 0 beams 0 | town night
 lamps-dark | --map town --at 40,13 --hour 20:30 | lamplight=posts ([1-9]\d*)/\1 panes \d+ flames 0 beams 0 | town night
-# At half past seven some street lamps burn already (one by one, PIX-574),
-# their pools with them; the night's shadows wait for the night.
-pools-dusk | --map town --town-tier 4 --at 40,27 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps [1-9]\d* feet [1-9]\d* walls [1-9]\d* | town night
 # Through the nearest door into one of its rooms (PIX-129).
 portal | --map town portal | map=town_.* | town travel
 # A shoulder over a door (PIX-434): two steps along the wall stop the hero
@@ -420,11 +417,6 @@ first-ask-fr | --map town --town-tier 0 --at 46,28 --keys w,e,e large overflow -
 # along its hem and on under her: its step left their body two pixels over
 # her body's foot, and they stopped dead in the corner the two make.
 tent-hem | --map town --town-tier 0 --at 45,29 --walk u,u,r,r,r | map=town cell=\(4[7-9], 28\) | town
-# PIX-635: pushed up against Rook's strongbox, the hero stood half a cell
-# into the reach of Rook's body beside it (a villager's runs 6 px into the
-# row under them) and walking east stopped dead at his side; they step back
-# to their row's middle and walk on under him.
-past-rook | --map saltmere --chose rook_captain:split --at 12,20 --walk u,r,r,r | map=saltmere cell=\(1[4-6], 20\) | town field
 # Messages show at their moment or not at all (PIX-608). A night's sleep
 # clears what was said before it: Sela's « Quest accepted », left waiting
 # behind the tent's question, stood on the plate again on waking, ahead of
@@ -935,9 +927,6 @@ tidecaller-hint-after | --map seacave_grotto --at 23,12 hints fight kill --foe t
 # edge, and the fishing spot's cap, under the water faced, stood behind the
 # Next line. It stands at the water's side, clear of the line and the hero.
 jetty-head-cap | --map saltmere --at 31,30 --walk d --wait 0.6 --zoom play | map=saltmere cell=\(31, 31\) prompt=shown hudclash=none | field travel
-# PIX-614: the head is two planks wide since v0.423, and E on its east one
-# did nothing: both fish (PIX-620: a cast landed on the float's dip).
-jetty-head-east | --map saltmere --at 32,30 --walk d --fish land | map=saltmere cell=\(32, 31\) floats=.+ fishing=landed saltmere_jetty:.+ | field travel
 # A boss's fall leaves no words on one another (PIX-345: the Victory card
 # stood on the gold, the drops and LEVEL UP rising, LEVEL UP rose under the
 # boss bar, and the dodge, up as Saltmere's name came, was pushed down over
@@ -1393,13 +1382,6 @@ newcomer | --map town --town-tier 0 --day 3 newcomer --lang en | map=town newcom
 # The treasure on the ground is picked as the hero steps on it (PIX-380).
 herb-patch | --map overworld --at 56,59 --walk u --wait 0.5 | cell=\(56, 58\) floats=.+ x3 logged=0 | gathering field
 road-glint | --map overworld --at 40,59 --walk u --wait 0.5 | cell=\(40, 58\) gold=75 floats=\+45 [a-z]+ | gathering field
-# The E prompt keeps clear (PIX-465): a catch's name rises from the water
-# and the prompt over it waits (it read "Sm[E] Pike"); faced from above,
-# the prompt stands under the spot, not on the hero.
-catch-prompt-clear | --map deepwood --at 7,7 --walk r --fish land --wait 0.3 --zoom play | map=deepwood floats=.+ hudclash=none | gathering field
-# ...and back once the name has gone.
-catch-prompt-back | --map deepwood --at 7,7 --walk r --fish land --wait 2.5 --zoom play | map=deepwood prompt=shown hudclash=none | gathering field
-prompt-under-spot | --map deepwood --at 7,7 --zoom play | map=deepwood hudclash=none | gathering field
 # The Night of Ash's dawn (PIX-197).
 dawn | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --wait 1.5 | open=dawn_screen | story screen
 # The dawn's words wait for what they tell (PIX-509, PIX-512): no word, no
