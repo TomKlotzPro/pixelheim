@@ -66,15 +66,16 @@ def footing(c, cx, foot, wide=6):
 
 # ------------------------------------------------------------------ what things are kept in
 
-def cask(c, cx, y0, y1, r, bulge, hoops=(), odd=None, seams=(-.72, -.32, .1, .48, .8), t=0):
-    """Staves bent round a middle, each of its own tree; the hoops dip in front, as a round thing's do."""
+def cask(c, cx, y0, y1, r, bulge, hoops=(), odd=None, seams=(-.72, -.32, .1, .48, .8), t=0, sawn=0):
+    """Staves bent round a middle, each of its own tree; the hoops dip in front, as a round thing's do. `sawn` .5: its lower half alone."""
     odd = odd or {}
+    wide = lambda v: r + bulge * np.sin(np.pi * (sawn + (1 - sawn) * (v - y0) / (y1 - y0)))
     for y in range(y0 - 1, y1 + 3):
         for x in range(int(cx - r - bulge) - 1, int(cx + r + bulge) + 2):
             v = y - int(round(1.7 * np.sqrt(max(0, 1 - ((x - cx) / (r + bulge)) ** 2))))
-            if not y0 <= v <= y1 or abs(x - cx) > r + bulge * np.sin(np.pi * (v - y0) / (y1 - y0)):
+            if not y0 <= v <= y1 or abs(x - cx) > wide(v):
                 continue
-            half = r + bulge * np.sin(np.pi * (v - y0) / (y1 - y0))
+            half = wide(v)
             f = (x - cx) / half
             light = 4 if f < -.55 else 3 if f < .08 else 2 if f < .7 else 1
             if v in hoops:
@@ -590,6 +591,46 @@ def gate(shut, winter=False):
 
 
 # ------------------------------------------------------------------ beds
+
+
+def tub(c, cx, y0, g, slipped=0):
+    """Half a cask: earth to the brim, two hoops of which one has slipped, and what the watering has done to it."""
+    cask(c, cx, y0, g, 5.2, 1.7, (y0 + 2, y0 + 6 + slipped), {1: -1, 3: 1}, (-.6, -.1, .42, .8), sawn=.5)
+    c.rect(cx - 3, y0 + 5, cx - 2, y0 + 5, C('umber', 1)); c.rect(cx + 1, g, cx + 3, g, C(O, 1))
+    head(c, cx, y0, 6.9, 2.4, lambda n, well: (n.fill(well, 'soil', 2), n.rect(cx - 4, y0, cx - 1, y0, C('soil', 3))))
+
+
+FOXGLOVE = ['.g..', '.gg.', '.oO.', 'ooO.', 'oOxO', '.oO.', 'oOxO', 'ooOx', 'oOxO', '.Ox.']
+
+
+def planter(kind=1):
+    """Before the doors of the upper street: cranesbill that has got out; a bay somebody clips on Sundays, tied to its stake; foxgloves nobody planted."""
+    c, yy, xx = canvas(28, 36)
+    cx, g = 13, 30
+    tub(c, cx, 21, g - 1, kind % 2)
+    if kind == 1:
+        greenery(c, cx - 6, cx + 5, 21, 6, 'leaf', 6)
+        for x, y, n in ((cx - 7, 19, 5), (cx - 5, 21, 6), (cx - 4, 21, 3), (cx + 4, 20, 3)):   # over the rim, and down
+            c.rect(x, y, x + 1, y + n - 1, C('leaf', 3)); c.rect(x, y, x, y + n - 2, C('leaf', 4)); c.dot(x, y + n, C('leaf', 2))
+        for x, y in ((7, 16), (12, 14), (16, 16), (9, 19), (14, 18), (6, 23)):
+            c.map(x, y, ['oO', 'Ox'], {'o': C('lilac', 3), 'O': C('lilac', 2), 'x': C('lilac', 1)})
+    if kind == 2:
+        lay(c, rod, [(cx + 3, 21), (cx + 3, 9)], .6, O, 3)
+        c.rect(cx, 13, cx, 20, C('cocoa', 2)); c.rect(cx - 1, 17, cx - 1, 20, C('cocoa', 3))
+        for x, y, r, t in ((cx - .5, 10, 5.2, 0), (cx - 3.2, 12, 3.2, 0), (cx + 3, 11.4, 3.6, -1), (cx - 1, 6.6, 3.4, 0), (cx + 2, 7, 3, -1)):
+            ball(c, x, y, r, r - .5, 'pine', (4 + t, 3 + t, 2 + t, 1))
+        spots = rng(5)
+        for _ in range(11):                                   # leaves stand out where the light finds them
+            x, y = int(spots.integers(cx - 6, cx + 5)), int(spots.integers(4, 14))
+            if c.a[y, x] and c.a[y + 1, x + 1] and c.a[y + 2, x]:
+                c.map(x, y, ['aa', '.b'], {'a': C('pine', 5 if x + y < cx + 9 else 3), 'b': C('pine', 2)})
+        c.map(cx, 16, ['sss.', '..ss'], {'s': C(LINEN, 4)})
+    if kind == 3:
+        greenery(c, cx - 6, cx + 5, 21, 5, 'leaf', 9)
+        for x, y, foot in ((cx - 6, 8, 19), (cx, 4, 18), (cx + 3, 10, 19)):
+            c.line(x + 1, y, x + 1, foot, C('leaf', 3)); c.map(x, y, FOXGLOVE[:foot - y - 3], {'g': C('leaf', 5), 'o': C('wine', 4), 'O': C('wine', 3), 'x': C('wine', 1)})
+    ink(c)
+    return done(c, cx)
 
 
 def fieldstones(c, x0, y):
@@ -1366,6 +1407,7 @@ def pieces():
              toy_boat=toy_boat(), pouch=pouch(), letter=letter(), shrine=shrine(), statue=statue())
     for n in range(16):
         p['fence_%d' % n], p['fence_%d_snow' % n] = fence(n), fence(n, True)
+    p.update(planter=planter(), planter_2=planter(2), planter_3=planter(3))
     for n in (1, 2, 3):
         p['washing_%d' % n], p['pot_%d' % n], p['grave_%d' % n] = washing(n), pot(n), grave(n)
     for n in (1, 2, 3, 4):
