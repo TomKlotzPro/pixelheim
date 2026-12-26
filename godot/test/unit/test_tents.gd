@@ -122,15 +122,18 @@ func test_a_tent_opens_round_a_hero_behind_it_not_beside_it() -> void:
 	assert_eq(seen, 10, "five tents and what shines of them")
 
 
-## Iva's on the Night of Bells: both its cells open, she and her patients
-## clear of it.
-func test_ivas_tent_leaves_her_room() -> void:
-	var view := _view(MapData.load_tiered("town", Town.projects_through(2), 1))
+## Iva's on the Night of Bells, at every age: both its cells open with nothing
+## standing right before it, she and her patients clear of it.
+func test_ivas_tent_leaves_her_room(tier: int = use_parameters(range(1, Town.MAX_TIER + 1))) -> void:
+	GameState.settlement.town_tier = tier
+	GameState.settlement.projects.assign(Town.projects_through(tier))
+	var view := _view(MapData.load_tiered("town", Town.projects_through(tier), 1))
 	var heal := Bells.job("heal", ["settler_iva"], 2)
 	var cell := Bells.cell(heal["tent"])
 	var iva := Bells.cell(heal["at"])
 	for own: Vector2i in [cell, cell + Vector2i.RIGHT]:
 		assert_true(view.data.is_walkable(own) and not view.data.covered.has(own), "%s open for it" % own)
+		assert_false(view.data.covered.has(own + Vector2i.DOWN), "%s hidden by nothing" % own)
 	view.pitch_tent(cell)
 	for own: Vector2i in [cell, cell + Vector2i.RIGHT]:
 		assert_true(view.data.covered.has(own), "%s blocked" % own)

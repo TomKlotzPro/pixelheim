@@ -895,7 +895,7 @@ def pieces():
     p = dict(kennel=kennel(), hen_house=hen_house(), dovecote=dovecote(), planter=planter(), planter_2=planter(2), planter_3=planter(3), tubs=tubs(), oak_bench=oak_bench(), long_table=long_table(), fire_bowl=fire_bowl(), swing=swing(), kite=done([kite(f) for f in range(4)], 16), toy_boat=toy_boat(),
              bucket=bucket(), broom=broom(), anvil=anvil(), grindstone=grindstone(), cauldron=cauldron(), milk_churn=milk_churn(), well_small=well_small(), fountain=done([fountain(f) for f in range(6)], 35),
              trough=trough(), pouch=pouch(), letter=letter(), shrine=shrine(), statue=statue(),
-             garland_oak=garland(112, -49, 10, 8, (.3, .76)), garland_lamp=garland(150, 36, 13, 11, (.24, .55, .84)), garland_dragon=garland(152, 16, 10, 23, (.27, .7)))
+             garland_oak=garland(112, -49, 10, 8, (.3, .76)), garland_lamp=garland(150, 36, 13, 3641, (.385, .62, .84)), garland_dragon=garland(152, 16, 10, 23, (.27, .7)))
     for n in (1, 2, 3):
         p['washing_%d' % n], p['pot_%d' % n], p['grave_%d' % n] = washing(n), pot(n), grave(n)
     for n in (1, 2, 3, 4):

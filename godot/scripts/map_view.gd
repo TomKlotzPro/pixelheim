@@ -177,8 +177,9 @@ var day_glows: Array[Node2D] = []
 ## through its windows (their lights).
 var panes: Array[Node2D] = []
 ## The lit windows off the town's glass (PIX-535: a waystation hut's, a
-## stilt hut's and its halo, a tent's cloth), lit with `panes` one by one in the evening,
-## each by the `cell` it says (it stands on its hut's root, not on the map).
+## stilt hut's and its halo, a tent's cloth) and the small flames outdoors
+## (PropsLayer.burn), lit with `panes` one by one in the evening, each by the
+## `cell` it says (it stands on its own root, not on the map).
 var hut_glows: Array[Node2D] = []
 var flames: Array[Node2D] = []
 var beams: Array[PointLight2D] = []
@@ -1249,6 +1250,7 @@ func lamps_out() -> void:
 			if is_instance_valid(glow.get_meta("light")):
 				(glow.get_meta("light") as Node).free()
 			glow.remove_meta("light")
+	_hold_dark(true)
 
 
 ## The street lamps as a story's scene has them (Cutscene's "lamps"): the
@@ -1264,6 +1266,16 @@ func light_lamps(lit: int, from := Vector2i.ZERO) -> void:
 		near[i]["out"] = i >= lit
 		near[i]["flame"].visible = i < lit
 		_show(near[i]["glow"], i < lit)
+	_hold_dark(lit < near.size())
+
+
+## The garlands' lanterns and the candles out with the street lamps, or free
+## to burn again at set_night's next second.
+func _hold_dark(dark: bool) -> void:
+	for glow in hut_glows:
+		if is_instance_valid(glow):
+			glow.set_meta("dark", dark)
+			glow.visible = glow.visible and not dark
 
 
 ## The fire on ruin `ruin`, if it still burns, put out (CampsLayer).

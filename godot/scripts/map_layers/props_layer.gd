@@ -145,21 +145,25 @@ static func _light_fountain(view: MapView, root: Node2D, basin: Node2D, cell: Ve
 	lit.tree_exiting.connect(light.queue_free)
 
 
-## A thing's small flames at night (a shrine's candle, a garland's paper
-## lanterns): what shines of it over the dark, in the wind with it, and a halo
-## round each, no light of their own.
+## A thing's small flames (a shrine's candle, a garland's paper lanterns): what
+## shines of it over the dark, in the wind with it, and a halo round each, no
+## light of their own. Lit of an evening as the huts' windows are, all of a
+## garland's at once.
 static func burn(view: MapView, root: Node2D, still: Node2D, art: String) -> void:
 	var lit := WorldArt.sprite("things", art, true)
 	lit.position = still.position
 	lit.material = Lights.unshaded()
 	lit.visible = false
 	root.add_child(lit)
-	view.night_glows.append(lit)
+	var glows: Array[Node2D] = [lit]
 	var said := WorldArt.about("things", art)
 	if said.has("sway"):
 		sway_thing(lit, art, true)
 	for flame: Array in said.get("flames", [said.get("flame")]):
-		view._add_halo(root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, MapView.LAMP_HALO_PEAK)
+		glows.append(view._add_halo(root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, MapView.LAMP_HALO_PEAK))
+	for glow in glows:
+		glow.set_meta("cell", Vector2i(root.position / TILE))
+	view.hut_glows.append_array(glows)
 
 
 const CANDLE_HALO := 7
