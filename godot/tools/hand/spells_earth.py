@@ -156,10 +156,10 @@ def tipped(pts, lift, way):
 
 
 HEAVED = [  # the slabs a stampede tips up, no two alike: corners, the side that rises, when the wave has it, how high
-    ([(13.6, 14.4), (15.4, 8.4), (20.4, 8.2), (22, 11.4), (19.4, 15)], -1.2, .3, 4),
-    ([(2, 17.4), (3.2, 11), (6.4, 16.4)], -1.6, .8, 3),
-    ([(3.6, 15.6), (6.4, 8.8), (9.4, 6.4), (14.6, 9.4), (11, 16.6)], -1.3, .05, 4),
-    ([(13.2, 18.6), (17.2, 15.6), (21.8, 17.6), (16, 20)], .4, .55, 2.4),
+    ([(14.4, 13), (16, 8.4), (20.2, 8.2), (21.8, 11.4), (18.6, 14)], -1.2, .3, 3.6),
+    ([(2, 15.4), (2.8, 10.6), (6.2, 13), (5.2, 16)], -1.6, .8, 3),
+    ([(4.8, 13.4), (7, 7.8), (10.2, 5.6), (15.2, 8), (12.6, 14.2)], -1.3, .05, 3.8),
+    ([(11.8, 16.4), (16.4, 14.2), (20.8, 15.8), (15.6, 17.6)], .4, .55, 2),
 ]
 
 
@@ -167,14 +167,14 @@ def stomp(t):
     """The ground thrown up ahead of a stampede: slabs that rise and fall one after the other over a black crack, stones
     ahead of them, dust low behind."""
     dust, crack, cel = Cel(24, 24), Cel(24, 24), Cel(24, 24)
-    for x, phase, r, eaten in ((4, 0, 2.2, 1.2), (19.5, .4, 2.8, 2), (11, .7, 2.5, .6)):
+    for x, phase, r, turn in ((4.5, .1, 2.8, 1), (19, .45, 3.4, 2), (11.4, .75, 3.8, 0)):
         p = (t + phase) % 1
-        puff(dust, x + (x - 12) * .2 * p, 17.5 + 4 * p, r * (.7 + .6 * p), 'cinders', (3, 5, 6), max(0, p - .4) * 1.6, eaten)
-    facet(crack, [(2, 19), (4, 14), (9, 15), (13, 10), (16, 14), (21, 13), (20, 17), (15, 18), (14.4, 22.6), (11.4, 19.4), (8, 21.6), (6, 19)], 'ink', 0)
+        puff(dust, x + (x - 12) * .12 * p, 16.4 + 4.6 * p, r * (.75 + .3 * p), 'cinders', (3, 5, 6), max(0, p - .5) * 1.5, turn)
+    facet(crack, [(1.4, 17), (4, 13), (9, 14), (13, 9), (16, 13), (22.4, 13), (20, 16.6), (17.4, 16), (18.4, 21), (15.6, 18), (12.4, 17.4), (10.4, 22.4), (8.6, 17.4), (5.6, 20), (5, 17)], 'ink', 0)
     for pts, way, phase, high in HEAVED:
         up = .5 + .5 * math.sin(TURN * (t - phase))
-        plate(cel, tipped(pts, high * up, way), 1.6 + 1.7 * up)
-    for x, phase, r, way in ((8, 0, 2, -.5), (17.5, .5, 2.3, .4)):
+        plate(cel, tipped(pts, high * up, way), 1.6 + 1.5 * up)
+    for x, phase, r, way in ((8, 0, 2, -.5), (17.5, .5, 2.4, .4)):
         p = (t + phase) % 1
         if .15 < p < .9:
             piece = Cel(24, 24)
@@ -303,7 +303,7 @@ SLABS = [  # corners of broken ground, clockwise
     [(-1, .2), (-.6, -.85), (.95, -.5), (.55, .8)], [(-.9, -.1), (.3, -1), (1, .6), (-.35, .75)], [(-1, .55), (.05, -.95), (1, .4)], [(-1, .05), (.25, -.6), (1, .1), (-.2, .5)],
 ]
 THROWN = [  # what the ground breaks into: the way it goes, how far, how high, how big, its shape, how it turns; far ones first
-    (-1.3, 7, 30, 3.6, 2, 5), (-2.45, 21, 19, 7.6, 0, -2.4), (-.5, 19, 17, 6.2, 1, 3), (-1.9, 15, 31, 2.8, 2, 6), (-.05, 20, 25, 2.8, 3, -6),
+    (-1.8, 8, 31, 3.4, 2, 5), (-2.45, 21, 19, 7.6, 0, -2.4), (-.5, 19, 17, 6.2, 1, 3), (-.95, 18, 27, 2.6, 2, 6), (-.05, 20, 25, 2.8, 3, -6),
     (2.7, 19, 8, 5, 1, 3), (.5, 19, 10, 4.2, 2, -4), (1.6, 9, 5, 3.2, 3, 5),
 ]
 HINGED = [  # as they stand in the first frame, still held at their outer end: corners, the side that rises, how high
@@ -355,7 +355,8 @@ def rock_shards(t):
     return over(ground, dust, cel, front) if t > .15 else over(ground, dust, front, cel)
 
 
-# What rises round the hero: 32 x 40, their chest at (16, 24), their feet at y 35, the top of their head at y 9.
+# What rises round the hero: 32 x 40, their chest at (16, 24), their feet at y 35, the top of their head at y 9. The gold is
+# laid, not added: added light turns white on grass by day and is lost on snow.
 
 def ring(cel, y, rx, ry, near, far, a0=0., a1=TURN, thick=1, x=16):
     """A ring round one who stands in it, from `a0` to `a1`: its near half before them, its far half cut where they are."""
@@ -382,7 +383,7 @@ def shaft(cel, x, y, tall):
     """A thread of light that stands: bright in its middle, drawn out to nothing at both ends."""
     for j in range(round(tall)):
         u = abs(2 * (j + .5) / tall - 1)
-        cel.dot(x, round(y - tall / 2) + j, C('gold', 5 if u < .35 else 4 if u < .7 else 3))
+        cel.dot(x, round(y - tall / 2) + j, C('gold', 4 if u < .4 else 3 if u < .8 else 2))
 
 
 def hoop(cel, y, r, belly, tones):
@@ -392,7 +393,7 @@ def hoop(cel, y, r, belly, tones):
         if near >= -.1:
             thick = max(1, round(belly * max(0, near) ** .7))
             for j in range(thick):
-                cel.dot(math.floor(x), math.floor(py) - j, C('gold', tones[0] if j == thick - 1 or thick < 3 and j == 0 else tones[1]))
+                cel.dot(math.floor(x), math.floor(py) - j, C('gold', tones[min(2, thick - 1 - j)]))
         elif abs(x - 16) > 6.5 or y < 10 or y > 33:
             cel.dot(math.floor(x), math.floor(py), C('gold', tones[2]))
 
@@ -405,7 +406,7 @@ def divine_heal(t):
         if 0 < p < 1:
             shaft(back, x, 32 - 30 * p ** .75, tall * math.sin(math.pi * min(1, .15 + p * .85)))
     if t < .57:
-        hoop(cel, key(t, (0, 35), (.09, 33), (.55, 7)), key(t, (0, 10), (.12, 14), (.4, 12), (.55, 7)), 3, (5, 4, 3))
+        hoop(cel, key(t, (0, 35), (.09, 33), (.55, 7)), key(t, (0, 10), (.12, 14), (.4, 12), (.55, 7)), 4, (5, 4, 3))
     else:
         p = (t - .57) / .43
         for k in range(13):
@@ -414,7 +415,7 @@ def divine_heal(t):
             ux, uy = -math.cos(a), -math.sin(a)
             if long > .7:
                 wide = 1.1 * (1 - p) if great else .5
-                facet(cel, [(16 + ux * near - uy * wide, 12.5 + uy * near + ux * wide), (16 + ux * (near + long), 12.5 + uy * (near + long)), (16 + ux * near + uy * wide, 12.5 + uy * near - ux * wide)], 'gold', 4)
+                facet(cel, [(16 + ux * near - uy * wide, 12.5 + uy * near + ux * wide), (16 + ux * (near + long), 12.5 + uy * (near + long)), (16 + ux * near + uy * wide, 12.5 + uy * near - ux * wide)], 'gold', 3)
                 cel.line(math.floor(16 + ux * near), math.floor(12.5 + uy * near), math.floor(16 + ux * (near + long * .7)), math.floor(12.5 + uy * (near + long * .7)), C('gold', 5 if p < .6 else 4 if p < .85 else 3))
     for x, late in ((7.5, .3), (25, .42), (4.5, .55), (28, .5), (12, .62), (21, .7)):
         p = (t - late) / .42
@@ -647,9 +648,9 @@ SPELLS = {
     'ice_crystals': {'frames': [ice_crystals(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 18], 'ground': 10},
     'rock_spike': {'frames': [rock_spike(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 26], 'ground': 10},
     'rock_shards': {'frames': [rock_shards(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [24, 27], 'ground': 9},
-    'divine_heal': {'frames': [divine_heal(i / 11) for i in range(12)], 'fps': 14, 'glow': True, 'at': [16, 24], 'ground': 11},
+    'divine_heal': {'frames': [divine_heal(i / 11) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'vitality_heal': {'frames': [vitality_heal(i / 12) for i in range(13)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
-    'light_barrier': {'frames': [light_barrier(i / 13) for i in range(14)], 'fps': 14, 'glow': True, 'at': [16, 24], 'ground': 11},
+    'light_barrier': {'frames': [light_barrier(i / 13) for i in range(14)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'muscle_up': {'frames': [muscle_up(i / 12) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'haste': {'frames': [haste(i / 13) for i in range(14)], 'fps': 14, 'glow': False, 'at': [16, 24]},
     'roar_mark': {'frames': [roar_mark(i / 6) for i in range(6)], 'fps': 10, 'loop': True, 'glow': False, 'at': [8, 8]},
