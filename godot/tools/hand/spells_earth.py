@@ -62,7 +62,7 @@ def puff(cel, x, y, r, ramp, tones, gone=0., turn=0.):
     parts = [(0, 0, r)] if gone <= 0 else [(r * k * (1 + gone) * math.cos(turn + a), r * k * .7 * math.sin(turn + a), r * size * (1 - gone)) for k, a, size in ((.4, 0, .82), (.62, 2.3, .62), (.7, 4.2, .5))]
     for shade, across in ((1, 1), (0, 1.05), (2, .6)):
         for dx, dy, size in parts:
-            if size > .7:
+            if size > 1:
                 px, py = (X - x - dx) * .85, (Y - y - dy) * 1.15
                 ball = np.hypot(px, py) <= size
                 if shade == 0:
@@ -336,7 +336,7 @@ def rock_shards(t):
             nx, ny = -math.sin(a) * wide * (1 - off * .6), math.cos(a) * wide * (1 - off * .6)
             piece = Cel(48, 48)
             for k, tone in ((1, 2), (-1, 4)) if math.cos(a) > 0 else ((-1, 4), (1, 2)):
-                facet(piece, [(foot[0] - nx * k * .1, foot[1]), (foot[0] + nx * k * .7, foot[1] + ny * k * .3), (mid[0] + nx * k, mid[1] + ny * k), tip], 'soil', tone if k > 0 else 3)
+                facet(piece, [(foot[0] - nx * k * .1, foot[1]), (foot[0] + nx * k * max(0, .7 - 1.6 * off), foot[1] + ny * k * .3), (mid[0] + nx * k, mid[1] + ny * k), tip], 'soil', tone if k > 0 else 3)
             before(cel, piece, C('soil', 0))
     if t < .05:
         for pts, way, high in HINGED:
@@ -345,7 +345,7 @@ def rock_shards(t):
         return over(ground, cel)
     for k, (a, far, high, size, which, turns) in enumerate(THROWN):
         x, y = cx + math.cos(a) * far * go ** .55, cy + math.sin(a) * far * .5 * go - max(0, 4 * high * go * (1 - go))
-        size *= min(1, max(0, 2.1 - 1.45 * go))
+        size *= key(go, (.72, 1), (1.1, .3))
         spin, flat = k * .7 + turns * (go - .2) * .5, math.cos(turns * (go - .2) + .45)
         c, d = math.cos(spin), math.sin(spin)
         squash = max(.3, abs(flat)) * .85
@@ -585,8 +585,8 @@ def haste(t):
 
 # What hangs over a foe's head, and the mound of one that digs.
 
-HORN = ['.....g....', '....igg...', 'm...ihgg..', 'hm..ihhgg.', 'ih.iihhd..', '.ihiihhd..', '.ihggihd..', '..hhggd...', '...ddd....']
-BLAST = [((8, 3), (9, 3), (10, 4), (11, 5), (11, 6)), ((10, 1), (11, 1), (12, 1), (13, 2), (14, 3), (14, 4), (14, 5))]
+HORN = ['m.........', 'mi........', '.hi.....gg', '.hhi....gG', '.dhbiiiigG', '..dbhhhhgG', '...dbhhhgG', '.....dddgg']
+BLAST = [((12, 7), (12, 8), (12, 9), (12, 10)), ((13, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (14, 10), (14, 11), (14, 12), (13, 13))]
 
 
 def roar_mark(t):
@@ -596,7 +596,7 @@ def roar_mark(t):
         for x, y in blast if tones[beat] else ():
             air.dot(x, y, C('red', tones[beat]))
     air.outline()
-    cel.map(1, 5 if beat < 2 else 6, HORN, {'g': C('gilt', 3), 'm': C('gilt', 3), 'i': C('ivory', 4), 'h': C('ivory', 2), 'd': C('ivory', 1)})
+    cel.map(1, 4 if beat in (0, 1) else 5, HORN, {'g': C('gilt', 3), 'G': C('gilt', 1), 'b': C('gilt', 2), 'm': C('gilt', 3), 'i': C('ivory', 4), 'h': C('ivory', 2), 'd': C('ivory', 1)})
     cel.outline()
     return over(air, cel)
 
@@ -627,7 +627,7 @@ def mound(t):
     facet(cel, [(1.2, 13), (2.6, 10.4), (5, 8), (7, 9), (4, 13)], 'soil', 3)
     facet(cel, [(4, 12), (7, 4.6), (10.4, 7), (12, 11), (8, 13)], 'ink', 0)
     plate(cel, tipped([(9.4, 10.2), (10, 7.4), (13, 8.6), (13.2, 11)], 1.8 * (1 - up), -1.9), 1.4, 3)
-    plate(cel, tipped([(2.6, 11), (3.8, 7), (7.4, 4.8), (8.6, 6.4), (7.6, 10.8)], 1.8 * up, -.9), 1.8)
+    plate(cel, tipped([(2.6, 11), (3.8, 7), (7.4, 5), (8.8, 6.6), (7.6, 10.8)], 1.3 * up, -.9), 1.8)
     plate(cel, tipped([(6.4, 12.4), (9, 10.8), (11.6, 12), (9, 13.4)], 1.4 * (1 - up), -1.5), 1)
     cel.outline()
     return cel
