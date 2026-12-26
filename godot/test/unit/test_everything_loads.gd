@@ -40,6 +40,17 @@ func test_no_shader_reads_more_pictures_than_a_browser_gives() -> void:
 	assert_eq(over, [] as Array[String], "eight pictures at most")
 
 
+## Some phones' browsers refuse a picture wider or higher than 4096: a sheet
+## that is gets folded by the hand that writes it (kit.grid).
+func test_no_picture_is_bigger_than_a_phones_browser_takes() -> void:
+	var over: Array[String] = []
+	for path in _files("res://assets/world", ".png.import"):
+		var size := (load(path.trim_suffix(".import")) as Texture2D).get_size()
+		if maxf(size.x, size.y) > 4096.0:
+			over.append("%s: %s" % [path, size])
+	assert_eq(over, [] as Array[String], "4096 either way at most")
+
+
 func _files(folder: String, ending: String) -> Array[String]:
 	var out: Array[String] = []
 	for file in DirAccess.get_files_at(folder):

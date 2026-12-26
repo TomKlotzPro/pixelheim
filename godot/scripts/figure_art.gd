@@ -14,7 +14,9 @@ class_name FigureArt
 ## line that tells no columns is a person's: they all move by one table, the
 ## rig's (hero/rig.json), a villager with a "task" of their own after it.
 ## Three rows are a person: front, side (to the right), back. Two are a beast:
-## towards us and away, both going right. The left is the right, mirrored.
+## towards us and away, both going right. The left is the right, mirrored. A
+## sheet wider than a phone's browser takes is folded: its "line" is how many
+## columns stand on a line, the rest on further lines of as many rows.
 
 const FAMILY := "ours"
 const FOLDER := "res://assets/world/"
@@ -42,6 +44,8 @@ const BLOWS := {
 ## The blow of a great beast (a cell over the wolves') begins where it lands:
 ## its painter drew it coming down first, which is seen last, as it rises.
 const LANDS := [[1, 1.0], [2, 1.0], [0, 1.0]]
+## A named one's, drawn in four, shows its sweep a blink, then where it landed.
+const FALLS := [[0, 0.5], [1, 1.5], [2, 1.0], [3, 1.0]]
 const WOLVES := 48
 ## What fell lies there this many times a frame before it dissolves
 ## (Enemy.lie_down): its painter's last picture, seen.
@@ -138,7 +142,9 @@ static func walk_of(spec: Dictionary) -> Dictionary:
 static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> SpriteFrames:
 	var size := _pair(said["cell"])
 	var image := sheet.get_image()
-	var ways := PERSON if image.get_height() / size.y == 3 else BEAST
+	var line := int(said.get("line", image.get_width() / size.x))
+	var rows: int = (said["rows"] as Array).size() if said.has("rows") else image.get_height() / size.y
+	var ways := PERSON if rows == 3 else BEAST
 	var out := SpriteFrames.new()
 	out.remove_animation("default")
 	# What it stands on, for its shadow: its body's width along its ground
@@ -149,15 +155,17 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 		var column: Dictionary = said["columns"][action]
 		var played: Array = column.get("played", BLOWS.get(action, range(int(column["frames"])).map(func(i: int) -> Array: return [i, 1.0])))
 		if action == "attack" and ways == BEAST and size.x > WOLVES:
-			played = LANDS
+			played = LANDS if int(column["frames"]) == LANDS.size() else FALLS
 		if action == "death":
 			played[-1][1] = LIES
 		var shares := 0.0
 		for beat: Array in played:
 			shares += beat[1]
 		for way: String in ways:
-			var from := Vector2i(int(column["at"]), int(ways[way][0])) * size
-			if image.get_region(Rect2i(from, size)).is_invisible():
+			var corner := func(beat: int) -> Vector2i:
+				var at := int(column["at"]) + beat
+				return Vector2i(at % line, at / line * rows + int(ways[way][0])) * size
+			if image.get_region(Rect2i(corner.call(0), size)).is_invisible():
 				continue
 			var anim := "%s_%s" % [action, way]
 			out.add_animation(anim)
@@ -170,9 +178,9 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 				if not made.has(beat[0]):
 					var frame := AtlasTexture.new()
 					frame.atlas = mirrored if ways[way][1] else sheet
+					var from: Vector2i = corner.call(int(beat[0]))
 					# A mirrored sheet holds its first column at the far end.
-					var x := from.x + int(beat[0]) * size.x
-					frame.region = Rect2(image.get_width() - x - size.x if ways[way][1] else x, from.y, size.x, size.y)
+					frame.region = Rect2(image.get_width() - from.x - size.x if ways[way][1] else from.x, from.y, size.x, size.y)
 					made[beat[0]] = frame
 				out.add_frame(anim, made[beat[0]], beat[1])
 	return out

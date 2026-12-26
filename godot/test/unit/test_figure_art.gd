@@ -61,6 +61,25 @@ func test_a_beast_keeps_the_side_it_last_showed() -> void:
 	assert_eq(FigureArt.side(sprite, "down"), "down", "a person has a front")
 
 
+## A sheet folded onto a second line is cut as the same one unfolded.
+func test_a_folded_sheet_is_the_same_figure() -> void:
+	var folded := Image.create(SIZE * 2, SIZE * 4, false, Image.FORMAT_RGBA8)
+	var whole := _sheet(2).get_image()
+	for column in 4:
+		folded.blit_rect(whole, Rect2i(column * SIZE, 0, SIZE, SIZE * 2), Vector2i(column % 2 * SIZE, column / 2 * SIZE * 2))
+	var sheet := ImageTexture.create_from_image(folded)
+	var frames := FigureArt.cut(sheet, PunyArt._mirrored(sheet), {
+		"cell": [SIZE, SIZE], "foot": [4, 7], "line": 2, "rows": ["towards", "away"], "columns": {
+			"idle": {"at": 0, "frames": 1, "fps": 4, "loop": true}, "walk": {"at": 1, "frames": 2, "fps": 9, "loop": true},
+		},
+	})
+	var flat := _cut(2)
+	for anim: String in frames.get_animation_names():
+		for i in frames.get_frame_count(anim):
+			assert_eq(_seen(frames, anim, i), _seen(flat, anim, i), "%s %d" % [anim, i])
+	assert_eq(_seen(frames, "walk_left", 1), [26, "left"], "over the fold, mirrored")
+
+
 ## A blow takes the time its rule gives it, however many frames it's drawn in.
 func test_blows_take_the_time_they_took() -> void:
 	var sheet := _sheet(3)

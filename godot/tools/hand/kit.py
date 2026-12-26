@@ -106,6 +106,27 @@ PAINTBOX = {
     # paint on a house after ten winters: red lead and woad (masonry.py); tone for tone 'red' and 'blue'
     'madder':  ['451f38', '6f2d3e', '9a4343', 'bd6450', 'dfa27a'],
     'woad':    ['28295a', '39508a', '5580ac', '88b0ca', 'c8e0e2'],
+    # the bosses (bosses.py, bosses_foundry.py)
+    'robe':    ['2a1533', '47203f', '692c46', '8a3f4c', 'a85c58', 'c98a74'],
+    'shroud':  ['2a1d38', '3d2a4e', '573f68', '7a5c86', 'a385a8'],
+    'pallor':  ['3f3a5e', '6b6684', '98929f', 'c3bab6', 'e6ddcd', 'fbf5e4'],
+    'soul':    ['24427e', '2f7cc0', '56bfec', 'aeeeff', 'f4ffff'],
+    'membrane': ['21142c', '341b35', '4f2338', '6f3039', '8f4740', 'b0684c'],
+    'tide':    ['16223f', '1c3a55', '265967', '3c7d7c', '6aa595', 'b4d6bd'],
+    'coral':   ['43304a', '6e5560', '9b7f76', 'c3a88e', 'e2cfad'],
+    'oldwolf': ['201e31', '37374a', '535564', '757882', '9d9fa3', 'c8c6c0'],
+    'frost':   ['27314f', '415273', '647996', '8fa3b6', 'bccad2', 'e6ecea'],
+    'thaw':    ['2f2c48', '55506a', '857a7d', 'b5a08a', 'ddc7a0', 'f6e8c6'],
+    'oxblood': ['27162f', '47203a', '6f2a38', '99403a', 'bd6043', 'dc9560'],
+    'slag':    ['3b2a36', '63473f', '8e6b4c', 'b4915f', 'd3b681', 'ecd9ab'],
+    'tarnish': ['2b1e33', '4a3439', '6f533d', '957748', 'bd9f60', 'e6d29a'],
+    'moult':   ['3d3450', '635872', '8f8389', 'b5a99f', 'd3c8b4', 'ebe2cc'],
+    'iron':    ['3a3358', '555377', '777a9a', 'a0a5b8', 'cdd0d2', 'f6f3e6'],
+    'oldcopper': ['2c1d35', '4d2b38', '78433a', '9d6243', 'bd8a5a', 'dcbd8c'],
+    'hagash':  ['1b1c31', '30364d', '4c5569', '6b7784', '8f9a9c', 'b9beb5'],
+    'votive':  ['2b1650', '56308a', '8f58c8', 'c49cec', 'f3e6ff'],
+    'scorched': ['4a1a38', '6e2039', '982a3a', 'c13f38', 'e3673f', 'fba465'],
+    'umbra':   ['2a1550', '4f2a96', '7d4ad6', 'ae86ff', 'e6d6ff'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}
