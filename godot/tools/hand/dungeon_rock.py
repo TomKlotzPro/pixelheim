@@ -121,15 +121,15 @@ def courses(b, levels, joints, ramp, seed, tones, sag=1.1, through=(), **how):
               ramp, tones[i % len(tones)], seed * 100 + i, **how)
 
 
-def seep(b, x, y0, y1, wide, seed=0):
-    """Water comes through here: the stone is dark where it runs, and shines along every edge it crosses."""
+def seep(b, x, y0, y1, wide, seed=0, light=('slate', 5)):
+    """Water comes through here: the stone goes dark where it runs, it gathers on every edge it crosses, and there the light finds it."""
     for ((px, py),) in b.each((x, y0)):
         mid = px + .9 * np.sin((b.yy - py) / 3.3 + seed)
         m = (np.abs(b.xx - mid) < wide * (.45 + .55 * (b.yy - py) / (y1 - y0))) & (b.yy >= py) & (b.yy <= py + y1 - y0) & b.a
         t = b.c % 8
         lip = m & (t > np.roll(t, 1, 0)) & (t > 1)
-        b.shade(m & ~lip, -1)
-        b.shade(lip, 1)
+        b.shade(m & ~lip, -1); b.shade(m & (np.abs(b.xx - mid) < .9) & ~lip, -1)
+        b.fill(lip, light[0], light[1] - 1); b.fill(lip & (np.abs(b.xx - mid) < 1.4), *light)
 
 
 def root(c, pts, ramp='soil'):
@@ -147,7 +147,7 @@ def moss(c, x, y, n):
     for ((px, py),) in c.each((x, y)) if isinstance(c, Band) else [((x, y),)]:
         for i in range(n):
             if 0 < i < n - 1:
-                c.dot(px + i, py - 1, C('moss', 3 if i in (1, 2) else 2))
+                c.dot(px + i, py - 1, C('moss', 3 if i == 1 else 2))
             c.dot(px + i, py, C('moss', 1 if i % 4 == 3 or i > n * .6 else 2))
             if (i * 7 + n) % 5 == 1:
                 c.dot(px + i, py + 1, C('moss', 1))
@@ -211,18 +211,18 @@ def floors(b):
     return {'floor_%d' % (1 + i + 8 * j): (b.piece(i * 16, j * 16), TILE) for j in range(8) for i in range(8)}
 
 
-def edge(mask, seed=0, inset=2, wave=1.6, r=5, open_corner=None):
+def edge(mask, seed=0, inset=2, wave=1.6, r=5, open_corner=None, south=None):
     """How deep each pixel of a cell lies in its own matter, and the side it is nearest to (0 N, 1 E, 2 S, 3 W).
-    `mask`: which neighbours are of that matter too (N 1, E 2, S 4, W 8). The edge leaves the cell `inset` px in, always."""
+    `mask`: which neighbours are of that matter too (N 1, E 2, S 4, W 8). The edge leaves the cell `inset` px in, always (`south`: another depth on that side)."""
     y, x = Y16.astype(float), X16.astype(float)
     g = rng(1000 + seed * 16 + mask)
     calm = np.sin(np.pi * np.arange(16) / 15) ** .6
 
-    def line():
+    def line(inset=inset):
         return inset + np.round(calm * wave * np.interp(np.arange(16), [0, 3, 6, 9, 12, 15], g.uniform(-1, 1, 6)))
     far = np.full((16, 16), 99.)
     d = [y - line()[None, :] if not mask & 1 else far, 15 - x - line()[:, None] if not mask & 2 else far,
-         15 - y - line()[None, :] if not mask & 4 else far, x - line()[:, None] if not mask & 8 else far]
+         15 - y - line(inset if south is None else south)[None, :] if not mask & 4 else far, x - line()[:, None] if not mask & 8 else far]
     deep = np.min(d, axis=0)
     for a, b in ((0, 1), (0, 3), (2, 1), (2, 3)):
         near = (d[a] < r) & (d[b] < r)
@@ -235,13 +235,14 @@ def edge(mask, seed=0, inset=2, wave=1.6, r=5, open_corner=None):
     return deep, side
 
 
-def caps(paint, inset=2, wave=1.6, r=5):
-    """The tops of the walls, by their neighbours, three of each. `paint(deep, side, seed)`: a cell's codes from how deep each pixel lies in the rock."""
+def caps(paint, inset=2, wave=1.6, r=5, south=None):
+    """The tops of the walls, by their neighbours, three of each. `paint(deep, side, seed)`: a cell's codes from how deep each pixel lies in the rock.
+    Past the line round the rock the floor shows, but not over the wall's own face."""
     out = {}
     for m in range(16):
         for v in range(3):
-            deep, side = edge(m, v, inset, wave, r)
-            out['cap_%d%s' % (m, '_%d' % (v + 1) if v else '')] = (tile16(paint(deep, side, m * 9 + v)), TILE)
+            deep, side = edge(m, v, inset, wave, r, south=south)
+            out['cap_%d%s' % (m, '_%d' % (v + 1) if v else '')] = (tile16(paint(deep, side, m * 9 + v), (deep >= -1) | (side == 2)), dict(TILE, **OVER))
     for k in ('ne', 'se', 'sw', 'nw'):
         deep, side = edge(15, inset=inset, open_corner=k)
         out['cap_in_' + k] = (tile16(paint(deep, side, 900), deep < 6), dict(TILE, **OVER))
@@ -255,7 +256,7 @@ def ways(ramp, tones, seed):
         for v in range(3):
             deep, side = edge(m, 40 + v, 1.5, 1.6, 7)
             along = np.where((side == 0) | (side == 2), X16, Y16)
-            wide = 3.4 * np.clip(noise(4, 16, 5, seed + m * 3 + v, .01) * 2.4 - 1, 0, 1)[side, along]  # its two sides are not alike
+            wide = 3.4 * np.clip(noise(4, 16, 5, seed + m * 3 + v, .01) * 2.4 - 1.12, 0, 1)[side, along]  # its two sides are not alike
             bank = (deep >= 0) & (deep < wide)
             t = np.where(bank & ~move(bank, 0, 1), tones[0], np.where(bank & ~move(bank, 0, -1), tones[2], tones[1]))
             out['worn_%d%s' % (m, '_%d' % (v + 1) if v else '')] = (tile16(C(ramp, 0) + t, bank), dict(TILE, **OVER))
@@ -273,7 +274,7 @@ def coping(ramp, tone, seed0, trim=None, dark=INK):
         swell = np.interp(along, [0, 4, 8, 11, 15], [0, *g.uniform(-1.2, 1.6, 3), 0])
         back = np.where(mid, g.choice([3.4, 4.4, 7]), 5.4 + swell)
         t = np.where(mid, tone + int(g.choice([-1, 0])), tone)
-        t = np.where(deep < 1, t + 1 + ((side == 0) | (side == 3)), np.where(deep >= back - 1, t - 1, t))
+        t = np.where(deep < 1, np.minimum(4, t + 1 + ((side == 0) | (side == 3))), np.where(deep >= back - 1, t - 1, t))
         for a in joints:
             t = np.where(along == a, tone - 2, t)
         core = noise(16, 16, 5, seed0 + seed, 3)
@@ -336,21 +337,17 @@ def crypt_rock():
     cleft(b, [(12, 13), (14, 17), (12, 20)], S, 3); cleft(b, [(62, 14), (66, 18), (65, 22), (69, 27)], S, 3); cleft(b, [(106, 5), (104, 9), (107, 12)], S, 3)
     for x, wide in ((40, 3.4), (102, 2.6), (79, 1.6)):
         seep(b, x, 4, 31, wide, x)
-    for x, y, n in ((42, 6, 5), (41, 13, 6), (103, 5, 4), (104, 14, 5)):  # and the lime it leaves
-        for ((px, py),) in b.each((x, y)):
-            for j in range(n):
-                b.dot(px, py + j, C(S, 4))
     root(b, [(30, 3), (32, 8), (30, 13), (33, 18), (32, 23)]); root(b, [(32, 8), (36, 12), (37, 17)]); root(b, [(47, 23), (45, 27), (47, 31)]); root(b, [(89, 3), (87, 9), (90, 14)])
     for x, y, n in ((34, 27, 10), (98, 27, 8), (57, 28, 5), (22, 20, 4), (120, 28, 4)):
         moss(b, x, y, n)
     out = faces(b, *ends(((9, 9, 3), (6, 6, 2), (8, 10, 3), (9, 7, 2)), S, 2190))
-    out.update(caps(coping(S, 2, 2200), inset=1, wave=.7, r=2))
+    out.update(caps(coping(S, 2, 2200), wave=1.1, r=3, south=1))
     out['deep'] = (tile16(np.full((16, 16), INK)), TILE)
 
     # what has come down, and what the damp has done with it
     f = Band(24)
     f.fill((f.yy >= 8) & (f.yy < 9.2 + 1.3 * f.whole(np.repeat(ring(1, 1, 21, 23), 24, 0))), S, 0)
-    drift(f, 30, 66, 3.4, 4.5, 'soil', (2, 1, 0), 24); drift(f, 92, 116, 2, 3, 'soil', (2, 1, 0), 25)
+    drift(f, 30, 66, 3.4, 4.5, 'cinders', (2, 1, 0), 24); drift(f, 92, 116, 2, 3, 'cinders', (2, 1, 0), 25)
     pool(f, 104, 13, 8, 2.6, 2, rim=(S, 0))
     rubble(f, ((37, 11, 7, 5, 2), (45, 12, 10, 8, 3), (53, 12, 6, 5, 2), (59, 14, 4, 3, 3), (49, 16, 5, 3, 2), (9, 11, 5, 4, 2), (14, 12, 3, 2, 3), (79, 11, 6, 5, 3), (84, 13, 4, 3, 2), (121, 11, 7, 4, 2)), S, 26)
     for x, y, n in ((40, 5, 5), (74, 9, 5), (122, 8, 4)):
@@ -368,13 +365,9 @@ def crypt_rock():
         while x < end - 9:
             row.append(x); x += int(g.choice([13, 16, 18, 21, 24, 27]))
         rows.append(row if end - row[-1] > 9 or len(row) < 2 else row[:-1])
-    courses(b, (0, 15, 31, 49, 63, 82, 97, 112, 128), rows, S, 28, (2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2), sag=1.2, calm=True, chip=.6)
-    damp = b.whole(.7 * ring(W, 3, 3, 29) + .3 * ring(W, 9, 9, 30))
-    b.shade(damp > .64, -1)
-    for pts in ([(14, 20), (19, 24), (18, 30), (24, 35)], [(70, 6), (75, 9), (77, 15)], [(96, 66), (101, 70), (99, 76), (104, 80)], [(40, 100), (47, 103), (52, 101)], [(112, 40), (108, 45), (110, 49)]):
-        cleft(b, pts, S, 2)
+    courses(b, (0, 15, 31, 49, 63, 82, 97, 112, 128), rows, S, 28, (2,), sag=1.2, calm=True, chip=.6)
     out.update(floors(b))
-    out.update(ways('soil', (2, 1, 0), 31))
+    out.update(ways(S, (1, 1, 1), 31))
     return out
 
 
@@ -488,14 +481,14 @@ def sea_rock():
     out.update(feet(f))
 
     b = Band(W)
-    b.fill(b.yy >= 0, 'silt', np.where(b.whole(patches(4, 45)) < .39, 2, 3))
+    b.fill(b.yy >= 0, 'silt', 3)
     y, x = np.mgrid[0:W, 0:W]
     wave = (y + 3.4 * np.sin(x * np.pi / 32) + 1.6 * np.sin(x * np.pi / 16 + 1) + 7 * ring(W, 4, 4, 43)) % 8
     here = (ring(W, 5, 5, 41) > .57) & (ring(W, 16, 11, 44) > .4)
     b.shade(b.whole(here & (wave < 1)), -1); b.shade(b.whole(here & (wave >= 1) & (wave < 2) & (ring(W, 16, 11, 47) > .55)), 1)
     tidy_band(b, 3)
-    for i, (x, y, w) in enumerate(((19, 27, 5), (25, 29, 3), (88, 13, 4), (61, 70, 6), (67, 72, 3), (110, 98, 5), (35, 109, 4), (9, 84, 3), (100, 47, 4))):
-        pebble(b, x, y, w, 'silt' if i % 3 else 'reef', 2)
+    for x, y, w in ((19, 27, 4), (24, 29, 3), (88, 13, 4), (61, 70, 4), (66, 72, 3), (110, 98, 4), (35, 109, 4), (9, 84, 3), (100, 47, 4)):
+        pebble(b, x, y, w, 'silt', 2)
     out.update(floors(b))
     out.update(ways('silt', (4, 3, 2), 49))
     return out
@@ -555,12 +548,11 @@ def mine_rock():
     out.update(feet(f))
 
     b = Band(W)
-    b.fill(b.yy >= 0, 'pit', np.where(b.whole(patches(5, 74)) < .39, 2, 3))
-    tidy_band(b, 3)
+    b.fill(b.yy >= 0, 'pit', 3)
     for i in range(17):  # spoil, trodden in: two or three together
         x, y = g.integers(0, W, 2)
         for k in range(int(g.integers(1, 4))):
-            pebble(b, x + k * 4 - 3 + .5, y + int(g.integers(-2, 3)) + .5, float(g.choice([3, 4, 5, 6])), *(('pit', 3) if i % 4 else ('blackiron', 2)))
+            pebble(b, x + k * 4 - 3 + .5, y + int(g.integers(-2, 3)) + .5, float(g.choice([3, 4, 5, 6])), 'pit', 3)
     out.update(floors(b))
     out.update(ways('pit', (4, 3, 2), 76))
     return out
@@ -613,10 +605,8 @@ def ice_rock():
     out.update(feet(f))
 
     b = Band(W)
-    b.fill(b.yy >= 0, 'glacier', np.where(b.whole(patches(5, 91)) > .6, 4, np.where(b.whole(patches(4, 95, 30)) < .33, 2, 3)))
+    b.fill(b.yy >= 0, 'glacier', np.where(b.whole(patches(8, 91, 16)) > .57, 4, 3))
     tidy_band(b, 3)
-    for pts in ([(40, 34), (49, 40), (52, 48), (63, 52), (68, 60)], [(100, 60), (106, 67), (104, 75)], [(8, 90), (15, 94), (17, 102)], [(83, 100), (90, 98), (96, 103)]):
-        cleft(b, pts, 'glacier', 3)
     out.update(floors(b))
     out.update(ways('glacier', (5, 4, 2), 97))
     return out
@@ -709,7 +699,7 @@ def vault_rock():
             c.rect(6 if right else 2, y, 15 if right else 11, y, C(R, t - right))
         sides.append(framed(c))
     out = faces(b, *sides)
-    out.update(caps(coping(R, 3, 1040, trim=(G, 2)), inset=1, wave=.5, r=2))
+    out.update(caps(coping(R, 3, 1040, trim=(G, 1)), wave=.8, r=3, south=1))
     out['deep'] = (tile16(np.full((16, 16), INK)), TILE)
 
     f = Band(24)
@@ -728,13 +718,7 @@ def vault_rock():
         while x < end - 15:
             row.append(x); x += int(g.choice([22, 26, 30, 34, 39]))
         joints.append(row)
-    courses(b, (0, 21, 43, 64, 86, 107, 128), joints, R, 109, (3, 3, 3, 3, 2, 3, 3, 3, 3), sag=.5, calm=True, chip=.4)
-    for i, (x, y) in enumerate(((joints[1][1], 21), (joints[3][2], 64), (joints[5][0], 107))):  # lozenges let into it, the gold trodden out of them
-        for ((px, py),) in b.each((x, y)):
-            d = np.abs(b.xx - px) + np.abs(b.yy - py)
-            b.fill(d <= 5, R, 1); b.fill((d == 4) & ((b.xx * 3 + b.yy + i) % 7 > 2), G, 2); b.fill(d < 3, R, 2)
-    for pts in ([(16, 48), (23, 52), (22, 58), (29, 62)], [(74, 90), (80, 93), (79, 99)], [(108, 24), (113, 30), (111, 36), (117, 40)]):
-        cleft(b, pts, R, 3)
+    courses(b, (0, 21, 43, 64, 86, 107, 128), joints, R, 109, (3,), sag=.5, calm=True, chip=.4)
     out.update(floors(b))
     out.update(ways('ash', (2, 1, 1), 110))
     return out
