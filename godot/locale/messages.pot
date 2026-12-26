@@ -3033,6 +3033,10 @@ msgid "Alchemy learns to brew doubles; Foraging finds more, and finds pairs"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "All 170 skills too, class by class: each branch of a tree has a look of its own, and a skill's second rank is the first one grown up"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "All Three Phases"
 msgstr ""
 
@@ -4273,6 +4277,10 @@ msgid "Every tenth depth a warden guards the stair down, a boss with its own att
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every thing you can carry has a new picture, drawn for this game: 218 of them, each once small for your lists and once large for its stamp. Look closely at the old boots, the imp's horn and Fenwick's locket"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every track loops without a gap, and a place's music picks up where it left off when you come back"
 msgstr ""
 
@@ -5397,6 +5405,10 @@ msgid "Learn new skills, upgrade old ones, or take passives: crits, resists, +DE
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Leaves and Light"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Leaves drift down through the forests, dust floats in the light of every room, and embers rise from forges, hearths and camp fires"
 msgstr ""
 
@@ -5958,6 +5970,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Not every great foe has to be beaten. One of them would rather have back what he lost: listen to what he says, and look at what lies on the floor"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Not one picture in the game comes from a bought pack any more. The orange cat takes this as a compliment"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8537,6 +8553,10 @@ msgid "The festival's two tents stand whole at the square's top corners, a teal 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The fights have new fire, ice, thunder and shadow: a sword of light comes down, crystals close on a foe's feet, a poison skull hangs before their face, and a heal winds a wreath of leaves round you"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health"
 msgstr ""
 
@@ -8758,6 +8778,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The ledger keeps its text inside its frame and is named for the age: Village projects, Town works, City commissions"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The light on every edge is drawn again. A lamp lays a gold crescent on the side it stands on, the moon a silver one, and a low sun gilds whatever faces it. The crescent thickens towards the light and thins to nothing on the dark side, and at noon it leaves your colours alone"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9078,6 +9102,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The sea rolls in to the beach a swell at a time and draws back as a lace of foam, each stretch of shore a little sooner or later than the next"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The see-through circle that opened round you by every tree is gone. Walk behind leaves, a roof or a rock and you are seen in their shade, drawn whole with a bright line round you. So are the foes who hunt you, and your companion. The leaves rustle as you brush past"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10122,6 +10150,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your feats' medals are shown large on their page, in pencil until you win them"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -3033,6 +3033,10 @@ msgid "Alchemy learns to brew doubles; Foraging finds more, and finds pairs"
 msgstr "L'Alchimie apprend à concocter en double ; la Cueillette trouve davantage, et par paires"
 
 #: assets/data/changelog.json
+msgid "All 170 skills too, class by class: each branch of a tree has a look of its own, and a skill's second rank is the first one grown up"
+msgstr "Les 170 compétences aussi, classe par classe : chaque branche d'un arbre a son allure, et le rang II d'une compétence est le premier qui a grandi"
+
+#: assets/data/changelog.json
 msgid "All Three Phases"
 msgstr "Les trois phases"
 
@@ -4273,6 +4277,10 @@ msgid "Every tenth depth a warden guards the stair down, a boss with its own att
 msgstr "Toutes les dix profondeurs, un gardien tient l'escalier, un boss avec ses propres attaques : le Gardien des Profondeurs, puis le Roi Creux"
 
 #: assets/data/changelog.json
+msgid "Every thing you can carry has a new picture, drawn for this game: 218 of them, each once small for your lists and once large for its stamp. Look closely at the old boots, the imp's horn and Fenwick's locket"
+msgstr "Tout ce que vous pouvez porter a une nouvelle image, dessinée pour ce jeu : 218 objets, chacun une fois en petit pour vos listes et une fois en grand pour son timbre. Regardez de près la vieille botte, la corne de diablotin et le médaillon de Fenwick"
+
+#: assets/data/changelog.json
 msgid "Every track loops without a gap, and a place's music picks up where it left off when you come back"
 msgstr "Chaque morceau boucle sans coupure, et la musique d'un lieu reprend là où elle s'était arrêtée quand on y revient"
 
@@ -5397,6 +5405,10 @@ msgid "Learn new skills, upgrade old ones, or take passives: crits, resists, +DE
 msgstr "Apprenez de nouvelles compétences, améliorez les anciennes ou prenez des passifs : critiques, résistances, +DEF…"
 
 #: assets/data/changelog.json
+msgid "Leaves and Light"
+msgstr "Feuilles et lumière"
+
+#: assets/data/changelog.json
 msgid "Leaves drift down through the forests, dust floats in the light of every room, and embers rise from forges, hearths and camp fires"
 msgstr "Des feuilles tombent en virevoltant dans les forêts, la poussière flotte dans la lumière de chaque pièce, et des braises s'élèvent des forges, des âtres et des feux de camp"
 
@@ -5959,6 +5971,10 @@ msgstr "Les nœuds à votre portée brillent. Les apprendre semble toujours auss
 #: assets/data/changelog.json
 msgid "Not every great foe has to be beaten. One of them would rather have back what he lost: listen to what he says, and look at what lies on the floor"
 msgstr "Les grands ennemis ne sont pas tous à battre. L'un d'eux préférerait qu'on lui rende ce qu'il a perdu : écoutez ce qu'il dit, et regardez ce qui traîne par terre"
+
+#: assets/data/changelog.json
+msgid "Not one picture in the game comes from a bought pack any more. The orange cat takes this as a compliment"
+msgstr "Plus aucune image du jeu ne vient d'un pack acheté. Le chat roux le prend comme un compliment"
 
 #: assets/data/changelog.json
 msgid "Nothing Left Hanging"
@@ -8537,6 +8553,10 @@ msgid "The festival's two tents stand whole at the square's top corners, a teal 
 msgstr "Les deux tentes de la fête se dressent entières aux coins du haut de la place, une bleu-vert et une rouge, au lieu de pignons de toit coupés par le pavage"
 
 #: assets/data/changelog.json
+msgid "The fights have new fire, ice, thunder and shadow: a sword of light comes down, crystals close on a foe's feet, a poison skull hangs before their face, and a heal winds a wreath of leaves round you"
+msgstr "Les combats ont un feu, une glace, une foudre et des ombres tout neufs : une épée de lumière s'abat, des cristaux se referment sur les pieds d'un ennemi, un crâne de poison flotte devant son visage, et un soin vous entoure d'une couronne de feuilles"
+
+#: assets/data/changelog.json
 msgid "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health"
 msgstr "Les combats durent plus longtemps sans être plus meurtriers, et l'avis de chaque monstre recherché dit ce qu'il fait à mi-vie"
 
@@ -8759,6 +8779,10 @@ msgstr "Le conseil de la lanterne attend que les réverbères soient allumés"
 #: assets/data/changelog.json
 msgid "The ledger keeps its text inside its frame and is named for the age: Village projects, Town works, City commissions"
 msgstr "Le registre garde son texte dans son cadre et porte le nom de l'époque : Chantiers du village, Travaux du bourg, Commandes de la cité"
+
+#: assets/data/changelog.json
+msgid "The light on every edge is drawn again. A lamp lays a gold crescent on the side it stands on, the moon a silver one, and a low sun gilds whatever faces it. The crescent thickens towards the light and thins to nothing on the dark side, and at noon it leaves your colours alone"
+msgstr "La lumière sur les contours est entièrement refaite. Une lampe pose un croissant d'or du côté où elle se trouve, la lune un croissant d'argent, et le soleil bas dore ce qui lui fait face. Le croissant s'épaissit vers la lumière et s'efface du côté sombre ; à midi, il laisse leurs couleurs aux gens et aux choses"
 
 #: assets/data/changelog.json
 msgid "The line above the dock says where: the next step, the place it's in and how far along you are"
@@ -9079,6 +9103,10 @@ msgstr "Les écrans ouverts par le menu partagent désormais un même cadre : 
 #: assets/data/changelog.json
 msgid "The sea rolls in to the beach a swell at a time and draws back as a lace of foam, each stretch of shore a little sooner or later than the next"
 msgstr "La mer monte sur la plage vague après vague et se retire en dentelle d'écume, chaque bout de rivage un peu plus tôt ou plus tard que le suivant"
+
+#: assets/data/changelog.json
+msgid "The see-through circle that opened round you by every tree is gone. Walk behind leaves, a roof or a rock and you are seen in their shade, drawn whole with a bright line round you. So are the foes who hunt you, and your companion. The leaves rustle as you brush past"
+msgstr "Le rond transparent qui s'ouvrait autour de vous près de chaque arbre a disparu. Derrière un feuillage, un toit ou un rocher, on vous voit désormais dans son ombre, dessiné en entier, un trait de lumière tout autour. Les ennemis qui vous traquent aussi, et votre compagnon. Et les feuilles frémissent à votre passage"
 
 #: assets/data/changelog.json
 msgid "The seven chests out in the open hold pieces found nowhere else, from the Supper Sword to the Appointment Boots, each with a trick of its own, and somebody on the Reach knows whose it was: wear it or carry it when you talk to them"
@@ -10123,6 +10151,10 @@ msgstr "On monte sur une passerelle et on en descend par ses bouts : l'eau qui
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
 msgstr "Votre héros, vos règles"
+
+#: assets/data/changelog.json
+msgid "Your feats' medals are shown large on their page, in pencil until you win them"
+msgstr "Les médailles de vos hauts faits s'affichent en grand sur leur page, au crayon tant que vous ne les avez pas gagnées"
 
 #: assets/data/changelog.json
 msgid "Your feet kick up dust on dry ground and splash through the bogs, and steel throws sparks off armour"

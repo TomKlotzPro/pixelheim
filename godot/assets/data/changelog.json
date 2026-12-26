@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.485.0",
+      "date": "2026-12-26",
+      "codename": "Leaves and Light",
+      "notes": [
+        "The see-through circle that opened round you by every tree is gone. Walk behind leaves, a roof or a rock and you are seen in their shade, drawn whole with a bright line round you. So are the foes who hunt you, and your companion. The leaves rustle as you brush past",
+        "The light on every edge is drawn again. A lamp lays a gold crescent on the side it stands on, the moon a silver one, and a low sun gilds whatever faces it. The crescent thickens towards the light and thins to nothing on the dark side, and at noon it leaves your colours alone",
+        "Every thing you can carry has a new picture, drawn for this game: 218 of them, each once small for your lists and once large for its stamp. Look closely at the old boots, the imp's horn and Fenwick's locket",
+        "All 170 skills too, class by class: each branch of a tree has a look of its own, and a skill's second rank is the first one grown up",
+        "The fights have new fire, ice, thunder and shadow: a sword of light comes down, crystals close on a foe's feet, a poison skull hangs before their face, and a heal winds a wreath of leaves round you",
+        "Your feats' medals are shown large on their page, in pencil until you win them",
+        "Not one picture in the game comes from a bought pack any more. The orange cat takes this as a compliment"
+      ]
+    },
+    {
       "version": "0.484.0",
       "date": "2026-12-26",
       "codename": "First Walk",
