@@ -71,6 +71,7 @@ uniform vec4 meadow_plan;
 uniform vec4 rock_plan;
 uniform vec4 ice_plan;
 uniform vec4 paved_plan;
+uniform vec4 floor_plan;
 
 // The plan `at` at `uv` of its own size, as texture() would read it alone.
 vec4 plan_read(vec4 at, vec2 uv) {

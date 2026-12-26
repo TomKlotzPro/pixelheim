@@ -41,32 +41,6 @@ class_name Yards
 ## where it was placed, never where the player chose.
 ## Pure: MapView draws it.
 
-## The pack's own pieces (Medieval Age tiles): the bushes and small trees of
-## the orchard and the Ash's healed ground, and a hay bale.
-const ROSES := 2656
-const LAVENDER := 2657
-const MARIGOLDS := 2658
-const BERRIES := 2660
-const BUSH := 2661
-const BLUEBELLS := 2662
-const BOX_BUSH := 2663
-const HAY := 2787
-const TREES := [16, 1338, 1342]
-## What each of them that grows stands as, in our own hand's pictures
-## (Woods): in the ground, and in a planter, where nothing wide would hold.
-const GROWN := {
-	TREES[0]: ["apple_fruit", "sapling_1"],
-	TREES[1]: ["apple_fruit", "sapling_1"],
-	TREES[2]: ["apple_fruit", "sapling_1"],
-	ROSES: ["bush_berry", "flower_red_1"],
-	LAVENDER: ["bush_1", "flower_lilac_1"],
-	MARIGOLDS: ["bush_3", "flower_yellow_1"],
-	BERRIES: ["bush_berry", "flower_red_2"],
-	BUSH: ["bush_3", "flower_white_1"],
-	BLUEBELLS: ["bush_1", "flower_blue_1"],
-	BOX_BUSH: ["bush_2", "flower_white_2"],
-}
-
 ## The houses' doors: a piece by one stands once its house does.
 const MAREN := Vector2i(21, 10)
 const ODO := Vector2i(30, 10)
@@ -89,9 +63,10 @@ const LAWN := Vector2i(57, 25)
 const WEST := Vector2i(6, 18)
 const STEAD := Vector2i(76, 36)
 
-## Each piece placed by hand, as Hamlet.DRESSING's (`art` ours or `tile`
-## the pack's), with the age it comes at. Each door keeps its own stores and
-## every other house splits its wood on a stump (PIX-524).
+## Each piece placed by hand, as Hamlet.DRESSING's (`art` one of our
+## things, `grows` one of what grows), with the age it comes at. Each door
+## keeps its own stores and every other house splits its wood on a stump
+## (PIX-524).
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
 	{"art": "crate", "cell": Vector2i(35, 9), "by": ODO, "age": 1},
@@ -129,16 +104,16 @@ const PIECES := [
 	{"art": "woodpile", "cell": Vector2i(20, 30), "by": MOSS, "age": 3},
 	{"art": "basket", "cell": Vector2i(36, 7), "by": ODO, "age": 3},
 	{"art": "cart", "cell": Vector2i(64, 16), "by": FORGE, "age": 3},
-	{"tile": HAY, "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
-	{"tile": HAY, "cell": Vector2i(77, 31), "age": 3},
-	{"tile": HAY, "cell": Vector2i(79, 31), "age": 3},
+	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
+	{"grows": "hay_rick", "cell": Vector2i(77, 31), "age": 3},
+	{"grows": "hay_bale", "cell": Vector2i(79, 31), "age": 3},
 	{"art": "bench", "cell": Vector2i(37, 30), "age": 3},
 	{"art": "bench", "cell": Vector2i(43, 30), "age": 3},
 	{"art": "kitchen_garden_3", "cell": Vector2i(58, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(59, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(60, 31), "flat": true, "age": 3},
 	{"art": "scarecrow", "cell": Vector2i(61, 30), "age": 3},
-	{"tile": HAY, "cell": Vector2i(73, 10), "by": FARM, "age": 3},
+	{"grows": "hay_bale", "cell": Vector2i(73, 10), "by": FARM, "age": 3},
 	{"art": "chopping_block", "cell": Vector2i(62, 22), "by": LAWN, "age": 3},
 	# A kite, where the wind left it: caught on the eave.
 	{"art": "kite", "cell": Vector2i(60, 25), "wall": true, "by": LAWN, "age": 3},
@@ -149,7 +124,7 @@ const PIECES := [
 	{"art": "barrel", "cell": Vector2i(62, 25), "by": LAWN, "age": 4},
 	{"art": "chopping_block", "cell": Vector2i(10, 15), "by": WEST, "age": 4},
 	{"art": "crate", "cell": Vector2i(10, 17), "by": WEST, "age": 4},
-	{"tile": HAY, "cell": Vector2i(73, 37), "by": STEAD, "age": 4},
+	{"grows": "hay_rick", "cell": Vector2i(73, 37), "by": STEAD, "age": 4},
 	{"art": "chopping_block", "cell": Vector2i(79, 37), "by": STEAD, "age": 4},
 	# Strung between the square's two south lamps, (31,29)-(49,29).
 	{"art": "bunting", "line": 17, "cell": Vector2i(32, 29), "age": 4},
@@ -215,7 +190,7 @@ const WISHES := [
 	{"art": "fence_10", "cell": Vector2i(36, 35), "wish": "wish_bram_fence"},
 	{"art": "fence_8", "cell": Vector2i(37, 35), "wish": "wish_bram_fence"},
 	{"art": "kennel", "cell": Vector2i(45, 30), "wish": "wish_ana_kennel"},
-	{"art": "window_box_cat", "cell": Vector2i(58, 10), "wall": true, "shift": 7, "wish": "wish_cat_box"},
+	{"art": "window_box_cat", "cell": Vector2i(58, 10), "wall": true, "shift": Vector2i(7, 0), "wish": "wish_cat_box"},
 	{"art": "swing", "cell": Vector2i(31, 31), "wish": "wish_pip_swing"},
 	{"art": "tag_bell", "cell": Vector2i(48, 31), "wish": "wish_nell_bell"},
 	{"art": "dye_tubs", "cell": Vector2i(8, 19), "wish": "wish_mira_dye"},
@@ -225,13 +200,6 @@ const WISHES := [
 ]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
-
-
-## Whether the pack's `tile` is a young tree or a bush in flower, here or in
-## the farmland's orchard (GROWN): what casts a shadow as a tree does
-## (PIX-449).
-static func grows(tile: int) -> bool:
-	return GROWN.has(tile)
 
 
 ## The town's dressing at `age` (GameState.town_tier) on `map`: Hamlet.plan's

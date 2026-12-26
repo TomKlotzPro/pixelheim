@@ -902,12 +902,17 @@ func _water_beside() -> Dictionary:
 	# built, as the old faced-cell rule allowed (PIX-464's review).
 	if water.is_empty():
 		for side: Vector2i in [Vector2i(world.player.facing)] + Npcs.SIDES:
-			if world.map.tile_at(world.player_cell + side) == "well":
+			if _gives_water(world.player_cell + side):
 				water = {"cell": world.player_cell + side, "ruin": -1}
 				break
 	if not water.is_empty() and water["cell"] != facing_cell() and not world.folk.beside().is_empty():
 		return {}
 	return water
+
+
+## Whether `cell` is a well's, or one the fountain's steps lie on.
+func _gives_water(cell: Vector2i) -> bool:
+	return world.map.tile_at(cell) == "well" or world.view.outdoor_props["props"].any(func(prop: Dictionary) -> bool: return prop["kind"] == "fountain" and cell in prop["covers"])
 
 
 ## The night's bucket is full: the Night of Ash's, or the Night of Bells'.

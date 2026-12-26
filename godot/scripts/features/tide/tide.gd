@@ -27,9 +27,8 @@ const REACH := Vector2(5, 7)
 ## hero a tide turning is still heard, in cells.
 const WASH_S := 0.3
 const HEARD := 14
-## A raft's planks (Shade's pier, PunyTerrain.object_at): its west end, its
-## middles, its east end; and how wide a board of them is, in pixels.
-const PLANKS := [875, 876, 877]
+## How wide a board of a raft's planks (a pier's, PunyTerrain.deck) is at
+## most, in pixels.
 const BOARD := 4
 ## The furthest a raft drifts, in cells.
 const DRIFT := 4
@@ -202,7 +201,10 @@ func _init(of_view: MapView) -> void:
 		var middle := 0.0
 		for cell in each:
 			middle += MapView.center(cell).x / each.size()
-		_rafts.append({"cells": each, "middle": middle, "off": Vector2(drift_of(view.data, each) * MapView.TILE)})
+		var planks := {}
+		for cell in each:
+			planks[cell] = "bridge"
+		_rafts.append({"cells": each, "planks": planks, "middle": middle, "off": Vector2(drift_of(view.data, each) * MapView.TILE)})
 	clock = float(_numbers()["start"])
 	var now := at(_numbers(), clock)
 	_phase = now["phase"]
@@ -282,19 +284,17 @@ func _show(now: Dictionary) -> void:
 ## The rafts as they lie, board by board: askew, each stands whole pixels
 ## higher or lower than the last, as the wind leans cloth (sway.gdshader).
 func _draw() -> void:
-	var sheet: Texture2D = load(PunyTerrain.SHEET)
 	var size := Vector2(BOARD, MapView.TILE)
 	for raft in _rafts:
 		var cells: Array[Vector2i] = raft["cells"]
 		var off := (Vector2(raft["off"]) * _lies.x).round()
 		for cell in cells:
-			var east := cells.has(cell + Vector2i.RIGHT)
-			var piece := 1 if east and cells.has(cell + Vector2i.LEFT) else (0 if east else 2)
-			var cut := PunyTerrain.region(int(PLANKS[piece])).position
+			var planks := PunyTerrain.deck(raft["planks"], cell)
+			var cut := Vector2(planks % PunySheet.OWN_COLUMNS, planks / PunySheet.OWN_COLUMNS) * MapView.TILE
 			for x in range(0, MapView.TILE, BOARD):
 				var at := Vector2(cell * MapView.TILE) + Vector2(x, 0)
 				var lean := roundf((at.x + BOARD / 2.0 - float(raft["middle"])) / LEAN * _lies.y)
-				draw_texture_rect_region(sheet, Rect2(at + off + Vector2(0, lean), size), Rect2(cut + Vector2(x, 0), size))
+				draw_texture_rect_region(PunyTerrain.DECKS, Rect2(at + off + Vector2(0, lean), size), Rect2(cut + Vector2(x, 0), size))
 
 
 ## Whoever stands where the sea is shut is washed to the bank; as it turns

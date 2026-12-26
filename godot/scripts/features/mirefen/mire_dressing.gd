@@ -19,7 +19,7 @@ extends MapLayer
 ## (MapView.drawn_as, PIX-519: in code it read as a ladder lying in the
 ## grass), that water shallow and waded (MapData.shallows, PIX-548: as the
 ## pools' it read as water that should stop the hero, who walked through
-## it, so the planks looked pointless): Shade's pier planks the way it runs (PunyTerrain.object_at) over
+## it, so the planks looked pointless): a pier's planks the way it runs (PunyTerrain.object_at) over
 ## the fen's own water, his CC0 sheet; the rest is drawn in code (MireArt).
 
 const MAP := "mirefen"

@@ -67,16 +67,9 @@ static func see_through_material() -> ShaderMaterial:
 
 ## How each kind of thing moves in the wind (shaders/sway.gdshader's
 ## uniforms, PIX-521): a reed bed from its foot, see-through round the hero
-## as before; a net hung on a wall; a banner two tiles tall (its lower tile
-## `from_row` 16); since PIX-581 the drying rack's nets too, two
-## under its rail, each on its own, its posts held (an edge pixel of a part
-## is drawn again as it moves). A tent's flaps are its own (TentArt.pitch).
+## as before. Our own things' cloth and nets are their pictures' own to say
+## (sway_thing), a tent's flaps too (TentArt.pitch).
 const SWAY_REEDS := {"see": true, "reach": 2.0, "span": 20.0}
-const SWAY_NET := {"hung": true, "reach": 1.5, "span": 12.0, "part": Rect2(3, 3, 10, 11)}
-const SWAY_BANNER := {"hung": true, "reach": 2.0, "span": 28.0}
-const SWAY_RACK := {"hung": true, "reach": 1.5, "span": 9.0, "part": Rect2(4, 5, 10, 9), "part_too": Rect2(16, 5, 13, 9)}
-## The pieces drawn by name that move, and how (HamletArt's and HubArt's).
-const SWAY_ART := {"wall_net": SWAY_NET, "nets": SWAY_RACK}
 
 ## One of our own things' cloth in the wind, by its `sway` boxes: hung from the
 ## top of each (a third box and more go with the second), and seen through

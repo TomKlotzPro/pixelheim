@@ -14,7 +14,7 @@ const SCATTER := {
 	"grass": [3, [["rock_1", "rock_2", "rock_3"], ["fern_1", "log_1", "fern_2", "bush_3"], ["bush_2", "bush_1"], ["bush_1", "stump_1", "bush_2", "stump_2"]]],
 	"ash": [6, [["rock_burnt_1", "rock_burnt_2"], ["bush_burnt"], ["dead_small_1"], ["dead_small_2"], ["bush_burnt"]]],
 	"marsh": [10, [["grass_tall_2", "log_1", "grass_tall_1"], ["mire_1", "mire_2"], ["grass_tall_1", "grass_tall_2", "grass_tall_3"]]],
-	"crops": [100, [["wheat_4"]]],
+	"crops": [100, [["wheat_gold_1", "wheat_gold_2", "wheat_gold_3", "wheat_gold_4", "wheat_gold_5"]]],
 }
 ## Which of a tile's kinds stand in the way (a stone, a bush, stumps, dead
 ## trees, a marsh tree), by their place in its list. The others (a fern, a
@@ -38,7 +38,7 @@ const STUMP_BODIES := &"stumps"
 ## The small things in open ground (PIX-305): clover and flowers in drifts
 ## (_drift) and the odd pebble in the grass, whose tufts are the meadow's own
 ## (Meadow), pebbles and twigs in the snow, reeds and sedge
-## in the mire. Tile -> [density %, [GroundDetail kinds]], picked by a hash
+## in the mire over its moss, its roots, its puddles and what bubbles up. Tile -> [density %, [GroundDetail kinds]], picked by a hash
 ## of their own where no field decor grows (choice), so what stands where
 ## doesn't move; flat on the ground, never in the way. The fields grew the
 ## odd stone in 3% of their cells, and most of every outdoor screen was one
@@ -46,11 +46,11 @@ const STUMP_BODIES := &"stumps"
 const DETAIL := {
 	"grass": [9, ["flowers_white", "flowers_yellow", "flowers_red", "flowers_blue", "clover", "pebbles"]],
 	"snow": [7, ["pebbles", "pebbles", "twig", "tuft_small"]],
-	"marsh": [12, ["reeds", "reeds", "sedge", "sedge", "tuft_small"]],
+	"marsh": [27, ["reeds", "reeds", "sedge", "sedge", "tuft_small", "moss", "moss", "roots", "puddle", "bubbles"]],
 	# A marsh patch among the Reach's grass (PIX-571: `fen`, marsh in the
 	# Reach's own marsh region): forty cells must read as marsh with no mire
 	# round them, so reeds and sedge stand thick in it.
-	"fen": [45, ["reeds", "reeds", "reeds", "sedge", "sedge", "tuft_small"]],
+	"fen": [60, ["reeds", "sedge", "puddle", "reeds", "moss", "sedge", "roots"]],
 	# The Ash (PIX-308): burnt tufts, charcoal, pale stones of ash, and
 	# cinders that glow (MapView lays them on a layer of their own).
 	"ash": [11, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders", "cinders"]],

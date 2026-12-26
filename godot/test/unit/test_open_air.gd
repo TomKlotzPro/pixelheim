@@ -16,8 +16,10 @@ func after_each() -> void:
 
 
 func test_the_wind_moves_what_grows_not_stones() -> void:
-	for piece: String in ["oak_1", "pine_2", "bush_1", "wheat_4", "reed_1"]:
+	for piece: String in ["oak_1", "pine_2", "bush_1", "reed_1"]:
 		assert_same((autofree(Woods.sprite(piece)) as Sprite2D).material, Woods.material(), "%s in the wind" % piece)
+	assert_same((autofree(Woods.sprite("wheat_gold_1")) as Sprite2D).material, Woods.material("wade"), "the wheat whole round whoever stands in it")
+	assert_ne(Woods.material("wade").get_shader_parameter("still"), true, "and in the wind")
 	for piece: String in ["boulder", "rock_1", "log_1", "stump_2", "mushroom_1"]:
 		assert_same((autofree(Woods.sprite(piece)) as Sprite2D).material, Woods.material("still"), "%s stands still" % piece)
 

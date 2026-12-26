@@ -105,16 +105,15 @@ static func _decor_hamlet(view: MapView) -> void:
 				else:
 					_stand_thing(view, art, cell)
 			"flat":
-				var flat := Sprite2D.new()
-				# The pack's tiles lie flat too (the Reach's fields, PIX-397),
-				# toned as the ground they are sown in.
-				flat.texture = PunyProps.texture(piece["tile"]) if piece.has("tile") else HamletArt.texture(art)
-				if piece.has("tile"):
-					flat.material = view.ground_tint
-				flat.centered = false
-				flat.position = Vector2(cell * TILE) + (Vector2.ZERO if piece.has("tile") else HamletArt.corner(art))
-				flat.add_to_group("decor")
-				view.ground.add_child(flat)
+				# A field's cell (Farmland): what stands in it, in the wind, and
+				# what lies on its soil.
+				for one: Array in piece.get("grows", []):
+					if WorldArt.about(Woods.FAMILY, one[0]).has("lies"):
+						_lay(view, WorldArt.texture(Woods.FAMILY, one[0]), Vector2(cell * TILE) + one[1] - WorldArt.foot(Woods.FAMILY, one[0]))
+					else:
+						view.add_wood(one[0], Vector2(cell * TILE) + one[1])
+				if art != "":
+					_lay(view, HamletArt.texture(art), Vector2(cell * TILE) + HamletArt.corner(art))
 			"moored":
 				var boat := AnimatedSprite2D.new()
 				boat.sprite_frames = HamletArt.afloat(piece["art"])
@@ -126,7 +125,7 @@ static func _decor_hamlet(view: MapView) -> void:
 				# Moored off a pier beside it by its foam's pad, so its spray
 				# never lands on the planks (PIX-532).
 				var off := mooring(view.data.grid, cell, HamletArt.cells_wide(String(piece["art"])))
-				stand_on(view, boat, cell, Vector2(off - HamletArt.AFLOAT_PAD, TILE - boat.sprite_frames.get_frame_texture("default", 0).get_height() + HamletArt.AFLOAT_SINK))
+				stand_on(view, boat, cell, HamletArt.corner(piece["art"]) + Vector2(off - HamletArt.AFLOAT_PAD, HamletArt.AFLOAT_SINK))
 			_:
 				if piece.get("lamp", false):
 					# A wayside lamp (PIX-397): the town's street lamp, its foot,
@@ -144,12 +143,12 @@ static func _decor_hamlet(view: MapView) -> void:
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
-				if piece.has("tile") and Yards.grows(piece["tile"]):
-					view.add_wood(Yards.GROWN[piece["tile"]][0], Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 1))
+				if piece.has("grows"):
+					view.add_wood(piece["grows"], Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 1))
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
-				var root := _stand_thing(view, art, cell) if HamletArt.ours(art) else _stand_piece(view, piece)
+				var root := _stand_thing(view, art, cell, piece.get("shift", Vector2i.ZERO)) if HamletArt.ours(art) else _stand_piece(view, piece)
 				if art == "lamp_post":
 					PropsLayer.lamp_shadow(view, cell, HamletArt.size(art).y)
 				if piece["kind"] == "stand":
@@ -159,36 +158,33 @@ static func _decor_hamlet(view: MapView) -> void:
 						_add_shine(view, root, cell, art)
 
 
-## One of our own things on the cells from `cell` on (PropsLayer.stand_thing):
-## its root. A lamp's stands unlit; `_add_shine` lights it.
-static func _stand_thing(view: MapView, art: String, cell: Vector2i) -> Node2D:
+## A picture lying flat on the ground, its top left at `at`.
+static func _lay(view: MapView, picture: Texture2D, at: Vector2) -> void:
+	var flat := Sprite2D.new()
+	flat.texture = picture
+	flat.centered = false
+	flat.position = at
+	flat.add_to_group("decor")
+	view.ground.add_child(flat)
+
+
+## One of our own things on the cells from `cell` on (PropsLayer.stand_thing),
+## `shift` pixels off its place there: its root. A lamp's stands unlit;
+## `_add_shine` lights it.
+static func _stand_thing(view: MapView, art: String, cell: Vector2i, shift := Vector2i.ZERO) -> Node2D:
 	var root := stand_on(view, Node2D.new(), cell, Vector2(0, TILE))
 	root.get_child(0).free()
-	PropsLayer.stand_thing(root, PropsLayer.in_snow(view, cell, "lamp_post_off" if art == "lamp_post" else art), Vector2(HamletArt.cells_wide(art) * TILE / 2.0, 0))
+	PropsLayer.stand_thing(root, PropsLayer.in_snow(view, cell, "lamp_post_off" if art == "lamp_post" else art), Vector2(HamletArt.cells_wide(art) * TILE / 2.0, 0) + Vector2(shift))
 	return root
 
 
-## A piece without a picture in `things` yet, on its cell: HamletArt's rows, or
-## one of the pack's own a tile high, with the tile over it for one two tall
-## (Hamlet.TOPS). What hangs moves in the wind (PIX-521, PIX-581): a net on a
-## wall or a rack, and a banner's two tiles as one cloth. Its root.
+## A piece without a picture in `things` yet, on its cell: HamletArt's rows.
+## Its root.
 static func _stand_piece(view: MapView, piece: Dictionary) -> Node2D:
-	var art: String = piece.get("art", "")
 	var still := Sprite2D.new()
 	still.centered = false
-	still.texture = PunyProps.texture(piece["tile"]) if piece.has("tile") else HamletArt.texture(art)
-	var root := stand_on(view, still, piece["cell"], Vector2(int(piece.get("shift", 0)), 0) + (Vector2.ZERO if piece.has("tile") else HamletArt.corner(art)))
-	if SWAY_ART.has(art):
-		sway(still, SWAY_ART[art])
-	elif piece.has("banner"):
-		sway(still, SWAY_BANNER.merged({"from_row": 0.0 if int(piece["tile"]) == Hamlet.BANNERS[piece["banner"]][0] else float(TILE)}))
-	if piece.has("top"):
-		var top := Sprite2D.new()
-		top.centered = false
-		top.texture = PunyProps.texture(piece["top"])
-		top.position = still.position - Vector2(0, TILE)
-		root.add_child(top)
-	return root
+	still.texture = HamletArt.texture(piece["art"])
+	return stand_on(view, still, piece["cell"], Vector2(piece.get("shift", Vector2i.ZERO)) + HamletArt.corner(piece["art"]))
 
 
 ## The bunting over the City's square (PIX-382, Yards): from the lamp half

@@ -305,6 +305,16 @@ static func _plan_streets(view: MapView) -> void:
 	view.worn_paving = Streets.worn(view.data.id, view.data.grid, view.streets, tier)
 	var laid := view.streets.merged(Farmland.tilled(view.data, tier))
 	var ground := view.ground_layer.material as ShaderMaterial
+	# A floor painted whole (the town's square) lies over the bare ground of
+	# its cells, which no look paves.
+	var painted := Streets.floor_of(view.data.id, tier)
+	if not painted.is_empty():
+		for cell: Vector2i in view.streets:
+			if (painted["rect"] as Rect2i).has_point(cell):
+				laid.erase(cell)
+		ground.set_shader_parameter("floor_life", true)
+		ground.set_shader_parameter("floor_origin", Vector2(painted["at"] * MapView.TILE))
+		view.ground_plans["floor"] = (load(painted["art"]) as Texture2D).get_image()
 	if not laid.is_empty():
 		ground.set_shader_parameter("paved_life", true)
 		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, Streets.trodden(view.data.id), view.kept.crowns_toned)

@@ -42,7 +42,7 @@ const SMALL_WELL_FOOT := Rect2(1, 3, 14, 13)
 ## picture threw the whole well's block of shadow over the green).
 const WELL_FOOT := Rect2(2, 0, 28, 16)
 const WELL_ROOF := Rect2(2, -32, 28, 32)
-const BASIN_FOOT := Rect2(3, 4, 26, 28)
+const BASIN_FOOT := Rect2(-15, -9, 46, 39)
 const STALL_FOOT := Rect2(0, 2, 32, 14)
 const CHEST_FOOT := Rect2(1, 3, 14, 13)
 
@@ -101,7 +101,8 @@ static func _prop(kind: String, cell: Vector2i, art: String, foot: Rect2) -> Dic
 
 
 ## A well standing in paving all round is the square's fountain (tier 3's
-## centrepiece): a 2x2 basin when the paving reaches round it. Elsewhere the
+## centrepiece): its steps lie three cells by three round it, the paving
+## reaching all about. Elsewhere the
 ## roofed well, two cells wide when the cell to its right is free ground;
 ## else the small stone well.
 static func _well(grid: Dictionary, cell: Vector2i) -> Dictionary:
@@ -110,9 +111,13 @@ static func _well(grid: Dictionary, cell: Vector2i) -> Dictionary:
 	)
 	var room := func(cells: Array, ground: Array) -> bool:
 		return cells.all(func(c: Vector2i) -> bool: return grid.get(c, "") in ground)
-	if paved and room.call([cell + Vector2i(1, 0), cell + Vector2i(0, 1), cell + Vector2i(1, 1)], ["path"]):
+	var steps := []
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			steps.append(cell + Vector2i(x, y))
+	if paved and room.call(steps.filter(func(c: Vector2i) -> bool: return c != cell), ["path"]):
 		var fountain := _prop("fountain", cell, "fountain", BASIN_FOOT)
-		fountain["covers"] = [cell, cell + Vector2i(1, 0), cell + Vector2i(0, 1), cell + Vector2i(1, 1)]
+		fountain["covers"] = steps
 		return fountain
 	if not paved and room.call([cell + Vector2i(1, 0)], ["grass"]):
 		var well := _prop("well", cell, "well", WELL_FOOT)
