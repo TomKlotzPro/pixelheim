@@ -11,30 +11,30 @@ extends Node
 ## Which of GameState's signals reach it is the world's wiring.
 
 var world: World
-## The HUD's layer (over the glow's, PIX-222).
+## The HUD's layer (over the glow's).
 var root: CanvasLayer
 var hints := HudHints.new(self)
 var cards := HudCards.new(self)
 var next := HudNext.new(self)
 ## Day/night tint, under the HUD widgets and over the world.
 var sky_overlay: ColorRect
-## A hurt's faint red at the screen's edges (PIX-447), over the tint.
+## A hurt's faint red at the screen's edges, over the tint.
 var hurt_edge: HurtEdge
 var arrow: HudArrow
 ## The hero's dock: health, resource, xp, gold, the screens.
 var dock: HudDock
 var boss_bar: BossBar
 var nameplate: HudNameplate
-## The boss slayer's edge while it lasts (PIX-232): a small plate at the top
+## The boss slayer's edge while it lasts: a small plate at the top
 ## left, its time running down.
 var edge_plate: PanelContainer
 ## The companion's name and health while he walks with the hero.
 var companion_plate: CompanionPlate
-## The hour (PIX-246) at the top right: a window on the sky and the time. A
+## The hour at the top right: a window on the sky and the time. A
 ## quest's run clock and a scene's keys stand under it (UNDER_CLOCK).
 var clock_plate: SkyClock
 const UNDER_CLOCK := 104.0
-## The quill beside the clock (PIX-302 step 4): it writes as a moment is
+## The quill beside the clock: it writes as a moment is
 ## saved.
 var quill: SkyClock.Quill
 ## Where a title card stands when nothing's in its way (stand_clear).
@@ -42,12 +42,12 @@ const CARD_TOP := 140.0
 ## The hero's figure about their feet, in the world's pixels: what a title
 ## card never stands on.
 const HERO_BODY := Rect2(-8, -22, 16, 26)
-## The gap a plate standing by another keeps (PIX-537).
+## The gap a plate standing by another keeps.
 const LINE_GAP := 6.0
 
 
 ## The Next line looks again as a talk closes: a quest handed in or taken
-## moves it on with its plate (PIX-657: « Hand it in to Innkeeper Sela »
+## moves it on with its plate (« Hand it in to Innkeeper Sela »
 ## stood under « Quest complete » until the next look, up to half a second).
 func _ready() -> void:
 	GameState.dialogue_closed.connect(next.talk_closed)
@@ -59,7 +59,7 @@ func _ready() -> void:
 ## at once, and again as the window changes.
 func build() -> void:
 	var hud := CanvasLayer.new()
-	# Over the glow's layer (PIX-222: LightRig.GLOW_LAYER), so it never blooms.
+	# Over the glow's layer (LightRig.GLOW_LAYER), so it never blooms.
 	hud.layer = 2
 	world.add_child(hud)
 	# Day/night tint sits under the HUD widgets, over the world.
@@ -71,7 +71,7 @@ func build() -> void:
 	hurt_edge.world = world
 	hud.add_child(hurt_edge)
 	# Under the HUD's words, just over the sky's tint and a hurt's red
-	# (PIX-343: it stood on the battle log's line), and not before there is
+	# (it stood on the battle log's line), and not before there is
 	# somewhere to point.
 	arrow = HudArrow.new()
 	arrow.hud = self
@@ -101,7 +101,7 @@ func hint(id: String, values := {}, key := "") -> void:
 	hints.hint(id, values, key)
 
 
-## The HUD's 1280x720 layout on the screen as it is (PIX-162): along the
+## The HUD's 1280x720 layout on the screen as it is: along the
 ## bottom, centred across, its top pieces along the top, with the sky's tint
 ## edge to edge. On a desktop the canvas is 1280x720 and nothing moves.
 func place() -> void:
@@ -113,7 +113,7 @@ func place() -> void:
 	hurt_edge.position = sky_overlay.position
 	hurt_edge.size = sky_overlay.size
 	# On a phone the log's line, a tip among them, starts past the thumbstick
-	# (PIX-433: it ran under it).
+	# (it ran under it).
 	if Touch.enabled():
 		world.messages.log_box.position.x = Touch.log_left(Touch.view_size(world), Touch.css(world, 1.0)) - root.offset.x
 	_place_top()
@@ -144,23 +144,23 @@ func update_objective() -> void:
 	next.fade_line()
 
 
-## A message and the log stand over the dock, never on it (PIX-571).
+## A message and the log stand over the dock, never on it.
 func _place_words() -> void:
 	var messages: Messages = world.messages
 	# A message stands over the dock and grows upward, so a long one (a
 	# barred gate, a quest's words) never runs under it. Fitted from the
-	# moment it is up, before it shows (PIX-543: the first of a session, not
+	# moment it is up, before it shows (the first of a session, not
 	# laid out yet, stood a screen high as it faded in).
 	var under: float = world.camera_rig.dock_top()
 	if messages.up():
 		messages.fit()
 	messages.message_box.position.y = under - LINE_GAP - messages.message_box.size.y
-	# The battle log stands on the dock, or on a message (PIX-211), and grows
+	# The battle log stands on the dock, or on a message, and grows
 	# upward, so a long kill never runs into either.
 	if messages.message_box.modulate.a > 0.0:
 		under = messages.message_box.position.y
 	if dock != null:
-		under = minf(under, dock.corner_top())
+		under = minf(under, dock.plate.corner_top())
 	messages.log_box.reset_size()
 	messages.log_box.position.y = under - LINE_GAP - messages.log_box.size.y
 
@@ -171,7 +171,7 @@ func stand_clear(card: Control) -> void:
 	card.position.y = TextBudget.spot(_card_clear_of(), at, 14.0, words_top() - 6.0, 6.0)
 
 
-## The card up keeps off the hero (PIX-571: « Pixelheim », placed as the
+## The card up keeps off the hero (« Pixelheim », placed as the
 ## town was entered and before the camera had come to the hero, stood on
 ## them at the gate): each frame, moved only once the hero's figure meets
 ## it, or a foe's label does, so it never drifts about.
@@ -180,7 +180,7 @@ func update_card() -> void:
 	if not cards.card_up():
 		return
 	var plate := cards.last_card.get_rect().grow(6.0)
-	# Off a foe's label too (PIX-602), but only out of a fight: in one the
+	# Off a foe's label too, but only out of a fight: in one the
 	# foes run about, and the card would be moved about by them.
 	var on_label := world.foes != null and not world.foes.in_fight() and (_foe_labels() + folk_marked()).any(func(label: Rect2) -> bool: return plate.intersects(label))
 	if on_label or (world.player != null and plate.intersects(hero_on_screen())) or _door_plate().intersects(plate) or _on_the_bar().intersects(plate):
@@ -189,7 +189,7 @@ func update_card() -> void:
 
 ## What a title card stands clear of, on the screen: the boss bar while it
 ## shows, how far what rises over the world may yet go (WorldFx.reach), the
-## hero, the foes' level tags and names (PIX-602: « The Whispering
+## hero, the foes' level tags and names (« The Whispering
 ## Forest » stood on Old Greymaw's name, idle in his lair, for its three
 ## seconds, and on a pack's tags by its camp), a boss as it falls (the
 ## Victory card hid half of the Tidecaller's), and a villager with a mark.
@@ -210,7 +210,7 @@ func _card_clear_of() -> Array[Rect2]:
 	for foe: Enemy in get_tree().get_nodes_in_group("mobs"):
 		if (foe.dying or foe.stood_down) and Bestiary.fights_like_boss(foe.fighter):
 			taken.append(to_screen(foe.drawing.figure()))
-	# A door's plate (PIX-689: « The Old Kings' Hoard » stood on the way
+	# A door's plate (« The Old Kings' Hoard » stood on the way
 	# out's « Up to the mountain road »).
 	if _door_plate().has_area():
 		taken.append(_door_plate())
@@ -256,7 +256,7 @@ func _foe_labels() -> Array[Rect2]:
 
 
 ## The HUD's plates at the top where they stand over the world, for what
-## rises there to stay under (WorldFx.keep_clear, PIX-345): the boss bar
+## rises there to stay under (WorldFx.keep_clear): the boss bar
 ## while it shows, a title card, the Next line.
 func plates_over() -> Array[Rect2]:
 	var plates: Array[Rect2] = []
@@ -282,7 +282,7 @@ func to_world(rect: Rect2) -> Rect2:
 
 
 ## Whether `rect`, in the world, stands behind the door's plate up now
-## (PIX-692: the E cap over a signpost or the house door's sign, under it).
+## (the E cap over a signpost or the house door's sign, under it).
 func behind_plate(rect: Rect2) -> bool:
 	return _door_plate().has_area() and to_screen(rect).intersects(_door_plate())
 
@@ -293,15 +293,15 @@ func hero_on_screen() -> Rect2:
 
 
 ## Where the HUD's words begin (`words_top`) in the world, for what stands
-## in the world and must stay out of them (the E prompt, PIX-590).
+## in the world and must stay out of them (the E prompt).
 func words_top_in_world() -> float:
 	return to_world(Rect2(0.0, words_top(), 0.0, 0.0)).position.y
 
 
-## The top of the HUD's words over the dock (PIX-345), or the dock's: a
+## The top of the HUD's words over the dock, or the dock's: a
 ## message's plate while it shows, the battle log while it holds a line (the
 ## floor's name on entering it, which the arrow stood on). Only a plate laid
-## out on the screen counts (PIX-378: one not laid out yet, its wrapping
+## out on the screen counts (one not laid out yet, its wrapping
 ## words measured at no width, stood far over the top and the arrow's area
 ## came out negative).
 func words_top() -> float:
@@ -314,8 +314,8 @@ func words_top() -> float:
 	return top
 
 
-## Where the dock, the clock and the quill stand while the HUD shows
-## (PIX-346): what a screen's words keep off (Layout.over). The quill's
+## Where the dock, the clock and the quill stand while the HUD shows:
+## what a screen's words keep off (Layout.over). The quill's
 ## place counts while it waits, since any moment's save writes there.
 func shown() -> Array[Rect2]:
 	var out: Array[Rect2] = []
@@ -330,7 +330,7 @@ func shown() -> Array[Rect2]:
 	return out
 
 
-## The boss slayer's edge (PIX-232) at the top left while it lasts, its
+## The boss slayer's edge at the top left while it lasts, its
 ## minutes and seconds running down; gone with it.
 func update_edge() -> void:
 	var left: float = GameState.spoils.slayer_left
@@ -359,17 +359,17 @@ func update_companion() -> void:
 		if companion_plate != null:
 			companion_plate.free()
 			companion_plate = null
-			dock.company.hide()
+			dock.plate.company.hide()
 			dock.plate.reset_size()
 		return
 	if companion_plate == null:
 		companion_plate = CompanionPlate.new()
-		dock.company.add_child(companion_plate)
-		dock.company.show()
+		dock.plate.company.add_child(companion_plate)
+		dock.plate.company.show()
 	companion_plate.show_of(world.companion)
 
 
-## The clock as the steps stand (PIX-246), or at `steps` (the dawn's, PIX-346);
+## The clock as the steps stand, or at `steps` (the dawn's);
 ## redrawn only when the minute turns.
 func update_clock(steps := -1.0) -> void:
 	if root == null:
@@ -386,12 +386,12 @@ func update_clock(steps := -1.0) -> void:
 func on_hp_changed(hp: int, max_hp: int) -> void:
 	dock.refresh()
 	# Hurt with a potion on them, on the first night or after: the key that
-	# drinks it, once (PIX-197, PIX-694).
+	# drinks it, once.
 	if hints.hint_there("heal"):
 		hint("heal")
 
 
-## A save made (GameState.saved, PIX-302 step 4): a moment's has the quill
+## A save made (GameState.saved): a moment's has the quill
 ## write, a night's sleep's with "Saved" under it; the quiet ones, every
 ## few seconds as the hero walks, show nothing, or it would never stop.
 func on_saved(how: int) -> void:

@@ -513,11 +513,11 @@ func press_heal() -> void:
 	if dead:
 		return
 	if GameState.upkeep.potions_left() == 0:
-		_refuse(Text.t("No potions left."), HudDock.POTION)
+		_refuse(Text.t("No potions left."), HudSlots.POTION)
 	elif GameState.hero.hp >= int(GameState.hero.stats["maxHp"]):
-		_refuse(Text.t("You're already at full health."), HudDock.POTION)
+		_refuse(Text.t("You're already at full health."), HudSlots.POTION)
 	elif not may_drink():
-		_not_ready(HudDock.POTION)
+		_not_ready(HudSlots.POTION)
 	else:
 		press_drink()
 
@@ -525,7 +525,7 @@ func press_heal() -> void:
 ## `item_id` drunk (the one that fits best, unnamed) as soon as the hero's
 ## hands are free.
 func press_drink(item_id := "") -> void:
-	_press(_can_drink, _drink.bind(item_id), SKILL_KEPT_SECONDS, _not_ready.bind(HudDock.POTION))
+	_press(_can_drink, _drink.bind(item_id), SKILL_KEPT_SECONDS, _not_ready.bind(HudSlots.POTION))
 
 
 ## Whether a drink asked for now would start, but for a swing or a roll to
@@ -611,7 +611,7 @@ func _fire_kept() -> void:
 func _not_ready(index: int) -> void:
 	Sound.play("skill_refused")
 	if world.hud.dock != null:
-		world.hud.dock.refuse(index)
+		world.hud.dock.skills_row.refuse(index)
 
 
 ## A screen opening holds the world still: the press kept goes, or it would
@@ -655,7 +655,7 @@ func _past_strike() -> bool:
 func _heading() -> Vector2:
 	if scripted_dir != Vector2.ZERO:
 		return scripted_dir
-	if world.hud.dock != null and world.hud.dock.steering():
+	if world.hud.dock != null and world.hud.dock.menu.steering():
 		return Vector2.ZERO
 	return Input.get_vector("move_left", "move_right", "move_up", "move_down")
 

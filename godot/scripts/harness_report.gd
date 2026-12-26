@@ -212,7 +212,7 @@ func field_ailing() -> String:
 	var shows: PackedStringArray = []
 	if world.player.sprite.modulate != Color(1, 1, 1, world.player.sprite.modulate.a):
 		shows.append("tint")
-	if world.hud.dock.health_holds() == kind:
+	if world.hud.dock.plate.health_holds() == kind:
 		shows.append("bar")
 	return "%s:%s" % [kind, ",".join(shows)]
 
@@ -439,10 +439,10 @@ func field_dockmenu() -> String:
 	if not dock.menu.visible:
 		return ""
 	var lines: PackedStringArray = []
-	for at in dock.menu_lines.size():
-		var row: Dictionary = dock.menu_lines[at]
+	for at in dock.menu.menu_lines.size():
+		var row: Dictionary = dock.menu.menu_lines[at]
 		if (row["line"] as Control).visible:
-			lines.append("[%s]" % row["id"] if at == dock.menu_focus else String(row["id"]))
+			lines.append("[%s]" % row["id"] if at == dock.menu.menu_focus else String(row["id"]))
 	var menu: Rect2 = dock.menu.get_global_rect()
 	# Clear of the pieces it opens over.
 	var fits: bool = Rect2(0, 0, 1280, 720).encloses(menu) and menu.end.y <= dock.menu_button.global_position.y
@@ -465,7 +465,7 @@ func field_dressed() -> String:
 func field_drunk() -> String:
 	if world.player == null or world.hud.dock == null or (world.player.drunk == 0 and not flags.has("--potions")):
 		return ""
-	var slot: Dictionary = world.hud.dock.potion
+	var slot: Dictionary = world.hud.dock.skills_row.potion
 	return "%d dock %s %s" % [world.player.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"] as Label).text.trim_prefix("x")]
 
 
@@ -1387,7 +1387,7 @@ func field_toast() -> String:
 			wrong.append("off")
 		if hud.next.objective_box.modulate.a > 0.0 and rect.intersects(hud.next.objective_box.get_global_rect()):
 			wrong.append("tracker")
-		if rect.end.y > hud.dock.corner_top():
+		if rect.end.y > hud.dock.plate.corner_top():
 			wrong.append("dock")
 	if messages.message_box.modulate.a > 0.0:
 		wrong.append("plate")

@@ -52,7 +52,7 @@ func _play(seconds: float) -> void:
 
 
 func _calm_down() -> void:
-	_play(HudDock.REST_AFTER_S + HudDock.REST_FADE_S + 0.2)
+	_play(HudSlots.REST_AFTER_S + HudSlots.REST_FADE_S + 0.2)
 
 
 func _seen() -> float:
@@ -62,9 +62,9 @@ func _seen() -> float:
 func test_the_skills_rest_in_calm_play_and_the_hero_stays_read() -> void:
 	await _lend()
 	assert_eq(_seen(), 1.0, "there as the game opens")
-	_play(HudDock.REST_AFTER_S - 0.2)
+	_play(HudSlots.REST_AFTER_S - 0.2)
 	assert_eq(_seen(), 1.0, "not before a while of calm")
-	_play(HudDock.REST_FADE_S + 0.4)
+	_play(HudSlots.REST_FADE_S + 0.4)
 	assert_eq(_seen(), 0.0, "then gone")
 	assert_eq([dock.plate.modulate.a, dock.menu_button.modulate.a], [1.0, 1.0], "health, energy, level, gold and the Menu stay")
 	assert_false(dock.pieces().any(func(piece: Rect2) -> bool: return piece.intersects(dock.skills_row.get_global_rect())), "and leaves its place to the world")
@@ -85,9 +85,9 @@ func test_what_matters_brings_them_back_at_once() -> void:
 		"a potion found": [func() -> void:
 			GameState.pack.items["potion_hp"] = int(GameState.pack.items.get("potion_hp", 0)) + 1
 			dock.refresh(), func() -> void: pass],
-		"a key pressed for nothing": [func() -> void: dock.refuse(HudDock.POTION), func() -> void: pass],
+		"a key pressed for nothing": [func() -> void: dock.skills_row.refuse(HudSlots.POTION), func() -> void: pass],
 		"a cast": [func() -> void: dock.world.player.skill_ready = false, func() -> void: dock.world.player.skill_ready = true],
-		"the menu opened": [func() -> void: dock.toggle_menu(), func() -> void: dock.toggle_menu()],
+		"the menu opened": [func() -> void: dock.menu.toggle_menu(), func() -> void: dock.menu.toggle_menu()],
 	}
 	for cause: String in causes:
 		_calm_down()
@@ -122,14 +122,14 @@ func test_the_option_keeps_them_and_reduce_motion_never_fades() -> void:
 	assert_eq(_seen(), 1.0, "Options: HUD always shown")
 	GameState.settings.hud_always = false
 	GameState.settings.reduce_motion = true
-	dock.wake()
+	dock.skills_row.wake()
 	var between := false
 	for _frame in 300:
 		dock._process(1.0 / 30.0)
 		between = between or (_seen() > 0.0 and _seen() < 1.0)
 	assert_eq(_seen(), 0.0, "resting all the same")
 	assert_false(between, "there or not there, never on its way")
-	assert_false(HudDock.rests(1000.0, true))
+	assert_false(HudSlots.rests(1000.0, true))
 
 
 ## The option travels with the settings, not the save.
@@ -162,7 +162,7 @@ func test_calm_play_covers_less_than_half_of_what_the_bar_did() -> void:
 func test_a_key_with_no_skill_draws_no_slot() -> void:
 	await _lend()
 	var held := Skills.docked(GameState.hero).filter(func(skill: Dictionary) -> bool: return not skill.is_empty()).size()
-	assert_eq(dock.slots.filter(func(slot: Dictionary) -> bool: return (slot["slot"] as Control).visible).size(), held)
+	assert_eq(dock.skills_row.slots.filter(func(slot: Dictionary) -> bool: return (slot["slot"] as Control).visible).size(), held)
 
 
 ## A skill the hero can't pay for, or the last potion drunk, dims its icon
@@ -173,7 +173,7 @@ func test_a_spent_slot_keeps_its_key_and_its_count_legible() -> void:
 	GameState.pack.items.clear()
 	dock.refresh()
 	dock._process(0.0)
-	for on: Dictionary in [dock.slots[0], dock.potion]:
+	for on: Dictionary in [dock.skills_row.slots[0], dock.skills_row.potion]:
 		assert_lt((on["art"] as CanvasItem).modulate.a, 1.0, "its icon dim")
 		for piece: CanvasItem in [on["slot"], on["key"], on["cost"]]:
 			assert_eq(piece.modulate.a * piece.self_modulate.a, 1.0, str(piece.name))
@@ -198,13 +198,13 @@ func test_the_fullest_hud_keeps_its_pieces_apart() -> void:
 		await wait_process_frames(3)
 		var bar := Control.new()
 		bar.custom_minimum_size = Vector2(200, 20)
-		dock.company.add_child(bar)
-		dock.company.show()
+		dock.plate.company.add_child(bar)
+		dock.plate.company.show()
 		await wait_process_frames(3)
 		var line := bar.get_global_rect()
 		assert_true(dock.plate.get_global_rect().encloses(line), "%s: a companion's line has its place" % code)
-		assert_gte((dock.bars["hp"]["tube"] as Control).get_global_rect().position.y, line.end.y, "over the hero's")
-		assert_lte(dock.corner_top(), line.position.y, "and the log's lines stand over it")
+		assert_gte((dock.plate.bars["hp"]["tube"] as Control).get_global_rect().position.y, line.end.y, "over the hero's")
+		assert_lte(dock.plate.corner_top(), line.position.y, "and the log's lines stand over it")
 		assert_true(dock.points.visible and dock.points_label.text == "+27", "%s: points waiting are counted" % code)
 		var pieces := dock.pieces()
 		assert_eq(pieces.size(), 4)
@@ -226,7 +226,7 @@ func test_on_touch_the_potion_stands_clear_of_the_menu() -> void:
 	dock._process(0.0)
 	await wait_process_frames(3)
 	Touch.forced = false
-	var slot := (dock.potion["slot"] as Control).get_global_rect()
+	var slot := (dock.skills_row.potion["slot"] as Control).get_global_rect()
 	assert_gte(dock.menu_button.position.x - slot.end.x, 40.0)
 	assert_gt(dock.skills_row.position.x, dock.plate.get_rect().end.x)
 
@@ -242,7 +242,7 @@ func test_a_slip_stands_clear_of_every_piece() -> void:
 		dock.refresh()
 		dock._process(0.0)
 		await wait_process_frames(3)
-		var all: Array = dock.slots.map(func(slot: Dictionary) -> Control: return slot["slot"]) + [dock.potion["slot"]]
+		var all: Array = dock.skills_row.slots.map(func(slot: Dictionary) -> Control: return slot["slot"]) + [dock.skills_row.potion["slot"]]
 		for on: Control in all:
 			dock._over = on
 			dock._show_slip()

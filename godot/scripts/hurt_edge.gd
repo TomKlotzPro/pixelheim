@@ -10,7 +10,6 @@ extends TextureRect
 ## with the HUD for a screen or a cutscene. A code-made gradient: nothing
 ## to draw.
 
-const Dock := preload("res://scripts/hud_dock.gd")
 const RED := Color(0.8, 0.04, 0.12)
 ## A hit's flash at the very edge: the faintest scratch, and a fifth of
 ## health or more at once. Faint, as Tom wants the screen kept.
@@ -69,9 +68,9 @@ static func flash_alpha(share: float) -> float:
 
 func _process(delta: float) -> void:
 	var hero := GameState.hero
-	var low: bool = Dock.low_hp(hero.hp, int(hero.stats["maxHp"])) and world != null and world.foes.in_fight()
+	var low: bool = HudCorner.low_hp(hero.hp, int(hero.stats["maxHp"])) and world != null and world.foes.in_fight()
 	_low = move_toward(_low, 1.0 if low else 0.0, delta / BREATH_IN_S)
-	var breath := _low * lerpf(BREATH.x, BREATH.y, 0.5 if GameState.settings.reduce_motion else Dock.beat())
+	var breath := _low * lerpf(BREATH.x, BREATH.y, 0.5 if GameState.settings.reduce_motion else HudCorner.beat())
 	var shown := maxf(flash, breath)
 	# Nothing drawn while there's nothing to show.
 	visible = shown > 0.0

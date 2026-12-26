@@ -1,7 +1,7 @@
 class_name CompanionPlate
 extends HBoxContainer
 ## areas: screen combat
-## The companion's line over the hero's tubes (HudDock.company): his name and
+## The companion's line over the hero's tubes (HudCorner.company): his name and
 ## a small tube, red as the hero's own is; grey and filling while he sits a
 ## knock out. Small on purpose: he never dies, so it is a glance, not a worry.
 

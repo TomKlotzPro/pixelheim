@@ -4,7 +4,6 @@ extends GutTest
 ## where their phases turn.
 
 const BossBarScript := preload("res://scripts/boss_bar.gd")
-const HudDockScript := preload("res://scripts/hud_dock.gd")
 const SoundScript := preload("res://scripts/sound.gd")
 const HurtEdgeScript := preload("res://scripts/hurt_edge.gd")
 const GameStateScript := preload("res://scripts/state/game_state.gd")
@@ -71,19 +70,19 @@ func test_a_named_foe_has_the_bar_without_a_bosss_notches() -> void:
 
 
 func test_low_health_is_below_a_quarter() -> void:
-	assert_true(HudDockScript.low_hp(24, 100))
-	assert_false(HudDockScript.low_hp(25, 100))
-	assert_false(HudDockScript.low_hp(0, 100), "the dead hear no heartbeat")
+	assert_true(HudCorner.low_hp(24, 100))
+	assert_false(HudCorner.low_hp(25, 100))
+	assert_false(HudCorner.low_hp(0, 100), "the dead hear no heartbeat")
 
 
 ## PIX-388: after a cast the veil covers the icons, then draws back up in
 ## whole art pixels as the skills' shared turn runs out.
 func test_the_turns_veil_draws_back_in_art_pixels() -> void:
-	assert_eq(HudDockScript.veil_height(36, 0.0, 1.0), 36.0, "all of it at once")
-	assert_eq(HudDockScript.veil_height(36, 1.0, 1.0), 0.0, "none once the turn has run")
-	assert_eq(HudDockScript.veil_height(36, 2.0, 1.0), 0.0, "never below none")
-	assert_eq(HudDockScript.veil_height(36, 0.5, 1.0), 18.0)
-	assert_eq(fmod(HudDockScript.veil_height(36, 0.3, 1.0), 2.0), 0.0, "whole art pixels")
+	assert_eq(HudSlots.veil_height(36, 0.0, 1.0), 36.0, "all of it at once")
+	assert_eq(HudSlots.veil_height(36, 1.0, 1.0), 0.0, "none once the turn has run")
+	assert_eq(HudSlots.veil_height(36, 2.0, 1.0), 0.0, "never below none")
+	assert_eq(HudSlots.veil_height(36, 0.5, 1.0), 18.0)
+	assert_eq(fmod(HudSlots.veil_height(36, 0.3, 1.0), 2.0), 0.0, "whole art pixels")
 
 
 func test_danger_has_its_sounds() -> void:
@@ -96,10 +95,10 @@ func test_danger_has_its_sounds() -> void:
 ## menu of screens lists skills 4-6 only for a pad, and only once learned.
 func test_the_menu_lists_skills_only_for_a_pad_and_once_learned() -> void:
 	var docked: Array = [{"name": "Strike"}, {}, {}, {"name": "Whirl"}, {}]
-	assert_false(HudDockScript.menu_skill_shown(false, docked, 3), "a keyboard has the 4 key")
-	assert_true(HudDockScript.menu_skill_shown(true, docked, 3))
-	assert_false(HudDockScript.menu_skill_shown(true, docked, 4), "nothing on 5 yet")
-	assert_false(HudDockScript.menu_skill_shown(true, docked, 5), "past the dock's skills")
+	assert_false(HudMenu.menu_skill_shown(false, docked, 3), "a keyboard has the 4 key")
+	assert_true(HudMenu.menu_skill_shown(true, docked, 3))
+	assert_false(HudMenu.menu_skill_shown(true, docked, 4), "nothing on 5 yet")
+	assert_false(HudMenu.menu_skill_shown(true, docked, 5), "past the dock's skills")
 
 
 ## Just enough of a world for the hurt edge: in a fight or not.

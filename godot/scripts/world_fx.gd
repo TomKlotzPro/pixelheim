@@ -609,7 +609,7 @@ func level_up_burst() -> void:
 	skill_flash(world.player.global_position, UiStyle.GOLD, true, world.player)
 	skill_flash(world.player.global_position + Vector2(0, -12), UiStyle.BRASS_LIGHT, true, world.player)
 	float_text(Text.t("LEVEL UP"), world.player.global_position + Player.OVER - Vector2(0, 18), UiStyle.GOLD, true)
-	world.hud.dock.flash_xp()
+	world.hud.dock.plate.flash_xp()
 
 
 ## A win floating up from where it was won (PIX-245: less to read in the

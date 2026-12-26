@@ -200,7 +200,7 @@ func step_journal() -> void:
 
 func step_dockmenu() -> void:
 	# The dock's menu of screens, opened as its button would.
-	world.hud.dock.toggle_menu()
+	world.hud.dock.menu.toggle_menu()
 	await h.get_tree().create_timer(0.2).timeout
 
 

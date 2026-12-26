@@ -1,19 +1,19 @@
 class_name HudHints
 extends RefCounted
 ## areas: screen
-## The first-time hints (PIX-160): what each says and when it is said, once per
+## The first-time hints: what each says and when it is said, once per
 ## player, on the battle log's place (Messages.hint_line). One waits its turn
 ## here while a title card or a boss's entrance has the screen, and shows only
 ## while what it is about is there.
 
 var hud: Hud
 ## The first-time hints waiting their turn ([id, values, the id it's seen
-## by], PIX-341: hints_wait).
+## by], hints_wait).
 var _held_hints: Array[Array] = []
 static var _hint_doc := {}
 static var _hint_generation := 0
-## A boss's entrance holds the hints this long after it sees the hero
-## (PIX-341): its rise, its bar, its words, the fight's first blows.
+## A boss's entrance holds the hints this long after it sees the hero: its
+## rise, its bar, its words, the fight's first blows.
 const BOSS_HINT_S := 6.0
 
 
@@ -21,8 +21,8 @@ func _init(of: Hud) -> void:
 	hud = of
 
 
-## A first-time hint (PIX-160): one short line on the battle log's place
-## (PIX-433: a big box over the view is what Tom can't stand, and two boxes
+## A first-time hint: one short line on the battle log's place
+## (a big box over the view is what Tom can't stand, and two boxes
 ## at once still less), saying what something is, once per player
 ## (GameSettings.hints_seen, `key` when one hint has many, a skill each) and
 ## never with hints off. It waits its turn among the log's lines and behind
@@ -39,13 +39,13 @@ func hint(id: String, values := {}, key := "") -> void:
 	if hints_wait():
 		_held_hints.append([id, values, seen_id])
 		return
-	# Its moment gone (held past it): no hint, still unseen (PIX-462).
+	# Its moment gone (held past it): no hint, still unseen.
 	if not hint_there(seen_id):
 		return
 	hud.world.messages.hint_line(seen_id, _hint_words.bind(id, values))
 
 
-## A hint's words, put together each time its line is said (PIX-638: a
+## A hint's words, put together each time its line is said (a
 ## skill's key, written as it was learned, was the old one once the skill
 ## moved on the Skills page before it closed): the player's keys as they
 ## are, and a value that is a Callable asked then. One that says "" (what it
@@ -54,7 +54,7 @@ func _hint_words(id: String, values: Dictionary) -> String:
 	if _hint_doc.is_empty() or _hint_generation != Text.generation:
 		_hint_doc = Text.localize(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/hints.json")))
 		_hint_generation = Text.generation
-	# A phone has no keys to name (PIX-436): the line for what it has on screen.
+	# A phone has no keys to name: the line for what it has on screen.
 	var text := Controls.say(String(_hint_doc[id].get("touch", _hint_doc[id]["text"]) if Touch.enabled() else _hint_doc[id]["text"]))
 	for name: String in values:
 		if not "{%s}" % name in text:
@@ -68,7 +68,7 @@ func _hint_words(id: String, values: Dictionary) -> String:
 
 
 ## A skill learned (GameState.skill_learned): the key it is on when its hint
-## shows, not when it was learned (PIX-638), or the Skills page's way to put
+## shows, not when it was learned, or the Skills page's way to put
 ## it on one when every key was taken.
 func skill_learned(entry: Dictionary, key: int) -> void:
 	var id := String(entry["id"])
@@ -78,7 +78,7 @@ func skill_learned(entry: Dictionary, key: int) -> void:
 	hint("skill" if key > 0 else "skill_full", {"skill": entry["name"], "slot": slot}, "skill:" + id)
 
 
-## The hint of the weapon's rhythm, then the last-instant roll's (PIX-693):
+## The hint of the weapon's rhythm, then the last-instant roll's:
 ## each on a fight after the one before was read, once the Night of Ash
 ## (which teaches the roll) is over.
 func hint_craft() -> void:
@@ -99,12 +99,12 @@ func hint_boards() -> void:
 	if cell.distance_to(Vector2(Town.bounty_board())) <= 2.0 \
 			and not Hunts.notices(GameState.questing.board_floors(), GameState.progression.hunted).is_empty():
 		hint("bounty")
-	# The post box past it, once it stands (PIX-320).
+	# The post box past it, once it stands.
 	if cell.distance_to(Vector2(Post.box_cell())) <= 2.0 and GameState.posting.is_open():
 		hint("post")
 
 
-## What a hint teaches, done before it was said (PIX-484: the journal's
+## What a hint teaches, done before it was said (the journal's
 ## came up after the journal had been opened): seen, and gone from the log
 ## and from those held back.
 func hint_learnt(seen_id: String) -> void:
@@ -125,7 +125,7 @@ func next_hint() -> void:
 		hint(held[0], held[1], held[2])
 
 
-## Whether a first-time hint waits its turn (PIX-341: the dodge's card
+## Whether a first-time hint waits its turn (the dodge's card
 ## opened over L'Appelle-Marée's bar, his name and his first words): while
 ## another is up or a title card is (a place's name, a boss's fall), and
 ## while a boss makes its entrance - the BOSS_HINT_S after it sees the hero,
@@ -138,7 +138,7 @@ func hints_wait() -> bool:
 
 
 ## Whether what a first-time hint is about is there, by the id it's seen by
-## (PIX-462: the roll's tip came up after the hounds were dead, the board's
+## (the roll's tip came up after the hounds were dead, the board's
 ## in the town hall): a foe for the roll, the board in sight for the board.
 ## A hint shows while it is, or not at all, left unseen for the next time.
 func hint_there(seen_id: String) -> bool:
@@ -156,10 +156,10 @@ func hint_there(seen_id: String) -> bool:
 		"heal":
 			return GameState.hero.hp > 0 and GameState.hero.hp * 2 < int(GameState.hero.stats["maxHp"]) and GameState.upkeep.potions_left() > 0
 		"lantern":
-			# Bought while it waited, the dawn come, or under the ground (PIX-530);
-			# only once the lamps are lit (PIX-543: the evening's rose passes
+			# Bought while it waited, the dawn come, or under the ground;
+			# only once the lamps are lit (the evening's rose passes
 			# LANTERN_DARK half an hour before them, and it said "Dark out?" in
-			# daylight); and never on a story night (PIX-535: over the Night of Bells'
+			# daylight); and never on a story night (over the Night of Bells'
 			# « Light the five lanterns » it pointed another way, as on the Ash).
 			var story := GameState.progression
 			return not Lights.carried(GameState.pack.items) and hud.world.lights.dark > Lights.LANTERN_DARK and DayNight.is_night(GameState.world.steps) and Lights.under_sky(hud.world.map) \

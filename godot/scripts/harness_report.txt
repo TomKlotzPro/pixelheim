@@ -133,7 +133,7 @@ shadows | on a map under the sky with anything casting a shadow: the trees, bush
 shortcut | on a dungeon floor with a shortcut out to its way in: open or shut (PIX-255)
 signposts | the signposts standing at the forks of the Post's roads on this map, by fork: gate,saltmere_fork (PIX-322)
 skillfx | the skills' and weapons' strips asked for on this visit, each once, in order, then how many sprites were drawn (none with motion reduced, the soft glow in their place): fireball,fire_burst drawn 2 (PIX-396)
-skillrow | the HUD's skills and potions by the Menu: shown, resting (faded away in calm play, HudDock.rests) or fading between the two
+skillrow | the HUD's skills and potions by the Menu: shown, resting (faded away in calm play, HudSlots.rests) or fading between the two
 slow | while the hero walks slower under a pack past what they can carry, as their walk last found it: the share of its pace they keep, 0.78 (PIX-679)
 soundtrack | with music: the soundtrack chosen (Options: Soundtrack) and the file playing for the track: orchestral orch_town.ogg
 speaker | who the open conversation is with, by id: innkeeper (PIX-283)

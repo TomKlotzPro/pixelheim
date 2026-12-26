@@ -1,7 +1,7 @@
 class_name SkyClock
 extends Control
 ## areas: screen
-## The clock (PIX-246): a window on the sky held in brass, the sun or the moon
+## The clock: a window on the sky held in brass, the sun or the moon
 ## going over the hills in it, and the time on a tag under it. The quill
 ## beside it (Quill) writes as a moment is saved.
 
@@ -74,7 +74,7 @@ func _draw() -> void:
 	draw_texture(HudArt.texture("sky_frame"), Vector2.ZERO)
 
 
-## The quill by the clock (PIX-302 step 4): after a save that keeps a
+## The quill by the clock: after a save that keeps a
 ## moment (a door, a chest, a step of a quest, buying, a screen left after
 ## a change) it writes a short line for about a second, cream ringed in the
 ## night like the marks (Marks.QUILL), then fades; after a night's sleep,

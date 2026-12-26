@@ -2,14 +2,14 @@ class_name HudCards
 extends RefCounted
 ## areas: screen
 ## The title cards over the world: a boss's fall, a beat of the story, the
-## name of the place the hero has come to (PlaceTitle, PIX-269). What a card
+## name of the place the hero has come to (PlaceTitle). What a card
 ## says, how it looks and how long it stays; where it stands clear is the HUD's
 ## (Hud.stand_clear).
 
 var hud: Hud
 ## The title card up last (title_card): a hint waits for it.
 var last_card: PanelContainer
-## Where the hero has come to (PlaceTitle, PIX-269): the place and region
+## Where the hero has come to (PlaceTitle): the place and region
 ## named last, when each name was last shown, and the card showing it now.
 var place_was := {}
 var place_shown := {}
@@ -17,7 +17,7 @@ var place_card: PanelContainer
 ## The name the card up shows (its title).
 var _place_named := ""
 ## What was noted before the card up was shown, [place_was, place_shown]:
-## a fight that begins under it takes it down and puts them back (PIX-601).
+## a fight that begins under it takes it down and puts them back.
 var _place_before: Array = []
 ## When it came up, and how long it takes to be read.
 var _place_at := 0.0
@@ -35,12 +35,12 @@ func card_up() -> bool:
 	return is_instance_valid(last_card) and not last_card.is_queued_for_deletion()
 
 
-## A title over the world for a moment (PIX-232: a boss's fall): the big
+## A title over the world for a moment (a boss's fall): the big
 ## word and a line under it on a card, held a beat, then faded. It runs
 ## on the real clock, so the boss's slow motion doesn't hold it. An empty
 ## line leaves the title alone on its plate. It stands at CARD_TOP, or as
 ## near as it can clear of what rises over the world, of the hero and of the
-## boss bar (PIX-345: the Victory card stood on what the boss's fall won,
+## boss bar (the Victory card stood on what the boss's fall won,
 ## its gold, its drops and LEVEL UP rising through its plate): under the
 ## hero, mostly, at a boss's fall.
 func title_card(title: String, line: String) -> PanelContainer:
@@ -92,7 +92,7 @@ static func card_plate(title: String, line: String) -> PanelContainer:
 	return card
 
 
-## Names where the hero has come to (PIX-269: the way between maps is the
+## Names where the hero has come to (the way between maps is the
 ## land itself, and the place says its name once you're there): the map's
 ## place on entering it, a region of the Ashenreach on walking into it, as
 ## a title card (PlaceTitle decides). `quiet` notes where they are without
@@ -103,13 +103,13 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 		_place_map = map
 		_place_regions = Atlas.names_regions(map)
 	var here := PlaceTitle.at(map, cell, _place_regions)
-	# A room names nothing, and no card stands over it (PIX-571: up out of
+	# A room names nothing, and no card stands over it (up out of
 	# the cellars, « The Greyhold Cellars » stood on over the keep's hall,
-	# place_was still naming them: PIX-371's rule, kept in a room too).
+	# place_was still naming them).
 	if here.is_empty():
 		_drop_place_card()
 		return
-	# Never opened over a fight (PIX-571: the forest's, mid-fight over the
+	# Never opened over a fight (the forest's, mid-fight over the
 	# camp): unnoted, so the first step once it is over names the place.
 	if hud.world.foes != null and hud.world.foes.in_fight():
 		return
@@ -117,7 +117,7 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 	var card := PlaceTitle.next(here, place_was, place_shown, GameClock.msec(), quiet)
 	if card.is_empty():
 		# A name shown lately stays quiet, but the card still up goes if it
-		# names where the hero no longer is (PIX-371: back over a line).
+		# names where the hero no longer is (back over a line).
 		if _place_named not in [place_was.get("place", ""), place_was.get("region", "")]:
 			_drop_place_card()
 		return
@@ -125,13 +125,13 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 	_place_before = before
 	_place_at = GameClock.seconds()
 	place_card = title_card(card[0], card[1])
-	# Silent until a take fits (PIX-414: no short clean one in the packs).
+	# Silent until a take fits (no short clean one in the packs).
 	Sound.play("place_card")
 	_place_named = card[0]
 
 
 ## A fight begun under a place's card takes it down, unnoted, so the first
-## step once it is over names the place (PIX-601: « The Whispering Forest »
+## step once it is over names the place (« The Whispering Forest »
 ## opened as Old Greymaw rose, and his name showed through it); one already
 ## read stays noted (« The Old Kings' Hoard » came three times on its floor,
 ## a fight after a fight, the last over the king's face).

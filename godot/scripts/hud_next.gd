@@ -1,8 +1,8 @@
 class_name HudNext
 extends RefCounted
 ## areas: screen
-## Where the hero is headed, and the line at the top left that says it
-## (PIX-144): "Next" on a red ribbon and the step on a strip of paper. The
+## Where the hero is headed, and the line at the top left that says it:
+## "Next" on a red ribbon and the step on a strip of paper. The
 ## arrow (HudArrow) and the map's goal read the lead here too. Where the line
 ## stands is the HUD's (Hud._place_top).
 
@@ -15,16 +15,16 @@ var objective_tag: Label
 ## The line's fade, in or out (fade_line).
 var _line_fade: Tween
 ## How wide the Next line's tag and words may run on one line: about half
-## the screen, clear of the clock (PIX-683: a long French step in Large
+## the screen, clear of the clock (a long French step in Large
 ## reading text ran off the screen). Past it they wrap (fit_line).
 const NEXT_WIDTH := 790.0
-## Where the hero is headed (Bearing, PIX-239): the Next line, the
+## Where the hero is headed (Bearing): the Next line, the
 ## map's goal and the arrow at the view's edge read it; looked at again
 ## twice a second.
 const BEARING_SECONDS := 0.5
 var bearing := {}
-## The main story's lead while a side quest or a bounty leads (Bearing.behind,
-## PIX-253 step 2): the map keeps it as a hollow gold diamond. {} while the
+## The main story's lead while a side quest or a bounty leads
+## (Bearing.behind): the map keeps it as a hollow gold diamond. {} while the
 ## story leads itself.
 var story := {}
 ## Whether the bearing is the main story's, or a thread that carries it:
@@ -37,7 +37,7 @@ func _init(of: Hud) -> void:
 	hud = of
 
 
-## The Next line (PIX-144): "Next" on a ribbon and the step on its strip in the
+## The Next line: "Next" on a ribbon and the step on its strip in the
 ## top left corner, its words wrapping past NEXT_WIDTH (fit_line).
 func build_line(layer: CanvasLayer) -> void:
 	objective_tag = UiStyle.plate_tag("Next")
@@ -49,7 +49,7 @@ func build_line(layer: CanvasLayer) -> void:
 
 
 ## The line's words as they stand this frame: the followed quest or the story's
-## next step, with its place and count (PIX-239), looked at twice a second.
+## next step, with its place and count, looked at twice a second.
 func update_line() -> void:
 	_bearing_left -= hud.get_process_delta_time()
 	if _bearing_left <= 0.0:
@@ -76,7 +76,7 @@ func fade_line() -> void:
 		_line_fade.tween_property(objective_box, "modulate:a", target, 0.0 if GameState.settings.reduce_motion else 0.3 if target > 0.0 else 0.15)
 
 
-## The Next line laid out round its words (PIX-683): one line as wide as
+## The Next line laid out round its words: one line as wide as
 ## they are up to NEXT_WIDTH; past it, wrapped onto as few lines as that
 ## width takes and no wider than those need, so no plate hangs empty past
 ## its words.
@@ -111,7 +111,7 @@ func next_line() -> String:
 	if GameState.progression.prologue != Prologue.DONE:
 		return Prologue.objective(GameState.progression.prologue, GameState.progression.prologue_doused.size(), GameState.questing.first_skill_heals(), hud.world.interaction != null and hud.world.interaction.prologue_bucket)
 	if GameState.progression.bells != Bells.NONE and hud.world.night != null:
-		# The Night of Bells says how far each beat has got (PIX-253 step 9).
+		# The Night of Bells says how far each beat has got.
 		return hud.world.night.objective()
 	return Bearing.line(bearing)
 
@@ -122,7 +122,7 @@ static func line_shows(text: String, fought: bool) -> bool:
 
 
 ## Whether a fight leaves the Next line up: Options' HUD always shown, or the
-## Night of Ash, whose line names the fight's key (PIX-507).
+## Night of Ash, whose line names the fight's key.
 func line_kept() -> bool:
 	return GameState.settings.hud_always or Prologue.line_stays(GameState.progression.prologue)
 
@@ -134,16 +134,16 @@ func talk_closed(_who: String) -> void:
 
 ## Where the hero is headed, looked at again now: the active lead, and the
 ## main story's behind it while something else leads. On the Night of Ash a
-## bucket in hand leads to the nearest fire, not back to the well (PIX-461).
+## bucket in hand leads to the nearest fire, not back to the well.
 func look_again() -> void:
 	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
 	if GameState.progression.prologue == Prologue.FIRES and hud.world.map.id == "town" and hud.world.interaction.prologue_bucket:
 		bearing["cell"] = Prologue.nearest_fire(hud.world.player_cell, Town.ruins(Town.done_projects(GameState.settlement)), GameState.progression.prologue_doused)
-	# A wagon under way (PIX-192): to where it has got to, not where it set off.
+	# A wagon under way: to where it has got to, not where it set off.
 	var due := GameState.questing.escort_due(hud.world.map.id)
 	if not due.is_empty() and bearing.get("quest_id", "") == due["quest"]["id"] and is_instance_valid(hud.world.stage.escort):
 		bearing["cell"] = Vector2i(hud.world.stage.escort.position / MapView.TILE)
-	# Something to gather (PIX-560): to today's nearest patch of it here.
+	# Something to gather: to today's nearest patch of it here.
 	if String(bearing.get("gather", "")) != "" and bearing["map_id"] == hud.world.map.id:
 		var today := Gathering.nearest_ready(hud.world.view.patches, bearing["gather"], GameState.world, hud.world.player_cell)
 		if today["cell"] != Bearing.NOWHERE:

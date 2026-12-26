@@ -8,14 +8,14 @@ var hud: Hud
 ## The door it names, (-1, -1) for none.
 var nameplate_door := Vector2i(-1, -1)
 ## How far over its door's cell the nameplate stands, in world pixels: over
-## a sign's board, or just over a way out (PIX-292: an entry's `over`).
+## a sign's board, or just over a way out (an entry's `over`).
 var nameplate_over := 0.0
 var nameplate_under := false
 var _title: Label
 var _keeper: Label
 ## How long the nameplate takes to fade in or out, in seconds.
 const PLATE_FADE_S := 0.15
-## The least between a door's plate and the canvas's edge (PIX-543).
+## The least between a door's plate and the canvas's edge.
 const PLATE_EDGE := 8.0
 
 
@@ -82,7 +82,7 @@ func update_nameplate() -> void:
 	if get_rect().intersects(hud.next_rect()):
 		position = plate_spot(screen, size, view, board, hud.next_rect().end.y + hud.root.offset.y + Hud.LINE_GAP) - hud.root.offset
 	# Faded in, and out again while what rises over the world is behind it
-	# (PIX-669: the Hollow King's « +219 XP » and his crown's row went up
+	# (the Hollow King's « +219 XP » and his crown's row went up
 	# behind the way out's plate): a win reads once, the plate stays.
 	var rect := get_global_rect()
 	var behind := hud.world.fx != null and hud.world.fx.shown().any(func(risen: Rect2) -> bool: return hud.to_screen(risen).intersects(rect))
@@ -97,10 +97,10 @@ func drop_nameplate() -> void:
 
 
 ## Where a door's plate stands: its foot's middle on `foot`, and the whole of
-## it `PLATE_EDGE` inside a `view`-sized canvas (PIX-543: under a door near
+## it `PLATE_EDGE` inside a `view`-sized canvas (under a door near
 ## the top of the screen the plate's first line was cut by the edge).
-## Pushed down by the top edge it would lie over the sign it names (PIX-571:
-## the Inn's two lines covered its bracket and the top of its board): it
+## Pushed down by the top edge it would lie over the sign it names
+## (the Inn's two lines covered its bracket and the top of its board): it
 ## stands beside the sign then, `board` (the sign's half width) off the
 ## door's middle, to the east unless only the west has room. `top` is how
 ## high it may stand: lower where the Next line is over it.

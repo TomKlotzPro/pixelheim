@@ -1754,7 +1754,7 @@ dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,sta
 dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
 dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,codex,\[journal\],menu fits | screen
 # The quiet HUD: in calm play the skills and the potions beside the Menu fade
-# away (HudDock.rests); a fight or a wound keeps them up, and so does Options'
+# away (HudSlots.rests); a fight or a wound keeps them up, and so does Options'
 # HUD always shown, turned on from its row, which keeps the Next line through
 # a boss's fight too, under its bar. The corners' pieces, the Next line
 # and what stands by them keep off one another at their fullest: six skills
