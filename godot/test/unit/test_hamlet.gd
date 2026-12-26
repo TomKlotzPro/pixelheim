@@ -5,6 +5,8 @@ extends GutTest
 ## anyone's way - no villager's place, door, path or portal taken, no way
 ## closed.
 
+## Saltmere's boats, no two alike.
+const BOATS := ["boat", "boat_sail", "boat_pots"]
 const MAPS := ["saltmere", "greyhold", "frostgate", "blackiron", "mountain_road"]
 ## Greyhold's fort, its walls included (PIX-399).
 const FORT := Rect2i(24, 4, 27, 23)
@@ -219,7 +221,8 @@ func test_every_piece_is_drawn_on_the_grid_in_shade_s_inks() -> void:
 			assert_eq(row.length(), width, "%s: every row as wide" % art)
 			for key in row:
 				assert_true(key == "." or HamletArt.INKS.has(key), "%s: %s is one of the inks" % [art, key])
-	assert_eq(HamletArt.afloat("boat").get_frame_count("default"), 2, "a boat rides the swell")
+	for name: String in BOATS:
+		assert_eq(HamletArt.afloat(name).get_frame_count("default"), 2, "%s rides the swell" % name)
 	assert_eq(HamletArt.glint().get_frame_count("default"), HamletArt.GLINT_BEATS * HamletArt.GLINT_AT.size())
 
 
@@ -239,16 +242,22 @@ func test_a_settlement_drawn_lays_its_dressing() -> void:
 			assert_true(view.bare.has(cell), "%s: no field decor under it" % map_id)
 
 
-## A boat breaks the sea along its waterline (PIX-532): its foam Shade's
-## own colours in whole pixels, never see-through, and as much at its bow
-## as at its stern as it settles.
+## A boat breaks the sea along its waterline (PIX-532): its foam the sea's
+## own colours in whole pixels, never see-through, under it from end to end,
+## and as much white at its bow as at its stern as it settles.
 func test_a_boat_breaks_the_sea_along_its_waterline() -> void:
-	var frames := HamletArt.afloat("boat")
-	var hull := HamletArt.picture("boat")
+	for name: String in BOATS:
+		_breaks_the_sea(name)
+
+
+func _breaks_the_sea(name: String) -> void:
+	var frames := HamletArt.afloat(name)
+	var hull := HamletArt.picture(name)
 	var foams: Array[Color] = [HamletArt.INKS["A"], HamletArt.INKS["J"]]
 	for beat in frames.get_frame_count("default"):
 		var image := frames.get_frame_texture("default", beat).get_image()
-		var pads := [0, 0]
+		var whites := [0, 0]
+		var foam := 0
 		for y in image.get_height():
 			for x in image.get_width():
 				var colour := image.get_pixel(x, y)
@@ -256,15 +265,16 @@ func test_a_boat_breaks_the_sea_along_its_waterline() -> void:
 				var on_hull := Rect2i(Vector2i.ZERO, hull.get_size()).has_point(at) and hull.get_pixelv(at).a > 0.0
 				if colour.a == 0.0 or on_hull:
 					continue
-				assert_eq(colour.a, 1.0, "beat %d: no see-through foam at %s" % [beat, Vector2i(x, y)])
-				assert_true(foams.any(func(foam: Color) -> bool: return foam.is_equal_approx(colour)), "beat %d: %s at %s is Shade's foam" % [beat, colour.to_html(), Vector2i(x, y)])
-				if x < HamletArt.AFLOAT_PAD:
-					pads[0] += 1
-				elif x >= image.get_width() - HamletArt.AFLOAT_PAD:
-					pads[1] += 1
+				assert_eq(colour.a, 1.0, "%s, beat %d: no see-through foam at %s" % [name, beat, Vector2i(x, y)])
+				assert_true(foams.any(func(one: Color) -> bool: return one.is_equal_approx(colour)), "%s, beat %d: %s at %s is the sea's foam" % [name, beat, colour.to_html(), Vector2i(x, y)])
+				assert_gte(y, image.get_height() - HamletArt.WATERLINE - 2, "%s, beat %d: at its waterline" % [name, beat])
+				foam += 1
+				if colour.is_equal_approx(HamletArt.INKS["A"]):
+					whites[0 if x < image.get_width() / 2 else 1] += 1
+		assert_gt(foam, image.get_width() / 3, "%s, beat %d: along its hull" % [name, beat])
 		if beat == 1:
-			assert_gt(pads[0], 0, "it breaks white as it settles")
-			assert_eq(pads[0], pads[1], "at its bow as at its stern")
+			assert_gt(whites[0], 0, "%s breaks white as it settles" % name)
+			assert_eq(whites[0], whites[1], "%s: at its bow as at its stern" % name)
 
 
 ## Under Reduce motion the boats ride still, as the sea does (PIX-532).
@@ -279,7 +289,7 @@ func test_boats_ride_still_with_reduce_motion() -> void:
 	view.plan(map.spawn)
 	view.build(root)
 	var boats := root.find_children("*", "AnimatedSprite2D", true, false).filter(func(node: Node) -> bool:
-		return (node as AnimatedSprite2D).sprite_frames == HamletArt.afloat("boat"))
+		return BOATS.any(func(name: String) -> bool: return (node as AnimatedSprite2D).sprite_frames == HamletArt.afloat(name)))
 	assert_eq(boats.size(), 3, "Saltmere's three boats")
 	for boat: AnimatedSprite2D in boats:
 		assert_false(boat.is_playing(), "a boat at %s holds still" % boat.position)
@@ -294,8 +304,7 @@ func test_boats_ride_still_with_reduce_motion() -> void:
 ## whoever holds it (the turncoats, the garrison once Ulla's "The
 ## Turncoats" is handed in) lays all its dressing where it says, in no
 ## one's way, no way closed, the banners in their colours, off the windows
-## and doors; the racks and the dummy stand whole, their tops over nothing
-## that stands. Inside the walls, the north breach and the west gate still
+## and doors; the arms on the racks reach over nothing that stands. Inside the walls, the north breach and the west gate still
 ## reach the keep's door: a column stays open either side of the keep.
 func test_greyhold_fort_lived_in() -> void:
 	var map := MapData.load_by_id("greyhold")
@@ -335,8 +344,8 @@ func test_greyhold_fort_lived_in() -> void:
 				assert_eq(piece["kind"], "wall", "a banner hangs on a wall")
 			if piece["kind"] == "wall":
 				_on_bare_wall(map, piece["cell"], by)
-			assert_eq(piece.has("top"), Hamlet.TOPS.has(piece.get("tile", -1)), "%s: %s stands whole" % [by, piece["cell"]])
-			if piece.has("top"):
-				assert_does_not_have(planned["blocks"], piece["cell"] + Vector2i.UP, "%s: %s's top over nothing that stands" % [by, piece["cell"]])
+			if String(piece.get("art", "")).begins_with("rack_"):
+				for up in [1, 2]:
+					assert_does_not_have(planned["blocks"], piece["cell"] + Vector2i.UP * up, "%s: the arms of %s over nothing that stands" % [by, piece["cell"]])
 		assert_eq(colours.keys(), ["teal"] if by == "garrison" else ["red"], "%s's colours" % by)
 	assert_eq(Hamlet.holder("saltmere", done), "", "no one holds a fishing village")

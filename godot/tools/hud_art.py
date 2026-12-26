@@ -8,9 +8,9 @@ One pixel here is two on the canvas, as on the desk: the pieces are saved at
 twice their size. hud.json says where their parts lie, on the canvas: "at" the
 glass of each tube, "hero" each layer of the hero on the medallion.
 
-The hero in the medallion is the book's (doll_art.py) at half its size: the
-layers of assets/ui/book/doll halved here, the body cut to the window, the
-head free to stand out of it.
+The hero in the medallion is the book's (doll_art.py): the layers of
+assets/ui/book/doll, the body cut to the window, the head free to stand out of
+it.
 
 Run from godot/: python3 tools/hud_art.py [OUT] (needs Pillow).
 """
@@ -19,7 +19,6 @@ import math
 import os
 import random
 import sys
-from collections import Counter
 
 from PIL import Image
 
@@ -146,40 +145,11 @@ def medallion() -> None:
         save(img, "window_" + name)
 
 
-def halved(im: Image.Image, corner: tuple) -> tuple:
-    """`im`, whose corner lies at `corner` of its page, at half the size on the
-    page's own grid: four pixels to one, ink kept wherever it was two of them.
-    The picture and its corner."""
-    x0, y0 = corner[0] // 2, corner[1] // 2
-    padded = sheet(im.width + corner[0] % 2 + 1, im.height + corner[1] % 2 + 1)
-    padded.paste(im, (corner[0] % 2, corner[1] % 2))
-    small = sheet(padded.width // 2, padded.height // 2)
-
-    def light(c: tuple) -> float:
-        return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
-
-    for y in range(small.height):
-        for x in range(small.width):
-            four = [padded.getpixel((2 * x + i, 2 * y + j)) for j in (0, 1) for i in (0, 1)]
-            solid = [c for c in four if c[3] > 127]
-            if len(solid) < 2:
-                continue
-            dark = [c for c in solid if light(c) < 46]
-            if len(dark) > 1:
-                color = min(dark, key=light)
-            else:
-                rest = [c for c in solid if light(c) >= 46]
-                color, count = Counter(rest).most_common(1)[0]
-                if count < 2:
-                    mean = [sum(c[i] for c in rest) / len(rest) for i in range(3)]
-                    color = min(rest, key=lambda c: sum((c[i] - mean[i]) ** 2 for i in range(3)))
-            small.putpixel((x, y), color[:3] + (255,))
-    return small, (x0, y0)
-
-
-# Where the book's page lies in the medallion, at half size: the face's middle
-# on the window's, a little low, the shoulders cut by its foot.
-SEAT = (-29, -6)
+# Where the book's page lies in the medallion: the face's middle on the
+# window's, a little low, the shoulders cut by its foot.
+SEAT = (-87, -7)
+# How far a hat may stand out of the medallion.
+ROOM = 16
 
 
 def hero() -> None:
@@ -190,18 +160,17 @@ def hero() -> None:
         kind = name.split("/")[0]
         if kind not in ("head", "body", "blink"):
             continue
-        small, at = halved(Image.open(os.path.join(DOLL, name + ".png")).convert("RGBA"), tuple(corner))
-        whole = sheet(ROUND + 20, ROUND + 20)
-        whole.paste(small, (at[0] + SEAT[0] + 10, at[1] + SEAT[1] + 10))
+        whole = sheet(ROUND + 2 * ROOM, ROUND + 2 * ROOM)
+        whole.paste(Image.open(os.path.join(DOLL, name + ".png")).convert("RGBA"), (corner[0] + SEAT[0] + ROOM, corner[1] + SEAT[1] + ROOM))
         if kind == "body":
             cut = none(*whole.size)
-            cut.paste(window, (10, 10))
+            cut.paste(window, (ROOM, ROOM))
             whole.putalpha(AND(whole.getchannel("A"), cut))
         box = whole.getbbox()
         if box is None:
             continue
         save(whole.crop(box), "hero/" + name)
-        DOC["hero"][name] = spot(box[0] - 10, box[1] - 10)
+        DOC["hero"][name] = spot(box[0] - ROOM, box[1] - ROOM)
 
 
 def seal() -> None:

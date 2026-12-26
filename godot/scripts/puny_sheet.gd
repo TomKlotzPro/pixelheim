@@ -7,8 +7,14 @@ extends RefCounted
 ## PunyDungeon each hold one.
 
 const TILE := 16
+## A tile's id from here on is one of our own hand's, laid on the same layers:
+## a cell of `own`'s picture (OWN_COLUMNS to a row), read from the top left.
+const OWN := 100000
+const OWN_COLUMNS := 16
 
 var path: String
+var own: Texture2D
+var _own_source := -1
 var columns: int
 ## tile id -> [[frame tile id, seconds], ...]
 var animations := {}
@@ -109,6 +115,9 @@ func _let_go() -> void:
 func slot(tile_id: int) -> Array:
 	if _slots.has(tile_id):
 		return _slots[tile_id]
+	if tile_id >= OWN:
+		_slots[tile_id] = _own_slot(tile_id - OWN)
+		return _slots[tile_id]
 	var coords := Vector2i(tile_id % columns, tile_id / columns)
 	var frames := _even_frames(tile_id)
 	var count := maxi(1, frames.size())
@@ -125,7 +134,7 @@ func slot(tile_id: int) -> Array:
 	var source_id := -1
 	for i in tileset.get_source_count():
 		var candidate := tileset.get_source(tileset.get_source_id(i)) as TileSetAtlasSource
-		if candidate.has_room_for_tile(coords, Vector2i.ONE, layout_columns, separation, count):
+		if tileset.get_source_id(i) != _own_source and candidate.has_room_for_tile(coords, Vector2i.ONE, layout_columns, separation, count):
 			source = candidate
 			source_id = tileset.get_source_id(i)
 			break
@@ -143,6 +152,17 @@ func slot(tile_id: int) -> Array:
 			source.set_tile_animation_frame_duration(coords, i, frames[i][1])
 	_slots[tile_id] = [source_id, coords]
 	return _slots[tile_id]
+
+
+func _own_slot(at: int) -> Array:
+	if _own_source < 0:
+		var source := TileSetAtlasSource.new()
+		source.texture = own
+		source.texture_region_size = Vector2i(TILE, TILE)
+		_own_source = tileset.add_source(source)
+	var coords := Vector2i(at % OWN_COLUMNS, at / OWN_COLUMNS)
+	(tileset.get_source(_own_source) as TileSetAtlasSource).create_tile(coords)
+	return [_own_source, coords]
 
 
 ## A tile's frames if they step evenly through the sheet (down a column or

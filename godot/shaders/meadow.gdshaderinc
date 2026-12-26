@@ -261,6 +261,11 @@ const int STONES = 128;
 // The gravel and Farmland's soil among them (Streets.LOOKS).
 const int GRAVEL_LOOK = 1;
 const int SOIL_LOOK = 8;
+// A floor laid as one picture over them all (Streets.floor_of: the town's
+// square, tools/hand/square.py), its corner `floor_origin` pixels from the
+// map's: clear where the ground shows between its stones and past the last.
+uniform bool floor_life = false;
+uniform vec2 floor_origin = vec2(0.0);
 
 ivec3 paved_at(ivec2 cell) {
 	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, ivec2(paved_plan.zw)))) {
@@ -272,6 +277,16 @@ ivec3 paved_at(ivec2 cell) {
 // Whether paving lies over the art pixel `px`, in `ink`.
 bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	ink = vec3(0.0);
+	if (floor_life) {
+		ivec2 at = ivec2(px - map_origin - floor_origin);
+		if (all(greaterThanEqual(at, ivec2(0))) && all(lessThan(at, ivec2(floor_plan.zw)))) {
+			vec4 set = texelFetch(plans, ivec2(floor_plan.xy) + at, 0);
+			if (set.a > 0.5) {
+				ink = set.rgb;
+				return true;
+			}
+		}
+	}
 	if (!paved_life) {
 		return false;
 	}
@@ -293,8 +308,13 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 			continue;
 		}
 		stone = ivec3(texelFetch(land_sheet, (p & ivec2(STONES - 1)) + ivec2((look - 1) & 3, (look - 1) >> 2) * STONES + ivec2(0, STONES_ROW), 0).rgb * 255.0 + 0.5);
-		laid = i == 4 ? own : paved_at(ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL)));
+		ivec2 middle = ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL));
+		laid = i == 4 ? own : paved_at(middle);
 		whole = laid.r == look && stone.r >= LAND_CODE;
+		if (i == 4 && floor_life) {  // but none cut on the line where the painted floor's ground begins
+			vec2 in_floor = (vec2(middle) + 0.5) * CELL - floor_origin;
+			whole = whole && (paved_at(middle).r > 0 || any(lessThan(in_floor, vec2(0.0))) || any(greaterThan(in_floor, floor_plan.zw)));
+		}
 	}
 	if (!whole) {
 		return false;
