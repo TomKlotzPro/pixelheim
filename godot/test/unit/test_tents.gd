@@ -72,6 +72,31 @@ func test_each_tent_is_drawn_whole_on_its_two_cells() -> void:
 		assert_eq(int(facts["tall"]), inked.size.y, "%s: as tall as it is drawn" % name)
 
 
+## Most camps' stashes stand at their tent's shoulder, on the row behind it
+## (CampsLayer.STASH_AT): more of the chest shows than is behind the cloth.
+func test_a_chest_at_a_tents_shoulder_shows() -> void:
+	var maps := {}
+	for spawn: Dictionary in Bestiary._data()["spawns"]:
+		maps[spawn["mapId"]] = true
+	var seen := 0
+	for id: String in maps:
+		var camps := CampsLayer.plan_camps(MapData.load_by_id(id))
+		for cell: Vector2i in camps:
+			var step: Vector2i = camps[cell].get("stash", cell) - cell
+			if step.y != -1:
+				continue
+			seen += 1
+			var tent: String = camps[cell]["art"]
+			var drawn := WorldArt.texture(TentArt.FAMILY, tent).get_image()
+			var chest := Rect2i(step * TILE + Vector2i(1, TILE - 12) - Vector2i(TentArt.corner(tent)), Vector2i(14, 12))
+			var hidden := 0
+			for y in range(chest.position.y, chest.end.y):
+				for x in range(chest.position.x, chest.end.x):
+					hidden += int(Rect2i(Vector2i.ZERO, drawn.get_size()).has_point(Vector2i(x, y)) and drawn.get_pixel(x, y).a > 0.0)
+			assert_lt(hidden, chest.get_area() / 2, "%s %s: the chest by its %s tent" % [id, cell, tent])
+	assert_gt(seen, 25, "chests at their tents' shoulders")
+
+
 func test_who_sleeps_there_decides_the_tent() -> void:
 	var camped := {}
 	for spawn: Dictionary in Bestiary._data()["spawns"]:
