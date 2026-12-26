@@ -83,9 +83,20 @@ COIN = '''
 
 
 def small_gold(c):
-    lay(c, lambda n: flat_coins(n, 7, 9, 3), line=('crown', 0))
-    lay(c, lambda n: n.map(1, 5, COIN, key(crown='012345')), line=('crown', 0))
-    lay(c, lambda n: n.map(8, 11, ['.4443.', '445333', '.2221.'], key(crown='012345')), line=('crown', 0))
+    by_hand("""
+........44444.
+.......4555443
+.......3444332
+.......1222211
+..555440443332
+.5544443022211
+55433333203332
+54311143202211
+44322243203332
+44322243200000
+43334432204443
+.3333222045543
+..222210122221""", crown='012345')(c)
 
 
 def small_saltwood(c):
@@ -143,18 +154,18 @@ SMALL = {
     'blackiron_bulwark': by_hand('''
 ...444443..
 ..43333332.
-.4322222321
-44343434321
-42222422221
-42225552221
-42252225221
-42252225221
-42225552221
-42222222221
-44343434321
-4wW22222221
-4w222222221
-33333333221''', blackiron='.1234', iron='....5.', ivory='..Ww'),
+.4221221211
+42221221211
+44444444311
+41111111111
+42215512211
+42251142211
+42251142211
+42214312211
+44444444311
+41111111111
+4wW21221211
+3w333333211''', blackiron='.1234', iron='....5', ivory='..Ww'),
     'warden_kite': by_hand('''
 ...5555....
 .54444333..
@@ -304,18 +315,18 @@ jjjjjjjjjjjjjj''', oak='.12345w', iron='.j.iIb'),
     'gold_pile': small_gold,
     'lich_crown': by_hand('''
 ......54......
-4.....43.....3
-3.....43.....2
+5.....43.....4
+4..5..43..4..3
 44.4.5443.3.32
-.434.4rr3.332.
-.43445rR34332.
+.434.4RR3.332.
+.43445Rr34332.
+.54444rr33322.
 .544444333322.
-.544443333322.
 .111111111111.
-.4r44Rr33r322.
-.4r44rr33r322.
-.332222222211.
-..1111111111..''', tarnish='012345', red='.r.R'),
+.4RR4RRr3Rr32.
+.4rr4Rrr3rr32.
+.443333332222.
+..2222221111..''', tarnish='012345', red='.r.R'),
     'smugs_bribes': by_hand('''
 ........4.33..
 ........4432..
@@ -861,35 +872,34 @@ def lich_crown(c):
         c.rect(x, y, x + 1, y + 1, C('tarnish', 4)); c.dot(x, y, C('tarnish', 5)); c.dot(x + 1, y + 1, C('tarnish', 2))
 
 
-def purse(c, cx, foot, rx, high, ramp, tones, cord):
-    """Soft leather, full, and its neck choked twice."""
+def purse(c, cx, y0, halves, ramp, tones, cord):
+    """Soft leather, full to the seams, its neck choked twice. `halves`: five rows of frill and cord, then the bag."""
     dark, mid, light = tones
-    body = (((XX - cx) / rx) ** 2 + ((YY - foot + high * .42) / (high * .46)) ** 2 <= 1) & (YY <= foot)
-    neck = np.abs(XX - cx) < np.where(YY < foot - high * .86, rx * .5, rx * .34)
-    neck &= (YY <= foot - high * .7) & (YY > foot - high * 1.12)
-    tie = foot - int(high * .84)
-    c.fill(body | neck, ramp, mid)
-    c.fill((body | neck) & (lit(XX, YY, cx, foot - high * .4, 4) == 1), ramp, dark)
-    c.fill(body & (lit(XX, YY, cx, foot - high * .45, -4) == 0) & inside(body, 1), ramp, light)
-    c.fill(neck & (XX < cx - 1), ramp, light)
-    for dx, n in ((-3, 3), (0, 5), (3, 3)):
-        c.rect(int(cx + dx * .7), tie + 2, int(cx + dx * .7), tie + n, C(ramp, dark))
-    c.rect(int(cx - rx * .4), tie, int(cx + rx * .4), tie + 1, C(cord, 2)); c.rect(int(cx - rx * .4), tie, int(cx), tie, C(cord, 3))
-    for dx in (-2, 1, 3):
-        c.dot(int(cx + dx), foot - int(high * 1.12), -1)
+    m = plate(cx, y0, halves)
+    low = y0 + 5
+    c.fill(m, ramp, mid)
+    c.fill(m & (lit(XX, YY, cx, low + 6, 4) == 1), ramp, dark)
+    c.fill(m & (YY > low) & (lit(XX, YY, cx, low + 5, -3) == 0) & inside(m, 1), ramp, light)
+    c.fill(m & (YY < y0 + 3) & (XX < cx), ramp, light)
+    for x, n in ((-2, 2), (1, 4), (3, 2)):
+        c.rect(int(cx + x), low, int(cx + x), low + n, C(ramp, dark)); c.dot(cx + x, y0 + 2, C(ramp, dark))
+    for x in (-1, 2):
+        c.dot(cx + x, y0, -1)
+    tie = m & (YY > y0 + 2) & (YY < low)
+    c.fill(tie, cord, 2); c.fill(tie & (XX < cx + 1) & (YY == y0 + 3), cord, 3)
 
 
 def smugs_bribes(c):
     """Two purses, one key."""
     own = ('ink', 0)
-    lay(c, purse, 19, 23, 7, 19, 'hide', (2, 3, 4), 'gilt', line=own)
-    lay(c, purse, 9, 24, 8, 18, 'moss', (1, 2, 3), 'red', line=own)
-    lay(c, lambda n: n.map(13, 20, """
-.443.......
-4...3......
-4...3444443
-4...2322323
-.332....2.2""".split(), key(iron='.12345')), line=own)
+    lay(c, purse, 18.5, 2, [3.6, 4, 3, 3.1, 3.1, 4, 5, 6, 6.6, 7, 7.6, 8, 8, 8, 8, 8, 7.6, 7, 6, 5], 'hide', (2, 3, 4), 'gilt', line=own)
+    lay(c, purse, 9, 5, [4.1, 4.1, 3.1, 3.1, 3.1, 4.1, 5.1, 6.1, 7.1, 7.6, 8.1, 8.1, 8.1, 8.1, 8.1, 8.1, 8.1, 7.1, 6.1, 5.1], 'moss', (1, 2, 3), 'red', line=own)
+    lay(c, lambda n: n.map(14, 20, """
+.443........
+4...3.......
+4...34444443
+4...32222322
+.332.....3.2""".split(), key(iron='.12345')), line=own)
 
 
 def guard_badge(c):
@@ -946,19 +956,17 @@ def caravan_strongbox(c):
 
 def biscuit_tin(c):
     """It was somebody's best tin; the note is folded once."""
-    lay(c, lambda n: n.map(15, 1, """
-...wwww...
-..wwwwwww.
-.wwmmwwwwW
-.wwwwmmwW.
-wwmmwwwwW.
-wwwwmmwW..
-.wwwwwWW..""".split(), key(ivory='..Ww', umber='..m')), line=('ink', 0))
-    tin = np.zeros((28, 28), bool); tin[10:26, 3:24] = 1; tin[25, 3] = tin[25, 23] = 0
-    c.fill(tin, 'woad', 2); c.fill(tin & (XX < 6), 'woad', 3); c.fill(tin & (XX > 20), 'woad', 1); c.rect(3, 10, 23, 10, C('woad', 0))
-    c.rect(2, 6, 24, 9, C('woad', 3)); c.rect(3, 5, 23, 6, C('woad', 4)); c.rect(2, 9, 24, 9, C('woad', 1)); c.rect(20, 7, 24, 8, C('woad', 2)); c.rect(3, 7, 6, 7, C('woad', 4))
-    c.rect(7, 12, 19, 23, C('ivory', 3)); c.rect(7, 23, 19, 23, C('ivory', 2)); c.rect(19, 12, 19, 23, C('ivory', 2))
-    c.map(8, 13, """
+    note = poly(28, 28, [(13, 3), (22, 1), (24, 8), (15, 10)])
+    c.fill(note, 'ivory', 4); c.fill(note & ~move(note, -1, -1), 'ivory', 2)
+    for x, y, n in ((15, 5, 6), (16, 6, 4)):
+        c.line(x, y, x + n, y - n / 4, C('umber', 2))
+    tin = np.zeros((28, 28), bool); tin[11:27, 3:24] = 1; tin[26, 3] = tin[26, 23] = 0
+    c.fill(tin, 'woad', 2); c.fill(tin & (XX < 6), 'woad', 3); c.fill(tin & (XX > 20), 'woad', 1)
+    lid = np.zeros((28, 28), bool); lid[6, 3:24] = lid[7:11, 2:25] = 1
+    lay(c, lambda n: (n.fill(lid, 'woad', np.choose(np.clip(YY - 6, 0, 4), [4, 4, 3, 2, 1])), n.rect(20, 8, 24, 9, C('woad', 1))), line=('ink', 0))
+    c.rect(3, 11, 23, 11, C('woad', 0))
+    c.rect(7, 13, 19, 24, C('ivory', 3)); c.rect(7, 24, 19, 24, C('ivory', 2)); c.rect(19, 13, 19, 24, C('ivory', 2))
+    c.map(8, 14, """
 ...tttt...
 .tTTTTTtt.
 .TTuTTuTt.
@@ -968,8 +976,8 @@ tTTTTTTtts
 .TTuTTutt.
 .ttTTttts.
 ...ssss...""".split(), key(umber='.us.', hide='...tT'))
-    for x, y, n in ((3, 23, 2), (3, 22, 1), (21, 24, 2), (22, 12, 1), (13, 5, 3), (2, 8, 1)):
-        c.rect(x, y, x + n, y, C('rust', 3)); c.rect(x, min(25, y + 1), x + n - 1, min(25, y + 1), C('rust', 2))
+    for x, y, n in ((3, 24, 2), (3, 23, 1), (21, 25, 2), (22, 13, 1), (12, 7, 3), (2, 9, 1)):
+        c.rect(x, y, x + n, y, C('rust', 3)); c.rect(x, min(26, y + 1), x + n - 1, min(26, y + 1), C('rust', 2))
 
 
 LARGE = {n: globals()[n] for n in SMALL if n in globals()}
