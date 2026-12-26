@@ -13,13 +13,19 @@ const ART := "res://assets/ui/faces/%s.png"
 ## that their record picks by hand (npcs.json `smiles`: Maren teases without
 ## raising her voice).
 static func of(sprite: String, line := "", smiles := []) -> Texture2D:
-	# Old Pell's canary nests in his hair: not while she is lost. His thanks
-	# for her are said with her back, before the quest closes with the talk.
-	if sprite == "pell" and GameState.questing.thanked != "pell_canary" and not GameState.progression.quests.get("pell_canary", {}).get("done", false):
-		sprite = "pell-alone"
+	sprite = drawn_as(sprite)
 	var second := ART % (sprite + "-2")
 	var path := second if ("!" in line or line in smiles) and ResourceLoader.exists(second) else ART % sprite
 	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+
+## The drawing of `sprite` as they are today, their face and their figure: Old
+## Pell without his canary while she is lost. His thanks for her are said with
+## her back, before the quest closes with the talk.
+static func drawn_as(sprite: String) -> String:
+	if sprite == "pell" and GameState.questing.thanked != "pell_canary" and not GameState.progression.quests.get("pell_canary", {}).get("done", false):
+		return "pell-alone"
+	return sprite
 
 
 ## The same face to put on a screen, `px` canvas pixels to an art pixel: a

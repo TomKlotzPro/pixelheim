@@ -470,7 +470,7 @@ func test_a_light_never_crowds_the_square_that_night() -> void:
 	view.pitch_tent(Bells.cell(Bells.job("heal", ["settler_iva"], 2)["tent"]))
 	var spots := Bells.lanterns()
 	for i in spots.size():
-		var lantern := Night.lantern_at(spots[i])
+		var lantern := LampArt.five(i)
 		actors.add_child(lantern)
 		Night.light(lantern, i)
 	var reaches := NightLight._reaches(root)

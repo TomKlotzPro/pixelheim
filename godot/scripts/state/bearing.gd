@@ -163,8 +163,8 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			# be read (PIX-255: Hale's order book on his table).
 			if when["sceneId"] == Letters.scene_id():
 				_at_tin(lead, progression, settlement)
-			elif when["sceneId"] == Letters.confession_id():
-				_at_npc(lead, "elder", progression, settlement)
+			elif when["sceneId"] == Letters.confession_id() or step.has("who"):
+				_at_npc(lead, String(step.get("who", "elder")), progression, settlement)
 			else:
 				var reading := Letters.reading(String(when["sceneId"]))
 				if not reading.is_empty():
@@ -178,6 +178,12 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			else:
 				_at_tin(lead, progression, settlement)
 		"bells":
+			# The first lantern still dark, for the arrow and the map.
+			if progression.bells == Bells.LANTERNS:
+				for i in Bells.lanterns().size():
+					if i not in progression.bells_lit:
+						_at(lead, "town", Bells.lanterns()[i])
+						break
 			# The embers gone, the roofs they lit (Bells.objective's words).
 			if progression.bells == Bells.EMBERS and progression.bells_embers <= 0 and step.has("textFires"):
 				lead["step"] = String(step["textFires"])

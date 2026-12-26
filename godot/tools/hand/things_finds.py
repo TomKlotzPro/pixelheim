@@ -250,8 +250,36 @@ def jar():
     return done(c, 8)
 
 
+CANARY = '''
+.....iii.....
+.....i.i.....
+...IIIIIij...
+..I..I..i.j..
+.I..LLYz...j.
+.I.ooWYYz..j.
+.I..LYYYzz.j.
+.I..YYYYzz.j.
+.I..zYYzzo.j.
+.I...rr..z.j.
+.IIIIIIIiijj.
+.iijjjjjjjjj.'''.split()
+
+
+def canary():
+    """Three days in a cage under a fall of rock, and she is not frightened: she is cross."""
+    c, yy, xx = canvas(19, 18)
+    c.fill((xx >= 5) & (xx <= 14) & (yy >= 6) & (yy <= 13), 'ink', 1)
+    c.map(3, 3, CANARY, {**key(stone='.jiI'), 'y': C('flame', 3), 'Y': C('flame', 3), 'L': C('flame', 4), 'z': C('flame', 2), 'W': INK, 'o': C('flame', 0), 'r': C('flame', 0)})
+    for x in (7, 11):  # the bars before her
+        for y in range(7, 13):
+            if not (x == 7 and y in (7, 8)):
+                c.dot(x, y, C(S, 2))
+    ink(c)
+    return done(c, 9)
+
+
 def sought():
-    return dict(mermaid_comb=little(COMB, plaster='...345', moss='...Gg'), biscuit_tin=tin(), lighthouse_lens=lens(), tomas_basket=basket('mushrooms'), black_ice_lily=little(BLACK_LILY, slate='.cd.e', ice='.....Y'), wisp_jar=jar())
+    return dict(canary=canary(), mermaid_comb=little(COMB, plaster='...345', moss='...Gg'), biscuit_tin=tin(), lighthouse_lens=lens(), tomas_basket=basket('mushrooms'), black_ice_lily=little(BLACK_LILY, slate='.cd.e', ice='.....Y'), wisp_jar=jar())
 
 
 # ------------------------------------------------------------------ what the fire left

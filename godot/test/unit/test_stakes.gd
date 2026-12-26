@@ -114,6 +114,21 @@ func test_the_canary_runs_against_the_clock() -> void:
 	assert_true(state.questing.timed_run().is_empty())
 
 
+## Met on the way down, before Pell ever asked: his first word takes her back.
+func test_the_canary_found_before_pell_asked_goes_home_in_one_word() -> void:
+	assert_eq(state.questing.quest_to_hand_in("mines_pell"), {}, "nothing to hand over")
+	state.pack.add_item("canary")
+	assert_eq(state.questing.quest_to_hand_in("mines_pell").get("id", ""), "pell_canary", "her thanks are his first words")
+	state.questing.resolve_quests("mines_pell")
+	assert_true(state.progression.quests["pell_canary"]["done"])
+	assert_eq(int(state.pack.items.get("canary", 0)), 0, "she is his again")
+	# What anyone sells waits to be asked for.
+	state.pack.add_item("marsh_reed", 9)
+	for quest: Dictionary in Quests.all():
+		if quest["objective"].get("itemId", "") == "marsh_reed":
+			assert_eq(state.questing.quest_to_hand_in(quest["giver"]), {})
+
+
 func test_the_canary_home_in_time_stops_the_clock() -> void:
 	state.progression.quests["pell_canary"] = {"progress": 0, "done": false}
 	state.pack.add_item("canary")

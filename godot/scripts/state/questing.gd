@@ -58,8 +58,19 @@ func quest_to_hand_in(giver_id: String) -> Dictionary:
 	for quest: Dictionary in Quests.for_giver(giver_id):
 		if owner.progression.quests.get(quest["id"], {}).get("done", false):
 			continue
-		return quest if not quest.has("choice") and Quests.is_ready(quest, owner.progression.quests, owner.pack.items) else {}
+		if quest.has("choice"):
+			return {}
+		return quest if Quests.is_ready(quest, owner.progression.quests, owner.pack.items) or _found_first(quest) else {}
 	return {}
+
+
+## Whether the hero carries what `quest` would send them for before its giver
+## asked: a thing there is one of (Pell's canary, met on the way to the Black
+## Seam), never a good anyone sells. The first word hands it over.
+func _found_first(quest: Dictionary) -> bool:
+	var asked: Dictionary = quest["objective"]
+	return asked["kind"] == "deliver" and Catalog.item(asked["itemId"]).get("quest", false) and not owner.progression.quests.has(quest["id"]) \
+		and int(owner.pack.items.get(asked["itemId"], 0)) >= int(asked["count"]) and quest_open(quest)
 
 
 ## Whether the hero's first skill mends rather than strikes (a cleric's Mend):
@@ -178,11 +189,14 @@ func resolve_quests(giver_id: String, take := true) -> String:
 				progress = mini(int(asked["count"]), int(owner.progression.crafted.get(asked["itemId"], 0)))
 				if progress >= int(asked["count"]):
 					owner.noted.emit([progress_line(quest, progress)])
-			entries[quest["id"]] = {"progress": progress, "done": false}
+			var in_hand := _found_first(quest)
+			entry = {"progress": progress, "done": false}
+			entries[quest["id"]] = entry
 			note_deliveries(false)
 			owner.save_now()
 			# The giver's words were just said; the line names the task (PIX-194).
-			return Quests.accepted(quest, "journal" not in owner.settings.hints_seen)
+			if not in_hand:
+				return Quests.accepted(quest, "journal" not in owner.settings.hints_seen)
 		var objective: Dictionary = quest["objective"]
 		# A quest that ends in a choice waits for the hero's answer (PIX-192).
 		if quest.has("choice") and Quests.is_ready(quest, entries, owner.pack.items):

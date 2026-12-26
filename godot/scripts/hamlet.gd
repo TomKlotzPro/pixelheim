@@ -126,8 +126,8 @@ const DRESSING := {
 	"blackiron": [
 		{"art": "ore_heap", "cell": Vector2i(16, 14)},
 		{"art": "ore_cart_full", "cell": Vector2i(22, 14)},
-		{"art": "slag", "cell": Vector2i(35, 22)},
-		{"art": "ore_heap", "cell": Vector2i(29, 22)},
+		{"art": "slag", "cell": Vector2i(35, 24)},
+		{"art": "ore_heap", "cell": Vector2i(29, 24)},
 		# PIX-400: a quenching tub under the smithy's downpipe, its smelter in
 		# front of the rock beside it; an ore cart up at the shaft's path.
 		{"art": "barrel_open", "cell": Vector2i(10, 15)},

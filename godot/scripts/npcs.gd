@@ -153,7 +153,11 @@ static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	var own: Dictionary = npc.get("deedLines", {})
 	# This very deed's words before its kind's: nobody says Rimefang was killed.
 	var line := ""
-	for told: String in ["%s:%s" % [deed["kind"], deed.get("of", "")], deed["kind"]]:
+	var tried: Array[String] = ["%s:%s" % [deed["kind"], deed.get("of", "")], deed["kind"]]
+	# Who was beside the hero for it was there (Bram: "I'd have come along").
+	if deed.get("with", "") == npc["id"]:
+		tried.push_front("with")
+	for told in tried:
 		if line == "":
 			line = own.get(told, _gossip(npc, told))
 	for key: String in deed:

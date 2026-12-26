@@ -189,7 +189,7 @@ func interact() -> void:
 	var beside: Dictionary = world.folk.beside()
 	if not beside.is_empty():
 		world.player.face(Vector2(beside["side"]))
-		# Keepers trade instead of chatting: anyone in a shop opens its counter
+		# Keepers trade instead of chatting: a shop's keeper opens its counter
 		# (unless they have a quest to offer or take back: then they talk, and
 		# the next word opens the counter), a settled Mirelle her bank (her
 		# arc's asks first, PIX-157). The
@@ -217,7 +217,7 @@ func interact() -> void:
 				ask_night(Text.t("Sela's tent"), beside["npc"])
 			else:
 				_open_stall(Economy.shop_at(String(Npcs.by_id(beside["npc"]["id"], []).get("mapId", ""))), _counter_word(beside["npc"]))
-		elif GameState.trade.active_shop() != "" and not quest_word:
+		elif GameState.trade.active_shop() != "" and not quest_word and beside["npc"]["id"] == Npcs.keeper_of(world.map.id).get("id", ""):
 			_open_shop("", _counter_word(beside["npc"]))
 		elif beside["npc"]["id"] == "settler_mirelle" and GameState.holdings.is_settled("settler_mirelle") and not quest_word:
 			world.add_child(preload("res://scripts/bank_screen.gd").new())
@@ -1102,6 +1102,8 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 		var drawn: Rect2 = world.view.drawn_in(desk)
 		return drawn if drawn.has_area() else _pixels(desk.grow_side(SIDE_TOP, 1))
 	if kind == &"lantern":
+		if world.night.is_lit(cell):
+			return Rect2()
 		return Rect2(MapView.center(cell) + Night.LANTERN_DRAWN.position, Night.LANTERN_DRAWN.size)
 	# A room's furniture stands taller than its cell: all of it, but never
 	# past the wall's own top, where the prompt would leave the room.

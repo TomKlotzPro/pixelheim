@@ -75,7 +75,7 @@ func _ready() -> void:
 	position = _center(cell)
 	reset_physics_interpolation()
 
-	var art := PunyArt.villager(data["sprite"])
+	var art := PunyArt.villager(Faces.drawn_as(data["sprite"]))
 	var size: float = art.get("scale", 1.0)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(art)

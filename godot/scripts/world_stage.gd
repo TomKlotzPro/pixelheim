@@ -294,37 +294,12 @@ func set_lanterns() -> void:
 		world.actors.add_child(lantern(i))
 
 
-## Lantern `i` of the row: Shade's flame on a post, or a warm square, its
-## light reaching `reach` pixels (0: a flame and no light).
+## Lantern `i` of the row, lit, its light reaching `reach` pixels (0: a flame
+## and no light): each lights the square about it once it is dark (PIX-577).
 static func lantern(i: int, reach := 40.0) -> Node2D:
-	var root := Node2D.new()
-	root.position = MapView.center(Town.lanterns()[i])
-	root.add_to_group("decor")
+	var root := LampArt.five(i)
 	root.add_to_group(LANTERN_ROW)
-	var post := ColorRect.new()
-	post.color = Color("4a3426")
-	post.size = Vector2(2, 9)
-	post.position = Vector2(-1, -7)
-	root.add_child(post)
-	var frames := ItemIcons.effect("flame", 10.0)
-	if frames != null:
-		var flame := AnimatedSprite2D.new()
-		flame.sprite_frames = frames
-		flame.scale = Vector2.ONE * 0.5
-		flame.position = Vector2(0, -11)
-		flame.frame = i
-		flame.material = Lights.unshaded()
-		flame.play()
-		root.add_child(flame)
-	else:
-		var glow := ColorRect.new()
-		glow.color = Color(1.0, 0.75, 0.35)
-		glow.size = Vector2(4, 4)
-		glow.position = Vector2(-2, -12)
-		root.add_child(glow)
-	# Each lights the square about it once it is dark (PIX-577).
-	if reach > 0.0:
-		root.add_child(Lights.make(Vector2(0, -10), reach, Lights.LANTERN, Lights.LANTERN_ENERGY, true))
+	LampArt.five_lit(root, i, reach, Lights.LANTERN, Lights.LANTERN_ENERGY)
 	return root
 
 

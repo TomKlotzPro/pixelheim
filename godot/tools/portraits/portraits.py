@@ -52,7 +52,10 @@ def pell(bird=True):
          lines=[(0, 2, (-12.6, -6), (-10, -11), (-6, -14)), (3, 1, (-9, -8), (-8, -12), (-6.6, -15)), (3, 1, (0, -10), (1, -13), (1.6, -16)), (3, 1, (-12, 2), (-13, -3), (-12, -7)), (2, 1.6, (-4, -11), (-4, -14))])
     s.put({s.dot(*q) for q in ((-8, 6), (-7, 6), (-7, 7), (3.4, -9), (-3, 17))}, S[3], s.f)
     if bird: canary(s, 45, 32)
-    else: s.cel(brush([(46, 49), (51, 46), (57, 41)], 1, 4, 1), T4('fff2a0 f2c74e c08a38 7e5434'), lines=[(3, 1, (45, 49.6), (51, 46), (56, 42))], edge=(1, 0))
+    else:  # caught in the wool of his coat: no line round it
+        Y = T4('fff2a0 f2c74e c08a38 7e5434')
+        for y, row in enumerate(('........aab', '.....aaabb.', '...aaabcb..', '..aabcbb...', '.abcbb.....', '..c........', 'c..........')):
+            s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'a'}, Y[0]); s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'b'}, Y[1]); s.put({(43 + x, 51 + y) for x, ch in enumerate(row) if ch == 'c'}, Y[2])
     return s
 
 CAST = {'maren': maren, 'maren-2': lambda: maren(True), 'bram': bram, 'bram-2': lambda: bram(True), 'pell': pell, 'pell-alone': lambda: pell(False)}

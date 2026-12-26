@@ -18,6 +18,14 @@ static func all() -> Array:
 	return _doc()["items"]
 
 
+## The relic the named monster `named` keeps (an item), "" for none.
+static func kept_by(named: String) -> String:
+	for relic: Dictionary in all():
+		if relic["named"] == named:
+			return relic["itemId"]
+	return ""
+
+
 ## Maren's quest that takes them home.
 static func quest_id() -> String:
 	return _doc()["questId"]

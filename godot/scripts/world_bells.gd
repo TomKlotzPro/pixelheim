@@ -27,9 +27,9 @@ extends Node
 
 ## How far a lit lantern's light reaches, in pixels.
 const LANTERN_REACH := 64.0
-## What a lantern is drawn in round its cell's middle: lantern_at's post and
-## cap, light's flame over them (E's cap stands clear of it, PIX-692).
-const LANTERN_DRAWN := Rect2(-8, -16, 16, 18)
+## What a lantern is drawn in round its cell's middle (LampArt.five): E's cap
+## stands clear of it (PIX-692).
+const LANTERN_DRAWN := Rect2(-9, -31, 19, 39)
 
 var world: World
 ## Tonight, while it runs: the lanterns lit and the roofs doused (their
@@ -146,51 +146,18 @@ func _draw_lanterns() -> void:
 	_lanterns.clear()
 	var spots := Bells.lanterns()
 	for i in spots.size():
-		var lantern := lantern_at(spots[i])
+		var lantern := LampArt.five(i)
 		world.actors.add_child(lantern)
+		# Walked up to and faced, never walked through.
+		world.map.covered[spots[i]] = true
 		_lanterns.append(lantern)
 		if i in lit:
 			light(lantern, i)
 
 
-## A lantern on the square: a post and its cap, unlit.
-static func lantern_at(cell: Vector2i) -> Node2D:
-	var lantern := Node2D.new()
-	lantern.position = MapView.center(cell)
-	lantern.add_to_group("decor")
-	var post := ColorRect.new()
-	post.color = Color("4a3426")
-	post.size = Vector2(2, 9)
-	post.position = Vector2(-1, -7)
-	lantern.add_child(post)
-	var cap := ColorRect.new()
-	cap.color = Color("2a1d16")
-	cap.size = Vector2(4, 2)
-	cap.position = Vector2(-2, -9)
-	lantern.add_child(cap)
-	return lantern
-
-
-## A lantern lit: Shade's flame on it (or a warm square) and its light.
+## Lantern `index` lit.
 static func light(lantern: Node2D, index: int) -> void:
-	var frames := ItemIcons.effect("flame", 10.0)
-	if frames != null:
-		var flame := AnimatedSprite2D.new()
-		flame.sprite_frames = frames
-		flame.scale = Vector2.ONE * 0.5
-		flame.position = Vector2(0, -12)
-		flame.frame = index
-		flame.material = Lights.unshaded()
-		flame.play()
-		lantern.add_child(flame)
-	else:
-		var glow := ColorRect.new()
-		glow.color = Color(1.0, 0.75, 0.35)
-		glow.size = Vector2(4, 4)
-		glow.position = Vector2(-2, -13)
-		glow.material = Lights.unshaded()
-		lantern.add_child(glow)
-	lantern.add_child(Lights.make(Vector2(0, -10), LANTERN_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
+	LampArt.five_lit(lantern, index, LANTERN_REACH, Lights.LAMP, Lights.LAMP_ENERGY)
 
 
 ## The lantern faced, if it's one: lit now, or already. True when it was one.
@@ -665,6 +632,10 @@ func interact(faced: Vector2i) -> bool:
 ## what E takes first and wears its cap (Interaction.takes, PIX-692).
 func lights(faced: Vector2i) -> bool:
 	return running() and world.map.id == "town" and beat() == Bells.LANTERNS and faced in Bells.lanterns()
+
+
+func is_lit(cell: Vector2i) -> bool:
+	return Bells.lanterns().find(cell) in lit
 
 
 ## Iva's tent on the square's edge.

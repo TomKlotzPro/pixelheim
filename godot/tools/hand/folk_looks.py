@@ -1264,6 +1264,9 @@ WHO['pell'] = dict(
     props={'seed': (R('.y. yYy'), (1, 2))}, rest={0: {'l': [(17, 29), (14, 32), (17, 34)], 'r': [(29, 29), (32, 32), (33, 29)]}, 1: {'r': [(21, 29), (25, 32), (29, 31)]}}, held={0: [('seed', 'r', 0)], 1: [('seed', 'r', 0)]}, give='l',
     task=[{}, {'air': [(37, 12, R('WWW W.W W.W'))]}, {'down': 1, 'face': 'shut'}, {'air': [(38, 9, R('.WW .W. WW.'))]}])
 
+# While his canary is lost down the shafts: the same man, nobody on his shoulder.
+WHO['pell-alone'] = {**WHO['pell'], 'head': tuple((dx, [''.join('.' if ch in 'XxOkz' else ch for ch in row) for row in rows]) for dx, rows in WHO['pell']['head'])}
+
 WHO['snikt'] = dict(
     build='child', skin='goblin', H=('leaf', 3), A=('red', 2), C=('timber', 2), key={'Y': (C('flame', 3), C('flame', 4)), 'y': (C('flame', 2), C('flame', 3))},
     head=((0, R('''.......Y.........

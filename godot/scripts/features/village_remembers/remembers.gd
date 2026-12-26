@@ -39,11 +39,6 @@ const STONES: Array[Array] = [
 	[Vector2i(27, 5), 1, true], [Vector2i(35, 7), 0, false], [Vector2i(41, 2), 2, false], [Vector2i(55, 6), 0, false], [Vector2i(62, 8), 2, true], [Vector2i(66, 3), 0, true],
 	[Vector2i(90, 5), 2, false], [Vector2i(95, 10), 0, false], [Vector2i(97, 18), 1, true], [Vector2i(94, 32), 2, true], [Vector2i(88, 39), 0, false],
 ]
-## Where the five lanterns stand once they are left on the square: on a ring
-## of its floor, from the fountain's west round behind it to the east. Clear
-## of the way down from the hall's door, of where one reads the boards and of
-## who stands about (test_village_remembers).
-const ARC: Array[Vector2i] = [Vector2i(36, 23), Vector2i(38, 21), Vector2i(42, 21), Vector2i(44, 23), Vector2i(44, 25)]
 ## The five lanterns' one light, as bright on the ground as one each: how far
 ## it reaches, in pixels, the cell it stands on (short of the hall's front,
 ## which has lights enough: test_night_light), how much further it goes
@@ -126,16 +121,17 @@ func build(view: MapView, slices: Slicer) -> void:
 			light.add_to_group("decor")
 			for i in row().size():
 				var post := Stage.lantern(i, 0.0)
-				post.position = MapView.center(row()[i])
 				view.actors.add_child(post)
 				block(view, row()[i])
 			view.actors.add_child(light)
 			show_dragon(view, dragon_up(GameState.progression, GameState.settlement, GameState.world.steps)))
 
 
-## The cells of the five lanterns left on the square.
+## The cells of the five lanterns left on the square: where the Night of Bells
+## had them, clear of the way down from the hall's door, of where one reads
+## the boards and of who stands about (test_village_remembers).
 static func row() -> Array[Vector2i]:
-	return ARC
+	return Town.lanterns()
 
 
 ## Whether the five lanterns are left on the square of `view`: Morvax has his

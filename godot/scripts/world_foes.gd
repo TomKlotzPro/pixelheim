@@ -935,7 +935,10 @@ func stood_down(enemy: Node) -> void:
 func boss_fell(boss: Node) -> void:
 	bosses_fallen += 1
 	GameState.spoils.slay_boss()
-	world.hud.title_card(Text.t("Victory"), Text.t("%s is no more.") % boss.fighter["name"])
+	# One that kept a relic: what it leaves, said here and not among the lines
+	# that follow (nineteen seconds later, or never to who took the way up).
+	var prize := Relics.kept_by(String(boss.fighter.get("named", "")))
+	world.hud.title_card(Text.t("Victory"), Text.t("%s is no more.") % boss.fighter["name"] if prize == "" else Text.t("%s leaves you %s!") % [boss.fighter["name"], Catalog.item_name(prize)])
 	world.messages.make_way()
 	world.messages.log_lines([Text.t("Boss slayer: +%d%% damage for %d minutes.") % [roundi(Spoils.SLAYER_DAMAGE * 100), roundi(Spoils.SLAYER_SECONDS / 60.0)]], true)
 	Sound.stop_music()

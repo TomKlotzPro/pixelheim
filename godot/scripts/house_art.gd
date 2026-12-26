@@ -29,7 +29,7 @@ const STANDS := {
 		Yards.SLATE: "barn", Yards.LAWN: "lawn_house", Yards.WEST: "blue_house", Yards.STEAD: "crimson_house",
 	},
 	"saltmere": {Vector2i(37, 14): "salt_big", Vector2i(22, 14): "salt_long", Vector2i(44, 14): "salt_small"},
-	"blackiron": {Vector2i(7, 15): "iron_small", Vector2i(19, 15): "iron_long", Vector2i(32, 23): "iron_thatch"},
+	"blackiron": {Vector2i(7, 15): "iron_small", Vector2i(19, 15): "iron_long", Vector2i(32, 25): "iron_thatch"},
 	"greyhold": {
 		Vector2i(37, 12): "keep", Vector2i(30, 7): "guard_a", Vector2i(45, 7): "guard_b",
 		Vector2i(40, 22): "grey_house", Vector2i(12, 23): "grey_house_b",

@@ -31,6 +31,7 @@ const ATTACK_COOLDOWN := 0.45
 ## How long a hit hero can't be hit again (PIX-377: 0.8 s let a pack take
 ## turns at a hero who hardly felt the second bite).
 const INVULNERABLE_SECONDS := 0.5
+const BLINK := 0.6
 ## How long a cast takes: one of the web's battle turns (how far it reaches
 ## is its kind's, Reach.skill).
 const SKILL_TURN := 1.0
@@ -905,9 +906,10 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 		_nipped_until = GameClock.played() + INVULNERABLE_SECONDS
 		return
 	invulnerable = true
-	# The blink lasts as long as the grace: three blinks.
+	# The blink lasts as long as the grace: three blinks, never so faint that
+	# the hero is lost under a great foe's opened body (Rimefang, a yeti).
 	var tween := create_tween().set_loops(3)
-	tween.tween_property(sprite, "modulate:a", 0.3, INVULNERABLE_SECONDS / 6.0)
+	tween.tween_property(sprite, "modulate:a", BLINK, INVULNERABLE_SECONDS / 6.0)
 	tween.tween_property(sprite, "modulate:a", 1.0, INVULNERABLE_SECONDS / 6.0)
 	get_tree().create_timer(INVULNERABLE_SECONDS, false).timeout.connect(
 		func() -> void: invulnerable = false
