@@ -51,11 +51,14 @@ const LONG_BAR_WIDTH := 28.0
 ## (as a wall torch's glow), how strong at full dark, and how near white.
 const SHADOW_ALPHA := 0.3
 const AURA_PAST := 12
-const AURA_STEPS := 4
+const AURA_STEPS := 8
 const AURA_ENERGY := 0.5
 const AURA_WHITE := 0.15
-## How brightly a boss's own light falls on its body when it's darkest.
-const LIMELIGHT_ENERGY := 0.8
+## How brightly a boss's own light falls on its body when it's darkest, and
+## how far past its sheet's cell: its middle no brighter than its head.
+const LIMELIGHT_ENERGY := 0.6
+const LIMELIGHT_REACH := 1.6
+const SHINE_SHADER := preload("res://shaders/fighter_lit.gdshader")
 
 ## The enemy it draws for: every node here is a child of it.
 var foe: Enemy
@@ -89,12 +92,13 @@ var _fright_tween: Tween
 var _drop: Sprite2D
 var _sleep_mark: Label
 ## Where its bar stands, from its feet (over_head, PIX-314), and the highest
-## its head reaches (crown_of).
+## its head reaches (crown_of); a boss's as it faces us and turned away.
 var bar_at := BAR_Y
 var crown := 0.0
+var _crowns := {}
 ## How high its bars and tag are raised with a swooping foe's sprite (lift).
 var lifted := 0.0
-## What shines of a grown one over its body (_shine), or null.
+## What shines of it over its body (shine_on), or null.
 var shine: AnimatedSprite2D
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
 var shadow: Sprite2D
@@ -127,6 +131,10 @@ func measure_head() -> float:
 	crown = FigureArt.head(foe.art)
 	if crown == INF:
 		crown = crown_of(frames, foe.rest_at, 1.0)
+		if foe.boss_like:
+			for way: String in ["down", "up"]:
+				_crowns[way] = Ink.crown(frames, ["idle_" + way, "walk_" + way], foe.rest_at)
+			crown = _crowns["down"]
 	bar_at = over_head(crown)
 	# A slime's half stands far under its kind's line (PIX-497: its tag and
 	# its "!" floated a body's height over it, belonging to nothing).
@@ -134,6 +142,16 @@ func measure_head() -> float:
 		bar_at = floorf(crown) - SMALL_CLEAR
 	foe.sprite.animation_changed.connect(turned)
 	return crown
+
+
+## Its body, and what shines of it, open round a hero it would hide.
+func open_round_hero() -> void:
+	(foe.sprite.material as ShaderMaterial).set_shader_parameter("stands", -foe.rest_at.y)
+	if shine != null:
+		var material := ShaderMaterial.new()
+		material.shader = SHINE_SHADER
+		material.set_shader_parameter("stands", -foe.rest_at.y)
+		shine.material = material
 
 
 ## What shines of a figure (FigureArt.lit): its eyes, its hot seams at their
@@ -366,10 +384,10 @@ func _on_another(words: Rect2) -> bool:
 	return false
 
 
-## Its figure in the world: its body's width (Enemy.body_of), from its feet
-## up to its bar's line.
+## Its figure in the world: its body's width (Enemy.body_of, a boss's as it is
+## drawn), from its feet up to its bar's line.
 func figure() -> Rect2:
-	var half := Enemy.body_of(foe.fighter).x / 2.0
+	var half := (float(FigureArt.about(foe.art["sheet"])["body"][2]) if foe.boss_like else Enemy.body_of(foe.fighter).x) / 2.0
 	return Rect2(foe.global_position + Vector2(-half, bar_at), Vector2(2.0 * half, -bar_at))
 
 
@@ -512,7 +530,7 @@ func _weigh() -> void:
 	# armour was a smear beside a hero who showed plainly; standing in its
 	# own glow it reads from every side). Steady, its whole body in its
 	# middle: the breath is the floor's.
-	limelight = Lights.make(foe.rest_at, PunyArt.frame_size(foe.art), aura_color(foe.fighter), LIMELIGHT_ENERGY)
+	limelight = Lights.make(foe.rest_at, PunyArt.frame_size(foe.art) * LIMELIGHT_REACH, aura_color(foe.fighter), LIMELIGHT_ENERGY)
 	limelight.range_item_cull_mask = Lights.OWN
 	foe.sprite.light_mask |= Lights.OWN
 	foe.add_child(limelight)
@@ -568,8 +586,10 @@ static func ground_shadow(sprite: AnimatedSprite2D, size: float, rest_y: float) 
 	var ink := Ink.used(frame)
 	var half := Vector2i(frame.get_size()) / 2
 	var shadow := Sprite2D.new()
-	# One that flies has it on the ground under it (FigureArt).
 	var stands: Rect2i = frames.get_meta(&"stands", Rect2i(ink.position.x, ink.end.y, ink.size.x, 0))
+	# One that flies has it on the ground under it (FigureArt); a great one's
+	# near paw comes down lower than its ground line.
+	stands.position.y = maxi(stands.position.y, ink.end.y)
 	shadow.texture = shadow_texture(stands.size.x + stands.size.x % 2)
 	shadow.scale = Vector2.ONE * size
 	shadow.z_as_relative = false
@@ -677,8 +697,16 @@ func head_foot() -> float:
 
 
 ## The alert or the fright's cue keeps over its head as it turns to the
-## chase or the flight.
+## chase or the flight; a boss's words too, whose head stands up to twenty
+## pixels higher from behind.
 func turned() -> void:
+	var head: float = _crowns.get("up" if "_up" in foe.sprite.animation else "down", crown)
+	if head != crown:
+		crown = head
+		bar_at = over_head(crown)
+		lift(lifted)
+		if name_plate != null:
+			_place_plate(name_plate)
 	if mark != null and mark.visible:
 		_place_mark(mark)
 	if bell_mark != null and bell_mark.visible:

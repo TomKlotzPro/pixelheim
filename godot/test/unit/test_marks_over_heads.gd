@@ -150,7 +150,7 @@ func test_a_monsters_marks_are_centred_on_its_head() -> void:
 			foe.rest_at = Vector2(0, PunyArt.lift(art) * size)
 			foe.rest_scale = Vector2.ONE * size
 			# Its words over its head as drawn (PIX-314).
-			foe.drawing.bar_at = EnemyDrawing.over_head(frames, foe.rest_at, size)
+			foe.drawing.bar_at = EnemyDrawing.over_head(EnemyDrawing.crown_of(frames, foe.rest_at, size))
 			var head := _head_middle(frames, PunyArt.pick(frames, "idle", way), foe.rest_at, size)
 			for tone: String in Marks.BURST_TONES:
 				var burst: Sprite2D = autofree(EnemyDrawing.alert_mark(tone))

@@ -92,7 +92,7 @@ func test_it_stands_down_and_sleeps_round_a_candle_ever_after() -> void:
 	var hall: GlassHall = autofree(GlassHall.new(_world.view))
 	assert_eq(hall.describe(), "asleep")
 	assert_eq(hall.find_children("*", "CollisionObject2D", true, false).size(), 0, "in nobody's way")
-	assert_eq(hall.find_children("*", "AnimatedSprite2D", true, false).size(), 1)
+	assert_eq(hall.find_children("*", "AnimatedSprite2D", true, false).filter(func(node: Node) -> bool: return node.get_parent() is not AnimatedSprite2D).size(), 1, "one sleeper (what shines of it lies over it)")
 	assert_eq(hall.find_children("*", "PointLight2D", true, false).size(), 1, "and a light")
 
 

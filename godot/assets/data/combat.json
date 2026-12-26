@@ -1696,7 +1696,7 @@
       }
     },
     "stands": {
-      "about": "How wide a foe stands for the fight, either side of its feet, and how high, in pixels (a boss's times its `scale`): how near the hero it stops, beside them or below them, and so how far its bite reaches from there (Enemy.edge_of, stop_at). They are what its figure measured when the fights were tuned, never read off the picture it wears: ours are twice as big, and a wider wolf would bite from further off. The third, for the few drawn so wide that they would stand on the hero (their half-width past half of itself): how many pixels further out its flank is, its body for blows, its stop and its bite all moved out by as many, so a blade reaches as far past where it stands, and its bite is as easily stepped out of, as ever (Reach.wider).",
+      "about": "How wide a foe stands for the fight, either side of its feet, and how high, in pixels (a boss's times its `scale`): how near the hero it stops, beside them or below them, and so how far its bite reaches from there (Enemy.edge_of, stop_at). They are what its figure measured when the fights were tuned, never read off the picture it wears: ours are twice as big, and a wider wolf would bite from further off. The third, for the few drawn so wide that they would stand on the hero (their half-width past half of itself): how many pixels further out its flank is, its body for blows, its stop and its bite all moved out by as many, so a blade reaches as far past where it stands, and its bite is as easily stepped out of, as ever (Reach.wider); a named one says its own, `wider`.",
       "slime": [
         6,
         15
@@ -5454,6 +5454,7 @@
       "bounty": 100,
       "drop": "greymaw_hood",
       "scale": 2,
+      "wider": 5,
       "tint": [
         1.3,
         1.3,
@@ -6180,6 +6181,7 @@
       "bounty": 0,
       "drop": "lianes_lantern",
       "scale": 2,
+      "wider": 1,
       "tint": [
         0.9,
         0.97,

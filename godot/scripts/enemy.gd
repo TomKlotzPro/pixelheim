@@ -349,10 +349,9 @@ func _ready() -> void:
 	# Its shadow under it, a boss's glow, then its body over them.
 	drawing.lay_shadow()
 	add_child(sprite)
-	var head := drawing.measure_head()
+	if -drawing.measure_head() > HERO_TALL:
+		drawing.open_round_hero()
 	chest = FigureArt.chest(art)
-	if -head > HERO_TALL:
-		(sprite.material as ShaderMaterial).set_shader_parameter("stands", -rest_at.y)
 	# Fafnyr and Morvax fight with their own attacks too (PIX-150); an elite
 	# has its family's one trick (PIX-155), a named monster one of its own
 	# besides (PIX-156).

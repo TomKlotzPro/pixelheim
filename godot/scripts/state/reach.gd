@@ -49,10 +49,12 @@ static func stands(fighter: Dictionary) -> Vector2:
 ## How much further out than that its flank is drawn: its body for blows, how
 ## near it comes and its bite all move out by as much, so a blade reaches as
 ## far past its flank as it did and its bite is as easy to step out of. A
-## boss is still drawn from the sheet its fight was tuned on.
+## named one says its own ("wider"), if it needs any.
 static func wider(fighter: Dictionary) -> float:
+	if fighter.has("named"):
+		return float(Hunts.named(fighter["named"]).get("wider", 0.0))
 	var said := _stance(fighter)
-	return 0.0 if said.size() < 3 or fighter.has("named") or fighter.has("size") else float(said[2])
+	return 0.0 if said.size() < 3 or fighter.has("size") else float(said[2])
 
 
 static func _stance(fighter: Dictionary) -> Array:

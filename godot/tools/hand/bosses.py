@@ -1018,7 +1018,7 @@ def ribbed(clay, cel, m, v):
     cel.shade(m & (np.mod(clay.ly, 6) < 1.2) & (v < .62) & (v > -.35), -1)
 
 
-def prowler(clay, skin, ruff, nail, hip, pitch, roll, puff, neck, tail, paws, hind, long=33, girth=1., leg=1., brush=(11, 8.4, 6, 4.2, 2.8), hock=(-4, 5)):
+def prowler(clay, skin, ruff, nail, hip, pitch, roll, puff, neck, tail, paws, hind, long=33, girth=1., leg=1., brush=(11, 8.4, 6, 4.2, 2.8), hock=(-4, 5), shaggy=False):
     """What walks on four legs, hung on its hips so that it can stand up: gives back its joints for what each one wears."""
     hips = Joint(hip)
     trunk = hips.to(0, 0, 0, pitch=pitch, roll=roll)
@@ -1042,15 +1042,38 @@ def prowler(clay, skin, ruff, nail, hip, pitch, roll, puff, neck, tail, paws, hi
         shoulder = chest(-1, -4, 10.5 * k)
         up = paw[1] > shoulder[1] + 9
         elbow = np.array(mix(shoulder, paw, .5)) + trunk.r @ np.array((-5 - 5 * up, 0, 3 * k))
-        clay.limb([shoulder, elbow, mix(elbow, paw, .8)], tuple(np.multiply((9, 7.4 + up, 5.4 + 1.4 * up), leg)), skin.like(group='fore%d' % n))
+        if shaggy:  # its long coat hides where a leg begins
+            clay.limb([shoulder, elbow], (8, 5.4 + up), skin)
+            clay.limb([mix(shoulder, elbow, .7), elbow, mix(elbow, paw, .8)], (5, 5 + up, 3.9 + 1.4 * up), skin.like(group='fore%d' % n))
+        else:
+            clay.limb([shoulder, elbow, mix(elbow, paw, .8)], tuple(np.multiply((9, 7.4 + up, 5.4 + 1.4 * up), leg)), skin.like(group='fore%d' % n))
         elbows.append(elbow + (-3, -4, 2 * k))
         foot(clay, paw, paw - elbow, n, skin, nail)
         paw = np.array(hind[n], float) + (0, 3.6, 0)
         top = hips(0, -3, 9.5 * k)
         knee = np.array(mix(top, paw, .5)) + (7, 1, 3 * k)
-        clay.limb([top, knee, paw + (*hock, 0), paw], tuple(np.multiply((10.5, 8, 5, 4.6), leg)), skin.like(group='back%d' % n))
+        if shaggy:
+            heel = paw + (*hock, 0)
+            clay.limb([hips(-1, 1, 5 * k), mix(hips(1, -2, 7.5 * k), knee, .5), knee], (9.6, 7.6, 4.6), skin)
+            clay.limb([knee, mix(knee, heel, .5), heel, paw], (4.6, 3.8, 2.9, 3.6), skin.like(group='back%d' % n))
+            fringe(clay, [hips(-13, -1, 5 * k), hips(-11, -4, 9.5 * k), hips(-4, -5, 13 * k), hips(5, -5, 13 * k), trunk(13, -5, 10.5 * k), trunk(23, -5, 10 * k), chest(0, -6, 11 * k), chest(9, -6, 8 * k)], 15,
+                   trunk.r @ np.array((-.1, -.4, 0)) + (0, -.6, 0), trunk.r @ np.array((0, 0, k)), skin.like(group='fringe%d' % n, steps=(-.05, .42, .8, 2), line=1))
+        else:
+            clay.limb([top, knee, paw + (*hock, 0), paw], tuple(np.multiply((10.5, 8, 5, 4.6), leg)), skin.like(group='back%d' % n))
         foot(clay, paw, (0, -1, 0), n + 2, skin, nail)
     return hips, trunk, chest, pts, spine, elbows
+
+
+def fringe(clay, rail, long, way, out, skin):
+    """The edge of a long coat: locks that hang from the line `rail`, falling `way`, standing a little `out` from the body."""
+    rail = np.array(rail, float)
+    run = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(rail, axis=0), axis=1))])
+    a, t = np.linspace(0, run[-1], int(run[-1] * 2.2)), np.linspace(0, 1, 60)[:, None]
+    at = (a + 1.7 * np.sin(a * .37)) / 5.4
+    tip = 1 - np.abs(2 * np.mod(at, 1) - 1)  # 0 between two locks, 1 down the middle of one
+    fall = t * long * (.8 + .2 * np.sin(np.floor(at) * 2.4)) * (.4 + .6 * tip)
+    top = np.stack([np.interp(a, run, rail[:, k]) for k in range(3)], -1)
+    surface(clay, top[None] + fall[..., None] * way + (2 * np.sin(np.pi * t) + 1.5 * tip * t)[..., None] * out, skin, np.broadcast_to(a, fall.shape), fall)
 
 
 def foot(clay, at, way, n, skin, nail):
@@ -1073,7 +1096,7 @@ def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8
     clay.warm_wide = thaw
     if curl is not None:
         return curled(clay, away, curl, eye, thaw)
-    hips, trunk, chest, pts, spine, elbows = prowler(clay, PELT, RUFF, NAIL, hip, pitch, roll, puff, neck, tail, paws, hind, 33, .9, .84, (9.5, 7, 4.8, 3.2, 2))
+    hips, trunk, chest, pts, spine, elbows = prowler(clay, PELT, RUFF, NAIL, hip, pitch, roll, puff, neck, tail, paws, hind, 33, .9, .84, (7.4, 5.2, 3.4, 2.2, 1.2), (-7, 8), True)
     way = spine[-1] - spine[-2]
     way = way / np.linalg.norm(way)
     for k, (f, u, s) in enumerate(((1, 0, 0), (.75, .7, .2), (.7, -.6, .3), (.4, .5, -.7))):
@@ -1104,8 +1127,9 @@ def curled(clay, away, b, eye, thaw):
     c, s = clay.view[0, 0], -clay.view[0, 2]
     on = lambda x, z, u: np.array((c * x + s * z, u, -s * x + c * z))  # right on the screen, towards us, up
     body = [on(-37, 14, 4), on(-40, 2, 6), on(-30, -10, 11), on(-10, -17, 15 + b), on(13, -15, 15 + b), on(32, -5, 12), on(37, 8, 9), on(30, 17, 8)]
-    clay.limb([on(-20, 20, 3.4), on(-31, 19, 3.6)] + body, (1.8, 3, 4.4, 6.5, 10, 13 + b, 13.5 + b, 10.5, 8.6, 7.6), PELT)
+    clay.limb([on(-20, 20, 3.4), on(-31, 19, 3.6)] + body, (1.8, 3, 4.4, 6, 9, 11.6 + b, 12.2 + b, 9.6, 8, 7), PELT.like(rag=(2.2, 6.5), grain=fur(1.8, 9, .34, 5)))
     clay.ball(Joint(on(30, -3, 12)), (13, 12.5, 13), RUFF)
+    fringe(clay, [on(-36, 9, 6), on(-31, 1, 9), on(-20, -4, 11), on(-6, -5, 12 + b), on(10, -3, 12 + b), on(22, 2, 11)], 12, np.array((0, -1, 0)), on(0, 1, 0), PELT.like(group='fringe', line=1))
     for x, z, u, w, lean in ((-37, 1, 10, 7, -.5), (-29, -12, 18, 10, -.4), (-18, -17, 24, 13, -.25), (-6, -19, 28, 15, -.1), (6, -19, 28, 16, .1), (17, -16, 27, 15, .25), (27, -10, 24, 12, .4), (36, -2, 19, 9, .6)):
         crystal(clay, on(x, z, u + b), on(lean * w, -.2 * w, .9 * w), 1.6 + w * .13)
     for k in (-.8, 0, .8):
@@ -1148,12 +1172,13 @@ def rime_pose(anim, i, away):
         return [dict(hip=(-20, 20, 0), pitch=-.06, neck=((9, 3, 0), (20, 7, 0), (30, 8, 0)), nod=.3, look=.15 * o, eye='open', paws=((8, 0, 13), (12, 0, -13)), tail=((-13, 0, 0), (-29, -6, 0), (-44, -8, 0), (-54, 2, 0)), swing=1),
                 dict(hip=(-16, 27, 0), pitch=.8, neck=((2, 12, 0), (5, 24, 0), (13, 31, 0)), nod=-.02, look=.3 * o, jaw=.45, eye='wide', paws=pawed(o, (28, 52, 24), (2, 62, 26)), swing=-2, puff=1),
                 dict(hip=(-15, 27, 0), pitch=1.02, neck=((0, 13, 0), (2, 25, 0), (10, 32, 0)), nod=-.05, look=.35 * o, jaw=.65, eye='wide', paws=pawed(o, (34, 72, 28), (-2, 78 if away else 88, 30)), swing=-3, puff=1.6, tail=((-14, -8, 0), (-31, -20, 0), (-47, -19, 4), (-58, -6, 8)))][i]
-    if anim == 'attack':  # it comes down with all its weight, and the floor breaks out in ice
-        down = dict(paws=pawed(o, (22, 0, 15), (18, 0, 15)), eye='wide', tail=((-12, -4, 0), (-27, -14, 0), (-40, -16, 2), (-48, -6, 4)))
-        return [dict(hip=(-17, 27, 0), pitch=.45, neck=((8, 8, 0), (16, 14, 2 * o), (25, 15, 4 * o)), nod=.25, look=.35 * o, jaw=.6, eye='wide', paws=pawed(o, (44, 40, 18), (28, 52, 22)), swing=3),
-                dict(down, hip=(-24, 25, 0), pitch=-.2, neck=((9, 6, 0), (17, 13, 3 * o), (25, 15, 6 * o)), nod=.28, look=.4 * o, jaw=.7, swing=-2, puff=1, shards=((50, 14 * o, 16), (40, 2 * o, 14), (56, 5 * o, 12)), bits=((52, 26, 8 * o, (3, 6, 2)), (62, 20, -4 * o, (4, 5, 0)))),
-                dict(down, hip=(-24, 23, 0), pitch=-.2, neck=((9, 7, 0), (16, 16, 3 * o), (24, 20, 6 * o)), nod=.12, look=.4 * o, jaw=.5, swing=2, shards=((52, 15 * o, 27), (41, 2 * o, 22), (58, 5 * o, 20), (38, 30 * o, 18))),
-                dict(hip=(-21, 25, 0), pitch=-.04, neck=((8, 8, 0), (17, 17, 0), (26, 21, 0)), nod=.2, look=.2 * o, jaw=.13, eye='open', swing=-1, shards=((52, 15 * o, 14), (41, 2 * o, 11), (58, 5 * o, 10)))][i]
+    if anim == 'attack':  # it comes down with all its weight on its two paws, and the floor breaks out in ice behind them
+        down = dict(paws=pawed(o, (46, 0, 14), (35, 0, 13)), eye='wide', tail=((-12, -4, 0), (-27, -14, 0), (-40, -16, 2), (-48, -6, 4)))
+        ice = lambda *tall: tuple((f, s, t) for (f, s), t in zip(((63, 3), (70, 10), (56, -8), (74, -4)) if away else ((51, -21), (60, -11), (41, -34), (63, -25)), tall))
+        return [dict(hip=(-17, 27, 0), pitch=.45, neck=((8, 8, 0), (16, 14, 2 * o), (25, 15, 4 * o)), nod=.25, look=.35 * o, jaw=.6, eye='wide', paws=pawed(o, (48, 36, 16), (34, 50, 20)), swing=3),
+                dict(down, hip=(-24, 25, 0), pitch=-.16, neck=((9, 9, 0), (16, 17, 2 * o), (24, 20, 4 * o)), nod=.28, look=.3 * o, jaw=.7, swing=-2, puff=1, shards=ice(18, 12, 15, 9), bits=((62, 30, -10, (4, 5, 0)), (56, 26, 4 * o, (3, 6, 2)))),
+                dict(down, hip=(-24, 23, 0), pitch=-.16, neck=((9, 10, 0), (15, 20, 2 * o), (23, 25, 4 * o)), nod=.16, look=.3 * o, jaw=.5, swing=2, shards=ice(30, 22, 26, 17)),
+                dict(hip=(-21, 25, 0), pitch=-.04, neck=((8, 8, 0), (17, 17, 0), (26, 21, 0)), nod=.2, look=.2 * o, jaw=.13, eye='open', swing=-1, paws=pawed(o, (30, 0, 13), (24, 0, 13)), shards=ice(15, 11, 13, 8))][i]
     if anim == 'hurt':
         return dict(hip=(-20, 25, 0), pitch=.24, roll=.08, neck=((4, 11, 0), (9, 22, 0), (18, 28, 0)), nod=-.25, look=.25 * o, jaw=.35, eye='ouch', swing=-3, paws=((14, 4, 15), (17, 0, -13)), bits=((8, 66, 10, (-4, 5, 2)), (-6, 60, 14, (-5, 3, 3)), (24, 58, 18, (3, 6, 3))))
     if anim == 'roar':
@@ -1693,8 +1718,8 @@ def abbot_pose(anim, i, away):
     ends = dict(sink=.86, post=((-36, 2, 26), (22, 3, 30)), skull=(17, 13, 5), fallen=(26, 7, -18), flame=0, lit=1, swing=0)
     return [dict(hip=(-4, -1, 0), lean=-.2, nod=-.1, look=.2 * o, post=((14, 0, 36), (28, 62, 44)), left=(10, 56, -33), palm='open', face='gasp', flame=3, seed=1, swing=1, askew=.2),
             dict(sink=.3, lean=.3, nod=.5, post=((25, 0, 17), (23, 68, 17)), right=.5, left=.62, flame=3, lit=3, seed=2, swing=-.4),
-            dict(sink=.42, lean=.3, nod=.6, right=(18, 32, 3), left=(18, 32, -3), palm='joined', post=((-2, 2, 34), (42, 34, 38)), flame=2.6, lit=2, seed=0, swing=1),
-            dict(sink=.7, lean=.35, nod=.7, right=(16, 17, 4), left=(16, 17, -4), palm='joined', post=((-36, 2, 26), (22, 3, 30)), flame=2.2, lit=1, seed=1, askew=-.3, trail=(2, 0)),
+            dict(sink=.42, lean=.3, nod=.6, right=(18, 32, 3), left=(18, 32, -3), palm='joined', post=((-16, 2, 34), (18, 42, 44)), flame=2.6, lit=2, seed=0, swing=1),
+            dict(sink=.66, lean=.3, nod=.45, right=(17, 20, 3), left=(17, 20, -3), palm='joined', post=((-36, 2, 26), (22, 3, 30)), flame=2.2, lit=1, seed=1, askew=-.1, trail=(2, 0)),
             dict(ends, seed=2), dict(ends, seed=0)][i]
 
 

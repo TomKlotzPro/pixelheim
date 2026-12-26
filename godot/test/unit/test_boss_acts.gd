@@ -705,7 +705,7 @@ func test_every_named_foe_has_an_entrance_of_its_own() -> void:
 		var entry := Hunts.named(named_id)
 		var entrance: Dictionary = entry["entrance"]
 		assert_true(_heard(entrance["sound"]), "%s: %s sounds" % [named_id, entrance["sound"]])
-		var sheet := PunyArt.frames(PunyArt.monster(entry["monsterId"]))
+		var sheet := PunyArt.frames(PunyArt.fighter(Hunts.fighter(named_id)))
 		for beat: String in entrance["does"]:
 			if beat not in BossEntrance.BODILY:
 				assert_true(sheet.has_animation(PunyArt.pick(sheet, beat, "down")) and PunyArt.pick(sheet, beat, "down").begins_with(beat), "%s's sheet draws %s" % [named_id, beat])

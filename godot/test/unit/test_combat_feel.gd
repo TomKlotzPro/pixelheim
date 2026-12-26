@@ -170,8 +170,9 @@ func _spawned(fighter: Dictionary) -> Enemy:
 ## its bite from there; and an elite or a named monster with a cleave starts
 ## it there and strikes a hero who stands.
 func test_every_foe_stops_beside_the_hero_in_reach_of_both() -> void:
+	# Fafnyr is the only dragon, and fought as the Night of Bells brings him.
 	var fighters: Array[Dictionary] = [Bells.fafnyr()]
-	for id: String in Bestiary._data()["monsters"]:
+	for id: String in Bestiary._data()["monsters"].keys().filter(func(one: String) -> bool: return one != Bells.fafnyr()["id"]):
 		fighters.append(Bestiary.spawn(id))
 		fighters.append(Bestiary.spawn(id, true))
 	for entry: Dictionary in Hunts.all():
@@ -237,8 +238,18 @@ func test_a_bigger_drawing_changes_no_fight() -> void:
 			assert_almost_eq(foe.stop(Vector2.UP * 20.0), maxf(foe.edge, minf(float(STOOD[id][1]), half + 11.0 + out)), 0.01, "%s: and below them" % id)
 			assert_almost_eq(blade + Enemy.body_of(fighter).x / 2.0 - foe.edge, blade + half - float(STOOD[id][0]), 0.01, "%s: a blade reaches as far past it" % id)
 			assert_almost_eq(foe.bite_lands(Vector2.LEFT * 20.0) - foe.edge, Reach.bite_lands() - 11.0, 0.01, "%s: its bite is as easily stepped out of" % id)
+	# A named one the same: where its kind's stance, grown, stopped it, and as
+	# many pixels further out as it says.
 	for entry: Dictionary in Hunts.all():
-		assert_eq(Reach.wider(Hunts.fighter(entry["id"])), 0.0, "%s fights from where it did" % entry["id"])
+		var fighter := Hunts.fighter(entry["id"])
+		var foe := _spawned(fighter)
+		var out := Reach.wider(fighter)
+		var half := Enemy.BODY.x / 2.0 * Enemy.growth(fighter)
+		var stood := Enemy.edge_of(Reach.stands(fighter).x * Enemy.growth(fighter), half)
+		assert_between(out, 0.0, 8.0, "%s: a flank a few pixels out at most" % entry["id"])
+		assert_eq(foe.edge, stood + out, "%s: as near beside the hero" % entry["id"])
+		assert_eq(Enemy.body_of(fighter).x / 2.0 - foe.edge, half - stood, "%s: a blade reaches as far past it" % entry["id"])
+		assert_almost_eq(foe.bite_lands(Vector2.LEFT * 20.0) - foe.edge, Reach.bite_lands() - 11.0, 0.01, "%s: its bite is as easily stepped out of" % entry["id"])
 
 
 ## PIX-377: monsters last a real fight. A wild foe's health grows by a scale

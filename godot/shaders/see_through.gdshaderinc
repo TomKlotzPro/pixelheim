@@ -48,3 +48,14 @@ float see_through(vec2 pixel, float foot) {
 	open = max(open, max(see_through_round(pixel, foot, foes_after.xy), see_through_round(pixel, foot, foes_after.zw)));
 	return 1.0 - open * (1.0 - SEE_THROUGH_LEFT);
 }
+
+// A great foe opens round the hero alone (Rimefang: they vanished behind it,
+// level with it or north), this share of its body gone there, never all of
+// it: it is there, and it is the one to strike. Level with it the hero is
+// under it too: it opens this many pixels early. `foot`: where it stands.
+const float BODY_OPENS = 0.85;
+const float BODY_LEVEL = 4.0;
+
+float body_left(vec2 pixel, float foot) {
+	return 1.0 - BODY_OPENS * see_through_round(pixel, foot + BODY_LEVEL, hero_at);
+}

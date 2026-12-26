@@ -128,4 +128,4 @@ def mossback_pose(anim, i):
 
 
 if __name__ == '__main__':
-    sheet('mossback', mossback, mossback_pose)
+    sheet('mossback', mossback, mossback_pose, head=28)
