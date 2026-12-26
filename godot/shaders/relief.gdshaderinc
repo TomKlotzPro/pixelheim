@@ -428,7 +428,7 @@ void light() {
 			lit *= min(1.0, LAMP_MOST / max(max(lit.r, max(lit.g, lit.b)), 0.01));
 			if (flat_here > 1.5) {
 				// On open water its pool is faint, and the lamp itself lies on it.
-				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at)) : -1.0;
+				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at), flat_here - 2.0) : -1.0;
 				share *= WATER_POOL;
 				if (heat >= 0.0) {
 					// A flame's own inks, gold to ember; another light's own hue.

@@ -24,7 +24,8 @@ varying flat vec4 view_of;
 // What is drawn here, by itself and as the night shows it, in the screen's
 // colours, for the light to bring the one back out of the other; and whether
 // it lies flat, so a pool lies on it (2: open water, where the lamp itself
-// comes apart in strokes and its pool is faint).
+// comes apart in strokes and its pool is faint; more on a swell's shoulder,
+// less in its trough).
 varying vec3 own_land;
 varying vec3 night_land;
 varying float flat_here;
@@ -80,22 +81,23 @@ float light_pool(vec2 off, float reach, vec2 px) {
 // most), it comes apart in level strokes, wide and hot round the flame's own
 // place, short embers at the ends, each row lying a while and then another.
 // How hot the art pixel `px` is (`off` from the light, `reach` its reach), 0
-// to 1; under 0 where no stroke lies.
+// to 1; under 0 where no stroke lies. A swell takes it whole and wide on its
+// shoulder (`lift` above 0) and leaves its trough dark (under 0).
 const float LAMP_HIGH = 0.36;
 const vec2 LAMP_STANDS = vec2(8.0, 34.0);
 const float WATER_POOL = 0.35;
-float lamp_stroke(vec2 off, float reach, vec2 px) {
+float lamp_stroke(vec2 off, float reach, vec2 px, float lift) {
 	float high = clamp(reach * LAMP_HIGH, LAMP_STANDS.x, LAMP_STANDS.y);
 	float near = 1.0 - abs(off.y - high) / (high * 0.75 + 4.0);
-	if (near <= 0.0 || off.y < 1.0) {
+	if (near <= 0.0 || off.y < 1.0 || lift < 0.0) {
 		return -1.0;
 	}
 	float turn = floor(world_time * 1.7 + hash(vec2(px.y, 6.1)) * 5.0);
 	vec2 dice = vec2(px.y, turn * 3.1 + 0.7);
-	if (hash(dice) > 0.55 + 0.35 * near) {
+	if (hash(dice) > 0.55 + 0.35 * near + lift) {
 		return -1.0;
 	}
-	float half_wide = 0.8 + 3.6 * near + 1.8 * hash(dice + 2.2);
+	float half_wide = 0.8 + 3.6 * near + 1.8 * hash(dice + 2.2) + 8.0 * lift;
 	float across = abs(floor(off.x) + 0.5 - floor((hash(dice + 5.5) - 0.5) * 3.2));
 	if (across > half_wide + 2.0) {
 		return -1.0;
