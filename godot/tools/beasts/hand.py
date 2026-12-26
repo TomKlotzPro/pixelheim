@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / 'opening'))
@@ -94,6 +95,59 @@ def boot(p, x, y, tones, k=1., tall=13):
     return m
 
 
+def fist(p, x, y, tones, k=1., way=0., knuckles=4):
+    """A closed hand seen from its back, its fingers curled down and to the left; `way` turns it (degrees)."""
+    at = lambda *q: turn([(a * k, b * k, *c) for a, b, *c in q], way, (x, y))
+    n = len(tones) - 1
+    m = p.form(fill(at((-5, -5), (1, -6.4), (6, -4), (7, 1), (5, 6), (-1, 7.4), (-6, 5.6), (-7.4, 0))), tones, cast=2)
+    for i in range(1, knuckles):
+        a = -7 + 14 * i / knuckles
+        p.folds(m, tones, (n, 1.3, *at((a + 1, -1.6), (a, 2.6), (a + .6, 7))))
+    p.folds(m, tones, (0, 1.3, *at((-5.6, -1.6), (0, -3), (5.4, -1.4))))
+    t = p.form(brush(at((6, -3), (3.4, .6), (-2, 1.4)), 3.4 * k, 3.2 * k, 2.2 * k), tones, cast=1)
+    return m | t
+
+
+def plate(p, m, tones, rim=None, cast=2, cuts=(.9, .66, .28, -.1)):
+    """Steel: hard steps, its edge rolled."""
+    p.form(m, tones, cuts, cast=cast)
+    if rim:
+        e = m - shift(m, 0, -1)
+        p.put(e, rim[2])
+        p.put({q for q in e if (q[0] - 5, q[1]) not in m or (q[0] - 2, q[1] - 3) not in m}, rim[1])
+    return m
+
+
+def wing(p, arm, tips, foot, skin, bone, w=3., sag=.24, tears=(), cast=3, hook=None):
+    """A bat's: `arm` runs (x, y, how thick) from the shoulder to the wrist, a finger goes to each tip, the skin hangs between them and down to `foot`."""
+    wx, wy = arm[-1][:2]
+    ends, panes = [*tips, foot], []
+    for a, b in zip(ends, ends[1:]):
+        x, y = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        panes.append(fill([(wx, wy, 1), (*a, 1), (x + (wx - x) * sag, y + (wy - y) * sag), (*b, 1)]))
+    panes.append(fill([(wx, wy, 1), (*foot, 1), (*arm[0][:2], 1), *[q[:2] for q in arm[1:-1]]]))
+    gone = set().union(*tears) if tears else set()
+    whole = set().union(*panes) - gone
+    p.before(whole, None, cast)
+    for m in panes:
+        p.form(m & whole, skin, rough=.1, flow=math.degrees(math.atan2(foot[1] - wy, foot[0] - wx)), grit=(9, 2), line=None, fall=.35)
+    for x, y in tips:
+        mx, my = (wx + x) / 2 + (wy - y) * .06, (wy + y) / 2 + (x - wx) * .06
+        p.folds(whole, skin, (len(skin) - 1, w * 1.1, (wx, wy), (mx + w * .7, my + w * .5), (x + .6, y)))
+        p.form(brush([(wx, wy), (mx, my), (x, y)], w, w * .7, .8) - gone, bone, cast=1)
+    p.form(tube(*arm), bone, cast=2)
+    if hook:
+        p.form(brush([(wx - 1, wy + 1), (wx + hook[0] * .6, wy + hook[1] * .5), (wx + hook[0], wy + hook[1])], w, w * .8, .7), R('ivory')[1:], cast=1)
+    return whole
+
+
+def claws(p, tones, *ways):
+    """Long fingers, a nail at the end of each."""
+    for c in ways:
+        f = p.form(brush(c, 3.2, 2.8, 1.8), tones, cast=1)
+        p.put({(round(c[-1][0]), round(c[-1][1]))}, 'efe0bd')
+
+
 def hang(a):
     """The pillow that hangs from a shape's edge: round where it is narrow, flat where it is wide."""
     u = np.zeros(a.shape)
@@ -115,6 +169,7 @@ class Beast(Pic):
     def __init__(s, w=132, h=108):
         super().__init__(w, h)
         s.under = {}  # a colour's next one down, on its own ramp
+        s.fine = {}  # what is too thin for a line round it: a web, a wire, a flake of snow
 
     def learn(s, tones):
         s.under.update({a: b for a, b in zip(tones, tones[1:]) if a != b})
@@ -176,24 +231,6 @@ class Beast(Pic):
     def line(s, pts, c, on=None):
         return s.put(stroke(pts), c, on)
 
-    def stone(s, pts, tones, t=2, seed=0, cast=1):
-        """A dressed stone: its top in the light, its foot and its right side out of it, chipped."""
-        m = poly(*pts) if len(pts) > 3 else fill(pts)
-        s.learn(tones)
-        s.before(m, None, cast)
-        n = len(tones) - 1
-        s.put(m, tones[t])
-        s.put(m - shift(m, -2, -2), tones[min(n, t + 1)])
-        s.put(m - shift(m, 1, 2), tones[max(0, t - 1)])
-        s.put((m - shift(m, 1, 1)) - (m - shift(m, -2, -1)), tones[max(0, t - 2)])
-        x0, y0 = min(q[0] for q in m), min(q[1] for q in m)
-        w, h = max(q[0] for q in m) - x0, max(q[1] for q in m) - y0
-        for i in range(max(1, len(m) // 70)):
-            x, y = x0 + 2 + round(rnd(i, 1, seed) * max(0, w - 5)), y0 + 3 + round(rnd(i, 2, seed) * max(0, h - 5))
-            s.put({(x, y), (x + 1, y)}, tones[min(n, t + 1)], m)
-            s.put({(x + 1, y + 1)}, tones[max(0, t - 1)], m)
-        return m
-
     def block(s, pts, tones, t=2, inset=.34, seed=0, cast=3, at=None):
         """A stone with its corners off: its front in tone `t`, its sides by where they look."""
         m = poly(*pts)
@@ -245,8 +282,20 @@ class Beast(Pic):
         for x, y in near(whole):
             if (x + 1, y) in whole and s.px[x + 1, y] != INK and (x - 1, y) not in whole and (x, y - 1) not in whole:
                 s.px[x, y] = mix(INK, s.px[x + 1, y], .34)
+        s.px = {**s.fine, **s.px}
         return s
 
-    def cut(s):
+    def cut(s, wide=112, high=88):
+        """The drawing, cropped. One a little too big for the page loses the rows and columns least missed."""
         im = s.image()
-        return im.crop(im.getbbox())
+        a = np.array(im.crop(im.getbbox())).astype(int)
+        for most in (high, wide):
+            gone = []
+            while a.shape[0] > most:
+                cost = np.abs(a[1:] - a[:-1]).sum((1, 2)).astype(float)
+                for g in gone:
+                    cost[max(0, g - 5):g + 5] = np.inf
+                gone.append(int(cost[4:-4].argmin()) + 4)
+                a = np.delete(a, gone[-1], 0)
+            a = a.transpose(1, 0, 2)
+        return Image.fromarray(a.astype(np.uint8), im.mode)
