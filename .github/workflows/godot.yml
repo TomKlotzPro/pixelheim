@@ -116,17 +116,10 @@ jobs:
             godot/assets/audio/paid/*.import
           key: ${{ steps.import.outputs.cache-primary-key }}
 
+      # A dozen files to a Godot, as many Godots as the runner has cores; it
+      # fails on a script that didn't load too, which GUT passes over.
       - name: Unit tests (GUT)
-        # GUT skips a test script that fails to parse and still exits 0, so a
-        # typo would silently drop a whole suite: fail the job on it instead.
-        run: |
-          godot --headless --path godot -s res://addons/gut/gut_cmdln.gd 2>&1 | tee gut.log
-          status=${PIPESTATUS[0]}
-          if grep -qE "Parse Error|Failed to load script" gut.log; then
-            echo "::error::a GUT test script failed to load"
-            exit 1
-          fi
-          exit $status
+        run: bash godot/tools/gut.sh
 
       - name: Translation catalogue is current
         # Every string a player reads is in godot/locale/messages.pot (PIX-195).
@@ -160,11 +153,9 @@ jobs:
           path: godot/flows/boot/
           retention-days: 7
 
-  # The release flows (PIX-271), headless, in shares side by side as the
-  # windowed ones: one job took 24 to 41 minutes over 1118 of them, and every
-  # release waited on it. Every Nth flow is within 2% of even (the times of
-  # five runs), so nothing keeps the flows' times; what differs is the
-  # runners, up to twice in speed. Add a share by adding its number.
+  # The release flows, headless, every tenth to a share: about five minutes
+  # each, the runners up to twice as fast one as another. To add a share:
+  # its number here, and the count in the step below.
   headless:
     runs-on: ubuntu-latest
     # A stuck run is killed by flows.sh's watchdog; this is the backstop, for
@@ -173,7 +164,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2, 3, 4, 5, 6]
+        share: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - uses: actions/checkout@v4
 
@@ -268,34 +259,23 @@ jobs:
             exit 1
           fi
 
-  # The web build measured (PIX-361): its own export, beside the
-  # other jobs, in headless Chrome (tools/web_perf.py): what a frame costs
-  # the browser, the overworld at night and over a line. The numbers are in
-  # the log and a small JSON; they fail nothing yet (new, and relative).
+  # What a window is for: the flows that only look, in five shares, and the
+  # look book in two halves.
   windowed:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2, 3, look]
+        share: [1, 2, 3, 4, 5, look-1, look-2]
     env:
       SCREEN: "-screen 0 2560x1440x24"
-      # Software rendering on a slow runner: the watchdog, a backstop for a
-      # run that never quits, waits longer than on a machine with a GPU. A
-      # backstop, not a speed check (PIX-445): dawn, the burning town drawn
-      # beside three other software renderers, took 70 to 146 s in 83 runs
-      # to 2026-11-09 (49-61 s with two beside it), and 150 would soon have
-      # failed it on a slow runner for nothing. A run that never quits fails
-      # headless in a headless share's 60 s anyway.
+      # A backstop for a run that never quits, not a speed check: software
+      # rendering takes up to 146 s over the burning town (PIX-445).
       FLOWS_WATCHDOG: "300"
       SHARE: ${{ matrix.share }}
-      # Mesa's JIT kept off AVX-512 (PIX-452): on Ubuntu 26.04 (Mesa 26.0.8,
-      # LLVM 21.1.8), its AVX-512 code for the ground's shader on the Intel
-      # hosts (Xeon 8370C, 8573C, 6973P-C) found 0.5's bits in the register
-      # meant to hold the road map's -1 texel offset, read 1 GB past the map
-      # and segfaulted on every overworld shot; never on AMD. AVX2 code, as
-      # the EPYC 7763 hosts draw.
+      # Mesa's JIT kept off AVX-512: its code for the ground's shader
+      # segfaults on the Intel hosts (PIX-452, Mesa 26.0.8, LLVM 21.1.8).
       GALLIUM_OVERRIDE_CPU_CAPS: avx
     steps:
       - uses: actions/checkout@v4
@@ -348,34 +328,21 @@ jobs:
       - name: Import assets
         run: godot --headless --path godot --import
 
-      # What a window is for: the flows that only look (flows.py look-only),
-      # each leaving its picture, and the motion flows, which measure pixels.
-      # The others ran here too until 2026-12-24, seven shares of about 20
-      # minutes, after running headless beside them; in the 152 runs since
-      # 12-02 they failed in a window alone ten times, never for a fault of
-      # the game's (a slow runner out of time, or the flow's own words).
-      # Every flow is still drawn each night on main (flakes.yml).
-      # Stepped as every flow is (PIX-276: flows.sh gives Godot --fixed-fps),
-      # a few frames a second of software rendering live the same seconds as
-      # the headless shares' runs, so every report must show what its flow
-      # expects here too: a flow that differs in a window fails the job, the
-      # motion flow's steps back too.
-      #
-      # Into the log as it goes, not after (PIX-445), and stopped short of
-      # the job's limit: #504's share 3 ran out the job's 25 minutes (its
-      # fellows took 7-14) and was cancelled with its output still in a file,
-      # so no one could say where it stalled. Stopped here, the step fails,
-      # flows.sh's "still running" lines name what was running, and the
-      # upload below keeps every run's output.
+      # The flows that only look (flows.py look-only), each leaving its
+      # picture, and the motion flows, which measure pixels; the others run
+      # in a window each night on main (flakes.yml). Stepped by --fixed-fps,
+      # they live the same seconds as headless and must report the same.
+      # Stopped short of the job's own limit, so that the log says what was
+      # running and the upload below keeps every run's output (PIX-445).
       - name: Release flows, windowed
-        if: matrix.share != 'look'
+        if: ${{ !startsWith(matrix.share, 'look') }}
         timeout-minutes: 30
         run: |
           set +e
-          GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh --shard "$SHARE/3" -j "$(nproc)" $(python3 godot/tools/flows.py look-only) motion line-motion 2>&1 | tee "windowed-$SHARE.txt"
+          GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh --shard "$SHARE/5" -j "$(nproc)" $(python3 godot/tools/flows.py look-only) motion line-motion 2>&1 | tee "windowed-$SHARE.txt"
           status=${PIPESTATUS[0]}
           ran=$(grep -E "^Release flows:" "windowed-$SHARE.txt" | sed -E 's/^Release flows: //')
-          echo "**Release flows, windowed, share $SHARE of 3:** ${ran:-no result}" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Release flows, windowed, share $SHARE of 5:** ${ran:-no result}" >> "$GITHUB_STEP_SUMMARY"
           grep -E "^FAIL " "windowed-$SHARE.txt" | while read -r _ name _ why; do
             echo "::error title=flow $name failed in a window::$why"
             echo "- **$name** failed: $why" >> "$GITHUB_STEP_SUMMARY"
@@ -383,8 +350,11 @@ jobs:
           exit $status
 
       - name: Look book
-        if: matrix.share == 'look'
-        run: xvfb-run -a -s "$SCREEN" bash godot/tools/lookbook.sh
+        if: ${{ startsWith(matrix.share, 'look') }}
+        run: |
+          half=${SHARE#look-}
+          xvfb-run -a -s "$SCREEN" bash godot/tools/lookbook.sh --half "$half"
+          mv godot/lookbook/sheet.png "godot/lookbook/sheet-$half.png"
 
       # Every picture, each run's result and output, for the pictures job.
       - name: Upload this share's pictures
@@ -431,9 +401,18 @@ jobs:
         run: |
           mkdir -p pictures
           python3 godot/tools/flows_sheet.py godot/flows pictures/flows-sheet.png
-          if [ -f godot/lookbook/sheet.png ]; then
-            cp godot/lookbook/sheet.png pictures/lookbook-sheet.png
-          fi
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          halves = [Image.open(path) for path in sorted(glob.glob("godot/lookbook/sheet-*.png"))]
+          if halves:
+              sheet = Image.new("RGB", (max(one.width for one in halves), sum(one.height for one in halves)))
+              top = 0
+              for one in halves:
+                  sheet.paste(one, (0, top))
+                  top += one.height
+              sheet.save("pictures/lookbook-sheet.png")
+          PY
 
       - name: Upload every picture
         id: zip

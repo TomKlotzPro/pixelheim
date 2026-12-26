@@ -14,6 +14,7 @@
 #   tools/lookbook.sh --desktop --looks browser,app  # several, a folder each
 #   tools/lookbook.sh --out DIR       # somewhere else (a "before" folder)
 #   tools/lookbook.sh --only NAMES    # just those shots, by name (strike,notice)
+#   tools/lookbook.sh --half 1        # the first half of them (2: the second)
 #   tools/lookbook.sh --compare       # no window: lookbook/ and lookbook-desktop/
 #                                     # side by side into lookbook-compare/
 set -euo pipefail
@@ -30,6 +31,7 @@ while [ $# -gt 0 ]; do
     --looks) extra+=("--looks" "$2"); shift ;;
     --out) out="$2"; shift ;;
     --only) extra+=("--only" "$2"); shift ;;
+    --half) extra+=("--half" "$2"); shift ;;
     --compare) exec python3 tools/lookbook_compare.py lookbook lookbook-desktop lookbook-compare ;;
   esac
   shift

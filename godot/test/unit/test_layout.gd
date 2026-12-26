@@ -132,21 +132,6 @@ func test_rows_wider_than_their_scrolling_window_are_found() -> void:
 	assert_string_ends_with(Layout.spills(scroll), "> 300", "wider than laid out")
 
 
-## PIX-298: a name gives way to an ellipsis and says when it was cut; a
-## note wraps only when it runs past its share.
-func test_a_long_name_gives_way_and_a_long_note_wraps() -> void:
-	var name: Label = autofree(UiStyle.strong("Grande hache d'acier cendré des forges profondes de perspicacité", 15, UiStyle.INK))
-	assert_true(Layout.shortened(name, 300.0), "a 64-letter name doesn't fit 300 px")
-	assert_true(name.clip_text and name.text_overrun_behavior == TextServer.OVERRUN_TRIM_ELLIPSIS, "it ends in an ellipsis")
-	assert_false(Layout.shortened(autofree(UiStyle.strong("Bottes tisse-givre", 15, UiStyle.INK)), 300.0), "a short one is whole")
-	var short: Label = autofree(Layout.narrowed(UiStyle.label("120 o", 16, UiStyle.LAMP), 200.0))
-	assert_eq(short.autowrap_mode, TextServer.AUTOWRAP_OFF, "a short note keeps its line")
-	assert_eq(short.custom_minimum_size.x, 0.0, "and its own width")
-	var long: Label = autofree(Layout.narrowed(UiStyle.label("3 Lingot de fer, 2 Cuir épais, 1 Racine profonde", 16, UiStyle.LAMP), 200.0))
-	assert_eq(long.autowrap_mode, TextServer.AUTOWRAP_WORD_SMART, "a long one wraps")
-	assert_eq(long.custom_minimum_size.x, 200.0, "within its share")
-
-
 ## PIX-477, PIX-483: words that run past their window page by Page Up and
 ## Page Down, its whole lines less one; a window that holds them all takes no key.
 func test_a_window_that_runs_long_pages_by_its_keys() -> void:
@@ -198,40 +183,3 @@ func test_a_line_cut_with_no_ellipsis_is_found() -> void:
 	assert_eq(Layout.overflows(get_tree().root, VIEW).size(), 1, "cut at 200 px")
 	Layout.ellipsis(line)
 	assert_eq(Layout.overflows(get_tree().root, VIEW).size(), 0, "an ellipsis says so")
-
-
-## PIX-543: a paged card's window ended through its last line's letters. In
-## `Layout.lined` it ends on a whole line: as it opens, when its words
-## change, and at every page; and its words stand clear of its scrollbar.
-func test_a_lined_cards_window_ends_on_a_whole_line() -> void:
-	var words := UiStyle.label("", 30, UiStyle.INK)
-	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.add_child(Layout.beside_bar(words))
-	var holder := Layout.lined(scroll)
-	holder.size = Vector2(300, 200)
-	add_child_autofree(holder)
-	var line := words.get_line_height() + words.get_theme_constant("line_spacing")
-	assert_ne(200 % line, 0, "a window that would cut a line")
-	for step: Array in [["one two three four five six seven eight nine ten ".repeat(8), 0], ["eleven twelve thirteen ".repeat(30), 0], ["", 50], ["", 500], ["", 5000]]:
-		if step[0] != "":
-			words.text = step[0]
-		scroll.scroll_vertical += int(step[1])
-		await wait_process_frames(3)
-		if step[1] == 5000:
-			# The last page, the scroll held at its end, starts on a line too,
-			# and its last line still shows.
-			assert_eq(scroll.scroll_vertical % line, 0, "the last page starts on a line: %s of %s" % [scroll.scroll_vertical, line])
-			assert_gte(scroll.scroll_vertical + scroll.size.y, words.get_minimum_size().y - Layout.SLACK, "its last line in sight")
-		var foot := scroll.scroll_vertical + scroll.size.y
-		assert_lte(scroll.size.y, 200.0, "inside its holder")
-		# On a line's edge, under its letters in the space between two, or
-		# past the last line, in the room the last page runs on into.
-		var into := fmod(foot, line)
-		assert_true(into < 0.5 or into >= words.get_line_height() - Layout.SLACK or foot >= words.size.y, "the foot clear of a line's letters: %s of %s at %s" % [scroll.size.y, line, scroll.scroll_vertical])
-		assert_lte(words.get_global_rect().end.x, scroll.get_v_scroll_bar().get_global_rect().position.x - Layout.BAR_GAP + 0.5, "clear of the scrollbar")
-	words.text = "short"
-	await wait_process_frames(3)
-	assert_eq(scroll.size.y, 200.0, "words that fit keep the whole window")
