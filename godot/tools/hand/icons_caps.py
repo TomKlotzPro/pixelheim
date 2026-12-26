@@ -126,11 +126,11 @@ SMALL = {
         ...4333yG221..
         ...4334Ggg21..
         ..43334kk3221.
-        ..4333skkks21.
-        ..4334kkkk221.
-        ..3334kkkk221.
-        .33332skks221.
-        .333224k32C.c.
+        ..4334kkkks21.
+        ..433skkkk321.
+        ..3334kkkks21.
+        .3333skkkk221.
+        .333224kk2C.c.
         333222222cccc1
         .3222211110c0.'''),
     # the seam's own iron, dark as a cellar, and its fire not out
@@ -231,8 +231,8 @@ SMALL = {
 # darker, the plum line between the two. `palm`: the key of the one behind, if it is turned the other way.
 EDGE = '''
     ...
-    .3.
-    .3.
+    ...
+    33.
     333
     332
     332
@@ -293,7 +293,7 @@ for name, make in {
         ...44JJJJJ.
         ....433322.
         ...44333322
-        ..4433xx322
+        ..4433xxo22
         ..433333222'''),
     # the fingers bare; the stitching spells something
     'runed_grips': gloves(K('lilac', -2, y=C('gilt', 4), Y=C('gilt', 3), b=C('boot', 1), B=C('boot', 3), h=C('lilac', 3), H=C('lilac', 2)), '''
