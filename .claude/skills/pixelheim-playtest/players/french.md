@@ -39,10 +39,10 @@ Maren's tin talk comes before her other lines: add `--seen maren_tin` for any of
 - **Text that doesn't fit**: cut off, running out of its frame or button, overlapping other text. French runs about a third longer than English.
 - **English left over**: any English word on a French screen, apart from names.
 - **Mistakes**: spelling, grammar, gender and number agreement, a word missing.
-- **One voice**: the game's own words (menus, hints, items, quests) say « vous » to the player; a « tu » there is a finding. In a conversation the children (Pip, Nell) say « tu » and everyone else « vous » (release.md:7, PIX-655); one character keeping to both is a finding.
+- **One voice**: the game's own words (menus, hints, items, quests) say « vous » to the player; a « tu » there is a finding. In a conversation the children (Pip, Nell) say « tu » and everyone else « vous » (PIX-655); one character keeping to both is a finding.
 - **The game's names**: la Marche, Fernoir, la Porte-Givre, les Bois-Profonds. One place written two ways is a finding. A short form in a stats column (« o ») beside the full word in a sentence (« or ») is not a second spelling. An idiom (« en vitrine ») is not a second name for a place.
 - **Right as they are.** A quest's or a chapter's title that opens on « La », « Le » or « Les » capitalises the noun after it (« La Course au fromage »). A place's case is Tom's call (fr.po has « La Galerie ouest » and « La crypte de la garnison »), and a finding only when one place is written two ways. Hero creation's bars read « PV », « PM » or « EN », « FOR », « INT », « DEX », « DEF » (`Skills.resource_label` and create_screen.gd `STAT_TAGS`).
-- **The player is neutral** (no être plus a participle agreeing with « vous », release.md:7): « vous avez atteint », not « vous êtes arrivé ». A role's card describes the class, not the player.
+- **The player is neutral** (no être plus a participle agreeing with « vous »): « vous avez atteint », not « vous êtes arrivé ». A role's card describes the class, not the player.
 - **Typography**, the game's French house style (`.claude/skills/pixelheim-godot/release.md`). Report typography only against these rules: a form they don't name is not a finding (two colons in one sentence, a capital after a colon, a missing full stop at a line's end).
   - a narrow no-break space before `: ; ! ?` and inside « » (U+202F; on screen it looks like a thin space, and the mark never starts a line);
   - « » for quotes, never " ";
