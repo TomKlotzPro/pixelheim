@@ -1,0 +1,83 @@
+# The saves: when the game saves and says so, the Saves screen, the saves it
+# can't read. How a flow is written: tools/flows.txt.
+
+# The quill by the clock (PIX-302 step 4): it writes as a moment is saved
+# (the nook chest opened), never for the quiet saves (the boot's, the
+# autosave's a few seconds after the hero walks: saves made, no quill),
+# and says "Saved" under it after a night at the inn (the night's save, then
+# the one made as the night's dream closes, PIX-577: the flow counts both).
+saved-quill | --map town chest | quill=1/[0-9]+ | town save screen
+saved-quiet | --map town --walk d,d,d --wait 3.5 | quill=0/[3-9] | town save screen
+saved-sleep | --map town_inn night sleep | quill=2/[0-9]+ | rooms night save screen
+# The pause menu says under its title when the game last saved (PIX-302
+# step 4), the seconds running on while it's open, in English and French.
+pause-saved | --map town pause --wait 3 --lang en | open=pause_screen pauseline=Saved [0-9]+ s ago | screen save
+pause-saved-fr | --map town pause --wait 3 --lang fr | open=pause_screen pauseline=Sauvegardé il y a [0-9]+ s | screen save lang
+# The saves screen (PIX-129).
+saves | saves | open=saves_screen | save screen
+# The Saves screen (PIX-302 step 3), reached by Esc and Saves: the first page
+# of each courier's book, each hero's card with the place, the chapter and
+# the hours played; two heroes and room for one more, in both languages.
+fit-saves | --map town --slots res://test/fixtures/slots_room --keys esc,s,e overflow --lang fr | open=pause_screen top=saves_screen overflow=0 cards=hero,hero,empty | screen lang save
+fit-saves-en | --map town --slots res://test/fixtures/slots_room --keys esc,s,e overflow --lang en | open=pause_screen top=saves_screen overflow=0 cards=hero,hero,empty | screen lang save
+# Duplicate (D) copies the chosen hero into the first empty slot: Wolfram
+# into slot 3 (nothing written to the fixtures: a run's changes stay in
+# memory).
+saves-duplicate | --map town saves --slots res://test/fixtures/slots_room --keys d | open=saves_screen cards=hero,hero,hero | screen save
+# Delete (X) asks first, naming the hero, their class and level and their
+# hours; Esc keeps them...
+saves-keep | --map town saves --slots res://test/fixtures/slots --keys s,x,esc | open=saves_screen cards=hero,hero,hero | screen save
+fit-saves-ask | --map town saves --slots res://test/fixtures/slots --keys s,x overflow --lang fr | open=saves_screen overflow=0 cards=hero,hero,hero | screen lang save
+# ...X again deletes them, their card empty with a word that R brings them
+# back...
+saves-delete | --map town saves --slots res://test/fixtures/slots --keys s,x,x | open=saves_screen cards=hero,empty,hero | screen save
+fit-saves-delete | --map town saves --slots res://test/fixtures/slots --keys s,x,x overflow --lang fr | open=saves_screen overflow=0 cards=hero,empty,hero | screen lang save
+# ...and R does.
+saves-undo | --map town saves --slots res://test/fixtures/slots --keys s,x,x,r | open=saves_screen cards=hero,hero,hero | screen save
+# Every slot full (PIX-230): a full slot's line widened the window off
+# the right of the screen in French, which empty slots never showed; in
+# both languages, the heroes on chapter 5, after the story and on the
+# Night of Ash, 31 h, 4 h 12 min and 12 min in (PIX-302).
+fit-saves-full | --map town saves --slots res://test/fixtures/slots overflow --lang fr | open=saves_screen overflow=0 | screen lang save
+fit-saves-full-en | --map town saves --slots res://test/fixtures/slots overflow --lang en | open=saves_screen overflow=0 | screen lang save
+# A save the game can't read is never an empty slot (PIX-303): slot 1's
+# file cut short, slot 2's from a newer version, slot 3 empty; their cards
+# fit in both languages.
+saves-damaged | --map town saves --slots res://test/fixtures/slots_unread | open=saves_screen cards=damaged,newer,empty | screen save
+fit-saves-unread | --map town saves --slots res://test/fixtures/slots_unread overflow --lang fr | open=saves_screen overflow=0 cards=damaged,newer,empty | screen lang save
+fit-saves-unread-en | --map town saves --slots res://test/fixtures/slots_unread overflow --lang en | open=saves_screen overflow=0 cards=damaged,newer,empty | screen lang save
+# A launch whose last slot can't be read stands in with no Continue, says
+# so under the menu, and New Game makes its hero in the first free slot,
+# never over the file (PIX-303).
+launch-unread | title --slots res://test/fixtures/slots_unread launch | open=title_screen titleline=slot free=3 | title save
+fit-launch-unread | title --slots res://test/fixtures/slots_unread launch overflow --lang fr | open=title_screen overflow=0 titleline=slot free=3 | screen lang title save
+fit-launch-unread-en | title --slots res://test/fixtures/slots_unread launch overflow --lang en | open=title_screen overflow=0 titleline=slot free=3 | screen lang title save
+# Tom (2026-10-11, PIX-316): a new hero starts from the title's New Game
+# alone. On the Saves screen an empty slot's E makes no one, and N is no
+# key there...
+saves-no-new | --map town --slots res://test/fixtures/slots_unread --keys esc,s,e,s,s,e,n | open=pause_screen top=saves_screen cards=damaged,newer,empty | screen save
+# ...and with every slot holding a save, New Game says so under the menu
+# and starts nothing, in both languages.
+newgame-full | title --slots res://test/fixtures/slots launch --keys s,e | open=title_screen titleline=full free=0 | title save
+fit-newgame-full | title --slots res://test/fixtures/slots launch --keys s,e overflow --lang fr | open=title_screen overflow=0 titleline=full free=0 | screen lang title save
+fit-newgame-full-en | title --slots res://test/fixtures/slots launch --keys s,e overflow --lang en | open=title_screen overflow=0 titleline=full free=0 | screen lang title save
+# The save before (PIX-303): slot 1's file cut short plays its backup, said
+# on its card; slot 2's good file plays though its backup is cut short;
+# slot 3's temp file, left alone by a first write cut off, is no save.
+saves-backup | --map town saves --slots res://test/fixtures/slots_backup | open=saves_screen cards=backup,hero,empty | screen save
+fit-saves-backup | --map town saves --slots res://test/fixtures/slots_backup overflow --lang fr | open=saves_screen overflow=0 cards=backup,hero,empty | screen lang save
+# A launch on it plays Brann from the save before (his 4321 gold), and the
+# title says so.
+launch-backup | title --slots res://test/fixtures/slots_backup launch overflow --lang fr | open=title_screen overflow=0 gold=4321 titleline=slot free=3 | screen lang title save
+# A save from before our own format (PIX-302, no migration until the
+# beta): slot 1 holds only the first edition's slot_1.json, and its card
+# says an older version wrote it, never an empty slot; slot 2 is a hero,
+# slot 3 empty. In both languages; a launch on it stands in, says so under
+# the menu, and New Game passes it by.
+saves-older | --map town saves --slots res://test/fixtures/slots_older | open=saves_screen cards=older,hero,empty | screen save
+fit-saves-older | --map town saves --slots res://test/fixtures/slots_older overflow --lang fr | open=saves_screen overflow=0 cards=older,hero,empty | screen lang save
+fit-saves-older-en | --map town saves --slots res://test/fixtures/slots_older overflow --lang en | open=saves_screen overflow=0 cards=older,hero,empty | screen lang save
+fit-launch-older | title --slots res://test/fixtures/slots_older launch overflow --lang fr | open=title_screen overflow=0 titleline=slot free=3 | screen lang title save
+fit-launch-older-en | title --slots res://test/fixtures/slots_older launch overflow --lang en | open=title_screen overflow=0 titleline=slot free=3 | screen lang title save
+fit-pause | --map town --keys esc overflow --lang fr | open=pause_screen overflow=0 | screen lang
+fit-options | --map town --keys esc,s,s,e overflow --lang fr | overflow=0 | screen lang

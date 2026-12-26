@@ -41,7 +41,7 @@ What a player feels is never the mean. It is the one long frame.
 
 ## A `cpu-` flow is red
 
-1. Read `paced=` against its line in `tools/flows.txt` or `tools/flows.d/`. The `cpu=` beside it is a loose ceiling, for what slows the pace as well, such as a new Godot.
+1. Read `paced=` against its line in `tools/flows.d/` (`cost.txt`, or the feature's own). The `cpu=` beside it is a loose ceiling, for what slows the pace as well, such as a new Godot.
 2. Run it on the branch and on main, with no other Godot at work: beside others it reads several times too high.
 3. Dearer than main: look for the work that runs every frame (next section).
 4. The same as main: the budget has crept up on a slow runner. Set it again at one and a half times the median of main's last twenty CI runs.

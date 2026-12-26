@@ -1,0 +1,46 @@
+# The Kings' Vault and the Kings' Deep under it. How a flow is written:
+# tools/flows.txt.
+
+# The Kings' Vault after the story (PIX-257, PIX-253 step 11): its door of
+# black iron under the summit holds a new hero back until the dragon is
+# freed; the collar off, it stands open, Fafnyr's word playing as it first
+# opens; his word, the scene; down a floor of the Vault; its last floor
+# cleared, the Hollow King down, the kings' stair out and a way out where
+# he fell.
+vault-shut | --map mountain_road --at 12,6 --walk u,u --wait 0.3 | map=mountain_road cell=\(12, 5\) barred=vault | travel story dungeon
+vault-open | --map mountain_road --seen bells_collar --at 12,6 --walk u,u --wait 0.6 | map=mountain_road scene=vault_door | travel story dungeon
+vault-word | --map mountain_road --story vault_door --wait 1.5 | map=mountain_road scene=vault_door | story
+vault-down | --map vault_1 --at 61,9 --walk r --keys s,e --wait 0.4 | map=vault_2 cell=\(3, 9\) floor=2/5 | dungeon travel
+vault-hoard | --map vault_5 clear --wait 0.6 | map=vault_5 floor=5/5 fell=1 shortcut=open wayout=\(46, 7\) | dungeon combat
+# `kill` swings until a big boss falls, not twelve swings (PIX-379): the
+# Hollow King down to a level-20 hero's blows, in his hall (PIX-693), where
+# the kings' own stair by his throne is way out enough and none rises.
+vault-king-kill | --map vault_5 --level 20 fight kill --foe hollow_king --wait 1 | map=vault_5 fell=1 bossbar=none log=.*Fafnyr.* | dungeon combat
+# The Vault's lower stair (PIX-643, after the story's Vault): none while the
+# Hollow King keeps the hoard; it opens under his throne as he falls, and
+# stands open once he is down, to the day's first floor of the Kings' Deep;
+# down it, the day's floor with Fafnyr's word on its corners, the same
+# floor later that day, a new one the next; five floors down, a tier
+# deeper.
+deep-shut | --map vault_5 --day 40 | map=vault_5 guards=3 lower=shut | dungeon
+deep-king | --map vault_5 --day 40 clear --wait 0.6 --lang en | map=vault_5 fell=1 lower=vault_deep_40_1 log=.*Fafnyr: "Oh no\. There's more\.".* | dungeon combat
+# What his fall opens is said as he falls (PIX-650: the stair down showed
+# 22 s on): the stair down, then the way up, ahead of the floor's name and
+# what he left.
+deep-king-now | --map vault_5 --at 44,9 --level 20 --day 40 fight kill --foe hollow_king --foe-left 0.03 --wait 1 --lang en | map=vault_5 fell=1 log=Under the Hollow King's throne the gold slides off a stair going down\..* / waiting: Behind the Hollow King's throne the bars .* / waiting: The Kings' Vault, floor 5 of 5 / .* | dungeon combat
+deep-open | --map vault_5 --day 40 --hunted hollow_king | map=vault_5 guards=none lower=vault_deep_40_1 | dungeon
+# The Hollow King's guards stand at his feet for his fight (deep-shut:
+# him and two bone knights by the stair's landing) and wait under the
+# hoard once he is down (deep-open), so a hero coming up from the deep
+# lands with no pack by them (PIX-646).
+deep-up | --map vault_deep_40_1 --day 40 --hunted hollow_king --walk l --wait 0.6 | map=vault_5 guards=none lower=vault_deep_40_1 | dungeon travel
+deep-down | --map vault_5 --day 40 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 --lang en | map=vault_deep_40_1 cell=\(3, 9\) floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade log=The Kings' Deep, floor 1: Eldritch finds.*Strongboxes\..* | dungeon travel
+deep-later | --map vault_5 --day 40 --hour 23:30 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 | map=vault_deep_40_1 floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade | dungeon travel
+deep-next | --map vault_5 --day 41 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 | map=vault_deep_41_1 floor=deep 1 lower=1 tier 4 tombs octagon boneknight,mimic,mimic,mimic | dungeon travel
+deep-tier | --map vault_deep_40_5 --day 40 --at 66,16 --walk r --keys s,e --wait 0.4 | map=vault_deep_40_6 cell=\(3, 9\) floor=deep 6 lower=6 tier 5 hoard east_arm imp,shade,boneknight,shade | dungeon travel
+# Fafnyr has his say on a floor the first time only (PIX-643 review): back
+# up to a floor walked, just its name. The stair under the King leads to
+# the deep as the day lays it when it's taken, not when the floor loaded:
+# from 05:58 on day 40, three steps to it turn the day.
+deep-again | --map vault_deep_40_1 --day 40 --at 69,16 --walk r --keys s,e --then-walk l --wait 0.4 --lang en | map=vault_deep_40_1 floor=deep 1 log=The Kings' Deep, floor 1: Eldritch finds | dungeon travel
+deep-dawn | --map vault_5 --day 40 --hour 05:58 --hunted hollow_king --at 43,9 --walk r,r,r --keys s,e --wait 0.4 | map=vault_deep_41_1 floor=deep 1 lower=1 tier 4 tombs octagon boneknight,mimic,mimic,mimic | dungeon travel

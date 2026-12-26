@@ -1,0 +1,89 @@
+# What stands over the world: the Next line, messages, cards, plates, the
+# arrow, the dock and its menu, none on another. How a flow is written:
+# tools/flows.txt.
+
+# Messages show at their moment or not at all (PIX-608). A night's sleep
+# clears what was said before it: Sela's « Quest accepted », left waiting
+# behind the tent's question, stood on the plate again on waking, ahead of
+# the night's own line (the dream passed with Esc).
+tent-wakes | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,wait,s,e,wait,esc,wait --lang en | map=town open=none gold=20 plate=You wake in Sela's tent, whole again\. -10 gold\. | town trade quest story
+# A message never stands in the Next line's place, and holds a
+# reader's time (PIX-571: the banker's two lines hid where to go next for
+# 7 s): a second after her word both show, and 5.5 s after it the plate
+# has gone. Sela handed her slimes says her thanks, not her idle lines,
+# and the plate after them is the quest's name and its pay.
+plate-over-line | --map town --town-tier 0 --talk-to settler_mirelle --keys e,e --wait 1 --lang en | open=none plate=Mirelle the Banker: A bank needs.* nextline=shown | town story quest
+plate-short | --map town --town-tier 0 --talk-to settler_mirelle --keys e,e --wait 5.5 --lang en | open=none plate= nextline= | town story quest
+hand-in-thanks | --map town --ready slime_trouble --talk-to innkeeper --lang en | open=dialogue_box said=The stores thank you\. So does my nose\..* | town story quest
+hand-in-plate | --map town --ready slime_trouble --talk-to innkeeper --keys e --wait 0.5 --lang en | open=none plate=Quest complete nextline=shown | town story quest
+# PIX-657: under « Quest complete » the Next line has moved on from « Hand
+# it in to Innkeeper Sela » (test_hint_turns holds the moment: the talk's
+# close looks again at once, not at the next half-second look).
+hand-in-next | --map town --ready slime_trouble --talk-to innkeeper --keys e --lang en | open=none plate=Quest complete nextsays=(?!Hand it in).+ | town story quest
+talk-left | --map town_alchemist talk --keys esc,wait,e | open=dialogue_box | rooms quest trade screen
+# A boss's fall leaves no words on one another (PIX-345: the Victory card
+# stood on the gold, the drops and LEVEL UP rising, LEVEL UP rose under the
+# boss bar, and the dodge, up as Saltmere's name came, was pushed down over
+# the hero): the card stands clear of what rises, the bar goes as the boss
+# falls, a title card holds a hint already up (its line waits, PIX-433), and the
+# arrow keeps off a dungeon floor's name, and off the hero at its first step
+# (PIX-462: hudclash counts the hero under the arrow). At the play zoom, as a
+# window has it.
+boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play --lang en | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
+warden-fall-words | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.05 --wait 0.6 --zoom play | map=shafts_blackseam fell=1 bossbar=none hudclash=none | dungeon combat
+place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r,1 --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
+# A fight begun under a place's card takes it down (PIX-601: « The Whispering
+# Forest » opened a step before Old Greymaw rose, and his name showed
+# through it): the step into the forest names it, the fireball wakes him,
+# and no card stands over the fight.
+card-fight | --role mage --level 20 --map overworld --at 70,40 fight --foe greymaw --foe-distance 3 --walk r --keys 1 --wait 1 --lang en | map=overworld boss=greymaw:c[a-z]+:.* card= | travel combat
+floor-name-arrow | --map saltmere --at 6,24 --walk u fades --wait 0.6 --zoom play | map=seacave toast=1 box, 1 line, fits hudclash=none | dungeon travel
+# The arrow keeps off the hero at the Blackiron Shafts' and the Ice Cave's
+# first steps too (PIX-464: hudclash counts it within ARROW_CLEAR).
+shafts-name-arrow | --map blackiron --at 26,5 --walk u fades --wait 0.6 --zoom play | map=shafts hudclash=none | dungeon travel
+icecave-name-arrow | --map observatory --at 13,7 --walk u,u --keys s,e fades --wait 0.6 --zoom play | map=icecave hudclash=none | dungeon travel rooms
+# The Hollow King's fall in French (PIX-378: « NIVEAU SUPÉRIEUR » rising,
+# the win, the Victory card and the level's plate all at once, the win on a
+# blow's number): LEVEL UP alone says the level under the card (the plate
+# says it once the card has gone and the fight is over), the win clear of
+# the numbers.
+king-fall-words | --map vault_5 --at 44,9 --level 16 fight slay --foe hollow_king --wait 0.6 --zoom play --lang fr | map=vault_5 fell=1 bossbar=none plate= hudclash=none | dungeon combat lang
+# The Hollow King felled under the way out's plate (PIX-669): the plate
+# makes way while his win rises behind it.
+king-fall-plate | --map vault_5 --at 45,9 --level 20 fight slay --foe hollow_king --wait 0.8 --zoom play --lang en | map=vault_5 fell=1 hudclash=none | dungeon combat
+# The dock's menu (PIX-388): every screen on a line of its own, an icon, a
+# name and a key each, on the canvas above the dock; a pad's Back opens it on its first line and the D-pad steers
+# it, up from the first round to the last line shown, past the skills' lines
+# a pad has nothing on yet.
+dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
+dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal,menu fits | screen lang
+dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,codex,\[journal\],menu fits | screen
+# The quiet HUD: in calm play the skills and the potions beside the Menu fade
+# away (HudDock.rests); a fight or a wound keeps them up, and so does Options'
+# HUD always shown, turned on from its row, which keeps the Next line through
+# a boss's fight too, under its bar. The corners' pieces, the Next line
+# and what stands by them keep off one another at their fullest: six skills
+# and a refused key's words, and a door's sign under the Next line, in French
+# with Large reading text; a pad's keys on them.
+hud-rests | --map town --wait 5 | open=none skillrow=resting | town screen
+hud-fight | --map deepwood --level 12 --role mage fight --wait 5 | skillrow=shown | combat screen
+hud-hurt | --map town wounded --wait 5 | open=none skillrow=shown | town combat screen
+hud-kept | --map town --keys esc,s,s,e,d,w,e,esc,esc --wait 5 | open=none skillrow=shown | screen
+hud-kept-boss | --map seacave_grotto --at 21,13 --level 16 large fight --foe tidecaller --foe-left 0.8 --keys esc,s,s,e,d,w,e,esc,esc --wait 0.5 --zoom play --lang fr | open=none bossbar=[0-9]+% nextline=shown hudclash=none | combat dungeon screen lang
+hud-full-large | --map town --at 20,24 --level 40 --role mage large --keys 1 --wait 0.5 --lang fr | skillrow=shown hudclash=none | combat screen lang
+hud-sign-large | --map town --at 25,20 large --wait 0.6 --zoom play --lang fr | hudclash=none | town screen lang
+hud-pad | --map town --level 40 --role mage --at 24,21 --keys pad_up --wait 0.6 --zoom play | skillrow=shown hudclash=none | screen
+# PIX-683: with Large reading text the French Next line ran off both edges
+# of the screen, « Objectif » and the count cut. It wraps at the top left,
+# and the dock's menu still opens on the canvas. One line at the normal
+# size, and in English.
+fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
+fit-next-large-en | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang en | nextsays=.*\(0/3\) overflow=0 | town lang screen
+fit-next | --map town --at 40,30 --seen maren_tin --taken slime_trouble overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
+fit-next-large-menu | --map town --at 40,30 --seen maren_tin --taken slime_trouble large dockmenu --lang fr | dockmenu=.* fits | town screen lang
+# The 2026-12-22 playtest's nits (PIX-689): up the Kings' Deep's stair, « The Old Kings'
+# Hoard » stands clear of the way out's plate; on the screen the quest arrow stands over the
+# reed patch to gather till the hero is beside it; facing the trophy shelf, the E cap.
+hoard-card-plate | --map vault_deep_40_1 --day 40 --hunted hollow_king --walk l --wait 0.6 --zoom play --lang en | map=vault_5 card=The Old Kings' Hoard hudclash=none | dungeon travel
+reed-arrow | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 33,48 --wait 0.5 --zoom play --lang en | gather=.*@patch arrowed | gathering quest hud field
+trophy-cap | --map town_house --house-tier 2 --at 11,3 --keys w | cell=\(11, 3\) prompt=shown | rooms

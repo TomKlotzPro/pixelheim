@@ -192,7 +192,7 @@ const STEPS := [
 static var stepping := false
 ## The run's flags, parsed once (HarnessFlags.given()).
 var flags: HarnessFlags
-## The report line's fields (HarnessReport.TABLE); a value known only
+## The report line's fields (HarnessReport.table); a value known only
 ## part-way through is noted as it's known.
 var report: HarnessReport
 ## `cpu`'s clock (PerfProbe.clock), read into the report at the end.
@@ -209,7 +209,7 @@ func _run_test_harness() -> void:
 	flags = HarnessFlags.given()
 	if not flags.has("--screenshot"):
 		return
-	if HarnessBoot.failed_to_load(get_tree(), STEPS):
+	if HarnessBoot.failed_to_load(get_tree(), STEPS + HarnessReport.SUBJECTS):
 		return
 	for problem in flags.problems:
 		push_warning("harness: %s (-- --help lists the flags)" % problem)
@@ -245,7 +245,7 @@ func _run_test_harness() -> void:
 				break
 		stepping = false
 		return
-	# What the run left: every field the report has (HarnessReport.TABLE),
+	# What the run left: every field the report has (HarnessReport.table),
 	# read at the same step whether the run has a window or not (PIX-276):
 	# a windowed run read it after its picture, which takes frames of its
 	# own, so its report was a few steps later than a quiet run's.

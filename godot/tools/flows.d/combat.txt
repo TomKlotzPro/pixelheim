@@ -1,0 +1,153 @@
+# The fights: blows, skills and shots, the foes' tricks and their tells,
+# packs, and what a kill pays. How a flow is written: tools/flows.txt.
+
+# A fight swung until the foe falls (PIX-129).
+fight | fight kill | map=town | combat
+# The kill's XP and gold float up over the fallen foe and the battle log
+# says nothing of them (PIX-245): floats= is what rose, logged= the lines.
+spoils | fight kill | floats=\+[0-9]+ [a-z]+ . \+[0-9]+ XP.* logged=0 | combat
+# A pack of three felled (PIX-340): while the fight is on the pack shows
+# one level tag, however many of it stand, and each kill's gold and XP rise
+# where it fell, on one line, while the rest still stand (PIX-343: v0.256
+# held them to the fight's end).
+pack-tags | fight kill pack --foe goblin --wait 0.8 | tags=1 mobs=0 rising=[1-9] floats=\+[0-9]+ [a-z]+ . \+[0-9]+ XP.* | combat
+# Common foes come alive (PIX-489): six kinds each show a trick of their
+# own, and tricks= counts what they did. A slain slime bursts into two small
+# ones; a dire wolf darts in from its circle to bite, and falls to the blows
+# it meets there; a goblin whose bite lands snatches gold (2 of the 30
+# carried) and runs with it; a skeleton felled and left alone rises from its
+# bones, and one whose bones are struck is done; a ghost struck twice fades
+# out of reach and comes back; a crab lifts its claws, and an elite one does
+# too, besides its family's lunge.
+trick-slime | fight kill --foe slime --wait 1 | mobs=2 tricks=split:1 | combat
+trick-wolf | fight kill --foe wolf --wait 0.5 | mobs=0 tricks=dart:[0-9]+ | combat
+trick-goblin | fight hurt --foe goblin --wait 3 | mobs=1 gold=28 tricks=snatch:1 | combat
+trick-skeleton | fight slay --foe skeleton --foe-distance 3 --wait 4 | mobs=1 tricks=pile:1,rose:1 | combat
+# The hero walks up to the bones (PIX-693: a finisher shoves them out of
+# reach of one who stands still).
+trick-bones | fight kill hurt --foe skeleton --level 5 --roll 0.1 --wait 0.5 | mobs=0 tricks=pile:1 | combat
+trick-ghost | fight kill --foe ghost --wait 0.5 | mobs=0 tricks=fade:[0-9]+ | combat
+trick-crab | fight kill --foe crab --wait 0.5 | mobs=0 tricks=shell:[0-9]+ | combat
+trick-elite | fight kill elite --foe crab --wait 0.5 | mobs=0 tricks=shell:[0-9]+ | combat
+# Every region has a foe with a trick (PIX-617). The later cousins do what
+# their kin do: a frost wolf darts in from its circle, a hollow guard
+# felled and left alone rises from its bones. A yeti stamps and charges
+# down its band, a wyvern swoops onto a ring marked where the hero stands,
+# and a troll struck to half its health and left alone stands and mends.
+trick-frost-wolf | fight kill --foe frost_wolf --wait 0.5 | mobs=0 tricks=dart:[0-9]+ | combat
+trick-hollow-guard | fight slay --foe hollow_guard --foe-distance 3 --wait 4 | mobs=1 tricks=pile:1,rose:1 | combat
+trick-charge | fight --foe yeti --wait 1.5 | tricks=charge:1 | combat
+trick-swoop | fight --foe wyvern --wait 2 | tricks=swoop:1 | combat
+trick-mend | fight --foe troll --foe-left 0.5 --wait 3 | tricks=mend:1 | combat
+# The last tricks (PIX-644). In a pack of orcs one waiting its turn roars
+# and the pack hits harder; felled one by one by a warrior of their level,
+# who stands, the loud one is struck in its turn and goes quiet (hushed).
+# Reduce motion keeps the roar, its arm held still. A goblin digger digs in
+# and bursts up behind the hero, with motion reduced too, and a warrior of
+# its level who swings at it once it is up fells it and stands. The
+# spearman charges, the golem felled and left alone pulls itself together,
+# the mimic's and the smuggler's bites snatch gold.
+trick-rally | fight pack --foe orc --wait 2.5 | tricks=rally:1 | combat
+trick-rally-still | fight pack still --foe orc --wait 2.5 | tricks=rally:1 | combat
+trick-rally-hushed | fight kill hurt pack --foe orc --role warrior --level 5 --wait 0.5 | map=town mobs=0 tricks=hushed:[1-9],rally:[1-9] | combat
+trick-burrow | fight --foe goblin_digger --wait 2.5 | tricks=burrow:1 | combat
+trick-burrow-still | fight still --foe goblin_digger --wait 2.5 | tricks=burrow:1 | combat
+trick-burrow-felled | fight kill hurt --foe goblin_digger --role warrior --level 5 --wait 0.5 | map=town mobs=0 tricks=burrow:[1-9] | combat
+trick-spear | fight --foe goblin_spear --wait 1.5 | tricks=charge:1 | combat
+trick-golem | fight slay --foe golem --foe-distance 3 --wait 4 | mobs=1 tricks=pile:1,rose:1 | combat
+trick-mimic | fight hurt --foe mimic --wait 3 | tricks=snatch:1 | combat
+trick-smuggler | fight hurt --foe pirate --wait 3 | tricks=snatch:1 | combat
+# PIX-646: a golem slain beside its pack hunting the hero stays down (only
+# the last of a pack pulls itself together); the smugglers' gunner,
+# hunting from three cells, reloads and fires a volley down a marked lane,
+# with motion reduced too, and a ranger of its level fells a pack of them,
+# volleys and all.
+trick-golem-pack | fight slay pack --foe golem --foe-left 0.5 --wait 4 | mobs=2 tricks= | combat
+trick-volley | fight hurt --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
+trick-volley-still | fight hurt still --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
+trick-volley-felled | fight kill hurt pack --foe pirate_gunner --role ranger --level 6 --wait 0.5 | map=town mobs=0 tricks=volley:[1-9] | combat
+# A hero walked into the Ash Fields' orc camp (ash_1), its pocket under the
+# rim, the tent at their back: the three orcs each have a place round them,
+# none sent onto the hero's own (PIX-682: those waiting were, and the pack
+# heaped on one side).
+pack-pocket | --map overworld --role warrior --level 8 --at 32,11 --walk r,r,r,r,u,u,r,u --wait 2 | map=overworld cell=\(37, 8\) ring=3 | combat field
+# PIX-691: walked straight up into the pocket, none on the hero's own place
+# for seconds either (its open cells' middles lay between the ring's turns).
+# In a window the five seconds' blows nudge the hero a cell down the pocket (37,9): the ring is what's held.
+pack-pocket-straight | --map overworld --role warrior --level 8 --at 32,11 --walk r,r,r,r,u,u,u --wait 5 | map=overworld cell=\(37, [89]\) ring=3 | combat field
+# PIX-666, PIX-667: a tell that says « strike this one now » reads clear.
+# In a pack of gunners the pack's one tag, on its nearest, gives way to a
+# reloading gunner's clock (it hid all but the clock's rim); with the hero
+# standing a row over the loud orc, its arm reads beside its head (made way
+# for the hero, it hid through the whole rally), a reloading clock too.
+tell-gunner-pack | fight hurt pack --foe pirate_gunner --foe-distance 3 --role warrior --level 8 --wait 0.8 | tells=reload:head tricks=volley:1 | combat
+tell-rally-over | fight hurt pack ontell --foe orc --role warrior --level 8 --wait 2 | tells=loud:[lr][a-z]+t tricks=rally:1 | combat
+tell-reload-over | fight hurt pack ontell --foe pirate_gunner --foe-distance 3 --role warrior --level 8 | tells=reload:[lr][a-z]+t tricks=volley:1 | combat
+# A wolf keeps its wounds (PIX-493): struck to half its health from four
+# cells off, the hero rolls twice away from it, past its leash; ten seconds
+# on, hunting still or gone home, it is as hurt as the blow left it (it
+# gave up, walked home whole, and foes= read none).
+wolf-keeps-wounds | --map overworld fight rollaway --foe wolf --foe-distance 4 --foe-left 0.5 --wait 10 | map=overworld foes=(?!122/)\d+/122 \w+ | combat field
+# Each skill plays its own strips, the bow its arrow (PIX-396): a mage's
+# Fireball flies a fireball that bursts on the foe, a cleric's Mend rises
+# round her, a necromancer's Grave Chill an ice arrow and crystals, and a
+# ranger's swing looses an arrow and its blow lands an impact. skillfx= is
+# what was asked; drawn counts the sprites (0 with Reduce motion, the soft
+# glow in their place).
+skillfx-fireball | --role mage cast | skillfx=fireball,fire_burst drawn \d+ | combat
+skillfx-mend | --role cleric wounded cast | skillfx=vitality_heal drawn \d+ | combat
+skillfx-chill | --role necromancer --level 10 cast --skill 3 | skillfx=ice_arrow,ice_crystals drawn \d+ | combat
+skillfx-arrow | --role ranger fight --wait 0.12 | skillfx=arrow,impact drawn \d+ | combat
+skillfx-still | --role ranger fight --wait 0.12 still | skillfx=arrow,impact drawn 0 | combat
+# A heal with nothing to mend is refused at no cost, as a potion is (PIX-601:
+# Mend at full health spent 5 MP on a green "0"): the plate says why and
+# no strips rise.
+mend-whole | --role cleric --keys 1 --wait 0.3 --lang en | plate=You're already at full health\. skillfx= | combat
+# A rogue's Shadowstep (PIX-455) crosses the gap to the orc two cells off,
+# from (40, 30) to its far side past (42, 30), and strikes it there.
+shadowstep | --role rogue --level 10 cast --skill 3 --wait 0.5 | cell=\(43, \d+\) skillfx=smoke_vanish drawn \d+ | combat
+# Foes that shoot (PIX-410): a coast gunner and a Greyhold bowman stood
+# where a ranger's bow reaches, two cells off, hold there, glow and loose
+# their ball or arrow, and it strikes before they fall: a bite never
+# reaches two cells, so the health fought= notes lost is their shots'.
+shooter-ball | --role ranger --level 4 fight kill hurt --foe pirate_gunner | fought=\d+\.\ds -[1-9]\d* | combat
+shooter-arrow | --role ranger --level 8 fight kill hurt --foe turncoat_bowman | fought=\d+\.\ds -[1-9]\d* | combat
+# A kill takes the map's region (PIX-379: every harness kill was the Ash
+# Fields', an Ember Shard): on the Mirefen, its Grave Moss. A pack of three
+# (PIX-415): the moss is a 60% roll each kill, and one orc's fell short once
+# the birds stopped rolling the game's dice. At level 5, as the sword's chain
+# (PIX-693) moved the dice again and all three fell short (one time in 16).
+loot-mirefen | --map mirefen --level 5 fight pack kill --wait 1 --lang en | map=mirefen floats=.*Grave Moss.* | combat field
+# The mire's mimic chest shudders, then ambushes (PIX-129).
+mimic | --map mirefen mimic --wait 0.75 | map=mirefen cell=\(42, 13\) hp=42 | combat field
+# A dodge roll with Shift (PIX-129).
+dodge | --map town --keys shift --wait 0.4 | map=town cell=\(40, 33\) | combat
+# The City's showpieces (PIX-376): the King's Signet worn, a frost wolf
+# pays a tenth more (signet-bare is the same kill without it); the Aegis
+# of the Ash takes a fight's first blow whole, a blow no hero survives
+# warded (the hero stays on the square, where `die` wakes at the inn).
+signet-bare | --map frostgate fight slay --foe frost_wolf --wait 0.3 | map=frostgate gold=56 | combat field trade
+signet-gold | --map frostgate fight slay --foe frost_wolf --wear kings_signet --wait 0.3 | map=frostgate gold=59 | combat field trade
+# The warrior's sword (PIX-693): three swings in time end on a finisher; a
+# roll begun 0.1 s before a bite lands is a last-instant one and its counter
+# lands, one begun 0.3 s before earns nothing. The Hollow King: a level-20
+# hero who stands and swings falls to him, one who rolls his marks wins, and
+# he sits his throne while his guards stand and strike (at the play zoom:
+# without one, a headless run's foes never see the hero, PIX-693).
+sword-chain | --level 5 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
+roll-in-time | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:\d+,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
+roll-too-soon | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.3 --wait 0.2 | craft=finishers:\d+,counters:0,slipped:0 | combat
+# Every class's own way with its weapon: a paladin's two heavy blows, a hammer's slow three, a rogue's four cuts, an archer's held string, and a third bolt that bursts, leaps or goes through.
+smite-chain | --role paladin --level 5 --at 20,24 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
+hammer-chain | --role warrior --level 10 --at 20,24 fight kill --foe orc --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
+dagger-chain | --role rogue --level 5 --at 20,24 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
+bolt-burst | --role mage --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*fireball.* | combat
+bolt-leap | --role necromancer --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*dark_ring.* | combat
+bolt-pierce | --role cleric --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*light_ring.* | combat
+# The last-instant roll with a bow (its held arrows too) and a staff.
+roll-in-time-bow | --role ranger --level 5 --at 20,24 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
+roll-in-time-staff | --role mage --level 5 --at 20,24 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:\d+,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
+# A hero far above the forest's slimes (PIX-251): they run instead of
+# charging, and the music stays the place's. At play zoom: a quiet run's
+# camera otherwise sees a few tiles, and a monster notices only on screen.
+fright | --map overworld --at 59,34 --zoom play --level 20 --wait 3 | map=overworld fled=[1-9][0-9]* music=world | combat field

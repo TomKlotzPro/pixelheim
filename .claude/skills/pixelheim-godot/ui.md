@@ -30,7 +30,7 @@ Flags, flows and pictures are in `verify.md`, the words themselves and their Fre
 3. A drawn page: its tool and its marks (next section).
 4. A harness step that opens it: `step_<name>()` in `scripts/harness_steps/screens.gd`, its row in `harness_flags.txt`.
 5. Its name in both lists of `test_fit`: it lays every screen out in five shapes of window, in both languages and in Large text. A full page also goes in `FULL_SCREENS` of `test_ui_language`.
-6. Flows beside `fit-stats` in `flows.txt`: French, `--lang en`, `large`, and `--pseudo` (every word a third longer). A look book shot, area `screens`.
+6. Flows beside `fit-stats` in `flows.d/screens.txt`: French, `--lang en`, `large`, and `--pseudo` (every word a third longer). A look book shot, area `screens`.
 
 An option is no screen: its value goes in `GameSettings`, its row in `OptionsScreen._build()` with its `tab` and its `help` (what it changes, what Off gives). A tab has room for seven rows (`test_menus_keys` measures the help).
 

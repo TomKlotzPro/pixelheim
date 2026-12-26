@@ -10,7 +10,7 @@ godot/tools/areas.txt merge=union
 # (PIX-356), a line each, merged the same way: test_registries refuses a
 # name given twice.
 godot/scripts/harness_flags.txt merge=union
-godot/scripts/harness_report.txt merge=union
+godot/scripts/harness_fields/*.txt merge=union
 godot/scripts/lookbook_shots.jsonl merge=union
 # A feature's own flows and rows (PIX-361), merged the same way.
 godot/tools/flows.d/*.txt merge=union

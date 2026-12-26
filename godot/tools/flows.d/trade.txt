@@ -1,0 +1,34 @@
+# The counters: shops, crafting, beds paid for, stalls. How a flow is written:
+# tools/flows.txt.
+
+# A keeper's counter, and the alchemist's craft tab (PIX-129).
+shop | --map town_shop shop | map=town_shop | rooms trade screen
+craft | --map town_alchemist shop --tab 2 | map=town_alchemist | rooms trade screen
+# The counter's goods beside the pack (PIX-336): bread bought at once, the
+# goods before the deed the hero can't pay yet (PIX-444);
+# three pelts sold, the counter asking how many; all the junk sold at once
+# (herbs past what crafting keeps, the old boots, the rusty sword under an
+# iron one); three pelts sold whole (Z) and bought back at what they fetched.
+shop-buy | --map town_shop shop --keys e,e | map=town_shop open=shop_screen gold=496 | rooms trade screen
+shop-sell-stack | --map town_shop shop --tab 1 --keys s,s,s,s,e,d,d,e | map=town_shop open=shop_screen gold=566 | rooms trade screen
+shop-sell-junk | --map town_shop --wear iron_sword shop --tab 1 --keys e,e | map=town_shop open=shop_screen gold=521 | rooms trade screen
+shop-buy-back | --map town_shop shop --tab 1 --keys s,s,s,s,z,e,a,e | map=town_shop open=shop_screen gold=500 | rooms trade screen
+# A night at the inn: paid for, and woken at six (PIX-246).
+# The night's dream plays on a place of its own (PIX-577): passed, the hero is
+# back by the bed, the inn drawn again round them, the world running.
+sleep | --map town_inn night sleep | map=town_inn cell=\(2, 3\) gold=20 paused=false open=none clock=06:00 | rooms night story
+# PIX-687: one E on an inn bed took the night's 10 gold, no price asked. It
+# asks first, as the tent and the deed do: a question with no face, sleep
+# or not tonight; not tonight and Esc leave the gold where it is. A fallen
+# hero wakes beside these beds with 20.
+inn-bed-asks | --map overworld --at 59,33 --seen maren_tin die --keys w,e --lang en | map=town_inn open=dialogue_box gold=20 said=A night here costs 10 gold\. answers=Sleep / Not tonight | rooms trade
+inn-bed-not-tonight | --map overworld --at 59,33 --seen maren_tin die --keys w,e,wait,s,s,e --lang en | map=town_inn open=none gold=20 | rooms trade
+inn-bed-esc | --map overworld --at 59,33 --seen maren_tin die --keys w,e,wait,esc --lang en | map=town_inn open=none gold=20 | rooms trade
+inn-bed-sleeps | --map overworld --at 59,33 --seen maren_tin die --keys w,e,wait,s,e --lang en | gold=10 | rooms trade
+# E at a cauldron or a forge opens its counter on the craft tab (PIX-234).
+station | --map town_alchemist station | open=shop_screen tab=Craft | rooms trade screen
+forge | --map town_smith station | open=shop_screen tab=Craft | rooms trade screen
+# And at the smithy's lit coal bed, faced at its middle (PIX-402).
+coals | --map town_smith --at 11,3 station | open=shop_screen tab=Craft | rooms trade screen
+# A market stall in the Ashes (PIX-129).
+stall | --map town --town-tier 0 --at 35,25 --keys a,e | open=shop_screen | town trade screen

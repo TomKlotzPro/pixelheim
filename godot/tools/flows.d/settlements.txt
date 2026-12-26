@@ -1,0 +1,58 @@
+# The settlements beyond Pixelheim: how each is dressed, its houses, its hub,
+# Greyhold's fort. How a flow is written: tools/flows.txt.
+
+# Each settlement beyond Pixelheim dressed as its own (PIX-313) and Morvax's
+# smithy (PIX-312): Saltmere's boats, ship, nets, creels, stall and washing
+# line, Greyhold's beds and mess tent, Blackiron's ore, slag and cart, the
+# Frostgate's sledge, cairns and furs; their houses' lanterns,
+# stacks and fires are in their pictures (HouseArt).
+hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored5,stand10,wall3 | travel field
+# The fort keeps clear of its camps' stashes (PIX-554), and every one of its
+# pieces finds its room.
+hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand20,wall3 | travel field
+hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:stand8 | travel field
+hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand9 | travel field
+hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy: | travel field story
+# Saltmere, Blackiron and the Frostgate lived in (PIX-400): three houses
+# each, no two alike, a lamp by the doors (the hermit's hut has none), and
+# Saltmere's quay lamps lit once its road has carried seven pieces.
+homes-coast | --map saltmere --at 31,15 | map=saltmere homes=3:looks3:lamps3 | travel field
+homes-mines | --map blackiron --at 25,18 | map=blackiron homes=3:looks3:lamps3 | travel field
+homes-frost | --map frostgate --at 14,39 | map=frostgate homes=3:looks3:lamps2 | travel field
+homes-coast-grown | --map saltmere --routes saltmere:7 --at 33,17 night | map=saltmere homes=3:looks3:lamps5 hub=saltmere:3:.* | travel field night
+# The hubs grow as their post roads fill (PIX-324): three pieces carried
+# and Saltmere's lighthouse stands mended on the point; seven, and it's lit
+# at night; arriving there, the place's tour of its new steps; the stall at
+# the miners' camp, Mabel's tent become a market, Gunnar's lodge with its
+# fire lit at night; and a piece handed over at Saltmere that makes it grow
+# redraws it round the hero.
+hub-lighthouse | --map saltmere --routes saltmere:3 --at 34,27 | map=saltmere hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel field
+hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:barrel\+crate\+lighthouse_lit\+fish_rack\+fish_rack\+lamp_post\+lamp_post | travel field night
+hub-tour | --map saltmere --routes saltmere:7 hubtour --wait 1.6 | open=reveal_screen tour=.*Saltmere.* | travel story
+hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:ore_cart\+barrel\+crate\+ore_heap\+stall_ore\+lamp_post | travel field
+hub-market | --map greyhold --routes greyhold:7 --at 18,29 | map=greyhold hub=greyhold:3:mabel\+stall_bread\+stall_greens | travel field
+hub-lodge | --map frostgate --routes frostgate:7 --at 37,40 night | map=frostgate hub=frostgate:3:woodpile_snow\+lodge_up\+sledge\+lamp_post | travel field night
+hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel story quest
+mouth-ice | --map observatory --at 12,8 | map=observatory entrance=ice_stair | rooms
+# The roads beyond the village (PIX-307): the Reach's road south of the
+# river rutted, Greyhold's courtyard laid as the Town's square is (PIX-593:
+# mossy flags inside a border course of setts, its ways in the grey flags;
+# it was one grey flag all over, PIX-337, PIX-399), and the Frostgate's
+# road cobbled up to the observatory's flagged yard.
+road-worn | --map overworld --at 48,36 | map=overworld street=worn | travel
+courtyard | --map greyhold --at 33,20 | map=greyhold street=mossy | travel
+courtyard-path | --map greyhold --at 37,20 | map=greyhold street=flags | travel
+courtyard-border | --map greyhold --at 25,11 | map=greyhold street=setts | travel
+frost-road | --map frostgate --at 27,14 | map=frostgate street=cobbles | travel
+frost-yard | --map frostgate --at 25,9 | map=frostgate street=flags | travel
+# Greyhold's way in (PIX-337): up the road from the south, through the
+# gatehouse between its towers and on up the yard toward the keep.
+fort-gate | --map greyhold --at 37,28 --walk u,u,u,u,u | map=greyhold cell=\(37, 2[0-4]\) | travel
+# Greyhold's fort lived in (PIX-399): its barracks, stable and smithy, racks,
+# armour, a dummy, a supply cart and a lantern by each new door, the
+# turncoats' red on the keep until Ulla's The Turncoats is handed in and
+# the fort's teal after, the racks and dummies whole (tops), its paths worn
+# into the flags, lamps at its gates and every window lit at night.
+fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red3,arms7,worn35 hamlet=fort:flat3,stand20,wall3 street=flags | travel field
+fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,arms10,worn35 hamlet=fort:flat3,stand24,wall3 | travel field story
+fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [1-9]\d* flames 0 beams 0 | travel field night

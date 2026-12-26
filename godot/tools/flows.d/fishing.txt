@@ -17,3 +17,13 @@ bite-night | --map town --at 66,21 --walk r night --fish land | fishing=landed t
 bite-storm | --map town --at 66,21 --walk r storm --fish land | fishing=landed town_bridge:[a-z_]+:\d+ storm=.+ | gathering field town
 # The record is in the courier's book, on the place's page.
 bite-book | --map town --at 66,21 --walk r --post book --fish land journal --tab book | open=journal_screen fishing=landed town_bridge:[a-z_]+:\d+ book:town_bridge | gathering screen town
+# PIX-614: the head is two planks wide since v0.423, and E on its east one
+# did nothing: both fish (PIX-620: a cast landed on the float's dip).
+jetty-head-east | --map saltmere --at 32,30 --walk d --fish land | map=saltmere cell=\(32, 31\) floats=.+ fishing=landed saltmere_jetty:.+ | field travel
+# The E prompt keeps clear (PIX-465): a catch's name rises from the water
+# and the prompt over it waits (it read "Sm[E] Pike"); faced from above,
+# the prompt stands under the spot, not on the hero.
+catch-prompt-clear | --map deepwood --at 7,7 --walk r --fish land --wait 0.3 --zoom play | map=deepwood floats=.+ hudclash=none | gathering field
+# ...and back once the name has gone.
+catch-prompt-back | --map deepwood --at 7,7 --walk r --fish land --wait 2.5 --zoom play | map=deepwood prompt=shown hudclash=none | gathering field
+prompt-under-spot | --map deepwood --at 7,7 --zoom play | map=deepwood hudclash=none | gathering field

@@ -58,7 +58,7 @@ Each flow ends on the areas it walks through, each script names those it touches
 ## Adding a flow
 
 1. Try the run by hand and read its report line.
-2. Add one line to `tools/flows.txt` beside its kind, or to the feature's own `tools/flows.d/<feature>.txt`: `name | harness arguments | expected | tags`, under a comment that says what it walks through.
+2. Add one line beside its kind to its subject's file in `tools/flows.d/` (`town.txt`, `combat.txt`, `hud.txt`), or to the feature's own there: `name | harness arguments | expected | tags`, under a comment that says what it walks through.
 3. Expect only the fields the flow is about, as `field=pattern`. The pattern is a regular expression for the whole value, so `map=town` is not `town_shop`. `card=` alone expects no card.
 4. Run it alone, then with its neighbours. If it only sets a scene up and looks, it will share a Godot with nine others.
 5. Break what it guards, and see it fail.
@@ -73,7 +73,7 @@ Each is one line in a table and one function. In a feature's folder the files ha
 |---|---|---|
 | a flag that sets the scene | `scripts/harness_flags.txt` | read in `HarnessBoot.before_first_map` |
 | a flag that is a step | the same, with its step and order | `step_<step>()` in `scripts/harness_steps/` |
-| a report field | `scripts/harness_report.txt`, by name | `field_<name>()` in `harness_report.gd`, in the same place |
+| a report field | its subject's table in `scripts/harness_fields/` (`hero.txt`, `hud.txt`), by name | `field_<name>()` in the script beside it, in the same place |
 | a look book shot | `scripts/lookbook_shots.jsonl` | none |
 
 - Read a flag through `HarnessFlags.given()`. `test_harness_flags`, `test_harness_report` and `test_registries` name what is missing or there twice.

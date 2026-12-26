@@ -208,7 +208,7 @@ godot --path godot -- --screenshot inventory --keys i # press keys at whatever s
 godot --path godot -- --screenshot --map town --look browser   # the desktop renderer in another of the app's looks (below)
 ```
 
-The final `print` line reports the map id, hero cell, HP, gold, the save's place, draw calls, whether the world is held still (`paused=`) and which screens are open (`open=`), for assertions, then whatever else the run has, by name: after anything was won, what floated up from where it was won (`floats=+13 XP;+14 gold`) and how many lines the battle log showed (`logged=`); a gate's line (`gate=`), the packs on a wild map (`packs=`), and so on. Every field is a line of `scripts/harness_report.txt` (`field | says`, PIX-273, PIX-356) with its own function in `scripts/harness_report.gd`, `field_<name>()`, which returns its text, or nothing when the run has none: a new field is a row in its place by name (after the head) and its function in the same place. harness.gd never writes a field itself; a value it knows only part-way through (the clock as the hero wakes) it hands over with `report.note("clock", ...)`.
+The final `print` line reports the map id, hero cell, HP, gold, the save's place, draw calls, whether the world is held still (`paused=`) and which screens are open (`open=`), for assertions, then whatever else the run has, by name: after anything was won, what floated up from where it was won (`floats=+13 XP;+14 gold`) and how many lines the battle log showed (`logged=`); a gate's line (`gate=`), the packs on a wild map (`packs=`), and so on. Every field is a line of its subject's table in `scripts/harness_fields/` (`hero.txt`, `foes.txt`, `map.txt`, `screens.txt`...: `field | says`) with its own function in the script beside it (`hero.gd`), `field_<name>()`, which returns its text, or nothing when the run has none: a new field is a row in its place by name and its function in the same place. `scripts/harness_report.gd` finds them by name and joins them; a feature brings its own (`scripts/features/`). harness.gd never writes a field itself; a value it knows only part-way through (the clock as the hero wakes) it hands over with `report.note("clock", ...)`.
 
 ### Release flows
 
@@ -220,8 +220,9 @@ through the harness. Each one checks the harness's report line and leaves its
 picture in `godot/flows/<name>.png` (gitignored). `godot/tools/flows.sh fight die`
 runs just those.
 
-The flows are `godot/tools/flows.txt`, one a line under a comment saying
-what it walks through (PIX-273):
+The flows are in `godot/tools/flows.d/`, a file a subject and a file a feature,
+one a line under a comment saying what it walks through (`godot/tools/flows.txt`
+says how one is written):
 
 ```
 # A named boss falls as a boss does, and holds the way out while it hunts (PIX-232).
@@ -290,7 +291,7 @@ against `origin/main` could break, in under a minute and with nothing on the
 screen: the release, catalogue and layout checks, the import when art or scripts
 changed, GUT beside a boot of the town and of the maps the diff touches, and
 the flows tagged with the areas it touches. Each flow ends on its tags in
-`flows.txt` (town, rooms, travel, field, combat, dungeon, trade, story, quest,
+`tools/flows.d/` (town, rooms, travel, field, combat, dungeon, trade, story, quest,
 screen, lang, save, gathering, title, rank, night). A script says which areas
 it touches on an `## areas:` line under its `class_name`/`extends`, and
 `tools/areas.txt` says it for every other file (PIX-353); a file neither
