@@ -107,11 +107,11 @@ func test_nothing_gold_the_deep_or_a_named_foe_put_in_is_junk() -> void:
 
 func test_a_stacks_tag_says_how_many_of_it_go() -> void:
 	# PIX-374: "junk" stood on all ten herbs when the lot sells four.
-	assert_eq(ShopScreen.junk_tag(4, 10), "4 junk")
-	assert_eq(ShopScreen.junk_tag(2, 2), "junk", "all of it")
-	assert_eq(ShopScreen.junk_tag(0, 10), "")
+	assert_eq(SellTab.junk_tag(4, 10), "4 junk")
+	assert_eq(SellTab.junk_tag(2, 2), "junk", "all of it")
+	assert_eq(SellTab.junk_tag(0, 10), "")
 	Text.apply("fr")
-	assert_eq(ShopScreen.junk_tag(4, 10), "4 en camelote")
+	assert_eq(SellTab.junk_tag(4, 10), "4 en camelote")
 	Text.apply("en")
 
 
@@ -206,7 +206,7 @@ func test_a_deeds_card_names_the_business_once() -> void:
 	await wait_process_frames(2)
 	# In her shop (after it opens: no world here to hint at deeds).
 	GameState.world.map_id = "town_alchemist"
-	var deeds := counter._rows_for("Buy").filter(func(row: Dictionary) -> bool: return String(row["key"]).begins_with("deed:"))
+	var deeds := counter.counters["Buy"].rows().filter(func(row: Dictionary) -> bool: return String(row["key"]).begins_with("deed:"))
 	assert_eq(deeds.size(), 1, "Vex's deed for sale")
 	assert_eq(deeds[0]["label"], "Deed: Vex's Workshop", "the title names it")
 	assert_false("Vex's Workshop" in String(deeds[0]["detail"]), "and the card no more")
@@ -288,7 +288,8 @@ func test_the_trophy_still_sweetens_every_sale_by_a_tenth() -> void:
 ## PIX-543: the Forge's card said "Temper +1" and not what the +1 made of the
 ## piece. It says the number after, as the Stats sheet's "With a point:".
 func test_the_forge_says_what_a_tempering_makes() -> void:
+	var forge := ForgeTab.new(null)
 	var sword := {"itemId": "iron_sword", "bonus": 2, "rarity": "common"}
 	var after := int(Catalog.item("iron_sword")["damage"]) + 3
-	assert_string_ends_with(ShopScreen._tempered(sword), "Tempered: Damage %d" % after)
-	assert_eq(ShopScreen._tempered({"itemId": "bread", "bonus": 0}), "", "nothing for what the forge raises no number of")
+	assert_eq(forge.card({"cost": 10}, Catalog.item("iron_sword"), sword)["numbers"], [{"label": "Damage", "now": str(after - 1), "then": str(after), "better": true}])
+	assert_eq(forge.card({"cost": 10}, Catalog.item("bread"), {"itemId": "bread", "bonus": 0})["numbers"], [], "nothing for what the forge raises no number of")

@@ -1,0 +1,106 @@
+class_name BuyTab
+extends CounterTab
+## areas: trade
+## What the keeper sells, on the shelves: this visit's sales first, at what
+## they fetched, then the shop's goods, then the business itself.
+
+
+func verb() -> String:
+	return Text.t("buy")
+
+
+func look() -> Array[String]:
+	return ["food", "gold_pile"]
+
+
+func rows() -> Array[Dictionary]:
+	var out := _sold_here()
+	out.append_array(_goods())
+	# After the goods, so the counter opens on something to buy, not a deed
+	# few can pay yet.
+	out.append_array(_deed())
+	return out
+
+
+func _sold_here() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var trade := GameState.trade
+	for index in trade.sold_here.size():
+		var entry: Dictionary = trade.sold_here[index]
+		var piece: Dictionary = entry.get("piece", {})
+		var name: String = gear_label(piece) if not piece.is_empty() else Catalog.item_name(entry["item_id"])
+		var cost := int(entry["each"]) * int(entry["count"])
+		out.append({
+			"key": "sold:" + str(piece.get("uid", entry["item_id"])) + ":" + str(int(entry["each"])),
+			"label": name, "count": int(entry["count"]), "cost": cost, "icon": entry["item_id"], "item_id": entry["item_id"],
+			"piece": piece, "tag": Text.t("sold"), "verb": Text.t("Buy back"), "enabled": GameState.pack.gold >= cost,
+			"action": func() -> void: _after(trade.buy_back(index), Text.t("Bought back %s.") % name, "Not enough gold."),
+		})
+	return out
+
+
+func _goods() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var trade := GameState.trade
+	var shop_id := counter.shop_id
+	var picked_here := trade.owned_shop_map(shop_id) != ""
+	var stock: Array = Economy.shop_stock(shop_id, trade.stock_stage(), GameState.town_tier())
+	for item_id: Variant in trade.shop_wares(shop_id):
+		var price := trade.price_of(item_id)
+		# What only Pixelheim sells, since the age that brought it.
+		var signature: bool = Catalog.item(item_id).get("signature", false)
+		var words := String(Catalog.item(item_id).get("description", ""))
+		if signature:
+			# Whole sentences, so each language can say the place its own way.
+			var since: String = Text.t("\nThe shop's own, since Pixelheim became a %s.") if shop_id == "odo" else (
+				Text.t("\nThe forge's own, since Pixelheim became a %s.") if shop_id == "smith" else Text.t("\nThe workshop's own, since Pixelheim became a %s."))
+			words += since % String(Town.tier(Economy.age_of(shop_id, item_id))["name"]).to_lower()
+		out.append({
+			"key": "ware:" + str(item_id),
+			"label": Catalog.item_name(item_id), "cost": price, "icon": item_id, "item_id": item_id,
+			# What the card measures and draws: the piece as the shop sells it.
+			"piece": {"itemId": item_id, "rarity": "common", "bonus": 0} if Catalog.item(item_id).has("slot") else {},
+			"tag": "Pixelheim's own" if signature else ("Owner's pick" if picked_here and item_id not in stock else ""),
+			"words": words, "verb": verb(), "enabled": GameState.pack.gold >= price,
+			"action": func() -> void: _after(trade.buy_item(item_id), Text.t("Bought %s.") % Catalog.item_name(item_id), "Not enough gold."),
+		})
+	return out
+
+
+## The business's deed (BUY_PROPERTY): rent after every victory.
+func _deed() -> Array[Dictionary]:
+	var map_id := GameState.world.map_id
+	var deed: Dictionary = Town.deeds().get(map_id, {})
+	if deed.is_empty():
+		return []
+	var owned := map_id in GameState.settlement.properties
+	var row := {
+		"key": "deed:" + map_id,
+		"label": Text.t("Deed: %s") % deed["name"], "icon": "deed",
+		# The card's title names the business already.
+		"detail": Text.t("Own this business: its till fills with %d gold a day, and you pay a tenth less here.") % Town.daily_rent(map_id, false, GameState.town_tier()),
+		"verb": Text.t("Buy the deed"), "enabled": not owned and GameState.pack.gold >= int(deed["cost"]),
+		"action": func() -> void: _after(GameState.holdings.buy_property(map_id), "The deed is yours.", "Not enough gold."),
+	}
+	if owned:
+		row["price"] = Text.t("owned")
+	else:
+		row["cost"] = int(deed["cost"])
+	return [row]
+
+
+func piece_of(row: Dictionary) -> Dictionary:
+	return row.get("piece", {})
+
+
+## Its tag, and a piece's numbers against what's worn in its place.
+func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
+	var line := Text.t(String(row.get("tag", "")))
+	var numbers: Array[Dictionary] = []
+	if piece.is_empty():
+		line = joined(line, InventoryScreen.stat_line(item, 0))
+	else:
+		var worn := GameState.trade.worn_against(row["item_id"])
+		line = joined(line, worn_line(worn))
+		numbers = GoodsPage.changes(piece, worn, true)
+	return {"line": line, "numbers": numbers, "words": PackedStringArray([String(row.get("detail", row.get("words", item.get("description", ""))))])}
