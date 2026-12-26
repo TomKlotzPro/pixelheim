@@ -15,8 +15,10 @@ func flags_after() -> String:
 ## it here, after the core's, so its cap is here too); with a line out, only
 ## once it is bitten.
 func prompt_at(world: World, cell: Vector2i) -> Variant:
+	if not world.interaction.fishing_here():
+		return null
 	var line := FishingLine.of(world)
-	if not world.interaction.fishing_here() or line != null and line.state == FishingLine.SITTING:
+	if line != null and line.state == FishingLine.SITTING:
 		return null
 	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE)
 
