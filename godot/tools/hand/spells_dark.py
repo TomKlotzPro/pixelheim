@@ -79,7 +79,8 @@ def strip(w, h, n, draw, lined=0, line=INK, **facts):
         cuts = [side for side, on in zip(('up', 'down', 'left', 'right'), (cel.a[0], cel.a[-1], cel.a[:, 0], cel.a[:, -1])) if on.sum() > 3]
         if cuts:
             print(draw.__name__, i, 'is cut by its frame:', *cuts)
-        frames.append(cel)
+        if cel.a.any():
+            frames.append(cel)
     return {'frames': frames, **facts}
 
 
@@ -282,20 +283,19 @@ def cloud(cel, puffs, tones, eaten=0, heart=None, flat=1.):
     cel.c = np.where(hollow, -1, cel.c)
 
 
-GAS = ((-7, -11, 4.8), (4.4, -12.4, 5.4), (12.6, -8.4, 4.6), (-14, -7.4, 4.2), (-18.2, -2.6, 3), (17.6, -3.4, 3.6), (9.6, -4, 4.8), (-10, -3.6, 4.8), (-2.6, -4, 5.4), (3.6, -7, 4.8))  # from the middle, over the ground, r: the back ones first
-SCROLLS = ((-9, -3, pi, 25, 5), (9, -2.4, 0, 24, -5), (-6, -9, 3.7, 23, 4.9), (7, -10, -.55, 23, -4.9))  # where each starts, toward, how long, its roll
-
+GAS = ((-7, -11, 4.8), (4.4, -12.4, 5.4), (12.6, -8.4, 4.6), (-14, -7.4, 4.2), (-17, -2.6, 3), (16.6, -3.4, 3.4), (9.6, -4, 4.8), (-10, -3.6, 4.8), (-2.6, -4, 5.4), (3.6, -7, 4.8))  # from the middle, over the ground, r: the back ones first
+SCROLLS = ((5, -7, -.55, 19, -4.9, 4.8), (-4.6, -6.4, 3.6, 16, 4.9, 4), (-8.4, -3, pi, 24, 5, 5.8), (9, -2.2, 0, 22, -5.1, 5.4), (-1.6, -.6, -.1, 13, -4.8, 3.4))  # where each starts, toward, how long, its roll, how thick
 
 def poison_gas(cel, i, t):
-    """A low cloud of gas: it rolls outward from round their feet, hollows from its heart, and thins to four scrolls."""
-    if i < 5:
-        wide, high, grown = (.8, 1, 1.06, 1.1, 1.12)[i], (.8, 1.02, 1, .96, .92)[i], (.86, 1.12, 1.08, 1, .92)[i]
+    """A low cloud of gas: it rolls outward from round their feet, hollows from its heart, and thins to a few scrolls."""
+    if i < 4:
+        wide, high, grown = (.8, 1, 1.06, 1.1)[i], (.8, 1.02, 1, .96)[i], (.86, 1.12, 1.08, 1)[i]
         puffs = [(24 + x * wide, 32.4 + y * high, r * grown) for x, y, r in (GAS if i < 2 else GAS[:-1])]
-        cloud(cel, puffs, (C('gel', 2), C('gel', 4), C('gel', 5), 0), (0, 0, .56, .76, .95)[i], (24, 26))
+        cloud(cel, puffs, (C('gel', 2), C('gel', 4), C('gel', 5), 0), (0, 0, .56, .74)[i], (24, 26))
     else:
         s = (i - 4) / 5
-        for x, y, a, long, turn in SCROLLS:
-            rag(cel, curl(24 + x * (1 + .4 * s), 32 + y - 1.5 * s, a, long * (.8 + .2 * s), turn * (.9 + .2 * s)), 5.6 * (1 - s) ** .6, ('gel', 2), ('gel', 4), ('gel', 5))
+        for x, y, a, long, turn, wide in SCROLLS:
+            rag(cel, curl(24 + x * (1 + .5 * s), 32 + y - 3 * s, a, long * (.86 + .18 * s), turn * (.86 + .26 * s)), wide * (1 - s) ** .8, ('gel', 2), ('gel', 4), ('gel', 5))
 
 
 LOBES = ((2.35, 9, 5), (.7, 9.5, 5), (1.5, 8, 6), (-.1, 11.5, 6.4), (3.2, 11.5, 6.8), (-.85, 10.5, 5.2), (3.95, 10, 5), (-1.7, 8.5, 7.6), (.9, 3, 5.6))  # toward, how far, r: the back ones first
@@ -448,6 +448,8 @@ def bite(cel, i, t):
     if i < 5:
         open_, worn = (14, 6.4, 7, 10, 13.5)[i], (0, 0, 0, 0, .45)[i]
         row(cel, -1, 19 + open_, worn)
+        if 0 < i < 4:
+            cel.shade(cel.a, -1)
         row(cel, 1, 19 - open_, worn)
     cel.c = move(cel.c, 1, 1, -1)
 
@@ -496,9 +498,9 @@ def debuff(cel, i, t):
         away = np.array([mid[0] - 20, 0]) / 15.5
         lean = tip * out(u) * 1.1
         turned = (ring - mid) * (1 - .3 * u) @ np.array([[cos(lean), sin(lean)], [-sin(lean), cos(lean)]]) + mid
-        turned += away * (1.2 * (i > 0) + .8 * u) + (0, -1.5 * (i == 1) + (38 - mid[1]) * min(1, u ** 1.7))
+        turned += away * (1.2 * (i > 0) + .3 * u) + (0, -1.5 * (i == 1) + (38 - mid[1]) * min(1, u ** 1.7))
         thick = 2.3 + 1.1 * max(0, sin(a.mean()))
-        piece = ribbon(cel, turned, lambda v: thick * (1 - .45 * u) * (.7 + .5 * v if tip > 0 else 1.2 - .5 * v))
+        piece = ribbon(cel, turned, lambda v: thick * (1 - .4 * u) * (1.15 - min(1, 5 * u) * (.85 * (1 - v) if tip > 0 else .85 * v) ** 1.3))
         if u < 1:
             old = 0 if i < 2 else 1 if u < .4 else 2 if u < .7 else 3
             cel.fill(piece, *(('red', 2), ('madder', 2), ('wine', 1), ('wine', 0))[old])
