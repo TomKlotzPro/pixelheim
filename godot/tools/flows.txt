@@ -769,12 +769,12 @@ fright | --map overworld --at 59,34 --zoom play --level 20 --wait 3 | map=overwo
 field-day | --map overworld --at 67,46 | map=overworld cell=\(67, 46\) packs=slime,goblin,wolf | field
 field-night | --map overworld --at 67,46 night | map=overworld cell=\(67, 46\) packs=slime,goblin:asleep,wolf,wolf,skeleton | field night
 # The field's decor (PIX-304: from One Land, v0.219, no map grew any): the
-# Deepwood's forest, Pixelheim's woods and its fields of wheat (some 660
-# with the wheat, at every age; 530 without), and the Deepwood drawn beside
+# Deepwood's forest, Pixelheim's woods and its fields of wheat (some 360
+# with the wheat, at every age; 230 without), and the Deepwood drawn beside
 # the Reach, a few rows a frame, then walked into over the line.
-decor-wood | --map deepwood --at 44,10 | map=deepwood decor=1[0-9]{3} | field
-decor-wheat | --map town --at 76,25 | map=town decor=6[0-9]{2} | town field
-decor-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless decor=1[0-9]{3} | field travel
+decor-wood | --map deepwood --at 44,10 | map=deepwood decor=5[0-9]{2} | field
+decor-wheat | --map town --at 76,25 | map=town decor=3[0-9]{2} | town field
+decor-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless decor=5[0-9]{2} | field travel
 # Open ground (PIX-305): the small things in the grass, the snow and the
 # mire (detail=), and how the region's tone takes the hero's cell (tone=):
 # the Reach's meadow untoned, the Ash whole and its road through it left
@@ -1111,7 +1111,7 @@ line-motion | --map overworld --at 94,33 seamless motion --fps 144 | map=deepwoo
 # numbers need a window): cpu= is ms median/95th percentile of the frames
 # from the Reach worked out ahead to the report, paced= the median in rounds
 # of a fixed piece of work timed between the frames (PIX-445). The overworld
-# at night (its 45 monsters out), the Deepwood (its 1427 pieces of decor) and
+# at night (its 45 monsters out), the Deepwood (its 530 pieces of decor) and
 # a walk over the line between them. Each held in paces, since CI's runners
 # are four or five kinds of machine up to 2.1 times apart in ms (cpu-night
 # 0.73 to 1.56 on one build) and the ms budgets failed the slowest with no

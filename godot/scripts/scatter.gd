@@ -10,7 +10,7 @@ class_name Scatter
 ## fields the odd stone or stump, and crops stand in rows of ripe wheat (a
 ## field of mixed ages is patchwork).
 const SCATTER := {
-	"mountain": [0, [["rock_1", "rock_3"], ["rock_2", "rock_4"], ["rock_4", "rock_1", "boulder"], ["bush_2"], ["fern_1", "fern_2"], ["pine_small_2"]]],
+	"mountain": [0, [["rock_1", "rock_2", "rock_3", "rock_4", "boulder"], ["bush_2"], ["fern_1", "fern_2"], ["pine_small_2"], ["bush_1", "bush_3"]]],
 	"grass": [3, [["rock_1", "rock_2", "rock_3"], ["fern_1", "log_1", "fern_2", "bush_3"], ["bush_2", "bush_1"], ["bush_1", "stump_1", "bush_2", "stump_2"]]],
 	"ash": [6, [["rock_burnt_1", "rock_burnt_2"], ["bush_burnt"], ["dead_small_1"], ["dead_small_2"], ["bush_burnt"]]],
 	"marsh": [10, [["grass_tall_2", "log_1", "grass_tall_1"], ["mire_1", "mire_2"], ["grass_tall_1", "grass_tall_2", "grass_tall_3"]]],

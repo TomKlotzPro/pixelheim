@@ -1088,7 +1088,7 @@ func _plane(cell: Vector2i) -> Vector2i:
 
 
 ## Shows the woods this drawing stands over each map past its edges
-## (_decor_ridge) but for the maps of `shown`, which draw their own
+## (_decor_rims) but for the maps of `shown`, which draw their own
 ## (Neighbours: a map drawn beside it, or the one it's drawn beside).
 func show_beside(shown: Array) -> void:
 	for id: String in beside_nodes:
