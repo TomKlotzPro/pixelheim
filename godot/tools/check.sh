@@ -15,7 +15,7 @@
 #
 # quick looks at the branch's diff against origin/main: its commits since the
 # two parted, what isn't committed yet and new files. It runs
-# - the release, catalogue, changed lines (said.py) and README layout checks (python, seconds; the
+# - the release, catalogue, and changed lines (said.py) checks (python, seconds; the
 #   tools' own tests too when godot/tools/*.py, the export presets or a
 #   workflow in .claude/workflows/ changed);
 # - the import, only when the diff touches art, sound, fonts, scripts,
@@ -45,7 +45,7 @@
 # flows.sh motion line-motion watches them here.
 #
 # full runs what CI runs: the release script's tests and its check, the
-# catalogue and layout checks, the import, the web export, then GUT beside
+# catalogue check, the import, the web export, then GUT beside
 # every map booted and every flow.
 #
 # Everything runs headless with the audio off (--audio-driver Dummy): no
@@ -215,7 +215,6 @@ if [[ $mode == full ]]; then
 	step pytests "^Ran " python3 -m unittest discover -s tools -p 'test_*.py'
 	step release "release check" python3 tools/release.py --check
 	step i18n "current" python3 tools/i18n.py --check
-	step layout "current" python3 tools/layout.py --check
 	import_now
 	# The export after the import and before the rest: it rewrites Godot's
 	# class and uid caches, which every run beside it would read.
@@ -478,7 +477,6 @@ fi
 step release "release check" python3 tools/release.py --check
 step i18n "current" python3 tools/i18n.py --check
 step said "still expected" python3 tools/said.py "$base"
-step layout "current" python3 tools/layout.py --check
 if [[ -n $import ]]; then
 	import_now
 fi

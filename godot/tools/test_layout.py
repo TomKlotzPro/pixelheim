@@ -1,5 +1,5 @@
-"""The README's Layout from the scripts' docs (PIX-358): which line of a
-script is its doc, and where its first sentence ends.
+"""What each script says it is (layout.py): which line of it is its doc, and
+where its first sentence ends.
 
     python3 -m unittest discover -s godot/tools -p 'test_*.py'
 """
@@ -33,8 +33,8 @@ class LayoutTest(unittest.TestCase):
         said = "The look book (PIX-220): the same scenes, staged the same way every time - " + "the town, " * 20 + "all."
         self.assertEqual(layout.first_sentence(said), "The look book (PIX-220): the same scenes, staged the same way every time")
 
-    def test_every_script_has_a_line(self):
-        self.assertTrue(all(" — " in line and "(no doc yet)" not in line for line in layout.lines()))
+    def test_every_script_and_tool_says_what_it_is(self):
+        self.assertEqual([line for line in layout.lines() if line.endswith("(no doc yet)")], [])
 
 
 if __name__ == "__main__":

@@ -1,27 +1,20 @@
 #!/usr/bin/env python3
-"""The Layout section of godot/README.md, written from the scripts' own docs
-(PIX-358).
+"""What each script and tool is, in its own words: its path, its length and
+the first sentence of its doc (a script's first `##` paragraph, a tool's
+docstring or its first comment).
 
-Every script under godot/scripts/ gets a line: its path and the first
-sentence of its first `##` doc paragraph. A script says what it is where it
-is written, so a new one is in the README once this runs, and a doc that
-changes there changes here. `## areas:` lines (check.sh's areas, PIX-353)
-are not doc and are passed over.
+    python3 godot/tools/layout.py                  # every one
+    python3 godot/tools/layout.py lamp night       # those whose line has both words
 
-    python3 godot/tools/layout.py           # write the section
-    python3 godot/tools/layout.py --check   # write nothing; fail when it's stale
-
-The lines go between the README's two layout.py markers; what stands
-around them (the scene, the assets, the data) is written by hand.
+It is asked, never written down: kept in the README, the list was edited 98
+times in four weeks (PIX-358).
 """
 
+import re
 import sys
 from pathlib import Path
 
 GODOT = Path(__file__).resolve().parent.parent
-README = GODOT / "README.md"
-BEGIN = "<!-- layout.py: from here -->"
-END = "<!-- layout.py: to here -->"
 
 
 def doc_paragraph(lines):
@@ -77,36 +70,41 @@ def first_sentence(paragraph):
     return sentence
 
 
+def tool_paragraph(text):
+    """A tool's first paragraph: its docstring's, or its head comment's."""
+    text = re.sub(r"\A#!.*\n", "", text)
+    found = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\'|\n\s*\n)', text, re.S)
+    if found:
+        return " ".join(found.group(1).split())
+    said = []
+    for line in text.split("\n"):
+        if not line.startswith("#") or line.strip() == "#":
+            break
+        said.append(line.lstrip("# ").strip())
+    return " ".join(said)
+
+
 def lines():
     out = []
     for path in sorted((GODOT / "scripts").rglob("*.gd")):
-        with open(path, encoding="utf-8") as script:
-            said = first_sentence(doc_paragraph(script))
-        out.append(f"- `{path.relative_to(GODOT).as_posix()}` — {said or '(no doc yet)'}")
+        text = path.read_text(encoding="utf-8")
+        out.append(_line(path, text, doc_paragraph(text.split("\n"))))
+    for path in sorted(p for p in (GODOT / "tools").rglob("*") if p.suffix in (".py", ".sh", ".gd")):
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".gd":
+            out.append(_line(path, text, doc_paragraph(text.split("\n"))))
+        else:
+            out.append(_line(path, text, tool_paragraph(text)))
     return out
 
 
-def written(readme):
-    """The README with its section as layout.py writes it."""
-    head, begin, rest = readme.partition(BEGIN + "\n")
-    _, end, tail = rest.partition(END)
-    if not begin or not end:
-        sys.exit(f"layout.py: README.md has no {BEGIN} ... {END} markers")
-    return head + begin + "\n".join(lines()) + "\n" + end + tail
+def _line(path, text, paragraph):
+    return f"{path.relative_to(GODOT).as_posix()} ({text.count(chr(10))}): {first_sentence(paragraph) or '(no doc yet)'}"
 
 
 def main(argv):
-    readme = README.read_text(encoding="utf-8")
-    wanted = written(readme)
-    if "--check" in argv:
-        if wanted != readme:
-            print("layout.py: godot/README.md's Layout is stale: run python3 godot/tools/layout.py")
-            return 1
-        print(f"layout.py: README's Layout is current ({len(lines())} scripts)")
-        return 0
-    if wanted != readme:
-        README.write_text(wanted, encoding="utf-8")
-    print(f"layout.py: README's Layout written ({len(lines())} scripts)")
+    wanted = [word.lower() for word in argv]
+    print("\n".join(line for line in lines() if all(word in line.lower() for word in wanted)))
     return 0
 
 
