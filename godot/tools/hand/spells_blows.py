@@ -4,26 +4,25 @@ Every mark is made of strokes: a curve with a belly, hottest on its leading edge
 already the hit, its second the biggest, then it breaks into slivers that travel, thin and go out.
 """
 import numpy as np
-from kit import C, INK, Cel, move, poly
+from kit import C, INK, Cel, move
 
 
-def arc(cx, cy, rx, ry, a0, a1, lean=0):
-    """A path along an ellipse, in degrees clockwise from the right, the whole of it turned by `lean`. `out`: px further out."""
-    def at(u, out=0):
-        a, k = np.radians(a0 + (a1 - a0) * u), np.radians(lean)
-        x, y = (rx + out) * np.cos(a), (ry + out) * np.sin(a)
-        return cx + x * np.cos(k) - y * np.sin(k), cy + x * np.sin(k) + y * np.cos(k)
-    return at
+def arc(cx, cy, rx, ry, a0, a1):
+    """A path along an ellipse, in degrees clockwise from the right. `out`: px further out."""
+    def path(u, out=0):
+        a = np.radians(a0 + (a1 - a0) * u)
+        return cx + (rx + out) * np.cos(a), cy + (ry + out) * np.sin(a)
+    return path
 
 
 def line(x0, y0, x1, y1, bow=0):
     """A path from a point to another, bowed by `bow` px to its left. `out`: px further to that side."""
     long = max(np.hypot(x1 - x0, y1 - y0), .01)
     nx, ny = (y1 - y0) / long, (x0 - x1) / long
-    def at(u, out=0):
+    def path(u, out=0):
         b = bow * 4 * u * (1 - u) + out
         return x0 + (x1 - x0) * u + nx * b, y0 + (y1 - y0) * u + ny * b
-    return at
+    return path
 
 
 def stroke(cel, path, u0, u1, wide, codes, peak=.6, out=0, both=False, cool=.3, bands=(.5, .74, .9), blunt=.8, notches=()):
@@ -80,37 +79,10 @@ def shard(cel, x, y, angle, long, wide, codes, peak=.35):
                   0, 1, wide, codes, 1 - peak, both=True)
 
 
-def ray(cel, cx, cy, angle, r0, r1, wide, codes, peak=.2, bow=0):
-    """A tongue out of a burst, from `r0` to `r1` of its heart, broad at its root and fine at its end."""
-    a = np.radians(angle)
-    return stroke(cel, line(cx + np.cos(a) * r0, cy + np.sin(a) * r0, cx + np.cos(a) * r1, cy + np.sin(a) * r1, bow), 0, 1, wide, codes, peak,
-                  both=True, cool=0)
-
-
-def disc(cel, x, y, rx, ry, code):
-    yy, xx = np.mgrid[0:cel.h, 0:cel.w]
-    m = ((xx - x) / max(rx, .1)) ** 2 + ((yy - y) / max(ry, .1)) ** 2 <= 1
-    cel.c = np.where(m, code, cel.c)
-    return m
-
-
-def ring(cel, cx, cy, rx, ry, wide, codes, a0=0, a1=360, lean=0, peak=.5, blunt=.5):
-    """An arc of a shock going out, thick in its middle."""
-    return stroke(cel, arc(cx, cy, rx, ry, a0, a1, lean), 0, 1, wide, codes, peak, cool=0, blunt=blunt)
-
-
-def chip(cel, x, y, r, turn, codes):
-    """A splinter: four uneven corners, turned, its upper left side lit."""
-    a = np.radians(turn + np.array([0, 75, 170, 250]))
-    k = np.array([1, .7, 1.1, .8]) * r
-    m = poly(cel.h, cel.w, list(zip(x + np.cos(a) * k, y + np.sin(a) * k)))
-    cel.c = np.where(m, np.where(m & ~move(m, 1, 1), codes[0], codes[1]), cel.c)
-
-
-def puff(cel, x, y, r, codes):
-    """A ball of dust, lit from the upper left."""
-    disc(cel, x, y, r, r * .9, codes[1])
-    disc(cel, x - r * .28, y - r * .3, r * .62, r * .55, codes[0])
+def deepen(cel, codes, code):
+    """The edge away from the light, where it is one of `codes`, goes deeper: a pale blow still reads on snow."""
+    air = ~cel.a
+    cel.c = np.where(np.isin(cel.c, codes) & (move(air, -1, 0, True) | move(air, 0, -1, True)), code, cel.c)
 
 
 def flip(cel):
@@ -123,11 +95,13 @@ def at(i, *values):
 
 
 def reel(n, w, h, draw):
-    """`n` frames of `draw(cel, t, i)`, t from 0 to 1."""
+    """`n` frames of `draw(cel, i)`, no pixel left alone."""
     out = []
     for i in range(n):
         cel = Cel(w, h)
-        draw(cel, i / (n - 1), i)
+        draw(cel, i)
+        near = sum(move(cel.a, dx, dy).astype(int) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+        cel.c = np.where(near > 1, cel.c, -1)
         out.append(cel)
     return out
 
@@ -177,22 +151,23 @@ def spilt(cel, age, lasts, tongues, ground, codes):
 LIGHT = tones('flame4 flame3 gold3 gold2')
 
 
-def impact(cel, t, i):
-    """The point struck, white hot, and what flies from it the way the blow went (to the right, a little up): one long needle,
+def impact(cel, i):
+    """The point struck, white hot, and what flies from it the way the blow went (to the right, a little up): one long streak,
     three short. Every landed blow of the game plays it, so its pixels are placed by hand."""
-    cel.map(0, (6, 3, 2)[i], (('...................cc...',
-                               '.................cbb....',
-                               '...............cbab.....',
-                               '......cc.....cbaab......',
-                               '.....cbbc..cbaaab.......',
-                               '....cbaabbbaaaab........',
-                               '...cbaaaaaaaaab.........',
-                               '...baaaaaaaaab..........',
-                               '...baaaaaaaabbbbcc......',
-                               '...cbaaaaaabbcc.........',
-                               '....baaaaaab............',
-                               '....cbaaabbbc...........',
-                               '.....cbbcc.cbc..........'),
+    cel.map(0, (4, 3, 2)[i], (('....................cc..',
+                               '..........c.......cbb...',
+                               '.........cb.....cbaab...',
+                               '........cb....cbaaab....',
+                               '........c...cbaaaab.....',
+                               '......ccbbaaaaaaab......',
+                               '....cbbaaaaaaaaab.......',
+                               '...cbaaaaaaaaaab........',
+                               '...baaaaaaaaaab.........',
+                               '...baaaaaaaabb..........',
+                               '...cbaaaaabbc...ccc.....',
+                               '....cbbbbbcc..cbbcc.....',
+                               '.....cccc...cbbc........',
+                               '............cc..........'),
                               ('......................bb',
                                '....................bab.',
                                '.........c........baab..',
@@ -226,6 +201,7 @@ def impact(cel, t, i):
                                '..............cc........',
                                '...............dc.......',
                                '................d.......'))[i], dict(zip('abcd', LIGHT)))
+    deepen(cel, LIGHT[1:], LIGHT[3])
 
 
 # ---- blades ----
@@ -234,7 +210,7 @@ COLD = tones('plaster5 hoar3 hoar1 hoar0')
 RAW = tones('plaster5 flame3 ember4 ember2 ember0')
 
 
-def slash(cel, t, i):
+def slash(cel, i):
     """A sword's skill: one crescent from the shoulder down across the body."""
     path = arc(9.5, 9.5, 16, 16, -28, 118)
     if i < 4:
@@ -246,7 +222,7 @@ def slash(cel, t, i):
         slivers(cel, path, (i - 3) / 4, ((.4, .09, 2.4), (.66, .15, 3.4), (.93, .08, 3)), at(i - 4, STEEL[1:], STEEL[2:3]))
 
 
-def cleave(cel, t, i):
+def cleave(cel, i):
     """A sweep at the height of the belt, right to left, seen a little from above: thick where it passes before the foe."""
     path = arc(23.5, 6, 22.5, 20, 2, 178)
     if i < 4:
@@ -258,7 +234,7 @@ def cleave(cel, t, i):
         slivers(cel, path, (i - 3) / 4, ((.38, .1, 2.6), (.6, .13, 3.8), (.84, .08, 3)), at(i - 4, COLD[1:], COLD[2:3]), away=2, travel=.08)
 
 
-def crude_slash(cel, t, i):
+def crude_slash(cel, i):
     """An axe's: short, thick, chipped all along its back. It bites the ground, which spits fire and sparks the way it fell."""
     path = arc(10, 16, 21, 24, -56, 64)
     chipped = ((.3, .06, .7), (.52, .09, .5), (.72, .05, .7))
@@ -276,7 +252,7 @@ def crude_slash(cel, t, i):
         sparks(cel, 18, 38, (i - 1) / 7, ((-164, 18, 5), (-138, 20, 4), (-112, 15, 4), (-30, 15, 4)), at(i - 2, RAW[:3], RAW[1:3], RAW[1:3], RAW[2:]), falls=8)
 
 
-def quad_slash(cel, t, i):
+def quad_slash(cel, i):
     """Four cuts one after the other, no two swung the same way; each is going out when the next lands. The last, flat, is the
     heaviest."""
     for j, (ends, bow, wide) in enumerate((((26, 2, 2, 19), 5, 4.8), ((4, 3, 28, 28), 6, 5.2), ((9, 30, 29, 3), 6, 5.4), ((31, 21, 0, 14), 7, 7))):
@@ -290,10 +266,9 @@ def quad_slash(cel, t, i):
 
 # ---- a fist ----
 KNOCK = tones('plaster5 amber5 amber4 amber2')
-DUST = tones('sand4 sand2 sand1')
 
 
-def punch(cel, t, i):
+def punch(cel, i):
     """The knock itself, no fist: a blunt head with four streaks behind it, a knuckle each, and the air it squeezed, that goes
     on through the body to the right in two heavy bows."""
     x, y, way = 8, 16, -8
@@ -314,6 +289,7 @@ def punch(cel, t, i):
                        '.......ccbbbaaaaaaaab.',
                        '...........ccbbaaaab..',
                        '.................bc...'), dict(zip('abc', KNOCK)))
+        deepen(cel, KNOCK[:3], C('amber', 3))
         return
     for row, x0, x1 in ((10, 3, 9), (14, 0, 7), (18, 1, 6), (21, 6, 11)):  # the streaks, going out from behind
         if i == 1:
@@ -322,14 +298,14 @@ def punch(cel, t, i):
                                (1, 13, ((8, 58, 6), (11.6, 46, 4), (14.6, 34, 2.4), (16.4, 24, 1.2), (17, 10, 1)))):
         if 0 <= i - late < len(bows):
             far, half, wide = bows[i - late]
-            ring(cel, x, y, far, far, wide, KNOCK[at(i, 0, 0, 0, 1, 2):], way + turned - half, way + turned + half, peak=.44, blunt=.6)
+            stroke(cel, arc(x, y, far, far, way + turned - half, way + turned + half), 0, 1, wide, KNOCK[at(i, 0, 0, 0, 1, 2):], peak=.44, cool=0, blunt=.6)
 
 
 # ---- the back alley ----
 NIGHTSHADE = tones('plaster5 lilac3 umbra2 umbra0')
 
 
-def backstab(cel, t, i):
+def backstab(cel, i):
     """In under the ribs and out: a needle of steel, and the gleam that runs up it and leaves by the point. It goes up by one
     for one along, so its edges are clean: lit on the left, deep on the right."""
     path = line(2, 30, 26, 6)
@@ -351,30 +327,42 @@ def backstab(cel, t, i):
 
 
 VENOM = tones('plaster5 fel3 fel2 fel1 fel0')
-DROP = ('.a.', 'abb', 'bbc', '.c.')
-DRIP = ('a.', 'bc', 'bc')
+DROP = (('bb.', '.c.'),  # it swells under the wet edge, stretches its thread...
+        ('bb.', 'ab.', 'abb', 'bbc', '.c.'),
+        ('.b.', '.b.', '.b.', '.a.', 'abb', 'bbc', '.c.'),
+        ('.a.', 'abb', 'bbc', '.c.'),  # ...lets go...
+        ('b..a..', '.bbbbc'),  # ...and flattens on the ground
+        ('.bbc..',))
+GROUND = 29
 
 
-def poison_slash(cel, t, i):
-    """A cut the other way, and what the blade carried gathers under it and drips."""
-    path = arc(11, 7, 16, 16, -20, 116)
+def drip(cel, x, y, age):
+    key = {'a': VENOM[1], 'b': VENOM[2], 'c': VENOM[4]}
+    if age < 3:
+        cel.map(x - 1, y, DROP[age], key)
+        return
+    fall, splash = y + 4 * (age - 1), (GROUND - 4 - y) // 4 + 2  # the frame it is down
+    if age < splash:
+        cel.map(x - 1, min(fall, GROUND - 4), DROP[3], key)
+        if age == 3:
+            cel.map(x - 1, y, ('.b.', '.c.'), key)
+    elif age - splash < 2:
+        rows = DROP[4 + age - splash]
+        cel.map(x - 2, GROUND - len(rows), rows, key)
+
+
+def poison_slash(cel, i):
+    """A cut the other way, and what the blade carried gathers under it, hangs and drops."""
+    path = arc(11, 5, 16, 16, -20, 116)
     if i < 5:
-        tail, head, wide = at(i, (.04, .88, 5), (0, 1, 6.2), (.1, 1, 4.6), (.16, .98, 3.4), (.22, .94, 2.4))
-        stroke(cel, path, tail, head, wide, at(i, VENOM, VENOM, VENOM[1:], VENOM[2:]), bands=(.36, .6, .82, .94))
+        tail, head, wide = at(i, (.04, .88, 5), (0, 1, 6.2), (.1, 1, 4.8), (.16, .98, 3.8), (.24, .95, 2.6))
+        stroke(cel, path, tail, head, wide, at(i, VENOM, VENOM, VENOM[1:]), bands=(.36, .6, .82, .94))
     elif i < 8:  # the wet line it left, drying from where it began
-        stroke(cel, path, *at(i - 5, (.27, .95), (.36, .92), (.5, .8)), 1, VENOM[3:4])
-    if i > 1:
-        key = {'a': VENOM[1], 'b': VENOM[2], 'c': VENOM[4]}
-        for u, late, big_one in ((.3, 1, False), (.48, 0, True), (.68, 1.5, True), (.86, .5, False)):
-            age = i - 2 - late
-            if age < 0:
-                continue
+        stroke(cel, path, *at(i - 5, (.3, .94), (.42, .9), (.56, .82)), 1, VENOM[at(i - 5, 2, 3):][:1])
+    for u, late in ((.32, 3), (.5, 2), (.7, 4), (.89, 2)):
+        if i >= late:
             x, y = (round(float(v[0])) for v in path(np.array([u])))
-            fall = round(.5 * age ** 1.9)
-            if age < 4:
-                cel.line(x, y + 1, x, y + fall, VENOM[2])
-            if age < 5.5:
-                cel.map(x - 1, min(y + fall, 27), DROP if big_one and age < 5 else DRIP, key)
+            drip(cel, x, y + 1, i - late)
     flip(cel)
 
 
@@ -383,7 +371,7 @@ GASH = tones('plaster5 flame3 flame1 red2 red0')
 PAW = (((13, 4, 4, 19), 1, 3.4), ((20, 2, 8, 26), 0, 4.8), ((26, 5, 15, 29), 0, 4.8), ((30, 13, 23, 28), 1, 3.4))
 
 
-def claw(cel, t, i):
+def claw(cel, i):
     """A paw's four gashes, the outer ones shorter."""
     for ends, lag, w in PAW:
         tail, head, wide = at(i, (0, .84 - .16 * lag, .85), (0, 1, 1), (.06, 1, .8), (.16, 1, .55), (.34, .98, .4), (.56, .94, .3), (.7, .9, .2))
@@ -397,13 +385,13 @@ def claw(cel, t, i):
 SHADE = tones('votive4 votive3 umbra2 votive1 gloom0')
 
 
-def dark_claws(cel, t, i):
+def dark_claws(cel, i):
     """The same from the dark: slits that open on nothing, lit down one side, and take their time to close."""
     pale, lit, violet, deep, dark = SHADE
     for ends, lag, w in PAW:
         tail, head, wide = at(i, (0, .86 - .16 * lag, .8), (0, 1, 1.05), (.02, .98, 1.05), (.05, .95, .95), (.1, .9, .8), (.16, .84, .64), (.24, .76, .48), (.32, .68, .3), (.4, .6, .2))
         slit = stroke(cel, line(*ends, -2.5), tail, head, w * wide + .6, [at(i, pale, dark, dark, dark, dark, dark, deep)], peak=.5, both=True)
-        cel.c = np.where(slit & ~move(slit, -1, 0), at(i, pale, lit, violet, violet, violet, deep), cel.c)
+        cel.c = np.where(slit & ~move(slit, -1, 0), at(i, violet, lit, violet, violet, violet, deep), cel.c)
         cel.c = np.where(slit & ~move(slit, 1, 0), at(i, lit, pale, lit, lit, lit, violet), cel.c)
     flip(cel)
 
@@ -433,7 +421,7 @@ def sword(cel, x, lit):
         cel.map(x - 3, y, ('dbbaccd' if y < 31 else '.dbacd.' if y < 40 else '..bad..' if y < 44 else '...a...',), key)
 
 
-def divine_sword(cel, t, i):
+def divine_sword(cel, i):
     """A great sword of light, planted in the foe: it stands an instant, a gleam runs down it, it flares, parts in three and rises."""
     x, a, b, c, d, _ = 24, *DAWN
     dx, rows = np.arange(48)[None] - x, np.arange(48)[:, None]
@@ -456,10 +444,10 @@ SPELLS = {
     'slash': {'frames': reel(8, 32, 32, slash), 'fps': 18, 'glow': False, 'at': [17, 17]},
     'cleave': {'frames': reel(8, 48, 32, cleave), 'fps': 18, 'glow': False, 'at': [24, 19]},
     'crude_slash': {'frames': reel(8, 40, 48, crude_slash), 'fps': 17, 'glow': False, 'at': [21, 29]},
-    'quad_slash': {'frames': reel(12, 32, 32, quad_slash), 'fps': 20, 'glow': False},
+    'quad_slash': {'frames': reel(11, 32, 32, quad_slash), 'fps': 20, 'glow': False},
     'punch': {'frames': reel(6, 32, 32, punch), 'fps': 18, 'glow': False, 'at': [15, 16]},
     'backstab': {'frames': reel(7, 32, 32, backstab), 'fps': 18, 'glow': False},
-    'poison_slash': {'frames': reel(9, 32, 32, poison_slash), 'fps': 18, 'glow': False},
+    'poison_slash': {'frames': reel(10, 32, 32, poison_slash), 'fps': 18, 'glow': False},
     'claw': {'frames': reel(7, 32, 32, claw), 'fps': 18, 'glow': False},
     'dark_claws': {'frames': reel(9, 32, 32, dark_claws), 'fps': 14, 'glow': False},
     'divine_sword': {'frames': reel(12, 48, 48, divine_sword), 'fps': 16, 'glow': False, 'at': [24, 32]},
