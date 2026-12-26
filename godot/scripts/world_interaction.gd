@@ -1095,7 +1095,9 @@ func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 	if kind == &"ledger":
 		var ledger := _ledger_at(cell)
 		var desk: Rect2i = _ledgers()[ledger]
-		return _pixels(desk.grow_side(SIDE_TOP, 1) if ledger == "bank" else desk)
+		# The hall's by its drawing; Mirelle's in town, over her at its head.
+		var drawn: Rect2 = world.view.drawn_in(desk)
+		return drawn if drawn.has_area() else _pixels(desk.grow_side(SIDE_TOP, 1))
 	if kind == &"lantern":
 		return Rect2(MapView.center(cell) + Night.LANTERN_DRAWN.position, Night.LANTERN_DRAWN.size)
 	# A room's furniture stands taller than its cell: all of it, but never

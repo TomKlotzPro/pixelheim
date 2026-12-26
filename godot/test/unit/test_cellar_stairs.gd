@@ -20,14 +20,11 @@ const HOUSES := [
 ]
 
 
-## The map as the world enters it: a room's furniture and Shade's dressing
-## block.
+## The map as the world enters it: a room's furniture blocks.
 func _as_entered(map_id: String) -> MapData:
 	var map := MapData.load_by_id(map_id)
-	if PunyInterior.is_room(map_id):
-		var plan := PunyInterior.plan(map.id, map.grid)
-		var dressed := PunyInterior.furnish(map.id, map.grid, PunyInterior.reserved(map))
-		for cell: Vector2i in plan["blocked"] + dressed["blocked"]:
+	if RoomArt.is_room(map_id):
+		for cell: Vector2i in RoomArt.plan(map.id, map.grid)["blocked"]:
 			map.grid[cell] = "wall"
 	return map
 
@@ -62,7 +59,7 @@ func test_each_house_door_leads_into_its_room_and_back_out() -> void:
 		assert_eq(Ways.kind_of(outside, door), "door", "%s: a door in a building" % outside.id)
 		assert_eq(outside.portals[door]["mapId"], house["room"], "%s's door opens onto %s" % [outside.id, house["room"]])
 		var room := MapData.load_by_id(house["room"])
-		assert_true(PunyInterior.is_room(room.id), "%s is one of Shade's rooms" % room.id)
+		assert_true(RoomArt.is_room(room.id), "%s is one of our rooms" % room.id)
 		assert_true(Ways.indoors(room), "%s is indoors" % room.id)
 		var out: Array = room.portals.keys().filter(func(cell: Vector2i) -> bool: return room.portals[cell]["mapId"] == outside.id)
 		assert_eq(out.size(), 1, "%s has one door out" % room.id)
@@ -137,32 +134,21 @@ func test_the_stairwell_is_drawn_and_the_way_to_it_kept_clear() -> void:
 	for house: Dictionary in HOUSES:
 		var room := MapData.load_by_id(house["room"])
 		var down := _down(room)
-		var plan := PunyInterior.plan(room.id, room.grid)
-		assert_eq(plan["pieces"].get(down), PunyInterior.STAIRWELL, "%s: Shade's steps" % room.id)
-		assert_eq(plan["floor"].get(down), PunyInterior.STAIRWELL_FLOOR, "on his stone")
-		for step: Vector2i in PunyInterior.STAIRWELL_RING:
-			assert_eq(plan["floor"].get(down + step), PunyInterior.STAIRWELL_RING[step], "%s: the carpet round the stairwell at %s" % [room.id, down + step])
-		assert_false(plan["blocked"].has(down))
-		var dressed := PunyInterior.furnish(room.id, room.grid, PunyInterior.reserved(room))
-		assert_eq(dressed["skipped"], [], "%s: every piece fits" % room.id)
-		for dy in [-1, 0, 1, 2]:
-			for dx in [-1, 0, 1]:
-				var cell: Vector2i = down + Vector2i(dx, dy)
-				for kind: String in ["rug", "objects", "tops", "lifted"]:
-					assert_false(dressed[kind].has(cell), "%s: nothing laid on the stairwell's carpet or the way to it at %s" % [room.id, cell])
+		var round_it := Rect2i(down - Vector2i.ONE, Vector2i(3, 4))
+		var plan := RoomArt.plan(room.id, room.grid)
+		for piece: Dictionary in plan["pieces"]:
+			if piece["name"] == "stairwell":
+				assert_eq(piece["cells"], Rect2i(down, Vector2i.ONE), "%s: its steps" % room.id)
+			elif piece["way"] != "hung":
+				assert_false(round_it.intersects(piece["cells"]), "%s: the %s on the floor round the stairwell or on the way to it" % [room.id, piece["name"]])
+		assert_true(plan["pieces"].any(func(piece: Dictionary) -> bool: return piece["name"] == "stairwell"), "%s: drawn" % room.id)
 
 
-## A later step lays a readable thing here (an order book on Hale's table,
-## notes on Liane's desk): a spot kept clear on each.
-func test_the_captains_table_and_lianes_desk_keep_a_spot_clear() -> void:
-	for room_id: String in ["keep", "observatory"]:
-		var room := MapData.load_by_id(room_id)
-		var layout: Dictionary = PunyInterior.interiors()["rooms"][room_id]
-		var spot := Vector2i(int(layout["spot"][0]), int(layout["spot"][1]))
-		var dressed := PunyInterior.furnish(room_id, room.grid, PunyInterior.reserved(room))
-		assert_true(dressed["objects"].has(spot), "%s: the spot at %s is on the table" % [room_id, spot])
-		assert_false(dressed["tops"].has(spot), "%s: nothing on it" % room_id)
-		assert_false(dressed["lifted"].has(spot), "%s: nothing over it" % room_id)
+## What is read in a room lies on the table that is read (an order book on
+## Hale's, notes on Liane's desk).
+func test_the_captains_table_and_lianes_desk_are_what_is_read() -> void:
+	for table: Array in [["keep", "desk_orders", "hale_order_book"], ["observatory", "desk_reading", "liane_sums"]]:
+		assert_eq(RoomArt.placed(table[0], table[1]), Letters.reading_rect(Letters.reading(table[2])), "%s's %s" % table.slice(0, 2))
 
 
 func test_saves_from_before_stand_where_they_stood() -> void:

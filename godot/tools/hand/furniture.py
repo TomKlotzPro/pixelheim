@@ -1371,7 +1371,7 @@ def pegs(w):
     for i in range(w):
         for x in (i * 16 + 5, i * 16 + 13):
             c.dot(x, 8, C(IRON, 4)); c.dot(x, 9, C(IRON, 2)); c.dot(x, 10, C(IRON, 1))
-    return hang(c, w, places=[[i * 16 + 9, 27] for i in range(w)])
+    return hang(c, w, places=[[i * 16 + 9, 25] for i in range(w)])
 
 
 def shelf_own():

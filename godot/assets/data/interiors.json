@@ -131,7 +131,7 @@
 			"hearth:1": [["cauldron_2", 6, 2, -2, 2]],
 			"hearth:2": [["cauldron_2", 6, 2, -2, 2], ["shelf_bread", 9, 2]],
 			"study:1": [["shelf_books", 22, 2]],
-			"study:2": [["shelf_books", 22, 2], ["rug_teal", 23, 6, -8], ["chair_front", 25, 6, 0, 4], ["desk", 24, 7, 8]],
+			"study:2": [["shelf_books", 22, 2], ["rug_chequer", 23, 6, 6, 6], ["chair_front", 24, 6, 14, 4], ["desk", 24, 7, 6]],
 			"rack:1": [["pegs_3", 15, 0]],
 			"rack:2": [["armour_stand", 14, 2], ["pegs_3", 15, 0], ["armour_stand_2", 18, 2]],
 			"herbs:1": [["shelf_herbs", 20, 2]],
