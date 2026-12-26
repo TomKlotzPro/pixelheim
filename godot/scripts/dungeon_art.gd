@@ -73,7 +73,7 @@ static func paint(map: MapData, plan: Dictionary) -> Dictionary:
 			if mask == 15:
 				continue
 			_tile(from, floors[_in_block(cell)], ground, at)
-			_tile(from, tops[mask * 3 + posmod(cell.x * 7 + cell.y * 3, 3)], rock, at)
+			_tile(from, tops[mask * 3 + absi(hash(cell)) % 3], rock, at)
 			continue
 		rock.fill_rect(Rect2i(at, Vector2i(TILE, TILE)), Color.TRANSPARENT)
 		if kind == OPEN:
