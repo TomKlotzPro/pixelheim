@@ -8,23 +8,19 @@ from icons_flasks import bare, glass, tusk
 from icons_shields import XX, YY, by_hand, lit
 
 
-def band(c, ramp, cx, cy, rx, ry, rim, deep, tones=(4, 3, 2, 1, 0), lean=0, foot=0, face=None):
-    """A ring on its edge, turned a little to the right: its near rim, `rim` thick (and `foot` more at its foot), the inside of the band
-    in shade on the left, the outside of it on the right, `deep` wide. `lean`: degrees off upright. `face`: (ramp, tones) of the outside.
-    Gives the masks of the rim, the inside and the outside."""
-    yy, xx = np.mgrid[0:c.h, 0:c.w]
+def band(c, ramp, cx, cy, rx, ry, rim, deep, foot=0, lean=0):
+    """A ring on its edge, turned a little to the right: its near rim, `rim` thick (and `foot` more at its foot), the inside of the
+    band in shade on the left, the outside of it on the right, `deep` wide. `lean`: degrees off upright."""
     a = np.radians(lean)
-    u, v = (xx - cx) * np.cos(a) + (yy - cy) * np.sin(a), (yy - cy) * np.cos(a) - (xx - cx) * np.sin(a)
+    u, v = (XX - cx) * np.cos(a) + (YY - cy) * np.sin(a), (YY - cy) * np.cos(a) - (XX - cx) * np.sin(a)
     ring = lambda d, less=0, up=0: ((u - d) / (rx - less)) ** 2 + ((v + up) / (ry - less - up)) ** 2 <= 1
     near, hole = ring(0), ring(0, rim, foot / 2)
     whole = np.any([ring(d) for d in np.arange(0, deep + .1, .5)], axis=0)
-    out, inside = whole & ~near, hole & ~ring(deep, rim, foot / 2)
     light = u / rx + v / ry
-    c.fill(near & ~hole, ramp, np.select([light < -.62, light < .5, light < 1.05], tones[:3], tones[3]))
-    c.fill(inside, ramp, np.where(v > ry * .45, tones[3], tones[4]))
-    r, t = face or (ramp, tones[1:4])
-    c.fill(out, r, np.select([v < -ry * .35, v < ry * .45], t[:2], t[2]))
-    return near & ~hole, inside, out
+    c.fill(near & ~hole, ramp, np.select([light < -.62, light < .5, light < 1.05], [4, 3, 2], 1))
+    c.fill(hole & ~ring(deep, rim, foot / 2), ramp, np.where(v > ry * .45, 1, 0))
+    c.fill(whole & ~near, ramp, np.select([v < -ry * .35, v < ry * .45], [3, 2], 1))
+
 
 SMALL = {
     'bone_charm': by_hand('''
@@ -70,7 +66,7 @@ LLLl......llll
 .....443......
 .....443......
 ....443.......
-....43........''', oxblood='.dlL', ivory='.1234', wine='..wW', iron='..oiI'),
+....43........''', oxblood='.dlL', ivory='.1234', wine='..wW', silver='.oiI'),
     'gulp_tooth': by_hand('''
 .....gGGg.....
 ....G....g....
@@ -252,11 +248,11 @@ Gff444FF333fF.
 .....ggff.....''', gilt='.efgG', jet='012345'),
     'drowned_signet': by_hand('''
 ...SSSSSsst...
-...S442222t...
-...S344222t...
-...s224422t...
-..5.s22442.2..
-.54..s2242..MM
+...SSS4433t...
+...S4SS433t...
+...s44SS33t...
+..5.s44Sst.2..
+.54..s43t..MM.
 .43...tt...2Mm
 43..........2M
 43..........2m
@@ -264,7 +260,7 @@ Gff444FF333fF.
 543........22.
 .543......22..
 ..5443333222..
-....433322....''', silver='..tsS', bog='012345', moss='...mM'),
+....433322....''', silver='.tsS', bog='012345', moss='...mM'),
     'kings_signet': by_hand('''
 ....GGGGgg....
 ...GWGggggf...
@@ -444,7 +440,7 @@ def wolfstooth_collar(c):
     c.fill(near, 'oxblood', 3 - lit(XX, YY, 13.5, 10, 4))
     c.fill(near & ~move(near, 0, 1) & (XX < 18), 'oxblood', 4); c.fill(near & ~move(near, 0, -1), 'oxblood', 1)
     for x, y in ((3, 9), (8, 12), (18, 12), (23, 9)):
-        c.map(x, y, ['Ii', 'io'], key(iron='..oiI'))
+        c.map(x, y, ['Ii', 'io'], key(silver='.oiI'))
     lay(c, tusk, (14.4, 17.5), (15.6, 22), (9.6, 26.4), 3, .5, 'ivory', (4, 3, 2))
     c.map(11, 14, """
 .kkkkkk..
@@ -455,12 +451,12 @@ kWwwwwqq.
 .4Ww3w...
 ..4w3....
 ..4w.....""".split(), key(wine='.qwW', ivory='...34'))
-    c.map(11, 10, ['.IIIi.', 'Ik..ko', 'Ik..ko', 'IIiioo', '.iioo.'], key(iron='..oiI'))
+    c.map(11, 10, ['.IIIi.', 'Ik..ko', 'Ik..ko', 'IIiioo', '.iioo.'], key(silver='.oiI'))
     bare(c)
 
 
 def gulp_tooth(c):
-    """It bites: the last link of its own chain has teeth marks, and is not coming out."""
+    """It bites: its own chain is caught between its cusps, and is not coming out."""
     cord(c, 'gilt', tones=(4, 2, 2))
     c.map(5, 9, """
 ...GGGG..ggggg....
@@ -545,7 +541,6 @@ def lodestone_charm(c):
     face([(2, 15), (6, 11), (13, 8), (11, 14), (6, 17)], 4); face([(13, 8), (19, 9), (18, 14), (11, 14)], 3)
     face([(2, 15), (6, 17), (5, 26), (1, 21)], 3); face([(19, 9), (22, 14), (20, 20), (15, 20), (18, 14)], 1); face([(20, 20), (13, 25), (5, 26), (10, 22), (15, 20)], 1)
     c.line(3, 14, 6, 11, C('stone', 5)); c.line(7, 11, 12, 8, C('stone', 5)); c.line(2, 16, 2, 19, C('stone', 4)); c.line(13, 25, 20, 20, C('stone', 0)); c.line(6, 26, 12, 25, C('stone', 0))
-    c.map(8, 18, ['.33', '33.'], key(stone='...3')); c.map(3, 21, ['2.', '22', '.2'], key(stone='..2')); c.map(17, 17, ['.0', '00'], key(stone='0'))
     c.map(13, 9, """
 .....uUu.
 ....UuUu.
@@ -555,11 +550,12 @@ def lodestone_charm(c):
 .kkkuv...
 ..kkk....""".split(), key(umber='.vuU'))
 
+
 # ------------------------------------------------------------------ large: rings
 
 def band_of_grit(c):
     """One iron, one heat: a stud with four hammered faces, and a band that has never been polished."""
-    band(c, 'blackiron', 12, 17, 10.4, 9.4, 2.8, 3.6, (4, 3, 2, 1, 0), foot=1.2)
+    band(c, 'blackiron', 12, 17, 10.4, 9.4, 2.8, 3.6, foot=1.2)
     c.map(22, 13, ['33.', '332', '111'], key(blackiron='01234'))
     stud = poly(28, 28, [(7, 1), (20, 1), (21, 2), (21, 11), (20, 12), (7, 12), (6, 11), (6, 2)])
     d, e = (XX - 13.5) / 7.5, (YY - 6.5) / 5.5
@@ -596,7 +592,7 @@ def ring_of_clarity(c):
 
 def quickstep_ring(c):
     """The wings are only as big as a promise needs."""
-    band(c, 'gilt', 12.6, 18.4, 7.8, 7.8, 1.6, 2, (4, 3, 2, 1, 0), foot=.8)
+    band(c, 'gilt', 12.6, 18.4, 7.8, 7.8, 1.6, 2, foot=.8)
     wing = """
 w...........
 ww..........
@@ -617,7 +613,7 @@ bbwaaw......
 
 def duelists_ring(c):
     """Three nicks in the gold: won, lost, won again."""
-    band(c, 'gilt', 12, 17.4, 10, 9, 2.1, 3, (4, 3, 2, 1, 0), foot=1)
+    band(c, 'gilt', 12, 17.4, 10, 9, 2.1, 3, foot=1)
     rows = """
 .......GG.......
 ......GGGg......
@@ -641,46 +637,44 @@ GG333344422222ff
 
 def drowned_signet(c):
     """What the bog took: the shine. What it could not: his arms. A strand of it came along."""
-    band(c, 'bog', 12, 17.4, 10, 9, 2.4, 3, (4, 3, 2, 1, 0), foot=1.2)
+    band(c, 'bog', 12, 17.4, 10, 9, 2.4, 3, foot=1.2)
     c.map(6, 1, """
 SSSSSSSSSSsssst.
-S44444443333332t
-S4ii333333333222
-S4iiii3333332222
-S433iiii33322222
-S43333iiii33222t
-S3333333iiii222t
-.S33333333iiiit.
-.s3333322222iit.
-..s333222222it..
-...s3222222tt...
-....sg222tt.....
-.....sssst......
-.......tt.......""".split(), dict(key(silver='.tsS', bog='0g2345'), i=C('silver', 2)))
-    lay(c, lambda n: n.map(17, 8, """
-...mM....
-...gmM...
-....gmM..
-.....mM.M
-.....mMMm
-....mMmm.
-...mMg...
-M..mM....
-mMmMg....
-.mmMg....
-...gmM...
-....gmM..
-.....mM..
-....gmM..
-....mMg..
-...mMg...
-...gm....""".split(), key(moss='..gmM')), line=('bog', 0))
+SSS444444433333t
+SSSS44444433333t
+SgSSSS444443333t
+S4ggSSSS4443333t
+S444ggSSSS44333t
+S44444ggSSSS333t
+.S44444ggSSSS3t.
+.s4444444ggSSst.
+..s4444433ggst..
+...s44433333t...
+....s443333t....
+.....ss33tt.....
+.......tt.......""".split(), key(silver='.tsS', bog='0.g34'))
+    lay(c, lambda n: n.map(18, 10, """
+.mM....
+..mM...
+..gmM..
+...mM.M
+...mMMm
+..mMmm.
+.mMg...
+.mM....
+.gmM...
+..gmM..
+...mM..
+..gmM..
+.gmM...
+.mMg...
+gmM....""".split(), key(moss='..gmM')), line=('bog', 0))
     bare(c)
 
 
 def kings_signet(c):
     """A crown cut deep; the wax of the last thing it ever sealed is still in it."""
-    band(c, 'gilt', 12, 17, 10.4, 9.4, 3, 3.6, (4, 3, 2, 1, 0), foot=1.4)
+    band(c, 'gilt', 12, 17, 10.4, 9.4, 3, 3.6, foot=1.4)
     c.map(4, 1, """
 .....GGGGGGGGgg.....
 ...GGGGGGGGggggff...
@@ -723,15 +717,15 @@ def sapphire_ring(c):
     c.rect(8, 10, 19, 12, C('silver', 2)); c.rect(8, 10, 12, 11, C('silver', 3)); c.rect(9, 12, 18, 12, C('silver', 1))
     c.map(6, 1, """
 ..SSSSSSSSsss..
-.SsTTTTTTsssss.
-SsTTTTTTTTsssrr
-SsTWWTTTTSsssrr
-SsTWTTTTSSsssrr
-SsTTTTTSSSsssrr
-SsTTSSSSSSssrrq
+.SsSSSSSSsssss.
+SsSSSSSSSSsssrr
+SsSWWSSSSSsssrr
+SsSWSSSSSSsssrr
+SsSSSSSSSSsssrr
+SsSSSSSSSSssrrq
 .sssssssssrrrq.
 .rrrrrrrrrrrqq.
-..rqqqqqqqqqq..""".split(), dict(key(blue='qrsRS', plaster='.....W'), T=C('blue', 3), S=C('blue', 3), s=C('blue', 2), r=C('blue', 1), q=C('blue', 0)))
+..rqqqqqqqqqq..""".split(), key(blue='qrsS', plaster='.....W'))
     for x, y, flip in ((5, 7, 0), (19, 7, 1)):
         c.map(x, y, ['44.', '433', '.33', '.32'], key(silver='01234'), flip=flip)
     c.map(2, 13, ['.ww.', 'wwa.', 'waa.', 'ww..', 'a...', 'w...'], key(ice='....aw'))
@@ -740,7 +734,7 @@ SsTTSSSSSSssrrq
 
 def skaters_ring(c):
     """It will not stand up straight. Its stone is a pond with one long turn cut in it."""
-    band(c, 'silver', 10.6, 16.6, 8.9, 9.3, 2.1, 3, (4, 3, 2, 1, 0), lean=20, foot=1)
+    band(c, 'silver', 10.6, 16.6, 8.9, 9.3, 2.1, 3, foot=1, lean=20)
     a = np.radians(20)
     turned = lambda x, y, rx, ry: (((XX - x) * np.cos(a) + (YY - y) * np.sin(a)) / rx) ** 2 + (((YY - y) * np.cos(a) - (XX - x) * np.sin(a)) / ry) ** 2 <= 1
     cup, ice = turned(16.4, 8.6, 8.8, 5.6), turned(16.2, 7.4, 8.6, 5.4)
@@ -752,13 +746,13 @@ def skaters_ring(c):
 
 def lion_brooch(c):
     """The mouth is open. In the whole valley nobody has heard what it says, but backs straighten."""
-    for ring, (n, r0, r1, wide, off) in enumerate(((15, 6, 12.4, 2.6, 4), (13, 4, 10.4, 2.6, 14))):
+    for n, r0, r1, wide, off in ((15, 6, 12.4, 2.6, 4), (13, 4, 10.4, 2.6, 14)):
         for i in range(n):
             a = np.radians(off + i * 360 / n)
             u, v = np.cos(a), np.sin(a)
             hi = 4 if u + v < -.5 else 3 if u + v < .7 else 2
             lay(c, tusk, (13.5 + u * r0, 13.2 + v * r0), (13.5 + u * (r0 + r1) / 2 - v * 2.2, 13.2 + v * (r0 + r1) / 2 + u * 2.2), (13.5 + u * r1, 13.2 + v * r1), wide, .8, 'gilt',
-                (hi - ring * 0, hi - 1, max(1, hi - 2)), line=('gilt', 1))
+                (hi, hi - 1, max(1, hi - 2)), line=('gilt', 1))
     c.map(5, 4, ['.44.', '4114', '410.'], key(gilt='01234')); c.map(19, 4, ['.33.', '3112', '.012'], key(gilt='01234'))
     c.map(7, 5, """
 ....444433....
