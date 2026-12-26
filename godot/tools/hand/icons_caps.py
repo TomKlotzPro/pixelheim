@@ -5,7 +5,7 @@ eyes. Gloves stand on their cuffs, backs to us, the fingers up, the thumb out to
 In the maps a digit is a tone of the thing's own ramp, 0 its darkest; letters are what else it is made of, `k` the dark inside.
 """
 import numpy as np
-from kit import C, INK, Cel, ellipse, grow, move, poly
+from kit import C, INK, Cel, grow, move
 
 DARK, DIM = C('jet', 0), C('jet', 1)
 
@@ -371,14 +371,74 @@ for name, make in {
 
 
 # ------------------------------------------------------------------ large: 26 x 26
+def hollow(c, y, *ends):
+    """The empty inside of a helm: dark, and low down the back wall of it, faintly."""
+    m = spans(c, y, *ends)
+    c.fill(m, 'jet', 0)
+    low = m & (np.mgrid[0:c.h, 0:c.w][0] >= y + len(ends) - 2)
+    c.fill(low, 'jet', 1)
+
+
+def horned(c, bone):
+    """Two horns from the temples, out and up."""
+    c.map(1, 2, rows('''
+        ..a.....
+        .aa.....
+        aab.....
+        aab.....
+        aabc....
+        aabc....
+        aabbc...
+        .aabbc..
+        .aaabbcc
+        ..aabcbb
+        ...abbcb
+        ....cccc'''), bone)
+    c.map(19, 2, rows('''
+        .....b..
+        .....bc.
+        .....abd
+        .....abd
+        ....aabd
+        ....abbd
+        ...aabcd
+        ..aabbd.
+        abbbbcd.
+        bbcbbd..
+        bcbdd...
+        dddd....'''), bone)
+
+
+def horsehair(c, ramp):
+    """A crest that falls to the left, as the portrait's falls back."""
+    c.map(1, 1, rows('''
+        .......hhHHHHhhh...
+        .....hHHHHhhhhhhjj.
+        ...hHHHhhhhhhjjjjjJ
+        ..hHHhhhhhjjjjjjJJJ
+        ..hHhhhhjjjjJJJJJ..
+        .hHHhhhjjjJJ.......
+        .hHhhhjjjJ.........
+        hHHhhjjjJ..........
+        hHhhhjjJ...........
+        hHhhjjjJ...........
+        hHhhjjJ............
+        hhhjjjJ............
+        hhjhjjJ............
+        hhj.hjJ............
+        hj..hjJ............
+        hj...jJ............
+        j....J.............'''), dict(h=C(ramp, 4), H=C(ramp, 5), j=C(ramp, 3), J=C(ramp, 2)))
+
+
 def leather_cap(c):
     """The rain has been at it, and so have the smaller teeth: a bite out of the brim."""
     brim = spans(c, 17, (1, 4, 23, 26), (1, 26), (1, 26), (1, 26), (2, 25), (4, 23), (7, 20))
     ball(c, brim, 'umber', (7, 15), (17, 8), (.55, 1.05), 3)
-    edges(c, brim, 1, 1)
+    edges(c, brim)
     crown = spans(c, 5, (10, 13, 17, 20), (9, 21), (8, 22), (8, 22), (8, 22), (7, 22), (7, 23), (7, 23), (7, 23), (7, 23), (7, 23))
     ball(c, crown, 'umber', (10, 6), (13, 13), (.5, .95), 3)
-    edges(c, crown, 1, 1)
+    edges(c, crown)
     c.map(12, 6, rows('''
         .1111..
         ..2211.
@@ -421,27 +481,10 @@ def leather_cap(c):
 
 def iron_helm(c):
     """Hilda's pattern. Plain; dented once."""
-    c.map(1, 1, rows('''
-        .......hhHHHHhhh...
-        .....hHHHHhhhhhhjj.
-        ...hHHHhhhhhhjjjjjJ
-        ..hHHhhhhhjjjjjjJJJ
-        ..hHhhhhjjjjJJJJJ..
-        .hHHhhhjjjJJ.......
-        .hHhhhjjjJ.........
-        hHHhhjjjJ..........
-        hHhhhjjJ...........
-        hHhhjjjJ...........
-        hHhhjjJ............
-        hhhjjjJ............
-        hhjhjjJ............
-        hhj.hjJ............
-        hj..hjJ............
-        hj...jJ............
-        j....J.............'''), dict(h=C('rust', 4), H=C('rust', 5), j=C('rust', 3), J=C('rust', 2)))
+    horsehair(c, 'rust')
     dome = spans(c, 4, (13, 18), (11, 20), (10, 21), (9, 22), (8, 23), (8, 23), (7, 24), (7, 24), (7, 24), (7, 24), (7, 24))
     ball(c, dome, 'iron', (11, 6), (13, 13), (.45, .85, 1.2), 4)
-    edges(c, dome, 1, 1)
+    edges(c, dome)
     c.rect(15, 4, 15, 14, C('iron', 5)); c.rect(16, 4, 16, 14, C('iron', 2))
     c.map(18, 8, rows('''
         .11..
@@ -466,57 +509,19 @@ def iron_helm(c):
     c.map(9, 20, ['g'], BRASS); c.map(22, 20, ['g'], BRASS)
 
 
-def hollow(c, y, *ends):
-    """The empty inside of a helm: dark, and low down the back wall of it, faintly."""
-    m = spans(c, y, *ends)
-    c.fill(m, 'jet', 0)
-    low = m & (np.mgrid[0:c.h, 0:c.w][0] >= y + len(ends) - 2)
-    c.fill(low, 'jet', 1)
-
-
-def horned(c, bone, lower):
-    """Two horns from the temples, out and up; `lower`: the row they spring from."""
-    c.map(1, lower - 11, rows('''
-        ..a.....
-        .aa.....
-        aab.....
-        aab.....
-        aabc....
-        aabc....
-        aabbc...
-        .aabbc..
-        .aaabbcc
-        ..aabcbb
-        ...abbcb
-        ....cccc'''), bone)
-    c.map(19, lower - 11, rows('''
-        .....b..
-        .....bc.
-        .....abd
-        .....abd
-        ....aabd
-        ....abbd
-        ...aabcd
-        ..aabbd.
-        abbbbcd.
-        bbcbbd..
-        bcbdd...
-        dddd....'''), bone)
-
-
 def wyrm_visor(c):
     """A dragon's own brow: scales, horns, and the soot it came with."""
-    horned(c, dict(a=C('ivory', 4), b=C('ivory', 3), c=C('ivory', 2), d=C('ivory', 1)), 13)
+    horned(c, dict(a=C('ivory', 4), b=C('ivory', 3), c=C('ivory', 2), d=C('ivory', 1)))
     dome = spans(c, 3, (12, 15), (10, 17), (9, 18), (8, 19), (7, 20), (7, 20), (6, 21), (6, 21), (6, 21), (6, 21))
     ball(c, dome, 'pine', (10, 6), (12, 12), (.45, .85, 1.2), 4)
-    edges(c, dome, 1, 1)
+    edges(c, dome)
     for y, row in ((5, (10, 17)), (7, (8, 16)), (9, (10, 17)), (11, (8, 16, 19))):  # its scales, a lower edge here and there
         for x in row:
             c.shade(spans(c, y, (x, x + 1), (x - 1, x - 1, x + 2, x + 2)[:4 if 6 < x - 1 and x + 2 < 21 else 2]), -1)
     hollow(c, 15, (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (9, 18), (9, 18))
     side = spans(c, 16, (5, 9, 18, 22), (5, 9, 18, 22), (5, 9, 18, 22), (5, 9, 18, 22), (6, 9, 18, 21), (6, 9, 18, 21), (6, 9, 18, 21), (7, 9, 18, 20), (8, 9, 18, 19))
     ball(c, side, 'pine', (5, 14), (16, 16), (.5, .9), 4)
-    edges(c, side, 1, 1)
+    edges(c, side)
     c.map(4, 13, rows('''
         .555555544443333332.
         54444444444433333322
@@ -548,12 +553,12 @@ def greymaw_hood(c):
     """He could be asleep. Under his muzzle the hood hangs open."""
     ears = spans(c, 1, (3, 3, 24, 24), (3, 4, 23, 24), (2, 5, 22, 25), (2, 6, 21, 25), (2, 7, 20, 25), (3, 8, 19, 24), (4, 9, 18, 23))
     ball(c, ears, 'pelt', (1, 1), (26, 26), (.35, .7), 4)
-    edges(c, ears, 1, 1)
+    edges(c, ears)
     c.fill(spans(c, 4, (4, 4, 23, 23), (4, 5, 22, 23), (5, 6, 21, 22)), 'chest', 1)
     fur = spans(c, 4, (11, 16), (9, 18), (7, 20), (6, 21), (5, 22), (5, 22), (4, 23), (4, 23), (3, 24), (4, 24), (3, 24), (3, 24), (2, 25), (3, 25), (2, 25), (1, 26), (2, 25), (2, 25),
                 (1, 26), (1, 5, 7, 9, 18, 20, 22, 26), (2, 4, 7, 8, 19, 20, 23, 25), (3, 3, 24, 24))
     ball(c, fur, 'pelt', (8, 8), (17, 20), (.45, .9), 4)
-    edges(c, fur, 1, 1)
+    edges(c, fur)
     hood = spans(c, 13, (11, 16), (10, 17), (9, 18), *[(9, 18)] * 9)
     c.fill(hood, 'jet', 0)
     c.fill(hood & ~move(hood, -2, 0), 'boot', 1)
@@ -579,7 +584,7 @@ def oilskin_hood(c):
     """Salt in its folds, rain on its shoulder, and one crab that has not run off."""
     m = spans(c, 1, (2, 3), (1, 5), (2, 7, 12, 17), (3, 19), (5, 20), (7, 21), (8, 22), (7, 22), (7, 23), (6, 23), (6, 23), (6, 23), (5, 23), (5, 23), (5, 23), (5, 23), (5, 23), (4, 23), (4, 24), (3, 24), (3, 25), (2, 25), (1, 26), (1, 26), (3, 24))
     ball(c, m, 'woad', (9, 5), (16, 20), (.4, .85), 3)
-    edges(c, m, 1, 1)
+    edges(c, m)
     hole = spans(c, 9, (15, 15), (14, 16), (13, 17), (12, 18), (12, 19), (11, 19), (11, 19), (11, 19), (11, 19), (11, 19), (12, 19), (12, 18), (13, 17), (14, 16))
     roll = grow(grow(hole)) & ~hole
     ball(c, roll, 'woad', (9, 9), (14, 14), (.5, 1), 3)
@@ -611,16 +616,16 @@ def oilskin_hood(c):
 
 def blackiron_helm(c):
     """Hammered, not cast; the fire is still in the tips."""
-    horned(c, {'a': C('rust', 3), 'b': C('rust', 2), 'c': C('rust', 1), 'd': C('rust', 1)}, 13)
+    horned(c, {'a': C('rust', 3), 'b': C('rust', 2), 'c': C('rust', 1), 'd': C('rust', 1)})
     tip = np.mgrid[0:28, 0:28][0]
     for low, ramp, tone in ((7, 'flame', 0), (5, 'flame', 1), (3, 'flame', 3)):
         c.fill(c.a & (tip <= low), ramp, tone)
     dome = spans(c, 3, (12, 15), (10, 17), (9, 18), (8, 19), (7, 20), (7, 20), (6, 21), (6, 21), (6, 21), (6, 21), (6, 21))
     ball(c, dome, 'blackiron', (10, 6), (12, 12), (.45, .95), 3)
-    edges(c, dome, 1, 1)
+    edges(c, dome)
     face = spans(c, 16, (5, 22), (5, 22), (5, 22), (5, 22), (5, 22), (6, 21), (6, 21), (7, 20), (8, 19), (10, 17), (12, 15))
     ball(c, face, 'blackiron', (8, 14), (14, 14), (.5, 1), 3)
-    edges(c, face, 1, 1)
+    edges(c, face)
     for x, y in ((9, 7), (17, 8), (8, 22), (18, 22)):  # where the hammer fell
         c.map(x, y, rows('''
             .11
@@ -639,30 +644,13 @@ def blackiron_helm(c):
 
 def warden_helm(c):
     """Greyhold's old pattern, the sea's green in its hair."""
-    c.map(1, 1, rows('''
-        .......hhHHHHhhh...
-        .....hHHHHhhhhhhjj.
-        ...hHHHhhhhhhjjjjjJ
-        ..hHHhhhhhjjjjjjJJJ
-        ..hHhhhhjjjjJJJJJ..
-        .hHHhhhjjjJJ.......
-        .hHhhhjjjJ.........
-        hHHhhjjjJ..........
-        hHhhhjjJ...........
-        hHhhjjjJ...........
-        hHhhjjJ............
-        hhhjjjJ............
-        hhjhjjJ............
-        hhj.hjJ............
-        hj..hjJ............
-        hj...jJ............
-        j....J.............'''), dict(h=C('tide', 4), H=C('tide', 5), j=C('tide', 3), J=C('tide', 2)))
+    horsehair(c, 'tide')
     dome = spans(c, 4, (13, 18), (11, 20), (10, 21), (9, 22), (8, 23), (8, 23), (7, 24), (7, 24), (7, 24), (7, 24), (7, 24))
     ball(c, dome, 'slate', (11, 6), (13, 13), (.45, .85, 1.2), 4)
-    edges(c, dome, 1, 1)
+    edges(c, dome)
     face = spans(c, 17, (7, 24), (7, 24), (7, 24), (7, 24), (7, 24), (8, 23), (8, 23), (9, 22), (10, 21), (12, 19))
     ball(c, face, 'slate', (10, 16), (14, 14), (.45, .9), 4)
-    edges(c, face, 1, 1)
+    edges(c, face)
     slot = spans(c, 18, (9, 22), (9, 22), (10, 21), (14, 17), (14, 17), (14, 17), (14, 17), (14, 17), (14, 17))
     c.c[grow(slot) & ~slot & face & (np.mgrid[0:28, 0:28][0] > 19)] = C('slate', 1)
     c.fill(slot, 'jet', 0)
@@ -684,7 +672,7 @@ def brakemans_cap(c):
     """A railwayman's cap; the brake is on."""
     crown = spans(c, 3, (10, 17), (7, 20), (4, 23), (2, 25), (1, 26), (1, 26), (1, 26), (2, 25), (3, 24), (4, 23), (5, 22))
     ball(c, crown, 'ember', (8, 3), (19, 13), (.4, .8), 4)
-    edges(c, crown, 1, 1)
+    edges(c, crown)
     for x0, y0, x1, y1, t in ((5, 13, 3, 9, 2), (8, 13, 7, 10, 2), (20, 13, 22, 9, 1), (10, 4, 6, 6, 5)):
         c.line(x0, y0, x1, y1, C('ember', t))
     c.map(5, 14, rows('''
@@ -694,7 +682,7 @@ def brakemans_cap(c):
         bbbbbbbbbbbbbbbbbb'''), K('ember', b=C('blackiron', 1), B=C('blackiron', 2), **BRASS))
     visor = spans(c, 18, (4, 23), (3, 24), (2, 25), (2, 25), (3, 24), (6, 21))
     ball(c, visor, 'blackiron', (6, 17), (16, 7), (.5, .95), 3)
-    edges(c, visor, 1, 1)
+    edges(c, visor)
     c.line(5, 19, 13, 19, C('blackiron', 4))
     c.map(9, 5, rows('''
         ..yyGGG...
@@ -713,7 +701,7 @@ def frost_hood(c):
     m = spans(c, 1, (10, 15), (8, 18), (6, 20), (4, 21), (3, 22), (2, 6, 9, 22), (2, 5, 9, 23), (2, 4, 8, 23), (8, 23), (7, 24), (7, 24), (7, 24), (6, 24), (6, 25), (6, 25), (6, 25), (6, 25), (6, 25), (5, 25), (5, 25), (5, 25), (4, 26), (4, 26),
               (4, 5, 7, 11, 19, 23, 25, 26), (8, 9, 20, 21))
     ball(c, m, 'frostfur', (9, 5), (17, 20), (.55, 1), 5)
-    edges(c, m, 1, 1)
+    edges(c, m)
     hole = spans(c, 11, (14, 17), (13, 18), (12, 19), (11, 19), (11, 20), (10, 20), (10, 20), (10, 20), (10, 20), (10, 20), (11, 20), (11, 20), (11, 19), (12, 19))
     trim = grow(hole) & ~hole
     c.fill(trim & c.a, 'frostfur', 5)
@@ -740,10 +728,10 @@ def rolfs_nightcap(c):
     """Knitted; darned where the first blow fell."""
     tail = spans(c, 3, (7, 14), (5, 13), (4, 12), (3, 11), (2, 10), (2, 9), (1, 8), (1, 8), (1, 7), (1, 7), (1, 7), (1, 6), (2, 6), (2, 6), (3, 6))
     ball(c, tail, 'shroud', (3, 3), (12, 16), (.5, .95), 4)
-    edges(c, tail, 1, 1)
+    edges(c, tail)
     cap = spans(c, 2, (13, 18), (11, 20), (10, 22), (9, 23), (9, 24), (8, 24), (8, 25), (8, 25), (8, 25), (8, 25), (8, 25), (8, 25), (8, 25), (8, 25))
     ball(c, cap, 'shroud', (12, 4), (14, 14), (.5, .95), 4)
-    edges(c, cap, 1, 1)
+    edges(c, cap)
     c.c[cap & move(~cap, 1, 0) & (np.mgrid[0:28, 0:28][0] > 5)] = C('shroud', 1)
     for y in (4, 12):
         for x in range(9, 25):
