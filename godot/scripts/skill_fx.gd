@@ -55,7 +55,7 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> bool:
 		if look["fly"] != "":
 			shown = fly(look["fly"], hero.global_position, foe, foe.global_position, FLIGHT, look["hit"]) or shown
 		else:
-			shown = play(look["hit"], foe) != null or shown
+			shown = play(look["hit"], foe, Vector2.ZERO, 1.0, foe.global_position - hero.global_position) != null or shown
 	return shown
 
 
@@ -73,20 +73,20 @@ func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds:
 	return fly(strip, from, target, end, seconds)
 
 
-## A landed blow's small impact on whoever took it (EnemyWounds.take_hit,
-## Player.take_hit), a little faint under its flash.
-func impact(who: Node2D, alpha := IMPACT_ALPHA) -> void:
+## A landed blow's small impact on whoever took it, `from` where it came
+## (EnemyWounds.take_hit, Player.take_hit), a little faint under its flash.
+func impact(who: Node2D, from: Vector2, alpha := IMPACT_ALPHA) -> void:
 	if impacts_held:
 		return
 	var strip := String(ItemIcons.skill_fx().get("impact", ""))
 	_note(strip)
-	play(strip, who, Vector2.ZERO, alpha)
+	play(strip, who, Vector2.ZERO, alpha, who.global_position - from)
 
 
 ## A strip played once on the fighter `on`, following it as it's knocked
-## about (or where `at` stands, with none); back in the pool when it ends.
-## Null when it can't be drawn.
-func play(strip: String, on: Node2D, at := Vector2.ZERO, alpha := 1.0) -> AnimatedSprite2D:
+## about (or where `at` stands, with none), turned the `way` its blow goes;
+## back in the pool when it ends. Null when it can't be drawn.
+func play(strip: String, on: Node2D, at := Vector2.ZERO, alpha := 1.0, way := Vector2.RIGHT) -> AnimatedSprite2D:
 	var frames := _frames(strip, false)
 	if frames == null:
 		return null
@@ -97,8 +97,19 @@ func play(strip: String, on: Node2D, at := Vector2.ZERO, alpha := 1.0) -> Animat
 		at = on.global_position
 	sprite.position = (at + _on(on, strip)).round()
 	sprite.modulate.a = alpha
+	_turn(sprite, String(ItemIcons.spell(strip).get("way", "")), way)
 	sprite.play()
 	return sprite
+
+
+## Strips are drawn for a blow that goes right: one that strikes from a side
+## ("side") is mirrored for a blow that goes left, and what flies from the
+## point struck ("turn") takes a quarter turn for one that goes up or down.
+static func _turn(sprite: AnimatedSprite2D, by: String, way: Vector2) -> void:
+	if by == "turn" and absf(way.y) > absf(way.x):
+		sprite.rotation = signf(way.y) * PI / 2.0
+	elif by != "" and way.x < 0.0:
+		sprite.scale.x = -1.0
 
 
 ## The strips playing on a fighter keep to it, on whole pixels.
@@ -140,7 +151,7 @@ func _flight(sprite: AnimatedSprite2D, from: Vector2, target: Node2D, end: Vecto
 	tween.tween_callback(func() -> void:
 		sprite.hide()
 		if hit != "":
-			play(hit, instance_from_id(aimed) as Node2D, end))
+			play(hit, instance_from_id(aimed) as Node2D, end, 1.0, goal.call() - from))
 	sprite.set_meta("tween", tween)
 
 
@@ -201,6 +212,7 @@ func _take(strip: String, frames: SpriteFrames) -> AnimatedSprite2D:
 	sprite.material = Lights.glow() if ItemIcons.spell(strip)["glow"] else Lights.unshaded()
 	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.rotation = 0.0
+	sprite.scale = Vector2.ONE
 	sprite.modulate = Color.WHITE
 	sprite.show()
 	drawn += 1

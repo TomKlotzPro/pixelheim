@@ -579,7 +579,7 @@ SPELLS = {
     'poison_skull': strip(36, 48, 10, poison_skull, fps=15, at=[18, 45]),
     'poison_gas': strip(48, 36, 10, poison_gas, 8, C('gel', 0), fps=15, at=[24, 21], ground=12),
     'smoke_vanish': strip(48, 48, 9, smoke_vanish, 8, C('shroud', 1), fps=18, at=[24, 28]),
-    'vampiric_bite': strip(40, 38, 10, vampiric_bite, fps=16, at=[22, 25]),
+    'vampiric_bite': strip(40, 38, 10, vampiric_bite, fps=16, at=[22, 25], way='side'),
     'bite': strip(42, 40, 8, bite, fps=16, at=[21, 20]),
     'fear': strip(48, 48, 9, fear, 3, fps=16, at=[24, 28]),
     'debuff': strip(40, 40, 9, debuff, 3, C('wine', 0), fps=16, at=[20, 25]),

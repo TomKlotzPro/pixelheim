@@ -233,9 +233,9 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 	var opened := struck_by.has("opening") and body.wounds.open_from(hero.global_position)
 	if opened:
 		weight *= float(struck_by["opening"])
-		world.fx.skills.play("backstab", body)
+		world.fx.skills.play("backstab", body, Vector2.ZERO, 1.0, body.global_position - hero.global_position)
 	if struck_by.has("lands"):
-		world.fx.skills.play(String(struck_by["lands"]), body)
+		world.fx.skills.play(String(struck_by["lands"]), body, Vector2.ZERO, 1.0, body.global_position - hero.global_position)
 	# Once a swing, however many it lands on.
 	if first:
 		GameState.upkeep.gain_energy(craft.earned(struck_by))

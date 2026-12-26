@@ -431,15 +431,15 @@ def divine_sword(cel, i):
 
 
 SPELLS = {
-    'impact': {'frames': reel(3, 24, 24, impact), 'fps': 16, 'glow': False, 'at': [8, 14]},
-    'slash': {'frames': reel(8, 32, 32, slash), 'fps': 18, 'glow': False, 'at': [17, 17]},
-    'cleave': {'frames': reel(8, 48, 32, cleave), 'fps': 18, 'glow': False, 'at': [24, 19]},
-    'crude_slash': {'frames': reel(8, 40, 48, crude_slash), 'fps': 17, 'glow': False, 'at': [21, 33]},
-    'quad_slash': {'frames': reel(11, 32, 32, quad_slash), 'fps': 20, 'glow': False},
-    'punch': {'frames': reel(6, 32, 32, punch), 'fps': 18, 'glow': False, 'at': [15, 16]},
-    'backstab': {'frames': reel(7, 32, 32, backstab), 'fps': 18, 'glow': False},
-    'poison_slash': {'frames': reel(10, 32, 32, poison_slash), 'fps': 18, 'glow': False},
-    'claw': {'frames': reel(7, 32, 32, claw), 'fps': 18, 'glow': False},
-    'dark_claws': {'frames': reel(9, 32, 32, dark_claws), 'fps': 14, 'glow': False},
-    'divine_sword': {'frames': reel(12, 48, 48, divine_sword), 'fps': 16, 'glow': False, 'at': [24, 32]},
+    'impact': {'frames': reel(3, 24, 24, impact), 'fps': 16, 'glow': False, 'at': [8, 14], 'way': 'turn'},
+    'slash': {'frames': reel(8, 32, 32, slash), 'fps': 18, 'glow': False, 'at': [17, 17], 'way': 'side'},
+    'cleave': {'frames': reel(8, 48, 32, cleave), 'fps': 18, 'glow': False, 'at': [24, 19], 'way': 'side'},
+    'crude_slash': {'frames': reel(8, 40, 48, crude_slash), 'fps': 17, 'glow': False, 'at': [21, 33], 'way': 'side', 'ground': 13},
+    'quad_slash': {'frames': reel(11, 32, 32, quad_slash), 'fps': 20, 'glow': False, 'way': 'side'},
+    'punch': {'frames': reel(6, 32, 32, punch), 'fps': 18, 'glow': False, 'at': [15, 16], 'way': 'turn'},
+    'backstab': {'frames': reel(7, 32, 32, backstab), 'fps': 18, 'glow': False, 'way': 'side'},
+    'poison_slash': {'frames': reel(10, 32, 32, poison_slash), 'fps': 18, 'glow': False, 'way': 'side'},
+    'claw': {'frames': reel(7, 32, 32, claw), 'fps': 18, 'glow': False, 'way': 'side'},
+    'dark_claws': {'frames': reel(9, 32, 32, dark_claws), 'fps': 14, 'glow': False, 'way': 'side'},
+    'divine_sword': {'frames': reel(12, 48, 48, divine_sword), 'fps': 16, 'glow': False, 'at': [24, 32], 'ground': 14},
 }

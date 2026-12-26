@@ -11,6 +11,8 @@ A family is a script beside this one, spells_<family>.py, with SPELLS: a name, a
   What flies is drawn pointing up: the game turns it by quarter turns.
 - ground: for what stands on the ground (a spike, a fire): how many px under `at` it touches it; the game sets that line at the
   fighter's feet, a great foe's too.
+- way: for what is drawn striking to the right. 'side': the game mirrors it for a blow that goes left; 'turn': it turns it by
+  quarters too, for one that goes up or down.
 - glow: the frames are added onto the world as light (a dark pixel adds nothing: no outline); else they are laid as they are.
 
     python spells.py proof OUT.png spells_fire [name...]    # every frame x4 on grass, on night and on snow
@@ -96,7 +98,7 @@ def pack():
         if x and x + wide > 1024:
             x, y, row = 0, y + row, 0
         placed += [(cel, x + i * first.w, y) for i, cel in enumerate(spell['frames'])]
-        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **({'ground': spell['ground']} if 'ground' in spell else {})}
+        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way') if k in spell}}
         x, row = x + wide, max(row, first.h)
     whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
     for cel, px, py in placed:

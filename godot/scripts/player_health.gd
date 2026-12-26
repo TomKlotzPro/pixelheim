@@ -90,7 +90,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool) -> v
 	hp = GameState.hero.hp
 	Juice.flash(hero.sprite)
 	world.hud.hurt_edge.struck(float(was - hp) / float(GameState.hero.stats["maxHp"]))
-	world.fx.skills.impact(hero, SkillFx.HERO_IMPACT_ALPHA)
+	world.fx.skills.impact(hero, from, SkillFx.HERO_IMPACT_ALPHA)
 	world.fx.float_number(damage, hero.global_position + Player.OVER, Color(1, 0.35, 0.35), false, hero)
 	world.camera_rig.hit_stop(Juice.STOP)
 	# Only a heavy blow shakes the view, along the way it came: shaken by

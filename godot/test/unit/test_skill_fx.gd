@@ -109,6 +109,26 @@ func test_a_bolt_lands_in_the_blows_time() -> void:
 	assert_false(sprite.visible, "landed, back in the pool")
 
 
+## A cut goes the way its blow goes: mirrored to the left, and what flies from
+## the point struck turned a quarter for a blow that goes up or down.
+func test_a_strip_goes_the_way_the_blow_goes() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	for one: Array in [
+		["slash", Vector2(20, 3), 1.0, 0.0],
+		["slash", Vector2(-20, 3), -1.0, 0.0],
+		["slash", Vector2(2, 20), 1.0, 0.0],
+		["impact", Vector2(-20, 3), -1.0, 0.0],
+		["impact", Vector2(-2, 20), 1.0, PI / 2.0],
+		["impact", Vector2(2, -20), 1.0, -PI / 2.0],
+		["thunder", Vector2(-20, 3), 1.0, 0.0],
+	]:
+		var sprite := fx.play(one[0], foe, Vector2.ZERO, 1.0, one[1])
+		assert_eq(sprite.scale.x, one[2], "%s for a blow that goes %s" % [one[0], one[1]])
+		assert_almost_eq(sprite.rotation, one[3], 0.0001, "%s for a blow that goes %s" % [one[0], one[1]])
+		sprite.hide()
+
+
 ## Under a skill's own strips the ground is still lit where it lands
 ## (PIX-221): only the soft burst gives way to them.
 func test_the_ground_is_lit_under_the_strips() -> void:
@@ -128,7 +148,7 @@ func test_the_ground_is_lit_under_the_strips() -> void:
 func test_held_impacts_and_reduced_motion() -> void:
 	var fx: SkillFx = add_child_autofree(SkillFx.new())
 	fx.impacts_held = true
-	fx.impact(add_child_autofree(Node2D.new()))
+	fx.impact(add_child_autofree(Node2D.new()), Vector2.ZERO)
 	assert_eq(fx.asked, [] as Array[String], "held under a skill's blows")
 	fx.impacts_held = false
 	var was: bool = GameState.settings.reduce_motion

@@ -77,7 +77,7 @@ func _show_blow(from: Vector2, crit: bool, blocked: bool, heavy: bool) -> void:
 	var fell := foe.dying and not foe.stood_down
 	# A clean white flash, longer on the killing blow.
 	Juice.flash(foe.sprite, Juice.KILL_FLASH_SECONDS if fell else Juice.FLASH_SECONDS)
-	foe.world.fx.skills.impact(foe)
+	foe.world.fx.skills.impact(foe, from)
 	# Its own voice with it: a cry, or its death call over the thud.
 	if fell:
 		Sound.play(Sound.of_family("kill", String(foe.fighter["id"])))
@@ -157,7 +157,7 @@ func take_help(damage: int, from: Vector2, heavy: bool) -> void:
 	if heavy:
 		_push(from, Juice.shove(true, false))
 		Juice.flash(foe.sprite, Juice.KILL_FLASH_SECONDS)
-		foe.world.fx.skills.impact(foe)
+		foe.world.fx.skills.impact(foe, from)
 		foe.world.camera_rig.shake(2.5, 0.1, foe.global_position - from)
 	chip(_turned(damage, from), Companion.BLOW, "cheese_thud")
 	if foe.dying and not foe.stood_down and foe.boss_like:
