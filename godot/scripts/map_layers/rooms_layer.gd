@@ -74,9 +74,10 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 			if way == "flat" and frost != null:
 				still.material = frost if piece["name"] != "stairwell" else _iced(frost)
 			_hang(set_down, piece)
+	var sheets := {}
 	for piece: Dictionary in view.room["pieces"]:
 		if piece["way"] == "stands":
-			_shade(root, piece)
+			_shade(root, piece, sheets)
 	return root
 
 
@@ -127,11 +128,16 @@ static func _draw(root: Node2D, piece: Dictionary, lit := false) -> Node2D:
 	return moving
 
 
-## The shade `piece` throws on the floor.
-static func _shade(root: Node2D, piece: Dictionary) -> void:
+## The shade `piece` throws on the floor, drawn from its picture the first time
+## it stands anywhere; `sheets` keeps the families' own, each read back from the
+## card once a room.
+static func _shade(root: Node2D, piece: Dictionary, sheets: Dictionary) -> void:
 	var key := "%s/%s" % [piece["family"], piece["name"]]
 	if not _shades.has(key):
-		var picture := WorldArt.texture(piece["family"], piece["name"]).get_image()
+		var whole := WorldArt.texture(piece["family"], piece["name"])
+		if not sheets.has(piece["family"]):
+			sheets[piece["family"]] = whole.atlas.get_image()
+		var picture: Image = (sheets[piece["family"]] as Image).get_region(Rect2i(whole.region))
 		var wide := picture.get_width()
 		var foot := picture.get_used_rect().end.y - 1
 		var image := Image.create(wide + ceili(SHADE_HIGH * SHADE_LEAN), ceili(SHADE_HIGH * SHADE_FLAT) + 1, false, Image.FORMAT_RGBA8)
@@ -173,7 +179,7 @@ static func furnish(view: MapView) -> void:
 ## What shines of `piece`: a hearth's fire and a pot's by day too, candles and
 ## a window's glass by night, each with its light on the room; the day through
 ## a window until then. In a room nobody tends (MapView.untended) every fire
-## is out, its mouth and its wicks cold.
+## is out, its mouth and its wicks cold; so is Morvax's forge, his iron run out.
 static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D) -> void:
 	var said := WorldArt.about(piece["family"], piece["name"])
 	var window := said.has("panes")
@@ -181,7 +187,7 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 		return
 	var at: Vector2 = still.position if still != null else Vector2.ZERO
 	var corner := at - WorldArt.foot(piece["family"], piece["name"])
-	var out := view.untended() and not window
+	var out: bool = not window and (view.untended() or (view.data.id == "morvax_forge" and piece["name"] in HEARTHS))
 	var always: bool = piece["name"] in HEARTHS or POTS.has(piece["name"])
 	var lit := _draw(root, piece, true)
 	lit.position = at

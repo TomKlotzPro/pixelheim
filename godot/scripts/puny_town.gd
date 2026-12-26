@@ -12,9 +12,6 @@ const SHEET := "res://assets/puny/medieval/punyworld-atlas.png"
 const COLUMNS := 220
 const ROWS := 132
 
-## A window in its wall, whose glass a room's windows take (LampArt).
-const WINDOW := 3659
-
 static var _tileset: TileSet
 static var _source: TileSetAtlasSource
 

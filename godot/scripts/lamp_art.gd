@@ -4,11 +4,9 @@ class_name LampArt
 ## with a small dragon that holds the lantern, its glass cold by day, lit at
 ## night in the beats of its flame (the only part the dark doesn't touch),
 ## with a lantern either side at the square's corners (`look`, PIX-524). A
-## room's windows by day are its glass full of the sky (`day_panes`); a
-## house's own glass is lit in its picture (HouseArt).
-## The hero's own Tin Lantern hangs at their belt (HeroArt.lantern).
-## A room's pieces are rows of characters, one a pixel, keyed in PALETTE: art
-## made in code, not cut from a sheet.
+## house's own glass is lit in its picture (HouseArt), a room's in its
+## window's. The hero's own Tin Lantern hangs at their belt (HeroArt.lantern);
+## in the pack it is rows of characters, one a pixel, keyed in PALETTE.
 
 ## Shade's palette, by the character the rows draw it with.
 const PALETTE := {
@@ -17,20 +15,10 @@ const PALETTE := {
 	"g": "4d587a", "G": "5e769e", "n": "c5ab63", "u": "4f6d96", "s": "201d2f", "t": "1f3d46",
 	"p": "c5ab63", "P": "96793f", "q": "6e5139",
 	"y": "ffffff", "Y": "fbf014", "a": "f8ac34", "r": "d5773b",
-	# A ledger's page, its ruled lines and its red ribbon (PIX-338).
-	"B": "e8e2cc", "D": "b3aa8f", "R": "c0463b",
-	# Shade's red bedding and its fold, for the canopy over the house's bed (PIX-628).
-	"f": "8d2c39", "F": "602929",
 }
 ## Each look (`look`): its picture in `things`.
 const LOOKS := {"post": "lamp_post", "post_left": "lamp_post_left", "double": "lamp_double"}
 const LIT_FPS := 5.0
-## A lit window's glass (the title's too): lamplight above, warmer below,
-## the glazing bars' shadows amber.
-## A room's window by day: the sky through it, pale, a little deeper below.
-const SKY_TOP := Color("e3f1f6")
-const SKY_LOW := Color("b9d6e4")
-const SKY_BARS := Color("8fb3c8")
 
 
 ## `rows` drawn in PALETTE (a "." is clear), as an image.
@@ -45,7 +33,6 @@ static func picture(rows: Array) -> Image:
 	return image
 
 
-static var _day_panes: ImageTexture
 static var _icon: ImageTexture
 
 
@@ -94,26 +81,3 @@ static func icon() -> ImageTexture:
 	if _icon == null:
 		_icon = ImageTexture.create_from_image(picture(ICON))
 	return _icon
-
-
-## A room's window by day, the sky through its glass.
-static func day_panes() -> ImageTexture:
-	if _day_panes == null:
-		_day_panes = _glazed(SKY_TOP, SKY_LOW, SKY_BARS)
-	return _day_panes
-
-
-## The window tile (the paid pack's) with only its glass left, `top` above
-## the middle bar, `low` below it and `bars` for the glazing's shadows.
-static func _glazed(top: Color, low: Color, bars: Color) -> ImageTexture:
-	var tile := PunyProps.texture(PunyTown.WINDOW).get_image()
-	tile.convert(Image.FORMAT_RGBA8)
-	var image := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-	for y in range(1, 11):
-		for x in range(1, 15):
-			match tile.get_pixel(x, y).to_html(false):
-				"2e2036":
-					image.set_pixel(x, y, top if y < 6 else low)
-				"4a3132":
-					image.set_pixel(x, y, bars)
-	return ImageTexture.create_from_image(image)

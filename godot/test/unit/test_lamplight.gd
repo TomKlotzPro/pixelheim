@@ -297,6 +297,15 @@ func test_the_halls_fires_are_out_on_the_night_of_ash() -> void:
 	assert_gt(_burning(_view(MapData.load_tiered("town_inn", [], 1))), 0, "Sela's hearth burns that night")
 
 
+## Morvax's forge is as his story has it: the iron ran out and no fire burns
+## in it; he works by his candles.
+func test_morvaxs_forge_is_cold() -> void:
+	var view := _view(MapData.load_tiered("morvax_forge", [], 1))
+	var cold := _glows(view).filter(func(glow: Node2D) -> bool: return glow.self_modulate == RoomsLayer.COLD)
+	assert_eq(cold.size(), 1, "its forge")
+	assert_gt(view.flames.size(), 1, "and candles")
+
+
 ## The fires that burn in a room: hearths and pots playing, candles.
 func _burning(view: MapView) -> int:
 	return view.actors.find_children("*", "AnimatedSprite2D", true, false).filter(func(fire: AnimatedSprite2D) -> bool: return fire.is_playing()).size() + view.flames.size()

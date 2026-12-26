@@ -70,8 +70,8 @@
 		"shell": "morvax",
 		"pieces": [
 			["tool_wall", 4, 0, 2], ["bed_straw", 2, 2], ["candelabra", 3, 2], ["forge_hearth", 6, 2], ["anvil_in", 7, 4], ["grindstone", 4, 6],
-			["dragon_chain", 12, 4], ["candelabra", 15, 4], ["barrel", 14, 7], ["crate", 15, 7], ["stool", 11, 5, 8], ["counter_smith", 11, 6], ["sacks_in", 2, 8],
-			["bucket", 5, 4, 8]
+			["dragon_chain", 12, 4], ["candelabra", 9, 3], ["candelabra", 15, 4], ["barrel", 14, 7], ["crate", 15, 7], ["stool", 11, 5, 8], ["counter_smith", 11, 6],
+			["sacks_in", 2, 8], ["bucket", 5, 4, 8]
 		]
 	},
 	"town_house": {
