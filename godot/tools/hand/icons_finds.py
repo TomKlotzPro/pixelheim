@@ -4,7 +4,6 @@ What each is made of is said by its light: sharp on a cut stone, soft on a pearl
 """
 from things_shapes import *
 from icons_shields import by_hand, inside
-from icons_flasks import tusk
 
 YY, XX = np.mgrid[0:28, 0:28]
 
@@ -321,15 +320,15 @@ ww.ww.ww.ww.k.''', gilt='..hgG', straw='.lr.L', gold='....R', woad='.B', ivory='
 ..RRLRRrrlrr..
 ...RRLRrlrr...
 ....RRLlrr....
-....kkkkkk....
-...kc4554ck...
-..kc4cccc4ck..
-.kec555543ckk.
-.kcc454432cck.
-.kccc54432cek.
-.kkcc54332ckk.
-..kccc432cck..
-...kkcccckk...
+....kk54kk....
+..kkc4cc3ckk..
+.kcc4cccc3cck.
+.kc55555543ce.
+.kckkkkkkkkck.
+.kec555432cck.
+.kkc333322cck.
+..kc554432ck..
+..kkc5432ckk..
 ....kkekkk....''', ash='..rR', cinder='....lL', char='.kc', silver='.2345', ember='....e'),
 }
 
@@ -453,14 +452,13 @@ wwkwwsssssww
 
 def old_steel(c):
     """Rust on all of it, but for one place where somebody with a file has been to see."""
-    rag = poly(28, 28, [(1, 13), (4, 11), (9, 13), (16, 20), (17, 24), (14, 26), (11, 24), (8, 26), (5, 25), (3, 26), (1, 22)])
-    fold = np.mod(XX - YY * .3 + 1, 7)
-    c.fill(rag, 'rust', np.select([fold < 1.2, fold < 4.6], [3, 2], 1))
-    c.fill(rag & ~move(rag, 1, 1), 'rust', 4); c.fill(rag & (XX + YY > 37), 'rust', 1)
-    for y, x0, link in ((20, 3, 'rust'), (23, 1, 'iron')):  # it falls in folds; at the hem one sees what it is made of, and that it is steel
-        for x in range(x0, 15, 4):
-            c.map(x, y, ['.oo.', 'o..r', 'o..r', '.rr.'], key(**{link: '..r.o'}))
-            c.rect(x + 1, y + 1, x + 2, y + 2, INK)
+    rag = spans(28, 11, [(3, 6), (2, 8), (1, 10), (1, 11), (1, 12), (1, 13), (1, 14), (1, 15), (1, 16), (2, 17), (2, 17), (2, 17), (3, 17), (3, 16)])
+    rag |= (YY == 25) & (XX > 3) & (XX < 15) & (XX % 4 < 3)
+    light, fold = XX * .8 + YY, XX + (YY - 14) * .45
+    tone = np.select([light < 23, light < 32], [3, 2], 1) - ((fold > 8) & (fold < 9.6)) + ((fold >= 9.6) & (fold < 11.4))
+    dash = (YY % 2 == 0) & ((XX + YY // 2 % 2 * 2) % 4 < 2) & (light > 17)  # mail, told by its rows as the coats' is
+    c.fill(rag, 'rust', np.maximum(tone - dash, 0))
+    c.fill(rag & ~move(rag, 1, 1) & (light < 26), 'rust', 4)
     for blade, mid, spots in (([(12, 5), (13, 3), (14, 4), (15, 1), (18, 2), (26, 10), (24, 12), (25, 14), (22, 14)], 11, ([(12, 5), (16, 3), (19, 8), (16, 9)], [(22, 9), (26, 10), (24, 12), (25, 14), (22, 14)])), ([(1, 1), (5, 2), (19, 16), (17, 17), (18, 19), (16, 18), (15, 20), (2, 6)], 0, ([(5, 3), (8, 5), (8, 8), (4, 8)], [(11, 14), (15, 13), (19, 16), (17, 17), (18, 19), (15, 20)]))):
         m, v = poly(28, 28, blade), XX - YY - mid
         c.fill(grow(m) & ~m & c.a, 'ink', 0)
@@ -761,14 +759,14 @@ def medal_reach_lit(c):
     """Five roads, five lamps, and the mountain they are all seen from."""
     ribbon(c, ('regal', 3), ('regal', 2), ('votive', 2), ('lilac', 2))
     f = coin(c, 13.5, 17, 9.6, 'gilt', ('regal', 1))
-    peak = poly(28, 28, [(13, 9), (14, 9), (22, 21), (5, 21)]) & f
-    c.fill(peak, 'slate', np.where(XX < 14 + (YY - 9) // 5, 3, 1))
-    c.map(10, 9, ['...ww...', '..wwww..', '..wwwv..', '.wwwwvv.', 'www.wv.v', 'w....v..'], key(snow='..v.w'))
+    peak = poly(28, 28, [(12, 11), (13, 11), (20, 20), (6, 20)]) & f
+    c.fill(peak, 'slate', np.where(XX < 13 + (YY - 11) // 4, 3, 1))
+    c.map(10, 11, ['..ww..', '.wwwv.', '.wwwvv', 'ww.wv.', 'w...v.'], key(snow='..v.w'))
     c.fill(f & (YY > 18), 'regal', 2)
     c.fill(poly(28, 28, [(6, 19), (8, 19), (20, 23), (17, 25), (13, 26)]) & f, 'regal', 3)  # the road: it goes a long way
     for x, y, foot in ((11, 19, 20), (15, 19, 21), (19, 19, 22)):
         c.rect(x, y, x, foot, C('blackiron', 0))
-    c.dot(6, 18, C('flame', 2)); c.map(8, 17, ['y', 'o'], key(flame='.oy')); c.map(11, 17, ['Yy', 'yo'], key(flame='.oyY'))
+    c.map(7, 17, ['o', 'x'], key(flame='xo')); c.map(9, 17, ['y', 'o'], key(flame='.oy')); c.map(11, 17, ['Yy', 'yo'], key(flame='.oyY'))
     c.map(14, 16, ['.y.', 'yYy', 'yyo'], key(flame='.oyY')); c.map(18, 15, ['.yy.', 'yWYy', 'yYYo', '.yo.'], key(flame='.oyYW'))
 
 
