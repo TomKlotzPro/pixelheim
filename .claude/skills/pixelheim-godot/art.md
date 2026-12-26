@@ -20,7 +20,7 @@ Every picture of the world is ours, in git, painted by a Python script. Never ed
 - `test_world_art` holds every family to `hand.md`: hard alpha, an empty border, the foot on the picture, no glow outside it. `kit.py`, run by itself, checks the kit.
 - A script run again gives the same pixels, not always the same bytes: commit only the sheets you changed.
 - A png or a json is exported by itself. Any other kind of file needs `include_filter` in export_presets.cfg (`test_export.py`).
-- A colour is changed in `kit.py` and nowhere else, then every script that uses it is run again. The shaders' colours come from it too, by `water.py`.
+- A colour is changed in `kit.py` and nowhere else, then every script that uses it is run again. The shaders' colours come from it too, by `water.py` (`test_paintbox`).
 
 ## Who draws what, and who stands it
 
@@ -42,7 +42,8 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
 | the hero in all they wear | `hero.py` (`rig.py`, `arms.py`) | `hero/` | `HeroArt` |
 | villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `PunyArt.villager` |
-| beasts, foes, great beasts, named foes | `beasts.py` (with `farm.py`), `foes.py` (`foes_who.py`), `great.py`, `bosses.py`, each `[names]` | `beasts/`, `foes/`, `great/`, `bosses/` | `PunyArt.MONSTERS`, `PunyArt.fighter` |
+| beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `PunyArt.MONSTERS`, `PunyArt.PETS` |
+| named foes | `bosses.py [names]`, or the foe's own `bosses_*.py` | `bosses/` | `PunyArt.fighter` |
 | talkers' faces | `tools/portraits/draw.py [names]` | `ui/faces/` | `Faces` |
 | the hero, large | `tools/doll_art.py`, then `hud_art.py`, `first_art.py` | `ui/book/doll/` | `HeroDoll` |
 | bestiary plates | `tools/beasts/draw.py [names]` | `ui/book/beasts/` | `CodexScreen` |
