@@ -1,6 +1,8 @@
 """Shields, wards, lanterns, strongboxes and gold, small and large (icons.py packs them)."""
 from things_shapes import *
 
+YY, XX = np.mgrid[0:28, 0:28]
+
 
 def by_hand(rows, **ramps):
     """An icon from its rows, in the middle of its cel."""
@@ -28,9 +30,13 @@ def scales(c, mask, stamp, rows, step):
 
 
 def small_cinderscale(c):
-    m = np.zeros((16, 16), bool)
-    m[1:15, 1:14] = 1
-    scales(c, m, ['12221', '14431', '15431', '.153.', '..1..'], [(1, 3, 0), (-1, 4, 3), (1, 3, 6), (3, 2, 9), (5, 1, 11)], 4)
+    """Each row half a scale along from the one it covers."""
+    row = (YY[:16, :16] - 1) // 3
+    x, y = (XX[:16, :16] - 1 + 2 * (row % 2)) % 4, (YY[:16, :16] - 1) % 3
+    half = np.array([0] + [6.5] * 8 + [5.5, 4.5, 4.5, 3.5, 2.5, .5, 0])[:16]
+    m = np.abs(XX[:16, :16] - 7) < half[:, None]
+    t = np.array([[1, 4, 4, 3], [1, 5, 4, 3], [3, 1, 4, 1]])[y, x]
+    c.fill(m, 'ember', np.where((XX[:16, :16] > 9) & (t > 2), t - 1, t))
 
 
 def small_reed(c):
@@ -121,15 +127,15 @@ SMALL = {
 ..5.144144.4.
 .441441441443
 .441441441443
-5441gHhg41433
-544gHhGgG1432
-544gHGGgG1432
+5441gHHg41433
+WhggHhHgGgHhG
+gGHgHHggGHhgg
 544ggGgGg1332
-5441gggg41332
+5441GggG41332
 .341441441332
 .341441341332
 ..3.341331.3.
-....33.32....''', drift='012345', water='..gGHh'),
+....33.32....''', drift='012345', water='..gGHh', mist='....W'),
     'blackiron_bulwark': by_hand('''
 ...444443..
 ..43333332.
@@ -321,25 +327,23 @@ dcccccbb332222
 .ccccbbb22222.
 ..bbbbb.......''', hide='012345', moss='.bcd', red='.rR', gilt='...y', ink='k'),
     'guard_badge': by_hand('''
-...5.54.4...
-...555444...
+...sSSSss...
+...sSSSss...
+....SSss....
 ..45554433..
-.4kk5443kk2.
-4kkk5443kkk2
-4kkk5443kkk2
-4kkk5kk3kkk2
-4kkk5kk3kkk2
-4kkk5443kkk2
-.4k555443k2.
-.33kkkkkk22.
-..33222222..
-....2221....''', oldgold='012345', slate='.k'),
+.4533333332.
+453r3r3r3322
+433YYYYyr321
+433rYYyrr321
+432rYYyrr321
+432rYYyrr321
+432YYYYyr321
+.432rrrr321.
+..33222211..
+....2111....''', slate='..sS', oldgold='.12345', cocoa='..r', amber='....yY'),
 }
 
 # --- large -------------------------------------------------------------------------------------------------------------
-YY, XX = np.mgrid[0:28, 0:28]
-
-
 def plate(cx, y0, halves):
     """A shield's face: half its width at each row, from y0 down."""
     h = np.zeros(28)
@@ -457,6 +461,7 @@ def cinderscale_shield(c):
     """One scale has gone; under it the oak, and the warmth."""
     m = plate(13, 1, [12.5] * 13 + [11.5] * 3 + [10] * 3 + [8] * 2 + [6] * 2 + [4, 3, 2])
     scales(c, m, SCALE, [(1, 4, 0), (-2, 5, 5), (1, 4, 10), (4, 3, 15), (7, 2, 19), (10, 1, 21)], 6)
+    c.map(16, 7, ['1....1', '1yfyf1', '1OoOo1', '.1noO1', '..1o1.'], key(ember='.1', oak='n.oO', flame='fy'))
 
 
 KEEP = """
@@ -495,15 +500,30 @@ def warden_kite(c):
     """The tower has been rained on for longer than anyone has served under it."""
     m = plate(12.5, 1, [5, 7, 8] + [9] * 9 + [8] * 3 + [7] * 2 + [6] * 2 + [5] * 2 + [4, 3, 3, 2, 1])
     face = rimmed(c, m, 'slate', 4, 2)
-    c.fill(face, 'slate', np.where(XX + YY * .4 < 17, 3, 2))
-    c.fill(face & ~move(face, 1, 1), 'slate', 2)
+    side = XX + YY * .4 < 18
+    c.fill(face, 'slate', np.where(side, 3, 2))
+    c.fill(face & ~move(face, 1, 1), 'slate', 1)
     t = Cel(28, 28)
-    t.map(8, 6, [r.replace('k', '.') for r in KEEP], key(slate='....w', mist='.W'))
-    worn = (XX * 5 + YY * 3) % 17 < 2
-    c.fill(t.a & face & ~worn, 'slate', np.where(XX + YY * .4 < 17, 4, 3))
-    for x, y in ((6, 2), (3, 8), (21, 8), (5, 17), (19, 17)):
-        rivet(c, x, y, 'slate', 5, 1)
-    c.line(10, 21, 13, 23, C('slate', 1)); c.line(15, 19, 16, 20, C('slate', 1))
+    t.map(8, 5, KEEP, {'w': 1, 'W': 0, 'k': -1})
+    chips = Cel(28, 28)
+    chips.map(8, 5, """
+........xx
+.........x
+xx........
+xx........
+..........
+......xx..
+.......x..
+..x.......
+.xx.......
+..........
+...x....xx
+.......xx.
+xx.....x..""".split(), {'x': 1})
+    c.fill(t.a & ~chips.a, 'slate', np.where(side, 5, 4) - (t.c == 0))
+    for x, y in ((5, 3), (3, 9), (21, 9), (5, 17), (19, 17)):
+        c.dot(x, y, C('slate', 5)); c.dot(x, y + 1, C('slate', 1))
+    c.line(10, 20, 12, 22, C('slate', 1)); c.line(11, 20, 13, 22, C('slate', 4)); c.line(15, 20, 16, 21, C('slate', 1))
 
 
 def fountain_guard(c):
@@ -540,15 +560,21 @@ def saltwood_buckler(c):
         c.fill(plank, 'drift', 4 - (i > 2)); c.fill(plank & (XX == x0), 'drift', 5 - (i > 2)); c.fill(plank & (XX == x0 + 4), 'drift', 1)
         c.fill(plank & (XX == x0 + 2) & ((YY + i * 5) % 11 < 6), 'drift', 3 - (i > 2))
         c.fill(plank & (YY == foot[i]), 'drift', 2)
-    ring = ellipse(28, 28, 13, 13.5, 8.6, 8.6)
-    c.fill(ring, 'drift', 1)
-    for i in range(10):
-        a = np.radians(i * 36)
-        x, y = int(round(12 + 6.6 * np.cos(a))), int(round(12.5 + 6.6 * np.sin(a)))
+    band = disc & (YY > 10) & (YY < 17)
+    c.fill(band, 'drift', 1)
+    x = 1
+    for i, w in enumerate((3, 2, 4, 3, 3, 2, 4, 3)):
         ramp, t = (('water', 4), ('mist', 3), ('gel', 4), ('water', 3), ('ice', 2))[i % 5]
-        c.rect(x, y, x + 2, y + 2, C(ramp, t - 1)); c.rect(x, y, x + 1, y + 1, C(ramp, t)); c.dot(x, y, C(ramp, 5))
-    c.fill(ellipse(28, 28, 13, 13.5, 4.4, 4.4), 'water', 4 - lit(XX, YY, 13, 13.5, -2, 3))
-    c.map(11, 11, ['55', '5.'], key(water='.....5'))
+        for y in (11, 14) if i % 2 else (11,):
+            high = 2 if i % 2 else 5
+            piece = band & (XX >= x) & (XX < x + w - (w > 2)) & (YY >= y) & (YY < y + high) & (YY > 10) & (YY < 16)
+            c.fill(piece, ramp, t); c.fill(piece & ~move(piece, 1, 1), ramp, 5); c.fill(piece & ~move(piece, -1, -1), ramp, t - 1)
+        x += w
+    c.fill(ellipse(28, 28, 13, 13.5, 6.4, 6.4), 'drift', 1)
+    glass = ellipse(28, 28, 13, 13.5, 5.4, 5.4)
+    c.fill(glass, 'water', 4 - lit(XX, YY, 13, 13.5, -2, 4))
+    c.fill(glass & ~ellipse(28, 28, 12, 12.5, 5, 5), 'water', 4)
+    c.map(10, 10, ['.555', '555.', '55..'], key(water='.....5'))
 
 
 def blackiron_bulwark(c):
@@ -627,6 +653,315 @@ def aegis_of_the_ash(c):
 .yfFFFfy..
 ..yfFFfy..
 ...yffy...""".split(), key(flame='.yfF'))
+
+
+def frost_ward(c):
+    """An arrow got this far, one winter."""
+    m = ellipse(28, 28, 13.5, 11, 10.4, 10.2)
+    for x, long, w in ((5, 4, 2), (8, 5, 3), (13, 6, 4), (18, 4, 3), (22, 3, 2)):
+        foot = int(YY[m & (XX == x)].max())
+        for j in range(long):
+            half = max(1, round(w * (1 - j / long)))
+            c.rect(x, foot + j, x + half - 1, foot + j, C('ice', 3)); c.dot(x, foot + j, C('ice', 4))
+            if half > 1:
+                c.dot(x + half - 1, foot + j, C('ice', 1))
+    c.fill(m, 'ice', 3 - lit(XX, YY, 13.5, 11, 5, 12))
+    c.fill(m & ~ellipse(28, 28, 15, 12.6, 10, 9.8), 'ice', 4)
+    c.fill(ellipse(28, 28, 16.5, 14.5, 7.4, 6.6) & (lit(XX, YY, 16.5, 14.5, 4) == 0), 'ice', 2)
+    c.map(5, 4, """
+.....w.....
+...w.w.w...
+.w..www..w.
+..w..w..w..
+.www.w.www.
+...wwwww...
+.www.w.www.
+..w..w..w..
+.w..www..w.
+...w.w.w...
+.....w.....""".split(), key(snow='.....w'))
+    c.map(14, 13, """
+kk.....
+kKk....
+.kdt...
+...tT..
+....tv.
+.....Vv
+.....vV""".split(), key(tar='.kK', timber='..d.tT', snow='...v.V'))
+    c.map(6, 3, ['..55', '.55.', '55..'], key(ice='.....5'))
+
+
+MOSS = """
+....GGm....
+..GGMMmm...
+.GGMMMmmmn.
+GGMMGMmmmnn
+GMMGMMmmnnn
+.MMMmmmnn.n
+.Mm.mmn.n..
+..m..n.....""".split()
+
+
+def grave_ward(c):
+    """Moss, and scale under the moss; something on its shoulder has gone on flowering."""
+    m = np.zeros((28, 28), bool)
+    for y, x in enumerate([10, 9, 8, 8, 6, 4, 3, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1], 1):
+        m[y, x:28 - x] = 1
+    hem = np.array([0, 2, 3, 1, 0, 0, 1, 3, 4, 2, 0, 0, 1, 2, 4, 1, 0, 0, 2, 3, 1, 0, 0, 1, 3, 2, 0, 0])
+    m &= YY <= 26 - hem[XX]
+    fold = np.array([3, 4, 4, 3, 3, 2, 2, 3, 4, 3, 2, 1, 0, 0, 0, 0, 1, 3, 3, 2, 1, 2, 3, 2, 2, 1, 1, 1])
+    c.fill(m, 'gloom', fold[np.clip(np.round(13.5 + (XX - 13.5) * (1.3 - YY * .012)), 0, 27).astype(int)])
+    c.fill(m & (np.abs(XX - 13.5) < 1 + (YY - 9) * .18) & (YY > 9), 'gloom', 0)
+    yoke = m & (YY > 4) & (YY < 16 - np.abs(np.abs(XX - 13.5) - 7) * .5) & (np.abs(XX - 13.5) > 1)
+    letters = key(gloom='01234')
+    for j, top in reversed(list(enumerate((4, 7, 10, 13)))):
+        for x in range(-1 - 2 * (j % 2), 28, 4):
+            one = Cel(28, 28)
+            one.map(x, top, ['12221', '14331', '14321', '.131.', '..0..'], letters)
+            one.c[~yoke] = -1
+            c.put(one, 0, 0)
+    c.map(8, 1, """
+..44444433..
+.4430000332.
+44300000032.
+443000000322
+.4430000332.
+..44yYy332..
+....YyY.....""".split(), key(gloom='0.234', gilt='..y.Y'))
+    c.map(2, 5, MOSS, key(moss='.nmMG'))
+    c.map(16, 5, [r[::-1] for r in MOSS[1:]], key(moss='.mmMG', leaf='..n'))
+    c.map(5, 4, ['.w.', 'wyw', '.w.'], key(petal='...w', amber='....y'))
+
+
+def tin_lantern(c):
+    """A stub of candle, two panes of horn, and a dent from the last cellar."""
+    c.map(5, 1, """
+.......5544.......
+......5....3......
+......4....3......
+......4....2......
+.......4332.......
+.......5443.......
+......554432......
+.....55444322.....
+.....5k44k4k2.....
+....5544444322....
+...554444433322...
+..55444344333222..
+.5544444443333222.
+.4333333332222221.
+..54oooyyyyooo21..
+..54oyyyYyyyyo21..
+..54oyyYFyyyyo21..
+..54oyyYFYyyyo21..
+..54oyYFFYYyyo21..
+..54oyYFFFYyyo21..
+..54oyYFFFYyyo21..
+..54ooyYkYyyoo21..
+..54ooywwwWyoo21..
+..54ooywwwWooo21..
+.5544444443333221.
+.4333333222222211.""".split(), key(stone='012345', flame='.oyYF', plaster='.k.W.w'))
+
+
+def lianes_lantern(c):
+    """Brass, and stars cut in its glass, so that whoever is out there knows which light it is."""
+    c.map(3, 1, """
+.......4433333.......
+.....44.......33.....
+...44....554....32...
+..4.....55443.....2..
+..4....5544332....2..
+.4......43332......2.
+.4.....5443322.....2.
+.4....554433322....2.
+.3...55544333222...2.
+.3...33333222222...2.
+.3....voyyyyyov....2.
+.3..voyyYYYYYyyov..2.
+.3.voy4yYYFYYYyyov.2.
+.3.vy444YFFFYY4yov.2.
+.3.vyy4YFFFFY444yv.2.
+.3.vyyYYFFFFFY4Yyv.2.
+.3.voyY4FFFFFYYyov.2.
+.3.voy444FFFYYyyov.2.
+.3..voy4YYFYYyyov..2.
+.3....voyyyyyov....2.
+.44..55444333222..22.
+..44554444333332222..
+....5444433333222211.
+...554443333332222111
+...444433333222221111
+....33222222222111...""".split(), key(oldgold='012345', flame='.oyYF', mist='..v'))
+
+
+def coin(c, cx, cy, r=7):
+    """Struck, not cast: a raised rim, a field, and the square every mint in the valley puts there."""
+    disc = ellipse(28, 28, cx, cy, r, r)
+    c.fill(disc, 'crown', 3)
+    c.fill(disc & ~move(disc, 1, 1), 'crown', 5)
+    c.fill(disc & ~move(disc, -1, -1), 'crown', 1)
+    rim = disc & ~inside(disc, 2)
+    c.fill(rim & (c.c == C('crown', 3)), 'crown', np.where(lit(XX, YY, cx, cy, 2), 2, 4))
+    field = inside(disc, 2)
+    c.fill(field & ~move(field, 1, 1), 'crown', 2)
+    c.fill(field & ~move(field, -1, -1), 'crown', 4)
+    x, y = int(cx - 1.5), int(cy - 1.5)
+    c.rect(x, y, x + 3, y + 3, C('crown', 2)); c.rect(x, y, x + 3, y, C('crown', 1)); c.rect(x, y, x, y + 3, C('crown', 1)); c.rect(x + 1, y + 3, x + 3, y + 3, C('crown', 4)); c.rect(x + 3, y + 1, x + 3, y + 3, C('crown', 4))
+
+
+def pile_of(c, x, foot, n, w=12):
+    """Coins one on another, counted by someone in a hurry."""
+    for i in range(n):
+        dx, y = (0, 1, 0, -1, 1, 0)[i % 6], foot - 3 * i
+        c.rect(x + dx, y - 2, x + dx + w - 1, y, C('crown', 3))
+        c.rect(x + dx, y, x + dx + w - 1, y, C('crown', 1)); c.rect(x + dx, y - 2, x + dx + w - 1, y - 2, C('crown', 4))
+        c.rect(x + dx + w - 3, y - 2, x + dx + w - 1, y - 1, C('crown', 2)); c.rect(x + dx + 1, y - 1, x + dx + 2, y - 1, C('crown', 5))
+        for k in range(4, w - 3, 2):
+            c.dot(x + dx + k, y - 1, C('crown', 2))
+    top = ellipse(28, 28, x + dx + (w - 1) / 2, y - 3, w / 2, 2.6)
+    c.fill(top, 'crown', 4); c.fill(inside(top, 1), 'crown', 3); c.fill(top & (YY == y - 5), 'crown', 5)
+    c.rect(x + dx + w // 2 - 2, y - 3, x + dx + w // 2 + 1, y - 3, C('crown', 2))
+
+
+def gold_pile(c):
+    """The nearest has been bitten, to be sure: the universal test."""
+    own = ('crown', 0)
+    lay(c, pile_of, 14, 20, 5, line=own)
+    lay(c, coin, 8.5, 16.5, 7.4, line=own)
+    for x, y in ((14, 10), (15, 11), (15, 12), (14, 11)):
+        c.dot(x, y, C('crown', 0))
+    lay(c, lambda n: (n.fill(ellipse(28, 28, 20, 23.5, 5.6, 2.6), 'crown', 4), n.fill(ellipse(28, 28, 20, 23, 4, 1.2), 'crown', 3), n.rect(16, 25, 24, 25, C('crown', 1)), n.rect(16, 22, 19, 22, C('crown', 5))), line=own)
+
+
+def lich_crown(c):
+    """Beaten thick, by someone who thought weight was the same as worth."""
+    back = poly(28, 28, [(4, 16), (8, 7), (11, 14), (17, 14), (20, 7), (24, 16)])
+    c.fill(back, 'tarnish', 1)
+    m = poly(28, 28, [(1, 6), (5, 13), (7, 8), (10, 13), (13, 2), (14, 2), (17, 13), (20, 8), (22, 13), (26, 6), (24, 24), (22, 25), (5, 25), (3, 24)])
+    c.fill(m, 'tarnish', 3)
+    for x, half in ((1, 3), (7, 3), (13, 4), (20, 3), (26, 0)):
+        c.fill(m & (YY < 17) & (XX >= x) & (XX < x + half + (YY > 11)), 'tarnish', 2)
+        c.fill(m & (YY < 17) & (XX < x + (x == 13)) & (XX > x - 5), 'tarnish', 4)
+    c.fill(m & ~move(m, 1, 1) & (YY < 17), 'tarnish', 5)
+    band = m & (YY >= 17)
+    c.fill(band, 'tarnish', 3 - lit(XX, YY, 13.5, 20, 4)); c.fill(band & (XX < 7), 'tarnish', 4)
+    c.fill(m & (YY == 16), 'tarnish', 4); c.fill(m & (YY == 17), 'tarnish', 1)
+    c.fill(m & (YY == 22), 'tarnish', 4 - lit(XX, YY, 13.5, 22, 5)); c.fill(m & (YY > 22), 'tarnish', 1); c.fill(m & (YY == 25), 'tarnish', 0)
+    gem = ['.111.', '1Rr1.', '1rq1.', '.11..']
+    for x in (5, 12, 19):
+        c.map(x, 18, ['0RR0', '0Rr0', '0rq0', '.00.'], key(red='.qrR', tarnish='0'))
+    c.map(12, 8, ['.RR.', 'RRrr', 'Rrrq', 'rrqq', '.qq.'], key(red='.qrR'))
+    for x, y in ((1, 4), (6, 6), (13, 1), (20, 6), (25, 4)):
+        c.rect(x, y, x + 1, y + 1, C('tarnish', 4)); c.dot(x, y, C('tarnish', 5)); c.dot(x + 1, y + 1, C('tarnish', 2))
+
+
+def purse(c, cx, foot, rx, high, ramp, tones, cord):
+    """Soft leather, full, and its neck choked twice."""
+    dark, mid, light = tones
+    body = (((XX - cx) / rx) ** 2 + ((YY - foot + high * .42) / (high * .46)) ** 2 <= 1) & (YY <= foot)
+    neck = np.abs(XX - cx) < np.where(YY < foot - high * .86, rx * .5, rx * .34)
+    neck &= (YY <= foot - high * .7) & (YY > foot - high * 1.12)
+    tie = foot - int(high * .84)
+    c.fill(body | neck, ramp, mid)
+    c.fill((body | neck) & (lit(XX, YY, cx, foot - high * .4, 4) == 1), ramp, dark)
+    c.fill(body & (lit(XX, YY, cx, foot - high * .45, -4) == 0) & inside(body, 1), ramp, light)
+    c.fill(neck & (XX < cx - 1), ramp, light)
+    for dx, n in ((-3, 3), (0, 5), (3, 3)):
+        c.rect(int(cx + dx * .7), tie + 2, int(cx + dx * .7), tie + n, C(ramp, dark))
+    c.rect(int(cx - rx * .4), tie, int(cx + rx * .4), tie + 1, C(cord, 2)); c.rect(int(cx - rx * .4), tie, int(cx), tie, C(cord, 3))
+    for dx in (-2, 1, 3):
+        c.dot(int(cx + dx), foot - int(high * 1.12), -1)
+
+
+def smugs_bribes(c):
+    """Two purses, one key."""
+    own = ('ink', 0)
+    lay(c, purse, 19, 23, 7, 19, 'hide', (2, 3, 4), 'gilt', line=own)
+    lay(c, purse, 9, 24, 8, 18, 'moss', (1, 2, 3), 'red', line=own)
+    lay(c, lambda n: n.map(13, 20, """
+.443.......
+4...3......
+4...3444443
+4...2322323
+.332....2.2""".split(), key(iron='.12345')), line=own)
+
+
+def guard_badge(c):
+    """What a thumb does to a tower in thirty years of nights on the wall."""
+    ribbon = (np.abs(XX - 13.5) < 6 - np.clip(YY - 6, 0, 3)) & (YY > 0) & (YY < 10)
+    c.fill(ribbon, 'slate', 3 - lit(XX, YY, 13.5, 5, 3)); c.fill(ribbon & (np.abs(XX - 12.5) < 1), 'slate', 4); c.fill(ribbon & (YY == 1), 'slate', 4)
+    disc = ellipse(28, 28, 13.5, 17, 9.8, 9.6)
+    c.fill(disc, 'oldgold', np.where(lit(XX, YY, 13.5, 17, 2), 2, 4))
+    c.fill(disc & ~move(disc, 1, 1), 'oldgold', 5); c.fill(disc & ~move(disc, -1, -1), 'oldgold', 1)
+    field = ellipse(28, 28, 13.5, 17, 7.6, 7.4)
+    c.fill(field, 'oldgold', 1); c.fill(field & ~move(field, -1, -1), 'oldgold', 3)
+    c.map(9, 12, """
+44.44.43
+44444443
+.444443.
+.455443.
+.555443.
+.555443.
+.454433.
+44411433
+44411433""".split(), key(oldgold='012345'))
+
+
+def caravan_strongbox(c):
+    """Whatever it was, it had time, and it did not like iron."""
+    box, lid = np.zeros((28, 28), bool), np.zeros((28, 28), bool)
+    lid[3:11, 2:26] = 1; lid[3, 2:4] = lid[3, 24:26] = lid[4, 2] = lid[4, 25] = 0
+    box[11:25, 2:26] = 1
+    c.fill(lid, 'oak', 4); c.fill(lid & (YY > 6), 'oak', 3); c.fill(lid & (YY == 6), 'oak', 2); c.fill(lid & (YY == 3), 'oak', 5)
+    c.fill(box, 'oak', 3); c.fill(box & (XX > 20), 'oak', 2); c.fill(box & ((YY == 15) | (YY == 19)), 'oak', 1); c.fill(box & ((YY == 16) | (YY == 20)) & (XX < 18), 'oak', 4)
+    for x in (5, 20):
+        c.rect(x, 3, x + 2, 24, C('iron', 2)); c.rect(x, 3, x, 24, C('iron', 4)); c.rect(x + 2, 3, x + 2, 24, C('iron', 0))
+        for y in (5, 13, 18):
+            c.dot(x + 1, y, C('iron', 4)); c.dot(x + 1, y + 1, C('iron', 1))
+    c.rect(2, 10, 25, 11, C('iron', 3)); c.rect(2, 11, 25, 11, C('iron', 1)); c.rect(2, 10, 14, 10, C('iron', 4)); c.rect(2, 23, 25, 24, C('iron', 2)); c.rect(2, 24, 25, 24, C('iron', 0))
+    c.map(10, 9, """
+.44443.
+4433332
+43kkk32
+43kkk32
+433k332
+433k332
+433k332
+4333322
+.32221.""".split(), key(iron='.12345'))
+    c.map(10, 2, ['.......', '..www..', '.w.w.w.', '.wwwww.', '.w.w.w.', '..www..'], key(ivory='...w'))
+    gone = ellipse(28, 28, 26, 2, 3.4, 2.8) | ellipse(28, 28, 26, 6, 2.6, 2) | ellipse(28, 28, 22.4, 2, 2, 2)
+    c.fill(grow(gone) & c.a, 'oak', 5)
+    c.c[gone] = -1
+
+
+def biscuit_tin(c):
+    """It was somebody's best tin; the note is folded once."""
+    lay(c, lambda n: n.map(15, 1, """
+...wwww...
+..wwwwwww.
+.wwmmwwwwW
+.wwwwmmwW.
+wwmmwwwwW.
+wwwwmmwW..
+.wwwwwWW..""".split(), key(ivory='..Ww', umber='..m')), line=('ink', 0))
+    tin = np.zeros((28, 28), bool); tin[10:26, 3:24] = 1; tin[25, 3] = tin[25, 23] = 0
+    c.fill(tin, 'woad', 2); c.fill(tin & (XX < 6), 'woad', 3); c.fill(tin & (XX > 20), 'woad', 1); c.rect(3, 10, 23, 10, C('woad', 0))
+    c.rect(2, 6, 24, 9, C('woad', 3)); c.rect(3, 5, 23, 6, C('woad', 4)); c.rect(2, 9, 24, 9, C('woad', 1)); c.rect(20, 7, 24, 8, C('woad', 2)); c.rect(3, 7, 6, 7, C('woad', 4))
+    c.rect(7, 12, 19, 23, C('ivory', 3)); c.rect(7, 23, 19, 23, C('ivory', 2)); c.rect(19, 12, 19, 23, C('ivory', 2))
+    c.map(8, 13, """
+...tttt...
+.tTTTTTtt.
+.TTuTTuTt.
+tTTTTTTTtt
+tTuTuTuTts
+tTTTTTTtts
+.TTuTTutt.
+.ttTTttts.
+...ssss...""".split(), key(umber='.us.', hide='...tT'))
+    for x, y, n in ((3, 23, 2), (3, 22, 1), (21, 24, 2), (22, 12, 1), (13, 5, 3), (2, 8, 1)):
+        c.rect(x, y, x + n, y, C('rust', 3)); c.rect(x, min(25, y + 1), x + n - 1, min(25, y + 1), C('rust', 2))
 
 
 LARGE = {n: globals()[n] for n in SMALL if n in globals()}
