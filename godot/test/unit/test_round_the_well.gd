@@ -233,3 +233,21 @@ func test_a_hurt_foe_led_too_far_goes_home_still_hurt_and_mends_in_peace() -> vo
 	await _run(foe, 2.0, Vector2.INF, 0.0)
 	assert_eq(int(foe.fighter["hp"]), int(foe.fighter["maxHp"]), "whole again after half a minute in peace")
 	assert_false(foe.drawing.health_bar.visible)
+
+
+## Two golems met in a neck of the mine a cell wide, one going home and one
+## coming, and stood there face to face for as long as the hero watched: the
+## one going home squeezes past, and they are solid to each other again.
+func test_a_foe_going_home_squeezes_past_another_in_a_neck() -> void:
+	_stand(Rect2i(4, 7, 9, 1))
+	_stand(Rect2i(4, 9, 9, 1))
+	var other := _goblin()
+	other.add_to_group("mobs")
+	other.global_position = MapView.center(Vector2i(8, 8))
+	var foe := _goblin("homeward")
+	foe.home = MapView.center(Vector2i(5, 8))
+	await _run(foe, 6.0, foe.home, 4.0)
+	assert_lte(foe.global_position.distance_to(foe.home), 5.0, "home, past the other")
+	assert_eq(foe.get_collision_exceptions().size(), 1, "through it on the way")
+	foe.enter(EnemyState.IDLE)
+	assert_eq(foe.get_collision_exceptions() + other.get_collision_exceptions(), [], "and never after")

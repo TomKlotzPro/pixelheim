@@ -134,6 +134,11 @@ static func chest(spec: Dictionary) -> Vector2:
 	return Vector2(0, float(said["body"][1]) + float(said["body"][3]) / 2.0 - _pair(said["foot"]).y + GROUND).round()
 
 
+## How wide its body is drawn.
+static func width(spec: Dictionary) -> float:
+	return float(about(spec["sheet"])["body"][2])
+
+
 static func walk_of(spec: Dictionary) -> Dictionary:
 	var said := about(spec["sheet"])
 	var walk: Dictionary = said["columns"]["walk"]

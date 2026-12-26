@@ -67,6 +67,9 @@ const ROUTE_SLACK := 4
 ## wall, deaf to the hero, for good) is home at once where nobody sees it,
 ## or settles where it stands.
 const HOME_STUCK_SECONDS := 2.5
+## Held up this long by another foe on its way home, it squeezes past it: two
+## golems met in a neck a cell wide and stood there, each in the other's way.
+const SQUEEZE_SECONDS := 0.6
 ## So is one that black ice has carried this many times on its way: sliding
 ## between two rests it is never still (from anywhere in the ice cave's long
 ## gallery, a walk that does come home takes 9 at most).
@@ -102,6 +105,9 @@ const HERO_FEET := 2.0
 ## the eyes from where it stops below them (stop_at): its body opens round
 ## them (fighter.gdshader's `stands`).
 const HERO_TALL := 30.0
+## Nor may one drawn wider than this lie right over them (a hound at its dart,
+## the wyvern's wings).
+const HERO_WIDE := 28.0
 ## How much nearer than it stops a foe must stand for _hold_off to count the
 ## hero as having walked up to it (PIX-463): past a float's error, short of
 ## the hero's step a tick.
@@ -254,6 +260,8 @@ var lost_for := 0.0
 var blocked_for := 0.0
 var held_for := 0.0
 var bound_until := -100.0
+## Whom it squeezes past, until it is home (SQUEEZE_SECONDS).
+var _squeezed: Array[int] = []
 ## How long it has stood at home wounded with the hero out of its notice
 ## (_mend, PIX-493): a pack's foe is whole again only after Packs.mends.
 var out_for := 0.0
@@ -349,7 +357,8 @@ func _ready() -> void:
 	# Its shadow under it, a boss's glow, then its body over them.
 	drawing.lay_shadow()
 	add_child(sprite)
-	if -drawing.measure_head() > HERO_TALL:
+	var head := -drawing.measure_head()
+	if head > HERO_TALL or FigureArt.width(art) > HERO_WIDE:
 		drawing.open_round_hero()
 	chest = FigureArt.chest(art)
 	# Fafnyr and Morvax fight with their own attacks too (PIX-150); an elite
@@ -1073,6 +1082,13 @@ func enter(to: int) -> bool:
 		push_error("enemy %s: no way from %s to %s" % [fighter.get("id", ""), mode, EnemyState.name_of(to)])
 		return false
 	match state:
+		EnemyState.HOMEWARD:
+			for id in _squeezed:
+				var other := instance_from_id(id) as PhysicsBody2D
+				if other != null:
+					remove_collision_exception_with(other)
+					other.remove_collision_exception_with(self)
+			_squeezed.clear()
 		EnemyState.PILE:
 			# Up from its bones: its body and its bar back, at the health it has.
 			sprite.visible = true
@@ -1313,8 +1329,20 @@ func _measure_held(walk: Vector2, to_player: Vector2, delta: float) -> void:
 		held_for = held_for + delta if pressing and get_real_velocity().length() < CHASE_SPEED * pace * 0.25 else 0.0
 	elif state == EnemyState.HOMEWARD:
 		held_for = held_for + delta if get_real_velocity().length() < HOMEWARD_SPEED * 0.25 else 0.0
+		if held_for > SQUEEZE_SECONDS:
+			_squeeze_past()
 		if held_for > HOME_STUCK_SECONDS or ice.slides - _slides_before > HOME_SLIDES:
 			_home_at_last()
+
+
+## Whoever of the foes holds it up lets it through, and it them.
+func _squeeze_past() -> void:
+	for i in get_slide_collision_count():
+		var other := get_slide_collision(i).get_collider() as PhysicsBody2D
+		if other != null and other.is_in_group("mobs") and other.get_instance_id() not in _squeezed:
+			_squeezed.append(other.get_instance_id())
+			add_collision_exception_with(other)
+			other.add_collision_exception_with(self)
 
 
 ## Stuck on its way home (PIX-288): home at once while it and its home are

@@ -56,9 +56,12 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 		world.view.reopen(lower)
 		_opened(lower)
 		world.messages.log_fight(Depths.lower_line(map.id))
-	world.messages.log_fight(String(door["opened"]), lower != Depths.NOWHERE)
+	# One way up is told, not two: the stair that rises where it fell, else
+	# the door that opens (both at once, and the stair was taken for the cage).
 	if Depths.way_out_cell(map, fell, world.player_cell) != Depths.NOWHERE:
 		_rise(fell, door, boss)
+	else:
+		world.messages.log_fight(String(door["opened"]), lower != Depths.NOWHERE)
 	var visit: MapView = world.view
 	get_tree().create_timer(WAY_OUT_CHIME_S, false).timeout.connect(func() -> void:
 		if world.view == visit:
