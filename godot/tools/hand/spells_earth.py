@@ -156,10 +156,10 @@ def tipped(pts, lift, way):
 
 
 HEAVED = [  # the slabs a stampede tips up, no two alike: corners, the side that rises, when the wave has it, how high
-    ([(14.4, 13), (16, 8.4), (20.2, 8.2), (21.8, 11.4), (18.6, 14)], -1.2, .3, 3.6),
-    ([(2, 15.4), (2.8, 10.6), (6.2, 13), (5.2, 16)], -1.6, .8, 3),
-    ([(4.8, 13.4), (7, 7.8), (10.2, 5.6), (15.2, 8), (12.6, 14.2)], -1.3, .05, 3.8),
-    ([(11.8, 16.4), (16.4, 14.2), (20.8, 15.8), (15.6, 17.6)], .4, .55, 2),
+    ([(14.8, 13.4), (16.4, 6.8), (22, 10.2), (19.6, 14.4)], -1.2, .3, 3.6),
+    ([(1.8, 16), (3.8, 9.4), (6, 15.4)], -1.6, .8, 3),
+    ([(4.4, 14.4), (8.2, 5.4), (15.4, 8.8), (12, 15.2)], -1.3, .05, 4),
+    ([(12, 17), (17.2, 14.6), (21.6, 16.8), (15.2, 18.4)], .4, .55, 2),
 ]
 
 
@@ -268,27 +268,28 @@ def tooth(cel, x, y, tall, wide, lean):
     before(cel, piece, C('boulder', 0))
 
 
-ROCK_BREAKS = [(17, 9), (15, 16), (19, 18), (13, 24), (18, 27), (12, 32), (20, 33), (25, 27), (26, 33), (7, 31)]
+ROCK_BREAKS = [(17, 9), (15, 16), (19, 18), (13, 24), (18, 27), (12, 32), (20, 33)]
 
 
 def rock_spike(t):
     """A tooth of stone out of the ground under the foe, two lesser beside it; it stands, breaks and is rubble."""
     dust, cel, low = Cel(32, 40), Cel(32, 40), Cel(32, 40)
     foot = 36
-    for k, (x, way, r) in enumerate(((9, -1, 3), (23, 1, 3.6), (5, -.6, 2.2), (28, .5, 2.4))):
+    for k, (x, way, r) in enumerate(((10, -1, 3.4), (22, 1, 4), (6, -.4, 2.6), (27, .4, 2.8))):
         p = max(0, t - .06 * k)
-        puff(dust, x + way * 6 * p ** .6, foot - 1 - 7 * p, r + 1.6 * p, 'cinders', (3, 5, 6), max(0, p - .4) * 1.55)
+        puff(dust, x + way * 6 * p ** .6, foot - 1 - 7 * p, r + 1.6 * p, 'cinders', (3, 5, 6), max(0, p - .5) * 1.7, k)
     for x, way, r in ((12, -1, 2.8), (20.5, 1, 2)):
         p = max(0, t - .1)
         if p:
             puff(low, x + way * 9 * p, foot + .5 - 2 * p, r + p, 'cinders', (4, 5, 6), max(0, p - .25) * 1.6)
-    up = key(t, (0, .8), (.12, 1.07), (.24, 1))
-    tooth(cel, 25.5, foot, .5 * up, .5, .12)
-    tooth(cel, 7, foot, .36 * up, .45, -.2)
+    up, back = key(t, (0, .8), (.12, 1.07), (.24, 1)), key(t, (.44, 1), (.72, 0))  # the lesser ones go back into the ground
     tooth(cel, 16, foot + 1, up, 1, 0)
     if t > .5:
         p = (t - .5) / .5
-        cel = shatter(cel, ROCK_BREAKS, lambda k: ((ROCK_BREAKS[k][0] - 16) * (.25 + .7 * p) + (k % 3 - 1) * 2 * p, min(foot - 1 - k % 3 - ROCK_BREAKS[k][1], 40 * p * p - 2 * (1 - p) * (k % 2))), 6 - 5 * p)
+        cel = shatter(cel, ROCK_BREAKS, lambda k: ((ROCK_BREAKS[k][0] - 16) * (.25 + .8 * p) + (k % 3 - 1) * 2 * p, min(foot - 1 - k % 3 - ROCK_BREAKS[k][1], 40 * p * p - 2 * (1 - p) * (k % 2))), 6 - 4.6 * p)
+    if back > .1:
+        tooth(cel, 25.5, foot, .5 * up * back, .5, .12)
+        tooth(cel, 7, foot, .36 * up * back, .45, -.2)
     for k, (way, high, r) in enumerate(((-13, 20, 3), (12, 25, 2.2), (8, 13, 2.6), (-8, 30, 1.8))):
         p = t * 1.5 + .16
         if p < 1:
