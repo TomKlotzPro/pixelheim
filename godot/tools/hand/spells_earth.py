@@ -55,16 +55,21 @@ def chunk(cel, x, y, r, turn, ramp, tones, which=0):
         facet(cel, [top, p, q], ramp, tones[0] if lit < -.3 else tones[1] if lit < .5 else tones[2])
 
 
-def puff(cel, x, y, r, ramp, tones, gone=0., eaten=.9):
-    """A roll of dust, wider than high, lit from the upper left (dark, mid, light); `gone` eats it from the side `eaten` until a rim is left."""
+def puff(cel, x, y, r, ramp, tones, gone=0., turn=0.):
+    """A roll of dust, wider than high, lit from the upper left (dark, mid, light); as it goes (`gone`, 0 to 1) it parts
+    into three that dwindle."""
     X, Y = field(cel)
-    X, Y = (X - x) * .85, (Y - y) * 1.15
-    ball = np.hypot(X, Y) <= r
-    if gone > 0:
-        ball &= np.hypot(X - r * .65 * math.cos(eaten), Y - r * .65 * math.sin(eaten)) > r * gone * 1.35
-    cel.fill(ball, ramp, tones[1])
-    cel.fill(ball & (np.hypot(X + r * .3, Y + r * .4) > r * 1.05), ramp, tones[0])
-    cel.fill(ball & (np.hypot(X + r * .4, Y + r * .45) < r * .6), ramp, tones[2])
+    parts = [(0, 0, r)] if gone <= 0 else [(r * k * (1 + gone) * math.cos(turn + a), r * k * .7 * math.sin(turn + a), r * size * (1 - gone)) for k, a, size in ((.4, 0, .82), (.62, 2.3, .62), (.7, 4.2, .5))]
+    for shade, across in ((1, 1), (0, 1.05), (2, .6)):
+        for dx, dy, size in parts:
+            if size > .7:
+                px, py = (X - x - dx) * .85, (Y - y - dy) * 1.15
+                ball = np.hypot(px, py) <= size
+                if shade == 0:
+                    ball &= np.hypot(px + size * .3, py + size * .4) > size * across
+                elif shade == 2:
+                    ball &= np.hypot(px + size * .4, py + size * .45) < size * across
+                cel.fill(ball, ramp, tones[shade])
 
 
 def bit(cel, x, y, size, code):
@@ -298,7 +303,7 @@ SLABS = [  # corners of broken ground, clockwise
     [(-1, .2), (-.6, -.85), (.95, -.5), (.55, .8)], [(-.9, -.1), (.3, -1), (1, .6), (-.35, .75)], [(-1, .55), (.05, -.95), (1, .4)], [(-1, .05), (.25, -.6), (1, .1), (-.2, .5)],
 ]
 THROWN = [  # what the ground breaks into: the way it goes, how far, how high, how big, its shape, how it turns; far ones first
-    (-1.3, 7, 30, 3.6, 2, 5), (-2.45, 21, 19, 7.6, 0, -2.4), (-.5, 19, 17, 6.2, 1, 3), (-2.95, 20, 23, 3, 2, 6), (-.05, 20, 25, 2.8, 3, -6),
+    (-1.3, 7, 30, 3.6, 2, 5), (-2.45, 21, 19, 7.6, 0, -2.4), (-.5, 19, 17, 6.2, 1, 3), (-1.9, 15, 31, 2.8, 2, 6), (-.05, 20, 25, 2.8, 3, -6),
     (2.7, 19, 8, 5, 1, 3), (.5, 19, 10, 4.2, 2, -4), (1.6, 9, 5, 3.2, 3, 5),
 ]
 HINGED = [  # as they stand in the first frame, still held at their outer end: corners, the side that rises, how high
@@ -416,7 +421,7 @@ def leaf(cel, x, y, way, long, dim=0):
     piece = Cel(cel.w, cel.h)
 
     def at(u, v):
-        return x + along[0] * (u - .5) * long + across[0] * v * long * .34, y + along[1] * (u - .5) * long + across[1] * v * long * .34
+        return x + along[0] * (u - .5) * long + across[0] * v * long * .28, y + along[1] * (u - .5) * long + across[1] * v * long * .28
     for side in (-1, 1):
         lit = -(across[0] * .6 + across[1] * .8) * side > 0
         facet(piece, [at(0, 0), at(.25, side * .85), at(.55, side), at(1, 0)], 'leaf', (5 if lit else 3) - dim)
@@ -580,19 +585,18 @@ def haste(t):
 
 # What hangs over a foe's head, and the mound of one that digs.
 
-HORN = ['......g....', '.....igg...', '.....ihgg..', 'm....ihhgg.', 'hm...iihhgg', 'ih..iihhhd.', '.ihgiihhd..', '.ihggihd...', '..hhggd....', '...ddd.....']
+HORN = ['.....g....', '....igg...', 'm...ihgg..', 'hm..ihhgg.', 'ih.iihhd..', '.ihiihhd..', '.ihggihd..', '..hhggd...', '...ddd....']
+BLAST = [((8, 3), (9, 3), (10, 4), (11, 5), (11, 6)), ((10, 1), (11, 1), (12, 1), (13, 2), (14, 3), (14, 4), (14, 5))]
 
 
 def roar_mark(t):
     """A war horn, and its blast going out in two rings."""
-    air, cel = Cel(16, 16), Cel(16, 16)
-    for r, tones, a0, a1 in ((4, (4, 3, 2, 0, 0, 0), -1.3, -.26), (6.6, (0, 4, 3, 2, 0, 0), -1.12, -.44)):
-        tone = tones[int(t * 6 + .5)]
-        if tone:
-            for a in np.arange(a0, a1, .04):
-                bit(air, 9.2 + r * math.cos(a), 7.6 + r * math.sin(a), 1, C('red', tone))
+    air, cel, beat = Cel(16, 16), Cel(16, 16), int(t * 6 + .5)
+    for blast, tones in zip(BLAST, ((4, 3, 2, 0, 0, 0), (0, 4, 3, 2, 0, 0))):
+        for x, y in blast if tones[beat] else ():
+            air.dot(x, y, C('red', tones[beat]))
     air.outline()
-    cel.map(1, 4 if t < .3 else 5, HORN, {'g': C('gilt', 3), 'm': C('gilt', 3), 'i': C('ivory', 4), 'h': C('ivory', 2), 'd': C('ivory', 1)})
+    cel.map(1, 5 if beat < 2 else 6, HORN, {'g': C('gilt', 3), 'm': C('gilt', 3), 'i': C('ivory', 4), 'h': C('ivory', 2), 'd': C('ivory', 1)})
     cel.outline()
     return over(air, cel)
 
@@ -616,16 +620,15 @@ def clock_mark(t):
 
 
 def mound(t):
-    """The ground humped up over a digger: slabs that shift against each other on it, a black crack between."""
+    """The ground humped up over a digger: slabs of unlike sizes that shift against each other, a black crack between."""
     cel = Cel(16, 16)
-    X, Y = field(cel)
     up = .5 + .5 * math.sin(TURN * t)
-    hump = (np.hypot((X - 8) / 6.7, (Y - 14) / 8) < 1) & (Y < 14)
-    cel.fill(hump, 'soil', np.where(X - Y * .4 < 4, 3, 2))
-    cel.fill(hump & (Y > 13), 'soil', 1)
-    facet(cel, [(4, 11), (8, 5.6), (12, 10), (9, 13)], 'ink', 0)
-    plate(cel, tipped([(9.2, 9.8), (9.4, 6.4), (12.4, 8.4), (12.6, 11.4)], 1.7 * (1 - up), -2.2), 1.2, 3)
-    plate(cel, tipped([(2.6, 11), (4.6, 7), (8.6, 5.2), (7.6, 10)], 1.7 * up, -.7), 1.6)
+    facet(cel, [(1.2, 13), (2.6, 10.4), (5, 8), (11, 8.6), (13.4, 10.8), (14.6, 13), (12.6, 14), (9, 13.2), (6, 14.4), (3, 13.6)], 'soil', 1)
+    facet(cel, [(1.2, 13), (2.6, 10.4), (5, 8), (7, 9), (4, 13)], 'soil', 3)
+    facet(cel, [(4, 12), (7, 4.6), (10.4, 7), (12, 11), (8, 13)], 'ink', 0)
+    plate(cel, tipped([(9.4, 10.2), (10, 7.4), (13, 8.6), (13.2, 11)], 1.8 * (1 - up), -1.9), 1.4, 3)
+    plate(cel, tipped([(2.6, 11), (3.8, 7), (7.4, 4.8), (8.6, 6.4), (7.6, 10.8)], 1.8 * up, -.9), 1.8)
+    plate(cel, tipped([(6.4, 12.4), (9, 10.8), (11.6, 12), (9, 13.4)], 1.4 * (1 - up), -1.5), 1)
     cel.outline()
     return cel
 
@@ -634,13 +637,13 @@ SPELLS = {
     'arrow': {'frames': [arrow(i / 4) for i in range(4)], 'fps': 14, 'loop': True, 'glow': False, 'at': [8, 10]},
     'ice_arrow': {'frames': [ice_arrow(i / 6) for i in range(6)], 'fps': 14, 'loop': True, 'glow': False, 'at': [8, 10]},
     'stomp': {'frames': [stomp(i / 8) for i in range(8)], 'fps': 16, 'loop': True, 'glow': False, 'at': [12, 10]},
-    'ice_crystals': {'frames': [ice_crystals(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 18]},
-    'rock_spike': {'frames': [rock_spike(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 26]},
-    'rock_shards': {'frames': [rock_shards(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [24, 27]},
-    'divine_heal': {'frames': [divine_heal(i / 11) for i in range(12)], 'fps': 14, 'glow': True, 'at': [16, 24]},
-    'vitality_heal': {'frames': [vitality_heal(i / 12) for i in range(13)], 'fps': 14, 'glow': False, 'at': [16, 24]},
-    'light_barrier': {'frames': [light_barrier(i / 13) for i in range(14)], 'fps': 14, 'glow': True, 'at': [16, 24]},
-    'muscle_up': {'frames': [muscle_up(i / 12) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24]},
+    'ice_crystals': {'frames': [ice_crystals(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 18], 'ground': 10},
+    'rock_spike': {'frames': [rock_spike(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 26], 'ground': 10},
+    'rock_shards': {'frames': [rock_shards(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [24, 27], 'ground': 9},
+    'divine_heal': {'frames': [divine_heal(i / 11) for i in range(12)], 'fps': 14, 'glow': True, 'at': [16, 24], 'ground': 11},
+    'vitality_heal': {'frames': [vitality_heal(i / 12) for i in range(13)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
+    'light_barrier': {'frames': [light_barrier(i / 13) for i in range(14)], 'fps': 14, 'glow': True, 'at': [16, 24], 'ground': 11},
+    'muscle_up': {'frames': [muscle_up(i / 12) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'haste': {'frames': [haste(i / 13) for i in range(14)], 'fps': 14, 'glow': False, 'at': [16, 24]},
     'roar_mark': {'frames': [roar_mark(i / 6) for i in range(6)], 'fps': 10, 'loop': True, 'glow': False, 'at': [8, 8]},
     'clock_mark': {'frames': [clock_mark(i / 8) for i in range(8)], 'fps': 10, 'loop': True, 'glow': False, 'at': [8, 8]},
