@@ -10,7 +10,7 @@ extends RefCounted
 ## and a walker that stops holds its last step a breath before settling, so a
 ## hitch in the input or the chase never flashes the idle.
 ##
-## Shade's Puny Characters draw eight ways, the four between the four too
+## The figures' sheets draw eight ways, the four between the four too
 ## (PIX-293). A sheet that draws them walks a diagonal facing it and turns
 ## through them: a quarter turn shows the way between a moment, so down then
 ## right reads as one smooth step, not a snap. Tom found the hero sliding
@@ -38,7 +38,7 @@ const TURN_HOLD := 0.6
 const VECTORS := {"down": Vector2.DOWN, "right": Vector2.RIGHT, "up": Vector2.UP, "left": Vector2.LEFT}
 const OPPOSITE := {"down": "up", "up": "down", "left": "right", "right": "left"}
 ## The eight ways a walker can be drawn, round from down as the rows of
-## Shade's Puny Characters run (PIX-293): each way, then the one between it
+## the figures' sheets run (PIX-293): each way, then the one between it
 ## and the next.
 const EIGHT := ["down", "down_right", "right", "up_right", "up", "up_left", "left", "down_left"]
 ## How far a walker drawn eight ways may head off the way it's drawn before

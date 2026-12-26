@@ -12,7 +12,7 @@ const SCREENS := [
 	# Options and the saves, for a finger: it had no way to them.
 	["menu", "Pause"],
 ]
-## What the menu's icons stand in (32, Shade's 16 at 2x).
+## What the menu's icons stand in (32: 16 at 2x).
 const ICON := 32
 
 var dock: HudDock

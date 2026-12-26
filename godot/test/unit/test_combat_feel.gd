@@ -715,8 +715,7 @@ func test_a_foe_come_round_below_steps_back_out() -> void:
 	var hero := _cornered()
 	var at := hero.global_position
 	var foe: Node = _yeti(hero, at + Vector2(20, 0), "goblin_spear")
-	# As deep as the paid art's spearman stops (Shade's CC0 one stops at its
-	# edge all round).
+	# As deep as the spearman stops.
 	foe.stance.depth = foe.stance.farthest
 	var beside := Vector2.RIGHT.rotated(deg_to_rad(5.0))
 	var under := Vector2.RIGHT.rotated(deg_to_rad(70.0))

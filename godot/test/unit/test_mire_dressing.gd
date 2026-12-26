@@ -193,7 +193,7 @@ func test_wisps_float_over_the_fen_apart() -> void:
 			assert_gte(maxi(absi(at.x - other.x), absi(at.y - other.y)), 8, "wisps %s and %s far apart" % [at, other])
 
 
-## Drawn: what stands blocks its cells, the walks are Shade's planks over
+## Drawn: what stands blocks its cells, the walks are planks over
 ## the fen's water, shallow and waded beside them (PIX-548) and nowhere
 ## else, the wisps are out only at night, each with its soft light.
 func test_the_fen_drawn() -> void:
@@ -209,7 +209,7 @@ func test_the_fen_drawn() -> void:
 	for cell: Vector2i in laid["blocks"]:
 		assert_true(map.covered.has(cell), "%s blocked" % cell)
 	assert_false(laid["trees"].is_empty(), "trees drawn")
-	# The walks drawn as bridges (PIX-519): Shade's planks the way each runs,
+	# The walks drawn as bridges (PIX-519): planks the way each runs,
 	# over the fen's water, on cells the hero still walks as before.
 	var look := view.look()
 	for walk: Rect2i in laid["walks"]:
@@ -218,7 +218,7 @@ func test_the_fen_drawn() -> void:
 			assert_true(map.is_walkable(cell), "and walked at %s" % cell)
 			assert_ne(map.tile_at(cell), "bridge", "the map's own cell kept at %s" % cell)
 			assert_eq(PunyTerrain.ground_at(look, cell), "river", "the fen's water under its planks at %s" % cell)
-			assert_ne(view.objects_layer.get_cell_source_id(cell), -1, "Shade's planks laid at %s" % cell)
+			assert_ne(view.objects_layer.get_cell_source_id(cell), -1, "planks laid at %s" % cell)
 	for cell: Vector2i in laid["wet"]:
 		assert_eq(String(look[cell]), "water", "the fen's shallows beside a walk at %s" % cell)
 		assert_true(map.is_walkable(cell), "waded through at %s" % cell)

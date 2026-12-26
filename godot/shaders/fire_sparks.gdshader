@@ -2,7 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 // Sparks off a burning house (PIX-327, FireArt.air): single art pixels born
 // among the flames, climbing fast, wobbling, carried downwind, and cooling
-// as they go, in Shade's fire colours (yellow, orange, red, then out). Each
+// as they go, in the fires' colours (yellow, orange, red, then out). Each
 // spark's slot is born somewhere new every time round. Drawn from the
 // world's clock alone, so a stepped run draws them the same every time, and
 // held still with the clock under Reduce motion. Never darkened by the night.

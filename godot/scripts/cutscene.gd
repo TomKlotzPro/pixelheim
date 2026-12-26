@@ -1063,7 +1063,7 @@ func _write(text: String) -> void:
 	_raise_strip(rows)
 
 
-## One of Shade's sprites on stage: still at `at` (its last frame with
+## A sprite on stage: still at `at` (its last frame with
 ## `last`, a fallen hero), or crossing from `from` to `to`. On the world's
 ## stage it stands on a world cell (`cell`) at the world's scale, and may
 ## cross to another (`to_cell`). A step naming an actor (`name`) already

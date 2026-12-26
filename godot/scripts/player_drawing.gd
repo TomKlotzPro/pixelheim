@@ -4,7 +4,7 @@ extends RefCounted
 ## How the hero is drawn: their sprite, what hangs on it (the lantern in
 ## their hand, the shadow under their feet, an ailment's icon over their
 ## head), the squash it springs back from, and the ghosts a roll leaves. The
-## sprite is Shade's Puny sheet for the hero's role (Figures): idle, walk,
+## sprite is the sheet of the hero's role (Figures): idle, walk,
 ## hurt and death in four directions, and the attack of the weapon in hand
 ## (sword, staff or bow; the role's own when bare-handed), which carries the
 ## weapon. The player and its other pieces say when; this builds the nodes as
@@ -122,7 +122,7 @@ func show_shadow(shown: bool) -> void:
 	_shadow.visible = shown
 
 
-## Plays `anim` the way the hero faces. Shade draws all four directions, so
+## Plays `anim` the way the hero faces. The sheets draw all four directions, so
 ## there's no mirroring. The walk is the gait's; anything else played takes
 ## the hero out of it. The hero stands the way the walk left them, a diagonal
 ## too; a swing, a hurt or a fall turns them to the way they face.

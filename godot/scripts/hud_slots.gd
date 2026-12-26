@@ -50,7 +50,7 @@ func _init(of: HudDock) -> void:
 
 
 ## A stamp per skill key, unseen while it holds none: the skill's icon
-## (Shade's, ItemIcons) on its bright ground, faded and postmarked while it
+## (ItemIcons) on its bright ground, faded and postmarked while it
 ## can't be cast; its key on a cap over its top edge; after a cast a veil over
 ## every icon draws back up as the skills' shared turn runs out. A
 ## click casts it too. A skill with no icon shows its initials. After them, the

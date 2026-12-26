@@ -366,7 +366,7 @@ func test_a_door_in_the_rock_is_a_gate() -> void:
 	], {Vector2i(2, 1): {"kind": "map", "mapId": "vault_1", "x": 3, "y": 9, "barred": "vault"}})
 	var way: Dictionary = Ways.on(data)[0]
 	assert_eq(way["kind"], "gate")
-	assert_true(way["rock"], "set in the rock: drawn as Shade's castle gate, barred while the story bars it")
+	assert_true(way["rock"], "set in the rock: drawn as a castle's gate, barred while the story bars it")
 
 
 func test_arriving_faces_away_from_the_way_back_onto_open_ground() -> void:

@@ -36,7 +36,7 @@ const WALKS: Array[Rect2i] = [
 	Rect2i(5, 24, 7, 2), Rect2i(16, 26, 2, 10), Rect2i(26, 34, 5, 2), Rect2i(14, 14, 4, 2), Rect2i(14, 16, 2, 8),
 	Rect2i(44, 18, 2, 6),
 ]
-## The stilt huts, by their left cell (HUT_WIDE cells wide at Shade's
+## The stilt huts, by their left cell (HUT_WIDE cells wide at the
 ## houses' scale, PIX-557; their door over a walk), each over a pool of
 ## the fen's water, its row and the one behind; HUT_DEEP rows blocked, its
 ## own and those its raised house stands over (PIX-557's review: waded or

@@ -7,7 +7,7 @@ Read before playing the game from a shell, and before changing `tools/play.py` o
 ## Set-up, once per worktree
 
 ```sh
-bash godot/tools/paid_art.sh                              # the bought icons and sounds, linked in, never committed
+bash godot/tools/paid_art.sh                              # the bought sounds, linked in, never committed
 godot --headless --audio-driver Dummy --path godot --import
 mkdir -p godot/export/web                                 # the export won't make it
 godot --headless --path godot --export-release Web export/web/index.html
@@ -17,7 +17,7 @@ python3 -m venv /tmp/pw && /tmp/pw/bin/pip install playwright==1.56.0
 
 - Run `play.py` with that Python. It drives the Chrome already installed.
 - **Export again after every change to the game.** The page plays the last export, not your scripts.
-- The export and the pictures show bought art: neither is ever committed.
+- The export holds bought sound: never committed.
 
 ## The commands
 

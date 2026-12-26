@@ -2,8 +2,7 @@ extends GutTest
 ## The hubs grow (PIX-324): the place at the end of each post road with a
 ## waystation grows in three steps as its road carries the post, at the same
 ## marks for every road beside the signposts' and the waystation's; each
-## step stands on the place's own map where it says, in no one's way, drawn
-## in Shade's inks; handing the post over says what grew, and the place has
+## step stands on the place's own map where it says, in no one's way, drawn; handing the post over says what grew, and the place has
 ## a tour of each new step once; and what's toured comes back from a save.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")

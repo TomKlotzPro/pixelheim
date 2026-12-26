@@ -623,7 +623,7 @@ func take_hit(damage: int) -> int:
 	return took
 
 
-## Down on the ground, the wheel beside him: Shade draws the villagers only
+## Down on the ground, the wheel beside him: the villagers are drawn only
 ## standing, so he is his own figure with its legs folded away, as a wader's
 ## are under the water (fighter.gdshader's `wade`).
 func _sit_down() -> void:

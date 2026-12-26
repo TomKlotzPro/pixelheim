@@ -4,8 +4,7 @@
 
 # The scenery's shadows (PIX-449): the lamps, trees, bushes and houses cast
 # them by day, at full strength at noon, fainter at dusk, none at night; the
-# Deepwood's woods (the Medieval Age's trees: Shade's free ones carry their
-# own).
+# Deepwood's woods (their trees).
 shadows-noon | --map town --at 40,13 noon | map=town shadows=standing [1-9]\d* houses \d+ sun 100 | town
 shadows-dusk | --map town --at 40,13 dusk | map=town shadows=standing [1-9]\d* houses \d+ sun [1-9]\d | town
 shadows-night | --map town --at 40,13 night | map=town shadows=standing [1-9]\d* houses \d+ sun 0 | town night

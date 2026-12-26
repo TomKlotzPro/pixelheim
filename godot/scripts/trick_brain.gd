@@ -904,7 +904,7 @@ static func plus_texture() -> ImageTexture:
 	return _plus
 
 
-## The orc at the back of its pack roars (the tell: its war cry, Shade's
+## The orc at the back of its pack roars (the tell: its war cry, a
 ## flexing arm over its head, and with motion it rears up twice), then its
 ## pack hits `power` times as hard (`fighter["rallied"]`, which
 ## Bestiary.monster_attack_damage reads) until the hero strikes the loud one
@@ -1161,7 +1161,7 @@ func _burst(shape: PackedVector2Array) -> void:
 
 
 ## The smugglers' gunner (PIX-646) reloads where it stands (the tell: a
-## clank, Shade's clock over its head, and with motion it tamps its charge
+## clank, a clock over its head, and with motion it tamps its charge
 ## twice), then a lane is marked
 ## from it down the way to the hero (Telegraph: clear warnings' stripes)
 ## while it takes aim, its gun levelled and glowing as its shot's tell; at
@@ -1230,7 +1230,7 @@ func _take_aim() -> void:
 	_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _fire)
 
 
-## The lane struck: the volley down all of it, with Shade's smoke at the
+## The lane struck: the volley down all of it, with smoke at the
 ## gun and a small shake, biting whoever still stands in it; its next shot
 ## a whole while off.
 func _fire(shape: PackedVector2Array) -> void:

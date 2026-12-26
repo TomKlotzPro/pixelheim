@@ -2,7 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 // The coals on a burning house's fallen floor (PIX-327, FireArt.air): here
 // and there a pixel or two of the ash still alight, each breathing on its own
-// slow beat, dark, then red, then orange, in Shade's colours, in steps.
+// slow beat, dark, then red, then orange, in the fires' colours, in steps.
 // Never darkened by the night; held still with the clock under Reduce
 // motion.
 

@@ -2,13 +2,13 @@ class_name Jetty
 extends MapLayer
 ## areas: travel field night +saltmere*
 ## A pier standing in the sea (PIX-521, the audit of the world's small art:
-## Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no
+## Saltmere's jetty was bridge planks laid flat on open sea, « no
 ## piles, no shadow on the water, no head at the end and no mooring posts,
 ## and the moored boats tied to nothing »). Every `dock` cell on the sea, on
 ## any map: a pile in the water under each side of its deck, where the sea
 ## already froths round a post (region_tint's pier_posts), mirrored by
 ## shaders/reflections.gdshader; under an end over the water, the legs
-## Shade's planks show carried down into it; the deck's shade on the water
+## the planks show carried down into it; the deck's shade on the water
 ## along its east side and under its end, by day; a bollard on each end of
 ## its head (the cells its planks run across at its end: the map's own, and
 ## PunyTerrain.span_axis lays them); and a rope from each moored boat

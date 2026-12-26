@@ -247,4 +247,4 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 ## Icons
 
-`assets/puny/icons.json` maps each item, skill, ailment, stat and screen to its picture; `ItemIcons` reads it. The pictures are bought, and being redrawn. A new item needs its line there (`test_item_icons`). A skill's strips in play are `SkillFx`'s.
+`tools/hand/icons.py` packs every icon: a thing small (16 px, `ItemIcons.texture`) and large (28 px, `ItemIcons.large`), a skill, a small mark. A new item or skill needs its drawing in an `icons_*.py` family, then `icons.py pack` (`test_item_icons`). A fight's strips are `tools/hand/spells.py`'s, laid by `SkillFx` as `skill_look.json` says.

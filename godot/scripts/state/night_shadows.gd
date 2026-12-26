@@ -38,7 +38,7 @@ const TALL := ["mountain", "wall", "rock", "wreck", "sealed", "statue", "door_sh
 ## no sliver of light runs through its shadow.
 const WIDER := 2.0
 ## A picture no taller than a cell is too low to cast (a tuft, a sheaf, a
-## log) unless it is a tree's or a rock's (`tall`: Shade's free trees are a
+## log) unless it is a tree's or a rock's (`tall`: the smallest trees are a
 ## cell tall); what casts does from a foot this share of its width, at
 ## least and at most so many pixels across, and this deep.
 const LOW := 16.0

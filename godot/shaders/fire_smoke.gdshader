@@ -2,7 +2,7 @@ shader_type canvas_item;
 // The smoke off a burning house (PIX-327, FireArt.air): puffs of it rising
 // one after another from the house, swelling as they climb, leaning downwind
 // and wavering, fraying into air and gone near the top; each a lumpy
-// round in whole art pixels and Shade's greys, pale where it faces up and
+// round in whole art pixels and greys, pale where it faces up and
 // left, darker under. The youngest puff, nearest the fire, is in front. It
 // moves in steps, as the flames do; lit as the world is (the night darkens
 // it, the fire under it warms it), held still with the clock under Reduce

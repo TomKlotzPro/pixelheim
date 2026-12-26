@@ -17,7 +17,7 @@ const RANGE := 8.0 * TILE
 const REACH := 9.0
 ## A gun's ball.
 const BALL := Color(0.95, 0.92, 0.8)
-## The dark rim Shade draws round his figures: a shot reads on the pale
+## The dark line round every figure: a shot reads on the pale
 ## path as on the grass (PIX-470: the ball was one cream pixel on the sand).
 const RIM := Color("1a1410")
 ## A gun's flash, aimed the way its ball goes, and how long it shows.
@@ -65,7 +65,7 @@ func _ready() -> void:
 			add_child(flame)
 
 
-## A gun's ball, drawn here (Shade has none), flying `along` a way: in a
+## A gun's ball, drawn here, flying `along` a way: in a
 ## dark rim with its smoke behind it, a few pixels long, on the grid, so it
 ## stays crisp whichever way it flies.
 static func ball(along: Vector2) -> CanvasItem:

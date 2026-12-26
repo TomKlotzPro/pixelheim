@@ -29,7 +29,7 @@ const KINDS := ["ash", "frost", "mire", "coast", "woods"]
 const FEN_REACH := 4
 const DRAWN := ["ash", "frost", "mire", "coast"]
 ## Each air's colour mood: a tint, its saturation and its contrast. The open
-## land keeps Shade's colours.
+## land keeps its own colours.
 const MOODS := {
 	"": [Color(1, 1, 1), 1.0, 1.0],
 	"ash": [Color(1.0, 0.93, 0.86), 0.86, 1.05],

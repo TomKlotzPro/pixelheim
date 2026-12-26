@@ -17,7 +17,7 @@ class_name EntranceArt
 ## - the ice cave's stair down through Liane's floor: frost creeping out
 ##   over the boards and the carpet round it, and the cold's pale light
 ##   coming up it (shaders/stair_frost.gdshader). The Greyhold cellars'
-##   stair in the keep is Shade's royal stairwell already (PIX-256).
+##   stair in the keep is a royal stairwell already (PIX-256).
 ## No signpost, no name box (PIX-269): the land and what was built in it.
 ## The cliff round each cave mouth runs on unbroken in the map itself
 ## (blackiron, saltmere), so the mouth sits in the rock's face.

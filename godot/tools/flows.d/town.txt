@@ -71,7 +71,7 @@ gate-in | --map overworld --at 48,39 --walk d,d,d fades --wait 0.4 | map=town ce
 # floor, gone at night when its candles burn.
 inn-day | --map town_inn | lamplight=posts 0/0 panes 0 flames 0 beams \d+ | rooms
 inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 0 | rooms night
-# Every room entered (PIX-318): each drawn from the Medieval Age, walls and
+# Every room entered (PIX-318): each drawn whole, walls and
 # a floor, the stair down in the keep and the observatory.
 rooms | --map observatory rooms | map=observatory rooms=furnished 9/9 stairs keep,observatory | rooms
 # Back from the board with the village rebuilt, faded in from the dark (PIX-238).

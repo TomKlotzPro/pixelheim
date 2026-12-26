@@ -1,6 +1,6 @@
 class_name Streets
 ## areas: town travel +town-age* +greyhold* +frostgate* +overworld*
-## Paving in the Medieval Age's stone (PIX-307). The audit found
+## Paving in stone (PIX-307). The audit found
 ## Pixelheim's street and square flat yellow dirt from the Ashes to the City
 ## (its "lamplit avenues" dirt with a tiny fountain), Greyhold's courtyard
 ## flat grey with dithered paths on it, and the Frostgate's road a blur. Now
@@ -164,7 +164,7 @@ static func look_at(area: Dictionary, tier: int) -> String:
 ## water at a side (PunyTerrain.WATERS): none on a settlement's map
 ## (PIX-390). Tom found Pixelheim's south street running straight into its
 ## river, the kerb on the water; a grassy bank lies between them now, with
-## Shade's shore and reeds at its foot (Scatter's `bank`).
+## a shore and reeds at its foot (Scatter's `bank`).
 static func on_water(grid: Dictionary, paved: Dictionary) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	for cell: Vector2i in grid:

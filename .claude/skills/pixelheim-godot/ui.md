@@ -2,7 +2,7 @@
 
 Read before adding or changing a screen, a page, a list, a button, words over the world, a key or a sound.
 
-**Every menu is a page of one drawn book, every small panel a paper from the same desk, both in our own hand** (`hand.md`). Only the item and skill icons are bought.
+**Every menu is a page of one drawn book, every small panel a paper from the same desk, both in our own hand** (`hand.md`).
 
 Flags, flows and pictures are in `verify.md`, the words themselves and their French in `story.md`.
 

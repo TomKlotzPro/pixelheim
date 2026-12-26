@@ -186,7 +186,7 @@ func _on_bare_wall(map: MapData, cell: Vector2i, said: String) -> void:
 
 
 func test_barrels_and_crates_are_at_the_folk_s_scale() -> void:
-	# Shade's barrel stood 16 px, as tall as the villager (14) beside it; ours
+	# The first barrel stood 16 px, as tall as the villager (14) beside it; one
 	# may be as tall as a villager, never taller than they and a hat.
 	for kind: String in ["barrel", "crate"]:
 		for map_id: String in ["town", "overworld"] + MAPS:

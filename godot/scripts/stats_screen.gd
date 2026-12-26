@@ -9,7 +9,7 @@ extends BookPage
 ## hang beside the star, bought the same way with its spare points (PIX-217).
 ## C or Esc closes it.
 
-## The icon of a stat, a weapon or a pool: Shade's 16x16, a pixel of it one
+## The icon of a stat, a weapon or a pool: 16x16, a pixel of it one
 ## of the art's, its middle on the mark.
 const ICON := Vector2(8, 8)
 ## A place is pressed over this much round its middle, in the art's pixels:

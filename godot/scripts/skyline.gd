@@ -2,14 +2,14 @@ class_name Skyline
 ## areas: travel field
 ## The village seen from outside (PIX-248). The overworld holds Pixelheim as
 ## one block of roof inside a rampart, and it used to be drawn as a keep
-## among Shade's one-tile house icons, on every other cell, in teal and red
+## among one-tile house icons, on every other cell, in teal and red
 ## roofs the village doesn't have: nothing of the place the hero walks in.
 ## Now the block is the village itself, small: the town map as it stands
 ## (its ruins, its rebuilt houses, what each age added) read into the block
 ## cell by cell - every house drawn small, by the same hand and with the same
 ## roof as from its own street (HouseArt, tools/hand/houses_far.py), its
 ## windows lit at night and smoke from its chimneys; the river and its bridge,
-## the streets, the fields and the woods on Shade's ground; ash and charred logs
+## the streets, the fields and the woods; ash and charred logs
 ## where a house still lies burnt; and one ring of the town's own rampart
 ## round it, its gatehouse where the road comes in as the town draws it
 ## (Rampart: the same stone, towers, raised portcullis, and as scorched while
@@ -33,7 +33,7 @@ const TOWN_ROWS := [0, 2, 5, 8, 11, 14, 17, 20, 23, 26, 28, 32]
 ## fields outside (PIX-248).
 const FIELDS_OUTSIDE := 4
 ## What the town's tiles read as from afar; the rest is grass. The shrine's
-## wooded hill reads as its woods: Shade's cliffs, three times too big for
+## wooded hill reads as its woods: the land's cliffs, three times too big for
 ## it, stood about like hedges.
 const READS := {
 	"water": "water", "bridge": "water", "dock": "water",

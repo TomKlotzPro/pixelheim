@@ -63,7 +63,7 @@ func test_rain_falls_on_the_open_land_only() -> void:
 
 func test_each_air_has_a_colour_mood_and_night_takes_colour() -> void:
 	var plain := Weather.mood({}, 0.0)
-	assert_eq(plain[0], Color(1, 1, 1), "the open land keeps Shade's colours")
+	assert_eq(plain[0], Color(1, 1, 1), "the open land keeps its colours")
 	assert_eq(plain[1], 1.0)
 	assert_eq(Weather.mood({}, 1.0)[1], Weather.NIGHT_SATURATION, "the night is greyer")
 	var ash := Weather.mood({"ash": 1.0, "frost": 0.0}, 0.0)

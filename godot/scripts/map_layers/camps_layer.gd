@@ -126,7 +126,7 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 		# Its neighbour wears a wanted poster: the bounties (PIX-156).
 		view.camps[Town.bounty_board()] = {"kind": "board", "wanted": true}
 		# A festival day's tents (PIX-159), wherever the ground is open, each
-		# whole across two cells (TentArt). Shade's one-tile ones were his
+		# whole across two cells (TentArt). The first, of one tile, were
 		# houses' gables, open where the wall goes on below, and on the
 		# square's border its flags' edge ran right under them: Tom saw their
 		# lower half cut off (test_square).

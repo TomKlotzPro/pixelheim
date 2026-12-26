@@ -12,7 +12,7 @@ const ROLE_ATTACKS := {
 	"mage": "staff", "necromancer": "staff", "ranger": "bow",
 }
 ## The attack a worn weapon swings (PIX-172), by its catalog sprite: blades,
-## daggers and heads swing (Shade's throw columns draw no weapon, so a dagger
+## daggers and heads swing (a throw draws no weapon, so a dagger
 ## slashes), bows draw, staves and wands cast. Bare hands keep the role's own.
 const WEAPON_ATTACKS := {
 	"sword": "sword", "axe": "sword", "hammer": "sword", "dagger": "sword",

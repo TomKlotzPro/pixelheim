@@ -38,7 +38,7 @@ static func find(item: String, cell: Vector2i) -> Node2D:
 	return pickup(WorldArt.texture("things", "letter" if item == "oak_letter" else "find_" + item), cell, 1.0)
 
 
-## Something lying on the ground to pick up (PIX-286): Shade's 16 px icon at
+## Something lying on the ground to pick up (PIX-286): its 16 px icon at
 ## half its size, half a cell and smaller than the hero's head (at full size
 ## a herb lay as big as the hero), on a small shadow, lifting a pixel off it
 ## and down again, with a glint that comes and goes, so it reads as

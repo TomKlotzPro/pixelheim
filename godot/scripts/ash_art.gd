@@ -1,10 +1,9 @@
 class_name AshArt
 ## areas: travel field +blackiron* +overworld* +mountain_road*
-## What burnt land and a mine stand in that Shade's sheets don't draw
+## What burnt land and a mine stand in
 ## (PIX-308): the timber shoring at a working's face, boarded across; spoil
-## heaped at its foot; what is left standing of a burnt stead. Drawn here a pixel a letter in his manner (a dark
-## outline, light from the top left) and in his dungeon sheet's woods, so
-## they sit beside his art as his: our own, drawn in code on purpose.
+## heaped at its foot; what is left standing of a burnt stead. Drawn here a pixel a letter: a dark
+## outline, light from the top left.
 
 ## The colours: K his dark outline; the burnt wood, charred to grey where
 ## the light catches it (N X P); ash heaped at a foot (Q U); timber, his

@@ -2,7 +2,7 @@ class_name CompanionRail
 extends MapLayer
 ## areas: story field
 ## The rail Bram leaves by the road at Blackiron as he goes home. Three
-## lengths of Shade's log fence, the ones his own fence in Pixelheim is
+## lengths of the log fence, the ones his own fence in Pixelheim is
 ## built from, at elbow height, where `Company.mark` says; E leans on it.
 
 const RAIL := ["fence_2", "fence_10", "fence_8"]

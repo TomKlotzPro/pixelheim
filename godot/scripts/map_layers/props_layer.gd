@@ -13,7 +13,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 	slices.add("plan_props", func() -> void: _plan_props(view))
 
 
-## Outdoors, Shade's props stand where the web's did (MapProps): what they
+## Outdoors, the props stand where the web's did (MapProps): what they
 ## stand on blocks, even ground the web left open (the fountain's basin).
 ## The packs' camps and the town's boards, stalls and tent follow
 ## (CampsLayer.planning).

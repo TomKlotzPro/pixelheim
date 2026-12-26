@@ -975,7 +975,7 @@ func test_one_at_the_back_roars_and_its_pack_hits_harder() -> void:
 	_run(loud, 1.2 + TICK)
 	assert_eq(loud.trick.state, "roar", "the one waiting its turn roars")
 	assert_eq(loud.mode, "cast", "and stands to")
-	assert_not_null(loud.trick._flex, "a mark over its head: Shade's flexing arm")
+	assert_not_null(loud.trick._flex, "a mark over its head: a flexing arm")
 	assert_true(loud.trick._flex.is_playing(), "flexing")
 	_assert_on_its_head(loud, "the arm")
 	loud.drawing.tick()
@@ -1115,7 +1115,7 @@ func test_a_stun_breaks_a_roar_and_the_pack_never_rallies() -> void:
 	assert_false(orcs[0].fighter.has("rallied"), "nobody rallied")
 
 
-## Where a trick's mark is drawn (the frame's ink, Shade's strips leave rows
+## Where a trick's mark is drawn (the frame's ink: a strip leaves rows
 ## clear under it), from its foe's feet.
 func _mark_ink(foe: Node) -> Rect2:
 	var mark: AnimatedSprite2D = foe.trick._flex
@@ -1365,7 +1365,7 @@ func test_a_gunner_reloads_then_fires_a_volley_down_a_marked_lane() -> void:
 	assert_eq(gunner.trick.state, "reload", "the tell: it reloads")
 	assert_eq(gunner.mode, "cast", "where it stands")
 	assert_eq(_marks().size(), 0, "no lane yet")
-	assert_not_null(gunner.trick._flex, "Shade's clock over its head")
+	assert_not_null(gunner.trick._flex, "a clock over its head")
 	assert_true(gunner.trick._flex.is_playing(), "its hand going round")
 	_assert_on_its_head(gunner, "the clock")
 	await wait_physics_frames(3)

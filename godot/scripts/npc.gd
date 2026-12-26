@@ -126,7 +126,7 @@ func _ready() -> void:
 ## Lying pinned under a burning beam on the Night of Ash (PIX-515: Bram
 ## stood in the street with no beam while his line said he lay under one).
 ## He lies on his back, head to the west: his standing figure turned on its
-## side (the Medieval Age's folk are drawn only standing, and a Puny
+## side (the folk are drawn only standing, and a
 ## figure's fall is cut where no dye reaches: he fell in another man's
 ## clothes). The beam is AshArt's charred log lying east to west along his
 ## legs and lower body, as the Ash's fallen logs lie, his head and chest
