@@ -7,6 +7,7 @@ import rig
 from kit import *
 
 HERE = os.path.join(WORLD, 'hero')
+WORN = worn('tan', 'cocoa', 'chestnut', 'hair', 'jet', 'straw', 'silver', 'boot', 'stone')  # but what its palette swaps look for
 R = {'R': C('red', 3), 'r': C('red', 2), 'x': C('red', 1), 'o': C('red', 4)}
 W = {'w': C('plaster', 5), 'W': C('plaster', 4), 'v': C('plaster', 3)}
 L = {'1': C('timber', 1), '2': C('timber', 2), '3': C('timber', 3), '4': C('timber', 4), '5': C('timber', 5), 'g': C('flame', 2)}
@@ -459,14 +460,14 @@ def helm(name):
 
 
 def body(name, clothes, extra):
-    grid(os.path.join(HERE, 'body_' + name), arms.layer(lambda f, i: rig.body(f, i, clothes, extra=extra)))
+    grid(os.path.join(HERE, 'body_' + name), arms.layer(lambda f, i: rig.body(f, i, clothes, extra=extra)), WORN)
 
 
 def head(name, maps, worn=None):
     def draw(f, i):
         p = rig.pose(f, i)
         return rig.seat(p, *maps[f], over=worn(p) if worn else None)
-    grid(os.path.join(HERE, 'head_' + name), arms.layer(draw))
+    grid(os.path.join(HERE, 'head_' + name), arms.layer(draw), WORN)
 
 
 def hung(p):

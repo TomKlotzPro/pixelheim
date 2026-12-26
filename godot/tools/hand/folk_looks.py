@@ -317,7 +317,7 @@ WHO['alchemist'] = dict(
                    .HjhfefffefshjhJ.
                    HhhhfefffefshhjJ.
                    .hjhpfffffpshjj..
-                   ..jhffWWWWfsjJ...
+                   ..jhfffmmmfsjJ...
                    ....sffffffs.....''')),
           (0, R('''..xxx............
                    .xXXxx...........
@@ -461,7 +461,7 @@ WHO['child'] = dict(
                    .....HhhHhhjj....
                    ....fhfefffefsf..
                    ....ffFefffefss..
-                   .....pfWWWWfps...
+                   .....pffmmffps...
                    ......sfWWfss....''')),
           (0, R('''.....55444333....
                    .....55443333....
@@ -539,7 +539,7 @@ WHO['tomas'] = dict(
                .HWWWHhffHWWWHhh.
                ..ffFefffefssfs..
                ...sfefffefsss...
-               ....pfRppfps.....
+               ....pfsppfps.....
                ....sffpfffss....
                .....sfmmmss.....
                ......sffss......'''),
@@ -963,7 +963,7 @@ WHO['wenna'] = dict(
                wvfwwfffwwsvwv
                WwffefffefsvWv
                wvfefefefesswv
-               .lfpfRrfffpsl.
+               .lfpfssfffpsl.
                ..lffmmmmffl..
                ....fmWmmf....
                .....ssss.....'''),
@@ -1001,11 +1001,11 @@ WHO['hob'] = dict(
                ..HHHhHhhhh..
                .HHhhhhhhhhj.
                .HhhhfhRRhhj.
-               .hhfffRRprjj.
-               .hffffprrfsj.
+               .hhfffssprjj.
+               .hffffpssfsj.
                FffefffefssFf
                sffefffefsssS
-               .srrfffrrsss.
+               .srrfffsssss.
                ..fffmmffss..
                ...sffffss...'''),
           R('''..H.HhHhh....
@@ -1016,7 +1016,7 @@ WHO['hob'] = dict(
                .hhhjhjfffff.
                .hjhFfsfffeff
                .jjhsfsfffefff
-               ...jssffrrff.
+               ...jssffssff.
                ....sssfffmm.
                .....ssffff..'''),
           R('''...h.HhH.H...
@@ -1030,7 +1030,7 @@ WHO['hob'] = dict(
                .rjjhjjhjjrs.
                ..rrrrrrrss..
                ...rrrrrss...''')),
-    over={0: (-4, 0, R('..frrs.. ...rr... ........ ........ ........ TuTuTuTu'))},
+    over={0: (-4, 0, R('..fsss.. ...rr... ........ ........ ........ TuTuTuTu'))},
     held={0: [('net', 'l', 0)], 1: [('net', 'r', 0)], 2: [('net', 'r', 0)]}, give='r',
     faces={'ow': [(3, 6, R('fffffff eefffee')), (5, 9, R('fmmf'))]},
     task=[{}, {'r': [(29, 29), (32, 28), (31, 21)]}, {'r': [(29, 29), (32, 27), (29, 20)], 'face': 'ow'}, {'r': [(29, 29), (32, 27), (30, 19)], 'face': 'ow'}])
@@ -1184,7 +1184,7 @@ WHO['brann'] = dict(
                .HhjjjffjjjsjJ.
                .hfffefffefssj.
                .hsffefffefssj.
-               .hhhpfRRffphjj.
+               .hhhpfssffphjj.
                .HhhhhRrhhhhjj.
                .HhThhmmmhhTjj.
                .hhhhhhhhThhjj.
@@ -1241,7 +1241,7 @@ WHO['pell'] = dict(
                ..FfefffeefssF..
                ..sfefffeffssS..
                ...spfffffpss...
-               ...2ffWmWWf22...
+               ...2fffmmmf22...
                ....2sffff22....'''),
           R('''.......XXXX.....
                ......XXXkXOO...
@@ -1440,8 +1440,8 @@ WHO['guard'] = dict(
                ...hffffffffsh...
                ...WWWffffWWWs...
                .W.ffefffffsss.H.
-               WW.ffefRRfSSss.HH
-               WWH.pfRRrffps.WHh
+               WW.ffefssfSSss.HH
+               WWH.pfsssffps.WHh
                .WWWWWRrWWWWWWHh.
                ..HHHhhmhhHHHhh..
                ......ssffs......'''),
@@ -1532,7 +1532,7 @@ WHO['monk'] = dict(
                .fWWWffWWWss.
                FffefffefssFf
                sfefefefesssS
-               .fpffRfffpss.
+               .fpffsfffpss.
                .ffmmmmmfsss.
                ..ssffffsss..'''),
           R('''....FFFff....
@@ -1573,7 +1573,7 @@ WHO['gunnar'] = dict(
                .HhHHhffHHhsjJ.
                .hhfefffefssjJ.
                .hhfefffefssjj.
-               .hhpfRRffpssjj.
+               .hhpfssffpssjj.
                .HHHhRrhhhhhjj.
                .HhHhhmmhhhhjj.
                ..HhhWhhhWhjj..
@@ -1736,9 +1736,9 @@ WHO['odile'] = dict(
                ..Hhffffffhhjj
                .HhffffffffsjJ
                .hhfefffefssj.
-               .hjefefefesjj.
+               .hjfefffefsjj.
                Hhjppfffppssj.
-               hhj.fWWWWfss..
+               hhj.ffmmmfss..
                hWh..sffffs...
                hhj...........
                .hj...........
@@ -1793,13 +1793,13 @@ WHO['bertil'] = dict(
                .HhhjjjffjjjshJ
                .HhhfefffefshhJ
                .HhhfefffefshhJ
-               .HhhpfRRffpshhJ
+               .HhhpfssffpshhJ
                .HHhhhRrhhhhhjJ
                .HhHhhmmmhhhhjJ
                .HhhhhhhhhhhjjJ
                ..HoYoTyoYohjj.
-               ..hhoLlLlLohjj.
-               ..HhoollloojjJ.
+               ..hhooLooLohjj.
+               ..HhoooooooojJ.
                ...hhooooohjj..
                ....hhhhhhjj...
                ......hhjj.....'''),
@@ -2074,8 +2074,8 @@ WHO['jory'] = dict(
                FffefffefssFf.
                sffefffefsssS.
                .hhpfffffphj..
-               .hhSWWWWSshj..
-               ..hhmmmmhhj...
+               .hhSffffSshj..
+               ..hhhmmhhhj...
                ...hhhhhjj....'''),
           R('''...HHHhhh.....
                ..HHHhhhhhh...
@@ -2247,7 +2247,7 @@ WHO['ilka'] = dict(
                .XHHhhHhhHhxz.
                .xHhhffhffhhz.
                .Hhfefffefshj.
-               .Hhefefefeshj.
+               .Hhfefffefshj.
                .hhpfffffpsjj.
                .hj.f44445s.j.
                ....s5.4.4....'''),
@@ -2425,7 +2425,7 @@ WHO['brenna'] = dict(
                yffefffefsssy.
                ..sfpfffppsj..
                ...ffmmmmfs...
-               ...sfmWWmfs...
+               ...sffffffss..
                ....ssffss....'''),
           R('''.HHh..........
                HhhhjLL.......
@@ -2526,8 +2526,8 @@ WHO['odette'] = dict(
                .hhfjjffffjjsjj
                ..hfefffefsssj.
                ..ffefffefsss..
-               ..fWWmffmppss..
-               ..sfWfmmfpss...
+               ..fffmffmppss..
+               ..sfffmmfpss...
                ...sfffffss....'''),
           R('''....ThhThh.....
                ...HhhjHhhj....

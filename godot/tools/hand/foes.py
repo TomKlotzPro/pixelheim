@@ -545,6 +545,6 @@ if __name__ == '__main__':
     foes = {name: who() for name, who in WHO.items()}
     sheets = {name: foe.sheet() for name, foe in foes.items()}
     for name in [n for n in sys.argv[1:] if n in WHO] or foes:
-        grid(os.path.join(HERE, name), sheets[name])
+        grid(os.path.join(HERE, name), sheets[name], worn())
     with open(os.path.join(HERE, 'foes.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(foe.facts(sheets[n]))) for n, foe in foes.items()) + '\n}\n')

@@ -7,10 +7,10 @@ from kit import *
 HERE = os.path.join(WORLD, 'folk')
 CELL, MID, NECK, FOOT = 48, 24, 28, 38  # a cell, its middle, the row of the shoulders, the lowest row of a shoe
 
-SKIN = {'pale': [('skin', 4), ('skin', 4), ('skin', 3), ('skin', 2), ('petal', 2)],
-        'fair': [('skin', 4), ('skin', 3), ('skin', 2), ('skin', 1), ('red', 4)],
-        'tan': [('skin', 3), ('skin', 2), ('skin', 1), ('skin', 0), ('red', 3)],
-        'brown': [('umber', 4), ('umber', 3), ('umber', 2), ('umber', 1), ('tile', 3)],
+SKIN = {'pale': [('skin', 4), ('skin', 4), ('skin', 3), ('skin', 2), ('skin', 3)],
+        'fair': [('skin', 4), ('skin', 3), ('skin', 2), ('skin', 1), ('skin', 2)],
+        'tan': [('skin', 3), ('skin', 2), ('skin', 1), ('skin', 0), ('skin', 1)],
+        'brown': [('umber', 4), ('umber', 3), ('umber', 2), ('umber', 1), ('umber', 2)],
         'goblin': [('leaf', 5), ('leaf', 4), ('leaf', 3), ('leaf', 2), ('leaf', 3)]}
 # What the letters of every map stand for; a person's own dyes give H (hair), A (what they wear), C (skirt, trousers, apron) and X (one thing more).
 KEY = {'k': INK, 'e': INK, 'm': C('skin', 0),
@@ -368,7 +368,7 @@ if __name__ == '__main__':
         for cel in sum(cels, []):
             a = cel.a
             assert not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()), name + ' touches the border of its cell'
-        grid(os.path.join(HERE, name), cels)
+        grid(os.path.join(HERE, name), cels, worn())
     facts = {n: {'build': w['build'], 'task': 4, 'fps': 4} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')

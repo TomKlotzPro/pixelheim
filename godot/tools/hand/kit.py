@@ -233,9 +233,9 @@ class Cel:
         """The plum line round what stands (one pixel outside the shape)."""
         self.c = np.where(grow(self.a) & ~self.a, code, self.c)
 
-    def image(self):
+    def image(self, colours=None):
         out = np.zeros((self.h, self.w, 4), np.uint8)
-        out[..., :3] = DAY[np.clip(self.c, 0, None)]
+        out[..., :3] = (DAY if colours is None else colours)[np.clip(self.c, 0, None)]
         out[..., 3] = self.a * 255
         out[~self.a] = 0
         return Image.fromarray(out)
@@ -245,9 +245,9 @@ def big(im, k=3):
     return im.resize((im.width * k, im.height * k), Image.NEAREST)
 
 
-def save(cel, path):
+def save(cel, path, colours=None):
     """`path`.png: its day. `path`_lit.png: only what shines of it at night, where anything does."""
-    cel.image().save(path + '.png')
+    cel.image(colours).save(path + '.png')
     if (cel.glow >= 0).any():
         lit = Cel(cel.w, cel.h)
         lit.c = np.where(cel.a, cel.glow, -1)
@@ -257,7 +257,25 @@ def save(cel, path):
 WORLD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/world'))
 
 
-def grid(path, rows):
+def worn(*kept):
+    """The paintbox as people wear it: cloth dyed with plants and earths, not out of a tube. The louder a colour, the more it
+    gives up (a quarter at most), its hue and its light kept; skin and the ramps `kept` (the hero's,
+    which the game swaps by their exact colours) stay as they are."""
+    rgb = DAY / 255.
+    lin = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055) ** 2.4)
+    lms = np.cbrt(lin @ np.array([[.4122214708, .2119034982, .0883024619], [.5363325363, .6806995451, .2817188376], [.0514459929, .1073969566, .6299787005]]))
+    lab = lms @ np.array([[.2104542553, 1.9779984951, .0259040371], [.7936177850, -2.4285922050, .7827717662], [-.0040720468, .4505937099, -.8086757660]])
+    loud = np.clip((np.hypot(lab[:, 1], lab[:, 2]) - .06) / .1, 0, 1)
+    lab[:, 1:] *= (1 - .25 * loud * loud * (3 - 2 * loud))[:, None]
+    lms = (lab @ np.array([[1, 1, 1], [.3963377774, -.1055613458, -.0894841775], [.2158037573, -.0638541728, -1.2914855480]])) ** 3
+    lin = np.clip(lms @ np.array([[4.0767416621, -1.2684380046, -.0041960863], [-3.3077115913, 2.6097574011, -.7034186147], [.2309699292, -.3413193965, 1.7076147010]]), 0, 1)
+    out = np.round(np.where(lin <= .0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - .055) * 255).astype(np.uint8)
+    skin = np.isin(np.arange(len(DAY)) // 8, [NAMES.index(n) for n in ('skin', 'umber', *kept)])
+    out[skin] = DAY[skin]
+    return out
+
+
+def grid(path, rows, colours=None):
     """A figure's sheet: `rows` of cels all one size (a row a facing, a column a frame) in `path`.png and `path`_lit.png."""
     w, h = rows[0][0].w, rows[0][0].h
     whole = Cel(w * max(len(r) for r in rows), h * len(rows))
@@ -265,7 +283,7 @@ def grid(path, rows):
         for i, cel in enumerate(row):
             assert (cel.w, cel.h) == (w, h), '%s: row %d, frame %d has its own size' % (path, j, i)
             whole.put(cel, i * w, j * h)
-    save(whole, path)
+    save(whole, path, colours)
 
 
 def pack(family, pieces, folder=WORLD, wide=1024):

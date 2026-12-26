@@ -403,8 +403,8 @@ def sheet(who, actions=tuple(TABLE)):
 
 # --- a plain head, to begin with -------------------------------------------------------------------------------------
 def face_key(skin='skin', hair='hair'):
-    return {'k': INK, 'e': INK, 'f': C(skin, 3), 'F': C(skin, 4), 's': C(skin, 2), 'S': C(skin, 1), 'p': C('red', 4),
-            'm': C('red', 1), 'H': C(hair, 3), 'h': C(hair, 2), 'd': C(hair, 1), 'D': C(hair, 0), '*': C(hair, 4)}
+    return {'k': INK, 'e': INK, 'f': C(skin, 3), 'F': C(skin, 4), 's': C(skin, 2), 'S': C(skin, 1), 'p': C(skin, 2),
+            'm': C(skin, 0), 'H': C(hair, 3), 'h': C(hair, 2), 'd': C(hair, 1), 'D': C(hair, 0), '*': C(hair, 4)}
 
 
 HEAD = {
