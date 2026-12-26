@@ -20,6 +20,11 @@ const LEFT_ALONE: Array[String] = [
 ]
 
 
+## The hero who has done it all is not left to the next file.
+func after_each() -> void:
+	GameState.new_game("Robin", "warrior")
+
+
 ## `map_id` with nobody on it, as a new hero finds it, or `full`: all built and
 ## settled, every quest done, on the Night of Bells, its lanterns still dark.
 func _stand(map_id: String, full: bool) -> World:
