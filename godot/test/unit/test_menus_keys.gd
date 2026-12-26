@@ -764,7 +764,7 @@ func test_on_a_key_row_left_and_right_cross_columns_and_only_e_rebinds() -> void
 		options._command(_action(action)).call()
 		assert_eq(options.listening, "", "%s arms no rebind" % action)
 		assert_eq(int(_chosen(options).get("column", 0)), 1, "it crosses to the other column")
-		assert_eq(String(_chosen(options)["label"]), "Inventory", "to the row level with it")
+		assert_eq(String(_chosen(options)["label"]), "Pack", "to the row level with it")
 		options._command(_action(action)).call()
 		assert_eq(String(_chosen(options)["label"]), "Move up", "and back")
 	options = _options("Move up")
@@ -1011,3 +1011,55 @@ func test_stats_says_nothing_of_the_row_left() -> void:
 	stats._select(stats.selected + 1)
 	assert_eq(stats.status, "", "the line goes with the row")
 	assert_eq(stats.intro.text, stats._intro(), "and the card's foot is its own again")
+
+
+# ---- the mouse (v0.484: it opened every page and closed none) ---------------------
+
+func _press_at(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
+	for down: bool in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.position = at
+		click.global_position = at
+		click.button_index = button
+		click.pressed = down
+		get_viewport().push_input(click, true)
+	await wait_process_frames(2)
+
+
+func test_the_right_button_leaves_a_page_wherever_it_is_pressed() -> void:
+	_open(InventoryScreen.new())
+	await _press_at((_screen as InventoryScreen).book.get_node("hand").get_global_rect().get_center(), MOUSE_BUTTON_RIGHT)
+	assert_false(is_instance_valid(_screen) and not _screen.is_queued_for_deletion(), "closed, over the list that takes every click")
+
+
+func test_a_footers_words_do_as_the_key_beside_them() -> void:
+	_open(InventoryScreen.new())
+	var keys: Array = _screen.find_children("*", "Control", true, false).filter(func(thing: Control) -> bool: return thing.has_meta(&"presses"))
+	var words: Array = keys.filter(func(thing: Control) -> bool: return thing is Label and thing.get_meta(&"presses") == KEY_ESCAPE)
+	assert_eq(words.size(), 1, "« close »: %s" % [keys.map(func(thing: Control) -> int: return thing.get_meta(&"presses"))])
+	await _press_at((words[0] as Control).get_global_rect().get_center())
+	assert_false(is_instance_valid(_screen) and not _screen.is_queued_for_deletion(), "closed by its own words")
+
+
+## The page opens on its first row, lit: a click there only chooses it.
+func test_the_first_click_on_a_lit_row_only_chooses_it() -> void:
+	GameState.pack.items = {"potion_hp": 3}
+	GameState.hero.hp = 1
+	_open(InventoryScreen.new())
+	var pack := _screen as InventoryScreen
+	var at := pack.rows.find_custom(func(row: Dictionary) -> bool: return row.get("item_id", "") == "potion_hp")
+	pack._select(at)
+	pack._touched(at)
+	assert_eq(int(GameState.pack.items["potion_hp"]), 3, "lit by the page, not by the hand")
+	pack._touched(at)
+	assert_eq(int(GameState.pack.items["potion_hp"]), 2, "the second click drinks")
+
+
+## A key waiting for its new one was still waiting on another tab: the next
+## key pressed there was swallowed and bound.
+func test_a_key_waiting_is_let_go_with_its_tab() -> void:
+	_open(OptionsScreen.new())
+	var options := _screen as OptionsScreen
+	options.listening = "move_down"
+	options.turn(1)
+	assert_eq(options.listening, "")

@@ -604,6 +604,7 @@ func _hands_changed() -> void:
 ## The name field would swallow these (PIX-207): role, skill and the first
 ## night answer them before it does, and so does the pad.
 func _input(event: InputEvent) -> void:
+	super(event)
 	if not on_top():
 		return
 	var key := event as InputEventKey

@@ -79,6 +79,11 @@ static func s(amount: int) -> String:
 	return "" if amount == 1 or (amount == 0 and TranslationServer.get_locale().begins_with("fr")) else "s"
 
 
+## How many a list keeps back: "3 more", « 3 autres », « 1 autre » alone.
+static func more(amount: int) -> String:
+	return t("1 more") if amount == 1 else t("%d more") % amount
+
+
 ## A number with decimals as the player's language writes it (PIX-347):
 ## "0.5", « 0,5 »; a whole number without its point.
 static func decimal(value: float, decimals := 2) -> String:

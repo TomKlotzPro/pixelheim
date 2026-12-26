@@ -258,6 +258,7 @@ func switch(index: int) -> void:
 	resting = false
 	amount = 0
 	asking_junk = false
+	_clicked = []
 	status.text = ""
 	Sound.play("ui_tick")
 	_refresh()
@@ -858,11 +859,7 @@ func _on_shelves(event: InputEvent) -> void:
 			var index := shelf * goods + place
 			if tabs[tab] != "Buy":
 				switch(tabs.find("Buy"))
-				_select(index)
-			elif index == selected and not resting:
-				_act()
-			else:
-				_select(index)
+			_pressed_on(index)
 			return
 
 
@@ -870,8 +867,12 @@ func _on_shelves(event: InputEvent) -> void:
 func _touched(index: int) -> void:
 	if tabs[tab] == "Buy":
 		switch(tabs.find("Sell"))
-		_select(index)
-	elif index == selected and not resting:
+	_pressed_on(index)
+
+
+## A press on a thing chooses it, the next on it deals.
+func _pressed_on(index: int) -> void:
+	if clicked_again(rows[index]["key"]) and index == selected and not resting:
 		_act()
 	else:
 		_select(index)

@@ -54,6 +54,8 @@ var world: World
 ## The chosen open waypoint, by its place in `usable`; -1 while none is
 ## (none on the page shown, and choosing one turns the page).
 var selected := -1
+## Where the list stood as a press on a card began: run since, it was a drag.
+var _held := 0
 ## The pages of the maps the hero has found, in the order they turn
 ## (Atlas.pages), and the one shown, by its map's id (the Reach's goes by
 ## the Ashenreach's).
@@ -209,7 +211,8 @@ func _open() -> void:
 		cards.append({"card": card, "usable": open, "heading": place_heading})
 		if open:
 			# Pointing at a card chooses it; clicking the chosen one travels.
-			card.mouse_filter = Control.MOUSE_FILTER_STOP
+			# Passed on to the list, which a finger's drag runs.
+			card.mouse_filter = Control.MOUSE_FILTER_PASS
 			card.mouse_entered.connect(_choose.bind(usable.size()))
 			card.gui_input.connect(_on_card_input.bind(usable.size()))
 			usable.append(waypoint)
@@ -291,15 +294,20 @@ func _command(event: InputEvent) -> Callable:
 	return Callable()
 
 
-## A click on the card already chosen (pointing at it chose it) travels;
-## on another (a tap, with no pointer to hover) it chooses that one first.
+## A click on the card already chosen (pointing at it chose it) travels. A
+## finger points at nothing: its first tap chooses, the next one travels, and
+## a drag over the cards only runs the list (it travelled, 3 times out of 3).
 func _on_card_input(event: InputEvent, index: int) -> void:
 	var click := event as InputEventMouseButton
-	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-		get_viewport().set_input_as_handled()
-		if index == selected:
+	if click == null or click.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if click.pressed:
+		_held = scroll.scroll_vertical
+	elif scroll.scroll_vertical == _held:
+		if index == selected and (clicked_again(index) or not Touch.enabled()):
 			_travel()
 		else:
+			clicked_again(index)
 			_choose(index)
 
 

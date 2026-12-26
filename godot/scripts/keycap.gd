@@ -37,7 +37,7 @@ func _ready() -> void:
 ## in the kit's face, an accent over a capital has.
 func show_key(text: String) -> void:
 	label.text = text.to_upper() if slim else text
-	keys.assign([text, _long(text)])
+	keys.assign([text, long_name(text)])
 
 
 ## A pressed key whose name is this cap's dips it.
@@ -68,7 +68,8 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
-static func _long(text: String) -> String:
+## A cap's word as the engine names that key ("Esc" -> "Escape").
+static func long_name(text: String) -> String:
 	for name: String in SHORT:
 		if SHORT[name] == text:
 			return name

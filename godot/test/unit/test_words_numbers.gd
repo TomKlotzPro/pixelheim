@@ -48,6 +48,7 @@ func test_decimals_as_each_language_writes_them() -> void:
 func test_counts_stand_apart_from_the_name() -> void:
 	assert_eq(Text.count(3, "Marsh Reed"), "3 × Marsh Reed")
 	assert_eq(Text.count(1, "Wolf Pelt"), "1 × Wolf Pelt")
+	assert_eq([Text.more(1), Text.more(3)], ["1 more", "3 more"])
 	# The counts the game builds read the same way.
 	var recipe: Dictionary = Economy.recipes()[0]
 	for line: String in Economy.missing_names(recipe, {}):

@@ -67,6 +67,8 @@ var reader: ScrollContainer
 ## What E did, or why it couldn't, in the place of what it does; the next
 ## choice clears it.
 var status: Label
+## The path asked about ("for good?"), by its id.
+var _asked := ""
 var _marks := {}
 var _pin: Control
 ## The ring, the thread and the card on their way to a new choice.
@@ -183,7 +185,7 @@ func _press_room(room: Rect2, does: Callable) -> void:
 
 ## A press on a place chooses it; on the one chosen, it does what E does.
 func _press(cell: Vector2i) -> void:
-	if cell == selected:
+	if clicked_again(cell) and cell == selected:
 		_act()
 	else:
 		_choose(cell)
@@ -579,6 +581,7 @@ func _name_camp(cell: Vector2i, flag: String) -> void:
 
 func _choose(cell: Vector2i) -> void:
 	selected = cell
+	_asked = ""
 	status.text = ""
 	Sound.play("ui_tick")
 	if _moving != null:
@@ -983,6 +986,11 @@ func _act() -> void:
 	var entry: Dictionary = cell["entry"]
 	status.text = ""
 	if cell["kind"] == "path":
+		if _claimable(cell) and _asked != entry["id"]:
+			# No one undoes a path: the first E asks, the next walks it.
+			_asked = entry["id"]
+			_tell("For good. Once more to walk it.")
+			return
 		if GameState.training.choose_path(entry["id"]):
 			Sound.play("path_chosen")
 		else:

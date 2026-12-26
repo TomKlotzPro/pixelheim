@@ -171,7 +171,7 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 
 
 ## PIX-683: with Large reading text the French Next line ran off both edges
-## of the canvas, « À suivre » and the count cut. Every step the line can
+## of the canvas, « Objectif » and the count cut. Every step the line can
 ## say (the story's and every quest's, after the longest place and with a
 ## count), in English and French at either size, keeps to the top left, clear
 ## of the clock, on two lines at most, three in Large reading text, as a message's

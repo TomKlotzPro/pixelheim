@@ -294,7 +294,7 @@ func _length(piece: TextureRect, layer: String, step: int) -> void:
 ## A place that takes a finger or the mouse: chosen, then spent on.
 func _place(index: int, at: Array, reach: int) -> void:
 	book.add_child(_press(Book.box([at[0] - reach, at[1] - reach, reach * 2, reach * 2]), func() -> void:
-		if index == selected:
+		if clicked_again(index) and index == selected:
 			_act()
 		else:
 			_select(index)

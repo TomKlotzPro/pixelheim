@@ -406,7 +406,7 @@ func _fill_list() -> void:
 		_art.stamp(listed, "shared/more_above", [window[0] + window[2] - 6, window[1] + 3] if _large else _list.get("more_up", [window[0] + window[2] / 2, window[1]]))
 	if next < lines.size():
 		var left := lines.slice(next).filter(func(line: Dictionary) -> bool: return line["index"] >= 0).size()
-		var said := Text.t("%d more") % left if left > 0 else Text.t("and what's done")
+		var said := Text.more(left) if left > 0 else Text.t("and what's done")
 		var at: Array = _list.get("more", [window[0] + window[2] / 2, window[1] + window[3] - 2])
 		BookSheet.say(listed, said, Vector2(at[0], at[1]), px, UiStyle.FADED, false, "center")
 		for side: int in [-1, 1]:
@@ -1455,7 +1455,7 @@ func _place() -> void:
 		y = BookSheet.write(leaf_page, line, [x, y, wide, 0], [px, px - 1, px - 2], UiStyle.FADED, false, "left", 2 if long else 1)
 		shown += 1
 	if ids.size() > shown:
-		BookSheet.write(leaf_page, Text.t("and %d more") % (ids.size() - shown), [x, y, wide, 0], [px], UiStyle.FADED)
+		BookSheet.write(leaf_page, Text.t("and %s") % Text.more(ids.size() - shown), [x, y, wide, 0], [px], UiStyle.FADED)
 
 
 ## A recipe the post wrote into the book: what it makes, from what, where

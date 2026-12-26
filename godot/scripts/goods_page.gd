@@ -432,10 +432,15 @@ func _on_list(event: InputEvent) -> void:
 
 
 func _touched(index: int) -> void:
-	if index == selected:
+	if clicked_again(_thing(index)) and index == selected:
 		_primary()
 	else:
 		_select(index)
+
+
+## What stands at `index`, so a click tells it from what takes its place.
+func _thing(index: int) -> Variant:
+	return index
 
 
 func _roll(by: int) -> void:

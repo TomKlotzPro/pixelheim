@@ -1651,7 +1651,7 @@ fit-options-display | --map town --keys esc,s,s,e,d overflow --lang fr | top=opt
 fit-options-access | --map town --keys esc,s,s,e,d,d overflow --lang fr | top=options_screen tab=access overflow=0 | screen lang
 fit-options-controls | --map town --keys esc,s,s,e,a overflow --lang fr | top=options_screen tab=controls overflow=0 | screen lang
 fit-options-large | --map town large --keys esc,s,s,e,d,d,s overflow --lang fr | top=options_screen tab=access row Language overflow=0 | screen lang
-fit-options-keys-large | --map town large --keys esc,s,s,e,a,s,d overflow --lang fr | top=options_screen tab=controls row Inventory overflow=0 | screen lang
+fit-options-keys-large | --map town large --keys esc,s,s,e,a,s,d overflow --lang fr | top=options_screen tab=controls row Pack overflow=0 | screen lang
 options-rows-end | --map town --keys esc,s,s,e,s,s,s,s,s,s | top=options_screen tab=sound | screen
 # The Soundtrack (Options, Sound): Orchestral by default, a place's track
 # the orchestral recording's file; E on its row, the last of the tab, and
@@ -1812,7 +1812,7 @@ pad-hall-large-en | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --
 fit-pack-large | --map town large inventory overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-large-en | --map town large inventory overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # PIX-683: with Large reading text the French Next line ran off both edges
-# of the screen, « À suivre » and the count cut. It wraps at the top left,
+# of the screen, « Objectif » and the count cut. It wraps at the top left,
 # and the dock's menu still opens on the canvas. One line at the normal
 # size, and in English.
 fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen

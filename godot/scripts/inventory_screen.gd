@@ -640,6 +640,11 @@ func _select(index: int) -> void:
 	draw_choice()
 
 
+func _thing(index: int) -> Variant:
+	var row: Dictionary = rows[index]
+	return [tab, row["piece"]["uid"] if row.has("piece") else row.get("item_id", index)]
+
+
 func _primary() -> void:
 	if rows.is_empty():
 		return

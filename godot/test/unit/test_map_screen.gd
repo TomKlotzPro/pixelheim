@@ -98,8 +98,9 @@ func _pad(screen: Node, button: JoyButton) -> void:
 func _click(card: Control) -> void:
 	var event := InputEventMouseButton.new()
 	event.button_index = MOUSE_BUTTON_LEFT
-	event.pressed = true
-	card.gui_input.emit(event)
+	for down: bool in [true, false]:
+		event.pressed = down
+		card.gui_input.emit(event)
 
 
 func _staffed_card(screen: Node, index: int) -> Control:

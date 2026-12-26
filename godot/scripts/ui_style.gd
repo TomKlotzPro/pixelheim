@@ -952,7 +952,7 @@ static func keycap_style(pressed: bool, small := false, scale := UI_SCALE, slim 
 ## The caps for a command's keys (PIX-193): "W/S" is a pair of keys side by
 ## side, "I / Esc" either one (a faded slash between), the arrows' names
 ## their glyphs.
-static func keys(spec: String, on_dark := false) -> HBoxContainer:
+static func keys(spec: String, on_dark := false, by_mouse := false) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 4)
@@ -963,8 +963,28 @@ static func keys(spec: String, on_dark := false) -> HBoxContainer:
 		var names: Array = ["←", "↑", "↓", "→"] if choices[c].strip_edges() == "Arrows" else Array(choices[c].strip_edges().split("/"))
 		for name: String in names:
 			# The player's keys, on the player's keyboard (PIX-201).
-			row.add_child(keycap(String(ARROWS.get(name, Controls.shown(name))), true))
+			var cap := keycap(String(ARROWS.get(name, Controls.shown(name))), true)
+			row.add_child(cap)
+			if by_mouse:
+				_answers(cap, name)
 	return row
+
+
+## A click on `thing` presses the key `name` stands for: what a footer says,
+## the mouse can do too (v0.484: the pages opened by mouse and none closed).
+static func _answers(thing: Control, name: String) -> void:
+	var key := Controls.code_of(name)
+	if key == KEY_NONE:
+		return
+	thing.mouse_filter = Control.MOUSE_FILTER_STOP
+	thing.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	thing.set_meta(&"presses", key)
+	thing.gui_input.connect(func(event: InputEvent) -> void:
+		var click := event as InputEventMouseButton
+		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			thing.accept_event()
+			Controls.press(key)
+	)
 
 
 ## A screen eases in once built: the dark fades up and the pages rise a few
@@ -1105,8 +1125,18 @@ static func plated_footer(line: String, corner: Vector2) -> PanelContainer:
 	return panel
 
 
+## The key whose cap or words lie at `at` (in the window) among `under`'s
+## footers, KEY_NONE for none: a page that takes every click asks first.
+static func key_at(under: Node, at: Vector2) -> int:
+	for thing: Control in under.find_children("*", "Control", true, false):
+		if thing.has_meta(&"presses") and (thing.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, thing.size)).has_point(at):
+			return thing.get_meta(&"presses")
+	return KEY_NONE
+
+
 ## A row of key hints: keycap, what it does, keycap, what it does... on the
-## page, or `on_dark` under the windows.
+## page, or `on_dark` under the windows. Each cap answers a click, and so do
+## the words after it, but those of a pair ("W/S  choose").
 static func hints(pairs: Array, on_dark := false) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1117,6 +1147,10 @@ static func hints(pairs: Array, on_dark := false) -> HBoxContainer:
 			gap.custom_minimum_size = Vector2(10, 0)
 			row.add_child(gap)
 		if pairs[i] != "":
-			row.add_child(keys(pairs[i], on_dark))
-		row.add_child(label(pairs[i + 1], 12, DUSK if on_dark else FADED))
+			row.add_child(keys(pairs[i], on_dark, true))
+		var word := label(pairs[i + 1], 12, DUSK if on_dark else FADED)
+		row.add_child(word)
+		var last := String(pairs[i]).get_slice(" / ", String(pairs[i]).get_slice_count(" / ") - 1)
+		if pairs[i] != "" and not "/" in last:
+			_answers(word, last)
 	return row

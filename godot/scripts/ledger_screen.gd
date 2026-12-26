@@ -126,8 +126,8 @@ func _footer() -> String:
 ## Each row: {label, enabled, action: Callable returning a status line}, `why`
 ## it isn't enabled, and if it has them a `picture` of the book's (a work's
 ## stamp) or an `icon` (a Texture2D) before the label, a `note` under it or
-## what it takes (`cost`: {gold, items}, ticked while the pack has it), the
-## `gold` it takes where its label says so, and what its card says (`name`,
+## what it takes (`cost`: {gold, items}, in ink while the pack has it), whether
+## it is `done` (ticked), the `gold` it takes where its label says so, and what its card says (`name`,
 ## its label without one, `line`, `words`, `kind`, and the `verb` E is).
 func _rows() -> Array[Dictionary]:
 	return []
@@ -184,8 +184,12 @@ func _select(index: int) -> void:
 	draw_choice()
 
 
+func _thing(index: int) -> Variant:
+	return rows[index]["label"]
+
+
 func _touched(index: int) -> void:
-	if index == selected and not resting:
+	if clicked_again(_thing(index)) and index == selected and not resting:
 		_act()
 	else:
 		_select(index)
@@ -275,7 +279,8 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 		word(row, m["note"], note, UiStyle.FADED)
 	elif one.has("cost"):
 		_takes(row, one["cost"])
-	if enabled and one.has("cost"):
+	# The tick is a thing done: on one the purse can pay for, it read as built.
+	if one.get("done", false):
 		row.add_child(stamp("shared/can", m["can"][0], m["can"][1]))
 
 

@@ -138,7 +138,7 @@ func _works(wishes: bool) -> Array[Dictionary]:
 	for entry: Dictionary in Town.works():
 		var work_id: String = entry["id"]
 		if wishes and entry.has("wish") and GameState.settlement.wishes.has(work_id) and work_id not in standing:
-			out.append({"project": work_id, "picture": picture_of(work_id), "label": entry["name"], "note": Text.t("TONIGHT"), "enabled": false, "why": Text.t("Funded: it goes up overnight.")})
+			out.append({"project": work_id, "picture": picture_of(work_id), "label": entry["name"], "note": Text.t("TONIGHT"), "done": true, "enabled": false, "why": Text.t("Funded: it goes up overnight.")})
 			continue
 		if entry.has("wish") != wishes or work_id in done or GameState.settlement.wishes.has(work_id) or not Town.work_offered(work_id, GameState.progression, GameState.settlement, GameState.post):
 			continue
@@ -167,7 +167,7 @@ func _age_rows() -> Array[Dictionary]:
 			var funded: bool = commission_id in GameState.settlement.projects
 			works.append({
 				"project": commission_id, "picture": picture_of(commission_id), "label": entry["name"],
-				"note": Text.t("COMMISSIONED") if funded else "", "cost": {"gold": entry["cost"]},
+				"note": Text.t("COMMISSIONED") if funded else "", "done": funded, "cost": {"gold": entry["cost"]},
 				"enabled": not funded and GameState.pack.gold >= int(entry["cost"]),
 				"why": "Already commissioned." if funded else "Not enough gold.",
 				"action": func() -> String:
@@ -190,6 +190,7 @@ func _age_rows() -> Array[Dictionary]:
 			"picture": picture_of(project_id),
 			"label": entry["name"],
 			"note": Text.t("BUILT") if built else "",
+			"done": built,
 			"cost": entry["cost"],
 			"enabled": blocker == "",
 			"why": blocker,

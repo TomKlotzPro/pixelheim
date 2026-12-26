@@ -190,8 +190,9 @@ func test_it_says_what_a_bonus_point_past_the_tree_is_for() -> void:
 	assert_ne(screen.brings(GameState.hero)["note"], "")
 
 
-## A press on a way chooses it, and on the one chosen walks it.
-func test_a_press_chooses_a_way_and_a_second_walks_it() -> void:
+## A press on a way chooses it, lit already or not; the next asks, for no one
+## undoes a walk, and only the one after it walks.
+func test_a_press_chooses_a_way_the_next_asks_and_a_third_walks_it() -> void:
 	GameState.settings.reduce_motion = true
 	_open(5)
 	screen.skip()
@@ -203,6 +204,17 @@ func test_a_press_chooses_a_way_and_a_second_walks_it() -> void:
 	press.call("right")
 	assert_eq(screen.selected, 1)
 	assert_true(not GameState.hero.path, "only chosen")
+	screen._process(RankupScreen.BREATH)
+	press.call("right")
+	assert_true(not GameState.hero.path, "only asked")
+	assert_has(_lines(screen.ways.get_node("right")), "For good. Once more to walk it.")
+	screen._process(RankupScreen.BREATH)
+	press.call("left")
+	screen._process(RankupScreen.BREATH)
+	press.call("right")
+	screen._process(RankupScreen.BREATH)
+	press.call("right")
+	assert_true(not GameState.hero.path, "asked again, the other looked at meanwhile")
 	screen._process(RankupScreen.BREATH)
 	press.call("right")
 	assert_eq(GameState.hero.path.size(), 1)
@@ -285,6 +297,9 @@ func test_a_walk_is_taken_once_it_stood_a_breath_and_is_named() -> void:
 	assert_true(not GameState.hero.path, "nor mashed: each press waits again")
 	screen._process(RankupScreen.BREATH)
 	screen._command(press).call()
-	assert_eq(GameState.hero.path.size(), 1, "stood a breath: taken")
+	assert_true(not GameState.hero.path, "stood a breath: asked")
+	screen._process(RankupScreen.BREATH)
+	screen._command(press).call()
+	assert_eq(GameState.hero.path.size(), 1, "and again: taken")
 	assert_has(_lines(screen.tag), Text.t("Your path: %s") % walk)
 	assert_eq(screen.ways.get_child_count(), 0, "and its fork is gone")

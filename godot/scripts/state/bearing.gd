@@ -149,12 +149,17 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			# (PIX-560: the inn's reeds, and no word of the marsh).
 			var project := Town.project(String(when.get("projectId", "")))
 			var asked: Dictionary = project.get("cost", {}).get("items", {})
+			var price := int(project.get("cost", {}).get("gold", 0))
 			var lacking := _at_growth(lead, asked, items)
-			if lacking != "":
+			if lacking == "" and GameState.pack.gold < price:
+				# All of it in hand but the gold: how much, and how far along.
+				lead["step"] = Text.t("%s: %s") % [step["text"], Text.coins(price)]
+				lead["progress"] = "%d/%d" % [GameState.pack.gold, price]
+			elif lacking != "":
 				# Which board, which project and its price (PIX-614: the bounty
 				# board beside it was tried first, and the 150 gold never said).
 				lead["step"] = Text.t("%s: %s and %s") % [
-					step["text"], Text.coins(int(project["cost"]["gold"])), Catalog.item_name(lacking)]
+					step["text"], Text.coins(price), Catalog.item_name(lacking)]
 		"hunted":
 			_at_lair(lead, Hunts.named(when["named"]))
 		"seen":

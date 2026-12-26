@@ -213,7 +213,12 @@ func _open() -> void:
 	catcher.mouse_filter = Control.MOUSE_FILTER_STOP
 	catcher.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
-			advance = true)
+			# On the keys it names, that key: a click on "skip" skips.
+			var key := UiStyle.key_at(self, catcher.get_global_transform_with_canvas() * (event as InputEventMouse).position)
+			if key == KEY_NONE:
+				advance = true
+			else:
+				Controls.press(key))
 	add_child(catcher)
 	_play.call_deferred()
 

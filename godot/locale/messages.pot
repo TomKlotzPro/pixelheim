@@ -22781,10 +22781,6 @@ msgid "Esc"
 msgstr ""
 
 #: scripts/controls.gd
-msgid "Inventory"
-msgstr ""
-
-#: scripts/controls.gd
 msgid "Journal"
 msgstr ""
 
@@ -22806,6 +22802,10 @@ msgstr ""
 
 #: scripts/controls.gd
 msgid "Move up"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "Pack"
 msgstr ""
 
 #: scripts/controls.gd
@@ -23253,10 +23253,6 @@ msgid "No potions left."
 msgstr ""
 
 #: scripts/hud_dock.gd
-msgid "Pack"
-msgstr ""
-
-#: scripts/hud_dock.gd
 msgid "XP %d/%d"
 msgstr ""
 
@@ -23545,10 +23541,6 @@ msgid "%d gold"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "%d more"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "%d of %d stamped"
 msgstr ""
 
@@ -23769,7 +23761,7 @@ msgid "You've taken today's post. The box fills again in the morning."
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "and %d more"
+msgid "and %s"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23957,7 +23949,7 @@ msgid "Every key you can change. The arrows, Enter, Space, Tab and L always work
 msgstr ""
 
 #: scripts/options_screen.gd
-msgid "Everything the game plays, at once. Muted silences it and keeps your three volumes."
+msgid "Everything the game plays, at once. Off silences it and keeps your three volumes."
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -24026,10 +24018,6 @@ msgstr ""
 
 #: scripts/options_screen.gd
 msgid "Music volume"
-msgstr ""
-
-#: scripts/options_screen.gd
-msgid "Muted"
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -24230,6 +24218,10 @@ msgstr ""
 
 #: scripts/rankup_screen.gd
 msgid "Every skill mastered: the bonus point rests"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "For good. Once more to walk it."
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -25793,7 +25785,15 @@ msgid "Your garden ripens: %s."
 msgstr ""
 
 #: scripts/state/text.gd
+msgid "%d more"
+msgstr ""
+
+#: scripts/state/text.gd
 msgid "%d%%"
+msgstr ""
+
+#: scripts/state/text.gd
+msgid "1 more"
 msgstr ""
 
 #: scripts/state/text.gd
