@@ -1934,159 +1934,179 @@ class Imp(Foe):
         return self.cel
 
 
+from clay import Clay, Joint, Skin  # the iron demon is modelled, then painted, as the great beasts are
+
+
+def burning(heat):
+    """What is behind the plates: a coal's red at rest, a forge's yellow when it strikes, black once it is out (-1)."""
+    def over(clay, cel, m, v):
+        tone = (v > .1).astype(int) + (v > .6)
+        if heat < 0:
+            cel.fill(m, 'ink', 0)
+            return
+        cel.fill(m, 'flame' if heat else 'ember', tone + (heat - 1 if heat else 2))
+        cel.glow = np.where(m, C('flame', 0) + np.clip(tone + heat, 0, 4), cel.glow)
+    return over
+
+
+def edged(clay, cel, m, v):
+    """The rim of a plate, beaten bright where it looks up."""
+    cel.shade(m & ~np.roll(m, 1, 0) & (v > .1), 1)
+
+
+def plated(heat, tall=4.2, off=0, leak=.5, seed=0):
+    """Hoops of iron riveted one over the other, and the fire that shows between two of them here and there."""
+    def over(clay, cel, m, v):
+        p, n = clay.own(m)
+        u = p[..., 1] + 60 + off
+        band = np.floor(u / tall)
+        seam = m & np.roll(m, -1, 0) & (band != np.roll(band, -1, 0))
+        cel.shade(m & np.roll(seam, 1, 0) & (v > -.05), 1)
+        edged(clay, cel, m, v)
+        along = np.where(np.abs(n[..., 0]) > np.abs(n[..., 2]), p[..., 2], p[..., 0] + 40) + 60
+        cel.c = np.where(seam, C('blackiron', 0), cel.c)
+        lit = seam & (np.mod(np.sin(np.floor(along / 4.6) * 12.9 + band * 4.7 + seed) * 43.7, 1) < leak) & (heat >= 0)
+        cel.fill(lit, 'flame', max(0, heat))
+        cel.glow = np.where(lit, C('flame', min(4, heat + 1)), cel.glow)
+    return over
+
+
+def knuckled(clay, cel, m, v):
+    """A fist forged as a hammer's head is: one block, a groove round it."""
+    edged(clay, cel, m, v)
+    p, _ = clay.own(m)
+    groove = m & (np.abs(p[..., 1] - .8) < .55)
+    cel.shade(groove, -1)
+    cel.shade(m & np.roll(groove, 1, 0) & ~groove & (v > 0), 1)
+
+
+def struck(hot):
+    """The same fist out of the fire: black at the wrist, its striking face yellow, its edges already cooling."""
+    def over(clay, cel, m, v):
+        p, _ = clay.own(m)
+        rim = m & ~(move(m, 1, 0) & move(m, -1, 0) & move(m, 0, 1) & move(m, 0, -1))
+        heat = np.floor((1.4 - p[..., 1]) / 2.3 + hot - 1 + (v > .3) * .5).astype(int) - rim
+        cel.fill(m & (heat >= 0), 'ember', 3)
+        cel.fill(m & (heat >= 1), 'flame', heat)
+        cel.glow = np.where(m & (heat >= 0), C('flame', 0) + np.clip(heat, 0, 4), cel.glow)
+    return over
+
+
+IRON = Skin('blackiron', 0, (-.36, .02, .44, .84), over=edged)
+OLDBONE = Skin('ivory', 0, (-.2, .3, .8), group='horn')
+SLIT = {FRONT: ['.34343432', '3kkkkkkk1', 'kbabkbabk', '3kkkkkkk1', '.3k32k21.', '.3k32k21.', '..33221..'],
+        SIDE: ['.3432', '3kkkk', 'kkbab', '3kkkk', '.3k31', '.3k2.', '.332.']}
+GRATE = {FRONT: ['.34343.', '3kkkkk1', '3kbkbk1', '3kbkbk1', '3kakak1', '3kakak1', '.11111.'],
+         SIDE: ['.332', '3kk1', '3kb1', '3kb1', '3ka1', '3ka1', '.111']}
+
+
 class Demon(Foe):
-    """A hearth on legs, snow on his back. He only came in to warm his hands."""
+    """A furnace that was given arms: black plates riveted shut over what burns in it, and nobody inside."""
     cell, ground = 64, 54
-    skin = 'red'
-    leg, chest, neck = 4, 14, 9
-    stance, wide, arm, low = 4, 8, 5, 6
-    legw, armw = 4, 4
-    trousers, sleeve, fore, fist = ('red', 2), ('red', 2), ('red', 3), ('red', 3)
-    gait = dict(stride=3, lift=2, bob=1, sway=1, lean=2, swing=2)
+    wide, armw = 8, 4  # what a sword hits
     fps = {'walk': 6, 'idle': 4}
-    blow, reach = 'overhead', 5
-    carry = {FRONT: (-.95, 1.2, 0, 2), SIDE: (.5, 1.1, 0, 2), BACK: (.95, 1.2, 0, 0)}
-    rest_off = {FRONT: (.95, 1.2), SIDE: (.8, 1.), BACK: (-.95, 1.2)}
-    neckx, near = 6, 0
-    key = {letter: (C('flame', t), C('flame', min(4, t + 1))) for t, letter in enumerate('qygGY')}  # his fire shines, wherever one sees it
-    trail, burns = (C('flame', 3), C('flame', 1)), True
-    heads = {FRONT: rows('''.w..........v.
-                            wW..........Wv
-                            wWv.443333.vWv
-                            .WWv4433332WW.
-                            ..4444333322..
-                            4.4kk3333kk.2.
-                            .4k33k33k33k2.
-                            ..3PP3443PP2..
-                            ..3kkkkkkkk2..
-                            ..3kwYYYYwk2..
-                            ...3kGYYGk2...
-                            ....22GG22....'''),
-             SIDE: rows('''..w.........
-                           ..wW........
-                           ..vWW33.....
-                           ..4vWW332...
-                           .444333332..
-                           4.4333kk33..
-                           .4433k33k3..
-                           ..433333344.
-                           ..33PP33344.
-                           ..23kkkkkk..
-                           ...2kwYYYk..
-                           ...22kGYk...
-                           ....2222....'''),
-             BACK: rows('''.w..........v.
-                           wW..........Wv
-                           wWv........vWv
-                           .WWv.NNNN.vWW.
-                           ..WWNNNNNNWW..''')}
-    faces = {FRONT: {'shut': [(3, 5, '3333333'), (3, 6, 'kk3333kk')], 'roar': [(3, 5, 'kk3333kk/3wk33kw3'), (2, 8, 'kkkkkkkkkk/kwYYYYYYwk/kYYYYYYYYk/.kGYYYYGk.')],
-                     'ouch': [(2, 5, '4k3333k3/43k33k33/4k3333k3')]},
-             SIDE: {'shut': [(5, 5, '3333/kkk3')], 'roar': [(5, 5, 'kkk3/3wk3'), (3, 9, '3kkkkkkk/kwYYYYYk/3kYYYYk./.kkGGkk.')], 'ouch': [(5, 5, '3k33/k333/3k33')]}}
-    torso = {FRONT: '''......NNNNNNNN......
-                       ....NNNNNNNNNNMM....
-                       ...NNNMNNNNMNNNMMJ..
-                       ..NNMjjMNNMjjMNMJJl.
-                       ..NMjjjjMMjjJJMJJJl.
-                       .jjjjjjjjjJJJJJJJlll
-                       .jj-jjjjjjJJJJJ-Jlll
-                       jjj--jjjjjJJJJ--Jlll
-                       jjJJ-jjJJJJJJJ-JJlll
-                       jjJJJJJ*++++*JJJJlll
-                       .jJJJ-*+YYYY+*-JJll.
-                       .jJJ--g+YYYY+g--Jll.
-                       ..JJJ-y*++++*y-JJl..
-                       ..JJJJJyg**gyJJJll..
-                       ...JJJJJJJJJJllll...
-                       ....lJJJJJlllll.....''',
-             SIDE: '''...NNNNNNNN.......
-                      ..NNNNNNNNNMJ.....
-                      .NNMNNNMNNMJJJ....
-                      .NMjjMNjjMJJJJJ...
-                      jjjjjjjjjJJJJJJ...
-                      jjj-jjjjJJJJJJl...
-                      jj--jjjJJJJ-JJl...
-                      jjJ-jJJJJJ--JJl+..
-                      jJJJJJJJJJ-JJl*Y+.
-                      jJJJ-JJJJJJJl*YY+.
-                      JJJ--JJJJJJJl*YY+.
-                      JJJJ-JJJJJJJl-*+*.
-                      .JJJJJJJJJJlll-*-.
-                      .JJJJJJJJJllllll..
-                      ..JJJJJJlllllll...
-                      ...lllllllll......''',
-             BACK: '''......NNNNNNNN......
-                      ....NNNNNNNNNNMM....
-                      ...NNNNNNNMNNNNMMJ..
-                      ..NNNMNNNNNNNMNNMJl.
-                      ..NNjjMNNNMjjMNMJJl.
-                      .jNMjjjMNMjjJJMJJlll
-                      .jjjjjjjMjjJJJJJJlll
-                      jjjj-jjjjjJJJJJ-Jlll
-                      jjj--jjjJJJJJJ--Jlll
-                      jjJJ-jJJJJ-JJJJ-Jlll
-                      .jJJJJJJJ--JJJJJJll.
-                      .jJJJ-JJJJ-JJJJJlll.
-                      ..JJ--JJJJJJJJ-Jll..
-                      ..JJJJJJJJJJJ--ll...
-                      ...JJJJJJJJJJllll...
-                      ....lJJJJJlllll.....'''}
-    lies = '''..............................
-              ...........NNNNNNN............
-              .........NNNNNNNNNNM..........
-              ........NNNMNNNNMNNMMJ........
-              .......NNMjjMNNMjjMJJJJ.......
-              ..w...jjMjjjjMMjjjJJJJJJ......
-              ..wW.jjjjj-jjjjjJJJJ-JJJl.....
-              ...WWjjjj--jjjJJJJJ--JJJll.22.
-              ..3444jjJJ-JJJJJJJJJ-JJlll322.
-              .33k33kJJJJJJ-*JJJJJJJllll3322
-              .3PP44PP3JJ-**g-JJJJJlllll4343
-              ..33kkk3343J--JJJJJlllll......'''
+    yaws = {FRONT: 1.3, SIDE: .35, BACK: -1.3}
+    heaps = {'chest': ((-3, 6, -1), 0, 1.25), 'waist': ((-9, 3, 2), .3, .6), 'helm': ((11, 4.6, 5), .55, .1), 'pauldron0': ((-4, 3.6, 12), 1.2, 0), 'pauldron1': ((1, 3.4, -11), -1.3, 0),
+             'fist0': ((7, 3.4, 12), .7, .3), 'fist1': ((11, 3.4, -7), -.6, .2), 'foot0': ((1, 2, 5), 0, 0), 'foot1': ((-1, 2, -5), 0, 0)}
 
-    def foot(self, f, x, y, near):
-        if f == SIDE:
-            self.paste('.jJJl..\n3332322', x + 1, y, by=-(not near))
-        else:
-            self.paste('jJJJl\n34343', x, y)
+    def frame(self, f, anim, i):
+        p = self.stance_of(f, anim, i)
+        arc = p.pop('arc', None)
+        clay = Clay(self.cell, self.cell, (self.cell // 2 - (f == FRONT), self.ground - (4 if f == SIDE else 3) - round(3 * p.get('heap', 0))), self.yaws[f])
+        self.build(clay, f, **p)
+        cel = clay.paint()
+        for at in self.studs:  # its rivets, on the plates one sees
+            x, y, z = clay.see(at)
+            x, y = round(x), round(y)
+            if clay.part[y, x] >= 0 and clay.hand[y, x] < 0 and z > clay.z[y, x] - 1.2:
+                cel.c[y, x] = C('blackiron', 4)
+        if arc:  # the way the fists came down, still burning
+            m, t = crescent(self.cell, *arc, 4)
+            free = m & ~cel.a
+            cel.c = np.where(free, np.where(t > .55, C('flame', 3), C('flame', 1)), cel.c)
+            cel.glow = np.where(free, cel.c, cel.glow)
+        return cel
 
-    def fistat(self, x, y, right):
-        far = self.f == SIDE and not right
-        if self.p.anim == 'windup' or self.p.anim == 'attack' and self.p.i < 2:  # white hot
-            cx, cy = self.px(x, y)
-            self.ball(x, y, 3.8, 3.5, 'flame', (4, 2, 1))
-            for r, tone in ((3.8, 2), (3, 3), (1.8, 4)):
-                self.cel.glow = np.where(ellipse(self.cell, self.cell, cx - (3.8 - r) * .5, cy - (3.8 - r) * .5, r, r), C('flame', tone), self.cel.glow)
-        else:
-            self.ball(x, y, 3.2, 3, 'red', (3, 2, 1) if far else (4, 3, 2))
+    def build(self, clay, f, hip=(0, 0, 0), lean=.1, roll=0, twist=0, feet=((0, 0), (0, 0)), fists=((4, 8, 10.6), (4, 8, -10.6)), nod=0, look=0, heat=0, hot=0, draught=0, heap=0):
+        """`heat`: how the fire in it burns, 0 to 2, -1 when it is out; `hot`: the same for its fists; `heap`: 1, the plates lie where they fell."""
+        fire = Skin('ember', 1, over=burning(heat))
+        self.studs = []
 
-    def arms(self, a, j, b, right):
-        super().arms(a, j, b, right)
-        far = self.f == SIDE and not right
-        self.limb([(j[0] + (b[0] - j[0]) * .55, j[1] + (b[1] - j[1]) * .55)] * 2, 5, ('stone', 1 + (not far)), 0)
-        self.ball(a[0], a[1] - 1, 3.4, 3, 'stone', (3, 2, 1) if not far else (2, 1, 0))
-        if not far:
-            self.paste('.NN.\nNNNM', a[0] - .5, a[1] - 2, ring=0)
+        def hoop(j, size, u, every):
+            """Rivets round an egg, `u` up from its middle."""
+            wide = math.sqrt(1 - (u / size[1]) ** 2)
+            self.studs += [j(size[0] * wide * math.cos(t), u, size[2] * wide * math.sin(t)) for t in np.arange(0, 2 * math.pi, every)]
 
-    def head(self, f, p, x, y):
-        super().head(f, p, x, y - 10 * (f == BACK))
+        def fell(name, j):
+            if not heap:
+                return j
+            to, roll, pitch = self.heaps[name]
+            return Joint(j.at * (1 - heap ** 2) + np.array(to) * heap ** 2, j.r @ Joint().to(0, 0, 0, roll=roll * heap, pitch=pitch * heap).r)
 
-    def idle(self, f, p, i):
-        """He holds his hands to his own fire and rubs them."""
-        super().idle(f, p, i)
-        rub = [0, .1, 0, -.1][i]
-        if f == FRONT:
-            p.hand, p.off = (-.78 + rub, 1.1 + rub), (.78 + rub, 1.1 - rub)
-        elif f == SIDE:
-            p.hand, p.off = (1.25, 1. + rub), (1.4, .9 - rub)
+        root = Joint((hip[0], 0, hip[2]))
+        hips = root.to(0, 8 + hip[1], 0, roll=roll * .5)
+        stood = hips.to(0, 8.4, 0, pitch=-lean, yaw=twist, roll=roll * .5)
+        chest, head = fell('chest', stood), fell('helm', stood.to(3.4, 11, 0, pitch=lean * .7 - nod, yaw=look))
+        if not heap:
+            clay.ball(hips.to(0, 1.8, 0), (5.6, 3, 6.4), fire)
+        clay.ball(fell('waist', hips.to(0, -.6, 0)), (6.4, 3.2, 7), IRON)
+        clay.ball(chest, (7.6, 7.6, 8.6), IRON.like(over=plated(heat, 4.6, 1.2, .45)))
+        hoop(chest, (7.6, 7.6, 8.6), 4.5, .5)
+        hoop(chest, (7.6, 7.6, 8.6), -4.6, .5)
+        clay.ball(chest.to(1, 7.4, 0), (4.4, 2.6, 4.4), fire)
+        clay.rock(head, (4.6, 5.2, 4.7), IRON, 3, .84)
+        for k in (1, -1):
+            n = 0 if k > 0 else 1
+            fwd, up = feet[n]
+            clay.limb([head(-.5, 2.4, 3.6 * k), head(0, 3.2, 7 * k), head(.4, 6.4, 9 * k), head(1.4, 10, 8 * k)], (1.9, 1.7, 1.2, .5), OLDBONE)
+            foot = fell('foot%d' % n, root.to(fwd - hip[0], 1.8 + up, 4.4 * k - hip[2], yaw=.15 * k))
+            clay.rock(foot, (4.6, 2.2, 3.4), IRON, 31 + n, .84)
+            shoulder = stood.to(-.4, 4.2, 8.4 * k, roll=.2 * k)
+            fist = np.array(fists[n], float) + (hip[0], 0, hip[2])
+            elbow = np.array(shoulder.at) * .5 + fist * .5 + (-2.4, 0, 1.4 * k)
+            aim = fist - elbow
+            hand = fell('fist%d' % n, Joint(fist, Joint().to(0, 0, 0, yaw=.2 * k, pitch=np.arctan2(aim[0], -aim[1]) * .8).r))
+            if not heap:
+                knee = np.array(foot.at) * .5 + hips(2, -1, 4.2 * k) * .5
+                clay.limb([knee, foot(-.8, 1.4, 0)], (3, 3.4), IRON)
+                clay.limb([shoulder.at, elbow, fist], (2.6, 2.3, 2.2), fire)
+                clay.limb([elbow, elbow * .5 + fist * .5], (2.6, 3.3), IRON)
+            clay.ball(fell('pauldron%d' % n, shoulder), (4.9, 4.4, 4.4), IRON.like(over=plated(heat, 3.2, .5, .25, n)))
+            hoop(fell('pauldron%d' % n, shoulder), (4.9, 4.4, 4.4), -1.6, .7)
+            clay.rock(hand, (3.9, 3.9, 3.7), IRON.like(over=struck(hot) if hot else knuckled), 71 + n, .9)
+        if f != BACK:
+            key = lambda low: {'k': INK, '1': C('blackiron', 1), '2': C('blackiron', 2), '3': C('blackiron', 3), '4': C('blackiron', 4), 'b': (C('flame', low), C('flame', low + 1)) if low >= 0 else INK,
+                               'a': (C('flame', low + 1), C('flame', low + 2)) if low >= 0 else INK}
+            clay.face(head(4.6, .2, 0), SLIT[f], key(1 + heat if heat >= 0 else 0 if heap else -1), near=4)
+            if not heap:
+                clay.face(chest(7.4, -1, 0), GRATE[f], key(heat + draught if heat >= 0 else -1), near=4)
 
-    def strike(self, f, p, k):
-        """Both fists together."""
-        super().strike(f, p, k)
-        s = 1 if f != BACK else -1
-        p.hand = (p.hand[0], p.hand[1] + (.25 if k > 1 else .1))
-        p.off = (p.hand[0] + (.7 * s if f != SIDE else .2), p.hand[1])
-        p.offlevel = p.level if f != SIDE else 0
+    def stance_of(self, f, anim, i):
+        side = f == SIDE
+        rest = lambda u=0, a=0, b=0: ((4 + a, 8 + u, 9 if side else 10.6), ((8 if side else 4) + b, 8.5 + u, -9 if side else -10.6))
+        if anim == 'idle':  # a bellows' breath, and the fire takes it
+            u = (0, -.5, -1, -.5)[i]
+            return dict(hip=(0, u, 0), fists=rest(u), draught=(0, 0, 1, 1)[i])
+        if anim == 'walk':
+            go = i / 6 * 2 * np.pi
+            c = np.cos(go)
+            up = lambda a: max(0, np.sin(a)) * 3.2
+            return dict(hip=(0, (0, -1.4, .8)[i % 3], (1 if i < 3 else -1) * (.3, .9, .7)[i % 3]), roll=(.07 if i < 3 else -.07), twist=-c * .16, lean=(.14, .22, .16)[i % 3],
+                        feet=((4.4 * c, up(go + np.pi)), (-4.4 * c, up(go))), fists=rest(abs(c) * .8, -2.6 * c, 2.6 * c))
+        if anim == 'windup':
+            return [dict(hip=(0, -1.6, 0), lean=.24, fists=((3, 15, 9), (3, 15, -8)), heat=1, hot=1),
+                    dict(hip=(-1, .8, 0), lean=-.16, fists=((-5 if side else -1, 33, 5), (-5 if side else -1, 33, -5)), heat=1, hot=2, nod=.12)][i]
+        if anim == 'attack':
+            x, y = self.cell / 2 - .5, self.ground - 24
+            w = 8 if f == BACK else 4.6  # from behind, his back would hide them
+            return [dict(hip=(1.5, -.6, 0), lean=.3, fists=((12, 15, w), (12, 15, -w)), heat=1, hot=2, arc=(x, y, 20, 122, -8) if side else None),
+                    dict(hip=(2.5, -2.6, 0), lean=.5, fists=((15.4, 5, w), (15.4, 5, -w)), heat=1, hot=2, feet=((-2, 0), (-1, 0))),
+                    dict(hip=(1.5, -1.6, 0), lean=.36, fists=((12, 6, w + 1), (12, 6, -w - 1)), hot=1, feet=((-2, 0), (-1, 0)))][i]
+        if anim == 'hurt':
+            return dict(hip=(-2, 0, 0), lean=-.26, twist=.2, nod=.25, fists=((2, 17, 11.4), (4, 15, -11.4)), draught=1, feet=((-1, 0), (2, 1)))
+        return [dict(hip=(-2, .5, 0), lean=-.3, twist=.2, nod=.3, fists=((2, 19, 11.6), (4, 17, -11.6)), heat=1, feet=((-1, 0), (2, 1.5))),
+                dict(hip=(0, -4.4, 0), lean=.4, nod=-.25, fists=((8, 4, 10), (9, 4, -10)), feet=((-3, 0), (-4, 0))),
+                dict(hip=(0, -4.4, 0), lean=.3, heap=.7, heat=-1), dict(hip=(0, -4.4, 0), heap=1, heat=-1)][i]
 
 
 class Troll(Foe):
