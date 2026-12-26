@@ -307,7 +307,7 @@ def flower_box(cel, x, y, w, seed):
 
 LIP = np.array([3, 4, 5, 5, 5, 4, 3])  # a tile's round foot: the last row it covers, column by column
 SLATE = np.array([4, 5, 5, 5, 5, 5, 5])  # a slate's: square, one corner gone
-SUNNY = {'tile': 4.9, 'stone': 3.2, 'water': 2.9, 'blue': 2.7, 'red': 2.5, 'timber': 3.6, 'leaf': 4.0, 'lilac': 2.4}  # each matter's tone where the sun falls
+SUNNY = {'tile': 4.9, 'stone': 3.2, 'water': 2.9, 'woad': 2.7, 'madder': 2.7, 'wine': 2.9, 'timber': 3.6, 'leaf': 4.0, 'lilac': 2.4}  # each matter's tone where the sun falls
 
 
 def tiled(cel, mask, down, across, base, seed, ramp='tile', busy=None, lip=LIP):
@@ -469,6 +469,30 @@ def chimney(cel, x, top, foot, seed, w=14):
     return [x + w // 2, top]
 
 
+# ---- where it meets the ground
+
+
+def rooted(cel, y, seed, door=None, ramp='grass', wild=.4, tall=5):
+    """No wall ends on a ruled line: its last stones sit a little high or low, weeds lean on them (`wild`: how often,
+    `tall`: how high). `y`: the last row painted, the outline is under it. The `door`'s step (its facts) stays as built."""
+    g = rng(seed)
+    x, end = np.flatnonzero(cel.a[y])[[0, -1]]
+    while x <= end:
+        n = int(g.integers(4, 9))
+        run = np.arange(x, min(x + n, end + 1))
+        x, dice = x + n, g.random()
+        if (door and door[0] - 6 <= run[-1] and run[0] <= door[2] + 6) or not cel.a[y, run].all():
+            continue
+        if dice < wild:
+            up = g.integers(2, tall + 1)
+            for i, k in enumerate(run):
+                h = max(1, round(up * np.sin(np.pi * (i + .6) / len(run)) + g.integers(-1, 2)))
+                for j in range(h + 1):
+                    cel.dot(k, y + 1 - j, C(ramp, 1 if j == 0 else 2 if j < h else 3 + (i < len(run) * .6)))
+        elif dice < wild + .3:
+            cel.c[y + 1, run], cel.c[y, run], cel.glow[y, run] = -1, INK, -1
+
+
 # ---- after the dragon
 
 
@@ -483,7 +507,7 @@ def soot(cel, mask, seed, deep=2):
 if __name__ == '__main__':
     import tempfile  # each way of building, side by side: what the others can call
     out = []
-    for k, (ramp, lip) in enumerate((('tile', LIP), ('stone', SLATE), ('water', LIP), ('blue', LIP), ('red', LIP), (None, None))):
+    for k, (ramp, lip) in enumerate((('tile', LIP), ('stone', SLATE), ('water', LIP), ('woad', LIP), ('madder', LIP), ('wine', LIP), (None, None))):
         c, p = plot(6, 5)
         wall(c, p.x0, p.y - 36, p.x1, p.y, 10 + k) if k % 3 else rubble(c, p.x0, p.y - 36, p.x1, p.y, 10 + k)
         for x in (p.x0, p.x1 - 2):
@@ -495,7 +519,7 @@ if __name__ == '__main__':
             straw(c, p.x0 - 7, p.x1 + 7, p.top - 14, p.y - 33, 30, brows=[(p.x1 - 22, 11, 6)])
         smoke = chimney(c, p.x1 - 30, p.top - 30, p.top + 12, 40 + k)
         lamp = lantern(c, p.door(2) + 13, p.y - 30)
-        d = door(c, p.door(2), p.y, ('blue', 'red', 'timber')[k % 3])
+        d = door(c, p.door(2), p.y, ('woad', 'madder', 'timber')[k % 3])
         c.outline()
         out.append((c, p.facts(d, [smoke], lamp)))
     im = Image.new('RGBA', (3 * 124, 2 * 126), (132, 185, 75, 255))

@@ -10,8 +10,7 @@ static func _laid() -> Dictionary:
 	var boats: Array[Dictionary] = []
 	for piece: Dictionary in Hamlet.plan(map, {})["pieces"]:
 		if piece["kind"] == "moored":
-			var wide := HamletArt.cells_wide(piece["art"])
-			boats.append({"cell": piece["cell"], "wide": wide, "at": Vector2i(piece["cell"]) * MapView.TILE + Vector2i(SettlementsLayer.mooring(map.grid, piece["cell"], wide), 0)})
+			boats.append(Jetty.boat_at(map.grid, piece["art"], piece["cell"]))
 	return {"map": map, "boats": boats, "laid": Jetty.lay(map, boats)}
 
 

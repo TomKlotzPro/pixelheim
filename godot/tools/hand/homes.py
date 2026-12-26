@@ -40,10 +40,11 @@ def standing(c, draw, *a, **k):
     c.put(one, 0, 0)
 
 
-def close(c, p):
-    """Nothing under the ground line nor on the canvas's border; then the outline."""
+def close(c, p, d):
+    """Nothing under the ground line nor on the canvas's border; then the outline, and the grass at its foot but at the door `d`."""
     c.c[p.y + 1:] = c.c[:2] = c.c[:, :2] = c.c[:, -2:] = -1
     c.outline()
+    rooted(c, p.y, int(c.a.sum()), d)
 
 
 def frame(matter, lift=0, curtain='plaster'):
@@ -233,7 +234,7 @@ def home_moss():
     woodpile(c, 82, y, 4, 3, 219)
     c.rect(19, y - 8, 39, y - 7, C('timber', 4)); c.rect(19, y - 6, 39, y - 6, C('timber', 1)); c.rect(21, y - 5, 22, y, C('timber', 2)); c.rect(36, y - 5, 37, y, C('timber', 2))
     c.map(22, y - 15, CAT, {'a': C('hair', 3), 'b': C('hair', 2), 'w': C('plaster', 5), 'k': INK})
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [smoke])
 
 
@@ -286,15 +287,15 @@ def home_tile():
     beam(c, 64, y - 33, 104, y - 33); beam(c, 64, y - 32, 64, y - 7); beam(c, 102, y - 32, 102, y - 7)
     beam(c, 75, y - 34, 80, y - 39, 2); beam(c, 93, y - 34, 88, y - 39, 2)
     window(c, 79, 70, ATTIC)
-    window(c, 76, y - 26, CASEMENT, key=frame('timber', 0, 'thatch')); shutters(c, 76, y - 26, 12, 'blue')
+    window(c, 76, y - 26, CASEMENT, key=frame('timber', 0, 'thatch')); shutters(c, 76, y - 26, 12, 'woad')
     flower_box(c, 74, y - 13, 20, 229)
     barge(c, 84, 58, 27)
-    d = door(c, p.door(2), y, 'blue')
+    d = door(c, p.door(2), y, 'woad')
     pane(c, 48, y - 26)
     leafy(c, [(64, y - 3, 4, 16), (62, y - 11, 2.6, 9), (65, y - 19, 3, 10), (63, y - 27, 3.4, 11), (69, y - 32, 3, 9)], 230,
           flowers=[(61, y - 12), (66, y - 19), (62, y - 26), (69, y - 33), (64, y - 5), (67, y - 2)])
     standing(c, kite, 48, 42)
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [smoke])
 
 
@@ -360,7 +361,7 @@ def home_tile_west():
         c.rect(x - 1, y - 11, x + 2, y, C('plaster', 4)); c.rect(x + 2, y - 11, x + 2, y, C('plaster', 2)); c.rect(x - 1, y - 7, x + 2, y - 5, C('red', 2)); c.dot(x + 2, y - 6, C('red', 1))
     standing(c, boat, 25, y - 30)
     standing(c, Cel.map, 33, y - 50, DOVE, white, flip=True)
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [smoke])
 
 
@@ -372,7 +373,7 @@ def home_wide():
     # the first room in stone, the great room in lime, the last one in new boards
     rubble(c, 14, y - 32, 62, y, 251, 3, 6, (6, 12))
     boards(c, 116, y - 30, 154, y - 4, 252, 'timber', 4); rubble(c, 115, y - 4, 155, y, 253, 3, 4)
-    window(c, 25, y - 25, CASEMENT, key=frame('timber', 0, 'red')); shutters(c, 25, y - 25, 12, 'red')
+    window(c, 25, y - 25, CASEMENT, key=frame('timber', 0, 'red')); shutters(c, 25, y - 25, 12, 'madder')
     window(c, 131, y - 23, CASEMENT, key=frame('timber', 1, 'leaf'))
     slope(c, 8, 66, 48, y - 32, 254, sun=-.5)
     slope(c, 108, 160, 56, y - 30, 255, sag=0, sun=.7)
@@ -392,11 +393,11 @@ def home_wide():
         barge(c, cx, 53, 11)
     top = brick_stack(c, 83, 11, 42, 261, 13, 2)
     lamp = lantern(c, 71, y - 32, left=True)
-    d = door(c, p.door(4), y, 'red')
-    c.rect(79, y - 15, 88, y - 4, C('red', 0)); c.rect(80, y - 14, 87, y - 4, C('red', 3)); c.rect(83, y - 14, 83, y - 4, C('red', 2)); c.rect(86, y - 14, 87, y - 4, C('red', 1)); c.dot(86, y - 9, C('flame', 3))  # and a door in the door
+    d = door(c, p.door(4), y, 'madder')
+    c.rect(79, y - 15, 88, y - 4, C('madder', 0)); c.rect(80, y - 14, 87, y - 4, C('madder', 3)); c.rect(83, y - 14, 83, y - 4, C('madder', 2)); c.rect(86, y - 14, 87, y - 4, C('madder', 1)); c.dot(86, y - 9, C('flame', 3))  # and a door in the door
     c.rect(97, y - 8, 124, y - 7, C('timber', 4)); c.rect(97, y - 6, 124, y - 6, C('timber', 1)); c.rect(99, y - 5, 100, y, C('timber', 2)); c.rect(121, y - 5, 122, y, C('timber', 2))
     standing(c, boots, 97, y - 9)
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [smoke, top], lamp)
 
 
@@ -417,14 +418,14 @@ def cottage_moss():
             c.map(x - 1, z - 1, (['.a.', 'aba', '.c.'], ['.a.', 'aya', '.a.'])[k], {'a': C('plaster', 5) if k else C('red', 3), 'b': C('red', 2), 'c': C('red', 1), 'y': C('flame', 2)})
     smoke = stovepipe(c, 86, 8, 40)
     c.map(46, int(ridge[50]) - 9, CHAIR, {'a': C('timber', 4), 'b': C('timber', 2), 'c': C('red', 2)})
-    d = door(c, p.door(2), y, 'hair')
+    d = door(c, p.door(2), y, 'copper')
     u = np.hypot(xx - 51.5, yy - y + 21)  # its head is round, in a ring of stones
     head = (yy < y - 20) & (yy > y - 36) & (np.abs(xx - 51.5) < 13)
     c.fill(head & (u > 9) & (u < 12.6), 'stone', np.where((np.arctan2(yy - y + 21, xx - 51.5) * 4.2).astype(int) % 2 == 0, 4, 3)); c.shade(head & (u > 11.6) & (u < 12.6), -2)
     c.fill(head & (u >= 12.6) & (c.c // 8 == RAMP['timber']), 'stone', 1)
     c.fill(head & (u > 8) & (u <= 9), 'timber', 0)
     leafy(c, [(68, y - 2, 4, 14), (100, y - 2, 4, 14), (17, y - 2, 4, 12)], 276, ramp='leaf', flowers=[(67, y - 4), (101, y - 5)])
-    close(c, p)
+    close(c, p, d)
     for x, n in ((20, 3), (27, 4), (34, 3), (62, 4), (71, 3), (78, 4), (100, 4), (105, 3)):  # it wants mowing
         z = int(np.flatnonzero(c.a[:, x])[0])
         t = 4 if x < 60 else 3
@@ -489,7 +490,7 @@ def farmhouse():
             c.map(x - 1, y - 29 + i * 5, ['.gg.', 'gyyg', 'YyyY', '.Yy.', '.Y..'], {'g': C('grass', 3), 'y': C('flame', 2), 'Y': C('hair', 2)})
     # the first bale, and the fork left in it
     standing(c, bale, 90, y, st)
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [smoke])
 
 
@@ -526,15 +527,15 @@ def cottage_thatch():
     wall(c, 14, y - 40, 105, y - 3, 291, 8, warm=4)
     rubble(c, 14, y - 3, 105, y, 292, 3, 4)
     c.shade((xx > 100) & (yy > y - 34), -1)
-    window(c, 21, y - 25, CASEMENT, key=frame('petal', 0, 'plaster')); flower_box(c, 20, y - 12, 18, 293)
-    window(c, 76, y - 37, ATTIC, key=frame('petal'))
+    window(c, 21, y - 25, CASEMENT, key=frame('earth', 0, 'plaster')); flower_box(c, 20, y - 12, 18, 293)
+    window(c, 76, y - 37, ATTIC, key=frame('earth'))
     straw(c, 4, 115, 28, y - 31, 294, brows=[(81, 12, 10)], hip=26, sun=.3)
     smoke = chimney(c, 28, 9, 42, 295, 12)
     stack = (xx >= 26) & (xx <= 41) & (yy >= 9) & (yy <= 40) & (c.c // 8 == RAMP['stone'])
     c.fill(stack, 'plaster', c.c % 8)
     c.map(86, 19, PHEASANT, {'a': C('thatch', 5), 'b': C('thatch', 3), 'c': C('thatch', 2), 'k': INK})
-    d = door(c, p.door(2), y, 'petal')
-    pane(c, 48, y - 26, 'petal')
+    d = door(c, p.door(2), y, 'earth')
+    pane(c, 48, y - 26, 'earth')
     # the hives, and those who come and go
     c.rect(70, y - 6, 108, y - 5, C('timber', 4)); c.rect(70, y - 4, 108, y - 4, C('timber', 1))
     for x in (73, 104):
@@ -550,7 +551,7 @@ def cottage_thatch():
             t = 'petal' if x != 40 else 'red'
             c.map(x - 1 + (i // 4) % 2, y - h + i, ['ab', 'bc'] if i < 6 else ['aab', 'abb', '.c.'], {'a': C(t, 3), 'b': C(t, 2), 'c': C('leaf', 3)})
         leafy(c, [(x, y - 2, 3, 9)], 296 + x)
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [smoke])
 
 
@@ -583,7 +584,7 @@ def cottage_east():
     beam(c, 16, y - 34, 87, y - 34)
     c.shade((yy > front) & (yy < front + 7) & (yy < y - 33), -1)
     c.map(45, 53, HEART, frame('timber', 1))
-    window(c, 67, y - 26, CASEMENT, key=frame('timber', 1, 'red')); shutters(c, 67, y - 26, 12, 'red')
+    window(c, 67, y - 26, CASEMENT, key=frame('timber', 1, 'red')); shutters(c, 67, y - 26, 12, 'madder')
     run_back(c, cx, (43, 58), front, 26, 304, 'timber', SLATE)
     side = (xx > 60) & (yy < front) & c.a
     n = noise(c.h, w, 12, 305, 8) + (xx - 60) / 120 + (yy - 50) / 110
@@ -597,7 +598,7 @@ def cottage_east():
     c.rect(15, y - 8, 27, y, C('timber', 2)); c.rect(15, y - 9, 27, y - 7, C('timber', 5)); c.rect(17, y - 8, 25, y - 8, C('timber', 3)); c.rect(15, y - 6, 16, y, C('timber', 3)); c.rect(26, y - 6, 27, y, C('timber', 1))
     c.line(22, y - 10, 30, y - 19, C('timber', 4)); c.line(23, y - 10, 31, y - 19, C('timber', 2))
     c.map(18, y - 14, ['..bbb', '.abbb', 'aabbb', 'aabb.', '.ab..'], {'a': C('stone', 5), 'b': C('stone', 2)})
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [smoke], lamp)
 
 
@@ -620,19 +621,19 @@ ab...s.s.s...bc
 
 
 def barn():
-    """The barn: red boards, a broken slope of slates, hay to the lip; by night somebody looks out of it."""
+    """The barn: boards the red of ten years ago, a broken slope of slates, hay to the lip; by night somebody looks out of it."""
     c, p = plot(4, 6)
     yy, xx = grid_of(c)
     y, w, cx = p.y, c.w, 44
     dx = np.abs(np.arange(w) - cx)
     front = np.round(np.where(dx <= 18, 47 + dx * .62, 47 + 18 * .62 + (dx - 18) * 1.75)).astype(int)
-    boards(c, 15, 48, 73, y - 4, 311, 'tile', 2, 6)
+    boards(c, 15, 48, 73, y - 4, 311, 'madder', 2, 6)
     c.c = np.where((yy < front + 2) & c.a, -1, c.c)
     rubble(c, 13, y - 4, 75, y, 312, 3, 4)
     c.shade((yy < front + 9) & (yy > front), -1)
     boards(c, 15, 94, 26, 108, 313, 'timber', 4, 6)  # mended last winter
     run_back(c, cx, 36, front, 29, 314, 'stone', SLATE)
-    edge_boards(c, cx, cx - 36, cx + 36, front, 'plaster', 5)
+    edge_boards(c, cx, cx - 36, cx + 36, front, 'plaster', 4)
     # the loft
     c.rect(33, 64, 55, 84, C('plaster', 3)); c.rect(33, 64, 55, 65, C('plaster', 5)); c.rect(33, 64, 34, 84, C('plaster', 5)); c.rect(54, 66, 55, 84, C('plaster', 2))
     c.rect(35, 66, 53, 84, INK)
@@ -644,8 +645,8 @@ def barn():
     c.rect(42, 57, 46, 60, C('timber', 4)); c.rect(42, 60, 46, 61, C('timber', 1)); c.rect(44, 62, 44, 69, C('timber', 5)); c.map(42, 70, ['..a', 'a.a', 'aaa'], {'a': C('stone', 3)})
     # the great door
     for x0, x1 in ((28, 43), (45, 60)):
-        boards(c, x0, y - 33, x1, y, 318 + x0, 'tile', 2, 4)
-        t = 5 if x0 == 28 else 4
+        boards(c, x0, y - 33, x1, y, 318 + x0, 'madder', 2, 4)
+        t = 4 if x0 == 28 else 3
         c.line(x0, y - 32, x1, y - 18, C('plaster', t - 1)); c.line(x0, y - 31, x1, y - 17, C('plaster', t - 1)); c.line(x1, y - 16, x0, y - 2, C('plaster', t - 1)); c.line(x1, y - 15, x0, y - 1, C('plaster', t - 1))
         for a, b, e, f in ((x0, y - 34, x1, y - 32), (x0, y - 18, x1, y - 16), (x0, y - 2, x1, y), (x0, y - 34, x0 + 1, y), (x1 - 1, y - 34, x1, y)):
             c.rect(a, b, e, f, C('plaster', t)); 
@@ -653,7 +654,7 @@ def barn():
     c.rect(44, y - 33, 44, y, INK); c.rect(26, y - 37, 62, y - 35, C('stone', 1)); c.rect(26, y - 37, 62, y - 37, C('stone', 3))
     c.rect(41, y - 21, 42, y - 13, C('stone', 1)); c.rect(46, y - 21, 47, y - 13, C('stone', 1))
     standing(c, Cel.map, 8, y - 14, WHEEL, {'a': C('timber', 5), 'b': C('timber', 3), 'c': C('timber', 1), 's': C('timber', 4)})
-    close(c, p)
+    close(c, p, [28, 0, 61, 0])
     return c, p.facts([45, y - 32, 60, y], [])
 
 
@@ -729,22 +730,22 @@ def lawn_house():
             c.fill(ball, 'leaf', 3)
             c.fill(ball & ((xx - x - 2) ** 2 + (yy - y + 19) ** 2 <= 9), 'leaf', 5); c.fill(ball & ((xx - x - 5) ** 2 + (yy - y + 15) ** 2 <= 5), 'leaf', 2)
         c.rect(x, y - 6, x + 7, y, C('tile', 3)); c.rect(x, y - 6, x + 7, y - 5, C('tile', 4)); c.rect(x + 6, y - 4, x + 7, y, C('tile', 2)); c.rect(x, y - 4, x + 7, y - 4, C('tile', 1))
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [[57, 6], [112, 6]])
 
 
 def blue_house():
-    """The star-gazer's: a round tower, a glass always pointed at something, and a door the colour of the sun."""
+    """The star-gazer's: a round tower, a glass always pointed at something, a brass star on the door."""
     c, p = plot(6, 4)
     yy, xx = grid_of(c)
     y = p.y
     wall(c, 14, y - 36, 80, y - 6, 331, 8); rubble(c, 13, y - 6, 80, y, 332, 4, 4)
     quoins(c, 14, y - 36, y - 7)
-    window(c, 20, y - 28, CASEMENT, key=frame('plaster', 1, 'blue')); shutters(c, 20, y - 28, 12, 'blue')
-    slope(c, 7, 86, 34, y - 35, 333, 'blue', hip=6, sag=1)
+    window(c, 20, y - 28, CASEMENT, key=frame('plaster', 1, 'blue')); shutters(c, 20, y - 28, 12, 'woad')
+    slope(c, 7, 86, 34, y - 35, 333, 'woad', hip=6, sag=1)
     # a round window in the slope, under its own lid
     lid = (np.hypot((xx - 44) / 9, (yy - 56) / 10) <= 1) & (yy < 60)
-    c.fill(lid, 'blue', np.where(xx < 40, 3, np.where(xx < 47, 2, 1))); window(c, 39, 50, ROUND, key=frame('plaster', 1, 'plaster'))
+    c.fill(lid, 'woad', np.where(xx < 40, 3, np.where(xx < 47, 2, 1))); window(c, 39, 50, ROUND, key=frame('plaster', 1, 'plaster'))
     smoke = chimney(c, 20, 16, 48, 334, 11)
     # the tower: light turns round it
     tx, r = 92, 16
@@ -755,15 +756,15 @@ def blue_house():
     rubble(c, tx - r - 1, y - 6, tx + r + 1, y, 336, 4, 4)
     c.shade(body & (turn > .55) & (yy > y - 7), -1)
     ring = body & (np.abs(yy - 72 - 2 * (1 - turn ** 2)) < 1.6)
-    c.fill(ring, 'blue', np.where(turn < -.2, 3, np.where(turn < .5, 2, 1)))
+    c.fill(ring, 'woad', np.where(turn < -.2, 3, np.where(turn < .5, 2, 1)))
     window(c, tx - 7, y - 25, CASEMENT, key=frame('plaster', 1, 'blue'))
     c.rect(tx - 7, 56, tx + 5, 68, C('ink', 0)); c.glow[57:69, tx - 6:tx + 6] = C('flame', 3); c.rect(tx - 8, 55, tx + 6, 56, C('plaster', 5)); c.rect(tx - 8, 55, tx - 7, 68, C('plaster', 5)); c.rect(tx + 5, 57, tx + 6, 68, C('plaster', 2)); c.rect(tx - 9, 68, tx + 7, 69, C('plaster', 5)); c.rect(tx - 9, 70, tx + 7, 70, C('plaster', 1))
     top, foot = 11, 50
     cone = (yy >= top) & (yy <= foot + 2.5 * (1 - ((xx - tx) / 21.) ** 2)) & (np.abs(xx - tx) <= .5 + (yy - top) / (foot - top) * 20.5)
     wide = np.maximum((yy - top) / (foot - top) * 20.5, 1)
     c.shade(body & (yy < foot + 8), -1)
-    tiled(c, cone, yy - top + 2 - np.round(2.5 * (1 - np.clip((xx - tx) / wide, -1, 1) ** 2)), np.arcsin(np.clip((xx - tx) / wide, -1, 1)) * 14 + 60, 3.3 - np.clip((xx - tx) / wide + .5, 0, 2) * 1.5 + (noise(c.h, c.w, 9, 337) - .5) * .8, 338, 'blue')
-    c.c = np.where(cone & ~move(cone, 0, -1) & (yy > foot - 2), C('blue', 0), c.c)
+    tiled(c, cone, yy - top + 2 - np.round(2.5 * (1 - np.clip((xx - tx) / wide, -1, 1) ** 2)), np.arcsin(np.clip((xx - tx) / wide, -1, 1)) * 14 + 60, 3.3 - np.clip((xx - tx) / wide + .5, 0, 2) * 1.5 + (noise(c.h, c.w, 9, 337) - .5) * .8, 338, 'woad')
+    c.c = np.where(cone & ~move(cone, 0, -1) & (yy > foot - 2), C('woad', 0), c.c)
     c.rect(tx, 9, tx, 12, C('flame', 1)); c.map(tx - 5, 2, ['.....a.....', '....aab....', 'aaaaaabbbbb', '..aaaabbb..', '...aaabb...', '...aa.bb...', '..aa...bb..', '..a.....b..'], {'a': C('flame', 3), 'b': C('flame', 2)})
     # the glass
     c.line(tx - 3, 65, tx + 14, 54, C('flame', 2))
@@ -772,20 +773,20 @@ def blue_house():
     c.line(tx + 9, 53, tx + 9, 59, C('timber', 1)); c.line(tx + 17, 48, tx + 18, 54, C('blue', 4)); c.line(tx + 16, 48, tx + 17, 54, C('timber', 2))
     c.line(tx + 3, 64, tx + 1, 67, C('timber', 3)); c.line(tx + 4, 64, tx + 5, 67, C('timber', 1))
     lamp = lantern(c, 66, y - 32)
-    d = door(c, p.door(2), y, 'hair', stone=True)
-    c.map(47, 85, ['....a....', '...aaa...', 'aaaaaaaaa', '.aaaaaaa.', '..aaaaa..', '.aaa.aaa.', '.a.....a.'], {'a': (C('flame', 4), C('flame', 3))})
-    close(c, p)
+    d = door(c, p.door(2), y, 'timber', stone=True)
+    c.map(49, 86, ['..a..', 'aaaab', '.abb.', '.a.b.'], {'a': (C('gilt', 3), C('flame', 3)), 'b': (C('gilt', 2), C('flame', 2))})
+    close(c, p, d)
     return c, p.facts(d, [smoke], lamp)
 
 
 def crimson_house():
-    """The one who has it all: a steep crimson roof with iron lace on it, a balcony nobody has ever sat on, and a cat's flap in gold."""
+    """The one who has it all: a steep roof of old crimson with iron lace on it, a balcony nobody has ever sat on, and a cat's flap in gold."""
     c, p = plot(9, 4)
     yy, xx = grid_of(c)
     y, cx = p.y, 84
     ashlar(c, 14, y - 44, 153, y, 341, 4, 7, 14)
     c.shade((yy < y - 36) & c.a, -1)
-    slope(c, 10, 157, 22, y - 44, 342, 'red', hip=12, sag=0, sun=-.35)
+    slope(c, 10, 157, 22, y - 44, 342, 'wine', hip=12, sag=0, sun=-.2)
     for x in range(24, 144):  # the iron lace
         k = (x - 24) % 8
         c.dot(x, 18, C('stone', 1)); c.dot(x, 17 - (k in (3, 4, 5)) - (k == 4) * 2, C('stone', 2 if k != 4 else 3))
@@ -823,7 +824,7 @@ def crimson_house():
         c.map(x, y - 10, ['.aaaaaaaab.', '..abbbbbc..', '..aabbbbc..', '..aabbbbc..', '...abbbc...', '....abc....', '....abc....', '...abbbc...', '..aabbbbc..', '..aabbbbc..', '..bbbbbbc..'], {'a': C('plaster', 5), 'b': C('plaster', 3), 'c': C('plaster', 1)})
         leafy(c, [(x + 5, y - 14, 5, 24)], 350 + x, flowers=[(x + 2, y - 15), (x + 6, y - 18), (x + 8, y - 13), (x + 4, y - 12)])
     leafy(c, [(14, y - 4, 4, 18), (13, y - 14, 3, 12), (15, y - 24, 4, 16), (13, y - 34, 3, 11), (17, y - 42, 5, 22), (24, y - 40, 3, 9)], 346, flowers=[(12, y - 13), (16, y - 25), (15, y - 41), (21, y - 42), (14, y - 33)])
-    close(c, p)
+    close(c, p, d)
     return c, p.facts(d, [[67, 1], [102, 1]], lamp)
 
 

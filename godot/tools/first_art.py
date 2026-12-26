@@ -612,7 +612,7 @@ def small_hero(folder: str) -> dict:
         if name in whole:
             flat.alpha_composite(whole[name])
     img = Image.new("RGBA", WINDOW, (0, 0, 0, 0))
-    img.paste(pencilled(half(flat)), (-20, -4))
+    img.paste(pencilled(half(flat)), (-23, -4))
     img.save(os.path.join(book.OUT, "first/nobody.png"), optimize=True)
     # And at full size, on the left page of a book not begun.
     page = sheet()
@@ -646,7 +646,7 @@ def marks() -> dict:
         "animal": [31, 194], "grown_from": 8, "postmarks": {"last": [190, 24], "step": 23, "span": 60, "half": 12},
         "acts": {"at": [19, 199], "tall": 13, "finger": 15, "words": 204, "gap": 14, "right": 205}, "note": [24, 182, 176, 25], "note_large": [24, 172, 176, 35],
         "title": [224, 10, 90, 9], "legend": [320, 11, 86, 7],
-        "pages": {"first": [223, 24], "step": 58, "count": 3, "box": [0, 0, 185, 54], "window": [5, 5, WINDOW[0], WINDOW[1]], "hero": [-18, -4],
+        "pages": {"first": [223, 24], "step": 58, "count": 3, "box": [0, 0, 185, 54], "window": [5, 5, WINDOW[0], WINDOW[1]], "hero": [-22, -4],
                   "name": [73, 4, 96, 12], "words": [73, 16, 110, 34], "lead": 7.8, "number": [168, 5, 11, 8], "bookmark": [170, 0], "bare": 8, "faint": 0.4},
         "begin": {"at": [424, 200], "tall": 17, "key": [13, 3], "after_key": 4, "end": 12},
     })

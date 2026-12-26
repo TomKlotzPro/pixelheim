@@ -39,7 +39,8 @@
 // four taps on its piece, set in fragment() as `rim_open = RIM_OPEN(keep);`),
 // so the rim is one whole art pixel thick and never outside the silhouette;
 // it needs none of the relief's normals and shows with Light relief on or
-// off. Nothing by day (the `light_rim` global, LightRig) or at a light's heart.
+// off. No lamp's by day (the `light_rim` global, LightRig), nor at a light's
+// heart: by day the sun takes the moon's place below, in gold (`sun_rim`).
 // Close to a light (PIX-545) the texel just inside the edge lights too,
 // dimmer, so a figure by a fire looks lit by it: two art pixels there, one
 // far off. Under a clear night's moon (the `sun` global's w) the top edge
