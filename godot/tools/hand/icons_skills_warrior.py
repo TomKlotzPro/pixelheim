@@ -2,7 +2,7 @@
 Each is a map of 14 x 14, a letter a pixel; the tool draws the plum line. A bough's skills are told apart by their outline."""
 from icons_blades import small
 
-STEEL, WOOD, SPARK, RED = ('iron', 0), ('timber', 1), ('flame', 1), ('ember', 1)
+STEEL, WOOD, SPARK = ('iron', 0), ('timber', 1), ('flame', 1)
 
 SKILLS = {
     # the first bough: the blow
@@ -155,7 +155,7 @@ SKILLS = {
         'darsrrrraddccb',
         'darrrrrradcccb',
         'ddarrrraddcccb',
-        'dddarraddccccb',
+        '.ddarraddccccb',
         '..ddaadccccb..'], abcdef=('stone', 0), Rrs=('ember', 2)),
     'Shieldwall': small([
         '....f....f....',
@@ -309,6 +309,21 @@ SKILLS = {
         '.......hhd....',
         '.........c....',
         '..............'], abcdef=STEEL, hij=('ivory', 2), Rrs=('ember', 2), t=('flame', 3)),
+    'Bastion Break': small([
+        '....fe.ed.dc..',
+        '....fe.ed.dc..',
+        '....feeedddc..',
+        '....bbbbbbbb..',
+        '.....feeddc...',
+        '.....feaddc...',
+        '.....feaddc...',
+        '..fettedddc...',
+        '..feeettddc...',
+        '..feeeddttc...',
+        '..feaaddcc....',
+        '..feaaddcc.dc.',
+        '.feeeedddcccb.',
+        '..bbbbbbbb....'], abcdef=('stone', 0), t=('flame', 3)),
     'Rallying Roar': small([
         '..f...........',
         '.fed...f...f..',
@@ -400,19 +415,4 @@ SKILLS = {
         '.....dccb.....',
         '......cb......',
         '..............'], abcdef=STEEL),
-    'Bastion Break': small([
-        '....fe.ed.dc..',
-        '....fe.ed.dc..',
-        '....feeedddc..',
-        '....bbbbbbbb..',
-        '.....feeddc...',
-        '.....feaddc...',
-        '.....feaddc...',
-        '..fettedddc...',
-        '..feeettddc...',
-        '..feeeddttc...',
-        '..feaaddcc....',
-        '..feaaddcc.dc.',
-        '.feeeedddcccb.',
-        '..bbbbbbbb....'], abcdef=('stone', 0), t=('flame', 3)),
 }
