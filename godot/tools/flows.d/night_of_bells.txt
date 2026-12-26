@@ -1,0 +1,45 @@
+# The Night of Bells. How a flow is written: tools/flows.txt.
+
+# The Night of Bells (PIX-253 step 9): home from the forge through the
+# town's gate, the bell rings and the night begins; a lantern lit with E,
+# then all five and every other lamp out; the embers on the square and
+# three roofs burning, the roofs doused with the well's water; the embers
+# driven off too, and Fafnyr comes down on the square; held there with the
+# townsfolk at their jobs (Teo's bell, the walls' arrows, Bram's cheese);
+# worn down to his share he stands down, or the dawn comes first: the
+# dawn over the square, the collar, and the morning, home still to write;
+# the town's gate shut that night; a hero who falls wakes in the inn's
+# doorway with Fafnyr there again; a save that kept nothing of the night
+# begins it at the bell, and one made in it resumes at its beat (PIX-302
+# step 4: on the embers, the lanterns lit, a roof doused, three embers
+# left).
+bells-home | --map overworld --bells 1 --at 48,39 --walk d,d,d --wait 0.6 | map=town bells=lanterns lit=0 next=lanterns | story town travel night
+# A hero already in town on the run home begins the night where they stand
+# (PIX-297: Tom stood in Pixelheim with "Run home" on the Next line and
+# nothing happened): the letter handed over while they're there, and a
+# save loaded in town by day on that step.
+run-home | --map town --delivered letter_morvax --seen maren_confession,chapter_7 --wait 1.2 | map=town bells=lanterns next=lanterns | story town night
+run-home-load | --load res://test/fixtures/run_home_town.json --wait 0.3 | map=town cell=\(41, 30\) bells=lanterns lit=0 next=lanterns | save story town night
+bells-lantern | --map town --bells 1 --at 36,24 --keys w,e | bells=lanterns lit=1 | story town night
+bells-lanterns | --map town --bells 1 light | bells=embers lit=5 burning=3 mobs=5 next=embers | story town night
+bells-douse | --map town --bells 2 douse | bells=embers burning=0 mobs=5 | story town night
+bells-quiet | --map town --bells 2 clear douse --wait 0.5 | bells=hold mobs=1 next=hold | story town night combat
+bells-fight | --map town --bells 3 --wait 10 | bells=hold mobs=1 jobs=arrows,bell,cheese bossbar=9[0-9]% | story town night combat
+bells-yield | --map town --bells 3 clear --wait 2.5 | stood=1 scene=bells_dawn bells=dawn next=morvax_choice | story night combat
+bells-dawn | --map town --bells 3 daybreak | scene=bells_dawn stood=1 | story night screen
+bells-collar | --map town --bells 3 daybreak --keys esc --wait 0.5 | scene=bells_collar | story night screen
+bells-day | --map town --bells 3 daybreak --keys esc,esc --wait 0.5 | map=town cell=\(40, 28\) bells=done mobs=0 next=morvax_choice | story town night
+bells-gate | --map town --bells 1 --at 40,4 --walk u,u --wait 0.4 | map=town bells=lanterns | story town travel night
+bells-fall | --map town --bells 3 hurt die | map=town cell=\(50, 12\) bells=hold mobs=1 | story night combat
+# A fall as the dawn plays never strands the night (PIX-503: the town was
+# drawn anew under the scene, Fafnyr freed, and the collar's call failed on
+# him: no day, every way out barred): the fall waits the scenes out, the
+# day comes, then the hero wakes as from any fall.
+bells-dawn-fall | --map town --bells 3 hurt daybreak die --keys esc,esc --wait 2.0 | map=town_inn bells=done mobs=0 next=morvax_choice | story night combat
+bells-midnight | --load res://test/fixtures/bells_night.json --wait 0.3 | map=town bells=lanterns lit=0 next=lanterns | save story night
+bells-resume | --load res://test/fixtures/bells_resume.json --wait 0.3 | map=town bells=embers lit=5 burning=2 mobs=3 next=embers | save story night
+# The well and the burning roofs take E from beside them, as on the Night
+# of Ash (PIX-464: one faced cell each): below the well facing away from
+# it, and facing away from a burning roof.
+bells-well-beside | --map town --bells 2 --at 34,32 --keys d,e --wait 0.5 --lang en | bells=embers plate=You fill a bucket\. Water, for once, is on our side\. | story town night
+bells-roof-beside | --map town --bells 2 --at 21,24 --keys s,e --wait 0.5 --lang en | bells=embers plate=Your hands are empty: the well is on the green, below the square\. | story town night

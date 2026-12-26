@@ -18,7 +18,7 @@ import flows  # noqa: E402
 FLOWS_SH = os.path.join(TOOLS, "flows.sh")
 ## The tickets flows.sh may name: the runner's own (the release flows, the
 ## French run, side by side, the job summary, the tags, this, the stepped
-## runs). A flow's ticket goes beside it in flows.txt.
+## runs). A flow's ticket goes beside it in flows.d/.
 RUNNER_TICKETS = {"PIX-129", "PIX-196", "PIX-270", "PIX-271", "PIX-272", "PIX-273", "PIX-276", "PIX-360", "PIX-445", "PIX-504"}
 
 REPORT = ("screenshot saved; map=town cell=(79, 4) hp=120 gold=90 save=town(79, 4) draws=212 paused=false"
@@ -112,8 +112,8 @@ class FileTest(unittest.TestCase):
                 written(text)
 
     def test_a_features_flows_come_after_and_share_no_name(self):
-        # A feature's flows, tools/flows.d/<feature>.txt (PIX-361): read after
-        # flows.txt, a name in two files refused as in one.
+        # A subject's or a feature's flows, tools/flows.d/<name>.txt: read
+        # after flows.txt, a name in two files refused as in one.
         self.assertEqual(flows.flow_files()[0], flows.FLOWS)
         self.assertIn(os.path.join(flows.FLOWS_D, "lamps.txt"), flows.flow_files())
         self.assertIn("lamps-heal-early", [flow[0] for flow in flows.read_flows()])
@@ -157,12 +157,12 @@ class RunnerTest(unittest.TestCase):
             self.source = file.read()
 
     def test_flows_sh_holds_no_flow(self):
-        self.assertNotRegex(self.source, re.compile(r'^\s*"[a-z0-9-]+\|', re.M), "a flow is a line of flows.txt")
+        self.assertNotRegex(self.source, re.compile(r'^\s*"[a-z0-9-]+\|', re.M), "a flow is a line of flows.d/")
 
     def test_flows_sh_names_no_flows_ticket(self):
         named = set(re.findall(r"PIX-\d+", self.source)) - RUNNER_TICKETS
         self.assertEqual(named, set(), "flows.sh describes the runner: a flow's words and its ticket go beside it "
-                         "in flows.txt (a change to the runner itself adds its ticket to RUNNER_TICKETS)")
+                         "in flows.d/ (a change to the runner itself adds its ticket to RUNNER_TICKETS)")
 
     def test_a_run_that_left_something_behind_at_its_quit_fails(self):
         # PIX-504: the engine's own words, one thing left or several.

@@ -1,0 +1,80 @@
+# The folk: their talks and what leaving one early does, their first asks,
+# what they have heard, where they stand. How a flow is written:
+# tools/flows.txt.
+
+# A quest taken in the village (PIX-129).
+quest | --map town quest | map=town | town quest
+# A potion brewed before Vex's quest was taken still finishes it (PIX-231).
+brew | --map town_alchemist brew | map=town_alchemist gold=100 | rooms trade quest
+# Vex's first brew at every stage (PIX-283): at her stall on the square while
+# her house is ash, and in her room the day it stands, the rest of the Hamlet
+# still rubble (she was nowhere then, and her quest with her).
+brew-stall | --map town --town-tier 0 brew | map=town cell=\(34, 28\) gold=100 | town trade quest
+brew-ashes | --map town_alchemist --town-tier 0 --built vexs_brewery brew | map=town_alchemist gold=100 | rooms trade quest
+# A keeper behind the counter the day their building stands (PIX-283): Sela
+# in her inn rebuilt first, still the Ashes, and in the Hamlet.
+sela-ashes | --map town_inn --town-tier 0 --built the_inn talk | map=town_inn open=dialogue_box speaker=innkeeper | rooms quest
+sela-hamlet | --map town_inn --town-tier 1 talk | map=town_inn open=dialogue_box speaker=innkeeper | rooms quest
+# Saltmere's people at home while Pixelheim is still ash (PIX-328): the
+# town's age was every map's, and the Ashes left only Wenna on the quay.
+saltmere-ashes | --map saltmere --town-tier 0 talk | map=saltmere open=dialogue_box speaker=saltmere_brin | story quest
+# A hero's first word with Maren after the night is her tin (PIX-253):
+# in the Hamlet her house stands again and she says it short, two lines, then asks for the relics (PIX-689).
+# The plate after it is one short line, five words and the journal's key,
+# in English and French (PIX-471: it was four lines over the village).
+talk | --map town talk --keys e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
+# A conversation left with Esc, a real key press (PIX-131).
+# Esc on the last line counts as heard (PIX-676): Maren's letters are taken and the story moves on.
+leave | --map town talk --keys e,e,esc | open=none letters=4 next=ask_sela | town story
+# Nothing bought or taken by accident (PIX-486). E pressed on past the end
+# of Vex's talk (three lines, the quest taken) opens no counter and buys no
+# potion; after a pause it opens it with no row chosen, the next only
+# chooses one, and the one after buys. Her talk left with Esc on its first
+# line takes no quest: she still asks. At Odo's, by real key presses: E
+# twice at once opens his counter and no more, E at a reader's pace buys no
+# bread, and the third E does.
+talk-no-buy | --map town_alchemist talk --keys e,e,e,e,e,e --lang en | open=none gold=30 plate=Quest accepted | rooms quest trade screen
+talk-then-read | --map town_alchemist talk --keys e,e,e,wait,e,wait,e | open=shop_screen gold=30 | rooms quest trade screen
+talk-then-buy | --map town_alchemist talk --keys e,e,e,wait,e,wait,e,wait,e | open=shop_screen gold=7 | rooms quest trade screen
+counter-mashed | --map town_shop --at 8,3 --keys w,e,e | open=shop_screen gold=30 | rooms trade screen
+counter-read | --map town_shop --at 8,3 --keys w,e,wait,e | open=shop_screen gold=30 | rooms trade screen
+counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_screen gold=26 | rooms trade screen
+# Sela's tent on the burnt square asks before it sells a night: after her
+# talk (the slimes taken), an E at a reader's pace costs nothing and asks
+# her price as an inn bed asks it (PIX-690: a second E bought the night
+# here, Sleep there): Sleep or Not tonight, E waiting till one is chosen.
+# And Maren's tin left with Esc stays shut: no letters taken.
+tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,e --lang en | open=dialogue_box gold=30 next=slimes said=A night here costs 10 gold\. answers=Sleep / Not tonight | town trade quest
+tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept | town trade quest
+tent-not-tonight | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,s,e --lang en | open=none gold=30 | town trade quest
+tin-left | --map town --town-tier 0 --delivered slime_trouble talk --keys e,esc | open=none next=tin | town story
+# A newcomer had six people to hear before a first thing to do: Sela's is the first ask, two
+# pages long, and at Bram's and Hilda's nobody asks yet (their « ! » and their talk).
+first-ask | --map town --town-tier 0 --at 46,28 --keys w,e --lang en | open=dialogue_box said=Slimes got into what's left of my stores\..* | town story quest
+first-ask-fr | --map town --town-tier 0 --at 46,28 --keys w,e,e large overflow --lang fr | open=dialogue_box said=Écrasez-en trois.* overflow=0 | town story quest lang
+# The mayor's word opens the town ledger; the board on the square opens it too (PIX-147).
+mayor | --map town_hall talk --keys e,e,e | open=town_hall_screen | town rooms screen
+board | --map town --at 37,22 --keys w,e | open=town_hall_screen | town quest screen
+# The mayor's talk left on its first line, with Esc or a step away, opens
+# no ledger: only one heard to its end does (PIX-665).
+mayor-left | --map town_hall talk --keys esc,wait | open=none | town rooms screen
+# Left on its last line, with Esc or a step, it is heard out (PIX-676).
+mayor-last | --map town_hall talk --keys e,e,esc,wait | open=town_hall_screen | town rooms screen
+mayor-last-walked | --map town_hall talk --keys e,e,s,wait | open=town_hall_screen | town rooms screen
+mayor-walked | --map town_hall talk --keys s,wait | open=none | town rooms screen
+# The ledgers open on their tables (PIX-338): the village's on the hall's
+# table opens as the mayor's word does, Mirelle's on her counting table by
+# the hall her bank.
+ledger-desk | --map town_hall --at 12,5 --keys w,e | map=town_hall open=town_hall_screen | town rooms screen
+bank-desk | --map town --settlers mirelle --at 47,15 --keys a,e | map=town open=bank_screen | town trade screen
+# Word gets round (PIX-443), by E: a trader says a beat met over the counter,
+# their shop's greeting before it, and the longest line fits in French; and
+# Pell's letter read while Garrick stands by is heard from Garrick.
+word-counter-before | --map saltmere --at 26,18 --keys w,e --lang en | open=shop_screen said=Rope, tar.* | trade story
+word-counter | --map saltmere --at 26,18 --routes saltmere:7 --keys w,e --lang en | hub=saltmere:3.* open=shop_screen said=Lamp oil by the barrel.* | trade story
+word-counter-fr | --map saltmere --at 26,18 --routes saltmere:7 --keys w,e --lang fr | open=shop_screen said=De l'huile à lampe.* | trade story lang
+word-counter-longest-fr | --map frostgate --at 37,42 --routes frostgate:7 --keys w,e overflow --lang fr | open=shop_screen said=Un refuge avec un feu.* overflow=0 | trade story lang
+word-since | --ready letter_pell --map blackiron --at 20,19 --talk-to mines_pell --keys e,e,e,e,w,wait,e --lang en | open=dialogue_box delivered=1 said=Since your letter.* | story quest
+# Fenwick paces round a hero standing on his home cell: the pace he skips makes his next a
+# diagonal round their feet, and he waits rather than shove them a cell up (PIX-689 review).
+fenwick-waits | --map greyhold --at 19,25 --level 20 --delivered ulla_turncoats --ready fenwick_locket --wait 20 | cell=\(19, 25\) | town story

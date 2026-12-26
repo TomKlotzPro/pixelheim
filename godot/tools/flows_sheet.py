@@ -32,7 +32,7 @@ FAILED = (232, 84, 64)
 
 
 def order():
-    """The flows' names as flows.txt lists them."""
+    """The flows' names as flows.py lists them."""
     return [flow[0] for flow in read_flows()]
 
 

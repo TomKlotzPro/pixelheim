@@ -26,7 +26,7 @@
 # - beside GUT, the town booted headless by day and at night, with every map
 #   the diff touches (GUT never loads world.gd nor its world_*.gd pieces, so
 #   a script that breaks only there fails here), then the flows tagged with
-#   the areas the diff touches: each flow's tags end its line in flows.txt,
+#   the areas the diff touches: each flow's tags end its line in flows.d/,
 #   a script's "## areas:" line under its class_name/extends says which areas
 #   it touches, and tools/areas.txt says it for every other file (PIX-353). A
 #   changed map also runs the flows that name it, a changed scripts/<x>.gd
@@ -456,7 +456,7 @@ else
 	echo "flows:   $(wc -w <<<"$flows" | tr -d ' ') of $total: ${flows:-none}"
 fi
 if [[ -n $untagged ]]; then
-	echo "note:    no tag the areas name on ${untagged% }, so they run every time (tag them in flows.txt)"
+	echo "note:    no tag the areas name on ${untagged% }, so they run every time (tag them in tools/flows.d/)"
 fi
 if [[ -n $motion ]]; then
 	echo "motion:  the diff touches ${motion% }: CI's windowed jobs walk it in a window on the PR (or watch it here: godot/tools/flows.sh motion line-motion)"

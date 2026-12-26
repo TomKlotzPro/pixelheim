@@ -34,7 +34,7 @@ Pixelheim is a Godot 4.7 game (`godot/`), live at the GitHub Pages root and as a
 - Hooks the core calls for every feature, in the features' order, after its own (PIX-369): `every_second(world: World)` (world.gd's once-a-second watch: Lantern Night's festival and pass), `prompt_at(world, cell)` (the rect E's prompt stands over, or null: `_prompt_target`, once the core has nothing there) and `interact(world, cell) -> bool` (E: after the core's things on a cell, its signposts and gates, before the folk beside the hero, as the lookout's spyglass always took E over a villager by). `features/lookout/` uses the last two. `act_began(world, foe)`: a named foe has roared at half its health (`EliteBrain._check_act`; the mine carts' roof).
 - A prop of its own stands with `MapLayer.stand_on(view, sprite, cell, at)` and blocks its cell with `MapLayer.block(view, cell)`, as the core's dressing does.
 - Beside it, only the files it needs, each in the core's format: `harness_flags.txt` (`flag | takes | does`), `harness_report.txt` (`field | says`, joined to the core's after the head, by name) and `lookbook_shots.jsonl` (after the core's shots in their area). `scripts/*.txt`/`*.jsonl` are already in the export filters (`test_export.py`).
-- `tools/flows.d/<name>.txt`: its flows, as in flows.txt, read after it.
+- `tools/flows.d/<name>.txt`: its flows, written as `tools/flows.txt` says.
 - `test_registries` refuses a name the core or another feature already has; run `layout.py` for the new script.
 - Rules, save, strings and docs stay where they are (below); wiring beyond the hooks still goes in the core.
 
@@ -46,7 +46,7 @@ A feature without a folder of its own touches, besides its own files:
 4. **Wiring**: `world.gd` or the `world_*.gd` piece it belongs to (E in `world_interaction.gd`, foes in `world_foes.gd`, the story in `world_stage.gd`).
 5. **Harness flag**: a line in `scripts/harness_flags.txt` (`flag | takes | does`), read through `HarnessFlags.given()`: a preset before the first map in `HarnessBoot.before_first_map` (`harness_boot.gd`), or a step: `| step | order` on its line and its `step_<step>()` in `scripts/harness_steps/<area>.gd` (PIX-357).
 6. **Report field**: a line in its subject's table, `scripts/harness_fields/<subject>.txt` (hero, foes, map, dungeon, hud, screens, story, night, village, post, run), and its `field_<name>()` in the script beside it, in place by name.
-7. **Flow**: lines in `godot/tools/flows.txt` under a comment with the ticket, ending on their tags.
+7. **Flow**: lines in its subject's file, `godot/tools/flows.d/<subject>.txt` (town, combat, hud, screens, saves...; a feature's in its own), under a comment, ending on their tags. `tools/flows.txt` says how one is written.
 8. **Look book shot**: a line in `scripts/lookbook_shots.jsonl`, by name, with its area.
 9. **Areas**: an `## areas: …` line right under the new script's `class_name`/`extends` (PIX-353; other files: a line in `godot/tools/areas.txt`), so `quick` picks its flows; `test_areas.py` checks it.
 10. **Strings**: `python3 godot/tools/i18n.py`, then their French in `godot/locale/fr.po`.
@@ -62,7 +62,7 @@ Steps 3 and 5-8 can go in the feature's folder instead (above). In the shared re
 ## How to finish
 
 1. `godot --headless --audio-driver Dummy --path godot --import`, then `bash godot/tools/check.sh quick`.
-2. Merge `origin/main`. In a conflict: `flows.txt`, `areas.txt` and the harness's and look book's line files merge by union (a row both sides changed comes out twice: keep one); the catalogue: take both sides, rerun `i18n.py`; godot/README.md's Layout: rerun `layout.py`.
+2. Merge `origin/main`. In a conflict: the flows' files, `areas.txt` and the harness's and look book's line files merge by union (a row both sides changed comes out twice: keep one); the catalogue: take both sides, rerun `i18n.py`; godot/README.md's Layout: rerun `layout.py`.
 3. Commit on a `tomklotz/pix-NNN-<slug>` branch in the repo's style: `feat:`, `fix:`, `chore:`, `docs:`, `test:` or `ci:`, a lower-case summary, `(PIX-NNN)`, then ` - ` and what changed and why.
 4. Push, open a PR against `main` (what changed, why, what was tested), and watch CI to green.
 5. Never bump the version or run `release.py` in a feature branch: the main session cuts releases and merges.

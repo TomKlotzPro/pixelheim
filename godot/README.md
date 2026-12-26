@@ -219,8 +219,9 @@ through the harness. Each one checks the harness's report line and leaves its
 picture in `godot/flows/<name>.png` (gitignored). `godot/tools/flows.sh fight die`
 runs just those.
 
-The flows are `godot/tools/flows.txt`, one a line under a comment saying
-what it walks through (PIX-273):
+The flows are in `godot/tools/flows.d/`, a file a subject and a file a feature,
+one a line under a comment saying what it walks through (`godot/tools/flows.txt`
+says how one is written):
 
 ```
 # A named boss falls as a boss does, and holds the way out while it hunts (PIX-232).
@@ -289,7 +290,7 @@ against `origin/main` could break, in under a minute and with nothing on the
 screen: the release, catalogue and layout checks, the import when art or scripts
 changed, GUT beside a boot of the town and of the maps the diff touches, and
 the flows tagged with the areas it touches. Each flow ends on its tags in
-`flows.txt` (town, rooms, travel, field, combat, dungeon, trade, story, quest,
+`tools/flows.d/` (town, rooms, travel, field, combat, dungeon, trade, story, quest,
 screen, lang, save, gathering, title, rank, night). A script says which areas
 it touches on an `## areas:` line under its `class_name`/`extends`, and
 `tools/areas.txt` says it for every other file (PIX-353); a file neither

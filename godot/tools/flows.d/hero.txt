@@ -1,0 +1,98 @@
+# The hero: how they walk and where they stop, their rank, their role, what
+# they carry and drink, how they fall and wake. How a flow is written:
+# tools/flows.txt.
+
+# A shoulder over a door (PIX-434): two steps along the wall stop the hero
+# 6 px off the Inn's door, the wall catching a shoulder; Up eases across
+# to it and goes in.
+door-shoulder | --map town --at 52,11 --walk l,l,u,u,u --wait 0.4 | map=town_inn | town travel rooms
+# The hero's feet stop at the bank (PIX-467): walked down into the
+# village's river where the playtest saw them over it, up into its stream,
+# and into a pool of the Mirefen, they stand on the land's cell with no
+# part of their feet on the water's. That is what stops them, and it always
+# did: the water was drawn up to 8 pixels out over the land, under them.
+# Where the bank is drawn is the shader's, held inside the water's cells by
+# test_inland_water (no flow reads a pixel).
+feet-south | --map town --at 24,35 --walk d,d,d | map=town cell=\(24, 35\) feet=dry | town
+feet-north | --map town --at 71,14 --walk u,u,u | map=town cell=\(71, 14\) feet=dry | town
+feet-mire | --map mirefen --at 25,15 --walk d,d,d | map=mirefen cell=\(25, 15\) feet=dry | field
+# The 2026-11-13 playtest's fight and world nits (PIX-484). The hero stood
+# half over Vex talking from the side: walked into her at her stall on the
+# Ashes' square, their feet stop 15 px off, clear of her figure. A goblin's
+# poison drained the hero with no word: afflicted, the hero's sprite and the
+# HP bar wear its colour and the log says it, one line. And a line of the log
+# (a first-time hint is one) stayed half hidden behind a conversation's box:
+# it is put away while Maren speaks, and back when she is done.
+stand-beside | --map town --town-tier 0 --at 36,27 --walk l,l,l | map=town cell=\(35, 27\) standoff=15,0 prompt=shown over alchemist_vex | town
+# From above too (PIX-515): walked down onto Old Hessa at the shrine, the
+# hero stops 15 px over her as beside her, a pixel short of the middle of
+# the cell above, and a hero walking along that row passes her (her body
+# as high as her head stopped them at her shoulder).
+stand-above | --map town --at 8,4 --walk d,d | map=town cell=\(8, 5\) standoff=0,15 prompt=shown over shrine_keeper | town
+walk-above | --map town --at 6,5 --walk r,r,r | map=town cell=\(9, 5\) | town
+# A stump stops the hero at its base, no wider than it is drawn (PIX-571:
+# its foot was a bush's ten pixels by ten, and a hero whose feet passed clear
+# above one stopped dead on open grass): walked past with the feet over the
+# one at 7,7, and still in the way of a hero walking straight at it.
+stump-above | --map greyhold --at 10,8 --walk u,l,l,l,l | map=greyhold cell=\(5, 7\) | field
+stump-stops | --map greyhold --at 11,7 --walk l,l,l,l,l,l | map=greyhold cell=\(8, 7\) | field
+# Walking up into a stump, the hero's figure hides it, and at town 10,17
+# they stopped dead on what read as open grass (PIX-672): from below they
+# step round it and walk on.
+stump-below | --map town --town-tier 0 --at 10,18 --walk u,u,u | map=town cell=\(1[01], 1[3-5]\) | town field
+hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=1 box, 1 line, fits hudclash=none | town combat
+log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
+log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
+# Past what they can carry the hero walks a modest step slower, and the
+# HUD's line says why; the same walk light goes further (PIX-679).
+walk-light | --map town --at 30,33 --walk r,r,r,r,r,r,r,r,r,r | map=town cell=\(43, 33\) slow= | town
+walk-overloaded | --map town --at 30,33 overloaded --walk r,r,r,r,r,r,r,r,r,r --lang en | map=town cell=\(40, 33\) slow=0.78 log=Too heavy: slower toast=1 box, 1 line, fits | town
+walk-overloaded-fr | --map town --at 30,33 overloaded --walk r,r,r,r,r,r,r,r,r,r --lang fr | map=town cell=\(40, 33\) slow=0.78 log=Trop lourd.: marche ralentie toast=1 box, 1 line, fits | town lang
+# The ascension (PIX-244): held as the light flares, its motes and sparks
+# flying; with Reduce motion, held on the name with nothing flying; and
+# the fifth rank's, landed.
+rankup | rankup --rank-beat flare | open=rankup_screen ascension=flare motes=[1-9][0-9]* | rank screen
+rankup-still | rankup still --rank-beat named | open=rankup_screen ascension=named motes=0 | rank screen
+rankup-five | --level 17 rankup --rank-beat settled | open=rankup_screen ascension=settled motes=0 | rank screen
+rankup-plain | --map town --level 19 --path juggernaut,bastion,unbroken large rankup --rank-beat settled overflow --lang fr | open=rankup_screen ascension=settled overflow=0 | rank screen lang
+# A harness hero built as the game makes one (PIX-379): a level-10 mage's
+# growth, its points 2:1 on intelligence and endurance, its tree bought
+# and the band's staff in hand, healed whole.
+hero-mage-10 | --map town --role mage --level 10 | hp=91 hero=mage:10:91/140:3,28,4,12:skills12:arch_staff | combat rank
+# A feat done mid-walk, in French (PIX-343: two lines of it stood over the
+# screen, the quest arrow on them): one box, one line, on the screen, clear
+# of the objective's line and the dock, over the arrow, no plate beside it.
+feat-toast | --map town --wear oilskin_hood,oilskin_coat,oilskin_gloves,oilskin_boots,saltwood_buckler --walk r,r --lang fr | feats=full_set toast=1 box, 1 line, fits | combat story quest lang
+# Death, and waking at the inn (PIX-129).
+die | die | map=town_inn cell=\(2, 3\) | combat rooms
+# A fall that isn't at the inn (PIX-347): on the Night of Ash before the
+# gate, on the road where the night began; in the village that night and at
+# the Ashes after, beside Sela's tent, not on it.
+die-road | --prologue 1 die --wait 1.5 | map=overworld cell=\(48, 34\) night=1 | combat story night
+die-tent-night | --prologue 6 die --wait 1.5 | map=town cell=\(43, 27\) night=6 | combat story night
+die-tent | --map town --town-tier 0 die --wait 1.5 | map=town cell=\(43, 27\) night=0 | combat town
+# PIX-610: pressed against Sela's tent from the south, the hero walks east
+# along its hem and on under her: its step left their body two pixels over
+# her body's foot, and they stopped dead in the corner the two make.
+tent-hem | --map town --town-tier 0 --at 45,29 --walk u,u,r,r,r | map=town cell=\(4[7-9], 28\) | town
+# A screen held open readies nothing (PIX-694): a roll, then the pack open
+# 1.5 s and closed, and the roll still waits.
+pause-no-refresh | --map town --keys shift,i,wait,wait,wait,esc --lang en | open=none paused=false waiting=roll | combat screen
+# The heal key (PIX-694), and a pad's right stick clicked: one potion drunk
+# where the hero stands, the dock's count one less; at full health and with
+# food alone a word, nothing drunk; in a fight a second press waits, and the
+# pack's drink is taken outside it, on the same wait.
+heal-key | --map town wounded --potions potion_hp:3 --keys h --wait 1 --lang en | hp=35 open=none paused=false drunk=1 dock H 2 | combat screen
+heal-pad | --map town wounded --potions potion_hp:3 --keys pad_r3 --wait 1 --lang en | hp=35 drunk=1 dock R3 2 | combat screen
+heal-full | --map town --potions potion_hp:3 --keys h --lang en | drunk=0 dock H 3 plate=You're already at full health\. | combat screen
+heal-none | --map town wounded --potions bread:3 --keys h --lang fr | drunk=0 dock H 0 plate=Plus de potion\. | combat screen lang
+heal-fight-waits | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys h,wait,wait,h,wait,wait --lang en | drunk=1 dock H 2 waiting=drink | combat screen
+heal-pack-fight | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys i,d,d,d,e,wait,wait --lang en | open=none drunk=1 dock H 2 waiting=drink | combat screen
+heal-pack-calm | --map town wounded --level 5 --potions potion_hp:3 --keys i,d,d,d,e,e,esc --lang en | hp=68 open=none drunk=0 dock H 1 | combat screen
+# Walking without the camera shake (PIX-135): needs a window, so --quiet skips it.
+motion | --map town motion --fps 144 | backsteps=[01] | motion
+# Turning in the walk (PIX-293): down then right holding both keys a moment,
+# up then left, down then right with no overlap, a diagonal let go of one
+# key, a stick wobbling near a diagonal's edge - nothing flickers (the hero
+# is drawn four ways, so a quarter turn is one frame). Headless.
+turning | --map town turning | turns=[1-6] | town

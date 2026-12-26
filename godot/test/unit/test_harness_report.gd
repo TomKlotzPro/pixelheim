@@ -82,7 +82,7 @@ func test_the_harness_writes_no_field_itself() -> void:
 func test_every_field_a_flow_expects_is_in_the_table() -> void:
 	var named := RegEx.create_from_string("(?:^| )([a-z_]+)=")
 	var checked := 0
-	# flows.txt and each feature's flows (PIX-361).
+	# flows.txt, then each subject's and each feature's flows.
 	var lines := FileAccess.get_file_as_string("res://tools/flows.txt").split("\n")
 	for file in DirAccess.get_files_at("res://tools/flows.d"):
 		lines.append_array(FileAccess.get_file_as_string("res://tools/flows.d/" + file).split("\n"))

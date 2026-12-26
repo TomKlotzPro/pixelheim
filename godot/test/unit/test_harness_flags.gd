@@ -103,16 +103,15 @@ func test_every_flag_in_the_table_is_read() -> void:
 
 func test_every_flag_the_tools_and_the_readme_pass_is_in_the_table() -> void:
 	var checked := 0
-	# The release flows, a line each in flows.txt (PIX-273): `name | harness
+	# The release flows, a line each in tools/flows.d: `name | harness
 	# arguments | expected | tags`; and FLOWS_EXTRA in flows.sh.
-	# Each feature's too, in tools/flows.d (PIX-361).
 	var listed := FileAccess.get_file_as_string("res://tools/flows.txt")
 	for file in DirAccess.get_files_at("res://tools/flows.d"):
 		listed += "\n" + FileAccess.get_file_as_string("res://tools/flows.d/" + file)
 	var entries := RegEx.create_from_string("(?m)^[\\w-]+\\s*\\|([^|]*)\\|").search_all(listed)
 	assert_gt(entries.size(), 50, "the flows were found")
 	for found in entries:
-		checked += _check(found.get_string(1).split(" ", false), "tools/flows.txt")
+		checked += _check(found.get_string(1).split(" ", false), "tools/flows.d")
 	var flows := FileAccess.get_file_as_string("res://tools/flows.sh")
 	for found in RegEx.create_from_string("FLOWS_EXTRA=\"([^\"]*)\"").search_all(flows):
 		checked += _check(found.get_string(1).split(" ", false), "tools/flows.sh")

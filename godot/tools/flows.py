@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 """The release flows' list and their check (PIX-273), for tools/flows.sh.
 
-The flows live in tools/flows.txt, one a line (`name | harness arguments |
-what the report must show | tags`), each under its own comment; a
-feature's flows are in tools/flows.d/<feature>.txt, read after it, file by
-file, as if they ended it (PIX-361). They used
-to be a bash array in flows.sh under one long sentence that named every
-flow, and every branch that added a flow edited that sentence and the end
-of the array: two branches at once always conflicted. A new flow is now an
-added line and nothing else.
+The flows live in tools/flows.d/, a file a subject and a file a feature, one
+a line (`name | harness arguments | what the report must show | tags`), each
+under its own comment; tools/flows.txt says how one is written. A new flow is
+an added line in its subject's file and nothing else, so two branches meet in
+one only when they work on the same thing.
 
 What the report must show is a list of fields, `field=pattern`, matched by
-name against the harness's report line (scripts/harness_report.gd), never
+name against the harness's report line (scripts/harness_fields/), never
 by where they stand on it: a flow once anchored on the line's end
 (`packs=...$`) broke when another field came after it. Each pattern is a
 regular expression the field's whole value must match (`map=town` is the
@@ -35,7 +32,7 @@ import sys
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 GODOT = os.path.dirname(TOOLS)
 FLOWS = os.path.join(TOOLS, "flows.txt")
-# Each feature's flows (PIX-361), a file each, read after FLOWS by name.
+# Each subject's and each feature's flows, a file each, read after FLOWS by name.
 FLOWS_D = os.path.join(TOOLS, "flows.d")
 
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -118,7 +115,7 @@ def mismatch(expect, report):
 
 
 def flow_files():
-    """flows.txt, then every feature's flows file (flows.d/*.txt) by name."""
+    """flows.txt, then every subject's and feature's file (flows.d/*.txt) by name."""
     return [FLOWS] + sorted(glob.glob(os.path.join(FLOWS_D, "*.txt")))
 
 

@@ -1,0 +1,28 @@
+# E and its cap: what it takes, and what it stands over. How a flow is
+# written: tools/flows.txt.
+
+# PIX-590: at Saltmere's jetty head the camera is held at the map's south
+# edge, and the fishing spot's cap, under the water faced, stood behind the
+# Next line. It stands at the water's side, clear of the line and the hero.
+jetty-head-cap | --map saltmere --at 31,30 --walk d --wait 0.6 --zoom play | map=saltmere cell=\(31, 31\) prompt=shown hudclash=none | field travel
+# PIX-690: facing the projects board, the E cap stands over it, as over anything E takes
+# (with Pip at the hero's side it stood over him while E opened the board: test_no_accident).
+board-cap | --map town --at 37,22 --keys w --lang en | cell=\(37, 22\) prompt=shown | town
+# On the Night of Ash the boards wear no cap: the rebuilding isn't spoken of yet (PIX-510).
+board-cap-night | --map town --prologue 3 --at 37,22 --keys w --lang en | cell=\(37, 22\) prompt=(?!shown).* | town
+# The square's post box wears its cap once the Post has opened (PIX-690).
+postbox-cap | --map town --post box --at 44,22 --keys w --lang en | cell=\(44, 22\) prompt=shown | town
+# And the bounty board beside it (PIX-692).
+bounty-cap | --map town --at 43,22 --keys w --lang en | cell=\(43, 22\) prompt=shown | town
+# PIX-692: E and its cap read one list, the faced thing before the folk beside: at the
+# house door with Ana at the hero's side the cap stands by the door, where E asks the
+# deed's price (it stood over Ana), a signpost's by the post (over it, its plate hid it),
+# and a lantern's on the Night of Bells with Maren beside likewise (test_no_accident walks
+# eleven kinds of target; the rest share takes()). On
+# the Night of Ash the door says only that it can wait for morning, as the boards do,
+# and wears no cap.
+door-cap | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w --wait 0.3 --zoom play --lang en | cell=\(15, 26\) prompt=shown hudclash=none | town hud
+door-e | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w,e --lang en | cell=\(15, 26\) open=none plate=For sale: this house\. The deed costs 1500 gold\. | town
+door-cap-night | --map town --prologue 3 --at 15,26 --keys w --lang en | cell=\(15, 26\) prompt=(?!shown).* | town story
+signpost-cap | --map overworld --routes saltmere:3 --folk-at reach_odile@47,35 --at 46,35 --keys w --wait 0.3 --zoom play --lang en | cell=\(46, 35\) prompt=shown hudclash=none | travel field hud
+lantern-cap | --map town --bells 1 --at 36,24 --keys w --wait 0.3 --zoom play --lang en | cell=\(36, 24\) prompt=shown hudclash=none | story town night hud
