@@ -1,24 +1,55 @@
 # State and saves
 
-Read before touching `GameState`, a state section, `SaveCodec`, `SaveSlots`, the Saves screen or the fixtures.
+Read before adding anything a hero keeps, or touching `GameState`, `SaveCodec`, `SaveSlots` or the Saves screen.
 
-- Everything that persists lives in `GameState` (typed sections `hero`, `pack`, `settlement`, `progression`, `world`, and `post`) and changes only through its methods and its helpers (`GameState.upkeep`, `training`, `questing`, `holdings`, `spoils`, `trade`, `posting`...), which keep the save's invariants and call `mark_dirty()` / `save_now()`.
-- **Saves are our own format, v5 (PIX-302, `SaveCodec`)**: one JSON file a slot, `user://saves/slot_<n>.save`: `pixelheim` (the format's version), `game` (the version that wrote it), `savedAt`, `playSeconds`, a `card` (name, role, worn, level, place, chapter, play time: what the Saves screen shows without the rest), then a section per part of the game, `hero`, `pack`, `home`, `town`, `story`, `quests`, `world`, `post` (once it holds anything), `buffs`. Nothing reads what only an old save held (PIX-319: no `legacy` section, no old mountain's floors, Deep Hunt or old throne's endings, no first-edition catch-ups in `normalize`; `valid_hero` refuses a hero missing a field rather than patching it). The fog is a bitmap per map (`WorldState.pack_fog`: the seen cells' box, a bit a cell, packed again only for a map seen more of). In play the state is one Dictionary in the game's own keys (`GameState.to_dict`/`apply`, the sections' `from_dict`/`write_into`); `SaveCodec.to_file`/`from_file` sort it into the file's sections and back, so a test's save and load is `SaveCodec.reread(state)`. A fully explored hero's save is 9 KB and writes in about 1 ms, read back and decoded (numbers in `perf.md`). Play time counts in `GameState._process` past the title for a hero in hand; leaving saves it even when nothing else changed.
-- **Adding a field**: if an empty default is right for every save (a new list, a count from 0), add it to its state class (written once it holds something, read with that default) and to `to_file`/`from_file` in its section, with no version change (the Post's `lit`, PIX-323, and `hubs`, PIX-324, came in so). Anything else (a worked-out value for existing heroes, a field renamed, moved or changing meaning) bumps `SaveCodec.VERSION`, and until the beta **with no migration** (Tom, 2026-10-16): saves from before simply don't load, so say so in the release note. Compatibility (migrations, a frozen fixture per version) comes back at the beta. Prefer working a thing out from what's saved (the day, the seed, the lamps) over saving it. `test_save_codec` round-trips every fixture and a hero with every field set, so a field `to_file` forgets fails it.
-- **Nothing from before v5 loads**: a slot holding only the first edition's `slot_<n>.json` is `older` (its own card, "Saved by an older version", never free, cleared with the damaged save's questions; the old file is never written), and a pasted `PXH1.` code or v1-v4 JSON says it's from an older version and loads nothing.
-- **Codes are `PXH2.`**: base64 of a 4-byte checksum (SHA-256 of the rest), the file's size and the file deflated, so a code cut short or changed is caught. `SaveCodec.pasted(text)` reads a code (spaces and line breaks forgiven) or a v5 file's JSON and says why not (`older`, `newer`, `damaged`, `none`); `parse_any` is its state alone (the harness's `--load`). Parse JSON with `SaveCodec.parse_json` (it restores integers; plain JSON makes them floats and Godot would write `123.0`), and write it with `SaveCodec.serialize` (it keeps key order; `JSON.stringify` sorts keys by default).
-- The fixtures (`test/fixtures/*.json`, the `slots*` folders' `.save` files) are v5 files, converted once by a throwaway script: nothing in the game converts. When the version bumps, write them again the same way. `slots_older/slot_1.json` is a first-edition save, for the older card.
-- Slots: `user://saves/slot_<n>.save`. The user dir is pinned (`config/custom_user_dir_name="pixelheim"`): never change it, or players lose saves. Slot 0 (harness runs) never touches disk. Device settings live apart in `user://settings.cfg` (`GameSettings`, never in a save or a code).
-- **No hero is lost to a file (PIX-303, `SaveSlots`)**: `write` puts the save in `.tmp`, reads it back and decodes it (`SaveCodec.decodes`), moves the slot's file to `.bak` (the save before) and renames the temp into place; a slot file it couldn't read goes to `.damaged` instead of over the good backup, and one a newer version wrote is never replaced. `look(slot)` says what a slot holds: `empty`, `hero` (from the file, a temp file a cut-off write left, or `backup` true: the save before, said on the card and in `GameState.slot_note`), `damaged`, `newer` or `older`; only `empty` is free (`is_free`, `GameState.free_slot`), so New Game and a pasted code never write over a save the game can't read, and the saves screen clears one only on a third X. Ask `look`/`summary(...)["kind"]`, never whether a summary is empty.
-- **One tab plays at a time on the web**: every tab reads the saves into memory once and writes them back whole, so two of them put an old hero, and its backup, over a newer. `web/shell.html`'s `alone()` starts the engine only once the page holds the Web Lock `pixelheim`; a tab kept waiting over a second says the game is open in another, and reloads into it when that one closes. A browser without `navigator.locks` plays as before. The first save of a hero each session also asks the browser to keep the saves (`GameState._ask_to_keep`, `navigator.storage.persist()`), silently.
-- **A new hero starts from the title's New Game alone (PIX-316)**: the saves screen has no New hero (an empty slot's E does nothing), creation takes `free_slot()`, and with none free (`GameState.room_for_hero()`) New Game says so under the menu and starts nothing.
-- **Harness runs never write a slot**: they read fixture slots with `--slots <dir>` (read-only: never written or erased on disk, a run's own writes, deletes and R kept in memory so a flow sees them; `launch` boots its slot 1 as a launch would): `slots` (three heroes, the longest lines), `slots_room` (two heroes and an empty slot), `slots_unread`, `slots_backup`, `slots_older`; `--load <file>` plays a fixture save as a slot loads it; without either a run's slots are the player's, read-only too. Only `--slot N` writes, into the real save folder: agents never pass it.
-- **When it saves, and the quill (PIX-302 step 4)**: `save_now(how)` saves at once and emits `saved(how)`: `MOMENT` by default (every save the game makes on purpose: entering a map but the first, a chest, a delivery or quest step, buying, funding, a skill, the title, the language, and a screen let go after a change, which `Screen` saves again even if the autosave kept it meanwhile, by `GameState.changes`), `QUIET` for the 3-second autosave and the saves on leaving, `SLEPT` for a night's sleep. The HUD's `Hud.Quill` (`world_hud.gd`, beside the clock, on the world's time so it waits under a screen) writes for about a second on a moment, with "Saved" under it on a sleep, never on a quiet save; Reduce motion shows it still. The pause menu's line under its title is `SlotCard.saved_ago` from `GameState.saved_clock` (GameClock). Report fields `quill=` and `pauseline=`; flows `saved-*`, `pause-saved*`. No save button anywhere: sleeping saves.
-- **The Saves screen (PIX-302 step 3)** is one column: each card's lines come from `SlotCard` (pure: class and level, place and chapter, hours and when saved; no gold). E continues, D duplicates into the first empty slot, X asks then deletes: `SaveSlots.erase` keeps a hero aside as `slot_<n>.save.deleted` (the slot is free) until a `write` lands there, and R (`restore`) brings them back; C copies a `PXH2.` code, V pastes from the clipboard (asking before it replaces a hero; on the web it waits a moment for the browser's clipboard). A save it can't read clears on a third X, for good.
-- **A save that didn't land isn't called saved (PIX-504)**: `save_now` keeps `SaveSlots.write`'s answer. On a false (a full disk, a folder it can't write) the state stays dirty, so the autosave and the next leaving try again, no `saved` is emitted (no quill, no "Saved N s ago"), and the player is told in one line through `message`, once until a save lands (`save_failed`).
-- **A file's fields are of their types or it is damaged (PIX-504)**: `SaveCodec.from_file` checks the state it built against `SaveCodec.SHAPE` (`well_typed`: each field's type, lists' and dictionaries' members too) before `normalize`, and `decodes` asks `from_file`. A file edited by hand with a field of another type reads as DAMAGED, never a hero `apply` takes half-way. A new field that `from_dict` takes typed gets its line in `SHAPE`.
-- **A hero saved at 0 HP fell (PIX-504)**: a quit or a crash in the second between a fall and the inn saves the hero at 0 HP where they fell. `GameState.apply` wakes such a save as the fall would have (`Upkeep.fall`: whole, the toll paid, at `Upkeep.waking`), or whole where they stood on the Night of Bells.
-- **Where a save wakes**: a save on a dungeon floor wakes at the top of that floor (`Depths.waking`, flow `floor-resume`), one on the Night of Bells at its beat (flow `bells-resume`), one on ground that became cliff or that no walk from the spawn reaches on the nearest open ground that one does (`Ways.standing`). `--map <id>` boots at that map's spawn, not the save's position; `GameState.boot` runs once per session (slot switches reload the scene).
-- A plain launch shows the title (harness runs skip it unless `title`); with no hero in the slot, a stand-in is in hand and `GameState.save_now` writes nothing until `new_hero_in` / `import_into` / `play_slot` (`standing_in`).
-- **Under New Game's opening the sections hold its village, not the hero (PIX-575)**: `GameState.stage_opening()` keeps the hero in hand aside as a save holds them and applies a stand-in in the City; `to_dict()` returns the hero kept aside while `staged()`, so `save_now`, a copy or a code are the hero's, never the village's. `unstage()` brings them back as a load does (`World._ready`), and any `apply` (a slot played, a new hero) ends the staging. Anything shown at the title about the hero reads `to_dict()`.
-- Web saves live in IndexedDB (`/userfs`); to check web-only behaviour see `verify.md`.
+## What is kept, and where
+
+- `GameState` holds it in six sections, each a class in `scripts/state/*_state.gd`: `hero`, `pack`, `settlement`, `progression`, `world`, `post`.
+- Its modules change them (`trade`, `holdings`, `household`, `questing`, `spoils`, `upkeep`, `training`, `posting`) and keep the rules between fields. Call one, or give it a method.
+- A method that changes a section ends on `mark_dirty()`, or on `save_now()` for a moment worth keeping at once. With neither, quitting loses the change.
+- A module reaches the state through its `owner`, never through the autoload: tests build states of their own.
+- Before saving a thing, work it out from what is saved. The day comes from `world.steps`, and from the day come the herbs grown back, the land healed round a lamp, the week's market.
+- Sound, language, keys and the like are the device's: `GameSettings`, in `user://settings.cfg`, never in a save or a code.
+
+## Adding a field
+
+1. Put it in its section's class: read in `from_dict` with a default, written in `write_into` only once it holds something.
+2. Give it its place in both `SaveCodec.to_file` and `SaveCodec.from_file`. The file has its own sections and names, so a field left out is lost without a word. Only `post` and the house's record pass whole.
+3. Give its type in `SaveCodec.SHAPE`. Without it, a file holding another type stops a load half-way instead of reading as damaged.
+4. Set it on the hero of `test_every_field_a_hero_can_have_finds_its_place_and_comes_back`. Nothing else notices a field that `to_file` forgot.
+5. An empty default that suits every hero needs no more. Otherwise (a field renamed, moved or given a new meaning) raise `SaveCodec.VERSION`: no migration, the fixtures written again, and a word in the release note that older saves stop loading.
+
+Read JSON with `SaveCodec.parse_json`, since Godot's own turns every integer into a float. Write it with `SaveCodec.serialize`, since Godot's own sorts the keys.
+
+## When the game saves
+
+- By itself: three seconds after a change, on entering a map, when the last screen closes on a change, and when the window closes, loses focus or its tab is hidden. There is no save button.
+- `save_now()` is a moment the player should see, the quill by the clock. `save_now(GameState.QUIET)` shows nothing, `GameState.SLEPT` is for a night's sleep.
+- Say "saved" only on the signal `saved`. A write that fails (a full disk) emits none, stays dirty, tries again, and tells the player once.
+- At the title the hero in hand may be a stand-in (`standing_in`), never written.
+- New Game's opening plays in a village that takes the hero's place in the sections (`staged()`). Whatever shows the hero's level, health or gold reads `hero_in_hand()` and `pack_in_hand()`.
+
+## Slots, and files that can't be read
+
+- A slot is one JSON file, `user://saves/slot_<n>.save`, written through `SaveSlots.write` alone. It reads the new file back before it replaces the old one, which it keeps as a backup.
+- Ask `SaveSlots.look(slot)["kind"]`, never whether a summary is empty. Of `empty`, `hero`, `damaged`, `newer` and `older`, only `empty` is free to take.
+- An erased hero is kept aside until another takes the slot, so the Saves screen can bring them back.
+- New heroes start from the title's New Game alone, in a free slot. The Saves screen makes none.
+- A code to copy starts with `PXH2.`. `SaveCodec.pasted(text)` reads it, or says why it can't.
+- Never change `config/custom_user_dir_name` in `project.godot`: every player would lose their heroes.
+- On the web one tab plays at a time (`alone()` in `web/shell.html`). Two would write their old copies over each other.
+- Changing slot reloads the scene, not the autoload nor any static. What belonged to the last hero is cleared in `GameState.apply`.
+
+## Where a save wakes
+
+- On a dungeon's floor: at the top of that floor (`Depths.waking`).
+- Where the map has since changed: on the nearest open ground a walk from the map's spawn can reach (`Ways.standing`), so a map may be redrawn freely.
+- With no health left, from a quit in the second of a fall: as the fall would have woken them (`Upkeep.waking`).
+- During the Night of Bells: in the beat they had reached, the lanterns they lit still burning.
+
+## Testing a save
+
+- In a unit test, `SaveCodec.reread(state)` is a save and a load without a disk.
+- A harness run never writes. `--load res://test/fixtures/<file>` plays a save as its slot would, and takes a `PXH2.` code too.
+- `--slots res://test/fixtures/<folder>` reads a folder of slots: heroes (`slots`), room for one more (`slots_room`), or files gone wrong (`slots_unread`, `slots_backup`, `slots_older`). With `launch` the first one boots as a real launch would.
+- `--map` starts at that map's spawn, not where the save stood.
