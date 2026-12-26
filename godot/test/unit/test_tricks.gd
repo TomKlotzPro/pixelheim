@@ -909,7 +909,7 @@ func test_a_troll_left_alone_mends_and_a_blow_stops_it() -> void:
 	assert_eq(troll.trick.state, "", "a blow stops it")
 	assert_eq(troll.mode, "chase")
 	assert_has(_world.fx.words, Text.t("Interrupted!"))
-	assert_eq(troll.sprite.modulate, Color.WHITE, "its glow gone")
+	assert_eq((troll.sprite.material.get_shader_parameter("sheen") as Color).a, 0.0, "its glow gone")
 	assert_null(troll.trick._aura, "and its ring")
 	assert_eq(_world.foes.tricks_shown, {"mend": 1})
 	GameClock.origin = origin
@@ -924,7 +924,7 @@ func test_reduced_motion_holds_a_mending_trolls_glow() -> void:
 	GameClock.origin -= 200
 	_run(troll, 1.2 + TICK)
 	assert_eq(troll.trick.state, "mend")
-	assert_eq(troll.sprite.modulate, TrickBrainScript.MEND_TINT, "its glow, held, no pulse")
+	assert_eq(troll.sprite.material.get_shader_parameter("sheen"), TrickBrainScript.MEND_SHEEN, "its glow, held, no pulse")
 	assert_eq(troll.trick._aura.scale, Vector2.ONE, "its ring whole and still")
 	GameClock.origin = origin
 	GameState.settings.reduce_motion = still

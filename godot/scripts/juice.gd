@@ -92,6 +92,15 @@ static func heats(sprite: CanvasItem) -> Callable:
 	return _setter(sprite.material as ShaderMaterial, "heat")
 
 
+## How strongly a figure is edged in `color`, 0 to 1, set on it: its outline
+## alone, its drawing kept (fighter.gdshader's `sheen`); `steel`, a raised
+## guard's, with a glint running over it but with motion reduced.
+static func sheens(sprite: CanvasItem, color: Color, steel := false) -> Callable:
+	var material := sprite.material as ShaderMaterial
+	material.set_shader_parameter("glint", 1.0 if steel and not GameState.settings.reduce_motion else 0.0)
+	return func(much: float) -> void: material.set_shader_parameter("sheen", Color(color, much))
+
+
 ## Flashes `sprite` white, its ink kept, and back over `seconds`; not with reduced
 ## motion (PIX-583: the option promised no flashes, and a blow still flashed).
 static func flash(sprite: CanvasItem, seconds := FLASH_SECONDS) -> void:

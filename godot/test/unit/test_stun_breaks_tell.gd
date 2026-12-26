@@ -327,10 +327,10 @@ func test_a_blow_is_drawn_back_until_it_lands() -> void:
 
 
 func test_a_mark_long_gone_is_no_tell_either() -> void:
-	# A band left over from a bite told and struck (clear warnings), freed.
+	# A band left over from a bite told and struck, freed.
 	var foe := _foe()
 	foe.attack._tell_mark = Telegraph.mark(_world, _over_hero(), TELL, Callable(), false)
-	await wait_seconds(TELL + 0.4)
+	await wait_seconds(TELL + Telegraph.COOLS + 0.1)
 	assert_eq(_marks_left(), 0, "faded out")
 	_stun(foe)
 	assert_eq(_world.fx.words.size(), 0)
@@ -400,9 +400,11 @@ func test_a_stun_takes_a_kept_guards_rim_with_it() -> void:
 	brain._set_guard(true)
 	var rim := func() -> Color: return (foe.sprite.material as ShaderMaterial).get_shader_parameter("outline")
 	assert_eq(rim.call(), EliteBrain.GUARD_RIM, "rimmed behind it")
+	assert_eq(foe.sprite.modulate, Color.WHITE, "in its own colours")
 	_stun(foe)
 	assert_false(foe.guarding, "the guard drops")
 	assert_eq(rim.call(), Color.TRANSPARENT, "and its rim with it")
+	assert_eq((foe.sprite.material.get_shader_parameter("sheen") as Color).a, 0.0, "and its sheen")
 
 
 func test_a_fall_takes_a_kept_guards_rim_with_it() -> void:

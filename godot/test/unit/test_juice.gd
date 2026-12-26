@@ -1,6 +1,6 @@
 extends GutTest
 ## How a fight feels (PIX-226): the flash and the dissolve on a fighter's own
-## material, the slash's colour and arc, and what a fallen foe leaves.
+## material, what edges one, and what a fallen foe leaves.
 
 
 func test_each_fighter_flashes_on_its_own() -> void:
@@ -19,6 +19,11 @@ func test_each_fighter_flashes_on_its_own() -> void:
 	assert_between(float(ink.get_string(1)), 54.0 / 255.0, 58.0 / 255.0, "our outline keeps its ink through it, and nothing lighter (PIX-497)")
 	Juice.heats(sprite).call(0.6)
 	assert_eq([one.get_shader_parameter("heat"), two.get_shader_parameter("heat")], [0.6, null], "its own outline heats, not the pack's")
+	for still: bool in [false, true]:
+		GameState.settings.reduce_motion = still
+		Juice.sheens(sprite, Color.RED, true).call(0.5)
+		assert_eq([one.get_shader_parameter("sheen"), one.get_shader_parameter("glint")], [Color(1, 0, 0, 0.5), 0.0 if still else 1.0], "edged in steel, its glint still with motion reduced")
+	GameState.settings.reduce_motion = false
 
 
 func test_a_fallen_foe_leaves_embers_or_dust() -> void:

@@ -43,6 +43,12 @@ const vec3 HEAT_DULL = vec3(0.66, 0.16, 0.14);
 const vec3 HEAT_EMBER = vec3(0.98, 0.42, 0.14);
 const vec3 HEAT_GOLD = vec3(1.0, 0.76, 0.28);
 const vec3 HEAT_ON = vec3(1.35, 0.92, 0.72);
+// Its outline in a colour of its own instead (Juice.sheens), as strong as its
+// alpha: behind a raised guard, mending, about to fade. Over a guard's steel a
+// `glint` runs from one corner to the other, again and again.
+uniform vec4 sheen = vec4(0.0);
+uniform float glint : hint_range(0.0, 1.0) = 0.0;
+const float GLINTS = 0.8;
 uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 ember : source_color = vec3(1.0, 0.55, 0.2);
 // How wide the glowing rim of the dissolve is.
@@ -107,16 +113,26 @@ void fragment() {
 	// Its own light: neither the night nor a lamp changes it.
 	bool outlined = false;
 	bool past = false;
-	if (heat > 0.0 && c.a > 0.5) {
-		vec3 fire = mix(mix(HEAT_DULL, HEAT_EMBER, smoothstep(0.0, 0.5, heat)), HEAT_GOLD, smoothstep(0.55, 1.0, heat));
+	float lit = max(heat, sheen.a);
+	if (lit > 0.0 && c.a > 0.5) {
+		bool hot = heat > 0.0;
+		vec3 fire = hot ? mix(mix(HEAT_DULL, HEAT_EMBER, smoothstep(0.0, 0.5, heat)), HEAT_GOLD, smoothstep(0.55, 1.0, heat)) : sheen.rgb;
 		vec3 shown = to_display(c.rgb);
+		if (glint > 0.0 && !hot) {
+			// A broad line and a thin one behind it, in the drawing's pixels.
+			vec2 frame = abs(REGION_RECT.zw) / TEXTURE_PIXEL_SIZE;
+			vec2 across = floor((UV - REGION_RECT.xy) / TEXTURE_PIXEL_SIZE);
+			float passed = fract(TIME * GLINTS) * 2.6 * (frame.x + frame.y * 0.5) - across.x - floor(across.y * 0.5);
+			shown = mix(shown, mix(fire, vec3(1.0), 0.4), glint * sheen.a * (abs(passed) < 2.0 ? 0.5 : abs(passed - 5.0) < 1.0 ? 0.3 : 0.0));
+			c.rgb = to_canvas(shown);
+		}
 		if (dot(RIM_SIDES(1.0, 0), vec4(1.0)) > 0.0) {
 			outlined = true;
 			vec3 tone = max(to_canvas(world_tone.rgb), vec3(0.05));
-			c.rgb = to_canvas(mix(to_display(c.rgb * tone), fire, smoothstep(0.0, 0.3, heat))) / tone;
+			c.rgb = to_canvas(mix(to_display(c.rgb * tone), fire, smoothstep(0.0, 0.3, lit))) / tone;
 		} else {
 			float near = dot(RIM_CORNERS(1.0, 0) + RIM_SIDES(2.0, 0), vec4(1.0)) > 0.0 ? 0.55 : 0.2;
-			c.rgb = to_canvas(mix(shown, min(shown * HEAT_ON + fire * 0.12, vec3(1.0)), heat * near));
+			c.rgb = to_canvas(mix(shown, min(shown * (hot ? HEAT_ON : vec3(1.1)) + fire * 0.12, vec3(1.0)), lit * near));
 		}
 	}
 	if (outline.a > 0.0) {

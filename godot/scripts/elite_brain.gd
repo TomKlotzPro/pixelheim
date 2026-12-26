@@ -27,8 +27,7 @@ const KEPT_OFF := 4.0
 const ACT_AT := 0.5
 ## How much higher its own fires burn from there on (EnemyDrawing.burn).
 const ACT_BURN := 1.4
-## The sheen of a raised guard.
-const GUARD := Color(0.7, 0.85, 1.4)
+## The steel a raised guard is edged in (Juice.sheens), and rimmed.
 const GUARD_RIM := Color(0.55, 0.8, 1.0)
 ## Spent (_end_move): greyed, and leaning on its blade.
 const SPENT := Color(0.62, 0.6, 0.72)
@@ -527,9 +526,9 @@ func _guard(move: Dictionary) -> void:
 	enemy.set_guarding(true)
 	Sound.play("guard_raise")
 	_shine = enemy.sprite.create_tween()
-	_shine.tween_property(enemy.sprite, "modulate", GUARD, 0.12)
+	_shine.tween_method(Juice.sheens(enemy.sprite, GUARD_RIM, true), 0.0, 1.0, 0.12)
 	_shine.tween_interval(float(move["seconds"]))
-	_shine.tween_property(enemy.sprite, "modulate", Color.WHITE, 0.15)
+	_shine.tween_method(Juice.sheens(enemy.sprite, GUARD_RIM, true), 1.0, 0.0, 0.15)
 	_shine.tween_callback(enemy.set_guarding.bind(false))
 
 
@@ -541,8 +540,8 @@ func _set_guard(on: bool) -> void:
 	if _shine != null:
 		_shine.kill()
 	_shine = enemy.sprite.create_tween()
-	_shine.tween_property(enemy.sprite, "modulate", GUARD if on else Color.WHITE, 0.12)
-	# Rimmed in steel too: his gold took the sheen for his own colour.
+	_shine.tween_method(Juice.sheens(enemy.sprite, GUARD_RIM, true), 0.0 if on else 1.0, 1.0 if on else 0.0, 0.12)
+	# Rimmed in steel too: a guard always up is to be seen at a glance.
 	(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", GUARD_RIM if on else Color.TRANSPARENT)
 
 
@@ -595,7 +594,7 @@ func interrupt() -> bool:
 		broke = true
 	if enemy.guarding:
 		_shine.kill()
-		enemy.sprite.modulate = Color.WHITE
+		Juice.sheens(enemy.sprite, GUARD_RIM).call(0.0)
 		# Only a kept guard has a rim; a legend's gold one is not a guard's.
 		if keeps_guard:
 			(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT)
