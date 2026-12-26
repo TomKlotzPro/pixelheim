@@ -82,6 +82,7 @@ pair('marchers_boots', '''
 SSSSSSSSSS
 SSSSS.SSSS''', (4, 1), cocoa='.12345', umber='.abcd', gilt='..gG', drift='..S')
 
+# dragon scale, and a hard round plate at the knee
 pair('scaled_greaves', '''
 ..554.....
 .55443....
@@ -98,6 +99,7 @@ pair('scaled_greaves', '''
 5444343221
 bbbbb.bbbb''', (4, 0), pine='.12345', hair='..o', hide='..b')
 
+# tall and plain, a pale lining over the top: nothing gets in
 pair('oilskin_boots', '''
 ....WWww..
 ...WkkkkV.
@@ -114,6 +116,7 @@ pair('oilskin_boots', '''
 pppppppppp
 pppp..pppp''', (4, 0), woad='12345', plaster='..VwW', tar='.p')
 
+# a point at the shin, plates down the foot, and the bell one hears him by
 pair('blackiron_sabatons', '''
 ....4......
 ....44.....
@@ -222,14 +225,14 @@ SSSs..1111SSSS
 pair('keepsake_boots', '''
 ....4443..
 ...4kkkk2.
-...L44332.
-...4L4332.
-...L43322.
-...4L332..
-...L4332..
-...4L332..
-..44L4332.
-.x444L332.
+...LL4332.
+...444332.
+...LL3322.
+...44332..
+...LL332..
+...44332..
+..4LL4332.
+.x4444332.
 xxX4443322
 xxxX333322
 .nnnn..nnn
@@ -272,11 +275,11 @@ dddddcccccbbbb''', timber='.12345', stone='.abcd', flame='.oOyY', pelt='.qQP', j
 # where it is all written down before one forgets
 thing('home_study', '''
 ...........y..
-..........yY..
-.rb........W..
+...........Yy.
+.rb........Yy.
 .rRbg......Ww.
-.rRbgWWvWW.Ww.
-.rRbWWWvWWwGg.
+.rRbgWWvWw.Ww.
+.rRbWWWvWw.GGg
 55444444444443
 44433333333332
 21111111111111
@@ -295,8 +298,8 @@ thing('home_strongbox', '''
 33333333333222
 .gYyyYyyyYygn.
 44333gGGg33222
-4h332GkkG32h22
-43332GGkg32222
+4h332Gkkg32h22
+43332Gkkg32222
 43332gGgn32222
 33322222222211
 .11........11.''', iron='.12345', gilt='.ngGyY', stone='....h', jet='k')
@@ -354,9 +357,9 @@ j2........1.j.''', timber='.12345', leaf='..dgG', lilac='.mlL', plaster='.....w'
 
 # what the house keeps, and the small one beside it
 thing('home_barrel', '''
-..4444433.....
-.455444433....
-.3444443322...
+..5444433.....
+.532231223....
+.5544444332...
 IIiiiiiijjj...
 44333333221...
 44333333221...
@@ -651,30 +654,30 @@ ssssssssssss.ssssss''', oldhide='.12345', plaster='..VvwW', slate='..n', jet='..
 pair('keepsake_boots', '''
 .........4444433...
 .......44kkkkkk33..
-......L44kkkkkkk32.
-......4LL4kkkkk332.
-......L55L44433322.
-......5LL544333321.
-......L55L44333321.
-......5LL544333321.
-......L55L44333321.
-.......LL54433321..
-.......55L4433321..
-.......LL54433321..
-.......55L4433321..
-......5LL44333321..
-......L55L43333221.
-.....55LL544333221.
-....5L55L4433332221
-...445LL54433333221
-..x4455544333332221
+......544kkkkkkk32.
+......LLLLkkkkk332.
+......555544433322.
+......LLLv44333321.
+......555544333321.
+......LLLv44333321.
+......555544333321.
+.......LLv4433321..
+.......5554433321..
+.......LLv4433321..
+.......5554433321..
+......LLLv4333321..
+......555543333221.
+.....LLLv444333221.
+....555554433332221
+...4LLLv54433333221
+..x4555544333332221
 .xx4444443333332221
 XxxX444433333332221
 XxxxxX3333333222221
 xxxxxxxx3322222221.
 nnnnnnnnnn..nnnnnn.
 .nnnnnnnn...nnnnnn.
-.............nnnnn.''', (7, 0), madder='.12345', plaster='..vwL', char='.xX', jet='..n')
+.............nnnnn.''', (7, 0), madder='.12345', plaster='..vL', char='.xX', jet='..n')
 
 # whose, nobody knows: brought up on a good hook, river still in it
 thing('old_boot', '''
@@ -765,10 +768,10 @@ bbbbbbbbbbbbbbbbbbbbaaaaaa''', timber='.12345', stone='.abcd', flame='.oOyY', pe
 
 # where it is all written down before one forgets
 thing('home_study', '''
-...............Ww....y....
-..............WWw....Yy...
-.RRr.........WWwv...yYo...
-.RRrBBb......WWv......W...
+...............Ww.....y...
+..............WWw....yY...
+.RRr.........WWwv....YYo..
+.RRrBBb......WWv.....yYo..
 .GGgBBb.....WWw......WWv..
 .RRrGGgNn...Wv.......WWv..
 .RRrBBbNn...v........Wwv..
