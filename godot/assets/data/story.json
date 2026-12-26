@@ -301,7 +301,7 @@
       {"kind": "actor", "name": "fafnyr", "sheet": "bosses/fafnyr_free", "family": "ours", "anim": "death", "last": true, "dir": "right", "cell": [39.6, 28.6]},
       {"kind": "prop", "name": "collar", "family": "story", "piece": "collar_open", "cell": [43.8, 28.2]},
       {"kind": "strip", "strip": "sun_burst", "cell": [41.4, 28.2]},
-      {"kind": "glow", "name": "free", "cell": [41.4, 27.8], "radius": 120, "color": "#ffd070", "steady": true, "energy": 1.0},
+      {"kind": "glow", "name": "free", "cell": [41.4, 27.8], "radius": 120, "color": "#ffd070", "steady": true, "energy": 0.6},
       {"kind": "glow", "name": "free", "energy": 0.0, "seconds": 1.4, "t": 17.5},
       {"kind": "stage", "stage": "world", "map": "town", "hour": "03:35", "camera": [41.4, 25.8], "t": 19.0},
       {
