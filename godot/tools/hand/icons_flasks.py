@@ -219,7 +219,8 @@ PLUME = '''
 def phoenix_large(c):
     """It was hard to catch, and it left something behind."""
     art(PLUME, hair='.ro', gold='...fFs')(c, 13, 1)
-    lay(c, glass(5, [(8, 14)] * 6 + [(7, 15), (6, 16), (5, 17), (4, 18), (3, 19), (3, 19), (2, 20), (2, 20), (1, 21), (1, 21), (1, 21), (1, 21), (2, 20), (3, 19), (4, 18), (6, 16)], 13, 'hair'))
+    lay(c, glass(5, [(8, 14)] * 6 + [(7, 15), (6, 16), (5, 17), (4, 18), (3, 19), (3, 19), (2, 20), (2, 20)] + [(1, 21)] * 4
+                 + [(2, 20), (3, 19), (4, 18), (6, 16)], 13, 'hair'))
     art('CKKQQ\nCKQKQ\nCKKQQ')(c, 9, 1)
     art('waabbbccd\naabbbccdd')(c, 7, 4)
     art("""
@@ -251,7 +252,8 @@ MP = art('''
 
 def mp_large(c):
     """Fizzy, so the cork is tied down."""
-    glass(7, [(10, 17)] * 4 + [(9, 18), (9, 18), (8, 19), (8, 19), (7, 20), (6, 21), (6, 21), (5, 22), (4, 23), (4, 23), (3, 24), (2, 25), (2, 25), (2, 25), (3, 24), (5, 22)], 13, 'blue')(c)
+    glass(7, [(10, 17)] * 4 + [(9, 18), (9, 18), (8, 19), (8, 19), (7, 20), (6, 21), (6, 21), (5, 22), (4, 23), (4, 23), (3, 24)]
+          + [(2, 25)] * 3 + [(3, 24), (5, 22)], 13, 'blue')(c)
     art("""
         ....4......
         ...........
@@ -342,7 +344,8 @@ ELIXIR = art('''
 
 def elixir_large(c):
     """Cut in facets, stopped with gilt; the price is on a tag, the promises are the merchant's."""
-    glass(8, [(11, 16), (11, 16), (8, 19), (6, 21), (5, 22)] + [(4, 23)] * 5 + [(5, 22), (5, 22), (6, 21), (7, 20), (8, 19), (9, 18)], 12, 'petal', gleam=False)(c)
+    glass(8, [(11, 16), (11, 16), (8, 19), (6, 21), (5, 22)] + [(4, 23)] * 5
+          + [(5, 22), (5, 22), (6, 21), (7, 20), (8, 19), (9, 18)], 12, 'petal', gleam=False)(c)
     yy, xx = np.mgrid[0:28, 0:28]
     wet, u = (c.c // 8 == RAMP['petal']) & (yy > 13), (xx - 13.5) / np.interp(yy, [13, 17, 23], [10, 10, 5])
     facet = np.select([u < -.5, u < .08, u < .56], [3, 2, 1], 0)
@@ -476,7 +479,7 @@ def ring(ramp=None):
         if ramp:
             wet = inner & (yy > 9)
             c.fill(wet, ramp, np.select([light > .42, light > -.3, light > -.62], [3, 2, 1], 0))
-            c.fill(wet & (yy == 10) & (np.abs(x) < 6), ramp, 3); c.fill(wet & (yy == 10) & (np.abs(x) >= 6) | wet & (yy == 11) & (np.abs(x) < 7), ramp, 4)
+            c.fill(wet & (yy == 10), ramp, np.where(np.abs(x) < 6, 3, 4)); c.fill(wet & (yy == 11) & (np.abs(x) < 7), ramp, 4)
             art("""
                 .yY.
                 yY..
@@ -586,12 +589,26 @@ def stamina_large(c):
     glass(16, [(7, 20), (5, 22), (4, 23), (3, 24), (3, 24), (3, 24), (3, 24), (3, 24), (4, 23), (5, 22), (7, 20)], 15, 'leaf', up=2)(c)
     art(CORK)(c, 10, 1)
     art('waaabbbbcc')(c, 9, 5)
-    art("""
-        .rRRRRRRRRRss.....
-        rRRRRRRRRRRRssRRs.
-        .sssssssssss.sRRRs
-        ............RRs.ss
-        ............sRRs..""", madder='..sRr')(c, 8, 14)
+    lay(c, art("""
+        ....rRR.
+        ..rRRsRR
+        .RRss..s
+        RRs.....""", madder='..sRr'), 19, 11)
+    lay(c, art("""
+        rRR.....
+        .sRRRRRR
+        ...sssRs
+        ......s.""", madder='..sRr'), 19, 16)
+    lay(c, art("""
+        .rRRRRRRRRRR.
+        rRRRRRRRRRRRR
+        .sssssssssss.""", madder='..sRr'), 7, 14)
+    lay(c, art("""
+        .rR.
+        rRRs
+        RRss
+        .ss.""", madder='..sRr'), 17, 13)
+    bare(c)
 
 
 EMBER = art('''
@@ -677,7 +694,8 @@ def troll_large(c):
         .....G....G.....H.....
         ..........G...........""", gel='..HGg')(c, 3, 16)
     top = (np.abs(xx - 13.5) <= 11.6) & (yy >= 12) & (yy <= 15) | ellipse(28, 28, 13.5, 12, 11.6, 2.4)
-    lay(c, lambda n: (n.fill(top, 'oak', tones - (yy > 13)), n.fill(ellipse(28, 28, 13.5, 11.8, 9.4, 1.5), 'oak', np.where(xx < 16, 4, 3)), n.fill(ellipse(28, 28, 13.5, 11.8, 5.4, .8), 'oak', 3)))
+    lay(c, lambda n: (n.fill(top, 'oak', tones - (yy > 13)), n.fill(ellipse(28, 28, 13.5, 11.8, 9.4, 1.5), 'oak', np.where(xx < 16, 4, 3)),
+                      n.fill(ellipse(28, 28, 13.5, 11.8, 5.4, .8), 'oak', 3)))
     tusk(c, (13, 12), (13, 8), (15, 6), 1, .8, 'leaf', (5, 4, 3))
     lay(c, petals, 14, 9, [(-158, 10, 2.7, .5)], 'leaf', (5, 4, 3))
     lay(c, petals, 14.5, 7, [(-32, 11.5, 3, .5)], 'leaf', (5, 4, 3))
@@ -921,8 +939,9 @@ ROOT = art('''
 
 def root_large(c):
     """Dense as stone: it kept a tooth of the axe."""
-    for a, b, d, r0, r1 in (((11, 14), (8, 17.4), (8.6, 22), 1.3, .55), ((19, 13), (22.6, 13), (24.4, 8.6), 1.2, .55), ((15.6, 19), (13, 22), (14.4, 25.6), 1.2, .55), ((21, 19), (24, 17.4), (26, 18.6), 1.1, .55), ((14, 9), (17.6, 8), (18.6, 4.4), 1.1, .55)):
-        lay(c, tusk, a, b, d, r0, r1, 'cocoa', (4, 3, 1))
+    for a, b, d in (((11, 14), (8, 17.4), (8.6, 22)), ((19, 13), (22.6, 13), (24.4, 8.6)), ((15.6, 19), (13, 22), (14.4, 25.6)),
+                    ((21, 19), (24, 17.4), (26, 18.6)), ((14, 9), (17.6, 8), (18.6, 4.4))):
+        lay(c, tusk, a, b, d, 1.2, .55, 'cocoa', (4, 3, 1))
     lay(c, tusk, (16.6, 15), (18.6, 22.4), (25.6, 25), 4.2, .7, 'cocoa', (3, 3, 2), line=('cocoa', 1))
     lay(c, tusk, (7.6, 7.6), (15, 9.4), (17, 15.6), 5.6, 4.2, 'cocoa', (3, 3, 2), line=('cocoa', 3))
     for x0, y0, x1, y1, t in ((13, 5, 18, 10, 4), (18, 10, 20, 15, 4), (12, 9, 16, 13, 1), (16, 13, 18, 19, 1), (11, 13, 14, 16, 1), (18, 19, 21, 22, 1), (15, 8, 18, 12, 1)):
@@ -962,7 +981,7 @@ def cap(c, x, y, rx, ry, ramp, t, stem=0):
 
 
 def basket_large(c):
-    """The Deepwood's best; a big thumb has been at the soft one."""
+    """The Deepwood's best; somebody's thumb has been at the big one, and it was no small thumb."""
     yy, xx = np.mgrid[0:28, 0:28]
     lay(c, rod, arc(13.5, 14, 11, 180, 0, squash=1.08), 1, 'hide', 3)
     for x in range(3, 25, 3):
@@ -970,6 +989,7 @@ def basket_large(c):
     c.fill((np.abs(xx - 13.5) < 10) & (yy > 11) & (yy < 18), 'ink', 0)
     lay(c, cap, 20, 12.6, 5, 4.6, 'madder', 3, 5)
     lay(c, cap, 12, 10.4, 6.2, 6, 'umber', 3, 7)
+    c.map(13, 6, ['.11.', '1112', '.33.'], key(umber='.123'))
     lay(c, cap, 6.4, 15, 4.4, 3.6, 'chestnut', 3, 2)
     m = (yy >= 17) & (yy <= 26) & (np.abs(xx - 13.5) <= 11.8 - np.clip(yy - 18, 0, 9) * .32)
     lay(c, wicker, m, 'hide', (4, 3, 1))
