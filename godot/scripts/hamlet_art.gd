@@ -52,7 +52,7 @@ const WATERLINE := 4
 const AFLOAT_SINK := 2
 ## Our own things that stand on more than a cell: how many across.
 const WIDE := {
-	"well": 2, "fountain": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
+	"well": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
 	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2,
 }

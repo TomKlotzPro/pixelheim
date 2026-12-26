@@ -18,8 +18,8 @@ FAR = np.hypot(DX, DY / SQUASH)
 TURN = np.arctan2(DY / SQUASH, DX)
 
 # Where feet go: from the hall's door, the two ways down, the lane, the avenue and the stalls to the fountain (px off its middle).
-WAYS = [[(0, -84), (0, -36)], [(-134, -78), (-96, -52), (-40, -22)], [(134, -78), (98, -50), (40, -22)], [(-150, 40), (-92, 30), (-40, 14)],
-        [(0, 90), (0, 34)], [(146, 30), (100, 22), (42, 8)]]
+WAYS = [[(0, -84), (0, -36)], [(-128, -104), (-124, -74), (-88, -48), (-40, -22)], [(128, -104), (124, -74), (90, -46), (40, -22)],
+        [(-168, 42), (-92, 30), (-40, 14)], [(0, 104), (0, 34)], [(146, 30), (100, 22), (42, 8)]]
 
 
 def near(ways):
@@ -77,7 +77,7 @@ MOSS = [C('grass', t) for t in range(6)]
 def edge(seed, ax, ay, ragged):
     """Under 1 where the paving lies: a rounded oblong, swollen at the mouths of its streets, its rim wandering."""
     out = (np.abs(DX / ax) ** 2.7 + np.abs(DY / ay) ** 2.7) ** (1 / 2.7)
-    out = out - .30 * np.exp(-(near(WAYS) / 21) ** 2)
+    out = out - .38 * np.exp(-(near(WAYS) / 23) ** 2)
     out = np.where((DY < -40) & (np.abs(DX + 4) < 90), out - .35, out)   # up to the hall's foot
     return out + (noise(TALL, WIDE, 26, seed) - .5) * ragged + (noise(TALL, WIDE, 11, seed + 1) - .5) * ragged * .5
 
@@ -97,8 +97,9 @@ def paint(age, seed, rings, sway, looks, rim, gaps):
     damp = np.clip(noise(TALL, WIDE, 34, seed + 62) * 1.1 + bound * .45 - .5 - walked * .7, 0, 1)
     here, feet, wet = bound[iy, ix], walked[iy, ix], damp[iy, ix]
 
-    # Which stones lie: fewer as the rim nears, and none past it.
-    gone = (here + g.uniform(-.05, .05, n) > 1) | (g.random(n) < np.clip((here - .72) / .28, 0, 1) ** 1.6 * gaps[0]) | (size < 9)
+    # Which stones lie: fewer as the rim nears, none past it, nor any the picture's own edge would cut.
+    cut = np.unique(np.concatenate([ids[0], ids[-1], ids[:, 0], ids[:, -1]]))
+    gone = (here + g.uniform(-.05, .05, n) > 1) | (g.random(n) < np.clip((here - .72) / .28, 0, 1) ** 1.6 * gaps[0]) | (size < 9) | np.isin(np.arange(n), cut)
     ids = np.where((ids >= 0) & ~gone[ids], ids, -1)
     stone = ids >= 0
 
@@ -115,14 +116,15 @@ def paint(age, seed, rings, sway, looks, rim, gaps):
     lit, dark = face & (side(1, 0) | side(0, 1)), face & (side(-1, 0) | side(0, -1))
 
     # A tone a stone, paler where it is walked, duller where it is damp; its sides broken here and there.
-    own = np.round(g.normal(3.1, .62, n) + feet * 1.2 - wet * 1.1).astype(int)
+    splash = np.exp(-((FAR - 32) / 7) ** 2) * np.clip(.75 + np.cos(TURN - 2.3) * .6 + (noise(TALL, WIDE, 9, seed + 66) - .5), 0, 1.2)
+    own = np.round(g.normal(3.1, .62, n) + feet * 1.2 - wet * 1.1 - splash[iy, ix] * 2.4).astype(int)   # dark and wet where the basin spills
     own = np.clip(own, 2, 5)
     tone = own[ids]
     breaks = noise(TALL, WIDE, 4.5, seed + 63)
     code = np.where(lit & ~dark & (breaks < .72), np.minimum(tone + 1, 6), np.where(dark & ~lit & (breaks > .27), np.maximum(tone - 1, 1), tone))
     sheet = np.array([[C(*t) for t in look] for look in looks])
     of = ring_of[ids]
-    dusty = walked - bound * .55 + (noise(TALL, WIDE, 8, seed + 65) - .5) * .4 > -.12
+    dusty = walked - splash - bound * .55 + (noise(TALL, WIDE, 8, seed + 65) - .5) * .4 > -.12
     c.c = np.where(face, sheet[of, code], np.where(stone, sheet[of, np.where(dusty, 7, 0)], -1))
 
     # Here and there one cracked across.
@@ -169,6 +171,7 @@ def city():
     rings = [15, (11, 13, .12), (9, 11, .16), (9, 10, .16), (6, 9, .1), (9, 11, .16), (9, 11, .18), (10, 12, .18), (6, 9, .1), (11, 15, .2), (12, 19, .22), (14, 22, .24), (15, 24, .26), (16, 25, .28), (18, 27, .3), (18, 27, .3), (18, 28, .3)]
     looks = [GREY, SANDY, SANDY, SLATE, SANDY, SANDY, SANDY, SLATE] + [SANDY] * 8
     c, said = paint(4, 402, rings, 5.0, looks, (141, 80, .22), (.55, .8))
+    doorstep(c, SANDY, 41)
     grow_on(c, said, 34)
     return c
 
@@ -178,8 +181,20 @@ def town():
     rings = [15, (11, 13, .12), (9, 11, .16), (9, 10, .16), (6, 9, .1), (10, 12, .18), (11, 14, .2), (13, 19, .26), (15, 23, .3), (16, 25, .3), (18, 26, .3), (18, 27, .3), (18, 28, .3)]
     looks = [SANDY, GREY, GREY, SLATE] + [GREY] * 8
     c, said = paint(3, 302, rings, 6.0, looks, (112, 74, .5), (.75, .9))
+    doorstep(c, GREY, 31)
     grow_on(c, said, 40, (.7, 1.2))
     return c
+
+
+def doorstep(c, look, seed):
+    """One broad slab before the hall's door, laid first and the rings cut to it, hollowed where everybody steps."""
+    line = (noise(TALL, WIDE, 7, seed) - .5) * 1.6
+    slab = (np.abs(DX + 1) < 17.5 + line) & (DY > -76) & (DY < -63.5 + line)
+    foot = slab & ~move(slab, 0, -2)
+    c.fill(grow(slab), *look[1])
+    c.fill(slab, *look[5]); c.fill(slab & ~move(slab, 1, 0), *look[6])
+    c.fill(foot, *look[2]); c.fill(move(foot, 0, -1) & ~foot, *look[6])
+    c.fill(ellipse(TALL, WIDE, WIDE / 2 - 1, TALL / 2 - 70, 9, 2.6), *look[4])
 
 
 def village():

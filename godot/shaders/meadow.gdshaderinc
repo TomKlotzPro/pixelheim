@@ -308,8 +308,13 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 			continue;
 		}
 		stone = ivec3(texelFetch(land_sheet, (p & ivec2(STONES - 1)) + ivec2((look - 1) & 3, (look - 1) >> 2) * STONES + ivec2(0, STONES_ROW), 0).rgb * 255.0 + 0.5);
-		laid = i == 4 ? own : paved_at(ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL)));
+		ivec2 middle = ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL));
+		laid = i == 4 ? own : paved_at(middle);
 		whole = laid.r == look && stone.r >= LAND_CODE;
+		if (i == 4 && floor_life) {  // but none cut on the line where the painted floor's ground begins
+			vec2 in_floor = (vec2(middle) + 0.5) * CELL - floor_origin;
+			whole = whole && (paved_at(middle).r > 0 || any(lessThan(in_floor, vec2(0.0))) || any(greaterThan(in_floor, floor_plan.zw)));
+		}
 	}
 	if (!whole) {
 		return false;
