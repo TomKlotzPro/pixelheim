@@ -124,6 +124,8 @@ All but the last are in `assets/data/`.
 - **It is cut to its music.** `t` is the second of the theme a step runs at, `on` the phrase it lands on, measured in `paid_music.json`. A cut moves with its phrase (`test_story_scores`, `test_opening_score`).
 - A new kind of step reads its movement off the scene's clock, so a slow frame never parts it from the music.
 - A line stays for its `hold`, or until it is typed and read if that takes longer. A French line too long pushes what follows off its phrase.
+- **Everyone on stage does something true**: a walk, a `give`, a look. The world's hero only stands, so an actor with `hero` acts in their place, and a named actor's next step is its next gesture. A cut in the same place is another `stage`: nothing is drawn again (but with `anew`), and its actors are stated again.
+- With Reduce motion the camera stays where the stage put it and a `path` where it starts: both must be a picture already.
 - E goes to the next line and Esc to the end, so what must happen after a scene is in `on_done`, never in a step.
 - The opening's paintings are a script each in `tools/opening/`: `preview.py` shows one at a given second, `pack.py` makes them ready, 400 KB in all.
 

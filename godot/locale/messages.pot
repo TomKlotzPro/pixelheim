@@ -20845,7 +20845,7 @@ msgid "Black iron with our five marks on it. We dug the seal's iron at Blackiron
 msgstr ""
 
 #: assets/data/story.json
-msgid "By noon the wood is back against the wall, and there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling."
+msgid "By noon there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling."
 msgstr ""
 
 #: assets/data/story.json
@@ -20874,6 +20874,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
 msgstr ""
 
 #: assets/data/story.json
@@ -20926,6 +20930,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Fifty years of tally marks, a stroke for every lamp lit in the valley. The newest row says forty."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Five keepsakes, five lanterns: Tam's ladle, Liane's lantern, Oskar's shield, Maren's promise, the last ingot."
 msgstr ""
 
 #: assets/data/story.json
@@ -21117,10 +21125,6 @@ msgid "The mountain is quiet, the tavern isn't, and the cheese has never tasted 
 msgstr ""
 
 #: assets/data/story.json
-msgid "The sky turns grey behind the mountain. Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
-msgstr ""
-
-#: assets/data/story.json
 msgid "The tally marks"
 msgstr ""
 
@@ -21166,10 +21170,6 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "You dream you are very large, very old, and lying on something with too many corners."
-msgstr ""
-
-#: assets/data/story.json
-msgid "You set the five keepsakes in the five lanterns: Tam's ladle, the last ingot, Oskar's shield, Liane's lantern and Maren's promise."
 msgstr ""
 
 #: assets/data/story.json
