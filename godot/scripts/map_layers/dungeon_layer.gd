@@ -91,8 +91,9 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 			view.wall_torches.append(cell)
 		elif data.portals.has(cell) or data.pieces.has(cell):
 			set_piece(view, cell)
-		elif plan["stands"].has(cell):
-			view.prop_nodes[cell] = stand(view, plan["stands"][cell], foot_of(cell))
+		elif plan["stands"].get(cell, "") != "":
+			var covers_next: bool = plan["stands"].get(cell + Vector2i.RIGHT) == ""
+			view.prop_nodes[cell] = stand(view, plan["stands"][cell], foot_of(cell) + Vector2(TILE / 2.0 if covers_next else 0.0, 0))
 	_light_lamps(view, root)
 	return root
 

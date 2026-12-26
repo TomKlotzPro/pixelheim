@@ -150,7 +150,8 @@ static func plan(map: MapData) -> Dictionary:
 
 
 ## Every cell that blocks drawn as what its look has for it (STANDS), or as
-## the floor itself says (MapData.pieces). Where there are carts to send
+## the floor itself says (MapData.pieces); in the sea cave two barrels side by
+## side are a pool among stones that shines ("" where it covers the second). Where there are carts to send
 ## (MineCarts) no other cart stands about: every one seen there runs.
 static func _stand(map: MapData, out: Dictionary) -> void:
 	var table: Dictionary = STANDS[out["look"]]
@@ -160,7 +161,12 @@ static func _stand(map: MapData, out: Dictionary) -> void:
 		if tile == "wall" and is_pillar(map.grid, cell):
 			out["stands"][cell] = "pillar"
 			continue
-		if not table.has(tile) or map.pieces.has(cell):
+		if not table.has(tile) or map.pieces.has(cell) or out["stands"].has(cell):
+			continue
+		var beside := cell + Vector2i.RIGHT
+		if out["look"] == "sea" and tile == "barrel" and map.grid.get(beside) == "barrel" and not map.pieces.has(beside):
+			out["stands"][cell] = "phosphor"
+			out["stands"][beside] = ""
 			continue
 		var pieces: Array = table[tile]
 		var piece: String = pieces[absi(hash(cell)) % pieces.size()]

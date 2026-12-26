@@ -221,6 +221,15 @@ func test_what_stands_stands_where_it_blocked_and_all_that_blocks_is_seen() -> v
 			assert_true(stands.has(cell) or map.pieces.has(cell) or map.portals.has(cell), "%s: %s seen at %s" % [map.id, tile, cell])
 
 
+## A pool that shines takes two cells that block, and the galleries have some.
+func test_the_sea_cave_has_pools_that_shine() -> void:
+	var stands: Dictionary = DungeonLook.plan(MapData.load_by_id("seacave_galleries"))["stands"]
+	var pools := stands.keys().filter(func(cell: Vector2i) -> bool: return stands[cell] == "phosphor")
+	assert_gt(pools.size(), 0)
+	for cell: Vector2i in pools:
+		assert_eq(stands.get(cell + Vector2i.RIGHT), "", "nothing else on its second cell, %s" % cell)
+
+
 ## Everything a floor asks for is on its look's sheet, or among what they share.
 func test_every_piece_a_floor_asks_for_is_drawn() -> void:
 	for map: MapData in _floors():
