@@ -915,7 +915,7 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		if piece["kind"] == "desk":
 			view._add_candle(Vector2(cell * TILE) + DESK_FLAME)
 	if art != "":
-		sprite.position.y = TILE - HamletArt.size(art).y - foot.end.y
+		sprite.position += HamletArt.corner(art)
 	if piece["kind"] == "bedroll":
 		sprite.position += root.position
 		sprite.add_to_group("decor")

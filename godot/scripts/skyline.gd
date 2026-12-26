@@ -44,11 +44,10 @@ const READS := {
 const SMALL_WOOD := ["oak_small_1", "sapling_1", "bush_1", "oak_small_2", "bush_2", "sapling_2", "bush_3", "oak_small_3"]
 ## Planks over the water: a bridge, the dock.
 const SPANS := ["bridge", "dock"]
-## The town's well, and the square's fountain once it's built: Shade's
-## small overworld well.
-const WELL := 815
-## A burnt house's remains, seen small: his fallen logs and stumps.
-const DEBRIS := [703, 784, 811, 838]
+## The town's well, and the square's fountain once it's built, and a burnt
+## house's remains, seen small: our own things.
+const WELL := "far_well"
+const DEBRIS := ["far_burnt_1", "far_burnt_2", "far_burnt_3"]
 
 
 ## The village in the overworld's block (empty without one):
@@ -57,7 +56,7 @@ const DEBRIS := [703, 784, 811, 838]
 ##   ash where a house burnt, the fields and woods under their growth);
 ## - rampart: the ring round it and its gatehouse, as Rampart.plan draws
 ##   them (scorched while `ruins` stand);
-## - objects: cell -> Shade's overworld tile (wells, burnt logs);
+## - objects: cell -> the thing of ours that stands there (wells, burnt logs);
 ## - growth: cell -> his trees and wheat;
 ## - houses: each house as MapView.homes has a town's: its "rect", its "door",
 ##   its "piece" (HouseArt.far_of);

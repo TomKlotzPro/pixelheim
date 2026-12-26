@@ -260,17 +260,22 @@ def sacks():
     return done(c, 19)
 
 
-def basket():
-    """For a visit: bread under a cloth, and three apples."""
+def basket(what='bread'):
+    """For a visit: bread under a cloth, and three apples; or what the Deepwood gave."""
     c, yy, xx = canvas(26, 28)
     lay(c, rod, arc(11, 15, 6.2, 180, 0), .7, 'hide', 3)
-    lay(c, ball, 8, 14.6, 3.6, 2.4, 'hide', (5, 4, 3, 2))
-    for x, t in ((13, 2), (16, 3)):
-        lay(c, ball, x, 14.6, 2, 2, 'ember', (t + 1, t, t - 1, t - 2))
+    if what == 'bread':
+        lay(c, ball, 8, 14.6, 3.6, 2.4, 'hide', (5, 4, 3, 2))
+        for x, t in ((13, 2), (16, 3)):
+            lay(c, ball, x, 14.6, 2, 2, 'ember', (t + 1, t, t - 1, t - 2))
+    else:
+        for x, y, rx, t in ((13.6, 13.4, 2.6, 2), (7.6, 14, 2.9, 3), (11, 12.4, 2.6, 3), (15.8, 14.8, 2.2, 3), (11, 15, 2.6, 2)):     # caps, each on a pale stalk
+            lay(c, lambda n: (n.rect(int(x), int(y), int(x) + 1, int(y) + 3, C(LINEN, 4)), ball(n, x, y, rx, 1.8, 'umber', (t + 1, t, t - 1, t - 2))))
     m = (yy >= 16) & (yy <= 23) & (np.abs(xx - 11) <= 6.8 - (yy - 16) * .26)
     c.fill(m, 'hide', np.where((xx // 2 + yy // 2) % 2 == 0, 3, 2) + (xx < 8) - (xx > 15))
     c.fill(m & (yy == 16), 'hide', 4); c.fill(m & (yy == 17), 'hide', 1); c.fill(m & (yy == 23), 'hide', 1)
-    c.map(4, 15, ['.55555', '554544', '.44343', '..343.', '...3..'], key(drift='012345'))
+    if what == 'bread':
+        c.map(4, 15, ['.55555', '554544', '.44343', '..343.', '...3..'], key(drift='012345'))
     ink(c)
     return done(c, 11)
 
@@ -538,9 +543,13 @@ def paling(c, x, top, foot, tones=(4, 3, 3, 1), seed=1):
 
 def fence(n, winter=False):
     """One cell of paling. Which neighbours are fence too: N=1, E=2, S=4, W=8. Half a pale on the border: the neighbour has the other half.
-    What runs north goes away from us: one sees the top of its rail, nailed half way up the neighbour's post (so draw the back row first)."""
+    What runs north goes away from us: a stump a cell, grass between, and the rail nailed to their far side (so draw the back row first)."""
     c, yy, xx = canvas(48, 48)
     X, Y = 16, 16
+    if n & 1:
+        lay(c, lambda q: (q.rect(X + 9, Y - 9, X + 9, Y + 8, C(O, 4)), q.rect(X + 10, Y - 9, X + 10, Y + 8, C(O, 2)), q.rect(X + 9, Y - 4, X + 9, Y - 1, C(O, 3))))
+        if winter:
+            c.rect(X + 9, Y - 9, X + 9, Y + 8, C('snow', 5)); c.rect(X + 10, Y - 9, X + 10, Y + 8, C('snow', 3))
     for bit, x0, x1, rails in ((2, 8, 20, (6, 10)), (8, -5, 8, (5, 11))):       # no two rails at one height: they meet behind a pale
         for y in rails if n & bit else ():
             c.rect(X + x0, Y + y, X + x1, Y + y, C(O, 4)); c.rect(X + x0, Y + y + 1, X + x1, Y + y + 1, C(O, 2))
@@ -548,21 +557,15 @@ def fence(n, winter=False):
         paling(c, X + 14, Y + 4, Y + 14, seed=3)
     if n & 8:
         paling(c, X - 2, Y + 4, Y + 14, seed=3)
-    lay(c, paling, X + 6, Y + (1 if n & 10 else 4), Y + 14, (5, 4, 3, 1), 2)        # a run going away from us is all posts: lower, or no rail would show
+    top = Y + (1 if n & 10 or not n else 5)
+    lay(c, paling, X + 6, top, Y + 14, (5, 4, 3, 1), 2)
     if n & 10 or not n:
         nail(c, X + 8, Y + 6)
     if winter:
-        snow(c, 0, 2)
-    if n & 1:                                                 # over this post's head and the neighbour's foot
-        c.rect(X + 7, Y - 10, X + 7, Y + 5, C(O, 4)); c.rect(X + 8, Y - 10, X + 8, Y + 5, C(O, 2)); c.rect(X + 7, Y - 6, X + 7, Y - 3, C(O, 3))
-        if winter:
-            c.rect(X + 7, Y - 10, X + 7, Y + 3, C('snow', 5)); c.rect(X + 8, Y - 10, X + 8, Y + 3, C('snow', 3))
-        c.rect(X + 7, Y - 11, X + 8, Y - 11, C(O, 1)); c.rect(X + 7, Y + 6, X + 8, Y + 6, C(O, 1))
-        for y in range(Y - 1, Y + (1 if n & 10 else 4)):
-            c.dot(X + 6, y, INK); c.dot(X + 9, y, INK)
-    rail = c.a & (yy < Y + 1) & (np.abs(xx - X - 7.5) < 1)    # bare over the neighbour's post: no line of its own there
+        if n & 10 or not n:
+            snow(c, 0, 2)
+        c.rect(X + 7, top - 1, X + 9, top, C('snow', 5)); c.rect(X + 6, top + 1, X + 7, top + 1, C('snow', 4))
     ink(c)
-    c.c[(yy < Y - 1) & ~rail & c.a & (np.abs(xx - X - 7.5) < 3)] = -1
     c.c[:, :X], c.c[:, X + 16:] = -1, -1
     return done(c, X + 8, cut=(X, X + 15))
 
@@ -670,35 +673,41 @@ DAISY = ['ww', 'wy'], {'w': (P, 5), 'y': ('amber', 3)}
 SPIKE = ['.o', 'oo', 'oO', 'oO', '.O'], {'o': ('lilac', 2), 'O': ('lilac', 1)}
 
 
-def flowerbed(kind):
-    """What seeded itself, and was let stay: one flower, and a little of another."""
+def flowerbed(kind, twin=False):
+    """What seeded itself, and was let stay: one flower, and a little of another. `twin`: the bed beside it, no copy of the first."""
     c, yy, xx = canvas(28, 34)
     g = 28
-    blooms = {'red': [(POPPY, 6, 11), (POPPY, 14, 9), (POPPY, 10, 14), (DAISY, 18, 16), (DAISY, 5, 17)],
-              'blue': [(CORNFLOWER, 6, 13), (CORNFLOWER, 12, 10), (CORNFLOWER, 16, 14), (SPIKE, 10, 14), (SPIKE, 19, 11), (DAISY, 14, 18)],
-              'yellow': [(MARIGOLD, 7, 12), (MARIGOLD, 14, 10), (MARIGOLD, 17, 15), (MARIGOLD, 11, 16), (DAISY, 5, 17)]}[kind]
-    seed = {'red': 1, 'blue': 4, 'yellow': 7}[kind]
+    blooms = {('red', False): [(POPPY, 6, 12), (POPPY, 14, 9), (POPPY, 10, 15), (DAISY, 18, 16)],
+              ('red', True): [(POPPY, 9, 8), (POPPY, 16, 13), (DAISY, 6, 15), (DAISY, 14, 17), (SPIKE, 13, 12)],
+              ('blue', False): [(CORNFLOWER, 6, 13), (CORNFLOWER, 12, 10), (CORNFLOWER, 16, 14), (SPIKE, 10, 14), (DAISY, 14, 18)],
+              ('blue', True): [(SPIKE, 7, 11), (SPIKE, 11, 9), (SPIKE, 17, 12), (CORNFLOWER, 13, 14), (CORNFLOWER, 6, 17), (DAISY, 18, 17)],
+              ('yellow', False): [(MARIGOLD, 7, 12), (MARIGOLD, 14, 10), (MARIGOLD, 17, 15), (MARIGOLD, 11, 16)],
+              ('yellow', True): [(MARIGOLD, 10, 9), (MARIGOLD, 6, 15), (MARIGOLD, 15, 13), (DAISY, 18, 17), (DAISY, 12, 17)]}[kind, twin]
     for (rows, _), x, y in blooms:
-        c.line(x + 2, y + 2, x + 1 + (x < 12), 22, C('leaf', 3))
-    greenery(c, 6, 21, 25, 7, 'leaf', seed)
-    for x, top in ((8, 10), (20, 12)) if kind != 'blue' else ((7, 11),):                                                # a grass or two gone to seed
-        c.line(x, 21, x + 1, top, C('dry', 3)); c.rect(x + 1, top - 2, x + 1, top, C('dry', 5))
+        c.line(x + 1 + (x < 12), y + 2, x + 1 + (x < 12), 22, C('leaf', 3))
+    greenery(c, 6, 21, 25, 7, 'leaf', {'red': 1, 'blue': 4, 'yellow': 7}[kind] + 11 * twin)
+    if twin:                                                  # a grass gone to seed
+        c.line(18, 21, 19, 13, C('dry', 2)); c.map(18, 9, ['.4', '43', '43', '.3'], key(dry='01234'))
     for (rows, look), x, y in blooms:
         lay(c, lambda n: n.map(x, y, rows, {k: C(*v) for k, v in look.items()}), line=('leaf', 2))
     fieldstones(c, 6, g - 1)
+    if twin:
+        c.c[g - 4:g, 6:22] = c.c[g - 4:g, 21:5:-1]            # its stones the other way about
     ink(c)
+    for x in (5, 22):                                         # leaf runs into leaf: no line between two beds
+        c.c[:g - 4, x] = np.where(c.c[:g - 4, x] == INK, C('leaf', 1), c.c[:g - 4, x])
     return done(c, 13.5)
 
 
-def kitchen_garden(age, tools=False):
-    """One bed, one cell, sown in rows: just raked, up, half grown, ready."""
+def kitchen_garden(age, tools=False, west=False, east=False):
+    """One cell of a bed, sown in rows: just raked, up, half grown, ready. `west`, `east`: the bed goes on that way, and has no end board there."""
     c, yy, xx = canvas(28, 36)
     x0, x1, y0, g = 6, 21, 16, 30
     c.rect(x0, y0, x1, g, C('soil', 2))
     for i, y in enumerate((y0 + 2, y0 + 6, y0 + 10)):           # raked into ridges
         c.rect(x0, y, x1, y, C('soil', 0)); c.rect(x0, y + 1, x1, y + 1, C('soil', 3)); grain(c, box(c, x0, y + 1, x1, y + 3), i + 1, 3)
         c.rect(x0 + 2 + i * 5, y + 1, x0 + 5 + i * 5, y + 1, C('soil', 4))
-    c.rect(x0, y0 - 1, x1, y0, C(O, 3)); c.rect(x0, y0 - 1, x1, y0 - 1, C(O, 4)); c.rect(x0, y0 + 1, x1, y0 + 1, C('soil', 0))
+    c.rect(x0, y0 - 1, x1, y0, C(O, 2)); c.rect(x0, y0 - 1, x1, y0 - 1, C(O, 3)); c.rect(x0, y0 + 1, x1, y0 + 1, C('soil', 0))
     leaf = key(leaf='...dcba')
     if age == 1:                                                # a tag, so that nobody digs there
         lay(c, lambda n: n.map(8, y0 + 1, ['555', '454', '.3.', '.2.'], WORN), line=('soil', 0))
@@ -711,7 +720,7 @@ def kitchen_garden(age, tools=False):
                 c.map(x, y, (['a.b', '.b.'], ['.ab', 'ab.'])[(k + row) % 2], leaf)
     if age >= 3:                                                # leeks at the back; what grows low in front
         for k in range(4):
-            x, up = x0 + 1 + k * 4, (0, 1, 0, 2)[k] + (age == 3)
+            x, up = x0 + k * 4, (0, 1, 0, 2)[k] + (age == 3)
             lay(c, lambda n: n.map(x, y0 - 4 + up, ['a..b', 'ab.b', '.abc', '.bc.', '.bc.', '.ww.'], {**key(leaf='..dcba'), 'w': C(P, 4)}), line=('leaf', 0))
     if age == 3:
         for k in range(3):
@@ -720,10 +729,16 @@ def kitchen_garden(age, tools=False):
         for k in range(3):
             x, y = x0 + 2.5 + k * 5, y0 + 9 - k % 2
             lay(c, lambda n: (ball(n, x, y, 2.7, 2.5, 'leaf', (5, 4, 3, 2)), n.line(x, y - 1, x - 1, y + 1, C('leaf', 5)), n.line(x + 1, y, x + 2, y - 1, C('leaf', 2))), line=('leaf', 0))
-    level(c, x0, g - 2, x1, g, 3, 5)
-    for x, t in ((x0, 4), (x1 - 1, 3)):
-        upright(c, x, g - 3, x + 1, g, t)
+    level(c, x0, g - 2, x1, g, 3, 5 + age)
+    for x, t, goes_on in ((x0, 4, west), (x1 - 1, 3, east)):
+        if not goes_on:
+            upright(c, x, g - 3, x + 1, g, t)
+            c.rect(x if t > 3 else x + 1, y0 - 1, x if t > 3 else x + 1, g - 3, C(O, t))                    # the board that closes the bed
     ink(c)
+    if west:
+        c.c[:, :x0] = -1
+    if east:
+        c.c[:, x1 + 1:] = -1
     return done(c, 13.5)
 
 
@@ -1397,21 +1412,149 @@ def statue():
 
 # ------------------------------------------------------------------ all of them
 
+# ------------------------------------------------------------------ what the village's folk asked for
+
+BELL = '''
+...kk....
+..bGgv...
+..bGgv...
+.bGGgV...
+.bGggV...
+.bGggVv..
+bGGggVVv.
+bGGgggVVv
+kkkkkkkkk
+...bg....'''.split()
+
+
+def tag_bell():
+    """Nell's: a cow bell's big sister, green where the rain sits. `hangs`: the bell alone, `hook`: what it swings on (WatchBells)."""
+    c, yy, xx = canvas(34, 50)
+    x, g = 8, 40
+    upright(c, x, 10, x + 3, g, 3, 4)
+    c.rect(x + 1, 9, x + 3, 9, C(O, 5)); c.map(x + 1, 27, ['0', '0', '1', '0', '0'], WORN)
+    lay(c, rod, [(x + 3, 18), (x + 5, 14)], .8, O, 2)         # its brace, clear of the bell
+    level(c, x - 1, 11, x + 14, 13, 4, 6); nail(c, x + 1, 12)
+    c.rect(x + 10, 14, x + 12, 14, C(IRON, 3)); c.dot(x + 11, 15, C(IRON, 2))
+    footing(c, x + 1.5, g, 6)
+    bell = Cel(34, 50)
+    bell.map(x + 7, 16, BELL, {'k': C('gilt', 0), 'b': C('gilt', 2), 'G': C('gilt', 2), 'g': C('gilt', 1), 'v': C('weed', 1), 'V': C('gilt', 0)})
+    bell.map(x + 8, 17, ['.h', 'h.', 'h.'], {'h': C('gilt', 3)})
+    bell.map(x + 7, 22, ['vv', '.v'], {'v': C('weed', 2)})
+    bell.line(x + 11, 26, x + 11, 30, C(LINEN, 4)); bell.map(x + 10, 30, ['ss', 'sS'], {'s': C(LINEN, 4), 'S': C(LINEN, 2)})
+    ink(bell)
+    c.put(bell, 0, 0)
+    ink(c)
+    return done(c, x + 5, hangs=[x + 6, 15, 11, 18], hook=[x + 11, 15])
+
+
+def dye_tubs():
+    """Woad and madder, and a skein of each let drip; the grass by them will be two colours for years."""
+    c, yy, xx = canvas(46, 40)
+    g = 33
+    for cx, dye, n in ((12, 'woad', 0), (31, 'madder', 1)):
+        y0 = 22 + n
+        for dx, y, long in ((-8, g + 1, 4), (3, g + 2, 5)):   # what was spilled
+            c.rect(int(cx + dx), y, int(cx + dx) + long, y, C(dye, 1))
+        cask(c, cx, y0, g - 1, 6.4, 1.6, (y0 + 2, y0 + 7 - n), {1: -1, 3: 1}, (-.6, -.1, .42, .8), sawn=.5)
+        head(c, cx, y0, 8.1, 3, lambda q, well: (q.fill(well, dye, 1), q.fill(well & (yy < y0), dye, 0), q.rect(int(cx) - 4, y0 + 1, int(cx) - 1, y0 + 1, C(dye, 3)), q.rect(int(cx) + 1, y0, int(cx) + 3, y0, C(dye, 2))))
+        for y, t in ((y0 + 4, 1), (y0 + 5, 1), (y0 + 6, 2)):   # it has run down the staves
+            c.dot(int(cx) + 3, y, C(dye, t)); c.dot(int(cx) - 4, y - 1, C(dye, t))
+    lay(c, rod, [(14, 21), (20, 7)], .9, O, 3); c.dot(13, 22, C('woad', 0)); c.rect(12, 22, 14, 22, C('woad', 0))    # the pole one stirs with
+    lay(c, lambda q: (q.rect(23, 21, 27, 23, C('madder', 2)), q.rect(23, 21, 26, 21, C('madder', 3)), q.rect(23, 24, 26, 28, C('madder', 1)), q.rect(23, 24, 23, 29, C('madder', 2)), q.rect(26, 24, 26, 30, C('madder', 0)), q.rect(24, 29, 25, 29, C('madder', 1))))    # a skein over the rim
+    c.line(24, 23, 24, 27, C('madder', 0))
+    ink(c)
+    tuft(c, 4, g + 1, 2); tuft(c, 37, g + 1, 2)
+    return done(c, 21.5)
+
+
+def sundial():
+    """A baluster from some older house, and a plate of bronze let into it. Lazy at night."""
+    c, yy, xx = canvas(30, 38)
+    cx, g = 13, 30
+    for y0, y1, half, t in ((g - 3, g, 6, 3), (g - 5, g - 4, 4, 3), (15, g - 6, 2, 3)):
+        c.rect(cx - half, y0, cx + half, y1, C(S, t)); c.rect(cx - half, y0, cx + half, y0, C(S, t + 1)); c.rect(cx - half, y0, cx - half, y1, C(S, t + 1))
+        c.rect(cx + half - 1, y0 + (y1 - y0 > 1), cx + half, y1, C(S, t - 1)); c.rect(cx + half, y0, cx + half, y1, C(S, t - 2))
+    solid(c, ellipse(38, 30, cx, 21, 3.4, 3.2), S, 3)         # its swell
+    c.rect(cx - 1, 19, cx - 1, 21, C(S, 5)); c.map(cx + 1, 15, ['k.', '.k', '.k'], {'k': C(S, 1)})
+    rim, top = ellipse(38, 30, cx, 13.6, 7.6, 3), ellipse(38, 30, cx, 12, 7.6, 3)
+    c.fill(rim | (np.abs(xx - cx) < 7.7) & (yy > 11) & (yy < 14), S, np.where(xx < cx - 2, 3, np.where(xx < cx + 4, 2, 1)))
+    c.fill(top, S, np.where(xx + 2 * yy < cx + 21, 5, 4))
+    plate = ellipse(38, 30, cx, 12, 5, 1.9)
+    c.fill(plate, 'weed', 2); c.fill(plate & (xx < cx - 1), 'weed', 3); c.fill(plate & (yy > 12), 'weed', 1)
+    c.line(cx, 12, cx + 4, 13, C('weed', 0))                  # the hour
+    lay(c, lambda n: n.fill(poly(38, 30, [(cx - 3, 12), (cx + 1.4, 12), (cx + 1.4, 6)]), 'gilt', 1))
+    c.line(cx - 2, 11, cx + 1, 7, C('gilt', 3))
+    moss(c, cx - 6, g - 3, 3); moss(c, cx + 2, 16, 1)
+    ink(c)
+    tuft(c, 5, g, 2); tuft(c, 18, g, 2)
+    return done(c, cx)
+
+
+SPARROW = '''
+.uuU...
+uuwUU..
+yuwwUUU
+.wwWUuU
+..wW.UU
+..l....'''.split()
+
+
+def bird_table():
+    """A tray, two boards against the weather, and whoever got there first."""
+    c, yy, xx = canvas(32, 46)
+    cx, g = 14, 38
+    upright(c, cx - 1, 24, cx + 1, g, 3, 3)
+    lay(c, rod, [(cx - 1, 30), (cx - 5, 25)], .7, O, 2); lay(c, rod, [(cx + 2, 30), (cx + 5, 25)], .7, O, 1)
+    upright(c, cx - 7, 12, cx - 6, 20, 3); upright(c, cx + 6, 12, cx + 7, 20, 2)
+    level(c, cx - 8, 21, cx + 8, 23, 4, 2, (cx - 5, cx + 5))
+    c.rect(cx - 5, 20, cx - 2, 20, C('thatch', 3)); c.rect(cx - 4, 20, cx - 3, 20, C('thatch', 5))      # crumbs
+    c.map(cx - 1, 15, SPARROW, {'u': C('umber', 2), 'U': C('umber', 1), 'w': C(LINEN, 5), 'W': C(LINEN, 4), 'y': C('gilt', 1), 'l': C('umber', 0)})
+    roof = poly(46, 32, [(cx - 10, 12.5), (cx - 6, 7), (cx + 6, 7), (cx + 10, 12.5)])
+    def boards(n):
+        solid(n, roof, O, 3)
+        n.fill(roof & (yy == 9), O, 1); n.fill(roof & (yy < 9) & (xx < cx + 3), O, 4); grain(n, roof & (yy > 9), 4, 4)
+        n.map(cx + 2, 9, ['11', '.1'], WORN)
+    lay(c, boards)
+    moss(c, cx - 4, 11, 4)
+    footing(c, cx, g, 5)
+    ink(c)
+    return done(c, cx)
+
+
+def window_box_cat():
+    """Not one plant: a cushion with a dent in it, some of the cat, and a ball of wool nobody is to have back."""
+    c, yy, xx = canvas(28, 26)
+    lay(c, ball, 14.5, 9.4, 7, 2.9, 'madder', (3, 2, 1, 1))
+    c.rect(11, 8, 17, 8, C('madder', 1)); c.rect(12, 9, 16, 9, C('madder', 0)); c.map(10, 9, ['h.', '.h'], {'h': C('tan', 4)}); c.rect(17, 10, 19, 10, C('tan', 4))
+    lay(c, ball, 7.4, 8.4, 2.6, 2.5, 'drift', (5, 4, 3, 2)); c.line(6, 7, 8, 10, C('drift', 2)); c.line(8, 7, 9, 9, C('drift', 3))
+    lay(c, level, 4, 11, 22, 16, 3, 7)
+    c.rect(4, 13, 22, 13, C(O, 1)); c.map(15, 14, ['11.', '.1.'], WORN)
+    c.map(11, 12, ['3.3.3'], WORN)                            # claws have been sharpened here
+    c.map(8, 11, ['s.', 's.', '.s', '.s', 's.'], {'s': C('drift', 5)})       # its thread, over the edge
+    for x in (6, 20):                                         # the straps it hangs by
+        c.rect(x, 11, x, 16, C(IRON, 2)); c.dot(x, 11, C(IRON, 4))
+    ink(c)
+    return done(c, 13)
+
+
 def pieces():
     p = dict(barrel=barrel(), barrel_open=barrel('open'), barrel_apples=barrel('apples'), crate=crate(), crate_open=crate_open(), crate_open_2=crate_open('turnips'), crates_stack=crates_stack(),
              sack=sack(), sacks=sacks(), basket=basket(), cart=cart(), post_box=post_box(), signpost=signpost(), chest=chest(), chest_open=chest(True), scarecrow=scarecrow(),
-             gate_shut=gate(True), gate_open=gate(False), gate_shut_snow=gate(True, True), gate_open_snow=gate(False, True), kitchen_garden_1_2=kitchen_garden(1, True))
+             gate_shut=gate(True), gate_open=gate(False), gate_shut_snow=gate(True, True), gate_open_snow=gate(False, True))
     p.update(well=well(), well_small=well_small(), woodpile=woodpile(), woodpile_snow=woodpile(True), chopping_block=chopping_block(), ladder=ladder(), bench=bench(), bench_wide=bench(True), table=table(),
              flagpole=done([flagpole(f) for f in range(4)], 9), beehive=beehive(), bucket=bucket(), broom=broom(), anvil=anvil(), grindstone=grindstone(), cauldron=cauldron(), milk_churn=milk_churn(),
              handcart=handcart(), wheelbarrow=wheelbarrow(), kennel=kennel(), hen_house=hen_house(), dovecote=dovecote(), trough=trough(), swing=swing(), kite=done([kite(f) for f in range(4)], 16),
              toy_boat=toy_boat(), pouch=pouch(), letter=letter(), shrine=shrine(), statue=statue())
     for n in range(16):
         p['fence_%d' % n], p['fence_%d_snow' % n] = fence(n), fence(n, True)
+    p.update(tag_bell=tag_bell(), dye_tubs=dye_tubs(), sundial=sundial(), bird_table=bird_table(), window_box_cat=window_box_cat())
     p.update(planter=planter(), planter_2=planter(2), planter_3=planter(3))
     for n in (1, 2, 3):
         p['washing_%d' % n], p['pot_%d' % n], p['grave_%d' % n] = washing(n), pot(n), grave(n)
-    for n in (1, 2, 3, 4):
-        p['kitchen_garden_%d' % n] = kitchen_garden(n)
+    for name, n, tools in (('1', 1, False), ('1_2', 1, True), ('2', 2, False), ('3', 3, False), ('4', 4, False)):
+        for goes_on, west, east in (('', 0, 0), ('_w', 1, 0), ('_e', 0, 1), ('_w_e', 1, 1)):
+            p['kitchen_garden_' + name + goes_on] = kitchen_garden(n, tools, west, east)
     for kind in ('red', 'blue', 'yellow'):
-        p['flowerbed_' + kind] = flowerbed(kind)
+        p['flowerbed_' + kind], p['flowerbed_' + kind + '_2'] = flowerbed(kind), flowerbed(kind, True)
     return p

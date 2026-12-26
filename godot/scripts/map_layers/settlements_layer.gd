@@ -95,6 +95,10 @@ static func mooring(grid: Dictionary, cell: Vector2i, wide: int) -> int:
 ## the actors on its foot with a box on each cell it blocks, what lies flat
 ## on the ground, boats afloat on the swell, washing on its line.
 static func _decor_hamlet(view: MapView) -> void:
+	var beds := {}
+	for piece: Dictionary in view.hamlet["pieces"]:
+		if String(piece.get("art", "")).begins_with("kitchen_garden"):
+			beds[piece["cell"]] = true
 	for piece: Dictionary in view.hamlet["pieces"]:
 		var cell: Vector2i = piece["cell"]
 		var art: String = piece.get("art", "")
@@ -112,6 +116,9 @@ static func _decor_hamlet(view: MapView) -> void:
 						_lay(view, WorldArt.texture(Woods.FAMILY, one[0]), Vector2(cell * TILE) + one[1] - WorldArt.foot(Woods.FAMILY, one[0]))
 					else:
 						view.add_wood(one[0], Vector2(cell * TILE) + one[1])
+				# Beds side by side are one bed, its end boards where it ends.
+				if beds.has(cell):
+					art += ("_w" if beds.has(cell + Vector2i.LEFT) else "") + ("_e" if beds.has(cell + Vector2i.RIGHT) else "")
 				if art != "":
 					_lay(view, HamletArt.texture(art), Vector2(cell * TILE) + HamletArt.corner(art))
 			"moored":

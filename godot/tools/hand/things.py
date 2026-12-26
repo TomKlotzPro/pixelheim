@@ -3,6 +3,7 @@
 python -B things.py [folder]: draws them all again from nothing: things.png, things_lit.png, things.json."""
 import sys
 from functools import partial
+import things_finds as finds
 import things_harbour as harbour
 import things_village as village
 import things_yard as yard
@@ -538,7 +539,7 @@ WINTER = dict(lamp_post=-1, lamp_post_off=-1, lamp_post_left=-1, lamp_post_left_
 
 if __name__ == '__main__':
     folder = sys.argv[1] if len(sys.argv) > 1 else WORLD
-    p = {**pieces(), **yard.pieces(), **harbour.pieces(), **village.pieces()}
+    p = {**pieces(), **yard.pieces(), **harbour.pieces(), **village.pieces(), **finds.pieces()}
     p.update({name + '_snow': snowed(p[name], sink) for name, sink in WINTER.items()})
     pack('things', p, folder)
     print(len(p), 'pieces')

@@ -120,8 +120,6 @@ func test_every_tile_the_reach_draws_is_made_ahead() -> void:
 			for tile: int in [PunyTerrain.object_at(look, cell), PunyTerrain.wall_piece(view.data.grid, cell)]:
 				if tile >= 0:
 					used[tile] = true
-		for tile: int in view.skyline.get("objects", {}).values():
-			used[tile] = true
 		for tile: int in used:
 			assert_true(terrain.has(tile), "%s draws Puny World tile %d, made ahead" % [map_id, tile])
 		for tile: int in view.rampart.get("pieces", {}).values():

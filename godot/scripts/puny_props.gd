@@ -18,8 +18,6 @@ const WELL_CELLS: Array[Vector2i] = [Vector2i(0, -2), Vector2i(1, -2), Vector2i(
 const STALLS := ["stall_greens", "stall_fish", "stall_bread", "stall_cloth"]
 ## A bed's flowers, a kind a cell (GroundDetail.GROWS).
 const FLOWERS := ["flowers_red", "flowers_lilac", "flowers_yellow", "flowers_white"]
-## Wild herbs in the grass: Shade's tile.
-const HERB := 1689
 
 ## Feet, in pixels from the cell's top-left.
 const LAMP_FOOT := Rect2(4, 7, 8, 9)

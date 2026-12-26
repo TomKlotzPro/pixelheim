@@ -4,8 +4,7 @@ class_name HamletArt
 ## (WorldArt's `things`: barrels, stalls, lamps, carts, washing...), and what
 ## has no picture there yet, drawn here in code in Shade's palette: coal and
 ## ore, the Frostgate's sledges,
-## the Kings' Vault's black iron door, the wild packs' camps (PIX-554) and
-## some of the townsfolk's wishes (PIX-642). Those are rows of characters,
+## the Kings' Vault's black iron door. Those are rows of characters,
 ## one a pixel, keyed in INKS; such a piece's foot is its bottom row, one of
 ## ours stands on its own (`corner`).
 
@@ -53,7 +52,7 @@ const AFLOAT_SINK := 1
 const WIDE := {
 	"well": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
 	"boat": 3, "boat_sail": 3, "boat_pots": 3, "nets": 3, "fish_rack": 2, "creels": 2,
-	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
+	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "dye_tubs": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2,
 }
 
@@ -286,184 +285,6 @@ const PIECES := {
 		"oBBBBBBBBBboBBbo",
 		".oooooooooo.obbo",
 		".............oo.",
-	],
-	## A wild pack's fire's ring (PIX-554): stones round a bed of ash and coals, two
-	## charred logs across it, the flame (FireArt's) standing over its middle
-	## (CAMP_FLAME). 16x9, foot on the bottom row.
-	"camp_fire": [
-		"....oooooooo....",
-		"..oohhloohhloo..",
-		".ohllozZZzZolho.",
-		"ohlio1zrCz21oilo",
-		"olio21CaaC12oilo",
-		"ohlioZzrrzZoilho",
-		".olhhlohhlohhlo.",
-		"..oiiioiiiioio..",
-		"...oooooooooo...",
-	],
-	## A bedroll laid out by the tent (PIX-554): a checked blue wool
-	## blanket, its top turned back, on a mat, a canvas roll for a pillow.
-	## 16x6, foot on the bottom row.
-	"bedroll": [
-		"..ooooooooooooo.",
-		".oBBossUUUuUUUuo",
-		"oBBbosSuuuuuuuuo",
-		"obbbosSUUUuUUUuo",
-		".ooooSSggggggggo",
-		"..oo2222222222o.",
-	],
-	## A log to sit on by the fire (PIX-554): its bark in Shade's woods, its
-	## end sawn, rings showing. 16x6, foot on the bottom row.
-	"camp_log": [
-		"..ooooooooooooo.",
-		".o443444344o656o",
-		"o3333433343o545o",
-		"o2332333233o656o",
-		".o222232222oooo.",
-		"..ooooooooooo...",
-	],
-	## The cat's window box (PIX-642): the window box's planks with no
-	## flowers in them, a gingham cushion filling it, a ball of red yarn on
-	## it and its thread down the front. Not one plant (PIX-657: catmint at
-	## its ends read as the house's other flower box). On the wall, so it
-	## blocks nothing.
-	"window_box_cat": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"..........ooo...",
-		".........oRpRo..",
-		"..ooooooooRRpo..",
-		".oBRBRBRBoopoBo.",
-		".oRBRBRBRBRpRBo.",
-		".ooooooooooopoo.",
-		".o665666656p65o.",
-		".o44434444p444o.",
-		".o665666656665o.",
-		".o444344443444o.",
-		".o332333323332o.",
-		"..oooooooooooo..",
-	],
-	## Nell's bell (PIX-642): a post with an arm, a brass bell hung from
-	## it and its pull. 16x32, its foot on the bottom rows.
-	"tag_bell": [
-		"................",
-		"................",
-		"...oooooooooo...",
-		"..o6566666656o..",
-		"..o3333333333o..",
-		"..oooooooooooo..",
-		"...o53o...oo....",
-		"...o53o..oYQo...",
-		"...o53o.oYQQao..",
-		"...o53o.oQQQao..",
-		"...o52ooQQaaaoo.",
-		"...o53ooaaaaaao.",
-		"...o53o.oooooo..",
-		"...o53o....oko..",
-		"...o53o....d....",
-		"...o53o....d....",
-		"...o52o....d....",
-		"...o53o....d....",
-		"...o53o....D....",
-		"...o53o.........",
-		"...o53o.........",
-		"...o52o.........",
-		"...o53o.........",
-		"...o53o.........",
-		"...o53o.........",
-		"...o52o.........",
-		"...o53o.........",
-		"..o553o.........",
-		".o55432o........",
-		".oooooooo.......",
-		"................",
-		"................",
-	],
-	## Mira's dye tubs (PIX-642): two of the quenching tub's kind, woad
-	## blue with its stirring stick, and madder red. 32x16.
-	"dye_tubs": [
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		".......o........................",
-		"......o5o.......................",
-		".......o5o......................",
-		"........o5o.....................",
-		"..oooooooo5oo.....oooooooooo....",
-		".o45555555o54o...o4555555554o...",
-		".o5uuUUuuu5o5o...o5eRRpReeR5o...",
-		".o4uuuuuUuuuuo...o4eeeRRpRe4o...",
-		".okiiiiiiiiiko...okiiiiiiiiko...",
-		".o344444444443o..o3444444443o...",
-		"..o23333333332o..o2333333332o...",
-		"...oooooooooooo...oooooooooo....",
-	],
-	## Old Tomas's sundial (PIX-642): a stone dial on a pillar, its
-	## gnomon standing on it. 16x22.
-	"sundial": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"......o.........",
-		".....oio........",
-		"...ooikiooo.....",
-		"..ojhoikojjo....",
-		".ojhjjoijjhjo...",
-		".ojjjjjojjjjo...",
-		".oljhjjjjjhllo..",
-		"..olllllllllo...",
-		"...oooooooooo...",
-		"....ojjhhlo.....",
-		"....ojhhlio.....",
-		"....ojhhlio.....",
-		"....ojhhlio.....",
-		"...ojjhhllio....",
-		"..ojjhhhllliio..",
-		"..oooooooooooo..",
-		"................",
-	],
-	## Old Hessa's bird table (PIX-642): a tray under a little roof on a
-	## post, a sparrow at the crumbs. 16x32.
-	"bird_table": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"......oooo......",
-		"....oo6556oo....",
-		"..oo66555544oo..",
-		".o6655554444332o",
-		".oooooooooooooo.",
-		"..o5o......o3o..",
-		"..o5o..oo..o3o..",
-		"..o5o.oXXo.o3o..",
-		"..o5ooxXoar.o3o.",
-		".oo4oxxXDDoooo3o",
-		".o6666666666655o",
-		".o4444444444443o",
-		"..ooooo53ooooo..",
-		".......o52o.....",
-		".......o53o.....",
-		".......o53o.....",
-		".......o52o.....",
-		".......o53o.....",
-		".......o53o.....",
-		".......o53o.....",
-		".......o52o.....",
-		".......o53o.....",
-		"......o553o.....",
-		".....o5432o.....",
-		".....oooooo.....",
-		"................",
-		"................",
-		"................",
 	],
 }
 

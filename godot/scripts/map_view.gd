@@ -896,7 +896,7 @@ func show_finds() -> void:
 		if chest["look"] != "chest":
 			# A pouch on the road, herbs in the grass: picked up, the size
 			# of what lies about (PIX-286).
-			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.pickup(PunyProps.texture(PunyProps.HERB), cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "pouch"), cell, 1.0))
+			var lying := _quest_find(chest, cell) if chest.has("quest") else (PatchesLayer.find("forest_herb", cell) if chest["look"] == "herb" else PatchesLayer.pickup(WorldArt.texture("things", "pouch"), cell, 1.0))
 			actors.add_child(lying)
 			chest_sprites[chest["id"]] = lying
 			continue
@@ -1387,14 +1387,11 @@ func _add_solid_decor(choice: String, cell: Vector2i) -> void:
 
 ## A find a quest sends the hero to (PIX-604: Odile's letter, Ola's comb
 ## and Pike's jar each lay as the road's small brown pouch, among the stumps
-## and pebbles): the thing itself, its icon at full size, under the burnt
+## and pebbles): the thing itself (PatchesLayer.find), under the burnt
 ## steads' glint (AshRuins, PIX-457: lit day and night), and a jarred wisp
 ## (its `mark`) in the fen's wisps' halo and light.
 func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
-	var item := String(chest["loot"]["itemId"])
-	# A letter is our own hand's, seen on the grass; the pack's icon stays its.
-	var art := WorldArt.texture("things", "letter") if ItemIcons.source(item) == "drawn@letter" else ItemIcons.texture(item)
-	var lying := PatchesLayer.pickup(art, cell, 1.0)
+	var lying := PatchesLayer.find(chest["loot"]["itemId"], cell)
 	var glint := AnimatedSprite2D.new()
 	glint.sprite_frames = AshRuins.glint_frames()
 	glint.centered = false
