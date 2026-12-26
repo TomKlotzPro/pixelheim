@@ -12,7 +12,7 @@ var world: World
 var things := Things.new()
 var talks := Talks.new()
 var prompt := Prompt.new()
-## A bucket of the well's water in hand, on the Night of Ash (PIX-197).
+## A bucket of the well's water in hand, on the Night of Ash.
 var prologue_bucket := false
 
 
@@ -35,7 +35,7 @@ func interact() -> void:
 	if kind != &"":
 		things.use(kind, faced)
 		return
-	# What a feature put on the cell (PIX-369: the lookout's spyglass), before
+	# What a feature put on the cell (the lookout's spyglass), before
 	# the folk beside, as the spyglass always took E over a villager by.
 	for feature in Features.all():
 		if feature.interact(world, faced):
@@ -48,8 +48,8 @@ func facing_cell() -> Vector2i:
 	return things.meant(world.player_cell + Vector2i(world.player.facing))
 
 
-## On a fishing spot, facing the water (PIX-165): E casts there, and pulls
-## the line once it's out (PIX-620, features/fishing/).
+## On a fishing spot, facing the water: E casts there, and pulls
+## the line once it's out (features/fishing/).
 func fishing_here() -> bool:
 	if Gathering.fishing_spot_at(world.map.id, world.player_cell, facing_cell()).is_empty():
 		return false
@@ -58,9 +58,9 @@ func fishing_here() -> bool:
 
 # ---- The water on a night of fires ----------------------------------------------
 
-## The fires beat (PIX-197): the well fills a bucket; a burning home beside
+## The fires beat: the well fills a bucket; a burning home beside
 ## the hero with one puts that fire out; on the Night of Bells, the night's
-## own bucket and roofs (PIX-464). `water`: water_beside's.
+## own bucket and roofs. `water`: water_beside's.
 func _carry_water(water: Dictionary) -> void:
 	var ruin: int = water["ruin"]
 	if GameState.progression.prologue != Prologue.FIRES:
@@ -85,7 +85,7 @@ func _carry_water(water: Dictionary) -> void:
 
 ## On the Night of Ash's fires beat, the well or a burning home beside the
 ## hero (Prologue.water_beside: {cell, ruin}), else {}; on the Night of
-## Bells' embers, the well or a burning roof, by the same rule (PIX-464: E
+## Bells' embers, the well or a burning roof, by the same rule (E
 ## took one faced cell there). A villager beside the hero keeps E unless
 ## the water is on the side faced.
 func water_beside() -> Dictionary:
@@ -124,7 +124,7 @@ func bucket_full() -> bool:
 	return prologue_bucket if GameState.progression.prologue == Prologue.FIRES else world.night.bucket
 
 
-## The cells the well is drawn over (PIX-460: it stands two wide under its
+## The cells the well is drawn over (it stands two wide under its
 ## roof, and E took only its one cell).
 func well_cells() -> Rect2i:
 	var cell := Prologue.well()
@@ -152,7 +152,7 @@ var _gate_near := ""
 var gate_said := ""
 
 
-## Walking up to a gate still shut (PIX-254): its line, once, until the hero
+## Walking up to a gate still shut: its line, once, until the hero
 ## has gone a few steps away from it.
 func _near_gate(cell: Vector2i) -> void:
 	var beside := ""

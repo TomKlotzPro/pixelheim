@@ -20,7 +20,7 @@ var world: World:
 ## - cap: the pixels E's cap stands over, an empty rect for no cap; a row
 ##   without one wears it over its cell as drawn (_as_drawn);
 ## - later: it waits for morning on the Night of Ash, the rebuilding not begun
-##   or spoken of (PIX-510): E says so, and no cap is worn;
+##   or spoken of: E says so, and no cap is worn;
 ## - wide: drawn three cells wide, and faced at either side too (`meant`).
 var rows: Dictionary[StringName, Dictionary] = {
 	# The Night of Bells' lanterns (its well and roofs are the water beside the
@@ -35,21 +35,21 @@ var rows: Dictionary[StringName, Dictionary] = {
 		"use": func(cell: Vector2i) -> void: open_chest(_shut_at(cell)),
 		"cap": _over_hoard,
 	},
-	# Any other find on the ground is taken by E too, faced (PIX-604: Odile's
+	# Any other find on the ground is taken by E too, faced (Odile's
 	# letter was only taken by stepping on its one cell; sixty E's along the
 	# wood's edge never found it).
 	&"find": {
 		"on": func(cell: Vector2i) -> bool: return not _shut_at(cell).is_empty(),
 		"use": collect_ground_treasure,
 	},
-	# A letter's answer that waits where it was written (PIX-255: Captain
+	# A letter's answer that waits where it was written (Captain
 	# Hale's order book, on his table).
 	&"reading": {
 		"on": func(cell: Vector2i) -> bool: return not Letters.reading_at(world.map.id, cell).is_empty(),
 		"use": func(cell: Vector2i) -> void: read(Letters.reading_at(world.map.id, cell)),
 		"cap": _over_reading,
 	},
-	# What a region dungeon's set piece says (PIX-255: the wreck).
+	# What a region dungeon's set piece says (the wreck).
 	&"note": {
 		"on": func(cell: Vector2i) -> bool: return world.map.notes.has(cell),
 		"use": func(cell: Vector2i) -> void: world.messages.flash(String(world.map.notes[cell])),
@@ -82,22 +82,22 @@ var rows: Dictionary[StringName, Dictionary] = {
 		"later": true,
 		"wide": true,
 	},
-	# The bounties on the named monsters (PIX-156).
+	# The bounties on the named monsters.
 	&"bounty_board": {
 		"on": func(cell: Vector2i) -> bool: return world.map.id == "town" and cell == Town.bounty_board(),
 		"use": func(_cell: Vector2i) -> void: world.add_child(preload("res://scripts/bounty_screen.gd").new()),
 		"later": true,
 		"wide": true,
 	},
-	# The ledgers lying open on their tables (PIX-338).
+	# The ledgers lying open on their tables.
 	&"ledger": {
 		"on": func(cell: Vector2i) -> bool: return _ledger_at(cell) != "",
 		"use": _open_ledger,
 		"cap": _over_ledger,
 		"later": true,
 	},
-	# Once Maren's first letter is delivered, the square's post box (PIX-320)
-	# and a waystation's (PIX-322) hold the day's post.
+	# Once Maren's first letter is delivered, the square's post box
+	# and a waystation's hold the day's post.
 	&"post_box": {
 		"on": func(cell: Vector2i) -> bool: return _post_box_at(cell) and GameState.posting.is_open(),
 		"use": _take_post,
@@ -114,12 +114,12 @@ var rows: Dictionary[StringName, Dictionary] = {
 		"use": _read_signpost,
 		"cap": _as_drawn.bind("signpost"),
 	},
-	# A gate the story keeps shut says again what opens it (PIX-254).
+	# A gate the story keeps shut says again what opens it.
 	&"gate": {
 		"on": func(cell: Vector2i) -> bool: return not _gate_at(cell).is_empty(),
 		"use": func(cell: Vector2i) -> void: interaction.say_gate(_gate_at(cell)),
 	},
-	# A wild patch faced is picked as one walked onto is (PIX-592: a newcomer
+	# A wild patch faced is picked as one walked onto is (a newcomer
 	# pressed E six times at the reed the arrow led to).
 	&"patch": {
 		"on": _patch_ready,
@@ -143,8 +143,7 @@ func use(kind: StringName, cell: Vector2i) -> void:
 		rows[kind]["use"].call(cell)
 
 
-## The pixels E's cap stands over for the `kind` of thing on `cell` (PIX-338:
-## it sat on Hale's order book), an empty rect for no cap.
+## The pixels E's cap stands over for the `kind` of thing on `cell`, an empty rect for no cap.
 func cap_over(kind: StringName, cell: Vector2i) -> Rect2:
 	if rows[kind].has("later") and GameState.progression.prologue != Prologue.DONE:
 		return Rect2()
@@ -165,7 +164,7 @@ func meant(cell: Vector2i) -> Vector2i:
 
 
 ## On the Night of Ash the rebuilding isn't begun, or spoken of: the dawn
-## decides it (PIX-510). True that night, the night's line said.
+## decides it. True that night, the night's line said.
 func _not_tonight() -> bool:
 	if GameState.progression.prologue == Prologue.DONE:
 		return false
@@ -234,7 +233,7 @@ func _shut_at(cell: Vector2i) -> Dictionary:
 
 
 ## A shut chest opened, its find and what it says shown; public for the
-## features that stand a chest of their own (camp_stashes, PIX-453).
+## features that stand a chest of their own (camp_stashes).
 func open_chest(chest: Dictionary) -> void:
 	var result := GameState.spoils.open_chest(chest)
 	_say_of(chest, result)
@@ -246,12 +245,12 @@ func open_chest(chest: Dictionary) -> void:
 		return
 	MapView.show_chest(sprite, true)
 	Sound.play("chest_open")
-	# What it held rises out of it (PIX-245).
+	# What it held rises out of it.
 	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING, true, true)
 
 
 ## What a find says as it's opened, or why it stays shut: only while the
-## pack is still too heavy for it (PIX-656, Messages.flash's `holds`).
+## pack is still too heavy for it (Messages.flash's `holds`).
 func _say_of(chest: Dictionary, result: Dictionary) -> void:
 	if result["opened"]:
 		world.messages.flash(result["message"])
@@ -260,7 +259,7 @@ func _say_of(chest: Dictionary, result: Dictionary) -> void:
 
 
 ## Treasure underfoot (a glint on the road, herbs): picked up, and what it
-## was rises over the hero (PIX-245).
+## was rises over the hero.
 func collect_ground_treasure(cell: Vector2i) -> void:
 	var chest := _shut_at(cell)
 	if chest.is_empty() or chest["look"] == "chest":
@@ -282,8 +281,8 @@ func _patch_ready(cell: Vector2i) -> bool:
 	return not patch.is_empty() and Gathering.is_ready(GameState.world, patch["id"])
 
 
-## A patch underfoot is picked (PIX-143); what it gave rises over the hero
-## standing in it (PIX-245), or `over` the patch E picked from beside it.
+## A patch underfoot is picked; what it gave rises over the hero
+## standing in it, or `over` the patch E picked from beside it.
 func gather_at(cell: Vector2i, over := WorldFx.OVER_HERO) -> void:
 	var patch: Dictionary = world.view.patches.get(cell, {})
 	if patch.is_empty():
@@ -299,10 +298,10 @@ func gather_at(cell: Vector2i, over := WorldFx.OVER_HERO) -> void:
 
 # ---- What is read ---------------------------------------------------------------
 
-## A letter's answer read where it was written (PIX-255, chapter 4: Captain
+## A letter's answer read where it was written (chapter 4: Captain
 ## Hale's order book, the last page he wrote). Shut until its letter is
 ## delivered; the first time, its page in a conversation, kept in the story
-## ledger as it closes, read to its end (a main quest step: PIX-671, Esc on
+## ledger as it closes, read to its end (a main quest step: Esc on
 ## its first line kept it read); a short word after.
 func read(reading: Dictionary) -> void:
 	var lines := Letters.reading_lines(reading, GameState.progression, Routes.lamps(GameState.settlement).size())
@@ -332,7 +331,7 @@ func _house_door(_cell: Vector2i) -> void:
 	elif GameState.household.owns_house():
 		world.enter_house()
 	elif GameState.pack.gold >= Town.deed_cost() and not _asked_twice("deed"):
-		# A big buy asks first (PIX-179).
+		# A big buy asks first.
 		world.messages.flash(Controls.say(Text.t("The deed costs %d gold. Press {key:interact} again to sign it.") % Town.deed_cost()))
 	else:
 		world.messages.flash(GameState.household.buy_house())
@@ -340,12 +339,12 @@ func _house_door(_cell: Vector2i) -> void:
 
 ## The house's fixtures.
 func _house_interact(cell: Vector2i) -> void:
-	# Your own bed: a night's sleep, till morning (PIX-246).
+	# Your own bed: a night's sleep, till morning.
 	if _tile_in_hand(cell) == "bed":
 		world.sleep_through(func() -> void:
 			world.messages.flash(GameState.household.house_interact(cell, "bed")["text"]))
 		return
-	# The workbench is a big buy: it asks first (PIX-179).
+	# The workbench is a big buy: it asks first.
 	var cost := Town.workbench_cost()
 	if _tile_in_hand(cell) == "shelf" and not GameState.settlement.house.get("workbench", false) \
 			and GameState.pack.gold >= cost and not _asked_twice("workbench"):
@@ -360,7 +359,7 @@ func _house_interact(cell: Vector2i) -> void:
 		world.add_child(screen)
 
 
-## A big buy asked twice (PIX-179): true when this is the second E on the
+## A big buy asked twice: true when this is the second E on the
 ## same thing within a few seconds, else it remembers this one.
 var _asked := {}
 
@@ -387,8 +386,8 @@ func _tile_in_hand(cell: Vector2i) -> String:
 	return world.view.room.get("over", {}).get(cell, world.map.tile_at(cell))
 
 
-## A night's price, asked before it is taken (PIX-687: one E took the
-## gold, where the deed asks), at an inn bed or Sela's tent (PIX-690), named
+## A night's price, asked before it is taken (one E took the
+## gold, where the deed asks), at an inn bed or Sela's tent, named
 ## `where`: a question with no face, as the stairs down ask, its answers
 ## sleeping or not tonight, Esc leaving the gold where it is. Short of the
 ## price, it is said and nothing asked. A `keeper` there says their word of
@@ -408,9 +407,9 @@ func ask_night(where: String, keeper := {}) -> void:
 	world.add_child(box)
 
 
-## A night at the inn (PIX-246): in one of its beds, or in Sela's tent before
+## A night at the inn: in one of its beds, or in Sela's tent before
 ## it's rebuilt. With the coin, the screen goes dark, the night passes and
-## Morvax may speak in a dream (PIX-154); without it, Sela says the price.
+## Morvax may speak in a dream; without it, Sela says the price.
 func _sleep_at_inn() -> void:
 	if GameState.pack.gold < GameState.upkeep.night_cost():
 		world.messages.flash(GameState.upkeep.rest_at_inn())
@@ -420,7 +419,7 @@ func _sleep_at_inn() -> void:
 		world.stage.dream())
 
 
-## A station faced (PIX-234: E at them was silent, and nothing in the room
+## A station faced (E at them was silent, and nothing in the room
 ## said crafting is at the counter): a forge, an anvil or a cauldron opens
 ## its keeper's counter on the Craft tab, that trade's recipes; the inn's
 ## hearth, which cooks nothing a hero can, says where the stew is brewed.
@@ -441,13 +440,13 @@ func _station_at(cell: Vector2i) -> String:
 	return Economy.station_job(world.map.id, tile)
 
 
-## The stairs down from a room to the cellar under it (PIX-256: a house
+## The stairs down from a room to the cellar under it (a house
 ## opened straight onto a dungeon): where they go, asked as a question with
 ## no face; going down takes them, staying (or Esc) leaves the hero at the
 ## top.
 func ask_down(cell: Vector2i) -> void:
 	var map: MapData = world.map
-	# The lower stair to the deep as the day lays it now (PIX-643): the day
+	# The lower stair to the deep as the day lays it now: the day
 	# may have turned since the map was drawn.
 	world.open_lower(map)
 	var question := Ways.going_down(map, cell)
@@ -463,15 +462,15 @@ func ask_down(cell: Vector2i) -> void:
 
 # ---- The square and the roads ---------------------------------------------------
 
-## The village's ledger (PIX-145); what it built, the town shows off as it
-## closes (PIX-147).
+## The village's ledger; what it built, the town shows off as it
+## closes.
 func _open_projects(_cell: Vector2i) -> void:
 	var ledger := preload("res://scripts/town_hall_screen.gd").new()
 	ledger.tree_exited.connect(world.stage.after_board)
 	world.add_child(ledger)
 
 
-## The ledgers lying open on a desk (PIX-338), by what E opens there: the
+## The ledgers lying open on a desk, by what E opens there: the
 ## village's on its table in the hall ("hall"), and Mirelle's on her
 ## counting table by it once she's settled ("bank"); their cells.
 func _ledgers() -> Dictionary:
@@ -505,7 +504,7 @@ func _post_box_at(cell: Vector2i) -> bool:
 	return (world.map.id == Post.box_map() and cell == Post.box_cell()) or Routes.station_with("box", world.map.id, cell, GameState.settlement) != ""
 
 
-## The day's post out of the box on the square (PIX-320), its line said,
+## The day's post out of the box on the square, its line said,
 ## the box drawn empty.
 func _take_post(_cell: Vector2i) -> void:
 	var said := GameState.posting.take_bag()

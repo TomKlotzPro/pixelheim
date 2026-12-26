@@ -16,9 +16,9 @@ var world: World:
 ## face them. Keepers trade instead of chatting: a shop's keeper opens its
 ## counter (unless they have a quest to offer or take back: then they talk, and
 ## the next word opens the counter), a settled Mirelle her bank (her arc's asks
-## first, PIX-157). The mayor talks, then, heard out, opens the projects ledger
-## (see _own_talk). A piece of the Post's for them is handed over in a word too
-## (PIX-320), and a keepsake from the Ash (PIX-448: Hilda's hammer, at her
+## first). The mayor talks, then, heard out, opens the projects ledger
+## (see _own_talk). A piece of the Post's for them is handed over in a word too,
+## and a keepsake from the Ash (Hilda's hammer, at her
 ## counter).
 func meet(beside: Dictionary) -> void:
 	if beside.is_empty():
@@ -30,19 +30,19 @@ func meet(beside: Dictionary) -> void:
 			or not GameState.posting.carried_for(id).is_empty() \
 			or not GameState.questing.letter_for(id).is_empty()
 	var at_stall: bool = world.map.id == "town" and npc.has("stall") and npc["mapId"] == "town"
-	# A trader out in the Reach (PIX-176) sells from their own pack.
+	# A trader out in the Reach sells from their own pack.
 	var trader: String = npc.get("shop", "")
 	if trader != "" and not quest_word:
-		# They never reach talk(), so a beat met is said over the counter (PIX-443),
-		# or else a choice made stays with them there (PIX-584: Brann's goblin,
+		# They never reach talk(), so a beat met is said over the counter,
+		# or else a choice made stays with them there (Brann's goblin,
 		# till his camp's awning, the later news, takes the counter).
 		var said: String = Npcs.lines_when(npc.get("linesWhen", []), [""], Folk.beats())[0]
 		_open_stall(trader, said if said != "" else Quests.after_choice(id, GameState.progression.quests, Gathering.day_of(GameState.world.steps)))
 	elif at_stall and not quest_word:
-		# A keeper on the burnt square (PIX-146): Sela's tent takes a
+		# A keeper on the burnt square: Sela's tent takes a
 		# guest for the night, the others trade from their stalls.
 		if id == "innkeeper":
-			# Her price asked as an inn bed asks it (PIX-690: the same
+			# Her price asked as an inn bed asks it (the same
 			# night was bought with a second E here, a Sleep there).
 			interaction.things.ask_night(Text.t("Sela's tent"), npc)
 		else:
@@ -98,8 +98,8 @@ func talk(npc: Dictionary) -> void:
 	npc = _since_the_letters(npc)
 	if _relic_talk(npc, box):
 		return
-	# The shrine's keeper (PIX-331): what to forget, asked as a question,
-	# after her word on the hero's latest deed (PIX-618: a fall, put down).
+	# The shrine's keeper: what to forget, asked as a question,
+	# after her word on the hero's latest deed (a fall, put down).
 	if npc["id"] == Skills.FORGETTER:
 		var heard := counter_word(npc)
 		if heard != "":
@@ -131,7 +131,7 @@ func _open(box: DialogueBox, npc: Dictionary) -> void:
 
 
 ## On the night of the fire the survivors say only the night's lines, their
-## scene on their own step (PIX-426), and on the Night of Bells everyone
+## scene on their own step, and on the Night of Bells everyone
 ## theirs (PIX-253 step 9). False by day.
 func _night_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	var step := GameState.progression.prologue
@@ -142,8 +142,8 @@ func _night_talk(npc: Dictionary, box: DialogueBox) -> bool:
 		npc = _saying(npc, Prologue.lines_of(npc, step))
 		npc["grave"] = npc["lines"]
 		# The beam comes off the one pinned as the line that shifts it,
-		# their first, is read (PIX-515). Left before, it stays on them
-		# and the night waits (PIX-671); left after, they are up, and the
+		# their first, is read. Left before, it stays on them
+		# and the night waits; left after, they are up, and the
 		# next word starts past that line.
 		if Prologue.pinned(npc, step) and Prologue.step_of(npc["id"]) == step:
 			if world.folk.risen(String(npc["id"])):
@@ -156,13 +156,13 @@ func _night_talk(npc: Dictionary, box: DialogueBox) -> bool:
 
 ## What the story has them say, and only that: false when it has nothing.
 func _story_talk(npc: Dictionary, box: DialogueBox) -> bool:
-	# The first word with Maren after the night is her tin (PIX-253): dug
+	# The first word with Maren after the night is her tin: dug
 	# out of her hearth together while her house is ash, a short word for a
 	# hero who comes to her later, and her ask for the relics with them.
 	# Closing it gives the letters (Questing).
 	if npc["id"] == "elder" and Letters.tin_waits(GameState.progression):
 		npc = _saying(npc, Letters.tin_lines(Town.done_projects(GameState.settlement)))
-		# Her own ask comes with the letters: she says it (PIX-689).
+		# Her own ask comes with the letters: she says it.
 		if GameState.questing.tin_gives_relics():
 			npc["lines"] = npc["lines"] + [Quests.by_id(Relics.quest_id())["accepted"]]
 		_open(box, npc)
@@ -176,10 +176,9 @@ func _story_talk(npc: Dictionary, box: DialogueBox) -> bool:
 		npc["grave"] = npc["lines"].slice(0, -1)
 		_open(box, npc)
 		return true
-	# A letter carried to them (PIX-253): their answer, and as it closes,
+	# A letter carried to them: their answer, and as it closes,
 	# heard out, the letter is theirs - and, for Morvax's, the mountain
-	# shakes (step 8). Left before, the next word is the answer again
-	# (PIX-671).
+	# shakes (step 8). Left before, the next word is the answer again.
 	var letter := GameState.questing.letter_for(npc["id"])
 	if not letter.is_empty():
 		npc = _saying(npc, Letters.answer(letter))
@@ -188,11 +187,11 @@ func _story_talk(npc: Dictionary, box: DialogueBox) -> bool:
 			once_heard(world.stage.mountain_shakes.bind(npc, then))
 		_open(box, npc)
 		return true
-	# A piece of the Post's carried to them (PIX-320): what they say to it,
+	# A piece of the Post's carried to them: what they say to it,
 	# and as the word ends it's theirs (Posting.deliver).
 	var piece := GameState.posting.carried_for(npc["id"])
 	if not piece.is_empty():
-		# Handed over at a hub it makes grow, the place shows it (PIX-324).
+		# Handed over at a hub it makes grow, the place shows it.
 		GameState.dialogue_closed.connect(func(_who: String) -> void: world.stage.after_post.call_deferred(), CONNECT_ONE_SHOT)
 		_open(box, _saying(npc, piece["said"]))
 		return true
@@ -225,9 +224,9 @@ func _since_the_letters(npc: Dictionary) -> Dictionary:
 	return npc
 
 
-## Maren tells each relic's story once its boss is down, once each
-## (PIX-153, PIX-170), and again when the hero left before its end
-## (PIX-504: Esc or a step on its first line marked it told for good).
+## Maren tells each relic's story once its boss is down, once each,
+## and again when the hero left before its end
+## (Esc or a step on its first line marked it told for good).
 func _relic_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	if npc["id"] != "elder":
 		return false
@@ -236,7 +235,7 @@ func _relic_talk(npc: Dictionary, box: DialogueBox) -> bool:
 		return false
 	npc = _saying(npc, told["lines"])
 	# What she takes back as this talk closes (the four relics, after
-	# Liane's story) she thanks the hero for at its end (PIX-571: the
+	# Liane's story) she thanks the hero for at its end (the
 	# plate had dropped her thanks and this talk never said them).
 	var due := GameState.questing.quest_to_hand_in("elder")
 	if not due.is_empty():
@@ -247,18 +246,18 @@ func _relic_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	return true
 
 
-## A quest that ends in a choice asks it now (PIX-192): its question, an
+## A quest that ends in a choice asks it now: its question, an
 ## answer for each key; leaving without one keeps it waiting. False when
 ## there is none to make.
 func _ask_choice(npc: Dictionary, box: DialogueBox) -> bool:
 	var asking := Quests.pending_choice(npc["id"], GameState.progression.quests, GameState.pack.items)
 	if asking.is_empty():
 		return false
-	# Each answer's row says what it pays (PIX-623: the playtests chose blind).
+	# Each answer's row says what it pays (the playtests chose blind).
 	box.choices = asking["choice"]["options"].map(func(option: Dictionary) -> String: return Text.t("%s (%s)") % [option["label"], Choices.pay(option["reward"])])
 	box.replies = asking["choice"]["options"].map(func(option: Dictionary) -> String: return option["line"])
 	box.on_choice = func(index: int) -> void:
-		# The plate comes as their reply closes (PIX-600), not over it.
+		# The plate comes as their reply closes, not over it.
 		var plate := GameState.questing.choose(asking["id"], asking["choice"]["options"][index]["id"])
 		GameState.dialogue_closed.connect(func(_who: String) -> void: world.messages.flash(plate), CONNECT_ONE_SHOT)
 	_open(box, _saying(npc, asking["choice"]["prompt"]))
@@ -269,19 +268,19 @@ func _ask_choice(npc: Dictionary, box: DialogueBox) -> bool:
 ## them out leads to: a screen of theirs, a quest taken or handed in.
 func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 	npc = _todays(npc)
-	# Folk talk about what the hero carries, did, or the sky first, each once
-	# (PIX-149, PIX-618): then their own lines again. Before any news, as it is
+	# Folk talk about what the hero carries, did, or the sky first, each once:
+	# then their own lines again. Before any news, as it is
 	# told once and counts as heard when the talk opens.
 	var word := _word_of(npc)
 	if not word.is_empty():
 		npc = _saying(npc, [word["line"]] + npc["lines"])
-	# The festival's barker has his say, then the ring toss (PIX-159).
+	# The festival's barker has his say, then the ring toss.
 	if npc["id"] == "festival_barker":
 		once_heard(func() -> void: world.add_child(preload("res://scripts/ring_toss_screen.gd").new()))
-	# The mayor has his say, then opens the projects ledger (PIX-145).
+	# The mayor has his say, then opens the projects ledger.
 	if npc["id"] == "mayor":
 		once_heard(func() -> void: world.add_child(preload("res://scripts/town_hall_screen.gd").new()))
-	# The giver asks it themselves before it's taken (PIX-202).
+	# The giver asks it themselves before it's taken.
 	var offer := GameState.questing.quest_on_offer(npc["id"])
 	if offer.has("ask"):
 		# One of the first errands, written as a whole word of two pages:
@@ -291,7 +290,7 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 		word = {}
 	elif not offer.is_empty() and String(offer.get("accepted", "")) != "":
 		npc = _saying(npc, npc["lines"] + [offer["accepted"]])
-	# One handed their quest says their thanks, and only that (PIX-571: Sela
+	# One handed their quest says their thanks, and only that (Sela
 	# took the slimes' proof on « Ten gold for a bed... », Bram his cheese on
 	# the wolf's tale, the thanks left to the plate).
 	var handed := GameState.questing.quest_to_hand_in(npc["id"])
@@ -308,33 +307,33 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 ## `npc` with what the hero's story and the day put round their own lines.
 func _todays(npc: Dictionary) -> Dictionary:
 	var day := Gathering.day_of(GameState.world.steps)
-	# Word gets round while you stand there (PIX-443): a beat met since they
+	# Word gets round while you stand there: a beat met since they
 	# came out on this map, Pell's letter just read with Garrick standing by.
-	# (Not while an answer has them on the square for the day, PIX-623: there
+	# (Not while an answer has them on the square for the day: there
 	# they say the bench's lines.)
 	if npc.has("linesWhen") and not npc.get("seated", false):
 		npc = _saying(npc, Npcs.lines_when(npc["linesWhen"], npc["lines"], Folk.beats()))
 	# Out for the evening, what they say there, once they are (Evenings).
 	npc = Evenings.at(npc, GameState.progression, GameState.settlement, GameState.world)
-	# A choice made stays with the one who asked it (PIX-192).
+	# A choice made stays with the one who asked it.
 	var remembered := Quests.after_choice(npc["id"], GameState.progression.quests, day)
 	if remembered != "":
 		npc = _saying(npc, [remembered] + npc["lines"])
-	# And about the letters going out (PIX-253: Bram's crew and the road).
+	# And about the letters going out (Bram's crew and the road).
 	var news := Letters.news_for(npc["id"], GameState.progression)
 	if news != "":
 		npc = _saying(npc, [news] + npc["lines"])
-	# Sela on paying for a bed, until the first night's (PIX-672: said on
+	# Sela on paying for a bed, until the first night's (said on
 	# waking, it made the night's plate three lines over the room).
 	var room := Letters.room_line(GameState.progression) if npc["id"] == "innkeeper" else ""
 	if room != "":
 		npc = _saying(npc, npc["lines"] + [room])
-	# The elder and the mayor always know what comes next (PIX-144).
+	# The elder and the mayor always know what comes next.
 	if npc["id"] in ["elder", "mayor"]:
 		var next := MainQuest.hint(GameState.progression, GameState.settlement, npc["id"])
 		if next != "":
 			npc = _saying(npc, npc["lines"] + [next])
-	# The mayor says when market day is coming, and when it has (PIX-619).
+	# The mayor says when market day is coming, and when it has.
 	var market := MarketDay.mayor_word(GameState.progression, GameState.settlement, day) if npc["id"] == "mayor" else ""
 	if market != "":
 		npc = _saying(npc, [market] + npc["lines"])
@@ -343,7 +342,7 @@ func _todays(npc: Dictionary) -> Dictionary:
 
 ## What `npc` says before their own lines, the first of: whose the piece in
 ## the hero's pack was, what they say once (Npcs.once_line), a word on the
-## hero's latest deed (PIX-149), the rain
+## hero's latest deed, the rain
 ## or the night. {"line", "heard"}: `heard` marks it said, called only once
 ## it is; {} for none, nor on the two nights whose lines are the story's.
 func _word_of(npc: Dictionary) -> Dictionary:
@@ -380,8 +379,8 @@ func counter_word(npc: Dictionary) -> String:
 ## What a talk leads to (the ring toss, the ledger, Morvax's choice, Maren's
 ## story told, a page read, the mountain's quake), once the talk in hand is
 ## heard to its end. Left before (Esc, a step away), it opens nothing, as it
-## takes no quest (PIX-486, PIX-665: Esc on Barker Jory's first line opened
-## the ring toss; PIX-671).
+## takes no quest (Esc on Barker Jory's first line opened
+## the ring toss).
 func once_heard(then: Callable) -> void:
 	GameState.dialogue_closed.connect(func(_who: String) -> void:
 		if GameState.questing.heard_out:
@@ -409,7 +408,7 @@ func _ask_along(npc: Dictionary, box: DialogueBox, first: bool) -> bool:
 	return true
 
 
-## The shrine's keeper's question (PIX-331): her skills or her training, each
+## The shrine's keeper's question: her skills or her training, each
 ## answer saying what comes back and what it costs (free the first time),
 ## or not today.
 func _ask_forgetting(npc: Dictionary, box: DialogueBox) -> void:
@@ -436,7 +435,7 @@ func _ask_forgetting(npc: Dictionary, box: DialogueBox) -> void:
 	world.add_child(box)
 
 
-## The keeper's answer done (PIX-331), or why it can't be: nothing to forget,
+## The keeper's answer done, or why it can't be: nothing to forget,
 ## or not the gold.
 func _forget(skills: bool) -> String:
 	var hero := GameState.hero
