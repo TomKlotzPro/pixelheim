@@ -113,149 +113,138 @@ def shrink(m, by=1):
     return m
 
 
-# ---------------------------------------------------------------- the slime
+# ---------------------------------------------------------------- the slimes: a clear, heavy jelly, and what it swallowed
 
-LETTER = {  # what it ate: a letter, stamped, never delivered; flat, then tipped one way and the other
-    0: ('wwwwwwrrw', 'wvvvwwrrw', 'wwwwwwwww', 'wvvvvwwwu', 'uuuuuuuuu'),
-    1: ('......wrr', '...wwwwrr', 'wwwvvwwww', 'wvvwwvwww', 'wwvvwwwuu', 'wwwuuuu..', 'uu.......'),
-    -1: ('www......', 'wvvwww...', 'wwwvwwwrr', 'wvvwwwwrr', 'uuwvvwwww', '..uuuwwww', '.......uu'),
-}
-BACK = {  # and its other side, sealed
-    0: ('wwwwwwwww', 'wvwwwwwvw', 'wwvrrrvww', 'wwwvrvwwu', 'uuuuuuuuu'),
-    1: ('......www', '...wwwwvw', 'wwwwwwvww', 'wvvrrvwww', 'wwwvrwwuu', 'wwwuuuu..', 'uu.......'),
-    -1: ('www......', 'wvwwww...', 'wwvwwwwww', 'wwwvrrvvw', 'uuwwrvwww', '..uuuwwww', '.......uu'),
-}
-GOO = {'w': C('plaster', 5), 'v': C('plaster', 2), 'u': C('plaster', 3), 'r': C('red', 2), 'k': INK, 'W': C('plaster', 5),
-       'd': C('jelly', 0), 'l': C('jelly', 4), 'm': C('red', 1), 'M': C('red', 3)}
-EYES = {  # the near one, the far one
-    'sly': (('dddd', 'WWkk', 'WWkk', '.WW.'), ('ddd', 'Wkk', 'Wkk', '.W.')),
-    'open': (('.WW.', 'WWkk', 'WWkk', '.WW.'), ('.W.', 'Wkk', 'Wkk', '.W.')),
-    'wide': (('.WWW.', 'WWWWW', 'WWkWW', 'WWWWW', '.WWW.'), ('.WW.', 'WWWW', 'WkWW', 'WWWW', '.WW.')),
-    'cross': (('kk...', 'WWkk.', 'WWkkk', '.WWW.'), ('..kk', 'kkkW', 'WkkW', '.WW.')),
-    'shut': (('kkll', 'llkk', 'kkll'), ('llk', 'kkl', 'llk')),
-    'ouch': (('kll.', 'lkkl', '.llk', 'lkkl', 'kll.'), ('.llk', 'lkkl', 'kll.', 'lkkl', '.llk')),
-    'glad': (('.kk.', 'kllk'), ('.k.', 'klk')),
-}
-SPECKS = {'open': ('WW.WW', 'Wk.Wk'), 'cross': ('kW.Wk', 'Wk.kW'), 'shut': ('.....', 'kk.kk'), 'wide': ('WW.WW', 'kW.kW')}  # the eyes of a small one
-MOUTH = {
-    'smile': ('k..k', '.kk.'),
-    'smirk': ('...k', 'kkk.'),
-    'oh': ('.kk.', 'kmmk', 'kmmk', '.kk.'),
-    'maw': ('.kkkkkkkk.', 'kWkWkkWkWk', 'kkkkkkkkkk', 'kkmmmmmmkk', 'kmMMMMMMmk', '.kmMMMMmk.', '..kkkkkk..'),
-    'roar': ('..kkkkkkk..', '.kWkkkkkWk.', 'kkkkkkkkkkk', 'kkkkkkkkkkk', 'kkmmmmmmmkk', 'kmMMMMMMMmk', '.kmMMMMMmk.', '..kkkkkkk..'),
-    'wave': ('......', '.kk.kk', 'k..k..'),
-}
+def slump(s, cx, w, h, y0, lean=0., under=0., back=1.7, front=3.4, trail=.1):
+    """Something heavy: it slopes behind, a foot trailing, and hangs over before, where it means to go. `under`: how round beneath (1: in the air)."""
+    t = (y0 - s.y + .5) / h
+    k = np.clip(t, 0, 1)
+    back, front, trail = back + under * .9, front - under * .6, trail * (1 - under)
+    low = .24 + .26 * under
+    foot = lambda tuck: np.where(k < low, np.sqrt(np.clip(1 - ((low - k) / low) ** 2 * tuck, 0, 1)), 1)
+    swell = w * .07 * np.sin(np.pi * k)  # its weight goes to the side it leans to
+    left = w * (.5 - trail) * np.sqrt(np.clip(1 - k ** back, 0, 1)) * foot(.05 + .95 * under) + w * trail * np.clip(1 - k / .4, 0, 1) ** 1.8 + swell * (lean < -3)
+    right = w * .5 * np.sqrt(np.clip(1 - k ** front, 0, 1)) * foot(.35 + .65 * under) + swell * (lean > 3) * (1 - under)
+    x = s.x - cx - lean * k ** 1.4
+    m = smooth((x >= -left) & (x <= right) & (t > 0) & (t <= 1), 2 if w > 14 else 1, under < .3) & (s.y <= y0)
+    if under < .3:  # it lies on the ground unevenly
+        m &= (s.y < y0) | move(m, 1, 0) & move(m, -1, 0) & (np.sin(s.x * .41 + 1.3) + np.sin(s.x * .87) > -.95)
+    return m
 
 
-def jelly(s, m, ramp, heart, r=(4.2, 7.5)):
-    """Light goes in at the upper left, gathers in the heart of the thing and comes out below."""
-    c, skin, deep = s.c, m & ~shrink(m), shrink(m, 2)
+def gel(s, m, ramp, thick=2):
+    """Dark where one looks through the most of it; the light that got in gathers low on the far side; a skin that shines where the sun is."""
+    c, r, skin, deep = s.c, lit(m), m & ~shrink(m), shrink(m, thick)
     c.fill(m, ramp, 2)
-    d = np.hypot(s.x - heart[0], (s.y - heart[1]) * 1.25)
-    c.fill(deep & (lit(m) > .12) & (d > r[1] + 1.5) & (s.y < heart[1]), ramp, 1)
-    c.fill(deep & (d < r[1]), ramp, 3)
-    c.fill(deep & (d < r[0]), ramp, 4)
-    c.fill(skin, ramp, 3)
-    low = skin | (m & ~move(m, 0, -2 if r[0] > 3 else -1))
-    c.fill(low & (lit(m) > .62), ramp, 4)
-    c.fill(skin & (lit(m) < .1), ramp, 4)
-    tone = np.where(m, c.c - C(ramp, 0), 0)  # at night the heart shines, and the rest only as much as it lets through
-    c.glow = np.where(m, C(ramp, 0) + np.where(deep & (d < r[0]), 4, np.where(d < r[1], np.minimum(tone, 3), np.maximum(tone - 1, 0))), c.glow)
+    low = move(deep, thick, -2 * thick)  # one looks through less of it at the foot
+    c.fill(deep & ~(~low & (r > .3)), ramp, 1)
+    pool = deep & ~move(deep, -2 * thick - 1, -2 * thick) & (r > .46)
+    heart = shrink(m, thick + 1) & ~move(deep, -thick - 1, -thick) & (r > .62)
+    c.fill(pool, ramp, 3)
+    c.fill(heart, ramp, 4)
+    c.fill(skin & (r < .3), ramp, 3)
+    c.fill(skin & (r > .72), ramp, 1)
+    c.c = np.where(m, tidy(c.c, m, 2), c.c)
+    # at night only what gathered in it shines, faint as marsh fire
+    c.glow = np.where(m, np.where(heart, C(ramp, 3), np.where(pool, C(ramp, 2), C(ramp, 1))), c.glow)
 
 
-SLIME = {  # w, h, lean, up, under, dx, eyes, mouth, letter (across, up, tilt)
-    'idle': [(20, 15, 0, 0, 0, 0, 'sly', 'smile', (-3, 6, 0)), (21, 14, .8, 0, 0, 0, 'sly', 'smile', (-3, 5, 0)),
-             (20, 15, 0, 0, 0, 0, 'sly', 'smile', (-3, 6, 0)), (19, 16, -.8, 0, 0, 0, 'sly', 'smile', (-3, 7, 0))],
-    'walk': [(24, 11, -1, 0, 0, -1, 'open', 'smirk', (-5, 6, 0)), (16, 19, 4, 1, .4, 0, 'open', 'smile', (-3, 8, 1)),
-             (18, 16, 2, 7, 1, 1, 'open', 'oh', (-4, 6, 1)), (17, 17, -1, 5, 1, 1, 'open', 'oh', (-4, 7, -1)),
-             (27, 9, 0, 0, 0, 0, 'glad', 'smile', (-8, 6, 0)), (18, 17, 0, 0, 0, 0, 'open', 'smile', (-2, 7, 0))],
-    'windup': [(23, 22, -7, 0, 0, 1, 'cross', 'maw', (3, 7, -1)), (22, 24, -8, 0, 0, 1, 'cross', 'roar', (3, 7, -1))],
-    'attack': [(25, 15, 9, 4, .8, 1, 'cross', 'roar', (-8, 7, 1)), (30, 9, 3, 0, 0, 3, 'shut', 'wave', (-10, 6, 0)), (23, 13, 2, 0, 0, 3, 'sly', 'smile', (-4, 6, 0))],
-    'hurt': [(25, 13, -6, 0, 0, -1, 'ouch', 'wave', (8, 6, -1))],
+def sunk(s, m, x, y, rows, wet, dry=None):
+    """What it swallowed: seen through the jelly, and as it is (`dry`) where it sticks out."""
+    for key, where in ((wet, shrink(m)), (dry, ~m)):
+        if key:
+            own = Cel(s.n, s.n)
+            own.map(round(x), round(y), rows, key)
+            put = own.a & where
+            s.c.c = np.where(put, own.c, s.c.c)
+            s.c.glow = np.where(put, -1, s.c.glow)
+            s.hand |= put
+
+
+LETTER = {  # a letter, stamped, never delivered; flat, then tipped one way and the other
+    0: ('wwwwwww', 'uwwwwwu', 'wuwwwuw', 'wwurruw', 'vvvvvvv'),
+    1: ('....www', '.wwwwwu', 'wuwwwuw', 'wwurruw', 'wwwuuvv', 'vvv....'),
+    -1: ('www....', 'uwwwww.', 'wuwwwuw', 'wurruww', 'vvuuwww', '....vvv'),
 }
+BACK = {  # and the side with the name on it
+    0: ('wwwwwrr', 'wuuuwrr', 'wwwwwww', 'wwuuuuw', 'vvvvvvv'),
+    1: ('....wrr', '.wwwwrr', 'wwuuuww', 'wwwuuuw', 'wwwwwvv', 'vvv....'),
+    -1: ('rrw....', 'rrwwww.', 'wwuuuww', 'wuuuwww', 'vvwwwww', '....vvv'),
+}
+BONE = {0: ('bb....bb', '.bbbbbb.', 'bB....Bb'), 1: ('.....bb.', '....bbbb', '..bbbB..', 'bbbB....', '.bb.....'), -1: ('.bb.....', 'bbbb....', '..bbbB..', '....bbbB', '.....bb.')}
+COIN = ('gG', 'qg')
+LEAF = ('.lL', 'lLl', 'lm.')
+WET = {'w': C('weed', 5), 'u': C('weed', 4), 'v': C('weed', 2), 'r': C('rust', 2), 'b': C('weed', 5), 'B': C('weed', 4), 'g': C('gilt', 2), 'G': C('gilt', 3), 'q': C('gilt', 1),
+       'l': C('rust', 3), 'L': C('rust', 4), 'm': C('rust', 2)}
+DRY = dict(WET, w=C('plaster', 5), u=C('plaster', 3), v=C('plaster', 2), r=C('wine', 2), b=C('ivory', 4), B=C('ivory', 3))
+SLIME = {  # w, h, lean, up, under, dx, letter (across, up, tilt), bone (across, up, tilt)
+    'idle': [(20, 15, 1.5, 0, 0, 0, (-5, 9, 0), (1, 5, 1)), (21, 14, 2, 0, 0, 0, (-5, 8, 0), (1, 5, 1)), (20, 15, 1.5, 0, 0, 0, (-5, 9, 0), (1, 5, 1)), (19, 16, 1, 0, 0, 0, (-5, 10, 0), (1, 6, 1))],
+    'walk': [(24, 11, -1, 0, 0, -1, (-7, 7, 0), (1, 4, 0)), (16, 19, 4, 1, .4, 0, (-5, 10, 1), (-1, 15, 1)), (18, 16, 2, 7, 1, 1, (-6, 9, 1), (0, 12, 1)),
+             (17, 17, -1, 5, 1, 1, (-5, 13, -1), (0, 7, -1)), (27, 9, 0, 0, 0, 0, (-9, 6, 0), (3, 4, 0)), (18, 17, .5, 0, 0, 0, (-5, 11, 0), (0, 6, 1))],
+    'windup': [(23, 22, -7, 0, 0, 1, (-7, 13, -1), (0, 7, -1)), (22, 24, -8, 0, 0, 1, (-7, 14, -1), (0, 8, -1))],
+    'attack': [(25, 15, 9, 4, .8, 1, (-6, 7, 1), (3, 10, 1)), (30, 9, 3, 0, 0, 3, (-9, 6, 0), (3, 4, 0)), (23, 13, 2, 0, 0, 3, (-6, 8, 0), (1, 5, 1))],
+    'hurt': [(25, 13, -6, 0, 0, -1, (-4, 8, 1), (3, 5, 0))],
+}
+SPLASH = ((-16, 4, 1.2), (16, 9, 1.5), (18, 4, 1.), (11, 13, 1.))
 
 
-def slime_like(row, act, i, ramp='jelly', k=1., letter=True):
-    s = Stage()
+def drops(s, cx, y0, ramp, where):
+    for x, y, r in where:
+        s.form(s.blob(cx + x, y0 - y, r, r), ramp, (4, 3, 2, 1))
+
+
+def slime_like(row, act, i, k=1.):
+    s, ramp = Stage(), 'gel'
     if act == 'death':
-        return slime_end(s, row, i, ramp, k, letter)
-    w, h, lean, up, under, dx, eyes, mouth, (lx, ly, tilt) = SLIME[act][i]
+        return slime_end(s, row, i, ramp, k)
+    w, h, lean, up, under, dx, (lx, ly, lt), (bx, by, bt) = SLIME[act][i]
     w, h, lean, up = w * k, h * k, lean * k, round(up * k)
     cx, y0 = s.mid + dx * k, s.floor - up
-    m = s.dome(cx, w, h, y0, lean, under)
-    tilted = lambda y: cx + lean * max(0., min(1., (y0 - y) / h)) ** 1.4
-    jelly(s, m, ramp, (tilted(y0 - h * .3) + 1, y0 - h * .3), (4.2, 7.5) if k > .7 else (1.3, 3.4))
+    m = slump(s, cx, w, h, y0, lean, under)
+    gel(s, m, ramp, 2 if k > .7 else 1)
+    at = lambda x, y, wide: (cx + lean * min(1, y / h) ** 1.4 + (-x - wide if row else x), y0 - y)  # from behind, all of it is the other way round
+    if k > .7:
+        if row:
+            sunk(s, m, *at(bx, by, 7), BONE[-bt], WET); sunk(s, m, *at(lx, ly, 7), BACK[-lt], WET)
+        else:
+            sunk(s, m, *at(lx, ly, 7), LETTER[lt], WET); sunk(s, m, *at(bx, by, 7), BONE[bt], WET)
+    else:
+        sunk(s, m, *(at(-3, h * .45, 3) if row else at(0, h * .5, 2)), LEAF if row else COIN, WET)
     top = int(np.where(m.any(1))[0][0])
-    if letter:
-        rows = (BACK if row else LETTER)[tilt]
-        x, y = round(tilted(y0 - ly + 2) + lx - 4), y0 - ly
-        keep = Cel(48, 48)
-        keep.map(x, y, rows, GOO)
-        inside = keep.a & shrink(m)
-        s.c.c = np.where(inside, keep.c, s.c.c)
-        s.c.glow = np.where(inside, -1, s.c.glow)
-        s.hand |= inside
-    if act != 'attack' or i != 1:  # the light on its skin
+    if act != 'attack' or i != 1:  # a hard light on its skin
         j = top + max(2, round(h * .16))
         left = int(np.where(m[j])[0][0]) + 2
-        for x, y in ((left, j + 1), (left, j + 2), (left + 1, j), (left + 1, j + 1)) if k > .7 else ((left, top + 1), (left + 1, top)):
-            s.c.dot(x, y, C(ramp, 5))
+        for x, y in ((left, j + 1), (left, j + 2), (left + 1, j), (left + 1, j + 1), (left + 2, j - 1)) if k > .7 else ((left, top + 1), (left + 1, top)):
+            if shrink(m)[y, x]:
+                s.c.dot(x, y, C(ramp, 5)); s.hand[y, x] = True
     rising = .2 + .14 * i if act == 'idle' else .5  # a bubble goes up through one who sits
-    for x, y in ((-7, .28), (7, rising), (6, .22))[:3 if act != 'idle' else 2] if k > .7 else ():
-        bx, by = round(tilted(y0 - h * y) + x * w / 20), round(y0 - h * y)
-        if shrink(m, 1)[by, min(47, bx)] and s.c.c[by, bx] // 8 == RAMP[ramp]:
-            s.c.dot(bx, by, C(ramp, 5)); s.c.dot(bx, by + 1, C(ramp, 4))
-    if row == 0:
-        slime_face(s, m, tilted, top, h, eyes, mouth, k)
+    if k > .7:
+        x, y = round(at(6, 1, 1)[0]), round(y0 - h * rising)
+        if shrink(m, 2)[y, x] and not s.hand[y, x]:
+            s.c.dot(x, y, C(ramp, 5)); s.hand[y, x] = True
     if act == 'attack' and i == 1:
-        for x, y, r in ((-16, 4, 1.2), (16, 9, 1.5), (18, 4, 1.), (11, 13, 1.)):
-            s.form(s.blob(cx + x, y0 - y, r, r), ramp, (5, 4, 3, 2))
+        drops(s, cx, y0, ramp, SPLASH)
     return s.done()
 
 
-def slime_face(s, m, tilted, top, h, eyes, mouth, k):
-    y = top + max(2, round(h * .2))
-    edge = int(np.where(m[y + 1])[0][-1])
-    if k > .7:
-        near, far = EYES[eyes]
-        x = min(round(tilted(y + 2) + 2.5), edge - 2 - len(far[0]))
-        s.map(x - len(near[0]), y, near, GOO)
-        s.map(x + 2, y, far, GOO)
-        lips = MOUTH[mouth]
-        s.map(x + 1 - len(lips[0]) // 2, y + len(near), lips, GOO)
-    else:
-        x, y = min(round(tilted(y + 1)) + 1, edge - 3), y - (h < 6)
-        s.map(x - 3, y, SPECKS['shut' if eyes in ('ouch', 'glad') else eyes if eyes in SPECKS else 'open'], GOO)
-        s.map(x - 1, y + 2 + (h > 6), {'oh': ('kk', 'kk'), 'maw': ('kkk', 'kMk'), 'roar': ('kkk', 'kMk', '.k.')}.get(mouth, ('kk',)), GOO)
-
-
-def slime_end(s, row, i, ramp, k, letter):
-    cx, y0 = s.mid, s.floor
-    paper = lambda x, y, tilt: s.map(cx + x, y0 - y, (BACK if row else LETTER)[tilt], GOO) if letter else None
-    if i == 0:
-        m = s.dome(cx, 27 * k, 11 * k, y0, -3 * k)
-    elif i == 1:
-        m = s.dome(cx, 23 * k, 21 * k, y0, 0, .4)
-    elif i == 2:
-        m = s.dome(cx, 27 * k, 6 * k, y0)
-    else:
-        m = s.dome(cx, (25 if i == 3 else 19) * k, (4 if i == 3 else 3) * k, y0)
-    jelly(s, m, ramp, (cx + 1, y0 - 4 * k), (4.2 * k, 8 * k))
-    top = int(np.where(m.any(1))[0][0])
+def slime_end(s, row, i, ramp, k):
+    cx, y0, letter = s.mid, s.floor, (BACK if row else LETTER)
     if i < 2:
-        paper(-8 if i else 3, 6, 0)
-        if row == 0:
-            slime_face(s, m, lambda y: cx - (2 if i == 0 else 0), top, 14, 'shut' if i == 0 else 'wide', 'wave' if i == 0 else 'oh', k)
+        m = slump(s, cx, 27 * k, 11 * k, y0, -3 * k) if i == 0 else slump(s, cx, 23 * k, 21 * k, y0, 0, .4, 2.6, 2.6)
+    else:
+        m = s.dome(cx, (27, 25, 19)[i - 2] * k, (6, 4, 3)[i - 2] * k, y0)
+    gel(s, m, ramp, 2 if k > .7 and i < 2 else 1)
     if i == 2:
-        for a, d, r in ((-2.7, 14, 1.8), (-2.2, 17, 1.4), (-1.6, 13, 2), (-1.1, 18, 1.5), (-.5, 14, 1.9), (-1.9, 22, 1), (-.8, 21, 1)):
-            s.form(s.blob(cx + np.cos(a) * d * k * 1.1, y0 - 3 + np.sin(a) * d * k, r, r), ramp, (5, 4, 3, 2))
-        paper(-4, 17, 1)
+        drops(s, cx, y0 - 3, ramp, [(np.cos(a) * d * k * 1.1, -np.sin(a) * d * k, r) for a, d, r in ((-2.7, 14, 1.8), (-2.2, 17, 1.4), (-1.6, 13, 2), (-1.1, 18, 1.5), (-.5, 14, 1.9), (-1.9, 22, 1), (-.8, 21, 1))])
     if i == 3:
-        for x, y, r in ((-17, 1, 1.3), (17, 2, 1.5), (-13, 7, 1), (14, 9, 1)):
-            s.form(s.blob(cx + x * k, y0 - y * k, r, r), ramp, (5, 4, 3, 2))
-        paper(-4, 8, -1)
-    if i == 4:
-        paper(-4, 5, 0)
+        drops(s, cx, y0, ramp, [(x * k, y * k, r) for x, y, r in ((-17, 1, 1.3), (17, 2, 1.5), (-13, 7, 1), (14, 9, 1))])
+    if k < .7:
+        sunk(s, m, cx - 1, y0 - (3, 5, 7, 3, 2)[i], LEAF if row else COIN, WET, DRY)
+        return s.done()
+    lx, ly, lt = ((-8, 7, 0), (-8, 12, 0), (-8, 17, 1), (-8, 7, -1), (-7, 5, 0))[i]
+    bx, by, bt = ((3, 4, 0), (1, 7, 1), (3, 12, -1), (3, 4, 1), (3, 3, 0))[i]
+    sunk(s, m, cx + lx, y0 - ly, letter[lt], WET, DRY)
+    sunk(s, m, cx + bx, y0 - by, BONE[bt], WET, DRY)
     return s.done()
 
 
@@ -264,7 +253,7 @@ def slime(row, act, i):
 
 
 def slime_small(row, act, i):
-    return slime_like(row, act, i, k=.52, letter=False)
+    return slime_like(row, act, i, .52)
 
 
 # ---------------------------------------------------------------- what goes on four legs
@@ -541,179 +530,170 @@ def frost_wolf(row, act, i):
 
 # ---------------------------------------------------------------- the crab
 
-SHELL = {str(t): C('tile', t) for t in range(7)}
-SHELL.update({'k': INK, 'W': C('plaster', 5), 'w': C('plaster', 4), 'v': C('plaster', 2), 'b': C('blue', 2), 'B': C('blue', 1), 'n': C('blue', 0), 'g': C('flame', 2), 'r': C('red', 2)})
-CLAW = {
-    'open': ('...55....44.', '..5554...443', '.55544...443', '.55444..4433', '555444444433', '554444444333', '.5444444333.', '..44443333..', '....3333....'),
-    'wide': ('.555......44', '5554......43', '5554.....443', '55444...4433', '554444444433', '554444444333', '.5444444333.', '..44443333..', '....3333....'),
-    'cap': ('....444444..', '..55444444..', '.55444444443', '554444444433', '554444444433', '554444444333', '.5444444333.', '..44443333..', '....3333....'),
-    'shut': ('....555443..', '..55554.443.', '.555444.4433', '555444..4433', '554444.44433', '554444444333', '.5444444333.', '..44443333..', '....3333....'),
+SHELL = {str(t): C('rust', t) for t in range(6)}
+SHELL.update({'k': INK, 'W': C('plaster', 5), 'p': C('stone', 4), 'P': C('stone', 3), 'q': C('stone', 1), 't': C('straw', 2), 'T': C('straw', 1), 'u': C('straw', 0)})
+CLAW = {  # the small one
+    'open': ('.33....2.', '343...22.', '343...221', '3433.0221', '333302211', '.33322211', '..222111.', '...111...'),
+    'shut': ('...33....', '..333.2..', '.3430.22.', '.3430.221', '33330.221', '.33322211', '..222111.', '...111...'),
 }
-CAP = ('..bbbb.', '.bbbbbB', 'bbbgbBB', 'BBggBBn', 'rrrrrrr', '.nnnn..')
+CLAW['wide'] = CLAW['open']
+CRUSHER = {  # the great one, chipped in some old quarrel
+    'shut': ('......33......', '....3332.2....', '...3.330.22...', '..344330.221..', '.3443330.2211.', '.3433330.2221.', '33433330022211', '33333333022111', '33333332221111', '.333322221111.', '..22222111110.', '....111110....'),
+    'wide': ('..33......2...', '.3.3.......22.', '3443.......222', '34433.....2221', '344330...02211', '3433330.022211', '33333330222111', '33333332221111', '.333322221111.', '..22222111110.', '....111110....'),
+}
+CRUSHER['open'] = CRUSHER['wide']
 CRAB = {  # body (across, up), near claw, far claw, eyes, how far into a scuttle
-    'idle': [(0, 7, (-13, 13, 'open'), (13, 13, 'shut'), 'lid', 0), (0, 6.4, (-13, 12, 'open'), (13, 13, 'shut'), 'lid', 0),
-             (0, 6.4, (-13, 12, 'shut'), (13, 12, 'shut'), 'lid', 0), (0, 7, (-13, 13, 'shut'), (13, 12, 'shut'), 'lid', 0)],
-    'walk': [(0, 7, (-13, 13, 'open'), (13, 12, 'shut'), 'lid', 1), (0, 8, (-13, 14, 'open'), (13, 13, 'shut'), 'lid', 2), (1, 7, (-13, 14, 'open'), (13, 14, 'shut'), 'lid', 3),
-             (0, 7, (-13, 13, 'open'), (13, 14, 'shut'), 'lid', 4), (0, 8, (-13, 13, 'open'), (13, 14, 'shut'), 'lid', 5), (-1, 7, (-13, 12, 'open'), (13, 13, 'shut'), 'lid', 6)],
-    'windup': [(-1, 9.4, (-14, 21, 'wide'), (13, 22, 'wide'), 'wide', 0), (-2, 10, (-14, 23, 'wide'), (14, 24, 'wide'), 'wide', 0)],
-    'attack': [(-5, 11, (10, 18, 'wide'), (21, 15, 'wide'), 'angry', 2), (-5, 9, (10, 4, 'shut'), (21, 4, 'shut'), 'angry', 2), (-2, 7, (-12, 9, 'open'), (15, 8, 'shut'), 'angry', 0)],
-    'hurt': [(-1, 6, (-14, 8, 'wide'), (11, 16, 'wide'), 'shut', 5)],
-    'death': [(-1, 7, (-14, 13, 'wide'), (13, 14, 'wide'), 'shut', 5), (0, 9, (-14, 9, 'open'), (13, 10, 'open'), 'shut', 2), (0, 6, (-14, 5, 'open'), (14, 5, 'open'), 'shut', 0),
-              (0, 5, (-14, 4, 'shut'), (14, 4, 'shut'), 'shut', 0), (0, 4.6, (-14, 4, 'shut'), (14, 4, 'shut'), 'shut', 0)],
+    'idle': [(0, 7, (-13, 12, 'open'), (12, 13, 'shut'), 'up', 0), (0, 6.4, (-13, 11, 'open'), (12, 13, 'shut'), 'up', 0),
+             (0, 6.4, (-13, 11, 'shut'), (12, 12, 'shut'), 'up', 0), (0, 7, (-13, 12, 'shut'), (12, 12, 'shut'), 'up', 0)],
+    'walk': [(0, 7, (-13, 12, 'open'), (12, 12, 'shut'), 'up', 1), (0, 8, (-13, 13, 'open'), (12, 13, 'shut'), 'up', 2), (1, 7, (-13, 13, 'open'), (12, 14, 'shut'), 'up', 3),
+             (0, 7, (-13, 12, 'open'), (12, 14, 'shut'), 'up', 4), (0, 8, (-13, 12, 'open'), (12, 14, 'shut'), 'up', 5), (-1, 7, (-13, 11, 'open'), (12, 13, 'shut'), 'up', 6)],
+    'windup': [(-1, 9.4, (-14, 19, 'wide'), (12, 22, 'wide'), 'high', 0), (-2, 10, (-14, 21, 'wide'), (13, 24, 'wide'), 'high', 0)],
+    'attack': [(-5, 11, (8, 17, 'wide'), (20, 15, 'wide'), 'up', 2), (-5, 9, (8, 5, 'shut'), (20, 5, 'shut'), 'up', 2), (-2, 7, (-12, 9, 'open'), (14, 8, 'shut'), 'up', 0)],
+    'hurt': [(-1, 6, (-14, 8, 'wide'), (11, 16, 'wide'), 'in', 5)],
+    'death': [(-1, 7, (-14, 13, 'wide'), (12, 14, 'wide'), 'in', 5), (0, 9, (-14, 9, 'open'), (12, 10, 'open'), 'in', 2), (0, 6, (-14, 5, 'open'), (13, 6, 'open'), None, 0),
+              (0, 5, (-14, 4, 'shut'), (13, 5, 'shut'), None, 0), (0, 4.6, (-14, 4, 'shut'), (13, 5, 'shut'), None, 0)],
 }
+BARNACLE = ('.pp.', 'pqqP', 'pPPP')
 
 
 def crab(row, act, i):
     s = Stage()
     dx, up, near, far, eyes, step = CRAB[act][i]
-    over = act == 'death' and i > 1  # on its back
+    over = eyes is None  # on its back
     cx, cy = s.mid + dx, s.floor - up
-    tone = (5, 4, 3, 2)
+    tone = (4, 3, 2, 1)
 
-    def claw(at, left):
+    def claw(at, great):
         x, y, state = at
         x, y = cx + x, s.floor - y
-        side = -1 if left and x < cx else 1  # in the blow the near arm comes over too
-        s.form(s.limb((cx + side * 7, cy + 1, 1.6), (cx + side * 9, cy, 1.6), (x, y + 3, 1.3)), 'tile', tone)
-        if not over:
-            s.map(x - 2, y + 2, ('wwwww', 'vvvvv'), SHELL)
-        rows = CLAW[state] if left else CLAW['cap'] if not over else [r[::-1].translate(str.maketrans('5', '4')) for r in CLAW[state]]
-        s.map(x - 5.5, y - 7, rows, SHELL, 9)
-        if not left and not over:
-            s.map(x - 4, y - 11, CAP, SHELL, 1)
-
-    def claws():  # the nearer last: in the blow both come over to one side
-        for at, left in ((far, False), (near, True)):
-            claw(at, left)
+        side = -1 if not great and x < cx else 1  # in the blow the small arm comes over too
+        s.form(s.limb((cx + side * 7, cy + 1, 1.5), (cx + side * 9.6, cy + .6, 1.7), (x, y + 3, 1.3)), 'rust', tone)
+        rows, half, top = (CRUSHER[state], 6.5, 8) if great else (CLAW[state], 4, 6)
+        s.map(x - half, y - top, rows, SHELL, 9)
+        if great and not over:  # the end of somebody's rope, still knotted there
+            sway = np.sin((step + i) * np.pi / 3)
+            s.map(x - 3, y + 2, ('tTtTtu', '.TuTuT'), SHELL)
+            s.form(s.limb((x - 1, y + 4, .7), (x - 1.6 - sway * .6, y + 7, .7), (x - .6 - sway * 1.4, min(s.floor - 1, y + 10), .4)), 'straw', (2, 1, 1, 0))
 
     def legs():
         for side in (-1, 1):
-            for k in range(3):
+            for k in (2, 1, 0):
                 t = np.sin((step + k * 2 + (side > 0) * 3) * np.pi / 3) if step else 0
-                bx, by = cx + side * (5 + k * 1.4), cy + 3 - k
-                reach = side * (7.6 + k * 3.1) + t * 1.6
+                bx, by = cx + side * (6 + k), cy + 2.4 - k
+                reach = side * (7.2 + k * 3.4) + t * 1.6
                 foot = s.floor + (row == 0) * -k * .7 - max(0, np.cos((step + k * 2 + (side > 0) * 3) * np.pi / 3)) * 2 * bool(step)
                 if over:
-                    s.form(s.limb((bx, cy - 2, 1), (bx + side * 3, cy - 6 - k, .9), (bx + side * 1, cy - 9 + i, .7)), 'tile', (4, 3, 3, 2))
+                    s.form(s.limb((bx, cy - 2, 1), (bx + side * 3, cy - 6 - k, .9), (bx + side * 1, cy - 9 + i, .5)), 'rust', (3, 2, 2, 1))
                 else:
-                    s.form(s.limb((bx, by, 1.1), (cx + reach * .86, by + (0 if up < 9 else 1), 1.1), (cx + reach, foot, .8)), 'tile', (4, 3, 3, 2), (.2, .5, .8))
+                    s.form(s.limb((bx, by, 1.1), (cx + reach * .84 + side * 1.6, by - 1.2 + k * .5, .9), (cx + reach, foot, .4)), 'rust', (3, 2, 2, 1), (.2, .5, .8))
 
     def stalks():
-        for x, w in ((-4, 1), (3, 0)):
-            y = round(cy) - (10 if eyes != 'shut' else 8)
-            x = round(cx) + x + (1 if row == 0 else 0)
-            s.form(s.limb((x + 1, y + 3, .8), (x + 1, cy - 4, .8)), 'tile', (3, 3, 3, 3))
-            if row:
-                s.map(x - 1, y, ('.55.', '5544', '4433', '.33.'), SHELL)
-            elif eyes == 'shut':
-                s.map(x - 1, y, ('.55.', '5544', 'kkkk', '.33.'), SHELL)
-            else:
-                s.map(x - 1, y, {'lid': ('5554', 'kkkk', 'WWkk', '.Ww.'), 'wide': ('.WW.', 'WWWW', 'WkkW', '.WW.'), 'angry': (('54..', 'kk54', 'WWkk', '.Wk.') if w else ('..55', '55kk', 'kkWW', 'kkW.'))}[eyes], SHELL)
+        for x in (-4, 3):
+            tall = {'up': 9, 'high': 10, 'in': 7}[eyes]
+            x, y = round(cx) + x + (row == 0), round(cy) - tall
+            s.c.line(x, y + 1, x, round(cy) - 4, C('rust', 3)); s.c.line(x + 1, y + 1, x + 1, round(cy) - 4, C('rust', 2))
+            s.map(x, y, ('33', '32') if row else ('Wk', 'kk') if eyes != 'in' else ('kk',), SHELL)
 
-    shell = s.blob(cx, cy, 9, 5.4) | s.blob(cx, cy - 1.4, 7.4, 4.8)
+    shell = s.blob(cx, cy + .4, 9.4, 4.6) | s.poly((cx - 9, cy), (cx - 7, cy - 4), (cx - 3, cy - 6), (cx + 4, cy - 6), (cx + 8, cy - 4), (cx + 9.4, cy))  # broad, and flat on top
+    order = (lambda: claw(far, True)), (lambda: claw(near, False))
     if row:
-        claws(); stalks(); legs()
+        [c() for c in order]
+        if not over:
+            stalks()
+        legs()
     else:
         legs()
         if not over:
             stalks()
-    s.form(shell, 'tile', tone if not over else (6, 5, 5, 4), (.16, .62, .86))
+    s.form(shell, 'rust', tone if not over else (5, 4, 4, 3), (.18, .6, .86))
     if over:
-        s.c.fill(shell & (np.abs((s.y - cy) - 1) < .6), 'tile', 4)
-        s.c.fill(shell & (np.abs((s.y - cy) + 2) < .6), 'tile', 4)
-    elif row:
-        s.c.fill(shrink(shell) & (np.abs(s.y - cy + 1 - ((s.x - cx) / 6) ** 2) < .6), 'tile', 3)
-        s.map(cx + 3, cy - 4, ('.ww', 'wvw', 'ww.'), SHELL)
+        for a in (1, -2):
+            s.c.fill(shrink(shell) & (np.abs(s.y - cy - a) < .6), 'rust', 3)
+        s.c.fill(shrink(shell) & (np.abs(s.x - cx) < .6), 'rust', 3)
     else:
-        rim = shell & (np.abs(s.y - (cy + .5) - 2.2 * np.cos((s.x - cx) / 6.5)) < .55) & (np.abs(s.x - cx) < 9)
-        s.c.fill(rim, 'tile', 3)
-        s.map(cx + 5, cy - 4, ('.w.', 'wvw'), SHELL)
-        s.map(cx - 2 + (dx > 2), cy + 2, ('kkkkkkk', 'kWWkWWk', '.kkkkk.') if act in ('windup', 'attack') else ('kkkkkk', 'WWkWWk'), SHELL)
+        groove = shrink(shell) & (np.abs(s.y - cy + 2.6 - ((s.x - cx) / 5.4) ** 2) < .55) & (np.abs(s.x - cx) < 6)
+        s.c.fill(groove, 'rust', 2)
+        for x in (-6, 6):  # its edge is all small points
+            s.c.shade(shell & (np.abs(s.x - cx - x) < 1.2) & (np.abs(s.y - cy - .6) < .6), -1)
+        s.map(cx + (2 if row else 3), cy - 5, BARNACLE, SHELL)
+        s.map(cx - (5 if row else 7), cy - 3, ('.p.', 'pqP'), SHELL)
+        s.map(cx + (-1 if row else 6), cy - 1, ('.p.', 'pqP'), SHELL)
+        moss = shell & ~move(shell, 0, 2) & (np.abs(s.x - cx + 1) < 2.4)
+        s.c.fill(moss, 'moss', 2); s.hand |= moss
+        if row == 0:  # under the brow of its shell, what it chews with
+            s.map(cx - 3, cy + 2, ('1kkkkk1', '.2k1k2.', '.1...1.'), SHELL)
     if not row:
-        claws()
-        if over:
-            for x in (-3, 2):
-                s.map(cx + x, cy - 1, ('k.k', '.k.', 'k.k'), SHELL)
-    if over:  # the postman's cap comes down after it
-        s.map(cx - 3, cy - (17, 12, 10)[i - 2], CAP, SHELL, 1)
+        [c() for c in order]
     return s.done()
 
 
-# ---------------------------------------------------------------- the ghost, out of its bath
+# ---------------------------------------------------------------- the ghost, whom the marsh kept
 
-VEIL = {str(t): C('mist', t) for t in range(6)}
-VEIL.update({'k': INK, 'W': (C('plaster', 5), C('mist', 4)), 'p': C('petal', 2), 'm': C('red', 0)})
-SPOOK = {
+DROWNED = {str(t): C('linen', t) for t in range(6)}
+DROWNED.update({'k': INK, 'K': C('linen', 0), 'f': (C('linen', 5), C('wraith', 2)), 'F': (C('linen', 3), C('wraith', 1)), 'o': (C('mist', 4), C('mist', 4)), 'm': C('mire', 3), 'n': C('mire', 2)})
+COWL = {  # rows, and where the neck enters
     'calm': ('''
-....5.....5......
-....55...55...4..
-.5..555.555..44..
-.555555555555444.
-..55555555555544.
-5555552222554444.
-.55552222222244..
-..5WWW222WWW2444.
-.55WWkk2WWkk244..
-55.WWkk2WWkk2.44.
-...2WW222WW21....
-...p22222222p....
-....222kk221.....
-.....222211......''', (8, 13)),
-    'boo': ('''
-..5...5...5...4..
-..5..55..55..44..
-.55.555.555.444..
-.55555555555544..
-5555555555555444.
-.55552222225544..
-5.WWWW222WWWW244.
-..WWWWW2WWWWW24..
-..WWkWW2WWkWW2...
-..WWWWW2WWWWW1...
-...WWW222WWW21...
-...22kkkkkk211...
-...2kkmmmmkk1....
-...2kmmmmmmk1....
-....kkmmmmkk.....
-.....222221......''', (8, 15)),
-    'ow': ('''
-.....55..55......
-.5.5555555544.4..
-..555555555544...
-.55555555555444..
-5555552222554444.
-.55552222222244..
-..5kk22222kk2444.
-.55.2kk2kk2.244..
-55.2kk222kk22.44.
-...22222222221...
-...p22222222p....
-....22kkkk21.....
-.....222211......''', (8, 12)),
+.....455.......
+...4555544.....
+..455555443....
+..4555544433...
+.45555444433322
+.4555444332221.
+45554433KKKK11.
+4554433KKffFKK.
+4554433KffffFK.
+4544433KkkfkkK.
+4544332KkkfkkK.
+3544332KFfffFK.
+3443322KKfFfK..
+34433222KFFFK..
+.34332221KKK...
+.3334322211....''', (6, 13)),
+    'wail': ('''
+.....455.......
+...4555544.....
+..455555443....
+..4555544433...
+.45555444433322
+.4555444332221.
+45554433KKKK11.
+4554433KffffKK.
+4544433KkkfkkK.
+4544332KkofokK.
+3544332KFfffFK.
+3443322KFkkkFK.
+34433222FkkkF..
+.3433322FkkkF..
+.33432222FkF...
+..3333222.F....''', (6, 13)),
     'back': ('''
-....5.....5......
-....55...55...4..
-.5..555.555..44..
-.555555555555444.
-..55555555555544.
-5555555555554444.
-.555555555544444.
-.55555554555444..
-5555455555454444.
-.555545554444444.
-..55554455444.4..
-...5.5444444.....
-.....5.444.4.....
-......2221.......''', (8, 13)),
+.....455.......
+...4555544.....
+..455555444....
+..4555544433...
+.455554444333..
+.455545444333..
+4555355443332..
+4554355443332..
+4554355443332..
+4544344433322..
+4544344433322..
+3543344333322..
+3443334333221..
+3443334333221..
+.342233322211..
+.331232221211..''', (6, 13)),
 }
-PALM = {'wave': ('3.3.3.', '3.3.33', '333333', '.33322', '..322.'), 'claw': ('3...3', '3.3.3', '33333', '.3332', '..22.'), 'hold': ('3332', '3322', '222.'), 'reach': ('..3333', '333...', '333333', '332...', '..2222')}
-GHOST = {  # up, lean, head (across, up), face, near hand, far hand, how the towel swings
-    'idle': [(5, 0, 0, 'calm', None, (11, 19, 'wave'), 0), (6, 0, 0, 'calm', None, (12, 20, 'wave'), 1), (7, 0, 0, 'calm', None, (11, 21, 'wave'), 2), (6, 0, 0, 'calm', None, (10, 20, 'wave'), 3)],
-    'walk': [(5, 2, 1, 'calm', None, (11, 15, 'wave'), 0), (6, 2, 1, 'calm', None, (11, 16, 'wave'), 1), (7, 3, 1, 'calm', None, (12, 17, 'wave'), 2),
-             (7, 3, 1, 'calm', None, (12, 16, 'wave'), 3), (6, 2, 1, 'calm', None, (12, 15, 'wave'), 4), (5, 2, 1, 'calm', None, (11, 14, 'wave'), 5)],
-    'windup': [(4, -3, 0, 'boo', (-13, 24, 'claw'), (11, 25, 'claw'), 1), (5, -4, 0, 'boo', (-14, 26, 'claw'), (11, 27, 'claw'), 2)],
-    'attack': [(3, 5, 1, 'boo', (12, 12, 'reach'), (17, 20, 'reach'), 3), (2, 6, 1, 'boo', (14, 10, 'reach'), (18, 18, 'reach'), 4), (4, 2, 0, 'calm', None, (11, 15, 'wave'), 5)],
-    'hurt': [(4, -5, -1, 'ow', (-13, 15, 'claw'), (8, 22, 'claw'), 2)],
+COWL['ow'] = (COWL['wail'][0].replace('o', 'k'), (6, 13))
+COWL['empty'] = (COWL['calm'][0].translate(str.maketrans('fF', 'KK')), (6, 13))
+FINGERS = {'hang': ('.fF.', 'ffFF', 'fFfF', 'f.fF', 'f.F.', '..F.'), 'claw': ('f..f..', 'f.f.f.', 'f.f.fF', '.fffF.', '.FfF..', '..F...'), 'reach': ('..fff.', 'fff..f', 'ffffFF', 'fFF...', '.F.FFF')}
+GHOST = {  # up, lean, head (across), face, near hand, far hand, how the shroud drifts
+    'idle': [(5, 1, 0, 'calm', (-7, 13, 'hang'), (9, 14, 'hang'), 0), (6, 1, 0, 'calm', (-7, 14, 'hang'), (9, 15, 'hang'), 1), (7, 1, 0, 'calm', (-7, 15, 'hang'), (9, 15, 'hang'), 2), (6, 1, 0, 'calm', (-7, 14, 'hang'), (9, 14, 'hang'), 3)],
+    'walk': [(5, 3, 1, 'calm', (-5, 13, 'hang'), (11, 14, 'hang'), 0), (6, 3, 1, 'calm', (-5, 14, 'hang'), (11, 15, 'hang'), 1), (7, 4, 1, 'calm', (-5, 14, 'hang'), (12, 16, 'hang'), 2),
+             (7, 4, 1, 'calm', (-5, 14, 'hang'), (12, 15, 'hang'), 3), (6, 3, 1, 'calm', (-5, 13, 'hang'), (11, 14, 'hang'), 4), (5, 3, 1, 'calm', (-5, 12, 'hang'), (11, 13, 'hang'), 5)],
+    'windup': [(4, -3, 1, 'wail', (-14, 21, 'claw'), (12, 16, 'claw'), 1), (5, -4, 1, 'wail', (-15, 25, 'claw'), (13, 18, 'claw'), 2)],
+    'attack': [(3, 6, 2, 'wail', (12, 11, 'reach'), (17, 18, 'reach'), 3), (2, 7, 2, 'wail', (14, 9, 'reach'), (18, 16, 'reach'), 4), (4, 3, 1, 'calm', (-4, 12, 'hang'), (11, 13, 'hang'), 5)],
+    'hurt': [(4, -5, -1, 'ow', (-13, 15, 'claw'), (8, 21, 'claw'), 2)],
 }
 
 
@@ -722,168 +702,163 @@ def ghost(row, act, i):
     if act == 'death':
         return ghost_end(s, row, i)
     up, lean, hx, face, near, far, sway = GHOST[act][i]
-    towel(s, up, lean, sway)
     x0, y0 = s.mid + lean * .6, s.floor - up
     ny = y0 - 15
-    skin = (3, 2, 2, 1)
-    shoulder = s.limb((x0 - 4, ny + 2.6, 1.9), (x0 + 4, ny + 2.6, 1.9))
 
     def arm(at, side):
-        if at is None:  # the hand that holds the towel up
-            s.form(s.limb((x0 + side * 5.4, ny + 3, 1.5), (x0 + side * 6, ny + 6.4, 1.2), (x0 + side * 3, ny + 7, 1.)), 'mist', skin)
-            s.map(x0 + side * 2 - 1, ny + 5, PALM['hold'], VEIL, 1)
-        else:
-            hx_, hy_ = s.mid + at[0], s.floor - at[1]
-            s.form(s.limb((x0 + side * 5, ny + 3, 1.6), ((x0 + side * 8 + hx_) / 2 + side, (ny + 5 + hy_) / 2 + 2, 1.3), (hx_, hy_ + 1, 1.1)), 'mist', skin)
-            s.map(hx_ - 2, hy_ - 4, PALM[at[2]], VEIL, 1)
+        x, y = s.mid + at[0], s.floor - at[1]
+        a = np.array([x0 + side * 4.6, ny + 3.])
+        b = np.array([(a[0] + x) / 2 + side * (1.2 if at[2] == 'hang' else 2), (a[1] + y) / 2 + (0 if at[2] == 'hang' else 2.5)])
+        cuff = b + (np.array([x, y]) - b) * .4
+        s.form(s.limb((*b, .9), (x, y, .8)), 'linen', (4, 3, 2, 1))
+        s.form(s.limb((*a, 2.1), (*b, 1.7), (*cuff, 1.9)) | s.limb((*cuff, 1.3), (cuff[0] - 1.6 - max(0, lean) * .3, cuff[1] + 4, .5)), 'linen', (4, 3, 2, 1), (.15, .5, .8))
+        s.map(x - 2, y - (0 if at[2] == 'hang' else 4), FINGERS[at[2]], DROWNED, 1)
 
-    if row == 0:
-        arm(far, 1)
-        s.form(shoulder, 'mist', skin)
-        rows, (ax, ay) = SPOOK[face]
-        s.map(x0 + hx + lean * .4 - ax, ny + 1 - ay + (act == 'idle' and i == 2), rows, VEIL, 1)
-        arm(near, -1)
+    def head():
+        rows, (ax, ay) = COWL['back' if row else face]
+        s.map(x0 + hx + lean * .4 - ax, ny + 1 - ay, rows, DROWNED, 1)
+
+    if row:
+        arm(far, 1); arm(near, -1)
+        shroud(s, x0, y0, lean, sway); head()
     else:
         arm(far, 1)
-        if near:
-            arm(near, -1)
-        s.form(shoulder, 'mist', skin)
-        rows, (ax, ay) = SPOOK['back']
-        s.map(x0 + hx + lean * .4 - ax, ny + 1 - ay, rows, VEIL, 1)
+        shroud(s, x0, y0, lean, sway); head()
+        arm(near, -1)
     return s.done()
 
 
-def towel(s, up, lean, sway):
-    """The bath towel: it swings behind what it covers, and its hem is torn."""
-    y0, x0 = s.floor - up, s.mid
-    k = np.clip((y0 - s.y) / 15, 0, 1)  # 1 at its top
-    mid = x0 + lean * (k - .4) + np.sin(sway * np.pi / 3 + k * 3.5) * 1.3 * (1 - k)
-    half = 5.6 + (1 - k) * 1.6
-    m = (np.abs(s.x - mid) <= half) & (s.y <= y0) & (s.y > y0 - 15)
-    u = (s.x - mid + 8) / 16 * 3 + sway * .17
-    teeth = (np.abs(u % 1 - .5) * 2) * 5.4
-    m &= (y0 - s.y) >= teeth
-    s.form(m, 'water', (5, 4, 3, 2), (.1, .5, .82))
-    folds = m & (np.abs((u * 1.5) % 1 - .5) < .13) & (s.y > y0 - 11)
-    s.c.fill(folds, 'water', 3)
-    s.c.fill(m & (s.y <= y0 - 13.2), 'water', 5)
-    s.c.fill(m & (np.abs(s.y - (y0 - 11)) < .6), 'water', 3)
-    return m
+def shroud(s, x0, y0, lean, sway):
+    """What they were wrapped in: whole at the shoulders, torn below, and under that there is nothing."""
+    drift = lambda k, j: np.sin(sway * np.pi / 3 + k * 2.6 + j) * 1.3
+    back = 2.2 + abs(lean) * .55
+    for j, (x, to, low, r) in enumerate(((-3.6, -7, -1, 1.7), (3.6, 4, -6, 1.7), (-2, -4.4, 2, 1.7), (2, 1.6, -2.5, 1.7), (0, -1.4, .5, 1.8))):  # the tatters, the nearest last
+        t = s.limb((x0 + x, y0 - 9, r + .6), (x0 + (x + to) / 2 - back * .3 + drift(.4, j) * .5, y0 - 5, r * .8), (x0 + to - back + drift(1, j), min(s.floor - 1, y0 + low), .3))
+        s.form(t, 'linen', (3, 3, 2, 1), (.2, .5, .8))
+    trunk = s.limb((x0 - 3.6, y0 - 12.4, 2.6), (x0 + 3.4, y0 - 12.4, 2.6)) | s.limb((x0, y0 - 12, 5.2), (x0 - .4, y0 - 7, 4.4))
+    s.form(trunk, 'linen', (4, 3, 2, 1), (.16, .55, .82), 0)
+    for a, b in ((-2.4, -3.4), (1.6, 1.)):  # it hangs in folds
+        s.c.shade(s.limb((x0 + a, y0 - 10, .4), (x0 + b, y0 - 5, .4)) & s.c.a, -1)
+    s.c.shade(s.c.a & (s.y > y0 - 4.5), -1)  # wet below
+    weed = s.limb((x0 + 4.4, y0 - 14, .7), (x0 + 1, y0 - 10, .7), (x0 + 2, y0 - 6, .7), (x0 + .4 + drift(.5, 1) * .5, y0 - 2, .5)) & s.c.a
+    s.c.fill(weed, 'mire', 3)
+    s.c.fill(weed & move(weed, 0, 1) & move(weed, 1, 0), 'mire', 2)
+    s.hand |= weed
 
 
 def ghost_end(s, row, i):
-    if i < 2:
-        s.form(s.limb((s.mid - 4, s.floor - 17, 1.9), (s.mid + 4, s.floor - 17, 1.9)), 'mist', (3, 2, 2, 1))
-        towel(s, 3, -2 if i == 0 else 0, i * 2)
-        rows, (ax, ay) = SPOOK['back' if row else ('ow' if i == 0 else 'boo')]
-        s.map(s.mid - ax + (-2 if i == 0 else 0), s.floor - 18 - ay - i * 3, rows, VEIL)
-        if i == 1:  # it lets go
-            for x in (-11, 7):
-                s.map(s.mid + x, s.floor - 27, PALM['claw'], VEIL)
+    x0 = s.mid
+    if i < 2:  # it lets go of the cloth
+        shroud(s, x0 - 1 + i, s.floor - 3 + i, -2 * (1 - i), i * 2)
+        rows, (ax, ay) = COWL['back' if row else ('ow', 'empty')[i]]
+        s.map(x0 - ax - 2 * (1 - i), s.floor - 17 - ay + i * 2, rows, DROWNED, 1)
+        if i == 0:
+            s.map(x0 - 14, s.floor - 18, FINGERS['claw'], DROWNED); s.map(x0 + 7, s.floor - 21, FINGERS['claw'], DROWNED)
         return s.done()
-    if i == 2:  # gone, all but the hair
-        s.map(s.mid - 7, s.floor - 33, SPOOK['back'][0].replace('4', '5').split('\n')[1:5], VEIL)
-        for x, y, r in ((-9, 21, 1.6), (8, 23, 1.4), (-4, 17, 1.2), (5, 18, 1.8), (11, 16, 1)):
-            s.form(s.blob(s.mid + x, s.floor - y, r, r), 'mist', (5, 5, 4, 3))
-        m = s.poly((s.mid - 7, s.floor - 11), (s.mid + 5, s.floor - 12), (s.mid + 8, s.floor - 2), (s.mid + 3, s.floor), (s.mid - 9, s.floor - 1))
-    elif i == 3:
-        for x, y, r in ((-8, 27, 1.2), (7, 29, 1), (1, 24, 1.2)):
-            s.form(s.blob(s.mid + x, s.floor - y, r, r), 'mist', (5, 5, 4, 3))
-        m = s.poly((s.mid - 8, s.floor - 5), (s.mid + 2, s.floor - 7), (s.mid + 10, s.floor - 2), (s.mid + 9, s.floor), (s.mid - 11, s.floor))
-    else:  # a towel on the ground
-        m = s.poly((s.mid - 9, s.floor - 3), (s.mid - 2, s.floor - 4), (s.mid + 4, s.floor - 2), (s.mid + 10, s.floor - 2), (s.mid + 10, s.floor), (s.mid - 11, s.floor))
-    s.form(m, 'water', (5, 4, 3, 2), (.2, .55, .85))
-    s.c.fill(m & (np.abs(s.y - s.floor + 1 + (s.x - s.mid) * .12) < .5), 'water', 5)
+    wide, high = ((8, 13), (10, 7), (11, 4))[i - 2]
+    heap = s.poly((x0 - wide, s.floor), (x0 - wide + 2, s.floor - high * .5), (x0 - 2, s.floor - high), (x0 + 3, s.floor - high * .85), (x0 + wide - 2, s.floor - high * .3), (x0 + wide + 1, s.floor))
+    s.form(heap, 'linen', (4, 3, 2, 1), (.18, .5, .8))
+    for a, b in ((-4, -7), (0, -1), (4, 6)):
+        s.c.shade(s.limb((x0 + a * .5, s.floor - high * .8, .4), (x0 + b, s.floor - 1, .5)) & heap, -1)
+    if i == 2:
+        rows, (ax, ay) = COWL['back' if row else 'empty']
+        s.map(x0 - ax, s.floor - 10 - ay + 2, '\n'.join(rows.strip('\n').split('\n')[:14]), DROWNED, 1)
+    weed = s.limb((x0 - 3, s.floor - high * .7, .7), (x0 + 2, s.floor - high * .5, .7), (x0 + 5, s.floor - 1, .6), (x0 + 9, s.floor, .5)) & s.c.a
+    s.c.fill(weed, 'mire', 3); s.hand |= weed
+    for x, y, r in (((-9, 22, 1.4), (10, 25, 1.2), (7, 19, 1.)), ((-6, 17, 1.2), (5, 21, 1.)), ())[i - 2]:  # what was in it goes up
+        s.form(s.limb((x0 + x, s.floor - y, r), (x0 + x + 1, s.floor - y - 3, .4)), 'wraith', (4, 3, 3, 2))
     return s.done()
 
 
-# ---------------------------------------------------------------- the shade
+# ---------------------------------------------------------------- the shade: a tall piece of night
 
 HORN = {
-    'near': ('3........', '32...3...', '.3..32...', '.32.3..3.', '3.322..32', '32.32.32.', '.3222322.', '..33222..', '....322..', '.....32..'),
-    'far': ('.......3.', '..3...32.', '..32..2..', '3..2.32..', '32.32..2.', '.2.32.22.', '.223222..', '..2222...', '..22.....', '..2......'),
+    'near': ('3............', '32...........', '.2....3......', '.2....2......', '.22...2....3.', '..2...2....2.', '..22..2...22.', '3..222...22..', '.2...22.22...', '..22..222....', '....22222....', '.......222...', '.........22..'),
+    'far': ('...........3.', '...........2.', '.....3....22.', '.....2....2..', '.3...22...2..', '.2....2..22..', '.22...2..2..3', '..22...222..2', '...22.22...2.', '....222..22..', '....22222....', '...222.......', '..22.........'),
 }
-DARK = {'2': C('blue', 1), '3': C('blue', 2)}
-DARK.update({'k': INK, 'G': C('gloom', 1), 'h': C('gloom', 2), 'H': C('gloom', 3), 'i': C('gloom', 4)})
-DARK['E'] = (C('plaster', 5), C('plaster', 5))
-LOOK = {
-    'calm': (('.EEE.', 'EEEEE', 'EEkkE', 'EEkkE', '.EEE.'), ('.EE.', 'EEEE', 'EkkE', 'EkkE', '.EE.')),
-    'blink': (('.....', '.....', 'EEEEE', '.....', '.....'), ('....', '....', 'EEEE', '....', '....')),
-    'glare': (('G....', 'EGG..', 'EEEGG', 'EEkEE', '.EEE.'), ('...G', '.GGE', 'GEEE', 'EkEE', '.EE.')),
-    'wide': (('.EEE.', 'EEEEE', 'EEkEE', 'EEEEE', '.EEE.'), ('.EE.', 'EEEE', 'EkEE', 'EEEE', '.EE.')),
-    'shut': (('E....', '.EE..', '...EE', '.EE..', 'E....'), ('...E', '.EE.', 'E...', '.EE.', '...E')),
-}
-HOOK = {'down': ('HHH.', 'hHhH', 'h.h.', 'i.i.'), 'up': ('i.i.i', 'h.h.h', 'hHhHh', '.hhh.'), 'reach': ('.HHHi', 'HHh..', 'HHHHi', '.hh..', '..hhi')}
-SHADE = {  # up, lean, height, eyes, near hand, far hand, sway
-    'idle': [(3, 0, 20, 'calm', (-9, 10, 'down'), (9, 10, 'down'), 0), (4, 0, 20, 'calm', (-9, 11, 'down'), (9, 11, 'down'), 1), (4, 0, 21, 'calm', (-9, 12, 'down'), (9, 12, 'down'), 2), (3, 0, 20, 'blink', (-9, 11, 'down'), (9, 11, 'down'), 3)],
-    'walk': [(3, 3, 19, 'calm', (-6, 10, 'down'), (10, 11, 'down'), 0), (4, 3, 19, 'calm', (-6, 11, 'down'), (10, 12, 'down'), 1), (5, 4, 19, 'calm', (-5, 12, 'down'), (11, 12, 'down'), 2),
-             (5, 4, 19, 'calm', (-5, 11, 'down'), (11, 11, 'down'), 3), (4, 3, 19, 'calm', (-6, 10, 'down'), (10, 10, 'down'), 4), (3, 3, 19, 'calm', (-6, 10, 'down'), (10, 10, 'down'), 5)],
-    'windup': [(4, -4, 22, 'glare', (-14, 24, 'up'), (11, 25, 'up'), 1), (5, -5, 23, 'glare', (-15, 26, 'up'), (11, 27, 'up'), 2)],
-    'attack': [(3, 6, 18, 'glare', (6, 13, 'reach'), (13, 17, 'reach'), 3), (2, 7, 16, 'glare', (11, 5, 'reach'), (15, 9, 'reach'), 4), (3, 3, 19, 'calm', (-4, 9, 'down'), (11, 10, 'down'), 5)],
-    'hurt': [(3, -6, 18, 'shut', (-12, 14, 'up'), (4, 18, 'up'), 2)],
-    'death': [(3, -5, 18, 'wide', (-12, 14, 'up'), (4, 18, 'up'), 2), (2, 0, 14, 'wide', (-10, 12, 'up'), (9, 12, 'up'), 3), (1, 0, 9, 'wide', (-10, 7, 'up'), (9, 7, 'up'), 4), (0, 0, 5, 'blink', None, None, 5), (0, 0, 2, None, None, None, 0)],
+SHED = {'near': ('3...3......', '32..32..3..', '.32.22.32.3', '..22222.322', '....222222.'), 'far': ('..3...3..3.', '3.32.32.32.', '22.222.22..', '.222222....')}  # its antlers, when that is all there is
+DARK = {str(t): C('tar', t) for t in range(6)}
+DARK.update({'e': (C('slate', 3), C('slate', 4)), 'E': (C('ice', 4), C('ice', 4))})
+SLIT = {'calm': ('.....', 'ee.ee'), 'blink': ('.....', '1..1.'), 'glare': ('.....', 'EE.EE'), 'wide': ('ee.ee', 'ee.ee'), 'shut': ('e..e.', '.e..e')}
+HOOK = {'down': ('.12.', '1122', '1.21', '1.2.', '..2.'), 'up': ('2...2.', '2.2.2.', '.2.2.2', '.1222.', '..11..'), 'reach': ('..222.', '122..2', '112222', '.11...', '...222')}
+STARS = ((-3, 9), (3, 13), (-5, 14), (1, 6), (-1, 17), (5, 8), (-7, 5), (1, 21), (7, 12))  # they keep their places: it passes before them
+SHADE = {  # up, lean, height, eyes, near hand, far hand, how its hem and its smoke drift
+    'idle': [(3, 0, 24, 'calm', (-9, 9, 'down'), (9, 9, 'down'), 0), (4, 0, 23, 'calm', (-9, 10, 'down'), (9, 10, 'down'), 1), (4, 0, 23, 'calm', (-9, 11, 'down'), (9, 11, 'down'), 2), (3, 0, 24, 'blink', (-9, 10, 'down'), (9, 10, 'down'), 3)],
+    'walk': [(3, 3, 23, 'calm', (-7, 9, 'down'), (10, 10, 'down'), 0), (4, 3, 23, 'calm', (-7, 10, 'down'), (10, 11, 'down'), 1), (5, 4, 22, 'calm', (-6, 11, 'down'), (11, 11, 'down'), 2),
+             (5, 4, 22, 'calm', (-6, 10, 'down'), (11, 10, 'down'), 3), (4, 3, 23, 'calm', (-7, 9, 'down'), (10, 9, 'down'), 4), (3, 3, 23, 'calm', (-7, 9, 'down'), (10, 9, 'down'), 5)],
+    'windup': [(4, -4, 24, 'glare', (-14, 24, 'up'), (11, 25, 'up'), 1), (4, -5, 24, 'glare', (-15, 26, 'up'), (11, 27, 'up'), 2)],
+    'attack': [(3, 6, 20, 'glare', (6, 13, 'reach'), (13, 17, 'reach'), 3), (2, 7, 18, 'glare', (11, 5, 'reach'), (15, 9, 'reach'), 4), (3, 3, 23, 'calm', (-4, 9, 'down'), (11, 10, 'down'), 5)],
+    'hurt': [(3, -6, 21, 'shut', (-12, 14, 'up'), (5, 18, 'up'), 2)],
+    'death': [(3, -5, 21, 'wide', (-12, 14, 'up'), (5, 18, 'up'), 2), (2, 0, 16, 'wide', (-10, 12, 'up'), (9, 12, 'up'), 3), (1, 0, 11, 'calm', (-10, 7, 'up'), (9, 7, 'up'), 4), (0, 0, 6, None, None, None, 5), (0, 0, 2, None, None, None, 0)],
 }
 
 
 def shade(row, act, i):
     s = Stage()
     up, lean, h, eyes, near, far, sway = SHADE[act][i]
-    y0, x0 = s.floor - up, s.mid
+    y0, x0, going = s.floor - up, s.mid, i if act == 'death' else 0
+    middle = lambda k: x0 + lean * k ** 1.2 + np.sin(sway * np.pi / 3 + k * 4) * 1.2 * (1 - k) + (k > .72) * 1.
+    girth = lambda k: np.interp(k, (0, .1, .35, .6, .68, .74, .8, .92, 1), (7.4, 8.2, 6.6, 5.8, 5.2, 3.4, 3.2, 3, 1.6)) + going * 1.1 * (k < .7)
     k = np.clip((y0 - s.y + .5) / h, 0, 1)
-    mid = x0 + lean * k ** 1.2 + np.sin(sway * np.pi / 3 + k * 4) * 1.2 * (1 - k)
-    half = 8.4 * np.sqrt(np.clip(1 - k ** 3.2, 0, 1)) * (.86 + .14 * np.cos(k * 6))
-    half = half + (act == 'death') * i * 1.1
-    u = (s.x - mid + 9) / 18 * 4 + sway * .17
-    m = (np.abs(s.x - mid) <= half) & (s.y <= y0) & (s.y > y0 - h) & ((y0 - s.y) >= np.abs(u % 1 - .5) * (11 if h > 9 else 2))
-    top = lambda q: x0 + lean * q ** 1.2
+    u = (s.x - middle(k) + 9) / 18 * 4 + sway * .17
+    m = (np.abs(s.x - middle(k)) <= girth(k)) & (s.y <= y0) & (s.y > y0 - h) & ((y0 - s.y) >= np.abs(u % 1 - .5) * (11 if h > 9 else 2))
 
     def hand(at):
         if at:
-            hx, hy = x0 + at[0], s.floor - at[1]
-            side = -1 if at is near else 1
-            s.form(s.limb((top(.6) + side * 6, y0 - h * .6, 1.8), ((top(.6) + side * 9 + hx) / 2, (y0 - h * .55 + hy) / 2 + 1.5, 1.4), (hx, hy, 1.1)), 'gloom', (3, 2, 1, 0))
-            s.map(hx - 2, hy - (3 if at[2] == 'up' else 1), HOOK[at[2]], DARK)
+            x, y, side = x0 + at[0], s.floor - at[1], -1 if at is near else 1
+            s.form(s.limb((middle(.6) + side * 5, y0 - h * .62, 1.7), ((middle(.6) + side * 8 + x) / 2, (y0 - h * .56 + y) / 2 + 1.5, 1.1), (x, y, .8)), 'tar', (2, 1, 1, 0))
+            s.map(x - 2, y - (4 if at[2] == 'up' else 0), HOOK[at[2]], DARK)
+
+    def smoke():  # its edge goes up in smoke, all along
+        for j, (at, side) in enumerate(((.7, -1), (.52, -1), (.34, -1), (.16, -1), (.64, 1), (.42, 1), (.2, 1))):
+            q = ((sway + j * 2.3) % 6) / 6
+            x, y = middle(at) + side * girth(at), y0 - h * at
+            back = max(0, lean) * .45 + 1.2 + q * 1.6
+            s.form(s.poly((x - side * 2, y + 2), (x + side * .4, y + 1), (x + side * (1.2 - q) - back * .4, y - 2), (x - back, y - 4 - q * 3), (x - side * 2, y - 2)), 'tar', (2, 1, 1, 0))
 
     def horns():
-        if act == 'death' and i > 2:
-            if i == 3:
-                s.map(x0 - 12, s.floor - 9, HORN['near'], DARK); s.map(x0 + 2, s.floor - 8, HORN['far'][1:], DARK)
-            else:
-                s.map(x0 - 11, s.floor - 5, ('3...3....', '32..32..3', '.3.32..32', '.332233..', '..3222...'), DARK); s.map(x0 + 2, s.floor - 4, ('3..3.....', '32.32..3.', '.2322233.', '..2222...'), DARK)
+        if going > 2:
+            s.map(x0 - 13, s.floor - 4, SHED['near'], DARK); s.map(x0 + 2, s.floor - 3, SHED['far'], DARK)
             return
         y = y0 - h - 8
-        s.map(top(1) - 10, y, HORN['near'], DARK)
-        s.map(top(1) + 1, y, HORN['far'], DARK)
+        s.map(middle(1) - 13, y, HORN['near'], DARK)
+        s.map(middle(1), y, HORN['far'], DARK)
 
     def cloak():
-        s.form(m, 'gloom', (3, 1, 0, 0), (.13, .5, .8))
-        s.c.fill(shrink(m, 2) & (k < .5) & (np.abs(u % 1 - .5) < .14), 'gloom', 2)
+        s.form(m, 'tar', (2, 1, 0, 0), (.07, .3, .8))
+        s.c.fill(shrink(m, 2) & (k < .5) & (np.abs(u % 1 - .5) < .14), 'tar', 1)
+        inside = shrink(m, 2)
+        for j, (x, y) in enumerate(STARS):
+            x, y = round(x0 + x), s.floor - y
+            if inside[y, x] and (j + sway) % 4:
+                s.map(x, y, ('*',), {'*': (C('tar', 3 + (j % 3 == 0)), C('slate', 3 + (j % 3 == 0)))})
 
     if row:
-        hand(near); hand(far); cloak(); horns()
+        smoke(); hand(near); hand(far); cloak(); horns()
         return s.done()
-    horns(); hand(far); cloak()
+    horns(); smoke(); hand(far); cloak()
     if eyes:
-        a, b = LOOK[eyes]
-        x, y = round(top(.75)) + 1, round(y0 - h * .82)
-        s.map(x - 6, y, a, DARK)
-        s.map(x + 1, y, b, DARK)
+        s.map(middle(.86) - 1, y0 - h * .88, SLIT[eyes], DARK)
     hand(near)
     return s.done()
 
 
-# ---------------------------------------------------------------- the mimic
+# ---------------------------------------------------------------- the mimic: a good old chest, until it opens
 
-BOX = {str(t): C('chest', t) for t in range(5)}
-BOX.update({'k': INK, 'W': C('plaster', 5), 'w': C('plaster', 4), 'v': C('plaster', 2), 'g': C('thatch', 3), 'G': C('thatch', 4), 'q': C('thatch', 2), 'R': C('red', 2),
-            'e': (C('hex', 1), C('hex', 2)), 'E': (C('hex', 2), C('hex', 3)), 'F': (C('hex', 3), C('hex', 4))})
+HOLD = {'y': C('gilt', 3), 'Y': C('gilt', 2), 'o': C('gilt', 1), 'O': C('gilt', 0), 'k': INK, 'W': C('pale', 4), 'w': C('pale', 3), 'v': C('pale', 2), 'u': C('pale', 1),
+        'e': (C('amber', 3), C('amber', 3)), 'E': (C('amber', 5), C('amber', 5)), 'c': C('gilt', 3), 'C': C('gilt', 4)}
+LOCK = ('.YYY.', 'yYYYo', 'YYkYo', 'YYkoo', '.ooO.')
+FANGS = {  # where the planks gave: long splinters, no two alike
+    'above': ('WwvWwWwwvWwwWwvWwv', 'Ww.Wv.wwv.Ww.wv.Ww', 'W..v..Ww...w..v..W', '......W.......... ', '......v...........'),
+    'below': ('...........W......', '..W....W...Ww...W.', '.Ww..w.Wv..Wv..wWv', 'wWwvwWwWwvwWwvwWwv'),
+}
 MIMIC = {  # up (its belly above the ground), how far its lid gapes, lean, tongue, how far into a step
-    'idle': [(4, 5, 0, 'lick', 0), (4, 6, 0, 'lick', 0), (4, 5, 0, 'curl', 0), (3, 4, 0, 'curl', 0)],
-    'walk': [(5, 5, 0, 'lick', 1), (6, 6, 0, 'curl', 2), (5, 4, 0, 'curl', 3), (5, 5, 0, 'lick', 4), (6, 6, 0, 'curl', 5), (5, 4, 0, 'curl', 6)],
-    'windup': [(5, 10, -3, 'up', 0), (6, 12, -4, 'up', 0)],
-    'attack': [(6, 9, 2, 'lash', 2), (3, 3, 4, 'bite', 2), (4, 4, 1, 'lick', 0)],
-    'hurt': [(3, 6, -4, None, 5)],
-    'death': [(3, 6, -3, None, 5), (2, 8, -2, 'out', 0), (0, 7, 0, 'out', 0), (0, 3, 0, 'out', 0), (0, 2, 0, 'out', 0)],
+    'idle': [(3, 1, 0, None, 0), (3, 2, 0, None, 0), (3, 1, 0, None, 0), (3, 0, 0, None, 0)],
+    'walk': [(5, 2, 0, None, 1), (6, 3, 0, None, 2), (5, 2, 0, None, 3), (5, 2, 0, None, 4), (6, 3, 0, None, 5), (5, 2, 0, None, 6)],
+    'windup': [(5, 9, -3, None, 0), (6, 11, -4, None, 0)],
+    'attack': [(6, 9, 2, 'lash', 2), (3, 3, 4, 'bite', 2), (4, 3, 1, None, 0)],
+    'hurt': [(3, 5, -4, None, 5)],
+    'death': [(3, 6, -3, None, 5), (2, 8, -2, 'out', 0), (0, 6, 0, 'out', 0), (0, 2, 0, None, 0), (0, 0, 0, None, 0)],
 }
 
 
@@ -892,163 +867,172 @@ def mimic(row, act, i):
     up, gape, lean, tongue, step = MIMIC[act][i]
     dead = act == 'death' and i > 1
     x0, y0 = round(s.mid + (lean if act == 'attack' else lean * .4)), s.floor - up
-    w, h = 20, 8  # the trunk itself
+    w, h, dome = 20, 9, 7  # the trunk itself, and its lid
     left = x0 - w // 2
 
-    for side in (-1, 1):  # its legs: one under it and two beside it, on either hand
-        for k in range(3):
+    for k in (2, 1, 0):  # its legs, thin and dark: folded close while it is a chest, three on either hand
+        for side in (-1, 1):
             turn = (step + k * 2 + (side > 0) * 3) * np.pi / 3
             t, lift = (np.sin(turn) * 1.5, max(0, np.cos(turn)) * 2.4) if step else (0, 0)
-            foot = s.floor - lift - (0, 1, 0)[k]
+            foot = s.floor - lift
             if dead:
-                leg = s.limb((x0 + side * 9, y0 - 2, .8), (x0 + side * (12 + k * 1.6), y0 - 6 + k * 2, .8), (x0 + side * (13 + k * 2), y0 - 1, .7))
+                leg = s.limb((x0 + side * 8, y0 - 2, .8), (x0 + side * (11 + k * 1.6), y0 - 5 + k * 1.4, .8), (x0 + side * (12 + k * 2), y0, .5))
+            elif act == 'idle':
+                leg = s.limb((x0 + side * (4 + k * 2), y0, .8), (x0 + side * (6 + k * 3), y0 + .4 - k * .9, .8), (x0 + side * (5.4 + k * 3.2), foot, .5))
             elif k == 0:
-                leg = s.limb((x0 + side * 5, y0 - 1, .8), (x0 + side * 5.4 + t, foot, .6))
+                leg = s.limb((x0 + side * 5, y0 - 1, .8), (x0 + side * 5.4 + t, foot, .5))
             else:
                 fx = x0 + side * (7.4 + k * 4.8) + t
-                leg = s.limb((x0 + side * 8, y0 - 2, .9), (fx - side * .6, y0 - 4 - k * 2 - (gape > 6) * k, .9), (fx + side * .4, foot, .6))
-            s.form(leg, 'thatch', (3, 2, 1, 0), (.2, .5, .8))
+                leg = s.limb((x0 + side * 8, y0 - 2, .9), (fx - side * .8, y0 - 3 - k * 2 - (gape > 6) * k, .9), (fx + side * .4, foot, .5))
+            s.form(leg, 'cocoa', (3, 2, 1, 0), (.2, .5, .8))
 
-    def planks(x, y, wide, tall, lid=False):
+    def boards(x, y, tall, lid=False):
         m = np.zeros((s.n, s.n), bool)
-        m[max(0, y):y + tall, x:x + wide] = True
+        m[max(0, y):y + tall, x:x + w] = True
         if lid:
-            m[y, x:x + 2] = m[y, x + wide - 2:x + wide] = False
-            m[y + 1, x] = m[y + 1, x + wide - 1] = False
-        s.c.fill(m, 'chest', 2)
-        s.c.fill(m & (s.y < y + 1 + lid), 'chest', 3 + lid * 0)
-        if lid:
-            s.c.fill(m & (s.y < y + 1) & (s.x < x + wide * .6), 'chest', 4)
-            s.c.fill(m & (np.abs(s.y - y - 3.5) < .6) & (tall > 5), 'chest', 1)
+            for j, cut in enumerate((3, 1)):
+                m[y + j, x:x + cut] = m[y + j, x + w - cut:x + w] = False
+            tone = np.where(s.y < y + 2, 4, np.where(s.y < y + 5, 3, 2)) - (s.x > x + w - 4)
+            seams = (s.y == y + 2) | (s.y == y + 5)
         else:
-            s.c.fill(m & (s.y > y + tall - 2), 'chest', 1)
-            s.c.fill(m & (np.abs(s.y - y - 3) < .6), 'chest', 1)
-        for bx in (x + 1, x + wide - 3):  # its bands
-            s.c.fill(m & (s.x >= bx) & (s.x < bx + 2), 'thatch', 3)
-            s.c.fill(m & (s.x == bx), 'thatch', 4)
+            tone = np.where(s.x < x + 9, 3, 2) - (s.x > x + w - 3)
+            seams = (s.y == y + 3) | (s.y == y + 6) | (s.y == y + tall - 1)
+        s.c.fill(m, 'cocoa', tone)
+        s.c.fill(m & seams, 'cocoa', 1)
+        for a, b in ((x + 7, y + 1), (x + 12, y + 4), (x + 6, y + 6)):  # a board ends here, there it has split
+            s.c.fill(m & (s.x == a) & (np.abs(s.y - b) < 1), 'cocoa', 1)
+        for bx in (x + 1, x + w - 4):
+            band = m & (s.x >= bx) & (s.x < bx + 3)
+            s.c.fill(band, 'gilt', np.where(s.x == bx, 2, 1) - (s.x == bx + 2))
+            s.c.fill(band & (s.x == bx + 1) & ((s.y - y) % 4 == 1), 'gilt', 3)
+        s.c.fill(m & (s.x == x + w - 1) & (s.y == y + (4 if lid else 0)), 'cocoa', 0)  # a corner gone
+        s.hand |= m
         return m
 
-    lid_y = y0 - h - gape - 6 + 1
-    slip = round(-lean * .4) if gape > 5 else 0
-    if not row:
-        maw = np.zeros((s.n, s.n), bool)
-        maw[lid_y + 4:y0 - h + 3, left + 1:left + w - 1] = True
-        s.c.fill(maw, 'ink', 0)
-        if gape > 5:
-            s.c.fill(maw & (s.y > y0 - h - 2) & (s.x > left + 3) & (s.x < left + w - 4), 'red', 0)
-        y = lid_y + 7 + (gape > 6) * 2
-        for ex, big in ((1, False), (4, True), (11, True), (17, False)):  # four eyes, no two alike
-            if act in ('hurt', 'death'):
-                s.map(left + ex, y + 1, ('eeee' if big else 'ee',), BOX)
-            elif big:
-                s.map(left + ex, y, ('.FE.', 'FkEE', 'EkEe', '.Ee.') if gape > 4 else ('FkEE', 'EkEe', '.Ee.'), BOX)
-            else:
-                s.map(left + ex, y + 1, ('FE', 'Ee'), BOX)
-    planks(left, y0 - h + 1, w, h)
+    rim, lid_y = y0 - h + 1, y0 - h + 1 - gape - dome
+    slip = round(-lean * .4) if gape > 4 else 1 if dead and i == 4 else 0
     if row:
-        planks(left + slip, lid_y, w, 6 + gape, True)
-        s.c.fill((s.y == y0 - h) & (s.x >= left) & (s.x < left + w), 'chest', 0)
-        for hx in (left + 4, left + w - 6):
-            s.map(hx, y0 - h - 1, ('gG', 'gg', 'qq'), BOX)
-        s.map(left - 2, y0 - h, ('ww.', 'wwR', 'Rwv', '.RR'), BOX, 1)
-        return s.done()
-    planks(left + slip, lid_y, w, 6, True)
-    for x in range(left + 1 + slip, left + w - 1 + slip, 4):  # its teeth, above and below
-        s.map(x, lid_y + 6, ('WW', 'W.') if gape > 6 else ('WW',), BOX)
-    for x in range(left + 3, left + w - 2, 4) if gape > 6 else ():
-        s.map(x, y0 - h - 1, ('.W', 'WW'), BOX)
-    s.c.fill((s.y == lid_y + 5) & (s.x >= left + slip) & (s.x < left + w + slip), 'thatch', 3)
-    s.c.fill((s.y == y0 - h + 1) & (s.x >= left) & (s.x < left + w), 'thatch', 3)
-    s.map(left + 5, y0 - h + 1, ('wwwwwwwwww', 'Rwwwwwwwwv', '.RwwwwwwvR', '..RRwwvRR.', '....RRR...'), BOX)  # a napkin, for it eats with manners
-    s.map(left - 3, y0 - h, ('.ww', 'wwR', 'Rwv', '.RR'), BOX, 1)
-    lick = {'lick': [(0, 1, 1.4), (4, 2, 1.6), (7, 5, 1.5)], 'curl': [(0, 1, 1.4), (4, 2, 1.6), (8, 2, 1.5), (9, 0, 1.2)], 'up': [(2, -1, 1.9), (6, -5, 1.8), (10, -8, 1.6), (12, -4, 1.3)], 'lash': [(0, 1, 2.2), (6, -1, 2), (10, 3, 1.8), (14, 0, 1.4)],
-            'bite': [(0, 2, 1.6), (4, 4, 1.5)], 'out': [(0, 2, 1.8), (6, 4, 1.8), (11, up + 7, 1.6)]}.get(tongue)
-    if lick:
-        tx, ty = left + 12, y0 - h - 1
-        t = s.limb(*[(tx + x, ty + y, r) for x, y, r in lick])
-        s.form(t, 'red', (4, 3, 2, 1), (.25, .65, .88))
+        boards(left, rim, h)
+        boards(left + slip, lid_y, dome + gape, True)
+        s.c.fill((s.y == rim - 1) & (s.x >= left) & (s.x < left + w), 'cocoa', 0)
+        for hx in (left + 2, left + w - 4):
+            s.map(hx, rim - 2, ('yY', 'Yo', 'oO'), HOLD)
+    else:
+        if gape:
+            maw = np.zeros((s.n, s.n), bool)
+            maw[lid_y + dome - 1:rim + 1, left + 1:left + w - 1] = True
+            s.c.fill(maw, 'ink', 0); s.hand |= maw
+            if gape > 4:  # a throat
+                s.c.fill(maw & (((s.x - x0 + .5) / 6.5) ** 2 + ((s.y - rim) / (gape * .6)) ** 2 < 1), 'wine', 0)
+            if act not in ('hurt', 'death'):  # and something wet that looks out, deep in
+                deep = lid_y + dome + max(0, gape // 2 - 1)
+                for ex, ey, what in (((6, 0, 'E'), (8, 0, 'e'), (13, 0, 'E')) if gape < 5 else ((5, 0, 'Ee'), (9, -2, 'E'), (12, 1, 'Ee'))):
+                    s.map(left + ex, deep + ey, (what,), HOLD)
+        boards(left, rim, h)
+        boards(left + slip, lid_y, dome, True)
+        if gape > 1:
+            keep = min(5, gape - 1 if gape < 5 else 5)
+            s.map(left + 1 + slip, lid_y + dome, FANGS['above'][:keep], HOLD)
+            if gape > 4:
+                s.map(left + 1, rim - 4, FANGS['below'], HOLD)
+        s.map(x0 - 3, rim - 1 if gape < 5 else rim, LOCK, HOLD)
+    whip = {'lash': [(0, 1, 1.9), (5, -1.6, 1.7), (10, -1, 1.5), (13, 2, 1.2), (15.4, 1, .7)], 'bite': [(0, 1, 1.5), (5, 3, 1.3), (8, 2, .8)], 'out': [(0, 1, 1.6), (5, 4, 1.6), (9, up + 8, 1.2)]}.get(tongue)
+    if whip and not row:
+        t = s.limb(*[(x0 + 2 + x, rim - 1 + y, r) for x, y, r in whip])
+        s.form(t, 'wine', (4, 3, 2, 1), (.2, .55, .85))
+    if dead and i > 2:  # it ate well
+        for x, y in ((-13, 1), (-9, 0), (12, 0), (15, 1), (9, 1))[:3 + (i > 3) * 2]:
+            s.map(x0 + x, s.floor - y, ('cC', 'Yy')[:1 + (y > 0)], HOLD)
     return s.done()
 
 
-# ---------------------------------------------------------------- the king of the slimes
+# ---------------------------------------------------------------- the king of the slimes: the bog itself, and a drowned crown
 
-REGALIA = dict(GOO, **{str(t): C('timber', t) for t in range(6)})
-REGALIA.update({'g': C('flame', 1), 'G': C('flame', 2), 'Q': C('flame', 3), 'R': C('red', 2), 'q': C('flame', 0), 'd': C('water', 0), 'D': C('water', 1), 's': C('earth', 2), 'S': C('earth', 3), 'z': C('earth', 1), 'L': C('water', 4)})
-CROWN = ('Q....G.....', 'QG..QG....g', 'QGG.QGg..Gg', 'QGGGQGGg.Gg', '.QGGRRGGGGg', '.QGGRRGGGgq', '.ggGGGGGGgq', '...gggggggq', '......qqqq.')
-SIGN = ('.....44.......', '.....43.......', '444444444433..', '4334334333333.', '43333333333332', '.222222222222.', '.....32.......', '..44444444444.', '.4333433343332', '43333333333332', '.222222222222.', '.....32.......', '.....32.......', '.....32.......', '.....32.......')
-BOOT = ('SSSSs...', 'zzzzz...', 'SSssz...', 'SSssz...', 'SSsssss.', 'SSSssssz', 'zzzzzzzz')
-LORD = {
-    'bored': (('dddddd', 'WWWkkW', 'WWWkkW', '.WWWW.'), ('ddddd', 'WWkkW', 'WWkkW', '.WWW.')),
-    'cross': (('dd....', 'WWdd..', 'WWkkdd', 'WWkkWW', '.WWWW.'), ('...dd', '.ddWW', 'dkkWW', 'WkkWW', '.WWW.')),
-    'wide': (('.WWWW.', 'WWWWWW', 'WWkkWW', 'WWkkWW', '.WWWW.'), ('.WWW.', 'WWWWW', 'WkkWW', 'WkkWW', '.WWW.')),
-    'shut': (('kkLL..', 'LkkkL.', 'LLLkkk', 'LkkkL.', 'kkLL..'), ('..LLkk', '.LkkkL', 'kkkLLL', '.LkkkL', '..LLkk')),
-}
-LIPS = {
-    'tache': ('...kk..kk...', 'k.kkkkkkkk.k', 'kkkk.kk.kkkk', '.kk......kk.'),
-    'maw': ('....kk..kk....', '.k.kkkkkkkk.k.', '.kkkkkkkkkkkk.', 'kkWWkWWkWWkWkk', 'kkkkkkkkkkkkkk', 'kkmmmmmmmmmmkk', 'kmMMMMMMMMMMmk', 'kmMMMMMMMMMMmk', '.kmMMMMMMMMmk.', '..kkkkkkkkkk..'),
-    'oh': ('...kk..kk...', 'k.kkkkkkkk.k', 'kkkkkmmkkkkk', '.kkkmmmmkkk.', '....kmmk....', '.....kk.....'),
-}
-KING = {  # w, h, lean, up, under, dx, eyes, mouth, crown (across, up)
-    'idle': [(44, 31, 0, 0, 0, 0, 'bored', 'tache', (0, 0)), (45, 30, 0, 0, 0, 0, 'bored', 'tache', (0, 0)), (44, 31, 0, 0, 0, 0, 'bored', 'tache', (0, 0)), (43, 32, 0, 0, 0, 0, 'bored', 'tache', (0, 1))],
-    'walk': [(49, 25, -1, 0, 0, 0, 'bored', 'tache', (0, 0)), (39, 36, 4, 1, .4, 0, 'bored', 'tache', (0, 0)), (41, 33, 3, 7, .9, 0, 'wide', 'oh', (-1, 2)), (41, 33, 0, 5, .9, 0, 'wide', 'oh', (-1, 6)), (54, 21, 0, 0, 0, 0, 'shut', 'tache', (0, 5)), (42, 34, 0, 0, 0, 0, 'bored', 'tache', (0, -1))],
-    'windup': [(46, 40, -11, 0, 0, 2, 'cross', 'maw', (-2, -1)), (45, 43, -13, 0, 0, 2, 'cross', 'maw', (-2, 0))],
-    'attack': [(48, 30, 13, 6, .8, -1, 'cross', 'maw', (-3, 2)), (60, 16, 3, 0, 0, 2, 'shut', 'tache', (1, 9)), (48, 27, 2, 0, 0, 2, 'bored', 'tache', (0, 0))],
-    'hurt': [(49, 26, -7, 0, 0, -1, 'shut', 'tache', (-3, 4))],
-    'death': [(50, 25, -4, 0, 0, 0, 'shut', 'tache', (-2, 5)), (46, 39, 0, 0, .3, 0, 'wide', 'oh', (0, 3)), None, None, None],
+CROWN = ('.G.........', '.GG........', '.GQg.GG....', '.gGQgGQg..G', '.ggGGGGG.GG', '..qgGrGGGQg', '...qqggGrGg', '.....qqqggq', '........qq.')  # askew
+FALLEN = ('g...G...g', 'Gg.GQg.gG', 'gGgGQGgGg', 'qgGGrGGgq', '.qqgggqq.')
+SIGN = ('...44...........', '...434..........', '..444444444.....', '.4434433434444..', '44433333333333..', '.33323332332....', '..2222434.......', '......434.......', '.......434......', '.......434......', '........434.....', '........434.....', '.........434....', '.........434....', '..........434...', '..........434...', '...........33...')
+SKULL = ('..bbbb......', '.bbbbbbb....', 'bbbkkbbbbb..', 'bBBkkkBbbbbb', 'BBB.kBBbbkkb', '.BB..BBBBBB.', '......B.B.B.')  # a horse's, long in the jaw
+MIRE = {'4': C('bog', 3), '3': C('bog', 0), '2': C('bog', 0), 'b': C('weed', 4), 'B': C('weed', 3), 'k': C('bog', 0), 'g': C('gilt', 2), 'G': C('gilt', 2), 'Q': C('gilt', 3), 'q': C('gilt', 1), 'r': C('wine', 2),
+        'm': C('moss', 3), 'M': C('moss', 4), 'n': C('moss', 2)}
+BARE = dict(MIRE, **{'4': C('timber', 3), '3': C('timber', 2), '2': C('timber', 1), 'b': C('ivory', 3), 'B': C('ivory', 2), 'k': INK, 'g': C('gilt', 2), 'G': C('gilt', 3), 'Q': C('gilt', 4)})
+SEDGE = ('....M...', '.M..m...', '.mm.mm.M', '..mMmm.m', '..mMmmmm', '.nmmmnmn')
+KING = {  # w, h, lean, up, under, dx, crown (across, sunk by)
+    'idle': [(44, 31, 3, 0, 0, 0, 0, 4), (45, 30, 4, 0, 0, 0, 0, 4), (44, 31, 3, 0, 0, 0, 0, 4), (43, 32, 2, 0, 0, 0, 0, 5)],
+    'walk': [(49, 25, -1, 0, 0, 0, 0, 5), (39, 36, 5, 1, .4, 0, 0, 5), (41, 33, 4, 7, .9, 0, -1, 4), (41, 33, 0, 5, .9, 0, -1, 1), (54, 21, 1, 0, 0, 0, 0, 1), (42, 34, 2, 0, 0, 0, 0, 5)],
+    'windup': [(46, 40, -11, 0, 0, 2, 1, 5), (45, 43, -13, 0, 0, 2, 1, 5)],
+    'attack': [(48, 30, 13, 6, .8, -1, -3, 3), (60, 16, 3, 0, 0, 2, 0, 0), (48, 27, 3, 0, 0, 2, 0, 4)],
+    'hurt': [(49, 26, -7, 0, 0, -1, -2, 2)],
+    'death': [(50, 25, -4, 0, 0, 0, -1, 2), (46, 39, 0, 0, .3, 0, 0, 5)],
 }
 
 
 def king_slime(row, act, i):
-    s = Stage(72, 61)
-    key, cx, y0 = REGALIA, s.mid, s.floor
-    pose = KING[act][i]
-    if pose is None:
+    s, ramp, cx, y0 = Stage(72, 61), 'bog', 35.5, 60
+    if act == 'death' and i > 1:
         m = s.dome(cx, (56, 50, 40)[i - 2], (9, 6, 4)[i - 2], y0)
-        jelly(s, m, 'water', (cx + 2, y0 - 3), (8, 16))
+        gel(s, m, ramp, 2 if i < 4 else 1)
         if i == 2:
-            for a, d, r in ((-2.8, 24, 3), (-2.4, 30, 2.2), (-2.0, 26, 3.4), (-1.5, 33, 2.4), (-1.1, 27, 3.2), (-.7, 31, 2.4), (-.35, 25, 3), (-1.75, 40, 1.5)):
-                s.form(s.blob(cx + np.cos(a) * d, y0 - 5 + np.sin(a) * d, r, r), 'water', (5, 4, 3, 2))
-            s.map(cx - 6, y0 - 30, CROWN, key); s.map(cx - 17, y0 - 20, SIGN, key); s.map(cx + 8, y0 - 14, BOOT, key)
-        elif i == 3:
-            for x, y, r in ((-30, 1, 2), (29, 1, 2.4), (-26, 9, 1.4), (24, 12, 1.6)):
-                s.form(s.blob(cx + x, y0 - y, r, r), 'water', (5, 4, 3, 2))
-            s.map(cx - 14, y0 - 16, SIGN, key); s.map(cx + 8, y0 - 8, BOOT, key); s.map(cx - 3, y0 - 9, CROWN, key)
-        else:
-            s.map(cx - 16, y0 - 15, SIGN, key); s.map(cx + 9, y0 - 6, BOOT, key); s.map(cx - 3, y0 - 7, CROWN, key)
+            drops(s, cx, y0 - 5, ramp, [(np.cos(a) * d, -np.sin(a) * d, r) for a, d, r in ((-2.8, 24, 3), (-2.4, 30, 2.2), (-2.0, 26, 3.4), (-1.5, 33, 2.4), (-1.1, 27, 3.2), (-.7, 31, 2.4), (-.35, 25, 3), (-1.75, 40, 1.5))])
+        if i == 3:
+            drops(s, cx, y0, ramp, ((-30, 1, 2), (29, 1, 2.4), (-26, 9, 1.4), (24, 12, 1.6)))
+        for x, y, rows in ((-20, (22, 13, 12)[i - 2], SIGN), (6, (15, 8, 7)[i - 2], SKULL), (-4, (32, 8, 6)[i - 2], CROWN if i == 2 else FALLEN)):
+            sunk(s, m, cx + x, y0 - y, rows, BARE, BARE)
         return s.done()
-    w, h, lean, up, under, dx, eyes, lips, (kx, ky) = pose
+    w, h, lean, up, under, dx, kx, into = KING[act][i]
     cx, y0 = cx + dx, y0 - up
-    m = s.dome(cx, w * .78, h, y0, lean, under, 3.4) | s.dome(cx, w, h * .42, y0, lean * .3, under, 2.6)
-    tilted = lambda y: cx + lean * max(0., min(1., (y0 - y) / h)) ** 1.4
-    jelly(s, m, 'water', (tilted(y0 - h * .3) + 3, y0 - h * .28), (7, 14))
+    m = slump(s, cx, w * .8, h, y0, lean, under, 1.9, 4.4) | slump(s, cx, w, h * .4, y0, lean * .3, under, 2., 2.8)
+    gel(s, m, ramp, 3)
+    tilted = lambda y: cx + lean * max(0., min(1., y / h)) ** 1.4
+    side = -1 if row else 1  # from behind, all that is in it is the other way round
+    for x, wide in ((-3, 2.2), (4, .8)):  # light goes through it aslant
+        s.c.fill(shrink(m, 4) & (s.c.c == C(ramp, 1)) & (np.abs(s.x - tilted(h * .5) - x - (s.y - y0 + h * .5) * .55) < wide), ramp, 2)
+    silt = shrink(m, 2) & (s.y > y0 - h * .15 + 1.2 * np.sin(s.x * .33)) & (up == 0)  # what the bog lies on, it carries about
+    s.c.fill(silt, 'peat', 1)
+    s.c.fill(silt & ~move(silt, 0, 1), 'peat', 2)
+    flip = (lambda rows: [r[::-1] for r in rows]) if row else (lambda rows: rows)
+    put = lambda x, y, rows: sunk(s, m, tilted(y) + side * x - len(rows[0]) / 2, y0 - y, flip(rows), MIRE, BARE)
+    put(8, h * .36, SKULL)
+    ribs = np.zeros((s.n, s.n), bool)  # and the ribs of whatever drank there
+    rx, ry = tilted(h * .4) - side * 13, y0 - h * .42
+    for j, long in enumerate((.2, .27, .25, .16)):  # a spine that sags, and what hangs from it curves under
+        a = rx + side * j * 4
+        ribs |= s.limb((a, ry + j * .7, .5), (a + side * 2.4, ry + h * long * .5 + j * .7, .5), (a + side * 1.6, ry + h * long * .85 + j * .7, .5), (a - side * .4, ry + h * long + j * .7, .4))
+    ribs |= s.limb((rx - side * 3, ry + .6, .6), (rx + side * 4, ry - .4, .7), (rx + side * 14, ry + 2.6, .6))
+    ribs &= shrink(m, 2) & ~s.hand
+    s.c.fill(ribs, 'weed', 3)
+    s.c.fill(ribs & ~move(ribs, 0, 1), 'weed', 4)
+    s.hand |= ribs
+    if act != 'attack' or i != 1:
+        put(-12, h * .98, SIGN)
     top = int(np.where(m.any(1))[0][0])
-    inside = Cel(72, 72)
-    sy = round(y0 - max(15, h * .52)) + 1
-    if h > 22:
-        inside.map(round(tilted(sy + 8)) - 17, sy, SIGN, key)
-    by = round(y0 - h * .1) - 7
-    inside.map(round(tilted(by)) + 7, by, BOOT, key)
-    put = inside.a & shrink(m, 1)
-    s.c.c = np.where(put, inside.c, s.c.c); s.c.glow = np.where(put, -1, s.c.glow)
-    rising = .1 + .11 * i if act == 'idle' else .2
-    for x, y in ((-15, .12), (17, .3), (5, rising), (1, .1), (18, .14)):
-        px, py = round(cx + x * w / 44), round(y0 - h * y)
-        if shrink(m, 2)[py, px] and s.c.c[py, px] // 8 == RAMP['water']:
-            s.map(px - 1, py - 1, ('hl', 'l.'), dict(h=C('water', 5), l=C('water', 4)))
-    j = top + 4  # the light on its skin
-    left = int(np.where(m[j])[0][0]) + 2
-    for x, y in ((left, 2), (left, 3), (left + 1, 1), (left + 1, 2), (left + 2, 0), (left + 3, 0), (left + 2, 1), (left - 1, 5), (left - 1, 6)):
-        s.c.dot(x, j + y, C('water', 5))
-    if row == 0:
-        y = top + round(h * .2)
-        x = round(tilted(y + 2)) + 3
-        near, far = LORD[eyes]
-        s.map(x - 9, y, near, key); s.map(x + 2, y, far, key)
-        s.map(x - 1 - len(LIPS[lips][0]) // 2, y + len(near) + 1, LIPS[lips], key)
-    s.map(tilted(top) - 4 + kx, top - 6 - ky, CROWN, key)
+    peak = np.where(m[top + 1])[0].mean()
+    crust = m & ~move(m, 0, 2) & (s.y < y0 - h * .22)  # what grows on still water grows on it
+    grown = crust & (np.sin((s.x - cx + side * 3) * .55) + .6 * np.sin((s.x - cx) * .23 + 1) > .35)
+    s.c.fill(grown, 'moss', 3)
+    s.c.fill(grown & ~move(m, 0, 1), 'moss', 4)
+    s.hand |= grown
+    px = round(cx - side * w * .27)
+    s.map(px - 4, np.where(m[:, px])[0][0] - 5, flip(SEDGE), MIRE)
+    for x, long in ((.2, 6), (.27, 9), (.34, 5)):  # and hangs over its brow
+        px = round(tilted(h * .8) + side * w * x)
+        col = np.where(m[:, px])[0]
+        if len(col):
+            strand = s.limb((px, col[0], .6), (px + .8 * np.sin(px), col[0] + long, .5)) & m
+            s.c.fill(strand, 'moss', 3); s.hand |= strand
+    j = top + 4  # a hard light on its skin
+    left = int(np.where(m[j])[0][0]) + 3
+    for x, y in ((left, 2), (left, 3), (left, 4), (left + 1, 1), (left + 1, 2), (left + 2, 0), (left + 2, 1), (left + 3, 0), (left - 1, 6), (left - 1, 7)):
+        if shrink(m)[j + y, x]:
+            s.c.dot(x, j + y, C(ramp, 5)); s.hand[j + y, x] = True
+    rising = .12 + .12 * i if act == 'idle' else .2
+    for x, y in ((17, .3), (2, rising), (-6, .1)):
+        px, py = round(cx + side * x * w / 44), round(y0 - h * y)
+        if shrink(m, 3)[py, px] and not s.hand[py, px]:
+            s.map(px, py, ('hl', 'l.'), dict(h=C(ramp, 5), l=C(ramp, 4)))
+    crown = flip(CROWN)
+    sunk(s, m, peak - 5 + side * (kx + 1), top - 7 + into, crown, MIRE, BARE)
     if act == 'attack' and i == 1:
-        for x, y, r in ((-29, 8, 2), (30, 11, 2.2), (26, 18, 1.6), (-24, 15, 1.4), (31, 4, 1.4)):
-            s.form(s.blob(s.mid + x, y0 - y, r, r), 'water', (5, 4, 3, 2))
+        drops(s, s.mid, y0, ramp, ((-29, 8, 2), (30, 11, 2.2), (26, 18, 1.6), (-24, 15, 1.4), (31, 4, 1.4)))
     return s.done()
 
 

@@ -94,6 +94,10 @@ PAINTBOX = {
     'ivory':   ['6a5268', 'a18a84', 'd2bb9b', 'f0e0bd', 'fff9e4'],
     'gold':    ['6b2c3c', 'a34e30', 'd9852e', 'f4b63e', 'fcdb68', 'fff4b4'],
     'ember':   ['4a1a38', '6e2039', '982a3a', 'c13f38', 'e3673f', 'fba465'],
+    # what lies still until one is near (beasts.py): a slime's jelly, the bog, drowned linen
+    'gel':     ['153a42', '20574f', '39785a', '6aa561', 'a8ca74', 'ecf5c6'],
+    'bog':     ['172436', '24404a', '3b5c52', '628060', '9ba970', 'dedcaa'],
+    'linen':   ['2b3049', '47566a', '6b8086', '95a8a0', 'c2ccb8', 'e8e8d4'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}
