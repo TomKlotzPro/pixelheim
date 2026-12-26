@@ -154,7 +154,7 @@
    50
   ],
   "codex/told_turncoat_bowman.png": [
-   70,
+   68,
    51
   ],
   "codex/told_cutthroat.png": [
@@ -699,7 +699,7 @@
    "goblin_digger": {
     "drawing": [
      112,
-     81
+     80
     ],
     "part": [
      96,
@@ -731,7 +731,7 @@
    },
    "turncoat_bowman": {
     "drawing": [
-     98,
+     102,
      88
     ],
     "part": [

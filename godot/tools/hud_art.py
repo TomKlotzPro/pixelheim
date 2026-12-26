@@ -224,7 +224,7 @@ FACES = {
     "boneknight": (37, 19), "crab": (54, 42), "cutthroat": (38, 24), "dragon": (32, 72), "frost_drake": (32, 18), "frost_mammoth": (32, 33),
     "frost_wolf": (21, 34), "ghost": (29, 24), "goblin": (30, 32), "goblin_digger": (48, 28), "goblin_spear": (42, 22), "golem": (46, 32),
     "hollow_guard": (33, 24), "imp": (52, 30), "iron_demon": (50, 28), "king_slime": (70, 62), "mimic": (52, 37), "orc": (27, 26), "pirate": (48, 18),
-    "pirate_captain": (46, 24), "pirate_gunner": (62, 23), "shade": (49, 32), "skeleton": (41, 17), "slime": (37, 30), "troll": (36, 42),
+    "pirate_captain": (46, 24), "pirate_gunner": (62, 23), "shade": (49, 32), "skeleton": (41, 17), "slime": (25, 24), "troll": (36, 42),
     "turncoat": (43, 17), "turncoat_bowman": (55, 20), "wendigo": (28, 30), "wolf": (20, 24), "wyvern": (18, 52), "yeti": (28, 34),
 }
 

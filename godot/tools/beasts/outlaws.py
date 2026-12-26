@@ -341,10 +341,12 @@ def turncoat_bowman():
     p, I, C, W = Beast(), R('stone')[1:], SEA, R('timber')
     M = ['8b8ca6', '6c6c8a', '4b4a6b', '35324f', '241f38']
     # the quiver
-    p.form(tube((76, 40, 5.4), (90, 70, 5)), R('boot'), rough=.08, flow=65, cast=1)
-    for x, y, c in ((70, 27, 'cf6a50'), (75, 24, 'efe2c0'), (80, 27, 'a94343')):
-        p.form(brush([(x + 3, y + 12), (x, y)], 1.6, 1.6, 1.6), W[1:], cast=0)
-        p.form(poly((x - 3, y - 2), (x + 1, y - 4), (x + 3, y + 4), (x - 1, y + 5)), [mix(c, 'fffaf0', .4), c, mix(c, INK, .35)], cast=1)
+    for x, y, c in ((86, 13, 'cf6a50'), (92, 9, 'efe2c0'), (97, 14, 'a94343')):
+        p.form(brush([(x + 1, y + 14), (x, y)], 1.8, 1.8, 1.8), W[1:], cast=0)
+        p.form(poly((x - 3, y - 1), (x, y - 5), (x + 3, y - 1), (x + 3.4, y + 7), (x + .6, y + 9), (x - 2.4, y + 7)), [mix(c, 'fffaf0', .4), c, mix(c, INK, .35)], cast=1)
+        p.line([(x, y - 3), (x + 1, y + 8)], mix(c, INK, .5))
+    p.form(tube((92, 27, 6), (91, 50, 5.4), (89, 70, 4.8)), R('boot'), rough=.08, flow=85, cast=2)
+    p.form(brush([(85, 27), (92, 29), (99, 27)], 3, 3.4, 3), R('boot')[1:], cast=1)
     leg(p, (58, 64), (49, 78), (48, 96), CLOTH[1:] + ['211a30'], R('boot')[1:], .94)
     leg(p, (68, 64), (71, 79), (76, 96), CLOTH, R('boot'), .98)
     # the bow, bent
