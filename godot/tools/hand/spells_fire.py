@@ -87,24 +87,24 @@ def flame():
         t, cel = i / 8, Cel(16, 24)
         lean = wave(t, .1, 1.5)
         burn(cel, [
-            (lick(x - 2.2, 20, 8 + wave(t, .5, 2), .7, t, .2, -2.6 + lean * .4), [2.6, 2.4, 1.6, .7]),
-            (lick(x + 2.4, 20, 7 + wave(t, .0, 2), .7, t, .7, 2.8 + lean * .4), [2.4, 2.2, 1.5, .7]),
-            (lick(x, 19.4, 15 + wave(t, .25, 1.6), 3, t, .1, lean), [3.4, 4.4, 2.7, .6]),
+            (lick(x - 2.4, 19.6, 9.5 + wave(t, .5, 1.8), 1.2, t, .2, -1.3 + lean * .4), [2, 2.2, 1.5, .7]),
+            (lick(x + 2.6, 19.6, 8 + wave(t, .0, 1.8), 1.2, t, .7, 1.5 + lean * .4), [1.8, 2, 1.4, .7]),
+            (lick(x, 19.2, 15 + wave(t, .25, 1.6), 3, t, .1, lean), [2.8, 4.2, 2.7, .6]),
         ], FIRE[:4])
-        cel.fill(deep(cel, lick(x, 19.4, 5.5 + wave(t, .6, .8), 1, t), [2, 1.6, .8]) > 0, *FIRE[4])
+        cel.fill(deep(cel, lick(x, 18.6, 5.5 + wave(t, .6, 1.2), 1.4, t), [1.3, 1.9, .8]) > 0, *FIRE[4])
         u = (t + .45) % 1
         if u < .7:
             tip = x + lean + 2.8 * np.sin(TAU * (.8 - t + .1))
             burn(cel, [(curve((tip - 1.5 * u, 5 - 4 * u), (tip - 2.4 * u, 2.6 - 4 * u)), [1.6 - .9 * u, .8])], COOLING[1:])
         frames.append(clean(cel))
-    return {'frames': frames, 'fps': 12, 'loop': True, 'glow': False, 'at': [8, 15]}
+    return {'frames': frames, 'fps': 12, 'loop': True, 'glow': False, 'at': [8, 14]}
 
 
 def embers():
     """Licks that cling to who burns, and what flies up off them."""
     frames, n = [], 10
     # where each is born, how high it climbs, how it drifts, its lag
-    motes = [(6, 25, 22, -3, .0), (17, 24, 22, 3, .35), (11, 20, 18, 2, .62), (3, 19, 14, -1, .8), (20, 15, 13, 2, .15), (14, 27, 20, -4, .5)]
+    motes = [(6, 25, 22, -3, .0), (17, 24, 22, 3, .35), (11, 20, 18, 2, .62), (3, 19, 14, -1, .8), (18, 15, 13, 2, .15), (14, 27, 20, -4, .5)]
     for i in range(n):
         t, cel = i / n, Cel(24, 32)
         for x, foot, lag, high in ((4.5, 30, 0, 9), (16.5, 20, .25, 9), (19, 30, .5, 10.5), (11.5, 30, .75, 7)):
@@ -123,20 +123,17 @@ def embers():
 def smoke():
     frames, n = [], 8
     # where each ball starts and ends, its size at its fullest, the frame it is gone at; the far ones first
-    balls = [((18, 21), (24, 3), 4.6, 7.2), ((13, 21), (8, 6), 5.2, 8.6), ((21, 23), (27, 15), 6, 6.2), ((10, 24), (4, 18), 5.6, 5.4), ((15.5, 22), (17, 11), 7.6, 7.9)]
+    balls = [((18, 21), (24, 3), 4.6, 7.6), ((13, 21), (8, 5), 5.2, 8.8), ((21, 23), (27, 14), 6, 6.6), ((10, 24), (4, 17), 5.6, 5.8), ((15.5, 22), (17, 10), 7.6, 8.2)]
     for i in range(n):
         cel = Cel(32, 32)
         for a, b, r, gone in balls:
-            u = min(1, (i + .6) / gone)
-            if u >= 1:
+            u = (i + .6) / gone
+            size = r * min(1, .64 + .3 * i) * min(1, 1.45 * (1 - u) + .12)
+            if u >= 1 or size < 1.1:
                 continue
             x, y = (a[k] + (b[k] - a[k]) * ease(u) for k in (0, 1))
-            size = r * min(1, .64 + .3 * i) * (1 - max(0, u - .45) ** 1.3 * 1.5)
-            bite = ball(cel, x + size * (1.5 - u), y + size * (1.6 - 1.1 * u), size * 1.05) if u > .5 else np.full((32, 32), -99.)
-            whole = np.minimum(ball(cel, x, y, size), -bite) > 0
-            cel.fill(whole, 'ash', 2)
-            cel.fill(whole & disc(cel, x - size * .24, y - size * .28, size * .9), 'ash', 3)
-            cel.fill(whole & disc(cel, x - size * .34, y - size * .42, size * .56), 'ash', 4)
+            for tone, part in (2, disc(cel, x, y, size)), (3, disc(cel, x - size * .24, y - size * .28, size * .9)), (4, disc(cel, x - size * .34, y - size * .42, size * .56)):
+                cel.fill(part & disc(cel, x, y, size), 'ash', tone)
         frames.append(clean(cel))
     return {'frames': frames, 'fps': 14, 'glow': False, 'at': [16, 20]}
 
@@ -267,40 +264,38 @@ def divine_fire():
 
 
 def sun_burst():
-    """A disc of light that opens from within into a ring, thick on the side the light comes from, its flares running round it."""
+    """A disc of light that opens from within into a ring, thick on the side the light comes from, its flares running round it; what is left draws back there."""
     n, frames, c = 8, [], 23.5
     for i in range(n):
         cel = Cel(48, 48)
-        r = (10, 17.5, 19.6, 21, 22, 22.7, 23.1, 23.4)[i]
-        hole, off = (0, 0, 10.5, 15.6, 18.4, 20.2, 21.4, 22.4)[i], (0, 0, 3.4, 3.4, 2.9, 2.5, 2, 1.5)[i]
+        r = (10, 17.5, 19.6, 21, 22, 22.7, 23, 23.3)[i]
+        hole, off = (0, 0, 10.5, 16, 18.6, 21.2, 22.9, 24.4)[i], (0, 0, 3.4, 3.7, 3.1, 3.1, 2.9, 2.8)[i]
         rim = np.minimum(ball(cel, c, c, r), -ball(cel, c + off, c + off, hole)) if hole else ball(cel, c, c, r)
         if 0 < i < 5:
-            for a, long, high, wide in ((250, 74, 4.4, 3.4), (20, 40, 3, 2.4), (95, 62, 3.6, 2.6), (170, 34, 2.4, 2)):
+            for a, long, high, wide in ((250, 74, 4.4, 3.4), (20, 40, 3, 2.4), (95, 62, 3.6, 2.6), (170, 34, 2.4, 2))[:5 - i]:
                 a += 16 * i
                 rim = np.maximum(rim, deep(cel, arc(c, c, r - 2, min(r + high, 23.2), a, a + long), [wide, wide * .8, .7]))
-        for a, wide in ((352, 3), (268, 2.2)) if i > 4 else ():  # what is left breaks, unevenly
-            x, y = c + r * np.sin(np.radians(a)), c - r * np.cos(np.radians(a))
-            rim = np.minimum(rim, -ball(cel, x, y, wide * (i - 4)))
-        bands(cel, rim, LIGHT if i < 4 else LIGHT[:4] if i < 6 else LIGHT[:3], (0, 1, 2, 3.2, 5) if i else (0, .1, 1, 2, 3.4))
+        bands(cel, rim, LIGHT if i < 4 else LIGHT[:4] if i < 6 else LIGHT[:3] if i < 7 else LIGHT[1:2], (0, 1, 1.9, 3, 4.6) if i else (0, 1, 1.8, 2.6, 3.6))
         frames.append(clean(cel))
     return {'frames': frames, 'fps': 18, 'glow': False, 'at': [24, 24]}
 
 
 def light_ring():
-    frames, x = [], 11.5
+    """A hoop of light, a glint running round it, and the ripples it leaves in the air behind."""
+    frames, x, y = [], 11.5, 7
     for i in range(6):
         t, cel = i / 6, Cel(24, 24)
         for lag in (.5, 0):
             u = (t / 2 + lag) % 1
-            rx, ry, y = 8 - 5 * u, 3.6 - 2.2 * u, 10 + 11 * u
-            cel.fill(disc(cel, x, y, rx, ry) & ~disc(cel, x, y - .4, rx - 1.4, ry - 1), *LIGHT[1 if u < .5 else 0])
-        whole, hole = disc(cel, x, 7.5, 10.4, 5.6), disc(cel, x, 8.4, 6.8, 2.6)
-        cel.fill(whole & ~hole, *LIGHT[0])
-        cel.fill(disc(cel, x, 7.5, 9.5, 4.8) & ~disc(cel, x, 8.5, 7.6, 3.4), *LIGHT[1])
-        cel.fill(disc(cel, x, 6.8, 9, 4) & ~disc(cel, x, 8.2, 8, 3.6), *LIGHT[3])
-        cel.fill(disc(cel, x + 8.6 * np.cos(TAU * t), 7.5 + 4 * np.sin(TAU * t), 2.6, 1.8) & whole & ~hole, *LIGHT[4])
+            rx, ry, back = 8.2 - 5 * u, 3.2 - 1.2 * u, 11.6 + 9.4 * u
+            cel.fill(disc(cel, x, back, rx, ry) & ~disc(cel, x, back - 2 + .6 * u, rx * 1.04, ry), *LIGHT[2 if u < .3 else 1 if u < .7 else 0])
+        whole, hole = disc(cel, x, y, 10.6, 5.4), disc(cel, x, y + 1, 6.9, 2.3)
+        cel.c = np.where(grow(whole), -1, cel.c)
+        for tone, mask in (0, whole), (1, disc(cel, x, y, 9.6, 4.5)), (3, disc(cel, x, y - .5, 9.2, 3.9) & ~disc(cel, x, y + 1.4, 8, 3.4)):
+            cel.fill(mask & ~hole, *LIGHT[tone])
+        cel.fill(disc(cel, x + 8.6 * np.cos(TAU * t), y + 3.7 * np.sin(TAU * t), 2.6, 1.9) & disc(cel, x, y, 9.6, 4.5) & ~hole, *LIGHT[4])
         frames.append(clean(cel))
-    return {'frames': frames, 'fps': 14, 'loop': True, 'glow': False, 'at': [12, 8]}
+    return {'frames': frames, 'fps': 14, 'loop': True, 'glow': False, 'at': [12, 7]}
 
 
 def spark():
