@@ -1541,8 +1541,8 @@ fit-title-entrance | title --title-at 2.6 overflow --lang fr | open=title_screen
 # and no foe is in it.
 title-scene | title | open=title_screen paused=true mobs=0 titlescene=17:46 over 40.5,21\.[23] folk 10 | title town
 title-keyart | title keyart --wait 2 | open=title_screen titlescene=17:45 over 40.5,21\.[23] folk 10 held | title town
-title-night | title --title-clock 60 --wait 2 | open=title_screen titlescene=20:2\d over 5\d\.\d,\d+\.\d folk \d+ lamplight=posts 20/20 panes [1-9]\d* flames 0 beams 0 | title town night
-title-still | title still --title-clock 30 --wait 2 | open=title_screen titlescene=19:\d\d over 40.5,21\.[23] folk 10 lamplight=posts \d+/20 panes [1-9]\d* flames 0 beams 0 | title town
+title-night | title --title-clock 60 --wait 2 | open=title_screen titlescene=20:2\d over 5\d\.\d,\d+\.\d folk \d+ lamplight=posts 16/16 panes [1-9]\d* flames 0 beams 0 | title town night
+title-still | title still --title-clock 30 --wait 2 | open=title_screen titlescene=19:\d\d over 40.5,21\.[23] folk 10 lamplight=posts \d+/16 panes [1-9]\d* flames 0 beams 0 | title town
 fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen lang title
 # Its English twin (PIX-228): the first night's two words and the ribbon
 # laid out in the other words.
