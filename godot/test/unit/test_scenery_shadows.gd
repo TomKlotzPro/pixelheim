@@ -2,7 +2,7 @@ extends GutTest
 ## The scenery's shadows (PIX-449): under each tree, bush and lamp and off
 ## each house, one group on the ground of a map under the sky, under the
 ## cliffs, the crowns and the houses, over what lies flat; houses that
-## touch cast one shadow; gone at night; none indoors.
+## touch cast one shadow; none indoors.
 
 
 var _tier := 0
@@ -43,15 +43,6 @@ func test_the_village_lays_its_shadows_on_the_ground() -> void:
 		assert_has(view.house_shadows, Rect2(rect.position * MapView.TILE, rect.size * MapView.TILE), "the house at %s casts its own" % rect)
 	for child: Node in view.ground.get_children().slice(group.get_index() + 1):
 		assert_true(child is TileMapLayer, "%s, lying flat, is under the shadows" % child)
-
-
-func test_they_go_at_night_and_come_back_by_day() -> void:
-	var view := _draw("town")
-	var group: CanvasGroup = view.layers["shadows"]
-	view.set_night(true)
-	assert_false(group.visible, "the lamps take over")
-	view.set_night(false)
-	assert_true(group.visible, "the sun again")
 
 
 func test_a_room_casts_none() -> void:

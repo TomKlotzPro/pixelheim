@@ -229,6 +229,7 @@ uniform bool snow_edge = false;
 const float SNOW_FRAY = 0.45;
 const float SNOW_FRAYS = 0.7;
 const vec3 SNOW_TINT = vec3(0.80, 0.84, 0.90);
+const vec3 MOON_SNOW = vec3(1.22, 1.2, 1.02);
 const vec3 STONE_TINT = vec3(0.56, 0.56, 0.58);
 const vec3 TRODDEN_TINT = vec3(0.62, 0.52, 0.4);
 const vec3 HEALED_TINT = vec3(0.50, 0.40, 0.31);
@@ -481,8 +482,12 @@ void fragment() {
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {
 		base.rgb = moonlit_land(base.rgb, (dirt || turf ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
 	}
-	// (Never over its foam, its lip or its reeds.)
 	float moon = smoothstep(0.5, 1.0, sun.w);
+	// Snow gives the moon back.
+	if (sun.w > 0.0 && kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT)) {
+		base.rgb *= mix(vec3(1.0), MOON_SNOW, sun.w);
+	}
+	// (Never over its foam, its lip or its reeds.)
 	bool open_water = !iced && (inland == INLAND_WATER || sea == SEA_WATER);
 	if (open_water && moon > 0.0) {
 		vec4 silver = moon_stroke(floor(world_pos));

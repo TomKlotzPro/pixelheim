@@ -3,7 +3,9 @@ shader_type canvas_item;
 // and the HUD: heat haze shivering the Ash a pixel at a time, low fog rolling
 // over the Mire, frost creeping in from the edges of the view in the
 // Frostgate, a sea mist on the coast, rain's grey veil, and last the colour
-// mood (Weather.MOODS: a tint, saturation and contrast). Each air comes in
+// mood (Weather.MOODS: a tint, saturation and contrast); and at night the
+// moon through the clouds, the land in shade but for its patches of light.
+// Each air comes in
 // by its weight, so crossing into a region fades it in. Fog and frost take
 // the hour's light, so they darken at night. Art pixels stay whole: the
 // frost's ragged rim is dithered in 2px blocks like the clouds', the fog is
@@ -12,9 +14,11 @@ shader_type canvas_item;
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/cloud_shape.gdshaderinc"
 
+global uniform vec4 sun;
 uniform sampler2D screen : hint_screen_texture, filter_nearest;
-uniform sampler2D noise : filter_linear, repeat_enable;
+uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
 // The world under the screen: its top-left corner and size, in pixels.
 uniform vec2 view_origin;
 uniform vec2 view_size = vec2(320.0, 180.0);
@@ -34,6 +38,12 @@ const vec3 FOG = vec3(0.8, 0.88, 0.8);
 const vec3 RIME = vec3(0.7, 0.83, 0.98);
 const vec3 MIST = vec3(0.9, 0.95, 1.0);
 const vec3 LUMA = vec3(0.299, 0.587, 0.114);
+// How much more of the sky the clouds cover at night, and what the land is
+// multiplied by under them; a lamp's light, warmer than any moonlit thing by
+// WARM, takes none of it.
+const float NIGHT_COVER = 0.12;
+const vec3 NIGHT_SHADE = vec3(0.64, 0.7, 0.84);
+const vec2 WARM = vec2(0.0, 0.16);
 // How far frost reaches in from the edges, in pixels, at most.
 const float FROST_REACH = 36.0;
 // How strong a haze band must be to shift its row: most rows hold still.
@@ -67,6 +77,11 @@ void fragment() {
 		at.x += (band > HAZE ? 1.0 : (band < -HAZE ? -1.0 : 0.0)) * per_px.x;
 	}
 	vec3 c = to_display(texture(screen, at).rgb);
+	// The moon (`sun`'s w, LightRig.moon) comes through the clouds in patches.
+	if (sun.w > 0.0) {
+		float shade = cloud_shadow(noise, px, NIGHT_COVER) * sun.w * (1.0 - smoothstep(WARM.x, WARM.y, c.r - c.b));
+		c *= mix(vec3(1.0), NIGHT_SHADE, shade);
+	}
 	// Low fog rolling over the Mire, longer than it is tall.
 	if (mire > 0.0) {
 		vec2 drift = vec2(world_time * 5.0, world_time * 1.2);

@@ -4,8 +4,8 @@ extends MapLayer
 ## The scenery's shadows on the ground (PIX-449): a soft one under each
 ## tree, bush and lamp's foot and a slanted one off each house, all falling
 ## the same way and following the day (DayNight.sun, handed to the shaders
-## by LightRig): short and darkest at noon, longer and fainter low, none at
-## night when the lamps take over. MapView's `shadows` units, once every
+## by LightRig): short and darkest at noon, longer and fainter low, the
+## moon's at night. MapView's `shadows` units, once every
 ## other unit has drawn what stands and said where it casts (MapLayer.cast,
 ## `view.casters`); the houses it reads off their plan. A map's standing
 ## pieces are one mesh and its houses another, each shadow four vertices
@@ -16,9 +16,6 @@ extends MapLayer
 ## the sun's uniform. It lies on the ground under every actor, so it never
 ## darkens a hero seen under a tree (PIX-429), over what lies
 ## flat there and under the cliffs, the forest's crowns and the houses.
-## Shade's Puny World trees and rocks have a shadow in their art (a dark
-## oval under each) and cast none of ours; his Medieval Age art and the
-## pieces drawn in code have none.
 
 ## A house's drawing is the ground it stands on seen from the front and
 ## above (its footprint, behind the front wall) and its height: these
@@ -103,14 +100,6 @@ static func cast_art(view: MapView, art: String, bottom_left: Vector2) -> void:
 			cast(view, bottom_left + Vector2(HamletArt.cells_wide(art) * TILE / 2.0, -1), wide, inked.size.y)
 		return
 	cast(view, bottom_left + Vector2(inked.get_center().x, inked.end.y - HamletArt.size(art).y), inked.size.x, inked.size.y)
-
-
-## Gone at night, when the lamps take over: the sun's strength is none
-## then, and the group's pass rests.
-func set_night(view: MapView, night: bool) -> void:
-	var group: Node = view.layers.get("shadows")
-	if group != null and is_instance_valid(group):
-		(group as CanvasItem).visible = not night
 
 
 ## The map's shadows: what stands (laid in `standing`), then the houses, in

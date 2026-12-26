@@ -23,7 +23,7 @@ const GOLD := Color(1.06, 0.97, 0.82)
 const PEACH := Color(1.0, 0.84, 0.68)
 const ROSE := Color(0.85, 0.665, 0.665)
 const VIOLET := Color(0.55, 0.49, 0.68)
-const NIGHT := Color(0.28, 0.345, 0.6)
+const NIGHT := Color(0.31, 0.385, 0.655)
 ## Under the mountain and in caves: a cold dark the torches warm.
 const UNDERGROUND := Color(0.36, 0.34, 0.46)
 ## The Night of Ash: the sky red with the burning village.
