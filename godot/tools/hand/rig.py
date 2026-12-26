@@ -24,7 +24,7 @@ FACINGS = ('front', 'side', 'back')
 TABLE, COLUMNS = {}, 0
 for _name, _n, _fps, _loop in (('idle', 4, 4, True), ('walk', 6, 10, True), ('give', 2, 6, False), ('sword', 5, 14, False),
                                ('bow', 4, 10, False), ('staff', 4, 10, False), ('drink', 2, 5, False),
-                               ('hurt', 2, 10, False), ('death', 4, 7, False), ('slam', 5, 14, False), ('roll', 4, 20, False)):
+                               ('hurt', 2, 10, False), ('death', 4, 7, False), ('slam', 5, 14, False), ('roll', 4, 20, False), ('reach', 2, 6, False)):
     TABLE[_name] = {'at': COLUMNS, 'frames': _n, 'fps': _fps, 'loop': _loop}
     COLUMNS += _n
 
@@ -88,6 +88,7 @@ FRONT = {
         _p(main=(3, -2), off=(-3, -2), drop=6, head=(0, 3), over='mo', feet=((1, 2), (-1, 2)), turn=2, shut=True),
         _p(main=(0, -1), off=(0, -1), drop=5, head=(0, 2), feet=((-1, 0), (1, 1)), shut=True, tuck=True),
         _p(main=(-2, -1), off=(2, -1), drop=3, head=(0, 1), feet=((-1, 0), (1, 0)))],
+    'reach': [_p(main=(-2, 2), off=(1, 0), drop=4, lean=-1, head=(0, 2), feet=((-1, 0), (1, 0)), angle=180), _p(main=(-4, -5), angle=180, lean=-1)],  # down to a thing, then up with it
 }
 SIDE = {
     'idle': [_p(), _p(drop=1), _p(drop=1), _p(shut=True)],
@@ -131,6 +132,7 @@ SIDE = {
         _p(main=(8, -3), off=(8, -3), drop=6, lean=3, head=(1, 2), feet=((6, 1), (7, 1)), turn=2, shut=True, tuck=True),
         _p(main=(8, -3), off=(8, -3), drop=6, lean=3, head=(1, 2), feet=((6, 1), (7, 1)), turn=3, shut=True, tuck=True),
         _p(main=(9, 2), off=(-5, -4), drop=4, lean=4, head=(1, 1), feet=((-5, 0), (4, 0)))],
+    'reach': [_p(main=(9, 3), off=(-3, -1), drop=4, lean=3, head=(1, 2), feet=((-4, 0), (3, 0)), angle=0), _p(main=(9, -5), angle=0, lean=1)],
 }
 
 # From behind, everything is the front turned round, but a blow goes away from us: up the picture. (Written as the front

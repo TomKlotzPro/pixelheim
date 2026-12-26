@@ -9,6 +9,9 @@ extends Node
 ## the maps is one new row. A feature's things are its own (Feature.prompt_at
 ## and Feature.interact), asked after these.
 
+## What the hero bends to take as E does.
+const TAKEN_BY_HAND: Array[StringName] = [&"lantern", &"chest", &"find", &"patch", &"post_box"]
+
 var interaction: Interaction
 var world: World:
 	get:
@@ -140,6 +143,8 @@ func takes(cell: Vector2i) -> StringName:
 ## E on the `kind` of thing on `cell`.
 func use(kind: StringName, cell: Vector2i) -> void:
 	if not (rows[kind].has("later") and _not_tonight()):
+		if kind in TAKEN_BY_HAND and not world.player.gait.walking:
+			world.player.drawing.play("reach")
 		rows[kind]["use"].call(cell)
 
 
@@ -244,6 +249,7 @@ func open_chest(chest: Dictionary) -> void:
 		world.foes.mimic_wakes(sprite, chest)
 		return
 	ChestsLayer.show_chest(sprite, true)
+	ChestsLayer.spring_open(sprite)
 	Sound.play("chest_open")
 	# What it held rises out of it.
 	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING, true, true)

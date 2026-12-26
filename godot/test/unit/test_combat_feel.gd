@@ -559,6 +559,18 @@ func test_a_roll_goes_head_over_heels_unless_motion_is_reduced() -> void:
 	GameState.settings.reduce_motion = false
 
 
+## Bending to what they take, or holding a rod out, plays out before they
+## stand again.
+func test_a_hand_put_out_is_not_cut_short() -> void:
+	var hero := _hero()
+	hero.drawing.play("reach")
+	hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
+	assert_true(hero.drawing.reaching())
+	hero.sprite.stop()
+	hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
+	assert_true(hero.sprite.animation.begins_with("idle"), "done, they stand")
+
+
 ## Before PIX-439 a swing begun in a roll locked the hero for good: the
 ## roll's walk paused the sprite, so the swing's animation never finished.
 func test_no_swing_or_cast_starts_during_a_roll() -> void:

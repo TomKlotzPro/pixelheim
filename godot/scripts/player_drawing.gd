@@ -140,9 +140,15 @@ func play(anim: String, pace := 1.0) -> void:
 
 ## A hand out to who they face, as a letter or a thing changes hands
 ## (Npc.hold_out).
-func hold_out() -> void:
-	play("give")
+func hold_out(pose := "give") -> void:
+	play(pose)
 	hero.sprite.frame = 1
+
+
+## Down to a thing they take and up with it, or a rod held out: they stand
+## again after.
+func reaching() -> bool:
+	return hero.sprite.animation.begins_with("reach") and hero.sprite.is_playing()
 
 
 ## Squashes or stretches the hero to `shape`, leaning `lean` toward the way

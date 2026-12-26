@@ -112,7 +112,8 @@ func _stride(input: Vector2, from: Vector2, delta: float) -> void:
 		hero.drawing.play("idle" if hero.drinking == "" else "drink")
 	elif not gait.walking:
 		if hero.drinking == "":
-			hero.drawing.play("idle")
+			if not hero.drawing.reaching():
+				hero.drawing.play("idle")
 		elif not hero.sprite.animation.begins_with("drink"):
 			hero.drawing.play("drink")
 

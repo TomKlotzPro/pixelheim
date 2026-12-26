@@ -263,6 +263,8 @@ def shield(shape, facing, column):
         x += {'front': 2, 'side': 3, 'back': -1}[facing]
         if shape == 'orb':
             x, y = x + {'front': 4, 'side': 5, 'back': -4}[facing], y - 9 + int(round(math.sin(column * math.pi / 2)))
+    if p['action'] in ('roll', 'reach'):  # crouched, it stands on the ground
+        y = min(y, rig.GROUND - 2 - h + h // 2)
     c.map(x - w // 2, y + 1 - h // 2, rows, S)
     c.outline()
     return c
