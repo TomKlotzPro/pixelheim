@@ -68,8 +68,6 @@ var _dawning := false
 var _said := {}
 ## Seconds until the next look for a hero in town with the run home next.
 var _watch_left := 0.0
-## What the scale in the fountain built, said once the day begins.
-var _built := ""
 
 
 ## Whether the night runs.
@@ -488,7 +486,7 @@ func jump_to(target: int) -> void:
 # ---- Dawn ---------------------------------------------------------------------
 
 ## Fafnyr stands down (Foes.stood_down): the night is won. The hush, the
-## night's ends tied (the ledger, the fountain: Questing.bells_dawn), and
+## night's ends tied (the ledger: Questing.bells_dawn), and
 ## after a breath the dawn over the square, then the collar, then the day.
 func dragon_spent(enemy: Node) -> void:
 	if _dawning:
@@ -499,7 +497,9 @@ func dragon_spent(enemy: Node) -> void:
 	foes.stood += 1
 	Sound.stop_music()
 	world.soundscape.hush(Foes.BOSS_HUSH_S)
-	_built = GameState.questing.bells_dawn()
+	GameState.questing.bells_dawn()
+	# The fight's last lines go with it (they came up after the credits).
+	world.messages.clear()
 	_slump(enemy)
 	world.messages.flash(String(Bells.data()["won"]))
 	var visit: MapView = world.view
@@ -581,7 +581,7 @@ func _day() -> void:
 	world.camera_rig.follows = true
 	await world.hushed_build(true)
 	world.go(world.load_map("town"), Town.square() + Vector2i(0, 4), Passage.CUT)
-	world.messages.log_lines([said] + ([_built] if _built != "" else []))
+	world.messages.log_lines(said)
 
 
 ## A hero who falls tonight wakes in the inn's doorway, whole, the beat
@@ -686,16 +686,16 @@ class Wheel:
 	const SPEED := 150.0
 	var target: Node
 	var damage := 0
+	## How far it rolls for an eighth of a turn, in pixels.
+	const EIGHTH := 7.0
 	var _sprite: Sprite2D
+	var _rolled := 0.0
 
 	func _ready() -> void:
 		z_index = 5
-		var icon := ItemIcons.texture("cheese_wheel")
-		if icon != null:
-			_sprite = Sprite2D.new()
-			_sprite.texture = icon
-			_sprite.scale = Vector2.ONE * 0.75
-			add_child(_sprite)
+		_sprite = WorldArt.sprite("things", "cheese")
+		_sprite.position.y = 8.0
+		add_child(_sprite)
 
 	func _physics_process(delta: float) -> void:
 		if not is_instance_valid(target) or target.dying:
@@ -709,9 +709,7 @@ class Wheel:
 			return
 		var step := minf(SPEED * delta, to.length())
 		position += to.normalized() * step
-		rotation += step / 6.0 * signf(to.x if absf(to.x) > 0.1 else 1.0)
-
-	func _draw() -> void:
-		if _sprite == null:
-			draw_circle(Vector2.ZERO, 5.0, Color("e8c45a"))
-			draw_circle(Vector2(1, -1), 1.5, Color("b89434"))
+		_rolled += step / EIGHTH * signf(to.x if absf(to.x) > 0.1 else 1.0)
+		_sprite.texture = WorldArt.texture("things", "cheese", posmod(int(_rolled), 8))
+		# It takes the cobbles as it comes.
+		_sprite.position.y = 8.0 - absf(sin(_rolled * PI / 4.0)) * 3.0

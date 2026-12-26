@@ -103,7 +103,10 @@ func plan(view: MapView, slices: Slicer) -> void:
 					if view.solid_scatter.has(cell):
 						view.solid_scatter.erase(cell)
 						view.data.covered.erase(cell))
-	elif _row_stands(view):
+		return
+	if _bench_stands(view):
+		slices.add("plan_bench", func() -> void: view.data.covered[Homecoming.bench() + Vector2i.RIGHT] = true)
+	if _row_stands(view):
 		slices.add("plan_lanterns", func() -> void:
 			for cell in row():
 				view.data.covered[cell] = true)
@@ -112,7 +115,17 @@ func plan(view: MapView, slices: Slicer) -> void:
 func build(view: MapView, slices: Slicer) -> void:
 	if view.data.id == "overworld":
 		slices.add("hollow", func() -> void: _draw_hollow(view))
-	elif _row_stands(view):
+		return
+	if _bench_stands(view):
+		slices.add("bench", func() -> void:
+			# He sits on its left half, the other kept for company.
+			var bench := WorldArt.sprite("things", "bench_wide")
+			bench.position = MapView.center(Homecoming.bench()) + Vector2(TILE / 2.0, 6)
+			bench.material = MapLayer.see_through_material()
+			bench.add_to_group("decor")
+			view.actors.add_child(bench)
+			block(view, Homecoming.bench() + Vector2i.RIGHT))
+	if _row_stands(view):
 		slices.add("remembers", func() -> void:
 			# One light for the five: with one each, too many reach the hall's
 			# front (test_night_light).
@@ -138,6 +151,12 @@ static func row() -> Array[Vector2i]:
 ## answer, and it is no Night of Bells (which sets out its own).
 static func _row_stands(view: MapView) -> bool:
 	return view.data.id == "town" and Homecoming.chosen(GameState.progression) != "" and GameState.progression.bells == Bells.NONE
+
+
+## Whether Morvax's bench stands by the fountain: from the morning he waits
+## there with his question, and kept for him whatever he is answered.
+static func _bench_stands(view: MapView) -> bool:
+	return view.data.id == "town" and Homecoming.dragon_done(GameState.progression) and GameState.progression.bells == Bells.NONE
 
 
 ## Fafnyr on the forge or gone from it: made the first time he is there. He

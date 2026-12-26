@@ -316,7 +316,7 @@ func brings(hero: HeroState) -> Dictionary:
 		note = Text.t("+1 bonus skill point, to spend beyond the tree (Stats)")
 	# Large reading text says them shorter: their pictures say the rest.
 	return {
-		"acorn": Text.t("+1 skill") if _large else Text.t("+1 skill point"),
+		"acorn": Text.t("+1 bonus") if _large else Text.t("+1 bonus skill point"),
 		"heart": ("+%d" if _large else Text.t("+%d max health")) % int(growth["maxHp"]),
 		"bolt": "+%d" % int(growth["maxMp"]) if _large else Text.t("+%d max %s") % [int(growth["maxMp"]), Text.t("Mana" if Catalog.role(hero.role_id)["resource"] == "mana" else "Energy").to_lower()],
 		"star": (Text.t("+%d stats") if _large else Text.t("+%d stat points")) % Bestiary.stat_points_per_level(),

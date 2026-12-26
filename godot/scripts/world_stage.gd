@@ -83,6 +83,7 @@ func mountain_shakes(npc: Dictionary, lines: Array) -> void:
 	world.camera_rig.shake(8.0, 1.4)
 	Sound.play("rumble")
 	Sound.play("distant_roar")
+	GameState.world.steps = Bells.dusk(GameState.world.steps)
 	await get_tree().create_timer(1.0, false).timeout
 	if not is_inside_tree():
 		return

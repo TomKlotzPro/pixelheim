@@ -278,6 +278,23 @@ def canary():
     return done(c, 9)
 
 
+def rolling(turn):
+    """Bram's: a whole wheel but for the wedge he couldn't leave alone, which is how one sees it roll."""
+    c, yy, xx = canvas(23, 23)
+    x, y = xx - 11, yy - 11
+    r, a = np.hypot(x, y), np.mod(np.arctan2(y, x) - turn, 2 * np.pi)
+    lit = (-x - y) / 13
+    wedge = np.minimum(a, 2 * np.pi - a) < .52
+    face, rind = r <= 7.3, (r > 7.3) & (r <= 9.4)
+    c.fill(face & ~wedge, 'flame', 2 + (lit > -.45) + (lit > .62))
+    c.fill(rind & ~wedge, 'thatch', 2 + (lit > -.6) + (lit > .1) + (lit > .6))
+    for far, at, big in ((4.6, 1.1, 1.3), (3.2, 2.5, .9), (5.3, 3.3, 1.5), (3.4, 4.6, 1.2), (5.7, 5.3, .9)):
+        hole = np.hypot(x - far * np.cos(at + turn), y - far * np.sin(at + turn)) < big
+        c.fill(hole & face & ~wedge, 'thatch', 2)
+    ink(c)
+    return c
+
+
 def sought():
     return dict(canary=canary(), mermaid_comb=little(COMB, plaster='...345', moss='...Gg'), biscuit_tin=tin(), lighthouse_lens=lens(), tomas_basket=basket('mushrooms'), black_ice_lily=little(BLACK_LILY, slate='.cd.e', ice='.....Y'), wisp_jar=jar())
 
@@ -326,6 +343,7 @@ def far_well():
 def pieces():
     p = {'find_' + name: piece for name, piece in {**wild(), **left(), **sought()}.items()}
     p['far_well'] = far_well()
+    p['cheese'] = done([rolling(n * np.pi / 4) for n in range(8)], 11)
     for n in range(3):
         p['ash_stone_%d' % (n + 1)], p['far_burnt_%d' % (n + 1)] = ash_stones(n), far_burnt(n)
     return p

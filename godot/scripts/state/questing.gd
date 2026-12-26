@@ -785,24 +785,22 @@ func bells_talk(npc_id: String) -> String:
 
 ## Fafnyr stood down (PIX-253 step 9): the night is won, for good. The dawn
 ## and the collar go in the story ledger (the collar's is the night's end,
-## Bells.over), his scale goes in the fountain (Holdings.scale_in_fountain),
-## holding the square earns its XP (banked now, its levels come with the
-## day), and it's saved: a hero who quits while the scenes play wakes to
-## the morning after. The world plays the scenes, then bells_day. Returns
-## what the scale built, for the morning ("" when the fountain stood).
-func bells_dawn() -> String:
+## Bells.over), holding the square earns its XP (banked now, its levels come
+## with the day), and it's saved: a hero who quits while the scenes play
+## wakes to the morning after. The world plays the scenes, then bells_day.
+func bells_dawn() -> void:
 	owner.progression.bells = Bells.DAWN
 	owner.mark_seen(Bells.dawn_id())
 	owner.mark_seen(Bells.collar_id())
 	owner.hero.xp += int(Bells.fafnyr_spec()["xp"])
-	var built := owner.holdings.scale_in_fountain()
 	owner.save_now()
-	return built
 
 
 ## The morning after the Night of Bells: the night over, the clock at its
-## dawn, the song done, the levels the night earned. Returns what's said.
-func bells_day() -> String:
+## dawn, the song done, the levels the night earned, and the scale he left
+## in the fountain it builds (only now: it came up behind him mid-scene).
+## Returns what's said.
+func bells_day() -> Array[String]:
 	owner.progression.bells = Bells.NONE
 	owner.progression.bells_lit.clear()
 	owner.progression.bells_doused.clear()
@@ -812,6 +810,10 @@ func bells_day() -> String:
 	var line := Text.t("Pixelheim held: +%d XP.") % int(Bells.fafnyr_spec()["xp"])
 	if owner.spoils.grant_levels() > 0:
 		line += " " + Text.t("Level up: you are now level %d.") % owner.hero.level
+	var said: Array[String] = [line]
+	var built := owner.holdings.scale_in_fountain()
+	if built != "":
+		said.append(built)
 	owner.pack_changed()
 	owner.save_now()
-	return line
+	return said

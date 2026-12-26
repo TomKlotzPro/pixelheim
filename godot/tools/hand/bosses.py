@@ -447,8 +447,9 @@ EYES = {  # small, and a long way under the brow
     'wide': ['ddd....', '.dddddd', '..kyYkd', '..kkkk.'],
     'half': ['.......', '.ddddd.', '..kyydd', '...kk..'],
     'shut': ['.......', '.ddddd.', '..ddddd', '...kk..'],
+    'asleep': ['.......', '.hhhhh.', 'khhhhk.', '.kkkk..'],
     'ouch': ['.dd....', '..ddd..', '...kkdd', '..ddd..']}
-EYE_KEY = {'d': C('oxblood', 0), 'k': INK, 'y': (C('flame', 2), C('flame', 2)), 'Y': (C('flame', 4), C('flame', 4))}
+EYE_KEY = {'d': C('oxblood', 0), 'h': C('oxblood', 2), 'k': INK, 'y': (C('flame', 2), C('flame', 2)), 'Y': (C('flame', 4), C('flame', 4))}
 
 
 def between(a, b, k):
@@ -462,6 +463,7 @@ HALF = [(-10, 17, 9), (-5, 42, 17), (-40, 54, 19), (-54, 36, 21), (-50, 16, 21),
 BACK = [(-9, 19, 13), (-13, 46, 22), (-36, 66, 26), (-58, 46, 28), (-58, 24, 27), (-40, 6, 20)]
 FORE = [(0, 20, 12), (7, 46, 20), (30, 62, 28), (44, 42, 34), (38, 20, 32), (20, 4, 22)]
 OUT = [(-3, 14, 13), (4, 27, 30), (27, 31, 46), (40, 15, 50), (34, -3, 44), (15, -12, 28)]
+TUCKED = [(-8, 8, 8), (4, 12, 14), (-26, 12, 13), (-38, 4, 14), (-37, -5, 14), (-26, -9, 13)]
 DRAPED = [(-8, 6, 10), (0, 10, 20), (-30, -6, 30), (-38, -14, 30), (-34, -18, 26), (-22, -18, 20)]
 
 
@@ -548,9 +550,9 @@ def chain(clay, at, links=4, sway=0., lies=False):
 
 
 def dragon(clay, away, st='fafnyr', low=0, pitch=0, roll=0, side=0, fwd=0, puff=0, neck=STAND, nod=0, look=0, jaw=0., eye='open', wings=(FOLDED, FOLDED), tail=((0, 0), (0, 0)), feet=((0, 0),) * 4,
-           blaze=0, breath=None, coins=(), sway=0., flat=0, free=False):
+           blaze=0, breath=None, coins=(), sway=0., flat=0, free=False, curl=0.):
     """`feet`: right fore, left fore, right hind, left hind: how far on and how high. `wings`: the one that spreads behind him, the one before him. `tail`: how far its middle and its end swing (side, up).
-    `blaze`: how high the fire has climbed in him; `breath`: how long a flame he blows, and which way; `flat`: 1 he lies down; `free`: the collar is off him."""
+    `blaze`: how high the fire has climbed in him; `breath`: how long a flame he blows, and which way; `flat`: 1 he lies down; `curl`: 1 his tail comes round before him, a cat's; `free`: the collar is off him."""
     st = WYRM[st]
     clay.blaze = blaze
     trunk = Joint((fwd, 33 + low, side)).to(0, 0, 0, pitch=pitch, roll=roll)
@@ -587,6 +589,9 @@ def dragon(clay, away, st='fafnyr', low=0, pitch=0, roll=0, side=0, fwd=0, puff=
     t0, t1 = tail
     spine = [hip(-6, 2, 0), hip(-20, -4 + t0[1], t0[0] * .5), hip(-34, -12 + t0[1], t0[0]), hip(-46, -14 + t1[1] * .6, t0[0] * .4 + t1[0] * .7), hip(-54, -10 + t1[1], t1[0])]
     spine = [np.array((p[0], max(p[1], ground + .8 * (4 - n)), p[2])) for n, p in enumerate(spine)]
+    if curl:
+        round_ = [hip.at + p for p in ((-8, 0, 4), (-20, -8, 16), (-12, -11, 32), (8, -12, 40), (28, -12, 38))]
+        spine = [np.array(mix(p, np.array((q[0], max(q[1], ground + .8 * (4 - n)), q[2])), curl)) for n, (p, q) in enumerate(zip(spine, round_))]
     clay.limb(spine, (10.5, 7.4, 5, 3.3, 2), st['hide'])
     a, b = spine[-1], spine[-1] - spine[-2]
     b = b / np.linalg.norm(b)
@@ -672,14 +677,19 @@ def fafnyr_pose(anim, i, away):
         return [dict(low=-6, neck=((9, 4, 0), (22, 12, 0), (30, 22, 0), (38, 24, 0)), nod=.5, eye='shut', wings=(between(FOLDED, HALF, .7),) * 2, tail=((3, 0), (6, 2)), puff=1),
                 dict(low=1, pitch=.12, fwd=-6, neck=((8, 8, 0), (15, 26, 0), (18, 41, 0), (26, 48, 0)), nod=-.42, look=.3 * o, jaw=.75, eye='wide', puff=1.5, wings=(between(HALF, BACK, .9), between(HALF, near, .9)), tail=((-4, 0), (-8, 12)), sway=1),
                 dict(low=2, pitch=.14, fwd=-7, neck=((8, 8, 0), (14, 27, 0), (16, 42, 0), (24, 50, 0)), nod=-.5, look=.3 * o, jaw=.85, eye='wide', puff=1.8, wings=(between(HALF, BACK, 1.1), between(HALF, near, 1.05)), tail=((-5, 0), (-10, 15)), sway=-1)][i]
-    k = .5 if away else -1
-    lie = ((10, -2, 0), (26, -9, 11 * k), (35, -14, 25 * k), (39, -17, 37 * k))  # he lays his head down beside him, where one can see it
-    return [dict(low=-3, pitch=.05, roll=.05, fwd=-3, neck=((8, 6, 0), (18, 20, 0), (25, 32, 0), (34, 36, 0)), nod=.1, look=.2 * o, jaw=.4, eye='ouch', wings=(HALF, HALF), tail=((4, 0), (8, 4)), sway=1),
-            dict(low=-9, pitch=-.14, neck=((9, 3, 0), (24, 9, 3 * o), (34, 14, 8 * o), (42, 14, 14 * o)), nod=.3, look=.4 * o, eye='half', wings=(between(FOLDED, HALF, .5),) * 2, tail=((2, 0), (4, 0)), feet=((5, 0), (3, 0), (0, 0), (0, 0)), sway=-.8, flat=.3),
-            dict(low=-15, pitch=-.1, neck=((10, 0, 0), (26, -1, 6 * o), (37, -3, 15 * o), (44, -7, 22 * o)), nod=.2, look=.6 * o, eye='half', wings=(between(FOLDED, DRAPED, .4),) * 2, feet=((9, 0), (7, 0), (2, 0), (2, 0)), flat=.7),
-            dict(low=-19, fwd=-4, neck=mixed(lie, 4), nod=.06, look=.75 * o, eye='half', wings=(between(FOLDED, DRAPED, .75),) * 2, feet=((9, 0), (7, 0), (2, 0), (2, 0)), flat=1),
-            dict(low=-20, fwd=-5, neck=lie, nod=.02, look=.8 * o, eye='half', wings=(DRAPED, DRAPED), feet=((10, 0), (8, 0), (3, 0), (3, 0)), flat=1),
-            dict(low=-20, fwd=-5, neck=lie, nod=.02, look=.8 * o, eye='shut', wings=(DRAPED, DRAPED), feet=((10, 0), (8, 0), (3, 0), (3, 0)), flat=1, puff=.8)][i]
+    down = [dict(low=-3, pitch=.05, roll=.05, fwd=-3, neck=((8, 6, 0), (18, 20, 0), (25, 32, 0), (34, 36, 0)), nod=.1, look=.2 * o, jaw=.4, eye='ouch', wings=(HALF, HALF), tail=((4, 0), (8, 4)), sway=1),
+            dict(low=-9, pitch=-.14, neck=((9, 3, 0), (24, 9, 3 * o), (34, 14, 8 * o), (42, 14, 14 * o)), nod=.3, look=.4 * o, eye='half', wings=(between(FOLDED, HALF, .5),) * 2, tail=((2, 0), (4, 0)), feet=((5, 0), (3, 0), (0, 0), (0, 0)), sway=-.8, flat=.3)]
+    if away:
+        lie = ((10, -2, 0), (26, -9, 5.5), (35, -14, 12.5), (39, -17, 18.5))  # he lays his head down beside him, where one can see it
+        return (down + [dict(low=-15, pitch=-.1, neck=((10, 0, 0), (26, -1, 6 * o), (37, -3, 15 * o), (44, -7, 22 * o)), nod=.2, look=.6 * o, eye='half', wings=(between(FOLDED, DRAPED, .4),) * 2, feet=((9, 0), (7, 0), (2, 0), (2, 0)), flat=.7),
+                        dict(low=-19, fwd=-4, neck=mixed(lie, 4), nod=.06, look=.75 * o, eye='half', wings=(between(FOLDED, DRAPED, .75),) * 2, feet=((9, 0), (7, 0), (2, 0), (2, 0)), flat=1),
+                        dict(low=-20, fwd=-5, neck=lie, nod=.02, look=.8 * o, eye='half', wings=(DRAPED, DRAPED), feet=((10, 0), (8, 0), (3, 0), (3, 0)), flat=1),
+                        dict(low=-20, fwd=-5, neck=lie, nod=.02, look=.8 * o, eye='shut', wings=(DRAPED, DRAPED), feet=((10, 0), (8, 0), (3, 0), (3, 0)), flat=1, puff=.8)])[i]
+    # He turns round once and lies as an old cat lies: his tail about him, his chin on the ground by his paws.
+    curled = dict(low=-18, fwd=-4, side=-9, pitch=-.02, flat=.6, curl=1., puff=2.2, wings=(TUCKED, TUCKED), neck=((9, 2, 0), (23, 3, 0), (33, -2, 3), (38, -7, 6)), look=.3, feet=((3, 0), (1, 0), (2, 0), (2, 0)))
+    return (down + [dict(curled, low=-13, side=-3, flat=.55, curl=.35, puff=1, wings=(between(FOLDED, TUCKED, .5),) * 2, neck=((9, 3, 0), (24, 9, 0), (34, 11, 1), (41, 9, 3)), nod=.2, look=.1, eye='half'),
+                    dict(curled, low=-17, side=-7, curl=.75, puff=1.6, wings=(between(FOLDED, TUCKED, .85),) * 2, neck=((9, 3, 0), (24, 6, 0), (34, 4, 2), (40, 0, 5)), nod=.1, look=.2, eye='half'),
+                    dict(curled, eye='half'), dict(curled, eye='asleep', puff=2.8, low=-17.6)])[i]
 
 
 def mixed(neck, up):

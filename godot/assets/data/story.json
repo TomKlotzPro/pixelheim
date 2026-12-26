@@ -947,6 +947,18 @@
         "on": "bar"
       },
       {
+        "kind": "actor",
+        "sheet": "bosses/fafnyr_free",
+        "family": "ours",
+        "name": "fafnyr",
+        "anim": "idle",
+        "dir": "left",
+        "cell": [
+          40,
+          27.4
+        ]
+      },
+      {
         "kind": "caption",
         "text": "Fafnyr: \"A hundred years on a pile of gold. Do you know what gold is like to sleep on? Corners. All corners.\"",
         "hold": 6.0,
@@ -984,7 +996,7 @@
       },
       {
         "kind": "caption",
-        "text": "He leaves a scale in the fountain, still warm, and flies home to the mountain. Free.",
+        "text": "He leaves a scale for the fountain, still warm, and flies home to the mountain. Free.",
         "hold": 4.6,
         "t": 26.4
       },
@@ -1014,7 +1026,7 @@
         "anim": "idle",
         "dir": "left",
         "cell": [
-          44.4,
+          45.4,
           24.2
         ]
       },

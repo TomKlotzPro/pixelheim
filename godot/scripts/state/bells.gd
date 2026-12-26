@@ -209,11 +209,23 @@ static func holding(at: Vector2i) -> bool:
 ## The world's clock as the night begins: the middle of the night, now if
 ## it's night already, else the coming one.
 static func night_start(steps: float) -> float:
+	return _coming(steps, 0.65, 0.72)
+
+
+## The clock as he wakes under the mountain: the sun going down, so the run
+## home ends at nightfall (a walk at noon, and midnight at the town's gate).
+static func dusk(steps: float) -> float:
+	return _coming(steps, 0.58, 0.58)
+
+
+## The next time the clock stands at `at` of the day, or now if it is past
+## `since` and still before the small hours.
+static func _coming(steps: float, since: float, at: float) -> float:
 	var day := float(DayNight.DAY_CYCLE_STEPS)
 	var t := fposmod(steps, day) / day
-	if t >= 0.65 and t < 0.85:
+	if t >= since and t < 0.85:
 		return steps
-	var start := floorf(steps / day) * day + 0.72 * day
+	var start := floorf(steps / day) * day + at * day
 	return start if start >= steps else start + day
 
 
