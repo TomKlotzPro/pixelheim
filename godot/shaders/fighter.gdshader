@@ -100,7 +100,8 @@ void fragment() {
 	vec3 lifted = vec3(0.0);
 	if (relief_rimmed && world_tone.w > 0.0) {
 		// No lamp brightens this again (rim_sky): it lights the figure as it
-		// would by day.
+		// would by day. What changes the colours below changes this share of
+		// them too, or a lamp would light a guard's red robe green.
 		lifted = to_canvas(night_lifts(to_display(c.rgb))) - c.rgb;
 		c.rgb += lifted;
 	}
@@ -108,7 +109,9 @@ void fragment() {
 	if (flash > 0.0) {
 		vec3 shown = to_display(c.rgb);
 		float light = max(shown.r, max(shown.g, shown.b));
-		c.rgb = to_canvas(mix(shown, vec3(1.0), flash * (stands > 0.0 ? GREAT_FLASHED : FLASHED) * smoothstep(INK, LIT, light)));
+		float white = flash * (stands > 0.0 ? GREAT_FLASHED : FLASHED) * smoothstep(INK, LIT, light);
+		c.rgb = to_canvas(mix(shown, vec3(1.0), white));
+		lifted *= 1.0 - white;
 	}
 	// Its own light: neither the night nor a lamp changes it.
 	bool outlined = false;
@@ -117,7 +120,8 @@ void fragment() {
 	if (lit > 0.0 && c.a > 0.5) {
 		bool hot = heat > 0.0;
 		vec3 fire = hot ? mix(mix(HEAT_DULL, HEAT_EMBER, smoothstep(0.0, 0.5, heat)), HEAT_GOLD, smoothstep(0.55, 1.0, heat)) : sheen.rgb;
-		vec3 shown = to_display(c.rgb);
+		vec3 was = c.rgb;
+		vec3 shown = to_display(was);
 		if (glint > 0.0 && !hot) {
 			// A broad line and a thin one behind it, in the drawing's pixels.
 			vec2 frame = abs(REGION_RECT.zw) / TEXTURE_PIXEL_SIZE;
@@ -133,6 +137,7 @@ void fragment() {
 		} else {
 			float near = dot(RIM_CORNERS(1.0, 0) + RIM_SIDES(2.0, 0), vec4(1.0)) > 0.0 ? 0.55 : 0.2;
 			c.rgb = to_canvas(mix(shown, min(shown * (hot ? HEAT_ON : vec3(1.1)) + fire * 0.12, vec3(1.0)), lit * near));
+			lifted *= c.rgb / max(was, vec3(0.001));
 		}
 	}
 	if (outline.a > 0.0) {
@@ -179,6 +184,7 @@ void fragment() {
 	rim_sky += lifted;
 	if (outlined) {
 		rim_sky = COLOR.rgb;
+		rim_out.z = -1.0;
 	}
 	if (stands > 0.0) {
 		SEE_THROUGH_RIMMED;

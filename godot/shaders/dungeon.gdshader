@@ -29,6 +29,10 @@ uniform sampler2D pools : filter_linear, repeat_disable, hint_default_black;
 uniform sampler2D tideway : filter_linear, repeat_disable, hint_default_black;
 // How high the sea stands in its channels, 0 to 1 (Tide, Flood).
 uniform float tide = 0.0;
+// How strongly the way it is about to take is told (Flood): a blue over the
+// wet sand, brighter along its edge.
+uniform float told : hint_range(0.0, 1.0) = 0.0;
+const vec3 COMING = vec3(0.2, 0.62, 1.0);
 
 varying vec2 world_pos;
 
@@ -125,7 +129,7 @@ void fragment() {
 				under = deep >= 0.0;
 			} else if (bed >= 0.0) {
 				under = tide > 0.0 && risen > 0.0;
-				c = under ? sea_over(c, px, risen, risen, false) : sea_bed(c, px, bed);
+				c = under ? sea_over(c, px, risen, risen, false) : mix(sea_bed(c, px, bed), COMING, told * (bed < 1.5 ? 0.7 : 0.26));
 			} else if (bed > -WET) {
 				c *= WET_STONE;
 			}

@@ -19,8 +19,6 @@ const PULSE_LOW := 0.4
 ## The group every mark is in, its `strikes_at` when it strikes (GameClock
 ## seconds): what the harness's hero rolls by (`--roll`).
 const TOLD := "told"
-## The ground about to turn, where nobody is struck (mark's `turns`).
-const TURN := Color(0.2, 0.62, 1.0, 0.26)
 ## How many points a circle is drawn with.
 const POINTS := 20
 

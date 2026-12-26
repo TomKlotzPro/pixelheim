@@ -55,9 +55,8 @@ const STAMP := Vector2(1.15, 0.85)
 const ALOFT := 22.0
 ## What edges a mending troll (Juice.sheens), how often its wounds close a
 ## little, and the green its numbers rise in (a hero's heal's). The edge is
-## near white and a pale ring spreads on the ground under it, never darkened:
-## the first tell, a green pulse on a troll already yellow-green, was lost in
-## the Deepwood.
+## near white and never darkened: the first tell, a green pulse on a troll
+## already yellow-green, was lost in the Deepwood.
 const MEND_SHEEN := Color(0.8, 1.0, 0.72)
 const MEND_RING := Color(0.88, 1.0, 0.9)
 const MEND_TICK := 0.5
@@ -821,8 +820,8 @@ func _drop_on(shape: PackedVector2Array) -> void:
 
 
 ## The troll, hurt and left alone a moment, stands and mends (the tell: a
-## pale glow and a ring under it, pulsing unless motion is reduced, and its
-## wounds closing in green numbers): a blow stops it (hurt), and nothing
+## pale glow along its edge, pulsing unless motion is reduced, and its wounds
+## closing in green numbers): a blow stops it (hurt), and nothing
 ## closes while it burns or is poisoned.
 func _regrow(delta: float) -> void:
 	if state == "":
@@ -837,16 +836,14 @@ func _regrow(delta: float) -> void:
 		enemy.begin_cast()
 		world.foes.showed(enemy, "mend")
 		Sound.play("cast_nature")
-		_ring()
+		if GameState.settings.clear_warnings:
+			_ring()
 		if GameState.settings.reduce_motion:
 			Juice.sheens(enemy.sprite, MEND_SHEEN).call(1.0)
 		else:
 			_pose = enemy.sprite.create_tween().set_loops(ceili(left / MEND_TICK))
 			_pose.tween_method(Juice.sheens(enemy.sprite, MEND_SHEEN), 0.2, 1.0, MEND_TICK / 2.0)
 			_pose.tween_method(Juice.sheens(enemy.sprite, MEND_SHEEN), 1.0, 0.2, MEND_TICK / 2.0)
-			# The ring spreads out from its feet at each tick.
-			var spread := _aura.create_tween().set_loops()
-			spread.tween_property(_aura, "scale", Vector2.ONE, MEND_TICK).from(Vector2.ONE * 0.6).set_ease(Tween.EASE_OUT)
 		return
 	if state != "mend":
 		return
@@ -867,9 +864,9 @@ func _regrow(delta: float) -> void:
 		_settle()
 
 
-## The ring on the ground under a mending troll, round its feet and never
-## darkened. Under clear warnings it wears a dark outline and a "+" at each
-## side, as a mark wears its stripes: read by shape, not by its colour.
+## Under clear warnings, the ring on the ground round a mending troll's feet,
+## with a dark outline and a "+" at each side as a mark wears its stripes:
+## read by shape, not by its colour.
 func _ring() -> void:
 	_aura = Node2D.new()
 	_aura.show_behind_parent = true
@@ -877,8 +874,7 @@ func _ring() -> void:
 	var oval := Telegraph.circle(Vector2.ZERO, reach)
 	for i in oval.size():
 		oval[i].y *= 0.5
-	var clear := GameState.settings.clear_warnings
-	for width: float in [5.0, 2.0] if clear else [2.0]:
+	for width: float in [5.0, 2.0]:
 		var drawn := Line2D.new()
 		drawn.points = oval
 		drawn.closed = true
@@ -886,13 +882,12 @@ func _ring() -> void:
 		drawn.default_color = UiStyle.NIGHT if width > 2.0 else MEND_RING
 		Lights.unshade(drawn)
 		_aura.add_child(drawn)
-	if clear:
-		for side: float in [-1.0, 1.0]:
-			var plus := Sprite2D.new()
-			plus.texture = plus_texture()
-			plus.position = Vector2(side * reach, 0)
-			Lights.unshade(plus)
-			_aura.add_child(plus)
+	for side: float in [-1.0, 1.0]:
+		var plus := Sprite2D.new()
+		plus.texture = plus_texture()
+		plus.position = Vector2(side * reach, 0)
+		Lights.unshade(plus)
+		_aura.add_child(plus)
 	enemy.add_child(_aura)
 
 
