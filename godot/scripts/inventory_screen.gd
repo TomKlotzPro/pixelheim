@@ -679,9 +679,9 @@ func _primary() -> void:
 		# In a fight a drink that mends takes its moment out there, on the
 		# heal key's cooldown (PIX-694): opening the pack is no quicker.
 		if world != null and world.foes.in_fight() and Upkeep.is_mending(Catalog.item(item_id)) and GameState.hero.hp < int(GameState.hero.stats["maxHp"]):
-			if world.player.may_drink():
+			if world.player.health.may_drink():
 				close()
-				world.player.press_drink(item_id)
+				world.player.health.press_drink(item_id)
 			else:
 				_tell("You've only just had one.")
 			return

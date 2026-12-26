@@ -152,10 +152,10 @@ func test_a_summons_bite_leaves_the_callers_bite_to_land() -> void:
 	summon.attack.bite(Vector2.ZERO)
 	var after_nip := GameState.hero.hp
 	assert_lt(after_nip, full, "the nip lands")
-	assert_false(_world.player.invulnerable, "and starts no grace")
+	assert_false(_world.player.health.invulnerable, "and starts no grace")
 	caller.attack.bite(Vector2.ZERO)
 	assert_lt(GameState.hero.hp, after_nip, "the caller's bite right after still lands")
-	assert_true(_world.player.invulnerable, "and it starts the grace")
+	assert_true(_world.player.health.invulnerable, "and it starts the grace")
 
 
 func test_two_ordinary_bites_in_one_half_second_count_once() -> void:

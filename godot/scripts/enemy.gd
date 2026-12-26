@@ -500,7 +500,7 @@ func _slid_off() -> bool:
 
 
 ## Its move for the tick. A hero rolling through it is no body to it: the
-## hero's slide passes through it (player.gd's _slide), and its own then
+## hero's slide passes through it (PlayerMoves._slide), and its own then
 ## pushed it out of the hero's body, tick after tick, the way the roll went -
 ## an orc standing idle was carried two cells ahead.
 func _move() -> void:

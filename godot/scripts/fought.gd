@@ -16,11 +16,12 @@ const ON_HERO_SECONDS := 4.0
 
 ## Who a blow landing now strikes, `covers(spot)` saying whether it strikes
 ## one standing there: the hero first, a last-instant roll judged as it
-## lands (Player.judge_roll, once an `attack`), then the companion on their feet.
+## lands (PlayerHealth.judge_roll, once an `attack`), then the companion on
+## their feet.
 static func caught(world: World, covers: Callable, attack := []) -> Array[Node2D]:
 	var out: Array[Node2D] = []
 	var hero := world.player
-	hero.judge_roll(covers, attack)
+	hero.health.judge_roll(covers, attack)
 	if not hero.dead and covers.call(hero.global_position):
 		out.append(hero)
 	if up(world.companion) and covers.call(world.companion.global_position):

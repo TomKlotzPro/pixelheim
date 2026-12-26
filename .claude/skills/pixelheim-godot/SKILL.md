@@ -43,7 +43,7 @@ Code can be right and the game wrong. Before calling a change done, ask whether:
 2. `World` (`scripts/world.gd`): builds the pieces below, wires the signals, runs the frame. Only its `go` changes place.
 3. `MapData`: one map's grid, regions, ways out, and what blocks.
 4. `MapView`, with its layers in `scripts/map_layers/`: draws a `MapData`, a few milliseconds at a time.
-5. `Player`: walking, striking, rolling, casting, drinking.
+5. `Player`, whose pieces walk and roll (`PlayerMoves`), strike (`PlayerSwing`), cast (`PlayerSkills`), are hurt and drink (`PlayerHealth`), and draw it (`PlayerDrawing`).
 6. `Enemy`: one foe's body and state. `Foes` places them, and `TrickBrain`, `EliteBrain` and `BossBrain` choose their moves.
 7. `Interaction`: what E does on the cell the hero faces, and the prompt over it.
 8. `Stage`: the story's scenes, played by `Cutscene`.

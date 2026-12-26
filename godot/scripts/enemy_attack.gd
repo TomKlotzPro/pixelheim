@@ -112,7 +112,7 @@ func tell_bite(toward: Vector2) -> void:
 func bite(to_player: Vector2) -> void:
 	var bitten := target()
 	if not _at_quarry and bitten == foe.world.player:
-		(foe.world.player as Player).judge_roll(bites_at)
+		(foe.world.player as Player).health.judge_roll(bites_at)
 	if to_player.length() > foe.stance.bite_lands(to_player):
 		if foe.trick != null:
 			foe.trick.bit(false)

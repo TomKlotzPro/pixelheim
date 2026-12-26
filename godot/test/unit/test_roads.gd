@@ -77,7 +77,7 @@ func test_an_empty_hero_is_full_in_twelve_seconds_of_rest() -> void:
 			while state.hero.mp < int(state.hero.stats["maxMp"]) and ticks < 99:
 				state.upkeep.regen_resting()
 				ticks += 1
-			assert_between(ticks * Player.REST_TICK, 8.0, 12.0, "%s, level %d" % [role_id, level])
+			assert_between(ticks * PlayerHealth.REST_TICK, 8.0, 12.0, "%s, level %d" % [role_id, level])
 
 
 func test_energy_comes_back_out_of_a_fight() -> void:

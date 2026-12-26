@@ -41,7 +41,7 @@ func _ready() -> void:
 	_words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_words)
 	visible = false
-	_slipped = world.player.slipped
+	_slipped = world.player.health.slipped
 	_hunted = GameState.progression.hunted.size()
 	GameState.monster_slain.connect(func(kind: String) -> void: _felled = kind)
 	GameState.hp_changed.connect(func(hp: int, _most: int) -> void:
@@ -87,7 +87,7 @@ func now() -> Dictionary:
 		"rain": Weather.rains_in(world.map, world.atmosphere.air) and Weather.rain_at(steps) > 0.0,
 		"foe": kind,
 		"named": GameState.progression.hunted.size() > _hunted,
-		"slipped": world.player.slipped > _slipped,
+		"slipped": world.player.health.slipped > _slipped,
 		"rose": who.falls > 0,
 		"helped": who.hands > 0,
 		"together": who.together > 0,

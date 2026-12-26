@@ -4,7 +4,7 @@ extends Feature
 ## preset, the report's handlight= and the hint at the first nightfall that
 ## Odo sells one, their rows beside this script and their flows in
 ## tools/flows.d/hand_lantern.txt. The rule is Lights.carried, the light the
-## LightRig's (`_tend_lantern`), the lantern in hand the Player's.
+## LightRig's (`_tend_lantern`), the lantern in hand PlayerDrawing's.
 
 
 ## After `shadows`, the other light a run turns on.

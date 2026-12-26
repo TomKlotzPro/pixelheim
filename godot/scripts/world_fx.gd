@@ -582,7 +582,7 @@ func skill_flash(at: Vector2, color: Color, glow := true, under: Node2D = null, 
 	if not glow:
 		return
 	var burst := Sprite2D.new()
-	burst.texture = preload("res://scripts/player.gd")._glow()
+	burst.texture = _glow()
 	burst.material = Lights.glow()
 	burst.modulate = Color(color, 0.85)
 	burst.scale = Vector2(0.4, 0.6)
@@ -597,6 +597,21 @@ func skill_flash(at: Vector2, color: Color, glow := true, under: Node2D = null, 
 	bloom.tween_property(burst, "scale", Vector2(1.6, 2.2), 0.35).set_ease(Tween.EASE_OUT)
 	bloom.tween_property(burst, "modulate:a", 0.0, 0.35).set_delay(linger)
 	bloom.chain().tween_callback(burst.queue_free)
+
+
+## A soft round glow, wider than it is tall: light lying on the ground.
+static func _glow() -> Texture2D:
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color.WHITE)
+	gradient.set_color(1, Color(1, 1, 1, 0))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	texture.width = 35
+	texture.height = 22
+	return texture
 
 
 ## A level gained (PIX-211): a gold burst on the hero, LEVEL UP over their

@@ -62,7 +62,7 @@ func interact(_world: World, _cell: Vector2i) -> bool:
 	return false
 
 
-## The hero's blow, shot or spell going off (player.gd's _strikes):
+## The hero's blow, shot or spell going off (PlayerSwing.strikes):
 ## `finds.call(at, radius)` says whether it reaches what stands there, as it
 ## would a foe.
 func struck(_world: World, _finds: Callable) -> void:
