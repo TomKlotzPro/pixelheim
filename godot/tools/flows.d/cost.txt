@@ -16,7 +16,7 @@
 # 6973P-C, 2026-11-13) reads some 15 % over the AMDs and failed cpu-mire at
 # 3.31 against 3.30 with no change. Since 2026-11-14 a budget catches a frame
 # that doubles, a mistake, and leaves room for every effect we want (Tom:
-# « on va pas le faire tourner sur des Nokia 3310 », perf.md). Each is one
+# « on va pas le faire tourner sur des Nokia 3310 »). Each is one
 # and a half times the median of the last twenty runs, set again on
 # 2026-12-24: the old ones had crept to within a tenth of what a slow runner
 # reads, and cost v0.479 two rounds with no change to the game. cpu= keeps a

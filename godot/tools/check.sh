@@ -134,18 +134,11 @@ import_now() {
 	step import "." "${GODOT[@]}" --import && touch "$stamp"
 }
 
-# GUT, failed on a script that didn't parse or load as well as on a test
-# (GUT skips a test file that doesn't load and still exits 0); the line it
-# prints is its totals.
+# The unit tests, side by side; the line it prints is their totals.
 gut() {
-	"${GODOT[@]}" -s res://addons/gut/gut_cmdln.gd >"$out/gut.txt" 2>&1
-	local status=$? broken
-	broken=$(grep -m1 -E "Parse Error|Failed to load script" "$out/gut.txt")
-	if [[ -n $broken ]]; then
-		echo "a script didn't load: $broken"
-		return 1
-	fi
-	plain "$out/gut.txt" | grep -E "^(Tests|Passing Tests|Failing Tests) " | tr -s ' ' | paste -sd ',' - | sed 's/,/, /g'
+	J=$((cores > 8 ? 4 : 2)) bash tools/gut.sh >"$out/gut.txt" 2>&1
+	local status=$?
+	tail -1 "$out/gut.txt"
 	return $status
 }
 
@@ -192,12 +185,7 @@ run_suite() {
 	local status=$?
 	say "$([[ $status == 0 ]] && echo ok || echo FAIL)" gut "$(since "$start")" "$(cat "$out/gut.line")"
 	if [[ $status != 0 ]]; then
-		# GUT's summary names each failed test and why, between its title and
-		# its totals.
-		{
-			plain "$out/gut.txt" | grep -m3 -E "Parse Error|Failed to load script"
-			plain "$out/gut.txt" | awk '/^= Run Summary/ { on = 1; next } /^Totals/ { on = 0 } on && !/^=+$/'
-		} | head -25 | sed 's/^/      /'
+		head -25 "$out/gut.txt" | sed 's/^/      /'
 	fi
 	wait "$lane"
 	ran boot

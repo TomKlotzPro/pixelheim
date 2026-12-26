@@ -8,6 +8,7 @@
 #   godot/tools/gut.sh                                every test file
 #   godot/tools/gut.sh test_economy test_map_screen   those
 #   J=2 godot/tools/gut.sh                            two Godots at a time
+#   AT_ONCE=1 godot/tools/gut.sh                      a Godot for each file
 #
 # Prints each failed test with why, then the totals. Exits 1 on a failure, on a
 # script that didn't load (GUT skips it and still exits 0) and on a Godot that
@@ -44,7 +45,7 @@ export -f dozen
 rm -rf "$OUT"
 mkdir -p "$OUT"
 SECONDS=0
-printf '%s\n' "${names[@]}" | xargs -n 12 | awk '{print NR, $0}' | xargs -P "$J" -L 1 bash -c 'dozen "$@"' _
+printf '%s\n' "${names[@]}" | xargs -n "${AT_ONCE:-12}" | awk '{print NR, $0}' | xargs -P "$J" -L 1 bash -c 'dozen "$@"' _
 
 python3 - "$OUT" "${#names[@]}" "$SECONDS" <<'PY'
 import glob, os, re, sys

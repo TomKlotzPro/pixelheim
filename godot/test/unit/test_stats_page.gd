@@ -143,9 +143,9 @@ func test_a_points_numbers_end_where_the_rules_say() -> void:
 	page._act()
 	var point := page.points["defense"].texture as AtlasTexture
 	var longest := 0
-	var until := Time.get_ticks_msec() + int(1000 * (StatsScreen.TICK_S + StatsScreen.FALL_S + StatsScreen.GROW_S + 0.2))
-	while Time.get_ticks_msec() < until:
-		await get_tree().process_frame
+	for step in ceili((StatsScreen.TICK_S + StatsScreen.FALL_S + StatsScreen.GROW_S + 0.2) / 0.03):
+		for tween: Tween in get_tree().get_processed_tweens():
+			tween.custom_step(0.03)
 		longest = maxi(longest, roundi(point.region.position.x / point.region.size.x))
 	var armour := str(HeroRules.total_defense(GameState.hero, GameState.pack))
 	assert_eq(page.figures["armor"].text, armour)

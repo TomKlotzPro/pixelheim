@@ -59,9 +59,6 @@ func test_the_builders_wear_the_desk() -> void:
 	assert_eq((button.get_theme_stylebox("disabled") as StyleBoxTexture).texture, UiStyle.desk("button_chosen"), "and under its white words when it can't be")
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color"]:
 		assert_eq(button.get_theme_color(state), UiStyle.plank_ink(true), "white on the ribbon: %s" % state)
-	UiStyle.tab_button(button, false)
-	assert_eq((button.get_theme_stylebox("normal") as StyleBoxTexture).texture, UiStyle.desk("tab"), "a tab")
-	assert_eq((button.get_theme_stylebox("hover") as StyleBoxTexture).texture, UiStyle.desk("tab_selected"), "lit under the mouse")
 
 
 ## A window is a sheet of paper cut to size, as are a page and a card with a

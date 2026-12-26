@@ -164,6 +164,7 @@ lookbook |  | the look book (PIX-220): every staged scene saved and on one sheet
 perf |  | what the frames cost (PerfProbe); with lookbook, each shot's | perf | 750
 film |  | with lookbook: each shot filmed for a moment too
 --only | <shots> | with lookbook: just those shots, by name (strike, or strike,notice)
+--half | <n> | with lookbook: the first or the second half of its shots (1 or 2)
 --looks | <a,b> | with lookbook: each shot in each of the app's looks named, a folder each (PIX-227)
 --out | <dir> | with lookbook: where it saves (res://lookbook)
 --wait | <s> | hold the shot s seconds (an entrance still playing) | wait | 760

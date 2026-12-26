@@ -1,4 +1,4 @@
-"""The ground of the world, for shaders/land.gdshaderinc: no picture of a field, but what its shader lays it from.
+"""The ground of the world, for shaders/meadow.gdshaderinc: no picture of a field, but what its shader lays it from.
 
 python -B ground.py   writes godot/assets/world/land_*.png:
   land_shapes  the broad shapes, 4 art pixels a texel, seamless: red the grass's drifts, green how trodden a road's

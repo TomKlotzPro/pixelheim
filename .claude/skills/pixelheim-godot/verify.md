@@ -1,75 +1,132 @@
-# Verify: check.sh, CI, the harness, flows and the look book
+# Verify: which check to run, and what a red one means
 
-Read before running anything, adding a flow, a report field, a harness flag or a look book shot.
+Read before running anything, before adding a test, a flow, a harness flag or a report field, and when CI is red.
 
-## On the laptop: `check.sh quick`, then CI
+Several agents share this laptop. Run what your change touches while you work, `check.sh quick` once before you push, and leave the rest to CI.
 
-**Run `godot/tools/check.sh quick` on the laptop, open the PR, and let CI run the full suite (PIX-272).** Several agents each running everything locally slow one another down. `quick` takes under a minute: the release, catalogue and layout checks, the tools' python tests when `godot/tools/*.py` or the export presets changed, the import only when the diff touches art, sound, fonts, scripts, shaders, scenes or tests (not the data's JSON) or a pull or rebase changed some since its last import, then GUT headless (failed on a `Parse Error` too) beside a headless boot of the town (day and night) and of the maps the diff touches, then the flows tagged with the areas the diff touches. It reads the branch's diff against `origin/main` (commits, uncommitted changes and new files). Everything is headless with `--audio-driver Dummy`: no window, no sound. Outputs stay in `godot/flows/check/`; a failed flow's own run is in `godot/flows/runs/<name>/` (`output.txt`, `godot.log`). Under load a flow can hit the watchdog: re-run it alone (`godot/tools/flows.sh --quiet <name>`) before believing the failure.
+## Which check for which change
 
-- **A line changed: `tools/said.py [BASE]` names the flows and tests that still expect the old words** (every line a commit since BASE had and the catalogue has no more). `quick` runs it: v0.479 waited a round for one flow that asked for « A BUTTON? ».
-- `check.sh quick --plan` prints each changed file's areas and what would run, and runs nothing; `CHECK_FILES="godot/scripts/x.gd ..." check.sh quick --plan` previews any change. `check.sh full` runs everything CI runs, side by side, for the rare time the laptop must (CI down, a change to CI itself).
-- `quick` warns when the main checkout's skill (the one agents load) isn't origin/main's (PIX-349): then read this worktree's own `.claude/skills/pixelheim-godot/`.
-- **Tags**: each flow in `godot/tools/flows.d/` ends on its tags (`name | args | expected fields | town quest screen`), from the areas town, rooms, travel, field, combat, dungeon, trade, story, quest, screen, lang, save, gathering, title, rank, night (and `motion`). A script names the areas it touches on an `## areas: travel field +overworld*` line right under its `class_name`/`extends` (PIX-353; `all`, `none`, `+boot` names): **a new script gets that line**, which `test_areas.py` checks (every word a tag some flow carries). Every other file's areas are in `godot/tools/areas.txt` (`areas: globs`, first line naming the file wins, merged by union: add a line, never a glob twice). A file neither names, or whose areas no flow covers, runs every flow, and `quick` says so. A changed map also runs the flows that name it (and boots it), a changed `scripts/<x>.gd` the flows whose report shows `open=<x>`, a changed `flows.txt` (or `flows.d/<feature>.txt`) the flows it adds or changes. A flow with no known tag runs every time.
-- **The windowed motion flows never run in `check.sh`**: when the diff touches `player.gd`, `gait.gd`, `juice.gd`, `puny_art.gd`, `world_camera.gd` or `world_neighbours.gd` it says so. CI's windowed jobs walk `motion` and `line-motion` (over a line between two maps) on every pull request, and on the laptop they are CI's alone (a windowed `flows.sh` comes up over Tom's screen, PIX-407).
-- **Integrating (the main session)**: when a rebased tree is identical to the one CI checked (`git rev-parse HEAD^{tree}` equals the tree of the commit whose CI run passed), rely on CI and run nothing locally. When a rebase had conflicts, run `check.sh quick` on the result and let CI run the rest on the pushed branch.
+| You changed | Run | Why this one |
+|---|---|---|
+| a rule, data, a screen | `gut.sh`, with its test files | seconds, and it says which line |
+| what happens in play | `flows.sh --quiet <names>` | the real world, driven key by key |
+| a map, or what draws maps | `flows.sh --boot town town-night <map>` | the unit tests never start the world |
+| how something looks | `shot.sh`, by day and at night | nothing else judges a picture |
+| words | `i18n.py`, then `said.py` | it names the flows and tests that still expect the old words |
+| nothing, you merged main | `gut.sh test_everything_loads` | a function renamed on one side, called by its old name on the other |
+| work every frame, a shader, a light | `perf.md` | |
+| what only a browser does | `playtest.md` | sound, stutter, saves in the page |
 
-## CI (`.github/workflows/godot.yml`, every pull request)
-
-- **`checks`** (headless, once): the tools' python tests, `release.py --check`, `layout.py --check`, the import (cached between runs), GUT (failed on `Parse Error` or `Failed to load script`: GUT exits 0 when a test file fails to parse and skips it), `i18n.py --check`, the web export, every map booted by day and at night (`flows.sh --boot`).
-- **`headless (1)` to `(6)`**, beside it: every flow headless, every sixth to a share (`flows.sh --quiet --shard K/6`, from the matrix: add a share by adding its number), the `cpu-*` flows each alone at the end of theirs. The split is within 2% of even by the flows' times, so no times are kept; what a share takes is its runner's speed. A failed share keeps its runs in `flows-output-<share>` (the boots' are in `flows-output-boot`). Like `checks`, it fails on any FAIL, `SCRIPT ERROR`, `Parse Error` or `SHADER ERROR` (headless Godot still compiles the shaders it loads). With the paid art, which the game requires (PIX-558): a fork's PR has no deploy key and stops at the fetch.
-- **`godot`**: runs nothing itself; green only when `checks` and every `headless` share passed, red when one failed, was cancelled or never ran. It is the name main's ruleset requires (with `desktop` and `pictures`), so keep the name and its `if: always()`: a skipped job passes a required check.
-- **`windowed (1)` to `(3)` and `windowed (look)`** (PIX-275, PIX-350): xvfb with Mesa's software rendering, with the paid art as every job (PIX-558: their pictures show it, as the game does). They draw what a window is for: the flows that only look (`flows.py look-only`, about 175) and the two motion flows, a third to a share, failing on any report that differs from what its flow expects; `look` runs the look book alone. **Every flow is drawn each night on main instead (`Steady flows`)**: until 2026-12-24 seven shares drew them all on every PR, 20 minutes each, and in 152 runs they failed in a window alone ten times, never for a fault of the game's. A flow that needs its picture on a PR is a look-only one, or run it with `gh workflow run flakes.yml --ref <branch> -f flows="<name>"`. Mesa's JIT is kept off AVX-512 there and in `flakes.yml` (`GALLIUM_OVERRIDE_CPU_CAPS=avx`, PIX-452): on Ubuntu 26.04's Mesa 26.0.8 and LLVM 21.1.8, its AVX-512 code for the ground's shader segfaulted every overworld shot on the Intel hosts, never on AMD. None of them is a required check. Its output goes to the log as it runs, and the step stops at 30 minutes of the job's 40 so the share's outputs are still uploaded (PIX-445).
-- **`pictures`**: every share's pictures on one contact sheet (`tools/flows_sheet.py`) and the look book's sheet, linked in a PR comment; "Every share passed".
-- **`Steady flows`** (`.github/workflows/flakes.yml`, nightly on main; `gh workflow run flakes.yml --ref <branch> -f runners=10` on demand, `-f flows="cpu-night cpu-wood"` for some, in one share, `-f windowed_rounds=0` for none in a window) runs every flow round after round under load and names any that failed or changed its report; the `cpu-*` flows among them, each alone at the end of a round, and each runner's CPU model in `cpu.txt`. The flows are split as the windowed jobs split them (`flows.sh --shard`, PIX-674), a runner a share: five shares headless, each run five times (a fifth of 1071 flows took 28 to 39 minutes of the job's 90, a quarter up to 50; the EPYC 7763 hosts are the slowest), and seven in a window, once each (13 to 24 minutes of 60). One runner for every flow ran out its 90 and 120 minutes every night from 2026-12-05 to 12-21, so nothing was tallied. `-f shares=N` and `-f windowed_shares=N` change the split, `-f runners=N` runs each share on N runners. Add a share when the slowest job passes 60 minutes. The tally (`tools/flakes.py`) is the run's summary: every flow that failed even once (its failures beside its runs: one that passed and failed flaked), why, the end of its output and which runner, round and share, and every flow whose report changed between runs of a kind.
-- **`Tests alone`** (`.github/workflows/alone.yml`, nightly on main; `gh workflow run alone.yml --ref <branch>` on demand) runs every GUT file on its own, one after another, and names each that fails (PIX-454); 17 minutes in November, 21 to 26 in December, of its 45. Red from 2026-12-01 to 12-17 on two real leaks of order, not on time: `test_screens` (a world paused a frame after the last screen closed, PIX-591, v0.451) and `test_tricks` (an exact float compare, `assert_almost_eq` since PIX-639). A test file passes alone: what every test needs from the game's boot goes in `test/hooks/pre_run.gd` (English, the keys bound), anything else in the file's own `before_all`/`before_each`, and a test that changes a static or a setting puts it back. One file: `godot --headless --audio-driver Dummy --path godot -s addons/gut/gut_cmdln.gd -gselect=<file name> -gexit` (`-gtest=` runs the whole suite); on the laptop one at a time, never side by side.
-- **A red check means the game changed (PIX-445).** No time limit is a speed check but the `cpu-*` flows', which are in paces, not ms (`perf.md`); the watchdogs and the jobs' limits are backstops for a stall, sized from the slowest healthy runs. `flows.sh` prints what still runs after a minute with no result, so a stall names itself.
-- A pull request shows 14 checks: `checks`, 6 `headless`, `godot`, 4 `windowed`, `pictures`, `desktop` (`CHECKS` in `.claude/mods/pixelheim/hooks/register.js` counts them: change it with the shares). Timings are in `perf.md`.
-
-## Commands
+## The commands
 
 ```sh
-godot/tools/check.sh quick [--plan]                             # before every PR: what the diff could break, < 1 min
-godot/tools/check.sh full                                       # everything CI runs, locally
-godot --headless --audio-driver Dummy --path godot --import    # after new assets/scripts
-HOME=$(mktemp -d) godot --headless --audio-driver Dummy --path godot -s res://addons/gut/gut_cmdln.gd   # GUT; ALSO grep the output for "Parse Error". The empty HOME is a user:// of its own: runs at once in several checkouts never share a save folder, so none waits for another
-godot --headless --audio-driver Dummy --path godot -- --help   # every harness flag, its argument and what it does
-godot --headless --audio-driver Dummy --path godot -- --screenshot --map town fight kill   # a harness run (report line; no picture headless)
-godot/tools/shot.sh --lang fr --map town night --shot /tmp/town.png   # a picture: windowed in the background, never in front (PIX-407)
-godot/tools/flows.sh --quiet [-j N] [--shard K/N] [name...]    # the flows headless, N at a time (cores-2), stepped
-godot/tools/flows.sh --boot      # every map in the data booted headless, by day and at night (catches world.gd errors GUT can't)
-godot/tools/flows.sh [--boot] --list   # the flows (or boots) with their tags, a line each
-godot/tools/lookbook.sh [--desktop] [--looks browser,app] [--compare] [--only a,b]   # the look book (opens a window; --compare doesn't)
-python3 godot/tools/flows.py match "<expect>" "<report line>"  # why a flow's expectation fails
-python3 godot/tools/layout.py [--check]   # README's Layout from the scripts' first ## sentence
-python3 godot/tools/i18n.py [--check]     # the catalogue
+godot --headless --audio-driver Dummy --path godot --import   # after new files, before anything below
+godot/tools/gut.sh test_economy test_quests        # some unit tests; no name: all, in about a minute
+godot/tools/flows.sh --quiet journal-new fight     # some flows; --list | grep finds them
+godot/tools/flows.sh --boot town town-night        # maps stood up, by day and at night
+godot/tools/check.sh quick                         # what the branch's diff could break; --plan only says
+godot --headless --audio-driver Dummy --path godot -- --help         # every harness flag
+godot --headless --audio-driver Dummy --path godot -- --screenshot --map town fight kill   # one run, its report printed
+godot/tools/shot.sh --lang fr --map town night --shot /tmp/town.png  # a picture
 ```
 
-**Pictures go through `godot/tools/shot.sh`** (PIX-407): `godot/tools/shot.sh [--res WxH] <harness args> --shot <file>` makes one windowed `--screenshot` run, muted, that on macOS opens in the background (`open -g`) so it never takes Tom's focus or comes in front of his work, and prints the report line. Tom asked for this: windows popping up over his work disturbed him. Never start a windowed run any other way on the laptop: a `godot … --path …` without `--headless`, `flows.sh` without `--quiet` and `lookbook.sh` all come up on top, and the Pixelheim mod refuses them. The windowed flows and the look book are CI's.
+- **Leave the others some room**: `J=3` before `gut.sh`, `-j 3` after `flows.sh`.
+- **Trust `gut.sh`, not a bare GUT**: GUT skips a file that doesn't parse and still exits 0. `gut.sh` fails on it.
+- **A picture goes through `shot.sh` alone.** It opens in the background, without sound. Any other windowed run comes up over the person's work, and a hook refuses it.
+- **Where the output is kept**: `godot/flows/gut/<n>.txt` for the unit tests, `godot/flows/runs/<name>/` for a flow, `godot/flows/boot/<name>/` for a boot, `godot/flows/check/` for each step of `check.sh`.
+- `check.sh full` is all that CI runs without a window. It is for the day CI is down.
 
-## The harness
+## How `quick` picks its flows
 
-- `harness.gd` is added only for `--screenshot` runs. It writes `godot/screenshot.png` (gitignored; `--shot <file>` elsewhere; none headless) and prints its report line, `screenshot saved; map=… cell=… hp=… gold=… …`. Read the PNG; the owner judges looks from screenshots.
-- **Flags live in one table (PIX-262)**: `scripts/harness_flags.txt` declares every flag, its argument and what it does, a line each (`flag | takes | does`, PIX-356; `HarnessFlags.table()` reads it); `-- --help` prints it. Read flags through the one parse, `HarnessFlags.given()` (`flags.has("fight")`, `flags.value("--foe", "orc")`, `flags.list("--keys")`), never `OS.get_cmdline_user_args()`. A new flag is a new row with a name no other feature uses: `test_harness_flags` fails on a name declared twice, a flag read or passed (the flows, flows.sh, lookbook.sh, the README) that isn't in the table, or a row nothing reads. A flag's argument never reads as a flag (`--story ending_home` is not `ending`). A flag no flow, tool, doc or shot passes goes: PIX-352 dropped `--set`, `--role` (back in PIX-379), `ringtoss`, `levelup`, `--nodes`, `--cast`, `--take` and `--follow-wagon`.
-- **Presets before the first map** are `HarnessBoot.before_first_map` (`harness_boot.gd`, PIX-357), which `world._ready` calls only in a harness run, so the first map is drawn with them: `--role`, `--level`, `--town-tier`, `--built`, `--settlers`, `--prologue`, `--house-tier`, `--day`, `--seen`, `--hunted`, `--delivered` (PIX-348: Hale's order book lies open on the first map), `--post`, `--routes`, `--bells`, then every feature's (`Feature.before_first_map`, PIX-361: the lamps' `--lit`). A harness run boots through `HarnessBoot.boot` in `GameState.boot`'s place (the seed, `--lang`, `--pseudo`, `still`, `hints`, `--slots`, `launch`, `--load`): GameState reads no flag. **Steps** are a flag's `| step | order` in harness_flags.txt and its `step_<step>()` in `scripts/harness_steps/<area>.gd` (world, travel, combat, story, screens, measure); `_run_test_harness` awaits the given flags' steps by their order, whatever the command line's. `test_harness_flags` fails on a step that isn't there, or two at one order. A step that must run without its flag rides `--screenshot` (`breath`: the fifth of a second where a fight would be).
-- Harness runs play a throwaway hero, seeded (`GameState.HARNESS_SEED`). `--map <floor id>` stands the hero on a dungeon's floor (`vault_3`, `seacave_galleries`); `clear` fells every foe on the map, its guardian too. `overview` frames the whole map, `--at x,y` stands the hero on a cell, `--zoom Z` sets the camera (`--zoom play` is `CameraRig.ZOOM`, 3). `hints` turns the first-time hints on, as a new player has them (PIX-341).
-- **The hero and the fight (PIX-379)**: `--role <id>` makes a new hero of that role (catalog.json's `roles`: warrior, mage, ranger, cleric, paladin, rogue, necromancer) with its starting weapon; `--level N` makes it as the game would: each level-up's growth and points, the stat points 2:1 on the role's own stat and endurance, its tree bought in order while points last, the band's kit (`HarnessBoot.KITS`: from 5, 10 and 20) worn, healed whole; the report adds `hero=` (role:level:hp/mp:str,int,dex,end:skills:weapon). `fight`'s foe stands where the hero's swing reaches (a step off for a blade, two for a bow or a staff: PIX-410; `--foe-distance` for elsewhere) and takes the map's region at its cell (`region_at`: its loot, its material; none in town), and `kill` swings until the foe (its pack) falls or stands down, five minutes of play at most (the Hollow King to a level-1 hero's blows), noting `fought=` (its seconds and the health it cost). With `--companion with` a blade hero steps after a foe gone for Bram, as a player would (`_close_on`), and `helped=` gives his share.
-- **A run quits clean, and a flow fails when it doesn't (PIX-504)**: `flows.sh` fails a flow (a boot too) whose output says `ObjectDB instances were leaked`, `resources still in use at exit` or `RIDs of type … were leaked`, as it does on a crash. A Godot says so once, at its quit, so a batch that leaked runs each of its flows again alone and the one that leaks is the one that fails (none alone: the batch's last, saying so). A node made is put in the tree or freed: decide to draw nothing before `Sprite2D.new()`, not after (`test_no_sprite_left_over`). The sounds are let go by `Sound.farewell()` (every player stopped, `release()`, a tenth of a second of the machine's time, as the audio server's mixer retires a stopped sound on its own thread, which a stepped run's frames outrun): `harness.gd` awaits it before quitting, and so does a real quit (`auto_accept_quit` is off; Sound answers the window's close request). So an `ERROR:` in a run's log is a real one: read it.
-- Harness windows are always-on-top and never take focus (macOS stops drawing a covered window); `harness.gd`'s `_input` (it runs paused too) drops every event but its own and lets go of the actions they pressed. Keys go in with `--keys e,esc,...` (`harness._press`: `Input.action_press` plus `viewport.push_input`, stamped `harness.DEVICE`), because an unfocused window's keys are dropped by the display server.
-- **Never pass `--slot N`**: it writes real saves to `~/Library/Application Support/pixelheim/`. Use `--slots res://test/fixtures/<dir>` or `--load <file>` (`saves.md`).
-- Web-only behaviour (IndexedDB saves, the page's hooks): `godot --headless --path godot --export-release Web export/web/index.html`, serve `godot/export/web` with `python3 -m http.server`, drive it with Playwright, and inspect IndexedDB `/userfs`. Story or animation changes deserve a look there: a looping tween left on a freed node freezes the web's release build (`art.md`).
-- macOS has no `timeout`; don't wrap commands in it.
+Each flow ends on the areas it walks through, each script names those it touches, and `quick` runs the flows they share.
 
-## Adding a flow, a report field, a look book shot or a string never edits a shared line (PIX-273)
+- **A new script carries an `## areas:` line** right under its `class_name` or `extends`. Any other file has its line in `tools/areas.txt`. `test_areas.py` holds both.
+- **A file with no area runs every flow.** When `quick` plans hundreds, look there first.
+- `CHECK_FILES="godot/scripts/enemy.gd" check.sh quick --plan` says what a change to a file would run.
 
-- *A flow* is one added line in its subject's file, `godot/tools/flows.d/<subject>.txt`, `name | harness arguments | expected fields | tags`, under a comment saying what it walks through and its ticket (a flow right under another shares its comment), placed beside its kind, not at the end. `flows.sh` holds no flow and no sentence about them (`test_flows.py` fails on a flow without a comment, a name twice, a flow in flows.sh or a flow's ticket in flows.sh's comments). `.gitattributes` merges these files by union, so two branches adding flows at one place keep both on a rebase; a flow both changed comes out twice and `flows.py` refuses it. The flags, report fields and shots below merge the same way (PIX-356), and `test_registries` refuses a name in them twice, a feature's (`scripts/features/<name>/`, its flows in `tools/flows.d/<name>.txt`) counted with the core's. They are read as they are, not imported: a file like them goes in every export preset's `include_filter` (`test_export.py`).
-- *Expected fields* are `field=pattern`, matched **by name**, never by position: each pattern is a regex the field's whole value must match (`map=town` is not `town_shop`: `map=town_.*`; `open=shop_screen` is that screen alone), spaces allowed (`cell=\(79, 4\)`, `card=The Mirefen`), no `^`/`$`; a missing field fails, unless its pattern matches the empty text (the report leaves out a field with none: `card=` expects no card up, PIX-371).
-- *A report field* is a line in its subject's table, `scripts/harness_fields/<subject>.txt` (`field | says`), and its `field_<name>() -> String` in the script beside it, both in their place by name, returning "" when the run has none (the line leaves it out). A feature's go in its folder. A value known only part-way (the counter's tab as it opens) is `report.note("tab", …)` in the step and `return report.noted("tab")` in its function. harness.gd never writes ` name=` itself; `test_harness_report` fails on a field twice, out of order, without its function, built by hand in harness.gd, or expected by a flow and not in the table.
-- *A look book shot* is a line in `scripts/lookbook_shots.jsonl` (PIX-356: a JSON object, its `shot` the **name**, `"strike"`, never `17_strike`; `cell` as `[x, y]`, `time` day, dusk or night) with its `area` from `Lookbook.AREAS` (town, rooms, reach, regions, ways, dungeon, combat, screens), among its area's shots; the sheet groups them by area. `lookbook.gd` says what each key does. `--only strike` takes the name; each folder gets `shots.txt` (the sheet's order) for `lookbook_compare.py`.
-- *A string*: run `python3 godot/tools/i18n.py`. The catalogues' `#:` references name the file only, never the line, and entries sort by file then text, so editing a script changes `messages.pot`/`fr.po` only when one of its strings does (`i18n.py --check` refuses a reference with a line). In a conflict there, take both sides' entries and rerun `i18n.py`.
-- *A script's doc*: the first sentence of its first `##` paragraph is its line in godot/README.md's Layout; run `python3 godot/tools/layout.py` after adding a script or changing that sentence. In a conflict there, rerun it.
+## What a harness run is
 
-## Flows are the same run every time (PIX-270, PIX-276)
+`--screenshot` starts the game on a throwaway hero, sets it up from the flags, plays the steps, prints one report line and quits. It is not a player's game:
 
-- **Look-only flows run in batches (PIX-360)**: a quiet run (`--boot`'s too) runs the flows whose every argument is in `flows.py`'s allowlist (`LOOK_TAKES`, `LOOK_BARE`; `flows.py look-only [--boot]` lists them) ten to a Godot through the harness's `--batch <file>` (`FLOWS_BATCH=1`: each alone). Between flows `HarnessBoot.next_flow` frees the scene and puts back what a boot gives and a reload doesn't (GameState and Sound made again from their scripts, the tweens, `GameClock.origin`, the statics holding a run's state; the boot reseeds the dice). Each flow reports exactly what it does alone: a flag added to the allowlist, or a new static holding a run's state, must keep it so (diff a `FLOWS_BATCH=1` run against a batched one). A batched flow keeps its own folder, its share of the output and log; the whole batch's are in `batch-<its first flow>/`.
-- Each run has its own folder, `godot/flows/runs/<name>/`. A flow must pass in English and French (`FLOWS_EXTRA="--lang en"`): the CI runner is English, a Mac harness run follows the system's language. Don't edit `tools/flows.sh` while it runs (bash reads it as it goes; the flows are read once, at the start).
-- `flows.sh` steps Godot (`--fixed-fps 60`, or a flow's `--fps N`), so every wait, timer, tween and key in a harness run is in the game's time, not the machine's; **time anything in play by `GameClock.seconds()`/`msec()` (the physics ticks), never `Time.get_ticks_msec()`** (only measuring the machine reads Time: `test_game_clock` fails otherwise), and draw dice from the global `randf()`/`randi()` or a seeded `RandomNumberGenerator`, never one left unseeded (Godot's particles draw from the same global dice, so the chimney smoke's draws come before a kill's loot: the same every run). A window draws a frame every four seconds of the game's time (`--draw-every 240`) and every frame the harness reads the screen in: nothing the game decides may read what was drawn. No flow gets a second try. A report that differs between runs, or a flow that fails only in a window, is a bug.
+- **Off unless asked for**: the fade of a door and the map drawn behind it (`fades`, `ahead`), the first-time hints (`hints`), chapter cards (`chapter`), a named foe's entrance (`meeting`), shadows (`shadows`), the Night of Ash (`--prologue`).
+- **The hero can't be hurt in `fight`** without `hurt`. The village is the Hamlet by day, unless `--town-tier`, `night` or `--hour` says otherwise.
+- **Steps run by the order number in the flags' table**, not in the order you typed them.
+- **After a talk, E does nothing for a moment.** `--keys e,wait,e` waits it out.
+- **It reads this machine's settings** (language, text size, reduced motion) and never writes them. A run judged on its words says `--lang en`. `FLOWS_EXTRA="--lang fr"` plays any flow in French.
+- A save to start from is a fixture: `--slots` or `--load` (`saves.md`).
+
+## Adding a flow
+
+1. Try the run by hand and read its report line.
+2. Add one line beside its kind to its subject's file in `tools/flows.d/` (`town.txt`, `combat.txt`, `hud.txt`), or to the feature's own there: `name | harness arguments | expected | tags`, under a comment that says what it walks through.
+3. Expect only the fields the flow is about, as `field=pattern`. The pattern is a regular expression for the whole value, so `map=town` is not `town_shop`. `card=` alone expects no card.
+4. Run it alone, then with its neighbours. If it only sets a scene up and looks, it will share a Godot with nine others.
+5. Break what it guards, and see it fail.
+
+Don't edit `flows.sh` while it runs: bash reads it as it goes.
+
+## Adding a flag, a report field, a shot
+
+Each is one line in a table and one function. In a feature's folder the files have the same names and the function goes in `feature.gd`.
+
+| What | The line | The function |
+|---|---|---|
+| a flag that sets the scene | `scripts/harness_flags.txt` | read in `HarnessBoot.before_first_map` |
+| a flag that is a step | the same, with its step and order | `step_<step>()` in `scripts/harness_steps/` |
+| a report field | its subject's table in `scripts/harness_fields/` (`hero.txt`, `hud.txt`), by name | `field_<name>()` in the script beside it, in the same place |
+| a look book shot | `scripts/lookbook_shots.jsonl` | none |
+
+- Read a flag through `HarnessFlags.given()`. `test_harness_flags`, `test_harness_report` and `test_registries` name what is missing or there twice.
+- **These files merge by union, and the flows' and the areas' with them**: two branches that add at one place both keep their line. A line both changed comes out twice: keep one.
+
+## Adding a unit test
+
+- **It passes alone, and after any other.** Put back every static, setting and pause you change, and what you change in `GameState`. `test/hooks/pre_run.gd` sets English and the keys for every file.
+- **Never wait real seconds.** Step the clock, or call the function a tick calls.
+- A stand-in for the world or the hero extends `test/bare_world.gd` or `test/bare_hero.gd`. A save is a file in `test/fixtures`.
+- **For a fault found by eye, test its whole kind**: every villager in plain sight, every road walkable. Such a test finds more than the one that was reported.
+
+## The same run, every time
+
+A flow gives the same report on any machine, alone or in a crowd, in a window or not. When it doesn't, the game has a bug.
+
+- Nothing the game decides may read what was drawn, nor the machine's time. The rule for clocks and dice is in `SKILL.md`.
+- Work cut over frames is counted in units in a harness run, never timed (`Slicer.counted`).
+- **Look-only flows run ten to a Godot.** A new static that holds a run's state has to be put back in `HarnessBoot._reboot`. A flow that fails only among others: run them with `FLOWS_BATCH=1` and compare.
+- **A run that leaks at quit fails.** A node that is made goes in the tree or is freed: decide to draw nothing before `Sprite2D.new()`, not after.
+- **A flow never gets a second try.** Find what differs.
+
+## Green here, broken on the web
+
+- A debug run complains and goes on where a release build stops, the page saying « function signature mismatch ». A freed node bound to a typed loop does it: `for node: Node in kept`. Loop untyped, and ask `is_instance_valid`.
+- A file the scripts read as text (`.txt`, `.jsonl`) reaches an export only through the presets' `include_filter`. `test_export.py` holds them.
+
+## Reading a red run
+
+**Here.**
+
+- Read `output.txt` in the flow's folder, its last lines first. An `ERROR` in it is a real one.
+- `python3 godot/tools/flows.py match "<expected>" "<report line>"` says which field is wrong.
+- A flow stopped by its watchdog (60 s) on a busy laptop proves nothing: run it alone.
+
+**On a pull request.**
+
+1. `godot` red says nothing by itself. It only gathers `checks` and the `headless` shares: open the red one of those.
+2. `gh run view <run> --log-failed`, and look for `FAIL`, `SCRIPT ERROR`, `Parse Error`, `SHADER ERROR`.
+3. `gh run download <run> -n flows-output-<share>` brings each run's output, `flows-output-boot` the boots'.
+4. The flow passes here? Run it many times on CI's machines: `gh workflow run flakes.yml --ref <branch> -f flows="<name>"`.
+5. A share stopped by its time limit: the `still running` lines name the flow that hung. The limits are there to stop a hang, no flow is judged on speed but the `cpu-` ones (`perf.md`).
+
+**At night**, on main: `Steady flows` runs every flow over and over under load, `Tests alone` the unit tests all in one Godot, then each file by itself. Red there means a flow that isn't steady, or a test that leans on another.
+
+## CI's jobs
+
+- `checks`: the tools' own tests, the release and the words, the import, the unit tests, the web export, every map booted.
+- `headless`: every flow, in shares.
+- `windowed`: the flows that only look, the two that measure motion, and the look book, drawn by a software renderer. `pictures` links them all in a comment on the pull request: look at them.
+- `desktop`: the Mac and Windows apps, exported.
+- `godot`: the name main requires. Keep its name and its `if: always()`: a skipped job passes a required check.
+
+To add a share, add its number to the matrix in `.github/workflows/godot.yml` (a windowed one's total is in its command too), and one to `CHECKS` in `.claude/mods/pixelheim/hooks/register.js`.
+
+GitHub runs twenty of the account's jobs at once. One pull request takes nearly all of them, so a second one waits.

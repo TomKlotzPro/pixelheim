@@ -32,6 +32,7 @@ Each turn is one command: `look`, then think, then `keys`. The game runs only du
 ```
 <python> godot/tools/play.py start --port N --dir <your folder> [your brief's start options]
 <python> godot/tools/play.py keys --port N "right:1.2, e, esc"
+<python> godot/tools/play.py point --port N "click 640,360; wait .4"   # the mouse; after start --touch, a finger too (tap, hold, swipe)
 <python> godot/tools/play.py look --port N
 <python> godot/tools/play.py stop --port N
 ```
