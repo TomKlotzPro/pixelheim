@@ -17,24 +17,20 @@ func _catalogue() -> Array[Dictionary]:
 	return skills
 
 
-## A strip icons.json names, and where the pack is installed, there: 16 px
-## frames along one row.
+## A strip of ours: drawn, moving, its frames whole on the sheet.
 func _assert_strip(strip: String, loop: bool, what: String) -> void:
-	assert_true(ItemIcons._data()["effects"].has(strip), "%s: %s needs a line in icons.json's effects" % [what, strip])
-	if not DirAccess.dir_exists_absolute(ItemIcons.PRIVATE):
+	var said := ItemIcons.spell(strip)
+	assert_false(said.is_empty(), "%s: %s is drawn (tools/hand/spells.py)" % [what, strip])
+	if said.is_empty():
 		return
-	var frames := ItemIcons.effect(strip, SkillFx.FPS, loop)
-	assert_not_null(frames, "%s: %s is in the pack" % [what, strip])
-	if frames != null:
-		assert_gt(frames.get_frame_count("default"), 1, strip)
-		# ItemIcons.effect cuts 16 px cells along the top row: a taller or
-		# ragged strip would be drawn cut.
-		var sheet: Texture2D = (frames.get_frame_texture("default", 0) as AtlasTexture).atlas
-		assert_eq(sheet.get_height(), 16, strip)
-		assert_eq(sheet.get_width() % 16, 0, strip)
+	var frames := ItemIcons.effect(strip, loop)
+	assert_gt(frames.get_frame_count("default"), 1, strip)
+	assert_eq(frames.get_animation_loop("default"), loop, strip)
+	var last := frames.get_frame_texture("default", frames.get_frame_count("default") - 1) as AtlasTexture
+	assert_true(Rect2(Vector2.ZERO, last.atlas.get_size()).encloses(last.region), "%s lies whole on its sheet" % strip)
 
 
-func test_every_skill_plays_strips_the_pack_has() -> void:
+func test_every_skill_plays_strips_of_ours() -> void:
 	var skills := _catalogue()
 	assert_gt(skills.size(), 80)
 	for skill: Dictionary in skills:
@@ -55,8 +51,6 @@ func test_the_weapons_and_the_blows_have_theirs() -> void:
 	for weapon: String in ["bow", "staff"]:
 		_assert_strip(fx["swings"][weapon], true, weapon)
 	_assert_strip(fx["impact"], false, "impact")
-	for strip: String in fx["glow"]:
-		assert_true(ItemIcons._data()["effects"].has(strip), "glow: %s" % strip)
 
 
 ## A skill that reaches from afar is seen crossing the gap (PIX-410): it
@@ -74,8 +68,7 @@ func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
 			assert_eq(look["fly"], "", "%s is a blow up close" % skill["name"])
 
 
-## A strip loops while it flies and plays once where it lands (ItemIcons
-## keeps one set of frames a strip), so none does both.
+## What flies goes round without an end, what lands goes out: none does both.
 func test_no_strip_both_flies_and_lands() -> void:
 	var flown: Array[String] = []
 	var landed: Array[String] = [String(ItemIcons.skill_fx()["impact"])]
@@ -102,7 +95,7 @@ func test_a_bolt_lands_in_the_blows_time() -> void:
 	var foe: Node2D = add_child_autofree(Node2D.new())
 	foe.position = Vector2(64, 0)
 	fx._flight(sprite, Vector2.ZERO, foe, foe.position, SkillFx.FLIGHT)
-	assert_almost_eq(sprite.rotation, PI / 2.0, 0.0001, "Shade's bolts point up: a quarter turn flies right")
+	assert_almost_eq(sprite.rotation, PI / 2.0, 0.0001, "bolts are drawn pointing up: a quarter turn flies right")
 	assert_eq(sprite.position, SkillFx.ON_BODY, "from the hero")
 	# Stepped by hand: a frame's delta in a test run is no measure.
 	var flight: Tween = sprite.get_meta("tween")

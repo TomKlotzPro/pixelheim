@@ -1,8 +1,8 @@
 class_name SkillFx
 extends Node2D
 ## areas: combat
-## Each skill's own look and the weapons' (PIX-396), from Shade's Puny Skills
-## strips as icons.json's skill_fx maps them: a skill plays its icon's
+## Each skill's own look and the weapons' (PIX-396), in strips of our own hand
+## (tools/hand/spells.py), as icons.json's skill_fx maps them: a skill plays its
 ## theme's - a bolt flying from the hero to each foe it strikes and what lands
 ## on it, or what rises round the hero for a heal - the bow looses an arrow,
 ## the staff a small bolt, and every landed blow plays a small impact. Drawn
@@ -10,13 +10,11 @@ extends Node2D
 ## glows added as light, from a pool of sprites. Nothing is drawn with motion
 ## reduced: callers keep their soft glow then. A child of WorldFx.
 
-## The strips' pace.
-const FPS := 12.0
 ## Sprites kept for a busy fight's bolts and blows; past them the oldest is
 ## taken back.
 const POOL := 24
-## Where on a fighter a strip is centred: its 16 px frame from the chest to
-## the feet, or the middle of a foe's own body (_on).
+## Where on the hero a strip plays: their chest, as the middle of a foe's own
+## body (_on).
 const ON_BODY := Vector2(0, -4)
 const Z := 6
 ## A skill's blow lands as it's cast (Player.cast deals it at once): its bolt
@@ -167,12 +165,12 @@ func _note(strip: String) -> void:
 		asked.append(strip)
 
 
-## A strip's frames, or null when it can't be drawn: no paid pack, or motion
-## reduced (none at all, rather than still frames).
+## A strip's frames, or null with motion reduced (none at all, rather than
+## still frames).
 func _frames(strip: String, loop: bool) -> SpriteFrames:
 	if strip == "" or GameState.settings.reduce_motion:
 		return null
-	return ItemIcons.effect(strip, FPS, loop)
+	return ItemIcons.effect(strip, loop)
 
 
 ## A sprite from the pool, wearing `strip`: a spare, a new one while the pool
@@ -200,9 +198,7 @@ func _take(strip: String, frames: SpriteFrames) -> AnimatedSprite2D:
 	sprite.animation = &"default"
 	sprite.frame = 0
 	# Bright at night: a glow added as light, the rest as they are drawn.
-	var ours := ItemIcons.spell(strip)
-	var glows: bool = ours["glow"] if not ours.is_empty() else strip in ItemIcons.skill_fx().get("glow", [])
-	sprite.material = Lights.glow() if glows else Lights.unshaded()
+	sprite.material = Lights.glow() if ItemIcons.spell(strip)["glow"] else Lights.unshaded()
 	sprite.offset = ItemIcons.effect_off(strip)
 	sprite.rotation = 0.0
 	sprite.modulate = Color.WHITE

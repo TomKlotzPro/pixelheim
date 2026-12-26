@@ -50,9 +50,9 @@ static func _drawn(group: String, name: String) -> Texture2D:
 	return icon
 
 
-## A fight's strip as our own hand drew it: its place on the sheet, its pace,
-## the point of its frame that stands on a fighter, whether it is light
-## ({} for none).
+## What spells.json says of a fight's strip: its place on the sheet, its
+## pace, the point of its frame that stands on a fighter, whether it is light
+## ({} for one nobody drew).
 static func spell(name: String) -> Dictionary:
 	if _spells.is_empty():
 		_spells = JSON.parse_string(FileAccess.get_file_as_string(SPELLS + ".json"))
@@ -217,59 +217,38 @@ static func _texture(src: String) -> Texture2D:
 	return icon
 
 
-## One of Shade's animated effects (icons.json "effects": the flame, the
-## embers, the smoke; PIX-151) as frames of 16 px cut along its strip, or
-## null for a name it doesn't map.
-static func effect(name: String, fps := 10.0, loop := true) -> SpriteFrames:
+## What plays over a fight, by name (a fireball, a blow, smoke), as frames
+## at its own pace.
+static func effect(name: String, loop := true) -> SpriteFrames:
 	var key := "effect:%s:%s" % [name, loop]
 	if _cache.has(key):
 		return _cache[key]
-	var ours := spell(name)
-	if not ours.is_empty():
-		_cache[key] = _strip(ours, loop)
-		return _cache[key]
-	var src: String = _data().get("effects", {}).get(name, "")
-	if src == "":
-		return null
-	var strip: Texture2D = load(PRIVATE + src)
+	var said := spell(name)
 	var frames := SpriteFrames.new()
-	frames.set_animation_speed("default", fps)
+	frames.set_animation_speed("default", float(said["fps"]))
 	frames.set_animation_loop("default", loop)
-	for i in strip.get_width() / 16:
+	var at: Array = said["cell"]
+	for i in int(said["frames"]):
 		var cell := AtlasTexture.new()
-		cell.atlas = strip
-		cell.region = Rect2(i * 16, 0, 16, 16)
+		cell.atlas = load(SPELLS + ".png")
+		cell.region = Rect2(at[0] + i * at[2], at[1], at[2], at[3])
 		frames.add_frame("default", cell)
 	_cache[key] = frames
 	return frames
 
 
-## How far a strip is set off, so that its point meant for the fighter's body
-## stands on what plays it.
+## How far its frames are set off, so that the point of them meant for the
+## fighter's body stands on what plays them.
 static func effect_off(name: String) -> Vector2:
-	var ours := spell(name)
-	return Vector2.ZERO if ours.is_empty() else Vector2(ours["cell"][2], ours["cell"][3]) / 2.0 - Vector2(ours["at"][0], ours["at"][1])
-
-
-## Our own strip's frames, at its own pace.
-static func _strip(ours: Dictionary, loop: bool) -> SpriteFrames:
-	var frames := SpriteFrames.new()
-	frames.set_animation_speed("default", float(ours["fps"]))
-	frames.set_animation_loop("default", loop)
-	var at: Array = ours["cell"]
-	for i in int(ours["frames"]):
-		var cell := AtlasTexture.new()
-		cell.atlas = load(SPELLS + ".png")
-		cell.region = Rect2(at[0] + i * at[2], at[1], at[2], at[3])
-		frames.add_frame("default", cell)
-	return frames
+	var said := spell(name)
+	return Vector2(said["cell"][2], said["cell"][3]) / 2.0 - Vector2(said["at"][0], said["at"][1])
 
 
 ## Every file the paid packs must provide, relative to retro-rpg/shade/ (what
 ## the fetch script copies).
 static func private_files() -> Array[String]:
 	var files: Array[String] = []
-	for group: String in ["items", "ailments", "effects", "screens", "stats"]:
+	for group: String in ["items", "ailments", "screens", "stats"]:
 		for src: String in _data().get(group, {}).values():
 			if not src.begins_with("free/") and not src.begins_with("medieval@") and not src.begins_with("drawn@"):
 				var file := src.get_slice("@", 0)
