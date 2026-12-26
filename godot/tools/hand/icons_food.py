@@ -97,9 +97,10 @@ LAST_BISCUIT = rows('''
 ....111111..w2''', pale='.1234', umber='..o', ivory='...yw')
 
 FESTIVAL_PIE = rows('''
-......kFF.....
-......kFFF....
-....44k444....
+......pfF.....
+......pFFFF...
+......pFF.....
+....44p444....
 ..44rr44rr43..
 .4rr44rr44rr3.
 444rr44rr44r33
@@ -109,7 +110,7 @@ FESTIVAL_PIE = rows('''
 .222333333322.
 .edddddddddDD.
 ..edddddddDD..
-....ddddDD....''', crown='.1234', ember='...r', madder='...F', slate='..Dde')
+....ddddDD....''', crown='.1234', ember='...r', madder='...Ff', cocoa='...p', slate='..Dde')
 
 
 
@@ -293,7 +294,7 @@ def smug_pike(c):
     f.b.spots([(.4, -.05), (.52, -.05), (.64, -.05), (.76, -.05)], C('moss', 4), 1 + f.large, 1)
     if f.large:
         f.b.spots([(.46, -.55), (.58, -.55), (.7, -.55)], C('moss', 4), 2, 1)
-    f.face(.2, -.4, C('moss', 1), C('khaki', 4))
+    f.face(.2, -.4 if f.large else .1, C('moss', 1), C('khaki', 4))
 
 
 def moss_eel(c):
@@ -491,7 +492,6 @@ def honey_loaf(c):
     c.fill(m & (yy > 22), 'chestnut', 1)
     low = np.array([0] + LOAF_HONEY + [0])[None, :]
     honey = m & (yy <= low)
-    c.fill(m & (yy > low) & (yy <= low + 1), 'chestnut', 1)
     c.fill(honey, 'gold', np.select([q < .78, q < 1.2], [4, 3], 2))
     for x, y, rx, ry in ((14.5, 9.6, 8.4, 4.6), (15.4, 8.4, 3.8, 2)):  # the coil: each turn lit, its foot in the shade of itself
         turn = ellipse(28, 28, x, y, rx, ry)
