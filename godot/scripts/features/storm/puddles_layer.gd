@@ -36,7 +36,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		sheet.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		sheet.material = _material(sheet.texture)
 		# The floor's bit, so the lamps' and the lightning's shadows fall on
-		# the puddles as on the ground round them (art.md, PIX-490).
+		# the puddles as on the ground round them (land.md, PIX-490).
 		sheet.light_mask |= Lights.FLOOR
 		sheet.visible = false
 		sheet.add_to_group(GROUP)

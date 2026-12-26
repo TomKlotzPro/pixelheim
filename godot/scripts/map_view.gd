@@ -204,6 +204,10 @@ var homes: Array[Dictionary] = []
 var frames: Array[Dictionary] = []
 var houses := {}
 var house_shadows: Array[Rect2] = []
+## What floats, for the sea to hold its picture (reflections.gdshader): its
+## waterline from x to z on the row y, and how far down it is mirrored, in
+## map pixels.
+var afloat := PackedVector4Array()
 ## The village seen from outside (Skyline.plan), on the maps that hold it as
 ## one block (PunyTerrain.SKYLINE_MAPS); empty elsewhere.
 var skyline := {}

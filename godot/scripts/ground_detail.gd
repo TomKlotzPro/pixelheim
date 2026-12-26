@@ -1,7 +1,8 @@
 class_name GroundDetail
 ## areas: town travel field
 ## The small things in the grass (PIX-305), which Scatter.detail picks a cell
-## at a time: what grows (tufts, clover, flowers, reeds, saplings: GROWS, in
+## at a time: what grows (tufts, clover, flowers, reeds, saplings, and what
+## stands dry out of the snow: GROWS, in
 ## our own hand's pictures, WorldArt's "nature", in the wind), and what lies
 ## (the mire's moss, roots and puddles, LIES, its pictures too; pebbles, twigs,
 ## the Ash's char and cinders: DRAWINGS, a pixel a letter, toned with the
@@ -21,6 +22,8 @@ const GROWS := {
 	"reeds": ["reed_1", "reed_2", "reed_4", "reed_3"],
 	"sedge": ["grass_tall_1", "grass_tall_2", "grass_tall_3"],
 	"sapling": ["sapling_1", "sapling_2"],
+	"straw": ["straw_1", "straw_2", "straw_3"],
+	"snow_twig": ["twig_snow_1", "twig_snow_2"],
 }
 ## What lies in the mire, kept within its tile; a picture of the sheet has
 ## CLEAR empty pixels all round it.
@@ -56,6 +59,15 @@ const DRAWINGS := {
 		"....Tt.",
 		".....T.",
 	],
+	# A stone half under the snow.
+	"snow_stone": [
+		"..wwww..",
+		".wwsSSz.",
+		".wSSzSzz",
+		"vuSzSzzu",
+		"wvvuzuvw",
+		".wwvvww.",
+	],
 	# The Ash's (PIX-308): grass burnt to black stubble, its tips gone to
 	# ash; charcoal; pale stones of ash; and cinders, a dark crust round a
 	# glowing heart (on MapView's ember layer, which makes them glow).
@@ -87,11 +99,13 @@ const DRAWINGS := {
 		"..K..",
 	],
 }
-## The colours, the paintbox's (tools/hand/kit.py): stone, wood; and burnt
+## The colours, the paintbox's (tools/hand/kit.py): stone, wood; snow; and
+## burnt
 ## (PIX-308), char, charred wood, its ash; a cinder's crust and its glow, deep
 ## red to bright.
 const INKS := {
 	"s": Color("cbc8c4"), "S": Color("a6a5b2"), "z": Color("5a5678"), "t": Color("c98f5c"), "T": Color("7b4a42"),
+	"w": Color("fbfcf8"), "v": Color("cbdcee"), "u": Color("a9bfdf"),
 	"K": Color("2c2340"), "N": Color("40344f"), "X": Color("5b4d62"), "A": Color("aa9b9d"),
 	"Q": Color("80717d"), "U": Color("d3c7ba"), "H": Color("a8402e"), "E": Color("ea7a2e"), "F": Color("fbb440"),
 }

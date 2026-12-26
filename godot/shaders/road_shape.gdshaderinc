@@ -102,6 +102,30 @@ float road_worn(vec2 p, float swing) {
 	return mix(-ROAD_IN, road_wander, smoothstep(0.3, 0.72, swing)) * still;
 }
 
+// The green of a road's cell where it runs down the screen
+// (RoadShape.RUNS_DOWN).
+const float RUNS_DOWN = 0.4;
+
+// A road's wear at art pixel `px` where it runs down the screen: the land's
+// level strokes lay across it in bands, ruled now and then, so there they are
+// drawn out along it, turning over a cell where its way does.
+void road_along(vec2 px, inout vec3 broad, inout vec4 fine) {
+	vec2 at = (px + 0.5 - map_origin) / CELL - 0.5;
+	vec2 f = at - floor(at);
+	vec2 runs = vec2(0.0, 0.001);
+	for (int i = 0; i < 4; i++) {
+		ivec2 step = ivec2(i & 1, i >> 1);
+		vec4 cell = road_texel(ivec2(floor(at)) + step);
+		float near = cell.r * (step.x == 1 ? f.x : 1.0 - f.x) * (step.y == 1 ? f.y : 1.0 - f.y);
+		runs += near * vec2(cell.g / RUNS_DOWN, 1.0);
+	}
+	float down = runs.x / runs.y;
+	if (down > 0.0) {
+		broad.g = mix(broad.g, land_broad(px.yx).g, down);
+		fine.g = mix(fine.g, land_fine(px.yx).g, down);
+	}
+}
+
 // The road's field at map pixel `p` as its cells lie, and its slope per art
 // pixel.
 vec3 road_cells_field(vec2 p) {
@@ -126,8 +150,8 @@ vec3 road_cells_field(vec2 p) {
 // pixels (under 0: on the road), and which way the road's middle is from
 // there; `level` becomes its field and its slope per pixel where carts run
 // (the mask's blue). `swing` and `fine` are the land's there (land_broad,
-// land_fine).
-vec3 road_edge(vec2 px, float swing, vec4 fine, out vec2 level) {
+// land_fine); `soft`: nothing leans over it from the sides (the snow).
+vec3 road_edge(vec2 px, float swing, vec4 fine, bool soft, out vec2 level) {
 	level = vec2(0.0);
 	vec2 p = px + 0.5 - map_origin;
 	vec4 here = road_life ? road_texel(ivec2(floor(p / CELL))) : vec4(0.0);
@@ -144,7 +168,8 @@ vec3 road_edge(vec2 px, float swing, vec4 fine, out vec2 level) {
 	out_px -= min(road_worn(p, swing) + (swing - 0.5) * ROAD_SWING + bitten * ROAD_BITTEN + (fine.b - 0.5) * ROAD_FRAY, ROAD_OUT);
 	level = here.b > 0.5 ? vec2(field.x, slope) : vec2(0.0);
 	// Blades stand over it from the near side, and lean over it from the sides.
-	return vec3(out_px + fine.a * max(-way.y, 0.0) + max(land_fine(px.yx).a - 1.0, 0.0) * abs(way.x) * 0.8, way);
+	float lean = soft ? 0.0 : max(land_fine(px.yx).a - 1.0, 0.0) * abs(way.x) * 0.8;
+	return vec3(out_px + fine.a * max(-way.y, 0.0) + lean, way);
 }
 
 // The cell whose tone the tint mask's texel `texel` (read at map pixel `p`)

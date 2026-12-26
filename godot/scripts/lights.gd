@@ -146,6 +146,15 @@ static func outdoor(steps: float) -> Color:
 	return (from[1] as Color).lerp(to[1], (t - float(from[0])) / span if span > 0 else 0.0)
 
 
+## `light` in the snow country's cold clear air, as far as the hero is in it
+## (`share`): a low sun comes rose through it, not gold, and leaves the shade
+## on the snow violet (gold on blue snow was khaki). Noon and night are as
+## they were.
+static func frosted(light: Color, share: float) -> Color:
+	var low := maxf(light.r - light.b, 0.0) * share
+	return Color(light.r, light.g - low * 0.12, light.b + low * 0.5)
+
+
 ## A room's light: as dark as the night outside is, but kinder.
 static func indoor(steps: float) -> Color:
 	return INDOOR_DAY.lerp(INDOOR_NIGHT, darkness(outdoor(steps)))

@@ -37,7 +37,7 @@ const STUMP_FOOT := Rect2(5, 11, 6, 3)
 const STUMP_BODIES := &"stumps"
 ## The small things in open ground (PIX-305): clover and flowers in drifts
 ## (_drift) and the odd pebble in the grass, whose tufts are the meadow's own
-## (Meadow), pebbles and twigs in the snow, reeds and sedge
+## (Meadow), half-buried stones, twigs and last summer's straw in the snow, reeds and sedge
 ## in the mire over its moss, its roots, its puddles and what bubbles up. Tile -> [density %, [GroundDetail kinds]], picked by a hash
 ## of their own where no field decor grows (choice), so what stands where
 ## doesn't move; flat on the ground, never in the way. The fields grew the
@@ -45,7 +45,7 @@ const STUMP_BODIES := &"stumps"
 ## grass tuft repeated.
 const DETAIL := {
 	"grass": [9, ["flowers_white", "flowers_yellow", "flowers_red", "flowers_blue", "clover", "pebbles"]],
-	"snow": [7, ["pebbles", "pebbles", "twig", "tuft_small"]],
+	"snow": [6, ["snow_stone", "straw", "straw", "snow_twig"]],
 	"marsh": [27, ["reeds", "reeds", "sedge", "sedge", "tuft_small", "moss", "moss", "roots", "puddle", "bubbles"]],
 	# A marsh patch among the Reach's grass (PIX-571: `fen`, marsh in the
 	# Reach's own marsh region): forty cells must read as marsh with no mire

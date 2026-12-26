@@ -46,9 +46,8 @@ const ACROSS := 6
 ## How many cells the line between green and burnt rock runs straight at
 ## the most, so no side of it is ruled (PIX-636: the
 ## pines behind the mountain's gate stood on a block, its west side ruled
-## down six rows against the ash; the hold-back wanders the line where two
-## fronts meet, not round the gate's lone door, which cools the rock about
-## it).
+## down six rows against the ash; the hold-back wanders the line only where
+## two fronts meet).
 const STRAIGHT := 3
 ## Before that the line bends, as the snow's edge does (PunyTerrain.SNOW_BENDS,
 ## PIX-598): a slow noise over the plane, a bend every BEND_CELLS cells, lets
@@ -207,8 +206,10 @@ class Burning:
 				for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 					var next := cell + side
 					var tile: String = _grid.get(next, "") if inside else _tile(next)
-					# Water burns or not as the land across it does.
-					if tile == "" or tile == "mountain" or tile in PunyTerrain.WATERS:
+					# Water burns or not as the land across it does, and a door in
+					# the rock as the land before it: the mountain's gate kept
+					# itself a wood of live pines in the middle of the burn.
+					if tile == "" or tile == "mountain" or tile == "door" or tile in PunyTerrain.WATERS:
 						continue
 					if AshLand.scorched(tile, _regions.get(next, "") if inside else _region(next)):
 						hot += 1

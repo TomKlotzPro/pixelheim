@@ -7,7 +7,9 @@
 // `meadow_plan`); a road lies a little lower than its turf, its far lip in
 // shadow, the near one's blades standing over it. The grass is spring's by
 // the town, dry in the south, blue-green by the Deepwood (land_climate);
-// the mire, the snow and the ash are drawn the same way, each in its inks.
+// the mire and the ash are drawn the same way, each in its inks. The snow has
+// no blades: it lies as the wind left it, in crests lit on the side it blew
+// from and blue behind (snow_at).
 //
 // Included by region_tint.gdshader after open_ground.gdshaderinc.
 
@@ -20,7 +22,7 @@ const int STONES_ROW = 256;
 const int INKS_ROW = 512;
 // What the drawing is laid from, on the plane's pixels: the broad shapes,
 // SHAPE_TEXEL pixels a texel (red the drifts, green how trodden, blue how an
-// edge swings), the fine ones, a pixel each (red the drifts' borders, green
+// edge swings, alpha the snow's crests), the fine ones, a pixel each (red the drifts' borders, green
 // clods, blue an edge's fray and how tall the blade there stands), and the
 // marks lying on it, dealt in blocks (a code a texel, LAND_CODE apart).
 uniform sampler2D land_shapes : filter_linear, repeat_enable;
@@ -65,6 +67,15 @@ const float RUT_ROAD = 0.888;
 
 vec3 land_broad(vec2 px) {
 	return texture(land_shapes, (px + 0.5) / (SHAPE_TEXEL * LAND_SHEET)).rgb;
+}
+
+// How the snow lies at an art pixel: 1 on a crest's lit side, 0 where it lies
+// flat, -1 in the shade right behind a crest (ground.py's snowdrifts, whose
+// least alpha is SNOW_LEAST).
+const float SNOW_LEAST = 0.125;
+
+float snow_crest(vec2 px) {
+	return (texture(land_shapes, (px + 0.5) / (SHAPE_TEXEL * LAND_SHEET)).a - SNOW_LEAST) / (1.0 - SNOW_LEAST) * 2.0 - 1.0;
 }
 
 // Red and green as they are; blue the fray, 0..1, and alpha the blade.
@@ -120,6 +131,30 @@ vec3 land_marked(int code, int land, int tone, int marks) {
 	return code < 8 ? land_ink(land, code - 1) : land_ink(marks, code - 8);
 }
 
+// How long the shade behind the snow's crests lies, by how low the sun (the
+// moon, by night) stands: short at noon, twice as long in the golden hours.
+const vec2 SNOW_SHADE = vec2(0.75, 1.75);
+
+// The snow at an art pixel (`out_px` and `way`: land_at's).
+vec3 snow_at(vec2 px, vec3 broad, vec4 fine, float out_px, vec2 way) {
+	// Its bank over a road, on either side, catches the light.
+	if (out_px < 1.2) {
+		return land_ink(LAND_SNOW, 5);
+	}
+	float low = clamp(length(sun.xy) * 1.6, SNOW_SHADE.x, SNOW_SHADE.y);
+	float lies = snow_crest(px) + (fine.g - 0.5) * 0.26 + (broad.r - 0.5) * 0.24;
+	if (lies < -0.2 / low) {
+		return land_ink(LAND_SNOW, lies < -0.54 / low ? 2 : 3);
+	}
+	if (lies > 0.48) {
+		return land_ink(LAND_SNOW, 5);
+	}
+	vec4 block = land_block(px, 64.0);
+	float pick = ground_hash(block.xy + 0.5);
+	int code = land_mark(block, 64.0, vec2(floor(pick * 4.0), floor(fract(pick * 13.7) * 4.0)), pick, 2);
+	return land_marked(code, LAND_SNOW, 4, LAND_MARKS);
+}
+
 // Open country at an art pixel: `land` its inks (under LAND_MIRE, grass,
 // of its climate), `out_px` how far out of a road's edge it
 // lies and `way` which way that road is. `bare` becomes whether feet have
@@ -158,11 +193,7 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	}
 	float n = 0.62 * broad.r + 0.38 * fine.r;
 	if (land == LAND_SNOW) {
-		int tone = n < DRIFT_DARK - 0.11 ? 2 : (n < DRIFT_DARK + 0.04 ? 3 : (n > DRIFT_LIGHT ? 5 : 4));
-		vec4 block = land_block(px, 64.0);
-		float pick = ground_hash(block.xy + 0.5);
-		int code = tone == 4 ? land_mark(block, 64.0, vec2(floor(pick * 4.0), floor(fract(pick * 13.7) * 4.0)), pick, 2) : 0;
-		return land_marked(code, land, tone, LAND_MARKS);
+		return snow_at(px, broad, fine, out_px, way);
 	}
 	if (land == LAND_ASH) {
 		int tone = n < DRIFT_DARK - 0.12 ? 1 : (n < DRIFT_DARK + 0.06 ? 2 : (n > DRIFT_LIGHT ? 4 : 3));
@@ -205,8 +236,12 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 }
 
 // The floor of a wood where its crowns close, `dark` the tone between its
-// trunks (Woods.DEPTHS): needles in drifts, a fern where some light comes down.
-vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec3 dark) {
+// trunks (Woods.DEPTHS): needles in drifts, a fern where some light comes
+// down; `white`, the snow that sifted through, in a deep blue shade.
+vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec3 dark, bool white) {
+	if (white) {
+		return land_ink(LAND_SNOW, snow_crest(px) + (fine.g - 0.5) * 0.4 + (broad.g - 0.5) * 0.6 > 0.16 ? 1 : 0);
+	}
 	vec4 block = land_block(px, 32.0);
 	float pick = ground_hash(block.xy + 0.5);
 	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), 2.0 + floor(fract(pick * 13.7) * 5.0)), pick, 0);
@@ -214,9 +249,35 @@ vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec3 dark) {
 	return dark * (code > 4 && code < 8 ? 1.4 : (drift ? 0.8 : 1.0));
 }
 
+// A road trodden through the snow (road_at's words): packed grey between two
+// banks, the far one's shade on it, blue; two ruts, and the frozen ground
+// through it where the most feet pass.
+vec3 snow_road_at(vec2 px, vec3 broad, vec4 fine, float deep, vec2 way, vec2 field) {
+	float shade = 3.4 * max(way.y, 0.0) + 2.2 * max(way.x, 0.0) + (fine.b - 0.5) * 2.0;
+	if (deep < shade) {
+		return land_ink(LAND_SNOW, deep < shade * 0.55 ? 2 : 3);
+	}
+	float worn = 0.74 * broad.g + 0.26 * fine.g;
+	float edge = max(1.0 - deep / WORN_EDGE, 0.0);
+	worn += edge * edge * 0.3;
+	if (field.y > 0.0) {
+		float rut = (field.x - (field.x < 0.72 && field.y < 0.04 ? RUT_LANE : RUT_ROAD)) / field.y + (broad.g - 0.5) * 5.0;
+		if (abs(rut) < 1.6 && broad.b < 0.66 && fine.g > 0.3) {
+			return abs(rut) < 0.9 ? land_ink(LAND_RIME, worn < WORN_DULL ? 3 : 4) : land_ink(LAND_SNOW, rut * sign(way.x + way.y) > 0.0 ? 3 : 5);
+		}
+	}
+	if (worn > WORN_PALE) {
+		return land_ink(LAND_SNOW, 4);
+	}
+	return land_ink(LAND_RIME, worn > WORN_DULL ? 6 : (worn > WORN_DARK ? 5 : 4));
+}
+
 // A road at an art pixel, `deep` pixels in from its edge, `way` its middle's
 // side, `field` the road's field there and its slope; `land` its inks.
 vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec2 field) {
+	if (land == LAND_RIME) {
+		return snow_road_at(px, broad, fine, deep, way, field);
+	}
 	// The far turf's shadow on it, and a thinner one from the west.
 	if (deep < 2.0 * max(way.y, 0.0) + 1.2 * max(way.x, 0.0)) {
 		return land_ink(land, way.y > 0.5 && deep < 1.0 ? 2 : 3);
@@ -285,6 +346,43 @@ ivec3 paved_at(ivec2 cell) {
 	return ivec3(texelFetch(plans, ivec2(paved_plan.xy) + cell, 0).rgb * 255.0 + 0.5);
 }
 
+// How deep the snow lies over paving, 0..1, at the map's pixel `p`, in the
+// wind's own shapes: over SNOWED a stone's face is under it, by a street's
+// verge (its last cells) sooner.
+const float SNOWED = 0.52;
+const float SNOWED_VERGE = 0.1;
+
+float snowed(vec2 p) {
+	vec2 px = p + map_origin;
+	return 0.9 * land_broad(px * 1.7).r + 0.1 * land_fine(px).b;
+}
+
+// Paving under the snow: a stone's joints lie under it first, its sides next,
+// its face last, so a street comes up through it stone by stone and goes down
+// again, no two buried to the same line. `code` what the pixel is of its
+// stone, `to` where that stone's middle is (paved_ink).
+bool snowed_stone(ivec2 p, int code, ivec2 to, int row, out vec3 ink) {
+	ivec2 middle = p + to / 8 - 16;
+	ivec2 home = ivec2(floor(vec2(middle) / CELL));
+	ivec2 into = middle - home * int(CELL);
+	bool verge = paved_at(home + ivec2(into.x < 8 ? -1 : 1, 0)).r == 0 || paved_at(home + ivec2(0, into.y < 8 ? -1 : 1)).r == 0;
+	float stands = SNOWED - (verge ? SNOWED_VERGE : 0.0) + (ground_hash(vec2(middle) + 0.5) - 0.5) * 0.1;
+	ink = vec3(0.0);
+	// (One whose middle is gone shows no scrap of itself.)
+	float over = snowed(vec2(p)) - stands;
+	if (over > 0.0 || snowed(vec2(middle)) > stands - 0.02) {
+		return false;
+	}
+	if (code == 1) {
+		ink = land_ink(LAND_SNOW, over > -0.12 ? 4 : 3);
+		return true;
+	}
+	// Where the snow lies up on it, its lip shades the stone.
+	bool lip = snowed(vec2(p) - vec2(1.0, 2.0)) > stands;
+	ink = land_ink(row, lip ? 2 : code);
+	return true;
+}
+
 // Whether paving lies over the art pixel `px`, in `ink`.
 bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	ink = vec3(0.0);
@@ -338,19 +436,11 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	if (laid.r == GRAVEL_LOOK && 0.74 * broad.g + 0.26 * fine.g > WORN_PALE) {
 		return false;  // trodden into the dirt
 	}
-	if (laid.b == 2) {
-		// The snow has the road's weak places back, its verges first: stones
-		// come up through it in stretches, never a strip cut with a rule.
-		ivec2 stands = p + stone.gb / 8 - 16;
-		ivec2 home = ivec2(floor(vec2(stands) / CELL));
-		ivec2 side = ivec2(stands.x - home.x * int(CELL) < 8 ? -1 : 1, stands.y - home.y * int(CELL) < 8 ? -1 : 1);
-		bool verge = paved_at(home + ivec2(side.x, 0)).r == 0 || paved_at(home + ivec2(0, side.y)).r == 0;
-		if (land_broad(vec2(stands) * 1.7 + map_origin).r > (verge ? 0.42 : 0.62)) {
-			return false;
-		}
-	}
 	int row = LAND_PAVED + laid.r - 1;
 	int code = stone.r / LAND_CODE;
+	if (laid.b == 2) {
+		return snowed_stone(p, code, stone.gb, row, ink);
+	}
 	// What has blown or grown in: thickest where the land's drifts lie.
 	float grown = 0.55 * broad.r + 0.45 * fine.r;
 	bool edge = code == 1 || ((code == 2 || code == 6) && grown > 0.62);
@@ -381,8 +471,6 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	ink = land_ink(row, code);
 	if (laid.b == 1 && edge && grown > 0.53) {
 		ink = land_ink(LAND_MOSS, code == 1 ? 2 : 3);
-	} else if (laid.b == 2 && (edge || grown > 0.68)) {
-		ink = land_ink(LAND_SNOW, code == 1 ? 3 : 4);
 	} else if (laid.g > 0 && code == 1 && fine.g > 0.5) {
 		// Dust trodden into the joints.
 		ink = land_ink(row, 2);

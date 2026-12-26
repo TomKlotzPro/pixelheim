@@ -1,0 +1,93 @@
+# The land, its light and its weather
+
+Read this to touch the ground, a road, the woods, the water, the snow, a light, a shadow, the weather, a particle or any shader. What stands on the land is in `art.md`, how a drawing must look in `hand.md`, what a frame may cost in `perf.md`.
+
+## The ground, a road, a paving
+
+- A map's tile says which ground a cell is (`WorldTiles.GROUND_TILES`, `PunyTerrain.GROUND`: a new tile goes in both). The shader paints it from `ground.py`'s sheets and masks a cell a texel (`KeptGround`): to change grass or paving, change `ground.py`.
+- **A paved street** is an area in `assets/data/streets.json`: `rect`, `ground`, `from` (the look by the town's age). Its looks are `Streets.LOOKS`, in the order of `LOOKS` in `ground.py`: `test_meadow` and `test_streets` hold both.
+- Keep a row of grass between a street and the water: paving fills its whole cell and would lie on it (`test_streets`).
+- The tint mask's alpha is a kind (`KIND_TONE`, `KIND_MIRE`, `KIND_FRINGE`), never a strength: no filter, no blend.
+- A shader reads eight pictures of ours at most, or the browser draws no ground at all (`test_everything_loads`). So the ground's plans share one sheet (`GroundPlans`): add to it rather than bring a ninth.
+- A new flat layer beside the ground's takes `light_mask |= Lights.FLOOR`, or shadows and a boss's glow skip it. Its shader includes `light_pool.gdshaderinc` before the relief, so a lamp pools on it as on the land.
+- What stops the hero is the water's cells, so a bank bends inside them, never out over the land. Burnt land and snow never end on a straight line of more than three cells (`test_ash_land`, `test_woods`).
+- Trails worn in the grass are laid by hand in `Meadow.TRAILS`; how tall the grass stands beside a tile is in `Meadow.PUSH`.
+- Which rock is burnt is `AshLand.burnt`'s to work out, never painted in the map.
+- A map that lies under snow is in `PunyTerrain.SNOWFIELDS`.
+- The snow's drifts are the alpha of `land_shapes` (`snowdrifts` in `ground.py`), never under 1/8: Godot's import repaints the colours under a fainter alpha. Who crossed it is `crossed`, straw and twigs are `wintered` in `nature.py`.
+- A road that runs down the screen is worn along itself (`RoadShape.RUNS_DOWN`, `road_along`): the land's level strokes lay across it in ruled bands. By a pool or a boardwalk it lies on over the land (`RoadShape.WATERS`).
+- A road in the snow is trodden (`snow_road_at`), its stones come up where the wind has blown (`snowed`), and a low sun is rose, not gold (`Lights.frosted`).
+- Inland water is three cells thick at least, and more than two cells from the sea (`test_inland_water`).
+- What a feature draws a cell as, without changing the map, goes in `MapView.drawn_as` while planning.
+
+## Woods and what grows
+
+- `Woods.LOOKS` lists the trees of each kind of wood, `Woods.REGIONS` which grow where. `Scatter.SCATTER` is the field's decor, `Scatter.DETAIL` the small things in the grass.
+- To add a tree: draw it in `trees.py`, run `nature.py`, name it in a look. Its json says `sway`, `lies` or `wade`.
+- Everything is dealt by a hash of its cell, never by the game's dice, so a map is the same at each visit and beside its neighbour.
+- Forests are walked through. Nothing grows over what must be seen: a new kind of thing standing in the open adds its cells to `MapView.bare`.
+
+## Weather and water
+
+- A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS` (in `DRAWN` too if the pass over the screen draws it), its mood, its particles, then `test_weather`.
+- Showers and storms come from the world's clock: nothing is saved and nothing rolls dice.
+- The rain's drops and colour are the air's pass (`atmosphere.gdshader`), its light `Weather.RAIN_LIGHT` and `STORM_LIGHT`. It darkens to teal and keeps its colours: a grey veil turns every green to mud.
+- The moon, its shadows and its drifting clouds are `DayNight.moon_cast`, `moonlit.gdshaderinc` and `cloud_shape.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
+- **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
+- Where rain gathers is `PuddlesLayer`, what may be waded is `MapData.shallows`, drawn by `Wading`.
+- Saltmere's sea is `sea.gdshaderinc`. Its bed is the map's own `shore`, `sea` and `deep_sea` cells, eased into one slope (`KeptGround.bed_image`): to run a bar of sand out or sink a hole, draw it in `maps-src/saltmere.txt`, three cells wide at least, ending before the last row (it runs on past the map). The swell, the moon and the lamps on it share one `lift`.
+- What floats says so with `MapLayer.float_on` and its waterline: the sea holds its picture (`reflections.gdshader`, eight on a map at most) and it casts no shadow. The sea mirrors no bank, its surf breaks there.
+- A pier's posts are told twice, in `Jetty` and in `reflections.gdshader` (`PILE_FOOT`, `LEG_FOOT`): change both.
+
+## Light at night
+
+- The dark and every light are the `LightRig`'s. A light is `Lights.make(at, radius, color, energy, flicker)`, added to the view's `props`: it burns as the dark comes, by itself.
+- The colour of an hour or a place is in `Lights` (`DAY_LIGHT`, `NIGHT`, `INDOOR_NIGHT`, `UNDERGROUND`): change it there, never in a shader.
+- Its size is `Lights.reach`, never `texture_scale`: the ground's shader reads the reach from it.
+- **Fifteen lights at most on one canvas item** (`Lights.PER_ITEM`); one more stops in a straight edge on the ground. Tiles are drawn in blocks of 8x8 cells for that, and `test_night_light` counts every map, the town at every age.
+- So prefer, in this order: a flame with a halo and no light (`PropsLayer.burn`), a glow that is only a picture (`Lights.glow_texture`, as before a tent), one light for close lamps (`Lamps.lit_among`), a light of its own.
+- What shines wears `Lights.unshaded()` or `Lights.glow()`, on a `_lit` picture over the day's.
+- To be lit at dusk, add it to a list of the `MapView`: `night_glows` at nightfall, `hut_glows` at its own minute (give it a `cell` meta). Its light goes with it: `set_meta("light", light)`.
+- A street lamp's look is in `LampArt.LOOKS`, chosen by `PropsLayer.look_of`.
+- The hero has a light only while carrying a lantern (`Lights.LANTERNS`).
+- After a change to the ground, the night or `fighter.gdshader`, compare a foe and its tell before and after, by day and by night: they must read at least as well.
+
+## Shadows
+
+- By day, what the map's plan stands casts by itself (`ShadowsLayer`). What your code stands calls `MapLayer.cast(view, foot, wide, tall)`.
+- A lamp or a sign on a post needs its foot's width in `ShadowsLayer.POSTS`, or it casts a block.
+- By night the three lamps nearest the hero cast (`NightShadows`, off by default in Options), on the floor alone. Occluders come from what stands: place none by hand.
+- A flame less than a cell from something's foot casts nothing (`NightShadows.AGAINST`): the shadow would be a hard wedge.
+- A `DirectionalLight2D` that casts darkens what stands too, whatever its masks. The lightning casts from a far `PointLight2D`.
+- Every figure has its oval under the feet (`EnemyDrawing.ground_shadow`).
+
+## Rim light and relief
+
+- `Relief.dress` gives every plain standing `Sprite2D` its rounded light and its rim, at the drawing's end and for what comes later. It skips an `AnimatedSprite2D` and whatever has a material.
+- What holds a light wears `Relief.lamp_post()`, so its own flame draws no line on it.
+- The rim is a crescent on the side that faces a light: the lamp's gold, the moon's silver, the sun thinning the outline to the thing's own tone at noon and gilding it when low. It turns with the outline (`rim_bend`, the air three texels round) and lights a texel or two inside it. A side flush with the picture's border gets none: leave the empty pixel.
+- To rim in a new shader: `#define RELIEF_RIM` before including `relief.gdshaderinc`, say `RIM_FIND(0)`, then `MOONLIT_SKY`, as `see_through.gdshader` does.
+- A shader that writes `NORMAL_MAP` turns normal mapping on for good: include `relief.gdshaderinc` and write `RELIEF_FLAT` when relief is off (`test_relief`).
+
+## A shader
+
+- The desktop's canvas is linear, the browser's is not. Colour maths over the world goes through `linear.gdshaderinc`: `to_display` to read, `to_canvas` to write (`test_desktop_look`).
+- `COLOR` already holds the texel times its modulate. `TEXTURE` is read inline in `fragment()` alone, never in a function of yours nor handed to one: the browser then draws as if there were no shader.
+- Never name a global uniform like a local of any shader (`rim` broke the web's). Globals are declared in project.godot's `[shader_globals]`.
+- Move by `world_time` and `world_wind`, never `TIME`: they stop on pause and with Reduce motion.
+- Think in whole art pixels: no `fwidth` (it lights only their seams), and never fade by a chequer, which reads as a pattern. Noise, wind, colours and the moon's blue are shared in `noise`, `wind`, `paintbox` and `moonlit.gdshaderinc`.
+- `ShaderWarm` compiles every file of `shaders/` before it is seen, as a sprite. One drawn on a polygon or particles, or a new `CanvasItemMaterial` blend, must be added there, or it stutters at first sight.
+- A veil or shade over the world is `unshaded`, or the night darkens it twice.
+- No alpha looks right on both canvases: a black veil takes `DesktopLook.veil`, a coloured one is mixed in the screen's colours, as in `hurt_edge.gdshader`.
+- Take a picture with `DesktopLook.snapshot`, never the viewport's raw image. No `WorldEnvironment` glow: it lifts the HUD too.
+- A shader over the screen needs its own `BackBufferCopy` to see the pass before it (`LightRig`).
+- A shader the browser refuses says so nowhere else: after a change, read the `errors` of `play.py` (`playtest.md`).
+
+## Smoke, fire, particles
+
+- **A `CPUParticles2D` draws from the game's dice when it is made**, and shifts every seeded fight and flow after it. Use a shader on a quad, or your own seeded dice as `Atmosphere` does for the mist.
+- Chimney and camp smoke is `SettlementsLayer.add_smoke_thread(view, at, look)`, its looks in `SMOKE`.
+- Flames are `FireArt.frames`. The small life of the air (embers, fireflies, dust, splashes) is `Motes`.
+- To add one: a function beside `Motes.make_embers`, kept over the view by `Atmosphere`, among its `particles` if it goes on, its `makers` if it is a burst.
+- Particles that glow take no light (`light_mask` 0), or the browser compiles them again as the first lamp reaches them.
+- With Reduce motion nothing falls, rises or blows.

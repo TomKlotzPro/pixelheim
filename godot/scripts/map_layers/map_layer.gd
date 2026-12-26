@@ -43,6 +43,15 @@ static func stand_on(view: MapView, sprite: Node2D, cell: Vector2i, at: Vector2)
 	return root
 
 
+## How far down the sea mirrors what floats, in pixels.
+const MIRRORED := 34.0
+
+## What is drawn on `hull` (map pixels) floats on the sea, its foot the
+## waterline.
+static func float_on(view: MapView, hull: Rect2) -> void:
+	view.afloat.append(Vector4(hull.position.x, hull.end.y, hull.end.x, minf(hull.size.y, MIRRORED)))
+
+
 static var _see_through: ShaderMaterial
 
 ## `sprite` (on its root, the root on its foot) showing whoever stands behind

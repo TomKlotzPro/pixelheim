@@ -211,7 +211,7 @@ vec3 relief_domed(vec4 c, vec4 l, vec4 r, vec4 u, vec4 d, vec3 la, vec3 ra, vec3
 }
 
 // TEXTURE is read here, in the fragment() the macro is written in, never in a
-// function of our own (art.md). `keep` as relief_texel's.
+// function of our own (land.md). `keep` as relief_texel's.
 #define RELIEF_TAP(dx, dy, keep) texelFetch(TEXTURE, relief_texel(UV, TEXTURE_PIXEL_SIZE, REGION_RECT, vec2(dx, dy), keep), 0)
 #define RELIEF_H(dx, dy, keep) relief_h(RELIEF_TAP(dx, dy, keep))
 #define RELIEF_RUN(dx, dy, keep) vec3(RELIEF_H(dx, dy, keep), RELIEF_H(2.0 * (dx), 2.0 * (dy), keep), RELIEF_H(3.0 * (dx), 3.0 * (dy), keep))
@@ -428,7 +428,7 @@ void light() {
 			lit *= min(1.0, LAMP_MOST / max(max(lit.r, max(lit.g, lit.b)), 0.01));
 			if (flat_here > 1.5) {
 				// On open water its pool is faint, and the lamp itself lies on it.
-				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at)) : -1.0;
+				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at), flat_here - 2.0) : -1.0;
 				share *= WATER_POOL;
 				if (heat >= 0.0) {
 					// A flame's own inks, gold to ember; another light's own hue.

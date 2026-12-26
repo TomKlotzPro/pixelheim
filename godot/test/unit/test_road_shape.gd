@@ -120,6 +120,10 @@ func test_carts_run_along_a_lane_not_over_a_square() -> void:
 	assert_eq(RoadShape.lane_of(crossing, _past(), Vector2i(5, 6)), [], "where two roads cross")
 	assert_eq(_texel(RoadShape.image_of(down, _past(), Vector2i(12, 12)), Vector2i(5, 6)).b, 1.0, "ruts down the lane")
 	assert_eq(_texel(RoadShape.image_of(square, _past(), Vector2i(12, 12)), Vector2i(5, 5)).b, 0.0, "none over the square")
+	# Its wear is drawn out down it (the mask's green), and laid level elsewhere.
+	assert_almost_eq(_texel(RoadShape.image_of(down, _past(), Vector2i(12, 12)), Vector2i(5, 6)).g, RoadShape.RUNS_DOWN, 0.01, "worn down the lane")
+	assert_eq(_texel(RoadShape.image_of(across, _past(), Vector2i(12, 12)), Vector2i(6, 4)).g, 0.0, "level along one across")
+	assert_eq(_texel(RoadShape.image_of(square, _past(), Vector2i(12, 12)), Vector2i(5, 5)).g, 0.0, "and over a square")
 	var stub := RoadShape.image_of(_field(_rect(Vector2i(4, 0), Vector2i(6, 8))), _past("grass", [4, 5, 6]), Vector2i(12, 12))
 	assert_eq(_texel(stub, Vector2i(5, 3)).b, 1.0, "down a lane that ends in the grass")
 	for y: int in [6, 7, 8]:
@@ -177,3 +181,15 @@ func test_maps_keep_their_roads_shape() -> void:
 	assert_eq(kept.road_image.get_size(), map.size + Vector2i.ONE * 2 * RoadShape.RING)
 	assert_almost_eq(_texel(kept.road_image, Vector2i(25, 24)).r, 0.45, 0.01, "the glade's west stub ends narrowing")
 	KeptGround.forget()
+
+
+## By a pool or a bridge the road's own cells keep their edge, but where the
+## bank draws back from its cell the road lies on over the land (a block of
+## flat mud stood in the Mirefen's road at each boardwalk's foot).
+func test_a_road_lies_on_over_the_land_by_a_bank() -> void:
+	for wet: String in RoadShape.WATERS:
+		var image := RoadShape.image_of(_field(_rect(Vector2i(0, 5), Vector2i(11, 6)), wet), _past(wet, [5, 6]), Vector2i(12, 12))
+		var beside := _texel(image, Vector2i(5, 4))
+		assert_eq([beside.r, beside.g, beside.a], [0.0, 1.0, 1.0], "%s beside the road is drawn to its field" % wet)
+		assert_eq(_texel(image, Vector2i(5, 5)).a, 0.0, "the road's own cell keeps its edge on %s" % wet)
+		assert_eq(_texel(image, Vector2i(5, 2)), Color(0, 0, 0, 0), "%s further off is no part of it" % wet)

@@ -19,9 +19,13 @@ render_mode blend_mul, unshaded;
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/sky_shade.gdshaderinc"
 
-// What each step multiplies the ground by: cooler, never greyer.
+// What each step multiplies the ground by: cooler, never greyer; on the snow
+// the sky's own blue.
 const vec3 UNDER = vec3(0.78, 0.86, 0.88);
 const vec3 DEEP = vec3(0.64, 0.75, 0.8);
+const vec3 UNDER_SNOW = vec3(0.77, 0.83, 0.93);
+const vec3 DEEP_SNOW = vec3(0.62, 0.7, 0.88);
+uniform bool snowy = false;
 // How much of the forest a pixel must have round it for each step (the
 // mask reads 1 inside, a half on its edge), and how far the noise bends it.
 const float UNDER_AT = 0.42;
@@ -54,6 +58,6 @@ void fragment() {
 	float cover = texture(TEXTURE, UV).r;
 	vec2 px = floor(world_pos);
 	cover += (value_noise(px / BENDS) - 0.5) * 2.0 * BEND + (value_noise(px / LEAF) - 0.5) * 2.0 * LEAVES;
-	vec3 shade = cover > UNDER_AT ? sky_shade(cover > DEEP_AT ? DEEP : UNDER) : vec3(1.0);
+	vec3 shade = cover > UNDER_AT ? sky_shade(cover > DEEP_AT ? (snowy ? DEEP_SNOW : DEEP) : (snowy ? UNDER_SNOW : UNDER)) : vec3(1.0);
 	COLOR = vec4(to_canvas(shade), 1.0);
 }

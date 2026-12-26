@@ -134,6 +134,22 @@ func test_the_roads_and_the_fen_cast() -> void:
 		assert_true(_shades(fen, hut), "the Mirefen's stilt hut at %s casts" % hut)
 
 
+## At anchor no ground lies under a hull to take its shade (a dark square lay on
+## Saltmere's sea round the ship): the sea holds its picture there instead, under
+## its waterline (reflections.gdshader).
+func test_what_floats_is_mirrored_and_casts_nothing() -> void:
+	var salt := _draw("saltmere")
+	var moored: Array = salt.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece["kind"] == "moored")
+	assert_eq(salt.afloat.size(), moored.size(), "the ship, the buoy and every boat")
+	var most := (load("res://shaders/reflections.gdshader") as Shader).code.get_slice("uniform vec4 afloat[", 1).to_int()
+	assert_between(salt.afloat.size(), 1, most, "no more than the shader has room for")
+	for piece: Dictionary in moored:
+		assert_false(_shades(salt, piece["cell"]), "%s casts nothing" % piece["art"])
+	for hull in salt.afloat:
+		var under := Vector2i(Vector2((hull.x + hull.z) / 2.0, hull.y) / MapView.TILE)
+		assert_has(Hamlet.AFLOAT, salt.data.tile_at(under), "its waterline on the water at %s" % under)
+
+
 ## Whether what stands on `cell` of `view` casts a house's shadow (HouseArt).
 func _shades(view: MapView, cell: Vector2i) -> bool:
 	return view.house_shadows.any(func(cast: Rect2) -> bool: return cast.has_point(MapView.center(cell)))
