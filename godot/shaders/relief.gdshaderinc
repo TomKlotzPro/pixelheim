@@ -2,20 +2,20 @@
 // they light, its depth from the forms drawn, never from its pattern (a
 // pixel's own light and dark turned the snow, the City's basket paving and
 // a stall's stripes into grain). Three forms:
-// - carved (RELIEF_CARVED): great flags, stone walls and the rampart, each
+// - carved (RELIEF_CARVED): great flags and stone walls, each
 //   stone bevelled from its joints, rising from the joint to a flat top
 //   within two pixels; a course's top and foot fade towards the stone's
 //   ends, while an end bevels the stone's full height, only its corner pixel
 //   at half (a stone's top its own, never a course's ruled line). A joint is a short run of pixels
-//   a step darker than this one (the Medieval Age's stone sets' own step in
-//   `relief_joints`, Relief.joints(): 0 there for a tile that is no stone;
+//   a step darker than this one (`relief_joints`, Relief.joints(): 0 for every
+//   tile of the Medieval Age, none of whose stone carves any more;
 //   RELIEF_OTHER_JOINT on any other sheet, none unless the shader asks); a
 //   dark band wider than that (a wall's face, the dark beyond a room, the
 //   air) is none. A stone five pixels or less across (a wall's thin
 //   course) is a pillow instead. Only great stones carve: the cobbles and
 //   every set's edge stones (a mottle: hatch strokes round a paving's rim)
 //   and the 3-px brick rows (the basket, a room's floor: a corrugation)
-//   lie flat (Relief.carved());
+//   lie flat;
 // - domed (RELIEF_DOMED): what stands (props, lamps, stalls, crates, trees),
 //   rounded from its outline: low by an edge (a texel under half alpha
 //   within six pixels), high in the middle;

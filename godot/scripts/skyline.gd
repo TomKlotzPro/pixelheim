@@ -44,8 +44,10 @@ const READS := {
 const SMALL_WOOD := ["oak_small_1", "sapling_1", "bush_1", "oak_small_2", "bush_2", "sapling_2", "bush_3", "oak_small_3"]
 ## Planks over the water: a bridge, the dock.
 const SPANS := ["bridge", "dock"]
-## A burnt house's remains, seen small (Woods).
-const DEBRIS := ["log_2", "stump_2", "rock_burnt_1"]
+## The town's well, and the square's fountain once it's built, and a burnt
+## house's remains, seen small: our own things.
+const WELL := "far_well"
+const DEBRIS := ["far_burnt_1", "far_burnt_2", "far_burnt_3"]
 
 
 ## The village in the overworld's block (empty without one):
@@ -54,8 +56,8 @@ const DEBRIS := ["log_2", "stump_2", "rock_burnt_1"]
 ##   ash where a house burnt, the fields and woods under their growth);
 ## - rampart: the ring round it and its gatehouse, as Rampart.plan draws
 ##   them (scorched while `ruins` stand);
-## - wells: the cells of the town's well and its fountain;
-## - growth: cell -> its trees and wheat, and what lies burnt;
+## - objects: cell -> the thing of ours that stands there (wells, burnt logs);
+## - growth: cell -> its trees and wheat;
 ## - houses: each house as MapView.homes has a town's: its "rect", its "door",
 ##   its "piece" (HouseArt.far_of);
 ## - roofs: cell -> the roof kind of the house standing on it (the map
@@ -66,7 +68,7 @@ const DEBRIS := ["log_2", "stump_2", "rock_burnt_1"]
 ## rects).
 static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictionary:
 	var out := {
-		"block": Rect2i(), "ground": {}, "rampart": {}, "wells": [] as Array[Vector2i], "growth": {}, "houses": [] as Array[Dictionary],
+		"block": Rect2i(), "ground": {}, "rampart": {}, "objects": {}, "growth": {}, "houses": [] as Array[Dictionary],
 		"roofs": {}, "lamps": [], "ruins": [],
 	}
 	var outer := block(grid)
@@ -93,7 +95,7 @@ static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictiona
 			if "lamp" in tiles:
 				out["lamps"].append(cell)
 			if "well" in tiles and ground[cell] == "path":
-				out["wells"].append(cell)
+				out["objects"][cell] = WELL
 			elif ground[cell] in ["forest", "crops"]:
 				out["growth"][cell] = Scatter.choice(ground, cell) if ground[cell] == "crops" else SMALL_WOOD[absi(hash(cell)) % SMALL_WOOD.size()]
 	# What still lies burnt: ash, charred logs and stumps where it stood.
@@ -109,7 +111,7 @@ static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictiona
 				out["growth"].erase(cell)
 				var h := absi(hash(cell))
 				if h % 5 < 2:
-					out["growth"][cell] = DEBRIS[(h >> 4) % DEBRIS.size()]
+					out["objects"][cell] = DEBRIS[(h >> 4) % DEBRIS.size()]
 	return out
 
 

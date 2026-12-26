@@ -153,9 +153,13 @@ func test_the_five_lanterns_block_and_leave_the_way_open() -> void:
 		var after := Hamlets._reach(map, map.spawn)
 		for cell: Vector2i in before:
 			assert_true(after.has(cell) or cell in Remembers.row(), "age %d: %s still reached" % [age, cell])
-		for y in range(Yards.HALL.y + 1, Remembers.THIRD.y):
-			assert_true(map.is_walkable(Vector2i(Yards.HALL.x, y)), "age %d: straight down from the hall's door, row %d" % [age, y])
-	assert_false(Yards.kept().has(Remembers.THIRD), "nobody ever stands there")
+		for y in range(Yards.HALL.y + 1, 23):
+			assert_true(map.is_walkable(Vector2i(Yards.HALL.x, y)), "age %d: straight down from the hall's door to the fountain, row %d" % [age, y])
+		for board: Vector2i in [Town.project_board(), Town.bounty_board()]:
+			assert_true(map.is_walkable(board + Vector2i.DOWN), "age %d: room to read the board at %s" % [age, board])
+	var kept := Yards.kept()
+	for cell in Remembers.row():
+		assert_true(cell in Town.lanterns() or not kept.has(cell), "nobody ever stands at %s" % cell)
 
 
 ## Nothing of the hollow lies on the road below it, which starts up to half a
@@ -195,14 +199,6 @@ func test_a_settler_home_keeps_their_words_and_their_evening() -> void:
 		assert_eq(home["once"], recruit.get("once", []), recruit["id"])
 		assert_eq(home["evening"], recruit.get("evening", {}), recruit["id"])
 		assert_eq(Npcs.as_npc(recruit, false)["once"], [], "%s, not home yet" % recruit["id"])
-
-
-func test_the_hollow_leaves_the_fields_boulder_as_it_was() -> void:
-	var boulder := PunyTerrain.sheet().tile_texture(AshLand.BOULDER)
-	var before := boulder.get_image().get_data()
-	Remembers._hollow = null
-	Remembers.hollow_texture()
-	assert_eq(boulder.get_image().get_data(), before)
 
 
 func test_the_chimney_and_the_mornings() -> void:

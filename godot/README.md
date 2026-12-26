@@ -11,10 +11,10 @@ godot --path godot            # play (or open godot/ in the Godot editor)
 
 ### Paid art
 
-The town's houses, the rooms behind their doors and the props outdoors
+The town's houses and the props outdoors
 (wells, the fountain, torches, fences, stalls, chests) come from Shade's paid
-**Puny World Medieval Age** pack (`scripts/puny_town.gd`, `puny_interior.gd`,
-`puny_props.gd`; PIX-133, PIX-137). Item, skill and ailment icons come from
+**Puny World Medieval Age** pack (`scripts/puny_town.gd`, `puny_props.gd`;
+PIX-133, PIX-137); the rooms behind their doors are our own (`scripts/room_art.gd`). Item, skill and ailment icons come from
 his paid Survival, Armor, Jewelry and Puny Skills packs and his free CC0 icon
 sheets, mapped in `assets/puny/icons.json` (`scripts/item_icons.gd`,
 PIX-138). Their licences forbid redistributing the packs, so they are not in
@@ -691,7 +691,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/map_layers/map_layer.gd` — One kind of what MapView draws, in a script of its own (PIX-359)
 - `scripts/map_layers/patches_layer.gd` — What lies on the ground to be picked, and the post boxes as they stand (PIX-143, PIX-250, PIX-286, PIX-320)
 - `scripts/map_layers/props_layer.gd` — What stands outdoors where the map says so, the street lamps among it (PunyProps, LampArt, PIX-163, PIX-311)
-- `scripts/map_layers/rooms_layer.gd` — Inside, Shade's rooms from the Medieval Age pack (PunyInterior, PIX-133, PIX-163)
+- `scripts/map_layers/rooms_layer.gd` — Inside, the rooms drawn by our own hand (RoomArt)
 - `scripts/map_layers/ruins_layer.gd` — The old stone ruins in the open (Ruins, PIX-381)
 - `scripts/map_layers/settlements_layer.gd` — Each settlement's set dressing, what the Post's routes put up, chimney smoke and the village seen far off (Hamlet, Routes, PIX-248, PIX-313, PIX-322)
 - `scripts/map_layers/shadows_layer.gd` — The scenery's shadows on the ground (PIX-449)
@@ -713,7 +713,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/postmark.gd` — The courier's book's postmarks (PIX-321)
 - `scripts/puny_art.gd` — Who wears which of Shade's CC0 sheets (assets/puny, PIX-130), and how each sheet family is laid out.
 - `scripts/puny_dungeon.gd` — Shade's Puny Dungeon (assets/puny/dungeon, CC0, PIX-130)
-- `scripts/puny_interior.gd` — The rooms behind the town's doors in Shade's Puny World Medieval Age (PIX-133), the way his sample cottages and smithy are furnished
 - `scripts/puny_props.gd` — What stands on the outdoor ground where a map says so (PIX-137)
 - `scripts/puny_sheet.gd` — One of Shade's 16px tilesets with its Tiled tileset (.tsx)
 - `scripts/puny_terrain.gd` — Shade's Puny World overworld (assets/puny/world, CC0, PIX-130) drawn over the web game's maps.
@@ -727,7 +726,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/rim_woods.gd` — The rims' woods of one drawing in rows, each hidden while it lies off the screen (PIX-673).
 - `scripts/ring_toss_screen.gd` — The festival's ring toss (PIX-159): a ring slides along the rail, back and forth, quicker each throw; E throws it, and it lands if it's over the peg.
 - `scripts/road_shape.gd` — The shape of a country road's ends and turns (PIX-404), as a mask the ground's shader reads (shaders/road_shape.gdshaderinc).
-- `scripts/room_art.gd` — A keeper's room its own (PIX-315): Liane keeps the stars in her observatory, and nothing in Shade's packs is a telescope, a star chart or a globe of the sky.
+- `scripts/room_art.gd` — The rooms one can enter, drawn by our own hand (tools/hand/rooms.py and furniture.py)
 - `scripts/route_art.gd` — What the Post's routes put up beside the road (PIX-322)
 - `scripts/ruins.gd` — The old stone ruins standing in the open (PIX-381)
 - `scripts/sand_shape.gd` — Where Saltmere's sand meets its grass and its road (PIX-551), as a mask the ground's shader reads (shaders/sand_shape.gdshaderinc).

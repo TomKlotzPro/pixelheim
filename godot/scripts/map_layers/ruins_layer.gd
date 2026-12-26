@@ -11,7 +11,7 @@ const A_SLICE := 12
 
 func plan(view: MapView, slices: Slicer) -> void:
 	slices.add("plan_ruins", func() -> void:
-		var outdoor := view.data.style != "cave" and not view.buildings.has("floor") and PunyTerrain.is_outdoor(view.data.grid)
+		var outdoor := view.data.style != "cave" and view.room.is_empty() and PunyTerrain.is_outdoor(view.data.grid)
 		view.ruins.assign(Ruins.plan(view.data.grid) if outdoor else []))
 
 

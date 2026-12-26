@@ -13,7 +13,7 @@ const BEHIND := 2
 
 
 func build(view: MapView, slices: Slicer) -> void:
-	if view.buildings.has("floor") or not PunyTerrain.is_outdoor(view.data.grid):
+	if not view.room.is_empty() or not PunyTerrain.is_outdoor(view.data.grid):
 		return
 	slices.add("decor_ropes", func() -> void:
 		for one: Dictionary in strung(view.data.grid, view.gate_hides):

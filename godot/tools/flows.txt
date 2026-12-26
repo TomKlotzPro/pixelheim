@@ -62,7 +62,7 @@ lamps-dusk | --map town --at 40,13 --hour 19:30 | lamplight=posts [1-9]\d*/[1-9]
 lamps-dark | --map town --at 40,13 --hour 20:30 | lamplight=posts ([1-9]\d*)/\1 panes \d+ flames 0 beams 0 | town night
 # At half past seven some street lamps burn already (one by one, PIX-574),
 # their pools with them; the night's shadows wait for the night.
-pools-dusk | --map town --town-tier 4 --at 40,24 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps [1-9]\d* feet [1-9]\d* walls [1-9]\d* | town night
+pools-dusk | --map town --town-tier 4 --at 40,27 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps [1-9]\d* feet [1-9]\d* walls [1-9]\d* | town night
 # Through the nearest door into one of its rooms (PIX-129).
 portal | --map town portal | map=town_.* | town travel
 # A shoulder over a door (PIX-434): two steps along the wall stop the hero
@@ -79,9 +79,7 @@ streets-hamlet | --map town --town-tier 1 --at 40,12 | map=town street=worn | to
 streets-village | --map town --town-tier 2 --at 40,12 | map=town street=gravel | town
 streets-town | --map town --town-tier 3 --at 40,12 | map=town street=cobbles | town
 streets-city | --map town --town-tier 4 --at 36,22 | map=town street=sandstone | town
-streets-fountain | --map town --town-tier 4 --at 39,24 | map=town street=basket | town
 streets-square-town | --map town --town-tier 3 --at 36,22 | map=town street=mossy | town
-streets-square-border | --map town --town-tier 3 --at 32,22 | map=town street=setts | town
 # The river's bank below the south street at every age (PIX-390): the hero
 # stands on the grass between the kerb and the water, unpaved, and no
 # street cell on the map has water at a side.
@@ -126,9 +124,9 @@ hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=
 log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
 # Pixelheim's yards and square by its age (PIX-382): what each household
-# keeps by its house, the square's rims, the City's bunting lit at night.
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,stand25 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line4,stand68,wall1 | town night
+# keeps by its house, the square's oak, the City's garlands lit at night.
+yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,on1,stand26 | town
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,hung2,line3,on1,stand68,wall1 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
@@ -137,7 +135,7 @@ yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:
 lived-hamlet | --map town --town-tier 1 --at 49,25 | map=town lived=1:market1,street0,green0,worn0 | town
 lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market1,street0,green0,worn122 | town
 lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market3,street2,green5,worn188 | town
-lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market4,street3,green9,worn258 | town night
+lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market4,street3,green9,worn264 | town night
 # Pixelheim grows with each age (PIX-382 step 3): every age stands more
 # houses than the one before (the Town and the City stood the same 13
 # before): the Ashes' hall alone, the
@@ -220,7 +218,7 @@ inn-day | --map town_inn | lamplight=posts 0/0 panes 0 flames 0 beams \d+ | room
 inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 0 | rooms night
 # Every room entered (PIX-318): each drawn from the Medieval Age, walls and
 # a floor, the stair down in the keep and the observatory.
-rooms | --map observatory rooms | map=observatory rooms=paid walled 9/9 stairs keep,observatory | rooms
+rooms | --map observatory rooms | map=observatory rooms=furnished 9/9 stairs keep,observatory | rooms
 # E at a cauldron or a forge opens its counter on the craft tab (PIX-234).
 station | --map town_alchemist station | open=shop_screen tab=Craft | rooms trade screen
 forge | --map town_smith station | open=shop_screen tab=Craft | rooms trade screen
@@ -1157,11 +1155,11 @@ keep-up | --map cellars --at 4,28 --walk l --wait 0.4 | map=keep | travel rooms
 keep-down-and-up | --map keep --at 13,7 --walk u,u --keys s,e --then-walk d,l --wait 0.4 --lang en | map=keep card= toast= | travel rooms dungeon
 # Captain Hale's order book on his table, read once Maren's letter is
 # delivered: the Next line moves on to the Hollow Captain (PIX-255).
-order-book | --map keep --delivered letter_hale --at 8,6 --walk l --keys e,e,e --wait 0.3 | map=keep open=none next=shield | rooms story quest
+order-book | --map keep --delivered letter_hale --at 7,6 --walk u --keys e,e,e --wait 0.3 | map=keep open=none next=shield | rooms story quest
 # The order book drawn shut on Hale's table while its line says it's shut,
 # and open once the letter is delivered (PIX-348).
-order-book-shut | --map keep --at 8,6 --walk l --keys e --wait 0.3 | map=keep book=shut | rooms story
-order-book-open | --map keep --delivered letter_hale --at 8,6 --walk l | map=keep book=open | rooms story
+order-book-shut | --map keep --at 7,6 --walk u --keys e --wait 0.3 | map=keep book=shut | rooms story
+order-book-open | --map keep --delivered letter_hale --at 7,6 --walk u | map=keep book=open | rooms story
 # The Greyhold cellars in three floors (PIX-255): down the cells' stair
 # where the Hollow Captain used to stand (it asks; going down keeps the
 # dark) to the garrison's crypt, down past its stone knights to the
@@ -1434,19 +1432,19 @@ ash-board-shut | --map town --prologue 9 --at 37,22 --keys w,e --wait 0.5 --lang
 ash-ledger-shut | --map town_hall --prologue 9 --at 12,5 --keys w,e --wait 0.5 --lang en | map=town_hall open=none plate=That can wait for morning\. Tonight, the village comes first\. | story night rooms
 # The hall is the night's hall too (PIX-516: it stood whole on the square,
 # windows warm, a feast laid inside for nobody; its door opens that night):
-# outside dark and scorched, inside the council table bare; with the dawn
-# whole again, and any night after lit and laid (in the Ashes, the age the
+# outside dark and scorched, inside its hearth and candles out; with the dawn
+# whole again, and any night after lit and kept (in the Ashes, the age the
 # dawn leaves); from the Reach its small self is dark and scorched too.
 ash-hall-far | --prologue 1 | map=overworld hall=scorched panes 0 | story night travel
 day-hall-far | --map overworld --town-tier 0 night | map=overworld hall=whole panes [1-9]\d* | story travel night
 ash-hall-dark | --map town --prologue 5 --at 40,22 | night=5 hall=scorched panes 0 | story night town
-ash-hall-bare | --map town --prologue 9 --at 40,21 --walk u,u,u | map=town_hall night=9 hall=bare | story night rooms
+ash-hall-bare | --map town --prologue 9 --at 40,21 --walk u,u,u | map=town_hall night=9 hall=cold | story night rooms
 # PIX-535: and its hearth and candles are out that night (they burnt on in
 # the empty hall); any other night they burn.
 ash-hall-fires-out | --map town_hall --prologue 9 | map=town_hall night=9 lamplight=posts 0/0 panes 0 flames 0 beams 0 | story night rooms
 dawn-hall-whole | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e,wait,esc --wait 2 | map=town open=none night=0 hall=whole panes 0 | story screen night town
 day-hall-lit | --map town --town-tier 0 --at 40,22 night | night=0 hall=whole panes 6 | story town night
-day-hall-laid | --map town_hall | map=town_hall night=0 hall=laid | story rooms
+day-hall-laid | --map town_hall | map=town_hall night=0 hall=kept | story rooms
 # On the night itself nobody but the survivors is about (PIX-510: E on the
 # banker by the road got her caravans), and a shut gate says the night's
 # line, not the story's after it (PIX-514: the bridge "burned on the Night

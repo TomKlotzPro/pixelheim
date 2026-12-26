@@ -178,31 +178,18 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 		assert_eq(stands.get_shader_parameter("relief_tiles"), false, "as sprites")
 	assert_eq(view.canopy.get_shader_parameter("relief_form"), Relief.DOMED, "the forest's crowns domed")
 	assert_true(view.canopy.get_shader_parameter("relief_tiles") in [null, true], "as tiles")
-	# Cloth hangs flat wherever a place hangs it, at any age: the bunting, and a
-	# line's washing in its own shader (PIX-521).
-	assert_string_contains(FileAccess.get_file_as_string("res://scripts/map_layers/settlements_layer.gd"), "day.use_parent_material = true")
+	# Cloth hangs flat wherever a place hangs it, at any age: a garland's and a
+	# line's washing, in the wind's own shader (PIX-521).
 	assert_string_contains(FileAccess.get_file_as_string("res://shaders/sway.gdshaderinc"), "NORMAL_MAP = RELIEF_FLAT;")
 	KeptGround.forget()
 
 
-## The Medieval Age's stone, from ids alone (no pack needed): only great
-## stones, the keep's and Morvax's stone walls; never a room's
-## floor or planks (3-px rows pillowed, a corrugation), the town's plaster
-## nor a roof (PIX-529's pictures: a set that reads noisy goes flat).
-func test_the_carved_stones() -> void:
-	var stone := Relief.carved()
-	for tile: int in PunyInterior.STONE + PunyInterior.PLANKS:
-		assert_false(stone.has(tile), "a room's floor lies flat")
-	for offset: int in PunyInterior.WALL_SETS.values():
-		assert_true(stone.has(int(PunyInterior.WALLS[0]) + offset), "a stone wall")
-	for tile: int in PunyInterior.WALLS.values():
-		assert_false(stone.has(tile), "the town's plaster stays flat")
+## No stone of the Medieval Age's sheet carves since the walls are ours: the
+## shaders find it black, a texel a tile.
+func test_nothing_of_the_bought_sheet_carves() -> void:
 	var map := Relief.joints().get_image()
 	assert_eq(map.get_size(), Vector2i(PunyTown.COLUMNS, PunyTown.ROWS), "a texel a tile")
-	var wall: int = stone.keys()[0]
-	assert_almost_eq(map.get_pixel(wall % PunyTown.COLUMNS, wall / PunyTown.COLUMNS).r, Relief.JOINT, 0.01, "a wall's stone")
-	var plaster: int = PunyInterior.WALLS[0]
-	assert_eq(map.get_pixel(plaster % PunyTown.COLUMNS, plaster / PunyTown.COLUMNS).r, 0.0, "plaster")
+	assert_true(map.is_invisible() or map.get_data().count(0) == map.get_data().size(), "all of it flat")
 
 
 ## The relief's taps keep to a tile at RELIEF_PITCH 18 on a tile layer's

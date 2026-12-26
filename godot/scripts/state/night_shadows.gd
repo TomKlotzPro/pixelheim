@@ -184,7 +184,7 @@ static func is_house(tile: String) -> bool:
 ## not in a room (its furniture stands against the walls its candles hang
 ## on).
 static func on_map(map: MapData) -> bool:
-	return map != null and not PunyInterior.is_room(map.id)
+	return map != null and not RoomArt.is_room(map.id)
 
 
 ## The foot a standing picture `size` pixels casts from, from the middle of

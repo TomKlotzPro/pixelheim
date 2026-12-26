@@ -8,15 +8,14 @@ class_name Streets
 ## Hamlet, gravel from the Village, Upper Street
 ## and the gate road cobbled in the Town, and in the City every street
 ## cobbled, the square and the avenue to the gate in sandstone flags.
-## The square is laid by a mason (PIX-522: it was the flattest thing on
-## screen, the Town's gravel bare sand over 17x9 cells, the City's three
-## stones rectangles with hard seams and a brick mat under the fountain): a
-## border course of setts round its outer ring from the Town, mossy flags
-## inside it with grass in their joints off the ways its folk walk, and in
-## the City sandstone with a rosette of basket weave
-## round the fountain and a line of it from the hall's door. Greyhold's courtyard is laid as the Town's square is
-## (PIX-593: it was one grey flag all over, its paths ruts ruled across it
-## in a cross): the border course of setts inside its walls, mossy flags
+## The square is one floor from the Village on, painted whole for each age
+## (`floor`, tools/hand/square.py; Tom, 2026-12-26: "it's ugly", of a border
+## round a field round a mat): rings of stones round the fountain, broader
+## as they go out, that give way to grass where nobody walks, with no two
+## edges ruled. Its look by age (`from`) still says what it is underfoot.
+## Greyhold's courtyard is laid by a mason (PIX-522,
+## PIX-593: it was one grey flag all over, its paths ruts ruled across it
+## in a cross): a border course of setts inside its walls, mossy flags
 ## with grass in their joints, and its ways, from the gate to the keep and
 ## from wall to wall, in the grey flags, worn (PIX-337: cobbles on grey
 ## flags didn't show, by night least; PIX-399: no sand cross); the Frostgate's
@@ -35,7 +34,7 @@ const FLOOR := "res://assets/world/%s.png"
 ## The looks, in the order the ground's sheets hold them (ground.py's LOOKS):
 ## gravel strewn in the dirt; the streets' cobbles; a castle's grey flags;
 ## the City's sandstone; the Town square's flags; the small setts of a
-## square's border course; the basket weave of the City's rosette; and
+## courtyard's border course; a basket weave (laid nowhere now); and
 ## (Farmland's) the soil of a field, hoed in furrows.
 const LOOKS := ["gravel", "cobbles", "flags", "sandstone", "mossy", "setts", "basket", "soil"]
 ## The looks with grass in their flags' joints off the ways folk walk

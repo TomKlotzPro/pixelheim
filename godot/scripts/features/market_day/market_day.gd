@@ -7,8 +7,8 @@ class_name MarketDay
 ## small thing to look forward to between them. It counts days as Lantern
 ## Night does (Gathering.day_of) and saves nothing: the day says whether the
 ## stalls are out. Each stall is one of our own things (WorldArt)
-## laid as Yards lays the market's, on the square's paving (`paved`) in a row
-## south of the town's own or at its west gate, clear of them all, its
+## laid as Yards lays the market's, on the square's paving (`paved`) south of
+## the town's own or on the lawn along the lane west, clear of them all, its
 ## keeper beside it opening a counter of economy.json's with a thing or two
 ## sold nowhere else; a stall more with each age. Barker Jory calls it, the
 ## mayor says it is coming the day before, and the journal names it both
@@ -19,19 +19,19 @@ class_name MarketDay
 ## sells lies on its counter), its left cell (two cells wide), where its keeper
 ## stands beside it, and who (town.json's `market.keepers`).
 const STALLS := [
-	{"art": "stall_fish_2", "cell": Vector2i(35, 26), "keeper": Vector2i(37, 26), "who": "market_brenna", "age": 1},
+	{"art": "stall_fish_2", "cell": Vector2i(35, 27), "keeper": Vector2i(34, 27), "who": "market_brenna", "age": 1},
 	{"art": "stall_cloth_2", "cell": Vector2i(43, 26), "keeper": Vector2i(45, 26), "who": "market_tove", "age": 1},
 	{"art": "stall_bread_2", "cell": Vector2i(46, 26), "keeper": Vector2i(48, 26), "who": "market_odette", "age": 2},
-	{"art": "stall_empty", "cell": Vector2i(29, 25), "keeper": Vector2i(28, 25), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens_2", "cell": Vector2i(27, 28), "keeper": Vector2i(29, 28), "who": "market_sabra", "age": 4},
+	{"art": "stall_empty", "cell": Vector2i(20, 28), "keeper": Vector2i(22, 28), "who": "market_ferrol", "age": 3},
+	{"art": "stall_greens_2", "cell": Vector2i(24, 28), "keeper": Vector2i(26, 28), "who": "market_sabra", "age": 4},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
 ## with and their sacks, off the ways the square's folk walk and its spots
 ## (PIX-657: the cart at 32,26 lay across the street down the square's west
-## side, the sacks at 38,26 on the way to the fountain).
+## side, the sacks at 38,26 on the way to the fountain), on the lawn.
 const GOODS := [
-	{"art": "handcart", "cell": Vector2i(37, 24), "age": 1},
-	{"art": "sack", "cell": Vector2i(38, 25), "age": 3},
+	{"art": "handcart", "cell": Vector2i(28, 29), "age": 1},
+	{"art": "sack", "cell": Vector2i(27, 29), "age": 3},
 ]
 ## The barker's cry: one every so many seconds, heard within so many cells.
 const CRY_EVERY := 9

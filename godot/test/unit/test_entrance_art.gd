@@ -154,17 +154,13 @@ func test_a_warm_light_comes_back_white_on_the_frost_and_a_cold_one_stays() -> v
 	assert_eq(EntranceArt.on_frost(Lights.ICE), Lights.ICE, "the stair's own cold light stays blue on it")
 
 
-func test_the_frost_s_rim_never_follows_the_carpet_s_square() -> void:
-	# The red carpet round the stair (PunyInterior.STAIRWELL_RING) showed the
-	# old frost's edge as a square: its rim now wanders in from the carpet's
-	# sides and out past its corners.
-	var ring := 0
-	for step: Vector2i in PunyInterior.STAIRWELL_RING:
-		ring = maxi(ring, maxi(absi(step.x), absi(step.y)))
-	var side := (ring + 0.5) * MapView.TILE
+func test_the_frost_s_rim_never_follows_the_kerb_s_square() -> void:
+	# The square round the stair showed the old frost's edge: its rim wanders,
+	# well out past the kerb's corners where it is nearest.
+	var kerb := WorldArt.size("rooms", "stairwell") / 2.0
 	var reach := EntranceArt.FROST_REACH * MapView.TILE
-	assert_lte(EntranceArt.FROST_RIM.x * reach, side, "in from the carpet's sides")
-	assert_gte(EntranceArt.FROST_RIM.y * reach, side * sqrt(2.0), "out past its corners")
+	assert_gt(EntranceArt.FROST_RIM.x * reach, kerb.length(), "past the kerb's corners all round")
+	assert_gt((EntranceArt.FROST_RIM.y - EntranceArt.FROST_RIM.x) * reach, float(MapView.TILE), "and wandering by more than a cell")
 
 
 func test_the_stair_reads_as_a_way_down_through_its_frost() -> void:

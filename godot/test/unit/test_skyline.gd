@@ -127,12 +127,14 @@ func test_it_grows_as_the_town_is_rebuilt() -> void:
 	assert_eq(houses.call(ashes), 1, "after the fire only the hall stands")
 	assert_false(ashes["ruins"].is_empty(), "the rest smoulders")
 	assert_has(ashes["ground"].values(), "ash")
-	assert_true(ashes["growth"].values().any(func(piece: String) -> bool: return piece in Skyline.DEBRIS), "burnt logs where they stood")
+	assert_true(ashes["objects"].values().any(func(thing: String) -> bool: return thing in Skyline.DEBRIS), "burnt logs where they stood")
 	assert_true(hamlet["ruins"].is_empty(), "rebuilt")
 	assert_false(hamlet["ground"].values().has("ash"))
 	assert_gt(houses.call(city), houses.call(hamlet), "the ages' cottages and the slate hall")
 	assert_gt(city["lamps"].size(), hamlet["lamps"].size(), "the street lamps and the grand avenue's")
-	assert_false(city["wells"].is_empty(), "the fountain on the square")
+	assert_has(city["objects"].values(), Skyline.WELL, "the fountain on the square")
+	for thing: String in Skyline.DEBRIS + [Skyline.WELL]:
+		assert_true(HamletArt.ours(thing), "%s is one of ours" % thing)
 
 
 ## The canopy's shade lies on every cell of wood (Woods.shade_rows): on five

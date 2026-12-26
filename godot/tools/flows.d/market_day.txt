@@ -15,7 +15,7 @@ market-ashes | --map town --town-tier 0 --day 6 | map=town market= | town trade
 # A purchase at a visiting stall: E on the fishwife beside her stall opens
 # her counter on her greeting and a fresh fish is bought (30 gold, less 10);
 # E at the stall's own counter opens it too.
-market-buy | --map town --day 6 --at 37,27 --keys w,e,wait,e,wait,e --lang en | open=shop_screen said=Fish from three seas.* gold=20 | town trade screen
+market-buy | --map town --day 6 --at 34,28 --keys w,e,wait,e,wait,e --lang en | open=shop_screen said=Fish from three seas.* gold=20 | town trade screen
 market-counter | --map town --day 6 --at 35,27 --keys w,e | open=shop_screen gold=30 | town trade screen
 # The day before, the mayor says it is coming, in English and French; on
 # the day, that it is here.

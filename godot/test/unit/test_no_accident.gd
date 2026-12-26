@@ -120,7 +120,7 @@ func test_the_cap_and_e_take_the_same_target() -> void:
 			if target.has("note"):
 				world.map.notes[at] = target["note"]
 			if target.has("over"):
-				world.view.buildings["over"] = {at: target["over"]}
+				world.view.room["over"] = {at: target["over"]}
 			if target.has("gate"):
 				world.view.gates.append(Gates.by_id(target["gate"]))
 			if target.has("patch"):

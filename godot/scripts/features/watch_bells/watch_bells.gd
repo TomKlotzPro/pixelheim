@@ -30,17 +30,12 @@ const NEAR := 2.6
 const FAINT := 0.55
 const DASHES := 40
 const BRASS := Color("fbe08a")
-## Where the bell hangs in tag_bell's picture, and the hook it swings on.
-const HANGS := Rect2i(7, 6, 9, 13)
-const HOOK := Vector2(11, 6)
 ## How far it leans as it swings (half as far, held, with Reduce motion on),
 ## in radians, how fast, and over how long it settles, in seconds.
 const LEANS := 0.6
 const SWINGS := 7.0
 const SETTLES := 8.0
-## Its picture's corner off its cell's, how thick a blow finds it, and where
-## its words rise, off its middle.
-const STANDS := Vector2(0, -16)
+## How thick a blow finds it, and where its words rise, off its middle.
 const THICK := 6.0
 const SAYS := Vector2(0, -34)
 ## How far the bars go up for each watch that answers, in pixels; how long
@@ -158,11 +153,18 @@ func _init(of_view: MapView) -> void:
 static func _pieces() -> Array[Texture2D]:
 	if _art.is_empty():
 		var post := HamletArt.picture("tag_bell")
-		var bell := post.get_region(HANGS)
-		post.fill_rect(HANGS, Color.TRANSPARENT)
-		for image: Image in [post, bell, bell.get_region(Rect2i(0, 0, 8, 8))]:
+		var bell := post.get_region(_hangs())
+		post.fill_rect(_hangs(), Color.TRANSPARENT)
+		for image: Image in [post, bell, bell.get_region(Rect2i(0, 0, bell.get_width(), bell.get_width()))]:
 			_art.append(ImageTexture.create_from_image(image))
 	return _art
+
+
+## Where the bell hangs in the picture, as its painter says; it swings on
+## its `hook`.
+static func _hangs() -> Rect2i:
+	var at: Array = WorldArt.about("things", "tag_bell")["hangs"]
+	return Rect2i(at[0], at[1], at[2], at[3])
 
 
 static func mark() -> Texture2D:
@@ -173,24 +175,22 @@ func _hang(cell: Vector2i) -> Sprite2D:
 	var post := Sprite2D.new()
 	post.texture = _pieces()[0]
 	post.centered = false
-	var root := MapLayer.stand_on(view, post, cell, STANDS)
+	var root := MapLayer.stand_on(view, post, cell, HamletArt.corner("tag_bell"))
 	var bell := Sprite2D.new()
 	bell.texture = _pieces()[1]
 	bell.centered = false
-	bell.offset = Vector2(HANGS.position) - HOOK
-	bell.position = post.position + HOOK
+	var at: Array = WorldArt.about("things", "tag_bell")["hook"]
+	var hook := Vector2(at[0], at[1])
+	bell.offset = Vector2(_hangs().position) - hook
+	bell.position = post.position + hook
 	root.add_child(bell)
 	return bell
 
 
-## What is pinned to a wall to be read: the parchment under a dagger of the
-## rooms' tables (RoomArt).
+## What is pinned to a wall to be read: a notice under a dagger.
 func _pin(cell: Vector2i) -> void:
 	var sheet := Sprite2D.new()
-	var cut := AtlasTexture.new()
-	cut.atlas = RoomArt.texture("map_dagger")
-	cut.region = Rect2(2, 1, 17, 12)
-	sheet.texture = cut
+	sheet.texture = WorldArt.texture("furniture", "notice_dagger")
 	sheet.position = MapView.center(cell)
 	add_child(sheet)
 

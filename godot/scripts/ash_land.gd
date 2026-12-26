@@ -29,8 +29,6 @@ class_name AshLand
 ## mountain road's whole region is toned already, pines and all
 ## (PunyTerrain.REGION_TINTS), and keeps its grey ridges.
 const BURNT_REGIONS := ["ash", "mines"]
-## Shade's boulder, which the ash greys in the village's fields (Remembers).
-const BOULDER := 702
 ## How many of the queue's cells a slice of the burn's spread takes.
 const SPREAD_A_SLICE := 400
 ## A rock cell is held back up to one less than this many turns as the burn

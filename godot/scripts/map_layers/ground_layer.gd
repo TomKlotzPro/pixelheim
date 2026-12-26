@@ -17,7 +17,7 @@ func build(view: MapView, slices: Slicer) -> void:
 ## Whether `view`'s map, planned, lies under the open air: its ground is
 ## this layer's, worked out and kept (KeptGround).
 static func open_air(view: MapView) -> bool:
-	return view.data.style != "cave" and not view.buildings.has("floor")
+	return view.data.style != "cave" and view.room.is_empty()
 
 
 ## The ground in Shade's Puny World tiles (PunyTerrain): grass, roads, sand,
@@ -25,7 +25,7 @@ static func open_air(view: MapView) -> bool:
 ## cells so every terrain edge sits on a cell edge. All of it at once (the
 ## town's tour draws a past town over the town with it, draw_ground).
 static func _build_ground(view: MapView, _data: MapData) -> Node2D:
-	if view.buildings.has("floor"):
+	if not view.room.is_empty():
 		return RoomsLayer._build_room(view, view.data)
 	var root := _ground_layers(view)
 	view.kept.lay_ground(view.ground_layer)
@@ -284,6 +284,10 @@ static func _plan_streets(view: MapView) -> void:
 
 ## What lies on the ground but the objects: the flowers.
 static func _ground_pieces(view: MapView) -> void:
+	if not view.skyline.is_empty():
+		for cell: Vector2i in view.skyline["objects"]:
+			var thing: String = view.skyline["objects"][cell]
+			SettlementsLayer._lay(view, HamletArt.texture(thing), Vector2(cell * TILE) + HamletArt.corner(thing))
 	# The town's beds of flowers, flat on the ground.
 	for cell: Vector2i in view.outdoor_props["flat"]:
 		GroundDetail.place(view.growing_layer, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))

@@ -2,8 +2,8 @@ class_name HamletArt
 ## areas: town travel field +blackiron* +saltmere* +greyhold* +frostgate* +mountain_road*
 ## The things the world is dressed in, by name (PIX-313): our own hand's
 ## (WorldArt's `things`: barrels, stalls, lamps, carts, washing...), and what
-## has no picture there yet, drawn here in code in Shade's palette: the wild
-## packs' camps (PIX-554) and some of the townsfolk's wishes (PIX-642). Those are rows of characters,
+## has no picture there yet, drawn here in code in Shade's palette: two things
+## of the pack, a sealed letter and Rolf's nightcap. Those are rows of characters,
 ## one a pixel, keyed in INKS; such a piece's foot is its bottom row, one of
 ## ours stands on its own (`corner`).
 
@@ -51,8 +51,8 @@ const AFLOAT_SINK := 1
 const WIDE := {
 	"well": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
 	"boat": 3, "boat_sail": 3, "boat_pots": 3, "nets": 3, "fish_rack": 2, "creels": 2,
-	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
-	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2,
+	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "dye_tubs": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
+	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2, "long_table": 3,
 }
 
 const PIECES := {
@@ -97,160 +97,12 @@ const PIECES := {
 		".oooooooooo.obbo",
 		".............oo.",
 	],
-	## The cat's window box (PIX-642): the window box's planks with no
-	## flowers in them, a gingham cushion filling it, a ball of red yarn on
-	## it and its thread down the front. Not one plant (PIX-657: catmint at
-	## its ends read as the house's other flower box). On the wall, so it
-	## blocks nothing.
-	"window_box_cat": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"..........ooo...",
-		".........oRpRo..",
-		"..ooooooooRRpo..",
-		".oBRBRBRBoopoBo.",
-		".oRBRBRBRBRpRBo.",
-		".ooooooooooopoo.",
-		".o665666656p65o.",
-		".o44434444p444o.",
-		".o665666656665o.",
-		".o444344443444o.",
-		".o332333323332o.",
-		"..oooooooooooo..",
-	],
-	## Nell's bell (PIX-642): a post with an arm, a brass bell hung from
-	## it and its pull. 16x32, its foot on the bottom rows.
-	"tag_bell": [
-		"................",
-		"................",
-		"...oooooooooo...",
-		"..o6566666656o..",
-		"..o3333333333o..",
-		"..oooooooooooo..",
-		"...o53o...oo....",
-		"...o53o..oYQo...",
-		"...o53o.oYQQao..",
-		"...o53o.oQQQao..",
-		"...o52ooQQaaaoo.",
-		"...o53ooaaaaaao.",
-		"...o53o.oooooo..",
-		"...o53o....oko..",
-		"...o53o....d....",
-		"...o53o....d....",
-		"...o52o....d....",
-		"...o53o....d....",
-		"...o53o....D....",
-		"...o53o.........",
-		"...o53o.........",
-		"...o52o.........",
-		"...o53o.........",
-		"...o53o.........",
-		"...o53o.........",
-		"...o52o.........",
-		"...o53o.........",
-		"..o553o.........",
-		".o55432o........",
-		".oooooooo.......",
-		"................",
-		"................",
-	],
-	## Mira's dye tubs (PIX-642): two of the quenching tub's kind, woad
-	## blue with its stirring stick, and madder red. 32x16.
-	"dye_tubs": [
-		"................................",
-		"................................",
-		"................................",
-		"................................",
-		".......o........................",
-		"......o5o.......................",
-		".......o5o......................",
-		"........o5o.....................",
-		"..oooooooo5oo.....oooooooooo....",
-		".o45555555o54o...o4555555554o...",
-		".o5uuUUuuu5o5o...o5eRRpReeR5o...",
-		".o4uuuuuUuuuuo...o4eeeRRpRe4o...",
-		".okiiiiiiiiiko...okiiiiiiiiko...",
-		".o344444444443o..o3444444443o...",
-		"..o23333333332o..o2333333332o...",
-		"...oooooooooooo...oooooooooo....",
-	],
-	## Old Tomas's sundial (PIX-642): a stone dial on a pillar, its
-	## gnomon standing on it. 16x22.
-	"sundial": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"......o.........",
-		".....oio........",
-		"...ooikiooo.....",
-		"..ojhoikojjo....",
-		".ojhjjoijjhjo...",
-		".ojjjjjojjjjo...",
-		".oljhjjjjjhllo..",
-		"..olllllllllo...",
-		"...oooooooooo...",
-		"....ojjhhlo.....",
-		"....ojhhlio.....",
-		"....ojhhlio.....",
-		"....ojhhlio.....",
-		"...ojjhhllio....",
-		"..ojjhhhllliio..",
-		"..oooooooooooo..",
-		"................",
-	],
-	## Old Hessa's bird table (PIX-642): a tray under a little roof on a
-	## post, a sparrow at the crumbs. 16x32.
-	"bird_table": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"......oooo......",
-		"....oo6556oo....",
-		"..oo66555544oo..",
-		".o6655554444332o",
-		".oooooooooooooo.",
-		"..o5o......o3o..",
-		"..o5o..oo..o3o..",
-		"..o5o.oXXo.o3o..",
-		"..o5ooxXoar.o3o.",
-		".oo4oxxXDDoooo3o",
-		".o6666666666655o",
-		".o4444444444443o",
-		"..ooooo53ooooo..",
-		".......o52o.....",
-		".......o53o.....",
-		".......o53o.....",
-		".......o52o.....",
-		".......o53o.....",
-		".......o53o.....",
-		".......o53o.....",
-		".......o52o.....",
-		".......o53o.....",
-		"......o553o.....",
-		".....o5432o.....",
-		".....oooooo.....",
-		"................",
-		"................",
-		"................",
-	],
 }
 
 
 static var _textures := {}
-static var _bunting := {}
 static var _afloat := {}
 static var _glint: SpriteFrames
-
-
-## How far the bunting over the City's square (PIX-382) sags at most.
-const BUNTING_SAG := 7
 
 
 ## A wild pack's camp (PIX-554), drawn on the tents' sheet: the ring its fire
@@ -377,25 +229,6 @@ static func shine_at(name: String) -> Vector2:
 		return Vector2(flame[0], flame[1])
 	var image := (shine(name) as ImageTexture).get_image()
 	return Rect2(image.get_used_rect()).get_center()
-
-
-## The bunting over the City's square (PIX-382), strung between two lamps
-## `cells` + 1 cells apart (from the left lamp's middle, half a cell before
-## its first cell): the painter's length of it laid end to end, each column let
-## down as the rope sags, its knots on the lamps.
-static func bunting(cells: int) -> Texture2D:
-	if not _bunting.has(cells):
-		var length := WorldArt.texture("things", "bunting").get_image()
-		length.convert(Image.FORMAT_RGBA8)
-		var part := length.get_size() - Vector2i(2, 2)
-		var width := (cells + 1) * TILE
-		var sag := mini(BUNTING_SAG, 2 + cells / 3)
-		var image := Image.create(width, part.y + sag, false, Image.FORMAT_RGBA8)
-		for x in width:
-			var t := x / float(width - 1)
-			image.blit_rect(length, Rect2i(1 + x % part.x, 1, 1, part.y), Vector2i(x, roundi(sag * 4.0 * t * (1.0 - t))))
-		_bunting[cells] = ImageTexture.create_from_image(image)
-	return _bunting[cells]
 
 
 ## Boat `name` afloat (Saltmere's at the jetty, PIX-313): two beats, riding

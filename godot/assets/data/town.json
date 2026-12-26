@@ -293,12 +293,12 @@
           "tiles": [
             [
               33,
-              23,
+              24,
               "counter"
             ],
             [
               34,
-              23,
+              24,
               "crate"
             ],
             [
@@ -877,22 +877,22 @@
           "tiles": [
             [
               38,
-              7,
+              9,
               "lamp"
             ],
             [
               42,
-              7,
+              9,
               "lamp"
             ],
             [
-              38,
-              10,
+              34,
+              15,
               "lamp"
             ],
             [
-              42,
-              10,
+              46,
+              15,
               "lamp"
             ]
           ]
@@ -1227,14 +1227,14 @@
     "prizeCount": 3,
     "stalls": [
       {
-        "x": 29,
-        "y": 21,
-        "art": "fair_teal"
+        "x": 37,
+        "y": 30,
+        "art": "fair_red"
       },
       {
         "x": 46,
         "y": 30,
-        "art": "fair_red"
+        "art": "fair_teal"
       }
     ],
     "barker": {
@@ -1247,15 +1247,15 @@
     "y": 24
   },
   "gathering": {
-    "about": "PIX-627 (PIX-159's ring was twelve cells round the fountain, some a corner apart, two under Morvax and Jory): where the town stands about on the square at dusk and all a festival day, small groups over the whole square, each taking the next free spot in this order and facing its group's middle (Town.gathering_face). No spot within a cell of another, of the fountain, of the barker or of Morvax, nor right below a thing set out (a head over the west crate or the handcart read as standing in it); one under a market stall or by a keeper waits for another day (Town.gathering_spots: the dressing doesn't keep them), and enough are left for every wanderer at every age on every day (test_square). The festival's tents stand in the square's top corners, clear of the market's stalls.",
+    "about": "PIX-627: where the town stands about on the square at dusk and all a festival day, in twos and threes, each taking the next free spot in this order, facing its group's middle (Town.gathering_face) and drawn in toward it (Town.gathering_lean): round the festival's table, round its fire, before the oak's bench, on the children's hopscotch, by the greens' stall, below the hall's left windows, at the mouth of the lane east. No spot within a cell of another, of the fountain, of the barker or of Morvax, nor right behind a thing set out; one right below a thing (a head over a table read as standing in it), under a market stall or by a keeper waits for another day (Town.gathering_spots: the dressing doesn't keep them), and enough are left for every wanderer at every age on every day (test_square).",
     "groups": [
-      [[46, 25], [48, 25], [47, 27]],
-      [[36, 20], [38, 20], [35, 22], [38, 22]],
-      [[42, 22], [45, 22]],
-      [[32, 24], [35, 24], [34, 26]],
-      [[42, 28], [44, 28]],
-      [[36, 28], [38, 28]],
-      [[32, 28], [34, 28]]
+      [[34, 27], [38, 27], [36, 28]],
+      [[42, 28], [46, 28], [43, 26]],
+      [[28, 27], [30, 27], [26, 26]],
+      [[46, 25], [48, 25]],
+      [[35, 25], [37, 24]],
+      [[33, 21], [35, 22]],
+      [[48, 21], [50, 20], [48, 19]]
     ]
   },
   "lanterns": [

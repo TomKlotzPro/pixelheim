@@ -68,10 +68,6 @@ const STEADS: Array[Dictionary] = [
 ## what has mended, weathered grey-brown.
 const CHARRED := Color(0.5, 0.42, 0.38)
 const WEATHERED := Color(0.86, 0.8, 0.74)
-## A log lying where a wall or a fence fell: AshArt's charred log (Shade's
-## fallen log is drawn in his rock's olive greys, and any tint left it a
-## mossy blob); once mended, his log (Skyline's debris, CC0) weathered.
-const LOG := 703
 ## What stands dead by a ruin, and the young tree in its place once the
 ## ground has healed (Woods.sprite).
 const DEAD := ["dead_small_1", "dead_small_2", "dead_2"]
@@ -337,10 +333,11 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 			block(view, cell)
 			return
 		"log":
-			sprite.texture = PunyTerrain.sheet().tile_texture(LOG) if mended else AshArt.texture("log")
+			sprite.texture = HamletArt.texture("camp_log") if mended else AshArt.texture("log")
 			sprite.flip_h = h % 2 == 1
 			sprite.position = Vector2(cell * TILE) + Vector2(h % 5 - 2, (h >> 3) % 3)
 			if mended:
+				sprite.position += HamletArt.corner("camp_log")
 				sprite.modulate = WEATHERED
 			sprite.add_to_group("decor")
 			view.ground.add_child(sprite)
