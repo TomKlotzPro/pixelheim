@@ -937,10 +937,11 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 
 
 ## A camp's fire in its ring (PIX-554: it was a street torch on a stake):
-## FireArt's flame standing in it (tents.json says where), unshaded, at its own pace (calmer with
-## Reduce motion); the torch's light, so no light was added to a map
-## (PIX-221); sparks rising (PIX-225); a few coals breathing in its bed and
-## a thread of smoke going up (shaders/fire_*.gdshader), as off a house.
+## FireArt's flame standing in it, where tents.json says, unshaded, at its own
+## pace (calmer with Reduce motion); the torch's light, so no light was added
+## to a map (PIX-221); sparks rising (PIX-225); a few coals breathing in its
+## bed and a thread of smoke going up (shaders/fire_*.gdshader), as off a
+## house.
 static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
 	var ring := WorldArt.about(TentArt.FAMILY, "camp_fire")
 	var corner := Vector2(cell * TILE) + HamletArt.corner("camp_fire") - root.position

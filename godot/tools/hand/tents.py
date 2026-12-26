@@ -418,6 +418,22 @@ aaabbbccu...
 ...aabbbc...""".split()
 
 
+TAIL = """
+.ii.
+hH..
+hHH.
+hHHj
+hHHj
+hHHj
+hHHj
+.HHj
+hHj.
+.HHj
+.H.j
+hj..
+.j..""".split()
+
+
 def bound(s, x0, x1, y, lean=0, ramp='blackiron', n=2):
     """Turns of something round a pole or a tusk, bolted if it is iron."""
     for i in range(n):
@@ -455,7 +471,8 @@ def orc():
         ball(n, 66, 69, 5.6, 2.2, T, (5, 4, 4, 3))
         n.map(60, 60, AXE, {'a': C('silver', 3), 'b': C('blackiron', 3), 'c': C('blackiron', 1), 't': C(T, 3), 'u': C(T, 1)})
     s.front(block)
-    s.smoke, s.wide = (45, 21), 44
+    s.front(lambda n: n.map(52, 17, TAIL, {'h': C('jet', 3), 'H': C('jet', 2), 'j': C('jet', 1), 'i': C('blackiron', 4), 'I': C('blackiron', 3)}))   # a horse's
+    s.smoke, s.wide, s.flaps = (45, 21), 44, [[51, 19, 6, 11]]
     return s
 
 
@@ -548,7 +565,7 @@ def goblin():
     s.lamp()
     apron = area((41, 27, 1), (50, 24, 1), (57, 23.6, 1), (59, 38), (58.6, 45, 1), (52, 47.4), (45, 45.4), (39, 47, 1), (39.4, 36))
     s.sheet(apron, 'canvas', (-.12, .1), [Fold([(48, 25), (47, 36), (45, 47)], (1.2, 2.4, 3.4), .6), Fold([(54, 25), (54, 36), (54, 48)], (1.2, 2, 3), .6)], base=0, lit='pale', seed=5)
-    s.patch(area((45, 32, 1), (51, 31, 1), (52, 37, 1), (46, 38, 1)), apron, 'woad', -1, ('canvas', 4))
+    s.patch(area((42, 33, 1), (50.4, 32, 1), (51.4, 40, 1), (43, 41.4, 1)), apron, 'slate', 0, ('canvas', 1))
     s.wet(c.a, [(18, 66), (40, 69), (70, 66)])
     s.solid(stroke([(37, 30), (32, 23), (33, 15)], 1.3, .9, .4), 'cocoa', 2)
     s.solid(stroke([(58, 22), (63, 16), (62, 11)], 1, .7, .4), 'cocoa', 2)
@@ -717,7 +734,8 @@ def pirate():
     s.front(chest)
     s.front(lambda n: n.map(62, 57, ANCHOR, {'a': C('blackiron', 4), 'b': C('blackiron', 2), 'c': C('blackiron', 1), 'r': C('drift', 4), 's': C('drift', 2)}))
     s.rope((47, 35), (60, 46), (68, 57)); s.rope((70, 59), (72, 66), (68, 72), (73, 74.6), (62, 75))
-    s.flaps, s.wide = [], 52
+    s.front(lambda n: solid(n, area((48, 33, 1), (53, 31.6), (58, 33.6), (63, 32.8, 1), (60, 36, 1), (62.4, 39, 1), (56, 38.6), (51, 38), (48, 37.4, 1)), 'rust', 3))   # what the last gale left loose
+    s.flaps, s.wide = [[50, 30, 14, 10]], 52
     return s
 CAPS = ["..aa..", ".abbc.", ".wdwd.", "..wd..", "..wd.."]
 
@@ -736,6 +754,8 @@ def troll():
     s.sheet(face, 'soil', (0, -.2), [], base=0, wear=(.2, 4, 7), seed=3, line=1)
     s.mouth(area((44, 44, 1), (52, 53), (55.6, 75, 1), (32.4, 75, 1), (36, 53)), (42, 71), (4, 8, 13, 19, 27))
     s.fire()
+    for x, y, n in ((38, 51, 5), (41, 47, 7), (47, 47, 9), (50, 51, 6)):   # moss hangs where the damp comes through
+        s.dots([(x, y + i) for i in range(n)], C('moss', 3), C('moss', 2))
     for pts, r in (([(39, 27), (35, 35), (32, 47), (31, 60), (27, 69), (20.6, 74.6)], (3.4, 2.8, 2.4, 2.1, 1.6, .8)), ([(37, 28), (30, 35), (25.4, 46), (23.4, 58), (17.6, 68)], (2.6, 2.2, 1.7, 1.3, .6)),
                    ([(50, 27), (57, 34), (62, 46), (64, 58), (70, 69)], (2.6, 2.2, 1.7, 1.3, .6)), ([(49, 27), (54, 36), (57, 48), (58, 62), (62, 74)], (3.4, 2.8, 2.4, 2, 1)),
                    ([(43, 29), (41, 37), (43, 44), (41, 51)], (2.4, 1.6, 1.1, .5))):
@@ -757,7 +777,7 @@ def troll():
         drape(n, 'moss', 52, 65, 2, 5, (4, 3, 2, 1))
     s.front(door)
     s.front(lambda n: n.map(52, 27, CAPS, {'a': C('copper', 4), 'b': C('copper', 3), 'c': C('copper', 2), 'w': C('ivory', 3), 'd': C('ivory', 1)}))
-    s.smoke, s.wide = (45, 17), 50
+    s.smoke, s.wide, s.flaps = (45, 17), 50, [[37, 46, 15, 11]]
     return s
 
 
@@ -777,6 +797,8 @@ def yeti():
     s.shade(dome & np.isin(block, (12, 3, 34, 20)), -1)
     s.mouth(area((44, 46, 1), (51.6, 54), (54, 75, 1), (34, 75, 1), (36.4, 54)), (44, 64), (3, 6, 10, 15, 21))
     s.lamp()
+    curtain = area((34.6, 47, 1), (41.6, 46, 1), (41, 58), (39.4, 66), (38, 71, 1), (36, 67), (34.4, 70, 1))
+    s.sheet(ragged(curtain, 9, 2, (2, 3)), 'pelt', (-.1, 0), [Fold([(39, 47), (38, 58), (36.6, 70)], (1, 1.6, 2), .7)], base=0, seed=8)
     s.solid(stroke([(55.6, 75), (58, 62), (54.6, 50), (46, 42), (40, 41)], 2.5, 2.3, 2, 1.5, .6), 'ivory', 2, 1)
     s.solid(stroke([(32.4, 75), (30, 62), (33.4, 50), (42, 42), (49, 40)], 2.5, 2.3, 2, 1.5, .6), 'ivory', 3)
     hide = area((20, 52, 1), (23.6, 40), (31.4, 30), (41, 25.4), (50.6, 29), (58.4, 39), (62.8, 49.6, 1), (58.4, 48), (55.8, 53.6, 1), (51.4, 47), (46.2, 44.6), (41, 47, 1), (35.8, 45), (31.4, 49), (28, 56, 1), (25.3, 49))
@@ -788,7 +810,7 @@ def yeti():
     s.lying(area((27.1, 36), (33.2, 27.6), (41, 23.4), (49.7, 26.6), (54.9, 34, 1), (50.6, 31.6), (46.2, 32.4), (41.9, 29.4), (36.7, 32.6), (32.3, 32)))
     s.lying(area((13, 75.4, 1), (14.6, 70), (19, 69), (25, 72), (31, 75.4, 1))); s.lying(area((58, 75.4, 1), (63, 71.6), (69, 69), (73.4, 71), (75, 75.4, 1)))
     c.outline()
-    s.smoke, s.wide = (45, 55), 48
+    s.smoke, s.wide, s.flaps = (46, 55), 48, [[35, 49, 7, 22]]
     return s
 
 
@@ -910,7 +932,7 @@ def mabel():
         for x in (51, 59, 67):
             n.map(x, 59, PIE, {'a': C('rust', 5), 'b': C('rust', 4), 'c': C('rust', 2), 'd': C('blackiron', 4), 'e': C('blackiron', 2)})
     s.front(board)
-    s.smoke, s.wide = (32, 9), 50
+    s.smoke, s.wide, s.flaps = (32, 9), 50, [[43, 50, 5, 24]]
     return s
 
 
@@ -919,50 +941,51 @@ BOWL = ["..s..s...", ".s..s....", "..s..s...", ".........", "wwwwwwwww", ".wwwww
 
 
 def sela():
-    """The inn's, while there is no inn: two of its burnt beams, a curtain still on its rings, its sign, its kettle on."""
+    """The inn's, while there is no inn: two of its burnt beams, a curtain still on its rings, its sign, its kettle on.
+    She stands at its east side and Hilda two steps behind her: nothing of it passes its own cells there, and to the west,
+    where the hero wakes, only what is over a head."""
     s = Tent()
     c = s.c
-    s.mouth(area((22, 40, 1), (61, 40, 1), (61, 75, 1), (22, 75, 1)), (45, 57), (3.5, 8, 13, 20, 29))
+    s.mouth(area((30, 40, 1), (57, 40, 1), (57, 75, 1), (30, 75, 1)), (46, 57), (3.5, 8, 13, 20, 29))
     s.lamp()
-    bed = area((25, 66.6, 1), (44, 66.6, 1), (44.6, 74.6, 1), (24.6, 74.6, 1))
-    s.sheet(bed, 'plaster', (-.1, .1), [Fold([(31, 67), (30, 74)], (2, 2.4), .5), Fold([(38, 67), (39, 74)], (2, 2.6), .5)], base=0, steps=(.05, .4, .7, .97), seed=4)
-    s.stripes(bed, np.isin((XX - 25) % 7, (2, 3)), 'madder'); s.warm(bed, -1)
-    pillow = area((25, 63, 1), (32, 62.6, 1), (32.6, 67, 1), (25, 67.4, 1))
+    bed = area((32, 67, 1), (44, 67, 1), (44.6, 74.6, 1), (31.6, 74.6, 1))
+    s.sheet(bed, 'plaster', (-.1, .1), [Fold([(39, 67), (40, 74)], (2, 2.4), .5)], base=0, steps=(.05, .4, .7, .97), seed=4)
+    s.stripes(bed, np.isin((XX - 32) % 6, (2, 3)), 'madder'); s.warm(bed, -1)
+    pillow = area((32, 63.6, 1), (38, 63.2, 1), (38.6, 67.4, 1), (32, 67.8, 1))
     c.fill(pillow, 'plaster', 3); c.shade(pillow & (YY > 65), -1); s.warm(pillow)
-    for x in (21, 61):
-        s.solid(area((x - 2.4, 26, 1), (x + 2, 25, 1), (x + 2.2, 75, 1), (x - 2.2, 75, 1)), 'char', 1, 1)
+    for x in (30, 57):
+        s.solid(area((x - 2.4, 22, 1), (x + 2, 21, 1), (x + 2.2, 75, 1), (x - 2.2, 75, 1)), 'char', 1, 1)
         for y in range(29, 58, 5):                             # charred in squares, as oak does
             c.rect(x - 1, y + (x > 40), x + 1, y + (x > 40), C('char', 0))
         c.rect(x - 2, 60, x + 1, 74, C('drift', 2)); c.rect(x - 2, 60, x - 2, 74, C('drift', 3)); c.rect(x + 1, 60, x + 1, 74, C('drift', 1))
         s.dots(((x - 1, 59), (x, 58), (x, 59), (x - 1, 64), (x - 1, 65), (x - 1, 66)), C('char', 1))
-    beam = area((13, 24.6, 1), (14, 26, 1), (13, 27.4, 1), (14, 30.4, 1), (73.6, 27.4, 1), (75, 25, 1), (73.8, 23.6, 1), (75, 22.4, 1))
+    beam = area((14, 22.6, 1), (15, 24, 1), (14, 25.4, 1), (15, 28.4, 1), (58.6, 25, 1), (60, 23, 1), (58.8, 21.4, 1), (60, 20, 1))
     s.solid(beam, 'char', 1, 1)
-    for x in range(17, 74, 6):
-        c.rect(x, 25, x, 28, C('char', 0)); c.dot(x + 2, 26 - (x > 44), C('char', 3))
-    cloth = area((17, 30.4, 1), (24, 32.4), (31, 29.8, 1), (37.6, 32.2), (44, 29.2, 1), (51, 31.6), (58, 28.6, 1), (64.6, 30.6), (71, 28, 1), (72.2, 36), (75, 45, 1), (70, 48.4), (63, 47), (55, 49.4), (46, 48), (37, 50.6), (28, 48.4), (20, 49.6), (13, 46, 1), (15.8, 38))
-    s.sheet(cloth, 'woad', (-.10, .40), [Fold([(17, 30), (17.4, 38), (15, 47)], (1.2, 2.2, 3), .5), Fold([(31, 30), (28, 39), (21, 48)], (1.2, 3, 4), .55), Fold([(31, 30), (35, 40), (37, 50)], (1, 2.6, 4), .5),
-                                         Fold([(44, 29), (43, 39), (46, 48)], (1.2, 2.6, 3), .6), Fold([(58, 29), (54, 39), (55, 49)], (1.2, 3, 4), .55), Fold([(58, 29), (62, 38), (65, 47)], (1, 2.4, 3), .5), Fold([(71, 28), (71, 38), (74, 46)], (1.2, 2.4, 3), .5),
-                                         Fold([(18, 31), (24, 35), (31, 31)], (1, 2, 1), -.5), Fold([(32, 31), (38, 35), (44, 30)], (1, 2, 1), -.5), Fold([(45, 30), (51, 34), (58, 29)], (1, 2, 1), -.5), Fold([(59, 29), (65, 33), (71, 28)], (1, 2, 1), -.5)],
+    for x in range(18, 58, 6):
+        c.rect(x, 23 - (x > 40), x, 26 - (x > 40), C('char', 0)); c.dot(x + 2, 24 - (x > 36), C('char', 3))
+    cloth = area((18, 28, 1), (23, 30.4), (28, 27.6, 1), (33.6, 30), (39, 27, 1), (44, 29.2), (49, 26, 1), (53, 28), (57.6, 25.4, 1), (58.4, 34), (60, 43, 1), (55, 46), (49, 44.6), (42, 47), (35, 45.4), (28, 47.6), (21, 45.6), (14, 45, 1), (16.4, 36))
+    s.sheet(cloth, 'woad', (-.10, .40), [Fold([(18, 28), (18, 36), (16.6, 45)], (1.2, 2.2, 3), .5), Fold([(28, 28), (25, 37), (20, 45)], (1.2, 3, 3.6), .55), Fold([(28, 28), (30, 38), (31, 47)], (1, 2.4, 3.6), .5),
+                                         Fold([(39, 27), (37, 37), (38, 46)], (1.2, 2.6, 3), .6), Fold([(49, 26), (46, 36), (45, 46)], (1.2, 3, 3.6), .55), Fold([(49, 26), (52, 36), (52, 45)], (1, 2.4, 3), .5), Fold([(57.6, 26), (57, 35), (58, 44)], (1.2, 2.2, 2.4), .5),
+                                         Fold([(19, 29), (23, 33), (28, 29)], (1, 2, 1), -.5), Fold([(29, 29), (34, 33), (39, 28)], (1, 2, 1), -.5), Fold([(40, 28), (44, 32), (49, 27)], (1, 2, 1), -.5), Fold([(50, 27), (53, 31), (57, 26)], (1, 2, 1), -.5)],
             base=0, steps=(.06, .40, .74, .95), lit='pale', seed=6)
     low = np.array([np.flatnonzero(cloth[:, x])[-1] if cloth[:, x].any() else 0 for x in range(W)])
     c.fill(cloth & (YY == low - 2), 'plaster', c.c % 8)        # a band of white wool woven along its foot
-    s.patch(area((60, 37, 1), (67, 36, 1), (68, 42, 1), (61, 43, 1)), cloth, 'canvas', 0, ('plaster', 4))
-    for x, y in ((17, 29), (31, 28), (44, 28), (58, 27), (71, 26)):
+    s.patch(area((21, 35, 1), (27, 34, 1), (28, 40, 1), (22, 41, 1)), cloth, 'canvas', 0, ('plaster', 4))
+    for x, y in ((18, 27), (28, 26), (39, 26), (49, 25), (57, 24)):
         s.dots(((x, y - 1), (x, y), (x, y + 1)), C('gilt', 3), C('gilt', 2), C('gilt', 1))
     c.outline()
     s.glowing((11, 18, 26, 35), 4)
     def sign(n):
-        n.line(26, 51, 26, 53, C('blackiron', 3)); n.line(35, 51, 35, 53, C('blackiron', 3))
-        n.rect(24, 53, 37, 63, C(T, 2)); n.rect(24, 53, 37, 53, C(T, 4)); n.rect(24, 53, 24, 63, C(T, 3)); n.rect(24, 63, 37, 63, C(T, 1)); n.rect(35, 60, 37, 63, C('char', 1)); n.dot(34, 63, C('char', 1)); n.dot(37, 59, C('char', 1))
-        n.map(26, 55, BOWL, {'w': C('plaster', 4), 's': C('plaster', 3)})
+        n.line(34, 48, 34, 50, C('blackiron', 3)); n.line(41, 48, 41, 50, C('blackiron', 3))
+        n.rect(32, 50, 43, 60, C(T, 2)); n.rect(32, 50, 43, 50, C(T, 4)); n.rect(32, 50, 32, 60, C(T, 3)); n.rect(32, 60, 43, 60, C(T, 1)); n.rect(41, 57, 43, 60, C('char', 1)); n.dot(40, 60, C('char', 1)); n.dot(43, 56, C('char', 1))
+        n.map(33, 52, BOWL, {'w': C('plaster', 4), 's': C('plaster', 3)})
     s.front(sign)
     def hearth(n):
-        for a, b in (((64, 75), (69, 51)), ((74, 75), (70, 51))):
-            n.line(*a, *b, C(T, 3))
-        n.map(65, 57, KETTLE, {'k': C('blackiron', 2), 'a': C('blackiron', 4), 'b': C('blackiron', 3), 'c': C('blackiron', 1), 'd': C('blackiron', 4)})
-        n.map(65, 69, FIRE, BURNS)
+        n.line(52, 47, 52, 58, C('blackiron', 3))              # hung from the beam on its own chain
+        n.map(48, 58, KETTLE, {'k': C('blackiron', 2), 'a': C('blackiron', 4), 'b': C('blackiron', 3), 'c': C('blackiron', 1), 'd': C('blackiron', 4)})
+        n.map(48, 69, FIRE, BURNS)
     s.front(hearth)
-    s.smoke, s.wide, s.flaps = (69, 56), 50, [[13, 38, 62, 12]]
+    s.smoke, s.wide, s.flaps = (52, 57), 40, [[14, 37, 47, 10]]
     return s
 
 
