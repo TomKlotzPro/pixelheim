@@ -126,10 +126,10 @@ func test_the_canary_shouts_from_the_rubble_of_the_west_gallery() -> void:
 	assert_gt(piece.size(), 5, "rails, rocks and a lever")
 	var last: Rect2i = Depths.plan("shafts_gallery")["rooms"][-1]
 	for cell: Vector2i in piece:
-		assert_true(map.pieces.has(cell), "each drawn on the dungeon sheet")
+		assert_true(map.pieces.has(cell), "each drawn")
 		assert_string_contains(String(map.notes[cell]), "shouting", "and E on it hears her")
 		assert_true(last.has_point(cell), "in the last room, by the way down")
-	assert_has(map.pieces.values(), PunyDungeon.LEVER)
+	assert_has(map.pieces.values(), "lever")
 	var opened: Dictionary = state.spoils.open_chest(_chest("shafts_canary"))
 	assert_true(opened["opened"])
 	assert_string_contains(opened["message"], "shouts", "she has a few words for her rescuer")
@@ -154,13 +154,13 @@ func test_the_ore_cage_runs_up_to_the_pithead_once_the_warden_is_down() -> void:
 	var cell: Vector2i = door["cell"]
 	assert_eq(door["look"], "cage")
 	assert_eq(seam.tile_at(cell), "sealed", "shut while he lives")
-	assert_eq(seam.pieces[cell], PunyDungeon.CAGE, "the cage's barred gate")
+	assert_eq(seam.pieces[cell], "gate_shut", "the cage's barred gate")
 	assert_false(seam.portals.has(cell))
 	assert_false(Depths.open_shortcut(seam, ["tidecaller"]), "another dungeon's boss opens nothing here")
 	assert_true(Depths.open_shortcut(seam, ["seam_warden"]))
 	assert_true(seam.is_walkable(cell), "open once he's down")
 	assert_eq(seam.portals[cell], door["to"])
-	assert_eq(seam.pieces[cell], PunyDungeon.DOORWAY)
+	assert_eq(seam.pieces[cell], "gate_open")
 	assert_eq(seam.tile_at(cell + Vector2i(-1, 1)), "winch", "its winch beside it")
 	assert_true(Ways.open_ground(seam, cell + Vector2i.DOWN), "walked into from the hall")
 	# Up to the pithead by the shafts' mouth: the dungeon's way in.

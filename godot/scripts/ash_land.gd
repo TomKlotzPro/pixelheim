@@ -62,8 +62,6 @@ const SPUR := 0.4
 ## and how far into each map's rim it bends round a ridge between two.
 const EDGE := 2
 
-## A rail joins those beside it: the bit of each way in its picture's number.
-const RAIL_WAYS := {Vector2i.UP: 1, Vector2i.RIGHT: 2, Vector2i.DOWN: 4, Vector2i.LEFT: 8}
 ## Each map's workings: the rock face (an outcrop's bottom row, open ground
 ## below it) and the rails laid from its foot, as the corners of a line;
 ## `side` a winch ("winch") or a heap of ore ("ore") at it.
@@ -463,14 +461,8 @@ static func workings(map: MapData, bare: Dictionary) -> Dictionary:
 			var cell := line[i]
 			if not _open(map, bare, cell) or laid.has(cell):
 				continue
-			var ways := 0
-			for j: int in [i - 1, i + 1]:
-				if j < 0 or j >= line.size():
-					continue
-				var step := line[j] - cell
-				ways |= RAIL_WAYS[step]
 			laid[cell] = true
-			pieces.append(_ours(cell, "rail_%d" % ways, true))
+			pieces.append(_ours(cell, "rail_%d" % DungeonLook.ways_of(line, i), true))
 			out["rails"] += 1
 	return out
 

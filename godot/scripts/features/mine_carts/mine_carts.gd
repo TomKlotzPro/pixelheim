@@ -26,8 +26,6 @@ const TRACK := "track"
 const CART := "cart"
 const ROCKS := "rubble"
 
-## Where the cart is drawn in its cell (DungeonArt's `cart`).
-const DRAWN := Rect2(1, 0, 14, 13)
 ## The room a cart takes as it goes: whoever's feet are in it are met.
 const WIDE := Vector2(14, 14)
 ## How far to a body's side a blow still finds a cart (Reach).
@@ -42,9 +40,10 @@ const TOLD_S := 1.4
 const FALLS := 1.5
 ## How long that hall's cart rests at the far end before it rolls back.
 const RESTS_S := 0.8
-## The rocks on a cart (PunyDungeon.BOULDERS), each by its place on it: its ore
-## shows between them, so the hall promises it.
-const HEAP := {Vector2(-8, -9): 0, Vector2(7, -8): 3}
+## The mine's own sheet (DungeonArt), and the rocks on a cart, each by its foot
+## from the cart's: its ore shows between them, so the hall promises it.
+const ART := "dungeon_mine"
+const HEAP := [Vector2(-9, -6), Vector2(10, -3), Vector2(-1, 1)]
 ## The arrows on the rail before a cart: their half, their colours.
 const ARROW := [Vector2(-2, -4), Vector2(2, 0), Vector2(-2, 4)]
 
@@ -79,8 +78,7 @@ var rocks := {}
 ## companion.
 var runs := 0
 var bowled := [0, 0, 0]
-var _rocks_drawn: TileMapLayer
-var _rails: TileMapLayer
+var _boulders := {}
 var _arrows := Node2D.new()
 
 
@@ -166,10 +164,6 @@ static func aside(map: MapData, cell: Vector2i) -> Vector2i:
 func _init(of_view: MapView) -> void:
 	view = of_view
 	name = "mine_carts"
-	_rails = MapView.tile_layer_of(DungeonArt.tileset())
-	add_child(_rails)
-	_rocks_drawn = MapView.tile_layer_of(PunyDungeon.sheet().tileset)
-	add_child(_rocks_drawn)
 	for rail: Array[Vector2i] in rails_of(view.data):
 		var cart := Cart.new()
 		cart.cells = rail
@@ -179,23 +173,19 @@ func _init(of_view: MapView) -> void:
 					cart.at = i
 				ROCKS:
 					rocks[rail[i]] = _block(rail[i])
-					PunyDungeon.sheet().place(_rocks_drawn, rail[i], PunyDungeon.BOULDERS[absi(hash(rail[i])) % PunyDungeon.BOULDERS.size()])
+					_boulders[rail[i]] = DungeonLayer.stand(view, "boulder", DungeonLayer.foot_of(rail[i]))
 		cart.body = _block(rail[cart.at])
-		var drawn := Sprite2D.new()
-		drawn.texture = DungeonArt.texture("cart")
-		drawn.centered = false
-		cart.sprite = MapLayer.stand_on(view, drawn, rail[cart.at], Vector2.UP)
+		cart.sprite = DungeonLayer.stand(view, "cart_full", DungeonLayer.foot_of(rail[cart.at]))
 		if under_rocks(view.data.id):
 			cart.home = cart.at
 			cart.heap = Node2D.new()
 			for at: Vector2 in HEAP:
-				var rock := Sprite2D.new()
-				rock.texture = PunyDungeon.sheet().tile_texture(PunyDungeon.BOULDERS[HEAP[at]])
-				rock.centered = false
+				var rock := WorldArt.sprite(ART, "boulder")
 				rock.position = at
 				cart.heap.add_child(rock)
 			cart.sprite.add_child(cart.heap)
-		_lay(cart)
+		else:
+			_lay(cart)
 		carts.append(cart)
 	_arrows.draw.connect(_draw_arrows)
 	# A warning reads in the dark as by day.
@@ -204,15 +194,17 @@ func _init(of_view: MapView) -> void:
 	_shut()
 
 
-## A cart's rail as it shows: its iron, or under a fallen roof the sleepers
-## alone, a stretch of iron here and there.
+## A boss's hall's rail once its cart is free of the rocks: its iron whole
+## again, over what the ground shows of it (DungeonLook).
 func _lay(cart: Cart) -> void:
+	if String(Depths.floor_of(view.data.id).get("boss", "")) == "":
+		return
 	for i in cart.cells.size():
-		var ways := 0
-		for other: int in [i - 1, i + 1]:
-			if other >= 0 and other < cart.cells.size():
-				ways |= DungeonLook.way_bit(cart.cells[other] - cart.cells[i])
-		DungeonArt.place(_rails, cart.cells[i], DungeonArt.rail(ways, cart.heap != null and i % 4 > 0))
+		var rail := WorldArt.sprite(ART, "rail_%d" % DungeonLook.ways_of(cart.cells, i))
+		rail.position = DungeonLayer.foot_of(cart.cells[i]) + Vector2.DOWN
+		rail.light_mask |= Lights.FLOOR
+		add_child(rail)
+		move_child(rail, 0)
 
 
 func _numbers() -> Dictionary:
@@ -337,7 +329,7 @@ func _struck(hero: Player, cart: Cart) -> bool:
 ## Its sprite where it is now, rattling before it goes (not with Reduce
 ## motion: the arrows alone say so then).
 func _stand(cart: Cart) -> void:
-	cart.sprite.position = place_of(cart.cells, cart.at, cart.way, cart.gone) + Vector2(-1, 1) * MapView.TILE / 2.0
+	cart.sprite.position = place_of(cart.cells, cart.at, cart.way, cart.gone) + Vector2(0, MapView.TILE / 2.0)
 	if cart.rumble > 0.0 and not GameState.settings.reduce_motion:
 		cart.sprite.position.x += 1 if int(cart.rumble * RATTLE) % 2 == 0 else -1
 
@@ -441,7 +433,7 @@ func _throw(who: Node2D) -> void:
 func _break(world: World, cell: Vector2i) -> void:
 	(rocks[cell] as Node).queue_free()
 	rocks.erase(cell)
-	_rocks_drawn.erase_cell(cell)
+	(_boulders[cell] as Node).queue_free()
 	_ground_changed(world)
 	Sound.play("ruin_falls")
 	world.fx.dust(Packs.middle(cell))

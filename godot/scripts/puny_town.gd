@@ -2,18 +2,14 @@ class_name PunyTown
 ## areas: town +town-age*
 ## The houses of a map, read off its cells (`houses`: a cluster of roof, its
 ## doors and its signs on the bottom row; HouseArt stands a picture on each),
-## and Shade's Puny World Medieval Age as a tile set (PIX-133), which the
-## rooms and the dungeons are cut from.
+## and where Shade's Puny World Medieval Age lies (PIX-133), which some icons
+## and props are still cut from.
 ## The pack is paid and lives outside the public repository (assets/puny/
 ## medieval/, fetched from the private pixelheim-assets repo by
 ## scripts/fetch-private-art.sh); the game requires it (PaidArt).
 
 const SHEET := "res://assets/puny/medieval/punyworld-atlas.png"
 const COLUMNS := 220
-const ROWS := 132
-
-static var _tileset: TileSet
-static var _source: TileSetAtlasSource
 
 
 ## The cells that make houses: roofs, and the doors and signs set in them.
@@ -77,23 +73,3 @@ static func roof_kind(blob: Array, grid: Dictionary) -> String:
 		if tile.begins_with("roof"):
 			kinds[tile] = kinds.get(tile, 0) + 1
 	return kinds.keys().reduce(func(a: String, b: String) -> String: return a if kinds[a] >= kinds[b] else b)
-
-
-## One atlas source over the whole sheet; tiles are created as first used.
-static func tileset() -> TileSet:
-	if _tileset == null:
-		_tileset = TileSet.new()
-		_tileset.tile_size = Vector2i(16, 16)
-		_source = TileSetAtlasSource.new()
-		_source.texture = load(SHEET)
-		_source.texture_region_size = Vector2i(16, 16)
-		_tileset.add_source(_source, 0)
-	return _tileset
-
-
-static func place(layer: TileMapLayer, cell: Vector2i, tile: int) -> void:
-	tileset()
-	var coords := Vector2i(tile % COLUMNS, tile / COLUMNS)
-	if not _source.has_tile(coords):
-		_source.create_tile(coords)
-	layer.set_cell(cell, 0, coords)

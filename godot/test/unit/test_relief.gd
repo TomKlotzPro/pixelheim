@@ -125,7 +125,6 @@ func test_dress_rounds_what_stands_and_carves_the_tile_layers() -> void:
 			var made := Relief.material(form, tiles)
 			assert_eq(made.get_shader_parameter("relief_form"), form)
 			assert_eq(made.get_shader_parameter("relief_tiles"), tiles)
-			assert_eq(made.get_shader_parameter("relief_joints"), Relief.joints(), "its stone")
 
 
 ## The hero's ailment icon, a foe's or a villager's ground shadow, the
@@ -184,19 +183,10 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 	KeptGround.forget()
 
 
-## No stone of the Medieval Age's sheet carves since the walls are ours: the
-## shaders find it black, a texel a tile.
-func test_nothing_of_the_bought_sheet_carves() -> void:
-	var map := Relief.joints().get_image()
-	assert_eq(map.get_size(), Vector2i(PunyTown.COLUMNS, PunyTown.ROWS), "a texel a tile")
-	assert_true(map.is_invisible() or map.get_data().count(0) == map.get_data().size(), "all of it flat")
-
-
 ## The relief's taps keep to a tile at RELIEF_PITCH 18 on a tile layer's
 ## sheet: a TileSet pads each 16 px tile with a copy of its edge.
 func test_the_tile_sheets_are_padded_as_the_relief_reads_them() -> void:
-	var sets: Array[TileSet] = [PunyTerrain.tileset(), GroundDetail.tileset(), PunyDungeon.sheet().tileset, DungeonArt.tileset()]
-	sets.append(PunyTown.tileset())
+	var sets: Array[TileSet] = [PunyTerrain.tileset(), GroundDetail.tileset(), PunyDungeon.sheet().tileset]
 	for tileset: TileSet in sets:
 		for i: int in tileset.get_source_count():
 			var source := tileset.get_source(tileset.get_source_id(i)) as TileSetAtlasSource

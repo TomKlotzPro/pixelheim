@@ -18,7 +18,7 @@ func test_the_pass_and_the_ice_cave_join_up() -> void:
 	var pass_map := MapData.load_by_id("frostgate")
 	var cave := MapData.load_by_id("icecave")
 	assert_eq(cave.style, "cave")
-	assert_ne(cave.tint, Color.WHITE, "the ice cave has its frost")
+	assert_eq(DungeonLook.of(cave.id), "ice", "the ice cave is cut in ice")
 	var into: Array = pass_map.portals.values().map(func(to: Dictionary) -> String: return to.get("mapId", ""))
 	# The observatory's door opens onto Liane's room, and the ice cave is
 	# down its stair (PIX-256).

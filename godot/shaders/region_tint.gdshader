@@ -127,7 +127,6 @@ const float EDGE_SEAM = 3.0;
 // inland water's bank lies, as the reflections read it too.
 #include "res://shaders/water_bank.gdshaderinc"
 #include "res://shaders/light_pool.gdshaderinc"
-#define RELIEF_NO_JOINTS
 #include "res://shaders/relief.gdshaderinc"
 
 // Shade's water, river and sea: blue-green with little red.

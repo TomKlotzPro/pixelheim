@@ -15,7 +15,6 @@ const CARVED := 1
 const DOMED := 2
 
 static var _materials := {}
-static var _joints: ImageTexture
 ## lamp_post()'s key among the materials, past every form's two.
 const LAMP_POST := 6
 
@@ -29,7 +28,6 @@ static func material(form: int, tiles: bool) -> ShaderMaterial:
 		made.shader = preload("res://shaders/relief.gdshader")
 		made.set_shader_parameter("relief_form", form)
 		made.set_shader_parameter("relief_tiles", tiles)
-		made.set_shader_parameter("relief_joints", joints())
 		_materials[key] = made
 	return _materials[key]
 
@@ -81,12 +79,3 @@ static func worn(node: Node) -> int:
 	if ours.is_empty():
 		return 0
 	return node.find_children("*", "", true, false).filter(func(piece: Node) -> bool: return piece is CanvasItem and (piece as CanvasItem).material in ours).size()
-
-
-## The Medieval Age's sheet to the shaders' `relief_joints`, a texel a tile, all
-## black: no stone of it carves since the walls are ours, and what the dungeons
-## still lay of it lies flat.
-static func joints() -> ImageTexture:
-	if _joints == null:
-		_joints = ImageTexture.create_from_image(Image.create(PunyTown.COLUMNS, PunyTown.ROWS, false, Image.FORMAT_R8))
-	return _joints

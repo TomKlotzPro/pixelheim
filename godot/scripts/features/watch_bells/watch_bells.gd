@@ -76,7 +76,6 @@ var _near: Bell
 var _shown: Array[int] = []
 var _drew := false
 
-static var _art: Array[Texture2D] = []
 
 
 # --- The rule ------------------------------------------------------------------
@@ -148,42 +147,18 @@ func _init(of_view: MapView) -> void:
 		_bar()
 
 
-## tag_bell's pieces, cut once a session: its post, the bell off it, and that
-## bell without its pull, for the heads of those it calls.
-static func _pieces() -> Array[Texture2D]:
-	if _art.is_empty():
-		var post := HamletArt.picture("tag_bell")
-		var bell := post.get_region(_hangs())
-		post.fill_rect(_hangs(), Color.TRANSPARENT)
-		for image: Image in [post, bell, bell.get_region(Rect2i(0, 0, bell.get_width(), bell.get_width()))]:
-			_art.append(ImageTexture.create_from_image(image))
-	return _art
-
-
-## Where the bell hangs in the picture, as its painter says; it swings on
-## its `hook`.
-static func _hangs() -> Rect2i:
-	var at: Array = WorldArt.about("things", "tag_bell")["hangs"]
-	return Rect2i(at[0], at[1], at[2], at[3])
-
-
+## The small bell over the heads of those it calls.
 static func mark() -> Texture2D:
-	return _pieces()[2]
+	return WorldArt.texture(DungeonArt.MORE, "bell_small")
 
 
+## The bell on `cell`: its frame, and the bell on the frame's hook.
 func _hang(cell: Vector2i) -> Sprite2D:
-	var post := Sprite2D.new()
-	post.texture = _pieces()[0]
-	post.centered = false
-	var root := MapLayer.stand_on(view, post, cell, HamletArt.corner("tag_bell"))
-	var bell := Sprite2D.new()
-	bell.texture = _pieces()[1]
-	bell.centered = false
-	var at: Array = WorldArt.about("things", "tag_bell")["hook"]
-	var hook := Vector2(at[0], at[1])
-	bell.offset = Vector2(_hangs().position) - hook
-	bell.position = post.position + hook
-	root.add_child(bell)
+	var frame := DungeonLayer.stand(view, "bell_frame", DungeonLayer.foot_of(cell))
+	var bell := WorldArt.sprite(DungeonArt.MORE, "bell_hung")
+	var hook: Array = WorldArt.about(DungeonArt.MORE, "bell_frame")["hook"]
+	bell.position = Vector2(float(hook[0]), float(hook[1])) - WorldArt.foot(DungeonArt.MORE, "bell_frame")
+	frame.add_child(bell)
 	return bell
 
 
@@ -191,7 +166,8 @@ func _hang(cell: Vector2i) -> Sprite2D:
 func _pin(cell: Vector2i) -> void:
 	var sheet := Sprite2D.new()
 	sheet.texture = WorldArt.texture("furniture", "notice_dagger")
-	sheet.position = MapView.center(cell)
+	# At eye height on the wall's face, which is two cells high.
+	sheet.position = MapView.center(cell) - Vector2(0, 10)
 	add_child(sheet)
 
 
@@ -205,14 +181,7 @@ func _bar() -> void:
 		(shape.shape as RectangleShape2D).size = Vector2(MapView.TILE, MapView.TILE)
 		shape.position = MapView.center(cell)
 		_bars.add_child(shape)
-		var grille := Sprite2D.new()
-		var cut := AtlasTexture.new()
-		cut.atlas = load(PunyDungeon.SHEET)
-		cut.region = Rect2(PunyDungeon.GRILLE % PunyDungeon.COLUMNS * MapView.TILE, PunyDungeon.GRILLE / PunyDungeon.COLUMNS * MapView.TILE, MapView.TILE, MapView.TILE)
-		grille.texture = cut
-		grille.position = MapView.center(cell)
-		add_child(grille)
-		_grilles.append(grille)
+		_grilles.append(DungeonLayer.stand(view, "bars", DungeonLayer.foot_of(cell)))
 	add_child(_bars)
 
 
@@ -364,7 +333,7 @@ func _call_roll(world: World, bell: Bell) -> void:
 		for cell in order:
 			at_cell(cell).again = minf(at_cell(cell).again, GameClock.played() + AGAIN)
 	for grille in _grilles:
-		grille.offset.y = -NOTCH * answered
+		grille.offset.y = -WorldArt.foot(DungeonArt.MORE, "bars").y - NOTCH * answered
 	if answered == order.size():
 		_raise(world)
 

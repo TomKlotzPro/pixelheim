@@ -53,11 +53,9 @@ var _glow: PointLight2D
 func _ready() -> void:
 	position = Vector2(cell * TILE)
 	_cracks = cracks(map, cell)
-	_stair = Sprite2D.new()
-	_stair.centered = false
-	_stair.texture = load(PunyDungeon.SHEET)
-	_stair.region_enabled = true
-	_stair.region_rect = PunyDungeon.sheet().region(PunyDungeon.STAIRS)
+	var found := DungeonArt.find(DungeonLook.of(map.id), "stair_out")
+	_stair = WorldArt.sprite(found[0], found[1])
+	_stair.position = Vector2(TILE / 2.0, TILE)
 	_stair.material = Juice.fighter_material()
 	_stair.material.set_shader_parameter("ember", Lights.WAY_OUT)
 	_stair.material.set_shader_parameter("dissolve", 1.0)

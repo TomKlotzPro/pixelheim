@@ -104,17 +104,16 @@ func _end() -> void:
 ## burning by its nose.
 func _sleep(crawls: bool) -> void:
 	asleep = true
-	var candle := Sprite2D.new()
-	candle.texture = BossRoomArt.texture("candle")
-	candle.position = NEST + CANDLE
+	var candle := WorldArt.sprite(DungeonArt.MORE, "candle")
+	candle.position = NEST + CANDLE + Vector2(0, 5)
 	candle.material = Lights.unshaded()
 	add_child(candle)
 	var glow := Sprite2D.new()
 	glow.texture = Lights.glow_texture(34, Lights.FIRE, 0.4, 6, true)
 	glow.material = Lights.glow()
-	glow.position = Vector2(0, -3)
+	glow.position = Vector2(0, -8)
 	candle.add_child(glow)
-	candle.add_child(Lights.make(Vector2(0, -3), 110.0, Lights.FIRE, 0.8, true))
+	candle.add_child(Lights.make(Vector2(0, -8), 110.0, Lights.FIRE, 0.8, true))
 	var bed := Node2D.new()
 	bed.position = _lay if crawls else NEST
 	bed.add_child(EnemyDrawing.sleeper(boss(), "left"))
