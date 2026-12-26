@@ -24,17 +24,17 @@ bcdeddcccbb...
 ..bbbb........
 .bcddccbb.b...
 bcdeeddccbbb..
-bdeeeeddccb.b.
-bdeeeeddcccbbb
-bcdeeeddccccb.
-bccdedddcrRccb
-.bccdddccrRRcb
-.bbcccccccrRRb
-..b.bccbccccRR
-..bb.bccbbcccr
-....b.bcrb.bcb
-......brR...b.
-.......r......''', umbra='abcde', red='..rR'),
+bdeeeeddccb.bb
+bdeeeeddcccbb.
+bcdeeeddccccbb
+bccdeddccrRccb
+.bccddcccrRRc.
+.bbccccccccrRb
+..b.bccrbccccR
+..bb.bcrRbbccb
+....b.bcrRb.bc
+......b.cr....
+........b.....''', umbra='abcde', red='..rR'),
     'Grave Touch': by_hand('''
 .....kk.......
 ..kk.jk.kk....
@@ -49,7 +49,7 @@ jk43.43.43.43.
 ..34.43.42.32.
 ..2443434232..
 ...23333322...
-....32.32.....''', ivory='01234', gel='....jk'),
+....32.32.....''', ivory='01234', gel='...jk'),
     'Soul Rend': by_hand('''
 ...333332.....
 ..32222222.4..
@@ -77,9 +77,9 @@ jk43.43.43.43.
 .443333332....
 ..44333322....
 ....4332......
-.....32.......
+.....vV.......
 ....4332......
-..44333322....''', ivory='01234', red='.srR'),
+..44333322....''', ivory='01234', red='.srR', umbra='..vV'),
     'Drain Life': by_hand('''
 ..............
 ..rr...ss.....
@@ -96,18 +96,18 @@ rrrrrrrss44433
     # rot: a sickly green
     'Blight': by_hand('''
 ..4...........
-.4544.........
-.45444433.....
-.444544433bb..
-..44445443bb..
-..34444544Bbb.
-..3344445443Bb
-...33334453bBb
-...bb33344535b
-....bBb33334b.
-......bbBb352.
-........bb.22.
-............22
+.454..........
+.4454444......
+.44455444bb...
+..444454443bb.
+..3444454443Bb
+..33444454BBb.
+...3334445BBb.
+...bB33344533b
+....bBb333453.
+.....bbBbb345.
+.......bb.b22.
+............2.
 ..............''', gel='012345', umber='.bB'),
     'Marrow Well': by_hand('''
 ..........44..
@@ -126,19 +126,19 @@ HGHHGGGGGGFFE.
 ..GGFFEEEDD...''', ivory='01234', umbra='abcde', slate='..DEFGH'),
     'Harvest': by_hand('''
 ...45554......
-..455443333...
+..45544333....
 .4543211233...
-.4532....232..
-453.......232.
-453..c....232.
-44..cdc...232.
-44..cedc..232.
-.4..cddc.332..
-.4...cc..33...
-.........BB...
-.........bBB..
-..........bBB.
-...........bb.''', iron='012345', umbra='abcde', umber='.bB'),
+.4532...232...
+453......232..
+453..c...232..
+44..cdc..232..
+44..cedc.232..
+.4..cddc332...
+.4...cc.33n...
+.........nNNn.
+..........nNN.
+...........nn.
+..............''', iron='012345', umbra='abcde', umber='.nN'),
     'Plaguebringer': by_hand('''
 ..............
 ....rR........
@@ -157,17 +157,17 @@ HGHHGGGGGGFFE.
     'Death Cloud': by_hand('''
 ..............
 ..............
-.....555......
-..55.54444.55.
-.5544354444354
-55444435444435
-54444444444444
-44444444444443
-44433444433443
+.....5555.....
+....554444.55.
+.55.5444443544
+55454444443444
+54434444434443
+44433443344433
 33333333333333
-23332233322332
-.22..222..222.
-......2....2..
+33323333323332
+.2323332233322
+..2.2332..232.
+.....22.....2.
 ..............''', gel='012345'),
     'Pestilent': by_hand('''
 .....pPPPp....
@@ -337,20 +337,20 @@ kkkkkk..kkk...
 ..eeeeeeeeee..
 ....eeeeee....''', ivory='01234', iron='012345', umber='..B', gilt='..gG', soil='..eE'),
     'Extinction Bloom': by_hand('''
-.....AA.......
-..A..APPa..AA.
-.AaP.qPPp.Paa.
-.aPPkqPPpkPPa.
-..qPpkPpkPPp..
-.a.ppkppkpp.aA
-AaqqPkgGkPPPPa
-aAPPPkGGkPPPpa
-.a.ppkkkkpp.a.
-..PPpkPpkqPp..
-.aPPkqPPpkPPa.
-.AaP.qPPp.PaA.
-..A..aPPp..A..
-......aA......''', gloom='kpPq', ash='...aA', water='...g.G'),
+......aA......
+..Aa..Pqa.aA..
+.AaPP.qPp.PaA.
+.aPPPkqPpkPPa.
+..PPPpkPkpPP..
+...pppkpkppp..
+aAqqPkkGgkPPaA
+AaPPPpkGGkPPPa
+.a.kkpkkkkpk..
+..PPpkpPkpPP..
+.aPPpkqPpkPPa.
+.AaP.kqPp.PaA.
+..A...aPa..a..
+......Aa......''', gloom='kpPq', ash='...aA', water='...g.G'),
     'Ossuary Throne': by_hand('''
 .4.4..44..4.4.
 .4343.43.3433.
