@@ -10,7 +10,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - After changing a table, by hand or by a script, run `python3 godot/tools/data_form.py`: a test refuses any other form.
 - **Eight of the eighteen sketches in `maps-src/` are behind their map**, the town's among them. `tools/mapgen.py` with no name rewrites every map and undoes what was edited since. Edit the JSON, or run one sketch by its id once it matches.
 - One class reads each table and answers questions about it (`Bestiary.region(id)`, `Economy.shop_at(map_id)`). Ask it, or give it a new question. Never read another class's `_data()`: `test_codegraph.py` keeps such calls under a ceiling.
-- Read a new table with `SaveCodec.parse_json`, then `Text.localize`. Name it in `DATA` of `tools/i18n.py`. Put any key that holds ids or files in `Text.NOT_WORDS`, since a value with a capital or a space counts as words to translate.
+- Read a new table with `SaveCodec.parse_json`, then `Text.localize`, and tell the translations which of its keys are words (`story.md`).
 - A rule the data must keep becomes a test. `test_map_files` and `test_interactables` read every row there is, so a new map or chest is held the day it is added.
 - Tests named after the web (`test_drops_match_the_web`) hold the rules of today: no other edition is left to match. When a rule changes, change their numbers with it.
 
@@ -31,13 +31,13 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 4. Outdoors, give it an origin in `plane.json`. In a dungeon, a floor in `depths.json`.
 5. A region that is new needs its row in `regions` of `combat.json` with a foe that has a trick, its air in `Weather.AIRS`, and how far into the game it lies in `Economy.REGION_STAGE` and `MAP_STAGE`.
 6. Put its chests, signs and waypoint in `interactables.json`.
-7. Boot it by day and by night: `bash godot/tools/flows.sh --boot`.
+7. Boot it by day and at night: `bash godot/tools/flows.sh --boot <id> <id>-night`.
 
 ## A house, a door, a room
 
-- A house on a map is a cluster of roof cells with its door on the bottom row. `HouseArt.STANDS` names the picture that stands at that door (`test_house_art`). The picture is made in `tools/hand/houses_*.py`.
-- What stands about a house is laid by code, not drawn in the map: `Yards` for Pixelheim, by the village's age, and `Hamlet` for every other place.
-- A room is a small map with its id in `RoomArt.ROOMS`, its shell and its furniture in `interiors.json`. Name it in the list at the top of `test_interiors` too, or no test looks at it.
+- A house on a map is a cluster of `roof` cells with its `door` on the bottom row. Its picture is found by that door's cell, so a house moved in the map is moved in `HouseArt.STANDS` too (`art.md`).
+- What stands about the houses is laid by code, never by the map (`art.md`).
+- A room is a small map, furnished as `art.md` says. Name it in the list at the top of `test_interiors` too, or no test looks at it.
 - A door opens onto a room, never straight onto a cave. The cave is down a `stairwell` in the room's floor, which asks before it takes the hero (`test_cellar_stairs`).
 - A way the story keeps shut says `barred` in its portal, and `Ways.barred_line` says why.
 
@@ -47,8 +47,8 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - What each way does on arriving (sound, foes made anew, save, name) is a row of `Passage.DOES`. A new thing a door does goes there and in `test_passage`.
 - Await `go` and read its answer: false means another change of place was under way and yours was dropped.
 - Crossing a road's line moves the whole world back under the hero. Remember a spot as a node in the world, or as a cell and its map: a point kept in pixels is wrong after the line.
-- Off a door, await `world.hushed_build()` before a `CUT` or a `REDRAW`, or the web's music stutters while the map builds. A story passes `true`, so its scene is never dropped.
-- The map behind a door is drawn while the old one still lives, as are the Reach's neighbours. So what draws a map works in small units (`Slicer`), stays under its `MapView` and never touches the world or the hero.
+- Off a door, write `if await world.hushed_build():` before a `CUT` or a `REDRAW`, or the web's music breaks as the map builds. A story passes `true`, so its scene is never dropped.
+- The map behind a door is drawn while the old one still lives, as are the Reach's neighbours. So what draws a map works in small units (`perf.md`), stays under its `MapView` and never touches the world or the hero.
 - A tile the open air has never drawn joins those made ahead (`test_streaming`). Made late, it redraws every layer in the hero's frame.
 
 ## What can be reached, and being shown the way
@@ -62,10 +62,9 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 1. In `combat.json`: its row in `monsters`, its family in `families` (which gives its elites their move), its trick in `tricks`, its weight in a region's `monsters`.
 2. Its packs in `spawns`: a home on open ground. `hours` is `night` or `day` when it isn't always out, `sleeps` is `night` for a camp that goes to bed.
-3. Its picture, made by `tools/hand/` (`foes_who.py`, `beasts.py`, `great.py`) and named in `PunyArt`. If its kind pitches a camp, its tent in `TentArt`.
+3. Its picture, its tent if it camps, its plate in the bestiary and its face: `art.md`.
 4. Its voice in `voices` of `audio.json`.
-5. Its plate in the codex (`tools/codex_art.py`) and its face for the boss bar (`tools/hud_art.py`).
-6. `gut.sh test_puny_art test_tricks test_codex_page test_combat_feel test_loot` says what is missing. Then fight it (below).
+5. `gut.sh test_puny_art test_tricks test_codex_page test_combat_feel test_loot` says what is missing. Then fight it (below).
 
 ## How a foe behaves
 
@@ -139,7 +138,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 4. What it asks for must lie this side of the gates then open.
 
 - The main story is `mainQuest`: chapters of steps, each met by what the save holds (`MainQuest`). A hero who ran ahead is never sent back. An errand among them is `optional`.
-- What the village says of the hero's latest deed is `GameState.last_deed`, answered by `deedLines` and `reactions` in `npcs.json`.
+- How its words are written, what its find says and what the village answers are in `story.md`.
 
 ## The clock, the night and the weather
 
@@ -148,7 +147,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Never use `hash("name:%d" % day)` as the throw: from one day to the next it moves by one, and deals the same for weeks. Hash an array, `hash([SEED, day])`, or seed a `RandomNumberGenerator`.
 - A pack of the night is a `spawns` row with `"hours": "night"`. It is stronger and pays better (`packs.night`), and never rises inside a lit lamp's ring (`Lamps.keeps_off`).
 - An event is a feature whose `every_second` watches the day or the hour: `features/lantern_night/` and `features/market_day/` show how. If it begins with the hero in the village, draw it again with `Passage.REDRAW`. None falls on the story's two nights.
-- `Weather` works out each region's air, the showers and the storms from the steps. `Atmosphere` and `Storm` play them. Never more than three flashes in five seconds, for the player's safety (`test_storm`).
+- The showers and the storms are worked out from the steps as well (`Weather`). Adding an air, and the limit on lightning, are in `art.md`.
 - To see an hour: `--day 3`, `--hour 21:30`, `dusk`, `night`, `storm`.
 
 ## Dungeons
@@ -160,14 +159,14 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Nothing of an idea is saved: a save wakes at the top of its floor.
 - A table keyed by map id asks `Depths.root` for the dungeon a floor belongs to.
 - A great foe's fall opens a way out beside it, or the dungeon's own `shortcut` when that is near.
-- `test_depths` pins the eight story floors laid from a seed, and a great foe's room stands on one by hand. A change to `DungeonFloor` must lay them as before.
-- A chest on a floor laid from a seed has -1, -1 for its cell: the plan places it.
+- `test_depths` pins the eight floors that have a `plan`, and a great foe's room is set on one of them by hand. A change to `DungeonFloor` must lay them as before.
+- A chest on such a floor has -1, -1 for its cell: the plan places it.
 - Under the Kings' Vault, `Depths.deep_id` lays new floors each day from the day and the depth. They have no end, so nothing may list them.
 
 ## The village
 
 - It grows by ages, each a set of projects in `ages` of `town.json`: a cost, the tiles it changes, the ruins it clears, a perk.
-- A villager is a row in `npcs.json` with a look in `PunyArt`. `minTownTier` is the age that brings them, in Pixelheim alone: everywhere else people are home from the start.
+- In a villager's row (`story.md`), `minTownTier` is the age that brings them. Only Pixelheim's people wait for one: everywhere else they are home from the start.
 - Nobody stands within a cell of anyone else or of anything set out, whatever the day and the age (`test_square`). Where they gather at dusk is `gathering` in `town.json`.
 - What is set out never stands on a road or across its mouth.
 - At most three marks over heads show at once, the story's first (`Folk`).

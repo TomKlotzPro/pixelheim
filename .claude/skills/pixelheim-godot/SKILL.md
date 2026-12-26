@@ -59,6 +59,7 @@ For any other script or tool, ask by what it does: `python3 godot/tools/layout.p
 - Typed GDScript, tabs. Give a reference its type (`var world: World`, never `Node`) and add no `unsafe_` warning. A test's stand-in extends `test/bare_world.gd` or `test/bare_hero.gd`.
 - A script opens with `class_name`, then its `## areas:` line, then a `##` sentence saying what it is. `layout.py` finds it by that sentence, `check.sh` picks the flows to run by those areas.
 - `game_state.gd` and `sound.gd` are autoloads and take no `class_name`.
+- Never name a static function after one of GDScript's own (`floor`, `round`): inside its class a call reaches GDScript's, without a word.
 - Nodes are built in code, and `scenes/main.tscn` is the only scene. Signals go up, calls go down.
 - A rule is a static function of a pure class in `scripts/state/`. Its numbers are in `assets/data/`, its test in `test/unit/`.
 - Time play by `GameClock`, never by the machine's clock. What a fight waits on reads `GameClock.played()` and `create_timer(s, false)`, which stop while a screen is open.
