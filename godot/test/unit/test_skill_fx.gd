@@ -17,24 +17,20 @@ func _catalogue() -> Array[Dictionary]:
 	return skills
 
 
-## A strip icons.json names, and where the pack is installed, there: 16 px
-## frames along one row.
+## A strip of ours: drawn, moving, its frames whole on the sheet.
 func _assert_strip(strip: String, loop: bool, what: String) -> void:
-	assert_true(ItemIcons._data()["effects"].has(strip), "%s: %s needs a line in icons.json's effects" % [what, strip])
-	if not DirAccess.dir_exists_absolute(ItemIcons.PRIVATE):
+	var said := ItemIcons.spell(strip)
+	assert_false(said.is_empty(), "%s: %s is drawn (tools/hand/spells.py)" % [what, strip])
+	if said.is_empty():
 		return
-	var frames := ItemIcons.effect(strip, SkillFx.FPS, loop)
-	assert_not_null(frames, "%s: %s is in the pack" % [what, strip])
-	if frames != null:
-		assert_gt(frames.get_frame_count("default"), 1, strip)
-		# ItemIcons.effect cuts 16 px cells along the top row: a taller or
-		# ragged strip would be drawn cut.
-		var sheet: Texture2D = (frames.get_frame_texture("default", 0) as AtlasTexture).atlas
-		assert_eq(sheet.get_height(), 16, strip)
-		assert_eq(sheet.get_width() % 16, 0, strip)
+	var frames := ItemIcons.effect(strip, loop)
+	assert_gt(frames.get_frame_count("default"), 1, strip)
+	assert_eq(frames.get_animation_loop("default"), loop, strip)
+	var last := frames.get_frame_texture("default", frames.get_frame_count("default") - 1) as AtlasTexture
+	assert_true(Rect2(Vector2.ZERO, last.atlas.get_size()).encloses(last.region), "%s lies whole on its sheet" % strip)
 
 
-func test_every_skill_plays_strips_the_pack_has() -> void:
+func test_every_skill_plays_strips_of_ours() -> void:
 	var skills := _catalogue()
 	assert_gt(skills.size(), 80)
 	for skill: Dictionary in skills:
@@ -51,12 +47,9 @@ func test_every_skill_plays_strips_the_pack_has() -> void:
 
 
 func test_the_weapons_and_the_blows_have_theirs() -> void:
-	var fx := ItemIcons.skill_fx()
 	for weapon: String in ["bow", "staff"]:
-		_assert_strip(fx["swings"][weapon], true, weapon)
-	_assert_strip(fx["impact"], false, "impact")
-	for strip: String in fx["glow"]:
-		assert_true(ItemIcons._data()["effects"].has(strip), "glow: %s" % strip)
+		_assert_strip(ItemIcons.shot(weapon), true, weapon)
+	_assert_strip(ItemIcons.impact(), false, "impact")
 
 
 ## A skill that reaches from afar is seen crossing the gap (PIX-410): it
@@ -74,17 +67,16 @@ func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
 			assert_eq(look["fly"], "", "%s is a blow up close" % skill["name"])
 
 
-## A strip loops while it flies and plays once where it lands (ItemIcons
-## keeps one set of frames a strip), so none does both.
+## What flies goes round without an end, what lands goes out: none does both.
 func test_no_strip_both_flies_and_lands() -> void:
 	var flown: Array[String] = []
-	var landed: Array[String] = [String(ItemIcons.skill_fx()["impact"])]
+	var landed: Array[String] = [ItemIcons.impact()]
 	for skill: Dictionary in _catalogue():
 		var look := ItemIcons.skill_look(skill["name"])
 		if look["fly"] != "":
 			flown.append(look["fly"])
 		landed.append_array([look["hit"], look["self"]])
-	flown.append_array(ItemIcons.skill_fx()["swings"].values())
+	flown.append_array([ItemIcons.shot("bow"), ItemIcons.shot("staff")])
 	for strip in flown:
 		assert_false(strip in landed, "%s both flies and lands" % strip)
 
@@ -102,7 +94,7 @@ func test_a_bolt_lands_in_the_blows_time() -> void:
 	var foe: Node2D = add_child_autofree(Node2D.new())
 	foe.position = Vector2(64, 0)
 	fx._flight(sprite, Vector2.ZERO, foe, foe.position, SkillFx.FLIGHT)
-	assert_almost_eq(sprite.rotation, PI / 2.0, 0.0001, "Shade's bolts point up: a quarter turn flies right")
+	assert_almost_eq(sprite.rotation, PI / 2.0, 0.0001, "bolts are drawn pointing up: a quarter turn flies right")
 	assert_eq(sprite.position, SkillFx.ON_BODY, "from the hero")
 	# Stepped by hand: a frame's delta in a test run is no measure.
 	var flight: Tween = sprite.get_meta("tween")
@@ -114,6 +106,26 @@ func test_a_bolt_lands_in_the_blows_time() -> void:
 	flight.custom_step(SkillFx.FLIGHT / 2.0 + 0.001)
 	assert_eq(sprite.position, (foe.position + SkillFx.ON_BODY).round(), "on the foe where it stepped to")
 	assert_false(sprite.visible, "landed, back in the pool")
+
+
+## A cut goes the way its blow goes: mirrored to the left, and what flies from
+## the point struck turned a quarter for a blow that goes up or down.
+func test_a_strip_goes_the_way_the_blow_goes() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	for one: Array in [
+		["slash", Vector2(20, 3), 1.0, 0.0],
+		["slash", Vector2(-20, 3), -1.0, 0.0],
+		["slash", Vector2(2, 20), 1.0, 0.0],
+		["impact", Vector2(-20, 3), -1.0, 0.0],
+		["impact", Vector2(-2, 20), 1.0, PI / 2.0],
+		["impact", Vector2(2, -20), 1.0, -PI / 2.0],
+		["thunder", Vector2(-20, 3), 1.0, 0.0],
+	]:
+		var sprite := fx.play(one[0], foe, Vector2.ZERO, 1.0, one[1])
+		assert_eq(sprite.scale.x, one[2], "%s for a blow that goes %s" % [one[0], one[1]])
+		assert_almost_eq(sprite.rotation, one[3], 0.0001, "%s for a blow that goes %s" % [one[0], one[1]])
+		sprite.hide()
 
 
 ## Under a skill's own strips the ground is still lit where it lands
@@ -135,7 +147,7 @@ func test_the_ground_is_lit_under_the_strips() -> void:
 func test_held_impacts_and_reduced_motion() -> void:
 	var fx: SkillFx = add_child_autofree(SkillFx.new())
 	fx.impacts_held = true
-	fx.impact(add_child_autofree(Node2D.new()))
+	fx.impact(add_child_autofree(Node2D.new()), Vector2.ZERO)
 	assert_eq(fx.asked, [] as Array[String], "held under a skill's blows")
 	fx.impacts_held = false
 	var was: bool = GameState.settings.reduce_motion

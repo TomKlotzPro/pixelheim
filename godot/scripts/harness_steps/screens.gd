@@ -191,6 +191,7 @@ func step_journal() -> void:
 	GameState.pack.add_item("tams_ladle")
 	GameState.questing.open_tin()
 	GameState.questing.deliver("mines_pell")
+	GameState.progression.deeds.append_array(["all_bounties", "bestiary", "postmaster", "full_house"])
 	var journal := preload("res://scripts/journal_screen.gd").new()
 	if flags.has("--tab"):
 		journal.tab = flags.value("--tab")

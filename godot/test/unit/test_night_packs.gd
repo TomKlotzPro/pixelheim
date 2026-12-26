@@ -117,7 +117,7 @@ func test_every_wild_region_under_the_sky_feels_different_at_night() -> void:
 		assert_false(by_day.is_empty(), "%s has packs by day" % region_id)
 		for spawn: Dictionary in night_packs:
 			assert_true(Bestiary.region(region_id).has("name"))
-			assert_true(PunyArt.MONSTERS.has(_kind_of(spawn)), "%s's %s is drawn" % [spawn["id"], _kind_of(spawn)])
+			assert_true(Figures.MONSTERS.has(_kind_of(spawn)), "%s's %s is drawn" % [spawn["id"], _kind_of(spawn)])
 			assert_false(Bestiary.is_boss(_kind_of(spawn)), "%s is no boss" % spawn["id"])
 	# Under the ground there is no night: the caves keep no hours.
 	for map_id: String in CAVES:

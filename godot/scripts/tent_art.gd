@@ -62,7 +62,7 @@ static func of(species: String, map_id: String) -> String:
 
 
 ## `name`'s tent on `cell` and the one east of it, hung on `root` (on its
-## foot): its cloth in the wind and see-through round a hero behind it, its
+## foot): its cloth in the wind, a hero behind it seen through it, its
 ## shadow, its smoke, and what shines of it at night, lit at its own minute
 ## of the evening as the huts' windows are (MapView.hut_glows) and out while
 ## `spawn`'s pack is down (a wild camp's).

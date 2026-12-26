@@ -36,7 +36,7 @@ func _show_view() -> void:
 	var places: Array = Book.doc("ledger/ledger")["pieces"]["trophies"]["places"]
 	var shown := GameState.household.trophies()
 	for index in mini(shown.size(), places.size()):
-		var picture := icon_of(shown[index])
+		var picture := ItemIcons.texture(shown[index])
 		if picture != null:
 			var foot := Vector2(marks["view"][0], marks["view"][1]) + Vector2(places[index][0], places[index][1])
 			sheet("view").add_child(Book.drawn(picture, foot - Vector2(picture.get_size().x / 2.0, picture.get_size().y).floor()))
@@ -145,7 +145,7 @@ func _act() -> void:
 func _row_for(item_id: String, verb: String, label: String, note: String, enabled: bool, action: Callable, why := "Not possible right now.") -> Dictionary:
 	var item := Catalog.item(item_id)
 	return {
-		"icon": icon_of(item_id), "name": item.get("name", label), "kind": String(item.get("category", "misc")), "words": String(item.get("description", "")),
+		"icon": ItemIcons.texture(item_id), "name": item.get("name", label), "kind": String(item.get("category", "misc")), "words": String(item.get("description", "")),
 		"label": label, "note": note, "enabled": enabled, "action": action, "why": why, "verb": verb,
 	}
 

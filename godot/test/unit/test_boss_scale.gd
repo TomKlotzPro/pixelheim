@@ -36,7 +36,7 @@ static func _drawn(foe: Node) -> Rect2:
 
 func test_every_foe_is_drawn_on_the_worlds_own_pixels() -> void:
 	var fighters := _bosses()
-	for species: String in PunyArt.MONSTERS:
+	for species: String in Figures.MONSTERS:
 		fighters.append(Bestiary.spawn(species))
 		fighters.append(Bestiary.spawn(species, true))
 	for fighter in fighters:
@@ -52,14 +52,14 @@ func test_every_foe_is_drawn_on_the_worlds_own_pixels() -> void:
 ## drawing is its own, and no copy of its kind's.
 func test_a_named_monster_towers_in_a_drawing_of_its_own() -> void:
 	var tallest := 0.0
-	for species: String in PunyArt.MONSTERS:
+	for species: String in Figures.MONSTERS:
 		if species != Bells.fafnyr()["id"]:
 			tallest = maxf(tallest, _drawn(_foe(Bestiary.spawn(species))).size.y)
 	for fighter in _bosses():
 		var who := String(fighter["name"])
-		var sheet := String(PunyArt.fighter(fighter)["sheet"])
+		var sheet := String(Figures.fighter(fighter)["sheet"])
 		assert_eq(sheet, "bosses/" + String(fighter.get("named", "fafnyr")), "%s: its own" % who)
-		assert_true(FigureArt.lit(PunyArt.fighter(fighter)) != null, "%s: and what shines of it" % who)
+		assert_true(FigureArt.lit(Figures.fighter(fighter)) != null, "%s: and what shines of it" % who)
 		assert_gt(Enemy.growth(fighter), 1, "%s: bigger than its kind to a blade too" % who)
 		assert_gt(_drawn(_foe(fighter)).size.y, tallest, "%s: over every common foe" % who)
 
@@ -80,7 +80,7 @@ func test_a_bosses_words_sit_on_its_head() -> void:
 	for fighter in _bosses():
 		var foe := _foe(fighter)
 		for way: String in ["down", "up", "left"]:
-			foe.sprite.play(PunyArt.pick(foe.sprite.sprite_frames, "walk", way))
+			foe.sprite.play(Figures.pick(foe.sprite.sprite_frames, "walk", way))
 			var who := "%s facing %s" % [fighter["name"], way]
 			var row := "up" if way == "up" else "down"
 			# What its json says is its head where something grows higher on it
@@ -100,7 +100,7 @@ func test_a_bosses_words_sit_on_its_head() -> void:
 
 
 func test_a_common_foe_keeps_its_bar_where_it_was() -> void:
-	for species: String in PunyArt.MONSTERS:
+	for species: String in Figures.MONSTERS:
 		if species == Bells.fafnyr()["id"]:
 			continue
 		var foe := _foe(Bestiary.spawn(species))
@@ -208,7 +208,7 @@ func test_a_bosses_glow_lights_the_floor_alone_round_its_feet() -> void:
 func test_only_the_floor_answers_to_a_bosses_glow() -> void:
 	var standing: Array[CanvasItem] = [
 		autofree(preload("res://scripts/player.gd").new()),
-		autofree(PatchesLayer.pickup(PunyDungeon.sheet().tile_texture(PunyDungeon.POT), Vector2i(2, 2))),
+		autofree(PatchesLayer.pickup(HamletArt.texture("pouch"), Vector2i(2, 2))),
 	]
 	var foe := _foe(Bestiary.spawn("orc"))
 	standing.append(foe.sprite)

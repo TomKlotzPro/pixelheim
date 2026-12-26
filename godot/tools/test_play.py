@@ -95,10 +95,10 @@ class BootTest(unittest.TestCase):
             raise TimeoutError()
         page = types.SimpleNamespace(on=lambda *_: None, wait_for_function=never, screenshot=lambda **_: None)
         session = play.Session(page, "")
-        session.heard("error: Pixelheim needs its paid packs, and these aren't installed: Shade's icon packs.")
+        session.heard("error: Pixelheim needs its paid packs, and these aren't installed: Leohpaz's sounds and music.")
         with self.assertRaises(SystemExit) as refused:
             session.boot(300)
-        self.assertIn("Shade's icon packs", str(refused.exception))
+        self.assertIn("Leohpaz's sounds and music", str(refused.exception))
 
     def test_the_words_are_the_games(self):
         with open(os.path.join(play.HERE, "..", "scripts", "paid_art.gd")) as source:

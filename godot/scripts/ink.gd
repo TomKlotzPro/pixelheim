@@ -62,7 +62,7 @@ static func _glyph(font: RID, size: int, index: int) -> Rect2:
 
 
 ## The head `anim`'s first frame draws, as a centred sprite at `at` and
-## `scale` draws it: the figure's top PunyArt.HEAD_ROWS drawn rows (a figure
+## `scale` draws it: the figure's top Figures.HEAD_ROWS drawn rows (a figure
 ## holding something out at its side is still centred by its head).
 static func head(frames: SpriteFrames, anim: String, at := Vector2.ZERO, scale := Vector2.ONE) -> Rect2:
 	if not frames.has_animation(anim) or frames.get_frame_count(anim) == 0:
@@ -94,7 +94,7 @@ static func _head(frame: Texture2D) -> Rect2:
 	var used := image.get_used_rect()
 	var drawn := Rect2()
 	if used.has_area():
-		var rows := mini(PunyArt.HEAD_ROWS, used.size.y)
+		var rows := mini(Figures.HEAD_ROWS, used.size.y)
 		var top := image.get_region(Rect2i(0, used.position.y, image.get_width(), rows)).get_used_rect()
 		drawn = Rect2(Vector2(top.position.x, used.position.y + top.position.y) - frame.get_size() / 2.0, top.size)
 	_heads[frame] = drawn
@@ -123,7 +123,7 @@ static func _image(frame: Texture2D) -> Image:
 ## its rest doesn't), or `anim` itself when it faces no way.
 static func rest_pose(frames: SpriteFrames, anim: String) -> String:
 	var way := anim.get_slice("_", anim.get_slice_count("_") - 1)
-	return PunyArt.pick(frames, "idle", way) if way in PunyArt.DIRS else anim
+	return Figures.pick(frames, "idle", way) if way in Figures.DIRS else anim
 
 
 ## Where to put what draws `ink` (in its own space) so its ink is centred on

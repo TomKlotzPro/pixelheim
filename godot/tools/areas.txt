@@ -30,12 +30,10 @@ title: shaders/title_hours.* assets/title/* tools/title/.gdignore
 travel: assets/data/plane.json assets/map/* shaders/map_paper.*
 travel story +overworld*: assets/data/gates.json
 dungeon travel +seacave* +shafts* +cellars* +icecave* +vault*: assets/data/depths.json
-field travel combat: assets/puny/dungeon/*
 combat field dungeon gathering +vault*: assets/data/combat.json
 trade: assets/data/economy.json
 field combat travel +overworld* +deepwood* +mirefen* +saltmere* +blackiron* +greyhold* +frostgate* +mountain_road*: assets/data/camp_stashes.json
 field travel story +overworld* +saltmere* +greyhold* +deepwood* +frostgate*: assets/data/wayside.json
-trade screen: assets/puny/icons.json assets/puny/icons/*
 none: tools/*.gd
 story: assets/data/story.json
 story town night: shaders/fire_* assets/fire/*
@@ -54,6 +52,8 @@ save: test/fixtures/*
 title: assets/data/changelog.json assets/*.png
 title: web/*
 screen lang: assets/fonts/*
+trade screen: assets/ui/icons/*
+combat: assets/world/spells* assets/data/skill_look.json
+screen rank: assets/ui/book/*
 screen: assets/ui/*
 lang: locale/*
-screen rank: assets/ui/book/*

@@ -38,12 +38,12 @@ func _load(id: String) -> MapData:
 func _as_entered(id: String) -> MapData:
 	var data := _load(id)
 	if id.begins_with("town") and not RoomArt.is_room(data.id):
-		HouseArt.block(data.grid, PunyTown.houses(data.grid))
+		HouseArt.block(data.grid, MapHouses.houses(data.grid))
 	if RoomArt.is_room(data.id):
 		for cell: Vector2i in RoomArt.plan(data.id + data.variant, data.grid)["blocked"]:
 			data.grid[cell] = "wall"
 	if PunyTerrain.is_outdoor(data.grid):
-		for prop: Dictionary in PunyProps.plan(data.grid)["props"]:
+		for prop: Dictionary in MapProps.plan(data.grid)["props"]:
 			if (prop["foot"] as Rect2).has_area():
 				for cell: Vector2i in prop["covers"]:
 					data.covered[cell] = true
@@ -366,7 +366,7 @@ func test_a_door_in_the_rock_is_a_gate() -> void:
 	], {Vector2i(2, 1): {"kind": "map", "mapId": "vault_1", "x": 3, "y": 9, "barred": "vault"}})
 	var way: Dictionary = Ways.on(data)[0]
 	assert_eq(way["kind"], "gate")
-	assert_true(way["rock"], "set in the rock: drawn as Shade's castle gate, barred while the story bars it")
+	assert_true(way["rock"], "set in the rock: drawn as a castle's gate, barred while the story bars it")
 
 
 func test_arriving_faces_away_from_the_way_back_onto_open_ground() -> void:

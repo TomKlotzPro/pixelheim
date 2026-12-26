@@ -87,7 +87,5 @@ jobs:
         with:
           path: |
             godot/.godot
-            godot/assets/puny/shade/**/*.import
-            godot/assets/puny/medieval/*.import
             godot/assets/audio/paid/*.import
           key: godot-import-4.7.2-art-success-${{ github.sha }}

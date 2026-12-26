@@ -1,10 +1,10 @@
 class_name FireArt
 ## areas: story town night
 ## The fires of a burning house (PIX-327): the Night of Ash's ruins and the
-## Night of Bells' roofs. They were Shade's status flame, a 16 px icon, a
-## handful to a house in a grid on the ash, each in a round glow with his
+## Night of Bells' roofs. They were a status flame, a 16 px icon, a
+## handful to a house in a grid on the ash, each in a round glow with
 ## burn marks floating over it: a field of lightbulbs. Now the flames are
-## our own pixel art in his four fire colours (tools/fire.py draws them into
+## pixel art in four fire colours (tools/fire.py draws them into
 ## assets/fire/: a lick, a tongue, a post's tall flame and a blaze, each in
 ## VARIANTS loops of FRAMES frames, whole art pixels, the tips breaking into
 ## flicks that climb), and they stand on what burns: along the burnt frame's
@@ -25,7 +25,7 @@ const KINDS := {
 	"post": Vector2i(10, 26),
 	"blaze": Vector2i(20, 34),
 }
-## Shade's fire colours, hottest first: what a frame may hold besides the
+## The fires' colours, hottest first: what a frame may hold besides the
 ## clear.
 const COLOURS: Array[Color] = [Color("ffffff"), Color("fbf236"), Color("df7126"), Color("ac3232")]
 ## The frames a second a flame plays at, and with Reduce motion: calmer.
@@ -39,7 +39,7 @@ const JITTER := 3
 ## sill, the ash.
 const RAIL_TOP := 6
 const POST_TOP := 5
-const RUBBLE_TOP := 6 - PunyProps.STORE_RISE
+const RUBBLE_TOP := 6 - MapProps.STORE_RISE
 const ROOF_AT := 10
 const SILL := 11
 const ASH_AT := 12

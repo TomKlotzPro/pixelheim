@@ -10,7 +10,7 @@ extends RefCounted
 ## and a walker that stops holds its last step a breath before settling, so a
 ## hitch in the input or the chase never flashes the idle.
 ##
-## Shade's Puny Characters draw eight ways, the four between the four too
+## The figures' sheets draw eight ways, the four between the four too
 ## (PIX-293). A sheet that draws them walks a diagonal facing it and turns
 ## through them: a quarter turn shows the way between a moment, so down then
 ## right reads as one smooth step, not a snap. Tom found the hero sliding
@@ -38,7 +38,7 @@ const TURN_HOLD := 0.6
 const VECTORS := {"down": Vector2.DOWN, "right": Vector2.RIGHT, "up": Vector2.UP, "left": Vector2.LEFT}
 const OPPOSITE := {"down": "up", "up": "down", "left": "right", "right": "left"}
 ## The eight ways a walker can be drawn, round from down as the rows of
-## Shade's Puny Characters run (PIX-293): each way, then the one between it
+## the figures' sheets run (PIX-293): each way, then the one between it
 ## and the next.
 const EIGHT := ["down", "down_right", "right", "up_right", "up", "up_left", "left", "down_left"]
 ## How far a walker drawn eight ways may head off the way it's drawn before
@@ -66,7 +66,7 @@ var _turn_left := 0.0
 
 func _init(on: AnimatedSprite2D, spec: Dictionary, scale := 1.0) -> void:
 	sprite = on
-	var walk := PunyArt.walk_of(spec)
+	var walk := Figures.walk_of(spec)
 	stride = float(walk["stride"]) * scale
 	level = walk["level"]
 
@@ -83,7 +83,7 @@ func walk(dir: String, moved: float, delta: float) -> void:
 		_turn_left = 0.0
 	_settle_left = SETTLE_SECONDS
 	_steer(dir, delta)
-	var anim := PunyArt.pick(sprite.sprite_frames, "walk", FigureArt.side(sprite, shown))
+	var anim := Figures.pick(sprite.sprite_frames, "walk", FigureArt.side(sprite, shown))
 	var count := sprite.sprite_frames.get_frame_count(anim)
 	phase = fposmod(phase + frames_for(moved, stride, delta) * sprite.speed_scale, float(count))
 	if sprite.is_playing():
@@ -244,6 +244,6 @@ func _lift(anim: String, frame: int) -> void:
 		return
 	var rise := 0
 	if GameState.settings.reduce_motion:
-		var rises := PunyArt.rises(sprite.sprite_frames, anim)
+		var rises := Figures.rises(sprite.sprite_frames, anim)
 		rise = rises[frame] if frame < rises.size() else 0
 	sprite.offset.y = float(rise)

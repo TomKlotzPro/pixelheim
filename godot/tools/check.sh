@@ -40,7 +40,7 @@
 # SKILL.md, the one agents load) isn't origin/main's (PIX-349).
 # The windowed motion flows never run here: quick says when the diff calls
 # for them (player.gd, player_moves.gd, player_drawing.gd, gait.gd, juice.gd,
-# puny_art.gd, world_camera.gd, world_neighbours.gd), and CI's windowed jobs
+# figures.gd, world_camera.gd, world_neighbours.gd), and CI's windowed jobs
 # walk them in a window on every pull request (PIX-275, stepped since
 # PIX-276: the same walk every time; line-motion walks over a line between
 # two maps, PIX-269).
@@ -59,7 +59,7 @@ cd "$(dirname "$0")/.."
 # between two maps, PIX-269): quick never runs them, and asks for them
 # after a change to these.
 WINDOWED=" motion line-motion "
-MOTION=" scripts/player.gd scripts/player_moves.gd scripts/player_drawing.gd scripts/gait.gd scripts/juice.gd scripts/puny_art.gd scripts/world_camera.gd scripts/world_neighbours.gd "
+MOTION=" scripts/player.gd scripts/player_moves.gd scripts/player_drawing.gd scripts/gait.gd scripts/juice.gd scripts/figures.gd scripts/world_camera.gd scripts/world_neighbours.gd "
 
 mode=${1:-}
 [[ $# -gt 0 ]] && shift

@@ -59,7 +59,7 @@ func test_a_built_lodge_leaves_nothing_under_its_roof() -> void:
 
 
 func test_the_hero_fits_each_door() -> void:
-	var hero: int = PunyArt.frames(PunyArt.plain("warrior")).get_frame_texture("idle_down", 0).get_image().get_used_rect().size.y
+	var hero: int = Figures.frames(Figures.plain("warrior")).get_frame_texture("idle_down", 0).get_image().get_used_rect().size.y
 	for piece: String in ["waystation", "stilt_hut", "lodge_half", "lodge_up"]:
 		var facts := HouseArt.about(piece)
 		assert_gte(int(facts["cells"][0]), 3, "%s three cells wide" % piece)

@@ -118,7 +118,7 @@ func test_every_edge_of_a_map_is_in_one_outline() -> void:
 
 func test_what_stands_casts_from_its_foot() -> void:
 	assert_eq(NightShadows.foot_of(Vector2(16, 16)), Vector2.ZERO, "a tuft or a log is too low")
-	assert_ne(NightShadows.foot_of(Vector2(16, 16), true), Vector2.ZERO, "a tree a cell tall isn't (Shade's free ones)")
+	assert_ne(NightShadows.foot_of(Vector2(16, 16), true), Vector2.ZERO, "a tree a cell tall isn't (the smallest)")
 	var tree := NightShadows.foot_of(Vector2(32, 32))
 	assert_between(tree.x, 4.0, 12.0, "a trunk, not the crown's width")
 	assert_lt(tree.y, 6.0)

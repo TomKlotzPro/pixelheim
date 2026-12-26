@@ -21,7 +21,7 @@ CAPS = {
 }
 LINE = 70
 # Where a name may live, and what is read there.
-HOMES = ("godot/scripts", "godot/shaders", "godot/scenes", "godot/tools", "godot/test", "godot/assets/data", "godot/assets/puny",
+HOMES = ("godot/scripts", "godot/shaders", "godot/scenes", "godot/tools", "godot/test", "godot/assets/data", "godot/assets/ui",
          "godot/web", "godot/locale", "scripts", ".github", ".claude/workflows", ".claude/mods")
 READ = {".gd", ".gdshader", ".gdshaderinc", ".py", ".sh", ".json", ".jsonl", ".txt", ".yml", ".tscn", ".cfg", ".html", ".js", ".pot"}
 # Words in backticks that aren't ours: git's, the engine's, a placeholder's.

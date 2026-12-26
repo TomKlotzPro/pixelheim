@@ -28,7 +28,7 @@ signal blow_taken
 var world: World
 var facing := Vector2.DOWN
 var scripted_dir := Vector2.ZERO  # test-harness movement override
-## PunyArt.hero spec: sheet, attack kind, tint.
+## Figures.hero spec: sheet, attack kind, tint.
 var art: Dictionary
 var sprite: AnimatedSprite2D
 ## The walk: its frames step with the ground the hero covers.

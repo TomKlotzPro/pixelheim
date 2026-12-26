@@ -24,20 +24,20 @@ func _worn_in(slot: String) -> Array:
 
 
 func test_nothing_drawable_worn_keeps_the_look() -> void:
-	assert_eq(PunyArt.dressed("warrior", {"ring1": "band_of_grit"})["sheet"], PunyArt.plain("warrior")["sheet"])
+	assert_eq(Figures.dressed("warrior", {"ring1": "band_of_grit"})["sheet"], Figures.plain("warrior")["sheet"])
 
 
 func test_the_weapon_in_hand_is_the_weapon_swung() -> void:
 	# PIX-172: the attack follows the weapon, not the role.
-	assert_eq(PunyArt.dressed("warrior", {"weapon": "hunting_bow"})["attack"], "bow")
-	assert_eq(PunyArt.dressed("mage", {"weapon": "war_hammer"})["attack"], "sword")
-	assert_eq(PunyArt.dressed("ranger", {"weapon": "shadow_dagger"})["attack"], "sword", "a dagger slashes")
-	assert_eq(PunyArt.dressed("ranger", {"weapon": "arch_staff"})["attack"], "staff")
-	assert_eq(PunyArt.dressed("cleric", {})["attack"], "staff", "bare hands keep the role's own")
+	assert_eq(Figures.dressed("warrior", {"weapon": "hunting_bow"})["attack"], "bow")
+	assert_eq(Figures.dressed("mage", {"weapon": "war_hammer"})["attack"], "sword")
+	assert_eq(Figures.dressed("ranger", {"weapon": "shadow_dagger"})["attack"], "sword", "a dagger slashes")
+	assert_eq(Figures.dressed("ranger", {"weapon": "arch_staff"})["attack"], "staff")
+	assert_eq(Figures.dressed("cleric", {})["attack"], "staff", "bare hands keep the role's own")
 	for item_id: String in Catalog._data()["items"]:
 		var item: Dictionary = Catalog.item(item_id)
 		if item.get("slot", "") == "weapon":
-			assert_true(PunyArt.WEAPON_ATTACKS.has(item["sprite"]), "%s swings something" % item_id)
+			assert_true(Figures.WEAPON_ATTACKS.has(item["sprite"]), "%s swings something" % item_id)
 
 
 func test_casters_start_with_a_staff() -> void:
@@ -63,7 +63,7 @@ func test_every_piece_is_drawn_and_no_two_helms_or_bodies_look_alike() -> void:
 	for slot: String in ["hands", "feet", "offhand"]:
 		for id: String in _worn_in(slot):
 			assert_true(Catalog.item(id).has("tint"), "%s has a colour" % id)
-			assert_ne(PunyArt.dressed("warrior", {slot: id})["sheet"], PunyArt.plain("warrior")["sheet"], "%s shows" % id)
+			assert_ne(Figures.dressed("warrior", {slot: id})["sheet"], Figures.plain("warrior")["sheet"], "%s shows" % id)
 
 
 func test_every_layer_lies_on_the_rigs_cells() -> void:
@@ -91,7 +91,7 @@ func test_a_coloured_weapon_recolours_the_blade_and_nothing_else() -> void:
 
 func test_gloves_cover_the_hands_and_boots_the_boots() -> void:
 	var worn := HeroArt._gear_dyes({"hands": "blackiron_gauntlets", "feet": "frost_boots"})
-	var body := PunyArt.dyed(HeroArt._image("body_plain"), HeroArt.CELL, worn)
+	var body := Figures.dyed(HeroArt._image("body_plain"), HeroArt.CELL, worn)
 	var left := {}
 	for y in body.get_height():
 		for x in body.get_width():
@@ -123,6 +123,6 @@ func test_the_pack_says_what_is_worn_where() -> void:
 func test_every_hero_starts_in_plain_clothes() -> void:
 	# A survivor, not a soldier (PIX-242): every role starts in the same
 	# courier's clothes.
-	for role_id: String in PunyArt.ROLE_ATTACKS:
-		assert_eq(PunyArt.plain(role_id)["sheet"], PunyArt.plain("warrior")["sheet"], "%s starts plain" % role_id)
-	assert_eq(PunyArt.plain("mage")["attack"], "staff", "the role still casts")
+	for role_id: String in Figures.ROLE_ATTACKS:
+		assert_eq(Figures.plain(role_id)["sheet"], Figures.plain("warrior")["sheet"], "%s starts plain" % role_id)
+	assert_eq(Figures.plain("mage")["attack"], "staff", "the role still casts")

@@ -115,22 +115,24 @@ world_linear={
 "type": "float",
 "value": 0.0
 }
-; Where the hero and the four nearest foes in a fight or in sight stand, in
-; the canvas (two to a vec4), so what stands over them turns see-through
-; round them (PIX-429, PIX-430, PIX-601, shaders/see_through.gdshaderinc):
-; set each frame by scripts/world.gd and scripts/world_foes.gd, far off
-; when there is no one.
-hero_at={
-"type": "vec2",
-"value": Vector2(-100000, -100000)
+; Who stands behind something, on a picture of their own (a texel a pixel of
+; the world) and where it lies in the canvas (corner, size; none when its
+; size is 0), so what stands over them shows them (shaders/
+; see_through.gdshaderinc): set by scripts/seen_through.gd.
+seen={
+"type": "sampler2D",
+"value": ""
 }
-foes_at={
+seen_from={
 "type": "vec4",
-"value": Vector4(-100000, -100000, -100000, -100000)
+"value": Vector4(0, 0, 0, 0)
 }
-foes_after={
-"type": "vec4",
-"value": Vector4(-100000, -100000, -100000, -100000)
+; Where the hero's middle is in the canvas and how hard they push through what
+; grows (0 at rest or with Reduce motion), so its leaves rustle round them
+; (shaders/tree.gdshader): set by scripts/seen_through.gd.
+rustle={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
 }
 ; The sun for the scenery's shadows (PIX-449, shaders/scenery_shadow.gdshader,
 ; DayNight.sun): where a shadow reaches for each pixel of height (x, y) and

@@ -69,7 +69,7 @@ All but the last are in `assets/data/`.
 
 1. Write the English in its data file, or as `Text.t("...")` in a script.
 2. Run `python3 godot/tools/i18n.py`. A line's key is its English, so a line you change loses its French: to keep it, change the `msgid` in `godot/locale/fr.po` first.
-3. Fill the empty `msgstr` in `fr.po`, then run it again: it sets the spaces and hyphens no line may break on. `messages.pot` and `en.po` are written by it alone.
+3. It ends on what waits for its French: give it with `--fr < lines.txt`, each English line with its French under it. It sets the spaces and hyphens, and alone writes `messages.pot` and `en.po`.
 4. `python3 godot/tools/said.py` names the flows and tests that still wait for the old words.
 5. `J=3 godot/tools/gut.sh test_voice test_i18n test_line_rules test_npcs`.
 

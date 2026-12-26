@@ -3,7 +3,7 @@ from places_matter import *
 from places_snow_road import capped, drift
 from places_walls import planks, voussoirs
 from places_ways import arch, crust, lump, tuft
-import things
+import things_market as market
 import trees
 
 
@@ -154,10 +154,15 @@ def ores(c, spots, seed):
 def stall_ore():
     """Weighed by eye, and the eye is honest."""
     def goods(c):
-        ores(c, ((9, 31, 8, 6), (17, 31, 9, 8), (26, 31, 7, 5)), 9)
-        lay(c, lambda n: lantern(n, 32, 18))
-    s, about = things.stall(('rust', 2), ('ash', 3), goods)
-    return s, dict(cells=[2, 1], flame=[36 + about['foot'][0] - 23, 25 + about['foot'][1] - 45], **about)
+        ores(c, ((11, 42, 9, 8), (20, 42, 11, 11), (32, 42, 9, 7)), 9)
+    def hang(c):
+        market.cloth(c, ((13, 15), (41, 16)), ((8, 26), (46, 25)), 'rust', 2, 3, 3, 4, ('ash', 3, (.2, .24, .76, .8)))
+        market.patch(c, 24, 19, 5, 4, 'ash', 2)
+    def foot(c):                                              # a sack of the small stuff, and the lamp, for the days end early here
+        lay(c, lambda n: rock(n, 3, 57, 7, 6, 31, 'basalt')); lay(c, lambda n: rock(n, 47, 57, 8, 5, 34, 'keep'))
+        lay(c, lambda n: lantern(n, 34, 30))
+    s, about = market.stall(hang, goods, market.trestles, foot, flame=[37, 36])
+    return s, dict(about, cells=[2, 1])
 
 
 def bench_ore():

@@ -97,11 +97,11 @@ func _try_on(on: Control, item_id: String) -> void:
 	var at := Vector2(TRIES_LARGE if _large != "" else TRIES, page.marks["shelves"]["boards"][2])
 	on.add_child(page.stamp("shop/shade", at.x, at.y))
 	var hero := AnimatedSprite2D.new()
-	hero.sprite_frames = PunyArt.frames(look)
+	hero.sprite_frames = Figures.frames(look)
 	hero.scale = Vector2(Book.PX, Book.PX)
-	hero.position = (at - Vector2(0, PunyArt.feet(look))) * Book.PX
+	hero.position = (at - Vector2(0, Figures.feet(look))) * Book.PX
 	hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	hero.animation = PunyArt.pick(hero.sprite_frames, "idle", "down")
+	hero.animation = Figures.pick(hero.sprite_frames, "idle", "down")
 	if not GameState.settings.reduce_motion:
 		hero.play()
 	on.add_child(hero)
@@ -175,7 +175,7 @@ func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> in
 	var long := roundf(Book.wide(words, int(tag["words"]["size"]), true) / Book.PX) + float(tag["paper"][0 if coin else 1])
 	var full := 16.0 + (behind.x + float(tag["gap"]) + long if words != "" else 0.0)
 	var left := maxf(float(g["least"]), roundf(x - full / 2.0))
-	var picture := page.icon_of(one["icon"])
+	var picture := ItemIcons.texture(one["icon"])
 	if chosen:
 		on.add_child(page.stamp("shop/light" + _large, x, y))
 	if sketched:

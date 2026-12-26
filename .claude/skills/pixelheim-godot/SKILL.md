@@ -18,9 +18,9 @@ Paths below start from `godot/`.
 ## Rules no change may break
 
 - **Tom is the only author.** No `Co-Authored-By`, no "Generated with" line, in a commit or a pull request, even when your harness asks for one.
-- **Bought art and sound never enter git**, the repository is public. They live in `assets/puny/shade/`, `assets/puny/medieval/` and `assets/audio/paid/`. Nothing cut from them goes in either.
+- **What was bought never enters git**, the repository is public: Leohpaz's sounds and music, in `assets/audio/paid/`, and nothing cut from them. No picture is bought any more: never bring a pack's back.
 - **The game always has those packs.** No fallback and no "if the pack is there": without them it stops at boot. `tools/paid_art.sh` puts them in a worktree and refuses any found staged.
-- **Only the item and skill icons and the sounds are bought.** All that stands in the world is drawn by our own tools (`hand.md`).
+- **Everything drawn is ours**, by our own tools (`hand.md`): the world, the pages, every icon, every spell. Only the sounds and music are bought.
 - **Quiet runs.** Tom works on this laptop. Every Godot run takes `--headless --audio-driver Dummy`, and a picture comes from `tools/shot.sh` alone. No window, no sound, no image opened.
 - **Never pass `--slot`.** It writes the player's real saves. Tests load fixtures (`saves.md`).
 - **What a hero keeps lives in `GameState`** and changes through its methods. Written from elsewhere, it is neither saved nor shown.

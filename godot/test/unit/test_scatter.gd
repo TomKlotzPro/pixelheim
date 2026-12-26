@@ -11,8 +11,8 @@ const MAPS := ["town", "town@2", "town@3", "town@4", "overworld", "deepwood", "m
 func _as_entered(id: String) -> MapData:
 	var data := _load(id)
 	if id.begins_with("town"):
-		HouseArt.block(data.grid, PunyTown.houses(data.grid))
-	for prop: Dictionary in PunyProps.plan(data.grid)["props"]:
+		HouseArt.block(data.grid, MapHouses.houses(data.grid))
+	for prop: Dictionary in MapProps.plan(data.grid)["props"]:
 		if (prop["foot"] as Rect2).has_area():
 			for cell: Vector2i in prop["covers"]:
 				data.covered[cell] = true

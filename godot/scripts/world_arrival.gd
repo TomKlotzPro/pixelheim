@@ -31,18 +31,18 @@ func draw_ahead(place: MapData, arrival: Vector2i) -> void:
 	_ahead = MapAhead.new()
 	_ahead.draw(world, place, arrival)
 	# Who will stand there has their frames cut ahead too, one a unit
-	# (PunyArt.frames keeps each kind's): cut as they came, a kind's sheet
+	# (Figures.frames keeps each kind's): cut as they came, a kind's sheet
 	# was read back off the graphics card in the frame its first villager
 	# or foe arrived in, 9-13 ms a sheet in a browser.
 	for npc: Dictionary in world.folk.folk_of(place):
-		_ahead.also("art_folk", func() -> void: PunyArt.frames(PunyArt.villager(npc["sprite"])))
+		_ahead.also("art_folk", func() -> void: Figures.frames(Figures.villager(npc["sprite"])))
 	for spawn: Dictionary in Bestiary.spawns_on(place.id):
 		var kind := Bestiary.species_of(spawn, place.region_at(Vector2i(spawn["x"], spawn["y"])))
-		_ahead.also("art_foes", func() -> void: PunyArt.frames(PunyArt.monster(kind)))
+		_ahead.also("art_foes", func() -> void: Figures.frames(Figures.monster(kind)))
 	# Its named ones too, and what shines of them.
 	for entry in Hunts.living_on(place.id, GameState.questing.board_floors(), GameState.progression.hunted):
-		var look := PunyArt.fighter(Hunts.fighter(entry["id"]))
-		_ahead.also("art_foes", func() -> void: PunyArt.frames(look))
+		var look := Figures.fighter(Hunts.fighter(entry["id"]))
+		_ahead.also("art_foes", func() -> void: Figures.frames(look))
 		_ahead.also("art_foes", func() -> void: FigureArt.lit(look))
 	world.add_child(_ahead)
 	if not sliced():

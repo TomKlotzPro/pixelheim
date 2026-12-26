@@ -64,7 +64,7 @@ func test_each_is_its_kind_grown_with_a_move_and_a_drop_of_its_own() -> void:
 		var drop := Catalog.item(entry["drop"])
 		assert_true(drop.has("slot"), "%s drops gear" % entry["id"])
 		assert_string_contains(String(drop["description"]), "Hunted, never sold")
-		assert_ne(ItemIcons.source(entry["drop"]), "", "%s's drop has an icon" % entry["id"])
+		assert_not_null(ItemIcons.texture(entry["drop"]), "%s's drop has an icon" % entry["id"])
 	var moves := _board().map(func(entry: Dictionary) -> String: return entry["move"]["move"])
 	assert_eq(moves.size(), 5)
 	for move: String in moves:
@@ -118,6 +118,14 @@ func test_a_named_monster_fights_as_an_elite_of_its_kind_with_its_own_numbers() 
 	assert_eq(Bestiary.family_of(fighter["id"]), "beasts")
 	# Its own level sets the XP a strong hero still earns.
 	assert_eq(Bestiary.xp_for(fighter, 5), int(fighter["xp"]))
+
+
+## Nobody says a named foe that lay down was killed: the town has words of its
+## own for each, but the one whose rest is a deed of another kind.
+func test_the_town_has_its_words_for_who_lay_down() -> void:
+	for entry: Dictionary in Hunts.all():
+		if entry.has("yields") and not entry["yields"].has("seen"):
+			assert_has(Npcs._data()["reactions"], "hunt:%s" % entry["id"])
 
 
 func test_the_kill_pays_the_bounty_and_the_drop_and_the_town_hears() -> void:

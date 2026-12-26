@@ -84,7 +84,7 @@ func test_a_bolt_lands_where_it_was_sent_once_its_foe_is_freed() -> void:
 	add_child(foe)
 	foe.position = Vector2(64, 0)
 	var end := Vector2(64, 32)
-	fx._flight(sprite, Vector2.ZERO, foe, end, SkillFx.FLIGHT, "no_such_strip")
+	fx._flight(sprite, Vector2.ZERO, foe, end, SkillFx.FLIGHT, "impact")
 	var flight: Tween = sprite.get_meta("tween")
 	flight.pause()
 	flight.custom_step(SkillFx.FLIGHT / 2.0)

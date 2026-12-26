@@ -7,7 +7,7 @@
     END
 
 Each is OUT/<name>.png by shot.sh, unseen and unheard, 1280x720 and in French unless its line says otherwise; the sheet is
-OUT/sheet.png. What a run said is beside it, OUT/<name>.txt. P=3 takes three at a time (5). The sheet needs Pillow.
+OUT/sheet.png. What a run said is beside it, OUT/<name>.txt. P=3 takes three at a time (5), WEB=1 draws them with the browser's renderer. The sheet needs Pillow.
 """
 import concurrent.futures
 import os

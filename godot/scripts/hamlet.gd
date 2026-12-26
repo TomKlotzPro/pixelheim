@@ -26,7 +26,7 @@ class_name Hamlet
 const LOOKS := {
 	"saltmere": "fishing", "greyhold": "fort", "frostgate": "frost", "blackiron": "mine", "mountain_road": "smithy",
 }
-## A barrel and a crate outdoors, at the Puny folk's scale (HamletArt): Shade's
+## A barrel and a crate outdoors, at the folk's scale (HamletArt): the first
 ## stood as tall as the villager beside them, a barrel on a crate a tower.
 ## By look, what a settlement keeps in them, one of each list by its cell
 ## (PIX-524: the one crate stood by nearly every door): a crate shut or

@@ -1,0 +1,67 @@
+class_name MapHouses
+## areas: town +town-age*
+## The houses of a map, read off its cells (`houses`: a cluster of roof, its
+## doors and its signs on the bottom row; HouseArt stands a picture on each).
+
+
+## The cells that make houses: roofs, and the doors and signs set in them.
+static func _is_house(tile: String) -> bool:
+	return tile.begins_with("roof") or tile.begins_with("sign_") or tile == "door" or tile == "door_shut"
+
+
+## Connected clusters of house cells that hold at least one roof.
+static func _blobs(grid: Dictionary) -> Array:
+	var seen := {}
+	var blobs := []
+	for start: Vector2i in grid:
+		if seen.has(start) or not _is_house(grid[start]):
+			continue
+		var blob: Array[Vector2i] = []
+		var stack: Array[Vector2i] = [start]
+		var roofed := false
+		while not stack.is_empty():
+			var cell: Vector2i = stack.pop_back()
+			if seen.has(cell) or not _is_house(grid.get(cell, "")):
+				continue
+			seen[cell] = true
+			blob.append(cell)
+			roofed = roofed or String(grid[cell]).begins_with("roof")
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				stack.append(cell + step)
+		if roofed:
+			blobs.append(blob)
+	return blobs
+
+
+## Every house on a map: its cells' bounding box, its roof kind (what the map
+## screen colours it by), and its door (-1, -1 for none).
+static func houses(grid: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for blob: Array in _blobs(grid):
+		var low: Vector2i = blob[0]
+		var high: Vector2i = blob[0]
+		for cell: Vector2i in blob:
+			low = Vector2i(mini(low.x, cell.x), mini(low.y, cell.y))
+			high = Vector2i(maxi(high.x, cell.x), maxi(high.y, cell.y))
+		out.append({"rect": Rect2i(low, high - low + Vector2i.ONE), "kind": roof_kind(blob, grid), "door": _door(blob, grid)})
+	return out
+
+
+## A house's door: the last one on its bottom row ((-1, -1) for none).
+static func _door(blob: Array, grid: Dictionary) -> Vector2i:
+	var bottom: int = blob.map(func(cell: Vector2i) -> int: return cell.y).max()
+	var door := Vector2i(-1, -1)
+	for cell: Vector2i in blob:
+		if cell.y == bottom and String(grid[cell]).begins_with("door"):
+			door = cell
+	return door
+
+
+## The roof a house wears: the kind most of its roof cells are.
+static func roof_kind(blob: Array, grid: Dictionary) -> String:
+	var kinds := {}
+	for cell: Vector2i in blob:
+		var tile: String = grid[cell]
+		if tile.begins_with("roof"):
+			kinds[tile] = kinds.get(tile, 0) + 1
+	return kinds.keys().reduce(func(a: String, b: String) -> String: return a if kinds[a] >= kinds[b] else b)

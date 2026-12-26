@@ -28,10 +28,10 @@ func test_ten_moments_each_a_someone_two_answers_that_pay_a_little_and_an_after(
 		ids[id] = true
 		var figure := WaysideMoments.figure(moment.merged({"map": Routes.MAP, "cell": Vector2i.ZERO}))
 		assert_ne(String(figure["name"]), "", "%s: someone with a name" % id)
-		var art := PunyArt.villager(String(figure["sprite"]))
-		assert_true(PunyArt.drawn(figure["sprite"]), "%s: %s is drawn" % [id, figure["sprite"]])
+		var art := Figures.villager(String(figure["sprite"]))
+		assert_true(Figures.drawn(figure["sprite"]), "%s: %s is drawn" % [id, figure["sprite"]])
 		assert_true(FigureArt.ours(art), "%s by our own hand, as everyone who talks" % id)
-		var stood := PunyArt.frames(art).get_frame_texture("idle_down", 0)
+		var stood := Figures.frames(art).get_frame_texture("idle_down", 0)
 		assert_true(stood != null and stood.get_image().get_used_rect().has_area(), "%s is drawn standing" % id)
 		if moment.has("npc"):
 			assert_false(Npcs.by_id(String(moment["npc"]), []).is_empty(), "%s: %s lives in the data" % [id, moment["npc"]])

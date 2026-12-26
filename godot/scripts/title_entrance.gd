@@ -39,7 +39,7 @@ const FLASH_SIZE := Vector2(820, 260)
 ## A plank slides in from this far to the left over PLANK_S.
 const RISE := 60.0
 const PLANK_S := 0.45
-## Shade's fire colours, hottest first (FireArt.COLOURS), then gone.
+## The fires' colours, hottest first (FireArt.COLOURS), then gone.
 const HEAT := [Color("ffffff"), Color("fbf236"), Color("df7126"), Color(0.67, 0.2, 0.2, 0.0)]
 
 ## The title (title_screen.gd).
@@ -88,7 +88,7 @@ func _ready() -> void:
 	pose(0.0)
 
 
-## Sparks in Shade's fire colours, whole squares, falling as they cool.
+## Sparks in the fires' colours, whole squares, falling as they cool.
 func _sparks(amount: int, life: float, extents: Vector2) -> CPUParticles2D:
 	var node := CPUParticles2D.new()
 	node.amount = amount

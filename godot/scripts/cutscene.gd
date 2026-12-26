@@ -654,7 +654,6 @@ func _place(step: Dictionary) -> void:
 			"zoom": camera.zoom, "modes": {}, "limits": [camera.limit_left, camera.limit_top, camera.limit_right, camera.limit_bottom],
 			"hidden": [],
 		}
-		RenderingServer.global_shader_parameter_set("hero_at", Foes.NOBODY)
 		world.camera_rig.follows = false
 		camera.limit_left = -10000000
 		camera.limit_top = -10000000
@@ -883,9 +882,9 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	body.add_to_group(STAGED)
 	body.add_to_group("decor")
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(spec)
+	sprite.sprite_frames = Figures.frames(spec)
 	sprite.scale = Vector2.ONE * size
-	sprite.position = Vector2(0, PunyArt.lift(spec) * size)
+	sprite.position = Vector2(0, Figures.lift(spec) * size)
 	sprite.material = Npc.rim_material()
 	body.add_child(EnemyDrawing.ground_shadow(sprite, size, sprite.position.y))
 	var shining := FigureArt.lit(spec)
@@ -925,7 +924,7 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 		body.position = points[leg - 1] + way.normalized() * (along - lengths[leg - 1])
 		# `dir`: a step back, still facing what they step back from.
 		var dir := String(step.get("dir", ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")))
-		var wanted := PunyArt.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
+		var wanted := Figures.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
 		if sprite.animation != wanted:
 			sprite.play(wanted), body, false, still)
 
@@ -1016,11 +1015,11 @@ func _cast_member(monster_id: String) -> Control:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 24)
-	var spec := PunyArt.monster(monster_id)
+	var spec := Figures.monster(monster_id)
 	var holder := Control.new()
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(spec)
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "walk", "down"))
+	sprite.sprite_frames = Figures.frames(spec)
+	sprite.play(Figures.pick(sprite.sprite_frames, "walk", "down"))
 	# Twice its size, but the great ones: those fill their place at once, and
 	# the dragon has a place as big as he is.
 	var ink := Vector2(Ink.used(sprite.sprite_frames.get_frame_texture(sprite.animation, 0)).size)
@@ -1064,13 +1063,13 @@ func _write(text: String) -> void:
 	_raise_strip(rows)
 
 
-## One of Shade's sprites on stage: still at `at` (its last frame with
+## A sprite on stage: still at `at` (its last frame with
 ## `last`, a fallen hero), or crossing from `from` to `to`. On the world's
 ## stage it stands on a world cell (`cell`) at the world's scale, and may
 ## cross to another (`to_cell`). A step naming an actor (`name`) already
 ## on stage moves it on (`to`, `to_cell`) or changes what it does (`anim`,
 ## `dir`) instead: Fafnyr, lying on the square, takes off. `tint` colours
-## it; `villager` (a PunyArt.VILLAGERS id) dresses it as that villager.
+## it; `villager` (a Figures.VILLAGERS id) dresses it as that villager.
 func _actor(step: Dictionary) -> void:
 	var named := String(step.get("name", ""))
 	if named != "" and cast.has(named) and is_instance_valid(cast[named]):
@@ -1095,7 +1094,7 @@ func _actor(step: Dictionary) -> void:
 		_stand(step, spec)
 		return
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(spec)
+	sprite.sprite_frames = Figures.frames(spec)
 	sprite.set_meta("spec", spec)
 	sprite.set_meta("art_scale", float(step.get("scale", 1.0 if on_cell else 3.0)))
 	sprite.scale = Vector2.ONE * float(sprite.get_meta("art_scale")) * (world_zoom() if on_cell else 1.0)
@@ -1120,9 +1119,9 @@ func _actor(step: Dictionary) -> void:
 ## mountain by what they `worn`, or a beast by its sheet.
 static func look_of(step: Dictionary) -> Dictionary:
 	if step.has("villager"):
-		return PunyArt.villager(step["villager"])
+		return Figures.villager(step["villager"])
 	if step.has("worn"):
-		return PunyArt.dressed("warrior", _story()["five"][step["worn"]])
+		return Figures.dressed("warrior", _story()["five"][step["worn"]])
 	return {"sheet": step["sheet"], "family": step["family"]}
 
 
@@ -1135,7 +1134,7 @@ func _direct(sprite: AnimatedSprite2D, step: Dictionary) -> void:
 
 
 func _animate(sprite: AnimatedSprite2D, step: Dictionary) -> void:
-	var anim := PunyArt.pick(sprite.sprite_frames, step.get("anim", "idle"), step.get("dir", "down"))
+	var anim := Figures.pick(sprite.sprite_frames, step.get("anim", "idle"), step.get("dir", "down"))
 	if step.get("last", false):
 		sprite.animation = anim
 		sprite.frame = sprite.sprite_frames.get_frame_count(anim) - 1
@@ -1172,10 +1171,10 @@ func world_zoom() -> float:
 
 
 ## Where a world cell is on the screen, for an actor standing on it as the
-## world stands its folk: its feet on the cell, lifted as PunyArt lifts it.
+## world stands its folk: its feet on the cell, lifted as Figures lifts it.
 func _on_screen(sprite: AnimatedSprite2D, at: Array) -> Vector2:
 	var feet := MapView.center(Vector2i(int(at[0]), int(at[1])))
-	feet.y += PunyArt.lift(sprite.get_meta("spec")) * float(sprite.get_meta("art_scale"))
+	feet.y += Figures.lift(sprite.get_meta("spec")) * float(sprite.get_meta("art_scale"))
 	return get_viewport().get_canvas_transform() * feet
 
 

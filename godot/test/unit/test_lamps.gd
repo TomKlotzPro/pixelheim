@@ -391,7 +391,7 @@ func test_a_visitor_is_someone_from_the_village_by_the_lamp() -> void:
 		assert_eq(npc["mapId"], Routes.MAP)
 		assert_false(npc["wander"], "and stays there")
 		assert_false((npc["lines"] as Array).is_empty(), "with something to say")
-		assert_false(PunyArt.villager(String(npc["sprite"])).is_empty(), "drawn as themselves")
+		assert_false(Figures.villager(String(npc["sprite"])).is_empty(), "drawn as themselves")
 	for who: Dictionary in Routes._data()["visitors"]:
 		assert_false(Npcs.by_id(String(who["npc"]), []).is_empty(), "%s lives in the data" % who["npc"])
 		assert_eq(String(Npcs.by_id(String(who["npc"]), [])["mapId"]), "town", "%s is from the village" % who["npc"])

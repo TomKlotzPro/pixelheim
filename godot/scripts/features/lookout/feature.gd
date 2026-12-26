@@ -14,7 +14,7 @@ func layers() -> Dictionary[String, MapLayer]:
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not Lookout.at(world.map.id, cell):
 		return null
-	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE).grow_side(SIDE_TOP, Lookout.PIECE.size() - MapView.TILE)
+	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE).grow_side(SIDE_TOP, HamletArt.size(Lookout.PIECE).y - MapView.TILE)
 
 
 func interact(world: World, cell: Vector2i) -> bool:

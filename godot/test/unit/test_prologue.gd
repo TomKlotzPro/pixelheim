@@ -182,7 +182,7 @@ func test_the_fires_put_out_are_kept() -> void:
 ## side, is enough, the faced side first. PIX-461: a full bucket leads to the
 ## nearest fire, and the line says it's in hand.
 func test_the_water_is_met_from_beside_and_a_full_bucket_leads_to_a_fire() -> void:
-	# Shade's well, two wide with its roof two tall over it, and two homes.
+	# The well, two wide with its roof two tall over it, and two homes.
 	var well := Rect2i(4, 2, 2, 3)
 	var homes: Array[Dictionary] = [{"rect": Rect2i(10, 4, 4, 3)}, {"rect": Rect2i(15, 4, 3, 3)}]
 	assert_eq(Prologue.water_beside(Vector2i(5, 5), Vector2i.UP, well, homes, []), {"cell": Vector2i(5, 4), "ruin": -1}, "under the roof's right half")
@@ -349,7 +349,7 @@ func test_the_pack_opens_on_the_potion_for_a_hero_hurt_that_night() -> void:
 ## the well, and under the rim, on bare ground, for one facing down at it.
 func test_the_wells_prompt_sits_on_its_roof() -> void:
 	var size := Vector2(12, 14)
-	# Shade's well: two cells wide, its roof two tall over the rim.
+	# The well: two cells wide, its roof two tall over the rim.
 	var well := Rect2(Vector2(34, 29) * MapView.TILE, Vector2(2, 3) * MapView.TILE)
 	var roof := Rect2(well.position, Vector2(2, 2) * MapView.TILE)
 	for at: Array in [[Vector2i(35, 31), false], [Vector2i(35, 29), true], [Vector2i(34, 30), false]]:

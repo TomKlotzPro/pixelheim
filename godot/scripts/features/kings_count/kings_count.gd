@@ -16,7 +16,7 @@ extends Node2D
 ## whenever his fight is given up everything is back where it lay. That he
 ## was settled is the story ledger's (Hunts.settled).
 
-## Shade's cup and shield are copper: gilded.
+## The cup and the shield are drawn in copper: gilded.
 const GILT := {"goblet": Color(1.2, 1.6, 0.65), "plate": Color(1.15, 1.35, 0.8)}
 ## The pile's stacks of coins, and where each thing put back stands on it.
 const COINS: Array[Vector2] = [Vector2(-13, -3), Vector2(13, -3), Vector2(0, -5), Vector2(-7, 3), Vector2(8, 3)]

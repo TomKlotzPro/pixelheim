@@ -192,10 +192,10 @@ func _portrait(sprite: String) -> Control:
 	stage.clip_contents = true
 	stage.custom_minimum_size = Vector2(inner, inner)
 	slot.add_child(stage)
-	var art := PunyArt.villager(sprite)
+	var art := Figures.villager(sprite)
 	var figure := AnimatedSprite2D.new()
-	figure.sprite_frames = PunyArt.frames(art)
-	figure.play(PunyArt.pick(figure.sprite_frames, "idle", "down"))
+	figure.sprite_frames = Figures.frames(art)
+	figure.play(Figures.pick(figure.sprite_frames, "idle", "down"))
 	var crop := bust(art)
 	var zoom := floorf(inner / crop.size.x)
 	figure.scale = Vector2(zoom, zoom)
@@ -221,8 +221,8 @@ const SHOULDERS := 6
 ## deep and its head the whole front of it: a bust cut the dog through its
 ## eyes (the ticket kept the dog and cat as they were, v0.304).
 static func bust(art: Dictionary) -> Rect2:
-	var frames := PunyArt.frames(art)
-	var idle := PunyArt.pick(frames, "idle", "down")
+	var frames := Figures.frames(art)
+	var idle := Figures.pick(frames, "idle", "down")
 	if not String(art["sheet"]).begins_with("beasts/"):
 		var head := Ink.head(frames, idle)
 		var frame := frames.get_frame_texture(idle, 0)

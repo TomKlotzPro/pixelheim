@@ -160,7 +160,7 @@ const HEDGES := [[Vector2i(26, 3), Vector2i(36, 3), 2], [Vector2i(18, 3), Vector
 ## A border's flower beds, three of a colour together (no two side by side
 ## alike), then the grass between.
 const HEDGE := ["flowerbed_red", "flowerbed_red_2", "flowerbed_red", "", "flowerbed_blue", "flowerbed_blue_2", "flowerbed_blue", "", "flowerbed_yellow", "flowerbed_yellow_2", "flowerbed_yellow", ""]
-## The market (PIX-382 step 4) round the map's own two counters (PunyProps,
+## The market (PIX-382 step 4) round the map's own two counters (MapProps,
 ## from the Village): the first stall, bare in the Hamlet (`until` that age),
 ## then with the draper's cloth, the coast's catch and what stands beside.
 const MARKET := [

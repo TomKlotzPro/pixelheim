@@ -653,13 +653,13 @@ static func decks_working(data: MapData, slices: Slicer) -> void:
 const DECK_CELLS := 600
 
 
-## The props Shade's pack stands on `data` as planned so far (PunyProps
+## The props Shade's pack stands on `data` as planned so far (MapProps
 ## .compose): kept for the maps under the Reach's sky, read only.
 static func props(data: MapData) -> Dictionary:
 	if not ReachPlane.holds(data.id):
-		return PunyProps.plan(data.grid)
+		return MapProps.plan(data.grid)
 	return _keep(_props, data.id + data.variant, data.grid.hash(),
-		func() -> Dictionary: return PunyProps.plan(data.grid))
+		func() -> Dictionary: return MapProps.plan(data.grid))
 
 
 ## The camps round `data`'s packs (CampsLayer.plan_camps), which reads only

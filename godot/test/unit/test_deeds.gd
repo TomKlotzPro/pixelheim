@@ -61,11 +61,10 @@ func test_each_deed_counts_from_the_save() -> void:
 
 
 func test_every_medal_is_a_trophy_with_an_icon() -> void:
-	var icons: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/puny/icons.json"))["items"]
 	for deed: Dictionary in Deeds.all():
 		assert_false(Catalog.item(deed["itemId"]).is_empty(), deed["itemId"])
 		assert_true(Town.trophy_buffs().has(deed["itemId"]), "%s stands on the shelf" % deed["itemId"])
-		assert_true(icons.has(deed["itemId"]), "%s has Shade's art" % deed["itemId"])
+		assert_not_null(ItemIcons.texture(deed["itemId"]), "%s is drawn" % deed["itemId"])
 
 
 ## Every Letter Delivered (PIX-257): Maren's five, the fifth to Morvax.

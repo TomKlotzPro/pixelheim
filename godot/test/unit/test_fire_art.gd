@@ -1,7 +1,7 @@
 extends GutTest
 ## The fires of a burning house (PIX-327). The Night of Ash's flames were
-## Shade's status icon in a grid on the ash, each in a round glow: a field
-## of lightbulbs. Now they are our own pixel art in his fire colours, on
+## a status icon in a grid on the ash, each in a round glow: a field
+## of lightbulbs. Now they are pixel art in four fire colours, on
 ## their feet and moving in whole pixels, a loop without a seam; they stand
 ## on what burns (the frame's rails and posts, the rubble, the fallen floor,
 ## a roof and its windows) and never float; the light flickers as a blaze
@@ -78,7 +78,7 @@ func test_the_flames_are_drawn_in_shades_fire_colours() -> void:
 				var known := pixel.a == 1.0 and FireArt.COLOURS.any(func(colour: Color) -> bool: return pixel.is_equal_approx(colour))
 				if not known:
 					stray += 1
-		assert_eq(stray, 0, "%s: every pixel clear or one of Shade's four fire colours, whole" % kind)
+		assert_eq(stray, 0, "%s: every pixel clear or one of the four fire colours, whole" % kind)
 
 
 func test_every_frame_stands_on_its_foot_tapers_and_moves() -> void:

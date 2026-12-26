@@ -44,8 +44,8 @@ const ELITE_BODY := 1.2
 ## The box at its feet that meets walls, the hero and its pack.
 const FEET := Vector2(10, 8)
 ## A foe whose head stands higher than this over its feet hides the hero to
-## the eyes from where it stops below them (EnemyStance.stop_at): its body
-## opens round them (fighter.gdshader's `stands`).
+## the eyes from where it stops below them (EnemyStance.stop_at): they
+## are seen through its body (fighter.gdshader's `stands`).
 const HERO_TALL := 30.0
 ## Nor may one drawn wider than this lie right over them (a hound at its dart,
 ## the wyvern's wings).
@@ -153,7 +153,7 @@ var hall := Rect2()
 ## own at the ring's nearest.
 var waits_in_ring := true
 
-## PunyArt.monster spec, and the way it last faced.
+## Figures.monster spec, and the way it last faced.
 var art: Dictionary
 var facing := "down"
 var sprite: AnimatedSprite2D
@@ -177,12 +177,12 @@ func _ready() -> void:
 	# Placed before entering the tree: start interpolating from here.
 	reset_physics_interpolation()
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	art = PunyArt.fighter(fighter)
+	art = Figures.fighter(fighter)
 	# A slime's half: its kind's own small one.
 	if fighter.get("small", false):
-		art = PunyArt.small(art)
+		art = Figures.small(art)
 	sprite = AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(art)
+	sprite.sprite_frames = Figures.frames(art)
 	boss_like = Bestiary.fights_like_boss(fighter)
 	attack.shot = Reach.shot(String(fighter["id"]))
 	waits_in_ring = not fighter["elite"] or Packs.waits_in_ring(Bestiary.elite_moves(Bestiary.family_of(fighter["id"])))
@@ -192,8 +192,8 @@ func _ready() -> void:
 		hall = Hunts.hall(named)
 	elif fighter["elite"]:
 		sprite.self_modulate = ELITE_TINT
-	sprite.position = Vector2(0, PunyArt.lift(art))
-	feet = PunyArt.feet(art)
+	sprite.position = Vector2(0, Figures.lift(art))
+	feet = Figures.feet(art)
 	rest_scale = sprite.scale
 	rest_at = sprite.position
 	# Its own flash and dissolve; the week's legend outlined in its lair's gold
@@ -741,6 +741,6 @@ func _lean(way: Vector2) -> void:
 ## Anything but the walk (the gait's) takes it out of its stride.
 func play(anim: String) -> void:
 	gait.halt()
-	var name := PunyArt.pick(sprite.sprite_frames, anim, FigureArt.side(sprite, facing))
+	var name := Figures.pick(sprite.sprite_frames, anim, FigureArt.side(sprite, facing))
 	if sprite.animation != name or not sprite.is_playing():
 		sprite.play(name)

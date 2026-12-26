@@ -340,9 +340,51 @@ def far_well():
     return done(c, 11)
 
 
+# ------------------------------------------------------------------ what a road and an oak keep
+
+def spyglass():
+    """On the mountain road, over the drop. Whoever set it there left it on Saltmere's light, and a rag round its joint."""
+    c, yy, xx = canvas(40, 36)
+    g = 31
+    for x, y, t in ((20, g - 3, 2), (11, g, 4), (28, g, 3)):
+        lay(c, rod, [(19, 14), (x, y)], 1, T, t)
+        c.rect(int(x) - 1, y, int(x), y + 1, C(S, 2))
+    lay(c, lambda n: (n.rect(15, 21, 23, 21, C(T, 2)), n.dot(15, 21, C(T, 4))))
+    lay(c, lambda n: solid(n, poly(36, 40, [(17, 11), (21, 12), (21, 16), (17, 16)]), S, 3, 2))
+    for draw in ([(23, 11), (32, 14), (31, 17), (22, 14)], [(14, 7), (24, 10), (23, 15), (13, 13)], [(4, 3), (15, 6), (13, 14), (2, 11)]):
+        lay(c, lambda n: solid(n, poly(36, 40, draw), 'gilt', 2, 1))
+    for x0, y0, x1, y1 in ((5, 4, 13, 6), (15, 8, 22, 10), (24, 12, 30, 14)):
+        c.line(x0, y0, x1, y1, C('gilt', 4))
+    c.line(12, 6, 10, 13, C('gilt', 1)); c.line(31, 14, 30, 17, C(T, 1))
+    lay(c, lambda n: n.map(22, 9, ['.rR', '.rR', 'rR.', 'rR.', 'rR.', 'x..', 'x..'], {'R': C('red', 3), 'r': C('red', 2), 'x': C('red', 1)}))
+    lay(c, lambda n: (solid(n, poly(36, 40, [(3, 2), (5, 3), (3, 12), (1, 11)]), 'gilt', 3, 1), n.line(3, 4, 2, 10, C('water', 4)), n.dot(3, 4, C('water', 5))))
+    return done(c, 19)
+
+
+OAK_DOOR = '''
+...eEe...
+.eEhhhEe.
+.EhmhMlE.
+eEhmhMlEe
+EehmhMleE
+E.hmhYl.E
+E.hmhMl.E
+E.hmhMl.E
+sSSSSSSSs
+.ttttttt.'''.split()
+
+
+def oak_door():
+    """In the roots of Bertil's oak, a hand high. Somebody has swept its step."""
+    c, yy, xx = canvas(15, 16)
+    c.map(3, 3, OAK_DOOR, {**key(timber='.eE'), **key(pine='.lmMh'), 'Y': C('gilt', 3), 's': C(S, 3), 'S': C(S, 4), 't': C(S, 2)})
+    ink(c)
+    return done(c, 7)
+
+
 def pieces():
     p = {'find_' + name: piece for name, piece in {**wild(), **left(), **sought()}.items()}
-    p['far_well'] = far_well()
+    p['far_well'], p['spyglass'], p['oak_door'] = far_well(), spyglass(), oak_door()
     p['cheese'] = done([rolling(n * np.pi / 4) for n in range(8)], 11)
     for n in range(3):
         p['ash_stone_%d' % (n + 1)], p['far_burnt_%d' % (n + 1)] = ash_stones(n), far_burnt(n)

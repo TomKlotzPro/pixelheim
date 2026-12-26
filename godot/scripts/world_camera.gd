@@ -18,7 +18,7 @@ var camera: Camera2D
 var follows := true
 ## How many screen pixels an art pixel covers on the 1280x720 canvas: the
 ## one number for how close the camera stands. 3 shows ~27x15 tiles of
-## Shade's 16px world; it was 4 (~20x11, close to the web game's view) until
+## the 16px world; it was 4 (~20x11, close to the web game's view) until
 ## Tom found the hero too tall and big on screen (PIX-244). Going back is
 ## this line: everything that hangs on it (the dock's cover, the view,
 ## the words over the world, the harness's `--zoom play`) reads it. The

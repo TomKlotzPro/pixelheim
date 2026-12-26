@@ -13,7 +13,7 @@ class_name Choices
 ##   oak, till it is spared or felled);
 ## - a `bench` on the answer: who keeps company on Pixelheim's square on
 ##   market day, and what they say there (Odile and Bram, once she's told:
-##   standing, PIX-627, Shade's folk having no sitting pose to set a bench
+##   standing, PIX-627, the folk having no sitting pose to set a bench
 ##   out for);
 ## - a villager with a `when` of that answer in npcs.json (Snikt at
 ##   Blackiron, a red cloak home in Saltmere: Npcs.on_map), and a Post

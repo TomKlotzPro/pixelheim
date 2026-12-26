@@ -7,39 +7,11 @@ extends MapLayer
 ## lit lamp in its kind's colour with the ring it has healed; by day it says
 ## to come back at night. The mountain road is a walled map of its own, off
 ## the Reach's plane, so nothing of the Reach is drawn from it: the view is
-## the map screen's page of the Reach, drawn for the night. The spyglass is
-## drawn here in code in Shade's palette (HamletArt.INKS), as RouteArt's
-## pieces are: our own, drawn in code on purpose.
+## the map screen's page of the Reach, drawn for the night.
 
 const MAP := "mountain_road"
 const CELL := Vector2i(16, 9)
-## The spyglass on its tripod, a row a line, its foot the bottom row.
-const PIECE := [
-	"................",
-	"................",
-	".ooo............",
-	"oYYYoooooooo....",
-	"oYQQYYYYYYYYooo.",
-	"oYsQ5QQQ5QQQhhho",
-	"oQSQ5QQQ5QQQlllo",
-	"oQQQ55555555ooo.",
-	"o555oooiiooo....",
-	".ooo..okko......",
-	"......o42o......",
-	"......o42o......",
-	".....o4o24o.....",
-	".....o4o24o.....",
-	"....o4oo2o4o....",
-	"....o4oo2o4o....",
-	"....o4oo2o4o....",
-	"...o4o.o2oo4o...",
-	"...o4o.o2oo4o...",
-	"..o4o..oio.o4o..",
-	"..oio...o..oio..",
-	"...o........o...",
-]
-
-static var _texture: Texture2D
+const PIECE := "spyglass"
 
 
 ## Its cell taken before anything is drawn.
@@ -56,22 +28,9 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("lookout", func() -> void:
 		var sprite := Sprite2D.new()
 		sprite.centered = false
-		sprite.texture = texture()
-		stand_on(view, sprite, CELL, Vector2(0, TILE - PIECE.size()))
+		sprite.texture = HamletArt.texture(PIECE)
+		stand_on(view, sprite, CELL, HamletArt.corner(PIECE))
 		block(view, CELL))
-
-
-## The spyglass in HamletArt's inks, drawn once a session.
-static func texture() -> Texture2D:
-	if _texture == null:
-		var image := Image.create(String(PIECE[0]).length(), PIECE.size(), false, Image.FORMAT_RGBA8)
-		for y in PIECE.size():
-			var row := String(PIECE[y])
-			for x in row.length():
-				if row[x] != ".":
-					image.set_pixel(x, y, HamletArt.INKS[row[x]])
-		_texture = ImageTexture.create_from_image(image)
-	return _texture
 
 
 ## Whether E facing `cell` on `map_id` meets the spyglass (the prompt).

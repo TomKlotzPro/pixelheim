@@ -125,7 +125,7 @@ func _refresh() -> void:
 		var kind: String = TABS[index][0]
 		tabs.append({
 			"word": Text.t(TABS[index][1]), "kind": kind, "count": _tab_count(kind) if index > 0 else -1,
-			"icon": art("shared/satchel") if index == 0 else icon_of(TAB_ICONS[kind]),
+			"icon": art("shared/satchel") if index == 0 else ItemIcons.texture(TAB_ICONS[kind]),
 		})
 	show_tabs(tabs)
 	_purse()
@@ -199,7 +199,7 @@ func _places() -> void:
 			rim.position = Vector2(int(at[0]) - 9, int(at[1]) - 9) * Book.PX
 			rim.size = Vector2(18, 18) * Book.PX
 			on.add_child(rim)
-		on.add_child(icon(icon_of(worn["itemId"]), at[0], at[1]))
+		on.add_child(icon(ItemIcons.texture(worn["itemId"]), at[0], at[1]))
 
 
 ## A place pressed: what is worn there chosen, and taken off by a second.
@@ -371,7 +371,7 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	var m: Dictionary = marks["list"]
 	var kind := String(one["kind"])
 	var ink := tone(String(one.get("piece", {}).get("rarity", "")), UiStyle.LAMP if chosen else UiStyle.INK)
-	var picture := icon_of(one["item_id"]) if kind != "guide" else icon_of("keepsake_hammer")
+	var picture := ItemIcons.texture(one["item_id"]) if kind != "guide" else ItemIcons.texture("keepsake_hammer")
 	if kind in ["guide", "recipe"]:
 		# Each material with how many are carried; the guide, the trades'
 		# standing, always in view (PIX-143).
@@ -472,10 +472,10 @@ func _sort() -> void:
 func _card(row: Dictionary) -> Dictionary:
 	var out := {"name": _row_name(row), "verb": _verb(row), "words": _about(row), "kind": "craft"}
 	if row["kind"] == "guide":
-		out["icon"] = icon_of("keepsake_hammer")
+		out["icon"] = ItemIcons.large("keepsake_hammer")
 		return out
 	var item := Catalog.item(row["item_id"])
-	out["icon"] = icon_of(row["item_id"])
+	out["icon"] = ItemIcons.large(row["item_id"])
 	out["kind"] = item["category"]
 	out["worth"] = Text.thousands(_worth(row))
 	if row["kind"] == "recipe":

@@ -31,7 +31,7 @@ static func plan(gate: Dictionary) -> Dictionary:
 
 
 ## A piece on `cell`: `art` of `sheet` (a family of WorldArt's; "villager",
-## PunyArt's; "glint", a sparkle), `at` px off its place there, its foot in the
+## Figures's; "glint", a sparkle), `at` px off its place there, its foot in the
 ## middle of the cell's bottom; `flat`, lying on the ground under everyone. It may
 ## say more: `wide`, how many cells it stands on; `day`, shown by day only.
 static func piece(cell: Vector2i, sheet: String, art := "", at := Vector2.ZERO, flat := false) -> Dictionary:
@@ -56,7 +56,7 @@ static func _wide(cells: Array[Vector2i], art: String) -> Dictionary:
 static func _barricade(cells: Array[Vector2i]) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in cells.size():
-		out.append(piece(cells[i], "things", PunyProps.fence(cells, cells[i]), Vector2(4, 0)))
+		out.append(piece(cells[i], "things", MapProps.fence(cells, cells[i]), Vector2(4, 0)))
 		if i != cells.size() / 2:
 			out.append(piece(cells[i], "things", "crate", Vector2(-2, 1)))
 	out.append(piece(cells[cells.size() / 2], "villager", "guard", Vector2(-1, 0)))

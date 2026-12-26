@@ -28,7 +28,7 @@ func test_every_set_piece_is_in_its_set_and_drawn() -> void:
 		for item_id: String in entry["pieces"]:
 			var item := Catalog.item(item_id)
 			assert_eq(item.get("set", ""), set_id, item_id)
-			assert_ne(ItemIcons.source(item_id), "", "%s has an icon" % item_id)
+			assert_not_null(ItemIcons.texture(item_id), "%s has an icon" % item_id)
 			slots[item["slot"]] = true
 		assert_eq(slots.size(), 5, "%s: one piece per slot" % set_id)
 

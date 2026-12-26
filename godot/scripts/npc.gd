@@ -1,7 +1,7 @@
 class_name Npc
 extends AnimatableBody2D
 ## areas: town story
-## A villager: their own sheet (PunyArt.villager), a body the hero bumps
+## A villager: their own sheet (Figures.villager), a body the hero bumps
 ## into, their work while they stand to the street, and — for wanderers — an
 ## amble around the pacing loop, walking the way they step. Who they are and
 ## where they may step comes from Npcs; the world only hosts them.
@@ -75,16 +75,16 @@ func _ready() -> void:
 	position = _center(cell)
 	reset_physics_interpolation()
 
-	var art := PunyArt.villager(Faces.drawn_as(data["sprite"]))
+	var art := Figures.villager(Faces.drawn_as(data["sprite"]))
 	var size: float = art.get("scale", 1.0)
 	sprite = AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(art)
+	sprite.sprite_frames = Figures.frames(art)
 	GameState.dialogue_closed.connect(_dress)
 	sprite.scale = Vector2.ONE * size
-	sprite.position = Vector2(0, PunyArt.lift(art) * size)
+	sprite.position = Vector2(0, Figures.lift(art) * size)
 	sprite.material = rim_material()
 	_facing = rest_face
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", rest_face))
+	sprite.play(Figures.pick(sprite.sprite_frames, "idle", rest_face))
 	# Offset the idle phase per villager so the square doesn't breathe in unison.
 	sprite.frame = Npcs.id_hash(data["id"]) % 2
 	add_child(EnemyDrawing.ground_shadow(sprite, size, sprite.position.y))
@@ -126,7 +126,7 @@ func _ready() -> void:
 ## Lying pinned under a burning beam on the Night of Ash (PIX-515: Bram
 ## stood in the street with no beam while his line said he lay under one).
 ## He lies on his back, head to the west: his standing figure turned on its
-## side (the Medieval Age's folk are drawn only standing, and a Puny
+## side (the folk are drawn only standing, and a
 ## figure's fall is cut where no dye reaches: he fell in another man's
 ## clothes). The beam is AshArt's charred log lying east to west along his
 ## legs and lower body, as the Ash's fallen logs lie, his head and chest
@@ -250,9 +250,9 @@ static func body_of(crown: float) -> Rect2:
 ## Every pose they stand and walk in, whichever way they face.
 static func _poses(frames: SpriteFrames) -> Array:
 	var poses := []
-	for way: String in PunyArt.DIRS:
-		poses.append(PunyArt.pick(frames, "idle", way))
-		poses.append(PunyArt.pick(frames, "walk", way))
+	for way: String in Figures.DIRS:
+		poses.append(Figures.pick(frames, "idle", way))
+		poses.append(Figures.pick(frames, "walk", way))
 	return poses
 
 
@@ -552,7 +552,7 @@ func _work() -> void:
 func hold_out(side: Vector2i) -> void:
 	_facing = Gait.dir_of(Vector2(side))
 	_look_left = LOOK_SECONDS
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "give", _facing))
+	sprite.play(Figures.pick(sprite.sprite_frames, "give", _facing))
 	sprite.frame = 1
 
 
@@ -568,7 +568,7 @@ func look_to(side: Vector2i) -> void:
 ## Drawn as the talk leaves them: Old Pell has his canary with him from the
 ## moment she is given back, not from the next visit.
 func _dress(_who: String) -> void:
-	var frames := PunyArt.frames(PunyArt.villager(Faces.drawn_as(data["sprite"])))
+	var frames := Figures.frames(Figures.villager(Faces.drawn_as(data["sprite"])))
 	if frames != sprite.sprite_frames:
 		var shown := sprite.animation
 		sprite.sprite_frames = frames
@@ -584,7 +584,7 @@ func _idle(dir: String) -> void:
 ## comes up to them.
 func _resting(dir: String) -> String:
 	var asleep := not prompted and sprite.sprite_frames.has_animation("sleep_down") and DayNight.is_night(GameState.world.steps)
-	return PunyArt.pick(sprite.sprite_frames, "sleep" if asleep else "idle", dir)
+	return Figures.pick(sprite.sprite_frames, "sleep" if asleep else "idle", dir)
 
 
 func _beat() -> int:

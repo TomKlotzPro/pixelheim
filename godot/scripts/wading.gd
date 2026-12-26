@@ -81,7 +81,7 @@ static func foot(sprite: AnimatedSprite2D) -> float:
 ## What `sprite` draws standing towards the player, from its middle.
 static func _standing(sprite: AnimatedSprite2D) -> Rect2:
 	var frames := sprite.sprite_frames
-	var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0)
+	var frame := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)
 	var used := Rect2(Ink.used(frame))
 	return Rect2(used.position - frame.get_size() / 2.0, used.size)
 

@@ -51,7 +51,7 @@ func test_the_way_through_is_open() -> void:
 
 func test_its_lamps_stand_before_its_towers() -> void:
 	var map := MapData.load_by_id("greyhold")
-	var lamps: Array = PunyProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").map(func(prop: Dictionary) -> Vector2i: return prop["cell"])
+	var lamps: Array = MapProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp").map(func(prop: Dictionary) -> Vector2i: return prop["cell"])
 	for cell: Vector2i in LAMPS:
 		assert_eq(map.tile_at(cell), "lamp", "a lamp at %s" % cell)
 		assert_has(lamps, cell, "lit at night")

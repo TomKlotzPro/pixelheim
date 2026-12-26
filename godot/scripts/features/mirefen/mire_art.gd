@@ -1,11 +1,8 @@
 class_name MireArt
 ## areas: field night +mirefen*
-## The will-o'-wisps' glow over the Mirefen (PIX-401); what else it stands in
-## is drawn elsewhere: its boardwalks are Shade's own bridge planks
-## (MireDressing, PIX-519), its stilt huts HouseArt's, its trees and reeds the
-## woods' (Woods, GroundDetail). Drawn here in code in Shade's palette
-## (HamletArt.INKS) with his dark outline, so they sit beside his art: our
-## own, drawn in code on purpose.
+## The will-o'-wisps' glow over the Mirefen (PIX-401); what else stands in it
+## is drawn elsewhere: its stilt huts are HouseArt's, its trees and reeds the
+## woods' (Woods, GroundDetail).
 
 const TILE := 16
 ## A will-o'-wisp's glow: its pale green, its halo's radius and peak.

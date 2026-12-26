@@ -1,16 +1,14 @@
 class_name PaidArt
 ## areas: all
 ## The paid packs the game requires, and what it says at boot without them
-## (PIX-558). Every build players get carries them (fetched from the private
-## pixelheim-assets repo by scripts/fetch-private-art.sh, never committed),
-## so nothing is drawn or played in their stead: a checkout without them
-## names the script and stops.
+## (PIX-558): Leohpaz's sounds and music, all the pictures being our own. Every
+## build players get carries them (fetched from the private pixelheim-assets
+## repo by scripts/fetch-private-art.sh, never committed), so nothing is played
+## in their stead: a checkout without them names the script and stops.
 
 ## A file of each pack, by whose it is. The web build fetches the packs'
 ## audio after it starts (Sound.packs_of), but the lists come with the page.
 const NEEDS := {
-	"Shade's Medieval Age": "res://assets/puny/medieval/punyworld-atlas.png",
-	"Shade's icon packs": "res://assets/puny/shade/puny-skills",
 	"Leohpaz's sounds and music": "res://assets/audio/paid/takes.json",
 }
 const FETCH := "scripts/fetch-private-art.sh"

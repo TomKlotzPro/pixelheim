@@ -64,7 +64,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 2. Its packs in `spawns`: a home on open ground. `hours` is `night` or `day` when it isn't always out, `sleeps` is `night` for a camp that goes to bed.
 3. Its picture, its tent if it camps, its plate in the bestiary and its face: `art.md`.
 4. Its voice in `voices` of `audio.json`.
-5. `gut.sh test_puny_art test_tricks test_codex_page test_combat_feel test_loot` says what is missing. Then fight it (below).
+5. `gut.sh test_figures test_tricks test_codex_page test_combat_feel test_loot` says what is missing. Then fight it (below).
 
 ## How a foe behaves
 
@@ -117,12 +117,12 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 2. An `upgrade` is a `patch` over the skill it `requires`. A `passive` gives a key of `HeroRules.NO_PASSIVES`: a new one is added there, then read where it acts.
 3. One that hurts names its `reach`, and an area strikes as far as it is drawn (`test_reach`).
 4. Its price fits the smallest pool its class can have (`test_weapon_craft`).
-5. Its picture and what it plays go by its English name in `assets/puny/icons.json`, under `skills` and `skill_fx` (`test_item_icons`, `test_skill_fx`).
+5. Its picture goes by its English name in a `tools/hand/icons_skills_*.py`, what it plays in `skill_look.json` (`test_item_icons`, `test_skill_fx`).
 6. Its card must hold its words and numbers (`test_skills_page`).
 
 ## Loot, shops and gathering
 
-- An item is a row in `items` of `catalog.json`, an icon in `assets/puny/icons.json`, and somewhere to come from: a pool, a foe's `drops`, a chest, a shelf or a recipe.
+- An item is a row in `items` of `catalog.json`, an icon small and large (`tools/hand/icons.py`), and somewhere to come from: a pool, a foe's `drops`, a chest, a shelf or a recipe.
 - What falls comes from `dropPools`, a region's `dropFloor`, `dropChance` and `gearShare`. `test_loot` refuses loot above its region's foes, `test_dressing` a chapter where a class finds nothing new to buy.
 - A chest is a row of `interactables.json`. The best pieces lie off the road and are found nowhere else (`test_worth_finding`).
 - A shop is a row in `shops` of `economy.json`. An item's number in `stock` is the stage that brings it, by relics won (`stockByRelics`), and in `ageStock` the village's age.

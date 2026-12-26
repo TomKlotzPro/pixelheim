@@ -77,10 +77,10 @@ func test_the_visitors_look_like_no_one_in_town() -> void:
 	var seen := {}
 	for person: Dictionary in Npcs.people():
 		if "town" in person["maps"]:
-			seen[PunyArt.look_of(PunyArt.villager(person["sprite"]))] = person["id"]
+			seen[Figures.look_of(Figures.villager(person["sprite"]))] = person["id"]
 	for keeper: Dictionary in MarketDay.keepers(Town.MAX_TIER):
-		assert_true(PunyArt.drawn(keeper["sprite"]), String(keeper["id"]))
-		var look := PunyArt.look_of(PunyArt.villager(keeper["sprite"]))
+		assert_true(Figures.drawn(keeper["sprite"]), String(keeper["id"]))
+		var look := Figures.look_of(Figures.villager(keeper["sprite"]))
 		assert_false(seen.has(look), "%s and %s look alike" % [keeper["id"], seen.get(look, "")])
 		seen[look] = keeper["id"]
 
@@ -172,10 +172,10 @@ func test_the_barkers_cry_keeps_clear_of_the_next_villager() -> void:
 ## Where a villager with the look `sprite` standing on `at`'s cell is drawn
 ## (Npc.figure, its crown as Npc._ready measures it).
 static func _figure(sprite: String, at: Dictionary) -> Rect2:
-	var art := PunyArt.villager(sprite)
+	var art := Figures.villager(sprite)
 	var size: float = art.get("scale", 1.0)
-	var frames := PunyArt.frames(art)
-	var crown := Ink.crown(frames, Npc._poses(frames), Vector2(0, PunyArt.lift(art) * size), Vector2.ONE * size)
+	var frames := Figures.frames(art)
+	var crown := Ink.crown(frames, Npc._poses(frames), Vector2(0, Figures.lift(art) * size), Vector2.ONE * size)
 	var middle := MapView.center(Vector2i(int(at["x"]), int(at["y"])))
 	return Rect2(middle.x - Npc.FIGURE_WIDE / 2.0, middle.y + crown, Npc.FIGURE_WIDE, Npc.FIGURE_FOOT - crown)
 

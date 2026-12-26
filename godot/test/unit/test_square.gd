@@ -71,7 +71,7 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 	var map := _town(Town.MAX_TIER, false, false)
 	# Its flags, the lane before the oak and the mouth of the one east.
 	var square := Rect2i(26, 19, 25, 10)
-	var fountain: Array = PunyProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "fountain" and square.has_point(prop["cell"]))
+	var fountain: Array = MapProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "fountain" and square.has_point(prop["cell"]))
 	assert_eq(fountain.size(), 1, "the fountain found")
 	fountain = fountain[0]["covers"]
 	var spots := Town.gathering_spots(map)
@@ -94,7 +94,7 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 
 ## The festival's tents stand whole by the square, off its streets (Tom,
 ## 2026-12-14: the teal one's lower half cut off by a paved rectangle;
-## 2026-12-15: « ça bloque la route »). Shade's one-tile "tents" were his
+## 2026-12-15: « ça bloque la route »). The first "tents", of one tile, were
 ## houses' gables, open at the foot where the wall goes on below. Each is a
 ## tent of its own drawn whole (TentArt) across two cells, at every age, on
 ## a festival and on one that falls on market day: both cells open when the camps are laid and on one paving (never

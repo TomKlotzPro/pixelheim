@@ -177,7 +177,7 @@ const TURNING := [
 ## read off the sprite every tick. turns= is the most times it changed in
 ## any one second (a flicker between two ways shows as many), jumps= the
 ## changes of more than an eighth of a turn at once (a snap round a corner,
-## where Shade drew the way between).
+## where the way between is drawn).
 func _turning() -> void:
 	var ways: PackedStringArray = []
 	for leg: Array in TURNING:

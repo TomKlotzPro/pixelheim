@@ -23,7 +23,7 @@ var _world: StubWorld
 
 
 class StubSkills extends SkillFx:
-	func impact(_on: Node2D, _alpha := 0.0) -> void:
+	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0) -> void:
 		pass
 
 
@@ -716,10 +716,10 @@ func test_every_named_foe_has_an_entrance_of_its_own() -> void:
 		var entry := Hunts.named(named_id)
 		var entrance: Dictionary = entry["entrance"]
 		assert_true(_heard(entrance["sound"]), "%s: %s sounds" % [named_id, entrance["sound"]])
-		var sheet := PunyArt.frames(PunyArt.fighter(Hunts.fighter(named_id)))
+		var sheet := Figures.frames(Figures.fighter(Hunts.fighter(named_id)))
 		for beat: String in entrance["does"]:
 			if beat not in BossEntrance.BODILY:
-				assert_true(sheet.has_animation(PunyArt.pick(sheet, beat, "down")) and PunyArt.pick(sheet, beat, "down").begins_with(beat), "%s's sheet draws %s" % [named_id, beat])
+				assert_true(sheet.has_animation(Figures.pick(sheet, beat, "down")) and Figures.pick(sheet, beat, "down").begins_with(beat), "%s's sheet draws %s" % [named_id, beat])
 		assert_false((entrance["does"] as Array).is_empty(), named_id)
 		seen["%s %s %s" % [entry["monsterId"], entrance["sound"], entrance["does"]]] = true
 	assert_eq(seen.size(), Bestiary.named_foes().size(), "no two alike")

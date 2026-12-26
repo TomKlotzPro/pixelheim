@@ -19,6 +19,11 @@ string, so a branch that adds a string adds its entry and nothing else.
 
     python3 godot/tools/i18n.py           # write messages.pot, merge the .po files
     python3 godot/tools/i18n.py --check   # fail if messages.pot is stale (CI)
+    python3 godot/tools/i18n.py --fr < lines.txt
+                                          # and give strings their French: the
+                                          # English line, its French under it
+
+It ends on the strings that wait for their French, as --fr takes them.
 
 It also writes each line's rules into the catalogues (`set_line`, PIX-484):
 into every msgstr, and for English, its own key, into locale/en.po, which
@@ -217,9 +222,22 @@ def read_po(path):
     return out
 
 
-def write_po(lang, strings):
+def handed(text):
+    """English -> French of what --fr was given, in the house style (release.py)."""
+    from release import french  # it reads this file's .po format
+    lines = [line.strip().replace("\\n", "\n") for line in text.splitlines() if line.strip()]
+    if len(lines) % 2:
+        sys.exit("an English line has no French under it: %d lines" % len(lines))
+    return dict(zip(lines[::2], map(french, lines[1::2])))
+
+
+def write_po(lang, strings, more={}):
     path = os.path.join(LOCALE, lang + ".po")
     known = read_po(path)
+    unknown = [text for text in more if text not in strings]
+    if unknown:
+        sys.exit("no such string in the game: " + unknown[0])
+    known.update(more)
     lines = [
         "# Pixelheim in %s (PIX-195). Translate the msgstr lines; tools/i18n.py merges new strings in." % lang,
         'msgid ""',
@@ -231,8 +249,10 @@ def write_po(lang, strings):
     for text, where in sorted(strings.items(), key=lambda kv: (kv[1], kv[0])):
         lines += ["#: " + where, "msgid " + quote(text), "msgstr " + quote(set_line(known.get(text, ""))), ""]
     open(path, "w", encoding="utf-8").write("\n".join(lines))
-    done = sum(1 for text in strings if known.get(text))
-    print("%s.po: %d of %d translated" % (lang, done, len(strings)))
+    waiting = [text for text in strings if not known.get(text)]
+    print("%s.po: %d of %d translated" % (lang, len(strings) - len(waiting), len(strings)))
+    for text in waiting:
+        print("  " + text.replace("\n", "\\n"))
 
 
 def source_po(strings):
@@ -292,11 +312,12 @@ def main():
             sys.exit("locale/%s.po is stale: run python3 godot/tools/i18n.py" % SOURCE)
         print("messages.pot is current (%d strings)" % len(strings))
         return
+    french = handed(sys.stdin.read()) if "--fr" in sys.argv else {}
     os.makedirs(LOCALE, exist_ok=True)
     open(POT, "w", encoding="utf-8").write(text)
     print("messages.pot: %d strings" % len(strings))
     for lang in LANGUAGES:
-        write_po(lang, strings)
+        write_po(lang, strings, french if lang == "fr" else {})
     open(os.path.join(LOCALE, SOURCE + ".po"), "w", encoding="utf-8").write(source_po(strings))
 
 

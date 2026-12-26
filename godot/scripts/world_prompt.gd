@@ -179,7 +179,7 @@ func _prompt_on(who: Variant) -> void:
 		(who as Npc).prompted = true
 
 
-## Where the well's prompt stands: Shade's well wears it in the
+## Where the well's prompt stands: the well wears it in the
 ## middle of its roof, the cells of `target` above its rim, from every side
 ## (over it stood three cells from a hero below, and under it, facing down,
 ## on bare ground two cells from the hero); a well of one cell as anything

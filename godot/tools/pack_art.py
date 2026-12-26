@@ -142,33 +142,6 @@ KTTTTTTTTTtttK
 KKKKKKKKKKKKKK
 """
 # Two goods every shelf has, which the world's tiles draw too small to read.
-BREAD = """
-...KKKKKKKKK...
-.KKYYyYYyYYyKK.
-KYYWyyWyyWyyyzK
-KYyyWyyWyyWyyzK
-KYyyyyyyyyyyyzK
-KyyyyyyyyyyyzzK
-KzyyyyyyyyyzzuK
-.KzzzzzzzzzuuK.
-..KKKKKKKKKKK..
-"""
-CHEESE = """
-....KKKKKK....
-..KKYYYYYYKK..
-.KYYWWYYYYYYK.
-KYYWYYYYYYKKKK
-KYYYYYYYKKWWWK
-KyYYYYKKWWWWPK
-KyyyyyKWWPWWPK
-KyyyyyKWWWWWPK
-KyyzyyKWWWWWPK
-KyyyyyKWPWWPwK
-KzyyyyKWWWWPwK
-.KzyyyKWWWPwK.
-..KKzzKPPwKK..
-....KKKKKK....
-"""
 TICK = """
 ......K
 .....KK
@@ -438,8 +411,6 @@ def shared() -> None:
     lay("shared/coin", drawing(COIN), AT)
     lay("shared/coin_small", drawing(MINI_COIN), AT)
     lay("shared/weight", drawing(KETTLE), AT)
-    lay("shared/bread", drawing(BREAD), AT)
-    lay("shared/cheese", drawing(CHEESE), AT)
     lay("shared/nothing", nothing)
     lay("shared/moth", moth, None, 4)
     for name, paper in (("label", "f3e4bd"), ("label_on", "fffaea")):

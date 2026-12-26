@@ -5,30 +5,27 @@ Pixelheim in Godot 4.7 ([Godot Migration](https://linear.app/pixelheim/project/g
 ## Run
 
 ```sh
-../scripts/fetch-private-art.sh  # once: the paid art (below)
+../scripts/fetch-private-art.sh  # once: the paid sounds and music (below)
 godot --path godot            # play (or open godot/ in the Godot editor)
 ```
 
-### Paid art
+### Paid sound
 
-Everything in the world is drawn for this game and is in this repository
-(`tools/hand/`, `assets/world/`). What was bought is the item, skill and
-ailment icons, from Shade's paid Survival, Armor, Jewelry and Puny Skills
-packs, a few cut from his **Puny World Medieval Age** and his free CC0 icon
-sheets, mapped in `assets/puny/icons.json` (`scripts/item_icons.gd`,
-PIX-138). Their licences forbid redistributing the packs, so they are not in
-this repository: they live in the private `TomKlotzPro/pixelheim-assets` repo
-under `retro-rpg/shade/`. `scripts/fetch-private-art.sh`
-installs the atlas into `godot/assets/puny/medieval/` and every icon
-`icons.json` names into `godot/assets/puny/shade/`, and Leohpaz's paid sound packs as the
-game plays them (`retro-rpg/leohpaz/pixelheim/`, PIX-411) and his RPG music
-(`retro-rpg/leohpaz/music/`, PIX-416) into
-`godot/assets/audio/paid/` (all git-ignored) with your GitHub login; the deploy and the Godot CI run the same script on a checkout
-made with a read-only deploy key (secret `PIXELHEIM_ASSETS_KEY`). The game
-requires them (PIX-558): without them it stops at boot and names the script
+Every picture is drawn for this game and is in this repository
+(`tools/hand/`, `assets/world/`, `assets/ui/`), over the corner tiles of
+Shade's free Puny World (`assets/puny/`, CC0). What is bought is the sound:
+Leohpaz's sound packs as the game plays them
+(`retro-rpg/leohpaz/pixelheim/`, PIX-411) and his RPG music
+(`retro-rpg/leohpaz/music/`, PIX-416). Their licence forbids redistributing
+them, so they are not in this repository: they live in the private
+`TomKlotzPro/pixelheim-assets`, and `scripts/fetch-private-art.sh` installs
+them into `godot/assets/audio/paid/` (git-ignored) with your GitHub login; the
+deploy and the Godot CI run the same script on a checkout made with a
+read-only deploy key (secret `PIXELHEIM_ASSETS_KEY`). The game requires them
+(PIX-558): without them it stops at boot and names the script
 (`scripts/paid_art.gd`); `tools/paid_art.sh`, which `check.sh` and `flows.sh`
 run first, links them into a worktree from the main checkout and fails when
-any paid art is staged or tracked.
+any of it is staged or tracked.
 The web build starts without that audio (PIX-518): its preset leaves it out
 of `index.pck`, `tools/audio_packs.gd` writes it into `export/web/sfx.pck`
 and, for each soundtrack, `title_<soundtrack>.pck` and
@@ -256,7 +253,7 @@ headless, and fails on any script error: GUT never loads the world's scripts.
 
 The Godot CI runs both on every pull request, after GUT, headless, with as
 many flows at once as the runner has cores, and puts each result in the
-job's summary. A fork's pull request gets no key to the paid art, which the
+job's summary. A fork's pull request gets no key to the paid sounds, which the
 game requires (PIX-558): its jobs stop at the fetch.
 
 A flow is the same run every time (PIX-276). `flows.sh` steps Godot
@@ -316,10 +313,7 @@ seconds as a headless run, so each windowed report must show what its flow
 expects too, the motion flow's steps back among them: that is the motion
 flow `check.sh quick` calls for, run on every pull request. The pictures are
 the run's artifacts, and a comment on the pull request links them (the two
-sheets open in the browser). Since PIX-558 they show the paid art, as the
-game and the README's pictures do: the packs' files themselves are never an
-artifact of these jobs (the web build's, which holds them, is the godot
-job's, as before).
+sheets open in the browser).
 
 The motion check walks the hero's first three quarters of a second at the
 run's pace (`--fps 144`: two or three frames between the physics ticks,
@@ -496,7 +490,8 @@ fr.po, and no msgstr has a plain or no-break space where U+202F belongs.
 
 - `scenes/main.tscn` — entry scene; all other nodes are built in code
 - `assets/fonts/` — Alegreya (OFL, cut for the screen by `tools/type_cut.py`) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
-- `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
+- `assets/puny/` — the overworld's corner tiles, from Shade's [Puny World](https://merchant-shade.itch.io/16x16-puny-world), CC0 (`LICENSE.txt`). `scripts/puny_terrain.gd` lays them over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
+- `assets/ui/icons/` — every thing small (16 px) and large (28 px), every skill and every small mark, drawn by `tools/hand/icons.py`; `assets/world/spells.png` the fights' effects, by `tools/hand/spells.py`
 - `assets/ui/opening/` — the opening's paintings and the strip of paper under them, drawn by `tools/opening/`; `opening.json` says how each lies and plays
 - `assets/map/ink.png` — the map screen's stamps (mountains, trees, landmarks, marks), drawn by `tools/map_ink.py`
 - `assets/ui/book/` — the courier's book, the hero's pages: the open book, each class's tree, the climb, the medallions and marks, drawn by `tools/book_art.py`; `book.json` says where each lies. The bestiary's layers (`codex/`, `codex.json`) are `tools/codex_art.py`'s, the big beasts (`beasts/`) `tools/beasts/draw.py`'s

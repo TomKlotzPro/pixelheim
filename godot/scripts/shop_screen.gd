@@ -271,7 +271,7 @@ func refresh() -> void:
 	var looks: Array[Dictionary] = []
 	for name in tabs:
 		var look := counters[name].look()
-		looks.append({"word": Text.t(name), "kind": look[0], "count": -1, "icon": art("shared/satchel") if look[1] == "" else icon_of(look[1])})
+		looks.append({"word": Text.t(name), "kind": look[0], "count": -1, "icon": art("shared/satchel") if look[1] == "" else ItemIcons.texture(look[1])})
 	show_tabs(looks)
 	_head()
 	var on := sheet("gold")
@@ -400,7 +400,7 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	if one.has("lot"):
 		row.add_child(stamp("shop/junk", m["icon"][0], m["icon"][1]))
 	else:
-		var picture := icon_of(one["icon"])
+		var picture := ItemIcons.texture(one["icon"])
 		row.add_child(icon(picture if able else SkillsScreen.pencilled(picture, "far"), m["icon"][0], m["icon"][1]))
 	var notes: PackedStringArray = []
 	for note: String in [one.get("tag", ""), one.get("note", "")]:
@@ -433,7 +433,7 @@ func _card(row: Dictionary) -> Dictionary:
 	var item := Catalog.item(item_id)
 	var piece := _open_tab().piece_of(row)
 	var out := {
-		"name": row["label"], "icon": art("shop/junk") if row.has("lot") else icon_of(item_id), "kind": item.get("category", "misc"),
+		"name": row["label"], "icon": art("shop/junk") if row.has("lot") else ItemIcons.large(item_id), "kind": item.get("category", "misc"),
 		"rarity": String(piece.get("rarity", "common")), "enabled": row["enabled"], "verb": row["verb"],
 	}
 	if row.has("cost"):
@@ -501,7 +501,7 @@ func _act() -> void:
 	if rows.is_empty():
 		return
 	var gold := GameState.pack.gold
-	var picture := icon_of(String(rows[selected].get("icon", "")))
+	var picture := ItemIcons.texture(String(rows[selected].get("icon", "")))
 	var buying := tabs[tab] == "Buy"
 	var good := shelves.place_of(selected % int(marks["shelves"]["goods"]) if buying else 0) - Vector2(24, 16)
 	var list: Dictionary = marks["list"]

@@ -8,24 +8,24 @@ const DialogueBoxScript := preload("res://scripts/dialogue_box.gd")
 
 func test_everyone_who_talks_resolves_to_a_look() -> void:
 	for person: Dictionary in Npcs.people():
-		assert_true(PunyArt.drawn(person["sprite"]), "%s's %s would fall back to a farmer" % [person["id"], person["sprite"]])
-		var frames := PunyArt.frames(PunyArt.villager(person["sprite"]))
+		assert_true(Figures.drawn(person["sprite"]), "%s's %s would fall back to a farmer" % [person["id"], person["sprite"]])
+		var frames := Figures.frames(Figures.villager(person["sprite"]))
 		assert_true(frames.get_frame_texture("idle_down", 0).get_image().get_used_rect().has_area(), "%s is drawn" % person["id"])
 
 
 func test_no_two_people_who_meet_look_alike() -> void:
 	var seen := {}
 	for person: Dictionary in Npcs.people():
-		var art := PunyArt.villager(person["sprite"])
+		var art := Figures.villager(person["sprite"])
 		for map_id: String in person["maps"]:
-			var key := "%s|%s@%s" % [map_id, PunyArt.look_of(art), art.get("scale", 1.0)]
+			var key := "%s|%s@%s" % [map_id, Figures.look_of(art), art.get("scale", 1.0)]
 			assert_false(seen.has(key), "%s and %s look alike on %s" % [person["id"], seen.get(key, ""), map_id])
 			seen[key] = person["id"]
 
 
 func test_everyone_who_talks_stands_at_1x() -> void:
 	for person: Dictionary in Npcs.people():
-		var art := PunyArt.villager(person["sprite"])
+		var art := Figures.villager(person["sprite"])
 		if FigureArt.ours(art):
 			assert_eq(float(art.get("scale", 1.0)), 1.0, "%s on the world's grid" % person["id"])
 
@@ -33,22 +33,22 @@ func test_everyone_who_talks_stands_at_1x() -> void:
 ## Pip and Nell: a head shorter than anyone grown, their feet where
 ## everyone's stand.
 func test_the_children_are_child_sized() -> void:
-	var grown := _drawn(PunyArt.villager("sela"))
+	var grown := _drawn(Figures.villager("sela"))
 	for sprite: String in ["child", "child_alt"]:
-		var drawn := _drawn(PunyArt.villager(sprite))
+		var drawn := _drawn(Figures.villager(sprite))
 		assert_lt(drawn.size.y, grown.size.y, "%s a few rows shorter" % sprite)
 		assert_eq(drawn.end.y, grown.end.y, "%s stands where a grown-up does" % sprite)
 
 
 func _drawn(art: Dictionary) -> Rect2i:
-	return PunyArt.frames(art).get_frame_texture("idle_down", 0).get_image().get_used_rect()
+	return Figures.frames(art).get_frame_texture("idle_down", 0).get_image().get_used_rect()
 
 
 func test_a_dye_recolours_only_its_tones() -> void:
 	var image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
 	image.set_pixel(10, 4, Color("808080"))
 	image.set_pixel(10, 14, Color("e1c48b"))
-	var out := PunyArt.dyed(image, 32, PunyArt.swap_of(["555555", "808080", "aaaaaa"], Color("9fb8d4")))
+	var out := Figures.dyed(image, 32, Figures.swap_of(["555555", "808080", "aaaaaa"], Color("9fb8d4")))
 	assert_ne(out.get_pixel(10, 4), Color("808080"), "the coat dyed")
 	assert_eq(out.get_pixel(10, 14), Color("e1c48b"), "the rest as drawn")
 	assert_eq(out.get_pixel(0, 0).a, 0.0, "clear stays clear")
@@ -56,8 +56,8 @@ func test_a_dye_recolours_only_its_tones() -> void:
 
 func test_the_portrait_holds_the_face() -> void:
 	for person: Dictionary in Npcs.people():
-		var art := PunyArt.villager(person["sprite"])
-		var frames := PunyArt.frames(art)
+		var art := Figures.villager(person["sprite"])
+		var frames := Figures.frames(art)
 		var bust: Rect2 = DialogueBoxScript.bust(art)
 		if String(art["sheet"]).begins_with("beasts/"):
 			# The dog and cat whole, as before: Ink.head is a pet's ears.

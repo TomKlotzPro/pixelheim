@@ -89,11 +89,11 @@ static func _add_piece(view: MapView, piece: Dictionary) -> void:
 		"villager":
 			# One of the old guard, standing his post, facing down the road, in
 			# front of the fence he keeps.
-			var worn := PunyArt.villager(art)
+			var worn := Figures.villager(art)
 			var guard := AnimatedSprite2D.new()
-			guard.sprite_frames = PunyArt.frames(worn)
-			guard.play(PunyArt.pick(guard.sprite_frames, "idle", "left"))
-			guard.position = Vector2(0, -TILE / 2.0 + PunyArt.lift(worn))
+			guard.sprite_frames = Figures.frames(worn)
+			guard.play(Figures.pick(guard.sprite_frames, "idle", "left"))
+			guard.position = Vector2(0, -TILE / 2.0 + Figures.lift(worn))
 			root.add_child(EnemyDrawing.ground_shadow(guard, 1.0, guard.position.y))
 			root.add_child(guard)
 		"glint":

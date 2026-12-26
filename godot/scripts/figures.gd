@@ -1,0 +1,253 @@
+class_name Figures
+## areas: combat town title
+## Which sheet of our own hand draws whom (assets/world/, FigureArt), and what
+## the game asks of a figure whoever it is: its frames, its walk, where its
+## feet stand. Everyone is drawn at 1x on the 16px grid.
+
+const DIRS := ["down", "right", "up", "left"]
+## How each role strikes with no weapon in hand: blades swing, casters cast,
+## rangers draw.
+const ROLE_ATTACKS := {
+	"warrior": "sword", "paladin": "sword", "rogue": "sword", "cleric": "staff",
+	"mage": "staff", "necromancer": "staff", "ranger": "bow",
+}
+## The attack a worn weapon swings (PIX-172), by its catalog sprite: blades,
+## daggers and heads swing (a throw draws no weapon, so a dagger
+## slashes), bows draw, staves and wands cast. Bare hands keep the role's own.
+const WEAPON_ATTACKS := {
+	"sword": "sword", "axe": "sword", "hammer": "sword", "dagger": "sword",
+	"bow": "bow", "staff": "staff", "wand": "staff",
+}
+## A head is measured on the figure's top rows, whatever it holds out at its
+## side (Ink).
+const HEAD_ROWS := 7
+## Everyone who talks has a sheet of their own by our hand, by their sprite id
+## (assets/world/folk/); the two who aren't people are the farmyard's.
+const PETS := {
+	"cat": {"sheet": "beasts/cat", "family": "ours"},
+	"dog": {"sheet": "beasts/dog", "family": "ours"},
+}
+## Who stands in for a sprite nobody drew.
+const ANYONE := "wat"
+
+
+## The bestiary by monster id, drawn by our own hand (FigureArt): one sheet a
+## kind, at the world's 1x. A named one has a sheet of its own (`fighter`),
+## and there is one dragon.
+const MONSTERS := {
+	"slime": {"sheet": "beasts/slime", "family": "ours"},
+	"wolf": {"sheet": "beasts/wolf", "family": "ours"},
+	"frost_wolf": {"sheet": "beasts/frost_wolf", "family": "ours"},
+	"crab": {"sheet": "beasts/crab", "family": "ours"},
+	"ghost": {"sheet": "beasts/ghost", "family": "ours"},
+	"shade": {"sheet": "beasts/shade", "family": "ours"},
+	"mimic": {"sheet": "beasts/mimic", "family": "ours"},
+	"king_slime": {"sheet": "beasts/king_slime", "family": "ours"},
+	"golem": {"sheet": "great/golem", "family": "ours"},
+	"yeti": {"sheet": "great/yeti", "family": "ours"},
+	"frost_mammoth": {"sheet": "great/frost_mammoth", "family": "ours"},
+	"wendigo": {"sheet": "great/wendigo", "family": "ours"},
+	"wyvern": {"sheet": "great/wyvern", "family": "ours"},
+	"frost_drake": {"sheet": "great/frost_drake", "family": "ours"},
+	"dragon": {"sheet": "bosses/fafnyr", "family": "ours"},
+	"goblin": {"sheet": "foes/goblin", "family": "ours"},
+	"skeleton": {"sheet": "foes/skeleton", "family": "ours"},
+	"orc": {"sheet": "foes/orc", "family": "ours"},
+	"goblin_digger": {"sheet": "foes/goblin_digger", "family": "ours"},
+	"goblin_spear": {"sheet": "foes/goblin_spear", "family": "ours"},
+	"pirate": {"sheet": "foes/pirate", "family": "ours"},
+	"pirate_gunner": {"sheet": "foes/pirate_gunner", "family": "ours"},
+	"pirate_captain": {"sheet": "foes/pirate_captain", "family": "ours"},
+	"boneknight": {"sheet": "foes/boneknight", "family": "ours"},
+	"turncoat": {"sheet": "foes/turncoat", "family": "ours"},
+	"turncoat_bowman": {"sheet": "foes/turncoat_bowman", "family": "ours"},
+	"cutthroat": {"sheet": "foes/cutthroat", "family": "ours"},
+	"hollow_guard": {"sheet": "foes/hollow_guard", "family": "ours"},
+	"imp": {"sheet": "foes/imp", "family": "ours"},
+	"iron_demon": {"sheet": "foes/iron_demon", "family": "ours"},
+	"troll": {"sheet": "foes/troll", "family": "ours"},
+}
+
+static var _frames_cache := {}
+
+
+## The hero as dressed: plain clothes under whatever is worn (`worn`: slot ->
+## item id, HeroArt), and the blow of the weapon in hand (PIX-172), else their
+## role's own.
+static func dressed(role_id: String, worn: Dictionary) -> Dictionary:
+	var weapon := Catalog.item(worn.get("weapon", ""))
+	return {
+		"sheet": "hero/" + HeroArt.key(worn), "family": FigureArt.FAMILY, "worn": worn,
+		"attack": WEAPON_ATTACKS.get(weapon.get("sprite", ""), ROLE_ATTACKS.get(role_id, "sword")),
+	}
+
+
+## The hero in plain clothes (PIX-242): everyone starts a courier, whatever
+## their role.
+static func plain(role_id: String) -> Dictionary:
+	return dressed(role_id, {})
+
+
+## An item's colour from the catalogue ("tint"), or `fallback` without one.
+static func tint_of(item: Dictionary, fallback: Color) -> Color:
+	if not item.has("tint"):
+		return fallback
+	var shade: Array = item["tint"]
+	return Color(float(shade[0]), float(shade[1]), float(shade[2]))
+
+
+## A colour's ramp, light to dark.
+static func _ramp(tint: Color, steps: int) -> Array[Color]:
+	var out: Array[Color] = []
+	for i in steps:
+		var amount := 0.22 - 0.5 * float(i) / maxf(1.0, steps - 1)
+		out.append(tint.lightened(amount) if amount > 0.0 else tint.darkened(-amount))
+	return out
+
+
+static func villager(sprite: String) -> Dictionary:
+	if PETS.has(sprite):
+		return PETS[sprite]
+	return {"sheet": "folk/" + (sprite if drawn(sprite) else ANYONE), "family": FigureArt.FAMILY}
+
+
+## Whether `sprite` is a look of its own.
+static func drawn(sprite: String) -> bool:
+	return PETS.has(sprite) or FigureArt.table("folk/folk.json").has(sprite)
+
+
+## What a spec looks like, as one string: two looks are the same only where
+## they draw the same.
+static func look_of(spec: Dictionary) -> String:
+	return spec["sheet"]
+
+
+## `tones` (hex, light to dark) and the ramp of `tint` drawn in their place,
+## as 0xRRGGBB, for `dyed`.
+static func swap_of(tones: Array, tint: Color) -> Dictionary:
+	var out := {}
+	var ramp := _ramp(tint, tones.size())
+	for i in tones.size():
+		out[Color(tones[i]).to_rgba32() >> 8] = ramp[i].to_rgba32() >> 8
+	return out
+
+
+## `image`, a sheet of `size` px frames, with the tones of `swap` for others.
+## Only each figure's bytes are looked at: once a session, 3-10 ms a sheet.
+static func dyed(image: Image, size: int, swap: Dictionary) -> Image:
+	var out := image.duplicate() as Image
+	out.convert(Image.FORMAT_RGBA8)
+	var width := out.get_width()
+	var data := out.get_data()
+	for top in range(0, out.get_height(), size):
+		for left in range(0, width, size):
+			var used := out.get_region(Rect2i(left, top, size, size)).get_used_rect()
+			for y in range(top + used.position.y, top + used.end.y):
+				for at in range((y * width + left + used.position.x) * 4, (y * width + left + used.end.x) * 4, 4):
+					if data[at + 3] == 0:
+						continue
+					var into: int = swap.get((data[at] << 16) | (data[at + 1] << 8) | data[at + 2], -1)
+					if into >= 0:
+						data[at] = into >> 16
+						data[at + 1] = (into >> 8) & 0xff
+						data[at + 2] = into & 0xff
+	return Image.create_from_data(width, out.get_height(), false, Image.FORMAT_RGBA8, data)
+
+
+static func monster(id: String) -> Dictionary:
+	return MONSTERS.get(id, MONSTERS["slime"])
+
+
+## A fighter as drawn: a named one as itself (assets/world/bosses/), once
+## somebody has drawn it, anyone else as its kind.
+static func fighter(who: Dictionary) -> Dictionary:
+	var named := String(who.get("named", ""))
+	return {"sheet": "bosses/" + named, "family": FigureArt.FAMILY} if FigureArt.table("bosses/bosses.json").has(named) else monster(who["id"])
+
+
+## `spec` half its size (PIX-489: the two a slain slime bursts into): a sheet
+## of its own, drawn small.
+static func small(spec: Dictionary) -> Dictionary:
+	return spec.merged({"sheet": String(spec["sheet"]) + "_small"}, true)
+
+
+static func frame_size(spec: Dictionary) -> int:
+	return FigureArt.cell(spec).x
+
+
+## A spec's "<anim>_<dir>" animations, cut once a sheet: a pack of twelve
+## shares one set of frames.
+static func frames(spec: Dictionary) -> SpriteFrames:
+	var key := look_of(spec)
+	if not _frames_cache.has(key):
+		var sheet := FigureArt.texture(spec)
+		_frames_cache[key] = FigureArt.cut(sheet, mirrored(sheet), FigureArt.about(spec["sheet"]))
+	return _frames_cache[key]
+
+
+## How `spec` walks: its cycle, fps, stride (the ground a frame carries it,
+## in the sheet's pixels) and level.
+static func walk_of(spec: Dictionary) -> Dictionary:
+	return FigureArt.walk_of(spec)
+
+
+static var _flipped := {}
+
+
+## A sheet mirrored left to right: everyone is drawn going right.
+static func mirrored(texture: Texture2D) -> Texture2D:
+	if not _flipped.has(texture):
+		# A copy: headless, get_image hands back the texture's own image,
+		# and flipping that would turn the sheet itself round.
+		var image := texture.get_image().duplicate() as Image
+		image.flip_x()
+		_flipped[texture] = ImageTexture.create_from_image(image)
+	return _flipped[texture]
+
+
+## How far above the walk's lowest frame each frame of `anim` stands (its
+## feet's last row, from the art): the cycle's rise, its bob. Read once per
+## animation and kept on the frames.
+static func rises(sheet: SpriteFrames, anim: String) -> PackedInt32Array:
+	var meta := StringName("rise_" + anim)
+	if sheet.has_meta(meta):
+		return sheet.get_meta(meta)
+	var images := {}
+	var feet := PackedInt32Array()
+	for i in sheet.get_frame_count(anim):
+		var frame := sheet.get_frame_texture(anim, i) as AtlasTexture
+		if frame == null:
+			feet.append(0)
+			continue
+		if not images.has(frame.atlas):
+			images[frame.atlas] = frame.atlas.get_image()
+		var used := (images[frame.atlas] as Image).get_region(Rect2i(frame.region)).get_used_rect()
+		feet.append(used.end.y)
+	var lowest := 0
+	for bottom in feet:
+		lowest = maxi(lowest, bottom)
+	var out := PackedInt32Array()
+	for bottom in feet:
+		out.append(lowest - bottom)
+	sheet.set_meta(meta, out)
+	return out
+
+
+## The animation to play for `anim` facing `dir`, falling back to walking and
+## idling when a sheet doesn't draw that action.
+static func pick(sheet: SpriteFrames, anim: String, dir: String) -> String:
+	for candidate: String in ["%s_%s" % [anim, dir], anim, "walk_%s" % dir, "idle_%s" % dir, "walk", "idle"]:
+		if sheet.has_animation(candidate):
+			return candidate
+	return sheet.get_animation_names()[0]
+
+
+## How far to lift a sprite so its feet stand on the node.
+static func lift(spec: Dictionary) -> float:
+	return FigureArt.lift(spec)
+
+
+## From a sprite's middle down to its feet, which a squash keeps where they
+## stand.
+static func feet(spec: Dictionary) -> float:
+	return FigureArt.feet(spec)

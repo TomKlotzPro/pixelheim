@@ -12,8 +12,8 @@ extends Control
 ## third of a second at the gate and over half a second on Begin), so
 ## something has to say the game does too. By a door nothing shows for a wait
 ## shorter than `AFTER_S`: its own fade covers it. The Tin Lantern is the
-## pack's icon (LampArt.icon, drawn in code), its glow the lamps'. Both run on
-## while the tree is paused, and hold still with Reduce motion.
+## pack's (ItemIcons.large), its glow the lamps'. Both run on while the tree
+## is paused, and hold still with Reduce motion.
 
 ## How long a wait goes unmarked, and how long the lantern takes to show.
 const AFTER_S := 0.3
@@ -107,7 +107,7 @@ func _ready() -> void:
 	_hanging.position = size - INSET
 	_hanging.modulate.a = 0.0
 	add_child(_hanging)
-	_hang(LampArt.icon(), Lights.glow_texture(40, Lights.LAMP, 0.4, 5), Vector2(0, 10) * SCALE)
+	_hang(ItemIcons.large(Lights.HAND_LANTERN), Lights.glow_texture(40, Lights.LAMP, 0.4, 5), Vector2(0, 10) * SCALE)
 
 
 ## `lantern` hung by its ring from `_hanging`, its glow about `flame`.

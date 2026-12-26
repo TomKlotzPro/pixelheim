@@ -6,7 +6,7 @@ extends MapLayer
 ## from the road to the ridge, most of any screen empty. Now a great oak
 ## stands over its lupins, birches lean together, a croft's walls moulder
 ## round the tree that took it, a pond lies in its reeds, stones ring a
-## bed of flowers: each a small picture (SETS) drawn in Shade's own trees,
+## bed of flowers: each a small picture (SETS) drawn in the land's own trees,
 ## bushes, flowers, logs and stones, set down by hand (PLACES) where the
 ## land lay bare, on the trails that lead from one to the next
 ## (Meadow.TRAILS), with open ground left between to fight on. What stands

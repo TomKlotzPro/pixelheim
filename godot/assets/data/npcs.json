@@ -320,6 +320,8 @@
       ],
       "deedLines": {
         "hunt": "So {beast} is no more. You didn't save me a little in a jar, did you? No. Nobody ever thinks of me.",
+        "hunt:hollow_captain": "The captain lay down and turned to dust, they say. You didn't think to sweep any up, did you? No. Nobody ever thinks of me.",
+        "hunt:rimefang": "You had a dragon asleep at your feet, child, and you came home without a scale. Not one. Nobody ever thinks of me.",
         "project:vexs_brewery": "My brewery's standing again! Nothing has exploded yet. I'm giving it until supper.",
         "project": "I've seen {project}. Very solid. I'd have put in more windows. In my trade you always want more windows.",
         "fall": "You fell, child? Put your tongue out. ...Alive. Next time drink the red one, and sooner.",
@@ -1302,6 +1304,7 @@
       ],
       "knows": {"resignation_mail": "Corporal Wick's mail. Fifty years I've had him down as late for watch. ...Resigned, then. I'll fix the book."},
       "deedLines": {
+        "hunt:hollow_captain": "You gave him the order. Thirty years I've known there was one to give. ...I never had the rank.",
         "outfit:warden": "The whole Greyhold Warden kit. Stand up straight in it. ...You'll do. The old guard would open the gate.",
         "rank": "{title}. Good. A rank means somebody's counting on you. Don't salute. You'd do it wrong.",
         "choice:fenwick_locket:turn_in": "Five red cloaks in my cells, thanks to you. They complain about the soup. Everyone complains about the soup.",
@@ -1342,6 +1345,7 @@
         "Greyhold's bell hangs in your hall now. The mayor jumps every time I ring it. That's half the fun.",
         "When the bell rings, everyone comes. That's what a bell is for. Remember that, if the mountain ever wakes."
       ],
+      "deedLines": {"hunt:hollow_captain": "A few plain words, and he lay down like a good lad. Fifty years. And I'd been reading him whole chapters."},
       "perk": "Greyhold's mended bell in the town hall: Pixelheim has a bell to ring again",
       "homecoming": {
         "x": 40,
@@ -1403,6 +1407,12 @@
     "hunt": [
       "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head.",
       "So {beast} is gone! My mother won't believe it. I barely believe it."
+    ],
+    "hunt:hollow_captain": [
+      "They say old Captain Hale only wanted telling. Fifty years, and nobody thought to go down and tell him.",
+      "So {beast} has gone off watch at last. My mother cried. She doesn't even like soldiers.",
+      "Fifty years on one watch! My dad stood one for a night once, and he talks of nothing else.",
+      "You got a dead man to lie down and rest. Could you have a word with my goat?"
     ],
     "hunt:rimefang": [
       "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven.",

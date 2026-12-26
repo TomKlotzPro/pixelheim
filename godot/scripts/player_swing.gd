@@ -113,7 +113,7 @@ func _hold_draw() -> void:
 	if hero.facing != was:
 		hero.gait.face(hero.dir_name())
 		var at := sprite.frame
-		sprite.animation = PunyArt.pick(sprite.sprite_frames, hero.art["attack"], hero.dir_name())
+		sprite.animation = Figures.pick(sprite.sprite_frames, hero.art["attack"], hero.dir_name())
 		sprite.frame = at
 
 
@@ -178,7 +178,7 @@ func cut_swing() -> void:
 func _loose() -> void:
 	var weapon: String = hero.art["attack"]
 	# A blade looses nothing.
-	if not ItemIcons.skill_fx().get("swings", {}).has(weapon):
+	if ItemIcons.shot(weapon) == "":
 		return
 	var sprite := hero.sprite
 	var at := hero.global_position
@@ -187,12 +187,11 @@ func _loose() -> void:
 	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
 	var miss := at + hero.facing * Reach.px(Reach.swing(weapon))
 	var own := String(blow.get("fly", ""))
-	var tint := Juice.ARCANE if weapon == "staff" and own == "" else Color.WHITE
 	# A piercing bolt flies on through its foe as far as it reaches.
 	if (blow.get("spread", {}) as Dictionary).get("kind", "") == "pierce":
 		miss = at + (hero.facing if foe == null else at.direction_to(foe.global_position)) * Reach.px(blow["spread"])
 		foe = null
-	_loosed = hero.world.fx.skills.swing(weapon, at, foe, miss if foe == null else foe.global_position, frame_seconds, tint, own)
+	_loosed = hero.world.fx.skills.swing(weapon, at, foe, miss if foe == null else foe.global_position, frame_seconds, own)
 
 
 ## The swing's arc, a breath long, in the weapon's colour.
@@ -234,9 +233,9 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 	var opened := struck_by.has("opening") and body.wounds.open_from(hero.global_position)
 	if opened:
 		weight *= float(struck_by["opening"])
-		world.fx.skills.play("backstab", body)
+		world.fx.skills.play("backstab", body, Vector2.ZERO, 1.0, body.global_position - hero.global_position)
 	if struck_by.has("lands"):
-		world.fx.skills.play(String(struck_by["lands"]), body)
+		world.fx.skills.play(String(struck_by["lands"]), body, Vector2.ZERO, 1.0, body.global_position - hero.global_position)
 	# Once a swing, however many it lands on.
 	if first:
 		GameState.upkeep.gain_energy(craft.earned(struck_by))
@@ -277,7 +276,7 @@ func _spread(body: Enemy, spread: Dictionary) -> Array:
 ## them.
 func _leap(from: Enemy, to: Enemy, struck_by: Dictionary) -> void:
 	var start := from.global_position + (Vector2(0, -Reach.TILE) if from == to else Vector2.ZERO)
-	hero.world.fx.skills.swing(hero.art["attack"], start, to, to.global_position, LEAP_SECONDS, Color.WHITE, String(struck_by["fly"]))
+	hero.world.fx.skills.swing(hero.art["attack"], start, to, to.global_position, LEAP_SECONDS, String(struck_by["fly"]))
 	var aimed := to.get_instance_id()
 	hero.after(LEAP_SECONDS, func() -> void:
 		var there := instance_from_id(aimed) as Enemy

@@ -36,7 +36,7 @@ Each kept finding becomes one issue in the Pixelheim team, project **Pixelheim: 
   - what should happen;
   - how to see it: the start options and the keys;
   - which player found it, the model, and confirmed, flaky or judged.
-- **The screenshots**, uploaded to the issue. They show paid art, so they go only to Linear: never into the repo.
+- **The screenshots**, uploaded to the issue. They go only to Linear: never into the repo.
 - **Agent notes** in a collapsed section: the state JSON, and the code area if you found it.
 - **Priority** by severity: S1 High, S2 Medium, S3 Low. **S4 nits** are not filed one by one: put them all in one issue for the run, "Playtest nits, <date>", as a checklist.
 

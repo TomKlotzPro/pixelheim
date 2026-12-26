@@ -12,8 +12,8 @@ const Hamlets := preload("res://test/unit/test_hamlet.gd")
 ## ages standing (PIX-642): {map, kept, grown, planned}.
 static func _town(age: int) -> Dictionary:
 	var map := MapData.load_tiered("town", Town.projects_through(age), 1)
-	HouseArt.block(map.grid, PunyTown.houses(map.grid))
-	for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
+	HouseArt.block(map.grid, MapHouses.houses(map.grid))
+	for prop: Dictionary in MapProps.plan(map.grid)["props"]:
 		if (prop["foot"] as Rect2).has_area():
 			for cell: Vector2i in prop["covers"]:
 				map.covered[cell] = true
@@ -86,7 +86,7 @@ func test_a_piece_by_a_house_waits_for_the_house() -> void:
 
 
 ## The market by the age (PIX-382 step 4): one bare stall in the Hamlet,
-## then the map's own two counters and ours beside them (PunyProps' stalls),
+## then the map's own two counters and ours beside them (MapProps' stalls),
 ## fuller each age and no two selling alike, and by the City four stalls with
 ## a cart parked by them (the review found it south of the square, out of
 ## their sight).
@@ -97,7 +97,7 @@ func test_the_market_fills_with_each_age() -> void:
 		var town := _town(age)
 		var laid: Array = town["planned"]["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("set", "") == "market")
 		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
-		var on_map: Array = PunyProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "stall")
+		var on_map: Array = MapProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "stall")
 		stalls = (laid + on_map).map(func(piece: Dictionary) -> String: return piece["art"]).filter(func(art: String) -> bool: return art.begins_with("stall_"))
 		var sold := {}
 		for art: String in stalls:
@@ -128,7 +128,7 @@ func test_the_market_fills_with_each_age() -> void:
 func test_no_stall_stands_over_another() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
 		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
-		var stalls: Array = (PunyProps.plan(map.grid)["props"] + Yards.plan(map, age, true)).filter(func(piece: Dictionary) -> bool: return String(piece.get("art", "")).begins_with("stall_"))
+		var stalls: Array = (MapProps.plan(map.grid)["props"] + Yards.plan(map, age, true)).filter(func(piece: Dictionary) -> bool: return String(piece.get("art", "")).begins_with("stall_"))
 		for stall: Dictionary in stalls:
 			# But for the tip of an awning.
 			var drawn := Rect2(HamletArt.corner(stall["art"]) + Vector2(stall["cell"] * MapView.TILE), HamletArt.size(stall["art"])).grow(-4.0)
@@ -189,7 +189,7 @@ func test_every_piece_is_drawn() -> void:
 		if piece.has("grows"):
 			assert_true(WorldArt.has(Woods.FAMILY, piece["grows"]), "%s is drawn" % piece["grows"])
 		elif piece.has("art"):
-			assert_true(HamletArt.ours(piece["art"]) or not HamletArt.rows_of(piece["art"]).is_empty(), "%s is drawn" % piece["art"])
+			assert_true(HamletArt.ours(piece["art"]), "%s is drawn" % piece["art"])
 
 
 ## PIX-524: no door keeps the same crate, the wood is split two ways, and the
@@ -218,11 +218,11 @@ func test_every_garland_is_tied_at_both_ends() -> void:
 	while map.tile_at(hall.position + Vector2i.UP).begins_with("roof"):
 		hall = hall.grow_side(SIDE_TOP, 1)
 	holds.append(Rect2(hall.position * MapView.TILE, hall.size * MapView.TILE))
-	for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
+	for prop: Dictionary in MapProps.plan(map.grid)["props"]:
 		if prop["kind"] == "lamp":
 			var art := "lamp_double" if prop["cell"] in Yards.SQUARE_LAMPS else "lamp_post"
 			holds.append(Rect2(Vector2(prop["cell"] * MapView.TILE) + Vector2(8, 16) - WorldArt.foot("things", art), WorldArt.size("things", art)))
-	for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
+	for prop: Dictionary in MapProps.plan(map.grid)["props"]:
 		if prop["kind"] == "fountain":
 			holds.append(Rect2(prop["covers"][0] * MapView.TILE - Vector2i(0, 4 * MapView.TILE), Vector2i(3, 7) * MapView.TILE).grow(6))
 	var oak: Dictionary = Yards.PIECES.filter(func(entry: Dictionary) -> bool: return entry.get("grows", "") == "oak_old")[0]

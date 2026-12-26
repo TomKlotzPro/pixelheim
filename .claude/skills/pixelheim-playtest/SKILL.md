@@ -21,7 +21,7 @@ All five players run on Fable: fighter, french and menus since 2026-11-13, the n
 
 - **Play only through `play.py`.** Never run godot with a window, `godot/tools/shot.sh`, `flows.sh` without `--quiet`, `lookbook.sh`, or any harness `--slot` (it writes Tom's real saves).
 - **Stop your session when you are done, even when something failed** (`play.py stop`), so no Chrome or server is left behind.
-- **Screenshots show paid art.** They stay in your run folder and go to Linear only. Never `git add` them, never commit anything, never edit a file in the repo.
+- **Screenshots stay in your run folder** and go to Linear only. Never `git add` them, never commit anything, never edit a file in the repo.
 - **Never `open` a file on Tom's screen.** Name the absolute path in your report instead.
 - **Don't read the game's code while you play.** Judge what you see, as a player would. Triage may read code to point a ticket at the right place.
 

@@ -37,11 +37,10 @@ func test_every_tree_runs_six_tiers_deep() -> void:
 
 
 func test_every_skill_has_its_icon() -> void:
-	var icons: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/puny/icons.json"))["skills"]
 	for role: String in Bestiary._data()["skillTrees"]:
 		for entry: Dictionary in Skills.tree(role):
 			if entry["kind"] == "active":
-				assert_true(icons.has(entry["skill"]["name"]), entry["skill"]["name"])
+				assert_not_null(ItemIcons.skill(entry["skill"]["name"]), entry["skill"]["name"])
 
 
 func test_no_passive_does_nothing() -> void:

@@ -113,7 +113,7 @@ func test_each_age_stands_more_houses_and_keeps_the_last() -> void:
 	var before: Array = []
 	for tier: int in AGES:
 		var map := MapData.load_tiered("town", Town.projects_through(tier), 1)
-		var rects := PunyTown.houses(map.grid).map(func(house: Dictionary) -> Rect2i: return house["rect"])
+		var rects := MapHouses.houses(map.grid).map(func(house: Dictionary) -> Rect2i: return house["rect"])
 		assert_gt(rects.size(), before.size(), "age %d stands more houses than the one before" % tier)
 		for rect: Rect2i in before:
 			assert_has(rects, rect, "age %d keeps the house at %s" % [tier, rect])
@@ -127,7 +127,7 @@ func test_the_new_houses_wear_the_new_roof_colours() -> void:
 	var worn: Array = []
 	for tier: int in AGES:
 		var map := MapData.load_tiered("town", Town.projects_through(tier), 1)
-		for house: Dictionary in PunyTown.houses(map.grid):
+		for house: Dictionary in MapHouses.houses(map.grid):
 			if house["kind"] in fresh and house["kind"] not in worn:
 				assert_gte(tier, 3, "%s waits for the Town" % house["kind"])
 				worn.append(house["kind"])

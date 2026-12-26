@@ -203,10 +203,10 @@ func still_for() -> float:
 func _ready() -> void:
 	var data := Npcs.by_id(String(Company.data()["npc"]), [])
 	called = String(data["name"])
-	var art := PunyArt.villager(String(data["sprite"]))
+	var art := Figures.villager(String(data["sprite"]))
 	sprite = AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(art)
-	sprite.position = Vector2(0, PunyArt.lift(art))
+	sprite.sprite_frames = Figures.frames(art)
+	sprite.position = Vector2(0, Figures.lift(art))
 	# Lit as the fighters are, and his own: he flashes when struck.
 	sprite.material = Juice.fighter_material()
 	add_child(EnemyDrawing.ground_shadow(sprite, 1.0, sprite.position.y))
@@ -555,7 +555,7 @@ func _raise(foe: Enemy, heavy: bool) -> void:
 	facing = Gait.dir_of(foe.global_position - global_position)
 	gait.halt()
 	sprite.skew = 0.0
-	sprite.animation = PunyArt.pick(sprite.sprite_frames, "attack", facing)
+	sprite.animation = Figures.pick(sprite.sprite_frames, "attack", facing)
 	sprite.pause()
 	sprite.frame = 0
 	_wheel.visible = true
@@ -623,7 +623,7 @@ func take_hit(damage: int) -> int:
 	return took
 
 
-## Down on the ground, the wheel beside him: Shade draws the villagers only
+## Down on the ground, the wheel beside him: the villagers are drawn only
 ## standing, so he is his own figure with its legs folded away, as a wader's
 ## are under the water (fighter.gdshader's `wade`).
 func _sit_down() -> void:
@@ -679,6 +679,6 @@ func figure() -> Rect2:
 
 func _play(anim: String) -> void:
 	gait.halt()
-	var wanted := PunyArt.pick(sprite.sprite_frames, anim, facing)
+	var wanted := Figures.pick(sprite.sprite_frames, anim, facing)
 	if sprite.animation != wanted or not sprite.is_playing():
 		sprite.play(wanted)

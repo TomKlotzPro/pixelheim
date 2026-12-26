@@ -144,7 +144,7 @@ func step_wait() -> void:
 	await h.get_tree().create_timer(float(flags.value("--wait"))).timeout
 
 
-## Harness `lineup`: the cast PunyArt assigns, side by side with names:
+## Harness `lineup`: the cast Figures assigns, side by side with names:
 ## the heroes, everyone who talks (PIX-405: by name, each their own look)
 ## and the monsters, 20 a line, the HUD put away.
 func _lineup() -> void:
@@ -153,9 +153,9 @@ func _lineup() -> void:
 	(world.hud.dock.get_parent() as CanvasLayer).hide()
 	world.camera_rig.camera.zoom = Vector2(2, 2)
 	var rows := [
-		PunyArt.ROLE_ATTACKS.keys().map(func(role: String) -> Array: return [role, PunyArt.plain(role)]),
-		Npcs.people().map(func(person: Dictionary) -> Array: return [_short(person["name"]), PunyArt.villager(person["sprite"])]),
-		PunyArt.MONSTERS.keys().map(func(id: String) -> Array: return [id, PunyArt.monster(id)]),
+		Figures.ROLE_ATTACKS.keys().map(func(role: String) -> Array: return [role, Figures.plain(role)]),
+		Npcs.people().map(func(person: Dictionary) -> Array: return [_short(person["name"]), Figures.villager(person["sprite"])]),
+		Figures.MONSTERS.keys().map(func(id: String) -> Array: return [id, Figures.monster(id)]),
 	]
 	var origin: Vector2 = world.player.position + Vector2(-290, -120)
 	var y := 0
@@ -166,8 +166,8 @@ func _lineup() -> void:
 				for entry: Array in row.slice(line, line + 20):
 					var spec: Dictionary = entry[1]
 					var sprite := AnimatedSprite2D.new()
-					sprite.sprite_frames = PunyArt.frames(spec)
-					sprite.play(PunyArt.pick(sprite.sprite_frames, "walk", dir))
+					sprite.sprite_frames = Figures.frames(spec)
+					sprite.play(Figures.pick(sprite.sprite_frames, "walk", dir))
 					sprite.scale = Vector2.ONE * spec.get("scale", 1.0)
 					sprite.self_modulate = spec.get("tint", Color.WHITE)
 					sprite.position = origin + Vector2(x * 30, y * 28)

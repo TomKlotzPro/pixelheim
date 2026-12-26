@@ -20,6 +20,8 @@ const TAB_NAMES := {"quests": "Quests", "letters": "Letters", "post": "Post", "b
 const OLD_TABS := {"main": "quests", "side": "quests", "bounties": "quests", "story": "letters", "pages": "letters", "deeds": "feats"}
 const CREAM := Color("fff6df")
 const TAB_INK := Color("5a4024")
+## A medal still to win, on its page.
+const TO_WIN := Color(0.75, 0.6, 0.42, 0.4)
 ## Where the left page's lines end, before the fold's shade, and where words
 ## begin on the right one after it, in the art's pixels.
 const LEFT_ENDS := 203.0
@@ -363,11 +365,9 @@ func _medals() -> void:
 		var x: float = corner[0]
 		var y: float = corner[1] + (spot % in_column) * mark["size"][1]
 		var done: bool = deed["id"] in state.progression.deeds
-		var medal := [x + mark["medal"][0], y + mark["medal"][1]]
-		art.stamp(listed, "journal/medal" if done else "journal/medal_pencil", medal)
-		var icon := Book.drawn(ItemIcons.texture(deed["itemId"]), Vector2(medal[0] + mark["icon"][0], medal[1] + mark["icon"][1]))
-		icon.modulate.a = 1.0 if done else 0.35
-		listed.add_child(icon)
+		var medal := Book.drawn(ItemIcons.large(deed["itemId"]), Vector2(x + mark["medal"][0], y + mark["medal"][1]))
+		medal.modulate = Color.WHITE if done else TO_WIN
+		listed.add_child(medal)
 		var counted := Deeds.count(deed, state.hero, state.pack, state.progression, state.settlement, state.post)
 		var name: Array = mark["name"]
 		var counts: Array = mark["count"]

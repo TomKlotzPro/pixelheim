@@ -286,7 +286,7 @@ func test_a_packs_tag_gives_way_to_a_foes_tell() -> void:
 	var reloading: Node = await _foe(Vector2(200, 200))
 	var nearest: Node = await _foe(Vector2(200, 200))
 	var clock := AnimatedSprite2D.new()
-	clock.sprite_frames = TrickBrain.clock_frames()
+	clock.sprite_frames = ItemIcons.effect(TrickBrain.CLOCK)
 	clock.centered = false
 	clock.position = Vector2(-8, reloading.drawing.head_foot() - 16.0)
 	reloading.add_child(clock)

@@ -4,26 +4,9 @@ and redistribution allowed, no attribution required. The author states no
 generative AI was used.
 
 - world/       "Free 16x16 Puny World Tileset"       https://merchant-shade.itch.io/16x16-puny-world
-- dungeon/     "Free 16x16 Puny Dungeon Tileset"     https://merchant-shade.itch.io/16x16-puny-dungeon
-- icons/       "Free 16x16 Weapon RPG Icons"         https://merchant-shade.itch.io/free-16x16-weapon-rpg-icons
-               (iron-, steel-, bronze-, gold-weapons.png) and
-               "Free 16x16 Assorted RPG Icons"       https://merchant-shade.itch.io/16x16-mixed-rpg-icons
-               (armours, chests; its weapons.png renamed
-               assorted-weapons.png)
 
-Files are unmodified copies, the Tiled tilesets (.tsx) included (their image
-paths point one folder up, as in Shade's zips; Pixelheim reads only the wang
-and animation data). scripts/puny_terrain.gd lays the tilesets over the maps.
+Files are unmodified copies, the Tiled tileset (.tsx) included (Pixelheim
+reads only its wang and animation data). scripts/puny_terrain.gd lays its
+corner tiles over the maps; the shaders draw the ground again over them.
 
-Not in this repository, Shade's paid packs, licensed to Tom Klotz for use in
-commercial projects, modification allowed, no redistribution or resale.
-They live in the private TomKlotzPro/pixelheim-assets repository under
-retro-rpg/shade/, are fetched by scripts/fetch-private-art.sh (run it
-locally; a deploy key in CI) and git-ignored here:
-- medieval/  "16x16 Puny World Tileset Medieval Age": the town's
-  rampart and gatehouse (scripts/puny_town.gd, scripts/rampart.gd), the
-  outdoor props (scripts/puny_props.gd) and shop signs.
-- shade/     the icons icons.json names from "16x16 Survival RPG Icons",
-  "16x16 Armor RPG Icons", "16x16 Jewelry RPG Icons" and "16x16 RPG Puny
-  Skill Icons & Skill FX": items, skills and ailment marks
-  (scripts/item_icons.gd).
+Everything else drawn in the game is this repository's own (godot/tools/hand/).

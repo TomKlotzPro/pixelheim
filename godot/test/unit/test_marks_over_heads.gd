@@ -21,7 +21,7 @@ func _head_middle(frames: SpriteFrames, anim: String, at: Vector2, scale: float)
 	var top := _top(image)
 	var left := image.get_width()
 	var right := -1
-	for y in range(top, mini(top + PunyArt.HEAD_ROWS, image.get_height())):
+	for y in range(top, mini(top + Figures.HEAD_ROWS, image.get_height())):
 		for x in image.get_width():
 			if image.get_pixel(x, y).a > 0.0:
 				left = mini(left, x)
@@ -32,8 +32,8 @@ func _head_middle(frames: SpriteFrames, anim: String, at: Vector2, scale: float)
 ## The highest any frame of their idle and walk draws, every way they face.
 func _crown(frames: SpriteFrames, at: Vector2, scale: float) -> float:
 	var highest := INF
-	for way: String in PunyArt.DIRS:
-		for anim: String in [PunyArt.pick(frames, "idle", way), PunyArt.pick(frames, "walk", way)]:
+	for way: String in Figures.DIRS:
+		for anim: String in [Figures.pick(frames, "idle", way), Figures.pick(frames, "walk", way)]:
 			for i in frames.get_frame_count(anim):
 				var image := _image(frames.get_frame_texture(anim, i))
 				highest = minf(highest, at.y + (_top(image) - image.get_height() / 2.0) * scale)
@@ -77,7 +77,7 @@ func test_a_head_is_the_figures_top_rows() -> void:
 	assert_eq(Ink.head(farmer, "idle_down"), Rect2(-5, -6, 10, 7), "a farmer's head, from the frame's middle")
 	assert_eq(Ink.head(farmer, "idle_down", Vector2(0, -3), Vector2.ONE * 0.75), Rect2(-3.75, -7.5, 7.5, 5.25), "where the sprite draws it")
 	# A pirate's head isn't over his frame's middle, and it moves as he turns.
-	var pirate := PunyArt.frames(PunyArt.monster("pirate"))
+	var pirate := Figures.frames(Figures.monster("pirate"))
 	assert_eq(Ink.head(pirate, "idle_down").get_center().x, 1.0)
 	assert_eq(Ink.head(pirate, "idle_right").get_center().x, -2.5)
 	for anim: String in ["idle_down", "idle_right"]:
@@ -106,19 +106,19 @@ func _glyph_middle(rows: Array) -> float:
 
 
 func test_a_villagers_mark_is_centred_on_their_head_every_way_they_face() -> void:
-	for sprite: String in FigureArt.table("folk/folk.json").keys() + PunyArt.PETS.keys():
-		var art := PunyArt.villager(sprite)
+	for sprite: String in FigureArt.table("folk/folk.json").keys() + Figures.PETS.keys():
+		var art := Figures.villager(sprite)
 		var size: float = art.get("scale", 1.0)
-		var frames := PunyArt.frames(art)
+		var frames := Figures.frames(art)
 		# As the villager's sprite stands (npc.gd).
-		var at := Vector2(0, PunyArt.lift(art) * size)
+		var at := Vector2(0, Figures.lift(art) * size)
 		var crown := _crown(frames, at, size)
 		for glyph: String in Marks.TALK:
 			var mark := Marks.talk(glyph, "plain").get_size()
 			var middle := _glyph_middle(Marks.TALK[glyph])
-			for way: String in PunyArt.DIRS:
-				var head := _head_middle(frames, PunyArt.pick(frames, "idle", way), at, size)
-				for anim: String in [PunyArt.pick(frames, "idle", way), PunyArt.pick(frames, "walk", way)]:
+			for way: String in Figures.DIRS:
+				var head := _head_middle(frames, Figures.pick(frames, "idle", way), at, size)
+				for anim: String in [Figures.pick(frames, "idle", way), Figures.pick(frames, "walk", way)]:
 					var spot: Vector2 = Npc.mark_spot(mark, frames, anim, at, Vector2.ONE * size)
 					var who := "%s's %s, %s" % [sprite, glyph, anim]
 					assert_eq(spot, spot.round(), "%s: on whole pixels" % who)
@@ -137,21 +137,21 @@ func test_the_danger_marks_bang_is_its_middle() -> void:
 ## Every monster's danger and fright mark, placed as in the world, every way
 ## it faces.
 func test_a_monsters_marks_are_centred_on_its_head() -> void:
-	for species: String in PunyArt.MONSTERS:
-		var art := PunyArt.monster(species)
+	for species: String in Figures.MONSTERS:
+		var art := Figures.monster(species)
 		var size: float = art.get("scale", 1.0)
-		var frames := PunyArt.frames(art)
-		for way: String in PunyArt.DIRS:
+		var frames := Figures.frames(art)
+		for way: String in Figures.DIRS:
 			var foe: Enemy = autofree(Enemy.new())
 			foe.fighter = Bestiary.spawn(species)
 			foe.sprite = autofree(AnimatedSprite2D.new())
 			foe.sprite.sprite_frames = frames
-			foe.sprite.play(PunyArt.pick(frames, "walk", way))
-			foe.rest_at = Vector2(0, PunyArt.lift(art) * size)
+			foe.sprite.play(Figures.pick(frames, "walk", way))
+			foe.rest_at = Vector2(0, Figures.lift(art) * size)
 			foe.rest_scale = Vector2.ONE * size
 			# Its words over its head as drawn (PIX-314).
 			foe.drawing.bar_at = EnemyDrawing.over_head(EnemyDrawing.crown_of(frames, foe.rest_at, size))
-			var head := _head_middle(frames, PunyArt.pick(frames, "idle", way), foe.rest_at, size)
+			var head := _head_middle(frames, Figures.pick(frames, "idle", way), foe.rest_at, size)
 			for tone: String in Marks.BURST_TONES:
 				var burst: Sprite2D = autofree(EnemyDrawing.alert_mark(tone))
 				foe.drawing._place_mark(burst)
@@ -291,8 +291,8 @@ func test_a_wins_row_is_centred_by_its_ink() -> void:
 ## The share of a villager the hero hides, both standing: the hero `off` them,
 ## facing them.
 func _hidden(sprite: String, way: String, off: Vector2i) -> float:
-	var one := PunyArt.frames(PunyArt.villager(sprite)).get_frame_texture("idle_down", 0).get_image()
-	var hero := PunyArt.frames(PunyArt.plain("warrior")).get_frame_texture("idle_" + way, 0).get_image()
+	var one := Figures.frames(Figures.villager(sprite)).get_frame_texture("idle_down", 0).get_image()
+	var hero := Figures.frames(Figures.plain("warrior")).get_frame_texture("idle_" + way, 0).get_image()
 	var theirs := 0
 	var hidden := 0
 	for y in one.get_height():
@@ -321,11 +321,11 @@ func test_the_hero_stops_clear_of_a_villager_from_the_side() -> void:
 ## way they face.
 func _hero_foot() -> float:
 	var low := -INF
-	var art := PunyArt.plain("warrior")
-	var frames := PunyArt.frames(art)
-	for way: String in PunyArt.DIRS:
-		var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", way), 0)
-		low = maxf(low, PunyArt.lift(art) + Ink.used(frame).end.y - frame.get_height() / 2.0)
+	var art := Figures.plain("warrior")
+	var frames := Figures.frames(art)
+	for way: String in Figures.DIRS:
+		var frame := frames.get_frame_texture(Figures.pick(frames, "idle", way), 0)
+		low = maxf(low, Figures.lift(art) + Ink.used(frame).end.y - frame.get_height() / 2.0)
 	return low
 
 
@@ -341,12 +341,12 @@ func test_the_hero_stops_clear_of_a_villager_from_above() -> void:
 	var foot := _hero_foot()
 	assert_lte(foot, Npc.FIGURE_FOOT, "the hero's feet as low as Npc takes them")
 	# A head is fourteen rows of the rig.
-	var hero := PunyArt.plain("warrior")
-	var chin := _crown(PunyArt.frames(hero), Vector2(0, PunyArt.lift(hero)), 1.0) + 14.0
-	for sprite: String in FigureArt.table("folk/folk.json").keys() + PunyArt.PETS.keys():
-		var art := PunyArt.villager(sprite)
+	var hero := Figures.plain("warrior")
+	var chin := _crown(Figures.frames(hero), Vector2(0, Figures.lift(hero)), 1.0) + 14.0
+	for sprite: String in FigureArt.table("folk/folk.json").keys() + Figures.PETS.keys():
+		var art := Figures.villager(sprite)
 		var size: float = art.get("scale", 1.0)
-		var crown := _crown(PunyArt.frames(art), Vector2(0, PunyArt.lift(art) * size), size)
+		var crown := _crown(Figures.frames(art), Vector2(0, Figures.lift(art) * size), size)
 		var body := Npc.body_of(crown)
 		# The hero's middle over theirs, stopped on their body.
 		var apart := feet - body.position.y

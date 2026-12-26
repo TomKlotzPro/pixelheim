@@ -39,8 +39,8 @@ func test_the_pass_has_its_own_creatures() -> void:
 	for monster_id: String in ["frost_wolf", "yeti", "wendigo", "frost_mammoth", "frost_drake"]:
 		assert_false(Bestiary.monster(monster_id).is_empty(), monster_id)
 		assert_ne(Bestiary.family_of(monster_id), "", "%s has a family" % monster_id)
-		assert_true(PunyArt.MONSTERS.has(monster_id), "%s is drawn" % monster_id)
-	assert_true(PunyArt.drawn("hermit"))
+		assert_true(Figures.MONSTERS.has(monster_id), "%s is drawn" % monster_id)
+	assert_true(Figures.drawn("hermit"))
 	# Rimefang's bolts are frost, not fire.
 	assert_true(Hunts.named("rimefang")["move"].has("tint"))
 
@@ -49,15 +49,15 @@ func test_the_pass_has_its_own_creatures() -> void:
 ## tint, near black. Its coat is dyed an icy grey-blue, paler than the
 ## wolf and still darker than the snow, its outline kept.
 func test_the_frost_wolf_is_pale() -> void:
-	var frost := _lightness(PunyArt.monster("frost_wolf"))
-	var grey := _lightness(PunyArt.monster("wolf"))
+	var frost := _lightness(Figures.monster("frost_wolf"))
+	var grey := _lightness(Figures.monster("wolf"))
 	assert_gt(frost, 0.45, "a pale coat")
 	assert_gt(frost, grey + 0.2, "paler than the grey wolf's %.2f" % grey)
 
 
 ## The mean lightness of a kind's standing frame, its drawn pixels.
 func _lightness(spec: Dictionary) -> float:
-	var image := PunyArt.frames(spec).get_frame_texture("idle_down", 0).get_image()
+	var image := Figures.frames(spec).get_frame_texture("idle_down", 0).get_image()
 	var sum := 0.0
 	var count := 0
 	for y in image.get_height():

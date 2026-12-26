@@ -1,11 +1,10 @@
 extends GutTest
 ## Lamps that read as lamps, windows that glow like windows, and rooms with
-## character (PIX-311, PIX-315). By day a street lamp was Shade's cold wall
+## character (PIX-311, PIX-315). By day a street lamp was a cold wall
 ## torch, a dark speck that read as a bug on the road; at night a lit window
 ## was a round orb on the wall and a lamp's halo a filled disc; rooms were
 ## lit flat, their rugs flat teal, the dark round them twinkling, and
-## Liane's observatory a bedroom. Now: a post with its lantern drawn in
-## Shade's palette, its glass alone lit at night; a window's own glass lit
+## Liane's observatory a bedroom. Now: a post with its lantern, its glass alone lit at night; a window's own glass lit
 ## and its light thrown on the ground below it; a room's day through its
 ## windows and its candles at night; a telescope, a chart of the sky and a
 ## globe of it in the observatory.

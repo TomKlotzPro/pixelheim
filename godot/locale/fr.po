@@ -3033,6 +3033,10 @@ msgid "Alchemy learns to brew doubles; Foraging finds more, and finds pairs"
 msgstr "L'Alchimie apprend à concocter en double ; la Cueillette trouve davantage, et par paires"
 
 #: assets/data/changelog.json
+msgid "All 170 skills too, class by class: each branch of a tree has a look of its own, and a skill's second rank is the first one grown up"
+msgstr "Les 170 compétences aussi, classe par classe : chaque branche d'un arbre a son allure, et le rang II d'une compétence est le premier qui a grandi"
+
+#: assets/data/changelog.json
 msgid "All Three Phases"
 msgstr "Les trois phases"
 
@@ -4273,6 +4277,10 @@ msgid "Every tenth depth a warden guards the stair down, a boss with its own att
 msgstr "Toutes les dix profondeurs, un gardien tient l'escalier, un boss avec ses propres attaques : le Gardien des Profondeurs, puis le Roi Creux"
 
 #: assets/data/changelog.json
+msgid "Every thing you can carry has a new picture, drawn for this game: 218 of them, each once small for your lists and once large for its stamp. Look closely at the old boots, the imp's horn and Fenwick's locket"
+msgstr "Tout ce que vous pouvez porter a une nouvelle image, dessinée pour ce jeu : 218 objets, chacun une fois en petit pour vos listes et une fois en grand pour son timbre. Regardez de près la vieille botte, la corne de diablotin et le médaillon de Fenwick"
+
+#: assets/data/changelog.json
 msgid "Every track loops without a gap, and a place's music picks up where it left off when you come back"
 msgstr "Chaque morceau boucle sans coupure, et la musique d'un lieu reprend là où elle s'était arrêtée quand on y revient"
 
@@ -5397,6 +5405,10 @@ msgid "Learn new skills, upgrade old ones, or take passives: crits, resists, +DE
 msgstr "Apprenez de nouvelles compétences, améliorez les anciennes ou prenez des passifs : critiques, résistances, +DEF…"
 
 #: assets/data/changelog.json
+msgid "Leaves and Light"
+msgstr "Feuilles et lumière"
+
+#: assets/data/changelog.json
 msgid "Leaves drift down through the forests, dust floats in the light of every room, and embers rise from forges, hearths and camp fires"
 msgstr "Des feuilles tombent en virevoltant dans les forêts, la poussière flotte dans la lumière de chaque pièce, et des braises s'élèvent des forges, des âtres et des feux de camp"
 
@@ -5959,6 +5971,10 @@ msgstr "Les nœuds à votre portée brillent. Les apprendre semble toujours auss
 #: assets/data/changelog.json
 msgid "Not every great foe has to be beaten. One of them would rather have back what he lost: listen to what he says, and look at what lies on the floor"
 msgstr "Les grands ennemis ne sont pas tous à battre. L'un d'eux préférerait qu'on lui rende ce qu'il a perdu : écoutez ce qu'il dit, et regardez ce qui traîne par terre"
+
+#: assets/data/changelog.json
+msgid "Not one picture in the game comes from a bought pack any more. The orange cat takes this as a compliment"
+msgstr "Plus aucune image du jeu ne vient d'un pack acheté. Le chat roux le prend comme un compliment"
 
 #: assets/data/changelog.json
 msgid "Nothing Left Hanging"
@@ -8537,6 +8553,10 @@ msgid "The festival's two tents stand whole at the square's top corners, a teal 
 msgstr "Les deux tentes de la fête se dressent entières aux coins du haut de la place, une bleu-vert et une rouge, au lieu de pignons de toit coupés par le pavage"
 
 #: assets/data/changelog.json
+msgid "The fights have new fire, ice, thunder and shadow: a sword of light comes down, crystals close on a foe's feet, a poison skull hangs before their face, and a heal winds a wreath of leaves round you"
+msgstr "Les combats ont un feu, une glace, une foudre et des ombres tout neufs : une épée de lumière s'abat, des cristaux se referment sur les pieds d'un ennemi, un crâne de poison flotte devant son visage, et un soin vous entoure d'une couronne de feuilles"
+
+#: assets/data/changelog.json
 msgid "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health"
 msgstr "Les combats durent plus longtemps sans être plus meurtriers, et l'avis de chaque monstre recherché dit ce qu'il fait à mi-vie"
 
@@ -8759,6 +8779,10 @@ msgstr "Le conseil de la lanterne attend que les réverbères soient allumés"
 #: assets/data/changelog.json
 msgid "The ledger keeps its text inside its frame and is named for the age: Village projects, Town works, City commissions"
 msgstr "Le registre garde son texte dans son cadre et porte le nom de l'époque : Chantiers du village, Travaux du bourg, Commandes de la cité"
+
+#: assets/data/changelog.json
+msgid "The light on every edge is drawn again. A lamp lays a gold crescent on the side it stands on, the moon a silver one, and a low sun gilds whatever faces it. The crescent thickens towards the light and thins to nothing on the dark side, and at noon it leaves your colours alone"
+msgstr "La lumière sur les contours est entièrement refaite. Une lampe pose un croissant d'or du côté où elle se trouve, la lune un croissant d'argent, et le soleil bas dore ce qui lui fait face. Le croissant s'épaissit vers la lumière et s'efface du côté sombre ; à midi, il laisse leurs couleurs aux gens et aux choses"
 
 #: assets/data/changelog.json
 msgid "The line above the dock says where: the next step, the place it's in and how far along you are"
@@ -9079,6 +9103,10 @@ msgstr "Les écrans ouverts par le menu partagent désormais un même cadre : 
 #: assets/data/changelog.json
 msgid "The sea rolls in to the beach a swell at a time and draws back as a lace of foam, each stretch of shore a little sooner or later than the next"
 msgstr "La mer monte sur la plage vague après vague et se retire en dentelle d'écume, chaque bout de rivage un peu plus tôt ou plus tard que le suivant"
+
+#: assets/data/changelog.json
+msgid "The see-through circle that opened round you by every tree is gone. Walk behind leaves, a roof or a rock and you are seen in their shade, drawn whole with a bright line round you. So are the foes who hunt you, and your companion. The leaves rustle as you brush past"
+msgstr "Le rond transparent qui s'ouvrait autour de vous près de chaque arbre a disparu. Derrière un feuillage, un toit ou un rocher, on vous voit désormais dans son ombre, dessiné en entier, un trait de lumière tout autour. Les ennemis qui vous traquent aussi, et votre compagnon. Et les feuilles frémissent à votre passage"
 
 #: assets/data/changelog.json
 msgid "The seven chests out in the open hold pieces found nowhere else, from the Supper Sword to the Appointment Boots, each with a trick of its own, and somebody on the Reach knows whose it was: wear it or carry it when you talk to them"
@@ -10123,6 +10151,10 @@ msgstr "On monte sur une passerelle et on en descend par ses bouts : l'eau qui
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
 msgstr "Votre héros, vos règles"
+
+#: assets/data/changelog.json
+msgid "Your feats' medals are shown large on their page, in pencil until you win them"
+msgstr "Les médailles de vos hauts faits s'affichent en grand sur leur page, au crayon tant que vous ne les avez pas gagnées"
 
 #: assets/data/changelog.json
 msgid "Your feet kick up dust on dry ground and splash through the bogs, and steel throws sparks off armour"
@@ -13578,11 +13610,15 @@ msgstr "Un dragon sur sa cheminée, et Hilda a souri deux fois cette année. Deu
 
 #: assets/data/npcs.json
 msgid "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven."
-msgstr "Un dragon qui dort autour d'une bougie ! Moi, j'ai dormi avec une bougie jusqu'à neuf ans. ...Onze."
+msgstr "Un dragon qui dort autour d'une bougie ! Moi, j'ai dormi avec une bougie jusqu'à neuf ans. …Onze."
 
 #: assets/data/npcs.json
 msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
 msgstr "Une clôture ! Une vraie, en bas sur la berge ! Hauteur d'accoudoir, j'ai mesuré. Des années que j'attends. J'y passe la matinée."
+
+#: assets/data/npcs.json
+msgid "A few plain words, and he lay down like a good lad. Fifty years. And I'd been reading him whole chapters."
+msgstr "Quelques mots tout simples, et il s'est couché comme un brave garçon. Cinquante ans. Et moi qui lui lisais des chapitres entiers."
 
 #: assets/data/npcs.json
 msgid "A fountain by the square and clean water at last. Half my work was the water."
@@ -13943,6 +13979,10 @@ msgstr "Il y a cinquante ans, cinq étrangers sont montés par cette route cherc
 #: assets/data/npcs.json
 msgid "Fifty years he waited for somebody to give the order. You gave it, and he took it. ...Mind how you go, courier."
 msgstr "Cinquante ans qu'il attendait qu'on lui donne l'ordre. Vous l'avez donné, et il l'a suivi. …Prenez garde à vous, messager."
+
+#: assets/data/npcs.json
+msgid "Fifty years on one watch! My dad stood one for a night once, and he talks of nothing else."
+msgstr "Cinquante ans de garde d'affilée ! Mon père l'a montée une nuit, une seule, et il ne parle que de ça."
 
 #: assets/data/npcs.json
 msgid "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
@@ -14701,6 +14741,10 @@ msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. 
 msgstr "Alors voilà {wish}, en une nuit. Moi aussi, j'aimerais un vœu. J'y réfléchis encore. Ce sera un gros."
 
 #: assets/data/npcs.json
+msgid "So {beast} has gone off watch at last. My mother cried. She doesn't even like soldiers."
+msgstr "Alors {beast} a enfin fini sa garde. Ma mère a pleuré. Elle n'aime même pas les soldats."
+
+#: assets/data/npcs.json
 msgid "So {beast} is asleep at last, and nobody had to hit him. My mother won't believe it."
 msgstr "Alors, {beast} dort enfin, et personne n'a eu à le frapper. Ma mère ne va jamais me croire."
 
@@ -14827,6 +14871,10 @@ msgstr "Au-dessus du puits, le tableau comptait les jours depuis la dernière se
 #: assets/data/npcs.json
 msgid "The canary and the cat have reached an understanding. The understanding is shouting."
 msgstr "Le canari et le chat sont parvenus à une entente. L'entente consiste à hurler."
+
+#: assets/data/npcs.json
+msgid "The captain lay down and turned to dust, they say. You didn't think to sweep any up, did you? No. Nobody ever thinks of me."
+msgstr "Le capitaine s'est couché et il est tombé en poussière, à ce qu'on dit. Vous n'avez pas pensé à en balayer un peu, hein ? Non. Personne ne pense jamais à moi."
 
 #: assets/data/npcs.json
 msgid "The captain's finally lying down, they say. He still owes me four months' pay."
@@ -15113,6 +15161,10 @@ msgid "They come by after dark to tell me it's nothing. It's never nothing. Sit.
 msgstr "Ils passent à la nuit tombée me dire que ce n'est rien. Ce n'est jamais rien. Asseyez-vous."
 
 #: assets/data/npcs.json
+msgid "They say old Captain Hale only wanted telling. Fifty years, and nobody thought to go down and tell him."
+msgstr "Il paraît que le vieux capitaine Hale attendait juste qu'on le lui dise. Cinquante ans, et personne n'a pensé à descendre le lui dire."
+
+#: assets/data/npcs.json
 msgid "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again."
 msgstr "On dit que le marais vous a mis le nez dans les roseaux. J'y suis allé une fois, au marais. Je me suis assis. Plus jamais."
 
@@ -15269,8 +15321,16 @@ msgid "You freed a dragon, so he has to go in the ledger. Resident, or weather? 
 msgstr "Vous avez libéré un dragon, il faut donc que je l'inscrive au registre. Habitant, ou intempérie ? Le formulaire n'a que ces deux cases."
 
 #: assets/data/npcs.json
+msgid "You gave him the order. Thirty years I've known there was one to give. ...I never had the rank."
+msgstr "Vous lui avez donné l'ordre. Trente ans que je savais qu'il y en avait un à donner. …Je n'ai jamais eu le grade."
+
+#: assets/data/npcs.json
 msgid "You gave us a fright. Eat first, be brave after. That's the only rule I have."
 msgstr "Vous nous avez fait peur. Mangez d'abord, le courage après. C'est ma seule règle."
+
+#: assets/data/npcs.json
+msgid "You got a dead man to lie down and rest. Could you have a word with my goat?"
+msgstr "Vous avez convaincu un mort de se coucher. Vous pourriez dire un mot à ma chèvre ?"
 
 #: assets/data/npcs.json
 msgid "You got your gold back off {name}, and more! It must be heavy. Put it down. Here, say. On the counter."
@@ -15283,6 +15343,10 @@ msgstr "Vous avez repris votre or à {name} ? Avec la moitié en plus ? Un l
 #: assets/data/npcs.json
 msgid "You got {name}! Was {name} as big as the notice said? BIGGER? I knew it!"
 msgstr "T'as eu {name} ! {name}, aussi énorme que sur l'avis ? PLUS ÉNORME ? Je le savais !"
+
+#: assets/data/npcs.json
+msgid "You had a dragon asleep at your feet, child, and you came home without a scale. Not one. Nobody ever thinks of me."
+msgstr "Vous avez eu un dragon endormi à vos pieds, mon enfant, et vous rentrez sans une écaille. Pas une. Personne ne pense jamais à moi."
 
 #: assets/data/npcs.json
 msgid "You knocked on every door in the Reach. Now they all write to me! To complain! From THREE towns!"
@@ -23899,14 +23963,6 @@ msgstr "poids"
 #: scripts/inventory_screen.gd
 msgid "your workbench"
 msgstr "votre établi"
-
-#: scripts/item_icons.gd
-msgid "Buff"
-msgstr "Buff"
-
-#: scripts/item_icons.gd
-msgid "Buffs&Debuffs"
-msgstr "Buffs&Debuffs"
 
 #: scripts/journal_letters.gd
 msgid "A courier never reads the post."

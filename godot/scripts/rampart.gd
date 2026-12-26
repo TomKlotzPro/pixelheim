@@ -10,7 +10,7 @@ class_name Rampart
 ## and its two towers. The town and its ring draw the same gatehouse, so the
 ## two read as one place; while the Night of Ash's ruins still stand it is
 ## the one the fire left, and the Hamlet mends it. All of it stands among the
-## actors on its own foot, see-through round whoever is behind it, as the
+## actors on its own foot, whoever is behind it seen through it, as the
 ## houses do. Our own hand's (tools/hand/places.py, WorldArt's `places`).
 ## `plan` is pure; `raise` draws it.
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# The paid packs, here and never in git (PIX-558). The game requires them
-# (Shade's Medieval Age and icons, Leohpaz's sounds and music), and the
-# repository is public, so they live
-# git-ignored in the folders below, installed by scripts/fetch-private-art.sh.
+# The paid packs, here and never in git (PIX-558). The game requires
+# Leohpaz's sounds and music, and the repository is public, so they live
+# git-ignored in the folder below, installed by scripts/fetch-private-art.sh;
+# an older checkout may still hold Shade's, no longer drawn, never in git either.
 # check.sh and flows.sh run this first:
 #
 # - it fails when anything under a paid folder is staged or tracked, when a
@@ -20,7 +20,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-PAID=(godot/assets/puny/medieval godot/assets/puny/shade godot/assets/audio/paid)
+NEEDED=(godot/assets/audio/paid)
+PAID=("${NEEDED[@]}" godot/assets/puny/medieval godot/assets/puny/shade)
 
 failed=0
 tracked=$(git ls-files -- "${PAID[@]}")
@@ -54,7 +55,7 @@ fi
 [[ ${1:-} == --check ]] && exit 0
 
 main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
-for path in "${PAID[@]}"; do
+for path in "${NEEDED[@]}"; do
 	[[ -e $path ]] && continue
 	if [[ $main != "$PWD" && -e $main/$path ]]; then
 		# A copy, not a link (PIX-558 review): a worktree's import rewrote the

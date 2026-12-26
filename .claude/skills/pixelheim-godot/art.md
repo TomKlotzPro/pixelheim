@@ -28,7 +28,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 
 | Pictures | Script | Sheets | Stood by |
 |---|---|---|---|
-| lamps, stalls, carts, fences, finds | `things.py`, which packs every `things_*.py` | `things` | `HamletArt`, `PropsLayer`, `PunyProps` |
+| lamps, stalls, carts, fences, finds | `things.py`, which packs every `things_*.py` | `things` | `HamletArt`, `PropsLayer`, `MapProps` |
 | decks of piers and bridges | `things_harbour.py`, run by itself | `decks.png` | `PunyTerrain.deck` |
 | walls, gates, cave mouths, ship | `places.py`, which packs every `places_*.py` | `places` | `Rampart`, `GateArt`, `EntranceArt`, `HouseArt` |
 | houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hubs.py`, `houses_sites.py`, `houses_far.py` | `houses_*` | `HouseArt` |
@@ -41,9 +41,9 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | the square's floor | `square.py` | `square_2..4.png` | `Streets.floor_of` |
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
 | the hero in all they wear | `hero.py` (`rig.py`, `arms.py`) | `hero/` | `HeroArt` |
-| villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `PunyArt.villager` |
-| beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `PunyArt.MONSTERS`, `PunyArt.PETS` |
-| named foes | `bosses.py [names]`, or the foe's own `bosses_*.py` | `bosses/` | `PunyArt.fighter` |
+| villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `Figures.villager` |
+| beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `Figures.MONSTERS`, `Figures.PETS` |
+| named foes | `bosses.py [names]`, or the foe's own `bosses_*.py` | `bosses/` | `Figures.fighter` |
 | talkers' faces | `tools/portraits/draw.py [names]` | `ui/faces/` | `Faces` |
 | the hero, large | `tools/doll_art.py`, then `hud_art.py`, `first_art.py` | `ui/book/doll/` | `HeroDoll` |
 | bestiary plates | `tools/beasts/draw.py [names]` | `ui/book/beasts/` | `CodexScreen` |
@@ -66,7 +66,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - An entry says how its piece lies (`flat`, `wall`, `hung`, `moored`, `on` another): the comment over `DRESSING` tells each.
 - By night `candle` burns its small flame, `lit` its `_lit` picture with a light of its own, `fire` is a camp fire at that point, and `lamp` stands the town's street lamp there.
 - The rest of the land is dressed by hand too, each with a test of its name: `Farmland` round the town, `FarmAnimals`, `Landmarks` in the open country, `Waysides` by the roads, `Ruins`, `MireDressing`, `AshRuins`, `Jetty`.
-- A fence's picture comes from its neighbours: ask `PunyProps.fence`, never type it.
+- A fence's picture comes from its neighbours: ask `MapProps.fence`, never type it.
 - Things that move say their `frames` or their `sway` boxes in the json. Leave a pixel or two of air on each side inside a box: as it bends, its last column is drawn on.
 - What lies to be picked up is its icon at half size (`PatchesLayer.pickup`). A quest's find has a drawing of its own, `find_<item>` (`PatchesLayer.find`).
 
@@ -125,7 +125,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## A beast, a foe, a great foe
 
 1. Draw it in its script, and run that with its name. A foe on two legs has a person's three rows. A beast, a great foe and a named one have two, towards us and away, both going right.
-2. A line in `PunyArt.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it.
+2. A line in `Figures.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it.
 3. How near it stands and bites is `reach.stands` in `combat.json`, a rule and not a measure of its picture: `test_combat_feel` holds that a bigger drawing changes no fight.
 4. Its plate for the bestiary (`tools/beasts/`), then `hud_art.py`, where `FACES` says where its face is. A trick's callout is in `PARTS` of `codex_art.py`.
 
@@ -193,8 +193,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - `Relief.dress` gives every plain standing `Sprite2D` its rounded light and its rim, at the drawing's end and for what comes later. It skips an `AnimatedSprite2D` and whatever has a material.
 - What holds a light wears `Relief.lamp_post()`, so its own flame draws no line on it.
-- The rim is one pixel of the light's colour on the edge facing it: a lamp's, the sun's, the moon's or the lightning's. A side flush with the picture's border gets none: leave the empty pixel.
-- To rim in a new shader: `#define RELIEF_RIM` before including `relief.gdshaderinc`, set `rim_open` from `RIM_OPEN`, then write `MOONLIT_SKY`, as `see_through.gdshader` does.
+- The rim is a crescent on the side that faces a light: the lamp's gold, the moon's silver, the sun thinning the outline to the thing's own tone at noon and gilding it when low. It turns with the outline (`rim_bend`, the air three texels round) and lights a texel or two inside it. A side flush with the picture's border gets none: leave the empty pixel.
+- To rim in a new shader: `#define RELIEF_RIM` before including `relief.gdshaderinc`, say `RIM_FIND(0)`, then `MOONLIT_SKY`, as `see_through.gdshader` does.
 - A shader that writes `NORMAL_MAP` turns normal mapping on for good: include `relief.gdshaderinc` and write `RELIEF_FLAT` when relief is off (`test_relief`).
 
 ## A shader
@@ -214,7 +214,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## What stands, hides and moves
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
-- Whoever stands behind something tall shows through it: `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, which the shader compares with the hero's feet. `test_hero_seen` stands the hero on every cell.
+- Whoever stands behind something tall is seen in it, in its shade, pixel for pixel (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`): `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, which is compared with their feet. `test_hero_seen` stands the hero on every cell.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.
 
@@ -237,7 +237,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 ## Collision, the camera, a blow
 
-- The hero's body is their feet, 10x8. What blocks a cell covers its x 4 to 12 and y 7 to 15 at least (`test_puny_props`), or the hero ends up inside it.
+- The hero's body is their feet, 10x8. What blocks a cell covers its x 4 to 12 and y 7 to 15 at least (`test_map_props`), or the hero ends up inside it.
 - Every blocker the map's tiles don't show goes in `MapData.covered`: spawns, pacing and arrivals read it.
 - Only the `actors` layer is interpolated between physics ticks. Move an actor by tween with `TWEEN_PROCESS_PHYSICS`, and switch interpolation off inside a `SubViewport`.
 - When the hero is put somewhere rather than walked there, call `world.camera_rig.cut()`.
@@ -247,4 +247,4 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 ## Icons
 
-`assets/puny/icons.json` maps each item, skill, ailment, stat and screen to its picture; `ItemIcons` reads it. The pictures are bought, and being redrawn. A new item needs its line there (`test_item_icons`). A skill's strips in play are `SkillFx`'s.
+`tools/hand/icons.py` packs every icon: a thing small (16 px, `ItemIcons.texture`) and large (28 px, `ItemIcons.large`), a skill, a small mark. A new item or skill needs its drawing in an `icons_*.py` family, then `icons.py pack` (`test_item_icons`). A fight's strips are `tools/hand/spells.py`'s, laid by `SkillFx` as `skill_look.json` says.

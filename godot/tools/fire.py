@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""The fires of a burning house (PIX-327): flames drawn in code, in Shade's
-fire colours (the four of his Flame sheet: a red rim, an orange body, a
-yellow heart and a white core), so they belong to his art and stand without
-the paid packs. Our own art, CC0 like the rest of the repo's code.
+"""The fires of a burning house (PIX-327): flames drawn in code, in
+four colours: a red rim, an orange body, a yellow heart and a white core.
 
 A flame is one to three tongues side by side, each a teardrop that leans
 with a slow sway and is eaten from the top by noise rising through it, so
@@ -30,7 +28,7 @@ VARIANTS = 3
 RISE = 2
 PERIOD = FRAMES * RISE
 
-# Shade's fire colours, hottest first, and the heat each starts at.
+# The fires' colours, hottest first, and the heat each starts at.
 RAMP = [
     (0.86, (0xFF, 0xFF, 0xFF)),
     (0.55, (0xFB, 0xF2, 0x36)),

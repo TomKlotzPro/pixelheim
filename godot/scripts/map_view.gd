@@ -189,7 +189,7 @@ var rim_rows: RimWoods
 
 # --- What stands (Props, Settlements, Gates, Camps, RuinsLayer) ----------------
 
-## Outdoor props (PunyProps): {"props", "flat", "drawn"}.
+## Outdoor props (MapProps): {"props", "flat", "drawn"}.
 var outdoor_props := {"props": [], "flat": {}, "drawn": {}}
 ## Each outdoor prop's node by its cell, and the shadows' group: what a
 ## building rising on the town's tour lifts out and puts back.

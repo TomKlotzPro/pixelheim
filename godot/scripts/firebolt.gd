@@ -17,7 +17,7 @@ const RANGE := 8.0 * TILE
 const REACH := 9.0
 ## A gun's ball.
 const BALL := Color(0.95, 0.92, 0.8)
-## The dark rim Shade draws round his figures: a shot reads on the pale
+## The dark line round every figure: a shot reads on the pale
 ## path as on the grass (PIX-470: the ball was one cream pixel on the sand).
 const RIM := Color("1a1410")
 ## A gun's flash, aimed the way its ball goes, and how long it shows.
@@ -45,10 +45,11 @@ func _ready() -> void:
 	z_index = Foes.OVER_TAGS
 	match look:
 		"arrow":
-			# Shade draws the arrow pointing up; turned by quarter turns, as
-			# the hero's (SkillFx).
+			# Drawn pointing up; turned by quarter turns, as the hero's
+			# (SkillFx).
 			var arrow := AnimatedSprite2D.new()
-			arrow.sprite_frames = ItemIcons.effect("arrow", 12.0)
+			arrow.sprite_frames = ItemIcons.effect("arrow")
+			arrow.offset = ItemIcons.effect_off("arrow")
 			arrow.rotation = snappedf(heading.angle() + PI / 2.0, PI / 2.0)
 			arrow.play()
 			add_child(arrow)
@@ -58,13 +59,13 @@ func _ready() -> void:
 				_flash()
 		_:
 			var flame := AnimatedSprite2D.new()
-			flame.sprite_frames = ItemIcons.effect("flame", 14.0)
-			flame.scale = Vector2.ONE * 0.75
+			flame.sprite_frames = ItemIcons.effect("flame")
+			flame.offset = ItemIcons.effect_off("flame")
 			flame.play()
 			add_child(flame)
 
 
-## A gun's ball, drawn here (Shade has none), flying `along` a way: in a
+## A gun's ball, drawn here, flying `along` a way: in a
 ## dark rim with its smoke behind it, a few pixels long, on the grid, so it
 ## stays crisp whichever way it flies.
 static func ball(along: Vector2) -> CanvasItem:

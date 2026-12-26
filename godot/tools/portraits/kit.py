@@ -106,7 +106,7 @@ SKIN = {'pale': ['ffecd4', 'f8d3ac', 'e2a884', 'b67868', '7c4656'], 'plain': ['f
 HAIR = {'white': ['fffdf4', 'e9e3e6', 'c2b8cf', '9385ad', '5e4f7c'], 'grey': ['e6e2dc', 'bdb9b6', '918d92', '656069', '443c4a'], 'black': ['8a8494', '645d6b', '463e4b', '322833', '26182a']}
 
 def ramp(mid):
-    """Five tones round one of the game's dyes (SHADES in puny_art.gd): the light goes to yellow, the shade to plum."""
+    """Five tones round one of the game's dyes (SHADES in figures.gd): the light goes to yellow, the shade to plum."""
     h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgba(mid)[:3])); h *= 360; out = []
     cool = 75 < h < 330  # greens and blues darken to plum by way of blue and stay full; reds and yellows by way of red, and dull
     for dh, ks, dv in ((8, .55, .24), (4, .8, .11), (0, 1, 0), (.08, 1.12 if cool else 1, .76), (.24, 1.25 if cool else .85, .53)):

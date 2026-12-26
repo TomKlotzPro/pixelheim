@@ -167,7 +167,7 @@ static func show_dragon(view: MapView, up: bool) -> void:
 	var dragon := dragon_of(view)
 	if dragon == null and up:
 		dragon = AnimatedSprite2D.new()
-		dragon.sprite_frames = PunyArt.frames(FREED)
+		dragon.sprite_frames = Figures.frames(FREED)
 		dragon.offset.y = -FigureArt.feet(FREED)
 		dragon.animation = "death_left"
 		dragon.frame = dragon.sprite_frames.get_frame_count(dragon.animation) - 1
@@ -212,8 +212,7 @@ static func _draw_hollow(view: MapView) -> void:
 
 
 ## The bed in the Ash's inks, dark under its near edge and pale on the far
-## one, and round it the field's stones greyed by the ash: Shade has no such
-## piece. Laid by whole pictures, not a pixel at a time: it comes in a slice.
+## one, and round it the field's stones greyed by the ash. Laid by whole pictures, not a pixel at a time: it comes in a slice.
 static func hollow_texture() -> Texture2D:
 	if _hollow == null:
 		var image := _blank()
@@ -251,7 +250,7 @@ static func _filled(ink: Color) -> Image:
 
 
 ## `ovals` in `ink`, moved by `at`, their edge frayed: every other pixel of
-## the ring round them, as Shade's patches end.
+## the ring round them, as the ground's patches end.
 static func _lay(image: Image, ink: Color, ovals: Array[Rect2i], at := Vector2i.ZERO) -> void:
 	var every_other := _blank()
 	for y in WHOLE.size.y:
