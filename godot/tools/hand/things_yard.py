@@ -1,4 +1,4 @@
-"""The small life round the houses: washing, flowers, kitchen gardens, toys, hens, tools, water, graves. things.py packs them."""
+"""The square's own: its bunting, and the stone wyrm of its fountain. things.py packs them."""
 from functools import cache
 
 from clay import Clay, Joint, Skin
@@ -29,8 +29,6 @@ def bunting():
             c.dot(x, rope(x) + 1, INK)
     return done(c, 24, cut=(8, 39), sway=[[8, 4, 32, 12]])
 
-
-# ------------------------------------------------------------------ flowers and vegetables
 
 # ------------------------------------------------------------------ water
 
@@ -139,8 +137,6 @@ def fountain(frame):
     ink(c)
     return c
 
-
-# ------------------------------------------------------------------ the quest's own
 
 # ------------------------------------------------------------------ all of them
 
