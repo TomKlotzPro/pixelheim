@@ -8,15 +8,17 @@ Every picture of the world is ours, in git, painted by a Python script. Never ed
 
 1. Find its script in the table below, then the function named after the piece.
 2. Draw it by `hand.md`. Beside it, say its measures: `foot` always, then what its reader asks for (`door`, `flame`, `lamp`, `sign`, `sway`, `panes`).
-3. Run the script with `python3 -B` (numpy and Pillow). `kit.pack` writes a family: `x.png`, `x_lit.png` (what shines at night) and `x.json`.
+3. Run the script. Those of `tools/hand/` need numpy, which the laptop's `python3` lacks: `uv run --no-project --with numpy --with pillow python -B things.py`. The others need only Pillow, and the head of each says how to run it.
 4. Look at it closely with `look.py`, day and lit.
 5. Import (`godot --headless --audio-driver Dummy --path godot --import`), then commit the sheet, its json and its `.png.import`.
 6. See it in the game, day and night (`hand.md` has the command).
 
-- `WorldArt` reads a family: `sprite` (standing on its foot), `texture`, `frames`, `size`, `foot`, `about` (its json line). Read a measure there, never type it in GDScript.
+- `kit.pack` writes a family: `x.png`, `x_lit.png` (what shines at night) and `x.json`. `WorldArt` reads it: `sprite` (standing on its foot), `texture`, `frames`, `size`, `foot`, `about` (its json line).
+- Read a measure from there, never type it in GDScript.
 - Imports keep the defaults: lossless, no mipmaps, nearest filter. A soft picture (a noise, a light) sets `texture_filter` on its own node.
 - Figures go through `kit.grid`: a row a facing, a column a frame. A sheet wider than 4,096 px folds by itself, and its json says `line`.
-- `test_world_art` holds every family to `hand.md`: hard alpha, an empty border, the foot on the picture, no glow outside it. `python3 kit.py` checks the kit itself.
+- `test_world_art` holds every family to `hand.md`: hard alpha, an empty border, the foot on the picture, no glow outside it. `kit.py`, run by itself, checks the kit.
+- A script run again gives the same pixels, not always the same bytes: commit only the sheets you changed.
 - A png or a json is exported by itself. Any other kind of file needs `include_filter` in export_presets.cfg (`test_export.py`).
 - A colour is changed in `kit.py` and nowhere else, then every script that uses it is run again. The shaders' colours come from it too, by `water.py`.
 
@@ -54,7 +56,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 ## A thing: a barrel, a stall, a lamp
 
-1. Draw it in the `things_*.py` it belongs to and run `things.py`. A twin named the same and `_snow` is worn by itself where snow lies.
+1. Draw it in the `things_*.py` it belongs to and run `things.py`. A line in its `WINTER` makes the twin under snow, which is worn by itself where snow lies.
 2. Wider than a cell: a line in `HamletArt.WIDE`.
 3. Place it: a settlement's in `Hamlet.DRESSING`, the town's in `Yards` with the age it comes at, what the post brings to a road's end in its route's `grows` (`post.json`), a feature's own with `MapLayer.stand_on` and `MapLayer.block`.
 4. Run `test_hamlet` or `test_yards`.
@@ -94,7 +96,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 ## A dungeon's look
 
-1. A look is a sheet: a painter in `dungeons.py`, run as `python3 -B dungeons.py ice`. What no look has is `dungeon_more.py`, as `piece` or `piece_<look>`.
+1. A look is a sheet: a painter in `dungeons.py`, run as `dungeons.py ice`. What no look has is `dungeon_more.py`, as `piece` or `piece_<look>`.
 2. In `DungeonLook`: its dungeon in `LOOKS`, then `STANDS` (what each blocking cell is drawn as) and `LITTER`.
 3. A colour for its stairs in `DungeonLayer.STAIR_HUE`: a look without one stops the drawing.
 4. Its way in: `EntranceArt.LOOKS`. Then `test_dungeon_look`, which fails for a piece nobody drew and for what blocks unseen.
