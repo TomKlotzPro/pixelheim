@@ -357,4 +357,7 @@ func test_a_floor_is_drawn_dressed_with_dust_in_its_torches_light() -> void:
 			assert_eq(by.call("TileMapLayer", preload("res://shaders/dungeon.gdshader")), 2, "%s's ground and its rock" % map_id)
 			assert_eq(by.call("ColorRect", preload("res://shaders/dungeon.gdshader")), 1, "%s's rock runs on past its edge" % map_id)
 			assert_eq(by.call("Node2D", preload("res://shaders/torch_motes.gdshader")), 0 if calm else 1, "%s: dust in the torches' light" % map_id)
+			var fires := view.dungeon_objects.get_parent().get_children().filter(func(layer: Node) -> bool: return layer is TileMapLayer and (layer as TileMapLayer).material == Lights.unshaded())
+			assert_eq(fires.size(), 1, "%s: its lamps' fires, one layer" % map_id)
+			assert_lt((fires[0] as Node).get_index(), view.dungeon_objects.get_index(), "%s: what is set before a wall hides them too" % map_id)
 	GameState.settings.reduce_motion = still

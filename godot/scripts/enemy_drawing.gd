@@ -171,6 +171,8 @@ func open_round_hero() -> void:
 static func shine_on(sprite: AnimatedSprite2D, frames: SpriteFrames) -> AnimatedSprite2D:
 	var shining := AnimatedSprite2D.new()
 	shining.sprite_frames = frames
+	# A sleeper is lifted by its offset, and has no tick to bring this along.
+	shining.position = sprite.offset
 	Lights.unshade(shining)
 	sprite.add_child(shining)
 	var along := func() -> void:
