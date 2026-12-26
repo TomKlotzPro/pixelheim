@@ -173,7 +173,7 @@ func build() -> void:
 	arrival.world = self
 	add_child(arrival)
 	_build_hud()
-	interaction.build_prompt()
+	interaction.prompt.build_prompt()
 	await crossing.first(at)
 
 
@@ -214,7 +214,7 @@ func _process(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("hero_at", player.global_position if player != null and player.visible else Foes.NOBODY)
 	if player == null or player.dead:
 		return
-	interaction.update_prompt()
+	interaction.prompt.update_prompt()
 	hud.update_nameplate()
 	stage.run_clocks(delta)
 	messages.update()
@@ -272,7 +272,7 @@ func _process(delta: float) -> void:
 		# The stairs down from a room ask first (PIX-256), as a boss's way out
 		# does: the hero waits beside it, like at a dungeon's gate.
 		departure.step_back()
-		interaction.ask_down(cell)
+		interaction.things.ask_down(cell)
 	elif map.portals.has(cell) and not neighbours.seamless(cell):
 		# A road out to a map drawn beside this one walks on into it (the
 		# hand-over at the line, Neighbours); every other way is a door.

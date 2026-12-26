@@ -73,7 +73,7 @@ func field_hudclash() -> String:
 	if hud.arrow != null and hud.arrow.visible:
 		shown.append(["arrow", hud.arrow.rect()])
 	# The E prompt counts against what rises, the hero and the Next line.
-	var prompt: Control = world.interaction.prompt_label
+	var prompt: Control = world.interaction.prompt.prompt_label
 	if prompt != null and prompt.visible:
 		shown.append(["prompt", hud.to_screen(prompt.get_global_rect())])
 	if shown.is_empty():
@@ -160,10 +160,10 @@ func field_plate() -> String:
 
 
 func field_prompt() -> String:
-	var prompt: Control = world.interaction.prompt_label
+	var prompt: Control = world.interaction.prompt.prompt_label
 	if prompt == null or not prompt.visible:
 		return ""
-	var who: Npc = world.interaction.capped
+	var who: Npc = world.interaction.prompt.capped
 	return "shown over %s" % who.data["id"] if is_instance_valid(who) else "shown"
 
 

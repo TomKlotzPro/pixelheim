@@ -43,7 +43,7 @@ class ReferenceTest(unittest.TestCase):
             try:
                 i18n.ROOT = root
                 before = i18n.pot(i18n.gather())
-                path = os.path.join(root, "scripts", "world_interaction.gd")
+                path = os.path.join(root, "scripts", "world_things.gd")
                 with open(path, encoding="utf-8") as file:
                     source = file.read()
                 with open(path, "w", encoding="utf-8") as file:

@@ -200,7 +200,7 @@ func _pin() -> void:
 	body.position = Vector2(0, LYING)
 
 
-## The beam off them (the hero's shoulder to it: Interaction.talk): it
+## The beam off them (the hero's shoulder to it: Talks.talk): it
 ## shifts, rolls away and is gone, and they get up. With Reduce motion it
 ## only fades. It goes while the talk holds the world still.
 func unpin() -> void:
@@ -257,7 +257,7 @@ static func _poses(frames: SpriteFrames) -> Array:
 
 
 ## Where they are drawn in the world, head to feet, for the E plate to
-## stand by (Interaction).
+## stand by (Prompt).
 func figure() -> Rect2:
 	return Rect2(position.x - FIGURE_WIDE / 2.0, position.y + _crown, FIGURE_WIDE, FIGURE_FOOT - _crown)
 
@@ -273,7 +273,7 @@ func marked() -> Rect2:
 
 ## The highest their head reaches, from their middle (Ink.crown).
 var _crown := 0.0
-## E's plate stands on them (Interaction): it has their mark's place over
+## E's plate stands on them (Prompt): it has their mark's place over
 ## their head, so the mark waits (PIX-515: both stood there, and from
 ## above, on the hero).
 var prompted := false:

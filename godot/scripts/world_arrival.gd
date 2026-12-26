@@ -199,7 +199,7 @@ func _leave(leaving: bool) -> void:
 		if world.messages != null:
 			world.messages.drop_question()
 		if world.interaction != null:
-			world.interaction.forget_asks()
+			world.interaction.things.forget_asks()
 	for node: Node in stale:
 		# Drawn again, a map keeps who walks it: its foes (not among these),
 		# and the wagon the hero is seeing home (Stage.tend_escort), which
