@@ -316,7 +316,7 @@ DRAGON = art('''
     .EE.22tt21.zz.
     .EEE.2ee1.Ezz.
     ..EEz.EE.EEz..
-    ...Ez.zz.Ez...''', amber='.01234', ember='..tSs', gilt='.hHGg', ivory='..zEe')
+    ...Ez.zz.Ez...''', amber='.01234', ember='..tSs', gilt='.hHGg', char='...zEe')
 
 FOUNTAIN = art('''
     ...CKKQ.......
@@ -364,9 +364,9 @@ CARAVAN = art('''
     ..a3w22221cTt.
     ..a3w22221ct..
     .sSSSSSSSSSTt.
-    .tTStTStTStTt.
-    .sSTsSTsSTsTt.
-    ..TtTTtTTtTt..
+    .tttttttttttt.
+    .SSStSSStSSTt.
+    ..tSSStSSStT..
     ...tttttttt...''', wine='.01234', straw='.tTSs')
 
 # ------------------------------------------------------------------ green, and the salves: what mends one thing
@@ -503,19 +503,19 @@ LILY = art('''
 
 ROOT = art('''
     ...uuu....u...
-    ..uOOOu..uV...
-    .uOROOu..V....
-    uOROOUUuuV....
-    uROOUUUUV.....
-    uOOUUUVUUu....
-    .uuUVUUUUUu...
-    ..VUUVUUVUUu..
-    .uV.VUUUVUUV.u
-    .V...VUUUVUUuV
+    ..uTTTu..uV...
+    .uTRRTTu.V....
+    uTRTTRTUuV....
+    uTRTTRTUV.....
+    uTTRRTUVUu....
+    .uTTTUUUVUu...
+    ..uuUVUUUVUu..
+    .uV.VUUVUUVU.u
+    .V...VUUVUUVuV
     ......VUUVUUV.
-    .....uVVUUUUu.
+    .....uVVUUVUu.
     .....V..VVUUUu
-    ..........vVVV''', cocoa='.vVUu', rust='...RO')
+    ..........vVVV''', cocoa='.vVU', umber='...u', tan='..R.T')
 
 BASKET = art('''
     .....hHHh.....
@@ -554,20 +554,20 @@ def black_lily(c):
 
 
 REED = art('''
-    .......u......
-    .m.....uU..M..
-    .Mm....UUu.Mm.
-    ..Mm...VUU.Mm.
-    .u.Mm..VUU.Mm.
-    .uUuMm..VU.M..
-    ..UUUuMm.VgMm.
-    ..VVUUU.m.gM..
-    ....VVUUggGm..
-    .......VgTTt..
-    ........TTTtGg
-    .........Tt.gb
-    .........Gg...
-    .........gb...''', umber='.VUu', khaki='..gG', drift='...tT', soul='..b', moss='..mM')
+    .u......u.....
+    ..u.....uU....
+    ..uUU...uUv...
+    ..UUUv..UUv.M.
+    ...UUUv..Uv.M.
+    ....UUUv.vgmM.
+    M....vUv..gmM.
+    mM....vgg.GMm.
+    .mMm...gG.Gm..
+    ..mMMm..gGG...
+    ....mMMmTTTt..
+    ......mmTTtt..
+    .........GgGg.
+    .........BB.BB''', chestnut='.vUu', khaki='...gG', drift='...tT', soul='..B', leaf='...mM')
 
 def elixir_large(c):
     """Cut in facets, stopped with gilt; the price is on a tag, the promises are the merchant's."""
@@ -617,8 +617,8 @@ def dragon_large(c):
         ..12221..
         ...111...""", ember='.12345')(c, 9, 10)
     c.map(6, 12, ['w', 'w', 'w', '.', 'w'], key(**GLASS))
-    for a, b, d, r, tones in (((10, 25), (.2, 25), (3.6, 11.4), 2.4, (4, 3, 2)), ((17, 25), (26.8, 25), (23.4, 11.4), 2.4, (3, 2, 1)), ((13.5, 26), (13, 24), (13.6, 19.8), 2, (4, 3, 2))):
-        lay(c, tusk, a, b, d, r, .5, 'ivory', tones)
+    for a, b, d, r, tones in (((10, 25), (.2, 25), (3.6, 11.4), 2.4, (5, 4, 3)), ((17, 25), (26.8, 25), (23.4, 11.4), 2.4, (4, 3, 2)), ((13.5, 26), (13, 24), (13.6, 19.8), 2, (5, 4, 3))):
+        lay(c, tusk, a, b, d, r, .5, 'char', tones)
     art(CORK)(c, 10, 1)
     art("""
         .gGGGGGHh.
@@ -877,38 +877,37 @@ def black_lily_large(c):
 
 def reed_large(c):
     """Cut where they are full: it shows blue at the ends."""
-    for x, y in ((17.4, 1.4), (1.2, 18.4), (6.6, 1.6)):
-        lay(c, petals, 19, 19, [(np.degrees(np.arctan2(y - 19, x - 19)), np.hypot(x - 19, y - 19), 1.9, .55)], 'moss', (4, 3, 2), line=('moss', 1))
-    for x, y, foot in ((12, 1.8, (18.4, 25.4)), (1.8, 11.6, (25.4, 18.4)), (2.6, 3, (24, 24))):
-        long = np.hypot(x - 17, y - 17)
-        ux, uy = (17 - x) / long, (17 - y) / long
-        lay(c, tusk, (x, y), ((x + 17) / 2, (y + 17) / 2), (17, 17), .7, 1, 'khaki', (4, 3, 2))
-        lay(c, tusk, (17, 17), ((17 + foot[0]) / 2, (17 + foot[1]) / 2), foot, 1, 1.4, 'khaki', (4, 3, 2))
-        a, b = (x + ux * 3.4, y + uy * 3.4), (x + ux * 10, y + uy * 10)
-        lay(c, tusk, a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), b, 1.7, 1.8, 'chestnut', (3, 2, 1))
+    for a, b, d, r0, r1 in (((19, 18), (24.4, 9), (21, 1.4), 1.7, .5), ((18, 19), (9, 22), (1.4, 15.4), 1.7, .5)):
+        lay(c, tusk, a, b, d, r0, r1, 'leaf', (4, 3, 2))
+    for tip, foot in (((11.6, 1.6), (25.4, 21)), ((2, 2), (24.4, 24.4)), ((6, 12), (21, 25.4))):
+        long = np.hypot(tip[0] - 18.5, tip[1] - 18.5)
+        ux, uy = (18.5 - tip[0]) / long, (18.5 - tip[1]) / long
+        at = lambda far: (tip[0] + ux * far, tip[1] + uy * far)
+        lay(c, tusk, tip, at(long / 2), at(long), .6, 1, 'khaki', (5, 4, 3))
+        lay(c, tusk, at(long), ((18.5 + foot[0]) / 2, (18.5 + foot[1]) / 2), foot, 1, 1.3, 'khaki', (5, 4, 3))
+        lay(c, tusk, at(3.4), at(3.4 + long * .22), at(3.4 + long * .44), 1.7, 1.9, 'chestnut', (3, 2, 1))
+        c.map(int(foot[0]) - 1, int(foot[1]) - 1, ['.B', 'Bb'], key(soul='..bB'))
     lay(c, art("""
         ...TT..
         .TTTtT.
         TTTtTTt
         .tTTTt.
-        ..tTt..""", drift='...tT'), 14, 15)
-    for x, y in ((18, 25), (25, 18), (24, 24)):
-        c.map(x - 1, y - 1, ['.B', 'Bb'], key(soul='..bB'))
+        ..tTt..""", drift='...tT'), 15, 16)
     bare(c)
 
 
 def root_large(c):
     """Dense as stone: it kept a tooth of the axe."""
     for a, b, d, r0, r1 in (((11, 14), (8, 17.4), (8.6, 22), 1.3, .55), ((19, 13), (22.6, 13), (24.4, 8.6), 1.2, .55), ((15.6, 19), (13, 22), (14.4, 25.6), 1.2, .55), ((21, 19), (24, 17.4), (26, 18.6), 1.1, .55), ((14, 9), (17.6, 8), (18.6, 4.4), 1.1, .55)):
-        lay(c, tusk, a, b, d, r0, r1, 'cocoa', (4, 3, 2))
-    lay(c, tusk, (16.6, 15), (18.6, 22.4), (25.6, 25), 4.2, .7, 'cocoa', (4, 3, 2), line=('cocoa', 1))
-    lay(c, tusk, (7.6, 7.6), (15, 9.4), (17, 15.6), 5.6, 4.2, 'cocoa', (4, 3, 2), line=('cocoa', 3))
+        lay(c, tusk, a, b, d, r0, r1, 'cocoa', (4, 3, 1))
+    lay(c, tusk, (16.6, 15), (18.6, 22.4), (25.6, 25), 4.2, .7, 'cocoa', (3, 3, 2), line=('cocoa', 1))
+    lay(c, tusk, (7.6, 7.6), (15, 9.4), (17, 15.6), 5.6, 4.2, 'cocoa', (3, 3, 2), line=('cocoa', 3))
     for x0, y0, x1, y1, t in ((13, 5, 18, 10, 4), (18, 10, 20, 15, 4), (12, 9, 16, 13, 1), (16, 13, 18, 19, 1), (11, 13, 14, 16, 1), (18, 19, 21, 22, 1), (15, 8, 18, 12, 1)):
         c.line(x0, y0, x1, y1, C('cocoa', t))
     yy, xx = np.mgrid[0:28, 0:28]
     along, over = (xx + yy - 13) / 2 ** .5, (xx - yy) / 2 ** .5
     ring = np.hypot(along / 3.9, over / 6)
-    lay(c, lambda n: n.fill(ring <= 1, 'rust', np.select([ring < .34, ring < .58, ring < .8], [4, 3, 4], 2)), line=('cocoa', 0))
+    lay(c, lambda n: n.fill(ring <= 1, 'tan', np.select([ring < .3, ring < .56, ring < .84], [2, 4, 3], 4)), line=('cocoa', 0))
     c.map(9, 8, ['..wi', '.wiI', 'wiI.', 'iI..'], key(iron='...Iiw'))
     bare(c)
 
@@ -928,6 +927,7 @@ def basket_large(c):
     lay(c, rod, arc(13.5, 14, 11, 180, 0, squash=1.08), 1, 'hide', 3)
     for x in range(3, 25, 3):
         c.shade((xx == x) & (yy < 14) & (c.c // 8 == RAMP['hide']), -1)
+    c.fill((np.abs(xx - 13.5) < 9) & (yy > 12) & (yy < 18), 'ink', 0)
     lay(c, cap, 20, 12.6, 5, 4.6, 'madder', 3, 5)
     lay(c, cap, 12, 10.4, 6.2, 6, 'umber', 3, 7)
     lay(c, cap, 6.4, 15, 4.4, 3.6, 'chestnut', 3, 2)
