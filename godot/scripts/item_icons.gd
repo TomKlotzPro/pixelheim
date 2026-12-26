@@ -110,9 +110,16 @@ static func shot(weapon: String) -> String:
 	return _look()["swings"].get(weapon, "")
 
 
-## The strip every landed blow plays.
-static func impact() -> String:
-	return _look()["impact"]
+## The strip a weapon's plain shot bursts into where it lands, in place of the
+## impact ("" for one that has none of its own).
+static func lands(weapon: String) -> String:
+	return _look()["lands"].get(weapon, "")
+
+
+## The strip a landed blow plays, and a `great` one (a crit, a finisher, one
+## that fells).
+static func impact(great := false) -> String:
+	return _look()["great_impact" if great else "impact"]
 
 
 ## A skill's English name, which the tables are keyed by, from the name the

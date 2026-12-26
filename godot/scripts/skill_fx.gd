@@ -74,11 +74,12 @@ func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds:
 
 
 ## A landed blow's small impact on whoever took it, `from` where it came
-## (EnemyWounds.take_hit, Player.take_hit), a little faint under its flash.
-func impact(who: Node2D, from: Vector2, alpha := IMPACT_ALPHA) -> void:
+## (EnemyWounds.take_hit, Player.take_hit), a little faint under its flash; a
+## `great` blow's is twice as wide.
+func impact(who: Node2D, from: Vector2, alpha := IMPACT_ALPHA, great := false) -> void:
 	if impacts_held:
 		return
-	var strip := ItemIcons.impact()
+	var strip := ItemIcons.impact(great)
 	_note(strip)
 	play(strip, who, Vector2.ZERO, alpha, who.global_position - from)
 

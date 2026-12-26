@@ -316,6 +316,26 @@ def spark():
     return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [8, 7]}
 
 
+def spark_burst():
+    """Where the staff's bolt lands: the white point opens, a ring of violet runs out of it and its wisps go out one by one."""
+    n, frames, x, y = 6, [], 15.5, 15.5
+    wisps = [(20, 13, 1.), (75, 11, .8), (130, 13.5, .95), (195, 11, .75), (250, 13, 1.), (310, 12, .85)]  # where to, how far, how thick
+    for i in range(n):
+        cel, u = Cel(32, 32), i / (n - 1)
+        if i < 2:
+            arms = [deep(cel, arc(x, y, 0, r * (.62, .95)[i], a, a), [(3.6, 3.2)[i], (2.2, 1.7)[i], .7]) for a, r, _ in wisps]
+            bands(cel, np.maximum(np.max(arms, 0), ball(cel, x, y, (5.6, 5.2)[i])), ARCANE[1:], (0, .9, 1.9, 2.7))
+        else:
+            for a, r, k in wisps:
+                go, long = r * (.62 + .5 * ease(u)), 5.5 * (1 - u)
+                bands(cel, deep(cel, arc(x, y, go - long, go, a - 18 * u, a), [.7, 2.5 * k * (1.12 - u), .7]), ARCANE[(1 if i < 4 else 0):], (0, .7, 1.5, 2.1))
+            if i < 4:  # the ring, open where it has begun to go
+                for a in (10, 130, 250):
+                    bands(cel, deep(cel, arc(x, y, 5.5 + 2.6 * i, 5.5 + 2.6 * i, a, a + (100, 62)[i - 2]), [.7, (1.7, 1.2)[i - 2], .7]), ARCANE[1:], (0, .8))
+        frames.append(clean(cel))
+    return {'frames': frames, 'fps': 20, 'glow': False, 'at': [16, 16]}
+
+
 def thunder():
     """One trunk and two arms, all elbows, that fall on the foe; its light jumps away along the ground, and where it struck a few sparks drop and a wisp of smoke goes up."""
     n, frames, foot = 8, [], 43
@@ -363,4 +383,4 @@ def thunder():
     return {'frames': frames, 'fps': 20, 'glow': False, 'at': [20, 34], 'ground': 9}
 
 
-SPELLS = {f.__name__: f() for f in (flame, embers, smoke, fireball, fire_arrow, fire_burst, divine_fire, sun_burst, light_ring, spark, thunder)}
+SPELLS = {f.__name__: f() for f in (flame, embers, smoke, fireball, fire_arrow, fire_burst, divine_fire, sun_burst, light_ring, spark, spark_burst, thunder)}

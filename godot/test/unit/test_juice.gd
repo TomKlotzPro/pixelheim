@@ -21,23 +21,6 @@ func test_each_fighter_flashes_on_its_own() -> void:
 	assert_eq([one.get_shader_parameter("heat"), two.get_shader_parameter("heat")], [0.6, null], "its own outline heats, not the pack's")
 
 
-func test_the_slash_wears_the_weapons_colour() -> void:
-	assert_eq(Juice.slash_color("staff", "epic"), Juice.ARCANE, "a staff's arc is arcane")
-	assert_eq(Juice.slash_color("sword", ""), Juice.STEEL)
-	assert_eq(Juice.slash_color("sword", "fine"), UiStyle.FINE)
-	assert_eq(Juice.slash_color("sword", "epic"), UiStyle.EPIC)
-	var arc := Juice.arc().get_image()
-	var lit := 0
-	for y in arc.get_height():
-		for x in arc.get_width():
-			if arc.get_pixel(x, y).a > 0.0:
-				lit += 1
-	assert_gt(lit, 20, "a crescent of pixels")
-	for facing: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
-		var turns := Juice.arc_turn(facing) / (PI / 2.0)
-		assert_almost_eq(turns, roundf(turns), 0.0001, "quarter turns only: the pixels stay square")
-
-
 func test_a_fallen_foe_leaves_embers_or_dust() -> void:
 	assert_ne(Juice.remains_color("fireborn"), Juice.remains_color("beasts"), "embers from the fireborn")
 	assert_ne(Juice.remains_color("undead"), Juice.remains_color("beasts"), "cold motes from the undead")

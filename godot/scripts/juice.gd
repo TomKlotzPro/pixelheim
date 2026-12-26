@@ -1,9 +1,9 @@
 class_name Juice
 ## areas: combat
 ## How a fight feels (PIX-226): a foe's outline heating as its blow comes, a
-## white flash when one lands, a death that dissolves pixel by pixel into embers, a squash and stretch on
-## the hero, and a slash's arc trailing every swing in the weapon's colour.
-## Pure helpers and constants; the fighters and the world call them.
+## white flash when one lands, a death that dissolves pixel by pixel into
+## embers, a squash and stretch on the hero. Pure helpers and constants; the
+## fighters and the world call them.
 
 const FIGHTER_SHADER := preload("res://shaders/fighter.gdshader")
 ## How long a hit's flash and a death's dissolve take.
@@ -33,16 +33,6 @@ const SPRING_SECONDS := 0.16
 ## foes still come from (FigureArt.feet says it of ours): a squash keeps them
 ## on the ground.
 const FEET := 7.0
-## The slash's arc: how far ahead of the hero, how long it lingers, and its
-## colour by the weapon in hand (a staff's arcane, a blade's by its rarity).
-const SLASH_REACH := 13.0
-const SLASH_SECONDS := 0.14
-## How far a chain's blow carries its arc across, either side (PIX-693).
-const SWEEP := 4.0
-## Over the fighters, under the world's words.
-const SLASH_Z := 5
-const STEEL := Color(0.86, 0.93, 1.0)
-const ARCANE := Color(0.72, 0.56, 1.0)
 
 
 ## A blow's weight (PIX-583), one scale for all it sets off: the hit stop
@@ -141,57 +131,6 @@ static func remains_color(family: String) -> Color:
 		"fireborn":
 			return Color(1.0, 0.55, 0.2)
 	return Color(0.86, 0.78, 0.6)
-
-
-## The slash's colour for the weapon in hand: a staff's arcane, a blade
-## white steel, gold for fine and violet for epic.
-static func slash_color(attack: String, rarity: String) -> Color:
-	if attack == "staff":
-		return ARCANE
-	match rarity:
-		"fine":
-			return UiStyle.FINE
-		"epic":
-			return UiStyle.EPIC
-	return STEEL
-
-
-static var _arcs := {}
-
-
-## A crescent of pixels sweeping across the way the hero faces (drawn facing
-## down: the caller turns it by quarter turns, so the pixels stay square).
-## Four pixels thick in the middle of the sweep and tapering to its tips
-## (PIX-583: under three it was a hairline at play zoom, lost on sand).
-## `heavy`, the finisher's (PIX-693): half as big again and thicker, on the
-## same pixels.
-static func arc(heavy := false) -> Texture2D:
-	if not _arcs.has(heavy):
-		var size := Vector2i(36, 19) if heavy else Vector2i(24, 14)
-		var near := 14.0 if heavy else 12.0
-		var most := 6.4 if heavy else 4.2
-		var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-		var middle := Vector2(size.x / 2.0, -4.0)
-		for y in size.y:
-			for x in size.x:
-				var reach := (Vector2(x + 0.5, y + 0.5) - middle).length()
-				# A band between two radii, thickest in the middle of the sweep.
-				var thick := most - absf(x + 0.5 - size.x / 2.0) / size.x * 7.0
-				if reach > near and reach < near + thick:
-					image.set_pixel(x, y, Color(1, 1, 1, 1.0 if reach < near + thick - 1.0 else 0.55))
-		_arcs[heavy] = ImageTexture.create_from_image(image)
-	return _arcs[heavy]
-
-
-## The quarter turn that points the arc (drawn facing down) along `facing`.
-static func arc_turn(facing: Vector2) -> float:
-	if facing == Vector2.UP:
-		return PI
-	if facing == Vector2.LEFT:
-		return PI / 2.0
-	if facing == Vector2.RIGHT:
-		return -PI / 2.0
-	return 0.0
 
 
 ## A frightened foe's cue (PIX-251): its "!" in a pale, cold blue instead

@@ -12,6 +12,11 @@ HERE = os.path.join(WORLD, 'hero')
 BLOWS = {'sword': 'sword', 'axe': 'sword', 'hammer': 'sword', 'dagger': 'sword', 'bow': 'bow', 'staff': 'staff', 'wand': 'staff'}
 
 
+def swung(kind, act):
+    """Whether it is in hand in that action: in its own blows, and what is swung in the leaping one too."""
+    return act == BLOWS[kind] or (act == 'slam' and BLOWS[kind] == 'sword')
+
+
 def way(angle):
     a = math.radians(angle)
     return math.cos(a), -math.sin(a)
@@ -109,28 +114,33 @@ def held(kind, h, angle, lead, sheathed=False):
 
 
 def bow(c, p):
-    """Its belly away from the archer, the string drawn to the main hand; level when they shoot towards us or away."""
+    """Its belly away from the archer, the string drawn to the main hand; level when they shoot towards us or away. Its limbs
+    close as it is drawn and spring open as it is let go, the string with them; the arrow leaves then."""
     (ox, oy), (mx, my) = p['off_hand'], p['hand']
     drawn = p['frame'] in (1, 2)
+    give = (0, 1, 2, -1)[p['frame']]  # how far the limbs' ends come to the archer
     if p['facing'] == 'side':
-        arc = [(ox - 3, oy - 9), (ox, oy - 7), (ox + 1, oy - 3), (ox + 1, oy + 3), (ox, oy + 7), (ox - 3, oy + 9)]
-        string = [(ox - 3, oy - 9), (mx + 2, my + 1) if drawn else (ox - 3, oy), (ox - 3, oy + 10)]
-        arrow = ((mx + 2, my), (ox + 8, my))
+        x, high = ox - 3 - give, 9 - (give == 2)
+        arc = [(x, oy - high), (ox, oy - 7), (ox + 1, oy - 3), (ox + 1, oy + 3), (ox, oy + 7), (x, oy + high)]
+        string = [(x, oy - high), (mx + 2, my + 1) if drawn else (x + (give < 0), oy), (x, oy + high + 1)]
+        arrow = ((mx + 2, my), (mx + 17, my))
     elif p['facing'] == 'front':
         y = oy + 1
-        arc = [(14, y - 4), (16, y - 2), (21, y), (25, y), (30, y - 2), (32, y - 4)]
-        string = [(14, y - 4), (23, my + 1 if drawn else y - 4), (33, y - 4)]
-        arrow = ((23, my + 2), (23, y + 6))
+        w, end = 9 - (give == 2), y - 4 - max(give, 0)
+        arc = [(23 - w, end), (16, y - 2), (21, y), (25, y), (30, y - 2), (23 + w, end)]
+        string = [(23 - w, end), (23, my + 1 if drawn else end + (give < 0)), (24 + w, end)]
+        arrow = ((23, my + 2), (23, my + 14))
     else:  # beyond their head, a limb on each side of it
-        y = p['chin'][1] - 13
-        arc = [(11, y + 7), (13, y + 3), (18, y), (28, y), (33, y + 3), (35, y + 7)]
-        string = [(11, y + 7), (23, y + (12 if drawn else 7)), (36, y + 7)]
-        arrow = ((23, y + 6), (23, y - 7))
+        y = p['chin'][1] - 13 + 3 * (p['frame'] == 0)
+        w, end = 12 - max(give, 0), y + 7 + max(give, 0)
+        arc = [(23 - w, end), (13, y + 3), (18, y), (28, y), (33, y + 3), (23 + w, end)]
+        string = [(23 - w, end), (23, y + 12 if drawn else end), (24 + w, end)]
+        arrow = ((23, y + 6), (23, y - 9 + 3 * give))
     for a, b in zip(string, string[1:]):
         c.line(*a, *b, C('plaster', 4))
     m = rig.limb(arc, 2)
     c.fill(m, 'timber', 3 + (m & ~move(m, 1, 0) & ~move(m, 0, 1)).astype(int))
-    if p['frame'] < 3:
+    if drawn:
         c.line(*arrow[0], *arrow[1], C('timber', 5))
         (x0, y0), (x, y) = arrow
         dx, dy = (1, 0) if x > x0 else (0, 1 if y > y0 else -1)
@@ -173,7 +183,7 @@ def weapon(kind, facing, column):
         if kind != 'bow':
             return held(kind, (x, y - 3 * (kind == 'hammer')), angle, -1)
         pts = [(14, y - 2), (18, y), (28, y), (32, y - 2)]
-    elif act == BLOWS[kind]:
+    elif swung(kind, act):
         if kind == 'bow':
             c = Cel(rig.CELL, rig.CELL)
             bow(c, p)
@@ -202,8 +212,8 @@ def behind(kind, facing):
         act, frame = rig.action(i)
         if act == 'death' and frame > 0:
             continue
-        if act == BLOWS[kind]:
-            if facing == 'back' or (act == 'sword' and frame == 0 and facing == 'side'):
+        if swung(kind, act):
+            if facing == 'back' or (act in ('sword', 'slam') and frame == 0 and facing == 'side'):
                 out.append(i)
         elif facing != 'back':
             out.append(i)
@@ -246,6 +256,8 @@ def shield(shape, facing, column):
         x, y = 8, 43 - h + h // 2
     else:
         x, y = p['off_hand']
+        if p['action'] == 'slam':  # the hand is on the hilt: it hangs on the arm
+            x, y = p['off_shoulder'][0] + (facing == 'front'), p['off_shoulder'][1] + 5
         x += {'front': 2, 'side': 3, 'back': -1}[facing]
         if shape == 'orb':
             x, y = x + {'front': 4, 'side': 5, 'back': -4}[facing], y - 9 + int(round(math.sin(column * math.pi / 2)))

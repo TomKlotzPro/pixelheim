@@ -208,6 +208,28 @@ def impact(cel, i):
     deepen(cel, LIGHT[1:], LIGHT[3])
 
 
+# What a great blow throws: the angle, how far, how long, how broad; its two longest lie along the blow and across it.
+THROWN = ((-30, 21, 17, 6), (150, 12, 12, 5), (62, 15, 12, 4.4), (-112, 15, 13, 4.6), (12, 17, 9, 3), (-68, 18, 8, 2.6), (196, 13, 8, 2.8), (100, 13, 7, 2.4))
+
+
+def great_impact(cel, i):
+    """A finisher's, a counter-blow's or the one that fells: a star twice as wide that bursts, a bow of force ahead of it."""
+    x, y, k = 20, 26, (i - 1) / 4
+    if i < 2:
+        for angle, _, long, wide in reversed(THROWN[:6]):  # still in one piece: every arm starts at the point struck
+            long *= (1.2, 1.7)[i]
+            a = np.radians(angle)
+            shard(cel, x + np.cos(a) * long / 2, y + np.sin(a) * long / 2, angle, long, wide * (1.5, 1.2)[i], LIGHT, .74)
+        cel.fill(np.hypot(*(np.mgrid[0:48, 0:48] - np.array([y, x])[:, None, None])) < (5.4, 4.6)[i], 'flame', 4)
+    else:
+        for angle, far, long, wide in THROWN:
+            a, go = np.radians(angle), 5 + far * (1 - (1 - k) ** 2)
+            shard(cel, x + np.cos(a) * go, y + np.sin(a) * go, angle, max(long * (1.15 - k), 1.6), max(wide * (1 - k), 1), LIGHT[at(i, 0, 0, 0, 1, 2):], .5)
+    if 0 < i < 4:
+        stroke(cel, arc(x, y, 14 + 4 * i, 14 + 4 * i, -82 + 6 * i, 22 - 6 * i), 0, 1, (0, 3.4, 2.2, 1)[i], LIGHT[at(i, 0, 1, 1, 2):], .5, cool=0)
+    deepen(cel, LIGHT[1:], LIGHT[3])
+
+
 # ---- blades ----
 STEEL = tones('plaster5 flame3 copper3 chest1')
 COLD = tones('plaster5 hoar3 hoar1 hoar0')
@@ -435,6 +457,7 @@ def divine_sword(cel, i):
 
 SPELLS = {
     'impact': {'frames': reel(3, 24, 24, impact), 'fps': 16, 'glow': False, 'at': [8, 14], 'way': 'turn'},
+    'great_impact': {'frames': reel(5, 48, 48, great_impact), 'fps': 18, 'glow': False, 'at': [20, 26], 'way': 'turn'},
     'slash': {'frames': reel(8, 32, 32, slash), 'fps': 18, 'glow': False, 'at': [17, 17], 'way': 'side'},
     'cleave': {'frames': reel(8, 48, 32, cleave), 'fps': 18, 'glow': False, 'at': [24, 19], 'way': 'side'},
     'crude_slash': {'frames': reel(8, 40, 48, crude_slash), 'fps': 17, 'glow': False, 'at': [21, 33], 'way': 'side', 'ground': 13},

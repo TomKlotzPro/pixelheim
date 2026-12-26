@@ -17,7 +17,7 @@ var _world: StubWorld
 ## What a blow on the hero asks of the world: its floats, its flash, the
 ## camera's shake and the screen's red edges.
 class StubSkills extends SkillFx:
-	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0) -> void:
+	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0, _great := false) -> void:
 		pass
 
 

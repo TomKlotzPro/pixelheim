@@ -35,7 +35,7 @@ var _world: StubWorld
 
 
 class StubSkills extends SkillFx:
-	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0) -> void:
+	func impact(_on: Node2D, _from: Vector2, _alpha := 0.0, _great := false) -> void:
 		pass
 
 
