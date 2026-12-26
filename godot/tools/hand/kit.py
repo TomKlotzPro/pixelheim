@@ -94,6 +94,9 @@ PAINTBOX = {
     'ivory':   ['6a5268', 'a18a84', 'd2bb9b', 'f0e0bd', 'fff9e4'],
     'gold':    ['6b2c3c', 'a34e30', 'd9852e', 'f4b63e', 'fcdb68', 'fff4b4'],
     'ember':   ['4a1a38', '6e2039', '982a3a', 'c13f38', 'e3673f', 'fba465'],
+    # the greenskins, grown up (foes_who.py): the orc's and the goblins' hide, the troll's bark and wet stone
+    'greenskin': ['27303c', '3f4d4a', '5c6c56', '818b62', 'a9ae78', 'd0cd9a'],
+    'oldhide': ['2c2740', '494452', '686459', '888271', 'aaa48c', 'cfcab0'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

@@ -1,390 +1,361 @@
 """Who the foes are: heads, coats, arms and habits, sixteen of them. The body they move is foes.py."""
 from foes import *
+from clay import Clay, Joint, Skin, fur, grit
+
+
+# ---- the goblins, in clay: one wiry back, bent, and three ways to live off others ----------------------------------------
+SCRAWN = Skin('greenskin', 1, (-.35, .02, .42, .88), group='skin')
+RAGS = Skin('cocoa', 0, (-.2, .45), rag=(.9, 2), group='rags')
+BURLAP = Skin('blackstraw', 1, (-.3, .22, .72), grain=fur(2.4, 7, .35), group='sack')
+SOOT = Skin('soot', 0, (-.3, .2, .7), rag=(.8, 2.4), group='soot')
+PICK = Skin('stone', 1, (-.1, .5), group='pick')
+POLE = Skin('blackstraw', 1, (0, .55), group='pole')
+GOBLIN_KEY = {'k': INK, **{str(t + 1): C('greenskin', t) for t in range(6)}, 'w': C('ivory', 3), 'x': C('wine', 1), 'e': (C('flame', 3), C('flame', 3)),
+              **{c: C('soot', t) for t, c in enumerate('abcd')}, **{c: C('stone', t) for t, c in enumerate('ABCDE')}, 'r': C('cocoa', 2), 'R': C('cocoa', 3)}
+EARS = {'up': rows('''44......
+                      .5544...
+                      .3155443
+                      ..311254
+                      ..2.2113
+                      .....223'''),
+        'flat': rows('''........
+                        ........
+                        4554443.
+                        .3511254
+                        ..3.2113
+                        .....223'''),
+        'down': rows('''........
+                        .....443
+                        ...45113
+                        .4551.23
+                        4512223.
+                        332.....''')}
+SPINE = list('232223')
+
+
+def edged_ear(ear):
+    """The same ear with a line round it, but for its root: in profile it lies over the shoulder and what is on it."""
+    ear = ['.' * 10] + ['.' + r + '.' for r in ear] + ['.' * 10]
+    near = lambda y, x: any(0 <= y + b < len(ear) and 0 <= x + a < 9 and ear[y + b][x + a] != '.' for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    return [''.join('k' if c == '.' and x < 9 and near(y, x) else c for x, c in enumerate(r)) for y, r in enumerate(ear)]
+
+
+BARE = {FRONT: rows('''...44443...
+                       ..4555543..
+                       .345555432.
+                       .3kk454kk1.
+                       .2eek5kee1.
+                       ..2335322..
+                       ..3k464k2..
+                       ..2kk5kk1..
+                       ..2w333w1..
+                       ...24432...'''),
+        SIDE: rows('''...3444......
+                      ..3455543....
+                      .345555554...
+                      .34455544kkk.
+                      .23345433ee4.
+                      .223344433455
+                      ..2233444.345
+                      ..1233kkkk.4.
+                      ..12334w43...
+                      ...123344....'''),
+        BACK: rows('''...34443...
+                      ..3455443..
+                      .345544432.
+                      .344444332.
+                      .234443321.
+                      .223333221.
+                      ..2222211..''')}
+BARE_FACES = {FRONT: {'shut': {4: '.2kk353kk1.'}, 'ouch': {4: '.2kk353kk1.', 7: '..2kkkkk1..', 8: '..2wkkkw1..'},
+                      'roar': {6: '..2k454k1..', 7: '.2kwkkkwk1.', 8: '..kxxxxxk..', 9: '...kwxwk...'}},
+              SIDE: {'shut': {4: '.23345433kk4.'}, 'ouch': {4: '.23345433kk4.', 8: '..1233kwkk...'},
+                     'roar': {7: '..123kwkkw.4.', 8: '..123kxxxx...', 9: '...12kwxw....'}}}
+HOOD = {FRONT: rows('''.....dc....
+                       ....ddcb...
+                       ...dDEDcb..
+                       ..rrDkCrra.
+                       .ddckBBkcba
+                       .dck1221kba
+                       .dkee2eekba
+                       .dck343kcba
+                       ..dck4kcba.
+                       ..dc3kw3ba.
+                       ...dccbba..'''),
+        SIDE: rows('''..dc.........
+                      .dddc........
+                      ..dddccbDD...
+                      ..rrrrrrkE...
+                      ..dccccbkkk..
+                      .ddccbbk22k..
+                      .ddcbbk3ee4..
+                      .dccbak333455
+                      ..dcbak34.345
+                      ..dcbbakkk.4.
+                      ...dcbb3w3...'''),
+        BACK: rows('''....dc.....
+                      ...ddcb....
+                      ..dddccb...
+                      .Rrrrrrrr..
+                      .dddcccbba.
+                      .ddccccbba.
+                      .dccccbbba.
+                      .ccccbbbaa.
+                      ..cbbbbaa..''')}
+HOOD_FACES = {FRONT: {'shut': {6: '.dkkk2kkkba'}, 'ouch': {6: '.dkkk2kkkba', 9: '..dcwkkwba.'},
+                      'roar': {8: '..dkwkkwka.', 9: '..dckxxkba.', 10: '...dckkba..'}},
+              SIDE: {'shut': {6: '.ddcbbk3kk4..'}, 'ouch': {6: '.ddcbbk3kk4..', 9: '..dcbbakwk.4.'},
+                     'roar': {8: '..dcbakkwk345', 9: '..dcbbkxxk.4.', 10: '...dcbbkwk...'}}}
+POT = {FRONT: rows('''...DEDDC...
+                      ..DEDDDCCB.
+                      .DEDDBCCCB.
+                      .DDDCBECCBA
+                      .rDDCCCCrBA
+                      EDDRDDCCCBB
+                      AkkkkkkkkkA
+                      .1ee121ee1.
+                      ..2k353k1..
+                      ..2k464k1..
+                      ..2kk5kk1..
+                      ...w332....'''),
+       SIDE: rows('''....DEDDC....
+                     ...DEDDDCCB..
+                     ..DEDDBCCCBB.
+                     ..DDDCBECCrB.
+                     .EDDRDDCCCCBB
+                     ..kkkkkkkkkkA
+                     .2233322kee1.
+                     .223344433455
+                     ..2233444.345
+                     ..1233kkkk.4.
+                     ..12334w43...
+                     ...123344....'''),
+       BACK: rows('''...DEDDC...
+                     ..DEDDDCCB.
+                     .DEDDBCCCB.
+                     .DDDCBECCBA
+                     .rDDCCCCCBA
+                     EDDDDCRCCBB
+                     AkkkkkkkkkA
+                     .234443321.
+                     .223333221.
+                     ..2222211..''')}
+ROLLED = rows('''.DEDDk.
+                 DEDDCkk
+                 DDDCrkk
+                 DDCCBkk
+                 .CCBBk.''')
+POT_FACES = {FRONT: {'shut': {7: '.1kk121kk1.'}, 'ouch': {7: '.1kk121kk1.', 10: '..2wkkkw1..'}, 'roar': {9: '..kwkkkwk..', 10: '..kxxxxxk..', 11: '...kwkwk...'}},
+             SIDE: {'shut': {6: '.2233322kkk1.'}, 'ouch': {6: '.2233322kkk1.', 10: '..1233kwkk...'}, 'roar': {9: '..123kwkkw.4.', 10: '..123kxxxx...', 11: '...12kwxw....'}}}
+
+
+def creased(clay, cel, m, v):
+    """Cloth pulled to a neck: its folds run from there, and a square of something else is sewn over a hole."""
+    top = np.argwhere(m).min(0)
+    x, y = clay.x - clay.x[m].mean(), clay.y - top[0]
+    fold = (np.abs(np.mod(np.arctan2(x, y + 3) * 5, 1) - .5) < .14) & (y < 5)
+    cel.fill(m & fold, 'blackstraw', 1)
+    cel.fill(m & (np.abs(x + 1) < 1.6) & (np.abs(y - 7) < 1.6), 'cocoa', 2 + (v > .3))
+
+
+BAG = BURLAP.like(over=creased)
+
+
+def sack(clay, at, way):
+    """Held by the neck; what is in it was somebody's. No `way`: slung over his right shoulder."""
+    if way is None:
+        neck, body = [at, at + np.array((-1.6, 3.8, .8)), at + np.array((-5, 3, 1.6))], at + np.array((-6.8, -.4, 2.4))
+        lump = np.array((-.8, -3, 1.2)), np.array((-1, -2.8, -1.6))
+    else:
+        way = np.array(way, float) / np.linalg.norm(way)
+        neck, body = [at - way * 1.6, at, at + way * 2.8], at + way * 6.6
+        lump = way * .8 + np.array((.6, -1.4, 1.8)), way * .6 + np.array((-.8, -1.2, -2))
+    clay.limb(neck, (1.2, .9, 1.9), BURLAP)
+    clay.ball(Joint(body), (4, 4.6, 4.4), BAG)
+    for at_ in lump:
+        clay.ball(Joint(body + at_), (4.2, 3.6, 4.3), BAG)
+
+
+def pick(clay, at, way):
+    """Two feet of ash and a bar of iron, one point worn shorter than the other."""
+    way = np.array(way, float) / np.linalg.norm(way)
+    down = across(clay, way)
+    to = lambda u, b=0: at + way * u + down * b
+    clay.limb([to(-4), to(9.6)], (.8, .8), POLE)
+    clay.limb([to(5.4, 7), to(8, 3.6), to(8.8, 0), to(8, -3.4), to(6.2, -5.4)], (.4, 1, 1.3, 1, .5), PICK)
+
+
+def spear(clay, at, way, back=6, long=11):
+    way = np.array(way, float) / np.linalg.norm(way)
+    down = across(clay, way)
+    to = lambda u, b=0: at + way * u + down * b
+    clay.limb([to(-back), to(long)], (.7, .7), POLE)
+    clay.sheet([to(long + 5.6), to(long + 2, 2.4), to(long - .6, 1.6), to(long - .6, -1.6), to(long + 1.4, -2.2)], Skin('stone', 2, (.2, .55), group='blade'))
+    clay.limb([to(long - 1.4), to(long - 2.8, 1), to(long - 5, 2.4)], (1.2, 1, .4), Skin('wine', 0, (.2,), group='rag'))
+
+
+def goblin(clay, f, foe, hip=(0, 0, 0), lean=.5, roll=0, twist=0, feet=((1.3, 0), (-1.3, 0)), hands=((3, 9, 4), (3, 6, -5)), way=(0, 1, 0), nod=0, look=0, face='', ears='up', fall=0, lost=None):
+    """The words are the troll's: `hands` (the right one first), `way` what it holds points, `lost`: where that lies once dropped."""
+    off = np.array((hip[0], 0, hip[2]), float)
+    hips = Joint((hip[0] - 1, 7 + hip[1], hip[2]), Joint().to(0, 0, 0, roll=roll * .5, pitch=-fall).r)
+    spine = hips.to(0, .8, 0, pitch=-lean, yaw=twist, roll=roll)
+    clay.ball(hips.to(0, 0, 0), (2, 2, 2.6), RAGS)
+    clay.limb([hips(1.4, .4, 0), hips(2, -1.6, .3), hips(1.7, -3.4, .4)], (1.4, 1.2, .6), RAGS)
+    clay.ball(spine.to(0, 2, 0), (1.8, 2.4, 2.2), foe.coat)
+    chest = spine.to(0, 4.8, 0)
+    clay.ball(chest, (2.3, 2.5, 3), foe.coat)
+    clay.ball(chest.to(-1.3, .7, 0), (2, 2.6, 2.8), foe.coat)
+    clay.limb([chest(1.4, 2.2, -2.2), chest(2.4, -.8, 0), hips(1.6, 1, 2.2)], (.6, .6, .6), RAGS.like(group='strap', rag=None))
+    if f == BACK and foe.coat is SCRAWN:
+        clay.face(chest(-3.2, -.6, 0), SPINE, GOBLIN_KEY, near=1.5)
+    skull = chest.to(2.4, 3.4 + .6 * (f == BACK), 0, pitch=lean * .8 - nod, yaw=look)
+    clay.ball(skull.to(-.6, .4, 0), (3.2, 3.4, 3.4), foe.coat.like(group='head', rag=None))
+    art = [foe.faces.get(f, {}).get(face, {}).get(j, r) for j, r in enumerate(foe.heads[f])]
+    at = skull(2.6, 0, 0) if f == FRONT else skull(1, 0, 2) if f == SIDE else skull(-2.6, 0, 0)
+    clay.face(at, art, GOBLIN_KEY, near=3, mid=(5 if f != SIDE else 5, len(art) - 5 - (f == BACK)))
+    for k in ((1,) if f == SIDE else (1, -1)):
+        left = f == SIDE or (k > 0) == (f == FRONT)
+        clay.face(skull(-.6, foe.lobe, 3.6 * k), edged_ear(EARS[ears]) if f == SIDE else EARS[ears], GOBLIN_KEY, near=(-1, 9, 5)[(FRONT, SIDE, BACK).index(f)], flip=not left, mid=(7, 4 - (f != SIDE)) if left else (0, 3))
+    for n, k in ((0, 1), (1, -1)):
+        fwd, up = feet[n]
+        thigh, ankle = hips(0, -.8, 1.6 * k), np.array((fwd - 1.2, 1.8 + up, 2.4 * k), float) + off * .3
+        knee = mix3(thigh, ankle, .5) + np.array((1.6, 0, .7 * k))
+        clay.limb([thigh, knee, ankle], (1.4, 1.2, 1), SCRAWN.like(group='leg%d' % n))
+        clay.ball(Joint(ankle + np.array((1.1, -.7, .3 * k))), (2.2, 1.1, 1.5), SCRAWN.like(group='leg%d' % n))
+        shoulder, hand = chest(.3, 1.2, 3.1 * k), np.array(hands[n], float) + off
+        elbow = mix3(shoulder, hand, .5) + np.array((-1.3, -.3, 1.2 * k))
+        clay.limb([shoulder, elbow, hand], (1.3, 1.1, 1), SCRAWN.like(group='arm%d' % n))
+        clay.ball(Joint(hand), (1.4, 1.4, 1.4), SCRAWN.like(group='fist%d' % n, base=2))
+    foe.gear(clay, *((np.array(lost[0], float), lost[1]) if lost else (np.array(hands[0], float) + off, way)))
+
+
+def stepping(i):
+    """What every goblin's legs do: quick, low, on its toes. `c`: how far ahead the right foot is, -1..1."""
+    go = i / 6 * 2 * np.pi
+    c, up = np.cos(go), lambda a: max(0, np.sin(a)) * 2.2
+    return c, dict(hip=(0, (0, -.7, .9)[i % 3], .4 * (1 if i < 3 else -1)), roll=.06 * (1 if i < 3 else -1), twist=-.2 * c, lean=(.55, .62, .55)[i % 3],
+                   feet=((3.4 * c, up(go + np.pi)), (-3.4 * c, up(go))), ears=('flat', 'up', 'down')[i % 3])
 
 
 class Goblin(Foe):
-    """All ears and nerve. He has your purse already, and hits you with it."""
-    leg, chest, neck = 4, 5, 2
-    stance, wide, arm = 2, 3, 2.7
-    trousers = sleeve = fore = fist = ('leaf', 4)
-    gait = dict(stride=3.5, lift=2, bob=1, hop=1, lean=2, swing=2)
+    """Bent under a sack as big as himself. It is full, it is heavy, and he hits with it."""
+    wide = 3                              # what a sword hits: they are modelled in clay, not put together from these
     fps = {'walk': 14, 'idle': 5}
-    blow, reach = 'overhead', 10
-    carry = {FRONT: (-.75, .1, 205, 0), SIDE: (-.35, .1, 188, 2), BACK: (.75, .1, -20, 2)}
-    neckx = 2
-    lobe = 4                              # how high over the chin the ears are fixed
-    ears = {'up': '''55.....
-                     .555...
-                     .4t555.
-                     ..4tt55
-                     ...4stt
-                     ....444''',
-            'flat': '''.......
-                     5555...
-                     .455555
-                     ..4tttt
-                     ...44st
-                     .....44''',
-            'down': '''.......
-                     ...5555
-                     .555tt5
-                     55tsst4
-                     4444444
-                     44.....'''}
-    ear = {'up': '''4.......
-                   554.....
-                   .5t54...
-                   .4sst55.
-                   ..4stt44
-                   ....4443''',
-           'flat': '''........
-                   55......
-                   .55555..
-                   .4sttt55
-                   ..44stt4
-                   ....4443''',
-           'down': '''....4555
-                   .555ttt4
-                   55sstt43
-                   4ts4443.
-                   344.....
-                   3.......'''}
-    heads = {FRONT: rows('''...5555...
-                            .55544443.
-                            5554444433
-                            5224444223
-                            4wk2442wk3
-                            4wk4554wk3
-                            4444554433
-                            kwwwwwwwwk
-                            .kwwgwwwk.
-                            ..kkkkkk..'''),
-             SIDE: rows('''...5555......
-                           .555444443...
-                           5554444444...
-                           5444444224...
-                           544444wwk44..
-                           444444wwk4554
-                           4444444445543
-                           .44kwwwwwwk3.
-                           .433kwwgwk...
-                           ..333kkkk....'''),
-             BACK: rows('''...5555...
-                           .55544443.
-                           5554444433
-                           5544444433
-                           5444444433
-                           4444444333
-                           4444443333
-                           4444433332
-                           .33333322.
-                           ..322222..''')}
-    faces = {FRONT: {'shut': [(1, 4, '44/kk'), (7, 4, '44/kk')], 'left': [(1, 4, 'kw/kw'), (7, 4, 'kw/kw')],
-                     'ouch': [(1, 3, 'k4/4k/k4'), (7, 3, '4k/k4/4k'), (0, 7, '4kkkkkkkk3/.krrrrrrk./..kkkkkk..')],
-                     'roar': [(1, 3, '42/wk/wk'), (7, 3, '24/kw/kw'), (0, 6, '4kkkkkkkk3/kwwwgwwwwk/kxrrrrrrxk/.kwwwwwwk./..kkkkkk..')]},
-             SIDE: {'shut': [(6, 4, '444/kkk')],
-                    'ouch': [(6, 3, '44k/4k4/44k'), (3, 7, '4kkkkkkk3/3krrrrk../.3kkkk..')],
-                    'roar': [(3, 6, '4kkkkkk4'), (3, 7, 'kwwwwgwk3/kxrrrrrk./3kwwwwk../.3kkkk..')]}}
-    torso = {FRONT: '''.rRRrrx.
-                       xxxxxxXX
-                       xxxxxxXX
-                       ddgdddcc
-                       xxxxxXXX
-                       x.xX.X.X''',
-             SIDE: '''.rRrr.
-                      xxxxX.
-                      xxxxXX
-                      dddgdc
-                      xxxxXX
-                      x.xX.X''',
-             BACK: '''rRRrrrrx
-                      xxxxxxXX
-                      xxxxxxXX
-                      ddddddcc
-                      xxxxxXXX
-                      x.Xx.X.X'''}
-    tail = ['''RR....
-               .rrrRR
-               ..xxrr''', '''......
-               RrrrRR
-               .xxxrr''']
-    lies = '''.5.........................
-              .55.................dcc....
-              .455.5554..........dddc....
-              ..4t5444443.xxxx4444cc..e..
-              ...4t44k4k4rrxxxXX433..eedd
-              ...55444k44RrxdxXX4444.egdc
-              .5555444k4krrxgxX..444dddcc
-              55tt44kwwk44.44xXX..dcccccb
-              4444..4kk34.4443....cc.gcb.'''
+    heads, faces, coat, lobe = BARE, BARE_FACES, SCRAWN, 1
+    gear = staticmethod(sack)
+    arc = {SIDE: (3, 11, 17, (136, 0), (60, -24)), FRONT: (0, 10, 13, (140, 255), (200, 262)), BACK: (0, 12, 15, (18, 80), (40, 85))}
 
-    def held(self, x, y, turn, p):
-        """The purse, by the neck. There is a hole in it, and a coin on its way out."""
-        self.tool(x, y, turn, [('ball', 10.8, .8, 1.5, 'flame', (4, 3, 2)), ('poly', [(-2.6, -2), (-2, 0), (-2.6, 2), (0, .8), (0, -.8)], 'timber', 4),
-                               ('poly', [(1, -1), (4, -3.4), (6, -4), (6, 4), (4, 3.4), (1, 1)], 'timber', 3), ('ball', 6.4, 0, 4, 'timber', (5, 3, 2)),
-                               ('line', 2.5, 5, 1.4, 1, 'timber', 2), ('line', 2.5, 4.4, -1.2, 1, 'timber', 2), ('line', 1, 1, 0, 3, 'red', 3)])
+    def pose(self, f, anim, i):
+        if anim == 'idle':
+            b = (0, .6, 1, .4)[i]
+            return dict(hip=(0, -.6 * b, 0), lean=.5 + .03 * b, hands=((3.4, 10.6 - .7 * b, 3.4), (2.4, 5.6 - .3 * b, -5.6)), way=None, face='shut' if i == 3 else '', look=(0, 0, .3, 0)[i], ears=('up', 'up', 'flat', 'up')[i])
+        if anim == 'walk':
+            c, go = stepping(i)
+            return dict(go, hands=((3.4, 10.6 + go['hip'][1] * 1.3, 3.4), (2.4 + 2.4 * c, 6, -5.6)), way=None)
+        if anim == 'windup':
+            return [dict(hip=(-.6, -.6, 0), lean=.3, twist=.3, hands=((-1.4, 15, 3), (1, 14, 0)), way=(-.75, .55, .1)),
+                    dict(hip=(-1, .8, 0), lean=-.1, hands=((-1.6, 18.4, 1.6), (-.8, 17.8, -.8)), way=(-.62, .78, .06), face='roar')][i]
+        if anim == 'attack':
+            if f == BACK:
+                return [dict(hip=(1, 0, 0), lean=.7, hands=((5, 16, 1), (4.6, 15.4, -1.2)), way=(.6, .72, 0), feet=((-2.4, 0), (2.4, 0)), ears='down'),
+                        dict(hip=(1.6, -.6, 0), lean=.8, hands=((6, 14, 1), (5.6, 13.4, -1.2)), way=(.8, .5, 0), feet=((-2.6, 0), (2.6, 0)), ears='down'),
+                        dict(hip=(1, -.6, 0), lean=.7, hands=((5, 13, 1), (4.6, 12.4, -1.2)), way=(.8, .4, 0), feet=((-2.4, 0), (2.4, 0)), ears='flat')][i]
+            if f == FRONT:
+                return [dict(hip=(0, .4, 0), lean=.6, hands=((5, 9.4, 3), (4.6, 8.8, .4)), way=(.6, -.6, .4), feet=((-2, 0), (2, 0)), face='roar', ears='down'),
+                        dict(hip=(0, -.4, 0), lean=.7, hands=((5, 8.2, 2.6), (4.6, 7.8, 0)), way=(.6, -.6, .24), feet=((-2, 0), (2, 0)), face='roar', ears='down'),
+                        dict(hip=(0, -.4, 0), lean=.6, hands=((4.4, 8, 2.6), (4, 7.6, 0)), way=(.6, -.56, .3), feet=((-2, 0), (2, 0)), ears='flat')][i]
+            return [dict(hip=(1, -.2, 0), lean=.62, nod=.1, hands=((6.6, 9.4, 1.6), (6.2, 8.8, -.8)), way=(.88, -.46, 0), feet=((-2.8, 0), (2.8, 0)), face='roar', ears='down'),
+                    dict(hip=(1.2, -.8, 0), lean=.78, hands=((6.8, 7, 1.6), (6.4, 6.4, -.8)), way=(.88, -.46, 0), feet=((-3, 0), (3, 0)), face='roar', ears='down'),
+                    dict(hip=(.6, -.6, 0), lean=.66, hands=((5.6, 7, 1.6), (5.2, 6.4, -.8)), way=(.86, -.46, 0), feet=((-2.6, 0), (2.6, 0)), ears='flat')][i]
+        if anim == 'hurt':
+            return dict(hip=(-1, .4, 0), lean=-.05, twist=.3, nod=-.2, hands=((-1, 13, 6), (4, 13, -5.6)), way=(-.7, .5, .4), face='ouch', ears='down', feet=((-1.6, 0), (2, 1.4)))
+        return [dict(hip=(-1.4, 2, 0), lean=-.1, twist=.3, nod=-.2, hands=((-1, 15, 6), (4, 15, -5.6)), way=(-.7, .5, .4), face='ouch', ears='down', feet=((-1.6, 2), (2, 3))),
+                dict(hip=(0, -2.6, 0), lean=.8, hands=((4, 5, 5), (5, 3, -4)), way=(-.8, .3, .3), face='ouch', ears='down', feet=((-3, 0), (-1, 0))),
+                dict(hip=(-5, -3, 0), lean=.5, fall=.7, hands=((3, 3, 5), (4, 2, -4)), face='ouch', ears='down', feet=((-6, 0), (-5, 0)), lost=((4, 5, -2), (.9, .1, 0))),
+                dict(hip=(-5, -4.4, 0), lean=.4, fall=1.1, hands=((4, 1.6, 5), (5, 1.4, -4)), face='ouch', ears='down', feet=((-6, 0), (-5, 0)), lost=((4.4, 4, -2), (.95, 0, 0)))][i]
 
-    def flap(self, p):
-        """The ears come after the rest of him."""
-        if p.anim == 'walk':
-            return ('flat', 'up', 'down')[p.i % 3]
-        if p.anim == 'idle':
-            return ('up', 'up', 'flat', 'up')[p.i]
-        return 'down' if p.anim in ('hurt', 'death', 'attack') else 'up'
+    def frame(self, f, anim, i):
+        f = SIDE if anim == 'death' and i > 1 else f
+        clay = Clay(self.cell, self.cell, (self.cell // 2, self.ground - 3), {FRONT: np.pi / 2 - .25, SIDE: 0, BACK: -np.pi / 2 - .25}[f])
+        goblin(clay, f, self, **self.pose(f, anim, i))
+        cel = clay.paint()
+        if anim == 'attack' and i < 2:
+            self.wind(cel, f, i)
+        return cel
 
-    def idle(self, f, p, i):
-        """His eyes do not stay where they are."""
-        super().idle(f, p, i)
-        if i == 2:
-            p.face = 'left'
-
-    def head(self, f, p, x, y):
-        w = self.flap(p)
-        if f == SIDE:
-            super().head(f, p, x + 1.5, y)
-            self.paste(self.ear[w], x - 5.5, y - self.lobe)
-            return
-        self.paste(self.ears[w], x - 7, y - self.lobe)
-        self.paste(self.ears[w], x + 7, y - self.lobe, flip=True, by=-1)
-        super().head(f, p, x, y)
-
-    def mid(self, f, p):
-        if f == SIDE:
-            self.paste(self.tail[p.i % 2], self.top[0] - 5, self.top[1] + 1 - (p.i % 2))
-
-    def flourish(self, f, p):
-        super().flourish(f, p)
-        if p.hit:
-            a = math.radians(p.turn)
-            for dx, dy in ((-3, -5), (2, -7), (5, -3)):
-                x, y = self.px(self.hand[0] + 6 * math.cos(a) + dx, self.hand[1] - 6 * math.sin(a) + dy)
-                self.cel.rect(int(x), int(y), int(x) + 1, int(y) + 1, C('flame', 2))
-                self.cel.dot(int(x), int(y), C('flame', 3))
+    def wind(self, cel, f, i):
+        swoosh(self, cel, f, i, self.arc[f])
 
 
 class Digger(Goblin):
-    """Came up in the wrong garden. The candle is his whole lighting, and he keeps an eye on it."""
-    skin = 'pine'
-    trousers, sleeve, fore, fist = ('timber', 1), ('pine', 4), ('pine', 4), ('pine', 4)
-    neck = 1
+    """Up from the wrong tunnel, hooded against the day. The lamp on his brow went out long ago; he never needed it."""
     fps = {'walk': 11}
-    both, reach = 5, 13
-    gait = dict(stride=3, lift=1, bob=1, lean=2, swing=1)
-    carry = {FRONT: (-1.35, .3, 108, 1), SIDE: (.2, .5, 145, 2), BACK: (1.35, .3, 72, 2)}
-    heads = {FRONT: rows('''..LLIIij..
-                            .LLIIIiij.
-                            LLIIIIiijj
-                            LIIIIIiijJ
-                            JjjjjjjjJJ
-                            4wk4554kw3
-                            4wk4554kw3
-                            4444554433
-                            .43kkwk33.
-                            ..433332..'''),
-             SIDE: rows('''..LLIIij.....
-                           .LLIIIiij....
-                           LLIIIIiijj...
-                           LIIIIIiijJ...
-                           JjjjjjjjJJJ..
-                           444444wwk44..
-                           444444wwk4554
-                           4444444445543
-                           .444433kkwk3.
-                           ..4333332....'''),
-             BACK: rows('''..LLIIij..
-                           .LLIIIiij.
-                           LLIIIIiijj
-                           LIIIIIiijJ
-                           JjjjjjjjJJ
-                           4444444433
-                           4444444333
-                           4444443333
-                           .44433332.
-                           ..322222..''')}
-    faces = {FRONT: {'shut': [(1, 5, '44/kk'), (7, 5, '44/kk')], 'left': [(1, 5, 'wk/ww'), (7, 5, 'kw/ww')],
-                     'ouch': [(1, 5, '4k/k4'), (7, 5, 'k4/4k'), (2, 8, 'kkkkkk/.krrk.')],
-                     'roar': [(1, 8, 'kwkkkkwk/kxrrrrxk/.kkkkkk.')]},
-             SIDE: {'shut': [(6, 5, '444/kkk')], 'ouch': [(6, 5, '44k/kk4'), (5, 8, 'kkkkk')],
-                    'roar': [(5, 8, 'kwkkkwk/kxrrrk./3kkkk..')]}}
-    torso = {FRONT: '''.44kk43.
-                       ed4443dc
-                       ed4433dc
-                       ed4433cc
-                       ddcggccb
-                       b.cb.b.b''',
-             SIDE: '''.4443.
-                      eddd4.
-                      edddc4
-                      eddccc
-                      ddcgcb
-                      bb.b.b''',
-             BACK: '''.dddddc.
-                      eedddddc
-                      eedddccc
-                      edddcccc
-                      ddcccccb
-                      b.bb.b.b'''}
-    candle = {0: '''.+.
-                    .*.
-                    .w.
-                    WwV
-                    W.V''', 1: '''+..
-                    .*.
-                    .w.
-                    WwV
-                    W.V'''}
-    planted = (15, -10, -86)
-    lies = '''..........ff..........
-              .........kddc.........
-              .....LLIIiik..........
-              ....LLIIIIiijj........
-              ....LIIIIIIiijJ.......
-              ...IIIIIIiiiijjJ......
-              ..dcJjjjjjjjjJJdcc....
-              .ddccckkkkkkkkccccc...
-              dddcccccccccccccccbb..
-              .bbbbbbbbbbbbbbbbbb...'''
+    heads, faces, coat, lobe = HOOD, HOOD_FACES, SOOT, -.6
+    gear = staticmethod(pick)
 
-    def held(self, x, y, turn, p):
-        self.tool(x, y, turn, [('line', -5, 7, 0, 1, 'timber', 4), ('poly', [(6, -2), (10, -2), (12, 0), (10, 2), (6, 2)], 'stone', 3),
-                               ('poly', [(-6.5, -1.7), (-5.5, -1.7), (-5.5, 1.7), (-6.5, 1.7)], 'timber', 4)])
-
-    def head(self, f, p, x, y):
-        w = self.flap(p)
-        if f == SIDE:
-            Foe.head(self, f, p, x + 1.5, y)
-            self.paste(self.ear[w], x - 5.5, y - 1)
-        else:
-            self.paste(self.ears[w], x - 7, y - 1)
-            self.paste(self.ears[w], x + 7, y - 1, flip=True, by=-1)
-            self.paste('.RrR\nrrrx\nxxxX', x + 2.5, y - 9)
-            Foe.head(self, f, p, x, y)
-        if f == SIDE:
-            self.paste('RR..\nrrrr\n.xxx', x - 2.5, y - 9)
-        self.paste(self.candle[p.i % 2], x - 1.5 if f != SIDE else x + .5, y - 8)
-
-    mid = Foe.mid
-
-    flourish = Foe.flourish
+    def pose(self, f, anim, i):
+        way = (-.95, .3, .1) if f == SIDE else (-.4, .8, .46)
+        if anim in ('idle', 'walk'):
+            p = super().pose(f, anim, i)
+            c, bob = np.cos(i / 6 * 2 * np.pi) if anim == 'walk' else 0, p['hip'][1]
+            return dict(p, hands=((.8, 11 + bob, 4.6) if f == SIDE else (3, 10.4 + bob, 4.6), (2.4 + 2 * c, 5.8 + .5 * bob, -5.4)), way=way)
+        if anim == 'windup':
+            return [dict(hip=(-.6, -.6, 0), lean=.3, twist=.3, hands=((-1, 15, 2.6), (2, 13, 0)), way=(-.5, .7, .5)),
+                    dict(hip=(-1, .8, 0), lean=-.1, hands=((-2, 17, 1.6), (-.4, 16, -.8)), way=(-.78, .52, .4), face='roar')][i]
+        if anim == 'attack':
+            if f == BACK:
+                return dict(super().pose(f, anim, i), way=((.4, .76, .42), (.6, .66, .5), (.6, .56, .56))[i])
+            return dict(super().pose(f, anim, i), way=((.94, -.3, 0), (.84, -.54, 0), (.8, -.56, 0))[i] if f == SIDE else ((.5, -.3, .8), (.5, -.62, .6), (.5, -.62, .6))[i])
+        if anim == 'hurt':
+            return dict(super().pose(f, anim, i), way=(-.5, .8, .4))
+        return dict(super().pose(f, anim, i), **({'way': (-.5, .8, .4)} if i < 2 else {'lost': (((13, 9, -3), (-.24, -.97, 0)), ((14.6, 7.6, -3), (.2, -.98, 0)))[i - 2]}))
 
 
 class Spear(Goblin):
-    """The helmet is a size too large. He charges where it points."""
+    """The pot came off somebody's fire, the rag off somebody. Two eyes under a rim, and a yard of old iron before them."""
     cell, ground = 64, 54
-    skin = 'pine'
-    trousers = sleeve = fore = fist = ('pine', 4)
     fps = {'walk': 13}
-    blow, both, reach = 'thrust', 5, 15
-    key = {'A': C('water', 5), 'B': C('water', 4), 'C': C('water', 3), 'E': C('water', 2)}
-    neck = 1
-    tweak = {(FRONT, 0): dict(hand=(-.4, -.3), turn=-70, off=(.3, .2), short=.9, level=1, offlevel=1),
-             (FRONT, 1): dict(hip=(0, 0), head=(1, -1), hand=(-.7, -.7), turn=-60, off=(.3, .1), short=1.1, level=1, offlevel=1),
-             (FRONT, 2): dict(hand=(-.1, .5), turn=-89, short=.75, level=1, offlevel=1),
-             (FRONT, 3): dict(hand=(0, .55), turn=-90, short=.66, level=1, offlevel=1),
-             (FRONT, 4): dict(hand=(-.2, .3), turn=-88, level=1, offlevel=1),
-             (BACK, 0): dict(hand=(.6, .3), turn=56, off=(-.3, .3), level=0, offlevel=0),
-             (BACK, 1): dict(chest=(-1, 0), hand=(.35, .5), turn=42, off=(-.6, .6), level=0, offlevel=0)}
-    gait = dict(stride=3.5, lift=2, bob=1, hop=1, lean=2, swing=1)
-    carry = {FRONT: (-1.45, .75, 90, 2), SIDE: (.1, .45, 24, 2), BACK: (1.45, .75, 90, 2)}
-    idle = Foe.idle
-    heads = {FRONT: rows('''...AABB...
-                            .AAABBBCC.
-                            AAABBBBCCC
-                            AABBBBBCCE
-                            gGGGggggyy
-                            qgggyyyyyq
-                            4444554433
-                            4445555433
-                            .kwwwwwwk.
-                            ..krRRrk..'''),
-             SIDE: rows('''...AABB......
-                           .AAABBBCC....
-                           AAABBBBCCC...
-                           AABBBBBBCCE..
-                           gGGGggggggyy.
-                           qgggyyyyyyyyq
-                           44444444444554
-                           44444444455543
-                           .4433kwwwwwk3.
-                           ..433.krRRk...'''),
-             BACK: rows('''...AABB...
-                           .AAABBBCC.
-                           AAABBBBCCC
-                           AABBBBBCCE
-                           gGGGggggyy
-                           qgggyyyyyq
-                           4444444433
-                           4444443333
-                           .44433332.
-                           ..322222..''')}
-    faces = {FRONT: {'roar': [(1, 8, 'kwwwwwwk/kxrRRrxk/.kwwwwk.')], 'ouch': [(1, 8, '3kkkkkk3/.krrrrk.')]},
-             SIDE: {'roar': [(5, 8, 'kwwwwwk3/kxrRRrk./3kwwwk..')], 'ouch': [(5, 8, '3kkkkkk3/.krrrk..')]}}
-    torso = {FRONT: '''.544443.
-                       54544433
-                       44444433
-                       ddgdddcc
-                       rrrrrxxx
-                       r.rx.x.x''',
-             SIDE: '''.5444.
-                      54444.
-                      544433
-                      dddgdc
-                      rrrrxx
-                      r.rx.x''',
-             BACK: '''.544443.
-                      54444433
-                      44444333
-                      ddddddcc
-                      rrrrrxxx
-                      r.xr.x.x'''}
-    planted = (17, -15, -80)
-    lies = '''....RRRr....................
-              ...Rr.rrr...................
-              ......AABB..................
-              ....AAABBBCC................
-              ...AAABBBBCCC...............
-              ...AABBBBBCCE............44.
-              ..gGGGGggggyyy.5444rrr..4443
-              .55.4444444433544443rrxx4433
-              54444k44k443344444433rxx.44.
-              4444.4rrrk333444443333x44433
-              ......4433....443..33....33.'''
+    lobe = -1.4
 
-    def ease(self, f, anim, i):
-        """In one hand while nothing happens; both when he means it."""
-        p = super().ease(f, anim, i)
-        p.free = f != SIDE and anim in ('idle', 'walk')
-        return p
+    def gear(self, clay, at, way):
+        spear(clay, at, way, *self.shaft)
+        if self.heads is BARE:
+            clay.face(at + np.array((-7.4, 2 - at[1], 9)), ROLLED, GOBLIN_KEY, near=20)
 
-    def held(self, x, y, turn, p):
-        """Coming at us, the point is the near end: larger. The shaft goes over his shoulder, then behind him."""
-        near = self.f == FRONT and p.anim in ('windup', 'attack')
-        w = 2.8 if near else 1.6
-        tail = -9 if not near else -13 if p.anim == 'windup' else -2
-        self.tool(x, y, turn, [('line', tail, 11, 0, 1 + near, 'timber', 4), ('line', 8.5 - near, 11, 0, 2 + near, 'red', 2),
-                               ('poly', [(11, -w), (13, -w), (17 + near, 0), (13, w), (11, w)], 'stone', 4)])
+    shaft = (7, 11)                       # behind the hand, before it
 
-    def head(self, f, p, x, y):
-        plume = '''RRR.....
-                   .rrRRRR.
-                   ..rrrrRR
-                   ...xx.rr''' if p.i % 2 == 0 else '''..RRRRR.
-                   RRrrrrRR
-                   .xx..xrr'''
-        w = self.flap(p)
-        if f == SIDE:
-            self.paste(plume, x - 4, y - 8)
-            Foe.head(self, f, p, x + 1.5, y)
-            self.paste(self.ear[w], x - 5.5, y)
-        else:
-            self.paste(self.ears[w], x - 7, y - 1)
-            self.paste(self.ears[w], x + 7, y - 1, flip=True, by=-1)
-            Foe.head(self, f, p, x, y)
-            self.paste('.RR.\nRRrr\nRrrx\n.rx.' if f == FRONT else '.RR.\nRRrr\nRrrx\nrrxx\nrrx.\n.x..', x, y - 8 + 2 * (f == BACK))
+    def pose(self, f, anim, i):
+        if anim in ('idle', 'walk'):
+            p = super().pose(f, anim, i)
+            bob = p['hip'][1]
+            if f == SIDE:
+                return dict(p, hands=((.4, 6.6 + bob, 4), (5.6, 7 + bob, 1.4)), way=(.99, .1, -.06))
+            return dict(p, hands=((2.6, 9 + bob, 5.6), (3.4, 6 + .5 * bob, -4.4)), way=(0, 1, .06))
+        if anim == 'windup':
+            way = {FRONT: (.6, -.75, -.1), SIDE: (1, .02, -.02), BACK: (.55, .8, -.1)}[f]
+            return [dict(hip=(-1, -.4, 0), lean=.5, twist=.3, hands=((-1, 6.4, 4), (4, 6.4, 1)), way=way),
+                    dict(hip=(-2, -1, 0), lean=.4, twist=.4, hands=((-2.6, 5.8, 4), (3, 5.8, 1)), way=way, face='roar', feet=((-2, 0), (2, 0)))][i]
+        if anim == 'attack':
+            way = {FRONT: (.6, -.75, 0), SIDE: (1, -.02, 0), BACK: (.55, .8, 0)}[f]
+            k = (1, 1.3, .3)[i]
+            return dict(hip=(2 * k if f == SIDE else .4 * k, -1.4, 0), lean=.9, hands=((4 + 1.6 * k, 6.8, 2.4), (8.4 + 1.6 * k, 6.8, .4)) if f == SIDE else ((4, 9 + 4 * (f == BACK), 2), (6, 8 + 7 * (f == BACK), .6)), way=way,
+                        feet=((-3.6, 0), (3, 0)), face='roar' if i < 2 else '', ears='down')
+        if anim == 'hurt':
+            return dict(super().pose(f, anim, i), way=(-.4, .85, .4))
+        return dict(super().pose(f, anim, i), **({'way': (-.4, .85, .4)} if i < 2 else {'lost': (((17, 14, -3), (.2, -.98, 0)), ((18, 12.6, -3), (.1, -.99, 0)))[i - 2]}))
 
-    mid = Foe.mid
+    def frame(self, f, anim, i):
+        self.heads, self.faces = (BARE, BARE_FACES) if anim == 'death' and i > 1 else (POT, POT_FACES)
+        return super().frame(f, anim, i)
 
-    flourish = Foe.flourish
+    def wind(self, cel, f, i):
+        """Two streaks beside the thrust."""
+        for k in (-1, 1):
+            for n in range(7 - 2 * i):
+                x, y = {SIDE: (16 + n + 2 * i, 8 + 4.5 * k), FRONT: (4.5 * k, -1 - n), BACK: (4.5 * k, 24 + n)}[f]
+                x, y = int(self.cell / 2 + x), int(self.ground - y)
+                if not cel.a[y, x]:
+                    cel.dot(x, y, self.trail[n < 3])
 
 
 class Skeleton(Foe):
@@ -502,155 +473,185 @@ def sword(foe, x, y, turn, long):
                           ('poly', [(.5, -2.4), (1.5, -2.4), (1.5, 2.4), (.5, 2.4)], 'flame', 2)])
 
 
+# ---- the orc, in clay ----------------------------------------------------------------------------------------------
+def rusted(clay, cel, m, v):
+    """Old iron: rust eats it from below, in patches."""
+    cel.fill(m & (noise(clay.h, clay.w, 2.6, 12) > .7) & (v < .3), 'cocoa', 2)
+
+
+GREEN = Skin('greenskin', 1, (-.3, .08, .5, .88), group='skin')
+PELT = Skin('hide', 0, (-.35, .22, .78), rag=(2.8, 3.4), grain=fur(1.6, 5, .45), group='pelt')
+IRON = Skin('blackiron', 1, (-.1, .42, .86), over=rusted, group='iron')
+HARNESS = Skin('cocoa', 0, (-.3, .5), group='harness')
+HAFT = Skin('blackstraw', 1, (0, .6), group='haft')
+CREST = Skin('jet', 0, (.1, .7), rag=(.8, 2.4), group='crest')
+
+
+def edged(clay, cel, m, v):
+    """A blade: dark where it is forged, bright where it is ground."""
+    cel.fill(m, 'stone', 1 + (clay.ly > 3.4) + 2 * (clay.ly > 6.9))
+
+
+BLADE = Skin('stone', 1, (), over=edged, group='blade')
+ORC_KEY = {'k': INK, **{str(t + 1): C('greenskin', t) for t in range(6)}, 'w': C('ivory', 3), 'v': C('ivory', 1), 'e': (C('flame', 2), C('flame', 2)), 'b': C('ivory', 1), 's': C('greenskin', 5)}
+ORC_FACE = {
+    FRONT: rows('''....23332....
+                   ..234444332..
+                   .24555554443.
+                   .45555555s33.
+                   .44555545s43.
+                   .21345531s12.
+                   .31ke151bk13.
+                   .232115112s2.
+                   2343245423s32
+                   344w14541w332
+                   344w22122w332
+                   245wkkkkkw321
+                   .24444443321.
+                   ..345544332..
+                   ...2333322...'''),
+    SIDE: rows('''...23333.....
+                  ..2444443....
+                  .234555554...
+                  .2344555555..
+                  .234444455...
+                  .23344431k3..
+                  .2334443ke4..
+                  .223344421445
+                  .123344433455
+                  ..2234443w34.
+                  ..2234443wkk.
+                  ..12345554w..
+                  ...12344443..
+                  ....223332...''')}
+ORC_FACES = {
+    FRONT: {'shut': {6: '.32kk151kk23.'}, 'roar': {10: '243wkkkkkw321', 11: '132vkxxxkv221', 12: '.123kxxxk321.', 13: '..23kkkkk21..', 14: '..123333221..'}},
+    SIDE: {'shut': {6: '.2334443kk4..'}, 'roar': {9: '..2234443kkk.', 10: '..223443wkxk.', 11: '..122345wkkk.', 12: '...1234555w..', 13: '....1234443..'}}}
+ORC_KEY['x'] = C('wine', 1)
+
+
+def across(clay, way):
+    """Square to `way` on the picture, and down: where a blade's edge hangs whichever way its haft goes."""
+    x, y = (clay.view @ way)[:2]
+    x, y = (-y, x) if x <= 0 else (y, -x)
+    return clay.view.T @ np.array((x, y, 0.)) / max(.3, np.hypot(x, y))
+
+
+def cleaver(clay, at, way, long=13):
+    """A butcher's blade on a cart's axle."""
+    way = np.array(way, float) / np.linalg.norm(way)
+    down = across(clay, way)
+    to = lambda u, b=0: at + way * u + down * b
+    clay.limb([to(-5), to(long + 1.5)], (1, 1), HAFT)
+    clay.sheet([to(long - 1.5, 0), to(long - 6, .4), to(long - 7.5, 5.6), to(long - 5, 7.6), to(long + .5, 7.4), to(long + 3, 5), to(long + 1, .4)], BLADE)
+
+
+def orc(clay, f, hip=(0, 0, 0), lean=.34, roll=0, twist=0, feet=((0, 0), (0, 0)), hands=((1.5, 9, 10.5), (3.5, 8, -10)), way=(0, .8, .5), nod=0, look=0, face='', fall=0, puff=0, lost=None):
+    """The words are the troll's: `feet`, `hands` (the right one first), `way` the blade's haft points, `fall` on his face, `lost` the blade out of his hand."""
+    hips = Joint((hip[0] - 2.8, 8.2 + hip[1], hip[2]), Joint().to(0, 0, 0, roll=roll * .5, pitch=-fall).r)
+    spine = hips.to(0, 1, 0, pitch=-lean, yaw=twist, roll=roll)
+    clay.ball(hips.to(0, -.4, 0), (4.4, 3.4, 5.6), HARNESS)
+    clay.ball(spine.to(0, 4.4, 0), (4.6, 5, 6.2), GREEN)
+    clay.ball(spine.to(.2, 1, 0), (5, 1.5, 6.4), IRON.like(group='belt'))
+    clay.limb([hips(3.2, 1, 0), hips(3.8, -2, 0), hips(3.6, -4.6, .4)], (2, 1.7, .8), PELT.like(group='flap'))
+    clay.face(hips(5.4, 1.4, 0), ['oOo', 'ooq'], {'o': C('blackiron', 3), 'O': C('blackiron', 4), 'q': C('blackiron', 2)}, near=2)
+    chest = spine.to(.2, 9.6, 0)
+    clay.ball(chest, (5 + puff * .5, 5, 8 + puff), GREEN)
+    clay.ball(chest.to(-1.2, 1.8, 0), (4.6, 3.4, 8), PELT.like(rag=(1.4, 3.4)))
+    clay.ball(chest.to(-3.4, -2.4, 0), (3.2, 7.4, 6.8), PELT)
+    clay.limb([chest(3.6, 3, 5.5), chest(5.6 + puff * .5, -1, 0), chest(4.6, -5, -4.5)], (.9, .9, .9), HARNESS.like(group='strap'))
+    for k in (1, -1)[:1 if f == SIDE else 2]:
+        pad = chest.to(-.2, 3, 8.4 * k, roll=.3 * k)
+        clay.ball(pad, (4.2, 3.3, 3.8), IRON.like(group='pad%d' % k))
+        for a, s in ((2.8, -1.6), (3.2, 1.2), (-2.8, -1.6), (-3.2, 1.2)):
+            clay.face(pad(a, 1, s), ['o'], {'o': C('blackiron', 4)}, near=1.2, mid=(0, 0))
+    head = chest.to(4.2, 4.4, 0, pitch=lean * .9 - nod, yaw=look)
+    skull = GREEN.like(group='face', base=1)
+    clay.ball(head.to(0, 1, 0), (4, 3.9, 4.1), skull)
+    clay.ball(head.to(1, -2.4, 0), (3.6, 2.6, 4.6), skull)
+    if f != BACK:
+        art = [ORC_FACES[f].get(face, {}).get(j, r) for j, r in enumerate(ORC_FACE[f])]
+        clay.face(head(4, 0, 0) if f == FRONT else head(1, 0, 3), art, ORC_KEY, near=3, mid=(6, 7) if f == FRONT else (6, 7))
+    clay.limb([head(1.6, 5, 0), head(-1.6, 6, 0), head(-4.6, 4, 0), head(-6, .4, 0)], (.8, 1.7, 1.5, .8), CREST)
+    for k in (1, -1):
+        clay.limb([head(-.8, 1, 3.8 * k), head(-2.4, 2.8, 6.8 * k)], (1.4, .4), GREEN.like(group='ear%d' % k))
+    for n, k in ((0, 1), (1, -1)):
+        fwd, up = feet[n]
+        ankle = np.array((fwd - 1.8, 3 + up, 4.6 * k), float)
+        thigh = hips(0, -1, 3.6 * k)
+        knee = mix3(thigh, ankle, .5) + np.array((1.8, 0, .7 * k))
+        clay.limb([thigh, knee, ankle], (3.2, 2.7, 2.2), HARNESS.like(group='leg%d' % n))
+        clay.limb([mix3(knee, ankle, .4), ankle], (2.7, 2.5), PELT.like(group='shin%d' % n, rag=(1, 2.4)))
+        foot = Joint((fwd - .4, 1.8 + up, 4.8 * k), Joint().to(0, 0, 0, pitch=.08 * up).r)
+        clay.ball(foot, (3.6, 1.9, 2.7), HARNESS.like(group='foot%d' % n))
+        clay.ball(foot.to(2.6, -.1, 0), (1.8, 1.5, 2.1), IRON.like(group='toe%d' % n, over=None))
+        shoulder, hand = chest(.4, 1.6, 8 * k), np.array(hands[n], float) + (hip[0], 0, hip[2])
+        elbow = mix3(shoulder, hand, .48) + np.array((-2, 0, 1.6 * k))
+        clay.limb([shoulder, elbow], (3, 2.6), GREEN.like(group='arm%d' % n))
+        clay.limb([elbow, hand], (2.7, 2.4), GREEN.like(group='fore%d' % n))
+        clay.limb([mix3(elbow, hand, .3), mix3(elbow, hand, .72)], (3, 2.9), IRON.like(group='brace%d' % n))
+        clay.ball(Joint(hand), (2.6, 2.5, 2.6), GREEN.like(group='fist%d' % n))
+    if lost:
+        cleaver(clay, np.array(lost[0], float), lost[1])
+    else:
+        cleaver(clay, np.array(hands[0], float) + (hip[0], 0, hip[2]), way)
+
+
 class Orc(Foe):
-    """Broad. He roars so hard that his helmet leaves him."""
+    """A slab of shoulders under a bear's hide, with an old scar through one eye. He speaks once, and then all of them hit harder."""
     cell, ground = 64, 54
-    skin = 'pine'
-    leg, chest, neck = 5, 10, 4
-    stance, wide, arm = 4, 7, 5
-    legw, armw = 4, 4
-    trousers, sleeve, fore, fist = ('timber', 2), ('pine', 3), ('pine', 3), ('pine', 4)
-    gait = dict(stride=4, lift=4, bob=1, stamp=1, sway=1, lean=2, swing=1)
+    wide, armw = 7, 4                     # what a sword hits: he is modelled in clay, not put together from these
     fps = {'walk': 7, 'idle': 3}
-    blow, reach = 'overhead', 15
-    carry = {FRONT: (-.95, .8, 130, 2), SIDE: (.1, .4, 142, 1), BACK: (.95, .8, 50, 2)}
-    neckx, near = 4, -3
-    chin = True
-    helm = '''....jIiJ....
-              ..jjjIiJJl..
-              .jjjjIiJJJl.
-              .jjjjIiJJJl.
-              IIIIIiiiiijj
-              KkkkkkkkkkkK'''
-    heads = {FRONT: rows('''..54444443..
-                            .5444444433.
-                            544444444433
-                            522444444223
-                            54wk4554kw43
-                            44kk5445kk33
-                            445433334543
-                            5w4kkkkkk4w4
-                            5wwkwkkwkww4
-                            4wwkrrrrkww3
-                            .44kkkkkk43.
-                            ..34444433..'''),
-             SIDE: rows('''..54444443...
-                           .5444444443..
-                           54444444443..
-                           54444444224..
-                           544444444wk4.
-                           4444444444k554
-                           44444444433554
-                           4433443kkkkk3.
-                           .433ww3kwkkwk.
-                           .3333wkrrrwk..
-                           ..333333kkk...
-                           ....33332.....'''),
-             BACK: rows('''..54444443..
-                           .5444444433.
-                           544444444433
-                           544444444433
-                           544444444433
-                           444444444433
-                           444444444333
-                           444444443333
-                           344444433332
-                           333333333322
-                           .3333333222.
-                           ...333222...''')}
-    faces = {FRONT: {'shut': [(2, 4, '44'), (8, 4, '44')],
-                     'ouch': [(2, 3, 'k4/4k/k4'), (8, 3, '4k/k4/4k')],
-                     'roar': [(1, 3, '4k44444k44/44k4554k43/4kk5445kk3'), (0, 6, '4kkkkkkkkkk3/wkwwkkkkwwkw/wwkxxxxxxkww/3wkxrRRrxkw2/.kkrRRRRrkk./.3kwkrrkwk2./..3kkkkkk2..')]},
-             SIDE: {'shut': [(9, 4, '44')], 'ouch': [(8, 3, '4k4/k44/4k4')],
-                    'roar': [(8, 3, 'k44/4kk/44k'), (6, 6, '4kkkkkk4/kwkkkkwk/kxxxxxxk/wkrRRRk./wwkrRRk./3kwkkwk./.3kkkk..')]}}
-    torso = {FRONT: '''....333333....
-                       ..5444444433..
-                       .544444444433.
-                       54444444444333
-                       44444444444333
-                       .444444444333.
-                       .444444443333.
-                       .cddccccccbba.
-                       .ccddLIicccba.
-                       ..bccLjibbba..
-                       ..bbbbbaaaa...''',
-             SIDE: '''....3333......
-                      ..54444443....
-                      .5444444444...
-                      544444444443..
-                      5444444444443.
-                      54444444444433
-                      54444444444433
-                      .4444444444433
-                      .cdddccccLibbb
-                      .ccddddcccibba
-                      ..bccccbbbbba.
-                      ...bbbbbaaaa..''',
-             BACK: '''....333333....
-                      ..5444444433..
-                      .544444444433.
-                      54444443444333
-                      54444443444333
-                      .444444344333.
-                      .444444443333.
-                      .cddccccccbba.
-                      .cccddcccccba.
-                      ..bccccbbbba..
-                      ..bbbbbaaaa...'''}
-    planted = (18, -13, -76)
-    lies = '''...............................
-              .....jIi.......................
-              ...jjjIiJ...44444..............
-              ..jjjjIiJJ5444444443...........
-              .IIIIiiij544444444443....dd....
-              .........54444444444433.dddc.dd
-              ....5444354444444444433.dddcddd
-              ...5444444cdddcccccccbbbccccddc
-              ..34k4k443ccddcLIicccbbbbb.ddcc
-              ..544k44443ccccLJibbbb3bbbbbccb
-              ..5k4k444434444443333333.bbb.bb
-              ..wkrrkw33.44433..333..........
-              ...3rr3........................'''
 
-    def foot(self, f, x, y, near):
-        if f == SIDE:
-            self.paste('dddcc.\nccccbb', x + 1, y, by=-(not near))
-        else:
-            self.paste('ddcb\nccbb', x, y)
+    def pose(self, f, anim, i):
+        rest = ((1.5, 9, 10.5), (3.5, 8, -10))
+        carry = (-.62, .74, .2) if f == SIDE else (-.1, .8, .52)
+        if anim == 'idle':
+            b = (0, .7, 1, .4)[i]
+            return dict(hip=(0, -.5 * b, 0), puff=.6 * b, lean=.34 + .02 * b, nod=(0, .02, .05, 0)[i], face='shut' if i == 3 else '', hands=rest, way=carry)
+        if anim == 'walk':
+            go = i / 6 * 2 * np.pi
+            c = np.cos(go)
+            up = lambda a: max(0, np.sin(a)) * 3
+            return dict(hip=(0, (0, -1.2, .8)[i % 3], (.9 if i < 3 else -.9) * (.4, 1.2, 1)[i % 3]), roll=(.06 if i < 3 else -.06), twist=-c * .2, lean=(.36, .44, .38)[i % 3],
+                        nod=(0, -.06, 0)[i % 3], feet=((4.4 * c, up(go + np.pi)), (-4.4 * c, up(go))), hands=((1.5 - 3 * c, 9, 10.5), (3.5 + 4 * c, 8 + abs(c), -10)), way=carry)
+        if anim == 'windup':
+            return [dict(hip=(-1, -1, 0), lean=.3, twist=.3, hands=((-3, 19, 9), (4, 17, 1)), way=(-.6, .75, .25), nod=.05),
+                    dict(hip=(-1, 1, 0), lean=-.06, hands=((-4, 28, 4), (-1, 27, -3)), way=(-.8, .58, .12), nod=.1, face='roar')][i]
+        if anim == 'attack':
+            if f == BACK:
+                return [dict(hip=(1, 0, 0), lean=.4, hands=((6, 24, 4), (5, 22, -3)), way=(.5, .85, 0), feet=((-2, 0), (2, 0))),
+                        dict(hip=(2, -1, 0), lean=.5, hands=((8, 20, 4), (7, 18, -3)), way=(.72, .7, 0), feet=((-2, 0), (2, 0))),
+                        dict(hip=(1, -1, 0), lean=.46, hands=((7, 19, 4), (6, 16, -3)), way=(.72, .7, 0), feet=((-2, 0), (2, 0)))][i]
+            near = f == FRONT
+            return [dict(hip=(1, -1, 0), lean=.6, hands=((9 - 4 * near, 14, 3 + 5 * near), (7 - 2 * near, 12, -4 + 4 * near)), way=(.96, -.22, 0), feet=((-3, 0), (3, 0)), face='roar'),
+                    dict(hip=(1, -2, 0), lean=.7, hands=((9 - 4 * near, 10, 3 + 5 * near), (7 - 2 * near, 9, -4 + 4 * near)), way=(.94, -.36, 0), feet=((-3, 0), (3, 0)), face='roar'),
+                    dict(hip=(0, -1.6, 0), lean=.62, hands=((7 - 2 * near, 10, 4 + 4 * near), (6 - near, 9, -4 + 4 * near)), way=(.9, -.4, 0), feet=((-3, 0), (3, 0)))][i]
+        if anim == 'hurt':
+            return dict(hip=(-1, 0, 0), lean=-.1, twist=.25, nod=-.2, look=.25, hands=((1, 17, 13), (4, 19, -12)), way=(-.4, .8, .4), face='shut', feet=((-2, 0), (2, 1)))
+        return [dict(hip=(-1, 1.5, 0), lean=-.16, twist=.25, nod=-.25, hands=((1, 18, 13), (4, 20, -12)), way=(-.4, .8, .4), face='shut', feet=((-2, 1), (2, 2))),
+                dict(hip=(0, -4, 0), lean=.6, nod=.1, hands=((5, 5, 11), (7, 4, -9)), way=(-.5, .7, .4), face='shut', feet=((-4, 0), (-1, 0))),
+                dict(hip=(-5, -4, 0), lean=.4, fall=.8, nod=-.3, hands=((9, 5, 10), (11, 4, -9)), lost=((13, 20, -9), (-.3, -.9, 0)), face='shut', feet=((-8, 0), (-6, 0))),
+                dict(hip=(-5, -5.4, 0), lean=.3, fall=1.12, nod=-.4, hands=((10, 2.6, 11), (12, 2.6, -9)), lost=((17, 14, -7), (.22, -.96, 0)), face='shut', feet=((-8, 0), (-6, 0)))][i]
 
-    def held(self, x, y, turn, p):
-        s = 1 if self.f != BACK else -1
-        s = -s if 90 < turn % 360 < 270 else s
-        self.tool(x, y, turn, [('line', -5, 13, 0, 2, 'timber', 3),
-                               ('poly', [(6, -1 * s), (4, -5 * s), (8, -7 * s), (13, -5 * s), (11, -1 * s)], 'stone', 3),
-                               ('poly', [(4, -5 * s), (8, -7 * s), (13, -5 * s), (8, -6 * s)], 'stone', 5),
-                               ('poly', [(8, 1 * s), (9, 4 * s), (10, 1 * s)], 'stone', 2)])
+    def frame(self, f, anim, i):
+        f = SIDE if anim == 'death' and i > 1 else f
+        clay = Clay(self.cell, self.cell, (self.cell // 2, self.ground - 2 - (f == SIDE)), {FRONT: np.pi / 2 - .2, SIDE: 0, BACK: -np.pi / 2 - .2}[f])
+        orc(clay, f, **self.pose(f, anim, i))
+        cel = clay.paint()
+        if anim == 'attack' and i < 2:
+            swoosh(self, cel, f, i, {SIDE: (2, 18, 26.6, (140, -16), (60, -26)), FRONT: (0, 17, 17.4, (120, 262), (200, 266)), BACK: (0, 17, 24.6, (15, 80), (40, 85))}[f])
+        return cel
 
-    def arms(self, a, j, b, right):
-        super().arms(a, j, b, right)
-        self.limb([(b[0] + (j[0] - b[0]) * .35, b[1] + (j[1] - b[1]) * .35)] * 2, 4, ('timber', 2), 0)
-        self.ball(a[0], a[1] - .5, 3.6, 3, 'stone', (4, 3, 2) if right or self.f != SIDE else (3, 2, 1))
 
-    def head(self, f, p, x, y):
-        if f != SIDE:
-            self.paste('5...\n454.\n4tt4\n.444', x - 7, y - 5)
-            self.paste('...4\n.343\n4tt3\n333.', x + 7, y - 5)
-        super().head(f, p, x + (1 if f == SIDE else 0), y)
-        if f == SIDE:
-            self.paste('4...\n454.\n.4tt\n..44', x - 2.5, y - 5)
-        up, side = 0, 0
-        if p.anim == 'windup':
-            up, side = 3 + 2 * p.i, 1
-        elif p.anim == 'attack':
-            up, side = [6, 3, 1][p.i], [-1, -1, 0][p.i]
-        elif p.anim in ('hurt', 'death'):
-            up, side = 4, -2
-        elif p.anim == 'walk':
-            up = int(p.i % 3 == 2)
-        elif p.i == 2:  # it slips over his eyes
-            up = -2
-        self.paste('.kk.kk.\nkkkkkkk', x - (f == SIDE), y - len(self.heads[f]) + 1)
-        self.paste(self.helm, x + side, y - 8 - up)
+def swoosh(foe, cel, f, i, told):
+    """What a blow leaves in the air. `told`: the middle of its round (ahead of the foot, over the ground), how wide, and from where to where, each frame."""
+    x, y, r = told[:3]
+    m, t = crescent(foe.cell, foe.cell / 2 + x, foe.ground - y, r, *told[3 + i], foe.sweep)
+    free = m & ~cel.a
+    free[0] = free[-1] = free[:, 0] = free[:, -1] = False
+    free &= move(free, 1, 0) | move(free, -1, 0) | move(free, 0, 1) | move(free, 0, -1)  # no lone pixel of it
+    cel.c = np.where(free, np.where(t > .55, foe.trail[0], foe.trail[1]), cel.c)
 
 
 class Pirate(Foe):
@@ -2075,173 +2076,208 @@ class Demon(Foe):
                 dict(hip=(0, -4.4, 0), lean=.3, heap=.7, heat=-1), dict(hip=(0, -4.4, 0), heap=1, heat=-1)][i]
 
 
+# ---- the troll, in clay --------------------------------------------------------------------------------------------
+OLD = 'oldhide'
+def mix3(a, b, k):
+    return np.asarray(a, float) * (1 - k) + np.asarray(b, float) * k
+
+
+def cracked(clay, cel, m, v):
+    """Bark: long cracks down the hide, broken where a scale of it holds."""
+    crack = np.mod(clay.lx + np.sin(clay.ly * .55 + clay.lx * .2) * 1.3 + 60, 4.2)
+    cel.shade(m & (crack < 1) & (v < .85) & (grit(clay.lx / 4.2 + 30, clay.ly / 5 + 30) > .3), -1)
+
+
+def mossed(low, seed):
+    """Moss where the rain rests: on all that looks up more than `low`, hanging over its edge in tufts."""
+    def over(clay, cel, m, v):
+        cracked(clay, cel, m, v)
+        patch = noise(clay.h, clay.w, 5, seed)
+        wet = m & (clay.n[..., 1] > low + .5 * np.maximum(0, .45 - patch))
+        hang = noise(clay.h, clay.w, 1.7, seed + 1, sy=60)
+        for k in range(4):
+            wet |= m & np.roll(wet, 1, 0) & (hang > .34 + .12 * k)
+        lip = wet & ~np.roll(wet, -1, 0)
+        cel.fill(wet, 'moss', 1 + (v > .1) + (v > .5) + (v > .84) - lip)
+    return over
+
+
+HIDE = Skin(OLD, 1, (-.3, .08, .5, .9), rag=(.7, 5), over=cracked, group='hide')
+FACE = HIDE.like(rag=None, over=None, group='face')
+KNUCKLE = HIDE.like(rag=None, over=None, group=None, base=2)
+ROOTS = Skin('blackstraw', 0, (-.05, .4, .85))
+LOG = Skin('blackstraw', 1, (-.45, .12, .62, .95), rag=(.6, 5), over=cracked, group='log')
+SPLIT = Skin('blackstraw', 3, (.1, .6), group='split')
+FROND = Skin('leaf', 2, (-.1, .35, .8), group=None, line=1)
+TUFT = HIDE.like(rag=(2.6, 3.6), over=mossed(.55, 40))
+
+TROLL_KEY = {'k': INK, '1': C(OLD, 0), '2': C(OLD, 1), '3': C(OLD, 2), '4': C(OLD, 3), '5': C(OLD, 4), '6': C(OLD, 5),
+             'w': C('ivory', 2), 'v': C('ivory', 1), 'e': (C('flame', 2), C('flame', 2))}
+TROLL_FACE = {
+    FRONT: rows('''....2333322....
+                   ..23444444332..
+                   .2345555554432.
+                   245555535555443
+                   344555535554433
+                   211345535543112
+                   321kek151kek123
+                   233211252112332
+                   .3443245423332.
+                   .2442455532332.
+                   .2332456642322.
+                   .w22156654122v.
+                   .w11156654111v.
+                   .v231455431221.
+                   ..23413431321..
+                   ..12331113321..
+                   ....2332221....'''),
+    SIDE: rows('''....2333.......
+                  ..23444443.....
+                  .234445555.....
+                  .2344455555....
+                  .2334445555....
+                  .2334431kk1....
+                  .22333421ek5...
+                  .223333421455..
+                  .2223333324555.
+                  .12223333214556
+                  .12223333w14556
+                  ..11223kkv23455
+                  ..122223kkk1244
+                  ...1233333k.12.
+                  ....1222221....''')}
+TROLL_FACES = {
+    FRONT: {'shut': {6: '321kkk151kkk123'}, 'wide': {11: '.wkk156554kkkv.', 12: '.wkkk14554kkkv.', 13: '.vkkk14543kkk1.', 14: '..2kkk343kkk1..', 15: '..1kkkkkkkkk1..'}},
+    SIDE: {'shut': {6: '.22333421kk5...'}, 'wide': {12: '..1222kkkkk1244', 13: '...12kkkkkk.12.', 14: '....1233321....'}}}
+
+
+def club(clay, at, way, long=22):
+    """A young tree torn up whole: he holds it by its broken top, and strikes with its roots, the earth still in them."""
+    way = np.array(way, float) / np.linalg.norm(way)
+    side = np.cross(way, (0, 1, 0)) if abs(way[1]) < .9 else np.array((0, 0, 1.))
+    side = side / np.linalg.norm(side)
+    over = np.cross(side, way)
+    to = lambda u, a=0, b=0: at + way * u + side * a + over * b
+    clay.limb([to(-5.4), to(-3.5)], (1.3, 1.9), SPLIT)
+    clay.limb([to(-4), to(4, .4, .3), to(long * .6, -.5), to(long - 5)], (2, 2.2, 2.6, 3.6), LOG)
+    clay.limb([to(long * .42, 0, 1.5), to(long * .5, 1, 5.5)], (1.3, .7), LOG.like(group='twig'))
+    for n, (a, b, u, r) in enumerate(((6.4, 1.5, -1, 1.3), (-5.6, 3.4, 0, 1.3), (1.5, -6.4, -2, 1.2), (-1.5, 6.6, .5, 1.2), (3, 3.5, 3, 1.3), (-2.4, -2.6, 3.4, 1.4))):
+        clay.limb([to(long - 6, a * .2, b * .2), to(long - 2.5, a * .62, b * .62), to(long - 1 + u, a, b)], (2, r, .5), LOG.like(group='root%d' % n))
+
+
+def grip(clay, at, down, k, closed):
+    """A hand of three thick fingers, on the ground by its knuckles or round the trunk."""
+    clay.ball(Joint(at), (3.5, 3.2, 3.7), HIDE.like(group='hand%d' % k, over=None, rag=None))
+    for t in (-1, 0, 1):
+        root = at + down * 1.4 + np.array((1.6, 0, t * 2.4))
+        clay.limb([root, root + down * 1.8 + np.array((.8 - closed, 0, 0))], (1.6, 1.3), KNUCKLE)
+
+
+def troll(clay, f, hip=(0, 0, 0), lean=.72, roll=0, twist=0, feet=((0, 0), (0, 0)), hands=((-7, 9, 15.5), (10, 4, -15)), way=(-.8, -.2, .42), nod=0, look=0, face='',
+          fall=0, puff=0, lost=None, chips=()):
+    """`feet`: how far ahead and how high each is, the right one first; `hands`: where they are; `way`: where the trunk points;
+    `fall`: down he goes, on his face; `lost`: the trunk has left him: (at, way)."""
+    hips = Joint((hip[0] - 9, 11.5 + hip[1], hip[2]), Joint().to(0, 0, 0, roll=roll * .5, pitch=-fall).r)
+    spine = hips.to(-1, 1, 0, pitch=-lean, yaw=twist, roll=roll)
+    clay.ball(hips.to(-.5, .5, 0), (6.6, 6, 8), HIDE)
+    clay.ball(hips.to(-3, -.5, 0), (4.6, 6.4, 8), TUFT)
+    clay.ball(hips.to(2.6, -1, 0), (4.4, 5.4, 6.4), TUFT)
+    clay.ball(spine.to(.5, 8, 0), (7.4 + puff * .5, 8.5, 9.6 + puff), HIDE)
+    chest = spine.to(.5, 14.5, 0)
+    clay.ball(chest, (8 + puff, 8, 11.6 + puff), HIDE)
+    clay.ball(chest.to(-5, 4.4 + puff * .5, 0), (7.4, 6.4, 9.4), HIDE.like(over=mossed(.32, 5)))
+    for k in (1, -1):
+        clay.ball(chest.to(-1, 3, 10.4 * k), (6, 5.8, 5.6), HIDE.like(over=mossed(.42, 15 + k)))
+    for a, u, s, big in ((-7, 8, 4.5, .8), (-7.5, 7, -5, .55), (-11, 2.4, -2, .6), (-9.6, -3.4, 3.4, .5)):  # ferns down the spine
+        base = chest(a, u, s)
+        for w in (-1, -.45, .3, 1):  # spread across the picture, whichever way it faces
+            tip = base + (np.array((-2 * (1 - abs(w)), 7.5 - 5 * abs(w), 0)) + clay.view[0] * w * 8) * big
+            clay.limb([base, mix3(base, tip, .5) + np.array((0, 2.6 * big, 0)), tip], (.7, 1.2, .5), FROND)
+    head = chest.to(6, 5, 0, pitch=lean * .85 - nod, yaw=look)  # low, before the chest
+    clay.ball(head, (5.6, 6.2, 5.8), FACE)
+    if f != BACK:
+        art = TROLL_FACE[f]
+        art = [TROLL_FACES[f].get(face, {}).get(j, r) for j, r in enumerate(art)]
+        clay.face(head(5, 0, 0) if f == FRONT else head(1.5, 0, 3), art, TROLL_KEY, near=4, mid=(7, 8) if f == FRONT else (7, 7))
+    for k in (1, -1):
+        clay.limb([head(-1, 1.5, 5 * k), head(-2.4, 2.6, 9.4 * k)], (1.9, .6), FACE.like(group='ear%d' % k, base=2))
+    for n, (a, s, l) in enumerate(((3, 2, 4), (3, -2.4, 4), (2.5, 4.8, 8), (2.5, -5, 9), (.5, 6.2, 12), (.5, -6.4, 11), (-2, 5.6, 14), (-2, -6, 13), (-4, 2, 7), (-4, -2, 7))):
+        sway = np.sin(n * 2.1) * .8
+        if f == SIDE and a > 1:
+            continue
+        clay.limb([head(a - 2, 5.6, s * .4), head(a + .6, 6 - l * .25, s * 1.08), head(a + .2 + sway, 5 - l, s * 1.2 + sway)], (1.7, 1.45, .5), ROOTS.like(group='mane%d' % n))
+    for n, k in ((0, 1), (1, -1)):  # legs like stumps
+        fwd, up = feet[n]
+        ankle = np.array((fwd - 6.5, 4 + up, 6.6 * k), float)
+        knee = mix3(hips(0, -1, 5.6 * k), ankle, .5) + np.array((2.6, 0, .8 * k))
+        clay.limb([hips(0, -1, 5.4 * k), knee, ankle], (5, 4.7, 3.9), HIDE.like(group='leg%d' % n))
+        foot = Joint((fwd - 5, 2.3 + up, 6.8 * k), Joint().to(0, 0, 0, pitch=.07 * up).r)
+        clay.ball(foot, (5.4, 2.5, 4.2), HIDE.like(group='foot%d' % n, over=None, rag=None))
+        for t in (-1, 0, 1):
+            clay.ball(foot.to(4.8 - abs(t) * .5, -.5, t * 2.7), (1.7, 1.6, 1.4), KNUCKLE)
+    for n, k in ((0, 1), (1, -1)):  # arms to the ground
+        shoulder, hand = chest(.5, 2, 11.2 * k), np.array(hands[n], float) + (hip[0], 0, hip[2])
+        elbow = mix3(shoulder, hand, .48) + np.array((-2.4, 0, 2 * k))
+        clay.limb([shoulder, elbow], (4.8, 3.8), HIDE.like(group='arm%d' % n))
+        clay.limb([elbow, mix3(elbow, hand, .55), hand], (4, 4.8, 3.6), HIDE.like(group='fore%d' % n, over=mossed(.62, 30 + n)))
+        down = hand - elbow
+        grip(clay, hand, down / max(1, np.linalg.norm(down)), k, bool(n == 0 and lost is None))
+    if lost:
+        club(clay, np.array(lost[0], float), lost[1])
+    else:
+        club(clay, np.array(hands[0], float) + (hip[0], 0, hip[2]), way)
+    for a, u, s, r in chips:
+        clay.ball(Joint((a, u, s)), (r, r, r), Skin('soil', 1, (0, .5)))
+
+
 class Troll(Foe):
-    """He mends himself, badly, with red thread."""
+    """So old that moss grows on its back. It was asleep; someone woke it."""
     cell, ground = 80, 66
-    skin = 'thatch'
-    leg, chest, neck = 7, 17, 5
-    stance, wide, arm = 6, 10, 8
-    legw, armw = 6, 6
-    trousers, sleeve, fore, fist = ('thatch', 3), ('thatch', 3), ('thatch', 3), ('thatch', 3)
-    gait = dict(stride=5, lift=3, bob=1, sway=2, lean=3, swing=3)
+    wide, armw = 10, 6                    # what a sword hits: he is modelled in clay, not put together from these
     fps = {'walk': 6, 'idle': 3}
-    blow, reach = 'overhead', 24
     sweep = 6
-    tweak = {(FRONT, 1): dict(hand=(-.4, -1.), turn=135), (BACK, 1): dict(hand=(.4, -1.), turn=45), (SIDE, 3): dict(hand=(.85, .4))}
-    carry = {FRONT: (-.95, .8, -62, 2), SIDE: (-.3, .85, 212, 0), BACK: (.95, .8, -62, 2)}
-    rest_off = {FRONT: (.95, .8), SIDE: (.6, .8), BACK: (-.95, .8)}
-    neckx, near = 5, -2
-    heads = {FRONT: rows('''..rR............Rr..
-                            .rRR.bbcccccbb..xRr.
-                            .rRrbccdccccccbbxrr.
-                            .xrrccdcccccbcccrrx.
-                            ..xrcdcccbccccbcrx..
-                            ....cccbcccbccbbb...
-                            4..bccb4bcb4bccbbb.3
-                            454bcb4444444bcb4343
-                            4tt44bwk4554kw4b4tt3
-                            .4tt44ww4554ww43tt3.
-                            ..4445445544543333..
-                            ....45454555433.....
-                            ....44455555533.....
-                            ....43345554333.....
-                            ....4wkkkkkkkw3.....
-                            ....3wwkkkkkww2.....
-                            .....333rrr322......'''),
-             SIDE: rows('''....rR..........
-                           ...rRR.bbccbb...
-                           ...rRrbccdcccb..
-                           ...xrrccdccccbb.
-                           ....xrcdcccbccb.
-                           ...bcccccbcccbb.
-                           ..bcccccbccb44..
-                           .4.bccbcccb4444.
-                           .454ccbccb4wwk4..
-                           .4tt4cb444444k4554
-                           ..4tt4444444445555
-                           ...443444444455554
-                           .....434444444554.
-                           .....3444444443...
-                           .....334wkkkkkk...
-                           ......33wwkkkr....
-                           .......333333.....'''),
-             BACK: rows('''..rR............Rr..
-                           .rRR.bbcccccbb..xRr.
-                           .rRrbccdccccccbbxrr.
-                           .xrrccdcccccbcccrrx.
-                           ..xrcdcccbccccbcrx..
-                           ....cccbcccbccbbb...
-                           4..bcccccbccccbbbb.3
-                           454bccdccbccbccbb343
-                           4334bcdcccbcccbbb333
-                           .443bccdccbccbcbb33.
-                           ..44bbccccbccbbb33..
-                           ....bcbccbccbcb.....
-                           ....b.bccbccb.b.....
-                           .....4b33b33b3......
-                           .....44443333.......
-                           .....44433332.......
-                           ......333322........''')}
-    faces = {FRONT: {'shut': [(6, 8, '44/kk'), (12, 8, '44/kk')], 'ouch': [(6, 7, 'k4/4k/k4'), (12, 7, '4k/k4/4k')],
-                     'roar': [(5, 7, 'kk44444kk'), (4, 13, 'kkkkkkkkkkk/kwkkkkkkkwk/kwxrrRrrxwk/3kxrRRRrxk2/.kwkrrrkwk./..kkkkkkk..')]},
-             SIDE: {'shut': [(11, 8, '44/kk')], 'ouch': [(11, 7, '4k/k4/4k')],
-                    'roar': [(10, 7, 'kkk'), (7, 13, 'kkkkkkkk/kwkkkkwk/kwxrrrk./3kxrRk../.kwkkwk./..kkkk..')]}}
-    torso = {FRONT: '''......333333333.......
-                       ...544444444444333....
-                       ..54444444444444333...
-                       .5444444444444444333..
-                       .5444444444444444333..
-                       544444444444444444333
-                       544444444444444444333.
-                       544444r44r44r444444333
-                       54444rrrrrrrrr44444333
-                       544444r44r44r444444333
-                       544444444444444444333.
-                       .44444444433444444333.
-                       .4444444444444444333..
-                       ..44444444444444333...
-                       ..rrRrrrrrrrrrrrrxx...
-                       ..rrrrrrRrrrrrxxxxX...
-                       ...rrxrrrrxrrxxxXX....
-                       ...rr..rrrx..xxxX.....
-                       .......rxx............''',
-             SIDE: '''.....33333......
-                      ...544444443....
-                      ..54444444443...
-                      ..544444444443..
-                      .54444444444443.
-                      .544444444444443
-                      .5444444444r4r43
-                      .54444444rrrrrr3
-                      .5444444444r4r43
-                      .544444444444443
-                      .444444444444443
-                      .44444444444443.
-                      ..4444444444433.
-                      ..rrRrrrrrrrxx..
-                      ..rrrrrRrrrxxX..
-                      ..rrxrrrrxrxXX..
-                      ...rr.rrrx.xX...
-                      ......rxx.......''',
-             BACK: '''......333333333.......
-                      ...544444444444333....
-                      ..54444444444444333...
-                      .5444444444444444333..
-                      .5444444444344444333..
-                      5444444444434444444333
-                      5444444444434444444333
-                      5444444444434444444333
-                      5444444444444444444333
-                      5444444444444444444333
-                      544444444444444444333.
-                      .44444444444444444333.
-                      .4444444444444444333..
-                      ..44444444444444333...
-                      ..rrRrrrrrrrrrrrrxx...
-                      ..rrrrrrRrrrrrxxxxX...
-                      ...rrxrrrrxrrxxxXX....
-                      ...rrrrrrrxrxxxxX.....
-                      ....rr.rxx..xxX.......'''}
-    drop = 5
-    planted = (28, -16, -80)
-    lies = '''..................4444444...................
-              ................44444444443.................
-              ..............5444444444444rr...............
-              .............54444444444444rrr....444.......
-              ......bbb...544444444444444Rrrr.444443......
-              .R..bbccccb5444444444444444rrrr44444433.....
-              RRrbccdcccc4444444444444444rrrx44444433.444.
-              .rrccdcccbcc444444444444444rrxx4444443344444
-              ..xcccbccccb44r4r4r44444443rrxx3444433.45444
-              .4bccb4bccb44rrrrrrr4444433rxxX.33333..45443
-              44bcb444b4b4444r4r444444433xxX.......3344433
-              4tt4kk44kk4tt444444444443333X..........3333.
-              .4444455444443.4444443.33333................
-              ...445555544....44444443....................
-              ...33w3333w33.....33333.....................'''
 
-    def foot(self, f, x, y, near):
-        if f == SIDE:
-            self.paste('544444...\n444444433\n344w34w3w', x + 2, y, by=-(not near))
-        else:
-            self.paste('5444443\n4444433\n3w3w3w3', x, y)
+    def pose(self, f, anim, i):
+        rest = ((-6, 9, 15.5), (9, 4, -13))
+        drag = (-.93, -.2, .22) if f == SIDE else (-.88, -.14, .34)
+        if anim == 'idle':  # a breath, slow as a tide
+            b = (0, .7, 1, .4)[i]
+            return dict(hip=(0, -.4 * b, (0, .5, .5, 0)[i]), puff=b * .8, lean=.72 - .03 * b, nod=(0, .03, .06, .02)[i], face='shut' if i == 3 else '', hands=rest, way=drag)
+        if anim == 'walk':  # a foot falls, and all of it comes down on that foot; the knuckles take their share
+            go = i / 6 * 2 * np.pi
+            c = np.cos(go)
+            up = lambda a: max(0, np.sin(a)) * 4
+            return dict(hip=(0, (0, -1.6, .8)[i % 3], (1.4 if i < 3 else -1.4) * (.4, 1.2, 1)[i % 3]), roll=(.07 if i < 3 else -.07), twist=-c * .16, lean=(.7, .8, .74)[i % 3],
+                        nod=(0, -.08, 0)[i % 3], feet=((5.5 * c, up(go + np.pi)), (-5.5 * c, up(go))), hands=((-6 - 3 * c, 9, 15.5), (8 + 3 * c, 4 + 3 * max(0, np.sin(go)), -13)), way=drag)
+        away = f == BACK
+        if anim == 'windup':
+            return [dict(hip=(0, -2, 0), lean=.8, hands=((2, 17, 14), (10, 14, -9)), way=(-.6, .75, .3), nod=.05),
+                    dict(hip=(2, 2, 0), lean=.1, hands=((-4, 43, 6), (0, 42, -5)), way=(-.75, .62, .1), nod=-.1, face='wide')][i]
+        if anim == 'attack':
+            if away:
+                return [dict(hip=(2, 0, 0), lean=.5, hands=((9, 36, 5), (8, 33, -5)), way=(.55, .8, 0), feet=((-3, 0), (3, 0))),
+                        dict(hip=(3, -1, 0), lean=.62, hands=((11, 32, 5), (10, 29, -5)), way=(.8, .6, 0), feet=((-3, 0), (3, 0))),
+                        dict(hip=(2, -1, 0), lean=.6, hands=((10, 30, 6), (9, 26, -6)), way=(.8, .6, 0), feet=((-3, 0), (3, 0)))][i]
+            near = f == FRONT
+            return [dict(hip=(2, -1, 0), lean=.9, hands=((11 - 6 * near, 14, 4 + 7 * near), (9 - 3 * near, 12, -5 + 7 * near)), way=(.95, -.3 + .08 * near, .1 * near), feet=((-4, 0), (3, 0)), face='wide'),
+                    dict(hip=(2, -2.5, 0), lean=.98, hands=((11 - 6 * near, 12, 4 + 7 * near), (9 - 3 * near, 10, -5 + 7 * near)), way=(.95, -.28 + .06 * near, .1 * near), feet=((-4, 0), (3, 0)), face='wide',
+                         chips=((26, 6, 8, 1.6), (31, 10, -3, 1.4), (22, 9, -9, 1.5))),
+                    dict(hip=(1, -2, 0), lean=.9, hands=((11 - 6 * near, 11, 4 + 7 * near), (9 - 3 * near, 10, -5 + 7 * near)), way=(.95, -.24, .1 * near), feet=((-4, 0), (3, 0)))][i]
+        if anim == 'hurt':
+            return dict(hip=(0, 0, 0), lean=.2, twist=.2, nod=-.25, look=.2, hands=((0, 17, 18), (8, 21, -17)), way=(-.6, .75, .42), face='shut', feet=((-2, 0), (3, 0)))
+        return [dict(hip=(0, 1, 0), lean=.16, nod=-.3, hands=((0, 17, 18), (8, 21, -17)), way=(-.6, .75, .42), face='shut', feet=((-2, 0), (3, 1))),
+                dict(hip=(2, -5, 0), lean=.8, nod=.1, hands=((7, 4, 15), (10, 4, -14)), way=(-.7, .5, .5), face='shut', feet=((-4, 0), (-2, 0))),
+                dict(hip=(-5, -5, 0), lean=.6, fall=.75, nod=-.3, hands=((14, 6, 15), (16, 4, -13)), lost=((-14, 13, 14), (-.8, .5, .2)), face='shut', feet=((-6, 0), (-4, 0))),
+                dict(hip=(-5, -7, 0), lean=.55, fall=.95, nod=-.45, hands=((15, 3, 15), (17, 3, -13)), lost=((-14, 4, 17), (-.96, -.05, .25)), face='shut', feet=((-6, 0), (-4, 0)))][i]
 
-    def held(self, x, y, turn, p):
-        """A young oak. Two of its leaves have not noticed."""
-        s = 1 if math.sin(math.radians(turn)) + math.cos(math.radians(turn)) > 0 else -1
-        self.tool(x, y, turn, [('line', -4, 6, 0, 3, 'timber', 2), ('line', 5, 12, 0, 4, 'timber', 3), ('line', 11, 20, 0, 6, 'timber', 3),
-                               ('line', 13, 17, -1 * s, 1, 'timber', 1), ('line', 9, 11, 1 * s, 1, 'timber', 1),
-                               ('line', 13, 15, 4 * s, 1, 'timber', 2), ('ball', 16, 5.5 * s, 1.9, 'leaf', (5, 4, 3)), ('ball', 13.5, 6 * s, 1.4, 'leaf', (5, 4, 3)),
-                               ('line', 20.5, 20.5, 0, 4, 'timber', 5)])
-
-    def idle(self, f, p, i):
-        """He scratches where it itches: at the seam."""
-        super().idle(f, p, i)
-        if f == FRONT:
-            p.off = (.42 + [0, .06, 0, -.06][i], .62 + [0, .05, .1, .05][i])
-
-    def head(self, f, p, x, y):
-        super().head(f, p, x + (1 if f == SIDE else 0), y)
+    def frame(self, f, anim, i):
+        f = SIDE if anim == 'death' and i > 1 else f
+        clay = Clay(self.cell, self.cell, (self.cell // 2, self.ground - 1), {FRONT: np.pi / 2 - .2, SIDE: 0, BACK: -np.pi / 2 - .2}[f])
+        troll(clay, f, **self.pose(f, anim, i))
+        cel = clay.paint()
+        if anim == 'attack' and i < 2:
+            swoosh(self, cel, f, i, {SIDE: (3, 24, 33.6, (140, -20), (60, -28)), FRONT: (0, 24, 25.4, (120, 262), (200, 266)), BACK: (0, 24, 35.6, (15, 80), (40, 85))}[f])
+        return cel
 
 
 WHO = {'goblin': Goblin, 'skeleton': Skeleton, 'orc': Orc, 'goblin_digger': Digger, 'goblin_spear': Spear, 'pirate': Pirate,
