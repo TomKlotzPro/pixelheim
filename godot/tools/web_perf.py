@@ -98,6 +98,10 @@ def measure(browser, url, args, timeout_s):
     except Exception:
         print("\n".join(said[-30:]), file=sys.stderr)
         raise
+    # A shader the browser refuses draws nothing there, and the numbers look fine.
+    refused = [line for line in said if "linking failed" in line or "compilation failed" in line or "SHADER ERROR" in line]
+    if refused:
+        raise SystemExit("the browser refused %d shaders:\n%s" % (len(refused), refused[0][:2000]))
     numbers = page.evaluate("window.pixelheimPerf")
     numbers["seconds"] = round(time.monotonic() - began, 1)
     # The crossing's own lines (its longest frames, what the maps beside did when), for --out.
