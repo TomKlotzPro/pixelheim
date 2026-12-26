@@ -297,7 +297,8 @@ def moss_eel(c):
     else:
         for x, y, rows_ in ((4, 2, ['.Mm.', 'Mmmn', 'n.n.']), (7, 7, ['Mm', 'mn']), (10, 11, ['Mm', 'nn'])):
             c.map(x, y, rows_, key(dry='.nmM'))
-    c.dot(*b.at(.05, -.3), INK)
+    b.spots([(.06, -.1)], C('bog', 4), 2 if large else 1, 2)
+    c.dot(*b.at(.06, -.1), INK)
 
 
 def sunfin(c):
@@ -740,22 +741,21 @@ def last_biscuit(c):
     q = np.hypot((x - 13) / 11.6, (y - 12.8) / 10.6)
     disc = q <= 1
     whole = disc | move(disc, 0, 1) | (move(disc, 0, 2) & large)
-    bite = np.min([np.hypot(x - a, y - b) - r for a, b, r in ((24.6, 4, 4), (21.4, 8.6, 3.4), (18.6, 13, 3.4), (21, 17.6, 3.2), (25, 21, 3.4), (25, 12, 5))], axis=0)
+    bite = np.min([np.hypot(x - a, y - b) - r for a, b, r in ((16.4, -1, 4), (16.6, 4.4, 3.3), (17.6, 9.6, 3.4), (22.6, 11.6, 3.2), (27, 12.4, 3.4), (22.4, 4.6, 5.4))], axis=0)
     left = whole & (bite > 0)
     c.fill(left, 'pale', 1)
     c.fill(left & disc, 'pale', 3)
     c.fill(left & disc & (q > .82), 'pale', 2)
     c.fill(left & disc & (q > .8) & (x + y < 22), 'pale', 4)
-    c.fill(left & disc & (bite < 1.5 * z), 'ivory', np.where(y > 14, 3, 4))
+    c.fill(left & disc & (bite < 1.5 * z), 'ivory', np.where(x > 19, 3, 4))
     if large:
-        for a, b in ((8, 7), (13, 6), (5, 12), (11, 12), (8, 17), (14, 18)):
+        for a, b in ((9, 6), (6, 11), (12, 12), (8, 17), (14, 18), (19, 17)):
             c.rect(a, b, a + 1, b, C('pale', 1)); c.rect(a, b + 1, a + 1, b + 1, C('pale', 4))
-        c.map(21, 12, ['.ww', '.wp'], key(pale='..p', ivory='....w'))
         c.map(20, 22, ['..ww', '..wp', '....', 'wp..'], key(pale='..p', ivory='....w'))
     else:
-        for a, b in ((4, 5), (8, 4), (4, 9), (7, 8), (8, 11)):
+        for a, b in ((5, 4), (4, 8), (8, 9), (6, 11), (11, 10)):
             c.dot(a, b, C('pale', 1))
-        c.map(11, 7, ['wp'], key(pale='..p', ivory='....w'))
+        c.map(12, 13, ['wp'], key(pale='..p', ivory='....w'))
 
 
 def smugglers_rum(c):
