@@ -1,55 +1,35 @@
 # The faces of everyone who talks
 
-`python3 godot/tools/portraits/draw.py` draws all 69 into `godot/assets/ui/faces/` (needs Pillow); names after it (`draw.py maren bram-2`) draw only those. The game shows them through `Faces` (`scripts/faces.gd`).
+`python3 godot/tools/portraits/draw.py` draws all 70 into `godot/assets/ui/faces/` (needs Pillow); names after it (`draw.py maren bram-2`) draw only those. The game shows them through `Faces` (`scripts/faces.gd`): 3x in the talk box, 2x behind a counter and in the journal.
+
+They are drawn in the hand of the hero's large portrait (`tools/doll_art.py`) and of the loading paintings: grown people of natural proportions, small eyes in the brow's shadow, flat tones on planes, long tapered folds, cloth in plant and earth dyes, one light from the upper left. The first set (2026-12-25) had heads forty rows high, wide grins and pink cheeks: the player found it childish.
 
 # Drawing one
 
-`portraits.py` is the example, `kit.py` the tools. A portrait is a function that returns a `Pic`. Its name is the villager's `sprite`; add it to the `CAST` of the file it belongs in, and `draw.py` finds it. `<sprite>-2` is a second mood (`Faces.of` says when it shows).
+`portraits.py` is the example, `sitter.py` the hand, `kit.py` the strokes under it. A portrait is a function that returns a `Sitter`; its name is the villager's `sprite`. Add it to the `CAST` of its file and `draw.py` finds it. `<sprite>-2` is a second mood (`Faces.of` says when it shows).
 
-## 1. One idea first
-Grep the villager's lines in `npcs.json`. Find the one gesture or thing that says who they are, and is a little funny: Bram leans, on a cheese; Pell's canary nests in his hair and glares; Maren has a quill behind her ear and a letter in her hand. One idea, two props at most. Then hair, skin and clothes from `VILLAGERS` in `puny_art.gd`: the same person as in the world, at a glance.
+## 1. One idea, told with a straight face
+Grep their lines in `npcs.json`, look at their sheet in `assets/world/folk` at 6x: same hair, skin, clothes, dyes. Find the one thing they hold or do that says who they are. Bram leans, on a cheese; Hilda fries an egg on her hammer; the captain holds Oskar's shield. The face stays calm: the thing is read first as itself, the smile comes at the second look. No grin, no tongue, no sweat, no pink cheek, no staring eye.
 
-## 2. The 64 grid (shown at 3x)
-- Head with hair: about 40 rows high and 35 to 43 wide, spikes included. Crown on rows 2 to 5, eyes on rows 22 to 30, chin on rows 40 to 45, shoulders from there out to 2 or 3 columns from the sides at the foot.
-- Something on the head: the head goes down, never smaller. Pell: bird on rows 1 to 17, eyes 37, chin 54, no neck. A thing beside the head (quill) may touch row 1.
-- Rows and columns 0 and 63 stay free for the outline. The foot is cut straight at row 63, with no outline: the talk box's frame hides it.
-- Tilt the head 3 to 6 degrees, 20 for a slouch. Never a mirror: one brow up, one eye tighter, a parting off centre. The words are on the right, so the eyes look right (`look=1`).
+## 2. The 64 grid
+- The bridge of the nose (`at`) near (29, 25). Crown on rows 5 to 9, chin near row 41, a neck, shoulders out to columns 2 and 61 at the foot. A hat: `at` goes down to row 30 or so, the head stays its size. A child is `k=.88` with a short chin, never a big head.
+- The words are on the right: they look right (`profile(-1)` for the one who will not). The right third is for what they hold.
+- Rows and columns 0 and 63 stay free for the outline; the foot is cut straight at row 63, the box's frame hides it.
 
-## 3. Light and tones
-- Light from the upper left. Left shoulder, left lock, left cheek are light; the right side and under the jaw are shade.
-- Five tones a material, light to dark: `[0]` a few pixels, `[1]` the lit plane, `[2]` the middle, `[3]` the shade, `[4]` only lines and the deepest shade. A plane gets two or three. 25 to 37 colours in a whole portrait.
-- Outline `21051d`, one pixel, drawn by `image()`. Inside, a part's line is the `[4]` of what it lies on, never black.
-- `SKIN` pale, plain, tan, brown and `HAIR` white, grey, black are in the kit; tan is new and unproven. For the rest, `ramp(SHADES[...])` with the game's own dye. White hair and cloth: use `HAIR['white']`, its shade is lilac, not grey.
+## 3. The order
+`bust`, `neck`, collar, back hair, `ear`, `face(age)`, `eyes`, `nose`, `brows`, `mouth`, hair in front, then the thing held and its hand.
+- `Sitter(skin, at, tilt, size, jaw=, chin=, cheek=, ridge=, top=)`: a pixel or two makes another skull. `face(0)` a child, 1 grown, 2 lined, 3 old: the crease by the mouth comes at 2, a young face with one looks sad.
+- `cel(shape, matter, shade, lit, lines)` is everything else; `on(...)` is the same round the head, and shades the skin under it. `lines` are (tone, width, points): long, thin at both ends.
+- Matters are four tones, lit to deep, the shades going to plum. A new one belongs in the list, not in a portrait, unless it is one thing (a canary).
+- Eyes and mouths are typed pixels (`EYES`, `MOUTHS`) and the same for every skin. On dark skin no round white eye, no wide grin, no red mouth: that is an old racist caricature.
+- Hair is locks with uneven tips, a parting, a hairline that is not straight. One smooth shape reads as a cap.
+- Hands: `HANDS`, or `spread` for an open one. No lone raised finger.
+- Steam and smoke go in `air`: no line round them.
 
-## 4. The face
-- `ball()` for the base, cuts near `(.965, .56, .02, -.45)`, pale skin `(.945, .3, -.1, -.6)`, then `tidy()`, then planes by hand: shade under the fringe, one warm patch on the lit cheek.
-- **Eye**: a dark lid line on top only, 6 to 8 wide; cream white below it, 2 rows, or 3 when awake; iris 2 or 3 wide, touching the lid, one light pixel upper left; a thin `[3]` line under it all. No ring round it.
-- **Brow**: 2 thick, tapered, a clear row of skin between it and the lid. It makes the expression: move it first.
-- **Nose**: a light shape with its right and under side darker, two or three `[0]` pixels, two dark nostrils. Big is good.
-- **Mouth**: one dark line, never flat, one corner higher. Open: the lip line stays, one band of teeth under it, dark behind.
-- **Second expression**: the same function with another `face`; only eyes, brows and mouth change.
-- **Dark skin**: no round white eyes, no wide white grin, no red mouth. That is an old racist caricature; my first `bram-2` leaned that way. Warm whites (`ead8ba`), lids on, brown irises, the lip line over the teeth.
-- **Age**: brow lines, hollow cheeks, two folds from nose to mouth, cords in the neck, thin lips. Without them white hair looks 40.
-- **Beard**: `stubble()` one flat tone, `bristles()` dots for white.
+## 4. Check, every round
+`python3 sitter.py sheet.png bram bram-2` (5x, as the talk box shows them, and at 1x). Without a name: the bare heads.
+1. As the box shows it: who is it, what are they holding, what do they feel? The only size a player sees.
+2. Beside the others: is it the same skull again?
+3. At 5x: background showing between hair and cheek, a prop that floats, a fist that touches nothing.
 
-## 5. Hair, cloth, hands
-- Hair is locks: a flat shape, one broad light `brush()`, thin dark ones from the tips up. Not a ball.
-- Cloth: a light band on the left shoulder, a shade side, two or three folds, and one thing that is theirs (patch, strap, shawl).
-- Hands are the hardest: type them as `rows()` (see `FIST`), or two fingers and a thumb. Look at them in black: my first thumb was a rude gesture. An arm grows from the shoulder: draw all of it, then lay things over it.
-
-## 6. What looked wrong at first
-| Wrong | Fixed by |
-|---|---|
-| Face half mud | `[4]` was the shade: lower the last two cuts |
-| Frog eyes | no ring, smaller white, bigger pupil |
-| A fist like pancakes, a cheese like a dice | bigger, uneven shapes, some cut by the edge |
-| A blob in black | daylight between arm and neck (`p.px.pop`), a prop past the outline |
-| The same boy four times | that is what the helpers give alone (`python kit.py out.png`). Draw every skull, jaw, nose and hair anew |
-
-## 7. Check, every round
-`check([pics], 'sheet.png', [pictures from the game])`: 3x on parchment, in black, on grass, beside the villager's own sprite, the hero and the icons.
-1. In black: who is it?
-2. At 3x: is it them, and what do they feel? This is the only size a player sees.
-3. At 12x: clean the clusters (`tidy()`, `smooth()` take off lone pixels and nubs).
-
-Name the weakest thing, fix that one, look again: five rounds at least.
+Name the weakest thing, fix that one, look again.

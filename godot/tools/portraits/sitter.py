@@ -1,12 +1,13 @@
 """The hand everyone who talks is drawn in: grown people in three quarters, looking right to where the words are, one light
-from the upper left. A Sitter is a Pic (kit.py) with a skin and a skull of their own; README.md says how to draw one."""
+from the upper left. A Sitter is a Pic (kit.py) with a skin and a skull of their own; README.md says how to draw one.
+`python sitter.py out.png [names]` is the sheet to judge by: the bare heads, or those named, at 5x and as the game shows them."""
 from kit import *
 
 INK, SOFT = OUT, '57343f'  # the line round everything, and where the light eats it
 WHITE, DIM, PUPIL = 'f2e6da', 'c2abac', '23121f'  # everyone's eyes, whatever the skin
 
 T4 = str.split  # a matter: lit, plain, in the shade, deep
-SKINS = {'pale': T4('ffeed8 f5d2b0 d6a388 a06a62 5f3b46'), 'fair': T4('ffe2b8 efb988 cc8a64 94554c 5a3340'), 'tan': T4('efbf8a d29864 a66d4d 74463e 492a33'),
+SKINS = {'pale': T4('ffe9d0 f5d2b0 d6a388 a06a62 5f3b46'), 'fair': T4('ffe2b8 efb988 cc8a64 94554c 5a3340'), 'tan': T4('efbf8a d29864 a66d4d 74463e 492a33'),
          'brown': T4('d09868 a76d49 7c4c3b 563233 38202b'), 'goblin': T4('c9d08c 98a862 6a7d4e 465740 2a3230'),
          'hollow': T4('dceff0 a8c9d0 7699ab 4d6883 2f3c58')}
 LINEN, PAGE, SNOW = T4('fff6e0 e8dac6 bcabac 87798c'), T4('fffaea f3e4c0 d3b88c a88760'), T4('fffcf4 e4deea b8aeca 81769c')
@@ -29,25 +30,22 @@ EYES = {
     'soft': (['.sdddd.', 'kkkkkk.', '.vvippk', '..sdds.'], ['dddd', 'kkkk', 'vipk', '.ds.']),
     'tired': (['.dssss.', '.kkkkkk', 'k.vipv.', '..dddd.', '.s...s.', '..sss..'], ['ssss', 'kkkk', 'vip.', '.dd.', 's..s', '.ss.']),
     'stern': (['kk.....', '.kkkkk.', '.vvippk', '..dddd.'], ['..kk', 'kkk.', 'vip.', '.dd.']),
-    'wide': (['.kkkkk.', 'kvwwwwk', 'kwwippk', '.wwiiw.', '..dsd..'], ['kkkk', 'vwwk', 'wipk', 'wiiw', '.dd.']),
     'smile': (['..ddd..', '.kkkkk.', 'k.vipvk', '.ddddd.'], ['.dd.', 'kkkk', 'vip.', '.ddd']),
     'side': (['.kkkk.', 'kvvipk', '.wwii.', '..dd..'],) * 2, 'low': (['.dddd.', 'kkkkk.', '.vvip.', '..dd..'],) * 2,
     'shut': (['.......', 's.....s', 'kk...kk', '.dkkkd.'], ['....', 's..s', 'k..k', '.kk.']),
     'glad': (['.......', '..kkk..', '.kd.dk.', 'k.....k'], ['....', '.kk.', 'k.dk', '....']),
-    'up': (['.kkkkk.', 'kvvippk', 'wwwiiw.', '.wwwww.', '..ddd..'], ['kkkk', 'vipk', 'wiiw', 'www.', '.dd.'])}
-# Mouths, closed: k the line, m its soft ends, u and l the lips, s the shade under them.
+    'up': (['.kkkkk.', 'kvippvk', '.wiiww.', '..dsd..'], ['kkkk', 'vipk', 'wiww', '.dd.'])}
+# Mouths, closed: k the line, d its ends, m the cheek it moves, u and l the lips, s the shade under them.
 MOUTHS = {
-    'calm': ['..uu.uu.', 'mkkkkkkm', '..llll..', '...ss...'], 'smile': ['m.uu.u.m', '.mkkkkm.', '..llll..', '...ss...'],
-    'wry': ['m..uu.u.', '.kkkkkkm', '...lll..', '...ss...'], 'set': ['........', '.kkkkkk.', '..ssss..'],
-    'down': ['..uu.uu.', '.mkkkkm.', 'm.llll.m', '...ss...'], 'far': ['.uu.uu.m', 'mkkkkkk.', '..lll...', '...ss...'],
-    'open': ['.uuu.uu.', 'mkkkkkkm', '.kDDDDk.', '..kkkk..', '...ll...']}
+    'calm': ['..uu.uu.', 'dkkkkkkd', '..llll..', '...ss...'], 'smile': ['m......m', 'dkuuuukd', '.dkkkkd.', '..llll..', '...ss...'],
+    'wry': ['m.......', 'dkuu.uu.', '.dkkkkkd', '...lll..', '...ss...'], 'set': ['........', '.kkkkkk.', '..ssss..'],
+    'down': ['..uu.uu.', '.dkkkkd.', 'd.llll.d', '...ss...']}
 
 # Hands, drawn once: a the light to e the line. grip holds a shaft, hold something flat from below, fist a cheek or a chin.
 HANDS = {
     'grip': ['..eeeee...', '.eaabbbee.', 'eabbbbbcce', 'ebeeeeebce', 'eaabbbdcce', 'ebdddddbce', 'eaabbbdcce', 'ebdddddcce', '.eabbbdce.', '..edddcce.', '...eeeee..'],
     'hold': ['.....eeee...', '..eeeabbbe..', '.eabbabbcce.', 'eabbbbcceee.', 'eabbbbce....', 'eabbbcce....', '.ebbccde....', '..eeeee.....'],
-    'fist': ['..eeeeeeee..', '.eabdabdabe.', 'eabbdabdabce', 'eabbbbbbbcce', 'ebbbbbbbccde', '.ebbbbbbccde', '.ebdddddcde.', '..ebbbbccde.'],
-    'palm': ['.ee.........', 'eabe........', 'eabbe..eeee.', '.eabbeeabbbe', '.eabbbbbbcce', '..ebbbbbcce.', '...eebbcce..', '.....eeee...']}
+    'fist': ['..eeeeeeee..', '.eabdabdabe.', 'eabbdabdabce', 'eabbbbbbbcce', 'ebbbbbbbccde', '.ebbbbbbccde', '.ebdddddcde.', '..ebbbbccde.']}
 
 class Sitter(Pic):
     """at: where the bridge of the nose is; deg: the head's tilt; k: its size. jaw, chin, cheek, ridge, top: what makes this skull theirs, in pixels."""
@@ -142,7 +140,6 @@ class Sitter(Pic):
         s.put(fill(T([(9, -10), (11, 20), (3.4, 20), (4.4, 14), (4.8, 10.4), (3.6, 8), (5.4, 4), (4.8, -1), (5.4, -10)])), S[2], f)  # the far side
         s.put(fill(T([(-9, -9), (-2, -11), (3, -9), (2, -5.6), (-4, -6), (-10.6, -5)])), S[0], f)
         s.put(fill(T([(-10.8, 3.4), (-6, 3.8), (-3, 5.2), (-4.6, 7.8), (-9, 7.6)])), S[0], f); s.put(brush(T([(-2.6, 16 + c), (.6, 16.4 + c), (3, 15.8 + c)]), 0, 2, 0), S[0], f)
-        if age: s.put(stroke(T([(-3.4, 9.6), (-4.8, 11.6), (-5, 13.4)])), S[2], f)
         if age > 1: s.put(stroke(T([(-2.8, 8.8), (-4.8, 11), (-5.4, 14.4)])), S[3], f); s.put(stroke(T([(-9, -7.4), (-3, -8.4), (3, -7.6)])), S[2], f); s.put({s.dot(-10.6, .4), s.dot(-11.4, 1.6), s.dot(-10.8, 2.6)}, S[2])
         if age > 2: s.put(stroke(T([(-8, -9.8), (-3, -10.8), (2, -10)])), S[2], f); s.put(fill(T([(-9.4, 7.8), (-5.6, 9.4), (-6.6, 13.4), (-9.6, 11)])), S[2], f); s.put(stroke(T([(-7.4, 10), (-7.8, 13), (-6.8, 15)])), S[3], f)
         return f
@@ -156,11 +153,12 @@ class Sitter(Pic):
         """In the brow's shadow, which is what makes them grown."""
         S = s.S; pal = dict(k=PUPIL, p=PUPIL, w=WHITE, v=DIM, i=iris, s=S[2], d=S[3])
         for pts in ([(-10, -3.4), (-6, -4.4), (-1.6, -3), (-1.4, 1), (-4, 2.4), (-9, 2)], [(1.8, -3), (4.6, -4), (7.4, -3), (6.4, 2), (2.4, 2)]): s.put(fill(s.T(pts)), S[2], s.f)
-        for i, (x, k) in enumerate(((-9, near_ or kind), (2.2, far or kind))): q = s.dot(x + .01, -.99 if k != 'wide' else -1.99); s.stamp(*q, EYES[k][i], pal, s.f if i else None)
+        for i, (x, k) in enumerate(((-9, near_ or kind), (2.2, far or kind))): s.stamp(*s.dot(x + .01, -.99), EYES[k][i], pal, s.f if i else None)
     def brows(s, R, near_=((-10.4, -3.6), (-6.4, -5.4), (-2, -3.8)), far=((1.8, -4), (4.4, -5.2), (7.2, -3.8)), w=2):
         for pts in (near_, far): m = brush(s.T(pts), 1, w, .8) | stroke(s.T(pts)); s.put(m, R[2]); s.put({q for q in m if (q[0], q[1] - 1) not in m}, R[1]) if w > 1.6 else None
     def mouth(s, kind='calm', lips=.35, x=-2.8, y=12):
-        S = s.S; lip = mix(S[2], 'b04a50', lips); s.stamp(*s.dot(x, y), MOUTHS[kind], dict(k=S[4], m=S[3], u=mix(S[2], lip, .6) if lips > .4 else S[2], l=lip, s=S[2], D=PUPIL), s.f)
+        if kind in ('smile', 'wry'): y -= 1
+        S = s.S; lip = mix(S[2], 'b04a50', lips); s.stamp(*s.dot(x, y), MOUTHS[kind], dict(k=S[4], m=S[2], d=S[3], u=mix(S[2], lip, .6) if lips > .4 else S[2], l=lip, s=S[2]), s.f)
 
     def image(s, silhouette=False):
         """One line round it all, which lets go where the light falls."""
@@ -170,3 +168,18 @@ class Sitter(Pic):
         for q, c in s.air.items():  # steam, smoke: no line round it
             if not silhouette and 0 <= q[0] < N and 0 <= q[1] < N and q not in whole and q not in near(whole): im.putpixel(q, rgba(c))
         return im
+
+def bare():
+    """What the helpers give alone, one head a skin and an age: a portrait starts from here, it never stops here."""
+    for skin, own, age, nose, eyes, mouth, hair in (('fair', {}, 1, {}, 'calm', 'calm', AUBURN), ('pale', dict(jaw=-1, cheek=-.8), 3, dict(long=1, hump=.6), 'smile', 'smile', SNOW), ('brown', dict(jaw=1), 1, dict(wide=1), 'tired', 'wry', JET), ('goblin', dict(jaw=2, ridge=.6), 2, dict(long=1, out=1), 'stern', 'set', COAL)):
+        s = Sitter(skin, **own); s.bust(TEAL); s.neck(); s.ear(); s.face(age); s.nose(**nose); s.eyes(eyes); s.brows(hair); s.mouth(mouth); yield s
+
+if __name__ == '__main__':
+    import sys
+    out, *names = sys.argv[1:]
+    if names: from draw import CAST
+    faces = [p.image() for p in ([CAST[n]() for n in names] or bare())]; sheet = Image.new('RGB', (len(faces) * 340, 540), '#f3e6c4')
+    for i, f in enumerate(faces):
+        assert f.size == (N, N) and set(f.getchannel('A').getdata()) == {0, 255}
+        for k, x, y in ((5, 10, 4), (3, 10, 336), (1, 220, 460)): b = f.resize((N * k, N * k), 0); sheet.paste(b, (i * 340 + x, y), b)
+    sheet.save(out)
