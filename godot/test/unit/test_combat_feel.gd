@@ -317,24 +317,31 @@ class FakeMessages extends Messages:
 		pass
 
 
-## The dock, as far as the hero asks it: the slots it was told to flash.
-class FakeDock extends HudDock:
+## The dock's slots, as far as the hero asks them: the ones told to flash.
+class FakeSlots extends HudSlots:
 	var refused: Array[int] = []
 
 	func refuse(index: int) -> void:
 		refused.append(index)
 
 
-class FakeHud extends Hud:
+class FakeHints extends HudHints:
 	## The hints whose lesson was learnt (hint_learnt).
 	var learnt: Array[String] = []
 
-	func _init() -> void:
-		dock = FakeDock.new()
-		add_child(dock)
-
 	func hint_learnt(seen_id: String) -> void:
 		learnt.append(seen_id)
+
+
+class FakeHud extends Hud:
+	func _init() -> void:
+		hints = FakeHints.new(self)
+		dock = HudDock.new()
+		dock.skills_row = FakeSlots.new(dock)
+		dock.menu = HudMenu.new(dock)
+		for piece: Control in [dock.skills_row, dock.menu]:
+			dock.add_child(piece)
+		add_child(dock)
 
 
 ## The pieces stand nowhere in the tree: the bare world frees them with
@@ -447,11 +454,11 @@ func test_a_hemmed_in_step_strikes_from_where_the_hero_stands() -> void:
 	hero.skills.cast(0)
 	assert_eq(hero.refused, "No foe in reach for Shadowstep.", "three cells off, out of a blade's reach")
 	assert_eq(GameState.hero.mp, mp, "and it costs nothing")
-	assert_eq(hero.world.hud.learnt, [] as Array[String], "nor teaches its key")
+	assert_eq(hero.world.hud.hints.learnt, [] as Array[String], "nor teaches its key")
 	var at := MapView.center(Vector2i(5, 5))
 	hero.global_position = at
 	hero.skills.cast(0)
-	assert_eq(hero.world.hud.learnt, ["skill:rogue_shadowstep"] as Array[String], "used: « press 1 to use it » is learnt")
+	assert_eq(hero.world.hud.hints.learnt, ["skill:rogue_shadowstep"] as Array[String], "used: « press 1 to use it » is learnt")
 	assert_false(hero.stepping, "no step")
 	assert_eq(hero.global_position, at, "the hero stays put")
 	assert_eq(foe.hits, 1, "the foe beside them is struck")
@@ -530,7 +537,7 @@ func test_a_roll_past_the_strike_clears_the_swing() -> void:
 	hero.moves.dodge(Vector2.LEFT)
 	assert_true(hero.dodging, "the roll starts")
 	assert_eq((hero.world.stage as FakeStage).did, ["dodge"] as Array[String], "and the night's hounds beat hears of it (PIX-506)")
-	assert_eq((hero.world.hud as FakeHud).learnt, ["dodge"] as Array[String], "and the roll's hint is learnt: gone for good (PIX-657)")
+	assert_eq((hero.world.hud.hints as FakeHints).learnt, ["dodge"] as Array[String], "and the roll's hint is learnt: gone for good (PIX-657)")
 	assert_false(hero.attacking, "the swing is over")
 	assert_false(hero.casting, "a cast too")
 	assert_false(hero.swing.striking, "it can't bite")
@@ -833,7 +840,7 @@ func test_a_skill_pressed_during_a_swing_fires_when_the_hero_is_free() -> void:
 	hero._fire_kept()
 	assert_true(hero.casting, "it goes as the swing ends")
 	assert_eq((hero.world.stage as FakeStage).did, ["skill"] as Array[String], "the night's embers beat hears of the cast, not the press (PIX-506)")
-	assert_eq(hero.world.hud.dock.refused, [] as Array[int], "and nothing was refused")
+	assert_eq(hero.world.hud.dock.skills_row.refused, [] as Array[int], "and nothing was refused")
 
 
 ## PIX-484: "2" 0.6 s into skill 1's turn did nothing. Late in the turn the
@@ -841,15 +848,15 @@ func test_a_skill_pressed_during_a_swing_fires_when_the_hero_is_free() -> void:
 func test_a_skill_pressed_in_the_turn_waits_late_and_is_refused_early() -> void:
 	var hero := _rogue()
 	_foe(MapView.center(Vector2i(8, 5)))
-	var dock: FakeDock = hero.world.hud.dock
+	var slots: FakeSlots = hero.world.hud.dock.skills_row
 	hero.skills.skill_ready = false
 	hero.skills._skill_ready_at = GameClock.played() + 0.8
 	hero.skills.press_skill(0)
-	assert_eq(dock.refused, [0] as Array[int], "0.8 s to go: its slot flashes now")
+	assert_eq(slots.refused, [0] as Array[int], "0.8 s to go: its slot flashes now")
 	assert_eq(hero._kept_until, -1.0, "and no press waits")
 	hero.skills._skill_ready_at = GameClock.played() + 0.4
 	hero.skills.press_skill(0)
-	assert_eq(dock.refused.size(), 1, "0.4 s to go: no refusal")
+	assert_eq(slots.refused.size(), 1, "0.4 s to go: no refusal")
 	assert_gt(hero._kept_until, 0.0, "the press waits")
 	hero.skills.skill_ready = true
 	hero._fire_kept()
@@ -860,11 +867,11 @@ func test_a_skill_pressed_in_the_turn_waits_late_and_is_refused_early() -> void:
 func test_a_skill_pressed_while_stunned_is_refused_at_once() -> void:
 	var hero := _rogue()
 	_foe(MapView.center(Vector2i(8, 5)))
-	var dock: FakeDock = hero.world.hud.dock
+	var slots: FakeSlots = hero.world.hud.dock.skills_row
 	hero.ailments.stun_for(2)
 	assert_true(hero.ailments.is_stunned())
 	hero.skills.press_skill(0)
-	assert_eq(dock.refused, [0] as Array[int], "its slot flashes now")
+	assert_eq(slots.refused, [0] as Array[int], "its slot flashes now")
 	assert_eq(hero._kept_until, -1.0, "and no press waits out the stun")
 
 
@@ -872,22 +879,22 @@ func test_a_skill_pressed_while_stunned_is_refused_at_once() -> void:
 ## once; a cast refused (no foe in reach) flashes its slot too.
 func test_a_skill_that_cant_go_flashes_its_slot_once() -> void:
 	var hero := _rogue()
-	var dock: FakeDock = hero.world.hud.dock
+	var slots: FakeSlots = hero.world.hud.dock.skills_row
 	hero.skills.skill_ready = false
 	hero.skills._skill_ready_at = GameClock.played() + 0.4
 	hero.skills.press_skill(0)
 	hero._kept_until = GameClock.played() - 0.01
 	hero._fire_kept()
 	hero._fire_kept()
-	assert_eq(dock.refused, [0] as Array[int], "the wait up, the turn still running: said once")
+	assert_eq(slots.refused, [0] as Array[int], "the wait up, the turn still running: said once")
 	assert_false(hero.casting)
 	hero.skills.skill_ready = true
 	hero.skills.press_skill(0)
 	assert_eq(hero.refused, "No foe in reach for Shadowstep.", "no foe: the plate says why")
-	assert_eq(dock.refused, [0, 0] as Array[int], "and its slot flashes")
+	assert_eq(slots.refused, [0, 0] as Array[int], "and its slot flashes")
 	hero.dead = true
 	hero.skills.press_skill(0)
-	assert_eq(dock.refused.size(), 2, "a fallen hero's keys say nothing")
+	assert_eq(slots.refused.size(), 2, "a fallen hero's keys say nothing")
 
 
 ## PIX-601: Mend at full health spent 5 MP and floated a green "0". A heal
@@ -903,12 +910,12 @@ func test_a_heal_at_full_health_is_refused_at_no_cost() -> void:
 	GameState.hero = lent.hero
 	GameState.pack = lent.pack
 	var hero := _hero()
-	var dock: FakeDock = hero.world.hud.dock
+	var slots: FakeSlots = hero.world.hud.dock.skills_row
 	GameState.hero.hp = int(GameState.hero.stats["maxHp"])
 	hero.skills.cast(0)
 	assert_eq(hero.refused, "You're already at full health.")
 	assert_eq(GameState.hero.mp, 50, "no mana spent")
-	assert_eq(dock.refused, [0] as Array[int], "its slot flashes")
+	assert_eq(slots.refused, [0] as Array[int], "its slot flashes")
 	assert_true(hero.skills.skill_ready, "and the turn is not taken")
 	# Sanctuary purges: poisoned, at full health, it goes.
 	GameState.hero.skill_nodes.append("cleric_sanctuary")
@@ -1043,7 +1050,7 @@ func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 	hero.health.tick_drink(seconds * 0.2)
 	assert_eq(hero.drinking, "")
 	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [29, 2], "drunk, hit and stunned or not")
-	assert_has((hero.world.hud as FakeHud).learnt, "heal")
+	assert_has((hero.world.hud.hints as FakeHints).learnt, "heal")
 
 
 ## Pressed mid-swing and struck on through, the drink still comes: the next
@@ -1070,12 +1077,12 @@ func test_a_hero_who_falls_mid_drink_keeps_the_potion() -> void:
 ## One drink at a time in a fight, from the pack or by the key.
 func test_the_next_drink_in_a_fight_waits() -> void:
 	var hero := _thirsty()
-	var dock: FakeDock = hero.world.hud.dock
+	var slots: FakeSlots = hero.world.hud.dock.skills_row
 	hero.health.press_drink("potion_hp")
 	hero.health.tick_drink(float(Bestiary.drink_rules()["seconds"]))
 	assert_false(hero.health.may_drink())
 	hero.health.press_heal()
-	assert_eq([hero.drinking, dock.refused], ["", [HudSlots.POTION] as Array[int]], "its slot flashes")
+	assert_eq([hero.drinking, slots.refused], ["", [HudSlots.POTION] as Array[int]], "its slot flashes")
 	hero.health._drink_ready_at = GameClock.played()
 	hero.health.press_heal()
 	assert_eq(hero.drinking, "potion_hp")
@@ -1090,7 +1097,7 @@ func test_a_drink_with_nothing_to_mend_or_none_left_is_refused_with_a_word() -> 
 	GameState.pack.items = {"bread": 2, "antidote": 1}
 	hero.health.press_heal()
 	assert_eq([hero.drinking, hero.refused], ["", "No potions left."])
-	assert_eq((hero.world.hud.dock as FakeDock).refused, [HudSlots.POTION, HudSlots.POTION] as Array[int])
+	assert_eq((hero.world.hud.dock.skills_row as FakeSlots).refused, [HudSlots.POTION, HudSlots.POTION] as Array[int])
 
 
 ## PIX-694: drinking, the hero walks at the drink's share of their pace.
