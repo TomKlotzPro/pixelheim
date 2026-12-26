@@ -39,8 +39,11 @@ const LANTERN_ENERGY := 0.24
 ## A burnt house seen small from afar smokes with this share of a ruin's
 ## motes in town (PIX-248).
 const VILLAGE_RUIN_SMOKE := 0.4
-## Its lamps lit one to each this many cells about (PIX-311).
+## Its lamps lit one to each this many cells about (PIX-311), how far and how
+## strongly.
 const VILLAGE_LAMPS_APART := 2
+const VILLAGE_LAMP_REACH := 30.0
+const VILLAGE_LAMP_ENERGY := 0.3
 
 
 ## The settlement's dressing, the routes' pieces and the ash healed round
@@ -138,24 +141,29 @@ static func _plan_routes(view: MapView) -> void:
 
 ## The village far off (PIX-248): smoke over what still lies in ruins, and its
 ## lamps lit at night (its houses are HouseArt's, their smoke and their windows
-## with them). Small glows with small lights: the village is small here.
+## with them). Small posts with small lights: the village is small here.
 static func add_village_life(view: MapView) -> void:
 	for cell: Vector2i in view.skyline["growth"]:
 		WoodsLayer.add_wood(view, view.skyline["growth"][cell], Vector2(cell * TILE) + Woods.foot(cell))
 	for ruin: Rect2i in view.skyline["ruins"]:
 		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
-	# Every lamp glows, but the town's lamps stand close here, small: one
+	# Every lamp burns, but the town's lamps stand close here, small: one
 	# light to each few (PIX-311), so its blocks of ground keep room for
 	# what moves at the City age (test_night_light).
 	var lit: Array[Vector2i] = []
 	for cell: Vector2i in view.skyline["lamps"]:
-		var halo := LightsLayer.add_halo(view, MapView.center(cell), 5, 0.5)
+		var root := Node2D.new()
+		root.position = Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 2)
+		root.add_to_group("decor")
+		view.actors.add_child(root)
+		PropsLayer.burn(view, root, PropsLayer.stand_thing(root, "far_lamp_off", Vector2.ZERO), "far_lamp")
+		PropsLayer.lamp_shadow(view, cell, WorldArt.size("things", "far_lamp").y)
 		if lit.any(func(other: Vector2i) -> bool: return maxi(absi(other.x - cell.x), absi(other.y - cell.y)) <= VILLAGE_LAMPS_APART):
 			continue
 		lit.append(cell)
-		var light := Lights.make(MapView.center(cell), 26.0, Lights.LAMP, Lights.LAMP_ENERGY, true)
+		var light := Lights.make(root.position, VILLAGE_LAMP_REACH, Lights.LAMP, VILLAGE_LAMP_ENERGY, true)
 		view.props.add_child(light)
-		halo.set_meta("light", light)
+		view.hut_glows.back().set_meta("light", light)
 
 
 ## A thread of chimney smoke rising from `at`, as `look` (SMOKE) smokes: a
