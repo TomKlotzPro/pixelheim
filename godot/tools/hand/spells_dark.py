@@ -301,23 +301,22 @@ def poison_gas(cel, i, t):
 
 LOBES = ((2.35, 9, 5), (.7, 9.5, 5), (1.5, 8, 6), (-.1, 11.5, 6.4), (3.2, 11.5, 6.8), (-.85, 10.5, 5.2), (3.95, 10, 5), (-1.7, 8.5, 7.6), (.9, 3, 5.6))  # toward, how far, r: the back ones first
 BURST = ((-13, -2, 3.6), (12.6, -4, 3.2), (-4, 10, 3.8), (1, -12, 4.4), (-9, 4.5, 5.2), (9.5, 3.5, 5.8), (3, 8.5, 5), (-6.5, -7, 6), (7.5, -7.5, 4.8), (.4, -4.4, 5.4), (-1, 3, 6.6))  # its first frame: x, y, r
-CURLS = ((-2.4, 22, 5), (-1.3, 21, -4.8), (-.45, 22, 5), (.55, 19, -4.8), (2.7, 19, 4.8), (3.6, 22, -5))  # toward, how long, its roll
-
+RAGS = ((-9, -5, -2.5, 23, 4.9, 5), (0, -8.5, -1.9, 18, 4.7, 4.4), (9.5, -3, -.4, 21, -4.9, 4.8), (8, 7, .5, 21, -4.8, 4.8), (-8, 8, 2.7, 22, -4.9, 4.6))  # what is left of it: where each starts, toward, how long, its roll, how thick
 
 def smoke_vanish(cel, i, t):
     """Where they stood: a burst of smoke that opens from its heart, and rags of it that curl away."""
-    x, y, k = 24, 26 - 3 * t * t, out(t)
-    bright = C('shroud', 3), C('soot', 4), C('soot', 5), C('lilac', 4)
-    if i == 0:
-        cloud(cel, [(x + px, y + py, r) for px, py, r in BURST], bright)
-    elif i < 6:
-        apart, grown = (0, 1.2, 1.32, 1.4, 1.45, 1.48)[i], (0, 1.2, 1.14, 1.04, .94, .8)[i]
-        puffs = [(x + px * apart, y + py * apart, r * grown) for px, py, r in (BURST if i == 1 else BURST[:-2])]
-        cloud(cel, puffs, bright if i == 1 else (C('shroud', 2), C('soot', 3), C('soot', 4), C('soot', 5) if i == 2 else 0), (0, 0, .6, .78, .94, 1.08)[i], (x, y))
-    if i > 2:
-        for a, long, turn in CURLS:
-            near = 4 + 9 * k
-            rag(cel, curl(x + near * cos(a), y + near * sin(a) * .9, a, long * (.5 + .35 * k), turn * (.8 + .3 * t)), 6 * (1 - t) ** .6, ('soot', 2), ('soot', 3), ('soot', 4))
+    x, y = 24, 26 - 3 * t * t
+    if i < 2:
+        apart = (1, 1.2)[i]
+        cloud(cel, [(x + px * apart, y + py * apart, r * apart) for px, py, r in BURST], (C('shroud', 3), C('soot', 4), C('soot', 5), C('lilac', 4)))
+    elif i < 5:
+        apart, grown = (1.32, 1.4, 1.45)[i - 2], (1.14, 1.04, .94)[i - 2]
+        puffs = [(x + px * apart, y + py * apart, r * grown) for px, py, r in BURST[:-2]]
+        cloud(cel, puffs, (C('shroud', 2), C('soot', 3), C('soot', 4), 0), (.6, .76, .88)[i - 2], (x, y))
+    else:
+        s = (i - 5) / 4
+        for px, py, a, long, turn, wide in RAGS:
+            rag(cel, curl(x + px * (1 + .16 * s), y + py * (1 + .16 * s), a, long * (.86 + .2 * s), turn * (.86 + .26 * s)), wide * .92 * (1 - s) ** .8, ('shroud', 2), ('soot', 3), ('soot', 4))
 
 
 def fang(cel, x, y, tip_x, tip_y, base, bow=0):
@@ -577,7 +576,7 @@ SPELLS = {
     'dark_spike': strip(34, 48, 9, dark_spike, 5, fps=18, at=[17, 31], ground=12),
     'poison_skull': strip(36, 48, 10, poison_skull, fps=15, at=[18, 45]),
     'poison_gas': strip(48, 36, 10, poison_gas, 8, C('gel', 0), fps=15, at=[24, 21], ground=12),
-    'smoke_vanish': strip(48, 48, 9, smoke_vanish, 5, C('shroud', 1), fps=18, at=[24, 28]),
+    'smoke_vanish': strip(48, 48, 9, smoke_vanish, 8, C('shroud', 1), fps=18, at=[24, 28]),
     'vampiric_bite': strip(40, 38, 10, vampiric_bite, fps=16, at=[22, 25]),
     'bite': strip(42, 40, 8, bite, fps=16, at=[21, 20]),
     'fear': strip(48, 48, 9, fear, 3, fps=16, at=[24, 28]),
