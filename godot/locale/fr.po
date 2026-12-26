@@ -3409,6 +3409,10 @@ msgid "Buying, spending a stat point, a refusal, turning a dialogue's page, taki
 msgstr "Acheter, dépenser un point de caractéristique, un refus, tourner une page de dialogue, accepter une quête et une altération qui frappe s'entendent désormais, et chaque écran sonne à l'ouverture et à la fermeture"
 
 #: assets/data/changelog.json
+msgid "By Lamplight"
+msgstr "À la lueur des lampes"
+
+#: assets/data/changelog.json
 msgid "By the Hearth"
 msgstr "Au coin du feu"
 
@@ -4169,6 +4173,10 @@ msgid "Every new sound is made in code (godot/tools/synth.py) in the same chiptu
 msgstr "Chaque nouveau son est créé en code (godot/tools/synth.py) dans la même voix chiptune que le reste"
 
 #: assets/data/changelog.json
+msgid "Every page you open now lies on the courier's lamplit desk: the pack, the shops, the journal, the bestiary, the bank, the bounties, the options, your saves, the rise in rank, and the first page of all, where the book learns whose it is"
+msgstr "Toutes les pages que vous ouvrez sont maintenant posées sur la table du messager, sous la lampe : le sac, les boutiques, le journal, le bestiaire, la banque, les primes, les options, vos sauvegardes, la montée en rang, et la toute première, où le carnet apprend à qui il appartient"
+
+#: assets/data/changelog.json
 msgid "Every piece of furniture answers to E now: the hearth crackles, the counter dreams of dinner - silence never reads as a bug again"
 msgstr "Chaque meuble répond désormais à E : l'âtre crépite, le comptoir rêve du dîner - un silence ne passe plus jamais pour un bug"
 
@@ -4271,6 +4279,10 @@ msgstr "Chaque sortie d'une carte se lit comme un passage : la route y mène t
 #: assets/data/changelog.json
 msgid "Every word floating over the world is in Nunito, as in the rest of the game: damage, gold, XP, loot, blocked, LEVEL UP"
 msgstr "Tous les mots qui flottent au-dessus du monde sont en Nunito, comme dans le reste du jeu : dégâts, or, XP, butin, paré, NIVEAU SUPÉRIEUR"
+
+#: assets/data/changelog.json
+msgid "Every word is set in a new typeface cut for books, and while the world loads the painting of your chapter waits under a storm lantern"
+msgstr "Tous les mots sont composés dans une nouvelle police faite pour les livres, et pendant que le monde se charge, le tableau de votre chapitre attend sous une lanterne-tempête"
 
 #: assets/data/changelog.json
 msgid "Every word you read is in a new, rounder typeface: the dialogue, the menus, the HUD, the journal, the shops and every screen"
@@ -4415,6 +4427,10 @@ msgstr "Les pieds sur terre"
 #: assets/data/changelog.json
 msgid "Field Alchemy"
 msgstr "Alchimie de campagne"
+
+#: assets/data/changelog.json
+msgid "Fifteen new tents, each one its sleepers' own: they light up at dusk and go dark once the camp is beaten"
+msgstr "Quinze nouvelles tentes, chacune à l'image de qui y dort : elles s'allument au crépuscule et s'éteignent une fois le camp vaincu"
 
 #: assets/data/changelog.json
 msgid "Fighters run on Endurance now: Warrior and Rogue skills cost EN, and it trickles back every combat round - rhythm over potion-chugging"
@@ -5831,6 +5847,10 @@ msgstr "Les ombres de nuit sont désormais désactivées par défaut ; activez
 #: assets/data/changelog.json
 msgid "Night shadows no longer glow at their edges on dark ground: a shadow is now the same share of the light everywhere, darker on dark ground, lighter on snow"
 msgstr "Les ombres de nuit ne s'éclairent plus sur leurs bords quand le sol est sombre : une ombre prend partout la même part de la lumière, plus sombre sur un sol sombre, plus claire sur la neige"
+
+#: assets/data/changelog.json
+msgid "Nights are worth a walk: a lamp, a fire, a window or your own lantern lays a pool of light on the ground and brings its colours back"
+msgstr "Les nuits valent la promenade : une lampe, un feu, une fenêtre ou votre propre lanterne pose une flaque de lumière au sol et lui rend ses couleurs"
 
 #: assets/data/changelog.json
 msgid "Nine places that shared a track now have their own: Saltmere, the Frostgate, Greyhold, Blackiron, the mountain road, the inn, the crypts, the ice cave, and the dragon's fight on the square"
@@ -8837,6 +8857,10 @@ msgid "The opening and the dawn are rewritten: a dragon asleep on a chain, five 
 msgstr "L'ouverture et l'aube sont réécrites : un dragon endormi au bout d'une chaîne, cinq qui sont montés et une seule revenue, et un messager qui aurait dû repartir vers le sud avant midi"
 
 #: assets/data/changelog.json
+msgid "The opening is told in seven great paintings that move, and the title is a painting too"
+msgstr "L'ouverture est racontée en sept grands tableaux qui bougent, et l'écran-titre est un tableau lui aussi"
+
+#: assets/data/changelog.json
 msgid "The opening moves faster: words over the climb, and one roof fewer to douse"
 msgstr "Le début va plus vite : quelques mots sur la montée, et un toit de moins à éteindre"
 
@@ -9715,6 +9739,10 @@ msgstr "Bienvenue chez vous"
 #: assets/data/changelog.json
 msgid "What grows on the ground moves from day to day: each morning a region grows its few patches in new spots, on bare ground away from villages, camps and roads"
 msgstr "Ce qui pousse au sol change de place d'un jour à l'autre : chaque matin, une région fait pousser ses quelques points de récolte à de nouveaux endroits, sur la terre nue, loin des villages, des camps et des routes"
+
+#: assets/data/changelog.json
+msgid "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour"
+msgstr "Ce que vous voyez en jouant, ce sont les affaires du messager : un médaillon avec votre personnage dedans, des tubes de verre, un timbre par compétence, une poche à potions, et une petite fenêtre sur le ciel pour lire l'heure"
 
 #: assets/data/changelog.json
 msgid "What you wear now looks like its icon: the Wyrm Visor is dragon-scale green on the hero too, horns still gold (Tom's playtest), and so are the Scaled Mail and Greaves; the Fountain Guard is the town's teal, the Wool Gloves violet, the Traveller's Cloak amber and the oilskins navy"
