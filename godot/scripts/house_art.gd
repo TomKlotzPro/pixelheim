@@ -16,7 +16,7 @@ class_name HouseArt
 ## moves ("sway").
 
 const TILE := MapView.TILE
-const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", FAR]
+const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", FAR, Rampart.FAMILY]
 ## The village's houses seen from the Reach, small: "far_" before the name each
 ## has in the town.
 const FAR := "houses_far"
@@ -57,6 +57,8 @@ const CANDLE_REACH := 30.0
 ## (test_night_light).
 const GROUND_FLOOR := 34.0
 const SPILLS_APART := 44.0
+## How the Night of Ash leaves the hall, as a modulate.
+const SCORCHED := Color(0.7, 0.6, 0.55)
 ## What the wind moves of a house, as a tent's flaps (MapLayer.sway).
 const FLAG := {"hung": true, "see": true, "reach": 1.5, "span": 0.0}
 const PANE := {"see": true, "lit": true, "reach": 0.0, "span": 0.0}
@@ -168,8 +170,7 @@ static func door_of(house: Dictionary) -> Rect2:
 
 ## One of the map's houses standing (`plan`, Skyline's): its picture, its board
 ## over the street, its smoke. On the Night of Ash the hall alone still stands,
-## nobody in it (PIX-516): dark, and scorched as the gatehouse is, from the
-## Reach too.
+## nobody in it (PIX-516): dark, and scorched, from the Reach too.
 static func raise(view: MapView, house: Dictionary) -> void:
 	if house["piece"] == "":
 		return
@@ -178,7 +179,7 @@ static func raise(view: MapView, house: Dictionary) -> void:
 	var root := stand(view, house["piece"], at, empty)
 	view.houses[house["rect"]] = root
 	if empty:
-		(root.get_child(0) as CanvasItem).self_modulate = Rampart.SCORCHED
+		(root.get_child(0) as CanvasItem).self_modulate = SCORCHED
 	var door := door_of(house)
 	for entry: Dictionary in view.door_signs:
 		if entry["door"] != house["door"]:
@@ -211,40 +212,51 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	var house := WorldArt.sprite(family, piece)
 	MapLayer.see_through(house)
 	root.add_child(house)
-	for box: Array in facts["sway"]:
+	for box: Array in facts.get("sway", []):
 		root.add_child(_part(family, piece, Rect2i(int(box[0]), int(box[1]), int(box[2]), int(box[3])), false, FLAG))
 	view.actors.add_child(root)
 	view.house_shadows.append(shadow_of(piece, at))
 	if empty:
 		return root
 	var smoke := "far" if family == FAR else ("forge" if piece in FORGES else "cottage")
-	for chimney: Array in facts["chimneys"]:
+	for chimney: Array in facts.get("chimneys", []):
 		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), smoke)
-	var flame := Vector2i(int(facts["lamp"][0]), int(facts["lamp"][1])) if facts["lamp"] != null else Vector2i(-1, -1)
 	if FIRES.has(piece):
 		var step := Vector2((float(facts["door"][0]) + float(facts["door"][2])) / 2.0, float(facts["door"][3]) + 6.0)
 		view.props.add_child(Lights.make(point(piece, at, [step.x, step.y]), FIRES[piece], Lights.FIRE, Lights.FIRE_ENERGY, true))
-	# Morvax's lamp is that fire itself, in the mouth of the rock.
-	if flame.x >= 0 and piece != "morvax_forge":
-		root.set_meta("halo", _lantern(view, point(piece, at, facts["lamp"])))
-	var spilt: Array = [float(flame.x)] if flame.x >= 0 else []
+	# A house's lantern, a gate's or its two torches. Morvax's lamp is that
+	# fire itself, in the mouth of the rock.
+	var spilt: Array = []
+	for flame: Variant in [facts.get("lamp"), facts.get("flame"), facts.get("flame2")]:
+		if flame != null:
+			spilt.append(float(flame[0]))
+			if piece != "morvax_forge":
+				root.set_meta("halo", _lantern(view, point(piece, at, flame)))
+	glaze(view, root, piece, spilt, family != FAR)
+	if facts.has("beam"):
+		_shine(view, point(piece, at, facts["beam"]))
+	return root
+
+
+## The windows of `piece`, on `root` at its foot, lit at night, each at its own
+## minute of the evening. Those near the ground light it (`spills`), but beside
+## another's light or the lantern's (`spilt`: where along the wall).
+static func glaze(view: MapView, root: Node2D, piece: String, spilt: Array, spills: bool) -> void:
+	var family := family_of(piece)
 	for box: Rect2i in panes(piece):
 		var pane := _part(family, piece, box, true, PANE)
 		pane.self_modulate = TentArt.LIT
 		pane.visible = false
-		pane.set_meta("cell", Vector2i((at + pane.offset) / TILE))
+		pane.set_meta("cell", Vector2i((root.position + pane.offset) / TILE))
 		root.add_child(pane)
 		view.panes.append(pane)
 		# From afar its glass alone: the village's lamps light its streets.
 		var middle := box.position.x + box.size.x / 2.0
-		if family != FAR and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR and not spilt.any(func(other: float) -> bool: return absf(other - middle) < SPILLS_APART):
+		if spills and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR and not spilt.any(func(other: float) -> bool: return absf(other - middle) < SPILLS_APART):
 			spilt.append(middle)
-			var light := Lights.make(Vector2(at.x + pane.offset.x + box.size.x / 2.0, at.y), MapView.WINDOW_SPILL, Lights.WINDOW, Lights.WINDOW_ENERGY, false, Lights.spill())
+			var light := Lights.make(Vector2(root.position.x + pane.offset.x + box.size.x / 2.0, root.position.y), MapView.WINDOW_SPILL, Lights.WINDOW, Lights.WINDOW_ENERGY, false, Lights.spill())
 			view.props.add_child(light)
 			pane.set_meta("light", light)
-	if facts.has("beam"):
-		_shine(view, point(piece, at, facts["beam"]))
-	return root
 
 
 ## `piece` standing on a row of `wide` cells from `cell` (what a hub, a road, the

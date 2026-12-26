@@ -3,7 +3,7 @@ class_name PunyTown
 ## The houses of a map, read off its cells (`houses`: a cluster of roof, its
 ## doors and its signs on the bottom row; HouseArt stands a picture on each),
 ## and Shade's Puny World Medieval Age as a tile set (PIX-133), which the
-## rampart, the streets' paving, the open ground and the flowers are cut from.
+## rooms and the dungeons are cut from.
 ## The pack is paid and lives outside the public repository (assets/puny/
 ## medieval/, fetched from the private pixelheim-assets repo by
 ## scripts/fetch-private-art.sh); the game requires it (PaidArt).
@@ -82,11 +82,7 @@ static func roof_kind(blob: Array, grid: Dictionary) -> String:
 	return kinds.keys().reduce(func(a: String, b: String) -> String: return a if kinds[a] >= kinds[b] else b)
 
 
-## One atlas source over the whole sheet; tiles are created as first used,
-## but for `pieces`, made at once with it (One Reach, PIX-269): a tile made
-## later redraws the source's padded copy of this whole sheet, some 20 ms, and
-## a map drawn beside the hero's with flowers the session hadn't drawn yet made
-## the hero's frame that long.
+## One atlas source over the whole sheet; tiles are created as first used.
 static func tileset() -> TileSet:
 	if _tileset == null:
 		_tileset = TileSet.new()
@@ -95,22 +91,7 @@ static func tileset() -> TileSet:
 		_source.texture = load(SHEET)
 		_source.texture_region_size = Vector2i(16, 16)
 		_tileset.add_source(_source, 0)
-		for tile: int in pieces():
-			var coords := Vector2i(tile % COLUMNS, tile / COLUMNS)
-			if not _source.has_tile(coords):
-				_source.create_tile(coords)
 	return _tileset
-
-
-## What the open air may be laid with of the sheet: Pixelheim's rampart and
-## gatehouse (Rampart).
-static func pieces() -> Array[int]:
-	var out: Array[int] = []
-	var more: Array = Rampart.WALL.values() + [Rampart.GATE, Rampart.ROOF_BURNT] + Rampart.TOWER + Rampart.ROOF
-	for tile: int in more:
-		if tile not in out:
-			out.append(tile)
-	return out
 
 
 static func place(layer: TileMapLayer, cell: Vector2i, tile: int) -> void:

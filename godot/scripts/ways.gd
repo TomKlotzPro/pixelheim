@@ -114,8 +114,7 @@ static func kind_of(map: MapData, cell: Vector2i) -> String:
 	if tile.begins_with("door"):
 		if indoors(map):
 			return "door"
-		var walled := PunyTerrain.wall_piece(map.grid, cell) == PunyTerrain.GATE
-		return "gate" if walled or _in_rock(map, cell) else "door"
+		return "gate" if Rampart.is_gate(map.grid, cell) or _in_rock(map, cell) else "door"
 	if cell.x == 0 or cell.y == 0 or cell.x == map.size.x - 1 or cell.y == map.size.y - 1:
 		return "edge"
 	return "door"

@@ -106,6 +106,14 @@ PAINTBOX = {
     # paint on a house after ten winters: red lead and woad (masonry.py); tone for tone 'red' and 'blue'
     'madder':  ['451f38', '6f2d3e', '9a4343', 'bd6450', 'dfa27a'],
     'woad':    ['28295a', '39508a', '5580ac', '88b0ca', 'c8e0e2'],
+    # the walls, gates and mouths of the places (places.py): Greyhold's stone, a reef's rock, its silt, the mine's earth, old ice, the kings' stone and their gold
+    'keep':    ['28243f', '413f5e', '5d5f7d', '7e839b', 'a3a8b5', 'cbcdc8'],
+    'reef':    ['16243f', '1f3f55', '2f6068', '4a857d', '7aac93', 'b9d3ae'],
+    'silt':    ['2f2c4c', '514c68', '78707f', 'a2948f', 'cbbca2', 'eee2bd'],
+    'pit':     ['2b1c36', '4b2f41', '71474a', '996755', 'c28f64', 'e6bf8a'],
+    'glacier': ['1b2656', '2e4a90', '5279c0', '8fb0e0', 'bfdaf2', 'f1fafa'],
+    'regal':   ['1c1736', '302851', '4a3f6e', '6c5f8e', '9688ad', 'c5bace'],
+    'crown':   ['55283a', '914d31', 'cd8833', 'f2be4a', 'fde28a', 'fff8cf'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

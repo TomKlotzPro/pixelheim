@@ -67,26 +67,8 @@ static func _ground_units(view: MapView, slices: Slicer) -> void:
 	slices.add_each("ground_objects", ceili(view.data.size.y / float(MapView.BLOCK)), func(i: int) -> void: _object_rows(view, i))
 	slices.add_each("ground_detail", ceili(view.data.size.y / float(MapView.BLOCK)), func(i: int) -> void: _detail_rows(view, i))
 	slices.add("ground_pieces", func() -> void: _ground_pieces(view))
-	slices.add("ground_arches", func() -> void: _gate_arches(view))
-
-
-## The stone over each gate's passage (Rampart.ARCH) standing among the
-## actors on the gate's foot (PIX-425): a hero whose feet are in the gate is
-## drawn under it, going through the arch rather than over the wall; one
-## before or past it stands in front.
-static func _gate_arches(view: MapView) -> void:
-	for gate: Dictionary in view.rampart.get("gates", []):
-		for cell: Vector2i in gate["cells"]:
-			var sprite := Sprite2D.new()
-			sprite.centered = false
-			sprite.region_enabled = true
-			sprite.modulate = view.data.tint
-			var piece: int = view.rampart["pieces"][cell]
-			sprite.texture = load(PunyTown.SHEET)
-			sprite.region_rect = Rect2(piece % PunyTown.COLUMNS * TILE, piece / PunyTown.COLUMNS * TILE, TILE, Rampart.ARCH)
-			if view.rampart["scorched"].has(cell):
-				sprite.modulate *= Rampart.SCORCHED
-			stand_on(view, sprite, cell, Vector2.ZERO)
+	if not view.rampart.is_empty():
+		slices.add("rampart", func() -> void: Rampart.raise(view))
 
 
 ## The units of a tile layer (BLOCK square) that `rect` (of its cells)
@@ -230,8 +212,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 		view.canopy.set_shader_parameter("tint_map", view.kept.crown_map)
 	view.crown_layer.material = view.canopy
 	root.add_child(view.crown_layer)
-	# Bridges, cave mouths and ramparts stand on that ground as Puny objects;
-	# the village far off brings its own rampart, wells and growth.
+	# Bridges and cave mouths stand on that ground as Puny objects; the
+	# village far off brings its own wells and growth.
 	view._objects_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	# The river Shade drew between a bridge's planks takes the water's own
 	# look (PIX-306): the mire's murk under its bridges, not his cyan.
@@ -240,39 +222,19 @@ static func _ground_layers(view: MapView) -> Node2D:
 	planks.set_shader_parameter("planks", true)
 	view._objects_layer.material = planks
 	root.add_child(view._objects_layer)
-	# Pixelheim's rampart in the Medieval Age's stone, its gatehouse at the
-	# road (PIX-248); what the fire left of it darker, on a layer of its own.
-	view._rampart_layers = []
-	if not view.rampart.is_empty():
-		for scorched: bool in [false, true]:
-			var stone := MapView.tile_layer_of(PunyTown.tileset())
-			if scorched:
-				stone.modulate = Rampart.SCORCHED
-			root.add_child(stone)
-			view._rampart_layers.append(stone)
 	return root
 
 
-## Bridges, cave mouths and ramparts on cell rows [i * BLOCK, (i + 1) *
-## BLOCK): a band of the objects layer's quadrants, whole.
+## Bridges and cave mouths on cell rows [i * BLOCK, (i + 1) * BLOCK): a
+## band of the objects layer's quadrants, whole.
 static func _object_rows(view: MapView, i: int) -> void:
 	var drawn := view.look()
-	var outdoor := PunyTerrain.is_outdoor(view.data.grid)
-	var village: Rect2i = view.skyline.get("block", Rect2i())
-	var walled: Dictionary = view.rampart.get("pieces", {})
-	# A ruin's walls are its own (RuinsLayer, PIX-381), as are the walls
-	# standing in the open (StoneWalls, PIX-386): a gate in a band of wall
-	# keeps Shade's archway.
-	var ruined: Dictionary = view.ruins.get("walls", {})
-	var standing: Dictionary = view.stone_walls.get("walls", {})
 	for y in range(i * MapView.BLOCK, mini((i + 1) * MapView.BLOCK, view.data.size.y)):
 		for x in view.data.size.x:
 			var cell := Vector2i(x, y)
 			if not drawn.has(cell):
 				continue
 			var object := PunyTerrain.object_at(drawn, cell)
-			if outdoor and object < 0 and not village.has_point(cell) and not walled.has(cell) and not ruined.has(cell) and not standing.has(cell):
-				object = PunyTerrain.wall_piece(view.data.grid, cell)
 			if object >= 0 and not view.gate_hides.has(cell):
 				PunyTerrain.place(view._objects_layer, cell, object)
 	if view.sliced:
@@ -321,18 +283,12 @@ static func _plan_streets(view: MapView) -> void:
 	GroundPlans.lay(ground, view.ground_plans)
 
 
-## What stands on the ground but the objects: the village far off's wells,
-## Pixelheim's rampart and its gatehouse, a gate in the rock, growth and the
-## flowers.
+## What stands on the ground but the objects: the village far off's wells, a
+## gate in the rock, growth and the flowers.
 static func _ground_pieces(view: MapView) -> void:
 	if not view.skyline.is_empty():
 		for cell: Vector2i in view.skyline["objects"]:
 			PunyTerrain.place(view._objects_layer, cell, view.skyline["objects"][cell])
-	for layer: TileMapLayer in view._rampart_layers:
-		var scorched := layer == view._rampart_layers[-1]
-		for cell: Vector2i in view.rampart["pieces"]:
-			if view.rampart["scorched"].has(cell) == scorched:
-				PunyTown.place(layer, cell, view.rampart["pieces"][cell])
 	# A gate set in the rock (the Ashen Mountain's, PIX-269; its other side
 	# at the foot of the mountain road, PIX-253 step 8; the Kings' Vault's
 	# door under the summit, PIX-257), where nothing stood in the notch:

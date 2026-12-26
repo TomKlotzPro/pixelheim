@@ -5,12 +5,6 @@ extends MapLayer
 ## setting, and a mining country's workings (PIX-254, PIX-290, PIX-308):
 ## MapView's `plan_gates` and `decor_gates` units (PIX-359).
 
-## How far a torch on the mountain's gatehouse lights the road (PIX-312),
-## and its flame: the CC0 dungeon sheet's torch (a camp's until PIX-554).
-const GATE_TORCH_REACH := 64.0
-const GATE_TORCH := [16, 17, 18, 19, 20, 21, 22, 23]
-
-
 ## The gates the story still keeps shut (PIX-254): what's drawn across each
 ## blocks its cells, and a burnt bridge has no planks there. Then the ways
 ## on, and today's patches (PIX-250): a few dealt from each region's ground.
@@ -144,8 +138,8 @@ static func _add_gate_piece(view: MapView, piece: Dictionary) -> void:
 		if piece.get("day", false):
 			view.day_glows.append(over)
 		return
-	if piece["sheet"] == "torch":
-		_add_gate_torch(view, cell, at)
+	if piece["sheet"] == Rampart.FAMILY and not piece["flat"]:
+		HouseArt.stand_on_row(view, piece["sprite"], cell, 1)
 		return
 	var sprite := Sprite2D.new()
 	match String(piece["sheet"]):
@@ -161,16 +155,15 @@ static func _add_gate_piece(view: MapView, piece: Dictionary) -> void:
 			sprite.texture = HamletArt.texture(piece["sprite"])
 		"gate":
 			sprite.texture = GateArt.texture(String(piece["sprite"]))
+		Rampart.FAMILY:
+			sprite.texture = WorldArt.texture(Rampart.FAMILY, piece["sprite"])
+			at += Vector2(TILE / 2.0, TILE) - WorldArt.foot(Rampart.FAMILY, piece["sprite"])
 		_:
 			sprite.texture = PunyTerrain.sheet().tile_texture(piece["tile"])
 	sprite.centered = false
 	match String(piece["tone"]):
 		"charred":
 			sprite.modulate = GateArt.CHARRED
-		"iron":
-			sprite.modulate = EntranceArt.BLACK_IRON
-		"dark":
-			sprite.modulate = EntranceArt.DARK_STONE
 	if piece["flat"]:
 		sprite.position = Vector2(cell * TILE) + at
 		view.ground.add_child(sprite)
@@ -195,38 +188,3 @@ static func _add_gate_piece(view: MapView, piece: Dictionary) -> void:
 		# Ours cast the sun's shadow as the trees do (PIX-556); the rockfall's
 		# never shows, the marsh round it under the mire's sky all cloud.
 		cast(view, root.position + Vector2(at.x + size.x / 2.0, 0), size.x, size.y)
-
-
-## A torch on a tower of the mountain's gatehouse (PIX-312): Shade's CC0
-## flame on the tower's face, `at` from its cell, among the actors over the
-## tower; at night a halo round it and its light on the road below.
-static func _add_gate_torch(view: MapView, cell: Vector2i, at: Vector2) -> void:
-	var flame := AnimatedSprite2D.new()
-	flame.sprite_frames = _torch_frames()
-	flame.centered = false
-	flame.frame = absi(hash(cell)) % flame.sprite_frames.get_frame_count("default")
-	flame.play()
-	flame.position = at - Vector2(0, TILE)
-	var root := Node2D.new()
-	# Sorted a pixel past the tower's own foot, so it shows on its face.
-	root.position = Vector2(cell * TILE) + Vector2(0, TILE + 1)
-	root.add_to_group("decor")
-	root.add_child(flame)
-	view.actors.add_child(root)
-	var middle := Vector2(cell * TILE) + at + Vector2(TILE / 2.0, TILE / 2.0 - 2)
-	var halo := view._add_halo(middle, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
-	var light := Lights.make(middle + Vector2(0, TILE), GATE_TORCH_REACH, Lights.FIRE, Lights.TORCH_ENERGY, true)
-	view.props.add_child(light)
-	halo.set_meta("light", light)
-
-
-static var _torch: SpriteFrames
-
-
-static func _torch_frames() -> SpriteFrames:
-	if _torch == null:
-		_torch = SpriteFrames.new()
-		_torch.set_animation_speed("default", 8.0)
-		for tile: int in GATE_TORCH:
-			_torch.add_frame("default", PunyDungeon.sheet().tile_texture(tile))
-	return _torch

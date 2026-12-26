@@ -1,100 +1,87 @@
 class_name Rampart
-## areas: town travel +town-age* +overworld*
-## Pixelheim's rampart and its gate (PIX-248, Tom: "double rempart ça fait
-## bizarre à l'intérieur du village et l'entrée est pas claire ni la
-## sortie"). The village's wall was two bands of Shade's overworld castle
-## pieces, one drawn above the other, and its way in and out a one-cell slot
-## in them with nothing to mark it. Now it is one wall, drawn once, in the
-## Medieval Age pack's stone: its walkway on top and its dark face to the
-## south, each cell's piece chosen by which of its four neighbours are wall
-## too. Where a road runs through it stands a gatehouse: the gate as wide as
-## the road, its portcullis up and banners over it, a stout tower either
-## side with its cone roof a cell above the wall (a tower stands taller than
-## the wall it guards). The torches either side are the map's own lamps, lit
-## at night as every lamp is. The town and the village seen small from the
-## Reach (Skyline) draw the same gatehouse, so the two read as one place.
-## While the Night of Ash's ruins still stand (the Ashes) the gatehouse is
-## scorched and the west tower's roof burnt off; the Hamlet mends it.
-## Pure: MapView draws the pieces; what the gatehouse covers past the wall
-## (its towers' tops) blocks as the art stands.
+## areas: town travel +town-age* +overworld* +greyhold*
+## The walls people stand behind, and their gates: Pixelheim's rampart, its
+## ring seen from the Reach (Skyline) and Greyhold's fort, in its darker
+## stone. One wall, drawn once (PIX-248, Tom: "double rempart ça fait bizarre
+## à l'intérieur du village et l'entrée est pas claire ni la sortie"): its
+## walk on top, its battlements, its face to the south, each cell's picture
+## chosen by which of its four neighbours are wall too; a tower at each
+## corner; and where a road runs through, one gatehouse as wide as the road
+## and its two towers. The town and its ring draw the same gatehouse, so the
+## two read as one place; while the Night of Ash's ruins still stand it is
+## the one the fire left, and the Hamlet mends it. All of it stands among the
+## actors on its own foot, see-through round whoever is behind it, as the
+## houses do. Our own hand's (tools/hand/places.py, WorldArt's `places`).
+## `plan` is pure; `raise` draws it.
 
-## The maps whose walls are Pixelheim's rampart (the Reach's ring round the
-## village far off is Skyline's).
-const MAPS := ["town"]
-## Maps whose wall stays Shade's castle run but whose gate is this gatehouse
-## (PIX-337, Tom: « revamp l'entrée ici »): Greyhold's fort, whose way in
-## was one block of wall with a dark notch at its foot, two lamps behind it
-## on the bare yard. Its lamps stand before its towers, as the town's do.
-const GATEHOUSES := ["greyhold"]
-
-## Shade's stone wall by which neighbours are wall too (N=1, E=2, S=4, W=8):
-## a lone block, the ends and middles of a run across or down, the corners
-## and the joins.
-const WALL := {
-	0: 2155, 1: 1935, 2: 2156, 3: 1936, 4: 1495, 5: 1715, 6: 1496, 7: 1716,
-	8: 2158, 9: 1938, 10: 2157, 11: 1937, 12: 1498, 13: 1718, 14: 1497, 15: 1717,
-}
-## The gate: the portcullis raised, banners over the arch.
-const GATE := 1501
-## How deep the stone over a gate's passage is, from the top of its piece
-## (GATE): that much of it stands
-## among the actors again, sorted on the gate's foot, so whoever walks
-## through goes under the arch, the passage's dark floor under their feet,
-## never over the wall (PIX-425, Tom: « on a l'impression de marcher sur le
-## mur du rempart »).
-const ARCH := 11
-## A gatehouse tower, west and east: its stone in the wall, its face to the
-## road; its cone roof on the cell above; the roof burnt off.
-const TOWER := [1268, 1270]
-const ROOF := [825, 827]
-const ROOF_BURNT := 828
-## How the fire left the gatehouse, as a modulate: the stone and the gate's
-## timbers darkened (GateArt.CHARRED is a burnt post, far darker).
-const SCORCHED := Color(0.7, 0.6, 0.55)
+const TILE := MapView.TILE
+const FAMILY := "places"
+## The stone each map's wall is built of: the first word of its pictures.
+const STONE := {"town": "rampart", "overworld": "rampart", "greyhold": "fort", "demo": "rampart"}
+const GATE := {"rampart": "gate_town_open", "fort": "fort_gate_open"}
+## The town's gate while the Night of Ash's ruins still stand.
+const BURNT := "gate_town_burnt"
+const TOWER := {"rampart": "tower", "fort": "fort_tower"}
+## A run's plain faces, one cell after the other, never one twice.
+const FACES := ["", "_b", "_c", "_b", "", "_c", "", "_b", "", "_c"]
+## The faces with something to say, one to a TELLING cells of a run, each in
+## its turn: the same one is never twice on the screen.
+const TOLD := {"rampart": ["_slit", "_ivy", "_mended", "_slit", "_jackdaw", "_chalk"], "fort": ["_slit", "_crack", "_slit", "_arrows"]}
+const TELLING := 8
+## What is there once in the whole world, by map and cell: the storks' nest on
+## one of the town's corners, the cat asleep on its east wall.
+const ONCE := {"town": {Vector2i(82, 43): "tower_storks", Vector2i(82, 20): "rampart_5_cat"}}
 const STEPS := {1: Vector2i.UP, 2: Vector2i.RIGHT, 4: Vector2i.DOWN, 8: Vector2i.LEFT}
+## A run across, a run down, and the corners, by `mask`.
+const ACROSS := 10
+const CORNERS := [3, 6, 9, 12]
+## How many cells wide a layer of wall is: sorted among the actors, each row of
+## a layer is one canvas item, and Godot lights one by a few lights only
+## (MapView.LIGHT_BLOCK).
+const SPAN := MapView.LIGHT_BLOCK
+
+static var _tiles: TileSet
+static var _sources := {}
 
 
-## The rampart on `grid` (its cells of PunyTerrain.RAMPART), as drawn:
-## {"pieces": {cell: Medieval Age tile}, "scorched": {cell: true} (pieces
-## the fire darkened),
-## "covers": [cells past the wall the gatehouse stands on], "gates": [{"cells":
-## the gate's, "towers": [west, east], "tops": [west, east]}]}. `ashen`: the
-## town still lies in its ruins (Town.ruins). `gatehouses_only`: the gates
-## and their towers alone, the wall left to the map (GATEHOUSES).
-static func plan(grid: Dictionary, ashen := false, gatehouses_only := false) -> Dictionary:
-	var out := {"pieces": {}, "scorched": {}, "covers": [], "gates": []}
-	var cells: Array = grid.keys()
-	if gatehouses_only:
-		cells = []
-		for gate: Dictionary in gates(grid):
-			cells.append_array(gate["cells"])
-	cells.sort()
-	for cell: Vector2i in cells:
-		if not _rampart(grid, cell):
+## The wall on `grid` (its cells of PunyTerrain.RAMPART), as drawn: {"pieces":
+## {cell: its picture}, "towers": {corner cell: its picture}, "gates": [`gates`'
+## and the "piece" each is], "covers": [cells past the wall a gatehouse stands
+## on]}. `ashen`: the town still lies in its ruins (Town.ruins).
+static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary:
+	var out := {"pieces": {}, "towers": {}, "gates": gates(grid), "covers": []}
+	var stone: String = STONE[map_id]
+	var once: Dictionary = ONCE.get(map_id, {})
+	for cell: Vector2i in grid:
+		if grid[cell] != "wall":
 			continue
-		var tile: String = grid[cell]
-		out["pieces"][cell] = GATE if tile.begins_with("door") else WALL[mask(grid, cell)]
-	for gate: Dictionary in gates(grid):
-		out["gates"].append(gate)
-		for side in 2:
-			var tower: Vector2i = gate["towers"][side]
-			var top: Vector2i = gate["tops"][side]
-			out["pieces"][tower] = TOWER[side]
-			out["pieces"][top] = ROOF_BURNT if ashen and side == 0 else ROOF[side]
-			out["covers"].append(top)
-			if ashen:
-				out["scorched"][top] = true
-		if ashen:
-			for cell: Vector2i in gate["cells"]:
-				out["scorched"][cell] = true
+		var sides := mask(grid, cell)
+		out["pieces"][cell] = "%s_%d%s" % [stone, sides, _face(stone, cell) if sides == ACROSS else ""]
+		if sides in CORNERS:
+			out["towers"][cell] = once.get(cell, TOWER[stone])
+		elif once.has(cell):
+			out["pieces"][cell] = once[cell]
+	for gate: Dictionary in out["gates"]:
+		gate["piece"] = BURNT if ashen else GATE[stone]
+		out["covers"].append_array(gate["tops"])
 	return out
 
 
-## Which of `cell`'s four neighbours are rampart too, as WALL's key.
+## The face of a run's `cell`: plain, or one of TOLD.
+static func _face(stone: String, cell: Vector2i) -> String:
+	var stretch := floori(cell.x / float(TELLING))
+	# Clear of the stretch's ends, so no two of them stand side by side.
+	if posmod(cell.x, TELLING) == 1 + absi(hash([stretch, cell.y])) % (TELLING - 2):
+		var told: Array = TOLD[stone]
+		return told[posmod(stretch + cell.y, told.size())]
+	return FACES[posmod(cell.x + cell.y * 3, FACES.size())]
+
+
+## Which of `cell`'s four neighbours are wall or gate too (STEPS' bits).
 static func mask(grid: Dictionary, cell: Vector2i) -> int:
 	var bits := 0
 	for bit: int in STEPS:
-		if _rampart(grid, cell + STEPS[bit]):
+		if String(grid.get(cell + STEPS[bit], "")) in PunyTerrain.RAMPART:
 			bits |= bit
 	return bits
 
@@ -120,6 +107,15 @@ static func gates(grid: Dictionary) -> Array[Dictionary]:
 	return out
 
 
+## Whether the door at `cell` is a gate in a wall, not a hut's: more than three
+## cells of wall and gate in a row, across or down.
+static func is_gate(grid: Dictionary, cell: Vector2i) -> bool:
+	if not String(grid.get(cell, "")).begins_with("door"):
+		return false
+	return [[Vector2i.LEFT, Vector2i.RIGHT], [Vector2i.UP, Vector2i.DOWN]].any(func(ways: Array) -> bool:
+		return PunyTerrain._run(grid, cell, ways[0], PunyTerrain.RAMPART) + PunyTerrain._run(grid, cell, ways[1], PunyTerrain.RAMPART) >= 3)
+
+
 ## Whether a road runs through `cell` (the ground the gate stands on):
 ## a door in a wall across, with a road before or behind it.
 static func on_road(grid: Dictionary, cell: Vector2i) -> bool:
@@ -134,8 +130,7 @@ static func on_road(grid: Dictionary, cell: Vector2i) -> bool:
 ## Whether a hero whose feet are at `feet` (map pixels) on `cell` has gone
 ## into it far enough for its door to open (PIX-425): a gate in a wall
 ## across, from behind the wall (its back to the north) only once they stand
-## in it, half under its arch, never on the wall's back between its towers'
-## tops; from the front, and on any other cell, at once.
+## in it, half under its arch; from the front, and on any other cell, at once.
 static func entered(grid: Dictionary, cell: Vector2i, feet: Vector2) -> bool:
 	return not on_road(grid, cell) or feet.y >= MapView.center(cell).y
 
@@ -146,8 +141,68 @@ static func ashen(done: Array) -> bool:
 	return not Town.ruins(done).is_empty()
 
 
-static func _rampart(grid: Dictionary, cell: Vector2i) -> bool:
-	return String(grid.get(cell, "")) in PunyTerrain.RAMPART
+## The map's wall standing on it (`view.rampart`): a layer for every SPAN cells, its
+## slits lit at night, then the towers and the gates over it, each sorted on
+## its own foot.
+static func raise(view: MapView) -> void:
+	var planned := view.rampart
+	var layers := {}
+	for cell: Vector2i in planned["pieces"]:
+		var span := floori(cell.x / float(SPAN))
+		if not layers.has(span):
+			layers[span] = _layer()
+			view.actors.add_child(layers[span])
+		var piece: String = planned["pieces"][cell]
+		(layers[span] as TileMapLayer).set_cell(cell, _sources[piece], Vector2i.ZERO)
+		var drawn := Vector2(TILE, WorldArt.size(FAMILY, piece).y - 1)
+		view.house_shadows.append(Rect2(HouseArt.foot_of(Rect2i(cell, Vector2i.ONE)) - Vector2(drawn.x / 2.0, drawn.y), drawn))
+	for layer: TileMapLayer in layers.values():
+		layer.update_internals()
+	for cell: Vector2i in planned["pieces"]:
+		if String(planned["pieces"][cell]).ends_with("_slit"):
+			var slit := Node2D.new()
+			slit.position = HouseArt.foot_of(Rect2i(cell, Vector2i.ONE))
+			slit.add_to_group("decor")
+			view.actors.add_child(slit)
+			HouseArt.glaze(view, slit, planned["pieces"][cell], [], false)
+	for cell: Vector2i in planned["towers"]:
+		HouseArt.stand_on_row(view, planned["towers"][cell], cell, 1)
+	for gate: Dictionary in planned["gates"]:
+		HouseArt.stand_on_row(view, gate["piece"], gate["cells"][0], gate["cells"].size())
+
+
+## A layer of wall, sorted among the actors row by row.
+static func _layer() -> TileMapLayer:
+	var layer := MapView.tile_layer_of(tileset())
+	layer.y_sort_enabled = true
+	layer.material = MapLayer.see_through_material()
+	layer.add_to_group("decor")
+	return layer
+
+
+## The wall's pictures as tiles a cell wide and as tall as they are drawn, each
+## on its cell's foot, without the empty line round it (a side open to nothing
+## would take a lamp's rim at every cell).
+static func tileset() -> TileSet:
+	if _tiles == null:
+		_tiles = TileSet.new()
+		_tiles.tile_size = Vector2i(TILE, TILE)
+		for piece: String in WorldArt.family(FAMILY):
+			if not (piece.begins_with("rampart_") or piece.begins_with("fort_")) or WorldArt.about(FAMILY, piece)["cells"] != [1.0, 1.0]:
+				continue
+			var cut := WorldArt.texture(FAMILY, piece)
+			var tall := int(cut.region.size.y) - 1
+			var source := TileSetAtlasSource.new()
+			source.texture = cut.atlas
+			source.use_texture_padding = false
+			source.margins = Vector2i(cut.region.position) + Vector2i.RIGHT
+			source.texture_region_size = Vector2i(TILE, tall)
+			source.create_tile(Vector2i.ZERO)
+			var tile := source.get_tile_data(Vector2i.ZERO, 0)
+			tile.texture_origin = Vector2i(0, (tall - TILE) / 2)
+			tile.y_sort_origin = TILE / 2
+			_sources[piece] = _tiles.add_source(source)
+	return _tiles
 
 
 static func _door(grid: Dictionary, cell: Vector2i) -> bool:

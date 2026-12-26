@@ -99,18 +99,11 @@ const SPANS := ["bridge", "dock"]
 ## Ground the hero can walk out onto; maps with none are interiors.
 const OUTDOOR := ["grass", "forest", "marsh", "ash", "sand", "snow", "stone"]
 
-## Ramparts in Shade's castle pieces: towers on corners and every few steps
-## along a run, crenellated runs across and down, a dark gate in the door.
-const TOWER := 770
-const TOWER_ACROSS := 797
-const WALL_ACROSS := 721
-const WALL_DOWN := 747
-const GATE := 802
-const TOWER_EVERY := 8
 ## A cave mouth: Shade's own dark hole in the rock, standing on the cliff
 ## the ground draws under it (GROUND), with no frame round it (Tom: the
 ## framed mouth and its torches looked stuck on, PIX-269).
 const CAVE_MOUTH := 128
+## A wall and the gates in it (Rampart).
 const RAMPART := ["wall", "door", "door_shut"]
 
 ## Maps that show the whole village as one block of roofs (the overworld):
@@ -140,7 +133,7 @@ const BOARDS := [0, 2, 1, 3, 1, 0, 3, 2, 0, 3]
 
 
 ## Makes every tile the ground, the crowns and what stands on them may draw
-## (Shade's corner tiles, the objects, the ramparts, the gates in the rock,
+## (Shade's corner tiles, the objects, the gates in the rock,
 ## the field's growth) before any layer is drawn with the tileset (One
 ## Reach, PIX-269). Made as first used, a tile new to the session changed
 ## the tileset under every layer drawn with it, and they all drew again in
@@ -162,7 +155,7 @@ static func made_ahead(puny: PunySheet) -> Dictionary:
 				ids[id] = true
 	for at in DECK_ROWS * PunySheet.OWN_COLUMNS:
 		ids[PunySheet.OWN + at] = true
-	var more: Array = [CAVE_MOUTH, TOWER, TOWER_ACROSS, WALL_ACROSS, WALL_DOWN, GATE, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED, Skyline.WELL]
+	var more: Array = [CAVE_MOUTH, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED, Skyline.WELL]
 	more.append_array(Skyline.DEBRIS)
 	for id: int in more:
 		ids[id] = true
@@ -934,28 +927,6 @@ static func is_outdoor(grid: Dictionary) -> bool:
 		if tile in OUTDOOR:
 			return true
 	return false
-
-
-## The castle piece a rampart cell shows, -1 if the cell isn't one. Ramparts
-## are bands of wall up to three thick: a cell whose band runs across shows
-## a crenellated run, down a side run, both ways (a corner) a tower; a door
-## set in a band is its gate.
-static func wall_piece(grid: Dictionary, cell: Vector2i) -> int:
-	var tile: String = grid.get(cell, "")
-	var gate := tile == "door" or tile == "door_shut"
-	if tile != "wall" and not gate:
-		return -1
-	var across := _run(grid, cell, Vector2i.LEFT, RAMPART) + _run(grid, cell, Vector2i.RIGHT, RAMPART) + 1
-	var down := _run(grid, cell, Vector2i.UP, RAMPART) + _run(grid, cell, Vector2i.DOWN, RAMPART) + 1
-	if gate:
-		return GATE if across > 3 or down > 3 else -1
-	if across > 3 and down > 3:
-		return TOWER
-	if across > 3:
-		return TOWER_ACROSS if cell.x % TOWER_EVERY == 0 else WALL_ACROSS
-	if down > 3:
-		return WALL_DOWN
-	return TOWER
 
 
 ## Cells of `tiles` in a row from `cell` toward `step`, up to 4.

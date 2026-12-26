@@ -1,24 +1,15 @@
 class_name EntranceArt
 ## areas: travel story rooms +blackiron* +saltmere* +overworld* +mountain_road* +observatory*
 ## What a dungeon's way in looks like (PIX-290, Tom: « Pas super beau les
-## entrées de donjon, porte du Fernoir et le premier »). The Blackiron
-## shafts' mouth was Shade's little mound with a dark hole on a lone block
-## of cliff, and the sea cave's the same on a ledge by the beach: a small
-## black square on a block. Now each way in reads as what it is, in its
-## setting, set into its rock:
-## - the shafts: a mine's mouth in the cliff, its timber lintel and posts,
-##   an ore cart standing at its foot on the rails that run out of it down
-##   the road, the pithead's winch on its frame beside it (the ore cage
-##   comes up there), ore and a barrel at the rock's foot;
-## - the sea cave: a dark arch at the sea cliff's foot, rocks heaped either
-##   side of it, a barrel of the smugglers' rum, driftwood on the sand;
-## - the Ashen Mountain's gate (both its sides): a gatehouse in the rock,
-##   three cells tall in the mountain's dark stone (PIX-521: at two, a
-##   tower and its roof, the story's goal stood smaller than Pixelheim's
-##   own gate): Rampart's towers and arch, the pack's shaft under each
-##   tower's cone roof and its gabled gate roof between them, the
-##   portcullis down while the story bars it, a torch on each tower burning
-##   at night (PIX-312);
+## entrées de donjon, porte du Fernoir et le premier »). Each reads as what it
+## is, set into its rock, by our own hand (tools/hand/places.py):
+## - the Blackiron shafts: a mine's mouth, its timbers and the lantern hung on
+##   them, the rails running out of it down the road;
+## - the sea cave: a dark arch at the sea cliff's foot, the tide standing in
+##   it, a barrel of the smugglers' rum afloat;
+## - the Ashen Mountain's gate (both its sides): a castle's gatehouse in the
+##   rock, its portcullis down while the story bars it, a torch on each tower
+##   burning at night (PIX-312);
 ## - the Kings' Vault (PIX-312: it was a pale grille tile): a door of black
 ##   iron two cells tall, studded and banded, in an arch cut in the rock
 ##   under the old kings' carved crown, a stone king keeping it either
@@ -40,38 +31,8 @@ const LOOKS := {
 	"shafts": "mine", "seacave": "sea_cave", "vault_1": "vault_door",
 	"mountain_road": "mountain_gate", "overworld": "mountain_gate",
 }
-## Medieval Age tiles (PunyTown.COLUMNS a row): the mine's mouth - its rock
-## and timber lintel over the dark, then its posts and the rails out with an
-## ore cart standing at its foot - the rails running on, and their end; a
-## rock with a vein of ore in it.
-const MINE_TOP := 845
-const MINE_MOUTH := 1065
-const RAIL := 1083
-const RAIL_END := 1303
-const ORE := 1745
-## A rock with a dark arch at its foot (the sea cave's mouth), and rocks.
-const ARCH := 1963
-const ROCKS := [1964, 2622]
-## The Medieval Age's gate in a wall: its portcullis down, then raised (the
-## towers and their roofs are Rampart's, Pixelheim's gatehouse).
-const GATE_BARRED := 1499
-const GATE_OPEN := 1501
-## The pack's own tall gatehouse (PIX-521): a tower's shaft between its
-## foot (Rampart.TOWER) and its cone roof (Rampart.ROOF), west and east,
-## and the gabled roof over the gate between them, its ridge and its eave.
-const SHAFT := [1048, 1050]
-const GABLE := [826, 1046]
-## The mountain's stone, as a modulate: the pack's pale sandstone under the
-## Ash's soot, dark as the rock it stands in, still stone by daylight.
-const DARK_STONE := Color(0.6, 0.56, 0.6)
-## Shade's overworld sheet's driftwood.
-const DRIFTWOOD := 703
-## How dark the Vault's door was (a grille tile toned): black iron. Its own
-## door is drawn black now (HamletArt, PIX-312).
-const BLACK_IRON := Color(0.32, 0.31, 0.38)
-## Where each tower's torch burns by the mountain's gate, from its tower's
-## cell (west tower, east): on the face toward the gate.
-const GATE_TORCH := [Vector2(5, -5), Vector2(-5, -5)]
+## The rails out of the mine: how many cells of them.
+const RAILS := 3
 ## The dungeons whose stair down from a room breathes frost up it.
 const FROSTED := ["icecave"]
 ## How far the frost creeps from such a stair, in cells, and how far the
@@ -127,12 +88,9 @@ static func plan(map: MapData, way: Dictionary, barred: bool) -> Dictionary:
 		"mine":
 			_mine(at, pieces)
 		"sea_cave":
-			_sea_cave(at, pieces)
+			pieces.append(_ours(at, "cave_sea"))
 		"mountain_gate":
-			# Tall where it stands in the rock's face; from behind (the
-			# mountain road's side, the road coming down to it) as low as it
-			# was, or its gable would stand on the road.
-			_mountain_gate(at, barred, pieces, not WorldTiles.is_walkable(map.tile_at(at + Vector2i.UP)))
+			pieces.append(_ours(at, "fort_gate_shut" if barred else "fort_gate_open"))
 			# The gatehouse's front and its torches stand clear (PIX-590: a
 			# dead tree on the rock before each tower stood across its torch,
 			# another by its side across its corner).
@@ -151,60 +109,27 @@ static func _piece(cell: Vector2i, sheet: String, tile: int, at := Vector2.ZERO,
 	return {"cell": cell, "sheet": sheet, "tile": tile, "sprite": "", "at": at, "tone": tone, "flat": flat}
 
 
+## One of our own hand's (WorldArt's `places`), by its name.
+static func _ours(cell: Vector2i, name: String, flat := false) -> Dictionary:
+	var piece := _piece(cell, Rampart.FAMILY, -1, Vector2.ZERO, "", flat)
+	piece["sprite"] = name
+	return piece
+
+
 ## One of our own pieces drawn in code (HamletArt, PIX-312), by its name:
-## sheet "hamlet"; or a moving one ("glint", "torch") MapView animates.
+## sheet "hamlet"; or a moving one ("glint") MapView animates.
 static func _art(cell: Vector2i, sheet: String, name: String, at := Vector2.ZERO) -> Dictionary:
 	var piece := _piece(cell, sheet, -1, at)
 	piece["sprite"] = name
 	return piece
 
 
-## The shafts' mouth at `at`, come at from below: the mouth in the cliff (its
-## rock and lintel on the cell above), the rails out down the road, ore and
-## a barrel at the rock's foot west, the winch at the pithead east.
+## The shafts' mouth at `at`, come at from below: the mouth in the cliff and
+## the rails out down the road.
 static func _mine(at: Vector2i, pieces: Array[Dictionary]) -> void:
-	pieces.append(_piece(at + Vector2i.UP, "props", MINE_TOP))
-	pieces.append(_piece(at, "props", MINE_MOUTH))
-	pieces.append(_piece(at + Vector2i.DOWN, "props", RAIL, Vector2.ZERO, "", true))
-	pieces.append(_piece(at + Vector2i.DOWN * 2, "props", RAIL_END, Vector2.ZERO, "", true))
-	pieces.append(_piece(at + Vector2i.LEFT, "props", ORE, Vector2(2, 1)))
-	pieces.append(_piece(at + Vector2i.LEFT * 2, "dungeon", PunyDungeon.BARRELS[0], Vector2(9, 3)))
-	# The pithead's winch on its frame: a post either side, the wheel up
-	# between them.
-	pieces.append(_piece(at + Vector2i.RIGHT, "dungeon", PunyDungeon.POST, Vector2(-2, 2)))
-	pieces.append(_piece(at + Vector2i.RIGHT, "dungeon", PunyDungeon.POST, Vector2(10, 2)))
-	pieces.append(_piece(at + Vector2i.RIGHT, "dungeon", PunyDungeon.WHEEL, Vector2(4, -3)))
-
-
-## The sea cave's mouth at `at`: the arch in the cliff's foot, rocks heaped
-## either side, a barrel of the smugglers' rum by it, and driftwood the tide
-## left on the sand below.
-static func _sea_cave(at: Vector2i, pieces: Array[Dictionary]) -> void:
-	pieces.append(_piece(at, "props", ARCH))
-	pieces.append(_piece(at + Vector2i.LEFT, "props", ROCKS[0], Vector2(5, 1)))
-	pieces.append(_piece(at + Vector2i.RIGHT, "props", ROCKS[1], Vector2(-5, 2)))
-	pieces.append(_piece(at + Vector2i.RIGHT, "dungeon", PunyDungeon.BARRELS[0], Vector2(6, 4)))
-	pieces.append(_piece(at + Vector2i(3, 2), "world", DRIFTWOOD, Vector2(0, 3), "", true))
-	pieces.append(_piece(at + Vector2i(1, 3), "world", DRIFTWOOD, Vector2(6, 1), "", true))
-
-
-## A gatehouse in the rock at `at`, in the mountain's dark stone: the gate,
-## a tower on the rock either side with its cone roof, and a torch on each
-## tower's face by the gate (PIX-312), burning at night. `tall` (PIX-521),
-## three cells of it: a shaft under each roof and the gabled gate roof
-## between the towers.
-static func _mountain_gate(at: Vector2i, barred: bool, pieces: Array[Dictionary], tall: bool) -> void:
-	pieces.append(_piece(at, "props", GATE_BARRED if barred else GATE_OPEN, Vector2.ZERO, "dark"))
-	if tall:
-		pieces.append(_piece(at + Vector2i.UP, "props", GABLE[1], Vector2.ZERO, "dark"))
-		pieces.append(_piece(at + Vector2i.UP * 2, "props", GABLE[0], Vector2.ZERO, "dark"))
-	for side in 2:
-		var tower := at + (Vector2i.LEFT if side == 0 else Vector2i.RIGHT)
-		pieces.append(_piece(tower, "props", Rampart.TOWER[side], Vector2.ZERO, "dark"))
-		if tall:
-			pieces.append(_piece(tower + Vector2i.UP, "props", SHAFT[side], Vector2.ZERO, "dark"))
-		pieces.append(_piece(tower + Vector2i.UP * (2 if tall else 1), "props", Rampart.ROOF[side], Vector2.ZERO, "dark"))
-		pieces.append(_art(tower, "torch", "torch", GATE_TORCH[side]))
+	pieces.append(_ours(at, "mine_mouth"))
+	for i in RAILS:
+		pieces.append(_ours(at + Vector2i.DOWN * (i + 1), "rail_5" if i < RAILS - 1 else "rail_1", true))
 
 
 ## The Kings' Vault's door at `at` (PIX-312: it was a pale grille tile): a

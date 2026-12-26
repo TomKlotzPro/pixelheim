@@ -72,8 +72,6 @@ var streets := {}
 var worn_paving := {}
 ## The plans the ground is drawn from (GroundPlans), by name.
 var ground_plans := {}
-## Pixelheim's rampart in the Medieval Age's stone: whole, and scorched.
-var _rampart_layers: Array[TileMapLayer] = []
 ## Every material that reads the region's masks (region_tint.gdshader), to
 ## hand them a neighbour's masks beside their own (set_masks).
 var _toned: Array[ShaderMaterial] = []
@@ -226,15 +224,12 @@ var camps := {}
 ## The village seen from outside (PIX-248, Skyline.plan), on the maps that
 ## hold it as one block (PunyTerrain.SKYLINE_MAPS); empty elsewhere.
 var skyline := {}
-## Pixelheim's rampart and its gatehouse (PIX-248, Rampart.plan): the
-## town's own, or the ring round the village far off; empty elsewhere.
+## The wall and its gatehouse (PIX-248, Rampart.plan): the town's own, the
+## ring round the village far off, or Greyhold's; empty elsewhere.
 var rampart := {}
 ## The old stone ruins in the open (PIX-381, Ruins.plan): their walls' and
 ## the ground's pieces; empty on a map without any.
 var ruins := {}
-## The other walls standing in the open (PIX-386, StoneWalls.plan): Greyhold's
-## fort, a hut's; empty on a map without any.
-var stone_walls := {}
 ## What a building rising on the town's tour lifts out and puts back
 ## (PIX-264): the flat flowers' layer ("flowers"), and each outdoor prop's node
 ## by its cell.
@@ -388,15 +383,13 @@ func _plan_houses() -> void:
 		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
 		skyline = KeptGround.skyline(data, done, ruins)
 		homes = skyline["houses"]
-	# One wall round the village, its gatehouse where the road runs through
-	# (PIX-248): the town's, or the ring round it far off.
+	# One wall, its gatehouse where the road runs through (PIX-248): the
+	# town's, the ring round it far off, Greyhold's.
 	rampart = {}
-	if data.id in Rampart.MAPS:
-		rampart = Rampart.plan(data.grid, Rampart.ashen(Town.done_projects(GameState.settlement)))
-	elif data.id in Rampart.GATEHOUSES:
-		rampart = Rampart.plan(data.grid, false, true)
-	elif not skyline.is_empty():
+	if not skyline.is_empty():
 		rampart = skyline["rampart"]
+	elif Rampart.STONE.has(data.id):
+		rampart = Rampart.plan(data.grid, data.id, data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)))
 
 
 ## The pixels a piece drawn in code (RoomArt) covers among `cells` of this
