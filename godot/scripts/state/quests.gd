@@ -81,10 +81,14 @@ static func keepsake_of(map_id: String, cell: Vector2i) -> Dictionary:
 ## steads west and east lie past every ring, so no stead's own ground can
 ## be asked); "" before. Words only: nothing is given.
 static func remembered(quest: Dictionary, entries: Dictionary, rings: Array[Dictionary]) -> String:
-	if not entries.get(quest.get("id", ""), {}).get("done", false):
-		return ""
-	var healed := rings.any(func(ring: Dictionary) -> bool: return ring["place"] == quest["found"]["lamp"] and Lamps.whole(ring))
-	return String(quest["remembers"]) if healed else ""
+	var home: bool = entries.get(quest.get("id", ""), {}).get("done", false)
+	return String(quest["remembers"]) if home and lamp_whole(quest, rings) else ""
+
+
+## Whether the ground has healed round the lamp the stead of the keepsake
+## `quest` counts on, which is when the farm comes back (AshRuins).
+static func lamp_whole(quest: Dictionary, rings: Array[Dictionary]) -> bool:
+	return rings.any(func(ring: Dictionary) -> bool: return ring["place"] == quest["found"]["lamp"] and Lamps.whole(ring))
 
 
 ## How far along a quest is (questProgress): kills counted so far, or the

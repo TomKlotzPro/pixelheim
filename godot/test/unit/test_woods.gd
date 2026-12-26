@@ -60,14 +60,29 @@ func test_each_region_grows_its_own() -> void:
 	var burnt := _view("blackiron").snags
 	assert_gt(burnt.size(), 10, "dead trees on the burnt rock")
 	assert_eq(of.call(burnt, ["dead", "bush_burnt", "rock_burnt"]), [], "and nothing green")
+
+
+## The fire climbed the mountain road in tongues: what grew where it went is
+## burnt and stands on its char, the rest is green up to that line, and the
+## gate stands well inside it.
+func test_the_burnt_pass_stands_on_its_ash() -> void:
 	var road := _view("mountain_road")
-	var high := {}
-	var low := {}
+	var size := road.data.size
+	var floor_image := road.kept.crown_image
+	var burnt := 0
 	for cell: Vector2i in road.rim_woods:
-		(high if road.data.size.y - cell.y >= Woods.FIRE_ROWS else low)[cell] = road.rim_woods[cell]
-	assert_eq(of.call(high, ["pine", "fern", "bush", "mushroom", "stump", "log", "rock"]), [], "pines up the mountain")
-	var dead: int = low.size() - of.call(low, ["dead", "bush_burnt", "rock_burnt"]).size()
-	assert_between(dead, low.size() / 4, low.size() * 9 / 10, "burnt ones among them above the gate (%d of %d)" % [dead, low.size()])
+		var piece: String = road.rim_woods[cell]
+		var charred := ["dead", "bush_burnt", "rock_burnt"].any(func(name: String) -> bool: return piece.begins_with(name))
+		var under := floor_image.get_pixelv(cell.clamp(Vector2i.ZERO, size - Vector2i.ONE))
+		assert_eq(charred, under.a > 0.0, "%s at %s on its own floor" % [piece, cell])
+		burnt += int(charred)
+	assert_between(burnt, road.rim_woods.size() / 10, road.rim_woods.size() * 2 / 3, "burnt below, pines above (%d of %d)" % [burnt, road.rim_woods.size()])
+	var tops := {}
+	for x in size.x:
+		assert_true(Woods.burnt_over(Vector2i(x, size.y - 1), size), "the foot of the pass is burnt")
+		assert_false(Woods.burnt_over(Vector2i(x, size.y - Woods.FIRE_ROWS.y), size), "and its heights are not")
+		tops[range(size.y).filter(func(y: int) -> bool: return Woods.burnt_over(Vector2i(x, y), size)).size()] = true
+	assert_gt(tops.size(), 4, "a ragged line")
 
 
 ## No leaf in the snow: whatever the woods stand on ground under it, a map's

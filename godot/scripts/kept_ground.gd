@@ -68,7 +68,8 @@ var _salty := false
 var crowns_toned := false
 ## The tone the crowns take, a cell a texel (null where they keep their
 ## green): the region's (crowns_toned), or the snow a few cells past a
-## snowfield's edge (PIX-309, PunyTerrain.snow_image).
+## snowfield's edge (PIX-309, PunyTerrain.snow_image), or the fire's on the
+## mountain road (Woods.fire_image).
 var crown_image: Image
 var crown_map: ImageTexture
 ## How much of each cell the forest covers (Woods.shade_rows), for the
@@ -303,6 +304,9 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		if kept.crown_image == null and kept.ridge_snow_image != null and not kept.ridge_snow_image.is_invisible():
 			kept.crown_image = Image.create(data.size.x, data.size.y, false, Image.FORMAT_RGBA8)
 		kept.crown_map = kept.tint_map if kept.crowns_toned else (null if kept.crown_image == null else kept._own(kept.crown_image, {}, null, kept.ridge_snow_image))
+		if data.id == Woods.SINGED_MAP:
+			kept.crown_image = Woods.fire_image(data.size)
+			kept.crown_map = kept._own(kept.crown_image)
 		kept.shade_map = ImageTexture.create_from_image(kept.shade_image) if kept._shaded > 0 else null
 		kept.road_map = ImageTexture.create_from_image(kept.road_image) if kept.road_image != null else null
 		kept.sand_map = ImageTexture.create_from_image(sanding.image) if sanding != null else null

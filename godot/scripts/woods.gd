@@ -80,12 +80,15 @@ const HIGH_REGION := "road"
 const BELOW_SNOW := [Vector2i(0, -8), Vector2i(8, 0), Vector2i(-8, 0)]
 const SNOWY := {"groves": ["snowy"], "autumn": 0.0}
 const BURNT := {"groves": ["burnt"], "autumn": 0.0}
-## The mountain road's first rows above the Ashenreach: the fire climbed so
-## many, fewer trees of it the higher (the gate stood in burnt woods from below
-## and in green ones once through).
+## The mountain road's first rows above the Ashenreach: the fire climbed it
+## in tongues, FIRE_ROWS at the least and the most, each some FIRE_WIDE cells
+## across (`burnt_over`), and left the rest its pines. The trees there are
+## burnt (WoodsLayer.kinds_at) and the floor they stand on is char and ash
+## (`fire_image`, region_tint.gdshader's canopy).
 const SINGED := {"groves": ["burnt"], "autumn": 0.0, "singed": true}
 const SINGED_MAP := "mountain_road"
-const FIRE_ROWS := 14
+const FIRE_ROWS := Vector2i(4, 14)
+const FIRE_WIDE := 3.2
 ## What a grove of oaks turns to in autumn (the half-bare one seldom), and
 ## what stands in it by the water.
 const AUTUMN := ["autumn_1", "autumn_2", "autumn_3", "autumn_1", "autumn_2", "autumn_3", "autumn_4"]
@@ -253,6 +256,23 @@ static func grows(at: Vector2i, woods: Dictionary, runs_on: Callable, over: Call
 		if hides(pick, in_sight):
 			return ""
 	return pick
+
+
+## Whether the fire climbed as far as `cell` of the mountain road, `size` cells.
+static func burnt_over(cell: Vector2i, size: Vector2i) -> bool:
+	var x := clampi(cell.x, 0, size.x - 1)
+	return size.y - cell.y < lerpf(FIRE_ROWS.x, FIRE_ROWS.y, _noise(Vector2(x / FIRE_WIDE, 0.5), 319))
+
+
+## The wood's floor on the mountain road, `size` cells, a cell a texel: the
+## ash's tone where the fire went, nothing where it stayed green.
+static func fire_image(size: Vector2i) -> Image:
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	for y in size.y:
+		for x in size.x:
+			if burnt_over(Vector2i(x, y), size):
+				image.set_pixel(x, y, Color(PunyTerrain.TINTS["ash"], PunyTerrain.KIND_TONE))
+	return image
 
 
 ## Where in its cell (from its top-left) what grows at `at` stands.

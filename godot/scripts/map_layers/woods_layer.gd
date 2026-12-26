@@ -68,7 +68,7 @@ static func kinds_at(view: MapView, cell: Vector2i) -> Dictionary:
 		region = "" if there.is_empty() else MapData.region_by_id(there["map"], there["cell"])
 	if _lies(view, cell) == Woods.FOREST:
 		return Woods.of_region(region)
-	if view.data.id == Woods.SINGED_MAP and view.data.size.y - cell.y <= hash(cell) % Woods.FIRE_ROWS:
+	if view.data.id == Woods.SINGED_MAP and Woods.burnt_over(cell, view.data.size):
 		return Woods.SINGED
 	return Woods.HIGH if region == Woods.HIGH_REGION or Woods.BELOW_SNOW.any(func(step: Vector2i) -> bool: return snowy(view, cell + step)) else Woods.RIDGE
 

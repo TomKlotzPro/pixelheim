@@ -1,20 +1,18 @@
 class_name AshArt
 ## areas: travel field +blackiron* +overworld* +mountain_road*
-## What burnt land and a mine stand in
-## (PIX-308): the timber shoring at a working's face, boarded across; spoil
-## heaped at its foot; what is left standing of a burnt stead. Drawn here a pixel a letter: a dark
-## outline, light from the top left.
+## What a mine stands in (PIX-308): the timber shoring at a working's face,
+## boarded across, and the spoil heaped at its foot; and the beam that fell on
+## Bram. Drawn here a pixel a letter: a dark outline, light from the top left.
 
 ## The colours: K his dark outline; the burnt wood, charred to grey where
-## the light catches it (N X P); ash heaped at a foot (Q U); timber, his
+## the light catches it (N X P); ash heaped at a foot (Q); timber, his
 ## woods (L W M D) and the dark behind boards (O); an ember's or ore's glint
-## (E F); a hearth's stone under its soot, dark to light (G H J).
+## (E F).
 const INKS := {
 	"K": Color("2e2036"), "N": Color("3b3134"), "X": Color("54443f"), "P": Color("8f8780"),
-	"Q": Color("6f6862"), "U": Color("aaa39b"),
+	"Q": Color("6f6862"),
 	"L": Color("c18f4f"), "W": Color("966a3a"), "M": Color("79542d"), "D": Color("644227"), "O": Color("1d1a20"),
 	"E": Color("e0743a"), "F": Color("e8b04a"),
-	"G": Color("4b474c"), "H": Color("6b676a"), "J": Color("8d8986"),
 }
 ## A working's face: timber posts and a lintel shoring the rock, the way
 ## in boarded across.
@@ -56,21 +54,8 @@ const SPOIL_B := [
 	"KNQXNNQNXNNQNNK.",
 	".KKKKKKKKKKKKK..",
 ]
-## A wall's log fallen in the Ash (AshRuins, PIX-397): charred as the posts
-## are, its end's rings warm to the west, an ember in a crack, ash heaped
-## under it.
-const LOG := [
-	"..KKKKKKKKKKKK..",
-	".KDDKXNXXNXXNXK.",
-	"KDMDKXXNXXNXXNK.",
-	"KMLMKNNNKNNNNNK.",
-	"KDMDKNNNNNENNNK.",
-	".KDDKKKKKKKKKKK.",
-	"..KKNQQNQQQNQQ..",
-]
-## The burning beam across Bram on the Night of Ash (PIX-515): the same
-## charred log a little longer, lying on a man instead of in its ash,
-## embers in its cracks.
+## The burning beam across Bram on the Night of Ash (PIX-515): a charred
+## log, its end's rings warm to the west, embers in its cracks.
 const BEAM := [
 	"..KKKKKKKKKKKKKKKK..",
 	".KDDKXNXNXXNXNXXNXK.",
@@ -80,111 +65,21 @@ const BEAM := [
 	".KDDKNXNXNNNNNNNNNK.",
 	"..KKKKKKKKKKKKKKKK..",
 ]
-## A burnt stead's chimney still standing (AshRuins, PIX-521: a stead read as
-## a log pen): its stack broken at the top, its shoulders, the hearth's
-## mouth dark over a heap of ash. Stone under soot, its foot on the bottom
-## row.
-const CHIMNEY := [
-	"......K..KK.....",
-	".....KJKKHGK....",
-	".....KJHHHGK....",
-	".....KHJHGGK....",
-	".....KGGGGGK....",
-	".....KJHJHGK....",
-	".....KHHHGNK....",
-	".....KGGGGGK....",
-	".....KHJHHGK....",
-	".....KJHHGGK....",
-	".....KGGGGGK....",
-	".....KJHJHNK....",
-	".....KHHHGGK....",
-	"....KKGGGGGKK...",
-	"...KJJHJHHGHGK..",
-	"...KJHHHHGHGGK..",
-	"...KGGGGGGGGGK..",
-	"..KKJHJHHJHGGKK.",
-	"..KJHHHHGHHHGGK.",
-	"..KGGGGGGGGGGGK.",
-	"..KJHJHHHJHGHGK.",
-	"..KJHHHGHHHHGGK.",
-	"..KJHKKKKKKKGGK.",
-	"..KHKOOOOOOOKGK.",
-	"..KJKOOOOOOOKGK.",
-	"..KHKOONNOOOKGK.",
-	"..KJKONXXNOOKGK.",
-	"..KHKNXQQXNOKGK.",
-	".UQKKKKKKKKKKKQ.",
-	"..UQQQQQQQQQQQ..",
-]
-## A corner post of its frame still standing, taller than the log walls:
-## charred through, split at the top, the notch its roof plate sat in, an
-## ember in a crack, ash at its foot.
-const POST := [
-	".......K........",
-	"......KXK.K.....",
-	"......KPKKNK....",
-	"......KPXXNK....",
-	"......KPXNNK....",
-	".....KKPXNNK....",
-	".....KNNNNNK....",
-	".....KKPXNNK....",
-	"......KPXNNK....",
-	"......KPXNNK....",
-	"......KPXKNK....",
-	"......KPXNNK....",
-	"......KPENNK....",
-	"......KPXNNK....",
-	"......KPXNNK....",
-	"......KPKNNK....",
-	"......KPXNNK....",
-	"......KPXNNK....",
-	"......KPXNNK....",
-	"......KPXNNK....",
-	"......KPXNNK....",
-	".....KPPXNNNK...",
-	"....UQKKKKKKQQ..",
-	".....UQQQQQQ....",
-]
-## Its doorframe: two charred posts and the lintel across them, sagged at
-## one end, the way in under it; as tall as the hero and no more, or its
-## lintel hides the floor behind it.
-const DOORFRAME := [
-	".KKKKKKKKKKK....",
-	"KXPXXNXXNXXNKKK.",
-	"KNXNNNENNNXNXXNK",
-	".KKKKNNNNNNXNNNK",
-	".KPNKKKKKKKKKKK.",
-	".KPNK......KPNK.",
-	".KXNK......KXNK.",
-	".KPNK......KPNK.",
-	".KPNK......KXNK.",
-	".KXNK......KPNK.",
-	".KPNK......KPNK.",
-	".KPNK......KXNK.",
-	".KXNK......KPNK.",
-	".KPNK......KPNK.",
-	".KPEK......KXNK.",
-	".KXNK......KPNK.",
-	".KPNK......KPNK.",
-	".KPNK......KXNK.",
-	"KPXNNK....KPXNNK",
-	"UQKKKQ....UQKKQQ",
-]
 const TILE := 16
 
 static var _textures := {}
 
 
-## A piece's picture by name: "shoring", "spoil_a", "spoil_b", "log", "beam",
-## "chimney", "post" or "doorframe", made once a session.
+## A piece's picture by name: "shoring", "spoil_a", "spoil_b" or "beam", made
+## once a session.
 static func texture(name: String) -> Texture2D:
 	if not _textures.has(name):
 		_textures[name] = ImageTexture.create_from_image(draw(name))
 	return _textures[name]
 
 
-## Piece `name`, drawn: 16 px wide, a cell tall; the beam and a stead's
-## standing pieces their own rows and no more.
+## Piece `name`, drawn: 16 px wide, a cell tall; the beam its own rows and no
+## more.
 static func draw(name: String) -> Image:
 	var rows: Array = []
 	var height := TILE
@@ -195,18 +90,13 @@ static func draw(name: String) -> Image:
 			rows = SPOIL_A
 		"spoil_b":
 			rows = SPOIL_B
-		"log":
-			rows = LOG
 		"beam":
 			rows = BEAM
-			height = rows.size()
-		_:
-			rows = {"chimney": CHIMNEY, "post": POST, "doorframe": DOORFRAME}[name]
 			height = rows.size()
 	var image := Image.create((rows[0] as String).length(), height, false, Image.FORMAT_RGBA8)
 	image.fill(Color(0, 0, 0, 0))
 	# Feet on the bottom row (the heaps one up, on the ground's middle).
-	var top := height - rows.size() - (2 if name.begins_with("spoil") or name == "log" else 0)
+	var top := height - rows.size() - (2 if name.begins_with("spoil") else 0)
 	for y in rows.size():
 		var line: String = rows[y]
 		for x in line.length():
