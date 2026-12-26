@@ -174,7 +174,9 @@ func test_the_ground_lies_darker_under_the_canopy_and_the_sun_comes_into_the_gla
 func test_saltmeres_sea_runs_on_past_its_edges() -> void:
 	var origin := ReachPlane.origin("saltmere")
 	var size := ReachPlane.size_of("saltmere")
-	for x in range(20, 28):
+	# Each column runs on as its last cell is: one depth all along, or every
+	# change of it is a line ruled south.
+	for x in size.x:
 		assert_eq(ReachPlane.tile(origin + Vector2i(x, size.y + 2)), "deep_sea", "south of Saltmere, the open sea at %d" % x)
 	assert_eq(ReachPlane.tile(origin + Vector2i(size.x + 3, 10)), "deep_sea", "east of it too")
 	assert_eq(ReachPlane.tile(origin + Vector2i(-2, 20)), ReachPlane.RIDGE, "beside its cliffs, the ridge's rock")
