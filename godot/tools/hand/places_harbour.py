@@ -15,7 +15,8 @@ def afloat(paint, w, h, line, foot, cells, **facts):
         x = int(on.min()) - 2 - dip
         while x < on.max() + 2:                               # it breaks white where it meets the hull, here and there
             n = int(g.integers(2, 8))
-            c.rect(x, line, min(x + n, int(on.max()) + 2), line, C('water', 5 if n > 5 else 4))
+            up = line - int(n < 5 or x < on.min() or x + n > on.max())  # a short run climbs it, and at its two ends
+            c.rect(x, up, min(x + n, int(on.max()) + 2), up, C('water', 5 if n > 3 else 4))
             if n > 4:
                 c.rect(x + 2, line + 1, x + n - 1 - dip, line + 1, C('water', 3))
             x += n + int(g.integers(2, 5))

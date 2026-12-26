@@ -197,11 +197,14 @@ vec3 bed_ink(vec2 px, float level, int tone) {
 			return near && fract(one * 7.0) > 0.2 ? INK_GRASS[0] : INK_WATER[max(tone - 1, near ? 2 : 1)];
 		}
 	} else if (found > 0.3) {
-		// A stone, lit from the upper left.
-		float far = length((off + 0.5) / (vec2(3.0, 2.0) + 8.0 * (found - 0.3)));
-		if (far < 1.0) {
-			bool lit = off.x + off.y * 2.0 < 0.0 && far > 0.35;
-			return INK_WATER[near ? (lit ? 2 : 1) : max(tone - 1, 1)];
+		// A stone and a smaller by it, lit from the upper left.
+		vec2 size = vec2(3.0, 2.0) + 8.0 * (found - 0.3);
+		vec2 by = off - vec2(size.x + 1.0, 1.0);
+		bool small = length((by + 0.5) / size) < 0.55;
+		if (small || length((off + 0.5) / size) < 1.0) {
+			float down = small ? (by.x * 0.5 + by.y) / 0.55 : off.x * 0.5 + off.y;
+			vec3 stone = INK_STONE[down < -0.7 * size.y ? 4 : (down > 0.4 * size.y ? 0 : 2)];
+			return near ? mix(stone, INK_WATER[2], 0.45) : INK_WATER[max(tone - 1, 1)];
 		}
 	}
 	return INK_WATER[tone];
@@ -236,11 +239,13 @@ float crest_at(float line, float along, float apart, float pace, float most, flo
 // under the deep: out past the pier's end, then north along the coast.
 const float PASSER_PACE = 7.0;
 const float PASSER_ROUND = 2900.0;
+const float PASSER_SIZE = 1.5;
 bool passes_under(vec2 p) {
 	float gone = mod(world_time * PASSER_PACE, PASSER_ROUND);
 	float turn = clamp((gone - 520.0) / 100.0, 0.0, PI * 0.5);
 	vec2 ahead = vec2(cos(turn), -sin(turn));
 	vec2 off = p - vec2(790.0, 424.0) - 100.0 * vec2(-ahead.y, ahead.x) - ahead * (gone - 520.0 - turn * 100.0);
+	off /= PASSER_SIZE;
 	if (dot(off, off) > 1000.0) {
 		return false;
 	}
@@ -248,7 +253,7 @@ bool passes_under(vec2 p) {
 	float behind = max(4.0 - along, 0.0) / 30.0;
 	float across = abs(dot(off, vec2(-ahead.y, ahead.x)) + 5.0 * behind * behind * sin(world_time * 0.8));
 	// Its back, blunt before and long behind; its flippers; its flukes.
-	float back = along > 4.0 ? 6.5 * sqrt(max(1.0 - (along - 4.0) * (along - 4.0) / 196.0, 0.0)) : 6.5 * (1.0 - behind) - 0.5;
+	float back = along > 4.0 ? 6.5 * sqrt(max(1.0 - (along - 4.0) * (along - 4.0) / 196.0, 0.0)) : max(6.5 * (1.0 - behind) - 0.5, along > -24.0 ? 1.2 : 0.0);
 	return across < back || (along > 1.0 && along < 8.0 && across < 15.0 - 1.6 * along && across > 11.0 - 3.0 * along)
 		|| (along < -21.0 && along > -29.0 + 0.35 * across && across < 9.0 && across > (along + 24.0) * 2.0 && across < (-19.0 - along) * 2.4);
 }
@@ -280,7 +285,7 @@ vec3 sea_ink(vec2 p, vec2 px, float shore, float deep, float white, out float li
 	}
 	if (level > 2.0 && lift <= 0.0) {
 		// Its darkest ink is kept for what goes by down there.
-		return passes_under(p) ? INK_WATER[0] : (lift < 0.0 ? mix(INK_WATER[0], INK_WATER[1], 0.4) : INK_WATER[1]);
+		return world_wind > 0.0 && passes_under(p) ? INK_WATER[0] : (lift < 0.0 ? mix(INK_WATER[0], INK_WATER[1], 0.4) : INK_WATER[1]);
 	}
 	return INK_WATER[clamp(tone + int(lift), 1, 5)];
 }
