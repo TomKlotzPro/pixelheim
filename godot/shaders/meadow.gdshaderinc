@@ -323,7 +323,7 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 		code = clamp(code + int(pick > 0.75) - int(pick < 0.2) + int(laid.g > 0 && fract(pick * 7.7) < 0.35), 3, 6);
 	}
 	ink = land_ink(row, code);
-	if (laid.b == 1 && edge && grown > 0.46) {
+	if (laid.b == 1 && edge && grown > 0.53) {
 		ink = land_ink(2, code == 1 ? 1 : 2);
 	} else if (laid.b == 2 && (edge || grown > 0.68)) {
 		ink = land_ink(LAND_SNOW, code == 1 ? 3 : 4);

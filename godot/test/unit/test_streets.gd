@@ -209,7 +209,8 @@ func test_the_stones_are_drawn_and_the_map_says_where_they_lie() -> void:
 	assert_eq(map.get_pixel(1, 0).b8, 0, "but where folk walk")
 	assert_eq([map.get_pixel(2, 0).r8, map.get_pixel(2, 0).g8, map.get_pixel(2, 0).b8], [look_of.call("cobbles"), 1, 0], "the street worn")
 	assert_eq(map.get_pixel(3, 0).r8, 0, "nothing laid past them")
-	assert_eq(Streets.laid(yard, Vector2i(4, 1), {}, walked, true).get_image().get_pixel(1, 0).b8, 2, "snow in every joint under the snow")
+	var snowed := Streets.laid(yard, Vector2i(4, 1), {}, walked, true).get_image()
+	assert_eq([snowed.get_pixel(1, 0).b8, snowed.get_pixel(3, 0).b8], [2, 2], "snow in every joint under the snow, and past them")
 
 
 ## The data names only looks there are, on maps there are.

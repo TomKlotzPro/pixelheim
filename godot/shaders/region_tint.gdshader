@@ -526,6 +526,8 @@ void fragment() {
 		int land = land_of(tint.rgb, kind, on_road, dirt);
 		if (on_road && land == LAND_EARTH && ash_beside(art, broad, fine)) {
 			land = LAND_CINDER;
+		} else if (land == LAND_RIME && paved_life && paved_at(ivec2(floor((art - map_origin) / CELL))).b != 2) {
+			land = LAND_CINDER;  // a courtyard's dust, no snow on it (Greyhold)
 		}
 		puddle = ground_life && land == LAND_MIRE && puddled(art);
 		vec3 laid;
