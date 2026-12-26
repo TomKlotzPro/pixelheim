@@ -158,13 +158,17 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 			out.set_animation_speed(anim, shares / float(SECONDS[action]) if SECONDS.has(action) else float(column["fps"]))
 			# A blow drawn back is held on its last frame until it falls.
 			out.set_animation_loop(anim, column["loop"] and action != "windup")
+			# A frame played twice is one texture, measured once (Ink).
+			var made := {}
 			for beat: Array in played:
-				var frame := AtlasTexture.new()
-				frame.atlas = mirrored if ways[way][1] else sheet
-				# A mirrored sheet holds its first column at the far end.
-				var x := from.x + int(beat[0]) * size.x
-				frame.region = Rect2(image.get_width() - x - size.x if ways[way][1] else x, from.y, size.x, size.y)
-				out.add_frame(anim, frame, beat[1])
+				if not made.has(beat[0]):
+					var frame := AtlasTexture.new()
+					frame.atlas = mirrored if ways[way][1] else sheet
+					# A mirrored sheet holds its first column at the far end.
+					var x := from.x + int(beat[0]) * size.x
+					frame.region = Rect2(image.get_width() - x - size.x if ways[way][1] else x, from.y, size.x, size.y)
+					made[beat[0]] = frame
+				out.add_frame(anim, made[beat[0]], beat[1])
 	return out
 
 

@@ -75,15 +75,15 @@ func test_every_layer_lies_on_the_rigs_cells() -> void:
 
 
 func test_a_coloured_weapon_recolours_the_blade_and_nothing_else() -> void:
-	var bare := _sheet({})
 	var sword := _sheet({"weapon": "iron_sword"})
 	var fire := _sheet({"weapon": "dragonbane"})
+	var layer := HeroArt._image("weapon_sword")
 	var touched := 0
 	for y in fire.get_height():
 		for x in fire.get_width():
 			if fire.get_pixel(x, y) != sword.get_pixel(x, y):
 				touched += 1
-				if sword.get_pixel(x, y) == bare.get_pixel(x, y):
+				if layer.get_pixel(x, y).a == 0.0:
 					fail_test("%d,%d is no part of the sword" % [x, y])
 					return
 	assert_gt(touched, 200, "the blade takes the colour")

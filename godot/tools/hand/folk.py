@@ -43,9 +43,9 @@ def part(c, p, line=INK):
     c.put(p, 0, 0)
 
 
-def shape(rows, x, y, k, flip=False):
+def shape(rows, x, y, k):
     p = Cel(CELL, CELL)
-    p.map(x, y, rows, k, flip)
+    p.map(x, y, rows, k)
     return p
 
 
@@ -74,6 +74,7 @@ HUGE_S = ['...AAaaaab..', '.AAAaaaaaab.', 'AAAaaaaaaabB', 'AAAaaaaaaabB', 'AAaaa
 BUILDS = {
     'man': dict(up=(MAN, MAN_S, MAN), legs=(10, 34), neck=0, arms=((17, 29), (17, 33), (29, 29), (29, 33)), side=((21, 29), (21, 33))),
     'woman': dict(up=(WOMAN, WOMAN_S, WOMAN), skirt=(SKIRT, SKIRT_S, SKIRT), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
+    'lass': dict(up=(WOMAN + ['CCccccdd'], WOMAN_S + ['.CCccd.'], WOMAN + ['CCccccdd']), legs=(8, 34), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
     'robe': dict(up=(WOMAN, WOMAN_S, WOMAN), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
     'stout': dict(up=(STOUT, STOUT_S, STOUT), legs=(10, 34), neck=0, arms=((16, 30), (16, 34), (30, 30), (30, 34)), side=((21, 29), (21, 33))),
     'stout_robe': dict(up=(STOUT, STOUT_S, STOUT), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((16, 30), (16, 34), (30, 30), (30, 34)), side=((21, 29), (21, 33))),
@@ -82,7 +83,7 @@ BUILDS = {
     'child': dict(up=(CHILD, CHILD_S, CHILD), legs=(6, 35), neck=3, arms=((18, 32), (18, 35), (27, 32), (27, 35)), side=((21, 32), (21, 35))),
     'girl': dict(up=(CHILD[:3], CHILD_S[:3], CHILD[:3]), skirt=(['..CcccD..', '.CCcccdD.', '.CCcccdD.', 'CCccccddD', 'CddddddDD'], ['..CccD..', '.CCccdD.', '.CCccdD.', 'CCcccddD', 'CdddddDD'], ['..CcccD..', '.CCcccdD.', '.CCcccdD.', 'CCccccddD', 'CddddddDD']),
                  neck=3, short=1, arms=((18, 32), (18, 35), (27, 32), (27, 35)), side=((21, 32), (21, 35))),
-    'huge': dict(up=(HUGE, HUGE_S, HUGE), legs=(12, 33), neck=-3, arms=((14, 27), (14, 33), (31, 27), (31, 33)), side=((20, 27), (20, 33))),
+    'huge': dict(up=(HUGE, HUGE_S, HUGE), legs=(12, 33), neck=-3, arms=((15, 28), (15, 33), (31, 28), (31, 33)), side=((20, 27), (20, 33))),
 }
 
 
@@ -156,13 +157,22 @@ def sway(rows, by):
     return [r if i < len(rows) - 3 else ('.' + r[:-1] if by > 0 and r[-1] == '.' else r[1:] + '.' if by < 0 and r[0] == '.' else r) for i, r in enumerate(rows)]
 
 
+def stride(rows):
+    """A hem pulled wide by a step: its last rows a pixel longer before and behind."""
+    out = []
+    for i, r in enumerate(rows):
+        cloth, half = r.strip('.'), len(r.strip('.')) // 2
+        out.append((cloth if i < len(rows) - 3 else cloth[:half] + cloth[half - 1:half + 1] + cloth[half:]).center(len(r) + 2, '.'))
+    return out
+
+
 def draw(who, facing, pose):
-    """One frame. `pose`: up (the breath, in rows down), step (of a walk or None), l and r (each arm's points), face, head [dx, dy], and what is held."""
+    """One frame. `pose`: down (the breath, in rows), step (of a walk or None), l and r (each arm's points), face, head [dx, dy], and what is held."""
     b, k = BUILDS[who['build']], key(who)
     c = Cel(CELL, CELL)
     down, step = pose.get('down', 0), pose.get('step')
     neck = NECK + b['neck']
-    ups = who.get('up', b['up'])[facing]
+    ups = b['up'][facing]
     top = neck + down
     sleeve = [k[ch] for ch in who.get('sleeve', 'Aab')]
     line = k[who.get('line', 'B')]
@@ -187,27 +197,26 @@ def draw(who, facing, pose):
     if facing == 2:
         for h in 'lr':
             thing(h, 0)
-    behind = who.get('behind', {}).get(facing)
+    behind = pose.get('behind', who.get('behind', {}).get(facing))
     if behind:
         part(c, shape(behind[2], MID + behind[0], top + behind[1], k), INK)
     # what stands
     if 'skirt' in b:
-        rows = who.get('skirt', b['skirt'])[facing]
-        x0 = MID - wide(rows) // 2
-        bottom = FOOT - 1 - b.get('short', 0)
+        rows, going = b['skirt'][facing], step in (0, 1, 3, 4)
+        bottom = FOOT - 1 - b.get('short', 0) - going  # a step lifts the hem off the shoes
         lift = {None: (0, 0), 0: (0, 1), 1: (0, 1), 2: (0, 0), 3: (1, 0), 4: (1, 0), 5: (0, 0)}[step]
         if facing == 1:
-            fx = {None: (0, 1), 0: (-3, 2), 1: (-2, 2), 2: (0, 0), 3: (-3, 2), 4: (-2, 2), 5: (0, 0)}[step]
-            for i, f in enumerate(fx):
-                shoe(c, k, MID - 2 + f, FOOT - (1 if step in (1, 4) and i == 0 else 0), i == 0, 1)
+            for i, f in enumerate((-6, 3) if going else (-2, -1)):
+                shoe(c, k, MID + f, FOOT - (going and i == 0), i == 0, 1)
+            rows = stride(rows) if going else rows
         else:
-            for x, up in ((MID - 4, lift[0]), (MID + 1, lift[1])):
+            feet = ((MID - 4, lift[0]), (MID + 1, lift[1]))
+            for x, up in feet:
                 shoe(c, k, x, FOOT - up, up)
-            if b.get('short'):
-                for x, up in ((MID - 4, lift[0]), (MID + 1, lift[1])):
+                if b.get('short'):
                     c.rect(x, bottom, x + 2, FOOT - 2 - up, k['f'])
-        s = {None: 0, 0: 1, 1: 1, 2: 0, 3: -1, 4: -1, 5: 0}[step]
-        part(c, shape(sway(rows, -s if facing != 1 else (-1 if s else 0)), x0, bottom + 1 - len(rows), k), k['D'])
+            rows = sway(rows, {0: -1, 1: -1, 3: 1, 4: 1}.get(step, 0))
+        part(c, shape(rows, MID - wide(rows) // 2, bottom + 1 - len(rows), k), k['D'])
     else:
         width, y = b['legs']
         if facing == 1:
@@ -360,7 +369,7 @@ if __name__ == '__main__':
             a = cel.a
             assert not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()), name + ' touches the border of its cell'
         grid(os.path.join(HERE, name), cels)
-    facts = {n: {'build': w['build'], 'task': 4, 'fps': w.get('fps', 4)} for n, w in WHO.items()}
+    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')
     print(len(named), 'people')
