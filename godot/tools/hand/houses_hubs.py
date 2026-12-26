@@ -422,26 +422,26 @@ def salt_small():
 
 MERMAID = '''
 ....hhhhh....
-...hhHHHhh...
-...hHsssHhh..
-..hhskskshh..
-..hhsssSshh..
-..hh.srS.hhh.
-.hh.sssSS.hh.
-.h.sspspSS.h.
-...ss.sss.S..
-...s..tTT.S..
+...hhhHHhh...
+...hssssHhH..
+..hsssssShH..
+..hskskSShH..
+..hsssSSShH..
+..hh.sSS.hhH.
+.hh.sssSS.hH.
+.h.ssssSSS.H.
+...ss.sSS.S..
+...s..ttT.S..
 .....ttTTd...
-....ttTTTd...
-....tTTTdd...
+....ttTpTd...
+....tTppdd...
 ....tTTTd....
 .....tTTTd...
-.tt...tTTd...
+.tt...tTpd...
 ttTTt.tTTd...
-.TTTTTTTd....
-..dd.ddd.....'''.split()
-MERMAID_KEY = {'h': C('hair', 3), 'H': C('hair', 2), 's': C('skin', 4), 'S': C('skin', 2), 'k': INK, 'r': C('red', 2), 'p': C('red', 3),
-               't': C('water', 5), 'T': C('water', 4), 'd': C('water', 2)}
+.TTpTTTTd....
+..dd.ddd.....'''.split()  # a wreck's figurehead: bare wood, a fleck of her paint left here and there
+MERMAID_KEY = {'h': C('hide', 2), 'H': C('hide', 1), 's': C('hide', 5), 'S': C('hide', 4), 'k': C('hide', 3), 't': C('hide', 4), 'T': C('hide', 3), 'd': C('hide', 1), 'p': C('tar', 3)}
 SHELL = '''
 ...aa...
 .abcacb.
@@ -465,7 +465,7 @@ aaa....abc
 
 
 def shore_slope(c, x0, x1, top, foot, seed):
-    """A slope of round shingles, its ridge capped with scallop shells."""
+    """A slope of round shingles, its ridge capped with scallop shells, bleached like bone."""
     yy, xx = grid_of(c)
     line = top + np.round(2 * np.sin(np.pi * np.clip((xx - x0) / (x1 - x0), 0, 1)) + .8 * np.sin(xx / 17 + seed)).astype(int)
     f = np.clip((yy - line) / (foot - top), 0, 1)
@@ -474,9 +474,9 @@ def shore_slope(c, x0, x1, top, foot, seed):
     scales(c, m, yy - line, xx - x0, base, seed + 1, 'water', np.clip(.2 + .8 * noise(c.h, c.w, 20, seed + 2, 12), 0, 1))
     c.fill((yy > foot) & (yy <= foot + 1) & (xx > x0) & (xx < x1), 'ink', 0)
     eave(c, x0, x1, foot + 1, seed)
-    for x in range(x0 + 4, x1 - 10, 8):
-        late = x > (x0 + x1) / 2
-        c.map(x, line[0, x + 3] - 4, SHELL, {'a': C('petal', 4), 'b': C('petal', 3 - late), 'c': C('petal', 2), 'd': C('petal', 1)})
+    for k, x in enumerate(range(x0 + 4, x1 - 10, 8)):
+        late = (x > (x0 + x1) / 2) + (k % 3 == 1)
+        c.map(x, line[0, x + 3] - 4 + (k % 4 == 2), SHELL, {'a': C('ivory', 3), 'b': C('ivory', 2 - (late > 1)), 'c': C('ivory', 1), 'd': C('ivory', 0)})
     return m
 
 
@@ -520,7 +520,7 @@ def remade(cel, x0, y0, x1, y1, ramp, by=0):
 
 
 def salt_big():
-    """The harbour house: scales for slates, a ship's lady over the door, an oilskin left out to dry."""
+    """The harbour house: scales for slates, a wreck's wooden lady over the door, her paint all but gone, an oilskin left out to dry."""
     c, p = plot(6, 4)
     y, cx = p.y, p.door(3)
     yy, xx = grid_of(c)
@@ -1037,19 +1037,19 @@ def drum(cel, cx, half, y0, y1, seed, base=3):
     cel.shade(m & (u < -.35), 1); cel.shade(m & (u > .35), -1); cel.shade(m & (u > .78), -1)
 
 
-DRAWERS = '''
-..t....t..
-.wwwwwwww.
-.bwwwwwwb.
-.wwwwbrrb.
-.wwwwbrrb.
-.wwwb.wwwb
-.wwwb.wwwb
-wwwb..wwwb
-wwwb...wwb
-wwwb...wwb
-.wb....wwb
-wwwb..wwwb'''.split()
+CLOAK = '''
+.....t.....
+....abc....
+...abbbc...
+...abgbc...
+..aabcbbc..
+..abbcbbc..
+..abccbcc..
+.aabcbbcbc.
+.abbcbbcbc.
+.abccbbcbcc
+aabcbbbcbbc
+abb.bbc.bc.'''.split()
 
 
 def pennant(cel, x, y):
@@ -1074,7 +1074,7 @@ abyyzzzccccd
 
 
 def keep():
-    """The old keep, and the small proud castle the garrison built round its knees. It is wash day on the wall."""
+    """The old keep, and the small proud castle the garrison built round its knees. A sentry's cloak dries on the wall."""
     c, p = plot(9, 5, 60)
     y, cx = p.y, p.door(4)
     yy, xx = grid_of(c)
@@ -1146,7 +1146,7 @@ def keep():
         moss(c, x, r, n)
     c.line(113, 62, 126, 64, C('timber', 4))
     sway.append([113, 62, 13, 14])
-    stuck(c, 113, 62, DRAWERS, {'w': C('plaster', 5), 'b': C('plaster', 2), 'r': C('red', 2), 't': C('timber', 4)})
+    stuck(c, 113, 62, CLOAK, {'a': C('slate', 3), 'b': C('slate', 2), 'c': C('slate', 1), 'g': C('gilt', 3), 't': C('timber', 4)})
     return done(c, p, [cx - 10, y - 30, cx + 9, y], [], lamp, sway=sway)
 
 
@@ -1548,8 +1548,8 @@ def dome(cel, cx, foot, half, tall):
 
 
 def scope(cel, x0, y0):
-    """The telescope, from its eyepiece at (`x0`, `y0`) up to the left: three draws of old brass, and a scarf, knitted, because of the wind.
-    Returns the scarf's box, for the same wind."""
+    """The telescope, from its eyepiece at (`x0`, `y0`) up to the left: three draws of old brass, a strip of cloth tied round the joint.
+    Returns the box of its loose end, for the wind."""
     yy, xx = grid_of(cel)
     far, off = (x0 - xx) + (y0 - yy), (xx - x0) - (yy - y0)
     half = np.select([far < 9, far < 12, far < 28, far < 32, far < 52], [2, 5, 4, 7, 6], 8)
@@ -1560,10 +1560,9 @@ def scope(cel, x0, y0):
     one.fill(m, 'thatch', np.select([f > .55, f > .05, f > -.5], [5, 4, 3], 2) - ((far % 58) < 1))
     one.fill(m & ring, 'copper', np.select([f > .4, f > -.3], [4, 3], 2))
     one.fill(m & (far > 56), 'blue', np.where(off > 0, 4, 3))
-    wool = (far >= 33) & (far < 45) & (np.abs(off) <= 7)
-    one.fill(wool, 'red', np.where(off > 1, 3, 2)); one.fill(wool & ((far // 2) % 3 == 1), 'plaster', np.where(off > 1, 5, 3))
+    one.fill((far >= 36) & (far < 41) & (np.abs(off) <= 7), 'madder', np.where(off > 1, 2, 1))
     a, b = x0 - 23, y0 - 17
-    one.map(a, b, ('rrrRR', 'wwwvv', 'rrrRR', 'rrrRR', 'wwwvv', '.rrrRR', '.rrrRR', '.wwwvv', '..rrrR', '..rrrR', '..w.wv'), {'r': C('red', 3), 'R': C('red', 1), 'w': C('plaster', 5), 'v': C('plaster', 2)})
+    one.map(a, b, ('.rrR', '.rrR', '.rR.', 'rrR.', 'rrR.', '.rrR', '.rrR', '..rR', '..r.'), {'r': C('madder', 2), 'R': C('madder', 1)})
     one.outline(); cel.put(one, 0, 0)
     return [a, b, 6, 11]
 
@@ -1581,7 +1580,7 @@ aaaaaabbbbb
 
 
 def observatory():
-    """Linnea's. She sweeps the dome before she sees to the path, and has knitted the telescope a scarf."""
+    """Linnea's. She sweeps the dome before she sees to the path, and has tied up the telescope's joint with an old strip of cloth."""
     c, p = plot(7, 4)
     y, cx = p.y, p.door(3)
     yy, xx = grid_of(c)
