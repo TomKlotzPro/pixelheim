@@ -15,6 +15,7 @@ shader_type canvas_item;
 // The moon's edge on a figure: brighter than on what stands still, and
 // silver where the night turns that to blue.
 #define RIM_MOON_GLOW vec3(2.5, 2.1, 1.3)
+#define RIM_SUN_MOST 0.66
 #include "res://shaders/relief.gdshaderinc"
 #include "res://shaders/see_through.gdshaderinc"
 

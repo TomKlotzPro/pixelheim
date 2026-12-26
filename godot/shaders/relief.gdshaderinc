@@ -246,6 +246,9 @@ vec3 relief_domed(vec4 c, vec4 l, vec4 r, vec4 u, vec4 d, vec3 la, vec3 ra, vec3
 // relief_domed's local of that name then read the global, and the web's
 // shader failed to compile.
 global uniform float light_rim;
+// The sun's by day (LightRig.sun_rim): how much of it the edges on its side
+// take, 0 under cloud, a roof or the night.
+global uniform float sun_rim;
 // Which sides of this texel lie open (1 where the neighbour left, right, up
 // or down on the screen is under half alpha), from fragment() to light();
 // light() lights no foot (below), but a piece flipped upside down needs it.
@@ -314,12 +317,12 @@ vec4 rim_sides(vec4 a, vec4 a2, vec4 region) {
 	return open;
 }
 
-// This texel's open sides (none for a texel under half alpha, or by day),
+// This texel's open sides (none for a texel under half alpha),
 // its taps kept on its piece (`keep` as relief_texel's: a frame's or a
 // piece's cut is no edge). So a side drawn flush with its piece's cut is
 // never rimmed: read past the region as air, a boarded ruin's long straight
 // side took a ruled line. TEXTURE is read inline, in fragment().
-#define RIM_OPEN(keep) (light_rim > 0.0 && RELIEF_TAP(0.0, 0.0, keep).a >= 0.5 ? rim_sides(vec4(RELIEF_TAP(-1.0, 0.0, keep).a, RELIEF_TAP(1.0, 0.0, keep).a, RELIEF_TAP(0.0, -1.0, keep).a, RELIEF_TAP(0.0, 1.0, keep).a), vec4(RELIEF_TAP(-2.0, 0.0, keep).a, RELIEF_TAP(2.0, 0.0, keep).a, RELIEF_TAP(0.0, -2.0, keep).a, 1.0), REGION_RECT) : vec4(0.0))
+#define RIM_OPEN(keep) (light_rim + sun_rim > 0.0 && RELIEF_TAP(0.0, 0.0, keep).a >= 0.5 ? rim_sides(vec4(RELIEF_TAP(-1.0, 0.0, keep).a, RELIEF_TAP(1.0, 0.0, keep).a, RELIEF_TAP(0.0, -1.0, keep).a, RELIEF_TAP(0.0, 1.0, keep).a), vec4(RELIEF_TAP(-2.0, 0.0, keep).a, RELIEF_TAP(2.0, 0.0, keep).a, RELIEF_TAP(0.0, -2.0, keep).a, 1.0), REGION_RECT) : vec4(0.0))
 
 // How dark a texel is shown: a dark edge (Shade's outline) takes a rim
 // whole, a light one less.
@@ -327,10 +330,26 @@ float rim_dark(vec3 c) {
 	return 1.0 - clamp(dot(to_display(c), vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
 }
 
-// What the moon adds to the edge texel `c`: on its top and its left.
+// What the sky adds to the texel `c`, on its top and its left: whole on the
+// edge, a share on the texel inside it, so the light has a body on fine art.
+// The moon's silver; the sun's gold, orange while it is low (its shadows long).
+const float RIM_BODY = 0.35;
+const vec3 RIM_NOON = vec3(1.0, 0.8, 0.4);
+const vec3 RIM_LOW = vec3(1.0, 0.66, 0.34);
+#ifndef RIM_SUN_MOST
+#define RIM_SUN_MOST 0.4
+#endif
 vec3 rim_moon(vec4 open, vec3 c) {
-	float lit = max(step(0.75, open.x), step(0.75, open.z)) * light_rim * clamp(sun.w, 0.0, 1.0);
-	return lit > 0.0 ? to_canvas(to_display(c) + RIM_MOON * RIM_MOON_GLOW * lit * rim_dark(c)) - c : vec3(0.0);
+	float side = max(open.x, open.z);
+	float edge = side > 0.75 ? 1.0 : (side > 0.25 ? RIM_BODY : 0.0);
+	float lit = edge * light_rim * clamp(sun.w, 0.0, 1.0);
+	float day = edge * sun_rim * RIM_SUN_MOST;
+	if (lit + day <= 0.0) {
+		return vec3(0.0);
+	}
+	vec3 shown = to_display(c);
+	shown = mix(shown, max(shown, mix(RIM_NOON, RIM_LOW, smoothstep(0.9, 2.2, length(sun.xy)))), day);
+	return to_canvas(shown + RIM_MOON * RIM_MOON_GLOW * lit * rim_dark(c)) - c;
 }
 
 // In fragment(), once rim_open is set and COLOR is final.
