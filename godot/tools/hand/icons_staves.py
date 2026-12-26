@@ -99,34 +99,34 @@ SMALL = {
         '..............'], dmh=('hide', 2), wW=('plaster', 3), r=('red', 2), s=('canvas', 3)),
     'windrunner_bow': small([
         '............n.',
-        'rR.....g...nn.',
-        '.rR..gggggnn..',
-        '..rRrg.oogg...',
-        '...rRb....s...',
-        '..grbBo..s....',
-        '.ggobo..s.....',
-        '..g....s......',
+        'll.....g...nn.',
+        '.lbb.ggggggn..',
+        '...bbgoooog...',
+        '..l.dRr...s...',
+        '..ldRrR..s....',
+        '.g..rRo.s.....',
+        '.ggoo..s......',
         '..go..s.......',
         '..go.s........',
-        '..ngs.........',
-        '.nn...........',
+        '..gos.........',
+        '.nng..........',
         'nn............',
-        '..............'], og=('gilt', 2), n=('ivory', 2), rR=('red', 2), bB=('woad', 1), s=('canvas', 3)),
+        '..............'], og=('gilt', 2), n=('ivory', 2), dbl=('blue', 2), rR=('cocoa', 1), s=('canvas', 3)),
     'apprentice_staff': small([
-        '.ww....H......',
-        'wwwBb..hH.....',
-        'wwBBbb.mhH....',
-        '.BBBbbd.mh....',
-        '.bbbbdd.mh....',
-        '..bbddd.mh....',
-        '...ddd.mhH....',
-        'Hh....smhH....',
-        '.hhmmmsshH....',
-        '..mhhhhhsmh...',
-        '....mmmm.mhH..',
-        '..........mhH.',
+        '.3444...h.....',
+        '.23433..hH....',
+        '.222233.mhH...',
+        '.212223..mh...',
+        '..11222..mh...',
+        '...1121.mhh...',
+        '......s.mhH...',
+        '.......smhH...',
+        'hh....smshH...',
+        '.hhm.mmhsmhH..',
+        '..mhhhhh.smhH.',
+        '...mmmm...mhH.',
         '...........mhH',
-        '............mh'], mhH=('timber', 2), dbB=('blue', 1), w=('blue', 4), s=('canvas', 4)),
+        '............mh'], mhH=('timber', 2), s=('canvas', 4), **{'01234': ('blue', 0)}),
     'arch_staff': small([
         '.......gG.....',
         '.....VVvG.....',
@@ -426,19 +426,29 @@ def thornwood_bow(c):
 def windrunner_bow(c):
     """Horn, wood and sinew; the ribbon is already on its way."""
     string(c, 23, 5)
-    lay(c, bent, [(10, 10), (8.4, 6), (5.4, 6.6), (4.4, 3.6), (1.6, 3)], 1.1, .8, 'red', 2)
     half = [(10.5, 10.5), (10.6, 7.4), (13, 4.8), (17, 4.4), (20.5, 5), (23.4, 4), (25, 1.4)]
     for way in (half, flip(half)):
-        m = limb(way, 1.7, .7)
+        m = limb(way, 1.8, .8)
         far = disc(*((25, 1.6) if way is half else (1.6, 25)), 3.2)
         c.fill(m, 'gilt', 3)
         c.fill(m & ~move(m, -1, -1), 'umber', 1)
         c.fill(m & far, 'ivory', 2)
         c.fill(m & far & ~move(m, 1, 1), 'ivory', 3)
-    m = limb(half, 1.7, .7) | limb(flip(half), 1.7, .7)
-    wound(c, m, -3, 3, C('woad', 1), C('woad', 2))
+    m = limb(half, 1.8, .8) | limb(flip(half), 1.8, .8)
+    wound(c, m, -3, 3, C('cocoa', 2), C('cocoa', 3))
     for d in (-17, 17):
         wound(c, m, d, d, C('oxblood', 3))
+    c.map(1, 1, """
+        .ll.......
+        .lbbll....
+        ...bblb...
+        .....db...
+        l....lbd..
+        lbl.lbd...
+        .bbbbdl...
+        ..ddd.bb..
+        .......bbl
+        ........db""".split(), key(blue='..dbl'))
 
 
 # ------------------------------------------------------------------ the staves and the wands, large
@@ -569,8 +579,14 @@ def moon_wand(c):
 
 def emberwood_staff(c):
     haft(c, 15, 'timber', 3, 1.9)
-    for foot, point, wide in (((17.5, 14), (15.6, 1), 2.9), ((14, 17.5), (1, 15.6), 2.9), ((17, 17), (2.4, 2.4), 4)):
-        lay(c, crystal, foot, point, wide, 'ember', (5, 4, 2), line=('ember', 0))
+    for foot, point, wide in (((17, 14), (16.4, 1), 2.7), ((14, 17), (1, 16.4), 2.7), ((17, 17), (3, 3), 3.7)):
+        n = Cel(28, 28)
+        crystal(n, foot, point, wide, 'ember', (4, 3, 2), .24)
+        yy, xx = np.mgrid[0:28, 0:28]
+        near = np.hypot(xx - point[0], yy - point[1]) < wide * 1.25
+        n.fill(n.a & near, 'flame', np.where(n.c == C('ember', 4), 3, np.where(n.c == C('ember', 3), 2, 1)))
+        n.c = np.where(grow(n.a) & ~n.a & c.a, C('ember', 0), n.c)
+        c.put(n, 0, 0)
     for way in ([(18, 18), (20, 14.6), (18.6, 11)], [(18, 18), (14.6, 20), (11, 18.6)], [(18, 18), (15, 14.6), (12.6, 13)]):
         lay(c, bent, way, 1.7, .7, 'timber', 3, line=('timber', 0))
     for x, y, rows in ((20, 9, ['..ff', '.ffe', 'ffed', 'ed..']), (10, 20, ['..ed', '.eff', 'eff.', 'ff..'])):
@@ -700,15 +716,15 @@ def canary(c):
         ..32444322
         ...3322222
         .....222..""".split(), key(gold='..2345'))
-    c.map(3, 5, """
-        ........kk
-        ......kkk.
-        ....kkk...
-        .oo.kk....
-        oooo......
-        orr.......
-        .rr.......""".split(), key(tile='..r.o'))
-    for x, y in ((7, 15), (9, 18), (8, 12)):
+    c.map(2, 5, """
+        .......bb.
+        .....bbb..
+        ....bbkk..
+        .oo..kwk..
+        oooo.kkk..
+        orrr......
+        .rr.......""".split(), {**key(tile='..r.o', gold='.b', ivory='....w'), 'k': INK})
+    for x, y in ((7, 16), (9, 19)):
         c.map(x, y, ['33.', '.33'], key(gold='...3'))
 
 
