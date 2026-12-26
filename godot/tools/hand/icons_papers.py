@@ -48,17 +48,17 @@ SMALL = {
         ...3333.......
         ...2222333333.
         ...222222222..
-        ...2kkkkk222..
-        ..2ksssssk22..
+        ...22kkk2222..
+        ...2ksssk222..
         ..2kskkksk22..
         ..2ksksksk22..
-        ..1ksksksk22..
-        ..4ksksksk11..
-        ..4kkkskkk4...
-        ..44kkkkk44...
+        ..skskskskss..
+        ..4ksksksk44..
+        ..44ksksk44...
+        ..444ksk444...
         ..444444443...
         .4444444433...
-        .......3333...''', ivory='.1234', soot='k..s'),
+        .......3333...''', ivory='.s234', soot='k'),
     'letter_aske': by_hand('''
         ...........ww.
         .....wwwwwwwc.
@@ -103,36 +103,34 @@ SMALL = {
     'oak_letter': by_hand('''
         .....3333.....
         .33333333.....
-        23333wwww3.55.
-        5233wwWWww555.
-        552wwWWwwwx555
-        555wwwwwwxx555
-        .55wwwwwxxx555
-        .55xwwxwwx4455
-        .544wx4wx44444
-        .544wx44x44...
-        .444x44.......''', canvas='.2345', straw='..zxw', plaster='.....W'),
+        2333333333.55.
+        52333www32555.
+        5523wWWww2555.
+        555wwWwwwx5555
+        .55wwwwwxx5555
+        .55xwxwwx44555
+        .544w4wx444444
+        .544x4w4444...
+        .44444x4......''', canvas='.2345', straw='..zxw', plaster='.....W'),
     'watchword': by_hand('''
         ...55.....55..
         .5555.55555555
-        .5n5555nnnn554
+        .5nnn55nnnn554
         55555555555554
-        .5n555nnnnn554
+        .5nn555nnnnn54
         .555555555554.
-        .5kkkkkkkkkk4.
-        55kkkkkkkkkk4.
+        .55kkkkkkkk54.
+        555kkkkkkkk54.
         .555555555554.
-        .5rrrrrrrrrr54
+        .55rrrrrrrr554
         .555555555554.
-        .5rrrrrrr5554.
+        .555rrrrrrr54.
         55555.5554.44.
         .54....44.....''', moult='...n45', tar='.k', red='.r'),
 }
 
 
-# One set: steel, brass, chestnut leather, cream paper, and one accent each; lit from the upper left.
-STEEL, BRASS, HIDE, PAPER = ('iron', 'crown', 'chestnut', 'ivory')
-
+# The marks are one set: steel, brass, chestnut leather, cream paper, one accent each (on the Stats dial, the colour of its point).
 MARKS = {
     'stats/maxHp': by_hand('''
         ..4443.2221..
@@ -204,20 +202,20 @@ MARKS = {
         .ggggggggGGG.
         .gGGGGGGGDDD.''', ember='012345', crown='..DGg'),
     'stats/intelligence': by_hand('''
-        ......o.......
-        ......oo......
-        .....oyyo.....
-        .....oYYo.....
-        ......wu......
-        44....wu....33
-        4444..wu..3333
-        v4444.wu.3333v
-        v444443333333v
-        v4nnn433nnn33v
-        v444443233333v
-        vv4nnn43nnn3vv
-        .vvv443233vvv.
-        ....vvvvvv....''', ivory='.n234', flame='.oyY', gloom='...v', straw='..uwW'),
+        ..........o...
+        ..........oo..
+        .........oyo..
+        .........oYo..
+        ..........u...
+        .........wwu..
+        .444.....wwu..
+        444444..3wwu3.
+        v44444433wwu3v
+        v4nn4443nnnn3v
+        v444444333333v
+        v4nnn443nnn33v
+        v444444333333v
+        .vvvvvvvvvvvv.''', ivory='.n234', flame='.oyY', gloom='...v', straw='..uwW'),
     'stats/dexterity': by_hand('''
         WW............
         WWWw.tttt.....
