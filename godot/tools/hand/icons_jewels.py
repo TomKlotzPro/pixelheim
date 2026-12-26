@@ -365,7 +365,7 @@ GgggEGhhShhgE.
 4.4.4.4.gG3.3
 4.4.4.4.3gG.3
 4.4.4.4.gG3.3
-3.3.3.3gG.2.2''', ivory='.1234', petal='..pP', moss='...gG'),
+4.4.4.4gG.3.3''', ivory='.1234', petal='..pP', moss='...gG'),
 }
 
 
@@ -401,8 +401,8 @@ def bone_charm(c):
     c.fill(m, 'ivory', 3)
     c.fill(m & ~move(m, 1, 2) & (XX < 19), 'ivory', 4); c.fill(m & ~move(m, 2, 2) & (XX < 8), 'ivory', 4)
     c.fill(m & ~move(m, 0, -2), 'ivory', 2); c.fill(m & (XX > 21) & (XX + YY > 42), 'ivory', 2); c.fill(m & ~move(m, -1, -1) & (XX + YY > 34), 'ivory', 1)
-    c.map(3, 17, ['12.', '.12', '12.'], key(ivory='.123')); c.map(22, 17, ['.21', '21.', '.21'], key(ivory='.123'))
-    c.map(17, 15, ['1.', '14', '.1', '.1', '1.', '1.'], key(ivory='.1..4'))
+    c.map(2, 17, ['212.', '..12', '.12.'], key(ivory='.123')); c.map(22, 17, ['.21', '21.', '.21'], key(ivory='.123'))
+    c.map(17, 15, ['1.', '14', '31', '31', '1.', '1.'], key(ivory='.1.34'))
     c.map(11, 10, """
 .uU.uv
 ..Uuv.
@@ -424,11 +424,11 @@ def moon_pendant(c):
     m = ellipse(28, 28, 12.4, 17.3, 9.6, 9.3) & ~ellipse(28, 28, 16.8, 15.2, 7.6, 7.4)
     c.fill(m, 'silver', 3)
     c.fill(m & (lit(XX, YY, 12.4, 17.3, -6) == 0), 'silver', 4)
-    c.fill(m & (lit(XX, YY, 12.4, 17.3, 5) == 1), 'silver', 2); c.fill(m & ~move(m, -1, -1) & (YY > 20), 'silver', 1)
+    c.fill(m & (lit(XX, YY, 12.4, 17.3, 5) == 1), 'silver', 2); c.fill(m & ~move(m, -1, -1) & (YY > 20) & (XX > 9), 'silver', 1)
     inner = m & grow(ellipse(28, 28, 16.8, 15.2, 7.6, 7.4)) & (YY > 12)
     c.fill(inner, 'hoar', 3)
     for x, y in ((5, 17), (8, 22)):
-        c.map(x, y, ['.22', '2..', '2.4'], key(silver='01234'))
+        c.map(x, y, ['.22', '22.', '44.'], key(silver='01234'))
     c.map(15, 10, ['.3..', '.2..', '.3..', '.w..', 'waa.', 'wab.', 'aabb', 'abbc', '.bc.'], key(silver='01234', ice='.dcbaw'))
 
 
@@ -599,9 +599,9 @@ def ring_of_clarity(c):
 .cbbbbbbccd.
 ..ccbbbcccd.
 ...cccccdd..""".split(), key(ice='.dcbaw'))
-    c.map(12, 7, ['.T..', '.TT.', 'tT..', 'tTt.', '.tt.', '..o.'], key(flame='.otT'))
-    c.dot(15, 6, C('ice', 5))
-    c.map(8, 12, ['44........21', '.43......22.', '.433....221.', '..33333222..'], key(silver='01234'))
+    c.map(12, 7, ['.T..', '.TT.', 'tT..', 'tTt.', '.tt.', '.oo.'], key(flame='.otT'))
+    c.rect(15, 6, 15, 7, C('ice', 5))
+    c.map(8, 12, ['44........22', '.43......22.', '.433....222.', '..33333222..'], key(silver='01234'))
 
 
 def quickstep_ring(c):
@@ -622,7 +622,7 @@ bbwaaw......
 .....cccccbb""".split()
     c.map(1, 1, wing, key(mist='..cbaw'))
     c.map(15, 1, wing, key(mist='.cbaw'), flip=True)
-    c.map(11, 8, ['.44.', '4433', '4332', '3322', '.22.'], key(gilt='01234'))
+    c.map(11, 8, ['.44.', '4433', '4332', '3322', '.222'], key(gilt='01234'))
 
 
 def duelists_ring(c):
@@ -742,20 +742,27 @@ SsSSSSSSSSssrrq
 ..rqqqqqqqqqq..""".split(), key(blue='qrsS', plaster='.....W'))
     for x, y, flip in ((5, 7, 0), (19, 7, 1)):
         c.map(x, y, ['44.', '433', '.33', '.32'], key(silver='01234'), flip=flip)
-    c.map(2, 13, ['.ww.', 'wwa.', 'waa.', 'ww..', 'a...', 'w...'], key(ice='....aw'))
-    c.map(20, 12, ['.ww.', 'waa.', '..aw', '...a'], key(ice='....aw'))
+    c.map(2, 13, ['.ww.', 'wwa.', 'waa.', 'ww..', 'w...', 'w...'], key(ice='....aw'))
+    c.map(20, 12, ['.ww.', 'waa.', '.aaw', '..aw'], key(ice='....aw'))
 
 
 def skaters_ring(c):
     """It will not stand up straight. Its stone is a pond with one long turn cut in it."""
     band(c, 'silver', 10.6, 16.6, 8.9, 9.3, 2.1, 3, foot=1, lean=20)
-    a = np.radians(20)
-    turned = lambda x, y, rx, ry: (((XX - x) * np.cos(a) + (YY - y) * np.sin(a)) / rx) ** 2 + (((YY - y) * np.cos(a) - (XX - x) * np.sin(a)) / ry) ** 2 <= 1
-    cup, ice = turned(16.4, 8.6, 8.8, 5.6), turned(16.2, 7.4, 8.6, 5.4)
-    c.fill(cup, 'silver', 1); c.fill(cup & (XX < 13), 'silver', 3); c.fill(cup & (XX > 12) & (XX < 18), 'silver', 2)
-    c.fill(ice, 'ice', 4 - lit(XX, YY, 16.2, 7.4, 5)); c.fill(ice & ~move(ice, 1, 1), 'ice', 5); c.fill(ice & ~move(ice, -1, -1), 'ice', 2)
-    turn = turned(16.6, 7.6, 6.2, 3.7) & ~turned(16.6, 7.6, 5.4, 2.9) & (XX - YY < 13)
-    c.fill(move(turn, 1, 1), 'ice', 5); c.fill(turn, 'ice', 1)
+    c.map(8, 2, """
+...fffffff.......
+..ffeeeeeeee.....
+.ffeebbbbbeeee...
+ffeebfffffeeeee..
+feebffeeeeeeeeed.
+4eebfeeeeeeeeedd.
+4eeebeeeeeeeedddc
+43eebbeeeeeeddddc
+..3eeebeeeedddbcc
+..33ceebbbbbbbdc1
+....32ccfffffffc1
+.....2222cccc111.
+.......22211111..""".split(), key(ice='.bcdef', silver='.1234'))
 
 
 def lion_brooch(c):
@@ -884,17 +891,17 @@ def marens_promise(c):
     c.fill(disc, 'tarnish', 4 - lit(XX, YY, 13.5, 13.5, -4, 8)); c.fill(disc & ~move(disc, 1, 1), 'tarnish', 5); c.fill(disc & ~move(disc, -1, -1), 'tarnish', 1)
     c.fill(field, 'tarnish', 1); c.fill(field & ~move(field, 1, 1), 'tarnish', 0)
     for x, y in ((6, 6), (17, 6), (6, 17), (17, 17)):
-        c.map(x, y, ['.44.', '4543', '4332', '.32.'], key(tarnish='012345')); c.map(x + 1, y + 4, ['000'], key(tarnish='0')); c.dot(x + 4, y + 2, C('tarnish', 0)); c.dot(x + 4, y + 3, C('tarnish', 0))
+        c.map(x, y, ['.44.', '4443', '4332', '.32.'], key(tarnish='012345')); c.map(x + 1, y + 4, ['000'], key(tarnish='0')); c.dot(x + 4, y + 2, C('tarnish', 0)); c.dot(x + 4, y + 3, C('tarnish', 0))
     c.map(9, 9, """
-...yYyy...
-.yYYYYyyx.
+...YYyy...
 .YYYYYyyx.
-yYYWWYyyxx
+.YYYYYyyx.
+YYYWWYyyxx
 YYYWYYyyxx
 yYYYYyyyxx
 yYYyyyyxxv
 .yyyyyxxv.
-.xyyyxxvv0
+.yyyyxxvv0
 ...xxvv00.""".split(), key(gilt='.vxyY', plaster='.....W', tarnish='0'))
 
 
@@ -917,13 +924,13 @@ def mermaid_comb(c):
 .......mG.....
 ......mGg.....
 .....mGg......
-.....mG.......
+.....mGg......
 ......mG......
 .......mGg....
 ........mGg...
-.........mG...
+........mmG...
 ........mGg.G.
-.......mG..gG.
+.......mG.mgG.
 ........mmgm..""".split(), key(moss='..mgG'))
 
 
