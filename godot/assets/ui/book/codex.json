@@ -78,103 +78,103 @@
    128
   ],
   "codex/told_slime.png": [
-   91,
+   93,
    51
   ],
   "codex/told_goblin.png": [
-   68,
-   51
+   15,
+   44
   ],
   "codex/told_skeleton.png": [
-   90,
-   50
-  ],
-  "codex/told_wolf.png": [
-   34,
-   50
-  ],
-  "codex/told_orc.png": [
-   67,
-   51
-  ],
-  "codex/told_ghost.png": [
-   74,
-   51
-  ],
-  "codex/told_golem.png": [
    111,
    50
   ],
-  "codex/told_troll.png": [
-   102,
-   45
+  "codex/told_wolf.png": [
+   19,
+   37
   ],
-  "codex/told_wyvern.png": [
-   91,
+  "codex/told_orc.png": [
+   27,
+   36
+  ],
+  "codex/told_ghost.png": [
+   99,
    50
   ],
-  "codex/told_boneknight.png": [
-   76,
-   51
+  "codex/told_golem.png": [
+   117,
+   50
   ],
-  "codex/told_shade.png": [
+  "codex/told_troll.png": [
    81,
    51
   ],
-  "codex/told_mimic.png": [
-   103,
+  "codex/told_wyvern.png": [
+   80,
+   50
+  ],
+  "codex/told_boneknight.png": [
+   43,
+   33
+  ],
+  "codex/told_shade.png": [
+   111,
    51
   ],
+  "codex/told_mimic.png": [
+   12,
+   36
+  ],
   "codex/told_imp.png": [
-   93,
+   83,
    50
   ],
   "codex/told_crab.png": [
-   102,
+   101,
    51
   ],
   "codex/told_pirate.png": [
-   100,
+   85,
    51
   ],
   "codex/told_pirate_gunner.png": [
-   118,
-   51
+   26,
+   34
   ],
   "codex/told_goblin_digger.png": [
-   116,
-   51
+   109,
+   50
   ],
   "codex/told_goblin_spear.png": [
-   24,
+   21,
    38
   ],
   "codex/told_turncoat.png": [
-   58,
-   51
+   62,
+   50
   ],
   "codex/told_turncoat_bowman.png": [
-   58,
+   70,
    51
   ],
   "codex/told_cutthroat.png": [
-   82,
-   51
+   25,
+   37
   ],
   "codex/told_hollow_guard.png": [
-   73,
-   51
+   87,
+   50
   ],
   "codex/told_frost_wolf.png": [
-   110,
-   51
+   14,
+   37
   ],
   "codex/told_yeti.png": [
-   39,
-   51
+   100,
+   50
   ],
   "codex/told_wendigo.png": [
-   80,
+   81,
    50
   ],
   "codex/told_frost_mammoth.png": [
@@ -522,144 +522,144 @@
   "told": {
    "slime": {
     "drawing": [
-     107,
-     56
+     109,
+     55
     ],
     "part": [
-     73,
-     49
+     76,
+     35
     ],
     "ring": 6
    },
    "goblin": {
     "drawing": [
-     108,
-     82
+     111,
+     78
     ],
     "part": [
-     52,
-     28
+     9,
+     71
     ],
-    "ring": 7
+    "ring": 8
    },
    "skeleton": {
     "drawing": [
-     101,
-     88
-    ],
-    "part": [
-     70,
-     82
-    ],
-    "ring": 7
-   },
-   "wolf": {
-    "drawing": [
-     110,
-     86
-    ],
-    "part": [
-     19,
-     62
-    ],
-    "ring": 7
-   },
-   "orc": {
-    "drawing": [
-     107,
-     88
-    ],
-    "part": [
-     51,
-     58
-    ],
-    "ring": 8
-   },
-   "ghost": {
-    "drawing": [
-     75,
-     88
-    ],
-    "part": [
-     41,
-     69
-    ],
-    "ring": 7
-   },
-   "golem": {
-    "drawing": [
-     109,
-     86
-    ],
-    "part": [
-     97,
-     77
-    ],
-    "ring": 9
-   },
-   "troll": {
-    "drawing": [
-     108,
-     88
-    ],
-    "part": [
-     86,
-     9
-    ],
-    "ring": 7
-   },
-   "wyvern": {
-    "drawing": [
-     111,
-     88
-    ],
-    "part": [
-     76,
-     78
-    ],
-    "ring": 7
-   },
-   "boneknight": {
-    "drawing": [
-     95,
+     102,
      87
     ],
     "part": [
-     54,
-     29
+     93,
+     81
     ],
     "ring": 8
    },
-   "shade": {
+   "wolf": {
+    "drawing": [
+     111,
+     79
+    ],
+    "part": [
+     10,
+     38
+    ],
+    "ring": 8
+   },
+   "orc": {
     "drawing": [
      102,
      88
     ],
     "part": [
-     64,
-     55
+     22,
+     40
     ],
     "ring": 9
    },
-   "mimic": {
+   "ghost": {
     "drawing": [
-     108,
+     74,
+     86
+    ],
+    "part": [
+     66,
+     72
+    ],
+    "ring": 7
+   },
+   "golem": {
+    "drawing": [
+     111,
      87
     ],
     "part": [
-     88,
-     31
+     103,
+     80
+    ],
+    "ring": 8
+   },
+   "troll": {
+    "drawing": [
+     110,
+     88
+    ],
+    "part": [
+     66,
+     40
+    ],
+    "ring": 7
+   },
+   "wyvern": {
+    "drawing": [
+     112,
+     88
+    ],
+    "part": [
+     66,
+     85
+    ],
+    "ring": 7
+   },
+   "boneknight": {
+    "drawing": [
+     89,
+     88
+    ],
+    "part": [
+     17,
+     51
+    ],
+    "ring": 7
+   },
+   "shade": {
+    "drawing": [
+     111,
+     88
+    ],
+    "part": [
+     97,
+     60
+    ],
+    "ring": 8
+   },
+   "mimic": {
+    "drawing": [
+     112,
+     85
+    ],
+    "part": [
+     5,
+     66
     ],
     "ring": 8
    },
    "imp": {
     "drawing": [
-     100,
-     87
+     110,
+     88
     ],
     "part": [
-     73,
-     83
+     68,
+     85
     ],
     "ring": 7
    },
@@ -670,128 +670,128 @@
     ],
     "part": [
      88,
-     60
+     54
     ],
-    "ring": 7
+    "ring": 8
    },
    "pirate": {
     "drawing": [
-     108,
-     87
+     94,
+     88
     ],
     "part": [
-     86,
-     58
+     64,
+     72
     ],
     "ring": 9
    },
    "pirate_gunner": {
     "drawing": [
-     112,
-     86
+     111,
+     88
     ],
     "part": [
-     106,
-     58
+     13,
+     38
     ],
     "ring": 9
    },
    "goblin_digger": {
     "drawing": [
      112,
-     88
+     81
     ],
     "part": [
-     103,
-     32
+     96,
+     72
     ],
     "ring": 8
    },
    "goblin_spear": {
     "drawing": [
      112,
-     88
+     75
     ],
     "part": [
-     11,
-     50
+     8,
+     42
     ],
     "ring": 8
    },
    "turncoat": {
     "drawing": [
-     91,
-     87
+     95,
+     86
     ],
     "part": [
-     33,
-     30
+     40,
+     14
     ],
-    "ring": 7
+    "ring": 8
    },
    "turncoat_bowman": {
     "drawing": [
-     109,
+     98,
      88
     ],
     "part": [
-     43,
-     36
+     50,
+     19
     ],
     "ring": 8
    },
    "cutthroat": {
     "drawing": [
-     107,
-     88
+     105,
+     83
     ],
     "part": [
-     68,
-     69
+     15,
+     54
     ],
     "ring": 10
    },
    "hollow_guard": {
     "drawing": [
-     78,
+     65,
      88
     ],
     "part": [
-     43,
-     42
+     49,
+     78
     ],
-    "ring": 8
+    "ring": 7
    },
    "frost_wolf": {
     "drawing": [
      112,
-     88
+     83
     ],
     "part": [
-     97,
-     40
+     8,
+     42
     ],
     "ring": 8
    },
    "yeti": {
     "drawing": [
-     112,
+     104,
      88
     ],
     "part": [
-     27,
-     62
+     84,
+     78
     ],
     "ring": 9
    },
    "wendigo": {
     "drawing": [
-     68,
-     86
+     71,
+     88
     ],
     "part": [
-     44,
-     78
+     46,
+     82
     ],
     "ring": 7
    },
@@ -801,10 +801,10 @@
      88
     ],
     "part": [
-     97,
+     98,
      82
     ],
-    "ring": 7
+    "ring": 8
    }
   },
   "countries": {
