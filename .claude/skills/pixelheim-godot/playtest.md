@@ -81,7 +81,7 @@ A foe's `mode`, as `PlayBridge.mode_of` names it:
 
 ## It looks wrong, and isn't
 
-- The skills and potions of the dock fade away in calm play, and come back with a fight (`HudDock.rests`).
+- The skills and potions of the dock fade away in calm play, and come back with a fight (`HudSlots.rests`).
 - Near an edge with no map past it, the camera stays inside and the hero stands off the middle.
 - A preset's hero is not a new player: no hints, no chapter cards, no entrance for a named foe, unless `--flags` asks (`verify.md`).
 

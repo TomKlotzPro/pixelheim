@@ -195,7 +195,8 @@ func _leave(leaving: bool) -> void:
 		# And a door's nameplate with its door (Home's stood over the house's
 		# back wall on the way in), and a question asked there (Sela's « Press
 		# E again to sleep » followed into the town hall).
-		world.hud.drop_nameplate()
+		if world.hud.nameplate != null:
+			world.hud.nameplate.drop_nameplate()
 		if world.messages != null:
 			world.messages.drop_question()
 		if world.interaction != null:
@@ -238,7 +239,7 @@ func _tell(next: MapData, arrival: Vector2i, how: int, changing: bool, first_vis
 		GameState.save_now(GameState.MOMENT if changing else GameState.QUIET)
 	# The place's name once the hero is there, not on a post by the way out;
 	# the map the game opens on is only noted, and so is one drawn again.
-	world.hud.name_place(next, arrival, not changing or not Passage.does(how, Passage.NAME))
+	world.hud.cards.name_place(next, arrival, not changing or not Passage.does(how, Passage.NAME))
 	if Passage.does(how, Passage.ARRIVAL):
 		world.stage.arrive(next)
 		# Home after the run, the Night of Bells.

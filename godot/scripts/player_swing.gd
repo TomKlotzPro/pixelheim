@@ -242,7 +242,7 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 		GameState.upkeep.gain_energy(craft.earned(struck_by))
 		if struck_by.get("heavy", false):
 			finishers += 1
-			world.hud.hint_learnt(String(craft.rules["hint"]))
+			world.hud.hints.hint_learnt(String(craft.rules["hint"]))
 			if world.companion != null:
 				world.companion.call_on(body)
 	# The web's swing: scaling stat + weapon, crits, mastery, through armour.
@@ -289,7 +289,7 @@ func _leap(from: Enemy, to: Enemy, struck_by: Dictionary) -> void:
 func counter_landed() -> void:
 	counter_until = 0.0
 	counters += 1
-	hero.world.hud.hint_learnt("last_instant")
+	hero.world.hud.hints.hint_learnt("last_instant")
 
 
 ## The gold rim while a counter-blow waits, a pale one while a held arrow is

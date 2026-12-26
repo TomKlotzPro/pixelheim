@@ -296,7 +296,7 @@ func _land() -> void:
 	world.camera_rig.shake(7.0, 0.9)
 	enemy.notice()
 	# Once he is on the bar: the card stands clear of him.
-	world.hud.title_card(String(spec["card"]), String(spec["cardLine"]))
+	world.hud.cards.title_card(String(spec["card"]), String(spec["cardLine"]))
 	hold_left = Bells.dawn_seconds()
 	night_steps = GameState.world.steps
 	_clocks.clear()

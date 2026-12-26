@@ -198,7 +198,7 @@ func _lead(which: String) -> Dictionary:
 	var hud: Hud = painting.world.hud if painting.world != null else null
 	if hud == null or painting.map == null or not GameState.settings.quest_marks:
 		return {}
-	var lead: Variant = hud.get(which)
+	var lead: Variant = hud.next.get(which)
 	return lead if lead is Dictionary else {}
 
 

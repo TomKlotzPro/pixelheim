@@ -23,7 +23,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 ## night, the Ash's or the Bells', never in a cave): Odo sells them. The
 ## rule is the HUD's (hint_there), asked again as the hint shows.
 func every_second(world: World) -> void:
-	if world.hud.hint_there("lantern"):
+	if world.hud.hints.hint_there("lantern"):
 		world.hud.hint("lantern")
 
 

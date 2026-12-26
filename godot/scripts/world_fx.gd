@@ -378,7 +378,7 @@ func shown() -> Array[Rect2]:
 
 
 ## Where what rises over the world may still go (PIX-345: the Victory card
-## stood on a boss's win; Hud.title_card stands clear of it): each of shown
+## stood on a boss's win; HudCards.title_card stands clear of it): each of shown
 ## up as far as it may yet rise and step up.
 func reach() -> Array[Rect2]:
 	var out: Array[Rect2] = []
@@ -624,7 +624,7 @@ func level_up_burst() -> void:
 	skill_flash(world.player.global_position, UiStyle.GOLD, true, world.player)
 	skill_flash(world.player.global_position + Vector2(0, -12), UiStyle.BRASS_LIGHT, true, world.player)
 	float_text(Text.t("LEVEL UP"), world.player.global_position + Player.OVER - Vector2(0, 18), UiStyle.GOLD, true)
-	world.hud.dock.flash_xp()
+	world.hud.dock.plate.flash_xp()
 
 
 ## A win floating up from where it was won (PIX-245: less to read in the

@@ -225,9 +225,9 @@ func state() -> Dictionary:
 	said["cell"] = [cell.x, cell.y]
 	said["ailments"] = world.player.ailments.kinds() if world.player != null else []
 	var on_hud: PackedStringArray = []
-	words(hud.root, on_hud, [hud.dock, hud.clock_plate, hud.objective_box, hud.quill])
+	words(hud.root, on_hud, [hud.dock, hud.clock_plate, hud.next.objective_box, hud.quill])
 	said["hud"] = on_hud
-	said["quest"] = hud.objective_label.text
+	said["quest"] = hud.next.objective_label.text
 	said["tracked"] = GameState.progression.tracked
 	var foes: Array = []
 	for mob in get_tree().get_nodes_in_group("mobs"):

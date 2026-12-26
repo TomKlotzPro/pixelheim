@@ -65,7 +65,7 @@ func to(beside: Dictionary, arrival: Vector2i) -> void:
 	if world.neighbours.saves_now():
 		# A moment later, not in the very frame the line is crossed in.
 		get_tree().create_timer(SAVE_AFTER_S, true).timeout.connect(GameState.save_now)
-	world.hud.name_place(world.map, arrival)
+	world.hud.cards.name_place(world.map, arrival)
 	stage.arrive(world.map)
 	world.atmosphere.carry_on()
 	world.soundscape.listen_again()

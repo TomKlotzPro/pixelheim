@@ -199,7 +199,7 @@ func _fire_kept() -> void:
 func not_ready(index: int) -> void:
 	Sound.play("skill_refused")
 	if world.hud.dock != null:
-		world.hud.dock.refuse(index)
+		world.hud.dock.skills_row.refuse(index)
 
 
 ## A cast or a drink refused: said on the plate, heard, and shown on its slot.
@@ -224,7 +224,7 @@ func _notification(what: int) -> void:
 func heading() -> Vector2:
 	if scripted_dir != Vector2.ZERO:
 		return scripted_dir
-	if world.hud.dock != null and world.hud.dock.steering():
+	if world.hud.dock != null and world.hud.dock.menu.steering():
 		return Vector2.ZERO
 	return Input.get_vector("move_left", "move_right", "move_up", "move_down")
 

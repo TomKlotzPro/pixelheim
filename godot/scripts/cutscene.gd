@@ -957,7 +957,7 @@ func _card(text: String, sub: String) -> void:
 	Sound.play("cutscene_card")
 	_card_until = maxf(_due, clock) + line_seconds(text + sub, 0.0)
 	# The HUD's title card, its title a size up.
-	var plate := Hud.card_plate(text, sub)
+	var plate := HudCards.card_plate(text, sub)
 	UiStyle.titled(plate.get_child(-1).get_child(0), true)
 	plate.resized.connect(func() -> void: plate.position = ((VIEW - plate.size) / 2.0).round())
 	# Gone with its stage, as the actors are.

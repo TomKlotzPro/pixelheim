@@ -48,7 +48,7 @@ func open_screen(screen: String) -> void:
 	if world.player.dead or get_tree().paused:
 		return
 	if screen == "journal":
-		world.hud.hint_learnt("journal")
+		world.hud.hints.hint_learnt("journal")
 	match screen:
 		"inventory":
 			open_inventory()
@@ -84,9 +84,9 @@ func apply_video() -> void:
 		# Their tags the size of their words.
 		UiStyle.sized(messages.message_tag, UiStyle.reading(16), true)
 		messages.message_box.reset_size()
-		UiStyle.sized(world.hud.objective_label, UiStyle.reading(16))
-		UiStyle.sized(world.hud.objective_tag, UiStyle.reading(16), true)
-		world.hud.fit_line()
+		UiStyle.sized(world.hud.next.objective_label, UiStyle.reading(16))
+		UiStyle.sized(world.hud.next.objective_tag, UiStyle.reading(16), true)
+		world.hud.next.fit_line()
 	if settings.scanlines and crt == null:
 		crt = CanvasLayer.new()
 		crt.layer = 20

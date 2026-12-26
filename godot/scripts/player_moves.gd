@@ -219,7 +219,7 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	hero.world.stage.prologue_did("dodge")
 	# The roll's lesson learnt: its hint gone for good (left unread, it would
 	# come back after the roll, and stay up with no foe near).
-	hero.world.hud.hint_learnt("dodge")
+	hero.world.hud.hints.hint_learnt("dodge")
 	# A blur: the hero half-seen, a puff of dust where they left from.
 	var blur := hero.sprite.create_tween()
 	blur.tween_property(hero.sprite, "modulate:a", 0.45, 0.05)

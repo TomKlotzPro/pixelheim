@@ -12,7 +12,7 @@ func field_bossbar() -> String:
 
 
 func field_card() -> String:
-	var card: Variant = world.hud.place_card
+	var card: Variant = world.hud.cards.place_card
 	return ((card as PanelContainer).find_children("*", "Label", true, false)[0] as Label).text if is_instance_valid(card) else ""
 
 
@@ -21,10 +21,10 @@ func field_dockmenu() -> String:
 	if not dock.menu.visible:
 		return ""
 	var lines: PackedStringArray = []
-	for at in dock.menu_lines.size():
-		var row: Dictionary = dock.menu_lines[at]
+	for at in dock.menu.menu_lines.size():
+		var row: Dictionary = dock.menu.menu_lines[at]
 		if (row["line"] as Control).visible:
-			lines.append("[%s]" % row["id"] if at == dock.menu_focus else String(row["id"]))
+			lines.append("[%s]" % row["id"] if at == dock.menu.menu_focus else String(row["id"]))
 	var menu: Rect2 = dock.menu.get_global_rect()
 	# Clear of the pieces it opens over.
 	var fits: bool = Rect2(0, 0, 1280, 720).encloses(menu) and menu.end.y <= dock.menu_button.global_position.y
@@ -36,7 +36,7 @@ func field_floats() -> String:
 
 
 func field_gather() -> String:
-	var lead: Dictionary = world.hud.bearing
+	var lead: Dictionary = world.hud.next.bearing
 	if String(lead.get("gather", "")) == "":
 		return ""
 	var patch: Dictionary = world.view.patches.get(lead["cell"], {})
@@ -47,7 +47,7 @@ func field_gather() -> String:
 	if screen != null:
 		mark += " named" if String(lead["place"]) in screen.painting.names.written() else " unnamed"
 	# The arrow standing over it on the screen.
-	if world.hud.arrow != null and world.hud.arrow.visible and world.hud.arrow_over:
+	if world.hud.arrow != null and world.hud.arrow.visible and world.hud.arrow.arrow_over:
 		mark += " arrowed"
 	return "%s @%s" % [Bearing.line(lead), mark]
 
@@ -56,7 +56,7 @@ func field_hint() -> String:
 	var up: String = world.messages.hint_up()
 	if up != "":
 		return up
-	var held: String = world.hud.hint_held()
+	var held: String = world.hud.hints.hint_held()
 	return "held:" + held if held != "" else ""
 
 
@@ -64,8 +64,8 @@ func field_hudclash() -> String:
 	var hud: Hud = world.hud
 	var messages: Messages = world.messages
 	var shown: Array = []
-	if hud.card_up():
-		shown.append(["card", hud._card.get_global_rect()])
+	if hud.cards.card_up():
+		shown.append(["card", hud.cards.last_card.get_global_rect()])
 	for rect: Rect2 in world.fx.shown():
 		shown.append(["float", hud.to_screen(rect)])
 	for chip: Control in messages.log_box.get_children():
@@ -83,8 +83,8 @@ func field_hudclash() -> String:
 	# A message stands over the objective's line, both showing.
 	if messages.message_box.modulate.a > 0.0:
 		shown.append(["plate", messages.message_box.get_global_rect()])
-	if hud.objective_box.modulate.a > 0.0:
-		shown.append(["next", hud.objective_box.get_global_rect()])
+	if hud.next.objective_box.modulate.a > 0.0:
+		shown.append(["next", hud.next.objective_box.get_global_rect()])
 	# A door's plate, while it can be read.
 	if hud.nameplate.visible and hud.nameplate.modulate.a > 0.5:
 		shown.append(["sign", hud.nameplate.get_global_rect()])
@@ -115,7 +115,7 @@ func field_hudclash() -> String:
 			pair.sort()
 			var said := "%s/%s" % pair
 			# The arrow keeps ARROW_CLEAR off the hero, so nearer counts too.
-			var clear := Hud.ARROW_CLEAR if said == "arrow/hero" else 0.0
+			var clear := HudArrow.ARROW_CLEAR if said == "arrow/hero" else 0.0
 			# The hero's box is wider than the figure: a prompt beside them
 			# grazes its corner as they lean on the shore, so only 3 px of the
 			# world into it counts.
@@ -144,12 +144,12 @@ func field_logged() -> String:
 func field_nextline() -> String:
 	if world.messages.message_box.modulate.a <= 0.0 and not world.hud.boss_bar.showing():
 		return ""
-	var box: Control = world.hud.objective_box
+	var box: Control = world.hud.next.objective_box
 	return "shown" if box.visible and box.get_meta("fading_to", 0.0) > 0.0 else "faded"
 
 
 func field_nextsays() -> String:
-	return world.hud.objective_label.text
+	return world.hud.next.objective_label.text
 
 
 func field_plate() -> String:
@@ -168,7 +168,7 @@ func field_prompt() -> String:
 
 
 func field_quill() -> String:
-	var quill: Hud.Quill = world.hud.quill
+	var quill: SkyClock.Quill = world.hud.quill
 	return "%d/%d%s" % [quill.writes, GameState.saves_made, " slept" if quill.slept else ""]
 
 
@@ -201,9 +201,9 @@ func field_toast() -> String:
 		lines += (chip.get_child(0) as Label).get_line_count()
 		if not Rect2(0, 0, 1280, 720).encloses(rect):
 			wrong.append("off")
-		if hud.objective_box.modulate.a > 0.0 and rect.intersects(hud.objective_box.get_global_rect()):
+		if hud.next.objective_box.modulate.a > 0.0 and rect.intersects(hud.next.objective_box.get_global_rect()):
 			wrong.append("tracker")
-		if rect.end.y > hud.dock.corner_top():
+		if rect.end.y > hud.dock.plate.corner_top():
 			wrong.append("dock")
 	if messages.message_box.modulate.a > 0.0:
 		wrong.append("plate")

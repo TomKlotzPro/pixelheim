@@ -655,7 +655,7 @@ func on_enemy_noticed(enemy: Node) -> void:
 	# Held while a boss makes its entrance (PIX-341: Hud.hint).
 	world.hud.hint("dodge")
 	# Then the weapon's rhythm and the last-instant roll, a fight apart (PIX-693).
-	world.hud.hint_craft()
+	world.hud.hints.hint_craft()
 	# A named monster or a boss roars (PIX-158, PIX-210); anything else bumps.
 	if fights_like_boss(enemy):
 		Sound.play("boss_sighted")
@@ -906,7 +906,7 @@ func stood_down(enemy: Node) -> void:
 			GameState.mark_seen(String(said["seen"]))
 		on_enemy_died(foe)
 		GameState.spoils.slay_boss()
-		world.hud.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))
+		world.hud.cards.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))
 		world.messages.make_way()
 		Sound.play("stood_down")
 		# One that sleeps there from now on is its room's to draw (GlassHall).
@@ -944,7 +944,7 @@ func boss_fell(boss: Node) -> void:
 		fallen = Text.t("%s is no more.") % boss.fighter["name"] if prize == "" else Text.t("%s leaves you %s!") % [boss.fighter["name"], Catalog.item_name(prize)]
 	else:
 		world.messages.log_lines([Text.t("Fafnyr will send it up with the morning's post.")], true)
-	world.hud.title_card(Text.t("Victory"), fallen)
+	world.hud.cards.title_card(Text.t("Victory"), fallen)
 	world.messages.make_way()
 	world.messages.log_lines([Text.t("Boss slayer: +%d%% damage for %d minutes.") % [roundi(Spoils.SLAYER_DAMAGE * 100), roundi(Spoils.SLAYER_SECONDS / 60.0)]], true)
 	Sound.stop_music()

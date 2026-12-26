@@ -26,7 +26,7 @@ Flags, flows and pictures are in `verify.md`, the words themselves and their Fre
 ## Adding a screen
 
 1. `scripts/<name>_screen.gd`: its `class_name`, its `## areas:` line, `_open()` and `_command()`.
-2. Its way in: `world.screens.open_screen("<name>")` loads it by that name. A key: the list in `World._unhandled_input` and `Controls.BINDABLE`. A line in the menu: `HudDock.SCREENS`.
+2. Its way in: `world.screens.open_screen("<name>")` loads it by that name. A key: the list in `World._unhandled_input` and `Controls.BINDABLE`. A line in the menu: `HudMenu.SCREENS`.
 3. A drawn page: its tool and its marks (next section).
 4. A harness step that opens it: `step_<name>()` in `scripts/harness_steps/screens.gd`, its row in `harness_flags.txt`.
 5. Its name in both lists of `test_fit`: it lays every screen out in five shapes of window, in both languages and in Large text. A full page also goes in `FULL_SCREENS` of `test_ui_language`.
@@ -161,11 +161,11 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 | a quest taken or done, a level, a refusal | `flash(text, holds)`: the plate |
 | « press E again » | `ask(text)` |
 | how to do a thing, the first time | `world.hud.hint(id)` |
-| a great moment's name (a victory, a foe that stands down) | `world.hud.title_card(title, line)`; a place says its own |
+| a great moment's name (a victory, a foe that stands down) | `world.hud.cards.title_card(title, line)`; a place says its own |
 
 - **Prefer the smallest one that does.** A gain floats and is never a plate; a big box in the way of play is the complaint this game has had most. Longer news is a letter, a talk or a page.
 - The log shows one line at a time and the plate two lines for 4.5 s at most; `TextBudget` queues the rest and folds the same line said twice.
-- A hint is a row of `hints.json` (`text`, and `touch` for a phone), one short line in both languages, true only while its case in `Hud.hint_there` says so, and gone for good at `hint_learnt(id)` (`test_hint_turns`).
+- A hint is a row of `hints.json` (`text`, and `touch` for a phone), one short line in both languages, true only while its case in `HudHints.hint_there` says so, and gone for good at `hint_learnt(id)` (`test_hint_turns`).
 - `WorldFx` finds each floating word a free place. Measure one with `WorldFx.ink_of(text)`, not with the label's box.
 - The marks over heads and the arrow at the edge are `Marks`: rows of letters, a pixel each. Never scale or turn one: draw another.
 

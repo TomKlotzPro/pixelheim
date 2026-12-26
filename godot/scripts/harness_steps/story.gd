@@ -113,9 +113,9 @@ func step_newcomer() -> void:
 		await _word_with(h.villager("innkeeper"))
 		await _word_with(h.villager("alchemist_vex"))
 		await world.go(world.load_map("overworld"), world.load_map("overworld").spawn, Passage.CUT)
-		world.hud.look_again()
+		world.hud.next.look_again()
 		# The reed is the one the arrow stands on, today's nearest.
-		var led: Vector2i = world.hud.bearing["cell"] if world.hud.bearing.get("gather", "") == "marsh_reed" else Bearing.NOWHERE
+		var led: Vector2i = world.hud.next.bearing["cell"] if world.hud.next.bearing.get("gather", "") == "marsh_reed" else Bearing.NOWHERE
 		if await _pick(led):
 			# What stands in sight of the hero picking it: its highest level.
 			var near := 0

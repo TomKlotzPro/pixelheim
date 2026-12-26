@@ -210,11 +210,11 @@ func press_heal() -> void:
 	if hero.dead:
 		return
 	if GameState.upkeep.potions_left() == 0:
-		hero.refuse(Text.t("No potions left."), HudDock.POTION)
+		hero.refuse(Text.t("No potions left."), HudSlots.POTION)
 	elif GameState.hero.hp >= int(GameState.hero.stats["maxHp"]):
-		hero.refuse(Text.t("You're already at full health."), HudDock.POTION)
+		hero.refuse(Text.t("You're already at full health."), HudSlots.POTION)
 	elif not may_drink():
-		hero.not_ready(HudDock.POTION)
+		hero.not_ready(HudSlots.POTION)
 	else:
 		press_drink()
 
@@ -222,7 +222,7 @@ func press_heal() -> void:
 ## `item_id` drunk (the one that fits best, unnamed) as soon as the hero's
 ## hands are free.
 func press_drink(item_id := "") -> void:
-	hero.press(can_drink, _drink.bind(item_id), Player.SKILL_KEPT_SECONDS, hero.not_ready.bind(HudDock.POTION))
+	hero.press(can_drink, _drink.bind(item_id), Player.SKILL_KEPT_SECONDS, hero.not_ready.bind(HudSlots.POTION))
 
 
 ## Whether a drink asked for now would start, but for a swing or a roll to
@@ -269,6 +269,6 @@ func tick_drink(delta: float) -> void:
 		return
 	drunk += 1
 	if Catalog.item(item_id)["category"] == "potions":
-		hero.world.hud.hint_learnt("heal")
+		hero.world.hud.hints.hint_learnt("heal")
 	hero.world.fx.skill_flash(hero.global_position, Color(0.5, 1.0, 0.6), true)
 	hero.world.fx.float_number(GameState.hero.hp - was, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)

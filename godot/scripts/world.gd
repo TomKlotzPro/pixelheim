@@ -215,10 +215,10 @@ func _process(delta: float) -> void:
 	if player == null or player.dead:
 		return
 	interaction.prompt.update_prompt()
-	hud.update_nameplate()
+	hud.nameplate.update_nameplate()
 	stage.run_clocks(delta)
 	messages.update()
-	hud.next_hint()
+	hud.hints.next_hint()
 	# The boss slayer's edge (PIX-232) wears down while the world runs.
 	GameState.spoils.tick_slayer(delta)
 	hud.update_edge()
@@ -238,12 +238,12 @@ func _process(delta: float) -> void:
 		# The post box's pennant goes up with the morning's post (PIX-320).
 		PatchesLayer.show_post_box(view)
 		folk.keep_hours()
-		hud.hint_boards()
+		hud.hints.hint_boards()
 		for feature in Features.all():
 			feature.every_second(self)
 	hud.update_objective()
 	hud.update_card()
-	hud.update_arrow()
+	hud.arrow.update_arrow()
 	hud.update_clock()
 	stage.watch_chapters(delta)
 	var cell := Vector2i((player.position / TILE).floor())
@@ -262,7 +262,7 @@ func _process(delta: float) -> void:
 	atmosphere.footfall(player.global_position + Vector2(0, 2), under)
 	GameState.move_to(map, cell, player.facing)
 	# Into a region of the Reach: its name, once (PIX-269).
-	hud.name_place(map, cell)
+	hud.cards.name_place(map, cell)
 	# Walking into the bought house's shut door walks you in.
 	if map.id == "town" and cell + Vector2i(player.facing) == Town.house_door() and GameState.household.owns_house():
 		departure.enter_house()
@@ -334,12 +334,12 @@ func plane_px() -> Vector2:
 ## The objective line hides while the world is paused (menus,
 ## conversations, cutscenes).
 func _notification(what: int) -> void:
-	if hud == null or hud.objective_box == null:
+	if hud == null or hud.next.objective_box == null:
 		return
 	if what == NOTIFICATION_PAUSED:
-		hud.objective_box.visible = false
+		hud.next.objective_box.visible = false
 	elif what == NOTIFICATION_UNPAUSED:
-		hud.objective_box.visible = true
+		hud.next.objective_box.visible = true
 
 
 func _spawn_player() -> void:
@@ -391,7 +391,7 @@ func _build_hud() -> void:
 	GameState.healed.connect(func() -> void: player.health.heal())
 	GameState.ranked_up.connect(stage.ascend)
 	GameState.prologue_dawn.connect(stage.play_dawn)
-	GameState.skill_learned.connect(hud.skill_learned)
+	GameState.skill_learned.connect(hud.hints.skill_learned)
 	# Thumbs instead of keys on a phone (PIX-162), and a word for whoever
 	# holds it upright: the game reads best sideways.
 	if Touch.enabled():

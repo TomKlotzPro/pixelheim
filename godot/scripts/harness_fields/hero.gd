@@ -25,7 +25,7 @@ func field_ailing() -> String:
 	var shows: PackedStringArray = []
 	if world.player.sprite.modulate != Color(1, 1, 1, world.player.sprite.modulate.a):
 		shows.append("tint")
-	if world.hud.dock.health_holds() == kind:
+	if world.hud.dock.plate.health_holds() == kind:
 		shows.append("bar")
 	return "%s:%s" % [kind, ",".join(shows)]
 
@@ -47,7 +47,7 @@ func field_craft() -> String:
 func field_drunk() -> String:
 	if world.player == null or world.hud.dock == null or (world.player.health.drunk == 0 and not flags.has("--potions")):
 		return ""
-	var slot: Dictionary = world.hud.dock.potion
+	var slot: Dictionary = world.hud.dock.skills_row.potion
 	return "%d dock %s %s" % [world.player.health.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"] as Label).text.trim_prefix("x")]
 
 

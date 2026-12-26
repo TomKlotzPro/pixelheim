@@ -308,4 +308,4 @@ func follow(index: int) -> void:
 func _tell_hud() -> void:
 	var world := journal.get_parent() as World
 	if world != null and world.hud != null:
-		world.hud.look_again()
+		world.hud.next.look_again()

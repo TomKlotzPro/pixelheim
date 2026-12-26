@@ -98,5 +98,5 @@ func field_lit() -> String:
 func field_nightline() -> String:
 	if GameState.progression.prologue == Prologue.DONE or world.map.id != "town":
 		return ""
-	var box: Control = world.hud.objective_box
+	var box: Control = world.hud.next.objective_box
 	return ("shown" if box.visible and box.get_meta("fading_to", 0.0) > 0.0 else "faded") + (" fight" if world.foes.in_fight() else "")

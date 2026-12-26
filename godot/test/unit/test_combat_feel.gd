@@ -1075,7 +1075,7 @@ func test_the_next_drink_in_a_fight_waits() -> void:
 	hero.health.tick_drink(float(Bestiary.drink_rules()["seconds"]))
 	assert_false(hero.health.may_drink())
 	hero.health.press_heal()
-	assert_eq([hero.drinking, dock.refused], ["", [HudDock.POTION] as Array[int]], "its slot flashes")
+	assert_eq([hero.drinking, dock.refused], ["", [HudSlots.POTION] as Array[int]], "its slot flashes")
 	hero.health._drink_ready_at = GameClock.played()
 	hero.health.press_heal()
 	assert_eq(hero.drinking, "potion_hp")
@@ -1090,7 +1090,7 @@ func test_a_drink_with_nothing_to_mend_or_none_left_is_refused_with_a_word() -> 
 	GameState.pack.items = {"bread": 2, "antidote": 1}
 	hero.health.press_heal()
 	assert_eq([hero.drinking, hero.refused], ["", "No potions left."])
-	assert_eq((hero.world.hud.dock as FakeDock).refused, [HudDock.POTION, HudDock.POTION] as Array[int])
+	assert_eq((hero.world.hud.dock as FakeDock).refused, [HudSlots.POTION, HudSlots.POTION] as Array[int])
 
 
 ## PIX-694: drinking, the hero walks at the drink's share of their pace.

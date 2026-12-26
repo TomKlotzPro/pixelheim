@@ -84,7 +84,7 @@ func cast(index: int) -> void:
 	# It went: the last refusal no longer holds, nor does the hint of its key.
 	hero.world.messages.withdraw(hero.refused)
 	hero.refused = ""
-	hero.world.hud.hint_learnt("skill:" + String(skill.get("key", "")))
+	hero.world.hud.hints.hint_learnt("skill:" + String(skill.get("key", "")))
 	# A strike has its foe; a mend counts at the embers only in their fight.
 	if skill["kind"] != "heal" or hero.world.foes.in_fight():
 		hero.world.stage.prologue_did("skill")
