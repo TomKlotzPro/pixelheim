@@ -40,7 +40,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
 | the hero in all they wear | `hero.py` (`rig.py`, `arms.py`) | `hero/` | `HeroArt` |
 | villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `PunyArt.villager` |
-| beasts, foes, great beasts, named foes | `beasts.py`, `foes.py`, `great.py`, `bosses.py`, each `[names]` | `beasts/`, `foes/`, `great/`, `bosses/` | `PunyArt.MONSTERS`, `PunyArt.fighter` |
+| beasts, foes, great beasts, named foes | `beasts.py` (with `farm.py`), `foes.py` (`foes_who.py`), `great.py`, `bosses.py`, each `[names]` | `beasts/`, `foes/`, `great/`, `bosses/` | `PunyArt.MONSTERS`, `PunyArt.fighter` |
 | talkers' faces | `tools/portraits/draw.py [names]` | `ui/faces/` | `Faces` |
 | the hero, large | `tools/doll_art.py`, then `hud_art.py`, `first_art.py` | `ui/book/doll/` | `HeroDoll` |
 | bestiary plates | `tools/beasts/draw.py [names]` | `ui/book/beasts/` | `CodexScreen` |
@@ -60,10 +60,11 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 4. Run `test_hamlet` or `test_yards`.
 
 - **A standing piece that doesn't fit is left out without a word** (`Hamlet.fits`): it wants open ground off roads, docks, doors' steps, ways out and kept cells (`Hamlet.kept_on`), and never closes a way. The two tests above say which.
-- An entry says how its piece lies (`flat`, `wall`, `hung`, `moored`, `on` another): the comment over `DRESSING` tells each. `candle`, `fire`, `lit` or `lamp` gives it a flame at night.
+- An entry says how its piece lies (`flat`, `wall`, `hung`, `moored`, `on` another): the comment over `DRESSING` tells each.
+- By night `candle` burns its small flame, `lit` its `_lit` picture with a light of its own, `fire` is a camp fire at that point, and `lamp` stands the town's street lamp there.
 - The rest of the land is dressed by hand too, each with a test of its name: `Farmland` round the town, `FarmAnimals`, `Landmarks` in the open country, `Waysides` by the roads, `Ruins`, `MireDressing`, `AshRuins`, `Jetty`.
 - A fence's picture comes from its neighbours: ask `PunyProps.fence`, never type it.
-- Things that move say their `frames` or their `sway` boxes in the json, and keep a pixel or two of air inside the picture: a swaying row is cut at its edge.
+- Things that move say their `frames` or their `sway` boxes in the json. Leave a pixel or two of air on each side inside a box: as it bends, its last column is drawn on, and a picture that sways whole is cut.
 - What lies to be picked up is its icon at half size (`PatchesLayer.pickup`). A quest's find has a drawing of its own, `find_<item>` (`PatchesLayer.find`).
 
 ## A house, a wall, a gate, a ruin
@@ -110,7 +111,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 ## A person, and what the hero wears
 
-1. A villager is a look in `folk_looks.py`; run `folk.py <sprite>`. **An unknown sprite is drawn as `wat`**, so a typing mistake shows a wrong man.
+1. A villager is a look in `folk_looks.py`; run `folk.py <sprite>`. **An unknown sprite is drawn as `wat`**, so a typing mistake shows somebody else.
 2. Whoever talks needs a face of the same name (below): `test_faces`.
 3. Draw their clothes in the plain paintbox: `folk.py` tones them down itself (`kit.worn`).
 
@@ -120,14 +121,14 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 ## A beast, a foe, a great foe
 
-1. Draw it in its script: two rows, towards us and away, both going right. Run the script with its name.
+1. Draw it in its script, and run that with its name. A foe on two legs has a person's three rows. A beast, a great foe and a named one have two, towards us and away, both going right.
 2. A line in `PunyArt.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it.
 3. How near it stands and bites is `reach.stands` in `combat.json`, a rule and not a measure of its picture: `test_combat_feel` holds that a bigger drawing changes no fight.
 4. Its plate for the bestiary (`tools/beasts/`), then `hud_art.py`, where `FACES` says where its face is. A trick's callout is in `PARTS` of `codex_art.py`.
 
 - The rules' times win over the painter's (`FigureArt.SECONDS`). `windup` is held on its last frame while the blow is told, and `attack` plays as it lands: draw its reach out on the first frame.
-- Its `body` (the box a blade hits, and a boss's glow lies round) is mostly typed beside its painter: correct it when the figure changes size (`test_boss_scale`).
-- What shines on it is its `_lit` sheet; a lamp it holds is `lamp` in the json, and lights what stands by it.
+- Its `body` is the box a blade hits, and sizes its shadow and a boss's glow. It is mostly typed beside its painter: correct it when the figure changes size (`test_boss_scale`).
+- What shines on it is its `_lit` sheet. The lamp a named foe holds is `lamp` in the json, a place a frame, and lights what stands by it.
 - In the world, walk frames follow the ground covered (`Gait`), the sprite's own clock paused. Any other animation goes through `Enemy.play` or the hero's `_play`, which stop the gait first.
 - What splits needs its `_small` sheet. A line of colour round a figure is the second argument of `Juice.fighter_material`.
 
@@ -148,7 +149,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - A shader reads eight pictures of ours at most, or the browser draws no ground at all (`test_everything_loads`). So the ground's plans share one sheet (`GroundPlans`): add to it rather than bring a ninth.
 - A new flat layer beside the ground's takes `light_mask |= Lights.FLOOR`, or shadows and a boss's glow skip it. Its shader includes `light_pool.gdshaderinc` before the relief, so a lamp pools on it as on the land.
 - What stops the hero is the water's cells, so a bank bends inside them, never out over the land. Burnt land and snow never end on a straight line of more than three cells (`test_ash_land`, `test_woods`).
-- Trails worn in the grass are laid by hand in `Meadow.TRAILS`; how high it grows by a thing is `Meadow.PUSH`. Which rock is burnt is `AshLand.burnt`'s to work out, never painted in the map.
+- Trails worn in the grass are laid by hand in `Meadow.TRAILS`; how tall the grass stands beside a tile is in `Meadow.PUSH`.
+- Which rock is burnt is `AshLand.burnt`'s to work out, never painted in the map.
 - A map that lies under snow is in `PunyTerrain.SNOWFIELDS`.
 - Inland water is three cells thick at least, and more than two cells from the sea (`test_inland_water`).
 - What a feature draws a cell as, without changing the map, goes in `MapView.drawn_as` while planning.
@@ -215,12 +217,14 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - **A `CPUParticles2D` draws from the game's dice when it is made**, and shifts every seeded fight and flow after it. Use a shader on a quad, or your own seeded dice as `Atmosphere` does for the mist.
 - Chimney and camp smoke is `SettlementsLayer.add_smoke_thread(view, at, look)`, its looks in `SMOKE`.
-- Flames are `FireArt.frames`; the small life of the air (embers, fireflies, dust, splashes) is `Motes`, kept over the view by `Atmosphere`.
+- Flames are `FireArt.frames`. The small life of the air (embers, fireflies, dust, splashes) is `Motes`.
+- To add one: a function beside `Motes.make_embers`, kept over the view by `Atmosphere`, among its `particles` if it goes on, its `makers` if it is a burst.
+- Particles that glow take no light (`light_mask` 0), or the browser compiles them again as the first lamp reaches them (`test_motes`).
 - With Reduce motion nothing falls, rises or blows.
 
 ## Weather and water
 
-- A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS`, its mood, its particles, then `test_weather`.
+- A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS` (in `DRAWN` too if the pass over the screen draws it), its mood, its particles, then `test_weather`.
 - Showers and storms come from the world's clock: nothing is saved and nothing rolls dice.
 - **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
 - Where rain gathers is `PuddlesLayer`, what may be waded is `MapData.shallows`, drawn by `Wading`.
