@@ -58,6 +58,7 @@ class Farm:
     def pieces(self, name):
         p, green = self.p, '_green' if self.green else ''
         close(self.floor, p)
+        apron(self)
         out = {name + '_floor' + green: cut(self.floor, p.foot, **({} if self.green else {'fire': self.fire}))}
         for row, part in enumerate(('back', 'mid', 'front')):
             out['%s_%s%s' % (name, part, green)] = cut(self.rows[row], [p.foot[0], p.top + 16 + 16 * row])
@@ -217,6 +218,40 @@ def sprigs(c, x, foot, seed, ramp='red'):
 
 
 # ---- the five
+
+
+def apron(f):
+    """Where the house meets the land: the soot and splinters blown out of it, or the grass it has let out. `f.floor` gets a
+    few rows more to hold it."""
+    c, p = f.floor, f.p
+    big = Cel(c.w, c.h + 10)
+    big.put(c, 0, 0)
+    big.flat = np.zeros((big.h, big.w), bool)
+    yy, xx = grid_of(big)
+    dx = np.maximum(np.maximum(p.x0 + 1 - xx, xx - p.x1 + 1), 0)
+    dy = np.maximum(np.maximum(p.top + 12 - yy, yy - p.y), 0)
+    rag = .65 * noise(big.h, big.w, 9, f.seed + 70, 6) + .35 * noise(big.h, big.w, 3, f.seed + 71, 2)
+    edge = np.minimum(np.minimum(xx, big.w - 1 - xx), big.h - 1 - yy) > 1
+    reach = 26 * (rag - (.4 if f.green else .28))
+    near = np.hypot(dx, dy * 1.25)
+    m = (near > 0) & (near < reach) & edge & ~big.a
+    m = tidy(m.astype(int), np.ones_like(m), 3).astype(bool) & ~big.a
+    g = rng(f.seed + 72)
+    ys, xs = np.nonzero(m)
+    spots = [(int(xs[k]), int(ys[k])) for k in g.permutation(len(xs))[:len(xs) // (13 if f.green else 40)]]
+    if f.green:
+        big.fill(m, 'grass', tidy(np.where(rag > .62, 2, 1), m, 2))
+        for i, (x, y) in enumerate(sorted(spots, key=lambda q: q[1])):
+            tuft(big, x, min(y, big.h - 3), f.seed + 80 + i, int(g.integers(3, 6)), n=int(g.integers(3, 6)))
+    else:
+        big.fill(m, 'ashfield', np.where(near < reach * .55, 1, 2))
+        for x, y in spots:
+            n = int(g.integers(2, 5))
+            for i in range(n):
+                x1, y1 = x + i, y + (i * (1 if n % 2 else -1)) // 2
+                if m[min(y1, big.h - 1), min(x1, big.w - 1)]:
+                    big.dot(x1, y1, C('char', 1 if i else 3))
+    f.floor = big
 
 
 def shut(f, name, home, row=2):
