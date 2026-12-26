@@ -50,9 +50,9 @@ Each flow ends on the areas it walks through, each script names those it touches
 
 - **Off unless asked for**: the fade of a door and the map drawn behind it (`fades`, `ahead`), the first-time hints (`hints`), chapter cards (`chapter`), a named foe's entrance (`meeting`), shadows (`shadows`), the Night of Ash (`--prologue`).
 - **The hero can't be hurt in `fight`** without `hurt`. The village is the Hamlet by day, unless `--town-tier`, `night` or `--hour` says otherwise.
-- **Steps run in the order of the flags' table**, whatever the order you typed them in.
+- **Steps run by the order number in the flags' table**, not in the order you typed them.
 - **After a talk, E does nothing for a moment.** `--keys e,wait,e` waits it out.
-- **The language is the machine's.** A run judged on its words says `--lang en`. `FLOWS_EXTRA="--lang fr"` plays any flow in French.
+- **It reads this machine's settings** (language, text size, reduced motion) and never writes them. A run judged on its words says `--lang en`. `FLOWS_EXTRA="--lang fr"` plays any flow in French.
 - A save to start from is a fixture: `--slots` or `--load` (`saves.md`).
 
 ## Adding a flow
@@ -103,7 +103,7 @@ A flow gives the same report on any machine, alone or in a crowd, in a window or
 
 ## Reading a red run
 
-**Here.** Read `output.txt` in the flow's folder, its last lines first. `python3 godot/tools/flows.py match "<expected>" "<report line>"` says which field is wrong. A flow stopped by its watchdog (60 s) on a busy laptop proves nothing: run it alone.
+**Here.** Read `output.txt` in the flow's folder, its last lines first. `python3 godot/tools/flows.py match "<expected>" "<report line>"` says which field is wrong. An `ERROR` in a log is a real one. A flow stopped by its watchdog (60 s) on a busy laptop proves nothing: run it alone.
 
 **On a pull request.**
 
