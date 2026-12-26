@@ -132,6 +132,8 @@ func test_it_grows_as_the_town_is_rebuilt() -> void:
 	assert_false(hamlet["ground"].values().has("ash"))
 	assert_gt(houses.call(city), houses.call(hamlet), "the ages' cottages and the slate hall")
 	assert_gt(city["lamps"].size(), hamlet["lamps"].size(), "the street lamps and the grand avenue's")
+	for lamp: Vector2i in city["lamps"]:
+		assert_false(city["lamps"].has(lamp + Vector2i.DOWN), "no hedge of posts down the avenue (%s)" % lamp)
 	assert_has(city["objects"].values(), Skyline.WELL, "the fountain on the square")
 	for thing: String in Skyline.DEBRIS + [Skyline.WELL]:
 		assert_true(HamletArt.ours(thing), "%s is one of ours" % thing)
