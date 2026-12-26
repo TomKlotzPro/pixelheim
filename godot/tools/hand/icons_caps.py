@@ -87,12 +87,12 @@ SMALL = {
         .....4...2....'''),
     # a dragon's brow: its scales, its horns, a guard for the nose
     'wyrm_visor': small(K('pine', a=C('ivory', 4), b=C('ivory', 3), d=C('ivory', 2), e=C('ivory', 1)), '''
-        ab..........dd
+        .a..........d.
         ab..........bd
         abb..4443..bbd
-        abb.434332.bbe
-        .bbd44343322e.
-        ..d434343222..
+        abbd434332abbd
+        .abb44343322d.
+        ..bb34343222..
         ...443433322..
         ..55555443333.
         ..22224432111.
@@ -103,18 +103,18 @@ SMALL = {
         ....4.....2...'''),
     # old Greymaw's grey head laid over the brow, the forest gone quiet under it
     'greymaw_hood': small(K('pelt', p=C('chest', 2), t=C('ivory', 4), n=C('jet', 1)), '''
+        .4..........2.
         .54........32.
-        .5p4......3p2.
-        .5pp454433pp2.
-        ..55455443322.
-        .5544455433322
-        .5443345433222
-        55443345433222
-        544325nn423322
-        5432k4nn3k2322
-        543kk4333kk322
-        543kktkktkk322
-        543kkkkkkkk322
+        .5p4.4544.3p2.
+        ..54445443322.
+        .5441454413322
+        .5443454433222
+        5443t4nn3t3222
+        5443k4333k3322
+        5443kkkkkk3322
+        4433kkkkkk3222
+        5443kkkkkk3322
+        4443kkkkkk3222
         4.43kkkkkk32.2
         ..4.kkkkkk.2..'''),
     # waxed sailcloth, its peak fallen back, bound with rope
@@ -123,14 +123,14 @@ SMALL = {
         32...3332.....
         .333233221....
         .33323322211..
-        ..333322yG21..
-        ..33332sGg221.
-        .33332skks221.
-        .3332skkkks21.
-        .3332skkkks21.
-        .3332skkkks21.
-        .3332skkkks11.
-        .33222skks211.
+        ..333332yG211.
+        .333334Gg3221.
+        .33334kkks221.
+        .3333skkkk321.
+        .33324kkkk321.
+        .33324kkkks21.
+        .3332skkkk321.
+        .333224kk3211.
         33322222222110
         .3222221111100'''),
     # the seam's own iron, dark as a cellar, and its fire not out
@@ -227,20 +227,37 @@ SMALL = {
 }
 
 
-# The pair in small: one hand and its cuff, 11 x 13, typed whole; the other is the same behind it, three pixels over, one up,
-# a tone darker, the plum line between the two.
+# The pair in small: one hand and its cuff, 11 wide, typed whole; of the one behind only its far edge shows, a pixel up, a tone
+# darker, the plum line between the two. `palm`: the key of the one behind, if it is turned the other way.
+EDGE = '''
+    ...
+    .3.
+    .3.
+    333
+    332
+    332
+    332
+    322
+    22.'''
+
+
 def before(c, front):
     c.c[grow(front.a) & ~front.a & c.a] = INK
     c.put(front, 0, 0)
 
 
-def gloves(key, text, dx=3, dy=-1):
-    r = rows(text)
+def gloves(key, text, palm=None, laid=None, cuff=4):
+    r, e = rows(text), rows(EDGE)
 
     def draw(c):
         back, front = Cel(c.w, c.h), Cel(c.w, c.h)
         front.map(1, 15 - len(r), r, key)
-        back.map(1 + dx, 15 - len(r) + dy, r, key)
+        if laid:  # the whole of it, laid under the first
+            back.map(1 + laid[0], 15 - len(r) + laid[1], r, key)
+        else:
+            hand = e[:len(r) - cuff]
+            back.map(12, 14 - len(r), hand, palm or key)
+            back.map(12, 14 - len(r) + len(hand), [one[8:] for one in r[-cuff:]], key)
         back.shade(back.a, -1)
         c.put(back, 0, 0)
         before(c, front)
@@ -285,9 +302,9 @@ for name, make in {
         h...44.43.3
         44..4414313
         443.4443333
-        .44443yy332
+        .444433y332
         ..4443y3y32
-        ...443yy322
+        ...4433y322
         ....443322.
         ...BBBBbbb.
         ...4433322.
@@ -303,18 +320,18 @@ for name, make in {
         ..433322.
         ..sSsSsS.
         ..433322.
-        ..433322.''', 5, -3),
+        ..433322.''', laid=(5, -3)),
     # knuckles like anvils, a cuff like a bell
     'blackiron_gauntlets': gloves(K('blackiron', c=C('rust', 3), C=C('rust', 4), d=C('rust', 2)), '''
         .......43..
         ....43.43.3
-        ....43.32.2
-        4...3211212
-        44..4444433
-        443.4433322
-        .4431111111
-        ..444443332
-        ...4111111.
+        ....43.43.2
+        4...4314312
+        44..1111111
+        443.4444433
+        .4443433432
+        ..443333332
+        ...1111111.
         ....433322.
         ...43333222
         ..433333222
@@ -333,7 +350,7 @@ for name, make in {
         ....tTTTuu.
         ...55444332
         ..554443332
-        ..tTTTTTuuu'''),
+        ..tTTTTTuuu''', palm=K('boulder')),
     # yeti fur at the wrist, the hand open to shape a spell
     'frost_mitts': gloves(K('frostfur', 1, i=C('ice', 3), I=C('ice', 2), j=C('ice', 1)), '''
         .....IIII..
@@ -577,12 +594,14 @@ def oilskin_hood(c):
         yGGg
         GGgn
         .gn.'''), BRASS)
-    c.map(20, 21, rows('''
-        c...c.
-        cc.cc.
-        .cCCc.
-        dcccdd
-        .d.d..'''), dict(c=C('tile', 3), C=C('tile', 4), d=C('tile', 2)))
+    crab = Cel(c.w, c.h)
+    crab.map(19, 21, rows('''
+        CC...Cc
+        C.....c
+        .cCCcc.
+        dcccccd
+        .d.d.d.'''), dict(c=C('tile', 3), C=C('tile', 4), d=C('tile', 2)))
+    before(c, crab)
     for x, y in ((6, 13), (20, 7)):
         c.dot(x, y, C('ice', 5)); c.dot(x, y + 1, C('ice', 4))
 
@@ -675,15 +694,15 @@ def brakemans_cap(c):
     edges(c, visor, 1, 1)
     c.line(5, 19, 13, 19, C('blackiron', 4))
     c.map(9, 5, rows('''
-        ..yyGGG..
-        .yGxGxGg.
-        yGxxGxxGg
-        yxxxGxxxg
-        GGGGyGGgg
-        GxxxGxxxgv
-        GgxxGxxggv
-        .GgxGxggvv
-        ..ggggnvv.'''.replace('GGgg\n', 'GGgg.\n').replace('GGG..\n', 'GGG...\n').replace('GxGg.\n', 'GxGg..\n').replace('GxxGg\n', 'GxxGg.\n').replace('Gxxxg\n', 'Gxxxg.\n')), dict(BRASS, x=C('ember', 1), v=C('blackiron', 3)))
+        ..yyGGG...
+        .yGxGxGg..
+        yGxxGxxGg.
+        yxxyGgxxg.
+        GGGGnGGgg.
+        GxxgGgxxgv
+        GgxxGxxggV
+        .GgxGxggVv
+        ..ggggnVv.'''), dict(BRASS, x=C('ember', 1), v=C('blackiron', 3), V=C('blackiron', 1)))
 
 
 def frost_hood(c):
@@ -699,6 +718,8 @@ def frost_hood(c):
     c.fill(lining, 'blue', 2)
     c.fill(lining & ~move(hole, -1, 0), 'blue', 1)
     c.c[hole & ~move(hole, 1, 1)] = C('blue', 1)
+    for x, y, t in ((9, 8, 4), (7, 15, 4), (8, 20, 4), (14, 7, 4), (19, 8, 3), (22, 12, 2), (23, 17, 2), (20, 4, 3), (12, 4, 4)):
+        c.map(x, y, ['1.', '11', '.1'], {'1': C('frostfur', t)})
     c.map(2, 9, rows('''
         Ii.
         Ii.
@@ -716,11 +737,14 @@ def rolfs_nightcap(c):
     ball(c, cap, 'shroud', (12, 4), (14, 14), (.5, .95), 4)
     edges(c, cap, 1, 1)
     c.c[cap & move(~cap, 1, 0) & (np.mgrid[0:28, 0:28][0] > 5)] = C('shroud', 1)
-    for y in (6, 11):
+    for y in (4, 12):
         for x in range(9, 25):
             yy = y + (1 if x < 12 or x > 21 else 0)
             if cap[yy, x]:
                 c.dot(x, yy, C('lilac', 2 if x < 18 else 1)); c.dot(x, yy + 1, C('shroud', 2 if x % 3 else 1))
+    c.line(16, 11, 20, 7, C('shroud', 0))
+    for x, y in ((16, 11), (18, 9), (20, 7)):
+        c.line(x - 1, y - 1, x + 1, y + 1, C('lilac', 4))
     cuff = spans(c, 15, (7, 26), (7, 26), (7, 26), (7, 26), (7, 26), (8, 25))
     ball(c, cuff, 'lilac', (9, 14), (18, 12), (.6, 1.1), 4)
     for x in range(8, 26, 3):
@@ -738,6 +762,8 @@ def lost_hat(c):
     crown = spans(c, 4, (11, 16), (9, 18), (8, 19), (7, 20), (7, 20), (7, 20), (6, 21), (6, 21), (6, 21), (6, 21), (6, 21), (6, 21), (6, 21))
     ball(c, crown, 'straw', (10, 5), (12, 13), (.45, .9), 4)
     edges(c, crown, 0, 1)
+    for x0, x1, y, t in ((9, 12, 7, 3), (14, 16, 8, 3), (11, 14, 10, 3), (18, 19, 10, 2), (16, 18, 6, 2), (3, 6, 16, 3), (8, 12, 19, 3), (14, 18, 18, 2), (21, 23, 16, 2)):
+        c.line(x0, y, x1, y, C('straw', t))
     c.map(6, 12, rows('''
         RRRRrrrrrrrrrxxx
         RRRrrrrrrrrrrxxx
@@ -745,6 +771,14 @@ def lost_hat(c):
         RRrrrrrrrrrrrxxx
         .RrrrrrrrrrrxxX.
         ...rrrrrrrrxx...'''), dict(R=C('woad', 3), r=C('woad', 2), x=C('woad', 1), X=C('woad', 0)))
+    c.map(18, 13, rows('''
+        .r....
+        ..rWw.
+        ..WpWd
+        .wWWWd
+        .WWWwd
+        .WWwd.
+        .wwdd.'''), dict(r=C('red', 2), W=C('plaster', 5), w=C('plaster', 4), p=C('straw', 1), d=C('straw', 1)))
 
 
 # The pair in large: the same hand, 20 x 25, the same way behind it.
@@ -818,17 +852,20 @@ MITTEN_CUT = '''
     .....33333333332222.'''
 
 
-def pair(key, hand, cuff, *over, dx=6, dy=-1):
-    """`over`: what is laid on the one before, each its column, its row on the hand, its map."""
+def pair(key, hand, cuff, *over, dx=6, dy=-1, palm=None):
+    """`over`: what is laid on the one before, each its column, its row on the hand, its map; `palm`: the key of the one
+    behind, if it is turned the other way."""
     hand, cuff = rows(hand), rows(cuff)
 
     def draw(c):
         back, front = Cel(c.w, c.h), Cel(c.w, c.h)
         top = 27 - len(hand) - len(cuff)
         for cel, x, y in ((back, 1 + dx, top + dy), (front, 1, top)):
-            cel.map(x, y, hand, key)
+            cel.map(x, y, hand, palm if palm and cel is back else key)
             cel.map(x + (20 - len(cuff[0])) // 2 + 1, y + len(hand), cuff, key)
         back.shade(back.a, -1)
+        if dy > -4:
+            back.c[:top + dy + 8, :22] = -1
         for x, y, text in over:
             front.map(1 + x, top + y, rows(text), key)
         c.put(back, 0, 0)
@@ -913,7 +950,7 @@ LARGE.update({
         44433333333222
         .1111111111111''')),
     # steel on the back, soft in the palm
-    'warden_gloves': pair(K('slate', t=C('tide', 4), T=C('tide', 3), u=C('tide', 2), l=C('umber', 3), L=C('umber', 2), m=C('umber', 1)), HAND, '''
+    'warden_gloves': pair(K('slate', t=C('tide', 4), T=C('tide', 3), u=C('tide', 2)), HAND, '''
         ....tTTTTTTuu...
         ...54443333222..
         ..5444333332222.
@@ -921,22 +958,14 @@ LARGE.update({
         .544433333322222
         5444333333322222
         tTTTTTTTTTTuuuuu
-        uuuuuuuuuuuuuuuu''', (0, 5, '''
-        .lL...
-        lLLm..
-        lLLm..
-        lLLm..
-        .lLLm.
-        .lLLLm
-        ..lLL.
-        ..mmL.'''), (6, 8, '''
+        uuuuuuuuuuuuuuuu''', (6, 8, '''
         55544444443332
         54444443333322
         11111111111111
         55444444333332
         54444433333322
         11111111111111
-        .4444333333222''')),
+        .4444333333222'''), palm=K('boulder')),
     # the hand open to shape a spell
     'frost_mitts': pair(K('frostfur', 1, i=C('ice', 3), I=C('ice', 2), j=C('ice', 1), h=C('ice', 4), H=C('ice', 3)), MITTEN_CUT, '''
         ...iiiIIIIIII...
