@@ -48,7 +48,7 @@ func test_a_dye_recolours_only_its_tones() -> void:
 	var image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
 	image.set_pixel(10, 4, Color("808080"))
 	image.set_pixel(10, 14, Color("e1c48b"))
-	var out := PunyArt.dyed(image, 32, PunyArt.swap_of(PunyArt.COAT, Color("9fb8d4")))
+	var out := PunyArt.dyed(image, 32, PunyArt.swap_of(["555555", "808080", "aaaaaa"], Color("9fb8d4")))
 	assert_ne(out.get_pixel(10, 4), Color("808080"), "the coat dyed")
 	assert_eq(out.get_pixel(10, 14), Color("e1c48b"), "the rest as drawn")
 	assert_eq(out.get_pixel(0, 0).a, 0.0, "clear stays clear")
@@ -59,7 +59,7 @@ func test_the_portrait_holds_the_face() -> void:
 		var art := PunyArt.villager(person["sprite"])
 		var frames := PunyArt.frames(art)
 		var bust: Rect2 = DialogueBoxScript.bust(art)
-		if art["family"] == "beast":
+		if String(art["sheet"]).begins_with("beasts/"):
 			# The dog and cat whole, as before: Ink.head is a pet's ears.
 			for index in frames.get_frame_count("idle_down"):
 				var frame := frames.get_frame_texture("idle_down", index)

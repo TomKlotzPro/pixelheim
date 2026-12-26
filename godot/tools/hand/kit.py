@@ -47,6 +47,24 @@ PAINTBOX = {
     'soot':    ['2b2238', '3f364c', '574d61', '776e7e', '9f97a4', 'c8c2c8'],
     'wine':    ['431a3a', '66233f', '8e3350', 'b64f63', 'dc8481'],
     'khaki':   ['3a3346', '555039', '7b7643', 'a39c54', 'c9c270', 'e8de98'],
+    # the small beasts and the farm (beasts.py, farm.py)
+    'jelly':   ['154a45', '1a7446', '2b9a42', '5ec945', 'aeea5c', 'effcae'],
+    'pelt':    ['2f2a3e', '47425a', '666177', '8d8998', 'b7b3bd', 'e2dedf'],
+    'hoar':    ['3a4576', '6880b4', '97b0d8', 'c5d8f0', 'e8f3fd', 'ffffff'],
+    'gloom':   ['1f1633', '33254e', '4b3a70', '6c5a98', '988ac2'],
+    'mist':    ['4a5478', '7888a2', 'a6bcc4', 'cfe2de', 'eefaf2', 'ffffff'],
+    'chest':   ['34253f', '524057', '745b70', '9a7f92', 'c6abb2'],
+    'hex':     ['4a2360', '8a3c98', 'cc5cc4', 'f394e4', 'ffd8f4'],
+    # the foes on two legs (foes.py)
+    'fel':     ['1e4a4b', '2f8a3e', '8be02e', 'e2ff8a'],
+    'wraith':  ['3a4470', '5a7399', '86a9bd', 'b3d5d8', 'def3ea'],
+    # the great beasts (great.py)
+    'boulder': [PLUM, '5f4c55', '7d6658', 'a18868', 'c8ae84', 'ead8ab'],
+    'frostfur':['47578c', '6c8dbb', 'a0c1db', 'cfe4ec', 'eef7f6', 'ffffff'],
+    'hide':    ['3b2740', '5c3f48', '80594d', 'a37a5c', 'c69d74', 'e8c99b'],
+    'ivory':   ['6a5268', 'a18a84', 'd2bb9b', 'f0e0bd', 'fff9e4'],
+    'gold':    ['6b2c3c', 'a34e30', 'd9852e', 'f4b63e', 'fcdb68', 'fff4b4'],
+    'ember':   ['4a1a38', '6e2039', '982a3a', 'c13f38', 'e3673f', 'fba465'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}
