@@ -55,14 +55,15 @@ def pair(name, text, step, back=None, over=None, **ramps):
 
 # someone walked far in these: low, slack at the ankle, a sole come loose
 pair('worn_boots', '''
-......5443.
-.....5kkkk3
-.....54kk32
-...L5544432
-..5L4444332
-.5554443322
-55444333222
-SSSSSs.SSss''', (3, 6), hide='.12345', plaster='...L', cocoa='.sS')
+......5kkkk3
+......54kk32
+......554432
+......L54432
+..554L544322
+.5554L443322
+555444433322
+544443333222
+SSSSSSs.SSss''', (2, 5), hide='.12345', plaster='...L', cocoa='.sS')
 
 # the border guard's: a turned cuff, a buckle, a sole to outlast him
 pair('marchers_boots', '''
@@ -119,14 +120,17 @@ pair('blackiron_sabatons', '''
 ....4443322
 ....4433322
 ....oooooee
-....G44332.
-...GGg3322.
-...Gnn11111
+....444332.
+....443322.
+....1111111
 ...14433322
 ..414143322
 .4414143322
 44141433222
-oooooo..ooe''', (3, 0), blackiron='.1234', rust='..eo', gilt='.ngG')
+oooooo..ooe''', (3, 0), None, (3, 6, '''
+.G.
+GGg
+Gnn'''), blackiron='.1234', rust='..eo', gilt='.ngG')
 
 # the wall's own: its cuff cut like a battlement, a steel toe
 pair('warden_boots', '''
@@ -147,12 +151,12 @@ nnnn..nnnn''', (4, 0), slate='.12345', tide='..uTt', iron='..jIi', jet='.n')
 
 # yeti fur, and spikes for the ice
 pair('frost_boots', '''
-...FFGG...
-..FkkkkHH.
-.FFFFFGHHJ
+..FkkkkkH.
+.FFkkkkHHJ
+.FFFGGGHHJ
 .FFHFFGJHJ
 .FFFFGGHJJ
-..FF.FG.J.
+..FFFGGHJ.
 ...44332..
 ...bbBBb..
 ..444332..
@@ -160,7 +164,7 @@ pair('frost_boots', '''
 4444333322
 FFHFFGHHJJ
 jjjjjjjjjj
-j.j.j..j.j''', (4, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', woad='k')
+j.j.j..j.j''', (4, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', jet='k')
 
 # the woodcutter's: a sock still in them, the laces undone, and he a mile off
 pair('appointment_boots', '''
@@ -364,7 +368,7 @@ IIiiii.i4g332j
 .44333.i43322j
 ..3333..jjjjj.''', timber='.12345', iron='.jiI', gilt='...g')
 
-#a patch,a lacethathasbeentwolaces,andtwineroundthetoetokeepthesoleon
+# a patch, a lace that has been two laces, and twine round the toe to keep the sole on
 pair('worn_boots', '''
 ............554443...
 ..........55kkkkkk32.
@@ -383,7 +387,7 @@ SSSSTSSSSSSSs.sSSSSss
 sssstssssssn..nssssnn
 .nnntnnnnn.....nnnnn.''', (5, 9), hide='.12345', plaster='..lL', umber='...pq', cocoa='nsS', straw='.tT')
 
-#theborderguard's:scuffedleather,twostraps,andnailsenoughforthreewars
+# the border guard's: scuffed leather, two straps, and nails enough for three wars
 pair('marchers_boots', '''
 ........ccccbbb....
 ......cckkkkkkkbb..
@@ -410,7 +414,7 @@ SSSSSSSSSSSSSSSSSSs
 SiSSiSSiSSiS.SiSSis
 ssssssssssss.ssssss''', (7, 2), cocoa='.12345', umber='.abcd', gilt='..gG', drift='..sS', iron='....i')
 
-#dragonscale,a clawofhisownattheknee
+# dragon scale, one hard plate at the knee, and a claw of his own at the toe
 pair('scaled_greaves', '''
 ......44444........
 .....5544433.......
@@ -438,7 +442,7 @@ JiI5544554444333221
 .bbbbbbbbbbbb.bbbbb
 .aaaaaaaaaaaa.aaaaa''', (7, 1), pine='.12345', hair='.ho', wine='..H', hide='.ab', ivory='..JiI')
 
-#pitchdowneveryseam,a ropetopullthemonby,andthepuddletheyarefor
+# pitch down every seam, and pale wool to dry one's feet in
 pair('oilskin_boots', '''
 .........WWWWww....
 .......WWkkkkkkwv..
@@ -466,14 +470,14 @@ pppppppppppppppppp.
 pppppppppppp..pppp.
 pppppppppppp..pppp.''', (7, 1), woad='12345', plaster='..VvwW', tar='.p')
 
-#plateonplatedowntothepoint,anda bellnobodyaskedfor
+# plate on plate down to the point, and a bell nobody asked for
 pair('blackiron_sabatons', '''
 ......4............
 ......44...........
 ......444..........
 ......4443kkkk2....
-......44433kkkk22..
-......444333kk3222.
+......44433kkkkk2..
+......444333kkkk22.
 ......4443333332221
 ......4443333332221
 ......4433333322221
@@ -498,7 +502,7 @@ eeeeeeeeeee....edd.''', (7, 2), None, (4, 9, '''
 yGGGg
 nn1nn'''), blackiron='.1234', rust='.deoO', gilt='.ngGy')
 
-# Greyhold's: a battlement for a cuff, the moon for a buckle, felt soles for the watch
+# Greyhold's: a battlement for a cuff, steel down the shin, felt soles for the watch
 pair('warden_boots', '''
 .....555..444..333.
 .....544..433..332.
@@ -528,34 +532,33 @@ Nnnnnnnnnnnn.nnnnnn
 
 # yeti fur and lily-woven cloth; one spike short, hence the "mostly"
 pair('frost_boots', '''
-.......FFFGGGG.....
-.....FFFFGGGGHHH...
-....FFGkkkkkkkkHJ..
-...FFGkkkkkkkkkkHJ.
-...FFFGkkkkkkkkHHJJ
-..FFFFFFFFFGGGGHHJJ
-...FFHFFFFFFGGJHHJ.
-...FHHFFFHFFGJJHHJJ
-..FFFFFFHHFFGGHHHJJ
-...FFFFFFFFGGGHHJJ.
-...FF.FFFF.GGH.JJ..
-....F..FF...G...J..
-.......4443332.....
-.......bb43BB2.....
-.......4bb33B2.....
-.......44bB332.....
-.......4BB3bb2.....
-......5BB433bbb2...
-.....55444333322...
-..5555544433333222.
-.555544443333333222
-5554444433333332222
+.....FFFGGGGGHH....
+...FFJJJJJJJJJJHJ..
+..FFJkkkkkkkkkkJHJ.
+..FFFkkkkkkkkkkHHJJ
+...FFFFkkkkkkGHHHJ.
+..FFFFFFFFGGGGGHHJJ
+.FFFHFFFFFFGGHGGHJJ
+..FFHHFFFHFFGHHGJJ.
+...FFFFFHHFFGGGHHJJ
+..FF.FFF3FFF2GG1HJ.
+.....544444333222..
+.....BB44443333bb..
+.....54BB44333bb2..
+.....5444BB3bb322..
+......4444bbB322...
+......44bb33BB22...
+......bb443333BB...
+.....5544443333222.
+...5554444443333222
+.555544444433333222
+5554444444333332221
 FFFHFFFGGHGGGHJHHJJ
 FHFFFHGGGGHGHHHJHJJ
 jjjjjjjjjjjjjjjjjjj
-.jj..jj.......jj.jj''', (7, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', woad='k')
+.jj..jj.......jj.jj''', (7, 1), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', jet='k')
 
-# the woodcutter's: socks still in them, laces still flying, a tuft of what he heard
+# the woodcutter's: his socks still in them, the laces still flying
 pair('appointment_boots', '''
 ....5..............
 ....54..44333......
@@ -905,15 +908,24 @@ UU....UU'''), askew=.09, plaster='..VvwW', tile='.Tt', timber='..Bb', flame='...
 # what the house keeps, and the small one beside it
 def home_barrel(c):
     yy, xx = np.mgrid[0:c.h, 0:c.w]
-    drum(c, 10, 5, 26, 7.2, 1.8, hoops=(9, 10, 21, 22))
-    lid = ellipse(28, 28, 10, 4.6, 7.4, 3.2)
-    c.fill(lid, 'timber', 2)
-    c.fill(ellipse(28, 28, 10, 4.4, 6.2, 2.2), 'timber', np.where((xx - 6) % 4 == 0, 2, np.where(xx < 10, 4, 3)))
+    half = 7 + 2.4 * np.sin(np.pi * np.clip((yy - 4) / 23, 0, 1))
+    f = (xx - 10) / half
+    sag = np.sqrt(np.clip(1 - f * f, 0, 1))
+    body = (abs(f) <= 1) & (yy > 4) & (yy <= 23.6 + 3 * sag)
+    light = np.select([f < -.55, f < .1, f < .62], [4, 3, 2], 1)
+    seam = np.min([abs(xx - 10 - k * half) for k in (-.72, -.3, .14, .55)], axis=0) < .5
+    c.fill(body, 'timber', light - seam)
+    for y in (7, 19):
+        down = yy - y - np.round(1.6 * sag)
+        c.fill(body & (down == 2), 'timber', np.maximum(light - 2, 0))
+        c.fill(body & (down >= 0) & (down < 2), 'iron', light - (down == 1))
+    c.fill(ellipse(28, 28, 10, 4.7, 7.4, 3.2), 'timber', np.where(xx + yy < 14, 5, 4))
+    c.fill(ellipse(28, 28, 10, 4.9, 5.8, 2.1), 'timber', np.where((xx - 7) % 4 == 0, 1, np.where(xx < 11, 3, 2)))
     cask, face = ellipse(28, 28, 19.5, 19.5, 7, 7), ellipse(28, 28, 19.5, 19.5, 5, 5)
     c.c[grow(cask) & c.a] = INK
     c.fill(cask, 'iron', 3 - np.digitize(xx + yy - 39, (-3, 4)))
     c.fill(face, 'timber', np.where((yy - 15) % 3 == 2, 2, np.where(xx + yy < 38, 4, 3)))
-    c.map(17, 18, ['yGGgk', 'kGgk.', '.Ggk.', '.nnk.'], key(gilt='.ngGy'))
+    c.map(18, 19, ['yGg', '.Gn', '.Gn', '.n.'], key(gilt='.ngGy'))
 
 
 LARGE['home_barrel'] = home_barrel
