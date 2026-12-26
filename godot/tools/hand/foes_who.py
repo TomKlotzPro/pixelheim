@@ -73,9 +73,9 @@ BARE_FACES = {FRONT: {'shut': {4: '.2kk353kk1.'}, 'ouch': {4: '.2kk353kk1.', 7: 
                      'roar': {7: '..123kwkkw.4.', 8: '..123kxxxx...', 9: '...12kwxw....'}}}
 HOOD = {FRONT: rows('''.....dc....
                        ....ddcb...
-                       ...dddccb..
-                       ..ddcccbba.
-                       .ddckkkkcba
+                       ...dDEDcb..
+                       ..rrDkCrra.
+                       .ddckBBkcba
                        .dck1221kba
                        .dkee2eekba
                        .dck343kcba
@@ -84,8 +84,8 @@ HOOD = {FRONT: rows('''.....dc....
                        ...dccbba..'''),
         SIDE: rows('''..dc.........
                       .dddc........
-                      ..dddccb.....
-                      ..ddcccccb...
+                      ..dddccbDD...
+                      ..rrrrrrkE...
                       ..dccccbkkk..
                       .ddccbbk22k..
                       .ddcbbk3ee4..
@@ -96,7 +96,7 @@ HOOD = {FRONT: rows('''.....dc....
         BACK: rows('''....dc.....
                       ...ddcb....
                       ..dddccb...
-                      .ddddccbb..
+                      .Rrrrrrrr..
                       .dddcccbba.
                       .ddccccbba.
                       .dccccbbba.
@@ -209,7 +209,7 @@ def goblin(clay, f, foe, hip=(0, 0, 0), lean=.5, roll=0, twist=0, feet=((1.3, 0)
     if f == BACK and foe.coat is SCRAWN:
         clay.face(chest(-3.2, -.6, 0), SPINE, GOBLIN_KEY, near=1.5)
     skull = chest.to(2.4, 3.4 + .6 * (f == BACK), 0, pitch=lean * .8 - nod, yaw=look)
-    clay.ball(skull.to(-.6, .4, 0), (3.2, 3.4, 3.4), SCRAWN.like(group='head'))
+    clay.ball(skull.to(-.6, .4, 0), (3.2, 3.4, 3.4), foe.coat.like(group='head', rag=None))
     art = [foe.faces.get(f, {}).get(face, {}).get(j, r) for j, r in enumerate(foe.heads[f])]
     at = skull(2.6, 0, 0) if f == FRONT else skull(1, 0, 2) if f == SIDE else skull(-2.6, 0, 0)
     clay.face(at, art, GOBLIN_KEY, near=3, mid=(5 if f != SIDE else 5, len(art) - 5 - (f == BACK)))
@@ -243,7 +243,7 @@ class Goblin(Foe):
     fps = {'walk': 14, 'idle': 5}
     heads, faces, coat, lobe = BARE, BARE_FACES, SCRAWN, 1
     gear = staticmethod(sack)
-    round = {SIDE: (3, 11, 17, (136, 0), (60, -24)), FRONT: (0, 10, 13, (140, 255), (200, 262)), BACK: (0, 12, 15, (18, 80), (40, 85))}
+    arc = {SIDE: (3, 11, 17, (136, 0), (60, -24)), FRONT: (0, 10, 13, (140, 255), (200, 262)), BACK: (0, 12, 15, (18, 80), (40, 85))}
 
     def pose(self, f, anim, i):
         if anim == 'idle':
@@ -284,11 +284,11 @@ class Goblin(Foe):
         return cel
 
     def wind(self, cel, f, i):
-        swoosh(self, cel, f, i, self.round[f])
+        swoosh(self, cel, f, i, self.arc[f])
 
 
 class Digger(Goblin):
-    """Up from the wrong tunnel, hooded against the day. The lamp at his belt went out long ago; he never needed it."""
+    """Up from the wrong tunnel, hooded against the day. The lamp on his brow went out long ago; he never needed it."""
     fps = {'walk': 11}
     heads, faces, coat, lobe = HOOD, HOOD_FACES, SOOT, -.6
     gear = staticmethod(pick)
@@ -560,7 +560,7 @@ def orc(clay, f, hip=(0, 0, 0), lean=.34, roll=0, twist=0, feet=((0, 0), (0, 0))
     clay.ball(chest.to(-1.2, 1.8, 0), (4.6, 3.4, 8), PELT.like(rag=(1.4, 3.4)))
     clay.ball(chest.to(-3.4, -2.4, 0), (3.2, 7.4, 6.8), PELT)
     clay.limb([chest(3.6, 3, 5.5), chest(5.6 + puff * .5, -1, 0), chest(4.6, -5, -4.5)], (.9, .9, .9), HARNESS.like(group='strap'))
-    for k in (1, -1):
+    for k in (1, -1)[:1 if f == SIDE else 2]:
         pad = chest.to(-.2, 3, 8.4 * k, roll=.3 * k)
         clay.ball(pad, (4.2, 3.3, 3.8), IRON.like(group='pad%d' % k))
         for a, s in ((2.8, -1.6), (3.2, 1.2), (-2.8, -1.6), (-3.2, 1.2)):
@@ -572,7 +572,7 @@ def orc(clay, f, hip=(0, 0, 0), lean=.34, roll=0, twist=0, feet=((0, 0), (0, 0))
     if f != BACK:
         art = [ORC_FACES[f].get(face, {}).get(j, r) for j, r in enumerate(ORC_FACE[f])]
         clay.face(head(4, 0, 0) if f == FRONT else head(1, 0, 3), art, ORC_KEY, near=3, mid=(6, 7) if f == FRONT else (6, 7))
-    clay.limb([head(1.6, 5, 0), head(-1.6, 6, 0), head(-4.6, 4, 0), head(-6, .4, 0)], (.6, 1.1, 1.1, .7), CREST)
+    clay.limb([head(1.6, 5, 0), head(-1.6, 6, 0), head(-4.6, 4, 0), head(-6, .4, 0)], (.8, 1.7, 1.5, .8), CREST)
     for k in (1, -1):
         clay.limb([head(-.8, 1, 3.8 * k), head(-2.4, 2.8, 6.8 * k)], (1.4, .4), GREEN.like(group='ear%d' % k))
     for n, k in ((0, 1), (1, -1)):
@@ -2252,7 +2252,7 @@ class Troll(Foe):
     sweep = 6
 
     def pose(self, f, anim, i):
-        rest = ((-6, 9, 15.5), (9, 4, -15))
+        rest = ((-6, 9, 15.5), (9, 4, -13))
         drag = (-.93, -.2, .22) if f == SIDE else (-.88, -.14, .34)
         if anim == 'idle':  # a breath, slow as a tide
             b = (0, .7, 1, .4)[i]
@@ -2262,7 +2262,7 @@ class Troll(Foe):
             c = np.cos(go)
             up = lambda a: max(0, np.sin(a)) * 4
             return dict(hip=(0, (0, -1.6, .8)[i % 3], (1.4 if i < 3 else -1.4) * (.4, 1.2, 1)[i % 3]), roll=(.07 if i < 3 else -.07), twist=-c * .16, lean=(.7, .8, .74)[i % 3],
-                        nod=(0, -.08, 0)[i % 3], feet=((5.5 * c, up(go + np.pi)), (-5.5 * c, up(go))), hands=((-6 - 3 * c, 9, 15.5), (8 + 3 * c, 4 + 3 * max(0, np.sin(go)), -15)), way=drag)
+                        nod=(0, -.08, 0)[i % 3], feet=((5.5 * c, up(go + np.pi)), (-5.5 * c, up(go))), hands=((-6 - 3 * c, 9, 15.5), (8 + 3 * c, 4 + 3 * max(0, np.sin(go)), -13)), way=drag)
         away = f == BACK
         if anim == 'windup':
             return [dict(hip=(0, -2, 0), lean=.8, hands=((2, 17, 14), (10, 14, -9)), way=(-.6, .75, .3), nod=.05),
