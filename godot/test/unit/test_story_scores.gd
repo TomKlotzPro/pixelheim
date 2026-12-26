@@ -188,12 +188,12 @@ func test_each_scene_is_where_its_story_happens() -> void:
 	for scene_id: String in SCENES:
 		maps[scene_id] = _steps(scene_id).filter(func(step: Dictionary) -> bool: return step["kind"] == "stage").map(func(step: Dictionary) -> String: return step["map"])
 	assert_eq(maps["dream_courier"], ["mountain_road", "mountain_road"], "the lamp high on the mountain, then the old man beside it")
-	assert_eq(maps["dream_lamps"], ["morvax_forge", "town"], "his forge, then the valley's lamps he counts")
+	assert_eq(maps["dream_lamps"], ["morvax_forge", "mountain_road", "town"], "his forge, the road he looks down from, then the valley's lamps he counts")
 	assert_eq(maps["dream_corners"], ["vault_5", "vault_5", "town"], "the kings' hoard, who leaves it, then the street one wakes to")
 	assert_eq(maps["bells_collar"][0], "mountain_road", "down the mountain road")
 	assert_true(maps["bells_collar"].slice(1).all(func(map: String) -> bool: return map == "town"), "then the square, to the end")
 	assert_eq(maps["vault_door"], ["mountain_road"], "the summit, where the door is")
-	assert_eq(maps["ending_home"], ["town"], "the square")
+	assert_eq(maps["ending_home"], ["town", "town"], "the two of them by the fountain, then the square")
 	assert_eq(maps["ending_stay"], ["mountain_road", "town"], "back up the road, and the square's five lanterns")
 	# The dreams keep a dream's look over the real places, and are of the night.
 	for scene_id: String in ["dream_courier", "dream_lamps", "dream_corners"]:
