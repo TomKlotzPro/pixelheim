@@ -717,7 +717,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/puny_props.gd` — What stands on the outdoor ground, in Shade's Puny World Medieval Age (PIX-137)
 - `scripts/puny_sheet.gd` — One of Shade's 16px tilesets with its Tiled tileset (.tsx)
 - `scripts/puny_terrain.gd` — Shade's Puny World overworld (assets/puny/world, CC0, PIX-130) drawn over the web game's maps.
-- `scripts/puny_town.gd` — The town's buildings from Shade's Puny World Medieval Age (PIX-133)
+- `scripts/puny_town.gd` — The houses of a map, read off its cells (`houses`: a cluster of roof, its doors and its signs on the bottom row; HouseArt stands a picture on each), and Shade's Puny World Medieval Age as a tile set (PIX-133), which the rampart, the streets' paving, the open ground and the flowers are cut from.
 - `scripts/rampart.gd` — Pixelheim's rampart and its gate (PIX-248, Tom: "double rempart ça fait bizarre à l'intérieur du village et l'entrée est pas claire ni la sortie").
 - `scripts/rankup_screen.gd` — The rise in rank (RankUpOverlay.tsx, useRankUp; PIX-244 made it a moment: Tom asked for « une meilleure animation quand on passe d'une classe au-dessus »), a page of the courier's book that lights up
 - `scripts/reach_plane.gd` — The Reach as one plane (One Reach, PIX-269, step 3).

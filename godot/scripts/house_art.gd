@@ -262,7 +262,7 @@ static func rise(piece: String) -> float:
 ## A burnt house or a frame going up (`frames`). A frame stands whole, nobody
 ## walks in it; a ruin is walked round and into: its floor flat on the ground,
 ## its far wall and its near one, knee high, standing among the actors, each on
-## its own foot, its coals alight in the dark. What lies on its floor stops
+## its own foot, see-through round a hero behind it, its coals alight in the dark. What lies on its floor stops
 ## nobody, as the ash there never did. A candle burns on Sela's table once the
 ## night of the fire is over.
 static func lay(view: MapView, frame: Dictionary) -> void:
@@ -282,6 +282,12 @@ static func lay(view: MapView, frame: Dictionary) -> void:
 		if part.has_meta("flat"):
 			view.ground.add_child(part)
 		else:
+			# see_through folds a sprite's own height into its offset; a slab
+			# stands on the map by itself, so it keeps its place.
+			var at := part.position
+			part.position = Vector2.ZERO
+			MapLayer.see_through(part)
+			part.position = at
 			part.add_to_group("decor")
 			view.actors.add_child(part)
 	var candle: Variant = about(frame["piece"])["lamp"]

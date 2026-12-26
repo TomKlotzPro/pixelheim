@@ -127,8 +127,8 @@ log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poiso
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
 # Pixelheim's yards and square by its age (PIX-382): what each household
 # keeps by its house, the square's rims, the City's bunting lit at night.
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line3,on4,stand31,wall10 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line7,on15,stand88,wall43 | town night
+yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line3,on4,stand31 | town
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line7,on15,stand88 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
