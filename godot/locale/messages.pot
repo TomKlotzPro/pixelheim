@@ -22952,6 +22952,290 @@ msgstr ""
 msgid "skill %d"
 msgstr ""
 
+#: scripts/counters/buy_tab.gd
+msgid "\nThe forge's own, since Pixelheim became a %s."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "\nThe shop's own, since Pixelheim became a %s."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "\nThe workshop's own, since Pixelheim became a %s."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "Bought %s."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "Bought back %s."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "Buy back"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "Buy the deed"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "Deed: %s"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "Owner's pick"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "Pixelheim's own"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "The deed is yours."
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "buy"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "owned"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
+msgid "sold"
+msgstr ""
+
+#: scripts/counters/counter_tab.gd
+msgid "  (worn)"
+msgstr ""
+
+#: scripts/counters/counter_tab.gd
+msgid "Nothing here yet."
+msgstr ""
+
+#: scripts/counters/counter_tab.gd
+msgid "Worn: %s"
+msgstr ""
+
+#: scripts/counters/counter_tab.gd
+msgid "Worn: nothing there"
+msgstr ""
+
+#: scripts/counters/craft_tab.gd
+msgid "%s level %d"
+msgstr ""
+
+#: scripts/counters/craft_tab.gd
+msgid "A lucky brew: %s! %s"
+msgstr ""
+
+#: scripts/counters/craft_tab.gd
+msgid "Made %s. %s"
+msgstr ""
+
+#: scripts/counters/craft_tab.gd
+msgid "Not possible right now."
+msgstr ""
+
+#: scripts/counters/craft_tab.gd
+msgid "craft it"
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "+ gem"
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "Bring me steel to work with."
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "Hilda tempers it: +1."
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "It has had every temper Hilda can give it: +%d. More Smithing takes it further."
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "It has had its last temper: +%d is as far as any piece goes."
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "Not enough gold, or it can take no more."
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "Temper +1"
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "forge"
+msgstr ""
+
+#: scripts/counters/forge_tab.gd
+msgid "max"
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "%s first"
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "%s, step %d of %d"
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "A bigger house: its new rooms wait the next time you walk in, your improvements in them."
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "Done: there's nothing more to add there."
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "Gives: %s"
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "House: %s or bigger"
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "In the house: %s"
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "Sign the deed"
+msgstr ""
+
+#: scripts/counters/home_tab.gd
+msgid "done"
+msgstr ""
+
+#: scripts/counters/quench_tab.gd
+msgid "Quenching adds +1 %s, for gold and a gem; each time costs half again."
+msgstr ""
+
+#: scripts/counters/quench_tab.gd
+msgid "That takes %dg and a gem."
+msgstr ""
+
+#: scripts/counters/quench_tab.gd
+msgid "quench"
+msgstr ""
+
+#: scripts/counters/reforge_tab.gd
+msgid "reforge"
+msgstr ""
+
+#: scripts/counters/salvage_tab.gd
+msgid "Nothing to break down. Worn gear stays on your back."
+msgstr ""
+
+#: scripts/counters/salvage_tab.gd
+msgid "salvage"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "%d junk"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Gold after"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Junk: %d more than crafting needs, safe to sell."
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Junk: nothing needs it."
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Junk: worse than what you wear."
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Left"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Not for sale."
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Nothing to sell. Worn gear stays on your back."
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Pays each"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Right"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Sell %d"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Sell all junk"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Sold %s for %dg."
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Sold for %dg."
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Sold the junk for %dg."
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Weight %d"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "Yes"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "all"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "how many"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "junk"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "keep"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "sell"
+msgstr ""
+
+#: scripts/counters/sell_tab.gd
+msgid "sell all %d"
+msgstr ""
+
 #: scripts/create_screen.gd
 msgid "%s:"
 msgstr ""
@@ -23193,6 +23477,10 @@ msgid "Alchemy nook"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Armour %d"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "Back in the pack."
 msgstr ""
 
@@ -23202,6 +23490,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Craft %s"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Damage %d"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -23217,7 +23509,7 @@ msgid "It takes two."
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "Not possible right now."
+msgid "Needs:"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -23238,6 +23530,18 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "On the shelf:"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Restores %d %s"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Restores %d HP"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Scales with %s"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -23293,7 +23597,7 @@ msgid "Workbench"
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "craft it"
+msgid "You: %s"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -23385,10 +23689,6 @@ msgid "Apparel"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "Armour %d"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "At %s"
 msgstr ""
 
@@ -23398,10 +23698,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Craft"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "Damage %d"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23465,10 +23761,6 @@ msgid "Ring"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "Scales with %s"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "Sort"
 msgstr ""
 
@@ -23517,14 +23809,6 @@ msgid "What the pack weighs, and what you can carry: each point of strength carr
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "Worn: %s"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "Worn: nothing there"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "You craft %s%s. %s"
 msgstr ""
 
@@ -23550,10 +23834,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "You've only just had one."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "You: %s"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23873,14 +24153,6 @@ msgid "Down"
 msgstr ""
 
 #: scripts/keycap.gd
-msgid "Left"
-msgstr ""
-
-#: scripts/keycap.gd
-msgid "Right"
-msgstr ""
-
-#: scripts/keycap.gd
 msgid "Up"
 msgstr ""
 
@@ -23890,10 +24162,6 @@ msgstr ""
 
 #: scripts/ledger_screen.gd
 msgid "Choose something to see what it is."
-msgstr ""
-
-#: scripts/ledger_screen.gd
-msgid "Gold after"
 msgstr ""
 
 #: scripts/ledger_screen.gd
@@ -24553,35 +24821,7 @@ msgid "from the code"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "keep"
-msgstr ""
-
-#: scripts/saves_screen.gd
 msgid "paste"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "\nThe forge's own, since Pixelheim became a %s."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "\nThe shop's own, since Pixelheim became a %s."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "\nThe workshop's own, since Pixelheim became a %s."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "  (worn)"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "%d junk"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "%s first"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24589,55 +24829,7 @@ msgid "%s hands you the till: +%d gold."
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "%s level %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "%s, step %d of %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "+ gem"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "A bigger house: its new rooms wait the next time you walk in, your improvements in them."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "A lucky brew: %s! %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Bought %s."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Bought back %s."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Bring me steel to work with."
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Buy"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Buy back"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Buy the deed"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Deed: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Done: there's nothing more to add there."
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24645,79 +24837,7 @@ msgid "Forge"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Gives: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Hilda tempers it: +1."
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Home"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "House: %s or bigger"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "In the house: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "It has had every temper Hilda can give it: +%d. More Smithing takes it further."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "It has had its last temper: +%d is as far as any piece goes."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Junk: %d more than crafting needs, safe to sell."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Junk: nothing needs it."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Junk: worse than what you wear."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Made %s. %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Needs:"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Not enough gold, or it can take no more."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Not for sale."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Nothing here yet."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Nothing to break down. Worn gear stays on your back."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Nothing to sell. Worn gear stays on your back."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Owner's pick"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24725,31 +24845,11 @@ msgid "Pays"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Pays each"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Pixelheim's own"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Quench"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Quenching adds +1 %s, for gold and a gem; each time costs half again."
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Reforge"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Restores %d %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Restores %d HP"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24761,14 +24861,6 @@ msgid "Sell"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Sell %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Sell all junk"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Sell all of it?"
 msgstr ""
 
@@ -24777,111 +24869,11 @@ msgid "Short by"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Sign the deed"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Sold %s for %dg."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Sold for %dg."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Sold the junk for %dg."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Temper +1"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Tempered: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "That takes %dg and a gem."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "The deed is yours."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Weight %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Yes"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Your pack"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "all"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "buy"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "craft"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "done"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "forge"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "how many"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "junk"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "max"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "owned"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "quench"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "reforge"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "salvage"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "sell"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "sell a stack"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "sell all %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "sold"
 msgstr ""
 
 #: scripts/shop_sign.gd

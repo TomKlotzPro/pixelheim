@@ -56,10 +56,9 @@ func _info() -> String:
 				lines.append(Text.t("Nothing yet. Trophies come from the toughest foes."))
 			return "\n".join(lines)
 		"workbench":
-			# The chosen recipe's card, as the counter's Craft tab says it
-			# (PIX-630: whatever the row, it said only the two trades).
+			# The chosen recipe in full; the two trades before one is chosen.
 			if not resting and selected < rows.size() and rows[selected].has("recipe"):
-				return Layout.hanging(info, ShopScreen.describe_recipe(rows[selected]["recipe"]))
+				return Layout.hanging(info, _describe_recipe(rows[selected]["recipe"]))
 			return Text.t("Smithing %d, Alchemy %d") % [GameState.hero.jobs["smithing"]["level"], GameState.hero.jobs["alchemy"]["level"]]
 		"nook":
 			# A page beside the list, as every fixture has (PIX-639: the
@@ -102,7 +101,7 @@ func _rows() -> Array[Dictionary]:
 						if ask != "":
 							return ask
 						var result := GameState.trade.craft(recipe_id)
-						return ShopScreen.made_line(result, entry) if result["made"] else "",
+						return CraftTab.made_line(result, entry) if result["made"] else "",
 					Economy.craft_refusal(entry, pack.items, GameState.hero.jobs),
 				)
 				row["recipe"] = entry
@@ -149,3 +148,54 @@ func _row_for(item_id: String, verb: String, label: String, note: String, enable
 		"icon": icon_of(item_id), "name": item.get("name", label), "kind": String(item.get("category", "misc")), "words": String(item.get("description", "")),
 		"label": label, "note": note, "enabled": enabled, "action": action, "why": why, "verb": verb,
 	}
+
+
+# ---- a recipe, in words ----------------------------------------------------------------
+
+## What a recipe makes, what it needs against what the pack holds, where a
+## missing one comes from, the trade level it takes and the hero's.
+static func _describe_recipe(entry: Dictionary) -> String:
+	var lines: Array[String] = [_describe(entry["itemId"]), "", Text.t("Needs:")]
+	for need: String in entry["needs"]:
+		var have := Catalog.held(GameState.pack.items, need)
+		# As the pack's Craft tab counts them, the count held to the name.
+		lines.append("  %s" % Catalog.item_name(need) + char(0xa0) + "%d/%d" % [have, entry["needs"][need]])
+		if have < int(entry["needs"][need]):
+			var sources := Economy.material_sources(need, GameState.town_tier(), GameState.trade.stock_stage())
+			if not sources.is_empty():
+				lines.append("    " + String(sources[0]["text"]))
+	var job: String = entry["job"]["id"]
+	lines.append(Text.t("%s level %d") % [Economy.job_name(job), entry["job"]["level"]])
+	lines.append(Text.t("You: %s") % Economy.job_line(GameState.hero.jobs, job))
+	return "\n".join(lines)
+
+
+## A thing's name, its words and the numbers that matter, a line each.
+static func _describe(item_id: String) -> String:
+	var item := Catalog.item(item_id)
+	var lines: Array[String] = [String(item["name"]), String(item.get("description", ""))]
+	if item.has("damage"):
+		lines.append(Text.t("Damage %d") % int(item["damage"]))
+		# What it hits with: the stat a swing of it adds.
+		lines.append(Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(item.get("scaling", "strength")), "STR")))
+	if item.has("armor"):
+		lines.append(Text.t("Armour %d") % int(item["armor"]))
+	for stat: String in item.get("grants", {}):
+		lines.append("+%d %s" % [item["grants"][stat], Text.t(Skills.ABBR.get(stat, stat))])
+	# A set piece says its set and what wearing more of it gives.
+	if item.has("set"):
+		lines.append(Catalog.set_line(item["set"], int(GameState.pack.set_counts().get(item["set"], 0))))
+	# A City showpiece's rule of its own.
+	if item.has("perk"):
+		lines.append(String(item["perk"]))
+	# What it changes in play, in a line.
+	var quirk := InventoryState.quirk_line(item_id)
+	if quirk != "":
+		lines.append(quirk)
+	if item.has("restoreHp"):
+		lines.append(Text.t("Restores %d HP") % GameState.upkeep.hp_restore(item))
+	if item.has("restoreMp"):
+		# The hero's own bar's name.
+		lines.append(Text.t("Restores %d %s") % [item["restoreMp"], Skills.resource_label(GameState.hero.role_id)])
+	lines.append(Text.t("Weight %d") % item["weight"])
+	return "\n".join(lines)

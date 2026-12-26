@@ -231,13 +231,13 @@ func test_the_counters_footer_is_the_questions_while_it_asks_how_many() -> void:
 	var before := _says(counter.footer)
 	assert_has(before, "sell a stack", "Z on a stack")
 	assert_has(before, "tabs")
-	counter._ask(10)
+	counter.selling.ask(10)
 	var asking := _says(counter.footer)
 	for word: String in ["how many", "all", "sell", "keep"]:
 		assert_has(asking, word)
 	for word: String in ["tabs", "choose", "sell a stack", "close"]:
 		assert_does_not_have(asking, word, "nothing the question doesn't take")
-	counter._cancel()
+	counter.selling.cancel()
 	assert_has(_says(counter.footer), "close", "put down, the counter's keys again")
 	counter.switch(0)
 	assert_does_not_have(_says(counter.footer), "sell a stack", "no Z where nothing sells")
@@ -254,7 +254,7 @@ func test_after_a_sale_e_buys_the_row_left_chosen() -> void:
 	var chosen: Dictionary = counter.rows[3]
 	counter.switch(1)
 	counter._select(counter.rows.find_custom(func(row: Dictionary) -> bool: return row.get("stack", "") == "forest_herb"))
-	counter._ask(3)
+	counter.selling.ask(3)
 	counter._command(_action("interact")).call()
 	assert_eq(GameState.trade.sold_here.size(), 1, "three herbs sold, on the shelf")
 	counter.switch(0)
@@ -282,7 +282,7 @@ func test_the_chosen_thing_is_kept_across_tabs_and_a_changed_list() -> void:
 	assert_eq(counter.rows[0]["key"], "junk", "four herbs past what crafting keeps")
 	var at: int = herbs.call()
 	counter._select(at)
-	counter._ask(4)
+	counter.selling.ask(4)
 	counter._act()
 	assert_ne(counter.rows[0]["key"], "junk", "the lot's row gone")
 	assert_eq(herbs.call(), at - 1, "the herbs a row up")
@@ -295,7 +295,7 @@ func test_the_chosen_thing_is_kept_across_tabs_and_a_changed_list() -> void:
 	counter.switch(0)
 	assert_eq(counter.rows[counter.selected]["key"], ware, "and Buy its own")
 	counter.switch(1)
-	counter._ask(6)
+	counter.selling.ask(6)
 	counter._act()
 	assert_eq(herbs.call(), -1, "the last herbs sold")
 	assert_eq(counter.selected, mini(at - 1, counter.rows.size() - 1), "the place, once the thing is gone")
@@ -860,12 +860,12 @@ func test_a_counters_shelves_turn_and_forget_the_thing_left() -> void:
 	counter.status.text = "Still missing: 1 × Marsh Reed."
 	counter._command(_action(&"move_up")).call()
 	var goods := int(counter.marks["shelves"]["goods"])
-	assert_eq(counter.shelf, (counter.rows.size() - 1) / goods, "up from the first board is the last page")
+	assert_eq(counter.shelves.shelf, (counter.rows.size() - 1) / goods, "up from the first board is the last page")
 	assert_eq(counter.selected, ShopScreen.toward(0, Vector2i.UP, counter.rows.size(), goods, 4), "its last board")
 	assert_eq(counter.status.text, "", "what was said of the thing left is gone")
 	counter._command(_action(&"move_down")).call()
 	assert_eq(counter.selected, 0, "and down from the last the first")
-	assert_eq(counter.shelf, 0)
+	assert_eq(counter.shelves.shelf, 0)
 	# Four of ten herbs are junk, in plain words.
 	counter.switch(1)
 	var herbs: Dictionary = counter.rows[counter.rows.find_custom(func(row: Dictionary) -> bool: return row.get("stack", "") == "forest_herb")]

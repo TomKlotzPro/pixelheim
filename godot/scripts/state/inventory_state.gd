@@ -157,15 +157,6 @@ static func gear_name(instance: Dictionary) -> String:
 	return Text.t("{item} {affix}").format({"item": titled, "affix": Text.t(String(Economy.affix_table()["stats"][best]))})
 
 
-## A piece's affixes as the sheet reads them: "+2 STR, +1 END".
-static func affix_line(instance: Dictionary) -> String:
-	var parts: Array[String] = []
-	var affixes := shown_affixes(instance)
-	for stat: String in affixes:
-		parts.append("+%d %s" % [int(affixes[stat]), Text.t(Skills.ABBR.get(stat, stat))])
-	return ", ".join(parts)
-
-
 ## What a piece adds to each stat: its affixes and what was quenched into it
 ## (PIX-218), together.
 static func shown_affixes(instance: Dictionary) -> Dictionary:

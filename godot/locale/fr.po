@@ -22952,6 +22952,290 @@ msgstr "Carte du monde"
 msgid "skill %d"
 msgstr "compétence %d"
 
+#: scripts/counters/buy_tab.gd
+msgid "\nThe forge's own, since Pixelheim became a %s."
+msgstr "\nSpécialité de la forge depuis que Pixelheim est passé au rang de %s."
+
+#: scripts/counters/buy_tab.gd
+msgid "\nThe shop's own, since Pixelheim became a %s."
+msgstr "\nSpécialité de la boutique depuis que Pixelheim est passé au rang de %s."
+
+#: scripts/counters/buy_tab.gd
+msgid "\nThe workshop's own, since Pixelheim became a %s."
+msgstr "\nSpécialité de l'atelier depuis que Pixelheim est passé au rang de %s."
+
+#: scripts/counters/buy_tab.gd
+msgid "Bought %s."
+msgstr "Achat : %s."
+
+#: scripts/counters/buy_tab.gd
+msgid "Bought back %s."
+msgstr "Rachat : %s."
+
+#: scripts/counters/buy_tab.gd
+msgid "Buy back"
+msgstr "Racheter"
+
+#: scripts/counters/buy_tab.gd
+msgid "Buy the deed"
+msgstr "Acheter le titre"
+
+#: scripts/counters/buy_tab.gd
+msgid "Deed: %s"
+msgstr "Titre : %s"
+
+#: scripts/counters/buy_tab.gd
+msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
+msgstr "Possédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
+
+#: scripts/counters/buy_tab.gd
+msgid "Owner's pick"
+msgstr "Choix du patron"
+
+#: scripts/counters/buy_tab.gd
+msgid "Pixelheim's own"
+msgstr "Fait à Pixelheim"
+
+#: scripts/counters/buy_tab.gd
+msgid "The deed is yours."
+msgstr "Le titre est à vous."
+
+#: scripts/counters/buy_tab.gd
+msgid "buy"
+msgstr "acheter"
+
+#: scripts/counters/buy_tab.gd
+msgid "owned"
+msgstr "acquis"
+
+#: scripts/counters/buy_tab.gd
+msgid "sold"
+msgstr "vendu"
+
+#: scripts/counters/counter_tab.gd
+msgid "  (worn)"
+msgstr "  (sur vous)"
+
+#: scripts/counters/counter_tab.gd
+msgid "Nothing here yet."
+msgstr "Rien ici pour l'instant."
+
+#: scripts/counters/counter_tab.gd
+msgid "Worn: %s"
+msgstr "Porté : %s"
+
+#: scripts/counters/counter_tab.gd
+msgid "Worn: nothing there"
+msgstr "Porté : rien"
+
+#: scripts/counters/craft_tab.gd
+msgid "%s level %d"
+msgstr "%s niveau %d"
+
+#: scripts/counters/craft_tab.gd
+msgid "A lucky brew: %s! %s"
+msgstr "Coup de chance au chaudron : %s ! %s"
+
+#: scripts/counters/craft_tab.gd
+msgid "Made %s. %s"
+msgstr "Fabrication : %s. %s"
+
+#: scripts/counters/craft_tab.gd
+msgid "Not possible right now."
+msgstr "Impossible pour l'instant."
+
+#: scripts/counters/craft_tab.gd
+msgid "craft it"
+msgstr "fabriquer"
+
+#: scripts/counters/forge_tab.gd
+msgid "+ gem"
+msgstr "+ gemme"
+
+#: scripts/counters/forge_tab.gd
+msgid "Bring me steel to work with."
+msgstr "Apportez-moi de l'acier à travailler."
+
+#: scripts/counters/forge_tab.gd
+msgid "Hilda tempers it: +1."
+msgstr "Hilda y met un coup de marteau : +1."
+
+#: scripts/counters/forge_tab.gd
+msgid "It has had every temper Hilda can give it: +%d. More Smithing takes it further."
+msgstr "Hilda ne peut pas aller plus loin : +%d. Un meilleur niveau de Forge ira au-delà."
+
+#: scripts/counters/forge_tab.gd
+msgid "It has had its last temper: +%d is as far as any piece goes."
+msgstr "Dernier coup de marteau : aucune pièce ne va au-delà de +%d."
+
+#: scripts/counters/forge_tab.gd
+msgid "Not enough gold, or it can take no more."
+msgstr "Pas assez d'or, ou la pièce est à son maximum."
+
+#: scripts/counters/forge_tab.gd
+msgid "Temper +1"
+msgstr "Forger +1"
+
+#: scripts/counters/forge_tab.gd
+msgid "forge"
+msgstr "forger"
+
+#: scripts/counters/forge_tab.gd
+msgid "max"
+msgstr "max"
+
+#: scripts/counters/home_tab.gd
+msgid "%s first"
+msgstr "%s d'abord"
+
+#: scripts/counters/home_tab.gd
+msgid "%s, step %d of %d"
+msgstr "%s, étape %d sur %d"
+
+#: scripts/counters/home_tab.gd
+msgid "A bigger house: its new rooms wait the next time you walk in, your improvements in them."
+msgstr "Une maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite, vos aménagements dedans."
+
+#: scripts/counters/home_tab.gd
+msgid "Done: there's nothing more to add there."
+msgstr "Terminé : rien de plus à y ajouter."
+
+#: scripts/counters/home_tab.gd
+msgid "Gives: %s"
+msgstr "Apporte : %s"
+
+#: scripts/counters/home_tab.gd
+msgid "House: %s or bigger"
+msgstr "Maison : %s ou plus grande"
+
+#: scripts/counters/home_tab.gd
+msgid "In the house: %s"
+msgstr "Dans la maison : %s"
+
+#: scripts/counters/home_tab.gd
+msgid "Sign the deed"
+msgstr "Signer le titre"
+
+#: scripts/counters/home_tab.gd
+msgid "done"
+msgstr "terminé"
+
+#: scripts/counters/quench_tab.gd
+msgid "Quenching adds +1 %s, for gold and a gem; each time costs half again."
+msgstr "La trempe ajoute +1 %s, contre de l'or et une gemme ; chaque fois coûte moitié plus."
+
+#: scripts/counters/quench_tab.gd
+msgid "That takes %dg and a gem."
+msgstr "Il faut %d or et une gemme."
+
+#: scripts/counters/quench_tab.gd
+msgid "quench"
+msgstr "tremper"
+
+#: scripts/counters/reforge_tab.gd
+msgid "reforge"
+msgstr "reforger"
+
+#: scripts/counters/salvage_tab.gd
+msgid "Nothing to break down. Worn gear stays on your back."
+msgstr "Rien à démonter. L'équipement porté reste sur votre dos."
+
+#: scripts/counters/salvage_tab.gd
+msgid "salvage"
+msgstr "démonter"
+
+#: scripts/counters/sell_tab.gd
+msgid "%d junk"
+msgstr "%d en camelote"
+
+#: scripts/counters/sell_tab.gd
+msgid "Gold after"
+msgstr "Bourse après"
+
+#: scripts/counters/sell_tab.gd
+msgid "Junk: %d more than crafting needs, safe to sell."
+msgstr "Camelote : %d en trop pour l'artisanat, à vendre sans regret."
+
+#: scripts/counters/sell_tab.gd
+msgid "Junk: nothing needs it."
+msgstr "Camelote : rien ne s'en sert."
+
+#: scripts/counters/sell_tab.gd
+msgid "Junk: worse than what you wear."
+msgstr "Camelote : moins bien que ce que vous portez."
+
+#: scripts/counters/sell_tab.gd
+msgid "Left"
+msgstr "Left"
+
+#: scripts/counters/sell_tab.gd
+msgid "Not for sale."
+msgstr "Ne se vend pas."
+
+#: scripts/counters/sell_tab.gd
+msgid "Nothing to sell. Worn gear stays on your back."
+msgstr "Rien à vendre. L'équipement porté reste sur votre dos."
+
+#: scripts/counters/sell_tab.gd
+msgid "Pays each"
+msgstr "L'unité rapporte"
+
+#: scripts/counters/sell_tab.gd
+msgid "Right"
+msgstr "Right"
+
+#: scripts/counters/sell_tab.gd
+msgid "Sell %d"
+msgstr "Vendre %d"
+
+#: scripts/counters/sell_tab.gd
+msgid "Sell all junk"
+msgstr "Vendre la camelote"
+
+#: scripts/counters/sell_tab.gd
+msgid "Sold %s for %dg."
+msgstr "Vendu : %s pour %d or."
+
+#: scripts/counters/sell_tab.gd
+msgid "Sold for %dg."
+msgstr "Vente : %d or."
+
+#: scripts/counters/sell_tab.gd
+msgid "Sold the junk for %dg."
+msgstr "Camelote vendue : %d or."
+
+#: scripts/counters/sell_tab.gd
+msgid "Weight %d"
+msgstr "Poids %d"
+
+#: scripts/counters/sell_tab.gd
+msgid "Yes"
+msgstr "Oui"
+
+#: scripts/counters/sell_tab.gd
+msgid "all"
+msgstr "tout"
+
+#: scripts/counters/sell_tab.gd
+msgid "how many"
+msgstr "combien"
+
+#: scripts/counters/sell_tab.gd
+msgid "junk"
+msgstr "camelote"
+
+#: scripts/counters/sell_tab.gd
+msgid "keep"
+msgstr "garder"
+
+#: scripts/counters/sell_tab.gd
+msgid "sell"
+msgstr "vendre"
+
+#: scripts/counters/sell_tab.gd
+msgid "sell all %d"
+msgstr "vendre les %d"
+
 #: scripts/create_screen.gd
 msgid "%s:"
 msgstr "%s :"
@@ -23193,6 +23477,10 @@ msgid "Alchemy nook"
 msgstr "Coin d'alchimie"
 
 #: scripts/home_screen.gd
+msgid "Armour %d"
+msgstr "Armure %d"
+
+#: scripts/home_screen.gd
 msgid "Back in the pack."
 msgstr "De retour dans le sac."
 
@@ -23203,6 +23491,10 @@ msgstr "Les deux métiers, chez vous : forgez et concoctez sans aller au villa
 #: scripts/home_screen.gd
 msgid "Craft %s"
 msgstr "Fabriquer %s"
+
+#: scripts/home_screen.gd
+msgid "Damage %d"
+msgstr "Dégâts %d"
 
 #: scripts/home_screen.gd
 msgid "Display %s"
@@ -23217,8 +23509,8 @@ msgid "It takes two."
 msgstr "Il en faut deux."
 
 #: scripts/home_screen.gd
-msgid "Not possible right now."
-msgstr "Impossible pour l'instant."
+msgid "Needs:"
+msgstr "Il faut :"
 
 #: scripts/home_screen.gd
 msgid "Nothing to do here yet."
@@ -23239,6 +23531,18 @@ msgstr "Sur l'étagère."
 #: scripts/home_screen.gd
 msgid "On the shelf:"
 msgstr "Sur l'étagère :"
+
+#: scripts/home_screen.gd
+msgid "Restores %d %s"
+msgstr "Rend %d %s"
+
+#: scripts/home_screen.gd
+msgid "Restores %d HP"
+msgstr "Rend %d PV"
+
+#: scripts/home_screen.gd
+msgid "Scales with %s"
+msgstr "Dépend de : %s"
 
 #: scripts/home_screen.gd
 msgid "Shelve a trophy to show it off; take it back down any time."
@@ -23293,8 +23597,8 @@ msgid "Workbench"
 msgstr "Établi"
 
 #: scripts/home_screen.gd
-msgid "craft it"
-msgstr "fabriquer"
+msgid "You: %s"
+msgstr "Vous : %s"
 
 #: scripts/home_screen.gd
 msgid "display"
@@ -23385,10 +23689,6 @@ msgid "Apparel"
 msgstr "Tenues"
 
 #: scripts/inventory_screen.gd
-msgid "Armour %d"
-msgstr "Armure %d"
-
-#: scripts/inventory_screen.gd
 msgid "At %s"
 msgstr "Devant %s"
 
@@ -23399,10 +23699,6 @@ msgstr "Corps"
 #: scripts/inventory_screen.gd
 msgid "Craft"
 msgstr "Artisanat"
-
-#: scripts/inventory_screen.gd
-msgid "Damage %d"
-msgstr "Dégâts %d"
 
 #: scripts/inventory_screen.gd
 msgid "Drop %s for good? Press %s again."
@@ -23465,10 +23761,6 @@ msgid "Ring"
 msgstr "Anneau"
 
 #: scripts/inventory_screen.gd
-msgid "Scales with %s"
-msgstr "Dépend de : %s"
-
-#: scripts/inventory_screen.gd
 msgid "Sort"
 msgstr "Trier"
 
@@ -23517,14 +23809,6 @@ msgid "What the pack weighs, and what you can carry: each point of strength carr
 msgstr "Ce que pèse le sac, et ce que vous pouvez porter : chaque point de force permet de porter 3 de plus."
 
 #: scripts/inventory_screen.gd
-msgid "Worn: %s"
-msgstr "Porté : %s"
-
-#: scripts/inventory_screen.gd
-msgid "Worn: nothing there"
-msgstr "Porté : rien"
-
-#: scripts/inventory_screen.gd
 msgid "You craft %s%s. %s"
 msgstr "Vous fabriquez %s%s. %s"
 
@@ -23551,10 +23835,6 @@ msgstr "Mieux vaut garder ça."
 #: scripts/inventory_screen.gd
 msgid "You've only just had one."
 msgstr "Vous venez d'en prendre."
-
-#: scripts/inventory_screen.gd
-msgid "You: %s"
-msgstr "Vous : %s"
 
 #: scripts/inventory_screen.gd
 msgid "attack"
@@ -23873,14 +24153,6 @@ msgid "Down"
 msgstr "Down"
 
 #: scripts/keycap.gd
-msgid "Left"
-msgstr "Left"
-
-#: scripts/keycap.gd
-msgid "Right"
-msgstr "Right"
-
-#: scripts/keycap.gd
 msgid "Up"
 msgstr "Up"
 
@@ -23891,10 +24163,6 @@ msgstr "lire"
 #: scripts/ledger_screen.gd
 msgid "Choose something to see what it is."
 msgstr "Choisissez une ligne pour en savoir plus."
-
-#: scripts/ledger_screen.gd
-msgid "Gold after"
-msgstr "Bourse après"
 
 #: scripts/ledger_screen.gd
 msgid "do it"
@@ -24553,204 +24821,36 @@ msgid "from the code"
 msgstr "(via le code)"
 
 #: scripts/saves_screen.gd
-msgid "keep"
-msgstr "garder"
-
-#: scripts/saves_screen.gd
 msgid "paste"
 msgstr "coller"
-
-#: scripts/shop_screen.gd
-msgid "\nThe forge's own, since Pixelheim became a %s."
-msgstr "\nSpécialité de la forge depuis que Pixelheim est passé au rang de %s."
-
-#: scripts/shop_screen.gd
-msgid "\nThe shop's own, since Pixelheim became a %s."
-msgstr "\nSpécialité de la boutique depuis que Pixelheim est passé au rang de %s."
-
-#: scripts/shop_screen.gd
-msgid "\nThe workshop's own, since Pixelheim became a %s."
-msgstr "\nSpécialité de l'atelier depuis que Pixelheim est passé au rang de %s."
-
-#: scripts/shop_screen.gd
-msgid "  (worn)"
-msgstr "  (sur vous)"
-
-#: scripts/shop_screen.gd
-msgid "%d junk"
-msgstr "%d en camelote"
-
-#: scripts/shop_screen.gd
-msgid "%s first"
-msgstr "%s d'abord"
 
 #: scripts/shop_screen.gd
 msgid "%s hands you the till: +%d gold."
 msgstr "%s vous remet la caisse : +%d or."
 
 #: scripts/shop_screen.gd
-msgid "%s level %d"
-msgstr "%s niveau %d"
-
-#: scripts/shop_screen.gd
-msgid "%s, step %d of %d"
-msgstr "%s, étape %d sur %d"
-
-#: scripts/shop_screen.gd
-msgid "+ gem"
-msgstr "+ gemme"
-
-#: scripts/shop_screen.gd
-msgid "A bigger house: its new rooms wait the next time you walk in, your improvements in them."
-msgstr "Une maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite, vos aménagements dedans."
-
-#: scripts/shop_screen.gd
-msgid "A lucky brew: %s! %s"
-msgstr "Coup de chance au chaudron : %s ! %s"
-
-#: scripts/shop_screen.gd
-msgid "Bought %s."
-msgstr "Achat : %s."
-
-#: scripts/shop_screen.gd
-msgid "Bought back %s."
-msgstr "Rachat : %s."
-
-#: scripts/shop_screen.gd
-msgid "Bring me steel to work with."
-msgstr "Apportez-moi de l'acier à travailler."
-
-#: scripts/shop_screen.gd
 msgid "Buy"
 msgstr "Acheter"
-
-#: scripts/shop_screen.gd
-msgid "Buy back"
-msgstr "Racheter"
-
-#: scripts/shop_screen.gd
-msgid "Buy the deed"
-msgstr "Acheter le titre"
-
-#: scripts/shop_screen.gd
-msgid "Deed: %s"
-msgstr "Titre : %s"
-
-#: scripts/shop_screen.gd
-msgid "Done: there's nothing more to add there."
-msgstr "Terminé : rien de plus à y ajouter."
 
 #: scripts/shop_screen.gd
 msgid "Forge"
 msgstr "Forge"
 
 #: scripts/shop_screen.gd
-msgid "Gives: %s"
-msgstr "Apporte : %s"
-
-#: scripts/shop_screen.gd
-msgid "Hilda tempers it: +1."
-msgstr "Hilda y met un coup de marteau : +1."
-
-#: scripts/shop_screen.gd
 msgid "Home"
 msgstr "Maison"
-
-#: scripts/shop_screen.gd
-msgid "House: %s or bigger"
-msgstr "Maison : %s ou plus grande"
-
-#: scripts/shop_screen.gd
-msgid "In the house: %s"
-msgstr "Dans la maison : %s"
-
-#: scripts/shop_screen.gd
-msgid "It has had every temper Hilda can give it: +%d. More Smithing takes it further."
-msgstr "Hilda ne peut pas aller plus loin : +%d. Un meilleur niveau de Forge ira au-delà."
-
-#: scripts/shop_screen.gd
-msgid "It has had its last temper: +%d is as far as any piece goes."
-msgstr "Dernier coup de marteau : aucune pièce ne va au-delà de +%d."
-
-#: scripts/shop_screen.gd
-msgid "Junk: %d more than crafting needs, safe to sell."
-msgstr "Camelote : %d en trop pour l'artisanat, à vendre sans regret."
-
-#: scripts/shop_screen.gd
-msgid "Junk: nothing needs it."
-msgstr "Camelote : rien ne s'en sert."
-
-#: scripts/shop_screen.gd
-msgid "Junk: worse than what you wear."
-msgstr "Camelote : moins bien que ce que vous portez."
-
-#: scripts/shop_screen.gd
-msgid "Made %s. %s"
-msgstr "Fabrication : %s. %s"
-
-#: scripts/shop_screen.gd
-msgid "Needs:"
-msgstr "Il faut :"
-
-#: scripts/shop_screen.gd
-msgid "Not enough gold, or it can take no more."
-msgstr "Pas assez d'or, ou la pièce est à son maximum."
-
-#: scripts/shop_screen.gd
-msgid "Not for sale."
-msgstr "Ne se vend pas."
-
-#: scripts/shop_screen.gd
-msgid "Nothing here yet."
-msgstr "Rien ici pour l'instant."
-
-#: scripts/shop_screen.gd
-msgid "Nothing to break down. Worn gear stays on your back."
-msgstr "Rien à démonter. L'équipement porté reste sur votre dos."
-
-#: scripts/shop_screen.gd
-msgid "Nothing to sell. Worn gear stays on your back."
-msgstr "Rien à vendre. L'équipement porté reste sur votre dos."
-
-#: scripts/shop_screen.gd
-msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
-msgstr "Possédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
-
-#: scripts/shop_screen.gd
-msgid "Owner's pick"
-msgstr "Choix du patron"
 
 #: scripts/shop_screen.gd
 msgid "Pays"
 msgstr "Rapporte"
 
 #: scripts/shop_screen.gd
-msgid "Pays each"
-msgstr "L'unité rapporte"
-
-#: scripts/shop_screen.gd
-msgid "Pixelheim's own"
-msgstr "Fait à Pixelheim"
-
-#: scripts/shop_screen.gd
 msgid "Quench"
 msgstr "Tremper"
 
 #: scripts/shop_screen.gd
-msgid "Quenching adds +1 %s, for gold and a gem; each time costs half again."
-msgstr "La trempe ajoute +1 %s, contre de l'or et une gemme ; chaque fois coûte moitié plus."
-
-#: scripts/shop_screen.gd
 msgid "Reforge"
 msgstr "Reforger"
-
-#: scripts/shop_screen.gd
-msgid "Restores %d %s"
-msgstr "Rend %d %s"
-
-#: scripts/shop_screen.gd
-msgid "Restores %d HP"
-msgstr "Rend %d PV"
 
 #: scripts/shop_screen.gd
 msgid "Salvage"
@@ -24761,14 +24861,6 @@ msgid "Sell"
 msgstr "Vendre"
 
 #: scripts/shop_screen.gd
-msgid "Sell %d"
-msgstr "Vendre %d"
-
-#: scripts/shop_screen.gd
-msgid "Sell all junk"
-msgstr "Vendre la camelote"
-
-#: scripts/shop_screen.gd
 msgid "Sell all of it?"
 msgstr "Tout vendre ?"
 
@@ -24777,112 +24869,12 @@ msgid "Short by"
 msgstr "Il manque"
 
 #: scripts/shop_screen.gd
-msgid "Sign the deed"
-msgstr "Signer le titre"
-
-#: scripts/shop_screen.gd
-msgid "Sold %s for %dg."
-msgstr "Vendu : %s pour %d or."
-
-#: scripts/shop_screen.gd
-msgid "Sold for %dg."
-msgstr "Vente : %d or."
-
-#: scripts/shop_screen.gd
-msgid "Sold the junk for %dg."
-msgstr "Camelote vendue : %d or."
-
-#: scripts/shop_screen.gd
-msgid "Temper +1"
-msgstr "Forger +1"
-
-#: scripts/shop_screen.gd
-msgid "Tempered: %s"
-msgstr "Après la forge : %s"
-
-#: scripts/shop_screen.gd
-msgid "That takes %dg and a gem."
-msgstr "Il faut %d or et une gemme."
-
-#: scripts/shop_screen.gd
-msgid "The deed is yours."
-msgstr "Le titre est à vous."
-
-#: scripts/shop_screen.gd
-msgid "Weight %d"
-msgstr "Poids %d"
-
-#: scripts/shop_screen.gd
-msgid "Yes"
-msgstr "Oui"
-
-#: scripts/shop_screen.gd
 msgid "Your pack"
 msgstr "Votre sac"
 
 #: scripts/shop_screen.gd
-msgid "all"
-msgstr "tout"
-
-#: scripts/shop_screen.gd
-msgid "buy"
-msgstr "acheter"
-
-#: scripts/shop_screen.gd
-msgid "craft"
-msgstr "fabriquer"
-
-#: scripts/shop_screen.gd
-msgid "done"
-msgstr "terminé"
-
-#: scripts/shop_screen.gd
-msgid "forge"
-msgstr "forger"
-
-#: scripts/shop_screen.gd
-msgid "how many"
-msgstr "combien"
-
-#: scripts/shop_screen.gd
-msgid "junk"
-msgstr "camelote"
-
-#: scripts/shop_screen.gd
-msgid "max"
-msgstr "max"
-
-#: scripts/shop_screen.gd
-msgid "owned"
-msgstr "acquis"
-
-#: scripts/shop_screen.gd
-msgid "quench"
-msgstr "tremper"
-
-#: scripts/shop_screen.gd
-msgid "reforge"
-msgstr "reforger"
-
-#: scripts/shop_screen.gd
-msgid "salvage"
-msgstr "démonter"
-
-#: scripts/shop_screen.gd
-msgid "sell"
-msgstr "vendre"
-
-#: scripts/shop_screen.gd
 msgid "sell a stack"
 msgstr "vendre le lot"
-
-#: scripts/shop_screen.gd
-msgid "sell all %d"
-msgstr "vendre les %d"
-
-#: scripts/shop_screen.gd
-msgid "sold"
-msgstr "vendu"
 
 #: scripts/shop_sign.gd
 msgid "A house: %dg, at the door"
