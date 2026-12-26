@@ -32,6 +32,10 @@ const DOWN := 1
 const RING := 6
 ## The ground a country road meets in the open, its shape drawn there.
 const OPEN := ["grass", "forest", "flowers", "crops", "ash", "marsh", "snow", "sand", "earth"]
+## Water beside a road, and the boards over it: where a bank draws back from
+## its cell, or a board stops short of it, the road lies on over the land
+## there. (The road's own cells keep their edge on them.)
+const WATERS := ["water", "bridge"]
 ## A lane's cells by how far they lie from its end in the open (0: the
 ## last), by the road's width: a track narrows over its last two cells to a
 ## worn tip. A one-cell path's end, already round, barely gives.
@@ -66,10 +70,11 @@ var _beyond: Callable
 var _size: Vector2i
 ## Whether the map's roads wander (WANDERS).
 var _wanders: bool
-## What the first pass read: open ground, the road's cells and their weights,
+## What the first pass read: open ground, water, the road's cells and their weights,
 ## the cells beside it, those by a lane, its own where it runs DOWN, and those
 ## by its end.
 var _open := {}
+var _water := {}
 var _weights := {}
 var _near := {}
 var _rutted := {}
@@ -138,6 +143,8 @@ func read_rows(from: int, to: int) -> void:
 								_ended[cell + Vector2i(dx, dy)] = true
 			elif tile in OPEN:
 				_open[cell] = true
+			elif tile in WATERS:
+				_water[cell] = true
 
 
 ## The second pass, once the first is done, its rows [from, to) (from 0,
@@ -152,7 +159,7 @@ func draw_rows(from: int, to: int) -> void:
 		for x in range(-RING, _size.x + RING):
 			var cell := Vector2i(x, y)
 			var road := _weights.has(cell)
-			var open := _open.has(cell)
+			var open := _open.has(cell) or (_water.has(cell) and _near.has(cell))
 			if not open and not road:
 				continue
 			var edge := open and _near.has(cell)
