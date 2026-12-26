@@ -255,7 +255,7 @@ static func make_leaves() -> CPUParticles2D:
 ## A petal, `open` to the eye or on its edge, in white for its particles to
 ## colour.
 static func petal(open: bool) -> ImageTexture:
-	var rows := [" XX", "XXx"] if open else ["Xx"]
+	var rows := [" XX", "XX."] if open else ["X."]
 	var image := Image.create((rows[0] as String).length(), rows.size(), false, Image.FORMAT_RGBA8)
 	for y in rows.size():
 		for x in (rows[y] as String).length():
