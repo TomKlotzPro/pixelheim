@@ -18,9 +18,10 @@ shader_type canvas_item;
 // whose marsh passes for its murk by its colour: so inland only what
 // region_tint drew as water mirrors, by the bank's own test
 // (water_bank.gdshaderinc), or the hero's reflection lay on the dry marsh
-// under their feet. Out on the sea a pier's piles and the legs under its end
-// (PIX-521, Jetty) stand far from any bank: each is mirrored about its own
-// waterline, in the water under it.
+// under their feet. The sea mirrors no bank: its surf breaks there. Out on it
+// a pier's piles and the legs under its end (PIX-521, Jetty) are mirrored
+// each about its own waterline, in the water under it, and so is all that
+// floats (`afloat`), in strokes the swell pulls apart.
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
@@ -64,6 +65,14 @@ const float PILE_REACH = 6.0;
 const float PILE_STRENGTH = 0.5;
 // A pier's own cell in the mask's alpha (PunyTerrain.SPAN_BIT, tone 0).
 const int PIER = 8;
+// What floats (MapView.afloat, in the plane's pixels): from x to z its
+// waterline lies on the row y, and the water holds it w pixels down. Near the
+// hull it is whole and dark; from HULL_BREAKS of the way down, strokes of it.
+uniform vec4 afloat[8];
+uniform int afloat_count = 0;
+const float HULL_STRENGTH = 0.62;
+const float HULL_BREAKS = 0.25;
+const vec3 HULL_TINT = vec3(0.5, 0.72, 0.92);
 
 #include "res://shaders/water_bank.gdshaderinc"
 
@@ -123,7 +132,26 @@ void fragment() {
 			}
 		}
 	}
-	if (!piled && water.r > 0.5 && looks_like_water(seen, tone)) {
+	if (!piled && tone == 0) {
+		for (int i = 0; i < afloat_count; i++) {
+			float under = px.y - afloat[i].y;
+			if (under <= 0.0 || under > afloat[i].w || px.x < afloat[i].x || px.x > afloat[i].z || !(water.r > 0.5 && looks_like_water(seen, tone))) {
+				continue;
+			}
+			float far = under / afloat[i].w;
+			// Each row slips aside in whole pixels, further the deeper, and
+			// lies a while before it breaks elsewhere.
+			float slips = floor(sin(px.y * 0.9 + world_time * 1.7) * (0.6 + 2.6 * far) + 0.5);
+			float turn = floor(world_time * 1.2 + hash(vec2(px.y, 9.4)) * 6.0);
+			if (value_noise(vec2(px.x / (13.0 - 7.0 * far), px.y * 3.7 + turn * 5.3)) < (far - HULL_BREAKS) * 1.05) {
+				continue;
+			}
+			vec3 image = to_display(texture(screen, SCREEN_UV + ((vec2(px.x + slips, px.y - 2.0 * under) - view_origin) / view_size - UV) * per_uv).rgb);
+			if (!looks_like_water(image, tone)) {
+				COLOR = vec4(to_canvas(mix(seen, image * HULL_TINT, HULL_STRENGTH * (far < 0.55 ? 1.0 : 0.7))), 1.0);
+			}
+		}
+	} else if (!piled && water.r > 0.5 && looks_like_water(seen, tone)) {
 		float shore = (cell.y - round(water.g * 255.0)) * CELL - SPILL;
 		float depth = px.y - shore;
 		float deepest = still ? reach * STILL_REACH : reach;
@@ -139,7 +167,7 @@ void fragment() {
 			vec2 bend;
 			int bank_ground;
 			if (at.y > 0.0 && !looks_like_water(image, tone)
-					&& (tone == 0 || bank_in_water(px, px - mirror_origin * CELL, bank_code, bend, bank_ground) >= 0.0)) {
+					&& bank_in_water(px, px - mirror_origin * CELL, bank_code, bend, bank_ground) >= 0.0) {
 				float fade = 1.0 - depth / deepest;
 				// Eased down to the column beside's own where that is fainter.
 				float across = px.x - cell.x * CELL;

@@ -178,7 +178,7 @@ vec3 sand_at(vec2 px) {
 // BED_SEEN where it is lost), over which the water's own tone is `tone`.
 vec3 bed_ink(vec2 px, float level, int tone) {
 	// The light the water draws on it, over all that lies there.
-	if (furrow(px, 0.1 - 0.12 * level) == 0) {
+	if (furrow(px, 0.04 - 0.1 * level) == 0) {
 		return INK_WATER[min(tone + 1, 5)];
 	}
 	bool near = level < 0.8;
@@ -193,7 +193,7 @@ vec3 bed_ink(vec2 px, float level, int tone) {
 		float across = abs(frond) / (6.0 + 10.0 * hash(place + 3.1));
 		float one = hash(vec2(frond, place.y));
 		if (across < 1.0 && up >= floor(across * 2.5) && up < (4.0 + 7.0 * found) * (1.0 - across * across) * (0.3 + 0.9 * one)) {
-			return near && fract(one * 7.0) > 0.35 ? INK_GRASS[0] : INK_WATER[max(tone - 1, near ? 2 : 1)];
+			return near && fract(one * 7.0) > 0.2 ? INK_GRASS[0] : INK_WATER[max(tone - 1, near ? 2 : 1)];
 		}
 	} else if (found > 0.3) {
 		// A stone, lit from the upper left.
