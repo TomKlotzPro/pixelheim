@@ -23624,28 +23624,36 @@ msgstr ""
 msgid "take out"
 msgstr ""
 
-#: scripts/hud_dock.gd
-msgid " +%d HP"
+#: scripts/hud_corner.gd
+msgid "XP %d/%d"
 msgstr ""
 
-#: scripts/hud_dock.gd
-msgid "%d HP"
-msgstr ""
-
-#: scripts/hud_dock.gd
+#: scripts/hud_menu.gd
 msgid "Map"
 msgstr ""
 
-#: scripts/hud_dock.gd
-msgid "No potions left."
-msgstr ""
-
-#: scripts/hud_dock.gd
+#: scripts/hud_menu.gd
 msgid "Pause"
 msgstr ""
 
-#: scripts/hud_dock.gd
-msgid "XP %d/%d"
+#: scripts/hud_next.gd
+msgid "%s: all picked today, more grows tomorrow"
+msgstr ""
+
+#: scripts/hud_next.gd
+msgid "Next"
+msgstr ""
+
+#: scripts/hud_slots.gd
+msgid " +%d HP"
+msgstr ""
+
+#: scripts/hud_slots.gd
+msgid "%d HP"
+msgstr ""
+
+#: scripts/hud_slots.gd
+msgid "No potions left."
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23946,10 +23954,6 @@ msgstr ""
 
 #: scripts/journal_map.gd
 msgid "Main story"
-msgstr ""
-
-#: scripts/journal_map.gd
-msgid "Next"
 msgstr ""
 
 #: scripts/journal_map.gd
@@ -25038,6 +25042,10 @@ msgstr ""
 
 #: scripts/skills_screen.gd
 msgid "walk it now"
+msgstr ""
+
+#: scripts/sky_clock.gd
+msgid "Saved"
 msgstr ""
 
 #: scripts/sound.gd
@@ -26273,15 +26281,7 @@ msgid "LEVEL UP"
 msgstr ""
 
 #: scripts/world_hud.gd
-msgid "%s: all picked today, more grows tomorrow"
-msgstr ""
-
-#: scripts/world_hud.gd
 msgid "Boss slayer +%d%%  %d:%02d"
-msgstr ""
-
-#: scripts/world_hud.gd
-msgid "Saved"
 msgstr ""
 
 #: scripts/world_messages.gd

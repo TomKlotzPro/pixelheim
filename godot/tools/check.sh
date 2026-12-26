@@ -20,7 +20,8 @@
 #   workflow in .claude/workflows/ changed);
 # - the import, only when the diff touches art, sound, fonts, scripts,
 #   shaders, scenes or tests (the data's JSON is read as it is), or a pull
-#   or a rebase changed some since check.sh last imported;
+#   or a rebase changed some since check.sh last imported; and with it
+#   lost_names.py, the names asked of a class that doesn't have them;
 # - GUT headless, failed on a Parse Error too (GUT exits 0 when a test file
 #   doesn't parse, and skips it);
 # - beside GUT, the town booted headless by day and at night, with every map
@@ -42,7 +43,7 @@
 # puny_art.gd, world_camera.gd, world_neighbours.gd), and CI's windowed jobs
 # walk them in a window on every pull request (PIX-275, stepped since
 # PIX-276: the same walk every time; line-motion walks over a line between
-# two maps, PIX-269); flows.sh motion line-motion watches them here.
+# two maps, PIX-269).
 #
 # full runs what CI runs: the release script's tests and its check, the
 # catalogue check, the import, the web export, then GUT beside
@@ -131,7 +132,7 @@ step() {
 # diff against main doesn't show, and they need importing too.
 stamp=.godot/check-imported
 import_now() {
-	step import "." "${GODOT[@]}" --import && touch "$stamp"
+	step import "." "${GODOT[@]}" --import && touch "$stamp" && step names "is there" python3 tools/lost_names.py
 }
 
 # The unit tests, side by side; the line it prints is their totals.
@@ -447,7 +448,7 @@ if [[ -n $untagged ]]; then
 	echo "note:    no tag the areas name on ${untagged% }, so they run every time (tag them in tools/flows.d/)"
 fi
 if [[ -n $motion ]]; then
-	echo "motion:  the diff touches ${motion% }: CI's windowed jobs walk it in a window on the PR (or watch it here: godot/tools/flows.sh motion line-motion)"
+	echo "motion:  the diff touches ${motion% }: CI's windowed jobs walk it in a window on the PR"
 fi
 # Agents load the skill from the main checkout (the first worktree), not from
 # their own: a checkout left behind main teaches them removed rules (PIX-349).
@@ -470,5 +471,5 @@ if [[ -n $import ]]; then
 fi
 run_suite "$boot_picked" "$flows"
 echo "check.sh quick: $([[ $failed == 1 ]] && echo FAILED || echo "all ok") in $(since "$started")s; CI runs the rest"
-[[ -n $motion ]] && echo "the windowed walk: CI's windowed jobs, on the PR (or godot/tools/flows.sh motion line-motion)"
+[[ -n $motion ]] && echo "the windowed walk: CI's windowed jobs, on the PR"
 exit $failed

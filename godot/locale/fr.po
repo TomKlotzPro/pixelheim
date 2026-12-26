@@ -23624,29 +23624,37 @@ msgstr "décrocher"
 msgid "take out"
 msgstr "reprendre"
 
-#: scripts/hud_dock.gd
-msgid " +%d HP"
-msgstr " +%d PV"
+#: scripts/hud_corner.gd
+msgid "XP %d/%d"
+msgstr "XP %d/%d"
 
-#: scripts/hud_dock.gd
-msgid "%d HP"
-msgstr "%d PV"
-
-#: scripts/hud_dock.gd
+#: scripts/hud_menu.gd
 msgid "Map"
 msgstr "Carte"
 
-#: scripts/hud_dock.gd
-msgid "No potions left."
-msgstr "Plus de potion."
-
-#: scripts/hud_dock.gd
+#: scripts/hud_menu.gd
 msgid "Pause"
 msgstr "Pause"
 
-#: scripts/hud_dock.gd
-msgid "XP %d/%d"
-msgstr "XP %d/%d"
+#: scripts/hud_next.gd
+msgid "%s: all picked today, more grows tomorrow"
+msgstr "%s : tout est cueilli, il en repousse demain"
+
+#: scripts/hud_next.gd
+msgid "Next"
+msgstr "Objectif"
+
+#: scripts/hud_slots.gd
+msgid " +%d HP"
+msgstr " +%d PV"
+
+#: scripts/hud_slots.gd
+msgid "%d HP"
+msgstr "%d PV"
+
+#: scripts/hud_slots.gd
+msgid "No potions left."
+msgstr "Plus de potion."
 
 #: scripts/inventory_screen.gd
 msgid " (two!)"
@@ -23947,10 +23955,6 @@ msgstr "SUIVIE"
 #: scripts/journal_map.gd
 msgid "Main story"
 msgstr "Histoire principale"
-
-#: scripts/journal_map.gd
-msgid "Next"
-msgstr "Objectif"
 
 #: scripts/journal_map.gd
 msgid "Quest you follow"
@@ -25039,6 +25043,10 @@ msgstr "suivre"
 #: scripts/skills_screen.gd
 msgid "walk it now"
 msgstr "à prendre"
+
+#: scripts/sky_clock.gd
+msgid "Saved"
+msgstr "Sauvegardé"
 
 #: scripts/sound.gd
 msgid "Ambience"
@@ -26273,16 +26281,8 @@ msgid "LEVEL UP"
 msgstr "NIVEAU SUPÉRIEUR"
 
 #: scripts/world_hud.gd
-msgid "%s: all picked today, more grows tomorrow"
-msgstr "%s : tout est cueilli, il en repousse demain"
-
-#: scripts/world_hud.gd
 msgid "Boss slayer +%d%%  %d:%02d"
 msgstr "Tueur de boss +%d %%  %d:%02d"
-
-#: scripts/world_hud.gd
-msgid "Saved"
-msgstr "Sauvegardé"
 
 #: scripts/world_messages.gd
 msgid "Level up"

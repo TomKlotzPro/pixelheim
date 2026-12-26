@@ -116,6 +116,10 @@ jobs:
             godot/assets/audio/paid/*.import
           key: ${{ steps.import.outputs.cache-primary-key }}
 
+      # A function renamed under a caller: Godot only warns of it.
+      - name: No name is lost
+        run: python3 godot/tools/lost_names.py
+
       # A dozen files to a Godot, as many Godots as the runner has cores; it
       # fails on a script that didn't load too, which GUT passes over.
       - name: Unit tests (GUT)
