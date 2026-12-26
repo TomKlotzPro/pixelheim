@@ -78,7 +78,7 @@ func _deed() -> Array[Dictionary]:
 		"key": "deed:" + map_id,
 		"label": Text.t("Deed: %s") % deed["name"], "icon": "deed",
 		# The card's title names the business already.
-		"detail": Text.t("Own this business: its till fills with %d gold a day, and you pay a tenth less here.") % Town.daily_rent(map_id, false, GameState.town_tier()),
+		"words": Text.t("Own this business: its till fills with %d gold a day, and you pay a tenth less here.") % Town.daily_rent(map_id, false, GameState.town_tier()),
 		"verb": Text.t("Buy the deed"), "enabled": not owned and GameState.pack.gold >= int(deed["cost"]),
 		"action": func() -> void: _after(GameState.holdings.buy_property(map_id), "The deed is yours.", "Not enough gold."),
 	}
@@ -103,4 +103,4 @@ func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 		var worn := GameState.trade.worn_against(row["item_id"])
 		line = joined(line, worn_line(worn))
 		numbers = GoodsPage.changes(piece, worn, true)
-	return {"line": line, "numbers": numbers, "words": PackedStringArray([String(row.get("detail", row.get("words", item.get("description", ""))))])}
+	return {"line": line, "numbers": numbers, "words": PackedStringArray([String(row.get("words", item.get("description", "")))])}

@@ -4,8 +4,8 @@ extends RefCounted
 ## One tab of a keeper's counter (ShopScreen), in a script of its own: which
 ## keeper has it, its rows, what each says and costs, and what E does to it.
 ## A new tab is its script in this folder and its line in
-## ShopScreen.counters. The screen draws what a tab answers and keeps what
-## is chosen; what isn't answered here is as at Hilda's trades.
+## ShopScreen.counters; a question it leaves alone is answered as Hilda's
+## trades do. The screen draws the answers and keeps what is chosen.
 ##
 ## A row has its `key` (what names the thing, whatever its place in the
 ## list), its `label` and `icon`, its `verb` (what E does, on the card),
@@ -82,7 +82,7 @@ func bench() -> String:
 	return "shop/anvil"
 
 
-## What the work on `row` takes, each as ShopShelves.good draws it: the
+## What the work on `row` takes, each as ShopShelves._good draws it: the
 ## piece and the gold.
 func takes(row: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
