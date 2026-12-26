@@ -235,6 +235,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - The moon, its shadows and its drifting clouds are `DayNight.moon_cast`, `moonlit.gdshaderinc` and `cloud_shape.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
 - **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
 - Where rain gathers is `PuddlesLayer`, what may be waded is `MapData.shallows`, drawn by `Wading`.
+- Saltmere's sea is `sea.gdshaderinc`. Its bed is the map's own `shore`, `sea` and `deep_sea` cells, eased into one slope (`KeptGround.bed_image`): to run a bar of sand out or sink a hole, draw it in `maps-src/saltmere.txt`, three cells wide at least. The swell, the moon and the lamps on it share one `lift`.
+- What floats says so with `MapLayer.float_on` and its waterline: the sea holds its picture (`reflections.gdshader`, eight on a map at most) and it casts no shadow. The sea mirrors no bank, its surf breaks there.
 - A pier's posts are told twice, in `Jetty` and in `reflections.gdshader` (`PILE_FOOT`, `LEG_FOOT`): change both.
 
 ## Collision, the camera, a blow

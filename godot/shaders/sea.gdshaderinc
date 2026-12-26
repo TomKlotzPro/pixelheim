@@ -1,11 +1,11 @@
 // The sea and its beaches (Saltmere's), in the paintbox: from the same mask
-// as the rock (cliffs.gdshaderinc: its green the sea's cells, its blue how
-// deep they are), read some way round each pixel, so a beach runs in one long
-// line off its cells' stair, wandered by a slow noise and always on their
-// land's side. Two lines of surf come in on it: one breaking a way out, one
-// run up the sand, thinning out and drawing back over wet sand. Past them the
-// shallows, the sea and the deep in flat tones that meet in level strokes, a
-// long swell going over all three. By rock the sea stands at its foot and
+// as the rock (cliffs.gdshaderinc: its green the sea's cells), read some way
+// round each pixel, so a beach runs in one long line off its cells' stair,
+// wandered by a slow noise and always on their land's side. Two lines of surf
+// come in on it: one breaking a way out, one run up the sand, thinning out and
+// drawing back over wet sand. Past them the bed falls away (KeptGround's
+// bed_image), seen through the shallows, then lost under flat tones that meet
+// in level strokes, the swell going over them. By rock the sea stands at its foot and
 // slaps it. Then the sand: wet as far as the wash runs, a line of weed where
 // the last tide stopped, combed by the wind in a few places, a shell here and
 // there.
@@ -44,8 +44,9 @@ const float BEACH = 13.0;
 const float SEA_LEVELS = 3.2;
 const float SEA_BENT = 0.9;
 const float BED_SEEN = 1.3;
-// Weed and stones: one or the other, or bare sand, to a patch of the bed.
-const vec2 BED_PLACE = vec2(37.0, 19.0);
+// Weed and stones: one or the other, or bare sand, to a patch of the bed, with
+// room in it for the tallest and the widest.
+const vec2 BED_PLACE = vec2(41.0, 26.0);
 // The swell: this many pixels from crest to crest and so many crests a
 // second, coming in to the land; and the long one of the deep.
 const float ROLL = 29.0;
@@ -64,10 +65,10 @@ const float POST_RING = 2.0;
 const float POST_LIFT = 1.5;
 // The lighthouse's beam (PIX-521, Beacon): its lantern in the canvas (xy),
 // the angle it points (z) and its reach (w: 0, none). Where it passes the
-// sea's glints answer: BEACON_GLINTS times as many catch the light, warm.
+// sea's glints answer: a share of BEACON_GLINTS more catch the light, warm.
 global uniform vec4 beacon;
 const float BEACON_HALF = 0.21;
-const float BEACON_GLINTS = 14.0;
+const float BEACON_GLINTS = 0.035;
 
 // How squarely the beam falls on canvas pixel `at`, 0 (off it) to 1.
 float beacon_on(vec2 at) {
@@ -185,8 +186,8 @@ vec3 bed_ink(vec2 px, float level, int tone) {
 	px.y += floor(hash(vec2(floor(px.x / BED_PLACE.x), 4.7)) * BED_PLACE.y);
 	vec2 place = floor(px / BED_PLACE);
 	float found = hash(place + 61.7);
-	vec2 off = floor(px - (place + vec2(0.35, 0.6) + 0.3 * vec2(hash(place + 1.9), hash(place + 7.3))) * BED_PLACE);
-	if (found > 0.55 && value_noise(place / 2.3 + 77.1) > 0.4) {
+	vec2 off = floor(px - (place + vec2(0.42, 0.6) + vec2(0.16, 0.12) * vec2(hash(place + 1.9), hash(place + 7.3))) * BED_PLACE);
+	if (found > 0.45 && value_noise(place / 2.3 + 77.1) > 0.35) {
 		// A clump of weed, its fronds side by side, leaning further towards
 		// their tips.
 		float up = 3.0 - off.y;
@@ -196,9 +197,9 @@ vec3 bed_ink(vec2 px, float level, int tone) {
 		if (across < 1.0 && up >= floor(across * 2.5) && up < (4.0 + 7.0 * found) * (1.0 - across * across) * (0.3 + 0.9 * one)) {
 			return near && fract(one * 7.0) > 0.2 ? INK_GRASS[0] : INK_WATER[max(tone - 1, near ? 2 : 1)];
 		}
-	} else if (found > 0.3) {
+	} else if (found > 0.25) {
 		// A stone and a smaller by it, lit from the upper left.
-		vec2 size = vec2(3.0, 2.0) + 8.0 * (found - 0.3);
+		vec2 size = vec2(3.0, 2.0) + 5.5 * (found - 0.25);
 		vec2 by = off - vec2(size.x + 1.0, 1.0);
 		bool small = length((by + 0.5) / size) < 0.55;
 		if (small || length((off + 0.5) / size) < 1.0) {
@@ -353,7 +354,7 @@ int sea_at(vec2 p, vec2 px, inout vec3 base, out float lift) {
 		vec2 streak = vec2(floor(px.x / 3.0), px.y);
 		float slot = floor(world_time * 1.8 + hash(streak) * 9.0);
 		float beam = beacon_on(px - plane_origin);
-		bool glint = hash(streak + slot * 13.7) > 1.0 - (lift > 0.0 ? 0.02 : 0.0004) * (1.0 + BEACON_GLINTS * beam);
+		bool glint = hash(streak + slot * 13.7) > 1.0 - (lift > 0.0 ? 0.02 : 0.0004) - BEACON_GLINTS * beam;
 		if (!foam && !steep) {
 			foam = pier_posts(px, p - mask_origin);
 		}
