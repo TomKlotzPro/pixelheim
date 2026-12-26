@@ -1,0 +1,13 @@
+# The report line's fields that village.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+crowd | on the town: how many folk stand there, then any two within a cell of each other (id+id) and any on what is set out or off open ground (id@x,y), then the talk marks showing: 17 folk 3 marks (PIX-627)
+fort | on a place someone holds (Hamlet.HELD, Greyhold): who holds it, its houses, the banners hung in their colour, its arms out (racks, harness and dummies) and its paved cells its traffic has worn: turncoats:houses5,red3,arms7,worn35, garrison once Ulla's The Turncoats is handed in (PIX-399)
+hamlet | on a settlement beyond Pixelheim: its look and its dressing counted by how each piece stands: fishing:line1,moored2,stand4,wall3 (PIX-313)
+home | who the story brought home to live in town, by first name: wenna (PIX-255)
+homes | on a settlement beyond Pixelheim: its houses, how many pictures (HouseArt) they wear between them and the lamps by its doors and on its street (a house's lantern, a lamp post; not the lighthouse, a stall or a lodge lit): 3:looks3:lamps3 (PIX-400)
+houses | on the town: its age and the houses standing on it, ruins not counted: 4:17 (PIX-382 step 3)
+hub | on a hub's map: its place, the step it has grown to and what of it stands, drawn: saltmere:3:lighthouse (PIX-324)
+lived | on the town (with the paid pack): its age, the market's stalls, wares and cart, the trades' signs and the planters laid (Yards' sets), and its paved cells its traffic has worn: 4:market23,street3,green11,worn258 (PIX-382 step 4)
+morvax | Morvax on the hero's map: his cell, and bench when he keeps his place by the fountain for good, where no bench is drawn since PIX-627 (PIX-253 step 10)
+rise | with --rise: how far the building on the tour has risen: ruin, rising, built (PIX-264)
+yards | on the town (with the paid pack): its age and its yards and square counted by how each piece stands: 4:flat15,line7,stand61,wall31 (PIX-382)

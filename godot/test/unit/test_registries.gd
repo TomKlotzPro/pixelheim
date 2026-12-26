@@ -1,7 +1,7 @@
 extends GutTest
 ## The registries kept a line each (PIX-356): the harness's flags and report
-## fields and the look book's shots, the core's and every feature's beside
-## its feature.gd (PIX-361). Each merges by union (.gitattributes), so a row
+## fields and the look book's shots, the core's (the report's beside each
+## subject's script) and every feature's beside its feature.gd (PIX-361). Each merges by union (.gitattributes), so a row
 ## both sides of a merge changed comes out twice, once as each side left it;
 ## this refuses a name given twice in any of them, or in the core's and a
 ## feature's both, and a line that isn't a row. And each feature plugs in
@@ -60,9 +60,12 @@ func test_no_map_layer_is_named_twice() -> void:
 		assert_same(view._layers[name], view._feature_layers[name], "%s is a feature's layer, not the core's" % name)
 
 
-## The core's file, then each feature's that has one.
+## The core's file (the report's, one a subject), then each feature's that has
+## one.
 func _paths(file: String) -> PackedStringArray:
 	var paths: PackedStringArray = ["res://scripts/" + file]
+	if file == "harness_report.txt":
+		paths = HarnessReport.SUBJECTS.map(func(subject: GDScript) -> String: return subject.resource_path.get_basename() + ".txt")
 	for feature in Features.all():
 		if FileAccess.file_exists(feature.folder.path_join(file)):
 			paths.append(feature.folder.path_join(file))

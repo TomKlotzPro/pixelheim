@@ -19,8 +19,8 @@ static func all() -> Array[Feature]:
 	return _all
 
 
-## `feature`'s rows of one of the core's registries (`file`, as the core's
-## is named: harness_flags.txt, harness_report.txt), read as the core's
+## `feature`'s rows of one of the core's registries (`file`:
+## harness_flags.txt, harness_report.txt), read as the core's
 ## (HarnessFlags.read_rows), each with its `feature`; none when it has no
 ## such file.
 static func rows(feature: Feature, file: String, columns: PackedStringArray, optional := 0) -> Array[Dictionary]:

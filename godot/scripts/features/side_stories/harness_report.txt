@@ -1,5 +1,5 @@
 # The side stories' report fields (PIX-584, PIX-623): `field | says`, as the
-# core's (scripts/harness_report.txt), which they join after its head, by
+# core's (scripts/harness_fields/), which they join after its head, by
 # name; each field's function is `field_<name>(report)` in feature.gd.
 answers | the answers a question open now offers, each with what it pays: Leave the tree be (40 gold, 15 XP) / Fell her for Pixelheim (160 gold, 8 XP) (PIX-623)
 guests | who an answer sent into a pack on this map and what they carry, name:item: Snikt:branns_lunch (PIX-623, Choices.guest)

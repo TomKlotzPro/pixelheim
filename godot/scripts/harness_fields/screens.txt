@@ -1,0 +1,25 @@
+# The report line's fields that screens.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+open | the screens and conversations open over the world, by script name, or none
+ascension | with rankup: the ascension's beat, closed once it's gone (PIX-244)
+cards | with --slots: what each slot's card on the saves screen shows: hero, backup (the save before, its last unreadable), damaged, newer or empty (PIX-303)
+carry | while the pack is open: what the doll's weight bar says, carried/what the hero can carry, over (the bar red, overloaded) past it: 219/156 over (PIX-626)
+creation | hero creation's role and the starting skill read, of how many: rogue skill 1/3 (PIX-391)
+dest | the waypoint the map's list has chosen, while the map is open (PIX-241)
+firstnight | hero creation's first night: play or skip (PIX-228)
+help | while Options are open: the line under the rows, what the chosen row does or what the tab holds (PIX-550)
+maps | the maps drawn on the map's page, while the map is open: 7 on the Reach's with every region found (PIX-269)
+motes | with rankup: the ascension's motes and sparks flying (PIX-244)
+page | the map's page, while the map is open (PIX-266)
+pauseline | the pause menu's line under its title while it's open: when the game last saved, Saved 12 s ago (PIX-302 step 4)
+reading | while a ledger's or a counter's card, or a page's description (the pack's, the journal's, the Skills page's: PIX-484), holds more words than it shows: how far it is paged of how far it goes, keyed when the footer names the keys that page it, and pad when those are the pad's caps: 172/236 keyed pad (PIX-477, PIX-483, PIX-487)
+status | while the town's ledger is open: the line under its card - where what the chosen row asks grows, or what its last act said: Marsh Reed: the Sunken Marsh. (PIX-560)
+story | the main story's hollow diamond on the map's page, while something else is followed (PIX-253)
+tab | with station: the tab the counter opened on (PIX-234); while Options are open: the tab they show, then the row chosen once the keys are down among its rows: display row Rim light (PIX-546)
+titlebeat | with --title-at: the beat the title's entrance is held at (rise, strike, menu), or settled once it is over or skipped (PIX-392)
+titleline | the title's note under its menu, by what it's about: slot (the slot in hand: unreadable, or its hero the save before, PIX-303), full (New Game with no slot free, PIX-316) or private (a browser that keeps no saves, PIX-200)
+titlescene | while the title is up: its painting's hour, by name and as hours.png's row it is nearing, and how many of its lamps are lit: dusk 1.00 lamps 24/35
+top | the screen drawn on top when one is opened over another (the title's Options); two sharing the top layer read a=b
+tracked | the quest or bounty followed, while the journal is open or one is (PIX-239)
+verdict | in the pack: its gear against what's worn, as its rows are marked, best news first: better 2 mixed 1 same 1 worse 1
+works | while the town's ledger is open: the works out on the roads it offers, by id: waystation_saltmere (PIX-322)

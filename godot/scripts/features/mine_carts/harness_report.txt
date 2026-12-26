@@ -1,4 +1,4 @@
 # The mine's carts: `field | says`, as the core's
-# (scripts/harness_report.txt), which it joins after its head, by name; its
+# (scripts/harness_fields/), which it joins after its head, by name; its
 # function is `field_carts(report)` in feature.gd.
 carts | on a floor with mine carts: where each stands along its rail, of how many cells past the first (rumbling, going while it's sent, buried while its boss's roof holds), the rocks left on the rails, the runs begun and how often they bowled over the hero, foes and the companion this visit (10/10 0/6 rocks 1 runs 1 bowled 0 2 0)

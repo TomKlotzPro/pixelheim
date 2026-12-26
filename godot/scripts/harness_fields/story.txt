@@ -1,0 +1,17 @@
+# The report line's fields that story.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+barred | the way the story keeps shut that stopped the hero on this run: mountain or vault (PIX-257)
+book | in a room with a book drawn on a table: shut while its letter's answer waits, else open (PIX-348)
+chapter | a chapter card's chapter, while it's up (PIX-253)
+continued | the honest card where the story runs out, while it's up: the chapter it waits on (PIX-253 step 8)
+credits | the credits' last line while they roll (PIX-253 step 10)
+ending | the ending this hero chose for Morvax once it has played: home or stay (PIX-253 step 10)
+feats | the feats done, by id, once any is (PIX-257)
+gate | the gate the story keeps shut that said its line on this run (PIX-254)
+newcomer | with newcomer: how far chapter 1 got (PIX-592) - slimes, the reed's cell with the hero's level and health as it was picked and the highest level of the foes in sight of it, herb, each quest handed in, fell
+next | the main quest's next step, by id, once the Night of Ash is over: shield (PIX-255)
+rose | a chapter's page, how far its book rose coming in (PIX-253)
+said | what a villager is saying: the open conversation's page, or the greeting over a counter (PIX-443)
+scene | the story scene playing over the world, by id: bells_dawn (PIX-253 step 9), vault_door (PIX-257)
+speaker | who the open conversation is with, by id: innkeeper (PIX-283)
+tour | while a tour shows the town or a hub what's new: the caption at its stop (PIX-324)

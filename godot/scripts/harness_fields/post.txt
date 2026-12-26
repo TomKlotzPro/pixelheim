@@ -1,0 +1,14 @@
+# The report line's fields that post.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+delivered | Maren's letters delivered, once any is out (PIX-253)
+letteropen | on the journal's Letters page: the letter open to read, by its number, and how many there are: 3/5
+letters | Maren's letters in the pack, once any is out (PIX-253)
+mapped | the Post's roads drawn in gold on the map's page while the map is open, by place: saltmere,blackiron (PIX-322)
+post | once the Pixelheim Post is open: standing when its box is drawn on this map, then the pieces in the box this morning, in the satchel and delivered, and while the map is open the addressees it marks on its page: standing,box:0,bag:2,sent:1,marked:1 (PIX-320)
+posthouse | on the square once the post house is built: standing when it's drawn behind the box (PIX-325)
+read | on the journal's Letters page: the letters it reads (PIX-253)
+routes | once the Post has carried anything along a road: each route by place, the pieces it has carried, and signs once its signposts stand, offered while its waystation is on the board, built once it stands: saltmere:6:signs:offered,blackiron:2 (PIX-322)
+signposts | the signposts standing at the forks of the Post's roads on this map, by fork: gate,saltmere_fork (PIX-322)
+stamps | once the courier's book has a page stamped: its places stamped, in the book's order: town,saltmere (PIX-321)
+tally | on Morvax's forge: the red strokes after his wall's newest row, one for each of the courier's ember lamps: fresh:4 (PIX-325)
+waystations | the waystations standing on this map, by their road's place, each lit when its ember lamp burns (at night) or cold: saltmere:lit (PIX-322)

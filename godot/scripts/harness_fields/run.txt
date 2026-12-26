@@ -1,0 +1,20 @@
+# The report line's fields that run.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+save | where the save stands: its map and cell (a dungeon floor's stays at the gate)
+draws | draw calls in the frame
+paused | whether the world is held still
+ahead | with ahead: how many frames the last door's map took to draw ahead (PIX-616)
+beside | with seamless: the maps drawn beside the hero's, by id, or none (PIX-269)
+change | with fades: how the last change of scene looked: dissolve, dark or cut, or seamless for a line walked over (PIX-269)
+clock | with sleep: the clock the hero woke at (PIX-246)
+cpu | with cpu: what a frame cost the CPU from the map settled to the report, ms median/95th percentile, headless too: 0.90/1.20 (PIX-355)
+dark | with fades: what's left of a fade from the dark (PIX-238)
+day | with --day: the day (PIX-250)
+frames | with crossing: the walk's frames, the most work and the 99th percentile in ms: 240 max 3.1 p99 2.4 (PIX-269)
+free | with launch: the slot New Game makes its hero in, 0 when none is free (PIX-303: never one holding a save the game can't read)
+music | with fled or music: the track playing (PIX-251), ashnight while the Night of Ash runs (PIX-498)
+overflow | with overflow: pieces of an open screen running off the canvas (Solid Ground), or its words on the HUD's dock, clock or quill (PIX-346)
+paced | with cpu: cpu='s median frame in rounds of a fixed piece of work timed between the frames (PerfProbe.Pace), which the runner's speed doesn't move: 5.80 (PIX-445)
+rooms | with rooms: what the rooms are drawn from (paid or none), how many of them have walls and a floor, and those with a stair down: paid walled 9/9 stairs keep,observatory (PIX-318)
+saves | with seamless: the saves crossing lines made (once for crossing back and forth, PIX-269)
+soundtrack | with music: the soundtrack chosen (Options: Soundtrack) and the file playing for the track: orchestral orch_town.ogg

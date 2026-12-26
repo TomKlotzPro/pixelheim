@@ -1,11 +1,8 @@
 extends GutTest
-## The harness's report line (PIX-273): every field in one table, the head
-## first and the rest by name, each written by its own function in the
-## table's order; harness.gd writes no field itself, and every field a
-## release flow expects is in the table. Each branch used to add its field
-## to the end of one print in harness.gd, so any two at once conflicted
-## there, and a flow anchored on the line's end (`packs=...$`) broke when a
-## field came after it.
+## The harness's report line (PIX-273): every field in its subject's or its
+## feature's table, the head first and the rest by name, each written by its
+## own function in its table's order; the harness writes no field itself, and
+## every field a release flow expects is there.
 
 ## The fields every run shows, first, as the line always began.
 const HEAD := ["map", "cell", "hp", "gold", "save", "draws", "paused", "open", "night", "mobs"]
@@ -29,7 +26,7 @@ func test_no_field_is_declared_twice() -> void:
 
 func test_the_head_comes_first_then_the_rest_by_name() -> void:
 	var fields := _fields()
-	assert_eq(HarnessReport.HEAD, HEAD.size())
+	assert_eq(HarnessReport.HEAD, HEAD)
 	assert_eq(fields.slice(0, HEAD.size()), HEAD, "every run's fields open the line, as they always did")
 	var rest := fields.slice(HEAD.size())
 	var by_name := rest.duplicate()
@@ -38,24 +35,24 @@ func test_the_head_comes_first_then_the_rest_by_name() -> void:
 
 
 func test_each_field_has_its_function_in_the_tables_order() -> void:
-	# The core's in harness_report.gd; a feature's in its feature.gd, given
-	# the report (PIX-361).
-	var sources := {"": FileAccess.get_file_as_string("res://scripts/harness_report.gd")}
+	# A subject's in its own script; a feature's in its feature.gd, given the
+	# report (PIX-361).
+	var sources := {}
 	var lasts := {}
 	for row: Dictionary in HarnessReport.table():
 		var field: String = row["field"]
-		var script := String(row["feature"].folder.path_join("feature.gd")) if row.has("feature") else ""
+		var script := String(row["feature"].folder.path_join("feature.gd") if row.has("feature") else row["subject"].resource_path)
 		if not sources.has(script):
 			sources[script] = FileAccess.get_file_as_string(script)
-		var head := "\nfunc field_%s(report: HarnessReport) -> String:" if script != "" else "\nfunc field_%s() -> String:"
+		var head := "\nfunc field_%s(report: HarnessReport) -> String:" if row.has("feature") else "\nfunc field_%s() -> String:"
 		var at: int = sources[script].find(head % field)
-		assert_gt(at, -1, "field_%s() writes %s= (%s)" % [field, field, script if script != "" else "harness_report.gd"])
-		assert_gt(at, lasts.get(script, -1), "field_%s() stands where %s stands in its harness_report.txt" % [field, field])
+		assert_gt(at, -1, "field_%s() writes %s= (%s)" % [field, field, script])
+		assert_gt(at, lasts.get(script, -1), "field_%s() stands where %s stands in its table" % [field, field])
 		lasts[script] = at
-	assert_gt(sources.size(), 1, "a feature's fields were checked")
+	assert_gt(sources.size(), HarnessReport.SUBJECTS.size(), "the subjects' fields were checked, and the features'")
 	for script: String in sources:
 		for found in RegEx.create_from_string("\\nfunc field_(\\w+)\\(").search_all(sources[script]):
-			assert_true(HarnessReport.has(found.get_string(1)), "field_%s() has its row in a harness_report.txt" % found.get_string(1))
+			assert_true(HarnessReport.has(found.get_string(1)), "field_%s() has its row (%s)" % [found.get_string(1), script])
 
 
 func test_the_line_joins_the_fields_with_text_in_the_tables_order() -> void:
@@ -73,13 +70,13 @@ func test_the_harness_writes_no_field_itself() -> void:
 	assert_false(source.contains("screenshot saved"), "harness.gd prints HarnessReport.line()")
 	assert_null(RegEx.create_from_string("\" [a-z_]+=%").search(source), "no ` name=%s` piece of a line built by hand")
 	assert_null(RegEx.create_from_string("\\w+_report \\+?= ").search(source), "no line of fields kept beside the report")
-	var report := FileAccess.get_file_as_string("res://scripts/harness_report.gd")
+	var fields := "".join(HarnessReport.SUBJECTS.map(func(subject: GDScript) -> String: return FileAccess.get_file_as_string(subject.resource_path)))
 	var notes := RegEx.create_from_string("report\\.note\\(\\s*\"(\\w+)\"").search_all(source)
 	assert_gt(notes.size(), 3, "the notes were found")
 	for found in notes:
 		var field := found.get_string(1)
-		assert_true(HarnessReport.has(field), "%s (noted in harness.gd) is in harness_report.txt" % field)
-		assert_true(report.contains("return noted(\"%s\")" % field), "field_%s() reads its note" % field)
+		assert_true(HarnessReport.has(field), "%s (noted by the harness) is a field" % field)
+		assert_true(fields.contains("return report.noted(\"%s\")" % field), "field_%s() reads its note" % field)
 
 
 func test_every_field_a_flow_expects_is_in_the_table() -> void:
@@ -97,6 +94,6 @@ func test_every_field_a_flow_expects_is_in_the_table() -> void:
 		if parts.size() != 4:
 			continue
 		for found in named.search_all(parts[2].strip_edges()):
-			assert_true(HarnessReport.has(found.get_string(1)), "%s= (expected by %s) is in harness_report.txt" % [found.get_string(1), parts[0].strip_edges()])
+			assert_true(HarnessReport.has(found.get_string(1)), "%s= (expected by %s) is a field" % [found.get_string(1), parts[0].strip_edges()])
 			checked += 1
 	assert_gt(checked, 150, "the flows' fields were checked")

@@ -1,5 +1,5 @@
 # The sea cave's tide: `field | says`, as the core's
-# (scripts/harness_report.txt), which it joins after its head, by name; their
+# (scripts/harness_fields/), which it joins after its head, by name; their
 # functions are in feature.gd.
 flood | in the Tidecaller's grotto: the sea over its rim in the second half of its fight (dry, told, then the tide's own phases) and how often it left it on dry sand (fall stranded 1)
 tide | on a floor the sea comes into: its phase (low, rise, high, fall), the channels' cells, the rafts', how the rafts lie (moored, askew, away) and how often the hero and the foes were washed ashore this visit (high 18 4 moored washed 1 0)

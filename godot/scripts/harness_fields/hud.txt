@@ -1,0 +1,19 @@
+# The report line's fields that hud.gd writes (HarnessFields), a line each:
+# `field | says`, in the order of its functions.
+bossbar | the boss bar across the top: its foe's share of health while it shows, or none once it has gone; on a fight or a boss's floor (PIX-288)
+card | the card naming the place the hero has come to, while it's up (PIX-269)
+dockmenu | the dock's menu while it's open (PIX-388): its lines shown, in order (a screen by its name, skill4-6 for a pad), the one chosen in brackets, then fits (on the canvas, above the dock) or off: inventory,map,[stats],skills,codex,journal fits
+floats | what floated up from where it was won, merged, when anything did (PIX-245)
+gather | while the lead is to gather something: the Next line, then @ and where its mark stands - patch (on a patch of it ready today), bare (on a cell with none) or none (no mark) - and, while the map is open, named or unnamed: whether the page writes the place the line names, and arrowed while the quest arrow stands over it on the screen (PIX-689): The inn and the homes, on the projects board: 150g and Marsh Reed - The Sunken Marsh (0/3) @patch (PIX-560)
+hint | the first-time hint on the battle log's line, showing or waiting there, by the id it's seen by, or held:<id> while one is held back (PIX-341: never over a boss's entrance)
+hudclash | while a title card, the battle log (a hint is one of its lines), the arrow, the E prompt or anything rising over the world shows: the words on the screen that overlap, as pairs (card, float, log, arrow, bar, next, plate, and the hero under a card, or within Hud.ARROW_CLEAR of the arrow: PIX-464; prompt against float, the hero, the Next line, sign and dock alone: PIX-465, PIX-590, PIX-692; sign, a door's plate, against float, card, prompt and the Next line alone: PIX-669, PIX-689; dock, a corner's piece, and clock against all but float), or none (PIX-345: the Victory card on a boss's win, a hint pushed over the hero, the arrow on a floor's name; PIX-462: the arrow on the hero at a floor's first step): none
+log | the battle log's words: the line showing, then each waiting its turn after "waiting:", by " / " (PIX-633): The Seam Warden strikes the pillars - the roof is coming down! / waiting: The Blackiron Shafts, floor 3 of 3
+logged | with floats: the lines the battle log showed (PIX-245)
+nextline | while a message's plate or a boss's bar is up: the Next line, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)
+nextsays | the words of the Next line, as drawn now (PIX-657: « Hand it in to Innkeeper Sela » stood under « Quest complete » until the next E): Ask Sela the innkeeper for work - Pixelheim
+plate | the message's plate over the dock while it's up: its tag, or its words when it has none: Level up (PIX-378: never under a boss's Victory card)
+prompt | the E prompt while it shows: shown over the faced spot, shown over <id> over a villager (PIX-690: facing the board, it stood over Pip) (PIX-465: it waits while a word rises through it, and comes back)
+quill | the quill by the clock: the times it wrote of the saves made this session (moments write, the quiet autosaves don't), and slept when the last was a night's sleep, Saved under it: 1/3 slept (PIX-302 step 4)
+skillfx | the skills' and weapons' strips asked for on this visit, each once, in order, then how many sprites were drawn (none with motion reduced, the soft glow in their place): fireball,fire_burst drawn 2 (PIX-396)
+skillrow | the HUD's skills and potions by the Menu: shown, resting (faded away in calm play, HudDock.rests) or fading between the two
+toast | the battle log's line on the screen (PIX-343): its boxes, their lines, and fits, or what's wrong: off (the screen), tracker (on the objective's line), dock, plate (the message plate up too), arrow (the quest arrow drawn over it): 1 box, 1 line, fits; hidden while a conversation or screen holds the world (PIX-484)
