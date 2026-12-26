@@ -328,7 +328,8 @@ static func _plan_streets(view: MapView) -> void:
 static func _ground_pieces(view: MapView) -> void:
 	if not view.skyline.is_empty():
 		for cell: Vector2i in view.skyline["objects"]:
-			PunyTerrain.place(view._objects_layer, cell, view.skyline["objects"][cell])
+			var thing: String = view.skyline["objects"][cell]
+			SettlementsLayer._lay(view, HamletArt.texture(thing), Vector2(cell * TILE) + HamletArt.corner(thing))
 	for layer: TileMapLayer in view._rampart_layers:
 		var scorched := layer == view._rampart_layers[-1]
 		for cell: Vector2i in view.rampart["pieces"]:

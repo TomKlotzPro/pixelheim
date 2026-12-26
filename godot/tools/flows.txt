@@ -62,7 +62,7 @@ lamps-dusk | --map town --at 40,13 --hour 19:30 | lamplight=posts [1-9]\d*/[1-9]
 lamps-dark | --map town --at 40,13 --hour 20:30 | lamplight=posts ([1-9]\d*)/\1 panes \d+ flames 0 beams 0 | town night
 # At half past seven some street lamps burn already (one by one, PIX-574),
 # their pools with them; the night's shadows wait for the night.
-pools-dusk | --map town --town-tier 4 --at 40,24 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps [1-9]\d* feet [1-9]\d* walls [1-9]\d* | town night
+pools-dusk | --map town --town-tier 4 --at 40,27 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps [1-9]\d* feet [1-9]\d* walls [1-9]\d* | town night
 # Through the nearest door into one of its rooms (PIX-129).
 portal | --map town portal | map=town_.* | town travel
 # A shoulder over a door (PIX-434): two steps along the wall stop the hero
@@ -79,9 +79,7 @@ streets-hamlet | --map town --town-tier 1 --at 40,12 | map=town street=worn | to
 streets-village | --map town --town-tier 2 --at 40,12 | map=town street=gravel | town
 streets-town | --map town --town-tier 3 --at 40,12 | map=town street=cobbles | town
 streets-city | --map town --town-tier 4 --at 36,22 | map=town street=sandstone | town
-streets-fountain | --map town --town-tier 4 --at 39,24 | map=town street=basket | town
 streets-square-town | --map town --town-tier 3 --at 36,22 | map=town street=mossy | town
-streets-square-border | --map town --town-tier 3 --at 32,22 | map=town street=setts | town
 # The river's bank below the south street at every age (PIX-390): the hero
 # stands on the grass between the kerb and the water, unpaved, and no
 # street cell on the map has water at a side.
@@ -126,9 +124,9 @@ hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=
 log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
 # Pixelheim's yards and square by its age (PIX-382): what each household
-# keeps by its house, the square's rims, the City's bunting lit at night.
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,stand25 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line4,stand68,wall1 | town night
+# keeps by its house, the square's oak, the City's garlands lit at night.
+yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,on1,stand26 | town
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,hung2,line3,on1,stand68,wall1 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
@@ -137,7 +135,7 @@ yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:
 lived-hamlet | --map town --town-tier 1 --at 49,25 | map=town lived=1:market1,street0,green0,worn0 | town
 lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market1,street0,green0,worn122 | town
 lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market3,street2,green5,worn188 | town
-lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market4,street3,green9,worn258 | town night
+lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market4,street3,green9,worn264 | town night
 # Pixelheim grows with each age (PIX-382 step 3): every age stands more
 # houses than the one before (the Town and the City stood the same 13
 # before): the Ashes' hall alone, the

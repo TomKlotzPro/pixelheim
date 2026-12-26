@@ -155,6 +155,20 @@ func test_the_town_at_night_with_the_five_lanterns() -> void:
 	GameState.progression.story_seen.erase(FirstLamp.SCENE)
 
 
+## A festival's night, its tents, its fire and its garlands on the square.
+func test_a_festivals_night() -> void:
+	GameState.progression.prologue = Prologue.DONE
+	var before: Dictionary = GameState.settlement.festival
+	for tier in range(1, Town.MAX_TIER + 1):
+		GameState.settlement.town_tier = tier
+		var projects := Town.projects_through(tier)
+		GameState.settlement.projects.assign(projects)
+		GameState.settlement.festival = {"until": GameState.world.steps + 60.0, "age": tier}
+		assert_true(GameState.holdings.festival_on())
+		_check("a festival at age %d" % tier, _drawn(MapData.load_tiered("town", projects, 1)))
+	GameState.settlement.festival = before
+
+
 ## The village seen from the Reach at every age (PIX-311): its lamps stand
 ## close there, small, and at the City age a light to each crowded one of
 ## the ground's blocks with fifteen.

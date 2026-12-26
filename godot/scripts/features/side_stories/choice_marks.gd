@@ -70,7 +70,7 @@ func _stand(view: MapView, mark: Dictionary) -> void:
 			view.actors.add_child(door)
 			block(view, cell)
 		"letter":
-			var lying := PatchesLayer.pickup(ItemIcons.texture("oak_letter"), cell, 1.0)
+			var lying := PatchesLayer.find("oak_letter", cell)
 			var glint := AnimatedSprite2D.new()
 			glint.sprite_frames = AshRuins.glint_frames()
 			glint.centered = false

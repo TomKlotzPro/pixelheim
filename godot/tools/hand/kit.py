@@ -104,6 +104,8 @@ PAINTBOX = {
     'oldhide': ['2c2740', '494452', '686459', '888271', 'aaa48c', 'cfcab0'],
     # wood the sea and the rain have washed grey (things_harbour.py)
     'drift':   ['33283f', '55434d', '7a665f', 'a08a74', 'c5b18f', 'e6d8b6'],
+    # the village's wood: years of weather, no orange left in it (things_village.py)
+    'oak':     ['34223a', '52363e', '735046', '967054', 'ba966e', 'ddc294'],
     # paint on a house after ten winters: red lead and woad (masonry.py); tone for tone 'red' and 'blue'
     'madder':  ['451f38', '6f2d3e', '9a4343', 'bd6450', 'dfa27a'],
     'woad':    ['28295a', '39508a', '5580ac', '88b0ca', 'c8e0e2'],

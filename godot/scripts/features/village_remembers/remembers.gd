@@ -34,21 +34,24 @@ const CHIN_AND_TAIL: Array[Rect2i] = [Rect2i(12, 28, 24, 16), Rect2i(68, 28, 18,
 ## The ash he heaped up catches the light down and right of the bed.
 const LIP := Vector2i(1, 2)
 ## The stones where he left off pushing, short of the road: [pixel, piece,
-## turned round]. The field's own (AshLand's boulder at half its size, 0; a
-## pair of loose stones, 1; one of the two, 2).
+## turned round]. Our own (`ash_stone_1` to `_3`): a stone, 0; a pair, 1; a
+## chip, 2.
 const STONES: Array[Array] = [
 	[Vector2i(6, 19), 0, false], [Vector2i(11, 11), 1, false], [Vector2i(3, 30), 2, false], [Vector2i(4, 41), 0, false], [Vector2i(12, 45), 2, true],
 	[Vector2i(27, 5), 1, true], [Vector2i(35, 7), 0, false], [Vector2i(41, 2), 2, false], [Vector2i(55, 6), 0, false], [Vector2i(62, 8), 2, true], [Vector2i(66, 3), 0, true],
 	[Vector2i(90, 5), 2, false], [Vector2i(95, 10), 0, false], [Vector2i(97, 18), 1, true], [Vector2i(94, 32), 2, true], [Vector2i(88, 39), 0, false],
 ]
-const LOOSE_STONES := 703
-## Where the third of the five lanterns stands once they are left on the
-## square: on their nights it is on the way to the hall's door, so it goes to
-## that way's end, before the fountain.
-const THIRD := Vector2i(40, 23)
+## Where the five lanterns stand once they are left on the square: on a ring
+## of its floor, from the fountain's west round behind it to the east. Clear
+## of the way down from the hall's door, of where one reads the boards and of
+## who stands about (test_village_remembers).
+const ARC: Array[Vector2i] = [Vector2i(36, 23), Vector2i(38, 21), Vector2i(42, 21), Vector2i(44, 23), Vector2i(44, 25)]
 ## The five lanterns' one light, as bright on the ground as one each: how far
-## it reaches, in pixels, how much further across, and how strong it is.
-const ROW_LIGHT := 54.0
+## it reaches, in pixels, the cell it stands on (short of the hall's front,
+## which has lights enough: test_night_light), how much further it goes
+## across, and how strong it is.
+const ROW_LIGHT := 80.0
+const ROW_MIDDLE := Vector2i(40, 23)
 const ROW_WIDE := 1.25
 const ROW_ENERGY := 0.6
 
@@ -120,7 +123,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		slices.add("remembers", func() -> void:
 			# One light for the five: with one each, too many reach the hall's
 			# front (test_night_light).
-			var light := Lights.make(Vector2(0, -10), ROW_LIGHT, Lights.LANTERN, ROW_ENERGY, true)
+			var light := Lights.make(MapView.center(ROW_MIDDLE), ROW_LIGHT, Lights.LANTERN, ROW_ENERGY, true)
 			light.scale.x = ROW_WIDE
 			light.add_to_group("decor")
 			for i in row().size():
@@ -128,16 +131,13 @@ func build(view: MapView, slices: Slicer) -> void:
 				post.position = MapView.center(row()[i])
 				view.actors.add_child(post)
 				block(view, row()[i])
-				light.position += post.position / row().size()
 			view.actors.add_child(light)
 			show_dragon(view, dragon_up(GameState.progression, GameState.settlement, GameState.world.steps)))
 
 
 ## The cells of the five lanterns left on the square.
 static func row() -> Array[Vector2i]:
-	var cells := Town.lanterns()
-	cells[2] = THIRD
-	return cells
+	return ARC
 
 
 ## Whether the five lanterns are left on the square of `view`: Morvax has his
@@ -194,9 +194,8 @@ static func hollow_texture() -> Texture2D:
 		for flank in FLANKS:
 			deepest.append(flank.grow_individual(-9, -8, -9, -8))
 		_lay(image, Color(GroundDetail.INKS["K"], 0.34), deepest)
-		var pieces := _stones()
 		for stone: Array in STONES:
-			var piece: Image = pieces[stone[1]].duplicate()
+			var piece := HamletArt.picture("ash_stone_%d" % (stone[1] + 1))
 			if stone[2]:
 				piece.flip_x()
 			image.blend_rect(piece, Rect2i(Vector2i.ZERO, piece.get_size()), stone[0])
@@ -247,21 +246,3 @@ static func _both(one: Image, other: Image) -> Image:
 	return mask
 
 
-## The field's stones greyed by the ash, by STONES' numbers.
-static func _stones() -> Array[Image]:
-	var cut: Array[Image] = []
-	for tile: int in [AshLand.BOULDER, LOOSE_STONES]:
-		# A copy: headless, get_image() hands back the shared tile itself.
-		var stone: Image = PunyTerrain.sheet().tile_texture(tile).get_image().duplicate()
-		stone.convert(Image.FORMAT_RGBA8)
-		for y in stone.get_height():
-			for x in stone.get_width():
-				var ink := stone.get_pixel(x, y)
-				if ink.a > 0.0:
-					stone.set_pixel(x, y, Color(ink.v * 0.95, ink.v * 0.9, ink.v * 0.86, ink.a))
-		cut.append(stone)
-	cut[0].resize(cut[0].get_width() / 2, cut[0].get_height() / 2, Image.INTERPOLATE_NEAREST)
-	for i in 2:
-		cut[i] = cut[i].get_region(cut[i].get_used_rect())
-	cut.append(cut[1].get_region(Rect2i(0, 2, 6, 5)))
-	return cut

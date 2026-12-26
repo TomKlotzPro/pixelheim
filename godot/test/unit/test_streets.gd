@@ -2,9 +2,8 @@ extends GutTest
 ## Pixelheim's streets show its age (PIX-307): trodden dirt in the Ashes and
 ## the Hamlet, gravel from the Village, Upper Street and the gate road
 ## cobbled in the Town, and in the City every street cobbled, the square and
-## the avenue to the gate in sandstone. The square laid by a mason (PIX-522):
-## mossy flags in a border course of setts from the Town, the City's inlay
-## of basket weave round the fountain and in from its ways. Greyhold's
+## the avenue to the gate in sandstone. The square is one floor painted
+## whole, its rings opening out from the fountain. Greyhold's
 ## courtyard is flagged and its paths cobbled; the Frostgate's road cobbled
 ## up to its observatory's flagged yard. Paving is only drawn: it covers
 ## open ground and never touches the grid.
@@ -41,7 +40,7 @@ func test_each_age_paves_its_own_streets() -> void:
 	assert_eq(ages[4].get(HEARTH_LANE), "cobbles", "the City cobbles every street")
 	assert_eq(ages[4].get(SQUARE), "sandstone", "its square in sandstone")
 	assert_eq(ages[4].get(GATE_ROAD), "sandstone", "and its avenue to the gate")
-	assert_eq(ages[4].get(BY_THE_FOUNTAIN), "basket", "basket weave round the fountain")
+	assert_eq(ages[4].get(BY_THE_FOUNTAIN), "sandstone", "up to the fountain")
 	for tier in range(2, Town.MAX_TIER + 1):
 		assert_ne(ages[tier], ages[tier - 1], "age %d draws its own paving" % tier)
 		for cell: Vector2i in [OUTSIDE, FARM_TRACK]:
@@ -88,68 +87,49 @@ func test_the_traffic_wears_the_busiest_streets_by_age() -> void:
 		assert_true(fort_worn[Vector2i(37, 20)] and fort_worn[Vector2i(30, 18)], "and worn as a square's ways at age %d" % tier)
 
 
-## The square laid by a mason (PIX-522): from the Town a border course of
-## setts on its outer ring and nowhere else, the flags inside; in the City a
-## rosette of basket weave round the fountain and a line of it one cell wide
-## from the hall's door, through the border course from the door's step
-## (Tom, 2026-12-14: a cell long between the border and the rosette, it was
-## an arch in the sandstone; the review: the lines from the sides led
-## nowhere, the east one at grass and stalls, the west one lopsided), the
-## sandstone between. No brick mat: nothing on the square but its flags, its
-## border and its inlay.
-func test_the_square_has_a_border_and_an_inlay() -> void:
+## The square is one floor painted whole (tools/hand/square.py): no frame, no
+## mat, no line of another stone (Tom: "ugly", boxes in boxes). Its picture
+## lies over all of the square and out into every way that comes to it, so
+## no street stops on a ruled line, and the stones the shader lays leave its
+## cells to it.
+func test_the_square_is_one_painted_floor() -> void:
 	var grid := _town()
 	var square := Rect2i(32, 20, 17, 9)
-	var ring := func(cell: Vector2i) -> bool: return not square.grow(-1).has_point(cell)
-	var step := Vector2i(40, 20)
 	for tier in range(Town.MAX_TIER + 1):
+		var floor_: Dictionary = Streets.floor_of("town", tier)
+		assert_eq(floor_.is_empty(), tier < 2, "age %d: a floor from the Village" % tier)
+		if floor_.is_empty():
+			continue
+		assert_eq(floor_["rect"], square, "age %d: the square's cells are its own" % tier)
 		var paved := Streets.plan("town", grid, tier)
-		for y in range(square.position.y, square.end.y):
-			for x in range(square.position.x, square.end.x):
-				var cell := Vector2i(x, y)
-				if not paved.has(cell) or tier < 3:
-					continue
-				var look: String = paved[cell]
-				if ring.call(cell):
-					assert_eq(look, "basket" if tier == 4 and cell == step else "setts", "age %d: the border course at %s" % [tier, cell])
-				else:
-					assert_has(["mossy", "sandstone", "basket"] if tier == 4 else ["mossy"], look, "age %d: inside the border at %s" % [tier, cell])
-		assert_false(paved.values().has("basket") and tier < 4, "age %d lays no inlay before the City" % tier)
-	var city := Streets.plan("town", grid, Town.MAX_TIER)
-	for cell: Vector2i in [step, Vector2i(40, 21), Vector2i(38, 22), Vector2i(43, 27)]:
-		assert_eq(city.get(cell), "basket", "the inlay at %s" % cell)
-	for cell: Vector2i in [Vector2i(39, 21), Vector2i(33, 25), Vector2i(33, 27), Vector2i(37, 25)]:
-		assert_eq(city.get(cell), "sandstone", "sandstone beside the inlay at %s" % cell)
-	for cell: Vector2i in [Vector2i(44, 24), Vector2i(47, 24), Vector2i(33, 26), Vector2i(37, 26)]:
-		assert_eq(city.get(cell), "sandstone", "no line east or west: one line, from the hall's door, at %s" % cell)
+		var looks := {}
+		for cell: Vector2i in paved:
+			if square.has_point(cell):
+				looks[paved[cell]] = true
+		assert_eq(looks.size(), 1, "age %d: one paving, no border and no inlay" % tier)
+		var picture := (load(floor_["art"]) as Texture2D).get_image()
+		var over := Rect2i(floor_["at"], picture.get_size() / 16)
+		assert_true(over.encloses(square.grow(1)), "age %d: it runs out past the square" % tier)
+		# The avenue, the west lane and the two streets down to it: its flags
+		# run into each from the Town (the Village only rings its well site).
+		for mouth: Rect2i in [Rect2i(39, 29, 3, 1), Rect2i(31, 26, 1, 2), Rect2i(31, 19, 3, 1), Rect2i(47, 19, 3, 1)]:
+			assert_true(paved.has(mouth.get_center()), "age %d: a way meets it at %s" % [tier, mouth])
+			var stones := picture.get_region(Rect2i((mouth.position - over.position) * 16, mouth.size * 16))
+			assert_true(tier < 3 or stones.get_used_rect().has_area(), "age %d: its flags run into the way at %s" % [tier, mouth])
 
 
-## The fountain stands on its paving, centred (PIX-364). The grid marks one
-## cell "well" and the basin is 2x2 from it, so a Village paving round that
-## one cell kerbed a one-cell square under the basin's top-left quarter.
-## Whatever the square lays under and round it apart from its own paving (a
-## hole, the City's rosette) is centred on the basin within an art pixel.
-func test_the_fountain_sits_on_its_base() -> void:
+## The fountain stands at the heart of the rings (PIX-364: a kerb once lay
+## under a quarter of its basin): the picture's middle is the steps'.
+func test_the_fountain_sits_at_the_heart_of_the_rings() -> void:
 	var grid := MapData.load_tiered("town", ["fountain"], 1).grid
 	var fountain: Dictionary = PunyProps.plan(grid)["props"].filter(func(p: Dictionary) -> bool: return p["kind"] == "fountain")[0]
-	var cell: Vector2i = fountain["cell"]
-	var basin := Rect2(Vector2(cell * 16), Vector2.ZERO)
+	var steps := Rect2(Vector2(fountain["cell"] * 16), Vector2(16, 16))
 	for covered: Vector2i in fountain["covers"]:
-		basin = basin.merge(Rect2(Vector2(covered * 16), Vector2(16, 16)))
-	var bases := 0
-	for tier in range(Town.MAX_TIER + 1):
-		var paved := Streets.plan("town", grid, tier)
-		var square: String = paved.get(cell + Vector2i(-5, -2), "")
-		var base := Rect2()
-		for y in range(cell.y - 2, cell.y + 4):
-			for x in range(cell.x - 2, cell.x + 4):
-				if paved.get(Vector2i(x, y), "") != square:
-					var at := Rect2(Vector2(x, y) * 16, Vector2(16, 16))
-					base = at if not base.has_area() else base.merge(at)
-		if base.has_area():
-			bases += 1
-			assert_lte(base.get_center().distance_to(basin.get_center()), 1.0, "age %d: the basin on its base (%s, %s)" % [tier, base, basin])
-	assert_gt(bases, 0, "the City's rosette at least")
+		steps = steps.merge(Rect2(Vector2(covered * 16), Vector2(16, 16)))
+	for tier in range(2, Town.MAX_TIER + 1):
+		var floor_: Dictionary = Streets.floor_of("town", tier)
+		var rings := Rect2(Vector2(floor_["at"] * 16), (load(floor_["art"]) as Texture2D).get_size())
+		assert_lte(rings.get_center().distance_to(steps.get_center()), 1.0, "age %d: the steps in the middle of the rings" % tier)
 
 
 func test_paving_lies_on_open_ground_and_leaves_the_grid_alone() -> void:

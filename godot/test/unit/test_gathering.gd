@@ -20,6 +20,23 @@ func before_each() -> void:
 	state.new_game("Robin", "warrior")
 
 
+## Whatever may lie on the ground to be picked (a region's material, a mended
+## lamp's find, what a quest sends the hero to) is a picture of our own, never
+## its icon out of the pack; what grows is a handful, narrower than a head.
+func test_what_lies_on_the_ground_is_drawn_as_it_lies() -> void:
+	var grows: Array = Bestiary.region_materials().values()
+	var lies: Array = grows + Lamps.FINDS + Lamps.KIND_FINDS.values()
+	for map_id: String in ["overworld", "saltmere", "blackiron", "seacave", "deepwood", "icecave_lake", "mirefen"]:
+		for chest: Dictionary in Interactables.chests_on(map_id):
+			if chest["look"] != "chest" and chest.has("quest") and chest["loot"]["itemId"] != "oak_letter":
+				lies.append(chest["loot"]["itemId"])
+	assert_has(lies, "mermaid_comb")
+	for item: String in lies:
+		assert_true(HamletArt.ours("find_" + item), "%s has its picture" % item)
+		if item in grows:
+			assert_lt(HamletArt.inked("find_" + item).size.x, 12, "%s: a handful" % item)
+
+
 func test_every_region_grows_something_and_the_rarer_less() -> void:
 	var materials: Dictionary = Bestiary._data()["regionMaterials"]
 	var ground: Dictionary = Gathering.rules()["ground"]

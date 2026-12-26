@@ -46,11 +46,14 @@ const STORES := {
 ## - `moored`: afloat (or drawn up in the shallows), on cells no one walks;
 ## - `wall`: hung on a house's wall (a net drying, a banner);
 ## - `line`: a washing line strung that many cells across, between walls;
+## - `hung`: a garland, its left end tied at that point of the map, sorted
+##   on its cell: where its nearer end is tied;
 ## - `glow`: the fire's light under a door;
 ## - `on`: laid on what already stands on its cell (a stall's counter, a
 ##   cart: PIX-382 step 4), that many pixels from the cell's top left;
 ## - `store`: what a barrel's or a crate's cell is drawn as here.
-## `grows` instead of `art`: a piece of "nature" (Woods), the hay among them.
+## `grows` instead of `art`: a piece of "nature" (Woods), the hay among them,
+## its foot in the middle of the `wide` cells it stands on (one unless said).
 const DRESSING := {
 	"saltmere": [
 		{"art": "boat_sail", "cell": Vector2i(28, 26), "moored": true},
@@ -196,7 +199,7 @@ static func held(map_id: String, quests: Dictionary) -> Array[Dictionary]:
 
 ## The dressing `map` takes: {"look", "pieces": [piece], "blocks": [cells]}.
 ## Each piece is DRESSING's, with its "cells" and "kind" ("stand", "flat",
-## "moored", "wall", "line", "on"); a
+## "moored", "wall", "line", "hung", "on"); a
 ## standing piece that doesn't fit (`fits`) is left out. `kept`: cells a piece
 ## must leave open (where a villager stands, the hero arrives, a chest...). `grown`: what the
 ## place's hub has grown since (PIX-324, Hubs.dressing), laid after it.
@@ -227,7 +230,7 @@ static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) 
 
 ## How a dressing entry stands (DRESSING's keys).
 static func kind_of(entry: Dictionary) -> String:
-	for kind: String in ["flat", "moored", "wall", "line", "on"]:
+	for kind: String in ["flat", "moored", "wall", "line", "hung", "on"]:
 		if entry.has(kind):
 			return kind
 	return "stand"
@@ -235,7 +238,7 @@ static func kind_of(entry: Dictionary) -> String:
 
 ## The cells an entry takes: its cell and those its art spans to the right.
 static func cells_of(entry: Dictionary) -> Array[Vector2i]:
-	var wide := 1
+	var wide := int(entry.get("wide", 1))
 	if entry.has("line"):
 		wide = int(entry["line"])
 	elif entry.has("art"):
@@ -250,11 +253,13 @@ static func cells_of(entry: Dictionary) -> Array[Vector2i]:
 
 ## Whether a piece that blocks nothing sits where it says: afloat on water,
 ## on a wall, on what a piece laid before it (`blocks`) or a prop
-## already stands, over open ground.
+## already stands, over open ground; a garland, over anything.
 static func sits(map: MapData, piece: Dictionary, blocks: Array[Vector2i] = []) -> bool:
 	for cell: Vector2i in piece["cells"]:
 		var tile := map.tile_at(cell)
 		match String(piece["kind"]):
+			"hung":
+				return true
 			"on":
 				if not (cell in blocks or map.covered.has(cell)):
 					return false

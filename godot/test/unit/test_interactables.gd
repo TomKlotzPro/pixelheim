@@ -54,9 +54,8 @@ func test_chests_keep_clear_of_packs_and_a_mimic_stands_in_a_region() -> void:
 
 
 func test_every_treasure_look_has_its_picture() -> void:
-	for art: String in ["chest", "chest_open", "pouch"]:
+	for art: String in ["chest", "chest_open", "pouch", "find_forest_herb"]:
 		assert_true(WorldArt.has("things", art), art)
-	assert_not_null(PunyProps.texture(PunyProps.HERB), "the herb still the pack's")
 
 
 ## PIX-604: Odile's letter, Ola's comb and Pike's jar each lay as the

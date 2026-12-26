@@ -162,8 +162,7 @@ static func made_ahead(puny: PunySheet) -> Dictionary:
 				ids[id] = true
 	for at in DECK_ROWS * PunySheet.OWN_COLUMNS:
 		ids[PunySheet.OWN + at] = true
-	var more: Array = [CAVE_MOUTH, TOWER, TOWER_ACROSS, WALL_ACROSS, WALL_DOWN, GATE, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED, Skyline.WELL]
-	more.append_array(Skyline.DEBRIS)
+	var more: Array = [CAVE_MOUTH, TOWER, TOWER_ACROSS, WALL_ACROSS, WALL_DOWN, GATE, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED]
 	for id: int in more:
 		ids[id] = true
 	return ids

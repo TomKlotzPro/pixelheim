@@ -571,5 +571,6 @@ func _beat() -> int:
 	return int(GameClock.seconds() / BEAT_SECONDS)
 
 
+## The middle of `at`, or on their spot on the square, in toward their group.
 func _center(at: Vector2i) -> Vector2:
-	return Vector2(at * TILE) + Vector2(TILE, TILE) / 2.0
+	return Vector2(at * TILE) + Vector2(TILE, TILE) / 2.0 + (Town.gathering_lean(at, world.map) if at == gather_at else Vector2.ZERO)
