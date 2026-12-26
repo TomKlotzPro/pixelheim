@@ -8,12 +8,12 @@ extends Control
 ## chosen: `cover`): the page they were chosen on is gone, and the table it
 ## lay on stays till the world is there, dark but for a storm lantern swaying
 ## over the painting of the chapter the hero is in (ChapterScreen's plate),
-## its name under it. The frames go on meanwhile (a still picture before, a third of a
-## second at the gate and over half a second on Begin), so something has to
-## say the game does too. By a door nothing shows for a wait shorter than
-## `AFTER_S`: its own fade covers it. The Tin Lantern is the pack's icon
-## (LampArt.icon, drawn in code), its glow the lamps'. Both run on while the
-## tree is paused, and hold still with Reduce motion.
+## its name under it. The frames go on meanwhile (a still picture before, a
+## third of a second at the gate and over half a second on Begin), so
+## something has to say the game does too. By a door nothing shows for a wait
+## shorter than `AFTER_S`: its own fade covers it. The Tin Lantern is the
+## pack's icon (LampArt.icon, drawn in code), its glow the lamps'. Both run on
+## while the tree is paused, and hold still with Reduce motion.
 
 ## How long a wait goes unmarked, and how long the lantern takes to show.
 const AFTER_S := 0.3
@@ -134,11 +134,10 @@ func _light_table() -> void:
 	_table.material = _light
 	if GameState.title_seen:
 		var number := MainQuest.chapter_at(GameState.progression, GameState.settlement)
-		var top := roundf((size.y - TitleScreen.VIEW.y) / 2.0)
 		var plate := Book.drawn(ChapterScreen.plate_of(mini(number, MainQuest.chapters().size())), Vector2.ZERO)
-		plate.position = Vector2(roundf((size.x - plate.size.x) / 2.0), top + PLATE_Y)
+		plate.position = Vector2(roundf((size.x - plate.size.x) / 2.0), _top() + PLATE_Y)
 		var words := UiStyle.titled(UiStyle.label(SlotCard.chapter(number), UiStyle.TITLE, UiStyle.CREAM), true)
-		words.position.y = top + NAME_Y
+		words.position.y = _top() + NAME_Y
 		words.size.x = size.x
 		words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		plate.material = _light
@@ -150,10 +149,16 @@ func _light_table() -> void:
 	_sway(0.0)
 
 
+## The bare boards over the table on a screen taller than it (a phone upright).
+func _top() -> float:
+	return roundf((size.y - TitleScreen.VIEW.y) / 2.0)
+
+
 ## The storm lantern `lean` from straight down, in whole pixels, its light
-## with it.
+## with it; on a tall screen its cord is longer and it swings no wider.
 func _sway(lean: float) -> void:
-	_hanging.position = (Vector2(size.x / 2.0, -TIED) + Vector2(0, CORD).rotated(lean)).snapped(Vector2.ONE * SCALE)
+	var cord := CORD + _top()
+	_hanging.position = (Vector2(size.x / 2.0, -TIED) + Vector2(0, cord).rotated(lean * CORD / cord)).snapped(Vector2.ONE * SCALE)
 	_hanging.queue_redraw()
 	_light.set_shader_parameter("lamp", _hanging.position + Vector2(0, FLAME) * SCALE)
 
