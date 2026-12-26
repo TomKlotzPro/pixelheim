@@ -178,14 +178,14 @@ Gff444FF333fF.
 ........U....u
 ....555.uU..U.
 ..55444UuUu3..
-.544443uUu22..
-.4444333u2221.
-44433333222211
-44333332222211
-.3333222222110
-.332222221110.
-..2221111100..
-...11110......''', umber='..uU', stone='012345'),
+.d44443uUu22..
+.dc44333u2221.
+dccb3333222211
+dcbb3332222211
+.cbb3222222110
+.bba22221110..
+..aa111100....
+...a1110......''', umber='..uU', stone='012345', madder='.abcd'),
     'band_of_grit': by_hand('''
 ...55554443...
 ...54444332...
@@ -534,13 +534,27 @@ def fang_necklace(c):
 
 
 def lodestone_charm(c):
-    """It never hangs straight down: north is over there, and it leans that way like a dog on a lead."""
+    """It never hangs straight down: north is over there. Somebody painted that end once, to be sure, and has been rubbing it since."""
     cord(c, 'umber', x=14)
     face = lambda pts, t: c.fill(poly(28, 28, pts), 'stone', t)
     face([(6, 11), (13, 8), (19, 9), (22, 14), (20, 20), (13, 25), (5, 26), (1, 21), (2, 15)], 2)
     face([(2, 15), (6, 11), (13, 8), (11, 14), (6, 17)], 4); face([(13, 8), (19, 9), (18, 14), (11, 14)], 3)
     face([(2, 15), (6, 17), (5, 26), (1, 21)], 3); face([(19, 9), (22, 14), (20, 20), (15, 20), (18, 14)], 1); face([(20, 20), (13, 25), (5, 26), (10, 22), (15, 20)], 1)
     c.line(3, 14, 6, 11, C('stone', 5)); c.line(7, 11, 12, 8, C('stone', 5)); c.line(2, 16, 2, 19, C('stone', 4)); c.line(13, 25, 20, 20, C('stone', 0)); c.line(6, 26, 12, 25, C('stone', 0))
+    c.map(1, 14, """
+..d
+.ddd
+.dccd
+.dcccc
+.dcccc
+cdccc
+ccccc
+ccccccb
+.ccccbb
+..cccbbb
+..cccbb
+...ccaa
+....aaa""".split(), key(madder='.abcd'))
     c.map(13, 9, """
 .....uUu.
 ....UuUu.
