@@ -120,50 +120,50 @@ SMALL = {
         '........ww.jpP',
         '.......w....pp'], bcef=('rust', 2), tT=('tarnish', 1), jkK=('cocoa', 1), w=('tan', 3), pP=('tarnish', 2)),
     'iron_sword': small([
-        'lw............',
-        '.lw...........',
-        '.dlw..........',
-        '..dflw........',
-        '...dflw.......',
-        '....dflw......',
-        '.....dflw..hL.',
-        '......dflwhL..',
-        '.......dfhL...',
+        'ww............',
+        '.ww...........',
+        '.mww..........',
+        '..mmww........',
+        '...mmww.......',
+        '....mmww......',
+        '.....mmwl..hL.',
+        '......mmllhL..',
+        '.......mmhL...',
         '........ghS...',
         '.......gGrsS..',
         '......gG..rsS.',
         '......g....hLH',
-        '............Gh'], dlw=('iron', 3), f=('iron', 1), gGhLH=('iron', 0), rsS=('boot', 1)),
+        '............Gh'], mlw=('iron', 3), gGhLH=('iron', 0), rsS=('boot', 1)),
     'obsidian_blade': small([
         'V.............',
-        '.VV...........',
-        '.jVV..........',
-        '..jvwV........',
-        '..kjvwV.......',
-        '...kjvw.......',
-        '...kkjjv......',
+        '.wV...........',
+        '.jwV..........',
+        '..jwVV........',
+        '..jjwvv.......',
+        '..kjjvv.......',
+        '...kjjvVV.....',
         '....kkjVVV....',
-        '.....kkjVVV...',
-        '.....k.kjVv...',
-        '.......kkjj...',
-        '.........kbB..',
-        '..........abB.',
+        '....kkkjVVVV..',
+        '.....kkkjjj...',
+        '.....kk.kbB...',
+        '.........abB..',
+        '..........bBab',
         '...........ab.'], kj=('gloom', 1), vV=('lilac', 1), w=('hoar', 5), abB=('umber', 1)),
     'dragonbane': small([
         'ef............',
         '.ef...........',
         '.cef..........',
-        '..caef.....o..',
-        '...caef....oI.',
-        '....caef....I.',
-        '.....caef..oI.',
-        '......caeoI...',
+        '..caaf.....o..',
+        '...caaf....oI.',
+        '....caaf....I.',
+        '.....caaf..oI.',
+        '......caaoI...',
         '.......cagI...',
         '.......ogGK...',
         '.......II.kK..',
         '...oo.oI..jkK.',
         '....III.....pP',
-        '............pp'], ce=('ember', 2), f=('red', 4), a=('ember', 0), iIo=('ivory', 1), gG=('gilt', 2), jkK=('blackiron', 1), pP=('gilt', 2)),
+        '............pp'], ce=('ember', 3), f=('red', 4), a=('ember', 1), iIo=('ivory', 1), gG=('gilt', 2), jkK=('blackiron', 1), pP=('gilt', 2)),
     'lamplit_blade': small([
         'Yw............',
         '.Yw...........',
@@ -195,20 +195,20 @@ SMALL = {
         '....g.....rsS.',
         '...........rPp'], dlw=('frost', 3), gG=('slate', 1), rsS=('woad', 0), pP=('slate', 2)),
     'knights_broadsword': small([
-        'lw............',
-        '.lww..........',
-        '.mfllw........',
-        '.dmfllw.......',
-        '..dmfllw...G..',
-        '...dmfllw..GG.',
-        '....dmfllwgG..',
-        '.....dmflGG...',
-        '......dmGG....',
+        'ww............',
+        '.www..........',
+        '.mmwww........',
+        '.mmffww.......',
+        '..mmffww...G..',
+        '...mmffww..GG.',
+        '....mmffwwgG..',
+        '.....mmffGG...',
+        '......mmGG....',
         '.......gGrs...',
         '......gG.rNN..',
         '....GgG..NnnN.',
         '.....G...NnnN.',
-        '..........NN..'], dmlw=('silver', 1), f=('silver', 1), gG=('keep', 2), rs=('wine', 1), nN=('gilt', 1)),
+        '..........NN..'], fmlw=('silver', 1), gG=('keep', 2), rs=('wine', 1), nN=('gilt', 1)),
     'supper_sword': small([
         '.ww...........',
         'mllw..........',
@@ -223,7 +223,7 @@ SMALL = {
         '....pppq.hHo..',
         '....rrrr..hHo.',
         '....pppq...hHo',
-        '............hh'], dmlw=('moult', 2), gG=('gilt', 1), r=('red', 2), qp=('plaster', 3), hHo=('ivory', 1)),
+        '............hh'], dmlw=('moult', 2), gG=('gilt', 1), r=('red', 2), qp=('plaster', 3), hHo=('hide', 2)),
     'worn_dagger': small([
         '..............',
         '.ew...........',
@@ -271,17 +271,17 @@ SMALL = {
         '..............'], dlw=('hoar', 3), no=('ivory', 2), abB=('woad', 0), p=('silver', 3)),
     'wyrmfang_dagger': small([
         '..............',
-        '..dddc........',
-        '.eddcccb......',
-        'fededcccb.....',
-        '.fffedcccb....',
-        '....fedcccb...',
+        '.dddcc........',
+        'fedddccb......',
+        'ffedddccb.....',
+        '...ffedccb....',
         '.....fedccb...',
         '......fedccb..',
         '.......fedcb..',
-        '.......iIoob..',
-        '........iIIo..',
-        '..........rsS.',
+        '.......ffdcb..',
+        '........fdcb..',
+        '........iIoo..',
+        '.........IiosS',
         '...........rsS',
         '............rr'], bcde=('tile', 2), f=('tile', 6), iIo=('ivory', 1), rsS=('umber', 0)),
     'tidecutter': small([
@@ -291,14 +291,14 @@ SMALL = {
         '.cdew.........',
         '..cdew........',
         '..bcdew.......',
-        '...bcdewSS....',
-        '....bcSRrS....',
-        '.....bRSrR....',
-        '......SrRSoO..',
-        '......SSRoOOo.',
-        '..........oon.',
-        '...........noO',
-        '............on'], bcde=('water', 2), w=('mist', 4), rRS=('copper', 3), noO=('plaster', 2)),
+        '...bcdew..SS..',
+        '....bcdTSrSS..',
+        '.....bcSSrS...',
+        '......brrRR...',
+        '......SSSRPP..',
+        '......SS..Pon.',
+        '...........nPo',
+        '............on'], bcde=('water', 2), w=('mist', 4), rRST=('copper', 2), no=('plaster', 2), P=('plaster', 5)),
     'stalker_knife': small([
         '..w...........',
         '..lw..........',
@@ -315,20 +315,20 @@ SMALL = {
         '...........jkK',
         '............jj'], mlw=('frost', 3), abB=('cocoa', 1), tT=('chestnut', 3), g=('gilt', 2), jkK=('jet', 1)),
     'thursday_billhook': small([
-        '....ll........',
-        '...lmml.......',
-        '..lmmmml......',
-        '.lmmmmmml.....',
-        'lmww.dmmml....',
-        'lw....wmmml...',
-        'w.....wmmml...',
-        '.......wmmml..',
-        '.......wdmml..',
-        '........wdmgG.',
-        '..........gkK.',
+        '...lll........',
+        '.llmmmm.......',
+        '.lmmmmmm......',
+        'llmmmmmmm.....',
+        'lmmmwwmmmd....',
+        'lmmw..wmmmd...',
+        'www....wmmd...',
+        'w......wmmmd..',
+        '........wmmd..',
+        '........wwgGg.',
+        '.........GgkK.',
         '..........jkK.',
         '...........jkK',
-        '............GG'], dmlw=('linen', 1), gG=('moss', 2), jkK=('timber', 2)),
+        '............jj'], dmlw=('linen', 1), gG=('moss', 2), jkK=('timber', 2)),
     'war_hammer': small([
         '......ll......',
         '.hH..lmml.....',
@@ -451,11 +451,11 @@ def rusty_sword(c):
 
 
 def iron_sword(c):
-    blade(c, 0, 34, 3, .5, [C('iron', t) for t in (2, 3, 4, 5)], (8, 28, 1, [C('iron', t) for t in (3, 1, 2)]))
+    blade(c, 0, 34, 3, .5, [C('iron', t) for t in (2, 3, 4, 5)], (8, 28, 1, [C('iron', t) for t in (3, 1, 1)]))
     bar(c, 33, 36, 11, [C('iron', t) for t in (3, 2, 1, 1)])
     form(c, disc(24, 13, 1.3) | disc(13, 24, 1.3), 'iron', 2)
     grip(c, 37, 45, 2, 'boot', 2)
-    form(c, disc(24, 24, 2), 'iron', 2)
+    form(c, disc(24, 24, 2.2), 'iron', 2)
     c.dot(23, 23, C('iron', 5))
 
 
@@ -484,7 +484,7 @@ def dragonbane(c):
     form(c, disc(18, 18, 2), 'gilt', 2)
     dots(c, C('red', 2), (18, 18), (19, 18), (18, 19))
     c.dot(18, 18, C('red', 4))
-    form(c, disc(24, 24, 2), 'gilt', 2)
+    form(c, disc(24, 24, 2.2), 'gilt', 2)
 
 
 def lamplit_blade(c):
@@ -513,15 +513,15 @@ def knights_broadsword(c):
         form(c, tube(arm, 1.2, .8), 'keep', 3)
     form(c, disc(24, 8, 1.3) | disc(8, 24, 1.3), 'keep', 3)
     grip(c, 36, 42, 2, 'wine', 1)
-    form(c, disc(23, 23, 3), 'gilt', 2)
-    form(c, disc(23, 23, 1), 'gilt', 1, -1, -1)
+    form(c, disc(23.5, 23.5, 2.7), 'gilt', 2)
+    form(c, disc(23.5, 23.5, .6), 'gilt', 0, 0, 0)
 
 
 def supper_sword(c):
     blade(c, 3, 33, lambda s: 4 if s > 6 else s - 2, 9, [C('moult', t) for t in (2, 3, 4, 5)])
     dots(c, C('moult', 2), (15, 14), (16, 15), (15, 16), (17, 15))
-    pole(c, tube([(19, 19), (22, 23), (24, 25)], 1.8, 2.2), 'ivory', 2)
-    dots(c, C('gilt', 1), (21, 21), (22, 23), (24, 24))
+    pole(c, tube([(19, 19), (22, 23), (24, 25)], 1.8, 2.2), 'hide', 3)
+    dots(c, C('gilt', 3), (21, 21), (22, 23), (24, 24))
     bar(c, 33, 36, 4, [C('gilt', t) for t in (3, 2, 2, 1)])
     c.map(12, 13, [  # its napkin, knotted there
         '.........ww..',
