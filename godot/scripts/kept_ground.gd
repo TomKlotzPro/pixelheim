@@ -58,6 +58,13 @@ var sand_map: ImageTexture
 ## worked out, then its texture alone.
 var meadow_image: Image
 var meadow_map: ImageTexture
+## The rock that walls the map (red, cliffs.gdshaderinc) and the sea (green,
+## and how deep, blue: sea.gdshaderinc), a cell a texel from cell (-`_ring`,
+## -`_ring`): its image while it's worked out, then its texture alone.
+var rock_image: Image
+var rock_map: ImageTexture
+var _rocky := false
+var _salty := false
 ## Whether the region tones the pines on its ridges too (PIX-169: under
 ## snow), so a map beside it tones its own along the line alike.
 var crowns_toned := false
@@ -72,10 +79,8 @@ var shade_image: Image
 var shade_map: ImageTexture
 var _shaded := 0
 ## The open ground's small things (Scatter.detail: cell -> GroundDetail's
-## tile) and, with the paid pack, the Medieval Age's patches of green and
-## snow (OpenGround.plan: cell -> its tile), PIX-305.
+## tile), PIX-305.
 var details := {}
-var patches := {}
 ## The rock by the ash that burns (AshLand.burnt, PIX-308): cell -> true.
 ## No pines crown it; dead trees stand on it (MapView).
 var burnt := {}
@@ -242,6 +247,12 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_ring", ring_slices, func(i: int) -> void: kept._ring_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_crowned", ring_slices, func(i: int) -> void: kept._crowned_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_corners", ceili(corner_rows / float(ROWS_A_SLICE)), func(i: int) -> void: kept._corner_rows(i * ROWS_A_SLICE - pad))
+	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_RGB8)
+	slices.add_each("kept_rock", ring_slices, func(i: int) -> void:
+		kept._rock_rows(i * ROWS_A_SLICE - kept._ring)
+		if i == ring_slices - 1:
+			kept.rock_map = ImageTexture.create_from_image(kept.rock_image)
+			kept.rock_image = null)
 	slices.add_each("kept_tint", cell_slices, func(i: int) -> void:
 		PunyTerrain.tint_rows(kept.tint_image, look, data.regions, i * ROWS_A_SLICE, mini((i + 1) * ROWS_A_SLICE, data.size.y), kept.burnt, data.id))
 	slices.add_each("kept_tint_fringe", cell_slices, func(i: int) -> void:
@@ -259,18 +270,13 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		kept.meadow_map = ImageTexture.create_from_image(kept.meadow_image)
 		kept.meadow_image = null)
 	slices.add_each("kept_detail", cell_slices, func(i: int) -> void: kept._detail_rows(i * ROWS_A_SLICE))
-	# The country roads' ends and turns (PIX-404): the village's streets, and
-	# a road the pack's stone paves (GroundLayer._plan_streets), keep their
-	# cells' shape. shortcut: the paving read at the first age, as every
-	# country street's is; one paved later needs the age in the fingerprint.
-	if data.id not in Rampart.MAPS:
-		var paved := Streets.plan(data.id, data.grid, 0)
-		var shaping := RoadShape.new(look, kept._beyond, data.size, paved, RoadShape.WANDERS.has(data.id))
-		slices.add_each("kept_roads", ceili(shaping.read_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
-			shaping.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
-		slices.add_each("kept_road_shape", ceili(shaping.draw_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
-			shaping.draw_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE)
-			kept.road_image = shaping.image)
+	# The edges of its roads and streets (PIX-404).
+	var shaping := RoadShape.new(look, kept._beyond, data.size, RoadShape.WANDERS.has(data.id))
+	slices.add_each("kept_roads", ceili(shaping.read_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
+		shaping.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
+	slices.add_each("kept_road_shape", ceili(shaping.draw_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
+		shaping.draw_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE)
+		kept.road_image = shaping.image)
 	# Saltmere's sand against its grass (PIX-551), a few rows a slice too.
 	var sanding: SandShape = SandShape.new(look, kept._beyond_read, data.size) if data.id in SandShape.MAPS else null
 	if sanding != null:
@@ -278,15 +284,6 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 			sanding.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
 		slices.add_each("kept_sand_shape", ceili(sanding.draw_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
 			sanding.draw_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
-	# The Medieval Age's patches in the open land only: in Pixelheim's yards
-	# and gardens, a few cells across, one read as a rug laid on the lawn.
-	if kept._plane:
-		var origin := ReachPlane.origin(data.id)
-		var lattice := {}
-		var kind := {}
-		slices.add_each("kept_patch", cell_slices, func(i: int) -> void:
-			OpenGround.rows(look, data.size, data.regions, origin, i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE, lattice, kind))
-		slices.add("kept_patch_shape", func() -> void: kept.patches = OpenGround.shape(kind))
 	# The ground under the forest, darker (PIX-309).
 	slices.add_each("kept_shade", cell_slices, func(i: int) -> void:
 		if kept.shade_image == null:
@@ -374,6 +371,21 @@ func _detail_rows(from: int) -> void:
 			var kind := Scatter.detail(_look, cell, _data.regions.get(cell, ""))
 			if kind != "":
 				details[cell] = GroundDetail.coords(kind, Scatter.detail_variant(_look, cell))
+
+
+## The rock and the sea on the ring's cells (rock_map), rows [from,
+## from + ROWS_A_SLICE) (from -_ring).
+func _rock_rows(from: int) -> void:
+	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y + _ring)):
+		for x in range(-_ring, _data.size.x + _ring):
+			var terrain := _terrain[_index(Vector2i(x, y))]
+			var deep := PunyTerrain.SEAS.find(terrain)
+			if terrain == "cliff":
+				rock_image.set_pixel(x + _ring, y + _ring, Color.RED)
+				_rocky = true
+			elif deep >= 0:
+				rock_image.set_pixel(x + _ring, y + _ring, Color(0.0, 1.0, deep * 0.5))
+				_salty = true
 
 
 ## What each cell of the ring does to the grass round it (Meadow.PUSH), rows
@@ -737,15 +749,22 @@ func lay_block(ground_layer: TileMapLayer, rim_layer: TileMapLayer, crown_layer:
 				PunyTerrain.place(crown_layer, Vector2i(x, y), crowns[at])
 
 
-## Has `material` (region_tint) draw the meadow's grass (Meadow), or with
-## `ground` off give what grows in it its green.
-func grow_meadow(material: ShaderMaterial, ground := true) -> void:
+## Has `material` (region_tint) draw the land by our own hand (Meadow).
+func grow_meadow(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("meadow_life", true)
-	material.set_shader_parameter("meadow_ground", ground)
-	material.set_shader_parameter("meadow_noise", Meadow.noise())
 	material.set_shader_parameter("meadow_map", meadow_map)
 	material.set_shader_parameter("meadow_origin", -Vector2.ONE * _ring * MapView.TILE)
 	material.set_shader_parameter("meadow_pixels", Vector2(meadow_map.get_size()) / Meadow.FINE * MapView.TILE)
+
+
+## Has `material` (region_tint) draw the rock that walls the map
+## (cliffs.gdshaderinc) and its sea (sea.gdshaderinc), where it has any.
+func raise_cliffs(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("rock_life", _rocky)
+	material.set_shader_parameter("sea_life", _salty)
+	material.set_shader_parameter("rock_map", rock_map)
+	material.set_shader_parameter("rock_origin", -Vector2.ONE * _ring * MapView.TILE)
+	material.set_shader_parameter("rock_pixels", Vector2(rock_map.get_size()) * MapView.TILE)
 
 
 ## The dual grid's corners as a rect.
@@ -809,6 +828,7 @@ static func bytes() -> int:
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
 		total += kept.meadow_map.get_width() * kept.meadow_map.get_height() * 2
+		total += kept.rock_map.get_width() * kept.rock_map.get_height() * 3
 	for drawing: String in _decks:
 		for deck: Array in (_decks[drawing]["decks"] as Dictionary).values():
 			total += deck.size() * 24

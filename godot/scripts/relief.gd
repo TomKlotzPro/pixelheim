@@ -4,7 +4,7 @@ class_name Relief
 ## a map draws with no material of its own wears shaders/relief.gdshader, a
 ## sprite standing among the actors (a prop, a lamp post, a crate, a stall,
 ## a cart, a room's furniture) domed from its outline, a tile layer (the
-## town's flags, a keep's stone walls, the rampart) carved from its stones'
+## town's walls of stone, a keep's, the rampart) carved from its stones'
 ## joints, so the lamps and the lantern shape them by their forms
 ## (shaders/relief.gdshaderinc). Which of the Medieval Age's tiles are stone
 ## (carved()) is worked out from their ids alone, never from the pack's
@@ -15,11 +15,8 @@ class_name Relief
 const PLAIN := 0
 const CARVED := 1
 const DOMED := 2
-## How much darker than a stone its joint is: one tone step (the
-## sandstone's 10%, the walls' more).
+## How much darker than a stone its joint is: one tone step.
 const JOINT := 0.08
-## The pavings carved: great flags, each stone wider than its bevels.
-const FLAGS := ["flags", "sandstone", "mossy"]
 
 static var _materials := {}
 static var _joints: ImageTexture
@@ -90,20 +87,13 @@ static func worn(node: Node) -> int:
 	return node.find_children("*", "", true, false).filter(func(piece: Node) -> bool: return piece is CanvasItem and (piece as CanvasItem).material in ours).size()
 
 
-## The Medieval Age's stone, tile id -> how much darker its joints are:
-## the great flags' fills (FLAGS), the keep's and Morvax's stone walls (not
-## the town's plaster), the rampart's walls and towers. All else lies flat,
-## as PIX-529's pictures had it: the gravel (pebbles, no joints); the
-## cobbles, the setts and every set's edge stones (a mottle: lumped, a
-## band of slanted dark hatch strokes round the City's basket and the
-## observatory yard's rim); the basket's bricks, a room's stone floor and
-## planks (3-px rows: pillowed, a bright row over a dark one, a
-## corrugation).
+## The Medieval Age's stone, tile id -> how much darker its joints are: the
+## keep's and Morvax's stone walls (not the town's plaster), the rampart's
+## walls and towers. All else lies flat, as PIX-529's pictures had it: a
+## room's stone floor and planks (3-px rows: pillowed, a bright row over a
+## dark one, a corrugation), the streets' paving (the ground's own).
 static func carved() -> Dictionary:
 	var out := {}
-	for look: String in FLAGS:
-		for fill: Array in Streets.LOOKS[look]["fill"]:
-			out[int(fill[1]) * PunyTown.COLUMNS + int(fill[0])] = JOINT
 	var walls: Array = []
 	for offset: int in PunyInterior.WALL_SETS.values():
 		walls.append_array(PunyInterior.WALLS.values().map(func(tile: int) -> int: return tile + offset))

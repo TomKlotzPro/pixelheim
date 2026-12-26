@@ -1325,7 +1325,7 @@ func field_street() -> String:
 	var cell: Vector2i = world.player_cell
 	if view.streets.has(cell):
 		return view.streets[cell]
-	return "worn" if view.wear_layer.get_cell_source_id(cell) >= 0 else ""
+	return "worn" if world.map.tile_at(cell) == RoadShape.ROAD else ""
 
 
 func field_tab() -> String:

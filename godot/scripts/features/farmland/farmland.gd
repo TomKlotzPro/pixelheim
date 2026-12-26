@@ -24,13 +24,11 @@ class_name Farmland
 
 const MAP := "overworld"
 
-## The Medieval Age's tilled soil, its furrows a nine-slice by row (top,
-## middle, bottom) and column (left, middle, right).
-const SOIL := [[3508, 3509, 3510], [3728, 3729, 3730], [3948, 3949, 3950]]
 ## A crop in the furrows as it grows: sprouts, leaves, heads, ripe cabbages;
 ## the town's age picks the stage, the Hamlet's sprouts to the City's ripe.
 const CROPS := [3651, 3652, 3653, 3654]
-## Wheat standing in a block, a nine-slice as the soil's: turning in the
+## Wheat standing in a block, a nine-slice by row (top, middle, bottom) and
+## column (left, middle, right): turning in the
 ## Village and the Town, gold in the City. The pack's green stage reads as a
 ## lawn, not a field, so it's left out.
 const WHEAT := [
@@ -125,21 +123,35 @@ static func plan(map: MapData, age: int) -> Array[Dictionary]:
 	return out
 
 
-## A field's flat pieces at `age`: its soil (or its wheat) cell by cell from
-## the nine-slice, and a row of crops along each of the soil's, its stage the
-## age's; none in the Ashes, the plot trampled bare.
+## A field's flat pieces at `age`, over its soil (`tilled`): its wheat cell
+## by cell from the nine-slice, or a row of crops along each of its rows, its
+## stage the age's; none in the Ashes, the plot trampled bare.
 static func field_pieces(rect: Rect2i, crop: String, age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var crops: Array[Dictionary] = []
-	var slice: Array = WHEAT[clampi(age - 3, 0, WHEAT.size() - 1)] if crop == "wheat" else SOIL
+	var slice: Array = WHEAT[clampi(age - 3, 0, WHEAT.size() - 1)]
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
-			var cell := Vector2i(x, y)
-			var tile: int = slice[_part(y, rect.position.y, rect.end.y - 1)][_part(x, rect.position.x, rect.end.x - 1)]
-			out.append({"tile": tile, "cell": cell, "flat": true, "set": "field", "age": age})
-			if crop == "veg" and age > 0:
-				crops.append({"tile": CROPS[clampi(age - 1, 0, CROPS.size() - 1)], "cell": cell, "flat": true, "set": "field", "age": age})
-	return out + crops
+			var tile: int = CROPS[clampi(age - 1, 0, CROPS.size() - 1)]
+			if crop == "wheat":
+				tile = slice[_part(y, rect.position.y, rect.end.y - 1)][_part(x, rect.position.x, rect.end.x - 1)]
+			elif age == 0:
+				continue
+			out.append({"tile": tile, "cell": Vector2i(x, y), "flat": true, "set": "field", "age": age})
+	return out
+
+
+## The soil dug at `age` on `map`, hoed in furrows: cell -> Streets' "soil",
+## which the ground's shader lays as it lays a street (Streets.laid).
+static func tilled(map: MapData, age: int) -> Dictionary:
+	var out := {}
+	if map.id == MAP:
+		for field: Dictionary in FIELDS:
+			if int(field["age"]) <= age:
+				var rect: Rect2i = field["rect"]
+				for y in range(rect.position.y, rect.end.y):
+					for x in range(rect.position.x, rect.end.x):
+						out[Vector2i(x, y)] = "soil"
+	return out
 
 
 ## Which third of a nine-slice `at` takes between `first` and `last`.

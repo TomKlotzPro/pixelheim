@@ -156,7 +156,7 @@ static func _way(map: MapData, paved: Dictionary, square: Rect2i, cell: Vector2i
 		return true
 	if square.has_point(cell):
 		return Streets.trodden("town").has(cell)
-	return map.tile_at(cell) == RoadWear.ROAD or paved.has(cell)
+	return map.tile_at(cell) == RoadShape.ROAD or paved.has(cell)
 
 
 ## A hero at the town's `age` with everyone the story can bring home:

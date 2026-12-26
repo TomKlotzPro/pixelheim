@@ -4,11 +4,9 @@ extends GutTest
 ## read as camouflage, and where a region's tone thinned along a road it left
 ## wandering bands of dither across the ash. Now each cell of the tint mask
 ## asks for a whole tone, the mire's (its murk and puddles), or the ash's
-## over a neighbour's dirt alone; the shader (open_ground.gdshaderinc) lays
-## patches, drifts and puddles; Scatter picks small things for the grass, the
-## snow and the mire, which GroundDetail draws; and with the paid pack the
-## Medieval Age's greens and snow lie as patches (OpenGround) in the
-## shader's lushest hollows and its drifts' shadows.
+## over a neighbour's dirt alone; the shader (meadow.gdshaderinc) lays our own
+## drifts and tufts and the mire's puddles; Scatter picks small things for
+## the grass, the snow and the mire, which GroundDetail draws.
 
 
 func before_all() -> void:
@@ -183,114 +181,6 @@ func test_every_small_thing_is_drawn_whole_in_its_cell() -> void:
 		assert_true(source.has_tile(at), "made with the tileset, never later (One Reach)")
 
 
-func test_a_patch_is_cut_to_the_packs_pieces() -> void:
-	var cells := {}
-	# A block three wide and three deep (no side past OpenGround.STRAIGHT:
-	# it keeps its shape), a strip a cell wide off its east side, a lone
-	# cell, and a cell cut away from its south-west corner.
-	for y in range(0, 3):
-		for x in range(0, 3):
-			cells[Vector2i(x, y)] = "snow"
-	for x in range(3, 7):
-		cells[Vector2i(x, 1)] = "snow"
-	cells[Vector2i(10, 10)] = "snow"
-	var shaped := OpenGround.shape(cells)
-	assert_false(shaped.has(Vector2i(10, 10)), "a lone cell is trimmed")
-	for x in range(3, 7):
-		assert_false(shaped.has(Vector2i(x, 1)), "a strip a cell wide is trimmed")
-	var block: Vector2i = OpenGround.PATCHES["snow"]["block"]
-	var at := func(spot: Array) -> int: return (block.y + int(spot[1])) * OpenGround.COLUMNS + block.x + int(spot[0])
-	assert_eq(shaped[Vector2i(0, 0)], at.call(OpenGround.EDGES["NW"][0]), "its corners")
-	assert_eq(shaped[Vector2i(2, 2)], at.call(OpenGround.EDGES["SE"][0]))
-	assert_has([at.call([13, 0]), at.call([14, 0])], shaped[Vector2i(1, 0)], "its top edge")
-	assert_has([at.call([12, 1]), at.call([12, 2])], shaped[Vector2i(0, 1)], "its west edge")
-	var fills := []
-	for y in 4:
-		for x in 4:
-			fills.append(at.call([x, y]))
-	assert_has(fills, shaped[Vector2i(1, 1)], "a fill inside")
-	var notched := {}
-	for y in range(0, 4):
-		for x in range(0, 4):
-			notched[Vector2i(x, y)] = "snow"
-	notched.erase(Vector2i(0, 3))
-	var cut := OpenGround.shape(notched)
-	assert_eq(cut[Vector2i(1, 2)], at.call(OpenGround.NOTCHES["SW"]), "a corner cut in")
-	for tile: int in shaped.values() + cut.values():
-		assert_has(OpenGround.pieces(), tile, "every piece made with the town's tileset (PunyTown.pieces)")
-	for tile: int in OpenGround.pieces():
-		assert_has(PunyTown.pieces(), tile)
-
-
-## The meadows' shapes are the shader's own (Meadow, test_meadow): the pack's
-## patches lie in the snow alone.
-func test_patches_lie_in_open_snow_clear_of_edges() -> void:
-	for map_id: String in ["overworld", "frostgate", "saltmere", "greyhold", "mirefen"]:
-		var data := MapData.load_by_id(map_id)
-		var origin := ReachPlane.origin(map_id)
-		var patches := OpenGround.plan(data.grid, data.size, data.regions, origin)
-		var lattice := {}
-		for cell: Vector2i in patches:
-			var tile: String = data.grid[cell]
-			assert_has(OpenGround.PATCHES, tile, "%s: a patch on %s at %s" % [map_id, tile, cell])
-			assert_false(data.regions.get(cell, "") in OpenGround.BARE_REGIONS, "%s: none in the mire" % map_id)
-			assert_true(Rect2i(Vector2i.ONE * OpenGround.MARGIN, data.size - Vector2i.ONE * 2 * OpenGround.MARGIN).has_point(cell), "%s: clear of the line at %s" % [map_id, cell])
-			assert_gt(OpenGround.noise(Vector2(origin + cell) + Vector2(0.5, 0.5), lattice), float(OpenGround.PATCHES[tile]["above"]), "%s: where the shader's patches are deepest" % map_id)
-			for dy in [-1, 0, 1]:
-				for dx in [-1, 0, 1]:
-					assert_eq(PunyTerrain.ground_at(data.grid, cell + Vector2i(dx, dy)), "grass", "%s: %s clear of roads, water and cliffs" % [map_id, cell])
-			var north_or_south := patches.has(cell + Vector2i.UP) or patches.has(cell + Vector2i.DOWN)
-			var east_or_west := patches.has(cell + Vector2i.LEFT) or patches.has(cell + Vector2i.RIGHT)
-			assert_true(north_or_south and east_or_west, "%s: no strip a cell wide at %s" % [map_id, cell])
-		if map_id == "frostgate":
-			assert_gt(patches.size(), 40, "the snow has patches")
-		else:
-			assert_eq(patches.size(), 0, "%s: the shader's own shapes" % map_id)
-
-
-## PIX-590: the road's clearance cut the Reach's patches along one row, and
-## the one by the river's east head was a rectangle six cells by three. No
-## side of a patch runs straight for more than STRAIGHT cells, on any map,
-## and what is left is still cut to the pack's pieces.
-func test_no_patchs_side_runs_ruled_straight() -> void:
-	for map_id: String in ["overworld", "frostgate"]:
-		var data := MapData.load_by_id(map_id)
-		var patches := OpenGround.plan(data.grid, data.size, data.regions, ReachPlane.origin(map_id))
-		for out: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-			var along := Vector2i(absi(out.y), absi(out.x))
-			for cell: Vector2i in patches:
-				var run := 0
-				while patches.has(cell + along * run) and not patches.has(cell + along * run + out):
-					run += 1
-				assert_lte(run, OpenGround.STRAIGHT, "%s: a side runs straight from %s" % [map_id, cell])
-	var block := {}
-	for y in 3:
-		for x in 6:
-			block[Vector2i(x, y)] = "snow"
-	var frayed := OpenGround.shape(block)
-	assert_between(frayed.size(), 9, 15, "a block six by three keeps its heart")
-	assert_true(frayed.has(Vector2i(2, 1)) and frayed.has(Vector2i(3, 1)))
-
-
-func test_the_patches_noise_is_the_shaders() -> void:
-	# open_ground.gdshaderinc's ground_hash, worked out in 32-bit floats as
-	# the graphics card does.
-	assert_almost_eq(OpenGround.ground_hash(Vector2(3, -7)), 0.99500, 0.002)
-	assert_almost_eq(OpenGround.ground_hash(Vector2(12, 5)), 0.04004, 0.002)
-	assert_almost_eq(OpenGround.ground_hash(Vector2(-40, 17)), 0.38965, 0.002)
-	var lattice := {}
-	for y in 20:
-		for x in 20:
-			assert_between(OpenGround.noise(Vector2(x * 1.7, y * 2.3), lattice), 0.0, 1.0)
-	var shader := FileAccess.get_file_as_string("res://shaders/open_ground.gdshaderinc")
-	assert_string_contains(shader, "vec2 PATCH_SCALES = vec2(%.1f, %.1f)" % [OpenGround.PATCH_SCALES.x, OpenGround.PATCH_SCALES.y], "one noise, both sides")
-	assert_string_contains(shader, "vec2 PATCH_WEIGHTS = vec2(%.2f, %.2f)" % [OpenGround.PATCH_WEIGHTS.x, OpenGround.PATCH_WEIGHTS.y])
-	var turns := {"SWELLS_TURN": OpenGround.SWELLS_TURN, "CLUMPS_TURN": OpenGround.CLUMPS_TURN}
-	for turn: String in turns:
-		var at: Vector2 = turns[turn]
-		assert_string_contains(shader, "mat2 %s = mat2(vec2(%.7f, %.7f)" % [turn, at.x, at.y], "%s turned alike" % turn)
-
-
 func test_a_drawn_map_lays_its_small_things_where_nothing_stands() -> void:
 	for map_id: String in ["overworld", "mirefen", "frostgate", "town"]:
 		var root := Node2D.new()
@@ -306,11 +196,6 @@ func test_a_drawn_map_lays_its_small_things_where_nothing_stands() -> void:
 		for cell: Vector2i in laid:
 			assert_false(view.bare.has(cell), "%s: nothing small where something stands at %s" % [map_id, cell])
 			assert_eq(view.detail_layer.get_cell_atlas_coords(cell), view.kept.details[cell], "%s: as Scatter picked" % map_id)
-		assert_eq(view.patch_layer != null, not view.kept.patches.is_empty(), "%s: the Medieval Age's patches" % map_id)
-		if map_id == "town":
-			assert_null(view.patch_layer, "none in Pixelheim's yards and gardens")
-		elif map_id == "frostgate":
-			assert_not_null(view.patch_layer, "patches in the open snow")
 
 
 func test_rooms_and_dungeons_grow_no_small_things() -> void:

@@ -119,8 +119,9 @@ func test_every_fork_keeps_its_signpost() -> void:
 
 
 func test_each_age_keeps_the_last_and_adds_to_it() -> void:
+	# In the Ashes, one plot's bare soil (the ground's own, `tilled`).
 	var before := {}
-	for age in Town.MAX_TIER + 1:
+	for age in range(1, Town.MAX_TIER + 1):
 		var cells := {}
 		for piece: Dictionary in _reach(age)["planned"]["pieces"]:
 			cells[piece["cell"]] = true
@@ -149,6 +150,18 @@ func test_the_animals_graze_inside_their_fences() -> void:
 
 func test_nothing_off_the_reach() -> void:
 	assert_eq(Farmland.plan(MapData.load_by_id("saltmere"), Town.MAX_TIER).size(), 0)
+	assert_true(Farmland.tilled(MapData.load_by_id("saltmere"), Town.MAX_TIER).is_empty())
+
+
+## The soil under each field, dug from the age it's dug at (the ground's
+## shader lays it: Streets.laid).
+func test_the_fields_are_tilled_at_their_age() -> void:
+	var map := MapData.load_by_id(Farmland.MAP)
+	for age in Town.MAX_TIER + 1:
+		var tilled := Farmland.tilled(map, age)
+		for field: Dictionary in Farmland.FIELDS:
+			assert_eq(tilled.has((field["rect"] as Rect2i).position), int(field["age"]) <= age, "age %d: %s" % [age, field["rect"]])
+		assert_eq(tilled.values().filter(func(look: String) -> bool: return look != "soil").size(), 0)
 
 
 func test_every_tile_is_the_pack_s() -> void:

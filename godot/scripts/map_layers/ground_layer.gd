@@ -40,7 +40,6 @@ static func _build_ground(view: MapView, _data: MapData) -> Node2D:
 	view.kept.lay_crowns(view.crown_layer)
 	_plan_streets(view)
 	for i in ceili(view.data.size.y / float(MapView.BLOCK)):
-		_street_rows(view, i)
 		_object_rows(view, i)
 		_detail_rows(view, i)
 	_ground_pieces(view)
@@ -72,7 +71,6 @@ static func _ground_units(view: MapView, slices: Slicer) -> void:
 			view.kept.lay_rims(view.rim_layer)
 			view.kept.lay_crowns(view.crown_layer))
 	slices.add("ground_streets", func() -> void: _plan_streets(view))
-	slices.add_each("ground_paving", ceili(view.data.size.y / float(MapView.BLOCK)), func(i: int) -> void: _street_rows(view, i))
 	slices.add_each("ground_objects", ceili(view.data.size.y / float(MapView.BLOCK)), func(i: int) -> void: _object_rows(view, i))
 	slices.add_each("ground_detail", ceili(view.data.size.y / float(MapView.BLOCK)), func(i: int) -> void: _detail_rows(view, i))
 	slices.add("ground_pieces", func() -> void: _ground_pieces(view))
@@ -131,6 +129,9 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.ground_tint = ShaderMaterial.new()
 	view.ground_tint.shader = preload("res://shaders/region_tint.gdshader")
 	view.ground_tint.set_shader_parameter("tint_map", view.kept.tint_map)
+	# The land's sheets (Meadow), by which every toned layer's edges fray.
+	for sheet: String in Meadow.SHEETS:
+		view.ground_tint.set_shader_parameter(sheet, load(Meadow.SHEETS[sheet]))
 	# Light relief's stone, for what of it carves the Medieval Age's sheet
 	# (PIX-529); the ground itself stays plain, as each copy does unless told.
 	view.ground_tint.set_shader_parameter("relief_joints", Relief.joints())
@@ -162,10 +163,6 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view._toned.append(view.ground_tint)
 	# The water swells, glints and foams at the shore (PIX-223).
 	var water := _toning(view)
-	water.set_shader_parameter("road_ground", view.kept.road_map != null)
-	# A paved road under the snow keeps a bank of it along its stones, tufted
-	# at its edge (PIX-521: the Frostgate's read as a checker).
-	water.set_shader_parameter("snow_road", view.kept.road_map != null and view.house_style.get("snow", false) and not Streets.areas(view.data.id).is_empty())
 	# Saltmere's sand meets its grass on a wandering edge (PIX-551).
 	if view.kept.sand_map != null:
 		water.set_shader_parameter("sand_ground", true)
@@ -178,6 +175,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# And the open ground has its patches, drifts, murk and puddles (PIX-305).
 	water.set_shader_parameter("ground_life", true)
 	view.kept.grow_meadow(water)
+	view.kept.raise_cliffs(water)
 	water.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_tint.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_layer.material = water
@@ -193,42 +191,9 @@ static func _ground_layers(view: MapView) -> Node2D:
 		water.set_shader_parameter("ice_pixels", Vector2(view.data.size * TILE))
 		view.frozen = water
 		DungeonLayer.light_ice(view, root)
-	# The open ground's patches of the Medieval Age's greens and snow, in
-	# their own colours (the region's tone would whiten its snow's blue tufts
-	# away) with the ground's own patches over the greens (PIX-305); the
-	# floor, a boss's glow too.
-	view.patch_layer = null
-	if not view.kept.patches.is_empty():
-		view.patch_layer = MapView.tile_layer_of(PunyTown.tileset())
-		var patched := _toning(view)
-		patched.set_shader_parameter("ground_life", true)
-		patched.set_shader_parameter("strength", 0.0)
-		view.patch_layer.material = patched
-		view.patch_layer.light_mask |= Lights.FLOOR
-		root.add_child(view.patch_layer)
-	# The streets' paving (PIX-307), the pack's own stone, untoned but where
-	# a region tones all its ground (the Frostgate's snow: its road's stone
-	# greys and the snow drifts in at its edges); then the roads' wear and
-	# the grass at their edges, toned as the ground is.
-	view.paving_layer = MapView.tile_layer_of(PunyTown.tileset())
-	if view.kept.crowns_toned:
-		# Its stones carved in Light relief (PIX-529), the snow by them
-		# plain: a copy, as the wear and the verges wear the ground's.
-		view.paving_layer.material = _toning(view)
-		(view.paving_layer.material as ShaderMaterial).set_shader_parameter("relief_form", Relief.CARVED)
-	root.add_child(view.paving_layer)
-	view.wear_layer = MapView.tile_layer_of(RoadWear.tileset())
-	view.wear_layer.material = view.ground_tint
-	root.add_child(view.wear_layer)
-	view.verge_layer = MapView.tile_layer_of(RoadWear.tileset())
-	var growing := _toning(view)
-	view.kept.grow_meadow(growing, false)
-	view.verge_layer.material = growing
-	root.add_child(view.verge_layer)
-	# The open ground's small things (PIX-305), toned with the region, over
-	# the grass at the roads' edges.
+	# The open ground's small things (PIX-305), toned with the region.
 	view.detail_layer = MapView.tile_layer_of(GroundDetail.tileset())
-	view.detail_layer.material = growing
+	view.detail_layer.material = view.ground_tint
 	view.detail_layer.light_mask |= Lights.FLOOR
 	root.add_child(view.detail_layer)
 	# The Ash's cinders on a layer of their own, glowing (PIX-308).
@@ -245,9 +210,9 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# under them swells.
 	view.rim_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	view.rim_layer.position = view.ground_layer.position
-	# Their tops scorched where the rock burns (PIX-308).
+	view.rim_layer.visible = false
+	# Their tops the land's (PIX-308: scorched where the rock burns).
 	var rims := _toning(view)
-	rims.set_shader_parameter("scorch_life", true)
 	view.kept.grow_meadow(rims)
 	view.rim_layer.material = rims
 	view.rim_layer.light_mask |= Lights.FLOOR
@@ -365,76 +330,35 @@ static func _object_rows(view: MapView, i: int) -> void:
 		view._objects_layer.update_internals()
 
 
-## The open ground's patches and small things on cell rows [i * BLOCK,
+## The open ground's small things on cell rows [i * BLOCK,
 ## (i + 1) * BLOCK) (PIX-305): whole quadrants of their layers. Nothing
 ## small grows where something stands or a way leads on (`bare`).
 static func _detail_rows(view: MapView, i: int) -> void:
 	for y in range(i * MapView.BLOCK, mini((i + 1) * MapView.BLOCK, view.data.size.y)):
 		for x in view.data.size.x:
 			var cell := Vector2i(x, y)
-			if view.patch_layer != null and view.kept.patches.has(cell):
-				PunyTown.place(view.patch_layer, cell, view.kept.patches[cell])
 			if view.kept.details.has(cell) and not view.bare.has(cell) and not view.worked.has(cell):
 				var tile: Vector2i = view.kept.details[cell]
 				GroundDetail.place(view.ember_layer if GroundDetail.glows(tile) else view.detail_layer, cell, tile)
 	if view.sliced:
 		view.detail_layer.update_internals()
 		view.ember_layer.update_internals()
-		if view.patch_layer != null:
-			view.patch_layer.update_internals()
 
 
-## The streets this visit paves (PIX-307): each cell's look at the town's
-## age (Streets), and with the pack the tile for it and where its traffic
-## has worn it (PIX-382 step 4); without it the streets stay bare dirt, worn
-## as a road is.
+## The streets this visit paves (PIX-307): each cell's look at the town's age
+## (Streets) and where its traffic has worn it (PIX-382 step 4), and the soil
+## of its fields (Farmland), all of it laid by the ground's own shader
+## (meadow.gdshaderinc).
 static func _plan_streets(view: MapView) -> void:
-	view.streets = Streets.plan(view.data.id, view.data.grid, GameState.town_tier())
-	view._paved = view.streets if view.paving_layer != null else {}
-	view.worn_paving = Streets.worn(view.data.id, view.data.grid, view._paved, GameState.town_tier())
-	view.street_tiles = Streets.tiles(view._paved)
-	# By band of rows, for _street_rows: the paving's tiles, and the cells of
-	# a look that sets kerbs.
-	view._street_bands = []
-	for i in ceili(view.data.size.y / float(MapView.BLOCK)):
-		view._street_bands.append({"tiles": {}, "kerbed": {}})
-	for cell: Vector2i in view.street_tiles:
-		var band: Dictionary = view._street_bands[floori(cell.y / float(MapView.BLOCK))]
-		band["tiles"][cell] = view.street_tiles[cell]
-		if view._paved[cell] in Streets.KERBED:
-			band["kerbed"][cell] = true
-
-
-## The paving, the wear, the verges and a gravelled street's kerbs on cell
-## rows [i * BLOCK, (i + 1) * BLOCK): a band of their layers' quadrants,
-## whole. A road's wear reads the ground past the map's edges where it runs
-## on out (the plane's, or the edge carried on), so its ruts meet the next
-## map's.
-static func _street_rows(view: MapView, i: int) -> void:
-	var from := i * MapView.BLOCK
-	var to := mini((i + 1) * MapView.BLOCK, view.data.size.y)
-	var band: Dictionary = view._street_bands[i]
-	for cell: Vector2i in band["tiles"]:
-		PunyTown.place(view.paving_layer, cell, band["tiles"][cell])
-	var plane := ReachPlane.holds(view.data.id)
-	var origin := ReachPlane.origin(view.data.id) if plane else Vector2i.ZERO
-	var beyond := func(cell: Vector2i) -> String:
-		if plane:
-			return ReachPlane.tile(origin + cell)
-		return view.data.grid.get(Vector2i(clampi(cell.x, 0, view.data.size.x - 1), clampi(cell.y, 0, view.data.size.y - 1)), "")
-	var style := RoadWear.TOWN if view.data.id in Rampart.MAPS else RoadWear.COUNTRY
-	var worn := RoadWear.rows(view.data.grid, beyond, view.data.size, from, to, view._paved, origin, style, view.worn_paving, Streets.trodden(view.data.id))
-	for cell: Vector2i in worn["wear"]:
-		RoadWear.place(view.wear_layer, cell, worn["wear"][cell])
-	for cell: Vector2i in worn["verge"]:
-		RoadWear.place(view.verge_layer, cell, worn["verge"][cell])
-	var kerbs := RoadWear.kerbs(band["kerbed"], view._paved, view.data.grid, from, to)
-	for cell: Vector2i in kerbs:
-		RoadWear.place(view.verge_layer, cell, kerbs[cell])
-	if view.sliced:
-		for layer: TileMapLayer in [view.paving_layer, view.wear_layer, view.verge_layer]:
-			if layer != null:
-				layer.update_internals()
+	var tier := GameState.town_tier()
+	view.streets = Streets.plan(view.data.id, view.data.grid, tier)
+	view.worn_paving = Streets.worn(view.data.id, view.data.grid, view.streets, tier)
+	var laid := view.streets.merged(Farmland.tilled(view.data, tier))
+	if laid.is_empty():
+		return
+	var ground := view.ground_layer.material as ShaderMaterial
+	ground.set_shader_parameter("paved_life", true)
+	ground.set_shader_parameter("paved_map", Streets.laid(laid, view.data.size, view.worn_paving, Streets.trodden(view.data.id), view.kept.crowns_toned))
 
 
 ## What stands on the ground but the objects: the village far off's wells,

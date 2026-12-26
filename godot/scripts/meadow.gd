@@ -8,9 +8,6 @@ class_name Meadow
 ## short by a road, trodden round a camp. Pure: KeptGround lays the push a
 ## few rows a frame and keeps it.
 
-## The noise's sheet, a side in texels (NOISE_TEXEL art pixels each in the
-## shader, so it comes round every 64 cells).
-const SHEET := 256
 ## The push's texels a side of a cell.
 const FINE := 4
 ## What a cell's tile does to the grass round it: [how much taller (under 0,
@@ -53,25 +50,14 @@ const TRAIL := -0.62
 const TRAIL_WIDE := 1.7
 const WANDER := 2.6
 
-static var _noise: ImageTexture
-
-
-## The noise the grass's shapes are read from, made once a session.
-static func noise() -> ImageTexture:
-	if _noise == null:
-		var land := FastNoiseLite.new()
-		land.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-		land.frequency = 0.028
-		land.fractal_octaves = 3
-		land.fractal_gain = 0.45
-		land.seed = 5
-		# Bent by another, so a shape is a field's and not a bubble's.
-		land.domain_warp_enabled = true
-		land.domain_warp_amplitude = 18.0
-		land.domain_warp_frequency = 0.03
-		land.domain_warp_fractal_octaves = 2
-		_noise = ImageTexture.create_from_image(land.get_seamless_image(SHEET, SHEET))
-	return _noise
+## The land's sheets, made by tools/hand/ground.py: the uniform each is.
+const SHEETS := {
+	"land_inks": "res://assets/world/land_inks.png",
+	"land_shapes": "res://assets/world/land_shapes.png",
+	"land_grain": "res://assets/world/land_grain.png",
+	"land_marks": "res://assets/world/land_marks.png",
+	"land_stones": "res://assets/world/land_stones.png",
+}
 
 
 ## A push's colour: red how much taller than a half, green how thick.
