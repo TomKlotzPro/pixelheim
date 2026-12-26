@@ -13578,11 +13578,15 @@ msgstr "Un dragon sur sa cheminée, et Hilda a souri deux fois cette année. Deu
 
 #: assets/data/npcs.json
 msgid "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven."
-msgstr "Un dragon qui dort autour d'une bougie ! Moi, j'ai dormi avec une bougie jusqu'à neuf ans. ...Onze."
+msgstr "Un dragon qui dort autour d'une bougie ! Moi, j'ai dormi avec une bougie jusqu'à neuf ans. …Onze."
 
 #: assets/data/npcs.json
 msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
 msgstr "Une clôture ! Une vraie, en bas sur la berge ! Hauteur d'accoudoir, j'ai mesuré. Des années que j'attends. J'y passe la matinée."
+
+#: assets/data/npcs.json
+msgid "A few plain words, and he lay down like a good lad. Fifty years. And I'd been reading him whole chapters."
+msgstr "Quelques mots tout simples, et il s'est couché comme un brave garçon. Cinquante ans. Et moi qui lui lisais des chapitres entiers."
 
 #: assets/data/npcs.json
 msgid "A fountain by the square and clean water at last. Half my work was the water."
@@ -13943,6 +13947,10 @@ msgstr "Il y a cinquante ans, cinq étrangers sont montés par cette route cherc
 #: assets/data/npcs.json
 msgid "Fifty years he waited for somebody to give the order. You gave it, and he took it. ...Mind how you go, courier."
 msgstr "Cinquante ans qu'il attendait qu'on lui donne l'ordre. Vous l'avez donné, et il l'a suivi. …Prenez garde à vous, messager."
+
+#: assets/data/npcs.json
+msgid "Fifty years on one watch! My dad stood one for a night once, and he talks of nothing else."
+msgstr "Cinquante ans de garde d'affilée ! Mon père l'a montée une nuit, une seule, et il ne parle que de ça."
 
 #: assets/data/npcs.json
 msgid "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
@@ -14701,6 +14709,10 @@ msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. 
 msgstr "Alors voilà {wish}, en une nuit. Moi aussi, j'aimerais un vœu. J'y réfléchis encore. Ce sera un gros."
 
 #: assets/data/npcs.json
+msgid "So {beast} has gone off watch at last. My mother cried. She doesn't even like soldiers."
+msgstr "Alors {beast} a enfin fini sa garde. Ma mère a pleuré. Elle n'aime même pas les soldats."
+
+#: assets/data/npcs.json
 msgid "So {beast} is asleep at last, and nobody had to hit him. My mother won't believe it."
 msgstr "Alors, {beast} dort enfin, et personne n'a eu à le frapper. Ma mère ne va jamais me croire."
 
@@ -14827,6 +14839,10 @@ msgstr "Au-dessus du puits, le tableau comptait les jours depuis la dernière se
 #: assets/data/npcs.json
 msgid "The canary and the cat have reached an understanding. The understanding is shouting."
 msgstr "Le canari et le chat sont parvenus à une entente. L'entente consiste à hurler."
+
+#: assets/data/npcs.json
+msgid "The captain lay down and turned to dust, they say. You didn't think to sweep any up, did you? No. Nobody ever thinks of me."
+msgstr "Le capitaine s'est couché et il est tombé en poussière, à ce qu'on dit. Vous n'avez pas pensé à en balayer un peu, hein ? Non. Personne ne pense jamais à moi."
 
 #: assets/data/npcs.json
 msgid "The captain's finally lying down, they say. He still owes me four months' pay."
@@ -15113,6 +15129,10 @@ msgid "They come by after dark to tell me it's nothing. It's never nothing. Sit.
 msgstr "Ils passent à la nuit tombée me dire que ce n'est rien. Ce n'est jamais rien. Asseyez-vous."
 
 #: assets/data/npcs.json
+msgid "They say old Captain Hale only wanted telling. Fifty years, and nobody thought to go down and tell him."
+msgstr "Il paraît que le vieux capitaine Hale attendait juste qu'on le lui dise. Cinquante ans, et personne n'a pensé à descendre le lui dire."
+
+#: assets/data/npcs.json
 msgid "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again."
 msgstr "On dit que le marais vous a mis le nez dans les roseaux. J'y suis allé une fois, au marais. Je me suis assis. Plus jamais."
 
@@ -15269,8 +15289,16 @@ msgid "You freed a dragon, so he has to go in the ledger. Resident, or weather? 
 msgstr "Vous avez libéré un dragon, il faut donc que je l'inscrive au registre. Habitant, ou intempérie ? Le formulaire n'a que ces deux cases."
 
 #: assets/data/npcs.json
+msgid "You gave him the order. Thirty years I've known there was one to give. ...I never had the rank."
+msgstr "Vous lui avez donné l'ordre. Trente ans que je savais qu'il y en avait un à donner. …Je n'ai jamais eu le grade."
+
+#: assets/data/npcs.json
 msgid "You gave us a fright. Eat first, be brave after. That's the only rule I have."
 msgstr "Vous nous avez fait peur. Mangez d'abord, le courage après. C'est ma seule règle."
+
+#: assets/data/npcs.json
+msgid "You got a dead man to lie down and rest. Could you have a word with my goat?"
+msgstr "Vous avez convaincu un mort de se coucher. Vous pourriez dire un mot à ma chèvre ?"
 
 #: assets/data/npcs.json
 msgid "You got your gold back off {name}, and more! It must be heavy. Put it down. Here, say. On the counter."
@@ -15283,6 +15311,10 @@ msgstr "Vous avez repris votre or à {name} ? Avec la moitié en plus ? Un l
 #: assets/data/npcs.json
 msgid "You got {name}! Was {name} as big as the notice said? BIGGER? I knew it!"
 msgstr "T'as eu {name} ! {name}, aussi énorme que sur l'avis ? PLUS ÉNORME ? Je le savais !"
+
+#: assets/data/npcs.json
+msgid "You had a dragon asleep at your feet, child, and you came home without a scale. Not one. Nobody ever thinks of me."
+msgstr "Vous avez eu un dragon endormi à vos pieds, mon enfant, et vous rentrez sans une écaille. Pas une. Personne ne pense jamais à moi."
 
 #: assets/data/npcs.json
 msgid "You knocked on every door in the Reach. Now they all write to me! To complain! From THREE towns!"

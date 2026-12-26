@@ -53,6 +53,15 @@ class ReferenceTest(unittest.TestCase):
                 i18n.ROOT = saved
 
 
+class HandedTest(unittest.TestCase):
+    def test_a_line_and_its_french_in_the_house_style(self):
+        self.assertEqual(i18n.handed("Well?\n  Alors ?\n\nTwo\\nlines\nDeux\\nlignes\n"), {"Well?": "Alors\u202f?", "Two\nlines": "Deux\nlignes"})
+
+    def test_a_line_without_its_french_is_refused(self):
+        with self.assertRaises(SystemExit):
+            i18n.handed("Well?\nAlors ?\nAnd?")
+
+
 class SetLineTest(unittest.TestCase):
     """A line's rules, written into the catalogues (PIX-478, PIX-484)."""
 

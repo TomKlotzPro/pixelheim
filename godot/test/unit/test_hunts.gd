@@ -120,6 +120,14 @@ func test_a_named_monster_fights_as_an_elite_of_its_kind_with_its_own_numbers() 
 	assert_eq(Bestiary.xp_for(fighter, 5), int(fighter["xp"]))
 
 
+## Nobody says a named foe that lay down was killed: the town has words of its
+## own for each, but the one whose rest is a deed of another kind.
+func test_the_town_has_its_words_for_who_lay_down() -> void:
+	for entry: Dictionary in Hunts.all():
+		if entry.has("yields") and not entry["yields"].has("seen"):
+			assert_has(Npcs._data()["reactions"], "hunt:%s" % entry["id"])
+
+
 func test_the_kill_pays_the_bounty_and_the_drop_and_the_town_hears() -> void:
 	var gold: int = state.pack.gold
 	var gear: int = state.pack.gear.size()

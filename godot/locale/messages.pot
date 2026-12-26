@@ -13585,6 +13585,10 @@ msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "A few plain words, and he lay down like a good lad. Fifty years. And I'd been reading him whole chapters."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "A fountain by the square and clean water at last. Half my work was the water."
 msgstr ""
 
@@ -13942,6 +13946,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Fifty years he waited for somebody to give the order. You gave it, and he took it. ...Mind how you go, courier."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Fifty years on one watch! My dad stood one for a night once, and he talks of nothing else."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14701,6 +14709,10 @@ msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "So {beast} has gone off watch at last. My mother cried. She doesn't even like soldiers."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "So {beast} is asleep at last, and nobody had to hit him. My mother won't believe it."
 msgstr ""
 
@@ -14826,6 +14838,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The canary and the cat have reached an understanding. The understanding is shouting."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The captain lay down and turned to dust, they say. You didn't think to sweep any up, did you? No. Nobody ever thinks of me."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15113,6 +15129,10 @@ msgid "They come by after dark to tell me it's nothing. It's never nothing. Sit.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "They say old Captain Hale only wanted telling. Fifty years, and nobody thought to go down and tell him."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again."
 msgstr ""
 
@@ -15269,7 +15289,15 @@ msgid "You freed a dragon, so he has to go in the ledger. Resident, or weather? 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "You gave him the order. Thirty years I've known there was one to give. ...I never had the rank."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "You gave us a fright. Eat first, be brave after. That's the only rule I have."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You got a dead man to lie down and rest. Could you have a word with my goat?"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15282,6 +15310,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You got {name}! Was {name} as big as the notice said? BIGGER? I knew it!"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You had a dragon asleep at your feet, child, and you came home without a scale. Not one. Nobody ever thinks of me."
 msgstr ""
 
 #: assets/data/npcs.json
