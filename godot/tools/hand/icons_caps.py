@@ -352,4 +352,399 @@ for name, make in {
     SMALL[name] = make
 
 
-LARGE = {}
+# ------------------------------------------------------------------ large: 26 x 26
+def leather_cap(c):
+    """The rain has been at it, and so have the smaller teeth: a bite out of the brim."""
+    brim = spans(c, 17, (1, 4, 23, 26), (1, 26), (1, 26), (1, 26), (2, 25), (4, 23), (7, 20))
+    ball(c, brim, 'umber', (7, 15), (17, 8), (.55, 1.05), 3)
+    edges(c, brim, 1, 1)
+    crown = spans(c, 5, (10, 13, 17, 20), (9, 21), (8, 22), (8, 22), (8, 22), (7, 22), (7, 23), (7, 23), (7, 23), (7, 23), (7, 23))
+    ball(c, crown, 'umber', (10, 6), (13, 13), (.5, .95), 3)
+    edges(c, crown, 1, 1)
+    c.map(12, 6, rows('''
+        .1111..
+        ..2211.
+        ...221.
+        ....11.
+        ....2..'''), K('umber'))
+    c.map(7, 15, rows('''
+        GGggggggggggggnnn
+        BBBbbbbbbbbbbbbbb
+        BBBbbbbbbbbbbbbbb
+        .BBBbbbbbbbbbbbb.
+        ...bbbbbbbbbbb...'''), K('umber', b=C('cocoa', 0), B=C('cocoa', 1), **BRASS))
+    c.map(16, 14, rows('''
+        .yGG.
+        yGnGg
+        GnbnG
+        GGnGg
+        .ggg.'''), dict(BRASS, b=C('cocoa', 0)))
+    c.map(1, 2, rows('''
+        .WWWw......
+        WWWWwww....
+        qWWWqWww...
+        .qwwWqWww..
+        ..qwwWqWww.
+        ..vqwwWqWw.
+        ....qwwWqww
+        ....vqwwWqw
+        ......qwwWq
+        .......qwWq
+        .......vqwq
+        ........qwq
+        .........qw
+        .........vq'''), QUILL)
+    c.c[20:22, 25:27] = c.c[21:23, 24] = c.c[19, 26] = -1
+    c.map(23, 19, rows('''
+        .01.
+        01..
+        0...'''), K('umber'))
+
+
+def iron_helm(c):
+    """Hilda's pattern. Plain; dented once."""
+    c.map(1, 1, rows('''
+        .......hhHHHHhhh...
+        .....hHHHHhhhhhhjj.
+        ...hHHHhhhhhhjjjjjJ
+        ..hHHhhhhhjjjjjjJJJ
+        ..hHhhhhjjjjJJJJJ..
+        .hHHhhhjjjJJ.......
+        .hHhhhjjjJ.........
+        hHHhhjjjJ..........
+        hHhhhjjJ...........
+        hHhhjjjJ...........
+        hHhhjjJ............
+        hhhjjjJ............
+        hhjhjjJ............
+        hhj.hjJ............
+        hj..hjJ............
+        hj...jJ............
+        j....J.............'''), dict(h=C('rust', 4), H=C('rust', 5), j=C('rust', 3), J=C('rust', 2)))
+    dome = spans(c, 4, (13, 18), (11, 20), (10, 21), (9, 22), (8, 23), (8, 23), (7, 24), (7, 24), (7, 24), (7, 24), (7, 24))
+    ball(c, dome, 'iron', (11, 6), (13, 13), (.45, .85, 1.2), 4)
+    edges(c, dome, 1, 1)
+    c.rect(15, 4, 15, 14, C('iron', 5)); c.rect(16, 4, 16, 14, C('iron', 2))
+    c.map(18, 8, rows('''
+        .11..
+        1222.
+        12234
+        .2344
+        ..44.'''), K('iron'))
+    c.map(5, 15, rows('''
+        5555555555444443333332
+        4454444544443433334322
+        .11111111111111111111.'''), K('iron'))
+    hollow(c, 18, (11, 20), (11, 20), (11, 20), (11, 20), (12, 19), (12, 19), (13, 18))
+    c.map(7, 18, rows('''
+        5443..........3321
+        5443..........3321
+        54432........23321
+        54432........23321
+        .54432......23321.
+        .54432......23321.
+        ..54432....23321..
+        ....4322..2321....'''), K('iron'))
+    c.map(9, 20, ['g'], BRASS); c.map(22, 20, ['g'], BRASS)
+
+
+def hollow(c, y, *ends):
+    """The empty inside of a helm: dark, and low down the back wall of it, faintly."""
+    m = spans(c, y, *ends)
+    c.fill(m, 'jet', 0)
+    low = m & (np.mgrid[0:c.h, 0:c.w][0] >= y + len(ends) - 2)
+    c.fill(low, 'jet', 1)
+
+
+def horned(c, bone, lower):
+    """Two horns from the temples, out and up; `lower`: the row they spring from."""
+    c.map(1, lower - 11, rows('''
+        ..a.....
+        .aa.....
+        aab.....
+        aab.....
+        aabc....
+        aabc....
+        aabbc...
+        .aabbc..
+        .aaabbcc
+        ..aabcbb
+        ...abbcb
+        ....cccc'''), bone)
+    c.map(19, lower - 11, rows('''
+        .....b..
+        .....bc.
+        .....abd
+        .....abd
+        ....aabd
+        ....abbd
+        ...aabcd
+        ..aabbd.
+        abbbbcd.
+        bbcbbd..
+        bcbdd...
+        dddd....'''), bone)
+
+
+def wyrm_visor(c):
+    """A dragon's own brow: scales, horns, and the soot it came with."""
+    horned(c, dict(a=C('ivory', 4), b=C('ivory', 3), c=C('ivory', 2), d=C('ivory', 1)), 13)
+    dome = spans(c, 3, (12, 15), (10, 17), (9, 18), (8, 19), (7, 20), (7, 20), (6, 21), (6, 21), (6, 21), (6, 21))
+    ball(c, dome, 'pine', (10, 6), (12, 12), (.45, .85, 1.2), 4)
+    edges(c, dome, 1, 1)
+    for y, row in ((5, (10, 17)), (7, (8, 16)), (9, (10, 17)), (11, (8, 16, 19))):  # its scales, a lower edge here and there
+        for x in row:
+            c.shade(spans(c, y, (x, x + 1), (x - 1, x - 1, x + 2, x + 2)[:4 if 6 < x - 1 and x + 2 < 21 else 2]), -1)
+    hollow(c, 15, (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (9, 18), (9, 18))
+    side = spans(c, 16, (5, 9, 18, 22), (5, 9, 18, 22), (5, 9, 18, 22), (5, 9, 18, 22), (6, 9, 18, 21), (6, 9, 18, 21), (6, 9, 18, 21), (7, 9, 18, 20), (8, 9, 18, 19))
+    ball(c, side, 'pine', (5, 14), (16, 16), (.5, .9), 4)
+    edges(c, side, 1, 1)
+    c.map(4, 13, rows('''
+        .555555544443333332.
+        54444444444433333322
+        .111111111111111111.'''), K('pine'))
+    c.map(12, 2, rows('''
+        .54.
+        .54.
+        5543
+        5543
+        5g43
+        5543
+        5543
+        5543
+        5543
+        5543
+        5g43
+        5543
+        5543
+        5543
+        5443
+        5443
+        .43.
+        .43.'''), K('pine', **BRASS))
+    for x, y in ((17, 13), (18, 14), (17, 14), (19, 13), (18, 13)):  # it once breathed fire at its wearer
+        c.dot(x, y, C('soot', 1 if y > 13 else 2))
+
+
+def greymaw_hood(c):
+    """He could be asleep. Under his muzzle the hood hangs open."""
+    ears = spans(c, 1, (3, 3, 24, 24), (3, 4, 23, 24), (2, 5, 22, 25), (2, 6, 21, 25), (2, 7, 20, 25), (3, 8, 19, 24), (4, 9, 18, 23))
+    ball(c, ears, 'pelt', (1, 1), (26, 26), (.35, .7), 4)
+    edges(c, ears, 1, 1)
+    c.fill(spans(c, 4, (4, 4, 23, 23), (4, 5, 22, 23), (5, 6, 21, 22)), 'chest', 1)
+    fur = spans(c, 4, (11, 16), (9, 18), (7, 20), (6, 21), (5, 22), (5, 22), (4, 23), (4, 23), (3, 24), (4, 24), (3, 24), (3, 24), (2, 25), (3, 25), (2, 25), (1, 26), (2, 25), (2, 25),
+                (1, 26), (1, 5, 7, 9, 18, 20, 22, 26), (2, 4, 7, 8, 19, 20, 23, 25), (3, 3, 24, 24))
+    ball(c, fur, 'pelt', (8, 8), (17, 20), (.45, .9), 4)
+    edges(c, fur, 1, 1)
+    hollow(c, 13, (11, 16), (9, 18), (9, 18), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (8, 19))
+    c.map(6, 5, rows('''
+        .....5443.....
+        2....5443....1
+        .22..5443..11.
+        ..11.5443.10..
+        ...1.5443.1...
+        .....5443.....
+        .....5443.....
+        ....354432....
+        ...w4nnnn3w...
+        ...w4nnnn3w...
+        .....4nn3.....
+        .....4333.....'''), K('pelt', w=C('ivory', 4), n=C('jet', 1)))
+    for x, y, way in ((6, 12, -1), (4, 17, -1), (6, 19, -1), (21, 12, 1), (22, 16, 1), (20, 20, 1), (23, 20, 1)):  # its fur, in tufts
+        for i in range(3):
+            c.shade(spans(c, y + i, (x + way * (i // 2), x + way * (i // 2))), 1 if way < 0 else -1)
+
+
+def oilskin_hood(c):
+    """Salt in its folds, rain on its shoulder, and one crab that has not run off."""
+    m = spans(c, 1, (2, 3), (1, 5), (2, 7, 12, 17), (3, 19), (5, 20), (7, 21), (8, 22), (7, 22), (7, 23), (6, 23), (6, 23), (6, 23), (5, 23), (5, 23), (5, 23), (5, 23), (5, 23), (4, 23), (4, 24), (3, 24), (3, 25), (2, 25), (1, 26), (1, 26), (3, 24))
+    ball(c, m, 'woad', (9, 5), (16, 20), (.4, .85), 3)
+    edges(c, m, 1, 1)
+    hole = spans(c, 9, (15, 15), (14, 16), (13, 17), (12, 18), (12, 19), (11, 19), (11, 19), (11, 19), (11, 19), (11, 19), (12, 19), (12, 18), (13, 17), (14, 16))
+    roll = grow(grow(hole)) & ~hole
+    ball(c, roll, 'woad', (9, 9), (14, 14), (.5, 1), 3)
+    c.c[grow(grow(grow(hole))) & ~grow(grow(hole)) & c.a] = C('woad', 0)
+    c.fill(hole, 'jet', 0)
+    c.fill(hole & (np.mgrid[0:28, 0:28][0] > 19), 'jet', 1)
+    for x, y in ((11, 11), (10, 12), (10, 15), (10, 16), (10, 19), (11, 20), (14, 23), (15, 23), (18, 21), (19, 20), (20, 17), (20, 16), (20, 13), (19, 12)):
+        c.dot(x, y, C('plaster', 3))
+    for way in ([(4, 3), (8, 7), (8, 10)], [(8, 12), (7, 17), (5, 22)], [(22, 14), (23, 20)]):
+        for one, two in zip(way, way[1:]):
+            c.line(*one, *two, C('woad', 1 if one[0] < 20 else 0))
+    c.line(10, 5, 16, 4, C('woad', 4))
+    c.map(13, 5, rows('''
+        .yG.
+        yGGg
+        GGgn
+        .gn.'''), BRASS)
+    c.map(20, 21, rows('''
+        c...c.
+        cc.cc.
+        .cCCc.
+        dcccdd
+        .d.d..'''), dict(c=C('tile', 3), C=C('tile', 4), d=C('tile', 2)))
+    for x, y in ((6, 13), (20, 7)):
+        c.dot(x, y, C('ice', 5)); c.dot(x, y + 1, C('ice', 4))
+
+
+def blackiron_helm(c):
+    """Hammered, not cast; the fire is still in the tips."""
+    horned(c, {'a': C('rust', 3), 'b': C('rust', 2), 'c': C('rust', 1), 'd': C('rust', 1)}, 13)
+    tip = np.mgrid[0:28, 0:28][0]
+    for low, ramp, tone in ((7, 'flame', 0), (5, 'flame', 1), (3, 'flame', 3)):
+        c.fill(c.a & (tip <= low), ramp, tone)
+    dome = spans(c, 3, (12, 15), (10, 17), (9, 18), (8, 19), (7, 20), (7, 20), (6, 21), (6, 21), (6, 21), (6, 21), (6, 21))
+    ball(c, dome, 'blackiron', (10, 6), (12, 12), (.45, .95), 3)
+    edges(c, dome, 1, 1)
+    face = spans(c, 16, (5, 22), (5, 22), (5, 22), (5, 22), (5, 22), (6, 21), (6, 21), (7, 20), (8, 19), (10, 17), (12, 15))
+    ball(c, face, 'blackiron', (8, 14), (14, 14), (.5, 1), 3)
+    edges(c, face, 1, 1)
+    for x, y in ((9, 7), (17, 8), (8, 22), (18, 22)):  # where the hammer fell
+        c.map(x, y, rows('''
+            .11
+            1..'''), {'1': C('blackiron', 1 if x > 12 else 2)})
+    c.map(13, 2, ['43'] * 11, K('blackiron')); c.map(13, 21, ['43'] * 6, K('blackiron'))
+    c.map(6, 17, rows('''
+        4444444433333333
+        kkkkkkkkkkkkkkkk
+        kkkkkkkkkkkkkkkk
+        1111111111111111'''), K('blackiron'))
+    c.map(4, 13, rows('''
+        .FfffccccccccccccceE
+        FfCfffCfccCCcccCecCe
+        .eeeeeeeeeeeeeeEEEE.'''), dict(F=C('rust', 5), f=C('rust', 4), c=C('rust', 3), e=C('rust', 2), E=C('rust', 1), C=C('rust', 1)))
+
+
+def warden_helm(c):
+    """Greyhold's old pattern, the sea's green in its hair."""
+    c.map(1, 1, rows('''
+        .......hhHHHHhhh...
+        .....hHHHHhhhhhhjj.
+        ...hHHHhhhhhhjjjjjJ
+        ..hHHhhhhhjjjjjjJJJ
+        ..hHhhhhjjjjJJJJJ..
+        .hHHhhhjjjJJ.......
+        .hHhhhjjjJ.........
+        hHHhhjjjJ..........
+        hHhhhjjJ...........
+        hHhhjjjJ...........
+        hHhhjjJ............
+        hhhjjjJ............
+        hhjhjjJ............
+        hhj.hjJ............
+        hj..hjJ............
+        hj...jJ............
+        j....J.............'''), dict(h=C('tide', 4), H=C('tide', 5), j=C('tide', 3), J=C('tide', 2)))
+    dome = spans(c, 4, (13, 18), (11, 20), (10, 21), (9, 22), (8, 23), (8, 23), (7, 24), (7, 24), (7, 24), (7, 24), (7, 24))
+    ball(c, dome, 'slate', (11, 6), (13, 13), (.45, .85, 1.2), 4)
+    edges(c, dome, 1, 1)
+    face = spans(c, 17, (7, 24), (7, 24), (7, 24), (7, 24), (7, 24), (8, 23), (8, 23), (9, 22), (10, 21), (12, 19))
+    ball(c, face, 'slate', (10, 16), (14, 14), (.45, .9), 4)
+    edges(c, face, 1, 1)
+    slot = spans(c, 18, (9, 22), (9, 22), (10, 21), (14, 17), (14, 17), (14, 17), (14, 17), (14, 17), (14, 17))
+    c.c[grow(slot) & ~slot & face & (np.mgrid[0:28, 0:28][0] > 19)] = C('slate', 1)
+    c.fill(slot, 'jet', 0)
+    c.map(5, 15, rows('''
+        5555555555444443333332
+        4454444444443333334322
+        .11111111111111111111.'''), K('slate'))
+    c.map(14, 13, rows('''
+        .cC.
+        cCtT
+        cttT
+        tTTu
+        .Tu.'''), dict(c=C('mist', 5), C=C('mist', 4), t=C('tide', 4), T=C('tide', 3), u=C('tide', 2)))
+    for x, y in ((10, 22), (12, 24), (21, 22), (19, 24)):
+        c.dot(x, y, C('slate', 5 if x < 15 else 4)); c.dot(x + 1, y, C('slate', 2))
+
+
+def brakemans_cap(c):
+    """A railwayman's cap; the brake is on."""
+    crown = spans(c, 3, (10, 17), (7, 20), (4, 23), (2, 25), (1, 26), (1, 26), (1, 26), (2, 25), (3, 24), (4, 23), (5, 22))
+    ball(c, crown, 'ember', (8, 3), (19, 13), (.4, .8), 4)
+    edges(c, crown, 1, 1)
+    for x0, y0, x1, y1, t in ((5, 13, 3, 9, 2), (8, 13, 7, 10, 2), (20, 13, 22, 9, 1), (10, 4, 6, 6, 5)):
+        c.line(x0, y0, x1, y1, C('ember', t))
+    c.map(5, 14, rows('''
+        BBBBBbbbbbbbbbbbbb
+        yGGGGGGGGGgggggggn
+        gngngngngngngngnnn
+        bbbbbbbbbbbbbbbbbb'''), K('ember', b=C('blackiron', 1), B=C('blackiron', 2), **BRASS))
+    visor = spans(c, 18, (4, 23), (3, 24), (2, 25), (2, 25), (3, 24), (6, 21))
+    ball(c, visor, 'blackiron', (6, 17), (16, 7), (.5, .95), 3)
+    edges(c, visor, 1, 1)
+    c.line(5, 19, 13, 19, C('blackiron', 4))
+    c.map(9, 5, rows('''
+        ..yyGGG..
+        .yGxGxGg.
+        yGxxGxxGg
+        yxxxGxxxg
+        GGGGyGGgg
+        GxxxGxxxgv
+        GgxxGxxggv
+        .GgxGxggvv
+        ..ggggnvv.'''.replace('GGgg\n', 'GGgg.\n').replace('GGG..\n', 'GGG...\n').replace('GxGg.\n', 'GxGg..\n').replace('GxxGg\n', 'GxxGg.\n').replace('Gxxxg\n', 'Gxxxg.\n')), dict(BRASS, x=C('ember', 1), v=C('blackiron', 3)))
+
+
+def frost_hood(c):
+    """The cold bent its tip, and hung an icicle there."""
+    m = spans(c, 1, (10, 15), (8, 18), (6, 20), (4, 21), (3, 22), (2, 6, 9, 22), (2, 5, 9, 23), (2, 4, 8, 23), (8, 23), (7, 24), (7, 24), (7, 24), (6, 24), (6, 25), (6, 25), (6, 25), (6, 25), (6, 25), (5, 25), (5, 25), (5, 25), (4, 26), (4, 26),
+              (4, 5, 7, 11, 19, 23, 25, 26), (8, 9, 20, 21))
+    ball(c, m, 'frostfur', (9, 5), (17, 20), (.55, 1), 5)
+    edges(c, m, 1, 1)
+    hole = spans(c, 11, (14, 17), (12, 19), (11, 20), (11, 20), (10, 21), (10, 21), (10, 21), (10, 21), (10, 21), (10, 21), (11, 21), (11, 20), (12, 20), (13, 19))
+    c.fill(grow(hole) & c.a, 'frostfur', 5)
+    c.fill(hole, 'jet', 0)
+    lining = hole & ~move(hole, -3, -1)
+    c.fill(lining, 'blue', 2)
+    c.fill(lining & ~move(hole, -1, 0), 'blue', 1)
+    c.c[hole & ~move(hole, 1, 1)] = C('blue', 1)
+    c.map(2, 9, rows('''
+        Ii.
+        Ii.
+        Ii.
+        i..
+        i..'''), dict(i=C('ice', 3), I=C('ice', 5)))
+
+
+def rolfs_nightcap(c):
+    """Knitted; darned where the first blow fell."""
+    tail = spans(c, 3, (7, 14), (5, 13), (4, 12), (3, 11), (2, 10), (2, 9), (1, 8), (1, 8), (1, 7), (1, 7), (1, 7), (1, 6), (2, 6), (2, 6), (3, 6))
+    ball(c, tail, 'shroud', (3, 3), (12, 16), (.5, .95), 4)
+    edges(c, tail, 1, 1)
+    cap = spans(c, 2, (13, 18), (11, 20), (10, 22), (9, 23), (9, 24), (8, 24), (8, 25), (8, 25), (8, 25), (8, 25), (8, 25), (8, 25), (8, 25), (8, 25))
+    ball(c, cap, 'shroud', (12, 4), (14, 14), (.5, .95), 4)
+    edges(c, cap, 1, 1)
+    c.c[cap & move(~cap, 1, 0) & (np.mgrid[0:28, 0:28][0] > 5)] = C('shroud', 1)
+    for y in (6, 11):
+        for x in range(9, 25):
+            yy = y + (1 if x < 12 or x > 21 else 0)
+            if cap[yy, x]:
+                c.dot(x, yy, C('lilac', 2 if x < 18 else 1)); c.dot(x, yy + 1, C('shroud', 2 if x % 3 else 1))
+    cuff = spans(c, 15, (7, 26), (7, 26), (7, 26), (7, 26), (7, 26), (8, 25))
+    ball(c, cuff, 'lilac', (9, 14), (18, 12), (.6, 1.1), 4)
+    for x in range(8, 26, 3):
+        c.line(x, 16, x, 19, C('lilac', 2 if x < 20 else 1))
+    edges(c, cuff, 0, 1)
+    ball_ = spans(c, 17, (3, 5), (2, 6), (1, 7), (1, 7), (1, 7), (2, 6), (3, 5))
+    ball(c, ball_, 'lilac', (3, 18), (5, 5), (.5, .95), 4)
+
+
+def lost_hat(c):
+    """Whose? The tag on its band is blank."""
+    brim = spans(c, 14, (3, 24), (1, 26), (1, 26), (1, 26), (2, 25), (4, 23), (8, 19))
+    ball(c, brim, 'straw', (7, 13), (19, 7), (.6, 1.05), 4)
+    edges(c, brim, 0, 1)
+    crown = spans(c, 4, (11, 16), (9, 18), (8, 19), (7, 20), (7, 20), (7, 20), (6, 21), (6, 21), (6, 21), (6, 21), (6, 21), (6, 21), (6, 21))
+    ball(c, crown, 'straw', (10, 5), (12, 13), (.45, .9), 4)
+    edges(c, crown, 0, 1)
+    c.map(6, 12, rows('''
+        RRRRrrrrrrrrrxxx
+        RRRrrrrrrrrrrxxx
+        RRRrrrrrrrrrrxxx
+        RRrrrrrrrrrrrxxx
+        .RrrrrrrrrrrxxX.
+        ...rrrrrrrrxx...'''), dict(R=C('woad', 3), r=C('woad', 2), x=C('woad', 1), X=C('woad', 0)))
+
+
+LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'rolfs_nightcap', 'lost_hat')}
