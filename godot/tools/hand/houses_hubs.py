@@ -1848,6 +1848,9 @@ def morvax_forge():
             a = x + s * (j // 2 if j < 6 else 2)
             c.rect(min(x, a) if s > 0 else x - (3 - j // 2), y - j, max(x + 3 - j // 2, x) if s > 0 else x, y - j, C('plaster', 4 if s > 0 else 2))
     chain(c, hung(17, 27, 119, 27, 11)); chain(c, hung(121, 32, 122, 92, -2))
+    # it goes down into the ground as rock does: no ruled line at its foot, but at the mouth
+    bite = np.maximum(0, np.where(np.abs(np.arange(c.w) - cx) > 16, 5.5 * noise(1, c.w, 8, 206)[0] - 1.2, 0).round())
+    c.c[yy > y - bite] = -1
     stuck(c, 113, y - 6, ('.aaaa...', 'aa..aa..', 'a.....b.', 'ab...bb.', '.bbbbb..'), {'a': C('slate', 5), 'b': C('slate', 3)})
     # what grows on ash, given time; and the tub where hot iron sings
     for x, r, n_ in ((19, 88, 2), (27, y, 3), (58, 23, 2), (100, 45, 2), (108, y, 3)):
