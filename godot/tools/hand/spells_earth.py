@@ -156,32 +156,38 @@ def tipped(pts, lift, way):
     return [(x, y - lift * (d - low) / (high - low)) for (x, y), d in zip(pts, along)]
 
 
-HEAVED = [  # the slabs a stampede tips up, no two alike: corners, the side that rises, when the wave has it, how high
-    ([(14.8, 13.4), (16.4, 6.8), (22, 10.2), (19.6, 14.4)], -1.2, .3, 3.6),
-    ([(1.8, 16), (3.8, 9.4), (6, 15.4)], -1.6, .8, 3),
-    ([(4.4, 14.4), (8.2, 5.4), (15.4, 8.8), (12, 15.2)], -1.3, .05, 4),
-    ([(12, 17), (17.2, 14.6), (21.6, 16.8), (15.2, 18.4)], .4, .55, 2),
+HEAVED = [  # the ground a stampede throws up, the ones at the back first: where it breaks out, its lean, how long, half its width, when the wave has it
+    (4.6, 15.6, -.8, 6.4, 2, .8), (19.6, 15.6, .74, 6, 2, .35), (7.8, 14.8, -.36, 9, 2.6, .95), (16.4, 14.8, .32, 9.4, 2.7, .2), (12.2, 15.6, -.04, 13, 3.2, .55),
 ]
 
 
 def stomp(t):
-    """The ground thrown up ahead of a stampede: slabs that rise and fall one after the other over a black crack, stones
-    ahead of them, dust low behind."""
-    dust, crack, cel = Cel(24, 24), Cel(24, 24), Cel(24, 24)
-    for x, phase, r, turn in ((4.5, .1, 2.8, 1), (19, .45, 3.4, 2), (11.4, .75, 3.8, 0)):
+    """The ground thrown up ahead of a stampede: broken points of it that rear and fall back one after the other, low and wide,
+    the cracks they leave closing behind them, dust rolling off to both sides."""
+    dust, rent, cel = Cel(24, 24), Cel(24, 24), Cel(24, 24)
+    for side, phase in ((-1, 0), (1, .5), (-1, .5), (1, 0)):
         p = (t + phase) % 1
-        puff(dust, x + (x - 12) * .12 * p, 16.4 + 4.6 * p, r * (.75 + .3 * p), 'cinders', (3, 5, 6), max(0, p - .5) * 1.5, turn)
-    facet(crack, [(1.4, 17), (4, 13), (9, 14), (13, 9), (16, 13), (22.4, 13), (20, 16.6), (17.4, 16), (18.4, 21), (15.6, 18), (12.4, 17.4), (10.4, 22.4), (8.6, 17.4), (5.6, 20), (5, 17)], 'ink', 0)
-    for pts, way, phase, high in HEAVED:
-        up = .5 + .5 * math.sin(TURN * (t - phase))
-        plate(cel, tipped(pts, high * up, way), 1.6 + 1.5 * up)
-    side, p = (1, 2 * t) if t < .5 else (-1, 2 * t - 1)  # one stone at a time, to one side and then to the other
-    piece = Cel(24, 24)
-    p = .15 + .8 * p
-    chunk(piece, 12 + side * (5 + 4.6 * p ** .6), 6.8 - 17 * p * (1 - p), 2.1, side + p * 4, 'boulder', (1, 3, 5), side + 1)
-    before(cel, piece, INK)
+        puff(dust, 12 + side * (4.6 + 4.4 * p), 15.4 + 4.6 * p, 2.7 + .8 * math.sin(p * math.pi), 'cinders', (3, 5, 6), max(0, p - .4) * 1.5, side * phase * 3)
+    for x, long, phase in ((5.5, 5, .7), (9.4, 7, 0), (13.4, 5.4, .4), (17.4, 6, .2)):
+        p = (t + phase) % 1
+        y, end = 14.5 + 3 * p, 14.5 + 3 * p + long * (1 - .75 * p)
+        facet(rent, [(x - 1.3 * (1 - p), y), (x + 1.3 * (1 - p), y), (x + .9, (y + end) / 2), (x + (12 - x) * .16, end), (x - .5, (y + end) / 2)], 'ink', 0)
+    for x, y, lean, long, half, phase in HEAVED:
+        up = .72 + .28 * math.sin(TURN * (t - phase))
+        ax, ay = math.sin(lean), -math.cos(lean)
+        def spot(across, along):
+            return x - ay * across * half + ax * along * long * up, y + ax * across * half + ay * along * long * up
+        piece = Cel(24, 24)
+        facet(piece, [spot(-1, 0), spot(-.9, .5), spot(-.1, 1), spot(.1, .45), spot(.2, 0)], 'earth', 5 if lean < .5 else 4)
+        facet(piece, [spot(.2, 0), spot(.1, .45), spot(-.1, 1), spot(.75, .62), spot(1, 0)], 'soil', 2)
+        facet(piece, [spot(-.35, .1), spot(-.45, .5), spot(-.1, 1), spot(.1, .45), spot(.2, 0)], 'earth', 3)
+        before(cel, piece, INK)
+    for k, (x, high) in enumerate(((5.6, 2.8), (19, 3.2))):  # a stone thrown ahead, to one side and then to the other
+        p = (t + k * .5 + .3) % 1
+        if p < .6:
+            chunk(cel, x + (x - 12) * .3 * p, 6.2 - high * 4 * p * (1 - p), 1.6, k + p * 4, 'boulder', (1, 3, 5), k + 1)
     cel.outline()
-    return over(dust, crack, cel)
+    return over(dust, rent, cel)
 
 
 # What lands on a foe.

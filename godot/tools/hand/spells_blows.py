@@ -259,7 +259,7 @@ def crude_slash(cel, i):
 def quad_slash(cel, i):
     """Four cuts one after the other, no two swung the same way; each is gone soon after the next lands. The last, flat, is the
     heaviest, and the only one that is seen to break."""
-    for j, (ends, bow, wide) in enumerate((((26, 2, 2, 19), 5, 4.8), ((4, 3, 28, 28), 6, 5.2), ((9, 30, 29, 3), 6, 5.4), ((31, 21, 0, 14), 7, 7))):
+    for j, (ends, bow, wide) in enumerate((((26, 2, 2, 19), 5, 4.8), ((3, 5, 28, 29), 3, 5.2), ((4, 30, 28, 3), 3, 5.4), ((31, 21, 0, 14), 7, 7))):
         age, path = i - j * 2, line(*ends, bow)
         if 0 <= age < 3:
             tail, head, w = at(age, (0, .92, .8), (0, 1, 1), (.34, 1.02, .6))
@@ -348,10 +348,13 @@ def poison_slash(cel, i):
         stroke(cel, path, tail, head, wide, at(i, VENOM, VENOM, VENOM[1:]), bands=(.36, .6, .82, .94))
     elif i < 8:  # the wet line it left, drying from where it began
         stroke(cel, path, *at(i - 5, (.3, .94), (.42, .9), (.56, .82)), 1, VENOM[at(i - 5, 2, 3):][:1])
+    wet = Cel(cel.w, cel.h)
     for u, late in ((.32, 3), (.5, 2), (.7, 4), (.89, 2)):
         if i >= late:
             x, y = (round(float(v[0])) for v in path(np.array([u])))
-            drip(cel, x, y + 1, i - late)
+            drip(wet, x, y + 1, i - late)
+    wet.outline(VENOM[4])  # green on grass, it shows by its dark rim
+    cel.put(wet, 0, 0)
     flip(cel)
 
 

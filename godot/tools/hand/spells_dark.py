@@ -419,9 +419,9 @@ UPPER = ((-16.4, 6, 4.4), (15.6, 5, 4.2), (-3.8, 4.6, 2.8), (-.2, 5.6, 3), (-9.4
 LOWER = ((-12.6, 6, 4.4), (12.8, 7, 4.6), (-1.6, 4.4, 2.8), (2, 5.2, 3), (-6, 11.5, 5), (6.4, 12.5, 5.2))
 
 
-def row(cel, up, y0, gone):
+def row(cel, up, y0, gone, shut=False):
     """A row of a wolf's teeth, the upper one (1) or the lower one (-1), on a thin torn line of gum, open at its ends.
-    `gone`: only the light on its two long ones is left."""
+    `gone`: only the light on its two long ones is left; `shut`: the small ones in the middle are hidden behind the others."""
     def gum(x):
         return y0 + up * (x / 18) ** 2 * 1.6
     if gone:
@@ -433,6 +433,8 @@ def row(cel, up, y0, gone):
         cel.fill(ribbon(cel, [(20 + x, gum(x) - up * .6) for x in np.linspace(a, b, 12)], lambda v: 3.4 * sin(pi * v) ** .3), 'wine', 0)
         cel.fill(ribbon(cel, [(20 + x, gum(x) - up * .9) for x in np.linspace(a + 1, b - 1, 12)], lambda v: 1.2), 'wine', 2)
     for x, long, base in (UPPER if up > 0 else LOWER):
+        if shut and abs(x) < 5:
+            continue
         fang(cel, 20 + x, gum(x) + up * .4, 20 + x * .95, gum(x) + up * long, base, .05 * x if long > 8 else 0)
 
 
@@ -451,10 +453,10 @@ def bite(cel, i, t):
             cel.fill(rim(gash, 1, 0), 'red', 3 if i < 6 else 2)
     if i < 5:
         open_ = (14, 6.4, 7, 10, 13.5)[i]
-        row(cel, -1, 19 + open_, i > 3)
+        row(cel, -1, 19 + open_, i > 3, 0 < i < 4)
         if 0 < i < 4:
             cel.shade(cel.a, -1)
-        row(cel, 1, 19 - open_, i > 3)
+        row(cel, 1, 19 - open_, i > 3, 0 < i < 4)
     cel.c = move(cel.c, 1, 1, -1)
 
 
@@ -507,8 +509,8 @@ def debuff(cel, i, t):
         piece = ribbon(cel, turned, lambda v: thick * (1.7 if i > 2 else 1) * (1 - .3 * u - .35 * u ** 5) * (1.15 - min(1, 5 * u) * (.9 * (1 - v) if tip > 0 else .9 * v) ** 1.3))
         if u < 1:
             old = 0 if i < 2 else 1 if u < .4 else 2 if u < .7 else 3
-            cel.fill(piece, *(('red', 2), ('madder', 2), ('wine', 1), ('wine', 0))[old])
-            cel.fill(rim(piece, 0, -1), *(('red', 4), ('madder', 3), ('madder', 2), ('wine', 1))[old])
+            cel.fill(piece, *(('red', 2), ('madder', 2), ('madder', 2), ('wine', 2))[old])
+            cel.fill(rim(piece, 0, -1), *(('red', 4), ('madder', 4), ('madder', 3), ('madder', 3))[old])
             if i > 2:
                 cel.fill(rim(piece, 0, 1), 'wine', 0)
 
