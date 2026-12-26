@@ -99,8 +99,8 @@ const DRESSING := {
 		{"art": "rack_spears", "cell": Vector2i(49, 16)},
 		{"art": "rack_polearms", "cell": Vector2i(25, 20)},
 		{"art": "rack_swords", "cell": Vector2i(25, 23)},
-		{"art": "anvil", "cell": Vector2i(38, 23)},
-		{"art": "grindstone", "cell": Vector2i(42, 23)},
+		{"art": "anvil", "cell": Vector2i(35, 20)},
+		{"art": "grindstone", "cell": Vector2i(36, 19)},
 		{"art": "dummy", "cell": Vector2i(33, 21)},
 		{"art": "handcart", "cell": Vector2i(26, 14)},
 		# The camp in the yard: the mess tent by its fire, a ballista that looks

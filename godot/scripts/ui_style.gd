@@ -796,9 +796,8 @@ static func plate_tag(text: String) -> Label:
 	return tag
 
 
-## A strip with `tag`'s ribbon at its head and `words` after it, wrapping beside
-## it: the ribbon stays by their first line (PIX-683). Hidden, the words begin
-## where it did.
+## A strip with `tag`'s ribbon at its head, as tall as the strip, and `words`
+## after it, wrapping beside it (PIX-683). Hidden, the words begin where it did.
 static func told(tag: Label, words: Label) -> PanelContainer:
 	var strip := PanelContainer.new()
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -811,7 +810,8 @@ static func told(tag: Label, words: Label) -> PanelContainer:
 	row.add_theme_constant_override("separation", 0)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip.add_child(row)
-	tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	tag.size_flags_vertical = Control.SIZE_FILL
+	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(tag)
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# As far from the strip's edges as the ribbon's own words.

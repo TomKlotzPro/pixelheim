@@ -161,6 +161,10 @@ static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 	if DungeonArt.shines(art, found[1]):
 		var lit := WorldArt.sprite(art, found[1], true)
 		lit.material = Lights.unshaded()
+		if out.material == see_through_material():
+			# What shines of it opens round them too (a stair's daylight hid
+			# whoever stood behind it), as a tent's lamp does; it never moves.
+			sway(lit, {"lit": true, "see": true, "reach": 0.0})
 		out.add_child(lit)
 	if SHINES.has(piece):
 		var flame: Array = WorldArt.about(art, piece)["flame"]
