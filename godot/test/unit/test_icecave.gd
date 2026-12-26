@@ -180,6 +180,8 @@ func test_the_ice_slide_runs_up_to_lianes_stair_once_rimefang_is_down() -> void:
 
 func test_the_next_line_reads_the_plans_through_chapter_five() -> void:
 	_chapter_four_done()
+	assert_eq(MainQuest.next_step(state.progression, state.settlement)["id"], "shield_home", "Oskar's shield goes home first")
+	state.mark_seen("maren_oskar")
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Deliver Maren's letter to Aske at Liane's observatory")
 	var lead := Bearing.main(state.progression, state.settlement, state.pack.items, state.world.discovered)
 	assert_eq([lead["who"], lead["map_id"]], ["frost_aske", "frostgate"], "to Aske")

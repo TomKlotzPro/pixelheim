@@ -79,6 +79,7 @@ func _ready() -> void:
 	var size: float = art.get("scale", 1.0)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(art)
+	GameState.dialogue_closed.connect(_dress)
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(art) * size)
 	sprite.material = rim_material()
@@ -559,6 +560,16 @@ func hold_out(side: Vector2i) -> void:
 func look_to(side: Vector2i) -> void:
 	_look_left = LOOK_SECONDS
 	_idle(Gait.dir_of(Vector2(side)))
+
+
+## Drawn as the talk leaves them: Old Pell has his canary with him from the
+## moment she is given back, not from the next visit.
+func _dress(_who: String) -> void:
+	var frames := PunyArt.frames(PunyArt.villager(Faces.drawn_as(data["sprite"])))
+	if frames != sprite.sprite_frames:
+		var shown := sprite.animation
+		sprite.sprite_frames = frames
+		sprite.play(shown)
 
 
 func _idle(dir: String) -> void:

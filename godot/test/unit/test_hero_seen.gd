@@ -11,6 +11,8 @@ extends GutTest
 const MAPS := ["town@0", "town@4", "overworld", "deepwood", "saltmere", "greyhold", "frostgate", "blackiron", "mirefen", "mountain_road", "morvax_forge"]
 ## More of the hero than this hidden is lost (the gate's arch: about 0.8).
 const LOST := 0.9
+## And of a villager.
+const OUT_OF_SIGHT := 0.7
 
 
 ## Every opaque pixel of the hero's figure as it stands, from their feet:
@@ -135,6 +137,13 @@ func test_no_walkable_cell_hides_the_hero() -> void:
 			if view.data.is_walkable(cell) and not view.data.portals.has(cell) and not herd.has(cell) and _hidden(buckets, figure, cell) >= LOST:
 				lost.append(cell)
 		assert_eq(lost, [], "%s: the hero lost there" % map_id)
+		# Nobody one talks to is out of sight where they stand (Dagny stood
+		# behind her chimney, only her hair in view), settled ones included.
+		var tier := int(map_id.get_slice("@", 1)) if "@" in map_id else 4
+		var settled := Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"]) if tier > 0 else []
+		for npc: Dictionary in Npcs.on_map(map_id.get_slice("@", 0), tier, settled):
+			var stands := Vector2i(int(npc["x"]), int(npc["y"]))
+			assert_lt(_hidden(buckets, figure, stands), OUT_OF_SIGHT, "%s: %s at %s" % [map_id, npc["id"], stands])
 		if map_id == "town@0":
 			# The grove the playtest lost the hero under: there still,
 			# seen through. The well's roof is stood beside (PIX-505).
