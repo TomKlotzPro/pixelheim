@@ -64,7 +64,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - By night `candle` burns its small flame, `lit` its `_lit` picture with a light of its own, `fire` is a camp fire at that point, and `lamp` stands the town's street lamp there.
 - The rest of the land is dressed by hand too, each with a test of its name: `Farmland` round the town, `FarmAnimals`, `Landmarks` in the open country, `Waysides` by the roads, `Ruins`, `MireDressing`, `AshRuins`, `Jetty`.
 - A fence's picture comes from its neighbours: ask `PunyProps.fence`, never type it.
-- Things that move say their `frames` or their `sway` boxes in the json. Leave a pixel or two of air on each side inside a box: as it bends, its last column is drawn on, and a picture that sways whole is cut.
+- Things that move say their `frames` or their `sway` boxes in the json. Leave a pixel or two of air on each side inside a box: as it bends, its last column is drawn on.
 - What lies to be picked up is its icon at half size (`PatchesLayer.pickup`). A quest's find has a drawing of its own, `find_<item>` (`PatchesLayer.find`).
 
 ## A house, a wall, a gate, a ruin
@@ -219,7 +219,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - Chimney and camp smoke is `SettlementsLayer.add_smoke_thread(view, at, look)`, its looks in `SMOKE`.
 - Flames are `FireArt.frames`. The small life of the air (embers, fireflies, dust, splashes) is `Motes`.
 - To add one: a function beside `Motes.make_embers`, kept over the view by `Atmosphere`, among its `particles` if it goes on, its `makers` if it is a burst.
-- Particles that glow take no light (`light_mask` 0), or the browser compiles them again as the first lamp reaches them (`test_motes`).
+- Particles that glow take no light (`light_mask` 0), or the browser compiles them again as the first lamp reaches them.
 - With Reduce motion nothing falls, rises or blows.
 
 ## Weather and water

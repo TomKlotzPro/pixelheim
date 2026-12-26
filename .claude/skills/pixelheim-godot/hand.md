@@ -1,8 +1,10 @@
 # Our hand: how anything in the world is drawn
 
-Read this before drawing, redrawing or adding a picture of the world (`godot/tools/hand/`, `assets/world/`). `art.md` says which script paints what, and how the game stands and lights it; this page is the hand itself. A player must believe one person drew it all.
+Read this before drawing, redrawing or adding a picture of the world. `art.md` says which script paints what, and how the game stands and lights it; this page is the hand itself. A player must believe one person drew it all.
 
-**The look to hold is `target/day.png` and `target/night.png`**, in this folder: look at them at 3x before starting, and set your piece beside them after. For anything drawn large (a portrait, a plate, a loading picture) the reference is the paintings of `tools/plates/` and `tools/opening/`.
+**The look to hold is `target/day.png` and `target/night.png`**, in this folder: look at them at 3x before starting, and set your piece beside them after.
+
+For anything drawn large (a portrait, a plate, a loading picture) the reference is the paintings of `tools/plates/` and `tools/opening/`.
 
 ## The look
 
@@ -22,7 +24,8 @@ Read this before drawing, redrawing or adding a picture of the world (`godot/too
 - A house's paint has seen ten winters: doors, shutters, boards and painted roofs take `madder`, `woad` or `wine`. `red` and `blue` are for a flag, a flower, a seal.
 - What is used shows it: wood split along its grain, rust at the rivets, one thing leaning or mended.
 - Shapes with bones: angles, breaks, sag, chipped edges; not balloons.
-- No ruled line where a thing meets the ground, no box round it, no pattern repeating side by side, nothing doubled or mirrored. A house's last stones sit uneven and weeds lean on them (`masonry.rooted`), but never before its step.
+- No ruled line where a thing meets the ground, no box round it, no pattern repeating side by side, nothing doubled or mirrored.
+- A house's last stones sit uneven and weeds lean on them (`masonry.rooted`), but never before its step.
 - A dark skin gets the same eyes, lips and teeth as every other: never a caricature.
 
 ## The scale, all to one
@@ -30,11 +33,13 @@ Read this before drawing, redrawing or adding a picture of the world (`godot/too
 - Tiles are 16 x 16. The screen shows 427 x 240 art pixels, each 3 x 3 on a 1280 x 720 screen. Seen from the front and a little above, no perspective.
 - A grown person is 24 to 27 px tall with the outline, up to 30 for a giant or under a tall hat, the head a good third of it; a child 20 or 21.
 - A doorway is about 18 wide and 28 high, a window 16 x 13. A crate or a fence is 16 tall, a barrel 21, a signpost 37, a street lamp 41, an oak 71.
-- Everything stands on whole cells. The last row but one of its picture is its foot, on the ground line. It blocks the cells of its base and may rise over the cells behind it (a hero who walks there is shown through it).
+- Everything stands on whole cells. The last row but one of its picture is its foot, on the ground line.
+- It blocks the cells of its base and may rise over the cells behind it: a hero who walks there is shown through it.
 
 ## What the game does itself: never paint it
 
-Shadows on the ground (worked out from the picture's foot and size), pools of light, the rim (gold on the lamp's side, silver under the moon), night's blue, rain, wind (it bends the top of what sways, or a named box of it), smoke, sparks, water's reflections.
+- Shadows on the ground (worked out from the picture's foot and size), pools of light, night's blue, the rim (gold on the lamp's side, silver under the moon).
+- Rain, smoke, sparks, water's reflections, and the wind, which bends the top of what sways or a named box of it.
 
 ## What a picture must be
 
