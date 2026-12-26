@@ -25,8 +25,9 @@
 		"pieces": [
 			["tool_wall", 5, 0, 4], ["window_stone", 9, 0, 8], ["weapon_wall", 12, 0, 12], ["wall_lamp", 17, 0], ["door_mat", 8, 9], ["forge_hearth", 2, 2],
 			["bellows", 5, 2], ["coal_bed", 10, 2], ["quench_tub", 13, 2], ["anvil_in", 14, 2], ["anvil_in", 16, 2], ["armour_stand", 17, 2],
-			["counter_smith", 2, 6], ["counter_left", 14, 6], ["counter_candle", 15, 6], ["counter_right", 16, 6], ["grindstone", 11, 5, 4], ["bucket", 12, 5, 8, 2],
-			["sacks_in", 2, 9], ["log_basket", 4, 9, 2], ["bench", 11, 9], ["dummy", 17, 8], ["barrel", 16, 9]
+			["counter_smith", 2, 6], ["stool", 3, 7, 6], ["dummy", 5, 6, 5, 3], ["counter_left", 14, 6], ["counter_candle", 15, 6], ["counter_right", 16, 6],
+			["grindstone", 10, 5, 4], ["bucket", 11, 5, 8, 2], ["sacks_in", 2, 9], ["log_basket", 4, 9, 2], ["candelabra", 6, 9], ["bench", 11, 9],
+			["barrel", 17, 8, 0, 4], ["crate", 17, 9]
 		]
 	},
 	"town_alchemist": {
