@@ -37,6 +37,7 @@ What a player feels is never the mean. It is the one long frame.
 - **On a loaded laptop, count instructions, not time.** `/usr/bin/time -l` on the same stepped run at `--wait 5` and at `--wait 25`: the difference in « instructions retired », divided by 1200, is one frame.
 - **To price one effect, take it out** in a scratch copy and measure both, on the page that shows most of it.
 - **A median hides a hitch.** After touching a door, a line, a first sight or a sound, read the longest frames as well.
+- **A session's first seconds are its shaders compiling** (`ShaderWarm`). Let them pass before you read a stutter, then do the thing twice: a first time and a return are two different costs.
 
 ## A `cpu-` flow is red
 
@@ -67,7 +68,7 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 
 ## Drawing a map without a long frame
 
-- **Everything a map draws is a unit on the `Slicer`** (`add`, `add_each`), and a frame runs as many as fit. A unit larger than the budget runs alone, and the frame is that long: cut it, by rows or by a share of the list.
+- **Everything a map draws is a unit on the `Slicer`** (`add`, `add_each`), as many a frame as fit. A unit larger than the budget runs alone and makes the frame that long: cut it, by rows or by a share of the list.
 - **Read each cell once**, into bytes, then work on the bytes. `sand_shape.gd` read each cell again for every neighbour, and one mask was 37 ms.
 - **Roll the dice before looking round a cell**, not after. Most cells grow nothing, and `Hamlet.fits` looks at a whole ring.
 - **Work a ground out once a session** and keep it in `KeptGround`. A first visit costs far more than a return: measure both.
@@ -81,14 +82,14 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - **A function called twice is all its code twice.** Keep the answer in a variable: one second call to the water's bank was 2 ms of the frame.
 - **Read a picture or a noise only inside the branch that draws with it.**
 - **The browser refuses what the desktop accepts.** After touching a shader, run `gut.sh test_everything_loads`, then one `web_perf.py` run on a map that shows it.
-- **A first draw compiles, 5 to 18 ms in the browser.** `ShaderWarm` does it ahead for every file in `godot/shaders/` and for four ways of drawing: sprite, nine-patch, polygon, particles. Add a shader written in a script, or a fifth way, yourself.
+- **A first draw compiles, 5 to 18 ms in the browser.** `ShaderWarm` does it ahead for every file in `godot/shaders/` and four ways of drawing: sprite, nine-patch, polygon, particles. Add a fifth, or a shader written in a script, yourself.
 - **Lit and unlit are two compilations.** `LightRig.warm()` draws a map under a light for its first frames. Set `light_mask = 0` on what no light should reach, and it never needs the second.
 
 ## Lights
 
 - **An item takes the first 15 lights that reach it and drops the rest**, and a pool then stops along a straight edge. Tile layers are cut in blocks of `MapView.LIGHT_BLOCK` cells so that fewer reach each.
 - **One light for a cluster**: five candles on a plaque share one, `CampsLayer.fire_pools` gives a camp one for its fires. A light for one thing alone takes a bit of its own (`Lights.SIGN`, `Lights.OWN`).
-- **A light that casts shadows draws all that blocks it within its reach, each frame.** Only the lamps nearest the hero cast, and the lantern they carry never does. A wide one, such as a lightning bolt, casts for a few frames only.
+- **A light that casts shadows draws all that blocks it in its reach, each frame.** Only the lamps nearest the hero cast, never the lantern they carry. A wide light, such as a lightning bolt, casts for a few frames only.
 
 ## Sound in the browser
 
@@ -96,6 +97,10 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - **A sound is decoded whole the first time it plays**, about 0.25 ms for each second of it. A long loop has to be readied ahead: name it in `audio.json`'s `places` or `near` and `Sound.warm_soon` and `Sound.warm_place` find it.
 - **The engine copies it whole again at each start**, some 10 ms for a bed of 44 s. Don't start and stop a long one as the hero steps in and out of its reach.
 - **Music is streamed, never played as a sample**: a track decoded whole stopped the game for 135 ms and more, and stayed in memory for good.
+
+## The wait before the title
+
+- **The browser downloads the whole pack before the title shows**: nearly two seconds a megabyte on a slow line. What can wait goes in a pack of its own, fetched while the game runs, as the bought sounds do (`tools/audio_packs.gd`).
 
 ## Known, and left alone
 

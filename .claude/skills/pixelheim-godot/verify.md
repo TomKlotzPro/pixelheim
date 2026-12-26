@@ -98,12 +98,16 @@ A flow gives the same report on any machine, alone or in a crowd, in a window or
 
 ## Green here, broken on the web
 
-- A desktop debug run complains and goes on where a release build stops. A freed node bound to a typed loop is one: `for node: Node in kept`. Loop untyped, and ask `is_instance_valid`.
+- A debug run complains and goes on where a release build stops, the page saying « function signature mismatch ». A freed node bound to a typed loop does it: `for node: Node in kept`. Loop untyped, and ask `is_instance_valid`.
 - A file the scripts read as text (`.txt`, `.jsonl`) reaches an export only through the presets' `include_filter`. `test_export.py` holds them.
 
 ## Reading a red run
 
-**Here.** Read `output.txt` in the flow's folder, its last lines first. `python3 godot/tools/flows.py match "<expected>" "<report line>"` says which field is wrong. An `ERROR` in a log is a real one. A flow stopped by its watchdog (60 s) on a busy laptop proves nothing: run it alone.
+**Here.**
+
+- Read `output.txt` in the flow's folder, its last lines first. An `ERROR` in it is a real one.
+- `python3 godot/tools/flows.py match "<expected>" "<report line>"` says which field is wrong.
+- A flow stopped by its watchdog (60 s) on a busy laptop proves nothing: run it alone.
 
 **On a pull request.**
 
@@ -123,4 +127,4 @@ A flow gives the same report on any machine, alone or in a crowd, in a window or
 - `desktop`: the Mac and Windows apps, exported.
 - `godot`: the name main requires. Keep its name and its `if: always()`: a skipped job passes a required check.
 
-To add a share, add its number to the matrix in `.github/workflows/godot.yml` and to `CHECKS` in `.claude/mods/pixelheim/hooks/register.js`, which counts what a pull request must show.
+To add a share, add its number to the matrix in `.github/workflows/godot.yml` and to `CHECKS` in `.claude/mods/pixelheim/hooks/register.js`, which counts what a pull request must show. GitHub runs twenty of the account's jobs at once: a share more is one the next pull request waits for.

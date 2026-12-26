@@ -55,7 +55,7 @@ play.py stop
 | `focus` | the words of each thing drawn as chosen: a lit tab first, then the row E would take |
 | `hud`, `quest` | the words of the HUD, and the line after « Next » |
 | `foes`, `npcs`, `doors` | who and what stands within 12 cells, with its cell |
-| `foes[].mode` | what a foe is doing (`idle`, `chase`, `flee`), or its wind-up by name (`bite`, `aim`, `guard`, `cleave`). `PlayBridge.mode_of` has them all |
+| `foes[].mode` | what a foe is doing, or the blow it is drawing back for, by name (below) |
 | `played`, `seconds` | time in play, and the game's own clock |
 | `sound` | the track asked for, the file that plays, how many of the bought sounds have landed |
 
@@ -69,6 +69,13 @@ play.py stop
 
 - `frames`, how many it ran, and `worst`, the longest in ms.
 - `long`, each frame over 20 ms, with what the browser did in it: shaders compiled, sounds decoded, pictures read back, saves written. `perf.md` says what each one means.
+
+A foe's `mode`, as `PlayBridge.mode_of` names it:
+
+- Out of a fight: `idle`, `alert`, `homeward`, `flee` (a goblin off with your gold, too).
+- In one: `chase`, `bite` as a bite comes, `aim` as an archer draws, `guard` behind a raised guard, `cast` for a move without a name.
+- A great foe's move, by its name in `combat.json`: `cleave`, `lunge`, `leap`, `firefan` and the like.
+- A trick: a wolf's `crouch` and `dart`, a ghost's `shimmer` and `faded`, a skeleton's `pile`, a digger's `dig` and `under`, a yeti's `stamp` and `winded`, a wyvern's `lift` and `aloft`, a troll's `mend`, a gunner's `reload` and `volley`, an orc's `roar`.
 
 ## It looks wrong, and isn't
 
