@@ -340,7 +340,19 @@ void fragment() {
 	if (plain) {
 		base.rgb = CLIFF_GRASS;
 	}
-	int inland = water_life && rock == CLIFF_NONE ? inland_water(world_pos, base.rgb, TEXTURE_PIXEL_SIZE) : INLAND_NONE;
+	// (Asked for once, for the ground and for the gaps between planks alike:
+	// a second call is all its code again in the shader, 0.5 ms a frame.)
+	bool gap = planks && distance(base.rgb, PLANK_GAP) < 0.03;
+	vec3 shown = base.rgb;
+	int inland = (water_life || gap) && rock == CLIFF_NONE ? inland_water(world_pos, shown, TEXTURE_PIXEL_SIZE) : INLAND_NONE;
+	base.rgb = shown;
+	if (gap) {
+		// Over the land, or the sea, the dark under the planks.
+		if (inland == INLAND_NONE || inland == INLAND_LAND) {
+			base.rgb = mask_texel(ivec2(floor((world_pos - map_origin - mask_origin) / CELL))).r > 0.5 ? INK_WATER[1] : INK_EARTH[0];
+		}
+		inland = INLAND_NONE;
+	}
 	bool drawn_back = inland == INLAND_LAND;
 	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb) : SEA_NONE;
 	// A bank's own turf, earth and stones, the rock's and the beach's: toned
@@ -352,13 +364,6 @@ void fragment() {
 	if (drawn_back) {
 		base.rgb = to_display(texture(TEXTURE, base.xy * TEXTURE_PIXEL_SIZE).rgb);
 		inland = INLAND_BANK;
-	}
-	if (planks && distance(base.rgb, PLANK_GAP) < 0.03) {
-		vec3 under = base.rgb;
-		int below = inland_water(world_pos, under, TEXTURE_PIXEL_SIZE);
-		if (below == INLAND_WATER || below == INLAND_THING) {
-			base.rgb = under;
-		}
 	}
 	bool water = inland == INLAND_WATER || inland == INLAND_THING || sea == SEA_WATER || (inland == INLAND_NONE && base.b > base.g);
 	// A country road's ends and turns drawn to its shape (PIX-404), before
