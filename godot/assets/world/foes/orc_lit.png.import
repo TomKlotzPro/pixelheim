@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2r3yqto3l6b2"
-path="res://.godot/imported/land_inks.png-300d4652315c628555ebe810943f91c6.ctex"
+uid="uid://clmdn7m2376xo"
+path="res://.godot/imported/orc_lit.png-164bd7716e3c21ae90e70e944b610a60.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/land_inks.png"
-dest_files=["res://.godot/imported/land_inks.png-300d4652315c628555ebe810943f91c6.ctex"]
+source_file="res://assets/world/foes/orc_lit.png"
+dest_files=["res://.godot/imported/orc_lit.png-164bd7716e3c21ae90e70e944b610a60.ctex"]
 
 [params]
 

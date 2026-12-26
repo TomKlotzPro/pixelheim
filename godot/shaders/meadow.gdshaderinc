@@ -4,7 +4,7 @@
 // kit.py's, from the sheets tools/hand/ground.py makes (land_*.png). Calm
 // stretches of one tone, lighter and darker drifts across them whose edges
 // break into blades, tufts in families where the land holds them (Meadow,
-// `meadow_map`); a road lies a little lower than its turf, its far lip in
+// `meadow_plan`); a road lies a little lower than its turf, its far lip in
 // shadow, the near one's blades standing over it. The grass is spring's by
 // the town, dry in the south, blue-green by the Deepwood (land_climate);
 // the mire, the snow and the ash are drawn the same way, each in its inks.
@@ -12,8 +12,12 @@
 // Included by region_tint.gdshader after open_ground.gdshaderinc.
 
 uniform bool meadow_life = false;
-// A row a country, a column a tone, dark to light; then two rows of marks.
-uniform sampler2D land_inks : filter_nearest, repeat_disable;
+// The drawings read texel by texel, on one sheet: the marks, under them the
+// stones (STONES_ROW), under those the inks (INKS_ROW: a row a country, a
+// column a tone, dark to light; then two rows of marks).
+uniform sampler2D land_sheet : filter_nearest, repeat_disable;
+const int STONES_ROW = 256;
+const int INKS_ROW = 512;
 // What the drawing is laid from, on the plane's pixels: the broad shapes,
 // SHAPE_TEXEL pixels a texel (red the drifts, green how trodden, blue how an
 // edge swings), the fine ones, a pixel each (red the drifts' borders, green
@@ -21,18 +25,16 @@ uniform sampler2D land_inks : filter_nearest, repeat_disable;
 // marks lying on it, dealt in blocks (a code a texel, LAND_CODE apart).
 uniform sampler2D land_shapes : filter_linear, repeat_enable;
 uniform sampler2D land_grain : filter_nearest, repeat_enable;
-uniform sampler2D land_marks : filter_nearest, repeat_disable;
 // What the land holds, over the map and a margin past it: red how much
 // taller (over a half) or shorter the grass stands, green how thick its
 // tufts grow.
-uniform sampler2D meadow_map : filter_linear, repeat_disable;
 uniform vec2 meadow_origin = vec2(0.0);
 uniform vec2 meadow_pixels = vec2(1.0);
 
 const float SHAPE_TEXEL = 4.0;
 const float LAND_SHEET = 256.0;
 const int LAND_CODE = 16;
-// The rows of land_inks (ground.py's LANDS): the grass's five climates lead.
+// The rows of the inks (ground.py's LANDS): the grass's five climates lead.
 const int LAND_MIRE = 5;
 const int LAND_SNOW = 6;
 const int LAND_ASH = 7;
@@ -72,11 +74,11 @@ vec4 land_fine(vec2 px) {
 }
 
 vec3 land_ink(int land, int tone) {
-	return texelFetch(land_inks, ivec2(clamp(tone, 0, 7), land), 0).rgb;
+	return texelFetch(land_sheet, ivec2(clamp(tone, 0, 7), INKS_ROW + land), 0).rgb;
 }
 
 vec2 land_grown(vec2 px) {
-	return texture(meadow_map, (px + 0.5 - map_origin - meadow_origin) / meadow_pixels).rg;
+	return plan_read(meadow_plan, (px + 0.5 - map_origin - meadow_origin) / meadow_pixels).rg;
 }
 
 // The grass's climate, 0..1: a half is spring's, by the town; to 0 as it
@@ -106,7 +108,7 @@ vec4 land_block(vec2 px, float side) {
 // blocks) of its own size, mirrored by the hash `pick`.
 int land_mark(vec4 block, float side, vec2 at, float pick, int channel) {
 	float x = fract(pick * 57.31) < 0.5 ? side - 1.0 - block.z : block.z;
-	return int(texelFetch(land_marks, ivec2(at * side + vec2(x, block.w)), 0)[channel] * 255.0 + 0.5) / LAND_CODE;
+	return int(texelFetch(land_sheet, ivec2(at * side + vec2(x, block.w)), 0)[channel] * 255.0 + 0.5) / LAND_CODE;
 }
 
 // The ink of a mark's code over `land` (none: `tone`'s own).
@@ -249,24 +251,22 @@ vec3 puddle_color(vec2 px) {
 	return land_ink(LAND_POOL, off.y > 0.6 ? 3 : 2);
 }
 
-// What is laid over the land (streets.gd): `paved_map`, a cell a texel, red
+// What is laid over the land (streets.gd): `paved_plan`, a cell a texel, red
 // which paving (its row of inks from LAND_PAVED, counted from 1; 0 none),
 // green whether traffic has worn it, blue what lies in its joints (1 grass,
 // 2 snow). A stone is laid whole where its own middle lies on its paving, so
 // a street ends on its stones, and two pavings meet stone by stone.
 uniform bool paved_life = false;
-uniform sampler2D paved_map : filter_nearest, repeat_disable;
-uniform sampler2D land_stones : filter_nearest, repeat_disable;
 const int STONES = 128;
 // The gravel and Farmland's soil among them (Streets.LOOKS).
 const int GRAVEL_LOOK = 1;
 const int SOIL_LOOK = 8;
 
 ivec3 paved_at(ivec2 cell) {
-	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, textureSize(paved_map, 0)))) {
+	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, ivec2(paved_plan.zw)))) {
 		return ivec3(0);
 	}
-	return ivec3(texelFetch(paved_map, cell, 0).rgb * 255.0 + 0.5);
+	return ivec3(texelFetch(plans, ivec2(paved_plan.xy) + cell, 0).rgb * 255.0 + 0.5);
 }
 
 // Whether paving lies over the art pixel `px`, in `ink`.
@@ -292,7 +292,7 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 		if (look == 0) {
 			continue;
 		}
-		stone = ivec3(texelFetch(land_stones, (p & ivec2(STONES - 1)) + ivec2((look - 1) & 3, (look - 1) >> 2) * STONES, 0).rgb * 255.0 + 0.5);
+		stone = ivec3(texelFetch(land_sheet, (p & ivec2(STONES - 1)) + ivec2((look - 1) & 3, (look - 1) >> 2) * STONES + ivec2(0, STONES_ROW), 0).rgb * 255.0 + 0.5);
 		laid = i == 4 ? own : paved_at(ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL)));
 		whole = laid.r == look && stone.r >= LAND_CODE;
 	}

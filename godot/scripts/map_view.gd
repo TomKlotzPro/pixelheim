@@ -70,6 +70,8 @@ var worked := {}
 ## the paved cells its traffic has worn (Streets.worn, PIX-382 step 4).
 var streets := {}
 var worn_paving := {}
+## The plans the ground is drawn from (GroundPlans), by name.
+var ground_plans := {}
 ## Pixelheim's rampart in the Medieval Age's stone: whole, and scorched.
 var _rampart_layers: Array[TileMapLayer] = []
 ## Every material that reads the region's masks (region_tint.gdshader), to

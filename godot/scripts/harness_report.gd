@@ -605,7 +605,7 @@ func field_frozen() -> String:
 	if view == null or view.frozen == null:
 		return ""
 	var on := "ground" if view.ground_layer != null and view.ground_layer.material == view.frozen and view.frozen.get_shader_parameter("ice_life") else "floor"
-	var mask := (view.frozen.get_shader_parameter("ice_map") as Texture2D).get_image()
+	var mask := GroundPlans.read(view.frozen, "ice") if on == "ground" else (view.frozen.get_shader_parameter("ice_map") as Texture2D).get_image()
 	var cells := 0
 	for y in mask.get_height():
 		for x in mask.get_width():

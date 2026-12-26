@@ -13,5 +13,4 @@ func field_farmland(report: HarnessReport) -> String:
 	var world := report.world
 	if world.map == null or world.map.id != Farmland.MAP or world.view == null:
 		return ""
-	var pieces: Array = world.view.hamlet["pieces"]
-	return "" if pieces.is_empty() else Farmland.describe(pieces)
+	return Farmland.describe(world.view.hamlet["pieces"], Farmland.tilled(world.map, GameState.town_tier()).size())
