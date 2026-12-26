@@ -132,10 +132,10 @@ func test_the_journal_names_the_boards_grudge_and_legend_first() -> void:
 	GameState.world = state.world
 	GameState.progression = state.progression
 	GameState.settlement = state.settlement
-	assert_eq(JournalScreen._board_firsts(), "", "none: nothing said")
+	assert_eq(JournalQuests._board_firsts(), "", "none: nothing said")
 	_beat_the_forest()
 	state.spoils.hold_grudge("forest_1", "slime", 20)
-	assert_eq(JournalScreen._board_firsts(), "On the bounty board: %s, who has your gold; Old Biscuit, this week's legend." % state.spoils.grudge()["name"])
+	assert_eq(JournalQuests._board_firsts(), "On the bounty board: %s, who has your gold; Old Biscuit, this week's legend." % state.spoils.grudge()["name"])
 
 
 ## PIX-657: the notice promised « a trophy for your shelf », and the card in

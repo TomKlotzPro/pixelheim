@@ -1,11 +1,9 @@
 class_name HarnessBoot
 ## areas: all
-## The screenshot harness's boot (PIX-357): a `--screenshot` run's throwaway
-## hero and settings, and the presets its flows ask for before the first map
-## is drawn (`--town-tier`, `--built`, `--bells`...). world.gd and GameState
-## used to read these flags themselves, and 11 of 23 edits to world.gd were
-## presets; now world._ready calls `boot` in GameState.boot's place, then
-## `before_first_map`, and only in a harness run.
+## The screenshot harness's boot: a `--screenshot` run's throwaway hero and
+## settings, and the presets its flows ask for before the first map is drawn
+## (`--town-tier`, `--built`, `--bells`...). WorldBoot.wake calls `boot` in
+## GameState.boot's place, then `before_first_map`, and only in a harness run.
 
 ## The level a harness run's hero comes home to the Night of Bells at
 ## (`--bells`, PIX-253 step 9): the story's, about 13.
@@ -128,7 +126,7 @@ static func _reboot(tree: SceneTree) -> void:
 	InventoryState._uid_counter = 0
 	Dissolve.held_at = -1.0
 	# The shader warm-up's list, fresh for each flow (a harness world doesn't
-	# warm, World._spawn_player; a test that makes a ShaderWarm does).
+	# warm, WorldBoot.wake; a test that makes a ShaderWarm does).
 	ShaderWarm.done = false
 	preload("res://scripts/title_screen.gd")._risen = false
 	preload("res://scripts/options_screen.gd").back_at = -1

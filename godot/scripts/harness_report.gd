@@ -202,7 +202,7 @@ func field_act() -> String:
 
 
 func field_ahead() -> String:
-	return str(world.ahead_frames) if flags.has("ahead") else ""
+	return str(world.arrival.ahead_frames) if flags.has("ahead") else ""
 
 
 func field_ailing() -> String:
@@ -235,7 +235,7 @@ func field_bank() -> String:
 
 
 func field_barred() -> String:
-	return world.barred_said
+	return world.departure.barred_said
 
 
 func field_beam() -> String:
@@ -319,7 +319,7 @@ func field_casts() -> String:
 func field_change() -> String:
 	if not flags.has("fades"):
 		return ""
-	var change: String = world.scene_change
+	var change: String = world.crossing.scene_change
 	return change if change != "" else "none"
 
 
@@ -623,7 +623,7 @@ func field_gather() -> String:
 		mark = "patch"
 	var screen := _map_screen()
 	if screen != null:
-		mark += " named" if String(lead["place"]) in screen.painting.names() else " unnamed"
+		mark += " named" if String(lead["place"]) in screen.painting.names.written() else " unnamed"
 	# The arrow standing over it on the screen (PIX-689).
 	if world.hud.arrow != null and world.hud.arrow.visible and world.hud.arrow_over:
 		mark += " arrowed"
@@ -905,7 +905,7 @@ func field_mapped() -> String:
 	var screen := _map_screen()
 	if screen == null:
 		return ""
-	var roads: Array[String] = screen.painting.mapped()
+	var roads: Array[String] = screen.painting.places.mapped()
 	return ",".join(roads) if not roads.is_empty() else "none"
 
 
@@ -1055,7 +1055,7 @@ func field_post() -> String:
 	var counts := "box:%d,bag:%d,sent:%d" % [GameState.posting.in_box().size(), GameState.post.bag.size(), GameState.post.delivered.size()]
 	var screen := _map_screen()
 	if screen != null:
-		counts += ",marked:%d" % screen.painting.post_cells().size()
+		counts += ",marked:%d" % screen.painting.places.post_cells().size()
 	return ("standing," + counts) if world.view.post_box != null and is_instance_valid(world.view.post_box) else counts
 
 
@@ -1290,7 +1290,7 @@ func field_story() -> String:
 	var screen := _map_screen()
 	if screen == null:
 		return ""
-	var story: Vector2i = screen.painting.story_cell()
+	var story: Vector2i = screen.painting.places.story_cell()
 	return "%d,%d" % [story.x, story.y] if story != Bearing.NOWHERE else ""
 
 

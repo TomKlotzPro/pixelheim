@@ -196,7 +196,7 @@ func test_large_reading_text_grows_every_reading_text() -> void:
 	pack.close()
 	GameState.progression.quests.merge({"slime_trouble": {"progress": 2, "done": false}})
 	var journal := _open(JournalScreen.new()) as JournalScreen
-	assert_eq(journal.detail.get_theme_font_size("font_size"), UiStyle.BIG, "the journal's quest text")
+	assert_eq(journal.quests.detail.get_theme_font_size("font_size"), UiStyle.BIG, "the journal's quest text")
 	journal.close()
 	var skills := _open(SkillsScreen.new()) as SkillsScreen
 	assert_eq(skills.details.get_theme_font_size("font_size"), UiStyle.BIG, "the words of the skill chosen")
@@ -947,7 +947,7 @@ func test_a_rebinds_word_goes_when_the_choice_moves() -> void:
 ## only quest's), no choosing among one row, no turning an empty page.
 func test_the_journals_footer_names_only_live_keys() -> void:
 	var journal := _open(JournalScreen.new()) as JournalScreen
-	assert_eq(journal.rows.size(), 1, "a new hero's one thread")
+	assert_eq(journal.quests.rows.size(), 1, "a new hero's one thread")
 	var says := _says(journal.footer)
 	assert_does_not_have(says, "follow")
 	assert_does_not_have(says, "choose")
@@ -958,10 +958,10 @@ func test_the_journals_footer_names_only_live_keys() -> void:
 	GameState.progression.quests.merge({"slime_trouble": {"progress": 0, "done": false}, "cheese_run": {"progress": 0, "done": false}})
 	journal = _open(JournalScreen.new()) as JournalScreen
 	assert_has(_says(journal.footer), "choose", "three threads")
-	var other := journal.rows.find_custom(func(row: Dictionary) -> bool: return row["follows"] and row["id"] != journal.followed)
-	journal._choose(other)
+	var other := journal.quests.rows.find_custom(func(row: Dictionary) -> bool: return row["follows"] and row["id"] != journal.quests.followed)
+	journal.choose(other)
 	assert_has(_says(journal.footer), "follow", "on a thread not followed")
-	journal._follow(other)
+	journal.quests.follow(other)
 	assert_does_not_have(_says(journal.footer), "follow", "once followed")
 
 

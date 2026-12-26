@@ -32,10 +32,13 @@ var _kept := {}
 class StandIn extends "res://test/bare_world.gd":
 	func _init() -> void:
 		player_cell = Vector2i(40, 30)
+		departure = Leaving.new()
 
 	func load_map(map_id: String) -> MapData:
 		return MapData.load_by_id(map_id)
 
+
+class Leaving extends Departure:
 	func travel_to(_waypoint: Dictionary) -> void:
 		pass
 

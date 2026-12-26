@@ -136,7 +136,7 @@ func interact() -> void:
 			elif Town.ashes_tent(Town.done_projects(GameState.settlement)).x >= 0:
 				world.messages.flash("Only cinders where the house stood. The board on the square can change that.")
 			elif GameState.household.owns_house():
-				world.enter_house()
+				world.departure.enter_house()
 			elif GameState.pack.gold >= Town.deed_cost() and not _asked_twice("deed"):
 				# A big buy asks first (PIX-179).
 				world.messages.flash(Controls.say(Text.t("The deed costs %d gold. Press {key:interact} again to sign it.") % Town.deed_cost()))
@@ -329,7 +329,7 @@ func _tile_in_hand(cell: Vector2i) -> String:
 	return world.view.room.get("over", {}).get(cell, world.map.tile_at(cell))
 
 
-## Every question asked forgotten (World._enter_map: they go with the
+## Every question asked forgotten (Arrival.enter_map: they go with the
 ## place), so the next E asks again.
 func forget_asks() -> void:
 	_asked.clear()
@@ -348,7 +348,7 @@ func _asked_twice(key: String) -> bool:
 func _house_interact(cell: Vector2i) -> bool:
 	# Your own bed: a night's sleep, till morning (PIX-246).
 	if _tile_in_hand(cell) == "bed":
-		world.sleep_through(func() -> void:
+		world.crossing.sleep_through(func() -> void:
 			world.messages.flash(GameState.household.house_interact(cell, "bed")["text"]))
 		return true
 	# The workbench is a big buy: it asks first (PIX-179).
@@ -419,7 +419,7 @@ func ask_down(cell: Vector2i) -> void:
 	box.choices = question["choices"]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
-			world.use_portal(target)
+			world.departure.use_portal(target)
 	world.add_child(box)
 
 
@@ -451,7 +451,7 @@ func _sleep_at_inn() -> void:
 	if GameState.pack.gold < GameState.upkeep.night_cost():
 		world.messages.flash(GameState.upkeep.rest_at_inn())
 		return
-	world.sleep_through(func() -> void:
+	world.crossing.sleep_through(func() -> void:
 		world.messages.flash(GameState.upkeep.rest_at_inn())
 		world.stage.dream())
 

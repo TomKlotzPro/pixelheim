@@ -635,7 +635,7 @@ func _rest_world(resting: bool) -> void:
 
 
 ## The world set at a place for the scene (PIX-575): the `map` drawn with no
-## hero come to it (World.set_scene), at its `hour` ("21:30") of a
+## hero come to it (Arrival.set_scene), at its `hour` ("21:30") of a
 ## dry day (DRY_DAY), the camera at `camera` (a cell), at `zoom` (the game's own unless
 ## given). The first one takes the world as it stood, to give back at the
 ## end (`_give_back`): the hero out of sight, the camera the scene's, and
@@ -661,7 +661,7 @@ func _place(step: Dictionary) -> void:
 		camera.limit_right = 10000000
 		camera.limit_bottom = 10000000
 	if world.map.id != String(step["map"]):
-		world.set_scene(world.load_map(String(step["map"])))
+		world.arrival.set_scene(world.load_map(String(step["map"])))
 	# What a night or an ending set out in the place, set out again in the
 	# place drawn anew (`set`: the Night of Bells' lanterns, an ending's).
 	match String(step.get("set", "")):
@@ -760,7 +760,7 @@ func _give_back() -> void:
 	var home := String(_took["map"])
 	if GameState.staged():
 		if world.map.id != home:
-			world.set_scene(world.load_map(home))
+			world.arrival.set_scene(world.load_map(home))
 	else:
 		GameState.world.steps = _took["steps"]
 		if world.map.id != home:
