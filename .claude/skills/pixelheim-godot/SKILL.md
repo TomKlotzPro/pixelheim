@@ -45,8 +45,8 @@ A feature without a folder of its own touches, besides its own files:
 3. **Drawing**: a layer under `scripts/map_layers/` (`MapLayer`: `plan`, `build`, `set_night`; PIX-359) whose units `MapView` calls where its kind stands in `planning`/`building`, its pieces in its own `*_art.gd`; its blockers in `MapData.covered` (`art.md`, `world.md`).
 4. **Wiring**: `world.gd` or the `world_*.gd` piece it belongs to (E in `world_interaction.gd`, foes in `world_foes.gd`, the story in `world_stage.gd`).
 5. **Harness flag**: a line in `scripts/harness_flags.txt` (`flag | takes | does`), read through `HarnessFlags.given()`: a preset before the first map in `HarnessBoot.before_first_map` (`harness_boot.gd`), or a step: `| step | order` on its line and its `step_<step>()` in `scripts/harness_steps/<area>.gd` (PIX-357).
-6. **Report field**: a line in its subject's table, `scripts/harness_fields/<subject>.txt` (hero, foes, map, dungeon, hud, screens, story, night, village, post, run), and its `field_<name>()` in the script beside it, in place by name.
-7. **Flow**: lines in its subject's file, `godot/tools/flows.d/<subject>.txt` (town, combat, hud, screens, saves...; a feature's in its own), under a comment, ending on their tags. `tools/flows.txt` says how one is written.
+6. **Report field**: a line in its subject's table (`scripts/harness_fields/hero.txt`, `foes.txt`...) and its `field_<name>()` in the script beside it, in place by name.
+7. **Flow**: lines in its subject's file (`godot/tools/flows.d/hud.txt`...) under a comment, ending on their tags.
 8. **Look book shot**: a line in `scripts/lookbook_shots.jsonl`, by name, with its area.
 9. **Areas**: an `## areas: …` line right under the new script's `class_name`/`extends` (PIX-353; other files: a line in `godot/tools/areas.txt`), so `quick` picks its flows; `test_areas.py` checks it.
 10. **Strings**: `python3 godot/tools/i18n.py`, then their French in `godot/locale/fr.po`.

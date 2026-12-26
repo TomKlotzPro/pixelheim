@@ -5,7 +5,7 @@ description: Playtest Pixelheim as a player - the rules of a playtest (what a fi
 
 # Playtesting Pixelheim
 
-Agents play the real game, the way a player does, and report what a player would hit: bugs, confusion and things that feel off. Pixelheim's scripted flows (`godot/tools/flows.txt`) already check what we know to look for. A playtest looks for what we don't know yet.
+Agents play the real game, the way a player does, and report what a player would hit: bugs, confusion and things that feel off. Pixelheim's scripted flows (`godot/tools/flows.d/`) already check what we know to look for. A playtest looks for what we don't know yet.
 
 The game runs as the web build in a headless Chrome, driven by `godot/tools/play.py` (PIX-423). Its commands and options are in `.claude/skills/pixelheim-godot/playtest.md`. This page holds the rules of a playtest; the pages beside it hold the rest:
 

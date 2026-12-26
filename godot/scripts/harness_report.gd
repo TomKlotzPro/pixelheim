@@ -6,7 +6,7 @@ extends RefCounted
 ## and joins them, and writes none itself: a field is a function of its
 ## subject's script (SUBJECTS; HarnessFields says how to add one) or of its
 ## feature's (Feature), so two branches adding fields to two subjects touch no
-## file in common. The flows (tools/flows.txt) match fields by name, never by
+## file in common. The flows (tools/flows.d/) match fields by name, never by
 ## where they stand.
 ##
 ## A value the run knows only part-way (the clock as the hero wakes) is
@@ -66,7 +66,7 @@ static func table() -> Array[Dictionary]:
 ## What a field is sorted by: its number in the head, ahead of any name, or
 ## its name.
 static func _place(field: String) -> String:
-	return str(HEAD.find(field)) if field in HEAD else field
+	return "%02d" % HEAD.find(field) if field in HEAD else field
 
 
 ## The report line: every field this run has, in the table's order (a
