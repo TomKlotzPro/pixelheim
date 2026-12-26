@@ -596,13 +596,11 @@ func _draw_ahead(place: MapData, arrival: Vector2i) -> void:
 	for spawn: Dictionary in Bestiary.spawns_on(place.id):
 		var kind := Bestiary.species_of(spawn, place.region_at(Vector2i(spawn["x"], spawn["y"])))
 		_ahead.also("art_foes", func() -> void: PunyArt.frames(PunyArt.monster(kind)))
-	# A dungeon's named one too, and what shines of it; the open country's,
-	# far from its gates, as the hero walks.
-	if not ReachPlane.holds(place.id):
-		for entry in Hunts.living_on(place.id, GameState.questing.board_floors(), GameState.progression.hunted):
-			var look := PunyArt.fighter(Hunts.fighter(entry["id"]))
-			_ahead.also("art_foes", func() -> void: PunyArt.frames(look))
-			_ahead.also("art_foes", func() -> void: FigureArt.lit(look))
+	# Its named ones too, and what shines of them.
+	for entry in Hunts.living_on(place.id, GameState.questing.board_floors(), GameState.progression.hunted):
+		var look := PunyArt.fighter(Hunts.fighter(entry["id"]))
+		_ahead.also("art_foes", func() -> void: PunyArt.frames(look))
+		_ahead.also("art_foes", func() -> void: FigureArt.lit(look))
 	add_child(_ahead)
 	if not sliced():
 		_ahead.finish()

@@ -119,6 +119,10 @@ func set_out() -> void:
 		return
 	_draw_lanterns()
 	_pitch_tent()
+	# Fafnyr's frames are cut now, not in the one he lands in (30 ms).
+	var look := PunyArt.fighter(Bells.fafnyr())
+	PunyArt.frames(look)
+	FigureArt.lit(look)
 	if beat() >= Bells.EMBERS:
 		world.view.lamps_out()
 	_fires.clear()
