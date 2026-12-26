@@ -1,11 +1,6 @@
 {
   "tiers": [
-    {
-      "tier": 0,
-      "name": "Ashes",
-      "blurb": "What Fafnyr left: footings, cinders, and the people too stubborn to leave.",
-      "perks": []
-    },
+    {"tier": 0, "name": "Ashes", "blurb": "What Fafnyr left: footings, cinders, and the people too stubborn to leave.", "perks": []},
     {
       "tier": 1,
       "name": "Hamlet",
@@ -20,28 +15,19 @@
       "tier": 2,
       "name": "Village",
       "blurb": "Lamps on the street, stalls on the square, and a new face who chose to stay.",
-      "perks": [
-        "market stalls and street lamps dress the square",
-        "rent rises: every till fills a tenth faster"
-      ]
+      "perks": ["market stalls and street lamps dress the square", "rent rises: every till fills a tenth faster"]
     },
     {
       "tier": 3,
       "name": "Town",
       "blurb": "A fountain sings in the plaza. Builders raise new roofs. Word spreads.",
-      "perks": [
-        "a fountain plaza and new houses",
-        "the inn honours its patron: rest costs half"
-      ]
+      "perks": ["a fountain plaza and new houses", "the inn honours its patron: rest costs half"]
     },
     {
       "tier": 4,
       "name": "City",
       "blurb": "Lamplit avenues, flowers on the square, full houses. Pixelheim, city of the Ashenreach.",
-      "perks": [
-        "a lamplit avenue to the mountain gate and flowers around the square",
-        "merchants pay 20% more for everything you sell"
-      ]
+      "perks": ["a lamplit avenue to the mountain gate and flowers around the square", "merchants pay 20% more for everything you sell"]
     }
   ],
   "ages": [
@@ -53,162 +39,48 @@
           "id": "odos_store",
           "name": "Odo's store",
           "blurb": "Odo's shop out of the cinders, and his stall back indoors.",
-          "cost": {
-            "gold": 60,
-            "items": {
-              "marsh_reed": 2
-            }
-          },
+          "cost": {"gold": 60, "items": {"marsh_reed": 2}},
           "tiles": [],
-          "ruins": [
-            {
-              "rect": [
-                26,
-                5,
-                34,
-                10
-              ],
-              "door": [
-                30,
-                10
-              ]
-            }
-          ],
+          "ruins": [{"rect": [26, 5, 34, 10], "door": [30, 10]}],
           "perk": "Odo pays a tenth more for what you sell him",
-          "perkValues": {
-            "sell": 0.1
-          }
+          "perkValues": {"sell": 0.1}
         },
         {
           "id": "hildas_forge",
           "name": "Hilda's forge",
           "blurb": "A roof over the anvil again. Hilda says the steel sings better indoors.",
-          "cost": {
-            "gold": 120,
-            "items": {
-              "wolf_pelt": 2
-            }
-          },
+          "cost": {"gold": 120, "items": {"wolf_pelt": 2}},
           "tiles": [],
-          "ruins": [
-            {
-              "rect": [
-                51,
-                13,
-                60,
-                18
-              ],
-              "door": [
-                55,
-                18
-              ]
-            }
-          ],
+          "ruins": [{"rect": [51, 13, 60, 18], "door": [55, 18]}],
           "perk": "Hilda tempers your gear for a tenth less",
-          "perkValues": {
-            "forge": 0.1
-          }
+          "perkValues": {"forge": 0.1}
         },
         {
           "id": "vexs_brewery",
           "name": "Vex's brewery",
           "blurb": "Four walls around the cauldron, and the smell kept mostly inside.",
-          "cost": {
-            "gold": 100,
-            "items": {
-              "forest_herb": 3
-            }
-          },
+          "cost": {"gold": 100, "items": {"forest_herb": 3}},
           "tiles": [],
-          "ruins": [
-            {
-              "rect": [
-                19,
-                14,
-                27,
-                19
-              ],
-              "door": [
-                23,
-                19
-              ]
-            }
-          ],
+          "ruins": [{"rect": [19, 14, 27, 19], "door": [23, 19]}],
           "perk": "Vex's brews cost a tenth less",
-          "perkValues": {
-            "buy": 0.1
-          }
+          "perkValues": {"buy": 0.1}
         },
         {
           "id": "the_inn",
           "name": "The inn and the homes",
           "blurb": "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane's families.",
-          "cost": {
-            "gold": 150,
-            "items": {
-              "marsh_reed": 3
-            }
-          },
+          "cost": {"gold": 150, "items": {"marsh_reed": 3}},
           "tiles": [],
           "ruins": [
-            {
-              "rect": [
-                44,
-                3,
-                56,
-                10
-              ],
-              "door": [
-                50,
-                10
-              ]
-            },
-            {
-              "rect": [
-                19,
-                6,
-                24,
-                10
-              ],
-              "home": "elder"
-            },
-            {
-              "rect": [
-                58,
-                6,
-                63,
-                10
-              ]
-            },
-            {
-              "rect": [
-                4,
-                21,
-                9,
-                25
-              ]
-            },
-            {
-              "rect": [
-                11,
-                21,
-                19,
-                25
-              ]
-            },
-            {
-              "rect": [
-                22,
-                22,
-                27,
-                25
-              ]
-            }
+            {"rect": [44, 3, 56, 10], "door": [50, 10]},
+            {"rect": [19, 6, 24, 10], "home": "elder"},
+            {"rect": [58, 6, 63, 10]},
+            {"rect": [4, 21, 9, 25]},
+            {"rect": [11, 21, 19, 25]},
+            {"rect": [22, 22, 27, 25]}
           ],
           "perk": "A night at the inn leaves you rested for a while",
-          "perkValues": {
-            "rested": true
-          }
+          "perkValues": {"rested": true}
         }
       ]
     },
@@ -218,16 +90,8 @@
         {"rect": [73, 5, 78, 9], "roof": "roof_thatch", "door": [76, 9], "about": "the farmhouse at the head of the east field's lane, in the orchard"}
       ],
       "requires": [
-        {
-          "kind": "relics",
-          "count": 2,
-          "line": "Hope comes home - bring two of the relics back to Pixelheim"
-        },
-        {
-          "kind": "settlers",
-          "count": 1,
-          "line": "Someone has chosen to live here - bring one settler home"
-        }
+        {"kind": "relics", "count": 2, "line": "Hope comes home - bring two of the relics back to Pixelheim"},
+        {"kind": "settlers", "count": 1, "line": "Someone has chosen to live here - bring one settler home"}
       ],
       "opens": {
         "about": "PIX-253 step 5: the Village's beat, as the story brings it. Its keepsakes are Saltmere's and Blackiron's, and the gates take them in that order, so it opens with chapter 3: once someone the story brings home completes what it asks (Old Pell, with the ingot), the town's tour ends at the board with these words.",
@@ -240,240 +104,66 @@
           "name": "Street lamps",
           "said": "the street lamps",
           "blurb": "Torches along Upper Street and by the square, so the night has edges.",
-          "cost": {
-            "gold": 150,
-            "items": {
-              "marsh_reed": 3
-            }
-          },
-          "tiles": [
-            [
-              18,
-              13,
-              "lamp"
-            ],
-            [
-              28,
-              13,
-              "lamp"
-            ],
-            [
-              37,
-              13,
-              "lamp"
-            ],
-            [
-              44,
-              13,
-              "lamp"
-            ],
-            [
-              63,
-              13,
-              "lamp"
-            ],
-            [
-              51,
-              21,
-              "lamp"
-            ]
-          ]
+          "cost": {"gold": 150, "items": {"marsh_reed": 3}},
+          "tiles": [[18, 13, "lamp"], [28, 13, "lamp"], [37, 13, "lamp"], [44, 13, "lamp"], [63, 13, "lamp"], [51, 21, "lamp"]]
         },
         {
           "id": "market_stalls",
           "name": "Market stalls",
           "said": "the market stalls",
           "blurb": "Two stalls on the square, and somewhere to haggle.",
-          "cost": {
-            "gold": 250,
-            "items": {
-              "wolf_pelt": 2
-            }
-          },
-          "tiles": [
-            [
-              33,
-              24,
-              "counter"
-            ],
-            [
-              34,
-              24,
-              "crate"
-            ],
-            [
-              46,
-              23,
-              "counter"
-            ],
-            [
-              47,
-              23,
-              "barrel"
-            ]
-          ]
+          "cost": {"gold": 250, "items": {"wolf_pelt": 2}},
+          "tiles": [[33, 24, "counter"], [34, 24, "crate"], [46, 23, "counter"], [47, 23, "barrel"]]
         },
         {
           "id": "thatch_cottage",
           "name": "A thatched cottage",
           "said": "the thatched cottage",
           "blurb": "A new roof by the river walk, for whoever comes next.",
-          "cost": {
-            "gold": 400,
-            "items": {
-              "marsh_reed": 5
-            }
-          },
+          "cost": {"gold": 400, "items": {"marsh_reed": 5}},
           "tiles": [
-            [
-              5,
-              29,
-              "roof_thatch"
-            ],
-            [
-              6,
-              29,
-              "roof_thatch"
-            ],
-            [
-              7,
-              29,
-              "roof_thatch"
-            ],
-            [
-              8,
-              29,
-              "roof_thatch"
-            ],
-            [
-              9,
-              29,
-              "roof_thatch"
-            ],
-            [
-              10,
-              29,
-              "roof_thatch"
-            ],
-            [
-              5,
-              30,
-              "roof_thatch"
-            ],
-            [
-              6,
-              30,
-              "roof_thatch"
-            ],
-            [
-              7,
-              30,
-              "roof_thatch"
-            ],
-            [
-              8,
-              30,
-              "roof_thatch"
-            ],
-            [
-              9,
-              30,
-              "roof_thatch"
-            ],
-            [
-              10,
-              30,
-              "roof_thatch"
-            ],
-            [
-              5,
-              31,
-              "roof_thatch"
-            ],
-            [
-              6,
-              31,
-              "roof_thatch"
-            ],
-            [
-              7,
-              31,
-              "roof_thatch"
-            ],
-            [
-              8,
-              31,
-              "roof_thatch"
-            ],
-            [
-              9,
-              31,
-              "roof_thatch"
-            ],
-            [
-              10,
-              31,
-              "roof_thatch"
-            ],
-            [
-              5,
-              32,
-              "roof_thatch"
-            ],
-            [
-              6,
-              32,
-              "roof_thatch"
-            ],
-            [
-              7,
-              32,
-              "door_shut"
-            ],
-            [
-              8,
-              32,
-              "roof_thatch"
-            ],
-            [
-              9,
-              32,
-              "roof_thatch"
-            ],
-            [
-              10,
-              32,
-              "roof_thatch"
-            ]
+            [5, 29, "roof_thatch"],
+            [6, 29, "roof_thatch"],
+            [7, 29, "roof_thatch"],
+            [8, 29, "roof_thatch"],
+            [9, 29, "roof_thatch"],
+            [10, 29, "roof_thatch"],
+            [5, 30, "roof_thatch"],
+            [6, 30, "roof_thatch"],
+            [7, 30, "roof_thatch"],
+            [8, 30, "roof_thatch"],
+            [9, 30, "roof_thatch"],
+            [10, 30, "roof_thatch"],
+            [5, 31, "roof_thatch"],
+            [6, 31, "roof_thatch"],
+            [7, 31, "roof_thatch"],
+            [8, 31, "roof_thatch"],
+            [9, 31, "roof_thatch"],
+            [10, 31, "roof_thatch"],
+            [5, 32, "roof_thatch"],
+            [6, 32, "roof_thatch"],
+            [7, 32, "door_shut"],
+            [8, 32, "roof_thatch"],
+            [9, 32, "roof_thatch"],
+            [10, 32, "roof_thatch"]
           ],
-          "site": [
-            5,
-            29,
-            10,
-            32
-          ],
-          "worker": {
-            "name": "Builder Joss",
-            "asks": "400 gold and 5 marsh reeds",
-            "sprite": "joss",
-            "x": 11,
-            "y": 33
-          }
+          "site": [5, 29, 10, 32],
+          "worker": {"name": "Builder Joss", "asks": "400 gold and 5 marsh reeds", "sprite": "joss", "x": 11, "y": 33}
         }
       ]
     },
     {
       "tier": 3,
       "houses": [
-        {"rect": [53, 22, 61, 25], "roof": "roof_teal", "door": [57, 25], "yard": [53, 22, 62, 26], "about": "a gabled house on the east lawn, a verge between its back and Forge Lane (where the forge sends the hero out, facing south); its yard clears the two trees east of it that hid its woodpile and its roof's corner"}
-      ],
-      "requires": [
         {
-          "kind": "relics",
-          "count": 4,
-          "line": "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
+          "rect": [53, 22, 61, 25],
+          "roof": "roof_teal",
+          "door": [57, 25],
+          "yard": [53, 22, 62, 26],
+          "about": "a gabled house on the east lawn, a verge between its back and Forge Lane (where the forge sends the hero out, facing south); its yard clears the two trees east of it that hid its woodpile and its roof's corner"
         }
       ],
+      "requires": [{"kind": "relics", "count": 4, "line": "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"}],
       "opens": {
         "about": "PIX-253 step 7: the Town's beat, as the story brings it. Its four keepsakes come home in the gates' order, Liane's lantern last, so it opens with chapter 5: once Aske comes home with the lantern (or the Village is finished after him), the town's tour ends at the board with these words. The fountain still wants Fafnyr's scale (chapter 7), so the Town is finished then, as ever.",
         "line": "All four keepsakes home, and half the Reach in your streets: Pixelheim can grow into a Town.",
@@ -484,365 +174,89 @@
           "id": "fountain",
           "name": "The fountain",
           "blurb": "A fountain on the square, Fafnyr's scale set in its basin.",
-          "cost": {
-            "gold": 600,
-            "items": {
-              "dragon_scale": 1
-            }
-          },
+          "cost": {"gold": 600, "items": {"dragon_scale": 1}},
           "tiles": [
-            [
-              39,
-              23,
-              "path"
-            ],
-            [
-              40,
-              23,
-              "path"
-            ],
-            [
-              41,
-              23,
-              "path"
-            ],
-            [
-              39,
-              24,
-              "path"
-            ],
-            [
-              40,
-              24,
-              "well"
-            ],
-            [
-              41,
-              24,
-              "path"
-            ],
-            [
-              39,
-              25,
-              "path"
-            ],
-            [
-              40,
-              25,
-              "path"
-            ],
-            [
-              41,
-              25,
-              "path"
-            ]
+            [39, 23, "path"],
+            [40, 23, "path"],
+            [41, 23, "path"],
+            [39, 24, "path"],
+            [40, 24, "well"],
+            [41, 24, "path"],
+            [39, 25, "path"],
+            [40, 25, "path"],
+            [41, 25, "path"]
           ],
-          "site": [
-            39,
-            23,
-            41,
-            25
-          ],
-          "worker": {
-            "name": "Mason Dorran",
-            "asks": "600 gold and a dragon scale",
-            "sprite": "dorran",
-            "x": 42,
-            "y": 26
-          }
+          "site": [39, 23, 41, 25],
+          "worker": {"name": "Mason Dorran", "asks": "600 gold and a dragon scale", "sprite": "dorran", "x": 42, "y": 26}
         },
         {
           "id": "slate_hall",
           "name": "The slate hall",
           "blurb": "A long slate-roofed barn across the bridge, built to last.",
-          "cost": {
-            "gold": 900,
-            "items": {
-              "deep_root": 4
-            }
-          },
+          "cost": {"gold": 900, "items": {"deep_root": 4}},
           "tiles": [
-            [
-              72,
-              12,
-              "roof_slate"
-            ],
-            [
-              73,
-              12,
-              "roof_slate"
-            ],
-            [
-              74,
-              12,
-              "roof_slate"
-            ],
-            [
-              75,
-              12,
-              "roof_slate"
-            ],
-            [
-              72,
-              13,
-              "roof_slate"
-            ],
-            [
-              73,
-              13,
-              "roof_slate"
-            ],
-            [
-              74,
-              13,
-              "roof_slate"
-            ],
-            [
-              75,
-              13,
-              "roof_slate"
-            ],
-            [
-              72,
-              14,
-              "roof_slate"
-            ],
-            [
-              73,
-              14,
-              "roof_slate"
-            ],
-            [
-              74,
-              14,
-              "roof_slate"
-            ],
-            [
-              75,
-              14,
-              "roof_slate"
-            ],
-            [
-              72,
-              15,
-              "roof_slate"
-            ],
-            [
-              73,
-              15,
-              "roof_slate"
-            ],
-            [
-              74,
-              15,
-              "roof_slate"
-            ],
-            [
-              75,
-              15,
-              "roof_slate"
-            ],
-            [
-              72,
-              16,
-              "roof_slate"
-            ],
-            [
-              73,
-              16,
-              "roof_slate"
-            ],
-            [
-              74,
-              16,
-              "roof_slate"
-            ],
-            [
-              75,
-              16,
-              "roof_slate"
-            ],
-            [
-              72,
-              17,
-              "roof_slate"
-            ],
-            [
-              73,
-              17,
-              "roof_slate"
-            ],
-            [
-              74,
-              17,
-              "door_shut"
-            ],
-            [
-              75,
-              17,
-              "roof_slate"
-            ]
+            [72, 12, "roof_slate"],
+            [73, 12, "roof_slate"],
+            [74, 12, "roof_slate"],
+            [75, 12, "roof_slate"],
+            [72, 13, "roof_slate"],
+            [73, 13, "roof_slate"],
+            [74, 13, "roof_slate"],
+            [75, 13, "roof_slate"],
+            [72, 14, "roof_slate"],
+            [73, 14, "roof_slate"],
+            [74, 14, "roof_slate"],
+            [75, 14, "roof_slate"],
+            [72, 15, "roof_slate"],
+            [73, 15, "roof_slate"],
+            [74, 15, "roof_slate"],
+            [75, 15, "roof_slate"],
+            [72, 16, "roof_slate"],
+            [73, 16, "roof_slate"],
+            [74, 16, "roof_slate"],
+            [75, 16, "roof_slate"],
+            [72, 17, "roof_slate"],
+            [73, 17, "roof_slate"],
+            [74, 17, "door_shut"],
+            [75, 17, "roof_slate"]
           ],
-          "site": [
-            72,
-            12,
-            75,
-            17
-          ],
-          "worker": {
-            "name": "Mason Pell",
-            "asks": "900 gold and 4 deep roots",
-            "sprite": "mason_pell",
-            "x": 74,
-            "y": 18
-          }
+          "site": [72, 12, 75, 17],
+          "worker": {"name": "Mason Pell", "asks": "900 gold and 4 deep roots", "sprite": "mason_pell", "x": 74, "y": 18}
         },
         {
           "id": "moss_cottage",
           "name": "A cottage on the bend",
           "said": "the cottage on the bend",
           "blurb": "Mossy roofs on the river's bend. Builders whistle now.",
-          "cost": {
-            "gold": 700,
-            "items": {
-              "forest_herb": 4
-            }
-          },
+          "cost": {"gold": 700, "items": {"forest_herb": 4}},
           "tiles": [
-            [
-              14,
-              29,
-              "roof_moss"
-            ],
-            [
-              15,
-              29,
-              "roof_moss"
-            ],
-            [
-              16,
-              29,
-              "roof_moss"
-            ],
-            [
-              17,
-              29,
-              "roof_moss"
-            ],
-            [
-              18,
-              29,
-              "roof_moss"
-            ],
-            [
-              19,
-              29,
-              "roof_moss"
-            ],
-            [
-              14,
-              30,
-              "roof_moss"
-            ],
-            [
-              15,
-              30,
-              "roof_moss"
-            ],
-            [
-              16,
-              30,
-              "roof_moss"
-            ],
-            [
-              17,
-              30,
-              "roof_moss"
-            ],
-            [
-              18,
-              30,
-              "roof_moss"
-            ],
-            [
-              19,
-              30,
-              "roof_moss"
-            ],
-            [
-              14,
-              31,
-              "roof_moss"
-            ],
-            [
-              15,
-              31,
-              "roof_moss"
-            ],
-            [
-              16,
-              31,
-              "roof_moss"
-            ],
-            [
-              17,
-              31,
-              "roof_moss"
-            ],
-            [
-              18,
-              31,
-              "roof_moss"
-            ],
-            [
-              19,
-              31,
-              "roof_moss"
-            ],
-            [
-              14,
-              32,
-              "roof_moss"
-            ],
-            [
-              15,
-              32,
-              "roof_moss"
-            ],
-            [
-              16,
-              32,
-              "door_shut"
-            ],
-            [
-              17,
-              32,
-              "roof_moss"
-            ],
-            [
-              18,
-              32,
-              "roof_moss"
-            ],
-            [
-              19,
-              32,
-              "roof_moss"
-            ]
+            [14, 29, "roof_moss"],
+            [15, 29, "roof_moss"],
+            [16, 29, "roof_moss"],
+            [17, 29, "roof_moss"],
+            [18, 29, "roof_moss"],
+            [19, 29, "roof_moss"],
+            [14, 30, "roof_moss"],
+            [15, 30, "roof_moss"],
+            [16, 30, "roof_moss"],
+            [17, 30, "roof_moss"],
+            [18, 30, "roof_moss"],
+            [19, 30, "roof_moss"],
+            [14, 31, "roof_moss"],
+            [15, 31, "roof_moss"],
+            [16, 31, "roof_moss"],
+            [17, 31, "roof_moss"],
+            [18, 31, "roof_moss"],
+            [19, 31, "roof_moss"],
+            [14, 32, "roof_moss"],
+            [15, 32, "roof_moss"],
+            [16, 32, "door_shut"],
+            [17, 32, "roof_moss"],
+            [18, 32, "roof_moss"],
+            [19, 32, "roof_moss"]
           ],
-          "site": [
-            14,
-            29,
-            19,
-            32
-          ],
-          "worker": {
-            "name": "Builder Ilka",
-            "asks": "700 gold and 4 forest herbs",
-            "sprite": "ilka",
-            "x": 20,
-            "y": 33
-          }
+          "site": [14, 29, 19, 32],
+          "worker": {"name": "Builder Ilka", "asks": "700 gold and 4 forest herbs", "sprite": "ilka", "x": 20, "y": 33}
         }
       ]
     },
@@ -850,14 +264,15 @@
       "tier": 4,
       "houses": [
         {"rect": [4, 15, 9, 18], "roof": "roof_blue", "door": [6, 18], "about": "the west woods cleared for a house under the mountain"},
-        {"rect": [72, 33, 80, 36], "roof": "roof_crimson", "door": [76, 36], "yard": [72, 37, 80, 38], "about": "a farmstead where the south-east woods meet the field"}
-      ],
-      "requires": [
         {
-          "kind": "freed",
-          "line": "The dragon comes back - hold the square till dawn and set him free"
+          "rect": [72, 33, 80, 36],
+          "roof": "roof_crimson",
+          "door": [76, 36],
+          "yard": [72, 37, 80, 38],
+          "about": "a farmstead where the south-east woods meet the field"
         }
       ],
+      "requires": [{"kind": "freed", "line": "The dragon comes back - hold the square till dawn and set him free"}],
       "opens": {
         "about": "PIX-253 step 10: the City is the age after the Night of Bells. It asks for the dragon freed (the collar's scene in the story ledger); once the Town is finished and it stands open, the town's tour ends at the board with these words.",
         "line": "The mountain is quiet, and the whole Reach has heard of Pixelheim: it can grow into a City.",
@@ -868,262 +283,224 @@
           "id": "grand_avenue",
           "name": "The grand avenue",
           "blurb": "Lamps all the way to the mountain gate. Pixelheim walks at night now.",
-          "cost": {
-            "gold": 1500,
-            "items": {
-              "ember_shard": 8
-            }
-          },
-          "tiles": [
-            [
-              38,
-              7,
-              "lamp"
-            ],
-            [
-              42,
-              7,
-              "lamp"
-            ],
-            [
-              38,
-              10,
-              "lamp"
-            ],
-            [
-              42,
-              10,
-              "lamp"
-            ]
-          ]
+          "cost": {"gold": 1500, "items": {"ember_shard": 8}},
+          "tiles": [[38, 7, "lamp"], [42, 7, "lamp"], [38, 10, "lamp"], [42, 10, "lamp"]]
         },
         {
           "id": "flower_beds",
           "name": "Flower beds",
           "said": "the flower beds",
           "blurb": "Flowers around the square. Nobody needed them. Everybody loves them.",
-          "cost": {
-            "gold": 1200,
-            "items": {
-              "grave_moss": 3
-            }
-          },
+          "cost": {"gold": 1200, "items": {"grave_moss": 3}},
           "tiles": [
-            [
-              34,
-              15,
-              "flowers"
-            ],
-            [
-              34,
-              16,
-              "flowers"
-            ],
-            [
-              46,
-              17,
-              "flowers"
-            ],
-            [
-              46,
-              18,
-              "flowers"
-            ],
-            [
-              29,
-              31,
-              "flowers"
-            ],
-            [
-              28,
-              31,
-              "flowers"
-            ],
-            [
-              51,
-              31,
-              "flowers"
-            ],
-            [
-              52,
-              31,
-              "flowers"
-            ]
+            [34, 15, "flowers"],
+            [34, 16, "flowers"],
+            [46, 17, "flowers"],
+            [46, 18, "flowers"],
+            [29, 31, "flowers"],
+            [28, 31, "flowers"],
+            [51, 31, "flowers"],
+            [52, 31, "flowers"]
           ]
         }
       ]
     }
   ],
-  "projectBoard": {
-    "x": 37,
-    "y": 21
-  },
+  "projectBoard": {"x": 37, "y": 21},
   "properties": {
-    "town_shop": {
-      "name": "Odo's Emporium",
-      "cost": 2500
-    },
-    "town_smith": {
-      "name": "Hilda's Smithy",
-      "cost": 4000
-    },
-    "town_alchemist": {
-      "name": "Vex's Workshop",
-      "cost": 3500
-    }
+    "town_shop": {"name": "Odo's Emporium", "cost": 2500},
+    "town_smith": {"name": "Hilda's Smithy", "cost": 4000},
+    "town_alchemist": {"name": "Vex's Workshop", "cost": 3500}
   },
   "houseDeedCost": 1500,
-  "houseTiers": [
-    {
-      "tier": 1,
-      "name": "Cosy Hut",
-      "cost": 0
-    },
-    {
-      "tier": 2,
-      "name": "Cottage",
-      "cost": 5000
-    },
-    {
-      "tier": 3,
-      "name": "Manor",
-      "cost": 12000
-    }
-  ],
+  "houseTiers": [{"tier": 1, "name": "Cosy Hut", "cost": 0}, {"tier": 2, "name": "Cottage", "cost": 5000}, {"tier": 3, "name": "Manor", "cost": 12000}],
   "homeImprovements": [
     {
       "id": "bed",
       "name": "The bed",
       "steps": [
-        {"name": "Wooden Bed", "cost": 250, "tier": 1, "changes": "A wooden bed and a wool blanket, off the floor at last.", "gives": "Well rested for 5 fights more.", "buff": {"rested": 5}},
-        {"name": "Feather Bed", "cost": 900, "tier": 2, "changes": "A feather mattress, and a nightstand with a candle on it.", "gives": "Well rested for 10 fights more.", "buff": {"rested": 10}},
-        {"name": "Canopy Bed", "cost": 2400, "tier": 3, "changes": "A red bed under a canopy, a dresser beside it.", "gives": "Well rested for 15 fights more.", "buff": {"rested": 15}}
+        {
+          "name": "Wooden Bed",
+          "cost": 250,
+          "tier": 1,
+          "changes": "A wooden bed and a wool blanket, off the floor at last.",
+          "gives": "Well rested for 5 fights more.",
+          "buff": {"rested": 5}
+        },
+        {
+          "name": "Feather Bed",
+          "cost": 900,
+          "tier": 2,
+          "changes": "A feather mattress, and a nightstand with a candle on it.",
+          "gives": "Well rested for 10 fights more.",
+          "buff": {"rested": 10}
+        },
+        {
+          "name": "Canopy Bed",
+          "cost": 2400,
+          "tier": 3,
+          "changes": "A red bed under a canopy, a dresser beside it.",
+          "gives": "Well rested for 15 fights more.",
+          "buff": {"rested": 15}
+        }
       ]
     },
     {
       "id": "hearth",
       "name": "The hearth",
       "steps": [
-        {"name": "Cooking Pot", "cost": 300, "tier": 1, "changes": "A pot of stew on the coals beside the fire.", "gives": "Mana or stamina back a point faster.", "buff": {"regen": 1}},
-        {"name": "Hearth Kitchen", "cost": 1200, "tier": 2, "changes": "A shelf of bread by the fire, and the pot always on.", "gives": "Mana or stamina back a point faster, and a warm meal at dawn, a Hunter's Stew, when you wake at home without one.", "buff": {"regen": 1}, "meal": "hunters_stew"}
+        {
+          "name": "Cooking Pot",
+          "cost": 300,
+          "tier": 1,
+          "changes": "A pot of stew on the coals beside the fire.",
+          "gives": "Mana or stamina back a point faster.",
+          "buff": {"regen": 1}
+        },
+        {
+          "name": "Hearth Kitchen",
+          "cost": 1200,
+          "tier": 2,
+          "changes": "A shelf of bread by the fire, and the pot always on.",
+          "gives": "Mana or stamina back a point faster, and a warm meal at dawn, a Hunter's Stew, when you wake at home without one.",
+          "buff": {"regen": 1},
+          "meal": "hunters_stew"
+        }
       ]
     },
     {
       "id": "study",
       "name": "The study",
       "steps": [
-        {"name": "Bookshelf", "cost": 400, "tier": 1, "changes": "A bookshelf. Mostly adventure stories, a few of them true.", "gives": "+3% XP from every fight.", "buff": {"xp": 0.03}},
-        {"name": "Writing Desk", "cost": 1500, "tier": 2, "changes": "A writing desk with a candle, to write it all down before you forget.", "gives": "+6% XP from every fight.", "buff": {"xp": 0.06}}
+        {
+          "name": "Bookshelf",
+          "cost": 400,
+          "tier": 1,
+          "changes": "A bookshelf. Mostly adventure stories, a few of them true.",
+          "gives": "+3% XP from every fight.",
+          "buff": {"xp": 0.03}
+        },
+        {
+          "name": "Writing Desk",
+          "cost": 1500,
+          "tier": 2,
+          "changes": "A writing desk with a candle, to write it all down before you forget.",
+          "gives": "+6% XP from every fight.",
+          "buff": {"xp": 0.06}
+        }
       ]
     },
     {
       "id": "rack",
       "name": "The weapon rack",
       "steps": [
-        {"name": "Weapon Wall", "cost": 450, "tier": 1, "changes": "A rail on the wall where your best weapons hang.", "gives": "+2% chance to strike a critical blow.", "buff": {"crit": 0.02}},
-        {"name": "Armoury", "cost": 1800, "tier": 3, "changes": "Your best weapons between two suits of armour.", "gives": "+4% chance to strike a critical blow.", "buff": {"crit": 0.04}}
+        {
+          "name": "Weapon Wall",
+          "cost": 450,
+          "tier": 1,
+          "changes": "A rail on the wall where your best weapons hang.",
+          "gives": "+2% chance to strike a critical blow.",
+          "buff": {"crit": 0.02}
+        },
+        {
+          "name": "Armoury",
+          "cost": 1800,
+          "tier": 3,
+          "changes": "Your best weapons between two suits of armour.",
+          "gives": "+4% chance to strike a critical blow.",
+          "buff": {"crit": 0.04}
+        }
       ]
     },
     {
       "id": "herbs",
       "name": "The herb rack",
       "steps": [
-        {"name": "Drying Rack", "cost": 250, "tier": 1, "changes": "Herbs hung to dry along the wall.", "gives": "Potions heal 5% more.", "buff": {"potion": 0.05}},
-        {"name": "Herb Planters", "cost": 900, "tier": 2, "changes": "Planters of herbs under the drying rack.", "gives": "Potions heal 10% more.", "buff": {"potion": 0.1}},
-        {"name": "Alchemy Nook", "cost": 2500, "tier": 3, "changes": "A cauldron among the herbs and the jars, where two brews become one better.", "gives": "Potions heal 15% more, and the nook's cauldron.", "buff": {"potion": 0.15}}
+        {
+          "name": "Drying Rack",
+          "cost": 250,
+          "tier": 1,
+          "changes": "Herbs hung to dry along the wall.",
+          "gives": "Potions heal 5% more.",
+          "buff": {"potion": 0.05}
+        },
+        {
+          "name": "Herb Planters",
+          "cost": 900,
+          "tier": 2,
+          "changes": "Planters of herbs under the drying rack.",
+          "gives": "Potions heal 10% more.",
+          "buff": {"potion": 0.1}
+        },
+        {
+          "name": "Alchemy Nook",
+          "cost": 2500,
+          "tier": 3,
+          "changes": "A cauldron among the herbs and the jars, where two brews become one better.",
+          "gives": "Potions heal 15% more, and the nook's cauldron.",
+          "buff": {"potion": 0.15}
+        }
       ]
     },
     {
       "id": "strongbox",
       "name": "The strongbox",
       "steps": [
-        {"name": "Strongbox", "cost": 600, "tier": 1, "changes": "An iron-banded chest by the barrel.", "gives": "+3% gold from every fight.", "buff": {"gold": 0.03}},
-        {"name": "Iron Coffer", "cost": 1500, "tier": 2, "changes": "A heavy iron coffer, and a chest that glints when it's opened.", "gives": "+5% gold from every fight.", "buff": {"gold": 0.05}}
+        {
+          "name": "Strongbox",
+          "cost": 600,
+          "tier": 1,
+          "changes": "An iron-banded chest by the barrel.",
+          "gives": "+3% gold from every fight.",
+          "buff": {"gold": 0.03}
+        },
+        {
+          "name": "Iron Coffer",
+          "cost": 1500,
+          "tier": 2,
+          "changes": "A heavy iron coffer, and a chest that glints when it's opened.",
+          "gives": "+5% gold from every fight.",
+          "buff": {"gold": 0.05}
+        }
       ]
     },
     {
       "id": "barrel",
       "name": "The storage barrel",
       "steps": [
-        {"name": "Cellar Barrels", "cost": 150, "tier": 1, "changes": "Barrels stacked round the old one, and the store fills its corner.", "gives": "Nothing more, since the barrel already kept everything. It looks the part now.", "buff": {}}
+        {
+          "name": "Cellar Barrels",
+          "cost": 150,
+          "tier": 1,
+          "changes": "Barrels stacked round the old one, and the store fills its corner.",
+          "gives": "Nothing more, since the barrel already kept everything. It looks the part now.",
+          "buff": {}
+        }
       ]
     }
   ],
-  "houseDoor": {
-    "mapId": "town",
-    "x": 15,
-    "y": 25
-  },
+  "houseDoor": {"mapId": "town", "x": 15, "y": 25},
   "trophyBuffs": {
-    "dragon_scale": {
-      "label": "+2 DEF while displayed"
-    },
-    "lich_crown": {
-      "label": "+2 to every stat while displayed"
-    },
-    "gem": {
-      "label": "+10% shop sell price while displayed"
-    },
-    "medal_every_bounty": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_slayer": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_dressed": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_seen_all": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_letters": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_full_house": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_threads": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_postmaster": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_reach_lit": {
-      "label": "A feat, displayed with pride"
-    },
-    "medal_keepsakes": {
-      "label": "A feat, displayed with pride"
-    },
-    "last_biscuit": {
-      "label": "A legend, displayed with pride"
-    },
-    "rattles_jawbone": {
-      "label": "A legend, displayed with pride"
-    },
-    "smugs_bribes": {
-      "label": "A legend, displayed with pride"
-    },
-    "snowball_tuft": {
-      "label": "A legend, displayed with pride"
-    },
-    "pebbles_pebble": {
-      "label": "A legend, displayed with pride"
-    }
+    "dragon_scale": {"label": "+2 DEF while displayed"},
+    "lich_crown": {"label": "+2 to every stat while displayed"},
+    "gem": {"label": "+10% shop sell price while displayed"},
+    "medal_every_bounty": {"label": "A feat, displayed with pride"},
+    "medal_slayer": {"label": "A feat, displayed with pride"},
+    "medal_dressed": {"label": "A feat, displayed with pride"},
+    "medal_seen_all": {"label": "A feat, displayed with pride"},
+    "medal_letters": {"label": "A feat, displayed with pride"},
+    "medal_full_house": {"label": "A feat, displayed with pride"},
+    "medal_threads": {"label": "A feat, displayed with pride"},
+    "medal_postmaster": {"label": "A feat, displayed with pride"},
+    "medal_reach_lit": {"label": "A feat, displayed with pride"},
+    "medal_keepsakes": {"label": "A feat, displayed with pride"},
+    "last_biscuit": {"label": "A legend, displayed with pride"},
+    "rattles_jawbone": {"label": "A legend, displayed with pride"},
+    "smugs_bribes": {"label": "A legend, displayed with pride"},
+    "snowball_tuft": {"label": "A legend, displayed with pride"},
+    "pebbles_pebble": {"label": "A legend, displayed with pride"}
   },
-  "nookCombines": [
-    {
-      "from": "potion_hp",
-      "to": "greater_potion"
-    },
-    {
-      "from": "greater_potion",
-      "to": "elixir"
-    },
-    {
-      "from": "potion_mp",
-      "to": "elixir"
-    }
-  ],
+  "nookCombines": [{"from": "potion_hp", "to": "greater_potion"}, {"from": "greater_potion", "to": "elixir"}, {"from": "potion_mp", "to": "elixir"}],
   "gardenWinsPerYield": 6,
   "workbenchCost": 800,
   "restCost": 10,
@@ -1142,31 +519,13 @@
       "about": "PIX-338: Mirelle's counting table, its head here and a cell long below it, just below where she stands once settled (npcs.json's home): her ledger open on it, E there opens her bank. The City's flower beds on that side start below it."
     }
   },
-  "ashesCamp": {
-    "tent": {
-      "x": 44,
-      "y": 27
-    },
-    "wake": {
-      "x": 43,
-      "y": 27,
-      "facing": "down"
-    }
-  },
+  "ashesCamp": {"tent": {"x": 44, "y": 27}, "wake": {"x": 43, "y": 27, "facing": "down"}},
   "homecomings": {
     "10": "The bells ring as you walk in. Pixelheim knows what fell on the mountain - and Bram has been telling everyone he always knew.",
     "15": "The square is full and nobody is working. Tonight Pixelheim drinks to the hero who went all the way down."
   },
-  "bountyBoard": {
-    "x": 43,
-    "y": 21
-  },
-  "settlerArcs": {
-    "ivaPotions": 3,
-    "lorasCrit": 0.2,
-    "wrenWalk": 0.1,
-    "mirelleRate": 0.0075
-  },
+  "bountyBoard": {"x": 43, "y": 21},
+  "settlerArcs": {"ivaPotions": 3, "lorasCrit": 0.2, "wrenWalk": 0.1, "mirelleRate": 0.0075},
   "market": {
     "about": "PIX-619: every `every` days from age `fromAge` Pixelheim holds its market day (MarketDay): visiting keepers by their stalls on the square, each opening a counter of economy.json's, Barker Jory calling, the mayor's word the day before.",
     "every": 7,
@@ -1178,44 +537,14 @@
         "Market day in Pixelheim! Fish from the far sea, curios off the caravan, and every seventh day we do it all again.",
         "The stalls pack up at dawn. What you see today you won't find tomorrow, friend."
       ],
-      "cries": [
-        "Market day!",
-        "Fresh from the sea!",
-        "Off the caravan!",
-        "Come and look!"
-      ]
+      "cries": ["Market day!", "Fresh from the sea!", "Off the caravan!", "Come and look!"]
     },
     "keepers": [
-      {
-        "id": "market_brenna",
-        "sprite": "brenna",
-        "name": "Fishwife Brenna",
-        "shop": "market_fish"
-      },
-      {
-        "id": "market_tove",
-        "sprite": "tove",
-        "name": "Tove of the Caravan",
-        "shop": "market_caravan"
-      },
-      {
-        "id": "market_odette",
-        "sprite": "odette",
-        "name": "Odette the Baker",
-        "shop": "market_baker"
-      },
-      {
-        "id": "market_ferrol",
-        "sprite": "ferrol",
-        "name": "Old Ferrol",
-        "shop": "market_curios"
-      },
-      {
-        "id": "market_sabra",
-        "sprite": "sabra",
-        "name": "Sabra the Spicer",
-        "shop": "market_spice"
-      }
+      {"id": "market_brenna", "sprite": "brenna", "name": "Fishwife Brenna", "shop": "market_fish"},
+      {"id": "market_tove", "sprite": "tove", "name": "Tove of the Caravan", "shop": "market_caravan"},
+      {"id": "market_odette", "sprite": "odette", "name": "Odette the Baker", "shop": "market_baker"},
+      {"id": "market_ferrol", "sprite": "ferrol", "name": "Old Ferrol", "shop": "market_curios"},
+      {"id": "market_sabra", "sprite": "sabra", "name": "Sabra the Spicer", "shop": "market_spice"}
     ]
   },
   "festival": {
@@ -1225,27 +554,10 @@
     "prizeGold": 30,
     "prizeItem": "festival_pie",
     "prizeCount": 3,
-    "stalls": [
-      {
-        "x": 37,
-        "y": 32,
-        "art": "fair_red"
-      },
-      {
-        "x": 47,
-        "y": 32,
-        "art": "fair_teal"
-      }
-    ],
-    "barker": {
-      "x": 40,
-      "y": 27
-    }
+    "stalls": [{"x": 37, "y": 32, "art": "fair_red"}, {"x": 47, "y": 32, "art": "fair_teal"}],
+    "barker": {"x": 40, "y": 27}
   },
-  "square": {
-    "x": 40,
-    "y": 24
-  },
+  "square": {"x": 40, "y": 24},
   "gathering": {
     "about": "PIX-627: where the town stands about on the square at dusk and all a festival day, in twos and threes, each taking the next free spot in this order, facing its group's middle (Town.gathering_face) and drawn in toward it (Town.gathering_lean): round the festival's table, round its fire, before the oak's bench, on the children's hopscotch, by the greens' stall, below the hall's left windows, at the mouth of the lane east. No spot within a cell of another, of the fountain, of the barker or of Morvax, nor right behind a thing set out; one right below a thing (a head over a table read as standing in it), under a market stall or by a keeper waits for another day (Town.gathering_spots: the dressing doesn't keep them), and enough are left for every wanderer at every age on every day (test_square).",
     "groups": [
@@ -1258,28 +570,7 @@
       [[48, 21], [50, 20], [48, 19]]
     ]
   },
-  "lanterns": [
-    {
-      "x": 36,
-      "y": 23
-    },
-    {
-      "x": 38,
-      "y": 22
-    },
-    {
-      "x": 42,
-      "y": 22
-    },
-    {
-      "x": 44,
-      "y": 23
-    },
-    {
-      "x": 40,
-      "y": 26
-    }
-  ],
+  "lanterns": [{"x": 36, "y": 23}, {"x": 38, "y": 22}, {"x": 42, "y": 22}, {"x": 44, "y": 23}, {"x": 40, "y": 26}],
   "rent": {
     "about": "PIX-178: each property's rent fills its till by the in-game day (dailyShare of the deed, a tenth more from the Village, expansionBoost more expanded), up to tillDays of it; you collect at the keeper's counter. An owner pays ownerDiscount less in their own shop and gets the day's owner's pick.",
     "dailyShare": 0.04,
@@ -1288,24 +579,9 @@
     "tillDays": 10,
     "ownerDiscount": 0.1,
     "ownerPicks": {
-      "odo": [
-        "festival_pie",
-        "gem",
-        "elixir",
-        "greater_potion"
-      ],
-      "smith": [
-        "duelists_ring",
-        "wyrm_visor",
-        "moon_pendant",
-        "runic_armor"
-      ],
-      "alchemist": [
-        "phoenix_draught",
-        "elixir",
-        "ember_salve",
-        "greater_potion"
-      ]
+      "odo": ["festival_pie", "gem", "elixir", "greater_potion"],
+      "smith": ["duelists_ring", "wyrm_visor", "moon_pendant", "runic_armor"],
+      "alchemist": ["phoenix_draught", "elixir", "ember_salve", "greater_potion"]
     }
   },
   "works": {
@@ -1316,10 +592,7 @@
         "gate": "bridge",
         "name": "Mend the river bridge",
         "blurb": "New planks on the burnt bridge north of town, lashed with Brin's best rope. The road to Blackiron, Greyhold and the Frostgate.",
-        "cost": {
-          "gold": 80,
-          "items": {}
-        },
+        "cost": {"gold": 80, "items": {}},
         "needs": "letter_wenna",
         "line": "It wants rope, and the best rope is in Saltmere",
         "built": "The river bridge is mended. Brin's rope holds, and Bram says he supervised."
@@ -1329,10 +602,7 @@
         "route": "saltmere",
         "name": "Raise the Saltmere waystation",
         "blurb": "Halfway down the road to Saltmere: a hut, a bench that mends you, a post box and an ember lamp, a shard of the mountain's warmth that never goes out, glazed in sea glass. A stage to travel to.",
-        "cost": {
-          "gold": 150,
-          "items": {"sea_glass": 3, "ember_shard": 1}
-        },
+        "cost": {"gold": 150, "items": {"sea_glass": 3, "ember_shard": 1}},
         "line": "The Saltmere road wants more post carried first",
         "built": "The Saltmere waystation stands halfway down the road, its ember lamp glazed in sea glass: its light carries a cell further. Bram says he chose the bench."
       },
@@ -1341,10 +611,7 @@
         "route": "blackiron",
         "name": "Raise the Blackiron waystation",
         "blurb": "Halfway out to the miners, by the rock on the west road: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to.",
-        "cost": {
-          "gold": 250,
-          "items": {"blackiron_ore": 2, "ember_shard": 2}
-        },
+        "cost": {"gold": 250, "items": {"blackiron_ore": 2, "ember_shard": 2}},
         "line": "The Blackiron road wants more post carried first",
         "built": "The Blackiron waystation stands on the west road, its ember lamp lit. The miners say it's the warmest hut in the Reach."
       },
@@ -1353,10 +620,7 @@
         "route": "greyhold",
         "name": "Raise the Greyhold waystation",
         "blurb": "Halfway along the east road to the old fort: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to.",
-        "cost": {
-          "gold": 350,
-          "items": {"old_steel": 2, "ember_shard": 2}
-        },
+        "cost": {"gold": 350, "items": {"old_steel": 2, "ember_shard": 2}},
         "line": "The Greyhold road wants more post carried first",
         "built": "The Greyhold waystation stands on the east road, its ember lamp lit. Fenwick has put himself in charge of it."
       },
@@ -1365,10 +629,7 @@
         "route": "frostgate",
         "name": "Raise the Frostgate waystation",
         "blurb": "Under the mountain on the road to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage, warm against the snow. A stage to travel to.",
-        "cost": {
-          "gold": 450,
-          "items": {"frost_lily": 2, "ember_shard": 2}
-        },
+        "cost": {"gold": 450, "items": {"frost_lily": 2, "ember_shard": 2}},
         "line": "The Frostgate road wants more post carried first",
         "built": "The Frostgate waystation stands under the mountain, a frost lily in its ember lamp: the land round it heals twice as fast. Gunnar says the horses won't leave it."
       },
@@ -1377,10 +638,7 @@
         "after": "waystation_saltmere",
         "name": "Light a lamp at the Mirefen Pass",
         "blurb": "An ember lamp where the Mirefen road leaves the Reach, its cage stuffed with grave moss. The fog keeps back from it.",
-        "cost": {
-          "gold": 180,
-          "items": {"grave_moss": 3, "ember_shard": 1}
-        },
+        "cost": {"gold": 180, "items": {"grave_moss": 3, "ember_shard": 1}},
         "line": "The Saltmere road wants its waystation first",
         "built": "An ember lamp burns at the Mirefen Pass, grave moss in its cage: the fog thins round it."
       },
@@ -1389,10 +647,7 @@
         "stations": 1,
         "name": "Build the post house",
         "blurb": "A post house on the square, behind the box: Wren's riders bring the Reach's post in at dawn, five pieces a morning, and Pip keeps a loft of doves under its roof.",
-        "cost": {
-          "gold": 400,
-          "items": {"marsh_reed": 3, "wolf_pelt": 2}
-        },
+        "cost": {"gold": 400, "items": {"marsh_reed": 3, "wolf_pelt": 2}},
         "line": "The Post wants a waystation on its roads first",
         "built": "The post house stands on the square. Wren's riders bring five pieces in each dawn, and Pip is in charge of the doves. The doves have not been told."
       },
@@ -1403,10 +658,7 @@
         "name": "Bram's fence",
         "said": "Bram's fence",
         "blurb": "Bram has leaned on the idea of a fence for years. Two rails of good log on the riverbank, at leaning height. He has measured.",
-        "cost": {
-          "gold": 30,
-          "items": {}
-        },
+        "cost": {"gold": 30, "items": {}},
         "built": "Bram's fence goes up tonight on the riverbank. Bram has cleared his whole day to lean on it. It was already clear."
       },
       {
@@ -1416,10 +668,7 @@
         "name": "A kennel for the dog",
         "said": "the dog's kennel",
         "blurb": "Ana's wish: the dog sleeps across the road and folk trip over him. A kennel on the green, out of everyone's way.",
-        "cost": {
-          "gold": 40,
-          "items": {}
-        },
+        "cost": {"gold": 40, "items": {}},
         "built": "The dog's kennel goes up tonight on the green. Ana has told the dog. The dog has said nothing."
       },
       {
@@ -1429,10 +678,7 @@
         "name": "A window box for the cat",
         "said": "the cat's window box",
         "blurb": "The cat has asked, in its way, for a window box in the sun by the inn. Not for flowers. For the cat.",
-        "cost": {
-          "gold": 25,
-          "items": {}
-        },
+        "cost": {"gold": 25, "items": {}},
         "built": "The cat's window box goes up tonight. The cat has already chosen the window, and the cushion."
       },
       {
@@ -1442,10 +688,7 @@
         "name": "Pip's swing",
         "said": "Pip's swing",
         "blurb": "Pip wants a tree swing. No tree by the green will hold still for one, so: two posts, a beam, and a plank on ropes.",
-        "cost": {
-          "gold": 60,
-          "items": {}
-        },
+        "cost": {"gold": 60, "items": {}},
         "built": "Pip's swing goes up tonight by the well. He has promised to go no higher than the goose. Nobody believes him."
       },
       {
@@ -1455,10 +698,7 @@
         "name": "Nell's bell",
         "said": "Nell's bell",
         "blurb": "Nell wants a bell on a post on the green, to ring when she wins at tag. She has asked for a loud one.",
-        "cost": {
-          "gold": 35,
-          "items": {}
-        },
+        "cost": {"gold": 35, "items": {}},
         "built": "Nell's bell goes up tonight on the green. Pip says he'll ring it first. Nell says he won't."
       },
       {
@@ -1468,10 +708,7 @@
         "name": "Mira's dye tubs",
         "said": "Mira's dye tubs",
         "blurb": "Mira wants dye tubs by her corner, woad blue and madder red, so Pixelheim's wool comes in colours.",
-        "cost": {
-          "gold": 70,
-          "items": {}
-        },
+        "cost": {"gold": 70, "items": {}},
         "built": "Mira's dye tubs are filled tonight. By morning she'll be blue to the elbow, she says, and happy."
       },
       {
@@ -1481,10 +718,7 @@
         "name": "Old Tomas's sundial",
         "said": "Old Tomas's sundial",
         "blurb": "Old Tomas wants a sundial by Upper Street, so he can tell everyone exactly how late they are.",
-        "cost": {
-          "gold": 90,
-          "items": {}
-        },
+        "cost": {"gold": 90, "items": {}},
         "built": "Old Tomas's sundial is set tonight. He'll be up at dawn to check it against the sun. Then the sun against it."
       },
       {
@@ -1494,10 +728,7 @@
         "name": "Old Hessa's bird table",
         "said": "Old Hessa's bird table",
         "blurb": "Old Hessa wants a bird table at the shrine's gate. The sparrows come up the hill to put things down too, she says.",
-        "cost": {
-          "gold": 80,
-          "items": {}
-        },
+        "cost": {"gold": 80, "items": {}},
         "built": "Old Hessa's bird table goes up tonight at the shrine's gate. She has the crumbs ready. The sparrows have heard."
       },
       {
@@ -1507,10 +738,7 @@
         "name": "The mayor's flagpole",
         "said": "the mayor's flagpole",
         "blurb": "Mayor Aldric wants a flagpole by the hall. Pixelheim has no flag yet. He has drawn eleven.",
-        "cost": {
-          "gold": 120,
-          "items": {}
-        },
+        "cost": {"gold": 120, "items": {}},
         "built": "The mayor's flagpole goes up tonight by the hall. The flag is a surprise. Mostly to the mayor."
       }
     ]
@@ -1523,39 +751,25 @@
         "name": "The Statue of the Five",
         "blurb": "The five climbers in bronze on the square. Heroes walk taller past it: +5% XP from every kill.",
         "cost": 8000,
-        "buff": {
-          "xp": 0.05
-        }
+        "buff": {"xp": 0.05}
       },
       {
         "id": "lantern_walk",
         "name": "The Lantern Walk",
         "blurb": "Lanterns all the way up the mountain road. Merchants follow the light: +10% gold from every kill.",
         "cost": 6000,
-        "buff": {
-          "gold": 0.1
-        }
+        "buff": {"gold": 0.1}
       },
       {
         "id": "healers_hall",
         "name": "The Healers' Hall",
         "blurb": "Iva's school, and its stronger brews: every potion heals a quarter more.",
         "cost": 7000,
-        "buff": {
-          "potion": 0.25
-        }
+        "buff": {"potion": 0.25}
       }
     ]
   },
-  "rested": {
-    "about": "PIX-179: a night in your own bed leaves you well rested: more XP for a number of fights.",
-    "xp": 0.1,
-    "fights": 30,
-    "innFights": 15
-  },
-  "gardenYields": [
-    "forest_herb",
-    "marsh_reed"
-  ],
+  "rested": {"about": "PIX-179: a night in your own bed leaves you well rested: more XP for a number of fights.", "xp": 0.1, "fights": 30, "innFights": 15},
+  "gardenYields": ["forest_herb", "marsh_reed"],
   "gardenCount": 2
 }
