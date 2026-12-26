@@ -104,7 +104,7 @@ func _click(card: Control) -> void:
 
 
 func _staffed_card(screen: Node, index: int) -> Control:
-	return screen.cards.filter(func(entry: Dictionary) -> bool: return entry["usable"])[index]["card"]
+	return screen.list.cards.filter(func(entry: Dictionary) -> bool: return entry["usable"])[index]["card"]
 
 
 func test_in_town_the_map_opens_on_the_town_and_choosing_turns_the_page() -> void:
@@ -221,7 +221,7 @@ func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
 	var opened := _open("overworld")
 	var screen: MapScreen = opened[0]
 	var world: StandIn = opened[1]
-	for entry: Dictionary in screen.painting._waypoints():
+	for entry: Dictionary in screen.painting.places.waypoints():
 		if entry["waypoint"]["id"] == "mirefen_pass":
 			var event := InputEventMouseMotion.new()
 			event.position = screen.painting._center(entry["cell"]) + Vector2(6, -5)
@@ -240,17 +240,17 @@ func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
 func test_a_list_that_goes_on_says_so() -> void:
 	var screen: MapScreen = _open("overworld")[0]
 	await wait_process_frames(3)
-	assert_eq(screen._more.map(func(mark: Control) -> bool: return mark.visible), [false, true], "more under it")
+	assert_eq(screen.list._more.map(func(mark: Control) -> bool: return mark.visible), [false, true], "more under it")
 	for step in 40:
-		screen._on_list_scrolled(screen._top + 1.0)
-	assert_eq(screen._more.map(func(mark: Control) -> bool: return mark.visible), [true, false], "at its end, more above")
+		screen.list._on_list_scrolled(screen.list._top + 1.0)
+	assert_eq(screen.list._more.map(func(mark: Control) -> bool: return mark.visible), [true, false], "at its end, more above")
 
 
 func test_an_unstaffed_post_is_never_chosen() -> void:
 	var opened := _open("town")
 	var screen: Node = opened[0]
 	assert_eq(screen.usable.size(), Interactables.waypoints().size() - 1, "the square waits on its keeper")
-	assert_eq(screen.cards.size(), Interactables.waypoints().size(), "but it's listed, greyed")
+	assert_eq(screen.list.cards.size(), Interactables.waypoints().size(), "but it's listed, greyed")
 	assert_false(screen.usable.any(func(waypoint: Dictionary) -> bool: return waypoint["id"] == "town_square"))
 	screen.close()
 
@@ -332,9 +332,9 @@ func test_the_reach_and_its_regions_are_one_page() -> void:
 		assert_eq(wrong, 0, "every cell of %s drawn where it lies on the page" % map.id)
 	# The hero's mark and the marks on the maps, each at its map's offset.
 	assert_true(painting.home, "the hero is on this page")
-	assert_eq(painting.hero_cell(), world.player_cell + painting.at_of("saltmere"))
-	assert_eq(painting.destination_cell(), Waypoints.cell(screen.usable[screen.selected]) + painting.at_of("saltmere"))
-	var on_page: Array = painting._waypoints().map(func(entry: Dictionary) -> String: return entry["waypoint"]["id"])
+	assert_eq(painting.places.hero_cell(), world.player_cell + painting.at_of("saltmere"))
+	assert_eq(painting.places.destination_cell(), Waypoints.cell(screen.usable[screen.selected]) + painting.at_of("saltmere"))
+	var on_page: Array = painting.places.waypoints().map(func(entry: Dictionary) -> String: return entry["waypoint"]["id"])
 	for waypoint: Dictionary in Interactables.waypoints():
 		assert_eq(waypoint["id"] in on_page, ReachPlane.holds(waypoint["mapId"]), "%s on the page if its map is" % waypoint["id"])
 	screen.close()
@@ -361,11 +361,11 @@ func test_waypoints_not_found_yet_are_listed_greyed_where_they_stand() -> void:
 	Discovery.discover_around(GameState.world.discovered, MapData.load_by_id("town"), Vector2i(40, 22))
 	var opened := _open("town")
 	var screen: Node = opened[0]
-	assert_eq(screen.cards.size(), Interactables.waypoints().size(), "every waypoint listed")
+	assert_eq(screen.list.cards.size(), Interactables.waypoints().size(), "every waypoint listed")
 	assert_true(screen.usable.is_empty(), "none of them open yet")
 	assert_eq(screen.pages, ["town"] as Array[String], "the town the only map found")
-	assert_eq(_note(screen.cards[0]["card"]), Text.t("Not found yet"), "the gate not found yet")
-	assert_true(screen.painting.shows_closed(), "the square's post greyed on the town's page")
+	assert_eq(_note(screen.list.cards[0]["card"]), Text.t("Not found yet"), "the gate not found yet")
+	assert_true(screen.painting.places.shows_closed(), "the square's post greyed on the town's page")
 	var down := InputEventKey.new()
 	down.physical_keycode = KEY_S
 	down.keycode = KEY_S
@@ -377,15 +377,15 @@ func test_waypoints_not_found_yet_are_listed_greyed_where_they_stand() -> void:
 
 ## Whether the list's window starts on a row's top and ends at a card's foot.
 func _whole(screen: MapScreen) -> bool:
-	var top := float(screen.scroll.scroll_vertical)
-	var foot := top + screen.scroll.size.y
+	var top := float(screen.list.scroll.scroll_vertical)
+	var foot := top + screen.list.scroll.size.y
 	var starts := false
-	for row: Control in screen.scroll.get_child(0).get_children():
+	for row: Control in screen.list.scroll.get_child(0).get_children():
 		starts = starts or is_equal_approx(row.position.y, top)
 	var ends := false
-	for entry: Dictionary in screen.cards:
+	for entry: Dictionary in screen.list.cards:
 		ends = ends or is_equal_approx(entry["card"].position.y + entry["card"].size.y, foot)
-	return starts and ends and screen.scroll.size.y <= screen.room.size.y
+	return starts and ends and screen.list.scroll.size.y <= screen.list.size.y
 
 
 ## PIX-590: with nothing charted, in French, the list ended through « Pas
@@ -402,13 +402,13 @@ func test_the_list_starts_and_ends_on_whole_rows() -> void:
 		var screen: MapScreen = _open("town")[0]
 		await wait_process_frames(3)
 		assert_true(_whole(screen), "as it opens")
-		assert_gt(screen.scroll.size.y, screen.room.size.y - 120.0, "and the room is used")
+		assert_gt(screen.list.scroll.size.y, screen.list.size.y - 120.0, "and the room is used")
 		var seen := {}
 		for key: Key in [KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_W, KEY_W, KEY_W]:
 			_key(screen, key)
 			await wait_process_frames(3)
-			seen[screen.scroll.scroll_vertical] = true
-			assert_true(_whole(screen), "after %s, from %d" % [OS.get_keycode_string(key), screen.scroll.scroll_vertical])
+			seen[screen.list.scroll.scroll_vertical] = true
+			assert_true(_whole(screen), "after %s, from %d" % [OS.get_keycode_string(key), screen.list.scroll.scroll_vertical])
 		assert_gt(seen.size(), 2, "the list moved")
 		screen.close()
 		await wait_process_frames(2)
@@ -424,7 +424,7 @@ func test_the_list_and_the_tag_name_where_you_land_alike() -> void:
 	var tag_lines: Node = screen.painting.tag.get_child(0)
 	assert_eq(_note(card), Atlas.region_title("ash"), "the card says where you land, not the Ashenreach again")
 	assert_eq((tag_lines.get_child(1) as Label).text, _note(card), "and the tag says the same")
-	assert_eq(screen.cards[0]["heading"].text, Catalog.place_name("overworld"), "the place heads its waypoints")
+	assert_eq(screen.list.cards[0]["heading"].text, Catalog.place_name("overworld"), "the place heads its waypoints")
 	# On a map that is one region, the place is the region: said once.
 	_key(screen, KEY_W)
 	_key(screen, KEY_W)
@@ -472,15 +472,15 @@ func test_the_reach_is_painted_from_its_ground_and_its_names_are_clear() -> void
 		assert_lt(tone["forest"].get_luminance(), tone["grass"].get_luminance(), "the woods darker")
 		assert_gt(tone["sea"].b, tone["sea"].g, "the sea blue")
 		assert_lt(tone["ash"].s, tone["grass"].s, "the Ash grey beside the grass")
-		var labels: Array[Rect2] = painting.label_boxes()
+		var labels: Array[Rect2] = painting.names.label_boxes()
 		var marks: Array[Rect2] = painting.mark_boxes()
 		assert_gt(labels.size(), 8, "%s: the regions and the ways named" % lang)
 		for i in labels.size():
-			assert_true(Rect2(Vector2.ZERO, painting.custom_minimum_size).encloses(labels[i]), "%s: %s on the page" % [lang, painting._labels[i]["text"]])
+			assert_true(Rect2(Vector2.ZERO, painting.custom_minimum_size).encloses(labels[i]), "%s: %s on the page" % [lang, painting.names._labels[i]["text"]])
 			for j in range(i + 1, labels.size()):
-				assert_false(labels[i].intersects(labels[j]), "%s: %s clear of %s" % [lang, painting._labels[i]["text"], painting._labels[j]["text"]])
+				assert_false(labels[i].intersects(labels[j]), "%s: %s clear of %s" % [lang, painting.names._labels[i]["text"], painting.names._labels[j]["text"]])
 			for mark: Rect2 in marks:
-				assert_false(labels[i].intersects(mark), "%s: %s clear of the mark at %s" % [lang, painting._labels[i]["text"], mark.get_center()])
+				assert_false(labels[i].intersects(mark), "%s: %s clear of the mark at %s" % [lang, painting.names._labels[i]["text"], mark.get_center()])
 		screen.close()
 		await wait_process_frames(1)
 	Text.apply("en")
@@ -523,20 +523,20 @@ func test_every_region_is_named_wherever_the_hero_stands() -> void:
 			screen.world = world
 			world.add_child(screen)
 			var painting: Control = screen.painting
-			var placed: Array = painting._labels.map(func(label: Dictionary) -> String: return label["text"])
+			var placed: Array = painting.names._labels.map(func(label: Dictionary) -> String: return label["text"])
 			# The chosen waypoint's tag names the region it sets you down in.
 			if painting.tag != null:
 				placed.append(Waypoints.region_name(painting.destination, MapData.load_by_id(painting.destination["mapId"])))
 			var maps := {}
-			for named: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
-				maps[named["text"]] = maps.get(named["text"], []) + [painting._sheet_box(Vector2i(named["at"].floor()))]
+			for named: Dictionary in Atlas.page_labels(painting.on_page(), GameState.world.discovered):
+				maps[named["text"]] = maps.get(named["text"], []) + [painting.names._sheet_box(Vector2i(named["at"].floor()))]
 				if not named["way"] and not named["text"] in CROWDED.get(id, []):
 					assert_has(placed, named["text"], "%s, the hero in %s: %s named" % [lang, id, named["text"]])
 			# Each name mostly over the map it names, never on the next one's
 			# ground (« Le col de la Porte-Givre » on Greyhold's grass).
-			var plates: Array[Rect2] = painting.label_boxes()
+			var plates: Array[Rect2] = painting.names.label_boxes()
 			for i in plates.size():
-				var text: String = painting._labels[i]["text"]
+				var text: String = painting.names._labels[i]["text"]
 				var over: bool = maps.get(text, []).any(func(box: Rect2) -> bool: return box.has_point(plates[i].get_center()) or plates[i].intersection(box).get_area() * 2.0 >= plates[i].get_area())
 				assert_true(over or not maps.has(text), "%s, the hero in %s: %s over its own map" % [lang, id, text])
 			screen.close()
@@ -574,9 +574,9 @@ func test_every_region_name_lies_over_its_own_ground() -> void:
 					var wild := {}
 					var ground := _grounds(painting, wild)
 					var named := 0
-					var plates := painting.label_boxes()
+					var plates := painting.names.label_boxes()
 					for i in plates.size():
-						var label := painting._labels[i]
+						var label := painting.names._labels[i]
 						var text: String = label["text"]
 						if label["way"] or not ground.has(text):
 							continue
@@ -588,7 +588,7 @@ func test_every_region_name_lies_over_its_own_ground() -> void:
 						assert_gt(named, 0, "%s: the Ashenreach's regions named" % lang)
 						# The ticket's page: the marsh named, west of the village.
 						if charting:
-							assert_has(painting.names(), "Le Marais englouti" if lang == "fr" else "The Sunken Marsh")
+							assert_has(painting.names.written(), "Le Marais englouti" if lang == "fr" else "The Sunken Marsh")
 					_key(screen, KEY_D)
 				screen.close()
 				await wait_process_frames(1)
@@ -614,8 +614,8 @@ func test_the_gates_tag_says_the_villages_name() -> void:
 		await wait_process_frames(1)
 		var painting := screen.painting
 		assert_eq(screen.destination_id(), "town_gate", "%s: the gate chosen first" % lang)
-		assert_does_not_have(painting.names(), "Pixelheim", "%s: the gate's tag says it" % lang)
-		assert_true(painting.said_by_tag({"text": "Pixelheim", "way": true, "at": Vector2(painting.destination_cell()) + Vector2(0.5, 0.5)}))
+		assert_does_not_have(painting.names.written(), "Pixelheim", "%s: the gate's tag says it" % lang)
+		assert_true(painting.names.said_by_tag({"text": "Pixelheim", "way": true, "at": Vector2(painting.places.destination_cell()) + Vector2(0.5, 0.5)}))
 		screen.close()
 		await wait_process_frames(1)
 	Text.apply("en")
@@ -644,15 +644,15 @@ func test_every_way_name_lies_by_its_own_door() -> void:
 				for turn in screen.pages.size():
 					var painting := screen.painting
 					var doors := {}
-					for gate: Dictionary in painting._gates:
+					for gate: Dictionary in painting.gates:
 						doors[Gates.mark(gate["gate"])] = [Vector2(gate["cell"]) + Vector2(0.5, 0.5)]
-					for named: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
+					for named: Dictionary in Atlas.page_labels(painting.on_page(), GameState.world.discovered):
 						if named["way"]:
 							doors[named["text"]] = doors.get(named["text"], []) + [named["at"]]
 					var marks: Array[Rect2] = painting.mark_boxes()
-					var plates := painting.label_boxes()
+					var plates := painting.names.label_boxes()
 					for i in plates.size():
-						var label := painting._labels[i]
+						var label := painting.names._labels[i]
 						if not label["way"]:
 							continue
 						var middle: Vector2 = label["at"] + label["size"] / 2.0
@@ -661,12 +661,12 @@ func test_every_way_name_lies_by_its_own_door() -> void:
 						for mark: Rect2 in marks:
 							# The marks on its door aside (its waypoint, the goal's
 							# diamond): those the solver's first tries stand past.
-							if mark.get_center().distance_to(door) > Atlas.door_gap(painting._mark()):
+							if mark.get_center().distance_to(door) > Atlas.door_gap(painting.mark_px()):
 								assert_lt(own, middle.distance_to(mark.get_center()), "%s, %s, from %s, on %s's page: %s nearer its door than the mark at %s" % [lang, state, from, screen.page, label["text"], mark.get_center()])
 						# Its plate's edge the nearest to its door of all the names'.
 						for j in plates.size():
 							if j != i:
-								assert_lt(Atlas.edge(door, plates[i]), Atlas.edge(door, plates[j]), "%s, %s, from %s, on %s's page: %s nearer its door than %s" % [lang, state, from, screen.page, label["text"], painting._labels[j]["text"]])
+								assert_lt(Atlas.edge(door, plates[i]), Atlas.edge(door, plates[j]), "%s, %s, from %s, on %s's page: %s nearer its door than %s" % [lang, state, from, screen.page, label["text"], painting.names._labels[j]["text"]])
 					_key(screen, KEY_D)
 				screen.close()
 				await wait_process_frames(1)
@@ -694,21 +694,21 @@ func test_the_charted_reach_names_its_doors_and_regions() -> void:
 				_key(screen, KEY_A)
 			assert_eq(screen.page, Atlas.REACH, "from %s, the Reach's page" % from)
 			var painting := screen.painting
-			var names := painting.names()
-			for label: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
+			var names := painting.names.written()
+			for label: Dictionary in Atlas.page_labels(painting.on_page(), GameState.world.discovered):
 				# Or said by the chosen waypoint's tag (PIX-689).
-				var crowded: bool = label["text"] in CROWDED.get(from, []) or not (label["way"] or label.has("within")) or painting.said_by_tag(label)
+				var crowded: bool = label["text"] in CROWDED.get(from, []) or not (label["way"] or label.has("within")) or painting.names.said_by_tag(label)
 				if not crowded:
 					assert_has(names, label["text"], "%s, from %s" % [lang, from])
 			var wild := {}
 			var ground := _grounds(painting, wild)
-			var plates := painting.label_boxes()
+			var plates := painting.names.label_boxes()
 			for i in plates.size():
-				var text: String = painting._labels[i]["text"]
-				if not painting._labels[i]["way"]:
+				var text: String = painting.names._labels[i]["text"]
+				if not painting.names._labels[i]["way"]:
 					assert_eq(_others_under(plates[i], text, ground, painting.tile_px), [], "%s, from %s: %s over no other's ground" % [lang, from, text])
 					# PIX-670's review: a word a line is a wild region's alone.
-					assert_true(wild.has(text) or painting._labels[i]["lines"].size() < 3, "%s, from %s: %s on two lines at most" % [lang, from, text])
+					assert_true(wild.has(text) or painting.names._labels[i]["lines"].size() < 3, "%s, from %s: %s on two lines at most" % [lang, from, text])
 			if from == "town":
 				for region: String in ["shafts", "ash", "marsh", "forest"]:
 					var name := Catalog.place_name(region) if region == "shafts" else Atlas.region_title(region)
@@ -732,19 +732,19 @@ func test_a_choice_keeps_the_ground_and_the_names_clear_of_the_tag() -> void:
 		var screen: MapScreen = _open(from)[0]
 		var painting := screen.painting
 		for press in screen.usable.size():
-			var chart := painting._chart
+			var chart := painting.chart
 			var page := screen.page
 			_key(screen, KEY_S)
 			if screen.page != page:
 				turned += 1
-				assert_false(is_same(painting._chart, chart), "from %s, %s's page its own ground" % [from, screen.page])
+				assert_false(is_same(painting.chart, chart), "from %s, %s's page its own ground" % [from, screen.page])
 				continue
-			assert_true(is_same(painting._chart, chart), "from %s, %s chosen: the ground kept" % [from, screen.destination_id()])
+			assert_true(is_same(painting.chart, chart), "from %s, %s chosen: the ground kept" % [from, screen.destination_id()])
 			var marks := painting.mark_boxes()
-			var plates := painting.label_boxes()
+			var plates := painting.names.label_boxes()
 			for i in plates.size():
 				for mark: Rect2 in marks:
-					assert_false(plates[i].intersects(mark), "from %s, %s chosen: %s clear of the mark at %s" % [from, screen.destination_id(), painting._labels[i]["text"], mark.get_center()])
+					assert_false(plates[i].intersects(mark), "from %s, %s chosen: %s clear of the mark at %s" % [from, screen.destination_id(), painting.names._labels[i]["text"], mark.get_center()])
 		screen.close()
 		await wait_process_frames(1)
 	assert_gt(turned, 0, "a choice on another page turned it")
@@ -792,12 +792,12 @@ func test_the_legend_stands_where_the_page_leaves_it_room() -> void:
 				for entry: Control in screen.legend.get_children():
 					rows[entry.position.y] = true
 				# Counted as laid out, a mark a row at the narrowest.
-				assert_eq(screen._rows(screen.legend.size.x), rows.size(), "%s: its rows as counted" % at)
-				assert_eq(screen._rows(1.0), screen.legend.get_child_count(), "%s: a mark a row" % at)
-				assert_false(key.intersects(screen.room.get_global_rect()), "%s: the legend clear of the list" % at)
+				assert_eq(screen.legend.rows(screen.legend.size.x), rows.size(), "%s: its rows as counted" % at)
+				assert_eq(screen.legend.rows(1.0), screen.legend.get_child_count(), "%s: a mark a row" % at)
+				assert_false(key.intersects(screen.list.get_global_rect()), "%s: the legend clear of the list" % at)
 				assert_true(_whole(screen), "%s: the list's cards whole" % at)
-				var top := float(screen.scroll.scroll_vertical)
-				var shown := screen.cards.filter(func(entry: Dictionary) -> bool: return entry["card"].position.y >= top and entry["card"].position.y + entry["card"].size.y <= top + screen.scroll.size.y)
+				var top := float(screen.list.scroll.scroll_vertical)
+				var shown := screen.list.cards.filter(func(entry: Dictionary) -> bool: return entry["card"].position.y >= top and entry["card"].position.y + entry["card"].size.y <= top + screen.list.scroll.size.y)
 				assert_gte(shown.size(), WHOLE_CARDS, "%s: cards in the list" % at)
 				if screen.page == Atlas.REACH and from == "overworld":
 					assert_gt(screen.legend.get_child_count(), 4, "%s: a busy legend" % at)
@@ -813,9 +813,9 @@ func test_the_legend_stands_where_the_page_leaves_it_room() -> void:
 ## Each region name `painting`'s page may write -> the page's cells of its
 ## ground: each wild region's cells, and each map's but the page's own (the
 ## title names that one). The wild regions' names go in `wild` too.
-func _grounds(painting: MapScreen.Painting, wild: Dictionary) -> Dictionary:
+func _grounds(painting: MapPainting, wild: Dictionary) -> Dictionary:
 	var out := {}
-	var sheets := painting._on_page()
+	var sheets := painting.on_page()
 	for i in sheets.size():
 		var map: MapData = sheets[i]["map"]
 		var at: Vector2i = sheets[i]["at"]
@@ -856,7 +856,7 @@ func test_the_page_tones_each_region_as_the_world_does() -> void:
 	Atlas.walk_all(GameState.world.discovered)
 	for page: Array in [["overworld", "frostgate", "snow"], ["mountain_road", "mountain_road", "ash"]]:
 		var opened := _open(page[0])
-		var painting: MapScreen.Painting = (opened[0] as MapScreen).painting
+		var painting: MapPainting = (opened[0] as MapScreen).painting
 		var map := MapData.load_by_id(page[1])
 		var at: Vector2i = painting.at_of(page[1])
 		var green := []
@@ -870,8 +870,8 @@ func test_the_page_tones_each_region_as_the_world_does() -> void:
 					green.append(tile)
 		assert_eq(green, [], "%s's rock, pines and %s, never green" % [page[1], page[2]])
 		assert_lt(light["mountain"], light[page[2]], "%s's rock darker than its %s" % [page[1], page[2]])
-		for i in range(0, painting._chart.beyond.size(), 3):
-			var cell := Vector2i(painting._chart.beyond[i] % painting.cells.x, painting._chart.beyond[i] / painting.cells.x)
+		for i in range(0, painting.chart.beyond.size(), 3):
+			var cell := Vector2i(painting.chart.beyond[i] % painting.cells.x, painting.chart.beyond[i] / painting.cells.x)
 			if _wash(painting, cell).g > _wash(painting, cell).b and _wash(painting, cell).g > _wash(painting, cell).r:
 				green.append(cell)
 		assert_eq(green, [], "%s: the ridges round the maps grey" % page[0])
@@ -880,11 +880,11 @@ func test_the_page_tones_each_region_as_the_world_does() -> void:
 
 
 ## What page cell `cell` is washed with, and whether the page shows it.
-func _wash(painting: MapScreen.Painting, cell: Vector2i) -> Color:
-	return painting._chart.washes.get_pixelv(cell)
+func _wash(painting: MapPainting, cell: Vector2i) -> Color:
+	return painting.chart.washes.get_pixelv(cell)
 
 
-func _seen(painting: MapScreen.Painting, cell: Vector2i) -> bool:
+func _seen(painting: MapPainting, cell: Vector2i) -> bool:
 	return painting._seen[cell.y * painting.cells.x + cell.x] == 255
 
 
@@ -896,7 +896,7 @@ func test_new_ground_inks_itself_in() -> void:
 	var far := Vector2i(16, 45)
 	for reduced: bool in [false, true]:
 		GameState.settings.reduce_motion = reduced
-		MapScreen.Painting._shown_in = 0
+		MapPainting._shown_in = 0
 		var world: World = _open("overworld")[1]
 		for look: String in ["first", "again", "since"]:
 			if look == "since":
@@ -940,11 +940,11 @@ func test_the_grudges_lair_is_framed_apart_and_named() -> void:
 		var screen: MapScreen = opened[0]
 		var painting := screen.painting
 		var shared := spawn == "forest_2"
-		assert_does_not_have(painting.lairs(), painting.grudge_lair(), "%s: not a plain lair" % spawn)
-		assert_eq(painting.grudge_lair() == painting.legend_lair(), shared, "%s: the legend's pack" % spawn)
-		var frames: Array = painting.framed_lairs().map(func(framed: Dictionary) -> Array: return [framed["frame"], framed["color"]])
-		var grudge_frame := MapScreen.Painting.LAIR_FRAME * (2.0 if shared else 1.0)
-		assert_eq(frames, [[grudge_frame, MapScreen.Painting.GRUDGE], [MapScreen.Painting.LAIR_FRAME, MapScreen.Painting.LEGEND]], "%s: the grudge's frame first, round the legend's on one pack" % spawn)
+		assert_does_not_have(painting.places.lairs(), painting.places.grudge_lair(), "%s: not a plain lair" % spawn)
+		assert_eq(painting.places.grudge_lair() == painting.places.legend_lair(), shared, "%s: the legend's pack" % spawn)
+		var frames: Array = painting.places.framed_lairs().map(func(framed: Dictionary) -> Array: return [framed["frame"], framed["color"]])
+		var grudge_frame := MapPlaces.LAIR_FRAME * (2.0 if shared else 1.0)
+		assert_eq(frames, [[grudge_frame, MapPlaces.GRUDGE], [MapPlaces.LAIR_FRAME, MapPlaces.LEGEND]], "%s: the grudge's frame first, round the legend's on one pack" % spawn)
 		var words: Array = screen.legend.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
 		assert_has(words, "Nigel the goblin", "%s: the grudge's row" % spawn)
 		assert_has(words, "Old Biscuit", "%s: the legend's" % spawn)
@@ -959,9 +959,9 @@ func test_the_grudges_lair_is_framed_apart_and_named() -> void:
 ## rim too, wherever its cell.
 func test_a_diamond_at_the_pages_edge_stands_whole_on_it() -> void:
 	var opened := _open("overworld")
-	var painting: MapScreen.Painting = (opened[0] as MapScreen).painting
+	var painting: MapPainting = (opened[0] as MapScreen).painting
 	var page := Rect2(Vector2.ZERO, painting.custom_minimum_size)
-	for size: float in [painting._mark() + 6.0, painting._mark() + MapScreen.Painting.STORY_GROW]:
+	for size: float in [painting.mark_px() + 6.0, painting.mark_px() + MapPainting.STORY_GROW]:
 		for cell: Vector2i in [Vector2i.ZERO, painting.cells - Vector2i.ONE, Vector2i(0, painting.cells.y - 1)]:
 			var box := Rect2(painting._diamond_at(cell, size), Vector2.ZERO).grow(floorf(size / 2.0) + 3.0)
 			assert_true(page.encloses(box), "%s px at %s: %s inside %s" % [size, cell, box, page])
@@ -979,11 +979,11 @@ func test_no_name_lies_on_the_villages_block() -> void:
 			var opened := _open(from)
 			var screen: MapScreen = opened[0]
 			for turn in 3:
-				var painting: MapScreen.Painting = screen.painting
+				var painting: MapPainting = screen.painting
 				if not painting.village.is_empty():
 					var block := painting.village_box()
 					assert_true(block.has_area())
-					for plate: Rect2 in painting.label_boxes():
+					for plate: Rect2 in painting.names.label_boxes():
 						assert_false(plate.intersects(block), "%s, from %s: a name over the village at %s" % [lang, from, plate])
 				_key(screen, KEY_D)
 			screen.close()
@@ -1017,7 +1017,7 @@ func test_quest_marks_off_leave_the_givers_off_the_map() -> void:
 		world.add_child(screen)
 		await wait_process_frames(2)
 		var words: Array = screen.legend.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-		assert_eq(MapScreen.Painting.givers(world).is_empty(), not on, "Sela's ask marked: %s" % on)
+		assert_eq(MapPlaces.givers(world).is_empty(), not on, "Sela's ask marked: %s" % on)
 		assert_eq("Quest" in words, on, "the legend's Quest: %s" % on)
 		screen.close()
 		await wait_process_frames(1)
