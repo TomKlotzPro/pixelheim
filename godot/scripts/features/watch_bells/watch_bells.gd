@@ -162,14 +162,10 @@ func _hang(cell: Vector2i) -> Sprite2D:
 	return bell
 
 
-## What is pinned to a wall to be read: the parchment under a dagger of the
-## rooms' tables (RoomArt).
+## What is pinned to a wall to be read: a notice under a dagger.
 func _pin(cell: Vector2i) -> void:
 	var sheet := Sprite2D.new()
-	var cut := AtlasTexture.new()
-	cut.atlas = RoomArt.texture("map_dagger")
-	cut.region = Rect2(2, 1, 17, 12)
-	sheet.texture = cut
+	sheet.texture = WorldArt.texture("furniture", "notice_dagger")
 	# At eye height on the wall's face, which is two cells high.
 	sheet.position = MapView.center(cell) - Vector2(0, 10)
 	add_child(sheet)

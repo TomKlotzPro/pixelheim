@@ -17,7 +17,7 @@ func build(view: MapView, slices: Slicer) -> void:
 ## Whether `view`'s map, planned, lies under the open air: its ground is
 ## this layer's, worked out and kept (KeptGround).
 static func open_air(view: MapView) -> bool:
-	return view.data.style != "cave" and not view.buildings.has("floor")
+	return view.data.style != "cave" and view.room.is_empty()
 
 
 ## The ground in Shade's Puny World tiles (PunyTerrain): grass, roads, sand,
@@ -25,7 +25,7 @@ static func open_air(view: MapView) -> bool:
 ## cells so every terrain edge sits on a cell edge. All of it at once (the
 ## town's tour draws a past town over the town with it, draw_ground).
 static func _build_ground(view: MapView, _data: MapData) -> Node2D:
-	if view.buildings.has("floor"):
+	if not view.room.is_empty():
 		return RoomsLayer._build_room(view, view.data)
 	var root := _ground_layers(view)
 	view.kept.lay_ground(view.ground_layer)

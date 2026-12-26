@@ -197,7 +197,7 @@ func _fall(arrived: bool) -> void:
 		"fireflies": Motes.fireflies(map, air, world.lights.dark, rain),
 		"leaves": weights["woods"] * (1.0 - 0.5 * rain),
 		# Fainter at night, when it shows only in the candles' light.
-		"room_dust": 1.0 - 0.6 * world.lights.dark if map != null and PunyInterior.is_room(map.id) else 0.0,
+		"room_dust": 1.0 - 0.6 * world.lights.dark if map != null and RoomArt.is_room(map.id) else 0.0,
 		"mist": Motes.mist(map, GameState.world.steps, rain),
 	}
 	if arrived:

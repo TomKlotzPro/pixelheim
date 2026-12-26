@@ -262,11 +262,8 @@ func field_beside() -> String:
 
 
 func field_book() -> String:
-	var pieces: Array = world.view.buildings.get("art", {}).values() + world.view.buildings.get("objects", {}).values()
-	var books := pieces.filter(func(name: Variant) -> bool: return name is String and "_book" in name)
-	if books.is_empty():
-		return ""
-	return "shut" if books.any(func(name: String) -> bool: return "shut_book" in name) else "open"
+	var names: Array = world.view.room.get("pieces", []).map(func(piece: Dictionary) -> String: return piece["name"])
+	return "shut" if names.has("desk_orders_shut") else ("open" if names.has("desk_orders") else "")
 
 
 func field_boss() -> String:
@@ -651,10 +648,8 @@ func field_hall() -> String:
 	var view: MapView = world.view
 	if view == null:
 		return ""
-	if world.map.id == "town_hall" and view.buildings.has("tops"):
-		var table := PunyInterior.placed(world.map.id + world.map.variant, "council")
-		var laid := func(cell: Vector2i) -> bool: return table.has_point(cell)
-		return "laid" if (view.buildings["tops"] as Dictionary).keys().any(laid) else "bare"
+	if world.map.id == "town_hall":
+		return "cold" if view.untended() else "kept"
 	for house in view.homes:
 		if house["piece"] not in ["hall", "far_hall"] or not view.houses.has(house["rect"]):
 			continue
@@ -840,7 +835,7 @@ func field_lamplight() -> String:
 	if view == null:
 		return ""
 	# A room always says.
-	var room := PunyInterior.is_room(world.map.id)
+	var room := RoomArt.is_room(world.map.id)
 	if not room and view.lamps.is_empty() and view.panes.is_empty() and view.flames.is_empty() and view.beams.is_empty():
 		return ""
 	var lit := view.lamps.filter(func(lamp: Dictionary) -> bool: return is_instance_valid(lamp["flame"]) and lamp["flame"].visible).size()
