@@ -22,11 +22,14 @@ const CHEST := Vector2(0, -10)
 ## of the crescent's width is seen (a blow straight at us is seen edge on); and
 ## how much of the weapon's reach it goes out to. One to the left is the
 ## right's, mirrored.
-const TURNS := {
+const TURNS: Dictionary[String, Dictionary] = {
 	"sword": {"down": [112, 300, 1.0, 1.0], "right": [138, -46, 1.0, 1.0], "up": [40, 166, 1.0, 1.0]},
 	"backhand": {"down": [300, 112, 1.0, 1.0], "right": [-52, 140, 1.0, 1.0], "up": [166, 36, 1.0, 1.0]},
 	"slam": {"down": [88, 268, 0.45, 0.92], "right": [128, -40, 1.0, 1.0], "up": [-40, 92, 0.6, 0.85]},
 }
+## How far along it is as the blow lands: a cut lands as the blade passes, a
+## leap as it is down.
+const LANDS := {"slam": 0.82}
 ## How far each kind of weapon's tip goes from the chest, and how broad a
 ## crescent it leaves; a bare hand's.
 const TIPS := {"sword": Vector2(24, 9), "axe": Vector2(23, 11), "hammer": Vector2(23, 12), "dagger": Vector2(17, 6), "staff": Vector2(18, 7), "wand": Vector2(15, 6)}
@@ -44,7 +47,7 @@ const TINTED := 0.6
 ## the drawn `blow`; `heavy`, a finisher's.
 static func swing(who: Node2D, blow: String, way: String, weapon: String, paint: Array[Color], heavy := false) -> Sweep:
 	var out := Sweep.new()
-	var said: Array = (TURNS.get(blow, TURNS["sword"]) as Dictionary)["right" if way == "left" else way]
+	var said: Array = TURNS.get(blow, TURNS["sword"])["right" if way == "left" else way]
 	var tip: Vector2 = TIPS.get(weapon, HAND) + (HEAVIER if heavy else Vector2.ZERO)
 	out.texture = _blank()
 	out.scale = Vector2(-SIDE if way == "left" else SIDE, SIDE)
@@ -56,6 +59,7 @@ static func swing(who: Node2D, blow: String, way: String, weapon: String, paint:
 	material.shader = SHADER
 	material.set_shader_parameter("turn", Vector2(said[0], said[1]))
 	material.set_shader_parameter("seen", said[2])
+	material.set_shader_parameter("lands", LANDS.get(blow, 0.5))
 	material.set_shader_parameter("radius", tip.x * float(said[3]))
 	material.set_shader_parameter("broad", tip.y)
 	for i in 4:

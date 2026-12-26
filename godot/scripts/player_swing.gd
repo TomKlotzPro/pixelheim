@@ -11,8 +11,10 @@ const ATTACK_COOLDOWN := 0.45
 ## Frames of each drawn blow (FigureArt.BLOWS) where the weapon bites; wind-up
 ## and follow-through are safe.
 const STRIKE_FRAMES := {"sword": [1, 2], "backhand": [1, 3], "slam": [2, 3], "staff": [2, 3], "bow": [3, 4]}
-## Where a shot leaves the hero: this far before them, out of their hands.
+## Where a shot leaves the hero: this far before them and this high (over where
+## SkillFx has it fly), out of their hands.
 const MUZZLE := 8.0
+const HANDS := Vector2(0, -6)
 ## A chain's blows as they are drawn: a cut, its backhand, and the finisher's
 ## leap; a swing out of a chain is a cut.
 const CHAIN: Array[String] = ["sword", "backhand", "slam"]
@@ -197,13 +199,13 @@ func _loose() -> void:
 	var frame_seconds := sprite.sprite_frames.get_frame_duration(sprite.animation, sprite.frame) / (sprite.sprite_frames.get_animation_speed(sprite.animation) * maxf(absf(sprite.get_playing_speed()), 0.01))
 	var in_reach := struck()
 	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
-	var miss := at + hero.facing * Reach.px(Reach.swing(weapon))
+	var miss := at + HANDS + hero.facing * Reach.px(Reach.swing(weapon))
 	var own := String(blow.get("fly", ""))
 	# A piercing bolt flies on through its foe as far as it reaches.
 	if (blow.get("spread", {}) as Dictionary).get("kind", "") == "pierce":
 		miss = at + (hero.facing if foe == null else at.direction_to(foe.global_position)) * Reach.px(blow["spread"])
 		foe = null
-	_loosed = hero.world.fx.skills.swing(weapon, at + hero.facing * MUZZLE, foe, miss if foe == null else foe.global_position, frame_seconds, own)
+	_loosed = hero.world.fx.skills.swing(weapon, at + HANDS + hero.facing * MUZZLE, foe, miss if foe == null else foe.global_position, frame_seconds, own)
 
 
 ## What the blade leaves in the air, in the weapon's own colour (Sweep); a

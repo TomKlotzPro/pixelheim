@@ -9,9 +9,8 @@ render_mode unshaded;
 
 // The picture's side, in the world's pixels.
 const float SIDE = 80.0;
-// The tip is halfway round as the blow lands, and all the way by this share of
-// the sweep's life; its tail sets off at once and has caught up by the end.
-const float LANDS = 0.5;
+// The tip is all the way round by this share of the sweep's life; its tail sets
+// off at once and has caught up by the end.
 const float THERE = 0.3;
 // The crescent is broadest this far along from its tail.
 const float BROAD = 0.72;
@@ -22,6 +21,8 @@ const float FRAY[14] = float[14](0.0, 0.30, 0.10, 0.46, 0.22, 0.58, 0.36, 0.66, 
 // and to; and how much of its width shows (a blow seen edge on is narrow).
 uniform vec2 turn = vec2(138.0, -46.0);
 uniform float seen = 1.0;
+// How far along its way it is as the blow lands.
+uniform float lands = 0.5;
 uniform float radius = 24.0;
 uniform float broad = 9.0;
 // 0 as the blow lands, 1 once it is gone.
@@ -40,7 +41,7 @@ void fragment() {
 	float span = turn.y - turn.x;
 	float along = mod((degrees(atan(-at.y, at.x)) - turn.x) * sign(span), 360.0) / abs(span);
 	float reached = min(1.0, age / THERE);
-	float head = mix(LANDS, 1.0, 1.0 - (1.0 - reached) * (1.0 - reached));
+	float head = mix(lands, 1.0, 1.0 - (1.0 - reached) * (1.0 - reached));
 	float tail = 1.08 * pow(age, 1.25);
 	float left = (along - tail) / max(head - tail, 0.001);
 	float shape = left < BROAD ? pow(max(left, 0.0) / BROAD, 0.8) : 1.0 - (left - BROAD) / (1.0 - BROAD) * 0.35;

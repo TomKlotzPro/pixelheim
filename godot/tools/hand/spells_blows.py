@@ -208,25 +208,26 @@ def impact(cel, i):
     deepen(cel, LIGHT[1:], LIGHT[3])
 
 
-# What a great blow throws: the angle, how far, how long, how broad; its two longest lie along the blow and across it.
-THROWN = ((-30, 21, 17, 6), (150, 12, 12, 5), (62, 15, 12, 4.4), (-112, 15, 13, 4.6), (12, 17, 9, 3), (-68, 18, 8, 2.6), (196, 13, 8, 2.8), (100, 13, 7, 2.4))
+# What a great blow throws: the angle, how far, how long, how broad.
+THROWN = ((-30, 22, 16, 5), (150, 13, 11, 4), (62, 16, 10, 3.4), (-112, 17, 11, 3.6), (12, 18, 9, 2.8), (-68, 19, 8, 2.4), (196, 14, 8, 2.6), (100, 14, 7, 2.2))
 
 
 def great_impact(cel, i):
-    """A finisher's, a counter-blow's or the one that fells: a star twice as wide that bursts, a bow of force ahead of it."""
+    """A finisher's, a crit's or the one that fells: a glint across the point struck, longest the way the blow went, that opens
+    and throws its slivers, a bow of force ahead of it."""
     x, y, k = 20, 26, (i - 1) / 4
     if i < 2:
-        for angle, _, long, wide in reversed(THROWN[:6]):  # still in one piece: every arm starts at the point struck
-            long *= (1.2, 1.7)[i]
-            a = np.radians(angle)
-            shard(cel, x + np.cos(a) * long / 2, y + np.sin(a) * long / 2, angle, long, wide * (1.5, 1.2)[i], LIGHT, .74)
-        cel.fill(np.hypot(*(np.mgrid[0:48, 0:48] - np.array([y, x])[:, None, None])) < (5.4, 4.6)[i], 'flame', 4)
-    else:
-        for angle, far, long, wide in THROWN:
-            a, go = np.radians(angle), 5 + far * (1 - (1 - k) ** 2)
-            shard(cel, x + np.cos(a) * go, y + np.sin(a) * go, angle, max(long * (1.15 - k), 1.6), max(wide * (1 - k), 1), LIGHT[at(i, 0, 0, 0, 1, 2):], .5)
+        for angle, long, wide in ((60, (15, 10), (4.6, 2.6)), (-30, (24, 27), (7, 4.6))):  # across, then along; each a spindle
+            for side, share in ((0, 1.15), (180, .75)):
+                a = np.radians(angle + side)
+                shard(cel, x + np.cos(a) * long[i] * share / 2, y + np.sin(a) * long[i] * share / 2, angle + side, long[i] * share, wide[i], LIGHT, .88)
+        cel.fill(np.hypot(*(np.mgrid[0:48, 0:48] - np.array([y, x])[:, None, None])) < (4.2, 2.8)[i], 'flame', 4)
+    if i:
+        for angle, far, long, wide in THROWN[4:] if i == 1 else THROWN:
+            a, go = np.radians(angle), 6 + far * (1 - (1 - k) ** 2)
+            shard(cel, x + np.cos(a) * (go + 5 * (i == 1)), y + np.sin(a) * (go + 5 * (i == 1)), angle, max(long * (1.1 - k), 1.6), max(wide * (1 - k), 1), LIGHT[at(i, 0, 0, 0, 1, 2):], .5)
     if 0 < i < 4:
-        stroke(cel, arc(x, y, 14 + 4 * i, 14 + 4 * i, -82 + 6 * i, 22 - 6 * i), 0, 1, (0, 3.4, 2.2, 1)[i], LIGHT[at(i, 0, 1, 1, 2):], .5, cool=0)
+        stroke(cel, arc(x, y, 14 + 4 * i, 14 + 4 * i, -82 + 6 * i, 22 - 6 * i), 0, 1, (0, 3.2, 2.2, 1)[i], LIGHT[at(i, 0, 1, 1, 2):], .5, cool=0)
     deepen(cel, LIGHT[1:], LIGHT[3])
 
 
