@@ -21,8 +21,6 @@ const WOOD: Array[Dictionary] = [
 ]
 ## Fafnyr's mornings on the chimney end at noon, in steps since six.
 const MORNING := 360.0
-## His feet under the chimney cell's middle: his belly on its top.
-const DRAGON_FOOT := 10.0
 ## Fafnyr with the collar off him, asleep: the last of his lying down.
 const FREED := {"sheet": "bosses/fafnyr_free", "family": "ours"}
 ## The cells of the Ash the field leaves bare for the hollow, and what he
@@ -167,7 +165,7 @@ static func show_dragon(view: MapView, up: bool) -> void:
 			forge.add_child(dragon)
 		else:
 			# An ending before Hilda has her roof back: on the ground there.
-			dragon.position = MapView.center(Homecoming.dragon_cell()) + Vector2(0, DRAGON_FOOT)
+			dragon.position = MapView.center(Homecoming.dragon_cell())
 			view.actors.add_child(dragon)
 		view.set_meta("forge_dragon", dragon)
 	if dragon != null:
