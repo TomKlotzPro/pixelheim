@@ -163,7 +163,7 @@ Config in `.gutconfig.json`; tests live in `test/unit/`.
 Headless Godot cannot render, so visual verification drives a real window
 briefly, saves `screenshot.png` into `godot/` (or where `--shot <file>` says),
 and quits. It lives in
-`scripts/harness.gd`, which `world.gd` adds only when `--screenshot` is
+`scripts/harness.gd`, which `world_boot.gd` adds only when `--screenshot` is
 passed. Harness runs play a fresh throwaway hero and never touch save slots
 unless `--slot N` is passed. Every flag is declared once, with its argument
 and what it does, a line each in `scripts/harness_flags.txt` (`flag | takes |
@@ -352,7 +352,7 @@ own cut of Alegreya Bold (the page loads nothing but itself and the picture);
 nothing is in the markup, so nothing shows in the wrong language before the
 title (PIX-295), and the tab and the window are titled just "Pixelheim".
 Reduced motion keeps only the progress. The game tells the page when its
-first screen is up (`window.pixelheimShown`, from `world.gd`), and the page
+first screen is up (`window.pixelheimShown`, from `world_boot.gd`), and the page
 fades off the title, which is the same picture come alive; titles after it
 (back from the pause menu) rise out of the night's colour.
 `python3 godot/tools/splash.py` lays the picture again and writes the page's

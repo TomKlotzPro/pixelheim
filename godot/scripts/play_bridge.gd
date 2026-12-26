@@ -2,7 +2,7 @@ class_name PlayBridge
 extends Node
 ## areas: none
 ## The bridge tools/play.py plays the web build through (PIX-423): an agent's
-## keys in, what the game knows out, one command at a time. world.gd hangs
+## keys in, what the game knows out, one command at a time. WorldBoot hangs
 ## it from the root on the web when the page asks (`play` in its
 ## window.pixelheimArgs), never otherwise.
 ##
