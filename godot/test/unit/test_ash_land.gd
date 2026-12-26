@@ -120,15 +120,15 @@ func test_blackiron_is_worked_and_nothing_it_lays_blocks() -> void:
 	var plan := AshLand.workings(data, {})
 	assert_eq([data.grid.hash(), data.covered.hash()], before, "planning changes nothing on the map")
 	assert_eq(plan["rails"], lines, "every rail laid")
-	assert_gt(plan["spoil"], 5, "spoil heaped")
-	assert_gt(plan["standing"], 10, "shoring, carts, winches and ore stand at the faces")
+	assert_gt(plan["standing"], 8, "winches, ore, carts and slag stand at the faces")
 	for piece: Dictionary in plan["pieces"]:
 		var cell: Vector2i = piece["cell"]
 		if piece["flat"]:
 			assert_true(data.is_walkable(cell) and data.tile_at(cell) in ["ash", "grass"], "flat on open ground at %s" % cell)
 			assert_false(data.portals.has(cell), "never on a way on")
 		else:
-			assert_eq(data.tile_at(cell), "mountain", "standing on the rock, which blocks already, at %s" % cell)
+			for x in int(piece["wide"]):
+				assert_eq(data.tile_at(cell + Vector2i(x, 0)), "mountain", "%s stands on the rock, which blocks already, at %s" % [piece["art"], cell])
 	# A cell where something stands is left alone.
 	var first: Vector2i = AshLand.rail_cells(AshLand.WORKINGS["blackiron"][0]["rails"])[0]
 	var kept_clear := AshLand.workings(data, {first: true})

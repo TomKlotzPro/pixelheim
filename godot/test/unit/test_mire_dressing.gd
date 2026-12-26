@@ -222,7 +222,7 @@ func test_the_fen_drawn() -> void:
 	for cell: Vector2i in laid["wet"]:
 		assert_eq(String(look[cell]), "water", "the fen's shallows beside a walk at %s" % cell)
 		assert_true(map.is_walkable(cell), "waded through at %s" % cell)
-		assert_ne(view.tile_layer.get_cell_source_id(cell), MapView.BLOCKER_SOURCE, "nothing stops the hero at %s" % cell)
+		assert_eq(view.tile_layer.get_cell_source_id(cell), -1, "nothing stops the hero at %s" % cell)
 		# Drawn shallow, not as the fen's pools, and waded (PIX-548).
 		assert_true(map.shallows.has(cell), "waded at %s" % cell)
 		assert_eq(roundi(view.kept.water_image.get_pixelv(cell).a * 255.0), PunyTerrain.WATER_SHALLOWS * PunyTerrain.TONE_BIT, "drawn shallow at %s" % cell)

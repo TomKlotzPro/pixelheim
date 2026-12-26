@@ -504,7 +504,7 @@ static func rail_cells(corners: Array) -> Array[Vector2i]:
 
 static func _ours(cell: Vector2i, name: String, flat := false) -> Dictionary:
 	var piece := GateArt.piece(cell, Rampart.FAMILY, name, Vector2.ZERO, flat)
-	piece["wide"] = Ruins.wide_of(name)
+	piece["wide"] = HouseArt.cells_wide(name)
 	return piece
 
 

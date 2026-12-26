@@ -35,7 +35,7 @@ const LOOKS := {
 const STORES := {
 	"": {"barrel": ["barrel"], "crate": ["crate", "crate_open", "crate_open_2"]},
 	"frost": {"barrel": ["barrel"], "crate": ["crate"]},
-	"smithy": {"barrel": ["barrel_open"], "crate": ["crate", "crates_stack"]},
+	"smithy": {"barrel": ["barrel_open"], "crate": ["crate"]},
 	"mine": {"barrel": ["barrel"], "crate": ["crate"]},
 }
 ## Set dressing by map, placed by hand: each a HamletArt piece (`art`) at
@@ -105,8 +105,7 @@ const DRESSING := {
 		{"art": "tent_mess", "cell": Vector2i(44, 16)},
 		{"art": "campfire", "cell": Vector2i(42, 17)},
 		{"art": "ballista", "cell": Vector2i(29, 24)},
-		{"art": "brazier", "cell": Vector2i(35, 24)},
-		{"art": "brazier", "cell": Vector2i(39, 24)},
+		{"art": "brazier", "cell": Vector2i(30, 9)},
 	],
 	"frostgate": [
 		# PIX-400: firewood stacked by the hermit's hut and his woodshed, a
@@ -116,7 +115,7 @@ const DRESSING := {
 		{"art": "sledge", "cell": Vector2i(21, 39)},
 		{"art": "ski_rack", "cell": Vector2i(20, 36)},
 		{"art": "snowman", "cell": Vector2i(14, 42)},
-		{"art": "fur_rack", "cell": Vector2i(38, 37)},
+		{"art": "fur_rack", "cell": Vector2i(41, 40)},
 		# Ice cut by the lake for the summer, and the pass's own way marks.
 		{"art": "ice_block", "cell": Vector2i(31, 24)},
 		{"art": "cairn", "cell": Vector2i(28, 12)},

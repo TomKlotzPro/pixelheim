@@ -257,7 +257,7 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 			if piece != "morvax_forge":
 				root.set_meta("halo", _lantern(view, point(piece, at, flame)))
 	if int(facts.get("frames", 1)) == 1:
-		glaze(view, root, piece, spilt, family != FAR and not SIGNS.has(piece) and not HEARTHS.has(piece))
+		glaze(view, root, piece, spilt, family not in [FAR, Rampart.FAMILY])
 	if facts.has("beam"):
 		_shine(view, point(piece, at, facts["beam"]))
 	return root
@@ -305,11 +305,15 @@ static func stand_on_row(view: MapView, piece: String, cell: Vector2i, wide: int
 ## The cells `piece` stands on, its left one on its foot's row at `cell`.
 static func cells_from(piece: String, cell: Vector2i) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	var size: Array = about(piece)["cells"] if family_of(piece) == Rampart.FAMILY else [HUBS[piece], 1]
-	for y in int(size[1]):
-		for x in int(size[0]):
+	for y in int(about(piece)["cells"][1]) if family_of(piece) == Rampart.FAMILY else 1:
+		for x in cells_wide(piece):
 			out.append(cell + Vector2i(x, -y))
 	return out
+
+
+## How many cells across `piece` stands.
+static func cells_wide(piece: String) -> int:
+	return int(about(piece)["cells"][0]) if family_of(piece) == Rampart.FAMILY else HUBS[piece]
 
 
 ## How high `piece` stands over the top of the row its foot is on: where a name

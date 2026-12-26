@@ -36,8 +36,8 @@ func test_the_fort_and_the_cellars_join_up() -> void:
 
 func test_the_keep_door_is_a_house_door_and_the_gate_a_rampart() -> void:
 	var fort := MapData.load_by_id("greyhold")
-	assert_eq(PunyTerrain.wall_piece(fort.grid, Vector2i(37, 26)), PunyTerrain.GATE, "the south gate")
-	assert_eq(PunyTerrain.wall_piece(fort.grid, Vector2i(37, 12)), -1, "the keep's door stays a door")
+	assert_true(Rampart.is_gate(fort.grid, Vector2i(37, 26)), "the south gate")
+	assert_false(Rampart.is_gate(fort.grid, Vector2i(37, 12)), "the keep's door stays a door")
 	assert_true(fort.is_walkable(Vector2i(37, 26)))
 
 

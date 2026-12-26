@@ -98,15 +98,11 @@ func test_a_shut_gate_blocks_on_a_map_drawn_in_slices() -> void:
 
 
 ## Every tile the open air draws on its tile layers is made with its
-## tileset (PunyTerrain, PunyTown): one made later changes the tileset under
-## every layer drawn with it, and they all draw again (the town's sheet
-## redraws its padded copy, some 20 ms) - in the hero's frame, as a map is
+## tileset (PunyTerrain): one made later changes the tileset under every layer
+## drawn with it, and they all draw again - in the hero's frame, as a map is
 ## drawn beside theirs.
 func test_every_tile_the_reach_draws_is_made_ahead() -> void:
 	var terrain := PunyTerrain.made_ahead(PunyTerrain.sheet())
-	var town := {}
-	for tile: int in PunyTown.pieces():
-		town[tile] = true
 	for map_id: String in ReachPlane.maps():
 		var drawn := _draw(map_id, false)
 		var view: MapView = drawn["view"]
@@ -117,15 +113,10 @@ func test_every_tile_the_reach_draws_is_made_ahead() -> void:
 					used[tile] = true
 		var look := view.look()
 		for cell: Vector2i in look:
-			for tile: int in [PunyTerrain.object_at(look, cell), PunyTerrain.wall_piece(view.data.grid, cell)]:
-				if tile >= 0:
-					used[tile] = true
-		for tile: int in view.skyline.get("objects", {}).values():
-			used[tile] = true
+			if PunyTerrain.object_at(look, cell) >= 0:
+				used[PunyTerrain.object_at(look, cell)] = true
 		for tile: int in used:
 			assert_true(terrain.has(tile), "%s draws Puny World tile %d, made ahead" % [map_id, tile])
-		for tile: int in view.rampart.get("pieces", {}).values():
-			assert_true(town.has(tile), "%s draws rampart tile %d, made ahead" % [map_id, tile])
 
 
 ## PIX-659's review, PIX-660: a map stands the woods over the map across a

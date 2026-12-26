@@ -39,6 +39,6 @@ func test_the_pack_draws_when_installed() -> void:
 	assert_eq(sheet.get_size(), Vector2(PunyTown.COLUMNS * 16, PunyTown.ROWS * 16), "the whole atlas")
 	var layer := TileMapLayer.new()
 	layer.tile_set = PunyTown.tileset()
-	PunyTown.place(layer, Vector2i(3, 4), Rampart.GATE)
-	assert_eq(layer.get_cell_atlas_coords(Vector2i(3, 4)), Vector2i(Rampart.GATE % PunyTown.COLUMNS, Rampart.GATE / PunyTown.COLUMNS))
+	PunyTown.place(layer, Vector2i(3, 4), PunyTown.WINDOW)
+	assert_eq(layer.get_cell_atlas_coords(Vector2i(3, 4)), Vector2i(PunyTown.WINDOW % PunyTown.COLUMNS, PunyTown.WINDOW / PunyTown.COLUMNS))
 	layer.free()

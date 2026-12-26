@@ -58,7 +58,7 @@ func test_every_piece_stands_where_it_is_placed() -> void:
 		assert_eq(planned["pieces"].size(), wanted.size(), "%s: no piece left out" % map_id)
 		for piece: Dictionary in planned["pieces"]:
 			if piece.has("art"):
-				assert_true(HamletArt.ours(piece["art"]) or HamletArt.PIECES.has(piece["art"]), "%s: %s is drawn" % [map_id, piece["art"]])
+				assert_true(HamletArt.ours(piece["art"]) or HouseArt.family_of(piece["art"]) != "", "%s: %s is drawn" % [map_id, piece["art"]])
 
 
 func test_nothing_stands_on_a_villager_a_door_a_path_or_a_portal() -> void:
@@ -196,7 +196,7 @@ func test_barrels_and_crates_are_at_the_folk_s_scale() -> void:
 				var top := HamletArt.corner(art).y + HamletArt.inked(art).position.y - PunyProps.STORE_RISE
 				assert_lte(top, 3.0, "%s's %s (%s) is drawn beside a hero it stops" % [map_id, kind, art])
 	assert_eq(Hamlet.store("mountain_road", "barrel", Vector2i.ZERO), "barrel_open", "the smith quenches in a tub")
-	assert_eq(Hamlet.store("mountain_road", "crate", Vector2i.ZERO), "coal")
+	assert_eq(Hamlet.store("mountain_road", "crate", Vector2i.ZERO), "crate")
 
 
 ## PIX-524: the town's crates and barrels aren't one crate and one keg by

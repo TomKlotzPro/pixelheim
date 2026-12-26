@@ -90,7 +90,7 @@ static func raised(walls: Dictionary, floors: Dictionary, court: bool) -> Array[
 		var some: Array[String] = LOW.duplicate() if before and room > 1 else TALL.duplicate()
 		if court:
 			some.append(FALLEN if before and room > 1 else PILLAR)
-		some.assign(some.filter(func(piece: String) -> bool: return wide_of(piece) <= room))
+		some.assign(some.filter(func(piece: String) -> bool: return HouseArt.cells_wide(piece) <= room))
 		# None beside its like, along the wall or up it; where every one that
 		# fits stands near, the one farthest off, or a stone in a lone cell.
 		var off := some.map(func(piece: String) -> int: return _off(out, piece, cell))
@@ -101,7 +101,7 @@ static func raised(walls: Dictionary, floors: Dictionary, court: bool) -> Array[
 			piece = far[absi(hash([cell.x, cell.y, "ruin"])) % far.size()]
 		elif room == 1:
 			piece = STONE
-		var wide := 1 if piece == STONE else wide_of(piece)
+		var wide := 1 if piece == STONE else HouseArt.cells_wide(piece)
 		out.append({"piece": piece, "cell": cell, "wide": wide})
 		for up in 1 if piece == STONE else rows_of(piece):
 			for x in wide:
@@ -126,12 +126,6 @@ static func _spans(walls: Dictionary, floors: Dictionary, cell: Vector2i) -> boo
 	if not walls.has(other) or walls.has(cell + Vector2i.DOWN) or walls.has(other + Vector2i.DOWN):
 		return false
 	return range(1, SPAN + 1).all(func(x: int) -> bool: return floors.has(cell + Vector2i(x, 0)))
-
-
-## How many cells wide `piece` stands, and how many rows of wall it hides from
-## its foot up.
-static func wide_of(piece: String) -> int:
-	return int(WorldArt.about(FAMILY, piece)["cells"][0])
 
 
 static func rows_of(piece: String) -> int:

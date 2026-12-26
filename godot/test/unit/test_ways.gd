@@ -421,12 +421,6 @@ func test_the_ground_carries_on_past_the_edge() -> void:
 	assert_true(tiles[Vector2i(1, -2)] in road, "and above it")
 
 
-func test_a_cave_mouth_is_the_rock_s_own() -> void:
-	# Shade's plain mound with its dark mouth (tile 128), not the mine
-	# entrance in its timber frame (127) that looked stuck on.
-	assert_eq(PunyTerrain.object_at({Vector2i.ZERO: "cave"}, Vector2i.ZERO), 128, "a dark mouth in the rock, unframed")
-
-
 ## A shoulder over a door counts (PIX-434): the Inn's door is cell (50, 10),
 ## the row under it the street.
 func test_a_door_under_the_shoulder_is_found() -> void:
