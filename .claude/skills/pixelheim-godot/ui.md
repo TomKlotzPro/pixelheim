@@ -26,7 +26,7 @@ Flags, flows and pictures are in `verify.md`, the words themselves and their Fre
 ## Adding a screen
 
 1. `scripts/<name>_screen.gd`: its `class_name`, its `## areas:` line, `_open()` and `_command()`.
-2. Its way in: `world.open_screen("<name>")` loads it by that name. A key: the list in `World._unhandled_input` and `Controls.BINDABLE`. A line in the menu: `HudDock.SCREENS`.
+2. Its way in: `world.screens.open_screen("<name>")` loads it by that name. A key: the list in `World._unhandled_input` and `Controls.BINDABLE`. A line in the menu: `HudDock.SCREENS`.
 3. A drawn page: its tool and its marks (next section).
 4. A harness step that opens it: `step_<name>()` in `scripts/harness_steps/screens.gd`, its row in `harness_flags.txt`.
 5. Its name in both lists of `test_fit`: it lays every screen out in five shapes of window, in both languages and in Large text. A full page also goes in `FULL_SCREENS` of `test_ui_language`.
