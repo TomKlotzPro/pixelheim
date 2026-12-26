@@ -220,18 +220,18 @@ SMALL = {
     'moon_wand': small([
         '.......ww.....',
         '........ww....',
-        '.........ww...',
-        '..........wl..',
-        '....PP....wl..',
-        '...PPoog..wlm.',
-        '...Pooqg.wwlM.',
-        'w.koqqgg.wllm.',
-        'wwkkgggkwllwM.',
-        '.wwkkkkwwllm..',
+        '.....P...ww...',
+        '....PPo...wl..',
+        '...PPqoo..wl..',
+        '..PPqqqoo.wlm.',
+        '...ooqee.wwlM.',
+        'w...oee.kwllm.',
+        'ww...e.kwllwM.',
+        '.ww...kwwllm..',
         '..wwwwwwllmgG.',
         '...lllllllMgbB',
         '.....mmMmM.abB',
-        '............ab'], Mdml=('silver', 0), w=('silver', 4), qoP=('hoar', 2), gG=('silver', 1), abB=('woad', 0), k=('ink', 0)),
+        '............ab'], Mdml=('silver', 0), w=('silver', 4), eoqP=('hoar', 2), gG=('silver', 1), abB=('woad', 0), k=('ink', 0)),
     'emberwood_staff': small([
         'y.......y.....',
         '.yY....yY.....',
@@ -393,8 +393,8 @@ def gale_longbow(c):
     c.put(wing, 0, 0)
     wing.c = wing.c.T
     c.put(wing, 0, 0)
-    slant(c, lambda s, d: C('woad', 1 + (d % 4 < 2) + (s < 17)) if abs(d) <= 3 and 15 <= s <= 21 else None)
-    slant(c, lambda s, d: C('silver', 4 if s < 17 else 2 if s < 20 else 1) if abs(d) in (4, 5) and 14 <= s <= 22 else None)
+    slant(c, lambda s, d: C('woad', 0) if abs(d) in (4, 5) and 14 <= s <= 21 else None)
+    slant(c, lambda s, d: C('woad', 3 if s < 17 else 2 if s < 20 else 1) if abs(d) <= 3 and 15 <= s <= 21 else None)
 
 
 def deeproot_bow(c):
@@ -494,14 +494,13 @@ def apprentice_staff(c):
 
 
 def arch_staff(c):
-    """An eye-cut stone. It is only the cut."""
+    """An eye-cut stone. It is only the cut: the dark in its middle is the table, with the light along one edge."""
     haft(c, 13, 'regal', 3)
     w = lambda d, half, long: half * (1 - (d / long) ** 2)
     slant(c, lambda s, d: None if abs(d) > 17 or not 14 + w(d, 6, 16) < s <= 15 + w(d, 9.5, 18) else C('gilt', 3 if s < 16 + w(d, 6, 16) else 2 if d > -8 else 1))
     slant(c, lambda s, d: None if abs(d) > 15 or abs(s - 13) > w(d, 7.4, 15.5) else
-          C('votive', 3) if s - 13 < -w(d, 4.6, 12) else C('votive', 1) if s - 13 > w(d, 4.6, 12) else C('votive', 2))
-    form(c, disc(7.5, 7.5, 1.9), 'gloom', 1, 0, 0)
-    dots(c, C('votive', 4), (7, 6), (6, 7), (7, 7))
+          C('votive', 3) if s - 13 < -w(d, 4.6, 12) else C('votive', 1) if s - 13 > w(d, 4.6, 12) or abs(s - 13) + abs(d) * .8 < 4 else C('votive', 2))
+    c.line(5, 8, 8, 5, C('votive', 4))
     for x, y in ((16, 1.5), (1.5, 16)):
         form(c, disc(x, y, 1.2), 'gilt', 3)
     bar(c, 27, 29, 4, [C('gilt', t) for t in (4, 3, 1)])
@@ -570,13 +569,21 @@ def quitters_staff(c):
 
 
 def moon_wand(c):
-    """The stone sits in the moon's lap."""
-    haft(c, 17, 'woad', 2, 2)
-    moon = disc(10.2, 10.2, 9.2) & ~disc(6.6, 6.6, 7.6)
-    form(c, moon, 'silver', 3)
-    lay(c, bent, [(13.4, 8.6), (13, 13), (8.6, 13.4)], 1.3, 1.3, 'silver', 2, line=('silver', 0))
-    lay(c, ball, 10, 10, 2.8, 2.8, 'hoar', (5, 4, 3, 2))
-    bar(c, 33, 35, 5, [C('silver', t) for t in (4, 2, 1)])
+    """The stone sits in the moon's lap, cut square to the wand."""
+    haft(c, 19, 'woad', 2, 2)
+    lay(c, form, disc(11, 11, 9.8) & ~disc(8.7, 8.7, 8.4), 'silver', 3)
+    slant(c, lambda s, d: C('silver', 1 if s < 26 else 2) if 24 <= s <= 27 and abs(d) <= 4 else None)
+    lay(c, Cel.map, 6, 6, """
+        ....w....
+        ...wwc...
+        ..wwbcc..
+        .wwbbbcc.
+        wwbbbbbcc
+        .ccbbbdd.
+        ..ccbdd..
+        ...cdd...
+        ....d....""".split(), key(hoar='..dcbw'))
+    bar(c, 37, 39, 4, [C('silver', t) for t in (4, 2, 1)])
     form(c, disc(24.6, 24.6, 1.8), 'silver', 3)
 
 
@@ -675,8 +682,8 @@ def keepsake_mortar(c):
         c.dot(x, y, INK)
         c.dot(x + 1, y, C('stone', 4))
     dots(c, C('soot', 1), (19, 19), (20, 18), (20, 17), (19, 18), (18, 20), (17, 20), (18, 19), (19, 24), (20, 24), (18, 24), (19, 23))
-    for x, y, u, v in ((6, 23, 7, 24), (9, 23, 8, 24), (11, 23, 12, 24)):
-        c.line(x, y, u, v, C('stone', 1))
+    for x, u in ((6, 9), (11, 13)):
+        c.line(x, 23, u, 24, C('stone', 1))
 
 
 def keepsake_pail(c):
