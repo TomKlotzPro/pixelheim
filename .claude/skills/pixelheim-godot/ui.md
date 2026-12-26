@@ -67,7 +67,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 
 ## Windows, buttons and tabs
 
-- Off the book, everything is built by `UiStyle`: `window`, `box`, `button`, `tab_button`, `tag`, `slot`, `purse`, `coin`, `hints`. A look it hasn't is a new piece in `desk_art.py`, not a style made in a screen.
+- Off the book, everything is built by `UiStyle`: `window`, `box`, `button`, `tab`, `tag`, `slot`, `purse`, `coin`, `hints`. A look it hasn't is a new piece in `desk_art.py`, not a style made in a screen.
 - A state shows in a shape, never in a tone alone. `box(fill, rim, padding)` knows them: a `LAMP` rim is the choice, `Color(CARD, 0.5)` a row of a list, any other share of `CARD` an empty or unusable place.
 - No words straight on the table but titles and keys: the rest lies on `UiStyle.page(rect)`, between x 80 and 1200, its words `INSET` (24) in, two pages `GAP` (16) apart.
 - What the keys are on wears `UiStyle.focus(button, on)` or, on a page, `draw_choice`: the red ribbon or the red loop. The playtest's `focus` reads it from there.
@@ -97,7 +97,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 
 - French runs about a third longer, and Large text (Options, the `large` flag) grows what is read. Look at both before English.
 - What is read a sentence at a time takes `UiStyle.reading(size)`, which Large text makes `BIG`, and stays up `UiStyle.reading_seconds(text)`.
-- A paragraph: `Layout.wrapped(label, width)`. A list with an indent: `Layout.hanging`. Pieces that may go on to a second row: `Layout.flow()`. A name in a row: `Layout.ellipsis` or `Layout.shortened`.
+- A paragraph: `Layout.wrapped(label, width)`. A list with an indent: `Layout.hanging`. Pieces that may go on to a second row: `Layout.flow()`. A name in a row: `Layout.ellipsis`.
 - On a page, `Book.fitted(label, text, room, sizes)` takes the largest of `sizes` that keeps to its room, and answers whether even the last did.
 - Words measure right only once their node is in the tree: before that they measure in another type.
 - Empty a list with `Layout.clear(container)`: `queue_free` leaves the old rows there to be measured beside the new for a frame.
