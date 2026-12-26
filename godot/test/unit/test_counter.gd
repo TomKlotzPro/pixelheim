@@ -209,7 +209,7 @@ func test_a_deeds_card_names_the_business_once() -> void:
 	var deeds := counter.counters["Buy"].rows().filter(func(row: Dictionary) -> bool: return String(row["key"]).begins_with("deed:"))
 	assert_eq(deeds.size(), 1, "Vex's deed for sale")
 	assert_eq(deeds[0]["label"], "Deed: Vex's Workshop", "the title names it")
-	assert_false("Vex's Workshop" in String(deeds[0]["detail"]), "and the card no more")
+	assert_false("Vex's Workshop" in String(deeds[0]["words"]), "and the card no more")
 	counter.close()
 	await wait_process_frames(2)
 	GameState.trade.stall_shop = kept[0]
