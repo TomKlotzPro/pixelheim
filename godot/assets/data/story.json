@@ -624,13 +624,11 @@
       },
       {
         "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "anim": "walk",
         "dir": "right",
         "last": true,
-        "scale": 3,
         "cell": [
           46,
           13.6
@@ -749,8 +747,8 @@
       {
         "kind": "actor",
         "name": "cat",
-        "sheet": "beasts/Orange-Cat-32x32.png",
-        "family": "beast",
+        "sheet": "beasts/cat",
+        "family": "ours",
         "anim": "walk",
         "dir": "left",
         "scale": 0.6666666666666666,
@@ -883,13 +881,11 @@
       },
       {
         "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "name": "fafnyr",
         "anim": "idle",
         "dir": "left",
-        "scale": 3,
         "cell": [
           40,
           27.4
@@ -958,9 +954,8 @@
       },
       {
         "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "name": "fafnyr",
         "anim": "walk",
         "dir": "up",
@@ -1312,12 +1307,10 @@
       },
       {
         "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "anim": "idle",
         "dir": "down",
-        "scale": 2,
         "fly": true,
         "cell": [
           17,
@@ -1389,12 +1382,10 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "anim": "walk",
         "dir": "right",
-        "scale": 1,
         "cell": [
           -15,
           -3
@@ -1436,12 +1427,10 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "anim": "idle",
         "dir": "left",
-        "scale": 2,
         "path": [
           [
             29,
@@ -1539,12 +1528,10 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "anim": "idle",
         "dir": "right",
-        "scale": 2,
         "cell": [35.3, 5.4]
       },
       {"kind": "actor", "villager": "hermit", "name": "aske", "anim": "idle", "dir": "up", "cell": [40, 3.4]},
@@ -1841,12 +1828,10 @@
       {
         "kind": "actor",
         "name": "fafnyr",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
+        "sheet": "bosses/fafnyr",
+        "family": "ours",
         "anim": "idle",
         "dir": "right",
-        "scale": 2,
         "cell": [36.9, 4.1],
         "when": {"kind": "chosen", "ending": "stay"}
       },

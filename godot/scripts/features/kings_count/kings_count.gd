@@ -23,6 +23,8 @@ const COINS: Array[Vector2] = [Vector2(-13, -3), Vector2(13, -3), Vector2(0, -5)
 const PLACES: Array[Vector2] = [Vector2(-1, -17), Vector2(-14, -13), Vector2(12, -13), Vector2(-23, -5), Vector2(22, -5)]
 const OVERHEAD := Vector2(0, -36)
 const SNORE := Vector2(9, -34)
+## The picture of his fall he sleeps in: sunk in his robe, the crown on.
+const LIES := 3
 const ROLL_S := 0.5
 const STRIDE_S := 0.25
 const FADE_S := 0.4
@@ -78,8 +80,6 @@ func _init(of_view: MapView) -> void:
 	_pile_glint.position.y -= 8.0
 	_pile_glint.visible = false
 	_gold.add_child(_pile_glint)
-	# His sleep is drawn under the map's black, not as he slides off the stair.
-	GrownArt.asleep(Hunts.fighter(_boss()), "down")
 	if Hunts.settled(_boss(), GameState.progression.story_seen):
 		_sleep(false)
 
@@ -346,7 +346,7 @@ func _sleep(slides: bool) -> void:
 		(things[index]["node"] as Node2D).visible = false
 		_heap[index].visible = true
 	_pile_glint.visible = false
-	_gold.add_child(EnemyDrawing.sleeper(_boss(), "down"))
+	_gold.add_child(EnemyDrawing.sleeper(_boss(), "right", LIES))
 	_gold.add_child(EnemyDrawing.sleep_cue(SNORE))
 	var bed := MapView.center(_cell(_numbers()["bed"]))
 	if slides:

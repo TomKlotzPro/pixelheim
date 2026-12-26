@@ -142,6 +142,7 @@ func _check_act() -> void:
 	world.messages.log_fight(String(act["roar"]))
 	Sound.play("boss_phase")
 	world.camera_rig.shake(6.0, 0.5)
+	enemy.draw_back("roar")
 	moves.append({"move": act["move"], "cooldown": BREATHER})
 	if act.has("keepsGuard"):
 		keeps_guard = true
@@ -341,6 +342,7 @@ func _tell(move: Dictionary, shape: PackedVector2Array, jump: String) -> void:
 ## once the last has.
 func _tell_all(move: Dictionary, told: Array, jump: String) -> void:
 	enemy.begin_cast()
+	enemy.draw_back_at()
 	telling = String(move.get("move", ""))
 	pending = told.size()
 	_told += 1
@@ -380,9 +382,11 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 			mid += point
 		world.fx.dust(mid / shape.size())
 		world.camera_rig.shake(2.5, 0.15)
-	# A blade swept is seen swept (PIX-693).
+	# Seen struck with the first of its marks; a blade swept, at each (PIX-693).
 	if move.has("swings"):
-		enemy.play("attack" if enemy.sprite.sprite_frames.has_animation("attack_" + enemy.facing) else "sword")
+		enemy.play("attack")
+	else:
+		enemy.let_fall()
 	# What falls heard as it lands (the King's coins), the tell's own sound
 	# a warning.
 	if move.has("lands"):
@@ -450,6 +454,8 @@ func _end_move(move: Dictionary) -> void:
 ## Bowed and greyed `seconds`, the hero's turn.
 func _stand_open(seconds: float) -> void:
 	telling = "spent"
+	if enemy.drawn_back():
+		enemy.play("idle")
 	_rest = enemy.create_tween()
 	_rest.tween_property(enemy.sprite, "modulate", SPENT, 0.1)
 	_rest.parallel().tween_property(enemy.sprite, "skew", SPENT_LEAN, 0.1)
@@ -477,6 +483,7 @@ func stand_still(seconds: float) -> void:
 	if enemy.state == EnemyState.ALERT:
 		enemy.enter(EnemyState.CHASE)
 	enemy.begin_cast()
+	enemy.play("idle")
 	telling = "counting"
 	if keeps_guard:
 		_set_guard(true)
@@ -538,7 +545,9 @@ func _set_guard(on: bool) -> void:
 
 ## Stands still and glows for the tell, then does `then`.
 func _flash(move: Dictionary, then: Callable) -> void:
+	var calls := String(move["move"]) == "howl"
 	enemy.begin_cast()
+	enemy.draw_back_at("roar" if calls else "windup")
 	telling = String(move.get("move", ""))
 	_glow = enemy.sprite.create_tween()
 	_glow.tween_property(enemy.sprite, "modulate", Color(1.8, 1.0, 0.5), float(move["tell"]))
@@ -547,6 +556,8 @@ func _flash(move: Dictionary, then: Callable) -> void:
 		if enemy.dying:
 			return
 		_told += 1
+		if not calls:
+			enemy.let_fall()
 		then.call()
 		_end_move(move)
 	)

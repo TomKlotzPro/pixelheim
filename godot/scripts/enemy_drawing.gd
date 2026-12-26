@@ -56,11 +56,6 @@ const AURA_ENERGY := 0.5
 const AURA_WHITE := 0.15
 ## How brightly a boss's own light falls on its body when it's darkest.
 const LIMELIGHT_ENERGY := 0.8
-## What a named monster may wear on its head (PIX-255), by the name the data
-## gives it: the dungeon sheet's piece, its middle this many world pixels
-## under the top of the head.
-const CROWNS := {"stewpot": PunyDungeon.POT}
-const CROWN_SINK := 3.0
 
 ## The enemy it draws for: every node here is a child of it.
 var foe: Enemy
@@ -114,27 +109,25 @@ func _init(of: Enemy) -> void:
 
 
 ## Its shadow on the ground under where its sprite will stand (laid before
-## the sprite is added, so it draws under it), a boss's glow with it. Half
-## the shadow's width in world pixels: its foot as drawn.
-func lay_shadow(size: int) -> float:
-	shadow = ground_shadow(foe.sprite, size, foe.rest_at.y)
+## the sprite is added, so it draws under it), a boss's glow with it.
+func lay_shadow() -> void:
+	shadow = ground_shadow(foe.sprite, 1.0, foe.rest_at.y)
 	foe.add_child(shadow)
 	if foe.boss_like:
-		_weigh(size)
-	return shadow.texture.get_width() * size / 2.0
+		_weigh()
 
 
-## Its words' line over its head as drawn, and over what it wears on it (a
-## named one's crown, put on here): worked out once its sprite stands. The
-## highest its head reaches, from its feet.
-func measure_head(size: int) -> float:
+## Its words' line over its head as drawn: worked out once its sprite stands.
+## The highest its head reaches, from its feet.
+func measure_head() -> float:
 	var frames: SpriteFrames = foe.sprite.sprite_frames
-	var shining := foe.grown.shining if foe.grown != null else FigureArt.lit(foe.art)
+	var shining := FigureArt.lit(foe.art)
 	if shining != null:
 		shine = shine_on(foe.sprite, shining)
-	var worn := _wear_crown()
-	crown = crown_of(frames, foe.rest_at, size, worn)
-	bar_at = over_head(frames, foe.rest_at, size, worn)
+	crown = FigureArt.head(foe.art)
+	if crown == INF:
+		crown = crown_of(frames, foe.rest_at, 1.0)
+	bar_at = over_head(crown)
 	# A slime's half stands far under its kind's line (PIX-497: its tag and
 	# its "!" floated a body's height over it, belonging to nothing).
 	if foe.fighter.get("small", false):
@@ -143,9 +136,9 @@ func measure_head(size: int) -> float:
 	return crown
 
 
-## What shines of a grown one (GrownArt.shining): its eyes, its hot seams at
-## their own brightness over its body `sprite`, whatever the hour, frame by
-## frame with it.
+## What shines of a figure (FigureArt.lit): its eyes, its hot seams at their
+## own brightness over its body `sprite`, whatever the hour, frame by frame
+## with it.
 static func shine_on(sprite: AnimatedSprite2D, frames: SpriteFrames) -> AnimatedSprite2D:
 	var shining := AnimatedSprite2D.new()
 	shining.sprite_frames = frames
@@ -480,16 +473,15 @@ func _beside_tag() -> Vector2:
 ## A foe its kind's size keeps its bar where it was; a big one's sits over
 ## its head, not out in the air twenty pixels a size put it (the
 ## Tidecaller's name floated two heads over it).
-static func over_head(frames: SpriteFrames, at: Vector2, size: float, worn := INF) -> float:
-	return minf(BAR_Y, floorf(crown_of(frames, at, size, worn)) - HEAD_CLEAR)
+static func over_head(top: float) -> float:
+	return minf(BAR_Y, floorf(top) - HEAD_CLEAR)
 
 
 ## The highest its head reaches as drawn at `at` and `size`, from its feet,
-## standing or walking any way it faces, or what it wears there (`worn`,
-## its top).
-static func crown_of(frames: SpriteFrames, at: Vector2, size: float, worn := INF) -> float:
+## standing or walking any way it faces.
+static func crown_of(frames: SpriteFrames, at: Vector2, size: float) -> float:
 	var poses := Array(frames.get_animation_names()).filter(func(anim: String) -> bool: return anim.begins_with("idle") or anim.begins_with("walk"))
-	return minf(Ink.crown(frames, poses, at, Vector2.ONE * size), worn)
+	return Ink.crown(frames, poses, at, Vector2.ONE * size)
 
 
 ## The colour of a boss's glow (PIX-314): its own (a named monster's tint)
@@ -507,10 +499,10 @@ static func aura_color(fighter: Dictionary) -> Color:
 ## the floor round its feet that breathes in the dark, a light on the floor
 ## alone (Lights.FLOOR): drawn with the ground, under every actor and
 ## pickup, so a hero standing in it looks as without it.
-func _weigh(size: int) -> void:
+func _weigh() -> void:
 	# Round its feet, a little past its body either side, on whole pixels.
 	aura = Lights.make(shadow.position, 0.0, aura_color(foe.fighter), AURA_ENERGY)
-	aura.texture = aura_texture(shadow.texture.get_width() * size / 2 + AURA_PAST)
+	aura.texture = aura_texture(shadow.texture.get_width() / 2 + AURA_PAST)
 	aura.texture_scale = 1.0
 	aura.range_item_cull_mask = Lights.FLOOR
 	aura.set_meta("pulse", true)
@@ -520,7 +512,7 @@ func _weigh(size: int) -> void:
 	# armour was a smear beside a hero who showed plainly; standing in its
 	# own glow it reads from every side). Steady, its whole body in its
 	# middle: the breath is the floor's.
-	limelight = Lights.make(foe.rest_at, PunyArt.frame_size(foe.art) * Enemy.drawn_size(foe.fighter) * 2.0, aura_color(foe.fighter), LIMELIGHT_ENERGY)
+	limelight = Lights.make(foe.rest_at, PunyArt.frame_size(foe.art), aura_color(foe.fighter), LIMELIGHT_ENERGY)
 	limelight.range_item_cull_mask = Lights.OWN
 	foe.sprite.light_mask |= Lights.OWN
 	foe.add_child(limelight)
@@ -576,47 +568,14 @@ static func ground_shadow(sprite: AnimatedSprite2D, size: float, rest_y: float) 
 	var ink := Ink.used(frame)
 	var half := Vector2i(frame.get_size()) / 2
 	var shadow := Sprite2D.new()
-	# A grown foe's is its kind's grown, on the world's pixels (GrownArt).
-	var grown: int = frames.get_meta(&"grown", 1)
 	# One that flies has it on the ground under it (FigureArt).
 	var stands: Rect2i = frames.get_meta(&"stands", Rect2i(ink.position.x, ink.end.y, ink.size.x, 0))
-	var wide := stands.size.x / grown
-	shadow.texture = shadow_texture((wide + wide % 2) * grown)
+	shadow.texture = shadow_texture(stands.size.x + stands.size.x % 2)
 	shadow.scale = Vector2.ONE * size
 	shadow.z_as_relative = false
 	var tall := shadow.texture.get_height()
 	shadow.position = Vector2(stands.position.x + stands.size.x / 2 - half.x, stands.position.y + 1 - tall / 2 - half.y) * size + Vector2(0, rest_y)
 	return shadow
-
-
-## A named monster wearing something of the story's (combat.json's
-## "crown"): the Tidecaller with Tam's stewpot on its head, sitting on the
-## top of the frame it shows, squashing and flashing with it. The highest
-## its top reaches, from the foe's feet (INF: nothing worn).
-func _wear_crown() -> float:
-	var named: Dictionary = foe.named
-	if not CROWNS.has(String(named.get("crown", ""))):
-		return INF
-	var sprite: AnimatedSprite2D = foe.sprite
-	var crown := Sprite2D.new()
-	crown.texture = PunyDungeon.sheet().tile_texture(CROWNS[named["crown"]])
-	# Pot-sized on the hero's scale, whatever the monster's: the world's own
-	# 1x, as every pot on a shelf (PIX-314: three quarters of it drew its
-	# pixels uneven).
-	crown.scale = Vector2.ONE / sprite.scale.x
-	var top := Ink.crown(sprite.sprite_frames, Array(sprite.sprite_frames.get_animation_names()))
-	# On the head of the frame showing, so it rides each squash rather than
-	# floating at the figure's highest reach.
-	var sit := func() -> void:
-		crown.position = Vector2(0, Ink.top_now(sprite, top) + CROWN_SINK / sprite.scale.y)
-	sprite.frame_changed.connect(sit)
-	sprite.animation_changed.connect(sit)
-	sit.call()
-	# It flashes and dissolves with the one wearing it.
-	crown.use_parent_material = true
-	sprite.add_child(crown)
-	var ink := crown.texture.get_image().get_used_rect()
-	return foe.rest_at.y + top * foe.rest_scale.y + CROWN_SINK - crown.texture.get_height() / 2.0 + ink.position.y
 
 
 ## The hero's coin on the one that keeps their gold (PIX-622): the purse's
@@ -825,15 +784,16 @@ func sleep(on: bool) -> void:
 
 
 ## A named foe asleep for good in its room (the Hollow King on his gold,
-## Rimefang round its candle), drawn as enemy.gd draws it but for its eyes,
-## shut (GrownArt.asleep), at a sleeper's breath, its feet where it is put.
-static func sleeper(named_id: String, faces: String) -> AnimatedSprite2D:
-	var fighter := Hunts.fighter(named_id)
+## Rimefang round its candle): the `lies`th picture of its fall, still, its
+## feet where it is put.
+static func sleeper(named_id: String, faces: String, lies: int) -> AnimatedSprite2D:
+	var art := PunyArt.fighter(Hunts.fighter(named_id))
 	var asleep := AnimatedSprite2D.new()
-	asleep.sprite_frames = GrownArt.asleep(fighter, faces).frames
-	asleep.offset = Vector2(0, PunyArt.lift(GrownArt.KINS[fighter["id"]]) * Enemy.drawn_size(fighter))
-	asleep.speed_scale = Enemy.SLEEP_BREATH
-	asleep.play(PunyArt.pick(asleep.sprite_frames, "idle", faces))
+	asleep.sprite_frames = PunyArt.frames(art)
+	asleep.offset = Vector2(0, PunyArt.lift(art))
+	asleep.animation = "death_" + faces
+	asleep.frame = lies
+	shine_on(asleep, FigureArt.lit(art))
 	return asleep
 
 

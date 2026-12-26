@@ -640,9 +640,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
 - `scripts/goods_page.gd` — What the pack and a counter are both made of, as tools/pack_art.py draws them
 - `scripts/ground_detail.gd` — The small things in the grass (PIX-305), which Scatter.detail picks a cell at a time
-- `scripts/grown_art.gd` — The foes drawn bigger than their kind (Enemy.growth: the fourteen named ones, Fafnyr on the Night of Bells), drawn anew at that size on the world's own pixels.
-- `scripts/grown_looks.gd` — How each grown foe is drawn (GrownArt): its own stuff in place of its kind's colours, and what the story puts on it.
-- `scripts/grown_pen.gd` — What draws on one frame of a grown foe (GrownArt)
+- `scripts/ground_plans.gd` — The plans of a map its ground's shader reads (region_tint)
 - `scripts/hamlet.gd` — Each settlement beyond Pixelheim its own (PIX-313, the audit's « bare and all alike »: Saltmere's long thatch slabs on an empty lawn, the same slate cottage at Greyhold, the Frostgate, Blackiron and the mountain, no fence, garden, net or boat, no smoke by day, and barrels as tall as the villagers beside them), and Morvax's smithy at the top of the mountain road (PIX-312: the stock cottage, no chimney, no fire).
 - `scripts/hamlet_art.gd` — The things the world is dressed in, by name (PIX-313)
 - `scripts/harness.gd` — The agent verification harness, loaded only for `--screenshot` runs (world.gd adds it; it never ships in play)

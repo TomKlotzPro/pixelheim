@@ -180,8 +180,8 @@ const RESTYLED := {
 const OUTLINE := Color.BLACK
 
 ## The bestiary by monster id, drawn by our own hand (FigureArt): one sheet a
-## kind, at the world's 1x. A named one of a kind is another drawing, still
-## made from the packs' (GrownArt.KINS).
+## kind, at the world's 1x. A named one has a sheet of its own (`fighter`),
+## and there is one dragon.
 const MONSTERS := {
 	"slime": {"sheet": "beasts/slime", "family": "ours"},
 	"wolf": {"sheet": "beasts/wolf", "family": "ours"},
@@ -197,7 +197,7 @@ const MONSTERS := {
 	"wendigo": {"sheet": "great/wendigo", "family": "ours"},
 	"wyvern": {"sheet": "great/wyvern", "family": "ours"},
 	"frost_drake": {"sheet": "great/frost_drake", "family": "ours"},
-	"dragon": {"sheet": "great/dragon", "family": "ours"},
+	"dragon": {"sheet": "bosses/fafnyr", "family": "ours"},
 	"goblin": {"sheet": "foes/goblin", "family": "ours"},
 	"skeleton": {"sheet": "foes/skeleton", "family": "ours"},
 	"orc": {"sheet": "foes/orc", "family": "ours"},
@@ -308,6 +308,13 @@ static func dyed(image: Image, size: int, swap: Dictionary) -> Image:
 
 static func monster(id: String) -> Dictionary:
 	return MONSTERS.get(id, MONSTERS["slime"])
+
+
+## A fighter as drawn: a named one as itself (assets/world/bosses/), once
+## somebody has drawn it, anyone else as its kind.
+static func fighter(who: Dictionary) -> Dictionary:
+	var named := String(who.get("named", ""))
+	return {"sheet": "bosses/" + named, "family": FigureArt.FAMILY} if FigureArt.table("bosses/bosses.json").has(named) else monster(who["id"])
 
 
 ## `spec` half its size (PIX-489: the two a slain slime bursts into): a sheet

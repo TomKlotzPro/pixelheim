@@ -121,6 +121,13 @@ static func lift(spec: Dictionary) -> float:
 	return GROUND - feet(spec)
 
 
+## The top of its head from its node, where its json says it (its "head", in
+## the cell's rows): what grows higher on it, a tree, is not its head.
+static func head(spec: Dictionary) -> float:
+	var said := about(spec["sheet"])
+	return float(said["head"]) - _pair(said["foot"]).y + GROUND if said.has("head") else INF
+
+
 ## The middle of its body from its node: where a blow lands on it.
 static func chest(spec: Dictionary) -> Vector2:
 	var said := about(spec["sheet"])

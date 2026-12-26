@@ -5506,8 +5506,7 @@
       "entrance": {
         "sound": "wolf_attack",
         "does": [
-          "attack",
-          "attack"
+          "roar"
         ]
       },
       "act": {
@@ -5604,8 +5603,7 @@
       "entrance": {
         "sound": "skeleton_attack",
         "does": [
-          "windup",
-          "glow"
+          "roar"
         ]
       },
       "act": {
@@ -5691,7 +5689,7 @@
         "sound": "drake_attack",
         "does": [
           "hop",
-          "attack",
+          "roar",
           "glow"
         ]
       },
@@ -5777,8 +5775,7 @@
       "entrance": {
         "sound": "troll_attack",
         "does": [
-          "windup",
-          "attack",
+          "roar",
           "shake"
         ]
       },
@@ -5863,7 +5860,7 @@
         "does": [
           "hop",
           "hop",
-          "attack"
+          "roar"
         ]
       },
       "act": {
@@ -5908,7 +5905,6 @@
       "gold": 60,
       "bounty": 0,
       "drop": "tams_ladle",
-      "crown": "stewpot",
       "scale": 3,
       "tint": [
         0.7,
@@ -5949,7 +5945,7 @@
         "sound": "slime_attack",
         "does": [
           "unfold",
-          "hop",
+          "roar",
           "shake"
         ]
       },
@@ -6032,8 +6028,7 @@
         "sound": "golem_attack",
         "does": [
           "unfold",
-          "windup",
-          "attack",
+          "roar",
           "shake"
         ]
       },
@@ -6129,8 +6124,7 @@
       "entrance": {
         "sound": "knight_attack",
         "does": [
-          "windup",
-          "attack"
+          "roar"
         ]
       },
       "act": {
@@ -6230,7 +6224,7 @@
         "sound": "drake_attack",
         "does": [
           "turn",
-          "attack"
+          "roar"
         ]
       },
       "act": {
@@ -6327,8 +6321,7 @@
         "sound": "ghost_attack",
         "does": [
           "fade",
-          "windup",
-          "attack"
+          "roar"
         ]
       },
       "act": {
@@ -6426,7 +6419,7 @@
       "entrance": {
         "sound": "bell_ring",
         "does": [
-          "windup",
+          "roar",
           "shake"
         ]
       },
@@ -6513,7 +6506,7 @@
         "does": [
           "unfold",
           "turn",
-          "attack"
+          "roar"
         ]
       },
       "act": {
@@ -6598,8 +6591,8 @@
         "sound": "demon_attack",
         "does": [
           "glow",
-          "shake",
-          "attack"
+          "roar",
+          "shake"
         ]
       },
       "act": {
@@ -6689,7 +6682,7 @@
         "does": [
           "unfold",
           "shake",
-          "windup"
+          "roar"
         ]
       },
       "act": {

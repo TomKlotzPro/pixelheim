@@ -18,6 +18,8 @@ extends SecondHalf
 const NEST := Vector2(28.0, 14.9) * 16.0
 const CANDLE := Vector2(-24, 9)
 const SNORE := Vector2(-20, -26)
+## The picture of its fall it sleeps in: curled up.
+const LIES := 5
 const CRAWL_S := 1.4
 
 ## The cells the bands lie on, and how they stand: "" firm, "told", "black".
@@ -34,8 +36,6 @@ func _init(of_view: MapView) -> void:
 	super(of_view)
 	name = "glass_hall"
 	cells = bands_of(view.data)
-	# Its sleep is drawn under the map's black, not as it lies down.
-	GrownArt.asleep(Hunts.fighter(boss()), "left")
 	if boss() in GameState.progression.hunted:
 		_sleep(false)
 
@@ -117,7 +117,7 @@ func _sleep(crawls: bool) -> void:
 	candle.add_child(Lights.make(Vector2(0, -3), 110.0, Lights.FIRE, 0.8, true))
 	var bed := Node2D.new()
 	bed.position = _lay if crawls else NEST
-	bed.add_child(EnemyDrawing.sleeper(boss(), "left"))
+	bed.add_child(EnemyDrawing.sleeper(boss(), "left", LIES))
 	bed.add_child(EnemyDrawing.sleep_cue(SNORE))
 	add_child(bed)
 	if crawls:
