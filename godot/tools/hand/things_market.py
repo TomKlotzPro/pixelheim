@@ -101,8 +101,8 @@ def runner(c, x0, x1, deep, ramp=P, t=4, seed=2):
         c.dot(x, TOP, C(ramp, t + 1)); c.dot(x, TOP + low, C(ramp, t - 1 - crease))
 
 
-def stall(hang, goods, under=boarded, foot=None):
-    """Two posts, a board, its goods, then the cloth over them. `foot`: what leans against it, on the ground before it."""
+def stall(hang, goods, under=boarded, foot=None, **facts):
+    """Two posts, a board, its goods, then the cloth over them. `foot`: what leans against it, on the ground before it. `facts`: done's."""
     c, yy, xx = canvas(62, 64)
     under(c)
     posts(c, 14, 15, 29)
@@ -112,7 +112,7 @@ def stall(hang, goods, under=boarded, foot=None):
     ink(c)
     if foot:
         foot(c)
-    return done(c, 27)
+    return done(c, 27, **facts)
 
 
 # ------------------------------------------------------------------ goods
