@@ -391,10 +391,13 @@ def shaft(cel, x, y, tall):
         cel.dot(x, round(y - tall / 2) + j, C('gold', 4 if u < .4 else 3 if u < .8 else 2))
 
 
-def hoop(cel, y, r, belly, tones):
-    """A hoop of light about the hero: a crescent before them, thick in its belly and fine at its ends, a thread behind."""
+def hoop(cel, y, r, belly, tones, worn=0.):
+    """A hoop of light about the hero: a crescent before them, thick in its belly and fine at its ends, a thread behind.
+    `worn` (0 to 1) is how much of it is gone."""
     for a in np.arange(0, TURN, .7 / r):
         x, py, near = 16 + r * math.cos(a), y + r * .3 * math.sin(a), math.sin(a)
+        if .5 + .5 * math.sin(a * 7 + 1) < worn:
+            continue
         if near >= -.1:
             thick = max(1, round(belly * max(0, near) ** .7))
             for j in range(thick):
@@ -404,22 +407,25 @@ def hoop(cel, y, r, belly, tones):
 
 
 def divine_heal(t):
-    """A hoop of gold light rises round the hero, threads of light ahead of it, and rays leave it over the head."""
+    """A hoop of gold light rises round the hero, threads of light ahead of it, closes to a halo over the head, flashes,
+    and opens out until it is only sparks."""
     back, cel = Cel(32, 40), Cel(32, 40)
     for x, late, tall in ((2, .1, 9), (6, 0, 15), (10, .14, 7), (22, .05, 9), (25, -.03, 16), (29, .13, 10)):
         p = (t - late) / .5
         if 0 < p < 1:
             shaft(back, x, 32 - 30 * p ** .75, tall * math.sin(math.pi * min(1, .15 + p * .85)))
-    if t < .7:
-        hoop(cel, key(t, (0, 35), (.09, 33), (.54, 8)), key(t, (0, 10), (.12, 14), (.4, 12), (.54, 7), (.7, 8)), 4 if t < .6 else 2, (5, 4, 3))
-    if t > .54:
-        p = (t - .54) / .46
-        for k in range(9):  # five great ones, four lesser between
-            a, great = math.pi * k / 8, k % 2 == 0
-            near, long, wide = (9 if great else 8) + 5 * p ** .7, (5.6 if great else 3) * max(0, 1 - p) ** .7, (1.7 if great else 1) * max(0, 1 - p) ** .5
-            ux, uy = -math.cos(a), -math.sin(a)
-            for r in np.arange(near, near + long, .5):
-                bit(cel, 16 + ux * r, 16 + uy * r, max(1, round(wide * (1 - .8 * (r - near) / long))), C('gold', 5 if p < .3 and r < near + long * .5 else 4 if p < .6 else 3))
+    opened = max(0, t - .56) / .44
+    if not opened:
+        hoop(cel, key(t, (0, 35), (.09, 33), (.54, 7)), key(t, (0, 10), (.12, 14), (.4, 12), (.54, 6.5)), 4, (5, 4, 3))
+    else:
+        hoop(cel, 7.5, 7 + 7.5 * opened ** .6, 3 - 2.4 * opened, (5, 4, 3) if opened < .3 else (4, 3, 3) if opened < .6 else (3, 3, 2), max(0, opened - .3) * 1.25)
+    flash = max(0, 1 - abs(t - .6) / .16)
+    if flash:  # four rays, and four lesser between
+        for k in range(8):
+            a, great = TURN * k / 8, k % 2 == 0
+            for r in np.arange(9 if k % 4 == 0 else 4.5, (9 if k % 4 == 0 else 4.5) + (6 if great else 3) * flash, .5):
+                x, y = 15.99 + math.cos(a) * r, 7.5 + math.sin(a) * r * (.8 if great else .62)
+                bit(back, x, y, 1, C('gold', 5 if great else 4))
     for x, late in ((7.5, .3), (25, .42), (4.5, .55), (28, .5), (12, .62), (21, .7)):
         p = (t - late) / .42
         if 0 < p < 1:
@@ -427,45 +433,51 @@ def divine_heal(t):
     return over(back, cel)
 
 
-def leaf(cel, x, y, way, long, dim=0):
-    """A leaf about (x, y) that points `way` (a turn from straight up), one half in the light, in its own plum line."""
-    along, across = (math.sin(way), -math.cos(way)), (math.cos(way), math.sin(way))
-    piece = Cel(cel.w, cel.h)
+LEAVES = {  # a leaf that points up, up and to the right, and right, great, middling and small: a the upper half, r its rib, b the lower half, s its stem
+    'n': (['.r.', 'ar.', 'arb', 'arb', 'arb', '.rb', '.s.'], ['.r.', 'arb', 'arb', '.rb', '.s.'], ['r', 'r', 's']),
+    'ne': (['....ar', '..aarb', '.aarbb', '.arbb.', '.rbb..', 's.....'], ['..ar', '.arb', '.rb.', 's...'], ['.r', 's.']),
+    'e': (['..aaa..', 'saaaaa.', '.rrrrrr', '..bbb..'], ['.aaa.', 'srrrr', '..bb.'], ['srr']),
+}
 
-    def at(u, v):
-        return x + along[0] * (u - .5) * long + across[0] * v * long * .28, y + along[1] * (u - .5) * long + across[1] * v * long * .28
-    for side in (-1, 1):
-        lit = -(across[0] * .6 + across[1] * .8) * side > 0
-        facet(piece, [at(0, 0), at(.25, side * .85), at(.55, side), at(1, 0)], 'leaf', (5 if lit else 3) - dim)
-    if long > 5:
-        for u in np.arange(.1, .75, .1):
-            bit(piece, *at(u, 0), 1, C('leaf', 6 - dim))
+
+def leaf(cel, x, y, way, size, dim=0):
+    """A leaf about (x, y) that points `way` (a turn from straight up), its upper half in the light, in its own plum line."""
+    eighth = round(way / TURN * 8) % 8
+    rows = LEAVES[('n', 'ne', 'e', 'ne', 'n', 'ne', 'e', 'ne')[eighth]][size]
+    if eighth in (5, 6, 7):
+        rows = [r[::-1] for r in rows]
+    if eighth in (3, 4, 5):
+        rows = [r.translate(str.maketrans('ab', 'ba')) if eighth != 4 else r for r in rows[::-1]]
+    piece = Cel(cel.w, cel.h)
+    piece.map(round(x - len(rows[0]) / 2), round(y - len(rows) / 2), rows, {k: C('leaf', tone - dim) for k, tone in (('a', 5), ('r', 6), ('b', 3), ('s', 4))})
     piece.outline()
     cel.put(piece, 0, 0)
 
 
 def vitality_heal(t):
-    """Life that rises: leaves run up round the hero one after the other, a thread of green light behind each, and scatter over the head."""
+    """Life that rises: from a ring of green at the feet, leaves run up round the hero on a thread of light, and scatter over the head."""
     far_side, air, cel = Cel(32, 40), Cel(32, 40), Cel(32, 40)
-    lead = key(t, (0, .34), (1, 2.15))
+    lead = key(t, (0, .4), (1, 2.18))
+    if t < .4:
+        ring(air, 35, 8 + 14 * t, 2.6 + 2 * t, C('leaf', 6 if t < .1 else 5), C('leaf', 4), thick=2 if t < .2 else 1)
 
     def on(u):
         a = TURN * (1.45 * u + .42)
-        return 16 + (11.6 - 2.6 * u) * math.cos(a), 35 - 29 * u + 3.4 * math.sin(a), math.sin(a)
-    for k in range(6):
-        u = lead - .17 * k
+        return 16 + (11.4 - 2 * u) * math.cos(a), 34.5 - 28 * u + 3.4 * math.sin(a), math.sin(a)
+    for k in range(7):
+        u = lead - .15 * k
         if .02 < u < 1:
             x, y, near = on(u)
-            for back in np.arange(0, min(u, .13), .004):  # the light it leaves
+            for back in np.arange(0, min(u, .12), .004):  # the light it leaves
                 bx, by, bn = on(u - back)
                 if bn > -.1 or abs(bx - 16) > 7:
                     (air if bn > 0 else far_side).dot(math.floor(bx), math.floor(by), C('leaf', 6 if back < .07 else 5) if bn > 0 else C('leaf', 4))
             if near > -.1 or abs(x - 16) > 6:
                 (nx, ny, _), (px, py, _) = on(u + .03), on(u - .03)
-                leaf(cel if near > 0 else far_side, x, y, math.atan2(nx - px, py - ny), min(7.5, 3 + 30 * u), int(near < -.1))
-        elif 1 <= u < 1.32:  # over the head: each its own way, and out
-            p, a = (u - 1) / .32, TURN * (1.45 + .42) + k * 2.4
-            leaf(cel, 16 + math.cos(a) * (7 + 5 * p), 8 - 4 * p + math.sin(a) * 2.6 + 4 * p * p, a + 3 * p, 7.5 - 4.5 * p)
+                leaf(cel if near > 0 else far_side, x, y, math.atan2(nx - px, py - ny), 1 if u < .12 or near < -.1 else 0, int(near < -.1))
+        elif 1 <= u < 1.36:  # over the head: each its own way, and out
+            p, a = (u - 1) / .36, TURN * (1.45 + .42) + k * 2.4
+            leaf(cel, 16 + math.cos(a) * (7 + 5 * p), 9 - 4 * p + math.sin(a) * 2.6 + 4 * p * p, a + 3 * p, min(2, int(3 * p)))
     for x, late in ((8, .1), (24, .25), (4.5, .4), (27, .5), (12, .58), (21, .66)):
         p = (t - late) / .33
         if 0 < p < 1:
