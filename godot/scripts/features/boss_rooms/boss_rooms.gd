@@ -133,7 +133,7 @@ static func _hoard(view: MapView, room: Node2D) -> void:
 		_flat(room, MORE, "gold_spill", Vector2(cell) + Vector2(0.5, 1.4)).flip_h = east
 		_instead(view, cell, "gold_heap")
 		(view.prop_nodes[cell] as Sprite2D).flip_h = east
-	_light(room, Vector2(46.5, 12.5), 130.0, GOLD, 0.6)
+	_light(room, Vector2(46.5, 13), 150.0, GOLD, 0.9)
 
 
 ## `piece` standing on `cell` in place of what the floor has there.
