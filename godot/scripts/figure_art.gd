@@ -158,6 +158,7 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 	# line, whatever of it flies above (EnemyDrawing.ground_shadow).
 	if said.has("body"):
 		out.set_meta(&"stands", Rect2i(int(said["body"][0]), int(said["foot"][1]), int(said["body"][2]), 0))
+	var lamps: Array = said.get("lamp", [])
 	for action: String in said["columns"]:
 		var column: Dictionary = said["columns"][action]
 		var played: Array = column.get("played", BLOWS.get(action, range(int(column["frames"])).map(func(i: int) -> Array: return [i, 1.0])))
@@ -188,6 +189,12 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 					var from: Vector2i = corner.call(int(beat[0]))
 					# A mirrored sheet holds its first column at the far end.
 					frame.region = Rect2(image.get_width() - from.x - size.x if ways[way][1] else from.x, from.y, size.x, size.y)
+					# Where this picture holds a light (its json's "lamp"), from
+					# the cell's middle, and the word for how it burns.
+					var lamp: Variant = lamps[ways[way][0]][int(column["at"]) + int(beat[0])] if lamps else null
+					if lamp != null:
+						var x: float = size.x - 1 - lamp[0] if ways[way][1] else lamp[0]
+						frame.set_meta(&"lamp", [Vector2(x + 0.5, lamp[1] + 0.5) - Vector2(size) / 2.0, lamp[2]])
 					made[beat[0]] = frame
 				out.add_frame(anim, made[beat[0]], beat[1])
 	return out

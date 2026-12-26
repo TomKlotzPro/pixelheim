@@ -12,6 +12,8 @@ extends Node
 const TILE := 16.0
 ## The shares of its health where each new phase begins (the boss bar's notches).
 const PHASES: Array[float] = [2.0 / 3.0, 1.0 / 3.0]
+## How much higher its own fires burn with each (EnemyDrawing.burn).
+const PHASE_BURN := 0.3
 
 var enemy: Enemy
 var world: Node2D
@@ -58,6 +60,7 @@ func _check_phase() -> void:
 		return
 	phase = now
 	cooldown = minf(cooldown, 1.0)
+	enemy.drawing.burn(1.0 + PHASE_BURN * phase)
 	# A boss may roar its own words where it fights (PIX-253 step 9: the
 	# Night of Bells' Fafnyr, over the square rather than his cave).
 	# Its words show as it roars, ahead of what was said before, and are

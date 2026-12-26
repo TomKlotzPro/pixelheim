@@ -265,8 +265,9 @@ def step(i, long, high):
     return SimpleNamespace(c=c, feet=((long * c, max(0, np.sin(go + np.pi)) * high), (-long * c, max(0, np.sin(go)) * high)), side=1 if i < 3 else -1, beat=i % 3)
 
 
-def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None):
-    """`draw(clay, away, anim, i, **pose(anim, i))` gives its cel. `head`: the row its head begins on, where something grows higher."""
+def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None, lamp=None):
+    """`draw(clay, away, anim, i, **pose(anim, i))` gives its cel. `head`: the row its head begins on, where something grows higher.
+    `lamp`: where a frame holds a light, a row a facing, {column: [x, y, 'warm']}."""
     rows = []
     for away, yaw in enumerate(YAWS):
         row = []
@@ -280,11 +281,11 @@ def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None):
                 row.append(cel)
         rows.append(row)
     if not only:
-        facts(name, rows, grid(os.path.join(HERE, name), rows), head)
+        facts(name, rows, grid(os.path.join(HERE, name), rows), head, lamp)
     return rows
 
 
-def facts(name, rows, line, head=None):
+def facts(name, rows, line, head=None, lamp=None):
     """bosses.json: the cell, the foot on the ground line, each movement's columns and pace, what a sword hits, how high it flies (none does)."""
     path = os.path.join(HERE, 'bosses.json')
     about = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
@@ -300,6 +301,8 @@ def facts(name, rows, line, head=None):
                    'body': [int(CELL[0] // 2 - wide // 2), top + 8, int(wide), FOOT[1] - top - 8], 'lift': 0, 'stride': 7}
     if head is not None:
         about[name]['head'] = head
+    if lamp is not None:
+        about[name]['lamp'] = [[row.get(n) for n in range(at)] for row in lamp]
     if line:
         about[name]['line'] = line
     write(path, about)

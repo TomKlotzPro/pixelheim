@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+from functools import partial
 from multiprocessing import Pool
 
 import numpy as np
@@ -19,7 +20,8 @@ def mix(a, b, k):
 
 def surface(clay, p, skin, lx=0, ly=0):
     """A sheet of cloth, hide or water: `p`, its points (rows, columns, 3), close enough together to leave no hole. Its wrong side has `facet` 1."""
-    v = p @ clay.view.T
+    with np.errstate(all='ignore'):  # Accelerate cries wolf over a big sheet
+        v = p @ clay.view.T
     du, dv = np.gradient(v, axis=0), np.gradient(v, axis=1)
     n = np.cross(dv, du)
     n = n / np.maximum(1e-6, np.linalg.norm(n, axis=-1, keepdims=True))
@@ -416,7 +418,7 @@ def king_pose(anim, i, away):
 
 
 # ---- dragons: Fafnyr, and Rimefang ---------------------------------------------------------------------------------------------------------------
-def plated(ramp, lo, every=4.4):
+def plated(every=4.4):
     """Belly plates, each lit on its upper lip. `clay.blaze`: how far up them the fire in him has climbed, in pixels; what burns shines at night."""
     def over(clay, cel, m, v):
         k = np.mod(clay.ly, every)
@@ -438,7 +440,7 @@ def ringed(clay, cel, m, v):
 
 HIDE = Skin('oxblood', 1, (-.26, .2, .64, .94), grain=scales(6, 5, .16), group='hide')
 WYRM = {
-    'fafnyr': dict(hide=HIDE, limb=HIDE.like(group=None), plate=Skin('slag', 0, (-.3, .1, .5, .85), over=plated('slag', 0), group='plate'), horn=Skin('slag', 1, (-.3, .15, .6, .92), over=ringed),
+    'fafnyr': dict(hide=HIDE, limb=HIDE.like(group=None), plate=Skin('slag', 0, (-.3, .1, .5, .85), over=plated(), group='plate'), horn=Skin('slag', 1, (-.3, .15, .6, .92), over=ringed),
                    claw=Skin('ivory', 0, (-.3, .2, .75)), skin=Skin('membrane', 1, (-.15, .3, .72, 2)), bone=HIDE.like(grain=None, group=None), spike=Skin('oxblood', 0, (-.1, .35, .75, 2)), tip=Skin('slag', 0, (-.1, .4, .8, 2)))}
 EYES = {  # small, and a long way under the brow
     'open': ['ddd....', '.ddddd.', '..kyYdd', '...kk..'],
@@ -546,9 +548,9 @@ def chain(clay, at, links=4, sway=0., lies=False):
 
 
 def dragon(clay, away, st='fafnyr', low=0, pitch=0, roll=0, side=0, fwd=0, puff=0, neck=STAND, nod=0, look=0, jaw=0., eye='open', wings=(FOLDED, FOLDED), tail=((0, 0), (0, 0)), feet=((0, 0),) * 4,
-           blaze=0, breath=None, coins=(), sway=0., flat=0):
+           blaze=0, breath=None, coins=(), sway=0., flat=0, free=False):
     """`feet`: right fore, left fore, right hind, left hind: how far on and how high. `wings`: the one that spreads behind him, the one before him. `tail`: how far its middle and its end swing (side, up).
-    `blaze`: how high the fire has climbed in him; `breath`: how long a flame he blows, and which way; `flat`: 1 he lies down."""
+    `blaze`: how high the fire has climbed in him; `breath`: how long a flame he blows, and which way; `flat`: 1 he lies down; `free`: the collar is off him."""
     st = WYRM[st]
     clay.blaze = blaze
     trunk = Joint((fwd, 33 + low, side)).to(0, 0, 0, pitch=pitch, roll=roll)
@@ -570,10 +572,13 @@ def dragon(clay, away, st='fafnyr', low=0, pitch=0, roll=0, side=0, fwd=0, puff=
     c, up = mix(pts[0], pts[1], .72), way[0] / np.linalg.norm(way[0])
     fore = np.cross(up, (0, 0, 1))
     ring = [c + (fore * np.cos(a) + np.array((0, 0, 1)) * np.sin(a)) * 11.6 for a in np.linspace(0, 2 * np.pi, 15)]
-    clay.limb(ring, [2.5] * 15, Skin('iron', 0, (-.1, .3, .7, .95), group='collar'))
-    for a in (.4, 1.3, 2.2, 3.4, 4.4, 5.6):
-        clay.ball(Joint(c + (fore * np.cos(a) + np.array((0, 0, 1)) * np.sin(a)) * 13.6), (1.5, 1.5, 1.5), Skin('iron', 2, (.3,)))
-    if flat > .5:
+    if not free:
+        clay.limb(ring, [2.5] * 15, Skin('iron', 0, (-.1, .3, .7, .95), group='collar'))
+        for a in (.4, 1.3, 2.2, 3.4, 4.4, 5.6):
+            clay.ball(Joint(c + (fore * np.cos(a) + np.array((0, 0, 1)) * np.sin(a)) * 13.6), (1.5, 1.5, 1.5), Skin('iron', 2, (.3,)))
+    if free:
+        pass
+    elif flat > .5:
         chain(clay, (c[0], 3, c[2] + (13 if away else 9)), 5, lies=True)
     else:
         chain(clay, c + (fore * .8 + np.array((0, 0, .6))) * 13.4, 4, sway)
@@ -622,7 +627,7 @@ def dragon(clay, away, st='fafnyr', low=0, pitch=0, roll=0, side=0, fwd=0, puff=
 
 def jet(clay, at, aim, long, ramp='flame', wide=13):
     """What one of them breathes: it opens as it goes, and ends in tongues."""
-    x, y, z = clay.see(at)
+    x, y, _ = clay.see(at)
     a = clay.view @ aim
     a = np.array((a[0], -a[1])) / max(1e-6, np.hypot(a[0], a[1]))
     u, v = (clay.x - x) * a[0] + (clay.y - y) * a[1], -(clay.x - x) * a[1] + (clay.y - y) * a[0]
@@ -898,7 +903,6 @@ def tidecaller(clay, away, tall=54, wide=26, lean=0., phase=0., right=(14, 30, 2
 
 
 def tide_pose(anim, i, away):
-    o = 1 if away else -1
     if anim == 'idle':  # it goes out, it comes in
         b = (0, 1, 2, 1)[i]
         return dict(tall=(54, 52.5, 51.5, 53)[i], wide=(26, 26.6, 27.2, 26.4)[i], phase=i / 4 * 2 * np.pi, nod=-.3 * b, right=(14, 30 - b * .7, 27), left=(22, 21 - b * .7, -25), pot=(0, (0, .5, 0, -.3)[i], (0, .03, .04, .02)[i]),
@@ -936,7 +940,7 @@ RUFF = PELT.like(rag=(3.4, 5), grain=fur(1.8, 9, .34, 5), group='ruff', line=1)
 ICE = Skin('frostfur', 0, (-.4, .0, .45, .85))
 BURST = Skin('frostfur', 1, (-.45, .0, .5), line=0)
 RAM = Skin('slag', 1, (-.3, .15, .6, .92), over=ringed)
-NAIL = Skin('stone', 1, (-.1, .4, .8))
+NAIL = Skin('frost', 0, (.3, .8))
 COLD_EYE = dict(EYE_KEY, d=C('frost', 1), y=(C('soul', 3), C('soul', 3)), Y=(C('soul', 4), C('soul', 4)))
 LANTERN = [  # Liane's, brass, and lit
     '...QQ...',
@@ -963,7 +967,7 @@ def crystal(clay, at, way, wide=2.8, skin=None):
     clay.limb([at, at + way * .5, at + way], (wide, wide * .7, .3), skin or ICE)
 
 
-def rime_head(clay, h, jaw=0., eye='half', lamp=True, swing=0., away=False):
+def rime_head(clay, h, jaw=0., eye='half', lamp=True, swing=0.):
     """A blunt old muzzle, a beard of icicles, ram's horns: one curls, the other broke, and that is where the lantern hangs."""
     pelt = PELT.like(group='rimehead')
     clay.ball(h, (9.5, 8.2, 8.6), pelt)
@@ -972,6 +976,7 @@ def rime_head(clay, h, jaw=0., eye='half', lamp=True, swing=0., away=False):
     clay.ball(h.to(-3, -4, 0), (8, 7, 9), RUFF)
     j = h.to(-1, -5.6, 0, pitch=-jaw)
     clay.limb([j(0, 0, 0), j(9, -2, 0), j(17.5, -1.4, 0)], (5, 4.2, 3), pelt.like(group='rimejaw'))
+    clay.gullet = h(4, -5 - jaw * 2, 0)
     if jaw > .2:
         clay.limb([h(2, -4, 0), h(9, -5 - jaw * 2, 0), h(16, -5 - jaw * 4, 0)], (4.4, 4 + jaw * 2, 2.4 + jaw * 2.2), Skin('soul', 0, (.3, .8), group='maw', over=chilled))
     for k in (1, -1):
@@ -998,10 +1003,13 @@ def hang_lantern(clay, at, swing=0., near=16):
 
 
 def chilled(clay, cel, m, v):
-    """The cold in its throat shows, in the dark most of all."""
-    tone = 1 + (v > -.1) + (v > .5)
-    cel.fill(m, 'soul', tone)
-    cel.glow = np.where(m, C('soul', 0) + np.clip(tone + 1, 0, 4), cel.glow)
+    """The cold in its throat shows, in the dark most of all: far down, not at its lips."""
+    x, y, _ = clay.see(clay.gullet)
+    d = np.hypot(clay.x - x, clay.y - y)
+    cel.fill(m, 'ink', 0)
+    for tone, r in enumerate((10, 7.5, 5, 2.6)):
+        cel.fill(m & (d < r), 'soul', tone)
+    cel.glow = np.where(m & (d < 7.5), cel.c, cel.glow)
 
 
 def thawed(clay, cel, wide):
@@ -1038,17 +1046,19 @@ def prowler(clay, skin, ruff, nail, hip, pitch, roll, puff, neck, tail, paws, hi
     clay.limb(spine, brush, skin if hock[0] > -5 else ruff.like(group='brush'))
     elbows = []
     for n, k in enumerate((1, -1)):
-        paw = np.array(paws[n] if paws else (hip[0] + long + 4, 0, 12 * k), float) + (0, 3.6, 0)
+        paw = np.array(paws[n] if paws else (hip[0] + long + 4 - 5 * shaggy, 0, 12 * k), float) + (0, 3.6, 0)
         shoulder = chest(-1, -4, 10.5 * k)
         up = paw[1] > shoulder[1] + 9
         elbow = np.array(mix(shoulder, paw, .5)) + trunk.r @ np.array((-5 - 5 * up, 0, 3 * k))
         if shaggy:  # its long coat hides where a leg begins
             clay.limb([shoulder, elbow], (8, 5.4 + up), skin)
-            clay.limb([mix(shoulder, elbow, .7), elbow, mix(elbow, paw, .8)], (5, 5 + up, 3.9 + 1.4 * up), skin.like(group='fore%d' % n))
+            clay.limb([mix(shoulder, elbow, .7), elbow, mix(elbow, paw, .8)], (5.4, 5.4 + up, 4.6 + up), skin.like(group='fore%d' % n))
+            if up:
+                fringe(clay, np.array([mix(shoulder, elbow, .4), elbow, mix(elbow, paw, .55), paw]) + (0, 0, 4.5), 15, np.array((-.15, -1, 0)), np.array((0, 0, 1)), skin.like(group='fore%d' % n))
         else:
             clay.limb([shoulder, elbow, mix(elbow, paw, .8)], tuple(np.multiply((9, 7.4 + up, 5.4 + 1.4 * up), leg)), skin.like(group='fore%d' % n))
         elbows.append(elbow + (-3, -4, 2 * k))
-        foot(clay, paw, paw - elbow, n, skin, nail)
+        foot(clay, paw, paw - elbow, n, skin, nail, shaggy)
         paw = np.array(hind[n], float) + (0, 3.6, 0)
         top = hips(0, -3, 9.5 * k)
         knee = np.array(mix(top, paw, .5)) + (7, 1, 3 * k)
@@ -1060,7 +1070,7 @@ def prowler(clay, skin, ruff, nail, hip, pitch, roll, puff, neck, tail, paws, hi
                    trunk.r @ np.array((-.1, -.4, 0)) + (0, -.6, 0), trunk.r @ np.array((0, 0, k)), skin.like(group='fringe%d' % n, steps=(-.05, .42, .8, 2), line=1))
         else:
             clay.limb([top, knee, paw + (*hock, 0), paw], tuple(np.multiply((10.5, 8, 5, 4.6), leg)), skin.like(group='back%d' % n))
-        foot(clay, paw, (0, -1, 0), n + 2, skin, nail)
+        foot(clay, paw, (0, -1, 0), n + 2, skin, nail, shaggy)
     return hips, trunk, chest, pts, spine, elbows
 
 
@@ -1076,17 +1086,24 @@ def fringe(clay, rail, long, way, out, skin):
     surface(clay, top[None] + fall[..., None] * way + (2 * np.sin(np.pi * t) + 1.5 * tip * t)[..., None] * out, skin, np.broadcast_to(a, fall.shape), fall)
 
 
-def foot(clay, at, way, n, skin, nail):
-    """A paw as wide as a plate, its claws out."""
+def foot(clay, at, way, n, skin, nail, shaggy=False):
+    """A paw as wide as a plate, its claws out; `shaggy`: the coat falls over it, and held high it hangs from the wrist."""
     down = np.array(way, float) / np.linalg.norm(way)
     up = down[1] > .1  # held high, it opens
     on = np.array((1., 0, 0)) - down * down[0] * .8 + down * up * .9
+    hung = shaggy and up
+    if hung:
+        on, up = np.array((.8, -.6, 0)), False
     on = on / np.linalg.norm(on)
-    clay.ball(Joint(at + on * 2.5), np.multiply((7, 4, 6.2), 1 + .2 * up), skin.like(group='paw%d' % n))
+    fan = np.array((-.5, -.7, .5) if hung and clay.view[2][0] < 0 else (0., 0, 1))  # the wrist turns, so that one counts the claws
+    if shaggy and not hung:
+        for k in (1, -1):
+            fringe(clay, [at + (-4.6, 9, k), at + (-2, 9, 4.2 * k), at + (2, 9, 4.2 * k), at + (4, 9, 2.4 * k), at + (4.4, 9, 0)], 9.6, np.array((.2, -1, .3 * k)), np.array((.3, 0, k)), skin.like(group=('fore%d' if n < 2 else 'back%d') % (n % 2)))
+    clay.ball(Joint(at + on * 2.5), np.multiply((7, 4, 6.2), 1 + .2 * (up or hung)), skin.like(group='paw%d' % n))
     for t in (-1, 0, 1):
-        toe = at + on * 7.5 + (0, -.8, 3.6 * t) + down * 4 * up * t
+        toe = at + on * 7.5 + (0, -.8, 0) + fan * (3.6 + .8 * shaggy + hung) * t + down * 4 * up * t
         clay.ball(Joint(toe), np.multiply((3, 2.6, 2.1), 1 + .3 * up), skin.like(group='paw%d' % n))
-        clay.limb([toe + on * 2, toe + on * (6 + 3 * up) + (0, -1.4, .5 * t) + down * 2.5 * up * t], (1.6 + .4 * up, .5), nail)
+        clay.limb([toe + on * 2, toe + on * (6 + 3 * (up or hung) + shaggy) + (0, -1.4 - 2 * hung, .5 * t) + down * 2.5 * up * t], (1.6 + .4 * up - .3 * shaggy, .5), nail)
 
 
 def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8, 9, 0), (17, 20, 0), (27, 25, 0)), nod=.12, look=0., jaw=0., eye='half', tail=((-14, -4, 0), (-31, -15, 0), (-46, -17, 3), (-57, -7, 6)),
@@ -1095,7 +1112,7 @@ def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8
     `curl`: it has lain down round its lantern, breathing (0..1)."""
     clay.warm_wide = thaw
     if curl is not None:
-        return curled(clay, away, curl, eye, thaw)
+        return curled(clay, curl, eye)
     hips, trunk, chest, pts, spine, elbows = prowler(clay, PELT, RUFF, NAIL, hip, pitch, roll, puff, neck, tail, paws, hind, 33, .9, .84, (7.4, 5.2, 3.4, 2.2, 1.2), (-7, 8), True)
     way = spine[-1] - spine[-2]
     way = way / np.linalg.norm(way)
@@ -1110,7 +1127,7 @@ def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8
     for q in elbows:
         icicle(clay, q, 8, 1.6)
     h = Joint(pts[3], turned(yaw=look, pitch=-nod)).to(4, 3, 0)
-    rime_head(clay, h, jaw, eye, lamp is None, swing, away)
+    rime_head(clay, h, jaw, eye, lamp is None, swing)
     if lamp is not None:
         hang_lantern(clay, lamp, near=30)
     for f, s, tall in shards:
@@ -1122,7 +1139,7 @@ def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8
         crystal(clay, (f, u, s), way, 1.8)
 
 
-def curled(clay, away, b, eye, thaw):
+def curled(clay, b, eye):
     """Round the lantern, with its back to the cold: drawn as it lies on the screen, the same from both sides."""
     c, s = clay.view[0, 0], -clay.view[0, 2]
     on = lambda x, z, u: np.array((c * x + s * z, u, -s * x + c * z))  # right on the screen, towards us, up
@@ -1136,8 +1153,7 @@ def curled(clay, away, b, eye, thaw):
         crystal(clay, on(-20, 20, 3.4), on(8, 3 * k, 5 * k + 1.5), 2.2)
     clay.ball(Joint(on(12, 1, 4)), (8, 4.6, 6), PELT.like(group='paw0'))  # a paw on either side of it
     clay.ball(Joint(on(-13, 0, 4)), (8, 4.6, 6), PELT.like(group='paw1'))
-    way = np.arctan2(-s, -c)  # its nose to the light
-    h = Joint(on(24, 19, 9 + b * .5), turned(yaw=np.pi - np.arctan2(s, c) + .15, pitch=-.12))
+    h = Joint(on(24, 19, 9 + b * .5), turned(yaw=np.pi - np.arctan2(s, c) + .15, pitch=-.12))  # its nose to the light
     pelt = PELT.like(group='rimehead')
     clay.ball(h, (9.5, 8.2, 8.6), pelt)
     clay.limb([h(2, 0, 0), h(11, -1.4, 0), h(19, -2.6, 0)], (7.4, 6, 5), pelt)
@@ -1170,13 +1186,13 @@ def rime_pose(anim, i, away):
                     tail=((-14, -4, side * 2), (-31, -14, side * 4), (-46, -16, -side * 2), (-57, -9 + 2 * b, -side * 6)))
     if anim == 'windup':  # it stands up on its hind legs, and up, and up
         return [dict(hip=(-20, 20, 0), pitch=-.06, neck=((9, 3, 0), (20, 7, 0), (30, 8, 0)), nod=.3, look=.15 * o, eye='open', paws=((8, 0, 13), (12, 0, -13)), tail=((-13, 0, 0), (-29, -6, 0), (-44, -8, 0), (-54, 2, 0)), swing=1),
-                dict(hip=(-16, 27, 0), pitch=.8, neck=((2, 12, 0), (5, 24, 0), (13, 31, 0)), nod=-.02, look=.3 * o, jaw=.45, eye='wide', paws=pawed(o, (28, 52, 24), (2, 62, 26)), swing=-2, puff=1),
-                dict(hip=(-15, 27, 0), pitch=1.02, neck=((0, 13, 0), (2, 25, 0), (10, 32, 0)), nod=-.05, look=.35 * o, jaw=.65, eye='wide', paws=pawed(o, (34, 72, 28), (-2, 78 if away else 88, 30)), swing=-3, puff=1.6, tail=((-14, -8, 0), (-31, -20, 0), (-47, -19, 4), (-58, -6, 8)))][i]
+                dict(hip=(-16, 27, 0), pitch=.8, neck=((0, 12, 0), (0, 23, 0), (6, 29, 0)), nod=.1, look=.3 * o, jaw=.45, eye='wide', paws=pawed(o, (38, 54, 20), (25, 46, 19)), swing=-2, puff=1),
+                dict(hip=(-15, 27, 0), pitch=1.02, neck=((-1, 13, 0), (-3, 23, 0), (3, 29, 0)), nod=.24, look=.35 * o, jaw=.7, eye='wide', paws=pawed(o, (38, 71, 23), (27, 60, 20)), swing=-3, puff=1.6, tail=((-14, -8, 0), (-31, -20, 0), (-47, -19, 4), (-58, -6, 8)))][i]
     if anim == 'attack':  # it comes down with all its weight on its two paws, and the floor breaks out in ice behind them
         down = dict(paws=pawed(o, (46, 0, 14), (35, 0, 13)), eye='wide', tail=((-12, -4, 0), (-27, -14, 0), (-40, -16, 2), (-48, -6, 4)))
         ice = lambda *tall: tuple((f, s, t) for (f, s), t in zip(((63, 3), (70, 10), (56, -8), (74, -4)) if away else ((51, -21), (60, -11), (41, -34), (63, -25)), tall))
         return [dict(hip=(-17, 27, 0), pitch=.45, neck=((8, 8, 0), (16, 14, 2 * o), (25, 15, 4 * o)), nod=.25, look=.35 * o, jaw=.6, eye='wide', paws=pawed(o, (48, 36, 16), (34, 50, 20)), swing=3),
-                dict(down, hip=(-24, 25, 0), pitch=-.16, neck=((9, 9, 0), (16, 17, 2 * o), (24, 20, 4 * o)), nod=.28, look=.3 * o, jaw=.7, swing=-2, puff=1, shards=ice(18, 12, 15, 9), bits=((62, 30, -10, (4, 5, 0)), (56, 26, 4 * o, (3, 6, 2)))),
+                dict(down, hip=(-24, 25, 0), pitch=-.16, neck=((9, 9, 0), (16, 17, 2 * o), (24, 20, 4 * o)), nod=.28, look=.3 * o, jaw=.7, swing=-2, puff=1, shards=ice(18, 12, 15, 9)),
                 dict(down, hip=(-24, 23, 0), pitch=-.16, neck=((9, 10, 0), (15, 20, 2 * o), (23, 25, 4 * o)), nod=.16, look=.3 * o, jaw=.5, swing=2, shards=ice(30, 22, 26, 17)),
                 dict(hip=(-21, 25, 0), pitch=-.04, neck=((8, 8, 0), (17, 17, 0), (26, 21, 0)), nod=.2, look=.2 * o, jaw=.13, eye='open', swing=-1, paws=pawed(o, (30, 0, 13), (24, 0, 13)), shards=ice(15, 11, 13, 8))][i]
     if anim == 'hurt':
@@ -1218,13 +1234,13 @@ def raked(clay, cel, m, v):
 RAKE = Skin('frostfur', 4, over=raked)
 
 
-def rake(clay, a, b, by):
+def rake(clay, a, b, by, skin=RAKE):
     """Three claws, three marks side by side, from `a` to `b` round `by`."""
     a, b, by = (np.array(p, float) for p in (a, b, by))
     for k in (-1, 0, 1):
         wider = lambda p: p + (p - by) / np.linalg.norm(p - by) * 6.5 * k
         path = swing_of(wider(a), wider(b), by, (0, 3.8 - abs(k)), (12, 200))
-        surface(clay, path, RAKE, np.linspace(0, 1, path.shape[1])[None])
+        surface(clay, path, skin, np.linspace(0, 1, path.shape[1])[None])
 
 
 def greymaw(clay, away, hip=(-17, 29, 0), pitch=.06, roll=0., puff=0., neck=((10, 5, 0), (18, 10, 0), (26, 12, 0)), nod=.1, look=0., jaw=0., eye='open', ears=0., tail=((-10, 1, 0), (-22, -5, 0), (-33, -13, 2), (-42, -17, 3)),
@@ -1333,13 +1349,21 @@ def wolf_pose(anim, i, away):
 HAG = Skin('hagash', 1, (-.3, .12, .5, .86), grain=fur(1.5, 8, .22, 4), group='hag')
 RIB = Skin('hagash', 2, (-.2, .4, .85), group='rib')
 SKULL = Skin('moult', 1, (-.45, -.05, .35, .78), group='skull')
-TINE = Skin('moult', 0, (-.3, .15, .6, .92), group='tine')
+TINE = Skin('moult', 0, (-.3, .15, .6, .92), group='tine', over=lambda clay, cel, m, v: cel.fill(m & (v > .62) & (clay.ly > 7), 'frost', 4))
 LANK = Skin('hagash', 1, (.05, .55, .92), grain=fur(1.3, 14, .3, 4), group='lank', line=0)
 SHAWL = Skin('shroud', 0, (.1, .62, 2), over=lambda clay, cel, m, v: cel.shade(m & (clay.facet == 1), -1))
-LINEN = Skin('moult', 1, (-.25, .2, .62, .92), group='linen', over=lambda clay, cel, m, v: cel.shade(m & (np.mod(clay.ly + .6 * clay.lx, 5) < 1), -1))
+LINEN = Skin('moult', 0, (-.3, .15, .6, .95), group='linen', over=lambda clay, cel, m, v: cel.shade(m & (np.mod(clay.ly + .6 * clay.lx, 5) < 1), -1))
 HOOF = Skin('hagash', 0, (.45, 2))
-SOCKET = {'open': ['.kkk.', 'kkkkk', 'kkEkk', '.kkk.'], 'wide': ['.kkk.', 'kkkkk', 'kEEkk', '.kkk.'], 'out': ['.kkk.', 'kkkkk', 'kkkkk', '.kkk.']}
+WOVEN = (260, 1000)  # points enough for an edge without a notch
+SOCKET = {'open': ['kk...', 'kkkk.', '.kkkk', '..kk.'], 'wide': ['kk...', 'kkkk.', '.kkEk', '..kk.']}
 MOON = ['.YYG.', 'YG...', 'YG...', 'GG..g', '.Ggg.']
+
+
+def scored(clay, cel, m, v):
+    """What her claws leave in the air: the cold that is in her."""
+    tone = 1 + (clay.lx > .4).astype(int) + (clay.lx > .75)
+    cel.fill(m, 'soul', tone)
+    cel.glow = np.where(m, C('soul', 0) + tone, cel.glow)
 
 
 def hollow(clay, cel, m, v):
@@ -1382,17 +1406,18 @@ def talon(clay, at, aim, spread):
 
 def deer(clay, h, jaw, eye, sway):
     """A doe's skull with a stag's horns, one of them broken; a moon hangs from the other, as over a cradle."""
-    clay.ball(h.to(-1, 1, 0), (6.2, 5.6, 5.4), SKULL)
-    clay.limb([h(2, .6, 0), h(10, -.4, 0), h(17.5, -1.6, 0)], (4.8, 3.3, 2.3), SKULL)
+    clay.ball(h.to(-1, 1, 0), (6, 5.2, 4.8), SKULL)
+    clay.limb([h(2, 1, 0), h(9, .2, 0), h(16, -1.4, 0), h(20.5, -2.8, 0)], (4.3, 3.1, 2.2, 1.6), SKULL)
     j = h.to(-1, -4.2, 0, pitch=-jaw)
+    clay.gullet = h(4, -3 - jaw * 2, 0)
     if jaw > .2:
         clay.limb([h(2, -2.6, 0), h(8, -3 - jaw * 3, 0)], (3, 2 + jaw * 2), Skin('soul', 0, (.75,), group='throat', over=chilled))
     for k in (1, -1):
-        clay.limb([h(0, -1.6, 5 * k), h(6, -1.4, 4.7 * k), h(11, -2.2, 3 * k)], (1.6, 1.7, 1), SKULL)
-        clay.limb([j(0, 0, 3.8 * k), j(8, -1.4, 2.7 * k), j(16.5, -.8, .9 * k)], (1.9, 1.5, 1.1), SKULL.like(group='shank', base=0))
-        for f in (9, 11.5, 14):
+        clay.limb([h(0, -1.8, 4.6 * k), h(6, -1.8, 4.2 * k), h(12, -2.4, 2.4 * k)], (1.3, 1.4, .8), SKULL)
+        clay.limb([j(0, 0, 3.6 * k), j(9, -1.2, 2.4 * k), j(19, -.8, .7 * k)], (1.8, 1.3, .9), SKULL.like(group='shank', base=0))
+        for f in (9, 11.5, 14, 16.5):
             clay.limb([h(f, -3.2, 2.1 * k), h(f, -5.6, 2.2 * k)], (.9, .5), SKULL.like(group=None, base=2))
-        clay.face(h(4.6, 1.8, 4.6 * k), SOCKET[eye], KEY, near=5)
+        clay.face(h(4.4, 1.6, 4.4 * k), SOCKET[eye], KEY, near=5 if k > 0 else 2, flip=k < 0)
         beam = [h(-4, 4.4, 3 * k), h(-10, 10, 11 * k), h(-15, 15, 20 * k), h(-18, 23, 27 * k), h(-22, 34, 28 * k)]
         tines = [(h(-5, 6, 5 * k), h(2, 14, 7 * k)), (beam[1], h(-21, 23, 12 * k)), (beam[2], h(-28, 27, 20 * k)), (beam[3], h(-20, 30, 37 * k))]
         if k > 0:  # the one that broke
@@ -1405,7 +1430,7 @@ def deer(clay, h, jaw, eye, sway):
             side = max(abs(s) for s in slip) + 1
             clay.face(mix(beam[2], beam[3], .4), [''.join('s' if x == side + 1 + s else '.' for x in range(2 * side + 3)) for s in slip] + ['.' * (side - 1 + slip[-1]) + r + '.' * (side - 1 - slip[-1]) for r in MOON],
                       dict(KEY, s=C('moult', 0)), near=9, mid=(side + 1, 0))
-    clay.face(h(17.6, .6, 0), ['.k.', 'k.k', 'k.k'], KEY, near=4)
+    clay.face(h(19.6, -.6, 0), ['.k', 'kk', 'k.'], KEY, near=4)
 
 
 def sling(clay, chest, a, b):
@@ -1414,13 +1439,13 @@ def sling(clay, chest, a, b):
     clay.limb([chest(-4, 14, 7), chest(5, 13, 8), mix(chest(11.5, 5, 6), a, .4), a], (1.4, 1.5, 1.6, 2), band)
     clay.limb([b, mix(chest(6, -2, -13), b, .5), chest(-5, 6, -12)], (1.8, 1.5, 1.4), band)
     clay.limb([a, mix(a, b, .3), mix(a, b, .7), b], (4.2, 5, 4.4, 2.2), LINEN)
-    clay.face(mix(a, b, .02), ['.WWWW.', 'WkkkkW', 'BkkKkB', 'BkKKkB', '.BkkB.'], dict(KEY, W=C('moult', 4), B=C('moult', 2)), near=8)
+    clay.face(mix(a, b, .02), ['.WWWW.', 'WkkkkW', 'BkkKkB', 'BkKKkB', '.BkkB.'], dict(KEY, W=C('moult', 3), B=C('moult', 1)), near=8)
 
 
 def hollowmother(clay, away, hip=(0, 42, 0), lean=.5, arch=None, twist=0., roll=0., neck=(9, 9, 0), nod=.8, look=0., jaw=.06, eye='open', right=(10, 23, 32), left=(24, 47, 2), aims=(None, None), spread=(.6, .8),
-                 elbows=((-1, .1, .6), (-.2, -.8, -1)), feet=((9, 0, 9), (-7, 0, -9)), knees=(1, .3, .35), light=4., rakes=(), sway=0., cloth=None, hair=0.):
+                 elbows=((-1, .1, .6), (-.2, -.8, -1)), feet=((9, 0, 9), (-7, 0, -9)), knees=(1, .3, .14), light=4., rakes=(), sway=0., cloth=None, hair=0.):
     """`lean`: how far her back bends, `arch` how far her ribs go on from there; `right`, `left`: her wrists, `aims` where the fingers point, `elbows` and `knees` which way they bend; `light`: how big the cold in her ribs is;
-    `cloth`: the two ends of what she carries, if it doesn't hang; 'held' along her arm; `hair`: how far it swings."""
+    `cloth`: the two ends of what she carries, if it doesn't hang; 'held' along her arm; `hair`: how far it swings; None, it has fallen forward and one sees her back."""
     clay.cold = light
     pelvis = Joint(hip)
     trunk = pelvis.to(0, 0, 0, pitch=-lean * .6, yaw=twist, roll=roll)
@@ -1440,17 +1465,17 @@ def hollowmother(clay, away, hip=(0, 42, 0), lean=.5, arch=None, twist=0., roll=
         for k in (1, -1):
             clay.limb([chest(-d, u + 2.8, 1.2 * k), chest(-d * .4, u + 2.8, w * .9 * k), chest(d * .4, u + .4, w * k), chest(d * .95, u - 2, w * .5 * k), chest(d, u - 1.8, 1.4 * k)], (1.2, 1.3, 1.2, 1.1, .9), RIB)
     clay.limb([chest(8, -10, 0), chest(10, 1, 0), chest(7.6, 11, 0)], (1, 1.2, 1.5), RIB)
-    low = max(2., hip[1] - 19)
-    bell(clay, pelvis(0, 4, 0), (hip[0] - 1, low, hip[2]), (7, 9), (9, 11), SHAWL, 7, .2, torn=.9, phase=sway * .3)
-    bell(clay, chest(-3, 15, 0), chest(-6, -12, 0), (5, 7), (9, 16), SHAWL, 9, .16, .95, 2 * np.pi - .95, .8, sway * .3, .8)
+    low = max(2., hip[1] - 31)
+    bell(clay, pelvis(0, 4, 0), (hip[0] - 1, low, hip[2]), (7, 9), (12, 13), SHAWL, 7, .2, torn=.9, phase=sway * .3, cloth=WOVEN)
+    bell(clay, chest(-3, 15, 0), chest(-6, -12, 0), (5, 7), (9, 16), SHAWL, 9, .16, .95, 2 * np.pi - .95, .8, sway * .3, .8, WOVEN)
     for n, (k, at, way) in enumerate(((1, right, elbows[0]), (-1, left, elbows[1]))):
         skin = HAG.like(group='arm%d' % n)
         shoulder = chest(1, 9.5, 13.5 * k)
         clay.limb([chest(4, 11, 2 * k), chest(2, 12, 8 * k), shoulder], (1.8, 2, 3.4), HAG)
         elbow, wrist = reach(shoulder, at, 27, 28, way)
-        clay.limb([shoulder, mix(shoulder, elbow, .3), mix(shoulder, elbow, .7), elbow], (4, 3.5, 2.3, 2.7), skin)
-        clay.ball(Joint(elbow), (3, 3, 3), skin)
-        clay.limb([elbow, mix(elbow, wrist, .25), mix(elbow, wrist, .75), wrist], (2.6, 3, 1.7, 2), skin)
+        clay.limb([shoulder, mix(shoulder, elbow, .3), mix(shoulder, elbow, .7), elbow], (3.4, 2.9, 1.9, 2.2), skin)
+        clay.ball(Joint(elbow), (2.6, 2.6, 2.6), skin)
+        clay.limb([elbow, mix(elbow, wrist, .25), mix(elbow, wrist, .75), wrist], (2.2, 2.5, 1.4, 1.7), skin)
         for long, q in ((7, 0.), (6, .12)):  # hair at her elbows
             p, w = np.array(mix(elbow, wrist, q)), np.array(elbow - mix(shoulder, wrist, .5)) + (0, -3, 0)
             clay.limb([p, p + w / np.linalg.norm(w) * long], (2.2, .4), skin)
@@ -1462,9 +1487,9 @@ def hollowmother(clay, away, hip=(0, 42, 0), lean=.5, arch=None, twist=0., roll=
         skin = HAG.like(group='leg%d' % n)
         sole, top = np.array((f, 2 + u, s), float), pelvis(0, -1, 6 * k)
         knee, hock = reach(top, sole + (-7, 12, 0), 21, 20, (knees[0], knees[1], knees[2] * k))
-        clay.limb([top, mix(top, knee, .35), knee], (5.4, 4.8, 2.8), skin)
-        clay.ball(Joint(knee), (3.1, 3.1, 3.1), skin)
-        clay.limb([knee, mix(knee, hock, .3), hock], (2.8, 2.9, 1.9), skin)
+        clay.limb([top, mix(top, knee, .35), knee], (4.4, 3.8, 2.3), skin)
+        clay.ball(Joint(knee), (2.7, 2.7, 2.7), skin)
+        clay.limb([knee, mix(knee, hock, .3), hock], (2.3, 2.5, 1.6), skin)
         clay.limb([hock, mix(hock, sole, .5), sole + (0, 2, 0)], (2.3, 1.5, 2), skin)
         for t in (-1, 1):
             clay.limb([sole + (0, 1.6, 1.3 * t), sole + (4, -1, 1.7 * t)], (2, 1.6), HOOF)
@@ -1472,12 +1497,12 @@ def hollowmother(clay, away, hip=(0, 42, 0), lean=.5, arch=None, twist=0., roll=
     top = base + np.array(neck, float)
     clay.limb([chest(-2, 9, 0), mix(base, top, .5) + np.array((-.5, -1, 0)), top], (3.6, 2.8, 2.6), HAG.like(group='neck'))
     h = Joint(top, turned(yaw=look, pitch=-nod)).to(3, 1, 0)
-    for s, long in ((-5, 13), (-3.4, 8), (-1.6, 15), (0, 10), (1.6, 16), (3.4, 9), (5, 14)):
+    for s, long in ((-5, 13), (-3.4, 8), (-1.6, 15), (0, 10), (1.6, 16), (3.4, 9), (5, 14)) if hair is not None else ():
         fall = chest(-11, 3, s * 1.9)
         clay.limb([h(-4, 3 - .12 * s * s, s), mix(h(-7, 0, s), chest(-6, 16, s * 1.4), .6), chest(-9, 11, s * 1.7), fall, fall + (-1 - hair * 3, -long, 0)], (2.1, 2, 2, 1.8, .4), LANK)
     deer(clay, h, jaw, eye, sway)
     for blow in rakes:
-        rake(clay, *blow)
+        rake(clay, *blow, RAKE.like(over=scored))
 
 
 CUP = (.3, .5, 1)  # her hand round what it carries
@@ -1493,29 +1518,30 @@ def mother_pose(anim, i, away):
         step = lambda p, s: (2 + 15 * np.cos(go + p), max(0, -np.sin(go + p)) * 9, s)
         b, side = (0, -2.5, .8)[i % 3], (1, 1.5, .4, -1, -1.5, -.4)[i]
         return dict(hip=(0, 40 + b, side), lean=.64, roll=.04 * side, twist=.12 * np.sin(go), neck=(11, 7, 0), nod=.72, feet=(step(0, 8), step(np.pi, -8)), right=(18 - 17 * np.cos(go), 20 + b, 25), left=(27, 43 + b, 3), aims=(None, CUP), sway=2 * np.sin(go), light=4, cloth='held', hair=1)
-    if anim == 'windup':  # she unfolds, all of her, and the cold shows through her ribs
+    if anim == 'windup':  # she unfolds, all of her, bends over you, and her claws hang where they will fall
+        over = dict(neck=(10, 7, 0), aims=((.6, -1, .1), (.6, -1, -.1)), elbows=((-.5, 1, .7), (-.5, 1, -.7)), spread=(1.3, 1.3))
         return [dict(hip=(-4, 31, 0), lean=.95, neck=(11, 4, 0), nod=.95, right=(22, 30, 14), left=(25, 32, -10), aims=(None, CUP), light=3, cloth='held'),
-                dict(hip=(-2, 43, 0), lean=.12, neck=(6, 13, 0), nod=.55, jaw=.4, right=(10, 78, 50), left=(10, 78, -50), light=7, spread=(1.1, 1.1), aims=((.2, .5, 1), (.2, .5, -1)), sway=2, hair=-1),
-                dict(hip=(-2, 44, 0), lean=-.12, neck=(5, 13, 0), nod=.35, jaw=.7, eye='wide', right=(4, 107, 50), left=(4, 107, -50), light=11, spread=(1.4, 1.4), aims=((.3, 1, .5), (.3, 1, -.5)), elbows=((-.4, -.6, 1), (-.4, -.6, -1)), sway=1, hair=.5)][i]
+                dict(over, hip=(-5, 42, 0), lean=.2, arch=.5, nod=.7, jaw=.3, right=(10, 70, 46), left=(32, 72, -26), light=7, sway=2, hair=-1),
+                dict(over, hip=(-7, 48, 0), lean=-.2, arch=.56, nod=.6, jaw=.6, eye='wide', right=(4, 90, 50), left=(41, 92, -26), light=11, sway=1, hair=.5)][i]
     if anim == 'attack':
-        both = lambda *p: tuple(tuple((f, u, s * k) for f, u, s in p) for k in (1, -1))
-        return [dict(hip=(2, 43, 0), lean=.42, neck=(10, 8, 0), nod=.6, jaw=.7, eye='wide', right=(42, 66, 20), left=(42, 66, -20), light=9, spread=(1.2, 1.2), rakes=both((16, 112, 30), (46, 62, 21), (10, 62, 17)), sway=3, hair=2),
-                dict(hip=(4, 34, 0), lean=.85, neck=(12, 4, 0), nod=.55, jaw=.75, eye='wide', right=(39, 15, 14), left=(41, 15, -14), light=8, spread=(1.2, 1.2), rakes=both((44, 74, 21), (45, 12, 14), (8, 48, 16)), sway=3, hair=2),
+        marks = lambda *p: (tuple((f, u, s * o) for f, u, s in p),)
+        return [dict(hip=(2, 43, 0), lean=.42, neck=(10, 8, 0), nod=.6, jaw=.7, eye='wide', right=(42, 66, 20), left=(42, 66, -20), light=9, spread=(1.2, 1.2), rakes=marks((16, 112, 30), (46, 62, 21), (10, 62, 17)), sway=3, hair=2),
+                dict(hip=(4, 34, 0), lean=.85, neck=(12, 4, 0), nod=.55, jaw=.75, eye='wide', right=(39, 15, 14), left=(41, 15, -14), light=8, spread=(1.2, 1.2), rakes=marks((44, 74, 21), (45, 12, 14), (8, 48, 16)), sway=3, hair=2),
                 dict(hip=(4, 33, 0), lean=.88, neck=(12, 3, 0), nod=.6, jaw=.35, right=(36, 15, 14), left=(38, 15, -15), light=6, spread=(1.2, 1.2), sway=-1),
                 dict(hip=(1, 38, 0), lean=.64, neck=(10, 7, 0), nod=.75, right=(22, 20, 24), left=(28, 32, -14), light=5, sway=-1)][i]
     if anim == 'hurt':
-        return dict(hip=(-4, 41, 0), lean=-.02, roll=.12, twist=.3, neck=(2, 11, -3), nod=.1, look=.4 * o, jaw=.5, eye='out', right=(0, 52, 42), left=(16, 72, -34), light=2, sway=-2, spread=(1, 1), hair=-2)
+        return dict(hip=(-4, 41, 0), lean=-.02, roll=.12, twist=.3, neck=(2, 11, -3), nod=.1, look=.4 * o, jaw=.5, eye='open', right=(0, 52, 42), left=(16, 72, -34), light=2, sway=-2, spread=(1, 1), hair=-2)
     if anim == 'roar':  # folded on the floor; then on all fours, her elbows over her back; then she screams
         four = dict(hip=(-24, 25, 0), right=(19, 7, 28), left=(20, 7, -30), elbows=((-.4, 1, .5), (-.4, 1, -.5)), feet=((-24, 0, 15), (-32, 0, -15)), aims=((1, -.3, .3), (1, -.3, -.3)), spread=(1.3, 1.3))
-        return [dict(hip=(-10, 17, 0), lean=1.35, neck=(9, -2, 0), nod=.7, right=(14, 8, 16), left=(16, 8, -14), feet=((0, 0, 12), (-4, 0, -12)), light=2.4, eye='out'),
+        return [dict(hip=(-10, 17, 0), lean=1.35, neck=(9, -2, 0), nod=.7, right=(14, 8, 16), left=(16, 8, -14), feet=((0, 0, 12), (-4, 0, -12)), light=2.4, eye='open'),
                 dict(four, lean=1.6, neck=(11, 4, 0), nod=.4, jaw=.3, light=6, sway=2),
                 dict(four, hip=(-24, 27, 0), lean=1.4, neck=(9, 9, 0), nod=-.05, jaw=.85, eye='wide', light=10, sway=-2, hair=1)][i]
-    lies = dict(hip=(-18, 9, 0), lean=2.1, arch=.15, neck=(10, -3, 3), nod=.2, look=.75, right=(25, 3, 26), left=(38, 3, -8), elbows=((-1, .1, .6), (-1, .3, -.3)), aims=((1, 0, -.4), (1, 0, .5)), feet=((-4, 0, 16), (-12, 0, -13)), knees=(1, .6, .5),
+    lies = dict(hip=(-18, 9, 0), lean=2.1, arch=.15, neck=(10, -3, 3), nod=.2, look=.75, right=(25, 3, 26), left=(38, 3, -8), elbows=((-1, .1, .6), (-1, .3, -.3)), aims=((1, 0, -.4), (1, 0, .5)), feet=((-4, 0, 16), (-12, 0, -13)), knees=(1, .6, .5), hair=None,
                 cloth=((22, 6, 18), (7, 5, 20)))
-    return [dict(hip=(-4, 40, 0), lean=.05, roll=.1, neck=(4, 11, 0), nod=.2, look=.3 * o, jaw=.6, eye='out', right=(4, 46, 40), left=(18, 60, -30), light=3, sway=-2),
+    return [dict(hip=(-4, 40, 0), lean=.05, roll=.1, neck=(4, 11, 0), nod=.2, look=.3 * o, jaw=.6, eye='open', right=(4, 46, 40), left=(18, 60, -30), light=3, sway=-2),
             dict(hip=(-2, 23, 0), lean=.5, neck=(9, 5, 0), nod=1., right=(12, 16, 25), left=(24, 30, 2), aims=(None, CUP), feet=((-16, 0, 9), (-18, 0, -9)), knees=(.4, -1, .2), light=4.4, sway=1.4, cloth='held'),
             dict(hip=(-8, 13, 0), lean=1., neck=(10, 1, 0), nod=1., right=(18, 7, 18), left=(24, 15, 0), aims=(None, CUP), feet=((-14, 0, 12), (-18, 0, -11)), knees=(.6, -.6, .5), light=3.4, cloth='held'),
-            dict(lies, light=2.8, sway=1.4), dict(lies, light=1.6, sway=-1), dict(lies, light=0, eye='out')][i]
+            dict(lies, light=2.8, sway=1.4), dict(lies, light=1.6, sway=-1), dict(lies, light=0, eye='open')][i]
 
 
 # ---- the Bone Abbot: he has said the office for the kings so long that the wax stands on his shoulders, and they have begun to answer ------------
@@ -1525,7 +1551,7 @@ def bordered(front, hem=.92):
         a, t = clay.lx, clay.ly
         cel.shade(m & (clay.facet == 1), -1)
         off, back = np.minimum(np.abs(a - front), np.abs(2 * np.pi - a - front)), np.abs(a - np.pi)
-        gold = (t > hem) & (t < hem + .035) | (off < .15) | (back < .1) & (t > .2) & (t < .62) | (back < .36) & (np.abs(t - .33) < .025)
+        gold = (t > hem) & (t < hem + .035) | (off < .1) | (back < .1) & (t > .2) & (t < .62) | (back < .36) & (np.abs(t - .33) < .025)
         cel.fill(m & gold, 'tarnish', 1 + (v > -.15) + (v > .35) + (v > .85))
     return over
 
@@ -1540,8 +1566,9 @@ def mitred(clay, cel, m, v):
 
 
 COPE = Skin('shroud', 0, (-.2, .22, .66, .94), group='cope')
-ALB = Skin('moult', 1, (.0, .5, .9))
-AMICE = Skin('moult', 1, (.0, .5, .9), group='amice')
+COWL = Skin('shroud', 0, (.12, .7), over=lambda clay, cel, m, v: cel.fill(m & (clay.facet == 1), 'ink', 0))
+ALB = Skin('moult', 0, (-.1, .4, .82))
+AMICE = Skin('shroud', 0, (.3, .8, 2), group='amice')
 IVORY = Skin('moult', 1, (-.3, .1, .5, .85), group='ivory')
 MITRE = Skin('shroud', 1, (.0, .5, .9), over=mitred)
 WAX = Skin('moult', 3, (.05, .6), group='wax', line=2)
@@ -1550,12 +1577,13 @@ BRONZE = Skin('tarnish', 1, (-.1, .3, .65, .9), group='bell')
 VOTIVE = {'3': (C('votive', 1), C('votive', 2)), '4': (C('votive', 3), C('votive', 3)), '5': (C('votive', 4), C('votive', 4))}
 WICKS = [['.3.', '.4.', '343', '454', '.5.'], ['..3', '.34', '344', '454', '.5.'], ['3..', '43.', '443', '454', '.5.']]
 ABBEY = dict(KEY, z=C('ink', 1), e=(C('votive', 2), C('votive', 3)), E=(C('votive', 3), C('votive', 4)), **{c: C('moult', n) for n, c in enumerate('012345')})
-SKULL_TOP = ['..344444332.', '.34444444332', '.3zz2443zz22', '.zxxz44zxxz2', '.xxxx34xxxx2', '.zxxz34zxxz1', '.3zz344zzz32', '.23443xx3432', '..234xxx432.', '..1233443321', '...x4x4x4x1.']
-SKULL_LIT = SKULL_TOP[:4] + ['.xxEx34xxEx2', '.zxez34zxez1'] + SKULL_TOP[6:]  # the light comes only when he lifts his hand
-CHIN = ['...x3x3x3x1.', '...12333221.', '....111111..']
-AGAPE = ['...xxxxxxx1.', '...xxxxxxx1.', '...zxxxxxz1.']
-ABBOT_FACE = {'pray': SKULL_TOP + CHIN, 'wake': SKULL_LIT + CHIN, 'chant': SKULL_LIT + AGAPE + CHIN, 'gasp': SKULL_TOP + AGAPE + CHIN}
-BLESSING, OPEN = ((-2.6, 3.5), (-.9, 9.5), (.9, 9), (2.7, 4)), ((-4.6, 6), (-2.2, 9.5), (0, 10.5), (2.2, 9.5), (4.2, 7.5))
+BROW = ['..z0000z..', '.z011110z.', '.012222210', '0x133332x0', '0xxx33xxx0']
+FACES = {'dark': ['1xxxx3xxx1', '.2xxx3xx2.'], 'lit': ['1xxEx3Exx1', '.2xxx3xx2.']}  # the light comes only when he lifts his hand
+CHEEK = ['.143232x3.', '..1322x2z.', '..013321z.']
+SHUT = ['..z0x1x0z.', '..z01110z.', '...z010z..', '....zzz...']
+AGAPE = ['..z1x1x1z.', '..zxxxxxz.', '..zxxxxxz.', '..zxxxxxz.', '..z0x1x0z.', '...01110..', '....zzz...']
+ABBOT_FACE = {'pray': BROW + FACES['dark'] + CHEEK + SHUT, 'wake': BROW + FACES['lit'] + CHEEK + SHUT, 'chant': BROW + FACES['lit'] + CHEEK + AGAPE, 'gasp': BROW + FACES['dark'] + CHEEK + AGAPE}
+BLESSING, OPEN, DOOM = ((-2.4, 3), (-.8, 9), (.8, 8.5), (2.4, 3.5)), ((-4.2, 6), (-2, 9.5), (0, 10.5), (2, 9.5), (3.8, 7.5)), ((-2.2, 3), (-.6, 12.5), (1, 4), (2.4, 3.4))
 PECTORAL = ['.Y.', 'YGg', '.G.', '.g.', '.o.']
 
 
@@ -1564,10 +1592,10 @@ def finger(clay, at, aim, fingers):
     aim = np.array(aim, float) / np.linalg.norm(aim)
     out = np.cross(clay.view[2], aim)
     out = out / np.linalg.norm(out)
-    clay.ball(Joint(at), (3, 3.4, 3), IVORY)
+    clay.ball(Joint(at), (2.5, 2.9, 2.5), IVORY)
     for x, long in fingers:
         root, way = at + aim * 1.5 + out * x * .8, aim + out * x * .15
-        clay.limb([root, root + way * long * .55, root + way * long], (1.5, 1.4, 1), IVORY.like(group=None))
+        clay.limb([root, root + way * long * .55, root + way * long], (1.3, 1.3, .8), IVORY.like(group=None))
 
 
 def mitre(clay, j, flame, seed, worn=True):
@@ -1602,33 +1630,33 @@ def crozier(clay, a, b, swing):
     along = (b - a) / np.linalg.norm(b - a)
     out = np.array((1., 0, 0)) - along * along[0]
     out = out / np.linalg.norm(out)
-    clay.limb([a, b], (1.8, 1.7), POST)
+    clay.limb([a, b], (1.7, 1.6), Skin('timber', 0, (-.1, .45, .85)))
     for k in (.03, .6, .98):
         clay.ball(Joint(mix(a, b, k)), (2.7, 2.1, 2.7), BRASS)
     mid = b + out * 9.5 + along * 6
-    crook = [mid + (along * np.sin(t) - out * np.cos(t)) * (10.8 - .5 * t) for t in np.linspace(-.45, 4, 14)]
-    clay.limb([b] + crook, np.linspace(1.6, .8, 15), IVORY.like(group='crook', base=0))
+    crook = [mid + (along * np.sin(t) - out * np.cos(t)) * (10.8 - .5 * t) for t in np.linspace(-.35, 4, 10)]
+    clay.limb([b] + crook, np.linspace(1.4, .8, 11), IVORY.like(group='crook', base=0))
     for n, p in enumerate(crook[1:]):
         away = (p - mid) / np.linalg.norm(p - mid)
-        clay.ball(Joint(p), (2.3 - .08 * n,) * 3, IVORY.like(group='vertebra%d' % n))
-        clay.limb([p + away * 1.5, p + away * (4.6 - .2 * n)], (1, .5), IVORY.like(group='vertebra%d' % n))
+        clay.ball(Joint(p), (2.5 - .11 * n,) * 3, IVORY.like(group='vertebra%d' % n))
+        clay.limb([p + away * 1.5, p + away * (5 - .25 * n)], (.9, .4), IVORY.like(group='vertebra%d' % n))
     flat = np.cross(out, along)
     top = up - flat * (up @ flat)
-    j = Joint(mid + top / np.linalg.norm(top) * 7.4, turned(pitch=swing * .5)) if abs(up @ flat) < .8 else Joint(mid + (4, 5, 0), turned(pitch=1.4))  # it hangs, or it lies there
+    j = Joint(mid + top / np.linalg.norm(top) * 7.4, turned(pitch=swing * .5)) if abs(up @ flat) < .8 else Joint(mid + (4, 5, 0), turned(pitch=-1.3 * np.sign(clay.view[2][0])))  # it hangs, or it lies there with its mouth from us
     turning(clay, j.to(0, -10.5, 0), [(5.6, 0), (4.6, 1.2), (3.6, 4), (3.1, 7), (1.6, 8.8), (0, 9.4)], BRONZE)
     clay.ball(j.to(swing * 2, -11.4, 0), (1.5, 1.6, 1.5), POST)
 
 
 def abbot(clay, away, hip=(0, 0, 0), lean=.14, roll=0., twist=0., right=.66, left=(21, 54, -15), palm='bless', post=((9, 0, 29), (9, 70, 28)), face='pray', nod=.12, look=0., flame=5, lit=4, seed=0, swing=0., trail=(0, 0), sink=0.,
           askew=0., sweep=None, skull=None, fallen=None):
-    """`right`, `left`: a hand, or how far up the staff it holds it; `palm`: the left one gives a blessing, is 'open', or they are 'joined'; `flame`: how tall the fire between the horns; `lit`: how many candles burn;
+    """`right`, `left`: a hand, or how far up the staff it holds it; `palm`: the left one gives a blessing, is 'open', points at who is to be struck ('doom'), or they are 'joined'; `flame`: how tall the fire between the horns; `lit`: how many candles burn;
     `sink`: 0 he stands, 1 the cope lies empty; `askew`: how the mitre sits; `skull`, `fallen`: where that and the mitre lie in the end."""
     tall = 1 - .86 * sink
     base = np.array((trail[0] + hip[0] * .4, 1.5, trail[1] + hip[2] * .4), float)
     chest = Joint((hip[0], (52 + hip[1]) * tall, hip[2])).to(0, 0, 0, pitch=-lean, yaw=twist, roll=roll)
     wide = 1 + .3 * sink
-    bell(clay, chest(2, 3 * tall, 0), base + (4, 0, 0), (6, 8), (15 * wide, 15 * wide), ALB, 5, .1, phase=trail[0])
-    bell(clay, chest(-1, 9 * tall, 0), base + (-3, 0, 0), (6, 8), (22 * wide, 23 * wide), COPE.like(over=bordered(.74)), 7, .09, .62, 2 * np.pi - .62, .62, trail[0] * .5 + 1, .16)
+    bell(clay, chest(2, 3 * tall, 0), base + (4, 0, 0), (6, 8), (13 * wide, 13 * wide), ALB, 9, .13, phase=trail[0], cloth=WOVEN)
+    bell(clay, chest(-1, 9 * tall, 0), base + (-3, 0, 0), (6, 8), (19 * wide, 20 * wide), COPE.like(over=bordered(.64)), 7, .14, .54, 2 * np.pi - .54, .42, trail[0] * .5 + 1, .22, WOVEN)
     shafts = [np.array(p, float) for p in post]
     ends = []
     for n, (k, at) in enumerate(((1, right), (-1, left))):
@@ -1657,7 +1685,7 @@ def abbot(clay, away, hip=(0, 0, 0), lean=.14, roll=0., twist=0., right=.66, lef
         if np.isscalar(at) or palm == 'joined':
             hand(clay, wrist + clay.view[2] * 2, (0, 1, 0) if palm == 'joined' else shafts[1] - shafts[0], IVORY, .1 * (palm == 'joined'), 1.1)
         else:
-            finger(clay, wrist, *((wrist - elbow + (0, 6, 0), OPEN) if palm == 'open' else ((0, 1, 0), BLESSING)))
+            finger(clay, wrist, *{'open': (wrist - elbow + (0, 6, 0), OPEN), 'doom': (wrist - elbow + (0, -9, 0), DOOM), 'bless': ((0, 1, 0), BLESSING)}[palm])
     if sink < .8:
         clay.ball(chest.to(-1, 4 * tall, 0), (8.6, 5.5, 12.5), COPE)
         bell(clay, chest(2, 14, 0), chest(0, 7, 0), (6.5, 7), (8.5, 11), AMICE, 5, .1)
@@ -1668,12 +1696,12 @@ def abbot(clay, away, hip=(0, 0, 0), lean=.14, roll=0., twist=0., right=.66, lef
     head = Joint(chest(4, 13, 0), turned(yaw=look, pitch=-nod - lean * .5)).to(3, 8, 0) if skull is None else Joint(skull, turned(pitch=-.5, roll=.5))
     if skull is None:
         clay.limb([chest(1, 8, 0), head(-1, -5, 0)], (2.6, 2.4), IVORY)
-    clay.ball(head.to(-1, 1.5, 0), (6.4, 6.6, 6.2), IVORY)
-    clay.ball(head.to(2, -5, 0), (4.4, 4.6, 4.6), IVORY)
-    if face in ('chant', 'gasp'):
-        clay.ball(head.to(1.5, -9, 0), (4, 3, 4), IVORY)
+    clay.ball(head.to(-1, 1.5, 0), (5.2, 6.2, 4.6), IVORY.like(base=0))
+    clay.ball(head.to(1.4, -5, 0), (3.4, 4.4, 3), IVORY.like(base=0))
+    if skull is None:  # his cowl, and the dark it keeps round his face
+        bell(clay, head(-1.5, 8, 0), head(-3, -10, 0), (5, 6), (8.4, 10), COWL, 6, .08, .8, 2 * np.pi - .8, .5, cloth=WOVEN)
     if not away or skull is not None:
-        clay.face(head(6.4, 0, 0), ABBOT_FACE[face], ABBEY, near=7, mid=(6, 5))
+        clay.face(head(6, 0, 0), ABBOT_FACE[face], ABBEY, near=8, mid=(5, 6))
     mitre(clay, head.to(-1, 6, 0, pitch=askew, roll=askew * .7) if fallen is None else Joint(fallen, turned(yaw=.5, pitch=-1.45, roll=.2)), flame, seed, fallen is None)
     crozier(clay, *shafts, swing)
     if sweep:
@@ -1700,10 +1728,11 @@ def abbot_pose(anim, i, away):
         b = (-1.6, 0, 1, -1.6, 0, 1)[i]
         return dict(hip=(0, b, (1.4, .8, 0, -1.4, -.8, 0)[i]), roll=(.05, .03, 0, -.05, -.03, 0)[i], lean=.18, twist=-.1 * c, post=((10 + 9 * c, up, 29), (9 + 4 * c, 70 + up * .9, 28)), left=(19, 50 + b, -11), face='wake', seed=i,
                     swing=(-.6, 0, .6, .8, 0, -.6)[i], trail=(-3 - 2 * abs(np.sin(go)), (-1, -.6, 0, 1, .6, 0)[i]))
-    if anim == 'windup':  # the bell goes up, his other hand after it, and the flame stands tall
-        return [dict(hip=(-1, -3, 0), lean=.26, nod=.3, post=((8, 5, 30), (8, 75, 28)), left=(22, 40, -17), flame=3, swing=-.4),
-                dict(lean=.04, nod=-.05, post=((-1, 22, 36), (4, 91, 30)), left=(18, 76, -29), palm='open', face='wake', flame=6, seed=1, swing=.6),
-                dict(hip=(0, 2, 0), lean=-.12, nod=-.2, post=((-7, 40, 38), (1, 108, 30)), left=(10, 94, -35), palm='open', face='chant', flame=10, seed=2, swing=-.5)][i]
+    if anim == 'windup':  # the bell goes back behind his head, the flame stands tall, and one finger says where
+        you = (54, 30, 4) if away else (36, 42, -20)
+        return [dict(hip=(-1, -3, 0), lean=.26, nod=.3, post=((8, 5, 30), (8, 75, 28)), left=(24, 40, -15), flame=3, swing=-.4),
+                dict(hip=(-2, 0, 0), lean=.06, nod=.1, post=((-2, 42, 38), (-10, 104, 44)) if away else ((-6, 32, 34), (-12, 100, 26)), right=.45, left=mix((24, 40, -15), you, .7), palm='doom', face='wake', flame=6, seed=1, swing=.6),
+                dict(hip=(-4, 2, 0), lean=-.06, nod=.16, post=((-4, 62, 40), (-24, 122, 52)) if away else ((-14, 52, 32), (-30, 113, 16)), right=.3, left=you, palm='doom', face='chant', flame=10, seed=2, swing=-.5)][i]
     if anim == 'attack':
         return [dict(hip=(3, 0, 0), lean=.2, nod=0, post=((-4, 62, 20), (44, 100, 10)), right=.25, left=.52, face='chant', flame=8, seed=3, swing=-1.4, sweep=((-2, 122, 32), (56, 106, 8), (4, 56, 14))),
                 dict(hip=(6, -5, 0), lean=.55, nod=.1, post=((2, 44, 14), (52, 12, 4)), right=.14, left=.42, face='chant', flame=7, seed=4, swing=1.2, trail=(-3, 0), sweep=((46, 104, 12), (64, 12, 4), (4, 46, 8))),
@@ -1723,9 +1752,12 @@ def abbot_pose(anim, i, away):
             dict(ends, seed=2), dict(ends, seed=0)][i]
 
 
+# Over the roofs: his wings beat, up as he is hurt and before he roars, out as he roars.
+FLY = {'at': 17, 'frames': 4, 'fps': 9, 'loop': True, 'played': [[1, 1], [0, 1], [2, 1], [3, 2], [2, 1], [0, 1]]}
 # name: painter, poses, cell, foot, yaw towards us and away, body, lift
 KINDS = {'hollow_king': (king, king_pose, (144, 128), (72, 112), (.95, -.9), [48, 36, 48, 76], 0),
          'fafnyr': (dragon, fafnyr_pose, (208, 144), (104, 126), (.6, -.6), [60, 60, 90, 66], 0),
+         'fafnyr_free': (partial(dragon, free=True), fafnyr_pose, (208, 144), (104, 126), (.6, -.6), [60, 60, 90, 66], 0),
          'tidecaller': (tidecaller, tide_pose, (128, 128), (64, 106), (.95, -.9), [32, 48, 64, 62], 0),
          'rimefang': (rimefang, rime_pose, (160, 128), (80, 108), (.6, -.6), [38, 48, 84, 58], 0),
          'greymaw': (greymaw, wolf_pose, (160, 128), (80, 108), (.6, -.6), [42, 48, 76, 58], 0),
@@ -1769,7 +1801,7 @@ def facts(lines, lamps):
         at += n
     for name, line in lines.items():
         _, _, cell, foot, _, body, lift = KINDS[name]
-        about[name] = {'cell': cell, 'foot': foot, 'rows': ['towards', 'away'], 'columns': columns, 'body': body, 'lift': lift, 'stride': 7}
+        about[name] = {'cell': cell, 'foot': foot, 'rows': ['towards', 'away'], 'columns': dict(columns, fly=FLY) if 'fafnyr' in name else columns, 'body': body, 'lift': lift, 'stride': 7}
         if line:
             about[name]['line'] = line
         if name in lamps:

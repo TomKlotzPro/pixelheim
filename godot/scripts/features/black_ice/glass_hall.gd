@@ -14,10 +14,11 @@ extends SecondHalf
 ## round goes home, and it sleeps round the stub of candle the hero lit from
 ## it, on this visit and every later one.
 
-## Its bed before the ribs, and the candle by its nose, in pixels.
+## Its bed before the ribs, and the candle between its paws, in pixels: just
+## where its picture still holds the lantern the hero took home.
 const NEST := Vector2(28.0, 14.9) * 16.0
-const CANDLE := Vector2(-24, 9)
-const SNORE := Vector2(-20, -26)
+const CANDLE := Vector2(4, 4)
+const SNORE := Vector2(-34, -30)
 ## The picture of its fall it sleeps in: curled up.
 const LIES := 5
 const CRAWL_S := 1.4
@@ -108,7 +109,6 @@ func _sleep(crawls: bool) -> void:
 	candle.texture = BossRoomArt.texture("candle")
 	candle.position = NEST + CANDLE
 	candle.material = Lights.unshaded()
-	add_child(candle)
 	var glow := Sprite2D.new()
 	glow.texture = Lights.glow_texture(34, Lights.FIRE, 0.4, 6, true)
 	glow.material = Lights.glow()
@@ -120,6 +120,7 @@ func _sleep(crawls: bool) -> void:
 	bed.add_child(EnemyDrawing.sleeper(boss(), "left", LIES))
 	bed.add_child(EnemyDrawing.sleep_cue(SNORE))
 	add_child(bed)
+	add_child(candle)
 	if crawls:
 		bed.create_tween().tween_property(bed, "position", NEST, CRAWL_S).set_trans(Tween.TRANS_SINE)
 

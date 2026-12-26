@@ -28,6 +28,7 @@ from desk_art import (AND, BRASS, CARD, DUSKY, LEATHER, LINE, LINEN, OR, RED, SU
 OUT = "assets/ui/hud"
 DOLL = "assets/ui/book/doll"
 BEASTS = "assets/ui/book/beasts"
+WORLD = "assets/world/bosses"
 SCALE = 2
 
 INK = hx("2b1a10")
@@ -221,22 +222,38 @@ def ranks() -> None:
 # The middle of each beast's face in its picture for the bestiary
 # (tools/beasts/): what looks out of the medallion by the boss's tube.
 FACES = {
-    "boneknight": (57, 24), "crab": (56, 42), "cutthroat": (35, 36), "dragon": (36, 66), "frost_drake": (74, 26), "frost_mammoth": (32, 46),
+    "boneknight": (57, 24), "crab": (56, 42), "cutthroat": (35, 36), "frost_drake": (74, 26), "frost_mammoth": (32, 46),
     "frost_wolf": (69, 28), "ghost": (24, 30), "goblin": (52, 24), "goblin_digger": (60, 40), "goblin_spear": (46, 42), "golem": (60, 38),
     "hollow_guard": (48, 32), "imp": (46, 31), "iron_demon": (53, 28), "king_slime": (69, 43), "mimic": (53, 36), "orc": (54, 44), "pirate": (33, 26),
     "pirate_captain": (54, 32), "pirate_gunner": (54, 30), "shade": (52, 52), "skeleton": (50, 24), "slime": (36, 28), "troll": (56, 32),
     "turncoat": (42, 24), "turncoat_bowman": (56, 25), "wendigo": (37, 27), "wolf": (28, 44), "wyvern": (74, 58), "yeti": (64, 30),
 }
+# Where a named foe's head is on the first cell of its own sheet in the world,
+# what shines of it over it. Fafnyr is the only dragon.
+BOSSES = {
+    "greymaw": (110, 80), "drowned_knight": (79, 64), "cinderjaw": (90, 70), "mossback": (85, 86), "gulp": (78, 76), "tidecaller": (67, 66),
+    "seam_warden": (82, 76), "hollow_captain": (75, 50), "rimefang": (118, 62), "grimshade": (82, 66), "bone_abbot": (87, 70),
+    "hollowmother": (98, 68), "ironheart": (78, 68), "hollow_king": (83, 54), "fafnyr": (152, 62),
+}
 
 
 def foes() -> None:
-    """Each beast's head, cut to the medallion's window."""
-    window = disc((ROUND, ROUND), MID, MID, WINDOW)
-    for name, (x, y) in FACES.items():
-        img = sheet(ROUND, ROUND)
-        img.paste(Image.open(os.path.join(BEASTS, name + ".png")).convert("RGBA"), (ROUND // 2 - x, ROUND // 2 - y))
-        img.putalpha(AND(img.getchannel("A"), window))
-        save(img, "foe/" + name)
+    """Each foe's head, cut to the medallion's window: its kind's from the
+    codex's page, a named one's from its sheet in the world."""
+    with open(os.path.join(WORLD, "bosses.json"), encoding="utf-8") as f:
+        cells = {name: line["cell"] for name, line in json.load(f).items()}
+    for name, at in FACES.items():
+        head(name, Image.open(os.path.join(BEASTS, name + ".png")).convert("RGBA"), at)
+    for name, at in BOSSES.items():
+        body, lit = (Image.open(os.path.join(WORLD, name + end)).convert("RGBA").crop((0, 0, *cells[name])) for end in (".png", "_lit.png"))
+        head("dragon" if name == "fafnyr" else name, Image.alpha_composite(body, lit), at)
+
+
+def head(name: str, drawn: Image.Image, at: tuple) -> None:
+    img = sheet(ROUND, ROUND)
+    img.paste(drawn, (ROUND // 2 - at[0], ROUND // 2 - at[1]))
+    img.putalpha(AND(img.getchannel("A"), disc((ROUND, ROUND), MID, MID, WINDOW)))
+    save(img, "foe/" + name)
 
 
 # --- tubes ------------------------------------------------------------------

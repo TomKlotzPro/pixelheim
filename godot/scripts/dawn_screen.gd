@@ -317,9 +317,9 @@ func _fafnyr() -> void:
 	var frames := PunyArt.frames(PunyArt.monster("dragon"))
 	_shadow = AnimatedSprite2D.new()
 	_shadow.sprite_frames = frames
-	_shadow.play(PunyArt.pick(frames, "walk", "left"))
+	_shadow.play(PunyArt.pick(frames, "fly", "left"))
 	_shadow.modulate = Color(0, 0, 0, 0.42)
-	_shadow.scale = Vector2.ONE * 4.0
+	_shadow.scale = Vector2.ONE * CameraRig.ZOOM
 	_shadow.position = Vector2(1500, 160)
 	add_child(_shadow)
 	move_child(_shadow, 1)

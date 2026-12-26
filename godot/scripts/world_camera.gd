@@ -36,6 +36,11 @@ const CAMERA_EASE := 8.0
 ## A crit or a killing blow punches it (PIX-226); not with reduced motion.
 const PUNCH := 3.0
 const PUNCH_EASE := 16.0
+## How far up the view goes, at most, to keep a towering boss's head in it
+## while they fight (_head_room), in world pixels, and how fast.
+const LOOK_UP := 30.0
+const LOOK_EASE := 2.5
+var _look_up := 0.0
 ## The hero's position after the last two physics ticks (recorded after the
 ## hero has moved, see _physics_process), so the camera can stand exactly
 ## where the hero is drawn this frame.
@@ -190,6 +195,7 @@ func cut() -> void:
 	_hero_tick_from = player.position
 	_hero_tick_to = player.position
 	_punch = Vector2.ZERO
+	_look_up = 0.0
 	_lag_shown = Vector2.INF
 	if camera != null:
 		_camera_at = player.position + Vector2(0, frame_lift())
@@ -231,7 +237,20 @@ func _follow_hero(delta: float) -> void:
 		lag = Vector2(lag_step(lag.x, _lag_shown.x, moved.x), lag_step(lag.y, _lag_shown.y, moved.y))
 	_lag_shown = lag
 	_hero_px = hero_px
-	camera.global_position = (hero_px - lag + (_punch * pixels_per_unit).round()) / pixels_per_unit
+	_look_up = lerpf(_look_up, _head_room(), 1.0 - exp(-LOOK_EASE * delta))
+	var up := Vector2(0, roundf(_look_up * pixels_per_unit))
+	camera.global_position = (hero_px - lag - up + (_punch * pixels_per_unit).round()) / pixels_per_unit
+
+
+## How far the view must go up for the head of the boss on the bar to stand
+## under it: the tallest reach past the screen's top from two cells away.
+func _head_room() -> float:
+	var bar: BossBar = world.hud.boss_bar if world.hud != null else null
+	if bar == null or not bar.following() or not is_instance_valid(bar.target):
+		return 0.0
+	var foe := bar.target as Enemy
+	var under := world.player.position.y + frame_lift() - (360.0 - bar.plate.get_rect().end.y) / camera.zoom.y
+	return clampf(under - (foe.position.y + foe.drawing.crown), 0.0, LOOK_UP)
 
 
 ## The camera's lag behind the hero this frame on one axis, in screen

@@ -200,4 +200,5 @@ def grimshade_pose(anim, i):
 
 
 if __name__ == '__main__':
-    sheet('grimshade', grimshade, grimshade_pose)
+    # The lamps on its chain light again as the cloak falls: one light for the three of them.
+    sheet('grimshade', grimshade, grimshade_pose, lamp=({25: [88, 110, 'warm'], 26: [88, 110, 'warm']}, {25: [95, 106, 'warm'], 26: [95, 106, 'warm']}))

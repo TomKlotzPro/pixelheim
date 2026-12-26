@@ -276,9 +276,12 @@ func test_he_waits_behind_the_hero_until_a_named_foe_misses() -> void:
 	him._physics_process(Companion.HELD_OFF)
 	assert_has(GameState.progression.story_seen, Company.SAID % "held_off", "waited a while, he says so after")
 	foe.open = true
+	# As near as his wheel reaches it from, however wide it is.
+	var side := Enemy.body_of(foe.fighter).x / 2.0 + Companion.REACH + 1.0
 	for tick in 30:
-		him._physics_process(1.0 / 60.0)
-	assert_lt(him.global_position.distance_to(foe.global_position), 28.0, "it missed: at its side")
+		if him.global_position.distance_to(foe.global_position) > side:
+			him._physics_process(1.0 / 60.0)
+	assert_lte(him.global_position.distance_to(foe.global_position), side, "it missed: at its side")
 
 
 # --- Falling and getting up ----------------------------------------------------------

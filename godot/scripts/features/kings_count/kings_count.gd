@@ -22,7 +22,9 @@ const GILT := {"goblet": Color(1.2, 1.6, 0.65), "plate": Color(1.15, 1.35, 0.8)}
 const COINS: Array[Vector2] = [Vector2(-13, -3), Vector2(13, -3), Vector2(0, -5), Vector2(-7, 3), Vector2(8, 3)]
 const PLACES: Array[Vector2] = [Vector2(-1, -17), Vector2(-14, -13), Vector2(12, -13), Vector2(-23, -5), Vector2(22, -5)]
 const OVERHEAD := Vector2(0, -36)
-const SNORE := Vector2(9, -34)
+## Asleep on top of it: sunk to the knees in his gold, a "Z" by his crown.
+const ATOP := Vector2(0, -16)
+const SNORE := Vector2(25, -58)
 ## The picture of his fall he sleeps in: sunk in his robe, the crown on.
 const LIES := 3
 const ROLL_S := 0.5
@@ -346,7 +348,10 @@ func _sleep(slides: bool) -> void:
 		(things[index]["node"] as Node2D).visible = false
 		_heap[index].visible = true
 	_pile_glint.visible = false
-	_gold.add_child(EnemyDrawing.sleeper(_boss(), "right", LIES))
+	var king := EnemyDrawing.sleeper(_boss(), "right", LIES)
+	king.position = ATOP
+	_gold.add_child(king)
+	_gold.move_child(king, 0)
 	_gold.add_child(EnemyDrawing.sleep_cue(SNORE))
 	var bed := MapView.center(_cell(_numbers()["bed"]))
 	if slides:

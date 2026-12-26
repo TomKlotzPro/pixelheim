@@ -69,8 +69,6 @@ const STRIP_HEAD := 6
 const LINE_ROOM := 900.0
 const KEY_INK := UiStyle.WOOD_DARK
 const STRIP_S := 0.35
-## How far a heavy step carries one on foot in its idle frames, in pixels.
-const STRIDE := 12.0
 ## A dream's look: what the corners fall into, and how far.
 const DREAM := Color("0b0720")
 const DREAM_EDGE := 0.92
@@ -906,7 +904,6 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	for i in range(1, points.size()):
 		lengths.append(lengths[-1] + points[i - 1].distance_to(points[i]))
 	var anim := String(step.get("anim", "walk"))
-	var ground := sprite.position.y
 	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
 		var along := lengths[-1] * (0.0 if apart else share)
 		var leg := 1
@@ -914,10 +911,6 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 			leg += 1
 		var way := points[leg] - points[leg - 1]
 		body.position = points[leg - 1] + way.normalized() * (along - lengths[leg - 1])
-		# On foot in its idle frames (a dragon's walk is its wings): a pixel
-		# up and down at each stride.
-		if anim == "idle":
-			sprite.position.y = ground - size * roundf(absf(sin(along / STRIDE * PI)))
 		var dir := ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")
 		var wanted := PunyArt.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
 		if sprite.animation != wanted:
@@ -1012,14 +1005,16 @@ func _cast_member(monster_id: String) -> Control:
 	row.add_theme_constant_override("separation", 24)
 	var spec := PunyArt.monster(monster_id)
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(96, 64)
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(spec)
 	sprite.play(PunyArt.pick(sprite.sprite_frames, "walk", "down"))
-	# Twice its size, but the great ones: those fill their place at once.
-	var zoom := 2.0 if Ink.used(sprite.sprite_frames.get_frame_texture(sprite.animation, 0)).size.y <= 32 else 1.0
+	# Twice its size, but the great ones: those fill their place at once, and
+	# the dragon has a place as big as he is.
+	var ink := Vector2(Ink.used(sprite.sprite_frames.get_frame_texture(sprite.animation, 0)).size)
+	var zoom := 2.0 if ink.y <= 32 else 1.0
+	holder.custom_minimum_size = (ink * zoom + Vector2(0, 4)).max(Vector2(96, 64))
 	sprite.scale = Vector2.ONE * zoom
-	sprite.position = Vector2(48, 62 - FigureArt.feet(spec) * zoom)
+	sprite.position = Vector2(holder.custom_minimum_size.x / 2.0, holder.custom_minimum_size.y - 2 - FigureArt.feet(spec) * zoom)
 	holder.add_child(sprite)
 	row.add_child(holder)
 	var name := UiStyle.label(String(Bestiary.monster(monster_id)["name"]), 18, UiStyle.CREAM)

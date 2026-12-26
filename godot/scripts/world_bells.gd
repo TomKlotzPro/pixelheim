@@ -555,6 +555,7 @@ func _slump(enemy: Node) -> void:
 	var sprite: AnimatedSprite2D = enemy.sprite
 	if enemy.level_tag != null:
 		enemy.level_tag.visible = false
+	sprite.play(PunyArt.pick(sprite.sprite_frames, "death", "down"))
 	sprite.speed_scale = 0.35
 	sprite.modulate = Color(0.78, 0.74, 0.76)
 	enemy.process_mode = Node.PROCESS_MODE_ALWAYS

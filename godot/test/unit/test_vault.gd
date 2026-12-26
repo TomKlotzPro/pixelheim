@@ -192,7 +192,7 @@ func test_fafnyr_shows_the_hoard_he_hated() -> void:
 	var scene: Array = Cutscene.scenes()[Vault.FIRST_WORD]
 	var said: Array = scene.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption").map(func(step: Dictionary) -> String: return step["text"])
 	assert_true(said.any(func(line: String) -> bool: return line.contains("It's all corners.")), "Take it. It's all corners.")
-	assert_true(scene.any(func(step: Dictionary) -> bool: return step["kind"] == "actor" and String(step["sheet"]).contains("Dragon")), "Fafnyr himself")
+	assert_true(scene.any(func(step: Dictionary) -> bool: return step["kind"] == "actor" and step["sheet"] == "bosses/fafnyr_free"), "Fafnyr himself, his collar off")
 	state.mark_seen(Vault.FIRST_WORD)
 	assert_eq(Vault.first_word(door, state.progression), "", "once")
 

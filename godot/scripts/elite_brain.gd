@@ -25,6 +25,8 @@ const KEPT_OFF := 4.0
 ## The share of its health where a named monster's second act begins: the
 ## boss bar's notch (PIX-624).
 const ACT_AT := 0.5
+## How much higher its own fires burn from there on (EnemyDrawing.burn).
+const ACT_BURN := 1.4
 ## The sheen of a raised guard.
 const GUARD := Color(0.7, 0.85, 1.4)
 const GUARD_RIM := Color(0.55, 0.8, 1.0)
@@ -136,6 +138,7 @@ func _check_act() -> void:
 	if acted or not act_due(enemy.named, float(enemy.fighter["hp"]) / maxf(1.0, float(enemy.fighter["maxHp"]))):
 		return
 	acted = true
+	enemy.drawing.burn(ACT_BURN)
 	var act: Dictionary = enemy.named["act"]
 	# Said as it roars, before its act's first move (PIX-633: it waited 10 s
 	# behind the floor's line and its « seen » line).

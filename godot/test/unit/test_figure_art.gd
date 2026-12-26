@@ -68,7 +68,7 @@ func test_a_folded_sheet_is_the_same_figure() -> void:
 	for column in 4:
 		folded.blit_rect(whole, Rect2i(column * SIZE, 0, SIZE, SIZE * 2), Vector2i(column % 2 * SIZE, column / 2 * SIZE * 2))
 	var sheet := ImageTexture.create_from_image(folded)
-	var frames := FigureArt.cut(sheet, PunyArt._mirrored(sheet), {
+	var frames := FigureArt.cut(sheet, PunyArt.mirrored(sheet), {
 		"cell": [SIZE, SIZE], "foot": [4, 7], "line": 2, "rows": ["towards", "away"], "columns": {
 			"idle": {"at": 0, "frames": 1, "fps": 4, "loop": true}, "walk": {"at": 1, "frames": 2, "fps": 9, "loop": true},
 		},

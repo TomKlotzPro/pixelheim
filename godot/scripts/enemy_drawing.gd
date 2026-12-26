@@ -59,6 +59,14 @@ const AURA_WHITE := 0.15
 const LIMELIGHT_ENERGY := 0.6
 const LIMELIGHT_REACH := 1.6
 const SHINE_SHADER := preload("res://shaders/fighter_lit.gdshader")
+## The lamp a boss carries, or the fire in its ribs, by the word its picture
+## has for it (FigureArt's "lamp"): a dead one lights nothing. Low as it
+## stands or walks, whole as it winds up and strikes: seen from far off.
+const LAMPS := {"cold": Color(0.42, 0.8, 1.0), "votive": Color(0.7, 0.48, 1.0), "warm": Lights.LANTERN}
+const LAMP_REACH := 84.0
+const LAMP_ENERGY := 0.9
+const LAMP_LOW := 0.45
+const LAMP_WHOLE: Array[String] = ["windup", "attack", "roar", "death"]
 
 ## The enemy it draws for: every node here is a child of it.
 var foe: Enemy
@@ -104,6 +112,9 @@ var shine: AnimatedSprite2D
 var shadow: Sprite2D
 var aura: PointLight2D
 var limelight: PointLight2D
+var lamp: PointLight2D
+## How high its own fires burn: more in its second half (burn).
+var burning := 1.0
 static var _shadows := {}
 static var _auras := {}
 
@@ -534,6 +545,39 @@ func _weigh() -> void:
 	limelight.range_item_cull_mask = Lights.OWN
 	foe.sprite.light_mask |= Lights.OWN
 	foe.add_child(limelight)
+	if FigureArt.ours(foe.art) and FigureArt.about(foe.art["sheet"]).has("lamp"):
+		lamp = Lights.make(Vector2.ZERO, LAMP_REACH, Color.WHITE, 0.0, true)
+		foe.sprite.add_child(lamp)
+		foe.sprite.frame_changed.connect(_carry_lamp)
+		foe.sprite.animation_changed.connect(_carry_lamp)
+		_carry_lamp()
+
+
+## Its lamp's light where the picture shown holds the lamp.
+func _carry_lamp() -> void:
+	var sprite := foe.sprite
+	# None for a moment, a longer movement's frame kept into a shorter one.
+	var picture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	var held: Array = picture.get_meta(&"lamp", []) if picture != null else []
+	var lit: bool = not held.is_empty() and LAMPS.has(held[1])
+	lamp.set_meta("unlit", not lit)
+	if lit:
+		lamp.position = held[0] + sprite.offset
+		lamp.set_meta("tint", LAMPS[held[1]])
+		lamp.set_meta("energy", LAMP_ENERGY * burning * (1.0 if sprite.animation.get_slice("_", 0) in LAMP_WHOLE else LAMP_LOW))
+
+
+## Its second half (a named one's act, each of Fafnyr's phases): what shines
+## of it and its own light burn `higher` than at first.
+func burn(higher: float) -> void:
+	burning = higher
+	if shine != null:
+		shine.modulate = Color(higher, higher, higher, shine.modulate.a)
+	if aura != null:
+		aura.set_meta("energy", AURA_ENERGY * higher)
+		limelight.set_meta("energy", LIMELIGHT_ENERGY * higher)
+	if lamp != null:
+		_carry_lamp()
 
 
 ## A boss's glow `reach` world pixels either side and half that before and
@@ -867,5 +911,7 @@ func dissolve() -> void:
 		shine.create_tween().tween_property(shine, "modulate:a", 0.0, Juice.DISSOLVE_SECONDS)
 	if aura != null:
 		var light := aura
-		light.create_tween().tween_method(func(energy: float) -> void: light.set_meta("energy", energy), AURA_ENERGY, 0.0, Juice.DISSOLVE_SECONDS)
+		light.create_tween().tween_method(func(energy: float) -> void: light.set_meta("energy", energy), AURA_ENERGY * burning, 0.0, Juice.DISSOLVE_SECONDS)
 		limelight.set_meta("unlit", true)
+	if lamp != null:
+		lamp.set_meta("unlit", true)
