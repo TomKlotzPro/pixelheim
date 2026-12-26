@@ -19,11 +19,11 @@ extends MapLayer
 ## waystation (Blackiron's, Greyhold's) so they half mend as a ring grows;
 ## every frame, cart and fence lies past the widest ring's reach and stays
 ## burnt (a piece laid on healed ground would mend as well: the char gone,
-## the wood weathered, a floor gone). The Medieval Age's log fence
-## (PunyProps.FENCE, joined to the posts beside it) and its kegs and crates
-## are the pack's, and its young tree; so is the sooty floor, which without
-## a frame round it read as a bare grey rectangle in the ash. The dead trees
-## and the charred logs are AshArt's and the handcart HamletArt's.
+## the wood weathered, a floor gone). The fence (PunyProps.fence, joined to
+## the posts beside it), its barrels, crates and cart are our own things
+## (WorldArt) and the young tree the pack's; the sooty floor without a frame
+## round it read as a bare grey rectangle in the ash. The dead trees and the
+## charred logs are AshArt's.
 ## What stands blocks open ground only, never a road, a portal, a pack's
 ## home, a chest or a way (Hamlet.fits, piece by piece in order: no way
 ## closed), and keeps clear of every waystation's and signpost's cell

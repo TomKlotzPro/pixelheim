@@ -646,7 +646,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/grown_looks.gd` — How each grown foe is drawn (GrownArt): its own stuff in place of its kind's colours, and what the story puts on it.
 - `scripts/grown_pen.gd` — What draws on one frame of a grown foe (GrownArt)
 - `scripts/hamlet.gd` — Each settlement beyond Pixelheim its own (PIX-313, the audit's « bare and all alike »: Saltmere's long thatch slabs on an empty lawn, the same slate cottage at Greyhold, the Frostgate, Blackiron and the mountain, no fence, garden, net or boat, no smoke by day, and barrels as tall as the villagers beside them), and Morvax's smithy at the top of the mountain road (PIX-312: the stock cottage, no chimney, no fire).
-- `scripts/hamlet_art.gd` — What the settlements beyond Pixelheim are dressed in that Shade's sheets don't draw (PIX-313), and the story's last set pieces (PIX-312)
+- `scripts/hamlet_art.gd` — The things the world is dressed in, by name (PIX-313)
 - `scripts/harness.gd` — The agent verification harness, loaded only for `--screenshot` runs (world.gd adds it; it never ships in play)
 - `scripts/harness_boot.gd` — The screenshot harness's boot (PIX-357): a `--screenshot` run's throwaway hero and settings, and the presets its flows ask for before the first map is drawn (`--town-tier`, `--built`, `--bells`...).
 - `scripts/harness_flags.gd` — The screenshot harness's flags (PIX-262), every one in a single table: its name, what it takes and what it does.
@@ -688,7 +688,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/map_layers/ground_layer.gd` — The open air's ground (PunyTerrain, KeptGround, PIX-269, PIX-305, PIX-307)
 - `scripts/map_layers/map_layer.gd` — One kind of what MapView draws, in a script of its own (PIX-359)
 - `scripts/map_layers/patches_layer.gd` — What lies on the ground to be picked, and the post boxes as they stand (PIX-143, PIX-250, PIX-286, PIX-320)
-- `scripts/map_layers/props_layer.gd` — Shade's props standing outdoors, the street lamps among them (PunyProps, LampArt, PIX-163, PIX-311)
+- `scripts/map_layers/props_layer.gd` — What stands outdoors where the map says so, the street lamps among it (PunyProps, LampArt, PIX-163, PIX-311)
 - `scripts/map_layers/rooms_layer.gd` — Inside, Shade's rooms from the Medieval Age pack (PunyInterior, PIX-133, PIX-163)
 - `scripts/map_layers/ruins_layer.gd` — The old stone ruins in the open (Ruins, RuinArt, PIX-381) and the walls still standing there (StoneWalls, PIX-386)
 - `scripts/map_layers/settlements_layer.gd` — Each settlement's set dressing, what the Post's routes put up, chimney smoke and the village seen far off (Hamlet, Routes, PIX-248, PIX-313, PIX-322)
@@ -713,7 +713,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/puny_art.gd` — Who wears which of Shade's CC0 sheets (assets/puny, PIX-130), and how each sheet family is laid out.
 - `scripts/puny_dungeon.gd` — Shade's Puny Dungeon (assets/puny/dungeon, CC0, PIX-130)
 - `scripts/puny_interior.gd` — The rooms behind the town's doors in Shade's Puny World Medieval Age (PIX-133), the way his sample cottages and smithy are furnished
-- `scripts/puny_props.gd` — What stands on the outdoor ground, in Shade's Puny World Medieval Age (PIX-137)
+- `scripts/puny_props.gd` — What stands on the outdoor ground where a map says so (PIX-137)
 - `scripts/puny_sheet.gd` — One of Shade's 16px tilesets with its Tiled tileset (.tsx)
 - `scripts/puny_terrain.gd` — Shade's Puny World overworld (assets/puny/world, CC0, PIX-130) drawn over the web game's maps.
 - `scripts/puny_town.gd` — The town's buildings from Shade's Puny World Medieval Age (PIX-133)
