@@ -943,36 +943,6 @@ static func _smoulder(view: MapView, rect: Rect2i, wet := -1.0) -> void:
 		_fire_air(view, "", Rect2(rect.position * TILE, rect.size * TILE).grow(-8), preload("res://shaders/fire_coals.gdshader"), 0, {"share": 0.025, "seed": float(rect.position.x % 7)})
 
 
-## Smoke and embers over a burnt house (PIX-146): pixel motes drifting up
-## from its footing, the embers quicker and fewer. Still with Reduce motion.
-static func _add_smoke(view: MapView, rect: Rect2i) -> void:
-	if GameState.settings.reduce_motion:
-		return
-	var middle := Vector2(rect.position * TILE) + Vector2(rect.size * TILE) / 2.0
-	var extents := (Vector2(rect.size * TILE) / 2.0 - Vector2(10, 10)).max(Vector2(3, 3))
-	for ember: bool in [false, true]:
-		var motes := _still(CPUParticles2D.new())
-		motes.position = middle
-		motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-		motes.emission_rect_extents = extents
-		motes.amount = 4 if ember else 12
-		motes.lifetime = 1.6 if ember else 3.5
-		motes.direction = Vector2.UP
-		motes.spread = 20.0
-		motes.gravity = Vector2(3, -4)
-		motes.initial_velocity_min = 10.0 if ember else 5.0
-		motes.initial_velocity_max = 18.0 if ember else 10.0
-		motes.scale_amount_min = 1.0 if ember else 2.0
-		motes.scale_amount_max = 1.0 if ember else 3.0
-		var fade := Gradient.new()
-		fade.set_color(0, Color(1.0, 0.55, 0.15, 0.95) if ember else Color(0.32, 0.3, 0.3, 0.55))
-		fade.set_color(1, Color(1.0, 0.3, 0.05, 0.0) if ember else Color(0.4, 0.38, 0.38, 0.0))
-		motes.color_ramp = fade
-		motes.z_index = 6
-		motes.add_to_group("decor")
-		view.props.add_child(motes)
-
-
 ## Iva's tent pitched on the map as it stands (PIX-253 step 9, the Night of
 ## Bells: on the square's edge), `cell` its west cell: drawn among the
 ## actors, its cells blocked, gone with the visit.

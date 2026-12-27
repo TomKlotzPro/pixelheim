@@ -333,6 +333,7 @@ static func _freeze(view: MapView, tiles: TileSet) -> bool:
 				var block := (cell + corner) / MapView.LIGHT_BLOCK
 				layer.set_cell(block, 0, block)
 	view.dungeon_ground.add_child(layer)
+	view.dungeon_ground.add_child(IceMirror.new(view))
 	return true
 
 

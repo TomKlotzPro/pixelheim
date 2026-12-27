@@ -112,7 +112,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - The plan only reads the map, and never changes it.
 - What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk. Redraw whatever looks back (an eye, a mask, a grin).
-- An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`.
+- An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
 ## A tent and its camp
