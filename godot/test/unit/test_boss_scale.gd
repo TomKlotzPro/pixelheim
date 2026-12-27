@@ -127,8 +127,9 @@ func test_what_a_blade_hits_of_a_boss_is_its_body() -> void:
 
 func test_an_elites_box_is_as_big_as_it_ever_was() -> void:
 	var orc := Bestiary.spawn("orc", true)
-	assert_eq(Enemy.body_of(orc), Enemy.BODY * Enemy.ELITE_BODY, "hit over the body it had when drawn 1.2")
-	assert_eq(Enemy.body_of(Bestiary.spawn("orc")), Enemy.BODY, "a common foe's as it was")
+	var flanks := Vector2(2.0 * Reach.wider(orc), 0.0)
+	assert_eq(Enemy.body_of(orc), Enemy.BODY * Enemy.ELITE_BODY + flanks, "hit over the body it had when drawn 1.2, out to its flanks")
+	assert_eq(Enemy.body_of(Bestiary.spawn("orc")), Enemy.BODY + flanks, "a common foe's as it was, the same")
 
 
 func test_a_boss_stands_on_its_shadow() -> void:

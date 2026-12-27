@@ -192,7 +192,7 @@ vec4 reeds(vec2 px, vec2 local_px, vec2 bend, int tone) {
 			continue;
 		}
 		vec2 root = patch * patch_size + floor(vec2(hash(patch + 6.1) * 5.0 + 2.0, hash(patch + 0.7) * 3.0 + 4.0)) + 0.5;
-		float in_water = (water_red(local_px + (root - px) + bend, MIRE_SOFT) - 0.5) * CELL - bank_lie(tone);
+		float in_water = (water_red(local_px + (root - px) + bend, BANK_SOFT) - 0.5) * CELL - bank_lie(tone);
 		if (in_water < 0.5 || (in_water > 6.0 && tone != TONE_SHALLOWS)) {
 			continue;
 		}
@@ -316,7 +316,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	float foot = shallows ? 0.0 : bank_face(tone);
 	float above = in_water;
 	vec2 mask_at = local_px + bend;
-	float soft = tone == TONE_MIRE ? MIRE_SOFT : 0.0;
+	float soft = tone == TONE_ICE ? 0.0 : BANK_SOFT;
 	float red = 0.0;
 	bool by_bank = !shallows && in_water > -1.0 && in_water < foot + BANK_SHADE;
 	if (by_bank) {

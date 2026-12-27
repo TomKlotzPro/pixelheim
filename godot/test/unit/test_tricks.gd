@@ -284,8 +284,8 @@ func test_a_wolf_keeps_to_its_circle_and_bites_only_on_its_dart() -> void:
 	assert_almost_eq(spot.distance_to(HERO_AT), float(trick["circle"]) * 16.0, 0.01, "alone, it stands out on the circle")
 	assert_gt(float(trick["circle"]) * 16.0, float(Packs.rules()["ring"]["far"]), "further out than the ring waits: out of a sweep's reach")
 	assert_ne(spot.angle_to_point(HERO_AT), wolf.global_position.angle_to_point(HERO_AT), "a step round: it circles")
-	var ring := HERO_AT + Vector2(0, -28)
-	assert_almost_eq(wolf.trick.stand(ring, HERO_AT - wolf.global_position), HERO_AT + Vector2(0, -32), Vector2(0.01, 0.01), "in a pack, its place in the ring, out at the circle")
+	var ring := HERO_AT + Vector2(0, -float(Packs.rules()["ring"]["far"]))
+	assert_almost_eq(wolf.trick.stand(ring, HERO_AT - wolf.global_position), HERO_AT + Vector2(0, -float(trick["circle"]) * 16.0), Vector2(0.01, 0.01), "in a pack, its place in the ring, out at the circle")
 	# Its turn comes: the crouch is the tell, then the dart.
 	_run(wolf, 0.5)
 	assert_eq(wolf.trick.state, "crouch", "it crouches first")
@@ -322,7 +322,7 @@ func test_a_wolfs_circle_never_takes_it_past_its_leash() -> void:
 		assert_lte(spot.distance_to(wolf.home), leash - 15.9, "its place out there is on its leash")
 		assert_false(EnemyRoute.gives_up(wolf.fighter, wolf.home, spot, HERO_AT), "so it fights on from it")
 	wolf.at_bay = true
-	assert_almost_eq(wolf.trick.stand(HERO_AT + Vector2(-28, 0), HERO_AT - wolf.global_position), HERO_AT + Vector2(-32, 0), Vector2(0.01, 0.01), "at bay it has no leash")
+	assert_almost_eq(wolf.trick.stand(HERO_AT + Vector2(-28, 0), HERO_AT - wolf.global_position), HERO_AT + Vector2(-float(Bestiary.trick("wolf")["circle"]) * 16.0, 0), Vector2(0.01, 0.01), "at bay it has no leash")
 
 
 ## A newcomer's mage stood back from the marsh's camp and shot: a wolf's place
@@ -1191,8 +1191,9 @@ func test_a_tell_under_the_hero_reads_beside_its_foes_head() -> void:
 	_run(loud, float(Bestiary.trick("orc")["tell"]) + TICK)
 	assert_eq(loud.trick.state, "loud")
 	_assert_beside_its_head(loud, "through the rally", -1.0)
+	# Between the two, over both.
 	var left := _mark_ink(loud)
-	_world.player.position = loud.position + left.end
+	_world.player.position = loud.position + Vector2(left.end.x + 5.0, left.end.y)
 	_run(loud, TICK)
 	_assert_beside_its_head(loud, "the hero over its head and its left: the arm", 1.0)
 	_world.player.position = HERO_AT

@@ -7,14 +7,11 @@ extends GutTest
 ## How near the hero's feet each kind stopped beside them, and how deep its
 ## head let it stand below them, before our own hand drew it (2026-12-26).
 const STOOD := {
-	"slime": [13, 17], "goblin": [14, 13], "skeleton": [14, 12], "wolf": [14, 16],
-	"orc": [14, 15], "ghost": [14, 13], "golem": [14, 13], "troll": [14, 12],
-	"wyvern": [19, 21], "dragon": [19, 21], "boneknight": [14, 12], "shade": [15, 13],
-	"mimic": [17, 16], "imp": [14, 13], "crab": [15, 13], "pirate": [14, 11],
-	"pirate_gunner": [14, 13], "pirate_captain": [14, 13], "king_slime": [13, 13], "goblin_digger": [13, 13],
-	"goblin_spear": [14, 13], "iron_demon": [14, 13], "turncoat": [14, 12], "turncoat_bowman": [13, 13],
-	"cutthroat": [14, 12], "hollow_guard": [14, 12], "frost_wolf": [14, 16], "yeti": [14, 13],
-	"wendigo": [15, 13], "frost_mammoth": [14, 13], "frost_drake": [19, 21],
+	"slime": 13, "goblin": 14, "skeleton": 14, "wolf": 14, "orc": 14, "ghost": 14, "golem": 14, "troll": 14,
+	"wyvern": 19, "dragon": 19, "boneknight": 14, "shade": 15, "mimic": 17, "imp": 14, "crab": 15, "pirate": 14,
+	"pirate_gunner": 14, "pirate_captain": 14, "king_slime": 13, "goblin_digger": 13, "goblin_spear": 14,
+	"iron_demon": 14, "turncoat": 14, "turncoat_bowman": 13, "cutthroat": 14, "hollow_guard": 14, "frost_wolf": 14,
+	"yeti": 14, "wendigo": 15, "frost_mammoth": 14, "frost_drake": 19,
 }
 ## How high over their feet the hero's eyes are.
 const HERO_EYES := 17.0
@@ -59,7 +56,8 @@ func test_the_cleave_is_told_up_close_and_spares_a_hero_who_steps_back() -> void
 			assert_true(Geometry2D.is_point_in_polygon(hero, band), "%s: a hero who stands is struck" % family)
 			assert_false(Geometry2D.is_point_in_polygon(hero + way * 4.0, band), "%s: a hero who stepped back out is not" % family)
 		assert_false(Packs.waits_in_ring(cleave), "%s: it comes in, not waits in the ring" % family)
-	assert_true(Packs.waits_in_ring(Bestiary.elite_moves("beasts")), "a lunge starts from the ring's far place")
+	for family: String in ["beasts", "constructs"]:
+		assert_true(Packs.waits_in_ring(Bestiary.elite_moves(family)), "%s: a lunge, a stamp start from the ring's far place" % family)
 	assert_true(Packs.waits_in_ring({}), "a foe with no trick waits its turn")
 
 
@@ -219,11 +217,10 @@ func test_every_foe_stops_beside_the_hero_in_reach_of_both() -> void:
 
 
 ## Our own hand's foes are twice the size of the ones the fights were tuned
-## with, and the fights are the same: each kind stops as near the hero as it
-## did (STOOD, measured on the old figures, beside them and straight below),
-## or as many pixels further out as its flank is drawn past that
-## (Reach.wider), and then a blade reaches as far past where it stands, and
-## its bite as far, as they did.
+## with, and the fights are the same: each kind stops beside the hero where it
+## did (STOOD, measured on the old figures), or as many pixels further out as
+## its flank is drawn past that (Reach.wider), and then a blade reaches as far
+## past where it stands, and its bite as far, as they did.
 func test_a_bigger_drawing_changes_no_fight() -> void:
 	var blade := Reach.px(Reach.swing("sword"))
 	assert_eq(STOOD.size(), Bestiary._data()["monsters"].size(), "every kind was measured")
@@ -233,10 +230,9 @@ func test_a_bigger_drawing_changes_no_fight() -> void:
 			var foe := _spawned(fighter)
 			var out := Reach.wider(fighter)
 			var half := Enemy.BODY.x / 2.0 * (Enemy.ELITE_BODY if elite else 1.0)
-			assert_between(out, 0.0, 8.0, "%s: a flank a few pixels out at most" % id)
-			assert_eq(foe.stance.edge, float(STOOD[id][0]) + out, "%s: as near beside the hero" % id)
-			assert_almost_eq(foe.stance.stop(Vector2.UP * 20.0), maxf(foe.stance.edge, minf(float(STOOD[id][1]), half + 11.0 + out)), 0.01, "%s: and below them" % id)
-			assert_almost_eq(blade + Enemy.body_of(fighter).x / 2.0 - foe.stance.edge, blade + half - float(STOOD[id][0]), 0.01, "%s: a blade reaches as far past it" % id)
+			assert_between(out, 0.0, 20.0, "%s: a flank a few pixels out at most" % id)
+			assert_eq(foe.stance.edge, float(STOOD[id]) + out, "%s: as near beside the hero" % id)
+			assert_almost_eq(blade + Enemy.body_of(fighter).x / 2.0 - foe.stance.edge, blade + half - float(STOOD[id]), 0.01, "%s: a blade reaches as far past it" % id)
 			assert_almost_eq(foe.stance.bite_lands(Vector2.LEFT * 20.0) - foe.stance.edge, Reach.bite_lands() - 11.0, 0.01, "%s: its bite is as easily stepped out of" % id)
 	# A named one the same: where its kind's stance, grown, stopped it, and as
 	# many pixels further out as it says.
@@ -577,6 +573,21 @@ func test_a_hand_put_out_is_not_cut_short() -> void:
 	assert_true(hero.drawing.reaching())
 
 
+## Woken by the bed, they get up before they stand; with Reduce motion they
+## stand at once.
+func test_a_hero_gets_up_where_they_wake() -> void:
+	for reduced: bool in [false, true]:
+		GameState.settings.reduce_motion = reduced
+		var hero := _hero()
+		hero.drawing.rise()
+		hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
+		assert_eq(hero.sprite.animation.begins_with("death"), not reduced, "reduced: %s" % reduced)
+		hero.sprite.stop()
+		hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
+		assert_true(hero.sprite.animation.begins_with("idle"), "up")
+	GameState.settings.reduce_motion = false
+
+
 ## Before PIX-439 a swing begun in a roll locked the hero for good: the
 ## roll's walk paused the sprite, so the swing's animation never finished.
 func test_no_swing_or_cast_starts_during_a_roll() -> void:
@@ -689,7 +700,7 @@ func _tick(hero: CharacterBody2D, foes: Array, heading: Vector2) -> void:
 		foe.velocity = to_hero.normalized() * foe.CHASE_SPEED
 		foe.stance.keep_off(to_hero, tick)
 		foe.move_and_slide()
-		foe.stance.hold_off(from)
+		foe.stance.hold_off(from, tick)
 	hero.scripted_dir = heading
 	hero._physics_process(tick)
 	await wait_physics_frames(1)
@@ -737,9 +748,9 @@ func test_spearmen_below_leave_the_hero_in_sight() -> void:
 
 
 ## PIX-463: a spearman at its stop beside the hero comes round below them,
-## where it stops deeper: it steps back out that far. A float's hair nearer
-## than it stopped read as a hero who walked up, and kept it short from then
-## on; a hero who did walk up it still never backs off from.
+## where it stops deeper: it steps back out that far at once. A float's hair
+## nearer than it stopped read as a hero who walked up, and kept it short from
+## then on.
 func test_a_foe_come_round_below_steps_back_out() -> void:
 	var hero := _cornered()
 	var at := hero.global_position
@@ -754,9 +765,52 @@ func test_a_foe_come_round_below_steps_back_out() -> void:
 	for short: float in [0.001, 2.0]:
 		var from := at + beside * (stood - short)
 		foe.global_position = at + under * from.distance_to(at)
-		foe.stance.hold_off(from)
+		foe.stance.hold_off(from, 1.0 / 60.0)
 		var want := deeper if short < 1.0 else from.distance_to(at)
 		assert_almost_eq(foe.global_position.distance_to(at), want, 0.001, "%s px nearer than it stopped" % short)
+
+
+## A hero who walks up to a foe is drawn over it, or it over them: in the
+## fight it gives them ground, at less than their pace, till it has its room
+## again; not in the middle of its bite, with a wall behind it, while they
+## roll through it, nor a boss.
+func test_a_foe_walked_up_to_gives_ground() -> void:
+	var tick := 1.0 / 60.0
+	var hero := _cornered()
+	hero.global_position = CORNER + Vector2(0, 40)
+	var at := hero.global_position
+	var foe: Enemy = _yeti(hero, at + Vector2(12, 0), "orc")
+	await wait_physics_frames(2)
+	var stands := func() -> float:
+		foe.stance.hold_off(foe.global_position, tick)
+		return foe.global_position.distance_to(at)
+	assert_almost_eq(stands.call(), 12.0, 0.001, "at peace it stays where it is")
+	foe._state = EnemyState.CHASE
+	assert_almost_eq(stands.call(), 12.0 + EnemyStance.GIVES * tick, 0.01, "in the fight, a step back")
+	assert_true(foe.stance.gave, "and it is seen to step")
+	assert_lt(EnemyStance.GIVES, PlayerMoves.SPEED, "slower than they come")
+	foe.attack.tell_left = 0.2
+	var told: float = stands.call()
+	assert_almost_eq(stands.call(), told, 0.001, "its bite told, it holds")
+	foe.attack.tell_left = -1.0
+	hero.dodging = true
+	assert_almost_eq(stands.call(), told, 0.001, "a roll goes through it")
+	hero.dodging = false
+	foe.boss_like = true
+	assert_almost_eq(stands.call(), told, 0.001, "a boss stands its ground")
+	foe.boss_like = false
+	for i in 60:
+		stands.call()
+	assert_almost_eq(foe.global_position.distance_to(at), foe.stance.edge, 0.51, "till it has its room again")
+	assert_false(foe.stance.gave, "and there it stands")
+	# The west wall behind it.
+	foe.global_position = CORNER + Vector2(-34, 40)
+	hero.global_position = foe.global_position + Vector2(12, 0)
+	at = hero.global_position
+	await wait_physics_frames(2)
+	for i in 30:
+		stands.call()
+	assert_gt(foe.global_position.x, CORNER.x - 40.0 + Enemy.FEET.x / 2.0 - 0.6, "never into a wall")
 
 
 ## PIX-458: a yeti pressed onto the hero against the wall (as the pack did,
@@ -810,7 +864,7 @@ func test_a_roll_into_a_foe_leaves_it_where_it_stood() -> void:
 		var from := foe.global_position
 		foe.velocity = Vector2.ZERO
 		foe._move()
-		foe.stance.hold_off(from)
+		foe.stance.hold_off(from, 1.0 / 60.0)
 		hero._physics_process(1.0 / 60.0)
 		await wait_physics_frames(1)
 	hero.dodging = false

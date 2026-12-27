@@ -347,14 +347,14 @@ func test_water_is_drawn_between_its_banks() -> void:
 	var shader := _shader()
 	# The twin's lines, as the shader has them.
 	assert_string_contains(shader, "return max(texel.r, texel.b * 3.0);")
-	assert_string_contains(shader, "float here = water_red(local_px + bend, mire && !landing ? MIRE_SOFT : 0.0);")
+	assert_string_contains(shader, "float here = water_red(local_px + bend, landing || tone == TONE_ICE ? 0.0 : BANK_SOFT);")
 	assert_string_contains(shader, "float in_water = (here - 0.5) * CELL + mix(LANDING_IN, -bank_lie(tone), ease);")
 	assert_string_contains(shader, "return BANK_IN + bank_wander(tone);")
 	var rim := _shader_number(shader, "BANK_IN")
 	var tile := float(PunyTerrain.TILE)
 	var waters := {
-		"town": [_shader_number(shader, "BANK_WANDER"), 0.0, 3, _shader_number(shader, "BANK_FACE")],
-		"mirefen": [_shader_number(shader, "MIRE_WANDER"), _shader_number(shader, "MIRE_SOFT"), 3, _shader_number(shader, "MIRE_FACE")],
+		"town": [_shader_number(shader, "BANK_WANDER"), _shader_number(shader, "BANK_SOFT"), 3, _shader_number(shader, "BANK_FACE")],
+		"mirefen": [_shader_number(shader, "MIRE_WANDER"), _shader_number(shader, "BANK_SOFT"), 3, _shader_number(shader, "MIRE_FACE")],
 		"frostgate": [_shader_number(shader, "ICE_WANDER"), 0.0, 1, _shader_number(shader, "ICE_FACE")],
 	}
 	for map_id: String in waters:
@@ -380,17 +380,17 @@ func test_water_is_drawn_between_its_banks() -> void:
 	# Two cells thick, clear water never gets past its bank's face and the mire's
 	# is no water at all: why the maps keep to three.
 	var thin := _mask(_river(12, 2), Vector2i(12, 4), "town")
-	assert_lt(_in_water(thin, Vector2(6.5 * tile, 2.0 * tile), Vector2.ZERO, rim + waters["town"][0]), waters["town"][3])
+	assert_lt(_in_water(thin, Vector2(6.5 * tile, 2.0 * tile), Vector2.ZERO, rim + waters["town"][0], waters["town"][1]), waters["town"][3])
 	thin = _mask(_river(12, 2), Vector2i(12, 4), "mirefen")
 	assert_lt(_in_water(thin, Vector2(6.5 * tile, 2.0 * tile), Vector2.ZERO, rim + waters["mirefen"][0], waters["mirefen"][1]), 0.0)
 	# A nub a cell out of a stream's bank, three cells long (the village's):
-	# its middle cell has open water on the stream's side.
+	# its middle cell is water on the stream's side.
 	var grid := {}
 	for y in 9:
 		for x in 7:
 			grid[Vector2i(x, y)] = "water" if x >= 2 and x <= 5 or (x == 1 and y >= 3 and y <= 5) else "grass"
 	var nub := _mask(grid, Vector2i(7, 9), "town")
-	assert_gt(_in_water(nub, Vector2(2.0 * tile - 1.0, 4.5 * tile), Vector2.ZERO, rim + waters["town"][0]), waters["town"][3], "a nub's middle")
+	assert_gt(_in_water(nub, Vector2(2.0 * tile - 1.0, 4.5 * tile), Vector2.ZERO, rim + waters["town"][0], waters["town"][1]), 3.0, "a nub's middle")
 
 
 ## A bank's reeds (Scatter's `bank`, PIX-390) stand in their water's first

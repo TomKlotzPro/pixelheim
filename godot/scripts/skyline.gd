@@ -21,6 +21,8 @@ class_name Skyline
 
 ## The town's cells on the overworld: its gate stands on the ring's.
 const TOWN_AT := Vector2i(8, 40)
+## What the town is seen from.
+const ROAD := "overworld"
 ## How much nearer the top of the south wall the hall comes than it stands in
 ## town, in pixels: its slates show over it, not the ridge alone, which read
 ## as a second wall.
@@ -37,6 +39,31 @@ const GROWS := {
 ## walls to see, and two lights more than a block of the ground takes beside
 ## the Reach's own (test_night_light).
 const UNSEEN := [Vector2i(38, 10), Vector2i(42, 10)]
+
+
+## How far everything moves, in pixels, as the hero walks through the gate from
+## map `from` to map `to`, for what both draw to stay where it stood; ZERO
+## between any two others.
+static func moved(from: String, to: String) -> Vector2:
+	if from == ROAD and to == "town":
+		return Vector2(-TOWN_AT * MapView.TILE)
+	if from == "town" and to == ROAD:
+		return Vector2(TOWN_AT * MapView.TILE)
+	return Vector2.ZERO
+
+
+## The way through the gate on `map`: {"at", its middle cell, "to", where its
+## portal leads}; {} on any other map.
+static func gate(map: MapData) -> Dictionary:
+	var cells: Array[Vector2i] = []
+	for cell: Vector2i in map.portals:
+		if moved(map.id, String(map.portals[cell].get("mapId", ""))) != Vector2.ZERO:
+			cells.append(cell)
+	if cells.is_empty():
+		return {}
+	cells.sort()
+	var middle := cells[cells.size() / 2]
+	return {"at": middle, "to": map.portals[middle]}
 
 
 ## The village in the overworld's block, in the overworld's cells (empty

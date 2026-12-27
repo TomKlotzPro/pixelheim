@@ -17,6 +17,9 @@ const HERO_FEET := 2.0
 ## hero as having walked up to it: past a float's error, short of the hero's
 ## step a tick.
 const WALKED_UP := 0.5
+## How fast, in pixels a second, it gives ground to a hero who walks up to it
+## nearer than that (hold_off): slower than they walk.
+const GIVES := 60.0
 
 var foe: Enemy
 ## How near the hero's feet it comes (edge_of), and how far past the ring's
@@ -29,6 +32,8 @@ var beyond := 0.0
 ## (edge_of's).
 var depth := 0.0
 var farthest := 0.0
+## Whether it gave ground this tick, a step back with its face to them.
+var gave := false
 
 
 func _init(of: Enemy) -> void:
@@ -103,9 +108,8 @@ func bite_lands(to: Vector2) -> float:
 
 ## At its edge it comes no nearer, deeper below them (stop): the step toward
 ## them goes and the step round them stays (to its place in the ring), and
-## stopped, it faces them. It never backs off: a hero may still walk up to it
-## (their bodies meet at the feet) or roll through it, and a blow still
-## shoves it.
+## stopped, it faces them. A hero may still walk up to it (hold_off) or roll
+## through it, and a blow still shoves it.
 func keep_off(to_player: Vector2, delta: float) -> void:
 	var apart := to_player.length()
 	if apart <= 0.0:
@@ -124,15 +128,29 @@ func keep_off(to_player: Vector2, delta: float) -> void:
 ## held there - it ends no nearer the hero than it stops (stop), nor than it
 ## stood if it stood nearer (the hero walked up): put back out along the line
 ## from them, whatever presses behind it (that one is pushed back in turn).
+## From a hero who walked up it steps back as well, till it has its room again:
+## drawn over one another, neither could be read.
 ## Come round below them, it steps back out: standing a float's hair nearer
 ## than it stopped is no hero who walked up (WALKED_UP), or it would keep the
 ## hair, and every step round after it.
-func hold_off(from: Vector2) -> void:
+func hold_off(from: Vector2, delta: float) -> void:
+	gave = false
 	var hero: Vector2 = foe.world.player.global_position
-	var apart := foe.global_position.distance_to(hero)
-	var least := stop(hero - foe.global_position)
+	var out := foe.global_position - hero
+	var apart := out.length()
+	if apart <= 0.0:
+		return
+	var least := stop(-out)
 	var was := from.distance_to(hero)
 	if was < stop(hero - from) - WALKED_UP:
-		least = minf(least, was)
-	if apart < least and apart > 0.0:
-		foe.global_position = hero + (foe.global_position - hero) * (least / apart)
+		var back := minf(least, was + GIVES * delta)
+		gave = _may_give() and not foe.test_move(foe.global_transform, out * (back / apart - 1.0))
+		least = back if gave else minf(least, was)
+	if apart < least:
+		foe.global_position = hero + out * (least / apart)
+
+
+## Not in the middle of a blow, nor from a hero rolling through it; and a boss
+## stands its ground.
+func _may_give() -> bool:
+	return foe.state == EnemyState.CHASE and foe.attack.tell_left < 0.0 and not foe.boss_like and not (foe.world.player as Player).dodging

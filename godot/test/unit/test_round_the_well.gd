@@ -251,3 +251,13 @@ func test_a_foe_going_home_squeezes_past_another_in_a_neck() -> void:
 	assert_eq(foe.get_collision_exceptions().size(), 1, "through it on the way")
 	foe.enter(EnemyState.IDLE)
 	assert_eq(foe.get_collision_exceptions() + other.get_collision_exceptions(), [], "and never after")
+
+
+## A foe steps back from the hero it has felled, then goes home.
+func test_a_foe_gives_a_fallen_hero_room() -> void:
+	var foe := _goblin()
+	var hero: Vector2 = _world.player.global_position
+	foe.global_position = hero + Vector2(12, 0)
+	_world.player.dead = true
+	await _run(foe, 1.2, Vector2.INF, 0.0)
+	assert_gt(foe.global_position.distance_to(hero), Enemy.GIVES_ROOM - 2.0)

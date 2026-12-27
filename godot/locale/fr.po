@@ -2529,6 +2529,10 @@ msgid "A dungeon floor's patch grows once a day, somewhere new in its first hall
 msgstr "Le point de récolte d'un étage pousse une fois par jour, à un nouvel endroit de sa première salle"
 
 #: assets/data/changelog.json
+msgid "A fall has its moment: the world closes round you, quietly, and opens again as you get up beside the bed"
+msgstr "Tomber prend son temps : le monde se referme sur vous, sans bruit, puis se rouvre quand vous vous relevez près du lit"
+
+#: assets/data/changelog.json
 msgid "A fall now costs at least a night at the inn, and no longer wakes the wilds: what you cleared stays cleared, and what beat you is still out there"
 msgstr "Une chute coûte désormais au moins une nuit à l'auberge, et ne réveille plus les terres sauvages : ce que vous avez nettoyé le reste, et ce qui vous a battu vous attend toujours"
 
@@ -3251,6 +3255,10 @@ msgstr "Garder le lit"
 #: assets/data/changelog.json
 msgid "Begin"
 msgstr "Commencer"
+
+#: assets/data/changelog.json
+msgid "Behind a tree, a tent or a column of smoke, you see yourself in your own colours through a thin veil. A wolf lurking there shows too"
+msgstr "Derrière un arbre, une tente ou une colonne de fumée, vous vous voyez dans vos propres couleurs, sous un voile léger. Un loup tapi là se devine aussi"
 
 #: assets/data/changelog.json
 msgid "Behind the scenes: a new part of the game can now live in a single folder that plugs itself in, instead of touching seven shared files; the lamps are the first to move"
@@ -4647,6 +4655,10 @@ msgstr "Les ennemis s'arrêtent désormais à vos côtés au lieu de vous marche
 #: assets/data/changelog.json
 msgid "Foes pressing in from behind no longer push another onto you against a wall"
 msgstr "Des ennemis qui poussent par-derrière ne poussent plus l'un des leurs sur vous contre un mur"
+
+#: assets/data/changelog.json
+msgid "Foes stand beside you, no longer on top of you. Each keeps the room its body needs, and steps back when you walk into it"
+msgstr "Les ennemis se tiennent à côté de vous, et non plus sur vous. Chacun garde la place qu'il faut à son corps, et recule quand vous marchez sur lui"
 
 #: assets/data/changelog.json
 msgid "Foes standing side by side no longer stack their level tags: the nearest one shows its level, and a tag that would overlap it waits its turn"
@@ -6261,6 +6273,10 @@ msgid "On the Night of Bells, the well and the burning roofs now show E and answ
 msgstr "Pendant la Nuit des Cloches, le puits et les toits en feu affichent désormais E et répondent depuis n'importe quelle case voisine, comme pendant la Nuit des Cendres"
 
 #: assets/data/changelog.json
+msgid "On the first night the fires eat what they stand on: flames come up through the roofs, and a roof you save keeps its holes"
+msgstr "La première nuit, les feux mangent ce qui les porte : les flammes sortent par les toits, et un toit que vous sauvez garde ses trous"
+
+#: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
 msgstr "La première nuit, les maisons en feu éclairent la place en halos doux : fini les zones claires et sombres coupées en lignes droites"
 
@@ -6939,6 +6955,10 @@ msgstr "Les routes et la ville restent dégagées parce qu'elles SONT sûres"
 #: assets/data/changelog.json
 msgid "Roads are worn the way people walk them, cart ruts and all, and run right up to the foot of every boardwalk"
 msgstr "Les routes s'usent dans le sens où l'on marche, ornières comprises, et vont jusqu'au pied de chaque passerelle"
+
+#: assets/data/changelog.json
+msgid "Roads bend and fray into the grass, a path nobody takes fades away, and rivers have banks that wander"
+msgstr "Les routes ondulent et s'effilochent dans l'herbe, un sentier que personne ne prend s'efface, et les rivières ont des berges qui serpentent"
 
 #: assets/data/changelog.json
 msgid "Rock and Snow"
@@ -8325,6 +8345,10 @@ msgid "The Night of Bells: five lanterns stand in a ring on the square, a ribbon
 msgstr "La Nuit des Cloches : cinq lanternes attendent en cercle sur la place, un ruban à chacune. Fafnyr se couche sur le toit comme un vieux chat, son collier tombe pour de bon, et la fontaine attend le matin"
 
 #: assets/data/changelog.json
+msgid "The Open Gate"
+msgstr "La porte ouverte"
+
+#: assets/data/changelog.json
 msgid "The Open World"
 msgstr "Le Monde ouvert"
 
@@ -9291,6 +9315,10 @@ msgstr "L'histoire dit ce qui s'est vraiment passé : cinq villageois sont mon
 #: assets/data/changelog.json
 msgid "The story's dreams and its great scenes are staged anew: closer, slower, and lit by lanterns where it matters"
 msgstr "Les rêves et les grandes scènes de l'histoire sont remis en scène : de plus près, plus lentement, à la lueur des lanternes quand il le faut"
+
+#: assets/data/changelog.json
+msgid "The story's end has paintings of its own, and its credits turn like the pages of your book"
+msgstr "La fin de l'histoire a ses propres tableaux, et son générique se tourne comme les pages de votre livre"
 
 #: assets/data/changelog.json
 msgid "The stray stubs of plaster wall standing in the town's rooms are gone: the smithy's furnaces and the shop's shelves stand side by side, and the split counters are joined into one"
@@ -10275,6 +10303,10 @@ msgstr "Vous courez pour de bon au lieu de patiner, et une roulade est une vraie
 #: assets/data/changelog.json
 msgid "You step on and off a boardwalk at its ends: the water beside it is deep enough to stop you"
 msgstr "On monte sur une passerelle et on en descend par ses bouts : l'eau qui la borde est assez profonde pour vous arrêter"
+
+#: assets/data/changelog.json
+msgid "You walk in and out of the village through its gate, straight on: the road and the square are one place now, with no curtain between them"
+msgstr "On entre au village et on en sort par sa porte, d'une traite : la route et la place ne font plus qu'un seul lieu, sans rideau entre les deux"
 
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
@@ -23608,11 +23640,11 @@ msgstr "départ"
 msgid "the first night (tutorial)"
 msgstr "la première nuit (tutoriel)"
 
-#: scripts/cutscene.gd
+#: scripts/credits_page.gd
 msgid "next"
 msgstr "suivant"
 
-#: scripts/cutscene.gd
+#: scripts/credits_page.gd
 msgid "skip"
 msgstr "passer"
 

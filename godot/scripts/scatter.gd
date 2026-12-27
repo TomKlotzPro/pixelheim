@@ -62,7 +62,7 @@ const DETAIL := {
 	"grove": [70, ["sapling", "sapling", "sapling", "sapling", "flowers_yellow", "flowers_white", "tuft"]],
 	# The river's shallows along a grassy bank (PIX-390: `bank`), reeds at
 	# the bank's foot, so a straight shore reads as a riverside; the
-	# Mirefen's pools along the mire's too (PIX-401).
+	# Mirefen's pools along the mire's too (PIX-401). In stands (STAND).
 	"bank": [45, ["reeds"]],
 	# A beach's first cell by the grass, the woods or a road, and the grass's
 	# last by the beach (PIX-543: `dune`): Shade's sand meets them on the
@@ -79,6 +79,11 @@ const DETAIL := {
 ## or a lone flower in STRAYS per cent of the cells. Every tenth cell its own
 ## kind read as confetti from end to end of the Reach.
 const DRIFT := Vector2i(8, 7)
+## A bank's reeds stand thick (STAND_THICK more in a hundred) in half its
+## squares of STAND cells and thin (as many less) in the others: one here and
+## there all along it stood in a ruled row.
+const STAND := 4
+const STAND_THICK := 38
 const DRIFTS := 46
 const STRAYS := 2
 
@@ -170,7 +175,10 @@ static func detail(grid: Dictionary, cell: Vector2i, region := "") -> String:
 	var h := _detail_hash(cell)
 	if tile == "grass":
 		return _drift(cell, h)
-	if h % 100 >= DETAIL[tile][0]:
+	var share: int = DETAIL[tile][0]
+	if tile == "bank":
+		share += STAND_THICK if absi(hash(Vector3i(floori(cell.x / float(STAND)), floori(cell.y / float(STAND)), 390))) % 2 == 0 else -STAND_THICK
+	if h % 100 >= share:
 		return ""
 	var kinds: Array = DETAIL[tile][1]
 	return kinds[(h >> 7) % kinds.size()]

@@ -28,22 +28,49 @@ func test_the_ending_is_whichever_was_played() -> void:
 		assert_false(Cutscene.scenes().has(gone), "%s left with the old saves" % gone)
 
 
-## Both of Morvax's endings roll the credits with the cheese wheels and end
-## "Thank you for staying."; staying, the last caption is the lantern up on
-## the mountain.
+## Both of Morvax's endings end on the credits, the cheese wheels among them,
+## and on the thanks.
 func test_morvaxs_endings_end_on_the_credits() -> void:
 	for choice: String in ["home", "stay"]:
 		var steps: Array = Cutscene.scenes()[Story.ending_scene(choice)]
-		var credits: Array = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "credits")
-		assert_eq(credits.size(), 1, "%s rolls the credits" % choice)
-		assert_has(credits[0]["after"], "and Infinite Cheese Wheels as themselves")
-		assert_eq(credits[0]["after"][-1], "Thank you for staying.")
+		var words: Array = []
+		for step: Dictionary in steps:
+			if step["kind"] == "credits":
+				words.append_array(step["lines"].filter(func(line: String) -> bool: return not words.has(line)))
+		assert_eq(words, ["PIXELHEIM", "A game by Tom Klotz", "Ground tiles by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz", "Starring", "and Infinite Cheese Wheels as themselves"], "%s: every name" % choice)
+		assert_eq(steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption")[-1]["text"], "Thank you for staying.")
 		var themes: Array = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "theme")
 		assert_eq(themes.size(), 1, "%s opens with its theme" % choice)
 	var stay: Array = Cutscene.scenes()[Story.ending_scene("stay")].filter(func(step: Dictionary) -> bool: return step["kind"] == "caption")
-	assert_eq(stay[-1]["text"], "That night there were five lanterns on the square, and one more up on the mountain.")
+	assert_eq(stay[-2]["text"], "That night there were five lanterns on the square, and one more up on the mountain.")
 	var home: Array = Cutscene.scenes()[Story.ending_scene("home")].filter(func(step: Dictionary) -> bool: return step["kind"] == "caption")
 	assert_string_contains(home[0]["text"], "bench by the fountain")
+
+
+## The credits' four pages have everyone met on them, once each, in the player's
+## language and in the larger type, and nobody off the paper.
+func test_everyone_met_stands_on_a_page_of_the_credits() -> void:
+	var was := TranslationServer.get_locale()
+	for locale: String in ["en", "fr"]:
+		for large: bool in [false, true]:
+			TranslationServer.set_locale(locale)
+			GameState.settings.large_text = large
+			var met: Array = []
+			var pages := CreditsPage.pages()
+			assert_eq(pages.size(), 4)
+			for i in pages.size():
+				var tall := {0: CreditsPage.HEAD, 3: CreditsPage.FOOT}.get(i, 0.0) as float
+				tall += CreditsPage._height(pages[i])
+				for row: Array in pages[i]:
+					met.append_array(row.map(func(one: Dictionary) -> String: return one["id"]))
+					assert_lte(row.reduce(func(sum: float, one: Dictionary) -> float: return sum + one["wide"], 0.0), CreditsPage.PAGES[0].size.x * Book.PX, "%s, large %s: %s" % [locale, large, row])
+				assert_lte(tall, CreditsPage.PAGES[0].size.y * Book.PX, "%s, large %s: page %d" % [locale, large, i])
+			met.sort()
+			var all := Bestiary.monster_ids().duplicate()
+			all.sort()
+			assert_eq(met, Array(all))
+	GameState.settings.large_text = false
+	TranslationServer.set_locale(was)
 
 
 func test_each_recruit_has_a_two_step_arc_ending_in_their_perk() -> void:

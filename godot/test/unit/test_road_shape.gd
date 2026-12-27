@@ -1,7 +1,7 @@
 extends GutTest
 ## A country road's ends and turns (PIX-404): the mask the ground's shader
-## draws them from. A lane narrows over its last two cells where it ends in
-## the open, and runs on whole into a door, water, stone or the map beside;
+## draws them from. A lane narrows over its last cells where it ends in the
+## open, and runs on whole into a door, water, stone or the map beside;
 ## carts run along a lane, not over a crossing or a square; the grid never
 ## changes.
 
@@ -36,24 +36,27 @@ func _texel(image: Image, cell: Vector2i) -> Color:
 	return image.get_pixelv(cell + Vector2i.ONE * RoadShape.RING)
 
 
-func test_a_road_narrows_over_its_last_two_cells_where_it_ends_in_the_open() -> void:
+func test_a_road_narrows_over_its_last_cells_where_it_ends_in_the_open() -> void:
 	var grid := _field(_rect(Vector2i(0, 4), Vector2i(7, 5)))
 	var before := grid.duplicate()
 	var image := RoadShape.image_of(grid, _past("grass", [4, 5]), Vector2i(12, 12))
 	for y in [4, 5]:
-		assert_almost_eq(_texel(image, Vector2i(7, y)).r, 0.45, 0.01, "its last cell, both lanes")
-		assert_almost_eq(_texel(image, Vector2i(6, y)).r, 0.8, 0.01, "the one before")
-		assert_almost_eq(_texel(image, Vector2i(5, y)).r, 1.0, 0.01, "whole further back")
+		for from_end in 3:
+			assert_almost_eq(_texel(image, Vector2i(7 - from_end, y)).r, RoadShape.TAPER[2][from_end], 0.01, "%d from its end, both lanes" % from_end)
+		assert_almost_eq(_texel(image, Vector2i(4, y)).r, 1.0, 0.01, "whole further back")
 		assert_eq(_texel(image, Vector2i(0, y)).r, 1.0, "and where it runs on off the map")
 	assert_eq(_texel(image, Vector2i(8, 4)).r, 0.0, "the meadow past it is no road")
 	assert_eq(grid, before, "the grid is never touched")
-	# A one-cell path's end, round already, barely gives; a three-wide road's
-	# narrows most.
+	# A one-cell path's end, round already, gives least; a three-wide road's
+	# narrows most, over the most cells.
+	for wide in RoadShape.TAPER:
+		assert_eq(RoadShape.TAPER[wide], RoadShape.TAPER[wide].filter(func(share: float) -> bool: return share > 0.0 and share < 1.0), "a road's cell all the way")
+		assert_eq(RoadShape.TAPER[wide].size(), wide + 1)
 	var path := RoadShape.image_of(_field(_rect(Vector2i(0, 4), Vector2i(7, 4))), _past("grass", [4]), Vector2i(12, 12))
-	assert_almost_eq(_texel(path, Vector2i(7, 4)).r, 0.8, 0.01)
-	assert_almost_eq(_texel(path, Vector2i(6, 4)).r, 1.0, 0.01)
-	var wide := RoadShape.image_of(_field(_rect(Vector2i(0, 4), Vector2i(7, 6))), _past("grass", [4, 5, 6]), Vector2i(12, 12))
-	assert_almost_eq(_texel(wide, Vector2i(7, 5)).r, 0.4, 0.01)
+	assert_almost_eq(_texel(path, Vector2i(7, 4)).r, 0.5, 0.01)
+	assert_almost_eq(_texel(path, Vector2i(5, 4)).r, 1.0, 0.01)
+	var three := RoadShape.image_of(_field(_rect(Vector2i(0, 4), Vector2i(7, 6))), _past("grass", [4, 5, 6]), Vector2i(12, 12))
+	assert_almost_eq(_texel(three, Vector2i(7, 5)).r, 0.1, 0.01)
 
 
 func test_a_road_into_a_door_water_stone_or_the_map_beside_runs_on_whole() -> void:
@@ -68,8 +71,19 @@ func test_a_road_into_a_door_water_stone_or_the_map_beside_runs_on_whole() -> vo
 	var off := RoadShape.image_of(_field(_rect(Vector2i(4, 4), Vector2i(11, 5))), func(cell: Vector2i) -> String:
 		return "path" if cell.x >= 12 and (cell.y == 4 or cell.y == 5) else "grass", Vector2i(12, 12))
 	assert_eq(_texel(off, Vector2i(11, 4)).r, 1.0, "the road runs on into the map beside")
-	assert_almost_eq(_texel(off, Vector2i(4, 4)).r, 0.45, 0.01, "and ends in the meadow at its other end")
+	assert_almost_eq(_texel(off, Vector2i(4, 4)).r, RoadShape.TAPER[2][0], 0.01, "and ends in the meadow at its other end")
 	assert_eq(_texel(off, Vector2i(13, 4)).r, 1.0, "the mask reaches past the edge, where the road goes on")
+
+
+## The Mirefen's road ends at its boardwalk's foot: it leads there, and comes
+## to it whole (tapered, it stood in a square block under the boards).
+func test_a_lane_that_ends_by_a_bridge_leads_there() -> void:
+	var grid := _field(_rect(Vector2i(0, 4), Vector2i(7, 5)))
+	grid[Vector2i(6, 3)] = "bridge"
+	grid[Vector2i(7, 3)] = "bridge"
+	var image := RoadShape.image_of(grid, _past("grass", [4, 5]), Vector2i(12, 12))
+	for x in range(3, 8):
+		assert_eq([_texel(image, Vector2i(x, 4)).r, _texel(image, Vector2i(x, 5)).r], [1.0, 1.0], "whole at %d" % x)
 
 
 ## Blackiron's lower road: a lane that ends beside one running on narrows the
@@ -77,8 +91,8 @@ func test_a_road_into_a_door_water_stone_or_the_map_beside_runs_on_whole() -> vo
 func test_a_lane_ending_beside_one_running_on_narrows_into_it() -> void:
 	var grid := _field(_rect(Vector2i(0, 4), Vector2i(11, 4)) + _rect(Vector2i(0, 5), Vector2i(5, 5)))
 	var image := RoadShape.image_of(grid, _past("grass", [4, 5]), Vector2i(12, 12))
-	assert_almost_eq(_texel(image, Vector2i(5, 5)).r, 0.45, 0.01, "the lane that ends")
-	assert_almost_eq(_texel(image, Vector2i(4, 5)).r, 0.8, 0.01)
+	assert_almost_eq(_texel(image, Vector2i(5, 5)).r, RoadShape.TAPER[2][0], 0.01, "the lane that ends")
+	assert_almost_eq(_texel(image, Vector2i(4, 5)).r, RoadShape.TAPER[2][1], 0.01)
 	for x in range(0, 10):
 		assert_eq(_texel(image, Vector2i(x, 4)).r, 1.0, "the lane running on, at %d" % x)
 
@@ -152,9 +166,9 @@ func test_carts_run_along_a_lane_not_over_a_square() -> void:
 	assert_almost_eq(_texel(RoadShape.image_of(down, _past(), Vector2i(12, 12)), Vector2i(5, 6)).g, RoadShape.RUNS_DOWN, 0.01, "worn down the lane")
 	assert_eq(_texel(RoadShape.image_of(across, _past(), Vector2i(12, 12)), Vector2i(6, 4)).g, 0.0, "level along one across")
 	assert_eq(_texel(RoadShape.image_of(square, _past(), Vector2i(12, 12)), Vector2i(5, 5)).g, 0.0, "and over a square")
-	var stub := RoadShape.image_of(_field(_rect(Vector2i(4, 0), Vector2i(6, 8))), _past("grass", [4, 5, 6]), Vector2i(12, 12))
+	var stub := RoadShape.image_of(_field(_rect(Vector2i(4, 0), Vector2i(6, 8))), func(cell: Vector2i) -> String: return "path" if cell.y < 0 and cell.x in [4, 5, 6] else "grass", Vector2i(12, 12))
 	assert_true(_rutted(stub, Vector2i(5, 3)), "down a lane that ends in the grass")
-	for y: int in [6, 7, 8]:
+	for y: int in [5, 6, 7, 8]:
 		assert_false(_rutted(stub, Vector2i(5, y)), "but none by its end, where they would run in rings (row %d)" % y)
 
 
@@ -207,7 +221,7 @@ func test_maps_keep_their_roads_shape() -> void:
 	var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
 	assert_not_null(kept.road_map)
 	assert_eq(kept.road_image.get_size(), map.size + Vector2i.ONE * 2 * RoadShape.RING)
-	assert_almost_eq(_texel(kept.road_image, Vector2i(25, 24)).r, 0.45, 0.01, "the glade's west stub ends narrowing")
+	assert_almost_eq(_texel(kept.road_image, Vector2i(25, 24)).r, RoadShape.TAPER[2][0], 0.01, "the glade's west stub ends narrowing")
 	KeptGround.forget()
 
 
@@ -218,6 +232,7 @@ func test_a_road_lies_on_over_the_land_by_a_bank() -> void:
 	for wet: String in RoadShape.WATERS:
 		var image := RoadShape.image_of(_field(_rect(Vector2i(0, 5), Vector2i(11, 6)), wet), _past(wet, [5, 6]), Vector2i(12, 12))
 		var beside := _texel(image, Vector2i(5, 4))
-		assert_eq([beside.r, beside.g, beside.a], [0.0, 1.0, 1.0], "%s beside the road is drawn to its field" % wet)
+		assert_eq([beside.r, beside.a], [0.0, 1.0], "%s beside the road is drawn to its field" % wet)
+		assert_almost_eq(beside.g, RoadShape.WET, 0.01, "in the tone of the open ground beside it")
 		assert_eq(_texel(image, Vector2i(5, 5)).a, 0.0, "the road's own cell keeps its edge on %s" % wet)
 		assert_eq(_texel(image, Vector2i(5, 2)), Color(0, 0, 0, 0), "%s further off is no part of it" % wet)

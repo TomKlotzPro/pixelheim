@@ -265,6 +265,13 @@ static func body_of(crown: float) -> Rect2:
 	return Rect2(-BODY.x / 2.0, top, BODY.x, BODY_FOOT - top)
 
 
+## What making one who looks like `look` reads off its pictures, read ahead of
+## their coming (Arrival.draw_ahead).
+static func look_over(look: String) -> void:
+	var frames := Figures.frames(Figures.villager(Faces.drawn_as(look)))
+	Ink.crown(frames, _poses(frames))
+
+
 ## Every pose they stand and walk in, whichever way they face.
 static func _poses(frames: SpriteFrames) -> Array:
 	var poses := []

@@ -34,19 +34,22 @@ const RING := 6
 const OPEN := ["grass", "forest", "flowers", "crops", "ash", "marsh", "snow", "sand", "earth"]
 ## Water beside a road, and the boards over it: where a bank draws back from
 ## its cell, or a board stops short of it, the road lies on over the land
-## there. (The road's own cells keep their edge on them.)
+## there. (The road's own cells keep their edge on them.) The mask's green
+## says WET there: that land has the tone of the open ground beside it.
 const WATERS := ["water", "bridge"]
+const WET := 0.75
 ## A lane's cells by how far they lie from its end in the open (0: the
-## last), by the road's width: a track narrows over its last two cells to a
-## worn tip. A one-cell path's end, already round, barely gives.
-const TAPER := {1: [0.8, 1.0], 2: [0.45, 0.8], 3: [0.4, 0.75]}
+## last), by the road's width: a track narrows over them to a worn tip (and
+## the grass comes back over it: road_shape.gdshaderinc's ROAD_LOST).
+const TAPER := {1: [0.5, 0.75], 2: [0.3, 0.5, 0.8], 3: [0.1, 0.3, 0.55, 0.8]}
 ## The mask's channels: red the cell's weight in the road (0 off it), green
-## whether it's OPEN ground (1), or a road's cell where a lane runs DOWN the
-## screen (RUNS_DOWN: its wear is drawn out along it), blue's top bit where carts run and leave their ruts (a
-## lane's cells and those beside them: round its bends, a little way into a
-## square, but not by its end, where the field closes in rings), its next the
-## lane's own cells and its low six how trodden the cell is (_tread), alpha where the road meets open ground within a cell (the ground
-## is drawn to the field there).
+## whether it's OPEN ground (1, or WET), or a road's cell where a lane runs
+## DOWN the screen (RUNS_DOWN: its wear is drawn out along it), blue's top bit
+## where carts run and leave their ruts (a lane's cells and those beside them:
+## round its bends, a little way into a square, but not by its end, where the
+## field closes in rings), its next the lane's own cells and its low six how
+## trodden the cell is (_tread), alpha where the road meets open ground within
+## a cell (the ground is drawn to the field there).
 
 const RUNS_DOWN := 0.4
 ## The maps whose long straight roads wander (PIX-397, the Reach's: seen
@@ -196,7 +199,7 @@ func draw_rows(from: int, to: int) -> void:
 				for dy in range(-1, 2):
 					for dx in range(-1, 2):
 						edge = edge or _open.has(cell + Vector2i(dx, dy))
-			var green := 1.0 if open else (RUNS_DOWN if _down.has(cell) else 0.0)
+			var green := 1.0 if _open.has(cell) else (WET if open else (RUNS_DOWN if _down.has(cell) else 0.0))
 			var carts := (128 if _rutted.has(cell) and not _ended.has(cell) else 0) + (64 if road and not _wide.has(cell) and not _streets.has_point(cell) else 0)
 			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), green, (carts + roundi(_trodden.get(cell, 0.0) * 63.0)) / 255.0, _alpha(cell, edge)))
 
@@ -286,28 +289,38 @@ func _turns(vy: int) -> void:
 static func weight(look: Dictionary, beyond: Callable, cell: Vector2i, lane := lane_of(look, beyond, cell)) -> float:
 	if lane.is_empty():
 		return 1.0
-	var from_end := ends_in(look, beyond, cell, lane[0])
+	var from_end := ends_in(look, beyond, cell, lane[0], TAPER[lane[1]].size())
 	return TAPER[lane[1]][from_end] if from_end >= 0 else 1.0
 
 
 ## How many cells road cell `cell` lies from its lane's end in OPEN ground,
 ## either way along `axis` (ACROSS or DOWN): 0 the last, 1 the one
-## before; -1 further, or where the lane runs on into anything else (a door,
-## a bridge, stone, the map beside). A lane that ends beside another running
-## on narrows the road into it; the other runs on whole.
-static func ends_in(look: Dictionary, beyond: Callable, cell: Vector2i, axis: int) -> int:
+## before; -1 `reach` cells off or further, or where the lane runs on into
+## anything else (a door, a bridge, stone, the map beside) or has come to one
+## of DRAWS at its side: it leads there. A lane that ends beside another
+## running on narrows the road into it; the other runs on whole.
+static func ends_in(look: Dictionary, beyond: Callable, cell: Vector2i, axis: int, reach: int) -> int:
 	var along := Vector2i.RIGHT if axis == ACROSS else Vector2i.DOWN
 	var nearest := -1
 	for way: int in [1, -1]:
-		for from_end in 2:
+		for from_end in reach:
 			var at: Vector2i = cell + along * way * from_end
-			if ground_at(look, beyond, at) != ROAD:
+			if ground_at(look, beyond, at) != ROAD or _leads_off(look, beyond, at, Vector2i(along.y, along.x)):
 				break
 			if ground_at(look, beyond, at + along * way) in OPEN:
 				if nearest < 0 or from_end < nearest:
 					nearest = from_end
 				break
 	return nearest
+
+
+## Whether one of DRAWS stands at either side of the lane at `cell`, `across`
+## it.
+static func _leads_off(look: Dictionary, beyond: Callable, cell: Vector2i, across: Vector2i) -> bool:
+	for side: Vector2i in [across, -across]:
+		if ground_at(look, beyond, cell + side * (_run(look, beyond, cell, side) + 1)) in DRAWS:
+			return true
+	return false
 
 
 ## Whether the road's outline corners at `vertex` on any ground: a turn, a

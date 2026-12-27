@@ -10,8 +10,10 @@ extends GutTest
 const ON_THE_PHRASE := 0.05
 ## Around a minute, never longer.
 const LONGEST := 60.0
-## What the web pays for the paintings, at the most.
+## What the web pays for the opening's paintings, at the most, and for the
+## endings' two.
 const WEIGHT := 400 * 1024
+const WEIGHT_LAST := 100 * 1024
 
 
 func _opening() -> Array:
@@ -95,7 +97,8 @@ func test_it_is_told_in_paintings_under_a_camera_that_moves() -> void:
 	assert_true(stages.all(func(step: Dictionary) -> bool: return step["stage"] in ["picture", "dark"]), "no place of the world: its paintings, and the dark behind the name")
 	assert_eq(stages[-1]["stage"], "dark")
 	var shown := _paintings()
-	assert_eq(shown.map(func(one: Array) -> String: return one[0]), StoryPicture.doc().keys(), "every one painted, in order: Pixelheim first, and last, under the red sky")
+	# The last two are the endings' (test_story_scores).
+	assert_eq(shown.map(func(one: Array) -> String: return one[0]), StoryPicture.doc().keys().slice(0, -2), "every one painted, in order: Pixelheim first, and last, under the red sky")
 	for one: Array in shown:
 		var spec: Dictionary = StoryPicture.doc()[one[0]]
 		# A slow glide, or a blow's jolt: a few pixels in the fifth of a second.
@@ -125,12 +128,14 @@ func test_the_lanterns_go_out_one_by_one() -> void:
 
 
 func test_the_paintings_are_light_enough_for_the_web() -> void:
-	var weight := 0
+	var weight := {true: 0, false: 0}
+	var opening := _paintings().map(func(one: Array) -> String: return one[0])
 	for name: String in StoryPicture.doc():
 		for file in StoryPicture.files(name):
 			assert_true(ResourceLoader.exists(file), file)
-			weight += FileAccess.get_file_as_bytes(file).size()
-	assert_between(weight, 1, WEIGHT, "%d KB" % (weight / 1024))
+			weight[name in opening] += FileAccess.get_file_as_bytes(file).size()
+	assert_between(weight[true], 1, WEIGHT, "the opening's: %d KB" % (weight[true] / 1024))
+	assert_between(weight[false], 1, WEIGHT_LAST, "the endings': %d KB" % (weight[false] / 1024))
 
 
 func test_a_timed_step_waits_for_the_clock_and_e_passes_to_the_next_line() -> void:

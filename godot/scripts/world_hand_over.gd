@@ -71,7 +71,7 @@ func to(beside: Dictionary, arrival: Vector2i) -> void:
 	world.soundscape.listen_again()
 	world.foes.come_in()
 	world.foes.spawn_lairs(true)
-	world.folk.come_in(_come)
+	world.folk.come_in(come)
 	Companion.keep(world)
 	world.soundscape.refresh()
 
@@ -84,18 +84,18 @@ func _shift_world(by: Vector2) -> void:
 	for child: Node in world.get_children():
 		if child == world.actors:
 			for actor: Node in world.actors.get_children():
-				_shift(actor as CanvasItem, by)
+				shift(actor as CanvasItem, by)
 		elif child is CanvasItem:
-			_shift(child as CanvasItem, by)
+			shift(child as CanvasItem, by)
 		elif not child is CanvasLayer:
 			for part: Node in child.get_children():
 				if part is CanvasItem:
-					_shift(part as CanvasItem, by)
+					shift(part as CanvasItem, by)
 
 
 ## `item` moved by `by`, and its smoothing between physics ticks with it
 ## (what was drawn a tick ago moved too), so it doesn't streak across.
-static func _shift(item: CanvasItem, by: Vector2) -> void:
+static func shift(item: CanvasItem, by: Vector2) -> void:
 	if item == null:
 		return
 	if item.is_physics_interpolated_and_enabled():
@@ -120,7 +120,7 @@ func _let_go(node: Node) -> void:
 
 
 ## Someone of the map walked into comes into sight fading in, not popping.
-func _come(node: Node) -> void:
+func come(node: Node) -> void:
 	var item := node as Node2D
 	if item == null or GameState.settings.reduce_motion or not item.visible or not world.camera_rig.in_view(item.global_position, World.TILE):
 		return

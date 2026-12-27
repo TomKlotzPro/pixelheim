@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.491.0",
+      "date": "2026-12-28",
+      "codename": "The Open Gate",
+      "notes": [
+        "You walk in and out of the village through its gate, straight on: the road and the square are one place now, with no curtain between them",
+        "Roads bend and fray into the grass, a path nobody takes fades away, and rivers have banks that wander",
+        "Foes stand beside you, no longer on top of you. Each keeps the room its body needs, and steps back when you walk into it",
+        "Behind a tree, a tent or a column of smoke, you see yourself in your own colours through a thin veil. A wolf lurking there shows too",
+        "On the first night the fires eat what they stand on: flames come up through the roofs, and a roof you save keeps its holes",
+        "A fall has its moment: the world closes round you, quietly, and opens again as you get up beside the bed",
+        "The story's end has paintings of its own, and its credits turn like the pages of your book"
+      ]
+    },
+    {
       "version": "0.490.0",
       "date": "2026-12-27",
       "codename": "Fresh Eyes",

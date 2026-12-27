@@ -250,8 +250,9 @@ func _process(delta: float) -> void:
 	Wading.tread(player, player.sprite, view.data.shallows.has(cell), view.data.shallows_lip)
 	if cell == player_cell:
 		return
-	# A gatehouse's door opens once the hero is in under its arch (PIX-425).
-	if map.portals.has(cell) and not Rampart.entered(map.grid, cell, player.position):
+	# A gatehouse's door opens once the hero is in under its arch (PIX-425);
+	# the village's is walked through (Passage.GATE).
+	if map.portals.has(cell) and not (Rampart.entered(map.grid, cell, player.position) or crossing.gate_at(cell)):
 		return
 	player_cell = cell
 	# A step (step_at), and dust off dry ground, a splash in a bog (PIX-225).
@@ -261,6 +262,7 @@ func _process(delta: float) -> void:
 	GameState.move_to(map, cell, player.facing)
 	# Into a region of the Reach: its name, once (PIX-269).
 	hud.cards.name_place(map, cell)
+	arrival.look_ahead(cell)
 	# Walking into the bought house's shut door walks you in.
 	if map.id == "town" and cell + Vector2i(player.facing) == Town.house_door() and GameState.household.owns_house():
 		departure.enter_house()

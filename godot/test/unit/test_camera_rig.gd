@@ -102,3 +102,50 @@ func test_the_lowest_floor_of_a_cave_or_a_room_stands_over_the_dock() -> void:
 		checked += 1
 	assert_gt(checked, 10, "the caves and the rooms")
 	assert_eq(CameraRig.south_edge(480.0, 720.0, 3.0), 480.0, "no dock yet: the map's own edge")
+
+
+## A window that shows the canvas as it is.
+class PlainRig extends CameraRig:
+	func stretch() -> float:
+		return 1.0
+
+
+## Through the village's gate (Arrival._walk_over) the view goes on as it was:
+## it never jumps, into a map that holds it further in than it stood (the
+## town, its edge a row past the gate) or out of one that did (the road); and
+## it ends where that map holds it, the hero in the middle of it.
+func test_the_view_walks_over_with_the_hero() -> void:
+	for into: bool in [true, false]:
+		var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+		world.player = preload("res://test/bare_hero.gd").new()
+		world.add_child(world.player)
+		var rig := PlainRig.new()
+		rig.world = world
+		world.add_child(rig)
+		rig.set_physics_process(false)
+		var by := Vector2(0, -640.0 if into else 640.0)
+		var way := Vector2(0, 1.0 if into else -1.0)
+		var road := Rect2(0, 0, 1600, 1600)
+		var town := Rect2(0, 0, 1600, 900)
+		world.player.position = Vector2(700, 600 if into else 120)
+		rig.attach(world.player)
+		rig.set_bounds(road if into else town)
+		var said := "in" if into else "out"
+		var furthest := 0.0
+		var stood := Vector2.ZERO
+		for frame in 240:
+			if frame == 50:
+				var seen := rig.view_centre()
+				world.player.position += by
+				rig.walk_over(by, town if into else road)
+				assert_almost_eq(rig.view_centre(), seen + by, Vector2.ONE, "%s: the view stands where it stood" % said)
+				stood += by
+			world.player.position += way * 95.0 / 60.0
+			rig._physics_process(1.0 / 60.0)
+			rig.update(1.0 / 60.0)
+			if frame > 0:
+				furthest = maxf(furthest, (rig.view_centre() - stood).length())
+			stood = rig.view_centre()
+		assert_lt(furthest, 6.0, "%s: no jump on the way" % said)
+		assert_true(rig.settled(), "%s: held by the new map alone in the end" % said)
+		assert_almost_eq(rig.view_centre().y, world.player.position.y, 14.0, "%s: and on the hero" % said)

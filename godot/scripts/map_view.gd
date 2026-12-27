@@ -45,6 +45,8 @@ const HAMLET_FOOT := Rect2(2, 5, 12, 11)
 ## middle of the screen, and round it must be the dark, not the window's
 ## flat grey, out to the screen's edges at any window size.
 const DARK_PAD := 32
+## How far off a drawing asleep has its walls (sleep), in pixels.
+const AWAY := 100000
 ## The dark beyond a room's walls and a dungeon's rock.
 const DARK := Color("0b0a0e")
 
@@ -422,6 +424,17 @@ func _setup(root: Node) -> void:
 	if _actor_layer != null:
 		_actor_layer.add_child(stand)
 	actors = stand
+
+
+## Asleep (`on`) while it waits to be shown, or to be taken down: nothing of it
+## moves, and no body of it stands in the hero's way.
+func sleep(on: bool) -> void:
+	for root: Node in [under, stand]:
+		if root != null:
+			root.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+	# Tiles stand in the physics asleep or not.
+	if tile_layer != null:
+		tile_layer.position = Vector2(0, -AWAY) if on else Vector2.ZERO
 
 
 ## Takes the drawing down at once (Neighbours takes a map beside the hero

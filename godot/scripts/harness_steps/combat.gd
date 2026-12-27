@@ -545,4 +545,4 @@ func _hear_out(foe: Variant) -> void:
 ## A blow no hero survives: the fall, then waking at the inn.
 func _die() -> void:
 	world.player.take_hit(99999, world.player.global_position + Vector2.LEFT)
-	await h.get_tree().create_timer(1.8).timeout
+	await h.get_tree().create_timer(Fall.LIES_S + Fall.CLOSES_S + 0.6).timeout

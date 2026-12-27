@@ -394,11 +394,12 @@ void fragment() {
 	vec2 art = floor(world_pos);
 	vec3 broad = land_broad(art);
 	vec4 fine = land_fine(art);
-	// Snow stands in no blades over an edge: it lies on it in soft lumps.
+	// Snow and sand stand in no blades over an edge: they lie on it in soft lumps.
 	bool snowed_in = snow_edge && snow_lies(art);
-	fine.a = snowed_in ? floor(fine.b * 4.5) : fine.a;
+	bool soft = snowed_in || (sand_ground && sand_between(art + 0.5 - map_origin).r > 0.0);
+	fine.a = soft ? floor(fine.b * 4.5) : fine.a;
 	vec2 level;
-	vec3 road = road_edge(art, broad.b, fine, snowed_in, level);
+	vec3 road = road_edge(art, broad.b, fine, soft, level);
 	bool on_road = road.x < 0.0;
 	vec4 tint = region_tone(art, broad, fine, on_road);
 	bool charred = canopy && tone_kind(tint.a) == KIND_TONE && tinted(tint.rgb, ASH_TINT);
@@ -450,7 +451,7 @@ void fragment() {
 	bool water = inland == INLAND_WATER || inland == INLAND_THING || sea == SEA_WATER || (inland == INLAND_NONE && base.b > base.g);
 	// Saltmere's sand drawn to its own wandering edge (PIX-551).
 	if (sand_ground && !water && !turf) {
-		base.rgb = sand_ground_at(base.rgb, floor(world_pos) + 0.5 - map_origin);
+		base.rgb = sand_ground_at(base.rgb, art + 0.5 - map_origin, on_road);
 	}
 	if (water_life && !water && !turf) {
 		bool dry = distance(base.rgb, SAND_INKS[3]) < 0.03;

@@ -798,7 +798,7 @@ def alchemist_burnt():
         stood(c, x, y, lambda o: o.map(1, 1, CAP, {'a': (C('lilac', 2), C('water', 4)), 'b': (C('lilac', 1), C('water', 3)), 'c': C('lilac', 0), 'w': (C('plaster', 5), C('water', 5)), 's': C('plaster', 3)}, flip=flip), 9, 8)
     stood(c, 120, foot - 9, lambda o: o.map(1, 1, HEN, {'l': C('lilac', 3), 'L': C('lilac', 2), 'm': C('lilac', 1), 'r': C('red', 2), 'y': C('flame', 2), 'e': INK}), 12, 10)
     close(c, p)
-    return c, p.facts(d, [], None, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [96, 100]], fire=[[152, 14], [60, foot - 14], [82, foot + 30], [30, 112], [146, 84], [112, 92]])
+    return c, p.facts(d, [], None, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [96, 100]], fire=[[152, 23, 'post'], [60, foot - 12, 'tongue'], [84, 100, 'blaze'], [112, 116, 'lick']])
 
 
 HOUSES = [inn, hall, smith, shop, alchemist, alchemist_burnt, raised_10x6]

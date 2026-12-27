@@ -33,10 +33,15 @@ const float BANK_BENDS = 1.5;
 // share of the bend.
 const float BANK_RIPPLE = 2.6;
 const float BANK_RIPPLES = 0.25;
-// The Mirefen's pools were laid two cells a step and their banks stepped
-// with them (PIX-401): there the mask is read softened this many pixels
-// each way, and the bank bends further and wider.
-const float MIRE_SOFT = 9.0;
+// A stream swings from side to side, both its banks together, a turn every
+// 2 PI / BANK_SWING cells: by the noise alone a bank held near its middle and
+// ran as good as straight between two bridges.
+const float BANK_SWING = 1.1;
+// A bank laid by cells rounds its corners: the mask is read softened this many
+// pixels each way.
+const float BANK_SOFT = 9.0;
+// The Mirefen's pools were laid two cells a step (PIX-401): there the bank
+// bends further and wider.
 const float MIRE_WANDER = 7.0;
 const float MIRE_BENDS = 2.2;
 // The hole in the Frostgate's ice is a cell thin: its banks bend this
@@ -213,8 +218,8 @@ float water_in(vec4 texel) {
 }
 
 // That at `at` (mask pixels), read smoothly between its cells; softened
-// over `soft` pixels each way (the mire's, PIX-401), so a bank laid two
-// cells a step rounds its corners and runs on between them.
+// over `soft` pixels each way, so a bank rounds its corners and runs on
+// between them.
 float water_red(vec2 at, float soft) {
 	if (soft <= 0.0) {
 		return water_in(texture(water_map, at / map_pixels));
@@ -262,6 +267,9 @@ float bank_in_water(vec2 px, vec2 local_px, out int code, out vec2 bend, out int
 	// where the slow one stays near its limit for a few cells (the Deepwood
 	// lake's north-east arm).
 	vec2 slow = vec2(value_noise(cells + 31.7), value_noise(cells + 47.1));
+	if (tone != TONE_ICE && tone != TONE_SHALLOWS) {
+		slow = 0.5 + 0.5 * sin(floor(px.yx) / CELL * BANK_SWING + slow * 2.6);
+	}
 	vec2 quick = vec2(value_noise(cells * BANK_RIPPLE + 12.9), value_noise(cells * BANK_RIPPLE + 83.3));
 	bend = (smoothstep(0.0, 1.0, mix(slow, quick, BANK_RIPPLES)) - 0.5) * 2.0 * bank_wander(tone);
 	// Out in the water, past where a bank can lie and its shallows reach
@@ -270,7 +278,7 @@ float bank_in_water(vec2 px, vec2 local_px, out int code, out vec2 bend, out int
 	// bridge it broke there into a spit of land with water behind it.
 	float ease = landing ? 0.0 : ((water_in(plain) - 0.5) * CELL < bank_lie(tone) + bank_wander(tone) + BANK_SHOAL ? landing_ease(local_px, cell) : 1.0);
 	bend *= ease;
-	float here = water_red(local_px + bend, mire && !landing ? MIRE_SOFT : 0.0);
+	float here = water_red(local_px + bend, landing || tone == TONE_ICE ? 0.0 : BANK_SOFT);
 	float in_water = (here - 0.5) * CELL + mix(LANDING_IN, -bank_lie(tone), ease);
 	if (swings && !landing) {
 		in_water = river_swung(local_px + bend, local_px, in_water, swing_ease(local_px, cell), bank_ground);

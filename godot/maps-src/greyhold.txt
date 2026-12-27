@@ -44,7 +44,7 @@ map
 ^^TT..........TT........WoooooooorrrrrrrrrooooooooW..T.f.T^^
 ^^.T..T...............f.WoooooooorrrrrrrrrooooooooW......T^^
 ^^T...........T...T.....WoooooooorrrrDrrrrooooooooW.....T.^^
-^^.T.f......T..ff.......WoooooooooooL:LoooooooooooW.......^^
+^^.T.f......T..ff.......WoooooooooLoo:ooLoooooooooW.......^^
 ^^.T....................Wlooooooooooo:ooooooooooooW.....TT^^
 ^^T.........f...........ooooooooooooo:ooooooooooooW..T..TT^^
 ^^T....f.......f........ooooooSoooooo:ooooooooooooW.....T.^^

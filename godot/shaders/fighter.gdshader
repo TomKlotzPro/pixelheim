@@ -17,11 +17,13 @@ shader_type canvas_item;
 #define RIM_MOON_SHARE 0.85
 #define RIM_DEEP 2.0
 #include "res://shaders/relief.gdshaderinc"
-#include "res://shaders/see_through.gdshaderinc"
-
 // One drawn big enough to hide the hero shows them through it. `stands`: how
 // far over its feet its sprite's middle is, in pixels; 0: it hides nobody.
+// `seen_as`: its own number on the picture of who stands behind things.
 uniform float stands = 0.0;
+uniform float seen_as = -1.0;
+#define SEEN_OWN seen_as
+#include "res://shaders/see_through.gdshaderinc"
 
 // Whether the lights rim it and the night lifts it: not a floor tile wearing
 // it (StairRise), nor a hero on a screen no night reaches (RankupScreen).

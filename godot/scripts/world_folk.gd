@@ -142,6 +142,14 @@ func come_in(coming: Callable) -> void:
 	_arriving.clear()
 
 
+## The same, waited on until the last of them is there (the village walked into
+## through its gate: what the coming does next may look for any of them).
+func all_in(coming: Callable) -> void:
+	come_in(coming)
+	while _coming > 0 or not _arriving.is_empty():
+		await get_tree().process_frame
+
+
 func _process(delta: float) -> void:
 	_marks_in -= delta
 	if _marks_in <= 0.0:

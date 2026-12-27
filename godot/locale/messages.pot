@@ -2529,6 +2529,10 @@ msgid "A dungeon floor's patch grows once a day, somewhere new in its first hall
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A fall has its moment: the world closes round you, quietly, and opens again as you get up beside the bed"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A fall now costs at least a night at the inn, and no longer wakes the wilds: what you cleared stays cleared, and what beat you is still out there"
 msgstr ""
 
@@ -3250,6 +3254,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Begin"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Behind a tree, a tent or a column of smoke, you see yourself in your own colours through a thin veil. A wolf lurking there shows too"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4646,6 +4654,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Foes pressing in from behind no longer push another onto you against a wall"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Foes stand beside you, no longer on top of you. Each keeps the room its body needs, and steps back when you walk into it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6261,6 +6273,10 @@ msgid "On the Night of Bells, the well and the burning roofs now show E and answ
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On the first night the fires eat what they stand on: flames come up through the roofs, and a roof you save keeps its holes"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
 msgstr ""
 
@@ -6938,6 +6954,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Roads are worn the way people walk them, cart ruts and all, and run right up to the foot of every boardwalk"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Roads bend and fray into the grass, a path nobody takes fades away, and rivers have banks that wander"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8325,6 +8345,10 @@ msgid "The Night of Bells: five lanterns stand in a ring on the square, a ribbon
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Open Gate"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Open World"
 msgstr ""
 
@@ -9290,6 +9314,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The story's dreams and its great scenes are staged anew: closer, slower, and lit by lanterns where it matters"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The story's end has paintings of its own, and its credits turn like the pages of your book"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10274,6 +10302,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "You step on and off a boardwalk at its ends: the water beside it is deep enough to stop you"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "You walk in and out of the village through its gate, straight on: the road and the square are one place now, with no curtain between them"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -23608,11 +23640,11 @@ msgstr ""
 msgid "the first night (tutorial)"
 msgstr ""
 
-#: scripts/cutscene.gd
+#: scripts/credits_page.gd
 msgid "next"
 msgstr ""
 
-#: scripts/cutscene.gd
+#: scripts/credits_page.gd
 msgid "skip"
 msgstr ""
 

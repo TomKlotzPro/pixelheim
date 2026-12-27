@@ -8,10 +8,8 @@ extends RefCounted
 ## he pairs sand with grass only, so a road through the sand wore a ruled
 ## green strip along its side. Now the shader smooths the sand's cells into
 ## one field (RoadShape's spline), bends its edge off the grid, and draws his
-## sand and grass again to it in his own colours and edge dither; and the
-## road's own dirt edge, where it runs through the sand, wanders off the grid
-## too. Only the drawing changes: the grid, and so where the hero walks,
-## doesn't. Pure.
+## sand and grass again to it; a road's own edge lies on the sand. Only the
+## drawing changes: the grid, and so where the hero walks, doesn't. Pure.
 
 ## The maps drawn so: the fix is Saltmere's (PIX-551 goes to no other map).
 const MAPS := ["saltmere"]
@@ -19,25 +17,17 @@ const MAPS := ["saltmere"]
 const RING := RoadShape.RING
 ## The mask's green, where the ground is drawn again: a sand or grass cell
 ## beside the other (or sand beside a road), nothing round it but sand,
-## grass, sea and road. NEAR a road: a sand cell there has the road's dirt
-## edge drawn again too, a grass cell keeps it as Shade drew it; PLAIN away
-## from one, where his edge's dither is drawn again too. Beside rock or a
-## river the cell keeps Shade's own (a cliff's grassy top is no dune).
-## ROADSIDE: a road's own cell with sand beside it, where only its green is
-## drawn again (the grass a turn rounds its outside with, PIX-404, cut off
-## at the cell's line when it was never drawn: PIX-551's review); rock
-## beside it but corner to corner leaves it so (the cave road's turn).
+## grass, sea and road: NEAR a road, where the sand has its share of what the
+## road leaves, or PLAIN away from one. Beside rock or a river the cell keeps
+## Shade's own (a cliff's grassy top is no dune). ROADSIDE: a road's own cell
+## with sand beside it, NEAR in all but name; rock beside it but corner to
+## corner leaves it so (the cave road's turn).
 const ROADSIDE := 0.25
 const NEAR := 0.5
 const PLAIN := 1.0
 ## The grounds the sand's field counts as sand: his sea meets his sand
 ## already (PIX-532's waterline stays), so the edge never bends toward it.
 const SANDY := ["sand", "seawater-light", "seawater-medium", "seawater-deep"]
-## The mask's alpha: the road's dirt edge bends out over the sand and in;
-## only in where the sea is a cell off (out, it ran into Shade's ring of wet
-## sand at the waterline: PIX-551's review).
-const WORN := 1.0
-const WORN_IN := 0.5
 ## The grounds the mask tells apart, a byte a cell (KINDS); anything else is
 ## rock to it: a cliff, a river, a wall.
 enum { ROCK, GRASS, DIRT, SAND, SEA }
@@ -63,11 +53,7 @@ var _rock_by := PackedByteArray()
 ## `beyond(cell)` says what lies past its edges, at once: red the cell's
 ## weight in the sand's field, green where the ground is drawn again
 ## (ROADSIDE, NEAR, PLAIN), blue how far the edge may wander there (1, or 0 within two cells
-## of rock or a river, where a cell keeps Shade's own and the two must meet),
-## alpha how far the road's dirt edge may (WORN on sand beside a road with
-## no grass beside it, so it eases back to Shade's straight edge where the
-## road runs on between grass, and as the blue by rock; WORN_IN with the sea
-## beside it too).
+## of rock or a river, where a cell keeps Shade's own and the two must meet).
 static func image_of(look: Dictionary, beyond: Callable, size: Vector2i) -> Image:
 	var shaping := SandShape.new(look, beyond, size)
 	shaping.read_rows(0, shaping.read_count())
@@ -119,25 +105,7 @@ func draw_rows(from: int, to: int) -> void:
 			for dy in range(-2, 3):
 				free = free and _rock_by[at + dy * _across] == 0
 			var kind := _kinds[at]
-			image.set_pixel(col, row, Color(1.0 if kind == SAND or kind == SEA else 0.0, _zone(at), 1.0 if free else 0.0, _worn(at) if free else 0.0))
-
-
-## How far the road's dirt edge may wander at the cell read at `at` (WORN,
-## WORN_IN; 0 where it may not): sand with a road beside it and no grass, on
-## any of its eight sides.
-func _worn(at: int) -> float:
-	if _kinds[at] != SAND:
-		return 0.0
-	var road := false
-	var sea := false
-	for dy in range(-1, 2):
-		for dx in range(-1, 2):
-			var beside := _kinds[at + dy * _across + dx]
-			if beside == GRASS:
-				return 0.0
-			road = road or beside == DIRT
-			sea = sea or beside == SEA
-	return 0.0 if not road else WORN_IN if sea else WORN
+			image.set_pixel(col, row, Color(1.0 if kind == SAND or kind == SEA else 0.0, _zone(at), 1.0 if free else 0.0))
 
 
 ## Whether the ground is drawn again at the cell read at `at` (ROADSIDE,

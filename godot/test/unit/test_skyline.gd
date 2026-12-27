@@ -68,6 +68,21 @@ func test_the_block_is_the_roofs_and_the_rampart_round_them() -> void:
 	assert_eq(Skyline.block(MapData.load_by_id("overworld").grid), OUTER, "the overworld's walled town")
 
 
+## Walked through (Passage.GATE), the gate leads to the same cell of the other
+## map and out in the same column.
+func test_the_gate_walked_through_leads_straight_on() -> void:
+	for id: String in ["town", "overworld"]:
+		var gate := Skyline.gate(MapData.load_by_id(id))
+		var to: Dictionary = gate["to"]
+		var past := Skyline.gate(MapData.load_by_id(to["mapId"]))
+		var moved := Vector2i(Skyline.moved(id, to["mapId"]) / MapView.TILE)
+		assert_eq(gate["at"] + moved, past["at"], "%s: the same cell" % id)
+		assert_eq(int(to["x"]), past["at"].x, "%s: the same column" % id)
+		assert_eq(signi(int(to["y"]) - past["at"].y), -signi(moved.y), "%s: and on the far side" % id)
+	assert_eq(Skyline.moved("overworld", "deepwood"), Vector2.ZERO, "no other door is walked through")
+	assert_eq(Skyline.gate(MapData.load_by_id("deepwood")), {})
+
+
 ## PIX-248: "the entrance is clear": the ring's gatehouse is the town's, the
 ## same picture on the same stones, burnt while the ruins stand, then mended.
 func test_the_gate_is_the_same_place_from_both_sides() -> void:

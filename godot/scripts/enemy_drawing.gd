@@ -110,6 +110,8 @@ var lifted := 0.0
 var shine: AnimatedSprite2D
 ## Whether it is drawn big enough to hide a hero (show_hero).
 var shows_hero := false
+var number := 0
+static var _numbered := 0
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
 var shadow: Sprite2D
 var aura: PointLight2D
@@ -158,12 +160,17 @@ func measure_head() -> float:
 
 
 ## Its body, and what shines of it, show a hero they would hide
-## (see_through.gdshaderinc).
+## (see_through.gdshaderinc), under a number of its own on SeenThrough's
+## picture: it is not behind itself.
 func show_hero() -> void:
 	shows_hero = true
+	_numbered = _numbered % 255 + 1
+	number = _numbered
+	(foe.sprite.material as ShaderMaterial).set_shader_parameter("seen_as", float(number))
 	if shine != null:
 		shine.material = ShaderMaterial.new()
 		(shine.material as ShaderMaterial).shader = SHINE_SHADER
+		(shine.material as ShaderMaterial).set_shader_parameter("seen_as", float(number))
 	_stand()
 
 
@@ -525,6 +532,15 @@ static func over_head(top: float) -> float:
 static func crown_of(frames: SpriteFrames, at: Vector2, size: float) -> float:
 	var poses := Array(frames.get_animation_names()).filter(func(anim: String) -> bool: return anim.begins_with("idle") or anim.begins_with("walk"))
 	return Ink.crown(frames, poses, at, Vector2.ONE * size)
+
+
+## What making a foe who looks like `art` reads off its pictures, read ahead of
+## its coming (Arrival.draw_ahead).
+static func look_over(art: Dictionary) -> void:
+	var frames := Figures.frames(art)
+	FigureArt.lit(art)
+	crown_of(frames, Vector2.ZERO, 1.0)
+	Ink.used(frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0))
 
 
 ## The colour of a boss's glow (PIX-314): its own (a named monster's tint)

@@ -43,10 +43,15 @@ static func _plan_scatter(view: MapView) -> void:
 ## each entrance's pieces and the cells it blocks, hides or keeps clear, the
 ## chests and pickups, the villagers' homes and the ways on; and what the
 ## Post's roads put up, and where a waystation sets the hero down; and the
-## cells beside and below a dressing piece in a clearing.
+## cells beside and below a dressing piece in a clearing; and the burnt houses,
+## whose pictures have all that lies on their floors.
 static func _bare_cells(view: MapView) -> Dictionary:
 	var out: Dictionary = (view.outdoor_props["drawn"] as Dictionary).duplicate()
 	var cells: Array = view.camps.keys() + CampsLayer.stash_cells(view.camps).keys() + view.data.portals.keys() + view.gate_hides.keys()
+	for frame in view.frames:
+		var rect: Rect2i = frame["rect"]
+		for i in rect.get_area():
+			cells.append(rect.position + Vector2i(i % rect.size.x, i / rect.size.x))
 	for gate: Dictionary in view.gates:
 		cells.append_array(Gates.cells_of(gate))
 		for piece: Dictionary in GateArt.plan(gate)["pieces"]:

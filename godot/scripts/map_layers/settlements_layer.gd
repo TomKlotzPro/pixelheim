@@ -133,11 +133,10 @@ static func _plan_routes(view: MapView) -> void:
 		view.patches.erase(cell)
 
 
-## A thread of chimney smoke rising from `at`, as `look` (SMOKE) smokes: a
-## burning house's puffs (shaders/fire_smoke.gdshader, PIX-523; a cottage's
-## were a few pale specks, PIX-313), narrower, leaning with the wind, gold
-## with the sun low and pale blue under the moon. Held still with the clock
-## under Reduce motion.
+## A thread of chimney smoke rising from `at`, as `look` (SMOKE) smokes:
+## puffs (shaders/fire_smoke.gdshader, PIX-523; a cottage's were a few pale
+## specks, PIX-313) leaning with the wind, gold with the sun low and pale blue
+## under the moon. Held still with the clock under Reduce motion.
 static func add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> void:
 	var own: Dictionary = SMOKE[look]
 	var climb := float(own["climb"]) + SMOKE_HEAD

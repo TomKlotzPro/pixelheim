@@ -32,14 +32,20 @@ const float ROAD_STILL = 3.0;
 // Where the field's edge falls: Shade's dirt meets his grass some 5.5 art
 // pixels past a straight road's cells (the field's value there).
 const float ROAD_GROUND_EDGE = 0.2557;
+// How far a road is bent off its cells, its ruts with it, from end to end.
+const float ROAD_BEND = 16.0;
 // How far the edge swings, is bitten and frays, in art pixels from end to end, never
 // past ROAD_OUT with its wander (the next cell's middle row, where the mask
 // ends); and what road_edge says where no road's edge is near.
-const float ROAD_OUT = 9.5;
-const float ROAD_SWING = 7.0;
+const float ROAD_SWING = 14.0;
 const float ROAD_BITTEN = 5.0;
 const float ROAD_FRAY = 3.4;
+const float ROAD_OUT = 7.0;
 const float ROAD_FAR = 64.0;
+// No more than this in from either side: a lane a cell wide keeps its middle.
+const float ROAD_SHRINKS = 5.0;
+// How much of its field a road's end loses where the grass has come back.
+const float ROAD_LOST = 0.45;
 // How many pixels its ruts sway.
 const float RUTS_SWAY = 5.0;
 // Shade's grass, the greens and yellows of his dirt's edge from the grass
@@ -90,6 +96,21 @@ float road_calm(vec2 p) {
 	return mix(top, bottom, f.y);
 }
 
+// How free the road is to leave its cells at map pixel `p`, read between the
+// four cells round it: all of it among cells where it meets open ground, none
+// against one where it doesn't (a cliff's foot, a wall), which keeps its own.
+float road_free(vec2 p) {
+	vec2 at = p / CELL - 0.5;
+	ivec2 base = ivec2(floor(at));
+	vec2 f = at - floor(at);
+	vec4 open;
+	for (int i = 0; i < 4; i++) {
+		open[i] = road_texel(base + ivec2(i & 1, i >> 1)).a;
+	}
+	open = floor(open * 1.99);
+	return smoothstep(0.5, 1.0, mix(mix(open.x, open.y, f.x), mix(open.z, open.w, f.x), f.y));
+}
+
 // How far the road's edge wanders out at map pixel `p` (road_wander; less
 // than 0, in) where the land's broad swing is `swing`.
 float road_worn(vec2 p, float swing) {
@@ -120,7 +141,7 @@ float tread_of(vec4 cell) {
 }
 
 // How the road is worn at art pixel `px`: how trodden it is, 0..1, how much
-// it runs down the screen there and how much of a lane it is, all read
+// it runs down the screen there and how much of a rutted lane it is, all read
 // between its cells, `stray` pixels off so that no way across a square
 // keeps to them.
 vec3 road_wear(vec2 px, vec2 stray) {
@@ -131,14 +152,14 @@ vec3 road_wear(vec2 px, vec2 stray) {
 		ivec2 step = ivec2(i & 1, i >> 1);
 		vec4 cell = road_texel(ivec2(floor(at)) + step);
 		float near = cell.r * (step.x == 1 ? f.x : 1.0 - f.x) * (step.y == 1 ? f.y : 1.0 - f.y);
-		wear += near * vec4(tread_of(cell), cell.g / RUNS_DOWN, mod(floor(cell.b * 255.0 / 64.0 + 0.01), 2.0), 1.0);
+		wear += near * vec4(tread_of(cell), cell.g / RUNS_DOWN, cell.b > 0.75 ? 1.0 : 0.0, 1.0);
 	}
 	return wear.xyz / wear.w;
 }
 
 // The road's field at map pixel `p` as its cells lie, and its slope per art
-// pixel.
-vec3 road_cells_field(vec2 p) {
+// pixel; last how much of what lies round it is a road's end (0..1).
+vec4 road_cells_field(vec2 p) {
 	vec2 at = p / CELL - 0.5;
 	vec2 base = floor(at);
 	vec2 f = at - base;
@@ -146,14 +167,19 @@ vec3 road_cells_field(vec2 p) {
 	vec4 wy = road_spline(f.y);
 	vec4 sx = road_slope(f.x);
 	vec4 sy = road_slope(f.y);
-	vec3 sum = vec3(0.0);
+	vec4 sum = vec4(0.0);
 	for (int j = 0; j < 4; j++) {
 		for (int i = 0; i < 4; i++) {
 			float w = road_texel(ivec2(base) + ivec2(i - 1, j - 1)).r;
-			sum += w * vec3(wx[i] * wy[j], sx[i] * wy[j], wx[i] * sy[j]);
+			sum += vec4(w * vec3(wx[i] * wy[j], sx[i] * wy[j], wx[i] * sy[j]), w > 0.0 && w < 0.95 ? wx[i] * wy[j] : 0.0);
 		}
 	}
-	return vec3(sum.x, sum.yz / CELL);
+	return vec4(sum.x, sum.yz / CELL, sum.w);
+}
+
+// How far off the art pixel `px` a road's field is read: its bends.
+vec2 road_bend(vec2 px) {
+	return (land_broad(px * 0.8 + 211.0).br - 0.5) * ROAD_BEND;
 }
 
 // How far out of a road's edge the art pixel `px` of the plane lies, in
@@ -169,7 +195,12 @@ vec3 road_edge(vec2 px, float swing, vec4 fine, bool soft, out vec2 level) {
 	if (here.a < 0.5 && !(carts && here.r > 0.0)) {
 		return vec3(here.r > 0.0 ? -ROAD_FAR : ROAD_FAR, 0.0, 0.0);
 	}
-	vec3 field = road_cells_field(p);
+	float free = road_free(p);
+	vec2 bend = road_bend(px) * free;
+	vec4 field = road_cells_field(p + bend);
+	// Where it ends it is lost in patches, the grass coming back over it.
+	float lost = land_broad(px * 2.3 + 131.0).g;
+	field.x -= field.w * ROAD_LOST * smoothstep(0.42, 0.62, 0.7 * lost + 0.3 * fine.g);
 	float slope = max(length(field.yz), 0.002);
 	vec2 way = field.yz / slope;
 	float bitten = land_broad(px * 2.7 + 90.0).b - 0.5;
@@ -180,23 +211,24 @@ vec3 road_edge(vec2 px, float swing, vec4 fine, bool soft, out vec2 level) {
 	float out_px = (ROAD_GROUND_EDGE - field.x) / slope;
 	// The field falls off ever slower: brought back to pixels past its edge.
 	out_px /= 1.0 + 0.06 * max(out_px, 0.0);
-	out_px -= min(road_worn(p, swing) + (swing - 0.5) * ROAD_SWING + bitten * ROAD_BITTEN + (fine.b - 0.5) * ROAD_FRAY, ROAD_OUT);
+	out_px -= clamp(road_worn(p, swing) + (land_broad(px * 1.7 + 53.0).r - 0.5) * ROAD_SWING * free + bitten * ROAD_BITTEN + (fine.b - 0.5) * ROAD_FRAY, -ROAD_SHRINKS, ROAD_OUT - dot(bend, way));
 	// Blades stand over it from the near side, and lean over it from the sides.
 	float lean = soft ? 0.0 : max(land_fine(px.yx).a - 1.0, 0.0) * abs(way.x) * 0.8;
 	return vec3(out_px + fine.a * max(-way.y, 0.0) + lean, way);
 }
 
 // The cell whose tone the tint mask's texel `texel` (read at map pixel `p`)
-// gives way to where the road's edge says otherwise (`on_road`): the nearest
-// cell of the road's, or of the open ground's, beside it; `texel` as it is
-// where the road doesn't meet open ground there.
+// gives way to where the road's edge says otherwise (`on_road`), or where the
+// land is a pool's or a bridge's (RoadShape.WET): the nearest cell of the
+// road's, or of the open ground's, beside it; `texel` as it is where the road
+// doesn't meet open ground there.
 vec2 road_toned(vec2 texel, vec2 p, bool on_road) {
 	if (!road_life) {
 		return texel;
 	}
 	ivec2 cell = ivec2(floor(p / CELL));
 	vec4 here = road_texel(cell);
-	if (here.a < 0.5 || on_road == (here.r > 0.0) || (on_road && here.g < 0.5)) {
+	if (here.a < 0.5 || (on_road ? here.r > 0.0 || here.g < 0.5 : here.g > 0.9)) {
 		return texel;
 	}
 	float nearest = 1e9;
@@ -205,7 +237,7 @@ vec2 road_toned(vec2 texel, vec2 p, bool on_road) {
 		for (int dx = -1; dx <= 1; dx++) {
 			ivec2 step = ivec2(dx, dy);
 			vec4 next = road_texel(cell + step);
-			if (on_road ? next.r <= 0.0 : (next.r > 0.0 || next.g < 0.5)) {
+			if (on_road ? next.r <= 0.0 : next.g < 0.9) {
 				continue;
 			}
 			vec2 corner = vec2(cell + step) * CELL;
@@ -272,7 +304,9 @@ vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec
 		// Grass between its wheels, its blades up over the far ones, thinning to
 		// nothing where more folk pass and before a crossing.
 		float turf = min(line - TURF_IN, field.x > TURF_NARROW ? (field.x - TURF_WIDE) / field.y : 99.0) - (fine.b - 0.5) * 4.0 + (fine.a - 1.0) * max(way.y, 0.0) + (fine.r - 0.5) * 5.0 * abs(way.x);
-		turf -= max(TURF_FROM - broad.r, 0.0) * 40.0 + (1.0 - wear.z) * 16.0;
+		turf -= max(TURF_FROM - broad.r, 0.0) * 40.0 + (1.0 - wear.z) * 40.0;
+		// In clumps along it, never a ruled band.
+		turf += turf > -4.0 ? (land_broad(px * 4.3 + 17.0).b - 0.5) * 11.0 : 0.0;
 		if (road_turf && !lane && turf > 0.0) {
 			bool bare;
 			return land_at(px, land == LAND_CINDER ? LAND_ASH : (land == LAND_SOIL ? LAND_MIRE : 0), broad, fine, turf, -way, bare);
