@@ -32,18 +32,18 @@ const float ROAD_STILL = 3.0;
 // Where the field's edge falls: Shade's dirt meets his grass some 5.5 art
 // pixels past a straight road's cells (the field's value there).
 const float ROAD_GROUND_EDGE = 0.2557;
+// How far a road is bent off its cells, its ruts with it, from end to end.
+const float ROAD_BEND = 16.0;
 // How far the edge swings, is bitten and frays, in art pixels from end to end, never
 // past ROAD_OUT with its wander (the next cell's middle row, where the mask
 // ends); and what road_edge says where no road's edge is near.
-const float ROAD_OUT = 7.0;
-// How far a road is bent off its cells, its ruts with it, from end to end.
-const float ROAD_BEND = 16.0;
 const float ROAD_SWING = 14.0;
 const float ROAD_BITTEN = 5.0;
 const float ROAD_FRAY = 3.4;
+const float ROAD_OUT = 7.0;
+const float ROAD_FAR = 64.0;
 // No more than this in from either side: a lane a cell wide keeps its middle.
 const float ROAD_SHRINKS = 5.0;
-const float ROAD_FAR = 64.0;
 // How much of its field a road's end loses where the grass has come back.
 const float ROAD_LOST = 0.45;
 // How many pixels its ruts sway.

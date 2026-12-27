@@ -18,6 +18,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - A road is `road_at` in `road_shape.gdshaderinc`. How each cell of it is worn is in its mask (`RoadShape._tread`): trodden pale, ruts where carts pass, grass between the wheels in open country. It is worn along itself (`RUNS_DOWN`), or the land's level strokes lie across it in ruled bands.
 - The steps, clods and stones on it are `strewn` in `ground.py`. The flat stones before a door are a `doorstep_` piece, which `HouseArt` lays on bare ground alone (`Streets.BARE`).
 - By a pool or a boardwalk a road lies on over the land (`RoadShape.WATERS`).
+- Nothing of the land shows its cells. A road bends off them (`ROAD_BEND`, `ROAD_SWING`) but by rock and walls (`road_free`); where it ends in the open it narrows (`RoadShape.TAPER`) and the grass comes back over it, and where it leads to a bridge or a door it stays whole. A stream's two banks swing together (`BANK_SWING`), and its reeds grow in stands (`Scatter.STAND`).
 - What changes the grass itself is told to the ground's shader, as the village's burnt lawns are (`ScorchedLawns`, `land_burnt`). Never lay a picture over it: only that shader knows where a road's edge runs.
 - A road in the snow is trodden (`snow_road_at`), its stones come up where the wind has blown (`snowed`), and a low sun is rose, not gold (`Lights.frosted`).
 - Inland water is three cells thick at least, and more than two cells from the sea (`test_inland_water`).
