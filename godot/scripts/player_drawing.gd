@@ -167,9 +167,15 @@ func fling() -> void:
 		play("throw")
 
 
+## Up again where they wake from a fall (Departure): the fall, the other way.
+func rise() -> void:
+	if not GameState.settings.reduce_motion:
+		hero.sprite.play_backwards(Figures.pick(hero.sprite.sprite_frames, "death", hero.dir_name()))
+
+
 ## Whether that, or a thing taken, plays on: they stand again after.
 func reaching() -> bool:
-	return hero.sprite.animation.get_slice("_", 0) in ["reach", "throw"] and hero.sprite.is_playing()
+	return hero.sprite.animation.get_slice("_", 0) in ["reach", "throw", "death"] and hero.sprite.is_playing()
 
 
 ## Squashes or stretches the hero to `shape`, leaning `lean` toward the way

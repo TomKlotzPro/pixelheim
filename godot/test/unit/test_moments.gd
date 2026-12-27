@@ -61,6 +61,21 @@ func test_one_box_of_words_at_a_time() -> void:
 	assert_eq(messages.logged, 1, "counted once")
 
 
+## The plate is its words' own size from its first frame: a long line after a
+## short one was measured at the short one's width, three lines high.
+func test_the_plate_fits_its_words_at_once() -> void:
+	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
+	var messages: Messages = add_child_autofree(Messages.new())
+	messages.build_log(hud)
+	messages.build_plate(hud)
+	var tall := []
+	for words: String in ["Hurt?", "You wake at the inn, 10 gold lighter. What isn't banked is a fallen hero's to lose."]:
+		messages._show_message(words)
+		tall.append(messages.message_box.size.y)
+		await wait_process_frames(2)
+	assert_eq(tall[1], tall[0], "a line each")
+
+
 ## What the plate asks of the world: no fight on, and whether a title card
 ## is up.
 class CalmFoes extends Foes:

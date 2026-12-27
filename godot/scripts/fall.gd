@@ -55,25 +55,16 @@ func _process(_delta: float) -> void:
 func close() -> void:
 	_go({"dark": 1.0}, CLOSES_S)
 	await get_tree().create_timer(CLOSES_S, false).timeout
-	_hear()
 
 
 ## The colours back, out of whatever dark there is.
 func open() -> void:
-	_hear()
 	# A harness run's picture is taken at once (Crossing._fades).
 	if world.harness and not HarnessFlags.given().has("fades"):
 		queue_free()
 		return
 	_go({"gone": 0.0, "dark": 0.0, "nearer": 0.0}, OPENS_S)
 	_ease.chain().tween_callback(queue_free)
-
-
-## The log and the plate shown before the waking's line is written on them:
-## written on while hidden, they were drawn a frame at no size of theirs.
-func _hear() -> void:
-	world.messages.log_box.show()
-	world.messages.message_box.show()
 
 
 func _go(to: Dictionary, seconds: float) -> void:

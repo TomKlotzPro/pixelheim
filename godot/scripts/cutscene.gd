@@ -1045,6 +1045,8 @@ func _credits(step: Dictionary) -> void:
 	if strip != null:
 		_raise_strip(0)
 	caption.text = ""
+	if not _passing:
+		Sound.play("ui_page")
 	page = CreditsPage.new()
 	page.lines = step["lines"]
 	page.cast = int(step.get("cast", -1))

@@ -166,4 +166,5 @@ func on_player_died() -> void:
 	world.go(place, bed, Passage.CUT)
 	world.player.respawn(MapView.center(bed))
 	world.last_player_position = world.player.position  # a respawn is not a walk
+	world.player.drawing.rise()
 	fall.open()
