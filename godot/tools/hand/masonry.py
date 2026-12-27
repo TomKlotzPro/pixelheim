@@ -217,7 +217,7 @@ def shutter(cel, x, y, h, w=5, lit=True, ramp='water'):
         cel.dot(x + 1, yy + 1, C(ramp, a))
 
 
-def door(cel, cx, y, ramp='blue', w=18, h=28, step=True, stone=False):
+def door(cel, cx, y, ramp='blue', w=18, h=30, step=True, stone=False):
     """A shut plank door, `cx` its middle, `y` the last row painted: frame, five planks, two straps, a latch, a worn step.
     Returns its opening [x0, y0, x1, y1]."""
     x0, x1, y1 = cx - w // 2, cx - w // 2 + w - 1, y - (3 if step else 0)

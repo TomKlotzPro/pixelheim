@@ -16,7 +16,7 @@ const HEAVIER := Vector2(4, 3)
 ## Over the fighters, under the world's words.
 const Z := 5
 ## From a fighter's feet to the middle their blade turns about.
-const CHEST := Vector2(0, -10)
+const CHEST := Vector2(0, -13)
 ## Each drawn blow (FigureArt.BLOWS) by the way faced: where its tip sets off
 ## and ends about the chest, in degrees from the right, turning up; how much
 ## of the crescent's width is seen (a blow straight at us is seen edge on); and

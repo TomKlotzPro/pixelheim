@@ -848,7 +848,7 @@ def hung(p):
     if (p['action'] == 'death' and p['frame']) or p['action'] == 'roll':
         return None
     swing, late = dragged(p)
-    return [{'front': 30, 'side': 31 + swing, 'back': 16}[p['facing']] + p['lean'], p['hip'] - 2 + late]
+    return [{'front': 30, 'side': 30 + swing, 'back': 16}[p['facing']] + p['lean'], p['hip'] - 2 + late]
 
 
 def facts():

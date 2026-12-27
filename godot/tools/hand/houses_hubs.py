@@ -123,7 +123,7 @@ def hang(cel, x, y, rows, key, left=False):
 
 def leaf(cel, cx, y, ramp, step=True):
     """The town's door with nothing on it yet: frame, boards, step. Returns its opening."""
-    d = x0, y0, x1, y1 = door(cel, cx, y, ramp, w=17, h=27, step=step)
+    d = x0, y0, x1, y1 = door(cel, cx, y, ramp, w=17, h=30, step=step)
     cel.c[y0 + 3:y1 + 1, x0:x1 + 1] = cel.c[y0 + 4, x0:x1 + 1]
     return d
 
@@ -164,7 +164,7 @@ def mine_door(cel, cx, y, ramp, days=7):
 def guard_door(cel, cx, y, ramp):
     """An arch of dressed stone, oak and studs, a ring to knock with. Returns its opening."""
     yy, xx = grid_of(cel)
-    y1, spring = y - 3, y - 21
+    y1, spring = y - 3, y - 24
     hole = (((np.abs(xx - cx) <= 8) & (yy >= spring)) | ((np.hypot(xx - cx, yy - spring) < 8.9) & (yy <= spring))) & (yy <= y1)
     ring = grow(grow(grow(hole))) & (yy <= y1)
     turn = np.degrees(np.arctan2(yy - spring, xx - cx))
@@ -174,14 +174,14 @@ def guard_door(cel, cx, y, ramp):
     t = np.array([3, 2, 2, 2, 1])[k]
     cel.fill(hole, ramp, t + (k != move(k, 1, 0, -1)) * (k < 3) - (k != move(k, -1, 0, -1)))
     cel.shade(hole & ~move(hole, 0, 3), -2)
-    for r in (y1 - 21, y1 - 15, y1 - 8, y1 - 2):
+    for r in (y1 - 24, y1 - 17, y1 - 9, y1 - 2):
         for x in (cx - 7, cx - 3, cx + 1, cx + 5):
             if hole[r, x] and hole[r, x + 1]:
                 cel.dot(x, r, C('slate', 5)); cel.dot(x + 1, r, C('slate', 3)); cel.dot(x + 1, r + 1, C(ramp, 0))
     cel.map(cx + 2, y1 - 13, ('.a.', 'a.b', 'a.b', '.b.'), {'a': C('flame', 3), 'b': C('hair', 1)})
     x0, x1 = cx - 8, cx + 8
     cel.rect(x0 - 5, y - 2, x1 + 5, y, C('stone', 2)); cel.rect(x0 - 4, y - 2, x1 + 4, y - 1, C('stone', 4)); cel.rect(x0 + 2, y - 2, x1 - 2, y - 2, C('stone', 5))
-    return [x0, y1 - 26, x1, y1]
+    return [x0, y1 - 29, x1, y1]
 
 
 def snow_door(cel, cx, y, ramp, cut=None):
@@ -1677,7 +1677,7 @@ def lodge(step):
         crest = line[0] - 4
         snow(c, (yy >= crest) & (yy <= lip) & (xx >= 8) & (xx < 34 - (yy - top) * .25), 172)
         eave(c, x0, x1, foot + 1, 173, 5)
-        c.rect(cx - 9, y - 27, cx + 8, y - 2, C('ink', 0)); beam(c, cx - 12, y - 30, cx + 11, y - 30, 3, lift=1); beam(c, cx - 12, y - 30, cx - 12, y - 2, 3, lift=1); beam(c, cx + 9, y - 30, cx + 9, y - 2, 3, lift=1)
+        c.rect(cx - 9, y - 30, cx + 8, y - 2, C('ink', 0)); beam(c, cx - 12, y - 33, cx + 11, y - 33, 3, lift=1); beam(c, cx - 12, y - 33, cx - 12, y - 2, 3, lift=1); beam(c, cx + 9, y - 33, cx + 9, y - 2, 3, lift=1)
         c.rect(22, y - 22, 34, y - 13, C('ink', 0)); beam(c, 20, y - 24, 36, y - 24, 2, lift=1); beam(c, 20, y - 13, 36, y - 13, 2, lift=1); beam(c, 20, y - 24, 20, y - 13, 2, lift=1); beam(c, 35, y - 24, 35, y - 13, 2, lift=1)
         for r in range(8, y - 1):  # the ladder
             a = 60 + (y - r) * .16
@@ -1686,7 +1686,7 @@ def lodge(step):
             c.dot(a - 1, r, INK); c.dot(a + 10, r, INK)
             if r % 6 == 2:
                 c.rect(round(a) + 2, r, round(a) + 7, r, C('timber', 5)); c.rect(round(a) + 2, r + 1, round(a) + 7, r + 1, C('timber', 1))
-        return done(c, p, [cx - 9, y - 27, cx + 8, y - 2])
+        return done(c, p, [cx - 9, y - 30, cx + 8, y - 2])
     window(c, 19, y - 25, HEARTH, key=SNOWED)
     snow_slope(c, 5, 82, 15, y - 32, 175, 5)
     icicles(c, y - 30, (8, 10, 15, 20, 33, 71, 76, 79), 176)
