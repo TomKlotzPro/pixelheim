@@ -20,7 +20,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "assets", "ui", "opening")
 SIZE = (480, 270)
-MOST = 400 * 1024
+# What the web pays: the opening's nine 400 KB, the endings' two 100.
+MOST = 500 * 1024
 # A light's rings, widest first: how far out each reaches, and how strongly
 # it adds the light's colour.
 RINGS = ((1.0, 8), (0.62, 18), (0.34, 30))

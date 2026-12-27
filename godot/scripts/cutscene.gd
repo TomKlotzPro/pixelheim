@@ -16,14 +16,16 @@ extends Screen
 ## and a step with `t` runs when the scene's clock, counted from its theme,
 ## reaches that second, so each cut lands on the music's phrase however
 ## long a frame took. Everything such a stage moves is read off that clock.
-## Every scene of the story is staged so (PIX-577). A dream keeps a dream's
+## Every scene of the story begins so (PIX-577). A dream keeps a dream's
 ## look over the real place ("dream": the corners fallen in, the colours
 ## cooled).
 ##
-## All but the opening, which is the courier's book opened at its great
-## paintings: a "picture" stage shows one (StoryPicture), alive, read off the same
-## clock, in place of the world, and what is told is written in ink on a
-## strip of the book's paper along its foot, in place of the letterbox.
+## The opening is the courier's book opened at its great paintings, and each
+## ending shuts it on two more: a "picture" stage shows one (StoryPicture), alive,
+## read off the same clock (`from` a second of its own, `only` one telling's), in
+## place of the world, and what is told is written in ink on a strip of the
+## book's paper along its foot, in place of the letterbox. The credits are
+## pages of the same book (CreditsPage), one a step.
 ##
 ## Who acts in a place is told their next gesture by `name`, and keeps who they
 ## are and where their walk ended (stood_anew): an `anim` played, held on a
@@ -58,7 +60,7 @@ const DRY_DAY := 2
 ## What a place's stage stands in the world is in this group, gone with the
 ## stage (and, as the world's own decor, with its map).
 const STAGED := &"staged"
-## The stages a scene can set: the dark, one of the opening's paintings
+## The stages a scene can set: the dark, one of the story's paintings
 ## (`picture`, by its name in opening.json; `bare`, with nothing written
 ## under it), or the world itself (PIX-253 step 9: the square at dawn after
 ## the Night of Bells, held still under the letterbox), where an actor stands
@@ -75,6 +77,8 @@ const STRIP_HEAD := 6
 const LINE_ROOM := 900.0
 const KEY_INK := UiStyle.WOOD_DARK
 const STRIP_S := 0.35
+## How long a page of the credits takes to let the next picture through.
+const PAGE_S := 0.4
 ## A dream's look: what the corners fall into, and how far.
 const DREAM := Color("0b0720")
 const DREAM_EDGE := 0.92
@@ -113,7 +117,8 @@ var cast := {}
 ## PIX-253 step 10): the steps before it pass but for the backdrops, and
 ## the screen clears as it begins.
 var from_kind := ""
-## The credits' last line while they roll (the harness reports it).
+## The page of the credits up, and its last line (the harness reports it).
+var page: CreditsPage
 var roll_end := ""
 ## Seconds since the scene's theme began (since the scene did, with none):
 ## a step's `t` waits for it, and what a place's stage moves is read off it.
@@ -328,7 +333,7 @@ func _play() -> void:
 			await _until(float(step["t"]), step["kind"] in ["caption", "logo", "credits"])
 			if finished:
 				return
-		if step["kind"] in ["caption", "card"]:
+		if step["kind"] in ["caption", "card", "credits"]:
 			await _read_out()
 			if finished:
 				return
@@ -373,6 +378,8 @@ func _passes() -> bool:
 		return false
 	advance = false
 	if _typing != null and _typing.is_running():
+		# A page of the credits is written of many things: all to their end.
+		_typing.custom_step(60.0)
 		_typing.kill()
 		caption.visible_ratio = 1.0
 		return false
@@ -416,6 +423,8 @@ func _process(delta: float) -> void:
 		# Ink stays on its page until the page is turned.
 		if picture == null:
 			caption.text = ""
+			if strip != null:
+				_raise_strip(0)
 	if not _to_load.is_empty():
 		_loaded.append(load(_to_load.pop_front()))
 	if picture != null:
@@ -498,6 +507,9 @@ func _run(step: Dictionary) -> void:
 			if _placed and not _passing:
 				world.fx.skills.play(step["strip"], null, _px(step["cell"]))
 		"fade":
+			# The scene's last dark takes the strip and its words with it.
+			if strip != null and is_same(step, steps[-1]):
+				_raise_strip(0)
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
 			if step.has("t"):
@@ -507,7 +519,7 @@ func _run(step: Dictionary) -> void:
 		"card":
 			_card(step["text"], String(step.get("sub", "")))
 		"credits":
-			await _credits(step)
+			_credits(step)
 		"tint":
 			var color := Color(step["color"])
 			color.a = float(step.get("alpha", 0.3))
@@ -617,6 +629,8 @@ func _stage(step: Dictionary) -> void:
 	if _line_until <= 0.0:
 		caption.text = ""
 	_rest_world(name != "world")
+	_leave_page()
+	roll_end = ""
 	if strip != null and (name != "picture" or step.get("bare", false)):
 		_raise_strip(0)
 	match name:
@@ -625,7 +639,8 @@ func _stage(step: Dictionary) -> void:
 			picture = StoryPicture.new()
 			picture.number = step["picture"]
 			picture.still = still
-			_picture_at = _due
+			picture.only = step.get("only", "")
+			_picture_at = _due - float(step.get("from", 0.0))
 			stage.add_child(picture)
 		"world":
 			# Nothing drawn: the world shows through, held where it stands,
@@ -1017,72 +1032,42 @@ func _card(text: String, sub: String) -> void:
 		plate.create_tween().tween_property(plate, "modulate:a", 1.0, 0.5)
 
 
-## The roll: lines, then the cast (every creature of the bestiary in its
-## own sprite and name), then more lines, rising over `seconds`, over a
-## place of the world darkened by a "tint" so it reads.
+## A page of the credits, the courier's book over whatever was on stage: E
+## turns it, as it passes a line. The strip of paper is put away under it. The
+## `cast` already up is told the last line of it: the cheese.
 func _credits(step: Dictionary) -> void:
-	var roll := VBoxContainer.new()
-	roll.custom_minimum_size = Vector2(VIEW.x, 0)
-	roll.add_theme_constant_override("separation", 18)
-	# Between the bars, which the world behind it shows now (PIX-577).
-	var band := Control.new()
-	band.position = Vector2(0, BAR)
-	band.size = Vector2(VIEW.x, VIEW.y - 2 * BAR)
-	band.clip_contents = true
-	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	roll.position = Vector2(0, band.size.y)
-	for line: String in step.get("before", []):
-		roll.add_child(_credit_line(line))
-	for monster_id: String in Bestiary.monster_ids():
-		roll.add_child(_cast_member(monster_id))
-	for line: String in step.get("after", []):
-		roll.add_child(_credit_line(line))
-	band.add_child(roll)
-	front.add_child(band)
-	var after: Array = step.get("after", [])
-	roll_end = String(after[-1]) if not after.is_empty() else ""
-	var seconds := float(step.get("seconds", 30.0))
+	roll_end = String(step["lines"][-1])
+	if page != null and page.cast >= 0 and page.cast == int(step.get("cast", -1)):
+		page.roll_in(roll_end)
+		_typing = page.writing
+		return
+	_leave_page()
+	if strip != null:
+		_raise_strip(0)
+	caption.text = ""
+	if not _passing:
+		Sound.play("ui_page")
+	page = CreditsPage.new()
+	page.lines = step["lines"]
+	page.cast = int(step.get("cast", -1))
+	page.still = still
+	page.add_child(_sheet(BookPage.SHADE))
+	front.add_child(page)
+	_typing = page.writing
+
+
+## The page up goes, the next one or the picture after it coming through.
+func _leave_page() -> void:
+	if page == null:
+		return
+	var was := page
+	page = null
 	if still:
-		# Page by page instead of a crawl.
-		roll.position.y = 20
-	else:
-		var crawl := roll.create_tween()
-		crawl.tween_property(roll, "position:y", -roll.get_combined_minimum_size().y, seconds)
-	# Timed, the roll runs under the cuts after it, as a line does (PIX-577).
-	if not step.has("t"):
-		await _linger(seconds)
-
-
-func _credit_line(text: String) -> Label:
-	var line := UiStyle.heading(text, 18 if text == "PIXELHEIM" else 16, UiStyle.GOLD if text == "PIXELHEIM" else UiStyle.CREAM)
-	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line.custom_minimum_size = Vector2(VIEW.x, 24)
-	return line
-
-
-## One of the cast: the creature walking in place, its name beside it.
-func _cast_member(monster_id: String) -> Control:
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 24)
-	var spec := Figures.monster(monster_id)
-	var holder := Control.new()
-	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = Figures.frames(spec)
-	sprite.play(Figures.pick(sprite.sprite_frames, "walk", "down"))
-	# Twice its size, but the great ones: those fill their place at once, and
-	# the dragon has a place as big as he is.
-	var ink := Vector2(Ink.used(sprite.sprite_frames.get_frame_texture(sprite.animation, 0)).size)
-	var zoom := 2.0 if ink.y <= 32 else 1.0
-	holder.custom_minimum_size = (ink * zoom + Vector2(0, 4)).max(Vector2(96, 64))
-	sprite.scale = Vector2.ONE * zoom
-	sprite.position = Vector2(holder.custom_minimum_size.x / 2.0, holder.custom_minimum_size.y - 2 - FigureArt.feet(spec) * zoom)
-	holder.add_child(sprite)
-	row.add_child(holder)
-	var name := UiStyle.label(String(Bestiary.monster(monster_id)["name"]), 18, UiStyle.CREAM)
-	name.custom_minimum_size = Vector2(320, 0)
-	row.add_child(name)
-	return row
+		was.queue_free()
+		return
+	var goes := was.create_tween()
+	goes.tween_property(was, "modulate:a", 0.0, PAGE_S)
+	goes.tween_callback(was.queue_free)
 
 
 ## The caption's words set in the lower bar, not yet typed (shown whole

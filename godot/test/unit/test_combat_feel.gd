@@ -573,6 +573,21 @@ func test_a_hand_put_out_is_not_cut_short() -> void:
 	assert_true(hero.drawing.reaching())
 
 
+## Woken by the bed, they get up before they stand; with Reduce motion they
+## stand at once.
+func test_a_hero_gets_up_where_they_wake() -> void:
+	for reduced: bool in [false, true]:
+		GameState.settings.reduce_motion = reduced
+		var hero := _hero()
+		hero.drawing.rise()
+		hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
+		assert_eq(hero.sprite.animation.begins_with("death"), not reduced, "reduced: %s" % reduced)
+		hero.sprite.stop()
+		hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
+		assert_true(hero.sprite.animation.begins_with("idle"), "up")
+	GameState.settings.reduce_motion = false
+
+
 ## Before PIX-439 a swing begun in a roll locked the hero for good: the
 ## roll's walk paused the sprite, so the swing's animation never finished.
 func test_no_swing_or_cast_starts_during_a_roll() -> void:

@@ -26,6 +26,8 @@ extends CharacterBody2D
 
 const CHASE_SPEED := 55.0
 const HOMEWARD_SPEED := 70.0
+## How far a foe steps back from a hero who has fallen.
+const GIVES_ROOM := 40.0
 const ELITE_TINT := Color(1.0, 0.82, 0.7)
 ## How far to one side a way up or down leans before a beast shows it.
 const LEANS := 0.3
@@ -285,6 +287,10 @@ func _physics_process(delta: float) -> void:
 func _act(to_player: Vector2, delta: float) -> Vector2:
 	var player: CharacterBody2D = world.player
 	var to_target := to_player
+	if player.dead and to_player.length() < GIVES_ROOM and state in [EnemyState.IDLE, EnemyState.CHASE, EnemyState.HOMEWARD]:
+		# It stood on the hero it had felled till they woke elsewhere.
+		velocity = -to_player.normalized() * CHASE_SPEED
+		return to_target
 	match state:
 		EnemyState.ALERT:
 			velocity = Vector2.ZERO

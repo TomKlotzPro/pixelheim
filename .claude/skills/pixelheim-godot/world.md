@@ -107,6 +107,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - A wild foe of the hero's level falls in 3 to 5 seconds, a pack of three in 8 to 15.
 - A great foe beats a hero who stands still, every time, and falls to one with `--roll 0.1`. An early one falls to `--reads 0.5` as well.
 - With the companion along (`--companion with`), the report's `helped=` stays near a fifth to a quarter, and a hero who stands still loses as they do alone.
+- A hero's fall is `Fall` over the world, run by `Departure.on_player_died`: each way out of it must `open()` it again; at the inn the hero gets up (`PlayerDrawing.rise`).
 - When a change should leave fights alone, prove it: the same command and dice give the same report before and after.
 - Each class's rhythm with its weapon is `craft` in `combat.json` (`WeaponCraft`). Used without thought it deals what plain swings do.
 - In a fight, whatever mends waits its turn like the heal key (`drink`). The pack must never be quicker.

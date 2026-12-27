@@ -696,16 +696,16 @@ func _show_message(text: String) -> void:
 		Sound.play("quest_done")
 	elif tag == Text.t("Quest accepted"):
 		Sound.play("quest_taken")
-	message_label.text = text
 	# Wraps at a reading width, never wider than it needs.
 	var wide := 0.0
 	for line in text.split("\n"):
 		wide = maxf(wide, UiStyle.body_font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, message_label.get_theme_font_size("font_size")).x)
 	var width := minf(ceilf(wide) + 2, MESSAGE_WIDTH - (message_tag.get_minimum_size().x if tag != "" else 0.0))
 	# A wrapping label measures its height at the width it has: give it the
-	# width first, then fit the plate round it.
+	# width first, then its words, and fit the plate round it.
 	message_label.custom_minimum_size.x = width
 	message_label.size = Vector2(width, 0)
+	message_label.text = text
 	fit()
 	if message_fade != null:
 		message_fade.kill()

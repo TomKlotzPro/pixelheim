@@ -19,7 +19,7 @@ func _press(action: StringName) -> InputEventAction:
 func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 	var needs := {
 		"stage": ["stage"], "fade": ["to"], "caption": ["text"], "tint": ["color"],
-		"actor": ["sheet", "family"], "card": ["text"], "credits": ["seconds"],
+		"actor": ["sheet", "family"], "card": ["text"], "credits": ["lines"],
 		"camera": ["to", "seconds"], "clock": ["to", "seconds"], "sound": ["event"], "theme": ["name"],
 		"prop": ["piece", "cell"], "strip": ["strip", "cell"],
 	}

@@ -46,7 +46,7 @@ ahead |  | a door's map is drawn ahead a few units a frame under its fade, as a 
 --dissolve-at | <s> | with fades: a door's dissolve held s seconds in (of its 0.25), for the shot (PIX-269)
 reentry |  | every outdoor map entered twice, first visit then back again: REENTRY lines with what each took (ms) and the memory kept, then BESIDE lines: each drawn beside the hero's map, its plan and build part by part (PIX-269) | reentry | 10
 --story | <id> | a story scene from assets/data/story.json over the world | story | 20
-credits |  | with --story: the scene begun at its credits' roll; the report adds credits= (PIX-253 step 10)
+credits |  | with --story: the scene begun at its credits' first page; the report adds credits= (PIX-253 step 10)
 clear |  | fell every foe on the map at once (a floor of the Kings' Vault, its guardian too: PIX-257) | clear | 50
 light |  | with --bells: the five lanterns lit one by one, as E would (PIX-253 step 9) | light | 40
 douse |  | with --bells: every burning roof doused, as the well's water would (PIX-253 step 9); with --prologue: the first ruin's fire put out and its flames freed, as a bucket does | douse | 60

@@ -131,27 +131,32 @@ func on_player_died() -> void:
 	# wait out a screen: running through a pause, they built the inn under
 	# the Night of Bells' dawn or a foe's last words and freed the foe those
 	# were about.
-	get_tree().create_timer(1.2 - Sound.HUSH_S, false).timeout.connect(Sound.hush)
+	var fall := Fall.over(world)
+	var lies := Fall.LIES_S + (0.0 if world.night.running() else Fall.CLOSES_S)
+	get_tree().create_timer(lies - Sound.HUSH_S, false).timeout.connect(Sound.hush)
 	# Where they will wake is drawn ahead while they lie there, not in the
 	# frame they wake in; the Night of Bells sets its own scene.
 	var ahead: Dictionary = {} if world.night.running() else Upkeep.waking(GameState.progression.prologue, Town.done_projects(GameState.settlement))
 	var place: MapData = null if ahead.is_empty() else world.load_map(ahead["mapId"])
 	if place != null:
 		world.arrival.draw_ahead(place, Vector2i(ahead["x"], ahead["y"]))
-	await get_tree().create_timer(1.2, false).timeout
+	await get_tree().create_timer(Fall.LIES_S, false).timeout
 	# A named foe standing down is heard out and paid before the hero wakes
 	# elsewhere (Foes.stood_down).
 	while is_instance_valid(world.foes.yielding):
 		await get_tree().process_frame
 	# Raised meanwhile (the Night of Bells' dawn, Night._raise): no waking.
 	if not world.player.dead:
+		fall.open()
 		world.arrival.drop_ahead()
 		return
 	# A fall on the Night of Bells wakes in the inn's doorway, the beat set
 	# out again.
 	if world.night.running():
+		fall.open()
 		world.night.hero_fell()
 		return
+	await fall.close()
 	# Defeat is forgiving: wake at the inn, healed, purse intact.
 	var inn: Dictionary = GameState.upkeep.wake_at_inn(world.map.region_at(world.player_cell), by)
 	var bed := Vector2i(inn["x"], inn["y"])
@@ -161,3 +166,5 @@ func on_player_died() -> void:
 	world.go(place, bed, Passage.CUT)
 	world.player.respawn(MapView.center(bed))
 	world.last_player_position = world.player.position  # a respawn is not a walk
+	world.player.drawing.rise()
+	fall.open()
