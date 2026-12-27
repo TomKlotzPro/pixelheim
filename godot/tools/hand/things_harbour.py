@@ -37,7 +37,7 @@ def boards(c, layout, out, seed):
         y += wide
 
 
-def deck(axis, side, part, layout):
+def deck(side, part, layout):
     c = Cel(16, 16)
     near, far = side in ('alone', 'first'), side in ('alone', 'last')
     ragged = [(0, 1, 0, 1), (1, 0, 0, 1), (0, 0, 1, 0), (1, 0, 1, 0)][layout]
@@ -57,41 +57,59 @@ def deck(axis, side, part, layout):
             if there and wide > 3:
                 c.dot(x, y + 1, C(D, 1))
         y += wide
-    if axis == 'across':                                      # the same boards turned: they run up the picture
-        c.c = c.c.T.copy()
-        if far:                                               # seen from the front: their ends, and the beam that carries them
-            c.c[11:] = -1
-            col = c.c[10].copy()
-            for x in range(16):
-                gap = col[x] == C(D, 0)
-                c.dot(x, 11, C(D, 0) if gap else C(D, 5)); c.dot(x, 12, C(D, 0) if gap else C(D, 2))
-                c.dot(x, 13, C(D, 1)); c.dot(x, 14, C(D, 1 if (x + layout) % 7 else 2)); c.dot(x, 15, C(D, 0))
-        if near:
-            c.rect(0, 0, 15, 0, -1)
-        if part in ('alone', 'first'):
-            c.rect(0, 0, 0, 15, -1); c.c[1 if near else 0:16, 1] = C(D, 0)
-        if part in ('alone', 'last'):
-            c.rect(15, 0, 15, 15, -1); c.c[1 if near else 0:16, 14] = C(D, 0)
-    else:
-        if part in ('alone', 'last'):                         # the last board, its face and the beam under it
-            c.c[12:] = -1
-            x0, x1 = (1 if near else 0), (14 if far else 15)
-            c.rect(x0, 11, x1, 11, C(D, 4)); c.rect(x0, 12, x1, 13, C(D, 2)); c.rect(x0, 13, x1, 13, C(D, 1)); c.rect(x0, 14, x1, 14, C(D, 0))
-        if part in ('alone', 'first'):
-            g = rng(layout + 40)
-            for x in range(16):                               # the sand, or the road, has come up over its first board
-                if g.random() < .5 and c.c[0, x] >= 0:
-                    c.c[0, x] = -1
+    if part in ('alone', 'last'):                             # the last board, its face and the beam under it
+        c.c[12:] = -1
+        x0, x1 = (1 if near else 0), (14 if far else 15)
+        c.rect(x0, 11, x1, 11, C(D, 4)); c.rect(x0, 12, x1, 13, C(D, 2)); c.rect(x0, 13, x1, 13, C(D, 1)); c.rect(x0, 14, x1, 14, C(D, 0))
+    if part in ('alone', 'first'):
+        g = rng(layout + 40)
+        for x in range(16):                                   # the sand, or the road, has come up over its first board
+            if g.random() < .5 and c.c[0, x] >= 0:
+                c.c[0, x] = -1
     # the line round it, inside its cell, where the edge is open
     air = ~c.a
     edge = c.a & (move(air, 1, 0) | move(air, -1, 0) | move(air, 0, -1))
-    if axis == 'down':
-        c.c = np.where(edge & (np.isin(np.arange(16), (0, 1, 2, 13, 14, 15))[None, :]) & (c.c != C(D, 0)), C(D, 1), c.c)
+    c.c = np.where(edge & (np.isin(np.arange(16), (0, 1, 2, 13, 14, 15))[None, :]) & (c.c != C(D, 0)), C(D, 1), c.c)
+    return c
+
+
+# The same boards of a way across the screen, in order: how wide each is here, where nothing shortens it, and how worn; how far its far end
+# reaches, and its near one.
+TURNED = (((8, 4, 0, 1), (8, 3, 1, 0)), ((6, 4, 1, 0), (5, 4, 0, 0), (5, 3, 1, 1)), ((5, 3, 0, 0), (6, 3, 1, 1), (5, 4, 0, 0)), ((9, 4, 1, 0), (7, 4, 0, 1)))
+
+
+def deck_across(side, part, layout):
+    """The same way going across: it lies flat, shortened, over the water. We look along its gaps, so they are thin, and the light is even on it;
+    its near edge is the boards' own ends, with the dark under them."""
+    c, g = Cel(16, 16), rng(11 * layout + 5)
+    far, near, x = side in ('alone', 'first'), side in ('alone', 'last'), 0
+    begins = 1 if side == 'alone' else 3
+    for i, (wide, t, up, down) in enumerate(TURNED[layout]):
+        x1, ramp = x + wide - 2, 'hide' if layout == 2 and i == 1 else D       # one board has been changed since the storm
+        y0, y1 = (begins + up if far else 0), (8 + down if near else 15)
+        c.rect(x, y0, x1, y1, C(ramp, t)); c.rect(x1 + 1, y0, x1 + 1, y1, C(D, 2))
+        if g.random() < .6:                                                    # its gap, open a little way
+            a = int(g.integers(y0, max(y0 + 1, y1 - 4)))
+            c.rect(x1 + 1, a, x1 + 1, min(y1, a + 4), C(D, 0))
+        for _ in range(1 + (wide > 5 and side != 'alone')):                    # its grain
+            q, y = int(g.integers(x, x1)), int(g.integers(y0 + 1, max(y0 + 2, y1 - 3)))
+            c.rect(q, y, q, min(y1, y + int(g.integers(1, 4))), C(ramp, t - 1))
+        for y in [y0 + 2] * (side == 'first') + [y1 - 2] * near:               # nails, in line over the beams
+            for q in (x + 1, x1 - 1)[:1 + (wide > 5)]:
+                c.dot(q, y, C(D, 1))
+        if near:                                                               # its end: the edge in the light, its rings, and the dark under it
+            c.rect(x, y1, x1, y1, C(ramp, 5)); c.rect(x, y1 + 1, x1, y1 + 2, C(ramp, 2)); c.rect(x + 1 + i, y1 + 1, x + 2 + i, y1 + 1, C(ramp, 1))
+            c.rect(x1 + 1, y1, x1 + 1, y1 + 2, C(D, 0)); c.rect(x, y1 + 3, x + wide - 1, 12 + (i + layout) % 2, C(D, 0))
+        x += wide
+    if part in ('alone', 'first'):
+        c.c[:, 0] = -1
+    if part in ('alone', 'last'):
+        c.c[:, 15] = -1; c.c[:, 14] = np.where(c.c[:, 14] >= 0, C(D, 1), -1)
     return c
 
 
 def decks(folder):
-    rows = [[deck(axis, side, part, k) for side in SIDES for part in PARTS] for axis in ('down', 'across') for k in range(len(LAYOUTS))]
+    rows = [[draw(side, part, k) for side in SIDES for part in PARTS] for draw in (deck, deck_across) for k in range(len(LAYOUTS))]
     grid(os.path.join(folder, 'decks'), rows)
 
 
@@ -134,6 +152,20 @@ def leg():
     c.rect(2, 3, 4, 5, C('moss', 1)); c.dot(2, 3, C('moss', 2)); c.rect(2, 5, 4, 5, C('moss', 0))
     c.rect(1, 1, 1, 4, INK); c.rect(5, 1, 5, 4, INK)
     return c, dict(foot=[3, 6])
+
+
+def leg_long(which, g=11):
+    """Under the near edge of a way across: from the dark beneath the boards down to the water, a strut off one of them."""
+    c = Cel(12, g + 3)
+    for i, t in enumerate((2, 2, 1)):
+        c.rect(5 + i, 1, 5 + i, g, C(D, t))
+    c.rect(5, 1, 7, 2, C(D, 0)); c.dot(5, 5 + which, C(D, 3)); c.dot(6, 6 + which, C(D, 1))
+    c.rect(5, g - 4 - which, 7, g, C('moss', 1)); c.rect(5, g - 3 - which, 5, g - 1, C('moss', 2)); c.dot(6, g - 5 - which, C('moss', 1)); c.rect(5, g, 7, g, C('moss', 0))
+    c.rect(4, 1, 4, g - 1, INK); c.rect(8, 1, 8, g - 1, INK)
+    if which:
+        for i in range(3):
+            c.dot(9 + i - 1, 5 - i, C(D, 1)); c.dot(9 + i - 1, 6 - i, INK)
+    return c, dict(foot=[6, g + 1])
 
 
 def bollard():
@@ -615,7 +647,7 @@ def well_old():
 
 
 def pieces():
-    p = dict(leg=leg(), bollard=bollard(), bollard_gull=bollard_gull(), stake=stake(), boat=boat(), boat_sail=boat_sail(), boat_pots=boat_pots(),
+    p = dict(leg=leg(), leg_long=leg_long(0), leg_long_2=leg_long(1), leg_head=leg_long(0, 9), bollard=bollard(), bollard_gull=bollard_gull(), stake=stake(), boat=boat(), boat_sail=boat_sail(), boat_pots=boat_pots(),
              creels=creels(), fish_rack=fish_rack(), nets=nets(), wall_net=wall_net(), armour_1=armour(1), armour_2=armour(2), dummy=dummy(),
              banner_red=banner('red'), banner_teal=banner('water'), well_old=well_old())
     for n in (1, 2, 3):

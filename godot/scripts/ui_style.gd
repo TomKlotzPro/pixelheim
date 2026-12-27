@@ -17,9 +17,9 @@ class_name UiStyle
 ## cut to the pixel face's (22, 33), so every row keeps the room it was laid
 ## out for; the story's title cards are Alegreya Bold too, at TITLE or
 ## TITLE_SMALL (`titled`, PIX-534).
-## Pixel type stays where a smooth face can't go: the PIXELHEIM logo (Press
-## Start 2P, `logo_font`), and Pixeloid Sans Bold (`pixel_font`) for the
-## keycaps' letters (pixel art like their caps, the arrows too). The
+## Pixel type stays where a smooth face can't go: Pixeloid Sans Bold
+## (`pixel_font`) for the keycaps' letters (pixel art like their caps, the
+## arrows too). PIXELHEIM itself is drawn (TitleScreen.lettering). The
 ## words floating over the world are Alegreya Bold too (PIX-549, WorldFx), at
 ## the label scale. All OFL.
 
@@ -27,7 +27,6 @@ class_name UiStyle
 const UI_SCALE := 2
 ## The pixel fonts' own pixel sizes: what fixed-size rendering scales from.
 const BODY_PX := 9
-const LOGO_PX := 8
 ## Text on the canvas: what's read, and what's read at a glance.
 const TEXT := 20
 const BIG := 30
@@ -85,7 +84,6 @@ const GAP := 16
 const PLANK := 44
 
 static var _frames := {}
-static var _logo_font: FontFile
 static var _pixel: FontFile
 ## Alegreya's cuts by weight and size ("bold big"), each with its trim.
 static var _type: Dictionary[String, Font] = {}
@@ -649,15 +647,6 @@ static func lay_table(behind: Control, at: Vector2) -> void:
 	behind.draw.connect(func() -> void:
 		behind.draw_texture_rect(boards, Rect2(start, behind.size - start), true)
 		behind.draw_texture(desk("table"), at))
-
-
-## The logo's arcade capitals, crisp, never smoothed: PIXELHEIM itself and
-## nothing else (the title's name and the opening's; since PIX-534 the menu
-## and the story's title cards are Alegreya).
-static func logo_font() -> FontFile:
-	if _logo_font == null:
-		_logo_font = _pixel_font(load("res://assets/fonts/press-start-2p.woff2"), LOGO_PX)
-	return _logo_font
 
 
 ## Where every full screen has its title and its keys (PIX-213).

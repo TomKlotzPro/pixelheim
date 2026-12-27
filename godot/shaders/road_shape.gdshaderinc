@@ -13,6 +13,8 @@ uniform sampler2D road_map : filter_nearest, repeat_disable;
 uniform bool road_life = false;
 uniform vec2 road_origin = vec2(0.0);
 uniform vec2 road_texels = vec2(1.0);
+// Whether grass takes between its wheels (not in the village's streets).
+uniform bool road_turf = false;
 // The Reach's long straight roads wander (PIX-397: seen whole they were a
 // ruler-drawn grid): up to `road_wander` pixels out off their cells
 // (RoadShape.WANDERS, 0 elsewhere), or ROAD_IN in, on the land's broad swing.
@@ -38,6 +40,8 @@ const float ROAD_SWING = 7.0;
 const float ROAD_BITTEN = 5.0;
 const float ROAD_FRAY = 3.4;
 const float ROAD_FAR = 64.0;
+// How many pixels its ruts sway.
+const float RUTS_SWAY = 5.0;
 // Shade's grass, the greens and yellows of his dirt's edge from the grass
 // in, and his dirt (display colours): what sand_shape reads his tiles by.
 const vec3 ROAD_INKS[6] = vec3[6](
@@ -106,24 +110,30 @@ float road_worn(vec2 p, float swing) {
 // (RoadShape.RUNS_DOWN).
 const float RUNS_DOWN = 0.4;
 
-// A road's wear at art pixel `px` where it runs down the screen: the land's
-// level strokes lay across it in bands, ruled now and then, so there they are
-// drawn out along it, turning over a cell where its way does.
-void road_along(vec2 px, inout vec3 broad, inout vec4 fine) {
-	vec2 at = (px + 0.5 - map_origin) / CELL - 0.5;
+// How trodden a cell is that feet neither keep to nor leave alone.
+const float TROD_HALF = 0.55;
+
+// How trodden a cell of the mask is, 0..1 (RoadShape._tread: its blue's low
+// six bits).
+float tread_of(vec4 cell) {
+	return mod(round(cell.b * 255.0), 64.0) / 63.0;
+}
+
+// How the road is worn at art pixel `px`: how trodden it is, 0..1, how much
+// it runs down the screen there and how much of a lane it is, all read
+// between its cells, `stray` pixels off so that no way across a square
+// keeps to them.
+vec3 road_wear(vec2 px, vec2 stray) {
+	vec2 at = (px + 0.5 + stray - map_origin) / CELL - 0.5;
 	vec2 f = at - floor(at);
-	vec2 runs = vec2(0.0, 0.001);
+	vec4 wear = vec4(TROD_HALF, 0.0, 0.0, 1.0) * 0.001;
 	for (int i = 0; i < 4; i++) {
 		ivec2 step = ivec2(i & 1, i >> 1);
 		vec4 cell = road_texel(ivec2(floor(at)) + step);
 		float near = cell.r * (step.x == 1 ? f.x : 1.0 - f.x) * (step.y == 1 ? f.y : 1.0 - f.y);
-		runs += near * vec2(cell.g / RUNS_DOWN, 1.0);
+		wear += near * vec4(tread_of(cell), cell.g / RUNS_DOWN, mod(floor(cell.b * 255.0 / 64.0 + 0.01), 2.0), 1.0);
 	}
-	float down = runs.x / runs.y;
-	if (down > 0.0) {
-		broad.g = mix(broad.g, land_broad(px.yx).g, down);
-		fine.g = mix(fine.g, land_fine(px.yx).g, down);
-	}
+	return wear.xyz / wear.w;
 }
 
 // The road's field at map pixel `p` as its cells lie, and its slope per art
@@ -155,18 +165,22 @@ vec3 road_edge(vec2 px, float swing, vec4 fine, bool soft, out vec2 level) {
 	level = vec2(0.0);
 	vec2 p = px + 0.5 - map_origin;
 	vec4 here = road_life ? road_texel(ivec2(floor(p / CELL))) : vec4(0.0);
-	if (here.a < 0.5) {
+	bool carts = here.b > 0.5;
+	if (here.a < 0.5 && !(carts && here.r > 0.0)) {
 		return vec3(here.r > 0.0 ? -ROAD_FAR : ROAD_FAR, 0.0, 0.0);
 	}
 	vec3 field = road_cells_field(p);
 	float slope = max(length(field.yz), 0.002);
 	vec2 way = field.yz / slope;
+	float bitten = land_broad(px * 2.7 + 90.0).b - 0.5;
+	level = carts ? vec2(field.x + bitten * slope * RUTS_SWAY, slope) : vec2(0.0);
+	if (here.a < 0.5) {
+		return vec3(-ROAD_FAR, way);
+	}
 	float out_px = (ROAD_GROUND_EDGE - field.x) / slope;
 	// The field falls off ever slower: brought back to pixels past its edge.
 	out_px /= 1.0 + 0.06 * max(out_px, 0.0);
-	float bitten = land_broad(px * 2.7 + 90.0).b - 0.5;
 	out_px -= min(road_worn(p, swing) + (swing - 0.5) * ROAD_SWING + bitten * ROAD_BITTEN + (fine.b - 0.5) * ROAD_FRAY, ROAD_OUT);
-	level = here.b > 0.5 ? vec2(field.x, slope) : vec2(0.0);
 	// Blades stand over it from the near side, and lean over it from the sides.
 	float lean = soft ? 0.0 : max(land_fine(px.yx).a - 1.0, 0.0) * abs(way.x) * 0.8;
 	return vec3(out_px + fine.a * max(-way.y, 0.0) + lean, way);
@@ -203,4 +217,83 @@ vec2 road_toned(vec2 texel, vec2 p, bool on_road) {
 		}
 	}
 	return picked;
+}
+
+// A road's tones: pale where it is trodden bare (over ROAD_PALE of how worn it
+// is), its dirt, then dull and dark where the earth lies loose.
+const float ROAD_PALE = 0.83;
+const float ROAD_DIRT = 0.52;
+const float ROAD_DULL = 0.25;
+// How far feet and wheels (road_wear) tell in that.
+const float TROD_TELLS = 0.5;
+// Where grass takes between a country road's wheels: a narrow road's middle
+// (this far in of its ruts by its field), a wide one's where that field is
+// over TURF_WIDE; over stretches where the land's drifts are over TURF_FROM.
+const float TURF_IN = 6.2;
+const float TURF_NARROW = 0.9585;
+const float TURF_WIDE = 0.986;
+const float TURF_FROM = 0.4;
+// Carts keep now to one pair of ruts, now to another a little off.
+const float RUTS_TURN = 0.52;
+
+// How worn a road is at art pixel `px`: the land's own strokes, that lay
+// across a road running down the screen in ruled bands, so there (`down`)
+// they are drawn out along it.
+float road_worn_at(vec2 px, float down) {
+	float worn = 0.74 * land_broad(px).g + 0.26 * land_fine(px).g;
+	return down > 0.0 ? mix(worn, 0.74 * land_broad(px.yx).g + 0.26 * land_fine(px.yx).g, down) : worn;
+}
+
+int road_tone(float worn) {
+	return worn > ROAD_PALE ? 6 : (worn > ROAD_DIRT ? 5 : (worn > ROAD_DULL ? 4 : 3));
+}
+
+// A road at an art pixel, `deep` pixels in from its edge, `way` its middle's
+// side, `field` the road's field there and its slope; `land` its inks;
+// `wear` as road_wear has it.
+vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec2 field, vec3 wear) {
+	if (land == LAND_RIME) {
+		return snow_road_at(px, broad, fine, deep, way, field);
+	}
+	// The far turf's shadow on it, and a thinner one from the west.
+	if (deep < 2.0 * max(way.y, 0.0) + 1.2 * max(way.x, 0.0)) {
+		return land_ink(land, way.y > 0.5 && deep < 1.0 ? 2 : 3);
+	}
+	float edge = max(1.0 - deep / WORN_EDGE, 0.0);
+	float told = (wear.x - TROD_HALF) * TROD_TELLS - edge * edge * (0.24 + 0.16 * max(way.x + way.y, 0.0));
+	int tone = road_tone(road_worn_at(px, wear.y) + told);
+	// Its packed crust stands a little over the loose earth: a lip's shade.
+	if (road_tone(road_worn_at(px - vec2(0.0, 1.0), wear.y) + told) > tone) {
+		tone--;
+	}
+	if (field.y > 0.0) {
+		bool lane = field.x < 0.72 && field.y < 0.04;
+		float line = (field.x - (lane ? RUT_LANE : RUT_ROAD)) / field.y;
+		// Grass between its wheels, its blades up over the far ones, thinning to
+		// nothing where more folk pass and before a crossing.
+		float turf = min(line - TURF_IN, field.x > TURF_NARROW ? (field.x - TURF_WIDE) / field.y : 99.0) - (fine.b - 0.5) * 4.0 + (fine.a - 1.0) * max(way.y, 0.0) + (fine.r - 0.5) * 5.0 * abs(way.x);
+		turf -= max(TURF_FROM - broad.r, 0.0) * 40.0 + (1.0 - wear.z) * 16.0;
+		if (road_turf && !lane && turf > 0.0) {
+			bool bare;
+			return land_at(px, land == LAND_CINDER ? LAND_ASH : (land == LAND_SOIL ? LAND_MIRE : 0), broad, fine, turf, -way, bare);
+		}
+		// The ruts: a groove, darkest under its near lip, the light on its far
+		// side, thinning out where the next pair takes over.
+		float worn_in = min(abs(broad.b - RUTS_TURN) * 14.0, 1.1) * step(0.12, fine.g);
+		float rut = line + (broad.b > RUTS_TURN ? 1.6 : -0.6);
+		float side = way.x + way.y > 0.0 ? 1.0 : -1.0;
+		if (abs(rut) < worn_in) {
+			return land_ink(land, max(tone - (rut * side < 0.0 ? 2 : 1), 1));
+		}
+		if (worn_in > 0.6 && fine.g > 0.35 && abs(rut - 1.6 * side) < 0.5) {
+			return land_ink(land, min(tone + 1, 6));
+		}
+	}
+	vec4 block = land_block(px, 32.0);
+	float pick = ground_hash(block.xy + 7.5);
+	// Their steps where feet pass, what they leave alone beside.
+	vec4 middle = road_life ? road_texel(ivec2(floor((px - block.zw + 16.0 - map_origin) / CELL))) : vec4(0.0);
+	float row = floor(fract(pick * 13.7) * 4.0) + (tread_of(middle) > TROD_HALF ? 0.0 : 4.0);
+	int code = land_mark(block, 32.0, vec2(8.0 + floor(pick * 8.0), row), pick, 0);
+	return code > 7 ? land_ink(LAND_MARKS + 1, code - 8) : land_ink(land, code == 0 ? tone : clamp(tone + code - 4, 1, 7));
 }

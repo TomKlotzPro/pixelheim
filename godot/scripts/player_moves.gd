@@ -94,6 +94,9 @@ func _round(input: Vector2, far: float) -> void:
 ## tick's step; at rest, the last step settling into the idle.
 func _stride(input: Vector2, from: Vector2, delta: float) -> void:
 	var gait := hero.gait
+	# A pail flung at the wall they lean on is seen flung.
+	if hero.drawing.reaching() and hero.global_position.is_equal_approx(from):
+		return
 	if input != Vector2.ZERO:
 		# Setting off: the stretch lands with the walk's first frame, the
 		# rise off the back foot; out of a roll, its landing plays out.

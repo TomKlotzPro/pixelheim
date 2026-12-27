@@ -12,6 +12,10 @@ class_name Evenings
 ## (`waited_on`), so nobody the story needs is ever missing.
 
 
+## The steps from six in the morning to well after dark.
+const FALLEN := 900
+
+
 ## Whether `npc` (the villagers' data) is out this evening, at `steps`: dark,
 ## on no night of the story's own, and not on the square for the day an
 ## answer brought them there (Choices.seated).
@@ -23,6 +27,9 @@ static func out(npc: Dictionary, progression: ProgressionState, settlement: Sett
 static func goes(npc: Dictionary, progression: ProgressionState, settlement: SettlementState, day: int) -> bool:
 	var evening: Dictionary = npc.get("evening", {})
 	if evening.is_empty() or progression.prologue != Prologue.DONE or progression.bells != Bells.NONE:
+		return false
+	# A festival's evening is spent on the square, with everyone.
+	if day * DayNight.DAY_CYCLE_STEPS + FALLEN < int(settlement.festival.get("until", 0)):
 		return false
 	if evening.has("needs") and evening["needs"] not in Town.done_projects(settlement):
 		return false

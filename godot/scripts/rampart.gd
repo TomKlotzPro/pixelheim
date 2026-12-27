@@ -28,12 +28,20 @@ const FACES := ["", "_b", "_c", "_b", "", "_c", "", "_b", "", "_c"]
 ## its turn: the same one is never twice on the screen.
 const TOLD := {"rampart": ["_slit", "_ivy", "_mended", "_slit", "_jackdaw", "_chalk"], "fort": ["_slit", "_crack", "_slit", "_arrows"]}
 const TELLING := 8
+## The same of a run up the screen: its walk seen from above, its two sides
+## leaning out past its cell.
+const FACES_DOWN := ["", "_b", "_c", "", "_c", "_b", "_c"]
+const TOLD_DOWN := {"rampart": ["_ivy", "_step"], "fort": ["_step", "_ivy"]}
 ## What is there once in the whole world, by map and cell: the storks' nest on
-## one of the town's corners, the cat asleep on its east wall.
-const ONCE := {"town": {Vector2i(82, 43): "tower_storks", Vector2i(82, 20): "rampart_5_cat"}}
+## one of the town's corners, the cat asleep on its east wall, and the way
+## onto its west one, where Upper Street ends: the steps by the cell their foot
+## is on, the parapet open where they come up.
+const ONCE := {"town": {Vector2i(82, 43): "tower_storks", Vector2i(82, 20): "rampart_5_cat", Vector2i(1, 10): "rampart_5_landing"}}
+const CLIMBS := {"town": {Vector2i(2, 12): "wall_steps"}}
 const STEPS := {1: Vector2i.UP, 2: Vector2i.RIGHT, 4: Vector2i.DOWN, 8: Vector2i.LEFT}
 ## A run across, a run down, and the corners, by `mask`.
 const ACROSS := 10
+const DOWN := 5
 const CORNERS := [3, 6, 9, 12]
 ## How many cells wide a layer of wall is: sorted among the actors, each row of
 ## a layer is one canvas item, and Godot lights one by a few lights only
@@ -49,17 +57,18 @@ static var _sources := {}
 
 ## The wall on `grid` (its cells of PunyTerrain.RAMPART), as drawn: {"pieces":
 ## {cell: its picture}, "towers": {corner cell: its picture}, "gates": [`gates`'
-## and the "piece" each is], "covers": [cells past the wall a gatehouse stands
-## on, and the fort's yard its wall hides]}. `ashen`: the town still lies in its ruins (Town.ruins).
+## and the "piece" each is], "steps": {cell: the flight up to its walk},
+## "covers": [cells past the wall a gatehouse or its steps stand on, and the
+## fort's yard its wall hides]}. `ashen`: the town still lies in its ruins (Town.ruins).
 static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary:
-	var out := {"pieces": {}, "towers": {}, "gates": gates(grid), "covers": []}
+	var out := {"pieces": {}, "towers": {}, "gates": gates(grid), "steps": CLIMBS.get(map_id, {}), "covers": []}
 	var stone: String = STONE[map_id]
 	var once: Dictionary = ONCE.get(map_id, {})
 	for cell: Vector2i in grid:
 		if grid[cell] != "wall":
 			continue
 		var sides := mask(grid, cell)
-		out["pieces"][cell] = "%s_%d%s" % [stone, sides, _face(stone, cell) if sides == ACROSS else ""]
+		out["pieces"][cell] = "%s_%d%s" % [stone, sides, _face(stone, cell, sides)]
 		if sides in CORNERS:
 			out["towers"][cell] = once.get(cell, TOWER[stone])
 		elif once.has(cell):
@@ -68,20 +77,28 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 			for up in range(1, HIDES + 1):
 				if grid.get(cell + Vector2i.UP * up, "") == "stone":
 					out["covers"].append(cell + Vector2i.UP * up)
+	for cell: Vector2i in out["steps"]:
+		out["covers"].append_array(HouseArt.cells_from(out["steps"][cell], cell))
 	for gate: Dictionary in out["gates"]:
 		gate["piece"] = BURNT if ashen else GATE[stone]
 		out["covers"].append_array(gate["tops"])
 	return out
 
 
-## The face of a run's `cell`: plain, or one of TOLD.
-static func _face(stone: String, cell: Vector2i) -> String:
-	var stretch := floori(cell.x / float(TELLING))
+## The face of a run's `cell`, its neighbours `sides`: plain, or one with
+## something to say; none for a corner or an end.
+static func _face(stone: String, cell: Vector2i, sides: int) -> String:
+	if sides != ACROSS and sides != DOWN:
+		return ""
+	var along := cell.x if sides == ACROSS else cell.y
+	var over := cell.y if sides == ACROSS else cell.x
+	var stretch := floori(along / float(TELLING))
 	# Clear of the stretch's ends, so no two of them stand side by side.
-	if posmod(cell.x, TELLING) == 1 + absi(hash([stretch, cell.y])) % (TELLING - 2):
-		var told: Array = TOLD[stone]
-		return told[posmod(stretch + cell.y, told.size())]
-	return FACES[posmod(cell.x + cell.y * 3, FACES.size())]
+	if posmod(along, TELLING) == 1 + absi(hash([stretch, over])) % (TELLING - 2):
+		var told: Array = (TOLD if sides == ACROSS else TOLD_DOWN)[stone]
+		return told[posmod(stretch + over, told.size())]
+	var faces := FACES if sides == ACROSS else FACES_DOWN
+	return faces[posmod(along + over * 3, faces.size())]
 
 
 ## Which of `cell`'s four neighbours are wall or gate too (STEPS' bits).
@@ -162,7 +179,7 @@ static func raise(view: MapView) -> void:
 		var piece: String = planned["pieces"][cell]
 		(layers[span] as TileMapLayer).set_cell(cell, _sources[piece], Vector2i.ZERO)
 		var drawn := Vector2(TILE, WorldArt.size(FAMILY, piece).y - 1)
-		view.house_shadows.append(Rect2(HouseArt.foot_of(Rect2i(cell, Vector2i.ONE)) - Vector2(drawn.x / 2.0, drawn.y), drawn))
+		view.house_shadows[Rect2(HouseArt.foot_of(Rect2i(cell, Vector2i.ONE)) - Vector2(drawn.x / 2.0, drawn.y), drawn)] = []
 	for layer: TileMapLayer in layers.values():
 		layer.update_internals()
 	for cell: Vector2i in planned["pieces"]:
@@ -172,8 +189,9 @@ static func raise(view: MapView) -> void:
 			slit.add_to_group("decor")
 			view.actors.add_child(slit)
 			HouseArt.glaze(view, slit, planned["pieces"][cell], [], false)
-	for cell: Vector2i in planned["towers"]:
-		HouseArt.stand_on_row(view, planned["towers"][cell], cell, 1)
+	for kind: String in ["towers", "steps"]:
+		for cell: Vector2i in planned[kind]:
+			HouseArt.stand_on_row(view, planned[kind][cell], cell, 1)
 	for gate: Dictionary in planned["gates"]:
 		HouseArt.stand_on_row(view, gate["piece"], gate["cells"][0], gate["cells"].size())
 
@@ -187,27 +205,32 @@ static func _layer() -> TileMapLayer:
 	return layer
 
 
-## The wall's pictures as tiles a cell wide and as tall as they are drawn, each
-## on its cell's foot, without the empty line round it (a side open to nothing
-## would take a lamp's rim at every cell).
+## The wall's pictures as tiles as tall as they are drawn and a cell wide (a run
+## up the screen leans out past its cell on both sides alike), each on its
+## cell's foot, without the empty line round it (a side open to nothing would
+## take a lamp's rim at every cell).
 static func tileset() -> TileSet:
 	if _tiles == null:
 		_tiles = TileSet.new()
 		_tiles.tile_size = Vector2i(TILE, TILE)
+		var goes_on := MapLayer.see_through_material().duplicate() as ShaderMaterial
+		goes_on.set_shader_parameter("goes_on", true)
 		for piece: String in WorldArt.family(FAMILY):
 			if not (piece.begins_with("rampart_") or piece.begins_with("fort_")) or WorldArt.about(FAMILY, piece)["cells"] != [1.0, 1.0]:
 				continue
 			var cut := WorldArt.texture(FAMILY, piece)
-			var tall := int(cut.region.size.y) - 1
+			var drawn := Vector2i(cut.region.size) - Vector2i(2, 1)
 			var source := TileSetAtlasSource.new()
 			source.texture = cut.atlas
 			source.use_texture_padding = false
 			source.margins = Vector2i(cut.region.position) + Vector2i.RIGHT
-			source.texture_region_size = Vector2i(TILE, tall)
+			source.texture_region_size = drawn
 			source.create_tile(Vector2i.ZERO)
 			var tile := source.get_tile_data(Vector2i.ZERO, 0)
-			tile.texture_origin = Vector2i(0, (tall - TILE) / 2)
+			tile.texture_origin = Vector2i(0, (drawn.y - TILE) / 2)
 			tile.y_sort_origin = TILE / 2
+			if drawn.x > TILE:
+				tile.material = goes_on
 			_sources[piece] = _tiles.add_source(source)
 	return _tiles
 

@@ -1,7 +1,7 @@
 class_name TitleScreen
 extends Screen
 ## areas: title
-## The title (PIX-139): PIXELHEIM cut in gold over a painting that lives
+## The title (PIX-139): PIXELHEIM cut in gold (`lettering`) over a painting that lives
 ## (TitlePicture), and the menu: Continue, New Game (hero creation), the
 ## saves, options, or What's new. W/S choose, E or Enter takes it. No world
 ## stands behind it, so it is up as soon as the game is: World builds one
@@ -12,10 +12,14 @@ extends Screen
 ## sea, the chosen one pulled out and lit.
 
 const VIEW := Vector2(1280, 720)
-const LOGO_Y := 84.0
+## Where the name's picture hangs, on the painting's own pixels (splash.py's
+## NAME_AT); it has room round it for the fire's glow.
+const LOGO_AT := Vector2(274, 24)
 ## The shine crosses the logo this long after the title opens, then this often (s).
 const SHINE_FIRST_S := 0.7
 const SHINE_EVERY_S := 8.0
+## Out of sight at the name's left.
+const SHINE_FROM := -120.0
 ## The menu, down the left over the sea: where the first plank hangs, how
 ## wide they all are, the gap between them, how far the chosen one is pulled
 ## out (px) and how quickly (a share a second).
@@ -68,8 +72,8 @@ var said := ""
 var logo: Control
 ## The name white hot over its gold as the forge leaves it, and the fire's
 ## glow round its letters (PIX-392).
-var heat: Label
-var ember: Label
+var heat: TextureRect
+var ember: TextureRect
 ## The game's version: the newest release in What's new.
 var version := ""
 
@@ -106,52 +110,56 @@ func _open() -> void:
 		_show_choice()
 
 
-## PIXELHEIM cut deep in gold: a block of letters stepping back into dark
-## bronze, a lighter top to the face, and a shine that crosses it now and then.
+## The name over the painting, its art pixels the painting's: a shine crosses
+## it now and then, and the entrance heats it.
 func _logo() -> void:
-	var font := FontVariation.new()
-	font.base_font = UiStyle.logo_font()
-	font.spacing_glyph = 4
-	logo = Control.new()
-	logo.position = Vector2(0, LOGO_Y)
-	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	logo = lettering()
+	logo.position = LOGO_AT
 	add_child(logo)
-	var depth := 8
-	for step in range(depth, 0, -2):
-		var back := _logo_word(font, Color("4a2408") if step > depth / 2 else Color("8a4f14"))
-		back.position.y = step
-		if step == depth:
-			back.add_theme_color_override("font_outline_color", Color("140a03"))
-			back.add_theme_constant_override("outline_size", 14)
-		logo.add_child(back)
-	ember = _logo_word(font, Color(1.0, 0.5, 0.15, 0.0))
-	ember.add_theme_color_override("font_outline_color", Color(1.0, 0.42, 0.1, 0.55))
-	ember.add_theme_constant_override("outline_size", 26)
+	ember = _drawn(3)
 	ember.material = Lights.additive()
 	ember.modulate.a = 0.0
 	logo.add_child(ember)
-	var face := _logo_word(font, UiStyle.GOLD)
+	logo.move_child(ember, 0)
+	var face: TextureRect = logo.get_node("face")
 	face.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-	logo.add_child(face)
-	var top := ColorRect.new()
-	top.color = Color("ffe08f")
-	top.size = Vector2(VIEW.x, 30)
-	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	face.add_child(top)
 	shine = ColorRect.new()
 	shine.color = Color(1, 0.98, 0.9, 0.75)
-	shine.size = Vector2(18, 140)
-	shine.position = Vector2(-200, -30)
+	shine.size = Vector2(18, 200)
+	shine.position = Vector2(SHINE_FROM, -30)
 	shine.rotation = 0.4
 	shine.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# It sweeps in from off the screen on purpose: not a layout to fit.
 	shine.set_meta(Layout.DECOR, true)
 	face.add_child(shine)
-	heat = _logo_word(font, Color("fff4d8"))
-	heat.add_theme_color_override("font_outline_color", Color("ff8a2a"))
-	heat.add_theme_constant_override("outline_size", 6)
+	heat = _drawn(2)
 	heat.modulate.a = 0.0
 	logo.add_child(heat)
+
+
+## PIXELHEIM as our own hand cut it (tools/title/name.py): the block it stands
+## out of, and its gold face over it. The opening's last picture has it too.
+static func lettering() -> Control:
+	var word := _drawn(0)
+	var face := _drawn(1)
+	face.name = "face"
+	word.add_child(face)
+	return word
+
+
+## One of name.png's four pictures, the painting's pixels (TitlePicture.PX).
+static func _drawn(row: int) -> TextureRect:
+	var sheet := preload("res://assets/title/name.png")
+	var cut := AtlasTexture.new()
+	cut.atlas = sheet
+	cut.region = Rect2(0, row * sheet.get_height() / 4.0, sheet.get_width(), sheet.get_height() / 4.0)
+	var drawn := TextureRect.new()
+	drawn.texture = cut
+	drawn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	drawn.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	drawn.size = cut.region.size * TitlePicture.PX
+	drawn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return drawn
 
 
 ## Words written on the painting itself: cream, a rim of the night round each
@@ -160,18 +168,6 @@ static func _written(words: Label) -> Label:
 	words.add_theme_color_override("font_outline_color", UiStyle.NIGHT)
 	words.add_theme_constant_override("outline_size", 8)
 	return words
-
-
-func _logo_word(font: Font, color: Color) -> Label:
-	var word := Label.new()
-	word.text = "PIXELHEIM"
-	word.add_theme_font_override("font", font)
-	word.add_theme_font_size_override("font_size", 64)
-	word.add_theme_color_override("font_color", color)
-	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	word.size = Vector2(VIEW.x, 72)
-	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return word
 
 
 ## How the title arrives. A launch plays its entrance (PIX-392,
@@ -223,7 +219,7 @@ func _settled() -> void:
 func _shine() -> void:
 	var sweep := shine.create_tween().set_loops()
 	sweep.tween_interval(SHINE_FIRST_S)
-	sweep.tween_property(shine, "position:x", VIEW.x + 200, 1.1).from(-200.0).set_trans(Tween.TRANS_SINE)
+	sweep.tween_property(shine, "position:x", logo.size.x + 40.0, 0.9).from(SHINE_FROM).set_trans(Tween.TRANS_SINE)
 	sweep.tween_interval(SHINE_EVERY_S - SHINE_FIRST_S)
 
 

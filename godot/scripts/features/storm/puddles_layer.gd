@@ -9,9 +9,8 @@ extends MapLayer
 ## at night. Where puddles may lie is a mask of the map's own cells (a
 ## cell a texel: paths whole, grass less, nothing on water, rock, sand,
 ## snow, ash or under a roof), read softly so no puddle ends on a cell's
-## edge, and where the ground wets at all (not open water, snow, ash or a
-## house, nor a region no rain falls on: the Ash, the Frostgate, the
-## Mire); how wet and how full is the Storm node's, from Weather's clock.
+## edge, and where the ground wets at all (not open water, snow or ash,
+## nor a region no rain falls on: the Ash, the Frostgate, the Mire); how wet and how full is the Storm node's, from Weather's clock.
 ## The same with the paid art or without: it reads the map, not the art.
 
 ## The sheets' group: the Storm node shows them only while the ground is
@@ -20,8 +19,9 @@ const GROUP := "puddles"
 ## How readily a puddle gathers on each tile, 0..1; none on the rest.
 const GATHERS := {"path": 1.0, "stone": 1.0, "lamp": 1.0, "grass": 0.5, "flowers": 0.3}
 ## The tiles rain never darkens: open water, snow and ice, the Ash's
-## ground, a house's own cells (and every roof).
-const DRY := ["water", "shore", "sea", "deep_sea", "snow", "ice", "ash", "wall", "floor", "door", "door_shut", "coals"]
+## ground. (A house's own cells it does: past the slope of its roof they are
+## the lawn behind it, that shone there dry.)
+const DRY := ["water", "shore", "sea", "deep_sea", "snow", "ice", "ash", "floor", "coals"]
 
 func build(view: MapView, slices: Slicer) -> void:
 	if not Lights.under_sky(view.data):
@@ -68,14 +68,14 @@ static func mask(map: MapData) -> ImageTexture:
 	return ImageTexture.create_from_image(image)
 
 
-## Whether rain wets the ground at `cell`: not a DRY tile or a roof, nor in
-## a region whose air lets no rain fall (Weather.DRY_AIRS; the region's
-## own, whatever a lit lamp has cleared). The Reach's marsh gets as wet as
+## Whether rain wets the ground at `cell`: not a DRY tile, nor in a region
+## whose air lets no rain fall (Weather.DRY_AIRS; the region's own, whatever a
+## lit lamp has cleared). The Reach's marsh gets as wet as
 ## the fields it lies among (Weather.air_at).
 static func wets(map: MapData, cell: Vector2i) -> bool:
 	var tile: String = map.grid[cell]
 	var region: String = map.regions.get(cell, "")
-	return tile not in DRY and not tile.begins_with("roof") and (region == Scatter.FEN_REGION or Weather.AIRS.get(region, "") not in Weather.DRY_AIRS)
+	return tile not in DRY and (region == Scatter.FEN_REGION or Weather.AIRS.get(region, "") not in Weather.DRY_AIRS)
 
 
 ## A map's own (its mask is the shader's to read): one sheet a map.
@@ -83,4 +83,5 @@ static func _material(over: Texture2D) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://shaders/puddles.gdshader")
 	material.set_shader_parameter("mask", over)
+	material.set_shader_parameter("land_shapes", load(Meadow.SHEETS["land_shapes"]))
 	return material

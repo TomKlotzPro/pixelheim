@@ -219,3 +219,24 @@ func test_the_glass_hall_frosted_over_holds_nobody() -> void:
 				assert_true(good.has(cell), "held at %s, never to come to %s" % [cell, way])
 	GlassHall.turn(map, bands, false)
 	assert_eq(_glazed(map).size(), 0, "and as it was after")
+
+
+## What stands on it is seen in it (IceMirror), and what stands a step before
+## its edge; not what is away from it.
+func test_what_stands_on_it_is_seen_in_it() -> void:
+	var view := MapView.new(MapData.load_by_id("icecave_lake"), null)
+	view.frozen = ShaderMaterial.new()
+	view.actors = add_child_autofree(Node2D.new())
+	var on := _glazed(view.data)[0]
+	var firm := Vector2i(-1, -1)
+	for cell: Vector2i in view.data.grid:
+		if view.data.tile_at(cell) == "floor" and view.data.tile_at(cell + Vector2i.DOWN) == "floor":
+			firm = cell
+	var mirror := IceMirror.new(view)
+	for cell: Vector2i in [on, on + Vector2i.UP, firm]:
+		var stone := WorldArt.sprite("dungeon_ice", "boulder")
+		stone.position = DungeonLayer.foot_of(cell)
+		view.actors.add_child(stone)
+	add_child_autofree(mirror)
+	await get_tree().process_frame
+	assert_eq(mirror.shown.keys(), view.actors.get_children().slice(0, 2), "the one on it and the one before it")

@@ -96,6 +96,13 @@ const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## dozen on the square and washed its ash white.
 const FIRE_POOL := 6
 const FIRE_REACH := 36.0
+## The whole village's glow seen from its road that night, off its north
+## wall's top, redder than a flame's (the grass before the wall went lime
+## under that) and steadier than one house's: how far it is seen, in pixels,
+## how strong.
+const BURNING := Color(1.0, 0.4, 0.2)
+const BURNING_SEEN := 300.0
+const BURNING_ENERGY := 0.25
 
 
 ## The camps' units of a map's plan, after the props' (MapView.planning):
@@ -584,23 +591,41 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_camps", func() -> void:
 		for cell: Vector2i in view.camps:
 			_add_camp_piece(view, cell, view.camps[cell]))
-	if view.data.id == "town":
+	if view.data.id == "town" or not view.skyline.is_empty():
 		slices.add("decor_ruins", func() -> void: _decor_ruins(view))
 
 
 ## The town's ruins smoking, and on the night of the fire still burning
 ## (PIX-151), but for the ones the hero put out (PIX-197): those smoulder,
-## as the ruins do the days after.
+## as the ruins do the days after. From the road, the ones seen past the gate
+## (Skyline).
 static func _decor_ruins(view: MapView) -> void:
 	var burning := GameState.progression.prologue != Prologue.DONE
 	var ruins := Town.ruins(Town.done_projects(GameState.settlement))
 	for i in ruins.size():
+		var rect: Rect2i = ruins[i]["rect"]
+		if not view.skyline.is_empty():
+			rect.position += Skyline.TOWN_AT
+			if not view.frames.any(func(frame: Dictionary) -> bool: return frame["rect"] == rect):
+				continue
 		if burning and i not in GameState.progression.prologue_doused:
-			var fire := {"rect": ruins[i]["rect"], "nodes": _add_fire(view, ruins[i]["rect"]), "ruin": i}
+			var fire := {"rect": rect, "nodes": _add_fire(view, rect), "ruin": i}
 			_bar(view, fire)
 			view.fires.append(fire)
 		else:
-			_add_smoke(view, ruins[i]["rect"])
+			_smoulder(view, rect, 0.0 if burning else -1.0)
+	if not burning:
+		return
+	# From the road, all of the village burning: one wide glow over its wall.
+	var land := Rect2(Vector2.ZERO, view.data.size * TILE)
+	if not view.skyline.is_empty():
+		var walls: Rect2i = view.skyline["block"]
+		view.props.add_child(Lights.make(Vector2(walls.position.x + walls.size.x / 2.0, walls.position.y) * TILE, BURNING_SEEN, BURNING, BURNING_ENERGY, true))
+		walls = walls.grow(ceili(LightRig.ASH_SEEN))
+		land = Rect2(walls.position * TILE, walls.size * TILE)
+	# That night's ash comes down over all of it, till the last fire is out (douse).
+	if not GameState.settings.reduce_motion:
+		_fire_air(view, "", land, preload("res://shaders/ash_fall.gdshader"), 7, {}).name = "ash_fall"
 
 
 ## A burning ruin bars the way as a standing house does (PIX-515: the hero
@@ -663,6 +688,7 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 		sprite.speed_scale = FireArt.pace(flame, still)
 		sprite.material = Lights.unshaded()
 		sprite.set_meta("fire", "flames")
+		sprite.set_meta("flame", flame)
 		sprite.add_to_group("decor")
 		view.actors.add_child(sprite)
 		sprite.play()
@@ -671,7 +697,7 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 	var seed := float(absi(rect.position.x * 31 + rect.position.y * 17) % 97) / 9.7
 	nodes.append(_fire_air(view, "coals", air["coals"], preload("res://shaders/fire_coals.gdshader"), 0, {"seed": seed}))
 	nodes.append(_fire_air(view, "smoke", air["smoke"], preload("res://shaders/fire_smoke.gdshader"), 5, {
-		"source": air["source"], "spread": rect.size.x * TILE / 2.0, "seed": seed,
+		"source": air["source"], "spread": rect.size.x * TILE / 2.0, "seed": seed, "lit_below": 1.0, "tear": 6.0, "soot": 0.85, "swell": 1.5, "density": 1.35,
 	}))
 	if not still:
 		nodes.append(_fire_air(view, "sparks", air["sparks"], preload("res://shaders/fire_sparks.gdshader"), 6, {"born": air["born"], "seed": seed}))
@@ -683,11 +709,12 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 ## windows where its picture has them (HouseArt).
 static func _burning(view: MapView, rect: Rect2i) -> Dictionary:
 	var tiles := {}
+	var drawn := view.look()
 	var glass := view.panes.map(func(pane: Node2D) -> Vector2i: return pane.get_meta("cell") if is_instance_valid(pane) else Vector2i(-1, -1))
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
-			tiles[cell] = "window" if cell in glass else String(view.data.grid.get(cell, ""))
+			tiles[cell] = "window" if cell in glass else String(drawn.get(cell, ""))
 	return tiles
 
 
@@ -746,17 +773,19 @@ static func burn(view: MapView, rect: Rect2i) -> int:
 
 
 ## The fire on ruin `ruin` (Town.ruins' order), if it still burns.
-static func douse_ruin(view: MapView, ruin: int, seconds := 1.2) -> void:
+static func douse_ruin(view: MapView, ruin: int, seconds := 1.2, struck := Vector2.INF) -> void:
 	for i in view.fires.size():
 		if int(view.fires[i].get("ruin", -1)) == ruin:
-			douse(view, i, seconds)
+			douse(view, i, seconds, struck)
 
 
 ## The fire on one burning ruin (the Night of Ash's dawn, PIX-197) gutters
-## out: its flames shrink and fade over `seconds`, its smoke thins and its
-## sparks and coals die, its light dims, a last breath of smoke goes up, and
-## they're gone (a ruin smouldering on).
-static func douse(view: MapView, index: int, seconds := 1.2) -> void:
+## out over `seconds`: its flames go in three waves, nearest first, each down
+## a size at a time (GUTTERS), its light by the same fits, its smoke thins and
+## its sparks and coals die, and they're gone (a ruin smouldering on). Where a
+## pail of water `struck` it, it breaks there once it has crossed
+## (POUR_SECONDS), steam bursts up as each wave dies, and the ground stays wet.
+static func douse(view: MapView, index: int, seconds := 1.2, struck := Vector2.INF) -> void:
 	if index < 0 or index >= view.fires.size():
 		return
 	var fire: Dictionary = view.fires[index]
@@ -765,80 +794,153 @@ static func douse(view: MapView, index: int, seconds := 1.2) -> void:
 	fire["out"] = true
 	for cell: Vector2i in fire.get("barred", []):
 		view.data.covered.erase(cell)
+	var rect: Rect2i = fire["rect"]
+	var poured := struck != Vector2.INF
+	var from := struck if poured else Vector2(rect.position * TILE) + Vector2(rect.size * TILE) / 2.0
+	var lands := POUR_SECONDS if poured else 0.0
+	var flames: Array[Node2D] = []
+	flames.assign((fire["nodes"] as Array).filter(func(node: Node2D) -> bool: return is_instance_valid(node) and node.has_meta("flame")))
+	flames.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.position.distance_squared_to(from) < b.position.distance_squared_to(from))
 	for node: Node2D in fire["nodes"]:
 		if not is_instance_valid(node):
 			continue
 		view.night_glows.erase(node)
-		var out := node.create_tween().set_parallel()
+		var out := node.create_tween()
+		if lands > 0.0:
+			out.tween_interval(lands)
 		if node is PointLight2D:
 			# The LightRig brings a light up to its "energy" every frame.
-			out.tween_method(func(energy: float) -> void: node.set_meta("energy", energy), float(node.get_meta("energy", 0.0)), 0.0, seconds)
+			var energy := float(node.get_meta("energy", 0.0))
+			var was := 1.0
+			for fit: Array in DIMS:
+				out.tween_method(func(share: float) -> void: node.set_meta("energy", energy * share), was, float(fit[1]), seconds * float(fit[0]))
+				was = fit[1]
+		elif node.has_meta("flame"):
+			for wait: float in GUTTERS[flames.find(node) * GUTTERS.size() / flames.size()]:
+				out.tween_interval(wait * seconds)
+				out.tween_callback(_lower.bind(node))
 		elif node.has_meta("fades"):
 			# The smoke thins and the sparks and coals die (PIX-327).
 			out.tween_property(node, "modulate:a", 0.0, seconds)
-		else:
-			out.tween_property(node, "scale", node.scale * Vector2(0.2, 0.05), seconds).set_ease(Tween.EASE_IN)
-			out.tween_property(node, "modulate:a", 0.0, seconds)
-		out.chain().tween_callback(node.queue_free)
-	var rect: Rect2i = fire["rect"]
-	var puff := _still(CPUParticles2D.new())
-	puff.position = Vector2(rect.position * TILE) + Vector2(rect.size * TILE) / 2.0
-	puff.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	puff.emission_rect_extents = Vector2(rect.size * TILE) / 2.0
-	puff.amount = 24
-	puff.lifetime = 2.6
-	puff.one_shot = true
-	puff.explosiveness = 0.6
-	puff.direction = Vector2.UP
-	puff.spread = 25.0
-	puff.gravity = Vector2(4, -6)
-	puff.initial_velocity_min = 6.0
-	puff.initial_velocity_max = 14.0
-	puff.scale_amount_min = 2.0
-	puff.scale_amount_max = 4.0
-	var fade := Gradient.new()
-	fade.set_color(0, Color(0.55, 0.52, 0.5, 0.7))
-	fade.set_color(1, Color(0.6, 0.58, 0.56, 0.0))
-	puff.color_ramp = fade
-	puff.z_index = 6
-	puff.add_to_group("decor")
-	view.props.add_child(puff)
-	puff.finished.connect(puff.queue_free)
-	puff.emitting = true
+		out.tween_callback(node.queue_free)
+	if poured:
+		_steam(view, flames, struck, seconds)
 	# A ruin put out smoulders on, as the ruins do the days after.
 	if fire.has("ruin"):
-		_add_smoke(view, rect)
+		_smoulder(view, rect, lands if poured else -1.0)
+	var ash := view.props.get_node_or_null("ash_fall")
+	if ash != null and view.fires.all(func(one: Dictionary) -> bool: return one.get("out", false)):
+		var thins := ash.create_tween()
+		thins.tween_property(ash, "modulate:a", 0.0, 8.0)
+		thins.tween_callback(ash.queue_free)
 
 
-## Smoke and embers over a burnt house (PIX-146): pixel motes drifting up
-## from its footing, the embers quicker and fewer (a `share` of them, for a
-## house seen small from afar). Still with Reduce motion.
-static func _add_smoke(view: MapView, rect: Rect2i, share := 1.0) -> void:
+## How long a pail's water is in the air: swung (the throw's first two
+## frames), then across.
+const POUR_SECONDS := 0.38
+## How a fire dies, in shares of the time it takes: for each wave of its
+## flames the waits between their steps down a size, the last to nothing; and
+## its light's fits, [how long, down to what share].
+const GUTTERS := [[0.02, 0.08], [0.1, 0.22, 0.14], [0.2, 0.34, 0.3]]
+const DIMS := [[0.08, 0.5], [0.2, 0.62], [0.14, 0.3], [0.3, 0.36], [0.28, 0.0]]
+const FLAMES := ["blaze", "post", "tongue", "lick"]
+const STEAM := Color(0.96, 0.88, 0.82, 0.94)
+
+
+## A flame down a size, its foot where it burnt; out below the least.
+static func _lower(sprite: AnimatedSprite2D) -> void:
+	var flame: Dictionary = sprite.get_meta("flame")
+	var next := FLAMES.find(flame["kind"]) + 1
+	sprite.visible = next < FLAMES.size()
+	if not sprite.visible:
+		return
+	var was: Vector2i = FireArt.KINDS[flame["kind"]]
+	var size: Vector2i = FireArt.KINDS[FLAMES[next]]
+	sprite.set_meta("flame", flame.merged({"kind": FLAMES[next]}, true))
+	sprite.sprite_frames = FireArt.frames(FLAMES[next], flame["variant"])
+	sprite.offset = Vector2(-(size.x / 2), sprite.offset.y + was.y - size.y)
+	sprite.play()
+
+
+## The water breaking at `struck` and what it does there: a splash, steam
+## there at once and over a flame of each wave as it dies.
+static func _steam(view: MapView, flames: Array[Node2D], struck: Vector2, seconds: float) -> void:
+	_puff(view, "steam", struck, POUR_SECONDS + 0.16)
+	_puff(view, "splash", struck, POUR_SECONDS)
+	for wave in [1, 2]:
+		if flames.size() > wave * 3:
+			var flame := flames[mini((wave * 2 + 1) * flames.size() / 6, flames.size() - 1)]
+			_puff(view, "steam", flame.position + Vector2(0, (flame as AnimatedSprite2D).offset.y + 20), POUR_SECONDS + seconds * [0.0, 0.3, 0.7][wave])
+
+
+## The floor of a burnt house (HouseArt.frames) dark and shining, `wait` from
+## now, where its pail of water ran to (its picture's `pool`): on the ground, or
+## over the picture where nobody walks in (HouseArt.lay). Gone with the night.
+static func _wet(view: MapView, frame: Dictionary, wait: float) -> void:
+	var foot := HouseArt.foot_of(frame["rect"])
+	var pool := AnimatedSprite2D.new()
+	pool.sprite_frames = ItemIcons.effect("wet")
+	pool.position = HouseArt.point(frame["piece"], foot, HouseArt.about(frame["piece"])["pool"])
+	pool.material = Lights.unshaded()
+	pool.modulate.a = 0.0
+	pool.add_to_group("decor")
+	if frame["door"].x < 0:
+		pool.offset.y = pool.position.y - foot.y
+		pool.position.y = foot.y
+		view.actors.add_child(pool)
+	else:
+		view.ground.add_child(pool)
+	if not GameState.settings.reduce_motion:
+		pool.play()
+	pool.create_tween().tween_property(pool, "modulate:a", 0.75, 0.4).set_delay(maxf(wait, 0.001))
+
+
+## One of the pail's strips (tools/hand/spells_water.py) over the actors at
+## `at`, `wait` from now; none with Reduce motion.
+static func _puff(view: MapView, strip: String, at: Vector2, wait := 0.0, way := Vector2.RIGHT) -> void:
 	if GameState.settings.reduce_motion:
 		return
-	var middle := Vector2(rect.position * TILE) + Vector2(rect.size * TILE) / 2.0
-	var extents := (Vector2(rect.size * TILE) / 2.0 - Vector2(10, 10)).max(Vector2(3, 3))
-	for ember: bool in [false, true]:
-		var motes := _still(CPUParticles2D.new())
-		motes.position = middle
-		motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-		motes.emission_rect_extents = extents
-		motes.amount = maxi(1, roundi((4 if ember else 12) * share))
-		motes.lifetime = 1.6 if ember else 3.5
-		motes.direction = Vector2.UP
-		motes.spread = 20.0
-		motes.gravity = Vector2(3, -4)
-		motes.initial_velocity_min = 10.0 if ember else 5.0
-		motes.initial_velocity_max = 18.0 if ember else 10.0
-		motes.scale_amount_min = 1.0 if ember else 2.0
-		motes.scale_amount_max = 1.0 if ember else 3.0
-		var fade := Gradient.new()
-		fade.set_color(0, Color(1.0, 0.55, 0.15, 0.95) if ember else Color(0.32, 0.3, 0.3, 0.55))
-		fade.set_color(1, Color(1.0, 0.3, 0.05, 0.0) if ember else Color(0.4, 0.38, 0.38, 0.0))
-		motes.color_ramp = fade
-		motes.z_index = 6
-		motes.add_to_group("decor")
-		view.props.add_child(motes)
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = ItemIcons.effect(strip, false)
+	sprite.offset = ItemIcons.effect_off(strip)
+	sprite.position = at.round()
+	sprite.scale.x = -1.0 if way.x < 0.0 else 1.0
+	sprite.scale.y = -1.0 if way.y > 0.0 else 1.0
+	sprite.material = Lights.unshaded()
+	sprite.z_index = 7
+	sprite.visible = false
+	sprite.add_to_group("decor")
+	view.props.add_child(sprite)
+	sprite.animation_finished.connect(sprite.queue_free)
+	var out := sprite.create_tween()
+	out.tween_interval(maxf(wait, 0.001))
+	out.tween_callback(func() -> void:
+		sprite.show()
+		sprite.play())
+	if strip == "steam":
+		# White as it bursts, the night's as it goes.
+		sprite.modulate = STEAM
+		out.tween_property(sprite, "modulate", Color(STEAM * 0.72, 0.15), 1.25).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+
+
+## A burnt house in the days after: threads of smoke off its own beams and
+## floor (its picture's `smoke`), one of them for as long as it lies there,
+## and embers breathing in its ash the first WARM days; its floor wet in `wet`
+## seconds, if a pail put it out (0 or more).
+const WARM := 3
+
+static func _smoulder(view: MapView, rect: Rect2i, wet := -1.0) -> void:
+	var warm := GameState.progression.prologue != Prologue.DONE or Gathering.day_of(GameState.world.steps) <= WARM
+	for frame: Dictionary in HouseArt.frames(view.data.grid, 0):
+		if frame["rect"] != rect:
+			continue
+		var smokes: Array = HouseArt.about(frame["piece"]).get("smoke", [])
+		for i in smokes.size() if warm else mini(1, smokes.size()):
+			SettlementsLayer.add_smoke_thread(view, HouseArt.point(frame["piece"], HouseArt.foot_of(rect), smokes[i]), "ruin")
+		if wet >= 0.0:
+			_wet(view, frame, wet)
+	if warm:
+		_fire_air(view, "", Rect2(rect.position * TILE, rect.size * TILE).grow(-8), preload("res://shaders/fire_coals.gdshader"), 0, {"share": 0.025, "seed": float(rect.position.x % 7)})
 
 
 ## Iva's tent pitched on the map as it stands (PIX-253 step 9, the Night of

@@ -27,12 +27,12 @@ const CAMP_REACH := 2.3
 ## straight line.
 const TRAILS := {
 	"overworld": [
-		[Vector2i(46, 40), Vector2i(36, 40), Vector2i(32, 43), Vector2i(26, 46), Vector2i(16, 48)],
+		[Vector2i(46, 38), Vector2i(36, 38), Vector2i(33, 40), Vector2i(31, 43), Vector2i(26, 46), Vector2i(16, 48)],
 		[Vector2i(26, 46), Vector2i(24, 43), Vector2i(24, 38), Vector2i(27, 33)],
-		[Vector2i(48, 40), Vector2i(62, 41), Vector2i(70, 44), Vector2i(82, 45), Vector2i(82, 50), Vector2i(89, 55), Vector2i(91, 59)],
-		[Vector2i(70, 44), Vector2i(71, 52), Vector2i(72, 57), Vector2i(70, 60), Vector2i(62, 60)],
+		[Vector2i(48, 40), Vector2i(60, 40), Vector2i(67, 41), Vector2i(70, 44), Vector2i(82, 45), Vector2i(82, 50), Vector2i(89, 55), Vector2i(91, 59)],
+		[Vector2i(70, 44), Vector2i(73, 51), Vector2i(75, 56), Vector2i(75, 59), Vector2i(70, 61), Vector2i(62, 60)],
 		[Vector2i(82, 45), Vector2i(82, 42), Vector2i(84, 33)],
-		[Vector2i(16, 55), Vector2i(26, 54), Vector2i(34, 55), Vector2i(41, 57)],
+		[Vector2i(16, 55), Vector2i(26, 55), Vector2i(32, 59), Vector2i(41, 60)],
 		[Vector2i(16, 50), Vector2i(8, 51), Vector2i(3, 59)],
 	],
 	"saltmere": [

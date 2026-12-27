@@ -28,6 +28,11 @@ const GLOW_LAYER := 1
 ## (sunlit sand is bright too), a soft halo round every flame in the dark.
 const GLOW_DAY := 0.0
 const GLOW_NIGHT := 0.9
+## How bright a thing must be to glow, by day and at full night (the screen's
+## colours, and linear light for the desktop's wide glow): a low sun's earth
+## bloomed as a lamp does, and the whole square at dusk came out one pale blur.
+const GLOWS_FROM := Vector2(1.0, 0.58)
+const WIDE_FROM := Vector2(1.0, 0.45)
 ## How strongly a room blooms at night, a share of the open air's (PIX-311).
 const ROOM_GLOW := 0.7
 ## The light now and how dark it is (0 by day, 1 at night).
@@ -123,8 +128,10 @@ var candidates := 0
 ## harness's motion check (PIX-275) finds the hero by its shirt's exact reds,
 ## which a shadow drifting over it or the golden hours' tint change (PIX-526).
 var clear_sky := false
-## The clouds' noise: one seamless sheet, CLOUD_PX square.
-const CLOUD_PX := 256
+## The air's noise (its fog, frost and mist): one seamless sheet, NOISE_PX
+## square.
+const NOISE_PX := 256
+var noise: NoiseTexture2D
 
 
 func _ready() -> void:
@@ -153,11 +160,13 @@ func _ready() -> void:
 	_layer = layer
 	reflections = _screen_pass(layer, preload("res://shaders/reflections.gdshader"))
 	clouds = _screen_pass(layer, preload("res://shaders/clouds.gdshader"))
-	var noise := cloud_noise()
-	(clouds.material as ShaderMaterial).set_shader_parameter("clouds", noise)
+	var shapes: Texture2D = preload("res://assets/world/cloud_shapes.png")
+	(clouds.material as ShaderMaterial).set_shader_parameter("clouds", shapes)
 	_air_copy = _copy(layer)
 	air = _screen_pass(layer, preload("res://shaders/atmosphere.gdshader"))
+	noise = soft_noise()
 	(air.material as ShaderMaterial).set_shader_parameter("noise", noise)
+	(air.material as ShaderMaterial).set_shader_parameter("clouds", shapes)
 	air.visible = false
 	_glow_copy = _copy(layer)
 	bloom = _screen_pass(layer, preload("res://shaders/bloom.gdshader"))
@@ -324,24 +333,42 @@ static func lantern_fade(lit: float, dark_now: float, delta: float, snap: bool) 
 	return move_toward(lit, 1.0 if dark_now >= Lights.LANTERN_DARK else 0.0, INF if snap else delta / LANTERN_FADE)
 
 
-## Seamless soft noise for the clouds: big puffs with ragged rims.
-static func cloud_noise() -> NoiseTexture2D:
-	var noise := FastNoiseLite.new()
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	noise.frequency = 0.012
-	noise.fractal_octaves = 4
-	noise.seed = 7
+## Seamless soft noise for the air: big puffs with ragged rims.
+static func soft_noise() -> NoiseTexture2D:
+	var puffs := FastNoiseLite.new()
+	puffs.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	puffs.frequency = 0.012
+	puffs.fractal_octaves = 4
+	puffs.seed = 7
 	var texture := NoiseTexture2D.new()
-	texture.width = CLOUD_PX
-	texture.height = CLOUD_PX
+	texture.width = NOISE_PX
+	texture.height = NOISE_PX
 	texture.seamless = true
-	texture.noise = noise
+	texture.noise = puffs
 	return texture
 
 
-## Whether the map is the village on the Night of Ash, through its dawn too.
-static func ash_night(map: MapData) -> bool:
-	return GameState.progression.prologue != Prologue.DONE and map.id == "town"
+## How far from the village's walls its fire still reddens the sky, in cells.
+const ASH_SEEN := 14.0
+
+
+## How much of the Night of Ash's red sky is over `map`: all of it in the
+## village, through its dawn too, and outside its walls more the nearer the
+## hero comes to them (Skyline), so the light at the gate is one light.
+func ash_night(map: MapData) -> float:
+	if GameState.progression.prologue == Prologue.DONE:
+		return 0.0
+	if map.id == "town":
+		return 1.0
+	if world.view == null or world.view.skyline.is_empty() or not is_instance_valid(world.player):
+		return 0.0
+	return ash_seen(world.view.skyline["block"], world.player.position / MapView.TILE)
+
+
+## The same red `at` a cell outside the burning village's `walls`: whole at
+## their foot, none ASH_SEEN cells off.
+static func ash_seen(walls: Rect2i, at: Vector2) -> float:
+	return 1.0 - smoothstep(0.0, ASH_SEEN, at.distance_to(at.clamp(Vector2(walls.position), Vector2(walls.end))))
 
 
 ## The moon's share (the sun's w): the night's dark under the sky, none
@@ -349,9 +376,9 @@ static func ash_night(map: MapData) -> bool:
 ## its state, not its colour: its dawn greys the light (ash_dawn) while the
 ## smoke still hangs.
 func moon(map: MapData, darkness_now: float, overcast: float) -> float:
-	if not Lights.under_sky(map) or ash_night(map):
+	if not Lights.under_sky(map):
 		return 0.0
-	return darkness_now * (1.0 - overcast)
+	return darkness_now * (1.0 - overcast) * (1.0 - ash_night(map))
 
 
 ## How dark the hour is under the open sky, whatever the clouds: how blue
@@ -362,6 +389,14 @@ func night(map: MapData) -> float:
 	return moon(map, hour_dark, 0.0)
 
 
+## How a light meets what it falls on: under the night's sky it mixes it
+## towards what it shows, so no number of lamps washes the ground out
+## (moonlit.gdshaderinc's LAMP_SHOWS, which goes by the same night); in a
+## room, under the ground and by day it adds to it.
+func blend(map: MapData) -> Light2D.BlendMode:
+	return Light2D.BLEND_MODE_MIX if night(map) > 0.0 else Light2D.BLEND_MODE_ADD
+
+
 ## The light for `map` at this hour.
 func light_for(map: MapData) -> Color:
 	if map == null:
@@ -369,13 +404,11 @@ func light_for(map: MapData) -> Color:
 	if Lights.underground(map):
 		# A region dungeon's floor may keep its own dark (PIX-255).
 		return Color(map.light, 1.0) if map.light.a > 0.0 else Lights.UNDERGROUND
-	if ash_night(map):
-		return Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn)
 	if RoomArt.is_room(map.id):
 		# A room cut into the rock lets no day in (PIX-582: Morvax's forge
 		# was lit flat by a day it has no window for): its candles light it.
 		return Lights.INDOOR_NIGHT if map.id in RoomArt.WINDOWLESS else Lights.indoor(GameState.world.steps)
-	return Lights.outdoor(GameState.world.steps)
+	return Lights.outdoor(GameState.world.steps).lerp(Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn), ash_night(map))
 
 
 ## `light` under the rain's cloud, none of a low sun's warmth coming through
@@ -447,10 +480,12 @@ func _process(delta: float) -> void:
 		glowing = ROOM_GLOW * Lights.darkness(Lights.outdoor(GameState.world.steps))
 	if bloom.visible:
 		(bloom.material as ShaderMaterial).set_shader_parameter("strength", lerpf(GLOW_DAY, GLOW_NIGHT, glowing))
+		(bloom.material as ShaderMaterial).set_shader_parameter("threshold", lerpf(GLOWS_FROM.x, GLOWS_FROM.y, glowing))
 	if glow_wide != null:
 		var wide := DesktopLook.wide(DesktopLook.look, glowing, GameState.settings.glow)
 		_show_wide(wide > 0.0)
 		(glow_wide.material as ShaderMaterial).set_shader_parameter("strength", wide)
+		(glow_mask.material as ShaderMaterial).set_shader_parameter("threshold", lerpf(WIDE_FROM.x, WIDE_FROM.y, glowing))
 	tick(delta)
 	var at := world_view()
 	_mirror_water(at)
@@ -481,12 +516,14 @@ func _process(delta: float) -> void:
 	# (PIX-311), and dims under rain.
 	var day := (1.0 - Lights.darkness(Lights.outdoor(GameState.world.steps))) * (1.0 - 0.5 * rain) * (1.0 - STORM_INDOORS * indoors)
 	var flames: Array[PointLight2D] = []
+	var mode := blend(world.map)
 	for node in get_tree().get_nodes_in_group("lights"):
 		var lamp := node as PointLight2D
 		var share: float = day if lamp.get_meta("by_day", false) else dark
 		# Out, and staying so: a village's lamps all day long.
 		if share == 0.0 and not lamp.visible:
 			continue
+		lamp.blend_mode = mode
 		if lamp.has_meta("tint"):
 			lamp.color = DesktopLook.canvas_color(lamp.get_meta("tint"), DesktopLook.linear)
 		var energy := float(lamp.get_meta("energy", 1.0)) * share
@@ -551,7 +588,7 @@ func _cast_shadows(flames: Array[PointLight2D], delta: float) -> void:
 		light.set_meta("shade", strength)
 		light.shadow_enabled = strength > 0.0
 		if strength > 0.0:
-			light.shadow_color = NightShadows.left_in_shadow(light.color, light.energy, strength)
+			light.shadow_color = NightShadows.left_in_shadow(strength)
 			now.append(light)
 	# The hero's own lantern casts none: shadows thrown out from the hero
 	# read as a field of view (Tom, 2026-11-18).

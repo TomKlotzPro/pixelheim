@@ -17,11 +17,11 @@ const DAWN := Color(1.0, 0.86, 0.72)
 const MORNING := Color(1.04, 0.94, 0.76)
 const GOLD := Color(1.06, 0.97, 0.82)
 ## The evening, two hours of it (PIX-526: dusk was one flat orange wash):
-## peach at six, rose at seven, violet at eight; then a deep blue night the
-## lights cut through. The rose is an ember's, not a sweet's: on our pale
-## roads the old one (0.96, 0.7, 0.72) came out salmon pink.
+## peach at six, amber at seven, violet at eight; then a deep blue night the
+## lights cut through. The rose is what the amber turns to on its way to the
+## violet, at half past: a rose of its own turned our pale roads salmon pink.
 const PEACH := Color(1.0, 0.84, 0.68)
-const ROSE := Color(0.85, 0.665, 0.665)
+const AMBER := Color(0.84, 0.72, 0.62)
 const VIOLET := Color(0.55, 0.49, 0.68)
 const NIGHT := Color(0.31, 0.385, 0.655)
 ## Under the mountain and in caves: a cold dark the torches warm.
@@ -42,7 +42,7 @@ const INDOOR_NIGHT := Color(0.36, 0.32, 0.4)
 ## 0.93, where the Night of Bells' dawn reads them (Bells.sky_at: 0.91).
 const DAY_LIGHT := [
 	[0.0, MORNING], [2.0 / 24.0, GOLD], [3.5 / 24.0, DAY], [10.0 / 24.0, DAY], [11.0 / 24.0, GOLD],
-	[12.0 / 24.0, PEACH], [13.0 / 24.0, ROSE], [14.0 / 24.0, VIOLET], [15.25 / 24.0, NIGHT],
+	[12.0 / 24.0, PEACH], [13.0 / 24.0, AMBER], [14.0 / 24.0, VIOLET], [15.25 / 24.0, NIGHT],
 	[0.86, NIGHT], [0.93, DAWN], [1.0, MORNING],
 ]
 ## The shapes' colours: warm flame, a window's candle, cold magic.

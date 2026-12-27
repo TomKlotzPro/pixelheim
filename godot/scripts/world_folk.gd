@@ -25,7 +25,8 @@ static func still(folk: Array) -> Dictionary:
 	var out := {}
 	for npc: Dictionary in folk:
 		if not npc.get("wander", false):
-			out[Vector2i(int(npc["x"]), int(npc["y"]))] = true
+			for cell in Crowd.holds(npc):
+				out[cell] = true
 	return out
 
 
@@ -78,6 +79,9 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	# And those an answer brought to the square for the day (PIX-623:
 	# Odile and Bram, once she's been told), away from home meanwhile.
 	folk = Choices.seated(folk, map_id, progression, market)
+	# The nameless ones, who keep the stalls, sit, talk and dance.
+	if progression.prologue == Prologue.DONE and progression.bells == Bells.NONE:
+		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement), market, festival)
 	# And those who come to this room of the town's for the evening.
 	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
 		folk.append_array(Evenings.guests(map_id, Npcs.on_map("town", settlement.town_tier, settlers, Town.done_projects(settlement)), progression, settlement, day))
@@ -95,7 +99,7 @@ func _stand(npc: Dictionary) -> Npc:
 	# the tree and holds it until physics runs - and the ending's tour
 	# holds the world the moment the town is drawn, so everyone stood at
 	# the map's corner through it (Morvax's bench empty).
-	villager.position = MapView.center(Vector2i(int(npc["x"]), int(npc["y"])))
+	villager.position = villager.place_of(Vector2i(int(npc["x"]), int(npc["y"])))
 	villager.add_to_group("decor")
 	villager.add_to_group("npcs")
 	world.actors.add_child(villager)
@@ -191,8 +195,9 @@ func beside() -> Dictionary:
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		if not villager.away:
-			occupied[villager.cell] = villager.data
-			standing[villager.cell] = villager
+			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data):
+				occupied[cell] = villager.data
+				standing[cell] = villager
 	var found := Npcs.beside(occupied, world.player_cell, Vector2i(world.player.facing))
 	if not found.is_empty():
 		found["who"] = standing[world.player_cell + Vector2i(found["side"])]
@@ -204,16 +209,19 @@ func beside() -> Dictionary:
 ## home after dark and come back in the morning, never vanishing in view.
 ## On arriving, everyone is simply where the hour puts them.
 func keep_hours(arriving := false) -> void:
-	var night := DayNight.is_night(GameState.world.steps)
-	world.view.set_night(Weather.lamps_lit(world.map, GameState.world.steps))
 	var map: MapData = world.map
+	var minute := DayNight.minute_of(GameState.world.steps)
+	# A festival goes on after dark: nobody goes home before one.
+	var fete: bool = map.id == "town" and GameState.holdings.festival_on() and GameState.progression.prologue == Prologue.DONE
+	var night := DayNight.is_night(GameState.world.steps) and not (fete and Crowd.up_late(minute))
+	world.view.set_night(Weather.lamps_lit(world.map, GameState.world.steps))
 	var rig: CameraRig = world.camera_rig
 	var tile: float = world.TILE
 	# At dusk, and all day on a festival, the town's folk walk to the square
 	# (PIX-159); each takes the next spot of its own, a cell clear of those
 	# who stand put there (PIX-627: one stood between Morvax and the barker).
 	var gathering: bool = map.id == "town" and not night and GameState.progression.prologue == Prologue.DONE \
-		and (DayNight.is_dusk(GameState.world.steps) or GameState.holdings.festival_on())
+		and (DayNight.is_dusk(GameState.world.steps) or fete)
 	# Whoever the hero's leads and letters wait on stays up, wherever they live.
 	var waited := Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post) if night else ([] as Array[String])
 	var folk: Array[Npc] = []
@@ -223,9 +231,18 @@ func keep_hours(arriving := false) -> void:
 		if villager.is_queued_for_deletion():
 			continue
 		folk.append(villager)
+		villager.fete = fete
+		# The crowd by the hour, never coming nor going in sight, nor onto the
+		# hero (a save made where one of them sits); the festival's own with it.
+		if villager.data.has("hours"):
+			var there: bool = Crowd.about(villager.data, minute) and (fete or villager.data.get("days", []) != ["fete"]) and not (arriving and villager.home == world.player_cell)
+			if villager.away == there and (arriving or not rig.in_view(MapView.center(villager.home), tile)):
+				villager.set_away(not there)
 		if not villager.data.get("wander", false) or String(villager.data["id"]).begins_with("worker_"):
 			if not villager.away:
 				standing[villager.cell] = true
+				for cell in Crowd.holds(villager.data):
+					standing[cell] = true
 		elif villager.gather_at != villager.NOWHERE:
 			taken[villager.gather_at] = true
 	var let_in := false
@@ -273,6 +290,8 @@ func keep_hours(arriving := false) -> void:
 		elif not gathering and villager.gather_at != villager.NOWHERE and not rig.in_view(villager.position, tile) and not home_seen:
 			# The gathering's over by day (a night skipped at the inn): home.
 			villager.set_away(false)
+	Crowd.sheet(get_tree(), folk.filter(func(villager: Npc) -> bool: return villager.data.has("keeps") and not villager.away).map(func(villager: Npc) -> String: return villager.data["keeps"]),
+		map.id != "town" and Crowd.about(Crowd.UNKEPT, minute), func(at: Vector2) -> bool: return not arriving and rig.in_view(at, tile))
 	# Who of them is at their evening now (WorldState.evenings).
 	GameState.world.evenings.clear()
 	for villager: Npc in folk:

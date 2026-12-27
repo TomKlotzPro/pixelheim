@@ -150,7 +150,7 @@ func test_what_glows_glows_and_the_rest_takes_the_light() -> void:
 		assert_eq(node.material, Lights.glow(), "it glows in the dark")
 	for node: CPUParticles2D in [Motes.make_leaves(), Motes.make_dust(), Motes.make_splash()]:
 		autofree(node)
-		assert_null(node.material, "it takes the scene's light")
+		assert_ne(node.material, Lights.glow(), "it takes the scene's light")
 	for node: CPUParticles2D in [Motes.make_dust(), Motes.make_splash(), Motes.make_sparks()]:
 		autofree(node)
 		assert_true(node.one_shot, "a burst, fired when needed")

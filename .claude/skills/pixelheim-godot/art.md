@@ -31,7 +31,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | lamps, stalls, carts, fences, finds | `things.py`, which packs every `things_*.py` | `things` | `HamletArt`, `PropsLayer`, `MapProps` |
 | decks of piers and bridges | `things_harbour.py`, run by itself | `decks.png` | `PunyTerrain.deck` |
 | walls, gates, cave mouths, ship | `places.py`, which packs every `places_*.py` | `places` | `Rampart`, `GateArt`, `EntranceArt`, `HouseArt` |
-| houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hubs.py`, `houses_sites.py`, `houses_far.py` | `houses_*` | `HouseArt` |
+| houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hubs.py`, `houses_sites.py` | `houses_*` | `HouseArt` |
 | the burnt farms, burnt and come back | `steads.py` (with `ruins.py`, `trees.py`) | `steads` | `AshRuins` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
 | what a story scene lays down | `story.py` | `story` | `Cutscene` (a `prop` step) |
@@ -39,10 +39,11 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
-| grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc` |
+| grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc`, `road_shape.gdshaderinc` |
+| the clouds, seen by their shadows | `clouds.py` | `cloud_shapes.png` | `cloud_shape.gdshaderinc` |
 | the square's floor | `square.py` | `square_2..4.png` | `Streets.floor_of` |
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
-| the hero in all they wear | `hero.py` (`rig.py`, `arms.py`) | `hero/` | `HeroArt` |
+| the hero in all they wear, and the pail | `hero.py` (`rig.py`, run first; `arms.py`, `pail.py`) | `hero/` | `HeroArt` |
 | villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `Figures.villager` |
 | beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `Figures.MONSTERS`, `Figures.PETS` |
 | named foes | `bosses.py [names]`, or the foe's own `bosses_*.py` | `bosses/` | `Figures.fighter` |
@@ -52,7 +53,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | chapter plates | `tools/plates/ash.py`, `iron.py`, `sea.py` | `ui/book/plates/` | `ChapterScreen` |
 | ledgers' pictures | `tools/ledgers/*.py` | `ui/book/ledger/` | `LedgerScreen` |
 | the opening | all eight scripts of `tools/opening/` (below), then `pack.py` | `ui/opening/` | `StoryPicture` |
-| the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py` | `title/` | `TitlePicture` |
+| the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py`; the name, `name.py` | `title/` | `TitlePicture`, `TitleScreen` |
 | flames | `tools/fire.py` | `fire/` | `FireArt` |
 
 The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
@@ -77,14 +78,16 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 1. On the map a house is a cluster of `roof*` cells and its `door`. It blocks whole, but for the door.
 2. Draw a picture that many cells wide with `masonry.py`. Its json says `cells`, `door`, `lamp`, `sign`, `chimneys`, `sway`, `flame`.
 3. Give its door a line in `HouseArt.STANDS`: without one nothing is drawn. `test_house_art` walks every map at every age.
-4. In town, draw its `far_` twin too (`houses_far.py`), for the Reach.
+4. In town, look at it from the Reach's road too when it stands by the north gate: `Skyline` shows the same picture there (what a shader strews by place alone lies alike too: `ReachPlane.ground_at`).
 
 - Each blot of its `_lit` sheet is one window, lit at its own minute; those near the ground throw their light on it. What hangs on a house (its lantern, a window box) is in the house's picture.
 - A burnt house and a frame going up are found by their plot: `burnt_` or `raised_`, then its cells as 5x4 (`ruins.py`, `houses_sites.py`). A plot of a new size needs both.
+- What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`).
 - A shop's board is a line in `ShopSign.BOARDS`, hung where the house's `sign` says.
 - What stands as a house without being one (a hut, a ship): `HouseArt.stand_on_row`, its width from `places.json` or a line in `HouseArt.HUBS`.
 - A house a town's age adds is a line in town.json's `houses`: `Town.age_houses`, held by `test_village`.
 - A wall is cells of `wall`, its picture chosen by its neighbours (`Rampart`); its gatehouse stands where a road runs through. A map with a new wall needs its stone in `Rampart.STONE`.
+- What is built both ways is drawn for each, never turned. Up the screen we look along it: a wall is its walk between two rows of merlons, a fence its posts apart. Across it a deck lies flat, its boards' ends at its near edge, on the piles `BridgeRopes.carried` puts where water is under it.
 - A gate the story shuts is `GateArt`, a dungeon's way in `EntranceArt.LOOKS`: keep the cells before it bare (`clear`).
 
 ## A room
@@ -109,7 +112,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - The plan only reads the map, and never changes it.
 - What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk. Redraw whatever looks back (an eye, a mask, a grin).
-- An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`.
+- An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
 ## A tent and its camp
@@ -126,6 +129,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - One rig for all: cells of 48, the ground line at 40, rows for front, right side and back. The left is the right mirrored: no letter, no scar on one side only.
 - The hero is layers on that rig: `body_<item id>`, `head_<item id>`, `weapon_<sprite>`, `shield_<shape>`, `hand`. A new item that shows needs its layer in `hero.py` (`test_outfit`).
+- What is worn is one design in three drawings: its icon (`icons_*.py`), the book's figure (`doll_art.py`) and the map (`hero.py`). Change one, bring the other two; a stranger must match them (`test_worn_colours` holds the hue). An item's `tint` dyes its steel, and the whole of a bow.
+- Horns, plumes and brims are drawn to the cell's edge: `hero.py` stops at a frame that touches it.
 - In a walk, the foot that stands goes back by the sheet's `stride` a frame (the hero's run 6 px, a villager 4, the others' in their json): change the two together, or the feet slide. A scene's walkers step by it too (`Cutscene._stand`). The farm's animals walk by the clock: `Herd.SPEED` is that step times their frames a second.
 - The game dyes weapons, gloves and boots by the exact tones of the steel, wood, gem, skin and boot matters: draw them in no other (`test_outfit`).
 
@@ -156,6 +161,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
 - Whoever stands behind something tall is seen in it, in its shade, pixel for pixel (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`): `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, which is compared with their feet. `test_hero_seen` stands the hero on every cell.
+- A great foe shows them the same way (`EnemyDrawing.show_hero`), from the row it stands on.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.
 

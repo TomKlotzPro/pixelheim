@@ -3669,6 +3669,10 @@ msgid "Come Home"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Come up the road and you see the village itself over its wall, at its true size: the houses you know, their lamps, and everything you have rebuilt"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Coming back up from the Ice Cave or the cellars brings you into the room, beside the stair"
 msgstr ""
 
@@ -4694,6 +4698,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "French percentages, « 0 point », « En rayon », « La forge de Hilda » and other small wording fixes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Fresh Eyes"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7221,6 +7229,10 @@ msgid "Shadows can be turned off in Options, next to Glow"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Shadows take the shape of the roofs that cast them and turn with the hours. By night, lamps burn amber and leave each thing its own colour"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Shadowstep now crosses up to four cells: the rogue fades, slips past the foe and strikes from behind"
 msgstr ""
 
@@ -8197,6 +8209,10 @@ msgid "The Ice Cave is laid with black ice: you slide straight on until somethin
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Ice Cave's lake is black ice you can see down into, cracks, bubbles and all. You can see yourself in it, too"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Icefin now counts as a fresh fish wherever one is asked"
 msgstr ""
 
@@ -8642,6 +8658,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first hour and the two sea and ice caves were played from end to end, and what got in the way is gone: Sela's slimes come first, no errand waits on a reed you have sold, a way out asks before it takes you, and every puddle holds a piece of sky"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first night burns in earnest: smoke lit from below, ash coming down, and a pail in your hands to put the fires out"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9238,6 +9258,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The square at a festival or on market day: every villager has a place of their own in small groups across the whole square, nobody stands on another or under a stall, the stray bench is gone, and at most three \"!\" show at once"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The square has people in it: someone at every stall, at the well, under the oak. Sela's tables fill of an evening, and at the festival there is dancing"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9946,6 +9970,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What you wear is the same on the map as in your book, down to the quill in your hat, and a great foe no longer hides you when you fight at its feet"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12878,6 +12906,98 @@ msgstr ""
 
 #: assets/data/companion.json
 msgid "You're allowed to step out of the way? Nobody said."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Every morning I count the buckets. There's always one more than I can carry."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Everything on this table is hot, sweet or both."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Feel that. That's a whole winter of somebody's evenings."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Fresh? It was swimming yesterday. It wasn't keen on coming, either."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I know four tunes. After dark there are nine."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I only came in for one. That was at noon."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I read the board every day. Somebody has to know what everybody else is doing."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I smell of fish. You get used to it. Everybody else has moved to that end."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I'm letting them finish. It's been since breakfast."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I'm not asleep. I'm listening to the fire, and it's a long story."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I'm up at three to light the ovens. I'm going home after this one. And one more."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I've told this one twice today. It was better the second time."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Mind your feet. Mine have stopped listening."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "No buckets today. I hardly know what to do with my arms."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "One pie each. Two if nobody's looking, and I never look."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Seven's lava. It was only hot until yesterday."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Somebody else carried this one to the table. That's the whole of the pleasure."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "That was the last bucket. It's always the last one until somebody has a bath."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "The carrots are this morning's. The gossip's a day old, and free."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "The chestnuts are hot. I've been checking them one by one since noon."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "The dark loaves are rye. The very dark ones are a mistake, and half price."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "The stew's the same as yesterday's. The very same. It's had time to think."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "We're not arguing. We're agreeing, loudly."
 msgstr ""
 
 #: assets/data/depths.json

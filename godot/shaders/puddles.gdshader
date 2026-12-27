@@ -2,10 +2,12 @@ shader_type canvas_item;
 // What the rain leaves on the ground (PIX-491, PuddlesLayer): one sheet
 // over a map's ground. While the ground is wet it is darker and cooler
 // (`ground_wet.x`); puddles gather in its hollows as they fill
-// (`ground_wet.y`): a hollow is an oval on the plane's own pixels, the
-// sheet's texture (a cell a texel, read softly: red) says how readily water
-// gathers there, so a puddle grows from the middle of its hollow as it rains
-// and shrinks back as it dries, in whole art pixels. Its far bank throws a
+// (`ground_wet.y`): a hollow is two ovals run together on the plane's own
+// pixels, bent as the land's own shapes swing, no two alike (one oval each,
+// they were dots on a cloth); the sheet's texture (a cell a texel, read
+// softly: red) says how readily water gathers there, so a puddle grows from
+// the middle of its hollow as it rains and shrinks back as it dries, in whole
+// art pixels, the earth sodden round it. Its far bank throws a
 // soft shadow and the sky lies in it, darker under that bank, paler toward
 // the near one, a cloud drifting by; rings open where drops land while it
 // rains (`ground_wet.z`). Two noises crossed made the hollows before: hard,
@@ -15,10 +17,11 @@ shader_type canvas_item;
 // in a few broken dashes close under the lamp or the lantern, never the
 // whole puddle gone pale. Lightning only glints on it. Nothing is wet
 // where no rain falls (the texture's blue: not the Ash, the snow, open
-// water or a roof).
+// water).
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/moonlit.gdshaderinc"
 
 // How wet the ground is, how full its puddles, how hard it rains and how
 // dark the hour is, 0..1 (the Storm node sets it each frame).
@@ -26,6 +29,8 @@ global uniform vec4 ground_wet;
 
 // The sheet's own texture again: a function may not be handed TEXTURE.
 uniform sampler2D mask : filter_linear, repeat_disable;
+// The land's own broad shapes (meadow.gdshaderinc), 4 pixels a texel.
+uniform sampler2D land_shapes : filter_linear, repeat_enable;
 
 // Where the pixel lies in the plane, so puddles run on across a line.
 varying vec2 world_pos;
@@ -45,12 +50,11 @@ const vec3 BANK = vec3(0.09, 0.1, 0.13);
 const vec3 SKYLINE = vec3(0.76, 0.82, 0.9);
 const float WATER_DEPTH = 0.84;
 const float BANK_DEPTH = 0.42;
-// At night the sky in the water is dark: the water and its sky's line
-// keep this share of their day's colour, so a puddle is a darker patch
-// than the wet ground round it, for a flame to show in (the night's
-// colours as they were before PIX-582's paler day).
-const float NIGHT_WATER = 0.24;
-const float NIGHT_SKYLINE = 0.38;
+// At night the sky in the water is a deep blue, darker than the wet ground
+// round it, for a flame to show in, and its line a pale one: grey, a puddle
+// was a hole.
+const vec3 NIGHT_WATER = vec3(0.1, 0.16, 0.33);
+const vec3 NIGHT_SKYLINE = vec3(0.45, 0.6, 0.95);
 // The sky in it: its darker tone this many art pixels under the far bank,
 // its paler one this many over the near one (a thin line: three made a
 // slab of it), and clouds of that tone drifting this many a second.
@@ -76,16 +80,24 @@ const float STREAK_LONG = 26.0;
 const float SKY_SHEEN = 0.2;
 const float SKY_GLINT = 0.6;
 // The hollows: at most one a SQUARE of art pixels, SOME of the squares, an
-// oval at most OVAL to each side, wider than deep (seen from above at a
-// slant, as the land is), its place and size its own, its bank UNEVEN.
-const vec2 SQUARE = vec2(56.0, 30.0);
-const vec2 OVAL = vec2(25.0, 11.0);
-const float SOME = 0.7;
-const float UNEVEN = 0.24;
+// oval at most OVAL to each side (LEAST of that for the smallest), wider than
+// deep (seen from above at a slant, as the land is), and a lesser one run into
+// its side; their place and size their own, their banks BENT, a swing some
+// 1024 / BENDS pixels of the shapes' long. Sodden earth lies SODDEN of the
+// oval round it.
+const vec2 SQUARE = vec2(76.0, 40.0);
+const vec2 OVAL = vec2(20.0, 9.0);
+const float LEAST = 0.3;
+const float SOME = 0.8;
+const vec2 BENT = vec2(15.0, 8.0);
+const float BENDS = 2.6;
+const float SODDEN = 0.15;
 const float DRY_SIDE = 0.2;
 // Round a street lamp's foot the ground is trodden hollow: the water fills
-// the cell before it, so every lamp has a puddle to shine in.
-const float LAMP_FULL = 0.78;
+// the cell before it, so every lamp has a puddle to shine in, LAMP_OVAL from
+// LAMP_AT in that cell.
+const vec2 LAMP_OVAL = vec2(14.0, 7.5);
+const vec2 LAMP_AT = vec2(8.0, 6.5);
 // Rings: one drop a RING_CELL square at a time, RING_BEAT a second, its
 // ring opening to RING_WIDE pixels.
 const float RING_CELL = 18.0;
@@ -118,21 +130,25 @@ float inside(vec2 px, vec2 uv, vec2 cell, float full) {
 	float row = floor(px.y / SQUARE.y);
 	vec2 at = px + vec2(SQUARE.x * 0.5 * mod(row, 2.0), 0.0);
 	vec2 square = floor(at / SQUARE);
-	vec2 oval = OVAL * (0.55 + 0.45 * hash(square + 3.7));
-	vec2 room = SQUARE * 0.5 - oval - 1.0;
+	vec2 oval = OVAL * mix(LEAST, 1.0, hash(square + 3.7));
+	vec2 room = SQUARE * 0.5 - oval * 1.5 - BENT * 0.4 - 1.0;
 	vec2 middle = (square + 0.5) * SQUARE + (2.0 * vec2(hash(square + 11.3), hash(square + 23.9)) - 1.0) * room;
-	float out_of_it = length((at + 0.5 - middle) / oval) * (1.0 + UNEVEN * (noise(px / 6.0) - 0.5));
+	vec2 bent = (texture(land_shapes, (px + 0.5) * BENDS / 1024.0).br - 0.5) * BENT;
+	vec2 off = at + 0.5 - middle + bent;
+	vec2 beside = oval * vec2(hash(square + 31.1) < 0.5 ? -0.85 : 0.85, hash(square + 17.3) * 1.4 - 0.7);
+	float out_of_it = min(length(off / oval), length((off - beside) / (oval * mix(0.35, 0.7, hash(square + 41.9)))));
 	// As full as the ground at its middle lets it, whole up to a wall's foot
 	// or a stall's (filled by each pixel's own ground, it frayed there).
 	float gathers = texture(mask, uv + (middle - at - 0.5) * cell / 16.0).r;
 	float water = hash(square + 5.1) < SOME ? min(full * gathers - out_of_it, ground.r - DRY_SIDE) : -1.0;
 	if (ground.g > 0.0) {
-		// Before the lamp: where its cell and the one under it both read
-		// hollow, an oval again.
-		float over = texture(mask, uv - vec2(0.0, cell.y)).g;
-		float most = max(ground.g, over);
-		float lamp = most * pow(min(ground.g, over) / max(most, 0.001), 2.0);
-		water = max(water, lamp - 1.0 + LAMP_FULL * full);
+		// Of the four cells nearest, the one before a lamp: hollow, and the one over it.
+		for (int i = 0; i < 4; i++) {
+			vec2 near = floor(uv / cell + vec2(float(i & 1), float(i >> 1)) - 0.5);
+			if (min(texelFetch(mask, ivec2(near), 0).g, texelFetch(mask, ivec2(near) - ivec2(0, 1), 0).g) > 0.5) {
+				water = max(water, full - length(((uv / cell - near) * 16.0 - LAMP_AT + bent) / LAMP_OVAL));
+			}
+		}
 	}
 	return water;
 }
@@ -149,9 +165,13 @@ void fragment() {
 	// Whether rain falls here at all.
 	vec4 over = vec4(to_canvas(WET), veil(WET_DEPTH * ground_wet.x * texture(TEXTURE, UV).b));
 	vec2 step_down = vec2(0.0, TEXTURE_PIXEL_SIZE.y / 16.0);
-	if (full > 0.0 && inside(px, UV, TEXTURE_PIXEL_SIZE, full) > 0.0) {
-		vec3 skyline = SKYLINE * mix(1.0, NIGHT_SKYLINE, ground_wet.w);
-		vec3 water = WATER * mix(1.0, NIGHT_WATER, ground_wet.w);
+	float water_in = full > 0.0 ? inside(px, UV, TEXTURE_PIXEL_SIZE, full) : -1.0;
+	if (water_in <= 0.0 && water_in > -SODDEN * full) {
+		over.a = veil(WET_DEPTH * 1.5 * ground_wet.x * texture(TEXTURE, UV).b);
+	}
+	if (water_in > 0.0) {
+		vec3 skyline = mix(SKYLINE, NIGHT_SKYLINE, ground_wet.w);
+		vec3 water = mix(WATER, NIGHT_WATER, ground_wet.w);
 		if (inside(px - vec2(0.0, 1.0), UV - step_down, TEXTURE_PIXEL_SIZE, full) <= 0.0) {
 			over = vec4(to_canvas(BANK), veil(BANK_DEPTH));
 		} else {
@@ -216,7 +236,5 @@ void light() {
 	}
 	// A directional light's alpha is its energy again, not a falloff.
 	LIGHT = vec4(got, sky ? 1.0 : LIGHT_COLOR.a);
-	// A shadow takes a share of the light, as on every floor (PIX-528,
-	// relief.gdshaderinc).
-	SHADOW_MODULATE.rgb = COLOR.rgb * max(LIGHT_ENERGY, 1.0);
+	LAMP_SHOWS(COLOR.rgb * to_canvas(world_tone.rgb));
 }

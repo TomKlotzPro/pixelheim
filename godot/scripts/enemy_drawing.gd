@@ -108,6 +108,8 @@ var _crowns := {}
 var lifted := 0.0
 ## What shines of it over its body (shine_on), or null.
 var shine: AnimatedSprite2D
+## Whether it is drawn big enough to hide a hero (show_hero).
+var shows_hero := false
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
 var shadow: Sprite2D
 var aura: PointLight2D
@@ -155,14 +157,22 @@ func measure_head() -> float:
 	return crown
 
 
-## Its body, and what shines of it, open round a hero it would hide.
-func open_round_hero() -> void:
-	(foe.sprite.material as ShaderMaterial).set_shader_parameter("stands", -foe.rest_at.y)
+## Its body, and what shines of it, show a hero they would hide
+## (see_through.gdshaderinc).
+func show_hero() -> void:
+	shows_hero = true
 	if shine != null:
-		var material := ShaderMaterial.new()
-		material.shader = SHINE_SHADER
-		material.set_shader_parameter("stands", -foe.rest_at.y)
-		shine.material = material
+		shine.material = ShaderMaterial.new()
+		(shine.material as ShaderMaterial).shader = SHINE_SHADER
+	_stand()
+
+
+## Where its feet are from its drawing's middle now, the line it is sorted on:
+## it leans and hops before a blow, and a hero beside it went under it.
+func _stand() -> void:
+	(foe.sprite.material as ShaderMaterial).set_shader_parameter("stands", -foe.sprite.position.y)
+	if shine != null:
+		(shine.material as ShaderMaterial).set_shader_parameter("stands", -foe.sprite.position.y - shine.position.y)
 
 
 ## What shines of a figure (FigureArt.lit): its eyes, its hot seams at their
@@ -268,6 +278,8 @@ func tick() -> void:
 	if shine != null:
 		# Sunk with it as it wades, held level with it (Gait).
 		shine.position.y = foe.sprite.offset.y + Wading.sunk(foe.sprite)
+	if shows_hero:
+		_stand()
 	if level_tag == null:
 		return
 	level_tag.visible = not foe.dying and foe.sprite.visible and not _marked() and (foe.hunting or health_bar.visible or Packs.within_notice(foe.global_position, foe.world.player.global_position))

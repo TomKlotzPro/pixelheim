@@ -13,8 +13,8 @@ extends MapLayer
 ## into them and they step aside from him (Herd, PIX-389); they're no
 ## foes. On the Reach (PIX-397) a few graze the farmland round the walls
 ## (Farmland): sheep in the pasture by the north road from the Village,
-## hens in the farmstead's yard, cows and the bull in the City; and Wren's
-## horse, wherever Wren is. Drawn by our own hand (assets/world/beasts/). The
+## hens in the farmstead's yard, cows under the orchard's trees in the City;
+## and Wren's horse, wherever Wren is. Drawn by our own hand (assets/world/beasts/). The
 ## plan is pure (`plan_herd`).
 
 ## Each sheet's kind, as the report counts them.
@@ -64,20 +64,21 @@ const HERD := [
 	{"sheet": "bull", "pen": RIVER_FIELD, "age": 3},
 ]
 ## On the Reach (PIX-397): inside the fences of the pasture by the north
-## road and the one by the orchard below the south wall (Farmland's
-## PASTURES), and the farmstead's yard.
+## road (Farmland.PASTURES), under the trees of the orchard below the south
+## wall, loose (a fence there closed the way round the town), and in the
+## farmstead's yard.
 const NORTH_PASTURE := Rect2i(57, 36, 3, 4)
-const SOUTH_PASTURE := Rect2i(35, 58, 4, 2)
-const FARMYARD := Rect2i(58, 58, 4, 1)
+const ORCHARD := Rect2i(34, 58, 12, 4)
+const FARMYARD := Rect2i(57, 59, 5, 1)
 const REACH := [
 	{"sheet": "sheep", "pen": NORTH_PASTURE, "age": 2},
 	{"sheet": "sheep", "pen": NORTH_PASTURE, "age": 2},
 	{"sheet": "sheep", "pen": NORTH_PASTURE, "age": 3},
 	{"sheet": "hen_white", "pen": FARMYARD, "age": 3},
 	{"sheet": "hen_brown", "pen": FARMYARD, "age": 3},
-	{"sheet": "cow", "pen": SOUTH_PASTURE, "age": 4},
-	{"sheet": "cow", "pen": SOUTH_PASTURE, "age": 4},
-	{"sheet": "bull", "pen": SOUTH_PASTURE, "age": 4},
+	{"sheet": "cow", "pen": ORCHARD, "age": 4},
+	{"sheet": "cow", "pen": ORCHARD, "age": 4},
+	{"sheet": "cow", "pen": ORCHARD, "age": 4},
 ]
 ## Each map's herd.
 const HERDS := {"town": HERD, "overworld": REACH}

@@ -169,6 +169,11 @@ func test_the_ground_lies_darker_under_the_canopy_and_the_sun_comes_into_the_gla
 	assert_not_null(kept.shade_map, "the Deepwood's canopy shades its ground")
 	for cell: Vector2i in [Vector2i(10, 3), Vector2i(20, 3), Vector2i(4, 5)]:
 		assert_eq(kept.shade_image.get_pixelv(cell).r > 0.5, map.grid[cell] == "forest", "shaded under the forest only, at %s" % cell)
+	var lone := Image.create(9, 5, false, Image.FORMAT_RGBA8)
+	var trees := {Vector2i(1, 1): "forest", Vector2i(2, 1): "forest"}
+	for off in 9:
+		trees[Vector2i(5 + off % 3, 1 + off / 3)] = "forest"
+	assert_eq(Woods.shade_rows(lone, trees, 0, 5), 9, "a wood of nine cells whole, two trees in the open not at all")
 	var town := MapData.load_by_id("seacave")
 	assert_null(KeptGround.of(town, town.grid, MapView.EDGE_PAD).shade_map, "no canopy underground")
 	var shafts := Woods.shafts(map)

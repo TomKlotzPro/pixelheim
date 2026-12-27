@@ -47,8 +47,7 @@ static func _build_ground(view: MapView) -> Node2D:
 
 ## The ground's units: its layers, the tiles (a BLOCK a unit when sliced,
 ## else from the kept layers in one call), the objects a band of rows a
-## unit, then the pieces (the village far off, gates in the rock, growth,
-## flowers, houses).
+## unit, then the pieces (gates in the rock, growth, flowers, houses).
 static func _ground_units(view: MapView, slices: Slicer) -> void:
 	if view.kept == null:
 		view.kept = KeptGround.of(view.data, view.look(), MapView.EDGE_PAD)
@@ -95,8 +94,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 	var root := Node2D.new()
 	view.ground_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	view.ground_layer.position = Vector2(-TILE, -TILE) / 2.0
-	# The ground as drawn: the map's, but for the village far off (PIX-248),
-	# whose streets, river and ash lie where its block's cells are. On past
+	# The ground as drawn: the map's, but for the village past its gate,
+	# whose streets and ash lie where its block's cells are. On past
 	# the map's edges: below the dock the camera looks past the south edge
 	# (CameraRig.set_bounds, PIX-269), and sees the ground go on, as it lies
 	# there in the Reach's plane (the map beside, or the ridge's rock).
@@ -116,13 +115,13 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.ground_tint.set_shader_parameter("mask_origin", -Vector2.ONE * view.kept.mask_margin * TILE)
 	# Where the map lies in the plane: what the shader's slow noise and the
 	# water's light read, so they run on unbroken into a map beside it.
-	var origin := ReachPlane.origin(view.data.id) if ReachPlane.holds(view.data.id) else Vector2i.ZERO
-	view.ground_tint.set_shader_parameter("map_origin", Vector2(origin * TILE))
+	view.ground_tint.set_shader_parameter("map_origin", Vector2(ReachPlane.ground_at(view.data.id) * TILE))
 	# A country road's shape at its ends and turns (PIX-404): the tone of
 	# everything toned as the ground follows it, and the ground's own dirt
 	# and grass are drawn to it (below).
 	if view.kept.road_map != null:
 		view.ground_tint.set_shader_parameter("road_life", true)
+		view.ground_tint.set_shader_parameter("road_turf", ReachPlane.holds(view.data.id))
 		view.ground_tint.set_shader_parameter("road_map", view.kept.road_map)
 		view.ground_tint.set_shader_parameter("road_origin", Vector2.ONE * -RoadShape.RING * TILE)
 		view.ground_tint.set_shader_parameter("road_texels", Vector2(view.kept.road_image.get_size()))
@@ -219,8 +218,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 		view.canopy.set_shader_parameter("tint_map", view.kept.crown_map)
 	view.crown_layer.material = view.canopy
 	root.add_child(view.crown_layer)
-	# Bridges and cave mouths stand on that ground as Puny objects; the
-	# village far off brings its own wells and growth.
+	# Bridges and cave mouths stand on that ground as Puny objects.
 	view.objects_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	# The river Shade drew between a bridge's planks takes the water's own
 	# look (PIX-306): the mire's murk under its bridges, not his cyan.
@@ -272,6 +270,11 @@ static func _plan_streets(view: MapView) -> void:
 	var tier := GameState.town_tier()
 	view.streets = Streets.plan(view.data.id, view.data.grid, tier)
 	view.worn_paving = Streets.worn(view.data.id, view.data.grid, view.streets, tier)
+	var walked := Streets.trodden(view.data.id)
+	# The village's, past its gate (Skyline).
+	view.streets.merge(view.skyline.get("streets", {}))
+	view.worn_paving.merge(view.skyline.get("worn", {}))
+	walked.merge(view.skyline.get("trodden", {}))
 	var laid := view.streets.merged(Farmland.tilled(view.data, tier))
 	var ground := view.ground_layer.material as ShaderMaterial
 	# A floor painted whole (the town's square) lies over the bare ground of
@@ -286,16 +289,15 @@ static func _plan_streets(view: MapView) -> void:
 		view.ground_plans["floor"] = (load(painted["art"]) as Texture2D).get_image()
 	if not laid.is_empty():
 		ground.set_shader_parameter("paved_life", true)
-		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, Streets.trodden(view.data.id), view.kept.crowns_toned)
+		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, walked, view.kept.crowns_toned)
+	if view.burnt_lawns != null:
+		ground.set_shader_parameter("burnt_life", true)
+		view.ground_plans["burnt"] = view.burnt_lawns
 	GroundPlans.lay(ground, view.ground_plans)
 
 
 ## What lies on the ground but the objects: the flowers.
 static func _ground_pieces(view: MapView) -> void:
-	if not view.skyline.is_empty():
-		for cell: Vector2i in view.skyline["objects"]:
-			var thing: String = view.skyline["objects"][cell]
-			SettlementsLayer._lay(view, HamletArt.texture(thing), Vector2(cell * TILE) + HamletArt.corner(thing))
 	# The town's beds of flowers, flat on the ground.
 	for cell: Vector2i in view.outdoor_props["flat"]:
 		GroundDetail.place(view.growing_layer, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))

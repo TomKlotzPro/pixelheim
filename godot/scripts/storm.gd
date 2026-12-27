@@ -112,7 +112,7 @@ func _ready() -> void:
 	bolt.shadow_filter = Light2D.SHADOW_FILTER_PCF5
 	bolt.shadow_filter_smooth = SHADOW_SOFT
 	# In a shadow none of the bolt's light is left: the sky's is.
-	bolt.shadow_color = Color(0, 0, 0, 0)
+	bolt.shadow_color = Color(1, 1, 1, 0)
 	# On the floor alone, from what stands and from the folk's feet, as the
 	# lamps' shadows are (land.md, PIX-490); never from a hole's outline.
 	bolt.shadow_item_cull_mask = NightShadows.SKY
@@ -216,6 +216,7 @@ func _shine(now: float) -> void:
 	bolt.visible = sky.visible and casts and not soft and GameState.settings.shadows
 	sky.color = color
 	bolt.color = color
+	bolt.blend_mode = world.lights.blend(world.map)
 	sky.energy = energy * (1.0 - SHADOW_DEPTH) if bolt.visible else energy
 	bolt.energy = energy * SHADOW_DEPTH / BOLT_ALPHA
 	# And it rims what stands from above (PIX-545), never the soft kind.

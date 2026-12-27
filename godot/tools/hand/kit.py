@@ -8,6 +8,7 @@ import json
 import os
 import numpy as np
 from PIL import Image, ImageDraw
+from roofs import measure
 
 W, H = 427, 240
 
@@ -369,6 +370,8 @@ def pack(family, pieces, folder=WORLD, wide=1024):
         cels = cels if isinstance(cels, list) else [cels]
         w, h = cels[0].w, cels[0].h
         assert 'foot' in facts, name + ' stands nowhere'
+        if family.startswith('houses_'):
+            facts = dict(facts, roofs=measure(np.asarray(cels[0].a) > 0, facts, name))
         for c in cels:
             assert (c.w, c.h) == (w, h), name + ': a frame of another size'
             assert not (c.a[0].any() or c.a[-1].any() or c.a[:, 0].any() or c.a[:, -1].any()), name + ' touches its border: one empty pixel all round'

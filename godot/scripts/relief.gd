@@ -45,20 +45,21 @@ static func lamp_post() -> ShaderMaterial:
 
 ## `node` and everything under it: each tile layer with no material of its
 ## own, nor its parent's, carved; each such sprite domed when it stands
-## (`standing`: among the actors), left flat when it lies under them (a
-## rug, a door sign, a pickup). Never an animated sprite (flames, the
-## fountain's jet, boats, animals), never what has a material already
+## (`standing`: among the actors), flat when it lies under them (a rug, a door
+## sign, a pickup) or moves (the fountain's jet, a boat): with no material at
+## all a lamp's light at night would come out near black on it
+## (moonlit.gdshaderinc's LAMP_SHOWS). Never what has a material already
 ## (unshaded, a glow, the ground's toning, see-through), never a
 ## character's (on_character).
 static func dress(node: Node, standing := true) -> void:
 	var pieces := node.find_children("*", "", true, false)
 	pieces.append(node)
 	for piece: Node in pieces:
-		if not (piece is TileMapLayer or (standing and piece is Sprite2D)):
+		if not (piece is TileMapLayer or piece is Sprite2D or piece is AnimatedSprite2D):
 			continue
 		var item := piece as CanvasItem
 		if item.material == null and not item.use_parent_material and not on_character(piece):
-			item.material = material(CARVED, true) if piece is TileMapLayer else material(DOMED, false)
+			item.material = material(CARVED, true) if piece is TileMapLayer else material(DOMED if standing and piece is Sprite2D else PLAIN, false)
 
 
 ## Whether `piece` is part of the hero, a foe, a villager or an animal (its

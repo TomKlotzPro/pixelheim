@@ -10,7 +10,7 @@ class_name Atlas
 ## have been seen. What the fog hides stays hidden: only walked ground is
 ## drawn (Discovery), a region is named over seen ground only, a way out
 ## once its door is seen. The village on the Ashenreach is drawn as the
-## overworld now draws it (PIX-248's Skyline): the town small inside its
+## overworld draws it (Skyline): what stands past its gate inside its
 ## rampart, each house in its roof's colour. Pure: the map screen draws,
 ## this decides.
 ## The Reach is one page (One Reach, PIX-269, step 7): the Ashenreach and
@@ -216,16 +216,13 @@ static func region_title(region: String, map: MapData = null) -> String:
 
 
 ## The village on a page that holds it as one block (the Ashenreach), as the
-## overworld draws it (PIX-248, Skyline.plan, with `town` as it has grown
-## and its burnt houses' `ruins`): cell -> the tile each of the block's
-## cells reads as - the rampart's wall and its gate, the town's streets,
-## river, fields and ash small inside, each house its roof's kind. {} on
-## other pages.
-static func village(map: MapData, town: MapData, ruins: Array) -> Dictionary:
+## overworld draws it (`plan`, Skyline.plan's): cell -> the tile each of the
+## block's cells reads as - the rampart's wall and its gate, the streets and
+## the ash inside, each house its roof's kind. {} on other pages.
+static func village(map: MapData, plan: Dictionary) -> Dictionary:
 	var out := {}
-	if map.id not in PunyTerrain.SKYLINE_MAPS:
+	if plan.is_empty():
 		return out
-	var plan := Skyline.plan(map.grid, town, ruins)
 	var block: Rect2i = plan["block"]
 	var roofs: Dictionary = plan["roofs"]
 	var ground: Dictionary = plan["ground"]
@@ -450,9 +447,14 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 		var lo := within.position - (size / 2.0 if mostly else Vector2.ZERO)
 		var hi := within.end - (size / 2.0 if mostly else size)
 		var near: Array[Vector3] = []
+		var beside_it := taken.filter(func(other: Rect2) -> bool: return other.intersects(within))
 		for y in range(roundi(lo.y), roundi(hi.y) + 1, step):
 			for x in range(roundi(lo.x), roundi(hi.x) + 1, step):
 				near.append(Vector3((Vector2(x, y) + size / 2.0).distance_squared_to(spot), x, y))
+			# Right beside what's taken there too: a tight name fits nowhere else.
+			for other: Rect2 in beside_it:
+				for x: float in [ceilf(other.end.x + GAP), floorf(other.position.x - GAP - size.x)]:
+					near.append(Vector3((Vector2(x, y) + size / 2.0).distance_squared_to(spot), x, y))
 		near.sort()
 		for each: Vector3 in near:
 			tries.append(Vector2(each.y, each.z))

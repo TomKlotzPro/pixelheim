@@ -82,6 +82,20 @@ vec2 ice_shore_at(vec2 px) {
 	return px + bend * 2.0 * ICE_SHORE_WANDER;
 }
 
+// `ice` with its glints: a small cross of light that catches and goes out.
+vec3 ice_glint(vec3 ice, vec2 px) {
+	vec2 spot = floor(px / 7.0);
+	float beat = floor(world_time * 0.7 + hash(spot) * 13.0);
+	if (hash(spot + beat * 7.31) > 0.993) {
+		vec2 at = mod(floor(px), 7.0) - 3.0;
+		float off = abs(at.x) + abs(at.y);
+		if ((at.x == 0.0 || at.y == 0.0) && off <= 2.0) {
+			return mix(ice, vec3(1.0), off < 0.5 ? 0.9 : 0.5);
+		}
+	}
+	return ice;
+}
+
 // The ice over `base` (display colours) at the art pixel `px`, `reach` the
 // mask read at ice_shore_at(px), its body toned by `tone` (the snow under
 // the open air's is bright, its ghost all but white): the colour, its alpha
@@ -129,15 +143,5 @@ vec4 ice_over(vec3 base, vec2 px, float reach, vec3 tone) {
 			}
 		}
 	}
-	// A glint: a small cross of light that catches and goes out.
-	vec2 spot = floor(px / 7.0);
-	float beat = floor(world_time * 0.7 + hash(spot) * 13.0);
-	if (hash(spot + beat * 7.31) > 0.993) {
-		vec2 at = mod(floor(px), 7.0) - 3.0;
-		float off = abs(at.x) + abs(at.y);
-		if ((at.x == 0.0 || at.y == 0.0) && off <= 2.0) {
-			ice = mix(ice, vec3(1.0), off < 0.5 ? 0.9 : 0.5);
-		}
-	}
-	return vec4(ice, 1.0);
+	return vec4(ice_glint(ice, px), 1.0);
 }

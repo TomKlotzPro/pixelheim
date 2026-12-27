@@ -59,6 +59,7 @@ RUNS = {
     "night": "--fixed-fps 60 -- --screenshot --map overworld night --relief on cpu perf --wait 2 --shot user://web_perf.png",
     "night-flat": "--fixed-fps 60 -- --screenshot --map overworld night --relief off cpu perf --wait 2 --shot user://web_perf.png",
     "town": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 night --relief on cpu perf --wait 2 --shot user://web_perf.png",
+    "ashes": "--fixed-fps 60 -- --screenshot --prologue 4 cpu perf --wait 2 --shot user://web_perf.png",
     "town-flat": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 night --relief off cpu perf --wait 2 --shot user://web_perf.png",
     "town-norim": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 night --relief off --rim off cpu perf --wait 2 --shot user://web_perf.png",
     "noon": "--fixed-fps 60 -- --screenshot --map town --town-tier 4 --at 40,24 --hour 12:00 festival cpu perf --wait 2 --shot user://web_perf.png",

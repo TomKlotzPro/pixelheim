@@ -35,17 +35,20 @@ func test_the_boot_splash_is_the_canvas_whole() -> void:
 	assert_eq(Vector2(_picture().get_size()), TitleScreen.VIEW)
 
 
+## To the pixel: the letters' gold (one pixel in seven asked, each way).
 func test_the_logo_is_where_the_title_draws_it() -> void:
-	# PIXELHEIM's face starts at (336, 84) (title_screen.gd: the word centred
-	# at LOGO_Y, 64 px a letter and 4 between), its lighter top first, the
-	# gold under it, nothing gold above it.
 	var picture := _picture()
-	var top := int(TitleScreen.LOGO_Y)
-	assert_eq(picture.get_pixel(338, top + 2), Color("ffe08f"), "P's top, lit")
-	assert_eq(picture.get_pixel(338, top + 40), Color("f2c14e"), "P's stem, gold")
-	assert_ne(picture.get_pixel(338, top - 2), Color("ffe08f"), "nothing above the word")
-	# M, the ninth letter: its last column 68 px a letter on.
-	assert_eq(picture.get_pixel(336 + 8 * 68 + 6 * 8 + 2, top + 2), Color("ffe08f"), "M's top right")
+	var word := TitleScreen.lettering()
+	var gold := (word.get_node("face") as TextureRect).texture.get_image()
+	word.free()
+	var asked := 0
+	for y in range(0, gold.get_height(), 7):
+		for x in range(0, gold.get_width(), 7):
+			if gold.get_pixel(x, y).a > 0.5:
+				var at := Vector2i(TitleScreen.LOGO_AT) + Vector2i(x, y) * TitlePicture.PX + Vector2i.ONE
+				assert_eq(picture.get_pixelv(at).to_html(false), gold.get_pixel(x, y).to_html(false), "at %s" % at)
+				asked += 1
+	assert_gt(asked, 40, "its letters")
 
 
 ## The page lays each window's own dark glass over the picture until the

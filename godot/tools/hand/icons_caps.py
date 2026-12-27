@@ -83,7 +83,7 @@ SMALL = {
         ...543kkkk32..
         ....54kkk32...
         .....4...2....'''),
-    # a dragon's brow: its scales, its horns, a guard for the nose
+    # a dragon's brow: its scales, its horns, a visor let down to the nose, a slit in it
     'wyrm_visor': small(K('pine', a=C('ivory', 4), b=C('ivory', 3), d=C('ivory', 2), e=C('ivory', 1)), '''
         .a..........d.
         ab..........bd
@@ -93,12 +93,12 @@ SMALL = {
         ..bb34343222..
         ...443433322..
         ..55555443333.
-        ..22224432111.
-        ..43kkk43kk32.
-        ..43kkk43kk32.
-        ..43kkkkkkk32.
-        ...43kkkkk32..
-        ....4.....2...'''),
+        ..44444433322.
+        ..4kkkkkkkk22.
+        ..54444333222.
+        ..44344332322.
+        ...443433222..
+        .....4332.....'''),
     # old Greymaw's grey head laid over the brow, the forest gone quiet under it
     'greymaw_hood': small(K('pelt', p=C('chest', 2), t=C('ivory', 4), n=C('jet', 1), h=C('boot', 1)), '''
         .4..........2.
@@ -524,6 +524,10 @@ def wyrm_visor(c):
         .555555544443333332.
         54444444444433333322
         .111111111111111111.'''), K('pine'))
+    visor = spans(c, 16, (8, 19), (8, 19), (8, 19), (8, 19), (8, 19), (9, 18), (10, 17), (11, 16), (12, 15), (13, 14))
+    ball(c, visor, 'pine', (8, 15), (13, 10), (.5, .95), 4)
+    edges(c, visor)
+    c.fill(spans(c, 17, (8, 19), (8, 19)), 'jet', 0)  # one slit to see by, never two eyes
     c.map(12, 2, rows('''
         .54.
         .54.
@@ -537,11 +541,7 @@ def wyrm_visor(c):
         5543
         5g43
         5543
-        5543
-        5543
         5443
-        5443
-        .43.
         .43.'''), K('pine', **BRASS))
     for x, y in ((17, 13), (18, 14), (17, 14), (19, 13), (18, 13)):  # it once breathed fire at its wearer
         c.dot(x, y, C('soot', 1 if y > 13 else 2))

@@ -150,7 +150,7 @@ const FESTIVAL: Array[Dictionary] = [
 	{"art": "garland_dragon", "hung": Vector2i(518, 345), "cell": Vector2i(39, 26), "age": 3},
 ]
 ## The square's great lamp at its south-east corner, a lantern either side of
-## the post (PIX-524, PropsLayer.look_of); the one across from it, by the
+## the post (PIX-524, PropsLayer.lamp_look); the one across from it, by the
 ## oak, is a lamp as any other. From the Town age: the burnt square of the
 ## Ashes keeps its plain posts.
 const SQUARE_LAMPS: Array[Vector2i] = [Vector2i(49, 29)]
@@ -167,7 +167,8 @@ const MARKET := [
 	{"art": "stall_empty", "cell": Vector2i(50, 23), "age": 1, "until": 1},
 	{"art": "stall_bread", "cell": Vector2i(50, 23), "age": 2},
 	{"art": "stall_cloth", "cell": Vector2i(50, 26), "age": 3},
-	{"art": "basket", "cell": Vector2i(49, 23), "age": 3},
+	# Before their feet who sells the bread (Crowd).
+	{"art": "basket", "cell": Vector2i(49, 24), "age": 3},
 	# In a clearing (`clearing`, MapView's bare cells: a pine's crown on
 	# 54,28 hid its end).
 	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4, "clearing": true},

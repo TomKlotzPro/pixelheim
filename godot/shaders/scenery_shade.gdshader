@@ -18,8 +18,8 @@ global uniform vec4 sun;
 uniform sampler2D cast : hint_screen_texture, filter_nearest, repeat_disable;
 
 // What the ground is multiplied by in the strongest shadow: soft, and a
-// little blue, the sky's light in it.
-const vec3 SHADE = vec3(0.66, 0.7, 0.82);
+// little violet, the sky's light in it (bluer, it made pale earth grey).
+const vec3 SHADE = vec3(0.66, 0.66, 0.8);
 
 void fragment() {
 	float cover = textureLod(cast, SCREEN_UV, 0.0).a;

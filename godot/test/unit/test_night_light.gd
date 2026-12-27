@@ -104,6 +104,7 @@ func test_the_night_of_ash_burns_in_soft_pools() -> void:
 	GameState.progression.prologue_doused.clear()
 	GameState.settlement.town_tier = 0
 	GameState.settlement.projects.clear()
+	_check("the village burning, seen from its road", _drawn(MapData.load_by_id("overworld")))
 	var ruins := Town.ruins([])
 	assert_gt(ruins.size(), 5, "the village burns")
 	var root := _drawn(MapData.load_tiered("town", [], 1))
@@ -171,10 +172,9 @@ func test_a_festivals_night() -> void:
 	GameState.settlement.festival = before
 
 
-## The village seen from the Reach at every age (PIX-311): its lamps stand
-## close there, small, and at the City age a light to each crowded one of
-## the ground's blocks with fifteen.
-func test_the_village_far_off_at_every_age() -> void:
+## The village seen from its road at every age: at the City the avenue's lamps
+## stand close behind the gate's own and the farmland's.
+func test_the_village_from_its_road_at_every_age() -> void:
 	GameState.progression.prologue = Prologue.DONE
 	for tier in Town.MAX_TIER + 1:
 		GameState.settlement.town_tier = tier

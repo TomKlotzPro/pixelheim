@@ -248,13 +248,10 @@ static func faded(strength: float, wanted: bool, room: bool, delta: float) -> fl
 	return maxf(strength - delta / FADE, 0.0)
 
 
-## What a light of `color` and `energy` leaves in its shadow when it casts
-## with `strength` (PointLight2D.shadow_color): the light a shadowed pixel
-## still gets. Godot blends from the light's colour times its energy to
-## this colour times its alpha, so the colour carries the energy too: with
-## the bare colour a dim lantern's shadow was nearly as bright as its
-## light, and brighter than it along its edge. The floors' light() carries
-## the art's colour into it too (SHADOW_MODULATE, PIX-528).
-static func left_in_shadow(color: Color, energy: float, strength: float) -> Color:
-	var lit := minf(energy, 1.0)
-	return Color(color.r * lit, color.g * lit, color.b * lit, 1.0 - DEPTH * clampf(strength, 0.0, 1.0))
+## What a light leaves in its shadow when it casts with `strength`
+## (PointLight2D.shadow_color): a share of itself, its alpha. The colour is the
+## light's own on whatever it falls on, which the shaders' light() hands over
+## (moonlit.gdshaderinc's LAMP_SHOWS): a colour of the shadow's own came out
+## brighter than the lit ground along its edge (PIX-528).
+static func left_in_shadow(strength: float) -> Color:
+	return Color(1.0, 1.0, 1.0, 1.0 - DEPTH * clampf(strength, 0.0, 1.0))

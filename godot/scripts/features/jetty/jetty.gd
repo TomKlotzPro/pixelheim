@@ -184,7 +184,9 @@ func build(view: MapView, slices: Slicer) -> void:
 		for at: Vector2i in laid["piles"]:
 			_post(view, PILES[absi(hash(at)) % PILES.size()], at + Vector2i(PILE_SIZE.x / 2, PILE_SIZE.y))
 		for at: Vector2i in laid["legs"]:
-			_post(view, "leg", at)
+			# The boards of a way across end higher up their cell.
+			var across := PunyTerrain.span_axis(view.data.grid, (at - LEG_AT) / TILE + Vector2i.UP) == Vector2i.RIGHT
+			_post(view, "leg_head" if across else "leg", at)
 		for cell: Vector2i in laid["bollards"]:
 			var root := stand_on(view, Node2D.new(), cell, Vector2.ZERO)
 			PropsLayer.stand_thing(root, BOLLARDS[laid["bollards"].find(cell) % BOLLARDS.size()], BOLLARD_AT - Vector2(0, TILE))

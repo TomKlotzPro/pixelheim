@@ -76,8 +76,7 @@ func _carry_water(water: Dictionary) -> void:
 		world.messages.flash(String(fires["empty"]))
 		return
 	prologue_bucket = false
-	CampsLayer.douse_ruin(world.view, ruin)
-	Sound.play("douse")
+	CampsLayer.douse_ruin(world.view, ruin, 1.2, fling(water["cell"]))
 	world.messages.flash(GameState.questing.prologue_douse(ruin))
 	if GameState.progression.prologue == Prologue.EMBERS:
 		world.stage.prologue_wave.call_deferred()
@@ -117,6 +116,30 @@ func water_beside() -> Dictionary:
 ## Whether `cell` is a well's, or one the fountain's steps lie on.
 func _gives_water(cell: Vector2i) -> bool:
 	return world.map.tile_at(cell) == "well" or world.view.outdoor_props["props"].any(func(prop: Dictionary) -> bool: return prop["kind"] == "fountain" and cell in prop["covers"])
+
+
+## The hero turned to `cell` and the pail's water flung at it, heard as it
+## lands; where it comes down (CampsLayer.douse), a pace into what burns.
+func fling(cell: Vector2i) -> Vector2:
+	var hero := world.player
+	var way := Vector2(cell - world.player_cell)
+	hero.turn(way)
+	hero.drawing.fling()
+	hero.after(CampsLayer.POUR_SECONDS, Sound.play.bind("douse"))
+	way = hero.facing
+	CampsLayer._puff(world.view, "water_side" if way.y == 0.0 else "water_away", hero.position + SkillFx.ON_BODY, 0.17, way)
+	return hero.position + SkillFx.ON_BODY + way * 34.0
+
+
+## What the hero has in hand on a night of fires: a pail "full" from the well
+## on, "empty" once thrown (they keep it till the last fire is out), or "".
+func pail() -> String:
+	var ash := GameState.progression.prologue == Prologue.FIRES
+	if world.map == null or world.map.id != "town" or not (ash or (world.night.running() and world.night.beat() == Bells.EMBERS)):
+		return ""
+	if bucket_full():
+		return "full"
+	return "" if (GameState.progression.prologue_doused if ash else GameState.progression.bells_doused).is_empty() else "empty"
 
 
 ## The night's bucket is full: the Night of Ash's, or the Night of Bells'.

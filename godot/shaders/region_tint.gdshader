@@ -76,6 +76,7 @@ uniform vec4 bed_plan;
 uniform vec4 ice_plan;
 uniform vec4 paved_plan;
 uniform vec4 floor_plan;
+uniform vec4 burnt_plan;
 
 // The plan `at` at `uv` of its own size, as texture() would read it alone.
 vec4 plan_read(vec4 at, vec2 uv) {
@@ -336,6 +337,20 @@ int land_of(vec3 hue, int kind, bool on_road, bool dirt) {
 	return on_road ? LAND_CINDER : LAND_ASH;
 }
 
+// The lawns the Night of Ash burnt (ScorchedLawns: how hard each cell did):
+// the Ash's cinders by the walls, charred stubble, then dry grass, on lines
+// that wander and break into the blades of the ground below.
+uniform bool burnt_life = false;
+const vec3 BURNT = vec3(0.74, 0.36, 0.09);
+const float BURNT_WANDER = 0.55;
+const float BURNT_FRAY = 0.16;
+
+int land_burnt(vec2 px, vec3 broad, vec4 fine) {
+	float burnt = plan_read(burnt_plan, (px + vec2(0.5, 0.5 + fine.a) - map_origin) / (burnt_plan.zw * CELL)).r;
+	burnt += ((broad.b - 0.5) * BURNT_WANDER + (fine.b - 0.5) * BURNT_FRAY) * smoothstep(0.0, 0.2, burnt);
+	return burnt > BURNT.x ? LAND_ASH : (burnt > BURNT.y ? LAND_STUBBLE : (burnt > BURNT.z ? LAND_DRY : 0));
+}
+
 #include "res://shaders/inland_water.gdshaderinc"
 #include "res://shaders/cliffs.gdshaderinc"
 #include "res://shaders/sea.gdshaderinc"
@@ -476,12 +491,12 @@ void fragment() {
 			base.rgb = laid;
 			dirt = true;
 		} else if (on_road || land >= LAND_EARTH) {
-			if (road_life && on_road) {
-				road_along(art, broad, fine);
-			}
-			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level);
+			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level, road_life && on_road ? road_wear(art, (vec2(broad.r, broad.b) - 0.5) * 18.0 + (vec2(fine.r, fine.b) - 0.5) * 7.0) : vec3(TROD_HALF, 0.0, 0.0));
 			dirt = true;
 		} else {
+			if (burnt_life && land == 0) {
+				land = land_burnt(art, broad, fine);
+			}
 			// Damp grass along a marsh patch's shore, the mire further in.
 			bool damp = land == LAND_MIRE && fen >= 0.0 && fen < 1.0;
 			base.rgb = land_at(art, damp ? 0 : land, broad - vec3(damp ? 0.25 : 0.0, 0.0, 0.0), fine, road.x, road.yz, dirt);

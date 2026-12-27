@@ -54,6 +54,16 @@ def close(c, p):
     c.c = np.where(grow(c.a & ~ash) & ~c.a, INK, c.c)
 
 
+def puddle(c, p):
+    """Where a pail thrown in leaves the ash wet (spells_water's `wet`, 48x24, its middle here): the barest of the floor,
+    the nearer the door the better."""
+    yy, xx = grid_of(c)
+    bare = c.flat & np.isin(c.c // 8, [RAMP['ash'], RAMP['char']])
+    spots = [(int((~bare)[np.hypot((xx - x) / 23, (yy - y) / 10) < 1].sum()) + abs(x - c.w // 2) // 8 + (p.y - y) // 6, x, y)
+             for y in range(p.top + 26, p.y - 24, 2) for x in range(p.x0 + 26, p.x1 - 25, 2)]
+    return list(min(spots)[1:])
+
+
 def lay(c, m, paint):
     """What `paint(cel)` draws, kept only where `m` is."""
     one = Cel(c.w, c.h)
@@ -177,6 +187,22 @@ def rise(tall):
     return top, face, row
 
 
+def sooted(c, face, row, tall, seed):
+    """What the fire left on a wall that stood it. Up a high one tongues of soot climb from the floor, here and there, and lean
+    the way the smoke went (to the right); over a low one it rolled out, and its upper course is black in places."""
+    yy, xx = grid_of(c)
+    high = np.max(tall, axis=0)[None, :]
+    up = row - yy
+    fray = (noise(c.h, c.w, 3, seed + 1, 4) - .5) * 6
+    lick = np.clip((noise(c.h, c.w, 11, seed, 400)[0] - .46) / .4, 0, 1)
+    climbs = lick[np.clip(xx - np.clip(up, 0, 60) // 3, 0, c.w - 1)] * 46 + fray - 2
+    hangs = np.clip((noise(c.h, c.w, 13, seed + 2, 400)[0] - .5) / .4, 0, 1)[xx] * 13 + fray - 2
+    far = np.where(high > 14, climbs - up, hangs - (high - up))
+    for deep, by in ((0, 0), (5, 1), (13, 1)):
+        m = tidy((face & (far > deep)).astype(int), face, 1).astype(bool) & face
+        c.c[m] = RAMP['char'] * 8 + np.clip(c.c[m] % 8 - by, 0, 5)
+
+
 def built(c, tall, seed, holes=()):
     """Broken walls of field stones on the ground plan `tall`, and their shade on the ash."""
     s = np.zeros_like(c.flat)
@@ -190,6 +216,8 @@ def built(c, tall, seed, holes=()):
     c.shade(face & (noise(c.h, c.w, 12, seed + 2, 6) > .62), -1)
     c.shade(top & move(face, 0, -1), 1)  # the edge where a top turns into a face
     c.shade(face & move(top, 0, -1), -2)  # and where that face meets the next step down
+    sooted(c, face, row, tall, seed + 3)
+    c.shade(top & (noise(c.h, c.w, 9, seed + 4, 7) > .6), -1)
     c.flat &= ~(top | face)
     return top, face, row
 
@@ -228,6 +256,7 @@ def back_wall(c, p, points, seed, warm=4, ramp='plaster', holes=(), rooms=()):
     deep = noise(c.h, c.w, 5, seed + 4, 12) - (yy - foot + h[None, :]) / 34  # soot hangs from the broken edge
     near = face & (row == foot)
     c.shade(near & (deep > .22), -1); c.shade(near & (deep > .46), -1); c.shade(near & (yy > foot - 3), -1)
+    sooted(c, lime, row, tall, seed + 4)
     for k, (left, y0, y1) in enumerate(c.gaps):
         rolled(c, p, left, y0, y1, seed + 12 + k)
     return near, foot
@@ -529,7 +558,7 @@ def burnt_6x5():
     d = done(c, p, mid, 401, [(12, 11), (22, 10), (34, 5), (42, 7), (62, 9), (72, 4), (90, 6), (107, 11)])
     corners(c, p, 404)
     close(c, p)
-    return c, p.facts(d, back=foot + 1, front=p.y - 17, smoke=[smoke, [88, 86]], fire=[[15, 20], [106, 28], [94, 70], [88, 86], [15, 92], [31, 100]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [88, 86]], fire=[[15, 20], [106, 28], [94, 70], [88, 86], [15, 92], [31, 100]])
 
 
 def burnt_6x5_b():
@@ -549,7 +578,7 @@ def burnt_6x5_b():
     standing(c, fallen, 22, p.y - 32, 42, p.y - 20, 426)
     standing(c, kite, 96, 4)
     close(c, p)
-    return c, p.facts(d, sway=[[29, foot - 28, 7, 17]], back=foot + 1, front=p.y - 13, smoke=[[40, 72], [84, 100]], fire=[[40, foot - 50], [54, 20], [104, 20], [38, 74], [82, 102], [30, 94]])
+    return c, p.facts(d, sway=[[29, foot - 28, 7, 17]], back=foot + 1, pool=puddle(c, p), front=p.y - 13, smoke=[[40, 72], [84, 100]], fire=[[40, foot - 50], [54, 20], [104, 20], [38, 74], [82, 102], [30, 94]])
 
 
 def burnt_9x5():
@@ -567,7 +596,7 @@ def burnt_9x5():
     d = done(c, p, mid, 441, [(12, 9), (30, 11), (52, 6), (74, 8), (94, 7), (118, 6), (128, 3), (142, 8), (155, 11)])
     corners(c, p, 444, (36, 45), (17, 28))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, front=p.y - 17, smoke=[smoke, [138, 94]], fire=[[15, 24], [152, 16], [44, foot], [138, 94], [42, 96], [15, 104], [120, 84]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [138, 94]], fire=[[15, 24], [152, 16], [44, foot], [138, 94], [42, 96], [15, 104], [120, 84]])
 
 
 STOVE = '''
@@ -638,7 +667,7 @@ def burnt_6x4():
     d = done(c, p, mid, 461, [(12, 11), (24, 11), (34, 9), (42, 11), (62, 8), (74, 5), (84, 4), (96, 9), (107, 7)])
     corners(c, p, 468, (0, 24), (0, 12))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, front=p.y - 16, smoke=[[48, 6], [28, 82]], fire=[[46, foot], [104, 36], [28, 82], [30, 82], [104, 92]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 16, smoke=[[48, 6], [28, 82]], fire=[[46, foot], [104, 36], [28, 82], [30, 82], [104, 92]])
 
 
 def counter(c, x0, x1, y):
@@ -704,7 +733,7 @@ def burnt_9x6():
     d = done(c, p, mid, 481, [(12, 11), (28, 10), (44, 6), (74, 9), (94, 8), (110, 4), (130, 6), (155, 11)])
     corners(c, p, 489, (44, 38), (28, 18))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, front=p.y - 17, smoke=[smoke, [100, 96]], fire=[[15, 14], [152, 20], [50, 40], [100, 96], [36, 114], [146, 108]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [100, 96]], fire=[[15, 14], [152, 20], [50, 40], [100, 96], [36, 114], [146, 108]])
 
 
 def trough(c, x, y):
@@ -761,7 +790,7 @@ def burnt_10x6():
     d = done(c, p, mid, 501, [(12, 7), (30, 10), (52, 13), (74, 9), (94, 11), (120, 7), (140, 5), (171, 13)])
     corners(c, p, 509, (30, 46), (15, 27))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, front=p.y - 17, smoke=[smoke, [116, 106]], fire=[[15, 28], [168, 12], [46, foot + 26], [116, 106], [24, 104]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [116, 106]], fire=[[15, 28], [168, 12], [46, foot + 26], [116, 106], [24, 104]])
 
 
 def stairs(c, x, foot, n):
@@ -848,7 +877,7 @@ def burnt_13x8():
     c.map(96, 135, ['.rr.', 'rrsr', '.ss.', 'gg..', '.gg.'], {'r': C('red', 3), 's': C('red', 2), 'g': C('leaf', 4)})
     c.map(106, 149, ['.gg', 'ghg'], {'g': C('leaf', 4), 'h': C('leaf', 3)})
     close(c, p)
-    return c, p.facts(d, lamp=[177, foot + 11], sway=[[168, foot - 29, 7, 18]], back=foot + 1, front=p.y - 18, smoke=[smoke, [172, 112], [92, 122]],
+    return c, p.facts(d, lamp=[177, foot + 11], sway=[[168, foot - 29, 7, 18]], back=foot + 1, pool=puddle(c, p), front=p.y - 18, smoke=[smoke, [172, 112], [92, 122]],
                       fire=[[15, 10], [216, 6], [64, foot - 40], [178, foot - 42], [92, 122], [172, 112], [42, 138], [156, 144], [30, 126]])
 
 

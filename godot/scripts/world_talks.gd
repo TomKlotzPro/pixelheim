@@ -26,6 +26,11 @@ func meet(beside: Dictionary) -> void:
 	world.player.face(Vector2(beside["side"]))
 	var npc: Dictionary = beside["npc"]
 	var id: String = npc["id"]
+	# One of the crowd has a word, not a talk.
+	if npc.has("line"):
+		(beside["who"] as Npc).look_to(-(beside["side"] as Vector2i))
+		world.messages.flash(String(npc["line"]))
+		return
 	var quest_word := Quests.awaits_word(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
 			or not GameState.posting.carried_for(id).is_empty() \
 			or not GameState.questing.letter_for(id).is_empty()

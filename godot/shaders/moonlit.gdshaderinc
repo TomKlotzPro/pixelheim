@@ -38,6 +38,15 @@ vec3 night_lifts(vec3 c) {
 	return c * min(1.0 + NIGHT_LIFT * dark * world_tone.w, max(LIFT_MOST / world_tone.rgb, vec3(1.0)));
 }
 
+// The end of every light(): LIGHT.rgb is what the light adds to the item,
+// `bare` the item as it shows with none. Under the night's sky the lamps mix
+// what lies there towards what they show (LightRig.blend, MIX): added, the
+// six lamps of the City's avenue lit its flags six times over, one gold blur
+// without a joint, and where two pools met each took the night's blue out of
+// the ground again, down to mustard. And a shadow is a share of the light,
+// only its alpha falling across the edge (NightShadows.left_in_shadow).
+#define LAMP_SHOWS(bare) if (world_tone.w > 0.0 && !LIGHT_IS_DIRECTIONAL) { LIGHT.rgb = max(LIGHT.rgb + bare, vec3(0.0)); } SHADOW_MODULATE.rgb = LIGHT.rgb
+
 // What stands, in the canvas's.
 vec3 moonlit_thing(vec3 c) {
 	return world_tone.w > 0.0 ? to_canvas(moonlit_land(to_display(c), MOONLIT_STANDS * world_tone.w)) : c;

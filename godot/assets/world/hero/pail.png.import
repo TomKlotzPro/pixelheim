@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mf4pwxy5ogqw"
-path="res://.godot/imported/houses_far_lit.png-003656d26e7b00d5c7d1bf5c6e248638.ctex"
+uid="uid://bd6tpgj5dv6ua"
+path="res://.godot/imported/pail.png-55be1e4eb007ef172f79205b812d086e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/houses_far_lit.png"
-dest_files=["res://.godot/imported/houses_far_lit.png-003656d26e7b00d5c7d1bf5c6e248638.ctex"]
+source_file="res://assets/world/hero/pail.png"
+dest_files=["res://.godot/imported/pail.png-55be1e4eb007ef172f79205b812d086e.ctex"]
 
 [params]
 

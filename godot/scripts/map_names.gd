@@ -9,6 +9,8 @@ extends RefCounted
 ## widest first; and the room a name keeps past its letters.
 const BARE := [[16, 0.30], [11, 0.55], [6, 0.95]]
 const PLATE := Vector2(4, 1)
+## How deep (cells) the ridge runs into each map that it shuts in.
+const RIDGE := 2
 ## How many orders `place_labels` tries.
 const ROUNDS := 3
 
@@ -72,17 +74,19 @@ func place_labels(page: Array[Dictionary]) -> void:
 	var marked := painting.mark_boxes()
 	var marks: Array[Vector2] = []
 	marks.assign(marked.map(func(box: Rect2) -> Vector2: return box.get_center()))
-	# Off the village's block too, its own drawing, and the rose.
+	# Off the village's block too, its own drawing (up to its wall's foot),
+	# and the rose.
 	if not painting.village.is_empty():
-		marked.append(painting.village_box())
+		marked.append(painting.village_box().grow(-Atlas.GAP))
 	if painting.rose.has_area():
 		marked.append(painting.rose)
-	# Each map's ground on the page and each wild region's.
+	# Each map's ground on the page, inside the ridge that shuts it in, and
+	# each wild region's.
 	var grounds: Array[Rect2] = []
 	for sheet: Dictionary in painting.on_page():
 		var on: MapData = sheet["map"]
 		var at: Vector2i = sheet["at"]
-		grounds.append(Rect2(Vector2(at * painting.tile_px), Vector2(on.size * painting.tile_px)))
+		grounds.append(Rect2(Vector2(at * painting.tile_px), Vector2(on.size * painting.tile_px)).grow(-RIDGE * painting.tile_px))
 		if Atlas.names_regions(on):
 			for box: Rect2i in Atlas.region_boxes(on).values():
 				grounds.append(Rect2(Vector2((box.position + at) * painting.tile_px), Vector2(box.size * painting.tile_px)))
@@ -104,8 +108,8 @@ func place_labels(page: Array[Dictionary]) -> void:
 		if round == ROUNDS - 1:
 			break
 		# Only a name with room among the marks alone is worth a round
-		# (charted from the Ashenreach, « The Whispering Forest » has
-		# none: see test_map_screen's CROWDED).
+		# (charted from the Blackiron, « The Blackiron Valley » has none:
+		# see test_map_screen's CROWDED).
 		var hope := off.filter(func(label: Dictionary) -> bool: return _unsaid([label], _placed([label], marked, marks, grounds, font, bounds)).is_empty())
 		if hope.is_empty():
 			break
@@ -163,8 +167,9 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 		# or its map's roads (shrunk: label_at keeps GAP off what's taken).
 		var clear := taken.duplicate()
 		if not label["way"]:
+			var own := within.grow(-(RIDGE + 1) * painting.tile_px)
 			for ground: Rect2 in grounds:
-				if not ground.encloses(within):
+				if not ground.encloses(own):
 					clear.append(ground.grow(-Atlas.GAP))
 		# One line inside its map where it fits there, then two, then a wild
 		# region's a word a line (« The Sunken Marsh » on its 96 px); only then
@@ -183,10 +188,11 @@ func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector
 				tries.append([lines, mostly, PLATE])
 		if label["way"] and words not in stacks:
 			tries.append_array([[words, false, PLATE], [words, true, PLATE]])
-		# A wild region's last of all, a pixel off its neighbours' ground
-		# (« murmurante » is 116 px of the forest's 119).
+		# A wild region's last of all, right up to its neighbours' ground, a
+		# word a line if need be (« murmurante » is 116 px of the forest's 118
+		# between the village's wall and the Deepwood).
 		if label.has("within"):
-			tries.append([stacks[0], true, Vector2.ONE])
+			tries.append_array([[stacks[0], true, Vector2.DOWN], [words, true, Vector2.DOWN]])
 		# Off the houses and the landmarks where there's room, over them
 		# where there's none.
 		for each: Array in tries:

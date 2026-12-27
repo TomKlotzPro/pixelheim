@@ -21,6 +21,9 @@ const FLAME := ["fffbd8", "ffe07a", "fbb440", "ea7a2e", "a8402e"]
 const LANTERN_CELL := 10
 const LANTERN_FRAMES := 3
 const LANTERN_RING := Vector2(5, 2)
+## The pail of the nights the village burns: the ways it hangs and swings,
+## side by side (tools/hand/pail.py).
+const PAIL_WAYS := 10
 
 static var _sheets := {}
 static var _layers := {}
@@ -94,13 +97,15 @@ static func _image(name: String) -> Image:
 	return _layers[name]
 
 
-## A layer in its item's colour: laid over its steel and its wood, a gem all
-## of it; the gilt and the outline stay as drawn.
+## A layer in its item's colour: laid over its steel, a gem and a bow's limbs
+## all of it; the gilt, a haft and the outline stay as drawn, as in the book.
 static func _dyed(name: String, tint: Color) -> Image:
 	if tint == Color.WHITE:
 		return _image(name)
 	var swap := Figures.swap_of(GEM, tint)
-	for tone: String in STEEL + WOOD:
+	if name == "weapon_bow":
+		swap.merge(Figures.swap_of(WOOD, tint))
+	for tone: String in STEEL:
 		swap[Color(tone).to_rgba32() >> 8] = (Color(tone) * tint).to_rgba32() >> 8
 	return Figures.dyed(_image(name), CELL, swap)
 
@@ -130,6 +135,16 @@ static func ring(anim: String, frame: int) -> Variant:
 ## Whether the lantern hangs behind them that way.
 static func ring_behind(anim: String) -> bool:
 	return FACINGS[anim.get_slice("_", 1)] in FigureArt.table("hero/hero.json")["lantern_first"]
+
+
+## Where that frame of `anim` has the pail, with water in it or without: {at
+## (its upper left corner, from the sprite's middle, as the sheet has it),
+## frame, behind}; empty while both hands fight.
+static func pail(anim: String, frame: int, full: bool) -> Dictionary:
+	var said: Variant = FigureArt.table("hero/hero.json")["pail"][FACINGS[anim.get_slice("_", 1)]][FigureArt.drawn(anim.get_slice("_", 0), frame)]
+	if said == null:
+		return {}
+	return {"at": Vector2(said[0], said[1]) - Vector2.ONE * CELL / 2.0, "frame": int(said[2 if full else 3]), "behind": bool(said[4])}
 
 
 ## The Tin Lantern at the belt, its flame's frames side by side: put out, and the

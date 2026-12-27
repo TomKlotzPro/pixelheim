@@ -19,9 +19,13 @@ extends MapLayer
 
 ## A house's drawing is the ground it stands on seen from the front and
 ## above (its footprint, behind the front wall) and its height: these
-## shares of how tall it is drawn.
+## shares of how tall it is drawn, where nothing more is said of it.
 const HOUSE_GROUND := 0.45
 const HOUSE_RISE := 0.5
+## How much of their drawn height its walls cast, and what stands over them:
+## more than its walls, or the points of its roof were lost in their shade.
+const WALLS_CAST := 0.55
+const ROOF_CAST := 0.8
 ## A footprint under something standing is this deep for its width.
 const FOOT_DEPTH := 0.45
 ## How the vertices carry a footprint's depth and its caster's height
@@ -122,9 +126,19 @@ static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
 		(view.beside_nodes.get_or_add(id, []) as Array).append(piece)
 	if not view.house_shadows.is_empty():
 		group.add_child(_houses(view.house_shadows))
+	if view.kept.bed_image != null:
+		_over_sea(view, group)
 	view.ground.add_child(group)
 	_settle(view, group)
 	view.layers["shadows"] = group
+
+
+## The map's shadows fade where its sea is deep (scenery_shadow.gdshader's
+## `sea`).
+static func _over_sea(view: MapView, group: CanvasGroup) -> void:
+	for piece: MeshInstance2D in group.get_children():
+		piece.material = piece.material.duplicate()
+		view.kept.sound_sea(piece.material)
 
 
 ## A standing piece's shadow: an oval round its foot, as wide as the piece
@@ -136,13 +150,25 @@ static func _stand(mesh: _Mesh, caster: Vector4) -> void:
 
 
 ## Each house's shadow, by what is drawn of it on the map: its footprint
-## (HOUSE_GROUND of its drawing, at its foot) carried off by the sun as far as
-## HOUSE_RISE of it stands.
-static func _houses(houses: Array[Rect2]) -> MeshInstance2D:
+## (HOUSE_GROUND of its drawing, at its foot) carried off by the sun as high as
+## its eaves, and its roof from there to its ridge, then what stands on it, its
+## chimneys and turrets (its facts' "roofs", tools/hand/roofs.py); a wall of
+## the rampart, HOUSE_RISE of its drawing.
+static func _houses(houses: Dictionary) -> MeshInstance2D:
 	var mesh := _Mesh.new()
-	for drawn in houses:
+	for drawn: Rect2 in houses:
 		var ground := roundi(drawn.size.y * HOUSE_GROUND)
-		mesh.add(Vector2(drawn.get_center().x, drawn.end.y - ground / 2.0), Vector2i(roundi(drawn.size.x), ground), roundi(drawn.size.y * HOUSE_RISE))
+		var middle := Vector2(drawn.get_center().x, drawn.end.y - ground / 2.0)
+		if (houses[drawn] as Array).is_empty():
+			mesh.add(middle, Vector2i(roundi(drawn.size.x), ground), roundi(drawn.size.y * HOUSE_RISE))
+		for roof: Array in houses[drawn]:
+			var on: bool = roof != houses[drawn][0]
+			var across := Vector2(roof[0], roof[1])
+			var wide: float = across.y - across.x
+			var deep := minf(wide * FOOT_DEPTH, ground) if on else float(ground)
+			var walls := roundi(roof[2] * (ROOF_CAST if on else WALLS_CAST))
+			var top := Vector4((roof[3] + roof[4] - across.x - across.y) / 2.0, (roof[4] - roof[3]) / 2.0, 0.0 if roof[6] in ["ridge", "point"] else deep / 2.0, maxf(roof[5] * ROOF_CAST - walls, 0.0))
+			mesh.add(middle + Vector2((across.x + across.y) / 2.0, 0.0), Vector2i(roundi(wide), roundi(deep)), walls, top)
 	return mesh.piece(true)
 
 
@@ -171,6 +197,8 @@ static func _group_shade() -> ShaderMaterial:
 class _Mesh:
 	var points := PackedVector2Array()
 	var uvs := PackedVector2Array()
+	## The roofs over the walls (scenery_shadow.gdshader's CUSTOM0).
+	var tops := PackedFloat32Array()
 	var indices := PackedInt32Array()
 	var bounds := Rect2()
 	## The farthest a shadow reaches from its vertices.
@@ -178,8 +206,10 @@ class _Mesh:
 
 	## One shadow: four vertices on its footprint's `middle`, their UVs'
 	## signs its corners, their x its width and their y its depth and its
-	## caster's height (PACK).
-	func add(middle: Vector2, size: Vector2i, tall: int) -> void:
+	## caster's height (PACK); `top`, a house's roof over that: how far its
+	## top's middle is from the footprint's, half its top's width and depth, and
+	## how much higher than its walls it is.
+	func add(middle: Vector2, size: Vector2i, tall: int, top := Vector4.ZERO) -> void:
 		var first := points.size()
 		var uv := Vector2(1 + size.x, 1 + size.y + ShadowsLayer.PACK * tall)
 		points.append(middle)
@@ -190,6 +220,8 @@ class _Mesh:
 		uvs.append(Vector2(uv.x, -uv.y))
 		uvs.append(uv)
 		uvs.append(Vector2(-uv.x, uv.y))
+		for corner in 4:
+			tops.append_array([top.x, top.y, top.z, top.w])
 		indices.append(first)
 		indices.append(first + 1)
 		indices.append(first + 2)
@@ -197,7 +229,7 @@ class _Mesh:
 		indices.append(first + 2)
 		indices.append(first + 3)
 		bounds = Rect2(middle, Vector2.ZERO) if first == 0 else bounds.expand(middle)
-		reach = maxf(reach, maxf(size.x, size.y) / 2.0 + tall * DayNight.SHADOW_LONGEST + 1.0)
+		reach = maxf(reach, maxf(size.x, size.y) / 2.0 + (tall + top.w) * DayNight.SHADOW_LONGEST + 1.0)
 
 	## The mesh drawn: seen wherever any shadow of it may reach.
 	func piece(walls: bool) -> MeshInstance2D:
@@ -206,8 +238,10 @@ class _Mesh:
 		arrays[Mesh.ARRAY_VERTEX] = points
 		arrays[Mesh.ARRAY_TEX_UV] = uvs
 		arrays[Mesh.ARRAY_INDEX] = indices
+		if walls:
+			arrays[Mesh.ARRAY_CUSTOM0] = tops
 		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT if walls else 0)
 		var seen := bounds.grow(reach)
 		mesh.custom_aabb = AABB(Vector3(seen.position.x, seen.position.y, -1.0), Vector3(seen.size.x, seen.size.y, 2.0))
 		var drawn := MeshInstance2D.new()

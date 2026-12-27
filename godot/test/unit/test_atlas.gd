@@ -3,7 +3,7 @@ extends GutTest
 ## world's order; each is drawn whole at a size to read; the waypoints are
 ## listed by the place they stand in; a page names its regions over what's
 ## been seen of them and its ways to other places once their doors are seen;
-## the village is drawn small in its walls on the Ashenreach. The Reach and
+## the village is drawn in its walls on the Ashenreach. The Reach and
 ## its six regions are one page (PIX-269 step 7), each map at its place in
 ## the plane, none over another.
 
@@ -267,10 +267,9 @@ func test_crowded_names_each_find_a_clear_place() -> void:
 	assert_eq(Atlas.label_at(Vector2(350, 100), size, bounds, false, 11.2, left, strip, true), Atlas.NOWHERE, "or off, not on the next map")
 
 
-func test_the_village_is_drawn_small_in_its_walls() -> void:
+func test_the_village_is_drawn_in_its_walls() -> void:
 	var overworld := MapData.load_by_id("overworld")
-	var town := MapData.load_by_id("town")
-	var village := Atlas.village(overworld, town, [])
+	var village := Atlas.village(overworld, KeptGround.skyline(overworld))
 	var block := Skyline.block(overworld.grid)
 	assert_eq(village.size(), block.get_area(), "every cell of its block")
 	assert_eq(village[Vector2i(48, 42)], "door", "its gate")
@@ -279,5 +278,4 @@ func test_the_village_is_drawn_small_in_its_walls() -> void:
 	var roofs := village.values().filter(func(tile: String) -> bool: return tile.begins_with("roof"))
 	assert_gt(roofs.size(), 20, "its houses")
 	assert_gt(village.values().filter(func(tile: String) -> bool: return tile == "roof_slate").size(), 0, "each of its own roof")
-	assert_true(village.values().has("water"), "its river")
-	assert_eq(Atlas.village(MapData.load_by_id("greyhold"), town, []), {}, "only where the village stands as a block")
+	assert_eq(Atlas.village(MapData.load_by_id("greyhold"), {}), {}, "only where the village stands as a block")

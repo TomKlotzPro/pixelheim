@@ -3,10 +3,10 @@ extends GutTest
 ## bizarre à l'intérieur du village et l'entrée est pas claire ni la
 ## sortie"): one wall round the village, not two; its gate three wide like
 ## the Reach's passes, between two towers, torches either side, the road
-## running on through it; the same gatehouse in town and on the village
-## seen small from the Reach; scorched while the ruins stand; the ways
-## through it land on the open road facing away from it; and a save from
-## before wakes inside the walls. Pure: none of it needs the paid art.
+## running on through it, scorched while the ruins stand; the ways through it
+## land on the open road facing away from it; and a save from before wakes
+## inside the walls. The same gatehouse from the Reach: test_skyline. Pure:
+## none of it needs the paid art.
 
 const GATE := [Vector2i(39, 2), Vector2i(40, 2), Vector2i(41, 2)]
 const REACH_GATE := [Vector2i(47, 42), Vector2i(48, 42), Vector2i(49, 42)]
@@ -125,16 +125,6 @@ func test_no_lamp_stands_behind_the_gatehouse() -> void:
 				assert_false(Rect2i(37, 0, 7, 4).has_point(cell), "age %d: the lamp at %s is seen" % [age, cell])
 
 
-func test_the_same_gatehouse_in_town_and_from_the_reach() -> void:
-	for ashen: bool in [false, true]:
-		var inside: Dictionary = Rampart.plan(MapData.load_by_id("town").grid, "town", ashen)["gates"][0]
-		var done := Town.projects_through(0 if ashen else 1)
-		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
-		var ring: Dictionary = Skyline.plan(MapData.load_by_id("overworld").grid, _town(0 if ashen else 1), ruins)["rampart"]["gates"][0]
-		assert_eq(ring["piece"], inside["piece"], "the same picture (ashen: %s)" % ashen)
-		assert_eq(ring["cells"].size(), inside["cells"].size(), "as wide")
-
-
 func test_ulla_keeps_the_gate_beside_it_not_in_it() -> void:
 	# Once she's come home (PIX-255), at every age: on open ground just
 	# inside the gate, off its towers, its torches and the road through it.
@@ -212,7 +202,7 @@ func test_the_wall_is_one_piece_a_cell() -> void:
 		assert_true(plan["towers"].has(corner[0]), "a tower on it")
 	assert_eq(plan["towers"].size(), 4, "and nowhere else")
 	assert_string_starts_with(pieces[Vector2i(20, 2)], "rampart_10", "a run across, its face to the south")
-	assert_eq(pieces[Vector2i(1, 20)], "rampart_5", "a run down")
+	assert_string_starts_with(pieces[Vector2i(1, 20)], "rampart_5", "a run down")
 	assert_eq(pieces[Vector2i(66, 2)], "rampart_8", "ending at the river")
 	assert_eq(pieces[Vector2i(71, 2)], "rampart_2", "and on past it")
 
@@ -230,6 +220,8 @@ func test_no_two_stretches_of_wall_are_alike() -> void:
 			var piece: String = pieces[cell]
 			assert_true(WorldArt.has(Rampart.FAMILY, piece), "%s is drawn" % piece)
 			cats += int(piece.ends_with("_cat"))
+			if piece.contains("_5"):
+				assert_ne(piece, pieces.get(cell + Vector2i.DOWN, ""), "%s: %s twice one behind the other at %s" % [map_id, piece, cell])
 			if not piece.contains("_10"):
 				continue
 			across += 1
@@ -237,6 +229,20 @@ func test_no_two_stretches_of_wall_are_alike() -> void:
 			assert_ne(piece, pieces.get(cell + Vector2i.RIGHT, ""), "%s: %s twice side by side at %s" % [map_id, piece, cell])
 		assert_between(telling * Rampart.TELLING, 1, across + Rampart.TELLING * 4, "%s: a telling face in eight" % map_id)
 	assert_eq(cats, 1, "one cat, on the town's east wall")
+
+
+## The one flight up to the walk stands where nobody walked before, and comes
+## up where the parapet is open.
+func test_the_steps_up_to_the_wall_take_no_ground() -> void:
+	var town := _town()
+	var plan := Rampart.plan(town.grid, "town")
+	assert_eq(plan["steps"].size(), 1, "one way up")
+	for foot: Vector2i in plan["steps"]:
+		var cells := HouseArt.cells_from(plan["steps"][foot], foot)
+		for cell: Vector2i in cells:
+			assert_false(WorldTiles.is_walkable(town.grid[cell]), "%s was shut before" % cell)
+			assert_has(plan["covers"], cell, "and stays shut")
+		assert_eq(plan["pieces"][cells[-1] + Vector2i.LEFT], "rampart_5_landing", "the walk is open beside its top step")
 
 
 func test_a_save_from_before_wakes_inside_the_walls() -> void:

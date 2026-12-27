@@ -3669,6 +3669,10 @@ msgid "Come Home"
 msgstr "Rentrer au foyer"
 
 #: assets/data/changelog.json
+msgid "Come up the road and you see the village itself over its wall, at its true size: the houses you know, their lamps, and everything you have rebuilt"
+msgstr "De la route, on voit enfin le vrai village par-dessus son mur, à sa taille : les maisons que vous connaissez, leurs lampes et tout ce que vous avez rebâti"
+
+#: assets/data/changelog.json
 msgid "Coming back up from the Ice Cave or the cellars brings you into the room, beside the stair"
 msgstr "En remontant de la Grotte de glace ou des caves, vous revenez dans la pièce, à côté de l'escalier"
 
@@ -4695,6 +4699,10 @@ msgstr "Les listes en français gardent désormais leur espace fine avant le poi
 #: assets/data/changelog.json
 msgid "French percentages, « 0 point », « En rayon », « La forge de Hilda » and other small wording fixes"
 msgstr "Les pourcentages en français, « 0 point », « En rayon », « La forge de Hilda » et d'autres petites retouches de texte"
+
+#: assets/data/changelog.json
+msgid "Fresh Eyes"
+msgstr "Un regard neuf"
 
 #: assets/data/changelog.json
 msgid "Fresh Ground"
@@ -7221,6 +7229,10 @@ msgid "Shadows can be turned off in Options, next to Glow"
 msgstr "Les Ombres se désactivent dans les Options, à côté de Lueurs"
 
 #: assets/data/changelog.json
+msgid "Shadows take the shape of the roofs that cast them and turn with the hours. By night, lamps burn amber and leave each thing its own colour"
+msgstr "Les ombres prennent la forme des toits qui les portent et tournent avec les heures. La nuit, les lampes brûlent couleur d'ambre et laissent à chaque chose la sienne"
+
+#: assets/data/changelog.json
 msgid "Shadowstep now crosses up to four cells: the rogue fades, slips past the foe and strikes from behind"
 msgstr "Pas de l'ombre franchit désormais jusqu'à quatre cases : le voleur s'efface, passe derrière l'ennemi et frappe dans son dos"
 
@@ -8197,6 +8209,10 @@ msgid "The Ice Cave is laid with black ice: you slide straight on until somethin
 msgstr "Le verglas a gagné la Grotte de glace : on y glisse tout droit jusqu'au premier obstacle, et seule une roulade fait changer de cap"
 
 #: assets/data/changelog.json
+msgid "The Ice Cave's lake is black ice you can see down into, cracks, bubbles and all. You can see yourself in it, too"
+msgstr "Le lac de la Grotte de glace est de glace noire, si claire que le regard y plonge entre fissures et bulles. On s'y voit aussi"
+
+#: assets/data/changelog.json
 msgid "The Icefin now counts as a fresh fish wherever one is asked"
 msgstr "Le Nageglace compte désormais comme un poisson frais partout où l'on en demande un"
 
@@ -8643,6 +8659,10 @@ msgstr "La première course hors du village convient à un nouveau héros : le
 #: assets/data/changelog.json
 msgid "The first hour and the two sea and ice caves were played from end to end, and what got in the way is gone: Sela's slimes come first, no errand waits on a reed you have sold, a way out asks before it takes you, and every puddle holds a piece of sky"
 msgstr "La première heure et les deux grottes, celle de la mer et celle de la glace, ont été jouées de bout en bout, et ce qui gênait a disparu : les gelées de Sela viennent d'abord, aucune mission n'attend un roseau que vous avez vendu, une sortie demande avant de vous emmener, et chaque flaque garde un morceau de ciel"
+
+#: assets/data/changelog.json
+msgid "The first night burns in earnest: smoke lit from below, ash coming down, and a pail in your hands to put the fires out"
+msgstr "La première nuit brûle pour de bon : une fumée éclairée par en dessous, la cendre qui tombe, et un seau dans vos mains pour éteindre les feux"
 
 #: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
@@ -9239,6 +9259,10 @@ msgstr "Les bruits de la jetée, des barques, du linge et des braises s'éloigne
 #: assets/data/changelog.json
 msgid "The square at a festival or on market day: every villager has a place of their own in small groups across the whole square, nobody stands on another or under a stall, the stray bench is gone, and at most three \"!\" show at once"
 msgstr "La place un jour de fête ou de marché : chaque villageois a sa place, en petits groupes sur toute la place, personne ne se tient sur un autre ni sous un étal, le banc égaré a disparu, et trois « ! » au plus s'affichent à la fois"
+
+#: assets/data/changelog.json
+msgid "The square has people in it: someone at every stall, at the well, under the oak. Sela's tables fill of an evening, and at the festival there is dancing"
+msgstr "La place a du monde : quelqu'un à chaque étal, au puits, sous le chêne. Le soir, les tables de Sela se remplissent, et à la fête, on danse"
 
 #: assets/data/changelog.json
 msgid "The stat sheet explains all of it with live numbers, as always"
@@ -9947,6 +9971,10 @@ msgstr "Ce qui pousse au sol change de place d'un jour à l'autre : chaque mat
 #: assets/data/changelog.json
 msgid "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour"
 msgstr "Ce que vous voyez en jouant, ce sont les affaires du messager : un médaillon avec votre personnage dedans, des tubes de verre, un timbre par compétence, une poche à potions, et une petite fenêtre sur le ciel pour lire l'heure"
+
+#: assets/data/changelog.json
+msgid "What you wear is the same on the map as in your book, down to the quill in your hat, and a great foe no longer hides you when you fight at its feet"
+msgstr "Votre tenue est la même sur la carte et dans votre livre, jusqu'à la plume du chapeau. Et un grand ennemi ne vous cache plus quand vous vous battez à ses pieds"
 
 #: assets/data/changelog.json
 msgid "What you wear now looks like its icon: the Wyrm Visor is dragon-scale green on the hero too, horns still gold (Tom's playtest), and so are the Scaled Mail and Greaves; the Fountain Guard is the town's teal, the Wool Gloves violet, the Traveller's Cloak amber and the oilskins navy"
@@ -12879,6 +12907,98 @@ msgstr "On m'a annoncé votre mort. J'ai dit : attendez deux minutes."
 #: assets/data/companion.json
 msgid "You're allowed to step out of the way? Nobody said."
 msgstr "Ah, on a le droit d'esquiver ? Personne ne m'avait prévenu."
+
+#: assets/data/crowd.json
+msgid "Every morning I count the buckets. There's always one more than I can carry."
+msgstr "Chaque matin, je compte les seaux. Il y en a toujours un de trop pour mes bras."
+
+#: assets/data/crowd.json
+msgid "Everything on this table is hot, sweet or both."
+msgstr "Sur cette table, tout est chaud, sucré, ou les deux."
+
+#: assets/data/crowd.json
+msgid "Feel that. That's a whole winter of somebody's evenings."
+msgstr "Touchez-moi ça. C'est tout un hiver de veillées."
+
+#: assets/data/crowd.json
+msgid "Fresh? It was swimming yesterday. It wasn't keen on coming, either."
+msgstr "Frais ? Hier encore, il nageait. Et il n'avait aucune envie de venir."
+
+#: assets/data/crowd.json
+msgid "I know four tunes. After dark there are nine."
+msgstr "Je connais quatre airs. Une fois la nuit tombée, neuf."
+
+#: assets/data/crowd.json
+msgid "I only came in for one. That was at noon."
+msgstr "Je n'entrais que pour un verre. C'était à midi."
+
+#: assets/data/crowd.json
+msgid "I read the board every day. Somebody has to know what everybody else is doing."
+msgstr "Je lis le panneau tous les jours. Il faut bien que quelqu'un sache ce que font les autres."
+
+#: assets/data/crowd.json
+msgid "I smell of fish. You get used to it. Everybody else has moved to that end."
+msgstr "Je sens le poisson. On s'y fait. Les autres ont tous choisi l'autre bout."
+
+#: assets/data/crowd.json
+msgid "I'm letting them finish. It's been since breakfast."
+msgstr "J'attends la fin de la phrase. Depuis le petit déjeuner."
+
+#: assets/data/crowd.json
+msgid "I'm not asleep. I'm listening to the fire, and it's a long story."
+msgstr "Je ne dors pas. J'écoute le feu, et c'est une longue histoire."
+
+#: assets/data/crowd.json
+msgid "I'm up at three to light the ovens. I'm going home after this one. And one more."
+msgstr "À trois heures, j'allume les fours. Après celui-ci, je rentre. Enfin, après le suivant."
+
+#: assets/data/crowd.json
+msgid "I've told this one twice today. It was better the second time."
+msgstr "Celle-là, je l'ai racontée deux fois aujourd'hui. Elle était meilleure la seconde."
+
+#: assets/data/crowd.json
+msgid "Mind your feet. Mine have stopped listening."
+msgstr "Attention à vos pieds. Les miens n'écoutent plus."
+
+#: assets/data/crowd.json
+msgid "No buckets today. I hardly know what to do with my arms."
+msgstr "Pas de seaux aujourd'hui. Je ne sais plus quoi faire de mes bras."
+
+#: assets/data/crowd.json
+msgid "One pie each. Two if nobody's looking, and I never look."
+msgstr "Une tourte par personne. Deux si personne ne regarde, et je ne regarde jamais."
+
+#: assets/data/crowd.json
+msgid "Seven's lava. It was only hot until yesterday."
+msgstr "Le sept, c'est de la lave. Hier encore, c'était juste chaud."
+
+#: assets/data/crowd.json
+msgid "Somebody else carried this one to the table. That's the whole of the pleasure."
+msgstr "Celui-ci, quelqu'un d'autre l'a porté jusqu'à la table. Tout le plaisir est là."
+
+#: assets/data/crowd.json
+msgid "That was the last bucket. It's always the last one until somebody has a bath."
+msgstr "C'était le dernier seau. C'est toujours le dernier, jusqu'à ce que quelqu'un prenne un bain."
+
+#: assets/data/crowd.json
+msgid "The carrots are this morning's. The gossip's a day old, and free."
+msgstr "Les carottes sont de ce matin. Les potins sont d'hier, et gratuits."
+
+#: assets/data/crowd.json
+msgid "The chestnuts are hot. I've been checking them one by one since noon."
+msgstr "Les châtaignes sont chaudes. Je les vérifie une par une depuis midi."
+
+#: assets/data/crowd.json
+msgid "The dark loaves are rye. The very dark ones are a mistake, and half price."
+msgstr "Les pains bruns sont au seigle. Les très bruns sont une erreur, et à moitié prix."
+
+#: assets/data/crowd.json
+msgid "The stew's the same as yesterday's. The very same. It's had time to think."
+msgstr "Le ragoût est le même qu'hier. Exactement le même. Il a eu le temps de réfléchir."
+
+#: assets/data/crowd.json
+msgid "We're not arguing. We're agreeing, loudly."
+msgstr "On ne se dispute pas. On est d'accord, mais fort."
 
 #: assets/data/depths.json
 msgid "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners."

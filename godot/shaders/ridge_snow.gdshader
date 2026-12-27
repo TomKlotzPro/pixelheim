@@ -5,6 +5,9 @@ shader_type canvas_item;
 // far ridge past the Frostgate's pad is no green and autumn wood under its
 // falling snow. Nothing is toned here: a cell shows one tile or the other.
 
+#include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/plain_light.gdshaderinc"
+
 uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 // Where the mask's first cell begins in the sprite (its own pixels), and how
 // many cells the mask holds.

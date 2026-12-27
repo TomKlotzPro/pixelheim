@@ -14,10 +14,10 @@ func field_crowd() -> String:
 	var said: Array[String] = ["%d folk" % folk.size()]
 	for i in folk.size():
 		var at := folk[i].cell
-		if not world.map.is_walkable(at) or world.map.covered.has(at):
+		if not folk[i].seated() and (not world.map.is_walkable(at) or world.map.covered.has(at)):
 			said.append("%s@%d,%d" % [folk[i].data["id"], at.x, at.y])
 		for other: Npc in folk.slice(i + 1):
-			if Npcs.near(other.cell, {at: true}):
+			if Npcs.near(other.cell, {at: true}) and not (folk[i].data.has("ring") and other.data.has("ring")):
 				said.append("%s+%s" % [folk[i].data["id"], other.data["id"]])
 	said.append("%d marks" % folk.filter(func(villager: Npc) -> bool: return villager.may_mark and villager.mark_rank >= 0).size())
 	return " ".join(said)

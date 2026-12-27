@@ -12,8 +12,8 @@ class_name ReachPlane
 ## only says where its cell (0, 0) lies. The next steps draw the neighbour
 ## beside the map the hero stands on and hand the hero over at the line,
 ## with no fade; until then crossing is a door that dissolves.
-## The town is not in it: the Reach draws the village small inside its
-## walls, and its own map is a closer look at that place, not more ground.
+## The town is not in it: the Reach draws its first streets past its gate, and
+## its own map is the rest of that place, not more ground.
 ## Rooms and caves are other places too. Pure.
 
 ## What fills the plane where no map lies.
@@ -51,6 +51,15 @@ static func holds(map_id: String) -> bool:
 static func origin(map_id: String) -> Vector2i:
 	var at: Array = _data()["origins"][map_id]
 	return Vector2i(int(at[0]), int(at[1]))
+
+
+## Where `map_id`'s cell (0, 0) lies for what is strewn by place alone (the
+## shaders' slow noise): in the plane, the town's as far past its gate as the
+## Reach shows it there (Skyline.TOWN_AT), or zero.
+static func ground_at(map_id: String) -> Vector2i:
+	if map_id == "town":
+		return origin("overworld") + Skyline.TOWN_AT
+	return origin(map_id) if holds(map_id) else Vector2i.ZERO
 
 
 ## How big `map_id` is, in cells.

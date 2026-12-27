@@ -272,8 +272,43 @@ def fountain(frame):
     return c
 
 
+# ------------------------------------------------------------------ before a door
+
+# Each stone of a doorstep: its middle, how far it reaches, how pale feet have worn it. The first row lies against the wall.
+STEPS = [
+    [(20, 4, 9, 4, 4), (36, 4, 8, 4, 4), (9, 4, 4, 3, 3), (13, 11, 6, 3, 3), (28, 12, 9, 4, 4), (42, 11, 5, 3, 3), (20, 18, 5, 2, 3), (36, 19, 4, 2, 3)],
+    [(16, 4, 6, 4, 3), (30, 4, 9, 4, 4), (43, 4, 5, 3, 3), (22, 12, 8, 3, 4), (37, 12, 7, 4, 4), (10, 11, 4, 2, 3), (30, 19, 6, 2, 3)],
+    [(24, 5, 12, 5, 4), (41, 4, 6, 4, 3), (10, 5, 4, 3, 3), (16, 13, 6, 3, 3), (32, 14, 8, 4, 4), (44, 12, 3, 2, 3), (24, 20, 4, 2, 3)],
+]
+
+
+def doorstep(k):
+    """Flat stones let into the earth before a door, no ink round them: they lie as level as the ground."""
+    c, yy, xx = canvas(54, 26)
+    g = rng(910 + k)
+    laid = np.zeros((26, 54), bool)
+    for cx, cy, rx, ry, t in STEPS[k]:
+        cx, cy, t = cx + 1, cy + 1, t - 1
+        m = (np.abs((xx - cx) / (rx + .4)) ** 3 + np.abs((yy - cy) / (ry + .4)) ** 3 < 1) & (yy >= 1) & ~grow(grow(laid))
+        laid |= m
+        c.fill(move(m, 0, 1) & ~m, 'earth', 2)
+        c.fill(m, S, t)
+        c.fill(m & ~move(m, 0, 1), S, t + 1)
+        c.fill(m & ~move(m, -1, 0) & (yy > cy - ry + 1), S, t - 1)
+        c.fill(m & ~move(m, 0, -1), S, t - 1)
+        for _ in range(rx // 3):  # where a chip has gone
+            x, y = int(cx + g.integers(-rx + 2, rx - 1)), int(cy + g.integers(-1, max(ry - 1, 0) + 1))
+            if m[y, x] and m[y, x + 1]:
+                c.dot(x, y, C(S, t - 1)); c.dot(x + 1, y, C(S, t + 1))
+        if rx > 7:  # one of them cracked
+            x = cx - 2
+            for y in range(cy - ry + 1, cy + 1):
+                c.dot(x, y, C(S, t - 1)); x += int(g.integers(0, 2))
+    return done(c, 27)
+
+
 # ------------------------------------------------------------------ all of them
 
 def pieces():
-    return dict(tubs=tubs(), oak_bench=oak_bench(), long_table=long_table(), fire_bowl=fire_bowl(), fountain=done([fountain(f) for f in range(6)], 35),
+    return dict(**{'doorstep_%d' % k: doorstep(k) for k in range(len(STEPS))}, tubs=tubs(), oak_bench=oak_bench(), long_table=long_table(), fire_bowl=fire_bowl(), fountain=done([fountain(f) for f in range(6)], 35),
                 garland_oak=garland(112, -49, 10, 8, (.3, .76)), garland_lamp=garland(150, 36, 13, 3641, (.385, .62, .84)), garland_dragon=garland(152, 16, 10, 23, (.27, .7)))

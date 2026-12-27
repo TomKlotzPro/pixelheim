@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt6l13gd1bn2f"
-path="res://.godot/imported/houses_far.png-def2fcd18e4e85f36d748b836a58d4f7.ctex"
+uid="uid://bbrx626wesadc"
+path="res://.godot/imported/name.png-a0662332485f7f8d4455e41f2238b70e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/houses_far.png"
-dest_files=["res://.godot/imported/houses_far.png-def2fcd18e4e85f36d748b836a58d4f7.ctex"]
+source_file="res://assets/title/name.png"
+dest_files=["res://.godot/imported/name.png-a0662332485f7f8d4455e41f2238b70e.ctex"]
 
 [params]
 

@@ -23,7 +23,7 @@ func test_the_day_turns_gold_then_peach_rose_violet_and_blue() -> void:
 	assert_eq(Lights.outdoor(_at(10.0 / 24.0)), Lights.DAY, "till four")
 	assert_eq(Lights.outdoor(_at(11.0 / 24.0)), Lights.GOLD, "gold again at five")
 	assert_eq(Lights.outdoor(_at(12.0 / 24.0)), Lights.PEACH, "peach at six in the evening")
-	assert_eq(Lights.outdoor(_at(13.0 / 24.0)), Lights.ROSE, "rose at seven")
+	assert_eq(Lights.outdoor(_at(13.0 / 24.0)), Lights.AMBER, "amber at seven")
 	assert_eq(Lights.outdoor(_at(14.0 / 24.0)), Lights.VIOLET, "violet at eight")
 	assert_eq(Lights.outdoor(_at(0.75)), Lights.NIGHT, "a blue night")
 	assert_eq(Lights.outdoor(_at(0.86)), Lights.NIGHT, "the night's end kept")
@@ -34,11 +34,13 @@ func test_the_day_turns_gold_then_peach_rose_violet_and_blue() -> void:
 	assert_eq(Lights.darkness(Lights.DAY), 0.0, "no lamp shows by day")
 	assert_eq(Lights.darkness(Lights.NIGHT), 1.0, "every lamp shows at night")
 	assert_lt(Lights.darkness(Lights.MORNING), 0.1, "the morning is bright")
-	assert_lt(Lights.darkness(Lights.PEACH), Lights.darkness(Lights.ROSE), "the evening deepens")
-	assert_lt(Lights.darkness(Lights.ROSE), Lights.darkness(Lights.VIOLET))
+	assert_lt(Lights.darkness(Lights.PEACH), Lights.darkness(Lights.AMBER), "the evening deepens")
+	assert_lt(Lights.darkness(Lights.AMBER), Lights.darkness(Lights.VIOLET))
 	assert_lt(Lights.darkness(Lights.VIOLET), 1.0, "and is not yet night")
 	assert_true(Lights.PEACH.r > Lights.PEACH.g and Lights.PEACH.g > Lights.PEACH.b, "peach leans warm")
-	assert_gte(Lights.ROSE.b, Lights.ROSE.g, "rose leans pink, not orange")
+	assert_gt(Lights.AMBER.g, Lights.AMBER.b, "amber leans gold: a rose turned the pale roads salmon pink")
+	var half_past := Lights.outdoor(_at(13.5 / 24.0))
+	assert_gt(half_past.b, half_past.g, "and on its way to the violet it goes by rose")
 	assert_true(Lights.VIOLET.b > Lights.VIOLET.r and Lights.VIOLET.b > Lights.VIOLET.g, "violet leans blue")
 	for gold: Color in [Lights.MORNING, Lights.GOLD]:
 		assert_true(gold.r > 1.0 and gold.r > gold.g and gold.g > gold.b, "gold, never grey")
@@ -64,6 +66,16 @@ func test_each_place_has_its_own_dark() -> void:
 	rig.ash_dawn = 1.0
 	assert_eq(rig.light_for(town), Lights.ASH_DAWN, "and its dawn, grey over the ashes (PIX-543)")
 	assert_lt(Lights.darkness(Lights.ASH_DAWN), Lights.RIM_DUSK, "light enough that nothing rims or burns as at night")
+
+
+## From its road the burning village is as red as it is inside, and the night
+## comes back the further one is from its walls: it was cold and blue there.
+func test_the_night_reddens_toward_the_burning_village() -> void:
+	var walls := Skyline.block(MapData.load_by_id("overworld").grid)
+	assert_eq(LightRig.ash_seen(walls, Vector2(48.5, 42.5)), 1.0, "in the gate, all of it")
+	assert_gt(LightRig.ash_seen(walls, Vector2(48.5, 38.5)), 0.7, "where the story starts, most of it")
+	assert_between(LightRig.ash_seen(walls, Vector2(48.5, 34.0)), 0.2, 0.6, "on the great road, some")
+	assert_eq(LightRig.ash_seen(walls, Vector2(48.5, 22.0)), 0.0, "over the river, none")
 
 
 ## A low sun comes rose through the snow country's cold air, never gold (on

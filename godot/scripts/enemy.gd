@@ -207,7 +207,7 @@ func _ready() -> void:
 	add_child(sprite)
 	var head := -drawing.measure_head()
 	if head > HERO_TALL or FigureArt.width(art) > HERO_WIDE:
-		drawing.open_round_hero()
+		drawing.show_hero()
 	chest = FigureArt.chest(art)
 	# A boss or an elite shakes stuns off.
 	var guards: Dictionary = Bestiary.stun_guard()
