@@ -540,15 +540,26 @@ def paling(c, x, top, foot, tones=(4, 3, 3, 1), seed=1):
     grain(c, box(c, x + 1, top + 3, x + 2, foot), seed, 2, True)
 
 
-def fence(n, winter=False):
+def away(c, y0, y1, ramp=O, lit=5, dark=2):
+    """The top rail of a run that goes away from us, seen from above over the ground's rows `y0` to `y1`: it hides the one under it."""
+    c.rect(26, y0 - 10, 26, y1 - 10, C(ramp, lit)); c.rect(27, y0 - 10, 27, y1 - 10, C(ramp, dark))
+
+
+def fence(n, winter=False, kind=None):
     """One cell of paling. Which neighbours are fence too: N=1, E=2, S=4, W=8. Half a pale on the border: the neighbour has the other half.
-    What runs north goes away from us: a stump a cell, grass between, and the rail nailed to their far side (so draw the back row first)."""
+    What runs north goes away from us (draw the back row first): its posts stand two cells apart, and from one to the next the rail runs over the
+    grass. `kind`, of such a run (n = 5): the 'rail' between two posts, a post that has 'given' way to the bindweed, a rail that is 'down'."""
     c, yy, xx = canvas(48, 48)
     X, Y = 16, 16
-    if n & 1:
-        lay(c, lambda q: [(q.rect(X + x, Y + y0, X + x, Y + y1, C(O, t)), q.rect(X + x + 1, Y + y0 + up, X + x + 1, Y + y1, C(O, t - 2))) for x, y0, y1, t, up in ((10, -9, -3, 3, 0), (9, -4, 8, 4, 1))])   # split poles, each tied before the last: no ruled line
+    post = kind in (None, 'given')
+    if n & 1 and kind == 'down':                              # one end still up, the pole itself in the grass
+        lay(c, away, Y - 2, Y + 2); lay(c, away, Y + 11, Y + 14)
+        lay(c, lambda q: (q.line(X + 12, Y + 1, X + 21, Y + 9, C(O, 4)), q.line(X + 12, Y + 2, X + 20, Y + 9, C(O, 2))))
+    elif n & 1:
+        lay(c, away, Y - 2, Y + 14)
+        grain(c, box(c, X + 10, Y - 11, X + 10, Y + 3), n + len(kind or ''), 2, True)
         if winter:
-            c.rect(X + 10, Y - 9, X + 10, Y - 5, C('snow', 4)); c.rect(X + 9, Y - 4, X + 9, Y + 8, C('snow', 5)); c.rect(X + 10, Y - 3, X + 10, Y + 8, C('snow', 3))
+            away(c, Y - 2, Y + 14, 'snow', 5, 3)
     for bit, x0, x1, rails in ((2, 8, 20, (6, 10)), (8, -5, 8, (5, 11))):       # no two rails at one height: they meet behind a pale
         for y in rails if n & bit else ():
             c.rect(X + x0, Y + y, X + x1, Y + y, C(O, 4)); c.rect(X + x0, Y + y + 1, X + x1, Y + y + 1, C(O, 2))
@@ -556,17 +567,35 @@ def fence(n, winter=False):
         paling(c, X + 14, Y + 4, Y + 14, seed=3)
     if n & 8:
         paling(c, X - 2, Y + 4, Y + 14, seed=3)
-    top = Y + (1 if n & 10 or not n else 5)
-    lay(c, paling, X + 6, top, Y + 14, (5, 4, 3, 1), 2)
-    if n & 10 or not n:
+    top = Y + 1
+    if kind == 'given':
+        one = canvas(48, 48)[0]
+        paling(one, X + 6, top, Y + 14, (5, 4, 3, 1), 2)
+        for y in range(top, Y + 11):
+            one.c[y] = np.roll(one.c[y], -round((Y + 11 - y) / 5))
+        c.put(one, 0, 0)
+    elif post:
+        lay(c, paling, X + 6, top, Y + 14, (5, 4, 3, 1), 2)
         nail(c, X + 8, Y + 6)
-    if winter:
+    if winter and post:
         if n & 10 or not n:
             snow(c, 0, 2)
-        c.rect(X + 7, top - 1, X + 9, top, C('snow', 5)); c.rect(X + 6, top + 1, X + 7, top + 1, C('snow', 4))
+        x = X + 6 - 2 * (kind == 'given')
+        c.rect(x + 1, top - 1, x + 3, top, C('snow', 5)); c.rect(x, top + 1, x + 1, top + 1, C('snow', 4))
     ink(c)
-    c.c[:, :X], c.c[:, X + 16:] = -1, -1
-    return done(c, X + 8, cut=(X, X + 15))
+    if n & 5 and not n & 10 and not winter:                   # nobody scythes round them
+        for x, y in (((X + 4, Y + 14), (X + 10, Y + 14)) if post else ((X + 14, Y + 9), (X + 19, Y + 11)) if kind == 'down' else ((X + 8, Y + 9),)):
+            tuft(c, x, y - 1, 3 if post else 4, 1)
+    if kind == 'given' and not winter:                        # it has got as far as the top, and flowers there
+        for i in range(12):
+            x = X + 7 - i // 5 + round(1.4 * np.sin(i * 1.1))
+            c.dot(x, Y + 13 - i, C('leaf', 3 + i % 2)); c.dot(x + (i % 4 < 2) * 2 - 1, Y + 13 - i, C('leaf', 1 + i % 2))
+        c.dot(X + 5, Y + 3, C('petal', 5)); c.dot(X + 6, Y + 3, C('petal', 4)); c.dot(X + 9, Y + 8, C('petal', 5))
+    if n & 1:                                                 # it goes on: no line drawn across it where the next cell's begins
+        c.c[Y - 13, X + 8:X + 13] = -1
+    if n & 10:
+        c.c[:, :X] = c.c[:, X + 16:] = -1
+    return done(c, X + 8, cut=(X, X + 15) if n & 10 else None)
 
 
 def gate(shut, winter=False):
@@ -1547,6 +1576,8 @@ def pieces():
              toy_boat=toy_boat(), pouch=pouch(), letter=letter(), shrine=shrine(), statue=statue())
     for n in range(16):
         p['fence_%d' % n], p['fence_%d_snow' % n] = fence(n), fence(n, True)
+    for kind in ('rail', 'given', 'down'):
+        p['fence_5_' + kind], p['fence_5_%s_snow' % kind] = fence(5, False, kind), fence(5, True, kind)
     p.update(tag_bell=tag_bell(), dye_tubs=dye_tubs(), sundial=sundial(), bird_table=bird_table(), window_box_cat=window_box_cat())
     p.update(planter=planter(), planter_2=planter(2), planter_3=planter(3))
     for n in (1, 2, 3):

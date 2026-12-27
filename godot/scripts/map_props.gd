@@ -78,7 +78,7 @@ static func plan(grid: Dictionary) -> Dictionary:
 			"counter":
 				prop = _stall(grid, cell, props.filter(func(p: Dictionary) -> bool: return p["kind"] == "stall").size())
 			"fence":
-				prop = _prop("fence", cell, "fence_%d" % _mask(grid, cell, "fence"), _fence_foot(grid, cell))
+				prop = _prop("fence", cell, _joined(_mask(grid, cell, "fence"), cell), _fence_foot(grid, cell))
 			"flowers":
 				flat[cell] = FLOWERS[absi(cell.x * 7 + cell.y * 13) % FLOWERS.size()]
 				drawn[cell] = true
@@ -156,4 +156,16 @@ static func fence(cells: Array, cell: Vector2i) -> String:
 	for bit: Array in [[Vector2i.UP, 1], [Vector2i.RIGHT, 2], [Vector2i.DOWN, 4], [Vector2i.LEFT, 8]]:
 		if (cell + bit[0]) in cells:
 			mask |= bit[1]
-	return "fence_%d" % mask
+	return _joined(mask, cell)
+
+
+## The picture of the fence on `cell`, its neighbours `mask`. A run up the
+## screen has a post every other cell and the rail between them; one post in
+## five has given way, and one rail in five is down.
+static func _joined(mask: int, cell: Vector2i) -> String:
+	if mask != 5:
+		return "fence_%d" % mask
+	var worn := absi(hash(cell)) % 5 == 0
+	if posmod(cell.y, 2) == 0:
+		return "fence_5_given" if worn else "fence_5"
+	return "fence_5_down" if worn else "fence_5_rail"
