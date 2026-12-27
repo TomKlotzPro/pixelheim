@@ -12,7 +12,7 @@ extends RefCounted
 ## and fills in on its inside, and a lane's last cells weigh less, so a road
 ## narrows to a worn tip where it ends in the open. Where the road meets open
 ## country ground (OPEN) the land is drawn to that field, and its ruts run
-## along it (meadow.gdshaderinc's road_at). Never
+## along it (road_shape.gdshaderinc's road_at). Never
 ## where it meets stone, a wall, water or rock: Greyhold's courtyard
 ## (PIX-399), a cliff's foot and a bank keep their own. Only the drawing
 ## changes: the grid, and so where the hero walks, doesn't. Worked out a few

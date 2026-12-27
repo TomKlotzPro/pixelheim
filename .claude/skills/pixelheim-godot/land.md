@@ -15,7 +15,10 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - Which rock is burnt is `AshLand.burnt`'s to work out, never painted in the map.
 - A map that lies under snow is in `PunyTerrain.SNOWFIELDS`.
 - The snow's drifts are the alpha of `land_shapes` (`snowdrifts` in `ground.py`), never under 1/8: Godot's import repaints the colours under a fainter alpha. Who crossed it is `crossed`, straw and twigs are `wintered` in `nature.py`.
-- A road that runs down the screen is worn along itself (`RoadShape.RUNS_DOWN`, `road_along`): the land's level strokes lay across it in ruled bands. By a pool or a boardwalk it lies on over the land (`RoadShape.WATERS`).
+- A road is `road_at` in `road_shape.gdshaderinc`. How each cell of it is worn is in its mask (`RoadShape._tread`): trodden pale, ruts where carts pass, grass between the wheels in open country. It is worn along itself (`RUNS_DOWN`), or the land's level strokes lie across it in ruled bands.
+- The steps, clods and stones on it are `strewn` in `ground.py`. The flat stones before a door are a `doorstep_` piece, which `HouseArt` lays on bare ground alone (`Streets.BARE`).
+- By a pool or a boardwalk a road lies on over the land (`RoadShape.WATERS`).
+- What changes the grass itself is told to the ground's shader, as the village's burnt lawns are (`ScorchedLawns`, `land_burnt`). Never lay a picture over it: only that shader knows where a road's edge runs.
 - A road in the snow is trodden (`snow_road_at`), its stones come up where the wind has blown (`snowed`), and a low sun is rose, not gold (`Lights.frosted`).
 - Inland water is three cells thick at least, and more than two cells from the sea (`test_inland_water`).
 - What a feature draws a cell as, without changing the map, goes in `MapView.drawn_as` while planning.
@@ -32,9 +35,10 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS` (in `DRAWN` too if the pass over the screen draws it), its mood, its particles, then `test_weather`.
 - Showers and storms come from the world's clock: nothing is saved and nothing rolls dice.
 - The rain's drops and colour are the air's pass (`atmosphere.gdshader`), its light `Weather.RAIN_LIGHT` and `STORM_LIGHT`. It darkens to teal and keeps its colours: a grey veil turns every green to mud.
-- The moon, its shadows and its drifting clouds are `DayNight.moon_cast`, `moonlit.gdshaderinc` and `cloud_shape.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
+- The clouds are one drawn sheet (`clouds.py`: how far each texel lies from a rim). By day it is their shadows, by night, wider, what the moon doesn't light (`NIGHT_WIDER`).
+- The moon and its shadows are `DayNight.moon_cast` and `moonlit.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
 - **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
-- Where rain gathers is `PuddlesLayer`, what may be waded is `MapData.shallows`, drawn by `Wading`.
+- Where rain wets the ground and gathers is `PuddlesLayer`: behind a house too, whose lawn shows past the slope of its roof. What may be waded is `MapData.shallows`, drawn by `Wading`.
 - Saltmere's sea is `sea.gdshaderinc`. Its bed is the map's own `shore`, `sea` and `deep_sea` cells, eased into one slope (`KeptGround.bed_image`): to run a bar of sand out or sink a hole, draw it in `maps-src/saltmere.txt`, three cells wide at least, ending before the last row (it runs on past the map). The swell, the moon and the lamps on it share one `lift`.
 - What floats says so with `MapLayer.float_on` and its waterline: the sea holds its picture (`reflections.gdshader`, eight on a map at most) and it casts no shadow. The sea mirrors no bank, its surf breaks there.
 - A pier's posts are told twice, in `Jetty` and in `reflections.gdshader` (`PILE_FOOT`, `LEG_FOOT`): change both.
@@ -43,6 +47,8 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - The dark and every light are the `LightRig`'s. A light is `Lights.make(at, radius, color, energy, flicker)`, added to the view's `props`: it burns as the dark comes, by itself.
 - The colour of an hour or a place is in `Lights` (`DAY_LIGHT`, `NIGHT`, `INDOOR_NIGHT`, `UNDERGROUND`): change it there, never in a shader.
+- **A lamp shows a thing's own colour**: under the night's sky lights mix, by day they add (`LightRig.blend`). So every shader of the world ends its `light()` in `LAMP_SHOWS`; one with no form to round includes `plain_light.gdshaderinc` (`test_relief`).
+- Warm light is amber, never pink: `Lights.AMBER` by dusk, and a glow that keeps its hue as it clears the screen (`bloom.gdshader`).
 - Its size is `Lights.reach`, never `texture_scale`: the ground's shader reads the reach from it.
 - **Fifteen lights at most on one canvas item** (`Lights.PER_ITEM`); one more stops in a straight edge on the ground. Tiles are drawn in blocks of 8x8 cells for that, and `test_night_light` counts every map, the town at every age.
 - So prefer, in this order: a flame with a halo and no light (`PropsLayer.burn`), a glow that is only a picture (`Lights.glow_texture`, as before a tent), one light for close lamps (`Lamps.lit_among`), a light of its own.
@@ -55,6 +61,9 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 ## Shadows
 
 - By day, what the map's plan stands casts by itself (`ShadowsLayer`). What your code stands calls `MapLayer.cast(view, foot, wide, tall)`.
+- A house casts its roofs, not a box: the `roofs` of its json, measured on its picture by `roofs.py` whenever `kit.py` packs it. See each fit with `python -B tools/hand/roofs.py OUT.png`; a shape it can't read goes in its `HAND`.
+- They turn with the hours, east at sunrise, south-east at sunset (`DayNight.SHADOW_TURNS`), never west or north: our art is lit from the upper left.
+- What darkens the open land takes its colour from `sky_shade`, which spares it the hour's gold: any other blue turns warm earth grey or green.
 - A lamp or a sign on a post needs its foot's width in `ShadowsLayer.POSTS`, or it casts a block.
 - By night the three lamps nearest the hero cast (`NightShadows`, off by default in Options), on the floor alone. Occluders come from what stands: place none by hand.
 - A flame less than a cell from something's foot casts nothing (`NightShadows.AGAINST`): the shadow would be a hard wedge.
