@@ -144,8 +144,10 @@ func test_a_roof_burns_along_its_ridge_and_out_of_its_windows() -> void:
 	var flames := FireArt.roof("alchemist", rect, glass)
 	var ridge: Array = HouseArt.about("alchemist")["roofs"][0]
 	var along := flames.filter(func(flame: Dictionary) -> bool: return absf(foot.y - flame["at"].y - float(ridge[5])) < 8.0)
-	assert_gte(along.size(), 2, "the ridge burns from end to end")
-	assert_eq(FireArt.heart(flames)["kind"], "blaze", "and falls in where it burns hardest")
+	assert_gte(along.size(), 1, "the ridge burns")
+	var great := FireArt.heart(flames)
+	assert_eq(great["kind"], "roof", "and hardest up through a hole in it")
+	assert_between(foot.y - (great["at"] as Vector2).y, float(ridge[2]), float(ridge[5]), "which lies in the slope, none of it over the ridge")
 	for sill in glass:
 		assert_true(flames.any(func(flame: Dictionary) -> bool: return flame["at"] == sill), "fire out of the window at %s" % sill)
 	for flame in flames:

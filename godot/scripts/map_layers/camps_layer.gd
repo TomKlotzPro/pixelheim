@@ -756,8 +756,8 @@ static func _fire_air(view: MapView, part: String, rect: Rect2, shader: Shader, 
 
 ## Where a burning house's light falls (PIX-285): [{at, radius}], a pool in
 ## each part of `rect` (cells) at most FIRE_POOL cells a side, in map pixels:
-## round the greatest of `flames` there, so it is hot at the fire and fades
-## into the corners, else in its middle.
+## round the greatest of `flames` there, else in its middle. No wider for a
+## fire by a wall: reaching the far corner, it washed out the road outside.
 static func fire_pools(rect: Rect2i, flames: Array[Dictionary] = []) -> Array[Dictionary]:
 	var parts := Vector2i(ceili(rect.size.x / float(FIRE_POOL)), ceili(rect.size.y / float(FIRE_POOL)))
 	var part := Vector2(rect.size * TILE) / Vector2(parts)
@@ -766,9 +766,7 @@ static func fire_pools(rect: Rect2i, flames: Array[Dictionary] = []) -> Array[Di
 		for i in parts.x:
 			var box := Rect2(Vector2(rect.position * TILE) + part * Vector2(i, j), part)
 			var here := flames.filter(func(flame: Dictionary) -> bool: return box.has_point(flame["at"]))
-			var at: Vector2 = box.get_center() if here.is_empty() else FireArt.heart(here)["at"]
-			var far := (at - box.get_center()).abs() + part / 2.0
-			out.append({"at": at, "radius": far.length() + FIRE_REACH})
+			out.append({"at": box.get_center() if here.is_empty() else FireArt.heart(here)["at"], "radius": part.length() / 2.0 + FIRE_REACH})
 	return out
 
 

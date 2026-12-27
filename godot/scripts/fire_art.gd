@@ -4,8 +4,8 @@ class_name FireArt
 ## Night of Bells' roofs. Few, big, and each burning something: a ruin's
 ## picture says where and with what (its "fire": x, y, which flame), so a post
 ## burns at its head, a beam along it, and one great blaze in the timbers that
-## fell in the heart of the house; a standing house burns along its ridge and
-## out of its windows. (They were thirty small ones a house, on a grid the
+## fell in the heart of the house; a standing house burns along its ridge, up
+## through its roof and out of its windows. (They were thirty small ones a house, on a grid the
 ## pictures knew nothing of.) The flames are drawn by tools/fire.py, each kind
 ## in VARIANTS loops of FRAMES frames, its foot in the middle of its picture's
 ## last row but one. Smoke, sparks and coals are drawn by shaders
@@ -25,9 +25,14 @@ const KINDS := {
 	"brand": Vector2i(36, 34),
 	"pyre": Vector2i(56, 54),
 	"blaze": Vector2i(76, 76),
+	"roof": Vector2i(76, 76),
+	"hole": Vector2i(32, 36),
 }
 ## What each kind dies down to, a size at a time (none: out).
-const LESS := {"blaze": "pyre", "pyre": "brand", "brand": "lick", "run": "tongue", "post": "tongue", "tongue": "lick"}
+const LESS := {
+	"blaze": "pyre", "pyre": "brand", "brand": "lick", "roof": "hole", "hole": "lick",
+	"run": "tongue", "post": "tongue", "tongue": "lick",
+}
 ## The frames a second a flame plays at, and with Reduce motion: calmer.
 const FPS := 12.0
 const STILL_FPS := 4.0
@@ -36,6 +41,8 @@ const STILL_FPS := 4.0
 const DOOR := "brand"
 ## How far apart fires stand along a burning ridge, in pixels.
 const RIDGE_STEP := 40.0
+## How far under the ridge the near side lies of the hole burnt through it.
+const HOLE_UNDER := 20.0
 ## How high a fire's smoke climbs over it, and how wide it may spread, in
 ## pixels; how high over a house its sparks fly.
 const SMOKE := Vector2(176, 150)
@@ -67,8 +74,8 @@ static func ruin(frame: Dictionary) -> Array[Dictionary]:
 
 
 ## The fires of a standing house, `piece` on `rect` (cells): along its roof's
-## ridge, the timbers of it burning where it falls in, and out of the windows
-## at `glass` (map pixels). All before the house.
+## ridge, up through the holes it has burnt in the slope, and out of the
+## windows at `glass` (map pixels). All before the house.
 static func roof(piece: String, rect: Rect2i, glass: Array) -> Array[Dictionary]:
 	var foot := HouseArt.foot_of(rect)
 	var front := foot.y + 1.0
@@ -79,10 +86,10 @@ static func roof(piece: String, rect: Rect2i, glass: Array) -> Array[Dictionary]
 	var long := float(over[4]) - from
 	var fires := maxi(1, roundi(long / RIDGE_STEP))
 	for i in fires:
-		var at := foot + Vector2(from + long * (i + 0.5) / fires, 4.0 - float(over[5]))
-		out.append(_flame(at, front, "blaze" if i == fires / 2 else "run"))
-	# And low on the slope, where it has eaten through.
-	out.append(_flame(foot + Vector2(lerpf(float(over[0]), float(over[1]), 0.24), -lerpf(float(over[2]), float(over[5]), 0.3)), front, "tongue"))
+		var great := i == fires / 2
+		var at := foot + Vector2(from + long * (i + 0.5) / fires, (HOLE_UNDER if great else 4.0) - float(over[5]))
+		out.append(_flame(at, front, "roof" if great else "run"))
+	out.append(_flame(foot + Vector2(lerpf(float(over[0]), float(over[1]), 0.24), -lerpf(float(over[2]), float(over[5]), 0.3)), front, "hole"))
 	for pane: Vector2 in glass:
 		out.append(_flame(pane, front, "tongue"))
 	return out

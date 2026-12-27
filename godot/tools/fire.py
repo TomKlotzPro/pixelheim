@@ -49,8 +49,10 @@ KINDS = {
         (-9, 38, 4.6, 9), (9, 42, 4.8, 11), (-19, 20, 3.4, 5), (19, 22, 3.6, 7),
         (-13, 30, 4.8, 6), (13, 33, 5.2, 8), (0, 56, 7.4, 11), (-5, 24, 5, 2), (6, 21, 4.6, 4)]),
 }
+# On a roof they come up through it.
+KINDS["roof"], KINDS["hole"] = KINDS["blaze"], KINDS["tongue"]
 # How far over the picture's foot a kind's fire is born: over what it lies in.
-LIFT = {"blaze": 9, "pyre": 7, "brand": 5, "post": 9}
+LIFT = {"blaze": 9, "pyre": 7, "brand": 5, "post": 9, "roof": 9, "hole": 5}
 # The timbers of the house a fire lies in, fallen across each other (from x, y to x, y, how thick; y up from the foot, x from
 # the middle): the ones still on end in the midst of it; then the ones before it, over its foot.
 STOOD = {
@@ -62,7 +64,10 @@ BEFORE = {
     "blaze": [(-31, 4, 5, 7, 5), (-3, 9, 28, 1, 5), (-16, 1, -2, 12, 4)],
     "pyre": [(-21, 3, 3, 6, 4), (-2, 8, 20, 1, 4)],
     "brand": [(-13, 3, 3, 4, 3), (-2, 7, 13, 1, 3)],
+    "roof": [(-17, 5, -12, 17, 3), (11, 3, 8, 13, 3)],  # two of its rafters, burnt off short
 }
+# The hole a roof's fire has eaten: half its width and height.
+HOLES = {"roof": (24, 8), "hole": (10, 4)}
 # Black lumps with coals in their seams, at their feet: (x, y, how wide).
 LUMPS = {
     "blaze": [(-21, 0, 3), (-9, -1, 4), (3, -1, 3), (15, 0, 4), (24, 0, 2)],
@@ -87,6 +92,19 @@ def timber(cel, x, foot, beams, t, g):
                 hot = np.sin(TAU * (t + .37 * k)) > -.2
                 for i, tone in ((1, C("flame", 2 if hot else 1)), (2, C("flame", 1) if hot else C("ember", 3))):
                     cel.dot(at + (i if steep else 0), up + (0 if steep else i), tone)
+
+
+def hole(cel, x, foot, reach, t, g, lip=False):
+    """A roof burnt through: charred round a ragged edge that glows. Its `lip` is the near side of it, over the fire's foot."""
+    dy, dx = np.mgrid[0:cel.h, 0:cel.w].astype(float)
+    dx, dy = (dx - x) / reach[0], (dy - foot + reach[1] * 1.5) / reach[1]
+    far, turn = np.hypot(dx, dy), np.arctan2(dy, dx)
+    edge = 1 + sum(deep_ * np.sin(n * turn + g.random() * TAU) for n, deep_ in ((3, .09), (5, .08), (11, .07)))
+    near = (dy > 0) & (far > edge * .93) if lip else far >= 0
+    cel.fill((far < edge * 1.32) & near, "umber", 0)
+    if not lip:
+        cel.fill(far < edge, "ink", 0)
+    cel.fill((abs(far - edge) < .09) & near & (np.sin(turn * 7 + TAU * t) > -.2), "ember", 3)
 
 
 def coals(cel, x, foot, lumps, t):
@@ -123,6 +141,8 @@ def frame(kind, variant, f):
     if base:
         a, b, thick = base
         limbs.append((curve((x + a, born + .6), (x + (a + b) / 2, born - .6), (x + b, born + .6)), [thick * .7, thick, thick, thick, thick * .7]))
+    if kind in HOLES:
+        hole(cel, x, foot, HOLES[kind], t, rng(40 + variant))
     back = len(tongues) // 2 if len(tongues) > 4 else 0
     # The ones behind, a tone deeper: seen between those before them.
     for tone, k, reach in zip(FIRE[:3], THIN, SHORT):
@@ -146,6 +166,8 @@ def frame(kind, variant, f):
         size, long = wide * .3 * (1 - u) ** .7 + .5, (2 + high * .07) * (1.2 - u)
         rag = curve((ax - long * .45, ay + long), (ax + 1.4, ay + long * .2), (ax + long * .3, ay - long))
         cel.fill(deep(cel, rag, [.5, size, size * .8, .4]) > 0, *(FIRE[1] if u < .25 else FIRE[0] if u < .7 else ("ember", 2)))
+    if kind in HOLES:
+        hole(cel, x, foot, HOLES[kind], t, rng(40 + variant), True)
     timber(cel, x, foot - 1, BEFORE.get(kind, []), t, rng(9 + variant))
     coals(cel, x, foot - 1, LUMPS.get(kind, []), t)
     # Whole inside its picture: a clear pixel all round it.
