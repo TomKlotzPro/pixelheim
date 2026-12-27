@@ -1,29 +1,37 @@
 shader_type canvas_item;
 // The lawns the Night of Ash burnt (ScorchedLawns): one sprite over the town's
-// ground, of how hard each cell burnt, scaled to the cells and filtered
-// between them. A slow noise bends its edge off the grid, blades of grass
-// break it, and it is laid in three flat steps of whole art pixels: black by
-// the walls with pale ash blown over it, brown stubble, then dry straw the
-// green still shows through. Lit as the ground under it is.
+// grass, of how hard each cell burnt, scaled to the cells and filtered between
+// them. Drawn in the land's own hand, from its sheets and as it is read there
+// (meadow.gdshaderinc's words, of which this keeps the few it needs): the Ash's
+// cinders by the walls, an ember breathing in them here and there, then charred
+// stubble, then grass as dry as the south's; each lies in calm drifts, and its
+// edge wanders and breaks into blades. Lit as the ground under it is.
 
 #include "res://shaders/linear.gdshaderinc"
 
-const vec3 CHAR = vec3(0.220, 0.173, 0.196);
-const vec3 CHAR_LIT = vec3(0.302, 0.235, 0.243);
-const vec3 ASH = vec3(0.420, 0.373, 0.373);
-const vec3 ASH_LIT = vec3(0.533, 0.486, 0.475);
-const vec3 STUBBLE = vec3(0.302, 0.220, 0.200);
-const vec3 STUBBLE_LIT = vec3(0.420, 0.302, 0.227);
-const vec3 STRAW = vec3(0.510, 0.408, 0.227);
-const vec3 STRAW_LIT = vec3(0.667, 0.533, 0.290);
-// How hard a pixel must have burnt for each step; how far the slow noise
-// bends them, and the blades.
-const float CHAR_AT = 0.66;
-const float STUBBLE_AT = 0.4;
-const float STRAW_AT = 0.16;
-const float BEND = 0.2;
-const float BENDS = 19.0;
-const float BLADES = 0.13;
+global uniform float world_time;
+uniform sampler2D land_sheet : filter_nearest, repeat_disable;
+uniform sampler2D land_shapes : filter_linear, repeat_enable;
+uniform sampler2D land_grain : filter_nearest, repeat_enable;
+const float CELL = 16.0;
+const int LAND_CODE = 16;
+const int INKS_ROW = 512;
+const int LAND_DRY = 0;
+const int LAND_ASH = 7;
+const int LAND_MARKS = 13;
+// kit.py's `blackstraw`.
+const vec3 STUBBLE[6] = vec3[6](
+	vec3(0.165, 0.125, 0.220),
+	vec3(0.259, 0.204, 0.278),
+	vec3(0.384, 0.314, 0.325),
+	vec3(0.529, 0.439, 0.325),
+	vec3(0.702, 0.604, 0.400),
+	vec3(0.863, 0.784, 0.545));
+// How hard a pixel must have burnt to be cinders, stubble and dry grass; how
+// far the land's broad swings and its fray move those lines.
+const vec3 BURNT = vec3(0.74, 0.36, 0.09);
+const float WANDER = 0.55;
+const float FRAY = 0.16;
 
 varying vec2 world_pos;
 
@@ -31,34 +39,56 @@ void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
-float hash(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+float ground_hash(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
 }
 
-float value_noise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+vec3 land_ink(int land, int tone) {
+	return texelFetch(land_sheet, ivec2(clamp(tone, 0, 7), INKS_ROW + land), 0).rgb;
+}
+
+vec4 land_block(vec2 px, float side) {
+	float row = floor(px.y / side);
+	float shift = floor(ground_hash(vec2(row, side + 4.5)) * side);
+	float column = floor((px.x + shift) / side);
+	return vec4(column, row, px.x + shift - column * side, px.y - row * side);
+}
+
+int land_mark(vec4 block, float side, vec2 at, float pick, int channel) {
+	float x = fract(pick * 57.31) < 0.5 ? side - 1.0 - block.z : block.z;
+	return int(texelFetch(land_sheet, ivec2(at * side + vec2(x, block.w)), 0)[channel] * 255.0 + 0.5) / LAND_CODE;
 }
 
 void fragment() {
 	vec2 px = floor(world_pos);
-	float burnt = texture(TEXTURE, UV).r;
-	// Blades a pixel wide and some four high, standing in tufts.
-	float column = hash(vec2(px.x, 7.0));
-	float blade = hash(vec2(px.x, floor((px.y + floor(column * 5.0)) / 4.0)));
-	float tuft = value_noise(px / vec2(4.0, 5.0));
-	float at = burnt + ((value_noise(px / BENDS) - 0.5) * 2.0 * BEND + (0.6 * blade + 0.9 * tuft - 0.75) * BLADES * 1.6) * smoothstep(0.0, 0.12, burnt);
+	vec3 broad = texture(land_shapes, (px + 0.5) / 1024.0).rgb;
+	vec3 fine = texelFetch(land_grain, ivec2(px) & ivec2(255), 0).rgb;
+	int packed = int(fine.b * 255.0 + 0.5);
+	// The blades of the ground below stand up over it.
+	float burnt = texture(TEXTURE, UV + vec2(0.0, float(packed & 7)) * TEXTURE_PIXEL_SIZE / CELL).r;
+	float at = burnt + ((broad.b - 0.5) * WANDER + (float(packed >> 3) / 31.0 - 0.5) * FRAY) * smoothstep(0.0, 0.2, burnt);
+	float n = 0.62 * broad.r + 0.38 * fine.r;
+	vec4 block = land_block(px, 32.0);
+	float pick = ground_hash(block.xy + 0.5);
+	int tuft = land_mark(block, 32.0, vec2(floor(pick * 8.0), 1.0 + floor(fract(pick * 13.7) * 5.0)), pick, 0);
+	int tone = tuft > 0 && tuft < 8 ? tuft - 1 : (n < 0.37 ? 2 : (n > 0.6 ? 4 : 3));
 	vec4 laid = vec4(0.0);
-	if (at > CHAR_AT) {
-		// Ash lies on it here and there, powdery at its edges.
-		float drift = 0.62 * value_noise(px / vec2(13.0, 9.0) + 40.0) + 0.24 * value_noise(px / 4.0) + 0.14 * hash(px);
-		laid = vec4(drift > 0.7 ? ASH_LIT : (drift > 0.6 ? ASH : (0.5 * tuft + 0.5 * blade > 0.62 ? CHAR_LIT : CHAR)), 0.97);
-	} else if (at > STUBBLE_AT) {
-		laid = vec4(blade > 0.62 ? STUBBLE_LIT : STUBBLE, 0.93);
-	} else if (at > STRAW_AT) {
-		laid = vec4(blade > 0.55 ? STRAW_LIT : STRAW, 0.7);
+	if (at > BURNT.x) {
+		// (What stood there is stalks.)
+		tone = tuft > 4 && tuft < 8 ? 0 : (n < 0.45 ? 1 : (n > 0.62 ? 3 : 2));
+		block = land_block(px, 128.0);
+		pick = ground_hash(block.xy + 0.5);
+		int code = land_mark(block, 128.0, vec2(floor(pick * 2.0), floor(fract(pick * 13.7) * 2.0)), pick, 1);
+		if (code == 14 && fract(world_time * 0.13 + ground_hash(floor(px / 3.0))) < 0.3) {
+			code = 15;
+		}
+		laid = vec4(code < 8 ? land_ink(LAND_ASH, code == 0 ? tone : max(code - 2, 0)) : land_ink(LAND_MARKS, code - 8), 1.0);
+	} else if (at > BURNT.y) {
+		laid = vec4(STUBBLE[min(tone, 5)], 1.0);
+	} else if (at > BURNT.z) {
+		laid = vec4(land_ink(LAND_DRY, tone), 1.0);
 	}
 	COLOR = vec4(to_canvas(laid.rgb), laid.a);
 }

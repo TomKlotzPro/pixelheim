@@ -3,7 +3,7 @@ extends MapLayer
 ## areas: town night +town-age*
 ## The village's grass round each house that still lies burnt: the lawns were
 ## fresh and in flower right up to the ruins the morning after the Night of
-## Ash. Black by the walls, stubble, then dry straw
+## Ash. Cinders by the walls, stubble, then dry grass
 ## (shaders/scorched_lawn.gdshader), on a line that wanders and goes further
 ## downwind (east, as that night's smoke did), and no flower stands in it. It
 ## is read from what has been rebuilt (Town.ruins), so a lawn is green again
@@ -76,6 +76,8 @@ func build(view: MapView, slices: Slicer) -> void:
 		lawn.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://shaders/scorched_lawn.gdshader")
+		for sheet: String in Meadow.SHEETS:
+			material.set_shader_parameter(sheet, load(Meadow.SHEETS[sheet]))
 		lawn.material = material
 		# Over the grass and what grew in it, under the houses' floors.
 		var under := view.growing_layer.get_parent()
