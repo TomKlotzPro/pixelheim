@@ -175,8 +175,10 @@ func _foe(id: String, at: Vector2) -> Enemy:
 
 ## PIX-601: two trolls at the hero's side in the Deepwood, and only the
 ## nearest one showed through the crowns. Whoever is in the fight does, those
-## in front last; a great foe is never lost and shows the hero through its own
-## body; and nobody while the hero is out of sight (a story over the world).
+## in front last; a great foe, that shows who is behind it through its own body,
+## under them all (a pack of wolves was lost whole behind an oak); a boss is
+## never lost; and nobody while the hero is out of sight (a story over the
+## world).
 func test_the_picture_holds_the_hero_and_every_foe_in_the_fight() -> void:
 	var world := StubWorld.new()
 	add_child_autofree(world)
@@ -184,13 +186,18 @@ func test_the_picture_holds_the_hero_and_every_foe_in_the_fight() -> void:
 	var near := _foe("skeleton", Vector2(116, 90))
 	var far := _foe("skeleton", Vector2(84, 116))
 	var great := _foe("troll", Vector2(90, 140))
-	(great.sprite.material as ShaderMaterial).set_shader_parameter("stands", 20.0)
-	world.foes.in_sight = [far, great, near] as Array[Enemy]
+	assert_true(great.drawing.shows_hero)
+	var boss := _foe("troll", Vector2(60, 90))
+	boss.boss_like = true
+	world.foes.in_sight = [far, great, boss, near] as Array[Enemy]
 	var picture := SeenThrough.new(world)
 	picture.set_process(false)
 	world.add_child(picture)
-	assert_eq(picture.figures().map(func(one: Array) -> Node: return one[0]), [near, world.player, far], "the hero and both, from behind to in front")
-	assert_eq(picture.figures().map(func(one: Array) -> float: return one[2]), [SeenThrough.FOE, SeenThrough.HERO, SeenThrough.FOE], "whose each is")
+	assert_eq(picture.figures().map(func(one: Array) -> Node: return one[0]), [great, near, world.player, far], "the great one, then the hero and both, from behind to in front")
+	assert_eq(picture.figures().map(func(one: Array) -> float: return one[2]), [SeenThrough.FOE, SeenThrough.FOE, SeenThrough.HERO, SeenThrough.FOE], "whose each is")
+	var other := _foe("troll", Vector2(30, 90))
+	assert_ne(great.drawing.number, other.drawing.number, "each its own number")
+	assert_eq(float((great.sprite.material as ShaderMaterial).get_shader_parameter("seen_as")), roundf(SeenThrough.said(140.0, 0.0, SeenThrough.FOE, great.drawing.number).b * 255.0), "the one its body knows itself by")
 	world.player.visible = false
 	assert_eq(picture.figures(), [] as Array[Array], "nobody while the hero is out of sight")
 

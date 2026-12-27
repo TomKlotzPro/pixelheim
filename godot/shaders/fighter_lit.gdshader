@@ -5,9 +5,11 @@ render_mode unshaded;
 // body does (fighter.gdshader), or its seams lay across them.
 
 #include "res://shaders/linear.gdshaderinc"
+uniform float stands = 0.0;
+uniform float seen_as = -1.0;
+#define SEEN_OWN seen_as
 #include "res://shaders/see_through.gdshaderinc"
 
-uniform float stands = 0.0;
 varying vec2 canvas_pos;
 varying float foot;
 

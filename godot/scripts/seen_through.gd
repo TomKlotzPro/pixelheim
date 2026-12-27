@@ -5,9 +5,9 @@ extends SubViewport
 ## their level, and whoever walks with the hero, laid as they are drawn now on
 ## a small picture of their own, a texel a pixel of the world: their colours
 ## on its left half, what is said of them on its right. What is drawn over one
-## of them (shaders/see_through.gdshaderinc) shows them there in its shade, the
-## light on their edge, and stays whole itself: until v0.485 an oval opened
-## round each, and cut the trees they stood by.
+## of them (shaders/see_through.gdshaderinc) shows them there under its own
+## colours, a soft light round their edge, and stays whole itself: until v0.485
+## an oval opened round each, and cut the trees they stood by.
 
 ## Whose shape it is, by the light on its edge (the picture's alpha).
 const HERO := 1.0
@@ -73,22 +73,25 @@ func _exit_tree() -> void:
 
 
 ## Who is there to be seen, nearest last: nobody while the hero is out of
-## sight (a story played over the world).
+## sight (a story played over the world). One drawn big enough to hide the hero
+## (EnemyDrawing.show_hero) lies under all the others, wherever it stands: its
+## own body shows who is behind it. A boss is never lost behind anything.
 func figures() -> Array[Array]:
 	var out: Array[Array] = []
+	var great: Array[Array] = []
 	var hero := world.player
 	if hero == null or not hero.is_visible_in_tree() or hero.sprite == null:
 		return out
 	for foe: Enemy in world.foes.in_sight:
-		# One drawn big enough to hide the hero is never lost itself, and
-		# shows the hero through its own body (fighter.gdshader's `stands`).
-		if is_instance_valid(foe) and foe.is_visible_in_tree() and (foe.sprite.material as ShaderMaterial).get_shader_parameter("stands") == null:
-			out.append([foe, foe.sprite, FOE])
+		if is_instance_valid(foe) and foe.is_visible_in_tree() and not foe.boss_like:
+			(great if foe.drawing.shows_hero else out).append([foe, foe.sprite, FOE])
 	if is_instance_valid(world.companion) and world.companion.is_visible_in_tree() and world.companion.sprite != null:
 		out.append([world.companion, world.companion.sprite, FRIEND])
 	out.append([hero, hero.sprite, HERO])
-	out.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Node2D).global_position.y < (b[0] as Node2D).global_position.y)
-	return out
+	for some: Array[Array] in [great, out]:
+		some.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Node2D).global_position.y < (b[0] as Node2D).global_position.y)
+	great.append_array(out)
+	return great
 
 
 func _physics_process(_delta: float) -> void:
@@ -134,10 +137,10 @@ func _process(delta: float) -> void:
 
 
 ## What the picture says of a figure: how far down it stands, in two bytes,
-## and whose it is.
-static func said(foot: float, top: float, whose: float) -> Color:
+## a great foe's own number (EnemyDrawing.number), and whose it is.
+static func said(foot: float, top: float, whose: float, number := 0) -> Color:
 	var down := clampi(roundi((foot - top + FEET) * FINE), 0, 0xffff)
-	return Color((down & 0xff) / 255.0, (down >> 8) / 255.0, 0.0, whose)
+	return Color((down & 0xff) / 255.0, (down >> 8) / 255.0, number / 255.0, whose)
 
 
 ## The figures on one half: their colours, or what is `spoken` of them.
@@ -159,4 +162,4 @@ func _lay(spoken: bool) -> void:
 		if sprite.flip_h:
 			rect.size.x = -rect.size.x
 		pen.draw_set_transform_matrix(Transform2D(0.0, at - corner) * sprite.transform)
-		pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, one[2]) if spoken else Color(0.0 if flash == null else float(flash), 0, 0, 0))
+		pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, one[2], one[0].drawing.number if one[0] is Enemy else 0) if spoken else Color(0.0 if flash == null else float(flash), 0, 0, 0))
