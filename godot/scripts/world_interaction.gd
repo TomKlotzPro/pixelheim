@@ -77,7 +77,6 @@ func _carry_water(water: Dictionary) -> void:
 		return
 	prologue_bucket = false
 	CampsLayer.douse_ruin(world.view, ruin, 1.2, fling(water["cell"]))
-	Sound.play("douse")
 	world.messages.flash(GameState.questing.prologue_douse(ruin))
 	if GameState.progression.prologue == Prologue.EMBERS:
 		world.stage.prologue_wave.call_deferred()
@@ -119,13 +118,14 @@ func _gives_water(cell: Vector2i) -> bool:
 	return world.map.tile_at(cell) == "well" or world.view.outdoor_props["props"].any(func(prop: Dictionary) -> bool: return prop["kind"] == "fountain" and cell in prop["covers"])
 
 
-## The hero turned to `cell` and the pail's water flung at it; where it comes
-## down (CampsLayer.douse), a pace into what burns.
+## The hero turned to `cell` and the pail's water flung at it, heard as it
+## lands; where it comes down (CampsLayer.douse), a pace into what burns.
 func fling(cell: Vector2i) -> Vector2:
 	var hero := world.player
 	var way := Vector2(cell - world.player_cell)
 	hero.turn(way)
 	hero.drawing.fling()
+	hero.after(CampsLayer.POUR_SECONDS, Sound.play.bind("douse"))
 	way = hero.facing
 	CampsLayer._puff(world.view, "water_side" if way.y == 0.0 else "water_away", hero.position + SkillFx.ON_BODY, 0.17, way)
 	return hero.position + SkillFx.ON_BODY + way * 34.0

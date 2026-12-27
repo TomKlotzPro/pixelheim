@@ -294,6 +294,21 @@ func test_the_pail_is_in_hand_and_flung() -> void:
 				assert_eq(seen.size(), int(rig[action]["frames"]), way)
 
 
+## The water is heard as it lands, not at the key.
+func test_the_pail_is_heard_as_the_water_lands() -> void:
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.view = _night_of_ash(false).get_meta("view")
+	world.player = preload("res://test/bare_hero.gd").new()
+	world.add_child(world.player)
+	world.interaction = Interaction.new()
+	world.interaction.world = world
+	Sound._played_at.clear()
+	world.interaction.fling(world.player_cell + Vector2i.UP)
+	assert_true(Sound._played_at.is_empty(), "still in the air")
+	await wait_seconds(CampsLayer.POUR_SECONDS + 0.1)
+	assert_eq(Sound._played_at.size(), 1, "down")
+
+
 ## Drowned, a fire goes a few flames at a time once the water has crossed, and
 ## leaves the floor wet: a house walked into, and one that is not.
 func test_a_pail_of_water_puts_a_fire_out_in_fits() -> void:
