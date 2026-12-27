@@ -1,9 +1,9 @@
 extends GutTest
 ## Every story moment is staged in the living world and cut to its cue
 ## (PIX-577), as the opening is (test_opening_score): the dreams, the
-## collar, the Vault's door and both endings play on the game's own maps,
-## never on a painted board, and each one's cuts land on the phrases of its
-## orchestral cue, the seconds measured off the track as tools/music_prep.py
+## collar and the Vault's door play on the game's own maps, never on a painted
+## board, and both endings begin there before the book shuts on its last two
+## paintings; each one's cuts land on the phrases of its orchestral cue, the seconds measured off the track as tools/music_prep.py
 ## cuts it (paid_music.json's "phrases"). A step's `t` is the second into
 ## the theme it runs at, `on` the phrase it is cut to. Each scene is as long
 ## as it was on its board, and each line is held as long as it was.
@@ -35,12 +35,12 @@ const SCENES := {
 		"on": {"voices": "camera", "hit": "card", "door": "wait"},
 	},
 	"ending_home": {
-		"theme": "ending", "seconds": 48.4, "holds": [6.2, 5.8, 5.8],
-		"on": {"intro": "camera", "second": "camera", "theme": "clock", "soft": "camera"},
+		"theme": "ending", "seconds": 48.4, "holds": [6.2, 5.8, 5.8, 9.6],
+		"on": {"intro": "camera", "second": "stage", "theme": "credits", "soft": "credits"},
 	},
 	"ending_stay": {
-		"theme": "ending_rest", "seconds": 48.4, "holds": [5.5, 5.05, 5.15],
-		"on": {"break": "caption", "build": "clock", "full": "credits", "bells": "camera"},
+		"theme": "ending_rest", "seconds": 48.4, "holds": [5.5, 5.05, 5.15, 10.3],
+		"on": {"break": "caption", "build": "stage", "full": "credits", "bells": "credits"},
 	},
 }
 ## What holds a scene for its `seconds` when it has no `t` of its own.
@@ -137,41 +137,54 @@ func test_each_line_is_held_as_long_as_it_was_and_gone_before_the_next() -> void
 
 ## PIX-677: the endings' last words were gone 1.2 s after they had typed
 ## (their holds at line_seconds' floor), unread and unfelt. Come home's stand
-## about three seconds once typed in English, the roll after them; Stay
-## with them's as long as its roll on the strings' whole ("full") lets them.
-## Either roll still ends as the dark comes, its last line seen.
+## about three seconds once typed in English, the credits after them; Stay
+## with them's as long as its credits on the strings' whole ("full") lets them.
 const ONCE_TYPED := {"ending_home": 3.0, "ending_stay": 2.25}
+## The least a page of the credits stands (s): three lines, or two dozen
+## creatures one knows by sight.
+const A_PAGE := 4.0
+
+
+func _credits(steps: Array) -> Array:
+	return steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "credits")
 
 
 func test_the_endings_last_words_stay_once_typed() -> void:
 	for scene_id: String in ONCE_TYPED:
 		var steps := _steps(scene_id)
-		for line: Dictionary in steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption"):
+		var pages := _credits(steps)
+		var lines := steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption")
+		var thanks: Dictionary = lines.pop_back()
+		for line: Dictionary in lines:
 			var text := String(line["text"]).replace("{hero}", "Robin")
 			var stays := Cutscene.line_seconds(text, float(line["hold"])) - text.length() * Cutscene.TYPE_S
 			assert_almost_eq(stays, float(ONCE_TYPED[scene_id]), 0.1, "%s: %s" % [scene_id, text])
-		var roll: Dictionary = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "credits")[0]
+			assert_lte(float(line["t"]) + float(line["hold"]), float(pages[0]["t"]) + 0.01, "%s: read before the credits: %s" % [scene_id, text])
+		# Each page is up long enough, the next one or the last painting after it.
+		var after := pages.slice(1) + steps.filter(func(step: Dictionary) -> bool: return step.get("picture", "") == "9")
+		for i in pages.size() - 1:
+			assert_gte(float(after[i]["t"]) - float(pages[i]["t"]), A_PAGE, "%s: %s" % [scene_id, pages[i]["lines"]])
 		var dark: Dictionary = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "fade")[-1]
-		assert_almost_eq(float(roll["t"]) + float(roll["seconds"]), float(dark["t"]), 0.3, "%s: the roll ends as the dark comes" % scene_id)
+		assert_almost_eq(float(thanks["t"]) + float(thanks["hold"]), float(dark["t"]), 0.3, "%s: the thanks stand until the dark" % scene_id)
 
 
-func test_every_scene_but_the_opening_plays_in_the_world() -> void:
+func test_every_scene_plays_in_the_world_but_for_the_books_paintings() -> void:
 	for scene_id: String in Cutscene.scenes():
 		for step: Dictionary in _steps(scene_id):
 			if step["kind"] == "stage":
 				assert_true(step["stage"] in Cutscene.STAGES, "%s: %s" % [scene_id, step["stage"]])
-				assert_true(scene_id == "opening" or step["stage"] != "picture", "%s: only the opening is told in paintings" % scene_id)
+				assert_true(scene_id in ["opening", "ending_home", "ending_stay"] or step["stage"] != "picture", "%s: only the story's two ends are told in paintings" % scene_id)
 	for scene_id: String in SCENES:
 		var steps := _steps(scene_id)
-		var places := steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "stage")
-		assert_true(places.all(func(step: Dictionary) -> bool: return step["stage"] == "world" and step.has("map")), "%s: every stage a place of the world" % scene_id)
+		var places := steps.filter(func(step: Dictionary) -> bool: return step.get("stage", "picture") != "picture")
+		assert_true(steps[0] == places[0] and places.all(func(step: Dictionary) -> bool: return step["stage"] == "world" and step.has("map")), "%s: it begins in the world, every stage but a painting a place of it" % scene_id)
 		# Slow camera moves: a few art pixels a second (the valley's lamps
 		# seen from afar, at half the zoom, cross twice the ground).
 		var cell := Vector2.ZERO
 		var zoom := CameraRig.ZOOM
 		var glides := 0
 		for step: Dictionary in steps:
-			if step["kind"] == "stage":
+			if step.has("map"):
 				cell = Cutscene._cell(step["camera"])
 				zoom = float(step.get("zoom", CameraRig.ZOOM))
 			elif step["kind"] == "camera":
@@ -186,14 +199,14 @@ func test_every_scene_but_the_opening_plays_in_the_world() -> void:
 func test_each_scene_is_where_its_story_happens() -> void:
 	var maps := {}
 	for scene_id: String in SCENES:
-		maps[scene_id] = _steps(scene_id).filter(func(step: Dictionary) -> bool: return step["kind"] == "stage").map(func(step: Dictionary) -> String: return step["map"])
+		maps[scene_id] = _steps(scene_id).filter(func(step: Dictionary) -> bool: return step.has("map")).map(func(step: Dictionary) -> String: return step["map"])
 	assert_eq(maps["dream_courier"], ["mountain_road", "mountain_road"], "the lamp high on the mountain, then the old man beside it")
 	assert_eq(maps["dream_lamps"], ["morvax_forge", "mountain_road", "town", "town"], "his forge, the road he looks down from, then the valley's lamps he counts, and the new one")
 	assert_eq(maps["dream_corners"], ["vault_5", "vault_5", "town"], "the kings' hoard, who leaves it, then the street one wakes to")
 	assert_eq(maps["bells_collar"][0], "mountain_road", "down the mountain road")
 	assert_true(maps["bells_collar"].slice(1).all(func(map: String) -> bool: return map == "town"), "then the square, to the end")
 	assert_eq(maps["vault_door"], ["mountain_road"], "the summit, where the door is")
-	assert_eq(maps["ending_home"], ["town", "town"], "the two of them by the fountain, then the square")
+	assert_eq(maps["ending_home"], ["town"], "the two of them by the fountain")
 	assert_eq(maps["ending_stay"], ["mountain_road", "town"], "back up the road, and the square's five lanterns")
 	# The dreams keep a dream's look over the real places, and are of the night.
 	for scene_id: String in ["dream_courier", "dream_lamps", "dream_corners"]:
@@ -214,31 +227,36 @@ func test_each_scene_is_where_its_story_happens() -> void:
 	assert_true(collar.any(func(step: Dictionary) -> bool: return step["kind"] == "actor" and step.get("hero", false)), "the hero with them")
 	var rises: Dictionary = collar.filter(func(step: Dictionary) -> bool: return step["kind"] == "clock")[-1]
 	assert_almost_eq(Cutscene.steps_at(rises["to"]), Bells.morning(Cutscene.steps_at(rises["to"])), 1.0, "then the sun")
-	# The endings: the town gathered on the square at dusk, and night falls under the roll.
+	# The endings: the town gathered on the square at dusk, then the book's two
+	# paintings, the credits between them.
 	for scene_id: String in ["ending_home", "ending_stay"]:
 		var steps := _steps(scene_id)
-		var square_of: Dictionary = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "stage" and step["map"] == "town")[0]
+		var square_of: Dictionary = steps.filter(func(step: Dictionary) -> bool: return step.get("map", "") == "town")[0]
 		assert_true(square_of.get("gather", false), "%s: the town gathered" % scene_id)
 		assert_true(DayNight.is_dusk(Cutscene.steps_at(square_of["hour"])), "%s: at dusk, the hour the town gathers" % scene_id)
-		var falls: Dictionary = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "clock")[0]
-		assert_true(DayNight.is_night(Cutscene.steps_at(falls["to"])), "%s: then the night" % scene_id)
+		var book := steps.filter(func(step: Dictionary) -> bool: return step.has("picture") or step["kind"] == "credits")
+		assert_eq(book.map(func(step: Dictionary) -> String: return step.get("picture", "credits")), ["8", "credits", "credits", "credits", "credits", "9"], "%s: the roofs at dusk, the credits, the road at first light" % scene_id)
 		assert_eq(steps[-1]["kind"], "fade")
-		assert_eq(steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "credits").size(), 1)
+	assert_eq(_steps("ending_stay").filter(func(step: Dictionary) -> bool: return step.get("picture", "") == "8")[0].get("only"), "stay", "and the one lamp more up on the mountain, only if they went back to it")
 	assert_eq(_steps("ending_stay").filter(func(step: Dictionary) -> bool: return step["kind"] == "stage")[1].get("set"), "lanterns", "five lanterns on the square")
 
 
-func test_a_timed_roll_runs_under_the_scene_and_a_named_actor_is_stood_anew() -> void:
+func test_a_page_of_credits_runs_under_the_scene_and_a_named_actor_is_stood_anew() -> void:
 	var scene := Cutscene.new()
 	scene.scene_id = "none"
 	get_tree().root.add_child(scene)
 	scene.steps = [
-		{"kind": "credits", "seconds": 30, "before": ["PIXELHEIM"], "after": ["Thank you for staying."], "t": 0.0},
+		{"kind": "credits", "lines": ["PIXELHEIM", "A game by Tom Klotz"], "t": 0.0},
 		{"kind": "tint", "color": "ff0000", "t": 1.0},
 		{"kind": "wait", "seconds": 60.0},
 	]
 	await get_tree().process_frame
 	await get_tree().process_frame
-	assert_eq(scene.roll_end, "Thank you for staying.", "the roll is on its way")
+	assert_eq(scene.roll_end, "A game by Tom Klotz", "the page is up")
+	scene.advance = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_eq([scene.page.writing.is_valid(), scene.clock < 1.0], [false, true], "E while it is written writes it whole, and turns nothing")
 	assert_eq(scene.tint.color.r, 0.0)
 	scene.clock = 1.0
 	await get_tree().process_frame
@@ -249,14 +267,14 @@ func test_a_timed_roll_runs_under_the_scene_and_a_named_actor_is_stood_anew() ->
 	get_tree().paused = false
 
 
-func test_a_line_passed_with_e_stops_at_the_roll() -> void:
+func test_a_line_passed_with_e_stops_at_the_credits() -> void:
 	var scene := Cutscene.new()
 	scene.scene_id = "none"
 	get_tree().root.add_child(scene)
 	scene.still = true
 	scene.steps = [
 		{"kind": "caption", "text": "The last line.", "hold": 4.0, "t": 0.0},
-		{"kind": "credits", "seconds": 30, "before": ["PIXELHEIM"], "after": ["Thank you for staying."], "t": 5.0},
+		{"kind": "credits", "lines": ["PIXELHEIM", "A game by Tom Klotz"], "t": 5.0},
 		{"kind": "tint", "color": "ff0000", "t": 20.0},
 		{"kind": "wait", "seconds": 60.0, "t": 21.0},
 	]
@@ -265,8 +283,8 @@ func test_a_line_passed_with_e_stops_at_the_roll() -> void:
 	scene.advance = true
 	for i in 4:
 		await get_tree().process_frame
-	assert_eq(scene.roll_end, "Thank you for staying.", "E on the last line goes to the roll")
-	assert_almost_eq(scene.clock, 5.0, 0.2, "at the roll's own second")
+	assert_eq(scene.roll_end, "A game by Tom Klotz", "E on the last line goes to the credits")
+	assert_almost_eq(scene.clock, 5.0, 0.2, "at the page's own second")
 	assert_eq(scene.tint.color.r, 0.0, "and not past it")
 	assert_false(scene.finished)
 	scene.finish()

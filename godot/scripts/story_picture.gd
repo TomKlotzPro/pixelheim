@@ -39,6 +39,8 @@ static var _doc := {}
 ## Which of opening.json's, and whether it stands still (Reduce motion).
 var number := ""
 var still := false
+## Which telling this is: a sheet that is `only` another's is not laid.
+var only := ""
 ## How far a blow has thrown the eye, in the painting's pixels.
 var jolt := Vector2.ZERO
 var _spec := {}
@@ -99,7 +101,7 @@ func _ready() -> void:
 		var layer: Array = layers[index]
 		_lay(_piece(layer[0]), layer[1], [[layer[2], layer[3], 0.0]])
 		for sheet: Dictionary in _spec["sheets"]:
-			if int(sheet.get("over", layers.size() - 1)) == index:
+			if int(sheet.get("over", layers.size() - 1)) == index and sheet.get("only", only) == only:
 				var sprite := _piece(sheet["file"], int(sheet["frames"]))
 				_lay(sprite, sheet["depth"], sheet.get("path", [sheet["at"] + [0.0]]))
 				_plays.append([sprite, sheet])
