@@ -1,7 +1,8 @@
 extends GutTest
 ## The bridges' ropes (BridgeRopes): one down each side of a bridge where water
-## lies beside its planks, with a post at its two ends alone, and none where the
-## planks have burnt.
+## lies beside its planks, with a post at its two ends, more on a long way across
+## the screen, and none where the planks have burnt; and the piles under a way
+## across.
 
 
 func _pieces(map_id: String, gone := {}) -> Dictionary:
@@ -14,7 +15,32 @@ func _pieces(map_id: String, gone := {}) -> Dictionary:
 
 func test_a_rope_down_each_side_its_posts_at_the_ends() -> void:
 	assert_eq(_pieces("overworld"), {"bridge_rope_y_n": 2, "bridge_rope_y": 4, "bridge_rope_y_s": 2}, "the river's, north to south")
-	assert_eq(_pieces("town"), {"bridge_rope_x_w": 2, "bridge_rope_x": 4, "bridge_rope_x_e": 2}, "the town's, west to east")
+	assert_eq(_pieces("town"), {"bridge_rope_x_w": 4, "bridge_rope_x_e": 4}, "the town's, west to east, a post half way")
+
+
+## However long the way, its rope goes from post to post: never more than REACH
+## cells between two, never a post with no rope to it.
+func test_the_rope_of_a_long_way_goes_from_post_to_post() -> void:
+	for long in range(2, 15):
+		var reach := 0
+		for i in long:
+			var part := BridgeRopes._part(i, long)
+			assert_eq(part == "_w", reach == 0, "%d of %d: a post where the last rope ended" % [i, long])
+			reach += 1
+			assert_true(reach <= BridgeRopes.REACH, "%d of %d: not a rope too long" % [i, long])
+			if part == "_e":
+				reach = 0
+		assert_eq(reach, 0, "%d: tied at its end" % long)
+
+
+func test_a_way_across_stands_on_piles_in_the_water() -> void:
+	for id: String in ["town", "mirefen"]:
+		var grid := MapData.load_by_id(id).grid
+		var under := BridgeRopes.carried(grid, {})
+		assert_gt(under.size(), 3, id)
+		for cell: Vector2i in under:
+			assert_true(PunyTerrain.is_wet(grid[cell]) and grid[cell + Vector2i.UP] == "bridge", "%s: in the water before the planks at %s" % [id, cell])
+	assert_eq(BridgeRopes.carried(MapData.load_by_id("overworld").grid, {}), [] as Array[Vector2i], "none under a way down the screen")
 
 
 func test_a_burnt_bridge_has_none() -> void:

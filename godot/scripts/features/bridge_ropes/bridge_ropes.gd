@@ -2,14 +2,26 @@ class_name BridgeRopes
 extends MapLayer
 ## areas: town travel field
 ## A slack rope to hold down each side of a bridge, from a post at one end to a
-## post at the other (WorldArt's `places`), wherever water lies beside its planks.
-## A bridge whose middle has burnt has none left. They stop nobody: the water
-## beyond them does.
+## post at the other (WorldArt's `places`), wherever water lies beside its planks;
+## a long way across the screen has a post every two or three cells. A bridge
+## whose middle has burnt has none left. They stop nobody: the water beyond them
+## does. And under the near edge of a way across, the piles it stands on in the
+## dark of its own shade (`carried`): its boards lie over the water.
 
-## How far off the planks' own edges the ropes hang, in pixels: beside a way
-## north, and behind a way east.
+## Where the ropes hang, in pixels: beside a way north, off its planks' edges;
+## of a way east, how far down its far cell their far edge is, and how far up its
+## near one the near edge is (the boards' own ends show under it).
 const BESIDE := 1
-const BEHIND := 2
+const BEHIND := 4
+const ABOVE := 6
+## The most cells from one post to the next on a way east.
+const REACH := 3
+## The piles under a way east: their pictures (`things`), where the first cell of
+## water before it has their feet, and how high up the shade on it begins.
+const PILES := ["leg_long", "leg_long_2", "leg_long"]
+const PILE_AT := Vector2i(8, 7)
+const SHADE := Vector2i(16, 9)
+const SHADE_UP := 3
 
 
 func build(view: MapView, slices: Slicer) -> void:
@@ -19,12 +31,32 @@ func build(view: MapView, slices: Slicer) -> void:
 		for one: Dictionary in strung(view.data.grid, view.gate_hides):
 			var rope := WorldArt.sprite(Rampart.FAMILY, one["piece"])
 			rope.position = one["foot"]
+			rope.offset.y -= one["up"]
 			rope.add_to_group("decor")
-			view.actors.add_child(rope))
+			view.actors.add_child(rope)
+		var under := carried(view.look(), view.gate_hides)
+		for cell: Vector2i in under:
+			var at := cell * TILE
+			view.day_glows.append(Jetty._flat(view, Jetty.shade_texture(SHADE, true, cell + Vector2i.LEFT not in under), at - Vector2i(0, SHADE_UP)))
+		for cell: Vector2i in under:
+			var deal := absi(hash(cell))
+			Jetty._post(view, PILES[deal % PILES.size()], cell * TILE + PILE_AT + Vector2i(deal / 7 % 5 - 2, 0)))
 
 
-## Every length of rope on `grid`: [{"piece", "foot" (on the map)}]. `gone`: the
-## cells whose planks aren't there.
+## The cells of water a way across the screen stands over by its near edge, on
+## the `grid` as it is drawn (the mire's own walks are laid over shallows).
+static func carried(grid: Dictionary, gone: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for cell: Vector2i in grid:
+		var before: String = grid.get(cell + Vector2i.DOWN, "")
+		if grid[cell] == "bridge" and not gone.has(cell) and PunyTerrain.is_wet(before) and before not in PunyTerrain.SPANS and PunyTerrain.span_axis(grid, cell) == Vector2i.RIGHT:
+			out.append(cell + Vector2i.DOWN)
+	return out
+
+
+## Every length of rope on `grid`: [{"piece", "foot" (on the map), "up": how
+## many pixels over its foot it is drawn}]. `gone`: the cells whose planks aren't
+## there.
 static func strung(grid: Dictionary, gone: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for cell: Vector2i in grid:
@@ -40,10 +72,30 @@ static func strung(grid: Dictionary, gone: Dictionary) -> Array[Dictionary]:
 			if not before and not after:
 				# A plank left at the bank of a burnt one.
 				continue
-			var ends: Array = ["_w", "_e"] if along == Vector2i.RIGHT else ["_n", "_s"]
-			var foot := Vector2(cell * TILE) + (Vector2(TILE / 2.0, TILE if side > 0 else BEHIND) if along == Vector2i.RIGHT else Vector2(-BESIDE if side < 0 else TILE + BESIDE, TILE))
-			out.append({"piece": "bridge_rope_%s%s" % ["x" if along == Vector2i.RIGHT else "y", "" if before and after else ends[int(before)]], "foot": foot})
+			if along == Vector2i.DOWN:
+				var part := "" if before and after else ("_s" if before else "_n")
+				out.append({"piece": "bridge_rope_y" + part, "foot": Vector2(cell * TILE) + Vector2(-BESIDE if side < 0 else TILE + BESIDE, TILE), "up": 0})
+				continue
+			var run := [0, 0]
+			for i in 2:
+				while _held(grid, gone, cell + along * (run[i] + 1) * (i * 2 - 1), along, over * side):
+					run[i] += 1
+			var part := _part(run[0], run[0] + run[1] + 1)
+			out.append({"piece": "bridge_rope_x" + part, "foot": Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE if side > 0 else BEHIND), "up": ABOVE if side > 0 else 0})
 	return out
+
+
+## The part of a rope the cell `i` of a run of `long` has: from its west post, to
+## its east one, or between the two. Posts stand REACH cells apart, or one less.
+static func _part(i: int, long: int) -> String:
+	while long > REACH:
+		var first := REACH if long != REACH + 1 else REACH - 1
+		if i < first:
+			long = first
+			break
+		i -= first
+		long -= first
+	return "_w" if i == 0 else ("_e" if i == long - 1 else "")
 
 
 ## Whether a rope runs beside `cell`, on its `out` side: planks along `along` with

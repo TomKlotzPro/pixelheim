@@ -85,6 +85,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - What stands as a house without being one (a hut, a ship): `HouseArt.stand_on_row`, its width from `places.json` or a line in `HouseArt.HUBS`.
 - A house a town's age adds is a line in town.json's `houses`: `Town.age_houses`, held by `test_village`.
 - A wall is cells of `wall`, its picture chosen by its neighbours (`Rampart`); its gatehouse stands where a road runs through. A map with a new wall needs its stone in `Rampart.STONE`.
+- What is built both ways is drawn for each, never turned. Up the screen we look along it: a wall is its walk between two rows of merlons, a fence its posts apart. Across it a deck lies flat, its boards' ends at its near edge, on the piles `BridgeRopes.carried` puts where water is under it.
 - A gate the story shuts is `GateArt`, a dungeon's way in `EntranceArt.LOOKS`: keep the cells before it bare (`clear`).
 
 ## A room
