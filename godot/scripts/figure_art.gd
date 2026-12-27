@@ -93,7 +93,7 @@ static func table(file: String) -> Dictionary:
 static func _person(line: Dictionary) -> Dictionary:
 	var rig := table(RIG)
 	var columns := {}
-	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "backhand", "slam", "bow", "staff", "drink", "hurt", "death", "roll", "reach"]:
+	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "backhand", "slam", "bow", "staff", "drink", "hurt", "death", "roll", "reach", "throw"]:
 		columns[action] = rig[OF.get(action, action)]
 	columns["idle"] = (rig["idle"] as Dictionary).merged({"played": BREATHS})
 	if line.has("task"):

@@ -244,11 +244,11 @@ func water(roof: int) -> void:
 
 
 func _douse(roof: int) -> void:
+	var water := world.interaction.water_beside()
 	doused.append(roof)
 	GameState.mark_dirty()
 	if _fires.has(roof):
-		CampsLayer.douse(world.view, int(_fires[roof]))
-	Sound.play("douse")
+		CampsLayer.douse(world.view, int(_fires[roof]), 1.2, world.interaction.fling(water["cell"]) if int(water.get("ruin", -1)) == roof else Vector2.INF)
 	var fires: Dictionary = Bells.data()["fires"]
 	var all := Bells.roofs().size()
 	world.messages.flash(String(fires["done"]) if doused.size() >= all else "%s (%d/%d)" % [fires["doused"], doused.size(), all])

@@ -49,7 +49,7 @@ func step_douse() -> void:
 	# (world_interaction's _carry_water), and left to burn down and free its
 	# flames: the fire stays in the view's list, as it does at the real dawn.
 	if GameState.progression.prologue != Prologue.DONE:
-		CampsLayer.douse_ruin(world.view, 0)
+		CampsLayer.douse_ruin(world.view, 0, 1.2, MapView.center(Town.ruins([])[0]["door"] + Vector2i.UP))
 		await h.get_tree().create_timer(1.6).timeout
 		return
 	world.night.douse_all()

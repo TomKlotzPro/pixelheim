@@ -37,6 +37,8 @@ var squash := Vector2.ONE:
 ## pool round them always has a source to see.
 var held: Sprite2D
 var held_glass: Sprite2D
+## The pail in their hand on a night of fires.
+var pail: Sprite2D
 var ailment_icon: Sprite2D
 var _spring: Tween
 ## On the ground under their feet: stays there through the squash.
@@ -76,6 +78,12 @@ func raise_figure() -> void:
 	held_glass.light_mask = 0
 	held.add_child(held_glass)
 	sprite.add_child(held)
+	pail = Sprite2D.new()
+	pail.texture = load(HeroArt.FOLDER + "pail.png")
+	pail.hframes = HeroArt.PAIL_WAYS
+	pail.centered = false
+	pail.visible = false
+	sprite.add_child(pail)
 	hero.gait = Gait.new(sprite, hero.art)
 	play("idle")
 	_lay_shadow()
@@ -152,9 +160,16 @@ func reach() -> void:
 		play("reach")
 
 
-## Whether that, or a rod held out, plays on: they stand again after.
+## A pail's water flung the way they face; a step breaks it off, and it is
+## never seen with reduced motion.
+func fling() -> void:
+	if hero.gait != null and not GameState.settings.reduce_motion:
+		play("throw")
+
+
+## Whether that, or a thing taken, plays on: they stand again after.
 func reaching() -> bool:
-	return hero.sprite.animation.begins_with("reach") and hero.sprite.is_playing()
+	return hero.sprite.animation.get_slice("_", 0) in ["reach", "throw"] and hero.sprite.is_playing()
 
 
 ## Squashes or stretches the hero to `shape`, leaning `lean` toward the way
@@ -200,6 +215,7 @@ func _shape() -> void:
 func hold_lantern() -> void:
 	if held == null:
 		return
+	_hold_pail()
 	var ring: Variant = HeroArt.ring(hero.sprite.animation, hero.sprite.frame)
 	held.visible = ring != null and hero.carrying == null and Lights.carried(GameState.pack.items)
 	if held.visible:
@@ -213,6 +229,25 @@ func hold_lantern() -> void:
 			held_glass.modulate.a = lights.lantern_lit
 			if not GameState.settings.reduce_motion:
 				held_glass.frame = int(GameClock.played() * 6.0) % HeroArt.LANTERN_FRAMES
+
+
+## The pail in their hand, where this frame has it (HeroArt.pail): on a night
+## of fires from the first one filled (Interaction.pail), and till its throw
+## is over.
+func _hold_pail() -> void:
+	var with: String = hero.world.interaction.pail() if hero.world != null and hero.world.interaction != null else ""
+	if with == "" and hero.sprite.animation.begins_with("throw"):
+		with = "empty"
+	var where := HeroArt.pail(hero.sprite.animation, hero.sprite.frame, with == "full") if with != "" else {}
+	pail.visible = not where.is_empty()
+	if pail.visible:
+		pail.frame = where["frame"]
+		pail.position = where["at"]
+		pail.scale.x = 1.0
+		pail.show_behind_parent = where["behind"]
+		if hero.sprite.animation.ends_with("_left"):
+			pail.position.x *= -1.0
+			pail.scale.x = -1.0
 
 
 ## What ails the hero now: its icon over their head, its colour on them.

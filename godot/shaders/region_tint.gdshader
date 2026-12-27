@@ -76,6 +76,7 @@ uniform vec4 bed_plan;
 uniform vec4 ice_plan;
 uniform vec4 paved_plan;
 uniform vec4 floor_plan;
+uniform vec4 burnt_plan;
 
 // The plan `at` at `uv` of its own size, as texture() would read it alone.
 vec4 plan_read(vec4 at, vec2 uv) {
@@ -479,6 +480,9 @@ void fragment() {
 			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level, road_life && on_road ? road_wear(art, (vec2(broad.r, broad.b) - 0.5) * 18.0 + (vec2(fine.r, fine.b) - 0.5) * 7.0) : vec3(TROD_HALF, 0.0, 0.0));
 			dirt = true;
 		} else {
+			if (burnt_life && land == 0) {
+				land = land_burnt(art, broad, fine);
+			}
 			// Damp grass along a marsh patch's shore, the mire further in.
 			bool damp = land == LAND_MIRE && fen >= 0.0 && fen < 1.0;
 			base.rgb = land_at(art, damp ? 0 : land, broad - vec3(damp ? 0.25 : 0.0, 0.0, 0.0), fine, road.x, road.yz, dirt);
