@@ -342,24 +342,29 @@ def rampart_down(n, seed=0, tiled=True, kind=None):
 
 def steps():
     """Up to the walk from the end of the street, along the wall's own side: the watch's knees know every one."""
-    deep, wide, land = 40, 12, 8
-    c, yy, xx = canvas(wide + 6, 80)
-    high, top, what = np.zeros((deep, wide), int), np.zeros((deep, wide), int), np.zeros((deep, wide), int)
-    r = rng(8)
+    deep, wide, land, side = 40, 11, 8, 6
+    c, yy, xx = canvas(wide + side + 6, 80)
+    high, top, what = np.zeros((deep, wide + side), int), np.full((deep, wide + side), -1), np.zeros((deep, wide + side), int)
     for d in range(deep):
         i = max(0, (d - land) // 4 + 1)                       # a landing, then eight steps of three
-        high[d], top[d], what[d] = RISE - i * 3, C(S, 4), i + 1
+        high[d, :wide], top[d, :wide], what[d] = RISE - i * 3, C(S, 4), i + 1
         if d >= land and (d - land) % 4 == 3 or d == land - 1:
-            top[d] = C(S, 5)                                  # each one's edge, where the light is
+            top[d, :wide] = C(S, 5)                           # each one's edge, where the light is
         a = 3 + i * 5 % 4
-        top[d, a:a + 5] = shift(top[d, a:a + 5], 1 if d % 4 else 0)
+        top[d, a:a + 4] = shift(top[d, a:a + 4], 1 if d % 4 else 0)
         top[d, :2] = shift(top[d, :2], -1); top[d, wide - 1] = C(S, 3)
+        for j in range(side):                                 # their own side, in the shade as the wall's is
+            h = high[d, 0] - round((j + .7) * RISE / (side + .5))
+            if h > 0:
+                high[d, wide + j], top[d, wide + j] = h, C(S, (0, 1, 2, 1, 1, 2)[(j + d // 7) % 6] if j else 0)
     g = 76
-    raised(c, 2, g, high, top, lambda x, h: C(S, 1 if h % 3 == 2 else 2 + (x < 7)), what, True)
+    raised(c, 2, g, high, top, lambda x, h: C(S, (1 if h % 3 == 2 else 2 + (x < 6)) if x < wide else 1), what, True)
     ink(c)
     sink(c, 31)
-    weeds(c, r, 9, g, 5)
+    r = rng(8)
+    weeds(c, r, 8, g, 5); weeds(c, r, 14, g - 12, 4); weeds(c, r, 18, g - 25, 4)
     return stand(c, 8, [1, 3], soil=None)
+
 
 # ------------------------------------------------------------------ towers
 
