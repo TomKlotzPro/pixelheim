@@ -13,7 +13,7 @@ const BODY := Vector2(10, 8)
 ## Where that body sits, from the hero's feet.
 const BODY_AT := Vector2(0, 3)
 ## Where the words that rise from the hero begin: a hand over their head.
-const OVER := Vector2(0, -33)
+const OVER := Vector2(0, -35)
 ## How long a roll, swing or skill pressed while the hero can't act yet stays
 ## waiting for them; only the last press does.
 const PRESS_KEPT_SECONDS := 0.15

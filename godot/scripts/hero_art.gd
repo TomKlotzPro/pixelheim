@@ -94,13 +94,15 @@ static func _image(name: String) -> Image:
 	return _layers[name]
 
 
-## A layer in its item's colour: laid over its steel and its wood, a gem all
-## of it; the gilt and the outline stay as drawn.
+## A layer in its item's colour: laid over its steel, a gem and a bow's limbs
+## all of it; the gilt, a haft and the outline stay as drawn, as in the book.
 static func _dyed(name: String, tint: Color) -> Image:
 	if tint == Color.WHITE:
 		return _image(name)
 	var swap := Figures.swap_of(GEM, tint)
-	for tone: String in STEEL + WOOD:
+	if name == "weapon_bow":
+		swap.merge(Figures.swap_of(WOOD, tint))
+	for tone: String in STEEL:
 		swap[Color(tone).to_rgba32() >> 8] = (Color(tone) * tint).to_rgba32() >> 8
 	return Figures.dyed(_image(name), CELL, swap)
 

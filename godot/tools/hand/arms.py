@@ -224,21 +224,27 @@ def behind(kind, facing):
 
 # --- shields: the front, the edge seen from the side, the inside -------------------------------------------------------
 S = {'l': C('stone', 5), 's': C('stone', 4), 'm': C('stone', 3), 'd': C('stone', 2), 'D': C('stone', 1),
+     'u': C('moss', 4), 'U': C('moss', 3), 'v': C('moss', 2),
+     'p': C('plaster', 5), 'P': C('plaster', 4), 'h': C('plaster', 2), 'r': C('red', 2), 'x': C('red', 1),  # the book's crest: a sealed letter, or its wax
      'g': C('gilt', 3), 'G': C('gilt', 4), 'n': C('gilt', 2), '1': C('timber', 1), '2': C('timber', 2), '3': C('timber', 3),
      'b': (C('blue', 3), C('blue', 4)), 'B': (C('blue', 4), C('plaster', 5)), 'q': (C('blue', 2), C('blue', 3))}
 SHIELDS = {
     'buckler': {
-        'front': ['..lsss..', '.lsmmmd.', 'lsmmmmmd', 'ssmgnmmd', 'ssmnnmmd', 'smmmmmdd', '.smmmdd.', '..dddD..'],
-        'side': ['.ls.', 'lsmd', 'lsmd', 'sgnd', 'smnd', 'smmd', 'smdd', '.dd.'],
+        'front': ['..lsss..', '.lsmmmd.', 'lsmmmmmd', 'ssmrxmmd', 'ssmxxmmd', 'smmmmmdd', '.smmmdd.', '..dddD..'],
+        'side': ['.ls.', 'lsmd', 'lsmd', 'srxd', 'smxd', 'smmd', 'smdd', '.dd.'],
         'back': ['..1222..', '.123321.', '12333321', '1gggggg1', '12333321', '12333321', '.123321.', '..1111..']},
     'kite': {
-        'front': ['lssssssd', 'lsmggmmd', 'ssmggmmd', 'sggggggd', 'sggnnnnd', 'ssmgnmmd', 'ssmgnmdd', '.smgnmd.', '.ssmmdd.', '..smmd..', '...dd...'],
-        'side': ['lssd', 'lsmd', 'lgmd', 'gggd', 'gnnd', 'sgmd', 'sgmd', 'sgmd', '.smd', '.sdd', '..d.'],
+        'front': ['lssssssd', 'lsmmmmmd', 'ssmmmmmd', 'ssppppmd', 'ssPrrPmd', 'ssPPPhmd', 'ssmmmmdd', '.smmmmd.', '.ssmmdd.', '..smmd..', '...dd...'],
+        'side': ['lssd', 'lsmd', 'lsmd', 'sppd', 'sPrd', 'sPPd', 'ssmd', 'ssmd', '.smd', '.sdd', '..d.'],
         'back': ['12222221', '12333321', '12333321', '1gggggg1', '12333321', '12333321', '12333321', '.123321.', '.123321.', '..1221..', '...11...']},
     'tower': {
-        'front': ['.lssssss.', 'lssmmmmmd', 'lsmmmmmmd', 'ssmgggmmd', 'ssmgGnmmd', 'ssmgnnmmd', 'ssmmmmmmd', 'smmmmmmmd', 'smmmmmmdd', 'ssssssddd', 'smmmmmddd', 'smmmmdddD', '.ddddddD.'],
-        'side': ['.lss.', 'lsmmd', 'lsmmd', 'lggmd', 'sGgmd', 'sgnmd', 'ssmmd', 'smmmd', 'smmmd', 'sssdd', 'smmdd', 'smddD', '.ddD.'],
+        'front': ['.lssssss.', 'lssmmmmmd', 'lssssssdd', 'ssmmmmmmd', 'ssmmmmmmd', 'ssppppmmd', 'ssPrrPmmd', 'ssPPPhmmd', 'smmmmmmdd', 'ssssssddd', 'smmmmmddd', 'smmmmdddD', '.ddddddD.'],
+        'side': ['.lss.', 'lsmmd', 'lssdd', 'lsmmd', 'ssmmd', 'spppd', 'sPrPd', 'sPPhd', 'smmmd', 'sssdd', 'smmdd', 'smddD', '.ddD.'],
         'back': ['.1222221.', '122333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '122333321', '.1111111.']},
+    'mantle': {  # moss and scale, thrown over the arm
+        'front': ['..uUuUu..', '.uUvuUvu.', 'lUvsUvsmv', 'lssmsmmmd', 'lsmdsmmdd', 'lsmssmdsd', 'lsmdsmmdd', 'ssmssmdsD', 'smmdmmddD', 'smdDmmdD.', 'sm.Dmd.D.', '.d..d....'],
+        'side': ['.uUu..', 'uUvUu.', 'lUsvsv', 'lsmsmd', 'lsdsmd', 'lsmdmd', 'smmdmd', 'smdsmD', 'smdDmD', 'sm.DdD', '.d..D.'],
+        'back': ['..uUuUu..', '.uUvuUvu.', 'lUvsUvsmv', 'lssmsmmmd', 'lsmdsmmdd', 'lsmssmdsd', 'lsmdsmmdd', 'ssmssmdsD', 'smmdmmddD', 'smdDmmdD.', 'sm.Dmd.D.', '.d..d....']},
     'orb': {
         'front': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..'], 'side': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..'],
         'back': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..']},
