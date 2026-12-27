@@ -783,6 +783,13 @@ func raise_cliffs(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("rock_pixels", Vector2(rock_image.get_size()) * MapView.TILE)
 
 
+## Tells `material` how deep the sea lies (scenery_shadow.gdshader's `sea`).
+func sound_sea(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("sea", ImageTexture.create_from_image(bed_image))
+	material.set_shader_parameter("sea_origin", -Vector2.ONE * _ring * MapView.TILE)
+	material.set_shader_parameter("sea_size", Vector2(rock_image.get_size()) * MapView.TILE)
+
+
 ## The dual grid's corners as a rect.
 func corners() -> Rect2i:
 	return Rect2i(corner, Vector2i(width, ground.size() / width))

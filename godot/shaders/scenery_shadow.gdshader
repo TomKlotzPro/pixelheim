@@ -22,6 +22,14 @@ render_mode unshaded;
 
 global uniform vec4 sun;
 uniform bool walls = false;
+// How deep the sea lies (KeptGround.bed_image, `sea_cell` pixels a texel from
+// `sea_origin`), where a map has one: water shows the sky, and holds a shadow
+// only where its bed is seen. Whole, a lighthouse's ended in a dark fin.
+uniform sampler2D sea : filter_linear, repeat_disable, hint_default_black;
+uniform vec2 sea_origin = vec2(0.0);
+uniform vec2 sea_size = vec2(1.0);
+const float SEA_HALF = 0.1;
+const float SEA_NONE = 0.45;
 
 // A footprint's depth and its caster's height share the UV's y (PACK in
 // ShadowsLayer).
@@ -151,5 +159,7 @@ void fragment() {
 		float d = length(q - t * v) + (leaves((p + middle) / LEAF) - 0.5) * RAGGED;
 		cover = d < 1.0 - mix(RIM_NEAR, RIM_FAR, t) ? 1.0 : (d < 1.0 ? 0.5 : 0.0);
 	}
+	float deep = texture(sea, (pixel + 0.5 - sea_origin) / sea_size).r;
+	cover = deep > SEA_NONE ? 0.0 : (deep > SEA_HALF ? min(cover, 0.5) : cover);
 	COLOR = vec4(1.0, 1.0, 1.0, cover);
 }

@@ -126,9 +126,19 @@ static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
 		(view.beside_nodes.get_or_add(id, []) as Array).append(piece)
 	if not view.house_shadows.is_empty():
 		group.add_child(_houses(view.house_shadows))
+	if view.kept.bed_image != null:
+		_over_sea(view, group)
 	view.ground.add_child(group)
 	_settle(view, group)
 	view.layers["shadows"] = group
+
+
+## The map's shadows fade where its sea is deep (scenery_shadow.gdshader's
+## `sea`).
+static func _over_sea(view: MapView, group: CanvasGroup) -> void:
+	for piece: MeshInstance2D in group.get_children():
+		piece.material = piece.material.duplicate()
+		view.kept.sound_sea(piece.material)
 
 
 ## A standing piece's shadow: an oval round its foot, as wide as the piece

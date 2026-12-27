@@ -17,6 +17,9 @@ class_name Woods
 const TILE := MapView.TILE
 const FAMILY := "nature"
 const FOREST := "forest"
+## A cell of wood is under a canopy with this many more of the eight round it.
+const WOOD := 3
+const ROUND: Array[Vector2i] = [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)]
 ## The looks of a wood: what stands great in it, what small, what grows low
 ## along its far edge and in its glades, and the families before its trunks
 ## (a stretch of the edge is one of them: ferns here, bushes there), with
@@ -341,14 +344,16 @@ static func _set_out(at: Vector2i, apart: Vector2i) -> bool:
 
 
 ## Rows [from, to) of the canopy's mask into `image` (a cell a texel): 1 in
-## red under the forest, 0 elsewhere. Filtered between cells and bent by a
-## noise in the shader, it darkens the ground under the trees with a ragged,
-## dithered edge.
+## red under the forest, 0 elsewhere, and under a tree or two in the open,
+## which only cast their own shadow (their shade lay on a lawn whose tree the
+## village had felled). Filtered between cells and bent by a noise in the
+## shader, it darkens the ground under the trees with a ragged edge.
 static func shade_rows(image: Image, grid: Dictionary, from: int, to: int) -> int:
 	var count := 0
 	for y in range(from, mini(to, image.get_height())):
 		for x in image.get_width():
-			if grid.get(Vector2i(x, y), "") == FOREST:
+			var cell := Vector2i(x, y)
+			if grid.get(cell, "") == FOREST and ROUND.filter(func(off: Vector2i) -> bool: return grid.get(cell + off, "") == FOREST).size() >= WOOD:
 				image.set_pixel(x, y, Color(1, 1, 1, 1))
 				count += 1
 	return count
