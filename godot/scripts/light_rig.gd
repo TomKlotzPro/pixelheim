@@ -348,9 +348,27 @@ static func soft_noise() -> NoiseTexture2D:
 	return texture
 
 
-## Whether the map is the village on the Night of Ash, through its dawn too.
-static func ash_night(map: MapData) -> bool:
-	return GameState.progression.prologue != Prologue.DONE and map.id == "town"
+## How far from the village's walls its fire still reddens the sky, in cells.
+const ASH_SEEN := 14.0
+
+
+## How much of the Night of Ash's red sky is over `map`: all of it in the
+## village, through its dawn too, and outside its walls more the nearer the
+## hero comes to them (Skyline), so the light at the gate is one light.
+func ash_night(map: MapData) -> float:
+	if GameState.progression.prologue == Prologue.DONE:
+		return 0.0
+	if map.id == "town":
+		return 1.0
+	if world.view == null or world.view.skyline.is_empty() or not is_instance_valid(world.player):
+		return 0.0
+	return ash_seen(world.view.skyline["block"], world.player.position / MapView.TILE)
+
+
+## The same red `at` a cell outside the burning village's `walls`: whole at
+## their foot, none ASH_SEEN cells off.
+static func ash_seen(walls: Rect2i, at: Vector2) -> float:
+	return 1.0 - smoothstep(0.0, ASH_SEEN, at.distance_to(at.clamp(Vector2(walls.position), Vector2(walls.end))))
 
 
 ## The moon's share (the sun's w): the night's dark under the sky, none
@@ -358,9 +376,9 @@ static func ash_night(map: MapData) -> bool:
 ## its state, not its colour: its dawn greys the light (ash_dawn) while the
 ## smoke still hangs.
 func moon(map: MapData, darkness_now: float, overcast: float) -> float:
-	if not Lights.under_sky(map) or ash_night(map):
+	if not Lights.under_sky(map):
 		return 0.0
-	return darkness_now * (1.0 - overcast)
+	return darkness_now * (1.0 - overcast) * (1.0 - ash_night(map))
 
 
 ## How dark the hour is under the open sky, whatever the clouds: how blue
@@ -386,13 +404,11 @@ func light_for(map: MapData) -> Color:
 	if Lights.underground(map):
 		# A region dungeon's floor may keep its own dark (PIX-255).
 		return Color(map.light, 1.0) if map.light.a > 0.0 else Lights.UNDERGROUND
-	if ash_night(map):
-		return Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn)
 	if RoomArt.is_room(map.id):
 		# A room cut into the rock lets no day in (PIX-582: Morvax's forge
 		# was lit flat by a day it has no window for): its candles light it.
 		return Lights.INDOOR_NIGHT if map.id in RoomArt.WINDOWLESS else Lights.indoor(GameState.world.steps)
-	return Lights.outdoor(GameState.world.steps)
+	return Lights.outdoor(GameState.world.steps).lerp(Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn), ash_night(map))
 
 
 ## `light` under the rain's cloud, none of a low sun's warmth coming through

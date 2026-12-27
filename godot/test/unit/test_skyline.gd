@@ -1,11 +1,26 @@
 extends GutTest
-## Skyline (PIX-248): the village seen from the overworld is the town map as
-## it stands, small - its houses in their own roofs, one ring of its own
-## rampart with the gate where the road comes in, its river, its ruins - and
-## it grows as the town is rebuilt. Pure: none of it needs the paid art.
+## Skyline: the village seen from its road is the village. The overworld's ring
+## is a window on the town's own map just past its north gate, at its true size:
+## the gate is the same place from both sides, every house, lamp and board in
+## it stands where the town has it, what the ring would cut is left out, and it
+## all follows the town as it is rebuilt. Pure: none of it needs a picture but
+## the houses' sizes.
 
-const OUTER := Rect2i(36, 42, 26, 14)
-const GATE := Vector2i(48, 42)
+const OUTER := Rect2i(33, 42, 33, 16)
+const TOWN_GATE := [Vector2i(39, 2), Vector2i(40, 2), Vector2i(41, 2)]
+## The avenue past the gate, and the open ground each side of the arch.
+const AVENUE := Rect2i(46, 43, 5, 7)
+
+var _saved := {}
+
+
+func before_each() -> void:
+	_saved = {"tier": GameState.settlement.town_tier, "projects": GameState.settlement.projects.duplicate()}
+
+
+func after_each() -> void:
+	GameState.settlement.town_tier = _saved["tier"]
+	GameState.settlement.projects.assign(_saved["projects"])
 
 
 func _grid(rows: Array) -> Dictionary:
@@ -18,11 +33,23 @@ func _grid(rows: Array) -> Dictionary:
 	return grid
 
 
-## The village as the town stands with every age up to `age` built.
+## The town as it stands with every age up to `age` built, then the village
+## seen from its road at that age.
+func _town(age: int) -> MapView:
+	GameState.settlement.town_tier = age
+	GameState.settlement.projects.assign(Town.projects_through(age))
+	var slices := Slicer.new()
+	var town := SettlementsLayer.plan_town(slices)
+	slices.finish()
+	return town[0]
+
+
 func _village(age: int) -> Dictionary:
-	var done := Town.projects_through(age)
-	var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
-	return Skyline.plan(MapData.load_by_id("overworld").grid, MapData.load_tiered("town", done, 1), ruins)
+	return Skyline.plan(MapData.load_by_id("overworld").grid, _town(age), age)
+
+
+func _cells_of(things: Array) -> Array:
+	return things.map(func(thing: Dictionary) -> Vector2i: return thing["cell"])
 
 
 func test_the_block_is_the_roofs_and_the_rampart_round_them() -> void:
@@ -41,117 +68,98 @@ func test_the_block_is_the_roofs_and_the_rampart_round_them() -> void:
 	assert_eq(Skyline.block(MapData.load_by_id("overworld").grid), OUTER, "the overworld's walled town")
 
 
-func test_the_town_inside_its_walls() -> void:
-	# One wall round it, the fields outside in its top rows and outer
-	# columns (PIX-248).
-	assert_eq(Skyline.inside(MapData.load_by_id("town")), Rect2i(2, 3, 80, 40))
-	var walled := MapData.new()
-	walled.size = Vector2i(6, 5)
-	for y in 5:
-		for x in 6:
-			walled.grid[Vector2i(x, y)] = "wall" if y < 2 or x == 0 or x == 5 or y == 4 else "grass"
-	assert_eq(Skyline.inside(walled), Rect2i(1, 2, 4, 2), "two bands of wall at the edge, as the town was")
+## PIX-248: "the entrance is clear": the ring's gatehouse is the town's, the
+## same picture on the same stones, burnt while the ruins stand, then mended.
+func test_the_gate_is_the_same_place_from_both_sides() -> void:
+	assert_eq(ReachPlane.ground_at("town"), ReachPlane.ground_at("overworld") + Skyline.TOWN_AT, "the ground's slow noise lies alike")
+	for age in Town.MAX_TIER + 1:
+		var town := _town(age)
+		var ring: Dictionary = Skyline.plan(MapData.load_by_id("overworld").grid, town, age)["rampart"]
+		assert_eq(town.rampart["gates"][0]["cells"], TOWN_GATE)
+		assert_eq(ring["gates"].size(), 1, "one gate")
+		for i in 3:
+			assert_eq(ring["gates"][0]["cells"][i], TOWN_GATE[i] + Skyline.TOWN_AT, "age %d: the town's gate, moved" % age)
+		assert_eq(ring["gates"][0]["piece"], town.rampart["gates"][0]["piece"], "age %d: the same gatehouse" % age)
+		assert_eq(ring["gates"][0]["piece"] == Rampart.BURNT, age == 0, "age %d: as the fire left it, until the Hamlet mends it" % age)
+		assert_eq(ring["covers"], [Vector2i(46, 41), Vector2i(50, 41)], "its towers' tops a cell above the wall, which block")
+		for cell: Vector2i in ring["pieces"]:
+			assert_false(OUTER.grow(-1).has_point(cell), "one ring: no wall inside it (%s)" % cell)
+		for x in range(36, 46):
+			assert_eq(ring["pieces"][Vector2i(x, 42)], town.rampart["pieces"][Vector2i(x, 42) - Skyline.TOWN_AT], "age %d: the wall beside it, stone for stone (%d)" % [age, x])
 
 
-func test_its_rows_keep_the_streets_between_the_houses() -> void:
-	var rows := Skyline._spans(Skyline.TOWN_ROWS.size(), 3, 40, Skyline.TOWN_ROWS)
-	assert_eq(rows[0], Vector2i(3, 5), "the top of the inn's roof, under the wall")
-	assert_eq(rows[3], Vector2i(11, 14), "the top street")
-	assert_eq(rows[-1], Vector2i(35, 43), "the south river to the walls")
-	assert_eq(Skyline._spans(4, 0, 10, Skyline.TOWN_ROWS), [Vector2i(0, 2), Vector2i(2, 5), Vector2i(5, 7), Vector2i(7, 10)], "elsewhere, evenly")
+func test_every_house_in_it_is_the_towns_own() -> void:
+	for age in Town.MAX_TIER + 1:
+		var town := _town(age)
+		var village := Skyline.plan(MapData.load_by_id("overworld").grid, town, age)
+		var seen := {}
+		for house: Dictionary in village["houses"]:
+			var rect: Rect2i = house["rect"]
+			var own: Array = town.homes.filter(func(home: Dictionary) -> bool: return home["rect"].position + Skyline.TOWN_AT == rect.position)
+			assert_eq(own.size(), 1, "age %d: a house of the town's at %s" % [age, rect])
+			assert_eq([own[0]["piece"], own[0]["rect"].size], [house["piece"], rect.size], "age %d: its own picture, its own size" % age)
+			assert_true(rect.position.x > OUTER.position.x and rect.end.x < OUTER.end.x, "age %d: the side walls cut none (%s)" % [age, rect])
+			assert_eq(house.has("sunk"), rect.end.y > OUTER.end.y - 1, "age %d: hidden to its roof by the south wall, or whole" % age)
+			seen[house["kind"]] = true
+		assert_eq(village["houses"].size(), 1 if age == 0 else 3, "age %d: the hall, then the shop and the inn" % age)
+		assert_true(seen.has("roof_slate"), "age %d: the hall's tower over the south wall" % age)
 
 
-func test_one_ring_of_the_towns_rampart_with_its_gatehouse() -> void:
+## Behind the gate one walks in on: the avenue is open, whatever grows where
+## a house was left out, and no crown hangs over it.
+func test_nothing_grows_over_the_avenue() -> void:
 	var village := _village(1)
-	var rampart: Dictionary = village["rampart"]
-	var pieces: Dictionary = rampart["pieces"]
-	assert_eq(village["block"], OUTER)
-	assert_eq(rampart["gates"].size(), 1, "one gate")
-	assert_eq(rampart["gates"][0]["cells"], [Vector2i(47, 42), Vector2i(48, 42), Vector2i(49, 42)], "three wide where the road comes in")
-	assert_eq(rampart["gates"][0]["towers"], [Vector2i(46, 42), Vector2i(50, 42)], "a tower either side")
-	assert_eq(rampart["gates"][0]["piece"], Rampart.GATE["rampart"], "mended by the Hamlet")
-	assert_eq(rampart["covers"], [Vector2i(46, 41), Vector2i(50, 41)], "their tops a cell above the wall, which block")
-	assert_eq(pieces[OUTER.position], "rampart_6", "the stone turns the corners")
-	assert_eq(pieces[OUTER.end - Vector2i.ONE], "rampart_9")
-	assert_string_starts_with(pieces[Vector2i(41, 55)], "rampart_10", "a run across")
-	assert_string_starts_with(pieces[Vector2i(36, 48)], "rampart_5", "a run down")
-	for cell: Vector2i in pieces:
-		assert_false(OUTER.grow(-1).has_point(cell), "one ring: no wall inside it (%s)" % cell)
-	assert_eq(village["ground"][GATE + Vector2i.DOWN], "path", "the road goes on in through the gate")
-	assert_eq(_village(0)["rampart"]["gates"][0]["piece"], Rampart.BURNT, "after the fire, as it left it")
-
-
-## Each house its own picture: test_house_art.
-func test_every_house_stands_inside_the_rampart_in_its_own_roof() -> void:
-	var town := MapData.load_tiered("town", Town.projects_through(1), 1)
-	var village := _village(1)
-	var stood := {}
-	for house: Dictionary in village["houses"]:
-		assert_true(OUTER.grow(-1).encloses(house["rect"]), "inside the rampart (%s)" % house["rect"])
-		for other: Rect2i in stood:
-			assert_false(other.intersects(house["rect"]), "clear of its neighbour (%s)" % house["rect"])
-		stood[house["rect"]] = true
-	for house: Dictionary in MapHouses.houses(town.grid):
-		assert_has(village["roofs"].values(), house["kind"], "a roof of %s" % house["kind"])
-
-
-## The river and its bridge, whole: the bridge lands on ground both ways
-## as the overworld draws it, at every age (PIX-287: the town's fishing dock,
-## shrunk, ran from the street into the rampart, half a bridge from the
-## Reach; it's gone from the town).
-func test_its_river_and_bridge() -> void:
-	for age in range(Town.MAX_TIER + 1):
-		var village := _village(age)
-		var ground: Dictionary = village["ground"]
-		assert_has(ground.values(), "water")
-		assert_eq(_count_of(ground, "bridge"), 2, "the bridge, one row across the river")
-		assert_eq(_count_of(ground, "dock"), 0, "no pier into the river")
-		var look: Dictionary = MapData.load_by_id("overworld").grid.merged(ground, true)
-		for cell: Vector2i in ground:
-			if ground[cell] in PunyTerrain.SPANS:
-				var axis := PunyTerrain.span_axis(look, cell)
-				for step: Vector2i in [-axis, axis]:
-					var end := PunyTerrain.span_end(look, cell, step)
-					assert_true(WorldTiles.is_walkable(look.get(end, "")), "age %d: the span at %s lands on ground at %s, not %s" % [age, cell, end, look.get(end, "")])
-
-
-func _count_of(ground: Dictionary, tile: String) -> int:
-	return ground.values().filter(func(each: String) -> bool: return each == tile).size()
+	var avenue := Rect2(AVENUE.position * MapView.TILE, AVENUE.size * MapView.TILE)
+	assert_gt(village["growth"].size(), 5, "the plots left out are green")
+	for cell: Vector2i in village["growth"]:
+		var piece: String = village["growth"][cell]
+		assert_true(WorldArt.has(Woods.FAMILY, piece), "%s is drawn" % piece)
+		assert_true(OUTER.grow(-1).has_point(cell), "%s inside the walls" % piece)
+		assert_eq(village["ground"][cell], "grass", "%s on grass" % piece)
+		var corner := Vector2(cell * MapView.TILE) + Woods.foot(cell) - WorldArt.foot(Woods.FAMILY, piece)
+		assert_false(Rect2(corner, WorldArt.size(Woods.FAMILY, piece)).intersects(avenue), "%s keeps off the avenue" % piece)
 
 
 func test_it_grows_as_the_town_is_rebuilt() -> void:
 	var ashes := _village(0)
 	var hamlet := _village(1)
+	var village := _village(2)
 	var city := _village(Town.MAX_TIER)
-	var houses := func(village: Dictionary) -> int: return village["houses"].size()
-	assert_eq(houses.call(ashes), 1, "after the fire only the hall stands")
-	assert_false(ashes["ruins"].is_empty(), "the rest smoulders")
-	assert_has(ashes["ground"].values(), "ash")
-	assert_true(ashes["objects"].values().any(func(thing: String) -> bool: return thing in Skyline.DEBRIS), "burnt logs where they stood")
-	assert_true(hamlet["ruins"].is_empty(), "rebuilt")
-	assert_false(hamlet["ground"].values().has("ash"))
-	assert_gt(houses.call(city), houses.call(hamlet), "the ages' cottages and the slate hall")
-	assert_gt(city["lamps"].size(), hamlet["lamps"].size(), "the street lamps and the grand avenue's")
-	for lamp: Vector2i in city["lamps"]:
-		assert_false(city["lamps"].has(lamp + Vector2i.DOWN), "no hedge of posts down the avenue (%s)" % lamp)
-	assert_has(city["objects"].values(), Skyline.WELL, "the fountain on the square")
-	for thing: String in Skyline.DEBRIS + [Skyline.WELL]:
-		assert_true(HamletArt.ours(thing), "%s is one of ours" % thing)
+	assert_has(ashes["ground"].values(), "ash", "the burnt floors")
+	assert_false(hamlet["ground"].values().has("ash"), "rebuilt")
+	assert_eq(hamlet["houses"].filter(func(house: Dictionary) -> bool: return house.has("board") and not house.has("sunk")).size(), 2, "the shop's board and the inn's hung out")
+	var lamps := func(seen: Dictionary) -> Array: return _cells_of(seen["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "lamp"))
+	assert_eq(lamps.call(hamlet), [Vector2i(46, 44), Vector2i(50, 44)], "the gate's own pair")
+	assert_gt(lamps.call(village).size(), lamps.call(hamlet).size(), "then the street's")
+	assert_gt(lamps.call(city).size(), lamps.call(village).size(), "and the grand avenue's")
+	assert_true(hamlet["streets"].is_empty() and not city["streets"].is_empty(), "paved")
+	assert_gt(city["pieces"].size(), hamlet["pieces"].size(), "the yards filled")
 
 
-## The canopy's shade lies on every cell of wood (Woods.shade_rows): on five
-## with no tree of their own it was a dark stain on the village's lawn.
-func test_a_tree_stands_on_each_of_its_woods_cells() -> void:
-	for age in Town.MAX_TIER + 1:
-		var village := _village(age)
-		assert_gt(_count_of(village["ground"], "forest"), 0, "age %d has its woods" % age)
-		var bare: Array = village["ground"].keys().filter(func(cell: Vector2i) -> bool: return village["ground"][cell] == "forest" and not village["growth"].has(cell))
-		assert_eq(bare, [], "age %d: no shade under no tree" % age)
+## The morning after, its grass is burnt as the town's is (ScorchedLawns).
+func test_its_lawns_are_burnt_as_the_towns_are() -> void:
+	var town := _town(0)
+	var road := MapView.new(MapData.load_by_id("overworld"), null)
+	road.skyline = Skyline.plan(road.data.grid, town, 0)
+	for view: MapView in [town, road]:
+		view.outdoor_props = {"flat": {}}
+		var slices := Slicer.new()
+		ScorchedLawns.new().plan(view, slices)
+		slices.finish()
+	var burnt := 0
+	for cell: Vector2i in road.skyline["ground"]:
+		var hard := town.burnt_lawns.get_pixelv(cell - Skyline.TOWN_AT).r
+		assert_eq(road.burnt_lawns.get_pixelv(cell).r, hard, "burnt alike at %s" % cell)
+		burnt += int(hard > 0.0)
+	assert_gt(burnt, 20, "round the ruins")
 
 
 func test_the_block_is_only_drawn() -> void:
 	var grid := MapData.load_by_id("overworld").grid
 	var before := grid.duplicate()
-	Skyline.plan(grid, MapData.load_by_id("town"))
+	var town := _town(1)
+	var plots: Dictionary = town.data.grid.duplicate()
+	Skyline.plan(grid, town, 1)
 	assert_eq(grid, before, "the block's cells stay what they were: nobody walks in it")
-	assert_true(Skyline.plan({}, MapData.load_by_id("town"))["block"] == Rect2i(), "no block, nothing drawn")
+	assert_eq(town.data.grid, plots, "and so do the town's")
+	assert_true(Skyline.plan({}, town, 1)["block"] == Rect2i(), "no block, nothing drawn")

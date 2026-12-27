@@ -72,18 +72,6 @@ func test_every_ruin_and_every_plot_has_its_picture() -> void:
 		assert_ne(HouseArt.sized("raised", ruin["rect"], 0), "", "a frame for the house at %s" % ruin["door"])
 
 
-## The village from the Reach is the village: each house small, of the size
-## Skyline finds for it, at every age.
-func test_every_house_far_off_has_its_picture() -> void:
-	var reach := MapData.load_by_id("overworld").grid
-	for age in Town.MAX_TIER + 1:
-		var town := _town(age)
-		var far: Array = Skyline.plan(reach, town, Town.ruins(Town.projects_through(age)).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"]))["houses"]
-		assert_eq(far.size(), HouseArt.plan("town", town.grid).size(), "age %d: all of them" % age)
-		for house: Dictionary in far:
-			_stands(house["piece"], house["rect"], house["door"], "age %d, far off" % age)
-
-
 ## What stands as the roads fill, by the road and in the fen, wherever the data
 ## names it.
 func test_what_is_raised_has_its_picture() -> void:

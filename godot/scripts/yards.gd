@@ -150,7 +150,7 @@ const FESTIVAL: Array[Dictionary] = [
 	{"art": "garland_dragon", "hung": Vector2i(518, 345), "cell": Vector2i(39, 26), "age": 3},
 ]
 ## The square's great lamp at its south-east corner, a lantern either side of
-## the post (PIX-524, PropsLayer.look_of); the one across from it, by the
+## the post (PIX-524, PropsLayer.lamp_look); the one across from it, by the
 ## oak, is a lamp as any other. From the Town age: the burnt square of the
 ## Ashes keeps its plain posts.
 const SQUARE_LAMPS: Array[Vector2i] = [Vector2i(49, 29)]

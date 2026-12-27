@@ -211,11 +211,11 @@ var house_shadows := {}
 ## waterline from x to z on the row y, and how far down it is mirrored, in
 ## map pixels.
 var afloat := PackedVector4Array()
-## The village seen from outside (Skyline.plan), on the maps that hold it as
+## The village seen from its road (Skyline.plan), on the maps that hold it as
 ## one block (PunyTerrain.SKYLINE_MAPS); empty elsewhere.
 var skyline := {}
 ## The wall and its gatehouse (Rampart.plan): the town's own, the ring round
-## the village far off, or Greyhold's; empty elsewhere.
+## the village on the overworld, or Greyhold's; empty elsewhere.
 var rampart := {}
 ## A settlement's set dressing as planned (Hamlet.plan); empty elsewhere.
 var hamlet := {"look": "", "pieces": [], "blocks": []}
@@ -333,10 +333,12 @@ func plan(arrival_at: Vector2i) -> Vector2i:
 
 
 ## The plan as units on `slices`, in order (`plan` runs them at once). What
-## takes longest is kept for the session (KeptGround): the village far off,
-## the props, the blocking scatter.
+## takes longest is kept for the session (KeptGround): the village past its
+## gate, the props, the blocking scatter.
 func planning(arrival_at: Vector2i, slices: Slicer) -> void:
 	arrival = arrival_at
+	if data.id in PunyTerrain.SKYLINE_MAPS:
+		KeptGround.skyline_working(data, slices)
 	slices.add("plan_houses", SettlementsLayer.plan_houses.bind(self))
 	for part: String in ["rooms", "props"]:
 		_layers[part].plan(self, slices)
@@ -465,8 +467,8 @@ static func dark_beyond(data: MapData) -> ColorRect:
 
 # --- What the game asks of it -------------------------------------------------
 
-## The ground as drawn: the map's, but for the village far off, whose streets,
-## river and ash lie where its block's cells are, the ash healed round the
+## The ground as drawn: the map's, but for the village past its gate, whose
+## streets and ash lie where its block's cells are, the ash healed round the
 ## lamps and what a feature's layer draws over it (drawn_as).
 func look() -> Dictionary:
 	var drawn: Dictionary = data.grid.merged(skyline["ground"], true) if not skyline.is_empty() else data.grid

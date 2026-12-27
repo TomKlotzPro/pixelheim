@@ -319,14 +319,15 @@ func hushed_build(must := false) -> bool:
 
 
 ## Where the hero's map lies in the plane, for the shaders (the wind, the
-## ground's slow noise, the water's light run on unbroken across a line).
+## ground's slow noise, the water's light run on unbroken across a line, and
+## the town's lawns lie past its gate as the Reach shows them there).
 func set_plane() -> void:
 	RenderingServer.global_shader_parameter_set("plane_origin", plane_px())
 
 
 ## The same, in pixels: zero off the plane.
 func plane_px() -> Vector2:
-	return Vector2(neighbours.origin() * TILE) if neighbours != null else Vector2.ZERO
+	return Vector2(ReachPlane.ground_at(map.id) * TILE) if map != null else Vector2.ZERO
 
 
 ## The objective line hides while the world is paused (menus,

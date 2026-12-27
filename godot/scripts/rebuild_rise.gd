@@ -197,7 +197,7 @@ func _draw_past() -> void:
 
 
 ## A prop of the town as it stood on `past`, still (a lamp unlit, PIX-311,
-## in the look the live town gives it: PropsLayer.look_of), on its foot.
+## in the look the live town gives it: PropsLayer.lamp_look), on its foot.
 func _still_prop(past: MapView, prop: Dictionary) -> Node2D:
 	var foot: Rect2 = prop["foot"]
 	var sort_y := foot.end.y if foot.has_area() else float(TILE)
@@ -205,7 +205,7 @@ func _still_prop(past: MapView, prop: Dictionary) -> Node2D:
 	root.position = Vector2(prop["cell"] * TILE) + Vector2(0, sort_y)
 	var art: String = prop["art"]
 	if prop["kind"] == "lamp":
-		art = String(LampArt.LOOKS[PropsLayer.look_of(past, prop["cell"])]) + "_off"
+		art = String(LampArt.LOOKS[PropsLayer.lamp_look(past, prop["cell"])]) + "_off"
 	var sprite := WorldArt.sprite("things", art)
 	sprite.position = Vector2(HamletArt.cells_wide(prop["art"]) * TILE / 2.0, 0)
 	root.add_child(sprite)

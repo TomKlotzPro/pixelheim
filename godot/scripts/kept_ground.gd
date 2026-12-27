@@ -13,7 +13,7 @@ extends RefCounted
 ## them out ahead a few rows a frame (`working`, on a Slicer): a cold
 ## Ashenreach is some sixty frames of 3 ms in the browser (PR #338), so the
 ## seven maps under the Reach's sky are worked out early in the session,
-## long before the hero reaches an edge. The props, the village far off and
+## long before the hero reaches an edge. The props, the village past its gate and
 ## the field's blocking scatter, the slow parts of planning a map, are kept
 ## the same way (props, skyline, solid), and so are its woods, the slowest
 ## part of drawing one (woods: the Deepwood's 25 ms of 33, PIX-360).
@@ -127,6 +127,7 @@ var _fingerprint := 0
 ## column's water above the row reached.
 var _data: MapData
 var _look: Dictionary
+var _village := {}
 var _pad := 0
 var _ring := 0
 var _across := 0
@@ -160,7 +161,7 @@ static var _kept := {}
 ## The same drawing -> where its patches may grow (Gathering.decks), and
 ## what that was worked out from.
 static var _decks := {}
-## The same drawing -> its props, its village far off, its blocking
+## The same drawing -> its props, its village past the gate, its blocking
 ## scatter and the packs' camps: {"fingerprint", "value"} each (props,
 ## skyline, solid, camps).
 static var _props := {}
@@ -172,7 +173,7 @@ static var _camps := {}
 static var _crowns_on := {}
 
 
-## `data`'s ground as drawn (`look`: the village far off drawn in on the
+## `data`'s ground as drawn (`look`: the village drawn in past its gate on the
 ## overworld), `pad` corners on past its edges: kept, or worked out now.
 static func of(data: MapData, look: Dictionary, pad: int) -> KeptGround:
 	var kept := kept_for(data, look, pad)
@@ -203,6 +204,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	kept._fingerprint = _fingerprint_of(data, look, pad)
 	kept._data = data
 	kept._look = look
+	kept._village = skyline(data) if data.id in PunyTerrain.SKYLINE_MAPS else {}
 	kept._pad = pad
 	kept.corner = Vector2i(-pad, -pad)
 	kept.width = data.size.x + 1 + 2 * pad
@@ -271,7 +273,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_meadow_trails", Meadow.TRAILS.get(data.id, []).size(), func(i: int) -> void: Meadow.wear(kept.meadow_image, data.id, i, kept._ring))
 	slices.add_each("kept_detail", cell_slices, func(i: int) -> void: kept._detail_rows(i * ROWS_A_SLICE))
 	# The edges of its roads and streets (PIX-404).
-	var shaping := RoadShape.new(look, kept._beyond, data.size, RoadShape.WANDERS.has(data.id))
+	var shaping := RoadShape.new(look, kept._beyond, data.size, RoadShape.WANDERS.has(data.id), kept._village.get("block", Rect2i()))
 	slices.add_each("kept_roads", ceili(shaping.read_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
 		shaping.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
 	slices.add_each("kept_road_shape", ceili(shaping.draw_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
@@ -318,6 +320,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		# Done: kept, and what it was worked out from let go.
 		kept._data = null
 		kept._look = {}
+		kept._village = {}
 		kept._tiles = PackedStringArray()
 		kept._terrain = PackedStringArray()
 		_kept[data.id + data.variant] = kept)
@@ -371,9 +374,13 @@ func _detail_rows(from: int) -> void:
 	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y)):
 		for x in _data.size.x:
 			var cell := Vector2i(x, y)
-			var kind := Scatter.detail(_look, cell, _data.regions.get(cell, ""))
+			# Past the village's gate, the town's own (Skyline).
+			var inside: bool = not _village.is_empty() and _village["ground"].has(cell)
+			var look: Dictionary = _village["look"] if inside else _look
+			var at := cell - Skyline.TOWN_AT if inside else cell
+			var kind := Scatter.detail(look, at, _data.regions.get(cell, ""))
 			if kind != "":
-				details[cell] = GroundDetail.coords(kind, Scatter.detail_variant(_look, cell))
+				details[cell] = GroundDetail.coords(kind, Scatter.detail_variant(look, at))
 
 
 ## The rock and the sea on the ring's cells (rock_image), and how deep it is
@@ -711,11 +718,26 @@ static func _camps_print(data: MapData) -> int:
 	return hash([data.grid.hash(), data.regions.hash(), data.covered.hash(), data.portals.hash(), data.spawn])
 
 
-## The village far off on `data` (Skyline.plan) for the town grown through
-## `done`, with `ruins` still burnt: kept while the town doesn't change.
-static func skyline(data: MapData, done: Array, ruins: Array) -> Dictionary:
-	return _keep(_skylines, data.id + data.variant, hash([data.grid.hash(), done, ruins]),
-		func() -> Dictionary: return Skyline.plan(data.grid, MapData.load_tiered("town", done, 1), ruins))
+## The village past its gate on `data` (Skyline.plan), from the town as its own
+## map plans it now: kept while the town doesn't change, read only.
+static func skyline(data: MapData) -> Dictionary:
+	var slices := Slicer.new()
+	skyline_working(data, slices)
+	slices.finish()
+	return _skylines[data.id + data.variant]["value"]
+
+
+## The same, kept already, or worked out by `slices`, a part of the town at a
+## time: 10 ms of a frame when the Reach is drawn beside the hero.
+static func skyline_working(data: MapData, slices: Slicer) -> void:
+	var age := GameState.town_tier()
+	var wishes := Town.wishes_standing(GameState.settlement, Gathering.day_of(GameState.world.steps))
+	var fingerprint := hash([data.grid.hash(), Town.done_projects(GameState.settlement), age, wishes])
+	if int(_skylines.get(data.id + data.variant, {}).get("fingerprint", 0)) == fingerprint:
+		return
+	var town := SettlementsLayer.plan_town(slices)
+	slices.add("town_seen", func() -> void:
+		_skylines[data.id + data.variant] = {"fingerprint": fingerprint, "value": Skyline.plan(data.grid, town[0], age)})
 
 
 ## The field decor that blocks on `data` (Scatter.solid), around the cells

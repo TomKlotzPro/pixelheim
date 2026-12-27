@@ -4,7 +4,7 @@ extends Feature
 ## report's farmland=, its row beside this script and its flows in
 ## tools/flows.d/farmland.txt. The plan is Farmland's, laid by MapView with
 ## the settlements' dressing (Hamlet.plan's `grown`) and drawn by its layer;
-## the pastures' animals are FarmAnimals'.
+## the animals are FarmAnimals'.
 
 
 # --- The report's fields, by name ---------------------------------------------

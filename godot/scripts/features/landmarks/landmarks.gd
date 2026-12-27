@@ -168,10 +168,10 @@ const WATER := "~"
 ## Where each stands, by the cell of its top-left letter.
 const PLACES := {
 	"overworld": [
-		["pond", Vector2i(26, 38)], ["birches", Vector2i(8, 44)], ["boulders", Vector2i(3, 48)], ["croft", Vector2i(28, 49)],
-		["oak", Vector2i(18, 52)], ["copse", Vector2i(33, 57)], ["kite", Vector2i(31, 45)], ["felled", Vector2i(18, 57)], ["stones", Vector2i(2, 52)],
-		["oak", Vector2i(64, 42)], ["lupins", Vector2i(66, 46)], ["boulders", Vector2i(74, 45)], ["pond", Vector2i(84, 47)],
-		["birches", Vector2i(77, 52)], ["croft", Vector2i(64, 55)], ["felled", Vector2i(75, 57)], ["copse", Vector2i(86, 37)],
+		["pond", Vector2i(26, 38)], ["birches", Vector2i(8, 44)], ["boulders", Vector2i(3, 48)], ["croft", Vector2i(25, 49)],
+		["oak", Vector2i(18, 52)], ["kite", Vector2i(29, 46)], ["felled", Vector2i(18, 57)], ["stones", Vector2i(2, 52)],
+		["oak", Vector2i(67, 43)], ["lupins", Vector2i(66, 46)], ["poppies", Vector2i(74, 45)], ["pond", Vector2i(84, 47)],
+		["birches", Vector2i(77, 52)], ["croft", Vector2i(68, 55)], ["thicket", Vector2i(76, 57)], ["copse", Vector2i(86, 37)],
 		["scarecrow", Vector2i(82, 55)], ["well", Vector2i(87, 53)],
 		# The old roads' own: a candle at the fork, a seat for who waits for the
 		# coach, a milestone on each, and a cart nobody came back for.

@@ -30,9 +30,10 @@ func build(view: MapView, slices: Slicer) -> void:
 		return
 	var seen := {"feet": 0, "walls": 0, "lights": PackedVector2Array(), "flames": [], "solid": {}}
 	slices.add("nightshadows_walls", func() -> void:
-		var near := view.data.id not in PunyTerrain.SKYLINE_MAPS
-		var solid := NightShadows.solid(view.data.grid, view.outdoor_props.get("drawn", {}),
-			MapHouses.houses(view.data.grid).map(func(house: Dictionary) -> Rect2i: return house["rect"]) if near else [])
+		# As drawn: the village past its gate, not the overworld's block of roof.
+		var grid := view.look() if not view.skyline.is_empty() else view.data.grid
+		var solid := NightShadows.solid(grid, view.outdoor_props.get("drawn", {}),
+			MapHouses.houses(grid).map(func(house: Dictionary) -> Rect2i: return house["rect"]))
 		seen["solid"] = solid
 		seen["walls"] = _walls(view, solid)
 		seen["lights"] = _flames(view, solid, seen["flames"]))
@@ -55,8 +56,7 @@ func build(view: MapView, slices: Slicer) -> void:
 
 
 ## An occluder round each block of the map's cells that block a light
-## (NightShadows.solid): how many. The village far off (the Reach's block
-## of roofs) is one block; a town's houses block by their feet.
+## (NightShadows.solid): how many. A town's houses block by their feet.
 static func _walls(view: MapView, solid: Dictionary) -> int:
 	var loops := NightShadows.outlines(solid)
 	for loop in loops:

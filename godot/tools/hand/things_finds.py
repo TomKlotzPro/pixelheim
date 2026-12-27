@@ -317,29 +317,6 @@ def ash_stones(n):
     return done(c, 9)
 
 
-def far_burnt(n):
-    """A burnt house from a long way off: two beams across each other; a post still up; the hearth."""
-    c, yy, xx = canvas(26, 22)
-    if n == 0:
-        lay(c, rod, [(5, 14), (17, 10)], 1, 'char', 1); lay(c, rod, [(7, 9), (14, 15)], 1, 'char', 1); c.line(8, 9, 11, 12, C('char', 3)); c.line(6, 13, 9, 12, C('char', 3))
-    if n == 1:
-        lay(c, rod, [(4, 15), (12, 14)], 1, 'char', 1); lay(c, lambda q: (q.rect(12, 6, 13, 15, C('char', 1)), q.rect(12, 7, 12, 14, C('char', 3)), q.dot(13, 5, C('char', 2)))); c.line(5, 14, 9, 14, C('char', 3))
-    if n == 2:
-        for pts, t in (([(4, 14), (4, 10), (8, 8), (10, 14)], 3), ([(9, 14), (10, 8), (13, 7), (15, 14)], 3), ([(14, 15), (15, 11), (18, 11), (19, 15)], 3)):
-            lay(c, chip, pts, 'ash', t)
-    return done(c, 11.5)
-
-
-def far_well():
-    """The square's, from the fields: a ring of stone under a bit of roof."""
-    c, yy, xx = canvas(22, 24)
-    c.rect(7, 14, 15, 17, C(S, 2)); c.rect(7, 14, 9, 17, C(S, 3)); c.rect(14, 14, 15, 17, C(S, 1)); c.rect(7, 13, 15, 13, C(S, 4)); c.rect(9, 14, 13, 14, INK); c.rect(8, 16, 10, 16, C(S, 1)); c.rect(12, 16, 13, 16, C(S, 1))
-    c.rect(8, 9, 14, 12, INK); c.rect(7, 8, 7, 12, C('oak', 3)); c.rect(15, 8, 15, 12, C('oak', 2)); c.rect(9, 12, 13, 12, C(S, 1))
-    lay(c, lambda q: solid(q, poly(24, 22, [(8, 4), (14, 4), (18, 9), (4, 9)]), 'slate', 3, 1))
-    ink(c)
-    return done(c, 11)
-
-
 # ------------------------------------------------------------------ what a road and an oak keep
 
 def spyglass():
@@ -384,8 +361,8 @@ def oak_door():
 
 def pieces():
     p = {'find_' + name: piece for name, piece in {**wild(), **left(), **sought()}.items()}
-    p['far_well'], p['spyglass'], p['oak_door'] = far_well(), spyglass(), oak_door()
+    p['spyglass'], p['oak_door'] = spyglass(), oak_door()
     p['cheese'] = done([rolling(n * np.pi / 4) for n in range(8)], 11)
     for n in range(3):
-        p['ash_stone_%d' % (n + 1)], p['far_burnt_%d' % (n + 1)] = ash_stones(n), far_burnt(n)
+        p['ash_stone_%d' % (n + 1)] = ash_stones(n)
     return p

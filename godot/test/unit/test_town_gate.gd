@@ -3,10 +3,10 @@ extends GutTest
 ## bizarre à l'intérieur du village et l'entrée est pas claire ni la
 ## sortie"): one wall round the village, not two; its gate three wide like
 ## the Reach's passes, between two towers, torches either side, the road
-## running on through it; the same gatehouse in town and on the village
-## seen small from the Reach; scorched while the ruins stand; the ways
-## through it land on the open road facing away from it; and a save from
-## before wakes inside the walls. Pure: none of it needs the paid art.
+## running on through it, scorched while the ruins stand; the ways through it
+## land on the open road facing away from it; and a save from before wakes
+## inside the walls. The same gatehouse from the Reach: test_skyline. Pure:
+## none of it needs the paid art.
 
 const GATE := [Vector2i(39, 2), Vector2i(40, 2), Vector2i(41, 2)]
 const REACH_GATE := [Vector2i(47, 42), Vector2i(48, 42), Vector2i(49, 42)]
@@ -123,16 +123,6 @@ func test_no_lamp_stands_behind_the_gatehouse() -> void:
 		for cell: Vector2i in town.grid:
 			if town.grid[cell] == "lamp":
 				assert_false(Rect2i(37, 0, 7, 4).has_point(cell), "age %d: the lamp at %s is seen" % [age, cell])
-
-
-func test_the_same_gatehouse_in_town_and_from_the_reach() -> void:
-	for ashen: bool in [false, true]:
-		var inside: Dictionary = Rampart.plan(MapData.load_by_id("town").grid, "town", ashen)["gates"][0]
-		var done := Town.projects_through(0 if ashen else 1)
-		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
-		var ring: Dictionary = Skyline.plan(MapData.load_by_id("overworld").grid, _town(0 if ashen else 1), ruins)["rampart"]["gates"][0]
-		assert_eq(ring["piece"], inside["piece"], "the same picture (ashen: %s)" % ashen)
-		assert_eq(ring["cells"].size(), inside["cells"].size(), "as wide")
 
 
 func test_ulla_keeps_the_gate_beside_it_not_in_it() -> void:

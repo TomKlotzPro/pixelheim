@@ -91,7 +91,8 @@ func _calm(image: Image, cell: Vector2i) -> float:
 ## The Reach's long roads wander (PIX-397, RoadShape.WANDERS): the mask's
 ## alpha keeps whether the road meets open ground (its top bit) and carries
 ## how far it may wander (its low seven bits): all of it along a straight
-## lane, none by its end or round a turn (PIX-404's shape).
+## lane, none by its end or round a turn (PIX-404's shape), nor in the
+## village's streets, which run as they do inside its gate.
 func test_where_roads_wander_only_a_straight_lane() -> void:
 	for ground: String in ["ash", "grass"]:
 		var lane := RoadShape.image_of(_field(_rect(Vector2i(0, 4), Vector2i(11, 5)), ground), _past(ground, [4, 5]), Vector2i(12, 12), true)
@@ -99,6 +100,9 @@ func test_where_roads_wander_only_a_straight_lane() -> void:
 			assert_almost_eq(_calm(lane, cell), 1.0, 0.01, "a straight lane wanders at %s" % cell)
 			assert_gte(_texel(lane, cell).a, 0.5, "and the ground follows it at %s" % cell)
 		assert_eq(_calm(lane, Vector2i(11, 4)), 0.0, "not by its end")
+		var streets := RoadShape.image_of(_field(_rect(Vector2i(0, 4), Vector2i(11, 5)), ground), _past(ground, [4, 5]), Vector2i(12, 12), true, Rect2i(4, 2, 4, 5))
+		assert_eq([_calm(streets, Vector2i(5, 6)), roundf(_calm(streets, Vector2i(3, 4)))], [0.0, 1.0], "nor in the village's streets")
+		assert_eq([_texel(streets, Vector2i(5, 4)).b8 & 64, _texel(streets, Vector2i(2, 4)).b8 & 64], [0, 64], "where no grass takes between the wheels either")
 		assert_lt(_texel(lane, Vector2i(3, 9)).a, 0.5, "away from it the ground is the cell's")
 		var bend := _rect(Vector2i(0, 4), Vector2i(5, 5)) + _rect(Vector2i(4, 6), Vector2i(5, 11))
 		var turn := RoadShape.image_of(_field(bend, ground), _past(ground, [4, 5]), Vector2i(12, 12), true)

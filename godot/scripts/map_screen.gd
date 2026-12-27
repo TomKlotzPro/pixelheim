@@ -7,7 +7,7 @@ extends Screen
 ## here. Pauses the world.
 ## Every map the hero has found is a page: left and right turn them in the
 ## world's order, the title names each, the page names its regions and its
-## ways to other places, and the Ashenreach shows the village small inside its
+## ways to other places, and the Ashenreach shows the village inside its
 ## walls, as the overworld draws it. The Reach is one page: the Ashenreach and
 ## each region found round it drawn together where the plane puts them, every
 ## mark at its map's offset; the village, the rooms and the caves keep their

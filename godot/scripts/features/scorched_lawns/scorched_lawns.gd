@@ -43,7 +43,9 @@ static func burnt(ruins: Array[Dictionary]) -> Dictionary:
 
 
 func plan(view: MapView, slices: Slicer) -> void:
-	if view.data.id != MAP:
+	# From the Reach's road too, on what's seen past its gate (Skyline).
+	var seen := view.data.id in PunyTerrain.SKYLINE_MAPS
+	if view.data.id != MAP and not seen:
 		return
 	slices.add("plan_scorched", func() -> void:
 		var lawns := burnt(Town.ruins(Town.done_projects(GameState.settlement)))
@@ -52,10 +54,12 @@ func plan(view: MapView, slices: Slicer) -> void:
 		view.burnt_lawns = Image.create(view.data.size.x, view.data.size.y, false, Image.FORMAT_R8)
 		view.outdoor_props = view.outdoor_props.duplicate()
 		view.outdoor_props["flat"] = (view.outdoor_props["flat"] as Dictionary).duplicate()
-		for cell: Vector2i in lawns:
-			if not view.data.grid.has(cell):
+		var land: Dictionary = view.skyline["ground"] if seen else view.data.grid
+		for lawn: Vector2i in lawns:
+			var cell := lawn + (Skyline.TOWN_AT if seen else Vector2i.ZERO)
+			if not land.has(cell):
 				continue
-			view.burnt_lawns.set_pixelv(cell, Color(lawns[cell], 0, 0))
-			if lawns[cell] > BARE and view.data.grid[cell] in LAWN:
+			view.burnt_lawns.set_pixelv(cell, Color(lawns[lawn], 0, 0))
+			if lawns[lawn] > BARE and land[cell] in LAWN:
 				view.bare[cell] = true
 				view.outdoor_props["flat"].erase(cell))
