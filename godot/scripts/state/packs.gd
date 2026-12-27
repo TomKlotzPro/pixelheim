@@ -218,7 +218,7 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 	var rest: Array[int] = []
 	for i in spots.size():
 		# Within a pixel, not is_equal_approx's relative hair: far out on a big
-		# map float32 misses that now and then (the ring's radii, 11 and 28, are
+		# map float32 misses that now and then (the ring's radii, 11 and 34, are
 		# far apart).
 		if i < mini(last.size(), was.size()) and last[i] != hero and absf(was[i].distance_to(hero) - spots[i].distance_to(hero)) < 1.0:
 			out[i] = last[i]

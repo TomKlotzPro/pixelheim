@@ -359,8 +359,8 @@ func died() -> void:
 				var half: Node = world.foes.spawn_of(enemy, Tricks.small(enemy.fighter, trick), at)
 				# The blow that burst it doesn't sweep them up as they come out.
 				half.burst_out(BURST_SECONDS)
-				# They come at the hero after the "!" and the hop, as any foe
-				# (one far below them runs on its own).
+				# They come at the hero after a hop, as any foe (one far below
+				# them runs on its own).
 				if not EnemyFlight.flees_from(half.fighter, GameState.hero.level, half.flight.held_to_fight()):
 					half.notice()
 		"snatch":
@@ -1135,7 +1135,7 @@ func _go_under() -> void:
 		if world.map.is_walkable(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
 			_land = spot
 			break
-	_mark = Telegraph.mark(world, Telegraph.circle(_land, float(trick["radius"]) * TILE), left, _burst)
+	_mark = Telegraph.mark(world, Telegraph.circle(_land, float(trick["radius"]) * TILE + Reach.wider(enemy.fighter)), left, _burst)
 	# Laid after its ring, so the mound lies over the ring and still under the hero.
 	Telegraph.under_actors(world, _mound)
 	_mound.global_position = enemy.global_position

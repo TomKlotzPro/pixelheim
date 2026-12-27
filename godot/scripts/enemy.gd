@@ -269,7 +269,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var from := global_position
 	_move()
-	stance.hold_off(from)
+	stance.hold_off(from, delta)
 	if shove != Vector2.ZERO:
 		# Shoved, it still faces (and walks) the way it meant to.
 		velocity = walk
@@ -352,7 +352,7 @@ func _show_step(from: Vector2, delta: float) -> void:
 	# Let a bite, a roar or a hurt finish before walking resumes.
 	if not sprite.animation.begins_with("windup") and sprite.is_playing() and not sprite.sprite_frames.get_animation_loop(sprite.animation):
 		return
-	if velocity.length() > 1:
+	if velocity.length() > 1 or stance.gave:
 		gait.walk(facing, (global_position - from).length(), delta)
 	elif gait.rest(delta) or not gait.walking:
 		play("idle")
@@ -392,7 +392,10 @@ func _alerted() -> void:
 	alert_left = float(Packs.rules()["windUpSeconds"])
 	world.foes.on_enemy_noticed(self)
 	play("idle")
-	drawing.alert(alert_left)
+	# Not over a slime's halves: they come out into a fight already on, and
+	# their marks piled up on it.
+	if not fighter.get("small", false):
+		drawing.alert(alert_left)
 	var hop := sprite.create_tween()
 	var rest := sprite.position
 	hop.tween_property(sprite, "position:y", rest.y - 5, alert_left * 0.4).set_ease(Tween.EASE_OUT)

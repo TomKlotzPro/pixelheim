@@ -16,10 +16,10 @@ func _swing(attack: String, spots: Array[Vector2], facing := Vector2.RIGHT) -> A
 	return Reach.struck(Vector2.ZERO, facing, spots, radii, Reach.swing(attack))
 
 
-func _cast(entry: Dictionary, spots: Array[Vector2]) -> Array[int]:
+func _cast(entry: Dictionary, spots: Array[Vector2], wide := BODY) -> Array[int]:
 	var radii: Array[float] = []
 	for spot in spots:
-		radii.append(BODY)
+		radii.append(wide)
 	return Reach.targets(Vector2.ZERO, Vector2.RIGHT, spots, radii, entry)
 
 
@@ -96,7 +96,10 @@ func test_an_area_skill_strikes_its_area() -> void:
 	var sweep := {"reach": "sweep", "area": true}
 	var ring: Dictionary = Packs.rules()["ring"]
 	var waits := Vector2(float(ring["far"]), 0)
-	assert_eq(_cast(sweep, [Vector2(float(ring["near"]), 0), waits.rotated(TAU / 3.0), waits.rotated(-TAU / 3.0), Vector2(3 * CELL, 0)]), [0, 1, 2], "a sweep: every foe round the hero, none beyond")
+	var narrowest := INF
+	for id: String in Bestiary._data()["monsters"]:
+		narrowest = minf(narrowest, Enemy.body_of(Bestiary.spawn(id)).x / 2.0)
+	assert_eq(_cast(sweep, [Vector2(float(ring["near"]), 0), waits.rotated(TAU / 3.0), waits.rotated(-TAU / 3.0), Vector2(3 * CELL, 0)], narrowest), [0, 1, 2], "a sweep: every foe round the hero, none beyond")
 	var nova := {"reach": "burst", "area": true}
 	assert_eq(_cast(nova, [Vector2(2 * CELL, 0), Vector2(0, -2 * CELL), Vector2(4 * CELL, 0)]), [0, 1], "a burst round the hero")
 	var volley := {"reach": "ranged", "area": true}
