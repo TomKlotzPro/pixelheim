@@ -74,6 +74,14 @@ var _bounds := Rect2()
 var _held := Rect2()
 ## How fast the bounds ease to new ones, per second.
 const BOUNDS_EASE := 6.0
+## The hero has just walked onto this map (walk_over): the bounds close behind
+## them at BOUNDS_WALK world pixels a second at most, no faster than they walk,
+## so the view goes on following them as if there were no line; and it goes
+## after them at `_pace` at most, which picks up by PICK_UP a second.
+const BOUNDS_WALK := 90.0
+const PICK_UP := 400.0
+var _walked := false
+var _pace := INF
 
 
 func _ready() -> void:
@@ -107,6 +115,7 @@ func set_bounds(rect: Rect2, cut := true) -> void:
 	_bounds = rect
 	if cut or not _held.has_area():
 		_held = rect
+		_walked = false
 	_hold()
 	camera.reset_smoothing()
 
@@ -151,12 +160,14 @@ static func south_edge(bottom: float, dock: float, zoom: float) -> float:
 ## own and landing on the wanted one once within half a pixel.
 func _ease_bounds(delta: float) -> void:
 	if _held == _bounds:
+		_walked = false
 		return
 	var step := 1.0 - exp(-BOUNDS_EASE * delta)
+	var most := BOUNDS_WALK * delta if _walked else INF
 	var from := [_held.position.x, _held.position.y, _held.end.x, _held.end.y]
 	var to := [_bounds.position.x, _bounds.position.y, _bounds.end.x, _bounds.end.y]
 	for i in 4:
-		from[i] = lerpf(from[i], to[i], step)
+		from[i] += clampf((to[i] - from[i]) * step, -most, most)
 		if absf(from[i] - to[i]) < 0.5:
 			from[i] = to[i]
 	_held = Rect2(from[0], from[1], from[2] - from[0], from[3] - from[1])
@@ -180,6 +191,24 @@ func shift(by: Vector2) -> void:
 		return
 	_hero_px += (by * camera.zoom.x * stretch()).round()
 	camera.global_position += by
+	_hold()
+
+
+## The hero walked on through the village's gate, the world moved by `by` under
+## them (`shift`) and held in `rect` from now on (Arrival._walk_over): the view
+## stays where it stood, whatever `rect` holds of it, and goes after them from
+## there.
+func walk_over(by: Vector2, rect: Rect2) -> void:
+	var half := Touch.view_size(world) / 2.0 / camera.zoom.x
+	var seen := view_centre() + by
+	shift(by)
+	_pace = (_hero_tick_to + Vector2(0, frame_lift()) - _camera_at).length() * CAMERA_EASE
+	camera.global_position = seen
+	_camera_at = seen
+	_lag_shown = Vector2.INF
+	_bounds = rect
+	_held = rect.merge(Rect2(seen - half, half * 2.0))
+	_walked = true
 	_hold()
 
 
@@ -208,6 +237,7 @@ func cut() -> void:
 	_punch = Vector2.ZERO
 	_look_up = 0.0
 	_lag_shown = Vector2.INF
+	_pace = INF
 	if camera != null:
 		_camera_at = player.position + Vector2(0, frame_lift())
 		camera.global_position = _camera_at
@@ -239,7 +269,11 @@ func _follow_hero(delta: float) -> void:
 	var drawn := _hero_tick_from.lerp(_hero_tick_to, Engine.get_physics_interpolation_fraction())
 	drawn.y += frame_lift()
 	_punch = _punch.lerp(Vector2.ZERO, 1.0 - exp(-PUNCH_EASE * delta))
-	_camera_at = _camera_at.lerp(drawn, 1.0 - exp(-CAMERA_EASE * delta))
+	var closer := (drawn - _camera_at) * (1.0 - exp(-CAMERA_EASE * delta))
+	if closer.length() <= _pace * delta:
+		_pace = INF
+	_camera_at += closer.limit_length(_pace * delta)
+	_pace += PICK_UP * delta
 	var pixels_per_unit := camera.zoom.x * stretch()
 	var hero_px := (drawn * pixels_per_unit).round()
 	var lag := ((drawn - _camera_at) * pixels_per_unit).round()

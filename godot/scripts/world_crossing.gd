@@ -11,13 +11,18 @@ extends Node
 
 ## How long the dark takes to fall over the place left.
 const DOOR_FADE := 0.15
+## The longest the hero is walked for, in and out of the village's gate.
+const WALK_TICKS := 60
 
 var world: World
 ## A change of place is under way.
 var passing := false
 ## How the last change of scene looked: "dissolve", "dark", "seamless" (over
-## a line), or "cut" (with reduced motion); the harness reports it (`fades`).
+## a line), "gate" (on through the village's), or "cut" (with reduced
+## motion); the harness reports it (`fades`).
 var scene_change := ""
+## The place last left through the gate, while any of it still shows.
+var _behind: PlaceLeft
 ## Whether something covers the whole screen for the arrival about to come
 ## (a dissolve's held picture, a door's dark, Loading's): that arrival takes
 ## it and its four frames (Arrival.enter_map).
@@ -50,8 +55,8 @@ func _draw_first(arrival: Vector2i) -> void:
 
 
 ## One way to change place: the hero comes to `place` at `arrival` the way
-## `how` says (Passage: DOOR, DARK, CUT, SEAMLESS, REDRAW), and that way
-## decides what arriving does (Passage.DOES) - so a map drawn again round
+## `how` says (Passage: DOOR, DARK, CUT, SEAMLESS, REDRAW, GATE), and that
+## way decides what arriving does (Passage.DOES) - so a map drawn again round
 ## the hero is no door. `place` is a map read as the town has grown
 ## (World.load_map); a hand-over's is the map drawn beside the hero's
 ## (Neighbours), a redraw's the hero's own map read again, `arrival` their
@@ -73,6 +78,11 @@ func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> b
 	# and lanterns back: under one, the town drawn again is come to again.
 	if how == Passage.REDRAW and (world.map == null or place.id != world.map.id or GameState.progression.prologue != Prologue.DONE or world.night.running()):
 		how = Passage.CUT
+	if how == Passage.GATE:
+		if walks_through():
+			place = world.arrival.past_the_gate(place)
+		else:
+			how = Passage.DOOR
 	var there := [false]
 	var arrive := func() -> void:
 		if turning.is_valid():
@@ -89,6 +99,9 @@ func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> b
 			# (Arrival.ahead_whole), and `arrive` shows it.
 			world.arrival.draw_ahead(place, arrival)
 			await _through_door(arrive, how == Passage.DARK)
+		Passage.GATE:
+			world.arrival.draw_ahead(place, arrival, true)
+			await _through_gate(arrive, place, arrival)
 		_:
 			# At once, but for a world started over under Loading's dark.
 			await arrive.call()
@@ -122,6 +135,69 @@ func _through_door(then: Callable, down := false) -> void:
 		picture.set_process(true)
 	if world.player != null:
 		world.player.modulate.a = 1.0
+
+
+## Whether the village's gate is walked through with nothing changed for the
+## eye: not where nothing fades (a cut), nor on the story's two nights, which
+## set their own scene as the village is come to.
+func walks_through() -> bool:
+	return _fades() and GameState.progression.prologue == Prologue.DONE and not world.night.running()
+
+
+## Whether `cell` of the hero's map is the village's gate, and it is walked
+## through.
+func gate_at(cell: Vector2i) -> bool:
+	return Skyline.moved(world.map.id, String(world.map.portals.get(cell, {}).get("mapId", ""))) != Vector2.ZERO and walks_through()
+
+
+## On through the village's gate to `place`. What stands either side of it is
+## drawn on both maps, where it stands (Skyline), so there is nothing to hide:
+## the hero walks on, the place left melts into the new one (PlaceLeft) and
+## the view goes on after them (CameraRig.walk_over). Their steps through are
+## made for them, out to the row they arrive on: whoever let go of the keys
+## under the arch would stand in a door.
+func _through_gate(then: Callable, place: MapData, arrival: Vector2i) -> void:
+	if passing:
+		return
+	passing = true
+	scene_change = "gate"
+	var hero := world.player
+	var by := Skyline.moved(world.map.id, place.id)
+	var way := Vector2(0.0, -signf(by.y))
+	# Whole in under the arch first, their feet clear of either map's walls.
+	var arch := Rect2(Vector2(world.player_cell * World.TILE), Vector2.ONE * World.TILE)
+	await _walk_until(way, func() -> bool:
+		var foot := hero.position.y + Player.BODY_AT.y
+		return foot - Player.BODY.y / 2.0 >= arch.position.y and foot + Player.BODY.y / 2.0 <= arch.end.y)
+	if not world.arrival.drawn_ahead():
+		hero.set_physics_process(false)
+		hero.drawing.play("idle")
+		await world.arrival.ahead_whole()
+		hero.set_physics_process(true)
+	hero.scripted_dir = way
+	var left := PlaceLeft.hold(world)
+	if left != null:
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if is_instance_valid(_behind):
+			_behind.queue_free()
+		_behind = left
+		left.lay(by, Rect2(Vector2.ZERO, Vector2(place.size * World.TILE)))
+	await _under_cover(then)
+	passing = true
+	await _walk_until(way, func() -> bool: return (MapView.center(arrival).y - hero.position.y) * way.y <= 0.0)
+	hero.scripted_dir = Vector2.ZERO
+	passing = false
+
+
+## The hero walked `way`, whatever the keys say, until `there` or as long as
+## WALK_TICKS.
+func _walk_until(way: Vector2, there: Callable) -> void:
+	for _tick in WALK_TICKS:
+		if there.call() or world.player.dead:
+			return
+		world.player.scripted_dir = way
+		await get_tree().physics_frame
 
 
 ## The hero out of the picture the dissolve holds (or they are seen standing

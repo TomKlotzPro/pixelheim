@@ -1,8 +1,8 @@
 extends GutTest
 ## One way to change place (PIX-500): world.go comes to a place the way it
 ## is told (Passage: a door, the dark, a cut, the Reach's hand-over, the
-## hero's own map drawn again), and each way does of a door's work only its
-## own. Until then every map was entered one way, so a town drawn again
+## hero's own map drawn again, the village's gate), and each way does of a
+## door's work only its own. Until then every map was entered one way, so a town drawn again
 ## round the hero (back from the board, a hub grown by the post, Lantern
 ## Night's stalls) played the door's sound, freed every foe, ended the
 ## hero's ailments, saved and cut the camera.
@@ -17,6 +17,7 @@ const ROWS := {
 	Passage.CUT: "sound foes ailments placed save name arrival news fade",
 	Passage.SEAMLESS: "foes save name arrival",
 	Passage.REDRAW: "news fade",
+	Passage.GATE: "foes ailments save name arrival news",
 }
 const HERE := Vector2i(3, 3)
 const THERE := Vector2i(7, 5)
@@ -30,6 +31,9 @@ var _cast := {}
 
 
 class Hero extends "res://test/bare_hero.gd":
+	func _physics_process(_delta: float) -> void:
+		position += scripted_dir * 60.0
+
 	func face(to: Vector2) -> void:
 		facing = to
 
@@ -50,6 +54,9 @@ class SpyRig extends CameraRig:
 		bounds_cut.append(at_once)
 
 	func shift(_by: Vector2) -> void:
+		shifted += 1
+
+	func walk_over(_by: Vector2, _rect: Rect2) -> void:
 		shifted += 1
 
 	func in_view(_at: Vector2, _margin := 0.0) -> bool:
@@ -83,6 +90,9 @@ class SpyHud extends Hud:
 
 class SpySoundscape extends Soundscape:
 	var refreshed := 0
+
+	func place_at(map: MapData, _cell: Vector2i) -> String:
+		return map.id
 
 	func listen_again() -> void:
 		pass
@@ -207,13 +217,25 @@ class ModeWorld extends "res://scripts/world.gd":
 class SpyArrival extends Arrival:
 	var built_over := Ways.NOWHERE
 
-	func draw_ahead(_place: MapData, _arrival: Vector2i) -> void:
+	func draw_ahead(_place: MapData, _arrival: Vector2i, _waits := false) -> void:
 		pass
 
 	func _draw_map(next: MapData, arrival: Vector2i) -> Vector2i:
 		(world as ModeWorld).log.append("draw")
 		world.view = MapView.new(next, world.actors)
 		return built_over if built_over != Ways.NOWHERE else arrival
+
+
+## Draws nothing ahead, and says what it was asked to.
+class NearArrival extends Arrival:
+	var asked: Array[String] = []
+
+	func draw_ahead(place: MapData, _arrival: Vector2i, waits := false) -> void:
+		asked.append(place.id)
+		_ahead = HeldAhead.new()
+		add_child(_ahead)
+		_ahead.view = MapView.new(place, world.actors)
+		_ahead.waits = waits
 
 
 func before_each() -> void:
@@ -362,7 +384,7 @@ func _row(how: int, web: bool) -> Array:
 
 
 func test_the_table_is_the_one_written_here() -> void:
-	assert_eq(Passage.DOES.size(), ROWS.size(), "five ways")
+	assert_eq(Passage.DOES.size(), ROWS.size(), "six ways")
 	for how: int in ROWS:
 		assert_eq(Passage.DOES[how], _row(how, true), Passage.NAMES[how])
 		for effect: StringName in Passage.EFFECTS:
@@ -382,34 +404,47 @@ func test_each_way_does_its_own_of_a_doors_work() -> void:
 			_saves.clear()
 			var world := _world()
 			var redraw := how == Passage.REDRAW
-			var place := _map("overworld" if redraw else "deepwood")
+			var walked := how == Passage.GATE
+			var place := _map("overworld" if redraw else "town" if walked else "deepwood")
 			if how == Passage.SEAMLESS:
 				world.neighbours.drawn["deepwood"] = {"data": place, "view": MapView.new(place, world.actors), "offset": Vector2i(20, 0)}
 			var at := HERE if redraw else THERE
 			var hero_was: Vector2 = world.player.position
 			var went: Dictionary = await _go(world, place, at, how)
-			if how == Passage.SEAMLESS:
+			if how == Passage.SEAMLESS or walked:
 				# Its save follows a moment after the line (SAVE_AFTER_S).
 				await wait_seconds(HandOver.SAVE_AFTER_S + 0.1)
 			assert_true(went["there"], "%s: there" % name)
 			assert_eq(_did(world, went), _row(how, web), "%s does this of a door's work" % name)
 			assert_eq(world.map, place, "%s: the hero's map" % name)
-			assert_eq(world.player_cell, at, "%s: and cell" % name)
+			# Through the village's gate they stand where they stood, seen from
+			# the other side, and walk on to the arrival's row.
+			var over := hero_was + Skyline.moved("overworld", "town")
+			if walked:
+				assert_eq(world.player_cell.x, floori(over.x / World.TILE), "gate: and column")
+			else:
+				assert_eq(world.player_cell, at, "%s: and cell" % name)
 			# What goes with the map as drawn, and who walks it.
 			var built := how != Passage.SEAMLESS
 			assert_eq(world.log, ["draw"] if built else [], "%s: drawn" % name)
 			assert_eq(_gone("decor"), built, "%s: the dressing of a map drawn again goes with it" % name)
 			assert_eq(_gone("escort"), not redraw, "%s: the wagon stays only with the map" % name)
-			assert_eq(world.folk.spawned, 1 if built else 0, "%s: its folk" % name)
-			assert_eq(world.foes.made, 1 if built and not redraw else 0, "%s: its packs" % name)
+			assert_eq([world.folk.spawned, world.folk.came], [1, 0] if built and not walked else [0, 1], "%s: its folk, at once or a few a frame" % name)
+			assert_eq([world.foes.made, world.foes.came], [0, 0] if redraw else [1, 0] if built and not walked else [0, 1], "%s: its packs" % name)
 			assert_eq(world.foes.hunted_at, 5.0 if redraw or not built else -100.0, "%s: the hunt" % name)
 			assert_eq(world.hud.boss_bar.let, 1 if built and not redraw else 0, "%s: a boss's bar" % name)
 			assert_eq(world.night.arrived + world.delve.arrived, 2 if built and not redraw else 0, "%s: the night's and the floor's arrival" % name)
-			assert_eq(world.hud.hinted, ["dodge"] if built and not redraw else [], "%s: the dodge taught where packs roam" % name)
+			assert_eq(world.hud.hinted, ["dodge"] if built and not redraw and not walked else [], "%s: the dodge taught where packs roam" % name)
 			assert_eq(world.neighbours.forgot, 1 if built else 0, "%s: the maps beside" % name)
 			if built:
-				assert_eq(world.camera_rig.bounds_cut, [not redraw], "%s: the camera's bounds held at once or eased" % name)
-			if redraw:
+				assert_eq(world.camera_rig.bounds_cut, [] if walked else [not redraw], "%s: the camera's bounds held at once or eased" % name)
+			if walked:
+				assert_eq(world.camera_rig.shifted, 1, "gate: the view walks over with them")
+				assert_eq(world.player.position.x, over.x, "gate: straight on")
+				assert_between(world.player.position.y, MapView.center(at).y, MapView.center(at).y + 60.0, "gate: to the arrival's row")
+				assert_eq(world.player.scripted_dir, Vector2.ZERO, "gate: their steps their own again")
+				assert_eq(world.process_mode, Node.PROCESS_MODE_INHERIT, "gate: the world never held")
+			elif redraw:
 				assert_eq(world.player.position, hero_was, "redraw: the hero where they stood")
 				assert_eq(world.hud.cards.named, [true], "redraw: the place only noted")
 			elif built:
@@ -492,6 +527,44 @@ func test_a_door_waits_on_its_map_drawn_ahead() -> void:
 		assert_false(world.crossing.passing, "%d: and the change of place is over" % how)
 		world.arrival._ahead = null
 		world.free()
+
+
+## Moved onto the other map's ground, not walked: the forty rows between the
+## two gates cost forty minutes of the day.
+func test_no_hours_go_by_in_the_gate() -> void:
+	var world := _world()
+	world.last_player_position = world.player.position
+	world.arrival._walk_over(_map("town"), Skyline.moved("overworld", "town"))
+	assert_eq(world.last_player_position, world.player.position)
+	world.free()
+
+
+## The place past the village's gate is drawn while the hero walks up to it,
+## once, and anew if the story moves on before they are through.
+func test_the_place_past_the_gate_is_drawn_as_the_hero_comes_up_to_it() -> void:
+	var world := _world()
+	world.map = MapData.load_by_id("town")
+	var gate: Vector2i = Skyline.gate(world.map)["at"]
+	var arrival := NearArrival.new()
+	arrival.world = world
+	world.add_child(arrival)
+	world.player.facing = Vector2.DOWN
+	arrival.look_ahead(gate + Vector2i(0, 40))
+	arrival.look_ahead(gate + Vector2i(0, 20))
+	assert_eq(arrival.asked, [], "far off, or walking away from it")
+	world.player.facing = Vector2.UP
+	arrival.look_ahead(gate + Vector2i(0, 20))
+	arrival.look_ahead(gate + Vector2i(0, 19))
+	assert_eq(arrival.asked, ["overworld"], "once, on the way to it")
+	var drawn := arrival._ahead.view.data
+	assert_same(arrival.past_the_gate(MapData.load_by_id("overworld")), drawn, "and shown as it was drawn")
+	GameState.progression.quests["moved_on"] = {"done": true}
+	arrival.look_ahead(gate + Vector2i(0, 18))
+	assert_eq(arrival.asked, ["overworld", "overworld"], "anew once the story has moved")
+	GameState.progression.quests["moved_again"] = {"done": true}
+	var fresh := MapData.load_by_id("overworld")
+	assert_same(arrival.past_the_gate(fresh), fresh, "or at the gate itself")
+	world.free()
 
 
 ## A door asked while a change of place is under way is dropped (false), as

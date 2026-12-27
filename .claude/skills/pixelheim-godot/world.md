@@ -43,7 +43,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 
 ## Going from one place to another
 
-- Only `world.go(place, arrival, how)` changes place. `how` is a way of `Passage`: `DOOR`, `DARK` (going underground, which `Passage.through` picks), `CUT` (a story's place), `SEAMLESS` (over a road's line) or `REDRAW` (the hero's own map drawn again round them).
+- Only `world.go(place, arrival, how)` changes place. `how` is a way of `Passage`: `DOOR`, `DARK` (going underground, which `Passage.through` picks), `CUT` (a story's place), `SEAMLESS` (over a road's line), `GATE` (through the village's gate, walked without a cut: the place past it is drawn as the hero comes up to it, `Arrival.look_ahead`) or `REDRAW` (the hero's own map drawn again round them).
 - What each way does on arriving (sound, foes made anew, save, name) is a row of `Passage.DOES`. A new thing a door does goes there, in `Arrival` and in `test_passage`.
 - Await `go` and read its answer: false means another change of place was under way and yours was dropped.
 - Crossing a road's line moves the whole world back under the hero. Remember a spot as a node in the world, or as a cell and its map: a point kept in pixels is wrong after the line.

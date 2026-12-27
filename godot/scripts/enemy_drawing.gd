@@ -527,6 +527,15 @@ static func crown_of(frames: SpriteFrames, at: Vector2, size: float) -> float:
 	return Ink.crown(frames, poses, at, Vector2.ONE * size)
 
 
+## What making a foe who looks like `art` reads off its pictures, read ahead of
+## its coming (Arrival.draw_ahead).
+static func look_over(art: Dictionary) -> void:
+	var frames := Figures.frames(art)
+	FigureArt.lit(art)
+	crown_of(frames, Vector2.ZERO, 1.0)
+	Ink.used(frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0))
+
+
 ## The colour of a boss's glow (PIX-314): its own (a named monster's tint)
 ## as a light's, toward white; fire for one without (Fafnyr).
 static func aura_color(fighter: Dictionary) -> Color:

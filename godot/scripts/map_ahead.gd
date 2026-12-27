@@ -14,10 +14,14 @@ extends Node
 ## shows it in the old one's place.
 ## It works while the tree is paused, and under a world held still (the
 ## first map of a world started over, built under Loading's dark).
+## The place past the village's gate is begun sooner, as the hero comes up to
+## it (Arrival.look_ahead), and `waits` whole till they walk through.
 
 ## Milliseconds of each frame spent drawing: with the world's own few it
 ## keeps a browser's frame near a 60 Hz one.
 const BUDGET_MS := 10.0
+## The same while the hero is still at play, on their way to the gate.
+const WALKING_MS := 4.0
 
 ## So many units a frame instead, whatever they take (the harness's
 ## `ahead`: stepped, a run lives the same frames on any machine).
@@ -40,6 +44,17 @@ var counted := 0:
 		_slices.counted = value > 0
 ## How many frames it has worked in.
 var frames := 0
+## Milliseconds of each frame it may take.
+var budget := BUDGET_MS
+## Drawn while the hero still walks the place left: asleep till it is shown,
+## or its walls would stand in their way.
+var waits := false:
+	set(value):
+		waits = value
+		view.sleep(value)
+## What it was drawn from while it `waits`: how things stood, and the place's
+## cells (Arrival.look_ahead).
+var drawn_from: Array[int] = [0, 0]
 var _slices := Slicer.new()
 
 
@@ -68,13 +83,20 @@ func _process(_delta: float) -> void:
 	if whole():
 		return
 	frames += 1
-	_slices.run(counted if counted > 0 else BUDGET_MS)
+	_slices.run(counted if counted > 0 else budget)
+	if waits:
+		view.sleep(true)
 
 
 ## One more unit of work to do ahead with the drawing (the art of who will
 ## stand in it, Arrival.draw_ahead).
 func also(kind: String, run: Callable) -> void:
 	_slices.add(kind, run)
+
+
+## What is heard at `place` (audio.json's), decoded ahead too.
+func heard(place: String) -> void:
+	Sound.warm_place(place, _slices)
 
 
 ## Whether the drawing is whole: every unit run.
@@ -86,6 +108,8 @@ func whole() -> bool:
 ## on any machine; a door asked through before its map was whole).
 func finish() -> void:
 	_slices.finish()
+	if waits:
+		view.sleep(true)
 
 
 ## Whether `node` is part of the drawing.
@@ -96,6 +120,7 @@ func holds(node: Node) -> bool:
 ## The drawing, whole and shown, and this gone: the world's to keep.
 func take() -> MapView:
 	finish()
+	waits = false
 	view.sliced = false
 	view.hidden = false
 	view.under.visible = true

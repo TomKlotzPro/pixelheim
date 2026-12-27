@@ -60,7 +60,7 @@ func use_portal(target: Dictionary) -> void:
 	var at: Variant = world.map.portals.find_key(target)
 	if at != null and Ways.kind_of(world.map, at) in ["stairs", "down", "cave"]:
 		Sound.play("stairs")
-	world.go(next, arrival, Passage.through(world.map, next), turn)
+	world.go(next, arrival, Passage.on_foot(world.map, next), turn)
 
 
 ## A boss on the hunt holds the way out: back a step, and told.
