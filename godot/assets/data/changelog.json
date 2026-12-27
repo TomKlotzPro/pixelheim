@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.490.0",
+      "date": "2026-12-27",
+      "codename": "Fresh Eyes",
+      "notes": [
+        "Come up the road and you see the village itself over its wall, at its true size: the houses you know, their lamps, and everything you have rebuilt",
+        "The square has people in it: someone at every stall, at the well, under the oak. Sela's tables fill of an evening, and at the festival there is dancing",
+        "The first night burns in earnest: smoke lit from below, ash coming down, and a pail in your hands to put the fires out",
+        "Shadows take the shape of the roofs that cast them and turn with the hours. By night, lamps burn amber and leave each thing its own colour",
+        "The Ice Cave's lake is black ice you can see down into, cracks, bubbles and all. You can see yourself in it, too",
+        "What you wear is the same on the map as in your book, down to the quill in your hat, and a great foe no longer hides you when you fight at its feet"
+      ]
+    },
+    {
       "version": "0.489.0",
       "date": "2026-12-27",
       "codename": "Snow, Ash and Sea",

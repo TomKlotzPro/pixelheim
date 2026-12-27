@@ -3669,6 +3669,10 @@ msgid "Come Home"
 msgstr "Rentrer au foyer"
 
 #: assets/data/changelog.json
+msgid "Come up the road and you see the village itself over its wall, at its true size: the houses you know, their lamps, and everything you have rebuilt"
+msgstr "De la route, on voit enfin le vrai village par-dessus son mur, à sa taille : les maisons que vous connaissez, leurs lampes et tout ce que vous avez rebâti"
+
+#: assets/data/changelog.json
 msgid "Coming back up from the Ice Cave or the cellars brings you into the room, beside the stair"
 msgstr "En remontant de la Grotte de glace ou des caves, vous revenez dans la pièce, à côté de l'escalier"
 
@@ -4695,6 +4699,10 @@ msgstr "Les listes en français gardent désormais leur espace fine avant le poi
 #: assets/data/changelog.json
 msgid "French percentages, « 0 point », « En rayon », « La forge de Hilda » and other small wording fixes"
 msgstr "Les pourcentages en français, « 0 point », « En rayon », « La forge de Hilda » et d'autres petites retouches de texte"
+
+#: assets/data/changelog.json
+msgid "Fresh Eyes"
+msgstr "Un regard neuf"
 
 #: assets/data/changelog.json
 msgid "Fresh Ground"
@@ -7221,6 +7229,10 @@ msgid "Shadows can be turned off in Options, next to Glow"
 msgstr "Les Ombres se désactivent dans les Options, à côté de Lueurs"
 
 #: assets/data/changelog.json
+msgid "Shadows take the shape of the roofs that cast them and turn with the hours. By night, lamps burn amber and leave each thing its own colour"
+msgstr "Les ombres prennent la forme des toits qui les portent et tournent avec les heures. La nuit, les lampes brûlent couleur d'ambre et laissent à chaque chose la sienne"
+
+#: assets/data/changelog.json
 msgid "Shadowstep now crosses up to four cells: the rogue fades, slips past the foe and strikes from behind"
 msgstr "Pas de l'ombre franchit désormais jusqu'à quatre cases : le voleur s'efface, passe derrière l'ennemi et frappe dans son dos"
 
@@ -8197,6 +8209,10 @@ msgid "The Ice Cave is laid with black ice: you slide straight on until somethin
 msgstr "Le verglas a gagné la Grotte de glace : on y glisse tout droit jusqu'au premier obstacle, et seule une roulade fait changer de cap"
 
 #: assets/data/changelog.json
+msgid "The Ice Cave's lake is black ice you can see down into, cracks, bubbles and all. You can see yourself in it, too"
+msgstr "Le lac de la Grotte de glace est de glace noire, si claire que le regard y plonge entre fissures et bulles. On s'y voit aussi"
+
+#: assets/data/changelog.json
 msgid "The Icefin now counts as a fresh fish wherever one is asked"
 msgstr "Le Nageglace compte désormais comme un poisson frais partout où l'on en demande un"
 
@@ -8643,6 +8659,10 @@ msgstr "La première course hors du village convient à un nouveau héros : le
 #: assets/data/changelog.json
 msgid "The first hour and the two sea and ice caves were played from end to end, and what got in the way is gone: Sela's slimes come first, no errand waits on a reed you have sold, a way out asks before it takes you, and every puddle holds a piece of sky"
 msgstr "La première heure et les deux grottes, celle de la mer et celle de la glace, ont été jouées de bout en bout, et ce qui gênait a disparu : les gelées de Sela viennent d'abord, aucune mission n'attend un roseau que vous avez vendu, une sortie demande avant de vous emmener, et chaque flaque garde un morceau de ciel"
+
+#: assets/data/changelog.json
+msgid "The first night burns in earnest: smoke lit from below, ash coming down, and a pail in your hands to put the fires out"
+msgstr "La première nuit brûle pour de bon : une fumée éclairée par en dessous, la cendre qui tombe, et un seau dans vos mains pour éteindre les feux"
 
 #: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
@@ -9239,6 +9259,10 @@ msgstr "Les bruits de la jetée, des barques, du linge et des braises s'éloigne
 #: assets/data/changelog.json
 msgid "The square at a festival or on market day: every villager has a place of their own in small groups across the whole square, nobody stands on another or under a stall, the stray bench is gone, and at most three \"!\" show at once"
 msgstr "La place un jour de fête ou de marché : chaque villageois a sa place, en petits groupes sur toute la place, personne ne se tient sur un autre ni sous un étal, le banc égaré a disparu, et trois « ! » au plus s'affichent à la fois"
+
+#: assets/data/changelog.json
+msgid "The square has people in it: someone at every stall, at the well, under the oak. Sela's tables fill of an evening, and at the festival there is dancing"
+msgstr "La place a du monde : quelqu'un à chaque étal, au puits, sous le chêne. Le soir, les tables de Sela se remplissent, et à la fête, on danse"
 
 #: assets/data/changelog.json
 msgid "The stat sheet explains all of it with live numbers, as always"
@@ -9947,6 +9971,10 @@ msgstr "Ce qui pousse au sol change de place d'un jour à l'autre : chaque mat
 #: assets/data/changelog.json
 msgid "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour"
 msgstr "Ce que vous voyez en jouant, ce sont les affaires du messager : un médaillon avec votre personnage dedans, des tubes de verre, un timbre par compétence, une poche à potions, et une petite fenêtre sur le ciel pour lire l'heure"
+
+#: assets/data/changelog.json
+msgid "What you wear is the same on the map as in your book, down to the quill in your hat, and a great foe no longer hides you when you fight at its feet"
+msgstr "Votre tenue est la même sur la carte et dans votre livre, jusqu'à la plume du chapeau. Et un grand ennemi ne vous cache plus quand vous vous battez à ses pieds"
 
 #: assets/data/changelog.json
 msgid "What you wear now looks like its icon: the Wyrm Visor is dragon-scale green on the hero too, horns still gold (Tom's playtest), and so are the Scaled Mail and Greaves; the Fountain Guard is the town's teal, the Wool Gloves violet, the Traveller's Cloak amber and the oilskins navy"

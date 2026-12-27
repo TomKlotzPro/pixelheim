@@ -3669,6 +3669,10 @@ msgid "Come Home"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Come up the road and you see the village itself over its wall, at its true size: the houses you know, their lamps, and everything you have rebuilt"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Coming back up from the Ice Cave or the cellars brings you into the room, beside the stair"
 msgstr ""
 
@@ -4694,6 +4698,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "French percentages, « 0 point », « En rayon », « La forge de Hilda » and other small wording fixes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Fresh Eyes"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7221,6 +7229,10 @@ msgid "Shadows can be turned off in Options, next to Glow"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Shadows take the shape of the roofs that cast them and turn with the hours. By night, lamps burn amber and leave each thing its own colour"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Shadowstep now crosses up to four cells: the rogue fades, slips past the foe and strikes from behind"
 msgstr ""
 
@@ -8197,6 +8209,10 @@ msgid "The Ice Cave is laid with black ice: you slide straight on until somethin
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Ice Cave's lake is black ice you can see down into, cracks, bubbles and all. You can see yourself in it, too"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Icefin now counts as a fresh fish wherever one is asked"
 msgstr ""
 
@@ -8642,6 +8658,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first hour and the two sea and ice caves were played from end to end, and what got in the way is gone: Sela's slimes come first, no errand waits on a reed you have sold, a way out asks before it takes you, and every puddle holds a piece of sky"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first night burns in earnest: smoke lit from below, ash coming down, and a pail in your hands to put the fires out"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9238,6 +9258,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The square at a festival or on market day: every villager has a place of their own in small groups across the whole square, nobody stands on another or under a stall, the stray bench is gone, and at most three \"!\" show at once"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The square has people in it: someone at every stall, at the well, under the oak. Sela's tables fill of an evening, and at the festival there is dancing"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9946,6 +9970,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What you wear is the same on the map as in your book, down to the quill in your hat, and a great foe no longer hides you when you fight at its feet"
 msgstr ""
 
 #: assets/data/changelog.json
