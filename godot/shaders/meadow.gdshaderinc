@@ -238,20 +238,6 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	return land_marked(code, land, tone, LAND_MARKS);
 }
 
-// The lawns the Night of Ash burnt (ScorchedLawns: how hard each cell did):
-// the Ash's cinders by the walls, charred stubble, then dry grass, on lines
-// that wander and break into the blades of the ground below.
-uniform bool burnt_life = false;
-const vec3 BURNT = vec3(0.74, 0.36, 0.09);
-const float BURNT_WANDER = 0.55;
-const float BURNT_FRAY = 0.16;
-
-int land_burnt(vec2 px, vec3 broad, vec4 fine) {
-	float burnt = plan_read(burnt_plan, (px + vec2(0.5, 0.5 + fine.a) - map_origin) / (burnt_plan.zw * CELL)).r;
-	burnt += ((broad.b - 0.5) * BURNT_WANDER + (fine.b - 0.5) * BURNT_FRAY) * smoothstep(0.0, 0.2, burnt);
-	return burnt > BURNT.x ? LAND_ASH : (burnt > BURNT.y ? LAND_STUBBLE : (burnt > BURNT.z ? LAND_DRY : 0));
-}
-
 // The floor of a wood where its crowns close, `dark` the tone between its
 // trunks (Woods.DEPTHS): needles in drifts, a fern where some light comes
 // down; `white`, the snow that sifted through, in a deep blue shade.

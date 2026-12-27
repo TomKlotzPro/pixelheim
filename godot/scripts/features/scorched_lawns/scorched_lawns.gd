@@ -5,7 +5,7 @@ extends MapLayer
 ## fresh and in flower right up to the ruins the morning after the Night of
 ## Ash. Cinders by the walls, stubble, then dry grass, further out downwind
 ## (east, as that night's smoke did), drawn by the ground's own shader to its
-## roads' edges (meadow.gdshaderinc's land_burnt), and no flower stands in it. It
+## roads' edges (region_tint.gdshader's land_burnt), and no flower stands in it. It
 ## is read from what has been rebuilt (Town.ruins), so a lawn is green again
 ## the day its house is; only drawn: nothing walks or blocks otherwise for it.
 
@@ -18,8 +18,9 @@ const DOWNWIND := 0.55
 const UPWIND := 1.5
 const SWING := 2.0
 const BENDS := 2.3
-## Burnt this hard, a cell grows nothing.
+## Burnt this hard, a cell of lawn grows nothing.
 const BARE := 0.12
+const LAWN := ["grass", "flowers"]
 
 
 ## How hard each cell round `ruins` (Town.ruins') burnt, 0 to 1: a road's and
@@ -55,6 +56,6 @@ func plan(view: MapView, slices: Slicer) -> void:
 			if not view.data.grid.has(cell):
 				continue
 			view.burnt_lawns.set_pixelv(cell, Color(lawns[cell], 0, 0))
-			if lawns[cell] > BARE:
+			if lawns[cell] > BARE and view.data.grid[cell] in LAWN:
 				view.bare[cell] = true
 				view.outdoor_props["flat"].erase(cell))

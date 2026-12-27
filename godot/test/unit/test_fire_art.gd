@@ -335,24 +335,18 @@ func test_a_pail_of_water_puts_a_fire_out_in_fits() -> void:
 	assert_lt(ash.modulate.a, 1.0, "and thins once the last is out")
 
 
-## The lawns burn by the walls and further downwind than up, never a road, and
-## are green again the day the houses stand.
+## The lawns burn by the walls and further downwind than up, right to the
+## roads' edges (the ground's shader, that draws them, knows those), and are
+## green again the day the houses stand.
 func test_the_lawns_are_burnt_until_the_houses_stand_again() -> void:
-	var grid: Dictionary = MapData.load_tiered("town", [], 1).grid
-	var burnt := ScorchedLawns.burnt(grid, Town.ruins([]))
-	assert_gt(burnt.size(), 80)
-	for cell: Vector2i in burnt:
-		assert_has(ScorchedLawns.GROWN, grid[cell], str(cell))
-	assert_true(ScorchedLawns.burnt(grid, [] as Array[Dictionary]).is_empty())
-	var meadow := {}
-	for y in range(-20, 30):
-		for x in range(-20, 30):
-			meadow[Vector2i(x, y)] = "grass"
+	assert_gt(ScorchedLawns.burnt(Town.ruins([])).size(), 80)
+	assert_true(ScorchedLawns.burnt([] as Array[Dictionary]).is_empty())
 	var one: Array[Dictionary] = [{"rect": Rect2i(0, 0, 6, 5)}]
-	var round_it := ScorchedLawns.burnt(meadow, one)
-	var east := round_it.keys().filter(func(cell: Vector2i) -> bool: return cell.x > 5 and round_it[cell] > 0.0).size()
-	var west := round_it.keys().filter(func(cell: Vector2i) -> bool: return cell.x < 0 and round_it[cell] > 0.0).size()
+	var round_it := ScorchedLawns.burnt(one)
+	var east := round_it.keys().filter(func(cell: Vector2i) -> bool: return cell.x > 5).size()
+	var west := round_it.keys().filter(func(cell: Vector2i) -> bool: return cell.x < 0).size()
 	assert_gt(east, west * 2)
+	assert_gt(round_it[Vector2i(6, 2)], round_it.get(Vector2i(10, 2), 0.0), "hardest by the wall")
 
 
 ## PIX-571: a spent puff thinned to a chequer, every other pixel, and stood

@@ -265,10 +265,11 @@ func test_puddles_gather_on_paths_and_less_on_grass_never_on_water_or_under_a_ro
 		# its cell and the open one before it, where the flame is mirrored.
 		var before: bool = town.grid.get(cell + Vector2i.UP, "") == "lamp" and gathers > 0.0
 		assert_eq(mask.get_pixelv(cell).g, float(tile == "lamp" or before), "%s at %s" % [tile, cell])
-		# The wet ground's veil: never on open water or a house.
-		if tile in ["path", "grass", "sand", "lamp"]:
+		# The wet ground's veil: never on open water, but behind a house's
+		# roof too, where its lawn shows past the slope.
+		if tile in ["path", "grass", "sand", "lamp", "wall"] or tile.begins_with("roof"):
 			assert_eq(mask.get_pixelv(cell).b, 1.0, "%s at %s wets" % [tile, cell])
-		elif tile == "water" or tile.begins_with("roof") or tile == "wall":
+		elif tile == "water":
 			assert_eq(mask.get_pixelv(cell).b, 0.0, "%s at %s stays dry" % [tile, cell])
 	assert_true(seen.has("path") and seen.has("water") and seen.has("roof"))
 	for tile: String in PuddlesLayer.GATHERS:

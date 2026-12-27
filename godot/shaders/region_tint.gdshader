@@ -337,6 +337,20 @@ int land_of(vec3 hue, int kind, bool on_road, bool dirt) {
 	return on_road ? LAND_CINDER : LAND_ASH;
 }
 
+// The lawns the Night of Ash burnt (ScorchedLawns: how hard each cell did):
+// the Ash's cinders by the walls, charred stubble, then dry grass, on lines
+// that wander and break into the blades of the ground below.
+uniform bool burnt_life = false;
+const vec3 BURNT = vec3(0.74, 0.36, 0.09);
+const float BURNT_WANDER = 0.55;
+const float BURNT_FRAY = 0.16;
+
+int land_burnt(vec2 px, vec3 broad, vec4 fine) {
+	float burnt = plan_read(burnt_plan, (px + vec2(0.5, 0.5 + fine.a) - map_origin) / (burnt_plan.zw * CELL)).r;
+	burnt += ((broad.b - 0.5) * BURNT_WANDER + (fine.b - 0.5) * BURNT_FRAY) * smoothstep(0.0, 0.2, burnt);
+	return burnt > BURNT.x ? LAND_ASH : (burnt > BURNT.y ? LAND_STUBBLE : (burnt > BURNT.z ? LAND_DRY : 0));
+}
+
 #include "res://shaders/inland_water.gdshaderinc"
 #include "res://shaders/cliffs.gdshaderinc"
 #include "res://shaders/sea.gdshaderinc"
