@@ -128,8 +128,10 @@ var candidates := 0
 ## harness's motion check (PIX-275) finds the hero by its shirt's exact reds,
 ## which a shadow drifting over it or the golden hours' tint change (PIX-526).
 var clear_sky := false
-## The clouds' noise: one seamless sheet, CLOUD_PX square.
-const CLOUD_PX := 256
+## The air's noise (its fog, frost and mist): one seamless sheet, NOISE_PX
+## square.
+const NOISE_PX := 256
+var noise: NoiseTexture2D
 
 
 func _ready() -> void:
@@ -158,11 +160,13 @@ func _ready() -> void:
 	_layer = layer
 	reflections = _screen_pass(layer, preload("res://shaders/reflections.gdshader"))
 	clouds = _screen_pass(layer, preload("res://shaders/clouds.gdshader"))
-	var noise := cloud_noise()
-	(clouds.material as ShaderMaterial).set_shader_parameter("clouds", noise)
+	var shapes: Texture2D = preload("res://assets/world/cloud_shapes.png")
+	(clouds.material as ShaderMaterial).set_shader_parameter("clouds", shapes)
 	_air_copy = _copy(layer)
 	air = _screen_pass(layer, preload("res://shaders/atmosphere.gdshader"))
+	noise = soft_noise()
 	(air.material as ShaderMaterial).set_shader_parameter("noise", noise)
+	(air.material as ShaderMaterial).set_shader_parameter("clouds", shapes)
 	air.visible = false
 	_glow_copy = _copy(layer)
 	bloom = _screen_pass(layer, preload("res://shaders/bloom.gdshader"))
@@ -329,18 +333,18 @@ static func lantern_fade(lit: float, dark_now: float, delta: float, snap: bool) 
 	return move_toward(lit, 1.0 if dark_now >= Lights.LANTERN_DARK else 0.0, INF if snap else delta / LANTERN_FADE)
 
 
-## Seamless soft noise for the clouds: big puffs with ragged rims.
-static func cloud_noise() -> NoiseTexture2D:
-	var noise := FastNoiseLite.new()
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	noise.frequency = 0.012
-	noise.fractal_octaves = 4
-	noise.seed = 7
+## Seamless soft noise for the air: big puffs with ragged rims.
+static func soft_noise() -> NoiseTexture2D:
+	var puffs := FastNoiseLite.new()
+	puffs.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	puffs.frequency = 0.012
+	puffs.fractal_octaves = 4
+	puffs.seed = 7
 	var texture := NoiseTexture2D.new()
-	texture.width = CLOUD_PX
-	texture.height = CLOUD_PX
+	texture.width = NOISE_PX
+	texture.height = NOISE_PX
 	texture.seamless = true
-	texture.noise = noise
+	texture.noise = puffs
 	return texture
 
 

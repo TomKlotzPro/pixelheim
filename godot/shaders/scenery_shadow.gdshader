@@ -13,7 +13,8 @@ render_mode unshaded;
 // at any zoom. A blob (`walls` off: a tree, a bush, a lamp's foot) is an
 // oval with a crown's ragged edge, in two flat tones: whole, then half a
 // shade round its rim, wider as it reaches away. A wall (a house) is its
-// footprint, its edge half a shade for a pixel.
+// footprint up to its eaves, then its roof, which narrows to its ridge or its
+// point (CUSTOM0), its edge half a shade for a pixel.
 // It writes coverage, not a colour, so it reads the same on the browser's
 // canvas and the app's linear one.
 
@@ -37,6 +38,10 @@ const float LEAF = 3.0;
 varying flat vec2 middle;
 varying flat vec2 half_size;
 varying flat vec2 cast;
+// The roof over the walls: how far its top's middle lies from the footprint's,
+// across; its top's half size; and where the sun carries it from the eaves.
+varying flat vec3 top;
+varying flat vec2 rise;
 varying vec2 canvas_px;
 
 void vertex() {
@@ -45,11 +50,13 @@ void vertex() {
 	float tall = floor(packed / PACK);
 	half_size = vec2(abs(UV.x) - 1.0, packed - tall * PACK) * 0.5;
 	cast = sun.xy * tall;
+	top = CUSTOM0.xyz;
+	rise = walls ? sun.xy * CUSTOM0.w : vec2(0.0);
 	middle = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	// Over the footprint where it stands and where the sun carries it, and
 	// a pixel round: an art pixel on the edge is drawn whole.
-	vec2 low = min(vec2(0.0), cast) - half_size - 1.0;
-	vec2 high = max(vec2(0.0), cast) + half_size + 1.0;
+	vec2 low = min(vec2(0.0), cast + rise) - half_size - 1.0;
+	vec2 high = max(vec2(0.0), cast + rise) + half_size + 1.0;
 	VERTEX += mix(low, high, corner * 0.5 + 0.5);
 	canvas_px = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
@@ -79,6 +86,32 @@ bool swept(vec2 p, vec2 h, vec2 c) {
 	return low <= high;
 }
 
+// Narrows [low, high] to where a >= share * b.
+void bound(float a, float b, inout float low, inout float high) {
+	if (abs(b) < 0.001) {
+		low = a < 0.0 ? 2.0 : low;
+	} else if (b > 0.0) {
+		high = min(high, a / b);
+	} else {
+		low = max(low, a / b);
+	}
+}
+
+// Whether the roof over a box `h` passes over `p`: on its way from the eaves
+// to its top it narrows from the one's size to the other's.
+bool roofed(vec2 p, vec2 h, vec2 at_top) {
+	vec2 off = p - cast;
+	vec2 way = rise + vec2(top.x, 0.0);
+	vec2 less = h - at_top;
+	float low = 0.0;
+	float high = 1.0;
+	bound(h.x - off.x, less.x - way.x, low, high);
+	bound(h.x + off.x, less.x + way.x, low, high);
+	bound(h.y - off.y, less.y - way.y, low, high);
+	bound(h.y + off.y, less.y + way.y, low, high);
+	return low <= high;
+}
+
 float hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
@@ -101,7 +134,12 @@ void fragment() {
 	// faded (a smudge beside the art); scenery_shade darkens by it.
 	float cover;
 	if (walls) {
-		cover = swept(p, half_size - 1.0, cast) ? 1.0 : (swept(p, half_size, cast) ? 0.5 : 0.0);
+		vec2 within = half_size - 1.0;
+		if (swept(p, within, cast) || roofed(p, within, max(top.yz - 1.0, vec2(0.0)))) {
+			cover = 1.0;
+		} else {
+			cover = swept(p, half_size, cast) || roofed(p, half_size, top.yz) ? 0.5 : 0.0;
+		}
 	} else {
 		// The oval nearest `p` on its way, and how far `p` lies from its
 		// middle there, in its radii.

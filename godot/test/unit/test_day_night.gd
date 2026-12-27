@@ -77,10 +77,15 @@ func test_the_moons_shadows_come_after_the_suns() -> void:
 	assert_almost_eq(Vector2(deep.x, deep.y).normalized().dot(DayNight.SHADOW_WAY.normalized()), 1.0, 0.001, "the way the sun's fall")
 
 
-func test_every_shadow_falls_one_way() -> void:
-	var way := DayNight.SHADOW_WAY.normalized()
-	for share: float in [0.0, 0.1, 0.25, 0.4, 0.55, 0.95]:
+## Round with the hours as a sundial's, and never to the west or the north: our
+## art is lit from the upper left.
+func test_the_shadows_turn_with_the_hours() -> void:
+	var last := -INF
+	for share: float in [-0.05, 0.0, 0.1, 0.25, 0.4, 0.55]:
 		var sun := DayNight.sun(share * DayNight.DAY_CYCLE_STEPS)
-		assert_almost_eq(Vector2(sun.x, sun.y).normalized().dot(way), 1.0, 0.001, "east and a little south at %.2f" % share)
-	assert_gt(way.x, way.y, "mostly east")
-	assert_gt(way.y, 0.0, "a little south, as the ruins' fall")
+		var way := Vector2(sun.x, sun.y).angle()
+		assert_between(way, 0.0, PI / 4.0, "between east and south-east at %.2f" % share)
+		assert_gt(way, last, "further round at %.2f" % share)
+		last = way
+	var noon := DayNight.sun(0.25 * DayNight.DAY_CYCLE_STEPS)
+	assert_almost_eq(Vector2(noon.x, noon.y).angle(), DayNight.SHADOW_WAY.angle(), 0.001, "halfway at noon")

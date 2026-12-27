@@ -45,6 +45,23 @@ func test_the_village_lays_its_shadows_on_the_ground() -> void:
 		assert_true(child is TileMapLayer, "%s, lying flat, is under the shadows" % child)
 
 
+## Cut from its roofs and not a box: its walls, then its roof narrowing to its
+## ridge, then what stands on it (tools/hand/roofs.py measures them all).
+func test_a_house_casts_its_roof_and_what_stands_on_it() -> void:
+	for family: String in ["houses_town", "houses_homes", "houses_sites", "houses_hubs"]:
+		for piece: String in WorldArt.named(family):
+			var roofs: Array = HouseArt.about(piece).get("roofs", [])
+			assert_gt(roofs.size(), 0, "%s casts" % piece)
+			for roof: Array in roofs:
+				assert_true(roof[0] <= roof[3] and roof[3] <= roof[4] and roof[4] <= roof[1] and roof[0] < roof[1], "%s: its top over its walls: %s" % [piece, roof])
+				assert_true(roof[2] > 0.0 and roof[2] <= roof[5] and roof[6] in ["ridge", "gable", "flat", "point"], "%s: %s" % [piece, roof])
+	var hall: Array = HouseArt.about("hall")["roofs"]
+	assert_eq(hall.map(func(roof: Array) -> String: return roof[6]), ["ridge", "point"], "the hall's roof, and its clock turret")
+	var drawn := ShadowsLayer._houses({Rect2(0, 0, 176, 96): hall, Rect2(200, 0, 16, 64): []})
+	assert_eq(drawn.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size(), 12, "four corners each, and a wall of the rampart's")
+	assert_eq(drawn.mesh.surface_get_arrays(0)[Mesh.ARRAY_CUSTOM0].size(), 48, "with its top's size and height")
+
+
 func test_a_room_casts_none() -> void:
 	var view := _draw("town_inn")
 	assert_false(view.layers.has("shadows"))
@@ -126,7 +143,7 @@ func test_the_roads_and_the_fen_cast() -> void:
 		for piece: Dictionary in GateArt.plan(gate)["pieces"]:
 			if piece["art"] in ["rockfall", "avalanche"]:
 				var foot := HouseArt.foot_of(Rect2i(piece["cell"], Vector2i(piece["wide"], 1)))
-				assert_true(reach.house_shadows.any(func(rect: Rect2) -> bool: return rect.grow(1.0).has_point(foot)), "%s's %s casts" % [gate["id"], piece["art"]])
+				assert_true(reach.house_shadows.keys().any(func(rect: Rect2) -> bool: return rect.grow(1.0).has_point(foot)), "%s's %s casts" % [gate["id"], piece["art"]])
 			sparkles += int(piece.get("day", false))
 	assert_eq(reach.day_glows.size(), sparkles, "the avalanche's sparkles are the day's")
 	var fen := _draw("mirefen")
@@ -152,4 +169,4 @@ func test_what_floats_is_mirrored_and_casts_nothing() -> void:
 
 ## Whether what stands on `cell` of `view` casts a house's shadow (HouseArt).
 func _shades(view: MapView, cell: Vector2i) -> bool:
-	return view.house_shadows.any(func(cast: Rect2) -> bool: return cast.has_point(MapView.center(cell)))
+	return view.house_shadows.keys().any(func(cast: Rect2) -> bool: return cast.has_point(MapView.center(cell)))

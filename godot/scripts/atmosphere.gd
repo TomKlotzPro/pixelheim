@@ -323,7 +323,7 @@ func _mist_layer(first: int, tones: Vector4) -> Node2D:
 	var layer := Node2D.new()
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://shaders/mist.gdshader")
-	material.set_shader_parameter("noise", (world.lights.clouds.material as ShaderMaterial).get_shader_parameter("clouds"))
+	material.set_shader_parameter("noise", world.lights.noise)
 	material.set_shader_parameter("tones", tones)
 	layer.material = material
 	layer.light_mask = 0

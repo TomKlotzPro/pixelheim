@@ -246,7 +246,7 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		# At anchor: no ground under it to lie in its shade.
 		MapLayer.float_on(view, Rect2(at - WorldArt.foot(family, piece), Vector2(WorldArt.size(family, piece).x, float(facts["water"][1]))))
 	else:
-		view.house_shadows.append(shadow_of(piece, at))
+		view.house_shadows[shadow_of(piece, at)] = facts.get("roofs", [])
 	if empty:
 		return root
 	var smoke := "far" if family == FAR else ("forge" if piece in FORGES else "cottage")

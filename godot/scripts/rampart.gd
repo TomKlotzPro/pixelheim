@@ -162,7 +162,7 @@ static func raise(view: MapView) -> void:
 		var piece: String = planned["pieces"][cell]
 		(layers[span] as TileMapLayer).set_cell(cell, _sources[piece], Vector2i.ZERO)
 		var drawn := Vector2(TILE, WorldArt.size(FAMILY, piece).y - 1)
-		view.house_shadows.append(Rect2(HouseArt.foot_of(Rect2i(cell, Vector2i.ONE)) - Vector2(drawn.x / 2.0, drawn.y), drawn))
+		view.house_shadows[Rect2(HouseArt.foot_of(Rect2i(cell, Vector2i.ONE)) - Vector2(drawn.x / 2.0, drawn.y), drawn)] = []
 	for layer: TileMapLayer in layers.values():
 		layer.update_internals()
 	for cell: Vector2i in planned["pieces"]:

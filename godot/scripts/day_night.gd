@@ -16,9 +16,11 @@ const MORNING_MINUTE := 360
 ## the scenery's shadows go as the lamps come on; highest halfway, at noon.
 const SUNRISE := -0.08
 const SUNSET := 0.58
-## Every shadow falls this way, east and a little south, all day: our art is
-## lit from the upper left.
+## Every shadow falls this way at noon, east and a little south: our art is
+## lit from the upper left. It goes round with the hours as a sundial's does,
+## this far either side (radians): due east at sunrise, south-east at sunset.
 const SHADOW_WAY := Vector2(0.94, 0.34)
+const SHADOW_TURNS := 0.33
 ## How far a shadow reaches for each pixel of what casts it, with the sun at
 ## its height, and at most with the sun low; and how much longer it grows as
 ## the sun sinks (the sun's height to this power), so a golden morning's and
@@ -108,8 +110,8 @@ static func next_morning(steps: float) -> float:
 
 
 ## The sun at `steps` for the scenery's shadows (PIX-449): where a shadow
-## reaches for each pixel of height (x, y, always SHADOW_WAY) and how strong
-## it is (z, 0..1); none between sunset and sunrise.
+## reaches for each pixel of height (x, y) and how strong it is (z, 0..1);
+## none between sunset and sunrise.
 static func sun(steps: float) -> Vector3:
 	var t := fposmod(steps, float(DAY_CYCLE_STEPS)) / DAY_CYCLE_STEPS
 	if t >= 1.0 + SUNRISE:
@@ -118,7 +120,8 @@ static func sun(steps: float) -> Vector3:
 	if up <= 0.0 or up >= 1.0:
 		return Vector3.ZERO
 	var height := sin(PI * up)
-	var cast := SHADOW_WAY.normalized() * minf(SHADOW_NOON / pow(height, SHADOW_GROWS), SHADOW_LONGEST)
+	var way := SHADOW_WAY.normalized().rotated((up * 2.0 - 1.0) * SHADOW_TURNS)
+	var cast := way * minf(SHADOW_NOON / pow(height, SHADOW_GROWS), SHADOW_LONGEST)
 	return Vector3(cast.x, cast.y, pow(height, SHADOW_FADE))
 
 

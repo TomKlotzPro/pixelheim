@@ -11,12 +11,12 @@ render_mode blend_mul;
 #include "res://shaders/sky_shade.gdshaderinc"
 #include "res://shaders/cloud_shape.gdshaderinc"
 
-uniform sampler2D clouds : filter_linear_mipmap, repeat_enable;
+uniform sampler2D clouds : filter_linear, repeat_enable;
 // The world under the screen: its top-left corner and size, in pixels.
 uniform vec2 view_origin;
 uniform vec2 view_size = vec2(320.0, 180.0);
 // What the land under a shadow is multiplied by at its full `depth`.
-uniform vec3 shade = vec3(0.8, 0.88, 0.99);
+uniform vec3 shade = vec3(0.8, 0.82, 0.93);
 uniform float depth = 1.0;
 
 void fragment() {

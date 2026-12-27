@@ -199,11 +199,12 @@ var prop_nodes := {}
 var layers := {}
 ## The houses that stand on the map, each with the picture it wears
 ## (HouseArt.plan), and the town's ruins and frames going up (HouseArt.frames);
-## then, drawn, each one's root by its cells and what its shadow falls from.
+## then, drawn, each one's root by its cells and what its shadow falls from:
+## the box it is drawn in, on its foot, and its roofs (its facts' "roofs").
 var homes: Array[Dictionary] = []
 var frames: Array[Dictionary] = []
 var houses := {}
-var house_shadows: Array[Rect2] = []
+var house_shadows := {}
 ## What floats, for the sea to hold its picture (reflections.gdshader): its
 ## waterline from x to z on the row y, and how far down it is mirrored, in
 ## map pixels.
