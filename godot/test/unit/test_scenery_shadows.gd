@@ -128,7 +128,8 @@ func test_the_roads_and_the_fen_cast() -> void:
 				var foot := HouseArt.foot_of(Rect2i(piece["cell"], Vector2i(piece["wide"], 1)))
 				assert_true(reach.house_shadows.any(func(rect: Rect2) -> bool: return rect.grow(1.0).has_point(foot)), "%s's %s casts" % [gate["id"], piece["art"]])
 			sparkles += int(piece.get("day", false))
-	assert_eq(reach.day_glows.size(), sparkles, "the avalanche's sparkles are the day's")
+	var under := BridgeRopes.carried(reach.look(), reach.gate_hides).size()
+	assert_eq(reach.day_glows.size(), sparkles + under, "the avalanche's sparkles are the day's, and the shade under the village's bridge")
 	var fen := _draw("mirefen")
 	for hut: Vector2i in MireDressing.HUTS:
 		assert_true(_shades(fen, hut), "the Mirefen's stilt hut at %s casts" % hut)

@@ -18,6 +18,9 @@ const WELL_CELLS: Array[Vector2i] = [Vector2i(0, -2), Vector2i(1, -2), Vector2i(
 const STALLS := ["stall_fish", "stall_greens", "stall_bread", "stall_cloth"]
 ## A bed's flowers, a kind a cell (GroundDetail.GROWS).
 const FLOWERS := ["flowers_red", "flowers_lilac", "flowers_yellow", "flowers_white"]
+## The toss of where a fence is worn (`_joined`): one that leaves no pen open on
+## both its sides.
+const WEAR := 44
 
 ## Feet, in pixels from the cell's top-left.
 const LAMP_FOOT := Rect2(4, 7, 8, 9)
@@ -165,7 +168,7 @@ static func fence(cells: Array, cell: Vector2i) -> String:
 static func _joined(mask: int, cell: Vector2i) -> String:
 	if mask != 5:
 		return "fence_%d" % mask
-	var worn := absi(hash(cell)) % 5 == 0
+	var worn := absi(hash([cell.x, cell.y, WEAR])) % 5 == 0
 	if posmod(cell.y, 2) == 0:
 		return "fence_5_given" if worn else "fence_5"
 	return "fence_5_down" if worn else "fence_5_rail"

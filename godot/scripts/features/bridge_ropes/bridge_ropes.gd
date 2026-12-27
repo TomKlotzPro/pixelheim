@@ -34,7 +34,7 @@ func build(view: MapView, slices: Slicer) -> void:
 			rope.offset.y -= one["up"]
 			rope.add_to_group("decor")
 			view.actors.add_child(rope)
-		var under := carried(view.data.grid, view.gate_hides)
+		var under := carried(view.look(), view.gate_hides)
 		for cell: Vector2i in under:
 			var at := cell * TILE
 			view.day_glows.append(Jetty._flat(view, Jetty.shade_texture(SHADE, true, cell + Vector2i.LEFT not in under), at - Vector2i(0, SHADE_UP)))
@@ -43,7 +43,8 @@ func build(view: MapView, slices: Slicer) -> void:
 			Jetty._post(view, PILES[deal % PILES.size()], cell * TILE + PILE_AT + Vector2i(deal / 7 % 5 - 2, 0)))
 
 
-## The cells of water a way across the screen stands over by its near edge.
+## The cells of water a way across the screen stands over by its near edge, on
+## the `grid` as it is drawn (the mire's own walks are laid over shallows).
 static func carried(grid: Dictionary, gone: Dictionary) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	for cell: Vector2i in grid:

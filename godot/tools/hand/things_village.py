@@ -588,9 +588,13 @@ def fence(n, winter=False, kind=None):
             tuft(c, x, y - 1, 3 if post else 4, 1)
     if kind == 'given' and not winter:                        # it has got as far as the top, and flowers there
         for i in range(12):
-            x = X + 7 - i // 5 + round(1.4 * np.sin(i * 1.1))
-            c.dot(x, Y + 13 - i, C('leaf', 3 + i % 2)); c.dot(x + (i % 4 < 2) * 2 - 1, Y + 13 - i, C('leaf', 1 + i % 2))
-        c.dot(X + 5, Y + 3, C('petal', 5)); c.dot(X + 6, Y + 3, C('petal', 4)); c.dot(X + 9, Y + 8, C('petal', 5))
+            x = X + 7 - i // 5 + round(2 * np.sin(i * .8))
+            c.dot(x, Y + 13 - i, C('leaf', 3 + i % 2))
+            if i % 3 == 0:
+                side = 1 if np.cos(i * .8) > 0 else -1
+                c.dot(x + side, Y + 13 - i, C('leaf', 5)); c.dot(x + side, Y + 14 - i, C('leaf', 3))
+        for x, y in ((X + 4, Y + 3), (X + 9, Y + 7)):
+            c.dot(x, y, C('petal', 5)); c.dot(x + 1, y, C('petal', 4)); c.dot(x, y + 1, C('petal', 4))
     if n & 1:                                                 # it goes on: no line drawn across it where the next cell's begins
         c.c[Y - 13, X + 8:X + 13] = -1
     if n & 10:

@@ -83,17 +83,18 @@ def deck_across(side, part, layout):
     its near edge is the boards' own ends, with the dark under them."""
     c, g = Cel(16, 16), rng(11 * layout + 5)
     far, near, x = side in ('alone', 'first'), side in ('alone', 'last'), 0
+    begins = 1 if side == 'alone' else 3
     for i, (wide, t, up, down) in enumerate(TURNED[layout]):
         x1, ramp = x + wide - 2, 'hide' if layout == 2 and i == 1 else D       # one board has been changed since the storm
-        y0, y1 = (3 + up if far else 0), (8 + down if near else 15)
+        y0, y1 = (begins + up if far else 0), (8 + down if near else 15)
         c.rect(x, y0, x1, y1, C(ramp, t)); c.rect(x1 + 1, y0, x1 + 1, y1, C(D, 2))
         if g.random() < .6:                                                    # its gap, open a little way
             a = int(g.integers(y0, max(y0 + 1, y1 - 4)))
             c.rect(x1 + 1, a, x1 + 1, min(y1, a + 4), C(D, 0))
-        for _ in range(1 + wide // 6):                                         # its grain
+        for _ in range(1 + (wide > 5 and side != 'alone')):                    # its grain
             q, y = int(g.integers(x, x1)), int(g.integers(y0 + 1, max(y0 + 2, y1 - 3)))
             c.rect(q, y, q, min(y1, y + int(g.integers(1, 4))), C(ramp, t - 1))
-        for y in [y0 + 2] * far + [y1 - 2] * near:                             # nails, in line over the beams
+        for y in [y0 + 2] * (side == 'first') + [y1 - 2] * near:               # nails, in line over the beams
             for q in (x + 1, x1 - 1)[:1 + (wide > 5)]:
                 c.dot(q, y, C(D, 1))
         if near:                                                               # its end: the edge in the light, its rings, and the dark under it
@@ -153,9 +154,9 @@ def leg():
     return c, dict(foot=[3, 6])
 
 
-def leg_long(which):
+def leg_long(which, g=11):
     """Under the near edge of a way across: from the dark beneath the boards down to the water, a strut off one of them."""
-    c, g = Cel(12, 14), 11
+    c = Cel(12, g + 3)
     for i, t in enumerate((2, 2, 1)):
         c.rect(5 + i, 1, 5 + i, g, C(D, t))
     c.rect(5, 1, 7, 2, C(D, 0)); c.dot(5, 5 + which, C(D, 3)); c.dot(6, 6 + which, C(D, 1))
@@ -646,7 +647,7 @@ def well_old():
 
 
 def pieces():
-    p = dict(leg=leg(), leg_long=leg_long(0), leg_long_2=leg_long(1), bollard=bollard(), bollard_gull=bollard_gull(), stake=stake(), boat=boat(), boat_sail=boat_sail(), boat_pots=boat_pots(),
+    p = dict(leg=leg(), leg_long=leg_long(0), leg_long_2=leg_long(1), leg_head=leg_long(0, 9), bollard=bollard(), bollard_gull=bollard_gull(), stake=stake(), boat=boat(), boat_sail=boat_sail(), boat_pots=boat_pots(),
              creels=creels(), fish_rack=fish_rack(), nets=nets(), wall_net=wall_net(), armour_1=armour(1), armour_2=armour(2), dummy=dummy(),
              banner_red=banner('red'), banner_teal=banner('water'), well_old=well_old())
     for n in (1, 2, 3):
