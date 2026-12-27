@@ -33,6 +33,10 @@ const LESS := {
 	"blaze": "pyre", "pyre": "brand", "brand": "lick", "roof": "hole", "hole": "lick",
 	"run": "tongue", "post": "tongue", "tongue": "lick",
 }
+## What a roof's fires leave when they are out: the hole each came up
+## through, cold (a variant a row, as large as the flame's own picture).
+const SCORCH := "res://assets/fire/scorch_%s.png"
+const HOLES := ["roof", "hole"]
 ## The frames a second a flame plays at, and with Reduce motion: calmer.
 const FPS := 12.0
 const STILL_FPS := 4.0

@@ -95,16 +95,25 @@ def timber(cel, x, foot, beams, t, g):
 
 
 def hole(cel, x, foot, reach, t, g, lip=False):
-    """A roof burnt through: charred round a ragged edge that glows. Its `lip` is the near side of it, over the fire's foot."""
+    """A roof burnt through: charred round a ragged edge that glows, or cold (`t` None). Its `lip` is the near side of it, over
+    the fire's foot."""
     dy, dx = np.mgrid[0:cel.h, 0:cel.w].astype(float)
     dx, dy = (dx - x) / reach[0], (dy - foot + reach[1] * 1.5) / reach[1]
     far, turn = np.hypot(dx, dy), np.arctan2(dy, dx)
     edge = 1 + sum(deep_ * np.sin(n * turn + g.random() * TAU) for n, deep_ in ((3, .09), (5, .08), (11, .07)))
     near = (dy > 0) & (far > edge * .93) if lip else far >= 0
-    cel.fill((far < edge * 1.32) & near, "umber", 0)
+    cel.fill((far < edge * 1.32) & near, *(("cinders", 1) if t is None else ("umber", 0)))
     if not lip:
         cel.fill(far < edge, "ink", 0)
-    cel.fill((abs(far - edge) < .09) & near & (np.sin(turn * 7 + TAU * t) > -.2), "ember", 3)
+    if t is not None:
+        cel.fill((abs(far - edge) < .09) & near & (np.sin(turn * 7 + TAU * t) > -.2), "ember", 3)
+        return
+    # Its rafters across it, running up to the ridge, and what light there is on its near edge.
+    for k in range(-1, 2) if reach[0] > 12 else (0,):
+        beam = abs(dx * reach[0] - k * 13 - 2 + 3 * k * dy) < 1.4
+        cel.fill(beam & (far < edge), "cinders", 2)
+        cel.fill(beam & (far < edge) & (dy < -.35), "cinders", 1)
+    cel.fill((abs(far - edge) < .1) & (dy > .2), "cinders", 3)
 
 
 def coals(cel, x, foot, lumps, t):
@@ -175,6 +184,17 @@ def frame(kind, variant, f):
     return clean(cel).image()
 
 
+def scorch(kind):
+    """What a roof's fire leaves, a variant a row: its hole, cold."""
+    (w, h), *_ = KINDS[kind]
+    out = Image.new("RGBA", (w, h * VARIANTS))
+    for variant in range(VARIANTS):
+        cel = Cel(w, h)
+        hole(cel, w // 2, h - 2, HOLES[kind], None, rng(40 + variant))
+        out.paste(clean(cel).image(), (0, variant * h))
+    return out
+
+
 def sheet(kind):
     (w, h), *_ = KINDS[kind]
     out = Image.new("RGBA", (w * FRAMES, h * VARIANTS))
@@ -190,6 +210,8 @@ def main():
         path = os.path.join(OUT, "flame_%s.png" % kind)
         sheet(kind).save(path, optimize=True)
         print(path)
+    for kind in HOLES:
+        scorch(kind).save(os.path.join(OUT, "scorch_%s.png" % kind), optimize=True)
 
 
 if __name__ == "__main__":

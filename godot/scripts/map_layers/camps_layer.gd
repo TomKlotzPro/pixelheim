@@ -807,6 +807,8 @@ static func douse(view: MapView, index: int, seconds := 1.2, struck := Vector2.I
 	var flames: Array[Node2D] = []
 	flames.assign((fire["nodes"] as Array).filter(func(node: Node2D) -> bool: return is_instance_valid(node) and node.has_meta("flame")))
 	flames.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.position.distance_squared_to(from) < b.position.distance_squared_to(from))
+	for flame: AnimatedSprite2D in flames:
+		_scorch(view, flame)
 	for node: Node2D in fire["nodes"]:
 		if not is_instance_valid(node):
 			continue
@@ -850,6 +852,25 @@ const POUR_SECONDS := 0.38
 const GUTTERS := [[0.02, 0.08], [0.1, 0.22, 0.14], [0.2, 0.34, 0.3]]
 const DIMS := [[0.08, 0.5], [0.2, 0.62], [0.14, 0.3], [0.3, 0.36], [0.28, 0.0]]
 const STEAM := Color(0.96, 0.88, 0.82, 0.94)
+
+
+## The cold hole a roof's fire came up through (FireArt.SCORCH), under
+## `flame` until it is out: the thatch healed as the fire died.
+static func _scorch(view: MapView, flame: AnimatedSprite2D) -> void:
+	var was: Dictionary = flame.get_meta("flame")
+	if was["kind"] not in FireArt.HOLES:
+		return
+	var size: Vector2i = FireArt.KINDS[was["kind"]]
+	var hole := Sprite2D.new()
+	hole.texture = load(FireArt.SCORCH % was["kind"])
+	hole.region_enabled = true
+	hole.region_rect = Rect2(Vector2(0, size.y * int(was["variant"])), size)
+	hole.centered = false
+	hole.position = flame.position
+	hole.offset = flame.offset
+	hole.add_to_group("decor")
+	view.actors.add_child(hole)
+	view.actors.move_child(hole, flame.get_index())
 
 
 ## A flame down a size (FireArt.LESS), its foot where it burnt; out below the

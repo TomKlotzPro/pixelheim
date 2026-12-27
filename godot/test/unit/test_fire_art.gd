@@ -304,6 +304,21 @@ func test_a_pail_of_water_puts_a_fire_out_in_fits() -> void:
 	assert_lt(ash.modulate.a, 1.0, "and thins once the last is out")
 
 
+## A roof's fire comes up through holes it has burnt; the thatch healed as the
+## fire died. They stay, cold, where they were.
+func test_a_roof_put_out_keeps_its_holes() -> void:
+	var view: MapView = _night_of_ash(false).get_meta("view")
+	var burning := CampsLayer.burn(view, view.homes[0]["rect"])
+	var flames := (view.fires[burning]["nodes"] as Array).filter(func(node: Node) -> bool: return node.has_meta("flame") and node.get_meta("flame")["kind"] in FireArt.HOLES)
+	assert_eq(flames.size(), FireArt.HOLES.size(), "one great, one small")
+	var where := flames.map(func(node: Node2D) -> Vector2: return node.position)
+	CampsLayer.douse(view, burning, 0.01)
+	await wait_seconds(0.3)
+	assert_true(flames.all(func(node: Variant) -> bool: return not is_instance_valid(node)), "the fire is out")
+	var holes := view.actors.get_children().filter(func(node: Node) -> bool: return node is Sprite2D and (node as Sprite2D).texture != null and (node as Sprite2D).texture.resource_path.contains("/scorch_"))
+	assert_eq(holes.map(func(node: Node2D) -> Vector2: return node.position), where)
+
+
 ## The lawns burn by the walls and further downwind than up, right to the
 ## roads' edges (the ground's shader, that draws them, knows those), and are
 ## green again the day the houses stand.
