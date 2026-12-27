@@ -11,9 +11,10 @@ extends MapLayer
 ## Chimney smoke (PIX-313, PIX-523): how far it may lean either side of its
 ## chimney's mouth (a gale leans it furthest), in pixels. A cottage's, a forge's and the
 ## village's seen far off (small, as the village is there) and a camp's
-## fire's (thin, PIX-554), beside a burning house's
-## (shaders/fire_smoke.gdshader): how big its puffs and its lean, how dark,
-## how dense, and how high it climbs (pixels).
+## fire's (thin, PIX-554), and off the ash of a burnt one (white: it is wet),
+## beside a burning house's (shaders/fire_smoke.gdshader): how big its puffs
+## and its lean, how dark (under 0, how pale), how dense, and how high it
+## climbs (pixels).
 const SMOKE_LEFT := 12
 const SMOKE_RIGHT := 72
 ## Room above a chimney plume's top for its round puffs (about 8 px at most).
@@ -23,7 +24,7 @@ const SMOKE := {
 	"forge": {"swell": 0.95, "soot": 1.0, "density": 1.35, "climb": 56},
 	"far": {"swell": 0.4, "soot": 0.0, "density": 1.0, "climb": 30},
 	"camp": {"swell": 0.5, "soot": 0.0, "density": 1.0, "climb": 40},
-	"ruin": {"swell": 0.7, "soot": 0.35, "density": 2.4, "climb": 72},
+	"ruin": {"swell": 0.62, "soot": -0.5, "density": 1.7, "climb": 72},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
 ## and its warmth pooled on the ground about its foot (from its cell's top

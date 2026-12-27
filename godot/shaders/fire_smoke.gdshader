@@ -29,6 +29,9 @@ uniform bool by_hour = false;
 // How much of the fire under it a burning house's smoke shows: orange on the
 // undersides of its low puffs, going out as they climb.
 uniform float lit_below = 0.0;
+// How wide the gaps are that it frays by, in pixels: a chimney's thread goes
+// pixel by pixel; a burning house's rolls tear open in holes, as cloud does.
+uniform float tear = 1.0;
 // Pixels of the quad above the plume's top, so a puff's round top isn't cut
 // flat by the quad's edge (a chimney's thread, PIX-523); the climb is
 // source.y less this.
@@ -50,6 +53,13 @@ float hash(float n) {
 
 float lump(vec2 p) {
 	return fract(sin(dot(floor(p), vec2(127.1, 311.7)) + seed * 17.13) * 43758.5453);
+}
+
+// The same, smooth between its points.
+float torn(vec2 p) {
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(lump(p), lump(p + vec2(1.0, 0.0)), f.x), mix(lump(p + vec2(0.0, 1.0)), lump(p + vec2(1.0, 1.0)), f.x), f.y);
 }
 
 void fragment() {
@@ -87,7 +97,7 @@ void fragment() {
 		// it thins, the older puffs showing through the gaps. A chequer did
 		// both, and a spent puff stood over each chimney as a grey chequered
 		// square the size of a cell until it blinked out.
-		float grain = lump(off + vec2(n * 29.0, round_no * 7.0));
+		float grain = tear > 1.0 ? torn(off / tear + vec2(n * 29.0, round_no * 7.0)) : lump(off + vec2(n * 29.0, round_no * 7.0));
 		if (grain >= left * (1.0 - 0.8 * smoothstep(0.6, 1.0, far / rim))) {
 			continue;
 		}

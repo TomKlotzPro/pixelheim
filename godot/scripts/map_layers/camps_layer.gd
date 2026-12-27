@@ -675,7 +675,7 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 	var seed := float(absi(rect.position.x * 31 + rect.position.y * 17) % 97) / 9.7
 	nodes.append(_fire_air(view, "coals", air["coals"], preload("res://shaders/fire_coals.gdshader"), 0, {"seed": seed}))
 	nodes.append(_fire_air(view, "smoke", air["smoke"], preload("res://shaders/fire_smoke.gdshader"), 5, {
-		"source": air["source"], "spread": rect.size.x * TILE / 2.0, "seed": seed, "lit_below": 1.0, "soot": 0.1, "swell": 1.9, "density": 0.9,
+		"source": air["source"], "spread": rect.size.x * TILE / 2.0, "seed": seed, "lit_below": 1.0, "tear": 6.0, "soot": 0.85, "swell": 1.5, "density": 1.35,
 	}))
 	if not still:
 		nodes.append(_fire_air(view, "sparks", air["sparks"], preload("res://shaders/fire_sparks.gdshader"), 6, {"born": air["born"], "seed": seed}))
