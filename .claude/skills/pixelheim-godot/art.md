@@ -77,7 +77,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 1. On the map a house is a cluster of `roof*` cells and its `door`. It blocks whole, but for the door.
 2. Draw a picture that many cells wide with `masonry.py`. Its json says `cells`, `door`, `lamp`, `sign`, `chimneys`, `sway`, `flame`.
 3. Give its door a line in `HouseArt.STANDS`: without one nothing is drawn. `test_house_art` walks every map at every age.
-4. In town, look at it from the Reach's road too when it stands by the north gate: `Skyline` shows the same picture there.
+4. In town, look at it from the Reach's road too when it stands by the north gate: `Skyline` shows the same picture there (what a shader strews by place alone lies alike too: `ReachPlane.ground_at`).
 
 - Each blot of its `_lit` sheet is one window, lit at its own minute; those near the ground throw their light on it. What hangs on a house (its lantern, a window box) is in the house's picture.
 - A burnt house and a frame going up are found by their plot: `burnt_` or `raised_`, then its cells as 5x4 (`ruins.py`, `houses_sites.py`). A plot of a new size needs both.
