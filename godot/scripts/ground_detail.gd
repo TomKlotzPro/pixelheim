@@ -116,12 +116,11 @@ const VARIANTS: Array[Vector2i] = [Vector2i(2, 3), Vector2i(7, 6), Vector2i(4, 8
 ## VARIANTS in the sheet: off the side the land is on by as far as the bank
 ## can lie in from it (inland_water.gdshaderinc: 11 px, its wet lip the
 ## last), so they stand in the water and never on the grass (the mire's bank
-## lies further in, where reeds grow on the land too). Across: the
-## land east of the cell, west of it, at neither side (two spots); down: the
-## land north (two spots), south, at neither. The odd ones across are
-## mirrored, as VARIANTS' are, which puts a drawing's clear column landward.
-const BANK_ACROSS: Array[int] = [0, 9, 5, 3]
-const BANK_DOWN: Array[int] = [6, 8, 0, 4]
+## lies further in, where reeds grow on the land too), nor on the face of the
+## bank north of it. Two spots each. Across: the land east of the cell, west
+## of it, at neither side; down: the land north, south (one), at neither.
+const BANK_ACROSS: Array[int] = [0, 2, 9, 7, 5, 3]
+const BANK_DOWN: Array[int] = [10, 12, 0, 2, 8]
 const TILE := 16
 
 static var _tileset: TileSet
@@ -159,8 +158,8 @@ static func spot(variant: int) -> Vector2i:
 ## The variant of a bank's reeds by the sides its land lies on, `pick` (any
 ## number, the cell's own) choosing between the spots that side leaves.
 static func bank_variant(west: bool, east: bool, north: bool, south: bool, pick: int) -> int:
-	var across := 1 if west else (0 if east else 2 + pick % 2)
-	var down := (pick >> 1) % 2 if north else (2 if south else 3)
+	var across := (2 if west else (0 if east else 4)) + pick % 2
+	var down := 2 if south else (0 if north else 3) + (pick >> 1) % 2
 	return VARIANTS.size() + across + BANK_ACROSS.size() * down
 
 
@@ -169,8 +168,8 @@ static func bank_variant(west: bool, east: bool, north: bool, south: bool, pick:
 ## side, the other way round from the reeds, so the tufts stand over the
 ## line the sand meets the grass on; `pick` chooses where no side says.
 static func dune_variant(west: bool, east: bool, north: bool, south: bool, pick: int) -> int:
-	var across := 0 if west else (1 if east else 2 + pick % 2)
-	var down := 2 if north else (1 if south else (pick >> 1) % 2 * 3)
+	var across := 0 if west else (2 if east else 4 + pick % 2)
+	var down := 2 if north else (4 if south else 3 + (pick >> 1) % 2)
 	return VARIANTS.size() + across + BANK_ACROSS.size() * down
 
 

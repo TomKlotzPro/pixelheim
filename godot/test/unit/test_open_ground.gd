@@ -237,14 +237,19 @@ func test_the_river_grows_reeds_at_the_foot_of_its_banks() -> void:
 		grid[Vector2i(x, 4)] = "sea"
 		grid[Vector2i(x, 5)] = "grass"
 	var reeds := 0
+	var stands := {}  # how many a stand's cells hold -> how many hold that many
 	for x in 400:
 		var kind := Scatter.detail(grid, Vector2i(x, 1))
 		assert_true(kind in ["", "reeds"], "reeds or nothing in the shallows")
 		assert_eq(Scatter.detail(grid, Vector2i(x, 1)), kind, "the same every time")
 		reeds += 1 if kind == "reeds" else 0
+		if x % Scatter.STAND == 0:
+			var held := range(x, x + Scatter.STAND).filter(func(at: int) -> bool: return Scatter.detail(grid, Vector2i(at, 1)) == "reeds").size()
+			stands[held] = stands.get(held, 0) + 1
 		for y: int in [2, 4]:
 			assert_eq(Scatter.detail(grid, Vector2i(x, y)), "", "none by a road, nor in the sea")
 	assert_almost_eq(reeds / 4.0, float(Scatter.DETAIL["bank"][0]), 6.0, "about %d%% of the bank's shallows" % Scatter.DETAIL["bank"][0])
+	assert_gt(stands.get(0, 0) + stands.get(Scatter.STAND, 0), 40, "in stands, with open water between: %s" % stands)
 	var town := MapData.load_by_id("town")
 	var along := 0
 	for x in range(2, 64):
