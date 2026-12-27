@@ -1,11 +1,12 @@
 extends GutTest
-## The fires of a burning house (PIX-327). The Night of Ash's flames were
-## a status icon in a grid on the ash, each in a round glow: a field
-## of lightbulbs. Now they are pixel art in four fire colours, on
-## their feet and moving in whole pixels, a loop without a seam; they stand
-## on what burns (the frame's rails and posts, the rubble, the fallen floor,
-## a roof and its windows) and never float; the light flickers as a blaze
-## does, still with Reduce motion; and the village burns so on the night.
+## The fires of a burning house (PIX-327): few, big, and each on what burns.
+## The Night of Ash's flames were a status icon in a grid on the ash, each in a
+## round glow, a field of lightbulbs; then some thirty small ones a house, on
+## the cells of a log fence nobody saw any more. Now a burnt house's picture
+## says where it burns. The flames move in whole pixels, a loop without a seam;
+## the light flickers as a blaze does, still with Reduce motion; and the
+## village burns so on the night.
+
 
 var _saved := {}
 
@@ -66,21 +67,8 @@ func test_each_sheet_holds_its_kinds_frames_and_variants() -> void:
 		assert_eq(_sheet(kind).get_size(), Vector2i(size.x * FireArt.FRAMES, size.y * FireArt.VARIANTS), "%s: tools/fire.py's layout" % kind)
 
 
-func test_the_flames_are_drawn_in_shades_fire_colours() -> void:
-	for kind: String in FireArt.KINDS:
-		var sheet := _sheet(kind)
-		var stray := 0
-		for y in sheet.get_height():
-			for x in sheet.get_width():
-				var pixel := sheet.get_pixel(x, y)
-				if pixel.a == 0.0:
-					continue
-				var known := pixel.a == 1.0 and FireArt.COLOURS.any(func(colour: Color) -> bool: return pixel.is_equal_approx(colour))
-				if not known:
-					stray += 1
-		assert_eq(stray, 0, "%s: every pixel clear or one of the four fire colours, whole" % kind)
-
-
+## Whole pixels, a foot on the picture's last row but one (whoever stands a
+## flame counts on it), narrower at its tips than at its foot, always moving.
 func test_every_frame_stands_on_its_foot_tapers_and_moves() -> void:
 	for kind: String in FireArt.KINDS:
 		var sheet := _sheet(kind)
@@ -88,11 +76,15 @@ func test_every_frame_stands_on_its_foot_tapers_and_moves() -> void:
 		for variant in FireArt.VARIANTS:
 			for f in FireArt.FRAMES:
 				var frame := _frame(sheet, kind, variant, f)
-				var foot := _lit(frame, size.y - 1)
-				assert_gte(foot, size.x / 3, "%s %d/%d stands on its foot" % [kind, variant, f])
-				assert_lt(_lit(frame, 0), foot, "%s %d/%d tapers to its tips" % [kind, variant, f])
+				var foot := _lit(frame, size.y - 2) + _lit(frame, size.y - 3) + _lit(frame, size.y - 4)
+				assert_gt(foot, 0, "%s %d/%d stands on its foot" % [kind, variant, f])
+				assert_eq(_lit(frame, 0), 0, "%s %d/%d whole in its picture" % [kind, variant, f])
+				assert_lt(_lit(frame, 2), _lit(frame, size.y * 2 / 3), "%s %d/%d tapers to its tips" % [kind, variant, f])
 				var next := _frame(sheet, kind, variant, (f + 1) % FireArt.FRAMES)
 				assert_gt(_changed(frame, next), 0, "%s %d/%d moves into the next" % [kind, variant, f])
+		var bytes := sheet.get_data()
+		var torn := range(3, bytes.size(), 4).filter(func(i: int) -> bool: return bytes[i] not in [0, 255])
+		assert_eq(torn.size(), 0, "%s: a pixel is there or it isn't" % kind)
 
 
 ## The last frame steps into the first about as any frame steps into the
@@ -108,85 +100,60 @@ func test_the_loop_has_no_seam() -> void:
 			assert_lte(float(seam), most * 1.25, "%s %d loops round" % [kind, variant])
 
 
-func test_a_burning_ruin_burns_on_what_burns() -> void:
-	var ruins := Town.ruins([])
-	assert_gt(ruins.size(), 5, "the village burns")
-	for ruin: Dictionary in ruins:
-		var rect: Rect2i = ruin["rect"]
-		var tiles := Town.ruin_tiles(ruin)
-		var flames := FireArt.plan(rect, tiles)
-		var sides := {"top": 0, "bottom": 0, "left": 0, "right": 0}
-		var posts := 0
-		var blazes := 0
-		for flame: Dictionary in flames:
-			var cell: Vector2i = flame["cell"]
-			var foot: Vector2 = flame["at"]
-			assert_true(rect.has_point(cell), "a flame in the house at %s" % rect)
-			# PIX-515: the fire bars the door, and is seen to (it stayed open,
-			# and the hero walked in among the flames).
-			assert_eq(cell == ruin["door"], flame["on"] == "door", "only the doorway's flame in the doorway")
-			assert_has(["fence", "crate", "barrel", "ash"], String(tiles[cell]), "a flame on what burns")
-			# Its foot on its cell, or on the joint to the next, never in the air.
-			assert_true(Rect2(Vector2(cell * FireArt.TILE), Vector2.ONE * FireArt.TILE).grow(1).has_point(foot), "%s's foot on its cell" % cell)
-			assert_eq(foot, foot.floor(), "on the pixel grid")
-			assert_eq(float(flame["sort"]), floorf(flame["sort"]), "sorted on the pixel grid")
-			if flame["on"] == "heart":
-				assert_true(rect.grow(-1).has_point(cell), "the fallen floor burns inside the frame")
-			if flame["on"] in ["rail", "side", "post"]:
-				sides["top"] += 1 if cell.y == rect.position.y else 0
-				sides["bottom"] += 1 if cell.y == rect.end.y - 1 else 0
-				sides["left"] += 1 if cell.x == rect.position.x else 0
-				sides["right"] += 1 if cell.x == rect.end.x - 1 else 0
-			posts += 1 if flame["on"] == "post" else 0
-			blazes += 1 if flame["kind"] == "blaze" else 0
-		for side: String in sides:
-			assert_gt(sides[side], 0, "the %s of the frame at %s burns" % [side, rect])
-		assert_eq(posts, 4, "each corner post burns tall at %s" % rect)
-		assert_eq(flames.any(func(flame: Dictionary) -> bool: return flame["on"] == "door"), rect.has_point(ruin["door"]), "the doorway of %s burns" % rect)
-		assert_gt(blazes, 0, "a blaze where the house at %s fell in" % rect)
+static func _frames() -> Array[Dictionary]:
+	return HouseArt.frames(MapData.load_tiered("town", [], 1).grid, 0)
 
 
-## A rail's flames climb out from behind it (sorted above its foot, so the
-## rail hides theirs); a side's posts, the rubble and the corner posts burn
-## in front of what they stand on.
-func test_a_rail_hides_its_flames_feet() -> void:
-	var seen := {}
-	for ruin: Dictionary in Town.ruins([]):
-		for flame: Dictionary in FireArt.plan(ruin["rect"], Town.ruin_tiles(ruin)):
-			var bottom := float((flame["cell"] as Vector2i).y * FireArt.TILE + FireArt.TILE)
-			seen[flame["on"]] = true
-			match String(flame["on"]):
-				"rail":
-					assert_eq(float(flame["sort"]), (flame["at"] as Vector2).y, "a rail's flame sorts at its foot")
-					assert_lt(float(flame["sort"]), bottom, "behind the rail")
-				"side", "post", "rubble":
-					assert_gt(float(flame["sort"]), bottom, "a %s's flame in front of what it stands on" % flame["on"])
-				"heart":
-					assert_eq(float(flame["sort"]), (flame["at"] as Vector2).y, "a blaze on the floor sorts at its foot")
-	for on: String in ["rail", "side", "post", "rubble", "heart"]:
-		assert_true(seen.has(on), "something burns on a %s" % on)
+## A burnt house burns where its picture says and across its doorway (PIX-515:
+## the fire bars it, and is seen to): a few fires, one of them great, none on
+## bare floor.
+func test_a_burnt_house_burns_where_its_picture_says() -> void:
+	var frames := _frames()
+	assert_eq(frames.size(), Town.ruins([]).size(), "each has its picture")
+	for frame in frames:
+		var facts := HouseArt.about(frame["piece"])
+		var flames := FireArt.ruin(frame)
+		assert_eq(flames.size(), facts["fire"].size() + 1, "%s: what burns, and the doorway" % frame["piece"])
+		assert_lt(flames.size(), 10, "few")
+		assert_gte(FireArt.KINDS[FireArt.heart(flames)["kind"]].y, 54, "and one of them great")
+		var picture := Rect2(HouseArt.point(frame["piece"], HouseArt.foot_of(frame["rect"]), [0, 0]), WorldArt.size(HouseArt.family_of(frame["piece"]), frame["piece"]))
+		for flame in flames:
+			assert_has(FireArt.KINDS, flame["kind"])
+			assert_true(picture.has_point(flame["at"]), "%s's %s stands in it" % [frame["piece"], flame["kind"]])
+			assert_eq(flame["at"], (flame["at"] as Vector2).floor(), "on the pixel grid")
+			assert_gte(float(flame["sort"]), (flame["at"] as Vector2).y, "never behind what it burns")
+		var door := HouseArt.door_of(frame)
+		assert_true(flames.any(func(flame: Dictionary) -> bool: return flame["kind"] == FireArt.DOOR and door.grow(2).has_point(flame["at"])), "its doorway burns")
+
+
+## Where nobody walks in, the house is one picture (HouseArt.lay): a fire on its
+## floor sorted by its own foot was drawn under it, and four homes smoked with
+## nothing burning.
+func test_a_fire_stands_before_a_house_drawn_in_one() -> void:
+	var shut := _frames().filter(func(frame: Dictionary) -> bool: return frame["door"].x < 0)
+	assert_gt(shut.size(), 0)
+	for frame: Dictionary in shut:
+		for flame in FireArt.ruin(frame):
+			assert_gt(float(flame["sort"]), HouseArt.foot_of(frame["rect"]).y)
 
 
 func test_a_roof_burns_along_its_ridge_and_out_of_its_windows() -> void:
-	var rect := Rect2i(10, 4, 6, 4)
-	var tiles := {}
-	for y in range(rect.position.y, rect.end.y):
-		for x in range(rect.position.x, rect.end.x):
-			tiles[Vector2i(x, y)] = "roof" if y < rect.end.y - 1 else "wall"
-	tiles[Vector2i(11, 7)] = "window"
-	tiles[Vector2i(14, 7)] = "window"
-	var flames := FireArt.plan(rect, tiles)
-	for x in range(rect.position.x, rect.end.x):
-		assert_true(flames.any(func(flame: Dictionary) -> bool: return flame["cell"] == Vector2i(x, rect.position.y)), "the ridge burns at %d" % x)
-	for window: Vector2i in [Vector2i(11, 7), Vector2i(14, 7)]:
-		assert_true(flames.any(func(flame: Dictionary) -> bool: return flame["cell"] == window and flame["on"] == "window"), "fire out of the window at %s" % window)
-	for flame: Dictionary in flames:
-		assert_gt(float(flame["sort"]), float(rect.end.y * FireArt.TILE), "drawn in front of the house")
+	var rect := Rect2i(10, 4, 9, 6)
+	var foot := HouseArt.foot_of(rect)
+	var glass: Array[Vector2] = [foot + Vector2(-40, -20), foot + Vector2(40, -20)]
+	var flames := FireArt.roof("alchemist", rect, glass)
+	var ridge: Array = HouseArt.about("alchemist")["roofs"][0]
+	var along := flames.filter(func(flame: Dictionary) -> bool: return absf(foot.y - flame["at"].y - float(ridge[5])) < 8.0)
+	assert_gte(along.size(), 2, "the ridge burns from end to end")
+	assert_eq(FireArt.heart(flames)["kind"], "blaze", "and falls in where it burns hardest")
+	for sill in glass:
+		assert_true(flames.any(func(flame: Dictionary) -> bool: return flame["at"] == sill), "fire out of the window at %s" % sill)
+	for flame in flames:
+		assert_gt(float(flame["sort"]), foot.y, "drawn in front of the house")
 
 
 func test_the_same_fire_every_time() -> void:
-	var ruin: Dictionary = Town.ruins([])[1]
-	assert_eq(FireArt.plan(ruin["rect"], Town.ruin_tiles(ruin)), FireArt.plan(ruin["rect"], Town.ruin_tiles(ruin)))
+	assert_eq(FireArt.ruin(_frames()[1]), FireArt.ruin(_frames()[1]))
 
 
 func test_a_blaze_flickers_harder_than_a_lamp() -> void:
@@ -202,8 +169,7 @@ func test_a_blaze_flickers_harder_than_a_lamp() -> void:
 
 
 func test_reduce_motion_calms_the_flames() -> void:
-	var ruin: Dictionary = Town.ruins([])[0]
-	for flame: Dictionary in FireArt.plan(ruin["rect"], Town.ruin_tiles(ruin)):
+	for flame in FireArt.ruin(_frames()[0]):
 		assert_lte(FireArt.pace(flame, true) * FireArt.FPS, FireArt.STILL_FPS * 1.2, "a calm flame")
 		assert_gte(FireArt.pace(flame, false) * FireArt.FPS, FireArt.FPS * 0.8, "a lively one")
 
@@ -241,7 +207,8 @@ func test_the_night_of_ash_burns_with_our_flames() -> void:
 	var ruins := Town.ruins([])
 	var parts := _parts(root)
 	assert_eq((root.get_meta("view") as MapView).fires.size(), ruins.size(), "every ruin burns")
-	assert_gt(parts["flames"].size(), ruins.size() * 12, "flames up every house")
+	assert_gte(parts["flames"].size(), ruins.size() * 3, "fires in every house")
+	assert_lt(parts["flames"].size(), ruins.size() * 9, "few and big")
 	for part: String in ["smoke", "sparks", "coals"]:
 		assert_eq(parts[part].size(), ruins.size(), "a house's %s" % part)
 	for flame: AnimatedSprite2D in parts["flames"]:
@@ -323,7 +290,7 @@ func test_a_pail_of_water_puts_a_fire_out_in_fits() -> void:
 			await wait_seconds(0.1)
 		assert_has(counts, flames.size(), "the water crosses first")
 		assert_has(counts, 0, "then all of them are out")
-		assert_gt(counts.size(), 3, "a few at a time")
+		assert_gt(counts.size(), 2, "a few at a time")
 		var under: Node = view.ground if ruin == 0 else view.actors
 		var wet := under.get_children().filter(func(node: Node) -> bool: return node is AnimatedSprite2D and node.sprite_frames == ItemIcons.effect("wet"))
 		assert_eq(wet.size(), 1, "the floor wet")

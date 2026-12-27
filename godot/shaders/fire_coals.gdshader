@@ -15,8 +15,8 @@ uniform float seed = 0.0;
 // steps a second they breathe in.
 uniform float share = 0.07;
 const float STEPS = 6.0;
-const vec3 RED = vec3(0.675, 0.196, 0.196);
-const vec3 ORANGE = vec3(0.875, 0.443, 0.149);
+const vec3 RED = vec3(0.757, 0.247, 0.220);
+const vec3 ORANGE = vec3(0.918, 0.478, 0.180);
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7)) + seed * 17.13) * 43758.5453);

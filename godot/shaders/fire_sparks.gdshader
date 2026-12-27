@@ -17,9 +17,9 @@ uniform vec2 size = vec2(176.0, 152.0);
 uniform vec2 born = vec2(44.0, 92.0);
 uniform float seed = 0.0;
 const int SPARKS = 18;
-const vec3 HOT = vec3(0.984, 0.949, 0.212);
-const vec3 WARM = vec3(0.875, 0.443, 0.149);
-const vec3 COOL = vec3(0.675, 0.196, 0.196);
+const vec3 HOT = vec3(1.0, 0.878, 0.478);
+const vec3 WARM = vec3(0.918, 0.478, 0.180);
+const vec3 COOL = vec3(0.757, 0.247, 0.220);
 
 float hash(float n) {
 	return fract(sin(n * 127.1 + seed * 311.7) * 43758.5453);

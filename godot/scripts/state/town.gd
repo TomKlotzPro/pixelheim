@@ -339,7 +339,7 @@ static func _rect(corners: Array) -> Rect2i:
 
 
 ## A ruin as tiles: ash where the house stood, its burnt frame as a log fence
-## (open where the door was), rubble here and there inside.
+## (open where the door was). What lies on its floor is in its picture.
 static func ruin_tiles(ruin: Dictionary) -> Dictionary:
 	var out := {}
 	var rect: Rect2i = ruin["rect"]
@@ -347,14 +347,7 @@ static func ruin_tiles(ruin: Dictionary) -> Dictionary:
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
 			var edge := x == rect.position.x or x == rect.end.x - 1 or y == rect.position.y or y == rect.end.y - 1
-			if cell == ruin["door"]:
-				out[cell] = "ash"
-			elif edge:
-				out[cell] = "fence"
-			elif (x * 7 + y * 13) % 9 == 0:
-				out[cell] = "crate" if (x + y) % 2 == 0 else "barrel"
-			else:
-				out[cell] = "ash"
+			out[cell] = "fence" if edge and cell != ruin["door"] else "ash"
 	return out
 
 
