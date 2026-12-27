@@ -14,8 +14,7 @@ class_name Skyline
 ## plans at that hour of its story (KeptGround.skyline) - its ground and paving,
 ## its lamps, flower beds and yards, its houses, its ruins - moved, and the
 ## same layers draw it. A house the ring's side walls would cut is left out,
-## and something GROWS in its place. Left out too: the townsfolk, and the
-## lawn's own tufts, which are the Reach's.
+## and something GROWS in its place. Left out too: the townsfolk.
 ##
 ## Pure: MapView draws what this plans; the block's cells stay what they were,
 ## so nothing is walked on and its doors are no doors.
@@ -40,6 +39,8 @@ const UNSEEN := [Vector2i(38, 10), Vector2i(42, 10)]
 ## without one), from the `town` planned as its own map is, at its `age`:
 ## - block: the block, rampart included;
 ## - ground: cell -> the tile its ground is drawn as;
+## - look: the same in the town's cells and a little past them, which the
+##   lawn's tufts are dealt from (KeptGround._detail_rows), so they are its own;
 ## - rampart: the ring round it and its gatehouse (Rampart.plan, in the town's
 ##   cells, so its faces are the town's);
 ## - houses, frames: MapView's homes and frames. A house keeps its "board",
@@ -51,7 +52,7 @@ const UNSEEN := [Vector2i(38, 10), Vector2i(42, 10)]
 ## - growth: cell -> what GROWS there.
 static func plan(grid: Dictionary, town: MapView, age: int) -> Dictionary:
 	var out := {
-		"block": block(grid), "ground": {}, "rampart": {}, "houses": [] as Array[Dictionary], "frames": [] as Array[Dictionary],
+		"block": block(grid), "ground": {}, "look": {}, "rampart": {}, "houses": [] as Array[Dictionary], "frames": [] as Array[Dictionary],
 		"roofs": {}, "props": [], "flat": {}, "drawn": {}, "pieces": [], "streets": {}, "worn": {}, "trodden": {}, "growth": {},
 	}
 	var outer: Rect2i = out["block"]
@@ -84,8 +85,10 @@ static func plan(grid: Dictionary, town: MapView, age: int) -> Dictionary:
 				for cell in _cells(rect.intersection(window)):
 					out["roofs"][cell + TOWN_AT] = house["kind"]
 	var look := town.look()
-	for cell in _cells(window):
-		out["ground"][cell + TOWN_AT] = "grass" if _within(cut, cell) else String(look.get(cell, "grass"))
+	for cell in _cells(window.grow(Scatter.BY_WOODS)):
+		out["look"][cell] = "grass" if _within(cut, cell) else String(look.get(cell, "grass"))
+		if window.has_point(cell):
+			out["ground"][cell + TOWN_AT] = out["look"][cell]
 	for cell: Vector2i in GROWS:
 		if window.has_point(cell):
 			out["growth"][cell + TOWN_AT] = GROWS[cell]

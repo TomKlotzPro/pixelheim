@@ -353,8 +353,12 @@ func ash_night(map: MapData) -> float:
 		return 1.0
 	if world.view == null or world.view.skyline.is_empty() or not is_instance_valid(world.player):
 		return 0.0
-	var walls: Rect2i = world.view.skyline["block"]
-	var at: Vector2 = world.player.position / MapView.TILE
+	return ash_seen(world.view.skyline["block"], world.player.position / MapView.TILE)
+
+
+## The same red `at` a cell outside the burning village's `walls`: whole at
+## their foot, none ASH_SEEN cells off.
+static func ash_seen(walls: Rect2i, at: Vector2) -> float:
 	return 1.0 - smoothstep(0.0, ASH_SEEN, at.distance_to(at.clamp(Vector2(walls.position), Vector2(walls.end))))
 
 

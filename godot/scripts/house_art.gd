@@ -188,18 +188,19 @@ static func raise(view: MapView, house: Dictionary) -> void:
 		if not empty:
 			glaze(view, root, house["piece"], [], false, house["sunk"])
 		return
-	# The village's, seen past its gate, have their boards and no nameplate.
-	if ShopSign.BOARDS.has(house.get("board", "")):
-		_hang(root, house, house["board"])
+	var door := door_of(house)
 	for entry: Dictionary in view.door_signs:
 		if entry["door"] != house["door"]:
 			continue
-		var top := door_of(house).position.y
+		var top := door.position.y
 		if ShopSign.BOARDS.has(entry["label"]):
 			entry["node"] = _hang(root, house, entry["label"])
 			top = minf(top, at.y + entry["node"].position.y)
 		# The nameplate rises over its door and its board.
 		entry["over"] = house["door"].y * TILE - top + 2.0
+	# The village's, seen past its gate, have their boards and no nameplate.
+	if ShopSign.BOARDS.has(house.get("board", "")):
+		_hang(root, house, house["board"])
 
 
 ## The board `label` hung on `house`, standing on `root`.

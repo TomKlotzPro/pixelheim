@@ -66,6 +66,16 @@ func test_each_place_has_its_own_dark() -> void:
 	assert_lt(Lights.darkness(Lights.ASH_DAWN), Lights.RIM_DUSK, "light enough that nothing rims or burns as at night")
 
 
+## From its road the burning village is as red as it is inside, and the night
+## comes back the further one is from its walls: it was cold and blue there.
+func test_the_night_reddens_toward_the_burning_village() -> void:
+	var walls := Skyline.block(MapData.load_by_id("overworld").grid)
+	assert_eq(LightRig.ash_seen(walls, Vector2(48.5, 42.5)), 1.0, "in the gate, all of it")
+	assert_gt(LightRig.ash_seen(walls, Vector2(48.5, 38.5)), 0.7, "where the story starts, most of it")
+	assert_between(LightRig.ash_seen(walls, Vector2(48.5, 34.0)), 0.2, 0.6, "on the great road, some")
+	assert_eq(LightRig.ash_seen(walls, Vector2(48.5, 22.0)), 0.0, "over the river, none")
+
+
 ## A low sun comes rose through the snow country's cold air, never gold (on
 ## blue snow it was khaki); noon and night there are everywhere's.
 func test_a_low_sun_is_rose_in_the_snow_country() -> void:

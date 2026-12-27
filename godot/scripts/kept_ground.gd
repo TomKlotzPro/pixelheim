@@ -127,6 +127,7 @@ var _fingerprint := 0
 ## column's water above the row reached.
 var _data: MapData
 var _look: Dictionary
+var _village := {}
 var _pad := 0
 var _ring := 0
 var _across := 0
@@ -203,6 +204,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	kept._fingerprint = _fingerprint_of(data, look, pad)
 	kept._data = data
 	kept._look = look
+	kept._village = skyline(data) if data.id in PunyTerrain.SKYLINE_MAPS else {}
 	kept._pad = pad
 	kept.corner = Vector2i(-pad, -pad)
 	kept.width = data.size.x + 1 + 2 * pad
@@ -318,6 +320,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		# Done: kept, and what it was worked out from let go.
 		kept._data = null
 		kept._look = {}
+		kept._village = {}
 		kept._tiles = PackedStringArray()
 		kept._terrain = PackedStringArray()
 		_kept[data.id + data.variant] = kept)
@@ -371,9 +374,13 @@ func _detail_rows(from: int) -> void:
 	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y)):
 		for x in _data.size.x:
 			var cell := Vector2i(x, y)
-			var kind := Scatter.detail(_look, cell, _data.regions.get(cell, ""))
+			# Past the village's gate, the town's own (Skyline).
+			var inside: bool = not _village.is_empty() and _village["ground"].has(cell)
+			var look: Dictionary = _village["look"] if inside else _look
+			var at := cell - Skyline.TOWN_AT if inside else cell
+			var kind := Scatter.detail(look, at, _data.regions.get(cell, ""))
 			if kind != "":
-				details[cell] = GroundDetail.coords(kind, Scatter.detail_variant(_look, cell))
+				details[cell] = GroundDetail.coords(kind, Scatter.detail_variant(look, at))
 
 
 ## The rock and the sea on the ring's cells (rock_image), and how deep it is
