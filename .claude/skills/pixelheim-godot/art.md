@@ -39,10 +39,10 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
-| grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc` |
+| grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc`, `scorched_lawn.gdshader` |
 | the square's floor | `square.py` | `square_2..4.png` | `Streets.floor_of` |
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
-| the hero in all they wear | `hero.py` (`rig.py`, `arms.py`) | `hero/` | `HeroArt` |
+| the hero in all they wear, and the pail | `hero.py` (`rig.py`, run first; `arms.py`, `pail.py`) | `hero/` | `HeroArt` |
 | villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `Figures.villager` |
 | beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `Figures.MONSTERS`, `Figures.PETS` |
 | named foes | `bosses.py [names]`, or the foe's own `bosses_*.py` | `bosses/` | `Figures.fighter` |
@@ -81,6 +81,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - Each blot of its `_lit` sheet is one window, lit at its own minute; those near the ground throw their light on it. What hangs on a house (its lantern, a window box) is in the house's picture.
 - A burnt house and a frame going up are found by their plot: `burnt_` or `raised_`, then its cells as 5x4 (`ruins.py`, `houses_sites.py`). A plot of a new size needs both.
+- What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`).
 - A shop's board is a line in `ShopSign.BOARDS`, hung where the house's `sign` says.
 - What stands as a house without being one (a hut, a ship): `HouseArt.stand_on_row`, its width from `places.json` or a line in `HouseArt.HUBS`.
 - A house a town's age adds is a line in town.json's `houses`: `Town.age_houses`, held by `test_village`.

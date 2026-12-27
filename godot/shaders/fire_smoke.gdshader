@@ -45,7 +45,9 @@ const vec3 BODY = vec3(0.518, 0.494, 0.529);
 const vec3 SHADOW = vec3(0.349, 0.337, 0.322);
 const vec3 GOLD = vec3(1.0, 0.8, 0.52);
 const vec3 MOONLIT = vec3(0.74, 0.82, 0.96);
+// (Warm all through: grey over a flame turned it olive.)
 const vec3 FIRELIT = vec3(0.95, 0.42, 0.18);
+const vec3 FIREWARM = vec3(1.25, 0.78, 0.68);
 
 float hash(float n) {
 	return fract(sin(n * 127.1 + seed * 311.7) * 43758.5453);
@@ -110,7 +112,8 @@ void fragment() {
 			tone = mix(tone, MOONLIT * 0.8 * dot(tone, vec3(1.0)) / dot(BODY, vec3(1.0)), 0.75 * clamp(sun.w, 0.0, 1.0));
 		}
 		// Under each roll of it, by how low it still is.
-		float under = clamp(off.y / rim * 0.9 + 0.2 + 0.4 * (grain - 0.5), 0.0, 1.0);
+		float under = clamp(off.y / rim * 0.9 + 0.32 + 0.4 * (grain - 0.5), 0.0, 1.0);
+		tone *= mix(vec3(1.0), FIREWARM, lit_below);
 		tone += FIRELIT * lit_below * floor(under * 3.0 + 0.5) / 3.0 * (1.0 - smoothstep(0.05, 0.75, life));
 		smoke = vec4(tone, min(0.6 * mix(0.5, 1.0, left) * max(thick, 0.6) * density, 0.9));
 		youngest = life;
