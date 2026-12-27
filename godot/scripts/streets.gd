@@ -13,18 +13,16 @@ class_name Streets
 ## round a field round a mat): rings of stones round the fountain, broader
 ## as they go out, that give way to grass where nobody walks, with no two
 ## edges ruled. Its look by age (`from`) still says what it is underfoot.
-## Greyhold's courtyard is laid by a mason (PIX-522,
-## PIX-593: it was one grey flag all over, its paths ruts ruled across it
-## in a cross): a border course of setts inside its walls, mossy flags
-## with grass in their joints, and its ways, from the gate to the keep and
-## from wall to wall, in the grey flags, worn (PIX-337: cobbles on grey
-## flags didn't show, by night least; PIX-399: no sand cross); the Frostgate's
+## Greyhold's courtyard is set in small dark stones, moss in their joints, so
+## its pale walls, its tents and its garrison stand out from it: in the walls'
+## own grey, slab for slab, all of it looked pinned to one wall. Its ways,
+## from the gate to the keep and from wall to wall, are the same stones worn
+## pale, less and less to their sides (PIX-399, PIX-593: no cross ruled over
+## it); the Frostgate's
 ## observatory stands in a flagged yard at the end of a cobbled road.
 ## Which cells take which look is data (assets/data/streets.json: a map's
 ## areas, each a rectangle of the grounds it paves and its look by the
-## town's age, later areas over earlier ones, and over an area's own look
-## its `border`'s on its rectangle's outer ring and its `inlay`'s on its
-## `rects`, each by age too). The stones are drawn by our own hand
+## town's age, later areas over earlier ones). The stones are drawn by our own hand
 ## (tools/hand/ground.py) and laid by the ground's shader from a map of the
 ## looks (`laid`, meadow.gdshaderinc): each whole where its middle lies on
 ## its paving, so a street ends on its stones, never on a ruled line.
@@ -33,13 +31,13 @@ const DATA := "res://assets/data/streets.json"
 const FLOOR := "res://assets/world/%s.png"
 ## The looks, in the order the ground's sheets hold them (ground.py's LOOKS):
 ## gravel strewn in the dirt; the streets' cobbles; a castle's grey flags;
-## the City's sandstone; the Town square's flags; the small setts of a
-## courtyard's border course; a basket weave (laid nowhere now); and
+## the City's sandstone; the Town square's flags; the small dark setts of a
+## fort's yard; a basket weave (laid nowhere now); and
 ## (Farmland's) the soil of a field, hoed in furrows.
 const LOOKS := ["gravel", "cobbles", "flags", "sandstone", "mossy", "setts", "basket", "soil"]
 ## The looks with grass in their flags' joints off the ways folk walk
 ## (Streets.trodden, PIX-522).
-const MOSSY := ["mossy", "sandstone"]
+const MOSSY := ["mossy", "sandstone", "setts"]
 ## The ground a door's own flat stones are laid on (HouseArt.raise).
 const BARE := ["path", "grass", "ash"]
 
@@ -62,9 +60,6 @@ static func areas(map_id: String) -> Array:
 ## rectangle (the whole map without one) with its look at that age (`from`:
 ## the age it's laid from, the newest one reached), over what an area before
 ## it laid; an area the town hasn't reached the age of yet lays nothing.
-## Over its own look, the stones a mason sets in it once the town reaches
-## their age (PIX-522): its `border`'s on its rectangle's outer ring, its
-## `inlay`'s on the inlay's `rects`, on cells the area paves.
 static func plan(map_id: String, grid: Dictionary, tier: int) -> Dictionary:
 	var out := {}
 	for area: Dictionary in areas(map_id):
@@ -79,21 +74,9 @@ static func plan(map_id: String, grid: Dictionary, tier: int) -> Dictionary:
 			for y in range(rect.position.y, rect.end.y):
 				for x in range(rect.position.x, rect.end.x):
 					cells.append(Vector2i(x, y))
-		var bordered: Dictionary = area.get("border", {})
-		var inlaid_by: Dictionary = area.get("inlay", {})
-		var border := look_at(bordered, tier)
-		var inlay := look_at(inlaid_by, tier)
-		var inlaid: Array[Rect2i] = []
-		for r: Array in inlaid_by.get("rects", []):
-			inlaid.append(Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])))
 		for cell: Vector2i in cells:
-			if grid.get(cell, "") not in grounds:
-				continue
-			out[cell] = look
-			if border != "" and rect.has_area() and not rect.grow(-1).has_point(cell):
-				out[cell] = border
-			if inlay != "" and inlaid.any(func(r: Rect2i) -> bool: return r.has_point(cell)):
-				out[cell] = inlay
+			if grid.get(cell, "") in grounds:
+				out[cell] = look
 	return out
 
 
@@ -188,7 +171,8 @@ static func _rect(area: Dictionary) -> Rect2i:
 
 ## What `paved` lays (cell -> look) on a map of `size` cells, for the ground's
 ## shader (meadow.gdshaderinc's paved_map): red the look, counted from 1,
-## green whether traffic has worn it (`worn`), blue what lies in its joints:
+## green how far it is worn: 1 by traffic (`worn`) or by feet (`walked`), 2 by
+## both, the middle of a square's or a yard's way; blue what lies in its joints:
 ## grass in a MOSSY look off the ways folk walk (`walked`); snow on a `snowy`
 ## map, said of every cell.
 static func laid(paved: Dictionary, size: Vector2i, worn: Dictionary, walked: Dictionary, snowy: bool) -> Image:
@@ -196,5 +180,5 @@ static func laid(paved: Dictionary, size: Vector2i, worn: Dictionary, walked: Di
 	image.fill(Color8(0, 0, 2 if snowy else 0))
 	for cell: Vector2i in paved:
 		var joints := 2 if snowy else int(paved[cell] in MOSSY and not walked.has(cell))
-		image.set_pixelv(cell, Color8(LOOKS.find(paved[cell]) + 1, int(worn.has(cell)), joints))
+		image.set_pixelv(cell, Color8(LOOKS.find(paved[cell]) + 1, int(worn.has(cell)) + int(walked.has(cell)), joints))
 	return image

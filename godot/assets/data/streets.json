@@ -38,11 +38,9 @@
       "name": "the courtyard",
       "rect": [25, 5, 25, 21],
       "ground": ["stone", "shrine", "well", "lamp", "path"],
-      "from": {"0": "mossy"},
+      "from": {"0": "setts"},
       "worn": 0,
-      "border": {"from": {"0": "setts"}},
-      "inlay": {"from": {"0": "flags"}, "rects": [[37, 13, 1, 13], [26, 18, 23, 1]]},
-      "trodden": [[37, 13, 1, 13], [26, 18, 23, 1]]
+      "trodden": [[36, 13, 3, 13], [25, 17, 25, 3]]
     }
   ],
   "frostgate": [

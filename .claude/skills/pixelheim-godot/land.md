@@ -97,7 +97,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - **A `CPUParticles2D` draws from the game's dice when it is made**, and shifts every seeded fight and flow after it. Use a shader on a quad, or your own seeded dice as `Atmosphere` does for the mist.
 - Chimney and camp smoke is `SettlementsLayer.add_smoke_thread(view, at, look)`, its looks in `SMOKE`.
-- Flames are `FireArt.frames`. The small life of the air (embers, fireflies, dust, splashes) is `Motes`.
+- Flames are `FireArt.frames`; a burning house's fires are `FireArt.ruin` or `FireArt.roof`, its smoke `fire_plume.gdshader`. Their light is `Lights.BLAZE`: a stronger or yellower one washes the ground of its colours. The small life of the air (embers, fireflies, dust, splashes) is `Motes`.
 - To add one: a function beside `Motes.make_embers`, kept over the view by `Atmosphere`, among its `particles` if it goes on, its `makers` if it is a burst.
 - Particles that glow take no light (`light_mask` 0), or the browser compiles them again as the first lamp reaches them.
 - With Reduce motion nothing falls, rises or blows.

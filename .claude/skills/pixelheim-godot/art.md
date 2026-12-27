@@ -82,7 +82,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - Each blot of its `_lit` sheet is one window, lit at its own minute; those near the ground throw their light on it. What hangs on a house (its lantern, a window box) is in the house's picture.
 - A burnt house and a frame going up are found by their plot: `burnt_` or `raised_`, then its cells as 5x4 (`ruins.py`, `houses_sites.py`). A plot of a new size needs both.
-- What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`).
+- What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`) and what burns in it (`fire`: x, y, and a flame of `FireArt.KINDS`): a few fires, each on a beam, a post or fallen timbers, never on a bare floor.
 - A shop's board is a line in `ShopSign.BOARDS`, hung where the house's `sign` says.
 - What stands as a house without being one (a hut, a ship): `HouseArt.stand_on_row`, its width from `places.json` or a line in `HouseArt.HUBS`.
 - A house a town's age adds is a line in town.json's `houses`: `Town.age_houses`, held by `test_village`.
