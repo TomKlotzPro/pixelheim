@@ -11,17 +11,18 @@ def stake(n, x, y0, y1):
 
 
 def rope_across(west, east):
-    """The rail of a bridge one crosses west to east, a cell of it: one slack rope from the post at its `west` end to the one at its
-    `east` end, low between them, a cord down to the boards. It stands on the cell's near edge, and again on its far one."""
+    """The rail of a bridge one crosses west to east, a cell of it: a slack rope from the post at its `west` end to the one at its `east`
+    end, low between them. It stands on the boards' near edge, and again on their far one, and hides neither."""
     c = Cel(26, 20)
-    u = (np.arange(3, 21) - 3) / 16
+    u = np.clip((np.arange(3, 21) - 3) / 16, 0, 1)
     if west and east:
-        y = 5 + 5 * np.sin(np.clip(u, 0, 1) * np.pi)
+        y = 5 + 5 * np.sin(u * np.pi)
     else:
-        y = np.full(18, 9.) - (4 * (1 - u) ** 2 if west else 4 * np.clip(u, 0, 1) ** 2 if east else 0)
-    lay(c, lambda q: rope(q, [(x + 3, int(round(v))) for x, v in enumerate(y)], 2, 4))
-    low = int(np.nonzero(c.a[:, 11])[0].max()) + 1
-    c.rect(11, low, 11, 14, C(HEMP, 3))
+        y = 9.4 - 4.4 * (1 - u) ** 2 if west else 9.4 - 4.4 * u ** 2 if east else 9.4 + .8 * np.sin(u * np.pi)
+    line = [(x + 3, int(round(v))) for x, v in enumerate(y)]
+    rope(c, line, 2, 4)
+    for x, v in line:                                         # dark under it alone: a line all round it was a beam
+        c.dot(x, v + 2, INK)
     for there, x in ((west, 2), (east, 18)):
         if there:
             lay(c, stake, x, 3, 13)
