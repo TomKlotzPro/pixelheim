@@ -137,6 +137,10 @@ static func stand_thing(root: Node2D, art: String, at: Vector2) -> Node2D:
 		still = moving
 	else:
 		still = WorldArt.sprite("things", art)
+		# A stall is sheeted over when nobody keeps it (Crowd.sheet).
+		if WorldArt.has("things", art + "_shut"):
+			still.set_meta(Crowd.STALLS, art)
+			still.add_to_group(Crowd.STALLS)
 	still.position = at
 	root.add_child(still)
 	if said.has("sway"):

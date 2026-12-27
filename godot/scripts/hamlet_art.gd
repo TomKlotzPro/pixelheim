@@ -69,9 +69,10 @@ static func size(name: String) -> Vector2i:
 
 
 ## The piece `name` is another picture of: the same under last night's snow
-## (`_snow`), or its neighbour's twin (`_2`, `_3`); its foot is hers.
+## (`_snow`), a stall with nobody by it (`_shut`), or its neighbour's twin
+## (`_2`, `_3`); its foot is hers.
 static func plain(name: String) -> String:
-	return name.trim_suffix("_snow").trim_suffix("_2").trim_suffix("_3")
+	return name.trim_suffix("_snow").trim_suffix("_shut").trim_suffix("_2").trim_suffix("_3")
 
 
 ## How many cells across piece `name` stands: a tent (TentArt), two.

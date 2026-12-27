@@ -171,6 +171,8 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - Nobody stands within a cell of anyone else or of anything set out, whatever the day and the age (`test_square`). Where they gather at dusk is `gathering` in `town.json`.
 - What is set out never stands on a road or across its mouth.
 - At most three marks over heads show at once, the story's first (`Folk`).
+- Its nameless folk are `crowd.json` (`Crowd`): where, at which ages, on which days and between which hours, and the one line E gets. A row can keep a stall (`keeps`), sit (`seat`, the foot of the seat) or dance (`ring`).
+- A stall whose picture has a `_shut` twin is under its sheet while nobody keeps it (`Crowd.sheet`).
 
 ## The Post and its roads
 

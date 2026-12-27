@@ -1,0 +1,4 @@
+# The crowd's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_<name>(report)` in feature.gd.
+nameless | the town's nameless folk about on this map now: how many stand at something, sit and dance, and the stalls under their sheets, stand7,sit1,dance0,shut0; empty with none
