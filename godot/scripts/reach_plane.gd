@@ -12,8 +12,8 @@ class_name ReachPlane
 ## only says where its cell (0, 0) lies. The next steps draw the neighbour
 ## beside the map the hero stands on and hand the hero over at the line,
 ## with no fade; until then crossing is a door that dissolves.
-## The town is not in it: the Reach draws the village small inside its
-## walls, and its own map is a closer look at that place, not more ground.
+## The town is not in it: the Reach draws its first streets past its gate, and
+## its own map is the rest of that place, not more ground.
 ## Rooms and caves are other places too. Pure.
 
 ## What fills the plane where no map lies.

@@ -447,9 +447,14 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 		var lo := within.position - (size / 2.0 if mostly else Vector2.ZERO)
 		var hi := within.end - (size / 2.0 if mostly else size)
 		var near: Array[Vector3] = []
+		var beside_it := taken.filter(func(other: Rect2) -> bool: return other.intersects(within))
 		for y in range(roundi(lo.y), roundi(hi.y) + 1, step):
 			for x in range(roundi(lo.x), roundi(hi.x) + 1, step):
 				near.append(Vector3((Vector2(x, y) + size / 2.0).distance_squared_to(spot), x, y))
+			# Right beside what's taken there too: a tight name fits nowhere else.
+			for other: Rect2 in beside_it:
+				for x: float in [ceilf(other.end.x + GAP), floorf(other.position.x - GAP - size.x)]:
+					near.append(Vector3((Vector2(x, y) + size / 2.0).distance_squared_to(spot), x, y))
 		near.sort()
 		for each: Vector3 in near:
 			tries.append(Vector2(each.y, each.z))

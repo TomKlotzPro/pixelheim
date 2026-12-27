@@ -47,8 +47,7 @@ static func _build_ground(view: MapView) -> Node2D:
 
 ## The ground's units: its layers, the tiles (a BLOCK a unit when sliced,
 ## else from the kept layers in one call), the objects a band of rows a
-## unit, then the pieces (the village far off, gates in the rock, growth,
-## flowers, houses).
+## unit, then the pieces (gates in the rock, growth, flowers, houses).
 static func _ground_units(view: MapView, slices: Slicer) -> void:
 	if view.kept == null:
 		view.kept = KeptGround.of(view.data, view.look(), MapView.EDGE_PAD)
@@ -95,8 +94,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 	var root := Node2D.new()
 	view.ground_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	view.ground_layer.position = Vector2(-TILE, -TILE) / 2.0
-	# The ground as drawn: the map's, but for the village far off (PIX-248),
-	# whose streets, river and ash lie where its block's cells are. On past
+	# The ground as drawn: the map's, but for the village past its gate,
+	# whose streets and ash lie where its block's cells are. On past
 	# the map's edges: below the dock the camera looks past the south edge
 	# (CameraRig.set_bounds, PIX-269), and sees the ground go on, as it lies
 	# there in the Reach's plane (the map beside, or the ridge's rock).
@@ -219,8 +218,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 		view.canopy.set_shader_parameter("tint_map", view.kept.crown_map)
 	view.crown_layer.material = view.canopy
 	root.add_child(view.crown_layer)
-	# Bridges and cave mouths stand on that ground as Puny objects; the
-	# village far off brings its own wells and growth.
+	# Bridges and cave mouths stand on that ground as Puny objects.
 	view.objects_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	# The river Shade drew between a bridge's planks takes the water's own
 	# look (PIX-306): the mire's murk under its bridges, not his cyan.

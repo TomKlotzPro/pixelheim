@@ -3,7 +3,7 @@ extends GutTest
 ## world's order; each is drawn whole at a size to read; the waypoints are
 ## listed by the place they stand in; a page names its regions over what's
 ## been seen of them and its ways to other places once their doors are seen;
-## the village is drawn small in its walls on the Ashenreach. The Reach and
+## the village is drawn in its walls on the Ashenreach. The Reach and
 ## its six regions are one page (PIX-269 step 7), each map at its place in
 ## the plane, none over another.
 

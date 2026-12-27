@@ -30,6 +30,9 @@ const SEED := 250
 ## in or out (a portal, the map's spawn, a waypoint's arrival), and from a
 ## pack's home (its camp's tent and torch stand within CAMP_REACH).
 const TOWN_REACH := 4
+## Behind a rampart (the Reach's village) a patch grows up to its foot: what
+## its houses keep clear is the two cells of wall round them.
+const WALLED_REACH := 2
 const DOOR_REACH := 2
 const CAMP_REACH := 4
 ## How far apart (in cells, every way) a day's patches on a map grow, so two
@@ -265,10 +268,11 @@ static func nearest_ready(patches: Dictionary, item_id: String, world: WorldStat
 ## Cells no patch grows on, around what stands on `map`: cell -> true.
 static func _kept_clear(map: MapData) -> Dictionary:
 	var out := {}
+	var houses := WALLED_REACH if map.id in PunyTerrain.SKYLINE_MAPS else TOWN_REACH
 	for cell: Vector2i in map.grid:
 		var tile: String = map.grid[cell]
 		if tile.begins_with("roof") or tile.begins_with("door"):
-			_mark(out, cell, TOWN_REACH)
+			_mark(out, cell, houses if tile.begins_with("roof") else TOWN_REACH)
 	for npc: Dictionary in Npcs.townsfolk():
 		if npc["mapId"] == map.id:
 			_mark(out, Vector2i(int(npc["x"]), int(npc["y"])), TOWN_REACH)

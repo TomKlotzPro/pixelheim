@@ -78,8 +78,8 @@ var _shown := Transform2D()
 
 # --- The page and its ground ---------------------------------------------------
 
-## The village small inside its walls on the map `on` (Atlas.village): the town as
-## it has grown, its burnt houses ash.
+## The village inside its walls on the map `on` (Atlas.village): the town as it
+## has grown, its burnt houses ash.
 static func village_block(on: MapData) -> Dictionary:
 	return Atlas.village(on, KeptGround.skyline(on) if on.id in PunyTerrain.SKYLINE_MAPS else {})
 

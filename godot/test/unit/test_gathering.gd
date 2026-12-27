@@ -102,13 +102,14 @@ func test_patches_grow_only_on_their_regions_open_ground() -> void:
 			assert_has(view.patch_decks[raw.region_at(cell)], cell)
 
 
-## Whether `cell` is within a village's reach: a house or a door, or a
-## villager's post.
+## Whether `cell` is within a village's reach: a house (the walled
+## village's, two cells of wall), a door, or a villager's post.
 func _in_a_village(map: MapData, cell: Vector2i, villagers: Array) -> bool:
+	var houses := Gathering.WALLED_REACH if map.id in PunyTerrain.SKYLINE_MAPS else Gathering.TOWN_REACH
 	for dy in range(-Gathering.TOWN_REACH, Gathering.TOWN_REACH + 1):
 		for dx in range(-Gathering.TOWN_REACH, Gathering.TOWN_REACH + 1):
 			var near := map.tile_at(cell + Vector2i(dx, dy))
-			if near.begins_with("roof") or near.begins_with("door") or cell + Vector2i(dx, dy) in villagers:
+			if near.begins_with("roof") and maxi(absi(dx), absi(dy)) <= houses or near.begins_with("door") or cell + Vector2i(dx, dy) in villagers:
 				return true
 	return false
 

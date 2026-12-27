@@ -173,7 +173,7 @@ static var _camps := {}
 static var _crowns_on := {}
 
 
-## `data`'s ground as drawn (`look`: the village far off drawn in on the
+## `data`'s ground as drawn (`look`: the village drawn in past its gate on the
 ## overworld), `pad` corners on past its edges: kept, or worked out now.
 static func of(data: MapData, look: Dictionary, pad: int) -> KeptGround:
 	var kept := kept_for(data, look, pad)
