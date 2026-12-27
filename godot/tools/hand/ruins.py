@@ -667,7 +667,7 @@ def burnt_6x4():
     d = done(c, p, mid, 461, [(12, 11), (24, 11), (34, 9), (42, 11), (62, 8), (74, 5), (84, 4), (96, 9), (107, 7)])
     corners(c, p, 468, (0, 24), (0, 12))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 16, smoke=[[48, 6], [28, 82]], fire=[[104, 45, 'post'], [38, 88, 'pyre']])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 16, smoke=[[48, 6], [28, 82]], fire=[[104, 45, 'post'], [35, 83, 'pyre']])
 
 
 def counter(c, x0, x1, y):

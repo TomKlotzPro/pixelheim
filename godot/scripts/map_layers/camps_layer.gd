@@ -95,7 +95,7 @@ const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## to FIRE_REACH pixels past its corners. A light on every flame put three
 ## dozen on the square and washed its ash white.
 const FIRE_POOL := 6
-const FIRE_REACH := 36.0
+const FIRE_REACH := 26.0
 ## The whole village's glow seen from its road that night, off its north
 ## wall's top, redder than a flame's (the grass before the wall went lime
 ## under that) and steadier than one house's: how far it is seen, in pixels,

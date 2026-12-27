@@ -2,7 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 // The smoke off a burning house (FireArt.air): one column of it rolling up from
 // the heart of the fire, heavy and close at its foot, wider and torn into
-// single rolls as it climbs, all of it carried by the one wind. It is made of
+// rags as it climbs, all of it carried by the one wind. It is made of
 // lumps, each a ball with a side of its own: the nearest is drawn, its crown
 // caught by the night, its belly by the fire, red and orange while it is low,
 // going out as it climbs. Whole art pixels, a few flat tones, no gradient.
@@ -42,6 +42,14 @@ float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7)) + seed * 17.13) * 43758.5453);
 }
 
+// The same, smooth between its points.
+float torn(vec2 p) {
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	p = floor(p);
+	return mix(mix(hash(p), hash(p + vec2(1.0, 0.0)), f.x), mix(hash(p + vec2(0.0, 1.0)), hash(p + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 void vertex() {
 	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
@@ -64,12 +72,10 @@ void fragment() {
 			float own = hash(cell);
 			vec2 middle = cell + 0.5 + (vec2(hash(cell + 7.3), hash(cell + 3.1)) - 0.5) * 0.7;
 			float climbed = (source.y - middle.y * APART + t * CLIMB) / tall;
-			// How wide the column is there, and how whole: close at its foot,
-			// torn as it thins, gone before the picture's top.
+			// How wide the column is there: a thread at its foot.
 			float wide = (6.0 + 24.0 * sqrt(clamp(climbed, 0.0, 1.0))) * girth;
 			float edge = abs(middle.x * APART) / wide;
-			float whole = smoothstep(-0.08, 0.22, climbed) * (1.0 - smoothstep(0.4, 1.0, climbed + own * 0.25));
-			float radius = (0.7 + 0.45 * own) * whole * (1.0 - smoothstep(0.55, 1.15, edge));
+			float radius = (0.55 + 0.7 * own) * smoothstep(-0.08, 0.22, climbed) * (1.0 - smoothstep(0.55, 1.15, edge));
 			vec2 off = at - middle;
 			float far = dot(off, off);
 			if (radius < 0.16 || far >= radius * radius) {
@@ -85,12 +91,15 @@ void fragment() {
 		}
 	}
 	vec4 smoke = vec4(0.0);
-	if (near > 0.0) {
-		float crown = dot(face, vec2(-0.55, -0.84));
-		vec3 tone = crown > 0.66 ? CROWN : (crown > 0.12 ? SMOKE : (crown > -0.5 ? DUSK : SOOT));
+	// It frays as it climbs, in rags that ride with it, gone before the top.
+	if (near > 0.0 && 0.72 * torn(at * 2.1) + 0.28 * torn(at * 4.7) > 0.95 * smoothstep(0.22, 0.95, up)) {
+		// Each is a ball: what catches light on it is a crescent, not a band.
+		float bulge = sqrt(max(1.0 - dot(face, face), 0.0));
+		float crown = dot(vec3(face, bulge), vec3(-0.55, -0.84, -0.3));
+		vec3 tone = crown > 0.5 ? CROWN : (crown > -0.05 ? SMOKE : (crown > -0.62 ? DUSK : SOOT));
 		// The fire on their bellies, less and less of it as they climb.
-		float belly = dot(face, vec2(-0.2, 0.98)) + 0.42 - high * 1.9;
-		tone = belly > 0.98 ? HOT : (belly > 0.68 ? LIT : (belly > 0.3 ? GLOW : tone));
+		float belly = dot(vec3(face, bulge), vec3(-0.25, 0.97, -0.45)) + 0.45 - high * 1.8;
+		tone = belly > 0.95 ? HOT : (belly > 0.62 ? LIT : (belly > 0.22 ? GLOW : tone));
 		float thin = 0.86 - 0.5 * smoothstep(0.12, 0.75, high);
 		vec2 who = floor(canvas_pos - seen_from.xy);
 		if (all(greaterThanEqual(who, vec2(0.0))) && all(lessThan(who, seen_from.zw)) && texelFetch(seen, ivec2(who + vec2(seen_from.z, 0.0)), 0).a > 0.1) {

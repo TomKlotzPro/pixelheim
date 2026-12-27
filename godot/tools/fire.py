@@ -81,7 +81,7 @@ def timber(cel, x, foot, beams, t, g):
             at, up = x + x0 + (x1 - x0) * k / n, foot - y0 - (y1 - y0) * k / n
             worn = 1 if n - k < 3 else 0  # burnt to a slant at its end
             for i in range(wide - worn):
-                tone = C("ember", 3 + ((k // 4 + wide) % 3 == 0)) if i == 0 else C("timber", 1) if i == 1 else C("timber", 0)
+                tone = C("ember", 3 + ((k // 4 + wide) % 3 == 0)) if i == 0 else C(*(("umber", 1), ("timber", 1))[min(i, 2) - 1]) if i < wide - 1 else C("timber", 0)
                 cel.dot(at + (i if steep else 0), up + (0 if steep else i), tone)
             if k in cracks and 1 < k < n - 2:
                 hot = np.sin(TAU * (t + .37 * k)) > -.2

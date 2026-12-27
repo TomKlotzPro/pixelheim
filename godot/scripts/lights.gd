@@ -48,7 +48,7 @@ const DAY_LIGHT := [
 ## The shapes' colours: warm flame, a window's candle, cold magic.
 const FIRE := Color(1.0, 0.62, 0.3)
 ## A burning house's: amber on ash, whose grey is near pink (it came out salmon).
-const BLAZE := Color(1.0, 0.65, 0.12)
+const BLAZE := Color(1.0, 0.62, 0.17)
 const LAMP := Color(1.0, 0.76, 0.45)
 const WINDOW := Color(1.0, 0.8, 0.5)
 const LANTERN := Color(1.0, 0.82, 0.58)
@@ -74,7 +74,7 @@ const FIRE_ENERGY := 0.55
 const HEARTH_ENERGY := 0.8
 ## A burning house's pools (PIX-285): fewer lights over it than it had
 ## flames, so each a little stronger.
-const BLAZE_ENERGY := 0.55
+const BLAZE_ENERGY := 0.48
 const TORCH_ENERGY := 0.7
 const WINDOW_ENERGY := 0.36
 const LANTERN_ENERGY := 0.3
