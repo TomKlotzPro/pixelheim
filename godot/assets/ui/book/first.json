@@ -829,7 +829,7 @@
    3
   ],
   "head/Archer-Oilskin": [
-   41,
+   40,
    3
   ],
   "head/Warrior-Blackiron": [
@@ -841,11 +841,11 @@
    3
   ],
   "head/Mage-Frost": [
-   40,
+   38,
    3
   ],
   "head/Archer-Brakeman": [
-   36,
+   47,
    4
   ],
   "head/Archer-Purple": [
@@ -997,19 +997,19 @@
    24
   ],
   "body/Mage-Cyan_wind": [
-   27,
+   24,
    15
   ],
   "body/Mage-Cyan_back": [
-   35,
-   32
+   48,
+   43
   ],
   "body/Mage-Cyan": [
-   42,
+   48,
    19
   ],
   "body/Mage-Cyan_arm": [
-   37,
+   41,
    24
   ],
   "body/Soldier-Iron_wind": [

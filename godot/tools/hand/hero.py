@@ -144,8 +144,8 @@ def sip(facing, column):
     return c
 
 
-def cloak(ramp, tone, ragged=False, lining=None):
-    """It hangs from the shoulders, open before, and flies when they run."""
+def cloak(ramp, tone, ragged=False, lining=None, cape=False):
+    """It hangs from the shoulders, open before, and flies when they run; a `cape`, from under the plates, the bag and the scarf over it."""
     k = tones(ramp, tone)
 
     def draw(c, p, when):
@@ -156,16 +156,16 @@ def cloak(ramp, tone, ragged=False, lining=None):
             a = s(0, 1.4)
             m = poly(n, n, [(18 + l, t), (29 + l, t), (32 + a, base), (15 + a, base)])
             c.fill(m, *(lining or (ramp, tone - 2)))
-        if f == 'front' and when == 'over':
+        if f == 'front' and when == 'over' and not cape:
             on(c, p, 0, {'front': (16, ['..aaaa....bbbc..', '.aaaabb..bbbbbc.', 'aaabbb....bbbbcc', 'aabbb......bbbcc', 'abb..........bcc', 'ab............cc'])}, k, True)
         if f == 'side' and when == 'hip':  # over the bag, under the arm: it is thrown back
             a, b = s(0, 1), s(1, 1.5)
             foot = [(20, base - 1), (11 + a, base - 1 + b), (9 + a, base - 4 + b)] if streams(p) else [(22, base), (14 + a, base)]
             m = poly(n, n, [(18 + l, t), (24 + l, t), (25 + l, t + 3), (23 + l, t + 7), *foot, (16 + l, t + 4)])
             hang(c, m, [((21 + l, t + 4), (foot[0][0] - 4, base - 2)), ((18 + l, t + 5), (foot[1][0] + 2, base - 2))])
-        if f == 'side' and when == 'over':
+        if f == 'side' and when == 'over' and not cape:
             on(c, p, 0, {'side': (19, ['.aabbb.', 'aabbbbc', 'aabbbc.', '.bbc...'])}, k, True)
-        if f == 'back' and when == 'over':
+        if f == 'back' and when == ('hip' if cape else 'over'):
             a = s(0, 1.4)
             m = poly(n, n, [(18 + l, t), (29 + l, t), (31 + l, t + 3), (33 + a, base), (14 + a, base), (16 + l, t + 3)])
             hang(c, m, [((22 + l, t + 4), (20 + a, base)), ((27 + l, t + 3), (28 + a, base))])
@@ -276,21 +276,21 @@ def wardrobe():
     scaled = look('pine', 3, skirt='tunic', sleeve=('timber', 2), belt=('hair', 1))
     runic = look('stone', 2, skirt='tunic', sleeve=('lilac', 0), belt=None, legs=('lilac', 0))
     city = look('silver', 2, skirt='tunic', sleeve=('blue', 1), belt=None, legs=('blue', 0))
-    oil = look('water', 1, skirt='coat', belt=None, legs=('earth', 1))
+    oil = look('woad', 2, skirt='coat', belt=None, legs=('earth', 1))
     black = look('blackiron', 2, skirt='tunic', sleeve=('blackiron', 1), belt=None, legs=('blackiron', 1))
-    warden = look('silver', 2, skirt='tunic', sleeve=('thatch', 3), belt=None, legs=('stone', 1))
-    frost = look('blue', 3, skirt='robe', belt=('silver', 2))
+    warden = look('silver', 2, skirt='tunic', belt=None, legs=('stone', 1))
+    frost = look('ice', 4, skirt='robe', belt=('lilac', 2))
     knight = look('silver', 2, skirt='tunic', legs=('red', 0))
     ranger = look('moss', 2, sleeve=('timber', 3), skirt='tunic', belt=('timber', 1))
     silk = look('silver', 3, skirt='robe', belt=('lilac', 1))
-    quit_ = look('blue', 1, skirt='tunic', sleeve=('blue', 0), legs=('stone', 1))
+    quit_ = look('blue', 1, skirt='tunic', legs=('stone', 1))
     return {
         'plain': (PLAIN, wear(WAISTCOAT, *bag)),
-        'leather_armor': (leather, wear(
-            part('chest', 1, {'front': (19, ['....c.....', '....c.....', '....c.....', '..........', '...ckkwwwv', '...ckkkwwv', '...cwkwwkk', '...cWwwwkk']),
-                              'side': (20, ['....c...', '....c...', '....c...', '........', '...ckwww', '...ckkww', '...cwwwk', '...cWwkk']),
-                              'back': (19, ['....c.....', '....c.....', '....c.....', '..........', '....ckww..', '....ckkw..', '....cwww..', '....cWwk..'])},
-                 tones('timber', 3, k=C('jet', 2), w=W['w'], W=W['W'], v=W['v'])),
+        'leather_armor': (leather, wear(  # laced; one patch of it was a cow's
+            part('chest', 1, {'front': (19, ['....L.L...', '.....L....', '....L.L...', '..........', '......kwws', '......wwks', '......wkks']),
+                              'side': (20, ['......L.', '.......L', '......L.', '........', '.....kws', '.....wks']),
+                              'back': (19, ['....c.....', '....c.....', '....c.....', '..........', '....c.....', '....c.....', '....c.....'])},
+                 tones('timber', 3, k=C('jet', 2), w=W['w'], s=C('timber', 5), L=C('thatch', 4))),
             caps(tones('timber', 4, g=C('timber', 2))), *bag)),
         'iron_armor': (iron, wear(plates('stone', 3), *bag)),
         'mage_robe': (mage, wear(hem(mage, ('gilt', 3)), cuffs(('gilt', 3)),
@@ -302,32 +302,32 @@ def wardrobe():
             part('over', 6, {'back': (18, ['RrRr', 'rRrR', 'RrRr'])}, dict(R=C('water', 2), r=C('water', 1))), collar, in_hand)),
         'shadow_cloak': (look('jet', 1, sleeve=('jet', 2), legs=('jet', 1), belt=('lilac', 0)), wear(under, cloak('lilac', 0, ragged=True, lining=('jet', 0)),
             part('over', 1, {'front': (22, ['wW.', 'W..', 'Ww.'])}, KEY), collar, in_hand)),
-        'scaled_mail': (scaled, wear(
+        'scaled_mail': (scaled, wear(cloak('umber', 2, cape=True),
             part('chest', 1, {'front': (19, ['c..c..c..c', '+cc+cca.cc', 'c..c..c..c', '..........', 'c..c..c..c', 'a.ca.cb.cb', 'n..n..n..n']),
                               'side': (20, ['c..c..c.', '+cc+cca.', 'c..c..c.', '........', 'c..c..c.', 'a.ca.cb.', 'n..n..n.']),
                               'back': (19, ['c..c..c..c', '+cc+cca.cc', 'c..c..c..c', '..........', 'c..c..c..c', 'a.ca.cb.cb', 'n..n..n..n'])}, tones('pine', 3, n=C('hair', 2))),
             caps(tones('pine', 4, g=C('hair', 2))), *bag)),
-        'runic_armor': (runic, wear(plates('stone', 2, RUNE['q'], RUNE['q']), *bag,
+        'runic_armor': (runic, wear(cloak('lilac', 1, cape=True), plates('stone', 2, RUNE['q'], RUNE['q']), *bag,
             part('chest', 2, {'front': (22, ['v.v.v', 'v.v.v', '.vvv.', '..v..', '..v..', '..v..']), 'side': (24, ['v.v', 'v.v', '.v.', '.v.', '.v.']),
                               'back': (24, ['v.v', 'v.v', '.v.', '.v.', '.v.'])}, RUNE),
             part('over', 2, {'front': (17, ['vv..........vv']), 'back': (17, ['vv..........vv']), 'side': (21, ['.vv.'])}, RUNE))),
-        'city_plate': (city, wear(plates('silver', 2, C('gilt', 3), C('gilt', 2)),
+        'city_plate': (city, wear(cloak('blue', 1, cape=True), plates('silver', 2, C('gilt', 3), C('gilt', 2)),
             part('chest', 2, {'front': (22, ['BBBq', 'BwBq', 'wwwq', '.Bq.'])}, {'q': C('blue', 1), 'B': C('blue', 2), 'w': C('plaster', 5)}), *bag)),
         'oilskin_coat': (oil, wear(
             part('chest', 0, {'front': (19, ['+a...c....', '.a.g.cg...', '.....c....', '.a.g.cg...', '.....c....', 'aa.g.cg.cc', '.....c....', '+a...c....', 'aa...c..cc']),
                               'side': (20, ['.......c', '......gc', '.......c', '......gc', '.......c', 'aa....gc', '.......c']),
-                              'back': (19, ['...aa.....', '....c.....', '....c.....', '..........', '...gccg...', '....c.....', '....c.....', '....c.....'])}, tones('water', 1, g=C('gilt', 3))),
+                              'back': (19, ['...aa.....', '....c.....', '....c.....', '..........', '...gccg...', '....c.....', '....c.....', '....c.....'])}, tones('woad', 2, g=C('gilt', 3))),
             part('hip', 5, {'front': (26, ['v.v', 'Ss.', 'sS.'])}, {'v': C('silver', 3), 'S': C('silver', 2), 's': C('silver', 1)}), *bag)),
-        'blackiron_plate': (black, wear(plates('blackiron', 2, EMBER['e'], EMBER['q']),
+        'blackiron_plate': (black, wear(cloak('tile', 1, ragged=True, cape=True), plates('blackiron', 2, EMBER['e'], EMBER['q']),
             part('chest', 2, {'front': (22, ['.E..', 'eEe.', '.e..']), 'side': (24, ['.E', 'eE', '.e'])}, EMBER), *bag)),
-        'warden_hauberk': (warden, wear(rings('silver', 2, warden), hem(warden, ('thatch', 3), 2), *bag,
+        'warden_hauberk': (warden, wear(cuffs(('thatch', 3)), cloak('water', 2, cape=True), rings('silver', 2, warden), hem(warden, ('thatch', 3), 2), *bag,
             part('chest', 2, {'front': (22, ['w.w.w', 'wwwww', '.www.', '.w.w.', '.w.w.']), 'side': (24, ['w.w', 'www', 'www', 'w.w']),
                               'back': (24, ['w.w', 'www', 'www', 'w.w'])}, {'w': C('water', 1)}))),
-        'frostweave_robe': (frost, wear(hem(frost, ('plaster', 5), 2), cuffs(('plaster', 5)), satchel, in_hand, fur('silver', 3))),
-        'knights_mail': (knight, wear(rings('silver', 2, knight),
+        'frostweave_robe': (frost, wear(hem(frost, ('plaster', 5), 2), cuffs(('plaster', 5)), satchel, in_hand, fur('plaster', 4))),
+        'knights_mail': (knight, wear(cloak('red', 1, cape=True), rings('silver', 2, knight),
             part('chest', 0, {'front': (21, ['RrrrrX', 'Rrgrrx', 'RggnrX', 'Rrgrrx', 'nnnnnn', 'Rrrrrx', 'Rrrrrx', 'rrrrxx', '.rrxx.']), 'side': (23, ['rrrx', 'rrrx', 'rrrx', 'rrrx', 'nnnn', 'rrrx', 'rrrx', 'rrxx']),
                               'back': (21, ['Rrrrrx', 'Rrrrrx', 'Rrrrrx', 'Rrrrrx', 'nnnnnn', 'Rrrrrx', 'Rrrrrx', 'rrrrxx', '.rrxx.'])}, dict(R, X=C('red', 1), g=C('gilt', 3), n=C('gilt', 2))), *bag)),
-        'ranger_jerkin': (ranger, wear(
+        'ranger_jerkin': (ranger, wear(cloak('moss', 2, cape=True),
             part('chest', 2, {'front': (19, ['.....nLn..', '...nnLnL..', '.....nLnbb', '..........', '..bbnn..bb', '.bb.nnnbbb', '..nn..n...']),
                               'side': (20, ['...bb.nL', '..bbnnLn', '........', '........', '.nn..bb.', 'nnnbbb..', '...bb.nn']),
                               'back': (19, ['..bb..bb..', '.bbb.bbbnn', '..nn...nn.', '..........', '.nnn.bbb..', '..n.bbb.nn', '.bb..n....'])},
@@ -338,10 +338,10 @@ def wardrobe():
             part('chest', 1, {'front': (19, ['....cc....', '....cL....', '....c.L...', '..........', '......LL..', '....LL..L.', '..LL......', '.L........']),
                               'side': (20, ['....L...', '.....L..', '........', '...LL...', '.LL..L..', 'L.....L.']),
                               'back': (19, ['..L.......', '...LL.....', '.....LL...', '..........', '......LL..', '....LL....', '..LL......', '.L........'])}, tones('silver', 3, L=C('lilac', 1))), *short)),
-        'resignation_mail': (quit_, wear(rings('blue', 1, quit_), *bag,
+        'resignation_mail': (quit_, wear(cloak('blue', 1, cape=True), rings('blue', 1, quit_), *bag,
             part('chest', 2, {'front': (21, ['wwwwwww', 'vwwwwwv', 'wvwwwvw', 'wwvrvww', 'WWWWWWW']), 'side': (24, ['www', 'vwv', 'wrw', 'WWW']),
                               'back': (24, ['wrw', 'wvw', 'wvw', 'WWW'])}, dict(KEY, v=C('plaster', 2)), edge=True))),
-        'nobodys_cloak': (look('water', 1, sleeve=('water', 2), belt=('timber', 1)), wear(under, cloak('water', 2, lining=('water', 0)),
+        'nobodys_cloak': (look('water', 1, sleeve=('water', 2), belt=('timber', 1)), wear(under, cloak('water', 3, lining=('water', 0)),
             part('hip', 2, {'front': (26, ['.ss', '.sS', '.S.', '.S.']), 'side': (25, ['ss', 'sS', 'S.', 'S.'])}, {'s': C('silver', 4), 'S': C('silver', 2)}), collar, in_hand)),
     }
 
@@ -466,24 +466,24 @@ HELMS = {
             j.J..cdddddddddddddddd
             ......bbbbabbc.......
             ......dddddabbc......
-            .....bbbbb.abbc......
-            .....ddddd..abbc.....
+            .....bbbbbdabbc......
+            .....dddddddabbc.....
             .............abc.....'''.split()),
         'back': (-1, -5, '''
-            ....HHHHhhj.......
-            ...HHhhhhjjJ......
-            ..aHHhhhjjjJb.....
-            .aaHhhhhjjjJbc....
-            a+aHhhhjjjjJbbc...
-            a+aHhhhjjjjJbbcc..
-            a+aHhhhjjjJJbbcc..
-            a+aHhhhjjjJbbbccc.
-            ++aHhhjjjjJabbbbc.
-            cddhhjhjjJdddddddc
-            .abhhj.jjJbbbbbc..
-            .ddhjdd.jJdddddd..
-            .ab.jbbbJbbbbbcc..
-            ..dddddddddddddd..'''.split())}),
+            .....HHHHhhj.....
+            ....HHhhhhjjJ....
+            ...aHHhhhjjjJb...
+            ..aaHhhhhjjjJbc..
+            .a+aHhhhjjjjJbbc.
+            .a+aHhhhjjjjJbbc.
+            a+aaHhhhjjjJJbbcc
+            a+aaHhhhjjjJbbbcc
+            ++aaHhhjjjjJabbbc
+            cdddhhjhjjJdddddc
+            .abbhhjajjJbbbbc.
+            .dddhjdddjJddddd.
+            .abbbjbbbJbbbbcc.
+            ..ddddddddddddd..'''.split())}),
     'wyrm_visor': (tones('pine', 3, R=C('pine', 5), r=C('pine', 4), A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), **SLIT), {
         'front': (-5, -5, '''
             .A....................B.
@@ -534,8 +534,21 @@ HELMS = {
             .....abbbcbbcbbbccc.....
             ......cbbbbbbbbccd......
             .......cc.cc.ccd........'''.split())}),
-    'greymaw_hood': (tones('stone', 3, k=INK, P=C('petal', 1), w=C('plaster', 4), W=C('plaster', 3)), {
-        'front': (-1, -3, ['..a..........b..', '.aab........bbc.', '.aPab.aabb.bPbc.', '.aabaaabbbbbbbc.', '.aaa+aabbbbbbcc.', 'aaa+kkabbbkkbbcc', 'aaa+aawwwWbbbbcc', 'aaab.wwkkWW.bccc', 'aab...wkkW...bcc', 'aab..........bcc', 'abb..........bcc', '.abb........bcc.', '..ab........cc..']),
+    'greymaw_hood': (tones('stone', 3, k=INK, P=C('petal', 1), w=C('plaster', 4), W=C('plaster', 3), t=C('plaster', 5)), {
+        'front': (-1, -3, '''
+            ..a..........b..
+            .aab........bbc.
+            .aPab.aabb.bPbc.
+            .aabaaabbbbbbbc.
+            .aa+kkabbbkkbcc.
+            aa+aaawkkWbbbbcc
+            aa+awwwkkWWWbbcc
+            aaabtdtddtdtbccc
+            aab..........bcc
+            aab..........bcc
+            abb..........bcc
+            .abb........bcc.
+            ..ab........cc..'''.split()),
         'side': (-1, -3, ['....ab.........', '....aab........', '...aaPbabb.....', '..aaaabbbbbb...', '.aa+aaabbbbbbbb.', '.a++aabbbbkkbbbb.', 'aaa+abbbbbbbbwwwkk', 'aaabbbbbbbbwwwwWk.', 'aabbbbbbb..w.w....', 'aabbbbbb.......', 'aabbbbb........', '.abbbbc........', '.aabbbcc.......', '..abbccc.......']),
         'back': (-1, -3, ['..a..........b..', '.aab........bbc.', '.aaab.aabb.bbbc.', '.aabaaabbbbbbbc.', '.aaa+aabccbbbcc.', 'aaa+aabbcdbbbbcc', 'aaa+abbbcdbbbbcc', 'aaabbbbbcdbbbccc', 'aabbbbbbcdbbbccc', 'aabbbbbbccbbbccc', 'aabbabbbccbbcbcc', 'abbbabbbbbbbcbcc', '.abb.bbb.bbb.cc.', '..b...b...c..c..'])}),
     'oilskin_hood': (tones('woad', 2, s=C('plaster', 3), **BRASS), {
@@ -627,8 +640,8 @@ HELMS = {
             ....aabbbcbkkkkkkkkkc.
             ....abbbbcbkkkkekkkkc.
             ....abbbbcaabbbbbbbcc.
-            ....bbbbcc.aabbbbbcc..
-            .....bbcc...abbbccc...
+            ....bbbbcccaabbbbbcc..
+            .....bbccdddabbbccc...
             .............bbcc.....'''.split()),
         'back': (-5, -5, '''
             .Y....................Y.
@@ -681,24 +694,24 @@ HELMS = {
             ......dddaabbkkkkkkkk.
             .....bbbbaabbkkkkkekk.
             .....dddddaabbbbbbbkb.
-            ......bbb.aabbbbbbckb.
-            ......ddd..aabbbbcckc.
+            ......bbbdaabbbbbbckb.
+            ......dddddaabbbbcckc.
             ............cbbbcdkd..'''.split()),
         'back': (-1, -5, '''
-            ....TTTTttu.......
-            ...TTttttuuU......
-            ..aTTtttuuuUb.....
-            .aaTttttuuuUbc....
-            a+aTtttuuuuUbbc...
-            a+aTtttuuuuUbbcc..
-            a+aTtttuuuUUbbcc..
-            a+aTtttuuuUbbbccc.
-            ++aTttuuuuUabbbbc.
-            cddttutuuUdddddddc
-            .abttu.uuUbbbbbc..
-            .ddtudd.uUdddddd..
-            .ab.ubbbUbbbbbcc..
-            ..dddddddddddddd..'''.split())}),
+            .....TTTTttu.....
+            ....TTttttuuU....
+            ...aTTtttuuuUb...
+            ..aaTttttuuuUbc..
+            .a+aTtttuuuuUbbc.
+            .a+aTtttuuuuUbbc.
+            a+aaTtttuuuUUbbcc
+            a+aaTtttuuuUbbbcc
+            ++aaTttuuuuUabbbc
+            cdddttutuuUdddddc
+            .abbttuauuUbbbbc.
+            .dddtuddduUddddd.
+            .abbbubbbUbbbbcc.
+            ..ddddddddddddd..'''.split())}),
     'frost_hood': (dict(zip('54321', (C('frostfur', t) for t in (5, 4, 3, 2, 1))), l=C('blue', 1), L=C('blue', 2), i=C('ice', 3), I=C('ice', 5)), {
         'front': (-5, -4, '''
             ........55554.........
