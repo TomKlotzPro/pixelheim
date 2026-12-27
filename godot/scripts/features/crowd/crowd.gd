@@ -121,9 +121,12 @@ static func danced() -> float:
 
 ## The stalls drawn under `tree`, each open while somebody keeps it (`kept`:
 ## the pictures' names, or `all` of them) and under its sheet when they are
-## gone.
-static func sheet(tree: SceneTree, kept: Array, all := false) -> void:
+## gone; once drawn, it changes only while the hero has not `seen` where it is.
+static func sheet(tree: SceneTree, kept: Array, all: bool, seen: Callable) -> void:
 	for still: Sprite2D in tree.get_nodes_in_group(STALLS):
+		if still.has_meta("kept") and seen.call(still.global_position):
+			continue
+		still.set_meta("kept", true)
 		var art: String = still.get_meta(STALLS)
 		var shown := art if all or art in kept else art + "_shut"
 		var picture := WorldArt.texture("things", shown)

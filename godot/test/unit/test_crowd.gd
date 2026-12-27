@@ -60,10 +60,14 @@ func test_every_stall_of_the_town_is_kept_by_day_and_sheeted_at_night() -> void:
 	still.set_meta(Crowd.STALLS, "stall_fish")
 	still.add_to_group(Crowd.STALLS)
 	add_child_autofree(still)
-	Crowd.sheet(get_tree(), [])
-	assert_eq(still.texture, WorldArt.texture("things", "stall_fish_shut"), "under its sheet")
-	Crowd.sheet(get_tree(), ["stall_fish"])
-	assert_eq(still.texture, WorldArt.texture("things", "stall_fish"), "and open")
+	var seen := func(_at: Vector2) -> bool: return true
+	var unseen := func(_at: Vector2) -> bool: return false
+	Crowd.sheet(get_tree(), [], false, seen)
+	assert_eq(still.texture, WorldArt.texture("things", "stall_fish_shut"), "drawn at night: under its sheet")
+	Crowd.sheet(get_tree(), ["stall_fish"], false, seen)
+	assert_eq(still.texture, WorldArt.texture("things", "stall_fish_shut"), "never opened in sight")
+	Crowd.sheet(get_tree(), ["stall_fish"], false, unseen)
+	assert_eq(still.texture, WorldArt.texture("things", "stall_fish"), "but out of it")
 
 
 func test_the_dance_goes_round_the_fire_and_waits_for_the_hero() -> void:

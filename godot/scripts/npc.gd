@@ -82,7 +82,7 @@ func _ready() -> void:
 	offsets = Npcs.offsets_for(data, world.map, keep_off)
 	rest_face = String(data.get("face", rest_face))
 	cell = home + Npcs.pace_offset(data, offsets, _beat())
-	position = _center(cell)
+	position = place_of(cell)
 	reset_physics_interpolation()
 
 	var art := Figures.villager(Faces.drawn_as(data["sprite"]))
@@ -97,7 +97,8 @@ func _ready() -> void:
 		sprite.position.y -= SEATED_RISE + int(data.get("rise", 0))
 	_idle(rest_face)
 	# Offset the idle phase per villager so the square doesn't breathe in unison.
-	sprite.frame = Npcs.id_hash(data["id"]) % sprite.sprite_frames.get_frame_count(sprite.animation) if data.has("hours") else Npcs.id_hash(data["id"]) % 2
+	if sprite.is_playing():
+		sprite.frame = Npcs.id_hash(data["id"]) % (sprite.sprite_frames.get_frame_count(sprite.animation) if data.has("pose") else 2)
 	if not seated():
 		add_child(EnemyDrawing.ground_shadow(sprite, size, sprite.position.y))
 		# Their feet block the street lamps' light (PIX-490).
@@ -125,9 +126,8 @@ func _ready() -> void:
 	var box := body_of(_crown)
 	rect.size = box.size
 	shape.shape = rect
-	shape.position = box.get_center()
-	# What they sit on stops the hero already.
-	shape.disabled = seated()
+	# Somebody seated may have their feet before the cell they keep.
+	shape.position = MapView.center(home) - place_of(home) if seated() else box.get_center()
 	add_child(shape)
 	body = shape
 	# One of the crowd stays at what they do: no pace, no mark, no clock.
@@ -335,7 +335,7 @@ var _mark_left := 0.0
 func set_away(gone: bool, at := NOWHERE) -> void:
 	away = gone
 	visible = not gone
-	body.set_deferred("disabled", gone or seated())
+	body.set_deferred("disabled", gone)
 	if not gone:
 		gather_at = NOWHERE
 		rest_face = String(data.get("face", "down"))
@@ -349,7 +349,7 @@ func place_at(at: Vector2i) -> void:
 	if _step != null:
 		_step.kill()
 	cell = at
-	position = _center(cell)
+	position = place_of(cell)
 	_was = position
 	reset_physics_interpolation()
 	if sprite != null:
@@ -379,7 +379,7 @@ func _process(delta: float) -> void:
 ## (PIX-689): the body is wider than a cell, and Fenwick, pacing the cell
 ## beside a hero who stood still, shoved them a cell aside.
 func _would_shove(next: Vector2i) -> bool:
-	return world.player != null and shoves(position, _center(next), body_of(_crown), world.player.position)
+	return world.player != null and shoves(position, place_of(next), body_of(_crown), world.player.position)
 
 
 ## Whether a body `box` stepping from `from` to `to` runs into the feet of a
@@ -523,7 +523,7 @@ func _step_to(next: Vector2i) -> void:
 	if _step != null:
 		_step.kill()
 	_step = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	_step.tween_property(self, "position", _center(cell), STEP_SECONDS)
+	_step.tween_property(self, "position", place_of(cell), STEP_SECONDS)
 
 
 ## The walk on physics ticks, beside the step's tween (PIX-243): frames by
@@ -616,6 +616,9 @@ func _dress(_who: String) -> void:
 func _idle(dir: String) -> void:
 	_facing = dir
 	sprite.play(_resting(dir))
+	# At what one of the crowd is there for, but still, with Reduce motion.
+	if data.has("pose") and GameState.settings.reduce_motion:
+		sprite.stop()
 
 
 ## Whether there's a fête on around them (Folk.keep_hours): glad, all of them.
@@ -651,7 +654,7 @@ func _beat() -> int:
 
 ## The middle of `at`, or on their spot on the square, in toward their group;
 ## for one of the crowd, on their seat, their place in the ring or as they lean.
-func _center(at: Vector2i) -> Vector2:
+func place_of(at: Vector2i) -> Vector2:
 	if seated():
 		return Vector2(int(data["seat"][0]), int(data["seat"][1]) + 1)
 	if data.has("ring"):

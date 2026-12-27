@@ -99,7 +99,7 @@ func _stand(npc: Dictionary) -> Npc:
 	# the tree and holds it until physics runs - and the ending's tour
 	# holds the world the moment the town is drawn, so everyone stood at
 	# the map's corner through it (Morvax's bench empty).
-	villager.position = MapView.center(Vector2i(int(npc["x"]), int(npc["y"])))
+	villager.position = villager.place_of(Vector2i(int(npc["x"]), int(npc["y"])))
 	villager.add_to_group("decor")
 	villager.add_to_group("npcs")
 	world.actors.add_child(villager)
@@ -232,9 +232,12 @@ func keep_hours(arriving := false) -> void:
 			continue
 		folk.append(villager)
 		villager.fete = fete
-		# The crowd by the hour, never coming nor going in sight.
-		if villager.data.has("hours") and villager.away == Crowd.about(villager.data, minute) and (arriving or not rig.in_view(MapView.center(villager.home), tile)):
-			villager.set_away(not villager.away)
+		# The crowd by the hour, never coming nor going in sight, nor onto the
+		# hero (a save made where one of them sits); the festival's own with it.
+		if villager.data.has("hours"):
+			var there: bool = Crowd.about(villager.data, minute) and (fete or villager.data.get("days", []) != ["fete"]) and not (arriving and villager.home == world.player_cell)
+			if villager.away == there and (arriving or not rig.in_view(MapView.center(villager.home), tile)):
+				villager.set_away(not there)
 		if not villager.data.get("wander", false) or String(villager.data["id"]).begins_with("worker_"):
 			if not villager.away:
 				standing[villager.cell] = true
@@ -288,7 +291,7 @@ func keep_hours(arriving := false) -> void:
 			# The gathering's over by day (a night skipped at the inn): home.
 			villager.set_away(false)
 	Crowd.sheet(get_tree(), folk.filter(func(villager: Npc) -> bool: return villager.data.has("keeps") and not villager.away).map(func(villager: Npc) -> String: return villager.data["keeps"]),
-		map.id != "town" and Crowd.about(Crowd.UNKEPT, minute))
+		map.id != "town" and Crowd.about(Crowd.UNKEPT, minute), func(at: Vector2) -> bool: return not arriving and rig.in_view(at, tile))
 	# Who of them is at their evening now (WorldState.evenings).
 	GameState.world.evenings.clear()
 	for villager: Npc in folk:

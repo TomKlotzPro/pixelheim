@@ -19,6 +19,7 @@ crowd-market | --map town --town-tier 4 --day 6 --hour 12:00 | nameless=stand6,s
 crowd-word | --map town --town-tier 4 --hour 12:00 --at 42,28 --keys w,e --lang en | open=none plate=We're not arguing\. We're agreeing, loudly\. | town
 crowd-word-fr | --map town --town-tier 4 --hour 12:00 --at 42,28 --keys w,e overflow --lang fr | open=none plate=On ne se dispute pas\..* overflow=0 | town lang
 crowd-counter | --map town --town-tier 4 --hour 12:00 --at 34,25 --keys w,e --lang en | open=none plate=The carrots are this morning's\..* | town trade
+crowd-bench | --map town --town-tier 4 --hour 12:00 --at 29,26 --keys w,e --lang en | open=none cell=\(29, 26\) plate=I've told this one twice today\..* | town
 # A festival after dark: the dance round the fire, somebody at the table and
 # at each tent, the player (Loras himself once he lives here), the stalls shut
 # for the holiday, and the town's own folk still out.
@@ -30,3 +31,5 @@ crowd-inn | --map town_inn --town-tier 4 --hour 20:30 | map=town_inn nameless=st
 crowd-inn-hamlet | --map town_inn --town-tier 1 --hour 20:30 | map=town_inn nameless=stand0,sit3,dance0,shut0 | town rooms night
 crowd-inn-late | --map town_inn --town-tier 4 --hour 23:50 | map=town_inn nameless=stand0,sit1,dance0,shut0 | town rooms night
 crowd-inn-word | --map town_inn --town-tier 4 --hour 20:30 --at 15,10 --keys w,e --lang en | open=none plate=I smell of fish\..* | town rooms night
+# Who sits on a chair the hero could walk onto stops them there.
+crowd-inn-chair | --map town_inn --town-tier 4 --hour 20:30 --at 4,7 --walk r,r | cell=\(4, 7\) prompt=shown over crowd_inn_baker | town rooms night
