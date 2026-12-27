@@ -29,11 +29,12 @@ static var _sheets := {}
 static var _layers := {}
 
 
-## What `worn` (slot -> item id) is drawn with: layer -> [its sheet, its
-## tint]. A piece nobody drew leaves the plain clothes or the bare head.
+## What `worn` (slot -> item id, and their "role": Figures.clad) is drawn
+## with: layer -> [its sheet, its tint]. A piece nobody drew leaves the clothes
+## their class set out in, or the bare head.
 static func layers(worn: Dictionary) -> Dictionary:
 	var out := {
-		"body": [_drawn("body_", worn.get("body", ""), "plain"), Color.WHITE], "head": [_drawn("head_", worn.get("head", ""), "bare"), Color.WHITE],
+		"body": [_drawn("body_", worn.get("body", ""), "plain_" + worn["role"] if worn.has("role") else "plain"), Color.WHITE], "head": [_drawn("head_", worn.get("head", ""), "bare"), Color.WHITE],
 		"hand": ["hand", Color.WHITE],
 	}
 	var weapon := Catalog.item(worn.get("weapon", ""))

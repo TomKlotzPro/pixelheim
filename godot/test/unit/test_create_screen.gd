@@ -248,7 +248,7 @@ func test_the_hero_shown_is_the_hero_who_starts() -> void:
 	for role_id: String in screen.ROLES:
 		var started: Node = autofree(preload("res://scripts/state/game_state.gd").new())
 		started.new_game("Robin", role_id)
-		assert_eq(HeroDoll.layers(CreateScreen.starts_in(role_id)), HeroDoll.layers(started.pack.worn_items()), "%s as they start" % role_id)
+		assert_eq(HeroDoll.layers(CreateScreen.starts_in(role_id)), HeroDoll.layers(Figures.clad(role_id, started.pack.worn_items())), "%s as they start" % role_id)
 	assert_eq(HeroDoll.shapes(CreateScreen.starts_in("ranger"))["weapon"], "bow", "the class's own weapon")
 
 

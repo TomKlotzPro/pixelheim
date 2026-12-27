@@ -169,7 +169,7 @@ func refresh_corner() -> void:
 ## The hero in the window as they are dressed: the book's drawing of them
 ## (HeroDoll), as large as it is there.
 func _dress() -> void:
-	var worn := GameState.pack.worn_items()
+	var worn := Figures.clad(GameState.hero.role_id, GameState.pack.worn_items())
 	if worn == _worn:
 		return
 	_worn = worn

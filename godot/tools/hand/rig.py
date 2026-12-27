@@ -341,7 +341,7 @@ def chest(p, extra=0, flare=0, sway=0):
     return m
 
 
-SKIRTS = {None: (0, 0), 'tunic': (2, 1), 'coat': (3, 1), 'robe': (9, 2)}
+SKIRTS = {None: (0, 0), 'tunic': (2, 1), 'coat': (3, 1), 'knee': (6, 1.6), 'robe': (9, 2)}
 
 
 def gown(p, clothes):

@@ -218,13 +218,16 @@ def rings(ramp, tone, clothes):
     return draw
 
 
+def foot(m, rows=1):
+    """The last rows of a skirt."""
+    out = m.copy()
+    out[:np.nonzero(m)[0].max() + 1 - rows] = False
+    return out
+
+
 def hem(clothes, stuff, rows=1):
     """A border at the foot of a skirt."""
-    def draw(c, p, when):
-        if when == 'chest':
-            m = rig.gown(p, clothes)
-            c.fill(m & ~move(m, 0, -rows), *stuff)
-    return draw
+    return lambda c, p, when: c.fill(foot(rig.gown(p, clothes), rows), *stuff) if when == 'chest' else None
 
 
 def cuffs(stuff):
@@ -344,6 +347,68 @@ def wardrobe():
                               'back': (24, ['wrw', 'wvw', 'wvw', 'WWW'])}, dict(KEY, v=C('plaster', 2)), edge=True))),
         'nobodys_cloak': (look('water', 1, sleeve=('water', 2), belt=('timber', 1)), wear(under, cloak('water', 3, lining=('water', 0)),
             part('hip', 2, {'front': (26, ['.ss', '.sS', '.S.', '.S.']), 'side': (25, ['ss', 'sS', 'S.', 'S.'])}, {'s': C('silver', 4), 'S': C('silver', 2)}), collar, in_hand)),
+        **{'plain_' + n: worn for n, worn in classes().items()},
+    }
+
+
+def ragged(clothes, dark, deep=None):
+    """The hem of a skirt worn away in bites; `deep`: what is left of its edge is that colour."""
+    def draw(c, p, when):
+        if when != 'chest':
+            return
+        two, x = foot(rig.gown(p, clothes), 2), np.arange(rig.CELL) % 5
+        c.fill(foot(two) | (two & (x < 3)), *dark)
+        if deep:
+            c.fill(two & ~foot(two) & (x == 3), *deep)
+    return draw
+
+
+def one_cap(k):
+    """A cap on their right shoulder alone, `k` as for `caps`."""
+    return part('over', 1, {'front': (16, ['.aa.', 'a+ab', 'aabc', 'gggg']), 'side': (20, ['.aabb.', 'a+aabc', 'aaabbc', 'gggggg']), 'back': (28, ['.aa.', 'aabb', 'abbc', 'gggg'])}, k, edge=True)
+
+
+def classes():
+    """What each of the seven left home in, under the courier's scarf and bag: as the book's figure wears it (tools/doll_art.py)."""
+    bag = (satchel, scarf, in_hand)
+    quilt = look('rust', 3, skirt='tunic', sleeve=('rust', 3), belt=('timber', 1), legs=('slate', 1))
+    student = look('blue', 2, skirt='knee', sleeve=('blue', 2), belt=('lilac', 0), legs=('earth', 1))
+    grey = look('soot', 2, sleeve=('stone', 3), sleeves='rolled', belt=('timber', 2), legs=('jet', 2))
+    wool = look('plaster', 4, skirt='knee', sleeve=('plaster', 4), belt=('gilt', 2), legs=('earth', 2))
+    green = look('pine', 2, skirt='tunic', sleeve=('plaster', 4), sleeves='rolled', belt=('timber', 1), legs=('timber', 2))
+    arming = look('slate', 2, skirt='tunic', sleeve=('slate', 3), belt=('timber', 1), legs=('slate', 1))
+    mourning = look('lilac', 0, skirt='knee', sleeve=('lilac', 0), belt=('jet', 1), legs=('jet', 1))
+    shut = {'k': C('jet', 0), 'w': C('plaster', 5), 'W': C('plaster', 4), 'v': C('plaster', 2)}
+    return {
+        'warrior': (quilt, wear(  # quilted in long rolls, one shoulder of leather
+            part('chest', 2, {'front': (19, ['aac.ac.bcd', 'a.c..c.bcd', 'a.c..c.bcd', '..........', 'a.c..c.bcd', '..c..c.bcd', '..c..c.bcd']),
+                              'side': (20, ['a.c.ac.b', 'a.c..c.b', 'a.c..c.b', '........', 'a.c..c.b', '..c..c.b', '..c..c.b']),
+                              'back': (19, ['aac.ac.bcd', 'a.c..c.bcd', 'a.c..c.bcd', '..........', 'a.c..c.bcd', '..c..c.bcd', '..c..c.bcd'])}, tones('rust', 3)),
+            cuffs(('timber', 2)), one_cap(tones('timber', 3, g=C('timber', 1))), *bag)),
+        'mage': (student, wear(  # a student's long coat, open; its hem has met their homework
+            part('chest', 1, {'front': (22, ['WwwW', 'dwwd', 'dwWd', '....', '.kk.', '.kk.', '.kk.', '.kk.', '.kk.', '.kk.', '.kk.']),
+                              'side': (26, ['wW', 'dw', 'dw'])}, dict(shut, d=C('blue', 0), k=C('earth', 0))),
+            ragged(student, ('cinder', 1), ('flame', 1)), *bag)),
+        'rogue': (grey, wear(
+            part('chest', 1, {'front': (19, ['.t......t.', '..t....t..', '...t..t...', '....tt....', '..........', '.s.s..s.s.']), 'side': (20, ['.t......', '..tt....', '....tt..', '......t.', '........', '..s.s.s.']),
+                              'back': (19, ['.t......t.', '..t....t..', '...t..t...', '....tt....', '..........', '.s.s..s.s.'])}, {'t': C('timber', 4), 's': C('silver', 3)}),
+            cuffs(('plaster', 3)), *bag)),
+        'cleric': (wool, wear(hem(wool, ('gilt', 3)), cuffs(('gilt', 3)),
+            part('chest', 1, {'front': (19, ['bbbw..wbbb', 'bbbw..wbbc', 'bbcw..wbcc', '..........', 'bbcw..wbcc', '.ww....ww.']), 'side': (20, ['bbbbbbw.', 'bbbbbbw.', 'bbbbbcw.', '........', 'bbbbccw.', 'wwwwww..']),
+                              'back': (19, ['bbbbbbbbbb', 'bbbbbbbbbc', 'bbbbbbbbcc', '..........', 'bbbbbbbbcc', 'wwwwwwwwww'])}, dict(tones('timber', 4), w=C('plaster', 5))),
+            caps(tones('plaster', 4, g=C('plaster', 2))), *bag)),
+        'ranger': (green, wear(
+            part('chest', 2, {'front': (22, ['LwwL', '.LL.', 'L..L']), 'side': (26, ['L.', '.L', 'L.'])}, {'L': C('thatch', 4), 'w': C('plaster', 4)}), cuffs(('timber', 3)),
+            part('over', 0, {'front': (16, ['..aaabbbbbbbbc..', '.a+abbbbbbbbbcc.', 'a+abbc....bbbbcc', '.bbc........bcc.']), 'side': (18, ['..aabbb.', '.a+abbbc', 'a+abbbbc', '.bbbbcc.']),
+                             'back': (16, ['..aaabbbbbbbbc..', '.a+abbbbbbbbbcc.', 'a+abbbbbbbbbbbcc', '.bbc..cbbc..bcc.'])}, tones('pine', 3), edge=True), *bag)),
+        'paladin': (arming, wear(
+            part('chest', 0, {'front': (21, ['abbbbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'tttttt', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'cccccc']), 'side': (23, ['abbc', 'abbc', 'abbc', 'abbc', 'abbc', 'tttt', 'abbc', 'abbc', 'abbc', 'abbc', 'cccc']),
+                              'back': (21, ['abbbbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'tttttt', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'abwwbc', 'cccccc'])}, dict(tones('amber', 4), c=C('amber', 2), w=C('plaster', 5), t=C('timber', 2)), edge=True),
+            cuffs(('timber', 2)), *bag)),
+        'necromancer': (mourning, wear(cuffs(('lilac', 1)),
+            part('chest', 1, {'front': (19, ['..d..wd...', '.....kd...', '.....wd...', '..........', '.....wd...', '.....kd...', '.....wd...', '.....kd...', '.....kd...', '.....kd...', '.....kd...']),
+                              'side': (24, ['..w', '..k', '..w', '...', '..w', '..k', '..w'])}, dict(tones('lilac', 1), k=C('jet', 0), w=C('plaster', 4), d=C('lilac', 1))),
+            ragged(mourning, ('jet', 0)), *bag)),
     }
 
 

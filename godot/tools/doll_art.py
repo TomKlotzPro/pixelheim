@@ -559,6 +559,274 @@ def plain():
     return four(lambda p: legs(p, EARTH), body, lambda p: near_arm(p, LINEN, cuff=LINEN))
 
 
+# What each of the seven left home in: the same clothes the small hero wears (tools/hand/hero.py, classes()).
+RUST, SKY = ramp("eaa86a b56c42 7e4438 4c2a30"), ramp("8fbce6 4f80be 345690 23335f")
+PLUM, GOLDEN = ramp("8f78b8 5a4688 3e2f62 281d40"), ramp("ffe796 e6b444 a87236 643f30")
+FOREST, ARMING = ramp("8fb474 47724e 2f5444 213a38"), ramp("93a4bc 5f7492 435470 2c3750")
+ASHEN, WOOL = ramp("8f8798 5d5468 443c50 2c2536"), ramp("fff9ea f0e2c8 cbb8a8 948090")
+SEAMS = [(103, 101), (107, 106), (112, 111), (117, 117), (122, 123), (127, 129)]
+
+
+def seams(p, m, tones, top=52, low=104):
+    """Quilting: a dark seam down the cloth every few pixels, the swell beside it in the light."""
+    for a, b in SEAMS:
+        way = [(a, top), (a + .4, (top + low) / 2), (b, low)]
+        line(p, way, tones[3], m)
+        line(p, moved(way, 1, 0), tones[0] if a > 108 else tones[1], m)
+
+
+def skirts(p, m, tones, low):
+    """The folds of what falls from the waist to the knee, on `m`."""
+    folds(p, m, tones, (2, 4, (101, 86), (97, 104), (94, low)), (3, 1.7, (106, 88), (103, 104), (101, low)), (3, 1.7, (112, 90), (111, 106), (110, low)), (0, 1.8, (115, 88), (115, 104), (115, low)),
+          (3, 1.7, (122, 88), (125, 104), (127, low)), (0, 1.9, (127, 87), (131, 103), (134, low - 2)))
+
+
+KNEE = [(101, 78), (98, 90), (94, 106), (90, 121, 1), (101, 125), (115, 124), (128, 125), (138, 120, 1), (133, 100), (126, 78)]
+
+
+def quilted():
+    """A soldier's quilted coat, a cap of leather on the shoulder that has been hit most."""
+    def body(p):
+        s = far_arm(p, RUST, (11.6, 11, 8))
+        for pts in ([(127, 57), (134, 69), (145, 74)], [(123, 61), (130, 74), (140, 80)]):
+            line(p, pts, RUST[3], s)
+        bracer(p, LEATHER, True)
+        chest = trunk(p, RUST)
+        seams(p, chest, RUST)
+        p.put({q for q in chest if (q[0], q[1] + 3) not in chest and q[1] > 90}, LEATHER[2])
+        shirt(p, chest, LINEN, RUST[3])
+        for y in (58, 63, 68):  # its ties
+            line(p, [(112.6, y), (123, y + .6)], LEATHER[1], chest)
+        cel(p, fill([(99.6, 77, 1), (113, 80), (126.6, 77, 1), (127.4, 84, 1), (113, 87), (99.6, 85, 1)]), LEATHER, turn=1)
+        belt(p, LEATHER)
+        scarf(p)
+
+    def arm(p):
+        s = near_arm(p, RUST, (13, 12, 8))
+        for pts in ([(104, 57), (94, 73), (89, 86)], [(98, 56), (89, 71), (85, 83)]):
+            line(p, pts, RUST[3], s)
+            line(p, moved(pts, 1, 0), RUST[0], s)
+        bracer(p, LEATHER)
+        pauldron(p, LEATHER, BRASS, 2)
+    return four(lambda p: legs(p, ramp("727c9c 4c5676 363d58 24283e")), body, arm)
+
+
+def student():
+    """A long coat with ink on its cuff, and a hem that has met its owner's homework."""
+    front = [(102, 50), (98, 57), (98, 67), (101, 78), (97, 92), (92, 110), (88, 123, 1), (99, 127), (109, 126, 1), (111, 104), (112, 84), (111, 66), (108, 52)]
+    other = [(124, 50), (130, 57), (131, 67), (127, 78), (133, 98), (139, 120, 1), (131, 124), (125, 123, 1), (122, 102), (120.6, 84), (122, 68), (123, 58)]
+
+    def singed(m):
+        """What a small fire leaves of a hem."""
+        for x, y, w, h in ((91, 127, 2.6, 7), (98, 129, 2, 6), (105, 129, 2.6, 9), (128, 126, 2.4, 8), (135, 125, 2, 6)):
+            m = m - poly((x - w, y), (x + w, y), (x, y - h))
+        return m
+
+    def burnt(p, m):
+        low = {q for q in m if q[1] > 108 and any((q[0] + i, q[1] + j) not in m for i, j in ((0, 1), (0, 2), (0, 3)))}
+        p.put(near(low) & m, "5a4450")
+        p.put(low, "2e2434")
+        p.put({q for q in low if (q[0], q[1] - 1) not in low and q[0] % 5 == 1}, "f09040")
+        p.put({q for q in low if (q[0], q[1] - 1) not in low and q[0] % 10 == 6}, "ffd98c")
+
+    def back(p):
+        cel(p, singed(fill([(100, 78), (95, 100), (90, 122, 1), (104, 126), (118, 123), (130, 125), (137, 119, 1), (130, 96), (126, 78)])), SKY[2:] + SKY[3:] * 2, turn=2)
+        legs(p, EARTH)
+
+    def body(p):
+        far_arm(p, SKY, (12, 11.4, 9))
+        cel(p, fill([(136, 70, 1), (146, 72.6, 1), (146, 82, 1), (134, 84.6, 1)]), LINEN, turn=2)
+        chest = cel(p, fill([(104, 50), (104, 66), (106, 80, 1), (114, 83), (123, 80, 1), (127, 66), (126, 50)]), WOOL, (1, -.6), 4)
+        folds(p, chest, WOOL, (3, 1.3, (116, 62), (116, 72), (115, 81)), (2, 2, (111, 60), (112, 70), (111, 80)))
+        for y in (62, 68, 74):
+            p.put([(118, y)], BRASS[2])
+        cel(p, brush([(105, 80), (114, 83.4), (124, 80)], 5, 5, 5), PLUM, turn=1)
+        for pts, way in ((other, (1, -.4)), (front, (1, -.6))):
+            m = cel(p, singed(fill(pts)), SKY, way, 4)
+            folds(p, m, SKY, (2, 4, (100, 58), (103, 74), (96, 108)), (3, 1.8, (105, 72), (104, 96), (99, 122)), (0, 1.8, (109, 86), (108, 104), (106, 120)), (3, 1.6, (126, 86), (129, 104), (131, 120)), (0, 1.8, (130, 88), (134, 104), (136, 117)),
+                  (0, 1.5, (129, 58), (129, 67), (126, 76)), (3, 1.3, (99, 70), (103, 74), (108, 75)))
+            burnt(p, m)
+        for c in ([(108, 50, 1), (102, 52), (106, 62), (111.6, 71, 1), (112, 60)], [(124, 50, 1), (130, 52), (127.6, 62), (122.4, 70, 1), (122, 60)]):  # lapels
+            cel(p, fill(c), SKY, turn=2)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, SKY, (13, 12, 9))
+        c = cel(p, fill([(82, 79, 1), (95.6, 80, 1), (94, 89, 1), (82, 89.4, 1)]), LINEN, turn=2)
+        p.put({(86, 84), (87, 84), (87, 85), (89, 82), (84, 86)}, SKY[3], c)
+    return four(back, body, arm)
+
+
+def sneak():
+    """Nothing that shines, nothing that flaps, and a strap of small knives."""
+    def body(p):
+        s = far_arm(p, ramp("c4c0cc 928d9e 6c6678 48425a"))
+        p.put({q for q in s if (q[0] - q[1]) % 5 == 0 and q[0] > 134}, LINEN[3])
+        chest = trunk(p, ASHEN)
+        shirt(p, chest, ramp("c4c0cc 928d9e 6c6678 48425a"), ASHEN[3])
+        for a in ((103, 88), (118, 89)):  # two pockets, buttoned
+            k = p.part(poly(a, (a[0] + 7, a[1] + .6), (a[0] + 7, a[1] + 8), (a[0], a[1] + 7.4)) & chest, ASHEN[1], ASHEN[3])
+            p.put(edge(k, 0, -1), ASHEN[0])
+            p.put(box(a[0] + 3, a[1] + 2, 2, 1), BRASS[1])
+        strap = cel(p, brush([(102, 53), (113, 67), (127, 82)], 5, 5, 5) & chest, LEATHER, turn=1)
+        for x, y in ((106, 58), (112, 65), (118, 72)):  # hilts out, points down the strap
+            b = p.part(brush([(x, y), (x + 1.6, y + 7)], 2.4, 2.4, 1), IRON[1], INK)
+            p.put({q for q in b if q[0] > x}, IRON[2])
+            p.part(box(x - 1, y - 3, 3, 3), LEATHER[3], INK)
+        line(p, [(104, 54), (114, 66), (126, 80)], LEATHER[0], strap)
+        belt(p, LEATHER)
+        scarf(p)
+
+    def arm(p):
+        s = near_arm(p, ramp("c4c0cc 928d9e 6c6678 48425a"))
+        wrap = cel(p, fill([(83, 74, 1), (95.6, 76, 1), (92.6, 89, 1), (83, 89, 1)]), LINEN, (1, -.4), 3)
+        for y in (77, 80, 83, 86):
+            line(p, [(82, y), (96, y + 3)], LINEN[3], wrap)
+        p.put(near(wrap) & s, ASHEN[3])
+    return four(lambda p: legs(p, ramp("6e687e 474058 322c42 211d2e")), body, arm)
+
+
+def shepherd():
+    """Undyed wool to the knee, a fleece over it, a rope round it. It smells of sheep and of clean bandages."""
+    def back(p):
+        cel(p, fill([(101, 80), (96, 104), (91, 122, 1), (104, 124), (120, 122), (131, 124), (137, 119, 1), (127, 80)]), WOOL[2:] + WOOL[3:] * 2, turn=2)
+        legs(p, EARTH)
+
+    def body(p):
+        far_arm(p, WOOL, (12.4, 12, 9.6))
+        cel(p, fill([(137, 70.6, 1), (147, 73, 1), (147, 82.6, 1), (136, 85, 1)]), BRASS, turn=1)
+        s = cel(p, fill(KNEE), WOOL, (1, -.5), 5)
+        skirts(p, s, WOOL, 122)
+        hem = {q for q in s if (q[0], q[1] + 4) not in s and q[1] > 108}
+        p.put(hem, BRASS[1])
+        p.put({q for q in hem if q[0] < 100}, BRASS[2])
+        p.put({q for q in s - hem if (q[0], q[1] + 1) in hem}, WOOL[3])
+        chest = trunk(p, WOOL, CHEST[:3] + [(101, 78), (100, 84, 1), (113, 87), (127, 84, 1)] + CHEST[-5:])
+        hide = {q for q in chest if q[0] < 112 or q[0] > 121} & fill([(97, 48), (96, 68), (99, 79, 1), (113, 80), (130, 79, 1), (133, 60), (126, 48)])
+        cel(p, hide, DEER, (1, -.7), 4)
+        fleece(p, [(111, 56), (111, 62), (111, 68), (110, 74), (122, 56), (122, 62), (122, 68), (121, 74), (105, 79), (100, 78), (126, 78)], 2.8)
+        rope = cel(p, brush([(100, 82), (113, 85), (127, 81.6)], 4, 4, 4), BRASS, turn=1)
+        p.put({q for q in rope if (q[0] + q[1]) % 4 == 0}, BRASS[3])
+        for c in ([(119, 85), (117, 94), (118, 102)], [(121, 85), (123, 92), (122, 98)]):
+            m = cel(p, brush(c, 2.6, 2.6, 3.4), BRASS, turn=1)
+            p.put({q for q in m if (q[0] + q[1]) % 4 == 0}, BRASS[3])
+        cel(p, oval(120, 84, 3, 3), BRASS, turn=1)
+        fleece(p, [(128, 52), (132, 56), (134, 61)], 4)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, WOOL, (13.4, 12.6, 10))
+        cel(p, fill([(81, 82, 1), (95.6, 83, 1), (94, 90, 1), (81, 90.4, 1)]), BRASS, turn=1)
+        fleece(p, [(107, 53), (101, 52), (96, 55), (92, 60), (89, 65), (95, 65), (101, 62)], 4.6)
+    return four(back, body, arm)
+
+
+def fleece(p, spots, r):
+    """Wool as it grows: knots of it, each with its own light."""
+    tones = ramp("fffdf4 eee4d2 c4b4a6 8e7c86")
+    m = set().union(*(oval(x, y, r, r * .92) for x, y in spots))
+    cel(p, m, tones, turn=2)
+    for i, (x, y) in enumerate(spots):
+        p.put(stroke([(x - r * .5, y + r * .5), (x + r * .2, y + r * .7), (x + r * .7, y)]), tones[2], m)
+        p.put([(round(x + r * .2), round(y - r * .5)), (round(x + r * .5), round(y - r * .3))], tones[0], m)
+
+
+def forester():
+    """Leaf green, laced, and a hood's worth of shoulders."""
+    def body(p):
+        far_arm(p, LINEN)
+        bracer(p, LEATHER, True)
+        chest = trunk(p, FOREST)
+        p.put({q for q in stroke([(97, 100), (105, 102), (117, 101), (130, 98)]) if q[0] % 3}, FOREST[0], chest)
+        shirt(p, chest, LINEN, FOREST[3])
+        for y in (59, 64, 69):  # laced
+            line(p, [(113.6, y), (122, y + 3)], PAGE[2], chest)
+            line(p, [(122, y), (113.6, y + 3)], PAGE[1], chest)
+        for y in (90, 95):
+            p.put(box(125, y, 2, 1), BRASS[1])
+        belt(p)
+        cape(p, ramp("a8c470 5c8a48 3f6442 294238"))
+        leaf = p.part(fill([(121, 57, 1), (126, 53), (132, 55, 1), (128, 60)]), BRASS[1], INK)
+        line(p, [(122, 57), (131, 55.4)], BRASS[3], leaf)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, LINEN)
+        bracer(p, LEATHER)
+        cape(p, ramp("a8c470 5c8a48 3f6442 294238"), False)
+    return four(lambda p: legs(p, ramp("b08a68 7c5a48 583e3e 392a30")), body, arm)
+
+
+def oathtaker():
+    """A padded coat for the road, and over it a tabard in the colour of morning."""
+    def body(p):
+        s = far_arm(p, ARMING, (11.6, 11, 8))
+        for pts in ([(127, 57), (134, 69), (145, 74)], [(123, 61), (130, 74), (140, 80)]):
+            line(p, pts, ARMING[3], s)
+        bracer(p, LEATHER, True)
+        chest = trunk(p, ARMING)
+        seams(p, chest, ARMING)
+        t = cel(p, fill([(108, 51, 1), (124, 51, 1), (125, 64), (123, 80), (126, 100), (129, 118, 1), (118, 121, 1), (107, 118, 1), (109, 98), (110, 80), (107, 64)]), GOLDEN, (1, -.6), 4)
+        band = fill([(113, 50, 1), (119, 50, 1), (119.6, 80), (121, 124, 1), (114, 124, 1), (114, 80)]) & t
+        p.put(near(band) & t, GOLDEN[2])
+        p.put(band, WOOL[1])
+        p.put({q for q in band if (q[0] - 2, q[1]) not in band}, WOOL[2])
+        folds(p, t, GOLDEN, (3, 1.5, (110, 88), (109, 104), (109, 118)), (0, 1.6, (123, 88), (125, 102), (126, 115)))
+        folds(p, band, WOOL, (3, 1.3, (116, 88), (115.4, 104), (115, 120)), (0, 1.4, (119, 90), (119, 104), (119.6, 118)))
+        hem = {q for q in t if (q[0], q[1] + 3) not in t and q[1] > 100}
+        p.put(hem, GOLDEN[2])
+        belt(p)
+        cape(p, GOLDEN)
+        scarf(p)
+
+    def arm(p):
+        s = near_arm(p, ARMING, (13, 12, 8))
+        for pts in ([(104, 57), (94, 73), (89, 86)], [(98, 56), (89, 71), (85, 83)]):
+            line(p, pts, ARMING[3], s)
+            line(p, moved(pts, 1, 0), ARMING[0], s)
+        bracer(p, LEATHER)
+        cape(p, GOLDEN, False)
+    return four(lambda p: legs(p, ramp("727c9c 4c5676 363d58 24283e")), body, arm)
+
+
+def mourner():
+    """Buttoned to the chin in bone, its hem worn to threads. Black, they said, was too cheerful."""
+    def ends(m):
+        for x, y, w, h in ((93, 126, 2.4, 8), (99, 128, 2.4, 11), (106, 128, 2.2, 7), (113, 128, 2.6, 12), (121, 128, 2.2, 8), (128, 127, 2.4, 11), (135, 124, 2, 7)):
+            m = m - poly((x - w, y), (x + w, y), (x + .6, y - h))
+        return m
+
+    def back(p):
+        cel(p, ends(fill([(101, 80), (96, 104), (91, 124, 1), (104, 127), (120, 125), (131, 127), (137, 121, 1), (127, 80)])), PLUM[2:] + PLUM[3:] * 2, turn=2)
+        legs(p, ramp("6a6480 45405a 312c42 201c2e"))
+
+    def body(p):
+        far_arm(p, PLUM, (12, 11.6, 10))
+        s = cel(p, ends(fill(KNEE)), PLUM, (1, -.5), 5)
+        skirts(p, s, PLUM, 120)
+        chest = cel(p, fill([(102, 50), (98, 57), (98, 67), (101, 79, 1), (113, 82), (127, 79, 1), (131, 67), (130, 57), (124, 50), (113, 48)]), PLUM, (1, -.7), 5)
+        folds(p, chest, PLUM, (2, 5, (102, 56), (103, 68), (105, 78)), (0, 1.8, (128, 58), (128, 68), (125, 76)), (3, 1.4, (99, 70), (104, 74), (109, 75)))
+        way = [(119, 54), (119, 80), (120, 100), (122, 123)]
+        for m in (chest, s):
+            line(p, way, PLUM[3], m)
+            line(p, moved(way, 1, 0), PLUM[0], m)
+        for y in (60, 66, 72, 91, 98):  # small bones, each through its loop
+            line(p, [(114, y), (118, y)], PLUM[3], chest | s)
+            b = p.part(box(117, y - 1, 5, 2), PAGE[0], INK)
+            p.put({q for q in b if q[1] == y}, PAGE[2])
+        belt(p, ramp("7a7490 4c465e 342f44 221e30"))
+        cel(p, fill([(101, 46, 1), (97, 51), (99, 57), (107, 60), (113, 56), (106, 51)]), PLUM, turn=2)
+        cel(p, fill([(127, 46, 1), (132, 51), (130, 58), (124, 60), (121, 56), (125, 51)]), PLUM, turn=2)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, PLUM, (13, 12.6, 10))
+        c = cel(p, fill([(80.6, 78, 1), (96, 79.6, 1), (94.6, 90, 1), (80.6, 90, 1)]), ramp("a892cc 6f5a98 4c3a72 33264e"), turn=2)
+        for y in (82, 86):
+            p.put(box(91, y, 2, 1), PAGE[1], c)
+    return four(back, body, arm)
+
+
 def cloak(p, tones, torn=False):
     """Off the shoulders and out on the wind, over the scarf's ends."""
     pts = [(102, 50), (92, 58), (84, 74), (74, 96), (62, 116), (49, 131, 1), (57, 136), (62, 144, 1), (74, 141), (82, 149, 1), (95, 145), (106, 150, 1), (120, 145), (134, 149, 1), (138, 122), (135, 90), (130, 62), (124, 50)]
@@ -1151,6 +1419,13 @@ HEADS = {
 }
 BODIES = {
     "Human-Worker-Red": (plain,),
+    "Own-Warrior": (quilted,),
+    "Own-Mage": (student,),
+    "Own-Rogue": (sneak,),
+    "Own-Cleric": (shepherd,),
+    "Own-Ranger": (forester,),
+    "Own-Paladin": (oathtaker,),
+    "Own-Necromancer": (mourner,),
     "Archer-Leather": (jerkin, DEER, None, LINEN, EARTH, False, False, touch_cow),
     "Archer-Traveler": (jerkin, LEATHER, OCHRE, LINEN, EARTH, False, False, touch_traveler),
     "Archer-Shadow": (jerkin, ramp("7a7090 4c4560 342e46 221d30"), SHADOW, ramp("8d86a0 5e5872 423c56 2c2740"), ramp("6a6480 45405a 312c42 201c2e"), True, True, touch_shadow),
@@ -1260,7 +1535,7 @@ def undrawn(art):
         return []
     text = open(source, encoding="utf-8").read()
     table = lambda name: re.findall(r'"([A-Z][\w-]+)"', text.split("const %s := " % name)[1].split("\n}" if name != "PLAIN" else "\n")[0])
-    wanted = ["head/" + n for n in table("HEADS") + table("PLAIN")] + ["body/" + n for n in table("BODIES") + table("PLAIN")]
+    wanted = ["head/" + n for n in table("HEADS") + table("PLAIN")] + ["body/" + n for n in table("BODIES") + table("OWN") + table("PLAIN")]
     return [n for n in wanted if n not in art]
 
 

@@ -150,9 +150,17 @@ func test_the_pack_says_what_is_worn_where() -> void:
 	assert_eq(pack.worn_items(), {"head": "iron_helm", "body": "mage_robe"})
 
 
-func test_every_hero_starts_in_plain_clothes() -> void:
-	# A survivor, not a soldier (PIX-242): every role starts in the same
-	# courier's clothes.
+func test_every_hero_starts_in_their_own_plain_clothes() -> void:
+	# A survivor, not a soldier (PIX-242), in what someone of their class would
+	# leave home in, on the map as in the book.
+	var on_map := {}
+	var in_book := {}
 	for role_id: String in Figures.ROLE_ATTACKS:
-		assert_eq(Figures.plain(role_id)["sheet"], Figures.plain("warrior")["sheet"], "%s starts plain" % role_id)
+		var worn: Dictionary = Figures.plain(role_id)["worn"]
+		var body: String = HeroArt.layers(worn)["body"][0]
+		assert_true(ResourceLoader.exists(HeroArt.FOLDER + body + ".png"), body)
+		on_map[body] = true
+		in_book[HeroDoll.shapes(worn)["body"]] = true
+		assert_eq(HeroArt.layers(Figures.clad(role_id, {"body": "mage_robe"}))["body"][0], "body_mage_robe", "%s in a robe looks like anyone in it" % role_id)
+	assert_eq([on_map.size(), in_book.size()], [7, 7], "no two alike")
 	assert_eq(Figures.plain("mage")["attack"], "staff", "the role still casts")
