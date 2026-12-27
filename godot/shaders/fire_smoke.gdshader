@@ -12,6 +12,7 @@ shader_type canvas_item;
 
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/plain_light.gdshaderinc"
+#include "res://shaders/see_through.gdshaderinc"
 
 global uniform float world_time;
 global uniform float world_wind;
@@ -46,6 +47,12 @@ float hash(float n) {
 
 float lump(vec2 p) {
 	return fract(sin(dot(floor(p), vec2(127.1, 311.7)) + seed * 17.13) * 43758.5453);
+}
+
+varying vec2 canvas_pos;
+
+void vertex() {
+	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
 void fragment() {
@@ -97,6 +104,10 @@ void fragment() {
 		}
 		smoke = vec4(tone, min(0.6 * mix(0.5, 1.0, left) * max(thick, 0.6) * density, 0.9));
 		youngest = life;
+	}
+	// Thin where somebody stands behind it: a tent's smoke hid the hero's face.
+	if (seen_at(floor(canvas_pos - seen_from.xy)).a > 0.1) {
+		smoke.a *= 0.3;
 	}
 	COLOR = vec4(to_canvas(smoke.rgb), smoke.a);
 }

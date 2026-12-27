@@ -11,11 +11,10 @@ render_mode unshaded;
 // with it under Reduce motion.
 
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/see_through.gdshaderinc"
 
 global uniform float world_time;
 global uniform float world_wind;
-global uniform sampler2D seen;
-global uniform vec4 seen_from;
 
 // The quad's size and where the smoke is born in it, in pixels; how wide the
 // fire under it is; a seed, so no two houses smoke alike.
@@ -101,8 +100,7 @@ void fragment() {
 		float belly = dot(vec3(face, bulge), vec3(-0.25, 0.97, -0.45)) + 0.45 - high * 1.8;
 		tone = belly > 0.95 ? HOT : (belly > 0.62 ? LIT : (belly > 0.22 ? GLOW : tone));
 		float thin = 0.86 - 0.5 * smoothstep(0.12, 0.75, high);
-		vec2 who = floor(canvas_pos - seen_from.xy);
-		if (all(greaterThanEqual(who, vec2(0.0))) && all(lessThan(who, seen_from.zw)) && texelFetch(seen, ivec2(who + vec2(seen_from.z, 0.0)), 0).a > 0.1) {
+		if (seen_at(floor(canvas_pos - seen_from.xy)).a > 0.1) {
 			thin *= 0.3;
 		}
 		smoke = vec4(tone, thin);
