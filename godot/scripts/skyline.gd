@@ -173,7 +173,9 @@ static func _rampart(grid: Dictionary, ring: Rect2i, ashen: bool) -> Dictionary:
 		for cell in _edge(ring, side):
 			wall[cell] = grid[cell + TOWN_AT]
 	var planned := Rampart.plan(wall, "town", ashen)
-	var out := {"pieces": {}, "towers": {}, "gates": [], "covers": _moved_all(planned["covers"])}
+	# What stands on this ring alone: the steps up the town's wall are elsewhere.
+	var covers: Array = planned["covers"].filter(func(cell: Vector2i) -> bool: return ring.grow(1).has_point(cell))
+	var out := {"pieces": {}, "towers": {}, "gates": [], "steps": {}, "covers": _moved_all(covers)}
 	for what: String in ["pieces", "towers"]:
 		for cell: Vector2i in planned[what]:
 			out[what][cell + TOWN_AT] = planned[what][cell]

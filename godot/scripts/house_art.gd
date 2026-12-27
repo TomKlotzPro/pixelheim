@@ -184,7 +184,8 @@ static func raise(view: MapView, house: Dictionary) -> void:
 	if empty:
 		(root.get_child(0) as CanvasItem).self_modulate = SCORCHED
 	if house.has("sunk"):
-		_sink(view, root, house["sunk"])
+		view.house_shadows.erase(shadow_of(house["piece"], at))
+		_sink(root, house["sunk"])
 		if not empty:
 			glaze(view, root, house["piece"], [], false, house["sunk"])
 		return
@@ -218,7 +219,7 @@ static func _hang(root: Node2D, house: Dictionary, label: String) -> Node2D:
 ## Leaves of the house on `root` what rises over the wall it stands behind: its
 ## picture without the lowest `sunk` pixels, sorted there, before the wall. Its
 ## shadow is the wall's.
-static func _sink(view: MapView, root: Node2D, sunk: int) -> void:
+static func _sink(root: Node2D, sunk: int) -> void:
 	var house := root.get_child(0) as Sprite2D
 	var seen := house.texture.duplicate() as AtlasTexture
 	seen.region.size.y -= sunk
@@ -227,7 +228,6 @@ static func _sink(view: MapView, root: Node2D, sunk: int) -> void:
 	root.position.y -= sunk
 	for flag in root.get_children().slice(1):
 		flag.free()
-	view.house_shadows.pop_back()
 
 
 ## `piece` standing among the actors with its foot at `at` (map pixels),
