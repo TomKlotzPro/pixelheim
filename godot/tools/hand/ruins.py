@@ -558,7 +558,7 @@ def burnt_6x5():
     d = done(c, p, mid, 401, [(12, 11), (22, 10), (34, 5), (42, 7), (62, 9), (72, 4), (90, 6), (107, 11)])
     corners(c, p, 404)
     close(c, p)
-    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [88, 86]], fire=[[15, 20], [106, 28], [94, 70], [88, 86], [15, 92], [31, 100]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [88, 86]], fire=[[15, 29, 'post'], [96, 66, 'tongue'], [80, 92, 'pyre'], [32, 104, 'lick']])
 
 
 def burnt_6x5_b():
@@ -578,7 +578,7 @@ def burnt_6x5_b():
     standing(c, fallen, 22, p.y - 32, 42, p.y - 20, 426)
     standing(c, kite, 96, 4)
     close(c, p)
-    return c, p.facts(d, sway=[[29, foot - 28, 7, 17]], back=foot + 1, pool=puddle(c, p), front=p.y - 13, smoke=[[40, 72], [84, 100]], fire=[[40, foot - 50], [54, 20], [104, 20], [38, 74], [82, 102], [30, 94]])
+    return c, p.facts(d, sway=[[29, foot - 28, 7, 17]], back=foot + 1, pool=puddle(c, p), front=p.y - 13, smoke=[[40, 72], [84, 100]], fire=[[31, foot - 44, 'tongue'], [46, 20, 'lick'], [38, 80, 'pyre'], [80, 104, 'lick']])
 
 
 def burnt_9x5():
@@ -596,7 +596,7 @@ def burnt_9x5():
     d = done(c, p, mid, 441, [(12, 9), (30, 11), (52, 6), (74, 8), (94, 7), (118, 6), (128, 3), (142, 8), (155, 11)])
     corners(c, p, 444, (36, 45), (17, 28))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [138, 94]], fire=[[15, 24], [152, 16], [44, foot], [138, 94], [42, 96], [15, 104], [120, 84]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [138, 94]], fire=[[15, 33, 'post'], [152, 25, 'post'], [118, 98, 'blaze'], [42, 98, 'tongue']])
 
 
 STOVE = '''
@@ -667,7 +667,7 @@ def burnt_6x4():
     d = done(c, p, mid, 461, [(12, 11), (24, 11), (34, 9), (42, 11), (62, 8), (74, 5), (84, 4), (96, 9), (107, 7)])
     corners(c, p, 468, (0, 24), (0, 12))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 16, smoke=[[48, 6], [28, 82]], fire=[[46, foot], [104, 36], [28, 82], [30, 82], [104, 92]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 16, smoke=[[48, 6], [28, 82]], fire=[[104, 45, 'post'], [35, 83, 'pyre']])
 
 
 def counter(c, x0, x1, y):
@@ -733,7 +733,7 @@ def burnt_9x6():
     d = done(c, p, mid, 481, [(12, 11), (28, 10), (44, 6), (74, 9), (94, 8), (110, 4), (130, 6), (155, 11)])
     corners(c, p, 489, (44, 38), (28, 18))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [100, 96]], fire=[[15, 14], [152, 20], [50, 40], [100, 96], [36, 114], [146, 108]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [100, 96]], fire=[[15, 23, 'post'], [152, 29, 'post'], [132, 72, 'tongue'], [100, 102, 'blaze'], [36, 118, 'lick']])
 
 
 def trough(c, x, y):
@@ -790,7 +790,7 @@ def burnt_10x6():
     d = done(c, p, mid, 501, [(12, 7), (30, 10), (52, 13), (74, 9), (94, 11), (120, 7), (140, 5), (171, 13)])
     corners(c, p, 509, (30, 46), (15, 27))
     close(c, p)
-    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [116, 106]], fire=[[15, 28], [168, 12], [46, foot + 26], [116, 106], [24, 104]])
+    return c, p.facts(d, back=foot + 1, pool=puddle(c, p), front=p.y - 17, smoke=[smoke, [116, 106]], fire=[[15, 37, 'post'], [168, 21, 'post'], [30, 76, 'lick'], [44, foot + 32, 'tongue'], [116, 113, 'blaze']])
 
 
 def stairs(c, x, foot, n):
@@ -878,7 +878,7 @@ def burnt_13x8():
     c.map(106, 149, ['.gg', 'ghg'], {'g': C('leaf', 4), 'h': C('leaf', 3)})
     close(c, p)
     return c, p.facts(d, lamp=[177, foot + 11], sway=[[168, foot - 29, 7, 18]], back=foot + 1, pool=puddle(c, p), front=p.y - 18, smoke=[smoke, [172, 112], [92, 122]],
-                      fire=[[15, 10], [216, 6], [64, foot - 40], [178, foot - 42], [92, 122], [172, 112], [42, 138], [156, 144], [30, 126]])
+                      fire=[[15, 19, 'post'], [216, 15, 'post'], [28, 48, 'lick'], [41, 32, 'tongue'], [56, 16, 'tongue'], [94, 130, 'blaze'], [172, 120, 'pyre'], [40, 143, 'lick']])
 
 
 # ---- going up again: new pale timber on the old stones

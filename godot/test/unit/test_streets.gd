@@ -149,11 +149,8 @@ func test_greyhold_and_the_frostgate_are_paved_at_any_age() -> void:
 	var pass_ := MapData.load_by_id("frostgate").grid
 	for tier in [0, Town.MAX_TIER]:
 		var yard := Streets.plan("greyhold", fort, tier)
-		# PIX-593: laid as the Town's square is, at any age.
-		assert_eq(yard.get(Vector2i(33, 20)), "mossy", "the courtyard in mossy flags")
-		assert_eq(yard.get(Vector2i(37, 20)), "flags", "its ways in the grey flags, worn where they're walked (PIX-399: no sand cross)")
-		assert_eq(yard.get(Vector2i(25, 10)), "setts", "a border course inside its walls")
-		assert_eq(yard.get(Vector2i(37, 25)), "flags", "the way from the gate runs through the border")
+		for cell: Vector2i in [Vector2i(33, 20), Vector2i(25, 10), Vector2i(37, 20), Vector2i(37, 25)]:
+			assert_eq(yard.get(cell), "setts", "the courtyard in one stone, its ways too (PIX-399, PIX-593: no cross ruled over it)")
 		assert_eq(yard.get(Vector2i(24, 15)), "flags", "its gates' sills flagged")
 		assert_false(Streets.trodden("greyhold").has(Vector2i(33, 20)), "grass in the joints off its ways")
 		assert_false(yard.has(Vector2i(12, 26)), "the road outside the walls stays dirt")
@@ -186,7 +183,8 @@ func test_the_stones_are_drawn_and_the_map_says_where_they_lie() -> void:
 	var map := Streets.laid(yard, Vector2i(4, 1), {Vector2i(2, 0): false}, walked, false)
 	var look_of := func(look: String) -> int: return Streets.LOOKS.find(look) + 1
 	assert_eq([map.get_pixel(0, 0).r8, map.get_pixel(0, 0).g8, map.get_pixel(0, 0).b8], [look_of.call("mossy"), 0, 1], "grass in the flags' joints")
-	assert_eq(map.get_pixel(1, 0).b8, 0, "but where folk walk")
+	assert_eq([map.get_pixel(1, 0).g8, map.get_pixel(1, 0).b8], [1, 0], "but where folk walk, which wears it")
+	assert_eq(Streets.laid(yard, Vector2i(4, 1), {Vector2i(1, 0): true}, walked, false).get_pixel(1, 0).g8, 2, "the middle of their way most")
 	assert_eq([map.get_pixel(2, 0).r8, map.get_pixel(2, 0).g8, map.get_pixel(2, 0).b8], [look_of.call("cobbles"), 1, 0], "the street worn")
 	assert_eq(map.get_pixel(3, 0).r8, 0, "nothing laid past them")
 	var snowed := Streets.laid(yard, Vector2i(4, 1), {}, walked, true)
@@ -200,22 +198,14 @@ func test_the_data_is_whole() -> void:
 		var data := MapData.load_by_id(map_id)
 		for area: Dictionary in doc[map_id]:
 			assert_true(area.has("name") and area.has("ground") and area.has("from"), "%s: %s" % [map_id, area])
-			var looks: Array = (area["from"] as Dictionary).values()
-			for part: String in ["border", "inlay"]:
-				if area.has(part):
-					looks.append_array((area[part]["from"] as Dictionary).values())
-			for look: String in looks:
+			for look: String in (area["from"] as Dictionary).values():
 				assert_true(Streets.LOOKS.has(look), "%s's %s is a look" % [map_id, look])
 			for ground: String in area["ground"]:
 				assert_true(WorldTiles.TILE_INFO.has(ground), "%s paves %s, a tile" % [map_id, ground])
-			assert_true(area.has("rect") or not area.has("border"), "%s's %s: a border runs round a rect" % [map_id, area["name"]])
 			if area.has("rect"):
 				var r: Array = area["rect"]
 				var rect := Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3]))
 				assert_true(Rect2i(Vector2i.ZERO, data.size).encloses(rect), "%s's %s inside the map" % [map_id, area["name"]])
-				var inlay: Dictionary = area.get("inlay", {})
-				for i: Array in inlay.get("rects", []):
-					assert_true(rect.encloses(Rect2i(int(i[0]), int(i[1]), int(i[2]), int(i[3]))), "%s's %s: its inlay inside it" % [map_id, area["name"]])
 
 
 ## No street runs into the water (PIX-390): Tom found the south street's

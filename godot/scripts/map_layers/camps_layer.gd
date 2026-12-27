@@ -95,7 +95,7 @@ const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## to FIRE_REACH pixels past its corners. A light on every flame put three
 ## dozen on the square and washed its ash white.
 const FIRE_POOL := 6
-const FIRE_REACH := 36.0
+const FIRE_REACH := 26.0
 ## The whole village's glow seen from its road that night, off its north
 ## wall's top, redder than a flame's (the grass before the wall went lime
 ## under that) and steadier than one house's: how far it is seen, in pixels,
@@ -662,19 +662,20 @@ static func _bar(view: MapView, fire: Dictionary) -> void:
 ## A house on fire (the Night of Ash's ruins, the Night of Bells' roofs;
 ## PIX-327, FireArt): our own flames standing on what burns, y-sorted with
 ## the actors, each playing at its own pace (calmer with Reduce motion);
-## coals alight on a fallen floor, smoke rising off the house and sparks
-## flying from it (shaders/fire_*.gdshader; no sparks with Reduce motion).
-## Its light falls in a few soft pools (fire_pools), not one to a flame,
-## and flickers as a blaze does (Lights.blaze). No glow round each flame:
-## the flames are bright enough to bloom.
+## coals alight on a fallen floor, smoke rolling up off its greatest fire and
+## sparks flying from it (shaders/fire_*.gdshader; no sparks with Reduce
+## motion). Its light falls from its great fires (fire_pools), not from every
+## flame, and flickers as a blaze does (Lights.blaze). No glow round each
+## flame: the flames are bright enough to bloom.
 static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 	var nodes: Array[Node2D] = []
-	for pool: Dictionary in fire_pools(rect):
+	var flames := _burning(view, rect)
+	for pool: Dictionary in fire_pools(rect, flames):
 		var light := Lights.blaze(pool["at"], pool["radius"])
 		view.props.add_child(light)
 		nodes.append(light)
 	var still := GameState.settings.reduce_motion
-	for flame: Dictionary in FireArt.plan(rect, _burning(view, rect)):
+	for flame in flames:
 		var size: Vector2i = FireArt.KINDS[flame["kind"]]
 		var foot: Vector2 = flame["at"]
 		var sprite := AnimatedSprite2D.new()
@@ -683,7 +684,7 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 		# Drawn in front of what stands above its sort line, its foot where
 		# it burns from.
 		sprite.position = Vector2(foot.x, flame["sort"])
-		sprite.offset = Vector2(-(size.x / 2), foot.y - float(flame["sort"]) - size.y)
+		sprite.offset = Vector2(-(size.x / 2), foot.y - float(flame["sort"]) - size.y + 1.0)
 		sprite.frame = flame["frame"]
 		sprite.speed_scale = FireArt.pace(flame, still)
 		sprite.material = Lights.unshaded()
@@ -693,29 +694,32 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 		view.actors.add_child(sprite)
 		sprite.play()
 		nodes.append(sprite)
-	var air := FireArt.air(rect)
+	var air := FireArt.air(rect, flames)
 	var seed := float(absi(rect.position.x * 31 + rect.position.y * 17) % 97) / 9.7
-	nodes.append(_fire_air(view, "coals", air["coals"], preload("res://shaders/fire_coals.gdshader"), 0, {"seed": seed}))
-	nodes.append(_fire_air(view, "smoke", air["smoke"], preload("res://shaders/fire_smoke.gdshader"), 5, {
-		"source": air["source"], "spread": rect.size.x * TILE / 2.0, "seed": seed, "lit_below": 1.0, "tear": 6.0, "soot": 0.85, "swell": 1.5, "density": 1.35,
+	nodes.append(_fire_air(view, "coals", air["coals"], preload("res://shaders/fire_coals.gdshader"), 0, {"seed": seed, "share": 0.035}))
+	nodes.append(_fire_air(view, "smoke", air["smoke"], preload("res://shaders/fire_plume.gdshader"), 5, {
+		"source": air["source"], "seed": seed, "girth": FireArt.KINDS[FireArt.heart(flames)["kind"]].x / float(FireArt.KINDS["blaze"].x),
 	}))
 	if not still:
 		nodes.append(_fire_air(view, "sparks", air["sparks"], preload("res://shaders/fire_sparks.gdshader"), 6, {"born": air["born"], "seed": seed}))
 	return nodes
 
 
-## What burns over `rect` (cells), for FireArt.plan: the grid's tiles (a
-## ruin's frame, rubble and ash; a standing house's roof), and a house's
-## windows where its picture has them (HouseArt).
-static func _burning(view: MapView, rect: Rect2i) -> Dictionary:
-	var tiles := {}
-	var drawn := view.look()
-	var glass := view.panes.map(func(pane: Node2D) -> Vector2i: return pane.get_meta("cell") if is_instance_valid(pane) else Vector2i(-1, -1))
-	for y in range(rect.position.y, rect.end.y):
-		for x in range(rect.position.x, rect.end.x):
-			var cell := Vector2i(x, y)
-			tiles[cell] = "window" if cell in glass else String(drawn.get(cell, ""))
-	return tiles
+## What burns over `rect` (cells): a ruin where its picture says (FireArt.ruin),
+## a standing house along its roof and out of its windows (FireArt.roof).
+static func _burning(view: MapView, rect: Rect2i) -> Array[Dictionary]:
+	for frame in view.frames:
+		if frame["rect"] == rect:
+			return FireArt.ruin(frame)
+	var glass: Array[Vector2] = []
+	for pane: Variant in view.panes:
+		if is_instance_valid(pane) and rect.has_point((pane as Sprite2D).get_meta("cell")):
+			var at := (pane as Sprite2D).offset + (pane.get_parent() as Node2D).position
+			glass.append(at + (pane as Sprite2D).texture.get_size() * Vector2(0.5, 1.0))
+	for house in view.homes:
+		if house["rect"] == rect:
+			return FireArt.roof(house["piece"], rect, glass)
+	return []
 
 
 static var _blank: ImageTexture
@@ -751,16 +755,18 @@ static func _fire_air(view: MapView, part: String, rect: Rect2, shader: Shader, 
 
 
 ## Where a burning house's light falls (PIX-285): [{at, radius}], a pool in
-## the middle of each part of `rect` (cells) at most FIRE_POOL cells a side,
-## in map pixels.
-static func fire_pools(rect: Rect2i) -> Array[Dictionary]:
+## each part of `rect` (cells) at most FIRE_POOL cells a side, in map pixels:
+## round the greatest of `flames` there, else in its middle. No wider for a
+## fire by a wall: reaching the far corner, it washed out the road outside.
+static func fire_pools(rect: Rect2i, flames: Array[Dictionary] = []) -> Array[Dictionary]:
 	var parts := Vector2i(ceili(rect.size.x / float(FIRE_POOL)), ceili(rect.size.y / float(FIRE_POOL)))
 	var part := Vector2(rect.size * TILE) / Vector2(parts)
 	var out: Array[Dictionary] = []
 	for j in parts.y:
 		for i in parts.x:
-			var at := Vector2(rect.position * TILE) + part * (Vector2(i, j) + Vector2(0.5, 0.5))
-			out.append({"at": at, "radius": part.length() / 2.0 + FIRE_REACH})
+			var box := Rect2(Vector2(rect.position * TILE) + part * Vector2(i, j), part)
+			var here := flames.filter(func(flame: Dictionary) -> bool: return box.has_point(flame["at"]))
+			out.append({"at": box.get_center() if here.is_empty() else FireArt.heart(here)["at"], "radius": part.length() / 2.0 + FIRE_REACH})
 	return out
 
 
@@ -801,6 +807,8 @@ static func douse(view: MapView, index: int, seconds := 1.2, struck := Vector2.I
 	var flames: Array[Node2D] = []
 	flames.assign((fire["nodes"] as Array).filter(func(node: Node2D) -> bool: return is_instance_valid(node) and node.has_meta("flame")))
 	flames.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.position.distance_squared_to(from) < b.position.distance_squared_to(from))
+	for flame: AnimatedSprite2D in flames:
+		_scorch(view, flame)
 	for node: Node2D in fire["nodes"]:
 		if not is_instance_valid(node):
 			continue
@@ -843,21 +851,40 @@ const POUR_SECONDS := 0.38
 ## its light's fits, [how long, down to what share].
 const GUTTERS := [[0.02, 0.08], [0.1, 0.22, 0.14], [0.2, 0.34, 0.3]]
 const DIMS := [[0.08, 0.5], [0.2, 0.62], [0.14, 0.3], [0.3, 0.36], [0.28, 0.0]]
-const FLAMES := ["blaze", "post", "tongue", "lick"]
 const STEAM := Color(0.96, 0.88, 0.82, 0.94)
 
 
-## A flame down a size, its foot where it burnt; out below the least.
+## The cold hole a roof's fire came up through (FireArt.SCORCH), under
+## `flame` until it is out: the thatch healed as the fire died.
+static func _scorch(view: MapView, flame: AnimatedSprite2D) -> void:
+	var was: Dictionary = flame.get_meta("flame")
+	if was["kind"] not in FireArt.HOLES:
+		return
+	var size: Vector2i = FireArt.KINDS[was["kind"]]
+	var hole := Sprite2D.new()
+	hole.texture = load(FireArt.SCORCH % was["kind"])
+	hole.region_enabled = true
+	hole.region_rect = Rect2(Vector2(0, size.y * int(was["variant"])), size)
+	hole.centered = false
+	hole.position = flame.position
+	hole.offset = flame.offset
+	hole.add_to_group("decor")
+	view.actors.add_child(hole)
+	view.actors.move_child(hole, flame.get_index())
+
+
+## A flame down a size (FireArt.LESS), its foot where it burnt; out below the
+## least.
 static func _lower(sprite: AnimatedSprite2D) -> void:
 	var flame: Dictionary = sprite.get_meta("flame")
-	var next := FLAMES.find(flame["kind"]) + 1
-	sprite.visible = next < FLAMES.size()
+	var next: String = FireArt.LESS.get(flame["kind"], "")
+	sprite.visible = next != ""
 	if not sprite.visible:
 		return
 	var was: Vector2i = FireArt.KINDS[flame["kind"]]
-	var size: Vector2i = FireArt.KINDS[FLAMES[next]]
-	sprite.set_meta("flame", flame.merged({"kind": FLAMES[next]}, true))
-	sprite.sprite_frames = FireArt.frames(FLAMES[next], flame["variant"])
+	var size: Vector2i = FireArt.KINDS[next]
+	sprite.set_meta("flame", flame.merged({"kind": next}, true))
+	sprite.sprite_frames = FireArt.frames(next, flame["variant"])
 	sprite.offset = Vector2(-(size.x / 2), sprite.offset.y + was.y - size.y)
 	sprite.play()
 
@@ -868,9 +895,9 @@ static func _steam(view: MapView, flames: Array[Node2D], struck: Vector2, second
 	_puff(view, "steam", struck, POUR_SECONDS + 0.16)
 	_puff(view, "splash", struck, POUR_SECONDS)
 	for wave in [1, 2]:
-		if flames.size() > wave * 3:
+		if flames.size() > wave:
 			var flame := flames[mini((wave * 2 + 1) * flames.size() / 6, flames.size() - 1)]
-			_puff(view, "steam", flame.position + Vector2(0, (flame as AnimatedSprite2D).offset.y + 20), POUR_SECONDS + seconds * [0.0, 0.3, 0.7][wave])
+			_puff(view, "steam", flame.position + Vector2(0, (flame as AnimatedSprite2D).offset.y / 2.0), POUR_SECONDS + seconds * [0.0, 0.3, 0.7][wave])
 
 
 ## The floor of a burnt house (HouseArt.frames) dark and shining, `wait` from

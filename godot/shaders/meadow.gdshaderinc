@@ -298,7 +298,7 @@ vec3 puddle_color(vec2 px) {
 
 // What is laid over the land (streets.gd): `paved_plan`, a cell a texel, red
 // which paving (its row of inks from LAND_PAVED, counted from 1; 0 none),
-// green whether traffic has worn it, blue what lies in its joints (1 grass,
+// green how far it is worn (2 the middle of a way), blue what lies in its joints (1 grass,
 // 2 snow). A stone is laid whole where its own middle lies on its paving, so
 // a street ends on its stones, and two pavings meet stone by stone.
 uniform bool paved_life = false;
@@ -439,7 +439,7 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	if (code > 2 && code < 6) {
 		// No two of a kind side by side, and the walked ones polished.
 		float pick = ground_hash(vec2(p + stone.gb / 8) + 0.5);
-		code = clamp(code + int(pick > 0.75) - int(pick < 0.2) + int(laid.g > 0 && fract(pick * 7.7) < 0.35), 3, 6);
+		code = clamp(code + int(pick > 0.75) - int(pick < 0.2) + int(laid.g > 0 && fract(pick * 7.7) < 0.35) + int(laid.g > 1), 3, 6);
 	}
 	ink = land_ink(row, code);
 	if (laid.b == 1 && edge && grown > 0.53) {

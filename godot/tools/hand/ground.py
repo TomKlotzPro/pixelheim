@@ -30,7 +30,7 @@ LOOKS = {  # joint, shaded side, three of its face, lit side, gleam
     'flags':     [('stone', 2), ('rime', 2), ('rime', 3), ('stone', 3), ('stone', 3), ('stone', 4), ('stone', 5)],
     'sandstone': [('earth', 3), ('earth', 4), ('earth', 5), ('plaster', 3), ('plaster', 3), ('plaster', 4), ('plaster', 5)],
     'mossy':     [('rime', 2), ('stone', 3), ('rime', 3), ('rime', 4), ('stone', 4), ('stone', 4), ('rime', 5)],
-    'setts':     [('rime', 1), ('stone', 2), ('stone', 2), ('rime', 2), ('rime', 2), ('rime', 3), ('stone', 4)],
+    'setts':     [('boulder', 1), ('ashfield', 2), ('ash', 2), ('ashfield', 3), ('ashfield', 3), ('ashfield', 4), ('ashfield', 5)],
     'basket':    [('earth', 3), ('earth', 3), ('earth', 4), ('earth', 4), ('timber', 4), ('earth', 5), ('plaster', 4)],
     'soil':      [('soil', 1), ('soil', 1), ('soil', 2), ('soil', 2), ('soil', 3), ('soil', 4), ('soil', 5)],
 }
@@ -489,7 +489,7 @@ def stones():
     flags.ashlar((6, 9), (8, 12), 1, .5)
     sand.courses((11, 15), (15, 25), 1, .7, .16)
     mossy.ashlar((7, 10), (9, 13), 1, .6)
-    setts.courses((5, 6), (6, 8), 1, .5)
+    setts.courses((6, 8), (7, 11), 2, .9)
     looks = [gravel(), cobbles, flags, sand, mossy, setts, basket(), soil()]
     return np.vstack([np.hstack([p.sheet() for p in looks[k:k + 4]]) for k in (0, 4)])
 

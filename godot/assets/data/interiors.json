@@ -316,8 +316,8 @@
     "yard": {
       "land": "grass",
       "dusk": 0.66,
-      "court": ["mossy", -9, -9, 38, 30],
-      "paving": {"0": "flags"},
+      "court": ["setts", -9, -9, 38, 30],
+      "paving": {"0": "setts"},
       "things": [
         ["dummy", -1.2, 4.2],
         ["rack_spears", 0.5, 6.4],

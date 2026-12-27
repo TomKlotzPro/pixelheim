@@ -1,138 +1,111 @@
 class_name FireArt
 ## areas: story town night
 ## The fires of a burning house (PIX-327): the Night of Ash's ruins and the
-## Night of Bells' roofs. They were a status flame, a 16 px icon, a
-## handful to a house in a grid on the ash, each in a round glow with
-## burn marks floating over it: a field of lightbulbs. Now the flames are
-## pixel art in four fire colours (tools/fire.py draws them into
-## assets/fire/: a lick, a tongue, a post's tall flame and a blaze, each in
-## VARIANTS loops of FRAMES frames, whole art pixels, the tips breaking into
-## flicks that climb), and they stand on what burns: along the burnt frame's
-## beams and up its corner posts, on the rubble, a blaze where the house fell
-## in, and on a standing house up its roof and out of its windows. Smoke,
-## sparks and coals are drawn by shaders (shaders/fire_*.gdshader), the light
-## by Lights.blaze. Pure: the plan needs no art, the frames only our own.
+## Night of Bells' roofs. Few, big, and each burning something: a ruin's
+## picture says where and with what (its "fire": x, y, which flame), so a post
+## burns at its head, a beam along it, and one great blaze in the timbers that
+## fell in the heart of the house; a standing house burns along its ridge, up
+## through its roof and out of its windows. (They were thirty small ones a house, on a grid the
+## pictures knew nothing of.) The flames are drawn by tools/fire.py, each kind
+## in VARIANTS loops of FRAMES frames, its foot in the middle of its picture's
+## last row but one. Smoke, sparks and coals are drawn by shaders
+## (shaders/fire_*.gdshader), the light by Lights.blaze.
 
 const TILE := 16
 ## The sheets' layout, as tools/fire.py draws them.
-const FRAMES := 12
+const FRAMES := 16
 const VARIANTS := 3
 const SHEET := "res://assets/fire/flame_%s.png"
 ## Each kind's frame, in art pixels.
 const KINDS := {
-	"lick": Vector2i(9, 13),
-	"tongue": Vector2i(12, 20),
-	"post": Vector2i(10, 26),
-	"blaze": Vector2i(20, 34),
+	"lick": Vector2i(16, 20),
+	"tongue": Vector2i(32, 36),
+	"post": Vector2i(38, 48),
+	"run": Vector2i(68, 42),
+	"brand": Vector2i(36, 34),
+	"pyre": Vector2i(56, 54),
+	"blaze": Vector2i(76, 76),
+	"roof": Vector2i(76, 76),
+	"hole": Vector2i(32, 36),
 }
-## The fires' colours, hottest first: what a frame may hold besides the
-## clear.
-const COLOURS: Array[Color] = [Color("ffffff"), Color("fbf236"), Color("df7126"), Color("ac3232")]
+## What each kind dies down to, a size at a time (none: out).
+const LESS := {
+	"blaze": "pyre", "pyre": "brand", "brand": "lick", "roof": "hole", "hole": "lick",
+	"run": "tongue", "post": "tongue", "tongue": "lick",
+}
+## What a roof's fires leave when they are out: the hole each came up
+## through, cold (a variant a row, as large as the flame's own picture).
+const SCORCH := "res://assets/fire/scorch_%s.png"
+const HOLES := ["roof", "hole"]
 ## The frames a second a flame plays at, and with Reduce motion: calmer.
 const FPS := 12.0
 const STILL_FPS := 4.0
-## How far a flame stands off its cell's middle, either way, in pixels.
-const JITTER := 3
-## Where each thing burns from, in pixels down from its cell's top: a rail's
-## top (the rail in front hides the flame's foot, so it climbs out of the
-## log), a post's head, a crate's or a barrel's lid, a roof, a window's
-## sill, the ash.
-const RAIL_TOP := 6
-const POST_TOP := 5
-const RUBBLE_TOP := 6 - MapProps.STORE_RISE
-const ROOF_AT := 10
-const SILL := 11
-const ASH_AT := 12
-## A blaze for so many cells of a fallen house's floor.
-const HEART_CELLS := 14
-## How hard a beam burns, by a die: [below this, that flame] in order ("":
-## burnt out to charcoal). A rail now and then flares as tall as a post; a
-## side's posts burn lower.
-const RAIL_HEAT := [[0.2, ""], [0.5, "lick"], [0.88, "tongue"], [1.0, "post"]]
-const SIDE_HEAT := [[0.35, ""], [0.7, "lick"], [1.0, "tongue"]]
-## How high over a house its sparks climb and its smoke rises, in pixels.
+## What lies across a burning ruin's doorway: it bars the way in
+## (CampsLayer._bar), and is seen to (PIX-515).
+const DOOR := "brand"
+## How far apart fires stand along a burning ridge, in pixels.
+const RIDGE_STEP := 40.0
+## How far under the ridge the near side lies of the hole burnt through it.
+const HOLE_UNDER := 20.0
+## How high a fire's smoke climbs over it, and how wide it may spread, in
+## pixels; how high over a house its sparks fly.
+const SMOKE := Vector2(176, 150)
 const SPARKS_ABOVE := 56
-const SMOKE_ABOVE := 120
 
 
-## The flames of a burning house over `rect` (cells), from what its cells
-## are (`tiles`, cell -> the grid's tile: a ruin's "fence", "crate",
-## "barrel" and "ash", a standing house's "roof", and "window" where its
-## front has one): [{at, sort, kind, variant, frame, cell, on}]. `at` is the
-## flame's foot in map pixels, `sort` the line it is drawn in front of
-## (y-sorted with the actors), both whole pixels; `on` says what burns: a
-## "rail", a "side"'s posts, a corner "post", "rubble", the "heart" where the
-## house fell in, its open "door", a "roof" or a "window".
-static func plan(rect: Rect2i, tiles: Dictionary) -> Array[Dictionary]:
+## The fires of a burnt house (`frame`, one of HouseArt.frames), as its picture
+## says, and the one across its doorway: [{at, sort, kind, variant, frame,
+## cell}], the furthest first. `at` is the flame's foot in map pixels, `sort`
+## the line it is drawn in front of (y-sorted with the actors), both whole
+## pixels: what burns on the far wall is before that wall, what burns on the
+## floor stands where it is; and before the whole house where nobody walks in
+## (HouseArt.lay stands it in one piece).
+static func ruin(frame: Dictionary) -> Array[Dictionary]:
+	var facts := HouseArt.about(frame["piece"])
+	var foot := HouseArt.foot_of(frame["rect"])
+	var before := foot.y + 1.0
+	if frame["door"].x >= 0:
+		before = HouseArt.point(frame["piece"], foot, [0, facts["back"]]).y + 1.0
 	var out: Array[Dictionary] = []
-	var front := float(rect.end.y * TILE + 1)
-	var floor_cells: Array[Vector2i] = []
-	for y in range(rect.position.y, rect.end.y):
-		for x in range(rect.position.x, rect.end.x):
-			var cell := Vector2i(x, y)
-			var top := Vector2(cell * TILE)
-			var below := top.y + TILE + 1
-			match String(tiles.get(cell, "")):
-				"fence":
-					var across := _is(tiles, cell + Vector2i.LEFT, "fence") or _is(tiles, cell + Vector2i.RIGHT, "fence")
-					var along := _is(tiles, cell + Vector2i.UP, "fence") or _is(tiles, cell + Vector2i.DOWN, "fence")
-					if across and along:
-						# A corner post: its own tall flame on its head.
-						out.append(_flame(top + Vector2(8, POST_TOP), below, "post", cell, "post"))
-					elif across:
-						# Along a rail, the rail before their feet: here it
-						# roars, there it licks, and here and there it has
-						# burnt out to charcoal; now and then a lick at a
-						# joint.
-						var kind := _heat(cell, RAIL_HEAT)
-						if kind != "":
-							out.append(_flame(top + Vector2(8 + _jitter(cell, 1), RAIL_TOP), top.y + RAIL_TOP, kind, cell, "rail"))
-						if _dice(cell, 2) < 0.3 and _is(tiles, cell + Vector2i.RIGHT, "fence"):
-							out.append(_flame(top + Vector2(TILE, RAIL_TOP - 1), top.y + RAIL_TOP - 1, "lick", cell, "rail"))
-					else:
-						# Down a side: the posts burning, in front of them.
-						var kind := _heat(cell, SIDE_HEAT)
-						if kind != "":
-							out.append(_flame(top + Vector2(8, ASH_AT - 2), below, kind, cell, "side"))
-				"crate":
-					out.append(_flame(top + Vector2(8, RUBBLE_TOP), below, "tongue", cell, "rubble"))
-				"barrel":
-					out.append(_flame(top + Vector2(8, RUBBLE_TOP + 1), below, "lick", cell, "rubble"))
-				"roof":
-					# Along the ridge it roars; down the slope it licks.
-					var ridge := not _is(tiles, cell + Vector2i.UP, "roof")
-					if ridge:
-						var kind := "blaze" if _dice(cell, 5) < 0.35 else "tongue"
-						out.append(_flame(top + Vector2(8 + _jitter(cell, 6), ROOF_AT), front, kind, cell, "roof"))
-					elif _dice(cell, 7) < 0.45:
-						var kind := "tongue" if _dice(cell, 8) < 0.5 else "lick"
-						out.append(_flame(top + Vector2(8 + _jitter(cell, 9), ROOF_AT), front, kind, cell, "roof"))
-				"window":
-					out.append(_flame(top + Vector2(8, SILL), front, "tongue", cell, "window"))
-				"ash":
-					var edge := x == rect.position.x or x == rect.end.x - 1 or y == rect.position.y or y == rect.end.y - 1
-					if not edge:
-						floor_cells.append(cell)
-					else:
-						# The doorway burns too (PIX-515): the fire bars it
-						# (CampsLayer._bar), so it is seen to.
-						out.append(_flame(top + Vector2(8, ASH_AT), top.y + ASH_AT, "tongue", cell, "door"))
-	# Where the house fell in: a blaze or two on its floor, spread across it
-	# in the middle rows, and a lick here and there on the fallen timbers.
-	if not floor_cells.is_empty():
-		var hearts := maxi(1, floor_cells.size() / HEART_CELLS)
-		var inner := rect.grow(-1)
-		for i in hearts:
-			var x := inner.position.x + int((i + 0.5) * inner.size.x / hearts)
-			var y := inner.position.y + inner.size.y / 2
-			var cell := _nearest(floor_cells, Vector2i(x, y))
-			var foot := Vector2(cell * TILE) + Vector2(8 + _jitter(cell, 10), ASH_AT)
-			out.append(_flame(foot, foot.y, "blaze", cell, "heart"))
-		for cell: Vector2i in floor_cells:
-			if _dice(cell, 11) < 0.14 and not out.any(func(flame: Dictionary) -> bool: return flame["cell"] == cell):
-				var foot := Vector2(cell * TILE) + Vector2(8 + _jitter(cell, 12), ASH_AT)
-				out.append(_flame(foot, foot.y, "lick", cell, "heart"))
+	for spot: Array in facts["fire"]:
+		var at := HouseArt.point(frame["piece"], foot, spot)
+		out.append(_flame(at, maxf(at.y, before), spot[2]))
+	var door: Array = facts["door"]
+	var sill := HouseArt.point(frame["piece"], foot, [(float(door[0]) + float(door[2])) / 2.0, float(door[3]) - 1.0])
+	out.append(_flame(sill, foot.y + 1.0, DOOR))
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["at"].y < b["at"].y)
 	return out
+
+
+## The fires of a standing house, `piece` on `rect` (cells): along its roof's
+## ridge, up through the holes it has burnt in the slope, and out of the
+## windows at `glass` (map pixels). All before the house.
+static func roof(piece: String, rect: Rect2i, glass: Array) -> Array[Dictionary]:
+	var foot := HouseArt.foot_of(rect)
+	var front := foot.y + 1.0
+	var out: Array[Dictionary] = []
+	# [its eaves' ends and height, its ridge's ends and height, its shape].
+	var over: Array = HouseArt.about(piece)["roofs"][0]
+	var from := float(over[3])
+	var long := float(over[4]) - from
+	var fires := maxi(1, roundi(long / RIDGE_STEP))
+	for i in fires:
+		var great := i == fires / 2
+		var at := foot + Vector2(from + long * (i + 0.5) / fires, (HOLE_UNDER if great else 4.0) - float(over[5]))
+		out.append(_flame(at, front, "roof" if great else "run"))
+	out.append(_flame(foot + Vector2(lerpf(float(over[0]), float(over[1]), 0.24), -lerpf(float(over[2]), float(over[5]), 0.3)), front, "hole"))
+	for pane: Vector2 in glass:
+		out.append(_flame(pane, front, "tongue"))
+	return out
+
+
+## The greatest of `flames`, the heart of the fire: its smoke rises from it.
+static func heart(flames: Array[Dictionary]) -> Dictionary:
+	var best := flames[0]
+	for flame in flames:
+		if KINDS[flame["kind"]].y > KINDS[best["kind"]].y:
+			best = flame
+	return best
 
 
 ## The animation of one kind of flame, cut from its sheet: FRAMES frames
@@ -166,41 +139,32 @@ static func pace(flame: Dictionary, still: bool) -> float:
 	return own * (STILL_FPS / FPS if still else 1.0)
 
 
-## Where a fire's smoke and sparks stand over `rect` (cells), in map
-## pixels: {smoke: Rect2, source: Vector2, sparks: Rect2, born: Vector2 (the
-## sparks' first row and how deep they are born, in the quad), coals:
-## Rect2}. Whole pixels; the smoke and the sparks lean downwind (east).
-static func air(rect: Rect2i) -> Dictionary:
+## Where the smoke and the sparks of `flames` stand, burning over `rect` (cells),
+## in map pixels: {smoke: Rect2, source: Vector2 (in the quad), sparks: Rect2,
+## born: Vector2 (the sparks' first row and how deep they are born, in the
+## quad), coals: Rect2}. Whole pixels; both lean downwind (east).
+static func air(rect: Rect2i, flames: Array[Dictionary]) -> Dictionary:
 	var house := Rect2(Vector2(rect.position * TILE), Vector2(rect.size * TILE))
-	var smoke := Rect2(house.position + Vector2(-16, -SMOKE_ABOVE), Vector2(house.size.x + 64, SMOKE_ABOVE + house.size.y / 2.0))
+	var burns := heart(flames)
+	var source: Vector2 = burns["at"] - Vector2(0, KINDS[burns["kind"]].y * 0.5)
+	var smoke := Rect2(source - Vector2(SMOKE.x * 0.3, SMOKE.y - 12.0), SMOKE)
 	var sparks := Rect2(house.position + Vector2(-8, -SPARKS_ABOVE), Vector2(house.size.x + 32, SPARKS_ABOVE + house.size.y))
 	return {
 		"smoke": smoke,
-		"source": Vector2(house.get_center().x, house.position.y + 4) - smoke.position,
+		"source": source - smoke.position,
 		"sparks": sparks,
 		"born": Vector2(SPARKS_ABOVE - 12, house.size.y - 4),
 		"coals": house.grow(-TILE),
 	}
 
 
-static func _flame(at: Vector2, sort: float, kind: String, cell: Vector2i, on: String) -> Dictionary:
+static func _flame(at: Vector2, sort: float, kind: String) -> Dictionary:
+	var cell := Vector2i(at / TILE)
 	return {
-		"at": at.floor(), "sort": floorf(sort), "kind": kind, "cell": cell, "on": on,
+		"at": at.floor(), "sort": floorf(sort), "kind": kind, "cell": cell,
 		"variant": int(_dice(cell, 20) * VARIANTS) % VARIANTS,
 		"frame": int(_dice(cell, 21) * FRAMES) % FRAMES,
 	}
-
-
-static func _is(tiles: Dictionary, cell: Vector2i, tile: String) -> bool:
-	return String(tiles.get(cell, "")) == tile
-
-
-static func _nearest(cells: Array[Vector2i], to: Vector2i) -> Vector2i:
-	var best := cells[0]
-	for cell in cells:
-		if (cell - to).length_squared() < (best - to).length_squared():
-			best = cell
-	return best
 
 
 ## A fixed die for a cell (0..1), one for each `salt`: the same fire every
@@ -210,16 +174,3 @@ static func _dice(cell: Vector2i, salt: int) -> float:
 	n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
 	n = n ^ (n >> 16)
 	return float(n & 0xFFFF) / 65536.0
-
-
-## The flame a beam's cell burns with, by HEAT's die ("" for none).
-static func _heat(cell: Vector2i, heat: Array) -> String:
-	var die := _dice(cell, 3)
-	for step: Array in heat:
-		if die < float(step[0]):
-			return String(step[1])
-	return String(heat[-1][1])
-
-
-static func _jitter(cell: Vector2i, salt: int) -> int:
-	return int(floorf(_dice(cell, salt) * (JITTER * 2 + 1))) - JITTER

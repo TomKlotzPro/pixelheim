@@ -47,6 +47,8 @@ const DAY_LIGHT := [
 ]
 ## The shapes' colours: warm flame, a window's candle, cold magic.
 const FIRE := Color(1.0, 0.62, 0.3)
+## A burning house's: amber on ash, whose grey is near pink (it came out salmon).
+const BLAZE := Color(1.0, 0.62, 0.17)
 const LAMP := Color(1.0, 0.76, 0.45)
 const WINDOW := Color(1.0, 0.8, 0.5)
 const LANTERN := Color(1.0, 0.82, 0.58)
@@ -72,7 +74,7 @@ const FIRE_ENERGY := 0.55
 const HEARTH_ENERGY := 0.8
 ## A burning house's pools (PIX-285): fewer lights over it than it had
 ## flames, so each a little stronger.
-const BLAZE_ENERGY := 0.8
+const BLAZE_ENERGY := 0.48
 const TORCH_ENERGY := 0.7
 const WINDOW_ENERGY := 0.36
 const LANTERN_ENERGY := 0.3
@@ -258,7 +260,7 @@ static func reach(light: PointLight2D, radius: float) -> void:
 ## A burning house's light (PIX-327): a pool of fire light that flickers as
 ## a blaze does (`flicker`), harder than a lamp's.
 static func blaze(at: Vector2, radius: float) -> PointLight2D:
-	var light := make(at, radius, FIRE, BLAZE_ENERGY, true)
+	var light := make(at, radius, BLAZE, BLAZE_ENERGY, true)
 	light.set_meta("blaze", true)
 	return light
 
