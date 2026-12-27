@@ -12,12 +12,12 @@ class_name Crowd
 
 ## The ring round the festival's fire (Yards.FESTIVAL's bowl): its middle and
 ## how far off it they dance, how many of them, and a beat: an eighth of the
-## way round in the first of it, then a breath facing the fire.
+## way round in the first of it, then a breath on the spot (`ring_face`).
 const RING := Vector2(712, 452)
 const RING_WIDE := Vector2(36, 20)
 const DANCERS := 4
-const BEAT_S := 3.4
-const MOVING := 0.72
+const BEAT_S := 4.0
+const MOVING := 0.64
 ## The dance waits while the hero is this near to one of them.
 const RING_CLEAR := 26.0
 ## When the stalls of the other places, which have no keeper here, are open.
@@ -91,6 +91,16 @@ static func reached_on(npc: Dictionary) -> Array:
 static func ring_at(n: int, beats: float) -> Vector2:
 	var turn := floorf(beats) + smoothstep(0.0, MOVING, fposmod(beats, 1.0))
 	return RING + RING_WIDE * Vector2.from_angle(TAU * (n / float(DANCERS) + turn / 8.0))
+
+
+## Which way dancer `n` looks on the spot: at the fire, and by turns, two of
+## them at a time, once round themselves.
+static func ring_face(n: int, beats: float) -> String:
+	var to := RING - ring_at(n, beats)
+	var breath := inverse_lerp(MOVING, 1.0, fposmod(beats, 1.0))
+	if breath > 0.0 and (int(beats) + n) % 2 == 0:
+		to = to.rotated(floorf(breath * 5.0) * TAU / 4.0)
+	return Gait.dir_of(to)
 
 
 ## The dance as it stands, `delta` on: it waits for the hero at `feet` to be

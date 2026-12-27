@@ -554,7 +554,7 @@ func _physics_process(delta: float) -> void:
 
 
 ## Round the festival's fire with the others (Crowd's dance), the first of them
-## setting the pace; facing the fire between two steps.
+## setting the pace, and what they do on the spot between two steps.
 func _dance(delta: float) -> void:
 	if int(data["ring"]) == 0 and world.player != null:
 		Crowd.dance(delta, world.player.position)
@@ -563,7 +563,8 @@ func _dance(delta: float) -> void:
 	var step := position - _was
 	if step != Vector2.ZERO:
 		_step_dir = Gait.dir_of(step)
-	rest_face = Gait.dir_of(Crowd.RING - position)
+	rest_face = Crowd.ring_face(int(data["ring"]), Crowd.danced())
+	_look_left = 0.0
 
 
 ## A bout of their own work (folk.json's "task"), and the rest after it, in
