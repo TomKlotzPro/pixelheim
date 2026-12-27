@@ -24,7 +24,8 @@ FACINGS = ('front', 'side', 'back')
 TABLE, COLUMNS = {}, 0
 for _name, _n, _fps, _loop in (('idle', 4, 4, True), ('walk', 6, 10, True), ('give', 2, 6, False), ('sword', 5, 14, False),
                                ('bow', 4, 10, False), ('staff', 4, 10, False), ('drink', 2, 5, False),
-                               ('hurt', 2, 10, False), ('death', 4, 7, False), ('slam', 5, 14, False), ('roll', 4, 20, False), ('reach', 2, 6, False)):
+                               ('hurt', 2, 10, False), ('death', 4, 7, False), ('slam', 5, 14, False), ('roll', 4, 20, False), ('reach', 2, 6, False),
+                               ('throw', 4, 10, False)):
     TABLE[_name] = {'at': COLUMNS, 'frames': _n, 'fps': _fps, 'loop': _loop}
     COLUMNS += _n
 
@@ -89,6 +90,12 @@ FRONT = {
         _p(main=(0, -1), off=(0, -1), drop=5, head=(0, 2), feet=((-1, 0), (1, 1)), shut=True, tuck=True),
         _p(main=(-2, -1), off=(2, -1), drop=3, head=(0, 1), feet=((-1, 0), (1, 0)))],
     'reach': [_p(main=(-2, 2), off=(1, 0), drop=4, lean=-1, head=(0, 2), feet=((-1, 0), (1, 0)), angle=180), _p(main=(-4, -5), angle=180, lean=-1)],  # down to a thing, then up with it
+    # a full bucket: swung back, through, let go at the top of it, its last drops shaken out
+    'throw': [
+        _p(main=(-3, -2), off=(-4, -1), drop=2, lean=1, angle=180, over='o', feet=((-1, 0), (1, 0))),
+        _p(main=(2, -5), off=(-6, -4), drop=1, angle=270, over='mo', feet=((-1, 0), (1, 0))),
+        _p(main=(5, -3), off=(-5, -3), drop=1, angle=270, over='mo', feet=((-2, 0), (2, 0))),
+        _p(main=(4, -1), off=(-2, -2), drop=1, angle=270, over='m', feet=((-1, 0), (1, 0)))],
 }
 SIDE = {
     'idle': [_p(), _p(drop=1), _p(drop=1), _p(shut=True)],
@@ -133,6 +140,11 @@ SIDE = {
         _p(main=(8, -3), off=(8, -3), drop=6, lean=3, head=(1, 2), feet=((6, 1), (7, 1)), turn=3, shut=True, tuck=True),
         _p(main=(9, 2), off=(-5, -4), drop=4, lean=4, head=(1, 1), feet=((-5, 0), (4, 0)))],
     'reach': [_p(main=(9, 3), off=(-3, -1), drop=4, lean=3, head=(1, 2), feet=((-4, 0), (3, 0)), angle=0), _p(main=(9, -5), angle=0, lean=1)],
+    'throw': [
+        _p(main=(-7, -3), off=(-3, -3), drop=2, lean=-1, angle=215, feet=((-3, 0), (3, 0))),
+        _p(main=(5, -1), off=(4, -2), drop=2, lean=1, angle=-40, feet=((-4, 0), (4, 0))),
+        _p(main=(11, -8), off=(9, -7), lean=3, angle=15, feet=((-5, 0), (5, 0))),
+        _p(main=(9, -4), off=(3, -2), lean=2, angle=-20, feet=((-3, 0), (4, 0)))],
 }
 
 # From behind, everything is the front turned round, but a blow goes away from us: up the picture. (Written as the front
@@ -154,7 +166,12 @@ BACK = dict(FRONT, sword=[
     _p(main=(5, -20), off=(-5, -20), drop=-4, angle=90, over='mo', feet=((-1, 5), (1, 4))),
     _p(main=(5, -14), off=(-5, -14), drop=1, angle=90, over='mo', feet=((-2, 0), (2, 0))),
     _p(main=(5, -13), off=(-5, -13), drop=2, angle=90, over='mo', feet=((-2, 0), (2, 0))),
-    _p(main=(2, -3), angle=222, over='m')])
+    _p(main=(2, -3), angle=222, over='m')],
+    throw=[
+    _p(main=(-3, -1), off=(-3, -1), drop=2, lean=1, angle=225, over='o', feet=((-1, 0), (1, 0))),
+    _p(main=(1, -7), off=(-5, -6), drop=1, angle=90, over='mo', feet=((-1, 0), (1, 0))),
+    _p(main=(-1, -16), off=(1, -16), drop=-1, angle=90, feet=((-2, 0), (2, 0))),
+    _p(main=(-2, -7), off=(1, -4), angle=225, feet=((-1, 0), (1, 0)))])
 
 
 def action(column):

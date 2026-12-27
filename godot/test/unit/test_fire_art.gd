@@ -279,6 +279,61 @@ func test_a_fire_put_out_goes_and_its_ruin_smoulders() -> void:
 	assert_true(view.fires[0]["out"], "out")
 
 
+## The pail hangs from a hand in every frame of a hero who carries water, and
+## is flung: no two frames of the throw have it in the same place.
+func test_the_pail_is_in_hand_and_flung() -> void:
+	var rig := FigureArt.table(FigureArt.RIG)
+	for way: String in HeroArt.FACINGS:
+		for action: String in ["idle", "walk", "throw"]:
+			var seen := {}
+			for frame in int(rig[action]["frames"]):
+				var pail := HeroArt.pail(action + "_" + way, frame, true)
+				assert_false(pail.is_empty(), "%s %s %d" % [action, way, frame])
+				seen[pail] = true
+			if action == "throw":
+				assert_eq(seen.size(), int(rig[action]["frames"]), way)
+
+
+## Drowned, a fire goes a few flames at a time once the water has crossed, and
+## leaves the floor wet: a house walked into, and one that is not.
+func test_a_pail_of_water_puts_a_fire_out_in_fits() -> void:
+	var view: MapView = _night_of_ash(false).get_meta("view")
+	for ruin in [0, 8]:
+		var fire: Dictionary = view.fires[ruin]
+		var flames: Array = (fire["nodes"] as Array).filter(func(node: Node) -> bool: return node.has_meta("flame"))
+		var counts := {}
+		CampsLayer.douse_ruin(view, ruin, 0.6, Vector2((fire["rect"] as Rect2i).get_center() * CampsLayer.TILE))
+		for i in 14:
+			counts[flames.filter(func(node: Variant) -> bool: return is_instance_valid(node) and node.visible).size()] = true
+			await wait_seconds(0.1)
+		assert_has(counts, flames.size(), "the water crosses first")
+		assert_has(counts, 0, "then all of them are out")
+		assert_gt(counts.size(), 3, "a few at a time")
+		var under: Node = view.ground if ruin == 0 else view.actors
+		var wet := under.get_children().filter(func(node: Node) -> bool: return node is AnimatedSprite2D and node.sprite_frames == ItemIcons.effect("wet"))
+		assert_eq(wet.size(), 1, "the floor wet")
+
+
+## The lawns burn by the walls and further downwind than up, never a road, and
+## are green again the day the houses stand.
+func test_the_lawns_are_burnt_until_the_houses_stand_again() -> void:
+	var grid: Dictionary = MapData.load_tiered("town", [], 1).grid
+	var burnt := ScorchedLawns.burnt(grid, Town.ruins([]))
+	assert_gt(burnt.size(), 80)
+	for cell: Vector2i in burnt:
+		assert_has(ScorchedLawns.GROWN, grid[cell], str(cell))
+	assert_true(ScorchedLawns.burnt(grid, [] as Array[Dictionary]).is_empty())
+	var meadow := {}
+	for y in range(-20, 30):
+		for x in range(-20, 30):
+			meadow[Vector2i(x, y)] = "grass"
+	var one: Array[Dictionary] = [{"rect": Rect2i(0, 0, 6, 5)}]
+	var round_it := ScorchedLawns.burnt(meadow, one)
+	var east := round_it.keys().filter(func(cell: Vector2i) -> bool: return cell.x > 5 and round_it[cell] > 0.0).size()
+	var west := round_it.keys().filter(func(cell: Vector2i) -> bool: return cell.x < 0 and round_it[cell] > 0.0).size()
+	assert_gt(east, west * 2)
+
+
 ## PIX-571: a spent puff thinned to a chequer, every other pixel, and stood
 ## over each chimney as a grey chequered square the size of a cell. The smoke
 ## frays by a grain of its own, toward its rim and as it thins, and no chequer

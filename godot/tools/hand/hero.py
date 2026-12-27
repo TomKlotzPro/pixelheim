@@ -3,6 +3,7 @@ import json
 import math
 import os
 import arms
+import pail
 import rig
 from kit import *
 
@@ -505,6 +506,7 @@ def facts():
         'blow': arms.BLOWS,
         'lantern': {f: [hung(rig.pose(f, i)) for i in range(rig.COLUMNS)] for f in rig.FACINGS},
         'lantern_first': ['side'],
+        'pail': {f: [pail.held(rig.pose(f, i)) for i in range(rig.COLUMNS)] for f in rig.FACINGS},
         'swap': {'skin': hexes('skin', 'tan', 'umber', 'cocoa'), 'hair': hexes('chestnut', 'hair', 'jet', 'straw', 'silver'),
                  'gloves': hexes('skin'), 'boots': hexes('boot'), 'metal': hexes('stone')},
         'bodies': ['body_' + n for n in wardrobe()],
@@ -527,4 +529,5 @@ if __name__ == '__main__':
             head(name + after, bare(style=style), helm(name))
     grid(os.path.join(HERE, 'hand'), arms.layer(sip))
     arms.draw_all(HERE)
+    grid(os.path.join(HERE, 'pail'), pail.strip())
     facts()

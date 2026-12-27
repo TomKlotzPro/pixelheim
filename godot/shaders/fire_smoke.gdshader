@@ -26,6 +26,9 @@ uniform float swell = 1.0;
 uniform float soot = 0.0;
 uniform float density = 1.0;
 uniform bool by_hour = false;
+// How much of the fire under it a burning house's smoke shows: orange on the
+// undersides of its low puffs, going out as they climb.
+uniform float lit_below = 0.0;
 // Pixels of the quad above the plume's top, so a puff's round top isn't cut
 // flat by the quad's edge (a chimney's thread, PIX-523); the climb is
 // source.y less this.
@@ -39,6 +42,7 @@ const vec3 BODY = vec3(0.518, 0.494, 0.529);
 const vec3 SHADOW = vec3(0.349, 0.337, 0.322);
 const vec3 GOLD = vec3(1.0, 0.8, 0.52);
 const vec3 MOONLIT = vec3(0.74, 0.82, 0.96);
+const vec3 FIRELIT = vec3(0.95, 0.42, 0.18);
 
 float hash(float n) {
 	return fract(sin(n * 127.1 + seed * 311.7) * 43758.5453);
@@ -95,6 +99,9 @@ void fragment() {
 			tone = mix(tone, tone * GOLD * 1.35, low * (side < -0.35 ? 0.9 : 0.35));
 			tone = mix(tone, MOONLIT * 0.8 * dot(tone, vec3(1.0)) / dot(BODY, vec3(1.0)), 0.75 * clamp(sun.w, 0.0, 1.0));
 		}
+		// Under each roll of it, by how low it still is.
+		float under = clamp(off.y / rim * 0.9 + 0.2 + 0.4 * (grain - 0.5), 0.0, 1.0);
+		tone += FIRELIT * lit_below * floor(under * 3.0 + 0.5) / 3.0 * (1.0 - smoothstep(0.05, 0.75, life));
 		smoke = vec4(tone, min(0.6 * mix(0.5, 1.0, left) * max(thick, 0.6) * density, 0.9));
 		youngest = life;
 	}

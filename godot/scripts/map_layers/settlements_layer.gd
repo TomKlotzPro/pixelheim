@@ -23,6 +23,7 @@ const SMOKE := {
 	"forge": {"swell": 0.95, "soot": 1.0, "density": 1.35, "climb": 56},
 	"far": {"swell": 0.4, "soot": 0.0, "density": 1.0, "climb": 30},
 	"camp": {"swell": 0.5, "soot": 0.0, "density": 1.0, "climb": 40},
+	"ruin": {"swell": 0.7, "soot": 0.35, "density": 2.4, "climb": 72},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
 ## and its warmth pooled on the ground about its foot (from its cell's top
