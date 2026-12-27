@@ -52,7 +52,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | bestiary plates | `tools/beasts/draw.py [names]` | `ui/book/beasts/` | `CodexScreen` |
 | chapter plates | `tools/plates/ash.py`, `iron.py`, `sea.py` | `ui/book/plates/` | `ChapterScreen` |
 | ledgers' pictures | `tools/ledgers/*.py` | `ui/book/ledger/` | `LedgerScreen` |
-| the opening | all eight scripts of `tools/opening/` (below), then `pack.py` | `ui/opening/` | `StoryPicture` |
+| the opening | all ten scripts of `tools/opening/` (below), then `pack.py` | `ui/opening/` | `StoryPicture` |
 | the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py`; the name, `name.py` | `title/` | `TitlePicture`, `TitleScreen` |
 | flames | `tools/fire.py` | `fire/` | `FireArt` |
 
@@ -152,9 +152,9 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - A face is 64x64, a function in a `CAST` of `tools/portraits/`, named after the villager's `sprite`, or the `id` of a talker with no small figure. `<sprite>-2` is a second mood. The README there says how to draw one.
 - `doll_art.py` is the hero's face everywhere: after it, run `hud_art.py` and `first_art.py`.
 - A chapter's plate is 184x136.
-- A painting of the opening is 480x270. A 16:9 screen shows its middle 427 columns and last 240 rows, and the strip of words covers the last 38. `pack.py` refuses more than 400 KB in all.
-- The opening is eight scripts (`rooftops`, `summit`, `road`, `maren`, `supper`, `climb`, `chain`, `eye`), each painting into folders of `tools/opening/` that git ignores.
-- **Run all eight before `pack.py`** (90 seconds): it takes out of the game every picture whose folder isn't there.
+- A painting of the opening is 480x270. A 16:9 screen shows its middle 427 columns and last 240 rows, and the strip of words covers the last 38. The opening's keep under 400 KB, the endings' two under 100 (`test_opening_score`).
+- The opening is eight scripts (`rooftops`, `summit`, `road`, `maren`, `supper`, `climb`, `chain`, `eye`) and the endings two (`home`, `dawn`), each painting into folders of `tools/opening/` that git ignores.
+- **Run all ten before `pack.py`** (two minutes): it takes out of the game every picture whose folder isn't there.
 - Once painted, `preview.py` lays a picture together without the game: `preview.py 4 3 OUT.png` is the fourth at its third second, the title's `preview.py night OUT.png` its night.
 
 ## What stands, hides and moves

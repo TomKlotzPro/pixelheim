@@ -199,7 +199,7 @@ def scarf(f, k=8):
     p = Pic(80, 44); t = f / k * 2 * math.pi
     for y0, long, w, rise, late, dark in ((27, 42, 7, -5, 1.9, 1), (22, 62, 9, 3, 0, 0)):
         cols = {}
-        for i in range(long): s = i / long; a = s * 6.6 - t - late; y = y0 - rise * s ** 1.3 * 2 + (1 + 5.4 * s) * math.sin(a) * min(1, s * 4); wide = w * (.8 + .3 * math.sin(min(1, s * 1.4) * math.pi * .6)); cols[77 - i] = (round(y - wide / 2), round(y + wide / 2), math.cos(a), s)
+        for i in range(long): s = i / long; a = s * 6.6 - t - late; y = y0 - rise * s ** 1.3 * 2 + (1 + 5.4 * s) * math.sin(a) * min(1, s * 4); wide = w * (.8 + .3 * math.sin(min(1, s * 1.4) * math.pi * .6)); cols[77 - i] = (round(y - wide / 2) + max(0, 6 - i), round(y + wide / 2), math.cos(a), s)
         m = {(x, y) for x, (a, b, *_) in cols.items() for y in range(a, b)}; end = min(cols); a, b = cols[end][:2]; m |= {(end - 1 - i, y) for y in range(a, b, 3) for i in range(3)} | {(end - 1 - i, y + 1) for y in range(a, b - 1, 3) for i in range(3)}; p.put({q for q in near(m) if q[0] < 78}, INK); p.put(m, SCARF[1 + dark])
         for x, (a, b, c, s) in cols.items():
             for y in range(a, b): j, l = y - a, b - 1 - y; p.px[x, y] = SCARF[min(4, (0 if j < 2 and c > .1 else 1 if l > 2 else 2) + (0 if c > -.2 else 1) + dark)]
@@ -209,8 +209,10 @@ SEAT = (124, RIDGE)
 if __name__ == '__main__':
     out = HERE + '/8/'; os.makedirs(out, exist_ok=True); V = village(); R = roof(); c = courier(); R.lay(c, SEAT[0] - 48, SEAT[1] - 84 - 3); L = [sky(), far(), V, R]; D = (.04, .12, .4, 1); S = []
     def add(name, sh, frames, at, over, **k): save(sh, out + name + '.png'); S.append({'file': name + '.png', 'frames': frames, 'at': list(at), 'depth': k.pop('depth', D[over]), 'over': over, **k})
-    x, y = 146, 112; add('sixth', sheet([only(L[1], q, x - 14, y - 14, 28, 28) for q in [copy(L[1]) for _ in range(2)] for n in [spill(q, x, y, 11 + 2 * (len(S) == 0), 'ffb060')] for _ in [q.put(box(x - 1, y - 1, 2, 3), GLOW[0])]]), 2, (x - 14, y - 14), 1, on=7.2, fps=5, loop=True, only='stay')
-    add('dragon', sheet([dragon(i) for i in range(8)]), 8, (88, -12), 1, depth=.3, beat=[1.5, .17, .17, .17, .17, .17, .17, .17], path=[[62, -28, 0], [90, -28, 5], [118, -25, 10.4]])
+    x, y = 146, 112; lamp = []                                                     # the one more, up on the mountain
+    for r in (13, 11): q = copy(L[1]); spill(q, x, y, r, 'ffb060'); q.put(box(x - 1, y - 1, 2, 3), GLOW[0]); lamp.append(only(L[1], q, x - 14, y - 14, 28, 28))
+    add('sixth', sheet(lamp), 2, (x - 14, y - 14), 1, on=7.2, fps=5, loop=True, only='stay')
+    add('dragon', sheet([dragon(i) for i in range(8)]), 8, (88, -12), 1, depth=.3, beat=[1.5, .17, .17, .17, .17, .17, .17, .17], path=[[-6, -26, 0], [108, -28, 7.4], [130, -25, 11]])
     add('windows', windows(V, 8), 8, (0, 124), 2, on=.5, beat=[1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 9]); add('five', five(V), 6, (268, 160), 2, on=0, beat=[1.2, 1.2, 1.2, 1.2, 1.2, 9])
     grey = 'e8b0ac b888ac 8c70a2 6c5c98 544c88 443f7a'.split(); add('smoke', smoke(40, 70, 8, grey, 1, -14, 5.6), 8, (24, 76), 3, fps=5); add('smoke_far', smoke(26, 42, 8, grey, 4, -9, 3.2), 8, (450, 96), 2, fps=5)
     add('scarf', sheet([scarf(i) for i in range(8)]), 8, (SEAT[0] - 86, SEAT[1] - 75), 3, fps=8); add('cat', sheet([cat(i / 8) for i in range(8)] + [cat(0, -1)]), 9, (SEAT[0] + 30, SEAT[1] - 34), 3, beat=[.5, .16, .2, .16, .3, .16, .2, .16, 1.4])

@@ -16,13 +16,14 @@ uniform float dark = 0.0;
 uniform float nearer = 0.0;
 uniform vec3 night = vec3(0.02);
 // As far as the scarf reaches round the hero, in screens' heights.
-const float SCARF = 0.075;
+const float SCARF = 0.055;
 
 void fragment() {
 	vec2 at = hero + (SCREEN_UV - hero) / (1.0 + 0.12 * nearer);
 	float far = length((at - hero) * vec2(wide, 1.0));
 	vec3 seen = to_display(texture(screen, at).rgb);
-	float red = smoothstep(0.1, 0.25, seen.r - max(seen.g, seen.b)) * (1.0 - step(SCARF, far));
+	// Red cloth, not the warm of sand or of lamplight on stone.
+	float red = smoothstep(0.44, 0.36, seen.g / max(seen.r, 0.01)) * smoothstep(0.7, 0.85, seen.b / max(seen.g, 0.01)) * (1.0 - step(SCARF, far));
 	vec3 grey = dot(seen, vec3(0.3, 0.59, 0.11)) * vec3(0.8, 0.85, 0.97);
 	seen = mix(seen, grey, gone * (1.0 - red));
 	float edge = mix(2.1, -0.5, dark);

@@ -118,13 +118,13 @@ func _stand(one: Dictionary, x: float, ground: float, names: float) -> void:
 	sprite.play(Figures.pick(sprite.sprite_frames, "walk", "down"))
 	sprite.scale = Vector2.ONE * Book.PX
 	sprite.position = (Vector2(x / Book.PX - one["aside"], ground / Book.PX - FigureArt.feet(spec))).round() * Book.PX
-	_in(sprite, 0.07)
+	_in(sprite, 0.05)
 	var name := Book.ink("\n".join(one["name"]), _px(), UiStyle.INK)
 	name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name.add_theme_constant_override("line_spacing", -3)
 	name.position = Vector2(roundf(x - one["wide"] / 2.0), names)
 	name.size.x = one["wide"]
-	_write(name, 0.05)
+	_write(name, 0.04)
 
 
 # ---- who stands where ------------------------------------------------------------

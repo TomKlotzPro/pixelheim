@@ -23608,11 +23608,11 @@ msgstr "départ"
 msgid "the first night (tutorial)"
 msgstr "la première nuit (tutoriel)"
 
-#: scripts/cutscene.gd
+#: scripts/credits_page.gd
 msgid "next"
 msgstr "suivant"
 
-#: scripts/cutscene.gd
+#: scripts/credits_page.gd
 msgid "skip"
 msgstr "passer"
 

@@ -153,8 +153,8 @@ func on_player_died() -> void:
 	# A fall on the Night of Bells wakes in the inn's doorway, the beat set
 	# out again.
 	if world.night.running():
-		world.night.hero_fell()
 		fall.open()
+		world.night.hero_fell()
 		return
 	await fall.close()
 	# Defeat is forgiving: wake at the inn, healed, purse intact.

@@ -35,8 +35,8 @@ func _ready() -> void:
 	for what: String in ["gone", "dark", "nearer"]:
 		(material as ShaderMaterial).set_shader_parameter(what, 0.0)
 	(material as ShaderMaterial).set_shader_parameter("night", Vector3(UiStyle.NIGHT.r, UiStyle.NIGHT.g, UiStyle.NIGHT.b))
-	# Each is shown again by its own update, once the hero is on their feet.
-	for words: Control in [world.messages.log_box, world.messages.message_box, world.hud.nameplate, world.interaction.prompt.prompt_label]:
+	# Their own update shows them again, once the hero is on their feet.
+	for words: Control in [world.messages.log_box, world.messages.message_box, world.hud.nameplate, world.hud.arrow, world.interaction.prompt.prompt_label]:
 		if words != null:
 			words.hide()
 	_process(0.0)
@@ -55,16 +55,25 @@ func _process(_delta: float) -> void:
 func close() -> void:
 	_go({"dark": 1.0}, CLOSES_S)
 	await get_tree().create_timer(CLOSES_S, false).timeout
+	_hear()
 
 
 ## The colours back, out of whatever dark there is.
 func open() -> void:
+	_hear()
 	# A harness run's picture is taken at once (Crossing._fades).
 	if world.harness and not HarnessFlags.given().has("fades"):
 		queue_free()
 		return
 	_go({"gone": 0.0, "dark": 0.0, "nearer": 0.0}, OPENS_S)
 	_ease.chain().tween_callback(queue_free)
+
+
+## The log and the plate shown before the waking's line is written on them:
+## written on while hidden, they were drawn a frame at no size of theirs.
+func _hear() -> void:
+	world.messages.log_box.show()
+	world.messages.message_box.show()
 
 
 func _go(to: Dictionary, seconds: float) -> void:

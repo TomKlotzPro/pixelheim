@@ -507,6 +507,9 @@ func _run(step: Dictionary) -> void:
 			if _placed and not _passing:
 				world.fx.skills.play(step["strip"], null, _px(step["cell"]))
 		"fade":
+			# The scene's last dark takes the strip and its words with it.
+			if strip != null and is_same(step, steps[-1]):
+				_raise_strip(0)
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
 			if step.has("t"):

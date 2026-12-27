@@ -120,7 +120,7 @@ All but the last are in `assets/data/`.
 ## A scene
 
 - A scene is a list of steps in `story.json`, each a kind of `Cutscene.KINDS`. `world.stage.play_story(id)` plays it, once a hero.
-- It plays on the game's own maps: a `world` stage with its `map` and its `hour`. Only the opening is painted.
+- It plays on the game's own maps: a `world` stage with its `map` and its `hour`. Only the opening is painted, and the end of each ending: two more of the same paintings (`8`, `9`; a sheet marked `only` shows in one ending alone) with the credits between them.
 - **It is cut to its music.** `t` is the second of the theme a step runs at, `on` the phrase it lands on, measured in `paid_music.json`. A cut moves with its phrase (`test_story_scores`, `test_opening_score`).
 - A new kind of step reads its movement off the scene's clock, so a slow frame never parts it from the music.
 - A line stays for its `hold`, or longer, until it is typed and read: a French line too long pushes what follows off its phrase.
