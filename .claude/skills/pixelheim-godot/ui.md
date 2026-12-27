@@ -89,7 +89,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 
 - `LAMP`, the red ink, is what's chosen or can't be paid, `GAIN` what gets better, `FINE` and `EPIC` a thing's rarity.
 - `test_ui_kit` holds the contrast at 4.5 on the paper and the ribbon: a new pair of colours goes in it.
-- The pixel face is for PIXELHEIM (`logo_font`) and the letters on keycaps. Everything read is Alegreya, cut by `tools/type_cut.py`: never edit a font file. `test_type` names a letter the face lacks.
+- The pixel face is for the letters on keycaps. PIXELHEIM is a drawing (`TitleScreen.lettering`, `tools/title/name.py`, then `splash.py` and `favicon.py`). Everything read is Alegreya, cut by `tools/type_cut.py`: never edit a font file. `test_type` names a letter the face lacks.
 - Type straight quotes: the face prints them as a printer's.
 - A stat is its icon, its whole word and its value, never a line of « DEF 46 ». Total defence is « Armour » with the `armor` icon, not the defence stat's shield: they are two numbers.
 

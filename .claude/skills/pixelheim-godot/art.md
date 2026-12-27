@@ -53,7 +53,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | chapter plates | `tools/plates/ash.py`, `iron.py`, `sea.py` | `ui/book/plates/` | `ChapterScreen` |
 | ledgers' pictures | `tools/ledgers/*.py` | `ui/book/ledger/` | `LedgerScreen` |
 | the opening | all eight scripts of `tools/opening/` (below), then `pack.py` | `ui/opening/` | `StoryPicture` |
-| the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py` | `title/` | `TitlePicture` |
+| the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py`; the name, `name.py` | `title/` | `TitlePicture`, `TitleScreen` |
 | flames | `tools/fire.py` | `fire/` | `FireArt` |
 
 The menus' own pictures (`book_art.py` and its like) are in `ui.md`.

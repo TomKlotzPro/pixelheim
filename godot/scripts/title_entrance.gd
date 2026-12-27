@@ -67,7 +67,7 @@ func _ready() -> void:
 	burst.spread = 180.0
 	burst.initial_velocity_min = 120.0
 	burst.initial_velocity_max = 420.0
-	burst.position = Vector2(640, logo.position.y + 36)
+	burst.position = logo.position + logo.size / 2.0
 	screen.add_child(burst)
 	flash = Sprite2D.new()
 	flash.texture = Lights.glow_texture(64, FLASH, 1.0, 12, true)

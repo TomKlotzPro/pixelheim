@@ -1,50 +1,34 @@
-# The game's icon (the web build's favicon and home-screen icon, the desktop
-# window's), drawn pixel by pixel on a 32x32 grid: the title's gold P in its
-# pixel type with the brown drop shadow, on the title's night with its moon,
-# a few stars and the grass. Writes godot/assets/icon.png at 16x (512 px), so
-# Godot's 128 px favicon is an exact 4x.
-#   python3 godot/tools/favicon.py        (needs Pillow)
-import os
+"""The game's icon (the web build's favicon and home-screen icon, the desktop window's): the name's own P, cut in gold (title/name.py), on the title's night with its moon, over the courier's hill.
+Drawn on a 64x64 grid, written at 8x (512 px), so Godot's 128 px favicon is an exact 2x.
+`python3 godot/tools/favicon.py` writes godot/assets/icon.png. Needs Pillow."""
+import os, sys
 from PIL import Image
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
-H = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
-NIGHT, SKY, MOON, MOON_DIM, STAR = H("0b1026"), H("1b1d3f"), H("f4ecd0"), H("c9c0a3"), H("cfc8b0")
-GOLD, GOLD_LIGHT, SHADOW = H("f2c14e"), H("ffe08a"), H("5e3b1d")
-GRASS, GRASS_DARK = H("8aa84e"), H("5f7a32")
-im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-px = im.load()
-for y in range(32):
-    for x in range(32):
-        # Rounded corners: two pixels cut at each.
-        corner = (x < 2 or x > 29) and (y < 2 or y > 29)
-        if corner and (min(x, 31 - x) + min(y, 31 - y)) < 2:
-            continue
-        px[x, y] = NIGHT if y < 10 else SKY if y < 26 else GRASS
-for x in range(32):
-    if px[x, 26][3]:
-        px[x, 26] = GRASS_DARK if x % 3 == 0 else GRASS
-# The moon, top right, with a darker crater.
-for y in range(3, 10):
-    for x in range(21, 28):
-        if (x - 24) ** 2 + (y - 6) ** 2 <= 10:
-            px[x, y] = MOON
-px[23, 5] = MOON_DIM; px[25, 7] = MOON_DIM
-for x, y in [(4, 4), (11, 2), (16, 6), (8, 8), (28, 13)]:
-    px[x, y] = STAR
-# The title's P (Press Start 2P), twice size, shadowed two pixels down-right.
-P = ["XXXXXX..", "XX...XX.", "XX...XX.", "XX...XX.", "XXXXXX..", "XX......", "XX......"]
-ox, oy = 7, 10
-for dx, dy, color in [(2, 2, SHADOW), (0, 0, GOLD)]:
-    for r, row in enumerate(P):
-        for c, ch in enumerate(row):
-            if ch == "X":
-                for sy in range(2):
-                    for sx in range(2):
-                        px[ox + c * 2 + sx + dx, oy + r * 2 + sy + dy] = color
-# A lit edge along the top of each stroke.
-for r, row in enumerate(P):
-    for c, ch in enumerate(row):
-        if ch == "X" and (r == 0 or P[r - 1][c] != "X"):
-            px[ox + c * 2, oy + r * 2] = GOLD_LIGHT
-            px[ox + c * 2 + 1, oy + r * 2] = GOLD_LIGHT
-im.resize((512, 512), Image.NEAREST).save(os.path.join(out, "icon.png"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE + '/title')
+from paint import PAL, rgb
+N, NIGHT = 64, 2  # the grid, and the night's row in the title's colours
+
+
+def main():
+    ink = lambda name: rgb(PAL[name][NIGHT]) + (255,)
+    im = Image.new('RGBA', (N, N))
+    hill = lambda x: 53 - round(4 * (1 - ((x - 40) / 40) ** 2))
+    for y in range(N):
+        for x in range(N):
+            if min(x, N - 1 - x) + min(y, N - 1 - y) < 4: continue  # its corners rounded
+            c = 'sky%d' % min(8, 1 + y // 7)
+            far = (x - 53) ** 2 + (y - 10) ** 2
+            if far <= 40: c = 'moon0' if far < 28 or x < 53 else 'moon1'
+            if y >= hill(x): c = 'hg%d' % (2 if y == hill(x) else 5 if y < hill(x) + 4 else 7)
+            im.putpixel((x, y), ink(c))
+    for x, y in ((51, 8), (55, 12), (50, 12), (56, 7)): im.putpixel((x, y), ink('moon2'))
+    for x, y in ((6, 8), (57, 30), (12, 26), (59, 40), (5, 36), (38, 5)): im.putpixel((x, y), ink('moon1'))
+    sheet = Image.open(HERE + '/../assets/title/name.png'); high = sheet.height // 4
+    for row in (0, 1):
+        p = sheet.crop((6, row * high + 6, 37, (row + 1) * high - 6))
+        im.alpha_composite(p, (13, 11))
+    im.resize((N * 8, N * 8), Image.NEAREST).save(HERE + '/../assets/icon.png', optimize=True)
+
+
+if __name__ == '__main__':
+    main()

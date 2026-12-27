@@ -1261,20 +1261,11 @@ func _shake(strength: float, seconds: float) -> void:
 	shake.tween_property(shaker, "position", Vector2.ZERO, 0.05)
 
 
-## PIXELHEIM slammed onto the dark with a flash: the game's logo, so in
-## the logo's pixel type as on the title (PIX-534 keeps it).
+## PIXELHEIM slammed onto the dark with a flash, cut as on the title.
 func _logo(hold: float) -> void:
-	var word := Label.new()
-	word.text = "PIXELHEIM"
-	word.add_theme_font_override("font", UiStyle.logo_font())
-	word.add_theme_font_size_override("font_size", 64)
-	word.add_theme_color_override("font_color", UiStyle.GOLD)
-	word.add_theme_color_override("font_outline_color", Color("140a03"))
-	word.add_theme_constant_override("outline_size", 14)
-	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	word.size = Vector2(VIEW.x, 80)
-	word.position = Vector2(0, VIEW.y / 2 - 50)
-	word.pivot_offset = word.size / 2
+	var word := TitleScreen.lettering()
+	word.position = ((VIEW - word.size) / 2.0).round()
+	word.pivot_offset = word.size / 2.0
 	front.add_child(word)
 	if not still:
 		var flash := _sheet(Color(1, 0.95, 0.85, 0.85))

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # The loading picture (PIX-296): the title's painting at its first second,
 # laid together from the layers the game draws it with (assets/title/, see
-# tools/title/pack.py), PIXELHEIM cut in gold over it to the pixel where
-# TitleScreen cuts it. So the desktop app's boot splash, the web page while
+# tools/title/pack.py), PIXELHEIM (tools/title/name.py) over it to the pixel
+# where TitleScreen hangs it. So the desktop app's boot splash, the web page while
 # the game arrives and a launch's first frame are one picture.
 #
 # It writes three files:
@@ -25,7 +25,7 @@ import json
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "title"))
@@ -35,7 +35,6 @@ ROOT = os.path.join(HERE, "..")
 PNG = os.path.join(ROOT, "assets", "splash.png")
 ROUND = os.path.join(HERE, "title", "round.png")
 SHELL = os.path.join(ROOT, "web", "shell.html")
-FONT = os.path.join(ROOT, "assets", "fonts", "press-start-2p.woff2")
 DESK = os.path.join(ROOT, "assets", "ui", "desk")
 VIEW = (1280, 720)
 # The painting's pixels on the canvas, and its corner there (TitlePicture._fit).
@@ -43,11 +42,8 @@ PX = 3
 AT = ((VIEW[0] - pack.SIZE[0] * PX) // 2, (VIEW[1] - pack.SIZE[1] * PX) // 2)
 # The sun in a window's glass, the pixel and the one under it (TitlePicture.SUN).
 SUN = ("fff6cf", "ffd98a")
-# The near-black round the name's letters, the font's pixels as Godot draws
-# them (it cuts a bitmap letter's outline its own way): read off a frame of
-# the title, column and row.
-RIM = {"P": "21 31 41 42 25 35 45", "I": "21 51 22 23 24", "X": "40 02 34 45 46", "E": "21 31 41 51 24 34 44",
-       "L": "", "H": "40 41 24 34 44 45 46", "M": "23 43 24 44 45 46"}
+# Where the name hangs (TitleScreen.LOGO_AT), on the painting's own pixels.
+NAME_AT = (274, 24)
 # The page's words (PIX-517), in the game's voice; French in the house style
 # (U+202F before : ; ! ?). The page's own cut of Alegreya has Latin-1, the
 # dashes and the ellipsis.
@@ -114,28 +110,12 @@ def painting():
 
 
 def logo(canvas):
-    """PIXELHEIM as TitleScreen._logo cuts it: a block of letters stepping
-    back into dark bronze, a rim of near-black under it, the gold face with
-    its first thirty rows lighter. One of the font's pixels is eight of the
-    canvas."""
-    pen = ImageDraw.Draw(canvas)
-    font = ImageFont.truetype(FONT, 8)
-
-    def cell(index, x, y, drop, color, rows=8):
-        left, top = 336 + index * 68 + x * 8, 84 + drop + y * 8
-        pen.rectangle((left, top, left + 7, top + rows - 1), fill=color)
-    for index, char in enumerate("PIXELHEIM"):
-        mask = Image.new("L", (8, 8), 0)
-        ImageDraw.Draw(mask).text((0, 0), char, font=font, fill=255)
-        lit = [(x, y) for x in range(8) for y in range(8) if mask.getpixel((x, y)) > 127]
-        for at in RIM[char].split():
-            cell(index, int(at[0]), int(at[1]), 8, "#140a03")
-        for drop, color in ((8, "#4a2408"), (6, "#4a2408"), (4, "#8a4f14"), (2, "#8a4f14"), (0, "#f2c14e")):
-            for x, y in lit:
-                cell(index, x, y, drop, color)
-        for x, y in lit:
-            if y < 4:
-                cell(index, x, y, 0, "#ffe08f", min(8, 30 - y * 8))
+    """PIXELHEIM as TitleScreen.lettering lays it: its block, then its gold."""
+    sheet = Image.open(os.path.join(pack.TITLE, "name.png")).convert("RGBA")
+    high = sheet.height // 4
+    for row in (0, 1):
+        word = sheet.crop((0, row * high, sheet.width, (row + 1) * high)).resize((sheet.width * PX, high * PX), Image.NEAREST)
+        canvas.paste(word, NAME_AT, word)
 
 
 def scene():
