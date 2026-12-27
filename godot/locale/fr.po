@@ -12880,6 +12880,98 @@ msgstr "On m'a annoncé votre mort. J'ai dit : attendez deux minutes."
 msgid "You're allowed to step out of the way? Nobody said."
 msgstr "Ah, on a le droit d'esquiver ? Personne ne m'avait prévenu."
 
+#: assets/data/crowd.json
+msgid "Every morning I count the buckets. There's always one more than I can carry."
+msgstr "Chaque matin, je compte les seaux. Il y en a toujours un de trop pour mes bras."
+
+#: assets/data/crowd.json
+msgid "Everything on this table is hot, sweet or both."
+msgstr "Sur cette table, tout est chaud, sucré, ou les deux."
+
+#: assets/data/crowd.json
+msgid "Feel that. That's a whole winter of somebody's evenings."
+msgstr "Touchez-moi ça. C'est tout un hiver de veillées."
+
+#: assets/data/crowd.json
+msgid "Fresh? It was swimming yesterday. It wasn't keen on coming, either."
+msgstr "Frais ? Hier encore, il nageait. Et il n'avait aucune envie de venir."
+
+#: assets/data/crowd.json
+msgid "I know four tunes. After dark there are nine."
+msgstr "Je connais quatre airs. Une fois la nuit tombée, neuf."
+
+#: assets/data/crowd.json
+msgid "I only came in for one. That was at noon."
+msgstr "Je n'entrais que pour un verre. C'était à midi."
+
+#: assets/data/crowd.json
+msgid "I read the board every day. Somebody has to know what everybody else is doing."
+msgstr "Je lis le panneau tous les jours. Il faut bien que quelqu'un sache ce que font les autres."
+
+#: assets/data/crowd.json
+msgid "I smell of fish. You get used to it. Everybody else has moved to that end."
+msgstr "Je sens le poisson. On s'y fait. Les autres ont tous choisi l'autre bout."
+
+#: assets/data/crowd.json
+msgid "I'm letting them finish. It's been since breakfast."
+msgstr "J'attends la fin de la phrase. Depuis le petit déjeuner."
+
+#: assets/data/crowd.json
+msgid "I'm not asleep. I'm listening to the fire, and it's a long story."
+msgstr "Je ne dors pas. J'écoute le feu, et c'est une longue histoire."
+
+#: assets/data/crowd.json
+msgid "I'm up at three to light the ovens. I'm going home after this one. And one more."
+msgstr "À trois heures, j'allume les fours. Après celui-ci, je rentre. Enfin, après le suivant."
+
+#: assets/data/crowd.json
+msgid "I've told this one twice today. It was better the second time."
+msgstr "Celle-là, je l'ai racontée deux fois aujourd'hui. Elle était meilleure la seconde."
+
+#: assets/data/crowd.json
+msgid "Mind your feet. Mine have stopped listening."
+msgstr "Attention à vos pieds. Les miens n'écoutent plus."
+
+#: assets/data/crowd.json
+msgid "No buckets today. I hardly know what to do with my arms."
+msgstr "Pas de seaux aujourd'hui. Je ne sais plus quoi faire de mes bras."
+
+#: assets/data/crowd.json
+msgid "One pie each. Two if nobody's looking, and I never look."
+msgstr "Une tourte par personne. Deux si personne ne regarde, et je ne regarde jamais."
+
+#: assets/data/crowd.json
+msgid "Seven's lava. It was only hot until yesterday."
+msgstr "Le sept, c'est de la lave. Hier encore, c'était juste chaud."
+
+#: assets/data/crowd.json
+msgid "Somebody else carried this one to the table. That's the whole of the pleasure."
+msgstr "Celui-ci, quelqu'un d'autre l'a porté jusqu'à la table. Tout le plaisir est là."
+
+#: assets/data/crowd.json
+msgid "That was the last bucket. It's always the last one until somebody has a bath."
+msgstr "C'était le dernier seau. C'est toujours le dernier, jusqu'à ce que quelqu'un prenne un bain."
+
+#: assets/data/crowd.json
+msgid "The carrots are this morning's. The gossip's a day old, and free."
+msgstr "Les carottes sont de ce matin. Les potins sont d'hier, et gratuits."
+
+#: assets/data/crowd.json
+msgid "The chestnuts are hot. I've been checking them one by one since noon."
+msgstr "Les châtaignes sont chaudes. Je les vérifie une par une depuis midi."
+
+#: assets/data/crowd.json
+msgid "The dark loaves are rye. The very dark ones are a mistake, and half price."
+msgstr "Les pains bruns sont au seigle. Les très bruns sont une erreur, et à moitié prix."
+
+#: assets/data/crowd.json
+msgid "The stew's the same as yesterday's. The very same. It's had time to think."
+msgstr "Le ragoût est le même qu'hier. Exactement le même. Il a eu le temps de réfléchir."
+
+#: assets/data/crowd.json
+msgid "We're not arguing. We're agreeing, loudly."
+msgstr "On ne se dispute pas. On est d'accord, mais fort."
+
 #: assets/data/depths.json
 msgid "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners."
 msgstr "Une porte de fer noir dans la roche, sous le sommet, tiède au toucher. Quelque part derrière, quelque chose de très grand ronchonne à propos des coins."

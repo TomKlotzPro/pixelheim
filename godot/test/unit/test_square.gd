@@ -18,6 +18,11 @@ const OTHER_DAY := 3
 ## The paces of a whole round of every wanderer's loop: four beats a pace,
 ## loops of one to four cells (Npcs.pace_offset).
 const BEATS := 48
+## The hours the crowd changes over a day (Crowd): early, noon and late in
+## the afternoon; the dusk everyone gathers at while the stalls close, and
+## once they have.
+const BY_DAY := [420, 720, 990]
+const BY_DUSK := [1050, 1170]
 
 
 func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
@@ -38,32 +43,37 @@ func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 			var said := "age %d, %s day" % [age, kind]
 			var wrong := {}
 			# By day the wanderers pace their loops (not on a festival).
-			for beat in BEATS if not festival else 0:
-				var stood: Array[Dictionary] = []
-				for npc: Dictionary in folk:
+			for minute: int in BY_DAY if not festival else []:
+				var about := _about(folk, minute)
+				for beat in BEATS:
+					var stood: Array[Dictionary] = []
+					for npc: Dictionary in about:
+						var at := Vector2i(int(npc["x"]), int(npc["y"]))
+						if npc.get("wander", false):
+							at += Npcs.pace_offset(npc, Npcs.offsets_for(npc, map, still), beat)
+						stood.append({"id": npc["id"], "at": at, "npc": npc})
+					wrong.merge(_apart(stood, map, "pacing at %d h" % (minute / 60.0)))
+					if beat == 0:
+						wrong.merge(_closed(stood, map))
+			# At dusk, and all a festival day, they gather on the square.
+			var spots := Town.gathering_spots(map, Folk.still(_about(folk, BY_DUSK[0])))
+			assert_gte(spots.size(), wanderers.size(), "%s: a spot on the square for each of the %d wanderers" % [said, wanderers.size()])
+			for minute: int in BY_DUSK:
+				var gathered: Array[Dictionary] = []
+				for npc: Dictionary in _about(folk, minute):
 					var at := Vector2i(int(npc["x"]), int(npc["y"]))
 					if npc.get("wander", false):
-						at += Npcs.pace_offset(npc, Npcs.offsets_for(npc, map, still), beat)
-					stood.append({"id": npc["id"], "at": at})
-				wrong.merge(_apart(stood, map, "pacing"))
-			# At dusk, and all a festival day, they gather on the square.
-			var spots := Town.gathering_spots(map, still)
-			assert_gte(spots.size(), wanderers.size(), "%s: a spot on the square for each of the %d wanderers" % [said, wanderers.size()])
-			var gathered: Array[Dictionary] = []
-			for npc: Dictionary in folk:
-				var at := Vector2i(int(npc["x"]), int(npc["y"]))
-				if npc.get("wander", false):
-					at = spots[wanderers.find(npc)] if wanderers.find(npc) < spots.size() else at
-					# A figure's head rises into the cell above: there, over a
-					# crate or a stall, they read as standing in it.
-					if map.covered.has(at + Vector2i.UP):
-						wrong["gathered: %s's head over what is set out at %s" % [npc["id"], at + Vector2i.UP]] = true
-					# Nor behind it: they are what one comes to see.
-					if map.covered.has(at + Vector2i.DOWN):
-						wrong["gathered: %s behind what is set out at %s" % [npc["id"], at + Vector2i.DOWN]] = true
-				gathered.append({"id": npc["id"], "at": at})
-			wrong.merge(_apart(gathered, map, "gathered"))
-			wrong.merge(_closed(gathered, map))
+						at = spots[wanderers.find(npc)] if wanderers.find(npc) < spots.size() else at
+						# A figure's head rises into the cell above: there, over a
+						# crate or a stall, they read as standing in it.
+						if map.covered.has(at + Vector2i.UP):
+							wrong["gathered: %s's head over what is set out at %s" % [npc["id"], at + Vector2i.UP]] = true
+						# Nor behind it: they are what one comes to see.
+						if map.covered.has(at + Vector2i.DOWN):
+							wrong["gathered: %s behind what is set out at %s" % [npc["id"], at + Vector2i.DOWN]] = true
+					gathered.append({"id": npc["id"], "at": at, "npc": npc})
+				wrong.merge(_apart(gathered, map, "gathered at %d h" % (minute / 60.0)))
+				wrong.merge(_closed(gathered, map))
 			assert_eq(wrong.keys(), [], said)
 
 
@@ -221,19 +231,31 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 	return map
 
 
-## What is wrong with where `stood` ({id, at}) stand, `when` (pacing or
-## gathered), as keys: one on what is set out or off open ground, two
-## within a cell of each other.
+## Those of `folk` about at `minute` of the day: the crowd by its hours.
+static func _about(folk: Array, minute: int) -> Array:
+	return folk.filter(func(npc: Dictionary) -> bool: return not npc.has("hours") or Crowd.about(npc, minute))
+
+
+## What is wrong with where `stood` ({id, at, npc}) stand, `when` (pacing or
+## gathered), as keys: one on what is set out or off open ground, but on their
+## seat, two within a cell of each other, the ring round the fire kept whole
+## for who dances it.
 func _apart(stood: Array[Dictionary], map: MapData, when: String) -> Dictionary:
 	var wrong := {}
 	for i in stood.size():
-		var at: Vector2i = stood[i]["at"]
-		if not map.is_walkable(at) or map.covered.has(at):
-			wrong["%s: %s on %s" % [when, stood[i]["id"], at]] = true
-		for other: Dictionary in stood.slice(i + 1):
-			if _near(at, other["at"]):
-				wrong["%s: %s and %s" % [when, stood[i]["id"], other["id"]]] = true
+		var one: Dictionary = stood[i]["npc"]
+		for at: Vector2i in _cells(stood[i]):
+			if (not map.is_walkable(at) or map.covered.has(at)) and not one.has("seat"):
+				wrong["%s: %s on %s" % [when, stood[i]["id"], at]] = true
+			for other: Dictionary in stood.slice(i + 1):
+				if not (one.has("ring") and (other["npc"] as Dictionary).has("ring")) and _cells(other).any(func(cell: Vector2i) -> bool: return _near(at, cell)):
+					wrong["%s: %s and %s" % [when, stood[i]["id"], other["id"]]] = true
 	return wrong
+
+
+## The cells one of `_apart`'s takes: theirs, or all of the ring they dance.
+static func _cells(person: Dictionary) -> Array:
+	return Crowd.holds(person["npc"]).slice(1) if (person["npc"] as Dictionary).has("ring") else [person["at"]]
 
 
 ## The square's ways the `gathered` close, as keys: where its folk walk

@@ -12880,6 +12880,98 @@ msgstr ""
 msgid "You're allowed to step out of the way? Nobody said."
 msgstr ""
 
+#: assets/data/crowd.json
+msgid "Every morning I count the buckets. There's always one more than I can carry."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Everything on this table is hot, sweet or both."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Feel that. That's a whole winter of somebody's evenings."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Fresh? It was swimming yesterday. It wasn't keen on coming, either."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I know four tunes. After dark there are nine."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I only came in for one. That was at noon."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I read the board every day. Somebody has to know what everybody else is doing."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I smell of fish. You get used to it. Everybody else has moved to that end."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I'm letting them finish. It's been since breakfast."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I'm not asleep. I'm listening to the fire, and it's a long story."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I'm up at three to light the ovens. I'm going home after this one. And one more."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "I've told this one twice today. It was better the second time."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Mind your feet. Mine have stopped listening."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "No buckets today. I hardly know what to do with my arms."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "One pie each. Two if nobody's looking, and I never look."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Seven's lava. It was only hot until yesterday."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "Somebody else carried this one to the table. That's the whole of the pleasure."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "That was the last bucket. It's always the last one until somebody has a bath."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "The carrots are this morning's. The gossip's a day old, and free."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "The chestnuts are hot. I've been checking them one by one since noon."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "The dark loaves are rye. The very dark ones are a mistake, and half price."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "The stew's the same as yesterday's. The very same. It's had time to think."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "We're not arguing. We're agreeing, loudly."
+msgstr ""
+
 #: assets/data/depths.json
 msgid "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners."
 msgstr ""

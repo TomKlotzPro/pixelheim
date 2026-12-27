@@ -61,6 +61,16 @@ var keep_off := {}
 static var _rim: ShaderMaterial
 
 
+## Somebody seated (Crowd: the foot of their seat, in the map's pixels) is
+## drawn just before it, this much higher than standing for their hips to be
+## on it.
+const SEATED_RISE := 10
+
+
+func seated() -> bool:
+	return data.has("seat")
+
+
 static func rim_material() -> ShaderMaterial:
 	if _rim == null:
 		_rim = Juice.fighter_material()
@@ -83,13 +93,15 @@ func _ready() -> void:
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, Figures.lift(art) * size)
 	sprite.material = rim_material()
-	_facing = rest_face
-	sprite.play(Figures.pick(sprite.sprite_frames, "idle", rest_face))
+	if seated():
+		sprite.position.y -= SEATED_RISE + int(data.get("rise", 0))
+	_idle(rest_face)
 	# Offset the idle phase per villager so the square doesn't breathe in unison.
-	sprite.frame = Npcs.id_hash(data["id"]) % 2
-	add_child(EnemyDrawing.ground_shadow(sprite, size, sprite.position.y))
-	# Their feet block the street lamps' light (PIX-490).
-	add_child(NightShadowsLayer.occluder_of(NightShadows.FEET, NightShadows.FOLK))
+	sprite.frame = Npcs.id_hash(data["id"]) % sprite.sprite_frames.get_frame_count(sprite.animation) if data.has("hours") else Npcs.id_hash(data["id"]) % 2
+	if not seated():
+		add_child(EnemyDrawing.ground_shadow(sprite, size, sprite.position.y))
+		# Their feet block the street lamps' light (PIX-490).
+		add_child(NightShadowsLayer.occluder_of(NightShadows.FEET, NightShadows.FOLK))
 	add_child(sprite)
 	# Their mark keeps over their head as they turn (PIX-268).
 	sprite.animation_changed.connect(_place_mark)
@@ -114,8 +126,14 @@ func _ready() -> void:
 	rect.size = box.size
 	shape.shape = rect
 	shape.position = box.get_center()
+	# What they sit on stops the hero already.
+	shape.disabled = seated()
 	add_child(shape)
 	body = shape
+	# One of the crowd stays at what they do: no pace, no mark, no clock.
+	if data.has("line"):
+		set_process(false)
+		set_physics_process(data["pose"] == "dance")
 	# Laid down after the body is sized from their standing head (body_of).
 	if Prologue.pinned(data, GameState.progression.prologue):
 		_pin()
@@ -278,9 +296,13 @@ var _crown := 0.0
 ## above, on the hero).
 var prompted := false:
 	set(value):
+		if prompted == value:
+			return
 		prompted = value
 		if _mark != null:
 			_mark.visible = not value
+		if data.has("line"):
+			_idle(_facing if value else rest_face)
 
 
 ## Home for the night (PIX-149): out of sight and out of the way.
@@ -313,7 +335,7 @@ var _mark_left := 0.0
 func set_away(gone: bool, at := NOWHERE) -> void:
 	away = gone
 	visible = not gone
-	body.set_deferred("disabled", gone)
+	body.set_deferred("disabled", gone or seated())
 	if not gone:
 		gather_at = NOWHERE
 		rest_face = String(data.get("face", "down"))
@@ -511,6 +533,8 @@ func _step_to(next: Vector2i) -> void:
 func _physics_process(delta: float) -> void:
 	if away or beam != null:
 		return
+	if data.has("ring"):
+		_dance(delta)
 	var moved := (position - _was).length()
 	_was = position
 	if moved > 0.0:
@@ -527,6 +551,19 @@ func _physics_process(delta: float) -> void:
 			_look_left = Gait.TURN_SECONDS
 	elif not gait.walking:
 		_work()
+
+
+## Round the festival's fire with the others (Crowd's dance), the first of them
+## setting the pace; facing the fire between two steps.
+func _dance(delta: float) -> void:
+	if int(data["ring"]) == 0 and world.player != null:
+		Crowd.dance(delta, world.player.position)
+	position = Crowd.ring_at(int(data["ring"]), Crowd.danced())
+	cell = Packs.cell_of(position)
+	var step := position - _was
+	if step != Vector2.ZERO:
+		_step_dir = Gait.dir_of(step)
+	rest_face = Gait.dir_of(Crowd.RING - position)
 
 
 ## A bout of their own work (folk.json's "task"), and the rest after it, in
@@ -559,7 +596,7 @@ func hold_out(side: Vector2i) -> void:
 ## Turned to the hero on `side` of them, who has a word with them. Lying under
 ## a beam they can't: the drawing laid on its back showed the back of a head.
 func look_to(side: Vector2i) -> void:
-	if beam != null:
+	if beam != null or seated():
 		return
 	_look_left = LOOK_SECONDS
 	_idle(Gait.dir_of(Vector2(side)))
@@ -580,17 +617,44 @@ func _idle(dir: String) -> void:
 	sprite.play(_resting(dir))
 
 
-## How they stand still: the cat and the dog sleep at night, until the hero
-## comes up to them.
+## Whether there's a fête on around them (Folk.keep_hours): glad, all of them.
+var fete := false:
+	set(value):
+		if fete != value:
+			fete = value
+			_idle(_facing)
+
+
+## How they stand still: a quiet face, glad at a fête and of the hero come up
+## for a word, the head bowed while the village burns and at its dawn. The cat
+## and the dog sleep at night, until the hero comes up to them.
 func _resting(dir: String) -> String:
-	var asleep := not prompted and sprite.sprite_frames.has_animation("sleep_down") and DayNight.is_night(GameState.world.steps)
-	return Figures.pick(sprite.sprite_frames, "sleep" if asleep else "idle", dir)
+	# At what one of the crowd is there for, till the hero is beside them.
+	var pose := String(data.get("pose", ""))
+	if pose == "sit" or (pose == "task" and not prompted):
+		return Figures.pick(sprite.sprite_frames, pose, dir)
+	var mood := "idle"
+	if GameState.progression.prologue != Prologue.DONE:
+		mood = "idle" if prompted else "grave"
+	elif prompted or fete:
+		mood = "glad"
+	elif DayNight.is_night(GameState.world.steps):
+		mood = "sleep"
+	var frames := sprite.sprite_frames
+	return Figures.pick(frames, mood if frames.has_animation("%s_%s" % [mood, dir]) else "idle", dir)
 
 
 func _beat() -> int:
 	return int(GameClock.seconds() / BEAT_SECONDS)
 
 
-## The middle of `at`, or on their spot on the square, in toward their group.
+## The middle of `at`, or on their spot on the square, in toward their group;
+## for one of the crowd, on their seat, their place in the ring or as they lean.
 func _center(at: Vector2i) -> Vector2:
+	if seated():
+		return Vector2(int(data["seat"][0]), int(data["seat"][1]) + 1)
+	if data.has("ring"):
+		return Crowd.ring_at(int(data["ring"]), Crowd.danced())
+	if data.has("lean"):
+		return MapView.center(at) + Vector2(int(data["lean"][0]), int(data["lean"][1]))
 	return Vector2(at * TILE) + Vector2(TILE, TILE) / 2.0 + (Town.gathering_lean(at, world.map) if at == gather_at else Vector2.ZERO)

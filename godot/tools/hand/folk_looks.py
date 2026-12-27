@@ -21,7 +21,6 @@ WHO = {}
 STICK = (R('.tu .Tu ..u ..u ..u ..u ..u ..u ..u ..U ..U ..U ..U'), (2, 6))
 LETTER = R('WWWWWWWW WvWWWWvw WWvRRvWw WWWrrWWw wwwwwwwv')
 WHO['maren'] = dict(
-    sit='mug',
     build='bent_robe', skin='pale', H=('lilac', 4), A=('lilac', 3), X=('lilac', 4), drop=3, props={'stick': STICK, 'letter': (LETTER, (0, 3))},
     head=(
         (-1, R('''Tt.............
@@ -78,7 +77,6 @@ WHO['maren'] = dict(
     task=[{}, {'down': 1}, {'down': 1, 'head': (0, 1), 'face': 'shut'}, {'down': 1}])
 
 WHO['sela'] = dict(
-    sit='talk',
     build='woman', skin='fair', H=('hair', 3), A=('water', 3), C=('water', 3), sleeve='Wwv',
     props={'ladle': (R('.4554. 5yOO43 .43332 ..4... ..3... ..3... ..3...'), (2, 6)), 'ladle_s': (R('...4554 ..5yOO4 ...4332 ..3.... .3..... 3......'), (0, 5)),
            'mug': (R('wWWv ttuU TtuU ttuU'), (-1, 3)), 'cloth': (R('WWw Wwv wv.'), (1, 0)), 'bowl': (R('.WwW. tOyOu .tuU.'), (1, 2))},
@@ -363,7 +361,6 @@ WHO['alchemist'] = dict(
           {'r': [(28, 29), (32, 31), (33, 30)], 'head': (-1, 0), 'face': 'cough', 'air': [(33, 13, R('.PP. PEPP .EPE ..E.'))]}])
 
 WHO['bram'] = dict(
-    sit='mug',
     build='stout', skin='brown', H=('jet', 3), A=('blue', 3), C=('timber', 3),
     props={'cheese': (R('..YYYYYYYy. .YYoYYYYyyo YYYYYYoYyyo YyoyyyyyyoO ooooooooooO'), (5, -2)), 'cheese_s': (R('.YYYYy YYoYyo YyyyoO oooooO'), (1, 3)), 'bit': (R('YYo yoO'), (0, 1))},
     head=(R('''....HHHhh....
@@ -415,7 +412,6 @@ WHO['bram'] = dict(
     task=[{}, {'r': [(30, 30), (32, 32), (28, 28)], 'things': [('cheese', 'c', 0), ('bit', 'r', 1)], 'face': 'munch'}, {'face': 'munch2'}, {'face': 'munch2', 'down': 1}])
 
 WHO['ana'] = dict(
-    sit='talk',
     build='woman', skin='fair', H=('thatch', 5), A=('leaf', 4), C=('leaf', 4), props={'toast': (R('.TTt. TYYYt TYYYt TYYYt tttuu'), (1, 5)), 'collar': (R('rr.rr q...q .qqq. ..Y..'), (2, 0))},
     head=((-1, R('''......HHHhh....
                     .HH.HHHhhhhj...
@@ -2404,7 +2400,7 @@ WHO['brenna'] = dict(
                ..hjjsysfffefff
                ...jjssffppff.
                .....ssffffmm.
-               ......sffffWm.
+               ......sffffff.
                .......ssfff..'''),
           R('''.....HHh......
                ....HhhhjLL...
@@ -3042,8 +3038,9 @@ WHO['rowan'] = dict(
 # ------------------------------------------------------------------ the crowd: nameless folk of the town (assets/data/crowd.json)
 
 def alike(of, without='', **own):
-    """Somebody whose hair is cut as `of`'s, and nothing else is theirs; `without`: the letters of what that one wears in it."""
-    bare = lambda rows: [''.join('.' if ch in without else ch for ch in r) for r in rows]
+    """Somebody whose hair is cut as `of`'s, and nothing else is theirs; `without`: the letters of what that one wears in it, or what is there instead."""
+    swap = str.maketrans(without if isinstance(without, dict) else {ch: '.' for ch in without})
+    bare = lambda rows: [r.translate(swap) for r in rows]
     head = tuple((h[0], bare(h[1])) if isinstance(h, tuple) else bare(h) for h in WHO[of]['head'])
     return {**{k: v for k, v in WHO[of].items() if k in ('build', 'skin', 'drop')}, 'head': head, 'sit': 'talk', **own}
 
@@ -3060,7 +3057,7 @@ WHO['crowd_baker'] = alike('garrick', skin='fair', H=('hair', 2), A=('tan', 4), 
 WHO['crowd_draper'] = alike('serra', skin='fair', H=('timber', 3), A=('rust', 3), C=('slate', 2), X=('straw', 3), over=SHAWL)
 WHO['crowd_carrier'] = alike('tove', build='lass', skin='tan', H=('soot', 3), A=('plaster', 4), C=('blue', 3), X=('red', 2), bare=.5,
                              props={'pail': PAIL}, held={0: [('pail', 'r', 0)], 1: [('pail', 'r', 0)], 2: [('pail', 'r', 0)]}, turns=[(29, 27), (31, 30), (29, 33), (27, 30)])
-WHO['crowd_grey'] = alike('brann', skin='brown', H=('stone', 4), A=('tile', 2), C=('khaki', 2), sit='mug', over={0: (-4, 0, R('...ff...')), 1: (-3, 0, R('....f..'))})
+WHO['crowd_grey'] = alike('brann', {'T': 'h', 'R': 'f', 'r': 's'}, skin='brown', H=('stone', 4), A=('tile', 2), C=('khaki', 2), sit='mug', over={0: (-4, 0, R('...ff...')), 1: (-3, 0, R('....f..'))})
 WHO['crowd_shawl'] = alike('mabel', 'Ttu', build='robe', skin='pale', H=('tile', 3), A=('lilac', 1), C=('lilac', 1), X=('petal', 2), over=SHAWL)
 WHO['crowd_reader'] = alike('ivo', 'gY', build='man', skin='tan', H=('straw', 3), A=('blue', 2), C=('ash', 2), X=('timber', 3), sit='mug',
                             over={0: (-5, 0, R('X...ff.... Xx..ff.... .Xx....... ..Xx...... ...Xx.....')), 2: (-5, 0, R('.......xX. ......xX.. .....xX... ....xX.... ...xX.....'))})
