@@ -78,7 +78,7 @@ func test_every_frame_stands_on_its_foot_tapers_and_moves() -> void:
 				var frame := _frame(sheet, kind, variant, f)
 				var foot := _lit(frame, size.y - 2) + _lit(frame, size.y - 3) + _lit(frame, size.y - 4)
 				assert_gt(foot, 0, "%s %d/%d stands on its foot" % [kind, variant, f])
-				assert_eq(_lit(frame, 0), 0, "%s %d/%d whole in its picture" % [kind, variant, f])
+				assert_eq(_lit(frame, 0) + _lit(frame, size.y - 1), 0, "%s %d/%d whole in its picture" % [kind, variant, f])
 				assert_lt(_lit(frame, 2), _lit(frame, size.y * 2 / 3), "%s %d/%d tapers to its tips" % [kind, variant, f])
 				var next := _frame(sheet, kind, variant, (f + 1) % FireArt.FRAMES)
 				assert_gt(_changed(frame, next), 0, "%s %d/%d moves into the next" % [kind, variant, f])

@@ -146,10 +146,10 @@ def frame(kind, variant, f):
         size, long = wide * .3 * (1 - u) ** .7 + .5, (2 + high * .07) * (1.2 - u)
         rag = curve((ax - long * .45, ay + long), (ax + 1.4, ay + long * .2), (ax + long * .3, ay - long))
         cel.fill(deep(cel, rag, [.5, size, size * .8, .4]) > 0, *(FIRE[1] if u < .25 else FIRE[0] if u < .7 else ("ember", 2)))
-    timber(cel, x, foot, BEFORE.get(kind, []), t, rng(9 + variant))
-    coals(cel, x, foot, LUMPS.get(kind, []), t)
-    # Whole inside its picture: a clear pixel over it and at its sides.
-    cel.c[0] = cel.c[:, 0] = cel.c[:, -1] = -1
+    timber(cel, x, foot - 1, BEFORE.get(kind, []), t, rng(9 + variant))
+    coals(cel, x, foot - 1, LUMPS.get(kind, []), t)
+    # Whole inside its picture: a clear pixel all round it.
+    cel.c[0] = cel.c[-1] = cel.c[:, 0] = cel.c[:, -1] = -1
     return clean(cel).image()
 
 
