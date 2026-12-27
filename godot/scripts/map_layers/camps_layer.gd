@@ -96,14 +96,13 @@ const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## dozen on the square and washed its ash white.
 const FIRE_POOL := 6
 const FIRE_REACH := 36.0
-## The whole village's glow seen from its road that night, redder than a
-## flame's (the grass before the wall went lime under that) and steadier than
-## one house's: how far inside its north wall it rises from, how far it is
-## seen, in pixels, how strong.
+## The whole village's glow seen from its road that night, off its north
+## wall's top, redder than a flame's (the grass before the wall went lime
+## under that) and steadier than one house's: how far it is seen, in pixels,
+## how strong.
 const BURNING := Color(1.0, 0.4, 0.2)
-const BURNING_AT := 48.0
 const BURNING_SEEN := 300.0
-const BURNING_ENERGY := 0.3
+const BURNING_ENERGY := 0.25
 
 
 ## The camps' units of a map's plan, after the props' (MapView.planning):
@@ -618,7 +617,7 @@ static func _decor_ruins(view: MapView) -> void:
 	# From the road, all of the village burning: one wide glow over its wall.
 	if burning and not view.skyline.is_empty():
 		var walls: Rect2i = view.skyline["block"]
-		view.props.add_child(Lights.make(Vector2(walls.position * TILE) + Vector2(walls.size.x * TILE / 2.0, BURNING_AT), BURNING_SEEN, BURNING, BURNING_ENERGY, true))
+		view.props.add_child(Lights.make(Vector2(walls.position.x + walls.size.x / 2.0, walls.position.y) * TILE, BURNING_SEEN, BURNING, BURNING_ENERGY, true))
 
 
 ## A burning ruin bars the way as a standing house does (PIX-515: the hero

@@ -115,8 +115,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.ground_tint.set_shader_parameter("mask_origin", -Vector2.ONE * view.kept.mask_margin * TILE)
 	# Where the map lies in the plane: what the shader's slow noise and the
 	# water's light read, so they run on unbroken into a map beside it.
-	var origin := ReachPlane.origin(view.data.id) if ReachPlane.holds(view.data.id) else Vector2i.ZERO
-	view.ground_tint.set_shader_parameter("map_origin", Vector2(origin * TILE))
+	view.ground_tint.set_shader_parameter("map_origin", Vector2(ReachPlane.ground_at(view.data.id) * TILE))
 	# A country road's shape at its ends and turns (PIX-404): the tone of
 	# everything toned as the ground follows it, and the ground's own dirt
 	# and grass are drawn to it (below).

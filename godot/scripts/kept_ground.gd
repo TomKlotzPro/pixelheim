@@ -273,7 +273,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_meadow_trails", Meadow.TRAILS.get(data.id, []).size(), func(i: int) -> void: Meadow.wear(kept.meadow_image, data.id, i, kept._ring))
 	slices.add_each("kept_detail", cell_slices, func(i: int) -> void: kept._detail_rows(i * ROWS_A_SLICE))
 	# The edges of its roads and streets (PIX-404).
-	var shaping := RoadShape.new(look, kept._beyond, data.size, RoadShape.WANDERS.has(data.id))
+	var shaping := RoadShape.new(look, kept._beyond, data.size, RoadShape.WANDERS.has(data.id), kept._village.get("block", Rect2i()))
 	slices.add_each("kept_roads", ceili(shaping.read_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
 		shaping.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
 	slices.add_each("kept_road_shape", ceili(shaping.draw_count() / float(ROWS_A_SLICE)), func(i: int) -> void:

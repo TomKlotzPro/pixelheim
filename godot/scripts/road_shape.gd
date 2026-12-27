@@ -68,8 +68,10 @@ var image: Image
 var _look: Dictionary
 var _beyond: Callable
 var _size: Vector2i
-## Whether the map's roads wander (WANDERS).
+## Whether the map's roads wander (WANDERS), and the cells where none does:
+## the village's, whose streets are the town's own.
 var _wanders: bool
+var _streets: Rect2i
 ## What the first pass read: open ground, water, the road's cells and their weights,
 ## the cells beside it, those by a lane, its own where it runs DOWN, and those
 ## by its end.
@@ -89,19 +91,20 @@ var _cornered := {}
 
 ## The mask of `look`'s roads (a map's ground as drawn, `size` cells), where
 ## `beyond(cell)` says what lies past its edges, at once; `wanders` if its
-## roads wander (WANDERS).
-static func image_of(look: Dictionary, beyond: Callable, size: Vector2i, wanders := false) -> Image:
-	var shaping := RoadShape.new(look, beyond, size, wanders)
+## roads wander (WANDERS), but for its `streets`.
+static func image_of(look: Dictionary, beyond: Callable, size: Vector2i, wanders := false, streets := Rect2i()) -> Image:
+	var shaping := RoadShape.new(look, beyond, size, wanders, streets)
 	shaping.read_rows(0, shaping.read_count())
 	shaping.draw_rows(0, shaping.draw_count())
 	return shaping.image
 
 
-func _init(look: Dictionary, beyond: Callable, size: Vector2i, wanders := false) -> void:
+func _init(look: Dictionary, beyond: Callable, size: Vector2i, wanders := false, streets := Rect2i()) -> void:
 	_look = look
 	_beyond = beyond
 	_size = size
 	_wanders = wanders
+	_streets = streets
 	image = Image.create(size.x + 2 * RING, size.y + 2 * RING, false, Image.FORMAT_RGBA8)
 	image.fill(Color(0, 0, 0, 0))
 
@@ -233,12 +236,12 @@ func _corners(vertex: Vector2i) -> bool:
 
 ## The mask's alpha for `cell`: whether the road meets open ground there
 ## (`edge`, its top bit), and where roads wander how far they may (its low
-## seven bits, road_shape.gdshaderinc's road_calm): not at all near a corner,
-## easing in past it.
+## seven bits, road_shape.gdshaderinc's road_calm): not at all near a corner
+## or in the village's streets, easing in past it.
 func _alpha(cell: Vector2i, edge: bool) -> float:
 	if not _wanders:
 		return 1.0 if edge else 0.0
-	var calm := clampf((_cornered.get(cell, CALM_FAR) - CALM_NEAR) / (CALM_FAR - CALM_NEAR), 0.0, 1.0)
+	var calm := 0.0 if _streets.has_point(cell) else clampf((_cornered.get(cell, CALM_FAR) - CALM_NEAR) / (CALM_FAR - CALM_NEAR), 0.0, 1.0)
 	return ((128 if edge else 0) + roundi(calm * 127.0)) / 255.0
 
 

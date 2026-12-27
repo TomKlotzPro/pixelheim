@@ -71,6 +71,7 @@ func test_the_block_is_the_roofs_and_the_rampart_round_them() -> void:
 ## PIX-248: "the entrance is clear": the ring's gatehouse is the town's, the
 ## same picture on the same stones, burnt while the ruins stand, then mended.
 func test_the_gate_is_the_same_place_from_both_sides() -> void:
+	assert_eq(ReachPlane.ground_at("town"), ReachPlane.ground_at("overworld") + Skyline.TOWN_AT, "the ground's slow noise lies alike")
 	for age in Town.MAX_TIER + 1:
 		var town := _town(age)
 		var ring: Dictionary = Skyline.plan(MapData.load_by_id("overworld").grid, town, age)["rampart"]

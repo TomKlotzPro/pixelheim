@@ -53,6 +53,15 @@ static func origin(map_id: String) -> Vector2i:
 	return Vector2i(int(at[0]), int(at[1]))
 
 
+## Where `map_id`'s cell (0, 0) lies for what is strewn by place alone (the
+## shaders' slow noise): in the plane, the town's as far past its gate as the
+## Reach shows it there (Skyline.TOWN_AT), or zero.
+static func ground_at(map_id: String) -> Vector2i:
+	if map_id == "town":
+		return origin("overworld") + Skyline.TOWN_AT
+	return origin(map_id) if holds(map_id) else Vector2i.ZERO
+
+
 ## How big `map_id` is, in cells.
 static func size_of(map_id: String) -> Vector2i:
 	if not _sizes.has(map_id):
