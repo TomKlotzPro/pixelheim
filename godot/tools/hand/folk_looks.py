@@ -3050,7 +3050,7 @@ HEM = {0: (-4, 5, R('.WWwwwv. .WWwwwv. .WWwwwv. .wwwvvV.')), 1: (0, 5, R('Wwwv W
 SHAWL = {0: (-5, 0, R('.XXxffxxz. XXXxxxxxzz .XXx..xzz. ..x....z..')), 1: (-4, 0, R('.XXxxf.. XXXxxx.. .XXxxz..')), 2: (-5, 0, R('.XXxxxxxz. XXXxxxxxzz .XXxxxxzz. ...XxxZ...'))}
 PAIL = (R('.1111. 1....1 TttttU 332211 TttuuU .tuuU.'), (3, 0))
 
-WHO['crowd_grocer'] = alike('marta', build='stout_robe', skin='brown', H=('jet', 3), A=('moss', 3), C=('moss', 3), over=APRON, low=HEM)
+WHO['crowd_grocer'] = alike('marta', {'2': 'f'}, build='stout_robe', skin='brown', H=('jet', 3), A=('moss', 3), C=('moss', 3), over=APRON, low=HEM)
 WHO['crowd_fisher'] = alike('wat', build='stout', skin='tan', H=('stone', 4), A=('slate', 4), C=('slate', 1), X=('straw', 2), sit='mug',
                             over={0: (-4, 0, R('...ff... ..XffX.. ..XxxX.. .XXxxxz. .XXxxxz.')), 1: (-3, 0, R('....f.. ...Xxx. ...Xxxz ...Xxxz .uuXxxz'))})
 WHO['crowd_baker'] = alike('garrick', skin='fair', H=('hair', 2), A=('tan', 4), C=('umber', 3), sit='mug', over=APRON)

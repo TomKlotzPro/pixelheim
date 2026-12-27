@@ -40,9 +40,9 @@ static func rows() -> Array:
 
 
 ## `folk`, who live on `map_id` that day, with the crowd among them at the
-## town's `age`. A festival that falls on market day has the market's room, so
+## town's `age`, its works `done`. A festival that falls on market day has the market's room, so
 ## its own table, fire and dance wait (Yards.plan).
-static func among(folk: Array, map_id: String, age: int, market: bool, festival: bool) -> Array:
+static func among(folk: Array, map_id: String, age: int, done: Array, market: bool, festival: bool) -> Array:
 	var day := "market" if market else "fete" if festival else "plain"
 	if day == "fete":
 		# The masons at the fountain have the day off: the dance passes there.
@@ -50,6 +50,8 @@ static func among(folk: Array, map_id: String, age: int, market: bool, festival:
 	var ids := folk.map(func(npc: Dictionary) -> String: return npc["id"])
 	for row: Dictionary in rows():
 		if row["mapId"] != map_id or age < int(row["ages"][0]) or age > int(row["ages"][1]) or day not in row.get("days", ["plain", "market"]):
+			continue
+		if row.has("needs") and row["needs"] not in done:
 			continue
 		if row.has("who"):
 			var at := ids.find(row["who"])

@@ -4,11 +4,10 @@ extends GutTest
 ## kept by day and under its sheet at night; the dance goes round the fire and
 ## waits for the hero. test_square keeps them apart and off the ways.
 
-const HOURS := 24
 
-
+## The crowd of a town whose market's two stalls are up, as the Hamlet builds them.
 func _there(map_id: String, age: int, hour: float, market := false, festival := false) -> Array:
-	return Crowd.among([], map_id, age, market, festival).filter(func(npc: Dictionary) -> bool: return Crowd.about(npc, roundi(hour * 60.0)))
+	return Crowd.among([], map_id, age, ["market_stalls"], market, festival).filter(func(npc: Dictionary) -> bool: return Crowd.about(npc, roundi(hour * 60.0)))
 
 
 func test_the_town_fills_with_its_ages_and_empties_with_the_night() -> void:
@@ -24,6 +23,11 @@ func test_the_town_fills_with_its_ages_and_empties_with_the_night() -> void:
 		assert_between(_there("town_inn", age, 20.5).size(), 3, 7, "age %d: the inn of an evening" % age)
 		assert_lte(_there("town_inn", age, 0.2).size(), 1, "age %d: the last of them past midnight" % age)
 		assert_eq(_there("town_inn", age, 12.0), [], "age %d: the inn at noon" % age)
+
+
+func test_the_market_stalls_bring_their_keepers() -> void:
+	var kept := func(done: Array) -> Array: return Crowd.among([], "town", 1, done, false, false).filter(func(npc: Dictionary) -> bool: return npc.has("keeps"))
+	assert_eq([kept.call([]).size(), kept.call(["market_stalls"]).size()], [0, 2])
 
 
 func test_hours_pass_midnight() -> void:
@@ -46,6 +50,8 @@ func test_each_is_drawn_and_can_do_what_they_are_there_for() -> void:
 func test_every_stall_of_the_town_is_kept_by_day_and_sheeted_at_night() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
 		var stands := Yards.MARKET.filter(func(piece: Dictionary) -> bool: return WorldArt.has("things", String(piece["art"]) + "_shut") and int(piece["age"]) <= age and int(piece.get("until", Town.MAX_TIER)) >= age).map(func(piece: Dictionary) -> String: return piece["art"])
+		# And the two of the town's works, in the Hamlet already.
+		stands.append_array(["stall_greens", "stall_fish"])
 		for market: bool in [false, true]:
 			var kept := _there("town", age, 12.0, market).filter(func(npc: Dictionary) -> bool: return npc.has("keeps")).map(func(npc: Dictionary) -> String: return npc["keeps"])
 			for art: String in stands:
