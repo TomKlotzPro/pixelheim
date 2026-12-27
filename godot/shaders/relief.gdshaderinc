@@ -367,16 +367,9 @@ const float LAMP_STRENGTH = 2.4;
 // either the ground under it bloomed, dirt gold and snow white.
 const float LAMP_DAY = 0.9;
 const float LAMP_MOST = 0.76;
-// How much redder a flame's light is where it is almost spent.
-const vec3 LAMP_EMBER = vec3(1.3, 0.88, 0.86);
-// Of the night's blue it takes this much away, not the whole: where a
-// window's light and a lantern's meet each took it all, and the grass went
-// acid.
-const float LAMP_TAKES = 0.6;
-
-vec3 lamp_added(vec3 light) {
-	return max(light, light * LAMP_TAKES);
-}
+// How much deeper an amber a flame's light is where it is almost spent (red
+// alone turned pale dirt salmon pink there).
+const vec3 LAMP_EMBER = vec3(1.2, 0.97, 0.85);
 
 // Off, or the lightning's flat sky: the light as Godot gives it with no
 // normal map (a directional light's alpha is its energy again, as in
@@ -404,6 +397,8 @@ void light() {
 	bool own_light = false;
 #endif
 	vec3 lamp = LIGHT_COLOR.rgb;
+	// What shows here before any light.
+	vec3 by_night = COLOR.rgb * to_canvas(world_tone.rgb);
 	LIGHT = vec4(lamp * art * LIGHT_ENERGY * shade, LIGHT_IS_DIRECTIONAL ? 1.0 : LIGHT_COLOR.a);
 	// Under the night's sky a light gives things back their own colours, as
 	// warm as its flame, out of the night's blue: added onto the blue, a lamp
@@ -413,7 +408,7 @@ void light() {
 		glass /= max(max(glass.r, glass.g), max(glass.b, 0.01));
 		// A night red with fires (the Night of Ash) gives the ground no day
 		// back: its light stays the fire's.
-		vec3 flame = LAMP_DAY * mix(sqrt(glass), glass, smoothstep(1.4, 1.6, world_tone.r / max(world_tone.g, 0.01)));
+		vec3 flame = LAMP_DAY * mix(pow(glass, vec3(0.3)), glass, smoothstep(1.4, 1.6, world_tone.r / max(world_tone.g, 0.01)));
 		float burn = min(LIGHT_ENERGY * LAMP_STRENGTH, 1.0);
 		bool flat_ground = false;
 #ifdef LIGHT_POOL
@@ -437,11 +432,11 @@ void light() {
 				}
 			}
 			vec3 shown = mix(night_land, lit, share);
-			LIGHT = share > 0.0 ? vec4(lamp_added(to_canvas(shown) - to_canvas(night_land)) / share, share) : vec4(0.0);
+			LIGHT = share > 0.0 ? vec4((to_canvas(shown) - by_night) / share, share) : vec4(0.0);
 		}
 #endif
 		if (!flat_ground && !own_light && world_tone.w > 0.0) {
-			LIGHT.rgb = mix(LIGHT.rgb, lamp_added(art * to_canvas(flame) * shade - COLOR.rgb * to_canvas(world_tone.rgb)) * burn, world_tone.w);
+			LIGHT.rgb = mix(LIGHT.rgb, (art * to_canvas(flame) * shade - by_night) * burn, world_tone.w);
 			LIGHT.a *= 2.0 - LIGHT.a;
 		}
 	}
@@ -465,9 +460,8 @@ void light() {
 			// to, over what the night and its pool have made of it.
 			vec3 glass = to_display(LIGHT_COLOR.rgb);
 			glass /= max(max(glass.r, glass.g), max(glass.b, 0.01));
-			vec3 under = COLOR.rgb * to_canvas(world_tone.rgb);
-			vec3 lit = under + LIGHT.rgb * LIGHT.a;
-			LIGHT = vec4(to_canvas(rim_paint(to_display(lit), to_display(art), pow(glass, vec3(1.6)), pow(glass, vec3(3.4)) * 0.9, takes, share, RIM_OWN)) - under, 1.0);
+			vec3 lit = by_night + LIGHT.rgb * LIGHT.a;
+			LIGHT = vec4(to_canvas(rim_paint(to_display(lit), to_display(art), pow(glass, vec3(1.6)), pow(glass, vec3(3.4)) * 0.9, takes, share, RIM_OWN)) - by_night, 1.0);
 		}
 	}
 	// The lightning (PIX-545): its sky lights every edge that looks up, as
@@ -476,11 +470,5 @@ void light() {
 		LIGHT.rgb += LIGHT_COLOR.rgb * RIM_FLASH * rim_flash * rim_takes(vec2(0.0, -1.0)) * COLOR.a;
 	}
 #endif
-	// A night shadow (PIX-528): Godot blends a shadowed pixel from this light
-	// to the light's shadow colour, which never met the art's own colour, so
-	// over ground darker than about 0.43 a shadow's soft edge came out
-	// brighter than both the lit ground and the shadow, a light outline.
-	// The art's colour carried into it, only the alpha falls across the edge:
-	// a shadow is a share of the light on any ground (NightShadows.DEPTH).
-	SHADOW_MODULATE.rgb = art * shade * max(LIGHT_ENERGY, 1.0);
+	LAMP_SHOWS(by_night);
 }

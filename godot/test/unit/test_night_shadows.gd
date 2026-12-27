@@ -188,11 +188,11 @@ func test_a_lamps_shadows_fade_in_and_out_and_wait_for_room() -> void:
 
 
 func test_a_shadow_is_never_black() -> void:
-	var left := NightShadows.left_in_shadow(Lights.LANTERN, Lights.LANTERN_ENERGY, 1.0)
+	var left := NightShadows.left_in_shadow(1.0)
 	assert_gt(left.a, 0.0, "some of the light is left in it")
 	assert_lt(left.a, 0.5)
-	assert_almost_eq(left.r, Lights.LANTERN.r * Lights.LANTERN_ENERGY, 0.001, "in the light's colour at its strength")
-	assert_eq(NightShadows.left_in_shadow(Lights.LAMP, 0.4, 0.0).a, 1.0, "none taken while it doesn't cast")
+	assert_eq(Color(left, 1.0), Color.WHITE, "of the light as it is there: the shaders hand its colour over")
+	assert_eq(NightShadows.left_in_shadow(0.0).a, 1.0, "none taken while it doesn't cast")
 
 
 # --- On a map ---------------------------------------------------------------------

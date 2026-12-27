@@ -12,6 +12,7 @@ shader_type canvas_item;
 // it pale blue under the moon (global `sun`).
 
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/plain_light.gdshaderinc"
 
 global uniform float world_time;
 global uniform float world_wind;
@@ -38,7 +39,7 @@ const vec3 HIGH = vec3(0.608, 0.678, 0.718);
 const vec3 BODY = vec3(0.518, 0.494, 0.529);
 const vec3 SHADOW = vec3(0.349, 0.337, 0.322);
 const vec3 GOLD = vec3(1.0, 0.8, 0.52);
-const vec3 MOONLIT = vec3(0.74, 0.82, 0.96);
+const vec3 BY_MOON = vec3(0.74, 0.82, 0.96);
 
 float hash(float n) {
 	return fract(sin(n * 127.1 + seed * 311.7) * 43758.5453);
@@ -93,7 +94,7 @@ void fragment() {
 		if (by_hour) {
 			float low = smoothstep(0.6, 1.4, length(sun.xy)) * step(0.001, sun.z) * (1.0 - sun.w);
 			tone = mix(tone, tone * GOLD * 1.35, low * (side < -0.35 ? 0.9 : 0.35));
-			tone = mix(tone, MOONLIT * 0.8 * dot(tone, vec3(1.0)) / dot(BODY, vec3(1.0)), 0.75 * clamp(sun.w, 0.0, 1.0));
+			tone = mix(tone, BY_MOON * 0.8 * dot(tone, vec3(1.0)) / dot(BODY, vec3(1.0)), 0.75 * clamp(sun.w, 0.0, 1.0));
 		}
 		smoke = vec4(tone, min(0.6 * mix(0.5, 1.0, left) * max(thick, 0.6) * density, 0.9));
 		youngest = life;

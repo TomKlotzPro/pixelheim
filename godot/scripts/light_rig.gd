@@ -28,6 +28,11 @@ const GLOW_LAYER := 1
 ## (sunlit sand is bright too), a soft halo round every flame in the dark.
 const GLOW_DAY := 0.0
 const GLOW_NIGHT := 0.9
+## How bright a thing must be to glow, by day and at full night (the screen's
+## colours, and linear light for the desktop's wide glow): a low sun's earth
+## bloomed as a lamp does, and the whole square at dusk came out one pale blur.
+const GLOWS_FROM := Vector2(1.0, 0.58)
+const WIDE_FROM := Vector2(1.0, 0.45)
 ## How strongly a room blooms at night, a share of the open air's (PIX-311).
 const ROOM_GLOW := 0.7
 ## The light now and how dark it is (0 by day, 1 at night).
@@ -362,6 +367,14 @@ func night(map: MapData) -> float:
 	return moon(map, hour_dark, 0.0)
 
 
+## How a light meets what it falls on: under the night's sky it mixes it
+## towards what it shows, so no number of lamps washes the ground out
+## (moonlit.gdshaderinc's LAMP_SHOWS, which goes by the same night); in a
+## room, under the ground and by day it adds to it.
+func blend(map: MapData) -> Light2D.BlendMode:
+	return Light2D.BLEND_MODE_MIX if night(map) > 0.0 else Light2D.BLEND_MODE_ADD
+
+
 ## The light for `map` at this hour.
 func light_for(map: MapData) -> Color:
 	if map == null:
@@ -447,10 +460,12 @@ func _process(delta: float) -> void:
 		glowing = ROOM_GLOW * Lights.darkness(Lights.outdoor(GameState.world.steps))
 	if bloom.visible:
 		(bloom.material as ShaderMaterial).set_shader_parameter("strength", lerpf(GLOW_DAY, GLOW_NIGHT, glowing))
+		(bloom.material as ShaderMaterial).set_shader_parameter("threshold", lerpf(GLOWS_FROM.x, GLOWS_FROM.y, glowing))
 	if glow_wide != null:
 		var wide := DesktopLook.wide(DesktopLook.look, glowing, GameState.settings.glow)
 		_show_wide(wide > 0.0)
 		(glow_wide.material as ShaderMaterial).set_shader_parameter("strength", wide)
+		(glow_mask.material as ShaderMaterial).set_shader_parameter("threshold", lerpf(WIDE_FROM.x, WIDE_FROM.y, glowing))
 	tick(delta)
 	var at := world_view()
 	_mirror_water(at)
@@ -481,12 +496,14 @@ func _process(delta: float) -> void:
 	# (PIX-311), and dims under rain.
 	var day := (1.0 - Lights.darkness(Lights.outdoor(GameState.world.steps))) * (1.0 - 0.5 * rain) * (1.0 - STORM_INDOORS * indoors)
 	var flames: Array[PointLight2D] = []
+	var mode := blend(world.map)
 	for node in get_tree().get_nodes_in_group("lights"):
 		var lamp := node as PointLight2D
 		var share: float = day if lamp.get_meta("by_day", false) else dark
 		# Out, and staying so: a village's lamps all day long.
 		if share == 0.0 and not lamp.visible:
 			continue
+		lamp.blend_mode = mode
 		if lamp.has_meta("tint"):
 			lamp.color = DesktopLook.canvas_color(lamp.get_meta("tint"), DesktopLook.linear)
 		var energy := float(lamp.get_meta("energy", 1.0)) * share
@@ -551,7 +568,7 @@ func _cast_shadows(flames: Array[PointLight2D], delta: float) -> void:
 		light.set_meta("shade", strength)
 		light.shadow_enabled = strength > 0.0
 		if strength > 0.0:
-			light.shadow_color = NightShadows.left_in_shadow(light.color, light.energy, strength)
+			light.shadow_color = NightShadows.left_in_shadow(strength)
 			now.append(light)
 	# The hero's own lantern casts none: shadows thrown out from the hero
 	# read as a field of view (Tom, 2026-11-18).

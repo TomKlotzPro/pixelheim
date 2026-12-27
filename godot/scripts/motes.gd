@@ -184,6 +184,8 @@ static func over_view(amount: int, lifetime: float, direction: Vector2, spread: 
 	node.initial_velocity_min = speed.x
 	node.initial_velocity_max = speed.y
 	node.gravity = gravity
+	# Lit as what they drift by (what glows takes a material of its own).
+	node.material = Relief.material(Relief.PLAIN, false)
 	return node
 
 
@@ -202,6 +204,8 @@ static func burst(amount: int, lifetime: float, spread: float, speed: Vector2, g
 	node.initial_velocity_min = speed.x
 	node.initial_velocity_max = speed.y
 	node.gravity = gravity
+	# Lit as what they drift by (what glows takes a material of its own).
+	node.material = Relief.material(Relief.PLAIN, false)
 	return node
 
 

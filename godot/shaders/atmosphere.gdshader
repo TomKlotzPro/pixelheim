@@ -44,10 +44,12 @@ const vec3 MIST = vec3(0.9, 0.95, 1.0);
 const vec3 LUMA = vec3(0.299, 0.587, 0.114);
 // How much more of the sky the clouds cover at night, and what the land is
 // multiplied by under them; a lamp's light, warmer than any moonlit thing by
-// WARM, takes none of it.
+// WARM, takes none of it, nor its flame's white heart, brighter than any by
+// BRIGHT (the browser's lanterns had a cold blue pane).
 const float NIGHT_COVER = 0.12;
 const vec3 NIGHT_SHADE = vec3(0.64, 0.7, 0.84);
 const vec2 WARM = vec2(0.0, 0.16);
+const vec2 BRIGHT = vec2(0.8, 0.95);
 // Rain takes the land's shades toward a deep teal and its lights toward a
 // pale sky, by this much, and wets its colours by that; never to grey, which
 // made mud of every green.
@@ -94,7 +96,7 @@ void fragment() {
 	vec3 c = to_display(texture(screen, at).rgb);
 	// The moon (`sun`'s w, LightRig.moon) comes through the clouds in patches.
 	if (sun.w > 0.0) {
-		float shade = cloud_shadow(noise, px, NIGHT_COVER) * sun.w * (1.0 - smoothstep(WARM.x, WARM.y, c.r - c.b));
+		float shade = cloud_shadow(noise, px, NIGHT_COVER) * sun.w * (1.0 - smoothstep(WARM.x, WARM.y, c.r - c.b)) * (1.0 - smoothstep(BRIGHT.x, BRIGHT.y, c.g));
 		c *= mix(vec3(1.0), NIGHT_SHADE, shade);
 	}
 	// Low fog rolling over the Mire, longer than it is tall.

@@ -107,8 +107,8 @@ func test_dress_rounds_what_stands_and_carves_the_tile_layers() -> void:
 	assert_eq(deep.material, Relief.material(Relief.DOMED, false), "however deep")
 	assert_eq(unshaded.material, Lights.unshaded(), "never what has a material")
 	assert_null(shares.material, "nor what wears its parent's")
-	assert_null(flame.material, "nor an animated sprite")
-	assert_eq(Relief.worn(root), 3, "dressed twice, the same three")
+	assert_eq(flame.material, Relief.material(Relief.PLAIN, false), "an animated sprite, flat")
+	assert_eq(Relief.worn(root), 4, "dressed twice, the same four")
 	root.free()
 	# What lies under the actors: its tile layers carved, its sprites flat.
 	var lying := Node2D.new()
@@ -117,7 +117,7 @@ func test_dress_rounds_what_stands_and_carves_the_tile_layers() -> void:
 	lying.add_child(rug)
 	lying.add_child(floor)
 	Relief.dress(lying, false)
-	assert_null(rug.material, "a sprite lying flat")
+	assert_eq(rug.material, Relief.material(Relief.PLAIN, false), "a sprite lying flat")
 	assert_eq(floor.material, Relief.material(Relief.CARVED, true), "a floor, carved")
 	lying.free()
 	for form: int in [Relief.CARVED, Relief.DOMED]:
@@ -223,3 +223,34 @@ func test_the_lights_stand_over_the_art() -> void:
 	var pool := FileAccess.get_file_as_string("res://shaders/light_pool.gdshaderinc")
 	assert_string_contains(pool, "LIGHT_HEIGHT = %.1f;" % Lights.RELIEF_HEIGHT)
 	assert_string_contains(pool, "LIGHT_PACK = %.1f;" % Lights.REACH_PACK)
+
+
+## `file`'s code with what it includes.
+func _whole(file: String) -> String:
+	var out := ""
+	for line in FileAccess.get_file_as_string("res://shaders/" + file).split("\n"):
+		out += _whole(line.get_slice("\"", 1).get_file()) if line.begins_with("#include") else line + "\n"
+	return out
+
+
+## Drawn where no lamp of the night reaches: over the view on a layer of its
+## own, in a screen, in a room, or taking no light at all.
+const UNDER_NO_LAMP := ["atmosphere", "book_pencil", "book_plate", "book_tree", "clouds", "crt", "groove", "lamplight", "map_paper", "mist", "reflections", "room_yard"]
+
+
+## Under the night's sky the lamps mix (LightRig.blend), and a shader's light()
+## answers for it (LAMP_SHOWS); one left with Godot's own came out near black
+## under a lamp.
+func test_every_shader_answers_a_lamp_at_night() -> void:
+	for file in DirAccess.get_files_at("res://shaders"):
+		if not file.ends_with(".gdshader") or file.get_basename() in UNDER_NO_LAMP:
+			continue
+		var code := _whole(file)
+		if code.contains("void light()"):
+			assert_string_contains(code, "LAMP_SHOWS(", file)
+			assert_false(code.contains("SHADOW_MODULATE.rgb = COLOR"), "%s leaves its shadows to LAMP_SHOWS" % file)
+		else:
+			assert_string_contains(code, "unshaded", "%s has no light() of its own, and lamps reach it" % file)
+	var rig := FileAccess.get_file_as_string("res://scripts/light_rig.gd")
+	assert_string_contains(rig, "BLEND_MODE_MIX if night(map) > 0.0", "by the same night as the shaders' world_tone.w")
+	assert_string_contains(rig, "\"world_tone\", Vector4(light.r, light.g, light.b, night(world.map))")

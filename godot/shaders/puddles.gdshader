@@ -19,6 +19,7 @@ shader_type canvas_item;
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/moonlit.gdshaderinc"
 
 // How wet the ground is, how full its puddles, how hard it rains and how
 // dark the hour is, 0..1 (the Storm node sets it each frame).
@@ -216,7 +217,5 @@ void light() {
 	}
 	// A directional light's alpha is its energy again, not a falloff.
 	LIGHT = vec4(got, sky ? 1.0 : LIGHT_COLOR.a);
-	// A shadow takes a share of the light, as on every floor (PIX-528,
-	// relief.gdshaderinc).
-	SHADOW_MODULATE.rgb = COLOR.rgb * max(LIGHT_ENERGY, 1.0);
+	LAMP_SHOWS(COLOR.rgb * to_canvas(world_tone.rgb));
 }
