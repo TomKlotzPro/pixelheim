@@ -78,10 +78,10 @@ def satchel(c, p, when):
     lean, top = p['lean'], p['top']
     swing, late = dragged(p)
     if when == 'chest':
-        a, b = {'front': ((27, 0), (19, 5)), 'side': ((25, 0), (20, 4)), 'back': ((20, 0), (28, 5))}[f]
+        a, b = {'front': ((27, 0), (20, 6)), 'side': ((25, 0), (20, 5)), 'back': ((20, 0), (27, 6))}[f]
         c.line(a[0] + lean, top + a[1], b[0], top + b[1], C('timber', 4))
     if when == 'hip':
-        y = top + 4 + late
+        y = p['hip'] - 2 + late
         letter = ['4444443', '4wwwwW3', '4wwrWv3', '4wWWvv2', '3333322', '.22221.']
         flap = ['4444443', '4333332', '4333332', '43g3322', '3333322', '.22221.']
         x = {'front': 14, 'side': 15 + swing, 'back': 27}[f]
@@ -151,7 +151,7 @@ def cloak(ramp, tone, ragged=False, lining=None, cape=False):
 
     def draw(c, p, when):
         f, t, l, s = p['facing'], p['top'], p['lean'], wave(p)
-        base = min(t + 11, rig.GROUND - 2)
+        base = min(p['hip'] + p['build']['leg'] - 1, rig.GROUND - 2)
         n = rig.CELL
         if f == 'front' and when == 'under':
             a = s(0, 1.4)
@@ -353,36 +353,21 @@ PLAIN = dict(top=('water', 2), sleeve=('plaster', 4), sleeves='rolled', legs=('e
 # dark; f F s S: the skin; e: an eye; p: a cheek; b B: a ribbon.
 HAIR = {
     'tousled': {
-        'front': (['.....HH..h....', '...HHHHhhh.d..', '..HHHHHhhhhhd.', '.HHHhhhhhhhhhd', '.HhhhhhhhhhhdD', 'HhhfhhhffhhfdD',
-                   'hhffeffffefsdd', 'hhffeffffefsdD', '.dfpffffffpsd.', '...sffmmffs...', '....ffffss....'], (6, 10)),
-        'side': (['.....HH.......', '...HHHHhhh.h...', '..HHHHhhhhhhh..', '.HHHhhhhhhhhhd.', '.HHhhhhhhhhhhh.', 'HHhhhhhhhfhhfh.',
-                  'Hhhhhhdffffef..', 'hhhhhdsffffeff.', '.hhhdDsSffpfff.', '..dhdDDsffffm..', '...dDD.ssfffs..'], (6, 10)),
-        'back': (['.....H...hh...', '...HHHHhhhh...', '..HHHhhhdhhhd.', '.HHHhhhhhdhhhd', '.HHhhhhhdhhhdD', 'HHhhhhhhhhhhdD',
-                  'HHhhHhhhhdhhdD', 'HhhhHhhhhdhddD', '.hhdHhhhdhhdD.', '..dd.hhd.ddD..', '....sSsSSs....'], (6, 10))},
+        'front': (['....HHh.h..', '..HHHHhhhd.', '.HHHhhhhhhd', '.HHhfhhhfhd', '.HhffffffhD', '.hsddffddsd', '.hfeffffefs', '..sffffffs.', '..dssmmssd.', '....sffs...'], (5, 9)),
+        'side': (['...HHhh.h..', '..HHHhhhhh.', '.HHHhhhhhhh', '.HHhhhhhhhh', '.Hhhhhhfff.', '.hhhhdsfdf.', '.hhhdSsfef.', '..hhdsfffff', '..dd.sffm..', '.....Ssff..'], (6, 9)),
+        'back': (['....Hh.hh..', '..HHHhhhhd.', '.HHHhhdhhhd', '.HHhhhdhhhd', '.HhhHhhhhdD', '.hhhHhhdhdD', '.hhHhhhdhdD', '..hhHhhddD.', '..dhdhhdD..', '....sSSs...'], (5, 9))},
     'braid': {
-        'front': (['....HHHhhh....', '..HHHHdHhhhd..', '.HHHHhdHhhhhd.', '.HHHhdffhhhhd.', 'HHHhdffffdhhhd', 'HHhdffffffdhdd',
-                   'Hhffeffffefhdd', 'Hhffeffffefhdd', 'hhfpffffffphdD', 'hd.sffmmffshdD', '.d..ffffss.Hhd', '............Hhd', '...........Hhd.',
-                   '............Hhd', '...........Hhd.', '...........bBB.', '............hd.'], (6, 10)),
-        'side': (['....HHHHhh.....', '..HHHHhhhhhh...', '.HHHHhhhhhhhh..', '.HHHhhhhhhhhhd.', 'HHHhhhhhhhhhf..', 'HHhhhhhhhdfff..',
-                  'Hhhhhhdsfffef..', 'hhhhhhdsfffeff.', '.hhhhdDsffpfff.', '.HhddDDsffffm..', '.Hhd...ssfffs..', '..Hhd..........', '.Hhd...........',
-                  '..Hhd..........', '.Hhd...........', '..bBB..........', '...hd..........'], (6, 10)),
-        'back': (['....HHHhhh....', '..HHHHdhhhhd..', '.HHHHhdhhhhhd.', '.HHHhhdhhhhhd.', 'HHHhhhdhhhdhdd', 'HHhhHhdhhhdhdD', 'HhhhHhhdhdhhdD',
-                  'hhhhhHhhdhhddD', '.hhhhhHhhhddD.', '..dhhhHhhddD..', '....sHhhds....', '......Hhhd....', '.....Hhhd.....', '......Hhhd....',
-                  '.....Hhhd.....', '......bBB.....', '......hhd.....'], (6, 10))},
+        'front': (['....HHHhh....', '..HHHHdhhhd..', '.HHHHdhhhhhd.', '.HHHdfdhhhhd.', 'HHHdfffffdhdd', 'Hhsddffddshdd', 'Hhfeffffefhdd', 'hhsffffffshdD', '.hdssmmssdHhd', '.d..sffs..Hhd', '..........Hhd', '.........Hhd.', '..........Hhd', '.........Hhd.', '.........bBB.', '..........hd.'], (5, 9)),
+        'side': (['....HHHh.....', '..HHHhhhhh...', '.HHHhhhhhhh..', '.HHHhhhhhhh..', 'HHhhhhhfff...', 'Hhhhhdsfdf...', 'hhhhhdSfef...', '.hhhhDsffff..', '.HhdDsffm....', '.Hhd.Ssff....', '..Hhd........', '.Hhd.........', '..Hhd........', '.Hhd.........', '..bBB........', '...hd........'], (6, 9)),
+        'back': (['...HHHhh...', '..HHHdhhhd.', '.HHHhdhhhhd', '.HHhhdhhdhd', 'HHhHhdhhhdD', 'HhhHhhdhdhD', 'hhhhHhdhddD', '.hhhhHhhdD.', '..dhhHhdD..', '....sHhds..', '.....Hhd...', '....Hhd....', '.....Hhd...', '....Hhd....', '....bBB....', '.....hd....'], (5, 9))},
     'curls': {
-        'front': (['.....HHhhh......', '...HHHhhhhhhd...', '..HHhhHHhhhhhd..', '.HHhhHhhdhhHhhd.', '.HhhhhhddhHhhddd', 'HHhHHhhhhhhhhhdD',
-                   'HhHhhfhhffhfhddD', 'hhhffeffffefshdD', 'hhdffeffffefsddD', '.hdfpffffffpsdD.', '..d.sffmmffs.d..', '.....ffffss.....'], (7, 11)),
-        'side': (['.....HHhhh......', '...HHHhhhhhd....', '..HHhhHHhhhhhd..', '.HHhhHhhdhhHhhd.', '.HhhhhhddhHhhdd.', 'HHhHHhhhhhhhhhh.',
-                  'HhHhhdhhhhfhhfh.', 'hhhhddhdffffef..', 'hhhhhhdsffffeff.', '.hdhhdDsSffpfff.', '..hdhdDDsffffm..', '...ddDD.ssfffs..'], (7, 11)),
-        'back': (['.....HHhhh......', '...HHHhhhhhhd...', '..HHhhhHHhhhhd..', '.HHhhhHhhdhhhhd.', '.HhHHhhhddhhdhdd', 'HHHhhdhhhhhhhhdD',
-                  'HhhhddhhHHhhhhdD', 'hhhhhhhHhhdhhddD', 'hhhHhhhhhddhhddD', '.hhhdhhhhhhhddD.', '..hhhdhhdhhddD..', '...d.sShSsdd....'], (7, 11))},
+        'front': (['....HHhhhh...', '..HHhhHhhhhd.', '.HHhHhhdhHhd.', '.HhhhhddHhhdd', 'HHhHhhhhhhhdD', 'HhHhffhffhddD', 'hhhsddffddsdD', 'hhhfeffffefsD', '.hdsffffffsd.', '..d.ssmmss.d.', '.....sffs....'], (6, 10)),
+        'side': (['....HHhhh....', '..HHHhhhhhd..', '.HHhhHHhhhhd.', '.HhhHhhdhhHd.', 'HHhhhddhHhhd.', 'HhHHhhhhhhhh.', 'hHhhdhhhfhff.', 'hhhddhdsfdf..', 'hhhhhdSsfef..', '.hdhdDsfffff.', '..hddDsffm...', '...d..Ssff...'], (7, 11)),
+        'back': (['...HHhhhhd...', '..HHhHHhhhd..', '.HHhhhhdhhhd.', '.HhHhhddhdhdd', 'HHHhdhhhhhhdD', 'HhhhdhHHhhhdD', 'hhhhhHhhdhddD', 'hhhHhhhhddhdD', '.hhhhhhhhddD.', '..hhdhdhhdD..', '....dshSsd...'], (6, 10))},
     'bun': {
-        'front': (['....HHhh......', '...HHhhhd.....', '...Hhhhdd.....', '....bBBB......', '...HHHhhhh....', '..HHHhhhhhhd..', '.HHHhhhhhhhhd.',
-                   '.HHhhdhhdhhhd.', '.HhffffffffhD.', '.hffeffffefsd.', '.sffeffffefsS.', '..fpffffffps..', '...sffmmffs...', '....ffffss....'], (6, 13)),
-        'side': (['..HHhh.........', '.HHhhhd........', '.Hhhhdd........', '..bBBBHHhh.....', '...HHHhhhhhh...', '..HHHhhhhhhhh..', '.HHHhhhhhhhhhd.',
-                  '.HHhhhhhhhhff..', '.Hhhhhhhdffff..', '.hhhhhdffffef..', '.dhhhdsffffeff.', '..ddDDsSffpfff.', '......Ssffffm..', '.......ssfffs..'], (6, 13)),
-        'back': (['......HHhh....', '.....HHhhhd...', '.....Hhhhdd...', '......bBBB....', '....HHHhhhh...', '..HHHhhhhhhd..', '.HHHhhdhhhhhd.',
-                  '.HHhhhdhhdhhd.', 'HHhhhdhhhdhhdD', 'HhhhhdhhdhhhdD', 'shhhdhhhdhhddS', '.dhhdhhdhhddD.', '..ddhhhhddDD..', '....ssssSS....'], (6, 13))},
+        'front': (['....Hhh....', '...Hhhdd...', '...hbBBd...', '..HHhhhhh..', '.HHHhhhhhd.', 'HHHhhhhhhhd', 'HHhhfhhfhhd', 'Hhfffffffhd', '.hsddffddsd', '.sfeffffefs', '..sffffffs.', '..sssmmsss.', '....sffs...'], (5, 12)),
+        'side': (['..Hhh......', '.HHhdd.....', '.Hhhdd.....', '..bBHHhh...', '...HHhhhhh.', '..HHhhhhhhh', '.HHhhhhhhhh', '.Hhhhhhfff.', '.hhhhhdfff.', '.dhhhdsfdf.', '..ddDSsfef.', '.....sfffff', '.....sffm..', '.....Ssff..'], (6, 13)),
+        'back': (['....Hhh....', '...HHhdd...', '...Hhhdd...', '....bBB....', '...HHhhh...', '..HHHhhhhd.', '.HHhhdhhhhd', '.HHhhdhdhhd', 'HHhhdhhdhhd', 'Hhhhdhdhhhd', 'shhdhhhdhdS', '.dhdhhdhdd.', '..dhhhddD..', '....ssSS...'], (5, 13))},
 }
 
 
@@ -401,446 +386,416 @@ SLIT = dict(k=C('jet', 0), e=C('plaster', 2))  # a closed helm's, and the eyes i
 
 HELMS = {
     'leather_cap': (tones('umber', 2, k=C('cocoa', 1), **QUILL, **BRASS), {
-        'front': (-5, -6, '''
-            .wWw...................
-            wWWWWv.................
-            .vWvWWv..aab.bbc.......
-            ...vWWWvaaabbbbc.......
-            .....vWWva+abcbbbc.....
-            ......vWWaabbbbbcc.....
-            .......vWabbbbbbcc.....
-            ......kkvkGgkkkkk......
-            ...aaaaaaagnbbbbbbc....
-            ..a++aaaaabbbbbbbbbcc..
-            ..ccccddddddddddddccc..'''.split()),
-        'side': (-7, -6, '''
-            ..wWWW..................
-            .wWWvWWWv...............
-            WWv..vWWWWv..aab.bbc....
-            ......vvWWWva+abbbbbc...
-            .........vWWWabcbbbbc...
-            ...........vWWbbbbbbc...
-            ............vabbbbbcc...
-            ...........kkvkkkGgkk...
-            ......aaaaaaaabbgnbbb...
-            ....a++aaaabbbbbbbbbbbbc
-            ....cccddddddddddddccc..'''.split()),
-        'back': (-3, -6, '''
-            ...................wWw.
-            .................vWWWWv
-            .......aab.bbc..vWWvWv.
-            .......aabbbbcvWWWv....
-            .....a+abcbbbvWWv......
-            .....aabbbbbbWWv.......
-            .....aabbbbbbWv........
-            .....kkkkkkkkkvkk......
-            ...aaaaabbbbbbbbbc.....
-            .a++aaaaabbbbbbbbbcc...
-            .ccccddddddddddddccc...'''.split())}),
+        'front': (-5, -5, '''
+            wWWWv..............
+            .vWvWv..aab.bbc....
+            ...vWWvaaabbbbc....
+            ....vWWva+abcbbbc..
+            ......vWabbbbbbcc..
+            .....kkvkGgkkkkk...
+            ...aaaaaagnbbbbbbc.
+            ..a+aaaaabbbbbbbbbc
+            ..cccddddddddddddcc'''.split()),
+        'side': (-6, -5, '''
+            ..wWW...............
+            .wWvWWv.............
+            WWv.vWWWv..aab.bc...
+            .....vWWWva+abbbbc..
+            .......vWWWabcbbbc..
+            .........kkvkkkGkk..
+            .....aaaaaaabbgnbb..
+            ...a++aaabbbbbbbbbbc
+            ...cccddddddddddccc.'''.split()),
+        'back': (-1, -5, '''
+            ..............vWWWv
+            ....aab.bbc..vWvWv.
+            ....aabbbbcvWWW....
+            ..a+abcbbbvWWv.....
+            ..aabbbbbbWWv......
+            ..kkkkkkkkkvkk.....
+            .aaaabbbbbbbbbc....
+            a+aaaabbbbbbbbbc...
+            ccddddddddddddcc...'''.split())}),
     'iron_helm': (tones('iron', 3, x=C('iron', 1), H=C('rust', 5), h=C('rust', 4), j=C('rust', 3), J=C('rust', 2)), {
-        'front': (-3, -5, '''
-            ....HHHHhhj.......
-            ..HHHhhhjjjJ......
-            .HHhhjjaabbbb.....
-            HHhjJa++abbbbcc...
-            HhjJa++aabbbbbcc..
-            hhj.a+aabbbxxbcc..
-            hjJa++aabbbbxbbcc.
-            hj.a+aabbbbbbbbcc.
-            j.++++++aaaabbbbcc
-            ..cddddddddddddddc
-            ...ab..........bc.
-            ...ab..........bc.
-            ...abb........bbc.
-            ....abb......bbc..
-            .....ab......bc...'''.split()),
-        'side': (-6, -5, '''
-            ......HHHHHhh........
-            ...HHHHhhhhjjJ.......
-            ..HHhhhjjaabbbb......
-            .HHhhjjJa++abbbbc....
-            HHhhjjJa++aabbbbbc...
-            Hhhjj.a++aabbbxxbcc..
-            hhjjJ.a+aabbbbbxbbcc.
-            hjjJ..a+aabbbbbbbbcc.
-            hj.j.++++++aaaabbbbbbc
-            j.J..cdddddddddddddddd
-            ......bbbbabbc.......
-            ......dddddabbc......
-            .....bbbbbdabbc......
-            .....dddddddabbc.....
-            .............abc.....'''.split()),
-        'back': (-1, -5, '''
-            .....HHHHhhj.....
-            ....HHhhhhjjJ....
-            ...aHHhhhjjjJb...
-            ..aaHhhhhjjjJbc..
-            .a+aHhhhjjjjJbbc.
-            .a+aHhhhjjjjJbbc.
-            a+aaHhhhjjjJJbbcc
-            a+aaHhhhjjjJbbbcc
-            ++aaHhhjjjjJabbbc
-            cdddhhjhjjJdddddc
-            .abbhhjajjJbbbbc.
-            .dddhjdddjJddddd.
-            .abbbjbbbJbbbbcc.
-            ..ddddddddddddd..'''.split())}),
-    'wyrm_visor': (tones('pine', 3, R=C('pine', 5), r=C('pine', 4), A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), **SLIT), {
-        'front': (-5, -5, '''
-            .A....................B.
-            AA....................BD
-            AB......aaRrab........BD
-            AB.....a+aRrbbb.......BD
-            AAB...a+abRrbbbb.....ABD
-            .AABBaaabcRrbbcbb.AABBD.
-            ..ABBBabbbRrbbbbcAABBD..
-            ...DDEabcbRrbcbbcBDDE...
-            .....abbbbRrbbbbbcc.....
-            ....a+aaaarraaabbbcc....
-            ....aabbbbbbbbbbbccc....
-            ....bakkkkkkkkkkkkcc....
-            ....bakkkekkkkekkkcc....
-            .....bbbbbarbbbbccc.....
-            ......cccccbccccccd.....'''.split()),
-        'side': (-4, -5, '''
-            A...................B.
-            AA..................BD
-            AB.....aabRr.......ABD
-            AAB...a+abbRrb....ABD.
-            .AABBa+abbbbrrb..ABD..
-            ..AABBBabcbbbrrbBBD...
-            ...DBBBBbbbbbbrrbD....
-            .....DDEbbcbbbbrrc....
-            ....aabbbaaaaaaarrbc..
-            ....abbba+aaabbbbrrbc.
-            ....bbbcabbbbbbbbbrrbc
-            ....bbccabkkkkkkkkbrrc
-            ....bbccabkkkkkekkbbrd
-            ....bbcc..bbbbbbbbccd.
-            ...bbccd...cccc.......
-            ...cc.d...............'''.split()),
-        'back': (-5, -5, '''
-            .A....................B.
-            AA....................BD
-            AB......aaRrab........BD
-            AB.....a+aRrbbb.......BD
-            AAB...a+abRrbbbb.....ABD
-            .AABBaaabcRrbbcbb.AABBD.
-            ..ABBBabbbRrbbbbcAABBD..
-            ...DDEabcbrrbcbbcBDDE...
-            .....abbbbrrbbbbbcc.....
-            ....a+acbbrrbbcbbbcc....
-            ....aabbbcbrcbbbcbcc....
-            ....aabcbbbbbbcbbbcc....
-            .....abbbcbbcbbbccc.....
-            ......cbbbbbbbbccd......
-            .......cc.cc.ccd........'''.split())}),
-    'greymaw_hood': (tones('stone', 3, k=INK, P=C('petal', 1), w=C('plaster', 4), W=C('plaster', 3), t=C('plaster', 5)), {
-        'front': (-1, -3, '''
-            ..a..........b..
-            .aab........bbc.
-            .aPab.aabb.bPbc.
-            .aabaaabbbbbbbc.
-            .aa+kkabbbkkbcc.
-            aa+aaawkkWbbbbcc
-            aa+awwwkkWWWbbcc
-            aaabtdtddtdtbccc
-            aab..........bcc
-            aab..........bcc
-            abb..........bcc
-            .abb........bcc.
-            ..ab........cc..'''.split()),
-        'side': (-1, -3, ['....ab.........', '....aab........', '...aaPbabb.....', '..aaaabbbbbb...', '.aa+aaabbbbbbbb.', '.a++aabbbbkkbbbb.', 'aaa+abbbbbbbbwwwkk', 'aaabbbbbbbbwwwwWk.', 'aabbbbbbb..w.w....', 'aabbbbbb.......', 'aabbbbb........', '.abbbbc........', '.aabbbcc.......', '..abbccc.......']),
-        'back': (-1, -3, ['..a..........b..', '.aab........bbc.', '.aaab.aabb.bbbc.', '.aabaaabbbbbbbc.', '.aaa+aabccbbbcc.', 'aaa+aabbcdbbbbcc', 'aaa+abbbcdbbbbcc', 'aaabbbbbcdbbbccc', 'aabbbbbbcdbbbccc', 'aabbbbbbccbbbccc', 'aabbabbbccbbcbcc', 'abbbabbbbbbbcbcc', '.abb.bbb.bbb.cc.', '..b...b...c..c..'])}),
-    'oilskin_hood': (tones('woad', 2, s=C('plaster', 3), **BRASS), {
         'front': (-3, -4, '''
-            a.................
-            aab...aaabb.......
-            .aabbaa+abbbb.....
-            ..cbbaa+aabbbbc...
-            ...caa+aaabbbbcc..
-            ...aa+aaabbbbbbcc.
-            ..aa+aaaaGgabbbbc.
-            ..aa+abssGgnssbbcc
-            ..aaabsaaggbbcsbcc
-            ..aabs........csbc
-            ..aabs........csbc
-            ..aabsa.......csbc
-            ..aabs........csbc
-            ..aabbs......csbcc
-            .aabbbas....cscbccc
-            .aabbcccssssccccbcc
-            .bbcc...........ccd'''.split()),
+            ....HHHHh.......
+            ..HHHhhhjJ......
+            .HHhhjjabbb.....
+            HHhjJa++abbcc...
+            HhjJa+aabbbbcc..
+            hhj.a+aabxxbcc..
+            hjJa+aabbbxbbcc.
+            hj.a+aabbbbbbcc.
+            j.+++++++aabbbcc
+            ..cdddddddddddcc
+            ...abb......bcc.
+            ...abb......bcc.
+            ....abb....bcc..
+            .....ab....bc...'''.split()),
         'side': (-6, -4, '''
-            a....................
-            aab.....aaabb........
-            .aabbbaa++aabbbb.....
-            ..cbbbaa+aabbbbbbb...
-            ....caa++aabbbbbbbGg.
-            ....aa++aabbbbbbbsggn
-            ....aa+aabbbbbsssabc.
-            ...aa++aabbbbsaac....
-            ...aa+aabbbbbsac.....
-            ...aa+aabbbbsac......
-            ...aa+aabbbbsac......
-            ...aaaabbbbbsac......
-            ...aaabbbbbbsaac.....
-            ...aabbbbbbccsaac....
-            ..aabbbbbbcc.cssaac..
-            ..aabbbbbccd...cccc..
-            ..bbbcccd............'''.split()),
-        'back': (-2, -4, '''
-            ................ab..
-            .......aabb..abbbc..
-            .....aa+abbbabbbc...
-            ....aa+abbbbbbbc....
-            ...aa+aabbcbbbc.....
-            ..aa+aabbbcbbbcc....
-            ..aa+aabbbcbbbbcc...
-            .aa+aabbbbcbbbbcc...
-            .aa+aabbbbbcbbbcc...
-            .aaaabbbbbbcbbbccc..
-            .aaabbcbbbbcbbbbcc..
-            .aabbbcbbbbcbbcbcc..
-            .aabbbcbbbbbbbcbccc.
-            aaabbbcbbbbbbbcbbcc.
-            aabbbccbbbbbbbccbccc
-            aabbcc.ccccccccd.ccd
-            .bcc..............dd'''.split())}),
-    'blackiron_helm': (tones('blackiron', 2, f=C('rust', 4), F=C('rust', 5), h=C('rust', 3), i=C('rust', 2), j=C('rust', 1), Y=(C('flame', 3), C('flame', 3)), O=(C('flame', 1), C('flame', 1)), o=(C('flame', 0), C('flame', 0)), **SLIT), {
-        'front': (-5, -5, '''
-            .Y....................Y.
-            YO....................YO
-            Oo......aabbbb........Oo
-            oh.....a+a+bbbb.......oi
-            hhi...a+aa+bbbcc.....hhi
-            .hhhiaa+ab+bbbbcc.hhhii.
-            ..hhhhiaab+bbbbbchhhij..
-            ...iiijaab+bbbbbciijj...
-            .....aaabb+bbbbbbcc.....
-            ....Fffjffhffjffhihj....
-            ....aaabbbbbbbbbbbcc....
-            ....akkkkkkkkkkkkkkc....
-            ....akkkkekkkkekkkkc....
-            ....aaabbb+bbbbbbbcc....
-            .....aabbb+bbbbbbcc.....
-            ......aabb+bbbbcc.......
-            ........bb+bbcc.........'''.split()),
-        'side': (-4, -5, '''
-            Y...................Y.
-            YO..................OY
-            Oo.....aabbb.......oO.
-            ohh...a++aabbb....hho.
-            .ohhia+aaabbbbcc.hhi..
-            ..hhhhiaaabbbbbchii...
-            ...hhhhhabbbbbbbcj....
-            .....iiijbbbbbbbbcc...
-            ....aaabbbbbbbbbbbcc..
-            ....Fffjffhffjffhffij.
-            ....aabbbbbaaabbbbbcc.
-            ....aabbbcbkkkkkkkkkc.
-            ....abbbbcbkkkkekkkkc.
-            ....abbbbcaabbbbbbbcc.
-            ....bbbbcccaabbbbbcc..
-            .....bbccdddabbbccc...
-            .............bbcc.....'''.split()),
-        'back': (-5, -5, '''
-            .Y....................Y.
-            YO....................YO
-            Oo......aabbbb........Oo
-            oh.....a+a+bbbb.......oi
-            hhi...a+aa+bbbcc.....hhi
-            .hhhiaa+ab+bbbbcc.hhhii.
-            ..hhhhiaab+bbbbbchhhij..
-            ...iiijaab+bbbbbciijj...
-            .....aaabb+bbbbbbcc.....
-            ....Fffjffhffjffhihj....
-            ....aaabbbbbbbbbbbcc....
-            ....aabbbbcbbbbbbccc....
-            ....aabbbbcbbbbbbccc....
-            .....abbbbcbbbbbccc.....
-            .....abbbbbbbbbbccc.....
-            ......ccccccccccd.......'''.split())}),
-    'warden_helm': (tones('slate', 3, T=C('tide', 5), t=C('tide', 4), u=C('tide', 3), U=C('tide', 2), p=C('mist', 4), P=C('tide', 4), **SLIT), {
-        'front': (-3, -5, '''
-            ....TTTTttu.......
-            ..TTTtttuuuU......
-            .TTttuuaabbbb.....
-            TTtuUa++abbbbcc...
-            TtuUa++aabbbbbcc..
-            ttu.a+aabbbbbbcc..
-            tuUa++aabbbbbbbcc.
-            tu.a+aabbbbbbbbcc.
-            u.++++++appabbbbcc
-            ..cdddddpPPuddddddc
-            ...aakkkkPukkkkbc.
-            ...a+kkkkkkkkkkbc.
-            ...aakkekkkkekkbc.
-            ...aaabbbkkbbbbbc.
-            ....aabbbkkbbbbcc.
-            ....ccabbkkbbbccd.
-            ......cbbkkbbcd...'''.split()),
-        'side': (-6, -5, '''
-            ......TTTTTtt........
-            ...TTTTttttuuU.......
-            ..TTtttuuaabbbb......
-            .TTttuuUa++abbbbc....
-            TTttuuUa++aabbbbbc...
-            Tttuu.a++aabbbbbbcc..
-            ttuuU.a+aabbbbbbbbcc.
-            tuuU..a+aabbbbbbbbcc.
-            tu.u.++++++aaaabppabbc
-            u.U..cdddddddddddpPuddd
-            ......bbbaabbbbbkkPkk.
-            ......dddaabbkkkkkkkk.
-            .....bbbbaabbkkkkkekk.
-            .....dddddaabbbbbbbkb.
-            ......bbbdaabbbbbbckb.
-            ......dddddaabbbbcckc.
-            ............cbbbcdkd..'''.split()),
-        'back': (-1, -5, '''
-            .....TTTTttu.....
-            ....TTttttuuU....
-            ...aTTtttuuuUb...
-            ..aaTttttuuuUbc..
-            .a+aTtttuuuuUbbc.
-            .a+aTtttuuuuUbbc.
-            a+aaTtttuuuUUbbcc
-            a+aaTtttuuuUbbbcc
-            ++aaTttuuuuUabbbc
-            cdddttutuuUdddddc
-            .abbttuauuUbbbbc.
-            .dddtuddduUddddd.
-            .abbbubbbUbbbbcc.
-            ..ddddddddddddd..'''.split())}),
-    'frost_hood': (dict(zip('54321', (C('frostfur', t) for t in (5, 4, 3, 2, 1))), l=C('blue', 1), L=C('blue', 2), i=C('ice', 3), I=C('ice', 5)), {
-        'front': (-5, -4, '''
-            ........55554.........
-            .....5555554444.......
-            ...55555555544443.....
-            ..5555555555444443....
-            .555..5555444444443...
-            .54..555554444444433..
-            .44..5555544445444433.
-            .I..55554555554554443.
-            .i..5554555lllll554433
-            .i..5555l......lL54433
-            ....555L........LL5443
-            ....555L........LL4432
-            ....555L........LL5432
-            ....5555L.......LL4432
-            ....55555L.....LL54433
-            ....455555LLLLLL544332
-            .....4554545555454433.
-            ......54.445.445.43...'''.split()),
-        'side': (-7, -4, '''
-            ........55554.........
-            ......5555554444......
-            ....5555555444444.....
-            ..5555555544444443....
-            .555.55555444444443...
-            .54..555544444444443..
-            .44..5555544444444433.
-            .I..555554444444554435
-            .i..5555544445555555.5
-            .i..55555444455lllL...
-            ....555555444455L.....
-            ....555455444455L.....
-            ....555455444345L.....
-            ....554555443445L.....
-            ....554554434445LL....
-            ....55455443444355L...
-            .....544554434435555..
-            ......54.44.443.44....'''.split()),
+            ......HHHHh........
+            ...HHHHhhhjJ.......
+            ..HHhhhjjabbb......
+            .HHhhjjJa+abbbc....
+            HHhhjjJa+aabbbbc...
+            hhjjJ.a+abbbbxbbcc.
+            hj.j.+++++aaabbbbbc
+            j.J..cddddddddddddd
+            ......bbbabc.......
+            ......ddddabc......
+            .....bbbbdabc......
+            .....ddddddbbc.....
+            ...........abc.....'''.split()),
         'back': (-1, -4, '''
-            ........5554.........
-            ......555544444......
-            ....5555544444444....
-            ...55555544444444433.
-            ..555555444444443.343
-            .555554444444444433.3
-            .55555444444444443..3
-            .55554445444444433..I
-            555554455444344433..i
-            555544454443444433..i
-            55554444444344433....
-            55454444544444433....
-            55455444554443433....
-            554554444444434333...
-            .544544444344343332..
-            .5445444334443443.2..
-            ..54.445.444.433.....'''.split())}),
+            .....HHhj.....
+            ...aHHhjjJb...
+            ..aaHhhjjJbc..
+            .a+aHhhjjJbbc.
+            a+aaHhhjJJbbcc
+            a+aaHhhjJbbbcc
+            ++aaHhjjJabbbc
+            cdddhhhjdddddc
+            .abbhhajbbbbc.
+            .dddhjdjddddd.
+            .abbbjbJbbbcc.
+            ..dddddddddd..'''.split())}),
+    'wyrm_visor': (tones('pine', 3, R=C('pine', 5), r=C('pine', 4), A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), **SLIT), {
+        'front': (-4, -4, '''
+            AB....aaRrab......BD
+            AB...a+aRrbbb.....BD
+            AA..a+abRrbbbb...ABD
+            .ABaaabcRrbbcbb.ABD.
+            ..BBabbbRrbbbbcABD..
+            ..DEabcbRrbcbbcBD...
+            ...abbbbRrbbbbbc....
+            ..a+aaaarraaabbbc...
+            ..aabbbbbbbbbbbcc...
+            ..bakkkkkkkkkkkkc...
+            ..bakkkekkkkekkkc...
+            ...bbbbbarbbbbcc....
+            ....cccccbcccccc....'''.split()),
+        'side': (-1, -4, '''
+            AA..............BD
+            AB...aRr.......ABD
+            AA..a+bRrb....ABD.
+            .ABB+abbrrb..ABD..
+            ..ABBabbbrrbBBD...
+            ..DBBBbbbbrrbD....
+            ....DEcbbbbrrc....
+            ...abbaaaaaarrbc..
+            ...bbcbbbbbbbbrrbc
+            ...bcckkkkkkkkbrrc
+            ...bcckkkkkekkbbrd
+            ...bccbbbbbbbbccd.
+            ..bbcd.cccc.......
+            ..ccd.............'''.split()),
+        'back': (-5, -4, '''
+            AA................BD
+            AB.....aaRrab.....BD
+            AB....a+aRrbbb....BD
+            AAB..a+abRrbbb...ABD
+            .AABaaabcRrbbcb.ABD.
+            ..ABBabbbRrbbbcABD..
+            ...DEabcbrrbcbcBD...
+            ...a+acbbrrbbcbbc...
+            ...aabbbcbrcbbcbc...
+            ...aabcbbbbbbcbbc...
+            ....abbbcbbcbbcc....
+            .....cbbbbbbbbcd....
+            ......cc.cc.cc......'''.split())}),
+    'greymaw_hood': (tones('stone', 3, k=INK, P=C('petal', 1), w=C('plaster', 4), W=C('plaster', 3), t=C('plaster', 5)), {
+        'front': (-1, -2, '''
+            ..a........b..
+            .aab......bbc.
+            .aPab.ab.bPbc.
+            .aabaabbbbbbc.
+            .aa+kkabkkbbc.
+            aa+aaakkbbbbcc
+            aa+awwkkWWbbcc
+            aaabtdttdtbbcc
+            aab........bcc
+            aab........bcc
+            .ab........cc.
+            ..ab......cc..'''.split()),
+        'side': (-2, -2, '''
+            ....ab.........
+            ....aab........
+            ...aaPbab......
+            ..aaaabbbbb....
+            .aa+aaabbbbb...
+            .a++aabbbkkbb..
+            aaa+abbbbbbwwkk
+            aaabbbbbbbwwWk.
+            aabbbbbb.......
+            aabbbbb........
+            .aabbbcc.......
+            ..abbccc.......'''.split()),
+        'back': (-1, -2, '''
+            ..a.......b..
+            .aab.....bbc.
+            .aaababbbbbc.
+            .aabaabbbbbc.
+            .aaa+accbbcc.
+            aaa+abcdbbbcc
+            aabbbbcdbbccc
+            aabbbbccbbccc
+            aabbabccbcbcc
+            abbbabbbbcbcc
+            .abb.b.bb.cc.
+            ..b..b....c..'''.split())}),
+    'oilskin_hood': (tones('woad', 2, s=C('plaster', 3), **BRASS), {
+        'front': (-2, -3, '''
+            a...............
+            aab..aabb.......
+            .aabaa+bbb......
+            ..cbaa+abbbc....
+            ...aa+aabbbcc...
+            ...a+aabbbbbcc..
+            ..a+aaabbbbbbc..
+            ..a+assGgssbbcc.
+            ..aabs....sbbcc.
+            ..abs......sbcc.
+            ..abs......sbcc.
+            ..abbs....sbbcc.
+            .aabbbssssbbccc.
+            .aabcccccccbbcc.
+            .bbc........ccd.'''.split()),
+        'side': (-4, -3, '''
+            a.................
+            aab....aab........
+            .aabbba+abbbb.....
+            ..cbbba+abbbbbb...
+            ....caa+abbbbbbGg.
+            ....aa+abbbbbbsggn
+            ....aa+abbbsssabc.
+            ...aa++abbsaac....
+            ...aa+abbbsac.....
+            ...aaaabbsac......
+            ...aaabbbsaac.....
+            ...aabbbbcsaac....
+            ..aabbbbc.cssaac..
+            ..aabbbbc...cccc..
+            ..bbbccd..........'''.split()),
+        'back': (-3, -3, '''
+            .............ab..
+            .......ab.abbbc..
+            .....aa+bbbbbc...
+            ....aa+abbbbc....
+            ...aa+aacbbc.....
+            ..aa+aabcbbcc....
+            ..aa+aabcbbbcc...
+            .aa+aabbcbbbcc...
+            .aaaabbbbcbbccc..
+            .aabbbcbbcbcbcc..
+            .aabbbcbbbbcbccc.
+            aaabbbcbbbbcbbcc.
+            aabbbccbbbbccbccc
+            aabbcc.cccccd.ccd
+            .bcc...........dd'''.split())}),
+    'blackiron_helm': (tones('blackiron', 2, f=C('rust', 4), F=C('rust', 5), h=C('rust', 3), i=C('rust', 2), j=C('rust', 1), Y=(C('flame', 3), C('flame', 3)), O=(C('flame', 1), C('flame', 1)), o=(C('flame', 0), C('flame', 0)), **SLIT), {
+        'front': (-4, -4, '''
+            YO................YO
+            Oo....aabbbb......Oo
+            oh...a+a+bbbb.....oi
+            hh..a+aa+bbbcc....hi
+            .hiaa+ab+bbbbcc.hhi.
+            ..hhiaab+bbbbbchhh..
+            ..iijaab+bbbbbciij..
+            ...aaabb+bbbbbbcc...
+            ..Fffjffhffjffhihj..
+            ..aaabbbbbbbbbbbcc..
+            ..akkkkkkkkkkkkkkc..
+            ..akkkkekkkkekkkkc..
+            ...aabbb+bbbbbbcc...
+            ....aabb+bbbbcc.....
+            ......bb+bbcc.......'''.split()),
+        'side': (-1, -4, '''
+            YO..............OY
+            Oo...abb.......oO.
+            ohh.a+abbb....hho.
+            .ohi+abbbbcc.hhi..
+            ..hhiabbbbbchii...
+            ...hhabbbbbbcj....
+            ....ijbbbbbbbcc...
+            ...aabbbbbbbbbcc..
+            ...Fffhffjffhffij.
+            ...abbbaaabbbbbcc.
+            ...abbbkkkkkkkkkc.
+            ...abbbkkkkekkkkc.
+            ...abbaabbbbbbbcc.
+            ....bcddabbbccc...
+            .........bbcc.....'''.split()),
+        'back': (-6, -4, '''
+            .Y................Y.
+            YO................YO
+            Oo......aabb......Oo
+            oh.....a+a+b......oi
+            hhi...a+aa+bc....hhi
+            .hhhiaa+ab+bcchhhii.
+            ..hhhhiaab+bbchhij..
+            ...iiijaab+bbcijj...
+            .....aaabb+bbbc.....
+            ....Fffjffhjfhhj....
+            ....aaabbbbbbbcc....
+            ....aabbbbcbbbcc....
+            .....abbbbbbbcc.....
+            ......cccccccd......'''.split())}),
+    'warden_helm': (tones('slate', 3, T=C('tide', 5), t=C('tide', 4), u=C('tide', 3), U=C('tide', 2), p=C('mist', 4), P=C('tide', 4), **SLIT), {
+        'front': (-4, -4, '''
+            ....TTTTttu.....
+            ..TTTtttuuuU....
+            .TTttuuaabbbb...
+            TTtuUa++abbbbcc.
+            TtuUa++aabbbbbc.
+            tu.a+aabbbbbbbbc
+            u.++++++appabbbc
+            ..cdddddpPPudddd
+            ...aakkkkPukkkkc
+            ...a+kkkkkkkkkkc
+            ...aakkekkkkekkc
+            ...aaabbbkkbbbbc
+            ....aabbbkkbbbbc
+            ....ccabbkkbbbcd
+            ......cbbkkbbcd.'''.split()),
+        'side': (-5, -4, '''
+            ......TTTt..........
+            ...TTTTttuU.........
+            ..TTtttuabbb........
+            .TTttuuU+abbbc......
+            TTttuuUa+abbbbc.....
+            ttuuU.a+abbbbbbcc...
+            tu.u.++++aaabppabbc.
+            u.U..cddddddddpPuddd
+            ......bbabbbbkkPkk..
+            ......ddabkkkkkkkk..
+            .....bbbabkkkkkekk..
+            .....ddddabbbbbbkb..
+            ......bbdabbbbbckb..
+            ......dddabbbbcckc..
+            ..........bbbcdkd...'''.split()),
+        'back': (-1, -4, '''
+            .....TTtu.....
+            ...aTTtuuUb...
+            ..aaTttuuUbc..
+            .a+aTttuuUbbc.
+            a+aaTttuUUbbcc
+            a+aaTttuUbbbcc
+            ++aaTtuuUabbbc
+            cdddtttudddddc
+            .abbttaubbbbc.
+            .dddtududdddd.
+            .abbbubUbbbcc.
+            ..dddddddddd..'''.split())}),
+    'frost_hood': (dict(zip('54321', (C('frostfur', t) for t in (5, 4, 3, 2, 1))), l=C('blue', 1), L=C('blue', 2), i=C('ice', 3), I=C('ice', 5)), {
+        'front': (-3, -3, '''
+            ......5544.......
+            ....55554444.....
+            ..55555544444....
+            .5555555444444...
+            555.55555444443..
+            44.5555455444443.
+            I..5554554544433.
+            i..555lllLLL4433.
+            i..55l......L443.
+            ...55l......L443.
+            ...55l......L432.
+            ...555l....L4432.
+            ...5554LLLL44332.
+            ...4555545444332.
+            ....45455444433..
+            .....4.4.45.43...'''.split()),
+        'side': (-5, -3, '''
+            .......554........
+            .....5555444......
+            ...5555544444.....
+            .5555555444443....
+            555.55554444443...
+            54..555444444443..
+            44..5555444444433.
+            I..555544444554435
+            i..55554445555554.
+            i..5555444lL......
+            ...5554454lL......
+            ...5545543lLL.....
+            ...5545434455L....
+            ...55454344355L...
+            ....544543435555..
+            .....544.43.44....'''.split()),
+        'back': (-1, -3, '''
+            .......554.......
+            ......554444.....
+            ....555544444....
+            ...5555544444433.
+            ..55555444443.343
+            .55555444444433.3
+            .5555445444433..I
+            55555455444433..i
+            55554454434433..i
+            5545444544443....
+            5545544544343....
+            55455444443433...
+            .54454443434332..
+            .544544344343.2..
+            ..54.45.4443.....'''.split())}),
     'brakemans_cap': (dict(R, o=C('red', 4), k=C('blackiron', 1), K=C('blackiron', 3), l=C('blackiron', 2), **BRASS), {
-        'front': (-2, -5, '''
-            .....oRRRrrr......
-            ..oRRRGGgrrrrrx...
-            .oRRRGxGxgrrrrrx..
-            .RRRRGGGGgrrrrrxx.
-            .RRrrgxgxnrrrrxxx.
-            ..Rrrrggnrrrrrxx..
-            ..GGGGGGGggggggn..
-            ..kkkkkkkkkkkkkk..
-            .lKKKKKKlllllllkk.
-            .lllllllllllllllk.
-            ...kkkkkkkkkkkk...'''.split()),
-        'side': (-3, -5, '''
-            .....oRRRRrr........
-            ..oRRRRRrrrrGgr.....
-            .oRRRRrrrrrGxgxgr...
-            .RRRRrrrrrrGGggnrr..
-            .RRrrrrrrrrgxgxnrrx.
-            ..Rrrrrrrrrrggnrrxx.
-            ...GGGGGGGGgggggggn.
-            ...kkkkkkkkkkkkkkkk..
-            ..............KKKKlll
-            ...............llllllk
-            ................kkkkk'''.split()),
-        'back': (-2, -5, '''
-            .....oRRRRrr......
-            ..oRRRRRrrrrrrr...
-            .oRRRRrrrrrrrrrx..
-            .RRRRrrrrrrrrrrxx.
-            .RRrrrrrrrrrrrxxx.
-            ..Rrrrrrrrrrrrxx..
-            ..GGGGGGGggggggn..
-            ..kkkkkkkkkkkkkk..'''.split())}),
-    'rolfs_nightcap': (tones('shroud', 3, w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2)), {
-        'front': (-5, -5, '''
-            .......aaabbb......
-            ....aa+aaabbbbb....
-            ...a++aabbbbbbbb...
-            ..a++abbcabbbbbbb..
-            ..a+abb.aacbcbcbcc.
-            .aaabb..aabbbbbbcc.
-            .aabb..aabbbbbbbcc.
-            .cbcb..aacbcbcbccc.
-            .abb.wwwwwwWwWwWWWv
-            .abb.wWwWwWWvWvWvWv
-            ..bc.wWwWwWWvWvWvWv'''.split()),
-        'side': (-7, -5, '''
-            ........aaabbb.......
-            .....aa+aaabbbbb.....
-            ...aa++aabbbbbbbb....
-            ..a++aabcabbbbbbbb...
-            ..a+abb.aacbcbcbcbc..
-            .aaabb..aabbbbbbbcc..
-            .aabb..aabbbbbbbbbcc.
-            .cbcb..aacbcbcbcbccc.
-            .abb..wwwwwwwWwWwWWWv
-            .abb..wWwWwWwWWvWvWvv
-            ..bc..wWwWwWwWWvWvWv.'''.split()),
-        'back': (-1, -5, '''
-            ......aaabbb.......
-            ....aa+aabbbbbb....
-            ...a++aabbbbbbbbb..
-            ..a++aabbbbbbcbbbb.
-            ..a+acbcbcbbcc.bbb.
-            .aa+abbbbbbbcc..bbb
-            .aaabbbbbbbbbc..bbc
-            .aacbcbcbcbccc..bcb
-            wwwwwWwWwWwWWWv.bbc
-            wWwWwWWvWvWvWvv.bbc
-            wWwWwWWvWvWvWvv.cb.'''.split())}),
+        'front': (-1, -4, '''
+            ...oRRRrrr.....
+            oRRRGGgrrrrrx..
+            RRRGGGGgrrrrrxx
+            Rrrgxgxnrrrrxxx
+            GGGGGGGggggggn.
+            kkkkkkkkkkkkkk.
+            KKKKKKlllllllkk
+            llllllllllllllk
+            .kkkkkkkkkkkk..'''.split()),
+        'side': (-1, -4, '''
+            ..oRRRRrr..........
+            RRRRRrrrrGgr.......
+            rrrrrrrrgxgxnrrx...
+            rrrrrrrrrggnrrxx...
+            GGGGGGGGgggggggn...
+            kkkkkkkkkkkkkkkk...
+            ...........KKKKlll.
+            ............llllllk
+            .............kkkkk.'''.split()),
+        'back': (-2, -4, '''
+            ....oRRRRrr....
+            .oRRRRRrrrrrrr.
+            oRRRRrrrrrrrrrx
+            RRrrrrrrrrrrrxx
+            .GGGGGGGggggggn
+            .kkkkkkkkkkkkkk'''.split())}),
+    'rolfs_nightcap': (tones('shroud', 3, k=INK, w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2)), {
+        'front': (-3, -4, '''
+            ...aa+aabbb....
+            ..a++aabbbbb...
+            .a++abbcbbbbb..
+            .a+abbkacbcbcc.
+            aaabbkkabbbbcc.
+            aabbkkaabbbbcc.
+            cbcbkkaabcbccc.
+            abb.wwwwwWwWWWv
+            .bc.wWwWvWvWvWv'''.split()),
+        'side': (-6, -4, '''
+            ....a+aaabbb.....
+            ..aa+aabbbbbb....
+            .a++abcabbbbbb...
+            .a+ab.aacbcbcbc..
+            aaab..aabbbbbcc..
+            aabb.aabbbbbbbcc.
+            cbcb.aacbcbcbccc.
+            abb.wwwwwwwWwWWWv
+            .bc.wWwWwWwvWvWv.'''.split()),
+        'back': (-2, -4, '''
+            ......aaabb....
+            ....aa+aabbb...
+            ...a++aabbbbb..
+            ..a++aabbbbcbb.
+            ..a+acbcbcbcbb.
+            .aaabbbbbbbcbbc
+            .aacbcbcbcbcbcb
+            wwwwwWwWwWwWbbc
+            wWwWwWWvWvWvcb.'''.split())}),
 }
 
 
@@ -850,12 +805,12 @@ def helm(name):
 
     def draw(p):
         dx, dy, rows = maps[p['facing']]
-        x, y = p['chin'][0] - 6 + dx, p['chin'][1] - 10 + dy
+        x, y = p['chin'][0] - 5 + dx, p['chin'][1] - 9 + dy
         k = dict(key, e=key['k']) if p['shut'] and 'e' in key else key
 
         def over(c, *_):
-            wide = [len(row.strip('.')) > 9 for row in rows]
-            c.c[:max(y + wide.index(True), p['chin'][1] - 9)] = -1
+            wide = [len(row.strip('.')) > 8 for row in rows]
+            c.c[:max(y + wide.index(True), p['chin'][1] - 8)] = -1
             for j, row in enumerate(rows):  # where it goes round the head, no hair outside it
                 if wide[j]:
                     c.c[y + j, :x + len(row) - len(row.lstrip('.'))] = -1
@@ -863,7 +818,7 @@ def helm(name):
                         c.c[y + j, x + len(row.rstrip('.')):] = -1
             c.map(x, y, rows, k)
             if name == 'rolfs_nightcap':  # its bobble swings
-                c.map(p['chin'][0] - 6 + {'front': -5, 'side': -6, 'back': 13}[p['facing']] + wave(p)(2, 1), p['chin'][1] - 4, ['.www.', 'wwwWv', 'wwWWv', '.Wvv.'], k)
+                c.map(p['chin'][0] - 6 + {'front': -4, 'side': -6, 'back': 11}[p['facing']] + wave(p)(2, 1), p['chin'][1] - 4, ['.www.', 'wwwWv', 'wwWWv', '.Wvv.'], k)
         return over
     return draw
 
@@ -893,7 +848,7 @@ def hung(p):
     if (p['action'] == 'death' and p['frame']) or p['action'] == 'roll':
         return None
     swing, late = dragged(p)
-    return [{'front': 30, 'side': 31 + swing, 'back': 16}[p['facing']] + p['lean'], p['top'] + 4 + late]
+    return [{'front': 30, 'side': 31 + swing, 'back': 16}[p['facing']] + p['lean'], p['hip'] - 2 + late]
 
 
 def facts():
