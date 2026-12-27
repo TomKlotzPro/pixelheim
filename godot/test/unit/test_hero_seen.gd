@@ -195,6 +195,19 @@ func test_the_picture_holds_the_hero_and_every_foe_in_the_fight() -> void:
 	assert_eq(picture.figures(), [] as Array[Array], "nobody while the hero is out of sight")
 
 
+## A great foe leans and hops before a blow, and the line it hides the hero by
+## stays at its feet: carried with its body, a hero beside it was lost.
+func test_a_great_foe_that_leans_still_shows_the_hero_from_its_feet() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	var great := _foe("troll", Vector2(90, 140))
+	great.world = world
+	great.drawing.show_hero()
+	great.sprite.position += Vector2(2, -5)
+	great.drawing.tick()
+	assert_eq(float((great.sprite.material as ShaderMaterial).get_shader_parameter("stands")) + great.sprite.global_position.y, great.global_position.y)
+
+
 ## The shader tells who is behind a piece by the feet the picture says: read
 ## back as the shader reads them, they are right to a hair for a figure
 ## anywhere on it, and over its edges.

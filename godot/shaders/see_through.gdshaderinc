@@ -21,6 +21,8 @@ const float SEEN_FINE = 64.0;
 // This far behind it they stand whole in its shade: as they step round a
 // trunk the light leaves them, and nothing jumps.
 const float SEEN_DEEP = 7.0;
+// One who stands on the very row of a piece is drawn under it.
+const float SEEN_LEVEL = 0.05;
 // Their colours in the piece's shade, by day and at night (a wood is dark
 // enough by then).
 const vec3 SEEN_SHADE = vec3(0.5, 0.57, 0.72);
@@ -41,7 +43,7 @@ vec4 seen_at(vec2 at) {
 // the picture), in pixels: 0, nobody there or in front of it.
 float seen_past(vec4 who, float foot) {
 	float feet = seen_from.y - SEEN_FEET + (floor(who.g * 255.0 + 0.5) * 256.0 + floor(who.r * 255.0 + 0.5)) / SEEN_FINE;
-	return who.a < 0.1 ? 0.0 : max(foot - feet, 0.0);
+	return who.a < 0.1 ? 0.0 : max(foot + SEEN_LEVEL - feet, 0.0);
 }
 
 bool shows_someone(vec2 pixel, float foot) {
