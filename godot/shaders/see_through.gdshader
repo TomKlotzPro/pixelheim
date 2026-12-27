@@ -12,7 +12,7 @@ shader_type canvas_item;
 #include "res://shaders/relief.gdshaderinc"
 
 // A length of something that goes on behind it, away from us (a rampart up the
-// screen): its far side is no edge, so it is neither rounded nor rimmed there.
+// screen): where its picture ends is no edge, so it is neither rounded nor rimmed.
 uniform bool goes_on = false;
 
 varying vec2 canvas_pos;
@@ -30,7 +30,7 @@ void fragment() {
 		NORMAL_MAP = RELIEF_FLAT;
 	}
 	RIM_FIND(0);
-	if (goes_on && rim_out.y < -0.3) {
+	if (goes_on) {
 		rim_out = vec3(0.0);
 	}
 	MOONLIT_SKY;
