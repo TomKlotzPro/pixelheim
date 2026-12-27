@@ -312,6 +312,12 @@ func test_a_pail_of_water_puts_a_fire_out_in_fits() -> void:
 		var under: Node = view.ground if ruin == 0 else view.actors
 		var wet := under.get_children().filter(func(node: Node) -> bool: return node is AnimatedSprite2D and node.sprite_frames == ItemIcons.effect("wet"))
 		assert_eq(wet.size(), 1, "the floor wet")
+	var ash := view.props.get_node("AshFall") as CanvasItem
+	assert_eq(ash.modulate.a, 1.0, "ash falls while a fire burns")
+	for i in view.fires.size():
+		CampsLayer.douse(view, i, 0.01)
+	await wait_seconds(0.5)
+	assert_lt(ash.modulate.a, 1.0, "and thins once the last is out")
 
 
 ## The lawns burn by the walls and further downwind than up, never a road, and

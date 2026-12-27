@@ -601,9 +601,9 @@ static func _decor_ruins(view: MapView) -> void:
 			view.fires.append(fire)
 		else:
 			_smoulder(view, ruins[i]["rect"], 0.0 if burning else -1.0)
-	# That night's ash comes down over all of it.
+	# That night's ash comes down over all of it, till the last fire is out (douse).
 	if burning and not GameState.settings.reduce_motion:
-		_fire_air(view, "", Rect2(Vector2.ZERO, view.data.size * TILE), preload("res://shaders/ash_fall.gdshader"), 7, {})
+		_fire_air(view, "", Rect2(Vector2.ZERO, view.data.size * TILE), preload("res://shaders/ash_fall.gdshader"), 7, {}).name = "AshFall"
 
 
 ## A burning ruin bars the way as a standing house does (PIX-515: the hero
@@ -805,6 +805,11 @@ static func douse(view: MapView, index: int, seconds := 1.2, struck := Vector2.I
 	# A ruin put out smoulders on, as the ruins do the days after.
 	if fire.has("ruin"):
 		_smoulder(view, rect, lands if poured else -1.0)
+	var ash := view.props.get_node_or_null("AshFall")
+	if ash != null and view.fires.all(func(one: Dictionary) -> bool: return one.get("out", false)):
+		var thins := ash.create_tween()
+		thins.tween_property(ash, "modulate:a", 0.0, 8.0)
+		thins.tween_callback(ash.queue_free)
 
 
 ## How long a pail's water is in the air: swung (the throw's first two
