@@ -1,6 +1,7 @@
 """The people of the game: a body to breathe and walk with, for heads and clothes of their own (folk_looks.py).
 `python folk.py [names]` draws <look>.png (and _lit) and folk.json in assets/world/folk/: 48 x 48 cells, the ground line at y 40,
-a row a facing (front, side to the right, back); idle 0-3, walk 4-9, give 10-11, and in the front row the task, 12-15."""
+a row a facing (front, side to the right, back); idle 0-3, walk 4-9, give 10-11, the task 12-15 (the front's, or all three rows'),
+glad 16-19 and grave 20-21 (the breath again, with another face), and for whoever has a `sit`, seated 22-25."""
 import json, os, sys
 from kit import *
 
@@ -151,6 +152,57 @@ def legs_side(c, k, width, top, step):
     c.rect(MID - width // 2 + 1, top, MID + width // 2 - 2, top, k['c'])
 
 
+# Seated, by facing: the lap towards us and the shins under it; the thighs along and the shins down; the hips on the seat, from behind.
+# A skirt falls over it all. The hips are SEAT rows higher than a standing person's: whoever seats them puts row 31 on the seat.
+SEAT = 3
+SAT = [['.CCccc.cccdd.', 'CCccccDccccdd', 'CcccddDccccdD', '.dddd...dddD.', '.cccd...cccd.', '.MMMM...MMMK.', '.MMMK...MMKK.'],
+       ['CccccccccC..', 'cccccccccccc', 'ddddddddcccc', '........dccc', '........dccc', '........MMMK', '........MMMMK'],
+       ['.CccccccccdD.', '.cccccccccdD.', '..ddddddddD..']]
+SAT_SKIRT = [['.CCCccccccdd.', 'CCcccccccccdd', 'CCccccccccddD', '.CcccdccccdD.', '.CccddcccddD.', '.dcddccccdDD.', '..MMM...MMK..'],
+             ['CCcccccccC..', 'Cccccccccccc', 'dcccccccccccd', '.ddddddccccd', '......dcccdD', '......dccddD', '.......MMMMK'],
+             ['.CccccccccdD.', 'CccccccccccdD', '.ddddddddddD.']]
+MUG = (['.WWw.', '.Tttu', '.Ttuu', '..uU.'], (1, 2))
+
+
+def seated(who, facing, f):
+    """The four frames of somebody seated: at rest, a breath, then their `sit`: 'mug' (lifted, savoured) or 'talk' (a hand opened)."""
+    b, kind = BUILDS[who['build']], who['sit']
+    d, up = (0, 1, 0, 0)[f], f > 1
+    ls, _, rs, _ = b['arms']
+    ss = (b['side'][0][0] + b.get('lean', 0), b['side'][0][1])
+    y = ls[1] - SEAT
+    if facing == 1:
+        near = [ss, (24, y + 4), (30, y + 3)]
+        if up:
+            near = [ss, (25, y + 3), (30, y - 4)] if kind == 'mug' else [ss, (26, y + 2), (32, y - 1 - (f == 3))]
+        pose = {'l': [(ss[0] + 2, ss[1]), (26, y + 4 + SEAT), (31, y + 4 + SEAT)], 'r': [(x, q + SEAT) for x, q in near]}
+    elif facing == 0:
+        l, r = [ls, (ls[0], y + 4 + SEAT), (21, y + 5 + SEAT)], [rs, (rs[0] + 1, y + 4 + SEAT), (26, y + 5 + SEAT)]
+        if up:
+            r = [rs, (rs[0] + 2, y + 3 + SEAT), (27, y - 3 + SEAT)] if kind == 'mug' else [rs, (rs[0] + 3, y + 3 + SEAT), (rs[0] + 5, y - 1 + SEAT - (f == 3))]
+        pose = {'l': l, 'r': r}
+    else:
+        l, r = [ls, (ls[0] - 1, y + 3 + SEAT), (ls[0], y + 5 + SEAT)], [rs, (rs[0] + 1, y + 3 + SEAT), (rs[0], y + 5 + SEAT)]
+        if up:
+            r = [rs, (rs[0] + 2, y + 2 + SEAT), (rs[0] + (1 if kind == 'mug' else 4), y - 2 + SEAT - (f == 3))]
+        pose = {'l': l, 'r': r}
+    low = lambda pts: [(x, q + d - SEAT) for x, q in pts]
+    return {'sit': True, 'down': d, 'l': low(pose['l']), 'r': low(pose['r']), 'glad': up and kind == 'talk', 'face': 'shut' if kind == 'mug' and f == 3 else None,
+            'things': [('mug', 'r', 1)] if kind == 'mug' and facing != 2 else [], 'front': 'r' if up and facing == 0 else None}
+
+
+def chat(who, facing, f):
+    """What somebody with no `task` of their own does with their hands: a breath, then one opened in talk (from behind, to the chin)."""
+    still, ss = poses(who)[facing][f % 2], BUILDS[who['build']]['side'][0]
+    if f < 2:
+        return still
+    _, _, rs, _ = BUILDS[who['build']]['arms']
+    hand = {0: [rs, (rs[0] + 3, rs[1] + 2), (rs[0] + 4, rs[1] + 1 - f)], 1: [ss, (ss[0] + 5, ss[1] + 3), (ss[0] + 10, ss[1] + 3 - f)],
+            2: [rs, (rs[0] + 2, rs[1] + 1), (rs[0] + 1, rs[1] - f)]}[facing]
+    kept = [t for t in who.get('held', {}).get(facing, ()) if t[1] != 'r']
+    return {**still, 'down': 0, 'l': poses(who)[facing][0]['l'], 'r': hand, 'things': kept, 'glad': f == 3, 'face': None}
+
+
 def sway(rows, by):
     """A hem a pixel to one side: the last three rows lean, the fold with them."""
     if not by:
@@ -171,8 +223,8 @@ def draw(who, facing, pose):
     """One frame. `pose`: down (the breath, in rows), step (of a walk or None), l and r (each arm's points), face, head [dx, dy], and what is held."""
     b, k = BUILDS[who['build']], key(who)
     c = Cel(CELL, CELL)
-    down, step = pose.get('down', 0), pose.get('step')
-    neck = NECK + b['neck']
+    down, step, sit = pose.get('down', 0), pose.get('step'), pose.get('sit')
+    neck = NECK + b['neck'] - SEAT * bool(sit)
     ups = b['up'][facing]
     top = neck + down
     sleeve = [k[ch] for ch in who.get('sleeve', 'Aab')]
@@ -185,7 +237,7 @@ def draw(who, facing, pose):
         """What a hand holds, its grip on the hand's own pixel."""
         for name, at, front in pose.get('things', held.get(facing, ())):
             if at == hand and front == over:
-                rows, (gx, gy) = who['props'][name][:2]
+                rows, (gx, gy) = MUG if name == 'mug' else who['props'][name][:2]
                 x, y = (pose[hand][-1] if hand in 'lr' else (MID, top))
                 part(c, shape(rows, x - gx, y - gy, k), INK)
 
@@ -201,8 +253,13 @@ def draw(who, facing, pose):
     behind = pose.get('behind', who.get('behind', {}).get(facing))
     if behind:
         part(c, shape(behind[2], MID + behind[0], top + behind[1], k), INK)
-    # what stands
-    if 'skirt' in b:
+    # what stands, or sits
+    if sit:
+        rows = (SAT_SKIRT if 'skirt' in b else SAT)[facing]
+        if b.get('skirt') and b['skirt'][facing] in (ROBE, ROBE_S):
+            rows = [r.translate(str.maketrans('CcdD', 'AabB')) for r in rows]
+        part(c, shape(rows, MID - 6 + 2 * (facing == 1), FOOT - SEAT - 4, k), k['D'])
+    elif 'skirt' in b:
         rows, going = b['skirt'][facing], step in (0, 1, 3, 4)
         bottom = FOOT - 1 - b.get('short', 0) - going  # a step lifts the hem off the shoes
         lift = {None: (0, 0), 0: (0, 1), 1: (0, 1), 2: (0, 0), 3: (1, 0), 4: (1, 0), 5: (0, 0)}[step]
@@ -225,7 +282,7 @@ def draw(who, facing, pose):
         else:
             legs_front(c, k, width, y, step, facing == 2)
     low = who.get('low', {}).get(facing)
-    if low:
+    if low and not sit:
         c.map(MID + low[0], NECK + low[1], low[2], k)
     # what breathes
     part(c, shape(ups, MID - (wide(ups) + (facing == 1)) // 2, top, k), k['D'])
@@ -250,6 +307,8 @@ def draw(who, facing, pose):
     dx, rows = who['head'][facing] if isinstance(who['head'][facing], tuple) else (0, who['head'][facing])
     if facing == 0:
         rows = patched(who.get('heads', {}).get(pose.get('face'), rows), who.get('faces', {}).get(pose.get('face'), ()))
+    if pose.get('glad') and facing != 2:
+        rows = patched(rows, who['grin']) if 'grin' in who and facing == 0 else glad(rows, facing)
     hx, hy = pose.get('head', (0, 0))
     lean = who.get('lean', b.get('lean', 0)) if facing == 1 else 0
     x = MID - (wide(rows) + 1) // 2 + dx + hx + lean
@@ -293,6 +352,14 @@ def shut(rows):
             if ch == 'e' and j + 1 < len(rows) and i < len(rows[j + 1]) and rows[j + 1][i] == 'e':
                 out[j][i] = 'f'
     return [''.join(r) for r in out]
+
+
+def glad(rows, side=0):
+    """The heads are typed with their mouths closed and level, as the hero's; glad, its corners go up (in profile the one we
+    see). A mouth with a beard round it is left to the eyes over it. Who has a `grin` of their own shows that instead."""
+    j = max((j for j, r in enumerate(rows) if 'm' in r), default=0)
+    ends = [rows[j].find('m') - 1, rows[j].rfind('m') + 1][:1 if side else 2]
+    return patched(rows, [(x, j - 1, ['m']) for x in ends]) if j and all(rows[j - 1][x] in 'FfsSpP' for x in ends) else rows
 
 
 def moved(points, dx, dy):
@@ -358,6 +425,16 @@ def person(who):
         for p in who['task']:
             d = p.get('down', 0)
             rows[0].append(draw(who, 0, {**still, **{h: still[h] and [(x, y + d) for x, y in still[h]] for h in 'lr'}, **p}))
+    for facing, breath in enumerate(poses(who)):
+        if 'turns' in who and facing == 1:  # a well's crank, once round
+            rows[1] += [draw(who, 1, {**breath[f % 2], 'things': [], 'head': (f // 2, 0), 'l': None, 'r': [breath[0]['r'][0], (26, 31), at]}) for f, at in enumerate(who['turns'])]
+        elif 'task' not in who:
+            rows[facing] += [draw(who, facing, chat(who, facing, f)) for f in range(4)]
+        rows[facing] += [Cel(CELL, CELL)] * (16 - len(rows[facing]))
+        rows[facing] += [draw(who, facing, {**p, 'glad': True}) for p in breath[:4]]
+        rows[facing] += [draw(who, facing, {**p, 'face': 'shut', 'head': (0, 1)}) for p in breath[:2]]
+        if 'sit' in who:
+            rows[facing] += [draw(who, facing, seated(who, facing, f)) for f in range(4)]
     return rows
 
 
@@ -370,7 +447,7 @@ if __name__ == '__main__':
             a = cel.a
             assert not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()), name + ' touches the border of its cell'
         grid(os.path.join(HERE, name), cels, worn())
-    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4} for n, w in WHO.items()}
+    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')
     print(len(named), 'people')

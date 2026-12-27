@@ -59,6 +59,9 @@ const LIES := 3.0
 ## idle: the last of the four, a blink, comes once.
 const RIG := "hero/rig.json"
 const BREATHS := [[0, 1.0], [1, 1.0], [2, 1.0], [0, 1.0], [1, 1.0], [2, 1.0], [0, 1.0], [1, 1.0], [3, 1.0]]
+## Seated: three slow breaths, then a mug lifted or a hand moved in talk; and
+## somebody with no work of their own, a hand opened at the same pace.
+const SEATED := [[0, 4.0], [1, 4.0], [0, 4.0], [1, 4.0], [0, 4.0], [1, 3.0], [2, 2.0], [3, 6.0], [2, 2.0]]
 
 static var _tables := {}
 static var _lit := {}
@@ -94,7 +97,15 @@ static func _person(line: Dictionary) -> Dictionary:
 		columns[action] = rig[OF.get(action, action)]
 	columns["idle"] = (rig["idle"] as Dictionary).merged({"played": BREATHS})
 	if line.has("task"):
+		var at := int(rig["sword"]["at"]) + int(line["task"])
 		columns["task"] = {"at": rig["sword"]["at"], "frames": line["task"], "fps": line["fps"], "loop": true}
+		if line.has("chat"):
+			columns["task"]["played"] = SEATED
+		# Their quiet breath again with a smile, and with the head bowed; then seated.
+		columns["glad"] = (columns["idle"] as Dictionary).merged({"at": at}, true)
+		columns["grave"] = {"at": at + 4, "frames": 2, "fps": 1, "loop": true}
+		if line.has("sit"):
+			columns["sit"] = {"at": at + 6, "frames": line["sit"], "fps": 4, "loop": true, "played": SEATED}
 	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns, "level": true}
 
 

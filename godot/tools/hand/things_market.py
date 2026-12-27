@@ -101,9 +101,49 @@ def runner(c, x0, x1, deep, ramp=P, t=4, seed=2):
         c.dot(x, TOP, C(ramp, t + 1)); c.dot(x, TOP + low, C(ramp, t - 1 - crease))
 
 
+SHUT = {}                                                     # while `shut_up` draws: the sheet (ramp, tone, seed) over the goods
+
+
+def sheeted(c, goods, ramp, t, seed):
+    """The day's goods gone under a sheet: it goes from the top of one to the next, falls over the board's edge and is tied round."""
+    n, yy, xx = canvas(c.w, c.h)
+    goods(n)
+    tops = np.where(n.a.any(axis=0), n.a.argmax(axis=0), TOP).astype(float)
+    tops[:X0 + 1], tops[X1:] = TOP, TOP
+    top = np.min([np.roll(tops, d) + abs(d) * .5 for d in range(-14, 15)], axis=0) - 1.5
+    top = np.maximum(top, TOP - 2 - 2.4 * np.minimum(xx[0] - X0, X1 - xx[0]))   # it slides off at the ends
+    g, low = rng(seed), []
+    while len(low) < c.w:
+        low += [TOP + 6 + int(g.integers(-1, 2))] * int(g.integers(4, 8))
+    low = np.array(low[:c.w])
+    slope = np.convolve(top, [-1, -1, 0, 1, 1], 'same')        # down to the right: away from the light
+    m = (xx >= X0) & (xx <= X1) & (yy >= np.round(top)) & (yy <= low)
+    pleat = ((xx + seed) % 7 == 3) & (yy > TOP)
+    tone = t - (slope > .8) + (slope < -.8) * (yy < TOP) + (yy <= np.round(top) + 1) - (yy > TOP) - pleat - (xx > X1 - 3)
+    c.fill(m, ramp, np.clip(tone, 0, 9))
+    for x in range(X0 + 3, X1 - 2, 9):                        # it hangs in folds from what it covers
+        c.fill(m & (np.abs(xx - x - (yy - TOP) * .25) < .6) & (yy > top + 4) & (yy < TOP), ramp, max(0, t - 1))
+    c.fill(m & (yy == low), ramp, max(0, t - 2))
+    c.rect(X0, TOP + 2, X1, TOP + 2, C('thatch', 2))
+    for x in (X0 + 8, X1 - 9):                                # the cord's two knots, their ends
+        c.rect(x, TOP + 1, x + 1, TOP + 3, C('thatch', 3)); c.dot(x, TOP + 4, C('thatch', 2)); c.dot(x + 2, TOP + 4, C('thatch', 1))
+
+
+def shut_up(draw, *sheet):
+    """`draw`'s stall when nobody keeps it: its goods under a `sheet`, what stood before it taken in."""
+    SHUT['by'] = sheet
+    try:
+        return draw()
+    finally:
+        SHUT.clear()
+
+
 def stall(hang, goods, under=boarded, foot=None, **facts):
     """Two posts, a board, its goods, then the cloth over them. `foot`: what leans against it, on the ground before it. `facts`: done's."""
     c, yy, xx = canvas(62, 64)
+    if SHUT:
+        shown, foot = goods, None
+        goods = lambda c: lay(c, sheeted, shown, *SHUT['by'], line=(SHUT['by'][0], 0))
     under(c)
     posts(c, 14, 15, 29)
     board(c)
@@ -289,7 +329,8 @@ def stall_cloth():
             c.rect(x, TOP - 1, x, low, C('slate', 3 - (x > 23) - (x == 20) + (x == 18))); c.dot(x, 51, C('slate', 5)); c.dot(x, 53, C('slate', 5)); c.dot(x, low, C('slate', 1))
         c.rect(17, TOP - 1, 26, TOP - 1, C('slate', 4))
     def hang(c):
-        lay(c, length)
+        if not SHUT:
+            lay(c, length)
         cloth(c, ((13, 15), (28, 15)), ((8, 27), (27, 27)), 'ash', 4, 2, 3, 4, ('wine', 2, (.24, .32)), ((.1, .2), (.6, .7)))
         c.rect(26, 15, 44, 18, C('ash', 4)); c.rect(26, 15, 44, 15, C('ash', 5))
         for j, t in enumerate((5, 4, 4, 2)):                  # the roll, two cords round it
@@ -415,4 +456,6 @@ def stall_cloth_2():
 
 def pieces():
     return dict(stall_greens=stall_greens(), stall_fish=stall_fish(), stall_bread=stall_bread(), stall_cloth=stall_cloth(), stall_empty=stall_empty(),
+                stall_greens_shut=shut_up(stall_greens, 'khaki', 3, 2), stall_fish_shut=shut_up(stall_fish, 'ash', 3, 5),
+                stall_bread_shut=shut_up(stall_bread, 'plaster', 3, 1), stall_cloth_shut=shut_up(stall_cloth, 'tan', 3, 4),
                 stall_greens_2=stall_greens_2(), stall_fish_2=stall_fish_2(), stall_bread_2=stall_bread_2(), stall_cloth_2=stall_cloth_2())
