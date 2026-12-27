@@ -22,6 +22,10 @@ static func _plan_props(view: MapView) -> void:
 	view.outdoor_props = KeptGround.props(view.data) if outdoor else {"props": [], "flat": {}, "drawn": {}}
 	if not view.frames.is_empty():
 		view.outdoor_props = HouseArt.unfenced(view.outdoor_props, view.frames)
+	# The village past its gate brings its own (Skyline), on a copy: the plan is kept.
+	if not view.skyline.is_empty():
+		var own := view.outdoor_props
+		view.outdoor_props = {"props": own["props"] + view.skyline["props"], "flat": own["flat"].merged(view.skyline["flat"]), "drawn": own["drawn"].merged(view.skyline["drawn"])}
 	view.data.covered = {}
 	for prop: Dictionary in view.outdoor_props["props"]:
 		if (prop["foot"] as Rect2).has_area():
@@ -65,14 +69,14 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 	root.position = Vector2(prop["cell"] * TILE) + Vector2(0, sort_y)
 	root.add_to_group("decor")
 	var kind: String = prop["kind"]
+	var look := look_of(view, prop)
 	if kind == "lamp":
-		_add_lamp_post(view, root, prop["cell"], sort_y)
+		_add_lamp_post(view, root, prop["cell"], sort_y, look)
 	else:
-		# A barrel's and a crate's as the settlement keeps them (Hamlet.store),
-		# its picture up the cell with the folk's (MapProps.STORE_RISE).
-		var stored := kind in ["barrel", "crate"]
-		var art := in_snow(view, prop["cell"], Hamlet.store(view.data.id, kind, prop["cell"]) if stored else prop["art"])
-		var rise := MapProps.STORE_RISE if stored else 0
+		# A barrel's and a crate's picture up the cell with the folk's
+		# (MapProps.STORE_RISE).
+		var art := in_snow(view, prop["cell"], look)
+		var rise := MapProps.STORE_RISE if kind in STORED else 0
 		var still := stand_thing(root, art, Vector2(HamletArt.cells_wide(art) * TILE / 2.0, sort_y - rise) - Vector2(0, sort_y))
 		if kind == "fountain":
 			_light_fountain(view, root, still, prop["cell"])
@@ -215,11 +219,10 @@ const LAMP_POOL := Vector2(8, 12)
 ## a post with its lantern (LampArt), its foot on the bottom of the cell;
 ## at night its glass lit (the dark doesn't touch it), a soft halo round
 ## the glass and its light pooled on the ground about its foot. In its look
-## (PIX-524, `look_of`): at the square's corners a lantern either side of a
+## (PIX-524, `lamp_look`): at the square's corners a lantern either side of a
 ## taller post, a halo round each and one light, so the budget holds
 ## (test_night_light).
-static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: float) -> void:
-	var look := look_of(view, cell)
+static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: float, look: String) -> void:
 	var drawn := LampArt.look(look, snowy(view, cell))
 	var foot: Vector2 = drawn["foot"]
 	var bottom := Vector2(TILE / 2.0, TILE - sort_y)
@@ -265,7 +268,7 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 ## great one (Yards.SQUARE_LAMPS) from the Town age, a lantern either side;
 ## elsewhere the street lamp. Those either side of a road look at one another,
 ## and two at a door, a step apart, away from it.
-static func look_of(view: MapView, cell: Vector2i) -> String:
+static func lamp_look(view: MapView, cell: Vector2i) -> String:
 	if view.data.id == "town" and cell in Yards.SQUARE_LAMPS and GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE:
 		return "double"
 	if view.data.tile_at(cell + Vector2i.RIGHT * 2) == "lamp":
@@ -278,6 +281,21 @@ static func look_of(view: MapView, cell: Vector2i) -> String:
 ## square's corner past it.
 static func _way_by(view: MapView, cell: Vector2i, side: Vector2i) -> bool:
 	return [side, side * 2, side + Vector2i.UP].any(func(off: Vector2i) -> bool: return Hamlet.is_way(view.data.id, view.data.tile_at(cell + off)))
+
+
+## What a settlement keeps in its own way (Hamlet.store).
+const STORED := ["barrel", "crate"]
+
+
+## What `prop` looks like on this map: a lamp its LampArt.LOOKS, a barrel or a
+## crate as the settlement keeps them, anything else its picture. One seen past
+## the village's gate carries the town's own answer (Skyline).
+static func look_of(view: MapView, prop: Dictionary) -> String:
+	if prop.has("look"):
+		return prop["look"]
+	if prop["kind"] == "lamp":
+		return lamp_look(view, prop["cell"])
+	return Hamlet.store(view.data.id, prop["kind"], prop["cell"]) if prop["kind"] in STORED else prop["art"]
 
 
 ## How wide a lamp's shadow is: its post's foot and its lantern.

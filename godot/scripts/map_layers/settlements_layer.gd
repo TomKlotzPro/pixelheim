@@ -2,16 +2,14 @@ class_name SettlementsLayer
 extends MapLayer
 ## areas: town rooms travel +town-age*
 ## Each settlement's set dressing, what the Post's routes put up, chimney
-## smoke and the village seen far off (Hamlet, Routes, PIX-248, PIX-313,
+## smoke and the village seen from its road (Hamlet, Routes, PIX-248, PIX-313,
 ## PIX-322), and the houses' own plan: MapView's `plan_houses`,
 ## `plan_hamlet`, `plan_routes` and `plan_healed` units, its `decor_hamlet`
-## and `decor_routes` ones, and the smoke and village life its lit windows
-## add (PIX-359).
+## and `decor_routes` ones (PIX-359).
 
 ## Chimney smoke (PIX-313, PIX-523): how far it may lean either side of its
-## chimney's mouth (a gale leans it furthest), in pixels. A cottage's, a forge's and the
-## village's seen far off (small, as the village is there) and a camp's
-## fire's (thin, PIX-554), beside a burning house's
+## chimney's mouth (a gale leans it furthest), in pixels. A cottage's, a forge's
+## and a camp's fire's (thin, PIX-554), beside a burning house's
 ## (shaders/fire_smoke.gdshader): how big its puffs and its lean, how dark,
 ## how dense, and how high it climbs (pixels).
 const SMOKE_LEFT := 12
@@ -21,7 +19,6 @@ const SMOKE_HEAD := 10.0
 const SMOKE := {
 	"cottage": {"swell": 0.75, "soot": 0.0, "density": 1.35, "climb": 56},
 	"forge": {"swell": 0.95, "soot": 1.0, "density": 1.35, "climb": 56},
-	"far": {"swell": 0.4, "soot": 0.0, "density": 1.0, "climb": 30},
 	"camp": {"swell": 0.5, "soot": 0.0, "density": 1.0, "climb": 40},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
@@ -36,14 +33,6 @@ const LANTERN_REACH := 40.0
 ## How strongly it burns: less than a street lamp, as the windows either side
 ## throw their own light on the same ground.
 const LANTERN_ENERGY := 0.24
-## A burnt house seen small from afar smokes with this share of a ruin's
-## motes in town (PIX-248).
-const VILLAGE_RUIN_SMOKE := 0.4
-## Its lamps lit one to each this many cells about (PIX-311), how far and how
-## strongly.
-const VILLAGE_LAMPS_APART := 2
-const VILLAGE_LAMP_REACH := 30.0
-const VILLAGE_LAMP_ENERGY := 0.3
 
 
 ## The settlement's dressing, the routes' pieces and the ash healed round
@@ -60,33 +49,35 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_routes", func() -> void: _decor_routes(view))
 
 
-## Where patches may grow, then the houses: the town's own, or the village
-## far off.
+## Where patches may grow, then the houses and the wall round them: the map's
+## own, or on the overworld what is seen of the village past its gate. Only
+## drawn there: the block's cells stay as they are.
 static func plan_houses(view: MapView) -> void:
 	# Where patches may grow is read before anything is drawn over the map;
 	# worked out on the first visit this session and kept (KeptGround).
 	view.patch_decks = KeptGround.decks(view.data)
-	# Far off (the overworld) the town's block of roofs is the village, small.
-	var near := view.data.id not in PunyTerrain.SKYLINE_MAPS
-	view.homes = HouseArt.plan(view.data.id, view.data.grid) if near else ([] as Array[Dictionary])
-	view.frames = HouseArt.frames(view.data.grid, GameState.town_tier()) if view.data.id == "town" else ([] as Array[Dictionary])
-	HouseArt.block(view.data.grid, view.homes)
-	# The village as it stands now: its ruins, its rebuilt houses, what each age
-	# added. Only drawn: the block's cells stay as they are. Kept while the town
-	# doesn't change (KeptGround.skyline).
 	view.skyline = {}
 	if view.data.id in PunyTerrain.SKYLINE_MAPS:
-		var done := Town.done_projects(GameState.settlement)
-		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
-		view.skyline = KeptGround.skyline(view.data, done, ruins)
+		view.skyline = KeptGround.skyline(view.data)
 		view.homes = view.skyline["houses"]
-	# One wall, its gatehouse where the road runs through: the town's, the ring
-	# round it far off, Greyhold's.
-	view.rampart = {}
-	if not view.skyline.is_empty():
+		view.frames = view.skyline["frames"]
 		view.rampart = view.skyline["rampart"]
-	elif Rampart.STONE.has(view.data.id):
-		view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)))
+		return
+	view.homes = HouseArt.plan(view.data.id, view.data.grid)
+	view.frames = HouseArt.frames(view.data.grid, GameState.town_tier()) if view.data.id == "town" else ([] as Array[Dictionary])
+	HouseArt.block(view.data.grid, view.homes)
+	view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement))) if Rampart.STONE.has(view.data.id) else {}
+
+
+## The town as its own map plans it now, as far as it is seen from its road
+## (Skyline.plan): its houses, its props, its yards and its doors' boards. As
+## units on `slices`, the view in the array handed back once the first has run.
+static func plan_town(slices: Slicer) -> Array[MapView]:
+	var town: Array[MapView] = []
+	slices.add("town_load", func() -> void: town.append(MapView.new(MapData.load_tiered("town", Town.done_projects(GameState.settlement), 1), null)))
+	for part: Callable in [plan_houses, PropsLayer._plan_props, _plan_hamlet, SignsLayer._read_doors]:
+		slices.add("town" + part.get_method(), func() -> void: part.call(town[0]))
+	return town
 
 
 ## A settlement's set dressing (Hamlet): what stands blocks the open ground it
@@ -117,6 +108,7 @@ static func _plan_hamlet(view: MapView) -> void:
 	# Whoever holds the place now (Greyhold's colours).
 	grown.append_array(Hamlet.held(view.data.id, GameState.progression.quests))
 	view.hamlet = Hamlet.plan(view.data, kept, grown)
+	view.hamlet["pieces"].append_array(view.skyline.get("pieces", []))
 	for cell: Vector2i in view.hamlet["blocks"]:
 		view.data.covered[cell] = true
 
@@ -137,33 +129,6 @@ static func _plan_routes(view: MapView) -> void:
 	for cell: Vector2i in view.routes["blocks"]:
 		view.data.covered[cell] = true
 		view.patches.erase(cell)
-
-
-## The village far off (PIX-248): smoke over what still lies in ruins, and its
-## lamps lit at night (its houses are HouseArt's, their smoke and their windows
-## with them). Small posts with small lights: the village is small here.
-static func add_village_life(view: MapView) -> void:
-	for cell: Vector2i in view.skyline["growth"]:
-		WoodsLayer.add_wood(view, view.skyline["growth"][cell], Vector2(cell * TILE) + Woods.foot(cell))
-	for ruin: Rect2i in view.skyline["ruins"]:
-		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
-	# Every lamp burns, but the town's lamps stand close here, small: one
-	# light to each few (PIX-311), so its blocks of ground keep room for
-	# what moves at the City age (test_night_light).
-	var lit: Array[Vector2i] = []
-	for cell: Vector2i in view.skyline["lamps"]:
-		var root := Node2D.new()
-		root.position = Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 2)
-		root.add_to_group("decor")
-		view.actors.add_child(root)
-		PropsLayer.burn(view, root, PropsLayer.stand_thing(root, "far_lamp_off", Vector2.ZERO), "far_lamp")
-		PropsLayer.lamp_shadow(view, cell, WorldArt.size("things", "far_lamp").y)
-		if lit.any(func(other: Vector2i) -> bool: return maxi(absi(other.x - cell.x), absi(other.y - cell.y)) <= VILLAGE_LAMPS_APART):
-			continue
-		lit.append(cell)
-		var light := Lights.make(root.position, VILLAGE_LAMP_REACH, Lights.LAMP, VILLAGE_LAMP_ENERGY, true)
-		view.props.add_child(light)
-		view.hut_glows.back().set_meta("light", light)
 
 
 ## A thread of chimney smoke rising from `at`, as `look` (SMOKE) smokes: a
@@ -192,6 +157,8 @@ static func mooring(grid: Dictionary, cell: Vector2i, wide: int) -> int:
 ## the actors on its foot with a box on each cell it blocks, what lies flat
 ## on the ground, boats afloat on the swell, washing on its line.
 static func _decor_hamlet(view: MapView) -> void:
+	for cell: Vector2i in view.skyline.get("growth", {}):
+		WoodsLayer.add_wood(view, view.skyline["growth"][cell], Vector2(cell * TILE) + Woods.foot(cell))
 	var beds := {}
 	for piece: Dictionary in view.hamlet["pieces"]:
 		if String(piece.get("art", "")).begins_with("kitchen_garden"):

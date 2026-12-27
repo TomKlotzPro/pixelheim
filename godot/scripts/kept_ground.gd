@@ -13,7 +13,7 @@ extends RefCounted
 ## them out ahead a few rows a frame (`working`, on a Slicer): a cold
 ## Ashenreach is some sixty frames of 3 ms in the browser (PR #338), so the
 ## seven maps under the Reach's sky are worked out early in the session,
-## long before the hero reaches an edge. The props, the village far off and
+## long before the hero reaches an edge. The props, the village past its gate and
 ## the field's blocking scatter, the slow parts of planning a map, are kept
 ## the same way (props, skyline, solid), and so are its woods, the slowest
 ## part of drawing one (woods: the Deepwood's 25 ms of 33, PIX-360).
@@ -160,7 +160,7 @@ static var _kept := {}
 ## The same drawing -> where its patches may grow (Gathering.decks), and
 ## what that was worked out from.
 static var _decks := {}
-## The same drawing -> its props, its village far off, its blocking
+## The same drawing -> its props, its village past the gate, its blocking
 ## scatter and the packs' camps: {"fingerprint", "value"} each (props,
 ## skyline, solid, camps).
 static var _props := {}
@@ -711,11 +711,26 @@ static func _camps_print(data: MapData) -> int:
 	return hash([data.grid.hash(), data.regions.hash(), data.covered.hash(), data.portals.hash(), data.spawn])
 
 
-## The village far off on `data` (Skyline.plan) for the town grown through
-## `done`, with `ruins` still burnt: kept while the town doesn't change.
-static func skyline(data: MapData, done: Array, ruins: Array) -> Dictionary:
-	return _keep(_skylines, data.id + data.variant, hash([data.grid.hash(), done, ruins]),
-		func() -> Dictionary: return Skyline.plan(data.grid, MapData.load_tiered("town", done, 1), ruins))
+## The village past its gate on `data` (Skyline.plan), from the town as its own
+## map plans it now: kept while the town doesn't change, read only.
+static func skyline(data: MapData) -> Dictionary:
+	var slices := Slicer.new()
+	skyline_working(data, slices)
+	slices.finish()
+	return _skylines[data.id + data.variant]["value"]
+
+
+## The same, kept already, or worked out by `slices`, a part of the town at a
+## time: 10 ms of a frame when the Reach is drawn beside the hero.
+static func skyline_working(data: MapData, slices: Slicer) -> void:
+	var age := GameState.town_tier()
+	var wishes := Town.wishes_standing(GameState.settlement, Gathering.day_of(GameState.world.steps))
+	var fingerprint := hash([data.grid.hash(), Town.done_projects(GameState.settlement), age, wishes])
+	if int(_skylines.get(data.id + data.variant, {}).get("fingerprint", 0)) == fingerprint:
+		return
+	var town := SettlementsLayer.plan_town(slices)
+	slices.add("town_seen", func() -> void:
+		_skylines[data.id + data.variant] = {"fingerprint": fingerprint, "value": Skyline.plan(data.grid, town[0], age)})
 
 
 ## The field decor that blocks on `data` (Scatter.solid), around the cells

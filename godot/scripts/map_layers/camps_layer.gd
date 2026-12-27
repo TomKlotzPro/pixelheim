@@ -96,6 +96,13 @@ const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## dozen on the square and washed its ash white.
 const FIRE_POOL := 6
 const FIRE_REACH := 36.0
+## The whole village's glow seen from its road that night, redder than a
+## flame's (the grass before the wall went lime under that): how far inside
+## its north wall it rises from, how far it is seen, in pixels, how strong.
+const BURNING := Color(1.0, 0.4, 0.2)
+const BURNING_AT := 48.0
+const BURNING_SEEN := 300.0
+const BURNING_ENERGY := 0.3
 
 
 ## The camps' units of a map's plan, after the props' (MapView.planning):
@@ -584,23 +591,35 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_camps", func() -> void:
 		for cell: Vector2i in view.camps:
 			_add_camp_piece(view, cell, view.camps[cell]))
-	if view.data.id == "town":
+	if view.data.id == "town" or not view.skyline.is_empty():
 		slices.add("decor_ruins", func() -> void: _decor_ruins(view))
 
 
 ## The town's ruins smoking, and on the night of the fire still burning
 ## (PIX-151), but for the ones the hero put out (PIX-197): those smoulder,
-## as the ruins do the days after.
+## as the ruins do the days after. From the road, the ones seen past the gate
+## (Skyline).
 static func _decor_ruins(view: MapView) -> void:
 	var burning := GameState.progression.prologue != Prologue.DONE
 	var ruins := Town.ruins(Town.done_projects(GameState.settlement))
 	for i in ruins.size():
+		var rect: Rect2i = ruins[i]["rect"]
+		if not view.skyline.is_empty():
+			rect.position += Skyline.TOWN_AT
+			if not view.frames.any(func(frame: Dictionary) -> bool: return frame["rect"] == rect):
+				continue
 		if burning and i not in GameState.progression.prologue_doused:
-			var fire := {"rect": ruins[i]["rect"], "nodes": _add_fire(view, ruins[i]["rect"]), "ruin": i}
+			var fire := {"rect": rect, "nodes": _add_fire(view, rect), "ruin": i}
 			_bar(view, fire)
 			view.fires.append(fire)
 		else:
-			_add_smoke(view, ruins[i]["rect"])
+			_add_smoke(view, rect)
+	# From the road, all of the village burning: one wide glow over its wall.
+	if burning and not view.skyline.is_empty():
+		var walls: Rect2i = view.skyline["block"]
+		var glow := Lights.make(Vector2(walls.position * TILE) + Vector2(walls.size.x * TILE / 2.0, BURNING_AT), BURNING_SEEN, BURNING, BURNING_ENERGY, true)
+		glow.set_meta("blaze", true)
+		view.props.add_child(glow)
 
 
 ## A burning ruin bars the way as a standing house does (PIX-515: the hero
@@ -683,11 +702,12 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 ## windows where its picture has them (HouseArt).
 static func _burning(view: MapView, rect: Rect2i) -> Dictionary:
 	var tiles := {}
+	var drawn := view.look()
 	var glass := view.panes.map(func(pane: Node2D) -> Vector2i: return pane.get_meta("cell") if is_instance_valid(pane) else Vector2i(-1, -1))
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
-			tiles[cell] = "window" if cell in glass else String(view.data.grid.get(cell, ""))
+			tiles[cell] = "window" if cell in glass else String(drawn.get(cell, ""))
 	return tiles
 
 
@@ -811,9 +831,8 @@ static func douse(view: MapView, index: int, seconds := 1.2) -> void:
 
 
 ## Smoke and embers over a burnt house (PIX-146): pixel motes drifting up
-## from its footing, the embers quicker and fewer (a `share` of them, for a
-## house seen small from afar). Still with Reduce motion.
-static func _add_smoke(view: MapView, rect: Rect2i, share := 1.0) -> void:
+## from its footing, the embers quicker and fewer. Still with Reduce motion.
+static func _add_smoke(view: MapView, rect: Rect2i) -> void:
 	if GameState.settings.reduce_motion:
 		return
 	var middle := Vector2(rect.position * TILE) + Vector2(rect.size * TILE) / 2.0
@@ -823,7 +842,7 @@ static func _add_smoke(view: MapView, rect: Rect2i, share := 1.0) -> void:
 		motes.position = middle
 		motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 		motes.emission_rect_extents = extents
-		motes.amount = maxi(1, roundi((4 if ember else 12) * share))
+		motes.amount = 4 if ember else 12
 		motes.lifetime = 1.6 if ember else 3.5
 		motes.direction = Vector2.UP
 		motes.spread = 20.0

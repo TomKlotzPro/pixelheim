@@ -16,10 +16,7 @@ class_name HouseArt
 ## moves ("sway").
 
 const TILE := MapView.TILE
-const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", FAR, Rampart.FAMILY]
-## The village's houses seen from the Reach, small: "far_" before the name each
-## has in the town.
-const FAR := "houses_far"
+const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", Rampart.FAMILY]
 ## Which picture stands at each door, by map.
 const STANDS := {
 	"town": {
@@ -154,12 +151,6 @@ static func sized(state: String, rect: Rect2i, turn: int) -> String:
 	return ""
 
 
-## The picture of the town's house with its door at `door` as it is seen from
-## the Reach ("" for none).
-static func far_of(door: Vector2i) -> String:
-	return "far_" + String(STANDS["town"][door]) if STANDS["town"].has(door) else ""
-
-
 ## Where the foot of a picture on `rect` (cells) stands, in map pixels.
 static func foot_of(rect: Rect2i) -> Vector2:
 	return Vector2((rect.position.x + rect.size.x / 2.0) * TILE, rect.end.y * TILE)
@@ -182,32 +173,60 @@ static func door_of(house: Dictionary) -> Rect2:
 
 ## One of the map's houses standing (`plan`, Skyline's): its picture, its board
 ## over the street, its smoke. On the Night of Ash the hall alone still stands,
-## nobody in it (PIX-516): dark, and scorched, from the Reach too.
+## nobody in it (PIX-516): dark, and scorched, from the road too.
 static func raise(view: MapView, house: Dictionary) -> void:
 	if house["piece"] == "":
 		return
 	var empty: bool = GameState.progression.prologue != Prologue.DONE and (view.data.id == "town" or not view.skyline.is_empty())
 	var at := foot_of(house["rect"])
-	var root := stand(view, house["piece"], at, empty)
+	var root := stand(view, house["piece"], at, empty or house.has("sunk"))
 	view.houses[house["rect"]] = root
 	if empty:
 		(root.get_child(0) as CanvasItem).self_modulate = SCORCHED
-	var door := door_of(house)
+	if house.has("sunk"):
+		_sink(view, root, house["sunk"])
+		if not empty:
+			glaze(view, root, house["piece"], [], false, house["sunk"])
+		return
+	# The village's, seen past its gate, have their boards and no nameplate.
+	if ShopSign.BOARDS.has(house.get("board", "")):
+		_hang(root, house, house["board"])
 	for entry: Dictionary in view.door_signs:
 		if entry["door"] != house["door"]:
 			continue
-		var top := door.position.y
+		var top := door_of(house).position.y
 		if ShopSign.BOARDS.has(entry["label"]):
-			var hook: Variant = about(house["piece"])["sign"]
-			var hinge := point(house["piece"], at, hook) if hook != null else door.position + Vector2(-ShopSign.WIDE / 2.0, 1)
-			entry["node"] = ShopSign.build(entry["label"], hook == null)
-			entry["node"].position = hinge - at
-			root.add_child(entry["node"])
-			top = minf(top, hinge.y)
-			if root.has_meta("halo"):
-				ShopSign.light(root.get_meta("halo"))
+			entry["node"] = _hang(root, house, entry["label"])
+			top = minf(top, at.y + entry["node"].position.y)
 		# The nameplate rises over its door and its board.
 		entry["over"] = house["door"].y * TILE - top + 2.0
+
+
+## The board `label` hung on `house`, standing on `root`.
+static func _hang(root: Node2D, house: Dictionary, label: String) -> Node2D:
+	var hook: Variant = about(house["piece"])["sign"]
+	var hinge := point(house["piece"], root.position, hook) if hook != null else door_of(house).position + Vector2(-ShopSign.WIDE / 2.0, 1)
+	var board := ShopSign.build(label, hook == null)
+	board.position = hinge - root.position
+	root.add_child(board)
+	if root.has_meta("halo"):
+		ShopSign.light(root.get_meta("halo"))
+	return board
+
+
+## Leaves of the house on `root` what rises over the wall it stands behind: its
+## picture without the lowest `sunk` pixels, sorted there, before the wall. Its
+## shadow is the wall's.
+static func _sink(view: MapView, root: Node2D, sunk: int) -> void:
+	var house := root.get_child(0) as Sprite2D
+	var seen := house.texture.duplicate() as AtlasTexture
+	seen.region.size.y -= sunk
+	house.texture = seen
+	house.offset.y += sunk
+	root.position.y -= sunk
+	for flag in root.get_children().slice(1):
+		flag.free()
+	view.house_shadows.pop_back()
 
 
 ## `piece` standing among the actors with its foot at `at` (map pixels),
@@ -244,7 +263,7 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		view.house_shadows.append(shadow_of(piece, at))
 	if empty:
 		return root
-	var smoke := "far" if family == FAR else ("forge" if piece in FORGES else "cottage")
+	var smoke := "forge" if piece in FORGES else "cottage"
 	for chimney: Array in facts.get("chimneys", []):
 		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), smoke)
 	if FIRES.has(piece):
@@ -273,7 +292,7 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 			LightsLayer.add_halo(view, torch, LightsLayer.LAMP_HALO - 3, LightsLayer.LAMP_HALO_PEAK)
 		view.props.add_child(Lights.make((one + other) / 2.0 + Vector2(0, TILE), GATE_REACH, Lights.FIRE, Lights.FIRE_ENERGY, true))
 	if int(facts.get("frames", 1)) == 1:
-		glaze(view, root, piece, spilt, family not in [FAR, Rampart.FAMILY])
+		glaze(view, root, piece, spilt, family != Rampart.FAMILY)
 	if facts.has("beam"):
 		_shine(view, point(piece, at, facts["beam"]))
 	return root
@@ -293,17 +312,20 @@ static func _moving(family: String, piece: String, at: Vector2, lit: bool) -> An
 
 ## The windows of `piece`, on `root` at its foot, lit at night, each at its own
 ## minute of the evening. Those near the ground light it (`spills`), but beside
-## another's light or the lantern's (`spilt`: where along the wall).
-static func glaze(view: MapView, root: Node2D, piece: String, spilt: Array, spills: bool) -> void:
+## another's light or the lantern's (`spilt`: where along the wall). None of
+## the lowest `sunk` pixels', behind a wall (_sink).
+static func glaze(view: MapView, root: Node2D, piece: String, spilt: Array, spills: bool, sunk := 0) -> void:
 	var family := family_of(piece)
 	for box: Rect2i in panes(piece):
+		if sunk > 0 and box.end.y > WorldArt.foot(family, piece).y - sunk:
+			continue
 		var pane := _part(family, piece, box, true, PANE)
+		pane.offset.y += sunk
 		pane.self_modulate = TentArt.LIT
 		pane.visible = false
 		pane.set_meta("cell", Vector2i((root.position + pane.offset) / TILE))
 		root.add_child(pane)
 		view.panes.append(pane)
-		# From afar its glass alone: the village's lamps light its streets.
 		var middle := box.position.x + box.size.x / 2.0
 		if spills and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR and not spilt.any(func(other: float) -> bool: return absf(other - middle) < SPILLS_APART):
 			spilt.append(middle)

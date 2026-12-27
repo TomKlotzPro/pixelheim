@@ -63,20 +63,6 @@ def lamp_double(frame=0, lit=True):
     return c, x + 1, a, b
 
 
-def far_lamp(frame=0, lit=True):
-    """A street lamp, from the fields outside: the same crook in a few strokes, its lantern three wide."""
-    c, yy, xx = canvas(20, 24)
-    c.rect(6, 6, 6, 18, C(T, 3)); c.rect(7, 6, 7, 18, C(T, 1))
-    c.rect(7, 4, 10, 4, C(T, 3)); c.rect(6, 5, 7, 5, C(T, 2)); c.rect(10, 5, 11, 5, C(T, 1)); c.dot(11, 6, C(S, 2))
-    c.rect(10, 7, 12, 7, C(S, 3)); c.rect(9, 8, 13, 8, C(S, 2)); c.rect(10, 12, 12, 12, C(S, 1))
-    for j in range(3):
-        for i in range(3):
-            c.map(10 + i, 9 + j, ['q'], {'q': (PANE_DAY[PANE[j][i]], C('flame', int(FLAMES[frame][j][i]))) if lit else C(S, 3 - (i + j) // 2)})
-    c.rect(5, 18, 8, 18, C(S, 3)); c.dot(8, 18, C(S, 1))
-    ink(c)
-    return c, 7, [11, 10]
-
-
 def lamp_wall(frame=0, lit=True, left=False):
     """On a wall: the same worn carving, bolted to its plate."""
     c, yy, xx = canvas(24, 30)
@@ -275,7 +261,7 @@ def lamp(draw):
 def pieces():
     p = {}
     for name, draw in (('lamp_post', lamp_post), ('lamp_post_left', partial(lamp_post, left=True)), ('lamp_double', lamp_double),
-                       ('lamp_wall', lamp_wall), ('lamp_wall_left', partial(lamp_wall, left=True)), ('lamp_ember', lamp_ember), ('far_lamp', far_lamp)):
+                       ('lamp_wall', lamp_wall), ('lamp_wall_left', partial(lamp_wall, left=True)), ('lamp_ember', lamp_ember)):
         p[name], p[name + '_off'] = lamp(draw)
     for i, ribbon in enumerate(RIBBONS):
         p[f'lantern_{i + 1}'], p[f'lantern_{i + 1}_off'] = lamp(partial(lantern_ring, ribbon=ribbon))

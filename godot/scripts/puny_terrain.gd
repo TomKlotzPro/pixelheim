@@ -102,8 +102,8 @@ const OUTDOOR := ["grass", "forest", "marsh", "ash", "sand", "snow", "stone"]
 ## A wall and the gates in it (Rampart).
 const RAMPART := ["wall", "door", "door_shut"]
 
-## Maps that show the whole village as one block of roofs (the overworld):
-## Skyline draws the village there, small (PIX-248).
+## Maps that hold the village as one block of roofs (the overworld): what is
+## seen of it past its gate stands there (Skyline).
 const SKYLINE_MAPS := ["overworld"]
 
 static var _sheet: PunySheet

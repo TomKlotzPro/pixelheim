@@ -81,9 +81,7 @@ var _shown := Transform2D()
 ## The village small inside its walls on the map `on` (Atlas.village): the town as
 ## it has grown, its burnt houses ash.
 static func village_block(on: MapData) -> Dictionary:
-	var done := Town.done_projects(GameState.settlement)
-	var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
-	return Atlas.village(on, MapData.load_tiered("town", done, 1), ruins)
+	return Atlas.village(on, KeptGround.skyline(on) if on.id in PunyTerrain.SKYLINE_MAPS else {})
 
 
 ## `block`'s cells on a page that draws its map at `at`.

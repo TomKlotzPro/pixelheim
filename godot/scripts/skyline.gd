@@ -1,119 +1,112 @@
 class_name Skyline
 ## areas: travel field
-## The village seen from outside (PIX-248). The overworld holds Pixelheim as
-## one block of roof inside a rampart, and it used to be drawn as a keep
-## among one-tile house icons, on every other cell, in teal and red
-## roofs the village doesn't have: nothing of the place the hero walks in.
-## Now the block is the village itself, small: the town map as it stands
-## (its ruins, its rebuilt houses, what each age added) read into the block
-## cell by cell - every house drawn small, by the same hand and with the same
-## roof as from its own street (HouseArt, tools/hand/houses_far.py), its
-## windows lit at night and smoke from its chimneys; the river and its bridge,
-## the streets, the fields and the woods; ash and charred logs
-## where a house still lies burnt; and one ring of the town's own rampart
-## round it, its gatehouse where the road comes in as the town draws it
-## (Rampart: the same stone, towers, raised portcullis, and as scorched while
-## the ruins stand), whole-size, so the gate seen from the road is the gate
-## the hero walks out of.
+## The village seen from its road. The overworld holds Pixelheim as one block
+## of roof inside a rampart, and it was drawn there as a scale model (PIX-248):
+## all of the town shrunk into it, the hero as tall as its houses, the trees
+## and the post hut beside it whole. Now the ring is a window on the town
+## itself, at its own size: the part of it past its north gate, each cell of
+## the town TOWN_AT further on, so the gate is the same place from both sides.
+## Odo's shop stands left of the avenue and the inn right of it, Upper Street
+## runs across behind them, and of the hall only what rises over the ring's
+## south wall is seen.
 ##
-## The town is some three times the block's size each way: its columns
-## shrink evenly, its rows by TOWN_ROWS. Everything stays whole 16px tiles,
-## nothing is scaled. Pure: MapView draws what this plans; the block's cells
-## stay what they were, so nothing is walked on.
+## Nothing is drawn twice: what stands in the window is what the town's own map
+## plans at that hour of its story (KeptGround.skyline) - its ground and paving,
+## its lamps, flower beds and yards, its houses, its ruins - moved, and the
+## same layers draw it. A house the ring's side walls would cut is left out,
+## and something GROWS in its place. Left out too: the townsfolk, and the
+## lawn's own tufts, which are the Reach's.
+##
+## Pure: MapView draws what this plans; the block's cells stay what they were,
+## so nothing is walked on and its doors are no doors.
 
-## Each of the block's rows inside its ring, as the first of the town's rows
-## (inside its walls) it stands for: two for the top of the inn's tall roof
-## under the wall, three for the rest of it and the houses along the top
-## street, the street, two for each band of houses below, the cottages'
-## two, then the south river with the woods behind it. An even shrink lost
-## the streets between the bands. Used when the block has as many rows as
-## this; otherwise the rows shrink evenly too.
-const TOWN_ROWS := [0, 2, 5, 8, 11, 14, 17, 20, 23, 26, 28, 32]
-## How far in from the town map's edge its wall may stand: past it, the
-## fields outside (PIX-248).
-const FIELDS_OUTSIDE := 4
-## What the town's tiles read as from afar; the rest is grass. The shrine's
-## wooded hill reads as its woods: the land's cliffs, three times too big for
-## it, stood about like hedges.
-const READS := {
-	"water": "water", "bridge": "water", "dock": "water",
-	"path": "path", "lamp": "path", "well": "path", "counter": "path",
-	"ash": "ash", "forest": "forest", "crops": "crops", "mountain": "forest",
+## The town's cells on the overworld: its gate stands on the ring's.
+const TOWN_AT := Vector2i(8, 40)
+## What grows where the walls would cut a house (the alchemist's, the smithy):
+## town cell -> which of Woods' family. Low by the streets, taller against the
+## south wall; no crown reaches the gate or the avenue.
+const GROWS := {
+	Vector2i(26, 16): "oak_small_1", Vector2i(28, 16): "bush_1", Vector2i(27, 14): "sapling_1", Vector2i(29, 14): "flower_lilac_1",
+	Vector2i(56, 16): "birch_1", Vector2i(54, 16): "oak_4", Vector2i(51, 16): "bush_berry", Vector2i(56, 14): "bush_2",
+	Vector2i(53, 13): "flower_red_1", Vector2i(52, 14): "sapling_2",
 }
-## Its woods, seen small.
-const SMALL_WOOD := ["oak_small_1", "sapling_1", "bush_1", "oak_small_2", "bush_2", "sapling_2", "bush_3", "oak_small_3"]
-## Planks over the water: a bridge, the dock.
-const SPANS := ["bridge", "dock"]
-## The town's well, and the square's fountain once it's built, and a burnt
-## house's remains, seen small: our own things.
-const WELL := "far_well"
-const DEBRIS := ["far_burnt_1", "far_burnt_2", "far_burnt_3"]
+## The grand avenue's third pair of lamps: too far in for anyone outside the
+## walls to see, and two lights more than a block of the ground takes beside
+## the Reach's own (test_night_light).
+const UNSEEN := [Vector2i(38, 10), Vector2i(42, 10)]
 
 
-## The village in the overworld's block (empty without one):
+## The village in the overworld's block, in the overworld's cells (empty
+## without one), from the `town` planned as its own map is, at its `age`:
 ## - block: the block, rampart included;
-## - ground: cell -> the tile its ground is drawn as (streets, the river,
-##   ash where a house burnt, the fields and woods under their growth);
-## - rampart: the ring round it and its gatehouse, as Rampart.plan draws
-##   them (scorched while `ruins` stand);
-## - objects: cell -> the thing of ours that stands there (wells, burnt logs);
-## - growth: cell -> its trees and wheat;
-## - houses: each house as MapView.homes has a town's: its "rect", its "door",
-##   its "piece" (HouseArt.far_of);
-## - roofs: cell -> the roof kind of the house standing on it (the map
-##   screen colours each house by it, PIX-266);
-## - lamps: the cells the town's lamps light at night;
-## - ruins: the burnt houses, in the block's cells, smouldering.
-## `town` is the town map as it has grown, `ruins` its burnt houses (Town.ruins'
-## rects).
-static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictionary:
+## - ground: cell -> the tile its ground is drawn as;
+## - rampart: the ring round it and its gatehouse (Rampart.plan, in the town's
+##   cells, so its faces are the town's);
+## - houses, frames: MapView's homes and frames. A house keeps its "board",
+##   and says how much of its foot the south wall hides ("sunk", pixels);
+## - roofs: cell -> the roof kind of the house on it (the book's page);
+## - props, flat, drawn: MapProps.plan's, each prop with the town's "look";
+## - pieces: the yards' (Hamlet.plan's pieces);
+## - streets, worn, trodden: the paving (Streets);
+## - growth: cell -> what GROWS there.
+static func plan(grid: Dictionary, town: MapView, age: int) -> Dictionary:
 	var out := {
-		"block": Rect2i(), "ground": {}, "rampart": {}, "objects": {}, "growth": {}, "houses": [] as Array[Dictionary],
-		"roofs": {}, "lamps": [], "ruins": [],
+		"block": block(grid), "ground": {}, "rampart": {}, "houses": [] as Array[Dictionary], "frames": [] as Array[Dictionary],
+		"roofs": {}, "props": [], "flat": {}, "drawn": {}, "pieces": [], "streets": {}, "worn": {}, "trodden": {}, "growth": {},
 	}
-	var outer := block(grid)
-	var room := outer.grow(-1)
-	var from := inside(town)
-	if room.size.x < 2 or room.size.y < 2 or not from.has_area():
+	var outer: Rect2i = out["block"]
+	if not outer.has_area():
 		return out
-	out["block"] = outer
-	var cols := _spans(room.size.x, from.position.x, from.size.x, [])
-	var rows := _spans(room.size.y, from.position.y, from.size.y, TOWN_ROWS)
-	out["rampart"] = _rampart(grid, outer, not ruins.is_empty())
-	var ground: Dictionary = out["ground"]
-	for j in rows.size():
-		for i in cols.size():
-			ground[room.position + Vector2i(i, j)] = _reads(town.grid, cols[i], rows[j])
-	_lay_spans(town.grid, room, cols, rows, ground)
-	var houses := _houses(town, room, cols, rows, out)
-	for i in cols.size():
-		for j in rows.size():
-			var cell := room.position + Vector2i(i, j)
-			if houses.has(cell):
+	var ring := Rect2i(outer.position - TOWN_AT, outer.size)
+	var window := ring.grow(-1)
+	out["rampart"] = _rampart(grid, ring, town.rampart.get("gates", []).any(func(gate: Dictionary) -> bool: return gate["piece"] == Rampart.BURNT))
+	var cut: Array[Rect2i] = []
+	for kind: String in ["houses", "frames"]:
+		for house: Dictionary in town.homes if kind == "houses" else town.frames:
+			var rect: Rect2i = house["rect"]
+			if not rect.intersects(window):
 				continue
-			var tiles := _tiles_in(town.grid, cols[i], rows[j])
-			# Its avenue's lamps, seen small, stood in a hedge of posts: none in
-			# the row next to another's.
-			if "lamp" in tiles and not out["lamps"].any(func(other: Vector2i) -> bool: return absi(other.y - cell.y) == 1 and absi(other.x - cell.x) <= 2):
-				out["lamps"].append(cell)
-			if "well" in tiles and ground[cell] == "path":
-				out["objects"][cell] = WELL
-			elif ground[cell] in ["forest", "crops"]:
-				out["growth"][cell] = Scatter.choice(ground, cell) if ground[cell] == "crops" else SMALL_WOOD[absi(hash(cell)) % SMALL_WOOD.size()]
-	# What still lies burnt: ash, charred logs and stumps where it stood.
-	for ruin: Rect2i in ruins:
-		var shrunk := _shrink(ruin, room, cols, rows)
-		out["ruins"].append(shrunk)
-		for y in range(shrunk.position.y, shrunk.end.y):
-			for x in range(shrunk.position.x, shrunk.end.x):
-				var cell := Vector2i(x, y)
-				if houses.has(cell) or ground[cell] == "water":
-					continue
-				ground[cell] = "ash"
-				out["growth"].erase(cell)
-				var h := absi(hash(cell))
-				if h % 5 < 2:
-					out["objects"][cell] = DEBRIS[(h >> 4) % DEBRIS.size()]
+			var sunk := rect.end.y - window.end.y
+			if rect.position.x < window.position.x or rect.end.x > window.end.x or (sunk > 0 and kind == "frames"):
+				cut.append(rect)
+				continue
+			var seen := house.duplicate()
+			seen["rect"] = Rect2i(rect.position + TOWN_AT, rect.size)
+			# No door marks a frame going up, and none is seen behind the wall.
+			seen["door"] = house["door"] + TOWN_AT if house["door"].x >= 0 and sunk <= 0 else Vector2i(-1, -1)
+			if sunk > 0:
+				seen["sunk"] = sunk * MapView.TILE
+			for board: Dictionary in town.door_signs:
+				if board["door"] == house["door"]:
+					seen["board"] = board["label"]
+			out[kind].append(seen)
+			if kind == "houses":
+				for cell in _cells(rect.intersection(window)):
+					out["roofs"][cell + TOWN_AT] = house["kind"]
+	var look := town.look()
+	for cell in _cells(window):
+		out["ground"][cell + TOWN_AT] = "grass" if _within(cut, cell) else String(look.get(cell, "grass"))
+	for cell: Vector2i in GROWS:
+		if window.has_point(cell):
+			out["growth"][cell + TOWN_AT] = GROWS[cell]
+	var shown := func(cell: Vector2i) -> bool: return window.has_point(cell) and not _within(cut, cell)
+	for prop: Dictionary in town.outdoor_props["props"].filter(func(prop: Dictionary) -> bool: return shown.call(prop["cell"]) and prop["cell"] not in UNSEEN):
+		out["props"].append(prop.merged({"cell": prop["cell"] + TOWN_AT, "covers": _moved_all(prop["covers"]), "look": PropsLayer.look_of(town, prop)}, true))
+	for piece: Dictionary in town.hamlet["pieces"]:
+		if not piece.has("hung") and (piece["cells"] as Array).all(shown):
+			var there := piece.merged({"cell": piece["cell"] + TOWN_AT, "cells": _moved_all(piece["cells"])}, true)
+			# The report counts the Reach's own farmland by its sets.
+			there.erase("set")
+			out["pieces"].append(there)
+	var streets := Streets.plan("town", town.data.grid, age)
+	var laid := {
+		"flat": town.outdoor_props["flat"], "drawn": town.outdoor_props["drawn"],
+		"streets": streets, "worn": Streets.worn("town", town.data.grid, streets, age), "trodden": Streets.trodden("town"),
+	}
+	for what: String in laid:
+		for cell: Vector2i in laid[what]:
+			if shown.call(cell):
+				out[what][cell + TOWN_AT] = laid[what][cell]
 	return out
 
 
@@ -135,206 +128,48 @@ static func block(grid: Dictionary) -> Rect2i:
 	return rect
 
 
-## The town inside its own walls: its map less the wall round it and the
-## fields beyond it (up to FIELDS_OUTSIDE lines in from each edge).
-static func inside(town: MapData) -> Rect2i:
-	var rect := Rect2i(Vector2i.ZERO, town.size)
-	for side: int in [SIDE_TOP, SIDE_BOTTOM, SIDE_LEFT, SIDE_RIGHT]:
-		var probe := rect
-		var steps := 0
-		while probe.has_area() and steps < FIELDS_OUTSIDE and not _mostly_wall(town.grid, _edge(probe, side)):
-			probe = probe.grow_side(side, -1)
-			steps += 1
-		if not probe.has_area() or not _mostly_wall(town.grid, _edge(probe, side)):
-			continue
-		while probe.has_area() and _mostly_wall(town.grid, _edge(probe, side)):
-			probe = probe.grow_side(side, -1)
-		rect = probe
-	return rect
-
-
 ## The cells along one side of `rect`, inside it.
 static func _edge(rect: Rect2i, side: int) -> Array[Vector2i]:
+	match side:
+		SIDE_TOP: return _cells(Rect2i(rect.position, Vector2i(rect.size.x, 1)))
+		SIDE_BOTTOM: return _cells(Rect2i(rect.position.x, rect.end.y - 1, rect.size.x, 1))
+		SIDE_LEFT: return _cells(Rect2i(rect.position, Vector2i(1, rect.size.y)))
+	return _cells(Rect2i(rect.end.x - 1, rect.position.y, 1, rect.size.y))
+
+
+static func _cells(rect: Rect2i) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	if side == SIDE_TOP or side == SIDE_BOTTOM:
-		var y := rect.position.y if side == SIDE_TOP else rect.end.y - 1
-		for x in range(rect.position.x, rect.end.x):
-			out.append(Vector2i(x, y))
-	else:
-		var x := rect.position.x if side == SIDE_LEFT else rect.end.x - 1
-		for y in range(rect.position.y, rect.end.y):
-			out.append(Vector2i(x, y))
-	return out
-
-
-static func _mostly_wall(grid: Dictionary, line: Array[Vector2i]) -> bool:
-	return line.filter(func(cell: Vector2i) -> bool: return grid.get(cell, "") == "wall").size() * 2 > line.size()
-
-
-## The town's lines each of `count` cells stands for, as [first, end): from
-## `start`, `length` long, by `tuned` (each one's first, from `start`) when
-## it has `count` of them and fits, else evenly.
-static func _spans(count: int, start: int, length: int, tuned: Array) -> Array[Vector2i]:
-	var out: Array[Vector2i] = []
-	var use := tuned.size() == count and length > int(tuned[-1])
-	for i in count:
-		if use:
-			out.append(Vector2i(start + int(tuned[i]), start + (length if i == count - 1 else int(tuned[i + 1]))))
-		else:
-			out.append(Vector2i(start + i * length / count, start + (i + 1) * length / count))
-	return out
-
-
-## One ring of the town's rampart round the block, where the overworld's
-## band is two thick (at a third of the town's size, its two cells of wall
-## are less than one), drawn as the town draws its own (Rampart.plan): the
-## stone, and the gatehouse where the doors are; `ashen` while the ruins
-## stand.
-static func _rampart(grid: Dictionary, outer: Rect2i, ashen: bool) -> Dictionary:
-	var ring := {}
-	for side: int in [SIDE_TOP, SIDE_BOTTOM, SIDE_LEFT, SIDE_RIGHT]:
-		for cell in _edge(outer, side):
-			ring[cell] = grid.get(cell, "wall") if grid.get(cell, "") in PunyTerrain.RAMPART else "wall"
-	return Rampart.plan(ring, "overworld", ashen)
-
-
-## The town's tiles over `cols` x `rows`, each once.
-static func _tiles_in(grid: Dictionary, cols: Vector2i, rows: Vector2i) -> Array:
-	var out := []
-	for y in range(rows.x, rows.y):
-		for x in range(cols.x, cols.y):
-			var tile: String = grid.get(Vector2i(x, y), "")
-			if tile not in out:
-				out.append(tile)
-	return out
-
-
-## What a stretch of the town reads as from afar: water when a third of it
-## is (the river stays whole), a street when a third is (streets are narrow),
-## else what most of it is.
-static func _reads(grid: Dictionary, cols: Vector2i, rows: Vector2i) -> String:
-	var counts := {}
-	var total := 0
-	for y in range(rows.x, rows.y):
-		for x in range(cols.x, cols.y):
-			var kind: String = READS.get(grid.get(Vector2i(x, y), ""), "grass")
-			counts[kind] = int(counts.get(kind, 0)) + 1
-			total += 1
-	for kind: String in ["water", "path"]:
-		if int(counts.get(kind, 0)) * 3 >= total:
-			return kind
-	var best := "grass"
-	for kind: String in counts:
-		if int(counts[kind]) > int(counts.get(best, 0)):
-			best = kind
-	return best
-
-
-## The bridge and the dock as planks over the shrunk water: on the cells that
-## hold the most of the town's, one row of them where a span straddles two.
-static func _lay_spans(grid: Dictionary, room: Rect2i, cols: Array[Vector2i], rows: Array[Vector2i], ground: Dictionary) -> void:
-	for kind: String in SPANS:
-		var counts := {}
-		for j in rows.size():
-			for i in cols.size():
-				var count := 0
-				for y in range(rows[j].x, rows[j].y):
-					for x in range(cols[i].x, cols[i].y):
-						if grid.get(Vector2i(x, y), "") == kind:
-							count += 1
-				counts[Vector2i(i, j)] = count
-		for at: Vector2i in counts:
-			var here: int = counts[at]
-			var cell := room.position + at
-			if here > 0 and ground[cell] == "water" and here > int(counts.get(at + Vector2i.UP, 0)) and here >= int(counts.get(at + Vector2i.DOWN, 0)):
-				ground[cell] = kind
-
-
-## The town's houses, shrunk into the block: each on the cells it covers at
-## least half of, never less than two by two, the biggest first and each
-## after it fitted round them. Returns the cells they stand on.
-static func _houses(town: MapData, room: Rect2i, cols: Array[Vector2i], rows: Array[Vector2i], out: Dictionary) -> Dictionary:
-	var taken := {}
-	var houses := MapHouses.houses(town.grid)
-	houses.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (a["rect"] as Rect2i).get_area() > (b["rect"] as Rect2i).get_area())
-	for house: Dictionary in houses:
-		var want := _at_least_two(_shrink(house["rect"], room, cols, rows), room)
-		var door: Vector2i = house["door"]
-		var door_x := want.position.x + want.size.x / 2
-		if door.x >= 0:
-			door_x = clampi(room.position.x + _index_of(door.x, cols), want.position.x, want.end.x - 1)
-		var rect := _fit(want, door_x, taken)
-		if not rect.has_area():
-			continue
-		var kind: String = house["kind"]
-		for y in range(rect.position.y, rect.end.y):
-			for x in range(rect.position.x, rect.end.x):
-				taken[Vector2i(x, y)] = true
-				out["ground"][Vector2i(x, y)] = "grass"
-				out["roofs"][Vector2i(x, y)] = kind
-		out["houses"].append({"rect": rect, "door": Vector2i(door_x, rect.end.y - 1), "piece": HouseArt.far_of(door)})
-	return taken
-
-
-## Which of `spans` holds town line `at` (the last one past them all).
-static func _index_of(at: int, spans: Array[Vector2i]) -> int:
-	for i in spans.size():
-		if at < spans[i].y:
-			return i
-	return spans.size() - 1
-
-
-## A town rectangle in the block's cells: the columns and rows it covers at
-## least half of (the one its middle falls in, when it covers none so much).
-static func _shrink(rect: Rect2i, room: Rect2i, cols: Array[Vector2i], rows: Array[Vector2i]) -> Rect2i:
-	var across := _covered(rect.position.x, rect.end.x, cols)
-	var down := _covered(rect.position.y, rect.end.y, rows)
-	return Rect2i(room.position + Vector2i(across.x, down.x), Vector2i(across.y - across.x, down.y - down.x))
-
-
-## The spans [first, end) that town lines `from`..`to` cover at least half of.
-static func _covered(from: int, to: int, spans: Array[Vector2i]) -> Vector2i:
-	var first := -1
-	var last := -1
-	for i in spans.size():
-		var overlap := mini(to, spans[i].y) - maxi(from, spans[i].x)
-		if overlap * 2 >= spans[i].y - spans[i].x:
-			first = i if first < 0 else first
-			last = i
-	if first < 0:
-		var middle := _index_of((from + to) / 2, spans)
-		return Vector2i(middle, middle + 1)
-	return Vector2i(first, last + 1)
-
-
-## Two cells each way at least, inside the block: wider to the right, taller
-## upwards (a roof over the wall), back inside where that ran out.
-static func _at_least_two(rect: Rect2i, room: Rect2i) -> Rect2i:
-	if rect.size.x < 2:
-		rect = rect.grow_side(SIDE_RIGHT, 2 - rect.size.x)
-	if rect.size.y < 2:
-		rect = rect.grow_side(SIDE_TOP, 2 - rect.size.y)
-	rect.position = rect.position.clamp(room.position, room.end - rect.size)
-	return rect
-
-
-## The biggest part of `want` (two by two at least, its door column kept)
-## clear of the cells `taken`; Rect2i() when none is.
-static func _fit(want: Rect2i, door_x: int, taken: Dictionary) -> Rect2i:
-	var best := Rect2i()
-	for top in range(want.position.y, want.end.y - 1):
-		for left in range(want.position.x, door_x + 1):
-			for right in range(want.end.x, door_x, -1):
-				var rect := Rect2i(left, top, right - left, want.end.y - top)
-				if rect.size.x < 2 or rect.get_area() <= best.get_area() or _overlaps(rect, taken):
-					continue
-				best = rect
-	return best
-
-
-static func _overlaps(rect: Rect2i, taken: Dictionary) -> bool:
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
-			if taken.has(Vector2i(x, y)):
-				return true
-	return false
+			out.append(Vector2i(x, y))
+	return out
+
+
+static func _within(rects: Array[Rect2i], cell: Vector2i) -> bool:
+	return rects.any(func(rect: Rect2i) -> bool: return rect.has_point(cell))
+
+
+static func _moved_all(cells: Array) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for cell: Vector2i in cells:
+		out.append(cell + TOWN_AT)
+	return out
+
+
+## One ring of the town's rampart round the block, where the overworld's band
+## is two thick, planned on the town's cells as `ring` (Rampart.plan): the same
+## stones over the gate's either side, and the gatehouse where the doors are;
+## `ashen` while the ruins stand.
+static func _rampart(grid: Dictionary, ring: Rect2i, ashen: bool) -> Dictionary:
+	var wall := {}
+	for side: int in [SIDE_TOP, SIDE_BOTTOM, SIDE_LEFT, SIDE_RIGHT]:
+		for cell in _edge(ring, side):
+			wall[cell] = grid[cell + TOWN_AT]
+	var planned := Rampart.plan(wall, "town", ashen)
+	var out := {"pieces": {}, "towers": {}, "gates": [], "covers": _moved_all(planned["covers"])}
+	for what: String in ["pieces", "towers"]:
+		for cell: Vector2i in planned[what]:
+			out[what][cell + TOWN_AT] = planned[what][cell]
+	for gate: Dictionary in planned["gates"]:
+		out["gates"].append({"piece": gate["piece"], "cells": _moved_all(gate["cells"]), "towers": _moved_all(gate["towers"]), "tops": _moved_all(gate["tops"])})
+	return out

@@ -68,7 +68,7 @@ func field_hall() -> String:
 	if world.map.id == "town_hall":
 		return "cold" if RoomsLayer.untended(view) else "kept"
 	for house in view.homes:
-		if house["piece"] not in ["hall", "far_hall"] or not view.houses.has(house["rect"]):
+		if house["piece"] != "hall" or not view.houses.has(house["rect"]):
 			continue
 		var stood: Node2D = view.houses[house["rect"]]
 		var lit := stood.get_children().filter(func(part: Node) -> bool: return part.has_meta("cell") and (part as CanvasItem).visible).size()

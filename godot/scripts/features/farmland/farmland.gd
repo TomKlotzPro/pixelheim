@@ -10,8 +10,8 @@ class_name Farmland
 ##   north road, and lamps along the road out of the gate;
 ## - the Town: the crops grown, a second wheat field, an orchard and a
 ##   farmstead below the south wall (hay, a cart, a well, firewood);
-## - the City: the full farmland, ripe: a vegetable field, a wheat field and
-##   a second pasture by the orchard, the orchard's third row, more lamps.
+## - the City: the full farmland, ripe: a vegetable field and a wheat field,
+##   more of the orchard, its cows under the trees, more lamps.
 ## What grows there and the hay are our own hand's (WorldArt's "nature",
 ## tools/hand/fields.py; its fences, carts, sacks and well its things), laid
 ## as a settlement's dressing is (Hamlet.plan's `grown`): wheat stands and
@@ -20,7 +20,7 @@ class_name Farmland
 ## way. All of it lies in the open ground round the town that no foe region
 ## takes, off the roads, the gate's fork, the settlers found there and the
 ## spawn, and nothing stands under a fork's signpost or on a lamp's lantern
-## (test_farmland). The pastures' animals are FarmAnimals'. Pure: MapView
+## (test_farmland). The animals are FarmAnimals'. Pure: MapView
 ## draws it.
 
 const MAP := "overworld"
@@ -64,7 +64,6 @@ const FIELDS := [
 ## clear of the forest's pack by the road and of the mountain's foot.
 const PASTURES := [
 	{"rect": Rect2i(56, 35, 5, 6), "gate": Vector2i(58, 40), "age": 2},
-	{"rect": Rect2i(34, 57, 6, 4), "gate": Vector2i(37, 57), "age": 4},
 ]
 ## Each piece placed by hand, as Yards' (`art` one of our things, `grows` one
 ## of what grows), with its set and the age it comes at; a
@@ -77,25 +76,25 @@ const PIECES := [
 	{"lamp": true, "cell": Vector2i(45, 36), "set": "wayside", "age": 2},
 	{"lamp": true, "cell": Vector2i(51, 36), "set": "wayside", "age": 2},
 	{"grows": "hay_bale", "cell": Vector2i(40, 38), "set": "farmstead", "age": 2},
-	# The Town: the orchard's first rows and the farmstead's yard below the
-	# south wall.
-	{"grows": "orchard_apple", "cell": Vector2i(42, 57), "set": "orchard", "age": 3},
-	{"grows": "orchard_plum", "cell": Vector2i(44, 57), "set": "orchard", "age": 3},
-	{"grows": "orchard_pear_2", "cell": Vector2i(46, 57), "set": "orchard", "age": 3},
-	{"grows": "orchard_cherry", "cell": Vector2i(43, 59), "set": "orchard", "age": 3},
-	{"grows": "orchard_apple_2", "cell": Vector2i(45, 59), "set": "orchard", "age": 3},
-	{"grows": "orchard_plum", "cell": Vector2i(47, 59), "set": "orchard", "age": 3},
-	{"grows": "hay_rick", "cell": Vector2i(53, 57), "set": "farmstead", "age": 3},
-	{"art": "cart", "cell": Vector2i(55, 57), "set": "farmstead", "age": 3},
-	{"art": "well_small", "cell": Vector2i(59, 57), "set": "farmstead", "age": 3},
-	{"art": "woodpile", "cell": Vector2i(60, 57), "set": "farmstead", "age": 3},
+	# The Town: the orchard's first trees and the farmstead's yard below the
+	# south wall, two rows apart and clear of the chest between them.
+	{"grows": "orchard_apple", "cell": Vector2i(42, 59), "set": "orchard", "age": 3},
+	{"grows": "orchard_plum", "cell": Vector2i(44, 59), "set": "orchard", "age": 3},
+	{"grows": "orchard_pear_2", "cell": Vector2i(43, 61), "set": "orchard", "age": 3},
+	{"grows": "orchard_cherry", "cell": Vector2i(37, 59), "set": "orchard", "age": 3},
+	{"grows": "orchard_apple_2", "cell": Vector2i(39, 61), "set": "orchard", "age": 3},
+	{"grows": "orchard_plum", "cell": Vector2i(36, 61), "set": "orchard", "age": 3},
+	{"grows": "hay_rick", "cell": Vector2i(52, 58), "set": "farmstead", "age": 3},
+	{"art": "cart", "cell": Vector2i(54, 58), "set": "farmstead", "age": 3},
+	{"art": "woodpile", "cell": Vector2i(48, 58), "set": "farmstead", "age": 3},
+	{"art": "well_small", "cell": Vector2i(61, 58), "set": "farmstead", "age": 3},
 	# The City: the full farmland.
-	{"grows": "orchard_pear", "cell": Vector2i(42, 61), "set": "orchard", "age": 4},
-	{"grows": "orchard_plum", "cell": Vector2i(44, 61), "set": "orchard", "age": 4},
-	{"grows": "orchard_apple", "cell": Vector2i(46, 61), "set": "orchard", "age": 4},
-	{"grows": "bush_berry", "cell": Vector2i(47, 57), "set": "orchard", "age": 4},
-	{"art": "handcart", "cell": Vector2i(58, 59), "set": "farmstead", "age": 4},
-	{"art": "basket", "cell": Vector2i(52, 57), "set": "farmstead", "age": 4},
+	{"grows": "orchard_pear", "cell": Vector2i(35, 59), "set": "orchard", "age": 4},
+	{"grows": "orchard_plum", "cell": Vector2i(45, 61), "set": "orchard", "age": 4},
+	{"grows": "orchard_apple", "cell": Vector2i(34, 61), "set": "orchard", "age": 4},
+	{"grows": "bush_berry", "cell": Vector2i(46, 58), "set": "orchard", "age": 4},
+	{"art": "handcart", "cell": Vector2i(58, 58), "set": "farmstead", "age": 4},
+	{"art": "basket", "cell": Vector2i(50, 58), "set": "farmstead", "age": 4},
 	{"grows": "hay_rick", "cell": Vector2i(35, 38), "set": "farmstead", "age": 4},
 	{"art": "scarecrow", "cell": Vector2i(56, 60), "set": "farmstead", "age": 4},
 	# Along the great road, either side of the fork: a third pair before the

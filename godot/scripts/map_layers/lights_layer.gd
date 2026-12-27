@@ -34,8 +34,6 @@ func build(view: MapView, slices: Slicer) -> void:
 static func _decor_lights(view: MapView) -> void:
 	if not view.room.is_empty():
 		RoomsLayer.furnish(view)
-	if not view.skyline.is_empty():
-		SettlementsLayer.add_village_life(view)
 
 
 ## The sun through the canopy's edge into the Deepwood's glades by day

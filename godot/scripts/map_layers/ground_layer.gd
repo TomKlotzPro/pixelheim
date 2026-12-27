@@ -272,6 +272,11 @@ static func _plan_streets(view: MapView) -> void:
 	var tier := GameState.town_tier()
 	view.streets = Streets.plan(view.data.id, view.data.grid, tier)
 	view.worn_paving = Streets.worn(view.data.id, view.data.grid, view.streets, tier)
+	var walked := Streets.trodden(view.data.id)
+	# The village's, past its gate (Skyline).
+	view.streets.merge(view.skyline.get("streets", {}))
+	view.worn_paving.merge(view.skyline.get("worn", {}))
+	walked.merge(view.skyline.get("trodden", {}))
 	var laid := view.streets.merged(Farmland.tilled(view.data, tier))
 	var ground := view.ground_layer.material as ShaderMaterial
 	# A floor painted whole (the town's square) lies over the bare ground of
@@ -286,16 +291,12 @@ static func _plan_streets(view: MapView) -> void:
 		view.ground_plans["floor"] = (load(painted["art"]) as Texture2D).get_image()
 	if not laid.is_empty():
 		ground.set_shader_parameter("paved_life", true)
-		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, Streets.trodden(view.data.id), view.kept.crowns_toned)
+		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, walked, view.kept.crowns_toned)
 	GroundPlans.lay(ground, view.ground_plans)
 
 
 ## What lies on the ground but the objects: the flowers.
 static func _ground_pieces(view: MapView) -> void:
-	if not view.skyline.is_empty():
-		for cell: Vector2i in view.skyline["objects"]:
-			var thing: String = view.skyline["objects"][cell]
-			SettlementsLayer._lay(view, HamletArt.texture(thing), Vector2(cell * TILE) + HamletArt.corner(thing))
 	# The town's beds of flowers, flat on the ground.
 	for cell: Vector2i in view.outdoor_props["flat"]:
 		GroundDetail.place(view.growing_layer, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))
