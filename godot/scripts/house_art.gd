@@ -178,7 +178,7 @@ static func raise(view: MapView, house: Dictionary) -> void:
 	if house["piece"] == "":
 		return
 	var empty: bool = GameState.progression.prologue != Prologue.DONE and (view.data.id == "town" or not view.skyline.is_empty())
-	var at := foot_of(house["rect"])
+	var at := foot_of(house["rect"]) - Vector2(0, Skyline.RISES if house.has("sunk") else 0)
 	var root := stand(view, house["piece"], at, empty or house.has("sunk"))
 	view.houses[house["rect"]] = root
 	if empty:

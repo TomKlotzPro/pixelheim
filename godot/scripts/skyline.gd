@@ -21,6 +21,10 @@ class_name Skyline
 
 ## The town's cells on the overworld: its gate stands on the ring's.
 const TOWN_AT := Vector2i(8, 40)
+## How much nearer the top of the south wall the hall comes than it stands in
+## town, in pixels: its slates show over it, not the ridge alone, which read
+## as a second wall.
+const RISES := 11
 ## What grows where the walls would cut a house (the alchemist's, the smithy):
 ## town cell -> which of Woods' family. Low by the streets, taller against the
 ## south wall; no crown reaches the gate or the avenue.
@@ -76,7 +80,7 @@ static func plan(grid: Dictionary, town: MapView, age: int) -> Dictionary:
 			# No door marks a frame going up, and none is seen behind the wall.
 			seen["door"] = house["door"] + TOWN_AT if house["door"].x >= 0 and sunk <= 0 else Vector2i(-1, -1)
 			if sunk > 0:
-				seen["sunk"] = sunk * MapView.TILE
+				seen["sunk"] = sunk * MapView.TILE - RISES
 			for board: Dictionary in town.door_signs:
 				if board["door"] == house["door"]:
 					seen["board"] = board["label"]

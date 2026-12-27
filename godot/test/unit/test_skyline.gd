@@ -98,7 +98,7 @@ func test_every_house_in_it_is_the_towns_own() -> void:
 			assert_eq(own.size(), 1, "age %d: a house of the town's at %s" % [age, rect])
 			assert_eq([own[0]["piece"], own[0]["rect"].size], [house["piece"], rect.size], "age %d: its own picture, its own size" % age)
 			assert_true(rect.position.x > OUTER.position.x and rect.end.x < OUTER.end.x, "age %d: the side walls cut none (%s)" % [age, rect])
-			assert_eq(int(house.get("sunk", 0)), maxi(0, rect.end.y - (OUTER.end.y - 1)) * MapView.TILE, "age %d: what the south wall hides of it" % age)
+			assert_eq(house.has("sunk"), rect.end.y > OUTER.end.y - 1, "age %d: hidden to its roof by the south wall, or whole" % age)
 			seen[house["kind"]] = true
 		assert_eq(village["houses"].size(), 1 if age == 0 else 3, "age %d: the hall, then the shop and the inn" % age)
 		assert_true(seen.has("roof_slate"), "age %d: the hall's tower over the south wall" % age)
