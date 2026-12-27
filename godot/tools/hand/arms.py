@@ -224,6 +224,7 @@ def behind(kind, facing):
 
 # --- shields: the front, the edge seen from the side, the inside -------------------------------------------------------
 S = {'l': C('stone', 5), 's': C('stone', 4), 'm': C('stone', 3), 'd': C('stone', 2), 'D': C('stone', 1),
+     'u': C('moss', 4), 'U': C('moss', 3), 'v': C('moss', 2),
      'g': C('gilt', 3), 'G': C('gilt', 4), 'n': C('gilt', 2), '1': C('timber', 1), '2': C('timber', 2), '3': C('timber', 3),
      'b': (C('blue', 3), C('blue', 4)), 'B': (C('blue', 4), C('plaster', 5)), 'q': (C('blue', 2), C('blue', 3))}
 SHIELDS = {
@@ -239,6 +240,10 @@ SHIELDS = {
         'front': ['.lssssss.', 'lssmmmmmd', 'lsmmmmmmd', 'ssmgggmmd', 'ssmgGnmmd', 'ssmgnnmmd', 'ssmmmmmmd', 'smmmmmmmd', 'smmmmmmdd', 'ssssssddd', 'smmmmmddd', 'smmmmdddD', '.ddddddD.'],
         'side': ['.lss.', 'lsmmd', 'lsmmd', 'lggmd', 'sGgmd', 'sgnmd', 'ssmmd', 'smmmd', 'smmmd', 'sssdd', 'smmdd', 'smddD', '.ddD.'],
         'back': ['.1222221.', '122333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '122333321', '.1111111.']},
+    'mantle': {  # moss and scale, thrown over the arm
+        'front': ['..uUuUu..', '.uUvuUvu.', 'lUvsUvsmv', 'lssmsmmmd', 'lsmdsmmdd', 'lsmssmdsd', 'lsmdsmmdd', 'ssmssmdsD', 'smmdmmddD', 'smdDmmdD.', 'sm.Dmd.D.', '.d..d....'],
+        'side': ['.uUu..', 'uUvUu.', 'lUsvsv', 'lsmsmd', 'lsdsmd', 'lsmdmd', 'smmdmd', 'smdsmD', 'smdDmD', 'sm.DdD', '.d..D.'],
+        'back': ['..uUuUu..', '.uUvuUvu.', 'lUvsUvsmv', 'lssmsmmmd', 'lsmdsmmdd', 'lsmssmdsd', 'lsmdsmmdd', 'ssmssmdsD', 'smmdmmddD', 'smdDmmdD.', 'sm.Dmd.D.', '.d..d....']},
     'orb': {
         'front': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..'], 'side': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..'],
         'back': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..']},

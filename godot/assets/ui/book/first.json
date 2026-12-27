@@ -1219,6 +1219,14 @@
   "shield/tower_mark": [
    65,
    30
+  ],
+  "shield/mantle": [
+   64,
+   39
+  ],
+  "shield/mantle_mark": [
+   63,
+   32
   ]
  }
 }

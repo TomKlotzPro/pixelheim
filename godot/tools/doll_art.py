@@ -5,7 +5,7 @@ hand on their weapon. Every pixel is drawn here, none taken from a sheet; the sh
 hero by the same names.
 
 One art pixel is one pixel, told where it stands on the 427x240 page. The light comes from the upper right (LAMP), the
-moon from the left (MOON). What an item's colour dyes is drawn in METAL (a bow's limbs in ASH) and split off by those
+moon from the left (MOON). What an item's colour dyes is drawn in METAL and split off by those
 very tones, so no other part may use them. Needs Pillow. Run from godot/: python3 tools/doll_art.py [folder]
 """
 import json
@@ -28,7 +28,6 @@ def ramp(codes):
 
 
 METAL = ramp("fffdf6 dcdae0 a9a6b6 716c82")
-ASH = ramp("fbe6c0 d9b484 a87f5c 6f5144")  # a bow's limbs, for the bow that has no colour of its own
 SKIN = ramp("ffe2b8 efb988 cc8a64 94554c")
 HAIR = ramp("c08a58 87553a 5e3934 3c2530")
 LINEN = ramp("fff6e0 e8dac6 bcabac 87798c")
@@ -991,10 +990,10 @@ def hammer(p):
 
 def bow(p):
     line(p, [(77, 43), (75, 92), (75, 143)], PAGE[2])
-    m = cel(p, brush([(77, 41), (86, 58), (89.4, 78), (88, 93)], 2.4, 4.4, 4.6) | brush([(88, 93), (88.6, 110), (84, 128), (74, 145)], 4.6, 4.4, 2.4), ASH, turn=1)
+    m = cel(p, brush([(77, 41), (86, 58), (89.4, 78), (88, 93)], 2.4, 4.4, 4.6) | brush([(88, 93), (88.6, 110), (84, 128), (74, 145)], 4.6, 4.4, 2.4), METAL, turn=1)
     p.put({q for q in m if (q[0] - 1, q[1]) not in m}, WOOD[2])
     for c in ([(77, 42), (73, 39)], [(74, 144), (70, 147)]):
-        cel(p, brush(c, 2.6, 2.6, 1.6), ASH, turn=1)
+        cel(p, brush(c, 2.6, 2.6, 1.6), METAL, turn=1)
     for y in (83, 102):
         p.put({q for q in m if y <= q[1] < y + 2}, BRASS[1])
     p.part(brush([(88, 86), (88, 100)], 5, 5, 5), LEATHER[1], INK)
@@ -1097,6 +1096,18 @@ def buckler(p):
     p.put({q for q in stroke([(148, 83), (151.6, 87), (155.6, 82)])}, RED[3], b)
 
 
+def mantle(p):
+    """Moss and scale, thrown over the arm that turns the blow aside."""
+    m = cel(p, fill([(131, 74, 1), (140, 70), (150, 69), (159, 74, 1), (162, 92), (166, 110), (171, 125, 1), (163, 121), (160, 131, 1), (153, 123), (147, 134, 1), (141, 123), (133, 129, 1), (132, 108), (129, 90)]), METAL, (1, -.5), 4)
+    p.put(scales({q for q in m if q[1] > 82}), METAL[3])
+    folds(p, m, METAL, (2, 3.6, (139, 78), (140, 100), (137, 122)), (3, 1.8, (148, 78), (151, 100), (150, 122)), (0, 2.2, (155, 80), (159, 102), (164, 118)), (0, 1.6, (143, 80), (145, 104), (145, 124)))
+    moss = brush([(130, 77), (139, 71), (150, 70), (160, 76)], 6, 9, 6)
+    for x, y, d in ((133, 78, 7), (138, 77, 10), (144, 76, 7), (149, 76, 11), (155, 77, 8), (159, 78, 9)):
+        moss |= poly((x - 2, y), (x + 2, y), (x + .6, y + d))
+    cel(p, moss, GREEN, turn=2)
+    p.put({q for q in moss if (q[0] * 5 + q[1] * 3) % 11 == 0}, GREEN[2])
+
+
 def orb(p):
     """A ball of cold light over the hand, a storm the size of a plum in it."""
     b = cel(p, oval(151, 60, 10, 10), METAL, turn=3)
@@ -1120,7 +1131,7 @@ def letter(p):
 
 
 WEAPONS = {"sword": sword, "axe": axe, "hammer": hammer, "dagger": dagger, "bow": bow, "staff": staff, "wand": wand}
-SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower}
+SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "mantle": mantle}
 JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
 STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
 FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")
@@ -1164,8 +1175,8 @@ BODIES = {
 def split(p):
     """What the item's colour dyes, and the rest."""
     dyed, rest = sheet(), sheet()
-    dyed.px = {q: c for q, c in p.px.items() if c in METAL + ASH}
-    rest.px = {q: c for q, c in p.px.items() if c not in METAL + ASH}
+    dyed.px = {q: c for q, c in p.px.items() if c in METAL}
+    rest.px = {q: c for q, c in p.px.items() if c not in METAL}
     return dyed.image(), rest.image()
 
 

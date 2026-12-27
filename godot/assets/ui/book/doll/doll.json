@@ -499,6 +499,14 @@
   "shield/tower_mark": [
    130,
    59
+  ],
+  "shield/mantle": [
+   129,
+   75
+  ],
+  "shield/mantle_mark": [
+   126,
+   64
   ]
  },
  "leads": {
@@ -548,6 +556,10 @@
    "tower": [
     169,
     84
+   ],
+   "mantle": [
+    163,
+    77
    ],
    "none": [
     154,

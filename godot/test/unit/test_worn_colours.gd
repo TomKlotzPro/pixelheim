@@ -11,19 +11,13 @@ const GREY := 0.08
 ## Nor has an icon of two colours in equal measure (the oilskins' navy and
 ## tan): below this agreement of its hues, it is left alone.
 const MIXED := 0.5
-## Icons in another colour than the piece's, for Tom to settle (PIX-335):
-## the free armours sheet's olive cloaks against the violet looks, the frost
-## set's brown leather and white fur against its ice; and four whose icon is
-## still to be drawn after our own wardrobe.
-const OTHER_ICON := ["shadow_cloak", "grave_ward", "frost_hood", "frostweave_robe", "frost_mitts", "frost_boots",
-	"scaled_mail", "greymaw_hood", "ranger_jerkin", "nobodys_cloak"]
 
 
 func test_worn_gear_wears_its_icons_colour() -> void:
 	var checked := 0
 	for item_id: String in Catalog._data()["items"]:
 		var slot: String = Catalog.item(item_id).get("slot", "")
-		if slot not in ["head", "body", "hands", "feet", "offhand"] or item_id in OTHER_ICON:
+		if slot not in ["head", "body", "hands", "feet", "offhand"]:
 			continue
 		var icon := ItemIcons.texture(item_id)
 		if icon == null:

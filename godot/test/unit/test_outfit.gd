@@ -89,6 +89,17 @@ func test_a_coloured_weapon_recolours_the_blade_and_nothing_else() -> void:
 	assert_gt(touched, 200, "the blade takes the colour")
 
 
+func test_a_bow_takes_its_colour_whole_and_an_axe_keeps_its_wooden_haft() -> void:
+	# Laid over brown wood, a pale bow stayed brown on the map.
+	for row: Array in [["weapon_bow", false], ["weapon_axe", true]]:
+		var dyed := HeroArt._dyed(row[0], Color(0.78, 0.86, 0.92))
+		var wood := 0
+		for i in dyed.get_width() * dyed.get_height():
+			var pixel := dyed.get_pixel(i % dyed.get_width(), i / dyed.get_width())
+			wood += int(pixel.a > 0.0 and pixel.to_html(false) in HeroArt.WOOD)
+		assert_eq(wood > 0, row[1], "%s: %d pixels of plain wood" % [row[0], wood])
+
+
 func test_gloves_cover_the_hands_and_boots_the_boots() -> void:
 	var worn := HeroArt._gear_dyes({"hands": "blackiron_gauntlets", "feet": "frost_boots"})
 	var body := Figures.dyed(HeroArt._image("body_plain"), HeroArt.CELL, worn)
