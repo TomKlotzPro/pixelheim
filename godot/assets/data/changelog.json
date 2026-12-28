@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.494.0",
+      "date": "2026-12-28",
+      "codename": "A Face of Your Own",
+      "notes": [
+        "Before the first night, choose your hero's hair, its colour and their skin: four cuts, five colours, four skins. It is truly you, from the map to the book's pages, under every hat",
+        "Behind you on the first page and in your saves, a painted village: in flames the first night, smoking the morning after, whole again at sunset once you have grown",
+        "Stand behind a tree or a house and you are seen whole, in its shade; a tree's bright leaves pass in front of you",
+        "Smoke rolls out of the chimneys in thick puffs, lit by the sun, by the moon or by the forge under it"
+      ]
+    },
+    {
       "version": "0.493.0",
       "date": "2026-12-28",
       "codename": "Where the Rock Bends",

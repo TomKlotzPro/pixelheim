@@ -2281,6 +2281,10 @@ msgid "A FIRST NIGHT YOU CAN SKIP: hero creation has a First night toggle (Tab) 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Face of Your Own"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A Fair Fight"
 msgstr ""
 
@@ -3261,6 +3265,10 @@ msgid "Bed Rest"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Before the first night, choose your hero's hair, its colour and their skin: four cuts, five colours, four skins. It is truly you, from the map to the book's pages, under every hat"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Begin"
 msgstr ""
 
@@ -3334,6 +3342,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Behind the scenes: the version you play in the browser can now be timed, at night on the Reach and across a road into the Deepwood: it runs about six times slower than the desktop, and every frame still fits"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Behind you on the first page and in your saves, a painted village: in flames the first night, smoking the morning after, whole again at sunset once you have grown"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7425,6 +7437,10 @@ msgid "Smoke rises only from a chimney now, in town and in the village seen from
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Smoke rolls out of the chimneys in thick puffs, lit by the sun, by the moon or by the forge under it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Smooth Crossing"
 msgstr ""
 
@@ -7510,6 +7526,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Stalls, benches, crates, trees, rocks, walls and passers-by block the light, and their shadows turn as you walk past"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Stand behind a tree or a house and you are seen whole, in its shade; a tree's bright leaves pass in front of you"
 msgstr ""
 
 #: assets/data/changelog.json
