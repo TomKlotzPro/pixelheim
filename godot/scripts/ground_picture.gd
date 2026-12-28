@@ -41,15 +41,19 @@ static func lay(world: Node2D) -> void:
 
 
 func _ready() -> void:
-	get_tree().node_added.connect(func(node: Node) -> void: _come.append(node))
+	get_tree().node_added.connect(_came)
 	# Once the camera is where the frame shows it.
 	RenderingServer.frame_pre_draw.connect(_frame)
+
+
+func _came(node: Node) -> void:
+	_come.append(node)
 
 
 func _frame() -> void:
 	for node: Variant in _come:
 		if is_instance_valid(node) and node is CanvasItem:
-			_sort(node)
+			sort(node)
 	_come.clear()
 	var root := get_tree().root
 	# The installed game turns it on once it runs (DesktopLook).
@@ -66,7 +70,7 @@ func _frame() -> void:
 
 ## Puts `item` on this picture if it lies under everyone; a lamp's halo, which
 ## hangs over them (its `z_index`), stays in the world's view.
-func _sort(item: CanvasItem) -> void:
+func sort(item: CanvasItem) -> void:
 	var over := item.get_parent() as CanvasItem
 	if over == null or not over.visibility_layer & GROUND or over == get_parent() or item.z_index > 0 or item is Light2D:
 		return
