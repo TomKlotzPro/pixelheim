@@ -101,7 +101,7 @@ All but the last are in `assets/data/`.
 
 ## A quest's words
 
-- The talk that gives one is `ask` in place of all they would say, or else their own lines, then `accepted`: the asking, not the thanks. The talk that takes it back is `completed` alone.
+- The talk that gives one is `ask` in place of all they would say, or else their own lines, then `accepted`: the asking, not the thanks. The talk that takes it back is `completed` alone, or `hunted`'s line for a great foe already down.
 - **No two errands are the same outing.** Read who already sends the hero there. Give something to do rather than one more count: a place to puzzle out, a wagon to walk, a question at the end.
 - A giver offers their quests in the file's order, one at a time: an `opensAfter` not met yet holds back all that come after.
 - A find kept for a quest is a chest with `quest`: it lies out once the quest is taken, and its `said` is the place for a twist. In a wood it says `clearing`, or a tree hides it.
@@ -159,7 +159,7 @@ Its rules are `Bells`, its words `bells` in `progression.json`, and `Night` play
 ## A foe that stands down
 
 - `yieldsAt` is the share of its health at which it does, and `yields` its `lines`, then the `card` and the `line` under it. No blow takes it further.
-- `Foes.stood_down` pays it as a fall: the keepsake, the bounty, the family who comes home. Until then `Foes.yielding` keeps the way out shut.
+- `Foes.stood_down` pays it as a fall (the keepsake, the bounty, the family who comes home) but as no kill: no slayer's edge, no mastery. Until then `Foes.yielding` keeps the way out shut.
 - Nobody says it was killed. Without its own `hunt:<id>` in `reactions` (`settled:<id>` if it leaves a `seen`), the village will.
 
 ## Seeing it
