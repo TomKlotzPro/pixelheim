@@ -14,6 +14,8 @@ const GOAL := Color("f2c14e")
 const STORY_GROW := 10.0
 ## The sheet's marks (tools/map_ink.py's MARKS), in its order.
 const MARKS := ["you", "open", "closed", "lair", "quest", "post", "shrine", "shut"]
+## The share of a page seen under which it looks blank.
+const BARE := 0.05
 ## Between the rose and the page's edges.
 const ROSE_GAP := 12.0
 ## A hop of the hero's pin: how long (ms) and how high (px).
@@ -132,6 +134,11 @@ func _lay_out() -> void:
 	gates = places.shut_gates()
 	_named = Atlas.page_labels(on_page(), discovered)
 	rose = _bare_corner()
+
+
+## Whether the hero has seen next to nothing of the page.
+func bare() -> bool:
+	return _seen.size() - _seen.count(0) < _seen.size() * BARE
 
 
 ## What the page last showed of itself in this game, as `_seen`: what the

@@ -356,6 +356,33 @@ func test_craft_opens_on_what_a_quest_wants() -> void:
 	assert_eq((counter.counters["Craft"] as CraftTab).wanted(), "", "made: nothing is wanted")
 
 
+## In the Ashes the pack's Craft tab named the FORGE and BREWS doors, which
+## weren't up yet.
+func test_the_craft_guide_names_the_stations_that_stand() -> void:
+	var pack := _open(InventoryScreen.new()) as InventoryScreen
+	assert_string_contains(pack._guide_lines()[1], "Hilda's stall on the square")
+	assert_false("FORGE" in pack._guide_lines()[1])
+	for station: Dictionary in Economy._data()["jobStations"].values():
+		GameState.settlement.projects.append(station["project"])
+	assert_string_contains(pack._guide_lines()[1], "the FORGE door in town")
+
+
+## Two tiny dots that took no press were all that told of more shelves.
+func test_a_press_on_the_dots_turns_the_shelves() -> void:
+	var counter := _counter("Buy", "town_smith")
+	var goods := int(counter.marks["shelves"]["goods"])
+	assert_gt(counter.rows.size(), goods, "more than one page of them")
+	var middle: Array = counter.marks["shelves"]["pips"]["middle"]
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = (Vector2(middle[0], middle[1]) - ShopScreen.SHELVES.position) * Book.PX
+	counter._on_shelves(press)
+	assert_eq(counter.selected, goods, "the next page's first good")
+	counter._on_shelves(press)
+	assert_eq(counter.selected, 0, "and round to the first page")
+
+
 ## The shelves' footer says the way to the other tabs, as the lists' does.
 func test_every_tab_says_how_to_reach_the_others() -> void:
 	var counter := _counter("Buy", "town_smith")

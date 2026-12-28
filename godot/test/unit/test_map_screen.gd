@@ -251,6 +251,17 @@ func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
 	assert_eq(world.went.get("id", ""), "mirefen_pass", "the second travels")
 
 
+func test_a_page_next_to_blank_says_how_it_fills() -> void:
+	GameState.world.discovered = {}
+	var screen: MapScreen = _open("town")[0]
+	assert_true(screen.blank.visible, "a first day's page")
+	screen.close()
+	Atlas.walk_all(GameState.world.discovered)
+	screen = _open("town")[0]
+	assert_false(screen.blank.visible, "walked, its roads speak for themselves")
+	screen.close()
+
+
 func test_a_list_that_goes_on_says_so() -> void:
 	var screen: MapScreen = _open("overworld")[0]
 	await wait_process_frames(3)

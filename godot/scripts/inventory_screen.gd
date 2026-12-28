@@ -363,7 +363,9 @@ func _guide_lines() -> Array[String]:
 	if not here.is_empty():
 		var where: String = Text.t("your workbench") if GameState.world.map_id == "town_house" else Text.mid(Text.t(STATIONS[here[0]]))
 		return [Text.t("At %s") % where, Text.t("E crafts any recipe below you have the makings for.")]
-	var away := Text.t("Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought house can fit a workbench.")
+	# Where each stands today: a stall on the square until its house is up.
+	var done := Town.done_projects(GameState.settlement)
+	var away := "%s. %s. %s" % [Economy.station_hint("smithing", done), Economy.station_hint("alchemy", done), Text.t("A bought house can fit a workbench.")]
 	if not _town_gate().is_empty():
 		return [Text.t("The stations are in town"), away + Text.t(" E travels to the gate.")]
 	return [Text.t("The stations are in town"), away]

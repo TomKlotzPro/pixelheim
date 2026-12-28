@@ -236,6 +236,20 @@ func test_a_deleted_heros_slot_asks_before_another_takes_it() -> void:
 	assert_eq(slots.read(2)["hero"]["name"], "Hero 1", "the second time it is")
 
 
+## A hero still in the first night has the village burning behind them, as
+## their card says, not the calm morning after.
+func test_the_first_night_burns_on_its_heros_page() -> void:
+	slots.write(1, _hero("Hero 1"))
+	var screen := await _open(0)
+	var burns := func() -> bool: return screen._own.find_children("*", "TextureRect", true, false).any(func(piece: TextureRect) -> bool:
+		var cut := piece.texture as AtlasTexture
+		return cut != null and "first/fire" in cut.atlas.resource_path)
+	for chapter: int in [0, 1]:
+		screen._slots[0]["chapter"] = chapter
+		screen._draw_own()
+		assert_eq(burns.call(), chapter == 0, SlotCard.chapter(chapter))
+
+
 ## Over the title, deleting the hero last played stays on the page, which says
 ## how they come back; back on the title, Continue is another's.
 func test_the_last_played_hero_deleted_from_the_title() -> void:

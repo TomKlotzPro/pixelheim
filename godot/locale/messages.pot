@@ -24185,6 +24185,10 @@ msgid "+%d HP"
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "A bought house can fit a workbench."
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "A trophy for the shelf at home."
 msgstr ""
 
@@ -24230,10 +24234,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Head"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought house can fit a workbench."
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -24709,6 +24709,10 @@ msgid "Map %d / %d"
 msgstr ""
 
 #: scripts/map_screen.gd
+msgid "Roads are drawn here as you walk them."
+msgstr ""
+
+#: scripts/map_screen.gd
 msgid "Waypoints"
 msgstr ""
 
@@ -24977,7 +24981,7 @@ msgid "reset"
 msgstr ""
 
 #: scripts/pause_screen.gd
-msgid "Copied. Paste it in a message to whoever gave you the game, and say what happened."
+msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."
 msgstr ""
 
 #: scripts/pause_screen.gd

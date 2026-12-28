@@ -155,7 +155,7 @@ func test_a_problem_reported_is_a_note_that_brings_the_moment_back() -> void:
 	var menu := _pause() as PauseScreen
 	menu._take(3)
 	assert_eq(menu.options[menu.selected]["label"], "Report a problem")
-	assert_eq(menu.footer.text, Text.t("Copied. Paste it in a message to whoever gave you the game, and say what happened."))
+	assert_eq(menu.footer.text, Text.t("Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."))
 	var ear := ProblemNote.new()
 	for n in 12:
 		ear._log_error("walk", "res://scripts/hero.gd", 12, "", "lost at %d" % (n / 2 * 2), false, Logger.ERROR_TYPE_SCRIPT, [])

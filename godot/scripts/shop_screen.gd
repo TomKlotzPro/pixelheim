@@ -370,12 +370,16 @@ func _on_shelves(event: InputEvent) -> void:
 		return
 	if click.button_index != MOUSE_BUTTON_LEFT:
 		return
-	var index := shelves.good_at(click.position / Book.PX + SHELVES.position)
-	if index < 0:
+	var at := click.position / Book.PX + SHELVES.position
+	var index := shelves.good_at(at)
+	if index < 0 and not shelves.on_dots(at):
 		return
 	if tabs[tab] != "Buy":
 		switch(tabs.find("Buy"))
-	_pressed_on(index)
+	if index < 0:
+		_select((shelves.shelf + 1) * goods if (shelves.shelf + 1) * goods < rows.size() else 0)
+	else:
+		_pressed_on(index)
 
 
 ## A row of the pack pressed from the shelves' side: its tab first.

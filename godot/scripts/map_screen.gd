@@ -58,6 +58,8 @@ var page := ""
 static var asked := {}
 var painting: MapPainting
 var list: WaypointList
+## What a page with next to nothing on it says (the first day's stood blank).
+var blank: Label
 ## The waypoints over the legend, or alone.
 var side_column: VBoxContainer
 ## The title's row, the legend past `band_start` there, or nothing.
@@ -134,6 +136,9 @@ func _add_page() -> void:
 	painting.lie_on(frame)
 	painting.gui_input.connect(_on_flag_input)
 	frame.add_child(painting)
+	blank = UiStyle.label("Roads are drawn here as you walk them.", 16, UiStyle.FADED)
+	blank.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 24)
+	painting.add_child(blank)
 
 
 ## The waypoints, as tall as the frame, over the legend when the title's
@@ -298,6 +303,7 @@ func _show() -> void:
 	Atlas.centre(on_page, size, MAP_BOX / px)
 	painting.village = _village_on(on_page)
 	painting.paint(on_page, px, home, destination)
+	blank.visible = painting.bare()
 	title.text = Depths.page_title(page)
 	pager.visible = pages.size() > 1
 	# "Map" before it: alone beside a dungeon's name it read as its floor.

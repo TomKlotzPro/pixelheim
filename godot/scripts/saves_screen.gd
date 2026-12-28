@@ -537,7 +537,7 @@ func _draw_own() -> void:
 	if alive:
 		var role: String = slot["roleId"]
 		var grown: bool = slot["level"] >= marks["grown_from"]
-		_own.add_child(sky(false, grown))
+		_own.add_child(sky(slot["chapter"] <= 0, grown))
 		_own.add_child(Book.piece("first/turf_" + role))
 		_own.add_child(Book.piece("first/%s_%s" % ["grown" if grown else "young", role]))
 		stand(_own, _clad(slot))

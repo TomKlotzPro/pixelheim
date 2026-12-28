@@ -24185,6 +24185,10 @@ msgid "+%d HP"
 msgstr "+%d PV"
 
 #: scripts/inventory_screen.gd
+msgid "A bought house can fit a workbench."
+msgstr "Une maison achetée peut accueillir un établi."
+
+#: scripts/inventory_screen.gd
 msgid "A trophy for the shelf at home."
 msgstr "Un trophée pour l'étagère de la maison."
 
@@ -24231,10 +24235,6 @@ msgstr "Mains"
 #: scripts/inventory_screen.gd
 msgid "Head"
 msgstr "Tête"
-
-#: scripts/inventory_screen.gd
-msgid "Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought house can fit a workbench."
-msgstr "Hilda forge derrière la porte FORGE, Vex concocte derrière POTIONS ; une maison achetée peut accueillir un établi."
 
 #: scripts/inventory_screen.gd
 msgid "Load"
@@ -24709,6 +24709,10 @@ msgid "Map %d / %d"
 msgstr "Carte %d / %d"
 
 #: scripts/map_screen.gd
+msgid "Roads are drawn here as you walk them."
+msgstr "Les chemins se dessinent ici à mesure que vous les parcourez."
+
+#: scripts/map_screen.gd
 msgid "Waypoints"
 msgstr "Relais"
 
@@ -24977,8 +24981,8 @@ msgid "reset"
 msgstr "rétablir"
 
 #: scripts/pause_screen.gd
-msgid "Copied. Paste it in a message to whoever gave you the game, and say what happened."
-msgstr "C'est copié. Collez-le dans un message à qui vous a donné le jeu, et dites ce qui s'est passé."
+msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."
+msgstr "C'est copié, votre héros avec. Collez-le dans un message à qui vous a donné le jeu, et dites ce qui s'est passé."
 
 #: scripts/pause_screen.gd
 msgid "Paused"
