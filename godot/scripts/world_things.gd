@@ -482,6 +482,7 @@ func ask_down(cell: Vector2i) -> void:
 func _open_projects(_cell: Vector2i) -> void:
 	var ledger := preload("res://scripts/town_hall_screen.gd").new()
 	ledger.tree_exited.connect(world.stage.after_board)
+	world.hud.hints.hint_learnt("board")
 	world.add_child(ledger)
 
 

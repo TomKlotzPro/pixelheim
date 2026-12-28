@@ -126,7 +126,7 @@ func _afflict(infliction: Variant) -> void:
 		Sound.play("foe_afflicted")
 		# Said as it lands and only while this foe stands: the line may outlive
 		# it, freed by a door or a fall.
-		foe.world.messages.log_now(Text.t("%s is afflicted by %s!") % [foe.fighter["name"], Ailments.label(infliction["kind"])], func() -> bool: return is_instance_valid(foe) and not foe.dying)
+		foe.world.messages.log_now(Ailments.seen(infliction["kind"]) % foe.fighter["name"], func() -> bool: return is_instance_valid(foe) and not foe.dying)
 		if infliction["kind"] == "stun":
 			interrupt()
 

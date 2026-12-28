@@ -23,11 +23,9 @@ func before_first_map(flags: HarnessFlags) -> void:
 			GameState.post.delivered.append(FirstLamp.PIECE)
 
 
-## The lamp by the throne, once it may be taken; null for none.
+## The lamp by the throne, null for none.
 func _beside(world: World) -> Node2D:
-	if world.view == null or FirstLamp.due(world.map.id, world.player_cell, GameState.progression, GameState.world.steps) != "found":
-		return null
-	return world.view.actors.get_node_or_null("first_lamp") as Node2D
+	return world.view.actors.get_node_or_null("first_lamp") as Node2D if world.view != null else null
 
 
 func prompt_at(world: World, _cell: Vector2i) -> Variant:
@@ -40,6 +38,9 @@ func prompt_at(world: World, _cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	if prompt_at(world, cell) == null:
 		return false
+	if FirstLamp.due(world.map.id, cell, GameState.progression, GameState.world.steps) != "found":
+		world.messages.log_here(Story.lamp()["held"])
+		return true
 	var lamp := _beside(world)
 	lamp.name = "taken"
 	lamp.queue_free()

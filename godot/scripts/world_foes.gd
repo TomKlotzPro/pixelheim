@@ -322,9 +322,12 @@ func _process(_delta: float) -> void:
 	# the hero's figure first, then each foe's "!".
 	var figures: Array[Rect2] = [Rect2(hero + HERO.position, HERO.size)]
 	var marks: Array[Rect2] = []
+	var bar := Rect2()
+	if world.hud != null and world.hud.boss_bar != null and world.hud.boss_bar.showing():
+		bar = get_viewport().get_canvas_transform().affine_inverse() * world.hud.boss_bar.plate.get_global_rect()
 	for enemy in get_tree().get_nodes_in_group("mobs"):
 		enemy.peace.rest(view)
-		enemy.drawing.make_way(hero, _delta)
+		enemy.drawing.make_way(hero, _delta, bar)
 		var mark: Rect2 = enemy.drawing.mark_rect()
 		if mark.has_area():
 			figures.append(mark)
@@ -871,6 +874,11 @@ func stood_down(enemy: Node) -> void:
 	Sound.stop_music()
 	world.soundscape.hush(BOSS_HUSH_S)
 	yielding = enemy
+	# Whoever followed it into the fight goes home: a mammoth stamped on the
+	# hero through Rimefang's last words.
+	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if mob != enemy and mob.hunting and not mob.dying:
+			mob.enter(EnemyState.HOMEWARD if EnemyState.allowed(mob.state, EnemyState.HOMEWARD) else EnemyState.IDLE)
 	var visit: MapView = world.view
 	await get_tree().create_timer(STAND_DOWN_BEAT, false).timeout
 	if not is_instance_valid(enemy) or world.view != visit:

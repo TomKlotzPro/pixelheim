@@ -244,7 +244,7 @@ static func pay(quest: Dictionary) -> String:
 static func accepted(quest: Dictionary, journal := false) -> String:
 	var named := String(quest["name"])
 	if journal:
-		named += " " + Controls.say(Text.t("({key:journal} key)"))
+		named += " " + Controls.say(Text.t("(press {key:journal})"))
 	var line: String = Text.t("Quest accepted: %s.") % named
 	var paid := pay(quest)
 	if paid != "":
@@ -267,7 +267,7 @@ static func where(quest: Dictionary, done: Variant = null) -> String:
 			return Text.t("In %s.") % Hunts.named(objective["named"]).get("where", Text.t("the wilds"))
 		"kill":
 			var places := Bestiary.where_found(objective["monsterId"])
-			return Text.t("Roams %s.") % ", ".join(places.slice(0, 3)) if not places.is_empty() else ""
+			return Text.t("Where to look: %s.") % ", ".join(places.slice(0, 3)) if not places.is_empty() else ""
 		"deliver":
 			for chest: Dictionary in Interactables._data()["chests"]:
 				if chest.get("loot", {}).get("itemId", "") == objective["itemId"]:

@@ -77,9 +77,9 @@ hud-pad | --map town --level 40 --role mage --at 24,21 --keys pad_up --wait 0.6 
 # of the screen, « Objectif » and the count cut. It wraps at the top left,
 # and the dock's menu still opens on the canvas. One line at the normal
 # size, and in English.
-fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
-fit-next-large-en | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang en | nextsays=.*\(0/3\) overflow=0 | town lang screen
-fit-next | --map town --at 40,30 --seen maren_tin --taken slime_trouble overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
+fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\).* overflow=0 | town lang screen
+fit-next-large-en | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang en | nextsays=.*\(0/3\).* overflow=0 | town lang screen
+fit-next | --map town --at 40,30 --seen maren_tin --taken slime_trouble overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\).* overflow=0 | town lang screen
 fit-next-large-menu | --map town --at 40,30 --seen maren_tin --taken slime_trouble large dockmenu --lang fr | dockmenu=.* fits | town screen lang
 # The 2026-12-22 playtest's nits (PIX-689): up the Kings' Deep's stair, « The Old Kings'
 # Hoard » stands clear of the way out's plate; on the screen the quest arrow stands over the

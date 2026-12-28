@@ -42,6 +42,8 @@ const HINT_READ_S := 1.5
 ## for something shown once). Not the roll's, said as a fight starts
 ## (PIX-476): it reads as long as any line.
 const HINT_SECONDS := 5.0
+## The first-time hints of a dungeon's own ways: of use as the hero comes in (_first).
+const OF_THE_PLACE := ["tide", "cart"]
 ## Tags a message may open with, set on the ribbon at its head.
 const MESSAGE_TAGS := ["Quest accepted", "Quest complete", "Level up", "Mastery"]
 ## A plain message gives way to the next after this long; a tagged one
@@ -141,11 +143,7 @@ func log_fight(line: String, along := false) -> void:
 	if entry.has("chip"):
 		_say(entry)
 	else:
-		_log.waiting.erase(entry)
-		var at := 0
-		while along and at < _log.waiting.size() and _log.waiting[at].has("fight"):
-			at += 1
-		_log.waiting.insert(at, entry)
+		_ahead(entry, "fight" if along else "")
 	update()
 
 
@@ -181,12 +179,36 @@ func log_now(line: String, holds := Callable()) -> void:
 		_say(entry)
 	else:
 		# Never ahead of a line of the fight waiting out the plate (log_fight).
-		_log.waiting.erase(entry)
-		var at := 0
-		while at < _log.waiting.size() and _log.waiting[at].has("fight"):
-			at += 1
-		_log.waiting.insert(at, entry)
+		_ahead(entry, "fight")
 	update()
+
+
+## `entry` to the head of the log's queue, behind only the lines there that
+## carry `behind`.
+func _ahead(entry: Dictionary, behind := "") -> void:
+	_log.waiting.erase(entry)
+	var at := 0
+	while at < _log.waiting.size() and _log.waiting[at].has(behind):
+		at += 1
+	_log.waiting.insert(at, entry)
+
+
+## `entry` is about the place the hero has just come to (its name, its tide's
+## hint): ahead of all that was said before they came, the plate's message too,
+## which comes back in full after it (the sea's warning waited 22 s behind a
+## letter's thanks, the tide long crossed). _log_first holds the plate for it.
+func _first(entry: Dictionary) -> void:
+	if entry.has("chip"):
+		return
+	entry["first"] = true
+	if _message_now != "":
+		_put_back()
+	_step_aside(_log.showing.filter(func(other: Dictionary) -> bool: return not other.has("first")))
+	_ahead(entry, "first")
+
+
+func _log_first() -> bool:
+	return (_log.showing + _log.waiting).any(func(line: Dictionary) -> bool: return line.has("first"))
 
 
 ## A line about the map the hero stands on (a dungeon floor's name): gone
@@ -197,7 +219,9 @@ func log_now(line: String, holds := Callable()) -> void:
 ## words on floor 2 (PIX-639).
 func log_here(line: String) -> void:
 	_drop_past()
-	_log.add(line)["map"] = world.map.id
+	var entry := _log.add(line)
+	entry["map"] = world.map.id
+	_first(entry)
 	update()
 
 
@@ -212,6 +236,8 @@ func hint_line(id: String, words: Callable) -> void:
 	var entry := _log.add(words.call())
 	entry["hint"] = id
 	entry["words"] = words
+	if id in OF_THE_PLACE:
+		_first(entry)
 	update()
 
 
@@ -303,7 +329,8 @@ func _say(entry: Dictionary) -> void:
 		entry["chip"] = chip
 	var words: Label = chip.get_child(0)
 	var text: String = entry["text"]
-	if int(entry["count"]) > 1:
+	# Things are counted, a sentence is only said anew (« Pack scattered: ... x3 »).
+	if int(entry["count"]) > 1 and not text.ends_with("."):
 		text = Text.t("%s x%d") % [text, int(entry["count"])]
 	words.text = text
 	# Wraps at LOG_WIDTH, never wider than it needs.
@@ -530,7 +557,7 @@ func update() -> void:
 			_plate.waiting.erase(said)
 	if _message_now != "" and (_says_the_line(_message_now) or not _holds(_shown)):
 		_take_down()
-	var entry := _plate.next(fighting)
+	var entry := {} if _log_first() else _plate.next(fighting)
 	if not entry.is_empty():
 		_step_aside()
 		_shown = entry
@@ -573,14 +600,15 @@ func _fade_away() -> void:
 ## (the level its spoils brought, said as it fell, a fight or not) goes back
 ## to wait its turn after the card, in full (PIX-378).
 func make_way() -> void:
-	if _shown.is_empty() or not _shown["later"]:
-		return
-	_plate.gone(_shown)
-	_plate.waiting.push_front(_shown)
-	_shown = {}
-	_message_now = ""
-	message_fade.kill()
-	message_box.modulate.a = 0.0
+	if not _shown.is_empty() and _shown["later"]:
+		_put_back()
+
+
+## The plate's message goes back to wait its turn, in full.
+func _put_back() -> void:
+	var shown := _shown
+	_take_down()
+	_plate.waiting.push_front(shown)
 
 
 ## The question asked goes with the place it was asked in (PIX-689).

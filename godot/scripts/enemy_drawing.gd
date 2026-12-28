@@ -334,14 +334,16 @@ func labels() -> Array[Rect2]:
 ## where there is no room for them (PIX-649: walking down to Duchess's camp,
 ## her « Lv 6 » and « Duchess » faded, and the tags of her pack, kept off
 ## her words, with them); its bar still fades.
-func make_way(hero: Vector2, delta: float) -> void:
+## Under the great foes' bar (`great_bar`, in the world; no rect for none) its
+## level goes too: it showed through, over the end of its own name up there.
+func make_way(hero: Vector2, delta: float, great_bar := Rect2()) -> void:
 	if level_tag == null:
 		return
 	var over := _words_on(hero, Vector2.ZERO)
 	var under := over
 	if name_plate != null:
 		_step_aside(_room(hero) if over else Vector2.ZERO)
-		under = _words_on(hero, aside)
+		under = _words_on(hero, aside) or level_tag.get_global_rect().intersects(great_bar)
 	var alpha := move_toward(level_tag.modulate.a, 0.0 if under else 1.0, delta / MAKE_WAY_S)
 	for words: CanvasItem in [level_tag, name_plate, ailment_row]:
 		if words != null:

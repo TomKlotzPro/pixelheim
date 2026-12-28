@@ -91,3 +91,8 @@ fit-launch-older | title --slots res://test/fixtures/slots_older launch overflow
 fit-launch-older-en | title --slots res://test/fixtures/slots_older launch overflow --lang en | open=title_screen overflow=0 titleline=slot free=3 | screen lang title save
 fit-pause | --map town --keys esc overflow --lang fr | open=pause_screen overflow=0 | screen lang
 fit-options | --map town --keys esc,s,s,e overflow --lang fr | overflow=0 | screen lang
+# Heroes the alpha's players made, saved by v0.495: they come back where they
+# stood, with their purse and what they were doing, in every version since.
+alpha-first | --load res://test/fixtures/alpha/first.save --wait 0.3 | map=blackiron cell=\(44, 32\) gold=342 next=letter_pell | save
+alpha-story-told | --load res://test/fixtures/alpha/king.save --wait 0.3 | map=town cell=\(42, 3\) gold=3572 ending=home home=wenna,pell,ulla,teo,aske | save story
+alpha-winter | --load res://test/fixtures/alpha/winter.save --wait 0.3 | map=frostgate cell=\(28, 8\) gold=160 next=gate | save

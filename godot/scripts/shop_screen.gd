@@ -310,7 +310,7 @@ func _tell(text: String) -> void:
 func _say() -> void:
 	var on := sheet("says")
 	Layout.clear(on)
-	var says := Text.t("Sell all of it?") if selling.asking_junk else Text.t(status.text if status.text != "" else greeting)
+	var says := Text.t("Sell all the junk?") if selling.asking_junk else Text.t(status.text if status.text != "" else greeting)
 	var bubble: Dictionary = marks["bubble"]
 	var mark: Dictionary = bubble["words"]
 	var sizes: Array = (mark["size"] as Array).duplicate() if mark["size"] is Array else [mark["size"]]

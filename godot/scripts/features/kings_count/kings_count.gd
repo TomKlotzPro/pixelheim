@@ -183,10 +183,16 @@ func _open() -> bool:
 	return world != null and is_instance_valid(_king) and _king.hunting and not _king.dying
 
 
+## Whether he still sits on his pile, his things about the hall only to be
+## looked at.
+func _asleep() -> bool:
+	return world != null and is_instance_valid(_king) and not _king.hunting and not _king.dying
+
+
 ## What E would meet, for its cap: the hoard while the hero carries and he is
 ## off his pile, else the nearest thing within reach; an empty rect for neither.
 func target() -> Rect2:
-	if not _open():
+	if not _open() and not _asleep():
 		return Rect2()
 	if carried >= 0:
 		return _drawn(hoard[place()]) if place() >= 0 and clear() else Rect2()
@@ -197,6 +203,9 @@ func target() -> Rect2:
 ## E: the thing within reach lifted; the one carried put back on the hoard, or
 ## down anywhere else. False when it is none of this.
 func interact() -> bool:
+	if _asleep() and nearest() >= 0:
+		world.messages.log_here(String(_numbers()["dropped"]))
+		return true
 	if not _open():
 		return false
 	if carried < 0:

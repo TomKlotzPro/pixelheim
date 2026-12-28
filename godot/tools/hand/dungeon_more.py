@@ -356,7 +356,7 @@ def small_bell():
 # ---- the bosses' halls
 
 def flagged(w, h, ramp, seed, lip, trim=None, wet=False):
-    """A low step to stand on, seen from the south: worn flags, a lit edge, and the riser under it."""
+    """A low step to stand on, seen from the south: worn flags, a lit edge, and the riser under it. `wet`: the sea has been at it."""
     c, yy, xx = canvas(w + 2, h + 2)
     g = rng(seed)
     for inset, drop, t in ((0, 4, lip - 1), (7, 4, lip)):
@@ -384,6 +384,14 @@ def flagged(w, h, ramp, seed, lip, trim=None, wet=False):
     if wet:
         for x, y, n in ((8, 9, 7), (w - 16, 20, 6), (14, h - 16, 5)):
             c.rect(x, y, x + n, y, C('slate', 4)); c.rect(x + 2, y + 1, x + n - 2, y + 1, C('slate', 3))
+        # its edges gone in bites, its corners most, and the bits that broke off lying by it
+        side, end = np.minimum(xx - 1, w - xx), np.minimum(yy - 1, h - yy)
+        bite = np.repeat(np.repeat(noise(h // 2 + 1, w // 2 + 1, 4, seed + 5), 2, 0), 2, 1)
+        gone = c.a & ((np.minimum(side, end) < 11 * bite - 4) | (side + end < 26 * bite - 5))
+        c.c[gone] = -1
+        c.c[c.a & grow(gone)] = C(ramp, 0)
+        for x, y in np.argwhere(gone)[::37, ::-1]:
+            c.rect(x, y, x + 1, y, C(ramp, 2)); c.rect(x, y + 1, x + 1, y + 1, C(ramp, 0))
     c.c[1, 1] = c.c[1, w] = c.c[h, 1] = c.c[h, w] = -1
     return framed(c), {'foot': [(w + 2) // 2, h + 1], 'cells': [w // 16, h // 16], 'lies': 'floor'}
 

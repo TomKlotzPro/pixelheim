@@ -68,7 +68,9 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 		if entry.is_empty() or entry["done"]:
 			continue
 		# A slime's small ones (PIX-489) don't count: a bounty would go three times as fast.
-		var counts: bool = (objective["kind"] == "kill" and objective["monsterId"] == fighter["id"] and not fighter.has("named") and not fighter.get("small", false)) \
+		# `also`: the others of the same people (a smuggler with a gun is one).
+		var wanted: bool = fighter["id"] == objective.get("monsterId", "") or fighter["id"] in objective.get("also", [])
+		var counts: bool = (objective["kind"] == "kill" and wanted and not fighter.has("named") and not fighter.get("small", false)) \
 			or (objective["kind"] == "hunt" and objective["named"] == fighter.get("named", ""))
 		if not counts:
 			continue

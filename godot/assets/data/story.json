@@ -681,7 +681,7 @@
       "lines": [
         "Tam's ladle. Gods. He cooked for us all the way up - stew on a mountain, in the snow.",
         "He said a hero who eats well fights well. He was the first to laugh and the first to stand when it went wrong.",
-        "Wenna's brother. I should have gone down to Saltmere years ago and told her. I'll go. When this is done, I'll go."
+        "Wenna's brother. I should have walked down to Saltmere and told her myself, years ago. It took a courier."
       ]
     },
     {
@@ -741,7 +741,7 @@
     }
   ],
   "lamp": {
-    "about": "Fafnyr remembers the first lamp (FirstLamp), once the credits have rolled: `asks` while it still lies down the Vault, `brings` when the courier settled with the Hollow King and left it there: he has carried it up himself. `found`, the plate as it goes in the satchel, down there.",
+    "about": "Fafnyr remembers the first lamp (FirstLamp), once the credits have rolled: `asks` while it still lies down the Vault, `brings` when the courier settled with the Hollow King and left it there: he has carried it up himself. `held`, what E reads at it down there while the king still sits; `found`, the plate as it goes in the satchel, down there.",
     "name": "Fafnyr, overhead",
     "asks": [
       "Courier. It was not all corners down there. By the throne there is a lamp. Small. It has a house on it.",
@@ -753,6 +753,7 @@
       "The kings took it off your gate. It was the only light I had. So I brought it up. In my teeth. Gently.",
       "It is for the lamp man. I am no good with small fires."
     ],
+    "held": "The first lamp, a house stamped on its shade. The king hasn't let go of it yet.",
     "found": "By the throne stands one small brass lamp, a house stamped on its shade. It goes in the satchel."
   },
   "traces": {

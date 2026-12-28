@@ -48,6 +48,10 @@ var lost_for := 0.0
 var blocked_for := 0.0
 var held_for := 0.0
 var bound_until := -100.0
+## How long something (a hoard's heap, a rock's corner) has stopped it where
+## its bite would land but short of where it tells one: a bone knight stood
+## there beside the hero, pressing on, till they struck it.
+var short_for := 0.0
 ## Whom it squeezes past, until it is home (SQUEEZE_SECONDS).
 var _squeezed: Array[int] = []
 ## Its slides on black ice when it set off home.
@@ -111,6 +115,7 @@ func fresh_hunt() -> void:
 	lost_for = 0.0
 	blocked_for = 0.0
 	held_for = 0.0
+	short_for = 0.0
 	_route.clear()
 	_route_to = NO_CELL
 	_route_left = 0.0
@@ -234,6 +239,16 @@ func _plan(from: Vector2i, to: Vector2i, shut: Array[Vector2i] = []) -> Array[Ve
 	return way
 
 
+## Whether it bites from where it was stopped, short of its tell
+## (short_for): never one waiting its turn at the ring's far.
+func bites_short() -> bool:
+	if short_for <= HELD_REROUTE:
+		return false
+	var place: Vector2 = foe.world.foes.ring_place(foe)
+	var ring: Dictionary = Packs.rules()["ring"]
+	return place == Vector2.INF or place.distance_to(foe.world.player.global_position) < (float(ring["near"]) + float(ring["far"])) / 2.0
+
+
 ## Whether this foe has a way to the hero `to_player` away: one with none
 ## (across the river, behind the wall) takes up no chase it would only give
 ## up - it watches. Asked twice a second at most.
@@ -252,8 +267,10 @@ func can_reach(to_player: Vector2) -> bool:
 func measure_held(walk: Vector2, to_player: Vector2, delta: float) -> void:
 	var pressing := walk.length() > 1.0
 	if foe.state == EnemyState.CHASE:
-		pressing = pressing and foe.attack.tell_left < 0 and to_player.length() > foe.stance.bite_lands(to_player)
-		held_for = held_for + delta if pressing and foe.get_real_velocity().length() < Enemy.CHASE_SPEED * foe.pace * 0.25 else 0.0
+		pressing = pressing and foe.attack.tell_left < 0 and foe.get_real_velocity().length() < Enemy.CHASE_SPEED * foe.pace * 0.25
+		var lands := to_player.length() <= foe.stance.bite_lands(to_player)
+		held_for = held_for + delta if pressing and not lands else 0.0
+		short_for = short_for + delta if pressing and lands else 0.0
 	elif foe.state == EnemyState.HOMEWARD:
 		held_for = held_for + delta if foe.get_real_velocity().length() < Enemy.HOMEWARD_SPEED * 0.25 else 0.0
 		if held_for > SQUEEZE_SECONDS:

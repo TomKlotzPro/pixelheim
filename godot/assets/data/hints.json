@@ -16,12 +16,12 @@
   "journal": {"text": "Press {key:journal} to open your journal.", "touch": "Open your journal from the Menu."},
   "forget": {"text": "Old Hessa at the shrine gives your points back: free once, then for gold."},
   "skill_full": {
-    "text": "All six keys are taken: put {skill} on one in Skills ({key:skills} key).",
+    "text": "All six keys are taken: put {skill} on one in Skills (press {key:skills}).",
     "touch": "All six buttons are taken: put {skill} on one in Skills (Menu)."
   },
   "board": {
-    "text": "Face the notice board and press {key:interact} to fund the village's projects.",
-    "touch": "Face the notice board and tap the hand to fund the village's projects."
+    "text": "Face the projects board and press {key:interact} to fund what the village needs.",
+    "touch": "Face the projects board and tap the hand to fund what the village needs."
   },
   "bounty": {"text": "Kill a named monster and its bounty is yours."},
   "post": {"text": "Face the post box and press {key:interact} for the post.", "touch": "Face the post box and tap the hand for the post."},
@@ -30,7 +30,7 @@
   "house": {"text": "Home: the barrel keeps your things, the bed gives more XP."},
   "tide": {"text": "The sea comes and goes here: wait a little and the way opens."},
   "way_back": {
-    "text": "Going back? The map ({key:map} key) takes you most of the way for free.",
+    "text": "Going back? The map (press {key:map}) takes you most of the way for free.",
     "touch": "Going back? The map (Menu) takes you most of the way for free."
   },
   "deed": {"text": "A business you own pays rent daily, and you pay a tenth less there."},

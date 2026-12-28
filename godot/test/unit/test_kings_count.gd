@@ -149,11 +149,15 @@ func test_both_hands_are_full_and_one_thing_is_all_they_hold() -> void:
 	assert_true(hero.swing.can_attack())
 
 
+## Before he wakes his things are only looked at: E did nothing over them, and
+## a hero who saw them glint thought them out of reach.
 func test_nothing_is_lifted_before_his_fight() -> void:
 	_king.hunting = false
 	_at(RING)
-	assert_false(_count.target().has_area())
-	assert_false(_count.interact())
+	assert_true(_count.target().has_area(), "the cap says there is something to read")
+	assert_true(_count.interact())
+	assert_eq(_said(), [String(Depths.idea(FLOOR)["dropped"])] as Array[String])
+	assert_eq(_count.describe(), "0/5 put 0 lost 0", "and it stays where it lay")
 
 
 ## He sits on it: nothing goes back under his feet. Off it, it does, and he

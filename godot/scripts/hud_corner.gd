@@ -37,6 +37,9 @@ var company: VBoxContainer
 var level_label: Label
 var purse: HBoxContainer
 var _purse_tag: PanelContainer
+## Beside the purse while the pack weighs more than the hero can carry: it was
+## said once, and they walked slower without a word after that.
+var _heavy_tag: PanelContainer
 ## "hp" and "res": {"tube", "value"}.
 var bars := {}
 var _emblem: TextureRect
@@ -69,14 +72,13 @@ func _ready() -> void:
 	var beside := MEDALLION.x + 92.0
 	_bar("hp", HudArt.Tube.new("health", "hp"), Vector2(beside, TUBES), 130.0)
 	_bar("res", HudArt.Tube.new("energy", "en"), Vector2(beside, TUBES + 30.0), 130.0)
-	_purse_tag = PanelContainer.new()
-	_purse_tag.add_theme_stylebox_override("panel", UiStyle.paper_tag())
-	_purse_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_purse_tag.position = Vector2(beside + 4.0, TUBES + 58.0)
+	_purse_tag = _tag(Vector2(beside + 4.0, TUBES + 58.0))
 	purse = UiStyle.purse(0, 16, HudDock.PRINT)
 	(purse.get_node("sum") as Label).add_theme_font_size_override("font_size", HudArt.FIGURE + 1)
 	_purse_tag.add_child(purse)
-	_inside.add_child(_purse_tag)
+	_heavy_tag = _tag(_purse_tag.position)
+	_heavy_tag.add_child(UiStyle.strong(Text.t("Too heavy"), HudArt.FIGURE + 1, UiStyle.LAMP))
+	_heavy_tag.hide()
 	_window = HudArt.piece("window_well", MEDALLION)
 	_inside.add_child(_window)
 	_body = _layer()
@@ -96,6 +98,15 @@ func _ready() -> void:
 	company.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	company.visible = false
 	_inside.add_child(company)
+
+
+func _tag(at: Vector2) -> PanelContainer:
+	var tag := PanelContainer.new()
+	tag.add_theme_stylebox_override("panel", UiStyle.paper_tag())
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.position = at
+	_inside.add_child(tag)
+	return tag
 
 
 func _layer() -> Control:
@@ -148,6 +159,7 @@ func update_corner(delta: float, struck: bool) -> void:
 	_look(delta)
 	_stand_aside(delta)
 	(bars["hp"]["tube"] as HudArt.Tube).hold(health_holds())
+	_heavy_tag.visible = dock.world.player != null and dock.world.player.moves.overloaded
 
 
 ## Everything in it again from the hero (HudDock.refresh).
@@ -157,6 +169,7 @@ func refresh_corner() -> void:
 	level_label.text = str(hero.level)
 	UiStyle.purse_set(purse, pack.gold)
 	_purse_tag.reset_size()
+	_heavy_tag.position = _purse_tag.position + Vector2(_purse_tag.size.x + 4.0, -3.0)
 	_dress()
 	_set_bar("hp", hero.hp, int(hero.stats["maxHp"]), health_holds())
 	var stamina: bool = Catalog.role(hero.role_id)["resource"] == "endurance"

@@ -757,7 +757,7 @@ msgid "Dry as a sermon. A night at the inn or in your own bed and it's brimming 
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Duelist's Ring"
+msgid "Duellist's Ring"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -13145,6 +13145,10 @@ msgid "A door of black iron in the rock under the summit, warm to the touch. Som
 msgstr ""
 
 #: assets/data/depths.json
+msgid "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
@@ -13266,6 +13270,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "Rolf... here."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Somebody got this far with it, running, and let go."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13769,7 +13777,7 @@ msgid "All six buttons are taken: put {skill} on one in Skills (Menu)."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "All six keys are taken: put {skill} on one in Skills ({key:skills} key)."
+msgid "All six keys are taken: put {skill} on one in Skills (press {key:skills})."
 msgstr ""
 
 #: assets/data/hints.json
@@ -13781,19 +13789,19 @@ msgid "Dark out? Odo sells lanterns: carry one and it lights your way."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Face the notice board and press {key:interact} to fund the village's projects."
-msgstr ""
-
-#: assets/data/hints.json
-msgid "Face the notice board and tap the hand to fund the village's projects."
-msgstr ""
-
-#: assets/data/hints.json
 msgid "Face the post box and press {key:interact} for the post."
 msgstr ""
 
 #: assets/data/hints.json
 msgid "Face the post box and tap the hand for the post."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Face the projects board and press {key:interact} to fund what the village needs."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Face the projects board and tap the hand to fund what the village needs."
 msgstr ""
 
 #: assets/data/hints.json
@@ -13805,7 +13813,7 @@ msgid "Going back? The map (Menu) takes you most of the way for free."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Going back? The map ({key:map} key) takes you most of the way for free."
+msgid "Going back? The map (press {key:map}) takes you most of the way for free."
 msgstr ""
 
 #: assets/data/hints.json
@@ -18981,7 +18989,7 @@ msgid "Four forest herbs, fresh, from the patches in the Whispering Forest. The 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four letters in your satchel ({key:journal} key)."
+msgid "Four letters in your satchel (press {key:journal})."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18993,7 +19001,7 @@ msgid "Four of the diggers, and the crew can get out. The shaft mouth's at the n
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four of the wolves, and the caravan can breathe again. They den west of the lake."
+msgid "Four of the wolves, and the caravan can breathe again. They den up at the Frostgate, west of the frozen lake."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19353,6 +19361,10 @@ msgid "In a jar in the Mirefen's north-west reeds."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "In the fields east of the village gate."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "In the goblin diggers' camp, on the valley's north-west slope."
 msgstr ""
 
@@ -19361,7 +19373,7 @@ msgid "In the hollow of an old oak, at the forest's edge east of the gate."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "In your satchel ({key:journal} key): %s."
+msgid "In your satchel (press {key:journal}): %s."
 msgstr ""
 
 #: assets/data/progression.json
@@ -20025,6 +20037,10 @@ msgid "Send him packing"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Settle with every named monster, the Reach's and the Vault's."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Settle with the Hollow King, at the bottom of the Vault"
 msgstr ""
 
@@ -20081,10 +20097,6 @@ msgid "Sit. Breathe. There. Now go and stand in front of a dragon again, apparen
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Slay every named monster, the Reach's and the Vault's."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Slayer of All Kinds"
 msgstr ""
 
@@ -20101,7 +20113,7 @@ msgid "Slimes got into what's left of my stores. They ate the carrots, the candl
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Slimes have crept into what's left of Sela's stores. Thin their numbers in the fields east of the town gate."
+msgid "Slimes have crept into what's left of Sela's stores. Thin their numbers."
 msgstr ""
 
 #: assets/data/progression.json
@@ -21465,6 +21477,10 @@ msgid "The cat looks at the dragon, then at you, then away. The verdict is in."
 msgstr ""
 
 #: assets/data/story.json
+msgid "The first lamp, a house stamped on its shade. The king hasn't let go of it yet."
+msgstr ""
+
+#: assets/data/story.json
 msgid "The kings took it off your gate. A hundred years it was the only light I had. Then it went out."
 msgstr ""
 
@@ -21505,7 +21521,7 @@ msgid "Under the summit, the old kings' hoard."
 msgstr ""
 
 #: assets/data/story.json
-msgid "Wenna's brother. I should have gone down to Saltmere years ago and told her. I'll go. When this is done, I'll go."
+msgid "Wenna's brother. I should have walked down to Saltmere and told her myself, years ago. It took a courier."
 msgstr ""
 
 #: assets/data/story.json
@@ -23457,6 +23473,10 @@ msgid "Deed: %s"
 msgstr ""
 
 #: scripts/counters/buy_tab.gd
+msgid "In your pack: %d"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
 msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
 msgstr ""
 
@@ -23897,10 +23917,6 @@ msgid "not yet"
 msgstr ""
 
 #: scripts/enemy_wounds.gd
-msgid "%s is afflicted by %s!"
-msgstr ""
-
-#: scripts/enemy_wounds.gd
 msgid "Interrupted!"
 msgstr ""
 
@@ -24174,6 +24190,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "take out"
+msgstr ""
+
+#: scripts/hud_corner.gd
+msgid "Too heavy"
 msgstr ""
 
 #: scripts/hud_corner.gd
@@ -25421,7 +25441,7 @@ msgid "Sell"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Sell all of it?"
+msgid "Sell all the junk?"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -25630,6 +25650,18 @@ msgstr ""
 
 #: scripts/sound.gd
 msgid "Music"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "%s is burning!"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "%s is poisoned!"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "%s sees stars!"
 msgstr ""
 
 #: scripts/state/ailments.gd
@@ -26085,7 +26117,7 @@ msgid "That uses what %s needs (%s). Do it again to go ahead."
 msgstr ""
 
 #: scripts/state/questing.gd
-msgid "You still need %s: %s. Do it again to go ahead."
+msgid "The story needs it: %s (%s). Do it again to spend it anyway."
 msgstr ""
 
 #: scripts/state/quests.gd
@@ -26097,7 +26129,7 @@ msgid "%s, in %s."
 msgstr ""
 
 #: scripts/state/quests.gd
-msgid "({key:journal} key)"
+msgid "(press {key:journal})"
 msgstr ""
 
 #: scripts/state/quests.gd
@@ -26122,6 +26154,10 @@ msgstr ""
 
 #: scripts/state/quests.gd
 msgid "The five left them in %s."
+msgstr ""
+
+#: scripts/state/quests.gd
+msgid "Where to look: %s."
 msgstr ""
 
 #: scripts/state/quests.gd

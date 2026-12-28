@@ -102,5 +102,8 @@ func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 	else:
 		var worn := GameState.trade.worn_against(row["item_id"])
 		line = joined(line, worn_line(worn))
+		var held := GameState.pack.gear.filter(func(kept: Dictionary) -> bool: return kept["itemId"] == row["item_id"] and kept["uid"] != worn.get("uid", "")).size()
+		if held > 0:
+			line = joined(line, Text.t("In your pack: %d") % held)
 		numbers = GoodsPage.changes(piece, worn, true)
 	return {"line": line, "numbers": numbers, "words": PackedStringArray([String(row.get("words", item.get("description", "")))])}

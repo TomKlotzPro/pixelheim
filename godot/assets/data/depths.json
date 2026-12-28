@@ -52,6 +52,15 @@
           "boss": "tidecaller",
           "flood": {"x": 27.5, "y": 11.5, "island": 5.0, "reach": 9.0, "tell": 1.5, "low": 3.5, "rise": 2.5, "high": 3.5, "fall": 2.0, "pace": 0.65, "daze": 2},
           "light": [0.27, 0.37, 0.45],
+          "notes": [
+            {"x": 30, "y": 9, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 31, "y": 9, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 32, "y": 9, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 33, "y": 9, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 31, "y": 10, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 32, "y": 10, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 33, "y": 10, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."}
+          ],
           "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}
         }
       ],
@@ -232,7 +241,7 @@
       "opens": {"kind": "chapterDone", "chapter": 7},
       "barred": "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners.",
       "idea": {
-        "about": "What this dungeon gives the player to play with (features/kings_count): the Hollow King's gold, put back. On his floor his five `things` (`icon`: icons.json's `hoard`; the cell each lies on in his hall) are carried one at a time back to his hoard - the pile he sits on (`pile`) or anything of the set piece before it - from within `reach` cells, at `pace` of a walk, while he stands more than `clear` cells off the pile. At each he strides onto his pile, stops for `rest` seconds and counts it aloud (`counts`); a blow that hurts him rolls the last one back out (`loses`, by how many are left). `mine` is what he says to one brought while he stands on it, `waits` while he counts, `back` his shout at the first one lifted, `next` the Next line from then on, `told` Fafnyr's word, `toldAfter` seconds into the fight. At the last he stands down (combat.json's `yields`), and the pile slides off the stair to `bed`, he asleep on it for good.",
+        "about": "What this dungeon gives the player to play with (features/kings_count): the Hollow King's gold, put back. On his floor his five `things` (`icon`: icons.json's `hoard`; the cell each lies on in his hall) are carried one at a time back to his hoard - the pile he sits on (`pile`) or anything of the set piece before it - from within `reach` cells, at `pace` of a walk, while he stands more than `clear` cells off the pile. At each he strides onto his pile, stops for `rest` seconds and counts it aloud (`counts`); a blow that hurts him rolls the last one back out (`loses`, by how many are left). `mine` is what he says to one brought while he stands on it, `waits` while he counts, `dropped` what E reads at one before he wakes, `back` his shout at the first one lifted, `next` the Next line from then on, `told` Fafnyr's word, `toldAfter` seconds into the fight. At the last he stands down (combat.json's `yields`), and the pile slides off the stair to `bed`, he asleep on it for good.",
         "kind": "count",
         "pile": {"x": 46, "y": 9},
         "bed": {"x": 50, "y": 9},
@@ -251,6 +260,7 @@
         "loses": ["None?!", "One?!", "Two?!", "Three?!", "Four?!"],
         "mine": "Hands OFF my hoard!",
         "waits": "Wait! I'm counting.",
+        "dropped": "Somebody got this far with it, running, and let go.",
         "back": "Put that BACK on my hoard!",
         "next": "Put the king's treasures back on his hoard",
         "told": "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK on the hoard. Any corner of it.\"",

@@ -4,7 +4,8 @@
       "id": "slime_trouble",
       "giver": "innkeeper",
       "name": "Slime Trouble",
-      "brief": "Slimes have crept into what's left of Sela's stores. Thin their numbers in the fields east of the town gate.",
+      "brief": "Slimes have crept into what's left of Sela's stores. Thin their numbers.",
+      "where": "In the fields east of the village gate.",
       "objective": {"kind": "kill", "monsterId": "slime", "count": 3, "label": "Slimes flattened"},
       "reward": {"gold": 60, "xp": 20},
       "ask": [
@@ -460,7 +461,7 @@
       "giver": "saltmere_wenna",
       "name": "The Smugglers' Story",
       "brief": "Old Wenna wants to know what the smugglers found of her brother Tam.",
-      "objective": {"kind": "kill", "monsterId": "pirate", "count": 3, "label": "Smugglers taught manners"},
+      "objective": {"kind": "kill", "monsterId": "pirate", "also": ["pirate_gunner", "pirate_captain"], "count": 3, "label": "Smugglers taught manners"},
       "reward": {"gold": 40, "xp": 10},
       "accepted": "Drive off three smugglers and the rest will talk. They always do.",
       "completed": "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe.",
@@ -707,7 +708,7 @@
       "brief": "The pass's wolves have gone bold with the cold.",
       "objective": {"kind": "kill", "monsterId": "frost_wolf", "count": 4, "label": "Frost wolves driven off"},
       "reward": {"gold": 90, "xp": 40},
-      "accepted": "Four of the wolves, and the caravan can breathe again. They den west of the lake.",
+      "accepted": "Four of the wolves, and the caravan can breathe again. They den up at the Frostgate, west of the frozen lake.",
       "completed": "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in.",
       "hunted": {"rimefang": "Good. That leaves one thing up there with teeth, and it's asleep round your candle."}
     },
@@ -1725,8 +1726,8 @@
       "(Maren turns a tin box over in her hands, black with soot.) I dug this out of my hearth. Five letters I wrote fifty years ago, and never sent.",
       "You carry letters, courier. Take the ones that can still be delivered. The fifth has no address."
     ],
-    "taken": "Four letters in your satchel ({key:journal} key).",
-    "takenSome": "In your satchel ({key:journal} key): %s.",
+    "taken": "Four letters in your satchel (press {key:journal}).",
+    "takenSome": "In your satchel (press {key:journal}): %s.",
     "answered": "Maren's letters were answered long ago: you brought their keepsakes home. She keeps the fifth.",
     "news": {"villager_bram": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."},
     "room": "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."
@@ -1735,7 +1736,7 @@
     {
       "id": "all_hunts",
       "name": "Every Bounty Paid",
-      "line": "Slay every named monster, the Reach's and the Vault's.",
+      "line": "Settle with every named monster, the Reach's and the Vault's.",
       "kind": "hunts",
       "itemId": "medal_every_bounty"
     },

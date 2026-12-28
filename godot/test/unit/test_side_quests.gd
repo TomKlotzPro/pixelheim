@@ -56,7 +56,8 @@ func test_what_the_town_wants_waits_in_the_regions_chests() -> void:
 func test_every_promise_says_where_to_go() -> void:
 	assert_string_contains(Quests.where(Quests.by_id("garrick_seam")), "Black Seam")
 	assert_string_contains(Quests.where(Quests.by_id("sela_rum")), "Sea Cave")
-	assert_string_contains(Quests.where(Quests.by_id("slime_trouble")), "Roams")
+	assert_string_contains(Quests.where(Quests.by_id("slime_trouble")), "east of the village gate")
+	assert_string_contains(Quests.where(Quests.by_id("wenna_smugglers")), "Where to look: ")
 	assert_string_contains(Quests.where(Quests.by_id("maren_relics")), "Saltmere")
 	# PIX-184: every promise, deliveries too (Linnea's icefin comes from a hole in the ice).
 	for quest: Dictionary in Quests.all():
@@ -101,7 +102,7 @@ func test_a_giver_speaks_their_ask() -> void:
 	assert_ne(String(offer.get("accepted", "")), "", "Sela's own words")
 	var said: String = state.questing.resolve_quests("innkeeper")
 	assert_string_contains(said, Quests.pay(Quests.by_id("slime_trouble")), "the accept says what it pays (PIX-446)")
-	var where := Controls.say(" ({key:journal} key).")
+	var where := Controls.say(" (press {key:journal}).")
 	assert_string_contains(said, where, "and where it went, the journal's hint not seen yet")
 	assert_false(where in Quests.accepted(Quests.by_id("slime_trouble")), "once it was, the hint has said it")
 	assert_false(String(Quests.by_id("slime_trouble")["brief"]) in said, "not its story: the journal's (PIX-471)")
