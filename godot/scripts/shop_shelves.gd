@@ -208,9 +208,9 @@ func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> in
 static func _foot_of(picture: Texture2D) -> int:
 	if picture == null:
 		return 0
-	if not _feet.has(picture.get_rid()):
-		_feet[picture.get_rid()] = picture.get_image().get_used_rect().end.y
-	return _feet[picture.get_rid()]
+	if not _feet.has(picture):
+		_feet[picture] = picture.get_image().get_used_rect().end.y
+	return _feet[picture]
 
 
 ## `text` on a strip `room` wide: a line, or two, the second ending in an

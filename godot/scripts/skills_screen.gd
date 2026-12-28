@@ -476,9 +476,11 @@ func _digit(number: int, corner: Vector2) -> TextureRect:
 	return Book.drawn(digit, corner)
 
 
-## An icon as it is before the ink: its outline and its darks, in pencil.
+## An icon as it is before the ink: its outline and its darks, in pencil. Kept
+## by the icon itself: every icon of a sheet has the sheet's own RID, and a
+## shelf of eight things was eight times the first one's hammer.
 static func pencilled(icon: Texture2D, state: String) -> Texture2D:
-	var key := "%s %s" % [icon.get_rid(), state]
+	var key := [icon, state]
 	if _pencilled.has(key):
 		return _pencilled[key]
 	var from := icon.get_image()
