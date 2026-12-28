@@ -5,9 +5,10 @@ from bosses_foundry import *
 E = lambda a: (C('ice', a), C('ice', a))
 KEY = {'k': INK, 's': C('slate', 4), 'm': C('slate', 3), 'd': C('slate', 2), 'e': E(2), 'E': E(4), 'w': C('mist', 3), 'W': C('mist', 2), 'v': C('mist', 1), 'V': C('mist', 0),
        'g': C('gilt', 3), 'G': C('gilt', 2), 'o': C('gilt', 1), 'O': C('gilt', 0)}
-SLOT = ['..smmmmmmmd.', '.kkkkkkskkkk', '.kkkkkkskkkk', '', '', '..kkkkkskkk.']
-BEARD = ['...kkVVkkk..', '..kvvWWvVk..', '..vWWwWvvV..', '..vWwwWWvV..', '..VvWwWvvV..', '...vWWvWV...', '...VvWvvV...', '....vWvV....', '....Vvv.....', '.....vV.....', '.....V......']
-EYES = {'watch': ('.kkeekkskeek', '.kkkkkkskkkk'), 'fierce': ('.kEEkkksEkkk', '.kkEEkkskEEk'), 'dim': ('.kkkkkkskkkk', '.kkkekkskkek'), 'none': ('.kkkkkkskkkk', '.kkkkkkskkkk')}
+# A barbute: a slit each side of the nose guard, falling towards it, and the cheek plates nearly shut below; his beard comes out between them.
+BROW, CHEEKS = ['.ssmmmmsmmd.', '.kkmmmmsmmkk', '.kkkkmmsmkkk'], ['.mmkkkksdkkm', '.mmmdkksdkdd', '.dmmmkkkkmmd', '..dmmkVvkmd.', '...dmVWvvd..', '....vWwWv...', '....vWwvV...', '....VwWvV...', '.....vWv....', '.....VwV....', '......vV....', '......V.....']
+EMPTY = ['.mmkkkksdkkm', '.mmmkkksdkdd', '.dmmkkkkkkmd', '..dmkkkkkmd.', '...dkkkkkd..']
+EYES = {'watch': ('.kkkEkkskEkk',), 'fierce': ('.keEEkksEEek',), 'dim': ('.kkkekkskekk',), 'none': ('.kkkkkkskkkk',)}
 SHIELD = ['.ggggggggggggggggggo.', 'gGRRRRRRRRRRRRrrrrrOo', 'gRRRRRRRRRRRRRrrrrrxo', 'gRRRRwwRwwwRwwWrrrrxo', 'gRRRRwwRwwwRwwWrrrrxo', 'gRRRRwwwwwwwwwWrrrrxo', 'gRRRRRwwwwwwwWrrrrrxo', 'gRRRRRwwwkwwwWrrrrrxo', 'gRRRRRwwwkwwwWrrrrrxo',
           'gRRRRRwwwwwwwWrrrrrxo', 'gRRRRRwwwwwwwWrrrrrxo', '.gRRRRwwwwwwwWrrrrxo.', '.gRRRRwwkkkwwWrrrrxo.', '.gRRRRwwkkkwwWrrrrxo.', '.gRRRRwwkkkwwWrrrrxo.', '..gRRwwwwwwwwwWrrxo..', '..gRRwwwwwwwwwWrrxo..', '...gRRRRRRRRrrrrxo...',
           '...gRRRRRRRrrrrrxo...', '....gRRRRRRrrrrxo....', '.....gRRRRrrrrxo.....', '......gRRRrrrxo......', '.......gRRrrxo.......', '........gRrxo........', '.........gxo.........', '..........o..........']
@@ -49,7 +50,7 @@ def helm(clay, head, eyes, away, sway=0):
         d = np.array((0, 0, sway + np.sin(n * 2.1) * .8))
         clay.limb([head(-3, 13, s * .3), head(-9, 14.5, s * .6), head(-14, 8, s) + d * .4, head(-14.5, 12 - long * .6, s * 1.3) + d, head(-12, 13 - long, s * 1.5) + d * 1.8], (1.3, 2.3, 2.5, 1.9, .6), CLOTH.like(group='tail'))
     if eyes and not away:
-        clay.face(head(7, 1, 0), SLOT[:3] + list(EYES[eyes]) + SLOT[5:] + (['...kkkkkkk..', '....kkkkk...'] if eyes == 'none' else BEARD), KEY, near=8, mid=(6, 5))
+        clay.face(head(7, 1, 0), BROW + list(EYES[eyes]) + (EMPTY if eyes == 'none' else CHEEKS), KEY, near=8, mid=(6, 5))
 
 
 def grave(clay, away, high=0, motes=0):
