@@ -35,12 +35,16 @@ const STRIDE_S := 0.25
 const FADE_S := 0.4
 const SLIDE_S := 1.4
 const SAID_S := 1.6
+## This far over the hero a word is still on the screen, under a boss's bar.
+const IN_SIGHT := 100.0
 
 var view: MapView
 var world: World
 ## The cells that take one back: the pile's first, then all that stands of the
-## hoard before it; and the glint over each while the hero carries one.
+## hoard before it, the ground these stand on, and the glint over each while
+## the hero carries one.
 var hoard: Array[Vector2i] = []
+var _ground: Rect2
 var _glints: Array[AnimatedSprite2D] = []
 ## His things as the hall holds them: {icon, home, node}, and those a roll is
 ## still carrying back.
@@ -68,6 +72,9 @@ func _init(of_view: MapView) -> void:
 	view = of_view
 	name = "kings_count"
 	hoard.assign([_cell(_numbers()["pile"]), Depths.find_cell(view.data.id)] + view.data.notes.keys())
+	_ground = Rect2(MapView.center(hoard[1]), Vector2.ZERO)
+	for cell in hoard.slice(2):
+		_ground = _ground.expand(MapView.center(cell))
 	_gold = Node2D.new()
 	_gold.position = pile()
 	add_child(_gold)
@@ -207,14 +214,14 @@ func interact() -> bool:
 	return true
 
 
-## The thing E takes, and the part of the hoard it puts one back on; -1 for
-## none.
+## The thing E takes, and the part of the hoard it puts one back on (from
+## anywhere beside it, a gap between two coffers too); -1 for none.
 func nearest(reach := _reach()) -> int:
 	return _nearest(range(things.size()).map(func(index: int) -> Vector2: return (things[index]["node"] as Node2D).position if _lies(index) else Vector2.INF), reach)
 
 
 func place(reach := _reach()) -> int:
-	return _nearest(hoard.map(MapView.center), reach)
+	return _nearest(hoard.map(MapView.center), INF if _ground.grow(reach).has_point(world.player.global_position) else reach)
 
 
 ## Of `spots`, the nearest to a step ahead of the hero within `reach` of their
@@ -345,7 +352,7 @@ func put_back() -> void:
 	(_king.brain as EliteBrain).stand_still(float(_numbers()["rest"]))
 	_king.face(pile() - _king.global_position)
 	_king.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(_king, "global_position", pile(), STRIDE_S)
-	_say(String(_numbers()["counts"][counted.size() - 1]))
+	_say(String(_numbers()["counts"][counted.size() - 1]), pile())
 	if counted.size() == things.size():
 		_king.wounds.stand_down()
 		_guards_too()
@@ -405,13 +412,15 @@ func _empty_hands() -> void:
 		world.player.carrying = null
 
 
-## His words, over his head; not the same again over themselves.
-func _say(words: String) -> void:
+## His words, over his head (where he stands, or strides to), or as high as is
+## seen from before his hoard; not the same again over themselves.
+func _say(words: String, from := _king.global_position) -> void:
 	if words == _said and GameClock.played() - _said_at < SAID_S:
 		return
 	_said = words
 	_said_at = GameClock.played()
-	world.fx.float_text(words, _king.global_position + Vector2(0, minf(-26.0, _king.drawing.bar_at)), UiStyle.GOLD, true, _king)
+	var over := maxf(from.y + minf(-26.0, _king.drawing.bar_at), world.player.global_position.y - IN_SIGHT)
+	world.fx.float_text(words, Vector2(from.x, over), UiStyle.GOLD, true, _king if from == _king.global_position else null)
 
 
 ## He is gone, one way or the other: the gold slides off the stair under it,

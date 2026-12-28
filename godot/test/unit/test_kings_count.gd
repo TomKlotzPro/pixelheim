@@ -17,9 +17,11 @@ var _count: KingsCount
 
 class StubFx extends WorldFx:
 	var said: Array[String] = []
+	var said_at := Vector2.ZERO
 
-	func float_text(text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
+	func float_text(text: String, at: Vector2, _tone: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
 		said.append(text)
+		said_at = at
 
 
 class StubFoes extends Foes:
@@ -177,7 +179,7 @@ func test_the_pile_is_his_till_he_is_drawn_off_it() -> void:
 ## Only the pile behind his throne took his things, and who pressed E at a
 ## coffer read about the hoard.
 func test_any_part_of_his_hoard_takes_one_back() -> void:
-	for corner: Vector2i in [Vector2i(43, 14), Vector2i(45, 14), Vector2i(48, 11), Vector2i(50, 11), Vector2i(50, 15)]:
+	for corner: Vector2i in [Vector2i(43, 14), Vector2i(46, 15), Vector2i(48, 11), Vector2i(50, 11), Vector2i(41, 13)]:
 		_give(0, corner)
 		_count.lose_count()
 	assert_eq(_count.describe(), "0/5 put 5 lost 5")
@@ -192,6 +194,7 @@ func test_one_brought_while_he_counts_has_his_word() -> void:
 	_at(Vector2i(45, 14))
 	assert_true(_count.interact())
 	assert_eq(_said()[-1], Depths.idea(FLOOR)["waits"])
+	assert_lte(_world.player.position.y - (_world.fx as StubFx).said_at.y, KingsCount.IN_SIGHT, "on the screen, his head over its top")
 	assert_eq(_count.describe(), "1/5 carries goblet put 1 lost 0", "still in hand")
 
 
