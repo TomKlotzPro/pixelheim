@@ -232,7 +232,8 @@ func _try(move: Dictionary) -> bool:
 ## far from where it stops, and its cleave's band and its stamp's ring run as
 ## much further.
 static func in_reach(move: Dictionary, at: Vector2, hero: Vector2, beyond := 0.0) -> bool:
-	var tiles := (at.distance_to(hero) - beyond) / TILE
+	# Pressed against its back they stood nearer than it stops: never struck.
+	var tiles := maxf(0.0, at.distance_to(hero) - beyond) / TILE
 	var reach: Array = move["range"]
 	return tiles >= float(reach[0]) and tiles <= float(reach[1])
 

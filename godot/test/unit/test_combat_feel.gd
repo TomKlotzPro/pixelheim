@@ -1252,3 +1252,10 @@ func test_a_strike_that_lands_spends_the_counter_blow() -> void:
 	assert_eq(foe.hits, 1)
 	assert_eq(hero.swing.counters, 1, "spent on it")
 	assert_eq(hero.swing.counter_until, 0.0)
+
+
+## A hero pressed against a great foe's back stood nearer than it stops, and
+## was never struck: the Hollow King let one push him about for two minutes.
+func test_a_great_foe_strikes_whoever_is_pressed_against_it() -> void:
+	assert_true(EliteBrain.in_reach({"range": [0, 1.2]}, Vector2(0, 11), Vector2.ZERO, 20.0))
+	assert_false(EliteBrain.in_reach({"range": [2, 7]}, Vector2(0, 11), Vector2.ZERO, 20.0), "what wants a distance still does")
