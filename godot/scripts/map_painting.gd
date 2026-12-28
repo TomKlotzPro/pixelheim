@@ -136,9 +136,10 @@ func _lay_out() -> void:
 	rose = _bare_corner()
 
 
-## Whether the hero has seen next to nothing of the page.
+## Whether the page is blank but for a patch or two: next to nothing of it
+## seen, and no place on it named.
 func bare() -> bool:
-	return _seen.size() - _seen.count(0) < _seen.size() * BARE
+	return _named.is_empty() and _seen.size() - _seen.count(0) < _seen.size() * BARE
 
 
 ## What the page last showed of itself in this game, as `_seen`: what the

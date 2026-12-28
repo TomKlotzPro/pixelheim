@@ -24709,8 +24709,8 @@ msgid "Map %d / %d"
 msgstr "Carte %d / %d"
 
 #: scripts/map_screen.gd
-msgid "Roads are drawn here as you walk them."
-msgstr "Les chemins se dessinent ici à mesure que vous les parcourez."
+msgid "This page is drawn as you walk."
+msgstr "Cette page se dessine à mesure que vous marchez."
 
 #: scripts/map_screen.gd
 msgid "Waypoints"
@@ -25185,6 +25185,10 @@ msgid "Damaged save"
 msgstr "Sauvegarde endommagée"
 
 #: scripts/saves_screen.gd
+msgid "Every empty slot still keeps a deleted hero. Another there would erase %s for good."
+msgstr "Chaque emplacement vide garde un héros supprimé. Un autre y effacerait %s pour de bon."
+
+#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
 msgstr "Sa dernière sauvegarde était illisible : voici la précédente."
 
@@ -25267,10 +25271,6 @@ msgstr "Ce code vient d'une version plus ancienne de Pixelheim : les héros d'
 #: scripts/saves_screen.gd
 msgid "The game can't read this save, so it's kept as it is. X clears it, if you mean to."
 msgstr "Le jeu ne peut pas lire cette sauvegarde : elle est gardée telle quelle. X l'efface, si vous le voulez vraiment."
-
-#: scripts/saves_screen.gd
-msgid "The only empty slot still keeps a deleted hero, %s. Another there would erase them for good."
-msgstr "Le seul emplacement vide garde un héros supprimé, %s. Un autre l'effacerait pour de bon."
 
 #: scripts/saves_screen.gd
 msgid "The save couldn't be written, so slot %d is as it was."

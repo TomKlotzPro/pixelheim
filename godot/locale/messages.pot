@@ -24709,7 +24709,7 @@ msgid "Map %d / %d"
 msgstr ""
 
 #: scripts/map_screen.gd
-msgid "Roads are drawn here as you walk them."
+msgid "This page is drawn as you walk."
 msgstr ""
 
 #: scripts/map_screen.gd
@@ -25185,6 +25185,10 @@ msgid "Damaged save"
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "Every empty slot still keeps a deleted hero. Another there would erase %s for good."
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
 msgstr ""
 
@@ -25266,10 +25270,6 @@ msgstr ""
 
 #: scripts/saves_screen.gd
 msgid "The game can't read this save, so it's kept as it is. X clears it, if you mean to."
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "The only empty slot still keeps a deleted hero, %s. Another there would erase them for good."
 msgstr ""
 
 #: scripts/saves_screen.gd

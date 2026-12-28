@@ -193,11 +193,13 @@ func test_the_pad_chooses_and_a_travels() -> void:
 	var opened := _open("overworld")
 	var screen: Node = opened[0]
 	var world: StandIn = opened[1]
+	Controls.pad = true
 	_pad(screen, JOY_BUTTON_DPAD_DOWN)
 	_pad(screen, JOY_BUTTON_DPAD_DOWN)
 	assert_eq(screen.destination_id(), "deepwood_pass")
 	_pad(screen, JOY_BUTTON_DPAD_UP)
 	assert_eq(screen.destination_id(), "mountain_gate")
+	assert_eq(screen._footer_for.count("click"), 0, "nothing to click with")
 	_pad(screen, JOY_BUTTON_A)
 	assert_eq(world.went.get("id", ""), "mountain_gate")
 
@@ -255,6 +257,12 @@ func test_a_page_next_to_blank_says_how_it_fills() -> void:
 	GameState.world.discovered = {}
 	var screen: MapScreen = _open("town")[0]
 	assert_true(screen.blank.visible, "a first day's page")
+	screen.close()
+	GameState.world.discovered = {}
+	for waypoint: Dictionary in Interactables.waypoints():
+		Discovery.discover_around(GameState.world.discovered, MapData.load_by_id(waypoint["mapId"]), Waypoints.cell(waypoint))
+	screen = _open("overworld")[0]
+	assert_false(screen.blank.visible, "the Reach's page names its places: nothing written over them")
 	screen.close()
 	Atlas.walk_all(GameState.world.discovered)
 	screen = _open("town")[0]

@@ -300,7 +300,7 @@ func _duplicate() -> void:
 
 ## What is lost if another hero takes the one slot left.
 static func last_room(hero_name: String) -> String:
-	return Text.t("The only empty slot still keeps a deleted hero, %s. Another there would erase them for good.") % hero_name
+	return Text.t("Every empty slot still keeps a deleted hero. Another there would erase %s for good.") % hero_name
 
 
 ## The hero asks first, by name, class, level and hours; the second X

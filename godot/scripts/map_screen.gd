@@ -74,9 +74,8 @@ var legend: MapLegend
 ## The page the legend was filled for.
 var _legend_for := ""
 var footer: Control
-## Which keys the footer shows now: what's to choose, whether E travels and
-## whether there are pages to turn.
-var _footer_for := -1
+## The line the footer shows now.
+var _footer_for := ""
 ## Other maps drawn for a page, loaded once a visit, by id.
 var _maps := {}
 ## The village's block as the Ashenreach's page draws it, worked out once.
@@ -136,7 +135,7 @@ func _add_page() -> void:
 	painting.lie_on(frame)
 	painting.gui_input.connect(_on_flag_input)
 	frame.add_child(painting)
-	blank = UiStyle.label("Roads are drawn here as you walk them.", 16, UiStyle.FADED)
+	blank = UiStyle.label("This page is drawn as you walk.", 16, UiStyle.FADED)
 	blank.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 24)
 	painting.add_child(blank)
 
@@ -348,28 +347,26 @@ func _village_on(on_page: Array[Dictionary]) -> Dictionary:
 
 
 ## The keys as they stand: up and down choose, or with nothing to choose
-## read down the list; E travels only once a waypoint is chosen; left and
-## right turn the page only when there is another.
+## read down the list; left and right turn the page only when there is
+## another; E travels only once a waypoint is chosen, and the mouse as it
+## does, at a second click.
 func _set_footer() -> void:
-	var choosing := 0 if usable.is_empty() else (1 if selected < 0 else 2)
-	var state := choosing * 2 + (1 if pages.size() > 1 else 0)
-	if state == _footer_for:
+	var line := "{key:move_up}/{key:move_down}  scroll      " if usable.is_empty() else "{key:move_up}/{key:move_down}  choose      "
+	if pages.size() > 1:
+		line += "{key:move_left}/{key:move_right}  maps      "
+	if selected >= 0 and not usable.is_empty():
+		line += "{key:interact}  travel      " if Controls.pad or Touch.enabled() else "{key:interact}  travel, or click again      "
+	line += "{key:map} / Esc  close"
+	if line == _footer_for:
 		return
-	_footer_for = state
+	_footer_for = line
 	if footer != null:
 		remove_child(footer)
 		footer.queue_free()
-	match state:
-		0:
-			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  scroll      {key:map} / Esc  close")
-		1:
-			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  scroll      {key:move_left}/{key:move_right}  maps      {key:map} / Esc  close")
-		2:
-			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:map} / Esc  close")
-		3:
-			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  maps      {key:map} / Esc  close")
-		4:
-			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:interact}  travel, or click again      {key:map} / Esc  close")
-		_:
-			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  maps      {key:interact}  travel, or click again      {key:map} / Esc  close")
+	footer = UiStyle.screen_footer(line)
 	add_child(footer)
+
+
+func _hands_changed() -> void:
+	_footer_for = ""
+	_set_footer()
