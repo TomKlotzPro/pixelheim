@@ -47,7 +47,8 @@ func draw_ahead(place: MapData, arrival: Vector2i, waits := false) -> void:
 		_ahead.also("art_folk", func() -> void: Npc.look_over(npc["sprite"]))
 	for spawn: Dictionary in Bestiary.spawns_on(place.id):
 		var kind := Bestiary.species_of(spawn, place.region_at(Vector2i(spawn["x"], spawn["y"])))
-		_ahead.also("art_foes", func() -> void: EnemyDrawing.look_over(Figures.monster(kind)))
+		for look in Figures.coats(kind):
+			_ahead.also("art_foes", func() -> void: EnemyDrawing.look_over(look))
 	# Its named ones too.
 	for entry in Hunts.living_on(place.id, GameState.questing.board_floors(), GameState.progression.hunted):
 		var look := Figures.fighter(Hunts.fighter(entry["id"]))

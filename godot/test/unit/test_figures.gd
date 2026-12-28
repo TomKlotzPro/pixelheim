@@ -42,6 +42,15 @@ func test_every_species_has_a_sheet() -> void:
 		_assert_walks_everywhere(Figures.monster(id), id)
 
 
+## A pack isn't one wolf drawn three times: two coats by turns, and a leader.
+func test_a_packs_wolves_are_told_apart() -> void:
+	for kind: String in ["wolf", "frost_wolf"]:
+		assert_eq(Figures.fighter({"id": kind, "coat": 2}), Figures.monster(kind))
+		assert_eq(Figures.fighter({"id": kind, "coat": 3})["sheet"], "beasts/%s_second" % kind)
+		assert_eq(Figures.fighter({"id": kind, "coat": 3, "elite": true})["sheet"], "beasts/%s_leader" % kind)
+	assert_eq(Figures.fighter({"id": "orc", "coat": 1, "elite": true}), Figures.monster("orc"), "a kind of one look keeps it")
+
+
 func test_pick_falls_back_to_what_the_sheet_draws() -> void:
 	var slime := Figures.frames(Figures.monster("slime"))
 	assert_eq(Figures.pick(slime, "attack", "left"), "attack_left", "a beast strikes to either side")

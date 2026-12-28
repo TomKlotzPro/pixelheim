@@ -140,7 +140,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## A beast, a foe, a great foe
 
 1. Draw it in its script, and run that with its name. A foe on two legs has a person's three rows. A beast, a great foe and a named one have two, towards us and away, both going right.
-2. A line in `Figures.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it.
+2. A line in `Figures.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it. Nor do a pack's other looks, once drawn: `<sheet>_second` is worn by every other one of the kind, `<sheet>_leader` by an elite (`Figures.coats`).
 3. How near it stands and bites is `reach.stands` in `combat.json`, a rule and not a measure of its picture: `test_combat_feel` holds that a bigger drawing changes no fight.
 4. Its plate for the bestiary (`tools/beasts/`), then `hud_art.py`, where `FACES` says where its face is. A trick's callout is in `PARTS` of `codex_art.py`.
 

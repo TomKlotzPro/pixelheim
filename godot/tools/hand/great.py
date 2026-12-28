@@ -200,17 +200,16 @@ def striped(clay, cel, m, v):
 
 
 SOCK = Skin('ivory', 1, (-.1, .4, 2), over=striped, group='sock')
-YETI_KEY = {'W': C('frostfur', 5), 'b': C('frostfur', 2), 'F': C('hide', 4), 'f': C('hide', 3), 'd': C('hide', 2), 'k': C('hide', 0), 'L': C('hide', 5), 'w': C('ivory', 4),
-            'o': (C('flame', 2), C('flame', 3)), 'p': INK, 't': C('ivory', 4), 'm': C('red', 0), 'r': C('red', 2)}
-YETI_TOP = ['...WWW...WWW...', '..WWWWW.WWWWW..', '.WWWWWWbWWWWWW.', 'WWbbbbbFbbbbbWW']
+YETI_KEY = {'W': C('frostfur', 5), 'b': C('frostfur', 2), 'F': C('hide', 4), 'f': C('hide', 3), 'd': C('hide', 2), 'k': C('hide', 0), 'L': C('hide', 5), 'o': (C('flame', 2), C('flame', 3)), 't': C('ivory', 4), 'm': C('wine', 0), 'r': C('madder', 1)}
+YETI_TOP = ['...WWW...WWW...', '..WWWWW.WWWWW..', '.WWWWWWbWWWWWW.', 'WWbbbbbbbbbbbWW', 'WbddddddddddFbW']
 YETI_NOSE = ['.FFdddFLFdddFF.', '.FLFFdddddFFLF.', '.FFFdkdddkdFFf.', '.FFFFdddddFFFf.']
-YETI_GRIN = ['.FkFFFFFFFFFkf.', '.FFktkkkkktkFf.', '..FFFkkkkkFFf..', '...ffFFFFFff...']
+YETI_JAW = ['.FFtFFFFFFFtFf.', '.FdtkkkkkkktdF.', '..FFFdddddFFf..', '...ffFFFFFff...']
 YETI_FACE = {
-    'grin': YETI_TOP + ['WbdwopdFdwopdbW', 'bFdwopdFdwopdFb'] + YETI_NOSE + YETI_GRIN,
-    'blink': YETI_TOP + ['WbFLLLFFFLLLFbW', 'bFdkkkdFdkkkdFb'] + YETI_NOSE + YETI_GRIN,
-    'roar': ['.WWW.......WWW.', '.WWWWW...WWWWW.', '.bWWWWWbWWWWWb.', 'WWFbbWWFWWbbFWW', 'WbdwwdbFbdwwdbW', 'bFdopddFddpodFb', '.FFdddFLFdddFF.', '.FLFddkdkddFLF.', '.FkkkkkkkkkkkF.',
+    'calm': YETI_TOP + ['bFkkokdFdokkkFb'] + YETI_NOSE + YETI_JAW,
+    'blink': YETI_TOP + ['bFFkkkFFFkkkFFb'] + YETI_NOSE + YETI_JAW,
+    'roar': ['.WWW.......WWW.', '.WWWWW...WWWWW.', '.bWWWWWbWWWWWb.', 'WWFbbWWFWWbbFWW', 'WbddddbFbddddbW', 'bFkkokdFdokkkFb', '.FFdddFLFdddFF.', '.FLFddkdkddFLF.', '.FkkkkkkkkkkkF.',
              '.FktkmmmmmktkF.', '.FkmmmrrrmmmkF.', '.FkmmrrrrrmmkF.', '.FktkmrrrmktkF.', '..FkkkkkkkkkF..', '...ffFFFFFff...'],
-    'ouch': YETI_TOP + ['WbFkFFFFFFFkFbW', 'bFFFkkFFFkkFFFb', '.FFkFFFLFFFkFF.'] + YETI_NOSE[1:] + ['.FFFFkkkkkFFFf.', '.FFFkmmmmmkFFf.', '..FFkmrrrmkFf..', '...ffkkkkkff...']}
+    'ouch': YETI_TOP + ['bFFkkkFFFkkkFFb'] + YETI_NOSE + ['.FFFFkkkkkFFFf.', '.FFFkmmmmmkFFf.', '..FFkmrrrmkFf..', '...ffkkkkkff...']}
 PLASTER = ['wwwww', 'wrbrw', 'wrrbw', 'wwwww']
 
 
@@ -227,7 +226,7 @@ def paw(clay, at, aim, spread):
 
 
 def yeti(clay, away, hip=(0, 0, 0), lean=0, roll=0, twist=0, feet=((0, 0), (0, 0)), hands=((4, 10, 17), (4, 10, -17)), aims=((.3, -1, .1), (.3, -1, -.1)), spread=(.25, .25),
-         nod=0, look=0, face='grin', puff=0, fall=0, sole=0):
+         nod=0, look=0, face='calm', puff=0, fall=0, sole=0):
     """`puff`: breath in the chest; `fall`: over he goes, on his back."""
     if away and hands[0][2] < 0:  # his back would hide a slap across the chest: it goes straight out
         hands, aims = [((a[0], a[1], -a[2]), b) for a, b in (hands, aims)]
@@ -264,7 +263,7 @@ def yeti_pose(anim, i):
     if anim == 'idle':
         s = (0, 1.4, 0, -1.4)[i]
         return dict(hip=(0, (0, -1, 0, -1)[i], s), puff=(0, .9, 1, .2)[i], roll=(0, .05, 0, -.05)[i], hands=((4, 10 + (0, 0, 1, 1)[i], 17), (4, 10 + (0, 0, 1, 1)[i], -17)),
-                    face=('grin', 'grin', 'grin', 'blink')[i])
+                    face=('calm', 'calm', 'calm', 'blink')[i])
     if anim == 'walk':
         go = i / 6 * 2 * np.pi
         c = np.cos(go)
@@ -273,13 +272,13 @@ def yeti_pose(anim, i):
                     feet=((7 * c, up(go + np.pi)), (-7 * c, up(go))), hands=((4 - 9 * c, 11 + 1.5 * abs(c), 17), (4 + 9 * c, 11 + 1.5 * abs(c), -17)),
                     aims=((.3 - c, -1, .1), (.3 + c, -1, -.1)))
     if anim == 'windup':  # one great open hand goes up, and stays there
-        return [dict(hip=(0, -3, 1), lean=.2, twist=.25, hands=((-4, 16, 20), (10, 13, -15)), spread=(.3, .5), face='grin'),
+        return [dict(hip=(0, -3, 1), lean=.2, twist=.25, hands=((-4, 16, 20), (10, 13, -15)), spread=(.3, .5), face='calm'),
                 dict(hip=(-1, 1, 2), lean=-.15, twist=.45, hands=((-5, 43, 17), (13, 20, -14)), aims=((-.2, 1, .25), (1, -.1, -.3)), spread=(1, .8), face='roar', nod=.1),
                 dict(hip=(-2, 2, 2), lean=-.25, twist=.55, hands=((-7, 47, 16), (14, 21, -14)), aims=((-.3, 1, .2), (1, 0, -.3)), spread=(1.1, 1), face='roar', nod=.15)][i]
     if anim == 'attack':
         return [dict(hip=(3, 0, 0), lean=.25, twist=-.1, hands=((13, 41, 17), (2, 14, -18)), aims=((1, .5, .1), (-.3, -1, -.1)), spread=(1.1, .4), face='roar'),
                 dict(hip=(3, -4, 0), lean=.42, twist=-.5, hands=((21, 13, -11), (-10, 21, -17)), aims=((.8, -.75, -.5), (-1, .2, -.2)), spread=(1.2, .7), face='roar', feet=((-5, 0), (4, 0))),
-                dict(hip=(3, -3, 0), lean=.36, twist=-.4, hands=((19, 12, -9), (-6, 16, -18)), aims=((.8, -.8, -.4), (-1, -.3, -.2)), spread=(.9, .4), face='grin', feet=((-5, 0), (4, 0)))][i]
+                dict(hip=(3, -3, 0), lean=.36, twist=-.4, hands=((19, 12, -9), (-6, 16, -18)), aims=((.8, -.8, -.4), (-1, -.3, -.2)), spread=(.9, .4), face='calm', feet=((-5, 0), (4, 0)))][i]
     if anim == 'hurt':
         return dict(hip=(-3, -1, 0), lean=-.3, twist=.15, hands=((4, 27, 22), (6, 25, -21)), aims=((.4, 1, .4), (.4, 1, -.4)), spread=(1, 1), face='ouch', nod=.2)
     up = ((.4, 1, .4), (.4, 1, -.4))
@@ -623,17 +622,17 @@ def skull(clay, j, size, skin, belly, horn, jaw=0, away=False, eye=None, key=Non
 def spotted(clay, cel, m, v):
     """Red freckles along the back."""
     p, n = clay.own(m)
-    cel.fill(m & (n[..., 1] > .35) & (np.mod(p[..., 0] + 40, 4.2) < 1.6) & (np.mod(p[..., 2] + 40 + 1.5 * np.mod(np.floor((p[..., 0] + 40) / 4.2), 2), 3.6) < 1.5), 'gold', 1)
+    cel.fill(m & (n[..., 1] > .35) & (np.mod(p[..., 0] + 40, 4.2) < 1.6) & (np.mod(p[..., 2] + 40 + 1.5 * np.mod(np.floor((p[..., 0] + 40) / 4.2), 2), 3.6) < 1.5), 'gilt', 1)
 
 
-GOLD = Skin('gold', 1, (-.3, .08, .5, .86), grain=scales(4, 3, .22), group='gold')
-SAIL = Skin('ember', 1, (-.45, -.02, .42, .85), grain=folded, group=None, line=0)
-SAILBONE = Skin('gold', 1, (-.3, .1, .6), group='bone')
+GOLD = Skin('gilt', 0, (-.3, .08, .5, .86), grain=scales(4, 3, .22), group='gold')
+SAIL = Skin('ember', 0, (-.45, -.02, .42, .85), grain=folded, group=None, line=0)
+SAILBONE = Skin('gilt', 0, (-.3, .1, .6), group='bone')
 WHITEHORN = Skin('ivory', 1, (-.2, .25, .7), group='horn')
 PALE = Skin('ivory', 1, (-.35, .0, .45), group='pale')
 MAW = Skin('red', 0, (.1, .7), group='maw')
-WYVERN_EYE = {'open': ['.rrr.', 'rwwpr', '.rrr.'], 'glare': ['rr...', 'rwrr.', 'rwwpr', '.rrr.'], 'shut': ['.....', 'k..k.', '.kkk.']}
-WYVERN_KEY = {'k': C('gold', 0), 'r': (C('red', 1), C('red', 3)), 'w': (C('flame', 4), C('flame', 4)), 'p': INK}
+WYVERN_EYE = {'open': ['pppp.', '.kwpp', '..kk.'], 'glare': ['pp...', '.pppp', '.kwwp', '..kk.'], 'shut': ['.....', 'ppppp', '.kkk.']}
+WYVERN_KEY = {'k': C('gilt', 0), 'w': (C('flame', 4), C('flame', 4)), 'p': INK}
 
 
 def wyvern(clay, away, up=0, fwd=0, pitch=0, flap=.6, tip=.6, reach=1, sweep=.1, neck=((6, 3, 0), (12, 8, 0), (16, 13, 0)), nod=0, jaw=0, eye='open', tail=0, legs=0, roll=0, down=0, hang=1.1, show=.75, look=0):
@@ -647,7 +646,7 @@ def wyvern(clay, away, up=0, fwd=0, pitch=0, flap=.6, tip=.6, reach=1, sweep=.1,
     back = np.array(ends[3]) - ends[2]
     back = back / np.linalg.norm(back)
     out = np.cross(back, clay.view[2])
-    clay.sheet([ends[3] - back * 1.5, ends[3] + back * 1 + out * 4, ends[3] + back * 8, ends[3] + back * 1 - out * 4], SAIL.like(base=3, grain=None, group='dart'))
+    clay.sheet([ends[3] - back * 1.5, ends[3] + back * 1 + out * 4, ends[3] + back * 8, ends[3] + back * 1 - out * 4], SAIL.like(base=2, grain=None, group='dart'))
     clay.limb([body(*neck[0]), body(*neck[1]), body(*neck[2])], (5, 3.8, 3.2), GOLD.like(group='gold'))
     head = Joint(body(*neck[2]), body.r).to(1.5, .5, 0, pitch=-pitch * .7 - .25 - nod, yaw=look * (-1 if away else 1))
     skull(clay, head, 1.06, GOLD.like(group='head'), PALE.like(group='jaw'), WHITEHORN, 0 if away else jaw, away, WYVERN_EYE[eye], WYVERN_KEY, MAW)
@@ -713,18 +712,18 @@ def aged(clay, cel, m, v):
     cel.shade(m & (np.mod(clay.ly, 3.5) < 1), -1)
 
 
-PINK = Skin('petal', 1, (-.2, .3, .8), group='muzzle', line=0)
-WHITEHIDE = Skin('plaster', 1, (-.35, .02, .42, .82), grain=scales(5, 4, .22), group='hide')
-LILAC = Skin('lilac', 0, (-.6, -.2, .25, .8), grain=folded, group='sail', line=0)
-LILACBONE = Skin('lilac', 2, (-.3, .3), group='sail', line=0)
+MUZZLE = Skin('ash', 1, (-.2, .3, .8), group='muzzle', line=0)
+WHITEHIDE = Skin('plaster', 0, (-.35, .02, .42, .82), grain=scales(5, 4, .22), group='hide')
+LILAC = Skin('lilac', 0, (-.2, .3, .85), grain=folded, group='sail', line=0)
+LILACBONE = Skin('lilac', 1, (-.3, .3), group='sail', line=0)
 FIRE = Skin('flame', 2, (0, .5), group='fire')
 FROST = Skin('frostfur', 3, (0, .5), group='fire')
 FOLD = [(0, 0, 0), (-6, 7, 4), (3, 14, 5), (-33, 3, 7), (-25, -7, 9), (-11, -9, 9.5), (-8, 0, 5)]
 LOW = ((8, 5, 0), (17, 9, 0), (24, 8, 0))
 STYLE = {
-    'frost_drake': dict(k=.76, hide=WHITEHIDE, belly=('frostfur', 2), sail=LILAC, bone=LILACBONE, horn=Skin('gold', 1, (-.15, .3, .75), group='horn'), spike=Skin('frostfur', 2, (0, .6), group=None),
+    'frost_drake': dict(k=.76, hide=WHITEHIDE, belly=('frostfur', 2), sail=LILAC, bone=LILACBONE, horn=Skin('gilt', 0, (-.3, .2, .7), group='horn'), spike=Skin('frostfur', 2, (0, .6), group=None),
                         jaw=Skin('plaster', 2, (-.1, .5), group='jaw'), breath=FROST, head=1.25,
-                        eye={'open': ['.kkkk.', 'kbwpbk', 'kbbpbk', '.kkkk.'], 'wide': ['kk....', '.kkkk.', 'kbwpbk', '.kbpk.', '..kk..'], 'shut': ['......', 'hhhhhh', 'kkkkkk', '......']},
+                        eye={'open': ['kkkkk.', '.bbwpk', '..bbb.'], 'wide': ['kk....', '.kkkkk', '.bwwpk', '..bbb.'], 'shut': ['......', 'hhhhhh', 'kkkkkk', '......']},
                         key={'k': C('plaster', 0), 'h': C('plaster', 4), 'b': (C('blue', 2), C('blue', 3)), 'w': (C('blue', 4), C('blue', 4)), 'p': INK})}
 
 
@@ -749,7 +748,7 @@ def great_wyrm(kind):
         spine = [chest(*P_(0, 0, 0))] + [chest(*P_(*p)) for p in neck]
         clay.limb(spine, tuple(np.array((9, 7, 5.6, 5)) * z), hide.like(over=throat(st, blaze, fire)) if shown else hide)
         head = Joint(spine[-1], root.r).to(2 * z, 1 * z, 0, pitch=-nod, yaw=look)
-        skull(clay, head, st['head'] * z, hide.like(group='head'), st['jaw'], st['horn'], jaw, away, st['eye'][eye], st['key'], st['breath'], nose=PINK)
+        skull(clay, head, st['head'] * z, hide.like(group='head'), st['jaw'], st['horn'], jaw, away, st['eye'][eye], st['key'], st['breath'], nose=MUZZLE)
         clay.face(head(12.5, -3.4, 1), ['bB', 'bB', '.b', '.B'], ICE, near=4)
         ends = [back(*P_(-21, 19, 0)), root(*P_(-32, 9 - rest, 2 + tail * .4)), root(*P_(-39, 4.2 - rest * 1.5, 10 + tail)), root(*P_(-38, 6 - rest * 3, 20 + tail * 1.6))]
         clay.limb(ends, tuple(np.array((8, 5, 3, 1.3)) * z), hide.like(group='tail'))
