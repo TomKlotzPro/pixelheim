@@ -53,6 +53,9 @@ const DETAIL := {
 	"fen": [60, ["reeds", "sedge", "puddle", "reeds", "moss", "sedge", "roots"]],
 	# Its last cells are drawn as grass (region_tint's mire_patches).
 	"fen_rim": [34, ["sedge", "reeds", "sedge", "sedge"]],
+	# An old court's floor under the sky (Ruins), the woods coming back up
+	# between its stones.
+	"court": [26, ["tuft_small", "rootlet", "clover", "moss", "tuft", "rootlet", "flowers_white"]],
 	# The Ash (PIX-308): burnt tufts, charcoal, pale stones of ash, and
 	# cinders that glow (MapView lays them on a layer of their own).
 	"ash": [11, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders", "cinders"]],
@@ -97,6 +100,8 @@ const BY_WOODS := 2
 
 ## The Reach's region whose marsh lies in patches (DETAIL's `fen`).
 const FEN_REGION := "marsh"
+## The regions whose floors lie open to the sky (Ruins).
+const RUINED := ["deepwood", "mire"]
 ## The land a bank of reeds grows by: grass, and the mire (PIX-401).
 const BANKS := ["grass", "marsh"]
 ## The ground marram creeps onto the sand from (`dune`), on any of the
@@ -168,6 +173,8 @@ static func detail(grid: Dictionary, cell: Vector2i, region := "") -> String:
 		tile = "bank"
 	elif _dune(grid, cell):
 		tile = "dune"
+	elif tile == "floor" and region in RUINED:
+		tile = "court"
 	if not DETAIL.has(tile) or _kind(grid, cell) >= 0:
 		return ""
 	if tile == "marsh" and region == FEN_REGION:

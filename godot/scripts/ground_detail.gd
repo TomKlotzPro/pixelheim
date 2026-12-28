@@ -60,6 +60,14 @@ const DRAWINGS := {
 		"....Tt.",
 		".....T.",
 	],
+	# A root that has come up between two paving stones and gone back down.
+	"rootlet": [
+		"tT....Tt",
+		".tT..Tt.",
+		"..TttT..",
+		"...TT.t.",
+		"....TtT.",
+	],
 	# A stone half under the snow.
 	"snow_stone": [
 		"..wwww..",

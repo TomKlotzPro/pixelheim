@@ -108,8 +108,9 @@ func test_small_things_grow_by_region_where_no_decor_does() -> void:
 		# The meadow and the grove round a lamp (PIX-323) are a few cells
 		# each, in flower on purpose; the reeds a line along a bank (PIX-390),
 		# the marram a line along a beach's edge (PIX-543), the fen's reeds
-		# a marsh patch's forty cells (PIX-571), its rim the drier ones of them.
-		if tile not in ["meadow", "grove", "bank", "dune", "fen", "fen_rim"]:
+		# a marsh patch's forty cells (PIX-571), its rim the drier ones of them,
+		# and a ruin's floor the woods are taking back.
+		if tile not in ["meadow", "grove", "bank", "dune", "fen", "fen_rim", "court"]:
 			# The mire's moss and puddles lie in its ground, as many again.
 			var stands := (grown - lying) * 100.0 / open
 			assert_between(stands, 6.0, 14.0, "%s: denser than the field's old 3%%, never a carpet" % tile)

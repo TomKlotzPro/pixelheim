@@ -304,8 +304,10 @@ vec3 puddle_color(vec2 px) {
 // a street ends on its stones, and two pavings meet stone by stone.
 uniform bool paved_life = false;
 const int STONES = 128;
-// The gravel and Farmland's soil among them (Streets.LOOKS).
+// The gravel, the great flags and Farmland's soil among them (Streets.LOOKS).
 const int GRAVEL_LOOK = 1;
+const int FLAGS_LOOK = 3;
+const int MOSSY_LOOK = 5;
 const int SOIL_LOOK = 8;
 // A floor laid as one picture over them all (Streets.floor_of: the town's
 // square, tools/hand/square.py), its corner `floor_origin` pixels from the
@@ -331,26 +333,38 @@ bool open_at(ivec2 cell) {
 	return paved_at(cell).rg == ivec2(0, 1);
 }
 
-// How far the map's pixel `p` lies in from the open land beside its cell, 99 for none.
-vec2 from_open(ivec2 p) {
+// Great flags, their middles further in, go as easily as cobbles, each by
+// itself, and from the second row too.
+bool great(int look) {
+	return look == FLAGS_LOOK || look == MOSSY_LOOK;
+}
+
+// How far the map's pixel `p` lies in from the open land beside its cell, or
+// (`far`) beside the next one, 99 for none.
+vec2 from_open(ivec2 p, bool far) {
 	ivec2 cell = ivec2(floor(vec2(p) / CELL));
 	vec2 into = vec2(p - cell * int(CELL));
 	vec2 off = vec2(99.0);
-	off.x = open_at(cell - ivec2(1, 0)) ? into.x : off.x;
-	off.x = open_at(cell + ivec2(1, 0)) ? min(off.x, CELL - 1.0 - into.x) : off.x;
-	off.y = open_at(cell - ivec2(0, 1)) ? into.y : off.y;
-	off.y = open_at(cell + ivec2(0, 1)) ? min(off.y, CELL - 1.0 - into.y) : off.y;
+	for (int i = far ? 1 : 0; i >= 0; i--) {
+		float in_by = float(i) * CELL;
+		off.x = open_at(cell - ivec2(1 + i, 0)) ? into.x + in_by : off.x;
+		off.x = open_at(cell + ivec2(1 + i, 0)) ? min(off.x, CELL - 1.0 - into.x + in_by) : off.x;
+		off.y = open_at(cell - ivec2(0, 1 + i)) ? into.y + in_by : off.y;
+		off.y = open_at(cell + ivec2(0, 1 + i)) ? min(off.y, CELL - 1.0 - into.y + in_by) : off.y;
+	}
 	return off;
 }
 
 // Whether the stone whose middle is the map's pixel `heart` has gone.
 bool stone_gone(ivec2 heart) {
-	vec2 off = from_open(heart);
+	bool flag = great(paved_at(ivec2(floor(vec2(heart) / CELL))).r);
+	vec2 off = from_open(heart, flag) / (flag ? 3.0 : 1.0);
 	if (min(off.x, off.y) > CELL) {
 		return false;
 	}
 	float deep = ROUNDED - length(max(ROUNDED - off, 0.0));
 	float walk = land_broad((vec2(heart) + map_origin) * 3.0).g + (land_broad((vec2(heart) + map_origin) * 1.1).r - 0.5) * 0.6;
+	walk += flag ? ground_hash(vec2(heart) + 7.5) - 0.5 : 0.0;
 	return deep < FRAYED * smoothstep(0.42, 0.78, walk) || (deep < FRAYED && ground_hash(vec2(heart) + 0.5) < FRAYED_ONES);
 }
 
@@ -456,8 +470,8 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 		return snowed_stone(p, code, stone.gb, row, ink);
 	}
 	ivec2 heart = p + stone.gb / 8 - 16;
-	vec2 off = from_open(heart);
-	bool verge = laid.r != SOIL_LOOK && min(off.x, off.y) < CELL;
+	vec2 off = from_open(heart, great(laid.r));
+	bool verge = laid.r != SOIL_LOOK && min(off.x, off.y) < 2.0 * CELL;
 	if (verge) {
 		if (stone_gone(heart)) {
 			return false;

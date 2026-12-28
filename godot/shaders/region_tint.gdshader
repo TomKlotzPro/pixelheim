@@ -487,8 +487,8 @@ void fragment() {
 		int land = land_of(tint.rgb, kind, on_road, dirt);
 		if (on_road && land == LAND_EARTH && ash_beside(art, broad, fine)) {
 			land = LAND_CINDER;
-		} else if (land == LAND_RIME && paved_life && !snow_edge) {
-			land = LAND_CINDER;  // a courtyard's dust, no snow on it (Greyhold)
+		} else if (land == LAND_RIME && paved_life && !(snow_edge && (on_road || paved_at(ivec2(floor((art - map_origin) / CELL))).b == 2))) {
+			land = LAND_CINDER;  // a courtyard's dust, no snow on it (Greyhold, though snow lies near)
 		} else if (land == LAND_RIME && !on_road) {
 			land = LAND_SNOW;  // a yard's: its stones come up through it, no rim of its own
 		}

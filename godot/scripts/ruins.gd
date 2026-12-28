@@ -6,13 +6,14 @@ class_name Ruins
 ## broken walls, windows and pillars (WorldArt's `places`): every cell that
 ## blocks lies under one of them, so nothing stops the hero that he doesn't see;
 ## knee high between him and the floor, tall behind it and down its sides, and an
-## arch over a way in of two cells. The same map raises the same ruin every time,
+## arch over a way in of two cells, whose east leg has gone and all the wall on
+## that side with it. The same map raises the same ruin every time,
 ## and no two are alike. Pure: RuinsLayer stands them.
 
 const FAMILY := Rampart.FAMILY
 ## What stands tall, what lies low, and what only an old court had.
 const TALL: Array[String] = ["ruin_wall_1", "ruin_wall_3", "ruin_wall_2"]
-const LOW: Array[String] = ["ruin_wall_4", "ruin_wall_2"]
+const LOW: Array[String] = ["ruin_wall_4", "ruin_wall_2", "ruin_wall_5"]
 const PILLAR := "ruin_pillar_1"
 const FALLEN := "ruin_pillar_2"
 const ARCH := "ruin_arch"
@@ -71,10 +72,12 @@ static func joined(grid: Dictionary, start: Vector2i, tiles: Array) -> Dictionar
 static func raised(walls: Dictionary, floors: Dictionary, court: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var hidden := {}
+	var down := 1 << 30
 	if court:
 		var ways := walls.keys().filter(func(cell: Vector2i) -> bool: return _spans(walls, floors, cell))
 		if not ways.is_empty():
 			out.append({"piece": ARCH, "cell": ways[0], "wide": SPAN + 2})
+			down = ways[0].x + SPAN + 1
 			for up in rows_of(ARCH):
 				hidden[ways[0] + Vector2i(0, -up)] = true
 				hidden[ways[0] + Vector2i(SPAN + 1, -up)] = true
@@ -87,19 +90,21 @@ static func raised(walls: Dictionary, floors: Dictionary, court: bool) -> Array[
 		while walls.has(cell + Vector2i(room, 0)) and not hidden.has(cell + Vector2i(room, 0)):
 			room += 1
 		var before := range(1, BEHIND).any(func(up: int) -> bool: return floors.has(cell + Vector2i(0, -up)))
-		var some: Array[String] = LOW.duplicate() if before and room > 1 else TALL.duplicate()
+		var low := room > 1 and (before or cell.x >= down)
+		var some: Array[String] = LOW.duplicate() if low else TALL.duplicate()
 		if court:
-			some.append(FALLEN if before and room > 1 else PILLAR)
+			some.append(FALLEN if low else PILLAR)
 		some.assign(some.filter(func(piece: String) -> bool: return HouseArt.cells_wide(piece) <= room))
 		# None beside its like, along the wall or up it; where every one that
-		# fits stands near, the one farthest off, or a stone in a lone cell.
+		# fits stands near, the one farthest off, or a stone in a lone cell and
+		# where a court's wall lies low.
 		var off := some.map(func(piece: String) -> int: return _off(out, piece, cell))
 		var far: Array[String] = []
 		far.assign(some.filter(func(piece: String) -> bool: return off[some.find(piece)] >= APART))
 		var piece := some[off.find(off.max())]
 		if not far.is_empty():
 			piece = far[absi(hash([cell.x, cell.y, "ruin"])) % far.size()]
-		elif room == 1:
+		elif room == 1 or (court and low and _off(out, STONE, cell) >= BEHIND):
 			piece = STONE
 		var wide := 1 if piece == STONE else HouseArt.cells_wide(piece)
 		out.append({"piece": piece, "cell": cell, "wide": wide})
