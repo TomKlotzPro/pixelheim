@@ -212,7 +212,9 @@ func _drop(id: String) -> void:
 		var nodes: Array[Node] = []
 		_gather(root, nodes)
 		slices.add_each("drop_nodes", ceili(nodes.size() / float(DROP_A_UNIT)), func(i: int) -> void:
-			for node: Node in nodes.slice(i * DROP_A_UNIT, (i + 1) * DROP_A_UNIT):
+			# A Variant: one gone with another meanwhile (what a mirror shows of a
+			# figure) can't be read as a Node, even to ask whether it's there.
+			for node: Variant in nodes.slice(i * DROP_A_UNIT, (i + 1) * DROP_A_UNIT):
 				if is_instance_valid(node):
 					node.free())
 	slices.add("drop_done", func() -> void:
