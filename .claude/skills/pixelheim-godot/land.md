@@ -30,6 +30,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - `Woods.LOOKS` lists the trees of each kind of wood, `Woods.REGIONS` which grow where. `Scatter.SCATTER` is the field's decor, `Scatter.DETAIL` the small things in the grass.
 - To add a tree: draw it in `trees.py`, run `nature.py`, name it in a look. Its json says `sway`, `lies` or `wade`.
 - Everything is dealt by a hash of its cell, never by the game's dice, so a map is the same at each visit and beside its neighbour.
+- Under a ridge's woods the crown layer is only the dark floor. Its edge is the shader's, not its tiles': `wood_edge` says how far in a pixel is and how it looks at the light, `wood_leaf` lays whole leaves along it, `wood_floor` inks it (the `underwood` ramp).
 - Forests are walked through. Nothing grows over what must be seen: a new kind of thing standing in the open adds its cells to `MapView.bare`.
 
 ## Weather and water

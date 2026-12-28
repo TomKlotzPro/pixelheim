@@ -383,6 +383,16 @@ vec4 moon_stroke(vec2 px, float share) {
 	return vec4(0.0);
 }
 
+// The edge of the woods' floor at `f` in a tile that has the four cells round
+// it in its corners (`held`): how many pixels in from it, and how squarely it
+// looks at the light, 1 to the north, under 0 to the south.
+vec2 wood_edge(vec4 held, vec2 f, vec3 broad, vec4 fine) {
+	float inside = mix(mix(held.x, held.y, f.x), mix(held.z, held.w, f.x), f.y) - 0.5;
+	inside += (broad.b - 0.5) * 0.36 + (fine.g - 0.5) * 0.4 + (fine.b - 0.5) * 0.2;
+	float south = mix(held.z - held.x, held.w - held.y, f.x);
+	return vec2(inside * CELL, south + 0.6 * mix(held.y - held.x, held.w - held.z, f.y));
+}
+
 void fragment() {
 	vec4 base = COLOR;  // already the texel times the modulate
 	base.rgb = to_display(base.rgb);
@@ -398,6 +408,27 @@ void fragment() {
 	bool snowed_in = snow_edge && snow_lies(art);
 	bool soft = snowed_in || (sand_ground && sand_between(art + 0.5 - map_origin).r > 0.0);
 	fine.a = soft ? floor(fine.b * 4.5) : fine.a;
+	// The woods' floor ends on a line of its own, not on its tiles', under
+	// leaves that lie over it, each of them whole.
+	vec2 wood = vec2(0.0);
+	int leaf = 0;
+	if (canopy) {
+		vec2 texel = floor(UV / TEXTURE_PIXEL_SIZE);
+		vec2 tile = floor(texel / (CELL + 2.0)) * (CELL + 2.0) + 1.5;
+		vec2 f = (texel - tile + 1.0) / CELL;
+		vec2 far = vec2(CELL - 1.0, 0.0);
+		vec4 held = step(0.5, vec4(texture(TEXTURE, tile * TEXTURE_PIXEL_SIZE).a, texture(TEXTURE, (tile + far.xy) * TEXTURE_PIXEL_SIZE).a, texture(TEXTURE, (tile + far.yx) * TEXTURE_PIXEL_SIZE).a, texture(TEXTURE, (tile + far.xx) * TEXTURE_PIXEL_SIZE).a));
+		wood = wood_edge(held, f, broad, fine);
+		vec2 off;
+		leaf = wood_leaf(art, off);
+		vec2 rim = wood_edge(held, f - off / CELL, land_broad(art - off), land_fine(art - off));
+		if (snowed_in || rim.x < -1.5 || rim.x > 4.5) {
+			leaf = 0;
+		} else if (leaf > 0 && rim.y > 0.15) {
+			leaf += 2;
+		}
+		base.a = wood.x >= 0.0 || leaf > 0 ? 1.0 : 0.0;
+	}
 	vec2 level;
 	vec3 road = road_edge(art, broad.b, fine, soft, level);
 	bool on_road = road.x < 0.0;
@@ -546,7 +577,7 @@ void fragment() {
 	} else if (canopy) {
 		bool white = kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT);
 		base.rgb = white ? CANOPY_SNOW : CANOPY_DARK;
-		base.rgb = meadow_life ? wood_floor(art, broad, fine, base.rgb, white) : base.rgb;
+		base.rgb = meadow_life ? wood_floor(art, broad, fine, wood, leaf, white) : base.rgb;
 	}
 	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {

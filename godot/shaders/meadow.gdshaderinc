@@ -46,12 +46,13 @@ const int LAND_CINDER = 10;
 const int LAND_SOIL = 11;
 const int LAND_POOL = 12;
 const int LAND_MINE = 13;
-const int LAND_MARKS = 14;
-const int LAND_BURNT = 16;
-const int LAND_MINED = 17;
-const int LAND_PAVED = 18;
-const int LAND_MOSS = 26;
-const int LAND_STUBBLE = 27;
+const int LAND_WOOD = 14;
+const int LAND_MARKS = 15;
+const int LAND_BURNT = 17;
+const int LAND_MINED = 18;
+const int LAND_PAVED = 19;
+const int LAND_MOSS = 27;
+const int LAND_STUBBLE = 28;
 // Grass as dry as the south's, whatever its climate.
 const int LAND_DRY = -1;
 // Under this the drifts' noise is the darker tone, over that the lighter;
@@ -282,18 +283,47 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	return land_marked(code, land, tone, LAND_MARKS);
 }
 
-// The floor of a wood where its crowns close, `dark` the tone between its
-// trunks (Woods.DEPTHS): needles in drifts, a fern where some light comes
-// down; `white`, the snow that sifted through, in a deep blue shade.
-vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec3 dark, bool white) {
+// The leaves along a wood's edge, one a square, each leaning its own way and
+// some of them missing: 0 for none, 1 its under side, 2 the side the light is
+// on. `off`: how far from its middle.
+const vec2 WOOD_LEAF = vec2(8.0, 5.0);
+
+int wood_leaf(vec2 px, out vec2 off) {
+	px += vec2(0.5 + mod(floor(px.y / WOOD_LEAF.y), 2.0) * 4.0, 0.5);
+	vec2 square = floor(px / WOOD_LEAF);
+	off = px - (square + 0.5) * WOOD_LEAF;
+	float pick = ground_hash(square + 0.5);
+	float across = off.y - (floor(pick * 5.0) - 2.0) * 0.24 * off.x;
+	float wide = 2.9 + fract(pick * 17.3) * 1.2;
+	if (fract(pick * 41.7) < 0.2 || abs(off.x) / wide + across * across / 3.4 > 1.0) {
+		return 0;
+	}
+	return across < -0.2 ? 2 : 1;
+}
+
+// The floor of a wood where its crowns close (Woods.DEPTHS), `edge.x` pixels
+// in from its edge, which looks at the light as far as `edge.y` is over 0:
+// its leaves (wood_leaf, 2 more for one in the light), their shade under
+// them, then what grows in the dark, in families. `white`, the snow that
+// sifted through, in a deep blue shade.
+vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec2 edge, int leaf, bool white) {
 	if (white) {
 		return land_ink(LAND_SNOW, snow_crest(px) + (fine.g - 0.5) * 0.4 + (broad.g - 0.5) * 0.6 > 0.16 ? 1 : 0);
 	}
+	if (leaf > 0) {
+		return land_ink(LAND_WOOD, leaf + 1);
+	}
+	float lip = edge.y > 0.15 ? edge.x : 99.0;
+	if (edge.x < 1.4) {
+		return land_ink(LAND_WOOD, lip < 99.0 ? 3 : 0);
+	}
 	vec4 block = land_block(px, 32.0);
 	float pick = ground_hash(block.xy + 0.5);
-	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), 2.0 + floor(fract(pick * 13.7) * 5.0)), pick, 0);
-	bool drift = 0.62 * broad.r + 0.38 * fine.r < DRIFT_DARK + 0.06;
-	return dark * (code > 4 && code < 8 ? 1.4 : (drift ? 0.8 : 1.0));
+	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), 4.0 + floor(fract(pick * 13.7) * 4.0)), pick, 0);
+	if (code > 0 && code < 8) {
+		return land_ink(LAND_WOOD, code > 5 ? 3 : (code > 3 ? 2 : 0));
+	}
+	return land_ink(LAND_WOOD, lip < 6.0 ? 2 : (0.62 * broad.r + 0.38 * fine.r < DRIFT_DARK + 0.06 ? 0 : 1));
 }
 
 // A road trodden through the snow (road_at's words): packed grey between two
