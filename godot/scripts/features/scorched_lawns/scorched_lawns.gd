@@ -20,6 +20,13 @@ const SWING := 2.0
 const BENDS := 2.3
 ## Burnt this hard, a cell of lawn grows nothing.
 const BARE := 0.12
+## What the fire left lying there (GroundDetail's), on this share of the cells
+## in a hundred: by the walls, burnt harder than CLOSE, what fell off the
+## house, then the black stalks of the grass, where it burnt harder than STALKS.
+const LEFT := 40
+const CLOSE := 0.5
+const STALKS := 0.32
+const FELL := ["charcoal", "cinders", "charcoal", "ash_stones", "burnt_tuft"]
 const LAWN := ["grass", "flowers"]
 
 
@@ -42,6 +49,14 @@ static func burnt(ruins: Array[Dictionary]) -> Dictionary:
 	return out
 
 
+## What lies on `cell`, burnt `hard`: "" for nothing.
+static func left(cell: Vector2i, hard: float) -> String:
+	var h := absi(hash(Vector3i(cell.x, cell.y, 151)))
+	if hard <= STALKS or h % 100 >= LEFT:
+		return ""
+	return FELL[(h >> 7) % FELL.size()] if hard > CLOSE else "burnt_tuft"
+
+
 func plan(view: MapView, slices: Slicer) -> void:
 	# From the Reach's road too, on what's seen past its gate (Skyline).
 	var seen := view.data.id in PunyTerrain.SKYLINE_MAPS
@@ -62,4 +77,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 			view.burnt_lawns.set_pixelv(cell, Color(lawns[lawn], 0, 0))
 			if lawns[lawn] > BARE and land[cell] in LAWN:
 				view.bare[cell] = true
-				view.outdoor_props["flat"].erase(cell))
+				view.outdoor_props["flat"].erase(cell)
+				var lies := left(lawn, lawns[lawn])
+				if lies != "":
+					view.outdoor_props["flat"][cell] = lies)

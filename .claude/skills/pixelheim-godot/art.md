@@ -78,17 +78,17 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 1. On the map a house is a cluster of `roof*` cells and its `door`. It blocks whole, but for the door.
 2. Draw a picture that many cells wide with `masonry.py`. Its json says `cells`, `door`, `lamp`, `sign`, `chimneys`, `sway`, `flame`.
 3. Give its door a line in `HouseArt.STANDS`: without one nothing is drawn. `test_house_art` walks every map at every age.
-4. In town, look at it from the Reach's road too when it stands by the north gate: `Skyline` shows the same picture there (what a shader strews by place alone lies alike too: `ReachPlane.ground_at`).
+4. In town, look at it from the Reach's road too when it stands by the north gate: `Skyline` shows the same picture there.
 
 - Each blot of its `_lit` sheet is one window, lit at its own minute; those near the ground throw their light on it. What hangs on a house (its lantern, a window box) is in the house's picture.
 - A burnt house and a frame going up are found by their plot: `burnt_` or `raised_`, then its cells as 5x4 (`ruins.py`, `houses_sites.py`). A plot of a new size needs both.
-- What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`) and what burns in it (`fire`: x, y, and a flame of `FireArt.KINDS`): a few fires, each on a beam, a post or fallen timbers, never on a bare floor.
+- What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`) and what burns in it (`fire`: x, y, and a flame of `FireArt.KINDS`): a few fires, never on a bare floor.
 - A shop's board is a line in `ShopSign.BOARDS`, hung where the house's `sign` says.
 - An old stone court is `Ruins`: its walls stand west of its arch and lie low east of it, and every cell that blocks is under a piece of `places.py`.
 - What stands as a house without being one (a hut, a ship): `HouseArt.stand_on_row`, its width from `places.json` or a line in `HouseArt.HUBS`.
 - A house a town's age adds is a line in town.json's `houses`: `Town.age_houses`, held by `test_village`.
 - A wall is cells of `wall`, its picture chosen by its neighbours (`Rampart`); its gatehouse stands where a road runs through, and what one sees under the arch is a picture of its own a cell behind it (`Rampart.WAYS`): the hero walks between the two. A map with a new wall needs its stone in `Rampart.STONE`.
-- What is built both ways is drawn for each, never turned. Up the screen we look along it: a wall is its walk between two rows of merlons and its deep side in the shade, a fence its posts apart. Across it a deck lies flat, its boards' ends at its near edge, on the piles `BridgeRopes.carried` puts where water is under it; down the screen through shallows it stands between piles (`BridgeRopes.flanked`).
+- What is built both ways is drawn for each, never turned. A wall up the screen is its walk between two rows of merlons and its deep side in the shade. A deck across it lies on the piles `BridgeRopes.carried` puts over water; one down the screen through shallows stands between piles (`BridgeRopes.flanked`).
 - A wall up the screen is laid so that no picture follows itself (`Rampart.RUN_DOWN`). It stands before `Rampart.HIDES` cells: past a way through it, it is drawn from so many cells down, or it covers the way.
 - A gate the story shuts is `GateArt`, a dungeon's way in `EntranceArt.LOOKS`: keep the cells before it bare (`clear`).
 
@@ -116,7 +116,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - `BlockersLayer.slants` cuts and fills the cells' corners where that line slants, so one walks along it; never by water or black ice.
 - The plan only reads the map, and never changes it.
-- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk. Redraw whatever looks back (an eye, a mask, a grin).
+- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk.
 - An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
@@ -167,7 +167,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## What stands, hides and moves
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
-- Whoever stands behind something tall is seen in it, whole and in its shade, never mixed with it (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`); lit leaves pass in front of them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, compared with their feet. `test_hero_seen` stands the hero on every cell.
+- Whoever stands behind something tall is seen in it, whole and in its shade (`SeenThrough`; the piece's shader says `SEE_THROUGH`); lit leaves pass in front of them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, compared with their feet. `test_hero_seen` stands the hero on every cell.
 - A great foe shows them the same way (`EnemyDrawing.show_hero`), from the row it stands on.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.
