@@ -546,7 +546,7 @@ def wolf(row, act, i, ramp='pelt', heads=WOLF):
 # ---------------------------------------------------------------- the crab
 
 SHELL = {str(t): C('rust', t) for t in range(6)}
-SHELL.update({'k': INK, 'W': C('plaster', 5), 'p': C('stone', 4), 'P': C('stone', 3), 'q': C('stone', 1), 't': C('straw', 2), 'T': C('straw', 1), 'u': C('straw', 0)})
+SHELL.update({'k': INK, 'w': C('stone', 2), 'p': C('stone', 4), 'P': C('stone', 3), 'q': C('stone', 1), 't': C('straw', 2), 'T': C('straw', 1), 'u': C('straw', 0)})
 CLAW = {  # the small one
     'open': ('.33....2.', '343...22.', '343...221', '3433.0221', '333302211', '.33322211', '..222111.', '...111...'),
     'shut': ('...33....', '..333.2..', '.3430.22.', '.3430.221', '33330.221', '.33322211', '..222111.', '...111...'),
@@ -607,7 +607,7 @@ def crab(row, act, i):
             tall = {'up': 9, 'high': 10, 'in': 7}[eyes]
             x, y = round(cx) + x + (row == 0), round(cy) - tall
             s.c.line(x, y + 1, x, round(cy) - 4, C('rust', 3)); s.c.line(x + 1, y + 1, x + 1, round(cy) - 4, C('rust', 2))
-            s.map(x, y, ('33', '32') if row else ('Wk', 'kk') if eyes != 'in' else ('kk',), SHELL)
+            s.map(x, y, ('33', '32') if row else ('wk', 'kk') if eyes != 'in' else ('kk',), SHELL)
 
     shell = s.blob(cx, cy + .4, 9.4, 4.6) | s.poly((cx - 9, cy), (cx - 7, cy - 4), (cx - 3, cy - 6), (cx + 4, cy - 6), (cx + 8, cy - 4), (cx + 9.4, cy))  # broad, and flat on top
     order = (lambda: claw(far, True)), (lambda: claw(near, False))
@@ -645,7 +645,7 @@ def crab(row, act, i):
 # ---------------------------------------------------------------- the ghost, whom the marsh kept
 
 DROWNED = {str(t): C('linen', t) for t in range(6)}
-DROWNED.update({'k': INK, 'K': C('linen', 0), 'f': (C('linen', 5), C('wraith', 2)), 'F': (C('linen', 3), C('wraith', 1)), 'o': (C('mist', 4), C('mist', 4)), 'm': C('mire', 3), 'n': C('mire', 2)})
+DROWNED.update({'k': INK, 'K': C('linen', 0), 'h': (C('linen', 5), C('wraith', 2)), 'H': (C('linen', 3), C('wraith', 1)), 'f': (C('linen', 2), C('wraith', 1)), 'F': (C('linen', 1), C('wraith', 0)), 'o': (C('mist', 4), C('mist', 4)), 'm': C('mire', 3), 'n': C('mire', 2)})
 COWL = {  # rows, and where the neck enters
     'calm': ('''
 .....455.......
@@ -701,7 +701,7 @@ COWL = {  # rows, and where the neck enters
 }
 COWL['ow'] = (COWL['wail'][0].replace('o', 'k'), (6, 13))
 COWL['empty'] = (COWL['calm'][0].translate(str.maketrans('fF', 'KK')), (6, 13))
-FINGERS = {'hang': ('.fF.', 'ffFF', 'fFfF', 'f.fF', 'f.F.', '..F.'), 'hook': ('.ffff..', 'ffFfff.', 'fF.f.ff', '...f.f.', '...F.F.', '.....F.'), 'reach': ('..fff.', 'fff..f', 'ffffFF', 'fFF...', '.F.FFF')}
+FINGERS = {'hang': ('.hH.', 'hhHH', 'hHhH', 'h.hH', 'h.H.', '..H.'), 'hook': ('.hhhh..', 'hhHhhh.', 'hH.h.hh', '...h.h.', '...H.H.', '.....H.'), 'reach': ('..hhh.', 'hhh..h', 'hhhhHH', 'hHH...', '.H.HHH')}
 GHOST = {  # up, lean, head (across), face, near hand, far hand, how the shroud drifts
     'idle': [(5, 1, 0, 'calm', (-7, 13, 'hang'), (9, 14, 'hang'), 0), (6, 1, 0, 'calm', (-7, 14, 'hang'), (9, 15, 'hang'), 1), (7, 1, 0, 'calm', (-7, 15, 'hang'), (9, 15, 'hang'), 2), (6, 1, 0, 'calm', (-7, 14, 'hang'), (9, 14, 'hang'), 3)],
     'walk': [(5, 3, 1, 'calm', (-5, 13, 'hang'), (11, 14, 'hang'), 0), (6, 3, 1, 'calm', (-5, 14, 'hang'), (11, 15, 'hang'), 1), (7, 4, 1, 'calm', (-5, 14, 'hang'), (12, 16, 'hang'), 2),

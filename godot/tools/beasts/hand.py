@@ -17,6 +17,7 @@ sys.path.append(str(HERE.parent / 'opening'))
 from paint import Pic, box, brush, curve, edge, fill, mix, near, oval, poly, raster, rnd, shift, stroke  # noqa: E402,F401
 from kit import turn  # noqa: E402,F401
 
+sys.path.append(str(HERE.parent / 'hand'))  # what the paintbox itself imports; after the opening's, whose `kit` is another
 _spec = importlib.util.spec_from_file_location('paintbox', HERE.parent / 'hand/kit.py')
 _box = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_box)
