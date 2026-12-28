@@ -8,7 +8,8 @@ OUT/first/*.png and OUT/first.json, in book.json's shape:
 of a layer that stands on its mark, "strips" the size and number of frames
 side by side, "slices" how much of each end of a layer keeps its size and what
 its middle does, "create" and "saves" the two pages' marks; in their "sizes",
-the words' own, plain and in large text.
+the words' own, plain and in large text, "small_dyes" doll.json's `dyes` for
+the hero at half size.
 
 The hero of the saves' portraits, in OUT/first/hero/, is doll_art.py's at half
 size: run that one first.
@@ -24,6 +25,7 @@ import sys
 from PIL import Image, ImageDraw
 
 import book_art as book
+import doll_art
 from book_art import (AND, CARD, FADED, FOLD, INK, KINDS, LAMP, NIGHT, OR, PENCIL, PENCIL_PALE, SUB, TALL, WIDE, blank, blob, box_of, cel, clear, disc,
                       dots, grow, hatch, hx, limb, line_of, mark, mix, noise, over, painted, part, pen, poly, put, rag, ramp, ring, save, sheet, shift,
                       shrink, slip, spline, sprite, stamp, stroke, wash)
@@ -565,23 +567,24 @@ def postmarks() -> None:
 
 
 # The hero at half size, for the portraits.
-def half(art: Image.Image) -> Image.Image:
-    """Of each four pixels the one that says most, then inked round afresh."""
+def half(art: Image.Image, other: Image.Image = None) -> Image.Image:
+    """Of each four pixels the one that says most, then inked round afresh. `other`: the same drawing in other colours,
+    halved by the very same pixels."""
     w, h = art.width // 2, art.height // 2
-    out, a = Image.new("RGBA", (w, h), (0, 0, 0, 0)), art.load()
+    out, a, b = Image.new("RGBA", (w, h), (0, 0, 0, 0)), art.load(), (other or art).load()
     o = out.load()
 
-    def light(p):
-        return p[0] * 0.3 + p[1] * 0.6 + p[2] * 0.1
+    def light(at):
+        return a[at][0] * 0.3 + a[at][1] * 0.6 + a[at][2] * 0.1
     for y in range(h):
         for x in range(w):
-            four = [a[x * 2 + i, y * 2 + j] for j in (0, 1) for i in (0, 1)]
-            four = sorted((p[:3] for p in four if p[3] > 128), key=light)
+            four = sorted((at for at in ((x * 2 + i, y * 2 + j) for j in (0, 1) for i in (0, 1)) if a[at][3] > 128), key=light)
             if len(four) < 2:
                 continue
-            dark, lit = [p for p in four if light(p) < 62], [p for p in four if light(p) >= 62]
-            pick = dark[0] if len(dark) > 2 or not lit else max(lit, key=lambda p: (lit.count(p), light(p)))
-            o[x, y] = (mix(dark[0], pick, 0.38) if len(dark) == 2 and lit else pick) + (255,)
+            dark, lit = [at for at in four if light(at) < 62], [at for at in four if light(at) >= 62]
+            tones = [a[at] for at in lit]
+            pick = dark[0] if len(dark) > 2 or not lit else max(lit, key=lambda at: (tones.count(a[at]), light(at)))
+            o[x, y] = (mix(b[dark[0]][:3], b[pick][:3], 0.38) if len(dark) == 2 and lit else b[pick][:3]) + (255,)
     solid = [(x, y) for y in range(h) for x in range(w) if o[x, y][3]]
     for x, y in solid:
         if any(not (0 <= x + i < w and 0 <= y + j < h) or not o[x + i, y + j][3] for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
@@ -669,6 +672,7 @@ def main() -> None:
     postmarks()
     out = {"scale": 3, "page": [WIDE, TALL], "places": book.PLACES, "stamps": book.STAMPS, "strips": STRIPS, "slices": SLICES, "numbers": list(NUMBERS), **marks()}
     out["small_hero"] = small_hero(os.path.join(book.OUT, "doll"))
+    out["small_dyes"] = doll_art.dyes(doll_art.layers(), lambda art, other: (half(art), half(art, other)))
     with open(os.path.join(book.OUT, "first.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
 

@@ -1,5 +1,5 @@
 {
- "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends.",
+ "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone of the heads, the bare hands and the blink turns to in another skin or hair.",
  "order": [
   {
    "layer": "body/{body}_wind"
@@ -56,6 +56,130 @@
    113,
    33
   ],
+  "hands/bare": [
+   81,
+   71
+  ],
+  "head/Human-Worker-Red": [
+   92,
+   13
+  ],
+  "head/Human-Worker-Red_braid": [
+   93,
+   12
+  ],
+  "head/Human-Worker-Red_curls": [
+   90,
+   6
+  ],
+  "head/Human-Worker-Red_bun": [
+   93,
+   7
+  ],
+  "head/Archer-Leather": [
+   68,
+   6
+  ],
+  "head/Archer-Leather_braid": [
+   68,
+   6
+  ],
+  "head/Archer-Leather_curls": [
+   68,
+   6
+  ],
+  "head/Archer-Leather_bun": [
+   68,
+   6
+  ],
+  "head/Guard-Iron": [
+   80,
+   6
+  ],
+  "head/Guard-Iron_braid": [
+   80,
+   6
+  ],
+  "head/Warrior-Wyrm": [
+   82,
+   7
+  ],
+  "head/Warrior-Wyrm_braid": [
+   82,
+   7
+  ],
+  "head/Archer-Greymaw": [
+   92,
+   6
+  ],
+  "head/Archer-Greymaw_braid": [
+   92,
+   6
+  ],
+  "head/Archer-Oilskin": [
+   81,
+   5
+  ],
+  "head/Archer-Oilskin_braid": [
+   81,
+   5
+  ],
+  "head/Warrior-Blackiron": [
+   82,
+   7
+  ],
+  "head/Warrior-Blackiron_braid": [
+   82,
+   7
+  ],
+  "head/Guard-Warden": [
+   80,
+   6
+  ],
+  "head/Guard-Warden_braid": [
+   80,
+   6
+  ],
+  "head/Mage-Frost": [
+   76,
+   6
+  ],
+  "head/Mage-Frost_braid": [
+   76,
+   6
+  ],
+  "head/Archer-Brakeman": [
+   93,
+   9
+  ],
+  "head/Archer-Brakeman_braid": [
+   93,
+   9
+  ],
+  "head/Archer-Brakeman_curls": [
+   90,
+   9
+  ],
+  "head/Archer-Brakeman_bun": [
+   92,
+   9
+  ],
+  "head/Archer-Purple": [
+   83,
+   7
+  ],
+  "head/Archer-Purple_braid": [
+   83,
+   7
+  ],
+  "head/Archer-Purple_curls": [
+   83,
+   7
+  ],
+  "head/Archer-Purple_bun": [
+   83,
+   7
+  ],
   "satchel": [
    87,
    50
@@ -72,10 +196,6 @@
    135,
    43
   ],
-  "hands/bare": [
-   81,
-   71
-  ],
   "hands/glove": [
    81,
    70
@@ -87,50 +207,6 @@
   "feet/boot": [
    96,
    121
-  ],
-  "head/Human-Worker-Red": [
-   92,
-   13
-  ],
-  "head/Archer-Leather": [
-   68,
-   6
-  ],
-  "head/Guard-Iron": [
-   80,
-   6
-  ],
-  "head/Warrior-Wyrm": [
-   82,
-   7
-  ],
-  "head/Archer-Greymaw": [
-   92,
-   6
-  ],
-  "head/Archer-Oilskin": [
-   81,
-   5
-  ],
-  "head/Warrior-Blackiron": [
-   82,
-   7
-  ],
-  "head/Guard-Warden": [
-   80,
-   6
-  ],
-  "head/Mage-Frost": [
-   76,
-   6
-  ],
-  "head/Archer-Brakeman": [
-   93,
-   9
-  ],
-  "head/Archer-Purple": [
-   83,
-   7
   ],
   "body/Human-Worker-Red_wind": [
    54,
@@ -686,5 +762,222 @@
    88,
    112
   ]
+ },
+ "dyes": {
+  "skin": {
+   "tan": {
+    "efb988": "d19560",
+    "ffe2b8": "f4c690",
+    "ffdea2": "fad08e",
+    "6a554b": "685145",
+    "f7c98a": "e8b776",
+    "684e44": "63493e",
+    "cc8a64": "a86a48",
+    "e6b278": "d4a26a",
+    "62483f": "5d433a",
+    "94554c": "743e3a",
+    "ca976c": "ba8c63",
+    "5a403b": "553c38",
+    "5a3340": "482634",
+    "7c4644": "653638",
+    "a8664f": "8a5040",
+    "7f6a7c": "736274",
+    "d98a70": "bb6a56",
+    "be9068": "b28862",
+    "563d3a": "533b38",
+    "ac8666": "a48060",
+    "513a39": "4f3937",
+    "95767f": "866c77",
+    "b0816a": "98674e",
+    "492b37": "422632",
+    "d8ad7b": "cca06d",
+    "5e4640": "5b423b",
+    "9c6555": "814e40",
+    "ba9886": "ad8469",
+    "ce9f70": "c09466",
+    "5b423c": "573f39",
+    "dcb889": "d6ae7a",
+    "5f4944": "5e463f",
+    "5c3639": "563234",
+    "ae8862": "aa8660",
+    "523b38": "503a37",
+    "b5765a": "985e44",
+    "eadcca": "e3cab0",
+    "c9a294": "b18e81",
+    "a48084": "907178"
+   },
+   "umber": {
+    "efb988": "a9714a",
+    "ffe2b8": "d6a06a",
+    "ffdea2": "eabc7b",
+    "6a554b": "644b40",
+    "f7c98a": "d4a56b",
+    "684e44": "5d443b",
+    "cc8a64": "82503c",
+    "e6b278": "c09464",
+    "62483f": "573f39",
+    "94554c": "573032",
+    "ca976c": "ab845f",
+    "5a403b": "513a37",
+    "5a3340": "361e2a",
+    "7c4644": "4c2a2e",
+    "a8664f": "6a3c34",
+    "7f6a7c": "675c6e",
+    "d98a70": "a05a4e",
+    "be9068": "a6825d",
+    "563d3a": "4f3936",
+    "ac8666": "9a7c5b",
+    "513a39": "4c3736",
+    "95767f": "766470",
+    "b0816a": "794f3d",
+    "492b37": "39232e",
+    "d8ad7b": "bc9464",
+    "5e4640": "563f39",
+    "9c6555": "623c35",
+    "ba9886": "936a50",
+    "ce9f70": "b08a60",
+    "5b423c": "523c37",
+    "dcb889": "c9a26e",
+    "5f4944": "5a433c",
+    "5c3639": "4d2e31",
+    "ae8862": "a6845e",
+    "523b38": "4f3a37",
+    "b5765a": "7a4838",
+    "eadcca": "cfb198",
+    "c9a294": "997d7a",
+    "a48084": "7d6873"
+   },
+   "cocoa": {
+    "efb988": "7c5038",
+    "ffe2b8": "aa7850",
+    "ffdea2": "d4a86e",
+    "6a554b": "5d453c",
+    "f7c98a": "be9462",
+    "684e44": "563f38",
+    "cc8a64": "5d3a30",
+    "e6b278": "ae8a5e",
+    "62483f": "523c37",
+    "94554c": "3c2229",
+    "ca976c": "9e7e5a",
+    "5a403b": "4d3836",
+    "5a3340": "281825",
+    "7c4644": "362026",
+    "a8664f": "4a2c29",
+    "7f6a7c": "5e586b",
+    "d98a70": "7e4842",
+    "be9068": "9a7c59",
+    "563d3a": "4c3735",
+    "ac8666": "947858",
+    "513a39": "4a3635",
+    "95767f": "675e6b",
+    "b0816a": "593830",
+    "492b37": "34202b",
+    "d8ad7b": "ac885e",
+    "5e4640": "513b37",
+    "9c6555": "472c2b",
+    "ba9886": "73503e",
+    "ce9f70": "a3825c",
+    "5b423c": "4e3936",
+    "dcb889": "b99465",
+    "5f4944": "553f39",
+    "5c3639": "472b2d",
+    "ae8862": "a3825c",
+    "523b38": "4e3936",
+    "b5765a": "56352c",
+    "eadcca": "b39787",
+    "c9a294": "816e72",
+    "a48084": "6b5f6d"
+   }
+  },
+  "hair": {
+   "hair": {
+    "9c8078": "c68870",
+    "87553a": "c8622e",
+    "c39763": "e49e5d",
+    "c08a58": "f2a45c",
+    "3c2530": "57242c",
+    "584038": "624236",
+    "c1a28c": "e2b38e",
+    "5e3934": "8e3a2a",
+    "9e7f5e": "ab7e5c",
+    "4d3837": "513836",
+    "6b6172": "7d606f",
+    "816e74": "a16e6e",
+    "ae8960": "c68a5b",
+    "523b37": "593c36",
+    "e0b272": "f8be74",
+    "61483d": "684b3d",
+    "492b37": "582a34",
+    "5c3639": "783733",
+    "ae8862": "bc8860",
+    "523b38": "563b37"
+   },
+   "jet": {
+    "9c8078": "72738c",
+    "87553a": "474159",
+    "c39763": "a38d72",
+    "c08a58": "7b7690",
+    "3c2530": "1f1a2e",
+    "584038": "4e3c3d",
+    "c1a28c": "9496b0",
+    "5e3934": "2f2a42",
+    "9e7f5e": "8f7a5d",
+    "4d3837": "483736",
+    "6b6172": "585a70",
+    "816e74": "63647e",
+    "ae8960": "978267",
+    "523b37": "4b393a",
+    "e0b272": "bda88e",
+    "61483d": "564545",
+    "492b37": "382436",
+    "5c3639": "412e41",
+    "ae8862": "a08466",
+    "523b38": "4d3a39"
+   },
+   "straw": {
+    "9c8078": "d1b78b",
+    "87553a": "d9aa57",
+    "c39763": "ecc272",
+    "c08a58": "fbe29a",
+    "3c2530": "694838",
+    "584038": "644c3d",
+    "c1a28c": "e7dcb7",
+    "5e3934": "a07443",
+    "9e7f5e": "b49062",
+    "4d3837": "533d38",
+    "6b6172": "887877",
+    "816e74": "ac947e",
+    "ae8960": "d0a668",
+    "523b37": "5c443a",
+    "e0b272": "fdde93",
+    "61483d": "695547",
+    "492b37": "633f3b",
+    "5c3639": "835942",
+    "ae8862": "c19967",
+    "523b38": "57403a"
+   },
+   "silver": {
+    "9c8078": "c8ccdf",
+    "87553a": "cbcad8",
+    "c39763": "e5d2b2",
+    "c08a58": "f8f7f8",
+    "3c2530": "625e7e",
+    "584038": "625150",
+    "c1a28c": "e5e9f4",
+    "5e3934": "9693ae",
+    "9e7f5e": "b09c85",
+    "4d3837": "524142",
+    "6b6172": "8486a4",
+    "816e74": "a6a8c4",
+    "ae8960": "cab69d",
+    "523b37": "5a494a",
+    "e0b272": "fce8c2",
+    "61483d": "695855",
+    "492b37": "5f4c64",
+    "5c3639": "7d6b80",
+    "ae8862": "bea286",
+    "523b38": "564343"
+   }
+  }
  }
 }

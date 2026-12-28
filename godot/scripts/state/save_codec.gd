@@ -55,7 +55,7 @@ const TEXTS := [TYPE_STRING]
 const COUNTS := {"*": NUMBER}
 const SHAPE := {
 	"hero": {
-		"name": TYPE_STRING, "roleId": TYPE_STRING, "level": NUMBER, "xp": NUMBER, "xpToNext": NUMBER, "hp": NUMBER, "mp": NUMBER,
+		"name": TYPE_STRING, "roleId": TYPE_STRING, "look": {"*": TYPE_STRING}, "level": NUMBER, "xp": NUMBER, "xpToNext": NUMBER, "hp": NUMBER, "mp": NUMBER,
 		"stats": COUNTS, "statPoints": NUMBER, "skillPoints": NUMBER, "skillNodes": TEXTS, "skillDock": TEXTS, "beyond": COUNTS,
 		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
 	},
@@ -142,6 +142,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 		return {}
 	var hero: Dictionary = state["hero"]
 	var hero_out := {"name": hero["name"], "role": hero["roleId"]}
+	_put(hero_out, "look", hero.get("look"))
 	for key: String in HERO_NUMBERS:
 		hero_out[key] = hero[key]
 	var skills := {"nodes": hero["skillNodes"]}
@@ -226,7 +227,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 
 
 ## What the Saves screen shows of a hero, rewritten with every save so it
-## reads three small headers rather than three whole games: name, class,
+## reads three small headers rather than three whole games: name, class, look,
 ## what they wear (the portrait as they left, PIX-175), level, where, the
 ## chapter and the time played. `chapter` is the one the main quest's next
 ## step is in: 0 on the Night of Ash, past the last (the chapters' count +
@@ -236,6 +237,7 @@ static func card(state: Dictionary) -> Dictionary:
 	return {
 		"name": hero["name"],
 		"role": hero["roleId"],
+		"look": hero.get("look", {}),
 		"worn": InventoryState.from_dict(state).worn_items(),
 		"level": hero["level"],
 		"place": state["world"]["position"]["mapId"],
@@ -258,6 +260,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	var hero_in := _section(doc, "hero")
 	var skills := _section(hero_in, "skills")
 	var hero := {"name": hero_in.get("name"), "roleId": hero_in.get("role")}
+	_put(hero, "look", hero_in.get("look"))
 	for key: String in HERO_NUMBERS:
 		_put(hero, key, hero_in.get(key))
 	hero["skillNodes"] = skills.get("nodes", [])

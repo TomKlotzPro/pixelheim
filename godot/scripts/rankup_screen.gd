@@ -192,7 +192,7 @@ func _sizes(sizes: Array) -> Array:
 ## The hero in their gear, cut out of card: a white rim with its line and its
 ## shadows round the big hero of the Stats page.
 func _cut_out() -> void:
-	var worn := Figures.clad(GameState.hero.role_id, GameState.pack.worn_items())
+	var worn := GameState.upkeep.hero_clad()
 	var mark: Dictionary = _art.marks["hero"]
 	var at := HeroDoll.ROOM.position + Vector2(mark["doll_offset"][0], mark["doll_offset"][1])
 	var card := Book.drawn(ImageTexture.create_from_image(_rim(worn, mark["rim"])), at - Vector2.ONE * SHEET)

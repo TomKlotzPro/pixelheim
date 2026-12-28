@@ -28,8 +28,24 @@ def ramp(codes):
 
 
 METAL = ramp("fffdf6 dcdae0 a9a6b6 716c82")
-SKIN = ramp("ffe2b8 efb988 cc8a64 94554c")
-HAIR = ramp("c08a58 87553a 5e3934 3c2530")
+# The hero's skin and their hair, as drawn here and as the game may swap them, tone for tone (`swaps`), by the names the
+# world's hero has them under (tools/hand/hero.py's `swap`). A skin: the face, the neck in the jaw's shade, the lips, the
+# lids shut, and what a hat's shade turns it to.
+SKINS = {
+    "skin": [ramp("ffe2b8 efb988 cc8a64 94554c"), ramp("cc8a64 a8664f 7c4644 5a3340"), "d98a70", "b5765a", "5a3340"],
+    "tan": [ramp("f4c690 d19560 a86a48 743e3a"), ramp("a86a48 8a5040 653638 482634"), "bb6a56", "985e44", "4a2834"],
+    "umber": [ramp("d6a06a a9714a 82503c 573032"), ramp("82503c 6a3c34 4c2a2e 361e2a"), "a05a4e", "7a4838", "36202c"],
+    "cocoa": [ramp("aa7850 7c5038 5d3a30 3c2229"), ramp("5d3a30 4a2c29 362026 281825"), "7e4842", "56352c", "281824"],
+}
+HAIRS = {
+    "chestnut": ramp("c08a58 87553a 5e3934 3c2530"), "hair": ramp("f2a45c c8622e 8e3a2a 57242c"), "jet": ramp("7b7690 474159 2f2a42 1f1a2e"),
+    "straw": ramp("fbe29a d9aa57 a07443 694838"), "silver": ramp("f8f7f8 cbcad8 9693ae 625e7e"),
+}
+SKIN, NECK_SKIN, LIPS, LIDS, SHADE = SKINS["skin"]
+HAIR = HAIRS["chestnut"]
+# How they wear it, by hero.py's names (HAIR): the first is the one drawn when nobody chose.
+CUTS = ["tousled", "braid", "curls", "bun"]
+CUT = CUTS[0]
 LINEN = ramp("fff6e0 e8dac6 bcabac 87798c")
 MOSS = ramp("b7a56c 7d7049 585144 38333c")
 EARTH = ramp("a98f78 75604f 514142 352b36")
@@ -205,9 +221,9 @@ def eyes(p, white="f8ecdc", low=0):
 
 
 def face(p, brows=True):
-    neck = cel(p, fill([(107, 37), (118, 42), (119, 50), (107, 50)]), ramp("cc8a64 a8664f 7c4644 5a3340"), turn=3)
+    neck = cel(p, fill([(107, 37), (118, 42), (119, 50), (107, 50)]), NECK_SKIN, turn=3)
     f = p.part(FACE, SKIN[1], INK)
-    p.put(near(FACE) & neck, "7c4644")  # the jaw's shade, no line
+    p.put(near(FACE) & neck, NECK_SKIN[2])  # the jaw's shade, no line
     p.put(fill([(106, 28), (109, 34), (111.6, 39), (116, 43.6), (121, 46.6), (118, 48), (111, 46), (105, 40)]), SKIN[2], f)
     p.put(fill([(118, 24), (124.4, 25), (124.6, 30), (119.6, 30)]) | fill([(119, 37.4), (123, 36.6), (123.6, 39), (120, 40)]), SKIN[0], f)
     p.put(box(113, 32, 12, 1) | {(113, 33), (119, 33), (120, 33), (124, 33)}, SKIN[2], f)  # the brow's shadow
@@ -218,13 +234,13 @@ def face(p, brows=True):
     p.put([(114, 35), (115, 36), (116, 36), (117, 36), (118, 35), (120, 34), (121, 35), (121, 36), (121, 37), (121, 38), (119, 45), (120, 45), (121, 45)], SKIN[2])
     p.put([(122, 35), (123, 36), (123, 37), (124, 37), (124, 38), (125, 38)], SKIN[0])
     p.put([(122, 39), (123, 39), (124, 39), (117, 42), (118, 43), (119, 43), (120, 43), (121, 43), (122, 42)], SKIN[3])
-    p.put(box(119, 44, 3, 1), "d98a70")
+    p.put(box(119, 44, 3, 1), LIPS)
     return f
 
 
 def lids(p):
     """Both eyes shut, for a blink: laid over any head."""
-    p.put(NEAR_EYE + FAR_EYE + [(x, 34) for x in (114, 115, 116, 117, 118, 122, 123)], "b5765a")
+    p.put(NEAR_EYE + FAR_EYE + [(x, 34) for x in (114, 115, 116, 117, 118, 122, 123)], LIDS)
     p.put([(113, 34), (114, 35), (115, 35), (116, 35), (117, 35), (118, 35), (122, 35), (123, 35)], INK)
 
 
@@ -232,13 +248,7 @@ def shaded(p, m, by=.42):
     """The shade a hat throws on the face."""
     for q in m:
         if q in p.px and p.px[q] != INK:
-            p.px[q] = mix(p.px[q], "5a3340", by)
-
-
-def nape(p):
-    """The hair behind, let go by the wind."""
-    m = cel(p, fill([(112, 24), (104, 27), (101, 33), (95, 34.6, 1), (99, 37), (92.6, 40, 1), (100, 41), (96, 45.6, 1), (104, 44), (110, 41), (111, 32)]), HAIR[1:] + HAIR[3:])
-    folds(p, m, HAIR, (1, 1.8, (106, 30), (102, 36), (95, 39.6)), (1, 1.4, (107, 36), (103, 41), (98, 44.6)))
+            p.px[q] = mix(p.px[q], SHADE, by)
 
 
 def ear(p):
@@ -246,13 +256,52 @@ def ear(p):
     p.put([(108, 35), (108, 36), (109, 37)], SKIN[3])
 
 
+# Their hair, in the cut they chose (CUT): the whole of it on a bare head, and what a hat leaves out: `nape` behind the
+# face, `locks` before the ear.
+def nape(p):
+    if CUT == "tousled":  # let go by the wind
+        m = cel(p, fill([(112, 24), (104, 27), (101, 33), (95, 34.6, 1), (99, 37), (92.6, 40, 1), (100, 41), (96, 45.6, 1), (104, 44), (110, 41), (111, 32)]), HAIR[1:] + HAIR[3:])
+        folds(p, m, HAIR, (1, 1.8, (106, 30), (102, 36), (95, 39.6)), (1, 1.4, (107, 36), (103, 41), (98, 44.6)))
+    elif CUT == "bun":  # wound low, clear of the brim
+        bare_nape(p)
+        knot(p, 98, 38, 5.4)
+
+
 def locks(p):
-    """Hair in front of the ear, under a hat."""
-    m = cel(p, fill([(101, 26), (111.6, 26), (110.6, 31), (109.4, 35.6, 1), (107.6, 32), (103, 33), (95.6, 34.6, 1), (99.6, 30)]), HAIR)
-    folds(p, m, HAIR, (3, 1.3, (108, 27), (103, 30), (97, 33.6)))
+    if CUT == "tousled":
+        m = cel(p, fill([(101, 26), (111.6, 26), (110.6, 31), (109.4, 35.6, 1), (107.6, 32), (103, 33), (95.6, 34.6, 1), (99.6, 30)]), HAIR)
+        folds(p, m, HAIR, (3, 1.3, (108, 27), (103, 30), (97, 33.6)))
+    elif CUT == "curls":
+        curls(p, 25)
+    else:
+        up = CUT == "bun"
+        foot = [(104.6, 37.4), (101.4, 38.6), (99, 35)] if up else [(107.4, 42), (103.4, 41.6), (99.8, 35.4)]
+        m = cel(p, fill([(99, 27), (111.6, 25), (109.8, 31.4, 1), (106.4, 32.4), (106.2, 36), *foot]), HAIR, turn=1)
+        folds(p, m, HAIR, *([(3, 1.3, (109, 28.6), (104.6, 31), (101, 36))] if up else [(3, 1.3, (109, 28.6), (105, 32), (104.8, 40)), (3, 1.2, (103.6, 27), (102, 33), (102.6, 39))]))
+        strand(p)
+        if up:
+            band(p, (100.4, 33.6), (102.6, 36), (103.4, 39.4))
 
 
 def head_bare(p):
+    if CUT == "tousled":
+        swept(p)
+    elif CUT == "curls":
+        face(p)
+        curls(p)
+    else:
+        if CUT == "bun":
+            bare_nape(p)
+            knot(p, 100.4, 14, 6)
+        face(p)
+        ear(p)
+        drawn_back(p, CUT == "bun")
+        strand(p)
+        if CUT == "bun":
+            band(p, (101.4, 21), (104, 18.4), (107, 16.4))
+
+
+def swept(p):
     """Hair brushed back by the road, a lock of it over the brow."""
     nape(p)
     face(p)
@@ -264,6 +313,80 @@ def head_bare(p):
     lock = p.part(brush([(116, 21), (121, 23), (122.4, 26), (120.6, 29.6)], 3, 3.4, 1), HAIR[1], INK)
     folds(p, lock, HAIR, (0, 1.6, (117, 21), (121, 23), (122, 26)))
     p.put({q for q in near(lock) if q in h}, HAIR[3])
+
+
+def drawn_back(p, up):
+    """Smooth from the brow to the nape, or `up` to a knot."""
+    foot = [(105.4, 38.4), (108, 37.6)] if up else [(103.6, 41.6), (107.6, 42)]
+    h = p.part(fill([(122.8, 26.4, 1), (125.6, 22.4), (123, 17.4), (117, 14), (110, 13.2), (103.4, 15.8), (99, 21.4), (98, 28), (99.8, 35), *foot,
+                     (106.4, 36.4), (106.2, 32.6), (109.6, 31.6, 1), (110.8, 27.4), (114.6, 23.6), (119.4, 23)]), HAIR[1], INK)
+    if up:
+        folds(p, h, HAIR, (2, 4, (121, 22), (112, 21), (106, 25), (103, 33)), (0, 2.6, (123.6, 20), (116, 16), (108, 15.6), (103, 18)), (3, 1.3, (121, 21.6), (112, 19), (103.6, 19)),
+              (3, 1.3, (111, 26), (106, 23.4), (102, 20.6)), (3, 1.3, (106, 36), (102.6, 30), (101, 23)), (0, 1.6, (108.6, 28.6), (104.4, 26), (101.8, 22.6)), (0, 1.3, (103, 35), (100.6, 30), (100, 25)))
+    else:
+        folds(p, h, HAIR, (2, 4, (121, 22), (111, 21), (105, 28), (104.6, 39)), (0, 2.6, (123.6, 20), (115, 16), (107, 17), (101.6, 24)), (3, 1.3, (121, 21.4), (111, 18.6), (103.6, 24), (102, 36)),
+              (3, 1.3, (110.6, 27), (106.6, 29.6), (105, 34), (106, 40)), (0, 1.6, (113, 22.4), (107, 24.4), (103.6, 31), (103.4, 38)), (3, 1.2, (118.6, 14.8), (116.6, 17), (118, 20)))
+
+
+def strand(p):
+    """A lock that got away, before the ear."""
+    m = p.part(brush([(112, 25.6), (110.2, 30), (110.8, 35), (109.4, 39.4)], 2.2, 2, .8), HAIR[1], INK)
+    p.put(edge(m, 1, 0), HAIR[0])
+
+
+def band(p, *pts):
+    """The ribbon that holds it."""
+    b = p.part(brush(pts, 2.4, 2.6, 2.4), TEAL[1], INK)
+    p.put(edge(b, 1, -1), TEAL[0])
+
+
+def bare_nape(p):
+    """The back of the neck, with the hair up."""
+    cel(p, fill([(103, 34), (118, 42), (119, 50), (104.4, 50), (104.6, 42)]), NECK_SKIN, turn=3)
+    line(p, [(104.4, 38), (102, 41), (101.6, 44)], HAIR[2])
+
+
+def knot(p, x, y, r):
+    """Hair wound on itself."""
+    m = cel(p, oval(x, y, r, r * .95), HAIR)
+    line(p, [(x - r * .5, y + r * .5), (x - r * .55, y - r * .3), (x + r * .1, y - r * .55), (x + r * .5, y), (x, y + r * .3)], HAIR[3], m)
+    line(p, [(x + r * .1, y - r * .85), (x + r * .75, y - r * .35)], HAIR[0], m)
+
+
+CURLS = [(122.4, 20.6, 2.8), (119.4, 16.2, 3), (115, 12.8, 3.1), (109.6, 11.4, 3.2), (104.2, 12.6, 3.2), (119, 21.8, 2.8), (115, 17.6, 3), (110, 15.8, 3.1), (99.6, 15.8, 3.2), (105, 17.4, 3.1), (114, 22.2, 2.9), (109.4, 20.8, 3.1),
+         (96.6, 20.2, 3.2), (101.2, 20.8, 3.1), (105, 23.8, 3.1), (110.2, 25.8, 2.8), (95.2, 25.4, 3.2), (100, 26, 3.2), (105.4, 29, 3), (109.2, 30.8, 2.7), (95.4, 30.8, 3.2), (100.6, 31.4, 3.2), (105.4, 34, 2.9), (97.4, 35.8, 3.2),
+         (102.4, 36.6, 3), (107.6, 36, 2.4), (101, 40.4, 2.9), (105.4, 40, 2.7)]
+
+
+def curls(p, top=0):
+    """Tight curls, round the head like a cloud, each with its own light over the shade of the one before; from `top` down."""
+    shown = [c for c in CURLS if c[1] > top]
+    m = p.part(set().union(*[oval(x, y, r + 1, r + 1) for x, y, r in shown]) - fill([(112, 29), (113.4, 26.4), (118, 25.6), (127, 25.6, 1), (127, 50, 1), (112, 50, 1), (110, 36)]), HAIR[2], INK)
+    for x, y, r in shown:
+        lit = (x - 108) / 15 * .55 - (y - 25) / 15 * .85  # how much of the light it has
+        tones = (HAIR[0], HAIR[1], HAIR[2]) if lit > .1 else (HAIR[0], HAIR[1], HAIR[3]) if lit > -.35 else (HAIR[1], HAIR[2], HAIR[3])
+        c = oval(x, y, r, r) & m
+        p.put(near(c) & m, tones[2])
+        p.put(c, tones[1])
+        p.put({q for q in c - shift(c, -1, 1) if (q[0] + .5 - x) - (q[1] + .5 - y) > r * .8}, tones[0])
+        p.put({(math.floor(x) - 1, math.floor(y)), (math.floor(x), math.floor(y) + 1)}, tones[2], c)  # it turns in on itself
+
+
+def plait(p, under=False):
+    """A braid over the near shoulder, tied with a ribbon; `under` a helm or a hood it starts lower."""
+    path = curve([(101, 47), (99.6, 53), (100, 60), (102.4, 67), (104.6, 74), (105, 80)] if under else [(103, 41), (100, 48), (99.6, 57), (102, 66), (104.6, 74), (105, 80)], False, 24)
+    turns = 7 if under else 9
+    for i in range(turns):
+        t = i / turns
+        (x, y), r, s = path[round(t * (len(path) - 1))], 4.6 - 1.7 * t, -1 if i % 2 else 1
+        m = p.part(brush([(x + s * r * .8, y - r * .8), (x + s * r * .5, y + r * .5), (x - s * r * .5, y + r * 1.3)], r, r * 1.5, r * .7), HAIR[1], HAIR[3])
+        p.put({q for q in m if (q[0] - 1, q[1] + 1) not in m or (q[0] - 1, q[1]) not in m}, HAIR[2])
+        p.put({q for q in m if (q[0] + 1, q[1] - 1) not in m and ((q[0] + 1, q[1]) not in m or (q[0], q[1] - 1) not in m)}, HAIR[0])
+    x, y = path[-1]
+    cel(p, brush([(x, y + 1), (x - .6, y + 6), (x + 1.4, y + 11)], 4.6, 4.6, 1), HAIR, turn=1)
+    b = p.part(poly((x - 3, y - 1), (x + 3, y - 1.6), (x + 3, y + 1.6), (x - 3, y + 2)), TEAL[1], INK)
+    p.put(edge(b, 0, -1), TEAL[0])
+    p.put(edge(b, 0, 1), TEAL[2])
 
 
 def feather(p, pts, w=7):
@@ -1472,13 +1595,64 @@ def bare(paint, *args):
     return p.image()
 
 
-def layers():
-    out = {"blink": bare(lids), "satchel": painted(satchel).image(), "shield/none_held": held(letter).image(),
-           "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark),
-           "hands/bare": painted(hands, SKIN).image(), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
-           "feet/plain": painted(feet, LEATHER).image(), "feet/boot": held(lambda p: feet(p, METAL, True)).image()}
+# The hats that let hair out; from under the others only a braid finds its way.
+HAIR_SHOWS = ["Human-Worker-Red", "Archer-Leather", "Archer-Brakeman", "Archer-Purple"]
+
+
+def heads():
+    """Every hat over every cut; a cut that shows under it has a drawing of its own, `<hat>_<cut>`."""
+    global CUT
+    out = {}
     for name, (paint, *look) in HEADS.items():
-        out["head/" + name] = painted(paint, *look).image()
+        shows = name in HAIR_SHOWS
+        for CUT in CUTS if shows else CUTS[:2]:
+            def whole(p):
+                if CUT == "braid" and not shows:
+                    plait(p, True)
+                paint(p, *look)
+                if CUT == "braid" and shows:
+                    plait(p)
+            out["head/" + name + ("" if CUT == CUTS[0] else "_" + CUT)] = painted(whole).image()
+    CUT = CUTS[0]
+    return out
+
+
+def bare_skin():
+    """What else of them shows whatever they wear."""
+    return {"blink": bare(lids), "hands/bare": painted(hands, SKIN).image()}
+
+
+def dyes(art, cut=lambda art, other: (art, other)):
+    """What each tone of `art`'s heads and hands turns to in another skin or hair: {"skin": {"tan": {from: to}}, "hair": ...}.
+    `cut`: what is made of a drawing, and of itself in other colours, before they are compared (first_art.py)."""
+    out = {"skin": {}, "hair": {}}
+    for kind, name in [("skin", n) for n in list(SKINS)[1:]] + [("hair", n) for n in list(HAIRS)[1:]]:
+        put_on(**{kind: name})
+        out[kind][name] = paired([cut(art[layer], other) for layer, other in {**heads(), **bare_skin()}.items()])
+    put_on()
+    return out
+
+
+def put_on(skin="skin", hair="chestnut"):
+    global SKIN, NECK_SKIN, LIPS, LIDS, SHADE, HAIR
+    SKIN, NECK_SKIN, LIPS, LIDS, SHADE = SKINS[skin]
+    HAIR = HAIRS[hair]
+
+
+def paired(pictures):
+    """The tones of the first of each pair that are others in the second. A tone must turn to one only."""
+    into = {}
+    for a, b in pictures:
+        for p, q in zip(a.getdata(), b.getdata()):
+            if p[3] and into.setdefault("%02x%02x%02x" % p[:3], "%02x%02x%02x" % q[:3]) != "%02x%02x%02x" % q[:3]:
+                sys.exit("%02x%02x%02x is both %s and %02x%02x%02x" % (*p[:3], into["%02x%02x%02x" % p[:3]], *q[:3]))
+    return {p: q for p, q in into.items() if p != q}
+
+
+def layers():
+    out = {**bare_skin(), **heads(), "satchel": painted(satchel).image(), "shield/none_held": held(letter).image(),
+           "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
+           "feet/plain": painted(feet, LEATHER).image(), "feet/boot": held(lambda p: feet(p, METAL, True)).image()}
     for name, (make, *look) in BODIES.items():
         for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
             out["body/" + name + end] = p.image()
@@ -1494,7 +1668,9 @@ ABOUT = ("The hero of the Stats page (tools/doll_art.py). `order`: the layers fr
          "shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's "
          "tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. "
          "`leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, "
-         "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends.")
+         "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. "
+         "A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone "
+         "of the heads, the bare hands and the blink turns to in another skin or hair.")
 ORDER = [
     {"layer": "body/{body}_wind"},
     {"layer": "body/{body}_back"},
@@ -1550,7 +1726,7 @@ def main(folder):
         img.crop(corner).save(path)
         at[name] = list(corner[:2])
     with open(os.path.join(folder, "doll.json"), "w") as out:
-        json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art)}, out, indent=1)
+        json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art), "dyes": dyes(art)}, out, indent=1)
 
 
 if __name__ == "__main__":

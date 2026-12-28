@@ -900,12 +900,21 @@ def blown(p, rows):
     return [long(r) if j >= len(rows) - 2 - p['frame'] % 3 and r[0] == '.' else r for j, r in enumerate(rows)]
 
 
-def head(name, maps, worn=None):
-    def draw(f, i):
+def head(name, worn=None):
+    """A sheet for each cut of their hair; under a hood nobody can tell, and the first does for all."""
+    def draw(maps, f, i):
         p = rig.pose(f, i)
         rows, key, chin = maps[p['facing']]
-        return rig.seat(p, blown(p, rows), key, chin, over=worn(p) if worn else None)
-    grid(os.path.join(HERE, 'head_' + name), arms.layer(draw), WORN)
+        cel = rig.seat(p, blown(p, rows), key, chin, over=worn(p) if worn else None)
+        cel.glow[:] = -1  # the map asks a figure's own sheet what shines of it, and theirs is put together in the game
+        return cel
+    first = None
+    for style in HAIR:
+        sheet = arms.layer(lambda f, i: draw(bare(style=style), f, i))
+        drawn = [cel.c.tobytes() + cel.a.tobytes() for row in sheet for cel in row]
+        if drawn != first:
+            grid(os.path.join(HERE, 'head_' + name + ('_' + style if first else '')), sheet, WORN)
+        first = first or drawn
 
 
 def hung(p):
@@ -944,11 +953,9 @@ def facts():
 if __name__ == '__main__':
     for name, (clothes, extra) in wardrobe().items():
         body(name, clothes, extra)
-    for style in ['tousled']:  # HAIR's three others once the game offers a choice of hair
-        after = '' if style == 'tousled' else '_' + style
-        head('bare' + after, bare(style=style))
-        for name in HELMS:
-            head(name + after, bare(style=style), helm(name))
+    head('bare')
+    for name in HELMS:
+        head(name, helm(name))
     grid(os.path.join(HERE, 'hand'), arms.layer(sip))
     arms.draw_all(HERE)
     grid(os.path.join(HERE, 'pail'), pail.strip())

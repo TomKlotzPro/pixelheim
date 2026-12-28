@@ -9,6 +9,10 @@ const JOBS := ["smithing", "alchemy", "foraging"]
 
 var hero_name := ""
 var role_id := "warrior"
+## The hair and the skin chosen as they were made, by the names of their
+## drawings: "cut", "hair", "skin" (HeroArt.CHOICES). The first of each is
+## never written down.
+var look := {}
 var level := 1
 var xp := 0
 var xp_to_next := 46
@@ -49,11 +53,12 @@ static func fresh_jobs() -> Dictionary:
 
 
 ## A level-1 hero of the role (createHero in character.ts).
-static func create(name: String, role: String) -> HeroState:
+static func create(name: String, role: String, own_look := {}) -> HeroState:
 	var base: Dictionary = Catalog.role(role)["baseStats"]
 	var hero := HeroState.new()
 	hero.hero_name = name
 	hero.role_id = role
+	hero.look = own_look.duplicate()
 	hero.xp_to_next = xp_to_next_for(1)
 	hero.hp = base["maxHp"]
 	hero.mp = base["maxMp"]
@@ -67,6 +72,7 @@ static func from_dict(data: Dictionary) -> HeroState:
 	var hero := HeroState.new()
 	hero.hero_name = data["name"]
 	hero.role_id = data["roleId"]
+	hero.look = data.get("look", {}).duplicate()
 	hero.level = data["level"]
 	hero.xp = data["xp"]
 	hero.xp_to_next = data["xpToNext"]
@@ -101,6 +107,8 @@ func to_dict() -> Dictionary:
 		"skillNodes": skill_nodes.duplicate(),
 		"jobs": jobs.duplicate(true),
 	}
+	if not look.is_empty():
+		out["look"] = look.duplicate()
 	if spec != null:
 		out["spec"] = spec
 	if path != null:

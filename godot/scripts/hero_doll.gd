@@ -4,8 +4,9 @@ extends Control
 ## The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/,
 ## by tools/doll_art.py) laid from back to front on the book's grid: a
 ## helmet's and an armour's, the weapon's and the shield's shape, gloves and
-## boots, each in its item's own colour, as the small hero of the world is
-## dressed (HeroArt). It breathes, blinks and its cloak stirs once told to.
+## boots, each in its item's own colour, their hair and their skin the ones they
+## chose, as the small hero of the world is dressed (HeroArt). It breathes,
+## blinks and its cloak stirs once told to.
 
 const DIR := "doll/"
 ## The part of the book's page the layers are drawn for, in the art's
@@ -65,6 +66,7 @@ const OWN := {
 const PLAIN := "Human-Worker-Red"
 
 static var _doc := {}
+static var _own := {}
 var _sinks: Array[Control] = []
 var _head: Array[Control] = []
 ## The cloak, or the scarf's end: what the wind moves, a pixel over and back.
@@ -91,7 +93,7 @@ func wear(worn: Dictionary) -> void:
 	_head.clear()
 	_wind.clear()
 	for layer in layers(worn):
-		var piece := _piece(layer["name"])
+		var piece := _piece(layer["name"], worn)
 		piece.modulate = layer["tint"]
 		var name: String = layer["name"]
 		if name.ends_with("_wind"):
@@ -100,7 +102,7 @@ func wear(worn: Dictionary) -> void:
 			_head.append(piece)
 		elif not name.begins_with("feet/"):
 			_sinks.append(piece)
-	_lids = _piece("blink")
+	_lids = _piece("blink", worn)
 	_lids.visible = false
 	_head.append(_lids)
 	# Dressed while it breathes, the new pieces breathe from where they stand.
@@ -108,17 +110,39 @@ func wear(worn: Dictionary) -> void:
 		breathe()
 
 
-func _piece(layer: String) -> TextureRect:
+func _piece(layer: String, worn: Dictionary) -> TextureRect:
 	var at: Array = doc()["at"][layer]
-	var piece := Book.drawn(Book.texture(DIR + layer), Vector2(at[0], at[1]) - ROOM.position)
+	var piece := Book.drawn(own(Book.texture(DIR + layer), layer, worn), Vector2(at[0], at[1]) - ROOM.position)
 	add_child(piece)
 	return piece
 
 
-## What `worn` is drawn with, by the names doll.json's layers are made of.
+## `art`, the drawing of `layer` at some size, in the hair and the skin of
+## `worn`: `dyes` is what each tone turns to (doll.json's, or another size's).
+## Coloured once a session.
+static func own(art: Texture2D, layer: String, worn: Dictionary, dyes: Dictionary = doc()["dyes"]) -> Texture2D:
+	if not (layer.begins_with("head/") or layer in ["hands/bare", "blink"]):
+		return art
+	var swap := {}
+	for part: String in dyes:
+		var tones: Dictionary = dyes[part].get(worn.get(part, ""), {})
+		for tone: String in tones:
+			swap[tone.hex_to_int()] = String(tones[tone]).hex_to_int()
+	if swap.is_empty():
+		return art
+	var key := "%s %s %s" % [art.resource_path, worn.get("hair", ""), worn.get("skin", "")]
+	if not _own.has(key):
+		_own[key] = ImageTexture.create_from_image(Figures.dyed(art.get_image(), maxi(art.get_width(), art.get_height()), swap))
+	return _own[key]
+
+
+## What `worn` is drawn with, by the names doll.json's layers are made of. A
+## hat has a drawing for each cut of the hair it lets out.
 static func shapes(worn: Dictionary) -> Dictionary:
+	var head: String = HEADS.get(worn.get("head", ""), PLAIN)
+	var cut := "%s_%s" % [head, worn.get("cut", "")]
 	return {
-		"head": HEADS.get(worn.get("head", ""), PLAIN),
+		"head": cut if doc()["at"].has("head/" + cut) else head,
 		"body": BODIES.get(worn.get("body", ""), OWN.get(worn.get("role", ""), PLAIN)),
 		"weapon": Catalog.item(worn.get("weapon", "")).get("sprite", "none"),
 		"shield": Catalog.item(worn.get("offhand", "")).get("shape", "none"),
