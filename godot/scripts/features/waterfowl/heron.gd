@@ -21,8 +21,13 @@ const FISHES := 5
 ## A slow step along the bank: how fast, and how far from its place at most.
 const PACE := 7.0
 const STRAYS := 12.0
-## The frame of its strike whose bill meets the water.
+## The frame of its strike whose bill meets the water, and the one its wings
+## come down in.
 const STRIKES := 2
+const BEATS := 3
+## How near the hero must be to hear either, in pixels, and how softly.
+const EARSHOT := 120.0
+const SOFT_DB := -9.0
 
 var places := PackedVector2Array()
 ## "stand", "walk", "strike" or "fly".
@@ -45,7 +50,10 @@ func _init(stands: PackedVector2Array) -> void:
 	sprite.animation_finished.connect(_stand)
 	sprite.frame_changed.connect(func() -> void:
 		if doing == "strike" and sprite.frame == STRIKES:
-			Wading.ripple(self, sprite, Wading.SEA_LIP))
+			Wading.ripple(self, sprite, Wading.SEA_LIP)
+			_sound("fish_bite", 1.2)
+		elif doing == "fly" and sprite.frame == BEATS and _line.distance_to(_from) < CLIMB:
+			_sound("whiff", 0.55))
 
 
 func _physics_process(delta: float) -> void:
@@ -61,6 +69,11 @@ func _physics_process(delta: float) -> void:
 		_wait -= delta
 		if _wait <= 0.0:
 			_do_something()
+
+
+func _sound(event: String, tuned: float) -> void:
+	if hero_within(EARSHOT):
+		Sound.play(event, true, tuned, SOFT_DB)
 
 
 func sleep(night: bool) -> void:
