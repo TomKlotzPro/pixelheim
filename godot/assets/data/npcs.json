@@ -218,7 +218,7 @@
       ],
       "minTownTier": 0,
       "prologue": {
-        "x": 62,
+        "x": 63,
         "y": 12,
         "step": 3,
         "pinned": true,

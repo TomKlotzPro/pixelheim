@@ -357,6 +357,31 @@ WHO['bram'] = dict(
     faces={'munch': [(2, 5, R('ffffff ffffff eefffe ffffff .hmmmh'))], 'munch2': [(2, 5, R('ffffff ffffff eefffe ffffff hhhhhh'))]},
     task=[{}, {'r': [(30, 30), (32, 32), (28, 28)], 'things': [('cheese', 'c', 0), ('bit', 'r', 1)], 'face': 'munch'}, {'face': 'munch2'}, {'face': 'munch2', 'down': 1}])
 
+# The Night of Ash: on his front under the beam, one arm out for whoever comes.
+WHO['bram']['lies'] = {
+    'reach': (3, 30, R('''..FFsAAAaab
+                         FFfffaaaabb
+                         .fss.bbbbB.''')),
+    'body': (15, 26, R('''....AAAAAaaa..................
+                        ..AAAaaaaaaaab................
+                        .AAaaaaaaaaaabuCCcccc.........
+                        AAaaaaaaaaaaabuccccccccccc.MM.
+                        Aaaaaaaaaaaaabuccccccccccd.uMK
+                        aaaaaaaaaaaabbUdddddddddddDMMK
+                        aaaaaaaaaaabbbUDDDDDDDDDDDDKKK
+                        aaaaaaaaabbbbbuCCccccccccc.MM.
+                        aaaaaabbbbbbbBuccccccccccccuMK
+                        abbbbbbbbbbbbBUccccccccddddMMK
+                        .bbbbbbbbbbbBBUdddddddddddDMKK
+                        ..BBBBBBBBBBB..DDDDDDDDDDD.KK.''')),
+    'head': (8, 23, WHO['bram']['head'][0]),
+    'lean': (7, 35, R('''........Aab
+                         .....AAaabb
+                         FFfAAaaabB.
+                         fffaaabbB..
+                         .ss........''')),
+}
+
 WHO['ana'] = dict(
     build='woman', skin='fair', H=('thatch', 5), A=('leaf', 4), C=('leaf', 4), props={'toast': (R('.TTt. TYYYt TYYYt TYYYt tttuu'), (1, 5)), 'collar': (R('rr.rr q...q .qqq. ..Y..'), (2, 0))},
     head=((-1, R('''.....HHHhh...
