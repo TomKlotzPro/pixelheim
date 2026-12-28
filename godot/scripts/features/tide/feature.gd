@@ -17,6 +17,13 @@ func step_tide(h: Harness) -> void:
 		tide.clock = float(h.flags.value("--tide"))
 
 
+## A hero stopped by the sea, a channel drowned or its raft gone: a word on
+## waiting, once.
+func every_second(world: World) -> void:
+	if of(world.view) != null and BlackIce.WAYS.any(func(step: Vector2i) -> bool: return world.map.shut.has(world.player_cell + step)):
+		world.hud.hint("tide")
+
+
 ## The tide on `view`'s floor, null where there is none.
 static func of(view: MapView) -> Tide:
 	return view.dungeon_objects.get_node_or_null("tide") as Tide if view != null and is_instance_valid(view.dungeon_objects) else null

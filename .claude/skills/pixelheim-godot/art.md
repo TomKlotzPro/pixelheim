@@ -34,7 +34,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hubs.py`, `houses_sites.py` | `houses_*` | `HouseArt` |
 | the burnt farms, burnt and come back | `steads.py` (with `ruins.py`, `trees.py`) | `steads` | `AshRuins` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
-| what a story scene lays down | `story.py` | `story` | `Cutscene` (a `prop` step) |
+| a story scene's props, the five keepsakes, Bram's beam | `story.py` | `story` | `Cutscene` (a `prop` step), `LampArt.five`, `Npc._pin` |
 | rooms | `rooms.py`, `furniture.py`, `furniture_lived.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
@@ -167,7 +167,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## What stands, hides and moves
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
-- Whoever stands behind something tall is seen in it, whole and in its shade (`SeenThrough`; the piece's shader says `SEE_THROUGH`); lit leaves pass in front of them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, compared with their feet. `test_hero_seen` stands the hero on every cell.
+- Whoever stands behind something tall is seen in it whole, in its shade (`SeenThrough`; its shader says `SEE_THROUGH`), but for a gate or a narrow figure (`MapLayer.hides_material`); lit leaves pass before them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot. `test_hero_seen` tries every cell.
 - A great foe shows them the same way (`EnemyDrawing.show_hero`), from the row it stands on.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.

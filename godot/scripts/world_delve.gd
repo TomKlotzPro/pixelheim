@@ -97,7 +97,7 @@ func _rise(fell: Vector2i, door: Dictionary, boss: Node) -> void:
 				world.fx.dust(MapView.center(cell) + Vector2(across, 4)))
 	rise.risen.connect(func() -> void:
 		DungeonLayer.sign_way_out(world.view, cell)
-		world.messages.log_lines([String(door["fell"])], false, true))
+		world.messages.log_here(String(door["fell"])))
 	# Under the actors, over the floor and what stands on it.
 	world.view.dungeon_objects.add_child(rise)
 	# A rumble, stone giving, then a gust of air down the stair: timed to it.

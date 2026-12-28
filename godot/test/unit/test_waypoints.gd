@@ -42,6 +42,15 @@ func test_the_choice_moves_and_wraps() -> void:
 	assert_eq(Waypoints.step(-1, 1, 0), -1, "nothing to choose")
 
 
+## A fall wakes the hero at the inn, and nothing said the map takes them back:
+## it is said where it is true, from any floor of the land's dungeon.
+func test_the_map_leads_back_to_where_a_hero_fell() -> void:
+	for fell: Array in [["seacave_grotto", "saltmere_cave"], ["shafts", "blackiron_camp"], ["cellars_hall", "greyhold_keep"], ["icecave", "frostgate_observatory"], ["saltmere", "saltmere_hamlet"]]:
+		assert_true(Waypoints.lead_back([_waypoint("town_gate"), _waypoint(fell[1])], fell[0]), "%s, by %s" % fell)
+	assert_false(Waypoints.lead_back([_waypoint("town_gate"), _waypoint("mirefen_pass"), _waypoint("blackiron_camp")], "seacave_grotto"), "none open near it")
+	assert_false(Waypoints.lead_back([_waypoint("town_gate"), _waypoint("saltmere_cave")], "overworld"), "out of the village's gate, a walk")
+
+
 func test_every_waypoint_has_its_marker_on_its_map() -> void:
 	for waypoint: Dictionary in Interactables.waypoints():
 		var map := MapData.load_by_id(waypoint["mapId"])

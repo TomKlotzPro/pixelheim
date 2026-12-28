@@ -81,7 +81,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 ## A trick, or an elite's move
 
 - A common foe's trick is its row in `tricks`, its rules in `Tricks` (pure), its play in `TrickBrain`. An elite's comes from its family in `eliteMoves`. First see whether an existing one fits with other numbers.
-- Tell it before it lands. `Telegraph.mark` draws it on the ground, sounds it, and stripes it under Clear warnings. A tell on the foe's own body must read at night.
+- Tell it before it lands. `Telegraph.mark` draws it on the ground, sounds it, and stripes it under Clear warnings; one that starts under a great foe goes through `Telegraph.over` too, which draws its edge over the body. A tell on the foe's own body must read at night.
 - Give it an answer (step out, roll, strike, turn round) and a moment after it when the foe stands open.
 - Reduce motion keeps the mark and the timing, and drops the movement.
 - Great foes, whoever they call and the Night of Ash's foes have no trick.
@@ -160,7 +160,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - What looks like a way across must be one, and no stair, arrival or pack's home stands on the idea's cells.
 - Nothing of an idea is saved: a save wakes at the top of its floor.
 - A table keyed by map id asks `Depths.root` for the dungeon a floor belongs to.
-- A great foe's fall opens a way out beside it, or the dungeon's own `shortcut` when that is near.
+- A great foe's fall opens a way out beside it, there by its lair on every later visit, or the dungeon's own `shortcut` when that is near.
 - `test_depths` pins the eight floors that have a `plan`, and a great foe's room is set on one of them by hand. Move one on purpose, look at it, then pin it anew.
 - A chest on such a floor has -1, -1 for its cell: the plan places it.
 - A cave drawn by hand has round halls and bent ways, its water and ice worn at the edges, each lamp on three cells of straight wall. The rock's drawn line hides no cell one can walk on: close the one that `test_dungeon_shape` names.

@@ -1,11 +1,10 @@
 # The Captain's Hall (PIX-255), the Greyhold cellars' third floor: the
-# landing at the foot of the stair up to the crypt (c), the gallery of the
-# old cells behind their iron grilles, the antechamber, and the hall itself,
-# its aisle kept by stone knights, where the Hollow Captain - Captain Hale,
-# fifty years dead and still on watch - guards Oskar's shield before his
-# chair. Read him Maren's line and he stands down. The north stair (D)
-# behind his chair opens then, a straight way up to the foot of the keep's
-# stair (assets/data/depths.json).
+# landing at the foot of the stair up to the crypt (c), the gallery, the
+# antechamber, and the hall itself, its aisle kept by stone knights, where
+# the Hollow Captain - Captain Hale, fifty years dead and still on watch -
+# guards Oskar's shield before his chair. Read him Maren's line and he
+# stands down. The north stair (D) behind his chair opens then, a straight
+# way up to the foot of the keep's stair (assets/data/depths.json).
 # w: the garrison's long table and the Captain's chair (BossRooms).
 # B: the hall's watch bell, in line with the knights (features/watch_bells).
 id cellars_hall
@@ -19,7 +18,6 @@ key k crate -
 key c cave -
 key D sealed -
 key s statue -
-key # grille -
 key w wreck -
 key B bell cellars
 map
@@ -45,6 +43,6 @@ XX..............................XXXXXX
 XXc.............................XXXXXX
 XX.........XXXX.................XXXXXX
 XX.........XXXX.................XXXXXX
-XXb.......kXXXXk..#..#..#..#..#.XXXXXX
+XXb.......kXXXXk..............bkXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX

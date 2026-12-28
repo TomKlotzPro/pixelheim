@@ -22,7 +22,7 @@ touch |  | the phone's canvas: the screen's own shape, not letterboxed (PIX-162)
 --load | <file> | play that save (a PXH2 code or a v5 file, res://test/fixtures; or the PXH2. code itself, as play.py passes a player's, PIX-627) as a slot would load it, nothing written: where a save wakes (PIX-302)
 still |  | Reduce motion on, as a player can set it
 large |  | Large reading text on, as a player can set it (PIX-477: a card's words then run past it and page by a key)
-meeting |  | a named foe met for the first time makes its entrance (BossEntrance), as for a player; without it the fight begins at once; the report adds meeting=
+meeting |  | a named foe met for the first time makes its entrance (BossEntrance), as for a player; without it the fight begins at once; the report adds meeting= (its guards gone first) | meeting | 127
 hints |  | the first-time hints on and none seen yet, as a new player has them (PIX-341)
 shadows |  | the night's shadows on (Options: Shadows), as a player can set them; off by default
 --role | <id> | a new hero of that role before the first map, its starting weapon in hand (PIX-379): warrior, mage, ranger, cleric, paladin, rogue or necromancer; the report adds hero=

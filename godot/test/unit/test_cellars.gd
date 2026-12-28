@@ -130,10 +130,9 @@ func test_the_crypt_is_its_floors_set_piece() -> void:
 		assert_true(last.has_point(cell), "in the last room, by the way down")
 	assert_false(WorldTiles.is_walkable("statue"))
 	assert_false(WorldTiles.is_walkable("grille"))
-	# The hall's own knights and grilles stand too.
+	# The hall's own knights stand too.
 	var hall := MapData.load_by_id("cellars_hall")
 	assert_gt(hall.grid.values().count("statue"), 4)
-	assert_gt(hall.grid.values().count("grille"), 2)
 
 
 func test_the_planned_floor_is_the_same_every_visit() -> void:
@@ -204,6 +203,9 @@ func test_standing_down_counts_as_the_hunt() -> void:
 	state.spoils.defeat_monster(Hunts.fighter("hollow_captain"), "cellars", "", 11)
 	assert_has(state.progression.hunted, "hollow_captain")
 	assert_eq(int(state.pack.items.get("oskars_shield", 0)), 1, "Oskar's shield")
+	var slain: int = state.progression.felled["hollow_guard"]
+	state.spoils.defeat_monster(Hunts.fighter("hollow_captain").merged({"spared": true}), "cellars", "", 11)
+	assert_eq(int(state.progression.felled["hollow_guard"]), slain, "stood down, he is no kill")
 	assert_true(MainQuest.is_met(MainQuest.step("shield"), state.progression, state.settlement))
 	assert_true(Gates.is_open(avalanche, state.progression, state.settlement, {}), "Ulla's wardens dig out the Frostgate road")
 

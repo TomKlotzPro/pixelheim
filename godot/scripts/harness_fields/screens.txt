@@ -17,7 +17,7 @@ status | while the town's ledger is open: the line under its card - where what t
 story | the main story's hollow diamond on the map's page, while something else is followed (PIX-253)
 tab | with station: the tab the counter opened on (PIX-234); while Options are open: the tab they show, then the row chosen once the keys are down among its rows: display row Rim light (PIX-546)
 titlebeat | with --title-at: the beat the title's entrance is held at (rise, strike, menu), or settled once it is over or skipped (PIX-392)
-titleline | the title's note under its menu, by what it's about: slot (the slot in hand: unreadable, or its hero the save before, PIX-303), full (New Game with no slot free, PIX-316) or private (a browser that keeps no saves, PIX-200)
+titleline | the title's note under its menu, by what it's about: slot (the slot in hand: unreadable, or its hero the save before, PIX-303), full (New Game with no slot free, PIX-316), ask (New Game where the only empty slot keeps a deleted hero) or private (a browser that keeps no saves, PIX-200)
 titlescene | while the title is up: its painting's hour, by name and as hours.png's row it is nearing, and how many of its lamps are lit: dusk 1.00 lamps 24/35
 top | the screen drawn on top when one is opened over another (the title's Options); two sharing the top layer read a=b
 tracked | the quest or bounty followed, while the journal is open or one is (PIX-239)

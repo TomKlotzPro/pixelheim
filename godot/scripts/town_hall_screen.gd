@@ -34,7 +34,12 @@ func _view() -> String:
 
 
 func _verb() -> String:
-	return Text.t("fund it")
+	return "" if _finished() else Text.t("fund it")
+
+
+## Whether the chosen work is done: nothing left to pay, nor to look for.
+func _finished() -> bool:
+	return not resting and rows[selected].get("done", false)
 
 
 ## Where the village stands and what the age it builds asks, then who has come
@@ -66,6 +71,8 @@ func _info() -> String:
 ## Where what the chosen row asks grows, while the pack is short of it
 ## (PIX-560: the board named the reed and nowhere to find it).
 func _word_on_choice() -> String:
+	if _finished():
+		return ""
 	var cost: Variant = _chosen_project().get("cost", {})
 	# A commission's cost is gold alone.
 	return " ".join(Economy.growing_lines((cost as Dictionary).get("items", {}), GameState.pack.items)) if cost is Dictionary else ""

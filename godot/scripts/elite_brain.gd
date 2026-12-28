@@ -22,6 +22,8 @@ const PRESSED := 0.4
 ## Ready to strike this long and never in reach of the hero, it has missed
 ## them as surely.
 const KEPT_OFF := 4.0
+## What it tells while it stands still for one that counts (stand_still).
+const COUNTING := "counting"
 ## The share of its health where a named monster's second act begins: the
 ## boss bar's notch (PIX-624).
 const ACT_AT := 0.5
@@ -230,7 +232,8 @@ func _try(move: Dictionary) -> bool:
 ## far from where it stops, and its cleave's band and its stamp's ring run as
 ## much further.
 static func in_reach(move: Dictionary, at: Vector2, hero: Vector2, beyond := 0.0) -> bool:
-	var tiles := (at.distance_to(hero) - beyond) / TILE
+	# Pressed against its back they stood nearer than it stops: never struck.
+	var tiles := maxf(0.0, at.distance_to(hero) - beyond) / TILE
 	var reach: Array = move["range"]
 	return tiles >= float(reach[0]) and tiles <= float(reach[1])
 
@@ -493,7 +496,7 @@ func stand_still(seconds: float) -> void:
 		enemy.enter(EnemyState.CHASE)
 	enemy.begin_cast()
 	enemy.play("idle")
-	telling = "counting"
+	telling = COUNTING
 	if keeps_guard:
 		_set_guard(true)
 	_rest = enemy.create_tween()
@@ -573,8 +576,9 @@ func _flash(move: Dictionary, then: Callable) -> void:
 
 
 ## Holds on to a mark till it goes, for a stun to take back.
-func _keep(shown: Node2D) -> void:
+func _keep(shown: Polygon2D) -> void:
 	marks.append(shown)
+	Telegraph.over(shown, enemy)
 	shown.tree_exiting.connect(func() -> void: marks.erase(shown))
 
 
@@ -633,8 +637,6 @@ func _bolt(move: Dictionary, heading: Vector2) -> void:
 ## (the move's `says`, PIX-609: the Tidecaller's slimes in the sea cave came
 ## as « the forest answers! », Greymaw's line).
 func _howl(move: Dictionary) -> void:
-	# Said as it calls and only while it stands (PIX-476).
-	world.messages.log_now(Text.t(String(move["says"])) % enemy.fighter["name"], func() -> bool: return not enemy.dying)
 	world.camera_rig.shake(3.0, 0.3)
 	var cell := Vector2i((enemy.global_position / TILE).floor())
 	var offsets: Array[Vector2i] = [Vector2i(-2, 1), Vector2i(2, 1), Vector2i(0, 2), Vector2i(0, -2)]
@@ -650,6 +652,9 @@ func _howl(move: Dictionary) -> void:
 		called.append(wolf)
 		world.fx.appear(wolf)
 		wolf.notice()
+	# Said as it calls, and only while it and whom it called stand (PIX-476:
+	# « two of them are still up! » showed a second after both had fallen).
+	world.messages.log_now(Text.t(String(move["says"])) % enemy.fighter["name"], func() -> bool: return not enemy.dying and _calling() > 0)
 
 
 func _calling() -> int:

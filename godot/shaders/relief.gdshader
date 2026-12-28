@@ -40,6 +40,7 @@ void fragment() {
 	}
 	rim_out = vec3(0.0);
 	rim_body = vec3(0.0);
+	rim_piece = vec4(0.0);
 	if (relief_form == RELIEF_DOMED && relief_rimmed) {
 		RIM_FIND(relief_tiles ? 1 : 0);
 	}

@@ -35,6 +35,8 @@ const float BEND = 0.32;
 const float BENDS = 21.0;
 const float LEAF = 3.5;
 const float LEAVES = 0.13;
+// A texel of the mask, in art pixels.
+const float CELL = 16.0;
 
 varying vec2 world_pos;
 
@@ -54,9 +56,10 @@ float value_noise(vec2 p) {
 }
 
 void fragment() {
-	// The forest's share round this pixel, filtered between cells.
-	float cover = texture(TEXTURE, UV).r;
+	// The forest's share round this pixel, filtered between cells: read at an
+	// art pixel's middle, or its edge ran across them in a fine comb.
 	vec2 px = floor(world_pos);
+	float cover = texture(TEXTURE, UV + (px + 0.5 - world_pos) / CELL * TEXTURE_PIXEL_SIZE).r;
 	cover += (value_noise(px / BENDS) - 0.5) * 2.0 * BEND + (value_noise(px / LEAF) - 0.5) * 2.0 * LEAVES;
 	vec3 shade = cover > UNDER_AT ? sky_shade(cover > DEEP_AT ? (snowy ? DEEP_SNOW : DEEP) : (snowy ? UNDER_SNOW : UNDER)) : vec3(1.0);
 	COLOR = vec4(to_canvas(shade), 1.0);

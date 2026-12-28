@@ -1,7 +1,7 @@
 """The people of the game: a body to breathe and walk with, for heads and clothes of their own (folk_looks.py).
 `python folk.py [names]` draws <look>.png (and _lit) and folk.json in assets/world/folk/: 48 x 48 cells, the ground line at y 40,
 a row a facing (front, side to the right, back); idle 0-3, walk 4-9, give 10-11, the task 12-15 (the front's, or all three rows'),
-glad 16-19 and grave 20-21 (the breath again, with another face), and for whoever has a `sit`, seated 22-25."""
+glad 16-19 and grave 20-21 (the breath again, with another face), for whoever has a `sit`, seated 22-25, and for whoever has a `lies`, on the ground, two more."""
 import json, os, sys
 from kit import *
 
@@ -462,6 +462,17 @@ def giving(who, facing):
     return who.get('give', first[1] if first[0] in busy else first[0]) if facing == 0 else (first[1] if first[0] in busy else first[0])
 
 
+def laid(who, f):
+    """Flat on the ground under what fell on them, their head up (a look's `lies`): the far arm out, the body, the head, the arm they lean on."""
+    k, c = key(who), Cel(CELL, CELL)
+    for name, (x, y, rows) in who['lies'].items():
+        if name == 'head':
+            y, rows = y + f, shut(rows) if f else rows
+        part(c, shape(rows, x, y, k), INK)
+    c.outline()
+    return c
+
+
 def person(who):
     rows = [[draw(who, facing, p) for p in row] for facing, row in enumerate(poses(who))]
     if 'task' in who:
@@ -479,6 +490,8 @@ def person(who):
         rows[facing] += [draw(who, facing, {**p, 'face': 'shut', 'head': (0, 1)}) for p in breath[:2]]
         if 'sit' in who:
             rows[facing] += [draw(who, facing, seated(who, facing, f)) for f in range(4)]
+    if 'lies' in who:
+        rows[0] += [laid(who, f) for f in range(2)]
     return rows
 
 
@@ -491,7 +504,7 @@ if __name__ == '__main__':
             a = cel.a
             assert not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()), name + ' touches the border of its cell'
         grid(os.path.join(HERE, name), cels, worn())
-    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
+    facts = {n: {'build': w['build'], 'task': 4, 'fps': 4, 'stride': 4, **({'sit': 4} if 'sit' in w else {}), **({'lies': 2} if 'lies' in w else {}), **({'chat': True} if 'task' not in w else {})} for n, w in WHO.items()}
     with open(os.path.join(HERE, 'folk.json'), 'w', encoding='utf-8') as out:
         out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(facts[n])) for n in facts) + '\n}\n')
     print(len(named), 'people')

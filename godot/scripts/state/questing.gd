@@ -64,13 +64,19 @@ func quest_to_hand_in(giver_id: String) -> Dictionary:
 	return {}
 
 
-## Whether the hero carries what `quest` would send them for before its giver
-## asked: a thing there is one of (Pell's canary, met on the way to the Black
-## Seam), never a good anyone sells. The first word hands it over.
+## Whether the hero did what `quest` would send them for before its giver
+## asked: its great foe is down (Garrick sent them after the Seam Warden they
+## had just come up from), or they carry the thing, one there is one of (Pell's
+## canary, met on the way to the Black Seam), never a good anyone sells. The
+## first word hands it in.
 func _found_first(quest: Dictionary) -> bool:
 	var asked: Dictionary = quest["objective"]
-	return asked["kind"] == "deliver" and Catalog.item(asked["itemId"]).get("quest", false) and not owner.progression.quests.has(quest["id"]) \
-		and int(owner.pack.items.get(asked["itemId"], 0)) >= int(asked["count"]) and quest_open(quest)
+	if owner.progression.quests.has(quest["id"]) or not quest_open(quest):
+		return false
+	if asked["kind"] == "hunt":
+		return asked["named"] in owner.progression.hunted
+	return asked["kind"] == "deliver" and Catalog.item(asked["itemId"]).get("quest", false) \
+		and int(owner.pack.items.get(asked["itemId"], 0)) >= int(asked["count"])
 
 
 ## Whether the hero's first skill mends rather than strikes (a cleric's Mend):
@@ -237,7 +243,7 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			# didn't show them (`thanked`: Maren's relic story, a settler's).
 			var done := Text.t("Quest complete: %s. %s.") % [quest["name"], ", ".join(paid)]
 			if thanked != quest["id"]:
-				done = Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), quest["completed"]]
+				done = Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), Quests.thanks(quest, owner.progression.hunted)]
 			return done + ("\n" + level_line if level_line != "" else "")
 		# The label as written (PIX-567), right after the colon where its
 		# capital reads (lower-cased it read "seam warden laid low"; after the
@@ -620,7 +626,7 @@ func ask_before_dip(what: String, costs: Dictionary) -> String:
 	_dip_asked = what
 	_dip_asked_at = now
 	if dip.is_empty():
-		return Text.t("You still need %s: %s. Do it again to go ahead.") % [story["item"], story["step"]]
+		return Text.t("The story needs it: %s (%s). Do it again to spend it anyway.") % [story["item"], story["step"]]
 	return Text.t("That uses what %s needs (%s). Do it again to go ahead.") % [dip["quest"], dip["item"]]
 
 

@@ -983,7 +983,7 @@ JOURNAL = {
     "title": [19, 11, 40, 14],
     "tabs": {"right": 410, "top": 4, "gap": 2, "pad": 5, "size": 18, "middle": 11, "middle_open": 12, "touch": 17},
     "slip": {"box": [60, 11, 148, 28], "step_lines": 1, "line": 8, "kind": [68, 14, 80, 8], "following": [148, 14, 56, 8], "step": [68, 22, 136, 8], "place": [77, 30, 127, 8], "diamond": [70, 34], "pin_left": [62, 13], "pin_right": [206, 13]},
-    "label": [16, 161, 116, 8],
+    "label": [20, 161, 112, 8],
     "satchel": [108, 176],
     "stops": {"pixelheim": {"courier": [88, 206], "bow": [36, 187]}, "saltmere": {"courier": [178, 182], "bow": [196, 159]}, "blackiron": {"courier": [88, 160], "bow": [37, 119]},
               "greyhold": {"courier": [178, 118], "bow": [197, 100]}, "frostgate": {"courier": [46, 95], "bow": [28, 76]}, "mountain": {"courier": [160, 90], "bow": [190, 78]}},

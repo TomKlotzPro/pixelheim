@@ -35,7 +35,7 @@ func test_the_dash_holds_to_the_word_before_it_in_both_languages() -> void:
 	Text.apply("en")
 	assert_eq(Text.t("%s howls - the forest answers!"), "%s howls" + nbsp + "- the forest answers!", "English's own catalogue holds only its set lines")
 	assert_eq(Text.t("Craft"), "Craft", "every other string is its own key")
-	assert_string_contains(String(Quests.by_id("slime_trouble")["brief"]), "fields east", "the data's words still load")
+	assert_string_contains(String(Quests.by_id("slime_trouble")["brief"]), "Thin their", "the data's words still load")
 	assert_string_contains(Bearing.line({"step": "See Sela.", "place": "Town", "progress": ""}), "See Sela" + nbsp + "- Town")
 	Text.apply("fr")
 	assert_eq(Text.t("Craft"), "Artisanat")
@@ -71,9 +71,9 @@ func test_a_percent_and_a_plural_follow_the_language() -> void:
 ## helmet, no article on a family's name.
 func test_the_french_names_one_thing_one_way() -> void:
 	Text.apply("fr")
-	var brief := String(Quests.by_id("slime_trouble")["brief"])
-	assert_string_contains(brief, "champs à l'est")
-	assert_false("forêt" in brief)
-	assert_string_contains(Text.t("Wear the cap Sela gave you (press {key:inventory} to open your pack)"), "le casque")
+	var place := Quests.where(Quests.by_id("slime_trouble"))
+	assert_string_contains(place, "champs à l'est")
+	assert_false("orêt" in place)
+	assert_string_contains(Text.t("Wear the cap Sela gave you (press {key:inventory} to open your pack)"), "le chapeau")
 	for family: String in Bestiary.family_names().values():
 		assert_false(family.begins_with("Les "), family)

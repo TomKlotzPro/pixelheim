@@ -197,6 +197,9 @@ fit-pack-worn | --load res://test/fixtures/frostweave_mage.json --map town --key
 fit-pack-long-en | --load res://test/fixtures/frostweave_mage.json --map town --keys i overflow --lang en | open=inventory_screen overflow=0 | screen lang save
 fit-forge-long | --load res://test/fixtures/frostweave_mage.json --map town_smith shop --tab 2 overflow --lang fr | open=shop_screen overflow=0 | screen lang trade save
 fit-salvage-long | --load res://test/fixtures/frostweave_mage.json --map town_smith shop --tab 3 overflow --lang en | open=shop_screen overflow=0 | screen lang trade save
+# A piece asks before Hilda breaks it, a potion before it is thrown away.
+fit-salvage-ask-large | --load res://test/fixtures/frostweave_mage.json --map town_smith large shop --tab 3 --keys e,s,e overflow --lang fr | open=shop_screen overflow=0 | screen lang trade save
+fit-drop-ask-large | --map town large inventory --keys s,x overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-hall-holdings | --load res://test/fixtures/frostweave_mage.json --map town_hall hall --own town_shop,town_smith overflow --lang fr | open=town_hall_screen overflow=0 | screen lang town save
 fit-workbench | --map town_house home --mode workbench overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
 fit-trophies | --map town_house home --mode trophies overflow --lang fr | open=home_screen overflow=0 | screen lang rooms

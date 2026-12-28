@@ -16,6 +16,12 @@ vault-hoard | --map vault_5 clear --wait 0.6 | map=vault_5 floor=5/5 fell=1 shor
 # Hollow King down to a level-20 hero's blows, in his hall (PIX-693), where
 # the kings' own stair by his throne is way out enough and none rises.
 vault-king-kill | --map vault_5 --level 20 fight kill --foe hollow_king --wait 1 | map=vault_5 fell=1 bossbar=none log=.*Fafnyr.* | dungeon combat
+# A bone knight stopped by the hoard's corner a pixel short of where it tells
+# its blow stood beside the hero for as long as they did.
+vault-heap-knight | --map vault_5 --at 42,13 alone fight hurt --foe boneknight --foe-at 43,12 --foe-left 1 --level 20 --wait 9 | hp=1[0-9]{2} | dungeon combat
+# Before the king himself, the line sends nobody back up for the families' things.
+vault-next | --map vault_1 --at 6,12 --level 20 --seen maren_tin,ending_home,fafnyr_lamp,vault_door --hunted tidecaller,seam_warden,hollow_captain,rimefang --delivered letter_wenna,letter_pell,letter_hale,letter_aske --lang en | nextsays=Carry home what the kings took.*floor 1 of 5 | dungeon story lang
+vault-next-king | --map vault_5 --at 30,8 --level 20 --seen maren_tin,ending_home,fafnyr_lamp,vault_door --hunted tidecaller,seam_warden,hollow_captain,rimefang --delivered letter_wenna,letter_pell,letter_hale,letter_aske --lang en | nextsays=Settle with the Hollow King.*floor 5 of 5 | dungeon story lang
 # The Vault's lower stair (PIX-643, after the story's Vault): none while the
 # Hollow King keeps the hoard; it opens under his throne as he falls, and
 # stands open once he is down, to the day's first floor of the Kings' Deep;

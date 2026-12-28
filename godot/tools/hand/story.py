@@ -1,7 +1,8 @@
-"""What a scene of the story lays down for the time it is told (cutscene.gd's "prop"): Fafnyr's collar, off him, the scale he leaves, and the lamp Morvax counts."""
+"""What a scene of the story lays down for the time it is told (cutscene.gd's "prop"): Fafnyr's collar, off him, the scale he leaves, and the lamp Morvax counts; the five keepsakes, which stay at the feet of the square's lanterns (LampArt.five); and the beam that fell across Bram (Npc._pin)."""
 import sys
 from things_shapes import *
 from things import cobble_foot, crook
+from ruins import fallen
 
 IRONS = key(iron='abcdef')
 SEAL = key(blackiron='.2.35', ember='..e..o')
@@ -54,6 +55,94 @@ RRoyWyoqqp.
     return done(c, 8)
 
 
+def tams_ladle():
+    """Black iron, its handle wrapped in sailcloth: stood on its bowl."""
+    c, yy, xx = canvas(15, 18)
+    c.map(2, 2, '''
+.......dd..
+......d..d.
+......c....
+.....vw....
+.....uv....
+....vw.....
+....uv.....
+....vw.....
+....c......
+...cc......
+.eedc......
+edccbb.....
+dccbba.....
+.cbba......'''.split(), key(blackiron='abcde', canvas='...uvw'))
+    ink(c)
+    return done(c, 5)
+
+
+def lianes_lantern():
+    """A brass storm-lantern, stars etched in its glass."""
+    c, yy, xx = canvas(14, 17)
+    c.map(2, 2, '''
+...cc...
+..c..b..
+..c..b..
+...dc...
+..edcb..
+.eddccb.
+..gGhg..
+..hggG..
+..gGhg..
+.eddccb.
+.dccbba.'''.split(), key(gold='abcde.', blue='gG..h'))
+    ink(c)
+    return done(c, 6)
+
+
+def oskars_shield():
+    """Rimmed in bronze, dented and polished, stood on its edge."""
+    c, yy, xx = canvas(17, 16)
+    c.map(2, 2, '''
+...eeedd...
+.eeSSSRdc..
+.eSSSRRRdc.
+eSSSedRRRc.
+eSSedcbRRc.
+eSRRcbRQRb.
+dRRRRRQQRb.
+.dRRRRRRb..
+.ccRRRRcb..
+...cbbbb...'''.split(), key(copper='.abcde', iron='..QRS'))
+    ink(c)
+    return done(c, 7)
+
+
+def marens_promise():
+    """The brooch with their five marks, on the cloth she kept it in."""
+    c, yy, xx = canvas(19, 13)
+    c.map(2, 2, '''
+..mmmmmmmmmm..
+.mmmmedcbmmml.
+.mmmedadbbmml.
+mmmmdadabbmmll
+mmmmcdadbbmmll
+mmmmmcbbbmmmll
+lllllllllllllk
+.kkkkkkkkkkkk.'''.split(), key(gold='.abcde', lilac='klm'))
+    ink(c)
+    return done(c, 9)
+
+
+def last_ingot():
+    """From the seam the seal was cast from, their five marks in it."""
+    c, yy, xx = canvas(19, 11)
+    c.map(2, 2, '''
+..eeeeeeeeed..
+.eeoeoeoeoeod.
+.edddddddddddc
+eccccccccccccb
+bbbbbbbbbbbbba'''.split(), key(blackiron='abcde', ember='....o'))
+    ink(c)
+    return done(c, 9)
+
+
 def lamp_crooked():
     """The new one by the bridge: a street lamp put up by somebody who never had before. Its post leans; the lantern hangs straight all the same."""
     c, yy, xx = canvas(54, 50)
@@ -67,5 +156,17 @@ def lamp_crooked():
     return done(c, x + 1, flame=flame)
 
 
+
+def beam_fallen():
+    """A rafter of the smithy's, down across the street: its far end still burns, its near one shows the sawn wood."""
+    c, yy, xx = canvas(34, 56)
+    fallen(c, 22, 3, 5, 48, 5, 8, 3)
+    c.c[39:] = -1
+    c.map(8, 38, ['.ttsssd.', 'tsddddsk', 'sdskksdk', 'sdddddkk', '.kkkkkk.'], key(timber='..kdst'))
+    ink(c)
+    return done(c, 12)
+
+
 if __name__ == '__main__':
-    pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm(), 'lamp_crooked': lamp_crooked()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)
+    pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm(), 'lamp_crooked': lamp_crooked(), 'tams_ladle': tams_ladle(), 'lianes_lantern': lianes_lantern(),
+                   'oskars_shield': oskars_shield(), 'marens_promise': marens_promise(), 'last_ingot': last_ingot(), 'beam_fallen': beam_fallen()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)

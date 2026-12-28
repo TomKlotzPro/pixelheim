@@ -21,6 +21,16 @@ static func label(kind: String) -> String:
 	return kind
 
 
+## What is said of a foe as `kind` takes hold of it, `%s` its name.
+static func seen(kind: String) -> String:
+	match kind:
+		"poison":
+			return Text.t("%s is poisoned!")
+		"burn":
+			return Text.t("%s is burning!")
+	return Text.t("%s sees stars!")
+
+
 ## What the hero is told as `kind` takes hold of them (PIX-484), in their
 ## language.
 static func told(kind: String) -> String:

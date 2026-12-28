@@ -74,7 +74,7 @@ func test_a_row_says_its_step_its_count_and_when_it_is_ready() -> void:
 	assert_eq(slimes["progress"], "2/3", "the count, apart")
 	assert_false("(2/3)" in slimes["line"], "not said twice")
 	var lead := Bearing.of_quest(Quests.by_id("slime_trouble"), state.progression, state.settlement, state.pack.items)
-	assert_eq(Bearing.line(lead), "%s (2/3)" % slimes["line"], "the Next line, less its count")
+	assert_eq(Bearing.line(lead).replace(" (2/3)", ""), slimes["line"], "the Next line, less its count")
 	assert_false(slimes["ready"])
 	var cheese: Dictionary = by_id["cheese_run"]
 	assert_true(cheese["ready"], "the wheel is in the pack")
@@ -160,7 +160,7 @@ func test_a_goal_of_one_is_counted_until_it_is_met() -> void:
 	var quest := Quests.by_id("odile_letters")
 	var lead := Bearing.of_quest(quest, state.progression, state.settlement, state.pack.items)
 	assert_eq([lead["step"], lead["progress"]], ["Letter fetched", "0/1"])
-	assert_string_ends_with(Bearing.line(lead), " (0/1)", "on the Next line and the journal's row")
+	assert_string_starts_with(Bearing.line(lead), "Letter fetched (0/1)", "on the Next line and the journal's row")
 	state.pack.items["oak_letter"] = 1
 	lead = Bearing.of_quest(quest, state.progression, state.settlement, state.pack.items)
 	assert_eq(lead["progress"], "", "met, the line is the hand-in's and needs no 1/1")
@@ -181,7 +181,7 @@ func test_a_step_that_is_a_sentence_drops_its_stop_before_the_place() -> void:
 	var lead := {"step": "Hand it in to Bram.", "place": "Pixelheim", "progress": ""}
 	assert_eq(Bearing.line(lead), "Hand it in to Bram\u00a0- Pixelheim")
 	lead["progress"] = "3/3"
-	assert_eq(Bearing.line(lead), "Hand it in to Bram\u00a0- Pixelheim (3/3)")
+	assert_eq(Bearing.line(lead), "Hand it in to Bram (3/3)\u00a0- Pixelheim")
 	lead["place"] = ""
 	lead["progress"] = ""
 	assert_eq(Bearing.line(lead), "Hand it in to Bram.", "alone, it keeps it")

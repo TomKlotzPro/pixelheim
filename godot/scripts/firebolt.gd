@@ -23,6 +23,8 @@ const RIM := Color("1a1410")
 ## A gun's flash, aimed the way its ball goes, and how long it shows.
 const FLASH := Color("fff3c4")
 const FLASH_S := 0.12
+## How far a flame in flight lights the dark, in pixels.
+const SHINES := 48.0
 
 var world: World
 var caster: Dictionary
@@ -63,6 +65,8 @@ func _ready() -> void:
 			flame.offset = ItemIcons.effect_off("flame")
 			flame.play()
 			add_child(flame)
+			# It lights what it passes in the dark.
+			add_child(Lights.make(Vector2.ZERO, SHINES, Lights.FIRE, Lights.FIRE_ENERGY, true))
 
 
 ## A gun's ball, drawn here, flying `along` a way: in a

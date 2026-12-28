@@ -45,6 +45,9 @@ const STAIR_HUE := {
 }
 const STAIR_REACH := 56.0
 const STAIR_ENERGY := 0.5
+## Figures no wider than the hero: whoever is behind one shows on both sides
+## of it. Seen whole in its shade, they sat on a stone king's shoulders.
+const FIGURES := ["king", "statue", "armour", "armour_gone"]
 static var _motes_texture: ImageTexture
 static var _glow_texture: ImageTexture
 
@@ -156,7 +159,8 @@ static func foot_of(cell: Vector2i) -> Vector2:
 
 
 ## `piece` standing among the actors, its foot `at`: seen through where it is
-## tall enough to hide a hero, and what shines of it shining, its light round it.
+## tall and wide enough to hide a hero, and what shines of it shining, its
+## light round it.
 static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 	var found := DungeonArt.find(view.dressing["look"], piece)
 	var art := found[0]
@@ -164,7 +168,7 @@ static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 	out.position = at
 	out.add_to_group("decor")
 	if WorldArt.size(art, found[1]).y > PropsLayer.SEEN_OVER:
-		out.material = see_through_material()
+		out.material = hides_material() if piece in FIGURES else see_through_material()
 	view.actors.add_child(out)
 	if DungeonArt.shines(art, found[1]):
 		var lit := WorldArt.sprite(art, found[1], true)
@@ -186,8 +190,9 @@ static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 ## What the floor itself puts on `cell` (MapData.pieces: a set piece's part, ""
 ## where the one beside it covers it; the shortcut's door, shut or open), or
 ## the stair its portal is, in place of what was drawn there: a stair down
-## let into the ground, a gate in its wall, the rest among the actors. Out of
-## the dungeon a stair up climbs into the day, else to the floor above.
+## let into the ground, or under an arch in the wall whose face would lie over
+## its far half, a gate in its wall, the rest among the actors. Out of the
+## dungeon a stair up climbs into the day, else to the floor above.
 static func set_piece(view: MapView, cell: Vector2i) -> void:
 	if view.prop_nodes.has(cell):
 		view.prop_nodes[cell].queue_free()
@@ -198,11 +203,13 @@ static func set_piece(view: MapView, cell: Vector2i) -> void:
 		if view.data.grid[cell] == "cave":
 			var to := String(view.data.portals[cell].get("mapId", ""))
 			piece = "stair_up" if Depths.floor_of(to).is_empty() else "stair_in"
+		elif view.data.tile_at(cell + Vector2i.UP) == "wall":
+			piece = "stair_under"
 	if piece == "":
 		return
 	var found := DungeonArt.find(view.dressing["look"], piece)
 	var at := foot_of(cell)
-	if piece == "stair_down" or piece.begins_with("gate"):
+	if piece in ["stair_down", "stair_under"] or piece.begins_with("gate"):
 		var out := WorldArt.sprite(found[0], found[1])
 		out.material = Relief.material(Relief.PLAIN, false)
 		if piece == "stair_down":

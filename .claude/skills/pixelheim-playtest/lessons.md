@@ -11,6 +11,20 @@ Each entry holds:
 
 ## Runs
 
+### 2026-12-28, v0.495.0 and its v0.496 build (is it ready for strangers? nine players, then five)
+
+**Players:** nine agents on v0.495.0 in the morning, one leg of the game each, then five on the build that held their fixes: a first hour, the same in French, the sea, the Ice Cave and the Hollow King. No workflow and nothing filed (Linear is at its free issue limit): the main session triaged each report against the code and fixed what held in v0.496.
+
+**What held:** all five of the second round said the game is ready for strangers. The first nine's worst findings came from walking on: past a region's line the numbers over the blows, the wins and the sight of the hero behind trees were lost for the rest of the session. The five's worst was a bone knight that stood beside the hero for ever, a pixel short of where it tells its blow.
+
+**What it taught:**
+- **Walk from one region into the next before judging a fight.** A preset sets the hero down on one map and never sees what the crossing breaks. Owner: every field and fight leg.
+- **Read the players' notes while they play, and fix as they go.** Each leg wrote to a file of its own. Half of the fixes stood before the last report was in, and the second round tried them.
+- **End on a save.** Each of the five copied their hero (`copied.txt` in the session's folder), and those five files are now `test/fixtures/alpha`: every later version must open them.
+- **A foe that does nothing is measured with `hurt`** (`alone fight hurt --foe-left 1 --wait 9`, then read `hp=`). Without it the hero loses nothing and the flow proves nothing.
+- **Give a hero set down deep in the story every scene they would have seen** (`vault_door` before the Vault), or the Next line leads them somewhere a real one never goes, and the player reports that.
+- Told and left: 49 pieces of Sea Glass sell for 392 gold (the general economy), two golems that read as one lump in the shafts' gallery, the reed patch that looks like a nest, Right at the end of a shop's shelf turning to the next tab.
+
 ### 2026-12-26, v0.483.0 and its v0.484 build (the whole game in eight legs, no workflow)
 
 **Players:** eight agents, one leg each, 50 minutes and about 90 looks. Mine, fort, snow and nights played v0.483.0 in the morning, the day the whole world was redrawn. Vault, french, book and deep played in the afternoon, on a build that already held the morning's fixes. Nobody hit a limit, but the four afternoon legs waited for one to pass. Nothing was filed (Linear is at its free issue limit): the main session triaged each report against the code and the pictures, and fixed what held in one bundle, v0.484.

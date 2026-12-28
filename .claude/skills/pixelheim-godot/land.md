@@ -39,12 +39,14 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 ## Weather and water
 
 - A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS` (in `DRAWN` too if the pass over the screen draws it), its mood, its particles, then `test_weather`.
+- In the woods the sun or the moon comes down in shafts (`shafts` in `atmosphere.gdshader`, its light `LightRig.shaft_light`): fixed to the ground, always at one slant (a turning one swept the ground as the hero walked), in whole tones.
 - Showers and storms come from the world's clock: nothing is saved and nothing rolls dice.
 - The rain's drops and colour are the air's pass (`atmosphere.gdshader`), its light `Weather.RAIN_LIGHT` and `STORM_LIGHT`. It darkens to teal and keeps its colours: a grey veil turns every green to mud.
 - The clouds are one drawn sheet (`clouds.py`: how far each texel lies from a rim). By day it is their shadows, by night, wider, what the moon doesn't light (`NIGHT_WIDER`). Keep them broad: a small one reads as a see-through disc on a roof.
 - The moon and its shadows are `DayNight.moon_cast` and `moonlit.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
 - **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
 - Where rain wets the ground and gathers is `PuddlesLayer`: behind a house too, whose lawn shows past the slope of its roof. What may be waded is `MapData.shallows`, drawn by `Wading`.
+- In the sea cave what is waded is clear, its bed seen from bank to bank, and what bars the way is dark, with foam along its banks (`sea_over` in `dungeon.gdshader`; the tide says which, `barred`). Nothing else tells a player: keep the two apart.
 - Saltmere's sea is `sea.gdshaderinc`. Its bed is the map's own `shore`, `sea` and `deep_sea` cells, eased into one slope (`KeptGround.bed_image`): to run a bar of sand out or sink a hole, draw it in `maps-src/saltmere.txt`, three cells wide at least, ending before the last row (it runs on past the map). The swell, the moon and the lamps on it share one `lift`.
 - What floats says so with `MapLayer.float_on` and its waterline: the sea holds its picture (`reflections.gdshader`, eight on a map at most) and it casts no shadow. The sea mirrors no bank, its surf breaks there.
 - A pier's posts are told twice, in `Jetty` and in `reflections.gdshader` (`PILE_FOOT`, `LEG_FOOT`): change both.
@@ -83,7 +85,8 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - `Relief.dress` gives every plain standing `Sprite2D` its rounded light and its rim, at the drawing's end and for what comes later. It skips an `AnimatedSprite2D` and whatever has a material.
 - What holds a light wears `Relief.lamp_post()`, so its own flame draws no line on it.
-- The rim is a crescent on the side that faces a light: the lamp's gold, the moon's silver, the sun thinning the outline to the thing's own tone at noon and gilding it when low. It turns with the outline (`rim_bend`, the air three texels round) and lights a texel or two inside it. A side flush with the picture's border gets none: leave the empty pixel.
+- The rim is one line on the side that faces a light, in that light's colour: a flame's amber, a spell's own, the moon's silver, a low sun's gold, the burning village's ember (`ash_rim`). At noon it is only the thing's own tone. The sky's side turns with the shadows. A side flush with the picture's border gets none: leave the empty pixel.
+- A figure (`FIGURE`) is lit as a whole from one side, worked out from its feet to the lamp: its far side darker, its front dimmer with the lamp behind it.
 - To rim in a new shader: `#define RELIEF_RIM` before including `relief.gdshaderinc`, say `RIM_FIND(0)`, then `MOONLIT_SKY`, as `see_through.gdshader` does.
 - A shader that writes `NORMAL_MAP` turns normal mapping on for good: include `relief.gdshaderinc` and write `RELIEF_FLAT` when relief is off (`test_relief`).
 

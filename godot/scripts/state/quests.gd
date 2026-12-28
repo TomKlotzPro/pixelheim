@@ -37,6 +37,15 @@ static func by_id(quest_id: String) -> Dictionary:
 	return {}
 
 
+## What `quest`'s giver says as it's handed in: another line where the great foe
+## it points at is down already (its `hunted`: {the foe: the line}).
+static func thanks(quest: Dictionary, hunted: Array) -> String:
+	for named: String in quest.get("hunted", {}):
+		if named in hunted:
+			return quest["hunted"][named]
+	return quest["completed"]
+
+
 ## A giver's quests, in the web's order (questsFor): those they offer and
 ## take back. One carried to someone else (PIX-253: Maren's letters) is
 ## neither offered in talk nor handed back to its giver, so it isn't here.
@@ -235,7 +244,7 @@ static func pay(quest: Dictionary) -> String:
 static func accepted(quest: Dictionary, journal := false) -> String:
 	var named := String(quest["name"])
 	if journal:
-		named += Controls.say(" ({key:journal})")
+		named += " " + Controls.say(Text.t("(press {key:journal})"))
 	var line: String = Text.t("Quest accepted: %s.") % named
 	var paid := pay(quest)
 	if paid != "":
@@ -258,7 +267,7 @@ static func where(quest: Dictionary, done: Variant = null) -> String:
 			return Text.t("In %s.") % Hunts.named(objective["named"]).get("where", Text.t("the wilds"))
 		"kill":
 			var places := Bestiary.where_found(objective["monsterId"])
-			return Text.t("Roams %s.") % ", ".join(places.slice(0, 3)) if not places.is_empty() else ""
+			return Text.t("Where to look: %s.") % ", ".join(places.slice(0, 3)) if not places.is_empty() else ""
 		"deliver":
 			for chest: Dictionary in Interactables._data()["chests"]:
 				if chest.get("loot", {}).get("itemId", "") == objective["itemId"]:

@@ -37,9 +37,20 @@ func rows() -> Array[Dictionary]:
 		out.append({
 			"key": uid,
 			"label": gear_label(instance), "icon": instance["itemId"], "note": ", ".join(parts), "verb": verb(), "enabled": true,
-			"action": func() -> void: counter.status.text = GameState.trade.salvage_gear(uid),
+			"action": _break_down.bind(instance),
 		})
 	return out
+
+
+## A piece broken down is gone for good: it asks first, but for junk, and
+## leaves nothing chosen, so the next E only chooses (E, E broke two).
+func _break_down(instance: Dictionary) -> void:
+	var question := Text.t("Break %s down for good? Do it again to go ahead.") % InventoryState.gear_name(instance)
+	if counter.status.text != question and not GameState.trade.junk_piece(instance):
+		counter.status.text = question
+		return
+	counter.status.text = GameState.trade.salvage_gear(instance["uid"])
+	counter.resting = true
 
 
 func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:

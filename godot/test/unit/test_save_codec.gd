@@ -1,7 +1,8 @@
 extends GutTest
 ## The v5 save format (PIX-302): every fixture comes back from a save as it
 ## went in, the card, the play time, the packed fog, and the PXH2 codes that
-## check themselves. Saves from before v5 load nowhere until the beta.
+## check themselves. Saves from before v5 load nowhere; every one since the
+## alpha loads for good (test/fixtures/alpha: real heroes, never written again).
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const FIXTURES := "res://test/fixtures/"
@@ -19,7 +20,7 @@ func _fixtures() -> Array[String]:
 	for file in DirAccess.get_files_at(FIXTURES):
 		if file.ends_with(".json"):
 			out.append(FIXTURES + file)
-	for folder in ["slots", "slots_backup", "slots_older", "slots_room"]:
+	for folder in ["alpha", "slots", "slots_backup", "slots_older", "slots_room"]:
 		for file in DirAccess.get_files_at(FIXTURES + folder):
 			var path: String = FIXTURES + folder + "/" + file
 			if SaveCodec.decodes(FileAccess.get_file_as_string(path)):
@@ -55,6 +56,25 @@ func test_a_fixture_saved_again_is_the_file_it_was() -> void:
 		var again := SaveCodec.to_file(_loaded(FileAccess.get_file_as_string(path)).to_dict(), raw["savedAt"])
 		for key: String in SECTIONS + ["pixelheim", "savedAt", "playSeconds"]:
 			assert_eq(again.get(key), raw.get(key), "%s: %s" % [path, key])
+
+
+func test_what_a_save_names_is_still_in_the_game() -> void:
+	# An alpha player's hero loads in every later version (saves.md): a name
+	# gone from the data would take from them what they had earned.
+	for file in DirAccess.get_files_at(FIXTURES + "alpha"):
+		var path := FIXTURES + "alpha/" + file
+		var game := _loaded(FileAccess.get_file_as_string(path))
+		var pieces: Array = game.pack.gear.map(func(piece: Dictionary) -> String: return piece["itemId"])
+		for id: String in game.pack.items.keys() + pieces + game.settlement.house["storage"].keys() + game.progression.firsts:
+			assert_false(Catalog.item(id).is_empty(), "%s: the item %s" % [path, id])
+		for id: String in game.hero.skill_nodes:
+			assert_false(Skills.node(game.hero.role_id, id).is_empty(), "%s: the skill %s" % [path, id])
+		for id: String in game.progression.quests:
+			assert_false(Quests.by_id(id).is_empty(), "%s: the quest %s" % [path, id])
+		for id: String in game.post.bag + game.post.delivered:
+			assert_false(Post.piece(id).is_empty(), "%s: the piece of post %s" % [path, id])
+		for id: String in [game.world.map_id] + game.world.discovered.keys():
+			assert_true(Depths.is_planned(id) or FileAccess.file_exists("res://assets/maps/%s.json" % id), "%s: the map %s" % [path, id])
 
 
 func test_a_file_has_its_sections_in_order_and_nothing_left_over() -> void:
@@ -291,7 +311,7 @@ func test_a_hero_missing_a_field_is_refused() -> void:
 
 func test_only_this_versions_files_load() -> void:
 	var older: Variant = SaveCodec.parse_json(FileAccess.get_file_as_string(FIXTURES + "slots_older/slot_1.json"))
-	assert_eq(SaveCodec.from_file(older), {}, "no migration until the beta")
+	assert_eq(SaveCodec.from_file(older), {}, "the first edition's")
 	var newer := SaveCodec.to_file(_game().to_dict())
 	newer["pixelheim"] = SaveCodec.VERSION + 1
 	assert_eq(SaveCodec.from_file(newer), {})

@@ -65,6 +65,10 @@ const POST_HOUSE_FOOT := Rect2(2, 5, 28, 11)
 ## one walking along the row slides under it. It sorts at the step's foot.
 const TENT_STEP := 4
 const TENT_BLOCK := Rect2(2, 0, 28, 16 + TENT_STEP)
+## Sela's, with no stash at its shoulder, is as deep as it looks: a new hero
+## comes to it from the north, and a step into its back they showed over the
+## whole of it, as if stood on the cloth.
+const SELAS_BLOCK := Rect2(2, -14, 28, 30 + TENT_STEP)
 ## Where a camp's pieces may stand around its home, best first: behind it,
 ## then beside, then in front (the pack itself takes the home and its sides).
 const CAMP_RING := [
@@ -146,6 +150,8 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 		var tent := Town.ashes_tent(Town.done_projects(GameState.settlement))
 		if tent.x >= 0:
 			_tent(view.camps, tent, "sela")
+			view.data.covered[tent + Vector2i.UP] = true
+			view.data.covered[tent + Vector2i.UP + Vector2i.RIGHT] = true
 		# Mirelle's counting table by the hall once she's settled, her
 		# ledger open on it (PIX-338).
 		var desk := Town.bank_desk().position
@@ -998,7 +1004,7 @@ static func _tent(camps: Dictionary, cell: Vector2i, art: String) -> Dictionary:
 static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) -> void:
 	if piece["kind"] == "beside":
 		return
-	var foot: Rect2 = {"board": BOARD_FOOT, "post_house": POST_HOUSE_FOOT, "camp": TENT_BLOCK, "desk": DESK_FOOT}.get(piece["kind"], MapView.HAMLET_FOOT)
+	var foot: Rect2 = {"board": BOARD_FOOT, "post_house": POST_HOUSE_FOOT, "camp": SELAS_BLOCK if piece.get("art", "") == "sela" else TENT_BLOCK, "desk": DESK_FOOT}.get(piece["kind"], MapView.HAMLET_FOOT)
 	var root := Node2D.new()
 	root.position = Vector2(cell * TILE) + Vector2(0, foot.end.y)
 	root.add_to_group("decor")

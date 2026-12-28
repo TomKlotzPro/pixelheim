@@ -95,6 +95,12 @@ sun_rim={
 "type": "float",
 "value": 0.0
 }
+; The burning village's sky on what stands, on the Night of Ash
+; (LightRig.ash_rim).
+ash_rim={
+"type": "float",
+"value": 0.0
+}
 ; The lightning's rim on what stands (PIX-545, RELIEF_RIM): the flash now,
 ; 0..1, none by day nor for the soft flash (LightRig.flash_rim); set each
 ; frame by scripts/storm.gd.

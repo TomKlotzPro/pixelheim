@@ -31,7 +31,7 @@ func waypoints() -> Array[Dictionary]:
 	return out
 
 
-func is_open(waypoint: Dictionary) -> bool:
+static func is_open(waypoint: Dictionary) -> bool:
 	return Interactables.waypoint_usable(waypoint, GameState.world.discovered, GameState.settlement.settlers)
 
 

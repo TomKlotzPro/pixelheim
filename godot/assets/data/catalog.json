@@ -698,7 +698,7 @@
       "slot": "ring"
     },
     "duelists_ring": {
-      "name": "Duelist's Ring",
+      "name": "Duellist's Ring",
       "category": "apparel",
       "sprite": "ring",
       "weight": 0,
@@ -1163,7 +1163,7 @@
       "name": "Old Steel",
       "category": "misc",
       "sprite": "ingot",
-      "weight": 2,
+      "weight": 1,
       "value": 20,
       "description": "Broken blades and rusted mail from Greyhold's armoury. Good steel under the rust."
     },
@@ -2215,7 +2215,7 @@
     },
     "necromancer": {
       "name": "Necromancer",
-      "description": "Rot scholar. Frail, patient, and everything they touch keeps dying.",
+      "description": "Rot scholar. Frail, patient, and never in a hurry.",
       "pitch": "Everything they touch keeps dying",
       "baseStats": {"maxHp": 30, "maxMp": 22, "strength": 3, "intelligence": 9, "dexterity": 4, "defense": 2, "endurance": 3},
       "growth": {"maxHp": 6, "maxMp": 5},
@@ -2276,7 +2276,7 @@
     "vault_5": "The Old Kings' Hoard"
   },
   "townSpawn": {"mapId": "town", "x": 40, "y": 30, "facing": "down"},
-  "innRest": {"mapId": "town_inn", "x": 2, "y": 3, "facing": "down"},
+  "innRest": {"mapId": "town_inn", "x": 3, "y": 3, "facing": "down"},
   "sets": {
     "oilskin": {
       "name": "Saltmere Oilskin",

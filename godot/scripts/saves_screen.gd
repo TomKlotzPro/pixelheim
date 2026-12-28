@@ -12,7 +12,8 @@ extends FirstPage
 ## - Continue (E, the ribbon) plays the hero;
 ## - Duplicate (D) copies them into the first empty slot, or says there's none;
 ## - Delete (X) asks with their name, level and hours, a second X deletes,
-##   and R brings them back until another hero takes the slot;
+##   and R brings them back until another hero takes the slot, which asks too
+##   (Duplicate, Paste, New Game: `last_room`);
 ## - Copy (C) puts them on the clipboard as a `PXH2.` save code, and Paste
 ##   (V) brings one in, asking first before it replaces a hero.
 ## Keyboard first, the same key twice confirms anything that loses a hero
@@ -39,7 +40,7 @@ var cards: Array[Control] = []
 ## copy, paste, restore, and keep while a question waits.
 var planks := {}
 ## The question waiting for its key a second time ("delete", "paste",
-## "clear-unread", "clear-sure"), or "".
+## "duplicate", "clear-unread", "clear-sure"), or "".
 var pending := ""
 ## What the slip last said, by kind (the tests read it): copied, full,
 ## deleted, back, pasted, code, ask, or "".
@@ -55,6 +56,8 @@ var _pasting := {}
 var _own: Control
 var _owner: Control
 var _acts: Control
+## What the bookmark means, over the pages.
+var _legend: Label
 ## The page the red pen last went round.
 var _ringed := -1
 
@@ -85,12 +88,13 @@ func _open() -> void:
 func _heads() -> void:
 	var title: Array = marks["title"]
 	book.add_child(Book.line(Text.t("Saves"), Vector2(title[0], title[1] + 5.0), px("title"), UiStyle.INK, true))
-	if GameState.standing_in or GameState.slot == GameState.NO_SLOT:
+	if GameState.slot == GameState.NO_SLOT:
 		return
 	# Over the title no one plays yet: it's the hero Continue would take up.
 	var legend: Array = marks["legend"]
-	book.add_child(Book.line(Text.t("bookmark: last played") if _over_title() else Text.t("bookmark: playing"),
-		Vector2(legend[0] + legend[2], legend[1] + 4.0), px("legend"), UiStyle.FADED, false, "right"))
+	_legend = Book.line(Text.t("bookmark: last played") if _over_title() else Text.t("bookmark: playing"),
+		Vector2(legend[0] + legend[2], legend[1] + 4.0), px("legend"), UiStyle.FADED, false, "right")
+	book.add_child(_legend)
 
 
 ## A page's top left corner, in the art's pixels.
@@ -111,7 +115,7 @@ static func _over_title() -> bool:
 ## two answers (PIX-689).
 func _offered() -> Array:
 	if pending != "":
-		return ["paste" if pending == "paste" else "delete", "keep"]
+		return [pending if pending in ["paste", "duplicate"] else "delete", "keep"]
 	match _kind():
 		SaveSlots.HERO:
 			return ["duplicate", "copy", "paste", "delete"]
@@ -272,17 +276,20 @@ func _continue() -> void:
 		reload_world()
 
 
-## A copy of the chosen hero in the first empty slot (one where no deleted
-## hero waits, if there is one), or a polite word that there's none.
+## A copy of the chosen hero in the first empty slot, asked first where a
+## deleted hero still waits there, or a polite word that there's none.
 func _duplicate() -> void:
 	var state := _hero()
 	if state.is_empty():
 		_no_one()
 		return
 	var hero_name: String = _slots[selected]["name"]
-	var room := _room()
+	var room := GameState.slots.room()
 	if room == 0:
 		_say("full", Text.t("Sorry, there's no empty slot for a copy of %s. Delete a hero to make room.") % hero_name)
+		return
+	var waiting := GameState.slots.deleted(room)
+	if not waiting.is_empty() and not _confirm("duplicate", "%s\n%s" % [last_room(waiting["name"]), _again(Controls.shown("{key:duplicate}"))]):
 		return
 	if not GameState.slots.write(room, state):
 		_say("", Text.t("The save couldn't be written, so slot %d is as it was.") % room)
@@ -291,13 +298,9 @@ func _duplicate() -> void:
 	_say("copied", Text.t("A copy of %s is in slot %d now.") % [hero_name, room])
 
 
-## The first empty slot, one keeping no deleted hero first; 0 when none is.
-func _room() -> int:
-	var empty := range(SaveSlots.SLOT_COUNT).filter(func(index: int) -> bool: return _slots[index]["kind"] == SaveSlots.EMPTY)
-	for index: int in empty:
-		if _slots[index]["deleted"].is_empty():
-			return index + 1
-	return empty[0] + 1 if not empty.is_empty() else 0
+## What is lost if another hero takes the one slot left.
+static func last_room(hero_name: String) -> String:
+	return Text.t("Every empty slot still keeps a deleted hero. Another there would erase %s for good.") % hero_name
 
 
 ## The hero asks first, by name, class, level and hours; the second X
@@ -309,9 +312,11 @@ func _delete() -> void:
 			_say("", Text.t("Slot %d is already empty.") % _target())
 		SaveSlots.HERO:
 			var in_hand := _in_hand()
-			var question := SlotCard.asking(slot, in_hand)
-			# Over the title there is nowhere to go back to (PIX-484).
-			if in_hand and not _over_title():
+			# Over the title no one is being played, and there is nowhere to go
+			# back to (PIX-484).
+			var playing := in_hand and not _over_title()
+			var question := SlotCard.asking(slot, playing)
+			if playing:
 				question += " " + Text.t("You'll go back to the title.")
 			if not _confirm("delete", "%s\n%s" % [question, Text.t("Press X again to delete. Esc: keep.")]):
 				return
@@ -320,9 +325,11 @@ func _delete() -> void:
 				# as they left.
 				GameState.save_now()
 			GameState.clear_slot(_target())
-			if in_hand:
-				# No one in hand now: back to the title.
+			if playing:
+				# No one in hand now: back to the title, which says how they
+				# can come back.
 				GameState.title_seen = false
+				GameState.slot_note = Text.t("You deleted %s. Saves can bring them back, until another hero takes slot %d.") % [slot["name"], _target()]
 				reload_world()
 				return
 			# Their card says it, and that R brings them back.
@@ -357,8 +364,12 @@ func _clear_unread(kind: String) -> void:
 		_confirm("clear-unread", "%s\n%s" % [question % _target(), _again("X")])
 
 
-## The hero deleted from the chosen slot, back in it.
+## The hero deleted from the chosen slot, back in it; chosen another, the one
+## whose card says R.
 func _restore() -> void:
+	var waits := _slots.find_custom(func(slot: Dictionary) -> bool: return not slot["deleted"].is_empty())
+	if _slots[selected]["deleted"].is_empty() and waits >= 0:
+		_select(waits)
 	var kept: Dictionary = _slots[selected]["deleted"]
 	if kept.is_empty():
 		_say("", Text.t("There's no deleted hero in slot %d to bring back.") % _target())
@@ -395,8 +406,9 @@ func _paste() -> void:
 
 
 ## What Paste found on the clipboard, brought into the chosen slot: an empty
-## one takes it at once, a hero's asks first (the same key again replaces
-## them, Esc keeps them), and a save this version can't read takes nothing.
+## one takes it at once, a hero's (or a deleted one's, till then) asks first
+## (the same key again replaces them, Esc keeps them), and a save this version
+## can't read takes nothing.
 func paste_text(text: String) -> void:
 	if pending == "paste" and not _pasting.is_empty():
 		var asked := _pasting
@@ -422,9 +434,11 @@ func paste_text(text: String) -> void:
 	if slot["kind"] in [SaveSlots.DAMAGED, SaveSlots.NEWER, SaveSlots.OLDER]:
 		_say("", Text.t("Slot %d holds a save this version can't read, so nothing is written there. X clears it, if you mean to.") % _target())
 		return
-	if slot["kind"] == SaveSlots.HERO:
+	# The hero there, or one deleted who can still come back.
+	var there: Dictionary = slot if slot["kind"] == SaveSlots.HERO else slot["deleted"]
+	if not there.is_empty():
 		var question := Text.t("Replace %s in slot %d with %s %s? Their progress here would be lost.") % [
-			slot["name"], _target(), describe(state), Text.t("from the code"),
+			there["name"], _target(), describe(state), Text.t("from the code"),
 		]
 		_confirm("paste", "%s\n%s" % [question, _again(Controls.shown("{key:paste}"))])
 		_pasting = state
@@ -503,6 +517,8 @@ func _refresh() -> void:
 
 
 func _draw() -> void:
+	if _legend != null:
+		_legend.visible = not GameState.standing_in
 	_draw_own()
 	for index in cards.size():
 		_fill_card(cards[index], index)
@@ -521,7 +537,7 @@ func _draw_own() -> void:
 	if alive:
 		var role: String = slot["roleId"]
 		var grown: bool = slot["level"] >= marks["grown_from"]
-		_own.add_child(sky(false, grown))
+		_own.add_child(sky(slot["chapter"] <= 0, grown))
 		_own.add_child(Book.piece("first/turf_" + role))
 		_own.add_child(Book.piece("first/%s_%s" % ["grown" if grown else "young", role]))
 		stand(_own, _clad(slot))

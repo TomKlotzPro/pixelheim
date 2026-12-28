@@ -21,6 +21,10 @@
           "mapId": "seacave_galleries",
           "lift": 1,
           "find": "seacave_wreck",
+          "notes": [
+            {"x": 39, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."},
+            {"x": 40, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."}
+          ],
           "fords": [
             {"x": 8, "y": 9, "w": 2, "h": 2},
             {"x": 20, "y": 5, "w": 2, "h": 2},
@@ -48,6 +52,15 @@
           "boss": "tidecaller",
           "flood": {"x": 27.5, "y": 11.5, "island": 5.0, "reach": 9.0, "tell": 1.5, "low": 3.5, "rise": 2.5, "high": 3.5, "fall": 2.0, "pace": 0.65, "daze": 2},
           "light": [0.27, 0.37, 0.45],
+          "notes": [
+            {"x": 30, "y": 9, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 31, "y": 9, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 32, "y": 9, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 33, "y": 9, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 31, "y": 10, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 32, "y": 10, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."},
+            {"x": 33, "y": 10, "note": "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."}
+          ],
           "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}
         }
       ],
@@ -228,26 +241,29 @@
       "opens": {"kind": "chapterDone", "chapter": 7},
       "barred": "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners.",
       "idea": {
-        "about": "What this dungeon gives the player to play with (features/kings_count): the Hollow King's gold, put back. On his floor his five `things` (`icon`: icons.json's `hoard`; the cell each lies on in his hall) are carried one at a time to the pile at his throne (`pile`), from within `reach` cells, at `pace` of a walk, while he stands more than `clear` cells off it. At each he strides onto it, stops for `rest` seconds and counts it aloud (`counts`); a blow that hurts him rolls the last one back out (`loses`, by how many are left). `mine` is what he says to one brought while he stands on the pile, `back` his shout at the first one lifted, `told` Fafnyr's word, `toldAfter` seconds into the fight. At the last he stands down (combat.json's `yields`), and the pile slides off the stair to `bed`, he asleep on it for good.",
+        "about": "What this dungeon gives the player to play with (features/kings_count): the Hollow King's gold, put back. On his floor his five `things` (`icon`: icons.json's `hoard`; the cell each lies on in his hall) are carried one at a time back to his hoard - the pile he sits on (`pile`) or anything of the set piece before it - from within `reach` cells, at `pace` of a walk, while he stands more than `clear` cells off the pile. At each he strides onto his pile, stops for `rest` seconds and counts it aloud (`counts`); a blow that hurts him rolls the last one back out (`loses`, by how many are left). `mine` is what he says to one brought while he stands on it, `waits` while he counts, `dropped` what E reads at one before he wakes, `back` his shout at the first one lifted, `next` the Next line from then on, `told` Fafnyr's word, `toldAfter` seconds into the fight. At the last he stands down (combat.json's `yields`), and the pile slides off the stair to `bed`, he asleep on it for good.",
         "kind": "count",
         "pile": {"x": 46, "y": 9},
         "bed": {"x": 50, "y": 9},
         "things": [
-          {"icon": "ring", "x": 48, "y": 10},
-          {"icon": "goblet", "x": 42, "y": 8},
-          {"icon": "sceptre", "x": 50, "y": 8},
-          {"icon": "plate", "x": 41, "y": 11},
-          {"icon": "chain", "x": 51, "y": 11}
+          {"icon": "ring", "x": 48, "y": 8},
+          {"icon": "goblet", "x": 40, "y": 9},
+          {"icon": "sceptre", "x": 52, "y": 9},
+          {"icon": "plate", "x": 40, "y": 16},
+          {"icon": "chain", "x": 46, "y": 16}
         ],
         "reach": 1.45,
-        "clear": 1.6,
+        "clear": 3.0,
         "pace": 0.8,
         "rest": 2.2,
         "counts": ["One.", "Two.", "Three!", "Four...", "Five!"],
         "loses": ["None?!", "One?!", "Two?!", "Three?!", "Four?!"],
-        "mine": "Hands OFF my pile!",
-        "back": "Put that BACK!",
-        "told": "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\"",
+        "mine": "Hands OFF my hoard!",
+        "waits": "Wait! I'm counting.",
+        "dropped": "Somebody got this far with it, running, and let go.",
+        "back": "Put that BACK on my hoard!",
+        "next": "Put the king's treasures back on his hoard",
+        "told": "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK on the hoard. Any corner of it.\"",
         "toldAfter": 5.0
       },
       "floors": [
@@ -359,7 +375,7 @@
     "wreck": {
       "about": "What's left of the fishing boat that was bringing Tam's things home (story chapter 2): her hull (w, four cells wide, and + where she lies over a cell), two of her ribs (i), her anchor (a) and rocks (r), barrels (o) and crates (p) spilled round her, her crate the floor's find (c). Laid in the last room, a free ring round it.",
       "rows": ["o.+++irp", "aw+++.ir", ".p..c.o."],
-      "note": "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."
+      "note": "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand. What was in it has been dragged off, further down."
     },
     "canary": {
       "about": "Where Pell's canary got stuck (story chapter 3): rails (=, two cells) buckled under a fall of rock (r), the lever (l) that should have stopped the cart, and the canary's cage, the floor's find (c). Laid in the last room, a free ring round it.",
@@ -372,9 +388,9 @@
       "note": "Greyhold's garrison, laid in rows under their own stone knights. Someone used to leave candles here. Nobody has for a long time."
     },
     "stair_kings": {
-      "about": "The Kings' Vault's first floor (PIX-257): two stone kings (s) keep the foot of the stair, urns (p) at their feet, and a chest between them, the floor's find (c).",
+      "about": "The Kings' Vault's first floor (PIX-257): four stone kings (s) keep the foot of the stair, urns (p) at their feet, and a chest between them, the floor's find (c).",
       "rows": ["s.p...p.s", "....c....", "s.......s"],
-      "note": "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
+      "note": "Stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
     },
     "strongroom": {
       "about": "The Kings' Vault's second floor (PIX-257): the old kings' strongboxes (h) behind iron grilles (#), a stone king at each end (s), urns (p), and the one box the dragon didn't sit on, the floor's find (c).",
@@ -387,9 +403,9 @@
       "note": "Kings in stone, row on row, each with a hand held out for something that isn't there any more."
     },
     "armoury": {
-      "about": "The Kings' Vault's fourth floor (PIX-257): the kings' armoury, racks gone to rust behind grilles (#), strongboxes (h), barrels (o), and one chest the rust missed, the floor's find (c).",
+      "about": "The Kings' Vault's fourth floor (PIX-257): the kings' armoury, its gilt racks bare (#), strongboxes (h), barrels (o), and one chest, the floor's find (c).",
       "rows": ["#.h.#.h.#", "....c....", "o.o...o.o"],
-      "note": "The kings' armoury: racks of rust, a hundred years of it. The fire imps like it down here. It's warm."
+      "note": "The kings' armoury: gilt racks, and not one sword left on them. The fire imps like it down here. It's warm."
     },
     "hoard": {
       "about": "The Kings' Vault's last floor (PIX-257): the hoard itself, strongboxes (h) and urns of coin (p) heaped round a stone king (s), and the chest at its heart, the floor's find (c). The Hollow King keeps it.",

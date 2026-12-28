@@ -104,6 +104,7 @@ func _cast(move: String) -> void:
 ## A mark on the ground (Telegraph) that strikes whoever still stands in it.
 func _tell(shape: PackedVector2Array, attack: Dictionary) -> void:
 	var shown := Telegraph.mark(world, shape, float(attack["tell"]), _strike.bind(attack))
+	Telegraph.over(shown, enemy)
 	pending += 1
 	marks.append(shown)
 	shown.tree_exiting.connect(func() -> void: marks.erase(shown))

@@ -111,7 +111,7 @@ func test_a_stacks_tag_says_how_many_of_it_go() -> void:
 	assert_eq(SellTab.junk_tag(2, 2), "junk", "all of it")
 	assert_eq(SellTab.junk_tag(0, 10), "")
 	Text.apply("fr")
-	assert_eq(SellTab.junk_tag(4, 10), "4 en camelote")
+	assert_eq(SellTab.junk_tag(4, 10), "4 en trop")
 	Text.apply("en")
 
 
@@ -237,6 +237,25 @@ func test_the_numbers_go_up_and_down_against_whats_worn() -> void:
 	assert_false(Trade.worse(rusty, {}), "never worse than nothing")
 
 
+## Hilda's Hunting Bow told a warrior "Damage 4 -> 6" in green, and worn it
+## took their Attack from 13 to 11: the stat a weapon scales with counts.
+func test_a_weapon_is_told_by_the_attack_it_makes() -> void:
+	GameState.hero.stats["strength"] = 9
+	GameState.hero.stats["dexterity"] = 5
+	var kept := [GameState.pack.gear.duplicate(), GameState.pack.equipped.duplicate()]
+	var sword := InventoryState.create_gear("rusty_sword")
+	GameState.pack.gear.assign([sword])
+	GameState.pack.equipped = {"weapon": sword["uid"]}
+	var ware := {"itemId": "hunting_bow", "rarity": "common", "bonus": 0}
+	assert_eq(GoodsPage.changes(ware, sword)[0], {"label": "Attack", "now": "13", "then": "11", "better": false})
+	assert_eq(GameState.pack.equipped, {"weapon": sword["uid"]}, "tried on, not worn")
+	GameState.pack.gear.append(InventoryState.create_gear("hunting_bow"))
+	GameState.upkeep.equip(GameState.pack.gear[1]["uid"])
+	assert_eq(HeroRules.attack(GameState.hero, GameState.pack), 11, "as the Stats page says once it is")
+	GameState.pack.gear.assign(kept[0])
+	GameState.pack.equipped = kept[1]
+
+
 ## The pack's word for a piece at a glance.
 func test_the_pack_says_better_worse_or_mixed() -> void:
 	_wear("iron_sword")
@@ -249,6 +268,9 @@ func test_the_pack_says_better_worse_or_mixed() -> void:
 	var trade_off := _carry("rusty_sword")
 	trade_off["affixes"] = {"strength": 1}
 	assert_eq(state.trade.verdict(trade_off), "mixed", "a stat up, damage down")
+	HeroRules.weapon(state.pack)["bonus"] = 1
+	fine["affixes"] = {"strength": 2}
+	assert_eq(state.trade.verdict(fine), "better", "a point of damage under, and more Attack for its strength")
 	var staff := _carry("apprentice_staff")
 	staff["bonus"] = 20
 	assert_eq(state.trade.verdict(staff), "mixed", "it scales with another stat: no plain upgrade")

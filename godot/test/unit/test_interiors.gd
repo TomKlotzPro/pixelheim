@@ -183,8 +183,12 @@ func test_every_bed_can_be_slept_in() -> void:
 				continue
 			assert_eq(plan["over"].get(cell + Vector2i.DOWN), "bed", "%s: E at the foot of %s rests" % [key, cell])
 			assert_true(reach.has(cell + Vector2i.DOWN), "%s: the bed at %s can be reached" % [key, cell])
+	# Defeat wakes the hero in the inn's bed: they get up on the floor beside it.
 	var rest: Dictionary = Catalog._data()["innRest"]
-	assert_eq(RoomArt.plan("town_inn", _map("town_inn").grid)["over"].get(Vector2i(int(rest["x"]), int(rest["y"]))), "bed", "where defeat wakes the hero")
+	var up := Vector2i(int(rest["x"]), int(rest["y"]))
+	var inn := RoomArt.plan("town_inn", _map("town_inn").grid)
+	assert_eq(inn["over"].get(up + Vector2i.LEFT), "bed", "where defeat wakes the hero")
+	assert_false(inn["blocked"].has(up), "on open floor")
 
 
 ## PIX-628: each step of each improvement a house takes shows there, its own

@@ -84,7 +84,18 @@ static func main(progression: ProgressionState, settlement: SettlementState, ite
 	if progression.prologue != Prologue.DONE:
 		return of_night(progression)
 	var step := MainQuest.next_step(progression, settlement)
-	return {} if step.is_empty() else Gates.detour(of_step(step, progression, settlement, items), progression, settlement, items, discovered)
+	if step.is_empty():
+		return {}
+	var lead := of_step(step, progression, settlement, items)
+	# On the floor of a dungeon where the story itself goes on, an errand gives
+	# way to it: before the Hollow King, the line sent the hero back up to the
+	# first floor for the families' things.
+	if step.get("optional", false) and Depths.number(GameState.world.map_id) > 0:
+		var needed := MainQuest.next_step(progression, settlement, false)
+		var story := of_step(needed, progression, settlement, items) if not needed.is_empty() else {}
+		if story.get("map_id", "") == GameState.world.map_id:
+			lead = story
+	return Gates.detour(lead, progression, settlement, items, discovered)
 
 
 ## Whether `lead` is the main story's (PIX-253 step 2: the arrow is gold
@@ -189,9 +200,11 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 					if i not in progression.bells_lit:
 						_at(lead, "town", Bells.lanterns()[i])
 						break
-			# The embers gone, the roofs they lit (Bells.objective's words).
+			# The embers gone, the roofs they lit (Bells.objective's words):
+			# to the well, and from there where HudNext carries the water.
 			if progression.bells == Bells.EMBERS and progression.bells_embers <= 0 and step.has("textFires"):
 				lead["step"] = String(step["textFires"])
+				_at(lead, "town", Prologue.well())
 		"chosen":
 			# Morvax with his question (PIX-253 step 10): by the fountain
 			# after the collar.
@@ -476,11 +489,16 @@ static func line(lead: Dictionary) -> String:
 	var text := String(lead["step"])
 	var place := String(lead["place"])
 	var progress := String(lead["progress"])
-	if (place != "" and place not in text) or progress != "":
+	# A place the step names already isn't said again, whatever its capitals or
+	# its article (« to Aske on the Frostgate pass - The Frostgate Pass »).
+	if Text.bare(place).to_lower() in text.to_lower():
+		place = ""
+	if place != "" or progress != "":
 		text = text.trim_suffix(".")
-	if place != "" and place not in text:
-		# The dash holds to the step, as the catalogues' do (i18n.py's set_line).
-		text += "\u00a0- " + place
+	# The count by what it counts (« Marsh Reed (0/3) »), the place after.
 	if progress != "":
 		text += " (%s)" % progress
+	if place != "":
+		# The dash holds to the step, as the catalogues' do (i18n.py's set_line).
+		text += "\u00a0- " + place
 	return text

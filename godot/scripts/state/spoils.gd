@@ -55,7 +55,7 @@ func damage_scale() -> float:
 func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, floor_level: int, forged := 0) -> Dictionary:
 	var log: Array[String] = []
 	var gains := Gains.none()
-	var mastery_line := _record_kill(fighter["id"])
+	var mastery_line := _record_kill(fighter["id"], fighter.get("spared", false))
 	# The codex remembers the kind, and the highest level it was met at (PIX-188).
 	owner.progression.met[fighter["id"]] = maxi(int(owner.progression.met.get(fighter["id"], 0)), Bestiary.level_of(fighter))
 	if mastery_line != "":
@@ -68,7 +68,9 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 		if entry.is_empty() or entry["done"]:
 			continue
 		# A slime's small ones (PIX-489) don't count: a bounty would go three times as fast.
-		var counts: bool = (objective["kind"] == "kill" and objective["monsterId"] == fighter["id"] and not fighter.has("named") and not fighter.get("small", false)) \
+		# `also`: the others of the same people (a smuggler with a gun is one).
+		var wanted: bool = fighter["id"] == objective.get("monsterId", "") or fighter["id"] in objective.get("also", [])
+		var counts: bool = (objective["kind"] == "kill" and wanted and not fighter.has("named") and not fighter.get("small", false)) \
 			or (objective["kind"] == "hunt" and objective["named"] == fighter.get("named", ""))
 		if not counts:
 			continue
@@ -151,10 +153,11 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 
 
 ## Counts a kill of its kind (the codex's tally) and toward its family's
-## mastery; the slayer line when a tier is crossed. Fafnyr is no kill: he is
-## freed, and the codex says so in his words.
-func _record_kill(monster_id: String) -> String:
-	if monster_id == "dragon":
+## mastery; the slayer line when a tier is crossed. One that stood down
+## (`spared`) is no kill, nor is Fafnyr: he is freed, and the codex says so in
+## his words.
+func _record_kill(monster_id: String, spared := false) -> String:
+	if spared or monster_id == "dragon":
 		return ""
 	owner.progression.felled[monster_id] = int(owner.progression.felled.get(monster_id, 0)) + 1
 	var family := Bestiary.family_of(monster_id)
@@ -361,7 +364,9 @@ func fish(spot_id: String, night := false, storm := false) -> Dictionary:
 	var lines: Array[String] = []
 	var gains := Gains.none()
 	if not Gathering.fish_ready(owner.world, spot_id):
-		return {"message": Text.t("Nothing's biting here yet. Try again in a while, or somewhere else."), "lines": lines, "gains": gains}
+		# The day's clock moves as the hero does: who waited at the hole waited for good.
+		var back := DayNight.clock(Gathering.fish_back(owner.world, spot_id))
+		return {"message": Text.t("They've gone quiet here. Stretch your legs, or try other water: they'll bite again at %02d:%02d.") % [back.x, back.y], "lines": lines, "gains": gains}
 	var spot := Gathering.fishing_spot(spot_id)
 	var caught := Gathering.catch(owner.roll, spot, Gathering.rare_boost(night, storm))
 	var cm := Gathering.size(caught, owner.roll.call())

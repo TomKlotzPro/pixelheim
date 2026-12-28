@@ -3,6 +3,10 @@
 # through the rocks on it, and back again.
 carts-push | --map shafts --at 4,28 --walk d --keys e --wait 3 | map=shafts carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon
 carts-strike | --map shafts --at 4,28 --walk d --keys j --wait 3 | carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon combat
+# What a push does is said once, by the first cart one comes to; pushed
+# before that, never.
+carts-hint | --map shafts hints --wait 1.6 --lang en | map=shafts hint=cart | dungeon
+carts-hint-pushed | --map shafts --at 4,28 hints --walk d --keys e --wait 3 | hint=(?!.*cart).* carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon
 # A shot sends it from afar.
 carts-shot | --map shafts --role ranger --at 4,26 --walk d --keys j --wait 3 | carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon combat
 # Sent by one who stands on its rail: they are bowled over like anybody.

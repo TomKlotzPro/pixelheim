@@ -16,19 +16,28 @@
   "journal": {"text": "Press {key:journal} to open your journal.", "touch": "Open your journal from the Menu."},
   "forget": {"text": "Old Hessa at the shrine gives your points back: free once, then for gold."},
   "skill_full": {
-    "text": "All six keys are taken: put {skill} on one in Skills ({key:skills}).",
+    "text": "All six keys are taken: put {skill} on one in Skills (press {key:skills}).",
     "touch": "All six buttons are taken: put {skill} on one in Skills (Menu)."
   },
   "board": {
-    "text": "Face the notice board and press {key:interact} to fund the village's projects.",
-    "touch": "Face the notice board and tap the hand to fund the village's projects."
+    "text": "Face the projects board and press {key:interact} to fund what the village needs.",
+    "touch": "Face the projects board and tap the hand to fund what the village needs."
   },
   "bounty": {"text": "Kill a named monster and its bounty is yours."},
   "post": {"text": "Face the post box and press {key:interact} for the post.", "touch": "Face the post box and tap the hand for the post."},
   "turn": {"text": "Turn your phone sideways for more room."},
   "heal": {"text": "Hurt? Press {key:heal} to drink a potion.", "touch": "Hurt? Tap the potion to drink it."},
   "house": {"text": "Home: the barrel keeps your things, the bed gives more XP."},
+  "tide": {"text": "The sea comes and goes here: wait a little and the way opens."},
+  "way_back": {
+    "text": "Going back? The map (press {key:map}) takes you most of the way for free.",
+    "touch": "Going back? The map (Menu) takes you most of the way for free."
+  },
   "deed": {"text": "A business you own pays rent daily, and you pay a tenth less there."},
   "bank": {"text": "Banked gold earns a little daily and is safe when you fall."},
-  "lantern": {"text": "Dark out? Odo sells lanterns: carry one and it lights your way."}
+  "lantern": {"text": "Dark out? Odo sells lanterns: carry one and it lights your way."},
+  "cart": {
+    "text": "Push a cart with {key:interact} and it flattens whoever is on its rail. You too.",
+    "touch": "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
+  }
 }

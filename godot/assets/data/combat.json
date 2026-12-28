@@ -490,12 +490,12 @@
     {"id": "frost_night_2", "mapId": "frostgate", "x": 30, "y": 20, "species": "frost_wolf", "hours": "night"},
     {"id": "icecave_1", "mapId": "icecave", "x": 20, "y": 24, "species": "yeti"},
     {"id": "icecave_2", "mapId": "icecave", "x": 20, "y": 4, "species": "wendigo"},
-    {"id": "icecave_3", "mapId": "icecave", "x": 36, "y": 24, "species": "frost_mammoth"},
+    {"id": "icecave_3", "mapId": "icecave", "x": 36, "y": 24, "species": "frost_mammoth", "size": 2},
     {"id": "icecave_4", "mapId": "icecave", "x": 6, "y": 6, "species": "yeti"},
     {"id": "icecave_lake_1", "mapId": "icecave_lake", "x": 21, "y": 6, "species": "wendigo", "size": 2},
     {"id": "icecave_lake_2", "mapId": "icecave_lake", "x": 38, "y": 8, "species": "yeti", "size": 2},
     {"id": "icecave_lake_3", "mapId": "icecave_lake", "x": 23, "y": 23, "species": "frost_mammoth", "size": 1},
-    {"id": "icecave_glass_1", "mapId": "icecave_glass", "x": 16, "y": 15, "species": "wendigo", "size": 2},
+    {"id": "icecave_glass_1", "mapId": "icecave_glass", "x": 15, "y": 18, "species": "wendigo", "size": 1},
     {"id": "icecave_glass_2", "mapId": "icecave_glass", "x": 36, "y": 19, "species": "frost_mammoth", "size": 1},
     {"id": "road_1", "mapId": "mountain_road", "x": 8, "y": 20, "species": "wolf", "level": 13},
     {"id": "road_2", "mapId": "mountain_road", "x": 29, "y": 12, "species": "wyvern", "size": 2, "level": 13},
@@ -760,14 +760,14 @@
       "cells": 1.25
     },
     "shots": {
-      "about": "A foe that shoots (its kind's `shoots`): it holds where it has the hero within `cells` (feet to feet: never past a bow's or a staff's reach, so the hero can answer it) and in sight, out of the ring round them, and every `every` seconds tells a shot for `tell` seconds (a glow, and its line on the ground under clear warnings) and looses it at where the hero stands then: it flies at `speed` px a second, as far as its cells and two more, and strikes the hero it meets (Firebolt); closer than a bite it bites.",
+      "about": "A foe that shoots (its kind's `shoots`): it holds where it has the hero within `cells` (feet to feet: never past a bow's or a staff's reach, so the hero can answer it) and in sight, out of the ring round them and clear of the foes before it (Packs.aside), and every `every` seconds tells a shot for `tell` seconds (a glow, and its line on the ground under clear warnings) and looses it at where the hero stands then: it flies at `speed` px a second, as far as its cells and two more, and strikes the hero it meets (Firebolt); closer than a bite it bites.",
       "arrow": {"cells": 3.0, "every": 2.6, "tell": 0.5, "speed": 150},
       "ball": {"cells": 3.0, "every": 3.0, "tell": 0.6, "speed": 190},
       "flame": {"cells": 3.0, "every": 2.8, "tell": 0.5, "speed": 120}
     }
   },
   "tricks": {
-    "about": "PIX-489: a common foe's one trick, by monster id (Tricks, trick_brain.gd), so every fight reads differently; an elite of the kind has it besides its family's move (eliteMoves), a boss or a named monster never. Modest on purpose: a fight at the hero's level stays fair. `says` is the Bestiary's line once the hero has seen it. split: slain, it bursts into `count` small ones with `hp` of its health, `attack` of its bite and `xp`/`gold` of its pay each, which never split again. hitrun: it keeps `circle` cells off, and every `every` seconds - one of a pack at a time, `gap` seconds between two - crouches `crouch` seconds, darts in `dash` times as fast, bites after the bite's own tell, stays `linger` seconds and runs back out; a dart that hasn't bitten in `seconds` is given up. snatch: a bite that lands takes `share` of the gold carried, never more than `perLevel` coins a level of the foe, once; it runs `runs` seconds, and slain gives `back` times what it took. rise: slain, it lies a pile of bones for `seconds`, then stands once with `hp` of its health, unless the pile is struck. fade: struck `hits` times within `within` seconds, it shimmers `tell` seconds, can't be hit for `seconds`, and comes back beside the hero, where it holds its bite's tell `holds` seconds (the hero's time to turn); never within `every` seconds of the last. shell: every `every` seconds, the hero within `range` cells, it lifts its claws over `tell` seconds and holds them `seconds`: a blow from within `arc` degrees of its front lands for `front` of its damage, any other whole. PIX-617, every region a trick: charge: every `every` seconds, the hero `range` cells off, it stamps `tell` seconds over a band `width` wide down the way to them and `past` cells beyond, `length` cells at most, then rushes its length in `rush` seconds, biting whoever still stands in it for `power` of its bite, and stands winded `winded` seconds. swoop: every `every` seconds, the hero `range` cells off, it lifts off over `lift` seconds (no blow reaches it), a ring `radius` cells wide is marked where the hero stands and it glides over for `tell` seconds, lands, bites whoever is still in the ring for `power` of its bite and stays down `landed` seconds. regrow: below `below` of its health and unstruck for `wait` seconds, it stands and mends `share` of its health over `seconds`, unless a blow lands, it burns or it is poisoned; never within `every` seconds of the last. PIX-644: rally: every `every` seconds one of a pack waiting its turn (never the one pressing in) roars `tell` seconds (its war cry, a flexing arm over its head) while the pack within `reach` cells of it stops to hear it out, then the pack bites `power` times as hard for `seconds`, unless the hero strikes the loud one first; one loud one a pack at a time, and never a shooter rallied (a pack of bowmen shooting harder felled a hero who stood sooner): a loud bowman rallies the blades round it, its own arrows no harder, and a pack of bowmen alone never. burrow: every `every` seconds, the hero `range` cells off, it digs in over `dig` seconds, then a ring `radius` cells wide is marked behind the hero, where it will come up, and its mound runs there for `tell` seconds (no blow reaches it under the ground); it bursts up, bites whoever is still in the ring for `power` of its bite and stands `landed` seconds. PIX-646: a rise with `reach` stands only the last of its pack still at the hero within `reach` cells (a golem pack's rubble each took a swing while the rest bit, and felled a hero who stood sooner): the rest fall for good. volley: every `every` seconds, the hero `range` cells off and in its sight (never from within its bite), on its pack's turn, it reloads where it stands for `reload` seconds (a blow spoils it) while the guns of its pack within `reach` cells hold their fire (a pack's balls came together and the hero's grace took most of them, so a volley on its own beat made a pack deadlier), then a lane `width` wide is marked from it down the way to the hero and `past` cells beyond, `length` cells at most and short of a wall, for `tell` seconds while it takes aim; the volley strikes the whole lane for `power` of its bite, and it stands `winded` seconds with its gun empty, its next shot a whole `every` of its shot's away.",
+    "about": "PIX-489: a common foe's one trick, by monster id (Tricks, trick_brain.gd), so every fight reads differently; an elite of the kind has it besides its family's move (eliteMoves), a boss or a named monster never. Modest on purpose: a fight at the hero's level stays fair. `says` is the Bestiary's line once the hero has seen it. split: slain, it bursts into `count` small ones with `hp` of its health, `attack` of its bite and `xp`/`gold` of its pay each, which never split again. hitrun: it keeps `circle` cells off, and every `every` seconds - one of a pack at a time, `gap` seconds between two - crouches `crouch` seconds, darts in `dash` times as fast, bites after the bite's own tell, stays `linger` seconds and runs back out; a dart that hasn't bitten in `seconds` is given up. snatch: a bite that lands takes `share` of the gold carried, never more than `perLevel` coins a level of the foe, once; it runs `runs` seconds, and slain gives `back` times what it took. rise: slain, it lies a pile of bones for `seconds`, then stands once with `hp` of its health, unless the pile is struck. fade: struck `hits` times within `within` seconds, it shimmers `tell` seconds, can't be hit for `seconds`, and comes back beside the hero, where it holds its bite's tell `holds` seconds (the hero's time to turn); never within `every` seconds of the last. shell: every `every` seconds, the hero within `range` cells, it lifts its claws over `tell` seconds and holds them `seconds`: a blow from within `arc` degrees of its front lands for `front` of its damage, any other whole. PIX-617, every region a trick: charge: every `every` seconds, the hero `range` cells off, it stamps `tell` seconds over a band `width` wide down the way to them and `past` cells beyond, `length` cells at most, then rushes its length in `rush` seconds, biting whoever still stands in it for `power` of its bite, and stands winded `winded` seconds. swoop: every `every` seconds, the hero `range` cells off, it lifts off over `lift` seconds (no blow reaches it), a ring `radius` cells wide is marked where the hero stands and it glides over for `tell` seconds, lands, bites whoever is still in the ring for `power` of its bite and stays down `landed` seconds. regrow: below `below` of its health and unstruck for `wait` seconds, it stands and mends `share` of its health over `seconds`, unless a blow lands, it burns or it is poisoned; never within `every` seconds of the last. PIX-644: rally: every `every` seconds one of a pack waiting its turn (never the one pressing in) roars `tell` seconds (its war cry, a flexing arm over its head) while the pack within `reach` cells of it stops to hear it out, then the pack bites `power` times as hard for `seconds`, unless the hero strikes the loud one first; one loud one a pack at a time, and never a shooter rallied (a pack of bowmen shooting harder felled a hero who stood sooner): a loud bowman rallies the blades round it, its own arrows no harder, and a pack of bowmen alone never. burrow: every `every` seconds, the hero `range` cells off, it digs in over `dig` seconds, then a ring `radius` cells wide is marked behind the hero, where it will come up, and its mound runs there for `tell` seconds (no blow reaches it under the ground); it bursts up, bites whoever is still in the ring for `power` of its bite and stands `landed` seconds. PIX-646: a rise with `reach` stands only the last of its pack still at the hero within `reach` cells (a golem pack's rubble each took a swing while the rest bit, and felled a hero who stood sooner): the rest fall for good. volley: every `every` seconds, the hero `range` cells off and in its sight (never from within its bite), on its pack's turn, its guns clear of one another, it reloads where it stands for `reload` seconds (a blow spoils it) while the guns of its pack within `reach` cells hold their fire (a pack's balls came together and the hero's grace took most of them, so a volley on its own beat made a pack deadlier), then a lane `width` wide is marked from it down the way to the hero and `past` cells beyond, `length` cells at most and short of a wall, for `tell` seconds while it takes aim; the volley strikes the whole lane for `power` of its bite, and it stands `winded` seconds with its gun empty, its next shot a whole `every` of its shot's away.",
     "slime": {"trick": "split", "count": 2, "hp": 0.25, "attack": 0.6, "xp": 0.25, "gold": 0.25, "says": "Splits in two when slain."},
     "wolf": {
       "trick": "hitrun",
@@ -3910,6 +3910,7 @@
       "drop": "tams_ladle",
       "scale": 3,
       "tint": [0.7, 1.0, 1.1],
+      "guards": "seacave_grotto_2",
       "bites": false,
       "also": [
         {
@@ -4061,13 +4062,14 @@
       "where": "the Captain's Hall, three floors down the Greyhold Cellars",
       "notice": "",
       "seen": "The Hollow Captain rises from his chair. \"None pass. Not till Oskar comes home.\"",
+      "unheard": "The Hollow Captain hears the bell, not you. He won't listen to anyone while he can still lift that sword.",
       "yieldsAt": 0.3,
       "yields": {
         "lines": [
           "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)",
           "(You give him Maren's line.) \"Oskar isn't coming home. Stand down, Captain.\"",
           "(A breath fifty years long.) ...Then my watch is over. (He holds out Oskar's shield.) Take it to her. Tell her I kept it.",
-          "(Captain Hale lies down on the stone between his knights, and turns to dust.)"
+          "(Captain Hale sets his sword to the stone, between his knights, and turns to dust where he stands.)"
         ],
         "card": "Stood down",
         "line": "Captain Hale has laid down his watch."
@@ -4128,7 +4130,7 @@
       "yieldsAt": 0.1,
       "yields": {
         "lines": [
-          "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)",
+          "(Rimefang slumps round the lantern on its horn. It isn't growling. Its teeth are chattering.)",
           "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)"
         ],
         "card": "Warm at last",
@@ -4377,7 +4379,7 @@
       "drop": "lich_crown",
       "scale": 2,
       "tint": [1.4, 1.22, 0.62],
-      "hall": {"x": 41, "y": 8, "w": 11, "h": 4},
+      "hall": {"x": 37, "y": 8, "w": 16, "h": 9},
       "guards": "vault_5_3",
       "bites": false,
       "keepsGuard": true,

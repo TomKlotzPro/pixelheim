@@ -472,7 +472,7 @@ func _chase(to_player: Vector2, delta: float) -> void:
 		attack.tell_left -= delta
 		if attack.tell_left < 0:
 			attack.bite(to_player)
-	elif to_player.length() < stance.bite_tell(to_player) and attack.can_bite and named.get("bites", true) and (trick == null or trick.may_bite()):
+	elif (to_player.length() < stance.bite_tell(to_player) or route.bites_short()) and attack.can_bite and named.get("bites", true) and (trick == null or trick.may_bite()):
 		attack.tell_bite(to_player)
 
 
@@ -562,6 +562,11 @@ func enter(to: int) -> bool:
 		push_error("enemy %s: no way from %s to %s" % [fighter.get("id", ""), mode, EnemyState.name_of(to)])
 		return false
 	match state:
+		EnemyState.CAST:
+			# Told or let go: left set, a pack's volley or roar that held it took
+			# it for telling still, and never let it go (TrickBrain._let_go).
+			if brain != null:
+				brain.set(&"telling", "")
 		EnemyState.HOMEWARD:
 			route.solid_again()
 		EnemyState.PILE:

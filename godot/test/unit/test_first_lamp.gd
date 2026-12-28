@@ -49,6 +49,7 @@ func test_a_save_made_after_the_story_goes_on_from_what_it_did() -> void:
 	state.mark_seen(Vault.FIRST_WORD)
 	assert_eq(_next(state), "heirlooms")
 	assert_eq(_lead(state)["map_id"], Hunts.named("hollowmother")["mapId"], "down to the first of the kings' keepers")
+	assert_eq(MainQuest.next_step(state.progression, state.settlement, false)["id"], "hollow_king", "what the story can't go on without: the king himself")
 	state.progression.hunted.append("hollowmother")
 	state.post.bag.append("heir_cup")
 	assert_eq(_lead(state)["who"], Post.addressee(Post.piece("heir_cup")), "to whom the parcel is for")

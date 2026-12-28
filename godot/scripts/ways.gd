@@ -30,13 +30,14 @@ const KEPT_BOX := 3
 ## The door a hero at `at`, walking a straight `way` into the wall, has a
 ## shoulder over (PIX-434: a door is a cell wide and the hero's body nearly
 ## so; a few pixels to the side the wall caught them, the nameplate up and
-## nothing happening), or NOWHERE: a way on, or the house's shut door.
+## nothing happening), or NOWHERE: a way on, the house's shut door, or a gate
+## a cell wide under an arch drawn nearly two (Greyhold's).
 static func door_by_shoulder(map: MapData, at: Vector2, way: Vector2i, half_body: float) -> Vector2i:
 	var across := Vector2i(absi(way.y), absi(way.x))
 	var ahead := Vector2i((at / MapView.TILE).floor()) + way
 	for side: int in [0, -1, 1]:
 		var door := ahead + across * side
-		var is_door := map.portals.has(door) or (map.id == "town" and door == Town.house_door())
+		var is_door := map.portals.has(door) or (map.id == "town" and door == Town.house_door()) or Rampart.on_road(map.grid, door)
 		if is_door and absf((at - MapView.center(door)).dot(Vector2(across))) < MapView.TILE / 2.0 + half_body:
 			return door
 	return NOWHERE
@@ -190,6 +191,21 @@ static func goes_under(from: MapData, to: MapData) -> bool:
 ## somewhere): walking onto it, or E facing it, asks first.
 static func goes_down(map: MapData, cell: Vector2i) -> bool:
 	return map.portals.has(cell) and kind_of(map, cell) == "down"
+
+
+## Half the width of a stairwell as it is drawn, to its rim: more than its
+## cell's.
+const STEPS_WIDE := 14.0
+
+
+## The cell a hero at `at` stands on: a stairwell's from anywhere on its steps
+## (on their right end nothing happened).
+static func underfoot(map: MapData, at: Vector2) -> Vector2i:
+	var cell := Vector2i((at / MapView.TILE).floor())
+	for beside: Vector2i in [cell + Vector2i.LEFT, cell + Vector2i.RIGHT]:
+		if goes_down(map, beside) and absf(at.x - MapView.center(beside).x) < STEPS_WIDE:
+			return beside
+	return cell
 
 
 ## Whether the way at `cell` asks before it takes the hero (going_down): a way

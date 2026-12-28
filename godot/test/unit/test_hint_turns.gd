@@ -212,6 +212,16 @@ func test_the_board_tip_stays_by_the_board() -> void:
 	assert_false(hud.hints.hint_there("board"), "nor off the screen")
 
 
+## Each said only where it is of use: the way back from the inn the hero wakes
+## in, the wait for the tide on a floor the sea comes into.
+func test_the_way_back_and_the_tide_are_told_where_they_are_true() -> void:
+	for seen: Array in [["way_back", "town_inn", "seacave"], ["tide", "seacave_galleries", "shafts"]]:
+		world.map.id = seen[1]
+		assert_true(hud.hints.hint_there(seen[0]), "%s in %s" % [seen[0], seen[1]])
+		world.map.id = seen[2]
+		assert_false(hud.hints.hint_there(seen[0]), "%s in %s" % [seen[0], seen[2]])
+
+
 ## PIX-433: "Quest accepted" and the journal's hint stood as two boxes at
 ## once. The plate goes first and the hint's line waits until it has gone.
 func test_a_hint_is_a_line_of_the_log_and_waits_behind_the_plate() -> void:
@@ -223,6 +233,36 @@ func test_a_hint_is_a_line_of_the_log_and_waits_behind_the_plate() -> void:
 	assert_eq(chips.get_child_count(), 1, "its turn, the plate gone")
 	var line: String = (chips.get_child(0).get_child(0) as Label).text
 	assert_string_contains(line, Controls.say("{key:journal}"), "the player's own key")
+
+
+## What a place says of itself goes ahead of what was said before the hero came
+## in (the sea cave's warning waited 22 s behind a letter's thanks, its tide
+## long crossed), and what it put back is said in full after it.
+func test_a_place_speaks_before_what_followed_the_hero_in() -> void:
+	var said := func() -> String:
+		var lines := world.messages.log_box.get_children().filter(func(chip: Node) -> bool: return not chip.is_queued_for_deletion())
+		return ((lines[0] as Node).get_child(0) as Label).text if not lines.is_empty() else ""
+	world.messages.flash("Old Wenna sends Brin's best rope.")
+	world.messages.flash("A post box goes up on the square.")
+	world.map.id = "seacave"
+	world.messages.log_here("The Sea Cave, floor 1 of 3")
+	hud.hint("tide")
+	assert_false(world.messages.up(), "the thanks step aside")
+	assert_eq(said.call(), "The Sea Cave, floor 1 of 3")
+	var name_chip: Node = world.messages.log_box.get_child(0)
+	(name_chip.get_meta("fade") as Tween).custom_step(30.0)
+	assert_string_contains(said.call(), "sea comes and goes", "then what to do there")
+	assert_false(world.messages.up())
+	for chip: Node in world.messages.log_box.get_children():
+		if not chip.is_queued_for_deletion():
+			(chip.get_meta("fade") as Tween).custom_step(30.0)
+	assert_string_contains(world.messages.message_label.text, "Brin's best rope", "and the first of them again")
+	# What is said once they are there is an answer to something: at once.
+	world.messages.log_here("The Sea Cave, floor 2 of 3")
+	assert_false(world.messages.up())
+	world.messages.flash("The Hollow Captain hears the bell, not you.")
+	assert_string_contains(world.messages.message_label.text, "hears the bell", "E is answered at once")
+	assert_true(world.messages.up())
 
 
 ## PIX-446: the "Quest accepted" plate says what a quest pays in full.
@@ -240,8 +280,8 @@ func test_every_quest_accepted_plate_is_its_name_and_its_pay() -> void:
 			for quest: Dictionary in Quests.all():
 				var said := Quests.accepted(quest, true)
 				assert_false(String(quest["brief"]) in said, "%s (%s): its story is the journal's" % [quest["id"], lang])
-				assert_string_contains(said, String(quest["name"]) + Controls.say(" ({key:journal})."), "where it went, hints off or on")
-				assert_false(Controls.say(" ({key:journal})") in Quests.accepted(quest), "the hint seen: the name alone")
+				assert_string_contains(said, String(quest["name"]) + " " + Controls.say(Text.t("(press {key:journal})")) + ".", "where it went, hints off or on")
+				assert_false(Controls.say(Text.t("(press {key:journal})")) in Quests.accepted(quest), "the hint seen: the name alone")
 				if Quests.pay(quest) != "":
 					assert_string_contains(said, Quests.pay(quest), "%s (%s): its pay in full" % [quest["id"], lang])
 				var lines := _plate_lines(said)

@@ -74,6 +74,17 @@ static func see_through_material() -> ShaderMaterial:
 	return _see_through
 
 
+static var _hides: ShaderMaterial
+
+## As it, and whoever is behind stays out of sight: a gate walked under, a
+## figure of stone no wider than they are.
+static func hides_material() -> ShaderMaterial:
+	if _hides == null:
+		_hides = see_through_material().duplicate() as ShaderMaterial
+		_hides.set_shader_parameter("hides", true)
+	return _hides
+
+
 ## One of our own things' cloth in the wind, by its `sway` boxes: hung from the
 ## top of each (a third box and more go with the second), a hero behind it
 ## seen through it - but for a garland's: a string and a few flags hide
@@ -137,7 +148,7 @@ static func _still(motes: CPUParticles2D) -> CPUParticles2D:
 
 ## A box on `cell` (PIX-313's dressing): covering the middle of the bottom
 ## of the cell, as every prop's foot does (MapView.HAMLET_FOOT).
-static func block(view: MapView, cell: Vector2i) -> void:
+static func block(view: MapView, cell: Vector2i) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -147,3 +158,4 @@ static func block(view: MapView, cell: Vector2i) -> void:
 	body.position = Vector2(cell * TILE) + MapView.HAMLET_FOOT.get_center()
 	body.add_to_group("decor")
 	view.actors.add_child(body)
+	return body

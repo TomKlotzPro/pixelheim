@@ -412,6 +412,12 @@ func test_a_questions_footer_names_the_keys_that_answer() -> void:
 	add_child_autofree(box)
 	var words := PackedStringArray()
 	PlayBridge.words(box.hints, words)
+	for word: String in ["choose", "not yet"]:
+		assert_has(words, word)
+	assert_does_not_have(words, "answer", "E gives none while no answer is lit")
+	box._choose(1)
+	words.clear()
+	PlayBridge.words(box.hints, words)
 	for word: String in ["choose", "answer", "not yet"]:
 		assert_has(words, word)
 

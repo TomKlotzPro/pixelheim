@@ -144,10 +144,12 @@ func _draw_lanterns() -> void:
 	_lanterns.clear()
 	var spots := Bells.lanterns()
 	for i in spots.size():
-		var lantern := LampArt.five(i)
+		var lantern := LampArt.five(i, beat() == Bells.DAWN)
 		world.actors.add_child(lantern)
-		# Walked up to and faced, never walked through.
+		# Walked up to and faced, never walked through: a hero inside the post
+		# faced past it, and E lit nothing.
 		world.map.covered[spots[i]] = true
+		lantern.tree_exiting.connect(MapLayer.block(world.view, spots[i]).queue_free)
 		_lanterns.append(lantern)
 		if i in lit:
 			light(lantern, i)
@@ -294,6 +296,7 @@ func _land() -> void:
 	world.fx.appear(enemy)
 	Sound.play("dragon_roar")
 	world.camera_rig.shake(7.0, 0.9)
+	_show_landing()
 	enemy.notice()
 	# Once he is on the bar: the card stands clear of him.
 	world.hud.cards.title_card(String(spec["card"]), String(spec["cardLine"]))
@@ -307,6 +310,36 @@ func _land() -> void:
 	if not Bells.job("song", GameState.settlement.settlers, GameState.town_tier()).is_empty():
 		GameState.settlement.bard_song = true
 		_note("song", String(Bells.job("song", GameState.settlement.settlers, GameState.town_tier())["log"]))
+
+
+## How far round him the picture must reach to hold him whole, in world
+## pixels, how fast it gets there, and how long it stays.
+const WHOLE := 60.0
+const LOOK_S := 0.6
+const LANDED_S := 1.6
+
+
+## A hero up a street by the last roof saw a corner of him land: the camera
+## keeps between the two of them as he comes down, wherever they run, then is
+## theirs again.
+func _show_landing() -> void:
+	var rig := world.camera_rig
+	if rig.in_view(dragon.position, -WHOLE):
+		return
+	rig.follows = false
+	var from := rig.camera.global_position
+	var pixels := rig.camera.zoom.x * rig.stretch()
+	var look := rig.camera.create_tween()
+	look.tween_method(func(since: float) -> void:
+		if not is_instance_valid(dragon):
+			return
+		var between: Vector2 = (world.player.position + dragon.position) / 2.0 + Vector2(0, rig.frame_lift())
+		var way := 1.0 if GameState.settings.reduce_motion else smoothstep(0.0, LOOK_S, since)
+		rig.camera.global_position = (from.lerp(between, way) * pixels).round() / pixels, 0.0, LOOK_S + LANDED_S, LOOK_S + LANDED_S)
+	look.tween_callback(func() -> void:
+		# The dawn's scene has a camera of its own.
+		if not _dawning:
+			rig.take_back())
 
 
 ## A hero in town with the run home next begins the night where they stand,

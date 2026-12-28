@@ -1,7 +1,7 @@
 extends GutTest
 ## Whatever a player pastes into the saves screen's Save code: a PXH2 code
 ## lands, the raw JSON of a save too; a code or a save from before v5 says
-## it's from an older version (PIX-302: no migration until the beta), and
+## it's from an older version (PIX-302: from before v5), and
 ## anything else is refused.
 
 const FIXTURE := "res://test/fixtures/slots/slot_3.save"

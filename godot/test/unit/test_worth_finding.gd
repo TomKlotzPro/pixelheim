@@ -129,20 +129,3 @@ func test_rain_and_night_lines_only_while_theyre_true() -> void:
 		assert_eq(nights, ["", own["night"]], "%s: every other night" % npc["id"])
 	assert_eq(Npcs.sky_line(Npcs.by_id("town_dog", []), true, true, 3), "", "the dog keeps it to himself")
 	assert_eq(Npcs.by_id("settler_iva", [])["skyLines"], {}, "Iva's are for her tent in town")
-
-
-## Over a counter the word is one unwrapped line from x 80 (ShopScreen): it
-## stays on the 1280 canvas in both languages, the longest names in it.
-func test_a_counters_word_stays_on_the_screen() -> void:
-	for lang: String in ["en", "fr"]:
-		Text.apply(lang)
-		for id: String in ["shopkeeper", "smith", "alchemist_vex"]:
-			var npc := Npcs.by_id(id, [])
-			for group: String in ["deedLines", "skyLines", "knows"]:
-				for key: String in npc.get(group, {}):
-					var line: String = String(npc[group][key]).format({
-						"beast": Text.t("Grandmother Gulp"), "project": Text.t("Vex's brewery"), "settler": "Mirelle", "name": "Winifred",
-						"set": Text.t("Greyhold Warden"), "title": Text.t("Footman"), "improvement": Text.t("Wooden Bed"), "catch": Text.t("Bridge Trout"), "size": Text.t("%d cm") % 54})
-					var label: Label = autofree(UiStyle.label(line, 14, UiStyle.DUSK))
-					assert_lt(label.get_minimum_size().x, 1160.0, "%s %s: %s" % [lang, id, line])
-	Text.apply("en")

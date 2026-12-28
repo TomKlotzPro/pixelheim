@@ -244,7 +244,7 @@ func _process(delta: float) -> void:
 	hud.arrow.update_arrow()
 	hud.update_clock()
 	stage.watch_chapters(delta)
-	var cell := Vector2i((player.position / TILE).floor())
+	var cell := Ways.underfoot(map, player.position)
 	# In a feature's shallows the hero wades (PIX-548): by where they stand
 	# now, an arrival in them too.
 	Wading.tread(player, player.sprite, view.data.shallows.has(cell), view.data.shallows_lip)
@@ -294,7 +294,8 @@ func load_map(map_id: String) -> MapData:
 	var loaded := MapData.load_tiered(map_id, Town.done_projects(GameState.settlement), int(GameState.settlement.house.get("tier", 1)))
 	# A region dungeon's shortcut stands open once its boss is down (PIX-255),
 	# and under the Hollow King the lower stair to today's deep (PIX-643).
-	Depths.open_shortcut(loaded, GameState.progression.hunted)
+	if Depths.open_shortcut(loaded, GameState.progression.hunted):
+		Depths.open_way_out(loaded, Depths.way_out_cell(loaded, Hunts.lair(Hunts.named(Depths.shortcut_on(map_id)["boss"]))))
 	open_lower(loaded)
 	return loaded
 

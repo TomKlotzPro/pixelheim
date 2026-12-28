@@ -140,7 +140,7 @@ func _process(delta: float) -> void:
 	# Its name is on the bar: not over its head as well.
 	var foe: Enemy = target as Enemy if is_instance_valid(target) else null
 	if foe != null and foe.drawing != null and foe.drawing.name_plate != null:
-		foe.drawing.name_plate.visible = not _live()
+		foe.drawing.name_plate.visible = not _live() and not foe.dying
 	var now := _health()
 	if now < share:
 		hold = GHOST_HOLD

@@ -32,7 +32,9 @@ LONG_MS with what the browser did for the game in it (`did`: calls and the
 ms inside them by kind - `shader` with the shaders compiled, `programs`
 linked, `audio` buffers made and their seconds, `audioCopy`, `texture`
 uploads, `readPixels`, `save`, `fetched` files, `memoryGrown`); `between`
-is the page's own work since the frame before (a pack landing). `--export`
+is the page's own work since the frame before (a pack landing). What the game
+copies (a hero's code from Saves, the pause menu's "Report a problem") is kept:
+`look` puts it in copied.txt beside its picture and says so. `--export`
 plays another build's export (main's beside a branch's), `--kbps` holds the
 page's downloads back so the audio packs land mid-play.
 Needs the export (with the private art copied in) and Playwright for Python
@@ -142,6 +144,8 @@ window.pixelheimArgs = %s;
   timed(window.AudioBuffer && AudioBuffer.prototype, "copyToChannel", "audioCopy");
   timed(window.IDBObjectStore && IDBObjectStore.prototype, "put", "save");
   timed(WebAssembly.Memory.prototype, "grow", "memoryGrown");
+  // What the game copied last: a hero's code, a problem's note (`look` puts it in a file).
+  if (navigator.clipboard) navigator.clipboard.writeText = (text) => Promise.resolve(void (play.copied = text));
   const fetched = window.fetch.bind(window);
   window.fetch = (...args) => fetched(...args).then((answer) => {
     note("fetched", 0, String(args[0] && args[0].url || args[0]).split("/").pop());
@@ -484,8 +488,12 @@ class Session:
                 counted[line] = counted.get(line, 0) + 1
             self.said = []
             webgl, self.webgl = self.webgl, 0
+            copied = self.page.evaluate("window.pixelheimPlay.copied")
+            if copied:
+                with open(os.path.join(folder, "copied.txt"), "w") as file:
+                    file.write(copied)
             return {"shot": shot, **self.state(), "errors": [line if n == 1 else "%s (x%d)" % (line, n) for line, n in counted.items()],
-                    "webgl": webgl}
+                    "webgl": webgl, **({"copied": os.path.abspath(file.name)} if copied else {})}
         if command == "hello":  # `start`'s: whose session it is (the pid every answer carries)
             return {}
         if command == "stop":

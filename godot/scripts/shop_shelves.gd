@@ -8,9 +8,13 @@ extends RefCounted
 
 ## What stands two deep on a shelf.
 const PILED := ["bread", "cheese_wheel", "dried_meat"]
-## Where the hero stands on the last board, between its goods and the cat.
+## Where the hero stands, on the shelves' foot before the last board: on it,
+## they hid the label hanging over them.
 const TRIES := 134.0
 const TRIES_LARGE := 146.0
+const FOOT := 203.0
+## How far round the shelves' dots a press still turns them.
+const DOTS := 20.0
 const CAT_S := 0.45
 const BREW_S := 0.18
 
@@ -58,8 +62,10 @@ func lay() -> void:
 			page.loop(on, "shop/loop_%s%d" % ["large_" if _large != "" else "", lines], at.x, at.y)
 			off_shelf = Vector2(at.x + float(m["good"]["edge"]), _board_of(place) + 1)
 	if pages > 1:
+		var middle: Array = m["pips"]["middle"]
 		for index in pages:
-			on.add_child(page.stamp("shop/pip_on" if index == shelf else "shop/pip", float(m["pips"]["middle"][0]) + roundf((index - (pages - 1) / 2.0) * float(m["pips"]["step"])), m["pips"]["middle"][1]))
+			on.add_child(page.stamp("shop/pip_on" if index == shelf else "shop/pip", float(middle[0]) + roundf((index - (pages - 1) / 2.0) * float(m["pips"]["step"])), middle[1]))
+		on.add_child(page.stamp("shared/more", float(middle[0]) + roundf((pages + 1) / 2.0 * float(m["pips"]["step"])) + 2.0, middle[1]))
 	_cat(on)
 	if not page.resting and not page.rows.is_empty():
 		var row := page.rows[page.selected]
@@ -88,13 +94,19 @@ func good_at(at: Vector2) -> int:
 	return -1
 
 
-## The hero on the last board, beside the cat, in the chosen piece.
+## Whether the art pixel `at` is on the dots of shelves that have more pages.
+func on_dots(at: Vector2) -> bool:
+	var m: Dictionary = page.marks["shelves"]
+	return wares.size() > int(m["goods"]) and Vector2(m["pips"]["middle"][0], m["pips"]["middle"][1]).distance_to(at) < DOTS
+
+
+## The hero before the last board, by the cat, in the chosen piece.
 func _try_on(on: Control, item_id: String) -> void:
 	var slot := String(Catalog.item(item_id).get("slot", ""))
 	if slot == "":
 		return
 	var look := GameState.upkeep.hero_art({slot: item_id})
-	var at := Vector2(TRIES_LARGE if _large != "" else TRIES, page.marks["shelves"]["boards"][2])
+	var at := Vector2(TRIES_LARGE if _large != "" else TRIES, FOOT)
 	on.add_child(page.stamp("shop/shade", at.x, at.y))
 	var hero := AnimatedSprite2D.new()
 	hero.sprite_frames = Figures.frames(look)
@@ -208,9 +220,9 @@ func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> in
 static func _foot_of(picture: Texture2D) -> int:
 	if picture == null:
 		return 0
-	if not _feet.has(picture.get_rid()):
-		_feet[picture.get_rid()] = picture.get_image().get_used_rect().end.y
-	return _feet[picture.get_rid()]
+	if not _feet.has(picture):
+		_feet[picture] = picture.get_image().get_used_rect().end.y
+	return _feet[picture]
 
 
 ## `text` on a strip `room` wide: a line, or two, the second ending in an

@@ -73,3 +73,17 @@ func test_a_translated_skill_keeps_its_icon() -> void:
 	assert_eq(ItemIcons.skill_look(name), ItemIcons.skill_look("Power Strike"))
 	assert_ne(String(ItemIcons.skill_look(name)["hit"]), "")
 	Text.apply("en")
+
+
+## The icons lie on one sheet, which has one RID: kept by it, eight things too
+## dear for the hero were eight sketches of the first, and all stood on the
+## shelf at the first one's foot.
+func test_each_icon_is_sketched_and_stood_by_itself() -> void:
+	var hammer := ItemIcons.texture("war_hammer")
+	var bow := ItemIcons.texture("thornwood_bow")
+	assert_ne(SkillsScreen.pencilled(hammer, "far").get_image().get_data(), SkillsScreen.pencilled(bow, "far").get_image().get_data(), "a sketch each")
+	assert_same(SkillsScreen.pencilled(hammer, "far"), SkillsScreen.pencilled(hammer, "far"), "drawn once")
+	for item: String in ["war_hammer", "elixir", "leather_cap", "bread"]:
+		var icon := ItemIcons.texture(item)
+		if icon != null:
+			assert_eq(ShopShelves._foot_of(icon), icon.get_image().get_used_rect().end.y, item)

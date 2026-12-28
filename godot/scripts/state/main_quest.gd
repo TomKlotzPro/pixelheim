@@ -125,11 +125,12 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 	return false
 
 
-## The step to do next, or {} when the story is done.
-static func next_step(progression: ProgressionState, settlement: SettlementState) -> Dictionary:
+## The step to do next, or {} when the story is done; without `errands`, the
+## next the story can't go on without.
+static func next_step(progression: ProgressionState, settlement: SettlementState, errands := true) -> Dictionary:
 	var all := steps()
 	for index in range(_furthest(all, progression, settlement) + 1, all.size()):
-		if not is_met(all[index], progression, settlement):
+		if (errands or not all[index].get("optional", false)) and not is_met(all[index], progression, settlement):
 			return all[index]
 	return {}
 

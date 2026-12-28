@@ -32,7 +32,7 @@ const FOLLOW := 16.0
 const NOTE_GAP := 14.0
 ## The note's width with Large text on, which would run off the foot in the
 ## planks' own.
-const NOTE_LARGE := 560.0
+const NOTE_LARGE := 700.0
 ## The version, at the foot.
 const FOOT_Y := 684.0
 const Options := preload("res://scripts/options_screen.gd")
@@ -64,8 +64,9 @@ var footer: Label
 var shine: ColorRect
 ## The note pinned under the menu (PIX-303, PIX-316) and its words, unseen
 ## until it has some; and what they are about, for the harness's report: slot
-## (the slot in hand), full (New Game with no slot free) or private (a
-## browser that keeps no saves: PIX-200).
+## (the slot in hand), full (New Game with no slot free), ask (New Game where
+## the only empty slot keeps a deleted hero) or private (a browser that keeps
+## no saves: PIX-200).
 var slip: PanelContainer
 var note: Label
 var said := ""
@@ -93,6 +94,7 @@ func _open() -> void:
 	Sound.extras.clear()
 	# A full screen: the HUD steps aside under it (PIX-346).
 	_put_hud_aside()
+	GameState.take_up()
 	picture = TitlePicture.new()
 	var flags := HarnessFlags.given()
 	picture.told = flags.has("told") or (not GameState.standing_in and MainQuest.next_step(GameState.progression, GameState.settlement).is_empty())
@@ -233,16 +235,7 @@ func _card() -> void:
 	menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(menu)
 	version = ChangelogScreen.releases()[0]["version"]
-	if not GameState.standing_in:
-		# The hero in hand, as a save holds them (under the opening's village
-		# the sections hold another: GameState.stage_opening).
-		var hero: Dictionary = GameState.to_dict()["hero"]
-		options.append({"label": continues(hero["name"], int(hero["level"])), "action": _continue})
-	options.append({"label": "New Game", "action": _new_game})
-	options.append({"label": "Saves", "action": _saves})
-	options.append({"label": "Options", "action": _options})
-	options.append({"label": "What's new", "action": _whats_new})
-	_draw_menu()
+	_offer()
 	# The note pinned under the menu, for a word the title has to say.
 	note = Layout.wrapped(UiStyle.label("", UiStyle.reading(13), UiStyle.INK), (NOTE_LARGE if GameState.settings.large_text else PLANK_WIDTH) - 40.0)
 	slip = PanelContainer.new()
@@ -273,6 +266,21 @@ func _card() -> void:
 			_whats_new()
 	)
 	add_child(footer)
+
+
+## The menu's lines, Continue first while there's a hero in hand.
+func _offer() -> void:
+	options.clear()
+	if not GameState.standing_in:
+		# The hero in hand, as a save holds them (under the opening's village
+		# the sections hold another: GameState.stage_opening).
+		var hero: Dictionary = GameState.to_dict()["hero"]
+		options.append({"label": continues(hero["name"], int(hero["level"])), "action": _continue})
+	options.append({"label": "New Game", "action": _new_game})
+	options.append({"label": "Saves", "action": _saves})
+	options.append({"label": "Options", "action": _options})
+	options.append({"label": "What's new", "action": _whats_new})
+	_draw_menu()
 
 
 ## Continue, naming the hero: with their level, without it when their name is
@@ -347,6 +355,9 @@ func _point(index: int) -> void:
 ## The choice moved to `index`, heard as the pages' pen tick.
 func _choose(index: int) -> void:
 	selected = index
+	# A question is asked of the line it was asked on.
+	if said == "ask":
+		_unsay()
 	Sound.play("ui_tick")
 	_show_choice()
 
@@ -390,6 +401,12 @@ func _say(kind: String, text: String) -> void:
 	slip.reset_size()
 
 
+## The note taken down, what it said being no longer so.
+func _unsay() -> void:
+	said = ""
+	slip.visible = false
+
+
 ## The hero in hand is played: the world is built round them (none stands
 ## behind the title).
 func _continue() -> void:
@@ -399,12 +416,20 @@ func _continue() -> void:
 
 ## New Game: the opening (PIX-31), skippable, then hero creation.
 ## It's the one way to a new hero (PIX-316), and it never writes over one:
-## with every slot holding a save, it says so and starts nothing.
+## with every slot holding a save, it says so and starts nothing; where the
+## only empty one keeps a deleted hero, it asks, and a second New Game goes on.
 func _new_game() -> void:
 	if not GameState.room_for_hero():
 		Sound.play("ui_deny")
 		_say("full", "Every slot holds a save. Delete one in Saves to start a new hero.")
 		return
+	var waiting := GameState.slots.deleted(GameState.free_slot())
+	if not waiting.is_empty() and said != "ask":
+		Sound.play("ui_deny")
+		_say("ask", "%s %s" % [SavesScreen.last_room(waiting["name"]), Text.t("New Game again to go on.")])
+		return
+	if said == "ask":
+		_unsay()
 	# The opening is played in the world's own places (PIX-575), so the
 	# world is built now, the first time it is asked for.
 	if world != null and world.view == null:
@@ -446,6 +471,20 @@ func _saves() -> void:
 	var screen := preload("res://scripts/saves_screen.gd").new()
 	screen.on_play_current = _continue
 	open_over(screen, _bottom())
+	screen.tree_exited.connect(_back_from_saves)
+
+
+## Who Continue plays may have been deleted there, brought back or pasted in,
+## and what the note said of a slot may be so no more.
+func _back_from_saves() -> void:
+	if not is_inside_tree():
+		return
+	if said != "private":
+		_unsay()
+	GameState.take_up()
+	_offer()
+	selected = options.size() - 3
+	_show_choice()
 
 
 ## Every release's notes, over the title (Esc hands back).

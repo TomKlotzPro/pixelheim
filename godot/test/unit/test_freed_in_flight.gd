@@ -181,7 +181,17 @@ func test_a_named_foe_standing_down_holds_the_ways_until_it_is_paid() -> void:
 	var foe := Foe.new()
 	foe.dying = true  # as EnemyWounds.stand_down leaves it
 	world.add_child(foe)
+	# One that followed it into the fight: a mammoth stamped on the hero
+	# through Rimefang's last words.
+	var other := Enemy.new()
+	other.fighter = Bestiary.spawn("wolf", false)
+	add_child_autofree(other)
+	other.set_physics_process(false)
+	other.add_to_group("mobs")
+	other.hunting = true
+	other.enter(EnemyState.CHASE)
 	foes.stood_down(foe)
+	assert_eq(other.mode, "homeward", "whoever hunted beside it goes home")
 	assert_eq(foes.yielding, foe, "a fallen hero's waking waits on it")
 	assert_eq(foes.boss_hunting(), foe, "and no door opens: it would free him unpaid")
 	foe.free()

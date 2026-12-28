@@ -41,6 +41,22 @@ func test_garricks_chain_ends_in_the_black_ingot() -> void:
 	assert_eq(int(state.pack.items.get("black_ingot", 0)), 1, "the relic stays")
 
 
+## Down the shafts before a word with Garrick: he doesn't send the hero after
+## the Warden they have just come up from, nor say that something is down there.
+func test_garrick_knows_the_warden_is_down() -> void:
+	state.spoils.defeat_monster(Hunts.fighter("seam_warden"), "shafts", "", 7)
+	state.questing.resolve_quests("mines_garrick")
+	for i in 4:
+		state.spoils.defeat_monster(Bestiary.spawn("goblin_digger"), "shafts", "", 7)
+	var crew: Dictionary = state.questing.quest_to_hand_in("mines_garrick")
+	assert_string_contains(crew["completed"], "something is guarding it", "while it is")
+	assert_false("guarding" in Quests.thanks(crew, state.progression.hunted), "and not once it's down")
+	state.questing.resolve_quests("mines_garrick")
+	assert_eq(state.questing.quest_to_hand_in("mines_garrick")["id"], "garrick_seam", "handed in at the first word")
+	assert_string_contains(state.questing.resolve_quests("mines_garrick"), "Quest complete")
+	assert_true(state.progression.quests["garrick_seam"]["done"])
+
+
 func test_pells_canary_waits_in_a_chest() -> void:
 	# In the west gallery, the shafts' second floor (PIX-255).
 	var chest: Array = Interactables.chests_on("shafts_gallery").filter(func(c: Dictionary) -> bool: return c["id"] == "shafts_canary")
@@ -55,3 +71,12 @@ func test_the_plate_is_forged_from_the_seam() -> void:
 		assert_eq(recipes.size(), 1, item_id)
 		assert_true("blackiron_ore" in recipes[0]["needs"], "%s needs blackiron ore" % item_id)
 	assert_false(Economy.material_sources("blackiron_ore").is_empty())
+
+
+## The village's lawn showed at the huts' feet, bright on the ash.
+func test_the_huts_stand_on_the_valleys_ash() -> void:
+	var map := MapData.load_by_id("blackiron")
+	for cell: Vector2i in map.grid:
+		var tile: String = map.grid[cell]
+		if tile.begins_with("roof") or tile == "door_shut":
+			assert_eq(PunyTerrain.toned_as(tile, map.region_at(cell)), "ash", "%s: %s" % [cell, tile])

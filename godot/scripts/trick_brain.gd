@@ -731,6 +731,7 @@ func _charge(delta: float) -> void:
 		world.fx.dust(at)
 		var tell := float(trick["tell"])
 		_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _rush)
+		Telegraph.over(_mark, enemy)
 		if not GameState.settings.reduce_motion:
 			_pose = enemy.sprite.create_tween().set_loops(2)
 			_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale * STAMP, tell * 0.15).set_ease(Tween.EASE_OUT)
@@ -1176,7 +1177,9 @@ func _volley(delta: float) -> void:
 				return
 			var at := enemy.global_position
 			var hero: Vector2 = enemy.attack.target().global_position
-			if not Packs.shot_clear(world.map, Packs.cell_of(at), Packs.cell_of(hero)):
+			# Its guns hold where they stand for it: not while they are in a lump.
+			if not Packs.shot_clear(world.map, Packs.cell_of(at), Packs.cell_of(hero)) \
+					or ([enemy] + _pack(true)).any(func(gun: Enemy) -> bool: return gun.attack.aside(hero - gun.global_position) != Vector2.ZERO):
 				world.foes.end_turn(enemy, 0.0)
 				return
 			state = "reload"
@@ -1227,6 +1230,7 @@ func _take_aim() -> void:
 	_pose = sprite.create_tween()
 	_pose.tween_method(Juice.heats(sprite), 0.0, 1.0, tell)
 	_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _fire)
+	Telegraph.over(_mark, enemy)
 
 
 ## The lane struck: the volley down all of it, with smoke at the

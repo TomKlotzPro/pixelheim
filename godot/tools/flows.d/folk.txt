@@ -22,7 +22,7 @@ saltmere-ashes | --map saltmere --town-tier 0 talk | map=saltmere open=dialogue_
 # in the Hamlet her house stands again and she says it short, two lines, then asks for the relics (PIX-689).
 # The plate after it is one short line, five words and the journal's key,
 # in English and French (PIX-471: it was four lines over the village).
-talk | --map town talk --keys e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
+talk | --map town talk --keys e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+ \S+\)\. | town story
 # A conversation left with Esc, a real key press (PIX-131).
 # Esc on the last line counts as heard (PIX-676): Maren's letters are taken and the story moves on.
 leave | --map town talk --keys e,e,esc | open=none letters=4 next=ask_sela | town story

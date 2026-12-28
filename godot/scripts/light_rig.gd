@@ -38,6 +38,8 @@ const ROOM_GLOW := 0.7
 ## The light now and how dark it is (0 by day, 1 at night).
 var light := Color.WHITE
 var dark := 0.0
+## The light that comes down in shafts between the trees (atmosphere.gdshader).
+var shaft := Color.BLACK
 ## How dark the hour is by itself, before the rain's and the storm's clouds
 ## dim it (PIX-545: a storm's day is over LANTERN_DARK, and its lightning
 ## rimmed everything at noon).
@@ -265,6 +267,12 @@ static func sun_rim(strength: float) -> float:
 	return smoothstep(0.0, 0.5, strength) if rim_on else 0.0
 
 
+## The rim of the sky over the burning village, on the Night of Ash: as strong
+## as its red is over `map`, gone as its dawn greys.
+func ash_rim(map: MapData) -> float:
+	return rim_strength(dark) * ash_night(map) * (1.0 - ash_dawn)
+
+
 ## The moon's rim (PIX-545), as the shaders make it of `light_rim` and the
 ## sun's w: a clear night's under the sky, none through cloud, underground,
 ## indoors or through the Night of Ash's smoke.
@@ -346,6 +354,23 @@ static func soft_noise() -> NoiseTexture2D:
 	texture.seamless = true
 	texture.noise = puffs
 	return texture
+
+
+## The shafts of light between the trees: how much a high sun's
+## brighten what they cross, a low one's, amber, and the moon's.
+const SHAFT_HIGH := Color(0.95, 0.8, 0.22)
+const SHAFT_LOW := Color(1.75, 1.05, 0.14)
+const SHAFT_MOON := Color(0.47, 0.85, 1.24)
+
+
+## The shafts' light between the trees, by the shadows the sun casts
+## (DayNight.sun) or the moon (moon_cast): the lower the sun, the longer its
+## way through the air.
+static func shaft_light(cast: Vector3, by_moon: bool) -> Color:
+	if by_moon:
+		return SHAFT_MOON * cast.z
+	var low := clampf(inverse_lerp(DayNight.SHADOW_NOON, 1.0, Vector2(cast.x, cast.y).length()), 0.0, 1.0)
+	return SHAFT_HIGH.lerp(SHAFT_LOW, low) * cast.z
 
 
 ## How far from the village's walls its fire still reddens the sky, in cells.
@@ -492,11 +517,13 @@ func _process(delta: float) -> void:
 	var moonlight := moon(world.map, dark, overcast)
 	var cast := sun if sun.z > 0.0 else DayNight.moon_cast(moon(world.map, dark, 0.0))
 	RenderingServer.global_shader_parameter_set("sun", Vector4(cast.x, cast.y, cast.z * (1.0 - overcast), moonlight))
+	shaft = shaft_light(cast, sun.z <= 0.0) * (1.0 - overcast)
 	# The lamps and the lantern shape the art, with Light relief on (PIX-528).
 	RenderingServer.global_shader_parameter_set("relief", relief_strength())
 	# And rim what stands on its side facing them, in the dark (PIX-531).
 	RenderingServer.global_shader_parameter_set("light_rim", rim_strength(dark))
 	RenderingServer.global_shader_parameter_set("sun_rim", sun_rim(sun.z * (1.0 - overcast)))
+	RenderingServer.global_shader_parameter_set("ash_rim", ash_rim(world.map))
 	var still: bool = GameState.settings.reduce_motion
 	_warm.visible = _warm_frames > 0
 	if _warm.visible and is_instance_valid(lantern):

@@ -338,7 +338,8 @@ static func dress(map: MapData) -> MapData:
 	# The watch's bells hung on a planned floor (WatchBells).
 	for bell: Dictionary in entry.get("bells", []):
 		map.grid[_cell(bell)] = "bell"
-	# What is pinned to its walls to be read (the cellars' duty roster).
+	# What is to be read or looked at there (the cellars' duty roster, the
+	# galleries' shining pool).
 	for pinned: Dictionary in entry.get("notes", []):
 		map.notes[_cell(pinned)] = String(pinned["note"])
 	var ways := stairs(map.id)
@@ -475,12 +476,14 @@ static func open_shortcut(map: MapData, hunted: Array) -> bool:
 ## shortcut or the door stands within WAY_OUT_NEAR of it, else the open
 ## floor nearest where it fell (that cell first, then out to WAY_OUT_REACH),
 ## never a portal, nor `avoid` (where the hero stands: a way out opens to
-## be stepped onto).
+## be stepped onto); one with nothing standing beside or before it first, its
+## stair two cells wide (a boulder below it hid its foot).
 static func way_out_cell(map: MapData, fell: Vector2i, avoid := NOWHERE) -> Vector2i:
 	var door := shortcut_on(map.id)
 	if door.is_empty() or fell == NOWHERE or Vector2(fell).distance_to(Vector2(door["cell"])) <= WAY_OUT_NEAR:
 		return NOWHERE
 	var best := NOWHERE
+	var best_off := INF
 	var bed: Dictionary = floor_of(map.id).get("bed", {})
 	var slept_on := Rect2i() if bed.is_empty() else Rect2i(int(bed["x"]), int(bed["y"]), int(bed["w"]), int(bed["h"]))
 	for dy in range(-WAY_OUT_REACH, WAY_OUT_REACH + 1):
@@ -490,14 +493,19 @@ static func way_out_cell(map: MapData, fell: Vector2i, avoid := NOWHERE) -> Vect
 				continue
 			if String(map.grid.get(cell, "")) not in ["floor", "ice", "stone"]:
 				continue
-			if best == NOWHERE or fell.distance_squared_to(cell) < fell.distance_squared_to(best):
+			var off := Vector2(fell).distance_to(Vector2(cell))
+			if not [Vector2i.LEFT, Vector2i.RIGHT, Vector2i(-1, 1), Vector2i.DOWN, Vector2i(1, 1)].all(func(by: Vector2i) -> bool: return map.is_walkable(cell + by)):
+				off += 2.0 * WAY_OUT_REACH
+			if off < best_off:
 				best = cell
+				best_off = off
 	return best
 
 
 ## A way out opened at `cell` (way_out_cell): a stair up, straight out to
-## the dungeon's way in as the shortcut is. Only for this visit: the floor
-## is laid afresh on the next, its door in the rock standing open.
+## the dungeon's way in as the shortcut is. Where the boss fell on the visit
+## it falls, by its lair on every later one (World.load_map): it was gone for
+## whoever went a floor up and came back.
 static func open_way_out(map: MapData, cell: Vector2i) -> void:
 	var door := shortcut_on(map.id)
 	if door.is_empty() or cell == NOWHERE:

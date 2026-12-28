@@ -757,7 +757,7 @@ msgid "Dry as a sermon. A night at the inn or in your own bed and it's brimming 
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Duelist's Ring"
+msgid "Duellist's Ring"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1625,7 +1625,7 @@ msgid "Rolls beautifully downhill."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Rot scholar. Frail, patient, and everything they touch keeps dying."
+msgid "Rot scholar. Frail, patient, and never in a hurry."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4233,6 +4233,10 @@ msgid "Every interior doubled: your house is a real home now, and the shops have
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every light now draws the edge of what it touches in its own colour: gold by the fire, silver under the moon, a thin line that turns with the sun and moves with the flames"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every line of the game read again in both languages, and over three hundred put right"
 msgstr ""
 
@@ -4805,6 +4809,10 @@ msgid "From the road, the village has its street lamps: small ones, lit one by o
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "From this version on, your saves will open in every one that follows"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Fronts of Their Own"
 msgstr ""
 
@@ -5273,6 +5281,10 @@ msgid "In the Mirefen, the narrow tips of four pools are now marsh you can walk 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In the Whispering Forest and the Deepwood, the sun and the moon come down between the trees in long shafts"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In the browser the game plays in one tab at a time, so an old tab can't write over a newer hero: a second tab says so and starts once the first is closed, and the browser is asked to keep your saves"
 msgstr ""
 
@@ -5286,6 +5298,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In the endings the villagers stand where they live again, instead of all in the town's corner"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In the sea cave, water you can wade is clear to its bed, and water that bars the way is dark and foams. In the mine, an arrow shows where a cart will go before you push it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5762,6 +5778,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Maren's letters fit in one line"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Maren's letters give experience to whoever carries them, smugglers of every kind count for Wenna, and \"Too heavy\" stays beside your purse for as long as your pack slows you down"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6326,6 +6346,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the map, one click chooses and the next one travels. What can't be undone asks first, and a hero you deleted can be brought back"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8849,6 +8873,10 @@ msgid "The gold in the deepest vault is the colour of gold again. It had been lo
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The great fights are fairer and livelier: what is about to strike shows even under a great foe, and standing against it is no longer a shelter. The Hollow King walks the whole of his hall"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The great foes are drawn again: faces that mean it, steps that grip the ground, blows that land with all their weight. The others look at you from under a hood or a brow, and every pack of wolves has its leader"
 msgstr ""
 
@@ -9761,6 +9789,10 @@ msgid "Timber and Plaster"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "To Each Light Its Colour"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "To move a hero to another machine, use Copy mine here and Save code there"
 msgstr ""
 
@@ -10034,6 +10066,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Walking from one region into the next no longer hitches: the worst frame into the Deepwood falls from about 22 ms to 10"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Walking from one region to the next no longer loses the numbers over your blows, nor the sight of you behind the trees"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10501,7 +10537,7 @@ msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oska
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(Captain Hale lies down on the stone between his knights, and turns to dust.)"
+msgid "(Captain Hale sets his sword to the stone, between his knights, and turns to dust where he stands.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10513,7 +10549,7 @@ msgid "(He settles down on his gold, every piece of it. For once he isn't counti
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
+msgid "(Rimefang slumps round the lantern on its horn. It isn't growling. Its teeth are chattering.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12253,6 +12289,10 @@ msgid "The Drowned Knight points, and the bog reaches for you!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The Hollow Captain hears the bell, not you. He won't listen to anyone while he can still lift that sword."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The Hollow Captain raises Oskar's shield - \"Hold the line!\""
 msgstr ""
 
@@ -13141,6 +13181,10 @@ msgid "A door of black iron in the rock under the summit, warm to the touch. Som
 msgstr ""
 
 #: assets/data/depths.json
+msgid "A font cut from the reef, the sea turning in it with nobody to stir it. Somebody still leaves candles."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
@@ -13157,7 +13201,7 @@ msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wak
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\""
+msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK on the hoard. Any corner of it.\""
 msgstr ""
 
 #: assets/data/depths.json
@@ -13201,7 +13245,7 @@ msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone 
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Hands OFF my pile!"
+msgid "Hands OFF my hoard!"
 msgstr ""
 
 #: assets/data/depths.json
@@ -13245,7 +13289,11 @@ msgid "Oswin, here!"
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Put that BACK!"
+msgid "Put that BACK on my hoard!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Put the king's treasures back on his hoard"
 msgstr ""
 
 #: assets/data/depths.json
@@ -13261,7 +13309,15 @@ msgid "Rolf... here."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Somebody got this far with it, running, and let go."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13277,7 +13333,7 @@ msgid "The iron bars on the north stair swing open behind him: a straight way up
 msgstr ""
 
 #: assets/data/depths.json
-msgid "The kings' armoury: racks of rust, a hundred years of it. The fire imps like it down here. It's warm."
+msgid "The kings' armoury: gilt racks, and not one sword left on them. The fire imps like it down here. It's warm."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13297,6 +13353,10 @@ msgid "The tide door groans open on its old hinges: salt wind, loud surf, and th
 msgstr ""
 
 #: assets/data/depths.json
+msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Three!"
 msgstr ""
 
@@ -13306,10 +13366,6 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "To the foot of Liane's stair"
-msgstr ""
-
-#: assets/data/depths.json
-msgid "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13341,7 +13397,11 @@ msgid "Up to the pithead"
 msgstr ""
 
 #: assets/data/depths.json
-msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."
+msgid "Wait! I'm counting."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand. What was in it has been dragged off, further down."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13753,7 +13813,7 @@ msgid "All six buttons are taken: put {skill} on one in Skills (Menu)."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "All six keys are taken: put {skill} on one in Skills ({key:skills})."
+msgid "All six keys are taken: put {skill} on one in Skills (press {key:skills})."
 msgstr ""
 
 #: assets/data/hints.json
@@ -13765,14 +13825,6 @@ msgid "Dark out? Odo sells lanterns: carry one and it lights your way."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Face the notice board and press {key:interact} to fund the village's projects."
-msgstr ""
-
-#: assets/data/hints.json
-msgid "Face the notice board and tap the hand to fund the village's projects."
-msgstr ""
-
-#: assets/data/hints.json
 msgid "Face the post box and press {key:interact} for the post."
 msgstr ""
 
@@ -13781,7 +13833,23 @@ msgid "Face the post box and tap the hand for the post."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Face the projects board and press {key:interact} to fund what the village needs."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Face the projects board and tap the hand to fund what the village needs."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Four quick cuts: the last goes deepest into a foe's back."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Going back? The map (Menu) takes you most of the way for free."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Going back? The map (press {key:map}) takes you most of the way for free."
 msgstr ""
 
 #: assets/data/hints.json
@@ -13829,6 +13897,10 @@ msgid "Press {key:journal} to open your journal."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Push a cart with {key:interact} and it flattens whoever is on its rail. You too."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Roll just as a blow lands: your next blow hits much harder."
 msgstr ""
 
@@ -13838,6 +13910,14 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "The sea comes and goes here: wait a little and the way opens."
 msgstr ""
 
 #: assets/data/hints.json
@@ -14525,10 +14605,6 @@ msgid "I rang my bell eleven times this morning. Pip says nine. Pip can't count.
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud."
 msgstr ""
 
@@ -14606,6 +14682,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I've been to Blackiron and back. The wall pretended it hadn't noticed."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I've leant on every fence from here to the river. That one's the best. Don't tell the others."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -18421,7 +18501,7 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck"
+msgid "Bring Tam's ladle up from the deep"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18849,7 +18929,7 @@ msgid "Fifty years I counted Pixelheim's lamps from the mountain. Forty-one, las
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Fifty years I kept one lamp. Tonight I put out forty."
+msgid "Fifty years I kept one lamp. Tonight my job is putting out forty."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18945,7 +19025,7 @@ msgid "Four forest herbs, fresh, from the patches in the Whispering Forest. The 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four letters in your satchel ({key:journal})."
+msgid "Four letters in your satchel (press {key:journal})."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18957,7 +19037,7 @@ msgid "Four of the diggers, and the crew can get out. The shaft mouth's at the n
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four of the wolves, and the caravan can breathe again. They den west of the lake."
+msgid "Four of the wolves, and the caravan can breathe again. They den up at the Frostgate, west of the frozen lake."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19038,6 +19118,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Good. That leaves one thing up there with teeth, and it's asleep round your candle."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19313,6 +19397,10 @@ msgid "In a jar in the Mirefen's north-west reeds."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "In the fields east of the village gate."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "In the goblin diggers' camp, on the valley's north-west slope."
 msgstr ""
 
@@ -19321,7 +19409,7 @@ msgid "In the hollow of an old oak, at the forest's edge east of the gate."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "In your satchel ({key:journal}): %s."
+msgid "In your satchel (press {key:journal}): %s."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19382,6 +19470,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Knight"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Lantern brought up"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19905,10 +19997,6 @@ msgid "Right. Beams can come from somewhere else. I knocked, you know. A small v
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Rimefang laid low"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Rolls beautifully downhill. I always said so. Nobody listened."
 msgstr ""
 
@@ -19985,6 +20073,10 @@ msgid "Send him packing"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Settle with every named monster, the Reach's and the Vault's."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Settle with the Hollow King, at the bottom of the Vault"
 msgstr ""
 
@@ -20041,10 +20133,6 @@ msgid "Sit. Breathe. There. Now go and stand in front of a dragon again, apparen
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Slay every named monster, the Reach's and the Vault's."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Slayer of All Kinds"
 msgstr ""
 
@@ -20061,7 +20149,7 @@ msgid "Slimes got into what's left of my stores. They ate the carrots, the candl
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Slimes have crept into what's left of Sela's stores. Thin their numbers in the fields east of the town gate."
+msgid "Slimes have crept into what's left of Sela's stores. Thin their numbers."
 msgstr ""
 
 #: assets/data/progression.json
@@ -20645,6 +20733,10 @@ msgid "The yard's quiet. First time in years. Now the keep: its door goes down t
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The yard's quiet. First time in years. So are the cellars, since he heard you out. Fifty years late off his watch, and I'd wager he saluted."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Then I'll write back, and leave it in the oak. Whoever he is, he's hopeless, and I like him."
 msgstr ""
 
@@ -20665,7 +20757,7 @@ msgid "There's a frost lily out on the frozen lake. Linnea has tried four times,
 msgstr ""
 
 #: assets/data/progression.json
-msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them."
+msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge and face the water. One catch and the rest turn shy, so stretch your legs in between. Icefin, three of them."
 msgstr ""
 
 #: assets/data/progression.json
@@ -20689,6 +20781,10 @@ msgid "They say a thing called the Tidecaller nests in the sea cave under the he
 msgstr ""
 
 #: assets/data/progression.json
+msgid "They say a thing in the sea cave kept whatever the sea brought in, Tam's things and all. Kept, they say. Nobody's heard it since you went down there."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "They took from everybody, the kings. A cup here, a bell there. If it turns up in the post, take it home. It's waited long enough."
 msgstr ""
 
@@ -20702,6 +20798,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "They're at rest. I heard the bell, though there's been no bell here for forty years."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
 msgstr ""
 
 #: assets/data/progression.json
@@ -21177,7 +21277,7 @@ msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
 msgstr ""
 
 #: assets/data/story.json
-msgid "Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
+msgid "Fafnyr lies on the square, spent, and the collar drags at him: north, always north."
 msgstr ""
 
 #: assets/data/story.json
@@ -21413,6 +21513,10 @@ msgid "The cat looks at the dragon, then at you, then away. The verdict is in."
 msgstr ""
 
 #: assets/data/story.json
+msgid "The first lamp, a house stamped on its shade. The king hasn't let go of it yet."
+msgstr ""
+
+#: assets/data/story.json
 msgid "The kings took it off your gate. A hundred years it was the only light I had. Then it went out."
 msgstr ""
 
@@ -21453,7 +21557,7 @@ msgid "Under the summit, the old kings' hoard."
 msgstr ""
 
 #: assets/data/story.json
-msgid "Wenna's brother. I should have gone down to Saltmere years ago and told her. I'll go. When this is done, I'll go."
+msgid "Wenna's brother. I should have walked down to Saltmere and told her myself, years ago. It took a courier."
 msgstr ""
 
 #: assets/data/story.json
@@ -23405,6 +23509,10 @@ msgid "Deed: %s"
 msgstr ""
 
 #: scripts/counters/buy_tab.gd
+msgid "In your pack: %d"
+msgstr ""
+
+#: scripts/counters/buy_tab.gd
 msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
 msgstr ""
 
@@ -23554,6 +23662,10 @@ msgstr ""
 
 #: scripts/counters/reforge_tab.gd
 msgid "reforge"
+msgstr ""
+
+#: scripts/counters/salvage_tab.gd
+msgid "Break %s down for good? Do it again to go ahead."
 msgstr ""
 
 #: scripts/counters/salvage_tab.gd
@@ -23841,10 +23953,6 @@ msgid "not yet"
 msgstr ""
 
 #: scripts/enemy_wounds.gd
-msgid "%s is afflicted by %s!"
-msgstr ""
-
-#: scripts/enemy_wounds.gd
 msgid "Interrupted!"
 msgstr ""
 
@@ -23954,6 +24062,10 @@ msgstr ""
 
 #: scripts/goods_page.gd
 msgid "Armour"
+msgstr ""
+
+#: scripts/goods_page.gd
+msgid "attack"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -24117,6 +24229,10 @@ msgid "take out"
 msgstr ""
 
 #: scripts/hud_corner.gd
+msgid "Too heavy"
+msgstr ""
+
+#: scripts/hud_corner.gd
 msgid "XP %d/%d"
 msgstr ""
 
@@ -24177,6 +24293,10 @@ msgid "+%d HP"
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "A bought house can fit a workbench."
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "A trophy for the shelf at home."
 msgstr ""
 
@@ -24222,10 +24342,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Head"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought house can fit a workbench."
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -24334,10 +24450,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "You've only just had one."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "attack"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -24705,11 +24817,19 @@ msgid "Map %d / %d"
 msgstr ""
 
 #: scripts/map_screen.gd
+msgid "This page is drawn as you walk."
+msgstr ""
+
+#: scripts/map_screen.gd
 msgid "Waypoints"
 msgstr ""
 
 #: scripts/map_screen.gd
 msgid "maps"
+msgstr ""
+
+#: scripts/map_screen.gd
+msgid "travel, or click again"
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -24969,7 +25089,7 @@ msgid "reset"
 msgstr ""
 
 #: scripts/pause_screen.gd
-msgid "Copied. Paste it in a message to whoever gave you the game, and say what happened."
+msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."
 msgstr ""
 
 #: scripts/pause_screen.gd
@@ -25173,6 +25293,10 @@ msgid "Damaged save"
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "Every empty slot still keeps a deleted hero. Another there would erase %s for good."
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
 msgstr ""
 
@@ -25273,6 +25397,10 @@ msgid "You deleted %s. Press %s to bring them back, until another hero takes thi
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "You deleted %s. Saves can bring them back, until another hero takes slot %d."
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "You'll go back to the title."
 msgstr ""
 
@@ -25349,7 +25477,7 @@ msgid "Sell"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Sell all of it?"
+msgid "Sell all the junk?"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -25362,6 +25490,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "sell a stack"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "tabs, past the edge"
 msgstr ""
 
 #: scripts/shop_sign.gd
@@ -25554,6 +25686,18 @@ msgstr ""
 
 #: scripts/sound.gd
 msgid "Music"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "%s is burning!"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "%s is poisoned!"
+msgstr ""
+
+#: scripts/state/ailments.gd
+msgid "%s sees stars!"
 msgstr ""
 
 #: scripts/state/ailments.gd
@@ -25781,6 +25925,10 @@ msgid "%s: built - and Pixelheim is a %s now."
 msgstr ""
 
 #: scripts/state/holdings.gd
+msgid "%s: built."
+msgstr ""
+
+#: scripts/state/holdings.gd
 msgid "%s: built. Go and see."
 msgstr ""
 
@@ -26005,7 +26153,7 @@ msgid "That uses what %s needs (%s). Do it again to go ahead."
 msgstr ""
 
 #: scripts/state/questing.gd
-msgid "You still need %s: %s. Do it again to go ahead."
+msgid "The story needs it: %s (%s). Do it again to spend it anyway."
 msgstr ""
 
 #: scripts/state/quests.gd
@@ -26014,6 +26162,10 @@ msgstr ""
 
 #: scripts/state/quests.gd
 msgid "%s, in %s."
+msgstr ""
+
+#: scripts/state/quests.gd
+msgid "(press {key:journal})"
 msgstr ""
 
 #: scripts/state/quests.gd
@@ -26038,6 +26190,10 @@ msgstr ""
 
 #: scripts/state/quests.gd
 msgid "The five left them in %s."
+msgstr ""
+
+#: scripts/state/quests.gd
+msgid "Where to look: %s."
 msgstr ""
 
 #: scripts/state/quests.gd
@@ -26329,10 +26485,6 @@ msgid "Mastery: %s. +%d%% damage against %s."
 msgstr ""
 
 #: scripts/state/spoils.gd
-msgid "Nothing's biting here yet. Try again in a while, or somewhere else."
-msgstr ""
-
-#: scripts/state/spoils.gd
 msgid "Press {key:stats} for your stats and {key:skills} for your skills."
 msgstr ""
 
@@ -26342,6 +26494,10 @@ msgstr ""
 
 #: scripts/state/spoils.gd
 msgid "The chest bares its teeth - a mimic!"
+msgstr ""
+
+#: scripts/state/spoils.gd
+msgid "They've gone quiet here. Stretch your legs, or try other water: they'll bite again at %02d:%02d."
 msgstr ""
 
 #: scripts/state/spoils.gd
@@ -26589,6 +26745,10 @@ msgid "New Game"
 msgstr ""
 
 #: scripts/title_screen.gd
+msgid "New Game again to go on."
+msgstr ""
+
+#: scripts/title_screen.gd
 msgid "This browser window won't keep your saves (a private window?). Your hero lasts only while it's open."
 msgstr ""
 
@@ -26797,15 +26957,11 @@ msgid "%s  %d:%02d"
 msgstr ""
 
 #: scripts/world_stage.gd
-msgid "%s: built."
-msgstr ""
-
-#: scripts/world_stage.gd
 msgid "And today it celebrates: stalls on the square, and a ring toss with a prize for the best throw."
 msgstr ""
 
 #: scripts/world_stage.gd
-msgid "Five lanterns on the square, one for each of the five who climbed. Tonight the %s remembers them - and %s."
+msgid "Five lanterns on the square, one for each of the five who climbed. Today the %s remembers them - and %s."
 msgstr ""
 
 #: scripts/world_stage.gd
@@ -26817,7 +26973,7 @@ msgid "Pixelheim is a %s now."
 msgstr ""
 
 #: scripts/world_stage.gd
-msgid "Pixelheim, a %s raised from the ashes. Tonight it celebrates %s."
+msgid "Pixelheim, a %s raised from the ashes. Today it celebrates %s."
 msgstr ""
 
 #: scripts/world_talks.gd

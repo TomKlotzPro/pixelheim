@@ -45,7 +45,11 @@ func test_each_new_spot_has_catches_of_its_own_worth_no_more_than_the_sea() -> v
 	# Still once, then nothing's biting.
 	state.roll = func() -> float: return 0.0
 	assert_eq(state.spoils.fish("deepwood_lake")["gains"]["items"][0]["id"], "smug_pike")
-	assert_string_contains(state.spoils.fish("deepwood_lake")["message"], "Nothing's biting")
+	# And when it bites again, by the clock that only walking moves.
+	var back := DayNight.clock(state.world.steps + int(Bestiary.fishing_rules()["regrowSteps"]))
+	assert_string_contains(state.spoils.fish("deepwood_lake")["message"], "again at %02d:%02d" % [back.x, back.y])
+	state.world.steps += int(Bestiary.fishing_rules()["regrowSteps"])
+	assert_true(Gathering.fish_ready(state.world, "deepwood_lake"), "and it does")
 
 
 func test_a_new_fish_does_wherever_a_fresh_fish_is_asked() -> void:

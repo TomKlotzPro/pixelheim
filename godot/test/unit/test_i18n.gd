@@ -33,7 +33,7 @@ func test_the_datas_words_translate_as_they_load_and_ids_never_do() -> void:
 	assert_eq(quest["giver"], "innkeeper", "an id stays an id")
 	assert_eq(quest["objective"]["monsterId"], "slime")
 	assert_eq(Economy._data()["shops"]["odo"]["keeper"], "Marchand Odo")
-	assert_eq(quest["brief"], "Slimes have crept into what's left of Sela's stores. Thin their numbers in the fields east of the town gate.", "untranslated words stay English")
+	assert_eq(quest["brief"], "Slimes have crept into what's left of Sela's stores. Thin their numbers.", "untranslated words stay English")
 
 
 func test_a_format_is_translated_before_it_is_filled() -> void:
@@ -186,7 +186,7 @@ func test_french_keeps_one_word_and_no_bare_names() -> void:
 	assert_false("Ensuite »" in catalogue or "(Ensuite," in catalogue or "Ensuite : %s" in catalogue, "no note calls the Next line « Ensuite »")
 	assert_false("officine" in catalogue, "Vex's is the distillerie on every line")
 	assert_eq(Text.t("Expand %s") % Text.t("Odo's Emporium"), "Agrandir : Bazar d'Odo")
-	assert_eq(Text.t("%s is afflicted by %s!") % [Text.t("Orc Raider"), Ailments.label("stun")], "Pillard orc : étourdissement !")
+	assert_eq(Ailments.seen("burn") % Text.t("Orc Raider"), "Pillard orc brûle\u202f!")
 	assert_false("messager" in Text.t("What would you put down, courier?"))
 	assert_true("Ancrez‑vous" in Text.t("Plant your feet: a crushing counter-blow."), "a no-break hyphen")
 

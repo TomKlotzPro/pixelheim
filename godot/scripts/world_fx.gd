@@ -685,6 +685,22 @@ func show_gains(gains: Dictionary, at: Vector2, tallied := true, at_once := fals
 	_hold(win, tallied)
 
 
+## The world moved by `by` under the hero (HandOver, the village's gate): what
+## floats now goes with the ground it rose from, and this layer stays at the
+## world's origin, where whatever comes next is placed. Moved itself, it held
+## every later number, win and burst a map's width off for the rest of the
+## session.
+func shift(by: Vector2) -> void:
+	for floating: Node in get_children():
+		HandOver.shift(floating as CanvasItem, by)
+	_numbers.clear()
+	for win: Dictionary in _rising:
+		if is_instance_valid(win["box"]) and not (win["box"] as Node).is_queued_for_deletion():
+			win["at"] += by
+			win["top"] = float(win["top"]) + by.y
+			_hold(win, false)
+
+
 ## Where a win's rows' words are drawn now, none for a win gone.
 static func _rows_drawn(win: Dictionary) -> Array[Rect2]:
 	var rects: Array[Rect2] = []

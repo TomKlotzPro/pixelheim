@@ -246,7 +246,12 @@ func play_ending(choice := Homecoming.HOME) -> void:
 	var stops: Array[Dictionary] = []
 	var reply := Homecoming.reply(choice)
 	if reply != "":
-		stops.append({"at": MapView.center(Homecoming.reply_at(choice)), "line": reply})
+		var stop := {"at": MapView.center(Homecoming.bench()), "line": reply}
+		# Off to his forge as soon as he's answered, he left his last words
+		# over an empty gate: he sits there as on a festival day till the tour's done.
+		if lanterns:
+			stop["folk"] = Homecoming.placed([], "town", GameState.progression, GameState.settlement, true, 0)
+		stops.append(stop)
 	var done := Town.done_projects(GameState.settlement)
 	for entry: Dictionary in Town.ages():
 		var built: Array = entry["projects"].filter(func(project_entry: Dictionary) -> bool: return project_entry["id"] in done)
@@ -261,8 +266,8 @@ func play_ending(choice := Homecoming.HOME) -> void:
 	var town_name := String(Town.tier(GameState.town_tier())["name"]).to_lower()
 	stops.append({
 		"at": MapView.center(square),
-		"line": (Text.t("Five lanterns on the square, one for each of the five who climbed. Tonight the %s remembers them - and %s.")
-			if lanterns else Text.t("Pixelheim, a %s raised from the ashes. Tonight it celebrates %s.")) % [town_name, GameState.hero.hero_name],
+		"line": (Text.t("Five lanterns on the square, one for each of the five who climbed. Today the %s remembers them - and %s.")
+			if lanterns else Text.t("Pixelheim, a %s raised from the ashes. Today it celebrates %s.")) % [town_name, GameState.hero.hero_name],
 	})
 	# Hilda's forge, Fafnyr on its roof, then Maren at her shrine.
 	var forge := Homecoming.forge_words()
@@ -270,7 +275,8 @@ func play_ending(choice := Homecoming.HOME) -> void:
 	Remembers.show_dragon(world.view, true)
 	stops.append({"at": MapView.center(Homecoming.dragon_cell()) + BUILDING_FRAMING, "line": forge["line"], "detail": forge["detail"]})
 	var maren := Npcs.by_id("elder", GameState.settlement.settlers, done)
-	stops.append({"at": MapView.center(Vector2i(int(maren["x"]), int(maren["y"]))), "line": Homecoming.maren_line()})
+	var shrine := MapView.center(Vector2i(int(maren["x"]), int(maren["y"])))
+	stops.append({"at": shrine, "line": Homecoming.maren_line(), "hero": shrine + BESIDE_MAREN})
 	var tour := preload("res://scripts/reveal_screen.gd").new()
 	tour.world = world
 	tour.stops = stops
@@ -279,6 +285,11 @@ func play_ending(choice := Homecoming.HOME) -> void:
 		ending.scene_id = scene_id
 		world.add_child(ending)
 	world.add_child(tour)
+
+
+## Where the hero stands by Maren for her last word: on her shrine's side, a
+## letter's length off.
+const BESIDE_MAREN := Vector2(-22, 0)
 
 
 ## The group the lanterns below stand in.
@@ -298,7 +309,7 @@ func set_lanterns() -> void:
 ## Lantern `i` of the row, lit, its light reaching `reach` pixels (0: a flame
 ## and no light): each lights the square about it once it is dark (PIX-577).
 static func lantern(i: int, reach := 40.0) -> Node2D:
-	var root := LampArt.five(i)
+	var root := LampArt.five(i, true)
 	root.add_to_group(LANTERN_ROW)
 	LampArt.five_lit(root, i, reach, Lights.LANTERN, Lights.LANTERN_ENERGY)
 	return root

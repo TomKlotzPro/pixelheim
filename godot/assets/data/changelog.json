@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.496.0",
+      "date": "2026-12-28",
+      "codename": "To Each Light Its Colour",
+      "notes": [
+        "Every light now draws the edge of what it touches in its own colour: gold by the fire, silver under the moon, a thin line that turns with the sun and moves with the flames",
+        "In the Whispering Forest and the Deepwood, the sun and the moon come down between the trees in long shafts",
+        "In the sea cave, water you can wade is clear to its bed, and water that bars the way is dark and foams. In the mine, an arrow shows where a cart will go before you push it",
+        "The great fights are fairer and livelier: what is about to strike shows even under a great foe, and standing against it is no longer a shelter. The Hollow King walks the whole of his hall",
+        "On the map, one click chooses and the next one travels. What can't be undone asks first, and a hero you deleted can be brought back",
+        "Walking from one region to the next no longer loses the numbers over your blows, nor the sight of you behind the trees",
+        "Maren's letters give experience to whoever carries them, smugglers of every kind count for Wenna, and \"Too heavy\" stays beside your purse for as long as your pack slows you down",
+        "From this version on, your saves will open in every one that follows"
+      ]
+    },
+    {
       "version": "0.495.0",
       "date": "2026-12-28",
       "codename": "Warm Hearths, Grim Faces",

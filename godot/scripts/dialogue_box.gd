@@ -310,6 +310,14 @@ func _choose(step: int) -> void:
 	Sound.play("ui_tick")
 	for index in choice_buttons.size():
 		UiStyle.focus(choice_buttons[index], index == choice_focus)
+	_ask_hints()
+
+
+## The keys that answer too, as a ledger names its own (PIX-614: "Esc not yet"
+## alone); E only once an answer is lit, for till then it gives none.
+func _ask_hints() -> void:
+	Layout.clear(hints)
+	hints.add_child(UiStyle.hints(["{key:move_up}/{key:move_down}", "choose", "{key:interact}", "answer", "Esc", "not yet"] if choice_focus >= 0 else ["{key:move_up}/{key:move_down}", "choose", "Esc", "not yet"]))
 
 
 func _asking() -> bool:
@@ -355,9 +363,7 @@ func _show() -> void:
 			UiStyle.focus(answer, index == choice_focus)
 			choice_buttons.append(answer)
 			answers.add_child(answer)
-		# The keys that answer too, as a ledger names its own (PIX-614:
-		# "Esc not yet" alone).
-		hints.add_child(UiStyle.hints(["{key:move_up}/{key:move_down}", "choose", "{key:interact}", "answer", "Esc", "not yet"]))
+		_ask_hints()
 	elif last:
 		# Each list in its own call, so the catalogue finds every word (the
 		# second list's "leave" went untranslated).

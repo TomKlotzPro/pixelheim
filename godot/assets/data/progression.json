@@ -4,7 +4,8 @@
       "id": "slime_trouble",
       "giver": "innkeeper",
       "name": "Slime Trouble",
-      "brief": "Slimes have crept into what's left of Sela's stores. Thin their numbers in the fields east of the town gate.",
+      "brief": "Slimes have crept into what's left of Sela's stores. Thin their numbers.",
+      "where": "In the fields east of the village gate.",
       "objective": {"kind": "kill", "monsterId": "slime", "count": 3, "label": "Slimes flattened"},
       "reward": {"gold": 60, "xp": 20},
       "ask": [
@@ -46,7 +47,7 @@
       "name": "The Letter to Saltmere",
       "brief": "Deliver Maren's letter to Old Wenna in Saltmere.",
       "objective": {"kind": "deliverTo", "itemId": "letter_wenna", "to": "saltmere_wenna", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 15, "xp": 0},
+      "reward": {"gold": 15, "xp": 60},
       "keepsake": "tams_ladle",
       "answer": [
         "Fifty years late, and you've got mud on it. Give it here.",
@@ -67,7 +68,7 @@
       "name": "The Letter to Blackiron",
       "brief": "Deliver Maren's letter to Old Pell at Blackiron.",
       "objective": {"kind": "deliverTo", "itemId": "letter_pell", "to": "mines_pell", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 20, "xp": 0},
+      "reward": {"gold": 20, "xp": 60},
       "keepsake": "black_ingot",
       "answer": [
         "\"Sorry about the cage.\" Ha! She sat on my canary's cage, fifty years ago. Flat as a griddle. The bird never forgave her.",
@@ -87,7 +88,7 @@
       "name": "The Letter to Greyhold",
       "brief": "Take Maren's letter to Captain Hale at Greyhold.",
       "objective": {"kind": "deliverTo", "itemId": "letter_hale", "to": "greyhold_ulla", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 25, "xp": 0},
+      "reward": {"gold": 25, "xp": 80},
       "keepsake": "oskars_shield",
       "answer": [
         "A letter for the captain? He's... not receiving. But a letter's a letter. Go on.",
@@ -119,7 +120,7 @@
       "name": "The Letter to the Frostgate",
       "brief": "Deliver Maren's letter to Aske on the Frostgate pass.",
       "objective": {"kind": "deliverTo", "itemId": "letter_aske", "to": "frost_aske", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 30, "xp": 0},
+      "reward": {"gold": 30, "xp": 100},
       "keepsake": "lianes_lantern",
       "answer": [
         "She told me to keep her door shut till someone came for the lantern. Fifty years. You took your time.",
@@ -248,7 +249,7 @@
       "name": "The Fen Fever",
       "brief": "The Mirefen's ghosts carry a fever into town on the mist.",
       "objective": {"kind": "kill", "monsterId": "ghost", "count": 3, "label": "Fever-ghosts laid"},
-      "reward": {"gold": 0, "xp": 65},
+      "reward": {"gold": 0, "xp": 40},
       "accepted": "The fen's ghosts bring a fever in on the mist. Lay three of them and I can brew against it.",
       "completed": "The mist is clean again, and I have brewing to spare. From now on, when I heal you, I top your healing potions up to three."
     },
@@ -280,7 +281,7 @@
       "name": "The North Road",
       "brief": "Orc raiders on the Ash Fields keep spooking Wren's riders.",
       "objective": {"kind": "kill", "monsterId": "orc", "count": 3, "label": "Raiders driven off"},
-      "reward": {"gold": 120, "xp": 95},
+      "reward": {"gold": 120, "xp": 55},
       "accepted": "Three fewer raiders on the Ash Fields and my riders can go out again. Mind the big ones.",
       "completed": "The road is clear. My riders taught you to travel light: from now on you walk a tenth faster above ground."
     },
@@ -450,7 +451,7 @@
       "name": "Stones That Walk",
       "brief": "Old Tomas left his basket with the Deepwood's walking stones.",
       "objective": {"kind": "deliver", "itemId": "tomas_basket", "count": 1, "label": "Basket fetched"},
-      "reward": {"gold": 250, "xp": 60},
+      "reward": {"gold": 250, "xp": 40},
       "where": "Among the walking stones, in the Deepwood's south-east corner.",
       "accepted": "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't.",
       "completed": "Full? I left it empty! ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
@@ -460,10 +461,13 @@
       "giver": "saltmere_wenna",
       "name": "The Smugglers' Story",
       "brief": "Old Wenna wants to know what the smugglers found of her brother Tam.",
-      "objective": {"kind": "kill", "monsterId": "pirate", "count": 3, "label": "Smugglers taught manners"},
+      "objective": {"kind": "kill", "monsterId": "pirate", "also": ["pirate_gunner", "pirate_captain"], "count": 3, "label": "Smugglers taught manners"},
       "reward": {"gold": 40, "xp": 10},
       "accepted": "Drive off three smugglers and the rest will talk. They always do.",
-      "completed": "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe."
+      "completed": "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe.",
+      "hunted": {
+        "tidecaller": "They say a thing in the sea cave kept whatever the sea brought in, Tam's things and all. Kept, they say. Nobody's heard it since you went down there."
+      }
     },
     {
       "id": "wenna_tidecaller",
@@ -569,7 +573,10 @@
       "objective": {"kind": "kill", "monsterId": "goblin_digger", "count": 4, "label": "Goblin diggers driven off"},
       "reward": {"gold": 60, "xp": 20},
       "accepted": "Four of the diggers, and the crew can get out. The shaft mouth's at the north end of the valley.",
-      "completed": "They're out - dusty, hungry, alive. And they say the deep seam is open again, and something is guarding it."
+      "completed": "They're out - dusty, hungry, alive. And they say the deep seam is open again, and something is guarding it.",
+      "hunted": {
+        "seam_warden": "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
+      }
     },
     {
       "id": "garrick_seam",
@@ -577,7 +584,7 @@
       "name": "The Black Seam",
       "brief": "Something guards the seam the Ember Seal's iron came from.",
       "objective": {"kind": "hunt", "named": "seam_warden", "count": 1, "label": "Seam Warden laid low"},
-      "reward": {"gold": 150, "xp": 50},
+      "reward": {"gold": 150, "xp": 35},
       "accepted": "Three floors down, past the cart hall and the west gallery: the Black Seam. Whatever's down there moved in last spring, and it isn't paying rent.",
       "completed": "Black iron, stamped with five marks - the same seam the Ember Seal was poured from. That ingot's theirs as much as ours. Keep it."
     },
@@ -615,7 +622,10 @@
       "objective": {"kind": "kill", "monsterId": "turncoat", "count": 5, "label": "Turncoats driven out"},
       "reward": {"gold": 90, "xp": 40},
       "accepted": "Five of the red cloaks, and the yard's ours again. The gate's round the south side - or climb a breach, if you're nimble.",
-      "completed": "The yard's quiet. First time in years. Now the keep: its door goes down to the cellars, and something down there won't let anyone near the captain's hall."
+      "completed": "The yard's quiet. First time in years. Now the keep: its door goes down to the cellars, and something down there won't let anyone near the captain's hall.",
+      "hunted": {
+        "hollow_captain": "The yard's quiet. First time in years. So are the cellars, since he heard you out. Fifty years late off his watch, and I'd wager he saluted."
+      }
     },
     {
       "id": "ulla_captain",
@@ -698,15 +708,16 @@
       "brief": "The pass's wolves have gone bold with the cold.",
       "objective": {"kind": "kill", "monsterId": "frost_wolf", "count": 4, "label": "Frost wolves driven off"},
       "reward": {"gold": 90, "xp": 40},
-      "accepted": "Four of the wolves, and the caravan can breathe again. They den west of the lake.",
-      "completed": "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in."
+      "accepted": "Four of the wolves, and the caravan can breathe again. They den up at the Frostgate, west of the frozen lake.",
+      "completed": "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in.",
+      "hunted": {"rimefang": "Good. That leaves one thing up there with teeth, and it's asleep round your candle."}
     },
     {
       "id": "aske_rimefang",
       "giver": "frost_aske",
       "name": "Liane's Lantern",
       "brief": "Something white sleeps on Liane's lantern under the observatory.",
-      "objective": {"kind": "hunt", "named": "rimefang", "count": 1, "label": "Rimefang laid low"},
+      "objective": {"kind": "hunt", "named": "rimefang", "count": 1, "label": "Lantern brought up"},
       "reward": {"gold": 200, "xp": 80},
       "accepted": "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Mind the cold it breathes.",
       "completed": "Her lantern. She said she'd blow it out herself when they all came home. Take it up the mountain, courier. Let it see the way she went."
@@ -739,7 +750,7 @@
       "brief": "Someone has to fish for the caravan's supper.",
       "objective": {"kind": "deliver", "itemId": "icefin", "count": 3, "label": "Icefin caught"},
       "reward": {"gold": 50, "xp": 20},
-      "accepted": "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them.",
+      "accepted": "There's a hole cut in the lake ice, out past the middle. Stand at its edge and face the water. One catch and the rest turn shy, so stretch your legs in between. Icefin, three of them.",
       "completed": "Supper! Real supper. Gunnar will stop complaining for a whole hour."
     },
     {
@@ -771,7 +782,7 @@
       "name": "Iron for the Foreman",
       "brief": "Garrick wants proof a smith can work Blackiron ore: a helm from his seam.",
       "objective": {"kind": "craft", "itemId": "blackiron_helm", "count": 1, "label": "Blackiron helms forged"},
-      "reward": {"gold": 150, "xp": 50, "itemId": "gem"},
+      "reward": {"gold": 150, "xp": 35, "itemId": "gem"},
       "accepted": "Three lumps of ore and a pelt for the lining. Forge me a Blackiron helm and the seam's yours to work.",
       "completed": "Heavy, true, and it fits my thick head. Take this - we found it in the seam.",
       "opensAfter": "garrick_seam"
@@ -1129,7 +1140,7 @@
           {
             "id": "ladle",
             "when": {"kind": "hunted", "named": "tidecaller"},
-            "text": "Bring Tam's ladle up from the wreck",
+            "text": "Bring Tam's ladle up from the deep",
             "hint": "The sea cave runs three floors down under Saltmere's headland. The boat that carried Tam's things home went down there, and something at the bottom kept them.",
             "elderHint": "Tam's ladle. He'd want it back in a kitchen, not under the sea. Wenna will tell you where the boat went down."
           },
@@ -1509,7 +1520,7 @@
         "at": [45, 22],
         "lines": [
           "Every lamp but the five. He goes for the lights, so the lights are where we want him.",
-          "Fifty years I kept one lamp. Tonight I put out forty."
+          "Fifty years I kept one lamp. Tonight my job is putting out forty."
         ]
       },
       {
@@ -1606,7 +1617,7 @@
     "won": "The sky turns grey behind the mountain, and Fafnyr folds onto the square. Pixelheim held."
   },
   "home": {
-    "about": "PIX-253 step 10, chapter 8: Morvax's choice and the endings, played by Homecoming and the world's Stage. Once the collar is off Morvax waits by the fountain (`waits`) with his question (`ask`); closing his words opens the choice (throne_screen.gd, re-aimed): each of `choices` is an ending, its scene in story.json's moments (`ending:home`, `ending:stay`), kept in the story ledger (no new save field). The ending tours the town: Morvax's `reply` (at his bench, or at the town's gate for one going back up), each age's landmark, the square, Hilda's forge (`forge`: Fafnyr on her roof warming his belly) and Maren (`maren`), then the scene and the credits. After it: home, he sits on the bench by the fountain (`waits`) with his `bench` lines and the day's `argument` (a pair a day: his side, and Maren's at her shrine); staying, he is at his forge (`peace`) and comes down to his bench on festival days (`festival`), and Maren says `marenStay`. The fifth letter's row in the satchel says how it came out (`answered`, by the answer).",
+    "about": "PIX-253 step 10, chapter 8: Morvax's choice and the endings, played by Homecoming and the world's Stage. Once the collar is off Morvax waits by the fountain (`waits`) with his question (`ask`); closing his words opens the choice (throne_screen.gd, re-aimed): each of `choices` is an ending, its scene in story.json's moments (`ending:home`, `ending:stay`), kept in the story ledger (no new save field). The ending tours the town: Morvax's `reply` (at his bench), each age's landmark, the square, Hilda's forge (`forge`: Fafnyr on her roof warming his belly) and Maren (`maren`), then the scene and the credits. After it: home, he sits on the bench by the fountain (`waits`) with his `bench` lines and the day's `argument` (a pair a day: his side, and Maren's at her shrine); staying, he is at his forge (`peace`) and comes down to his bench on festival days (`festival`), and Maren says `marenStay`. The fifth letter's row in the satchel says how it came out (`answered`, by the answer).",
     "waits": [43, 24],
     "ask": [
       "(Morvax turns Maren's letter over in his hands. It has gone soft at the folds.)",
@@ -1627,8 +1638,7 @@
         "id": "stay",
         "label": "Stay with them.",
         "detail": "He goes back up to the three, at peace, and comes down on festival days.",
-        "reply": "Morvax: \"Then I'll go up and tell the three. They'll want to know how it all came out.\"",
-        "at": [40, 4]
+        "reply": "Morvax: \"Then I'll go up and tell the three. They'll want to know how it all came out.\""
       }
     ],
     "forge": {
@@ -1716,8 +1726,8 @@
       "(Maren turns a tin box over in her hands, black with soot.) I dug this out of my hearth. Five letters I wrote fifty years ago, and never sent.",
       "You carry letters, courier. Take the ones that can still be delivered. The fifth has no address."
     ],
-    "taken": "Four letters in your satchel ({key:journal}).",
-    "takenSome": "In your satchel ({key:journal}): %s.",
+    "taken": "Four letters in your satchel (press {key:journal}).",
+    "takenSome": "In your satchel (press {key:journal}): %s.",
     "answered": "Maren's letters were answered long ago: you brought their keepsakes home. She keeps the fifth.",
     "news": {"villager_bram": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."},
     "room": "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."
@@ -1726,7 +1736,7 @@
     {
       "id": "all_hunts",
       "name": "Every Bounty Paid",
-      "line": "Slay every named monster, the Reach's and the Vault's.",
+      "line": "Settle with every named monster, the Reach's and the Vault's.",
       "kind": "hunts",
       "itemId": "medal_every_bounty"
     },

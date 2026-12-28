@@ -87,6 +87,12 @@ func _round(input: Vector2, far: float) -> void:
 	var across := Ways.past_corner(map, hero.global_position, Vector2i(input.round()), Rect2(Player.BODY_AT - Player.BODY / 2.0, Player.BODY).grow(hero.safe_margin))
 	if across == Vector2.ZERO:
 		across = _past_body(input.round())
+	# Never off what E would take: pushed at from the foot of its row, a
+	# chest let them slip by.
+	if across != Vector2.ZERO:
+		var things := hero.world.interaction.things
+		if things.takes(things.meant(Packs.cell_of(hero.global_position) + Vector2i(input.round()))) != &"":
+			return
 	hero.move_and_collide(across.limit_length(far))
 
 

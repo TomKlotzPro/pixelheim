@@ -121,10 +121,10 @@ static func line_shows(text: String, fought: bool) -> bool:
 	return text != "" and not fought
 
 
-## Whether a fight leaves the Next line up: Options' HUD always shown, or the
-## Night of Ash, whose line names the fight's key.
+## Whether a fight leaves the Next line up: Options' HUD always shown, a lead
+## of the fight's own, or the Night of Ash, whose line names the fight's key.
 func line_kept() -> bool:
-	return GameState.settings.hud_always or Prologue.line_stays(GameState.progression.prologue)
+	return GameState.settings.hud_always or bearing.get("fight", false) or Prologue.line_stays(GameState.progression.prologue)
 
 
 func talk_closed(_who: String) -> void:
@@ -133,12 +133,21 @@ func talk_closed(_who: String) -> void:
 
 
 ## Where the hero is headed, looked at again now: the active lead, and the
-## main story's behind it while something else leads. On the Night of Ash a
-## bucket in hand leads to the nearest fire, not back to the well.
+## main story's behind it while something else leads. On a night of fires a
+## full pail leads to the nearest of them, not back to the well. What a
+## feature leads to now goes before them all (Feature.lead).
 func look_again() -> void:
+	for feature in Features.all():
+		bearing = feature.lead(hud.world)
+		if not bearing.is_empty():
+			story = {}
+			leads_story = true
+			return
 	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
 	if GameState.progression.prologue == Prologue.FIRES and hud.world.map.id == "town" and hud.world.interaction.prologue_bucket:
 		bearing["cell"] = Prologue.nearest_fire(hud.world.player_cell, Town.ruins(Town.done_projects(GameState.settlement)), GameState.progression.prologue_doused)
+	elif GameState.progression.bells == Bells.EMBERS and GameState.progression.bells_embers <= 0 and hud.world.map.id == "town" and hud.world.night.bucket:
+		bearing["cell"] = Prologue.nearest_fire(hud.world.player_cell, Bells.fires(), GameState.progression.bells_doused)
 	# A wagon under way: to where it has got to, not where it set off.
 	var due := GameState.questing.escort_due(hud.world.map.id)
 	if not due.is_empty() and bearing.get("quest_id", "") == due["quest"]["id"] and is_instance_valid(hud.world.stage.escort):

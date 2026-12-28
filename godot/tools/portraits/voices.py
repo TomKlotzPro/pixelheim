@@ -34,11 +34,11 @@ def fafnyr():
 
 def rimefang():
     """It was never guarding the lantern. It was cold."""
-    R = T4('f4fbff b6d1e4 7b99bc 4b5d8a'); W = T4('ffe9a8 f3b24a b46a34 6d3d34')
+    R = T4('f4fbff b6d1e4 7b99bc 4b5d8a'); W = T4('ffe9a8 f3b24a b46a34 6d3d34'); H = T4('d3c7ba 80717d 5b4d62 40344f')  # its horns as on the map
     def horns(s):
         for q, w in (([(34, 14), (30, 7), (22, 3), (15, 5)], 5), ([(27, 17), (18, 8), (7, 11), (4.6, 21), (11, 27), (16, 22)], 7)):
-            m = s.cel(brush(q, w, w, 1.6), LINEN); c = curve(q, False, 24)
-            for i in range(8, len(c) - 8, 9): a, b = c[i], c[i + 2]; d = (b[0] - a[0], b[1] - a[1]); l = math.hypot(*d) or 1; s.put(stroke([(a[0] - d[1] / l * 3, a[1] + d[0] / l * 3), (a[0] + d[1] / l * 3, a[1] - d[0] / l * 3)]), LINEN[2], m)
+            m = s.cel(brush(q, w, w, 1.6), H); c = curve(q, False, 24)
+            for i in range(8, len(c) - 8, 9): a, b = c[i], c[i + 2]; d = (b[0] - a[0], b[1] - a[1]); l = math.hypot(*d) or 1; s.put(stroke([(a[0] - d[1] / l * 3, a[1] + d[0] / l * 3), (a[0] + d[1] / l * 3, a[1] - d[0] / l * 3)]), H[2], m)
     s = dragon(R, ICE, 'f6d27a', horns)
     for x, y, l in ((27, 46, 6), (31, 46, 8), (35, 45.4, 6), (40, 44, 5)): s.cel(brush([(x, y), (x + .4, y + l)], 3, 2, .8), ICE, edge=(1, 1))
     s.cel(brush([(47, 47), (53, 43.6), (59, 47)], 1.8, 1.8, 1.8), BRASS, edge=(1, 0)); s.cel([(46, 51, 1), (53, 45, 1), (60, 51, 1)], BRASS); g = s.cel([(47, 51, 1), (59, 51, 1), (59, 63, 1), (47, 63, 1)], W, [[(47, 60), (59, 60), (59, 64), (47, 64)]], edge=(0, 0)); s.put(oval(53, 57, 2.4, 3.6), W[0], g); s.put(oval(53, 58, 1.2, 2), 'fffbe6', g)

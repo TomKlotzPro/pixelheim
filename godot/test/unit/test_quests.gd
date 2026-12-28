@@ -41,7 +41,7 @@ func _slay(monster_id: String) -> Array[String]:
 func test_a_givers_first_word_accepts_their_quest() -> void:
 	assert_eq(
 		state.questing.resolve_quests("innkeeper"),
-		"Quest accepted: Slime Trouble (Q). Pays 60 gold, 20 XP.",
+		"Quest accepted: Slime Trouble (press Q). Pays 60 gold, 20 XP.",
 		"PIX-194: the task; PIX-446: what it pays, and the journal's key while its hint is unseen; PIX-471: not its story"
 	)
 	assert_eq(state.progression.quests["slime_trouble"], {"progress": 0, "done": false})
@@ -53,7 +53,8 @@ func test_a_givers_first_word_accepts_their_quest() -> void:
 func test_a_quest_says_what_it_pays() -> void:
 	assert_eq(Quests.pay(Quests.by_id("slime_trouble")), "Pays 60 gold, 20 XP")
 	assert_eq(Quests.pay(Quests.by_id("herbs_for_vex")), "Pays 70 gold, 25 XP, %s" % Catalog.item_name("greater_potion"), "an item too")
-	assert_eq(Quests.pay(Quests.by_id("letter_wenna")), "Pays 15 gold", "no XP, none said")
+	assert_eq(Quests.pay(Quests.by_id("letter_wenna")), "Pays 15 gold, 60 XP", "a letter carries the story, and the hero, on")
+	assert_eq(Quests.pay(Quests.by_id("letter_morvax")), "Pays 35 gold", "no XP, none said")
 	assert_eq(Quests.pay(Quests.by_id("maren_relics")), "Pays 300 XP", "no gold, none said")
 	assert_eq(Quests.pay(Quests.by_id("rook_captain")), "Pays as you choose", "a choice pays the option chosen (PIX-192)")
 	for quest: Dictionary in Quests.all():
@@ -135,7 +136,7 @@ func test_closing_a_conversation_resolves_quests() -> void:
 	state.questing.finish_dialogue("elder")
 	# Since the gate was barred (PIX-170) Maren's first ask is the relics.
 	assert_eq(said.size(), 1)
-	assert_string_contains(said[0], "Quest accepted: Relics of the Five (Q).")
+	assert_string_contains(said[0], "Quest accepted: Relics of the Five (press Q).")
 
 
 func test_vex_talks_before_his_counter_only_while_his_quest_waits() -> void:

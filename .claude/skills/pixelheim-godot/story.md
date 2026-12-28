@@ -101,20 +101,20 @@ All but the last are in `assets/data/`.
 
 ## A quest's words
 
-- The talk that gives one is `ask` in place of all they would say, or else their own lines, then `accepted`: the asking, not the thanks. The talk that takes it back is `completed` alone.
-- **No two errands are the same outing.** Read who already sends the hero there. Give something to do rather than one more count: a place to puzzle out, a wagon to walk, a question at the end.
-- A giver offers their quests in the file's order, one at a time: an `opensAfter` not met yet holds back all that come after.
+- The talk that gives one is `ask` in place of all they would say, or else their own lines, then `accepted`: the asking, not the thanks. The talk that takes it back is `completed` alone, or `hunted`'s line for a great foe already down.
+- **No two errands are the same outing.** Read who already sends the hero there. Give something to do, not one more count: a place to puzzle out, a wagon to walk, a question.
+- A giver offers their quests in the file's order: an `opensAfter` not met yet holds back all after it.
 - A find kept for a quest is a chest with `quest`: it lies out once the quest is taken, and its `said` is the place for a twist. In a wood it says `clearing`, or a tree hides it.
 - An answer (`choice`) leaves something in the world to come upon: a `mark`, a `bench`, a villager with a `when` (`test_choices`). A mark is drawn as its map is, so it shows at the next visit.
 - A new quest goes in `STAGES` of `test_pacing`, which takes a hero through them all: about level 4 at Saltmere, 12 at the mountain's gate, 14 on the Night of Bells, 19 out of the Vault.
-- A new way to spend goods asks `ask_before_dip` first, so nobody spends unwarned what the chapter still needs.
+- A new way to spend goods asks `ask_before_dip` first, so nobody spends unwarned what the chapter needs.
 
 ## A letter, a chapter
 
 - Chapters 2 to 5 take a letter out and bring a keepsake home: Wenna and Tam's ladle, Pell and the black ingot, Captain Hale and Oskar's shield, Aske and Liane's lantern. The fifth letter is Morvax's.
-- A letter is a `deliverTo` quest with its `addressed`, `letter` and `answer`. What the burnt farms kept is `deliverTo` too, so ask `Letters.is_letter`.
-- An answer may wait where it was written (`reading`): shut until the letter is handed over, then read once, for a step that waits on it as `seen`.
-- A chapter has a `title`, a `line`, a `place` for its postmark, and a plate (`tools/plates/`). The `line` is the courier's own note for the road: 10 to 59 letters in both languages, giving nothing away (`test_satchel`).
+- A letter is a `deliverTo` quest with its `addressed`, `letter` and `answer`. The burnt farms' keepsakes are `deliverTo` too: ask `Letters.is_letter`.
+- An answer may wait where it was written (`reading`): shut until the letter is handed over, then read once (a step may wait on it as `seen`).
+- A chapter has a `title`, a `line`, a `place` for its postmark, and a plate (`tools/plates/`). The `line` is the courier's note for the road: 10 to 59 letters in both languages, giving nothing away (`test_satchel`).
 - A step has its `text`, the objective, and its `hint`, which the mayor and Maren say. One that names Maren needs an `elderHint` in her own words, or she says nothing.
 
 ## A scene
@@ -122,10 +122,10 @@ All but the last are in `assets/data/`.
 - A scene is a list of steps in `story.json`, each a kind of `Cutscene.KINDS`. `world.stage.play_story(id)` plays it, once a hero.
 - It plays on the game's own maps: a `world` stage with its `map` and its `hour`. Only the opening and the endings' close are painted.
 - **It is cut to its music.** `t` is the second of the theme a step runs at, `on` the phrase it lands on, measured in `paid_music.json`. A cut moves with its phrase (`test_story_scores`, `test_opening_score`).
-- A new kind of step reads its movement off the scene's clock, so a slow frame never parts it from the music.
-- A line stays for its `hold`, or longer, until it is typed and read: a French line too long pushes what follows off its phrase.
+- A new kind of step moves by the scene's clock, so a slow frame never parts it from the music.
+- A line stays for its `hold`, or until it is typed and read: a French line too long pushes what follows off its phrase.
 - **Everyone on stage does something true.** The world's hero only stands: an actor with `hero` acts in their place. A cut in the same place is another `stage` that states its actors again (`anew` draws it again).
-- With Reduce motion the camera and a `path` stay where they start: that must be a picture already.
+- With Reduce motion the camera and a `path` stay where they start: make that a picture.
 - E goes to the next line and Esc to the end, so what must happen after a scene is in `on_done`, never in a step.
 - The opening's paintings are a script each in `tools/opening/`: `preview.py` shows one at a given second, `pack.py` makes them ready.
 
@@ -159,7 +159,7 @@ Its rules are `Bells`, its words `bells` in `progression.json`, and `Night` play
 ## A foe that stands down
 
 - `yieldsAt` is the share of its health at which it does, and `yields` its `lines`, then the `card` and the `line` under it. No blow takes it further.
-- `Foes.stood_down` pays it as a fall: the keepsake, the bounty, the family who comes home. Until then `Foes.yielding` keeps the way out shut.
+- `Foes.stood_down` pays it as a fall (the keepsake, the bounty, the family who comes home) but as no kill: no slayer's edge, no mastery. Until then `Foes.yielding` keeps the way out shut.
 - Nobody says it was killed. Without its own `hunt:<id>` in `reactions` (`settled:<id>` if it leaves a `seen`), the village will.
 
 ## Seeing it

@@ -14,9 +14,8 @@ class_name SaveSlots
 ## one there keeps its bytes (`.damaged`) or refuses (newer).
 ##
 ## The saves before v5 (`slot_<n>.json`, the first edition's format) don't
-## load until the beta (Tom, 2026-10-16): a slot holding one and no v5 save
-## is OLDER, never free, kept as it is until it's cleared. Nothing writes
-## the old file.
+## load: a slot holding one and no v5 save is OLDER, never free, kept as it
+## is until it's cleared. Nothing writes the old file.
 ##
 ## A hero deleted on the Saves screen isn't gone at once (PIX-302): their
 ## file waits beside the empty slot (`slot_<n>.save.deleted`) until another
@@ -156,6 +155,28 @@ func look(slot: int) -> Dictionary:
 ## Whether a new hero may take the slot: nothing at all is in it.
 func is_free(slot: int) -> bool:
 	return look(slot)["kind"] == EMPTY
+
+
+## The empty slot another hero takes: one where a deleted hero still waits
+## comes last, and whoever writes there asks first; 0 when none is empty.
+func room() -> int:
+	var empty := range(1, SLOT_COUNT + 1).filter(is_free)
+	for slot: int in empty:
+		if deleted(slot).is_empty():
+			return slot
+	return empty[0] if not empty.is_empty() else 0
+
+
+## The slot of the hero saved last; 0 when none holds one.
+func latest() -> int:
+	var out := 0
+	var when := -1
+	for slot in range(1, SLOT_COUNT + 1):
+		var seen := look(slot)
+		if seen["kind"] == HERO and int(seen["savedAt"]) > when:
+			out = slot
+			when = int(seen["savedAt"])
+	return out
 
 
 ## The slot's state, ready to play; {} when there's no hero to play.

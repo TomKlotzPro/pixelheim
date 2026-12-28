@@ -14,6 +14,8 @@ const GOAL := Color("f2c14e")
 const STORY_GROW := 10.0
 ## The sheet's marks (tools/map_ink.py's MARKS), in its order.
 const MARKS := ["you", "open", "closed", "lair", "quest", "post", "shrine", "shut"]
+## The share of a page seen under which it looks blank.
+const BARE := 0.05
 ## Between the rose and the page's edges.
 const ROSE_GAP := 12.0
 ## A hop of the hero's pin: how long (ms) and how high (px).
@@ -132,6 +134,12 @@ func _lay_out() -> void:
 	gates = places.shut_gates()
 	_named = Atlas.page_labels(on_page(), discovered)
 	rose = _bare_corner()
+
+
+## Whether the page is blank but for a patch or two: next to nothing of it
+## seen, and no place on it named.
+func bare() -> bool:
+	return _named.is_empty() and _seen.size() - _seen.count(0) < _seen.size() * BARE
 
 
 ## What the page last showed of itself in this game, as `_seen`: what the
@@ -376,7 +384,7 @@ func _draw() -> void:
 	var mark := mark_px()
 	# Every waypoint where it stands, greyed until it's open.
 	for entry: Dictionary in places.waypoints():
-		_stamp(_center(entry["cell"]), "open" if places.is_open(entry["waypoint"]) else "closed")
+		_stamp(_center(entry["cell"]), "open" if MapPlaces.is_open(entry["waypoint"]) else "closed")
 	for lair: Vector2i in places.lairs():
 		_stamp(_center(lair), "lair")
 	# The grudge's and the week's legend's, each lair in a ring of its own.

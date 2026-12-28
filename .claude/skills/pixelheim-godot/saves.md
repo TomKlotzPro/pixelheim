@@ -17,7 +17,17 @@ Read before adding anything a hero keeps, or touching `GameState`, `SaveCodec`, 
 2. Give it its place in both `SaveCodec.to_file` and `SaveCodec.from_file`. The file has its own sections and names, so a field left out is lost without a word. Only `post` and the house's record pass whole.
 3. Give its type in `SaveCodec.SHAPE`. Without it, a file holding another type stops a load half-way instead of reading as damaged.
 4. Set it on the hero of `test_every_field_a_hero_can_have_finds_its_place_and_comes_back`. Nothing else notices a field that `to_file` forgot.
-5. An empty default that suits every hero needs no more. Otherwise (a field renamed, moved or given a new meaning) raise `SaveCodec.VERSION`: no migration, the fixtures written again, and a word in the release note that older saves stop loading.
+5. An empty default that suits every hero needs no more. Otherwise see the next part.
+
+## An older save always loads
+
+Strangers play since the alpha, so no update may take their hero: a file or a code written by v0.496 or later loads in every later version.
+
+- `test/fixtures/alpha` holds real heroes' saves, from the first night to after the story. Never write them again; add some with each release that adds to the save.
+- `test_save_codec` loads each, saves it, and looks up every item, skill, quest, letter and map it names. To take one of these out of the game, first say in `from_file` what it becomes.
+- A field renamed, moved or given a new meaning is read under both forms in `from_file`. `SaveCodec.VERSION` stays 5: raising it shuts every older save out.
+- A new step in the story asks what a hero past it needs: nobody may wait on a scene they can no longer have.
+- On the web a hero lives in the browser, under the page's address: moving the page loses everyone who has not copied their code.
 
 Read JSON with `SaveCodec.parse_json`, since Godot's own turns every integer into a float. Write it with `SaveCodec.serialize`, since Godot's own sorts the keys.
 
@@ -33,7 +43,8 @@ Read JSON with `SaveCodec.parse_json`, since Godot's own turns every integer int
 
 - A slot is one JSON file, `user://saves/slot_<n>.save`, written through `SaveSlots.write` alone. It reads the new file back before it replaces the old one, which it keeps as a backup.
 - Ask `SaveSlots.look(slot)["kind"]`, never whether a summary is empty. Of `empty`, `hero`, `damaged`, `newer` and `older`, only `empty` is free to take.
-- An erased hero is kept aside until another takes the slot, so the Saves screen can bring them back.
+- An erased hero is kept aside until another takes the slot, so the Saves screen can bring them back. `SaveSlots.room()` gives that slot last, and whoever writes there (New Game, Duplicate, Paste) asks first.
+- The hero in hand deleted, the title takes up the one saved last (`GameState.take_up()`), so there is a Continue while anyone is left; a slot this version can't read keeps the bookmark.
 - New heroes start from the title's New Game alone, in a free slot. The Saves screen makes none.
 - A code to copy starts with `PXH2.`. `SaveCodec.pasted(text)` reads it, or says why it can't.
 - Never change `config/custom_user_dir_name` in `project.godot`: every player would lose their heroes.

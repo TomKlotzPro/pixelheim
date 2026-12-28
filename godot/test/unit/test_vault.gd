@@ -192,7 +192,9 @@ func test_fafnyr_shows_the_hoard_he_hated() -> void:
 	var scene: Array = Cutscene.scenes()[Vault.FIRST_WORD]
 	var said: Array = scene.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption").map(func(step: Dictionary) -> String: return step["text"])
 	assert_true(said.any(func(line: String) -> bool: return line.contains("It's all corners.")), "Take it. It's all corners.")
-	assert_true(scene.any(func(step: Dictionary) -> bool: return step["kind"] == "actor" and step["sheet"] == "bosses/fafnyr_free"), "Fafnyr himself, his collar off")
+	var lies: Dictionary = scene.filter(func(step: Dictionary) -> bool: return step["kind"] == "actor" and step.get("sheet", "") == "bosses/fafnyr_free")[0]
+	assert_false(lies.get("fly", false), "Fafnyr himself, his collar off, on the ground (he hung on the forge's front, over its mouth)")
+	assert_true(MapData.load_by_id("mountain_road").is_walkable(Vector2i(int(lies["cell"][0]), int(lies["cell"][1]))), "on open ground")
 	state.mark_seen(Vault.FIRST_WORD)
 	assert_eq(Vault.first_word(door, state.progression), "", "once")
 

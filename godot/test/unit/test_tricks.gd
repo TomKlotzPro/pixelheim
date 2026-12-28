@@ -1421,7 +1421,7 @@ func test_a_hero_who_steps_out_of_the_lane_or_rolls_is_not_struck() -> void:
 ## its own made a pack of gunners deadlier.
 func test_its_packs_guns_hold_their_fire_for_its_volley() -> void:
 	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
-	var mate := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 16))
+	var mate := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 26))
 	var blade := _foe("pirate", false, HERO_AT + Vector2(-16, 0))
 	var trick: Dictionary = Bestiary.trick("pirate_gunner")
 	_run(gunner, 1.2 + 2.0 * TICK)
@@ -1436,9 +1436,36 @@ func test_its_packs_guns_hold_their_fire_for_its_volley() -> void:
 	assert_eq(mate.mode, "chase", "then it shoots on")
 
 
+## Every gun stands still for a volley, so none is told from a lump.
+func test_a_volley_waits_until_its_guns_stand_clear() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	var mate := _foe("pirate_gunner", false, HERO_AT + Vector2(49, 6))
+	_run(gunner, 2.0)
+	assert_eq(gunner.trick.state, "", "its mate on its heels")
+	mate.global_position = HERO_AT + Vector2(48, 26)
+	_run(gunner, 2.0 * TICK)
+	assert_eq(gunner.trick.state, "reload", "stepped aside")
+
+
+## The first hour's players met an elite gunner frozen for good, gun raised: it
+## had cleaved once, so its mate's volley, that held its fire, took it for
+## telling still and never let it go. A roar holds a pack the same way.
+func test_an_elite_that_has_told_a_move_is_let_go_as_any_other() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	var elite := _foe("pirate_gunner", true, HERO_AT + Vector2(16, 0))
+	elite.brain._try(Bestiary.elite_moves("outlaws"))
+	assert_eq(elite.brain.telling, "cleave")
+	await wait_seconds(0.7)
+	assert_eq(elite.mode, "chase", "its cleave struck")
+	_run(gunner, 1.2 + 2.0 * TICK)
+	assert_eq(elite.mode, "cast", "held while its mate reloads")
+	gunner.trick.interrupt()
+	assert_eq(elite.mode, "chase", "and let go")
+
+
 func test_a_blow_while_it_reloads_spoils_the_volley() -> void:
 	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
-	var mate := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 16))
+	var mate := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 26))
 	_run(gunner, 1.2 + 2.0 * TICK)
 	assert_eq(gunner.trick.state, "reload")
 	assert_eq(mate.mode, "cast")

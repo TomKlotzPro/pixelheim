@@ -4,12 +4,13 @@ extends Node2D
 ## The Hollow King's count (the Kings' Vault's idea to play with): on his
 ## floor five of his things lie about his hall, and the one thing nobody ever
 ## did is put them back. E lifts one over the hero's head, both hands full
-## (Player.carrying); E at the pile by his throne puts it back, once he has
-## been drawn off it, and he is on it in one stride, stops there and counts
-## it aloud. A blow that hurts the hero knocks it out of their hands where
-## they stand; one that hurts him makes him lose count, and the last one
-## rolls back out. At five he stands down (Foes.stood_down), and the pile
-## slides off his stair with him asleep on top, there on every later visit.
+## (Player.carrying); E at any part of his hoard (`hoard`: the pile he sits
+## on, a coffer, a heap, the throne) puts it back once he has been drawn off
+## the pile: it flies there, and he is on it in one stride, stops and counts
+## it aloud. A blow that hurts the hero knocks it out of their hands where they
+## stand; one that hurts him makes him lose count, and the last one rolls
+## back out. At five he stands down (Foes.stood_down), and the pile slides
+## off his stair with him asleep on top, there on every later visit.
 ## Its numbers are depths.json's (the dungeon's `idea`).
 ##
 ## Nothing of the count is saved: it lives with the floor's view, and
@@ -26,13 +27,25 @@ const SNORE := Vector2(25, -58)
 ## The picture of his fall he sleeps in: sunk in his robe, the crown on.
 const LIES := 3
 const ROLL_S := 0.5
+## How long one put back flies to its place on the pile.
+const FLIES_S := 0.35
+## How many cells round the hero it is looked for a place to put one down.
+const LOOKS := 3
 const STRIDE_S := 0.25
 const FADE_S := 0.4
 const SLIDE_S := 1.4
 const SAID_S := 1.6
+## This far over the hero a word is still on the screen, under a boss's bar.
+const IN_SIGHT := 100.0
 
 var view: MapView
 var world: World
+## The cells that take one back: the pile's first, then all that stands of the
+## hoard before it, the ground these stand on, and the glint over each while
+## the hero carries one.
+var hoard: Array[Vector2i] = []
+var _ground: Rect2
+var _glints: Array[AnimatedSprite2D] = []
 ## His things as the hall holds them: {icon, home, node}, and those a roll is
 ## still carrying back.
 var things: Array[Dictionary] = []
@@ -46,7 +59,6 @@ var lost := 0
 var _king: Enemy
 var _gold: Node2D
 var _heap: Array[Sprite2D] = []
-var _pile_glint: AnimatedSprite2D
 var _fought := false
 var _since := 0.0
 var _told := false
@@ -59,6 +71,10 @@ var _over := false
 func _init(of_view: MapView) -> void:
 	view = of_view
 	name = "kings_count"
+	hoard.assign([_cell(_numbers()["pile"]), Depths.find_cell(view.data.id)] + view.data.notes.keys())
+	_ground = Rect2(MapView.center(hoard[1]), Vector2.ZERO)
+	for cell in hoard.slice(2):
+		_ground = _ground.expand(MapView.center(cell))
 	_gold = Node2D.new()
 	_gold.position = pile()
 	add_child(_gold)
@@ -77,10 +93,15 @@ func _init(of_view: MapView) -> void:
 		back.visible = false
 		_gold.add_child(back)
 		_heap.append(back)
-	_pile_glint = glint()
-	_pile_glint.position.y -= 8.0
-	_pile_glint.visible = false
-	_gold.add_child(_pile_glint)
+	for cell in hoard:
+		var over := glint()
+		over.position += _drawn(cell).get_center()
+		over.frame = absi(hash(cell)) % over.sprite_frames.get_frame_count("default")
+		# Over the coffers and the throne, which stand among the actors.
+		over.z_index = 20
+		over.visible = false
+		add_child(over)
+		_glints.append(over)
 	if Hunts.settled(_boss(), GameState.progression.story_seen):
 		_sleep(false)
 
@@ -137,7 +158,8 @@ func _physics_process(delta: float) -> void:
 	if _fought and not _king.hunting and not _king.dying:
 		put_out()
 	_fought = _king.hunting
-	_pile_glint.visible = carried >= 0 and clear()
+	for over in _glints:
+		over.visible = carried >= 0 and clear()
 	if _fought and not _told:
 		_since += delta
 		if _since >= float(_numbers()["toldAfter"]):
@@ -161,20 +183,29 @@ func _open() -> bool:
 	return world != null and is_instance_valid(_king) and _king.hunting and not _king.dying
 
 
-## What E would meet, for its cap: the pile while the hero carries and he is
-## off it, else the nearest thing within reach; an empty rect for neither.
+## Whether he still sits on his pile, his things about the hall only to be
+## looked at.
+func _asleep() -> bool:
+	return world != null and is_instance_valid(_king) and not _king.hunting and not _king.dying
+
+
+## What E would meet, for its cap: the hoard while the hero carries and he is
+## off his pile, else the nearest thing within reach; an empty rect for neither.
 func target() -> Rect2:
-	if not _open():
+	if not _open() and not _asleep():
 		return Rect2()
 	if carried >= 0:
-		return Rect2(pile() - Vector2(20, 14), Vector2(40, 22)) if _by_pile() and clear() else Rect2()
+		return _drawn(hoard[place()]) if place() >= 0 and clear() else Rect2()
 	var near := nearest()
 	return Rect2((things[near]["node"] as Node2D).position - Vector2(8, 8), Vector2(16, 16)) if near >= 0 else Rect2()
 
 
-## E: the thing within reach lifted; the one carried put back at the pile,
-## or down anywhere else. False when it is none of this.
+## E: the thing within reach lifted; the one carried put back on the hoard, or
+## down anywhere else. False when it is none of this.
 func interact() -> bool:
+	if _asleep() and nearest() >= 0:
+		world.messages.log_here(String(_numbers()["dropped"]))
+		return true
 	if not _open():
 		return false
 	if carried < 0:
@@ -182,27 +213,35 @@ func interact() -> bool:
 		if near < 0 or not world.player.can_act() or world.player.attacking:
 			return near >= 0
 		lift(near)
-	elif _by_pile() and clear():
+	elif place() >= 0 and clear():
 		put_back()
-	elif _by_pile():
-		_say(String(_numbers()["mine"]))
+	elif place() >= 0:
+		_say(String(_numbers()["waits" if _king.state == EnemyState.CAST and (_king.brain as EliteBrain).telling == EliteBrain.COUNTING else "mine"]))
 		Sound.play("skill_refused")
 	else:
 		drop()
 	return true
 
 
-## The thing E takes: the nearest to a step ahead of the hero, within reach
-## of their feet; -1 for none.
-func nearest() -> int:
+## The thing E takes, and the part of the hoard it puts one back on (from
+## anywhere beside it, a gap between two coffers too); -1 for none.
+func nearest(reach := _reach()) -> int:
+	return _nearest(range(things.size()).map(func(index: int) -> Vector2: return (things[index]["node"] as Node2D).position if _lies(index) else Vector2.INF), reach)
+
+
+func place(reach := _reach()) -> int:
+	return _nearest(hoard.map(MapView.center), INF if _ground.grow(reach).has_point(world.player.global_position) else reach)
+
+
+## Of `spots`, the nearest to a step ahead of the hero within `reach` of their
+## feet; -1 for none.
+func _nearest(spots: Array, reach: float) -> int:
 	var feet := world.player.global_position
 	var ahead := feet + world.player.facing * MapView.TILE / 2.0
 	var best := -1
-	for index in things.size():
-		var at := (things[index]["node"] as Node2D).position
-		if index in counted or index in rolling or at.distance_to(feet) > _reach():
-			continue
-		if best < 0 or at.distance_to(ahead) < (things[best]["node"] as Node2D).position.distance_to(ahead):
+	for index in spots.size():
+		var at: Vector2 = spots[index]
+		if at.is_finite() and at.distance_to(feet) <= reach and (best < 0 or at.distance_to(ahead) < (spots[best] as Vector2).distance_to(ahead)):
 			best = index
 	return best
 
@@ -211,17 +250,45 @@ func _reach() -> float:
 	return float(_numbers()["reach"]) * MapView.TILE
 
 
+## Whether the thing `index` lies on the floor to be taken.
+func _lies(index: int) -> bool:
+	return index != carried and index not in counted and index not in rolling
+
+
+## Where the hero is wanted next: at the nearest part of the hoard with one of
+## his things in hand, else at the nearest of them.
+func next_cell() -> Vector2i:
+	if carried >= 0:
+		return hoard[place(INF)]
+	var near := nearest(INF)
+	return Packs.cell_of((things[near]["node"] as Node2D).position) if near >= 0 else Bearing.NOWHERE
+
+
+## The Next line once it has been said what he wants, and the way there.
+func lead() -> Dictionary:
+	if not _open() or not (_told or _shouted):
+		return {}
+	var out := Bearing.at_place(String(_king.fighter["name"]), String(_numbers()["next"]), view.data.id, next_cell())
+	out.merge({"place": "", "progress": "%d/%d" % [counted.size(), things.size()], "fight": true}, true)
+	return out
+
+
 func pile() -> Vector2:
-	return MapView.center(_cell(_numbers()["pile"]))
+	return MapView.center(hoard[0])
 
 
-func _by_pile() -> bool:
-	return world.player.global_position.distance_to(pile()) <= _reach()
-
-
-## Whether he stands off his pile: nothing goes back under his feet.
+## Whether he has been drawn off his pile (`clear`, in cells): any nearer, he
+## is still on his gold.
 func clear() -> bool:
 	return _king.global_position.distance_to(pile()) > float(_numbers()["clear"]) * MapView.TILE
+
+
+## What stands on the hoard's `cell`, as drawn.
+func _drawn(cell: Vector2i) -> Rect2:
+	if cell == hoard[0]:
+		return Rect2(pile() - Vector2(20, 14), Vector2(40, 22))
+	var piece := view.prop_nodes.get(cell) as Sprite2D
+	return piece.transform * piece.get_rect() if piece != null else Prompt.pixels(Rect2i(cell, Vector2i.ONE))
 
 
 ## Over the hero's head.
@@ -252,22 +319,50 @@ func _knocked() -> void:
 func drop() -> void:
 	if carried < 0:
 		return
-	_lay(carried, MapView.center(Packs.cell_of(world.player.global_position)))
+	_lay(carried, _in_sight(Packs.cell_of(world.player.global_position)))
 	_empty_hands()
 	Sound.play("hit_blocked")
+
+
+## Where one put down at `cell` lies: there, or the nearest open floor by it
+## that nothing standing is drawn over (one lay whole behind a guard of stone).
+func _in_sight(cell: Vector2i) -> Vector2:
+	var best := cell
+	var least := INF
+	for y in range(-LOOKS, LOOKS + 1):
+		for x in range(-LOOKS, LOOKS + 1):
+			var at := cell + Vector2i(x, y)
+			if Vector2(x, y).length() < least and view.data.is_walkable(at) and Packs.can_see(view.data, cell, at) and at not in hoard and not hidden(at) and not range(things.size()).any(func(index: int) -> bool: return _lies(index) and Packs.cell_of((things[index]["node"] as Node2D).position) == at):
+				least = Vector2(x, y).length()
+				best = at
+	return MapView.center(best)
+
+
+## Whether something that stands further down is drawn over the middle of
+## `cell`.
+func hidden(cell: Vector2i) -> bool:
+	var at := MapView.center(cell)
+	return view.prop_nodes.values().any(func(piece: Sprite2D) -> bool: return piece.position.y > at.y and (piece.transform * piece.get_rect()).has_point(at))
 
 
 ## On the pile again: he is there in a stride, and counts it.
 func put_back() -> void:
 	counted.append(carried)
-	_heap[carried].visible = true
+	var back := _heap[carried]
+	back.visible = true
+	if not GameState.settings.reduce_motion:
+		back.position = world.player.global_position + OVERHEAD - pile()
+		back.z_index = 20
+		var flies := back.create_tween()
+		flies.tween_property(back, "position", PLACES[carried], FLIES_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		flies.tween_property(back, "z_index", 0, 0.0)
 	_empty_hands()
 	put += 1
 	Sound.play("coin_gain")
 	(_king.brain as EliteBrain).stand_still(float(_numbers()["rest"]))
 	_king.face(pile() - _king.global_position)
 	_king.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(_king, "global_position", pile(), STRIDE_S)
-	_say(String(_numbers()["counts"][counted.size() - 1]))
+	_say(String(_numbers()["counts"][counted.size() - 1]), pile())
 	if counted.size() == things.size():
 		_king.wounds.stand_down()
 		_guards_too()
@@ -327,13 +422,15 @@ func _empty_hands() -> void:
 		world.player.carrying = null
 
 
-## His words, over his head; not the same again over themselves.
-func _say(words: String) -> void:
+## His words, over his head (where he stands, or strides to), or as high as is
+## seen from before his hoard; not the same again over themselves.
+func _say(words: String, from := _king.global_position) -> void:
 	if words == _said and GameClock.played() - _said_at < SAID_S:
 		return
 	_said = words
 	_said_at = GameClock.played()
-	world.fx.float_text(words, _king.global_position + Vector2(0, minf(-26.0, _king.drawing.bar_at)), UiStyle.GOLD, true, _king)
+	var over := maxf(from.y + minf(-26.0, _king.drawing.bar_at), world.player.global_position.y - IN_SIGHT)
+	world.fx.float_text(words, Vector2(from.x, over), UiStyle.GOLD, true, _king if from == _king.global_position else null)
 
 
 ## He is gone, one way or the other: the gold slides off the stair under it,
@@ -358,7 +455,8 @@ func _sleep(slides: bool) -> void:
 	for index in things.size():
 		(things[index]["node"] as Node2D).visible = false
 		_heap[index].visible = true
-	_pile_glint.visible = false
+	for over in _glints:
+		over.visible = false
 	var king := EnemyDrawing.sleeper(_boss(), "right", LIES)
 	king.position = ATOP
 	_gold.add_child(king)

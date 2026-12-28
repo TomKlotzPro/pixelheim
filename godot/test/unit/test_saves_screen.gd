@@ -206,6 +206,84 @@ func test_delete_asks_then_keeps_the_hero_aside_and_r_brings_them_back() -> void
 	assert_false(screen.planks["restore"].visible)
 
 
+## Another hero where one deleted still waits, copied or pasted there, would
+## end it: asked first, as over a hero.
+func test_a_deleted_heros_slot_asks_before_another_takes_it() -> void:
+	for slot in [1, 2, 3]:
+		slots.write(slot, _hero("Hero %d" % slot, slot))
+	slots.erase(2)
+	var screen := await _open(0)
+	screen._duplicate()
+	assert_eq(screen.said, "ask")
+	assert_string_contains(screen.status.text, "Hero 2")
+	assert_true(screen.planks["duplicate"].visible and screen.planks["keep"].visible, "its two answers")
+	screen._keep()
+	screen._select(1)
+	screen.paste_text(SaveCodec.encode_code(_hero("Brann", 99)))
+	assert_eq(screen.said, "ask")
+	assert_string_contains(screen.status.text, "Replace Hero 2 in slot 2 with Brann")
+	screen._keep()
+	# R from another page goes to the one whose card names it.
+	screen._select(2)
+	screen._restore()
+	assert_eq(screen.selected, 1)
+	assert_eq(slots.read(2)["hero"]["name"], "Hero 2")
+	screen._delete()
+	screen._delete()
+	screen._select(0)
+	screen._duplicate()
+	screen._duplicate()
+	assert_eq(slots.read(2)["hero"]["name"], "Hero 1", "the second time it is")
+
+
+## A hero still in the first night has the village burning behind them, as
+## their card says, not the calm morning after.
+func test_the_first_night_burns_on_its_heros_page() -> void:
+	slots.write(1, _hero("Hero 1"))
+	var screen := await _open(0)
+	var burns := func() -> bool: return screen._own.find_children("*", "TextureRect", true, false).any(func(piece: TextureRect) -> bool:
+		var cut := piece.texture as AtlasTexture
+		return cut != null and "first/fire" in cut.atlas.resource_path)
+	for chapter: int in [0, 1]:
+		screen._slots[0]["chapter"] = chapter
+		screen._draw_own()
+		assert_eq(burns.call(), chapter == 0, SlotCard.chapter(chapter))
+
+
+## Over the title, deleting the hero last played stays on the page, which says
+## how they come back; back on the title, Continue is another's.
+func test_the_last_played_hero_deleted_from_the_title() -> void:
+	for slot in [1, 2]:
+		slots.write(slot, _hero("Hero %d" % slot, slot))
+	var kept := {"standing_in": GameState.standing_in, "title_seen": GameState.title_seen, "slot": GameState.slot}
+	var mine: Dictionary = GameState.to_dict()
+	GameState.slot = 1
+	GameState.apply(slots.read(1))
+	GameState.standing_in = false
+	GameState.title_seen = false
+	var title: TitleScreen = preload("res://scripts/title_screen.gd").new()
+	add_child(title)
+	await wait_process_frames(2)
+	assert_string_contains(title.options[0]["label"], "Hero 1")
+	title._saves()
+	var screen: SavesScreen = title.get_children().filter(func(child: Node) -> bool: return child is SavesScreen)[0]
+	screen._delete()
+	assert_false("playing" in screen.status.text, "no one is played yet")
+	screen._delete()
+	assert_eq(screen.said, "deleted")
+	assert_eq(slots.deleted(1)["name"], "Hero 1")
+	assert_true(screen.planks["restore"].visible)
+	screen.close()
+	await wait_process_frames(2)
+	assert_string_contains(title.options[0]["label"], "Hero 2", "Continue, whoever is left")
+	assert_eq(title.options[title.selected]["label"], "Saves", "the choice where it was")
+	assert_eq(GameState.slot, 2)
+	title.close()
+	GameState.apply(mine)
+	for name: String in kept:
+		GameState.set(name, kept[name])
+
+
 func test_esc_keeps_the_hero_a_question_is_about() -> void:
 	slots.write(1, _hero("Hrafna"))
 	var screen := await _open(0)

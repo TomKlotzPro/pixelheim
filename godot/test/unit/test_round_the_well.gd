@@ -186,6 +186,22 @@ func test_a_foe_walks_home_round_a_villager_in_its_way() -> void:
 	assert_lte(foe.global_position.distance_to(foe.home), 4.0, "home, not settled against them")
 
 
+## A bone knight that had seen the hero stood chasing behind the Hollow King
+## for as long as he sat there, hunting nobody.
+func test_a_chasing_foe_walks_round_one_that_hunts_nobody() -> void:
+	var king: CharacterBody2D = Enemy.new()
+	king.world = _world
+	king.fighter = Hunts.fighter("hollow_king")
+	king.position = MapView.center(Vector2i(8, 8))
+	king.add_to_group("mobs")
+	_world.add_child(king)
+	king.set_physics_process(false)
+	var foe := _goblin()
+	var hero: Vector2 = _world.player.global_position
+	await _run(foe, 6.0, hero, foe.stance.edge + 2.0)
+	assert_lte(foe.global_position.distance_to(hero), foe.stance.edge + 2.0, "at the hero, past the king")
+
+
 func test_with_no_way_to_the_hero_a_foe_gives_up_and_takes_up_no_chase() -> void:
 	# The hero on an island: every cell round theirs shut.
 	for cell in Packs.AROUND:

@@ -416,3 +416,24 @@ func test_a_fall_takes_a_kept_guards_rim_with_it() -> void:
 	brain._physics_process(0.016)
 	var rim: Color = (foe.sprite.material as ShaderMaterial).get_shader_parameter("outline")
 	assert_eq(rim, Color.TRANSPARENT, "no blue rim on the fallen")
+
+
+## Fafnyr's breath starts under him: its band lay hidden by his own body.
+func test_a_great_foes_mark_is_told_again_over_its_body() -> void:
+	for clear: bool in [false, true]:
+		GameState.settings.clear_warnings = clear
+		for id: String in ["slime", "dragon"]:
+			var foe: Enemy = _foe(id)
+			foe.position = Vector2(40, 60)
+			var mark := Telegraph.mark(_world, Telegraph.band(foe.position, Vector2(80, 20), 40.0, 12.0), TELL, Callable(), false)
+			var before := _world.get_child_count()
+			Telegraph.over(mark, foe)
+			assert_eq(_world.get_child_count() - before, 1 if id == "dragon" else 0, "%s: only one that hides who is behind it" % id)
+			if id == "dragon":
+				var again: Node2D = foe.get_parent().get_child(foe.get_index() + 1)
+				assert_gt(again.position.y, foe.position.y, "sorted before its feet")
+				assert_eq(again.position + (again.get_child(0) as Node2D).position, Vector2.ZERO, "right over the one on the ground")
+				mark.queue_free()
+				await wait_process_frames(3)
+				assert_false(is_instance_valid(again), "gone with it")
+	GameState.settings.clear_warnings = false

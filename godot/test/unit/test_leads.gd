@@ -158,7 +158,7 @@ func test_the_reeds_lead_to_the_marsh_until_the_pack_has_them() -> void:
 	var inn := MainQuest.step("rebuild")
 	var lead := Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 1})
 	# The board, the project and its price (PIX-614).
-	assert_eq(Bearing.line(lead), "Rebuild Sela's inn at the projects board: 150g and Marsh Reed - The Sunken Marsh (1/3)")
+	assert_eq(Bearing.line(lead), "Rebuild Sela's inn at the projects board: 150g and Marsh Reed (1/3) - The Sunken Marsh")
 	assert_eq(lead["map_id"], "overworld", "the marsh west of the gate")
 	var purse: int = GameState.pack.gold
 	GameState.pack.gold = 40
@@ -180,9 +180,9 @@ func test_the_first_brew_says_what_to_gather_before_it_says_to_brew() -> void:
 	state.progression.quests["herbs_for_vex"] = {"progress": 0, "done": false}
 	var brew := MainQuest.step("first_brew")
 	var lead := Bearing.of_step(brew, state.progression, state.settlement, {})
-	assert_eq(Bearing.line(lead), "To gather for Alchemist Vex: Forest Herb\u00a0- The Whispering Forest (0/1)")
+	assert_eq(Bearing.line(lead), "To gather for Alchemist Vex: Forest Herb (0/1)\u00a0- The Whispering Forest")
 	lead = Bearing.of_step(brew, state.progression, state.settlement, {"forest_herb": 1})
-	assert_eq(Bearing.line(lead), "To gather for Alchemist Vex: Marsh Reed\u00a0- The Sunken Marsh (0/1)")
+	assert_eq(Bearing.line(lead), "To gather for Alchemist Vex: Marsh Reed (0/1)\u00a0- The Sunken Marsh")
 	assert_eq([lead["gather"], lead["region"], lead["main"]], ["marsh_reed", "marsh", true], "the HUD and the map are told")
 	lead = Bearing.of_step(brew, state.progression, state.settlement, {"forest_herb": 1, "marsh_reed": 1})
 	assert_eq([lead["step"], lead["gather"], lead["map_id"]], [brew["text"], "", "town"], "with both, to Vex")

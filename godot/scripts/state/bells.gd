@@ -162,6 +162,15 @@ static func roofs() -> Array[Rect2i]:
 	return out
 
 
+## The same roofs as the Night of Ash's homes are kept (Town.ruins), for the
+## rules of the water the two nights share.
+static func fires() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for roof in roofs():
+		out.append({"rect": roof})
+	return out
+
+
 static func fafnyr_spec() -> Dictionary:
 	return data()["fafnyr"]
 

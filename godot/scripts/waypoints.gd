@@ -40,6 +40,14 @@ static func landing(waypoint: Dictionary) -> Vector2i:
 	return Vector2i(int(waypoint["arrival"]["x"]), int(waypoint["arrival"]["y"]))
 
 
+## Whether one of `open` takes a hero who fell on `map_id` back near it: one on
+## a land the way home from there crosses. The Reach's own don't count: some
+## stand no nearer than the village, where they wake.
+static func lead_back(open: Array, map_id: String) -> bool:
+	var lands := open.map(func(waypoint: Dictionary) -> String: return waypoint["mapId"]).filter(func(land: String) -> bool: return land not in ["town", "overworld"])
+	return Atlas.way_in(lands, map_id, "town") != ""
+
+
 ## Where the list's choice starts: the first waypoint in `usable` on the map
 ## the hero stands on, so the map opens on where they are, else the first on
 ## its page (the Reach's, PIX-269 step 7); -1 (none chosen) when every one

@@ -257,11 +257,13 @@ func _foe_labels() -> Array[Rect2]:
 
 ## The HUD's plates at the top where they stand over the world, for what
 ## rises there to stay under (WorldFx.keep_clear): the boss bar
-## while it shows, a title card, the Next line.
+## while it shows, a title card, the Next line; and the screen's own top (a
+## cloak won there had its name cut).
 func plates_over() -> Array[Rect2]:
 	var plates: Array[Rect2] = []
 	if root == null:
 		return plates
+	plates.append(to_world(Rect2(0.0, 0.0, get_viewport().get_visible_rect().size.x, 0.0)))
 	if boss_bar.following():
 		plates.append(to_world(boss_bar.plate.get_global_rect()))
 	if cards.card_up():

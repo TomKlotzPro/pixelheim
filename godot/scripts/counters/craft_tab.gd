@@ -51,6 +51,20 @@ func rows() -> Array[Dictionary]:
 	return out
 
 
+## The recipe here that a quest taken still asks for, chosen as the counter
+## opens; "" for none.
+func wanted() -> String:
+	for quest: Dictionary in Quests.all():
+		var objective: Dictionary = quest["objective"]
+		var taken: Dictionary = GameState.progression.quests.get(quest["id"], {})
+		if objective["kind"] != "craft" or taken.is_empty() or taken["done"] or int(taken["progress"]) >= int(objective["count"]):
+			continue
+		for row in rows():
+			if row["recipe"]["itemId"] == objective["itemId"]:
+				return row["key"]
+	return ""
+
+
 ## Where what is missing comes from, and the level the recipe takes.
 func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 	var out := super(row, item, piece)

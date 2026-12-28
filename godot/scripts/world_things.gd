@@ -134,6 +134,10 @@ var rows: Dictionary[StringName, Dictionary] = {
 ## What E takes facing `cell` ahead of the folk beside, or &"" for nothing of
 ## the core's.
 func takes(cell: Vector2i) -> StringName:
+	# With both hands full (KingsCount), nothing: his hoard's words took E
+	# where his things go back.
+	if world.player.carrying != null:
+		return &""
 	for kind in rows:
 		if rows[kind]["on"].call(cell):
 			return kind
@@ -449,8 +453,13 @@ func _station_at(cell: Vector2i) -> String:
 ## The stairs down from a room to the cellar under it (a house
 ## opened straight onto a dungeon): where they go, asked as a question with
 ## no face; going down takes them, staying (or Esc) leaves the hero at the
-## top.
+## top. Never while a boss hunts them: a roll of the fight ended on the stair,
+## and its yes was refused (Departure).
 func ask_down(cell: Vector2i) -> void:
+	var boss := world.foes.boss_hunting()
+	if boss != null:
+		world.departure.say_barred(boss)
+		return
 	var map: MapData = world.map
 	# The lower stair to the deep as the day lays it now: the day
 	# may have turned since the map was drawn.
@@ -473,6 +482,7 @@ func ask_down(cell: Vector2i) -> void:
 func _open_projects(_cell: Vector2i) -> void:
 	var ledger := preload("res://scripts/town_hall_screen.gd").new()
 	ledger.tree_exited.connect(world.stage.after_board)
+	world.hud.hints.hint_learnt("board")
 	world.add_child(ledger)
 
 

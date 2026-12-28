@@ -51,7 +51,7 @@ func test_a_hunt_counts_the_quarry_that_fell_first() -> void:
 	state.progression.quests["wenna_smugglers"] = {"progress": 3, "done": true}
 	state.spoils.defeat_monster(Hunts.fighter("tidecaller"), "seacave", "", 4)
 	state.questing.resolve_quests("saltmere_wenna")
-	assert_true(Quests.is_ready(Quests.by_id("wenna_tidecaller"), state.progression.quests, state.pack.items))
+	assert_true(state.progression.quests["wenna_tidecaller"]["done"], "handed in at the first word")
 
 
 func test_a_plain_crab_is_no_tidecaller() -> void:
@@ -76,7 +76,7 @@ func test_the_jetty_bites_then_rests() -> void:
 	var after: int = state.pack.items.values().reduce(func(sum: int, n: int) -> int: return sum + n, 0)
 	assert_eq(after, before + 1)
 	var resting: Dictionary = state.spoils.fish("saltmere_jetty")
-	assert_string_contains(resting["message"], "Nothing's biting")
+	assert_string_contains(resting["message"], "gone quiet")
 	assert_true(Gains.is_empty(resting["gains"]))
 	for i in 20:
 		assert_has(["fresh_fish", "sea_glass", "pearl", "old_boot"], Gathering.catch(func() -> float: return i / 20.0))

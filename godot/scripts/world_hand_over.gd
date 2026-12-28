@@ -52,6 +52,7 @@ func to(beside: Dictionary, arrival: Vector2i) -> void:
 	world.fx.loot.settle()
 	_shift_world(by)
 	world.camera_rig.shift(by)
+	world.fx.shift(by)
 	world.last_player_position += by
 	world.map = beside["data"]
 	world.view = beside["view"]
@@ -78,16 +79,18 @@ func to(beside: Dictionary, arrival: Vector2i) -> void:
 
 ## Moves everything standing in the world by `by`: every drawing, the actors
 ## one by one (the actors' layer stays at the origin: its children's places
-## are the world's), and whatever floats over them; never the HUD or the
-## screens.
+## are the world's, and so are what floats' over them, WorldFx.shift); never
+## the HUD or the screens, nor what a picture of its own holds (SeenThrough's
+## two halves went with the ground: nobody was seen behind a tree any more).
 func _shift_world(by: Vector2) -> void:
 	for child: Node in world.get_children():
 		if child == world.actors:
 			for actor: Node in world.actors.get_children():
 				shift(actor as CanvasItem, by)
 		elif child is CanvasItem:
-			shift(child as CanvasItem, by)
-		elif not child is CanvasLayer:
+			if child != world.fx:
+				shift(child as CanvasItem, by)
+		elif not (child is CanvasLayer or child is Viewport):
 			for part: Node in child.get_children():
 				if part is CanvasItem:
 					shift(part as CanvasItem, by)
