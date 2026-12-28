@@ -654,10 +654,9 @@ def fafnyr_pose(anim, i, away):
         return dict(puff=b, low=-.6 * b, neck=((8, 6, 0), (20, 20, 0), (28, 35 + b, 0), (36, 42 + 1.6 * b, 0)), nod=.1, look=.12 * o, eye=('half', 'open', 'open', 'half')[i], sway=(0, .4, 0, -.4)[i],
                     tail=((0, 0), ((0, 3, 5, 3)[i], (0, 2, 4, 1)[i])), wings=[between(FOLDED, HALF, .15 * b)] * 2)
     if anim == 'walk':  # each foot lands with all of him on it
-        go = i / 6 * 2 * np.pi
-        step = lambda p: (8 * np.cos(go + p), max(0, -np.sin(go + p)) * 7)
+        step = lambda n: tread(i + n, 0, 0)[:2]
         b = (0, -2.6, .8)[i % 3]
-        return dict(low=b, pitch=(.03, 0, -.03, -.03, 0, .03)[i], roll=(.05, .06, .02, -.05, -.06, -.02)[i], side=(1, 1.4, .5, -1, -1.4, -.5)[i], feet=(step(0), step(np.pi), step(np.pi * 1.15), step(.15 * np.pi)),
+        return dict(low=b, pitch=(.03, 0, -.03, -.03, 0, .03)[i], roll=(.05, .06, .02, -.05, -.06, -.02)[i], side=(1, 1.4, .5, -1, -1.4, -.5)[i], feet=(step(0), step(3), step(3.45), step(.45)),
                     neck=((8, 6, 0), (21, 17, 0), (32, 28 - b, 0), (42, 34 - b * 1.4, 0)), nod=(.16, .22, .12)[i % 3], look=.1 * o, sway=(.6, 0, -.5)[i % 3], eye='open',
                     tail=(((3, 2, 0, -3, -2, 0)[i], 0), ((-6, -2, 4, 6, 2, -4)[i], 2)), wings=[between(FOLDED, HALF, (.1, .3, .15)[i % 3])] * 2)
     if anim == 'windup':  # he draws back, his wings go up, and the fire climbs his throat
@@ -1581,9 +1580,9 @@ def bordered(front, hem=.92):
 
 
 def mitred(clay, cel, m, v):
-    """lx: -1..1 across it, ly: 0..1 up it: its edges, its bands and its cross."""
+    """lx: -1..1 across it, ly: 0..1 up it: its edges, its bands and the flame worked on them."""
     s, u = clay.lx, clay.ly
-    gold = (np.abs(s) > .84) | (u < .17) | (np.abs(s) < .13) | ((np.abs(u - .5) < .05) & (np.abs(s) < .55))
+    gold = (np.abs(s) > .84) | (u < .17) | (np.abs(s) < .13) | (np.abs(s) < .42 * np.clip((.8 - u) / .3, 0, 1) * np.clip((u - .28) / .1, 0, 1))
     cel.shade(m & (clay.facet == 1), -2)
     cel.fill(m & gold & (clay.facet == 0), 'tarnish', 1 + (v > -.3) + (v > .25) + (v > .75))
     cel.fill(m & (np.abs(u - .1) < .035) & (np.mod(s * 4, 1) < .45), 'tarnish', 0)
@@ -1608,7 +1607,7 @@ SHUT = ['..z0x1x0z.', '..z01110z.', '...z010z..', '....zzz...']
 AGAPE = ['..z1x1x1z.', '..zxxxxxz.', '..zxxxxxz.', '..zxxxxxz.', '..z0x1x0z.', '...01110..', '....zzz...']
 ABBOT_FACE = {'pray': BROW + FACES['dark'] + CHEEK + SHUT, 'wake': BROW + FACES['lit'] + CHEEK + SHUT, 'chant': BROW + FACES['lit'] + CHEEK + AGAPE, 'gasp': BROW + FACES['dark'] + CHEEK + AGAPE}
 BLESSING, OPEN, DOOM = ((-2.4, 3), (-.8, 9), (.8, 8.5), (2.4, 3.5)), ((-4.2, 6), (-2, 9.5), (0, 10.5), (2, 9.5), (3.8, 7.5)), ((-2.2, 3), (-.6, 12.5), (1, 4), (2.4, 3.4))
-PECTORAL = ['.Y.', 'YGg', '.G.', '.g.', '.o.']
+PECTORAL = ['.Y.', 'Y.g', '.g.', '.Gg', '.o.', '.og']  # the key of the crypt
 
 
 def finger(clay, at, aim, fingers):

@@ -115,13 +115,7 @@ def warden(clay, away, anim, i, seam=1, heap=0, sharp=25, chips=(), lamp_at=None
 M = dict(hip=22, hips=8, spine=23, neck=(14, 1, 0), shoulder=(-1, 8, 26), stance=14, ankle=4.8, leg=(11, 10.5), arm=(22, 22))
 
 
-PACE = 13  # how far before its hips a foot is set down, and behind them it is lifted
-
-
-def planted(i):
-    """A foot at `i` of the walk's six: it goes back as fast as the Warden goes on, then swings through."""
-    i = i % 6
-    return (PACE - i * PACE / 1.5, 0) if i <= 3 else ((i - 4.5) * PACE / 1.5, np.sin(np.pi * (i - 3) / 3) * 7)
+PACE = 13
 
 
 def warden_pose(anim, i):
@@ -130,7 +124,7 @@ def warden_pose(anim, i):
         return dict(hip=(0, u, 0), lean=.1, hands=((9, 16, 33), (11, 10, -30)), tilt=(0, .05, 0, -.05)[i])
     if anim == 'walk':
         w = step(i, 8, 6)
-        return dict(hip=(0, (0, -2.4, .8)[w.beat], 1.8 * w.side), lean=(.14, .24, .16)[w.beat], roll=.07 * w.side, twist=-w.c * .2, feet=(planted(i), planted(i + 3)),
+        return dict(hip=(0, (0, -2.4, .8)[w.beat], 1.8 * w.side), lean=(.14, .24, .16)[w.beat], roll=.07 * w.side, twist=-w.c * .2, feet=planted(i, PACE, 7),
                     hands=((9 - 9 * w.c, 17 + abs(w.c) * 2, 33), (11 + 9 * w.c, 10 + (0, 0, 4)[w.beat], -30)), tilt=-.14 * w.side)
     if anim == 'windup':
         return [dict(hip=(-1, -4, 2), lean=.3, twist=.4, hands=((-16, 24, 34), (18, 14, -26)), seam=1),
@@ -159,4 +153,4 @@ def warden_pose(anim, i):
 
 
 if __name__ == '__main__':
-    sheet('seam_warden', warden, warden_pose, foot=(59, 110), stride=PACE * 2 * np.cos(YAWS[0]) / 3)  # a step back from its middle, so that who fights it stands before its lamp
+    sheet('seam_warden', warden, warden_pose, foot=(59, 110), pace=PACE)  # a step back from its middle, so that who fights it stands before its lamp

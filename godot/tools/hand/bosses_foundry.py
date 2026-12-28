@@ -265,9 +265,15 @@ def step(i, long, high):
     return SimpleNamespace(c=c, feet=((long * c, max(0, np.sin(go + np.pi)) * high), (-long * c, max(0, np.sin(go)) * high)), side=1 if i < 3 else -1, beat=i % 3)
 
 
-def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None, lamp=None, stride=7):
+def planted(i, pace, high):
+    """The feet at the walk's `i` of six, each set down `pace` before the hips, going back as fast as the giant goes on, and lifted as far behind them."""
+    foot = lambda u: (pace - u * pace / 1.5, 0) if u <= 3 else ((u - 4.5) * pace / 1.5, np.sin(np.pi * (u - 3) / 3) * high)
+    return foot(i), foot((i + 3) % 6)
+
+
+def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None, lamp=None, pace=None):
     """`draw(clay, away, anim, i, **pose(anim, i))` gives its cel. `head`: the row its head begins on, where something grows higher.
-    `lamp`: where a frame holds a light, a row a facing, {column: [x, y, 'warm']}. `stride`: the ground a picture of its walk covers."""
+    `lamp`: where a frame holds a light, a row a facing, {column: [x, y, 'warm']}. `pace`: that of a walk whose feet are `planted`."""
     rows = []
     for away, yaw in enumerate(YAWS):
         row = []
@@ -281,7 +287,7 @@ def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None, lamp=Non
                 row.append(cel)
         rows.append(row)
     if not only:
-        facts(name, rows, grid(os.path.join(HERE, name), rows), head, lamp, stride, foot)
+        facts(name, rows, grid(os.path.join(HERE, name), rows), head, lamp, pace * 2 * np.cos(YAWS[0]) / 3 if pace else 7, foot)
     return rows
 
 

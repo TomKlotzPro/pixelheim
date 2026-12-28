@@ -114,6 +114,7 @@ def captain(clay, away, anim, i, eyes='watch', aim=(0, 1, .3), edge=(1, 0, 0), s
 
 
 M = dict(hip=31, hips=5, spine=20, neck=(2, 13, 0), shoulder=(0, 6, 14.5), stance=7.5, ankle=4.4, leg=(14, 13.5), arm=(14, 14))
+PACE = 13
 
 
 def captain_pose(anim, i):
@@ -122,7 +123,7 @@ def captain_pose(anim, i):
         return dict(hip=(0, u, 0), hands=((13, 41 + u * .5, 12), (10, 24 + u, -21)), aim=(0, -1, .02), phase=i * 1.57, sway=(0, 1.2, 0, -1.2)[i], nod=(0, -.03, -.05, -.02)[i])
     if anim == 'walk':
         w = step(i, 8, 5)
-        return dict(hip=(0, (0, -1.6, .6)[w.beat], 1 * w.side), lean=.08, twist=-w.c * .12, feet=w.feet, hands=((5 - 2 * w.c, 35, 20), (13 + 2 * w.c, 34, -16)), aim=(.05, 1, .32 + .04 * w.side), phase=i * 1.05, flare=9, sway=1.5 * w.side, bell=1.5 * w.side)
+        return dict(hip=(0, (0, -1.6, .6)[w.beat], 1 * w.side), lean=.08, twist=-w.c * .12, feet=planted(i, PACE, 6), hands=((5 - 2 * w.c, 35, 20), (13 + 2 * w.c, 34, -16)), aim=(.05, 1, .32 + .04 * w.side), phase=i * 1.05, flare=9, sway=1.5 * w.side, bell=1.5 * w.side)
     if anim == 'windup':
         up = ((-.6, .2, 1), (-1, -.2, -.8))
         return [dict(hip=(-1, -4, 1), lean=.2, twist=.3, hands=((-6, 40, 26), (18, 36, -14)), aim=(-.8, .55, .3), feet=((-5, 0), (6, 0)), flare=5, phase=1),
@@ -149,4 +150,4 @@ def captain_pose(anim, i):
 
 
 if __name__ == '__main__':
-    sheet('hollow_captain', captain, captain_pose)
+    sheet('hollow_captain', captain, captain_pose, pace=PACE)
