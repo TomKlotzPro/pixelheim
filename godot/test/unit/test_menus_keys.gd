@@ -100,8 +100,8 @@ func _stick(value: float) -> InputEventJoypadMotion:
 	return push
 
 
-func _counter(tab: String) -> ShopScreen:
-	GameState.trade.stall_shop = Economy.shop_at("town_shop")
+func _counter(tab: String, at := "town_shop") -> ShopScreen:
+	GameState.trade.stall_shop = Economy.shop_at(at)
 	GameState.pack.items.merge({"forest_herb": 10})
 	var counter := ShopScreen.new()
 	counter.start_tab = tab
@@ -327,6 +327,67 @@ func test_a_drop_for_good_answers_only_the_question_shown() -> void:
 	assert_false(here.call(), "X twice, the question shown: the sword goes")
 
 
+## X threw a potion away without a word. All that isn't junk asks first.
+func test_a_potion_asks_before_it_is_dropped_and_junk_does_not() -> void:
+	GameState.pack.items = {"potion_hp": 3, "old_boot": 2, "forest_herb": 7}
+	var pack := _open(InventoryScreen.new()) as InventoryScreen
+	var drop := func(item_id: String, key: String) -> int:
+		pack._select(pack.rows.find_custom(func(row: Dictionary) -> bool: return row.get("item_id", "") == item_id))
+		pack._command(_action(key)).call()
+		return int(GameState.pack.items.get(item_id, 0))
+	assert_eq(drop.call("potion_hp", "drop"), 3, "asked, not dropped")
+	assert_string_contains(pack.status.text, "Drop 1 × Health Potion for good? Press X again.")
+	pack._command(_action("drop")).call()
+	assert_eq(GameState.pack.items["potion_hp"], 2, "one goes on the second")
+	assert_eq(drop.call("forest_herb", "drop"), 6, "the one herb past what crafts keep is junk")
+	assert_eq(drop.call("forest_herb", "drop"), 6, "the next isn't")
+	assert_eq(drop.call("old_boot", "drop_all"), 0, "two old boots: junk whole")
+
+
+## Vex's cauldron opened on the Antidote while only a Health Potion counted.
+func test_craft_opens_on_what_a_quest_wants() -> void:
+	var quest: Dictionary = Quests.all().filter(func(one: Dictionary) -> bool: return one["objective"].get("itemId", "") == "potion_hp" and one["objective"]["kind"] == "craft")[0]
+	GameState.progression.quests[quest["id"]] = {"progress": 0, "done": false}
+	var counter := _counter("Craft", "town_alchemist")
+	assert_true(counter.resting)
+	counter._command(_action("interact")).call()
+	assert_eq(counter.rows[counter.selected]["recipe"]["itemId"], "potion_hp")
+	GameState.progression.quests[quest["id"]]["progress"] = 1
+	assert_eq((counter.counters["Craft"] as CraftTab).wanted(), "", "made: nothing is wanted")
+
+
+## The shelves' footer says the way to the other tabs, as the lists' does.
+func test_every_tab_says_how_to_reach_the_others() -> void:
+	var counter := _counter("Buy", "town_smith")
+	for name in counter.tabs:
+		counter.switch(counter.tabs.find(name))
+		assert_has(_says(counter), "tabs, past the edge" if name == "Buy" else "tabs", name)
+
+
+## At Hilda's Salvage: E, E broke two pieces for good. A piece asks first,
+## and once one is broken the next E only chooses.
+func test_salvage_asks_and_leaves_nothing_chosen() -> void:
+	var fine := InventoryState.create_gear("steel_axe")
+	var worn := InventoryState.create_gear("iron_sword")
+	var junk := InventoryState.create_gear("rusty_sword")
+	GameState.pack.gear.assign([worn, fine, junk])
+	GameState.pack.equipped = {"weapon": worn["uid"]}
+	var counter := _counter("Salvage", "town_smith")
+	var left := func() -> int: return GameState.pack.gear.size()
+	var press := func() -> void: counter._command(_action("interact")).call()
+	counter._select(counter.rows.find_custom(func(row: Dictionary) -> bool: return row["key"] == fine["uid"]))
+	press.call()
+	assert_eq(left.call(), 3)
+	assert_string_contains(counter.status.text, "for good?")
+	press.call()
+	assert_eq(left.call(), 2, "the same again goes ahead")
+	assert_true(counter.resting)
+	press.call()
+	assert_eq(left.call(), 2, "the next E chooses the next piece")
+	press.call()
+	assert_eq(left.call(), 1, "junk, and chosen: it goes without a question")
+
+
 ## The pack marks each piece not worn better, worse or mixed, by shape, and
 ## under the list the chosen one's numbers against what it would replace.
 func test_the_pack_compares_a_piece_at_a_glance() -> void:
@@ -345,7 +406,7 @@ func test_the_pack_compares_a_piece_at_a_glance() -> void:
 	assert_eq(mark.call(worn), "postmark", "worn: stamped")
 	pack._select(row_of.call(better))
 	var numbers: Array = pack._card(pack.rows[pack.selected])["numbers"]
-	assert_eq(numbers.map(func(one: Dictionary) -> String: return one["then"]), ["+2"], "only what changes: the strength")
+	assert_eq(numbers.map(func(one: Dictionary) -> String: return one["then"]), [str(HeroRules.attack(GameState.hero, GameState.pack) + 2), "+2"], "only what changes: the strength, and the attack it makes")
 	assert_has(_says(pack.sheet("card")), "+2", "on the card")
 	pack._select(row_of.call(worn))
 	assert_does_not_have(_says(pack.sheet("card")), "+2", "nothing to set it against")

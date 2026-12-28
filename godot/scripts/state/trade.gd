@@ -248,6 +248,15 @@ static func compare(piece: Dictionary, worn: Dictionary) -> Dictionary:
 	return out
 
 
+## The hero's attack with `piece` in hand: each weapon counts the stat it
+## scales with (a bow said 4 -> 6 to a warrior it took from 13 to 11).
+func attack_with(piece: Dictionary) -> int:
+	var tried := InventoryState.new()
+	tried.gear.assign(owner.pack.gear + [piece.merged({"uid": "tried"}, true)])
+	tried.equipped = owner.pack.equipped.merged({"weapon": "tried"}, true)
+	return HeroRules.attack(owner.hero, tried)
+
+
 ## Worse than `worn`: nothing up and something down. Never worse than nothing.
 static func worse(piece: Dictionary, worn: Dictionary) -> bool:
 	if worn.is_empty():

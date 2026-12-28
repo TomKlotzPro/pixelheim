@@ -13753,8 +13753,8 @@ msgid "All six buttons are taken: put {skill} on one in Skills (Menu)."
 msgstr "Boutons pris : placez {skill} dans Compétences (Menu)."
 
 #: assets/data/hints.json
-msgid "All six keys are taken: put {skill} on one in Skills ({key:skills})."
-msgstr "Six touches prises : placez {skill} dans Compétences ({key:skills})."
+msgid "All six keys are taken: put {skill} on one in Skills ({key:skills} key)."
+msgstr "Six touches prises : placez {skill} dans Compétences (touche {key:skills})."
 
 #: assets/data/hints.json
 msgid "Banked gold earns a little daily and is safe when you fall."
@@ -18945,8 +18945,8 @@ msgid "Four forest herbs, fresh, from the patches in the Whispering Forest. The 
 msgstr "Quatre herbes des bois, fraîches, cueillies aux points de récolte de la Forêt murmurante. Les lits du sanctuaire ne restent jamais vides bien longtemps."
 
 #: assets/data/progression.json
-msgid "Four letters in your satchel ({key:journal})."
-msgstr "Quatre lettres dans votre sacoche ({key:journal})."
+msgid "Four letters in your satchel ({key:journal} key)."
+msgstr "Quatre lettres dans votre sacoche (touche {key:journal})."
 
 #: assets/data/progression.json
 msgid "Four of the big ones. Go for the legs, not the shell."
@@ -19321,8 +19321,8 @@ msgid "In the hollow of an old oak, at the forest's edge east of the gate."
 msgstr "Dans le creux d'un vieux chêne, à l'orée de la forêt, à l'est de la porte."
 
 #: assets/data/progression.json
-msgid "In your satchel ({key:journal}): %s."
-msgstr "Dans votre sacoche ({key:journal}) : %s."
+msgid "In your satchel ({key:journal} key): %s."
+msgstr "Dans votre sacoche (touche {key:journal}) : %s."
 
 #: assets/data/progression.json
 msgid "Ink Nobody Can Copy"
@@ -23557,6 +23557,10 @@ msgid "reforge"
 msgstr "reforger"
 
 #: scripts/counters/salvage_tab.gd
+msgid "Break %s down for good? Do it again to go ahead."
+msgstr "Démonter %s pour de bon ? Recommencez pour confirmer."
+
+#: scripts/counters/salvage_tab.gd
 msgid "Nothing to break down. Worn gear stays on your back."
 msgstr "Rien à démonter. L'équipement porté reste sur votre dos."
 
@@ -23956,6 +23960,10 @@ msgstr "%s (%s)"
 msgid "Armour"
 msgstr "Armure"
 
+#: scripts/goods_page.gd
+msgid "attack"
+msgstr "attaque"
+
 #: scripts/home_screen.gd
 msgid "%s into %s"
 msgstr "%s en %s"
@@ -24335,10 +24343,6 @@ msgstr "Mieux vaut garder ça."
 #: scripts/inventory_screen.gd
 msgid "You've only just had one."
 msgstr "Vous venez d'en prendre."
-
-#: scripts/inventory_screen.gd
-msgid "attack"
-msgstr "attaque"
 
 #: scripts/inventory_screen.gd
 msgid "cures %s"
@@ -25376,6 +25380,10 @@ msgstr "Votre sac"
 msgid "sell a stack"
 msgstr "vendre le lot"
 
+#: scripts/shop_screen.gd
+msgid "tabs, past the edge"
+msgstr "onglets, passé le bord"
+
 #: scripts/shop_sign.gd
 msgid "A house: %dg, at the door"
 msgstr "Une maison : %d or, à signer à la porte"
@@ -26027,6 +26035,10 @@ msgstr "%s, avec %s."
 #: scripts/state/quests.gd
 msgid "%s, in %s."
 msgstr "%s, %s."
+
+#: scripts/state/quests.gd
+msgid "({key:journal} key)"
+msgstr "(touche {key:journal})"
 
 #: scripts/state/quests.gd
 msgid "In %s."

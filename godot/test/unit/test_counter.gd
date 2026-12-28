@@ -237,6 +237,25 @@ func test_the_numbers_go_up_and_down_against_whats_worn() -> void:
 	assert_false(Trade.worse(rusty, {}), "never worse than nothing")
 
 
+## Hilda's Hunting Bow told a warrior "Damage 4 -> 6" in green, and worn it
+## took their Attack from 13 to 11: the stat a weapon scales with counts.
+func test_a_weapon_is_told_by_the_attack_it_makes() -> void:
+	GameState.hero.stats["strength"] = 9
+	GameState.hero.stats["dexterity"] = 5
+	var kept := [GameState.pack.gear.duplicate(), GameState.pack.equipped.duplicate()]
+	var sword := InventoryState.create_gear("rusty_sword")
+	GameState.pack.gear.assign([sword])
+	GameState.pack.equipped = {"weapon": sword["uid"]}
+	var ware := {"itemId": "hunting_bow", "rarity": "common", "bonus": 0}
+	assert_eq(GoodsPage.changes(ware, sword)[0], {"label": "Attack", "now": "13", "then": "11", "better": false})
+	assert_eq(GameState.pack.equipped, {"weapon": sword["uid"]}, "tried on, not worn")
+	GameState.pack.gear.append(InventoryState.create_gear("hunting_bow"))
+	GameState.upkeep.equip(GameState.pack.gear[1]["uid"])
+	assert_eq(HeroRules.attack(GameState.hero, GameState.pack), 11, "as the Stats page says once it is")
+	GameState.pack.gear.assign(kept[0])
+	GameState.pack.equipped = kept[1]
+
+
 ## The pack's word for a piece at a glance.
 func test_the_pack_says_better_worse_or_mixed() -> void:
 	_wear("iron_sword")

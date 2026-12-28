@@ -1716,8 +1716,8 @@
       "(Maren turns a tin box over in her hands, black with soot.) I dug this out of my hearth. Five letters I wrote fifty years ago, and never sent.",
       "You carry letters, courier. Take the ones that can still be delivered. The fifth has no address."
     ],
-    "taken": "Four letters in your satchel ({key:journal}).",
-    "takenSome": "In your satchel ({key:journal}): %s.",
+    "taken": "Four letters in your satchel ({key:journal} key).",
+    "takenSome": "In your satchel ({key:journal} key): %s.",
     "answered": "Maren's letters were answered long ago: you brought their keepsakes home. She keeps the fifth.",
     "news": {"villager_bram": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."},
     "room": "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."

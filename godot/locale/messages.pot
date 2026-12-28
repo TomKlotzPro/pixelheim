@@ -13753,7 +13753,7 @@ msgid "All six buttons are taken: put {skill} on one in Skills (Menu)."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "All six keys are taken: put {skill} on one in Skills ({key:skills})."
+msgid "All six keys are taken: put {skill} on one in Skills ({key:skills} key)."
 msgstr ""
 
 #: assets/data/hints.json
@@ -18945,7 +18945,7 @@ msgid "Four forest herbs, fresh, from the patches in the Whispering Forest. The 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four letters in your satchel ({key:journal})."
+msgid "Four letters in your satchel ({key:journal} key)."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19321,7 +19321,7 @@ msgid "In the hollow of an old oak, at the forest's edge east of the gate."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "In your satchel ({key:journal}): %s."
+msgid "In your satchel ({key:journal} key): %s."
 msgstr ""
 
 #: assets/data/progression.json
@@ -23557,6 +23557,10 @@ msgid "reforge"
 msgstr ""
 
 #: scripts/counters/salvage_tab.gd
+msgid "Break %s down for good? Do it again to go ahead."
+msgstr ""
+
+#: scripts/counters/salvage_tab.gd
 msgid "Nothing to break down. Worn gear stays on your back."
 msgstr ""
 
@@ -23956,6 +23960,10 @@ msgstr ""
 msgid "Armour"
 msgstr ""
 
+#: scripts/goods_page.gd
+msgid "attack"
+msgstr ""
+
 #: scripts/home_screen.gd
 msgid "%s into %s"
 msgstr ""
@@ -24334,10 +24342,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "You've only just had one."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "attack"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -25376,6 +25380,10 @@ msgstr ""
 msgid "sell a stack"
 msgstr ""
 
+#: scripts/shop_screen.gd
+msgid "tabs, past the edge"
+msgstr ""
+
 #: scripts/shop_sign.gd
 msgid "A house: %dg, at the door"
 msgstr ""
@@ -26026,6 +26034,10 @@ msgstr ""
 
 #: scripts/state/quests.gd
 msgid "%s, in %s."
+msgstr ""
+
+#: scripts/state/quests.gd
+msgid "({key:journal} key)"
 msgstr ""
 
 #: scripts/state/quests.gd

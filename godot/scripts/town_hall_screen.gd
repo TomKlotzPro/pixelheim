@@ -34,7 +34,7 @@ func _view() -> String:
 
 
 func _verb() -> String:
-	return Text.t("fund it")
+	return "" if not resting and rows[selected].get("done", false) else Text.t("fund it")
 
 
 ## Where the village stands and what the age it builds asks, then who has come
