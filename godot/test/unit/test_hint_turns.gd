@@ -212,6 +212,16 @@ func test_the_board_tip_stays_by_the_board() -> void:
 	assert_false(hud.hints.hint_there("board"), "nor off the screen")
 
 
+## Each said only where it is of use: the way back from the inn the hero wakes
+## in, the wait for the tide on a floor the sea comes into.
+func test_the_way_back_and_the_tide_are_told_where_they_are_true() -> void:
+	for seen: Array in [["way_back", "town_inn", "seacave"], ["tide", "seacave_galleries", "shafts"]]:
+		world.map.id = seen[1]
+		assert_true(hud.hints.hint_there(seen[0]), "%s in %s" % [seen[0], seen[1]])
+		world.map.id = seen[2]
+		assert_false(hud.hints.hint_there(seen[0]), "%s in %s" % [seen[0], seen[2]])
+
+
 ## PIX-433: "Quest accepted" and the journal's hint stood as two boxes at
 ## once. The plate goes first and the hint's line waits until it has gone.
 func test_a_hint_is_a_line_of_the_log_and_waits_behind_the_plate() -> void:
