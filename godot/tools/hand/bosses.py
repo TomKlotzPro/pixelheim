@@ -1175,15 +1175,17 @@ def curled(clay, b, eye, free=False):
         crystal(clay, on(-20, 20, 3.4), on(8, 3 * k, 5 * k + 1.5), 2.2)
     clay.ball(Joint(on(12, 1, 4)), (8, 4.6, 6), PELT.like(group='paw0'))  # a paw on either side of it
     clay.ball(Joint(on(-13, 0, 4)), (8, 4.6, 6), PELT.like(group='paw1'))
-    h = Joint(on(24, 19, 9 + b * .5), turned(yaw=np.pi - np.arctan2(s, c) + .15, pitch=-.12))  # its nose to the light
+    h = Joint(on(24, 19, 12 + b * .5), turned(yaw=np.pi - np.arctan2(s, c) + .15, pitch=-.12))  # its nose to the light
     pelt = PELT.like(group='rimehead')
     clay.ball(h, (9.5, 8.2, 8.6), pelt)
     clay.limb([h(2, 0, 0), h(11, -1.4, 0), h(19, -2.6, 0)], (7.4, 6, 5), pelt)
     clay.limb([h(0, -5.5, 0), h(9, -6, 0), h(17, -5.6, 0)], (4.4, 3.6, 2.6), pelt.like(group='rimejaw'))
     for k in (1, -1):
         clay.limb([h(-2, 5.6, 5 * k), h(5, 7, 5 * k), h(11, 4.6, 4.2 * k)], (2.6, 2.4, 1.2), pelt.like(group='rimebrow%d' % k))
+    for f, long in ((4, 5), (9, 6), (14, 5), (18, 3)):  # its beard
+        icicle(clay, h(f, -6, -4.4), long)
     horns(clay, h, 1)
-    clay.face(h(7, .6, -8), WOLF_EYES[eye], COLD_EYE, near=6, flip=True)
+    clay.face(h(8.5, .6, -8), WOLF_EYES[eye], COLD_EYE, near=9, flip=True)
     clay.face(h(21, .2, -4), ['kk.', '.kk'], KEY, near=5)
     if not free:
         hang_lantern(clay, on(-3, 19, 11.5), near=30)

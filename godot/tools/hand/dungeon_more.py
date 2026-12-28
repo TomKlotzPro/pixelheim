@@ -280,6 +280,29 @@ def stair_in(ramp, lip=3, trim=None, step=None):
     return c, facts
 
 
+def stair_under(ramp, lip=3, trim=None, step=None):
+    """The way down where the rock comes to the floor's edge: an arch in its face, and the steps going in under it, one below the other, till they can't be told."""
+    c, yy, xx = canvas(34, 44)
+    hole = doorway(c, 16.5, 15, 10.6, 11, 42, 5, ramp, lip, 61)
+    r, y = step or ramp, 43
+    for k, tall in enumerate((7, 6, 5, 4)):  # each further off: lower, darker, thinner, and less of it between its walls
+        a, b, t = 7 + k * 3 // 2, 26 - k * 3 // 2, lip + 1 - k
+        c.rect(6, y - tall + 1, a - 1, y, C(ramp, max(0, 2 - k))); c.rect(b + 1, y - tall + 1, 27, y, C(ramp, max(0, 1 - k)))  # the walls going down with it
+        for x in range(a, b + 1):
+            hollow = int(round(1.5 * np.sin(np.pi * (x - a) / (b - a)) ** 2)) if tall > 4 else 0
+            shade = 1 if x > b - 4 + k // 2 else 0
+            c.rect(x, y - tall + 1, x, y, INK)
+            c.rect(x, y - tall + 2 + hollow, x, y, C(r, max(0, t - 1 - shade)))  # its tread
+            c.dot(x, y - tall + 2 + hollow, C(r, max(0, t + 1 - shade)))  # its edge, worn, and the light on it
+        y -= tall
+    if trim:
+        for x in range(5, 29):
+            if (x * 7) % 23 > 5:
+                c.dot(x, 1, C(*trim))
+    c.outline()
+    return framed(c), {'foot': [17, 43], 'cells': [1, 1], 'lies': 'flat'}
+
+
 def stair_out(ramp, lip=3, trim=None, step=None):
     """The floor given way: a flight that climbs out of it between two broken walls, the day falling down its steps."""
     c, facts = stair_up(ramp, lip, trim, step)
@@ -551,7 +574,7 @@ def stub():
 def more():
     out = {'sleepers_%d%s' % (m, '_%d' % (v + 1) if v else ''): sleepers(m, v) for m in (1, 2, 3, 4, 5, 6, 8, 9, 10, 12) for v in range(3)}
     stone_ = {'sea': ('reef',), 'crypt': (S,), 'mine': ('pit', 3, None, T), 'ice': ('glacier',), 'vault': (R, 3, (G, 2))}
-    out.update({'%s_%s' % (name, look): made(*how) for look, how in stone_.items() for name, made in (('stair_in', stair_in), ('stair_out', stair_out))})
+    out.update({'%s_%s' % (name, look): made(*how) for look, how in stone_.items() for name, made in (('stair_in', stair_in), ('stair_out', stair_out), ('stair_under', stair_under))})
     barnacled = lambda c: (c.outline(), barnacles(c, ((9, 20), (13, 22))))
     fallen = (((7, 23, 9, 6, 2, 1), (17, 24, 13, 9, 3, -1), (26, 23, 6, 5, 1, 1), (12, 15, 8, 5, 3, 1)), ((9, 23, 13, 11, 2, 2), (21, 24, 11, 6, 3, 0), (14, 13, 7, 4, 3, -1), (27, 24, 4, 3, 2, 0)))
     bare = lambda c: (setattr(c, 'c', np.where((c.c >= 0) & (c.c // 8 == RAMP['fen']), C(R, 1), c.c)), c)[1]

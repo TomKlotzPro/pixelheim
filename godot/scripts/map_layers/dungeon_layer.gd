@@ -190,8 +190,9 @@ static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 ## What the floor itself puts on `cell` (MapData.pieces: a set piece's part, ""
 ## where the one beside it covers it; the shortcut's door, shut or open), or
 ## the stair its portal is, in place of what was drawn there: a stair down
-## let into the ground, a gate in its wall, the rest among the actors. Out of
-## the dungeon a stair up climbs into the day, else to the floor above.
+## let into the ground, or under an arch in the wall whose face would lie over
+## its far half, a gate in its wall, the rest among the actors. Out of the
+## dungeon a stair up climbs into the day, else to the floor above.
 static func set_piece(view: MapView, cell: Vector2i) -> void:
 	if view.prop_nodes.has(cell):
 		view.prop_nodes[cell].queue_free()
@@ -202,11 +203,13 @@ static func set_piece(view: MapView, cell: Vector2i) -> void:
 		if view.data.grid[cell] == "cave":
 			var to := String(view.data.portals[cell].get("mapId", ""))
 			piece = "stair_up" if Depths.floor_of(to).is_empty() else "stair_in"
+		elif view.data.tile_at(cell + Vector2i.UP) == "wall":
+			piece = "stair_under"
 	if piece == "":
 		return
 	var found := DungeonArt.find(view.dressing["look"], piece)
 	var at := foot_of(cell)
-	if piece == "stair_down" or piece.begins_with("gate"):
+	if piece in ["stair_down", "stair_under"] or piece.begins_with("gate"):
 		var out := WorldArt.sprite(found[0], found[1])
 		out.material = Relief.material(Relief.PLAIN, false)
 		if piece == "stair_down":
