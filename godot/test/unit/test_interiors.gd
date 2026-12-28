@@ -163,6 +163,8 @@ func test_every_room_is_furnished_and_still_walkable() -> void:
 			for cell: Vector2i in fixtures:
 				if fixtures[cell] in _used(key) and (_beside(before, cell) or before.has(cell)):
 					assert_true(_beside(reach, cell) or reach.has(cell), "%s: the %s at %s" % [said, fixtures[cell], cell])
+			var shut_in := before.keys().filter(func(cell: Vector2i) -> bool: return map.is_walkable(cell) and not reach.has(cell))
+			assert_eq(shut_in, [], "%s: floor nobody can walk to" % said)
 			var open := fixtures.values().count("floor")
 			assert_gt(reach.size(), open / 2, "%s keeps its floor" % said)
 
@@ -209,6 +211,18 @@ func test_every_improvement_shows_in_every_house_that_takes_it() -> void:
 		var manor := _map("town_house@3")
 		RoomArt.unbuilt(manor.grid, {"herbs": herbs})
 		assert_eq(manor.grid.values().has("cauldron"), herbs == 3, "the alchemy nook's cauldron at step %d" % herbs)
+
+
+## What is bought hangs where the room's own things hung, as it stands where
+## they stood, and nothing is left behind a high case: the map comes down for
+## the weapon rack, the lamp for the bread shelf.
+func test_what_is_bought_takes_the_place_of_the_rooms_own() -> void:
+	var hung := func(steps: Dictionary) -> Array:
+		var pieces: Array = RoomArt.plan("town_house@2", _map("town_house@2").grid, steps)["pieces"]
+		return pieces.map(func(piece: Dictionary) -> String: return piece["name"])
+	assert_has(hung.call({}), "wall_map")
+	assert_does_not_have(hung.call({"rack": 1}), "wall_map")
+	assert_eq(hung.call({"hearth": 2}).count("wall_lamp"), hung.call({}).count("wall_lamp") - 1, "no lamp behind the bread")
 
 
 ## No window behind what hangs on a wall or stands against it (PIX-582: the

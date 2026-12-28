@@ -276,6 +276,8 @@ def home_mended_wall(c):
             c.rect(x, 9, x + 16, 14, C('hide', 3)); c.rect(x, 9, x + 16, 9, C('hide', 4)); c.rect(x, 14, x + 16, 14, C('hide', 1)); c.rect(x + 16, 10, x + 16, 14, C('hide', 1)); strokes(c, x, 10, x + 15, 13, x, 24, (4, 10), .2)
             c.rect(x + 2, 11, x + 2, 12, C('hide', 0)); c.rect(x + 14, 11, x + 14, 12, C('hide', 0))
     dado(c, 25, 29, 14, 'timber', 2, (6, 10)); rail(c, 22); skirting(c); plate(c, 24)
+    for n, x in enumerate((140, 252) if c.w == 352 else ()):                  # the cottage's posts: clear of windows, lamps and what stands there
+        stud(c, x, 5, 31, 70 + n, 7 + n % 2)
 
 
 def home_fine_wall(c):
@@ -284,6 +286,8 @@ def home_fine_wall(c):
     for x in range(0, c.w, 16):
         c.rect(x, 8, x + 15, 8, C('ivory', 1)); c.map(x + 5, 9, ['m...m', '.mMm.', '..m..'], {'m': C('ivory', 1), 'M': C('rust', 2)})
     dado(c, 23, 29, 6, 'tar', 2, (8, 12)); rail(c, 20); skirting(c, 'timber', 3); plate(c, 27)
+    for n, x in enumerate((72, 194, 276, 342) if c.w == 416 else ()):
+        stud(c, x, 5, 31, 80 + n, 7 + n % 2)
 
 
 # ---- floors
@@ -491,6 +495,8 @@ def shell(name):
         k = np.clip(((xx - x0) * (x1 - x0) + (yy - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
         worn = np.maximum(worn, 1 - np.hypot(xx - x0 - k * (x1 - x0) - 7 * np.sin(k * 3), yy - y0 - k * (y1 - y0)) / 34)
     floor(ground, worn)
+    for x in fires:                                                          # soot at the foot of each fire; the floor past it is kept for its light
+        ground.shade(np.hypot((xx - x) / 26, (yy - 5) / 9) + (noise(deep, inner, 9, seed + x + 2, 5) - .5) * .8 < .92, -1)
     ground.shade(yy < 3 + (noise(deep, inner, 13, seed) > .5) * 2, -1); ground.shade(xx < 2 + (noise(deep, inner, 11, seed + 1) > .5), -1)
     c.put(face, 32, 16); c.put(ground, 32, 48)
     for kind, n, x, y in (('top', inner, 32, 8), ('front', inner, 32, (h - 1) * 16), ('side_left', deep, 24, 48), ('side_right', deep, inner + 32, 48), ('side_left', 32, 24, 16), ('side_right', 32, inner + 32, 16)):
