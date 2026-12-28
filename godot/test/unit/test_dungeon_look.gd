@@ -374,3 +374,19 @@ func test_a_floor_is_drawn_dressed_with_dust_in_its_torches_light() -> void:
 			assert_eq(fires.size(), 1, "%s: its lamps' fires, one layer" % map_id)
 			assert_lt((fires[0] as Node).get_index(), view.dungeon_objects.get_index(), "%s: what is set before a wall hides them too" % map_id)
 	GameState.settings.reduce_motion = still
+
+
+## Seen whole in its shade, the hero sat on a stone king's shoulders.
+func test_whoever_is_behind_a_figure_of_stone_shows_on_both_sides_of_it() -> void:
+	var map := MapData.load_by_id("vault_1")
+	var root := Node2D.new()
+	add_child_autofree(root)
+	var actors := Node2D.new()
+	root.add_child(actors)
+	var view := MapView.new(map, actors)
+	view.plan(map.spawn)
+	view.build(root)
+	assert_eq((view.prop_nodes[Vector2i(52, 9)] as Sprite2D).material, MapLayer.hides_material())
+	for piece: String in DungeonLayer.FIGURES:
+		var found := DungeonArt.find("crypt" if piece == "statue" else "vault", piece)
+		assert_lt(WorldArt.size(found[0], found[1]).x, 26, "%s is no wider than the hero" % piece)
