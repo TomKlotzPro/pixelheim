@@ -29,9 +29,9 @@ for _name, _n, _fps, _loop in (('idle', 4, 4, True), ('walk', 6, 10, True), ('gi
     TABLE[_name] = {'at': COLUMNS, 'frames': _n, 'fps': _fps, 'loop': _loop}
     COLUMNS += _n
 
-# rows of leg and of chest, half the chest from the front and from the side, how thick an arm, how far they stoop
+# rows of leg and of chest, half the shoulders from the front, half the waist and hips, half the chest from the side, how thick an arm, how far they stoop
 BUILDS = {
-    'medium': dict(leg=6, chest=7, half=5, deep=4, arm=2, stoop=0),
+    'medium': dict(leg=9, chest=8, half=5, waist=4, deep=4, arm=2, stoop=0),
     'thin': dict(leg=6, chest=7, half=4, deep=3, arm=2, stoop=0),
     'stout': dict(leg=5, chest=8, half=7, deep=6, arm=3, stoop=0),
     'tall': dict(leg=7, chest=8, half=5, deep=4, arm=2, stoop=0),
@@ -64,9 +64,9 @@ FRONT = {
         _p(main=(5, -1), off=(0, -1), drop=1, angle=285, over='m'),
         _p(main=(1, 0), angle=260, over='m')],
     'bow': [  # let down again; half drawn, full drawn, let go
-        _p(main=(3, -1), off=(-5, 0), over='mo', angle=270), _p(main=(6, -3), off=(-6, 1), over='mo', angle=270),
-        _p(main=(6, -6), off=(-6, 1), over='mo', angle=270, feet=((-1, 0), (1, 0))),
-        _p(main=(1, -7), off=(-6, 2), over='mo', angle=270, drop=1, feet=((-1, 0), (1, 0)))],
+        _p(main=(3, -1), off=(-5, -2), over='mo', angle=270), _p(main=(6, -3), off=(-6, -1), over='mo', angle=270),
+        _p(main=(6, -6), off=(-6, -1), over='mo', angle=270, feet=((-1, 0), (1, 0))),
+        _p(main=(1, -7), off=(-6, 0), over='mo', angle=270, drop=1, feet=((-1, 0), (1, 0)))],
     'staff': [  # up, brought down on them, up again
         _p(main=(-3, -5), angle=90), _p(main=(-3, -11), off=(2, -9), angle=90, shut=True),
         _p(main=(-3, -3), off=(2, -4), lean=-1, drop=1, angle=268, over='m', feet=((-1, 0), (1, 0))), _p(main=(-2, -3), angle=112)],
@@ -79,7 +79,7 @@ FRONT = {
     # both hands on it: gathered low, off the ground with it overhead, down on the foe, held there, up again
     'slam': [
         _p(main=(-2, -9), off=(-9, -9), drop=2, lean=1, angle=75, over='o', feet=((-1, 0), (1, 0))),
-        _p(main=(5, -20), off=(-5, -20), drop=-4, angle=90, over='mo', feet=((-1, 5), (1, 4))),
+        _p(main=(5, -17), off=(-5, -17), drop=-4, angle=90, over='mo', feet=((-1, 5), (1, 4))),
         _p(main=(5, -1), off=(-5, -1), drop=2, angle=270, over='mo', feet=((-2, 0), (2, 0))),
         _p(main=(5, 0), off=(-5, 0), drop=3, angle=270, over='mo', feet=((-2, 0), (2, 0))),
         _p(main=(3, -1), off=(-1, -1), drop=1, angle=262, over='m')],
@@ -163,7 +163,7 @@ BACK = dict(FRONT, sword=[
     _p(main=(0, -13), off=(2, -3), drop=-1, angle=78, feet=((-1, 0), (1, 0))), _p(main=(-2, -4), angle=92)],
     slam=[
     _p(main=(-2, -9), off=(-9, -9), drop=2, lean=1, angle=105, over='o', feet=((-1, 0), (1, 0))),
-    _p(main=(5, -20), off=(-5, -20), drop=-4, angle=90, over='mo', feet=((-1, 5), (1, 4))),
+    _p(main=(5, -17), off=(-5, -17), drop=-4, angle=90, over='mo', feet=((-1, 5), (1, 4))),
     _p(main=(5, -14), off=(-5, -14), drop=1, angle=90, over='mo', feet=((-2, 0), (2, 0))),
     _p(main=(5, -13), off=(-5, -13), drop=2, angle=90, over='mo', feet=((-2, 0), (2, 0))),
     _p(main=(2, -3), angle=222, over='m')],
@@ -172,6 +172,11 @@ BACK = dict(FRONT, sword=[
     _p(main=(1, -7), off=(-5, -6), drop=1, angle=90, over='mo', feet=((-1, 0), (1, 0))),
     _p(main=(-1, -16), off=(1, -16), drop=-1, angle=90, feet=((-2, 0), (2, 0))),
     _p(main=(-2, -7), off=(1, -4), angle=225, feet=((-1, 0), (1, 0)))])
+
+
+def legw(b):
+    """How thick a leg is, from the front."""
+    return 4 if b.get('waist', b['half']) > 4 else 3
 
 
 def action(column):
@@ -209,8 +214,8 @@ def pose(facing, column, build='medium'):
     right = [24 + h, top + reach]
     p['shoulder'], p['off_shoulder'] = [left[0] + lean, top + 1], [right[0] + lean, top + 1]
     p['hand'], p['off_hand'] = [left[0] + a - 2 + main[0], left[1] + main[1]], [right[0] + off[0], right[1] + off[1]]
-    f = m['feet']
-    p['feet'] = [[24 - h + f[0][0], f[0][1]], [23 + h - 3 + f[1][0], f[1][1]]]
+    f, h = m['feet'], b.get('waist', h)
+    p['feet'] = [[24 - h + f[0][0], f[0][1]], [24 + h - legw(b) + f[1][0], f[1][1]]]
     p['chin'] = [23 + lean + m['head'][0], top - 1 + m['head'][1] + b['stoop']]
     if back:  # the same person turned round: their right hand is now on our right, and what was before them is behind
         flip = lambda q, w: [47 - q[0] - (w - 1), q[1]]
@@ -218,7 +223,7 @@ def pose(facing, column, build='medium'):
             p[n] = flip(p[n], a)
         for n in ('hand', 'off_hand'):
             p[n] = flip(p[n], 2)
-        p['feet'] = [flip(q, 4) for q in p['feet']]
+        p['feet'] = [flip(q, legw(b)) for q in p['feet']]
         p['chin'] = [46 - p['chin'][0], p['chin'][1]]
         p['angle'] = 180 - m['angle']
         p['over'], p['under'] = m['under'], m['over']
@@ -284,17 +289,17 @@ def leg(c, p, i, clothes):
     x, up = p['feet'][i]
     legs, boots = clothes.get('legs', ('timber', 2)), clothes.get('boots', BOOTS)
     far = 1 if (side and i == 1) or (not side and up > 1) else 0
+    hips, w = b.get('waist', b['half']), legw(b)
     if p['tuck'] and side:  # the knee drawn up before the chest
         paint(c, limb([(x - 7, GROUND - 4), (x + 1, GROUND - 9), (x, GROUND - 4)], 3), (legs[0], legs[1] - i))
     if p['kneel']:
         m = np.zeros((CELL, CELL), bool)
-        x0 = 18 if side else (24 - b['half'] if x < 23 else 23 + b['half'] - 3)
-        m[p['hip'] - 1:GROUND - 1, x0:x0 + (9 if side else 4)] = True
+        x0 = 18 if side else (24 - hips if x < 23 else 24 + hips - w)
+        m[p['hip'] - 1:GROUND - 1, x0:x0 + (9 if side else w)] = True
         paint(c, m, (legs[0], legs[1] - (side and i == 1)))
         return
     foot = GROUND - 2 - up
-    w = 4 if b['half'] > 4 else 3
-    hx = (21 if side else (24 - b['half'] if x < 23 else 24 + b['half'] - w)) + (p['lean'] // 2 if side else 0)
+    hx = (21 if side else (24 - hips if x < 23 else 24 + hips - w)) + (p['lean'] // 2 if side else 0)
     m = np.zeros((CELL, CELL), bool)
     n = max(1, foot - 1 - p['hip'])
     for y in range(p['hip'], foot):
@@ -324,8 +329,9 @@ def chest(p, extra=0, flare=0, sway=0):
     """The mask of the trunk: from the shoulders to `extra` rows below the hip, `flare` wider at its hem, which `sway`s."""
     m = np.zeros((CELL, CELL), bool)
     b, n = p['build'], p['build']['chest']
-    half = b['deep'] if p['facing'] == 'side' else b['half']
+    side = p['facing'] == 'side'
     for i in range(n + extra):
+        half = b['deep'] if side else b['half'] if i < n - 3 else b.get('waist', b['half'])
         y = p['top'] + i
         if y >= GROUND - 1:
             break
@@ -335,7 +341,7 @@ def chest(p, extra=0, flare=0, sway=0):
     return m
 
 
-SKIRTS = {None: (0, 0), 'tunic': (2, 1), 'coat': (3, 1), 'robe': (9, 2)}
+SKIRTS = {None: (0, 0), 'tunic': (2, 1), 'coat': (3, 1), 'knee': (6, 1.6), 'robe': (9, 2)}
 
 
 def gown(p, clothes):

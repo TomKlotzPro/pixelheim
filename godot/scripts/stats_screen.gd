@@ -93,7 +93,7 @@ func _portrait() -> void:
 		book.add_child(Book.piece("postmark"))
 	doll = HeroDoll.new()
 	doll.position = HeroDoll.ROOM.position * Book.PX
-	doll.wear(pack.worn_items())
+	doll.wear(Figures.clad(hero.role_id, pack.worn_items()))
 	book.add_child(doll)
 	doll.breathe()
 	book.add_child(Book.piece("ribbon"))

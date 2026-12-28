@@ -400,17 +400,6 @@ def claw(cel, i):
 SHADE = tones('votive4 votive3 umbra2 votive1 gloom0')
 
 
-def dark_claws(cel, i):
-    """The same from the dark: slits that open on nothing, lit down one side, and take their time to close."""
-    pale, lit, violet, deep, dark = SHADE
-    for ends, lag, w in PAW:
-        tail, head, wide = at(i, (0, .86 - .16 * lag, .8), (0, 1, 1.05), (.02, .98, 1.05), (.05, .95, .95), (.1, .9, .8), (.16, .84, .64), (.24, .76, .48), (.32, .68, .3), (.4, .6, .2))
-        slit = stroke(cel, line(*ends, -2.5), tail, head, w * wide + .6, [at(i, pale, dark, dark, dark, dark, dark, deep)], peak=.5, both=True)
-        cel.c = np.where(slit & ~move(slit, -1, 0), at(i, violet, lit, violet, violet, violet, deep), cel.c)
-        cel.c = np.where(slit & ~move(slit, 1, 0), at(i, lit, pale, lit, lit, lit, violet), cel.c)
-    flip(cel)
-
-
 # ---- the light's own ----
 DAWN = tones('flame4 crown4 crown3 crown2 crown1')
 
@@ -467,6 +456,5 @@ SPELLS = {
     'backstab': {'frames': reel(7, 32, 32, backstab), 'fps': 18, 'glow': False, 'way': 'side'},
     'poison_slash': {'frames': reel(10, 32, 32, poison_slash), 'fps': 18, 'glow': False, 'way': 'side'},
     'claw': {'frames': reel(7, 32, 32, claw), 'fps': 18, 'glow': False, 'way': 'side'},
-    'dark_claws': {'frames': reel(9, 32, 32, dark_claws), 'fps': 14, 'glow': False, 'way': 'side'},
     'divine_sword': {'frames': reel(12, 48, 48, divine_sword), 'fps': 16, 'glow': False, 'at': [24, 32], 'ground': 14},
 }

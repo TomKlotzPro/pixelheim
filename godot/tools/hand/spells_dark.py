@@ -37,11 +37,6 @@ def far(cel, x, y):
     return np.hypot(np.arange(cel.w)[None, :] + .5 - x, np.arange(cel.h)[:, None] + .5 - y)
 
 
-def out(t, k=2):
-    """Fast, then slow: what is thrown."""
-    return 1 - (1 - t) ** k
-
-
 def rim(mask, dx, dy):
     """The pixels of `mask` on its edge toward (dx, dy)."""
     return mask & ~move(mask, -dx, -dy)
@@ -460,118 +455,7 @@ def bite(cel, i, t):
     cel.c = move(cel.c, 1, 1, -1)
 
 
-def fear(cel, i, t):
-    """What a roar does: a hollow dark shape howls over them, the air shudders, it breaks."""
-    big = (.84, .95, .94)[min(i, 2)]
-    x, y = 24, 24.5
-
-    def at(px, py):
-        return x + px * big, y + py * big
-    cel.fill(cut(cel, [at(*p) for p in ((-2, -20), (3, -18), (7, -15), (10, -9), (10, -2), (8, 5), (6, 11), (3, 16), (-1, 17), (-5, 14), (-8, 7), (-10, 0), (-10, -8), (-7, -15))]), 'gloom', 0)
-    for a, long in ((-2.6, 21), (-2.2, 23), (-1.75, 25), (-1.3, 24), (-.9, 23), (-.5, 20), (.9, 21), (1.35, 24), (1.8, 25), (2.3, 21)):
-        way = [at(long * v * cos(a) * .8 + 2 * sin(6 * v + a), long * v * sin(a)) for v in np.linspace(.3, 1, 12)]
-        cel.fill(ribbon(cel, way, lambda v: 7 * (1 - v)), 'gloom', 0)
-    body = cel.a
-    cel.fill(rim(body, -1, 0) | rim(body, 0, -1), 'umbra', 1)
-    eyes = cut(cel, [at(*p) for p in ((-7, -7), (-2, -4), (-2, -1), (-5, 0), (-8, -3))]) | cut(cel, [at(*p) for p in ((7, -7), (2, -4), (2, -1), (5, 0), (8, -3))])
-    hollow = eyes | disc(cel, x, y + 8 * big, 3.4 * big, 5.6 * big)
-    cel.c = np.where(hollow, -1, cel.c)
-    cel.fill(grow(hollow) & cel.a, 'umbra', 2 if i < 3 else 1)
-    if i > 1:
-        s = (i - 2) / 6
-        seeds = ((17, 9), (30, 8), (14, 23), (33, 24), (20, 37), (29, 38))
-        go = ((-9, -1), (8, -2), (-9, 3), (9, 1), (-5, 4), (6, 3))
-        broken(cel, seeds, lambda k: (go[k][0] * (.35 + .8 * out(s)), go[k][1] * (.5 + 1.2 * s) + 4 * s * s, 1 - s ** 1.3, 1 - .9 * s ** 1.5, (-.5, .6, .4, -.5, .7, -.8)[k] * s))
-    for k in range(3):
-        r = 12 + 5 * k + 8 * t
-        if r < 22.4 and i > k - 1:
-            for side in (0, pi):
-                a = np.linspace(side - .75, side + .75, 40)
-                near = r + 1.1 * np.sin(a * 13 + 2.4 * i)
-                cel.fill(ribbon(cel, np.stack([24 + near * np.cos(a), 22 + near * np.sin(a) * 1.05], 1), lambda v: (3 - k * .5) * (1 - t) ** .5 * sin(pi * v) ** .5), 'umbra', 3 if k < 1 else 2)
-
-
-RING = ((3.85, 3.02, .1, .9), (2.94, 2.42, 0, -.7), (2.34, 1.98, .16, .8), (1.9, 1.24, .04, -.5), (1.16, .62, .13, .7), (.54, -.62, .06, -.8))  # from and to round the ring, how late, how it tips
-
-
-def debuff(cel, i, t):
-    """The ring of their strength, thin, round their chest: it cracks in six, and the pieces sink and go out at their feet."""
-    for a0, a1, late, tip in RING:
-        u = max(0, (t - .12 - late) / .8)
-        a = np.linspace(a0, a1, 10)
-        ring = np.stack([20 + 15.5 * np.cos(a), 22 + 6 * np.sin(a)], 1)
-        mid = ring.mean(0)
-        away = np.array([mid[0] - 20, 0]) / 15.5
-        lean = tip * out(u) * 1.1
-        turned = (ring - mid) * (1 - .15 * u) @ np.array([[cos(lean), sin(lean)], [-sin(lean), cos(lean)]]) + mid
-        turned += away * (1.2 * (i > 0) + .3 * u) + (0, -1.5 * (i == 1) + (38 - mid[1]) * min(1, u ** 1.7))
-        thick = 2 + max(0, sin(a.mean()))
-        piece = ribbon(cel, turned, lambda v: thick * (1.7 if i > 2 else 1) * (1 - .3 * u - .35 * u ** 5) * (1.15 - min(1, 5 * u) * (.9 * (1 - v) if tip > 0 else .9 * v) ** 1.3))
-        if u < 1:
-            old = 0 if i < 2 else 1 if u < .4 else 2 if u < .7 else 3
-            cel.fill(piece, *(('red', 2), ('madder', 2), ('madder', 2), ('wine', 2))[old])
-            cel.fill(rim(piece, 0, -1), *(('red', 4), ('madder', 4), ('madder', 3), ('madder', 3))[old])
-            if i > 2:
-                cel.fill(rim(piece, 0, 1), 'wine', 0)
-
-
-def petal(cel, x, y, a, long, wide):
-    """One petal of a wild rose, its root at (x, y), toward `a`: dark at its root, notched at its edge."""
-    c, s = cos(a), sin(a)
-    shape = ((0, -.1), (.3, -.36), (.66, -.5), (.92, -.38), (1, -.17), (.9, 0), (1, .17), (.92, .38), (.66, .5), (.3, .36), (0, .1))
-
-    def laid(grown, shift=0):
-        return cut(cel, [(x + (shift + u * grown) * long * c - v * grown * wide * s, y + (shift + u * grown) * long * s + v * grown * wide * c) for u, v in shape])
-    m = laid(1)
-    cel.fill(grow(m), 'wine', 0)
-    cel.fill(m, 'wine', 3)
-    if long > 5:
-        cel.fill(m & move(m, 1, 1), 'wine', 4)
-        cel.fill(rim(m, 1, 1), 'wine', 2)
-        cel.fill(m & (far(cel, x, y) < long * .42), 'wine', 2)
-    cel.fill(rim(m, -1, -1), 'petal', 3)
-
-
 THROWN = ((-1.5, 18, 9, 2.2), (-.8, 21, 7, 3), (-.15, 17, 9, -2.4), (.5, 17, 7, 2.6), (1.15, 14, 8, -3), (1.95, 14, 7, 2.2), (2.6, 17, 9, -2.6), (3.3, 17, 7, 3), (3.95, 19, 9, -2.2), (4.4, 12, 6, 3))  # toward, how far, how long, its spin
-
-
-def rose_burst(cel, i, t):
-    """A wild rose opens at a stroke, thorns and all, and its petals are thrown."""
-    x, y = 24, 24
-    if i < 3:
-        u = np.linspace(0, 1, 24)
-        for a, bend, long in ((2.75, 1.5, 24), (-.55, 1.3, 25), (.75, -1.3, 23), (-2.25, -1.2, 23), (1.7, 1.2, 20)):
-            k = (.72, .95, .95, .95)[i]
-            turn = a + bend * u ** 1.4
-            way = np.stack([x + long * k * u * np.cos(turn), y + long * k * u * np.sin(turn)], 1)
-            thick = (1, 1, .8, .5)[i]
-            cane = ribbon(cel, way, lambda v: 3.6 * (1 - v) ** .45 * thick)
-            for j in (11, 15, 19):
-                d = way[j] - way[j - 1]
-                n = np.array([-d[1], d[0]]) / np.hypot(*d) * (1 if j % 2 == j // 12 else -1)
-                cane |= cut(cel, [way[j] - d * 1.7, way[j] + n * 4.4 * thick, way[j] + d * 1.7])
-            cel.fill(cane, 'leaf', 1)
-            cel.fill(rim(cane, -1, -1), 'leaf', 3)
-    if i < 3:
-        size = (9.5, 13, 13.5)[i]
-        for n, (dt, ds) in enumerate(((.1, 1), (-.08, .94), (.05, 1.06), (.12, .96), (-.1, 1.04))):
-            a = -pi / 2 + (n * 2 % 5) * 2 * pi / 5 + dt
-            petal(cel, x + (0, 0, 2.5)[i] * cos(a), y + (0, 0, 2.5)[i] * sin(a), a, size * ds, size * ds * (1.05, 1.1, .95)[i])
-        cel.fill(disc(cel, x, y, (2.8, 3.6, 3)[i]), 'wine', 1)
-        for n in range(7):
-            a = n * 2 * pi / 7 + .3 + i * .2
-            r = (2, 3.2, 5)[i]
-            cel.dot(x + r * cos(a), y + r * sin(a), C('gold', 4))
-            cel.dot(x + (r - 1) * cos(a), y + (r - 1) * sin(a), C('gold', 3))
-        cel.rect(x - 1, y - 1, x, y, C('gold', 2))
-    if i > 1:
-        s = (i - 1) / 9
-        for a, off, long, spin in THROWN:
-            k = out(s, 2.4)
-            size = long * (1 - s ** 1.6) + .5
-            px, py = x + (4 + off * k) * cos(a), y + (4 + off * k) * sin(a) * .92 + 5 * s * s
-            if size > 1.6:
-                petal(cel, px, py, a + spin * k * 1.6, size, size * (.35 + .65 * abs(cos(spin * k * 2.2 + a))))
 
 
 SPELLS = {
@@ -583,7 +467,4 @@ SPELLS = {
     'smoke_vanish': strip(48, 48, 9, smoke_vanish, 8, C('shroud', 1), fps=18, at=[24, 28]),
     'vampiric_bite': strip(40, 38, 10, vampiric_bite, fps=16, at=[22, 25], way='side'),
     'bite': strip(42, 40, 8, bite, fps=16, at=[21, 20]),
-    'fear': strip(48, 48, 9, fear, 3, fps=16, at=[24, 28]),
-    'debuff': strip(40, 40, 9, debuff, 3, C('wine', 0), fps=16, at=[20, 25]),
-    'rose_burst': strip(48, 48, 11, rose_burst, 4, fps=18, at=[24, 26]),
 }

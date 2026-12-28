@@ -118,7 +118,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 2. An `upgrade` is a `patch` over the skill it `requires`. A `passive` gives a key of `HeroRules.NO_PASSIVES`: a new one is added there, then read where it acts.
 3. One that hurts names its `reach`, and an area strikes as far as it is drawn (`test_reach`).
 4. Its price fits the smallest pool its class can have (`test_weapon_craft`).
-5. Its picture goes by its English name in a `tools/hand/icons_skills_*.py`, what it plays in `skill_look.json` (`test_item_icons`, `test_skill_fx`).
+5. Its picture goes by its English name in a `tools/hand/icons_skills_*.py`, what it plays in `skill_look.json` (`test_item_icons`, `test_skill_fx`): a bolt, a fall, a wall or what opens where the foe stands; its blow lands when that picture does (`SkillFx.cast`).
 6. Its card must hold its words and numbers (`test_skills_page`).
 
 ## Loot, shops and gathering

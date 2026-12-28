@@ -4,8 +4,8 @@ extends FirstPage
 ## Hero creation, where the courier's book begins: « This book belongs to… »
 ## (FirstPage). The quill writes the name as it is typed, its nib the caret.
 ## One of seven classes is circled, as on a form, and its animal leaves the
-## list for the hero's feet. The hero stands as they will start (every class
-## in the same plain clothes, its first weapon in hand: PIX-391) by the
+## list for the hero's feet. The hero stands as they will start (in the plain
+## clothes of their class, its first weapon in hand: PIX-391) by the
 ## class's first-year tree, which bears the three skills it begins with; the
 ## card says what the class is, its six numbers coloured pencils worn to
 ## their share of the roster's best. Behind them burns the first night (the
@@ -230,9 +230,9 @@ func _show_role() -> void:
 	_show_skill()
 
 
-## What a new hero of the class wears: their first weapon, plain clothes.
+## What a new hero of the class wears: their first weapon, their own clothes.
 static func starts_in(role_id: String) -> Dictionary:
-	return {"weapon": GameState.starter_weapon(role_id)}
+	return Figures.clad(role_id, {"weapon": GameState.starter_weapon(role_id)})
 
 
 func _write_list() -> void:

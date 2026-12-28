@@ -6,7 +6,7 @@ everything, then it opens from its heart, and what is left travels, thins and go
 laid as they are, not added as light: added onto grass or snow, a flame loses its reds and a light its gold.
 """
 import numpy as np
-from kit import C, Cel, ellipse, grow, move, tidy
+from kit import C, Cel, ellipse, grow, tidy
 
 FIRE = [('ember', 3), ('flame', 1), ('flame', 2), ('flame', 3), ('flame', 4)]
 COOLING = [('ember', 2), ('ember', 3), ('flame', 1), ('flame', 2)]
@@ -173,21 +173,6 @@ ARROW = [
 WOOD = {'k': C('ink', 0), 'i': C('iron', 5), 'j': C('iron', 3), 'w': C('timber', 4), 's': C('timber', 2), 'f': C('linen', 5), 'g': C('linen', 3)}
 
 
-def fire_arrow():
-    """An arrow with burning tow behind its head: the iron leads, the fire streams back on both sides of the shaft."""
-    frames, x = [], 7.5
-    for i in range(6):
-        t, cel = i / 6, Cel(16, 24)
-        burn(cel, [
-            (curve((x - .5, 7), (x - 5 + wave(t, .1, .6), 8.5), (x - 3.4 + wave(t, .35, 1), 13), (x - 4 + wave(t, .5, 1.4), 17 + wave(t, .2, 2))), [2.9, 2.7, 1.7, .7]),
-            (curve((x + .5, 7), (x + 5 + wave(t, .6, .6), 8.5), (x + 3.4 + wave(t, .85, 1), 13), (x + 4 + wave(t, .0, 1.4), 17 + wave(t, .7, 2))), [2.9, 2.7, 1.7, .7]),
-        ], FIRE[:4])
-        cel.map(5, 1, ARROW, WOOD)
-        burn(cel, [(curve((x, 8), (x + wave(t, .5, .8), 9.5), (x + wave(t, .8, 1.4), 12 + wave(t, .4, .8))), [2, 1.7, .7])], FIRE[2:], (1, .7, .45), (1, .8, .6))
-        frames.append(cel)
-    return {'frames': frames, 'fps': 16, 'loop': True, 'glow': False, 'at': [8, 8]}
-
-
 def fire_burst():
     """A lump of white heat, a ball of fire that rolls up out of it, then its heart opens and its rags climb, curl and die to smoke."""
     n, frames = 9, []
@@ -346,51 +331,4 @@ def spark_burst():
     return {'frames': frames, 'fps': 20, 'glow': False, 'at': [16, 16]}
 
 
-def thunder():
-    """One trunk and two arms, all elbows, that fall on the foe; its light jumps away along the ground, and where it struck a few sparks drop and a wisp of smoke goes up."""
-    n, frames, foot = 8, [], 43
-    trunk = [(30, -1), (19, 13), (25.5, 14.5), (15, 28), (22.5, 28.5), (19.5, 42)]
-    again = [(20, -1), (26, 10), (18, 13), (24, 25), (16, 28), (19, 42)]
-    arms = [[(25, 15), (32, 19), (31, 24), (37, 31)], [(16, 27), (9, 30), (10, 34), (4, 38)]]
-    # the arcs that jump away over the ground, frame by frame: from, to, how high
-    jumps = {1: [(13, 1, 4), (26, 38, 5)], 2: [(17, 4, 6), (22, 35, 5)], 3: [(11, 2, 4), (27, 37, 5)], 4: [(31, 37, 3)]}
-    sparks = [(-14, 9, 5), (6, 17, 6), (14, 8, 4.2)]  # how far each is thrown, how high, how long it lasts
-
-    def bolt(way, wide, end):
-        r = np.linspace(wide, end, len(way))
-        return np.max([deep(cel, curve(a, b), [r[k], r[k + 1]]) for k, (a, b) in enumerate(zip(way, way[1:]))], 0)
-
-    def thread(way, core):
-        """A thin arc: two pixels of light and one of violet round them."""
-        one = Cel(cel.w, cel.h)
-        for (x0, y0), (x1, y1) in zip(way, way[1:]):
-            one.line(x0, y0, x1, y1, 0)
-        two = one.a | move(one.a, 1, 0)
-        cel.fill(grow(two), *STORM[0])
-        cel.fill(two, *STORM[core])
-
-    for i in range(n):
-        cel = Cel(40, 48)
-        if i > 2:
-            u = (i - 3) / (n - 3)
-            wisp = deep(cel, lick(19.5, 42 - 8 * u, 8 + 17 * u, 3.4, .45 * u, .05), np.array([.8, 2, 2, 1.3, .7]) * (1 - .4 * u))
-            bands(cel, wisp, SMOKE, (0, .8, 1.7))
-        for arm in arms if i < 2 else []:
-            thread(arm if i else arm[:3], 1 + i)
-        for a, b, high in jumps.get(i, []):
-            thread(curve((a, foot + 1), (a + (b - a) * .3, foot - high * 1.7), (b, foot + 1))[::4], 2 if i < 3 else 1)
-        if i < 2:
-            flash = np.maximum(ball(cel, 19.5, 41.5, (4.2, 5.4)[i]), deep(cel, curve((9 - 3 * i, foot + .5), (30 + 3 * i, foot + .5)), [.8, (2.4, 3.6)[i], .8]))
-            bands(cel, np.maximum(bolt(trunk, (1.9, 2.6)[i], (2.8, 3.4)[i]), flash), STORM, (0, .8, 1.5, 2))
-        elif i == 2:
-            thread(again, 3)
-        for dx, up, last in sparks if i > 1 else []:
-            u = (i - 1.2) / last
-            if u < 1:
-                px, py = round(19 + dx * u ** .8), round(foot - 1 - 4 * up * u * (1 - u))
-                cel.rect(px, py, px + 1, py + 1, C(*(STORM[1] if u < .45 else LIGHT[1] if u < .75 else LIGHT[0])))
-        frames.append(cel)
-    return {'frames': frames, 'fps': 20, 'glow': False, 'at': [20, 34], 'ground': 9}
-
-
-SPELLS = {f.__name__: f() for f in (flame, embers, smoke, fireball, fire_arrow, fire_burst, divine_fire, sun_burst, light_ring, spark, spark_burst, thunder)}
+SPELLS = {f.__name__: f() for f in (flame, embers, smoke, fireball, fire_burst, divine_fire, sun_burst, light_ring, spark, spark_burst)}

@@ -88,12 +88,15 @@ static func _look() -> Dictionary:
 
 
 ## What a skill plays (SkillFx), by the name the player reads: its theme's
-## strips, its own over them - "fly" (a bolt from the hero to the foe), "hit"
-## (what lands on the foe), "self" (what rises round the hero for a heal),
-## each a strip's name or "", and "light", the colour the ground is lit where
-## they land (a hex code, or "").
+## strips, its own over them, each a strip's name or "" - "fly" (a bolt from
+## the hero to the foe), "fall" (what comes down on them from the sky, "many"
+## of it, the others landing round them with their "land"), "wave" (what rolls
+## out over the ground, and its end, "land"), "round" (what opens round the
+## hero as they cast), "hit" (what lands on the foe), "self" (what rises round
+## the hero for a heal) - and "light", the colour the ground is lit where they
+## land (a hex code, or ""), "shake", how hard it shakes.
 static func skill_look(skill_name: String) -> Dictionary:
-	var look := {"fly": "", "hit": "", "self": "", "light": ""}
+	var look := {"fly": "", "fall": "", "many": 1, "land": "", "wave": "", "round": "", "hit": "", "self": "", "light": "", "shake": 0.0}
 	look.merge(_look()["themes"].get(skill_theme(skill_name), {}), true)
 	look.merge(_look()["skills"].get(english_skill(skill_name), {}), true)
 	return look

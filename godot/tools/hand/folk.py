@@ -6,7 +6,10 @@ import json, os, sys
 from kit import *
 
 HERE = os.path.join(WORLD, 'folk')
-CELL, MID, NECK, FOOT = 48, 24, 28, 38  # a cell, its middle, the row of the shoulders, the lowest row of a shoe
+CELL, MID, FOOT = 48, 24, 38  # a cell, its middle, the lowest row of a shoe
+# Clothes, arms and tools are typed on one plain figure, its shoulders on row NECK and its hips on row HIP; a build says how many rows of
+# trunk and of leg it has (`rows`; a person may have their own), and `set_on` puts what is typed on them.
+NECK, HIP = 28, 34
 
 SKIN = {'pale': [('skin', 4), ('skin', 4), ('skin', 3), ('skin', 2), ('skin', 3)],
         'fair': [('skin', 4), ('skin', 3), ('skin', 2), ('skin', 1), ('skin', 2)],
@@ -32,6 +35,7 @@ def key(who):
     for g, letters in GROUPS.items():
         ramp, top = who.get(g, who['A'])
         k.update((ch, C(ramp, top - i)) for i, ch in enumerate(letters))
+    k['^'] = k['J']  # a brow, over an eye
     k.update(who.get('key', {}))
     return k
 
@@ -55,7 +59,7 @@ def wide(rows):
 
 
 # ---------------------------------------------------------------- bodies: the trunk moves with the breath, what is below stands
-MAN = ['.AAaaaaab.', 'AAaaaaaabb', 'AAaaaaaabb', 'AaaaaaaabB', 'AaaaaaaabB', 'uuuuuuuuuU']
+MAN = ['.AAaaaaab.', 'AAaaaaaabb', 'AAaaaaaabb', 'AaaaaaaabB', '.AaaaaabB.', '.uuuuuuuU.']
 OLD = ['.AAaaab.', 'AAaaaabb', 'AAaaaabb', 'AaaaaabB', 'uuuuuuuU']
 MAN_S = ['.AAaab.', 'AAaaaab', 'AAaaaab', 'AaaaabB', 'AaaaabB', 'uuuuuuU']
 WOMAN = ['.AAaaab.', 'AAaaaabb', 'AAaaaabb', '.AaaaaB.', '.uuuuuU.']
@@ -71,21 +75,43 @@ CHILD_S = ['.AAab.', 'AAaaab', 'AaaabB', 'AaaabB']
 HUGE = ['...AAaaaaaab...', '.AAAaaaaaaaabb.', 'AAAaaaaaaaaabbB', 'AAAaaaaaaaaabbB', 'AAaaaaaaaaaabbB', 'AAaaaaaaaaaabbB', '.AaaaaaaaaaabB.', '.uuuuuuuuuuuuU.']
 HUGE_S = ['...AAaaaab..', '.AAAaaaaaab.', 'AAAaaaaaaabB', 'AAAaaaaaaabB', 'AAaaaaaaaabB', 'AAaaaaaaaabB', '.AaaaaaaaaB.', '.uuuuuuuuuU.']
 
-# neck: how far the shoulders sit from NECK (a child's are lower, a giant's higher); arm: front shoulders and hands, side shoulder and hand
+# rows: how many of trunk and of leg; neck: how far the shoulders are typed from NECK (a child's are lower, a giant's higher); arm: front shoulders and hands, side shoulder and hand
 BUILDS = {
-    'man': dict(up=(MAN, MAN_S, MAN), legs=(10, 34), neck=0, arms=((17, 29), (17, 33), (29, 29), (29, 33)), side=((21, 29), (21, 33))),
-    'woman': dict(up=(WOMAN, WOMAN_S, WOMAN), skirt=(SKIRT, SKIRT_S, SKIRT), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
-    'lass': dict(up=(WOMAN + ['CCccccdd'], WOMAN_S + ['.CCccd.'], WOMAN + ['CCccccdd']), legs=(8, 34), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
-    'robe': dict(up=(WOMAN, WOMAN_S, WOMAN), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
-    'stout': dict(up=(STOUT, STOUT_S, STOUT), legs=(10, 34), neck=0, arms=((16, 30), (16, 34), (30, 30), (30, 34)), side=((21, 29), (21, 33))),
-    'stout_robe': dict(up=(STOUT, STOUT_S, STOUT), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((16, 30), (16, 34), (30, 30), (30, 34)), side=((21, 29), (21, 33))),
-    'bent': dict(up=(OLD, MAN_S[1:], OLD), legs=(8, 34), neck=1, lean=2, arms=((18, 30), (18, 34), (28, 30), (28, 34)), side=((22, 30), (22, 34))),
-    'bent_robe': dict(up=(WOMAN[1:], WOMAN_S[1:], WOMAN[1:]), skirt=(ROBE, ROBE_S, ROBE), neck=1, lean=2, arms=((18, 30), (18, 33), (28, 30), (28, 33)), side=((22, 30), (22, 33))),
-    'child': dict(up=(CHILD, CHILD_S, CHILD), legs=(6, 35), neck=3, arms=((18, 32), (18, 35), (27, 32), (27, 35)), side=((21, 32), (21, 35))),
-    'girl': dict(up=(CHILD[:3], CHILD_S[:3], CHILD[:3]), skirt=(['..CcccD..', '.CCcccdD.', '.CCcccdD.', 'CCccccddD', 'CddddddDD'], ['..CccD..', '.CCccdD.', '.CCccdD.', 'CCcccddD', 'CdddddDD'], ['..CcccD..', '.CCcccdD.', '.CCcccdD.', 'CCccccddD', 'CddddddDD']),
+    'man': dict(rows=(8, 8), up=(MAN, MAN_S, MAN), legs=(8, 34), neck=0, arms=((17, 29), (17, 33), (29, 29), (29, 33)), side=((21, 29), (21, 33))),
+    'woman': dict(rows=(7, 9), up=(WOMAN, WOMAN_S, WOMAN), skirt=(SKIRT, SKIRT_S, SKIRT), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
+    'lass': dict(rows=(7, 8), up=(WOMAN + ['CCccccdd'], WOMAN_S + ['.CCccd.'], WOMAN + ['CCccccdd']), legs=(8, 34), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
+    'robe': dict(rows=(7, 9), up=(WOMAN, WOMAN_S, WOMAN), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((18, 29), (18, 33), (28, 29), (28, 33)), side=((21, 29), (21, 33))),
+    'stout': dict(rows=(8, 7), up=(STOUT, STOUT_S, STOUT), legs=(10, 34), neck=0, arms=((16, 30), (16, 34), (30, 30), (30, 34)), side=((21, 29), (21, 33))),
+    'stout_robe': dict(rows=(8, 7), up=(STOUT, STOUT_S, STOUT), skirt=(ROBE, ROBE_S, ROBE), neck=0, arms=((16, 30), (16, 34), (30, 30), (30, 34)), side=((21, 29), (21, 33))),
+    'bent': dict(rows=(7, 7), up=(OLD, MAN_S[1:], OLD), legs=(8, 34), neck=1, lean=2, arms=((18, 30), (18, 34), (28, 30), (28, 34)), side=((22, 30), (22, 34))),
+    'bent_robe': dict(rows=(7, 7), up=(WOMAN[1:], WOMAN_S[1:], WOMAN[1:]), skirt=(ROBE, ROBE_S, ROBE), neck=1, lean=2, arms=((18, 30), (18, 33), (28, 30), (28, 33)), side=((22, 30), (22, 33))),
+    'child': dict(rows=(5, 6), up=(CHILD, CHILD_S, CHILD), legs=(6, 35), neck=3, arms=((18, 32), (18, 35), (27, 32), (27, 35)), side=((21, 32), (21, 35))),
+    'girl': dict(rows=(5, 6), up=(CHILD[:3], CHILD_S[:3], CHILD[:3]), skirt=(['..CcccD..', '.CCcccdD.', '.CCcccdD.', 'CCccccddD', 'CddddddDD'], ['..CccD..', '.CCccdD.', '.CCccdD.', 'CCcccddD', 'CdddddDD'], ['..CcccD..', '.CCcccdD.', '.CCcccdD.', 'CCccccddD', 'CddddddDD']),
                  neck=3, short=1, arms=((18, 32), (18, 35), (27, 32), (27, 35)), side=((21, 32), (21, 35))),
-    'huge': dict(up=(HUGE, HUGE_S, HUGE), legs=(12, 33), neck=-3, arms=((15, 28), (15, 33), (31, 28), (31, 33)), side=((20, 27), (20, 33))),
+    'huge': dict(rows=(10, 9), up=(HUGE, HUGE_S, HUGE), legs=(12, 33), neck=-3, arms=((15, 28), (15, 33), (31, 28), (31, 33)), side=((20, 27), (20, 33))),
 }
+
+
+def set_on(who):
+    """A row of the plain figure, on this person's own lengths of trunk and leg."""
+    b = BUILDS[who['build']]
+    trunk, leg = who.get('rows', b['rows'])
+    neck, hip = NECK + b['neck'], b['legs'][1] if 'legs' in b else HIP + (b['neck'] == 3)
+    hips = FOOT + 1 - leg
+    top = hips - trunk
+
+    def row(y):
+        if y <= neck:
+            return y + top - neck
+        if y <= hip:
+            return top + int((y - neck) * trunk / (hip - neck) + .5)
+        return hips + int((y - hip) * (FOOT - hips) / (FOOT - hip) + .5) if y < FOOT else y
+    return row
+
+
+def stretch(rows, n):
+    """The same cloth in `n` rows: some of them twice over, the first and the last once."""
+    return [rows[int(i * (len(rows) - 1) / max(1, n - 1) + .5)] for i in range(n)]
 
 
 def limb(c, k, points, sleeve, line, bare=0., hand=True, dark=False):
@@ -133,28 +159,32 @@ def legs_front(c, k, width, top, step, back):
 
 # The stride seen from the side, in the three moments of a step (rows from the hip, their first column): the leg that stands, its foot going back
 # by the 4 px the ground does (`stride` in the json), heel first; then the one that swings, off its toe, under them, its knee before the other.
-FORE = [(['ccc......', '..ccc....', '...ccc...', '....MMMK.', '....MMM..'], -1), (['ccc..', '.ccc.', '.ccc.', '.MMM.', '.MMMK'], -2), (['..ccc', '.ccc.', 'ccc..', 'MMM..', 'MMMK.'], -4)]
-HIND = [(['....ccc', '...ccc.', '.cccc..', 'MMM....', '.MM....'], -7), (['...ccc', '.cccc.', 'MMcc..', 'MMK...'], -6), (['ccc..', '.cccc', '..ccc', '.MMK.'], -2)]
+FORE = [(['ccc......', 'cccc.....', '.ccc.....', '..ccc....', '..ccc....', '...ccc...', '....MMMK.', '....MMM..'], -1),
+        (['ccc..', 'cccc.', '.ccc.', '.ccc.', '.ccc.', '.ccc.', '.MMM.', '.MMMK'], -2),
+        (['..ccc', '..ccc', '.cccc', '.ccc.', '.ccc.', 'ccc..', 'MMM..', 'MMMK.'], -4)]
+HIND = [(['....ccc', '....ccc', '...ccc.', '..cccc.', '.cccc..', '.ccc...', 'MMM....', '.MM....'], -7),
+        (['...ccc.', '...cccc', '...cccc', '..cccc.', 'MMccc..', 'MMK....'], -6),
+        (['ccc...', 'cccc..', '.cccc.', '..ccc.', '..ccc.', '..ccc.', '.MMMK.'], -2)]
 
 
 def legs_side(c, k, width, top, step):
     near = {ch: k[ch] for ch in 'cMK'}
     far = {'c': k['d'], 'M': k['K'], 'K': k['K']}
     if step is None:
-        order = [((['ccc.', 'ccc.', 'ccc.', 'MMK.', 'MMMK'], 0), far), ((['ccc.', 'ccc.', 'ccc.', 'MMK.', 'MMMK'], -3), near)]
+        still = ['ccc.'] * 6 + ['MMK.', 'MMMK']
+        order = [((still, 0), far), ((still, -3), near)]
     else:
         order = [(HIND[step % 3], far), (FORE[step % 3], near)] if step < 3 else [(FORE[step % 3], far), (HIND[step % 3], near)]
+    longer = FOOT + 1 - top - 8  # than the legs above, which have eight rows
     for (rows, dx), tones in order:
-        rows = rows[1:] if top > 34 else rows[:1] + rows if top < 34 else rows  # a child's legs are a row shorter, a giant's a row longer
+        rows = rows[:1] * (longer + 1) + rows[1:] if longer >= 0 else rows[:1] + rows[1 - longer:]
         part(c, shape(rows, MID + dx, top, tones), k['D'])
-        if top < 34:
-            c.rect(MID - 3, top, MID + 2, 34, tones['c'])
     c.rect(MID - width // 2 + 1, top, MID + width // 2 - 2, top, k['c'])
 
 
 # Seated, by facing: the lap towards us and the shins under it; the thighs along and the shins down; the hips on the seat, from behind.
 # A skirt falls over it all. The hips are SEAT rows higher than a standing person's: whoever seats them puts row 31 on the seat.
-SEAT = 3
+SEAT, LAP = 3, 31
 SAT = [['.CCccc.cccdd.', 'CCccccDccccdd', 'CcccddDccccdD', '.dddd...dddD.', '.cccd...cccd.', '.MMMM...MMMK.', '.MMMK...MMKK.'],
        ['CccccccccC..', 'cccccccccccc', 'ddddddddcccc', '........dccc', '........dccc', '........MMMK', '........MMMMK'],
        ['.CccccccccdD.', '.cccccccccdD.', '..ddddddddD..']]
@@ -224,9 +254,19 @@ def draw(who, facing, pose):
     b, k = BUILDS[who['build']], key(who)
     c = Cel(CELL, CELL)
     down, step, sit = pose.get('down', 0), pose.get('step'), pose.get('sit')
-    neck = NECK + b['neck'] - SEAT * bool(sit)
+    row, neck = set_on(who), NECK + b['neck']
+    if sit:  # typed SEAT rows higher than somebody who stands; the hips on the seat
+        stand = row
+        row = lambda y: stand(y + SEAT) + LAP - stand(HIP)
+        neck -= SEAT
+    top = row(neck) + down
     ups = b['up'][facing]
-    top = neck + down
+    ups = stretch(ups, row(neck + len(ups) - 1) - row(neck) + 1)
+    pose = {**pose, **{h: [(x, row(y - down) + down) for x, y in pose[h]] for h in 'lr' if pose.get(h)}}
+
+    def cloth(rows, y):
+        """Something worn, typed from row `y` on: its rows, and where they begin."""
+        return stretch(rows, row(y + len(rows) - 1) - row(y) + 1), row(y)
     sleeve = [k[ch] for ch in who.get('sleeve', 'Aab')]
     line = k[who.get('line', 'B')]
     bare = who.get('bare', 0)
@@ -252,15 +292,17 @@ def draw(who, facing, pose):
             thing(h, 0)
     behind = pose.get('behind', who.get('behind', {}).get(facing))
     if behind:
-        part(c, shape(behind[2], MID + behind[0], top + behind[1], k), INK)
+        rows, y = cloth(behind[2], neck + behind[1])
+        part(c, shape(rows, MID + behind[0], y + down, k), INK)
     # what stands, or sits
     if sit:
         rows = (SAT_SKIRT if 'skirt' in b else SAT)[facing]
         if b.get('skirt') and b['skirt'][facing] in (ROBE, ROBE_S):
             rows = [r.translate(str.maketrans('CcdD', 'AabB')) for r in rows]
-        part(c, shape(rows, MID - 6 + 2 * (facing == 1), FOOT - SEAT - 4, k), k['D'])
+        part(c, shape(rows, MID - 6 + 2 * (facing == 1), LAP, k), k['D'])
     elif 'skirt' in b:
         rows, going = b['skirt'][facing], step in (0, 1, 3, 4)
+        rows = stretch(rows, FOOT - row(FOOT - len(rows)))
         bottom = FOOT - 1 - b.get('short', 0) - going  # a step lifts the hem off the shoes
         lift = {None: (0, 0), 0: (0, 1), 1: (0, 1), 2: (0, 0), 3: (1, 0), 4: (1, 0), 5: (0, 0)}[step]
         if facing == 1:
@@ -276,19 +318,21 @@ def draw(who, facing, pose):
             rows = sway(rows, {0: -1, 1: -1, 3: 1, 4: 1}.get(step, 0))
         part(c, shape(rows, MID - wide(rows) // 2, bottom + 1 - len(rows), k), k['D'])
     else:
-        width, y = b['legs']
+        width, y = b['legs'][0], row(b['legs'][1])
         if facing == 1:
             legs_side(c, k, width, y, step)
         else:
             legs_front(c, k, width, y, step, facing == 2)
     low = who.get('low', {}).get(facing)
     if low and not sit:
-        c.map(MID + low[0], NECK + low[1], low[2], k)
+        rows, y = cloth(low[2], NECK + low[1])
+        c.map(MID + low[0], y, rows, k)
     # what breathes
     part(c, shape(ups, MID - (wide(ups) + (facing == 1)) // 2, top, k), k['D'])
     over = who.get('over', {}).get(facing)
     if over:
-        c.map(MID + over[0], top + over[1], over[2], k)
+        rows, y = cloth(over[2], neck + over[1])
+        c.map(MID + over[0], y + down, rows, k)
     raised = []
     thing('c', 0)
     if facing != 1:
@@ -325,11 +369,11 @@ def draw(who, facing, pose):
         draw_arm(pose['r'])
         thing('r', 1)
     for x, y, rows in pose.get('more', ()):
-        c.map(x, y, rows, k)
+        c.map(x, row(y + len(rows) - 1) - len(rows) + 1, rows, k)
     c.c[FOOT + 1:] = -1
     c.outline()
     for x, y, rows in pose.get('air', ()):  # steam, a word, a note: no line round it
-        c.map(x, y, rows, k)
+        c.map(x, row(y), rows, k)
     return c
 
 
@@ -345,11 +389,11 @@ def patched(rows, patches):
 
 
 def shut(rows):
-    """The same face with its eyes closed: the upper pixel of each is lid, the lower stays."""
+    """The same face with its eyes closed: the brow comes down on the lid, the lower pixel stays."""
     out = [list(r) for r in rows]
     for j, r in enumerate(rows):
         for i, ch in enumerate(r):
-            if ch == 'e' and j + 1 < len(rows) and i < len(rows[j + 1]) and rows[j + 1][i] == 'e':
+            if ch in 'e^' and j + 1 < len(rows) and i < len(rows[j + 1]) and rows[j + 1][i] == 'e':
                 out[j][i] = 'f'
     return [''.join(r) for r in out]
 

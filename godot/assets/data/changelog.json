@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.492.0",
+      "date": "2026-12-28",
+      "codename": "Fire from the Sky",
+      "notes": [
+        "Everyone has grown up: you, the villagers, the pirates and the skeletons. Each has a build of their own, and the doors fit them",
+        "Each class sets out in clothes of its own: you tell a mage from a rogue or a cleric before they move",
+        "The great skills have pictures of their own: a meteor falls out of the sky, a wall of fire rolls down the road, arrows and blades of light rain down, a dark flower opens under a foe and shuts on it",
+        "A skill strikes when you see it land: the damage comes with the meteor, not before it",
+        "At night a spell lights the ground in its own colour, where it used to bleach it white",
+        "The cleric's Judgement is now the Bell of Judgement, as the paladin's has that name too"
+      ]
+    },
+    {
       "version": "0.491.0",
       "date": "2026-12-28",
       "codename": "The Open Gate",

@@ -272,8 +272,8 @@ func test_the_fight_has_its_own_blips() -> void:
 
 
 class FakeSkillFx extends SkillFx:
-	func cast(_skill: Dictionary, _caster: Node2D, _targets: Array) -> bool:
-		return false
+	func cast(_skill: Dictionary, _caster: Player, _targets: Array) -> Array[float]:
+		return []
 
 
 class FakeFx extends WorldFx:

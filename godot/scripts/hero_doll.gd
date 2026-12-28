@@ -20,7 +20,8 @@ const BLINK_S := 0.12
 const BLINK_EVERY := 2
 
 ## The helmets and the armours by the name of their drawing (head/, body/ of
-## doll.json, tools/doll_art.py), and the plain clothes'.
+## doll.json, tools/doll_art.py), the clothes each class set out in, and
+## nobody's.
 const HEADS := {
 	"leather_cap": "Archer-Leather",
 	"iron_helm": "Guard-Iron",
@@ -52,6 +53,15 @@ const BODIES := {
 	"resignation_mail": "Soldier-Blue",
 	"nobodys_cloak": "Mage-Cyan",
 }
+const OWN := {
+	"warrior": "Own-Warrior",
+	"mage": "Own-Mage",
+	"rogue": "Own-Rogue",
+	"cleric": "Own-Cleric",
+	"ranger": "Own-Ranger",
+	"paladin": "Own-Paladin",
+	"necromancer": "Own-Necromancer",
+}
 const PLAIN := "Human-Worker-Red"
 
 static var _doc := {}
@@ -74,8 +84,7 @@ static func doc() -> Dictionary:
 	return _doc
 
 
-## Dressed in `worn` (slot -> item id, InventoryState.worn_items; a class
-## alone in its first weapon, GameState.starter_weapon).
+## Dressed in `worn` (slot -> item id, and whose: Figures.clad).
 func wear(worn: Dictionary) -> void:
 	Layout.clear(self)
 	_sinks.clear()
@@ -110,7 +119,7 @@ func _piece(layer: String) -> TextureRect:
 static func shapes(worn: Dictionary) -> Dictionary:
 	return {
 		"head": HEADS.get(worn.get("head", ""), PLAIN),
-		"body": BODIES.get(worn.get("body", ""), PLAIN),
+		"body": BODIES.get(worn.get("body", ""), OWN.get(worn.get("role", ""), PLAIN)),
 		"weapon": Catalog.item(worn.get("weapon", "")).get("sprite", "none"),
 		"shield": Catalog.item(worn.get("offhand", "")).get("shape", "none"),
 		"hands": "glove" if worn.get("hands", "") != "" else "bare",

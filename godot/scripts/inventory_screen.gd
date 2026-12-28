@@ -153,7 +153,7 @@ func _show_choice() -> void:
 
 ## The hero in what they wear, the chosen piece tried on over it.
 func _dress() -> void:
-	var worn := GameState.pack.worn_items()
+	var worn := Figures.clad(GameState.hero.role_id, GameState.pack.worn_items())
 	var row: Dictionary = rows[selected] if not rows.is_empty() else {}
 	if row.has("piece"):
 		var slot := String(Catalog.item(row["item_id"]).get("slot", ""))

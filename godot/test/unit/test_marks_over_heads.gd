@@ -79,7 +79,7 @@ func test_a_head_is_the_figures_top_rows() -> void:
 	# A pirate's head isn't over his frame's middle, and it moves as he turns.
 	var pirate := Figures.frames(Figures.monster("pirate"))
 	assert_eq(Ink.head(pirate, "idle_down").get_center().x, 1.0)
-	assert_eq(Ink.head(pirate, "idle_right").get_center().x, -2.5)
+	assert_eq(Ink.head(pirate, "idle_right").get_center().x, -2.0)
 	for anim: String in ["idle_down", "idle_right"]:
 		assert_eq(Ink.head(pirate, anim).get_center().x, _head_middle(pirate, anim, Vector2.ZERO, 1.0), "%s: as its pixels say" % anim)
 	assert_eq(Ink.rest_pose(pirate, "walk_right"), "idle_right", "a step is measured at rest")

@@ -148,6 +148,118 @@
    82,
    52
   ],
+  "body/Own-Warrior_wind": [
+   54,
+   30
+  ],
+  "body/Own-Warrior_back": [
+   96,
+   87
+  ],
+  "body/Own-Warrior": [
+   96,
+   39
+  ],
+  "body/Own-Warrior_arm": [
+   82,
+   48
+  ],
+  "body/Own-Mage_wind": [
+   54,
+   30
+  ],
+  "body/Own-Mage_back": [
+   89,
+   74
+  ],
+  "body/Own-Mage": [
+   87,
+   39
+  ],
+  "body/Own-Mage_arm": [
+   81,
+   51
+  ],
+  "body/Own-Rogue_wind": [
+   54,
+   30
+  ],
+  "body/Own-Rogue_back": [
+   96,
+   87
+  ],
+  "body/Own-Rogue": [
+   96,
+   39
+  ],
+  "body/Own-Rogue_arm": [
+   82,
+   52
+  ],
+  "body/Own-Cleric_wind": [
+   54,
+   30
+  ],
+  "body/Own-Cleric_back": [
+   90,
+   75
+  ],
+  "body/Own-Cleric": [
+   89,
+   39
+  ],
+  "body/Own-Cleric_arm": [
+   80,
+   47
+  ],
+  "body/Own-Ranger_wind": [
+   54,
+   30
+  ],
+  "body/Own-Ranger_back": [
+   96,
+   87
+  ],
+  "body/Own-Ranger": [
+   96,
+   39
+  ],
+  "body/Own-Ranger_arm": [
+   82,
+   48
+  ],
+  "body/Own-Paladin_wind": [
+   54,
+   30
+  ],
+  "body/Own-Paladin_back": [
+   96,
+   87
+  ],
+  "body/Own-Paladin": [
+   96,
+   39
+  ],
+  "body/Own-Paladin_arm": [
+   82,
+   48
+  ],
+  "body/Own-Necromancer_wind": [
+   54,
+   30
+  ],
+  "body/Own-Necromancer_back": [
+   90,
+   75
+  ],
+  "body/Own-Necromancer": [
+   89,
+   39
+  ],
+  "body/Own-Necromancer_arm": [
+   79,
+   51
+  ],
   "body/Archer-Leather_wind": [
    54,
    30
