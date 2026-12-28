@@ -4061,6 +4061,7 @@
       "where": "the Captain's Hall, three floors down the Greyhold Cellars",
       "notice": "",
       "seen": "The Hollow Captain rises from his chair. \"None pass. Not till Oskar comes home.\"",
+      "unheard": "The Hollow Captain hears the bell, not you. He won't listen to anyone while he can still lift that sword.",
       "yieldsAt": 0.3,
       "yields": {
         "lines": [

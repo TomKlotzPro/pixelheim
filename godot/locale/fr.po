@@ -12253,6 +12253,10 @@ msgid "The Drowned Knight points, and the bog reaches for you!"
 msgstr "Le Chevalier noyé tend le doigt, et la tourbière se tend vers vous !"
 
 #: assets/data/combat.json
+msgid "The Hollow Captain hears the bell, not you. He won't listen to anyone while he can still lift that sword."
+msgstr "Le Capitaine Creux entend la cloche, pas vous. Il n'écoutera personne tant qu'il pourra lever cette épée."
+
+#: assets/data/combat.json
 msgid "The Hollow Captain raises Oskar's shield - \"Hold the line!\""
 msgstr "Le Capitaine Creux lève le bouclier d'Oskar - « Tenez bon ! »"
 

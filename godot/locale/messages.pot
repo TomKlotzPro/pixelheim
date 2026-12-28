@@ -12253,6 +12253,10 @@ msgid "The Drowned Knight points, and the bog reaches for you!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The Hollow Captain hears the bell, not you. He won't listen to anyone while he can still lift that sword."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The Hollow Captain raises Oskar's shield - \"Hold the line!\""
 msgstr ""
 

@@ -29,10 +29,27 @@ static func of(view: MapView) -> WatchBells:
 	return view.dungeon_objects.get_node_or_null("watch_bells") as WatchBells if view != null and is_instance_valid(view.dungeon_objects) else null
 
 
-## E's cap stands over a bell that may be rung.
+## How near the hero speaks to one who stands to attention, twice a man's size.
+const SPOKEN_TO := 40.0
+
+
+## Whoever stands to attention by the hero and has words for who speaks to him
+## then (`unheard`), else null: Ulla sends them to tell the Captain, and E on
+## him met nobody.
+static func _spoken_to(world: World) -> Enemy:
+	for foe: Node in world.get_tree().get_nodes_in_group("mobs"):
+		if foe is Enemy and foe.state == EnemyState.ATTENTION and foe.named.has("unheard") and foe.global_position.distance_to(world.player.global_position) < SPOKEN_TO:
+			return foe
+	return null
+
+
+## E's cap stands over a bell that may be rung, or over the one it called.
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var bells := of(world.view)
 	var bell := bells.at_cell(cell) if bells != null else null
+	var captain := _spoken_to(world) if bell == null else null
+	if captain != null:
+		return captain.drawing.figure()
 	return Rect2(DungeonLayer.foot_of(cell) - WorldArt.foot(DungeonArt.MORE, "bell_frame"), WorldArt.size(DungeonArt.MORE, "bell_frame")) if bell != null and bells.is_ready(bell) else null
 
 
@@ -40,7 +57,10 @@ func interact(world: World, cell: Vector2i) -> bool:
 	var bells := of(world.view)
 	var bell := bells.at_cell(cell) if bells != null else null
 	if bell == null:
-		return false
+		var captain := _spoken_to(world)
+		if captain != null:
+			world.messages.flash(Text.t(captain.named["unheard"]))
+		return captain != null
 	if not bells.ring(world, bell):
 		world.fx.float_text(Text.t("Still humming"), bell.at + WatchBells.SAYS, Color(0.85, 0.85, 0.85))
 	return true
