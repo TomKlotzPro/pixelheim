@@ -14,8 +14,8 @@ const CAMPS := {
 	"pirate": ["coast_2", "coast_4", "coast_captain"],
 	"bandit": ["greyhold_1", "greyhold_2", "greyhold_3", "greyhold_4", "greyhold_5"],
 	"yeti": ["frost_3", "frost_4"],
-	"traveller": ["ash_4", "forest_1", "forest_3", "marsh_3", "deep_4", "coast_1", "coast_3"],
-	"traveller_snow": ["frost_1", "frost_2", "road_1", "road_2", "road_3"],
+	"traveller": ["ash_4", "forest_1", "forest_3", "marsh_3", "deep_4", "coast_1", "coast_3", "road_1", "road_2", "road_3"],
+	"traveller_snow": ["frost_1", "frost_2"],
 }
 const FRIENDS := ["sela", "mabel", "iva", "fair_teal", "fair_red"]
 const TILE := MapView.TILE

@@ -51,9 +51,10 @@ const DETAIL := {
 	# Reach's own marsh region): forty cells must read as marsh with no mire
 	# round them, so reeds and sedge stand thick in it.
 	"fen": [60, ["reeds", "sedge", "puddle", "reeds", "moss", "sedge", "roots"]],
-	# The Ash (PIX-308): burnt tufts, charcoal, pale stones of ash, and
-	# cinders that glow (MapView lays them on a layer of their own).
-	"ash": [11, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders", "cinders"]],
+	# The Ash (PIX-308): burnt tufts, charcoal, pale stones, and cinders that
+	# glow (MapView lays them on a layer of their own). Few, as what lies there
+	# in groups is the ground's own (tools/hand/ground.py).
+	"ash": [6, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders"]],
 	# The ash healed round a lamp (PIX-323, Lamps.LOOKS): the bare earth's
 	# first shoots; then, denser than any field on purpose, a few cells of
 	# meadow in flower and a grove of saplings by the lamp.

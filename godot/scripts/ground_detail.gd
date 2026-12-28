@@ -41,62 +41,59 @@ const SPREAD := Vector2i(32, 56)
 const CELL_IN := Vector2i(8, 34)
 const STANDS := Vector2i(3, 5)
 
-## Each kind's drawing, a pixel a letter ("." clear). A tile holds one, at
-## one of VARIANTS' spots, mirrored for the odd ones, so no two neighbours
-## look stamped.
+## Each kind's drawings, a pixel a letter ("." clear). A tile holds one, at
+## one of VARIANTS' spots, so no two neighbours look stamped: a drawing each,
+## or the one there is mirrored for the odd ones.
 const DRAWINGS := {
-	"pebbles": [
+	"pebbles": [[
 		"..ss...",
 		".sSSz..",
 		".zSz.s.",
 		"..z.sSz",
 		".....z.",
-	],
-	"twig": [
+	]],
+	"twig": [[
 		"T......",
 		".tT..T.",
 		"..tTtT.",
 		"....Tt.",
 		".....T.",
-	],
+	]],
 	# A stone half under the snow.
-	"snow_stone": [
+	"snow_stone": [[
 		"..wwww..",
 		".wwsSSz.",
 		".wSSzSzz",
 		"vuSzSzzu",
 		"wvvuzuvw",
 		".wwvvww.",
-	],
-	# The Ash's (PIX-308): grass burnt to black stubble, its tips gone to
-	# ash; charcoal; pale stones of ash; and cinders, a dark crust round a
-	# glowing heart (on MapView's ember layer, which makes them glow).
+	]],
+	# The Ash's (PIX-308): grass burnt to black stalks, their tips gone to
+	# ash; charcoal; pale stones; and cinders, a dark crust split over its
+	# glow (on MapView's ember layer, which makes them glow).
 	"burnt_tuft": [
-		"..A..A..",
-		"A.NA.NA.",
-		"ANANANAA",
-		"KNXKNXKN",
-		".KNKKNK.",
+		[".A...A..", ".N.A.N..", "AN.N.NA.", ".NKNNK..", "..KNK..."],
+		["...A....", "A..N..A.", "N.NN.N..", ".NNKN...", "..KKN..."],
+		["....A..", "A...N..", "N.A.N.A", ".NNKNN.", "..KKN.."],
+		["....A..A", "...N..N.", ".A.N.N..", "..NNKN..", "...KKN.."],
 	],
 	"charcoal": [
-		"..KK....",
-		".KNXK.K.",
-		"..KKKNXK",
-		"......K.",
+		[".XN....", "XNKK.X.", ".KKK.KK"],
+		["..X....", ".XNK...", ".NKK.XK", "......K"],
+		["X.....", ".XN...", "..KNX.", "...KKN"],
+		["XN..", "KKK.", "..XK"],
 	],
 	"ash_stones": [
-		"..AA...",
-		".AUUQ..",
-		".QAQ.A.",
-		"..Q.AUQ",
-		".....Q.",
+		[".UU....", "UAAQ...", "AAQX.UA", ".QX..QX"],
+		["...UA..", "UA.AAQ.", "AX.QQX."],
+		[".UUA...", "UAAAQ..", "AAAQX.A", ".QXX..."],
+		["UA....", "QX.UAQ", "...AQX", "A..XX."],
 	],
 	"cinders": [
-		".KK..",
-		"KHEK.",
-		"KEFHK",
-		".KHK.",
-		"..K..",
+		[".KK...", "KNKHK.", "KKEEKK", ".HFKN.", "..KK.."],
+		["KH...", "KEK..", ".K.KK", "...HE"],
+		[".KK..", "KNHK.", ".KEHK", "..KK."],
+		["KHEK", ".KK."],
 	],
 }
 ## The colours, the paintbox's (tools/hand/kit.py): stone, wood; snow; and
@@ -180,11 +177,12 @@ static func tileset() -> TileSet:
 		var image := Image.create(TILE * spots(), TILE * kinds().size(), false, Image.FORMAT_RGBA8)
 		image.fill(Color(0, 0, 0, 0))
 		for row in kinds().size():
-			var drawing: Array = DRAWINGS.get(kinds()[row], [""])
+			var comes: Array = DRAWINGS.get(kinds()[row], [[""]])
 			for variant in spots():
+				var drawing: Array = comes[variant % comes.size()]
 				# A bank's spots are the reeds': a wider drawing keeps in its tile.
 				var at := spot(variant).min(Vector2i(TILE - (drawing[0] as String).length(), TILE - drawing.size()))
-				_draw(image, drawing, Vector2i(variant * TILE, row * TILE) + at, variant % 2 == 1)
+				_draw(image, drawing, Vector2i(variant * TILE, row * TILE) + at, comes.size() == 1 and variant % 2 == 1)
 		var family := WorldArt.texture(Woods.FAMILY, Woods.GIANT).atlas.get_image()
 		family.convert(Image.FORMAT_RGBA8)
 		for kind: String in LIES:

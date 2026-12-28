@@ -13,6 +13,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - What stops the hero is the water's cells, so a bank bends inside them, never out over the land. Burnt land and snow never end on a straight line of more than three cells (`test_ash_land`, `test_woods`).
 - Trails worn in the grass are laid by hand in `Meadow.TRAILS`; how tall the grass stands beside a tile is in `Meadow.PUSH`.
 - Which rock is burnt is `AshLand.burnt`'s to work out, never painted in the map.
+- The ash lies in the snow's own drifts, smaller (`ash_at`), quiet between them. What is drawn on it is dealt in squares from `ground.py`: long cracks (`cracks`), what the fire left, in groups (`left`). West of the Reach's line (`ash_of`) it is Blackiron's: its own inks, and what miners left (`worked`). Lit from the upper left, so never mirrored.
 - A map that lies under snow is in `PunyTerrain.SNOWFIELDS`.
 - The snow's drifts are the alpha of `land_shapes` (`snowdrifts` in `ground.py`), never under 1/8: Godot's import repaints the colours under a fainter alpha. Who crossed it is `crossed`, straw and twigs are `wintered` in `nature.py`.
 - A road is `road_at` in `road_shape.gdshaderinc`. How each cell of it is worn is in its mask (`RoadShape._tread`): trodden pale, ruts where carts pass, grass between the wheels in open country. It is worn along itself (`RUNS_DOWN`), or the land's level strokes lie across it in ruled bands.
@@ -29,6 +30,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - `Woods.LOOKS` lists the trees of each kind of wood, `Woods.REGIONS` which grow where. `Scatter.SCATTER` is the field's decor, `Scatter.DETAIL` the small things in the grass.
 - To add a tree: draw it in `trees.py`, run `nature.py`, name it in a look. Its json says `sway`, `lies` or `wade`.
 - Everything is dealt by a hash of its cell, never by the game's dice, so a map is the same at each visit and beside its neighbour.
+- Under a ridge's woods the crown layer is only the dark floor. Its edge is the shader's, not its tiles': `wood_edge` says how far in a pixel is and how it looks at the light, `wood_leaf` lays whole leaves along it, `wood_floor` inks it (the `underwood` ramp).
 - Forests are walked through. Nothing grows over what must be seen: a new kind of thing standing in the open adds its cells to `MapView.bare`.
 
 ## Weather and water

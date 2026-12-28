@@ -16,7 +16,7 @@
 uniform bool meadow_life = false;
 // The drawings read texel by texel, on one sheet: the marks, under them the
 // stones (STONES_ROW), under those the inks (INKS_ROW: a row a country, a
-// column a tone, dark to light; then two rows of marks).
+// column a tone, dark to light; then the rows of marks).
 uniform sampler2D land_sheet : filter_nearest, repeat_disable;
 const int STONES_ROW = 256;
 const int INKS_ROW = 512;
@@ -45,10 +45,14 @@ const int LAND_RIME = 9;
 const int LAND_CINDER = 10;
 const int LAND_SOIL = 11;
 const int LAND_POOL = 12;
-const int LAND_MARKS = 13;
-const int LAND_PAVED = 15;
-const int LAND_MOSS = 23;
-const int LAND_STUBBLE = 24;
+const int LAND_MINE = 13;
+const int LAND_WOOD = 14;
+const int LAND_MARKS = 15;
+const int LAND_BURNT = 17;
+const int LAND_MINED = 18;
+const int LAND_PAVED = 19;
+const int LAND_MOSS = 27;
+const int LAND_STUBBLE = 28;
 // Grass as dry as the south's, whatever its climate.
 const int LAND_DRY = -1;
 // Under this the drifts' noise is the darker tone, over that the lighter;
@@ -134,6 +138,55 @@ vec3 land_marked(int code, int land, int tone, int marks) {
 	return code < 8 ? land_ink(land, code - 1) : land_ink(marks, code - 8);
 }
 
+// The ash's drifts are the snow's own, this much smaller and laid elsewhere.
+// Of its squares of 128 pixels so many in a hundred have cracked, of
+// Blackiron's so many have been worked, and of those of 64 so many keep
+// something the fire left.
+const float ASH_DRIFTS = 1.45;
+const float ASH_CRACKED = 0.3;
+const float ASH_WORKED = 0.5;
+const float ASH_LEFT = 0.5;
+
+// Whose ash lies at an art pixel of the plane: west of the Reach's line it is
+// Blackiron's, over red earth, and what lies on it miners left.
+int ash_of(vec2 px, vec3 broad) {
+	return px.x + (broad.b - 0.5) * 90.0 < 0.0 ? LAND_MINE : LAND_ASH;
+}
+
+// What lies on the ash at an art pixel, dealt in squares of `side` from the
+// marks' sheet, `from` which of its squares on: `share` of them hold one of
+// `kinds` (so many across, so many down), never the one beside it's. Never
+// mirrored: it is lit from the upper left.
+int ash_mark(vec2 px, float side, vec2 from, vec2 kinds, float share, int channel) {
+	vec4 block = land_block(px, side);
+	float pick = ground_hash(block.xy + 0.5);
+	if (fract(pick * 17.3) > share) {
+		return 0;
+	}
+	vec2 at = from + vec2(mod(block.x + block.y * kinds.x * 0.5, kinds.x), floor(fract(pick * 13.7) * kinds.y));
+	return int(texelFetch(land_sheet, ivec2(at * side + block.zw), 0)[channel] * 255.0 + 0.5) / LAND_CODE;
+}
+
+// The ash at an art pixel, or Blackiron's red earth under it (`land`): low
+// drifts as the wind left them, their crests in the sun and a narrow shade
+// behind, long quiet flats between. `out_px` out of a road (land_at's): what
+// folk tread by it has gone out.
+vec3 ash_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px) {
+	bool mine = land == LAND_MINE;
+	int code = mine ? ash_mark(px, 128.0, vec2(2.0, 0.0), vec2(2.0), ASH_WORKED, 1) : ash_mark(px, 128.0, vec2(0.0), vec2(2.0), ASH_CRACKED, 1);
+	if (code > 0) {
+		if (!mine && code > 7) {
+			// It breathes, now dull, now bright.
+			code = out_px < 9.0 + fine.g * 6.0 ? 2 : code + int(code < 11 && code > 8 && fract(world_time * 0.11 + broad.g * 3.0) < 0.35);
+		}
+		return land_marked(code, land, 0, mine ? LAND_MINED : LAND_BURNT);
+	}
+	code = ash_mark(px, 64.0, vec2(4.0, mine ? 2.0 : 0.0), vec2(4.0, mine ? 2.0 : 4.0), ASH_LEFT, 2);
+	float lies = snow_crest(px * ASH_DRIFTS + 300.0) + (fine.g - 0.5) * 0.2;
+	int tone = lies > 0.86 ? 5 : (lies > 0.3 ? 4 : (lies < -0.8 ? 1 : (lies < -0.24 ? 2 : 3)));
+	return land_marked(code, land, tone, LAND_BURNT);
+}
+
 // How long the shade behind the snow's crests lies, by how low the sun (the
 // moon, by night) stands: short at noon, twice as long in the golden hours.
 const vec2 SNOW_SHADE = vec2(0.75, 1.75);
@@ -198,16 +251,8 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	if (land == LAND_SNOW) {
 		return snow_at(px, broad, fine, out_px, way);
 	}
-	if (land == LAND_ASH) {
-		int tone = n < DRIFT_DARK - 0.12 ? 1 : (n < DRIFT_DARK + 0.06 ? 2 : (n > DRIFT_LIGHT ? 4 : 3));
-		vec4 block = land_block(px, 128.0);
-		float pick = ground_hash(block.xy + 0.5);
-		int code = land_mark(block, 128.0, vec2(floor(pick * 2.0), floor(fract(pick * 13.7) * 2.0)), pick, 1);
-		// An ember breathes: now dull, now bright.
-		if (code == 14 && fract(world_time * 0.13 + ground_hash(floor(px / 3.0))) < 0.3) {
-			code = 15;
-		}
-		return land_marked(code, land, tone, LAND_MARKS);
+	if (land == LAND_ASH || land == LAND_MINE) {
+		return ash_at(px, land, broad, fine, out_px);
 	}
 	n -= max(push, 0.0) * DRIFT_PUSH + min(push, 0.0) * DRIFT_PUSH * 0.5;
 	int tone = n < DRIFT_DARK ? 2 : (n > DRIFT_LIGHT ? 4 : 3);
@@ -238,18 +283,47 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	return land_marked(code, land, tone, LAND_MARKS);
 }
 
-// The floor of a wood where its crowns close, `dark` the tone between its
-// trunks (Woods.DEPTHS): needles in drifts, a fern where some light comes
-// down; `white`, the snow that sifted through, in a deep blue shade.
-vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec3 dark, bool white) {
+// The leaves along a wood's edge, one a square, each leaning its own way and
+// some of them missing: 0 for none, 1 its under side, 2 the side the light is
+// on. `off`: how far from its middle.
+const vec2 WOOD_LEAF = vec2(8.0, 5.0);
+
+int wood_leaf(vec2 px, out vec2 off) {
+	px += vec2(0.5 + mod(floor(px.y / WOOD_LEAF.y), 2.0) * 4.0, 0.5);
+	vec2 square = floor(px / WOOD_LEAF);
+	off = px - (square + 0.5) * WOOD_LEAF;
+	float pick = ground_hash(square + 0.5);
+	float across = off.y - (floor(pick * 5.0) - 2.0) * 0.24 * off.x;
+	float wide = 2.9 + fract(pick * 17.3) * 1.2;
+	if (fract(pick * 41.7) < 0.2 || abs(off.x) / wide + across * across / 3.4 > 1.0) {
+		return 0;
+	}
+	return across < -0.2 ? 2 : 1;
+}
+
+// The floor of a wood where its crowns close (Woods.DEPTHS), `edge.x` pixels
+// in from its edge, which looks at the light as far as `edge.y` is over 0:
+// its leaves (wood_leaf, 2 more for one in the light), their shade under
+// them, then what grows in the dark, in families. `white`, the snow that
+// sifted through, in a deep blue shade.
+vec3 wood_floor(vec2 px, vec3 broad, vec4 fine, vec2 edge, int leaf, bool white) {
 	if (white) {
 		return land_ink(LAND_SNOW, snow_crest(px) + (fine.g - 0.5) * 0.4 + (broad.g - 0.5) * 0.6 > 0.16 ? 1 : 0);
 	}
+	if (leaf > 0) {
+		return land_ink(LAND_WOOD, leaf + 1);
+	}
+	float lip = edge.y > 0.15 ? edge.x : 99.0;
+	if (edge.x < 1.4) {
+		return land_ink(LAND_WOOD, lip < 99.0 ? 3 : 0);
+	}
 	vec4 block = land_block(px, 32.0);
 	float pick = ground_hash(block.xy + 0.5);
-	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), 2.0 + floor(fract(pick * 13.7) * 5.0)), pick, 0);
-	bool drift = 0.62 * broad.r + 0.38 * fine.r < DRIFT_DARK + 0.06;
-	return dark * (code > 4 && code < 8 ? 1.4 : (drift ? 0.8 : 1.0));
+	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), 4.0 + floor(fract(pick * 13.7) * 4.0)), pick, 0);
+	if (code > 0 && code < 8) {
+		return land_ink(LAND_WOOD, code > 5 ? 3 : (code > 3 ? 2 : 0));
+	}
+	return land_ink(LAND_WOOD, lip < 6.0 ? 2 : (0.62 * broad.r + 0.38 * fine.r < DRIFT_DARK + 0.06 ? 0 : 1));
 }
 
 // A road trodden through the snow (road_at's words): packed grey between two

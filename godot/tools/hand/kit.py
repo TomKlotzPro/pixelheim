@@ -152,6 +152,8 @@ PAINTBOX = {
     'floe':    ['1c2559', '2a3a80', '384ea2', '5069c0', '7a93dc', 'b4c9f4'],
     'sunk':    ['1b1f42', '34375f', '535881', '7b84a8', 'aab6cc'],  # wood, seen through an arm's length of ice
     'marble':  ['2d2037', '3a2d4b', '4a3a5d', '5f4f74', '80709a', 'ab9cc0'],
+    'minefield': ['2d2032', '4b3841', '68514f', '876f69', 'a58d80', 'c7b19c'],  # Blackiron's ground: the ash over red earth (ground.py)
+    'underwood': ['16292a', '1f3a2c', '2b5239', '3f7446', '639b4f', 'a3c55f'],  # what grows in the dark between the trunks; its second tone is Woods.DEPTHS
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

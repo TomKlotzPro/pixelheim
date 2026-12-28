@@ -309,7 +309,7 @@ vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec
 		turf += turf > -4.0 ? (land_broad(px * 4.3 + 17.0).b - 0.5) * 11.0 : 0.0;
 		if (road_turf && !lane && turf > 0.0) {
 			bool bare;
-			return land_at(px, land == LAND_CINDER ? LAND_ASH : (land == LAND_SOIL ? LAND_MIRE : 0), broad, fine, turf, -way, bare);
+			return land_at(px, land == LAND_CINDER ? ash_of(px, broad) : (land == LAND_SOIL ? LAND_MIRE : 0), broad, fine, turf, -way, bare);
 		}
 		// The ruts: a groove, darkest under its near lip, the light on its far
 		// side, thinning out where the next pair takes over.

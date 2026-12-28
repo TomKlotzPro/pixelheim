@@ -40,6 +40,8 @@ const float CLIFF_SIDE = 12.0;
 // The mask is whole half a cell in: how much further out a pixel past that is
 // read, in pixels.
 const float CLIFF_DEEP = 9.0;
+// And how wide the squares are that hold a stone each along its back.
+const float CLIFF_BROW = 11.0;
 // The night's blue on its stone, that is blue enough already.
 const vec3 CLIFF_NIGHT = vec3(0.92, 0.88, 0.72);
 // Shade's plain grass, for the plateau's ground where his cliff was drawn.
@@ -158,8 +160,9 @@ int cliff_side(float y, float in_by, bool west, inout vec3 base, inout float sha
 
 // The rock over the ground's pixel at map pixel `p` (`px` its place in the
 // plane), `base` its colour as shown; `shade` how dark the ground under it
-// lies, 0 to 1. `snowed`: snow lies over its back, stones and all.
-int cliff_at(vec2 p, vec2 px, bool snowed, inout vec3 base, out float shade) {
+// lies, 0 to 1. `snowed`: snow lies over its back, stones and all; `green`:
+// grass grows there (in the ash it stood in a row like a line of writing).
+int cliff_at(vec2 p, vec2 px, bool snowed, bool green, inout vec3 base, out float shade) {
 	shade = 0.0;
 	float near = rock_read(p);
 	if (near <= 0.0) {
@@ -220,29 +223,26 @@ int cliff_at(vec2 p, vec2 px, bool snowed, inout vec3 base, out float shade) {
 			return CLIFF_TOP;
 		}
 		if (south > 0.3 * abs(east)) {
-			// The plateau's back, seen from above: small stones sunk in its
-			// turf's edge, tufts of its blades between them; none where it
-			// steps down from one row to the next, which would cut them.
-			float slot = floor(px.x / 8.0);
-			vec2 middle = vec2(p.x + slot * 8.0 + 4.0 - px.x, p.y - inside);
-			bool level = abs(rock_read(middle + REACH * 2.0) - rock_read(middle - REACH * 2.0)) < 0.15;
-			float pick = level ? hash(vec2(slot, 33.1)) : 0.0;
-			float off = px.x - slot * 8.0 - 3.0 - floor(hash(vec2(slot, 12.6)) * 2.99);
-			if (pick > 0.5 && !snowed) {
-				float big = floor(pick * 6.0 - 3.0);
-				vec2 stone = vec2(off, inside - 1.6 - big * 0.4) / vec2(2.2 + big * 0.6, 1.5 + big * 0.5);
-				if (dot(stone, stone) < 1.0) {
-					float turned = stone.y * 1.2 + stone.x * 0.7;
-					base = INK_STONE[turned < -0.7 ? 5 : (turned < 0.1 ? 4 : (turned < 0.8 ? 3 : 1))];
-					return CLIFF_ROCK;
-				}
+			// The plateau's back, seen from above: no face to see, but the
+			// stones it wore down to, one here and two there, and between them
+			// the grass nobody treads, standing up over its brow.
+			vec2 square = floor(px / CLIFF_BROW);
+			vec4 dice = vec4(hash(square + 21.3), hash(square + 4.6), hash(square + 9.1), hash(square + 57.7));
+			vec2 off = px - (square + 0.5) * CLIFF_BROW - floor(dice.xy * 5.0 - 2.0);
+			float sunk = in_rock(bent - off);
+			off = (off + vec2(off.y * (dice.z - 0.5), 0.0)) / (vec2(1.8, 1.5) + floor(dice.zw * vec2(3.99, 2.99)) * 0.7);
+			if (!snowed && sunk > 0.6 && sunk < 4.8 && dot(off, off) < 1.0) {
+				float turned = off.y * 1.3 + off.x * 0.7;
+				base = INK_STONE[turned < -0.75 ? 5 : (turned < -0.05 ? 4 : (turned < 0.6 ? 3 : 1))];
+				return CLIFF_ROCK;
 			}
-			float blade = floor(hash(vec2(px.x, 9.4)) * 3.99);
-			if (pick > 0.12 && pick < 0.7 && abs(off) < 2.5 && inside < 4.0 && inside >= 4.0 - blade) {
-				base = INK_GRASS[inside >= 3.0 ? 1 : (off < 0.5 ? 3 : 2)];
-				return CLIFF_TURF;
+			float tall = floor(hash(vec2(px.x, 2.2)) * 5.4 * smoothstep(0.3, 0.6, value_noise(vec2(px.x / 6.0, 12.9))));
+			float down = 3.0 - floor(inside);
+			if (!green || tall < 2.0 || down < 0.0 || down >= tall) {
+				return CLIFF_TOP;
 			}
-			return CLIFF_TOP;
+			base = INK_GRASS[down < 1.0 ? 1 : (down > tall - 2.0 ? 4 : 2)];
+			return CLIFF_TURF;
 		}
 		float in_by = inside < 4.0 ? inside : in_rock(bent - sign(east) * beside) + CLIFF_DEEP;
 		return cliff_side(px.y, floor(in_by), east > 0.0, base, shade);
