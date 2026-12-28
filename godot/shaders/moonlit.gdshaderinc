@@ -50,14 +50,15 @@ vec3 night_lifts(vec3 c) {
 // shows: added, the six lamps of the City's avenue lit its flags six times
 // over, one gold blur without a joint, and where two pools met each took the
 // night's blue out of the ground again, down to mustard. In a room, under the
-// ground and by day they add up: so slight a mix of so strong a light only
-// adds (LAMP_ADDS). And a shadow is a share of the light, only its alpha
-// falling across the edge (NightShadows.left_in_shadow).
+// ground and by day they add up, each leaving the less room for the others
+// the stronger it is (LAMP_ROOM): between two torches a cave's rock burnt to
+// salmon. And a shadow is a share of the light, only its alpha falling across
+// the edge (NightShadows.left_in_shadow).
 #ifndef LAMPS_MIX
 #define LAMPS_MIX (world_tone.w > 0.0)
 #endif
-const float LAMP_ADDS = 1.0 / 1024.0;
-#define LAMP_SHOWS(bare) if (!LIGHT_IS_DIRECTIONAL) { LIGHT = LAMPS_MIX ? vec4(max(LIGHT.rgb + bare, vec3(0.0)), LIGHT.a) : vec4(LIGHT.rgb * LIGHT.a / LAMP_ADDS + bare, LAMP_ADDS); } SHADOW_MODULATE.rgb = LIGHT.rgb
+#define LAMP_ROOM(share) clamp(0.8 * (share), 1.0 / 1024.0, 1.0)
+#define LAMP_SHOWS(bare) if (!LIGHT_IS_DIRECTIONAL) { LIGHT = LAMPS_MIX ? vec4(max(LIGHT.rgb + bare, vec3(0.0)), LIGHT.a) : vec4(LIGHT.rgb * LIGHT.a / LAMP_ROOM(LIGHT.a * LIGHT_ENERGY) + bare, LAMP_ROOM(LIGHT.a * LIGHT_ENERGY)); } SHADOW_MODULATE.rgb = LIGHT.rgb
 
 // What stands, in the canvas's.
 vec3 moonlit_thing(vec3 c) {

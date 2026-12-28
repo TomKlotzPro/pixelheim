@@ -397,9 +397,9 @@ const vec2 LAMP_SNOW = vec2(0.6, 0.8);
 const float LAMP_SNOW_MOST = 0.86;
 // A figure by a lamp (FIGURE) keeps every tone it is drawn in: it comes as
 // near its own day as the lamp is, as warm as the flame, and no nearer
-// however many burn there. Added, as they light the ground of a cave, two
-// torches and a stair made one lemon blot of a face. By a roof or the rock
-// a lamp's energy goes less far than under the sky (FIGURE_STRENGTH).
+// however many burn there: added, two torches and a stair made one lemon blot
+// of a face. Under a roof or the rock a lamp's energy goes less far than under
+// the sky (FIGURE_STRENGTH); its outline takes a share of it (FIGURE_LINE).
 const float FIGURE_WARM = 0.4;
 const float FIGURE_STRENGTH = 1.25;
 const float FIGURE_LINE = 0.35;

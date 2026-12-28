@@ -48,7 +48,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - The dark and every light are the `LightRig`'s. A light is `Lights.make(at, radius, color, energy, flicker)`, added to the view's `props`: it burns as the dark comes, by itself.
 - The colour of an hour or a place is in `Lights` (`DAY_LIGHT`, `NIGHT`, `INDOOR_NIGHT`, `UNDERGROUND`): change it there, never in a shader.
-- **A lamp shows a thing's own colour**: every light mixes (`Lights.make`), and `LAMP_SHOWS` says whether it adds (in a room, a cave, by day) or not (under the night's sky). So every shader of the world ends its `light()` in it; one with no form to round includes `plain_light.gdshaderinc` (`test_relief`).
+- **A lamp shows a thing's own colour**: every light mixes (`Lights.make`), and `LAMP_SHOWS` says how two meet: in a room, a cave, by day they add up, to a point (`LAMP_ROOM`); under the night's sky they don't. So every shader of the world ends its `light()` in it; one with no form to round includes `plain_light.gdshaderinc` (`test_relief`).
 - **A figure never burns out** (`FIGURE`, `fighter.gdshader`): by any number of lamps, anywhere, it comes as near its own day as they are, as warm as the flame, and every tone it is drawn in stays. Its outline is kept for the rims.
 - By night skin is neither fur nor slate but a dusty rose (`LIFT_SKIN` in `moonlit.gdshaderinc`).
 - On snow a lamp lies gold (`LAMP_ON_SNOW`): what is white takes the flame's colour, having none to give back. A room's open door throws the same pool on its yard (`SPILL_DOOR`), and the dusk over the yard gives way in it.

@@ -55,7 +55,7 @@ const AURA_ENERGY := 0.5
 const AURA_WHITE := 0.15
 ## How brightly a boss's own light falls on its body when it's darkest, and
 ## how far past its sheet's cell: its middle no brighter than its head.
-const LIMELIGHT_ENERGY := 0.6
+const LIMELIGHT_ENERGY := 0.8
 const LIMELIGHT_REACH := 1.6
 const SHINE_SHADER := preload("res://shaders/fighter_lit.gdshader")
 ## The lamp a boss carries, or the fire in its ribs, by the word its picture
