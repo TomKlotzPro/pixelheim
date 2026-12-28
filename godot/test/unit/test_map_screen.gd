@@ -199,7 +199,7 @@ func test_the_pad_chooses_and_a_travels() -> void:
 	assert_eq(screen.destination_id(), "deepwood_pass")
 	_pad(screen, JOY_BUTTON_DPAD_UP)
 	assert_eq(screen.destination_id(), "mountain_gate")
-	assert_eq(screen._footer_for.count("click"), 0, "nothing to click with")
+	assert_true(screen.footer.find_children("*", "Label", true, false).any(func(word: Label) -> bool: return word.text == "travel"), "nothing to click with")
 	_pad(screen, JOY_BUTTON_A)
 	assert_eq(world.went.get("id", ""), "mountain_gate")
 

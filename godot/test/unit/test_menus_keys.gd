@@ -1011,10 +1011,12 @@ func test_a_piece_at_its_cap_says_so_at_the_forge() -> void:
 func test_a_finished_work_asks_for_nothing() -> void:
 	var works: Array = Town.age(Town.current_age(GameState.settlement))["projects"]
 	GameState.settlement.projects.append(works[0]["id"])
+	GameState.pack.items.clear()
 	var hall := _open(TownHallScreen.new()) as TownHallScreen
 	var row_of := func(work: Dictionary) -> int: return hall.rows.find_custom(func(row: Dictionary) -> bool: return row["project"] == work["id"])
 	hall._select(row_of.call(works[0]))
 	assert_does_not_have(_says(hall), "fund it")
+	assert_eq(hall.status.text, "", "nor where its makings grow")
 	hall._select(row_of.call(works[1]))
 	assert_has(_says(hall), "fund it", "one still to build does")
 
