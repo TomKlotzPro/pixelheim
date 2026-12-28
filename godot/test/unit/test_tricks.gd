@@ -1436,6 +1436,22 @@ func test_its_packs_guns_hold_their_fire_for_its_volley() -> void:
 	assert_eq(mate.mode, "chase", "then it shoots on")
 
 
+## The first hour's players met an elite gunner frozen for good, gun raised: it
+## had cleaved once, so its mate's volley, that held its fire, took it for
+## telling still and never let it go. A roar holds a pack the same way.
+func test_an_elite_that_has_told_a_move_is_let_go_as_any_other() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	var elite := _foe("pirate_gunner", true, HERO_AT + Vector2(16, 0))
+	elite.brain._try(Bestiary.elite_moves("outlaws"))
+	assert_eq(elite.brain.telling, "cleave")
+	await wait_seconds(0.7)
+	assert_eq(elite.mode, "chase", "its cleave struck")
+	_run(gunner, 1.2 + 2.0 * TICK)
+	assert_eq(elite.mode, "cast", "held while its mate reloads")
+	gunner.trick.interrupt()
+	assert_eq(elite.mode, "chase", "and let go")
+
+
 func test_a_blow_while_it_reloads_spoils_the_volley() -> void:
 	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
 	var mate := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 16))

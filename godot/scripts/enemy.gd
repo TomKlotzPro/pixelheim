@@ -562,6 +562,11 @@ func enter(to: int) -> bool:
 		push_error("enemy %s: no way from %s to %s" % [fighter.get("id", ""), mode, EnemyState.name_of(to)])
 		return false
 	match state:
+		EnemyState.CAST:
+			# Told or let go: left set, a pack's volley or roar that held it took
+			# it for telling still, and never let it go (TrickBrain._let_go).
+			if brain != null:
+				brain.set(&"telling", "")
 		EnemyState.HOMEWARD:
 			route.solid_again()
 		EnemyState.PILE:
