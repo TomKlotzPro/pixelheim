@@ -293,3 +293,13 @@ float bank_in_water(vec2 px, vec2 local_px, out int code, out vec2 bend, out int
 	}
 	return in_water;
 }
+
+// How far below the turf the water lies, seen from the front, in pixels: a
+// river's bank, the marsh's low one, the ice's shelf; none at the shallows.
+const float BANK_FACE = 6.0;
+const float MIRE_FACE = 3.0;
+const float ICE_FACE = 4.0;
+
+float bank_face(int tone) {
+	return tone == TONE_SHALLOWS ? 0.0 : (tone == TONE_MIRE ? MIRE_FACE : (tone == TONE_ICE ? ICE_FACE : BANK_FACE));
+}
