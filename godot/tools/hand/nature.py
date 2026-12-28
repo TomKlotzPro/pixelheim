@@ -284,24 +284,30 @@ def blade(c, x, y, tall, lean, tones, wide=1, ramp='leaf'):
 
 
 def reeds():
-    """Bulrushes, a ring of light where they leave the water."""
+    """Bulrushes: `_wet` in the water, with a ring of light where they leave it, the others on the land by it, among short grass."""
     out = {}
     for n, (blades, cobs) in enumerate((
             (((3, 13, -2), (5, 17, 1), (6, 11, 3), (8, 18, -1), (10, 14, 3), (12, 10, 2)), ((5, 21, 0), (9, 18, 1))),
             (((3, 15, 2), (4, 10, -2), (7, 18, -2), (8, 13, 3), (11, 17, 1)), ((6, 22, 1),)),
             (((2, 9, -1), (4, 16, -2), (6, 12, 2), (7, 19, 2), (10, 15, -1), (11, 11, 3)), ((3, 17, -1), (8, 23, 0), (12, 16, 1))),
             (((3, 11, -2), (5, 14, 2), (7, 9, -1), (8, 16, 3), (11, 12, 2)), ()))):
-        c = Cel(19, 29)
-        for k, (x, tall, lean) in enumerate(blades):
-            blade(c, x + 1, 24 + k % 2, tall, lean, ((2, 3, 4), (2, 3, 4, 5), (3, 4, 5))[k % 3])
-        for x, tall, lean in cobs:
-            blade(c, x + 1, 25, tall, lean, (2, 3, 3))
-            for j in range(5):
-                c.dot(x + 1 + lean, 25 - tall + j, C('timber', 4 if j < 2 else 3)); c.dot(x + 2 + lean, 25 - tall + j, C('timber', 1))
-            c.dot(x + 1 + lean, 24 - tall, C('thatch', 4))
-        for x, *_ in blades:
-            c.dot(x, 26, C('water', 5)); c.dot(x + 1, 26, C('water', 4))
-        out['reed_%d' % (n + 1)] = trim(c, line=False)
+        for wet in (False, True):
+            c = Cel(19, 29)
+            for k, (x, tall, lean) in enumerate(blades):
+                blade(c, x + 1, 24 + k % 2, tall, lean, ((2, 3, 4), (2, 3, 4, 5), (3, 4, 5))[k % 3])
+            for x, tall, lean in cobs:
+                blade(c, x + 1, 25, tall, lean, (2, 3, 3))
+                for j in range(5):
+                    c.dot(x + 1 + lean, 25 - tall + j, C('timber', 4 if j < 2 else 3)); c.dot(x + 2 + lean, 25 - tall + j, C('timber', 1))
+                c.dot(x + 1 + lean, 24 - tall, C('thatch', 4))
+            for k, (x, *_) in enumerate(blades):
+                if wet:
+                    c.dot(x, 26, C('water', 5)); c.dot(x + 1, 26, C('water', 4))
+                else:
+                    blade(c, x + k % 2, 26 - k % 3 // 2, 3 + k % 2, (-1, 1, 0)[k % 3], ((1, 2, 3), (2, 3))[k % 2])
+            if not wet:                                       # and at either side of it
+                blade(c, blades[0][0] - 1, 26, 4, -1, (2, 3)); blade(c, blades[-1][0] + 2, 26, 5, 1, (1, 2, 3))
+            out['reed_%d%s' % (n + 1, '_wet' * wet)] = trim(c, line=False)
     return out
 
 

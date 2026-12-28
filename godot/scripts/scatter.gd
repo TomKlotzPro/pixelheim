@@ -51,6 +51,8 @@ const DETAIL := {
 	# Reach's own marsh region): forty cells must read as marsh with no mire
 	# round them, so reeds and sedge stand thick in it.
 	"fen": [60, ["reeds", "sedge", "puddle", "reeds", "moss", "sedge", "roots"]],
+	# Its last cells are drawn as grass (region_tint's mire_patches).
+	"fen_rim": [34, ["sedge", "reeds", "sedge", "sedge"]],
 	# The Ash (PIX-308): burnt tufts, charcoal, pale stones of ash, and
 	# cinders that glow (MapView lays them on a layer of their own).
 	"ash": [11, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders", "cinders"]],
@@ -169,7 +171,7 @@ static func detail(grid: Dictionary, cell: Vector2i, region := "") -> String:
 	if not DETAIL.has(tile) or _kind(grid, cell) >= 0:
 		return ""
 	if tile == "marsh" and region == FEN_REGION:
-		tile = "fen"
+		tile = "fen" if [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].all(func(step: Vector2i) -> bool: return grid.get(cell + step, "") == "marsh") else "fen_rim"
 	if tile == "grass" and PunyTerrain.REGION_GRASS.has(region):
 		tile = PunyTerrain.REGION_GRASS[region]
 	var h := _detail_hash(cell)

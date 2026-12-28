@@ -425,7 +425,7 @@ def dead():
 
 
 def mires():
-    """Trees of the marsh: bent, half drowned, their moss hanging to the water."""
+    """Trees of the marsh: bent, on roots like knees, their moss hanging."""
     out = {}
     for name, w, h, seed, limbs, lumps, veils in (
         ('mire_1', 54, 58, 121, [[(20, 45, 2.2), (14, 49, 1.6), (11, 55, .9)], [(21, 43, 2.2), (27, 48, 1.6), (30, 55, .9)], [(20, 44, 2), (21, 50, 1.6), (19, 55, .9)], [(33, 24, 1.8), (43, 24, 1.3), (48, 28, .8)],
@@ -449,9 +449,10 @@ def mires():
                 c.dot(x + lean, y + j, C('mire', (3, 4)[j > n * .5] if j < n - 1 else 5))
                 if j < n * .55:
                     c.dot(x + 1 + lean, y + j, C('mire', 2))
-        for pts in limbs[:3]:  # it stands in the water
+        for pts in limbs[:3]:  # moss where its roots go down
             x, y = pts[-1][0] + ROOM - dx, c.h - 2
-            c.rect(x - 4, y, x - 3, y, C('water', 4)); c.rect(x + 3, y, x + 5, y, C('water', 4)); c.dot(x + 3, y, C('water', 5))
+            for u, tall, t in ((-2, 2, 3), (0, 1, 2), (2, 3, 2), (3, 1, 4)):
+                c.rect(x + u, y - tall + 1, x + u, y, C('mire', t))
         out[name] = c
     return out
 

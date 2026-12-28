@@ -10,6 +10,7 @@ class_name GroundDetail
 ## way.
 
 ## What grows, each kind the pictures it comes in, by turns.
+## (The reeds of a bank's spots stand in its water: their `_wet` pictures.)
 const GROWS := {
 	"tuft": ["tuft_4", "tuft_5", "tuft_6", "grass_tall_3"],
 	"tuft_small": ["tuft_1", "tuft_2", "tuft_3"],
@@ -155,6 +156,13 @@ static func spot(variant: int) -> Vector2i:
 	return Vector2i(BANK_ACROSS[bank % BANK_ACROSS.size()], BANK_DOWN[bank / BANK_ACROSS.size()])
 
 
+## Whether a bank's spot is out in its water: not in a corner of the land,
+## which is rounded off over most of its cell.
+static func in_water(variant: int) -> bool:
+	var bank := variant - VARIANTS.size()
+	return bank >= 0 and (bank % BANK_ACROSS.size() >= 4 or bank / BANK_ACROSS.size() >= 3)
+
+
 ## The variant of a bank's reeds by the sides its land lies on, `pick` (any
 ## number, the cell's own) choosing between the spots that side leaves.
 static func bank_variant(west: bool, east: bool, north: bool, south: bool, pick: int) -> int:
@@ -220,6 +228,8 @@ static func growing() -> TileSet:
 			for variant in spots():
 				var comes: Array = GROWS[kind]
 				var piece: String = comes[(variant + variant / 4) % comes.size()]
+				if kind == "reeds" and in_water(variant):
+					piece += "_wet"
 				var from := Rect2i(WorldArt.texture(Woods.FAMILY, piece).region)
 				image.blit_rect(family, from, Vector2i(variant, row) * SPREAD + CELL_IN + spot(variant) + STANDS - Vector2i(WorldArt.foot(Woods.FAMILY, piece)))
 		source.texture = ImageTexture.create_from_image(image)
