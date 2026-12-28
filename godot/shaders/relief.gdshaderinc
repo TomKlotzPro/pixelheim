@@ -261,12 +261,15 @@ const float RIM_IN = 1.9;
 const float RIM_FAR = 0.08;
 #ifdef FIGURE
 // Whoever stands there wears it from further off, and more of the flame's
-// gold in it: it is what lifts them off the dark.
+// gold in it: it is what lifts them off the dark. What the other lamps have
+// made of them stays under this one's line (RIM_KEEPS).
 const float RIM_NEAR = 0.2;
 const float RIM_GOLD = 1.15;
+const float RIM_KEEPS = 1.0;
 #else
 const float RIM_NEAR = 0.3;
 const float RIM_GOLD = 1.6;
+const float RIM_KEEPS = 0.0;
 #endif
 const float RIM_HEART = 0.85;
 // Where the sky's lights fall from (the painted light's side), the moon's
@@ -385,6 +388,13 @@ const float LAMP_MOST = 0.76;
 // How much deeper an amber a flame's light is where it is almost spent (red
 // alone turned pale dirt salmon pink there).
 const vec3 LAMP_EMBER = vec3(1.2, 0.97, 0.85);
+// Snow has no colour of its own to come back: it takes the flame's, pale gold
+// by the lamp and a deeper amber the less of it is left, or the blue it mixes
+// with made dishwater of it. How deep, by the lamp and at its light's edge;
+// how white in every channel a ground is that takes it; and the brightest.
+const vec2 LAMP_ON_SNOW = vec2(0.8, 2.6);
+const vec2 LAMP_SNOW = vec2(0.6, 0.8);
+const float LAMP_SNOW_MOST = 0.86;
 // A figure by a lamp (FIGURE) keeps every tone it is drawn in: it comes as
 // near its own day as the lamp is, as warm as the flame, and no nearer
 // however many burn there. Added, as they light the ground of a cave, two
@@ -443,7 +453,9 @@ void light() {
 			float share = light_pool((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy, reach, floor(pool_at)) * burn;
 			vec3 ember = glass.r > glass.b * 1.25 ? mix(LAMP_EMBER, vec3(1.0), share) : vec3(1.0);
 			vec3 lit = own_land * flame * ember * min(shade, 1.3);
-			lit *= min(1.0, LAMP_MOST / max(max(lit.r, max(lit.g, lit.b)), 0.01));
+			float snow = smoothstep(LAMP_SNOW.x, LAMP_SNOW.y, min(own_land.r, own_land.b));
+			lit = mix(lit, own_land * pow(glass, vec3(mix(LAMP_ON_SNOW.y, LAMP_ON_SNOW.x, share))), snow);
+			lit *= min(1.0, mix(LAMP_MOST, LAMP_SNOW_MOST, snow) / max(max(lit.r, max(lit.g, lit.b)), 0.01));
 			if (flat_here > 1.5) {
 				// On open water its pool is faint, and the lamp itself lies on it.
 				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at), flat_here - 2.0) : -1.0;
@@ -498,13 +510,9 @@ void light() {
 			vec3 glass = to_display(LIGHT_COLOR.rgb);
 			glass /= max(max(glass.r, glass.g), max(glass.b, 0.01));
 			vec3 lit = by_night + LIGHT.rgb * LIGHT.a;
-			float kept = 0.0;
-#ifdef FIGURE
-			// What the other lamps have made of it stays under this one's line.
-			kept = (1.0 - LIGHT.a) * (1.0 - rim_share(takes, share));
-#endif
+			float kept = RIM_KEEPS * (1.0 - LIGHT.a) * (1.0 - rim_share(takes, share));
 			LIGHT = vec4(to_canvas(rim_paint(to_display(lit), to_display(art), pow(glass, vec3(RIM_GOLD)), pow(glass, vec3(3.4)) * 0.9, takes, share, RIM_OWN)) - by_night, 1.0);
-			LIGHT = vec4(LIGHT.rgb / (1.0 - kept), 1.0 - kept);
+			LIGHT = vec4(LIGHT.rgb / max(1.0 - kept, 0.001), 1.0 - kept);
 		}
 	}
 	// The lightning (PIX-545): its sky lights every edge that looks up, as

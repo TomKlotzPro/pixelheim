@@ -15,7 +15,7 @@
 const float CLOUD_SHEET = 1280.0;
 const float CLOUD_REACH = 64.0;
 const vec2 CLOUD_DRIFT = vec2(7.0, 2.5);
-const float CLOUD_RIM = 5.0;
+const float CLOUD_RIM = 7.0;
 
 // How shaded the world's pixel `at` is, 0, a half or 1, every cloud `wider`
 // on all sides than by day, in pixels.

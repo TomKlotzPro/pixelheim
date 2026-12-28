@@ -29,11 +29,8 @@ const DUSK := 0.54
 ## village burned.
 const BLUE := Vector3(0.065, 0.095, 0.225)
 const BURNING := Vector3(0.24, 0.075, 0.07)
-## The light that falls from its door at night, how far: with less blue in it
-## than a candle's, for the ground it falls on is blue with the night.
+## The light that falls from its door at night, how far.
 const DOOR_REACH := 72.0
-const DOOR_LIGHT := Color(1.0, 0.64, 0.12)
-const DOOR_ENERGY := 1.8
 ## How the way to a door wears the grass, and round its step.
 const TRODDEN := 3.2
 const STEP := 5.0
@@ -72,7 +69,9 @@ static func round_room(size: Vector2i, plan: Dictionary) -> RoomYard:
 	yard.dusk.set_shader_parameter("walls", Vector4(WALLS[0], WALLS[1], size.x * MapView.TILE - WALLS[2], size.y * MapView.TILE - WALLS[3]))
 	yard.dusk.set_shader_parameter("dark", Vector3(MapView.DARK.r, MapView.DARK.g, MapView.DARK.b))
 	yard.add_child(_laid(corner, whole, yard.dusk))
-	yard._fallen = Lights.make(_door(size) * MapView.TILE + Vector2(0.0, MapView.TILE / 2.0), DOOR_REACH, DOOR_LIGHT, DOOR_ENERGY, true, Lights.spill())
+	var step := Vector2(_door(size).x, size.y) * MapView.TILE - Vector2(0.0, WALLS[3])
+	yard.dusk.set_shader_parameter("door", Vector3(step.x, step.y, DOOR_REACH))
+	yard._fallen = Lights.make(step, DOOR_REACH, Lights.LAMP, Lights.LAMP_ENERGY, false, Lights.spill())
 	yard._fallen.range_item_cull_mask = Lights.YARD
 	yard.add_child(yard._fallen)
 	return yard
@@ -137,7 +136,9 @@ func shine(hour: Color, within: Color, air: Dictionary) -> void:
 	_hour = hour
 	_within = within
 	flash(Color.BLACK)
-	_fallen.set_meta("energy", DOOR_ENERGY * (1.0 if hour == ROCK_LIGHT else Lights.darkness(hour)) * float(tended))
+	var lit := (1.0 if hour == ROCK_LIGHT else Lights.darkness(hour)) * float(tended)
+	_fallen.set_meta("energy", Lights.LAMP_ENERGY * lit)
+	dusk.set_shader_parameter("door_lit", lit)
 	dusk.set_shader_parameter("light", Vector3(hour.r, hour.g, hour.b))
 	for what: String in air:
 		dusk.set_shader_parameter(what, air[what])

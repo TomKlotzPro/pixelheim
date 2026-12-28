@@ -1,11 +1,15 @@
 shader_type canvas_item;
 // The ground round a room (RoomYard), its roof and its walls cut away: the open
 // country's own, laid from the same sheets (meadow.gdshaderinc), the way to
-// its door trodden and paved as its streets are. room_dusk.gdshader lies over
-// it.
+// its door trodden and paved as its streets are, and the light from its door
+// on it as a window's lies on them (light_pool.gdshaderinc).
+// room_dusk.gdshader lies over it.
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
+#define SPILL_DOOR
+#include "res://shaders/light_pool.gdshaderinc"
+#include "res://shaders/relief.gdshaderinc"
 
 const float CELL = 16.0;
 const float BAYER[16] = float[16](
@@ -52,6 +56,7 @@ varying vec2 room_pos;
 
 void vertex() {
 	room_pos = VERTEX + map_origin;
+	POOL_VERTEX;
 }
 
 void fragment() {
@@ -72,4 +77,6 @@ void fragment() {
 		ink = land_at(px, land, broad, fine, 99.0, vec2(0.0), bare);
 	}
 	COLOR.rgb *= to_canvas(ink);
+	POOL_FRAGMENT(ink, to_display(COLOR.rgb * to_canvas(world_tone.rgb)));
+	NORMAL_MAP = RELIEF_FLAT;
 }
