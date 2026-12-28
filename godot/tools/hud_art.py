@@ -233,8 +233,8 @@ FACES = {
 # Where a named foe's head is on the first cell of its own sheet in the world,
 # what shines of it over it. Fafnyr is the only dragon.
 BOSSES = {
-    "greymaw": (110, 80), "drowned_knight": (79, 64), "cinderjaw": (90, 70), "mossback": (85, 86), "gulp": (78, 76), "tidecaller": (67, 66),
-    "seam_warden": (82, 76), "hollow_captain": (75, 50), "rimefang": (118, 62), "grimshade": (82, 66), "bone_abbot": (87, 70),
+    "greymaw": (107, 80), "drowned_knight": (79, 64), "cinderjaw": (90, 70), "mossback": (85, 86), "gulp": (78, 76), "tidecaller": (67, 66),
+    "seam_warden": (82, 76), "hollow_captain": (75, 50), "rimefang": (122, 78), "grimshade": (82, 66), "bone_abbot": (87, 70),
     "hollowmother": (98, 68), "ironheart": (78, 68), "hollow_king": (83, 54), "fafnyr": (152, 62),
 }
 

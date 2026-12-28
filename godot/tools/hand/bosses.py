@@ -949,7 +949,19 @@ PELT = Skin('frost', 1, (-.22, .2, .6, .93), grain=fur(1.8, 7, .2, 6), group='pe
 RUFF = PELT.like(rag=(3.4, 5), grain=fur(1.8, 9, .34, 5), group='ruff', line=1)
 ICE = Skin('frostfur', 0, (-.4, .0, .45, .85))
 BURST = Skin('frostfur', 1, (-.45, .0, .5), line=0)
-RAM = Skin('slag', 1, (-.3, .15, .6, .92), over=ringed)
+RAM = Skin('cinder', 1, (-.3, .2, .72, .95), over=ringed)
+SWEEP = np.array(((1, 5, 4.6), (-3, 13, 7), (-11, 20, 9.4), (-21, 23.5, 11.4), (-31, 22, 13), (-39, 17, 14))), (5.2, 5, 4.4, 3.6, 2.4, .7)  # a horn, from the brow back over the neck, and how thick
+
+
+def horns(clay, h, whole):
+    """Swept back like an ibex's, a hand's breadth of ice in the crook of each; the one on the other side from `whole` is broken short. Gives back where."""
+    at, thick = SWEEP
+    for k in (1, -1):
+        long = len(at) if k == whole else 3
+        clay.limb([h(*(p * (1, 1, k))) for p in at[:long]], thick[:long], RAM)
+    stump = h(*(at[2] * (1, 1, -whole)))
+    clay.ball(Joint(stump), (3.6, 3.6, 3.2), Skin('cinder', 4, (.2,)))
+    return stump
 NAIL = Skin('frost', 0, (.3, .8))
 COLD_EYE = dict(EYE_KEY, d=C('frost', 1), y=(C('soul', 3), C('soul', 3)), Y=(C('soul', 4), C('soul', 4)))
 LANTERN = [  # Liane's, brass, and lit
@@ -978,7 +990,7 @@ def crystal(clay, at, way, wide=2.8, skin=None):
 
 
 def rime_head(clay, h, jaw=0., eye='half', lamp=True, swing=0.):
-    """A blunt old muzzle, a beard of icicles, ram's horns: one curls, the other broke, and that is where the lantern hangs."""
+    """A blunt old muzzle, a beard of icicles, two great horns: one is whole, the other broke, and that is where the lantern hangs."""
     pelt = PELT.like(group='rimehead')
     clay.ball(h, (9.5, 8.2, 8.6), pelt)
     clay.limb([h(2, 0, 0), h(11, -1.4, 0), h(19, -2.6, 0)], (7.4, 6, 5), pelt)
@@ -990,17 +1002,13 @@ def rime_head(clay, h, jaw=0., eye='half', lamp=True, swing=0.):
     if jaw > .2:
         clay.limb([h(2, -4, 0), h(9, -5 - jaw * 2, 0), h(16, -5 - jaw * 4, 0)], (4.4, 4 + jaw * 2, 2.4 + jaw * 2.2), Skin('soul', 0, (.3, .8), group='maw', over=chilled))
     for k in (1, -1):
-        clay.limb([h(-2, 5.6, 5 * k), h(5, 7, 5 * k), h(11, 4.6, 4.2 * k)], (2.6, 2.4, 1.2), pelt.like(group='rimebrow%d' % k))
-        horn = [h(-1, 6, 4.8 * k), h(-8, 11, 8 * k), h(-16, 9, 11 * k), h(-20, 1, 13 * k), h(-15, -7, 14 * k), h(-6, -8, 14.5 * k), h(-1, -3, 14 * k)]
-        clay.limb(horn if k < 0 else horn[:3], (4.6, 4.7, 4.4, 3.9, 3.2, 2.2, .8) if k < 0 else (4.6, 4.7, 4.1), RAM)
+        clay.limb([h(-1, 7.4, 5.6 * k), h(5, 6.8, 6 * k), h(11.5, 3.6, 4.6 * k)], (2.8, 2.4, 1.2), pelt.like(group='rimebrow%d' % k))
         for f in (9, 13.5, 17.5):
             clay.limb([h(f, -4.6, 4 * k), h(f + .2, -9.5 + (f % 2), 4.2 * k)], (1.3, .5), ICE.like(base=2))
         for f, long in ((2, 8), (7, 11), (12, 7)):
             icicle(clay, j(f, -5, 3 * k), long)
-    stump = h(-16.5, 9.4, 11.4)
-    clay.ball(Joint(stump), (3.4, 3.4, 3), Skin('slag', 3, (.2,)))
-    clay.ball(h.to(-6, 13.5, 8), (6, 2.6, 4), Skin('frost', 4, (.2,)))  # snow that never melts there
-    clay.face(h(7, 1.2, 8), EYES[eye], COLD_EYE, near=6)
+    stump = horns(clay, h, -1)
+    clay.face(h(7, 1.2, 8), WOLF_EYES[eye], COLD_EYE, near=6)
     clay.face(h(21, .4, 4), ['.kk', 'kk.'], KEY, near=5)
     if lamp:
         hang_lantern(clay, stump + (0, -2, 1.5), swing)
@@ -1103,7 +1111,7 @@ def foot(clay, at, way, n, skin, nail, shaggy=False):
     on = np.array((1., 0, 0)) - down * down[0] * .8 + down * up * .9
     hung = shaggy and up
     if hung:
-        on, up = np.array((.8, -.6, 0)), False
+        on, up = np.array((.96, -.2, 0)), False
     on = on / np.linalg.norm(on)
     fan = np.array((-.5, -.7, .5) if hung and clay.view[2][0] < 0 else (0., 0, 1))  # the wrist turns, so that one counts the claws
     if shaggy and not hung:
@@ -1136,7 +1144,7 @@ def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8
         icicle(clay, trunk(f, u, 6), long, 1.7)
     for q in elbows:
         icicle(clay, q, 8, 1.6)
-    h = Joint(pts[3], turned(yaw=look, pitch=-nod)).to(4, 3, 0)
+    h = Joint(pts[3], 1.12 * turned(yaw=look, pitch=-nod)).to(4, 3, 0)
     rime_head(clay, h, jaw, eye, lamp is None, swing)
     if lamp is not None:
         hang_lantern(clay, lamp, near=30)
@@ -1169,12 +1177,9 @@ def curled(clay, b, eye, free=False):
     clay.limb([h(2, 0, 0), h(11, -1.4, 0), h(19, -2.6, 0)], (7.4, 6, 5), pelt)
     clay.limb([h(0, -5.5, 0), h(9, -6, 0), h(17, -5.6, 0)], (4.4, 3.6, 2.6), pelt.like(group='rimejaw'))
     for k in (1, -1):
-        horn = [h(-1, 6, 4.8 * k), h(-8, 11, 8 * k), h(-16, 9, 11 * k), h(-20, 1, 13 * k), h(-15, -7, 14 * k), h(-6, -8, 14.5 * k), h(-1, -3, 14 * k)]
-        whole = k > 0
-        clay.limb(horn if whole else horn[:3], (4.6, 4.7, 4.4, 3.9, 3.2, 2.2, .8) if whole else (4.6, 4.7, 4.1), RAM)
         clay.limb([h(-2, 5.6, 5 * k), h(5, 7, 5 * k), h(11, 4.6, 4.2 * k)], (2.6, 2.4, 1.2), pelt.like(group='rimebrow%d' % k))
-    clay.ball(h.to(-6, 13, -7), (6, 2.6, 4), Skin('frost', 4, (.2,)))
-    clay.face(h(7, .6, -8), EYES[eye], COLD_EYE, near=6, flip=True)
+    horns(clay, h, 1)
+    clay.face(h(7, .6, -8), WOLF_EYES[eye], COLD_EYE, near=6, flip=True)
     clay.face(h(21, .2, -4), ['kk.', '.kk'], KEY, near=5)
     if not free:
         hang_lantern(clay, on(-3, 19, 11.5), near=30)
@@ -1188,11 +1193,9 @@ def rime_pose(anim, i, away):
         return dict(hip=(-17 + x, 27 - .6 * b, 0), puff=b * .8, neck=((8, 9, 0), (17 + x, 20 + .5 * b, 0), (27 - x, 24 + b, 0)), nod=.16, look=.1 * o, jaw=(0, .13, 0, .13)[i], eye=('open', 'half', 'half', 'open')[i], swing=(0, 1, 0, -1)[i],
                     tail=((-14, -4, 0), (-31, -15, 0), (-46, -17, 3), (-57 + b, -7 + 2 * b, 6)))
     if anim == 'walk':
-        go = i / 6 * 2 * np.pi
-        st = lambda p, f, s: (f + 9 * np.cos(go + p), max(0, -np.sin(go + p)) * 7, s)
         b = (0, -2.4, .6)[i % 3]
         side = (1, 1.4, .4, -1, -1.4, -.4)[i]
-        return dict(hip=(-17, 26 + b, side), pitch=(.06, .02, .08)[i % 3], roll=side * .035, paws=(st(0, 20, 12), st(np.pi, 20, -12)), hind=(st(np.pi * 1.15, -18, 11), st(.15 * np.pi, -18, -11)),
+        return dict(hip=(-17, 26 + b, side), pitch=(.06, .02, .08)[i % 3], roll=side * .035, paws=(tread(i + 4.5, 18, 12), tread(i + 1.5, 18, -12)), hind=(tread(i, -19, 11), tread(i + 3, -19, -11)),
                     neck=((9, 6, 0), (20, 13 - b * .4, 0), (31, 15 - b, 0)), nod=(.2, .26, .16)[i % 3], look=.1 * o, eye='open', swing=(-1, 0, 1, 1, 0, -1)[i],
                     tail=((-14, -4, side * 2), (-31, -14, side * 4), (-46, -16, -side * 2), (-57, -9 + 2 * b, -side * 6)))
     if anim == 'windup':  # it stands up on its hind legs, and up, and up
@@ -1254,10 +1257,10 @@ def rake(clay, a, b, by, skin=RAKE):
         surface(clay, path, skin, np.linspace(0, 1, path.shape[1])[None])
 
 
-def greymaw(clay, away, hip=(-17, 29, 0), pitch=.06, roll=0., puff=0., neck=((10, 5, 0), (18, 10, 0), (26, 12, 0)), nod=.1, look=0., jaw=0., eye='open', ears=0., tail=((-10, 1, 0), (-22, -5, 0), (-33, -13, 2), (-42, -17, 3)),
+def greymaw(clay, away, hip=(-18, 33, 0), pitch=.08, roll=0., puff=0., neck=((11, 3, 0), (21, 5, 0), (30, 3, 0)), nod=.1, look=0., jaw=0., eye='open', ears=0., tail=((-9, 1, 0), (-18, -6, 0), (-26, -15, 2), (-32, -22, 3)),
             paws=None, hind=((-22, 0, 10), (-17, 0, -10)), hackles=1., rakes=(), robin=False):
     """`hackles`: how far his back stands on end; `ears`: laid back (1) or pricked (0); `rakes`: the air his claws have just gone through, from, to and round what."""
-    hips, trunk, chest, pts, spine, _ = prowler(clay, COAT, SHAG, CLAW, hip, pitch, roll, puff, neck, tail, paws, hind, 32, .86, .78, (6.5, 4.4, 5, 3.6, .8), (-8, 10))
+    hips, trunk, chest, pts, spine, _ = prowler(clay, COAT, SHAG, CLAW, hip, pitch, roll, puff, neck, tail, paws, hind, 32, .82, .76, (6.5, 4.4, 5, 3.6, .8), (-8, 10))
     clay.ball(chest.to(-3, 4, 0), (15 + puff, 12.5 + puff, 13.5 + puff), SHAG)
     top = trunk.r @ np.array((-.35, .94, 0))
     ridge = [mix(pts[2], pts[3], .7), np.array(pts[1]) + (-3, 1, 0), chest(-4, 9, 0), trunk(12, 7, 0), hips(-4, 5, 0)]
@@ -1276,28 +1279,28 @@ def greymaw(clay, away, hip=(-17, 29, 0), pitch=.06, roll=0., puff=0., neck=((10
         out = np.array((-way[1], way[0], 0)) * k
         p, off = mix(spine[q], spine[q + 1], f) + out * 3, max(0, 2.7 - x) * .5
         clay.limb([p, p + (way + out * off) * long * .5, p + (way + out * (off - .15)) * long], (4.4, 3, .6), SHAG.like(rag=None, group='brush'))
-    h = Joint(pts[3], turned(yaw=look, pitch=-nod)).to(5, 3, 0)
+    h = Joint(pts[3], 1.16 * turned(yaw=look, pitch=-nod)).to(5, 3, 0)  # a head too big for any wolf there is
     clay.ball(h.to(-5, -2, 0), (9, 11, 11.5), SHAG)
     clay.ball(h, (9.4, 8.4, 8.8), GRIZZLED)
-    clay.limb([h(3, -1, 0), h(11, -3, 0), h(18, -3.8, 0)], (6.8, 5.2, 4.3), WHITE)
-    clay.ball(h.to(20.6, -1.8, 0), (2.7, 2.5, 3.1), Skin('ink', 0, (.72,)))
+    clay.limb([h(3, -1, 0), h(10, -3, 0), h(16.5, -3.6, 0)], (7.4, 5.6, 4.4), WHITE.like(group='muzzle'))
+    clay.limb([h(17.5, .4, 0), h(19, -.8, 0), h(19.4, -2.4, 0)], (1.5, 2.3, 1.7), Skin('ink', 0, (.72,)))
     j = h.to(1, -5.6, 0, pitch=-jaw)
-    clay.limb([j(0, 0, 0), j(8, -1.4, 0), j(15.5, -1.2, 0)], (4.8, 3.8, 2.7), WHITE.like(group='wolfjaw', base=2))
+    clay.limb([j(0, 0, 0), j(8, -1.6, 0), j(14, -1.4, 0)], (6, 5, 3.8), WHITE.like(group='wolfjaw', base=2))
     if jaw > .2:
-        clay.limb([h(3, -4, 0), h(10, -4.8 - jaw * 2.2, 0), h(16, -5.2 - jaw * 4.2, 0)], (4.2, 3.6 + jaw * 2.2, 2 + jaw * 2.2), Skin('red', 0, (.25, .9), group='wolfmaw'))
-        clay.limb([j(5, 1.4, 0), j(10, 2.6, 0), j(15.5, 2.4, 0)], (2.2, 2, 1.2), Skin('red', 2, (.3,)))
+        clay.limb([h(3, -4, 0), h(10, -4.8 - jaw * 2.2, 0), h(16, -5.2 - jaw * 4.2, 0)], (4.8, 4.2 + jaw * 2.2, 2.3 + jaw * 2.2), Skin('wine', 0, (.5,), group='wolfmaw'))
+        clay.limb([j(5, 1.4, 0), j(10, 2.6, 0), j(14.5, 2.2, 0)], (2.2, 2, 1.2), Skin('wine', 2, (.4,)))
     for k in (1, -1):
         base = h(-3, 6, 5.4 * k)
-        tip = h(-6 - 8 * ears, 19 - 9 * ears, 8.4 * k) if k < 0 else h(-5 - 8 * ears, 14.5 - 7 * ears, 7.6 * k)  # the near one is torn: half of it is somewhere in the forest
+        tip = h(-3 - 11 * ears, 18 - 9 * ears, 8 * k) if k < 0 else h(-3 - 10 * ears, 15 - 8 * ears, 8 * k)  # the near one is torn: half of it is somewhere in the forest
         clay.limb([base, mix(base, tip, .55), tip], (4.2, 3.2, .7) if k < 0 else (4.2, 3.4, 2.2), COAT.like(base=1, group='ear%d' % k))
-        clay.limb([mix(base, tip, .2) + h.r @ np.array((2.4, 0, .6 * k)), mix(base, tip, .72) + h.r @ np.array((1.6, 0, .3 * k))], (2, .8), Skin('petal', 0, (.4,), group='inear%d' % k))
+        clay.limb([mix(base, tip, .2) + h.r @ np.array((2.4, 0, .6 * k)), mix(base, tip, .72) + h.r @ np.array((1.6, 0, .3 * k))], (2, .8), Skin('oldwolf', 0, (.5,), group='inear%d' % k))
         if k > 0:
             clay.limb([tip + h.r @ np.array((-1.6, .4, 0)), tip + h.r @ np.array((-3.4, 3.2, 0))], (1.2, .5), COAT.like(base=1, group='ear1'))
         clay.limb([h(-1, 5.4, 6 * k), h(5, 6, 5 * k), h(9, 3.4, 3.6 * k)], (2.4, 2.4, 1), GRIZZLED.like(base=1, group='wolfbrow%d' % k))
-        for f, long in ((15.5, 5 if k > 0 else 4), (11, 2.4)):
+        for f, long in ((14, 4 if k > 0 else 3.2), (10, 2.2)):
             clay.limb([h(f, -5.4, 3.2 * k), h(f + .4, -5.4 - long, 3.4 * k)], (1.3 if long > 3 else 1.1, .45), FANG)
         if jaw > .2:
-            clay.limb([j(14, .8, 2.6 * k), j(14.3, 5.2, 2.7 * k)], (1.2, .45), FANG)
+            clay.limb([j(12.6, .8, 2.6 * k), j(12.9, 5, 2.7 * k)], (1.2, .45), FANG)
     clay.face(h(7, .8, 8), WOLF_EYES[eye], WOLF_EYE, near=6)
     if look > .3 and not away:  # he looks straight at you
         clay.face(h(8.4, .8, -5.2), WOLF_EYES[eye], WOLF_EYE, near=5, flip=True)
@@ -1312,6 +1315,17 @@ def greymaw(clay, away, hip=(-17, 29, 0), pitch=.06, roll=0., puff=0., neck=((10
         rake(clay, *blow)
 
 
+GROUND = 7 / np.cos(.6)  # what a beast's stride of 7 px on the screen is along its own body
+
+
+def tread(u, at, side, high=7.):
+    """A paw of a beast that walks, at `u` of the walk's six: three pictures on the ground, going back just as fast as the beast goes on, then three in the air."""
+    u = u % 6
+    if u <= 3:
+        return at + GROUND * (1.5 - u), 0, side
+    return at + GROUND * (u - 4.5), np.sin(np.pi * (u - 3) / 3) * high, side
+
+
 def pawed(o, up, down):
     """Which paw is lifted: the one on the side of the screen he goes to, where nothing hides it."""
     return tuple((p[0], p[1], p[2] * k) for k, p in ((1, up if o > 0 else down), (-1, down if o > 0 else up)))
@@ -1321,39 +1335,38 @@ def wolf_pose(anim, i, away):
     o = 1 if away else -1
     if anim == 'idle':  # he breathes like a bellows and does not take his eyes off you
         b = (0, .8, 1.2, .6)[i]
-        return dict(hip=(-17, 29 - .5 * b, 0), pitch=.02, puff=b, neck=((11, 3, 0), (20, 5 + .4 * b, 0), (28, 4 + b, 2)), nod=.12, look=.62 - .1 * away, jaw=(0, 0, .12, .08)[i], eye='open', ears=(.1, 0, 0, .25)[i], hackles=1 + .14 * b,
-                    tail=((-10, 1, 0), (-22, -5, 0), (-33, -13, 2 + b), (-42, -17 + b, 3 + 2 * b)))
-    if anim == 'walk':  # head low, one shoulder after the other
-        go = i / 6 * 2 * np.pi
-        st = lambda p, f, s: (f + 11 * np.cos(go + p), max(0, -np.sin(go + p)) * 8, s)
-        b, side = (0, -2, .8)[i % 3], (1, 1.6, .4, -1, -1.6, -.4)[i]
-        return dict(hip=(-17, 28 + b, side), pitch=(.02, -.04, .04)[i % 3], roll=side * .05, paws=(st(0, 18, 11), st(np.pi, 18, -11)), hind=(st(np.pi * 1.1, -20, 10), st(.1 * np.pi, -20, -10)), hackles=(.7, .9, .6)[i % 3], ears=.35,
-                    neck=((11, 2, 0), (20, 4 - b * .5, 0), (29, 3 - b, 0)), nod=(.16, .22, .12)[i % 3], look=.12 * o, tail=((-10, 1, side), (-23, -4, side * 3), (-35, -9 + b, -side), (-45, -11 - b, -side * 4)))
-    if anim == 'windup':  # he bristles from nose to tail, and one great paw goes up
-        return [dict(hip=(-20, 26, 0), pitch=-.12, neck=((9, 3, 0), (16, 6, 0), (24, 5, 0)), nod=.3, look=.1 * o, jaw=.12, ears=1, hackles=1.3, tail=((-10, 4, 0), (-22, 4, 0), (-34, 0, 0), (-44, 2, 0))),
-                dict(hip=(-20, 25, 0), pitch=.5, neck=((6, 9, 0), (14, 14, 0), (22, 14, 0)), nod=.16, look=.1 * o, jaw=.5, eye='wide', ears=1, hackles=1.6, paws=pawed(o, (22, 66, 18), (22, 10, 14)), puff=1, tail=((-10, 5, 0), (-22, 9, 0), (-33, 15, 0), (-41, 25, 0))),
-                dict(hip=(-21, 25, 0), pitch=.74, neck=((7, 10, 0), (15, 14, 0), (24, 12, 0)), nod=.2, look=.12 * o, jaw=.7, eye='wide', ears=1, hackles=2, paws=pawed(o, (14, 90, 24), (22, 24, 17)), puff=1.8, tail=((-10, 6, 0), (-22, 12, 0), (-32, 21, 0), (-38, 33, 0)))][i]
-    if anim == 'attack':
-        a, b, c, by = (12, 92, 20 * o), (54, 56, 18 * o), (52, 5, 18 * o), (6, 40, 12 * o)
-        return [dict(hip=(-13, 28, 0), pitch=.34, neck=((8, 7, 0), (16, 10, 0), (25, 8, 0)), nod=.24, look=.12 * o, jaw=.7, eye='wide', ears=1, hackles=1.6, paws=pawed(o, (38, 58, 16), (22, 6, 13)), rakes=((a, b, by),), tail=((-10, 4, 0), (-24, 4, 0), (-37, 6, 0), (-49, 12, 0))),
-                dict(hip=(-8, 25, 0), pitch=-.12, neck=((11, 4, 0), (20, 6, 0), (28, 4, 0)), nod=.24, look=.12 * o, jaw=.75, eye='wide', ears=1, hackles=1.3, paws=pawed(o, (42, 3, 17), (22, 0, 13)), hind=((-22, 0, 10), (-24, 0, -10)), rakes=((b, c, by),), tail=((-10, 3, 0), (-25, 4, 0), (-39, 8, 0), (-50, 14, 0))),
-                dict(hip=(-8, 23, 0), pitch=-.16, neck=((11, 3, 0), (20, 4, 0), (28, 2, 0)), nod=.28, look=.12 * o, jaw=.2, ears=1, hackles=1.1, paws=pawed(o, (39, 0, 17), (22, 0, 13)), hind=((-20, 0, 10), (-22, 0, -10)), tail=((-10, 2, 0), (-25, 0, 0), (-39, 0, 0), (-49, 4, 0))),
-                dict(hip=(-13, 27, 0), pitch=-.02, neck=((10, 4, 0), (19, 8, 0), (28, 8, 0)), nod=.2, look=.2 * o, jaw=.12, ears=.6, hackles=1)][i]
+        return dict(hip=(-18, 33 - .5 * b, 0), puff=b, neck=((11, 3, 0), (21, 4 + .4 * b, 0), (30, 1 + b, 0)), nod=.14, look=.26 * o, jaw=(0, 0, .12, .08)[i], ears=(.1, 0, 0, .25)[i], hackles=1 + .14 * b,
+                    paws=((21, 0, 12), (14, 0, -12)), hind=((-25, 0, 11), (-17, 0, -11)), tail=((-9, 1, 0), (-18, -6, 0), (-26, -15, 2 + b), (-32, -22 + b, 3 + 2 * b)))
+    if anim == 'walk':  # head low, one shoulder after the other: hind right, fore right, hind left, fore left
+        b, side = (0, -1.6, .8)[i % 3], (1, 1.6, .4, -1, -1.6, -.4)[i]
+        return dict(hip=(-18, 32 + b, side), pitch=(.02, -.03, .05)[i % 3], roll=side * .05, paws=(tread(i + 4.5, 17, 11), tread(i + 1.5, 17, -11)), hind=(tread(i, -21, 10), tread(i + 3, -21, -10)), hackles=(.7, .9, .6)[i % 3], ears=.35,
+                    neck=((11, 2, 0), (21, 2 - b * .5, 0), (31, -2 - b, 0)), nod=(.16, .22, .12)[i % 3], look=.12 * o, tail=((-9, 1, side), (-19, -4, side * 3), (-28, -11 + b, -side), (-35, -16 - b, -side * 3)))
+    if anim == 'windup':  # he gathers: his chest goes to the ground, his weight on his haunches, bristling from nose to tail
+        back = dict(ears=1, look=.12 * o, hind=((-31, 0, 12), (-25, 0, -12)))
+        return [dict(back, hip=(-22, 31, 0), pitch=-.14, neck=((10, 2, 0), (19, 2, 0), (28, 0, 0)), nod=.16, jaw=.12, hackles=1.3, paws=((17, 0, 14), (16, 0, -14)), tail=((-9, 5, 0), (-19, 7, 0), (-28, 5, 0), (-34, 0, 0))),
+                dict(back, hip=(-29, 32, 0), pitch=-.34, neck=((8, 4, 0), (15, 6, 0), (23, 6, 0)), nod=.02, jaw=.42, eye='wide', hackles=1.8, paws=((17, 0, 15), (17, 0, -15)), puff=1, tail=((-9, 7, 0), (-19, 12, 0), (-27, 18, 0), (-32, 26, 0))),
+                dict(back, hip=(-32, 33, 0), pitch=-.42, neck=((7, 5, 0), (13, 8, 0), (21, 9, 0)), nod=-.04, jaw=.62, eye='wide', hackles=2.3, paws=((16, 0, 15), (16, 0, -15)), puff=1.8, tail=((-9, 8, 0), (-18, 15, 0), (-25, 23, 0), (-29, 33, 0)))][i]
+    if anim == 'attack':  # and lets go: all of him, behind his teeth and one paw
+        a, b, c, by = (14, 84, 20 * o), (56, 60, 18 * o), (64, 4, 18 * o), (16, 36, 12 * o)
+        return [dict(hip=(-11, 36, 0), pitch=.1, neck=((12, 3, 0), (23, 4, 0), (33, 2, 0)), nod=.16, look=.1 * o, jaw=.8, eye='wide', ears=1, hackles=1.8, paws=pawed(o, (43, 63, 18), (36, 22, 13)), hind=((-38, 3, 11), (-33, 0, -11)), rakes=((a, b, by),), tail=((-10, 4, 0), (-21, 7, 0), (-31, 10, 0), (-40, 14, 0))),
+                dict(hip=(-9, 29, 0), pitch=-.24, neck=((12, 1, 0), (22, -1, 0), (30, -5, 0)), nod=.2, look=.1 * o, jaw=.7, eye='wide', ears=1, hackles=1.5, paws=pawed(o, (47, 0, 18), (31, 0, 13)), hind=((-28, 0, 11), (-33, 0, -11)), rakes=((b, c, by),), tail=((-9, 7, 0), (-18, 14, 0), (-27, 21, 0), (-34, 28, 0))),
+                dict(hip=(-10, 27, 0), pitch=-.27, neck=((12, 0, 0), (21, -2, 0), (29, -6, 0)), nod=.3, look=.1 * o, jaw=.08, ears=1, hackles=1.2, paws=pawed(o, (45, 0, 18), (31, 0, 13)), hind=((-28, 0, 11), (-33, 0, -11)), tail=((-9, 4, 0), (-20, 6, 0), (-30, 7, 0), (-39, 7, 0))),
+                dict(hip=(-14, 31, 0), pitch=-.06, neck=((11, 2, 0), (21, 3, 0), (30, 1, 0)), nod=.2, look=.2 * o, jaw=.12, ears=.6, hackles=1, paws=((23, 0, 12), (20, 0, -12)), hind=((-26, 0, 11), (-24, 0, -11)))][i]
     if anim == 'hurt':
-        return dict(hip=(-21, 27, 0), pitch=.2, roll=.1, neck=((6, 9, 0), (11, 17, 0), (19, 20, 0)), nod=-.2, look=.4 * o, jaw=.4, eye='ouch', ears=1, hackles=1.5, paws=((14, 5, 14), (15, 0, -12)), tail=((-9, -2, 0), (-18, -10, 0), (-26, -18, 2), (-31, -22, 4)))
+        return dict(hip=(-25, 31, 0), pitch=.24, roll=.16, neck=((5, 9, 0), (8, 18, 0), (15, 22, 0)), nod=-.3, look=.5 * o, jaw=.45, eye='ouch', ears=1, hackles=1.6, paws=((12, 9, 15), (13, 0, -12)), hind=((-29, 0, 12), (-22, 0, -12)), tail=((-8, -4, 0), (-15, -13, 0), (-21, -21, 2), (-24, -25, 4)))
     if anim == 'roar':  # he howls, and the forest answers
         up = dict(look=.1 * o, eye='shut', paws=((12, 0, 12), (13, 0, -12)), hind=((-16, 0, 13), (-14, 0, -13)))
         return [dict(hip=(-19, 24, 0), pitch=.04, neck=((9, 3, 0), (15, 4, 0), (22, 0, 0)), nod=.5, look=.1 * o, eye='shut', ears=1, hackles=1.1, puff=1.5),
-                dict(up, hip=(-20, 21, 0), pitch=.5, neck=((3, 12, 0), (6, 24, 0), (9, 34, 0)), nod=-1.0, jaw=.42, ears=1.1, hackles=1.4, puff=1.6, tail=((-10, -2, 0), (-22, -8, 0), (-34, -9, 3), (-45, -3, 5))),
-                dict(up, hip=(-20, 20, 0), pitch=.54, neck=((2, 12, 0), (5, 25, 0), (7, 36, 0)), nod=-1.12, jaw=.5, ears=1.2, hackles=1.7, puff=2, tail=((-10, -2, 0), (-22, -8, 0), (-34, -7, 3), (-44, 1, 5)))][i]
+                dict(up, hip=(-20, 21, 0), pitch=.5, neck=((3, 12, 0), (6, 24, 0), (9, 34, 0)), nod=-1.0, jaw=.42, ears=1.1, hackles=1.4, puff=1.6, tail=((-9, -2, 0), (-19, -7, 0), (-28, -8, 3), (-35, -3, 5))),
+                dict(up, hip=(-20, 20, 0), pitch=.54, neck=((2, 12, 0), (5, 25, 0), (7, 36, 0)), nod=-1.12, jaw=.5, ears=1.2, hackles=1.7, puff=2, tail=((-9, -2, 0), (-19, -7, 0), (-28, -6, 3), (-34, 2, 5)))][i]
     k = .5 if away else -1
     rest = dict(ears=.9, hackles=.2, paws=((30, 0, 13), (30, 0, -8)), hind=((-4, 0, 17), (-8, 0, -15)))
     return [dict(hip=(-20, 27, 0), pitch=.12, roll=.1, neck=((7, 8, 0), (13, 15, 0), (21, 17, 0)), nod=.1, look=.3 * o, jaw=.35, eye='ouch', ears=1, hackles=1.2, paws=((16, 0, 14), (15, 0, -12))),
             dict(hip=(-19, 25, 0), pitch=-.3, neck=((10, 2, 0), (18, 3, 3 * k), (26, 1, 7 * k)), nod=.3, look=.3 * o, jaw=.12, eye='half', ears=.8, hackles=.7, paws=((24, 0, 14), (26, 0, -12))),
-            dict(rest, hip=(-17, 15, 0), pitch=-.06, neck=((10, 1, 0), (18, 0, 6 * k), (25, -3, 14 * k)), nod=.2, look=.5 * o, eye='half', tail=((-10, -2, 2), (-22, -8, 6), (-32, -11, 12), (-38, -11, 19))),
-            dict(rest, hip=(-17, 13, 0), neck=((10, -1, 0), (18, -4, 7 * k), (24, -7, 17 * k)), nod=.1, look=.6 * o, eye='half', tail=((-10, -2, 3), (-21, -7, 8), (-29, -9, 16), (-32, -9, 25))),
-            dict(rest, hip=(-17, 12.5, 0), neck=((10, -1, 0), (18, -5, 7 * k), (24, -8, 18 * k)), nod=.06, look=.6 * o, eye='shut', puff=.6, tail=((-10, -2, 3), (-20, -7, 9), (-27, -8, 18), (-28, -8, 27))),
-            dict(rest, hip=(-17, 12, 0), neck=((10, -1, 0), (18, -5, 7 * k), (24, -8, 18 * k)), nod=.06, look=.6 * o, eye='shut', robin=True, tail=((-10, -2, 3), (-20, -7, 9), (-27, -8, 18), (-28, -8, 27)))][i]
+            dict(rest, hip=(-17, 15, 0), pitch=-.06, neck=((10, 1, 0), (18, 0, 6 * k), (25, -3, 14 * k)), nod=.2, look=.5 * o, eye='half', tail=((-8, -2, 2), (-16, -8, 5), (-23, -11, 10), (-28, -11, 16))),
+            dict(rest, hip=(-17, 13, 0), neck=((10, -1, 0), (18, -4, 7 * k), (24, -7, 17 * k)), nod=.1, look=.6 * o, eye='half', tail=((-8, -2, 3), (-15, -7, 7), (-21, -9, 13), (-24, -9, 20))),
+            dict(rest, hip=(-17, 12.5, 0), neck=((10, -1, 0), (18, -5, 7 * k), (24, -8, 18 * k)), nod=.06, look=.6 * o, eye='shut', puff=.6, tail=((-8, -2, 3), (-15, -7, 7), (-20, -8, 14), (-21, -8, 22))),
+            dict(rest, hip=(-17, 12, 0), neck=((10, -1, 0), (18, -5, 7 * k), (24, -8, 18 * k)), nod=.06, look=.6 * o, eye='shut', robin=True, tail=((-8, -2, 3), (-15, -7, 7), (-20, -8, 14), (-21, -8, 22)))][i]
 
 
 # ---- Hollowmother: all limbs and hunger. On her arm she rocks a swaddling cloth; there is nothing in it -------------------------------------------
@@ -1770,9 +1783,9 @@ KINDS = {'hollow_king': (king, king_pose, (144, 128), (72, 112), (.95, -.9), [48
          'fafnyr': (dragon, fafnyr_pose, (208, 144), (104, 126), (.6, -.6), [60, 60, 90, 66], 0),
          'fafnyr_free': (partial(dragon, free=True), fafnyr_pose, (208, 144), (104, 126), (.6, -.6), [60, 60, 90, 66], 0),
          'tidecaller': (tidecaller, tide_pose, (128, 128), (64, 106), (.95, -.9), [32, 48, 64, 62], 0),
-         'rimefang': (rimefang, rime_pose, (160, 128), (80, 108), (.6, -.6), [38, 48, 84, 58], 0),
-         'rimefang_free': (partial(rimefang, free=True), rime_pose, (160, 128), (80, 108), (.6, -.6), [38, 48, 84, 58], 0),  # asleep: the lantern has gone home
-         'greymaw': (greymaw, wolf_pose, (160, 128), (80, 108), (.6, -.6), [42, 48, 76, 58], 0),
+         'rimefang': (rimefang, rime_pose, (208, 148), (84, 126), (.6, -.6), [42, 66, 84, 58], 0),
+         'rimefang_free': (partial(rimefang, free=True), rime_pose, (208, 148), (84, 126), (.6, -.6), [42, 66, 84, 58], 0),  # asleep: the lantern has gone home
+         'greymaw': (greymaw, wolf_pose, (208, 128), (60, 108), (.6, -.6), [20, 46, 76, 60], 0),
          'hollowmother': (hollowmother, mother_pose, (160, 160), (80, 138), (.95, -.9), [54, 60, 52, 78], 0),
          'bone_abbot': (abbot, abbot_pose, (160, 160), (80, 138), (.95, -.9), [58, 50, 44, 88], 0)}
 
