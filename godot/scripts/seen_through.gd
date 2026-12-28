@@ -5,11 +5,11 @@ extends SubViewport
 ## their level, and whoever walks with the hero, laid as they are drawn now on
 ## a small picture of their own, a texel a pixel of the world: their colours
 ## on its left half, what is said of them on its right. What is drawn over one
-## of them (shaders/see_through.gdshaderinc) shows them there under its own
-## colours, a soft light round their edge, and stays whole itself: until v0.485
-## an oval opened round each, and cut the trees they stood by.
+## of them (shaders/see_through.gdshaderinc) shows them there whole, in its
+## shade, and stays whole itself: until v0.485 an oval opened round each, and
+## cut the trees they stood by.
 
-## Whose shape it is, by the light on its edge (the picture's alpha).
+## Whose shape it is (the picture's alpha): a foe's has a line of light.
 const HERO := 1.0
 const FOE := 0.75
 const FRIEND := 0.5
