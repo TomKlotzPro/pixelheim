@@ -292,6 +292,10 @@ func test_the_hero_saved_last_is_taken_up_when_the_one_in_hand_goes() -> void:
 		state.clear_slot(slot)
 	state.take_up()
 	assert_true(state.standing_in, "none left")
+	slots.restore(2)
+	state.take_up()
+	assert_eq([state.standing_in, state.slot, state.pack.gold], [false, 2, 300], "brought back where they were")
+	state.clear_slot(2)
 	# A save this version can't read keeps the bookmark, whoever else is there.
 	slots.restore(1)
 	_put(slots.path_for(2), "not a save")

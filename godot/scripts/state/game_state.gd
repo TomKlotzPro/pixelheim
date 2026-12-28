@@ -314,7 +314,7 @@ func free_slot() -> int:
 ## slot holds a save this version can't read: it keeps the bookmark, for the
 ## launch that can.
 func take_up() -> void:
-	if not standing_in or slot == NO_SLOT or not slots.is_free(slot):
+	if not standing_in or slot == NO_SLOT or slots.look(slot)["kind"] not in [SaveSlots.EMPTY, SaveSlots.HERO]:
 		return
 	var said := slot_note
 	if play_slot(slots.latest()) and said != "":
