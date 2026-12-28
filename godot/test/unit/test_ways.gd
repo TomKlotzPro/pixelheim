@@ -421,6 +421,22 @@ func test_the_ground_carries_on_past_the_edge() -> void:
 	assert_true(tiles[Vector2i(1, -2)] in road, "and above it")
 
 
+## The sea cave's stair, drawn two cells wide: on its steps' right end nothing
+## happened. Beside it, and where a hero coming up it lands, it is let be.
+func test_a_stairwell_is_stepped_on_from_anywhere_on_its_steps() -> void:
+	for id: String in Depths.dungeons():
+		for level: Dictionary in Depths.floors(id):
+			var map := MapData.load_by_id(level["mapId"])
+			if not Depths.stairs(map.id).has("down"):
+				continue
+			var down: Dictionary = Depths.stairs(map.id)["down"]
+			var middle := MapView.center(down["cell"])
+			for off: float in [-13.0, 0.0, 13.0]:
+				assert_eq(Ways.underfoot(map, middle + Vector2(off, 0)), down["cell"], "%s, %s px along" % [map.id, off])
+			assert_eq(Ways.underfoot(map, middle + Vector2(-15, 0)), down["cell"] + Vector2i.LEFT, map.id + ": beside it")
+			assert_eq(Ways.underfoot(map, MapView.center(down["arrive"])), down["arrive"], map.id + ": where they land")
+
+
 ## A shoulder over a door counts (PIX-434): the Inn's door is cell (50, 10),
 ## the row under it the street.
 func test_a_door_under_the_shoulder_is_found() -> void:

@@ -13349,8 +13349,8 @@ msgid "Wait! I'm counting."
 msgstr "Attendez ! Je compte."
 
 #: assets/data/depths.json
-msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."
-msgstr "Ce qui reste d'un bateau de pêche, coincé dans la roche : celui qui ramenait les affaires de Tam. Dans sa cale, une caisse porte encore TAM sur le couvercle, de la main de Maren."
+msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand. What was in it has been dragged off, further down."
+msgstr "Ce qui reste d'un bateau de pêche, coincé dans la roche : celui qui ramenait les affaires de Tam. Dans sa cale, une caisse porte encore TAM sur le couvercle, de la main de Maren. Son contenu a été traîné plus bas."
 
 #: assets/data/depths.json
 msgid "Where Captain Hale lay down, a flagstone lifts on a stair: straight up to the foot of the keep's stair."
@@ -18437,8 +18437,8 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr "Remonter la lanterne de Liane de la salle de verre"
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck"
-msgstr "Remonter la louche de Tam de l'épave"
+msgid "Bring Tam's ladle up from the deep"
+msgstr "Remonter la louche de Tam des profondeurs"
 
 #: assets/data/progression.json
 msgid "Bring a bucket. Everybody else has."

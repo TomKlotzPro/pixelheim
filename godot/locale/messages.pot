@@ -13349,7 +13349,7 @@ msgid "Wait! I'm counting."
 msgstr ""
 
 #: assets/data/depths.json
-msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."
+msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand. What was in it has been dragged off, further down."
 msgstr ""
 
 #: assets/data/depths.json
@@ -18437,7 +18437,7 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck"
+msgid "Bring Tam's ladle up from the deep"
 msgstr ""
 
 #: assets/data/progression.json

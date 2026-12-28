@@ -244,7 +244,7 @@ func _process(delta: float) -> void:
 	hud.arrow.update_arrow()
 	hud.update_clock()
 	stage.watch_chapters(delta)
-	var cell := Vector2i((player.position / TILE).floor())
+	var cell := Ways.underfoot(map, player.position)
 	# In a feature's shallows the hero wades (PIX-548): by where they stand
 	# now, an arrival in them too.
 	Wading.tread(player, player.sprite, view.data.shallows.has(cell), view.data.shallows_lip)
