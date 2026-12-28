@@ -344,6 +344,9 @@ static func dress(map: MapData) -> MapData:
 	for stood: Dictionary in entry.get("stands", []):
 		map.grid[_cell(stood)] = "rock"
 		map.pieces[_cell(stood)] = String(stood["piece"])
+	# Lamps long out, bare wall now (the singing crystals' hall is theirs).
+	for gone: Dictionary in entry.get("unlit", []):
+		map.grid[_cell(gone)] = "wall"
 	# Floor that nothing is to lie about on (the crypt's picture, WatchFloor).
 	for swept: Dictionary in entry.get("swept", []):
 		for y in range(int(swept["y"]), int(swept["y"]) + int(swept["h"])):

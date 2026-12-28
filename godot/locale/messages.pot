@@ -13273,6 +13273,10 @@ msgid "It goes on watering. You mind where you tread."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "It hums, very low. So do your teeth."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to."
 msgstr ""
 
@@ -13329,6 +13333,10 @@ msgid "Rolf... here."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Seven notes, and the whole gallery hums. The miners came here to eat their bread."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Somebody got this far with it, running, and let go."
 msgstr ""
 
@@ -13350,6 +13358,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "The Kings' Deep"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The crystal rings as you pass, and stays lit. It isn't the only one."
 msgstr ""
 
 #: assets/data/depths.json

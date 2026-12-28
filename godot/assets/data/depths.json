@@ -143,10 +143,45 @@
             "packs": [
               {"monsterId": "goblin_digger", "size": 2},
               {"monsterId": "goblin_spear", "size": 2},
-              {"monsterId": "golem", "size": 2},
+              {"monsterId": "golem", "size": 0},
               {"monsterId": "goblin_spear", "size": 3}
             ],
             "setPiece": "canary"
+          },
+          "unlit": [{"x": 47, "y": 9}, {"x": 53, "y": 9}],
+          "stands": [
+            {"x": 49, "y": 10, "piece": ""},
+            {"x": 50, "y": 10, "piece": ""},
+            {"x": 51, "y": 10, "piece": ""},
+            {"x": 52, "y": 10, "piece": ""},
+            {"x": 45, "y": 11, "piece": ""},
+            {"x": 46, "y": 11, "piece": ""},
+            {"x": 54, "y": 11, "piece": ""},
+            {"x": 55, "y": 11, "piece": ""},
+            {"x": 56, "y": 12, "piece": ""},
+            {"x": 57, "y": 12, "piece": ""},
+            {"x": 48, "y": 15, "piece": ""},
+            {"x": 49, "y": 15, "piece": ""},
+            {"x": 55, "y": 15, "piece": ""},
+            {"x": 56, "y": 15, "piece": ""},
+            {"x": 50, "y": 16, "piece": ""},
+            {"x": 51, "y": 16, "piece": ""}
+          ],
+          "singers": {
+            "x": 51,
+            "y": 13,
+            "crystals": [
+              {"piece": "singer_1", "x": 51, "y": 10.9, "note": 0.6674, "colour": "6cc8f0", "reach": 120},
+              {"piece": "singer_2", "x": 46, "y": 11.9, "note": 0.7492, "colour": "9a6cf0", "reach": 78},
+              {"piece": "singer_3", "x": 55, "y": 11.9, "note": 0.8409, "colour": "5cc0b0", "reach": 78},
+              {"piece": "singer_4", "x": 57, "y": 12.9, "note": 1.0, "colour": "f0a8bc", "reach": 66},
+              {"piece": "singer_5", "x": 49, "y": 15.9, "note": 1.1225, "colour": "a4d070", "reach": 66},
+              {"piece": "singer_6", "x": 56, "y": 15.9, "note": 1.3348, "colour": "f8c850", "reach": 58},
+              {"piece": "singer_7", "x": 51, "y": 16.9, "note": 1.4983, "colour": "f07848", "reach": 58}
+            ],
+            "first": "The crystal rings as you pass, and stays lit. It isn't the only one.",
+            "all": "Seven notes, and the whole gallery hums. The miners came here to eat their bread.",
+            "touch": "It hums, very low. So do your teeth."
           }
         },
         {"mapId": "shafts_blackseam", "lift": 2, "boss": "seam_warden", "light": [0.4, 0.34, 0.37], "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}}

@@ -13273,6 +13273,10 @@ msgid "It goes on watering. You mind where you tread."
 msgstr "Il continue d'arroser. Vous regardez où vous mettez les pieds."
 
 #: assets/data/depths.json
+msgid "It hums, very low. So do your teeth."
+msgstr "Il vibre, tout bas. Vos dents aussi."
+
+#: assets/data/depths.json
 msgid "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to."
 msgstr "Il arrache un poireau, secoue la terre et vous le tend. Vous le mangez sur place : ce serait impoli de refuser."
 
@@ -13329,6 +13333,10 @@ msgid "Rolf... here."
 msgstr "Rolf… présent."
 
 #: assets/data/depths.json
+msgid "Seven notes, and the whole gallery hums. The miners came here to eat their bread."
+msgstr "Sept notes, et toute la galerie fredonne. Les mineurs venaient manger leur pain ici."
+
+#: assets/data/depths.json
 msgid "Somebody got this far with it, running, and let go."
 msgstr "Quelqu'un est arrivé jusqu'ici avec, en courant, puis a tout lâché."
 
@@ -13351,6 +13359,10 @@ msgstr "Dix visages, un chien et une truelle. Celui qui a posé ces pierres ne s
 #: assets/data/depths.json
 msgid "The Kings' Deep"
 msgstr "Les Profondeurs des rois"
+
+#: assets/data/depths.json
+msgid "The crystal rings as you pass, and stays lit. It isn't the only one."
+msgstr "Le cristal tinte à votre passage et reste allumé. Il n'est pas le seul."
 
 #: assets/data/depths.json
 msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the shape of a very large dragon. He was right. It's all corners."

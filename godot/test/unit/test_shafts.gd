@@ -143,7 +143,8 @@ func test_the_gallery_is_the_same_every_visit() -> void:
 	assert_eq(first.pieces, again.pieces)
 	assert_eq(first.style, "cave")
 	var spawns := Bestiary.spawns_on("shafts_gallery")
-	assert_eq(spawns.size(), Depths.floor_of("shafts_gallery")["plan"]["packs"].size(), "a pack a room")
+	var packs: Array = Depths.floor_of("shafts_gallery")["plan"]["packs"]
+	assert_eq(spawns.size(), packs.filter(func(pack: Dictionary) -> bool: return int(pack["size"]) > 0).size(), "a pack a room, but for the singing crystals'")
 	for spawn: Dictionary in spawns:
 		assert_eq(first.region_at(Vector2i(int(spawn["x"]), int(spawn["y"]))), "shafts", "%s lives in the shafts' region" % spawn["id"])
 

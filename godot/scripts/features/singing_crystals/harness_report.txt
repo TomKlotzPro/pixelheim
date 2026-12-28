@@ -1,0 +1,4 @@
+# The west gallery's singing crystals: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+singers | the west gallery's crystals (SingingCrystals): how many are awake, and "singing" once they all are
