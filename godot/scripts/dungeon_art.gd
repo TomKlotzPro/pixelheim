@@ -92,9 +92,9 @@ static func paint(map: MapData, plan: Dictionary) -> Dictionary:
 
 
 ## The line `map`'s rock keeps, in `look`'s way: its cells' own by the lamps,
-## the ways in and out and the door in its wall. A pillar stands on open
-## ground; the shortcut's door is set in the wall, whether it stands open or
-## shut.
+## the stairs down and the door in its wall; the stairs up stand free. A pillar
+## stands on open ground; the shortcut's door is set in the wall, whether it
+## stands open or shut.
 static func shape_of(map: MapData, look: String) -> DungeonShape:
 	var wide := map.size.x + EDGE * 2
 	var open := PackedByteArray()
@@ -104,7 +104,7 @@ static func shape_of(map: MapData, look: String) -> DungeonShape:
 	for cell: Vector2i in map.grid:
 		if cell != door and (not DungeonLook.solid(map.grid, cell) or DungeonLook.is_pillar(map.grid, cell)):
 			open[(cell.y + EDGE) * wide + cell.x + EDGE] = 1
-		if cell == door or map.grid[cell] == "lamp" or map.portals.has(cell) or map.grid[cell] in DungeonLook.WAYS_OUT:
+		if cell == door or map.grid[cell] == "lamp" or map.grid[cell] == "stairwell":
 			held.append(Vector2(cell.x + EDGE + 0.5, cell.y + EDGE + 1) * TILE)
 	return DungeonShape.new(open, wide, look, held, hash(map.id))
 

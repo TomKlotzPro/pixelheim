@@ -189,19 +189,16 @@ def pool(b, x, y, rx, ry, seed, ramp='slate', tone=1, rim=None):
 
 # ---- how a band is cut up
 
-def strip(b, y=0, h=None, **how):
+def strip(b, w=W, h=None):
     """A whole band as one piece, its margins off."""
-    c = Cel(W + 2, (h or b.h - 2 * b.my) + 2)
-    at = (slice(y + b.my, y + b.my + c.h - 2), slice(M, M + W))
-    c.c[1:-1, 1:-1], c.glow[1:-1, 1:-1] = b.c[at], b.glow[at]
-    return c, dict(TILE, **how)
+    return b.piece(0, 0, w, h or b.h - 2 * b.my), dict(TILE)
 
 
 def floors(b):
-    """A floor, and the same in the walls' shade, its first rows again under its last."""
+    """A floor, and the same in the walls' shade: what a wall is wide and high goes past its end, and finds its beginning there again."""
     low = Band(W)
     low.c = shift(b.c, -1)
-    return {'floor': strip(b), 'floor_low': strip(low, h=W + 8)}
+    return {'floor': strip(b), 'floor_low': strip(low, W + 8, W + 8)}
 
 
 def edge(mask, seed=0, inset=2, wave=1.6, r=5):

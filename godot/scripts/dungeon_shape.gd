@@ -12,13 +12,18 @@ class_name DungeonShape
 ## DungeonArt paints from that, and nothing else knows of it. Pure.
 
 const TILE := MapView.TILE
-## Which looks are hollows, and how far their line is broken, in pixels.
-const BROKEN := {"ice": 4.5, "sea": 4.5, "mine": 3.0}
+## Which looks are hollows, and how strongly their line wanders and breaks; no
+## farther than STRAYS from its cells', into the ground and into the rock: a
+## room is a little wider than one walks it, never narrower.
+const BROKEN := {"ice": 1.0, "sea": 1.0, "mine": 0.6}
+const STRAYS := Vector2(2.0, 8.0)
 ## The outline is followed a point every so many pixels, each worn to the mean
-## of those `WORN` px round it (a bell's width) within REACH points.
+## of those `WORN` px round it (a bell's width) within REACH points; less round
+## a rock that stands alone, SMALL points of line or less.
 const STEP := 4
-const WORN := 9.0
-const REACH := 5
+const WORN := 12.0
+const REACH := 7
+const SMALL := 64
 ## How near a lamp, a door or a stair the line is the cells' own, and from how
 ## far it is itself again.
 const HELD := 18.0
@@ -32,6 +37,12 @@ const UNDER_ROOF := 40
 ## least of it that is a wall at all: less is a fold in a steep one.
 const COPING := 9
 const FOLD := 12
+## How much of a wall is its end, where a way beside it may waver behind it;
+## how far its foot goes up or down from a column to the next before one sees
+## it edge on, and the least of it that has a face.
+const END_OF := 12
+const EDGE_ON := 4
+const LEAST := 6
 ## What one span is made of, in `spans`.
 enum { TOP, FOOT, END, PARTS }
 ## What one sees at a pixel (`kind`): the rock's top, a wall's face, ground.
@@ -169,12 +180,12 @@ static func _worn(ring: PackedVector2Array, held: PackedVector2Array, by: float,
 		var step := (ring[(i + 1) % ring.size()] - ring[i]) * STEP
 		for k in TILE / STEP:
 			points.append(from + step * k)
+	var n := points.size()
 	var bell := PackedFloat32Array()
 	var whole := 0.0
 	for k in REACH + 1:
-		bell.append(exp(-0.5 * pow(k * STEP / WORN, 2.0)))
+		bell.append(exp(-0.5 * pow(k * STEP / (WORN * minf(1.0, n / float(SMALL))), 2.0)))
 		whole += bell[k] * (1.0 if k == 0 else 2.0)
-	var n := points.size()
 	var out := PackedVector2Array()
 	out.resize(n)
 	for i in n:
@@ -189,8 +200,8 @@ static func _worn(ring: PackedVector2Array, held: PackedVector2Array, by: float,
 			mean += (points[i - k] + points[(i + k) % n]) * bell[k]
 		mean /= whole
 		var along := (points[(i + 2) % n] - points[i - 2]).normalized()
-		var off := bends.get_noise_2dv(mean * 4.0) * 0.7 + bends.get_noise_2dv(mean * 11.0 + Vector2(500, 0)) * 0.45
-		out[i] = points[i].lerp(mean + along.orthogonal() * off * by, free)
+		var off := 2.5 + by * (bends.get_noise_2dv(mean * 1.7) * 7.0 + bends.get_noise_2dv(mean * 4.5 + Vector2(500, 0)) * 4.0 + bends.get_noise_2dv(mean * 13.0) * 2.0)
+		out[i] = points[i].lerp(mean + along.orthogonal() * clampf(off, -STRAYS.x, STRAYS.y), free)
 	return out
 
 
@@ -236,50 +247,85 @@ func _span(crossed: Array[PackedFloat32Array]) -> void:
 		spans.append(column)
 
 
+## Every wall from its west end to its east one: [[column, where its stretch of
+## ground stands there]], as far as its foot goes on from a column to the next.
+func _walls() -> Array[Array]:
+	var out: Array[Array] = []
+	var going: Array[Array] = []
+	for x in size.x:
+		var here: Array[Array] = []
+		for i in range(0, spans[x].size(), PARTS):
+			var foot := spans[x][i + FOOT]
+			var wall: Array = []
+			for other in going:
+				if absi(spans[x - 1][other[-1].y + FOOT] - foot) < (2 if built else EDGE_ON):
+					wall = other
+					break
+			if wall.is_empty():
+				out.append(wall)
+			else:
+				going.erase(wall)
+			wall.append(Vector2i(x, i))
+			here.append(wall)
+		going = here
+	return out
+
+
+## A wall's top at `at` is `top`: what ground there is behind it ends before
+## it, and `far` more where the rock slopes up from the wall's own end.
+func _raise(at: Vector2i, top: int, far := 0) -> void:
+	var column := spans[at.x]
+	column[at.y + TOP] = top
+	if at.y > 0:
+		var before := at.y - PARTS
+		column[before + END] = mini(column[before + END], top - COPING - far)
+		column[before + FOOT] = mini(column[before + FOOT], column[before + END])
+		column[before + TOP] = mini(column[before + TOP], column[before + END])
+
+
 ## A built wall stands one storey or two along the whole of it, or goes as high
 ## as it can where it can't.
 func _storeys() -> void:
-	var runs := {}
-	for x in size.x + 1:
-		var here := {}
-		if x < size.x:
-			for i in range(0, spans[x].size(), PARTS):
-				var foot := spans[x][i + FOOT]
-				# At a slant every column's foot is a pixel from the last one's.
-				var run: Array = runs.get(foot, runs.get(foot - 1, runs.get(foot + 1, [HIGH, []])))
-				run[0] = mini(run[0], foot - spans[x][i + TOP])
-				run[1].append(Vector2i(x, i))
-				here[foot] = run
-		for foot: int in runs:
-			var run: Array = runs[foot]
-			if not here.values().any(func(other: Array) -> bool: return is_same(other, run)):
-				var stands := HIGH if run[0] >= HIGH else mini(run[0], STOREY)
-				for at: Vector2i in run[1]:
-					spans[at.x][at.y + TOP] = spans[at.x][at.y + FOOT] - stands
-		runs = here
+	for wall in _walls():
+		var room := HIGH
+		for at: Vector2i in wall:
+			room = mini(room, spans[at.x][at.y + FOOT] - spans[at.x][at.y + TOP])
+		for at: Vector2i in wall:
+			spans[at.x][at.y + TOP] = spans[at.x][at.y + FOOT] - (HIGH if room >= HIGH else mini(room, STOREY))
 
 
 ## Rock stands as high as it happens to, its top no steeper than one could
-## climb, and over what is `held` high enough to hold it.
+## climb, and over what is `held` high enough to hold it. At a wall's ends,
+## where a way goes in beside it, it stands before that way's edge.
 func _heights(held: PackedVector2Array, bends: FastNoiseLite) -> void:
-	for x in size.x:
-		var column := spans[x]
-		var stands := lerpf(STOREY - 2.0, HIGH + 6.0, clampf(0.5 + bends.get_noise_2d(x * 2.2, 90.0) * 0.9, 0.0, 1.0))
-		for i in range(0, column.size(), PARTS):
-			var foot := column[i + FOOT]
-			var high := stands
+	for wall in _walls():
+		var highs := PackedInt32Array()
+		for at: Vector2i in wall:
+			highs.append(spans[at.x][at.y + FOOT] - spans[at.x][at.y + TOP])
+		var n := wall.size()
+		if n < LEAST:
+			for at: Vector2i in wall:
+				_raise(at, spans[at.x][at.y + FOOT])
+			continue
+		var most: int = Array(highs).max()
+		for k in mini(END_OF, n):
+			highs[k] = maxi(highs[k], highs[END_OF] if n > END_OF * 2 else most)
+			highs[n - 1 - k] = maxi(highs[n - 1 - k], highs[n - 1 - END_OF] if n > END_OF * 2 else most)
+		for k in n:
+			var at: Vector2i = wall[k]
+			var stands := lerpf(STOREY - 2.0, HIGH + 6.0, clampf(0.5 + bends.get_noise_2d(at.x * 2.2, 90.0) * 0.9, 0.0, 1.0))
 			for each in held:
-				if absf(each.x - x) < TILE and absf(each.y - foot) < TILE:
-					high = maxf(high, UNDER_ROOF)
-			column[i + TOP] = maxi(column[i + TOP], foot - roundi(high))
-	for turn: int in [1, -1]:
-		for n in range(1, size.x):
-			var x := n if turn == 1 else size.x - 1 - n
-			var column := spans[x]
-			var before := spans[x - turn]
-			for i in range(0, column.size(), PARTS):
-				for k in range(0, before.size(), PARTS):
-					var aside := absi(before[k + FOOT] - column[i + FOOT])
-					if aside < FOLD:
-						var most := before[k + FOOT] - before[k + TOP] + 1 + (n % 2) + aside / 2
-						column[i + TOP] = maxi(column[i + TOP], column[i + FOOT] - most)
+				if absf(each.x - at.x) < TILE and absf(each.y - spans[at.x][at.y + FOOT]) < TILE:
+					stands = maxf(stands, UNDER_ROOF)
+			highs[k] = mini(highs[k], roundi(stands))
+		for k in range(1, n):
+			highs[k] = mini(highs[k], highs[k - 1] + 1 + k % 2)
+		for k in range(n - 2, -1, -1):
+			highs[k] = mini(highs[k], highs[k + 1] + 1 + k % 2)
+		# Round a corner its foot climbs out of sight: its top runs on level.
+		for inner: int in [mini(END_OF, n / 2), n - 1 - mini(END_OF, n / 2)]:
+			var level := spans[wall[inner].x][wall[inner].y + FOOT] - highs[inner]
+			for k in (range(inner) if inner <= n / 2 else range(inner + 1, n)):
+				highs[k] = clampi(spans[wall[k].x][wall[k].y + FOOT] - level, 0, highs[k])
+		for k in n:
+			_raise(wall[k], spans[wall[k].x][wall[k].y + FOOT] - highs[k], mini(mini(k, n - 1 - k) * 3 / 2 - COPING, END_OF))

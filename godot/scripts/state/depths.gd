@@ -210,7 +210,7 @@ static func _spec(map_id: String, open := false) -> Dictionary:
 		"region": String(dungeon(entry["dungeon"])["region"]), "encounters": planned["packs"],
 		"down": _goes_down(entry),
 		# No pack at home within this many cells of where a hero comes in.
-		"clear": int(Packs.rules()["safeTiles"]),
+		"clear": int(Packs.rules()["safeTiles"]), "fords": entry.get("fords", []),
 	}
 	# A deep floor's packs are its depth's, whatever the day (PIX-643): the
 	# slain ledger keeps a few, never one a day.
