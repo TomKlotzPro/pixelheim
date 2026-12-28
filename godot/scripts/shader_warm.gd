@@ -5,17 +5,21 @@ extends Node2D
 ## one in the frame that first draws with it, 5 to 18 ms each, and the frame
 ## waits (a first blow's flash, a roll's dust, the reeds past a line each
 ## made a frame of 21 to 30 ms mid-walk). From a session's first frames on,
-## one a frame: each way the engine draws (a sprite, a nine-patch, a
+## a few at a time: each way the engine draws (a sprite, a nine-patch, a
 ## polygon, particles) in each of Lights' materials, and each of the game's
 ## own shaders, once with no light on it and once under a light of no
 ## energy that reaches nothing else. Each is drawn too small to cover a
 ## pixel, in the middle of the screen. World adds it; it frees itself when
-## the list is done, and a world made again mid-way (Continue pressed in the
-## title's first second) takes the list up where it was.
+## the list is done, and a world made again mid-way takes the list up where
+## it was. A launch waits for it under its loading picture (`warming`): a
+## first launch takes ten seconds or more over them, and the title lagged
+## through twenty.
 
 ## The light's own layer: nothing else in the game is lit by it.
 const LIGHT_LAYER := 1 << 19
 const SHADERS := "res://shaders"
+## How many are drawn at once: few enough that no frame takes seconds.
+const AT_ONCE := 4
 ## An entry of the list that is one of the game's shaders, by its file.
 const SHADER := &"shader"
 ## The game's shaders, kept for the session: one let go is compiled again.
@@ -23,10 +27,12 @@ static var kept: Array[Shader] = []
 ## Listed once a session: a world made again finds them compiled, or the
 ## rest still on the list.
 static var done := false
+## The list is being drawn: nothing moves on the screen till it is done.
+static var warming := false
 ## What is still to draw: a way to draw (a static of this class, by name)
 ## and the material it wears, or SHADER and its file.
 static var left: Array[Array] = []
-var _probe: CanvasItem
+var _probes: Array[CanvasItem] = []
 var _light: DirectionalLight2D
 var _lit := false
 
@@ -49,7 +55,8 @@ func _ready() -> void:
 				left.append([kind, material])
 		for file in files():
 			left.append([SHADER, file])
-	if left.is_empty():
+	warming = not left.is_empty()
+	if not warming:
 		queue_free()
 		return
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -67,21 +74,24 @@ func _process(_delta: float) -> void:
 	var view := get_viewport()
 	global_position = view.get_canvas_transform().affine_inverse() * (view.get_visible_rect().size / 2.0)
 	# Each probe a frame unlit, then a frame under the light.
-	if _probe != null and not _lit:
+	if not _probes.is_empty() and not _lit:
 		_lit = true
 		_light.visible = true
 		return
-	if _probe != null:
-		_probe.queue_free()
-		_probe = null
+	for probe in _probes:
+		probe.queue_free()
+	_probes.clear()
 	_lit = false
 	_light.visible = false
 	if left.is_empty():
+		warming = false
 		queue_free()
 		return
-	_probe = _made(left.pop_front())
-	_probe.light_mask = LIGHT_LAYER
-	add_child(_probe)
+	for one in mini(AT_ONCE, left.size()):
+		var probe := _made(left.pop_front())
+		probe.light_mask = LIGHT_LAYER
+		add_child(probe)
+		_probes.append(probe)
 
 
 static func _made(entry: Array) -> CanvasItem:

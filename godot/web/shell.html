@@ -389,12 +389,13 @@ function alive() {
 			made = part;
 			further();
 		},
-		// The engine runs: everything has arrived; the game brings up its first
-		// screen and says so. Should it never, the page goes anyway.
+		// The engine runs: everything has arrived; the game draws with each of
+		// its shaders (ShaderWarm), brings up its first screen and says so.
+		// Should it never, the page goes anyway.
 		started: function () {
 			ready = true;
 			target = 1;
-			setTimeout(leave, 10000);
+			setTimeout(leave, 120000);
 		},
 		// The notice over the picture, and the page stays.
 		fail: function (detail, final, title) {

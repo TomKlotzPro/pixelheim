@@ -105,6 +105,8 @@ func _ready() -> void:
 			# Rebuilt in a language chosen in Options: the pause menu they were
 			# over opens again, and they over it.
 			screens.back_to_options()
+	while ShaderWarm.warming:
+		await get_tree().process_frame
 	WorldBoot.shown()
 	WorldBoot.drive(self, flags)
 
