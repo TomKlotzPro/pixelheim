@@ -6,7 +6,9 @@ extends MapLayer
 ## a long way across the screen has a post every two or three cells. A bridge
 ## whose middle has burnt has none left. They stop nobody: the water beyond them
 ## does. And under the near edge of a way across, the piles it stands on in the
-## dark of its own shade (`carried`): its boards lie over the water.
+## dark of its own shade (`carried`): its boards lie over the water. A way down
+## through shallows, where nothing would stop who walks through a rope, stands
+## between its piles as a pier does (`flanked`).
 
 ## Where the ropes hang, in pixels: beside a way north, off its planks' edges;
 ## of a way east, how far down its far cell their far edge is, and how far up its
@@ -37,10 +39,21 @@ func build(view: MapView, slices: Slicer) -> void:
 		var under := carried(view.look(), view.gate_hides)
 		for cell: Vector2i in under:
 			var at := cell * TILE
-			view.day_glows.append(Jetty._flat(view, Jetty.shade_texture(SHADE, true, cell + Vector2i.LEFT not in under), at - Vector2i(0, SHADE_UP)))
+			view.day_glows.append(Jetty.flat(view, Jetty.shade_texture(SHADE, true, cell + Vector2i.LEFT not in under), at - Vector2i(0, SHADE_UP)))
 		for cell: Vector2i in under:
 			var deal := absi(hash(cell))
-			Jetty._post(view, PILES[deal % PILES.size()], cell * TILE + PILE_AT + Vector2i(deal / 7 % 5 - 2, 0)))
+			Jetty.post(view, PILES[deal % PILES.size()], cell * TILE + PILE_AT + Vector2i(deal / 7 % 5 - 2, 0))
+		var beside := flanked(view.look(), view.data.grid, view.gate_hides)
+		for one: Array in beside:
+			var cell: Vector2i = one[0]
+			if one[1] == 1:
+				var begins := beside.find([cell + Vector2i.UP, 1]) < 0
+				view.day_glows.append(Jetty.flat(view, Jetty.shade_texture(Vector2i(Jetty.SHADE_REACH.x, TILE), false, begins), (cell + Vector2i.RIGHT) * TILE))
+		for one: Array in beside:
+			# In pairs, two cells apart, no two driven to the same depth.
+			if posmod((one[0] as Vector2i).y, 2) == 0:
+				var deal := absi(hash(one))
+				Jetty.post(view, Jetty.PILES[deal % Jetty.PILES.size()], Jetty.pile_at(one[0], one[1]) + Vector2i(Jetty.PILE_SIZE.x / 2, Jetty.PILE_SIZE.y + deal / 7 % 4 - 1)))
 
 
 ## The cells of water a way across the screen stands over by its near edge, on
@@ -51,6 +64,20 @@ static func carried(grid: Dictionary, gone: Dictionary) -> Array[Vector2i]:
 		var before: String = grid.get(cell + Vector2i.DOWN, "")
 		if grid[cell] == "bridge" and not gone.has(cell) and PunyTerrain.is_wet(before) and before not in PunyTerrain.SPANS and PunyTerrain.span_axis(grid, cell) == Vector2i.RIGHT:
 			out.append(cell + Vector2i.DOWN)
+	return out
+
+
+## The sides no rope hangs along of a way down the screen, on the grid as it is
+## drawn (`look`) over the map's own (`grid`): [its cell, -1 west or 1 east] each.
+static func flanked(look: Dictionary, grid: Dictionary, gone: Dictionary) -> Array[Array]:
+	var out: Array[Array] = []
+	for cell: Vector2i in look:
+		if look[cell] != "bridge" or gone.has(cell) or PunyTerrain.span_axis(look, cell) != Vector2i.DOWN:
+			continue
+		for side: int in [-1, 1]:
+			var beside := cell + Vector2i(side, 0)
+			if look.get(beside, "") in PunyTerrain.WATERS and grid.get(beside, "") not in PunyTerrain.WATERS:
+				out.append([cell, side])
 	return out
 
 
