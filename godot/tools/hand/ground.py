@@ -240,7 +240,7 @@ def cracks():
             if i < len(lines):
                 for n in range(int(g.integers(30, 60)), len(way) - 30, int(g.integers(50, 90))):
                     d = way[n + 8] - way[n - 8]
-                    turn = np.arctan2(d[1], d[0]) + g.choice([-1, 1]) * g.uniform(.8, 1.3)
+                    turn = np.arctan2(d[1], d[0]) + g.choice([-1, 1]) * g.uniform(.45, .85)  # square to the stem, a spur made a T of it
                     long = g.uniform(4, 11)
                     spurs.append([tuple(way[n]), tuple(way[n] + long * np.array([np.cos(turn), .75 * np.sin(turn)]))])
             hair = []
