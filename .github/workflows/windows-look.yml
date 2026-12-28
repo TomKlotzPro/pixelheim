@@ -1,0 +1,28 @@
+# A look at the game in a Windows browser, whose shaders go through Direct3D.
+# Runs on a push of its own branch only, never on main.
+name: Windows look
+on:
+  push:
+    branches: [tomklotz/windows-look]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  look:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools-look
+      - run: pip install playwright==1.56.0
+        shell: bash
+      - run: python tools-look/look.py
+        shell: bash
+        env:
+          PYTHONIOENCODING: utf-8
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-look
+          path: out
