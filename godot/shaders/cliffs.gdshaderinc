@@ -97,8 +97,9 @@ int cliff_face(float x, float up, out bool grown) {
 
 // The rock over the ground's pixel at map pixel `p` (`px` its place in the
 // plane), `base` its colour as shown; `shade` how dark the ground under it
-// lies, 0 to 1. `snowed`: snow lies over its back, stones and all.
-int cliff_at(vec2 p, vec2 px, bool snowed, inout vec3 base, out float shade) {
+// lies, 0 to 1. `snowed`: snow lies over its back, stones and all; `green`:
+// grass grows there (in the ash it stood in a row like a line of writing).
+int cliff_at(vec2 p, vec2 px, bool snowed, bool green, inout vec3 base, out float shade) {
 	shade = 0.0;
 	float near = rock_read(p);
 	if (near <= 0.0) {
@@ -154,7 +155,7 @@ int cliff_at(vec2 p, vec2 px, bool snowed, inout vec3 base, out float shade) {
 			}
 			float tall = floor(hash(vec2(px.x, 2.2)) * 5.4 * smoothstep(0.3, 0.6, value_noise(vec2(px.x / 6.0, 12.9))));
 			float down = 3.0 - floor(inside);
-			if (tall < 2.0 || down < 0.0 || down >= tall) {
+			if (!green || tall < 2.0 || down < 0.0 || down >= tall) {
 				return CLIFF_TOP;
 			}
 			base = INK_GRASS[down < 1.0 ? 1 : (down > tall - 2.0 ? 4 : 2)];

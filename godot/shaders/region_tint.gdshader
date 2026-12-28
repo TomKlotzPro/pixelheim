@@ -448,7 +448,7 @@ void fragment() {
 	// The rock that walls the map stands over whatever ground is at its foot;
 	// the plateau on it, and what of Shade's rock is left bare, are his grass.
 	float under_rock = 0.0;
-	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), snowed_in, base.rgb, under_rock) : CLIFF_NONE;
+	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), snowed_in, tone_kind(tint.a) != KIND_TONE, base.rgb, under_rock) : CLIFF_NONE;
 	bool plain = rock == CLIFF_TOP || (rock_life && rock == CLIFF_NONE && rock_tile(UV / TEXTURE_PIXEL_SIZE));
 	if (plain) {
 		base.rgb = CLIFF_GRASS;
