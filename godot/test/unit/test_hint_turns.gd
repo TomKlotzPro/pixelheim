@@ -601,6 +601,32 @@ func test_the_arrow_points_at_a_goal_behind_the_next_line() -> void:
 	assert_false(hud.arrow.visible, "the line gone for a fight: nothing hides it")
 
 
+## Outdoors the arrow leads the way one walks: at the village's gate, off to
+## Blackiron, it pointed along the river and past the one bridge.
+func test_the_arrow_leads_over_the_bridge() -> void:
+	world.map = MapData.load_tiered("overworld", ["river_bridge"], 0)
+	world.player = autofree(preload("res://test/bare_hero.gd").new())
+	world.player_cell = Vector2i(48, 35)
+	world.player.position = MapView.center(world.player_cell)
+	_give_arrow()
+	var door := Bearing.way_out("overworld", "blackiron")
+	var way: Array[Vector2i] = hud.arrow._way_to(door)
+	assert_eq([way[0], way[-1]], [world.player_cell, door], "the whole way")
+	assert_true(way.any(func(cell: Vector2i) -> bool: return world.map.tile_at(cell) == "bridge"), "over the bridge")
+	hud.next.bearing = {"map_id": "blackiron", "cell": Bearing.NOWHERE, "who": ""}
+	var view := get_viewport()
+	var before := view.canvas_transform
+	view.canvas_transform = Transform2D(0.0, Vector2.ONE * 3.0, 0.0, Vector2(640, 360) - world.player.position * 3.0)
+	hud.arrow.update_arrow()
+	view.canvas_transform = before
+	assert_true(hud.arrow.visible)
+	assert_eq(hud.arrow.way, Marks.way_of(Vector2.UP), "up, onto it")
+	world.player_cell += Vector2i.UP
+	assert_eq(hud.arrow._way_to(door), way.slice(1), "a step on, the same way")
+	world.map = MapData.load_tiered("vault_1", [], 0)
+	assert_eq(hud.arrow._way_to(Vector2i(5, 5)), [] as Array[Vector2i], "under the ground it is the hero's to find")
+
+
 ## The Cheese Run handed in 2.4 s after it was taken: the plate kept « Quest
 ## accepted » 8 s more, the reward unseen. « Quest complete » takes its
 ## place at once; another quest's stays, and a level is still read.
