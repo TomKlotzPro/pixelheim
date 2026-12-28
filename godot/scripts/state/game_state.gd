@@ -300,18 +300,23 @@ func new_hero_in(target: int, name := "", role_id := DEFAULT_ROLE, night := true
 		settings.save_file()
 
 
-## Where a new hero should live: the slot in hand while a stand-in holds it,
-## else the first empty one; 0 when all are taken. A slot holding a save
-## this version can't read is never free, the one in hand neither (PIX-303:
-## a launch that couldn't read the last slot played made its next hero
-## there, over the file).
+## Where a new hero should live (SaveSlots.room: never over a save, not even
+## one this version can't read, and over a deleted hero who can still come back
+## only when no other slot is empty); 0 when all are taken, or in a harness
+## run, whose hero lives nowhere.
 func free_slot() -> int:
-	if standing_in and (slot == NO_SLOT or slots.is_free(slot)):
-		return slot
-	for n in range(1, SaveSlots.SLOT_COUNT + 1):
-		if slots.is_free(n):
-			return n
-	return 0
+	return NO_SLOT if standing_in and slot == NO_SLOT else slots.room()
+
+
+## With no one in hand while a slot holds a hero (the bookmarked one deleted,
+## another brought back or pasted in), the one saved last is taken up, for the
+## title's Continue. What was to be said of the slot in hand still is.
+func take_up() -> void:
+	if not standing_in or slot == NO_SLOT:
+		return
+	var said := slot_note
+	if play_slot(slots.latest()) and said != "":
+		slot_note = said
 
 
 ## Whether New Game has a slot for a new hero (PIX-316: with none free it

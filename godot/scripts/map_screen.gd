@@ -15,8 +15,8 @@ extends Screen
 ## The waypoint chosen in the list is ringed on the map and named there with
 ## the region it sets you down in, so you see where you'd land before you go;
 ## one on another map turns the map to that map's page. Up and down or the pad
-## choose, and so does pointing at a card or at a flag; E, the pad's A or a
-## click on the chosen one travels.
+## choose, and so does a click on a card or on a flag; E, the pad's A or a
+## second click travels, as everywhere in the book.
 
 ## The map's room and the list's width inside the side panel, each in a
 ## window INSET round it, a GAP apart, filling the title's margins (x 80 to
@@ -207,25 +207,19 @@ func _command(event: InputEvent) -> Callable:
 	return Callable()
 
 
-## Pointing at a card chooses it, once the mouse moves: a page opened by a
-## click would choose whatever lay under it, and turn away from where the hero
-## is. A click on the card already chosen travels. A finger points at nothing:
-## its first tap chooses, the next one travels, and a drag over the cards only
-## runs the list.
+## A click or a tap on a card chooses it, another on it travels: pointing
+## alone chose, and the first click took a player out of their cave. A drag
+## over the cards only runs the list.
 func on_card_input(event: InputEvent, index: int) -> void:
-	var move := event as InputEventMouseMotion
-	if move != null and move.relative != Vector2.ZERO and not Touch.enabled():
-		_choose(index)
 	var click := event as InputEventMouseButton
 	if click == null or click.button_index != MOUSE_BUTTON_LEFT:
 		return
 	if click.pressed:
 		_held = list.scroll.scroll_vertical
 	elif list.scroll.scroll_vertical == _held:
-		if index == selected and (clicked_again(index) or not Touch.enabled()):
+		if clicked_again(index) and index == selected:
 			_travel()
 		else:
-			clicked_again(index)
 			_choose(index)
 
 
@@ -276,7 +270,7 @@ func page_id() -> String:
 	return page
 
 
-## Chooses the open waypoint `id`, as pointing at its card would (the look
+## Chooses the open waypoint `id`, as a click on its card would (the look
 ## book's map): its page shown, the list scrolled to it.
 func show_waypoint(id: String) -> void:
 	for index in usable.size():
@@ -369,7 +363,7 @@ func _set_footer() -> void:
 		3:
 			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  maps      {key:map} / Esc  close")
 		4:
-			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:interact}  travel      {key:map} / Esc  close")
+			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:interact}  travel, or click again      {key:map} / Esc  close")
 		_:
-			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  maps      {key:interact}  travel      {key:map} / Esc  close")
+			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  maps      {key:interact}  travel, or click again      {key:map} / Esc  close")
 	add_child(footer)

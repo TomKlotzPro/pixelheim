@@ -24712,6 +24712,10 @@ msgstr ""
 msgid "maps"
 msgstr ""
 
+#: scripts/map_screen.gd
+msgid "travel, or click again"
+msgstr ""
+
 #: scripts/options_screen.gd
 msgid "%s already does %s. Choose another key."
 msgstr ""
@@ -25257,6 +25261,10 @@ msgid "The game can't read this save, so it's kept as it is. X clears it, if you
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "The only empty slot still keeps a deleted hero, %s. Another there would erase them for good."
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "The save couldn't be written, so slot %d is as it was."
 msgstr ""
 
@@ -25270,6 +25278,10 @@ msgstr ""
 
 #: scripts/saves_screen.gd
 msgid "You deleted %s. Press %s to bring them back, until another hero takes this slot."
+msgstr ""
+
+#: scripts/saves_screen.gd
+msgid "You deleted %s. Saves can bring them back, until another hero takes slot %d."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -26586,6 +26598,10 @@ msgstr ""
 
 #: scripts/title_screen.gd
 msgid "New Game"
+msgstr ""
+
+#: scripts/title_screen.gd
+msgid "New Game again to go on."
 msgstr ""
 
 #: scripts/title_screen.gd

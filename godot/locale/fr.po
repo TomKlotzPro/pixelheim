@@ -24712,6 +24712,10 @@ msgstr "Relais"
 msgid "maps"
 msgstr "cartes"
 
+#: scripts/map_screen.gd
+msgid "travel, or click again"
+msgstr "voyager, ou cliquez encore"
+
 #: scripts/options_screen.gd
 msgid "%s already does %s. Choose another key."
 msgstr "%s sert déjà à : %s. Choisissez une autre touche."
@@ -25257,6 +25261,10 @@ msgid "The game can't read this save, so it's kept as it is. X clears it, if you
 msgstr "Le jeu ne peut pas lire cette sauvegarde : elle est gardée telle quelle. X l'efface, si vous le voulez vraiment."
 
 #: scripts/saves_screen.gd
+msgid "The only empty slot still keeps a deleted hero, %s. Another there would erase them for good."
+msgstr "Le seul emplacement vide garde un héros supprimé, %s. Un autre l'effacerait pour de bon."
+
+#: scripts/saves_screen.gd
 msgid "The save couldn't be written, so slot %d is as it was."
 msgstr "La sauvegarde n'a pas pu être écrite : l'emplacement %d reste tel quel."
 
@@ -25271,6 +25279,10 @@ msgstr "Il n'y a pas de code de sauvegarde à coller. Sur l'autre machine, chois
 #: scripts/saves_screen.gd
 msgid "You deleted %s. Press %s to bring them back, until another hero takes this slot."
 msgstr "Vous avez supprimé %s. Appuyez sur %s pour annuler la suppression, tant qu'aucun autre héros ne prend cet emplacement."
+
+#: scripts/saves_screen.gd
+msgid "You deleted %s. Saves can bring them back, until another hero takes slot %d."
+msgstr "Vous avez supprimé %s. Sauvegardes permet d'annuler, tant qu'aucun autre héros ne prend l'emplacement %d."
 
 #: scripts/saves_screen.gd
 msgid "You'll go back to the title."
@@ -26587,6 +26599,10 @@ msgstr "Chaque emplacement contient une sauvegarde. Supprimez-en un dans Sauvega
 #: scripts/title_screen.gd
 msgid "New Game"
 msgstr "Nouvelle partie"
+
+#: scripts/title_screen.gd
+msgid "New Game again to go on."
+msgstr "Encore Nouvelle partie pour continuer."
 
 #: scripts/title_screen.gd
 msgid "This browser window won't keep your saves (a private window?). Your hero lasts only while it's open."
