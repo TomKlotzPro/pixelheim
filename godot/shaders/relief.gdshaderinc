@@ -391,10 +391,16 @@ const vec3 LAMP_EMBER = vec3(1.2, 0.97, 0.85);
 // Snow has no colour of its own to come back: it takes the flame's, pale gold
 // by the lamp and a deeper amber the less of it is left, or the blue it mixes
 // with made dishwater of it. How deep, by the lamp and at its light's edge;
-// how white in every channel a ground is that takes it; and the brightest.
+// how white in every channel a ground is that takes it; and the brightest, the
+// desktop's wide glow adding the rest there (over it, whoever stood by the
+// lamp was in a fog).
 const vec2 LAMP_ON_SNOW = vec2(0.8, 2.6);
 const vec2 LAMP_SNOW = vec2(0.6, 0.8);
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 const float LAMP_SNOW_MOST = 0.86;
+#else
+const float LAMP_SNOW_MOST = 0.82;
+#endif
 // A figure by a lamp (FIGURE) keeps every tone it is drawn in: it comes as
 // near its own day as the lamp is, as warm as the flame, and no nearer
 // however many burn there: added, two torches and a stair made one lemon blot
