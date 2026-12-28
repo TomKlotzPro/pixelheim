@@ -10,7 +10,7 @@
 // its turf is snow, in the Ash it is burnt, and it stands wet where water lies
 // at its foot.
 //
-// Included by region_tint.gdshader after water_bank.gdshaderinc.
+// Included by region_tint.gdshaderinc after water_bank.gdshaderinc.
 
 #include "res://shaders/paintbox.gdshaderinc"
 

@@ -213,7 +213,7 @@ const RELIEF := 1.0
 const RELIEF_HEIGHT := 40.0
 ## A light's reach rides in its height, this many pixels of it to one of
 ## height (nothing the relief can show), a window's spill under it, not over:
-## the open land's shader draws its pool by it (region_tint.gdshader, whose
+## the open land's shader draws its pool by it (region_tint.gdshaderinc, whose
 ## LIGHT_HEIGHT and LIGHT_PACK these are).
 const REACH_PACK := 1024.0
 ## How strongly the lights rim what stands on its side facing them in the

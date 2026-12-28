@@ -2,7 +2,7 @@
 // drawn bank a pixel is, worked out from the water mask
 // (PunyTerrain.water_map) and the slow noise that bends the bank off the
 // grid. Shared by the two shaders that must agree on it to the pixel:
-// region_tint.gdshader draws the water and its bank there
+// region_tint.gdshaderinc draws the water and its bank there
 // (inland_water.gdshaderinc), and reflections.gdshader mirrors only on what
 // was drawn as water (the bank lies up to 15 pixels inside its water's
 // cells in the mire, and by the cells alone the hero's reflection showed

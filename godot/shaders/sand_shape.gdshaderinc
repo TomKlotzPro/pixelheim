@@ -1,5 +1,5 @@
 // Where Saltmere's sand meets its grass and its road (PIX-551), for
-// region_tint.gdshader: the sand's cells in SandShape's mask (`sand_map`, a
+// region_tint.gdshaderinc: the sand's cells in SandShape's mask (`sand_map`, a
 // cell a texel from `sand_origin`, a map pixel), smoothed into one field by
 // the road's cubic B-spline and read where a slow noise bends it, so the
 // dunes' edge rounds its cells' stair and wanders off the grid. The ground
@@ -8,7 +8,7 @@
 // goes, the road's own edge (road_edge) lying on the sand. His water and his
 // waterline are never touched, and the grid, and where the hero walks, stay.
 //
-// Included by region_tint.gdshader after road_shape.gdshaderinc.
+// Included by region_tint.gdshaderinc after road_shape.gdshaderinc.
 
 #include "res://shaders/paintbox.gdshaderinc"
 

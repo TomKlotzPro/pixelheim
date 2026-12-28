@@ -42,7 +42,7 @@ const SEAS := ["seawater-light", "seawater-medium", "seawater-deep"]
 ## grass: cliffs stand over water, water over roads, roads over sand.
 const STRENGTH := ["cliff", "seawater-deep", "seawater-medium", "seawater-light", "river", "dirt", "sand", "trees"]
 ## Regions Shade didn't paint, toned from his grass and dirt by
-## shaders/region_tint.gdshader: tile id -> hue. Ash wastes go a burnt warm
+## shaders/region_tint.gdshaderinc: tile id -> hue. Ash wastes go a burnt warm
 ## grey, the mire a murky green.
 const TINTS := {
 	"ash": Color(0.47, 0.45, 0.43),
@@ -58,7 +58,7 @@ const TINTS := {
 	# neither the ash nor the road's dirt; never scorched.
 	"earth": Color(0.5, 0.4, 0.31),
 }
-## What each cell of the tint mask asks of region_tint.gdshader, in its
+## What each cell of the tint mask asks of region_tint.gdshaderinc, in its
 ## alpha (PIX-305): the region's tone over all its ground; the mire's, which
 ## lays its murk and puddles too (MIRES); or, in a cell of grass or rock
 ## beside a region toned from Shade's dirt, that tone over the cell's dirt
@@ -70,7 +70,7 @@ const KIND_FRINGE := 0.375
 const MIRES := ["marsh"]
 ## Maps whose marsh lies in patches among the grass, not as the land itself:
 ## the shader rounds each patch's shore and lays pools in it
-## (region_tint.gdshader's `mire_patches`, PIX-571), and reeds stand thick
+## (region_tint.gdshaderinc's `mire_patches`, PIX-571), and reeds stand thick
 ## in it (Scatter's `fen`, by the Reach's region).
 const MIRE_PATCHES := ["overworld"]
 ## Regions whose grass takes another tone: the Mirefen's is the mire's own
@@ -352,7 +352,7 @@ static var _wet := {}
 
 
 ## Where the water lies, cell by cell, for the shaders (PIX-223). Red is 1 on
-## water and 0 on land, for the foam region_tint.gdshader lays along the
+## water and 0 on land, for the foam region_tint.gdshaderinc lays along the
 ## shore: filtered between cells it reads a half on the shore line, rising
 ## out into the water. Green counts the water cells straight above (/255), so
 ## reflections.gdshader finds the bank that a cell's water mirrors. Inland
@@ -506,7 +506,7 @@ static func _inside(cell: Vector2i, size: Vector2i) -> Vector2i:
 	return Vector2i(clampi(cell.x, 0, size.x - 1), clampi(cell.y, 0, size.y - 1))
 
 
-## The per-cell mask region_tint.gdshader reads: a region's hue, and what
+## The per-cell mask region_tint.gdshaderinc reads: a region's hue, and what
 ## kind of toning the cell asks for in its alpha (KIND_*).
 static func tint_map(grid: Dictionary, size: Vector2i, regions := {}) -> ImageTexture:
 	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)

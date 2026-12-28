@@ -392,7 +392,7 @@ func test_a_roads_verges_lie_alike_under_the_snow() -> void:
 ## frays it only where its tint mask holds snow (KeptGround.snowy, read off
 ## the mask itself here), its ground's materials told so (`snow_edge`).
 func test_only_a_map_whose_masks_hold_snow_frays_its_edge() -> void:
-	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshader")
+	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshaderinc")
 	assert_string_contains(shader, "uniform bool snow_edge = false;")
 	assert_string_contains(shader, "vec2 snow_frayed(vec2 read, vec2 at) {\n\tif (!snow_edge) {\n\t\treturn read;\n\t}")
 	var snow: Color = PunyTerrain.TINTS["snow"]
@@ -429,7 +429,7 @@ func test_only_a_map_whose_masks_hold_snow_frays_its_edge() -> void:
 ## only while snow was the one bright tone. It is the snow's tone itself, as
 ## a road's is, and the grass under it too (ground_after).
 func test_the_ground_finds_snow_by_its_own_tone() -> void:
-	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshader")
+	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshaderinc")
 	var snow: Color = PunyTerrain.TINTS["snow"]
 	assert_string_contains(shader, "const vec3 SNOW_TINT = vec3(%.2f, %.2f, %.2f);" % [snow.r, snow.g, snow.b])
 	assert_string_contains(shader, "return tone.a > 0.9 && tinted(tone.rgb, SNOW_TINT);")

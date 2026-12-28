@@ -264,7 +264,7 @@ func test_the_river_grows_reeds_at_the_foot_of_its_banks() -> void:
 ## shore of its own, by the mask's own hue and alpha; and reeds stand thick
 ## in a patch, as they do nowhere in the Mirefen.
 func test_a_marsh_patch_on_the_reach_has_a_shore_and_reeds_of_its_own() -> void:
-	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshader")
+	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshaderinc")
 	var tint: Color = PunyTerrain.TINTS["marsh"]
 	assert_string_contains(shader, "const vec3 MIRE_TINT = vec3(%.2f, %.2f, %.2f);" % [tint.r, tint.g, tint.b])
 	assert_string_contains(shader, "const float MIRE_ALPHA = %.2f;" % PunyTerrain.KIND_MIRE)

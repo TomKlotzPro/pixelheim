@@ -1,4 +1,4 @@
-// The land, drawn by our own hand, for region_tint.gdshader (`meadow_life`:
+// The land, drawn by our own hand, for region_tint.gdshaderinc (`meadow_life`:
 // the ground, and the tops of the cliffs standing in it). Shade's tiles say
 // what lies where, a region's tone which country it is; every colour is
 // kit.py's, from the sheets tools/hand/ground.py makes (land_*.png). Calm
@@ -11,7 +11,7 @@
 // no blades: it lies as the wind left it, in crests lit on the side it blew
 // from and blue behind (snow_at).
 //
-// Included by region_tint.gdshader after open_ground.gdshaderinc.
+// Included by region_tint.gdshaderinc after open_ground.gdshaderinc.
 
 #ifndef meadow_life
 uniform bool meadow_life = false;

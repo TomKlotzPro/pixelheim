@@ -817,12 +817,19 @@ func grow_meadow(material: ShaderMaterial) -> void:
 
 
 ## Has `material` (region_tint) draw the rock that walls the map
-## (cliffs.gdshaderinc) and its sea (sea.gdshaderinc), where it has any.
+## (cliffs.gdshaderinc), where it has any.
 func raise_cliffs(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("rock_life", _rocky)
-	material.set_shader_parameter("sea_life", _salty)
 	material.set_shader_parameter("rock_origin", -Vector2.ONE * _ring * MapView.TILE)
 	material.set_shader_parameter("rock_pixels", Vector2(rock_image.get_size()) * MapView.TILE)
+
+
+## Has `material` (region_tint) draw the waters, and the sea
+## (sea.gdshaderinc) where there is one, its rock cut as the land's.
+func pour_waters(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("water_life", true)
+	material.set_shader_parameter("sea_life", _salty)
+	raise_cliffs(material)
 
 
 ## Tells `material` how deep the sea lies (scenery_shadow.gdshader's `sea`).

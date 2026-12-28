@@ -112,7 +112,7 @@ var worn_paving := {}
 var ground_plans := {}
 ## How hard each cell of the village's lawns burnt (ScorchedLawns), if any did.
 var burnt_lawns: Image
-## Every material that reads the region's masks (region_tint.gdshader), to
+## Every material that reads the region's masks (region_tint.gdshaderinc), to
 ## hand them a neighbour's masks beside their own (GroundLayer.set_masks).
 var toned: Array[ShaderMaterial] = []
 var ground_tint: ShaderMaterial

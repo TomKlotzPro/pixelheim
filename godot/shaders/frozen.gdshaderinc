@@ -1,5 +1,5 @@
 // The ice's look, wherever it lies (PIX-255, PIX-398): shaders/frozen.gdshader
-// draws it over the ice cave's floors, region_tint.gdshader over the ground
+// draws it over the ice cave's floors, region_tint.gdshaderinc over the ground
 // in the open air (the Frostgate's lake). The mask has a texel a cell, white
 // where the ice is, read smoothly so the shore runs between the cells, and a
 // slow noise bends it off the grid as region_tint's edges are.

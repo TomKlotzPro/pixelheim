@@ -10,7 +10,7 @@
 // the last tide stopped, combed by the wind in a few places, a shell here and
 // there.
 //
-// Included by region_tint.gdshader after cliffs.gdshaderinc.
+// Included by region_tint.gdshaderinc after cliffs.gdshaderinc.
 
 #ifndef sea_life
 uniform bool sea_life = false;

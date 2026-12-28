@@ -9,7 +9,7 @@ extends MapLayer
 ## masks and corners as a map beside it has them, and a past town's laid over
 ## the town's.
 
-## How strongly a region tones the ground (region_tint.gdshader's strength).
+## How strongly a region tones the ground (region_tint.gdshaderinc's strength).
 const TONE := 0.85
 
 
@@ -167,8 +167,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.water_layer.position = view.ground_layer.position
 	var water := _toning(view, preload("res://shaders/ground_waters.gdshader"))
 	water.set_shader_parameter("mire_patches", view.data.id in PunyTerrain.MIRE_PATCHES)
-	water.set_shader_parameter("water_life", true)
-	view.kept.raise_cliffs(water)
+	view.kept.pour_waters(water)
 	view.water_layer.material = water
 	view.water_layer.light_mask |= Lights.FLOOR
 	root.add_child(view.water_layer)

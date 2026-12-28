@@ -17,7 +17,7 @@
 // in the Mirefen, with lily pads, duckweed, reeds and a bubble now and then,
 // icy in the Frostgate.
 //
-// Included by region_tint.gdshader after its BAYER, CELL, moonlit (foam
+// Included by region_tint.gdshaderinc after its BAYER, CELL, moonlit (foam
 // catching the moon) and water_bank.gdshaderinc (where the bank lies, which
 // the reflections read too), reading its water_map, map_origin, mask_origin
 // and map_pixels. All of it in whole pixels of the art, and only within a

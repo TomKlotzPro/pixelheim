@@ -67,6 +67,9 @@ jobs:
           # play the game's own sounds for good, so their absence fails.
           godot --headless --audio-driver Dummy --path godot -s tools/audio_packs.gd
           for pack in sfx title_orchestral music_orchestral title_retro music_retro; do test -s godot/export/web/$pack.pck; done
+          # The shaders' sources beside it, for the page to have them made
+          # while the game arrives.
+          python3 godot/tools/web_shaders.py godot/export/web
           mkdir -p site
           cp -R godot/export/web/. site/
       # Publishes to the gh-pages branch root, and nothing else stays there:
