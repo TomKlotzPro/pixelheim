@@ -60,7 +60,7 @@ static func _furnish(view: MapView) -> void:
 
 ## The drowned caller's font, against the grotto's east wall.
 static func _font(view: MapView, room: Node2D) -> void:
-	_flat(view.dungeon_ground, MORE, "font_steps", Vector2(32, 12))
+	_flat(view.dungeon_ground, MORE, "font_steps", Vector2(32.5, 12.6))
 	for cell: Vector2i in LEFT:
 		_flat(view.dungeon_ground, "dungeon_sea", LEFT[cell], Vector2(cell) + Vector2(0.5, 1))
 	var still: bool = GameState.settings.reduce_motion

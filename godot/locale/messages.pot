@@ -3201,6 +3201,10 @@ msgid "At the Town Hall, the page of projects shows the village itself, painted 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "At the bottom of the same cave, the font stands on two round steps cut from the reef."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "At the forge the card shows what tempering makes before you pay, and Hilda's tabs keep off the panel's corner"
 msgstr ""
 
@@ -8549,6 +8553,10 @@ msgid "The Sea Cave is a rock arch at the foot of the cliff, the Ashen Mountain'
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Sea Cave's pools and its tide give the cave back upside down: its walls, its lanterns, whoever wades in them, and what waits in the deepest one."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Sea Cave, the Blackiron Shafts and the Ice Cave have been dug anew: round halls, bent ways and nooks, where every room was a square and every way a straight line"
 msgstr ""
 
@@ -8574,6 +8582,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Third Dimension"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Tide's Mirror"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10221,6 +10233,10 @@ msgid "When a boss falls, the level-up rises once and its plate waits until the 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "When a scene plays at the inn's door, you stand beside those who speak, no longer in front of them."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "When a skill is refused, its message now clears as soon as your next cast works"
 msgstr ""
 
@@ -10322,6 +10338,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "With Large reading text, the village works, the bank, the counters and the other cards keep their size, and PgUp / PgDn read the rest"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "With Reduce motion on, no ring hangs still on the Cellars' water."
 msgstr ""
 
 #: assets/data/changelog.json

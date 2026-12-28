@@ -1,14 +1,17 @@
 shader_type canvas_item;
 render_mode blend_premul_alpha;
 // What a dungeon's floor throws back (PolishedFloor): light, added to the
-// floor's own, so its joints and its cracks stay. The walls, whole, from each
+// floor's own, so its joints and its cracks stay (a pool of the sea is paler
+// than most of what it shows, and gives way to it). The walls, whole, from each
 // one's foot out; the lamps' flames; and whoever stands on it, all drawn upside
 // down by the node. All of the Kings' Vault's polished stone does, but for its
-// carpets; in a crypt only the water that stands in its hollows.
+// carpets; in a crypt only the water that stands in its hollows, in the sea cave
+// its pools.
 
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/noise.gdshaderinc"
+#include "res://shaders/pools.gdshaderinc"
 #include "res://shaders/moonlit.gdshaderinc"
 
 // The dungeon's picture, a texel a pixel: red, how many pixels out from the
@@ -22,6 +25,16 @@ uniform float high = 40.0;
 // WATERLINE, sodden stone DAMP round it. Without it all of the floor shines.
 uniform sampler2D hollows : filter_nearest, repeat_disable, hint_default_white;
 uniform bool seeps = false;
+// A sea cave's water, as the ground draws it (dungeon.gdshader).
+uniform sampler2D pools : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D tideway : filter_linear, repeat_disable, hint_default_black;
+uniform vec2 map_pixels = vec2(16.0);
+uniform float tide = 0.0;
+uniform bool pooled = false;
+// How far in from its shore it is deep enough to show anything, in pixels.
+const float DEEP_ENOUGH = 2.0;
+// The sea takes the red first.
+const vec3 SEA = vec3(0.62, 0.95, 1.05);
 
 const float WATERLINE = 0.75;
 const float DAMP = 0.07;
@@ -71,6 +84,11 @@ bool rung(vec2 px) {
 	return age < 0.8 && abs(length((px - middle) * vec2(1.0, 2.0)) - age * RING_WIDE) < 0.9;
 }
 
+// How far aside the water shakes the row `y`, in pixels.
+float shaken(float y) {
+	return floor(1.3 * sin(world_time * 1.7 + y * 0.9) * sin(world_time * 0.6 + y * 0.23) + 0.5);
+}
+
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	strip = COLOR;
@@ -81,18 +99,21 @@ void fragment() {
 	vec2 texel = 1.0 / vec2(textureSize(feet, 0));
 	vec2 here = texture(feet, px * texel).rg;
 	float deep = texture(hollows, px * texel).r - WATERLINE;
-	bool shines = here.g > 0.5 && deep > 0.0;
-	vec4 seen = texture(TEXTURE, UV);
-	float much = strip.a * (strip.g < 0.5 ? 1.0 : seeps ? ADDS.y : ADDS.x);
+	bool shines = here.g > 0.5 && (pooled ? water_at(pools, tideway, floor(world_pos) + 0.5, map_pixels, tide) > DEEP_ENOUGH : deep > 0.0);
+	bool water = seeps || pooled;
+	float slips = pooled ? shaken(px.y) : 0.0;
+	vec4 seen = texture(TEXTURE, UV + vec2(slips * TEXTURE_PIXEL_SIZE.x, 0.0));
+	float much = strip.a * (strip.g < 0.5 || pooled ? 1.0 : water ? ADDS.y : ADDS.x);
 	vec4 over = vec4(0.0);
 	wet = 0.0;
 	if (strip.r < 0.5) {
 		// The walls: a hair out of true from one course of stones to the next.
 		float out_from = floor(here.r * 255.0 + 0.5);
-		float slips = floor(value_noise(vec2(px.x / 31.0, px.y / 4.0)) * 3.0) - 1.0;
-		bool ring = seeps && shines && rung(px);
+		slips = pooled ? slips : floor(value_noise(vec2(px.x / 31.0, px.y / 4.0)) * 3.0) - 1.0;
+		// None with reduced motion (no wind at all): a ring would hang there.
+		bool ring = seeps && shines && world_wind > 0.0 && rung(px);
 		seen = texture(TEXTURE, (px + vec2(slips, 1.0 - 2.0 * out_from + (ring ? 2.0 : 0.0))) * TEXTURE_PIXEL_SIZE);
-		much *= out_from < 0.5 ? 0.0 : WALLS * mix(1.0, seeps ? IN_WATER : 0.0, out_from / high);
+		much *= out_from < 0.5 ? 0.0 : WALLS * mix(1.0, water ? IN_WATER : 0.0, out_from / high);
 		if (seeps && here.g > 0.5 && deep > -DAMP) {
 			over = vec4(BANK, DAMP_DEPTH);
 			if (shines) {
@@ -107,7 +128,8 @@ void fragment() {
 		// A flame shines by itself, there as on the wall.
 		seen.rgb *= vec3(1.0) / max(to_canvas(world_tone.rgb), vec3(0.02));
 	}
-	COLOR = vec4(seen.rgb * (shines ? seen.a * much : 0.0), 0.0) + over;
+	much *= shines ? seen.a : 0.0;
+	COLOR = vec4(seen.rgb * (pooled ? SEA : vec3(1.0)) * much, pooled && strip.g > 0.5 ? much : 0.0) + over;
 }
 
 void light() {

@@ -236,9 +236,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# A foe crossing a map's shallows wades as the hero does.
+	# A foe crossing a map's shallows wades as the hero does; the Tidecaller is
+	# sea itself, its foam drawn with it.
 	var waded: Dictionary = world.map.shallows
-	if not waded.is_empty() or has_meta(&"waded"):
+	if (not waded.is_empty() or has_meta(&"waded")) and fighter.get("named", "") != "tidecaller":
 		Wading.tread(self, sprite, waded.has(Packs.cell_of(global_position)), world.map.shallows_lip)
 	# Resting (EnemyPeace.rest), it stands still but throws its wander's dice
 	# (the global ones), so the drops and blows they decide come out as before;

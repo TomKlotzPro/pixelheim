@@ -1,7 +1,7 @@
 extends GutTest
 ## A dungeon's floor throws back what stands over it (PolishedFloor): each wall
 ## from its own foot out, nothing on a carpet, no more than the ground there is;
-## in a crypt only where water stands.
+## in a crypt only where water stands, in the Sea Cave by its pools and its sea.
 
 ## The shader's.
 const WATERLINE := 0.75
@@ -50,3 +50,15 @@ func test_water_stands_here_and_there_in_a_crypt() -> void:
 		var lamps := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] == "lamp")
 		var shine := lamps.filter(func(cell: Vector2i) -> bool: return under.call(cell * MapView.TILE + Vector2i(8, 48)))
 		assert_between(shine.size(), 1, lamps.size() - 1, "%s: lamps that lie in it" % id)
+
+
+## Whoever stands by the Sea Cave's water shows in it, by a channel too: it is
+## the shader that finds it dry until the tide is in.
+func test_the_sea_caves_water_shows_who_stands_by_it() -> void:
+	var view: MapView = autofree(MapView.new(MapData.load_by_id("seacave"), null))
+	view.dressing = {"look": "sea"}
+	view.stone = ShaderMaterial.new()
+	var water: PolishedFloor = autofree(PolishedFloor.new(view, null, {}))
+	for channel in Tide.cells_of(view.data, Tide.FORD) + Tide.cells_of(view.data, Tide.RAFT):
+		assert_true(water.shows(MapView.center(channel - Vector2i(0, 2))), "over %s" % channel)
+	assert_false(water.shows(MapView.center(view.data.spawn)), "not where the stairs come down")

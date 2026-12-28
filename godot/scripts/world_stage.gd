@@ -435,6 +435,10 @@ func play_reveals() -> void:
 						"line": String(home["line"]), "detail": String(home.get("detail", "")),
 						"folk": home.get("folk", []),
 					})
+					# Beside them: one just come out of that door stood
+					# right before Maren.
+					if home.has("hero"):
+						stops[-1]["hero"] = MapView.center(Vector2i(int(home["hero"]["x"]), int(home["hero"]["y"])))
 			"opens":
 				# The next age stands open (PIX-253 step 5: the Village, as
 				# Old Pell comes home): the board says what it asks.

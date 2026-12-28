@@ -52,7 +52,6 @@ const float STEPS = 5.0;
 
 varying vec2 world_pos;
 
-const float WAY_WANDER = 9.0;
 // How wide the stone lies wet round it, in pixels.
 const float WET = 3.0;
 // Wet stone, and stone under the shallows: what is left of its own colours.
@@ -109,14 +108,6 @@ vec3 sea_over(vec3 c, vec2 px, float far, float above, bool deep) {
 	return water;
 }
 
-// How high the coming or going sea stands at `px`, `way` its red there, in the
-// mask's own measure: dry under none. It comes up from hollows, off the grid.
-float risen_at(vec2 px, float way) {
-	vec2 askew = mat2(vec2(0.85, 0.53), vec2(-0.53, 0.85)) * px;
-	float hollow = 0.65 * value_noise(askew / vec2(21.0, 13.0) + 6.0) + 0.35 * value_noise(askew / vec2(9.0, 6.0) + 2.4);
-	return way - mix(1.0, 0.5, tide) - 1.6 * tide * (1.0 - tide) * hollow;
-}
-
 // The bed of the sea's way while it is out: wet sand in long ripples, the
 // weed it left in a line along its edge.
 vec3 sea_bed(vec3 c, vec2 px, float far) {
@@ -152,7 +143,7 @@ void fragment() {
 	bool under = false;
 	if (pool > -WET || way.r + way.g > 0.2) {
 		vec3 c = to_display(COLOR.rgb);
-		float risen = risen_at(px, way.r);
+		float risen = risen_at(px, way.r, tide);
 		// A pool the sea has come in over has no bank left.
 		bool lost = tide > 0.0 && risen > 0.0;
 		if (pool > (lost ? 0.0 : -WET)) {
@@ -173,8 +164,8 @@ void fragment() {
 				if (lost) {
 					// In pixels, however gently the mask falls there (the grotto's
 					// hall: its front was a dark band ten pixels wide).
-					vec2 slope = vec2(risen_at(px + vec2(1.0, 0.0), texture(tideway, (px + vec2(1.0, 0.0) + bend * WAY_WANDER) / map_pixels).r),
-							risen_at(px + vec2(0.0, 1.0), texture(tideway, (px + vec2(0.0, 1.0) + bend * WAY_WANDER) / map_pixels).r)) - risen;
+					vec2 slope = vec2(risen_at(px + vec2(1.0, 0.0), texture(tideway, (px + vec2(1.0, 0.0) + bend * WAY_WANDER) / map_pixels).r, tide),
+							risen_at(px + vec2(0.0, 1.0), texture(tideway, (px + vec2(0.0, 1.0) + bend * WAY_WANDER) / map_pixels).r, tide)) - risen;
 					risen /= max(length(slope), 0.02);
 					c = !barred && risen < 1.0 ? INK_WATER[4] : sea_over(c, px, risen, risen, barred);
 				} else {

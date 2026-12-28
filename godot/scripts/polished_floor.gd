@@ -1,15 +1,15 @@
 class_name PolishedFloor
 extends IceMirror
-## areas: dungeon +vault* +cellars*
+## areas: dungeon +vault* +cellars* +seacave*
 ## A dungeon's floor that throws back the walls from their feet, columns, banners
 ## and all, their lamps, and whoever and whatever stands on it (as black ice
 ## does): the Kings' Vault's, polished for kings, but for its carpets; in the
 ## Greyhold Cellars the water that has come through their vaults and lies in the
-## floor's hollows.
+## floor's hollows; in the Sea Cave its pools, and the sea as it comes in.
 
 ## How far out from its foot a wall shows, in pixels: in polished stone, in
 ## water.
-const HIGH := {"vault": 40, "crypt": 64}
+const HIGH := {"vault": 40, "crypt": 64, "sea": 64}
 ## How much shows of each strip of who stands there, from the foot on.
 const GLEAMS: Array[float] = [0.62, 0.54, 0.45, 0.36, 0.27, 0.18, 0.1, 0.05]
 const EDGE := DungeonArt.EDGE * MapView.TILE
@@ -32,15 +32,18 @@ func _init(of: MapView, rock: Texture2D, shine: Dictionary) -> void:
 	_walls = rock
 	for told: String in shine:
 		(material as ShaderMaterial).set_shader_parameter(told, shine[told])
+	for told: String in ["pools", "map_pixels"]:
+		(material as ShaderMaterial).set_shader_parameter(told, view.stone.get_shader_parameter(told))
 
 
 ## What the shader is told of a floor that shines, empty for one that doesn't
 ## (`work`: how it was painted, DungeonArt).
 static func worked(map: MapData, work: Dictionary) -> Dictionary:
 	var look: String = work["plan"]["look"]
-	if not HIGH.has(look):
+	var pools: Dictionary = work["plan"]["water"]
+	if not HIGH.has(look) or look == "sea" and pools.is_empty():
 		return {}
-	var out := {"high": float(HIGH[look]), "feet": ImageTexture.create_from_image(_feet(work))}
+	var out := {"high": float(HIGH[look]), "feet": ImageTexture.create_from_image(_feet(work)), "pooled": look == "sea"}
 	if look == "crypt":
 		out["seeps"] = true
 		out["hollows"] = ImageTexture.create_from_image(_hollows(map, (work["rock"] as Image).get_size()))
@@ -120,25 +123,46 @@ func _stones() -> void:
 func _draw_flames() -> void:
 	var art := DungeonArt.family(view.dressing["look"])
 	var about := WorldArt.about(art, "lamp")
-	var from := Rect2(about["at"][0], about["at"][1], about["at"][2], MapView.TILE)
+	# The part of its picture its flame is in.
+	var top: int = about["flame"][1] - MapView.TILE / 2
+	var from := Rect2(about["at"][0], about["at"][1] + top, about["at"][2], MapView.TILE)
 	for cell in view.wall_torches:
 		var under := cell + Vector2i(0, 2)
 		if String(view.dressing["flats"].get(under, "")).begins_with("carpet"):
 			continue
 		# Its picture lies a pixel out of its cell, from the one above it down.
-		var on := Rect2(Vector2(under * MapView.TILE) - Vector2(1, 0), Vector2(from.size.x, -from.size.y * RUNS))
+		var on := Rect2(Vector2(under * MapView.TILE) - Vector2(1, top), Vector2(from.size.x, -from.size.y * RUNS))
 		_flames.draw_texture_rect_region(load(WorldArt.LIT % art), on, from, Color(1, 0, 1, FLAME))
 		var glow := DungeonLayer.torch_glow()
-		_flames.draw_texture(glow, on.position + Vector2(about["flame"][0], (from.size.y - about["flame"][1]) * RUNS) - glow.get_size() / 2.0, Color(1, 0, 1, GLOW))
+		_flames.draw_texture(glow, on.position + Vector2(about["flame"][0], from.size.y / 2.0 * RUNS) - glow.get_size() / 2.0, Color(1, 0, 1, GLOW))
 
 
 func shows(at: Vector2) -> bool:
-	return Rect2i(Vector2i.ZERO, view.data.size).has_point(Packs.cell_of(at))
+	var cell := Packs.cell_of(at)
+	if view.dressing["look"] == "sea":
+		return range(3).any(func(down: int) -> bool: return _wet(cell + Vector2i(0, down)))
+	return Rect2i(Vector2i.ZERO, view.data.size).has_point(cell)
+
+
+## Whether water stands on `cell` of a sea cave, or may when the tide is in.
+func _wet(cell: Vector2i) -> bool:
+	return view.data.shallows.has(cell) or view.data.grid.get(cell, "") in [Tide.DEEP, Tide.RAFT, Tide.FORD]
+
+
+## Whoever wades turns about their waterline.
+func _below(figure: Node2D) -> float:
+	return -2.0 * Wading.sunk(figure.get("sprite")) if figure.get("sprite") is AnimatedSprite2D else 0.0
 
 
 func _shown_of(i: int, _at: Vector2) -> float:
+	if view.dressing["look"] == "sea":
+		return maxf(lerpf(0.85, 0.0, i * STRIP / HIGH["sea"]), 0.0)
 	return GLEAMS[i] if i < GLEAMS.size() else 0.0
 
 
+## The sea as it stands now (Tide, Flood).
 func _follow_ground() -> void:
-	pass
+	if view.dressing["look"] != "sea":
+		return
+	for told: String in ["tide", "tideway"]:
+		(material as ShaderMaterial).set_shader_parameter(told, view.stone.get_shader_parameter(told))

@@ -3201,6 +3201,10 @@ msgid "At the Town Hall, the page of projects shows the village itself, painted 
 msgstr "À la mairie, la page des chantiers montre le village lui-même, peint à chacun de ses cinq âges"
 
 #: assets/data/changelog.json
+msgid "At the bottom of the same cave, the font stands on two round steps cut from the reef."
+msgstr "Au fond de la même grotte, la vasque repose sur deux marches rondes, taillées dans le récif."
+
+#: assets/data/changelog.json
 msgid "At the forge the card shows what tempering makes before you pay, and Hilda's tabs keep off the panel's corner"
 msgstr "À la forge, la fiche montre ce que donne la trempe avant que vous payiez, et les onglets de Hilda évitent le coin du panneau"
 
@@ -8549,6 +8553,10 @@ msgid "The Sea Cave is a rock arch at the foot of the cliff, the Ashen Mountain'
 msgstr "La Grotte marine est une arche de roche au pied de la falaise, la porte de la Montagne des Cendres un corps de garde à tours, et le Caveau des rois une porte sombre entre deux rois de pierre"
 
 #: assets/data/changelog.json
+msgid "The Sea Cave's pools and its tide give the cave back upside down: its walls, its lanterns, whoever wades in them, and what waits in the deepest one."
+msgstr "Les bassins de la Grotte marine et sa marée renvoient la grotte à l'envers : ses murs, ses lanternes, qui s'y avance, et ce qui attend dans le plus profond."
+
+#: assets/data/changelog.json
 msgid "The Sea Cave, the Blackiron Shafts and the Ice Cave have been dug anew: round halls, bent ways and nooks, where every room was a square and every way a straight line"
 msgstr "La Grotte marine, les puits de Fernoir et la Grotte de glace ont été recreusés : des salles rondes, des passages qui tournent et des recoins, là où chaque salle était un carré et chaque passage une ligne droite"
 
@@ -8575,6 +8583,10 @@ msgstr "La carte des caractéristiques ne défile plus avec le texte agrandi"
 #: assets/data/changelog.json
 msgid "The Third Dimension"
 msgstr "La Troisième Dimension"
+
+#: assets/data/changelog.json
+msgid "The Tide's Mirror"
+msgstr "Le miroir de la marée"
 
 #: assets/data/changelog.json
 msgid "The Tidecaller wears Tam's stewpot as a crown; once he falls, the tide door opens onto the beach"
@@ -10221,6 +10233,10 @@ msgid "When a boss falls, the level-up rises once and its plate waits until the 
 msgstr "Quand un boss tombe, la montée de niveau s'élève une seule fois et son panneau attend que la carte de victoire soit partie, et la barre d'un boss n'affiche jamais 0 % tant qu'il tient debout"
 
 #: assets/data/changelog.json
+msgid "When a scene plays at the inn's door, you stand beside those who speak, no longer in front of them."
+msgstr "Quand une scène se joue à la porte de l'auberge, vous vous tenez à côté de celles qui parlent, et non plus devant."
+
+#: assets/data/changelog.json
 msgid "When a skill is refused, its message now clears as soon as your next cast works"
 msgstr "Quand une compétence est refusée, son message disparaît désormais dès que le lancer suivant réussit"
 
@@ -10323,6 +10339,10 @@ msgstr "Le Vent et l'Eau"
 #: assets/data/changelog.json
 msgid "With Large reading text, the village works, the bank, the counters and the other cards keep their size, and PgUp / PgDn read the rest"
 msgstr "Avec le texte de lecture agrandi, les chantiers du village, la banque, les comptoirs et les autres fiches gardent leur taille, et Pg préc / Pg suiv font lire la suite"
+
+#: assets/data/changelog.json
+msgid "With Reduce motion on, no ring hangs still on the Cellars' water."
+msgstr "Avec l'option « Réduire les animations », plus aucun rond ne reste figé sur l'eau des caves."
 
 #: assets/data/changelog.json
 msgid "With Reduce motion on, nothing falls or drifts and the heat haze holds still"
