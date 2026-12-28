@@ -19,6 +19,12 @@ uniform float high = 40.0;
 
 // How much of a wall shows at its very foot.
 const float WALLS = 0.8;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// Added to the screen's own colours as much shows more than added to light.
+const float ADDS = 0.6;
+#else
+const float ADDS = 1.0;
+#endif
 
 varying vec2 world_pos;
 varying vec4 strip;
@@ -40,5 +46,5 @@ void fragment() {
 		seen = texture(TEXTURE, (px + vec2(slips, 1.0 - 2.0 * out_from)) * TEXTURE_PIXEL_SIZE);
 		much = out_from < 0.5 ? 0.0 : WALLS * (1.0 - out_from / high);
 	}
-	COLOR = vec4(seen.rgb, seen.a * much * step(0.5, here.g));
+	COLOR = vec4(seen.rgb, seen.a * much * ADDS * step(0.5, here.g));
 }

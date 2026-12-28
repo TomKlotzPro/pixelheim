@@ -251,11 +251,9 @@ static func _light_lamps(view: MapView, root: Node2D) -> void:
 		flames.append(Vector2(cell * TILE) + Vector2(float(flame[0]) - 1.0, float(flame[1]) - TILE - 1.0))
 		root.add_child(Lights.make(Vector2(flames[-1].x, cell.y * TILE + TORCH_BEFORE), TORCH_REACH, Lights.FIRE, float(TORCH_ENERGY.get(look, Lights.TORCH_ENERGY)), true))
 	root.add_child(_fires(art, view.wall_torches, still))
-	if _glow_texture == null:
-		_glow_texture = Lights.glow_texture(TORCH_GLOW[0], Color(1.0, 0.72, 0.38), TORCH_GLOW[1], 4)
 	# Added onto the dark, never darkened by it, under the dungeon's own dark
 	# as much as at night.
-	root.add_child(_at_each(flames, _glow_texture, Lights.glow()))
+	root.add_child(_at_each(flames, torch_glow(), Lights.glow()))
 	if not still:
 		if _motes_texture == null:
 			var blank := Image.create(int(TORCH_MOTES.x), int(TORCH_MOTES.y), false, Image.FORMAT_RGBA8)
@@ -267,6 +265,13 @@ static func _light_lamps(view: MapView, root: Node2D) -> void:
 		var dust := _at_each(flames, _motes_texture, motes)
 		dust.position.y = MOTES_BELOW
 		root.add_child(dust)
+
+
+## The glow round a lamp's flame.
+static func torch_glow() -> Texture2D:
+	if _glow_texture == null:
+		_glow_texture = Lights.glow_texture(TORCH_GLOW[0], Color(1.0, 0.72, 0.38), TORCH_GLOW[1], 4)
+	return _glow_texture
 
 
 ## The lamps' flames over their irons (DungeonArt hangs those), one layer for

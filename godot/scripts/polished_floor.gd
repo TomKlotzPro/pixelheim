@@ -10,8 +10,14 @@ const HIGH := 40
 ## How much shows of each strip of who stands there, from the foot on.
 const GLEAMS: Array[float] = [0.62, 0.54, 0.45, 0.36, 0.27, 0.18, 0.1, 0.05]
 const EDGE := DungeonArt.EDGE * MapView.TILE
+## How much of a lamp's flame it throws back, drawn how much longer (stone is no
+## looking-glass: a light runs in it), and how much of the glow round it.
+const FLAME := 0.3
+const RUNS := 1.75
+const GLOW := 0.9
 
 var _walls: Texture2D
+var _flames: Node2D
 
 
 ## `rock`: the dungeon's walls in one picture; `work`: how it was painted
@@ -50,6 +56,34 @@ static func _feet(work: Dictionary) -> Image:
 ## The walls, told from the rest by their red.
 func _draw() -> void:
 	draw_texture(_walls, -Vector2.ONE * EDGE, Color(0, 1, 1))
+
+
+## With the lamps, once they hang.
+func _stones() -> void:
+	super()
+	if _flames == null:
+		_flames = Node2D.new()
+		# They shine by themselves, there as on the wall.
+		_flames.material = Lights.glow()
+		_flames.draw.connect(_draw_flames)
+		add_child(_flames)
+
+
+## Each lamp's flame upside down, as far out from the wall's foot as it burns
+## over it.
+func _draw_flames() -> void:
+	var art := DungeonArt.family(view.dressing["look"])
+	var about := WorldArt.about(art, "lamp")
+	var from := Rect2(about["at"][0], about["at"][1], about["at"][2], MapView.TILE)
+	for cell in view.wall_torches:
+		var under := cell + Vector2i(0, 2)
+		if String(view.dressing["flats"].get(under, "")).begins_with("carpet"):
+			continue
+		# Its picture lies a pixel out of its cell, from the one above it down.
+		var on := Rect2(Vector2(under * MapView.TILE) - Vector2(1, 0), Vector2(from.size.x, -from.size.y * RUNS))
+		_flames.draw_texture_rect_region(load(WorldArt.LIT % art), on, from, Color(1, 1, 1, FLAME))
+		var glow := DungeonLayer.torch_glow()
+		_flames.draw_texture(glow, on.position + Vector2(about["flame"][0], (from.size.y - about["flame"][1]) * RUNS) - glow.get_size() / 2.0, Color(1, 1, 1, GLOW))
 
 
 func shows(at: Vector2) -> bool:
