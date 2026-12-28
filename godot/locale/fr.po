@@ -2337,6 +2337,10 @@ msgid "A Light of Your Own"
 msgstr "Une lumière à soi"
 
 #: assets/data/changelog.json
+msgid "A Line of Light"
+msgstr "Un trait de lumière"
+
+#: assets/data/changelog.json
 msgid "A Little Night Music"
 msgstr "Une petite musique de nuit"
 
@@ -3287,6 +3291,10 @@ msgstr "Commencer"
 #: assets/data/changelog.json
 msgid "Behind a tree, a tent or a column of smoke, you see yourself in your own colours through a thin veil. A wolf lurking there shows too"
 msgstr "Derrière un arbre, une tente ou une colonne de fumée, vous vous voyez dans vos propres couleurs, sous un voile léger. Un loup tapi là se devine aussi"
+
+#: assets/data/changelog.json
+msgid "Behind a tree, a wall or a troll, you are hidden for good: a thin line of light says where you are, a red one where your foes are."
+msgstr "Derrière un arbre, un mur ou un troll, on ne vous voit vraiment plus : un fin trait de lumière dit où vous êtes, un trait rouge où sont vos ennemis."
 
 #: assets/data/changelog.json
 msgid "Behind the scenes: a new part of the game can now live in a single folder that plugs itself in, instead of touching seven shared files; the lamps are the first to move"
@@ -5237,6 +5245,10 @@ msgid "In Plain Sight"
 msgstr "Bien en vue de tous"
 
 #: assets/data/changelog.json
+msgid "In Safari, the pause menu warns you that a game left alone for a week may be forgotten."
+msgstr "Dans Safari, le menu pause vous prévient qu'une partie laissée une semaine peut être oubliée."
+
+#: assets/data/changelog.json
 msgid "In Saves from the title, E plays the hero at once, and the last one played is tagged as such"
 msgstr "Dans les sauvegardes depuis le titre, E lance le héros aussitôt, et le dernier joué est indiqué comme tel"
 
@@ -6315,6 +6327,10 @@ msgstr "Sur ordinateur, rien ne change"
 #: assets/data/changelog.json
 msgid "On a gamepad, A answers and confirms, X swings, B goes back everywhere, Y opens the pack, the D-pad walks, and LB, LT and RT cast your first three skills"
 msgstr "À la manette, A répond et confirme, X frappe, B revient en arrière partout, Y ouvre le sac, la croix directionnelle fait marcher, et LB, LT et RT lancent vos trois premières compétences"
+
+#: assets/data/changelog.json
+msgid "On a large screen the game asks up to four times less of your computer, and looks just the same."
+msgstr "Sur un grand écran, le jeu demande jusqu'à quatre fois moins à votre ordinateur, sans rien perdre de ses images."
 
 #: assets/data/changelog.json
 msgid "On a pad, the right stick turns the page of a long card, and the footer shows the pad's keys while you play with one"
@@ -9129,6 +9145,10 @@ msgid "The map shows the world as it stands: every map you've found is a page, t
 msgstr "La carte montre le monde tel qu'il est : chaque carte trouvée est une page que l'on tourne avec gauche et droite, ses routes et ses régions nommées, et le village dessiné en petit dans ses murs"
 
 #: assets/data/changelog.json
+msgid "The marks over people's heads and the arrow that shows the way are drawn anew: a stroke of the pen, a compass needle. And the key to press stays still over what it is for."
+msgstr "Les marques au-dessus des têtes et la flèche qui montre le chemin sont redessinées : un trait de plume, une aiguille de boussole. Et la touche à presser reste immobile au-dessus de ce qu'elle désigne."
+
+#: assets/data/changelog.json
 msgid "The marsh reed errand grows its reeds by the gate's road, out of sight of every camp, so a new hero no longer picks them among the wolves, and the quest arrow points only at a patch that grew today"
 msgstr "Les roseaux des marais poussent près de la route de la porte, hors de vue de tout campement, et un nouveau héros ne les cueille plus au milieu des loups ; la flèche de quête ne désigne qu'un massif poussé aujourd'hui"
 
@@ -9139,6 +9159,10 @@ msgstr "Le menu et tout le monde jouent une nouvelle musique, tirée du bundle d
 #: assets/data/changelog.json
 msgid "The menu comes up in about 4 seconds on the web instead of 8"
 msgstr "Le menu apparaît en 4 secondes environ sur le web au lieu de 8"
+
+#: assets/data/changelog.json
+msgid "The menu comes up smoothly, even the first time: the game's colours are mixed behind the loading picture, no longer in front of you."
+msgstr "Le menu arrive sans à-coups, même la première fois : les couleurs du jeu se mêlent derrière l'image de chargement, et non plus sous vos yeux."
 
 #: assets/data/changelog.json
 msgid "The menu is drawn over the Next line instead of under it"

@@ -2337,6 +2337,10 @@ msgid "A Light of Your Own"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Line of Light"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A Little Night Music"
 msgstr ""
 
@@ -3286,6 +3290,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Behind a tree, a tent or a column of smoke, you see yourself in your own colours through a thin veil. A wolf lurking there shows too"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Behind a tree, a wall or a troll, you are hidden for good: a thin line of light says where you are, a red one where your foes are."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5237,6 +5245,10 @@ msgid "In Plain Sight"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In Safari, the pause menu warns you that a game left alone for a week may be forgotten."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In Saves from the title, E plays the hero at once, and the last one played is tagged as such"
 msgstr ""
 
@@ -6314,6 +6326,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On a gamepad, A answers and confirms, X swings, B goes back everywhere, Y opens the pack, the D-pad walks, and LB, LT and RT cast your first three skills"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On a large screen the game asks up to four times less of your computer, and looks just the same."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9129,6 +9145,10 @@ msgid "The map shows the world as it stands: every map you've found is a page, t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The marks over people's heads and the arrow that shows the way are drawn anew: a stroke of the pen, a compass needle. And the key to press stays still over what it is for."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The marsh reed errand grows its reeds by the gate's road, out of sight of every camp, so a new hero no longer picks them among the wolves, and the quest arrow points only at a patch that grew today"
 msgstr ""
 
@@ -9138,6 +9158,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The menu comes up in about 4 seconds on the web instead of 8"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The menu comes up smoothly, even the first time: the game's colours are mixed behind the loading picture, no longer in front of you."
 msgstr ""
 
 #: assets/data/changelog.json
