@@ -30,10 +30,12 @@ const FACES := ["", "_b", "_c", "_b", "", "_c", "", "_b", "", "_c"]
 ## its turn: the same one is never twice on the screen.
 const TOLD := {"rampart": ["_slit", "_ivy", "_mended", "_slit", "_jackdaw", "_chalk"], "fort": ["_slit", "_crack", "_slit", "_arrows"]}
 const TELLING := 8
-## The same of a run up the screen: its walk seen from above, its two sides
-## leaning out past its cell.
-const FACES_DOWN := ["", "_b", "_c", "", "_c", "_b", "_c"]
-const TOLD_DOWN := {"rampart": ["_ivy", "_step"], "fort": ["_step", "_ivy"]}
+## A run up the screen, its walk seen from above, its two sides leaning out
+## past its cell: what its cells are in turn, more of them than a screen holds
+## and never one beside itself, held up by a buttress every sixth or so; and
+## the one against a tower's front, where no merlon stands.
+const RUN_DOWN := ["_b", "_stay", "_c", "_d", "_broken", "_b", "", "_stay", "_d", "_ivy", "_c", "", "_b", "_stay", "_d", "_mended", "_c"]
+const HEAD := "_head"
 ## What is there once in the whole world, by map and cell: the storks' nest on
 ## one of the town's corners, the cat asleep on its east wall, and the way
 ## onto its west one, where Upper Street ends: the steps by the cell their foot
@@ -71,7 +73,8 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 		if grid[cell] != "wall":
 			continue
 		var sides := mask(grid, cell)
-		out["pieces"][cell] = "%s_%d%s" % [stone, sides, _face(stone, cell, sides)]
+		var under_tower := sides == DOWN and mask(grid, cell + Vector2i.UP) in CORNERS
+		out["pieces"][cell] = "%s_%d%s" % [stone, sides, HEAD if under_tower else _face(stone, cell, sides)]
 		if sides in CORNERS:
 			out["towers"][cell] = once.get(cell, TOWER[stone])
 		elif once.has(cell):
@@ -91,17 +94,16 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 ## The face of a run's `cell`, its neighbours `sides`: plain, or one with
 ## something to say; none for a corner or an end.
 static func _face(stone: String, cell: Vector2i, sides: int) -> String:
-	if sides != ACROSS and sides != DOWN:
+	if sides == DOWN:
+		return RUN_DOWN[posmod(cell.y + cell.x * 3, RUN_DOWN.size())]
+	if sides != ACROSS:
 		return ""
-	var along := cell.x if sides == ACROSS else cell.y
-	var over := cell.y if sides == ACROSS else cell.x
-	var stretch := floori(along / float(TELLING))
+	var stretch := floori(cell.x / float(TELLING))
 	# Clear of the stretch's ends, so no two of them stand side by side.
-	if posmod(along, TELLING) == 1 + absi(hash([stretch, over])) % (TELLING - 2):
-		var told: Array = (TOLD if sides == ACROSS else TOLD_DOWN)[stone]
-		return told[posmod(stretch + over, told.size())]
-	var faces := FACES if sides == ACROSS else FACES_DOWN
-	return faces[posmod(along + over * 3, faces.size())]
+	if posmod(cell.x, TELLING) == 1 + absi(hash([stretch, cell.y])) % (TELLING - 2):
+		var told: Array = TOLD[stone]
+		return told[posmod(stretch + cell.y, told.size())]
+	return FACES[posmod(cell.x + cell.y * 3, FACES.size())]
 
 
 ## Which of `cell`'s four neighbours are wall or gate too (STEPS' bits).

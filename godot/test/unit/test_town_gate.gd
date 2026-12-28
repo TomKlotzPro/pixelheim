@@ -279,3 +279,19 @@ func test_no_ground_shows_through_an_arch() -> void:
 				if sheet.get_pixelv(front.position + Vector2i(x, y)).a8 == 0 and not (behind.has_point(under) and sheet.get_pixelv(under).a8 == 255):
 					bare += 1
 		assert_eq(bare, 0, "%s: its passage fills its arch" % gate)
+
+
+## A wall up the screen read as a ladder, one picture of it laid over and over;
+## and its merlons climbed the front of the tower it comes from.
+func test_a_run_up_the_screen_is_never_one_picture_twice() -> void:
+	for id: String in ["town", "greyhold"]:
+		var grid := MapData.load_by_id(id).grid
+		var plan := Rampart.plan(grid, id)
+		var pieces: Dictionary = plan["pieces"]
+		var runs := pieces.keys().filter(func(cell: Vector2i) -> bool: return Rampart.mask(grid, cell) == Rampart.DOWN)
+		assert_gt(runs.size(), 20, "%s: it has such runs" % id)
+		for cell: Vector2i in runs:
+			assert_true(WorldArt.has(Rampart.FAMILY, pieces[cell]), "%s is drawn" % pieces[cell])
+			assert_ne(pieces[cell], pieces.get(cell + Vector2i.DOWN, ""), "%s: %s and the next are two pictures" % [id, cell])
+			if plan["towers"].has(cell + Vector2i.UP):
+				assert_string_ends_with(pieces[cell], Rampart.HEAD, "%s: at %s, against its tower" % [id, cell])
