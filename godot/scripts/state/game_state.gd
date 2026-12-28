@@ -308,11 +308,13 @@ func free_slot() -> int:
 	return NO_SLOT if standing_in and slot == NO_SLOT else slots.room()
 
 
-## With no one in hand while a slot holds a hero (the bookmarked one deleted,
-## another brought back or pasted in), the one saved last is taken up, for the
-## title's Continue. What was to be said of the slot in hand still is.
+## The hero in hand deleted while other slots hold one (or another brought
+## back, or pasted in), the one saved last is taken up, for the title's
+## Continue. What was to be said of the slot in hand still is. Not while that
+## slot holds a save this version can't read: it keeps the bookmark, for the
+## launch that can.
 func take_up() -> void:
-	if not standing_in or slot == NO_SLOT:
+	if not standing_in or slot == NO_SLOT or not slots.is_free(slot):
 		return
 	var said := slot_note
 	if play_slot(slots.latest()) and said != "":

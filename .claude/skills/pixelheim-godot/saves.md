@@ -34,7 +34,7 @@ Read JSON with `SaveCodec.parse_json`, since Godot's own turns every integer int
 - A slot is one JSON file, `user://saves/slot_<n>.save`, written through `SaveSlots.write` alone. It reads the new file back before it replaces the old one, which it keeps as a backup.
 - Ask `SaveSlots.look(slot)["kind"]`, never whether a summary is empty. Of `empty`, `hero`, `damaged`, `newer` and `older`, only `empty` is free to take.
 - An erased hero is kept aside until another takes the slot, so the Saves screen can bring them back. `SaveSlots.room()` gives that slot last, and whoever writes there (New Game, Duplicate, Paste) asks first.
-- With no one in hand while a slot holds a hero, the title takes up the one saved last (`GameState.take_up()`), so there is always a Continue.
+- The hero in hand deleted, the title takes up the one saved last (`GameState.take_up()`), so there is a Continue while anyone is left; a slot this version can't read keeps the bookmark.
 - New heroes start from the title's New Game alone, in a free slot. The Saves screen makes none.
 - A code to copy starts with `PXH2.`. `SaveCodec.pasted(text)` reads it, or says why it can't.
 - Never change `config/custom_user_dir_name` in `project.godot`: every player would lose their heroes.

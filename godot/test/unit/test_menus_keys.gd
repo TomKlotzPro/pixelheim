@@ -1007,6 +1007,18 @@ func test_a_piece_at_its_cap_says_so_at_the_forge() -> void:
 		assert_eq(counter.status.text, entry[1])
 
 
+## The Town Hall offered "E fund it" on a work already built.
+func test_a_finished_work_asks_for_nothing() -> void:
+	var works: Array = Town.age(Town.current_age(GameState.settlement))["projects"]
+	GameState.settlement.projects.append(works[0]["id"])
+	var hall := _open(TownHallScreen.new()) as TownHallScreen
+	var row_of := func(work: Dictionary) -> int: return hall.rows.find_custom(func(row: Dictionary) -> bool: return row["project"] == work["id"])
+	hall._select(row_of.call(works[0]))
+	assert_does_not_have(_says(hall), "fund it")
+	hall._select(row_of.call(works[1]))
+	assert_has(_says(hall), "fund it", "one still to build does")
+
+
 ## A recipe's hint keeps its indent on every line it runs to.
 func test_an_indented_line_keeps_its_indent_when_it_wraps() -> void:
 	var label: Label = autofree(UiStyle.label("", 14, UiStyle.INK))

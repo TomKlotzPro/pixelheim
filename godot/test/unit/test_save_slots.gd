@@ -292,10 +292,16 @@ func test_the_hero_saved_last_is_taken_up_when_the_one_in_hand_goes() -> void:
 		state.clear_slot(slot)
 	state.take_up()
 	assert_true(state.standing_in, "none left")
+	# A save this version can't read keeps the bookmark, whoever else is there.
+	slots.restore(1)
+	_put(slots.path_for(2), "not a save")
+	var unread := _fresh_state()
+	unread.boot()
+	unread.take_up()
+	assert_eq([unread.standing_in, unread.slot], [true, 2])
 	# A harness run's hero lives in no slot, and takes up none.
 	var run := _fresh_state()
 	run.standing_in = true
-	slots.restore(3)
 	run.take_up()
 	assert_eq(run.slot, GameStateScript.NO_SLOT)
 
