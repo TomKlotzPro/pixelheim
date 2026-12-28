@@ -189,7 +189,7 @@ def town():
 
 def hopscotch(c, said, x, y):
     """Chalked by the children where the flags are broad, its middle line from (x, y) on: no line of it straight, faint where it crosses
-    a joint, a square and home coloured in, half of it gone under whoever walks through. The pebble lies where it was last thrown."""
+    a joint, a square and home coloured in, some of it gone under whoever walks through. The stick lies where it was dropped."""
     g = rng(88)
     worn, grit = noise(TALL, WIDE, 10, 77), g.random((TALL, WIDE))
     line = np.zeros((TALL, WIDE), bool)
@@ -218,11 +218,10 @@ def hopscotch(c, said, x, y):
     u, v = X - x, Y - y + (X - x) * .16
     for m, ramp, tone in (((u > 28) & (u < 38) & (np.abs(v) < 5), 'wine', 4), (np.hypot(u - 53, v) < 9.5, 'blue', 3)):
         c.fill(m & (u != 52) & slant & said['face'] & (worn > .4) & (grit > .2), ramp, tone)
-    c.fill(line & ~said['face'] & (c.c >= 0) & (worn > .34) & (grit > .25), 'plaster', 2)
-    c.fill(line & said['face'] & (worn > .24) & (grit > .06), 'plaster', 5)
-    stone_at(c, g, *at(20, 6), 2.3)
+    c.fill(line & ~said['face'] & (c.c >= 0) & (worn > .2) & (grit > .12), 'rime', 3)
+    c.fill(line & said['face'] & (worn > .14) & (grit > .06), 'plaster', 5)
     px, py = at(-7, 9)
-    c.rect(px, py + 1, px + 3, py + 1, C('earth', 2)); c.rect(px, py, px + 3, py, C('plaster', 5))
+    c.rect(px, py + 1, px + 3, py + 1, C('rime', 1)); c.rect(px, py, px + 3, py, C('plaster', 5))
 
 
 def doorstep(c, look, seed):
