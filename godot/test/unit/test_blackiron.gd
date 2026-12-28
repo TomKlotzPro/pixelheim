@@ -71,3 +71,12 @@ func test_the_plate_is_forged_from_the_seam() -> void:
 		assert_eq(recipes.size(), 1, item_id)
 		assert_true("blackiron_ore" in recipes[0]["needs"], "%s needs blackiron ore" % item_id)
 	assert_false(Economy.material_sources("blackiron_ore").is_empty())
+
+
+## The village's lawn showed at the huts' feet, bright on the ash.
+func test_the_huts_stand_on_the_valleys_ash() -> void:
+	var map := MapData.load_by_id("blackiron")
+	for cell: Vector2i in map.grid:
+		var tile: String = map.grid[cell]
+		if tile.begins_with("roof") or tile == "door_shut":
+			assert_eq(PunyTerrain.toned_as(tile, map.region_at(cell)), "ash", "%s: %s" % [cell, tile])

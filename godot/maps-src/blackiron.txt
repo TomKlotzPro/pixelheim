@@ -13,13 +13,13 @@ key ^ mountain -
 key s ash mines
 key . grass mines
 key : path mines
-key r roof_slate -
-key d door_shut -
+key r roof_slate mines
+key d door_shut mines
 key c cave mines
 key m mountain mines
 key o roof_slate mines
 key h door_shut mines
-key f roof_thatch -
+key f roof_thatch mines
 map
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
