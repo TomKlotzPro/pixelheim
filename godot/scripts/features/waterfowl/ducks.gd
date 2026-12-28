@@ -13,6 +13,11 @@ const GAPS := {"duck": 14, "duckling": 8, "drake": 17}
 const PACE := 8.0
 const HURRY := 20.0
 const SHY := 38.0
+## The circle she turns on, in pixels: turned on the spot, she swam back through
+## her young. She is there once her goal lies inside it.
+const TURN := 8.0
+## How far past their water a turn may take them.
+const LEEWAY := 5.0
 ## Seconds they stop for, and how often out of ten one of them puts its head
 ## under each second meanwhile.
 const STOPS := Vector2(3.0, 9.0)
@@ -22,6 +27,7 @@ const DIPS := 2
 var water := Rect2()
 var birds: Array[Fowl] = []
 var goal := Vector2.ZERO
+var _heading := Vector2.RIGHT
 var _behind: Array[int] = []
 ## The duck's way, a point a pixel, the newest last.
 var _way := PackedVector2Array()
@@ -49,6 +55,7 @@ func _init(who: Array, theirs: Rect2, actors: Node2D) -> void:
 	for i in behind + 1:
 		_way.append((start + along * i).round())
 	goal = _way[-1]
+	_heading = along
 	for i in birds.size():
 		birds[i].position = _way[-1 - _behind[i]]
 
@@ -66,7 +73,7 @@ func _physics_process(delta: float) -> void:
 	var fled := birds.any(func(bird: Fowl) -> bool: return bird.hero_within(SHY))
 	if fled:
 		goal = _furthest(duck.hero.global_position - duck.global_position + duck.position)
-	if duck.position != goal:
+	if duck.position.distance_to(goal) > TURN:
 		_go((HURRY if fled else PACE) * delta)
 		_wait = _dice.randf_range(STOPS.x, STOPS.y)
 		return
@@ -76,9 +83,13 @@ func _physics_process(delta: float) -> void:
 		goal = (water.position + water.size * Vector2(_dice.randf(), _dice.randf())).round()
 
 
-## All of them `far` pixels on: she to her goal, each other where she was.
+## All of them `far` pixels on: she round towards her goal, each other where she
+## was.
 func _go(far: float) -> void:
-	_swim(birds[0], goal, far)
+	var at := birds[0].position
+	_heading = _heading.rotated(clampf(_heading.angle_to(goal - at), -far / TURN, far / TURN))
+	var sea := water.grow(LEEWAY)
+	_swim(birds[0], (at + _heading * far).clamp(sea.position, sea.end), far)
 	while _way[-1].distance_to(birds[0].position) >= 1.0:
 		_way.append(_way[-1].move_toward(birds[0].position, 1.0))
 	if _way.size() > 4 * (_behind[-1] + 1):

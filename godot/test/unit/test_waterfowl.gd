@@ -19,10 +19,11 @@ func test_the_heron_has_its_feet_in_the_water() -> void:
 
 func test_the_ducks_water_is_all_water() -> void:
 	for id: String in Waterfowl.DUCKS:
-		var theirs: Rect2 = Waterfowl.DUCKS[id]
+		var cells: Rect2 = Waterfowl.DUCKS[id]
+		var theirs := Rect2(cells.position * MapView.TILE, cells.size * MapView.TILE).grow(Ducks.LEEWAY)
 		for y in 5:
 			for x in 9:
-				var at := (theirs.position + theirs.size * Vector2(x / 8.0, y / 4.0)) * MapView.TILE
+				var at := theirs.position + theirs.size * Vector2(x / 8.0, y / 4.0)
 				assert_eq(_ground(id, at), "river", "%s %s" % [id, at])
 
 
@@ -68,10 +69,16 @@ func test_the_young_swim_in_line_on_their_own_water() -> void:
 		assert_true(water.grow(0.01).has_point(fled), "never ashore")
 		ducks.goal = fled
 		for i in 900:
+			if ducks.birds[0].position.distance_to(fled) <= Ducks.TURN:
+				break
 			ducks._go(Ducks.HURRY / 60)
 			for k in range(1, ducks.birds.size()):
 				if ducks.birds[k].position.distance_to(ducks.birds[k - 1].position) > ducks._behind[k] - ducks._behind[k - 1] + 4.0:
 					fail_test("bird %d is left behind" % k)
 					return
-		assert_eq(ducks.birds[0].position, fled, "the duck is where she wanted to be")
+			for one in ducks.birds:
+				if not water.grow(Ducks.LEEWAY + 0.01).has_point(one.position):
+					fail_test("out of their water at %s" % one.position)
+					return
+		assert_lt(ducks.birds[0].position.distance_to(fled), Ducks.TURN + 0.01, "the duck is where she wanted to be")
 	pass_test("in line the whole way")
