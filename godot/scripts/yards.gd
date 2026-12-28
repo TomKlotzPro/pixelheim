@@ -75,6 +75,8 @@ const STEAD := Vector2i(76, 36)
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
 	{"art": "crate", "cell": Vector2i(35, 9), "by": ODO, "age": 1},
+	# Over a spot of the lawn whose two dark tufts looked back at you.
+	{"grows": "bush_2", "wall": true, "cell": Vector2i(34, 5), "by": ODO, "age": 1},
 	{"art": "chopping_block", "cell": Vector2i(62, 5), "by": UPPER, "age": 1},
 	{"art": "barrel", "cell": Vector2i(28, 18), "by": VEX, "age": 1},
 	{"art": "barrel_open", "cell": Vector2i(63, 18), "by": FORGE, "age": 1},
