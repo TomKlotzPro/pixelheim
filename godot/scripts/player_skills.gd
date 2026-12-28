@@ -14,6 +14,8 @@ const SKILL_COLORS := {
 }
 ## How faint the hero is while Shadowstep carries them.
 const STEP_FADE := 0.25
+## How long the ground shakes under a great skill's blow (its look's "shake").
+const SHAKE_SECONDS := 0.25
 
 var hero: Player
 var skill_ready := true
@@ -126,36 +128,58 @@ func _mend(skill: Dictionary, light: String) -> void:
 		hero.drawing.show_ailment()
 		# Said as they go, and not once a new one has landed.
 		world.messages.log_now("All ailments are purged!", func() -> bool: return ailments.kinds().is_empty())
-	var shown: bool = world.fx.skills.cast(skill, hero, [])
+	var shown: bool = not world.fx.skills.cast(skill, hero, []).is_empty()
 	world.fx.skill_flash(hero.global_position, Color(light) if shown and light != "" else Color(0.5, 1.0, 0.6), not shown)
 	world.fx.float_number(restored, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)
 
 
 ## An area skill strikes every foe in its area, not just the nearest
-## (Reach.targets). Its own strips on each, the soft glow without them, the
-## ground lit either way; they are its impact, so a blow's small one stays
-## off.
+## (Reach.targets). Its own strips on each, the soft glow without them; its
+## blow on each lands when they do (SkillFx.cast): a bolt once it has
+## crossed, a meteor once it has fallen.
 func _strike(skill: Dictionary, targets: Array, light: String) -> void:
-	var world := hero.world
 	var swing := hero.swing
-	var color: Color = SKILL_COLORS.get(skill["stat"], Color.WHITE)
-	var glow: bool = not world.fx.skills.cast(skill, hero, targets)
-	if not glow and light != "":
-		color = Color(light)
-	world.fx.skills.impacts_held = true
+	var waits: Array[float] = hero.world.fx.skills.cast(skill, hero, targets)
+	var glow := waits.is_empty()
+	var color := Color(light) if not glow and light != "" else SKILL_COLORS.get(skill["stat"], Color.WHITE) as Color
 	swing.strikes(Reach.targets.bind(skill))
-	var dealt := 0
 	# A strike that lands carries the counter-blow a last-instant roll readied.
 	var counter := not targets.is_empty() and GameClock.played() < swing.counter_until
 	if counter:
 		swing.counter_landed()
-	for foe: Node in targets:
-		var damage := roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * GameState.spoils.damage_scale() * (float(swing.craft.rules["timing"]["damage"]) if counter else 1.0))
+	var landings := {}
+	for nth in targets.size():
+		landings.get_or_add(0.0 if glow else waits[nth], []).append(targets[nth].get_instance_id())
+	for wait: float in landings:
+		var land := _land.bind(skill, landings[wait], color, glow, counter)
+		if wait > 0.0:
+			hero.after(wait, land)
+		else:
+			land.call()
+
+
+## A skill's blow on the `foes` it reaches together, by their ids: a fall or a
+## door may have freed them on its way. The ground lit where they stand; its
+## strips are its impact, so a blow's small one stays off.
+func _land(skill: Dictionary, foes: Array, color: Color, glow: bool, counter: bool) -> void:
+	var world := hero.world
+	if hero.dead:
+		return
+	world.fx.skills.impacts_held = true
+	var dealt := 0
+	for id: int in foes:
+		var foe := instance_from_id(id) as Node2D
+		if foe == null or foe.dying or foe.faded:
+			continue
+		var damage := roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * GameState.spoils.damage_scale() * (float(hero.swing.craft.rules["timing"]["damage"]) if counter else 1.0))
 		world.fx.skill_flash(foe.global_position, color, glow)
 		var had := int(foe.fighter["hp"])
 		foe.take_hit(damage, hero.global_position, skill.get("inflicts"), counter, Sound.impact_for(String(skill["name"])), counter)
 		dealt += maxi(0, had - int(foe.fighter["hp"]))
 	world.fx.skills.impacts_held = false
+	var shake := float(ItemIcons.skill_look(String(skill["name"]))["shake"])
+	if shake > 0.0:
+		world.camera_rig.shake(shake, SHAKE_SECONDS)
 	# What it dealt (or a heal restored) is the numbers over the heads: the
 	# log doesn't say it again. A draining skill gives back a share of what it
 	# took (Drain Life).
@@ -163,7 +187,7 @@ func _strike(skill: Dictionary, targets: Array, light: String) -> void:
 	if drained > 0:
 		var restored := GameState.upkeep.heal_hero(drained)
 		world.fx.float_number(restored, hero.global_position + Player.OVER, Color(0.5, 1, 0.6), false, hero)
-	swing.steal_life(dealt)
+	hero.swing.steal_life(dealt)
 
 
 ## The foes `skill` strikes among `foes` (Reach.targets).

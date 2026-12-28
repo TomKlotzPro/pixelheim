@@ -10853,6 +10853,10 @@ msgid "Behind it: a miner's lamp of solid gold."
 msgstr "Derrière elle : une lampe de mineur en or massif."
 
 #: assets/data/combat.json
+msgid "Bell of Judgement"
+msgstr "Cloche du jugement"
+
+#: assets/data/combat.json
 msgid "Berserk costs only 4 HP."
 msgstr "Furie ne coûte que 4 PV."
 
@@ -12217,6 +12221,14 @@ msgid "The artery, found."
 msgstr "L'artère, trouvée."
 
 #: assets/data/combat.json
+msgid "The bell tolls and the light decides."
+msgstr "La cloche sonne et la lumière tranche."
+
+#: assets/data/combat.json
+msgid "The bell tolls and the light decides: huge INT damage."
+msgstr "La cloche sonne et la lumière tranche : d'énormes dégâts d'INT."
+
+#: assets/data/combat.json
 msgid "The bench is a battlement. +16% crit, +20% gold."
 msgstr "Le prétoire est un rempart. +16 % de critique, +20 % d'or."
 
@@ -12315,14 +12327,6 @@ msgstr "La dernière affaire qu'on jugera jamais."
 #: assets/data/combat.json
 msgid "The law grew hands. +20% crit, +30% gold, +2 DEF."
 msgstr "La loi s'est donné des mains. +20 % de critique, +30 % d'or, +2 DEF."
-
-#: assets/data/combat.json
-msgid "The light decides."
-msgstr "La lumière tranche."
-
-#: assets/data/combat.json
-msgid "The light decides: huge INT damage."
-msgstr "La lumière tranche : d'énormes dégâts d'INT."
 
 #: assets/data/combat.json
 msgid "The marsh-cutters are singing again. Someone has set a candle at the edge of the bog for the Drowned Knight."

@@ -5,14 +5,16 @@ A family is a script beside this one, spells_<family>.py, with SPELLS: a name, a
 
     SPELLS = {'fireball': {'frames': [cel, cel...], 'fps': 14, 'loop': True, 'glow': True, 'at': [16, 20]}}
 
-- frames: cels all one size (even, 48 x 48 at most), transparent where there is nothing; the last ones thin out to nothing
-  when it does not loop.
+- frames: cels all one size (even, 48 x 48 at most, BIG for a great skill's), transparent where there is nothing; the last
+  ones thin out to nothing when it does not loop.
 - at: the point of the frame that stands on the fighter's body (the middle of the chest), or, for what flies, its own heart.
   What flies is drawn pointing up: the game turns it by quarter turns.
 - ground: for what stands on the ground (a spike, a fire): how many px under `at` it touches it; the game sets that line at the
   fighter's feet, a great foe's too.
 - way: for what is drawn striking to the right. 'side': the game mirrors it for a blow that goes left; 'turn': it turns it by
   quarters too, for one that goes up or down.
+- strikes: the frame its blow lands on, for what takes its time (0 if it says nothing).
+- from: for what falls from the sky, where it comes from, px from where it lands, for a blow that goes right.
 - glow: the frames are added onto the world as light (a dark pixel adds nothing: no outline); else they are laid as they are.
 
     python spells.py proof OUT.png spells_fire [name...]    # every frame x4 on grass, on night and on snow
@@ -29,6 +31,8 @@ from PIL import Image, ImageDraw
 from kit import Cel, WORLD, big, save
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+BIG = (96, 144)
+WIDE = 1024  # of the sheet
 GROUNDS = {'grass': (98, 163, 74), 'night': (30, 44, 74), 'snow': (222, 232, 240)}
 
 
@@ -42,7 +46,8 @@ def checked(name, spell):
     first = spell['frames'][0]
     for cel in spell['frames']:
         assert (cel.w, cel.h) == (first.w, first.h), name + ': a frame of another size'
-        assert cel.w % 2 == 0 and cel.h % 2 == 0 and cel.w <= 48 and cel.h <= 48, name + ': even, and 48 x 48 at most'
+        assert cel.w % 2 == 0 and cel.h % 2 == 0 and cel.w <= BIG[0] and cel.h <= BIG[1], name + ': even, and %d x %d at most' % BIG
+    assert first.w * len(spell['frames']) <= WIDE, name + ': wider than the sheet'
     assert 2 <= len(spell['frames']) <= 16, name + ': 2 to 16 frames'
     return first
 
@@ -95,10 +100,10 @@ def pack():
     for name, spell in sorted(everything.items(), key=lambda one: (-one[1]['frames'][0].h, one[0])):
         first = checked(name, spell)
         wide = first.w * len(spell['frames'])
-        if x and x + wide > 1024:
+        if x and x + wide > WIDE:
             x, y, row = 0, y + row, 0
         placed += [(cel, x + i * first.w, y) for i, cel in enumerate(spell['frames'])]
-        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way') if k in spell}}
+        told[name] = {'cell': [x, y, first.w, first.h], 'frames': len(spell['frames']), 'fps': spell['fps'], 'loop': spell.get('loop', False), 'glow': spell.get('glow', False), 'at': spell.get('at', [first.w // 2, first.h // 2]), **{k: spell[k] for k in ('ground', 'way', 'strikes', 'from') if k in spell}}
         x, row = x + wide, max(row, first.h)
     whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
     for cel, px, py in placed:

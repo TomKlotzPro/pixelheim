@@ -10853,6 +10853,10 @@ msgid "Behind it: a miner's lamp of solid gold."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Bell of Judgement"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Berserk costs only 4 HP."
 msgstr ""
 
@@ -12217,6 +12221,14 @@ msgid "The artery, found."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The bell tolls and the light decides."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The bell tolls and the light decides: huge INT damage."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The bench is a battlement. +16% crit, +20% gold."
 msgstr ""
 
@@ -12314,14 +12326,6 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "The law grew hands. +20% crit, +30% gold, +2 DEF."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "The light decides."
-msgstr ""
-
-#: assets/data/combat.json
-msgid "The light decides: huge INT damage."
 msgstr ""
 
 #: assets/data/combat.json

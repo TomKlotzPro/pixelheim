@@ -1,7 +1,12 @@
 extends GutTest
 ## Each skill's own strips (PIX-396): every skill in the catalogue plays
-## strips the Puny Skills pack has, the weapons and the blows theirs, and a
-## bolt lands in the blow's time.
+## strips of our own hand, the weapons and the blows theirs, and a blow lands
+## when its picture does.
+
+## What reaches the foe, and goes round without an end while it does.
+const GOING := ["fly", "fall", "wave"]
+## What plays once, where it is.
+const LANDING := ["hit", "land", "round", "self"]
 
 
 ## Every skill a hero can cast: each role's actives, every path's signature.
@@ -51,9 +56,13 @@ func test_every_skill_plays_strips_of_ours() -> void:
 		if skill["kind"] == "heal":
 			_assert_strip(look["self"], false, skill["name"])
 			continue
-		_assert_strip(look["hit"], false, skill["name"])
-		if look["fly"] != "":
-			_assert_strip(look["fly"], true, skill["name"])
+		for part: String in GOING + LANDING:
+			if look[part] != "":
+				_assert_strip(look[part], part in GOING, skill["name"])
+		if look["fall"] != "":
+			assert_true(ItemIcons.spell(look["fall"]).has("from"), "%s falls from somewhere" % skill["name"])
+		if int(look["many"]) > 1 or look["wave"] != "":
+			assert_ne(look["land"], "", "%s: the others land too" % skill["name"])
 
 
 func test_the_weapons_and_the_blows_have_theirs() -> void:
@@ -67,39 +76,82 @@ func test_the_weapons_and_the_blows_have_theirs() -> void:
 		_assert_strip(blow["lands"], false, "a finisher")
 
 
-## A skill that reaches from afar is seen crossing the gap (PIX-410): it
-## flies something to its foe unless its blow falls from the sky; a melee
-## one flies nothing.
+## A skill that reaches from afar is seen crossing the gap (PIX-410): it flies
+## something to its foe, drops something on them or rolls a wall at them,
+## unless its blow opens where they stand, from the sky or the ground; one up
+## close does none of these. None does two at once.
 func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
-	const SKY := ["thunder", "divine_sword"]
+	const THERE := ["lash", "storm_lash", "heaven_bolt", "divine_sword", "bell", "light_hammer", "dawn", "noon", "ignite", "inferno", "supernova", "frost_nova", "soul_rend", "rot", "harvest", "tomb_spears", "bone_cage", "bloom"]
 	for skill: Dictionary in _catalogue():
 		if skill["kind"] != "damage":
 			continue
 		var look := ItemIcons.skill_look(skill["name"])
+		var ways := GOING.filter(func(part: String) -> bool: return look[part] != "")
+		assert_lt(ways.size(), 2, "%s reaches its foe one way" % skill["name"])
 		if skill["reach"] == "ranged":
-			assert_true(look["fly"] != "" or look["hit"] in SKY, "%s flies to its foe or falls from the sky" % skill["name"])
+			assert_true(ways.size() == 1 or look["hit"] in THERE, "%s crosses to its foe or opens where they stand" % skill["name"])
 		elif skill["reach"] in ["melee", "sweep"]:
-			assert_eq(look["fly"], "", "%s is a blow up close" % skill["name"])
+			assert_eq(ways, [], "%s is a blow up close" % skill["name"])
 
 
-## What flies goes round without an end, what lands goes out: none does both.
+## What crosses goes round without an end, what lands goes out: none does both.
 func test_no_strip_both_flies_and_lands() -> void:
-	var flown: Array[String] = []
+	var flown: Array[String] = [ItemIcons.shot("bow"), ItemIcons.shot("staff")]
 	var landed: Array[String] = [ItemIcons.impact(), ItemIcons.impact(true), ItemIcons.lands("staff"), "thud"]
 	for skill: Dictionary in _catalogue():
 		var look := ItemIcons.skill_look(skill["name"])
-		if look["fly"] != "":
-			flown.append(look["fly"])
-		landed.append_array([look["hit"], look["self"]])
-	flown.append_array([ItemIcons.shot("bow"), ItemIcons.shot("staff")])
+		flown.append_array(GOING.map(func(part: String) -> String: return look[part]).filter(func(strip: String) -> bool: return strip != ""))
+		landed.append_array(LANDING.map(func(part: String) -> String: return look[part]))
 	for strip in flown:
 		assert_false(strip in landed, "%s both flies and lands" % strip)
+
+
+## A blow lands with its picture: at once for a cut, once the bolt has
+## crossed, the rock has fallen, the wall has come as far or the ring has
+## opened, and at the frame the strip strikes on.
+func test_a_blow_lands_when_its_picture_does() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var hero: Player = add_child_autofree(preload("res://test/bare_hero.gd").new())
+	var near: Node2D = add_child_autofree(Node2D.new())
+	var far: Node2D = add_child_autofree(Node2D.new())
+	near.position = hero.position + Vector2(22, 0)
+	far.position = hero.position + Vector2(66, 0)
+	var strikes := func(strip: String) -> float: return float(ItemIcons.spell(strip)["strikes"]) / float(ItemIcons.spell(strip)["fps"])
+	for one: Array in [
+		["Power Strike", [0.0, 0.0]],
+		["Fireball", [SkillFx.FLIGHT, SkillFx.FLIGHT]],
+		["Radiant Hammer", [strikes.call("light_hammer"), strikes.call("light_hammer")]],
+		["Holy Nova", [strikes.call("light_nova"), strikes.call("light_nova")]],
+		["Rain of Arrows", [SkillFx.FALL + SkillFx.SHOWER / 2.0, SkillFx.FALL + SkillFx.SHOWER / 2.0]],
+		["Flame Wave", [22.0 / SkillFx.ROLL, 66.0 / SkillFx.ROLL]],
+	]:
+		var waits := fx.cast({"name": one[0], "kind": "damage"}, hero, [near, far])
+		assert_eq(waits.size(), 2, one[0])
+		for nth in waits.size():
+			assert_almost_eq(waits[nth], float(one[1][nth]), 0.0001, "%s, foe %d" % [one[0], nth])
+
+
+## What falls on a foe gone before it lands still lands, where they stood.
+func test_a_rock_falls_where_its_foe_stood() -> void:
+	var fx: SkillFx = add_child_autofree(SkillFx.new())
+	var foe := Node2D.new()
+	add_child(foe)
+	foe.position = Vector2(48, 16)
+	fx.cast({"name": "Meteor", "kind": "damage"}, add_child_autofree(preload("res://test/bare_hero.gd").new()), [foe])
+	var rock: AnimatedSprite2D = fx._pool[0]
+	var from: Array = ItemIcons.spell("meteor")["from"]
+	assert_eq(rock.position, (Vector2(48, 16) + Vector2(from[0], from[1]) + SkillFx.ON_BODY).round(), "from high up on one side")
+	foe.free()
+	var fall: Tween = rock.get_meta("tween")
+	fall.pause()
+	fall.custom_step(SkillFx.FALL + 0.001)
+	assert_eq(fx._pool.filter(func(one: AnimatedSprite2D) -> bool: return one.visible).size(), 1, "the crater, and the rock gone")
+	assert_eq(fx.asked, ["meteor", "meteor_burst"] as Array[String])
 
 
 ## The bolt reaches its foe in the blow's time - where the foe is by then -
 ## turned a quarter to fly right, then goes back to the pool.
 func test_a_bolt_lands_in_the_blows_time() -> void:
-	assert_true(SkillFx.FLIGHT <= Juice.FLASH_SECONDS, "a skill's bolt lands while its foe still flashes from the blow")
 	assert_gt(int(PlayerSwing.STRIKE_FRAMES["bow"][0]), 0, "the bow has a frame to fly its arrow in")
 	var fx: SkillFx = add_child_autofree(SkillFx.new())
 	var sprite := AnimatedSprite2D.new()
@@ -135,7 +187,7 @@ func test_a_strip_goes_the_way_the_blow_goes() -> void:
 		["impact", Vector2(-20, 3), -1.0, 0.0],
 		["impact", Vector2(-2, 20), 1.0, PI / 2.0],
 		["impact", Vector2(2, -20), 1.0, -PI / 2.0],
-		["thunder", Vector2(-20, 3), 1.0, 0.0],
+		["dawn", Vector2(-20, 3), 1.0, 0.0],
 	]:
 		var sprite := fx.play(one[0], foe, Vector2.ZERO, 1.0, one[1])
 		assert_eq(sprite.scale.x, one[2], "%s for a blow that goes %s" % [one[0], one[1]])
@@ -178,7 +230,7 @@ func test_held_impacts_and_reduced_motion() -> void:
 	var was: bool = GameState.settings.reduce_motion
 	GameState.settings.reduce_motion = true
 	var hero: Player = add_child_autofree(preload("res://test/bare_hero.gd").new())
-	assert_false(fx.cast({"name": "Mend", "kind": "heal"}, hero, []), "still: nothing drawn")
+	assert_true(fx.cast({"name": "Mend", "kind": "heal"}, hero, []).is_empty(), "still: nothing drawn")
 	assert_null(fx.play("impact", hero))
 	GameState.settings.reduce_motion = was
 	assert_eq(fx.asked, ["vitality_heal"] as Array[String])

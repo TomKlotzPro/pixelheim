@@ -3,24 +3,40 @@ extends Node2D
 ## areas: combat
 ## Each skill's own look and the weapons' (PIX-396), in strips of our own hand
 ## (tools/hand/spells.py), as skill_look.json maps them: a skill plays its
-## theme's - a bolt flying from the hero to each foe it strikes and what lands
-## on it, or what rises round the hero for a heal - the bow looses an arrow,
-## the staff a small bolt, and every landed blow plays a small impact. Drawn
-## at 1x on the world's pixel grid (a quarter turn at most, whole pixels),
-## glows added as light, from a pool of sprites. Nothing is drawn with motion
-## reduced: callers keep their soft glow then. A child of WorldFx.
+## own or its theme's - a bolt flying from the hero to each foe it strikes,
+## something falling on it from the sky, a wall rolling over the ground, a ring
+## opening round the hero, and what lands on the foe, or what rises round the
+## hero for a heal - the bow looses an arrow, the staff a small bolt, and every
+## landed blow plays a small impact. Drawn at 1x on the world's pixel grid (a
+## quarter turn at most, whole pixels), glows added as light, from a pool of
+## sprites. Nothing is drawn with motion reduced: callers keep their soft glow
+## then. A child of WorldFx.
 
 ## Sprites kept for a busy fight's bolts and blows; past them the oldest is
 ## taken back.
-const POOL := 24
+const POOL := 48
 ## Where on the hero a strip plays: their chest, as the middle of a foe's own
 ## body (_on).
 const ON_BODY := Vector2(0, -4)
+const ON_GROUND := Vector2(0, FigureArt.GROUND)
 const Z := 6
-## A skill's blow lands as it's cast (PlayerSkills.cast deals it at once): its
-## bolt crosses in the white flash the blow gives the foe, so it reaches the
-## foe while the foe still flashes.
-const FLIGHT := Juice.FLASH_SECONDS
+## How long a skill's bolt takes to cross to its foe: its blow lands with it.
+const FLIGHT := 0.15
+## How long what falls from the sky takes to fall; how long a shower of it
+## lasts, the one meant for the foe at the middle of it, and how far round
+## the foe the others come down, px.
+const FALL := 0.36
+const SHOWER := 0.4
+const SHOWER_WIDE := 36.0
+## How dark the ground is under a great thing about to land.
+const FALL_SHADE := 0.4
+## A wall that rolls over the ground: how fast, px a second, how far it goes
+## past the last foe, how wide it opens either side of its way (radians) and
+## of how many pieces.
+const ROLL := 220.0
+const ROLL_PAST := 20.0
+const ROLL_OPEN := 0.7
+const ROLL_PIECES := 11
 ## The impact sits under the blow's flash, knockback and stop.
 const IMPACT_ALPHA := 0.8
 ## On the hero it is fainter still (PIX-497: with their own flash and blink
@@ -40,23 +56,138 @@ var _pool: Array[AnimatedSprite2D] = []
 var _oldest := 0
 
 
-## A skill's strips as it's cast: round the hero for a heal; for a blow, its
-## bolt to each foe struck then what lands on it (on the foe at once without
-## a bolt). False when nothing could be drawn.
-func cast(skill: Dictionary, hero: Player, targets: Array) -> bool:
+func _init() -> void:
+	# A wall's near pieces over its far ones.
+	y_sort_enabled = true
+
+
+## A skill's strips as it's cast (skill_look.json says which), and how long its
+## blow takes to land on each of `targets`: once its bolt has crossed, what
+## falls has fallen, the wall has rolled as far as them or the ring round the
+## hero opened, and what plays on them has come to the frame it strikes on.
+## Nothing when nothing could be drawn.
+func cast(skill: Dictionary, hero: Player, targets: Array) -> Array[float]:
 	var look := ItemIcons.skill_look(String(skill["name"]))
+	var waits: Array[float] = []
 	if skill["kind"] == "heal":
 		_note(look["self"])
-		return play(look["self"], hero) != null
-	_note(look["fly"])
-	_note(look["hit"])
-	var shown := false
+		if play(look["self"], hero) != null:
+			waits.append(0.0)
+		return waits
+	for part: String in ["round", "fly", "fall", "wave", "hit"]:
+		_note(look[part])
+	if GameState.settings.reduce_motion:
+		return waits
+	play(look["round"], hero)
+	var at := hero.global_position
+	if look["wave"] != "" and not targets.is_empty():
+		_roll(look["wave"], look["land"], at, targets)
 	for foe: Node2D in targets:
-		if look["fly"] != "":
-			shown = fly(look["fly"], hero.global_position, foe, foe.global_position, FLIGHT, look["hit"]) or shown
+		var way := foe.global_position - at
+		var wait := _strikes(look["round"])
+		if look["fall"] != "":
+			wait = FALL + (SHOWER / 2.0 if int(look["many"]) > 1 else 0.0)
+			_shower(look, foe, way)
+		elif look["fly"] != "":
+			wait = FLIGHT
+			fly(look["fly"], at, foe, foe.global_position, FLIGHT, look["hit"])
 		else:
-			shown = play(look["hit"], foe, Vector2.ZERO, 1.0, foe.global_position - hero.global_position) != null or shown
-	return shown
+			wait += way.length() / ROLL if look["wave"] != "" else 0.0
+			_later(wait, _play_on.bind(look["hit"], _id(foe), foe.global_position, way))
+		waits.append(wait + _strikes(look["hit"]))
+	return waits
+
+
+## How long a strip plays before it comes to the frame its blow lands on.
+static func _strikes(strip: String) -> float:
+	var told := ItemIcons.spell(strip)
+	return float(told["strikes"]) / float(told["fps"]) if told.has("strikes") else 0.0
+
+
+## `act` in `seconds`, or now.
+func _later(seconds: float, act: Callable) -> void:
+	if seconds > 0.0:
+		create_tween().tween_callback(act).set_delay(seconds)
+	else:
+		act.call()
+
+
+## What lands on a foe known by its id: on the ground where it stood, if it
+## has gone since.
+func _play_on(strip: String, foe: int, end: Vector2, way: Vector2) -> void:
+	play(strip, instance_from_id(foe) as Node2D, end, 1.0, way)
+
+
+## What falls on `foe`: one of it, or `many`, the others round the foe and
+## each with a landing of its own (its "land"), but on no wall or water.
+func _shower(look: Dictionary, foe: Node2D, way: Vector2) -> void:
+	var many := int(look["many"])
+	var middle := foe.global_position
+	_later(SHOWER / 2.0 if many > 1 else 0.0, _fall.bind(look["fall"], _id(foe), middle, way, look["hit"]))
+	if many < 2:
+		_shade(middle)
+	for nth in range(1, many):
+		var spot := middle + Vector2.from_angle(nth * 2.4) * SHOWER_WIDE * sqrt(float(nth) / many)
+		if _open(spot):
+			_later(SHOWER * nth / many, _fall.bind(look["fall"], 0, spot, way, look["land"]))
+
+
+## One thing falling on `foe` (by its id, 0 for none: on the ground at `end`),
+## from where its drawing says it comes (its "from"), the other side for a
+## blow that goes left.
+func _fall(strip: String, foe: int, end: Vector2, way: Vector2, hit: String) -> void:
+	var from: Array = ItemIcons.spell(strip)["from"]
+	var side := -1.0 if way.x < 0.0 else 1.0
+	var sprite := _take(strip, _frames(strip, true))
+	_flight(sprite, end + Vector2(float(from[0]) * side, float(from[1])), instance_from_id(foe) as Node2D, end, FALL, hit, ON_BODY if foe != 0 else ON_GROUND)
+	sprite.rotation = 0.0
+	sprite.scale.x = side
+
+
+## The ground darkening where a great thing is about to land, under everyone.
+func _shade(at: Vector2) -> void:
+	var fx := get_parent() as WorldFx
+	if fx == null or fx.world == null:
+		return
+	var shade := AnimatedSprite2D.new()
+	shade.sprite_frames = ItemIcons.effect("falling_shade", false)
+	shade.offset = ItemIcons.effect_off("falling_shade")
+	shade.modulate.a = FALL_SHADE
+	shade.speed_scale = shade.sprite_frames.get_frame_count("default") / (shade.sprite_frames.get_animation_speed("default") * FALL)
+	shade.animation_finished.connect(shade.queue_free)
+	Telegraph.under_actors(fx.world, shade)
+	shade.global_position = at + Vector2(0, FigureArt.GROUND)
+	shade.play()
+
+
+## A wall rolling out from `from` over the ground, wide enough for every one of
+## `targets`: each piece as far as the way is open, then its end (`land`).
+func _roll(strip: String, land: String, from: Vector2, targets: Array) -> void:
+	var ahead := from.direction_to(targets[0].global_position)
+	var far := 0.0
+	var opens := ROLL_OPEN
+	for foe: Node2D in targets:
+		far = maxf(far, from.distance_to(foe.global_position) + ROLL_PAST)
+		opens = maxf(opens, absf(ahead.angle_to(foe.global_position - from)) + 0.2)
+	for nth in ROLL_PIECES:
+		var along := ahead.rotated(lerpf(-opens, opens, float(nth) / (ROLL_PIECES - 1)))
+		var goes := 0.0
+		while goes < far and _open(from + along * (goes + 8.0)):
+			goes += 8.0
+		if goes < 16.0:
+			continue
+		var end := from + along * goes
+		var sprite := _take(strip, _frames(strip, true))
+		var frame := nth * 3 % sprite.sprite_frames.get_frame_count("default")
+		_flight(sprite, from + along * 8.0, null, end, goes / ROLL, land, _on(null, strip))
+		sprite.rotation = 0.0
+		sprite.frame = frame
+
+
+## Whether something can come down there: open ground, as far as is known.
+func _open(spot: Vector2) -> bool:
+	var fx := get_parent() as WorldFx
+	return fx == null or fx.world == null or fx.world.map == null or fx.world.map.is_walkable(Packs.cell_of(spot))
 
 
 ## The weapon's own (skill_look.json's swings: the bow's arrow, the staff's bolt)
@@ -139,12 +270,13 @@ func fly(strip: String, from: Vector2, target: Node2D, end: Vector2, seconds: fl
 	return true
 
 
-## The flight itself (the test flies a sprite of its own).
-func _flight(sprite: AnimatedSprite2D, from: Vector2, target: Node2D, end: Vector2, seconds: float, hit := "") -> void:
+## The flight itself (the test flies a sprite of its own), `high` over the
+## ground.
+func _flight(sprite: AnimatedSprite2D, from: Vector2, target: Node2D, end: Vector2, seconds: float, hit := "", high := ON_BODY) -> void:
 	var goal := _goal(target, end)
 	var aimed := _id(target)
 	sprite.rotation = snappedf((goal.call() - from).angle() + PI / 2.0, PI / 2.0)
-	var path := func(t: float) -> void: sprite.position = (from.lerp(goal.call(), t) + ON_BODY).round()
+	var path := func(t: float) -> void: sprite.position = (from.lerp(goal.call(), t) + high).round()
 	path.call(0.0)
 	sprite.play()
 	var tween := sprite.create_tween()
