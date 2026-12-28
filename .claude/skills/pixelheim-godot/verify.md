@@ -32,7 +32,7 @@ godot/tools/shot.sh --lang fr --map town night --shot /tmp/town.png  # a picture
 
 - **Leave the others some room**: `J=3` before `gut.sh`, `-j 3` after `flows.sh`.
 - **Trust `gut.sh`, not a bare GUT**: GUT skips a file that doesn't parse and still exits 0. `gut.sh` fails on it.
-- **A picture goes through `shot.sh` alone.** It opens in the background, without sound. Any other windowed run comes up over the person's work, and a hook refuses it.
+- **A picture goes through `shot.sh` alone** (or `shots.py`, many at once). On a Mac it has no window at all and no sound (`windowless.py`: the game run as the editor holds one). Any other windowed run comes up over the person's work, and a hook refuses it.
 - **Where the output is kept**: `godot/flows/gut/<n>.txt` for the unit tests, `godot/flows/runs/<name>/` for a flow, `godot/flows/boot/<name>/` for a boot, `godot/flows/check/` for each step of `check.sh`.
 - `check.sh full` is all that CI runs without a window. It is for the day CI is down.
 
