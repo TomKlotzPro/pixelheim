@@ -6,6 +6,7 @@ extends GutTest
 ## The hamlet's own pieces are scenery: a feature answers for one of its own.
 
 const BareWorld := preload("res://test/bare_world.gd")
+const BareHero := preload("res://test/bare_hero.gd")
 
 ## What no row takes, as the maps name it.
 const LEFT_ALONE: Array[String] = [
@@ -45,6 +46,7 @@ func _stand(map_id: String, full: bool) -> World:
 			Routes.tally(GameState.post, place, "bram", Routes.station_at(place) if not Routes.station(place).is_empty() else Routes.signs_at(place))
 		Routes.raise_signs(GameState.post)
 	var world: World = BareWorld.new()
+	world.player = BareHero.new()
 	world.map = MapData.load_tiered(map_id, Town.done_projects(settlement), 3 if full else 1)
 	world.view = MapView.new(world.map, null)
 	world.view.plan(world.map.spawn)
@@ -121,3 +123,48 @@ func test_every_kind_of_thing_on_the_maps_has_its_row() -> void:
 	assert_eq(kinds.keys().filter(func(kind: String) -> bool: return not kinds[kind] and kind not in LEFT_ALONE), [], "a row in Things.rows, or its name in LEFT_ALONE")
 	assert_eq(LEFT_ALONE.filter(func(kind: String) -> bool: return not kinds.has(kind)), [], "still on the maps")
 	assert_eq((autofree(Things.new()) as Things).rows.keys().filter(func(row: StringName) -> bool: return not rows.has(row)), [], "each row is met on some map")
+
+
+## The Hollow King's coffers were read where his things go back.
+func test_a_hero_with_both_hands_full_takes_nothing() -> void:
+	var world := _stand("vault_5", false)
+	var things := world.interaction.things
+	assert_eq(things.takes(Vector2i(49, 13)), &"note")
+	world.player.carrying = autofree(Node2D.new())
+	assert_eq(things.takes(Vector2i(49, 13)), &"")
+	world.free()
+
+
+class HeldFoes extends Foes:
+	var boss: Node = null
+
+	func boss_hunting() -> Node:
+		return boss
+
+
+class HeardMessages extends Messages:
+	var said: Array[String] = []
+
+	func flash(text: String, _then := Callable()) -> void:
+		said.append(text)
+
+
+class Guardian extends Node:
+	var fighter := {"name": "Grimshade"}
+
+
+## Roll after roll of a guardian's fight ended on his stair: it asked, and
+## refused the yes.
+func test_a_stair_asks_nothing_while_a_boss_hunts() -> void:
+	var world := _stand("vault_2", false)
+	world.foes = HeldFoes.new()
+	world.messages = HeardMessages.new()
+	world.departure = Departure.new()
+	world.departure.world = world
+	(world.foes as HeldFoes).boss = autofree(Guardian.new())
+	var stair: Vector2i = world.map.portals.keys().filter(func(cell: Vector2i) -> bool: return Ways.asks(world.map, cell))[0]
+	for i in 3:
+		world.interaction.things.ask_down(stair)
+	assert_eq((world.messages as HeardMessages).said, ["Grimshade bars your way: no leaving until the fight is over."] as Array[String], "said once")
+	assert_eq(world.find_children("*", "", true, false).filter(func(node: Node) -> bool: return node.get("on_choice") != null), [], "and nothing asked")
+	world.free()
