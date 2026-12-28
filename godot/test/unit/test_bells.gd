@@ -460,6 +460,9 @@ func test_the_dawn_and_the_collar_are_scenes_with_the_plans_words() -> void:
 	var dawn: Array = Cutscene.scenes()[Bells.dawn_id()]
 	var collar: Array = Cutscene.scenes()[Bells.collar_id()]
 	assert_eq([dawn[0]["stage"], dawn[0]["map"]], ["world", "town"], "on the square itself")
+	for step: Dictionary in dawn:
+		if step.get("name", "") == "fafnyr":
+			assert_true(step.get("last", false), "he fell in the fight: here he only lies, one fall and not two")
 	var said := func(scene: Array) -> String:
 		return "\n".join(scene.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption").map(func(step: Dictionary) -> String: return step["text"]))
 	assert_string_contains(said.call(dawn), "The cat looks at the dragon, then at you, then away. The verdict is in.")

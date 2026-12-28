@@ -21177,8 +21177,8 @@ msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
 msgstr "Fafnyr est allongé au soleil sur le sommet, libre, et entrouvre un œil en vous voyant."
 
 #: assets/data/story.json
-msgid "Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
-msgstr "Fafnyr s'affaisse sur la place, à bout de forces, et le collier le tire : vers le nord, toujours vers le nord."
+msgid "Fafnyr lies on the square, spent, and the collar drags at him: north, always north."
+msgstr "Fafnyr est couché sur la place, à bout de forces, et le collier le tire : vers le nord, toujours vers le nord."
 
 #: assets/data/story.json
 msgid "Fafnyr, overhead"
