@@ -520,9 +520,10 @@ func _draw_own() -> void:
 	var alive := _kind() == SaveSlots.HERO
 	if alive:
 		var role: String = slot["roleId"]
-		_own.add_child(sky(false))
+		var grown: bool = slot["level"] >= marks["grown_from"]
+		_own.add_child(sky(false, grown))
 		_own.add_child(Book.piece("first/turf_" + role))
-		_own.add_child(Book.piece("first/%s_%s" % ["grown" if slot["level"] >= marks["grown_from"] else "young", role]))
+		_own.add_child(Book.piece("first/%s_%s" % ["grown" if grown else "young", role]))
 		stand(_own, _clad(slot))
 		_own.add_child(animal(role, Vector2(marks["animal"][0], marks["animal"][1])))
 	elif not kept.is_empty():
@@ -683,18 +684,20 @@ func _portrait(slot: Dictionary, corner: Vector2) -> Control:
 		under = [shadow, out]
 	else:
 		under = [_faintly(out)]
+	var worn := _clad(slot if alive else kept)
 	for on in under:
-		for layer in HeroDoll.layers(_clad(slot if alive else kept)):
+		for layer in HeroDoll.layers(worn):
 			var at: Array = Book.doc()["small_hero"][layer["name"]]
-			var piece := Book.drawn(Book.texture("first/hero/" + layer["name"]), Vector2(at[0] + mark["hero"][0], at[1] + mark["hero"][1]))
+			var art := HeroDoll.own(Book.texture("first/hero/" + layer["name"]), layer["name"], worn, Book.doc()["small_dyes"])
+			var piece := Book.drawn(art, Vector2(at[0] + mark["hero"][0], at[1] + mark["hero"][1]))
 			piece.modulate = layer["tint"]
 			on.add_child(piece)
 	return out
 
 
-## What the hero of `slot` wears, and whose clothes those are.
+## What the hero of `slot` wears, whose clothes those are, and their look.
 static func _clad(slot: Dictionary) -> Dictionary:
-	return Figures.clad(slot.get("roleId", ""), slot.get("worn", {}))
+	return Figures.clad(slot.get("roleId", ""), slot.get("worn", {}), slot.get("look", {}))
 
 
 ## Why no one can be played from a page.

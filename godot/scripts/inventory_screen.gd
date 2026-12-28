@@ -153,12 +153,13 @@ func _show_choice() -> void:
 
 ## The hero in what they wear, the chosen piece tried on over it.
 func _dress() -> void:
-	var worn := Figures.clad(GameState.hero.role_id, GameState.pack.worn_items())
+	var trying := {}
 	var row: Dictionary = rows[selected] if not rows.is_empty() else {}
 	if row.has("piece"):
 		var slot := String(Catalog.item(row["item_id"]).get("slot", ""))
 		if slot != "":
-			worn = worn.merged({slot: row["item_id"]}, true)
+			trying[slot] = row["item_id"]
+	var worn := GameState.upkeep.hero_clad(trying)
 	var layers := HeroDoll.layers(worn)
 	if layers != _wears:
 		_wears = layers

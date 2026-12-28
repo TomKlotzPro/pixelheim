@@ -13,6 +13,10 @@ shader_type canvas_item;
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
+// A lit leaf: a texel lighter than one a little over it, the top of a clump
+// before the shade behind it.
+#define TREE_LUMA(dy) dot(texelFetch(TEXTURE, ivec2(corner + clamp(at + vec2(0.0, dy), vec2(0.0), last)), 0).rgb, vec3(0.3, 0.59, 0.11))
+#define SEEN_LEAF (!still && TREE_LUMA(0.0) - min(min(TREE_LUMA(-1.0), TREE_LUMA(-2.0)), min(TREE_LUMA(-3.0), TREE_LUMA(-4.0))) > 0.13)
 #include "res://shaders/see_through.gdshaderinc"
 #define RELIEF_RIM
 #include "res://shaders/relief.gdshaderinc"

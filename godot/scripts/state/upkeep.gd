@@ -159,10 +159,16 @@ func carry_capacity() -> int:
 	return 60 + strength * 3 + int(HeroRules.passives(owner.hero, owner.pack)["carryBonus"])
 
 
-## The hero as drawn: plain clothes under whatever is worn (Figures.dressed),
-## with `trying` (slot -> item id) on instead: the counter's card (PIX-336).
+## The hero as drawn on the map: plain clothes under whatever is worn
+## (Figures.dressed), with `trying` (slot -> item id) on instead: the counter's
+## card (PIX-336).
 func hero_art(trying := {}) -> Dictionary:
-	return Figures.dressed(owner.hero.role_id, owner.pack.worn_items().merged(trying, true))
+	return Figures.dressed(owner.hero.role_id, owner.pack.worn_items().merged(trying, true), owner.hero.look)
+
+
+## And in the book (HeroDoll.wear).
+func hero_clad(trying := {}) -> Dictionary:
+	return Figures.clad(owner.hero.role_id, owner.pack.worn_items().merged(trying, true), owner.hero.look)
 
 
 ## Puts on a gear piece (EQUIP): into its slot, a ring onto the empty finger

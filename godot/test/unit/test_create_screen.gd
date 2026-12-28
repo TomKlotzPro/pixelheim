@@ -1,10 +1,11 @@
 extends GutTest
 ## Hero creation, the book's first page (FirstPage): the name is written by
 ## the quill, a class is circled, the first night is played or skipped and
-## the ribbon begins. The first night reads as a setting (PIX-228), apart
-## from Begin, flipped by Tab, the pad's Y, a click on its words or on the
-## sky. The pad reaches every control, and the keys on screen are the
-## device's. PIX-391: no look to pick, the hero shown as they start.
+## the ribbon begins. The right page turns from the trade to the looks, which
+## the hero keeps in play. The first night reads as a setting (PIX-228), apart
+## from Begin, flipped by the arrows once Tab or the pad's Y leads there, by a
+## click on its words or on the sky. The pad reaches every control, and the
+## keys on screen are the device's. The hero is shown as they start (PIX-391).
 
 const Words := preload("res://test/book_words.gd")
 
@@ -89,13 +90,31 @@ func test_the_first_night_is_a_setting_with_its_state_marked() -> void:
 	assert_string_contains(screen.night_play.tooltip_text, "A guided first night", "what it is, for a mouse that asks")
 
 
-func test_tab_the_pads_y_and_a_click_flip_it() -> void:
+## Tab and the pad's Y go from the trade to the looks to the first night, and
+## round; the arrows act where they lead.
+func test_tab_and_the_pads_y_go_round_and_the_arrows_act_there() -> void:
 	_open()
+	assert_eq([screen.in_hand, screen.leaf], ["trade", "trade"])
 	screen._command(_key(KEY_TAB)).call()
-	assert_false(screen.play_night, "Tab skips it")
-	assert_eq(_shown(screen.night_skip), UiStyle.LAMP, "and the mark moves")
+	assert_eq([screen.in_hand, screen.leaf], ["looks", "looks"], "Tab turns to the looks")
+	assert_eq(screen.rows.size(), 0, "in the place of the seven")
 	screen._command(_pad(JOY_BUTTON_Y)).call()
-	assert_true(screen.play_night, "the pad's Y plays it")
+	assert_eq([screen.in_hand, screen.leaf], ["night", "looks"], "then the first night, the page as it was")
+	screen._command(_key(KEY_LEFT)).call()
+	assert_false(screen.play_night, "an arrow skips it")
+	assert_eq(_shown(screen.night_skip), UiStyle.LAMP, "and the mark moves")
+	screen._command(_pad(JOY_BUTTON_DPAD_DOWN)).call()
+	assert_true(screen.play_night, "another plays it")
+	screen._command(_key(KEY_TAB)).call()
+	assert_eq([screen.in_hand, screen.leaf], ["trade", "trade"], "and round")
+	var back := _key(KEY_TAB)
+	back.shift_pressed = true
+	screen._command(back).call()
+	assert_eq(screen.in_hand, "night", "with Shift, back")
+
+
+func test_a_click_flips_the_first_night() -> void:
+	_open()
 	screen.night_skip.gui_input.emit(_click())
 	assert_false(screen.play_night, "a click on the morning skips it")
 	screen.night_skip.gui_input.emit(_click())
@@ -156,12 +175,23 @@ func test_what_takes_a_finger_has_room_and_stands_apart() -> void:
 		var places: Array[Control] = [screen.night_play, screen.night_skip, screen.begin]
 		places.append_array(screen.rows)
 		places.append_array(screen.skill_chips)
-		for place in places:
+		for place in places + screen.tabs.values():
 			assert_gte(place.size.y, 44.0, "%s: %s tall" % [language, _labels(place)])
 			assert_gte(place.size.x, 44.0, "%s: %s wide" % [language, _labels(place)])
 		for other in places.slice(0, 2) + places.slice(3):
 			assert_false(other.get_global_rect().intersects(screen.begin.get_global_rect()), "%s: %s clear of Begin" % [language, _labels(other)])
 		assert_false(screen.night_play.get_global_rect().intersects(screen.night_skip.get_global_rect()), language)
+		screen._go("looks")
+		await wait_process_frames(2)
+		var looks: Array = screen.tabs.values()
+		for line: Array in screen.choices.values():
+			looks.append_array(line)
+		assert_eq(looks.size(), 2 + 4 + 5 + 4)
+		for at in looks.size():
+			var room: Rect2 = looks[at].get_global_rect()
+			assert_true(room.size.x >= 44.0 and room.size.y >= 44.0, "%s: %s" % [language, looks[at].tooltip_text])
+			for other: Control in looks.slice(at + 1):
+				assert_false(room.intersects(other.get_global_rect()), "%s: %s clear of %s" % [language, looks[at].tooltip_text, other.tooltip_text])
 		screen.close()
 		await get_tree().process_frame
 
@@ -186,6 +216,18 @@ func test_the_mouse_reaches_every_control() -> void:
 	await wait_process_frames(1)
 	Words.click(screen.night_play)
 	assert_true(screen.play_night)
+	Words.click(screen.tabs["looks"])
+	await wait_process_frames(1)
+	for line: String in HeroArt.CHOICES:
+		for index in range(HeroArt.CHOICES[line].size() - 1, -1, -1):
+			Words.click(screen.choices[line][index])
+			assert_eq(screen._kept(line), index, "%s %d" % [line, index])
+			assert_true(screen.choices[line][index].get_meta("chosen"))
+			await wait_process_frames(1)
+	assert_eq(screen.look, {}, "the first of each is what there was")
+	Words.click(screen.tabs["trade"])
+	await wait_process_frames(1)
+	assert_eq(screen.rows.size(), 7)
 	Words.click(screen.begin)
 	assert_eq(screen.sentence.text, "A hero needs a name.", "the pale ribbon says why")
 	assert_true(screen.name_field.has_focus(), "and the name still takes the letters")
@@ -208,6 +250,33 @@ func test_the_pad_reaches_every_control() -> void:
 	assert_true(screen._closes_on(back))
 
 
+## The looks by the pad: a line up and down, what it is left and right, and
+## the hero on the left page as chosen, whatever class they turn out.
+func test_the_looks_are_chosen_and_worn() -> void:
+	_open()
+	screen._command(_pad(JOY_BUTTON_Y)).call()
+	screen._command(_pad(JOY_BUTTON_DPAD_RIGHT)).call()
+	assert_eq(screen.look, {"cut": "braid"}, "the first line is the hair's cut")
+	screen._command(_pad(JOY_BUTTON_DPAD_DOWN)).call()
+	screen._command(_pad(JOY_BUTTON_DPAD_LEFT)).call()
+	assert_eq(screen.look, {"cut": "braid", "hair": "silver"}, "round from the first colour to the last")
+	screen._command(_pad(JOY_BUTTON_DPAD_DOWN)).call()
+	screen._command(_pad(JOY_BUTTON_DPAD_RIGHT)).call()
+	screen._command(_pad(JOY_BUTTON_DPAD_DOWN)).call()
+	assert_eq(screen.part, "cut", "and round to the first line")
+	var chosen := {"cut": "braid", "hair": "silver", "skin": "tan"}
+	assert_eq(screen.look, chosen)
+	screen._command(_pad(JOY_BUTTON_DPAD_LEFT)).call()
+	assert_eq(screen.look, {"hair": "silver", "skin": "tan"}, "as it was: nothing to keep")
+	screen._command(_pad(JOY_BUTTON_DPAD_RIGHT)).call()
+	screen._go("trade")
+	screen._pick_role(3)
+	assert_eq(screen.look, chosen, "another class, the same courier")
+	var started: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	started.new_game("Robin", "cleric", false, screen.look)
+	assert_eq(started.upkeep.hero_clad(), CreateScreen.starts_in("cleric", screen.look), "and so they start")
+
+
 ## A class or a skill runs on while its key is held; what decides doesn't.
 func test_a_held_key_runs_the_list() -> void:
 	_open()
@@ -218,21 +287,21 @@ func test_a_held_key_runs_the_list() -> void:
 	assert_eq(screen.role_index, 6)
 	for key: Key in [KEY_TAB, KEY_ENTER, KEY_ESCAPE]:
 		assert_false(screen._command(_key(key, true)).is_valid(), OS.get_keycode_string(key))
+	screen._go("night")
+	assert_false(screen._command(_key(KEY_LEFT, true)).is_valid(), "the night would flicker")
 
 
 func test_the_keys_shown_are_the_devices() -> void:
 	_open()
 	var caps := _caps(screen)
-	assert_has(caps, "Tab", "the keyboard flips the first night with Tab")
+	assert_has(caps, "Tab", "the keyboard goes on with Tab")
 	assert_has(caps, "Enter")
-	assert_has(caps, "PgUp")
 	# Taken up while the page is open, the pad's caps take their place.
 	Controls.pad = true
 	screen._hands_changed()
 	caps = _caps(screen)
 	assert_does_not_have(caps, "Tab", "a pad has no Tab")
-	assert_does_not_have(caps, "PgUp")
-	assert_has(caps, "Y", "the pad flips it with Y")
+	assert_has(caps, "Y", "the pad goes on with Y")
 	assert_has(caps, "A", "and begins with A")
 	assert_has(caps, "B")
 
@@ -240,11 +309,10 @@ func test_the_keys_shown_are_the_devices() -> void:
 # PIX-391: Tom - "pointless to have heroes of different colours on the start
 # menu when we all start in the same skin, and the stats look ugly like that".
 
-## No look to pick: the hero on the page is the hero as a new one of the
-## class is dressed in play.
+## The hero on the page is the hero as a new one of the class is dressed in
+## play.
 func test_the_hero_shown_is_the_hero_who_starts() -> void:
 	_open()
-	assert_false("look" in screen, "no look to pick")
 	for role_id: String in screen.ROLES:
 		var started: Node = autofree(preload("res://scripts/state/game_state.gd").new())
 		started.new_game("Robin", role_id)
@@ -278,8 +346,8 @@ func test_a_pencil_is_a_share_of_the_rosters_best() -> void:
 	assert_almost_eq(CreateScreen.share("strength", "mage"), 3.0 / 9.0, 0.001)
 
 
-## The three skills on the tree, the first read by default; PgUp/PgDn, the
-## pad or a click read another, and a new class reads its first again.
+## The three skills on the tree, the first read by default; left and right
+## or a click read another, and a new class reads its first again.
 func test_the_starting_skills_are_on_the_tree_and_one_is_read() -> void:
 	_open()
 	screen._pick_role(screen.ROLES.find("rogue"))
@@ -287,12 +355,12 @@ func test_the_starting_skills_are_on_the_tree_and_one_is_read() -> void:
 	assert_eq(screen.skill_chips.size(), skills.size())
 	assert_eq(screen.skill_index, 0, "the first by default")
 	assert_string_contains(_card(), skills[0]["description"])
-	screen._command(_key(KEY_PAGEDOWN)).call()
+	screen._command(_key(KEY_RIGHT)).call()
 	assert_eq(screen.skill_index, 1)
 	assert_string_contains(_card(), skills[1]["description"], "its words on the card")
 	assert_false(_card().contains(skills[0]["description"]))
-	screen._command(_key(KEY_PAGEUP)).call()
-	screen._command(_key(KEY_PAGEUP)).call()
+	screen._command(_key(KEY_LEFT)).call()
+	screen._command(_key(KEY_LEFT)).call()
 	assert_eq(screen.skill_index, skills.size() - 1, "round from the first to the last")
 	screen.skill_chips[1].gui_input.emit(_click())
 	assert_eq(screen.skill_index, 1, "a click reads it")
@@ -306,7 +374,7 @@ func test_the_starting_skills_are_on_the_tree_and_one_is_read() -> void:
 ## whatever is read: the first says so, and the keys say read.
 func test_the_skills_read_as_a_preview_not_a_choice() -> void:
 	_open()
-	screen._command(_key(KEY_PAGEDOWN)).call()
+	screen._command(_key(KEY_RIGHT)).call()
 	assert_eq(_labels(screen._names).count("start"), 1, "the first is the one they start with")
 	assert_has(_labels(screen), "read its skills")
 
@@ -385,6 +453,10 @@ func test_no_word_stands_on_another() -> void:
 					screen._toggle_night()
 					for line in Words.crowded(screen.book):
 						out.append("%s %s %s %d: %s" % [language, "large" if big else "plain", CreateScreen.ROLES[role], skill, line])
+			for stop: String in ["looks", "night"]:
+				screen._go(stop)
+				for line in Words.crowded(screen.book):
+					out.append("%s %s %s: %s" % [language, "large" if big else "plain", stop, line])
 			screen.close()
 			await get_tree().process_frame
 	GameState.settings.large_text = large

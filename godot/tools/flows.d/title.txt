@@ -1,7 +1,7 @@
 # The title and hero creation. How a flow is written: tools/flows.txt.
 
-# Hero creation's first night skipped with Tab while the name field has the keys (PIX-228).
-firstnight | create --keys tab | open=create_screen firstnight=skip | title story
+# Hero creation's first night skipped with Tab twice and an arrow while the name field has the keys (PIX-228).
+firstnight | create --keys tab,tab,left | open=create_screen firstnight=skip | title story
 # Tom (2026-10-10): Options on the title did nothing; each screen the title opens is drawn over it.
 title-options | title --keys s,s,e | top=options_screen | screen title
 title-saves | title --keys s,e | top=saves_screen | screen title
@@ -33,9 +33,10 @@ fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen 
 # Its English twin (PIX-228): the first night's two words and the ribbon
 # laid out in the other words.
 fit-create-en | create overflow --lang en | open=create_screen overflow=0 | screen lang title
-# Hero creation without the looks (PIX-391): the paladin's longest skill
-# name in French keeps to the canvas; PgDn, past the name field, reads the
-# next skill.
+# The paladin's longest skill name in French keeps to the canvas; Right,
+# past the name field, reads the next skill.
 fit-create-paladin | create --role paladin overflow --lang fr | open=create_screen overflow=0 creation=paladin skill 1/3 | screen lang title
-create-skill | create --role rogue --keys pgdn,pgdn | open=create_screen creation=rogue skill 3/3 | title
+create-skill | create --role rogue --keys right,right | open=create_screen creation=rogue skill 3/3 | title
+# The looks, a ribbon away: the third cut, the last colour, the second skin.
+create-looks | create --role mage --keys tab,right,right,down,left,down,right overflow --lang fr | open=create_screen overflow=0 creation=mage skill 1/3 curls silver tan | screen lang title
 fit-whatsnew | title whatsnew overflow --lang fr | overflow=0 | screen lang title

@@ -131,6 +131,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - One rig for all: cells of 48, the ground line at 40, rows for front, right side and back. The left is the right mirrored: no letter, no scar on one side only.
 - The hero is layers on that rig: `body_<item id>`, `head_<item id>`, `weapon_<sprite>`, `shield_<shape>`, `hand`. A new item that shows needs its layer in `hero.py` (`test_outfit`).
+- How the hero looks (chosen at creation, `HeroArt.CHOICES`, `--hero-look braid,jet,umber`): a cut of the hair is a drawing of its own under each hat that lets it show (`head_<hat>_<cut>`), its colour and the skin's a swap of exact tones (`swap` in hero.json, `dyes` in doll.json): in a head, those tones are the hair's and the skin's alone, the tools stop on a clash.
 - What is worn is one design in three drawings: its icon (`icons_*.py`), the book's figure (`doll_art.py`) and the map (`hero.py`). Change one, bring the other two; a stranger must match them (`test_worn_colours` holds the hue). An item's `tint` dyes its steel, and the whole of a bow.
 - Horns, plumes and brims are drawn to the cell's edge: `hero.py` stops at a frame that touches it.
 - In a walk, the foot that stands goes back by the sheet's `stride` a frame (the hero's run 6 px, a villager 4, the others' in their json): change the two together, or the feet slide. A scene's walkers step by it too (`Cutscene._stand`). The farm's animals walk by the clock: `Herd.SPEED` is that step times their frames a second.
@@ -162,7 +163,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## What stands, hides and moves
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
-- Whoever stands behind something tall is seen in it, in its shade, pixel for pixel (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`): `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, which is compared with their feet. `test_hero_seen` stands the hero on every cell.
+- Whoever stands behind something tall is seen in it, whole and in its shade, never mixed with it (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`); lit leaves pass in front of them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, compared with their feet. `test_hero_seen` stands the hero on every cell.
 - A great foe shows them the same way (`EnemyDrawing.show_hero`), from the row it stands on.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.

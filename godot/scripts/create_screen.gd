@@ -3,19 +3,22 @@ extends FirstPage
 ## areas: title
 ## Hero creation, where the courier's book begins: « This book belongs to… »
 ## (FirstPage). The quill writes the name as it is typed, its nib the caret.
-## One of seven classes is circled, as on a form, and its animal leaves the
-## list for the hero's feet. The hero stands as they will start (in the plain
-## clothes of their class, its first weapon in hand: PIX-391) by the
-## class's first-year tree, which bears the three skills it begins with; the
-## card says what the class is, its six numbers coloured pencils worn to
-## their share of the roster's best. Behind them burns the first night (the
-## tutorial), or it is the morning after it.
-## Up/Down pick a class, Page Up/Down a skill to read, Tab plays or skips the
-## first night, Enter begins, Esc goes back to the title. On a pad (PIX-215)
-## the D-pad or the stick picks the class (up/down) and the skill
-## (left/right), Y the first night, A begins and B goes back. The mouse and a
-## finger take any of them: a class, a medallion, the sky or its words, the
-## ribbon.
+## The right page has two leaves, a ribbon each. The trade: one of seven
+## classes is circled, as on a form, and its animal leaves the list for the
+## hero's feet. The looks: how the hair is worn, on four stamps with the
+## hero's own face, its colour and the skin's out of a paint box, the ones
+## the hero keeps in play (HeroArt.CHOICES). The hero stands as they will
+## start (in the plain clothes of their class, its first weapon in hand:
+## PIX-391) by the class's first-year tree, which bears the three skills it
+## begins with; the card says what the class is, its six numbers coloured
+## pencils worn to their share of the roster's best. Behind them burns the
+## first night (the tutorial), or it is the morning after it.
+## Tab, or a pad's Y (PIX-215), goes from the trade to the looks to the first
+## night; the arrows or the D-pad act where it stands, which is lit: a class
+## (up/down) and a skill of it to read (left/right), a line of the looks and
+## what it is, the night or the morning. Enter or A begins, Esc or B goes
+## back to the title. The mouse and a finger take any of them: a ribbon, a
+## class, a stamp, a colour, a medallion, the sky or its words.
 
 const ROLES := ["warrior", "mage", "rogue", "cleric", "ranger", "paladin", "necromancer"]
 ## The numbers on the card, each its name spelled out in its tooltip and its
@@ -29,8 +32,22 @@ const STAT_NAMES := {
 const STAT_TAGS := {"maxHp": "HP", "strength": "STR", "intelligence": "INT", "dexterity": "DEX", "defense": "DEF"}
 ## The keys the name field would take for itself (PIX-207), and those of
 ## them that run on while held.
-const FIELD_KEYS := [KEY_UP, KEY_DOWN, KEY_TAB, KEY_PAGEUP, KEY_PAGEDOWN, KEY_ESCAPE]
-const RUNS := [KEY_UP, KEY_DOWN, KEY_PAGEUP, KEY_PAGEDOWN]
+const FIELD_KEYS := [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_TAB, KEY_ESCAPE]
+const RUNS := [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]
+## Where Tab goes round, the first two the right page's leaves.
+const STOPS := ["trade", "looks", "night"]
+const WAYS := {"move_up": Vector2i.UP, "move_down": Vector2i.DOWN, "move_left": Vector2i.LEFT, "move_right": Vector2i.RIGHT}
+const LEAVES := {"trade": "Trade", "looks": "Looks"}
+const LEADS := {"trade": "courier, and a…", "looks": "to be known by…"}
+## The lines of the looks, from the top, and what HeroArt.CHOICES are called;
+## those with a word beside them.
+const PANS := {"hair": "Hair", "skin": "Skin"}
+const CALLED := {
+	"cut": ["Tousled", "A braid", "Curls", "A bun"],
+	"hair": ["Chestnut", "Copper", "Black", "Straw", "Silver"],
+	"skin": ["Fair", "Tan", "Brown", "Dark"],
+}
+const LINEN := Color("5a3f22")
 ## The name's ink, still wet.
 const WET := Color("2a1a3c")
 ## The animal's run from the list to the hero, in this many hops.
@@ -46,13 +63,25 @@ var play_night := true
 var night_play: Control
 var night_skip: Control
 var role_index := 0
+## How the hero looks: "cut", "hair", "skin", each only when it isn't the
+## first there is (HeroState.look).
+var look := {}
+## The stop where the arrows act, the leaf that is open, and the line of the
+## looks in hand.
+var in_hand := "trade"
+var leaf := "trade"
+var part := "cut"
 ## The starting skill whose words show on the card (PIX-391).
 var skill_index := 0
 var name_field: LineEdit
 ## « This book belongs to », or what it lacks to be anyone's.
 var sentence: Label
-## The seven, a place each, the chosen one marked.
+## The seven, a place each, the chosen one marked; none on the other leaf,
+## whose places are the `choices`, line by line.
 var rows: Array[Control] = []
+var choices: Dictionary[String, Array] = {}
+## The ribbons, by their leaves.
+var tabs: Dictionary[String, Control] = {}
 ## The card: the class, its numbers (`cells`), the skill read.
 var details: Control
 var cells: Array[Control] = []
@@ -66,7 +95,9 @@ var _turning: Tween
 var _writing: Tween
 var _running: Tween
 var _list: Control
+var _ribbons: Control
 var _stage: Control
+var _figure: Control
 var _seats: Control
 var _names: Control
 var _night: Control
@@ -85,13 +116,14 @@ func _open() -> void:
 		book.add_child(_skies[night])
 	book.add_child(touched(_room(marks["sky"]), _toggle_night))
 	_stage = sheet("stage")
+	_figure = sheet("figure")
 	book.add_child(Book.piece("fold"))
 	book.add_child(Book.piece("first/rule"))
 	_names = sheet("names")
 	_list = sheet("list")
 	book.add_child(Book.piece("first/card"))
 	details = sheet("details")
-	_heads()
+	_ribbons = sheet("ribbons")
 	_write_field()
 	_night = sheet("night")
 	night_play = touched(Rect2(), _set_night.bind(true))
@@ -206,38 +238,114 @@ func _scratch() -> void:
 		_writing.tween_interval(0.06)
 
 
-# ---- the seven classes ------------------------------------------------------------------
+# ---- the right page's two leaves -----------------------------------------------------------
 
-## The list's two words over it: what is asked, and how it's answered.
-func _heads() -> void:
+## To `stop`, and its leaf turned to; the arrows act there now.
+func _go(stop: String) -> void:
+	in_hand = stop
+	if LEAVES.has(stop) and leaf != stop:
+		leaf = stop
+		part = "cut"
+	Sound.play("ui_tick")
+	_show_leaf()
+	_show_stop()
+
+
+## Tab and the pad's Y: the stop after this one, or with Shift the one before.
+func _go_on(by := 1) -> void:
+	_go(STOPS[wrapi(STOPS.find(in_hand) + by, 0, STOPS.size())])
+
+
+## The leaf that is open: the word over it, then the seven or the looks.
+func _show_leaf(fresh := "") -> void:
+	Layout.clear(_list)
+	rows.clear()
+	choices.clear()
 	var lead: Array = marks["lead"]
-	book.add_child(Book.line(Text.t("courier, and a…"), Vector2(lead[0], lead[1] + 3.6), px("lead"), UiStyle.INK))
-	var circle: Array = marks["circle"]
-	book.add_child(Book.line(Text.t("circle one"), Vector2(circle[0] + circle[2], circle[1] + 3.6), px("legend"), UiStyle.FADED, false, "right"))
+	_list.add_child(Book.line(Text.t(LEADS[leaf]), Vector2(lead[0], lead[1] + 3.6), px("lead"), UiStyle.INK))
+	if leaf == "trade":
+		_write_list()
+	else:
+		_write_looks(fresh)
 
+
+## What says where the arrows act and where Tab leads: the light, the two
+## ribbons, the first night's words, the desk's keys.
+func _show_stop() -> void:
+	_show_ribbons()
+	_show_night()
+	say_keys({
+		"trade": "Up/Down  class      Left/Right  read its skills      Esc  back",
+		"looks": "Up/Down  choose      Left/Right  change      Esc  back",
+		"night": "Left/Right  change      Esc  back",
+	}[in_hand])
+
+
+## The lamp's light on the line the arrows act on, from `corner`.
+func _light(on: Control, corner: Vector2) -> void:
+	on.add_child(Book.drawn(Book.texture("shared/lit_row"), corner.round()))
+
+
+## The key that goes on, its right edge at the art pixel `right`.
+func _key_on(on: Control, right: float, top: float) -> void:
+	var cap := UiStyle.keycap(Controls.shown("{key:inventory}" if Controls.pad else "Tab"), true)
+	# Measured on the page: outside the tree its letters are another face's.
+	on.add_child(cap)
+	cap.position = Vector2(right * Book.PX - cap.get_combined_minimum_size().x, top * Book.PX)
+
+
+## The two ribbons over the page, the open leaf's red; the key by them while
+## it leads there.
+func _show_ribbons() -> void:
+	Layout.clear(_ribbons)
+	tabs.clear()
+	var mark: Dictionary = marks["tabs"]
+	var size := px("tab")
+	var x: float = mark["right"] + mark["gap"]
+	for called: String in ["looks", "trade"]:
+		var open := called == leaf
+		var words := Text.t(LEAVES[called])
+		var room := maxf(15.0, roundf(Book.wide(words, size, true) / Book.PX + 2.0 * mark["pad"]))
+		x -= room + mark["gap"]
+		var chip := touched(Rect2(x, mark["touch"][0], room, mark["touch"][1]), _go.bind(called))
+		chip.name = called
+		chip.set_meta("chosen", open)  # What play.py's `focus` reads.
+		_ribbons.add_child(chip)
+		tabs[called] = chip
+		put(chip, Book.stretched("first/tab_open" if open else "first/tab", room + 3.0, Vector2(x, 4)))
+		put(chip, Book.line(words, Vector2(x + room / 2.0, mark["words"][int(open)]), size, SNOW if open else LINEN, open, "center"))
+	if in_hand != "looks":
+		_key_on(_ribbons, x - 3.0, mark["key"])
+
+
+# ---- the seven classes ------------------------------------------------------------------
 
 ## All that a class changes: the list's mark, the hero, their tree and the
 ## card.
 func _show_role() -> void:
-	_write_list()
+	_show_leaf()
 	Layout.clear(_stage)
 	_stage.add_child(Book.piece("first/turf_" + _role()))
 	_stage.add_child(Book.piece("first/young_" + _role()))
 	_seats = Control.new()
 	_seats.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_seats)
-	stand(_stage, starts_in(_role()))
+	_show_hero()
 	_show_skill()
 
 
-## What a new hero of the class wears: their first weapon, their own clothes.
-static func starts_in(role_id: String) -> Dictionary:
-	return Figures.clad(role_id, {"weapon": GameState.starter_weapon(role_id)})
+func _show_hero() -> void:
+	Layout.clear(_figure)
+	stand(_figure, starts_in(_role(), look))
+
+
+## What a new hero of the class wears: their first weapon, their own clothes,
+## and the looks chosen for them.
+static func starts_in(role_id: String, looks := {}) -> Dictionary:
+	return Figures.clad(role_id, {"weapon": GameState.starter_weapon(role_id)}, looks)
 
 
 func _write_list() -> void:
-	Layout.clear(_list)
-	rows.clear()
 	var mark: Dictionary = marks["rows"]
 	var large: bool = GameState.settings.large_text
 	var size := px("row")
@@ -250,6 +358,8 @@ func _write_list() -> void:
 		var chosen := index == role_index
 		var y: float = mark["first"] + index * mark["step"]
 		var box: Array = mark["box"]
+		if chosen and in_hand == "trade":
+			_light(_list, Vector2(marks["lit"][0], y + marks["lit"][1]))
 		var row := touched(Rect2(box[0], y + box[1], box[2], mark["step"]), _pick_role.bind(index))
 		_list.add_child(row)
 		rows.append(row)
@@ -317,6 +427,96 @@ func _circle(on: Control, from: float, to: float, y: float) -> void:
 	on.add_child(loop)
 	if not still():
 		loop.create_tween().tween_method(func(step: int) -> void: loop.region_rect = Book.frame("first/loop", step), 0, 3, PEN_S)
+
+
+# ---- the looks ---------------------------------------------------------------------------------
+
+## Four stamps, each the hero as they are with their hair worn another way,
+## and two rows of pans out of a paint box: the hair's colours, the skin's.
+## `fresh` is the line where the pen has just moved.
+func _write_looks(fresh: String) -> void:
+	var mark: Dictionary = marks["faces"]
+	for index in CALLED["cut"].size():
+		var at := Vector2(mark["at"][0] + index * mark["step"], mark["at"][1])
+		var place := _choice("cut", index, Rect2(at, Vector2(mark["size"][0], mark["size"][1])))
+		if in_hand != "looks" or part != "cut":
+			place.modulate = Color(String(mark["unlit"]))
+		put(place, Book.stamp("first/portrait", [at.x, at.y]))
+		var window := Control.new()
+		window.clip_contents = true
+		window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		window.position = (at + Vector2(mark["window"][0], mark["window"][1])) * Book.PX
+		window.size = Vector2(mark["window"][2], mark["window"][3]) * Book.PX
+		put(place, window)
+		var bust := HeroDoll.new()
+		bust.position = (HeroDoll.ROOM.position - Vector2(mark["from"][0], mark["from"][1])) * Book.PX
+		bust.set_meta(Layout.DECOR, true)  # Only what the window shows is on the page.
+		window.add_child(bust)
+		bust.wear(Figures.clad(_role(), {}, look.merged({"cut": HeroArt.CHOICES["cut"][index]}, true)))
+	var ringed: Vector2 = Vector2(mark["at"][0] + _kept("cut") * mark["step"], mark["at"][1]) + Vector2(mark["size"][0], mark["size"][1]) / 2.0
+	_pen_round("first/round", ringed, fresh == "cut")
+	mark = marks["pans"]
+	for line: String in mark["rows"]:
+		var y: float = mark["rows"][line]
+		if in_hand == "looks" and part == line:
+			_light(_list, Vector2(marks["lit"][0], y + marks["lit"][1]))
+		_list.add_child(Book.line(Text.t(PANS[line]), Vector2(mark["name"], y), px("row"), UiStyle.INK))
+		for index in CALLED[line].size():
+			var middle := Vector2(mark["first"] + index * mark["step"], y)
+			var room := Vector2(mark["room"][0], mark["room"][1])
+			var place := _choice(line, index, Rect2(middle - room / 2.0, room))
+			var layer := "first/%ss" % line
+			var stands: Array = Book.doc()["stamps"][layer + ".png"]
+			put(place, Book.cut(layer, Book.frame(layer, index), middle - Vector2(stands[0], stands[1])))
+		_pen_round("first/ring", Vector2(mark["first"] + _kept(line) * mark["step"], y), fresh == line)
+
+
+## A place for one of the looks, its name for a mouse that asks.
+func _choice(line: String, index: int, room: Rect2) -> Control:
+	var place := touched(room, _choose.bind(line, index))
+	place.tooltip_text = CALLED[line][index]
+	place.set_meta("chosen", index == _kept(line))
+	_list.add_child(place)
+	if not choices.has(line):
+		choices[line] = []
+	choices[line].append(place)
+	return place
+
+
+## Which of a line's is the hero's.
+func _kept(line: String) -> int:
+	var all: Array = HeroArt.CHOICES[line]
+	return all.find(look.get(line, all[0]))
+
+
+## The red pen round what stands on `middle`, in four strokes when it has
+## just moved.
+func _pen_round(layer: String, middle: Vector2, moved: bool) -> void:
+	var stands: Array = Book.doc()["stamps"][layer + ".png"]
+	var ring := Book.cut(layer, Book.frame(layer, 3), (middle - Vector2(stands[0], stands[1])).round())
+	_list.add_child(ring)
+	if moved and not still():
+		ring.create_tween().tween_method(func(step: int) -> void: turn(ring, layer, step), 0, 3, PEN_S)
+
+
+## The hero's, of a line of the looks; the arrows act on that line now.
+func _choose(line: String, index: int) -> void:
+	var was := _kept(line)
+	var all: Array = HeroArt.CHOICES[line]
+	var now := wrapi(index, 0, all.size())
+	var there := in_hand == "looks"
+	in_hand = "looks"
+	part = line
+	if now == 0:
+		look.erase(line)
+	else:
+		look[line] = all[now]
+	if now != was:
+		Sound.play("ui_tick")
+		_show_hero()
+	_show_leaf(line if now != was else "")
+	if not there:
+		_show_stop()
 
 
 # ---- the skills it begins with -----------------------------------------------------------
@@ -480,6 +680,9 @@ func _pick_role(index: int) -> void:
 	skill_index = 0
 	if role_index != was:
 		Sound.play("ui_tick")
+	if in_hand != "trade":
+		in_hand = "trade"
+		_show_stop()
 	_show_role()
 	_fetch(was != role_index)
 
@@ -527,19 +730,20 @@ func _set_night(on: bool) -> void:
 	_turn_sky()
 
 
-## The two beginnings beside their key, the one in force circled in red.
+## The two beginnings, the one in force circled in red; the key by them
+## while it leads there.
 func _show_night() -> void:
 	Layout.clear(_night)
 	var mark: Dictionary = marks["night"]
-	var cap := UiStyle.keycap(Controls.shown("{key:inventory}" if Controls.pad else "Tab"), true)
-	cap.position = Vector2(mark["key"][0], mark["key"][1]) * Book.PX
-	_night.add_child(cap)
+	if in_hand == "night":
+		_light(_night, Vector2(mark["lit"][0], mark["lit"][1]))
+	elif in_hand == "looks":
+		_key_on(_night, mark["key"][0], mark["key"][1])
 	var said := [Text.t("the first night (tutorial)"), Text.t("skip to the morning")]
 	var size := px("choice")
 	while size > 16 and (Book.wide(said[0], size, true) + Book.wide(said[1], size, true)) / Book.PX + mark["gap"] > mark["words"][2] - 4.0:
 		size -= 1
-	# Clear of a cap wider than the drawn one.
-	var at := Vector2(maxf(mark["words"][0], mark["key"][0] + cap.get_combined_minimum_size().x / Book.PX + 3.0 + mark["loop"]), mark["words"][1] + 4.0)
+	var at := Vector2(mark["words"][0], mark["words"][1] + 4.0)
 	for index in 2:
 		var on := (index == 0) == play_night
 		var wide := Book.wide(said[index], size, on) / Book.PX
@@ -582,10 +786,10 @@ func _turn_sky() -> void:
 
 # ---- the keys ---------------------------------------------------------------------------------
 
-## What names a key, in the caps of the hands on the game: the first
-## night's, the ribbon's, the desk's.
+## What names a key, in the caps of the hands on the game: the one that goes
+## on, the ribbon's, the desk's.
 func _hands_changed() -> void:
-	_show_night()
+	_show_stop()
 	if begin != null:
 		begin.queue_free()
 	begin = ribbon(Text.t("Begin the adventure"), "Enter", _begin)
@@ -596,13 +800,10 @@ func _hands_changed() -> void:
 		if begin.disabled and clicked(event):
 			_begin())
 	begin.disabled = name_field.text.strip_edges() == ""
-	# No PgUp on a pad (PIX-215): its left and right read the skills.
-	say_keys("{key:move_up}/{key:move_down}  class      {key:move_left}/{key:move_right}  read its skills      Esc  back" if Controls.pad
-		else "Up/Down  class      PgUp/PgDn  read its skills      Esc  back")
 
 
-## The name field would swallow these (PIX-207): role, skill and the first
-## night answer them before it does, and so does the pad.
+## The name field would swallow these (PIX-207): the stops and what stands on
+## them answer them before it does, and so does the pad.
 func _input(event: InputEvent) -> void:
 	super(event)
 	if not on_top():
@@ -622,22 +823,23 @@ func _command(event: InputEvent) -> Callable:
 	return _pad_command(event)
 
 
-## The keyboard's keys: the letters are the name's, so moves are the arrows
-## and pages. Enter reaches here only when the name field has let go of it.
+## The keyboard's keys: the letters are the name's, so moves are the arrows.
+## Enter reaches here only when the name field has let go of it.
 func _key_command(event: InputEventKey) -> Callable:
-	if not event.pressed or (event.echo and event.keycode not in RUNS):
+	# Held, an arrow runs on, but for the night: it would only flicker.
+	if not event.pressed or (event.echo and (event.keycode not in RUNS or in_hand == "night")):
 		return Callable()
 	match event.keycode:
 		KEY_UP:
-			return _pick_role.bind(role_index - 1)
+			return _move.bind(Vector2i.UP)
 		KEY_DOWN:
-			return _pick_role.bind(role_index + 1)
-		KEY_PAGEUP:
-			return _pick_skill.bind(skill_index - 1)
-		KEY_PAGEDOWN:
-			return _pick_skill.bind(skill_index + 1)
+			return _move.bind(Vector2i.DOWN)
+		KEY_LEFT:
+			return _move.bind(Vector2i.LEFT)
+		KEY_RIGHT:
+			return _move.bind(Vector2i.RIGHT)
 		KEY_TAB:
-			return _toggle_night
+			return _go_on.bind(-1 if event.shift_pressed else 1)
 		KEY_ENTER, KEY_KP_ENTER:
 			return _begin
 		# Taken before the field, which ate the first Esc to stop editing.
@@ -646,22 +848,38 @@ func _key_command(event: InputEventKey) -> Callable:
 	return Callable()
 
 
-## The pad (PIX-215): up/down a role, left/right a skill to read, Y the
-## first night, A begins; B is left to go back.
+## The pad (PIX-215): the D-pad or the stick moves, Y goes on, A begins; B
+## is left to go back.
 func _pad_command(event: InputEvent) -> Callable:
-	if event.is_action_pressed("move_up"):
-		return _pick_role.bind(role_index - 1)
-	if event.is_action_pressed("move_down"):
-		return _pick_role.bind(role_index + 1)
-	if event.is_action_pressed("move_left"):
-		return _pick_skill.bind(skill_index - 1)
-	if event.is_action_pressed("move_right"):
-		return _pick_skill.bind(skill_index + 1)
+	for way: String in WAYS:
+		if event.is_action_pressed(way):
+			return _move.bind(WAYS[way])
 	if event.is_action_pressed("inventory"):
-		return _toggle_night
+		return _go_on
 	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		return _begin
 	return Callable()
+
+
+## The arrows, where they act: a class or a skill of it, a line of the looks
+## or what it is, the night or the morning.
+func _move(way: Vector2i) -> void:
+	match in_hand:
+		"trade":
+			if way.y != 0:
+				_pick_role(role_index + way.y)
+			else:
+				_pick_skill(skill_index + way.x)
+		"looks":
+			if way.x != 0:
+				_choose(part, _kept(part) + way.x)
+				return
+			var lines := CALLED.keys()
+			part = lines[wrapi(lines.find(part) + way.y, 0, lines.size())]
+			Sound.play("ui_tick")
+			_show_leaf()
+		"night":
+			_toggle_night()
 
 
 ## The hero takes the slot in hand on a first visit, else the first empty
@@ -680,6 +898,6 @@ func _begin() -> void:
 		Sound.play("ui_deny")
 		return
 	Sound.play("ui_confirm")
-	GameState.new_hero_in(target, name, _role(), play_night)
+	GameState.new_hero_in(target, name, _role(), play_night, look)
 	GameState.title_seen = true
 	reload_world()

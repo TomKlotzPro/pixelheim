@@ -2281,6 +2281,10 @@ msgid "A FIRST NIGHT YOU CAN SKIP: hero creation has a First night toggle (Tab) 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Face of Your Own"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A Fair Fight"
 msgstr ""
 
@@ -3261,6 +3265,10 @@ msgid "Bed Rest"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Before the first night, choose your hero's hair, its colour and their skin: four cuts, five colours, four skins. It is truly you, from the map to the book's pages, under every hat"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Begin"
 msgstr ""
 
@@ -3334,6 +3342,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Behind the scenes: the version you play in the browser can now be timed, at night on the Reach and across a road into the Deepwood: it runs about six times slower than the desktop, and every frame still fits"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Behind you on the first page and in your saves, a painted village: in flames the first night, smoking the morning after, whole again at sunset once you have grown"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7425,6 +7437,10 @@ msgid "Smoke rises only from a chimney now, in town and in the village seen from
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Smoke rolls out of the chimneys in thick puffs, lit by the sun, by the moon or by the forge under it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Smooth Crossing"
 msgstr ""
 
@@ -7510,6 +7526,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Stalls, benches, crates, trees, rocks, walls and passers-by block the light, and their shadows turn as you walk past"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Stand behind a tree or a house and you are seen whole, in its shade; a tree's bright leaves pass in front of you"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -23613,6 +23633,14 @@ msgid "%s:"
 msgstr ""
 
 #: scripts/create_screen.gd
+msgid "A braid"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "A bun"
+msgstr ""
+
+#: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
 msgstr ""
 
@@ -23622,6 +23650,30 @@ msgstr ""
 
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Black"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Brown"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Chestnut"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Copper"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Curls"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Dark"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -23641,11 +23693,35 @@ msgid "Every slot holds a hero. Delete one in Saves first."
 msgstr ""
 
 #: scripts/create_screen.gd
+msgid "Fair"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Hair"
+msgstr ""
+
+#: scripts/create_screen.gd
 msgid "Intelligence"
 msgstr ""
 
 #: scripts/create_screen.gd
+msgid "Looks"
+msgstr ""
+
+#: scripts/create_screen.gd
 msgid "Mana"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Silver"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Skin"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Straw"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -23657,7 +23733,19 @@ msgid "Tab"
 msgstr ""
 
 #: scripts/create_screen.gd
+msgid "Tan"
+msgstr ""
+
+#: scripts/create_screen.gd
 msgid "This book belongs to"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Tousled"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "Trade"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -23665,7 +23753,7 @@ msgid "back"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "circle one"
+msgid "change"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -23694,6 +23782,10 @@ msgstr ""
 
 #: scripts/create_screen.gd
 msgid "the first night (tutorial)"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "to be known by…"
 msgstr ""
 
 #: scripts/credits_page.gd
@@ -24830,10 +24922,6 @@ msgstr ""
 
 #: scripts/options_screen.gd
 msgid "adjust"
-msgstr ""
-
-#: scripts/options_screen.gd
-msgid "change"
 msgstr ""
 
 #: scripts/options_screen.gd

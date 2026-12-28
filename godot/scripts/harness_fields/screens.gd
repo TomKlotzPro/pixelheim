@@ -50,7 +50,8 @@ func field_creation() -> String:
 	for node in world.get_children():
 		var creation := node as CreateScreen
 		if creation != null:
-			return "%s skill %d/%d" % [creation._role(), creation.skill_index + 1, creation.skill_chips.size()]
+			var said := "%s skill %d/%d" % [creation._role(), creation.skill_index + 1, creation.skill_chips.size()]
+			return "%s %s" % [said, " ".join(creation.look.values())] if not creation.look.is_empty() else said
 	return ""
 
 

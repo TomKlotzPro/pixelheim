@@ -2281,6 +2281,10 @@ msgid "A FIRST NIGHT YOU CAN SKIP: hero creation has a First night toggle (Tab) 
 msgstr "UNE PREMIÈRE NUIT FACULTATIVE : la création du héros propose une option Première nuit (Tab) pour ceux qui l'ont déjà vécue"
 
 #: assets/data/changelog.json
+msgid "A Face of Your Own"
+msgstr "Votre visage"
+
+#: assets/data/changelog.json
 msgid "A Fair Fight"
 msgstr "Un combat loyal"
 
@@ -3261,6 +3265,10 @@ msgid "Bed Rest"
 msgstr "Garder le lit"
 
 #: assets/data/changelog.json
+msgid "Before the first night, choose your hero's hair, its colour and their skin: four cuts, five colours, four skins. It is truly you, from the map to the book's pages, under every hat"
+msgstr "Avant la première nuit, choisissez la coupe de votre personnage, la couleur de ses cheveux et son teint : quatre coupes, cinq couleurs, quatre teints. C'est vraiment vous, de la carte aux pages du carnet, sous tous les chapeaux"
+
+#: assets/data/changelog.json
 msgid "Begin"
 msgstr "Commencer"
 
@@ -3335,6 +3343,10 @@ msgstr "En coulisses : les longues listes des outils de test (leurs options, l
 #: assets/data/changelog.json
 msgid "Behind the scenes: the version you play in the browser can now be timed, at night on the Reach and across a road into the Deepwood: it runs about six times slower than the desktop, and every frame still fits"
 msgstr "En coulisses : la version jouée dans le navigateur peut désormais être chronométrée, la nuit sur la Marche et au passage d'une route vers les Bois-Profonds : elle tourne environ six fois moins vite que sur ordinateur, et chaque image tient encore dans les temps"
+
+#: assets/data/changelog.json
+msgid "Behind you on the first page and in your saves, a painted village: in flames the first night, smoking the morning after, whole again at sunset once you have grown"
+msgstr "Derrière vous, sur la première page et dans vos sauvegardes, un village peint : en flammes la première nuit, encore fumant au matin, de nouveau debout au soleil couchant une fois que vous avez grandi"
 
 #: assets/data/changelog.json
 msgid "Below a quarter of your health, the health bar beats, and in a fight you hear your heart"
@@ -7425,6 +7437,10 @@ msgid "Smoke rises only from a chimney now, in town and in the village seen from
 msgstr "La fumée ne monte plus que d'une cheminée, en ville comme dans le village vu de la Reach"
 
 #: assets/data/changelog.json
+msgid "Smoke rolls out of the chimneys in thick puffs, lit by the sun, by the moon or by the forge under it"
+msgstr "La fumée sort des cheminées en grosses volutes, éclairées par le soleil, par la lune ou par la forge en dessous"
+
+#: assets/data/changelog.json
 msgid "Smooth Crossing"
 msgstr "Passage en douceur"
 
@@ -7511,6 +7527,10 @@ msgstr "Enjeux"
 #: assets/data/changelog.json
 msgid "Stalls, benches, crates, trees, rocks, walls and passers-by block the light, and their shadows turn as you walk past"
 msgstr "Étals, bancs, caisses, arbres, rochers, murs et passants arrêtent la lumière, et leurs ombres tournent quand vous passez"
+
+#: assets/data/changelog.json
+msgid "Stand behind a tree or a house and you are seen whole, in its shade; a tree's bright leaves pass in front of you"
+msgstr "Quand vous passez derrière un arbre ou une maison, on vous voit en entier, dans son ombre ; les feuilles claires d'un arbre passent devant vous"
 
 #: assets/data/changelog.json
 msgid "Standing at a station, the Craft tab says so in green: craft freely"
@@ -23613,6 +23633,14 @@ msgid "%s:"
 msgstr "%s :"
 
 #: scripts/create_screen.gd
+msgid "A braid"
+msgstr "Une tresse"
+
+#: scripts/create_screen.gd
+msgid "A bun"
+msgstr "Un chignon"
+
+#: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
 msgstr "Une première nuit guidée dans le village en flammes.\nPassez-la pour commencer au village, de jour."
 
@@ -23623,6 +23651,30 @@ msgstr "Un héros a besoin d'un nom."
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
 msgstr "Commencer l'aventure"
+
+#: scripts/create_screen.gd
+msgid "Black"
+msgstr "Noirs"
+
+#: scripts/create_screen.gd
+msgid "Brown"
+msgstr "Brun"
+
+#: scripts/create_screen.gd
+msgid "Chestnut"
+msgstr "Châtains"
+
+#: scripts/create_screen.gd
+msgid "Copper"
+msgstr "Roux"
+
+#: scripts/create_screen.gd
+msgid "Curls"
+msgstr "Des boucles"
+
+#: scripts/create_screen.gd
+msgid "Dark"
+msgstr "Foncé"
 
 #: scripts/create_screen.gd
 msgid "Dexterity"
@@ -23641,12 +23693,36 @@ msgid "Every slot holds a hero. Delete one in Saves first."
 msgstr "Chaque emplacement a déjà son héros. Supprimez-en un dans Sauvegardes d'abord."
 
 #: scripts/create_screen.gd
+msgid "Fair"
+msgstr "Clair"
+
+#: scripts/create_screen.gd
+msgid "Hair"
+msgstr "Cheveux"
+
+#: scripts/create_screen.gd
 msgid "Intelligence"
 msgstr "Intelligence"
 
 #: scripts/create_screen.gd
+msgid "Looks"
+msgstr "Allure"
+
+#: scripts/create_screen.gd
 msgid "Mana"
 msgstr "Mana"
+
+#: scripts/create_screen.gd
+msgid "Silver"
+msgstr "Argentés"
+
+#: scripts/create_screen.gd
+msgid "Skin"
+msgstr "Teint"
+
+#: scripts/create_screen.gd
+msgid "Straw"
+msgstr "Blonds"
 
 #: scripts/create_screen.gd
 msgid "Strength"
@@ -23657,16 +23733,28 @@ msgid "Tab"
 msgstr "Tab"
 
 #: scripts/create_screen.gd
+msgid "Tan"
+msgstr "Hâlé"
+
+#: scripts/create_screen.gd
 msgid "This book belongs to"
 msgstr "Ce carnet appartient à"
+
+#: scripts/create_screen.gd
+msgid "Tousled"
+msgstr "Ébouriffés"
+
+#: scripts/create_screen.gd
+msgid "Trade"
+msgstr "Métier"
 
 #: scripts/create_screen.gd
 msgid "back"
 msgstr "retour"
 
 #: scripts/create_screen.gd
-msgid "circle one"
-msgstr "entourez la vôtre"
+msgid "change"
+msgstr "changer"
 
 #: scripts/create_screen.gd
 msgid "class"
@@ -23695,6 +23783,10 @@ msgstr "départ"
 #: scripts/create_screen.gd
 msgid "the first night (tutorial)"
 msgstr "la première nuit (tutoriel)"
+
+#: scripts/create_screen.gd
+msgid "to be known by…"
+msgstr "reconnaissable à…"
 
 #: scripts/credits_page.gd
 msgid "next"
@@ -24831,10 +24923,6 @@ msgstr "Le temps qu'il fait, les oiseaux et les feux. À baisser quand une longu
 #: scripts/options_screen.gd
 msgid "adjust"
 msgstr "régler"
-
-#: scripts/options_screen.gd
-msgid "change"
-msgstr "changer"
 
 #: scripts/options_screen.gd
 msgid "keep the old one"

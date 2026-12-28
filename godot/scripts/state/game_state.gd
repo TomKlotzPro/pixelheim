@@ -288,11 +288,11 @@ static func unread_note(target: int, kind: String) -> String:
 
 ## Writes a brand-new hero into a slot (replacing whatever was there) and plays it.
 ## `night`: begin with the Night of Ash (a returning player may skip it).
-func new_hero_in(target: int, name := "", role_id := DEFAULT_ROLE, night := true) -> void:
+func new_hero_in(target: int, name := "", role_id := DEFAULT_ROLE, night := true, look := {}) -> void:
 	save_now()
 	_use_slot(target)
 	slot_note = ""
-	new_game(name, role_id, night)
+	new_game(name, role_id, night, look)
 	save_now()
 	if settings.last_slot != target:
 		settings.last_slot = target
@@ -365,10 +365,11 @@ static func starter_weapon(role_id: String) -> String:
 ## A fresh level-1 hero waking in the village (CREATE_HERO).
 ## `prologue`: a hero made at the title begins with the Night of Ash
 ## (PIX-152); the stand-ins (no save yet, tests, harness runs) start in town.
-func new_game(name := "", role_id := DEFAULT_ROLE, prologue := false) -> void:
+## `look`: the hair and the skin chosen for them.
+func new_game(name := "", role_id := DEFAULT_ROLE, prologue := false, look := {}) -> void:
 	var state := SaveCodec.initial_state()
 	var weapon := InventoryState.create_gear(starter_weapon(role_id))
-	state["hero"] = HeroState.create(name if name != "" else Text.t(DEFAULT_HERO_NAME), role_id).to_dict()
+	state["hero"] = HeroState.create(name if name != "" else Text.t(DEFAULT_HERO_NAME), role_id, look).to_dict()
 	state["gold"] = STARTER_GOLD
 	state["inventory"] = STARTER_ITEMS.duplicate()
 	state["gear"] = [weapon]

@@ -72,11 +72,12 @@ static var _frames_cache := {}
 
 
 ## The hero as dressed: their class's plain clothes under whatever is worn
-## (`worn`: slot -> item id, HeroArt), and the blow of the weapon in hand
-## (PIX-172), else their role's own.
-static func dressed(role_id: String, worn: Dictionary) -> Dictionary:
+## (`worn`: slot -> item id, HeroArt), the hair and skin they chose (`look`,
+## HeroState), and the blow of the weapon in hand (PIX-172), else their role's
+## own.
+static func dressed(role_id: String, worn: Dictionary, look := {}) -> Dictionary:
 	var weapon := Catalog.item(worn.get("weapon", ""))
-	var all := clad(role_id, worn)
+	var all := clad(role_id, worn, look)
 	return {
 		"sheet": "hero/" + HeroArt.key(all), "family": FigureArt.FAMILY, "worn": all,
 		"attack": WEAPON_ATTACKS.get(weapon.get("sprite", ""), ROLE_ATTACKS.get(role_id, "sword")),
@@ -84,9 +85,10 @@ static func dressed(role_id: String, worn: Dictionary) -> Dictionary:
 
 
 ## `worn` and whose it is, for the map's figure (HeroArt) and the book's
-## (HeroDoll): what shows where nothing is worn is their class's.
-static func clad(role_id: String, worn: Dictionary) -> Dictionary:
-	return worn.merged({"role": role_id})
+## (HeroDoll): what shows where nothing is worn is their class's, and their
+## own hair and skin.
+static func clad(role_id: String, worn: Dictionary, look := {}) -> Dictionary:
+	return worn.merged({"role": role_id}).merged(look)
 
 
 ## The hero in plain clothes: everyone starts a courier and a survivor, not a

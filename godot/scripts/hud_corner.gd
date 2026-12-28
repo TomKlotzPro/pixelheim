@@ -169,7 +169,7 @@ func refresh_corner() -> void:
 ## The hero in the window as they are dressed: the book's drawing of them
 ## (HeroDoll), as large as it is there.
 func _dress() -> void:
-	var worn := Figures.clad(GameState.hero.role_id, GameState.pack.worn_items())
+	var worn := GameState.upkeep.hero_clad()
 	if worn == _worn:
 		return
 	_worn = worn
@@ -181,6 +181,7 @@ func _dress() -> void:
 		if not spots.has(name):
 			continue
 		var part := HudArt.piece("hero/" + name, Vector2(spots[name][0], spots[name][1]))
+		part.texture = HeroDoll.own(part.texture, name, worn)
 		part.modulate = layer["tint"]
 		(_body if name.begins_with("body/") else _head).add_child(part)
 	_lids = _head.get_child(-1)

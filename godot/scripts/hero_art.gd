@@ -3,12 +3,21 @@ class_name HeroArt
 ## The hero in all they wear, drawn by our own hand (tools/hand/hero.py): a
 ## sheet a layer on the rig's cells (assets/world/hero/), laid on each other in
 ## the order hero.json gives for the way they face, a weapon and a shield in
-## their item's colour, gloves and boots dyed with theirs. Figures.dressed
-## gives the spec, FigureArt cuts the sheet made here, once an outfit.
+## their item's colour, gloves and boots dyed with theirs, their hair and their
+## skin the ones they chose. Figures.dressed gives the spec, FigureArt cuts the
+## sheet made here, once an outfit.
 
 const FOLDER := FigureArt.FOLDER + "hero/"
 const CELL := 48
 const FACINGS := {"down": "front", "right": "side", "left": "side", "up": "back"}
+## What a hero's own look is chosen from (HeroState's `look`), by the names of
+## the drawings and of hero.json's tones; the first of each is what is drawn
+## when nobody chose, and is never kept.
+const CHOICES := {
+	"cut": ["tousled", "braid", "curls", "bun"],
+	"hair": ["chestnut", "hair", "jet", "straw", "silver"],
+	"skin": ["skin", "tan", "umber", "cocoa"],
+}
 ## The paintbox's tones (tools/hand/kit.py), light to dark, that take an item's
 ## colour.
 const SKIN := ["ffe6c2", "f6c795", "dc9866", "b0654c", "7a3b45"]
@@ -29,12 +38,14 @@ static var _sheets := {}
 static var _layers := {}
 
 
-## What `worn` (slot -> item id, and their "role": Figures.clad) is drawn
-## with: layer -> [its sheet, its tint]. A piece nobody drew leaves the clothes
-## their class set out in, or the bare head.
+## What `worn` (slot -> item id, their "role" and their look: Figures.clad) is
+## drawn with: layer -> [its sheet, its tint]. A piece nobody drew leaves the
+## clothes their class set out in, or the bare head; a hat has a sheet for each
+## cut of the hair it lets out.
 static func layers(worn: Dictionary) -> Dictionary:
 	var out := {
-		"body": [_drawn("body_", worn.get("body", ""), "plain_" + worn["role"] if worn.has("role") else "plain"), Color.WHITE], "head": [_drawn("head_", worn.get("head", ""), "bare"), Color.WHITE],
+		"body": [_drawn("body_", worn.get("body", ""), "plain_" + worn["role"] if worn.has("role") else "plain"), Color.WHITE],
+		"head": [_drawn(_drawn("head_", worn.get("head", ""), "bare"), "_" + worn.get("cut", ""), ""), Color.WHITE],
 		"hand": ["hand", Color.WHITE],
 	}
 	var weapon := Catalog.item(worn.get("weapon", ""))
@@ -55,7 +66,7 @@ static func _drawn(kind: String, piece: String, otherwise: String) -> String:
 static func key(worn: Dictionary) -> String:
 	var gloves := Figures.tint_of(Catalog.item(worn.get("hands", "")), Color.TRANSPARENT)
 	var boots := Figures.tint_of(Catalog.item(worn.get("feet", "")), Color.TRANSPARENT)
-	return "%s %s %s" % [layers(worn), gloves.to_html(), boots.to_html()]
+	return "%s %s %s %s %s" % [layers(worn), gloves.to_html(), boots.to_html(), worn.get("hair", ""), worn.get("skin", "")]
 
 
 static func texture(worn: Dictionary) -> Texture2D:
@@ -70,9 +81,11 @@ static func _dress(worn: Dictionary) -> Image:
 	var wanted := layers(worn)
 	for layer: String in wanted:
 		pieces[layer] = _dyed(wanted[layer][0], wanted[layer][1])
-	var gear := _gear_dyes(worn)
-	for layer: String in ["body", "hand"] if not gear.is_empty() else []:
-		pieces[layer] = Figures.dyed(pieces[layer], CELL, gear)
+	var own := _own_dyes(worn)
+	var gear := _gear_dyes(worn).merged(own["skin"])
+	for dyes: Array in [["body", gear], ["hand", gear], ["head", own["hair"].merged(own["skin"])]]:
+		if not dyes[1].is_empty():
+			pieces[dyes[0]] = Figures.dyed(pieces[dyes[0]], CELL, dyes[1])
 	var size: Vector2i = pieces["body"].get_size()
 	var out := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 	var said := FigureArt.table("hero/hero.json")
@@ -109,6 +122,20 @@ static func _dyed(name: String, tint: Color) -> Image:
 	for tone: String in STEEL:
 		swap[Color(tone).to_rgba32() >> 8] = (Color(tone) * tint).to_rgba32() >> 8
 	return Figures.dyed(_image(name), CELL, swap)
+
+
+## What the hair and the skin they are drawn with turn to: {"hair": tones,
+## "skin": tones}, each empty for the one that is drawn.
+static func _own_dyes(worn: Dictionary) -> Dictionary:
+	var out := {}
+	for part: String in ["hair", "skin"]:
+		var ramps: Dictionary = FigureArt.table("hero/hero.json")["swap"][part]
+		var drawn: Array = ramps[CHOICES[part][0]]
+		var own: Array = ramps.get(worn.get(part, ""), drawn)
+		out[part] = {}
+		for i in drawn.size() if own != drawn else 0:
+			out[part][Color(drawn[i]).to_rgba32() >> 8] = Color(own[i]).to_rgba32() >> 8
+	return out
 
 
 ## What gloves and boots dye on the body: the bare hands and the leather.

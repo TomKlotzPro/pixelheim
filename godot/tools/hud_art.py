@@ -10,7 +10,7 @@ glass of each tube, "hero" each layer of the hero on the medallion.
 
 The hero in the medallion is the book's (doll_art.py): the layers of
 assets/ui/book/doll, the body cut to the window, the head free to stand out of
-it.
+it, above: a braid goes no lower than the glass.
 
 Run from godot/: python3 tools/hud_art.py [OUT] (needs Pillow).
 """
@@ -163,9 +163,11 @@ def hero() -> None:
             continue
         whole = sheet(ROUND + 2 * ROOM, ROUND + 2 * ROOM)
         whole.paste(Image.open(os.path.join(DOLL, name + ".png")).convert("RGBA"), (corner[0] + SEAT[0] + ROOM, corner[1] + SEAT[1] + ROOM))
-        if kind == "body":
+        if kind == "body" or name.endswith("_braid"):
             cut = none(*whole.size)
             cut.paste(window, (ROOM, ROOM))
+            if kind == "head":
+                cut.paste(255, (0, 0, whole.width, ROOM + int(MID)))
             whole.putalpha(AND(whole.getchannel("A"), cut))
         box = whole.getbbox()
         if box is None:
