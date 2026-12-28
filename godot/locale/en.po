@@ -1794,5 +1794,5 @@ msgid "The chest bares its teeth - a mimic!"
 msgstr "The chest bares its teeth - a mimic!"
 
 #: scripts/world_stage.gd
-msgid "Five lanterns on the square, one for each of the five who climbed. Tonight the %s remembers them - and %s."
-msgstr "Five lanterns on the square, one for each of the five who climbed. Tonight the %s remembers them - and %s."
+msgid "Five lanterns on the square, one for each of the five who climbed. Today the %s remembers them - and %s."
+msgstr "Five lanterns on the square, one for each of the five who climbed. Today the %s remembers them - and %s."

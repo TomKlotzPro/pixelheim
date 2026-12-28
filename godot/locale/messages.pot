@@ -18849,7 +18849,7 @@ msgid "Fifty years I counted Pixelheim's lamps from the mountain. Forty-one, las
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Fifty years I kept one lamp. Tonight I put out forty."
+msgid "Fifty years I kept one lamp. Tonight my job is putting out forty."
 msgstr ""
 
 #: assets/data/progression.json
@@ -21177,7 +21177,7 @@ msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
 msgstr ""
 
 #: assets/data/story.json
-msgid "Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
+msgid "Fafnyr lies on the square, spent, and the collar drags at him: north, always north."
 msgstr ""
 
 #: assets/data/story.json
@@ -25781,6 +25781,10 @@ msgid "%s: built - and Pixelheim is a %s now."
 msgstr ""
 
 #: scripts/state/holdings.gd
+msgid "%s: built."
+msgstr ""
+
+#: scripts/state/holdings.gd
 msgid "%s: built. Go and see."
 msgstr ""
 
@@ -26797,15 +26801,11 @@ msgid "%s  %d:%02d"
 msgstr ""
 
 #: scripts/world_stage.gd
-msgid "%s: built."
-msgstr ""
-
-#: scripts/world_stage.gd
 msgid "And today it celebrates: stalls on the square, and a ring toss with a prize for the best throw."
 msgstr ""
 
 #: scripts/world_stage.gd
-msgid "Five lanterns on the square, one for each of the five who climbed. Tonight the %s remembers them - and %s."
+msgid "Five lanterns on the square, one for each of the five who climbed. Today the %s remembers them - and %s."
 msgstr ""
 
 #: scripts/world_stage.gd
@@ -26817,7 +26817,7 @@ msgid "Pixelheim is a %s now."
 msgstr ""
 
 #: scripts/world_stage.gd
-msgid "Pixelheim, a %s raised from the ashes. Tonight it celebrates %s."
+msgid "Pixelheim, a %s raised from the ashes. Today it celebrates %s."
 msgstr ""
 
 #: scripts/world_talks.gd

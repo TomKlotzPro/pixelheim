@@ -111,8 +111,13 @@ func _rows(rows: Array, room: Rect2) -> void:
 			x += one["wide"]
 
 
+## A foe as the story leaves it: Fafnyr with his collar off.
+static func _as_left(id: String) -> Dictionary:
+	return Remembers.FREED if id == CodexScreen.FREED else Figures.monster(id)
+
+
 func _stand(one: Dictionary, x: float, ground: float, names: float) -> void:
-	var spec := Figures.monster(one["id"])
+	var spec := _as_left(one["id"])
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = Figures.frames(spec)
 	sprite.play(Figures.pick(sprite.sprite_frames, "walk", "down"))
@@ -179,7 +184,7 @@ static func _in_rows(some: Array) -> Array:
 ## under it and how far `aside` of its cell in its own pixels, its name's lines, and
 ## how `wide` the two are.
 static func _measured(id: String) -> Dictionary:
-	var spec := Figures.monster(id)
+	var spec := _as_left(id)
 	var frames := Figures.frames(spec)
 	var walk := Figures.pick(frames, "walk", "down")
 	var ink := Ink.used(frames.get_frame_texture(walk, 0))

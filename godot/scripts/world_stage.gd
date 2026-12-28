@@ -266,8 +266,8 @@ func play_ending(choice := Homecoming.HOME) -> void:
 	var town_name := String(Town.tier(GameState.town_tier())["name"]).to_lower()
 	stops.append({
 		"at": MapView.center(square),
-		"line": (Text.t("Five lanterns on the square, one for each of the five who climbed. Tonight the %s remembers them - and %s.")
-			if lanterns else Text.t("Pixelheim, a %s raised from the ashes. Tonight it celebrates %s.")) % [town_name, GameState.hero.hero_name],
+		"line": (Text.t("Five lanterns on the square, one for each of the five who climbed. Today the %s remembers them - and %s.")
+			if lanterns else Text.t("Pixelheim, a %s raised from the ashes. Today it celebrates %s.")) % [town_name, GameState.hero.hero_name],
 	})
 	# Hilda's forge, Fafnyr on its roof, then Maren at her shrine.
 	var forge := Homecoming.forge_words()
