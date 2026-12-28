@@ -5,8 +5,8 @@ extends Node
 ## hero stands in (Weather.air_at), eased in as they cross into a region and
 ## out as they leave it (all at once on a new map); the rain as a shower
 ## comes and goes; the air's pass on the LightRig's layer (shaders/
-## atmosphere.gdshader: haze, fog, frost, mist, rain's veil and the colour
-## mood); and what falls or drifts over the view, in the world - rain and its
+## atmosphere.gdshader: haze, fog, frost, mist, the light between the trees,
+## rain's veil and the colour mood); and what falls or drifts over the view, in the world - rain and its
 ## splashes, snow, the Ash's embers, the coast's salt spray - and the small
 ## life of the world (PIX-225, Motes): fireflies, dawn's mist (PIX-526),
 ## falling leaves, a room's dust, and the bursts the world asks for (dust
@@ -174,6 +174,8 @@ func _shade() -> void:
 		shader.set_shader_parameter(kind, weights[kind])
 	shader.set_shader_parameter("rain", rain)
 	shader.set_shader_parameter("gale", lights.gale)
+	var shaft := world.lights.shaft
+	shader.set_shader_parameter("shaft_light", Vector3(shaft.r, shaft.g, shaft.b) * float(weights["woods"]))
 	var light: Color = lights.light
 	shader.set_shader_parameter("light", Vector3(light.r, light.g, light.b))
 	var tint: Color = mood[0]

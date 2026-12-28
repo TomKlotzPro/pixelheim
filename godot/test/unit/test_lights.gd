@@ -107,6 +107,20 @@ func test_no_moon_through_the_night_of_ashs_smoke_or_its_dawn() -> void:
 	assert_eq(rig.moon(floor, 1.0, 0.0), 0.0, "none under the ground")
 
 
+## The shafts of light between the trees: amber under a low sun, blue by the
+## moon, gone with either.
+func test_the_light_between_the_trees_is_the_suns_or_the_moons() -> void:
+	var day := float(DayNight.DAY_CYCLE_STEPS)
+	var noon := LightRig.shaft_light(DayNight.sun(day * 0.25), false)
+	var evening := LightRig.shaft_light(DayNight.sun(day * 0.5), false)
+	assert_gt(noon.r, noon.b, "the sun's is warm")
+	assert_gt(evening.r / evening.g, noon.r / noon.g, "and amber as it sinks")
+	assert_eq(LightRig.shaft_light(DayNight.sun(day * DayNight.SUNSET), false).g, 0.0, "gone with it")
+	var night := LightRig.shaft_light(DayNight.moon_cast(1.0), true)
+	assert_gt(night.b, night.r, "the moon's is blue")
+	assert_eq(LightRig.shaft_light(DayNight.moon_cast(DayNight.MOON_FROM), true).g, 0.0, "and comes in from nothing")
+
+
 ## The moon's rim on what stands (PIX-545): a clear night's under the sky
 ## alone, and the lightning's, as bright as its flash, never the soft kind.
 func test_the_moon_and_the_lightning_rim_what_stands() -> void:
