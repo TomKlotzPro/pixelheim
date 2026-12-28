@@ -69,6 +69,32 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 	return shown
 
 
+## `shown` told again over the great `foe` it starts under, and over what
+## stands behind them: Fafnyr's own body hid his breath's band, and burnt
+## whoever stood in it. Its edge only, and how far it has run, just before
+## their feet, so a hero before them stands clear of it. A foe the hero can't
+## be lost behind (show_hero) hides no mark.
+static func over(shown: Polygon2D, foe: Enemy) -> void:
+	if not foe.drawing.shows_hero:
+		return
+	var before := Node2D.new()
+	before.position = Vector2(0, foe.global_position.y + 1.0)
+	var again := Polygon2D.new()
+	again.polygon = shown.polygon
+	again.position = -before.position
+	if shown.material is ShaderMaterial:
+		again.material = shown.material
+		# What tells the shader which of the two it draws.
+		again.color.a = 0.5
+	else:
+		again.color = Color.TRANSPARENT
+		_outline(again)
+		Lights.unshade(again)
+	before.add_child(again)
+	foe.add_sibling(before)
+	shown.tree_exiting.connect(before.queue_free)
+
+
 static func _goes(shown: Polygon2D, how: String) -> Callable:
 	return func(far: float) -> void: (shown.material as ShaderMaterial).set_shader_parameter(how, far)
 
@@ -79,6 +105,11 @@ static func _stripe(shown: Polygon2D) -> void:
 	shown.texture = _stripes()
 	shown.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	shown.color = Color(1, 1, 1, 0.5)
+	_outline(shown)
+	Lights.unshade(shown)
+
+
+static func _outline(shown: Polygon2D) -> void:
 	for one: Array in [[4.0, UiStyle.NIGHT], [2.0, UiStyle.GOLD]]:
 		var line := Line2D.new()
 		line.points = shown.polygon
@@ -86,7 +117,6 @@ static func _stripe(shown: Polygon2D) -> void:
 		line.width = one[0]
 		line.default_color = one[1]
 		shown.add_child(line)
-	Lights.unshade(shown)
 
 
 ## The cracking ground of `shape`, one of `circle`'s or of `band`'s.
