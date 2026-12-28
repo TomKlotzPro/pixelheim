@@ -96,6 +96,8 @@ static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) ->
 		root.add_child(layer)
 	if _freeze(view, ground.tile_set):
 		light_ice(view, root)
+	if plan["look"] == "vault":
+		view.dungeon_ground.add_child(PolishedFloor.new(view, (rock.tile_set.get_source(0) as TileSetAtlasSource).texture, painted))
 	view.wall_torches = []
 	for cell: Vector2i in data.grid:
 		if data.grid[cell] == "lamp":
