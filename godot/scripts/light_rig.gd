@@ -632,7 +632,7 @@ func world_view() -> Array[Vector2]:
 	return [to_world * screen.position, to_world.basis_xform(screen.size)]
 
 
-## The banks mirrored in the water, on maps under the sky that have some:
+## The sea's piers and boats mirrored in it, on maps under the sky with water:
 ## on the Reach's plane (One Reach, PIX-269) the water of every map drawn
 ## round the hero's, laid out in the plane (Neighbours.mirror), the view in
 ## the plane's pixels, so nothing jumps at a line.
@@ -644,7 +644,7 @@ func _mirror_water(view: Array[Vector2]) -> void:
 	if map != _water_of or version != _mirror_version:
 		_water_of = map
 		_mirror_version = version
-		var wet := Lights.under_sky(map) and (not laid.is_empty() or map.grid.values().any(func(tile: String) -> bool: return PunyTerrain.ground_of(tile) in PunyTerrain.WATER_GROUNDS))
+		var wet := Lights.under_sky(map) and (not laid.is_empty() or map.grid.values().any(func(tile: String) -> bool: return PunyTerrain.ground_of(tile).begins_with("seawater")))
 		reflections.visible = wet
 		if wet and not laid.is_empty():
 			mirror.set_shader_parameter("water_map", laid["texture"])
@@ -656,9 +656,6 @@ func _mirror_water(view: Array[Vector2]) -> void:
 			mirror.set_shader_parameter("water_map", PunyTerrain.water_map(world.view.look() if world.view != null else map.grid, map.size, map.id, map.shallows))
 			mirror.set_shader_parameter("map_pixels", Vector2(map.size * MapView.TILE))
 			mirror.set_shader_parameter("mirror_origin", world.plane_px() / MapView.TILE)
-		# The river's banks swing in the mirror as on the hero's map's ground.
-		if wet:
-			mirror.set_shader_parameter("river_swing", PunyTerrain.RIVER_SWING.get(map.id, 0.0))
 	if reflections.visible:
 		if world.view != null and world.view.afloat != _afloat:
 			_afloat = world.view.afloat.duplicate()

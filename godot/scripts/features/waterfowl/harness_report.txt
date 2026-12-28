@@ -1,0 +1,4 @@
+# The birds of the inland waters: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+fowl | the heron on this map, what it does (stand, walk, strike, fly) and the cell of the bank it is at, and how many ducks swim there: heron:stand:45,28,ducks:6

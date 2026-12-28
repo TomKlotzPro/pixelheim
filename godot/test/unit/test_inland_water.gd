@@ -292,15 +292,12 @@ func test_a_bank_can_be_drawn_inside_its_waters_cells() -> void:
 	# The river's swing brings a bank no further in than the bank's own
 	# wander can, so the hero stops no shorter of the water for it.
 	assert_eq(_shader_number(shader, "SWING_CAP"), rim + 2.0 * _shader_number(shader, "BANK_WANDER"))
-	# The mirror stands where the sea's does, above the cells' edge, so no
-	# water lies above it (reflections.gdshader).
-	var mirror := (load("res://shaders/reflections.gdshader") as Shader).code
-	assert_gt(_shader_number(mirror, "SPILL"), -rim)
-	# And only what was drawn as water mirrors, by the bank's own sums: by
-	# its cells and its colour the mire's marsh above the bank mirrored the
-	# hero under their feet.
+	# Only what was drawn as water mirrors, by the bank's own sums: by its
+	# cells and its colour the mire's marsh above the bank mirrored the hero
+	# under their feet.
+	var mirror := (load("res://shaders/water_mirror.gdshader") as Shader).code
 	assert_string_contains(mirror, "#include \"res://shaders/water_bank.gdshaderinc\"")
-	assert_string_contains(mirror, "bank_in_water(px, px - mirror_origin * CELL, bank_code, bend, bank_ground) >= 0.0")
+	assert_string_contains(mirror, "float in_water = bank_in_water(px, local_px, code, bend, bank_ground);")
 	assert_string_contains((load("res://shaders/region_tint.gdshader") as Shader).code, "#include \"res://shaders/water_bank.gdshaderinc\"")
 	assert_string_contains(shader, "float in_water = bank_in_water(px, local_px, code, bend, bank_ground);", "as the ground draws it")
 	var seen := 0

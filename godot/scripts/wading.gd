@@ -102,7 +102,7 @@ static func ripple(figure: Node2D, sprite: AnimatedSprite2D, lip := LIP) -> void
 	# review: added after, its back arc crossed the legs), its rings drawn
 	# down at the waterline.
 	ring.position = (figure.position - Vector2(0, 1)).round()
-	ring.offset = Vector2(0, roundf(sprite.position.y + foot(sprite) * sprite.scale.y) + 1.0)
+	ring.offset = Vector2(0, roundf(sprite.position.y + (sprite.offset.y + foot(sprite)) * sprite.scale.y) + 1.0)
 	parent.add_child(ring)
 	var spread := ring.create_tween()
 	spread.tween_property(ring, "frame", RINGS.size() - 1, RIPPLE_SECONDS)

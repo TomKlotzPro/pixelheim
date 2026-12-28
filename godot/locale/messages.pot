@@ -2637,6 +2637,10 @@ msgid "A hero saved out on the open ash near the old mountain cave now wakes whe
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A heron fishes along the banks. Come too near and it takes wing, low over its own reflection. Where the ash fell, it is back once the village stands again"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A hit now reddens the edges of the screen for a moment, more for a heavier blow, and at low health in a fight the edges breathe with your heartbeat"
 msgstr ""
 
@@ -3866,6 +3870,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Dry Feet"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Ducks on the Deepwood's lake and, as the village grows, on the rivers: a pair first, then four ducklings in line behind their mother"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7197,6 +7205,10 @@ msgid "STILL SHADE'S HAND: every look is cut from his own characters, who all sh
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "STILL WATER: the rivers, the woods' lake and the mire's pools now show who and what stands on their bank, by day and by night - you, whoever walks with you, the villagers, the trees, the lamps, the houses"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "STORY THEMES: Fafnyr and Morvax each have a theme of their own as they first appear, the dawn after the Night of Ash has one, and each ending has its own before the victory music takes over"
 msgstr ""
 
@@ -7646,6 +7658,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Steps in Order"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Still Water"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -24130,6 +24146,10 @@ msgstr ""
 
 #: scripts/features/watch_bells/watch_bells.gd
 msgid "Present!"
+msgstr ""
+
+#: scripts/features/waterfowl/feature.gd
+msgid "The heron is back on the river. Nobody had seen one since the Night of Ash."
 msgstr ""
 
 #: scripts/features/wayside_moments/feature.gd

@@ -39,11 +39,6 @@ const int INLAND_THING = 4;
 // How far past his water's cells Shade drew his water (about 4) and his
 // bank, which the land's own tile covers where the bank draws back.
 const float SHADE_BANK = 9.5;
-// How far below the turf the water lies, seen from the front, in pixels: a
-// river's bank, the marsh's low one, the ice's shelf.
-const float BANK_FACE = 6.0;
-const float MIRE_FACE = 3.0;
-const float ICE_FACE = 4.0;
 // How far the bank darkens the water under it, at the most.
 const float BANK_SHADE = 5.0;
 // The mask's blue (cells from the bank / 3) where the water starts to
@@ -95,10 +90,6 @@ vec3 water_ink(int tone, int ink) {
 		return INK_ICE[ink];
 	}
 	return INK_WATER[tone == TONE_DEEP && ink > 0 ? ink - 1 : ink];
-}
-
-float bank_face(int tone) {
-	return tone == TONE_MIRE ? MIRE_FACE : (tone == TONE_ICE ? ICE_FACE : BANK_FACE);
 }
 
 // Shade's full tiles of the land a bank may stand on (PunyTerrain

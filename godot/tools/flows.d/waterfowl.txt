@@ -1,0 +1,8 @@
+# The birds of the inland waters (Waterfowl): the heron by its bank and the
+# ducks on the Reach's river once the village stands again, the heron off when
+# the hero comes near and what is said the first time; the woods' lake has its
+# own whatever the village's age.
+fowl-reach | --map overworld --at 40,33 --town-tier 3 | map=overworld fowl=heron:[a-z]*:4[456],28,ducks:6 | travel
+fowl-pair | --map overworld --at 40,33 --town-tier 2 | map=overworld fowl=heron:[a-z]*:4[456],28,ducks:2 | travel
+fowl-wing | --map overworld --at 46,27 --town-tier 1 alone --wait 1.2 --lang en | map=overworld fowl=heron:fly:[34][0-9],28 log=The heron is back on the river\. Nobody had seen one since the Night of Ash\..* | travel lang
+fowl-lake | --map deepwood --at 11,6 --level 8 alone | map=deepwood fowl=heron:[a-z]*:1[345],8,ducks:6 | travel

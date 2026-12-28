@@ -418,8 +418,10 @@ func test_only_a_map_whose_masks_hold_snow_frays_its_edge() -> void:
 		var view := MapView.new(MapData.load_by_id(id), standing)
 		view.plan(view.data.spawn)
 		view.build(root)
-		assert_gt(view.toned.size(), 1, "%s tones its ground" % id)
-		for material: ShaderMaterial in view.toned:
+		# The mirror in its water takes the ground's masks and draws no snow.
+		var grounds := view.toned.filter(func(material: ShaderMaterial) -> bool: return material.shader != preload("res://shaders/water_mirror.gdshader"))
+		assert_gt(grounds.size(), 1, "%s tones its ground" % id)
+		for material: ShaderMaterial in grounds:
 			assert_eq(material.get_shader_parameter("snow_edge"), id == "frostgate", "%s: its ground frays the snow's edge" % id)
 
 
