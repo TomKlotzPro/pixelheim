@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.500.0",
+      "date": "2026-12-28",
+      "codename": "The Tide's Mirror",
+      "notes": [
+        "The Sea Cave's pools and its tide give the cave back upside down: its walls, its lanterns, whoever wades in them, and what waits in the deepest one.",
+        "At the bottom of the same cave, the font stands on two round steps cut from the reef.",
+        "When a scene plays at the inn's door, you stand beside those who speak, no longer in front of them.",
+        "With Reduce motion on, no ring hangs still on the Cellars' water."
+      ]
+    },
+    {
       "version": "0.499.0",
       "date": "2026-12-28",
       "codename": "Lamps in the Water",
