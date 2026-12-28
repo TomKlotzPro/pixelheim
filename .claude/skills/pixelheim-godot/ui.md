@@ -45,7 +45,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 | `ledgers/` | the ledgers' pictures, Options, the story's last choice |
 | `journal_art.py` | the journal, the letters, the rank-up |
 | `codex_art.py`, `beasts/draw.py` | the bestiary, its beasts |
-| `doll_art.py`, then `first_art.py` | the big hero, then creation and the saves |
+| `doll_art.py`, then `first_art.py` | the big hero, then creation and the saves; the scene behind (`first_scene.py`) is the title's own town and sky: change `tools/title`, run this again; its trees are `first_leaves.py` |
 | `desk_art.py` | windows, buttons, ribbons, tags, plates (`assets/ui/desk/`) |
 | `hud_art.py` | what stands over the world in play, two canvas pixels to one |
 | `map_ink.py` | the map's stamps |

@@ -520,9 +520,10 @@ func _draw_own() -> void:
 	var alive := _kind() == SaveSlots.HERO
 	if alive:
 		var role: String = slot["roleId"]
-		_own.add_child(sky(false))
+		var grown: bool = slot["level"] >= marks["grown_from"]
+		_own.add_child(sky(false, grown))
 		_own.add_child(Book.piece("first/turf_" + role))
-		_own.add_child(Book.piece("first/%s_%s" % ["grown" if slot["level"] >= marks["grown_from"] else "young", role]))
+		_own.add_child(Book.piece("first/%s_%s" % ["grown" if grown else "young", role]))
 		stand(_own, _clad(slot))
 		_own.add_child(animal(role, Vector2(marks["animal"][0], marks["animal"][1])))
 	elif not kept.is_empty():

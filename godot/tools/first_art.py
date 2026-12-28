@@ -26,11 +26,13 @@ from PIL import Image, ImageDraw
 
 import book_art as book
 import doll_art
+import first_scene
 import journal_art
 import pack_art
 from book_art import (AND, CARD, FADED, FOLD, INK, KINDS, LAMP, NIGHT, OR, PENCIL, PENCIL_PALE, SUB, TALL, WIDE, blank, blob, box_of, cel, clear, disc,
                       dots, grow, hatch, hx, limb, line_of, mark, mix, noise, over, painted, part, pen, poly, put, rag, ramp, ring, save, sheet, shift,
                       shrink, slip, spline, sprite, stamp, stroke, wash)
+from first_leaves import GROWN, YOUNG, clumps_of, foliage
 
 ROLES = ("warrior", "mage", "rogue", "cleric", "ranger", "paladin", "necromancer")
 STRIPS: dict = {}
@@ -158,120 +160,34 @@ def quill() -> None:
     strip(frames, "quill", (x, y))
 
 
-# The scene: the first night, or the morning after it.
-HOUSES = ((18, 149, 14, 10, 9), (35, 154, 17, 11, 10), (130, 150, 15, 9, 9), (146, 155, 13, 9, 8))
-FIRES = ((22, 142, 5), (29, 145, 3.4), (43, 146, 7), (50, 149, 4), (136, 143, 4.4), (141, 146, 2.8), (153, 149, 3.4))
-
-
+# The scene (first_scene.py): the first night, the morning after it, or a
+# golden evening once the village stands again.
 def splash() -> Image.Image:
     """The sky's wash: whole inside, its edge as the brush left it."""
     m = blob(SKY)
     return OR(shrink(m, 5), AND(m, over(noise(5, 31), 104)))
 
 
-def houses(img: Image.Image, night: bool) -> None:
-    for x, y, w, h, roof in HOUSES:
-        wall, top = box_of(x, y, x + w, y + h), poly([(x - 2, y), (x + w / 2, y - roof), (x + w + 2, y)])
-        if night:
-            put(img, grow(OR(wall, top)), hx("141a33"))
-            put(img, OR(wall, top), hx("1f2748"))
-            put(img, SUB(top, shift(top, 1, 1)), hx("d9702e"))
-            for wx in (x + 3, x + w - 5):
-                put(img, box_of(wx, y + 3, wx + 2, y + 6), hx("ffc65a"))
-        else:
-            part(img, wall, ramp("fff6df f0dfb8 d2b888 a98a58"), 2)
-            part(img, top, ramp("e58a62 c25a36 923c22 6b2a18"), 2)
-            put(img, box_of(round(x + w / 2 - 1), y + 4, round(x + w / 2 + 1), y + h), hx("6b4a2c"))
-
-
 def scenes() -> None:
     far = splash()
-    x, y = LIGHT
-    # The night: the village burns behind the hero.
-    img = sheet()
-    wash(img, grow(far, 2), hx("8a93b4"), 0.5)
-    put(img, far, hx("46568a"))
-    put(img, AND(shrink(far, 3), rag(33, 40, 20)), hx("3c4b7e"))
-    put(img, AND(shrink(far, 4), poly(spline([(0, 40), (427, 40), (427, 104), (150, 112), (90, 98), (0, 108)], 6, True))), hx("2e3b69"))
-    for cx, big in ((38, 1), (142, 0.62)):
-        for r, tone in ((46, "7c4660"), (35, "b9553c"), (23, "ee9640")):
-            wash(img, AND(AND(disc(cx, 156, r * 1.15 * big, r * 0.8 * big), far), over(noise(5, r), 50)), hx(tone), 0.75)
-    rnd = random.Random(3)
-    for _ in range(26):
-        sx, sy = rnd.randrange(20, 204), rnd.randrange(46, 128)
-        if far.getpixel((sx, sy)):
-            dots(img, [(sx, sy)], hx("f6e8c3"))
-    for sx, sy in ((74, 58), (96, 49), (24, 104), (140, 52)):
-        dots(img, [(sx, sy), (sx + 1, sy), (sx - 1, sy), (sx, sy + 1), (sx, sy - 1)], hx("fff3c4"))
-    hills(img, far, "3a4468 28324f")
-    houses(img, True)
-    lay(img, "sky_night")
-    # The morning after it.
-    img = sheet()
-    wash(img, grow(far, 2), hx("d8e0c8"), 0.6)
-    put(img, far, hx("cfe0d8"))
-    put(img, AND(shrink(far, 3), rag(33, 74, 20)), hx("bcd6d6"))
-    for r, tone, k in ((40, "f7e2a0", 0.7), (28, "f9d98a", 0.8)):
-        wash(img, AND(disc(x, y, r), far), hx(tone), k)
-    for cx, cy, r in ((92, 58, 9), (104, 55, 7), (82, 60, 6), (20, 122, 6), (31, 119, 8)):
-        put(img, disc(cx, cy, r, r * 0.5), hx("f8f2de"))
-    hills(img, far, "c2d096 a5bd78")
-    houses(img, False)
-    lay(img, "sky_day")
-    # What a finger turns: the moon, the sun.
-    img = sheet()
-    wash(img, disc(x, y, 17), hx("8f9fce"), 0.35)
-    part(img, disc(x, y, 11), ramp("fffdf0 f8ecc0 dcc68c b99a62"), 3, hx("1c2444"))
-    for dx, dy, r in ((-3, -2, 2.6), (4, 3, 3.2), (-3, 6, 1.6), (3, -5, 1.6)):
-        put(img, disc(x + dx, y + dy, r), hx("e2cf98"))
-    lay(img, "moon")
-    img = sheet()
-    for i in range(12):
-        a, end = i * math.pi / 6, 19 if i % 2 else 17
-        stroke(img, [(x + 14 * math.cos(a), y + 14 * math.sin(a)), (x + end * math.cos(a), y + end * math.sin(a))], hx("c9862c"))
-    part(img, disc(x, y, 11), ramp("fff3b8 f8cf62 e2a236 b8742a"), 3, hx("7c4c1e"))
-    lay(img, "sun")
-    fire()
-
-
-def hills(img: Image.Image, far: Image.Image, tones: str) -> None:
-    for up, tone in zip((0, 9), ramp(tones)):
-        crest = spline([(14, 162 + up), (40, 157 + up), (80, 163 + up), (130, 158 + up), (180, 162 + up), (207, 159 + up)], 8)
-        put(img, AND(poly(crest + [(207, 200), (14, 200)]), far), tone)
-
-
-def fire() -> None:
-    """The flames on the roofs and what flies up from them, four frames."""
-    frames, rnd = [], random.Random(9)
-    sparks = [(rnd.choice((22, 30, 43, 50, 138, 152)) + rnd.randrange(-5, 6), rnd.random()) for _ in range(16)]
-    for f in range(4):
-        img, sway = sheet(), (0, 1, 0, -1)[f]
-        for i, (x, y, s) in enumerate(FIRES):
-            lean, tall = sway * (1 if i % 2 else -1), 1 + 0.14 * math.sin(f * math.pi / 2 + i)
-            for k, tone in ((1.0, "c8401c"), (0.72, "f08a2c"), (0.42, "ffdf7a")):
-                r = s * k
-                put(img, blob([(x + lean, y - r * 2.2 * tall), (x + r * 0.5, y - r * 1.1), (x + r, y - r * 0.2), (x + r * 0.5, y + r * 0.5),
-                               (x - r * 0.5, y + r * 0.5), (x - r, y - r * 0.3), (x - r * 0.35 + lean * 0.5, y - r * 1.0)]), hx(tone))
-        for i, (x, start) in enumerate(sparks):
-            up = (start + f / 4) % 1
-            dots(img, [(x + round(math.sin(i + up * 6) * 2), round(138 - up * 32))], hx("ffb04a") if up < 0.6 else hx("c8683c"))
-        frames.append(img)
+    for name, hour, stain in (("night", first_scene.NIGHT, "6d6f9a"), ("day", first_scene.DAWN, "e2cdb4"), ("gold", first_scene.GOLDEN, "e8c48a")):
+        # The light climbs between the two: the sky, and the land before it.
+        for layer, scene in zip(("sky", "land"), first_scene.scene(hour)):
+            img = sheet()
+            if layer == "sky":
+                wash(img, grow(far, 2), hx(stain), 0.5)
+            scene = Image.fromarray(scene.astype("uint8"), "RGBA")
+            img.paste(scene, (0, 0), AND(scene.getchannel("A"), far))
+            lay(img, "%s_%s" % (layer, name))
+    lay(first_scene.moon(), "moon", first_scene.around(LIGHT))
+    lay(first_scene.sun(), "sun", first_scene.around(first_scene.SUN))
+    frames = first_scene.flames()
+    for frame in frames:
+        frame.putalpha(AND(frame.getchannel("A"), far))
     strip(frames, "fire")
 
 
 # The trees: a class's own leaves, on the wood of its first year and of later.
-def crown(img: Image.Image, role: str, middle: tuple, reach: tuple, size: tuple, rnd: random.Random) -> None:
-    (cx, cy), (rx, ry), tufts = middle, reach, []
-    for row, gy in enumerate(range(int(cy - ry), int(cy + ry) + 1, 9)):
-        for gx in range(int(cx - rx) + (row % 2) * 6, int(cx + rx) + 1, 12):
-            x, y = gx + rnd.uniform(-2, 2), gy + rnd.uniform(-2, 2)
-            tuft = (x, y, rnd.uniform(*size), rnd.randrange(9999))
-            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 0.98 and not (KINDS[role]["cut"] == "wisps" and tuft[3] % 5 == 0):
-                tufts.append(tuft)
-    for tuft in sorted(tufts, key=lambda t: t[1]):
-        painted(img, *tuft, KINDS[role])
-
-
 def timber(img: Image.Image, role: str, m: Image.Image, grain: list, turn: int) -> None:
     """Wood inked along its grain."""
     tones = KINDS[role]["bark"]
@@ -301,7 +217,7 @@ def hang(img: Image.Image, role: str, middle: tuple, reach: tuple, taken: list, 
 def young(role: str) -> None:
     """The first year: thin, tied to its stake, a twig for each first skill."""
     img, rnd, x, foot, middle, reach = sheet(), random.Random(4), 170, 188, (170, 86), (35, 41)
-    crown(img, role, middle, reach, (7.5, 10.5), rnd)
+    foliage(img, role, clumps_of(YOUNG, middle, reach), 4)
     m = limb([(x + 1, foot, 5.6), (x - 1, foot - 14, 4), (x + 1, foot - 32, 3.4), (x, middle[1] + 8, 2.6), (x - 1, middle[1] - reach[1] * 0.45, 1.2)])
     for pts in ([(x, foot - 2, 3), (x - 9, foot + 1, 1)], [(x + 2, foot - 2, 3), (x + 11, foot + 1, 1)]):
         m = OR(m, limb(pts))
@@ -321,7 +237,7 @@ def young(role: str) -> None:
 def grown(role: str) -> None:
     """Some years on, the hero before it."""
     img, rnd, x, foot, middle, reach = sheet(), random.Random(6), 176, 185, (126, 84), (77, 42)
-    crown(img, role, middle, reach, (8.5, 12), rnd)
+    foliage(img, role, clumps_of(GROWN, middle, reach), 6)
     m = blank()
     for pts in ([(x, foot, 11), (x, foot - 12, 8.4), (x - 1, foot - 34, 7), (x - 3, foot - 56, 6), (x - 9, foot - 76, 4.4), (x - 24, foot - 96, 3), (x - 40, foot - 110, 1.6)],
                 [(x - 2, foot - 52, 5), (x + 8, foot - 72, 3.6), (x + 17, foot - 92, 2.4), (x + 20, foot - 108, 1.4)],
@@ -342,15 +258,16 @@ def grown(role: str) -> None:
 
 
 def turf(role: str) -> None:
-    lit, mid, dark = KINDS[role]["turf"]
+    """The hero's shade on the grass, and the grass that stands before it: no
+    colour under it, so that it lies as well on a night's field as on a
+    morning's."""
+    _, mid, dark = KINDS[role]["turf"]
     img, x, y, rx = sheet(), 112, 188, 91
-    wash(img, AND(disc(x, y, rx, 9), rag(91, 92, 9)), lit, 0.85)
-    shade = AND(disc(x + 6, y + 1, rx * 0.78, 4.6), rag(93, 84, 8))
-    put(img, shade, mid)
-    hatch(img, shade, dark, 3)
+    shade = AND(disc(x + 6, y + 1, rx * 0.72, 4.6), rag(93, 92, 8))
+    wash(img, shade, mix(dark, hx("14182c"), 0.6), 0.62)
     rnd = random.Random(12)
-    for _ in range(63):
-        gx, gy, tone = x + rnd.uniform(-rx, rx) * 0.94, y - 1 + rnd.randrange(0, 5), rnd.choice((mid, dark, dark))
+    for _ in range(90):
+        gx, gy, tone = x + rnd.uniform(-rx, rx) * 0.94, y - 1 + rnd.randrange(0, 6), rnd.choice((mix(mid, dark, 0.5), dark, mix(dark, hx("14182c"), 0.4)))
         for lean, tall in ((-1, 3), (0, 4), (1, 2)):
             stroke(img, [(gx + lean, gy), (gx + lean * 2, gy - tall)], tone)
     lay(img, "turf_%s" % role)
@@ -367,12 +284,10 @@ def of_a_class(role: str) -> None:
     mark(img, "first/gone_%s.png" % role, 60, 60)
     # Its leaves, behind a portrait.
     img, rnd, (w, h) = sheet(), random.Random(5), WINDOW
-    put(img, box_of(40, 40, 39 + w, 39 + h), hx("cfe0d8"))
-    for gy in range(36, 48 + h, 9):
-        for gx in range(36, 48 + w, 12):
-            painted(img, gx + rnd.uniform(-2, 2), gy + rnd.uniform(-2, 2), rnd.uniform(8, 11), rnd.randrange(9999), KINDS[role])
-    wash(img, box_of(40, 40, 39 + w, 39 + h), hx("fff3d0"), 0.16)
-    save(img, "first/leaves_%s.png" % role, (40, 40, 40 + w, 40 + h))
+    box = (40, 40, 40 + w, 40 + h)
+    put(img, box_of(40, 40, 39 + w, 39 + h), KINDS[role]["leaves"][0][3])
+    foliage(img, role, [(40 + rnd.uniform(0, w), 40 + h * i / 9, rnd.uniform(15, 21), rnd.uniform(11, 15)) for i in range(10)], 5, box)
+    save(img, "first/leaves_%s.png" % role, box)
 
 
 # What is written on, and with.

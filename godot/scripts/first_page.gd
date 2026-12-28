@@ -14,7 +14,7 @@ extends BookPage
 const PEN_S := 0.16
 const TURN_S := 0.3
 const LOW := 12.0
-const FIRE_S := 0.15
+const FIRE_S := 0.12
 ## The hero's shadow on the page, this far from them.
 const SHADOW := Color(0, 0, 0, 0.42)
 const FALLS := Vector2(2, 2)
@@ -89,20 +89,23 @@ static func put(on: Control, node: Control) -> Control:
 
 # ---- the left page --------------------------------------------------------------------
 
-## The sky behind the hero, its light its child "light": the moon over the
-## village burning, or the sun of the morning after.
-func sky(night: bool) -> Control:
+## What lies behind the hero: the village burning in the first night, the
+## morning after it, or a golden evening once it stands again (`whole`). Its
+## light, its child "light", climbs between the sky and the land.
+func sky(night: bool, whole := false) -> Control:
 	var out := Control.new()
 	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	out.add_child(Book.piece("first/sky_night" if night else "first/sky_day"))
+	var hour := "night" if night else "gold" if whole else "day"
+	out.add_child(Book.piece("first/sky_" + hour))
+	var light := Book.piece("first/moon" if night else "first/sun")
+	light.name = "light"
+	out.add_child(light)
+	out.add_child(Book.piece("first/land_" + hour))
 	if night:
 		var at: Array = Book.doc()["places"]["first/fire.png"]
 		var fire := Book.cut("first/fire", Book.frame("first/fire", 0), Vector2(at[0], at[1]))
 		out.add_child(fire)
 		_burn.call_deferred(fire)
-	var light := Book.piece("first/moon" if night else "first/sun")
-	light.name = "light"
-	out.add_child(light)
 	return out
 
 
