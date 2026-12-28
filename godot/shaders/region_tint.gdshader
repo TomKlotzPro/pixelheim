@@ -484,6 +484,9 @@ void fragment() {
 		} else if (land == LAND_RIME && !on_road) {
 			land = LAND_SNOW;  // a yard's: its stones come up through it, no rim of its own
 		}
+		if (land == LAND_ASH) {
+			land = ash_of(art, broad);
+		}
 		puddle = ground_life && land == LAND_MIRE && puddled(art);
 		vec3 laid;
 		if (puddle) {
@@ -491,7 +494,7 @@ void fragment() {
 		} else if (paved_ink(art, broad, fine, laid)) {
 			base.rgb = laid;
 			dirt = true;
-		} else if (on_road || land >= LAND_EARTH) {
+		} else if (on_road || (land >= LAND_EARTH && land != LAND_MINE)) {
 			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level, road_life && on_road ? road_wear(art, (vec2(broad.r, broad.b) - 0.5) * 18.0 + (vec2(fine.r, fine.b) - 0.5) * 7.0) : vec3(TROD_HALF, 0.0, 0.0));
 			dirt = true;
 		} else {
@@ -557,6 +560,10 @@ void fragment() {
 		if (ground_hash(art + slot * 3.1) < GLINTS) {
 			base.rgb = vec3(1.0) / max(world_tone.rgb, vec3(0.35));
 		}
+	}
+	// What still glows in the ash takes nothing of the night.
+	if (kind == KIND_TONE && !on_road && own.r > own.b * 2.4 && tinted(tint.rgb, ASH_TINT)) {
+		base.rgb /= clamp(world_tone.rgb, vec3(0.3), vec3(1.0));
 	}
 	// (Never over its foam, its lip or its reeds.)
 	bool open_water = !iced && (inland == INLAND_WATER || sea == SEA_WATER);

@@ -7,23 +7,27 @@ python -B ground.py   writes godot/assets/world/land_*.png:
   land_grain   an art pixel a texel, seamless: red the drifts' ragged borders (a tuft tall and a blade wide), green a
                road's clods, blue an edge's fray (its top five bits) and how tall the blade there stands (its low three);
   land_sheet   the marks, what lies on it, a tone or a colour of the marks' row a pixel (CODE apart): red tufts, 32 px blocks from
-               bare (top row) to thick, green the ash's cracks and embers, 128 px blocks, blue who crossed the snow, 64 px;
+               bare (top row) to thick, green the ash's cracks, 128 px blocks, blue who crossed the snow, 64 px;
                its right half what lies on a road, red, 32 px blocks (EARTHLY: its earth's tones by how far off they are,
-               stones, blades), where feet pass over where they don't; under them, on the same sheet (a browser's shader
-               reads eight pictures at most),
+               stones, blades), where feet pass over where they don't, green what miners left on Blackiron's ground, 128 px,
+               blue what the fire left on the ash, 64 px; under them, on the same sheet (a browser's shader reads eight
+               pictures at most),
   the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
                green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is;
-  the inks     and last a row a country of the land (LANDS), a column a tone, then the marks', the stones', the moss's and the stubble's:
+  the inks     and last a row a country of the land (LANDS), a column a tone, then the marks' (the meadow's, the road's, the
+               fire's, the miners'), the stones', the moss's and the stubble's:
                kit.py's own colours, so no shader names one.
 Nothing in a block touches its border, so the shader deals them by a hash, mirrored or not, and no field repeats.
 """
 from kit import *
 
-LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'peat', 'snowfield', 'ashfield', 'earth', 'rime', 'cinders', 'soil', 'pool']
+LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'peat', 'snowfield', 'ashfield', 'earth', 'rime', 'cinders', 'soil', 'pool', 'minefield']
 MARKS = [C('plaster', 5), C('thatch', 5), C('thatch', 3), C('red', 2), C('lilac', 2), C('lilac', 1), C('flame', 0), C('flame', 2)]
 WHITE, GOLD, OCHRE, RED, LILAC, VIOLET, EMBER, FLARE = range(8, 16)
 STONES = [C('stone', t) for t in (1, 2, 3, 4, 5)] + [C('grass', 2), C('grass', 3), C('grass', 4)]
+BURNT = [C('ember', 1), C('flame', 0), C('flame', 1), C('flame', 2), C('blackstraw', 2), C('blackstraw', 3), C('blackstraw', 4), C('char', 5)]
+MINED = [C('rust', 1), C('rust', 2), C('rust', 3), C('tar', 1), C('tar', 2), C('tar', 3), C('blackiron', 0), C('blackiron', 4)]
 LOOKS = {  # joint, shaded side, three of its face, lit side, gleam
     'gravel':    [('earth', 3), ('earth', 3), ('rime', 3), ('plaster', 2), ('stone', 4), ('plaster', 3), ('stone', 5)],
     'cobbles':   [('stone', 2), ('rime', 2), ('rime', 3), ('stone', 3), ('stone', 3), ('stone', 4), ('stone', 5)],
@@ -185,38 +189,241 @@ def tufts():
     return whole
 
 
+# The ash's cracks, a 128 px block each: a stem, then what splits off it (the point of an earlier line it leaves, then its
+# own). Laid by hand, so that each is one crust's giving way, not a handful of strokes.
+CRACKS = [
+    [[(7, 72), (30, 63), (47, 69), (69, 54), (93, 58), (120, 43)], [(47, 69), (56, 86), (75, 93), (82, 112)], [(69, 54), (65, 37), (79, 22)],
+     [(93, 58), (104, 75), (121, 80)], [(75, 93), (96, 99)]],
+    [[(20, 9), (31, 28), (25, 47), (41, 63), (45, 86), (63, 102), (67, 121)], [(41, 63), (64, 59), (83, 67), (112, 60)], [(83, 67), (92, 85)],
+     [(25, 47), (8, 57)], [(63, 102), (84, 108)]],
+    [[(9, 41), (31, 47), (50, 38), (76, 47), (97, 39), (117, 46)], [(50, 38), (57, 19)], [(76, 47), (86, 66), (112, 73)], [(86, 66), (79, 85), (88, 101)]],
+    [[(8, 60), (35, 52), (61, 64), (89, 55), (105, 35), (121, 31)], [(61, 64), (71, 84), (62, 104), (67, 119)], [(35, 52), (29, 31)],
+     [(89, 55), (115, 64)], [(71, 84), (92, 92)]],
+]
+
+
+def broken(g, line, step=6.0, off=1.7):
+    """A line's way as a crust breaks along it: short straight pieces, each end of one thrown to a side. Its points, some
+    four to a pixel."""
+    way = [np.array(line[0], float)]
+    for a, b in zip(line, line[1:]):
+        a, b = np.array(a, float), np.array(b, float)
+        n = max(int(np.hypot(*(b - a)) / step), 1)
+        across = np.array([-(b - a)[1], (b - a)[0]]) / max(np.hypot(*(b - a)), 1)
+        way += [a + (b - a) * i / n + across * g.uniform(-off, off) * (i < n) for i in range(1, n + 1)]
+    out = []
+    for a, b in zip(way, way[1:]):
+        n = max(int(np.hypot(*(b - a)) * 4), 1)
+        out += [a + (b - a) * i / n for i in range(n)]
+    return np.array(out)
+
+
 def cracks():
-    """The ash: long cracks that fork, their far lip lit, an ember left deep in some."""
+    """The ash's cracks: widest along the stem, closing to a hair at every end, a spur here and there where the crust gave
+    a little. The far wall (north, west) stands in the dark, the bottom glows where the fire hasn't left it, the near lip
+    holds the light."""
+    whole = np.zeros((N, N), int)
+    for k, lines in enumerate(CRACKS):
+        g = rng(300 + k)
+        gone = np.zeros((130, 130), bool)
+        spurs = []
+        for i, line in enumerate(lines + [None] * 40):
+            if line is None:
+                if not spurs:
+                    break
+                line = spurs.pop()
+            way = broken(g, line)
+            at = np.linspace(0, 1, len(way))
+            ragged = np.interp(at * 9, np.arange(10), g.random(10))
+            stem = i == 0
+            wide = np.sin(np.pi * at) ** .7 * (.9 + 1.7 * ragged) if stem else (1 - at) ** .9 * (.4 + 1.2 * ragged) if i < len(lines) else at * 0
+            if i < len(lines):
+                for n in range(int(g.integers(30, 60)), len(way) - 30, int(g.integers(50, 90))):
+                    d = way[n + 8] - way[n - 8]
+                    turn = np.arctan2(d[1], d[0]) + g.choice([-1, 1]) * g.uniform(.8, 1.3)
+                    long = g.uniform(4, 11)
+                    spurs.append([tuple(way[n]), tuple(way[n] + long * np.array([np.cos(turn), .75 * np.sin(turn)]))])
+            hair = []
+            for (x, y), w in zip(way, wide):
+                px = (int(round(x)), int(round(y)))
+                if w >= .8:
+                    r = int(np.ceil(w))
+                    for dy in range(-r, r + 1):
+                        for dx in range(-r, r + 1):
+                            if (dx / w) ** 2 + (dy / (w * .85)) ** 2 <= 1:
+                                gone[px[1] + dy, px[0] + dx] = True
+                elif not hair or hair[-1] != px:
+                    hair.append(px)
+                    if len(hair) > 2 and abs(hair[-1][0] - hair[-3][0]) == 1 and abs(hair[-1][1] - hair[-3][1]) == 1:
+                        hair.pop(-2)  # no stair in a line a pixel wide
+            for x, y in hair:
+                gone[y, x] = True
+        hot, lit = noise(130, 130, 26, 320 + k) > .46, noise(130, 130, 11, 330 + k) > .55
+        block = np.zeros((130, 130), int)
+        for y in range(2, 126):
+            for x in range(2, 126):
+                run = lambda dx, dy: next((n for n in range(1, 6) if not gone[y + dy * n, x + dx * n]), 6)
+                if gone[y, x]:
+                    in_by = min(run(0, -1), run(-1, 0))
+                    block[y, x] = (1, 8, 9, 10, 10, 10)[in_by - 1] if hot[y, x] else (1, 2, 2, 1, 1, 1)[in_by - 1]
+                elif gone[y - 1, x] and gone[y - 2, x] or gone[y, x - 1] and gone[y, x - 2] and gone[y - 1, x - 1]:
+                    block[y, x] = 6
+                elif gone[y - 1, x] and lit[y, x]:
+                    block[y, x] = 5
+                elif gone[y + 1, x] and gone[y + 2, x]:
+                    block[y, x] = 3
+        whole[k // 2 * 128:k // 2 * 128 + 128, k % 2 * 128:k % 2 * 128 + 128] = block[:128, :128]
+    return whole
+
+
+# What the fire left lying: a stone, a lump of coal, a coal still hot, a limb burnt through. A letter a tone: 0 to 5 the
+# ash's own, r, f, F, y an ember's, dark to bright, s and p a stalk's straw.
+LEFT = {'0': 1, '1': 2, '2': 3, '3': 4, '4': 5, '5': 6, 'r': 8, 'f': 9, 'F': 10, 'y': 11, 's': 13, 'p': 14}
+ROCKS = ['.555../55443./544311/.31112/..222.', '.55./5443/4311/.222', '.554./54431/.3112/..22.', '55./431/.22', '.5./542/.22']
+CRUMBS = ['54/22', '5/2', '4', '5']
+COALS = ['.110./14010/01100/.222.', '.10./1410/.022', '10/02', '.1./010/.22']
+HOTS = ['.110../1fF11./0rf112/.00002', '..11./.1rf0/11F02/000.2', '.11./1f10/.0r2']
+STICKS = [
+    '........11./.......14../11....14.../.4111114111/....222.222',
+    '.......111./...11144.../1114....11./.....4111../..222222...',
+    '..1...1..../...4...1.../41144111111/.2222222222',
+]
+
+
+STALKS = [
+    '.p...s./.1.p.1./s1.1.1s/.10110./..010../.22222.',
+    '..s..../p.1..p./1.1.s1./.1101../.0100../.2222..',
+    '...p..s/..1..1./p.1.1../.1101../..001../.22222.',
+    '.s...../.1..s../.1s1.1./..010../.2222..',
+    '..p./s.1./1.1./.01./.222',
+    '.s../.1.s/.010/.222',
+]
+
+
+def stubble(g, block, rows, long, lean):
+    """What a field burnt to: its rows, still, a black stand of stalks where each sheaf was cut, some gone, more of them
+    towards the ends, and a little of the furrow's shade between."""
+    for row in range(rows):
+        y0 = 36 + (row - (rows - 1) / 2) * 9
+        half_long = long / 2 * g.uniform(.8, 1)
+        x = 32 - half_long + g.uniform(-3, 3)
+        while x < 32 + half_long:
+            along = abs(x - 32) / half_long
+            y = int(round(y0 + (x - 32) * lean + g.uniform(-.8, .8)))
+            if g.random() < .5:
+                block[y, int(x):int(x) + int(g.integers(3, 7))] = 3
+            if g.random() > .1 + .45 * along ** 3:
+                stamp(block, int(x), y, STALKS[int(g.integers(0 if along < .7 else 4, len(STALKS)))], LEFT, bool(g.integers(2)))
+            x += g.uniform(5.6, 7.4)
+
+
+def left():
+    """What lies on the ash, 64 px blocks, each one thing with its own round it: two rows of a burnt field's stubble, a row
+    of stones in a family, a row of charcoal, a limb, a few coals not out yet."""
+    whole = np.zeros((N, N), int)
+    for k in range(16):
+        g = rng(900 + k)
+        block = np.zeros((64, 64), int)
+        cx, cy = g.integers(24, 40), g.integers(24, 42)
+        put = lambda arts, near, far: stamp(block, int(cx + g.normal(0, far)), int(cy + g.normal(0, far * .6)), arts[int(g.integers(near, len(arts)))], LEFT, False)
+        if k < 6:
+            stubble(g, block, (5, 4, 5, 3, 4, 3)[k], (50, 46, 42, 48, 38, 32)[k], (-.12, .08, .03, -.06, .14, -.03)[k])
+        elif k < 11:
+            stamp(block, int(cx), int(cy), ROCKS[k % 3], LEFT, False)
+            for _ in range(int(g.integers(2, 4))):
+                put(ROCKS, 2, 7)
+            for _ in range(int(g.integers(3, 6))):
+                put(CRUMBS, 0, 9)
+        elif k < 14:
+            stamp(block, int(cx), int(cy), STICKS[k - 11], LEFT, False)
+            for _ in range(3):
+                put(COALS, 1, 8)
+            put(CRUMBS, 0, 8)
+        else:
+            for _ in range(2):
+                put(HOTS, 0, 5)
+            for _ in range(4):
+                put(COALS, 0, 7)
+        whole[k // 4 * 64:k // 4 * 64 + 64, k % 4 * 64:k % 4 * 64 + 64] = block
+    return whole
+
+
+def ruts(g, block, line):
+    """A cart's two wheels, sunk while it was wet: the far side of each in the shade, its near lip in the light, broken off
+    where the ground was hard."""
+    way = broken(g, line, 14, 1.2)
+    for wheel in (-4, 5):
+        hard = np.interp(np.linspace(0, 14, len(way)), np.arange(15), g.random(15))
+        for (x, y), h in zip(way, hard):
+            i, j = int(round(x)), int(round(y + wheel))
+            if h > .3 and 2 < i < 125 and 3 < j < 122:
+                block[j, i] = 2 if h > .7 else 3
+                block[j + 1, i] = 3
+                if block[j + 2, i] == 0:
+                    block[j + 2, i] = 5
+
+
+def heaped(seed, cx, cy, rx, ry, lobes=.7):
+    """How far out of a spill's middle each pixel of a block lies, its rim (1) gone out in lobes."""
+    y, x = np.mgrid[0:128, 0:128]
+    return np.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2) + (noise(128, 128, 8, seed, 5) - .5) * lobes
+
+
+def pooled(block, seed, cx, cy, rx, ry):
+    """Rain standing in a hollow, dark as the sky is not: the bank's shade along its far side, the sky in two strokes, and
+    what the ore gave it dried in a rusty line round it."""
+    far = heaped(seed, cx, cy, rx, ry, 1.1)
+    lies = far < 1
+    lies &= move(lies, 1, 0) | move(lies, -1, 0)
+    block[far < 1.55] = 3
+    rim = (move(lies, 1, 1) | move(lies, 0, 1) | move(lies, 1, 0) | move(lies, 0, 2)) & ~lies
+    block[rim] = 9
+    block[rim & (noise(128, 128, 5, seed + 1) > .68)] = 10
+    block[lies] = 12
+    block[lies & ~move(lies, 0, 2)] = 11
+    y, x = np.mgrid[0:128, 0:128]
+    for down, from_x, to_x in ((0, -.62, .1), (1, -.5, .34), (3, .05, .5)):
+        block[lies & move(lies, 0, 2) & (y == cy + down) & (x > cx + from_x * rx) & (x < cx + to_x * rx)] = 13
+
+
+def coal(g, block, seed, cx, cy, rx, ry, lumps):
+    """Coal that fell from a cart: its dust, and lumps in it."""
+    far = heaped(seed, cx, cy, rx, ry)
+    block[far < 1] = 3
+    block[far < .68] = 2
+    for _ in range(lumps):
+        a, r = g.uniform(0, 2 * np.pi), g.uniform(0, 1.05)
+        stamp(block, int(cx + np.cos(a) * r * rx), int(cy + np.sin(a) * r * ry), ['.kc../kccaa/.aaa.', 'kc/aa', 'kca/.aa', '.k/ca', 'ca'][int(g.integers(5))],
+              {'k': 15, 'c': 2, 'a': 14}, False)
+
+
+def tailings(g, block, seed, cx, cy, rx, ry):
+    """Waste rock tipped and trodden flat: chips, thick where the barrow emptied, thinning as they rolled."""
+    for _ in range(150):
+        a, r = g.uniform(0, 2 * np.pi), abs(g.normal(0, .5))
+        stamp(block, int(cx + np.cos(a) * r * rx + r * 8), int(cy + np.sin(a) * r * ry + r * 5), ['65/42', '654/322', '6/2', '54/22', '5', '9a/82', 'a/8', '665/5432/.222'][int(g.integers(8))],
+              {'2': 3, '3': 4, '4': 4, '5': 5, '6': 6, '8': 8, '9': 9, 'a': 10}, False)
+
+
+def worked():
+    """What miners left on Blackiron's ground, 128 px blocks."""
     whole = np.zeros((N, N), int)
     for k in range(4):
-        g = rng(300 + k)
+        g = rng(950 + k)
         block = np.zeros((128, 128), int)
-        for _ in range(3):
-            x, y, turn = g.integers(24, 104), g.integers(18, 110), g.uniform(-.5, .5) + (np.pi if g.integers(2) else 0)
-            walkers = [(x, y, turn, int(g.integers(26, 52)))]
-            while walkers:
-                x, y, turn, left = walkers.pop()
-                for step in range(left):
-                    turn += g.normal(0, .28)
-                    x, y = x + np.cos(turn), y + np.sin(turn) * .6
-                    i, j = int(round(x)), int(round(y))
-                    if not (3 <= i < 124 and 3 <= j < 124):
-                        break
-                    if block[j + 1, i] in (0, 5):
-                        block[j + 1, i] = 5
-                    block[j, i] = 1
-                    if step > 4 and left - step > 8 and g.random() < .05:
-                        walkers.append((x, y, turn + g.choice([-.9, .9]), (left - step) // 2))
-                    if g.random() < .035:
-                        block[j, i] = EMBER
-                        if i < 122:
-                            block[j, i + 1] = FLARE if g.random() < .4 else EMBER
-        for _ in range(7):  # a cinder on its own, a pale flake
-            x, y = g.integers(4, 122), g.integers(4, 122)
-            if not block[y - 1:y + 3, x - 1:x + 4].any():
-                block[y, x:x + 2] = 2
-                block[y + 1, x:x + 3] = 1
-                block[y, x + 2] = 5
+        if k == 0:
+            ruts(g, block, [(4, 78), (34, 70), (64, 58), (96, 56), (123, 62)])
+            pooled(block, 960, 73, 63, 14, 5)
+        elif k == 1:
+            coal(g, block, 961, 52, 58, 25, 12, 26)
+            tailings(g, block, 962, 90, 84, 16, 8)
+        elif k == 2:
+            tailings(g, block, 963, 46, 52, 24, 11)
+            pooled(block, 964, 88, 78, 16, 6.5)
+            pooled(block, 967, 66, 90, 7, 3)
+        else:
+            ruts(g, block, [(4, 40), (30, 44), (58, 56), (82, 78), (92, 104), (94, 121)])
+            coal(g, block, 966, 38, 82, 14, 7, 13)
         whole[k // 2 * 128:k // 2 * 128 + 128, k % 2 * 128:k % 2 * 128 + 128] = block
     return whole
 
@@ -495,12 +702,13 @@ def stones():
 
 
 def inks():
-    out = np.zeros((len(LANDS) + 2 + len(LOOKS) + 2, 8, 3), np.uint8)
+    marks = (MARKS, STONES, BURNT, MINED)
+    out = np.zeros((len(LANDS) + len(marks) + len(LOOKS) + 2, 8, 3), np.uint8)
     for j, name in enumerate(LANDS):
         for tone in range(8):
             out[j, tone] = DAY[C(name, tone)]
-    out[len(LANDS):len(LANDS) + 2] = [[DAY[c] for c in row] for row in (MARKS, STONES)]
-    out[len(LANDS) + 2:-2, 1:] = [[DAY[C(*c)] for c in row] for row in LOOKS.values()]
+    out[len(LANDS):len(LANDS) + len(marks)] = [[DAY[c] for c in row] for row in marks]
+    out[len(LANDS) + len(marks):-2, 1:] = [[DAY[C(*c)] for c in row] for row in LOOKS.values()]
     out[-3, 0] = DAY[C('soil', 0)]  # a field's far lip
     out[-2] = [DAY[C('moss', t)] for t in range(8)]  # what grows in a court's joints
     out[-1] = [DAY[C('blackstraw', t)] for t in range(8)]  # a burnt lawn's stubble
@@ -509,7 +717,7 @@ def inks():
 
 def make(folder=WORLD):
     os.makedirs(folder, exist_ok=True)
-    marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([strewn(), np.zeros((N, N, 2), int)])]) * CODE
+    marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([strewn(), worked(), left()])]) * CODE
     sheet = np.vstack([marks.astype(np.uint8), stones(), np.pad(inks(), ((0, 0), (0, 2 * N - 8), (0, 0)))])
     for name, a in (('shapes', shapes()), ('grain', grain()), ('sheet', sheet)):
         Image.fromarray(a).save(os.path.join(folder, 'land_%s.png' % name))
