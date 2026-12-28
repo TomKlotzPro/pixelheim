@@ -67,7 +67,7 @@
       "name": "The Letter to Blackiron",
       "brief": "Deliver Maren's letter to Old Pell at Blackiron.",
       "objective": {"kind": "deliverTo", "itemId": "letter_pell", "to": "mines_pell", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 20, "xp": 100},
+      "reward": {"gold": 20, "xp": 60},
       "keepsake": "black_ingot",
       "answer": [
         "\"Sorry about the cage.\" Ha! She sat on my canary's cage, fifty years ago. Flat as a griddle. The bird never forgave her.",
@@ -87,7 +87,7 @@
       "name": "The Letter to Greyhold",
       "brief": "Take Maren's letter to Captain Hale at Greyhold.",
       "objective": {"kind": "deliverTo", "itemId": "letter_hale", "to": "greyhold_ulla", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 25, "xp": 150},
+      "reward": {"gold": 25, "xp": 80},
       "keepsake": "oskars_shield",
       "answer": [
         "A letter for the captain? He's... not receiving. But a letter's a letter. Go on.",
@@ -119,7 +119,7 @@
       "name": "The Letter to the Frostgate",
       "brief": "Deliver Maren's letter to Aske on the Frostgate pass.",
       "objective": {"kind": "deliverTo", "itemId": "letter_aske", "to": "frost_aske", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 30, "xp": 200},
+      "reward": {"gold": 30, "xp": 100},
       "keepsake": "lianes_lantern",
       "answer": [
         "She told me to keep her door shut till someone came for the lantern. Fifty years. You took your time.",
@@ -248,7 +248,7 @@
       "name": "The Fen Fever",
       "brief": "The Mirefen's ghosts carry a fever into town on the mist.",
       "objective": {"kind": "kill", "monsterId": "ghost", "count": 3, "label": "Fever-ghosts laid"},
-      "reward": {"gold": 0, "xp": 65},
+      "reward": {"gold": 0, "xp": 40},
       "accepted": "The fen's ghosts bring a fever in on the mist. Lay three of them and I can brew against it.",
       "completed": "The mist is clean again, and I have brewing to spare. From now on, when I heal you, I top your healing potions up to three."
     },
@@ -280,7 +280,7 @@
       "name": "The North Road",
       "brief": "Orc raiders on the Ash Fields keep spooking Wren's riders.",
       "objective": {"kind": "kill", "monsterId": "orc", "count": 3, "label": "Raiders driven off"},
-      "reward": {"gold": 120, "xp": 95},
+      "reward": {"gold": 120, "xp": 55},
       "accepted": "Three fewer raiders on the Ash Fields and my riders can go out again. Mind the big ones.",
       "completed": "The road is clear. My riders taught you to travel light: from now on you walk a tenth faster above ground."
     },
@@ -450,7 +450,7 @@
       "name": "Stones That Walk",
       "brief": "Old Tomas left his basket with the Deepwood's walking stones.",
       "objective": {"kind": "deliver", "itemId": "tomas_basket", "count": 1, "label": "Basket fetched"},
-      "reward": {"gold": 250, "xp": 60},
+      "reward": {"gold": 250, "xp": 40},
       "where": "Among the walking stones, in the Deepwood's south-east corner.",
       "accepted": "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't.",
       "completed": "Full? I left it empty! ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
@@ -583,7 +583,7 @@
       "name": "The Black Seam",
       "brief": "Something guards the seam the Ember Seal's iron came from.",
       "objective": {"kind": "hunt", "named": "seam_warden", "count": 1, "label": "Seam Warden laid low"},
-      "reward": {"gold": 150, "xp": 50},
+      "reward": {"gold": 150, "xp": 35},
       "accepted": "Three floors down, past the cart hall and the west gallery: the Black Seam. Whatever's down there moved in last spring, and it isn't paying rent.",
       "completed": "Black iron, stamped with five marks - the same seam the Ember Seal was poured from. That ingot's theirs as much as ours. Keep it."
     },
@@ -781,7 +781,7 @@
       "name": "Iron for the Foreman",
       "brief": "Garrick wants proof a smith can work Blackiron ore: a helm from his seam.",
       "objective": {"kind": "craft", "itemId": "blackiron_helm", "count": 1, "label": "Blackiron helms forged"},
-      "reward": {"gold": 150, "xp": 50, "itemId": "gem"},
+      "reward": {"gold": 150, "xp": 35, "itemId": "gem"},
       "accepted": "Three lumps of ore and a pelt for the lining. Forge me a Blackiron helm and the seam's yours to work.",
       "completed": "Heavy, true, and it fits my thick head. Take this - we found it in the seam.",
       "opensAfter": "garrick_seam"
