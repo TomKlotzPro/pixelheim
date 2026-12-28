@@ -268,6 +268,9 @@ func test_the_pack_says_better_worse_or_mixed() -> void:
 	var trade_off := _carry("rusty_sword")
 	trade_off["affixes"] = {"strength": 1}
 	assert_eq(state.trade.verdict(trade_off), "mixed", "a stat up, damage down")
+	HeroRules.weapon(state.pack)["bonus"] = 1
+	fine["affixes"] = {"strength": 2}
+	assert_eq(state.trade.verdict(fine), "better", "a point of damage under, and more Attack for its strength")
 	var staff := _carry("apprentice_staff")
 	staff["bonus"] = 20
 	assert_eq(state.trade.verdict(staff), "mixed", "it scales with another stat: no plain upgrade")

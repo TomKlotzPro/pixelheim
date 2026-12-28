@@ -576,7 +576,7 @@ func _numbers(on: Control, numbers: Array, ends: float) -> PackedStringArray:
 ## stay the same after them, or left out. A weapon's is the hero's Attack.
 static func changes(piece: Dictionary, worn: Dictionary, same_too := false) -> Array[Dictionary]:
 	var mine := Trade.numbers(piece)
-	var steps := Trade.compare(piece, worn)
+	var steps := GameState.trade.gains(piece, worn)
 	var out: Array[Dictionary] = []
 	var same: Array[Dictionary] = []
 	for key: String in steps:
@@ -584,8 +584,7 @@ static func changes(piece: Dictionary, worn: Dictionary, same_too := false) -> A
 		var has := int(mine.get(key, 0))
 		var label := number_name(key)
 		if key == "damage":
-			has = GameState.trade.attack_with(piece)
-			step = has - HeroRules.attack(GameState.hero, GameState.pack)
+			has = HeroRules.attack(GameState.hero, GameState.pack) + step
 			label = Text.t("attack").capitalize()
 		var plus := "" if key in ["damage", "armor"] else "+"
 		if step != 0:
