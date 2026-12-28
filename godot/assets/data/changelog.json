@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.495.0",
+      "date": "2026-12-28",
+      "codename": "Warm Hearths, Grim Faces",
+      "notes": [
+        "The great foes are drawn again: faces that mean it, steps that grip the ground, blows that land with all their weight. The others look at you from under a hood or a brow, and every pack of wolves has its leader",
+        "Every room is lived in: goods to the rafters at Odo's, a workbench at the forge, an armchair pulled up to the fire at home",
+        "By lamp or by torch, faces keep their own colours and snow turns to gold. The land has more to tell too: ash in drifts with embers in its cracks, the red earth of Blackiron, old paving that loses its stones to the grass",
+        "At the Town Hall, the page of projects shows the village itself, painted at each of its five ages",
+        "Outdoors, the arrow leads you by the road and over the bridge, no longer straight at the river",
+        "Something wrong? \"Report a problem\", in the pause menu, copies a note to send to whoever gave you the game"
+      ]
+    },
+    {
       "version": "0.494.0",
       "date": "2026-12-28",
       "codename": "A Face of Your Own",

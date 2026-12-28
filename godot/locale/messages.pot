@@ -3193,6 +3193,10 @@ msgid "At the Bench"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "At the Town Hall, the page of projects shows the village itself, painted at each of its five ages"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "At the forge the card shows what tempering makes before you pay, and Hilda's tabs keep off the panel's corner"
 msgstr ""
 
@@ -3462,6 +3466,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "By Our Own Hand"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "By lamp or by torch, faces keep their own colours and snow turns to gold. The land has more to tell too: ash in drifts with embers in its cracks, the red earth of Blackiron, old paving that loses its stones to the grass"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4294,6 +4302,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every roof has a chimney that smokes, the Frostgate's roofs are under snow, and barrels and crates outdoors are back to a sensible size"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every room is lived in: goods to the rafters at Odo's, a workbench at the forge, an armchair pulled up to the fire at home"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6525,6 +6537,10 @@ msgid "Out of the Way"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Outdoors, the arrow leads you by the road and over the bridge, no longer straight at the river"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Outside the walls, the Reach's farmland grows with the town: a plot trampled bare in the Ashes, rows sprouting under a scarecrow at the Hamlet, wheat, a fenced sheep pasture and lamps along the north road at the Village, an orchard and a farmstead with its hay, cart and well under the south wall at the Town, and ripe crops and grazing cows at the City"
 msgstr ""
 
@@ -7486,6 +7502,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Somebody's Boots"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Something wrong? \"Report a problem\", in the pause menu, copies a note to send to whoever gave you the game"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8829,6 +8849,10 @@ msgid "The gold in the deepest vault is the colour of gold again. It had been lo
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The great foes are drawn again: faces that mean it, steps that grip the ground, blows that land with all their weight. The others look at you from under a hood or a brow, and every pack of wolves has its leader"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The great foes are drawn anew at their full size, and at half their health their own cave joins in: the tide comes up, the ice splits, an ore cart breaks loose, an old watch answers its bell. One of them only ever wanted a light"
 msgstr ""
 
@@ -10022,6 +10046,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Wanted"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Warm Hearths, Grim Faces"
 msgstr ""
 
 #: assets/data/changelog.json
