@@ -23,6 +23,7 @@ def embers(heat):
 COAL = Skin('jet', 0, (-.3, .16, .56, .9), over=chipped)
 BAND = Skin('umber', 0, (-.4, .1, .7), over=rivets(.52, 0))
 PLATE = Skin('cinder', 0, (-.4, 0, .5, .84, .98), over=stained('rust', .22, 4, chipped))
+CAP = Skin('cinder', 0, (-.35, .3, 2), over=stained('rust', .34, 5, rivets(1.05, -3.6)))  # a boiler's end on its shoulder, dark as the coal: nothing of it is as bright as its lamp
 PROP = Skin('cocoa', 0, (-.2, .25, .7))
 EDGE = Skin('cinder', 1, (-.3, .1, .45, .78))
 
@@ -33,7 +34,7 @@ def lamp(clay, j, i, size=4):
     clay.turn(j, [(1, 6.2), (16, 6.2)], Skin('jet', 0, (.4, .8)))
     clay.turn(j, [(15.6, 6.4), (15.6, 9.2), (17, 9.6), (19, 8), (22, 5), (23.4, 4), (25.6, 3.8), (26.6, 0)], PLATE.like(over=None))
     clay.limb([j(0, 26, -3.4), j(0, 30, -3), j(0, 32, 0), j(0, 30, 3), j(0, 26, 3.4)], (1.1,) * 5, BAND.like(over=None))
-    rows = [list('j' * 13) for _ in range(14)]
+    rows = [list('J' * 13) for _ in range(14)]
     if size:
         fire = flame(i, size, min(13, round(4 + size * 2.4)))
         y0, x0 = 14 - len(fire), 6 - len(fire[0]) // 2
@@ -64,7 +65,7 @@ HEAP = {'belly': ((-10, 6, 8), .3), 'chest': ((-13, 11, -5), -.4), 'brow': ((-16
 def warden(clay, away, anim, i, seam=1, heap=0, sharp=25, chips=(), lamp_at=None, size=4, trail=None, **p):
     g = giant(M, **p)
     if trail:
-        clay.swoosh(g.arms[0].at, trail[0], g.arms[0].at, trail[1], trail[2], 'flame', (0, 3), 4.5)
+        clay.swoosh(g.arms[0].at, trail[0], g.arms[0].at, trail[1], trail[2], 'flame', (0, 3), 3)
     coal = COAL.like(over=embers(seam))
 
     def fall(name, j):
@@ -76,22 +77,22 @@ def warden(clay, away, anim, i, seam=1, heap=0, sharp=25, chips=(), lamp_at=None
     clay.rock(fall('belly', g.waist.to(0, -2, 0)), (12, 9.5, 14), coal, 11, .78)
     if heap < .5:
         clay.turn(g.waist.to(0, -3, 0), [(-2.4, .96), (-2.4, 1), (2.4, 1), (2.4, .9)], BAND, squash=(12.8, 14.8))
-    clay.rock(fall('chest', g.chest.to(-3, 4, 0)), (15.5, 14, 22), coal, 5, .8)
-    clay.rock(fall('brow', g.chest.to(6, 17, 0, pitch=-.12)), (15, 5.6, 15), coal, 23, .82)
-    if away and not heap:
-        clay.face(g.chest(-18, 5, 1), CHALK, {'w': C('plaster', 1)}, near=9)
+    clay.rock(fall('chest', g.chest.to(-4, 5, 0)), (17, 16, 25), coal, 5, .8)
+    clay.rock(fall('brow', g.chest.to(8, 20, 0, pitch=-.2)), (18, 6.6, 16), coal, 23, .82)
+    if away and not heap and p.get('twist', 0) < .3:  # wound up, it turns its back from us
+        clay.face(g.chest(-21, 6, 1), CHALK, {'w': C('plaster', 1)}, near=9)
     for n, k in ((0, 1), (1, -1)):
         leg, arm, name = g.legs[n], g.arms[n], 'RL'[n]
-        clay.rock(fall('knee' + name, Joint(mix(leg.knee, leg.top, .3), g.root.r)), (7, 8, 7), coal, 41 + n, .78)
-        clay.rock(fall('foot' + name, leg.foot.to(1.5, 0, 0)), (9.5, 4.6, 7.4), COAL, 31 + n, .86)
-        clay.rock(fall('arm' + name, Joint(mix(arm.at, arm.elbow, .55), g.chest.r)), (7, 9, 7), coal, 61 + n, .76)
+        clay.rock(fall('knee' + name, Joint(mix(leg.knee, leg.top, .3), g.root.r)), (8, 9, 8), coal, 41 + n, .78)
+        clay.rock(fall('foot' + name, leg.foot.to(1.5, 0, 0)), (11, 5, 8.6), COAL, 31 + n, .86)
+        clay.rock(fall('arm' + name, Joint(mix(arm.at, arm.elbow, .55), g.chest.r)), (8, 10.5, 8), coal, 61 + n, .76)
         pad = fall('pad' + name, g.chest.to(*(np.array(M['shoulder']) * (1, 1, k)), roll=.38 * k, yaw=.26).to(0, 2, 0))
         if n:  # on this side the gallery's props are still in it
             for f, s, long in ((-5, 3, 15), (2, -2, 9)):
                 clay.limb([pad(f, 4, s), pad(f - long * .25, 4 + long, s - long * .2)], (2.8, 2.6), PROP)
-            clay.rock(pad, (12, 8, 11.5), coal, 87, .8)
+            clay.rock(pad, (14, 10, 13), coal, 87, .8)
         else:
-            clay.turn(pad, [(-6, 12), (-6, 14), (-1.5, 14), (-1.5, 12.8), (4, 11.6), (4, 7), (7, 6.4), (7, 0)], PLATE.like(over=stained('rust', .22, 4, rivets(1.05, -3.6))), sides=6)
+            clay.turn(pad, [(-6, 12), (-6, 14), (-1.5, 14), (-1.5, 12.8), (4, 11.6), (4, 7), (7, 6.4), (7, 0)], CAP, sides=6)
     right, left = g.arms
     aim = unit(right.hand - right.elbow)
     if heap < .5:
@@ -101,17 +102,20 @@ def warden(clay, away, anim, i, seam=1, heap=0, sharp=25, chips=(), lamp_at=None
     else:
         clay.limb([(8, 2.5, 34), (-22, 2.5, 30)], (3, 3), PROP)
         pick(clay, (10, 4, 34), (.98, .1, .12), 20, 14, way=(-.2, .16, -1))
-    clay.rock(fall('foreL', Joint(mix(left.elbow, left.hand, .4), along(left.elbow, left.hand).r)), (7.4, 9, 7.4), coal, 71, .78)
+    clay.rock(fall('foreL', Joint(mix(left.elbow, left.hand, .4), along(left.elbow, left.hand).r)), (8.6, 11, 8.6), coal, 71, .78)
     if heap < .5:
-        clay.turn(along(mix(left.elbow, left.hand, .62), left.hand), [(-2.4, 7), (-2.4, 8.4), (2.4, 8.4), (2.4, 7)], BAND)
-    clay.rock(fall('fist', Joint(left.hand, along(left.elbow, left.hand).r)), (9, 8.4, 9), coal, 77, .82)
-    lamp(clay, g.head.to(5, -15, 0) if lamp_at is None else Joint(lamp_at, Joint().to(0, 0, 0, roll=p.get('tilt', 0)).r), i, size)
+        clay.turn(along(mix(left.elbow, left.hand, .62), left.hand), [(-2.6, 8), (-2.6, 9.6), (2.6, 9.6), (2.6, 8)], BAND)
+    clay.rock(fall('fist', Joint(left.hand, along(left.elbow, left.hand).r)), (11, 10.5, 11), coal, 77, .82)
+    lamp(clay, g.head.to(7, -11, 0) if lamp_at is None else Joint(lamp_at, Joint().to(0, 0, 0, roll=p.get('tilt', 0)).r), i, size)
     for f, u, s, r in chips:
         clay.rock(Joint((f, u, s)), (r, r, r), coal, int(f * 7 + u + 50), .76)
     return clay.paint()
 
 
-M = dict(hip=20, hips=7, spine=21, neck=(14, 1, 0), shoulder=(-1, 7, 22), stance=12, ankle=4.4, leg=(10, 9.5), arm=(20, 20))
+M = dict(hip=22, hips=8, spine=23, neck=(14, 1, 0), shoulder=(-1, 8, 26), stance=14, ankle=4.8, leg=(11, 10.5), arm=(22, 22))
+
+
+PACE = 13
 
 
 def warden_pose(anim, i):
@@ -120,16 +124,16 @@ def warden_pose(anim, i):
         return dict(hip=(0, u, 0), lean=.1, hands=((9, 16, 33), (11, 10, -30)), tilt=(0, .05, 0, -.05)[i])
     if anim == 'walk':
         w = step(i, 8, 6)
-        return dict(hip=(0, (0, -2.4, .8)[w.beat], 1.8 * w.side), lean=(.14, .24, .16)[w.beat], roll=.07 * w.side, twist=-w.c * .2, feet=w.feet,
+        return dict(hip=(0, (0, -2.4, .8)[w.beat], 1.8 * w.side), lean=(.14, .24, .16)[w.beat], roll=.07 * w.side, twist=-w.c * .2, feet=planted(i, PACE, 7),
                     hands=((9 - 9 * w.c, 17 + abs(w.c) * 2, 33), (11 + 9 * w.c, 10 + (0, 0, 4)[w.beat], -30)), tilt=-.14 * w.side)
     if anim == 'windup':
         return [dict(hip=(-1, -4, 2), lean=.3, twist=.4, hands=((-16, 24, 34), (18, 14, -26)), seam=1),
                 dict(hip=(-2, 1, 2), lean=-.12, twist=.42, hands=((-9, 78, 22), (24, 30, -24)), poles=((-.4, .3, 1), (-1, -.2, -.8)), seam=2, nod=.06, size=5),
                 dict(hip=(-3, 2, 2), lean=-.22, twist=.46, hands=((-13, 82, 18), (26, 36, -24)), poles=((-.4, .3, 1), (-1, -.2, -.8)), seam=3, nod=.08, size=5)][i]
     if anim == 'attack':
-        far = ((37, 18, 10, 2.8), (40, 26, 2, 2.4), (34, 22, 28, 2.6), (28, 11, 36, 2), (42, 11, 18, 2.2))
-        hit = dict(hip=(5, -5, 1), lean=.42, twist=-.05, hands=((34, 15, 22), (-8, 24, -28)), feet=((-4, 0), (7, 0)), sharp=20, size=5)
-        return [dict(hip=(3, 1, 0), lean=.12, twist=.1, hands=((20, 72, 20), (4, 26, -30)), seam=3, size=5, trail=((-.5, 1, .1), (.5, .85, 0), 50)),
+        far = ((52, 16, -10, 2.8), (56, 24, 2, 2.4), (45, 21, 14, 2.6), (36, 10, 22, 2), (58, 9, -4, 2.2))
+        hit = dict(hip=(7, -6, 1), lean=.5, twist=-.55, hands=((48, 13, 2), (-14, 26, -34)), feet=((-9, 0), (13, 0)), sharp=20, size=5)
+        return [dict(hip=(3, 1, 0), lean=.12, twist=.1, hands=((20, 72, 20), (4, 26, -30)), seam=3, size=5, trail=((-.5, 1, .1), (.5, .85, 0), 43)),
                 dict(hit, seam=3, chips=far, trail=((.35, 1, 0), (.95, -.55, 0), 49)),
                 dict(hit, seam=2, chips=[(f * 1.1, u * .5, s * 1.15, r * .85) for f, u, s, r in far]),
                 dict(hip=(3, -4, 0), lean=.3, twist=-.05, hands=((25, 20, 26), (6, 12, -29)), feet=((-3, 0), (4, 0)), seam=1)][i]
@@ -149,4 +153,4 @@ def warden_pose(anim, i):
 
 
 if __name__ == '__main__':
-    sheet('seam_warden', warden, warden_pose)
+    sheet('seam_warden', warden, warden_pose, foot=(59, 110), pace=PACE)  # a step back from its middle, so that who fights it stands before its lamp

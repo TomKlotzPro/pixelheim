@@ -50,3 +50,21 @@ func test_a_villager_at_any_size_stands_on_theirs() -> void:
 		assert_almost_eq(_past_the_feet(shadow, sprite, Figures.lift(art) * size, size), size, 0.01, "%s: a pixel of theirs past their feet" % look)
 		assert_false(shadow.z_as_relative, "%s: not raised over the hero with them (the hero's head would darken)" % look)
 		assert_eq(shadow.z_index, 0, "%s: on the ground's own z" % look)
+
+
+## A great beast is drawn behind its feet, its head where it fights: its shadow
+## and its glow lie under its body, whichever side it has turned to.
+func test_a_great_beasts_shadow_turns_with_its_body() -> void:
+	for id: String in ["greymaw", "rimefang"]:
+		var foe := Enemy.new()
+		foe.fighter = Hunts.fighter(id)
+		add_child_autofree(foe)
+		foe.set_physics_process(false)
+		foe.facing = "right"
+		foe.play("idle")
+		var under := foe.drawing.shadow.position.x
+		assert_lt(under, -10.0, "%s: behind it as it faces right" % id)
+		foe.facing = "left"
+		foe.play("idle")
+		assert_eq(foe.drawing.shadow.position.x, -under, "%s: and as it faces left" % id)
+		assert_eq(foe.drawing.aura.position.x, -under, "%s: its glow with it" % id)

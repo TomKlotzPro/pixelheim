@@ -49,8 +49,10 @@ const OF := {"backhand": "sword"}
 ## The blow of a great beast (a cell over the wolves') begins where it lands:
 ## its painter drew it coming down first, which is seen last, as it rises.
 const LANDS := [[1, 1.0], [2, 1.0], [0, 1.0]]
-## A named one's, drawn in four, shows its sweep a blink, then where it landed.
-const FALLS := [[0, 0.5], [1, 1.5], [2, 1.0], [3, 1.0]]
+## A named one's, drawn in four, shows its sweep a blink, then where it landed,
+## its weight still on it longer than the rules' blow (nothing waits on it).
+const FALLS := [[0, 0.5], [1, 1.5], [2, 3.0], [3, 1.0]]
+const FALLS_S := 0.45
 const WOLVES := 48
 ## What fell lies there this many times a frame before it dissolves
 ## (EnemyWounds.lie_down): its painter's last picture, seen.
@@ -189,8 +191,11 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 	for action: String in said["columns"]:
 		var column: Dictionary = said["columns"][action]
 		var played: Array = column.get("played", BLOWS.get(action, range(int(column["frames"])).map(func(i: int) -> Array: return [i, 1.0])))
+		var seconds := float(SECONDS.get(action, 0.0))
 		if action == "attack" and ways == BEAST and size.x > WOLVES:
-			played = LANDS if int(column["frames"]) == LANDS.size() else FALLS
+			var named := int(column["frames"]) != LANDS.size()
+			played = FALLS if named else LANDS
+			seconds = FALLS_S if named else seconds
 		if action == "death":
 			played[-1][1] = LIES
 		var shares := 0.0
@@ -204,7 +209,7 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 				continue
 			var anim := "%s_%s" % [action, way]
 			out.add_animation(anim)
-			out.set_animation_speed(anim, shares / float(SECONDS[action]) if SECONDS.has(action) else float(column["fps"]))
+			out.set_animation_speed(anim, shares / seconds if seconds > 0.0 else float(column["fps"]))
 			# A blow drawn back is held on its last frame until it falls.
 			out.set_animation_loop(anim, column["loop"] and action != "windup")
 			# A frame played twice is one texture, measured once (Ink).

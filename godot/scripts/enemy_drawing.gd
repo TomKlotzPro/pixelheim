@@ -113,6 +113,9 @@ var number := 0
 static var _numbered := 0
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
 var shadow: Sprite2D
+## How far beside its feet its shadow lies as it faces right (turned): a great
+## beast is drawn behind them, its head where it fights.
+var _under := 0.0
 var aura: PointLight2D
 var limelight: PointLight2D
 var lamp: PointLight2D
@@ -131,6 +134,7 @@ func _init(of: Enemy) -> void:
 ## the sprite is added, so it draws under it), a boss's glow with it.
 func lay_shadow() -> void:
 	shadow = ground_shadow(foe.sprite, 1.0, foe.rest_at.y)
+	_under = shadow.position.x
 	foe.add_child(shadow)
 	if foe.boss_like:
 		_weigh()
@@ -598,14 +602,14 @@ func _carry_lamp() -> void:
 
 
 ## Its second half (a named one's act, each of Fafnyr's phases): what shines
-## of it and its own light burn `higher` than at first.
+## of it and its glow on the floor burn `higher` than at first. The light on its
+## body stays: any more, and a white coat is a blank.
 func burn(higher: float) -> void:
 	burning = higher
 	if shine != null:
 		shine.modulate = Color(higher, higher, higher, shine.modulate.a)
 	if aura != null:
 		aura.set_meta("energy", AURA_ENERGY * higher)
-		limelight.set_meta("energy", LIMELIGHT_ENERGY * higher)
 	if lamp != null:
 		_carry_lamp()
 
@@ -787,6 +791,9 @@ func head_foot() -> float:
 ## chase or the flight; a boss's words too, whose head stands up to twenty
 ## pixels higher from behind.
 func turned() -> void:
+	shadow.position.x = -_under if foe.sprite.animation.ends_with("_left") else _under
+	if aura != null:
+		aura.position.x = shadow.position.x
 	var head: float = _crowns.get("up" if "_up" in foe.sprite.animation else "down", crown)
 	if head != crown:
 		crown = head

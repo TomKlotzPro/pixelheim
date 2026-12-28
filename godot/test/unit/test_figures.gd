@@ -242,7 +242,8 @@ func test_the_swipe_shows_as_the_blow_lands() -> void:
 				continue
 			var blow := "attack_" + dir
 			var long := range(frames.get_frame_count(blow)).reduce(func(sum: float, i: int) -> float: return sum + frames.get_frame_duration(blow, i), 0.0) as float
-			assert_almost_eq(long / frames.get_animation_speed(blow), 0.3, 0.001, "%s %s: as long as ever" % [id, blow])
+			# A great one's weight stays on what it struck a moment more.
+			assert_almost_eq(long / frames.get_animation_speed(blow), FigureArt.FALLS_S if id == "dragon" else 0.3, 0.001, "%s %s: as long as ever" % [id, blow])
 		if id in swing:
 			var foot := _foot(spec)
 			var lands := _reach(frames.get_frame_texture("attack_right", 0).get_image(), foot).x
