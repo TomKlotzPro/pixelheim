@@ -31,4 +31,4 @@ forge | --map town_smith station | open=shop_screen tab=Craft | rooms trade scre
 # And at the smithy's lit coal bed, faced at its middle (PIX-402).
 coals | --map town_smith --at 11,3 station | open=shop_screen tab=Craft | rooms trade screen
 # A market stall in the Ashes (PIX-129).
-stall | --map town --town-tier 0 --at 35,25 --keys a,e | open=shop_screen | town trade screen
+stall | --map town --town-tier 0 --at 35,24 --keys a,e | open=shop_screen | town trade screen

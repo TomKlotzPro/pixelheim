@@ -184,7 +184,6 @@ func test_a_letter_waits_for_its_recipient_and_the_pack() -> void:
 func test_each_delivery_meets_its_step_and_takes_the_letter() -> void:
 	state.questing.finish_dialogue("elder")
 	var gold: int = state.pack.gold
-	var xp: int = state.hero.xp
 	var postage := 0
 	var said: Array[String] = []
 	state.message.connect(func(text: String) -> void: said.append(text))
@@ -194,13 +193,16 @@ func test_each_delivery_meets_its_step_and_takes_the_letter() -> void:
 		assert_true(_met(quest_id), "%s delivered" % quest_id)
 		assert_eq(int(state.pack.items.get(quest_id, 0)), 0, "%s handed over" % quest_id)
 		assert_true(state.progression.quests[quest_id]["done"])
-		postage += int(Quests.by_id(quest_id)["reward"]["gold"])
-		assert_eq(said[-1], "Delivered: %s. +%d gold." % [Quests.by_id(quest_id)["name"], Quests.by_id(quest_id)["reward"]["gold"]])
+		var reward: Dictionary = Quests.by_id(quest_id)["reward"]
+		postage += int(reward["gold"])
+		# And the hero on (story errands alone brought them to the Tidecaller at
+		# level 4, too low for an archer).
+		assert_gt(int(reward["xp"]), 0, quest_id)
+		assert_string_starts_with(said[-1], "Delivered: %s. +%d gold, +%d XP." % [Quests.by_id(quest_id)["name"], reward["gold"], reward["xp"]])
 		# Once is all: the next word with them is a word.
 		assert_eq(state.questing.deliver(RECIPIENTS[quest_id]), "")
 	assert_eq(state.pack.gold, gold + postage, "each pays its postage, as the post was paid then")
 	assert_gt(postage, 0)
-	assert_eq(state.hero.xp, xp, "and no XP: the curve is retuned with the story's last step")
 	assert_eq(_letters_carried(), [])
 
 

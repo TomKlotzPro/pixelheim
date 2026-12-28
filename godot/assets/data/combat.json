@@ -3910,6 +3910,7 @@
       "drop": "tams_ladle",
       "scale": 3,
       "tint": [0.7, 1.0, 1.1],
+      "guards": "seacave_grotto_2",
       "bites": false,
       "also": [
         {

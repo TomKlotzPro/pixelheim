@@ -46,7 +46,7 @@
       "name": "The Letter to Saltmere",
       "brief": "Deliver Maren's letter to Old Wenna in Saltmere.",
       "objective": {"kind": "deliverTo", "itemId": "letter_wenna", "to": "saltmere_wenna", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 15, "xp": 0},
+      "reward": {"gold": 15, "xp": 60},
       "keepsake": "tams_ladle",
       "answer": [
         "Fifty years late, and you've got mud on it. Give it here.",
@@ -67,7 +67,7 @@
       "name": "The Letter to Blackiron",
       "brief": "Deliver Maren's letter to Old Pell at Blackiron.",
       "objective": {"kind": "deliverTo", "itemId": "letter_pell", "to": "mines_pell", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 20, "xp": 0},
+      "reward": {"gold": 20, "xp": 100},
       "keepsake": "black_ingot",
       "answer": [
         "\"Sorry about the cage.\" Ha! She sat on my canary's cage, fifty years ago. Flat as a griddle. The bird never forgave her.",
@@ -87,7 +87,7 @@
       "name": "The Letter to Greyhold",
       "brief": "Take Maren's letter to Captain Hale at Greyhold.",
       "objective": {"kind": "deliverTo", "itemId": "letter_hale", "to": "greyhold_ulla", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 25, "xp": 0},
+      "reward": {"gold": 25, "xp": 150},
       "keepsake": "oskars_shield",
       "answer": [
         "A letter for the captain? He's... not receiving. But a letter's a letter. Go on.",
@@ -119,7 +119,7 @@
       "name": "The Letter to the Frostgate",
       "brief": "Deliver Maren's letter to Aske on the Frostgate pass.",
       "objective": {"kind": "deliverTo", "itemId": "letter_aske", "to": "frost_aske", "count": 1, "label": "Letter delivered"},
-      "reward": {"gold": 30, "xp": 0},
+      "reward": {"gold": 30, "xp": 200},
       "keepsake": "lianes_lantern",
       "answer": [
         "She told me to keep her door shut till someone came for the lantern. Fifty years. You took your time.",

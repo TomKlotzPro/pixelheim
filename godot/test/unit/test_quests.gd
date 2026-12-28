@@ -53,7 +53,8 @@ func test_a_givers_first_word_accepts_their_quest() -> void:
 func test_a_quest_says_what_it_pays() -> void:
 	assert_eq(Quests.pay(Quests.by_id("slime_trouble")), "Pays 60 gold, 20 XP")
 	assert_eq(Quests.pay(Quests.by_id("herbs_for_vex")), "Pays 70 gold, 25 XP, %s" % Catalog.item_name("greater_potion"), "an item too")
-	assert_eq(Quests.pay(Quests.by_id("letter_wenna")), "Pays 15 gold", "no XP, none said")
+	assert_eq(Quests.pay(Quests.by_id("letter_wenna")), "Pays 15 gold, 60 XP", "a letter carries the story, and the hero, on")
+	assert_eq(Quests.pay(Quests.by_id("letter_morvax")), "Pays 35 gold", "no XP, none said")
 	assert_eq(Quests.pay(Quests.by_id("maren_relics")), "Pays 300 XP", "no gold, none said")
 	assert_eq(Quests.pay(Quests.by_id("rook_captain")), "Pays as you choose", "a choice pays the option chosen (PIX-192)")
 	for quest: Dictionary in Quests.all():

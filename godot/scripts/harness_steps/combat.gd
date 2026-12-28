@@ -281,6 +281,13 @@ func step_flee() -> void:
 	await h.get_tree().create_timer(0.5).timeout
 
 
+## `meeting`: whoever this map's named foes wait behind, gone, so they rise.
+func step_meeting() -> void:
+	for entry: Dictionary in Hunts.all():
+		if entry["mapId"] == world.map.id:
+			_send_off_guards(entry)
+
+
 ## A named foe's guards gone (Foes.guarded).
 func _send_off_guards(entry: Dictionary) -> void:
 	if entry.has("guards"):

@@ -36,6 +36,16 @@ func test_one_named_monster_per_wild_region_in_board_order() -> void:
 	assert_eq(regions, ["forest", "marsh", "ash", "deepwood", "mire"])
 
 
+## Its guards stand on its own floor (Foes.guarded): waiting behind a pack
+## that isn't there, it would rise at once, on a hero still in another fight.
+func test_who_a_great_foe_waits_behind_is_on_its_floor() -> void:
+	var waits := Hunts.all().filter(func(entry: Dictionary) -> bool: return entry.has("guards"))
+	assert_gt(waits.size(), 1, "the Tidecaller and the Hollow King")
+	for entry: Dictionary in waits:
+		var packs := Depths.spawns_by(MapData.load_by_id(entry["mapId"])).map(func(spawn: Dictionary) -> String: return spawn["id"])
+		assert_has(packs, entry["guards"], entry["id"])
+
+
 func test_each_lair_is_open_ground_well_away_from_the_packs() -> void:
 	for entry in Hunts.all():
 		var map := MapData.load_by_id(entry["mapId"])
