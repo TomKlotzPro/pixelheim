@@ -295,3 +295,18 @@ func test_a_run_up_the_screen_is_never_one_picture_twice() -> void:
 			assert_ne(pieces[cell], pieces.get(cell + Vector2i.DOWN, ""), "%s: %s and the next are two pictures" % [id, cell])
 			if plan["towers"].has(cell + Vector2i.UP):
 				assert_string_ends_with(pieces[cell], Rampart.HEAD, "%s: at %s, against its tower" % [id, cell])
+
+
+## The fort's ways out to its sides, two cells through a wall that runs up the
+## screen, lay whole behind the wall that begins again past them.
+func test_a_way_through_a_run_up_the_screen_is_seen() -> void:
+	var grid := MapData.load_by_id("greyhold").grid
+	var pieces: Dictionary = Rampart.plan(grid, "greyhold")["pieces"]
+	for way: Vector2i in [Vector2i(24, 15), Vector2i(50, 20)]:
+		var open := (way.y + 2) * MapView.TILE
+		for down in range(2, 6):
+			var cell := way + Vector2i.DOWN * down
+			assert_eq(grid[cell], "wall", "%s: the wall goes on" % cell)
+			if pieces.has(cell):
+				open = mini(open, (cell.y + 1) * MapView.TILE - WorldArt.size(Rampart.FAMILY, pieces[cell]).y)
+		assert_gt(open - way.y * MapView.TILE, MapView.TILE, "%s: more than a cell of it in sight" % way)

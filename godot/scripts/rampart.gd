@@ -46,13 +46,16 @@ const STEPS := {1: Vector2i.UP, 2: Vector2i.RIGHT, 4: Vector2i.DOWN, 8: Vector2i
 ## A run across, a run down, and the corners, by `mask`.
 const ACROSS := 10
 const DOWN := 5
+const FAR_END := 4
 const CORNERS := [3, 6, 9, 12]
 ## How many cells wide a layer of wall is: sorted among the actors, each row of
 ## a layer is one canvas item, and Godot lights one by a few lights only
 ## (MapView.LIGHT_BLOCK).
 const SPAN := MapView.LIGHT_BLOCK
-## How many rows of the fort's yard its south wall stands before: nobody walks
-## there, where the hero and the turncoats fought inside the masonry.
+## How many rows a wall stands before. Nobody walks in those of the fort's yard
+## its south wall hides, where the hero and the turncoats fought inside the
+## masonry; and past a way through a run up the screen the wall is drawn from
+## so many cells down, or it stood over the way whole (Greyhold's side gates).
 const HIDES := 2
 
 static var _tiles: TileSet
@@ -73,6 +76,11 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 		if grid[cell] != "wall":
 			continue
 		var sides := mask(grid, cell)
+		var behind := _from_far_end(grid, cell)
+		if behind < HIDES:
+			continue
+		if behind == HIDES:
+			sides = FAR_END
 		var under_tower := sides == DOWN and mask(grid, cell + Vector2i.UP) in CORNERS
 		out["pieces"][cell] = "%s_%d%s" % [stone, sides, HEAD if under_tower else _face(stone, cell, sides)]
 		if sides in CORNERS:
@@ -89,6 +97,17 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 		gate["piece"] = BURNT if ashen else GATE[stone]
 		out["covers"].append_array(gate["tops"])
 	return out
+
+
+## How many cells of wall lie between `cell` and its run's far end, where the
+## wall begins again past a way; more than HIDES for any further, or for none.
+static func _from_far_end(grid: Dictionary, cell: Vector2i) -> int:
+	for up in HIDES + 1:
+		if grid.get(cell + Vector2i.UP * up, "") != "wall":
+			break
+		if mask(grid, cell + Vector2i.UP * up) == FAR_END:
+			return up
+	return HIDES + 1
 
 
 ## The face of a run's `cell`, its neighbours `sides`: plain, or one with
