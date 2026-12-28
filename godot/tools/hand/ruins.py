@@ -616,17 +616,16 @@ abbbbbbbbbbc
 
 
 def sod(c, x0, x1, y0, y1, slant, seed):
-    """A piece of the roof that came down whole: grass does not burn, it goes on growing. `slant`: how far its low edge is to the left."""
+    """A piece of the roof that came down flat on the ash and tore across: grass does not burn, it goes on growing. `slant`: how far its low edge is to the left."""
     yy, xx = grid_of(c)
     u = (yy - y0) / (y1 - y0)
-    rag = (noise(c.h, c.w, 5, seed, 5) - .5) * 5
-    m = (yy >= y0 + rag * .6) & (yy <= y1 + rag * .5) & (xx >= x0 - u * slant + rag) & (xx <= x1 - u * slant + rag)
-    under = np.zeros_like(m)
-    for x in range(x0 - slant + 5, x1 - slant - 3, 9):  # the poles it lay on
-        c.rect(x, y1, x + 3, y1 + 7, C('char', 1)); c.rect(x, y1, x, y1 + 7, C('char', 3)); c.rect(x + 3, y1, x + 3, y1 + 7, C('char', 0))
-    for k in range(1, 5):
-        under |= move(m, 0, k)
-    c.fill(under & ~m, 'earth', 2); c.shade(under & ~m & ~move(under, 0, -2), -1)
+    rag = (noise(c.h, c.w, 5, seed, 5) - .5) * 9
+    m = (yy >= y0 + rag * .4) & (yy <= y1 + rag * .6) & (xx >= x0 - u * slant + rag) & (xx <= x1 - u * slant + rag)
+    m &= abs(xx - (x0 + x1) / 2 - 6 + u * 15 + rag * .4) > 1.5
+    for x, y in ((x0 - slant // 2 - 7, y0 + 7), (x0 - slant - 5, y1 - 5)):  # the poles it lay on, still under it
+        c.rect(x, y, x + 16, y + 3, C('char', 1)); c.rect(x, y, x + 16, y, C('char', 3)); c.rect(x, y + 3, x + 16, y + 3, C('char', 0))
+    under = move(m, 0, 1) | move(m, 0, 2)
+    c.fill(under & ~m, 'earth', 1)
     n = .5 * noise(c.h, c.w, 9, seed + 1, 6) + .5 * noise(c.h, c.w, 3, seed + 2, 3)
     c.fill(m, 'grass', tidy(np.where(n > .60, 4, np.where(n > .36, 3, 2)), m, 2))
     c.shade(m & ~move(m, 0, -1), -1); c.shade(m & ~move(m, 0, 1), 1)
@@ -644,7 +643,7 @@ SAVED = {'a': C('timber', 4), 'b': C('timber', 2), 'c': C('red', 2)}
 
 
 def burnt_6x4():
-    """The meadow roof came down in one piece, poppies and all, and still flowers; its chair never left it."""
+    """The meadow roof came down flat, poppies and all, and still flowers; a chair is still drawn up to the stove."""
     c, p, mid = ruin(6, 4, 2, 461, [(False, 66, 86)], [(38, 64, 18, 5)])
     foot = p.top + 15
     m, _ = back_wall(c, p, [(12, 24), (22, 28), (40, 24), (50, 14), (62, 10), (80, 20), (90, 28), (107, 20)], 462, holes=[(24, foot - 18, 9, 9)])
@@ -660,9 +659,9 @@ def burnt_6x4():
             pipe.dot(k + i, y, C('stone', t if y not in (24, 25) else t + 1))
     pipe.rect(44, 6, 51, 8, C('stone', 1)); pipe.rect(44, 6, 50, 6, C('stone', 3)); pipe.outline(); c.put(pipe, 0, 0)
     standing(c, Cel.map, 40, foot - 8, STOVE, {'p': C('stone', 3), 'q': C('stone', 2), 'r': C('stone', 0), 'a': C('stone', 3), 'b': C('stone', 1), 'c': C('stone', 0), 'k': C('char', 0), 'e': EMBER})
-    standing(c, sod, 72, 106, foot + 3, foot + 24, 9, 465, low=5)
-    standing(c, Cel.map, 80, foot + 2, CHAIR, SAVED)
-    for x, y, k in ((70, foot + 14, 0), (77, foot + 22, 1), (94, foot + 12, 1), (91, foot + 22, 0), (99, foot + 18, 1)):
+    standing(c, sod, 72, 106, foot + 3, foot + 24, 9, 465, low=1)
+    standing(c, Cel.map, 57, foot, CHAIR, SAVED)
+    for x, y, k in ((71, foot + 13, 0), (76, foot + 21, 1), (94, foot + 11, 1), (90, foot + 22, 0), (99, foot + 18, 1)):
         poppy(c, x, y, k)
     d = done(c, p, mid, 461, [(12, 11), (24, 11), (34, 9), (42, 11), (62, 8), (74, 5), (84, 4), (96, 9), (107, 7)])
     corners(c, p, 468, (0, 24), (0, 12))
