@@ -306,7 +306,7 @@ vec2 road_frayed(vec2 px, vec2 way, vec4 fine) {
 	if (!snow_edge) {
 		return at;
 	}
-	float thaw = (land_broad(px * EDGE_QUICK + 40.0).g * 0.8 + fine.g * 0.2 - 0.5) * 2.0 * ROAD_THAW * CELL;
+	float thaw = (land_broad(px * vec2(EDGE_QUICK, 1.0) + 40.0).g - 0.5) * 2.0 * ROAD_THAW * CELL + fine.a;
 	vec2 there = at + way * ROAD_OUT + vec2(0.0, thaw);
 	return road_texel(ivec2(floor(there / CELL))).r > 0.0 ? there : at;
 }
