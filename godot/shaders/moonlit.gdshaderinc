@@ -26,26 +26,38 @@ vec3 moonlit_land(vec3 c, float share) {
 // How much lighter a figure stands than the land at night, under the open
 // sky, its own colours warmer than the blue ground: the hero and a wolf
 // melted into it. White fur takes this much less of it than black (it stood
-// out as it was, and burnt out by a fire).
+// out as it was, and burnt out by a fire). Skin is pale too, but warm
+// (LIFT_WARM): taken for fur it turned to slate between its own brown shades.
+// Its lift makes it a dusty rose.
 const vec3 NIGHT_LIFT = vec3(1.4, 1.05, 0.5);
+const vec3 LIFT_SKIN = vec3(1.4, 0.86, 0.32);
+const vec2 LIFT_WARM = vec2(0.1, 0.22);
 const float LIFT_PALE = 0.7;
 const float LIFT_MOST = 0.9;
 
 // A figure, in the screen's colours: never past its day's (at dusk, half
 // lifted under a light half gone, a fair head glowed).
 vec3 night_lifts(vec3 c) {
-	float dark = 1.0 - LIFT_PALE * smoothstep(0.6, 0.95, dot(c, vec3(0.299, 0.587, 0.114)));
-	return c * min(1.0 + NIGHT_LIFT * dark * world_tone.w, max(LIFT_MOST / world_tone.rgb, vec3(1.0)));
+	float pale = smoothstep(0.6, 0.95, dot(c, vec3(0.299, 0.587, 0.114)));
+	float skin = smoothstep(LIFT_WARM.x, LIFT_WARM.y, c.r - c.b);
+	vec3 lift = mix(NIGHT_LIFT, mix(NIGHT_LIFT * (1.0 - LIFT_PALE), LIFT_SKIN, skin), pale);
+	return c * min(1.0 + lift * world_tone.w, max(LIFT_MOST / world_tone.rgb, vec3(1.0)));
 }
 
 // The end of every light(): LIGHT.rgb is what the light adds to the item,
-// `bare` the item as it shows with none. Under the night's sky the lamps mix
-// what lies there towards what they show (LightRig.blend, MIX): added, the
-// six lamps of the City's avenue lit its flags six times over, one gold blur
-// without a joint, and where two pools met each took the night's blue out of
-// the ground again, down to mustard. And a shadow is a share of the light,
-// only its alpha falling across the edge (NightShadows.left_in_shadow).
-#define LAMP_SHOWS(bare) if (world_tone.w > 0.0 && !LIGHT_IS_DIRECTIONAL) { LIGHT.rgb = max(LIGHT.rgb + bare, vec3(0.0)); } SHADOW_MODULATE.rgb = LIGHT.rgb
+// `bare` the item as it shows with none. Every lamp mixes (Lights.make).
+// Under the night's sky (LAMPS_MIX) it mixes what lies there towards what it
+// shows: added, the six lamps of the City's avenue lit its flags six times
+// over, one gold blur without a joint, and where two pools met each took the
+// night's blue out of the ground again, down to mustard. In a room, under the
+// ground and by day they add up: so slight a mix of so strong a light only
+// adds (LAMP_ADDS). And a shadow is a share of the light, only its alpha
+// falling across the edge (NightShadows.left_in_shadow).
+#ifndef LAMPS_MIX
+#define LAMPS_MIX (world_tone.w > 0.0)
+#endif
+const float LAMP_ADDS = 1.0 / 1024.0;
+#define LAMP_SHOWS(bare) if (!LIGHT_IS_DIRECTIONAL) { LIGHT = LAMPS_MIX ? vec4(max(LIGHT.rgb + bare, vec3(0.0)), LIGHT.a) : vec4(LIGHT.rgb * LIGHT.a / LAMP_ADDS + bare, LAMP_ADDS); } SHADOW_MODULATE.rgb = LIGHT.rgb
 
 // What stands, in the canvas's.
 vec3 moonlit_thing(vec3 c) {
