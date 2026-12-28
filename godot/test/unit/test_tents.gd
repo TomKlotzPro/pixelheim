@@ -147,21 +147,21 @@ func test_a_tent_lights_with_the_evening_and_goes_out_with_its_pack() -> void:
 		assert_eq(glow.find_children("*", "PointLight2D", true, false).size() + int(glow.has_meta("light")), 0)
 
 
-## A hero behind a tent is seen through it, and one beside it takes no bite
-## of it: its cloth's origin, where the seeing through begins, is the top of
-## the cells it blocks.
-func test_a_tent_opens_round_a_hero_behind_it_not_beside_it() -> void:
+## Whoever a tent is drawn over is seen in it: its cloth's origin, where the
+## seeing through begins, is the line it is sorted on. From the top of its
+## cells, a hero beside the smugglers' was lost under its chest.
+func test_a_tent_shows_whoever_it_is_drawn_over() -> void:
 	var view := _view(MapData.load_by_id("saltmere"))
 	var seen := 0
 	for cell: Vector2i in view.camps:
 		if view.camps[cell]["kind"] != "camp":
 			continue
+		var stands := Vector2(cell * MapView.TILE) + Vector2(0, CampsLayer.TENT_BLOCK.end.y)
 		for sprite: Node in view.stand.find_children("*", "Sprite2D", true, false):
 			var cloth := sprite as Sprite2D
-			if cloth.offset == TentArt.corner(view.camps[cell]["art"]) and Vector2i(cloth.global_position / MapView.TILE) == cell:
+			if cloth.global_position == stands and (cloth.material as ShaderMaterial).get_shader_parameter("see"):
 				seen += 1
-				assert_true((cloth.material as ShaderMaterial).get_shader_parameter("see"), "%s seen through" % cell)
-				assert_eq(cloth.global_position, Vector2(cell * MapView.TILE), "%s from the top of its cells" % cell)
+				assert_eq((cloth.get_parent() as Node2D).position, stands, "%s where it is sorted" % cell)
 	assert_eq(seen, 10, "five tents and what shines of them")
 
 
