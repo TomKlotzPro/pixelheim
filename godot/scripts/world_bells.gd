@@ -144,7 +144,7 @@ func _draw_lanterns() -> void:
 	_lanterns.clear()
 	var spots := Bells.lanterns()
 	for i in spots.size():
-		var lantern := LampArt.five(i)
+		var lantern := LampArt.five(i, beat() == Bells.DAWN)
 		world.actors.add_child(lantern)
 		# Walked up to and faced, never walked through: a hero inside the post
 		# faced past it, and E lit nothing.

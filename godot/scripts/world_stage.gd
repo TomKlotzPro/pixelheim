@@ -309,7 +309,7 @@ func set_lanterns() -> void:
 ## Lantern `i` of the row, lit, its light reaching `reach` pixels (0: a flame
 ## and no light): each lights the square about it once it is dark (PIX-577).
 static func lantern(i: int, reach := 40.0) -> Node2D:
-	var root := LampArt.five(i)
+	var root := LampArt.five(i, true)
 	root.add_to_group(LANTERN_ROW)
 	LampArt.five_lit(root, i, reach, Lights.LANTERN, Lights.LANTERN_ENERGY)
 	return root

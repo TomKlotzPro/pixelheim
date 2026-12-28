@@ -412,6 +412,15 @@ func test_a_save_made_in_the_night_resumes_at_its_beat() -> void:
 	assert_eq(_reloaded().progression.bells, Bells.HOLD)
 
 
+## The collar's scene names five keepsakes: each lies at its lantern's foot
+## from then on, and not before.
+func test_each_keepsake_lies_at_its_lantern_once_given() -> void:
+	for i in Bells.lanterns().size():
+		var cold: Node2D = autofree(LampArt.five(i))
+		var given: Node2D = autofree(LampArt.five(i, true))
+		assert_eq(given.get_child_count(), cold.get_child_count() + 1, LampArt.KEEPSAKES[i])
+
+
 ## Each beat is a step of the story, kept at once; what's done within one
 ## (a lantern lit, a roof doused, an ember down) is kept within seconds.
 func test_the_night_saves_as_it_goes() -> void:

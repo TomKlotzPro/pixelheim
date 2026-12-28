@@ -34,7 +34,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | houses | `houses_town.py`, `homes.py` (with `ruins.py`), `houses_hubs.py`, `houses_sites.py` | `houses_*` | `HouseArt` |
 | the burnt farms, burnt and come back | `steads.py` (with `ruins.py`, `trees.py`) | `steads` | `AshRuins` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
-| what a story scene lays down | `story.py` | `story` | `Cutscene` (a `prop` step) |
+| what a story scene lays down, the five keepsakes | `story.py` | `story` | `Cutscene` (a `prop` step), `LampArt.five` |
 | rooms | `rooms.py`, `furniture.py`, `furniture_lived.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
