@@ -73,8 +73,9 @@ func test_no_line_names_a_key_the_player_may_have_moved() -> void:
 ## PIX-432: « I ouvre votre sac. » A key is called what it's called: a
 ## sentence presses it, never stands it up as its subject.
 func test_no_clause_opens_on_a_key() -> void:
-	# After ( or a dash a gloss may follow: "({key:dodge} to roll)".
-	var opens := RegEx.create_from_string("(?:^|[.!?:;)] )\\{key:[a-z_0-9]+\\} \\p{L}|(?:\\(| - )\\{key:[a-z_0-9]+\\} (?!to |for |pour )\\p{L}")
+	# After ( or a dash a gloss may follow, "({key:dodge} to roll)", or the
+	# word that says it is one, "({key:journal} key)".
+	var opens := RegEx.create_from_string("(?:^|[.!?:;)] )\\{key:[a-z_0-9]+\\} \\p{L}|(?:\\(| - )\\{key:[a-z_0-9]+\\} (?!to |for |pour |key\\))\\p{L}")
 	for path: String in ["res://locale/messages.pot", "res://locale/fr.po"]:
 		for line: String in FileAccess.get_file_as_string(path).split("\n"):
 			if line.begins_with("msgid ") or line.begins_with("msgstr "):
