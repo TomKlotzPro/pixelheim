@@ -175,7 +175,9 @@ func test_defeat_wakes_the_hero_at_the_inn() -> void:
 	assert_true(state.upkeep.hurt(999))
 	assert_eq(state.hero.hp, 0)
 	var inn: Dictionary = state.upkeep.wake_at_inn()
-	assert_eq([inn["mapId"], inn["x"], inn["y"]], ["town_inn", 2, 3])
+	assert_eq([inn["mapId"], inn["x"], inn["y"]], ["town_inn", 3, 3])
+	assert_true(RoomArt.placed("town_inn", "bed_plain").has_point(Vector2i(2, 3)), "up beside the bed they lay in")
+	assert_eq(HeroArt.asleep(state.upkeep.hero_clad()).get_size(), Vector2(HeroArt.CELL, HeroArt.CHIN), "their head on its pillow")
 	assert_eq(state.hero.hp, state.hero.stats["maxHp"])
 	assert_eq(state.settlement.bard_song, false)
 

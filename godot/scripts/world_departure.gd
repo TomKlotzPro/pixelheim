@@ -9,6 +9,11 @@ extends Node
 
 ## How long a new corner's bloom holds before it fades.
 const NEW_CORNER_S := 1.5
+## A sleeper's head (HeroArt.asleep) from the foot of the inn's bed, its chin on
+## the sheet's fold; and how long they lie there once back, the dark's opening
+## (Fall.OPENS_S) and a moment more.
+const PILLOW := Vector2(-24, -47)
+const ASLEEP_MS := 1300
 
 var world: World
 ## The way the story kept shut that last stopped the hero (`barred`: true
@@ -166,5 +171,32 @@ func on_player_died() -> void:
 	world.go(place, bed, Passage.CUT)
 	world.player.respawn(MapView.center(bed))
 	world.last_player_position = world.player.position  # a respawn is not a walk
-	world.player.drawing.rise()
+	if inn["woke"] == "inn":
+		_wake_in_bed()
+	else:
+		world.player.drawing.rise()
 	fall.open()
+
+
+## In the inn's bed, beside the cell they get up on: only their head shows, on
+## its pillow, until the dark has opened, or the player does anything at all.
+func _wake_in_bed() -> void:
+	var hero := world.player
+	var bed := RoomArt.placed(world.map.id, "bed_plain")
+	var asleep := Sprite2D.new()
+	asleep.texture = HeroArt.asleep(GameState.upkeep.hero_clad())
+	asleep.centered = false
+	# A pixel nearer than the bed's foot, to lie over it.
+	asleep.position = Vector2(MapView.center(bed.position).x, bed.end.y * MapView.TILE + 1)
+	asleep.offset = PILLOW
+	world.view.actors.add_child(asleep)
+	hero.drawing.show_shadow(false)
+	hero.sprite.hide()
+	var up_at := Time.get_ticks_msec() + ASLEEP_MS
+	while Time.get_ticks_msec() < up_at and String(hero.sprite.animation).begins_with("idle"):
+		await get_tree().process_frame
+	# Gone with the inn, had they left it so soon.
+	if is_instance_valid(asleep):
+		asleep.queue_free()
+	hero.drawing.show_shadow(not hero.dead)
+	hero.sprite.show()
