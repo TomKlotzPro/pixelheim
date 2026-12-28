@@ -22,6 +22,8 @@ const PRESSED := 0.4
 ## Ready to strike this long and never in reach of the hero, it has missed
 ## them as surely.
 const KEPT_OFF := 4.0
+## What it tells while it stands still for one that counts (stand_still).
+const COUNTING := "counting"
 ## The share of its health where a named monster's second act begins: the
 ## boss bar's notch (PIX-624).
 const ACT_AT := 0.5
@@ -493,7 +495,7 @@ func stand_still(seconds: float) -> void:
 		enemy.enter(EnemyState.CHASE)
 	enemy.begin_cast()
 	enemy.play("idle")
-	telling = "counting"
+	telling = COUNTING
 	if keeps_guard:
 		_set_guard(true)
 	_rest = enemy.create_tween()

@@ -62,6 +62,13 @@ func interact(_world: World, _cell: Vector2i) -> bool:
 	return false
 
 
+## Where this moment leads the hero, ahead of the quest they follow, {} for
+## nowhere: a lead as Bearing.at_place makes them, `fight` true when it is the
+## fight's own and no fight fades its line (HudNext.look_again).
+func lead(_world: World) -> Dictionary:
+	return {}
+
+
 ## The hero's blow, shot or spell going off (PlayerSwing.strikes):
 ## `finds.call(at, radius)` says whether it reaches what stands there, as it
 ## would a foe.

@@ -1,9 +1,9 @@
 extends Feature
 ## areas: dungeon combat +vault*
 ## The Hollow King's count in the game: its map layer (KingsCountLayer), E
-## and its cap; and in the harness `--putback` and the report's count=, their
-## rows beside this script and their flows in tools/flows.d/kings_count.txt.
-## The rule is KingsCount's (kings_count.gd).
+## and its cap, the Next line; and in the harness `--putback` and the report's
+## count=, their rows beside this script and their flows in
+## tools/flows.d/kings_count.txt. The rule is KingsCount's (kings_count.gd).
 
 
 func layers() -> Dictionary[String, MapLayer]:
@@ -21,23 +21,28 @@ func interact(world: World, _cell: Vector2i) -> bool:
 	return count != null and count.interact()
 
 
+func lead(world: World) -> Dictionary:
+	var count := of(world.view)
+	return count.lead() if count != null else {}
+
+
 ## The count on `view`'s floor, null where there is none.
 static func of(view: MapView) -> KingsCount:
 	return view.dungeon_objects.get_node_or_null("kings_count") as KingsCount if view != null and is_instance_valid(view.dungeon_objects) else null
 
 
 ## `--putback 0.1`: his gold put back as a hero who reads his marks does it:
-## thing by thing to the pile, E at each, rolling that many seconds before a
+## thing by thing to the hoard, E at each, rolling that many seconds before a
 ## blow lands on them (`--reads 0`: never, 0.5: every other one). Until he
 ## stands down, the hero falls or MOST_S are up; the report's fought= says
 ## how long it took and what it cost.
 func step_putback(h: Harness) -> void:
 	const MOST_S := 120.0
-	const LURE := 4.5
 	var world := h.world
 	var hero := world.player
 	var count := of(world.view)
-	var lead := float(h.flags.value("--putback"))
+	var ground := Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size))
+	var before := float(h.flags.value("--putback"))
 	# How much of the next blow is read, as the harness's own fights read them.
 	var share := float(h.flags.value("--reads", "1"))
 	var read := share
@@ -49,22 +54,17 @@ func step_putback(h: Harness) -> void:
 		cost["at"] = hp
 	GameState.hp_changed.connect(tally)
 	while GameClock.played() - since < MOST_S and not hero.dead and count.counted.size() < count.things.size():
-		var pile := count.pile()
-		var goal := pile
-		if count.carried < 0:
-			goal = _next_thing(count, hero)
-		elif not count.clear():
-			# He is on it: out to the hall's nearer end, for him to follow.
-			goal = pile + Vector2((1.0 if hero.global_position.x > pile.x else -1.0) * LURE * MapView.TILE, 0)
-		var way := hero.global_position.direction_to(goal) if hero.global_position.distance_to(goal) > 4.0 else Vector2.ZERO
+		var to := count.next_cell()
+		var goal := Packs.middle(to) if to != Bearing.NOWHERE else hero.global_position
+		var way := _step(world.map, ground, hero.global_position, to) if hero.global_position.distance_to(goal) > 4.0 else Vector2.ZERO
 		hero.scripted_dir = way
 		var due := _due(h)
 		if was_due != INF and (due == INF or due > was_due + 0.02):
 			read = fmod(read, 1.0) + share
 		was_due = due
-		if read >= 1.0 and due <= lead and hero.moves.can_dodge():
+		if read >= 1.0 and due <= before and hero.moves.can_dodge():
 			# Through him to his gold, or out of the way.
-			hero.moves.dodge(hero.global_position.direction_to(pile) if count.carried >= 0 else way)
+			hero.moves.dodge(way)
 		elif hero.can_act() and hero.global_position.distance_to(goal) < MapView.TILE * 1.2 and count.target().has_area():
 			world.interaction.interact()
 		await h.get_tree().physics_frame
@@ -75,15 +75,13 @@ func step_putback(h: Harness) -> void:
 	await h.get_tree().create_timer(1.5).timeout
 
 
-func _next_thing(count: KingsCount, hero: Player) -> Vector2:
-	var best := count.pile()
-	var far := INF
-	for index in count.things.size():
-		var at := (count.things[index]["node"] as Node2D).position
-		if index not in count.counted and index not in count.rolling and at.distance_to(hero.global_position) < far:
-			far = at.distance_to(hero.global_position)
-			best = at
-	return best
+## Which way a hero at `from` walks to the cell `to`, round what stands
+## between.
+func _step(map: MapData, ground: AStarGrid2D, from: Vector2, to: Vector2i) -> Vector2:
+	var way := Packs.route(ground, Packs.cell_of(from), to)
+	if way.size() <= 2:
+		return from.direction_to(Packs.middle(to))
+	return from.direction_to(Packs.middle(way[1] if Packs.walks_straight(map, from, Packs.middle(way[1])) else way[0]))
 
 
 ## Seconds until the next told blow under the hero lands, INF for none.

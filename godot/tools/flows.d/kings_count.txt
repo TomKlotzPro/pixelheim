@@ -17,5 +17,7 @@ settle-end | --map vault_5 --level 20 fight --foe hollow_king --putback 0.15 --k
 settle-still | still --map vault_5 --level 20 fight --foe hollow_king --putback 0.15 --keys e,e,e,e --wait 1.5 | map=vault_5 open=none count=asleep stood=1 shortcut=open | dungeon combat
 settle-later | --map vault_5 --at 44,9 --hunted hollow_king --seen king_settled --wait 0.3 | map=vault_5 count=asleep bossbar=none | dungeon
 settle-felled | --map vault_5 --at 44,9 --hunted hollow_king --wait 0.3 | map=vault_5 count= bossbar=none | dungeon
+# In his fight the Next line says what he wants, where, and how many are back.
+settle-next | --map vault_5 --at 44,9 --level 20 fight --foe hollow_king --wait 7 --lang en | map=vault_5 nextline=shown nextsays=Put the king's treasures back on his hoard \(0/5\) hudclash=none | dungeon combat
 # The town hears how it ended.
 settle-home | --map town --hunted hollow_king --seen king_settled reveal --lang en | open=reveal_screen tour=The Hollow King has his gold back.* | town story

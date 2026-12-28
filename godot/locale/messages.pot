@@ -13157,7 +13157,7 @@ msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wak
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\""
+msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK on the hoard. Any corner of it.\""
 msgstr ""
 
 #: assets/data/depths.json
@@ -13201,7 +13201,7 @@ msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone 
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Hands OFF my pile!"
+msgid "Hands OFF my hoard!"
 msgstr ""
 
 #: assets/data/depths.json
@@ -13245,7 +13245,11 @@ msgid "Oswin, here!"
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Put that BACK!"
+msgid "Put that BACK on my hoard!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Put the king's treasures back on his hoard"
 msgstr ""
 
 #: assets/data/depths.json
@@ -13265,6 +13269,10 @@ msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "The Kings' Deep"
 msgstr ""
 
@@ -13277,7 +13285,7 @@ msgid "The iron bars on the north stair swing open behind him: a straight way up
 msgstr ""
 
 #: assets/data/depths.json
-msgid "The kings' armoury: racks of rust, a hundred years of it. The fire imps like it down here. It's warm."
+msgid "The kings' armoury: gilt racks, and not one sword left on them. The fire imps like it down here. It's warm."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13309,10 +13317,6 @@ msgid "To the foot of Liane's stair"
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
-msgstr ""
-
-#: assets/data/depths.json
 msgid "Two."
 msgstr ""
 
@@ -13338,6 +13342,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "Up to the pithead"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Wait! I'm counting."
 msgstr ""
 
 #: assets/data/depths.json

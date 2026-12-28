@@ -73,7 +73,7 @@ For any other script or tool, ask by what it does: `python3 godot/tools/layout.p
 
 A feature lives in `scripts/features/<name>/` and no shared file changes. `features/lamps/` is the worked example.
 
-1. Write `feature.gd`, which extends `Feature`. That class documents each hook: presets, map layers, a call every second, E and its prompt, the hero's blow, a great foe's second act. Write only those you use.
+1. Write `feature.gd`, which extends `Feature`. That class documents each hook: presets, map layers, a call every second, E and its prompt, where the Next line leads, the hero's blow, a great foe's second act. Write only those you use.
 2. Put its rules in `scripts/state/<name>.gd` with a test, and its table in `assets/data/`.
 3. Stand a prop with `MapLayer.stand_on` and make it block with `MapLayer.block`.
 4. Beside `feature.gd`, add only what it needs, in the core's own formats: `harness_flags.txt`, `harness_report.txt`, `lookbook_shots.jsonl`.
