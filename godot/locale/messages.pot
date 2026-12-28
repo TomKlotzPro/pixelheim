@@ -5257,6 +5257,10 @@ msgid "In the browser, the game saves the moment its tab is hidden or closed, an
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In the browser, the picture no longer stops for a moment as you walk into a cave"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In the endings the villagers stand where they live again, instead of all in the town's corner"
 msgstr ""
 
@@ -6985,6 +6989,10 @@ msgid "Rock and Snow"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Rock looks like rock: its edge is worn and broken, its walls rise and dip, and pools and ice have uneven banks"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Roll at the last instant or land your heavy blow, and the foe stands open for his: run in together"
 msgstr ""
 
@@ -8437,6 +8445,10 @@ msgid "The Sea Cave is a rock arch at the foot of the cliff, the Ashen Mountain'
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Sea Cave, the Blackiron Shafts and the Ice Cave have been dug anew: round halls, bent ways and nooks, where every room was a square and every way a straight line"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Skills panel grew the full graph: nodes, ascension edges, your walked path aglow - and any missed choice can be claimed right there"
 msgstr ""
 
@@ -9825,6 +9837,10 @@ msgid "Ulla and the old guard come home to keep Pixelheim's gate, and Brother Te
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Under Greyhold and in the Kings' Vault, halls have cut corners, rounded ends and pillars, so that no two look the same"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Under a clear night's moon, what stands takes a faint cool edge on its top and its moon side; none through cloud, indoors or underground"
 msgstr ""
 
@@ -9958,6 +9974,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Walk in armour: the overlays ride the walk-cycle bob, so your gear moves with you instead of floating over you"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Walk into a slanted wall and you follow it, where you used to stop dead at each corner"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10110,6 +10130,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Where the Mirefen meets Blackiron, the line between burnt and green rock wanders instead of running ruled along the ridge, and the wood there grows mixed, two trees to a cell, with no bare lime square showing between them"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Where the Rock Bends"
 msgstr ""
 
 #: assets/data/changelog.json

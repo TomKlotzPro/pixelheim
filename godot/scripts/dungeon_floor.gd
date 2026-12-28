@@ -45,6 +45,8 @@ const ENTRANCES := {
 ## The most rows an entrance grows either way.
 const ENTRANCE_GROWTH := 2
 const ENTRANCE_SALT := 52
+## The salt of the dice that shape the rooms beyond it (_shaped).
+const SHAPE_SALT := 97
 
 
 ## A floor laid out from `spec`: rooms from its `seed`, one per encounter
@@ -106,7 +108,7 @@ static func lay(spec: Dictionary) -> Dictionary:
 			"cell": room.position + room.size / 2,
 			"lift": int(spec.get("lift", 0)),
 		})
-	var laid := {"map": map, "foes": foes, "rooms": rooms, "stairs": stairs}
+	var laid := {"map": map, "foes": foes, "rooms": rooms, "stairs": stairs, "openings": openings}
 	if spec.has("region"):
 		_regional(laid, spec)
 	return laid
@@ -129,6 +131,7 @@ static func _regional(laid: Dictionary, spec: Dictionary) -> void:
 	var rooms: Array[Rect2i] = laid["rooms"]
 	map.style = "cave"
 	var last := rooms[-1]
+	_shaped(map, rooms, spec, laid["openings"], DungeonShape.BROKEN.has(DungeonLook.LOOKS.get(spec["region"], "")))
 	var down := NOWHERE
 	if spec.get("down", false):
 		down = Vector2i(last.end.x - 1, last.position.y + last.size.y / 2)
@@ -330,6 +333,128 @@ static func _takes(map: MapData, room: Rect2i, rows: Rect2i) -> bool:
 					if not grown.has_point(next) and map.grid.get(next, "wall") not in ["wall", "lamp"]:
 						return false
 	return true
+
+
+## The rooms past the entrance as this floor's seed shapes them, by dice of
+## their own once everything else is laid, so that nothing else moves. In a
+## `hollow` nobody built (DungeonShape) every corner is worn, a wall gives way
+## to a bay and the ways between bend at a slant; a mason cut a room's corners,
+## gave it an apse or stood pillars in it, or left it plain. Nothing closes a
+## way in (`openings`) nor opens one round a ford (`spec`'s).
+static func _shaped(map: MapData, rooms: Array[Rect2i], spec: Dictionary, openings: Array[Vector2i], hollow: bool) -> void:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = int(spec["seed"]) * SHAPE_SALT
+	var fords: Array[Rect2i] = []
+	for ford: Dictionary in spec.get("fords", []):
+		fords.append(Rect2i(ford["x"], ford["y"], ford["w"], ford["h"]).grow(2))
+	var keep := fords.duplicate()
+	for cell in openings:
+		keep.append(Rect2i(cell, Vector2i.ONE).grow(1))
+	if hollow:
+		_eased(map, rooms, fords)
+	for i in range(1, rooms.size()):
+		var room := rooms[i]
+		var wide := room.size.x >= 10
+		# The set piece stands in the last room's lower half.
+		var south := 2 if i == rooms.size() - 1 else 3
+		if hollow:
+			var bay := dice.randf() < 0.5
+			for side: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
+				_cut(map, room, side, dice.randi_range(1, south) if side.y > 0 else 2 if wide and not bay else 1, keep)
+			if bay:
+				_bay(map, room, -1, dice.randi_range(2, 5), dice.randf(), keep)
+			_bay(map, room, 1, dice.randi_range(2, 5), dice.randf(), keep)
+			continue
+		match dice.randi_range(0, 3):
+			0:
+				for side: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
+					_cut(map, room, side, 2, keep)
+			1:
+				_bay(map, room, -1, 5, 0.5, keep)
+			2:
+				for x: int in [room.position.x + 2, room.end.x - 3]:
+					for y: int in [room.position.y + 2, room.end.y - 3]:
+						var ring := Rect2i(x - 1, y - 1, 3, 3)
+						if room.size.x >= 9 and room.size.y >= 7 and not keep.any(func(kept: Rect2i) -> bool: return kept.has_point(Vector2i(x, y))) and _all(map, ring, ["floor"]):
+							map.grid[Vector2i(x, y)] = "wall"
+
+
+## Whether every cell of `rect` is one of `tiles`.
+static func _all(map: MapData, rect: Rect2i, tiles: Array) -> bool:
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			if map.grid.get(Vector2i(x, y), "") not in tiles:
+				return false
+	return true
+
+
+## `room`'s corner on the `side` it lies filled in, `n` cells of it along
+## either wall, unless one is kept: the barrel that stood in it moves along,
+## and so does the torch over it.
+static func _cut(map: MapData, room: Rect2i, side: Vector2i, n: int, keep: Array[Rect2i]) -> void:
+	var corner := Vector2i(room.position.x if side.x < 0 else room.end.x - 1, room.position.y if side.y < 0 else room.end.y - 1)
+	var cells: Array[Vector2i] = []
+	for i in n:
+		for j in n - i:
+			cells.append(corner - side * Vector2i(i, j))
+	var beside := corner - Vector2i(side.x * n, 0)
+	for cell in cells:
+		if map.grid[cell] not in ["floor", "barrel", "crate"] or keep.any(func(kept: Rect2i) -> bool: return kept.has_point(cell)):
+			return
+	for cell in cells:
+		if map.grid[cell] != "floor" and map.grid[beside] == "floor":
+			map.grid[beside] = map.grid[cell]
+		map.grid[cell] = "wall"
+	for i in n + 1:
+		var torch := Vector2i(corner.x - side.x * i, corner.y + side.y)
+		if map.grid[torch] == "lamp":
+			map.grid[torch] = "wall"
+			map.grid[torch - Vector2i(side.x * (n + 1 - i), 0)] = "lamp"
+			return
+
+
+## A bay in `room`'s wall to the north (`way` -1) or the south, `long` cells
+## of it if there are as many clear of its torches and corners, set `along`
+## them (0 to 1); one of four or more goes a second row in, its corners cut.
+static func _bay(map: MapData, room: Rect2i, way: int, long: int, along: float, keep: Array[Rect2i]) -> void:
+	var row := room.position.y - 1 if way < 0 else room.end.y
+	var from := room.position.x + 3
+	var to := room.end.x - 3
+	for x in range(room.position.x, room.end.x):
+		if map.grid[Vector2i(x, row)] == "lamp":
+			if x < room.get_center().x:
+				from = maxi(from, x + 2)
+			else:
+				to = mini(to, x - 1)
+	long = mini(long, to - from)
+	if long < 2:
+		return
+	var x := from + roundi((to - from - long) * along)
+	for deep: int in ([2, 1] if long >= 4 else [1]):
+		var bay := Rect2i(x, row if way > 0 else row - deep + 1, long, deep)
+		if bay.position.y < 3 or not _takes(map, room, bay) or keep.any(func(kept: Rect2i) -> bool: return kept.intersects(bay)):
+			continue
+		_carve(map, Rect2i(x, row, long, 1))
+		if deep == 2:
+			_carve(map, Rect2i(x + 1, row + way, long - 2, 1))
+		return
+
+
+## The ways between the rooms bent at a slant: where one turns, its outer
+## corner filled in and its inner one taken off, none of it by a ford or a
+## torch.
+static func _eased(map: MapData, rooms: Array[Rect2i], fords: Array[Rect2i]) -> void:
+	var was := map.grid.duplicate()
+	for cell: Vector2i in was:
+		if was[cell] not in ["floor", "wall"] or rooms.any(func(room: Rect2i) -> bool: return room.has_point(cell)) or fords.any(func(ford: Rect2i) -> bool: return ford.has_point(cell)):
+			continue
+		if was.get(cell + Vector2i.LEFT) == "lamp" or was.get(cell + Vector2i.RIGHT) == "lamp":
+			continue
+		for side: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
+			var across := Vector2i(side.x, 0)
+			var down := Vector2i(0, side.y)
+			if [cell + across, cell + down, cell + side].all(func(open: Vector2i) -> bool: return was.get(open) == "floor") and [cell - across, cell - down].all(func(shut: Vector2i) -> bool: return was.get(shut) == "wall"):
+				map.grid[cell] = "wall" if was[cell] == "floor" else "floor"
 
 
 static func _carve(map: MapData, rect: Rect2i) -> void:

@@ -15,14 +15,16 @@ SCATTER = {'sea': ('damp_1', 'damp_2', 'pebbles_1', 'pebbles_2', 'shells'), 'cry
            'mine': ('dust_1', 'dust_2', 'pebbles_1', 'pebbles_2', 'rubble', 'board', 'crack_1', 'crack_2'), 'ice': ('crack_1', 'crack_2', 'crack_3', 'drift_1', 'drift_2', 'plate_1'),
            'vault': ('inlay_1', 'inlay_2', 'inlay_3', 'broken_1', 'broken_2', 'crack_1', 'crack_2', 'crack_3')}
 # what a room may ask of any of them
-EVERYWHERE = (['face_left', 'face_right', 'deep', 'lamp', 'stair_down', 'stair_up', 'gate_shut', 'gate_open', 'chest', 'chest_open', 'boulder', 'barrel', 'crate']
-              + ['%s_%d' % (n, k) for n in ('face', 'foot') for k in range(1, 9)] + ['floor_%d' % k for k in range(1, 65)] + ['cap_in_' + k for k in ('ne', 'se', 'sw', 'nw')]
-              + ['%s_%d' % (n, m) for n in ('cap', 'worn') for m in range(16)])
+EVERYWHERE = (['wall', 'wall_low', 'foot', 'floor', 'floor_low', 'dark', 'deep', 'lamp', 'stair_down', 'stair_up', 'gate_shut', 'gate_open', 'chest', 'chest_open', 'boulder', 'barrel', 'crate']
+              + ['worn_%d' % m for m in range(16)])
+# and of its walls: rock nobody laid has a crust and a lip, a mason's work a coping and two ends
+BUILT, HOLLOW = {'rim', 'end_left', 'end_right'}, {'crust', 'lip'}
 
 
 def pieces(look):
     out = dict(WALLS[look](), **THINGS[look](), **deep(look), **caught(look))
     assert set(EVERYWHERE) <= set(out), (look, sorted(set(EVERYWHERE) - set(out)))
+    assert BUILT <= set(out) or HOLLOW <= set(out), look
     for name in SCATTER[look]:
         out[name][1]['scatter'] = True
     return out

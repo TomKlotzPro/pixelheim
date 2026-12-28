@@ -5257,6 +5257,10 @@ msgid "In the browser, the game saves the moment its tab is hidden or closed, an
 msgstr "Dans le navigateur, le jeu sauvegarde dès que son onglet est masqué ou fermé, et une fenêtre privée qui ne garde pas les sauvegardes le signale sur l'écran titre"
 
 #: assets/data/changelog.json
+msgid "In the browser, the picture no longer stops for a moment as you walk into a cave"
+msgstr "Dans le navigateur, l'image ne se fige plus un instant quand vous entrez dans une grotte"
+
+#: assets/data/changelog.json
 msgid "In the endings the villagers stand where they live again, instead of all in the town's corner"
 msgstr "Dans les fins, les villageois se tiennent de nouveau chez eux, et non plus tous dans un coin du village"
 
@@ -6985,6 +6989,10 @@ msgid "Rock and Snow"
 msgstr "Roche et neige"
 
 #: assets/data/changelog.json
+msgid "Rock looks like rock: its edge is worn and broken, its walls rise and dip, and pools and ice have uneven banks"
+msgstr "La roche ressemble à de la roche : son bord est usé et cassé, ses parois montent et descendent, et les bassins comme la glace ont des rives irrégulières"
+
+#: assets/data/changelog.json
 msgid "Roll at the last instant or land your heavy blow, and the foe stands open for his: run in together"
 msgstr "Une roulade au dernier instant, ou votre coup le plus lourd, et l'ennemi s'ouvre au sien : frappez ensemble"
 
@@ -8437,6 +8445,10 @@ msgid "The Sea Cave is a rock arch at the foot of the cliff, the Ashen Mountain'
 msgstr "La Grotte marine est une arche de roche au pied de la falaise, la porte de la Montagne des Cendres un corps de garde à tours, et le Caveau des rois une porte sombre entre deux rois de pierre"
 
 #: assets/data/changelog.json
+msgid "The Sea Cave, the Blackiron Shafts and the Ice Cave have been dug anew: round halls, bent ways and nooks, where every room was a square and every way a straight line"
+msgstr "La Grotte marine, les puits de Fernoir et la Grotte de glace ont été recreusés : des salles rondes, des passages qui tournent et des recoins, là où chaque salle était un carré et chaque passage une ligne droite"
+
+#: assets/data/changelog.json
 msgid "The Skills panel grew the full graph: nodes, ascension edges, your walked path aglow - and any missed choice can be claimed right there"
 msgstr "Le panneau des compétences affiche tout le graphe : nœuds, liens d'ascension, votre chemin parcouru illuminé - et tout choix manqué peut s'y réclamer sur-le-champ"
 
@@ -9825,6 +9837,10 @@ msgid "Ulla and the old guard come home to keep Pixelheim's gate, and Brother Te
 msgstr "Ulla et la vieille garde rentrent garder la porte de Pixelheim, et Frère Teo suspend la cloche réparée de Greyhold dans la mairie"
 
 #: assets/data/changelog.json
+msgid "Under Greyhold and in the Kings' Vault, halls have cut corners, rounded ends and pillars, so that no two look the same"
+msgstr "Sous Greyhold et dans le Caveau des rois, les salles ont des angles coupés, des fonds arrondis et des piliers : il n'y en a pas deux pareilles"
+
+#: assets/data/changelog.json
 msgid "Under a clear night's moon, what stands takes a faint cool edge on its top and its moon side; none through cloud, indoors or underground"
 msgstr "Sous la lune d'une nuit claire, ce qui se dresse prend un léger liseré froid en haut et du côté de la lune ; rien sous les nuages, à l'intérieur ni sous terre"
 
@@ -9959,6 +9975,10 @@ msgstr "Les pieds dans l'eau"
 #: assets/data/changelog.json
 msgid "Walk in armour: the overlays ride the walk-cycle bob, so your gear moves with you instead of floating over you"
 msgstr "Marchez en armure : les calques suivent le balancement de la marche, et votre équipement bouge avec vous au lieu de flotter au-dessus de vous"
+
+#: assets/data/changelog.json
+msgid "Walk into a slanted wall and you follow it, where you used to stop dead at each corner"
+msgstr "Quand vous marchez contre un mur en biais, vous le suivez, alors que vous butiez à chaque angle"
 
 #: assets/data/changelog.json
 msgid "Walk up to a closed road and it tells you what opens it; the journal, the arrow and the map then lead you there"
@@ -10111,6 +10131,10 @@ msgstr "Là où les Champs de Cendres atteignent la rivière, la terre brûlée 
 #: assets/data/changelog.json
 msgid "Where the Mirefen meets Blackiron, the line between burnt and green rock wanders instead of running ruled along the ridge, and the wood there grows mixed, two trees to a cell, with no bare lime square showing between them"
 msgstr "Là où les Marais de Fange rencontrent Fernoir, la ligne entre roche brûlée et roche verte vagabonde au lieu de longer la crête au cordeau, et le bois y pousse mêlé, deux arbres par case, sans plus aucun carré vert citron nu entre eux"
+
+#: assets/data/changelog.json
+msgid "Where the Rock Bends"
+msgstr "Là où la roche plie"
 
 #: assets/data/changelog.json
 msgid "Where two stones meet, the edge is rounded and notched, not a ruler line"

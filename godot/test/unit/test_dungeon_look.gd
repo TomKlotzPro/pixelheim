@@ -11,15 +11,6 @@ extends GutTest
 ## hole in it, and nothing asked for that isn't drawn.
 
 const PLANNED := ["seacave_galleries", "shafts_gallery", "cellars_crypt", "vault_1", "vault_2", "vault_3", "vault_4", "vault_5"]
-## Each planned floor's cells east of its entrance room's wall, as they
-## were laid before the entrance took a shape of its own (an md5): the
-## rooms, halls, packs and finds beyond it never moved.
-const BEYOND := {
-	"seacave_galleries": "7df420be8b3aa4d1c23df9408d10cb3f", "shafts_gallery": "24b2ec95559c424b464e632c843b5e02",
-	"cellars_crypt": "30e8fed14c7ecfbca7b477607362b99b", "vault_1": "f44a0206cc62d0be5a21dbf57fc3e20a",
-	"vault_2": "facfdb31ccb86e1857986e3333781bbc", "vault_3": "f4396f9b0819473115aa0be59ef139dd",
-	"vault_4": "630dd25d224bffe69c69471bc8f53444", "vault_5": "7f147c3d467ec7ca19517696fc60e008",
-}
 
 
 ## Every floor of every dungeon, laid as a visit lays it.
@@ -246,24 +237,21 @@ func test_every_piece_a_floor_asks_for_is_drawn() -> void:
 			assert_true(WorldArt.has(found[0], found[1]), "%s: %s is drawn" % [map.id, piece])
 
 
-## A floor painted whole: not a pixel of it left out, open ground seen as open
-## ground, and the rock past the walls one dark.
+## A floor painted whole: not a pixel of it left out, and the rock past the
+## walls one dark (test_dungeon_shape: open ground is seen as open ground).
 func test_a_floor_is_painted_with_no_hole_in_it() -> void:
+	# The rock over the highest wall, its line's own wandering and its coping's.
+	var deep := ceili((DungeonShape.HIGH + DungeonShape.COPING + DungeonShape.STRAYS.y * 2) / DungeonArt.TILE)
 	for map: MapData in _floors():
 		var painted := DungeonArt.paint(map, DungeonLook.plan(map))
 		var rock: Image = painted["rock"]
 		var whole := (painted["ground"] as Image).duplicate() as Image
 		whole.blend_rect(rock, Rect2i(Vector2i.ZERO, rock.get_size()), Vector2i.ZERO)
 		assert_eq(whole.detect_alpha(), Image.ALPHA_NONE, "%s: painted all over" % map.id)
-		var door: Vector2i = Depths.shortcut_on(map.id).get("cell", DungeonLook.NOWHERE)
 		for cell: Vector2i in map.grid:
-			var middle := (cell + Vector2i.ONE * DungeonArt.EDGE) * DungeonArt.TILE + Vector2i(8, 12)
-			var open := cell != door and (not DungeonLook.solid(map.grid, cell) or DungeonLook.is_pillar(map.grid, cell))
-			assert_eq(rock.get_pixelv(middle).a == 0.0, open, "%s: open ground or rock at %s" % [map.id, cell])
-			# A room's rock shows a cell of coping, over a face two cells high;
-			# past it is the rock itself, but for what it holds.
+			var middle := (cell + Vector2i.ONE * DungeonArt.EDGE) * DungeonArt.TILE + Vector2i(8, 8)
 			var held := (painted["caught"] as Array[Rect2i]).any(func(thing: Rect2i) -> bool: return thing.has_point(middle))
-			if not held and range(15).all(func(i: int) -> bool: return DungeonLook.solid(map.grid, cell + Vector2i(i % 3 - 1, i / 3 - 1))):
+			if not held and range(3 * (deep + 3)).all(func(i: int) -> bool: return DungeonLook.solid(map.grid, cell + Vector2i(i % 3 - 1, i / 3 - 2))):
 				assert_eq(rock.get_pixelv(middle), painted["dark"], "%s: the dark at %s" % [map.id, cell])
 
 
@@ -354,20 +342,6 @@ func test_the_entrance_keeps_its_stair_and_lights_and_leaves_the_floor_beyond_as
 				var cell := Vector2i(x, y)
 				if map.is_walkable(cell):
 					assert_true(reached.has(cell), "%s: %s reached from the stair" % [map_id, cell])
-		# Beyond its east wall the floor lays as it did before the entrance
-		# took its shape (test_depths pins it).
-		assert_eq(_beyond_entrance(map), BEYOND[map_id], "%s: the floor beyond the entrance as it was" % map_id)
-
-
-## An md5 of a planned floor's cells east of its entrance's wall.
-static func _beyond_entrance(map: MapData) -> String:
-	var cells: Array = map.grid.keys()
-	cells.sort()
-	var rows: PackedStringArray = []
-	for cell: Vector2i in cells:
-		if cell.x >= DungeonFloor.MARGIN + DungeonFloor.ENTRANCE.x:
-			rows.append("%d,%d=%s" % [cell.x, cell.y, map.grid[cell]])
-	return "|".join(rows).md5_text()
 
 
 # ---- Drawn --------------------------------------------------------------------------

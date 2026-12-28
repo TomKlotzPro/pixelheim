@@ -161,8 +161,9 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - Nothing of an idea is saved: a save wakes at the top of its floor.
 - A table keyed by map id asks `Depths.root` for the dungeon a floor belongs to.
 - A great foe's fall opens a way out beside it, or the dungeon's own `shortcut` when that is near.
-- `test_depths` pins the eight floors that have a `plan`, and a great foe's room is set on one of them by hand. A change to `DungeonFloor` must lay them as before.
+- `test_depths` pins the eight floors that have a `plan`, and a great foe's room is set on one of them by hand. Move one on purpose, look at it, then pin it anew.
 - A chest on such a floor has -1, -1 for its cell: the plan places it.
+- A cave drawn by hand has round halls and bent ways, its water and ice worn at the edges, each lamp on three cells of straight wall. The rock's drawn line hides no cell one can walk on: close the one that `test_dungeon_shape` names.
 - Under the Kings' Vault, `Depths.deep_id` lays new floors each day from the day and the depth. They have no end, so nothing may list them.
 
 ## The village

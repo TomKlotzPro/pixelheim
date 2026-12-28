@@ -3,13 +3,14 @@ class_name DungeonArt
 ## A dungeon's floor painted from its look's sheet, by our own hand (WorldArt's
 ## family "dungeon_<look>", tools/hand/dungeons.py): two pictures the size of
 ## the map, its ground and the rock it was cut in, each laid once as it is
-## drawn. The rock is seen from the south, as a house is: a wall with open
-## ground before it shows its face, two cells high (its own cell and the one
-## behind it); any other shows its coping, a cell of it round every room; and
-## past that is the rock the rooms were cut in, painted here as one flat ink
-## that the game lays it in (`deep`, shaders/dungeon.gdshader), less and less
-## of it the farther it lies (`buried`). A look's sheet says itself how many
-## floors, faces and variants it holds. What a look has no piece for (the
+## drawn. The rock keeps a line of its own round the cells (DungeonShape: worn
+## and broken in a cave, corners and slants where a mason built) and is seen
+## from the south, as a house is: a wall with ground before it shows its face,
+## up to two storeys of it, and over it its coping (DungeonWalls lays both along
+## that line). Past that is the rock the rooms were cut in, painted here as one
+## flat ink that the game lays it in (`deep`, shaders/dungeon.gdshader), less
+## and less of it the farther it lies (`buried`). A look's sheet says itself how
+## many floors, faces and variants it holds. What a look has no piece for (the
 ## garrison's table, a grille, the tide's font) is in MORE. Pure.
 
 ## Every look's own things besides its sheet (tools/hand/dungeon_more.py).
@@ -22,9 +23,6 @@ const EDGE := 1
 ## them as it takes: one thing drawn takes so many lights and no more
 ## (MapView.LIGHT_BLOCK).
 const BLOCK := MapView.LIGHT_BLOCK * TILE
-## What the eye sees at a cell: open ground, a wall's face, the cell behind it
-## that the face's upper half rises over, or the rock's top.
-enum { OPEN, FACE, OVER, TOP }
 ## A cell and the one across its corner, in `buried`'s steps.
 const NEXT := 5
 const ACROSS := 7
@@ -54,62 +52,51 @@ static func find(look: String, piece: String) -> PackedStringArray:
 ## pictures, their first pixel EDGE cells up and left of the map's), dark (the
 ## ink the rock is laid in, past them too), buried (a texel a cell: how far
 ## into the rock it lies, NEXT to a cell), caught (where what it holds lies,
-## in the pictures' pixels)}.
+## in the pictures' pixels)}, and what they were painted from.
 static func paint(map: MapData, plan: Dictionary) -> Dictionary:
+	var work := {"plan": plan}
+	var slices := Slicer.new()
+	painting(map, work, slices)
+	slices.finish()
+	return work
+
+
+## The same a part at a time, each a unit of `slices`: in one go a cave held a
+## browser's picture still for a tenth of a second. `work` has its plan before
+## the first of them runs, and all of it once the last has.
+static func painting(map: MapData, work: Dictionary, slices: Slicer) -> void:
+	slices.add("dungeon_line", func() -> void:
+		work["sheet"] = _sheet(family(work["plan"]["look"]))
+		work["shape"] = shape_of(map, work["plan"]["look"]))
+	slices.add("dungeon_floor", func() -> void:
+		var size := Vector2i(((Vector2(map.size) + Vector2.ONE * EDGE * 2) * TILE / BLOCK).ceil()) * BLOCK
+		work["ground"] = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+		work["rock"] = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+		work["dark"] = work["sheet"]["dark"]
+		work["rock"].fill(work["dark"])
+		DungeonWalls.begin(work))
+	slices.add_each("dungeon_edge", DungeonWalls.EDGES, func(i: int) -> void: DungeonWalls.edge(work, i))
+	slices.add("dungeon_walls", func() -> void: DungeonWalls.stand(work))
+	slices.add("dungeon_dress", func() -> void: _dress(map, work))
+
+
+## What the rock holds, what lies on the floor and what hangs on the walls.
+static func _dress(map: MapData, work: Dictionary) -> void:
+	var plan: Dictionary = work["plan"]
 	var look: String = plan["look"]
+	var ground: Image = work["ground"]
+	var rock: Image = work["rock"]
 	var wide := map.size.x + EDGE * 2
 	var high := map.size.y + EDGE * 2
-	var kinds := _kinds(map, wide, high)
-	var sheet := _sheet(family(look))
-	var from: Image = sheet["image"]
-	var size := Vector2i(ceili(wide * TILE / float(BLOCK)), ceili(high * TILE / float(BLOCK))) * BLOCK
-	var ground := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-	var rock := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-	var dark: Color = sheet["dark"]
-	rock.fill(dark)
-	var floors: Array[Rect2i] = sheet["floor"]
-	var faces: Array[Rect2i] = sheet["face"]
-	var feet: Array[Rect2i] = sheet["foot"]
-	var tops: Array[Rect2i] = sheet["cap"]
-	for i in kinds.size():
-		var kind := kinds[i]
-		var x := i % wide
-		var y := i / wide
-		var at := Vector2i(x, y) * TILE
-		# The map's own cell: what is dealt by a cell is dealt the same
-		# whatever is painted round it.
-		var cell := Vector2i(x - EDGE, y - EDGE)
-		if kind == TOP:
-			var mask := _tops_by(kinds, i, wide, high)
-			if mask == 15:
-				continue
-			_tile(from, floors[_in_block(cell)], ground, at)
-			_tile(from, tops[mask * 3 + absi(hash(cell)) % 3], rock, at)
-			continue
-		rock.fill_rect(Rect2i(at, Vector2i(TILE, TILE)), Color.TRANSPARENT)
-		if kind == OPEN:
-			_tile(from, floors[_in_block(cell)], ground, at)
-	for i in kinds.size():
-		if kinds[i] != FACE:
-			continue
-		var x := i % wide
-		var y := i / wide
-		var at := Vector2i(x, y) * TILE - Vector2i(1, 1)
-		var along := posmod(x - EDGE, faces.size())
-		rock.blend_rect(from, faces[along], at - Vector2i(0, TILE))
-		if kinds[i - 1] == OPEN:
-			rock.blend_rect(from, sheet["face_left"], at - Vector2i(0, TILE))
-		if kinds[i + 1] == OPEN:
-			rock.blend_rect(from, sheet["face_right"], at - Vector2i(0, TILE))
-		rock.blend_rect(from, feet[along % feet.size()], at + Vector2i(0, TILE / 2))
-	_corners(kinds, wide, high, from, sheet, rock)
-	var buried := _buried(kinds, wide, high)
+	var buried := _buried(work["shape"], wide, high)
+	work["buried"] = Image.create_from_data(wide, high, false, Image.FORMAT_R8, buried)
 	var caught := _caught(buried, wide, high, look, int(Depths.floor_of(map.id).get("number", 0)) == GREAT_ON, hash(map.id))
 	var held: Array[Rect2i] = []
 	for piece: String in caught:
 		var cut := _cut(family(look), piece)
-		rock.blend_rect(from, cut, caught[piece] * TILE)
+		rock.blend_rect(work["sheet"]["image"], cut, caught[piece] * TILE)
 		held.append(Rect2i(caught[piece] * TILE, cut.size))
+	work["caught"] = held
 	for cell: Vector2i in plan["worn"]:
 		var mask := 0
 		for step: Vector2i in DungeonLook.WAYS:
@@ -122,11 +109,28 @@ static func paint(map: MapData, plan: Dictionary) -> Dictionary:
 			lay(ground, look, plan["flats"][cell], cell)
 	for cell: Vector2i in plan["faces"]:
 		for piece: String in plan["faces"][cell]:
-			lay(rock, look, piece, cell)
+			lay(rock, look, piece, cell, work["shape"])
 	for cell: Vector2i in map.grid:
 		if map.grid[cell] == "lamp":
 			_hang(rock, look, cell)
-	return {"ground": ground, "rock": rock, "dark": dark, "buried": Image.create_from_data(wide, high, false, Image.FORMAT_R8, buried), "caught": held}
+
+
+## The line `map`'s rock keeps, in `look`'s way: its cells' own by the lamps,
+## the stairs down and the door in its wall; the stairs up stand free. A pillar
+## stands on open ground; the shortcut's door is set in the wall, whether it
+## stands open or shut.
+static func shape_of(map: MapData, look: String) -> DungeonShape:
+	var wide := map.size.x + EDGE * 2
+	var open := PackedByteArray()
+	open.resize(wide * (map.size.y + EDGE * 2))
+	var held := PackedVector2Array()
+	var door: Vector2i = Depths.shortcut_on(map.id).get("cell", DungeonLook.NOWHERE)
+	for cell: Vector2i in map.grid:
+		if cell != door and (not DungeonLook.solid(map.grid, cell) or DungeonLook.is_pillar(map.grid, cell)):
+			open[(cell.y + EDGE) * wide + cell.x + EDGE] = 1
+		if cell == door or map.grid[cell] == "lamp" or map.grid[cell] == "stairwell":
+			held.append(Vector2(cell.x + EDGE + 0.5, cell.y + EDGE + 1) * TILE)
+	return DungeonShape.new(open, wide, look, held, hash(map.id))
 
 
 ## The rock `look`'s rooms were cut in, a picture closed on itself both ways.
@@ -140,11 +144,11 @@ static func deep(look: String) -> ImageTexture:
 
 ## How far into the rock each cell lies, from the nearest one that isn't its
 ## top: a step a cell across is NEXT, across a corner ACROSS.
-static func _buried(kinds: PackedByteArray, wide: int, high: int) -> PackedByteArray:
+static func _buried(shape: DungeonShape, wide: int, high: int) -> PackedByteArray:
 	var out := PackedByteArray()
-	out.resize(kinds.size())
-	for i in kinds.size():
-		out[i] = 255 if kinds[i] == TOP else 0
+	out.resize(wide * high)
+	for i in out.size():
+		out[i] = 255 if shape.kind(Vector2i(i % wide, i / wide) * TILE + Vector2i.ONE * TILE / 2) == DungeonShape.ROCK else 0
 	# There and back: from above and the left, then from below and the right.
 	for turn: int in [1, -1]:
 		for n in out.size():
@@ -207,20 +211,22 @@ static func _within(buried: PackedByteArray, wide: int, rect: Rect2i, more: int)
 	return more
 
 
-## `from`'s tile `cut` (its picture inside an empty pixel all round) on `to`.
-static func _tile(from: Image, cut: Rect2i, to: Image, at: Vector2i) -> void:
-	to.blit_rect(from, Rect2i(cut.position + Vector2i.ONE, Vector2i(TILE, TILE)), at)
-
-
 ## `piece` over what is painted on `cell`: its foot on the cell's, or in the
-## face's upper corner when it is a web, no higher than half of it.
-static func lay(on: Image, look: String, piece: String, cell: Vector2i) -> void:
+## face's upper corner when it is a web, no higher than half of it. On the wall
+## of `shape` it bends as the wall does, a column at a time.
+static func lay(on: Image, look: String, piece: String, cell: Vector2i, shape: DungeonShape = null) -> void:
 	var found := find(look, piece)
 	var about := WorldArt.about(found[0], found[1])
 	var at: Array = about["at"]
 	var up := TILE if about.get("lies") == "face" and int(at[3]) <= TILE + 2 else 0
 	var to := (cell + Vector2i.ONE * EDGE) * TILE + Vector2i(-1, TILE + 1 - int(at[3]) - up)
-	on.blend_rect(_sheet(found[0])["image"], Rect2i(int(at[0]), int(at[1]), int(at[2]), int(at[3])), to)
+	var cut := Rect2i(int(at[0]), int(at[1]), int(at[2]), int(at[3]))
+	if shape == null:
+		on.blend_rect(_sheet(found[0])["image"], cut, to)
+		return
+	var foot := (cell.y + EDGE + 1) * TILE
+	for x in cut.size.x:
+		on.blend_rect(_sheet(found[0])["image"], Rect2i(cut.position + Vector2i(x, 0), Vector2i(1, cut.size.y)), to + Vector2i(x, shape.near(to.x + x, foot, DungeonShape.FOOT) - foot))
 
 
 ## A lamp's iron on the wall's face, its flame left out: that burns by itself
@@ -239,52 +245,6 @@ static func _hang(rock: Image, look: String, cell: Vector2i) -> void:
 	rock.blend_rect(iron, Rect2i(Vector2i.ZERO, iron.get_size()), (cell + Vector2i.ONE * EDGE) * TILE - Vector2i(1, TILE + 1))
 
 
-## Where the rock turns round a room's corner and all four beside it are rock:
-## the bit of coping the corner shows.
-static func _corners(kinds: PackedByteArray, wide: int, high: int, from: Image, sheet: Dictionary, rock: Image) -> void:
-	for corner: Array in [["cap_in_ne", 1, -1], ["cap_in_se", 1, 1], ["cap_in_sw", -1, 1], ["cap_in_nw", -1, -1]]:
-		var across: int = corner[1]
-		var down: int = corner[2] * wide
-		for y in range(1, high - 1):
-			for x in range(1, wide - 1):
-				var i := y * wide + x
-				if kinds[i] == TOP and kinds[i + across + down] != TOP and kinds[i + across] == TOP and kinds[i + down] == TOP:
-					rock.blend_rect(from, sheet[corner[0]], Vector2i(x, y) * TILE - Vector2i.ONE)
-
-
-## What the eye sees at each cell of `map` and of the rock EDGE cells round it,
-## row by row. The shortcut's door is set in the wall: its cell is the wall's,
-## whether it stands open or shut. A pillar stands on open ground.
-static func _kinds(map: MapData, wide: int, high: int) -> PackedByteArray:
-	var out := PackedByteArray()
-	out.resize(wide * high)
-	out.fill(TOP)
-	var door: Vector2i = Depths.shortcut_on(map.id).get("cell", DungeonLook.NOWHERE)
-	for cell: Vector2i in map.grid:
-		if cell != door and (not DungeonLook.solid(map.grid, cell) or DungeonLook.is_pillar(map.grid, cell)):
-			out[(cell.y + EDGE) * wide + cell.x + EDGE] = OPEN
-	for i in out.size() - wide:
-		if out[i] == TOP and out[i + wide] == OPEN:
-			out[i] = FACE
-			if i >= wide:
-				out[i - wide] = OVER
-	return out
-
-
-## Which of the four beside the cell at `i` are the rock's top too (N 1, E 2, S
-## 4, W 8): past the picture's edge all are.
-static func _tops_by(kinds: PackedByteArray, i: int, wide: int, high: int) -> int:
-	var x := i % wide
-	var y := i / wide
-	return int(y == 0 or kinds[i - wide] == TOP) + 2 * int(x == wide - 1 or kinds[i + 1] == TOP) \
-		+ 4 * int(y == high - 1 or kinds[i + wide] == TOP) + 8 * int(x == 0 or kinds[i - 1] == TOP)
-
-
-## Which of a floor's 8 by 8 tiles lies at `cell`.
-static func _in_block(cell: Vector2i) -> int:
-	return posmod(cell.x, 8) + 8 * posmod(cell.y, 8)
-
-
 ## `piece`, or one of its two variants, dealt by `cell`.
 static func dealt(piece: String, cell: Vector2i) -> String:
 	var v := posmod(cell.x * 5 + cell.y * 7, 3)
@@ -299,29 +259,28 @@ static func shines(art: String, piece: String) -> bool:
 	return not (_sheets[key] as Image).get_region(_cut(art, piece)).is_invisible()
 
 
-## A family's sheet, read once: its {image}, and for a look's own what the
-## rock and the floors are cut from: {floor, face, foot, cap: [Rect2i] (`cap`
-## three to a mask), deep, face_left, face_right, cap_in_*}, and `dark`, the
-## ink a coping has the rock behind it in.
+## A family's sheet, read once: its {image}, and for a look's own what its rock
+## is laid from (DungeonWalls), each strip without the empty pixel round it;
+## `dark`, the ink the rock lies in behind its edge, `ink` its line's, and of a
+## crust its `steps`, how many pixels each goes before it wanders (`square`)
+## and its `tones` in the shade and lit.
 static func _sheet(art: String) -> Dictionary:
 	if _sheets.has(art):
 		return _sheets[art]
 	var out := {"image": (load(WorldArt.SHEET % art) as Texture2D).get_image()}
 	if art != MORE:
-		for kind: String in ["floor", "face", "foot"]:
-			var cuts: Array[Rect2i] = []
-			while WorldArt.has(art, "%s_%d" % [kind, cuts.size() + 1]):
-				cuts.append(_cut(art, "%s_%d" % [kind, cuts.size() + 1]))
-			out[kind] = cuts
-		var tops: Array[Rect2i] = []
-		for mask in 16:
-			for variant: String in ["", "_2", "_3"]:
-				tops.append(_cut(art, "cap_%d%s" % [mask, variant]))
-		out["cap"] = tops
-		for piece: String in ["deep", "face_left", "face_right", "cap_in_ne", "cap_in_se", "cap_in_sw", "cap_in_nw"]:
-			out[piece] = _cut(art, piece)
-		# A top with rock all round it is nothing else.
-		out["dark"] = out["image"].get_pixelv(tops[15 * 3].get_center())
+		out["deep"] = _cut(art, "deep")
+		for piece: String in ["wall", "wall_low", "lip", "foot", "floor", "floor_low", "rim", "end_left", "end_right"]:
+			if WorldArt.has(art, piece):
+				out[piece] = _cut(art, piece).grow(-1)
+		out["dark"] = out["image"].get_pixelv(_cut(art, "dark").position + Vector2i.ONE)
+		out["ink"] = out["image"].get_pixelv(_cut(art, "dark").position + Vector2i(2, 1))
+		if WorldArt.has(art, "crust"):
+			var crust := WorldArt.about(art, "crust")
+			var at := _cut(art, "crust").position + Vector2i.ONE
+			out["steps"] = crust["steps"]
+			out["square"] = int(crust["square"])
+			out["tones"] = range(crust["steps"].size()).map(func(k: int) -> Array: return [out["image"].get_pixelv(at + Vector2i(k, 1)), out["image"].get_pixelv(at + Vector2i(k, 0))])
 	_sheets[art] = out
 	return out
 
