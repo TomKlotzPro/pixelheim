@@ -360,84 +360,84 @@ class Spear(Goblin):
 
 class Skeleton(Foe):
     """Loose at the joints. The jaw follows when it can."""
-    skin = 'plaster'
+    skin = 'ivory'
+    key = {'H': C('rust', 3), 'h': C('rust', 2)}
     leg, chest, neck = 8, 7, 0
     stance, wide, arm = 2, 3.5, 3.4
     legw = armw = 1
-    trousers = sleeve = fore = fist = ('plaster', 4)
+    trousers = sleeve = fore = fist = ('ivory', 3)
     gait = dict(stride=4, lift=3, bob=1, hop=1, sway=1, lean=0, swing=3)
     fps = {'walk': 9}
     blow, reach = 'overhead', 13
     ring = -3
     rest_off = {FRONT: (1., .75), SIDE: (1.1, .45), BACK: (-1., .75)}
-    heads = {FRONT: rows('''..5554..
-                            .555554.
-                            55555543
-                            5kk55kk3
-                            5kz54zk3
-                            4kk44kk3
-                            .444443.
-                            .w3w3w3.'''),
-             SIDE: rows('''..5555...
-                           .555555..
-                           55555554.
-                           5555kkk4.
-                           5555kzk4.
-                           4555kkk4k
-                           .44445k4.
-                           ..443w3w3'''),
-             BACK: rows('''..5555..
-                           .555554.
-                           55555544
-                           55535443
-                           55553443
-                           45544433
-                           .444433.
-                           ..3443..''')}
-    faces = {FRONT: {'shut': [(2, 4, 'k'), (5, 4, 'k')], 'roar': [(2, 4, 'Z'), (5, 4, 'Z')]},
-             SIDE: {'shut': [(5, 4, 'k')], 'roar': [(5, 4, 'Z')]}}
-    torso = {FRONT: '''55555544
-                       .5K54K4.
-                       .555443.
-                       .4K54K3.
-                       ..5443..
-                       ...43...
+    heads = {FRONT: rows('''.344433.
+                            34444332
+                            34443332
+                            3kk33kk2
+                            2kz33zk1
+                            23322221
+                            .221021.
+                            ..2322..'''),
+             SIDE: rows('''..34433..
+                           .3444433.
+                           344443332
+                           344333kk2
+                           332332kz.
+                           .22222221
+                           ..2k2222.
+                           .....2321'''),
+             BACK: rows('''..3443..
+                           .344433.
+                           34444332
+                           34443332
+                           33433322
+                           23343221
+                           .233221.
+                           ..2221..''')}
+    faces = {FRONT: {'shut': [(2, 4, 'k'), (5, 4, 'k')], 'roar': [(2, 4, 'Z'), (5, 4, 'Z')]}, SIDE: {'shut': [(7, 4, 'k')], 'roar': [(7, 4, 'Z')]}}
+    torso = {FRONT: '''44444433
+                       .4K43K3.
+                       .444332.
+                       .3K43K2.
+                       ..4332..
+                       ...32...
                        .ddgdcc.
                        .cdccbb.''',
-             SIDE: '''.5554.
-                      .5K55.
-                      .55K54
-                      .4K543
-                      ..K43.
-                      ..43..
+             SIDE: '''.4443.
+                      .4K44.
+                      .44K43
+                      .3K432
+                      ..K32.
+                      ..32..
                       .ddgc.
                       .cdcb.''',
-             BACK: '''55555544
-                      .5K54K4.
-                      .5K54K3.
-                      .4K54K3.
-                      ..4K43..
-                      ...43...
+             BACK: '''44444433
+                      .4K43K3.
+                      .4K43K2.
+                      .3K43K2.
+                      ..3K32..
+                      ...32...
                       .dddcc..
                       .cdccbb.'''}
     planted = (12, -11, -118)
-    lies = '''..........55554.........
-              .........5555544........
-              ........555555544.......
-              ........5kkk5kkk4.......
-              ........5kkk5kkk4..4....
-              .......4.44kk443..5.4...
-              ..55..44w3w3w33.445554..
-              .5..5544445445554.445...
-              ..445K54K544554443.4455.
-              555544554435544ddcc4..45'''
+    lies = '''...........3443.........
+              ..........344433........
+              .........34443332.......
+              .........3kk33kk2.......
+              .........2kk32kk1..3....
+              .......3.223kk321..4.3..
+              ..33..32.223232..334443.
+              .4..3321122211133.334...
+              ..334k43k433443332.3344.
+              443433443324433ddcc3..34'''
 
     def foot(self, f, x, y, near):
-        self.paste('554' if near else '443', x + (1 if f == SIDE else 0), y)
+        self.paste('443' if near else '332', x + (1 if f == SIDE else 0), y)
 
     def arms(self, a, j, b, right):
         super().arms(a, j, b, right)
-        self.paste('54\n43', *j)
+        self.paste('43\n32', *j)
 
     def held(self, x, y, turn, p):
         sword(self, x, y, turn, 11)
@@ -446,8 +446,7 @@ class Skeleton(Foe):
         """A shield; from the side one sees its edge."""
         if not p.free:
             x, wide = (x + 1.5, 2) if self.f == SIDE else (x + .5, 4.3)
-            self.ball(x, y - 1, wide, 4.3, 'stone', (4, 3, 2))
-            self.ball(x, y - 1, wide * .37, 1.6, 'stone', (5, 5, 3))
+            shield(self, x, y - 1, wide, 4.3, 'stone', 'H....\nHh...\nh....\n...Hh\n..Hhh')
 
     def head(self, f, p, x, y):
         """The skull arrives a beat after the rest."""
@@ -459,12 +458,21 @@ class Skeleton(Foe):
             gap = 3
         if p.anim == 'idle' and p.i == 2:
             gap = 2
-        jaw = '.k44443.\n.444433.' if f == FRONT else '..kk4443.\n..44433..' if f == SIDE else None
+        jaw = '..1212..\n..2221..' if f == FRONT else '....1212.\n...22221.' if f == SIDE else None
         if jaw:
             j = rows(jaw)
-            self.paste(['.kkkkkk.' if f == FRONT else '..kkkkk..'] * (gap - 1) + j, x, y)
+            self.paste(['..kkkk..' if f == FRONT else '....kkkk.'] * (gap - 1) + j, x, y)
             y -= 1 + gap
         super().head(f, p, x, y)
+
+
+def shield(foe, x, y, wide, tall, ramp='timber', worn=''):
+    """A round one in a rim of iron. The joints of its boards (or its rust, `worn`) and a boss of four pixels: never an eye."""
+    foe.ball(x, y, wide, tall, 'stone', (4, 3, 2))
+    foe.ball(x, y, wide - 1.2, tall - 1.2, ramp, (4, 3, 2), ring=0)
+    if wide > 3:
+        foe.paste(worn or '\n'.join(['c...c'] * 5), x, y + 2, ring=0)
+    foe.paste('Ii\nij' if wide > 3 else 'i\nj', x, y + .5, ring=0)
 
 
 def sword(foe, x, y, turn, long):
@@ -658,54 +666,54 @@ class Pirate(Foe):
     """Whistles while he works. What he works at is your satchel."""
     skin = 'skin'
     leg, chest, neck = 9, 8, 1
-    trousers, sleeve, fore, fist = ('red', 0), ('plaster', 4), ('plaster', 4), ('skin', 2)
+    trousers, sleeve, fore, fist = ('soot', 1), ('plaster', 3), ('plaster', 3), ('skin', 2)
+    key = {**{c: C('madder', t) for t, c in enumerate('XxrRP')}, **{c: C('soot', t) for t, c in enumerate('ABC')}}
     gait = dict(stride=4, lift=3, bob=1, hop=1, sway=2, lean=0, swing=3)
     fps = {'walk': 9}
     blow, reach = 'slash', 13
     heads = {FRONT: rows('''...RRrr...
                             .RRRrrrrx.
                             RRrrrrrrxx
-                            Xxxxxxxxxx
-                            2kk2222kk1
-                            22k2221k21
-                            g2k2112k1g
-                            .22222211.
-                            ..12kk11..
-                            ...1111...'''),
-             SIDE: rows('''...RRrr.....
-                           .RRRrrrrx...
-                           RRrrrrrrrx..
-                           xxXxxxxxxx..
-                           .112222kk1..
-                           .12222222k2.
-                           .1g222222k22
-                           .g122222221.
-                           ..1122222k..
-                           ...111111...'''),
+                            XxxxxxxxxX
+                            .12222221.
+                            .2bb22bb1.
+                            g22k22k21g
+                            .22233211.
+                            .1bbbbbb1.
+                            ..b1221b..
+                            ...1221...'''),
+             SIDE: rows('''...RRrr....
+                           .RRRrrrrx..
+                           RRrrrrrrrx.
+                           xxXxxxxxxX.
+                           .11222222..
+                           .11222bbb..
+                           .1g2222k22.
+                           .112222223.
+                           ..11222bb..
+                           ..1112222..
+                           ...11111...'''),
              BACK: rows('''...RRrr...
                            .RRRrrrrx.
                            RRrrrrrrxx
-                           xxxxxxxxxx
-                           .xxxxxxxx.
-                           .12222111.
-                           g12222111g
-                           .11221111.
+                           xxxxxxxxxX
+                           .xxxxxxxX.
+                           .bccccbbb.
+                           g1cccbbb1g
+                           .11bbbb11.
                            ..111111..
                            ...1111...''')}
-    faces = {FRONT: {'shut': [(2, 5, '2'), (7, 5, '2')],
-                     'ouch': [(1, 4, 'k2/2k/k2'), (7, 4, '2k/k2/2k'), (3, 8, 'kkkk/.kk.')],
-                     'roar': [(1, 4, 'k22222k/2k222k2'), (1, 7, '.kkkkkk./.kwwwwk./..krrk..')], 'whistle': [(4, 7, '2k/2k')]},
-             SIDE: {'shut': [(9, 5, '2/k')], 'ouch': [(8, 4, '2k/k2/2k'), (7, 8, 'kkk')],
-                    'roar': [(6, 7, '2kkkk./2kwwk./1kkk..')], 'whistle': [(8, 8, '122k')]}}
+    faces = {FRONT: {'shut': [(3, 6, '1221')], 'ouch': [(2, 5, '222222/bb22bb')], 'roar': [(3, 9, 'kkkk/.kk.')], 'whistle': [(4, 9, 'k2')]},
+             SIDE: {'shut': [(7, 6, '1')], 'ouch': [(6, 5, '222/2bb')], 'roar': [(6, 9, 'kkk/kk.')], 'whistle': [(8, 9, 'k')]}}
     torso = {FRONT: '''.ddW22Wcc.
                        eddW22Wdcc
                        eddWW2Wdcc
                        edcWWWVccb
                        edcWWWVccb
                        rRRRrrrrxx
-                       .xrrrrrxX.
-                       .XxxXXxXX.
-                       .XXx..XXX.''',
+                       .xrrrrxxX.
+                       .BCBAABBA.
+                       .BBB..BAA.''',
              SIDE: '''.eddcW..
                       .eddcWW.
                       eeddcWWV
@@ -713,29 +721,29 @@ class Pirate(Foe):
                       edddccWV
                       RRrrrrrx
                       .xrrxxxX
-                      .XxxXXXX
-                      .XXX.XX.''',
+                      .BCBBAAA
+                      .BBA.AA.''',
              BACK: '''.edddddcc.
                       eedddddccc
                       eedddddccc
                       eddddddccb
                       eddddccccb
                       rRRRrrrrxx
-                      .xrrrrrxX.
-                      .XxxXXxXX.
-                      .XXx..XXX.'''}
+                      .xrrrrxxX.
+                      .BCBAABBA.
+                      .BBB..BAA.'''}
     drop = 2
     planted = (16, -11, -66)
     lies = '''...........................
               .........................d.
               ........................ddc
               .....rr.....WWWW.......ddcb
-              ...RRrrr...dWWWWVdd.XX.ddc.
-              ..RRrrrrk22eddWWcccrxXXXcb.
-              .RRrrrrr2222eddWWccrxXXXc..
-              rr.xrrrr2k2k2ddcWVcrxXX.ddc
-              .r..xxxg2222W2cccccrxXXXXdc
-              ........1kk1WWWs2......bccb'''
+              ...RRrrr...dWWWWVdd.BA.ddc.
+              ..RRrrrrx22eddWWcccrxBBAcb.
+              .RRrrrrxb222eddWWccrxBBAc..
+              rr.xrrxx2k2bbddcWVcrxAA.ddc
+              .r..xxxg222b22cccccrxAAAAdc
+              ........1111WWWs2......bccb'''
 
     def idle(self, f, p, i):
         """He whistles, and beats time with a boot."""
@@ -793,47 +801,46 @@ class Gunner(Pirate):
     tweak = {(FRONT, 0): dict(hand=(-.6, .75), turn=-38), (FRONT, 1): dict(hand=(-.12, .55)), (FRONT, 2): dict(hand=(-.12, .4)),
              (FRONT, 3): dict(hand=(-.5, .55), turn=-30), (FRONT, 4): dict(hand=(-.6, .75), turn=-25)}
     carry = {FRONT: (-.7, .8, 14, 2), SIDE: (.05, .75, 22, 2), BACK: (.95, .35, 62, 0)}
-    heads = {FRONT: rows('''.....JJJJ.....
-                            ...JjjJJJll...
-                            gJgJjJJJJllgly
-                            .gJgggggggylg.
-                            ..ggJJJJJlyy..
-                            ...kkkkkkkk...
-                            ..2kk2222kk1..
-                            ..22k2221k21..
-                            ..22k2112k11..
-                            ...12222211...
-                            ...yg1kk1yy...
-                            ...yyggyyqq...'''),
-             SIDE: rows('''....JJJl......
-                           ..JjjJJJll....
-                           gJgJJJJJlll.gg
-                           .gJggggggggggy
-                           ..gggJJJJJlly.
-                           ...kkkkkkkkk..
-                           ...cb1222kk1..
-                           ..ccb122222k..
-                           ..cbb122222k22
-                           ...bb122222...
-                           ..yggyy2kk....
-                           ..yyggyyyq....'''),
-             BACK: rows('''.....JJJJ.....
-                           ...JjjJJJll...
-                           gJgJjJJJJllgJg
-                           .gJgggggggyJy.
-                           ..gyJJJJJlyy..
-                           ...kkkkkkkk...
-                           ..1bcccbbb1...
-                           ..1ccdccbbb...
-                           ..1bcccbbb1...
-                           ...1ccbbb1....
-                           ...yggggyyq...
-                           ...yyggyyqq...''')}
-    faces = {FRONT: {'shut': [(4, 7, '2/2'), (9, 7, '2/2')],
-                     'aim': [(3, 6, '2222'), (3, 7, '2kk2/2222'), (8, 6, 'www/wkw/www')],
-                     'ouch': [(3, 6, 'k2/2k/k2'), (9, 6, '2k/k2/2k')],
-                     'roar': [(4, 9, '2kkkk2/ykrrky')]},
-             SIDE: {'shut': [(10, 7, '2/k')], 'aim': [(8, 6, '2kkk')], 'ouch': [(9, 6, '2k/k2/2k')], 'roar': [(7, 9, '2kkkk/ykrrk')]}}
+    heads = {FRONT: rows('''.....JjJl.....
+                            ....JjjJJl....
+                            gg..jjJJJl..gg
+                            JJggJjJJJlggJl
+                            .JJJggggggJJl.
+                            ..lJJJJJJJll..
+                            ...k111111k...
+                            ...2bb22bb1...
+                            ...22k22k21...
+                            ...c223321b...
+                            ...cc1111bb...
+                            ....cbbbbb....
+                            ...ygcbbgyy...'''),
+             SIDE: rows('''....JjJl.....
+                           ...JjjJJl....
+                           gg.JjJJJJl...
+                           JJgJjJJJJl.gg
+                           .JJggggggggJl
+                           ..lJJJJJJJll.
+                           ...cb11111k..
+                           ..ccb12222bb.
+                           ..cbb1222k2..
+                           ..cbbc222223.
+                           ...bbcc1bb...
+                           ....cccbbb...
+                           ..yggyycb....'''),
+             BACK: rows('''.....JjJl.....
+                           ....JjjJJl....
+                           gg..jjJJJl..gg
+                           JJggJjJJJlggJl
+                           .JJJJJJJJJJJl.
+                           ..lJJJJJJJll..
+                           ...kbbbbbbk...
+                           ...bcccbbbb...
+                           ...bccdcbbb...
+                           ...bcccbbbb...
+                           ....ccbbbb....
+                           ...yggggyyq...''')}
+    faces = {FRONT: {'shut': [(5, 8, '1221')], 'aim': [(4, 7, 'bb'), (4, 8, '1')], 'ouch': [(4, 7, '222222/bb22bb')], 'roar': [(5, 10, 'kkkk/bkkb')]},
+             SIDE: {'shut': [(9, 8, '1')], 'ouch': [(8, 7, '222/2bb')], 'roar': [(8, 10, 'kk/kk')]}}
     torso = {FRONT: '''.JJgWWgJl.
                        jJJgWWgJll
                        jJJgWVgJll
@@ -913,8 +920,8 @@ class Gunner(Pirate):
 
     def head(self, f, p, x, y):
         bounce = int(p.anim == 'walk' and p.i % 3 == 2) + 2 * (p.loose == 2)
-        feathers = 'ww.......\n.www..ww.\n..wWw.wWM\n...WWwWWM\n....WMWM.' if f != SIDE else 'www........\n.wwWww.ww..\n...WWWwwWw.\n.....MWWWWM\n.......MMM.'
-        self.paste(feathers, x - (4 if f == SIDE else 3), y - 10 - bounce)
+        feathers = '.WWW......\nWWvWWWW...\n...VvvWWW.\n......VvWW\n........VW' if f != SIDE else '.WWWW......\nWWvvWWWW...\n...VVvvWWW.\n......VVvWW\n.........VW'
+        self.paste(feathers, x - (4 if f == SIDE else 4), y - 9 - bounce)
         Foe.head(self, f, p, x + (f == SIDE), y)
         s = p.i % 2 if p.anim != 'idle' else p.i // 2
         if f == BACK:  # a sailor's plait
@@ -940,54 +947,54 @@ class Captain(Pirate):
     cell, ground = 64, 54
     leg, chest, neck = 7, 9, 2
     wide, arm = 4.5, 3.8
-    trousers, sleeve, fore, fist = ('stone', 0), ('red', 2), ('red', 2), ('skin', 2)
+    trousers, sleeve, fore, fist = ('stone', 0), ('madder', 2), ('madder', 2), ('skin', 2)
     gait = dict(stride=3.5, lift=2, bob=1, sway=2, lean=0, swing=2.5)
     fps = {'walk': 8}
     blow, reach = 'slash', 14
-    heads = {FRONT: rows('''......JJJl......
-                            .gg.JjJwwJll.gy.
-                            gJJgJJkwwkllgJly
-                            GgJJggwwwwgyllgy
-                            .gggJJJkkJJlgyy.
-                            ...gggggyyyyy...
-                            ....2wW22Ww1....
-                            ....22k33k21....
-                            ...g2wk33kW1g...
-                            ....wwW33WwV....
-                            ....wwwWWwwV....
-                            ....wwwkkWWV....
-                            ......wWWV......
-                            .......WV.......'''),
-             SIDE: rows('''....JJl......
-                           .JjJJJJJll...
-                           gJJJJJwwllgg.
-                           GgJJJJwwllllg
-                           .gggggggggyy.
-                           ...gggggyyy..
-                           ...11222wW...
-                           ...1222222k..
-                           ...g1222wk33.
-                           ....1wwwWW33.
-                           ....wwwwwww..
-                           .....wwwkkW..
-                           .....WwwWV...
-                           ......WWV....'''),
-             BACK: rows('''......JJJl......
-                           .gg.JjJJJJll.gy.
-                           gJJgJJJJJJllgJly
-                           GgJJggggggyyllgy
-                           .gggJJJJJJllgyy.
-                           ...gggggyyyyy...
-                           ....rrrrrrxx....
-                           ....1WWWWWV1....
-                           ...g1WWWWWV1g...
-                           ....1WWWWVV1....
-                           .....WWWWVV.....
-                           ......WWVV......''')}
-    faces = {FRONT: {'shut': [(6, 8, '2'), (9, 8, '2'), (6, 7, '2'), (9, 7, '2')],
-                     'ouch': [(5, 7, 'k3/3k'), (9, 7, '2k/k2')],
-                     'roar': [(5, 7, 'k3333k'), (6, 10, 'kkkk/krrk')]},
-             SIDE: {'shut': [(9, 8, '2')], 'ouch': [(8, 7, '2k/k2')], 'roar': [(7, 10, 'kkk/krk')]}}
+    heads = {FRONT: rows('''......JjJl......
+                            .....JjjJJl.....
+                            .gg.JjJWWJJl.gg.
+                            JJJggJJvvJJggJJl
+                            .JJJJggggggJJll.
+                            ..JJJJJggJJJll..
+                            ....k111111k....
+                            ....1WW22vv1....
+                            ....12k22k11....
+                            ....WW233vVV....
+                            ....WvWvVvVV....
+                            ....WWvWvVVV....
+                            .....WvWvVV.....
+                            ......WvVV......
+                            .......vV.......'''),
+             SIDE: rows('''....JjJl......
+                           ...JjjJJl.....
+                           gg.JjJJJWW.gg.
+                           JJgJjJJJvvgJJl
+                           .JJgggggggJJl.
+                           ..JJJJJJJJll..
+                           ...1W111111...
+                           ...1Wv222WWv..
+                           ...1Wv22k22...
+                           ...1Wvv22233..
+                           ....WvWWvv....
+                           ....WWvWvvV...
+                           .....WvWvV....
+                           ......WvV.....
+                           .......vV.....'''),
+             BACK: rows('''......JjJl......
+                           .....JjjJJl.....
+                           .gg.JjJJJJJl.gg.
+                           JJJggJJJJJJggJJl
+                           .JJJJJJJJJJJJll.
+                           ..JJJJJJJJJJll..
+                           ....kvvvvvVk....
+                           ....vWWvvVVV....
+                           ....vWWvvVVV....
+                           ....vWvvvVVV....
+                           .....WvvVVV.....
+                           ......vvVV......''')}
+    faces = {FRONT: {'shut': [(6, 8, '1221')], 'ouch': [(5, 8, 'bb22bb')], 'roar': [(6, 11, 'kkkk/.kk.')]},
+             SIDE: {'shut': [(8, 8, '1')], 'ouch': [(7, 8, 'bb')], 'roar': [(7, 11, 'kkk/kk.')]}}
     torso = {FRONT: '''.RrrgWWgrrx.
                        RrrrgWWgrrxx
                        RrrrgWWgrrxx
@@ -1080,7 +1087,7 @@ class Captain(Pirate):
 class Boneknight(Foe):
     """He lost the arm long ago, and kept it. It has a good reach."""
     cell, ground = 64, 54
-    skin = 'plaster'
+    skin = 'ivory'
     leg, chest, neck = 8, 10, 2
     stance, wide, arm = 3, 5, 4
     legw, armw = 3, 3
@@ -1091,49 +1098,46 @@ class Boneknight(Foe):
     blow, reach = 'overhead', 14
     chin = True
     carry = {FRONT: (-1.1, .7, 100, 2), SIDE: (1.3, .55, 82, 2), BACK: (1.1, .7, 80, 2)}
-    heads = {FRONT: rows('''....iijJ....
-                            ..iIIiijjJ..
-                            .iIiiiijjjJ.
-                            .iikkijkkjJ.
-                            IIiiiiijjjJJ
-                            .ygggggyyyq.
-                            .ikkkkkkkkJ.
-                            .ikzzkkzzkJ.
-                            .ikzZ45Zzkl.
-                            .jk455444kl.
-                            .jkw4w4w4kl.
-                            ..Jk4433kl..'''),
-             SIDE: rows('''....iijJ....
-                           ..iIIiijjJ..
-                           .iIiiiijjjJ.
-                           .iiiiijjkkkJ
-                           IIiiiiijjjJJ
-                           .yggggggggyy
-                           .iijjjkkkkk.
-                           .iijjjkkzzk.
-                           .iijjjk4zZ4.
-                           .jijjJk4444.
-                           .jjjJJkw4w4.
-                           ..jjJJlk44..'''),
-             BACK: rows('''....iijJ....
-                           ..iIIiijjJ..
-                           .iIiiiijjjJ.
-                           .iiiiijjjjJ.
-                           IIiiiiijjjJJ
-                           .ygggggyyyq.
-                           .iiijjjjJJJ.
-                           .iiijjjjJJl.
-                           .iijjjjJJJl.
-                           .jijjjjJJll.
-                           .jjjjjJJJll.
-                           ..JJJJJJll..''')}
-    faces = {FRONT: {'shut': [(3, 7, 'kk'), (7, 7, 'kk')], 'roar': [(3, 10, 'kkkkkk/kw4w4k')], 'ouch': [(3, 7, 'kk'), (7, 7, 'kk'), (3, 10, 'kkkkkk/kw4w4k')]},
-             SIDE: {'shut': [(8, 7, 'kk')], 'roar': [(7, 10, 'kkkk/kw4w')], 'ouch': [(8, 7, 'kk'), (7, 10, 'kkkk/kw4w')]}}
+    heads = {FRONT: rows('''...iIij...
+                            .iIIiijjJ.
+                            .IIiiijjJ.
+                            iIiiiijjJJ
+                            iyggggggqJ
+                            ikkkkkkkJl
+                            jkkz11zkkl
+                            jkk1111kkl
+                            jJk1001kJl
+                            .JJ0110Jl.
+                            ..JJJJll..'''),
+             SIDE: rows('''...iIij...
+                           .iIIiijJ..
+                           .IIiiijjJ.
+                           iIiiiijjJJ
+                           iiijyggggg
+                           iijjJkkkkk
+                           ijjJk11kzk
+                           jijJk12211
+                           jjJJJk110.
+                           .jJJJJ01..
+                           ..JJJll...'''),
+             BACK: rows('''...iIij...
+                           .iIIiijjJ.
+                           .IIiiijjJ.
+                           iIiiiijjJJ
+                           iiiiijjjJJ
+                           iiiijjjjJl
+                           ijiijjjJJl
+                           jiijjjJJJl
+                           jjjjjJJJll
+                           .jjJJJJll.
+                           ..JJJlll..''')}
+    faces = {FRONT: {'shut': [(3, 6, 'k11k')], 'roar': [(3, 9, 'kkkk/0110')], 'ouch': [(3, 6, 'k11k'), (3, 9, 'kkkk/0110')]},
+             SIDE: {'shut': [(8, 6, 'k')], 'roar': [(6, 9, 'kkk/01.')], 'ouch': [(8, 6, 'k'), (6, 9, 'kkk/01.')]}}
     torso = {FRONT: '''..iiHnnnJJ..
                        .iIiHnnNjJJ.
                        .iIiHnnNjJJ.
-                       .iiinwwNjJJ.
-                       .iiinwwNjJl.
+                       .iiiHnnNjJJ.
+                       .iiiHnnNjJl.
                        .jjiHnnNJll.
                        .cdddgGdccb.
                        .iijHnnNJJl.
@@ -1166,9 +1170,9 @@ class Boneknight(Foe):
               .......iIiijjJ.nn.......
               ...iij.iikjjkJJ.n.......
               ..iIijjgggggyyq..ijJ....
-              ..iijjJik45k5kJ.iIijJ...
-              .nniijJJk4444kliijjJJwwW
-              nnnndggdcw4w4kJJJJlliiij
+              ..iijjJikkkkkkJ.iIijJ...
+              .nniijJJk1121kliijjJJ332
+              nnnndggdck101kJJJJlliiij
               NNnnniijjJJll.iijjJJJJll'''
 
     def foot(self, f, x, y, near):
@@ -1179,7 +1183,7 @@ class Boneknight(Foe):
 
     def held(self, x, y, turn, p):
         """His own arm, the hand still on it. It opens when he lifts it."""
-        shapes = [('line', -2, 1, 0, 2, 'plaster', 4), ('line', 2, 6, 0, 3, 'stone', 3), ('ball', 6.5, 0, 2.2, 'stone', (5, 4, 2)), ('line', 7, 10, 0, 3, 'stone', 3)]
+        shapes = [('line', -2, 1, 0, 2, 'ivory', 3), ('line', 2, 6, 0, 3, 'stone', 3), ('ball', 6.5, 0, 2.2, 'stone', (5, 4, 2)), ('line', 7, 10, 0, 3, 'stone', 3)]
         if p.anim == 'windup' and p.i or p.anim == 'idle' and p.i == 2:
             shapes += [('line', 11, 15, v * 1.0, 1, 'stone', 4) for v in (-2.4, 0, 2.4)] + [('line', 11, 12, 0, 4, 'stone', 3)]
         else:
@@ -1231,73 +1235,72 @@ class Turncoat(Foe):
     skin = 'skin'
     leg, chest, neck = 9, 8, 1
     stance, wide = 2, 4
-    trousers, sleeve, fore, fist = ('timber', 2), ('lilac', 3), ('plaster', 3), ('timber', 3)
+    trousers, sleeve, fore, fist = ('timber', 1), ('moult', 3), ('stone', 2), ('timber', 3)
+    key = {**{c: C('moult', t + 1) for t, c in enumerate('oOmMN')}, 'r': C('madder', 2), 'x': C('madder', 1), 'X': C('madder', 0), 'w': C('plaster', 4)}
     gait = dict(stride=4, lift=3, bob=1, hop=1, sway=0, lean=1, swing=3)
     fps = {'walk': 10}
     blow, reach = 'slash', 12
-    heads = {FRONT: rows('''...LLIi...
-                            .LLIIiiij.
-                            LIIIIiiijj
-                            Ikkkkkkkkj
-                            IkwkkkkwkJ
-                            IiiiiijjJJ
-                            gikkkkkkJg
-                            .ikxRRxkJ.
-                            .iikkkkJJ.
-                            ..jjjJJJ..'''),
-             SIDE: rows('''...LLIi....
-                           .LLIIiiij..
-                           LIIIIiiijjJ
-                           IIIIkkkkkkk
-                           IIIikkkkwkk
-                           Iiigiijjjj.
-                           .iigikkkkk.
-                           .iiiikxRRk.
-                           ..jjiiikkk.
-                           ...jjjJJJ..'''),
-             BACK: rows('''...LLIi...
-                           .LLIIiiij.
-                           LIIIIiiijj
-                           LIIIIiiijj
-                           IIIiiiijjJ
-                           Iiiiiijjjj
-                           giiiiijjJg
-                           .iiiijjjJ.
-                           .iijjjjJJ.
-                           ..jjjJJJ..''')}
-    faces = {FRONT: {'shut': [(2, 4, 'k'), (7, 4, 'k')], 'ouch': [(2, 4, 'k'), (7, 4, 'k'), (2, 6, 'kkkkkk/kkkkkk')],
-                     'roar': [(2, 5, 'kkkkkk/kxxxxk/kxRRxk/kkkkkk/.iijj.')]},
-             SIDE: {'shut': [(8, 4, 'k')], 'ouch': [(8, 4, 'k')], 'roar': [(5, 5, 'kkkkk./kxxxxk/kxRRRk/kkkkkk/.jjjj.')]}}
-    torso = {FRONT: '''.MMrNMrMm.
-                       NMMrNMrMMm
-                       NMMrNMrMMm
-                       NMMrMMrMMm
-                       NMMrMMrMMm
-                       NvvrMMrvVm
-                       NWvrMmrvVm
-                       NvVrMmrVVm
-                       MMMr..rmmm
-                       rrr....xxx''',
+    heads = {FRONT: rows('''...Iij...
+                            .iIIijjJ.
+                            .IIiijjJ.
+                            iIiiijjJJ
+                            JJJJJJJll
+                            jkwkkkwkl
+                            iIiiijjJl
+                            jijijJjJl
+                            .jijiJjl.
+                            ..jJJJl..'''),
+             SIDE: rows('''...IIij..
+                           .iIIiijJ.
+                           .IIiiijJ.
+                           iIiiijjJJ.
+                           iIiijJJJJl
+                           iiijkkkwkk
+                           iiijjiIijj
+                           jiijjiJiJ.
+                           .jjjJjjJ..
+                           ..jJJJl...'''),
+             BACK: rows('''...Iij...
+                           .iIIijjJ.
+                           .IIiijjJ.
+                           iIiiijjJJ
+                           iIiiijjJJ
+                           iiiijjjJl
+                           iijijjJJl
+                           jijjjJJJl
+                           .jjjJJJl.
+                           ..JJJll..''')}
+    faces = {FRONT: {'shut': [(2, 5, 'kkkkk')], 'ouch': [(2, 5, 'kkkkk')]}, SIDE: {'shut': [(7, 5, 'k')], 'ouch': [(7, 5, 'k')]}}
+    torso = {FRONT: '''.MMrNMMMm.
+                       NMMrNMMMmm
+                       NMMrMMMMmm
+                       NMMrMMMmmO
+                       MMMrMMmmmO
+                       cddcgGccdb
+                       MvWrMmvVmO
+                       MVvrMmVVmO
+                       MMMr.ommmO
+                       xxr...xxxX''',
              SIDE: '''.NMMMr..
-                      NMMMMrN.
-                      NMMMMMrN
-                      NMMMMMrM
-                      NMMMMMrM
-                      NMvvvMrm
-                      NMWvVMrm
-                      MMvVVmrm
-                      MMMMmmr.
-                      rrrrxx..''',
+                      NMMMMrM.
+                      NMMMMrMm
+                      NMMMMrMm
+                      MMMMmrmO
+                      cdddccgb
+                      MMvWMrmO
+                      MMVvmrmO
+                      MMMmmrO.
+                      xxxxX...''',
              BACK: '''.NMMwwWMm.
-                      NMMMwrWMMm
-                      NMMMwWWMMm
-                      NMMMMMMMMm
-                      NMMMrMMMmm
-                      NMMMrMMMmm
-                      NMMMrMMmmm
-                      MMMMrMmmmm
-                      MMMrrrmmmm
-                      rrrr..xxxx'''}
+                      NMMMwrWMmm
+                      NMMMwWWMmm
+                      NMMMMMMmmm
+                      MMMMrMmmmO
+                      cddddddccb
+                      MMMMrMmmmO
+                      MMMMrMmmmO
+                      MMMrrrmmmO
+                      xxxx..xxxX'''}
     drop = 3
     rest_off = {FRONT: (1., .75), SIDE: (1., .45), BACK: (-1., .75)}
     planted = (20, -10, -122)
@@ -1305,13 +1308,13 @@ class Turncoat(Foe):
               ...........WwwwwW...........
               ...........Wwwwww...........
               ...........W..www...........
-              ....LLIi...W................
-              ..LLIIiijj.d.MMMMMMrrr..dd..
-              .LLIIIkkkkjdMMvvrMMMMrddcdc.
-              .LIIIikwkkjdMMWvrMMMmrddccb.
-              .IIiiikkkkJ3MMMMrMMmmxcc....
-              .Iiigiiijj.MMMMMrMmmmxccddc.
-              ..jjjjjJJ.N33.mmmmmmxx..cccb'''
+              ....IIij...W................
+              ..iIIiijJ..d.MMMMMMrrr..dd..
+              .iIIiiijjJJdMMvvrMMMMrddcdc.
+              .IIiiijJJJJdMMWvrMMMmrddccb.
+              .iiiijkkkkkdMMMMrMMmmxcc....
+              .jiijiiiijJMMMMMrMmmmxccddc.
+              ..jjjjijJ.N33.mmmmmmxx..cccb'''
 
     def held(self, x, y, turn, p):
         sword(self, x, y, turn, 11)
@@ -1320,9 +1323,7 @@ class Turncoat(Foe):
         """A shield; from the side one sees its edge."""
         if not p.free:
             x, y, wide = x + {FRONT: 1, SIDE: 1.5, BACK: -1}[self.f], y - 1.5, 2.4 if self.f == SIDE else 4.6
-            self.ball(x, y, wide, 4.6, 'stone', (4, 3, 2))
-            self.ball(x, y, wide - 1.2, 3.4, 'timber', (4, 3, 2), ring=0)
-            self.ball(x, y, 1.3, 1.3, 'stone', (5, 4, 3), ring=-1)
+            shield(self, x, y, wide, 4.6)
 
     def mid(self, f, p):
         if f != BACK:
@@ -1339,38 +1340,38 @@ class Bowman(Foe):
     fps = {'walk': 10}
     blow, reach = 'aim', 12
     carry = {FRONT: (-1., .6, 0, 2), SIDE: (.2, .85, 0, 2), BACK: (1., .6, 0, 2)}
-    heads = {FRONT: rows('''...IIii...
-                            .IIIiiijj.
-                            IIIiiiijjj
-                            Ikkkkkkkkj
-                            IkwkkkkwkJ
-                            IkkkkkkkkJ
-                            giiiijjjJg
-                            .iiijijJJ.
-                            .iiijijJJ.
-                            ..jjjJJJ..'''),
-             SIDE: rows('''...IIii....
-                           .IIIiiijj..
-                           IIIiiiijjj.
-                           IIIikkkkkkk
-                           IIIikkkkwkk
-                           IIigkkkkkk.
-                           Iiigiiijjj.
-                           .iiiiijijj.
-                           ..iiiijijJ.
-                           ...jjjJJJ..'''),
-             BACK: rows('''...IIii...
-                           .IIIiiijj.
-                           IIIiiiijjj
-                           IIIiiiijjj
-                           IIiiiijjjJ
-                           Iiiiiijjjj
-                           giiiijjjJg
-                           .iiijjjJJ.
-                           .iijjjjJJ.
-                           ..jjjJJJ..''')}
-    faces = {FRONT: {'shut': [(2, 4, 'k'), (7, 4, 'k')], 'ouch': [(2, 4, 'k'), (7, 4, 'k')], 'aim': [(2, 4, 'k')]},
-             SIDE: {'shut': [(8, 4, 'k')], 'ouch': [(8, 4, 'k')]}}
+    heads = {FRONT: rows('''...iij...
+                            .iIiijjJ.
+                            .IiiijjJ.
+                            iIiiijjJJ
+                            JJJJJJJll
+                            jkwkkkwkl
+                            iiiIijjJl
+                            JjiIijjJl
+                            .JjijjJl.
+                            ..JjJJl..'''),
+             SIDE: rows('''...iiij...
+                           .iIiiijj..
+                           .IiiiijjJ.
+                           iIiiijjjJ.
+                           iIiijJJJJl.
+                           iiijkkkwkk.
+                           iiijiiIIiij
+                           jiijjiijjj.
+                           .jjjjjjJ...
+                           ..JJJJl....'''),
+             BACK: rows('''...iij...
+                           .iIiijjJ.
+                           .IiiijjJ.
+                           iIiiijjJJ
+                           iIiiijjJJ
+                           iiiijjjJl
+                           iiijjjJJl
+                           jijjjJJJl
+                           .jjjJJJl.
+                           ..JJJll..''')}
+    faces = {FRONT: {'shut': [(2, 5, 'kkkkk')], 'ouch': [(2, 5, 'kkkkk')], 'aim': [(2, 5, 'k')]}, SIDE: {'shut': [(7, 5, 'k')], 'ouch': [(7, 5, 'k')]}}
+    key = {**{c: C('madder', t) for t, c in enumerate('XxrRP')}}
     torso = {FRONT: '''.iIicijjJ.
                        iIiidcjjJJ
                        iIiijdcjJJ
@@ -1403,12 +1404,12 @@ class Bowman(Foe):
               ....rRRRr.....................
               ...rR..rrr....................
               ....IIIiiix...................
-              ..IIIiiiijjj..iiiijjj.........
-              ..IIIikkkkkj.iIiiijjjjj...dd..
-              ..IIiikwkkkjiIIiidjjjjccJJddc.
-              ..IIiiikkkkjiIiidijjjjcgJJJdcc
-              ..Iiiiiiijjjiiiidjjjjjccll.dcb
-              ...iiiiijjj.ijjdjjjjJJbcJldd..
+              ..iIIiiijjJ...iiiijjj.........
+              ..IIiiiijjJJ.iIiiijjjjj...dd..
+              ..IiiijJJJJliIIiidjjjjccJJddc.
+              ..iiiikkkkkliIiidijjjjcgJJJdcc
+              ..iijiiiijJliiiidjjjjjccll.dcb
+              ...jjjijjJl.ijjdjjjjJJbcJldd..
               ..edddddrrddddde.JJJJ...lldccb
               .ew...................w.......'''
 
@@ -1426,9 +1427,17 @@ class Bowman(Foe):
             self.quiver(self.top[0] - 1, self.top[1] + 6, 0)
 
     def head(self, f, p, x, y):
+        """The crest runs from the brow to the nape, and stirs."""
+        s = p.i % 2
+        if f == FRONT:
+            self.paste([['.RRr...', 'RRrrrx.', '.RrrrrX', '...rrxX', '....rxX', '....xX.'], ['..RRr..', '.RRrrrx', '.RrrrxX', '...rrxX', '....rxX', '.....X.']][s], x + 2, y - 5)
         super().head(f, p, x, y)
-        crest = [['.RRRR...', 'RrrrrRR.', 'rx...rrR', '......xr'], ['..RRRR..', '.RrrrrRR', 'Rrx...rr', '......xx']][p.i % 2]
-        self.paste([r[::-1] for r in crest] if f == SIDE else crest, x + (2 if f != SIDE else -3), y - 8)
+        if f == SIDE:
+            self.paste([['...RRRRr..', '.RRrrrrrr.', 'RrrrrxxxxR', 'Rrrx......', 'rrx.......', 'rrx.......', '.rx.......', '..x.......'],
+                        ['...RRRRr..', '.RRrrrrrr.', 'RrrrrxxxxR', 'Rrrx......', 'Rrrx......', 'rrx.......', 'rx........', 'x.........']][s], x - 1.5, y - 4)
+        elif f == BACK:
+            self.paste([['..RRr..', '.RRrrx.', '.RrrrX.', '.RrrrX.', '.RrrxX.', '.RrrxX.', '..rrxX.', '..rxX..', '...x...'],
+                        ['..RRr..', '.RRrrx.', '.RrrrX.', '.RrrrX.', '.RrrxX.', '.rrrxX.', '.rrxX..', '.rxX...', '..x....']][s], x, y - 3)
 
     def bow(self, x, y, turn, pull, arrow):
         """Told along the arrow: u ahead of the grip."""
@@ -1494,39 +1503,37 @@ class Cutthroat(Foe):
     fps = {'walk': 13, 'idle': 4}
     blow, reach = 'twin', 10
     carry = {FRONT: (-1., .6, 250), SIDE: (-.3, .7, 200), BACK: (1., .6, -70)}
-    heads = {FRONT: rows('''....RR....
-                            ..PRRrrr..
-                            .RRRrrrrx.
-                            RRrkkkkrxx
-                            RrkkkkkkxX
-                            RkwwkkwwkX
-                            RkwkkkkwkX
-                            RrkkkkkkxX
-                            .rrkRkrxX.
-                            ..xxxXXX..'''),
-             SIDE: rows('''..RR.......
-                           ..PRRrrr...
-                           .RRRrrrrr..
-                           RRRrrrkkkk.
-                           RRrrrkkkkkk
-                           Rrrrrkkwwkk
-                           rrrrrkkwkkk
-                           rrrrrxkkkkk
-                           .xxxxxXkk..
-                           ..xxXXXX...'''),
-             BACK: rows('''....RR....
-                           ..PRRrrr..
-                           .RRRrrrrx.
-                           RRRrrrrrxx
+    heads = {FRONT: rows('''....RRr...
+                            ..RRrrrr..
+                            .RRrrrrrx.
+                            .RrrkkkrxX
+                            RrrkkkkkxX
+                            RrkkkkkkkX
+                            RrkwkkwkkX
+                            rrxRrrxxxX
+                            .xxrrxxXX.
+                            ..XxxxXX..'''),
+             SIDE: rows('''....RRrr...
+                           ..RRrrrrr..
+                           rRRrrrrrrr.
+                           .xRrrrrrkkx
+                           ..Rrrrrkkkk
+                           ..rrrrxkkwk
+                           ..rrrrxxkkk
+                           ..xrrxxRrrx
+                           ...xxxXxxX.
+                           ...XxXXXX..'''),
+             BACK: rows('''....RRr...
+                           ..RRrrrr..
+                           .RRrrrrrx.
+                           .RrrrrrrxX
                            RRrrrrrrxX
-                           RRrrxrrrxX
-                           Rrrrxrrxxx
-                           .rrrxrxxX.
-                           .xrrrxxXX.
+                           RrrrxrrxxX
+                           RrrrxrrxxX
+                           rrrxxrxxXX
+                           .xrrxxxXX.
                            ..xxxXXX..''')}
-    faces = {FRONT: {'shut': [(2, 5, 'kk/ww'), (6, 5, 'kk/ww')], 'ouch': [(2, 5, 'kk/ww'), (6, 5, 'kk/ww')],
-                     'roar': [(2, 5, 'wkkkkw/wwkkww'), (3, 8, 'kRRk')]},
-             SIDE: {'shut': [(7, 5, 'kk/ww')], 'ouch': [(7, 5, 'kk/ww')], 'roar': [(7, 5, 'wkk/ww')]}}
+    faces = {FRONT: {'shut': [(3, 6, 'kkkk')], 'ouch': [(3, 6, 'kkkk')]}, SIDE: {'shut': [(9, 5, 'k')], 'ouch': [(9, 5, 'k')]}}
     torso = {FRONT: '''.JJJJJJl.
                        jJJJJJJll
                        jJJdJJlll
@@ -1555,16 +1562,16 @@ class Cutthroat(Foe):
                       rrrxxxXXX
                       .rx.xX.X.'''}
     drop = 2
-    key = {'w': (C('plaster', 5), C('plaster', 4))}  # at night there is nothing of him but the eyes
+    key = {'w': (C('plaster', 4), C('plaster', 4)), **{c: C('madder', t) for t, c in enumerate('XxrRP')}}  # at night there is nothing of him but the eyes
     planted = (20, -6, -122)
     lies = '''.............................
               ......PRRr..................
               ....RRRrrrrr......edd........
-              ...RRrkkkkrrxxJJJlkddJJ.ll...
-              ..RRrkwkkwkrrxJJJJcJJJJlllll.
-              .RRrrkkwwkkrxxJJJJgJJJJllllll
-              .RrrrkkkkkkrxXJJJlcllll..ll.g
-              rrrrxxkkkkxxXXjjJ.b.......g..
+              ...RRrrkkkrrxxJJJlkddJJ.ll...
+              ..RRrkkkkkkrrxJJJJcJJJJlllll.
+              .RRrrkkkkkkrxxJJJJgJJJJllllll
+              .RrrrRrrrxxrxXJJJlcllll..ll.g
+              rrrrxxrrxxxxXXjjJ.b.......g..
               rrxxxxxxxxXXXXdd.IIIL...g..gG'''
 
     def held(self, x, y, turn, p):
@@ -1607,72 +1614,72 @@ class Hollow(Foe):
     hover = 2
     trail = (C('wraith', 4), C('wraith', 2))
     carry = {FRONT: (-1.15, .35, 90, 2), SIDE: (1.15, .4, 88, 2), BACK: (1.15, .35, 90, 2)}
-    heads = {FRONT: rows('''....4433....
-                            ..44433322..
-                            .4433332222.
-                            444333332222
-                            211111111110
-                            ..32222221..
-                            ..3k3333k2..
-                            ..3k3443k2..
-                            ..33344322..
-                            ...31111....
-                            ...233322...'''),
-             SIDE: rows('''....4433....
-                           ..44433322..
-                           .4433332222.
-                           444333332222
-                           211111111110
-                           ..222223322.
-                           ..223333k3..
-                           ..233333k34.
-                           ..22333333..
-                           ...2333111..
-                           ....22332...'''),
-             BACK: rows('''....4433....
-                           ..44433322..
-                           .4433332222.
-                           444333332222
-                           211111111110
-                           ..22222221..
-                           ..22222211..
-                           ..32222211..
-                           ..32222211..
-                           ...222211...
-                           ...222211...''')}
-    faces = {FRONT: {'shut': [(3, 6, '3/1'), (8, 6, '3/1')], 'roar': [(3, 6, '@/@'), (8, 6, '@/@'), (4, 9, 'kkkk/kkkk')], 'ouch': [(3, 6, '3/1'), (8, 6, '3/1'), (4, 9, 'kkkk')]},
-             SIDE: {'shut': [(8, 6, '3/1')], 'roar': [(8, 6, '@/@'), (7, 9, 'kkk/kk.')], 'ouch': [(8, 6, '3/1')]}}
-    torso = {FRONT: '''.AABBBBEE.
-                       3AABBBBE21
-                       33AABBE221
-                       3333322221
-                       3333322211
-                       ccddLIccbb
-                       .33322211.
-                       .33322211.''',
-             SIDE: '''.AABBBE.
-                      33ABBBE1
-                      333ABE21
-                      33333221
-                      33332221
-                      ccddccLb
-                      .3332211
-                      .3332211''',
-             BACK: '''.AABBBBEE.
-                      3AABBBBE21
-                      3333332221
-                      3333322221
-                      3333322211
-                      ccddddccbb
-                      .33322211.
-                      .33322211.'''}
-    wisps = '''.33322211.
-               .33322211.
-               .33222211.
-               ..322211..
-               ..32.211..
-               ..3...21..
-               ......1...'''
+    heads = {FRONT: rows('''....443....
+                            ...44332...
+                            ..4433322..
+                            ..4333222..
+                            34433332221
+                            .1111111110
+                            ..0@000@0..
+                            ..1000001..
+                            ..1221211..
+                            ...12211...
+                            ....111....'''),
+             SIDE: rows('''....443....
+                           ...44332...
+                           ..4433322..
+                           ..4333222..
+                           34433332221
+                           .1111111110
+                           ..11000@0..
+                           ..11100011.
+                           ...112221..
+                           ...11221...
+                           ....111....'''),
+             BACK: rows('''....443....
+                           ...44332...
+                           ..4433322..
+                           ..4333222..
+                           34433332221
+                           .1111111110
+                           ..1111110..
+                           ..2222111..
+                           ..2222111..
+                           ...22211...
+                           ....211....''')}
+    faces = {FRONT: {'shut': [(3, 6, '0'), (7, 6, '0')], 'roar': [(4, 9, 'kkk/kkk')], 'ouch': [(3, 6, '0'), (7, 6, '0'), (4, 9, 'kkk')]},
+             SIDE: {'shut': [(7, 6, '0')], 'roar': [(6, 9, 'kkk/kk.')], 'ouch': [(7, 6, '0')]}}
+    torso = {FRONT: '''.AABBBEE.
+                       3ABBBBE21
+                       33ABBE221
+                       332EB2211
+                       .332EB11.
+                       .ccdLcbb.
+                       .3322211.
+                       .3232110.''',
+             SIDE: '''.AABBE.
+                      33ABBE1
+                      333BE21
+                      3332221
+                      .33221.
+                      .cddcL.
+                      .332211
+                      .322110''',
+             BACK: '''.AABBBEE.
+                      3AABBBE21
+                      333222211
+                      333222211
+                      .3322211.
+                      .cdddcbb.
+                      .3322211.
+                      .3232110.'''}
+    wisps = '''.3232110.
+               .3221210.
+               .3221110.
+               ..212110.
+               ..21.110.
+               ..1...10.
+               ......0..'''
     lies = '''.....d......................
               .....d.....4433.............
               ....IL...4443332............
@@ -1694,7 +1701,7 @@ class Hollow(Foe):
         for j, row in enumerate(rows(self.wisps)):
             wave = math.sin(turn - j * .9) * j * .28
             drag = j * j * .13 * (f == SIDE and p.anim == 'walk')
-            self.paste([row if f != SIDE else row[1:9]], hip[0] + wave - drag, hip[1] + j, ring=0)
+            self.paste([row if f != SIDE else row[1:8]], hip[0] + wave - drag, hip[1] + j, ring=0)
 
     def pose(self, f, anim, i):
         """He floats: nothing in him touches the ground, or hurries."""
@@ -1714,8 +1721,7 @@ class Hollow(Foe):
             self.guard(self.top[0] - 3, self.top[1] + 4, 2.6)
 
     def guard(self, x, y, rx=4.6):
-        self.ball(x, y, rx, 4.6, 'timber', (4, 3, 2))
-        self.ball(x, y, rx * .3, 1.4, 'wraith', (4, 3, 2), ring=-1)
+        shield(self, x, y, rx, 4.6)
 
 
 from clay import Clay, Joint, Skin  # the imp and the iron demon are modelled, then painted, as the great beasts are
