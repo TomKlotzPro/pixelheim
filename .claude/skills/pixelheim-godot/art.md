@@ -84,10 +84,11 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - A burnt house and a frame going up are found by their plot: `burnt_` or `raised_`, then its cells as 5x4 (`ruins.py`, `houses_sites.py`). A plot of a new size needs both.
 - What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`) and what burns in it (`fire`: x, y, and a flame of `FireArt.KINDS`): a few fires, each on a beam, a post or fallen timbers, never on a bare floor.
 - A shop's board is a line in `ShopSign.BOARDS`, hung where the house's `sign` says.
+- An old stone court is `Ruins`: its walls stand west of its arch and lie low east of it, and every cell that blocks is under a piece of `places.py`.
 - What stands as a house without being one (a hut, a ship): `HouseArt.stand_on_row`, its width from `places.json` or a line in `HouseArt.HUBS`.
 - A house a town's age adds is a line in town.json's `houses`: `Town.age_houses`, held by `test_village`.
 - A wall is cells of `wall`, its picture chosen by its neighbours (`Rampart`); its gatehouse stands where a road runs through, and what one sees under the arch is a picture of its own a cell behind it (`Rampart.WAYS`): the hero walks between the two. A map with a new wall needs its stone in `Rampart.STONE`.
-- What is built both ways is drawn for each, never turned. Up the screen we look along it: a wall is its walk between two rows of merlons and its deep side in the shade, a fence its posts apart. Across it a deck lies flat, its boards' ends at its near edge, on the piles `BridgeRopes.carried` puts where water is under it.
+- What is built both ways is drawn for each, never turned. Up the screen we look along it: a wall is its walk between two rows of merlons and its deep side in the shade, a fence its posts apart. Across it a deck lies flat, its boards' ends at its near edge, on the piles `BridgeRopes.carried` puts where water is under it; down the screen through shallows it stands between piles (`BridgeRopes.flanked`).
 - A wall up the screen is laid so that no picture follows itself (`Rampart.RUN_DOWN`). It stands before `Rampart.HIDES` cells: past a way through it, it is drawn from so many cells down, or it covers the way.
 - A gate the story shuts is `GateArt`, a dungeon's way in `EntranceArt.LOOKS`: keep the cells before it bare (`clear`).
 

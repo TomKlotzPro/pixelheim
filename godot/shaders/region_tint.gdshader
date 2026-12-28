@@ -129,6 +129,10 @@ const float EDGE_BENDS = 2.6;
 const float EDGE_SEAM = 3.0;
 // And how far its sides go in and out besides, quicker, in art pixels.
 const float EDGE_SIDES = 11.0;
+// And its bays, about a cell long: the slow bends alone lay straight for two or
+// three cells on end. How much quicker they come, how deep, in art pixels.
+const float EDGE_QUICK = 3.1;
+const float EDGE_BAYS = 24.0;
 
 // hash and value_noise (the slow bends of a region's edge), and where an
 // inland water's bank lies, as the reflections read it too.
@@ -209,7 +213,7 @@ float fen_depth(vec2 at) {
 // column of blades of the ground below standing up over the one above
 // (meadow.gdshaderinc's sheets). The bank's land follows it (bank_land).
 vec2 tone_bent(vec2 px, vec3 broad, vec4 fine) {
-	vec2 bend = (vec2(broad.b, broad.r) - 0.5) * 2.0 * EDGE_WANDER * CELL;
+	vec2 bend = (vec2(broad.b, broad.r) - 0.5) * 2.0 * EDGE_WANDER * CELL + (land_broad(px * EDGE_QUICK + 17.0).gb - 0.5) * EDGE_BAYS;
 	// The masks are the map's own, from its corner in the plane.
 	return px + 0.5 + bend + vec2((broad.g - 0.5) * EDGE_SIDES + (fine.b - 0.5) * EDGE_SEAM, fine.a) - map_origin - mask_origin;
 }
@@ -292,16 +296,18 @@ bool ash_beside(vec2 px, vec3 broad, vec4 fine) {
 }
 
 // Where a road's own tone over the art pixel `px` is read, in map pixels: where
-// it comes out of the snow, up to ROAD_THAW cells off along it, so that it
-// thaws in patches (on a map that holds snow, and never off the road).
-const float ROAD_THAW = 1.6;
+// it comes out of the snow, up to ROAD_THAW cells up or down it, so that it
+// thaws in tongues (on a map that holds snow, and never off the road, whose
+// middle lies `way` from there: its worn sides lie past its cells).
+const float ROAD_THAW = 2.4;
 
-vec2 road_frayed(vec2 px, vec3 broad, vec4 fine) {
+vec2 road_frayed(vec2 px, vec2 way, vec4 fine) {
 	vec2 at = px + 0.5 - map_origin;
 	if (!snow_edge) {
 		return at;
 	}
-	vec2 there = at + (vec2(broad.r, broad.g) * 0.7 + fine.bg * 0.3 - 0.5) * 2.0 * ROAD_THAW * CELL;
+	float thaw = (land_broad(px * vec2(EDGE_QUICK, 1.0) + 40.0).g - 0.5) * 2.0 * ROAD_THAW * CELL + fine.a;
+	vec2 there = at + way * ROAD_OUT + vec2(0.0, thaw);
 	return road_texel(ivec2(floor(there / CELL))).r > 0.0 ? there : at;
 }
 
@@ -309,8 +315,8 @@ vec2 road_frayed(vec2 px, vec3 broad, vec4 fine) {
 // its alpha) of the one cell it's read from (tone_bent), the snow's edge
 // frayed (snow_frayed). Where a country road meets open ground, the road's
 // own edge decides which (PIX-404, road_toned).
-vec4 region_tone(vec2 px, vec3 broad, vec4 fine, bool on_road) {
-	vec2 read = on_road ? road_frayed(px, broad, fine) - mask_origin : snow_frayed(tone_bent(px, broad, fine), px);
+vec4 region_tone(vec2 px, vec3 broad, vec4 fine, vec2 way, bool on_road) {
+	vec2 read = on_road ? road_frayed(px, way, fine) - mask_origin : snow_frayed(tone_bent(px, broad, fine), px);
 	vec2 texel = road_toned(floor(read / CELL) + 0.5, read + mask_origin, on_road);
 	return texture(tint_map, texel * CELL / map_pixels);
 }
@@ -432,7 +438,7 @@ void fragment() {
 	vec2 level;
 	vec3 road = road_edge(art, broad.b, fine, soft, level);
 	bool on_road = road.x < 0.0;
-	vec4 tint = region_tone(art, broad, fine, on_road);
+	vec4 tint = region_tone(art, broad, fine, road.yz, on_road);
 	bool charred = canopy && tone_kind(tint.a) == KIND_TONE && tinted(tint.rgb, ASH_TINT);
 	if (charred) {
 		base.rgb = CLIFF_GRASS;  // drawn as the land is, darkened under its trunks below
@@ -506,7 +512,9 @@ void fragment() {
 	bool puddle = false;
 	if (meadow_life && !water && !turf && is_land(base.rgb)) {
 		// The land, by our own hand (meadow.gdshaderinc).
-		dirt = on_road || (road.x >= ROAD_FAR && !is_grass(base.rgb));
+		// (Beside a toned land the tone alone says where it ends: by the tile's
+		// own dirt it stopped on the cells' line wherever it wandered back.)
+		dirt = on_road || (road.x >= ROAD_FAR && kind != KIND_FRINGE && !is_grass(base.rgb));
 		int land = land_of(tint.rgb, kind, on_road, dirt);
 		if (on_road && land == LAND_EARTH && ash_beside(art, broad, fine)) {
 			land = LAND_CINDER;

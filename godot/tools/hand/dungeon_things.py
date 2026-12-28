@@ -913,22 +913,44 @@ def powder():
     return c, f
 
 
+def bend(c, cx, cy):
+    """Rails that turn a quarter round (`cx`, `cy`): two sleepers fanned out under them, then the iron, each a clean step at a time."""
+    at = lambda r, a: (cx + r * (-1 if cx > 8 else 1) * np.cos(a), cy + r * (-1 if cy > 8 else 1) * np.sin(a))
+    put = lambda x, y, tone, ramp: c.dot(x + 1, y + 1, C(ramp, tone)) if 0 <= x < 16 and 0 <= y < 16 else None
+    for a in (.42, 1.15):
+        across = abs(np.sin(a)) < .7                          # which of its long sides looks up
+        for r in np.arange(2.2, 13.8, .5):
+            x, y = (int(round(v)) for v in at(r, a))
+            for k, t in enumerate((4, 2, 0)):
+                put(*((x, y + k - 1) if across else (x + k - 1, y)), t, T)
+    for r in (5.5, 10.5):
+        line = list(dict.fromkeys(tuple(int(round(v)) for v in at(r, a)) for a in np.linspace(0, np.pi / 2, 120)))
+        for p in line[1:-1]:                                  # no step has a corner to it
+            i = line.index(p)
+            if abs(line[i - 1][0] - line[i + 1][0]) == abs(line[i - 1][1] - line[i + 1][1]) == 1:
+                line.remove(p)
+        for i, (x, y) in enumerate(line):                     # its shade: beside it where it runs down, under it where it runs across
+            (x0, y0), (x1, y1) = line[max(0, i - 1)], line[min(len(line) - 1, i + 1)]
+            put(*((x + 1, y) if abs(y1 - y0) > abs(x1 - x0) else (x, y + 1)), 0, S)
+        for x, y in line:
+            put(x, y, 4 if (x + y * 3) % 13 < 3 else 3, S)
+
+
 def rails(mask):
     """Two rails on their sleepers by which neighbours carry on (N 1, E 2, S 4, W 8); three ways meet on an iron plate."""
     c, yy, xx = canvas(18, 18)
     y, x = yy - 1., xx - 1.
     inside = (x >= 0) & (x < 16) & (y >= 0) & (y < 16)
     ways_ = [b for b in (1, 2, 4, 8) if mask & b]
-    runs = []  # (across, along, where)
     corner = {3: (15.5, -.5), 6: (15.5, 15.5), 12: (-.5, 15.5), 9: (-.5, -.5)}
     if mask in corner:
-        cx, cy = corner[mask]
-        runs.append((np.hypot(x - cx, y - cy) - 8, np.arctan2(np.abs(y - cy), np.abs(x - cx)) * 8 * 16 / 12.57, inside))
-    else:
-        if mask & 5 or not mask:
-            runs.append((x - 7.5, y, inside & ((y < 11) | bool(mask & 4)) & ((y > 4) | bool(mask & 1) | (not mask))))
-        if mask & 10:
-            runs.append((y - 7.5, x, inside & ((x < 11) | bool(mask & 2)) & ((x > 4) | bool(mask & 8))))
+        bend(c, *corner[mask])
+        return laid(c, cell=[1, 1])
+    runs = []  # (across, along, where)
+    if mask & 5 or not mask:
+        runs.append((x - 7.5, y, inside & ((y < 11) | bool(mask & 4)) & ((y > 4) | bool(mask & 1) | (not mask))))
+    if mask & 10:
+        runs.append((y - 7.5, x, inside & ((x < 11) | bool(mask & 2)) & ((x > 4) | bool(mask & 8))))
     for across, along, where in runs:
         tie = where & (np.abs(across) <= 5.6) & (along % 8 >= 1.5) & (along % 8 < 4.6)
         c.fill(tie, T, np.where(~move(tie, 1, 1), 4, np.where(~move(tie, -1, -1), 0, 2)))

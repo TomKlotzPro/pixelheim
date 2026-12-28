@@ -48,6 +48,8 @@ const FORGES := ["smith", "iron_small", "morvax_forge"]
 const FIRES := {"morvax_forge": 96.0, "iron_small": 52.0}
 ## How far the candle on Sela's burnt table lights the ash about it.
 const CANDLE_REACH := 30.0
+## How far under its flame a lantern's light meets the ground.
+const LANTERN_DOWN := TILE * 0.75
 ## How far a lit window throws its light on the ground below it (Lights.spill).
 const WINDOW_SPILL := 48.0
 ## What burns in the open among the places (WorldArt's `places`), and how far its
@@ -288,7 +290,9 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 				view.props.add_child(Lights.make(point(piece, at, flame), SIGNS[piece], Lights.ICE, Lights.WINDOW_ENERGY))
 				continue
 			if piece != "morvax_forge":
-				root.set_meta("halo", _lantern(view, point(piece, at, flame)))
+				# Afloat, its light meets the water at the hull's own line.
+				var down := float(facts["water"][1] - flame[1]) if facts.has("water") else LANTERN_DOWN
+				root.set_meta("halo", _lantern(view, point(piece, at, flame), SettlementsLayer.LANTERN_REACH, down))
 	# A gate's two torches: a halo each, and one fire's light on the road from
 	# between them (a light each crowded the ground's blocks, test_night_light).
 	if facts.has("flame2"):
@@ -493,10 +497,10 @@ static func _shine(view: MapView, at: Vector2) -> void:
 
 
 ## The lantern by a door, its flame at `at`: a soft halo round it and its light
-## on the ground below; its glass is one of the house's panes.
-static func _lantern(view: MapView, at: Vector2, reach := SettlementsLayer.LANTERN_REACH) -> Node2D:
+## on the ground `down` pixels below; its glass is one of the house's panes.
+static func _lantern(view: MapView, at: Vector2, reach := SettlementsLayer.LANTERN_REACH, down := LANTERN_DOWN) -> Node2D:
 	var halo := LightsLayer.add_halo(view, at, LightsLayer.LAMP_HALO - 3, LightsLayer.LAMP_HALO_PEAK)
-	var light := Lights.make(at + Vector2(0, TILE * 0.75), reach, Lights.LAMP, SettlementsLayer.LANTERN_ENERGY, true)
+	var light := Lights.make(at + Vector2(0, down), reach, Lights.LAMP, SettlementsLayer.LANTERN_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)
 	return halo

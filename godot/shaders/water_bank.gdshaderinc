@@ -75,6 +75,7 @@ const float LANDING_EASE = 1.0;
 uniform float river_swing = 0.0;
 const float SWING_BENDS = 10.0;
 const float SWING_CAP = 11.0;
+const float SWING_HOLDS = 5.0;
 const float SWING_STILL = 3.0;
 const int SWING_CELLS = 6;
 
@@ -181,8 +182,10 @@ float river_swung(vec2 at, vec2 plain, float in_water, float ease, inout int gro
 	float from_south = float(south.y) * CELL - at.y - river_swing * ease * smoothstep(-0.4, 1.0, -turn);
 	ground = int(round(mask_texel(from_north < from_south ? north : south).a * 255.0)) % 16;
 	float deep = min(plain.y - float(north.y + 1) * CELL, float(south.y) * CELL - plain.y);
-	// The bank's own lie is in `in_water`.
-	return min(in_water, max(min(from_north, from_south) - BANK_IN, deep - SWING_CAP));
+	// The bank's own lie is in `in_water`. (Held at SWING_CAP it ran straight for
+	// cells on end: the hold itself lets go and comes back.)
+	float held = SWING_CAP - SWING_HOLDS * value_noise(vec2(at.x / CELL, 23.7)) - 2.0 * value_noise(vec2(at.x / 5.0, 41.3));
+	return min(in_water, max(min(from_north, from_south) - BANK_IN, deep - held));
 }
 
 // Which way the water in a cell of code `code` runs: (0, 0) still, west

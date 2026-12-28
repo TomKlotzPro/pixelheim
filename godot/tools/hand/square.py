@@ -172,7 +172,6 @@ def city():
     looks = [GREY, SANDY, SANDY, SLATE, SANDY, SANDY, SANDY, SLATE] + [SANDY] * 8
     c, said = paint(4, 402, rings, 5.0, looks, (141, 80, .22), (.55, .8))
     doorstep(c, SANDY, 41)
-    hopscotch(c, said, 216, 128, True)
     grow_on(c, said, 34)
     return c
 
@@ -183,29 +182,46 @@ def town():
     looks = [SANDY, GREY, GREY, SLATE] + [GREY] * 8
     c, said = paint(3, 302, rings, 6.0, looks, (112, 74, .5), (.75, .9))
     doorstep(c, GREY, 31)
-    hopscotch(c, said, 216, 128)
+    hopscotch(c, said, 214, 136)
     grow_on(c, said, 40, (.7, 1.2))
     return c
 
 
-def hopscotch(c, said, x, y, pale=False):
-    """Chalked by the children where the flags are broad, from (x, y) on, and half rubbed out by whoever walks through."""
-    chalk = np.zeros((TALL, WIDE), bool)
-    lean = lambda i: y - int(round(i * .16))                  # nobody held a ruler to it
-    def level(x0, x1, dy):
-        for i in range(x0, x1 + 1):
-            chalk[lean(i) + dy, x + i] = True
-    def upright(i, dy0, dy1):
-        chalk[lean(i) + dy0:lean(i) + dy1 + 1, x + i] = True
-    level(0, 20, 3); level(0, 20, 11); upright(0, 3, 11); upright(10, 3, 11)          # one, two
-    level(20, 30, -1); level(20, 30, 7); level(20, 30, 15); upright(20, -1, 15); upright(30, -1, 15)   # three and four
-    level(30, 41, 3); level(30, 41, 11); upright(41, -1, 15)                          # five
-    level(41, 51, -1); level(41, 51, 7); level(41, 51, 15); upright(51, -1, 15)       # six and seven
-    for i in range(25):                                       # home
-        a = np.pi * (i / 24 - .5)
-        chalk[lean(51) + 7 + int(round(np.sin(a) * 8)), x + 51 + int(round(np.cos(a) * 7))] = True
-    chalk &= noise(TALL, WIDE, 6, 77) < .83
-    c.c = np.where(chalk & (c.c >= 0), np.where(said['face'], C('plaster', 5 if pale else 4), C('plaster', 3)), c.c)
+def hopscotch(c, said, x, y):
+    """Chalked by the children where the flags are broad, its middle line from (x, y) on: no line of it straight, faint where it crosses
+    a joint, a square and home coloured in, some of it gone under whoever walks through. The stick lies where it was dropped."""
+    g = rng(88)
+    worn, grit = noise(TALL, WIDE, 10, 77), g.random((TALL, WIDE))
+    line = np.zeros((TALL, WIDE), bool)
+
+    def at(a, b):
+        return int(round(x + a)), int(round(y + b - a * .16))     # nobody held a ruler to it
+
+    def stroke(points):
+        sag, along = g.uniform(-1.3, 1.3), len(points) - 1
+        for i, (a, b) in enumerate(points):
+            bow, down = sag * np.sin(np.pi * i / along), points[0][0] == points[-1][0]
+            px, py = at(a + bow * down, b + bow * (not down))
+            line[py:py + 1 + (not down), px:px + 1 + down] = True
+
+    def straight(a0, b0, a1, b1):
+        n = max(abs(a1 - a0), abs(b1 - b0))
+        stroke([(a0 + (a1 - a0) * i / n, b0 + (b1 - b0) * i / n) for i in range(-1, n + 2)])
+
+    for a, half in ((0, 6), (13, 11), (26, 6), (39, 11)):         # one, two and three, four, five and six
+        for b in (-half, half) + ((0,) if half > 6 else ()):
+            straight(a, b, a + 13, b)
+        straight(a, -max(half, 11 if a else 6), a, max(half, 11 if a else 6))
+    straight(52, -11, 52, 11)
+    stroke([(52 + np.cos(t) * 11, np.sin(t) * 11) for t in np.linspace(-np.pi / 2, np.pi / 2, 40)])   # home
+    slant = (X + Y * 2) % 5 < 2
+    u, v = X - x, Y - y + (X - x) * .16
+    for m, ramp, tone in (((u > 28) & (u < 38) & (np.abs(v) < 5), 'wine', 4), (np.hypot(u - 53, v) < 9.5, 'blue', 3)):
+        c.fill(m & (u != 52) & slant & said['face'] & (worn > .4) & (grit > .2), ramp, tone)
+    c.fill(line & ~said['face'] & (c.c >= 0) & (worn > .2) & (grit > .12), 'rime', 3)
+    c.fill(line & said['face'] & (worn > .14) & (grit > .06), 'plaster', 5)
+    px, py = at(-7, 9)
+    c.rect(px, py + 1, px + 3, py + 1, C('rime', 1)); c.rect(px, py, px + 3, py, C('plaster', 5))
 
 
 def doorstep(c, look, seed):
