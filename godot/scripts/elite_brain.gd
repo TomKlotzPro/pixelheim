@@ -637,8 +637,6 @@ func _bolt(move: Dictionary, heading: Vector2) -> void:
 ## (the move's `says`, PIX-609: the Tidecaller's slimes in the sea cave came
 ## as « the forest answers! », Greymaw's line).
 func _howl(move: Dictionary) -> void:
-	# Said as it calls and only while it stands (PIX-476).
-	world.messages.log_now(Text.t(String(move["says"])) % enemy.fighter["name"], func() -> bool: return not enemy.dying)
 	world.camera_rig.shake(3.0, 0.3)
 	var cell := Vector2i((enemy.global_position / TILE).floor())
 	var offsets: Array[Vector2i] = [Vector2i(-2, 1), Vector2i(2, 1), Vector2i(0, 2), Vector2i(0, -2)]
@@ -654,6 +652,9 @@ func _howl(move: Dictionary) -> void:
 		called.append(wolf)
 		world.fx.appear(wolf)
 		wolf.notice()
+	# Said as it calls, and only while it and whom it called stand (PIX-476:
+	# « two of them are still up! » showed a second after both had fallen).
+	world.messages.log_now(Text.t(String(move["says"])) % enemy.fighter["name"], func() -> bool: return not enemy.dying and _calling() > 0)
 
 
 func _calling() -> int:

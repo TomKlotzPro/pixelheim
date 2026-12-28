@@ -10501,8 +10501,8 @@ msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oska
 msgstr "(Un soupir long de cinquante ans.) …Alors ma garde est finie. (Il vous tend le bouclier d'Oskar.) Portez-le-lui. Dites-lui que je l'ai gardé."
 
 #: assets/data/combat.json
-msgid "(Captain Hale lies down on the stone between his knights, and turns to dust.)"
-msgstr "(Le capitaine Hale s'allonge sur la pierre, entre ses chevaliers, et tombe en poussière.)"
+msgid "(Captain Hale sets his sword to the stone, between his knights, and turns to dust where he stands.)"
+msgstr "(Le capitaine Hale pose la pointe de son épée sur la pierre, entre ses chevaliers, et tombe en poussière, debout.)"
 
 #: assets/data/combat.json
 msgid "(He holds out a crown. It's his second best.) For the carriage. I always paid carriage."
