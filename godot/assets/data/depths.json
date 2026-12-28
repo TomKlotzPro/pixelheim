@@ -199,6 +199,7 @@
         {
           "mapId": "icecave_lake",
           "lift": 1,
+          "under": {"long": 290, "wide": 16, "pace": 44, "wait": [10, 24], "note": "Something very long goes by under the ice. It is in no hurry."},
           "find": "icecave_boots",
           "light": [0.3, 0.36, 0.48],
           "up": {"x": 3, "y": 16, "arrive": {"x": 4, "y": 16}},

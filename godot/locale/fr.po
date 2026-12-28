@@ -13313,6 +13313,10 @@ msgid "Somebody got this far with it, running, and let go."
 msgstr "Quelqu'un est arrivé jusqu'ici avec, en courant, puis a tout lâché."
 
 #: assets/data/depths.json
+msgid "Something very long goes by under the ice. It is in no hurry."
+msgstr "Quelque chose de très long passe sous la glace, sans se presser."
+
+#: assets/data/depths.json
 msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."
 msgstr "Consigne : un coup de cloche, toute la garde se rassemble. Fantômes non concernés."
 

@@ -13313,6 +13313,10 @@ msgid "Somebody got this far with it, running, and let go."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Something very long goes by under the ice. It is in no hurry."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."
 msgstr ""
 

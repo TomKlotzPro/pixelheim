@@ -16,6 +16,13 @@ uniform vec2 map_pixels;
 // Where the ice is black ice (BlackIce), white: polished, slid on.
 uniform sampler2D glaze_map : filter_linear, repeat_disable, hint_default_black;
 
+// What swims under it (UnderIce): its line from the head on, each point's x
+// and y and half its breadth there; away while the first has none.
+const int UNDER_POINTS = 20;
+uniform vec3 under[UNDER_POINTS];
+// Where any of it shows, for the ice elsewhere to pass it by.
+uniform vec4 under_box;
+
 varying vec2 world_pos;
 // Where the camera stands over the map, in pixels.
 varying flat vec2 camera;
@@ -71,6 +78,70 @@ vec2 long_crack(vec2 px, vec2 way, float lane, float family) {
 	return nearest;
 }
 
+// The dark of its body, the light on its back, and its own lights.
+const vec3 UNDER_DARK = vec3(0.027, 0.067, 0.149);
+const vec3 UNDER_GLOW = vec3(0.47, 0.92, 0.93);
+// A light every so many pixels down each flank.
+const float UNDER_LIGHTS = 11.0;
+
+// `ice` with what passes under it at the art pixel `px`, seen from above: a
+// long dark back, a fin each side behind the head, and down its flanks two
+// rows of small lights that brighten one after the other.
+vec3 under_ice(vec3 ice, vec2 px) {
+	if (under[0].z <= 0.0 || px.x < under_box.x || px.y < under_box.y || px.x > under_box.z || px.y > under_box.w) {
+		return ice;
+	}
+	float within = -99.0;
+	float down = 0.0;
+	float side = 0.0;
+	float half_wide = 1.0;
+	float run = 0.0;
+	for (int i = 0; i < UNDER_POINTS - 1; i++) {
+		vec2 from = under[i].xy;
+		vec2 leg = under[i + 1].xy - from;
+		float long = max(length(leg), 0.01);
+		float along = clamp(dot(px - from, leg) / (long * long), 0.0, 1.0);
+		float wide = mix(under[i].z, under[i + 1].z, along);
+		float in_by = wide - distance(px, from + leg * along);
+		if (in_by > within) {
+			within = in_by;
+			down = run + along * long;
+			side = dot(px - from, vec2(-leg.y, leg.x)) / long;
+			half_wide = wide;
+		}
+		run += long;
+	}
+	// Its fins, laid back, each a blade from the shoulder.
+	vec2 back = normalize(under[6].xy - under[3].xy);
+	float beat = sin(world_time * 1.3) * 0.14;
+	for (int fin = -1; fin <= 1; fin += 2) {
+		vec2 out_to = vec2(-back.y, back.x) * float(fin);
+		vec2 blade = (out_to * 0.8 + back * (0.75 + beat)) * under[4].z * 1.5;
+		vec2 from = under[4].xy + out_to * under[4].z * 0.6;
+		float along = clamp(dot(px - from, blade) / dot(blade, blade), 0.0, 1.0);
+		within = max(within, mix(8.5, 2.2, along) - distance(px, from + blade * along));
+	}
+	// Its lights brighten one after the other, from the head on.
+	float light = floor(down / UNDER_LIGHTS);
+	float lit = 0.25 + 0.75 * smoothstep(0.1, 1.0, sin(light * 0.55 - world_time * 1.9));
+	if (within < 0.0) {
+		// The water they light round it, which its dark stands out against.
+		float about = within + 15.0 + (value_noise(px / 6.0) - 0.5) * 5.0;
+		return mix(ice, UNDER_GLOW, about < 0.0 ? 0.0 : (about < 6.0 ? 0.07 : (about < 11.0 ? 0.16 : 0.27)) * (0.5 + 0.5 * lit));
+	}
+	vec3 seen = mix(ice, UNDER_DARK, within < 1.3 ? 0.55 : 0.85);
+	// What light comes down lies along its back.
+	if (abs(side) < half_wide * 0.18 && within > 2.0 && down > 14.0) {
+		seen = mix(seen, GLAZE[2], 0.4);
+	}
+	vec2 off = vec2(down - (light + 0.5) * UNDER_LIGHTS, abs(side) - half_wide * 0.6);
+	float near = dot(off, off);
+	if (light > 1.0 && half_wide > 2.6 && near < 6.5) {
+		seen = mix(seen, UNDER_GLOW, (near < 2.6 ? 1.0 : 0.3) * lit);
+	}
+	return seen;
+}
+
 // The black ice over `base` at the art pixel `px`, `reach` the glaze map read
 // there: told from the pale ice that holds by its tone and by what is seen
 // in it. `over`: how far the camera stands over the map, for the light on its
@@ -87,6 +158,7 @@ vec3 glaze_over(vec3 base, vec2 px, float reach, vec2 over) {
 	float polish = value_noise(lit / vec2(74.0, 23.0) + 5.1) + (value_noise(vec2(lit.x / 21.0, floor(lit.y) / 4.0)) - 0.5) * 0.24;
 	vec3 ice = GLAZE[tone] + (polish > 0.68 ? vec3(0.045, 0.075, 0.09) : vec3(0.0));
 	ice *= 0.8 + 0.5 * dot(base, vec3(0.299, 0.587, 0.114));
+	ice = under_ice(ice, px);
 	// Bubbles caught as they rose: a cluster of small round ones, those near
 	// the top whiter, each with the light on its shoulder.
 	vec2 well = floor(px / 26.0);
