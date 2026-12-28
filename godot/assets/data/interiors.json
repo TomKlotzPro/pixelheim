@@ -159,7 +159,7 @@
       ["bucket", 11, 5, 2, 2],
       ["sacks_in", 2, 9],
       ["log_basket", 4, 9, 2],
-      ["candelabra", 6, 9],
+      ["candelabra", 6, 4, 4],
       ["bench", 11, 9],
       ["barrel", 17, 8, 0, 4],
       ["crate", 17, 9],

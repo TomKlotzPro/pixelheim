@@ -495,8 +495,8 @@ def shell(name):
         k = np.clip(((xx - x0) * (x1 - x0) + (yy - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
         worn = np.maximum(worn, 1 - np.hypot(xx - x0 - k * (x1 - x0) - 7 * np.sin(k * 3), yy - y0 - k * (y1 - y0)) / 34)
     floor(ground, worn)
-    for x in fires:                                                          # before each fire the floor has had thirty years of sparks and boots
-        ground.shade(np.hypot((xx - x) / 34, (yy - 14) / 15) + (noise(deep, inner, 9, seed + x + 2, 5) - .5) * .9 < .92, -1)
+    for x in fires:                                                          # soot at the foot of each fire; the floor past it is kept for its light
+        ground.shade(np.hypot((xx - x) / 26, (yy - 5) / 9) + (noise(deep, inner, 9, seed + x + 2, 5) - .5) * .8 < .92, -1)
     ground.shade(yy < 3 + (noise(deep, inner, 13, seed) > .5) * 2, -1); ground.shade(xx < 2 + (noise(deep, inner, 11, seed + 1) > .5), -1)
     c.put(face, 32, 16); c.put(ground, 32, 48)
     for kind, n, x, y in (('top', inner, 32, 8), ('front', inner, 32, (h - 1) * 16), ('side_left', deep, 24, 48), ('side_right', deep, inner + 32, 48), ('side_left', 32, 24, 16), ('side_right', 32, inner + 32, 16)):

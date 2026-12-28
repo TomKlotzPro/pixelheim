@@ -429,20 +429,6 @@ def bar(seed, ramp=T, front=True):
     return c
 
 
-def counter(kind):
-    """One cell of a run; the ends close it."""
-    c = Cel(18, 22)
-    a, b = (2 if kind == 'left' else 1), (15 if kind == 'right' else 16)
-    slats(c, a, 9, b, 18, {'left': 5, 'mid': 8, 'right': 13}[kind], T, 2, (4, 6))
-    top(c, a, 2, b, 6, {'left': 3, 'mid': 6, 'right': 9}[kind], 2)
-    c.rect(a, 9, b, 9, C(T, 0)); c.rect(a, 18, b, 18, C(T, 2)); c.rect(a, 19, b, 19, C(T, 0))
-    if kind != 'mid':
-        leg(c, a if kind == 'left' else b - 2, 9, 19)
-    c.outline()
-    c.c[:, [0, 17]] = -1
-    return c, {'foot': [9, 21], 'cells': [1, 1], 'cell': [1, 1, 16, 20]}
-
-
 CASK = ['....33333....', '..334443322..', '.34bccccb322.', '34b4343322b2.', '3bc4433322cb1', '3bc4333322cb1', '3bc3343322cb0', '3bc4333221cb0', '3bc3333221cb0', '.2bc332221cb.', '.12bccccccb..', '..112222110..', '....11111....']
 LOAF = ['...33443...', '..3444443..', '.344334432.', '33433443322', '23333333221', '.222222211.']
 CRUST = {q: C('umber' if q in '123' else 'tan', int(q) - (q == '4')) for q in '1234'}
@@ -1524,16 +1510,6 @@ def casks():
     return stand(c, 2, 1)
 
 
-def counter_candle():
-    """A cell of the counter with the shop's one candle on it, in its own old wax."""
-    under, said = counter('mid')
-    c = Cel(18, 30)
-    c.put(under, 0, 8)
-    c.rect(6, 12, 11, 13, C('gilt', 1)); c.rect(6, 12, 10, 12, C('gilt', 3)); c.rect(6, 14, 11, 14, C(T, 1))
-    lay(c, lambda n: candle(n, 8, 11, 5), line=('ink', 0))
-    return c, {'foot': [9, 29], 'cells': [1, 1], 'cell': [1, 9, 16, 20], 'flame': [8, 4]}
-
-
 BEDS = [  # what grows where in the raised bed: (middle x, middle y, how it grows, ramp, tone, height, its flower or none)
     (10, 11, 'spire', 'moss', 2, 8, ('gloom', 3)), (24, 10, 'dome', 'khaki', 2, 4, None), (38, 11, 'blade', 'moss', 3, 7, ('ivory', 3)), (54, 10, 'fern', 'moss', 2, 8, None),
     (7, 21, 'dome', 'moss', 2, 4, ('gilt', 3)), (20, 22, 'blade', 'khaki', 3, 5, None), (33, 21, 'dome', 'moss', 3, 4, None), (45, 21, 'spire', 'khaki', 2, 6, ('wine', 3)), (57, 23, 'dome', 'moss', 1, 4, ('ivory', 4))]
@@ -1592,7 +1568,7 @@ def herb_bed():
 
 
 def laid():
-    return {**{'pegs_%d' % w: pegs(w) for w in (2, 3)}, **{'herb_trough_%d' % n: herb_trough(n) for n in range(1, 5)}, 'shelf_own': shelf_own(), 'casks': casks(), 'counter_candle': counter_candle(), 'herb_bed': herb_bed(),
+    return {**{'pegs_%d' % w: pegs(w) for w in (2, 3)}, **{'herb_trough_%d' % n: herb_trough(n) for n in range(1, 5)}, 'shelf_own': shelf_own(), 'casks': casks(), 'herb_bed': herb_bed(),
             'coal_bed': stand([coal_bed(i) for i in range(4)], 3, 1, flame=[24, 9]),
             'desk_orders': desk_orders(False), 'desk_orders_shut': desk_orders(True), 'desk_counting': desk_counting(), 'notice_dagger': notice_dagger()}
 
@@ -1608,7 +1584,6 @@ def everything():
         table_round, table_round_2, table_long, table_council, stool, bench, nightstand, plant_1, plant_2, log_basket, strongbox, chest_in, sacks_in, desk, desk_reading, globe,
         anvil_in, quench_tub, bellows, weapon_wall, tool_wall, arms_wall, arms_rail, armour_stand, armour_stand_2, dummy, coat_pegs, pans, star_chart, tally_wall,
         thrones, treasure, telescope, dragon_chain)}
-    out.update({'counter_' + k: counter(k) for k in ('left', 'mid', 'right')})
     out.update({'shelf_narrow_%d' % k: shelf_narrow(k) for k in (1, 2)})
     out.update({'chair_' + k: chair(k) for k in ('front', 'back', 'left', 'right')})
     out.update({n: portrait(n) for n in SITTERS})
