@@ -127,6 +127,29 @@ func test_a_villagers_mark_is_centred_on_their_head_every_way_they_face() -> voi
 					assert_true(gap >= 1.0 and gap < 2.0, "%s: its tail a pixel over the head's highest (%s)" % [who, gap])
 
 
+## And reads as theirs: it lies on nobody else where they all stand. Vex's and
+## Sela's "!" sat on the chests of Odo and Hilda, two cells behind them.
+func test_a_villagers_mark_is_on_nobody_else() -> void:
+	var settled := Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"])
+	for map_id: String in ["town", "saltmere", "blackiron", "greyhold", "frostgate"]:
+		for ruined: bool in [true, false]:
+			var stood := {}
+			var marks := {}
+			for npc: Dictionary in Npcs.on_map(map_id, 0, [], []) if ruined else Npcs.on_map(map_id, Town.MAX_TIER, settled):
+				var art := Figures.villager(Faces.drawn_as(npc["sprite"]))
+				var frames := Figures.frames(art)
+				var at := MapView.center(Vector2i(int(npc["x"]), int(npc["y"])))
+				var lift := Vector2(0, Figures.lift(art))
+				var figure := Rect2(Ink.used(frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)))
+				var frame := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0).get_size()
+				stood[npc["id"]] = Rect2(at + lift - frame / 2.0 + figure.position, figure.size)
+				var size := Marks.talk("!", "plain").get_size()
+				marks[npc["id"]] = Rect2(at + Npc.mark_spot(size, frames, Figures.pick(frames, "idle", "down"), lift, Vector2.ONE), size)
+			for who: String in marks:
+				for other: String in stood:
+					assert_false(who != other and (marks[who] as Rect2).intersects(stood[other]), "%s, %s: %s's mark on %s" % [map_id, "in ruins" if ruined else "grown", who, other])
+
+
 func test_the_danger_marks_bang_is_its_middle() -> void:
 	var size := Marks.alert().get_size()
 	assert_eq(_glyph_middle(Marks.BURST), size.x / 2.0, "the \"!\" in the burst's middle columns")

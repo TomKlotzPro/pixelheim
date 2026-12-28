@@ -93,7 +93,7 @@ func test_a_chest_at_a_tents_shoulder_shows() -> void:
 
 
 ## Nobody to reach is behind Sela's while the inn is rubble: she stands at one
-## side of it, Hilda two steps behind her, and a fall wakes at the other.
+## side of it, Hilda three steps behind her, and a fall wakes at the other.
 func test_selas_tent_hides_nobody() -> void:
 	var tent := Town.ashes_tent([])
 	var wake := Town.ashes_wake()
