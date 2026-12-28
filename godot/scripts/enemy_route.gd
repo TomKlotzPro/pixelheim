@@ -189,16 +189,18 @@ func ground_changed() -> void:
 
 
 ## The cells under whoever its last move ran into, none for nobody: a
-## villager, an animal - the map knows no cell of theirs as shut. Never a
-## packmate (it moves on, and in a corridor the one behind waits its turn),
-## nor the hero, nor the map's own walls and props (shut already).
+## villager, an animal, a foe that hunts nobody (a bone knight stood chasing
+## behind the idle Hollow King for as long as he sat) - the map knows no cell
+## of theirs as shut. Never one that hunts too (it moves on, and in a corridor
+## the one behind waits its turn), nor the hero, nor the map's own walls and
+## props (shut already).
 func _in_the_way() -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
 	for i in foe.get_slide_collision_count():
 		var hit := foe.get_slide_collision(i)
 		var body := hit.get_collider() as PhysicsBody2D
 		var shape := hit.get_collider_shape() as CollisionShape2D
-		if body == null or shape == null or body == foe.world.player or body.is_in_group("mobs") or not (body is CharacterBody2D or body is AnimatableBody2D):
+		if body == null or shape == null or body == foe.world.player or (body is Enemy and (body as Enemy).hunting) or not (body is CharacterBody2D or body is AnimatableBody2D):
 			continue
 		var under: Rect2 = shape.shape.get_rect()
 		var from := Packs.cell_of(shape.global_position + under.position)
