@@ -197,6 +197,28 @@ func test_a_way_out_never_opens_under_the_hero_nor_in_the_rock() -> void:
 	assert_eq(Depths.way_out_cell(MapData.load_by_id("seacave"), Vector2i(10, 10)), Depths.NOWHERE, "no shortcut, no way out")
 
 
+## The Tidecaller fell just behind a boulder, and its stair came up half under
+## it: wherever a boss falls, the stair stands clear if there is room at all.
+func test_a_way_out_opens_clear_of_what_stands_before_it() -> void:
+	var front: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i(-1, 1), Vector2i.DOWN, Vector2i(1, 1)]
+	var clear := func(map: MapData, cell: Vector2i) -> bool: return front.all(func(by: Vector2i) -> bool: return map.is_walkable(cell + by))
+	var grotto := _opened("seacave_grotto")
+	var beside := Depths.way_out_cell(grotto, Vector2i(28, 19))
+	assert_true(clear.call(grotto, beside), "behind the boulder at 28,20: %s" % beside)
+	assert_lte(Vector2(beside - Vector2i(28, 19)).length(), 2.0, "and still where it fell")
+	for map_id: String in BOTTOMS:
+		var map := _opened(map_id)
+		var hid: Array[Vector2i] = []
+		for y in map.size.y:
+			for x in map.size.x:
+				var fell := Vector2i(x, y)
+				if map.is_walkable(fell) and not map.portals.has(fell):
+					var cell := Depths.way_out_cell(map, fell)
+					if cell != Depths.NOWHERE and not clear.call(map, cell):
+						hid.append(fell)
+		assert_eq(hid, [] as Array[Vector2i], map_id + ": a stair half hidden")
+
+
 func test_the_arrow_points_out_by_the_nearest_way_out() -> void:
 	var map := MapData.load_by_id("seacave_grotto")
 	var hero := Vector2i(24, 12)
