@@ -151,6 +151,10 @@ func hint_there(seen_id: String) -> bool:
 			return _in_sight(Town.bounty_board())
 		"post":
 			return _in_sight(Post.box_cell())
+		"way_back":
+			return hud.world.map.id in ["town", "town_inn"]
+		"tide":
+			return Depths.idea(hud.world.map.id).get("kind", "") == "tide"
 		"house":
 			return hud.world.map.id == "town_house"
 		"heal":

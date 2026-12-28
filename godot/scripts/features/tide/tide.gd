@@ -261,6 +261,7 @@ func heard(cell: Vector2i) -> bool:
 func _turn(up: bool) -> void:
 	high = up
 	view.data.shut = shut_at(view.data, up)
+	view.stone.set_shader_parameter("barred", up)
 	_ford_body.collision_layer = 1 if up else 0
 	_raft_body.collision_layer = 0 if up else 1
 

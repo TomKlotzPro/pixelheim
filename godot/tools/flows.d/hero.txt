@@ -67,6 +67,10 @@ feat-toast | --map town --wear oilskin_hood,oilskin_coat,oilskin_gloves,oilskin_
 die | die | map=town_inn cell=\(3, 3\) | combat rooms
 # The same with the dark closing and opening on the inn (Fall), as it is played.
 die-seen | --map overworld --at 60,34 die fades --wait 1 | map=town_inn cell=\(3, 3\) | combat rooms
+# Down in the sea cave, once its mouth is known: the inn, and a word on the
+# map, which takes them back; none for a hero who hasn't found it.
+die-way-back | --map seacave_galleries hints charted die --wait 3 | map=town_inn hint=way_back | combat rooms travel
+die-way-back-unknown | --map seacave_galleries hints die --wait 3 | map=town_inn hint=(?!.*way_back).* | combat rooms travel
 # A fall that isn't at the inn (PIX-347): on the Night of Ash before the
 # gate, on the road where the night began; in the village that night and at
 # the Ashes after, beside Sela's tent, not on it.

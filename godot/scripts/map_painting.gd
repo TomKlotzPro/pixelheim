@@ -384,7 +384,7 @@ func _draw() -> void:
 	var mark := mark_px()
 	# Every waypoint where it stands, greyed until it's open.
 	for entry: Dictionary in places.waypoints():
-		_stamp(_center(entry["cell"]), "open" if places.is_open(entry["waypoint"]) else "closed")
+		_stamp(_center(entry["cell"]), "open" if MapPlaces.is_open(entry["waypoint"]) else "closed")
 	for lair: Vector2i in places.lairs():
 		_stamp(_center(lair), "lair")
 	# The grudge's and the week's legend's, each lair in a ring of its own.

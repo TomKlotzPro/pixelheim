@@ -213,12 +213,15 @@ func test_what_stands_stands_where_it_blocked_and_all_that_blocks_is_seen() -> v
 
 
 ## A pool that shines takes two cells that block, and the galleries have some.
+## It reads as a healing spring: facing it, the hero is told it is none.
 func test_the_sea_cave_has_pools_that_shine() -> void:
-	var stands: Dictionary = DungeonLook.plan(MapData.load_by_id("seacave_galleries"))["stands"]
+	var map := MapData.load_by_id("seacave_galleries")
+	var stands: Dictionary = DungeonLook.plan(map)["stands"]
 	var pools := stands.keys().filter(func(cell: Vector2i) -> bool: return stands[cell] == "phosphor")
 	assert_gt(pools.size(), 0)
 	for cell: Vector2i in pools:
 		assert_eq(stands.get(cell + Vector2i.RIGHT), "", "nothing else on its second cell, %s" % cell)
+		assert_true(map.notes.has(cell) and map.notes.has(cell + Vector2i.RIGHT), "its words, at %s" % cell)
 
 
 ## Everything a floor asks for is on its look's sheet, or among what they share.

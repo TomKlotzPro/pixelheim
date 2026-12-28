@@ -192,6 +192,21 @@ static func goes_down(map: MapData, cell: Vector2i) -> bool:
 	return map.portals.has(cell) and kind_of(map, cell) == "down"
 
 
+## Half the width of a stairwell as it is drawn, to its rim: more than its
+## cell's.
+const STEPS_WIDE := 14.0
+
+
+## The cell a hero at `at` stands on: a stairwell's from anywhere on its steps
+## (on their right end nothing happened).
+static func underfoot(map: MapData, at: Vector2) -> Vector2i:
+	var cell := Vector2i((at / MapView.TILE).floor())
+	for beside: Vector2i in [cell + Vector2i.LEFT, cell + Vector2i.RIGHT]:
+		if goes_down(map, beside) and absf(at.x - MapView.center(beside).x) < STEPS_WIDE:
+			return beside
+	return cell
+
+
 ## Whether the way at `cell` asks before it takes the hero (going_down): a way
 ## down, or the way out risen where a boss fell - right beside the hero, it
 ## took them out of the dungeon at a touch, past the chest they had yet to open.

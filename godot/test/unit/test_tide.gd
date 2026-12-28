@@ -72,6 +72,19 @@ func test_every_state_leads_to_every_way_out() -> void:
 				assert_true(good.has(state), "%s: held at %s, never to come to %s" % [map_id, state, way])
 
 
+## Its water is drawn as what bars the way for as long as it bars it: through
+## its fall too, never as it rises, when it is still waded.
+func test_the_water_looks_shut_for_as_long_as_it_is() -> void:
+	var view := MapView.new(_floor("seacave"), null)
+	view.stone = ShaderMaterial.new()
+	view.stone.shader = preload("res://shaders/dungeon.gdshader")
+	var tide := Tide.new(view)
+	for phase: String in ["low", "rise", "high", "fall"]:
+		tide._turn(Tide.is_high(phase))
+		assert_eq(view.stone.get_shader_parameter("barred"), not view.data.is_walkable(tide.fords[0]), phase)
+	tide.free()
+
+
 ## Time enough, and to spare: the widest channel is crossed at an overloaded
 ## hero's walk in a third of what the sea leaves open.
 func test_a_crossing_takes_a_third_of_the_tide_at_most() -> void:

@@ -13305,6 +13305,10 @@ msgid "The tide door groans open on its old hinges: salt wind, loud surf, and th
 msgstr ""
 
 #: assets/data/depths.json
+msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Three!"
 msgstr ""
 
@@ -13349,7 +13353,7 @@ msgid "Wait! I'm counting."
 msgstr ""
 
 #: assets/data/depths.json
-msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."
+msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand. What was in it has been dragged off, further down."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13793,6 +13797,14 @@ msgid "Four quick cuts: the last goes deepest into a foe's back."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Going back? The map (Menu) takes you most of the way for free."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Going back? The map ({key:map} key) takes you most of the way for free."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Hold the sword, let go when you light up: the arrow hits hardest."
 msgstr ""
 
@@ -13846,6 +13858,10 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "The sea comes and goes here: wait a little and the way opens."
 msgstr ""
 
 #: assets/data/hints.json
@@ -18429,7 +18445,7 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck"
+msgid "Bring Tam's ladle up from the deep"
 msgstr ""
 
 #: assets/data/progression.json

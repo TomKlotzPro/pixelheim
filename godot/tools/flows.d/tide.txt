@@ -5,6 +5,9 @@
 tide-low | --map seacave --at 8,24 --tide 1 --walk r,r,r,r | map=seacave cell=\(1[1-3], 24\) tide=low 40 6 away washed 0 0 | dungeon
 tide-high | --map seacave --at 8,24 --tide 9 --walk r,r,r,r | map=seacave cell=\(8, 24\) tide=high 40 6 moored washed 0 0 | dungeon
 tide-caught | --map seacave --at 9,24 --tide 7.6 --wait 2 | map=seacave cell=\(8, 24\) tide=high 40 6 moored washed 1 0 | dungeon
+# Stopped at it, a new player is told once to wait; not on dry sand.
+tide-wait | --map seacave --at 8,24 --tide 9 hints --seen maren_tin --wait 5 | map=seacave cell=\(8, 24\) tide=high 40 6 moored washed 0 0 hint=.*tide | dungeon
+tide-wait-not | --map seacave --at 6,24 --tide 9 hints --wait 5 | map=seacave hint=(?!.*tide).* | dungeon
 # The raft to the stair, afloat at high tide and gone at low; and with Reduce
 # motion on, there just the same, held askew as the tide falls to say it is
 # about to go.

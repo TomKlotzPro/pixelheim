@@ -13305,6 +13305,10 @@ msgid "The tide door groans open on its old hinges: salt wind, loud surf, and th
 msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : le vent salé, le fracas des vagues, et la plage sous le cap."
 
 #: assets/data/depths.json
+msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."
+msgstr "L'eau brille toute seule : de toutes petites choses, par milliers. C'est joli. Ça ne soigne rien."
+
+#: assets/data/depths.json
 msgid "Three!"
 msgstr "Trois !"
 
@@ -13349,8 +13353,8 @@ msgid "Wait! I'm counting."
 msgstr "Attendez ! Je compte."
 
 #: assets/data/depths.json
-msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."
-msgstr "Ce qui reste d'un bateau de pêche, coincé dans la roche : celui qui ramenait les affaires de Tam. Dans sa cale, une caisse porte encore TAM sur le couvercle, de la main de Maren."
+msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand. What was in it has been dragged off, further down."
+msgstr "Ce qui reste d'un bateau de pêche, coincé dans la roche : celui qui ramenait les affaires de Tam. Dans sa cale, une caisse porte encore TAM sur le couvercle, de la main de Maren. Son contenu a été traîné plus bas."
 
 #: assets/data/depths.json
 msgid "Where Captain Hale lay down, a flagstone lifts on a stair: straight up to the foot of the keep's stair."
@@ -13793,6 +13797,14 @@ msgid "Four quick cuts: the last goes deepest into a foe's back."
 msgstr "Quatre coups rapides : le dernier est redoutable dans le dos."
 
 #: assets/data/hints.json
+msgid "Going back? The map (Menu) takes you most of the way for free."
+msgstr "Vous y retournez ? La carte (Menu) vous emmène tout près, gratuitement."
+
+#: assets/data/hints.json
+msgid "Going back? The map ({key:map} key) takes you most of the way for free."
+msgstr "Vous y retournez ? La carte (touche {key:map}) vous emmène tout près, gratuitement."
+
+#: assets/data/hints.json
 msgid "Hold the sword, let go when you light up: the arrow hits hardest."
 msgstr "Maintenez l'épée, relâchez quand vous brillez : la flèche frappe plus fort."
 
@@ -13847,6 +13859,10 @@ msgstr "Frappez trois fois de suite : le troisième coup est le plus fort."
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
 msgstr "Touchez la flèche pour rouler hors de portée."
+
+#: assets/data/hints.json
+msgid "The sea comes and goes here: wait a little and the way opens."
+msgstr "Ici, la mer va et vient : attendez un peu, et le passage s'ouvre."
 
 #: assets/data/hints.json
 msgid "Three bolts in a row: the third bursts on every foe near it."
@@ -18429,8 +18445,8 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr "Remonter la lanterne de Liane de la salle de verre"
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck"
-msgstr "Remonter la louche de Tam de l'épave"
+msgid "Bring Tam's ladle up from the deep"
+msgstr "Remonter la louche de Tam des profondeurs"
 
 #: assets/data/progression.json
 msgid "Bring a bucket. Everybody else has."

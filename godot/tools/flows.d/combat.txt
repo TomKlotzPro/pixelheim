@@ -80,7 +80,7 @@ pack-pocket-straight | --map overworld --role warrior --level 8 --at 32,11 --wal
 # reloading gunner's clock (it hid all but the clock's rim); with the hero
 # standing a row over the loud orc, its arm reads beside its head (made way
 # for the hero, it hid through the whole rally), a reloading clock too.
-tell-gunner-pack | fight hurt pack --foe pirate_gunner --foe-distance 3 --role warrior --level 8 --wait 0.8 | tells=reload:head tricks=volley:1 | combat
+tell-gunner-pack | fight hurt pack --foe pirate_gunner --foe-distance 3 --role warrior --level 8 --wait 1.4 | tells=reload:head tricks=volley:1 | combat
 tell-rally-over | fight hurt pack ontell --foe orc --role warrior --level 8 --wait 2 | tells=loud:[lr][a-z]+t tricks=rally:1 | combat
 tell-reload-over | fight hurt pack ontell --foe pirate_gunner --foe-distance 3 --role warrior --level 8 | tells=reload:[lr][a-z]+t tricks=volley:1 | combat
 # A wolf keeps its wounds (PIX-493): struck to half its health from four

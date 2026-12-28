@@ -48,7 +48,7 @@ func test_a_new_hero_is_sent_to_sela_then_maren() -> void:
 func test_a_floor_is_named_as_its_plate_names_it() -> void:
 	var lead := Bearing.of_step(MainQuest.step("ladle"), state.progression, state.settlement, state.pack.items)
 	assert_eq(lead["map_id"], "seacave_grotto")
-	assert_eq(Bearing.line(lead), "Bring Tam's ladle up from the wreck - The Sea Cave, floor 3 of 3")
+	assert_eq(Bearing.line(lead), "Bring Tam's ladle up from the deep - The Sea Cave, floor 3 of 3")
 	assert_eq(Bearing.of_step(MainQuest.step("ingot"), state.progression, state.settlement, state.pack.items)["place"], Depths.floor_line("shafts_blackseam"))
 
 

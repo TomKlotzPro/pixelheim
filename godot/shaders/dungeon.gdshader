@@ -6,8 +6,9 @@ shader_type canvas_item;
 // its pools, and the ways the tide comes in by, in the paintbox's water. They
 // lie lower than the floor, as every water does: the bank north of them is
 // seen from the front, dark, and its shade is on the water; the stone round
-// them is wet; it shows through the shallows, and level strokes of light lie
-// on them.
+// them is wet, and level strokes of light lie on them. What may be waded is
+// clear, its bed seen from bank to bank; what bars the way is dark, with foam
+// along every bank: the two are told apart by that alone.
 
 #include "res://shaders/linear.gdshaderinc"
 // A joint is a step darker than its stone, wherever one is drawn.
@@ -27,8 +28,10 @@ uniform vec2 map_pixels;
 // sea's ways (Tide.mask): red its channels, green its always deep water.
 uniform sampler2D pools : filter_linear, repeat_disable, hint_default_black;
 uniform sampler2D tideway : filter_linear, repeat_disable, hint_default_black;
-// How high the sea stands in its channels, 0 to 1 (Tide, Flood).
+// How high the sea stands in its channels, 0 to 1 (Tide, Flood), and whether
+// it bars them: up to the end of its fall (Tide.is_high), so never as it rises.
 uniform float tide = 0.0;
+uniform bool barred = false;
 // How strongly the way it is about to take is told (Flood): a blue over the
 // wet sand, brighter along its edge.
 uniform float told : hint_range(0.0, 1.0) = 0.0;
@@ -55,36 +58,45 @@ const float SHORE = 0.42;
 const float WANDER = 12.0;
 const float WAY_WANDER = 9.0;
 const float BENDS = 19.0;
-// How wide the stone lies wet round it, and how far out it still shows
-// through the water, in pixels.
+// How wide the stone lies wet round it, in pixels.
 const float WET = 3.0;
-const float SHALLOWS = 5.0;
 // Wet stone, and stone under the shallows: what is left of its own colours.
 const vec3 WET_STONE = vec3(0.68, 0.78, 0.84);
-const vec3 DROWNED = vec3(0.42, 0.66, 0.72);
+const vec3 DROWNED = vec3(0.62, 0.92, 0.9);
+// What of the water's own ink lies over their bed, by its tone: which, and how much.
+const int VEIL[4] = int[4](2, 2, 3, 4);
+const float VEILS[4] = float[4](0.4, 0.5, 0.36, 0.3);
+
+// The foam along the banks of what bars the way, `edge` pixels out from them:
+// its ink, 0 where there is none. It drifts along them, thick and thin.
+int foam_at(vec2 w, float edge) {
+	float much = 0.7 * value_noise(vec2(w.x + floor(world_time * 3.0), w.y) / vec2(9.0, 6.0) + 21.7) + 0.3 * value_noise(w / vec2(4.0, 3.0) + 5.2);
+	float reach = 9.0 * (much - 0.36);
+	return edge > reach ? 0 : (edge > max(1.0, 0.5 * reach) ? 3 : 5);
+}
 
 // The water at `px`, `far` pixels in from its shore (under none: out on the
 // stone), `above` as far in as the pixel BANK_FACE higher: over `c`, what is
-// drawn there. `deep`: nothing of the stone shows.
+// drawn there. `deep`: it bars the way, and nothing of the stone shows.
 vec3 sea_over(vec3 c, vec2 px, float far, float above, bool deep) {
 	if (far < 0.0) {
 		return far > -WET ? c * WET_STONE : c;
 	}
 	if (above < 0.0) {
-		// The floor's edge, from the front: its lip, then its dark.
-		return above > -1.0 ? INK_WATER[0] : c * 0.42;
+		// The floor's edge, from the front: its lip, then its dark, a step
+		// down alone where the bed is seen.
+		return deep ? (above > -1.0 ? INK_FEN[0] : c * 0.42) : c * (above > -1.0 ? 0.5 : 0.72);
 	}
 	vec2 w = floor(px);
-	int ink = water_tone(w - vec2(floor(world_time * 2.0), 0.0), above, deep ? 1.0 : clamp((far - 6.0) / 12.0, 0.0, 1.0));
-	vec3 water = INK_WATER[deep ? ink - 1 : ink];
-	if (above < 1.5) {
-		water = INK_WATER[0];
-	} else if (!deep && far < SHALLOWS + 3.0 * value_noise(w / vec2(9.0, 3.0) + 3.7)) {
-		water = mix(c * DROWNED, INK_WATER[2], 0.35);
-	}
+	int ink = water_tone(w - vec2(floor(world_time * 2.0), 0.0), above, deep ? 1.0 : 0.0);
+	vec3 water = deep ? (ink == 1 ? INK_FEN[0] : INK_WATER[ink - 2]) : mix(c * DROWNED, INK_WATER[VEIL[ink]], VEILS[ink]);
 	int stroke = above > 3.0 ? water_stroke(w - vec2(floor(world_time * 3.0), 0.0)) : 0;
 	if (stroke > 0) {
-		water = INK_WATER[(deep ? 1 : 2) + stroke];
+		water = INK_WATER[(deep ? 0 : 2) + stroke];
+	}
+	int foam = deep ? foam_at(w, min(far, above)) : 0;
+	if (foam > 0) {
+		return INK_WATER[foam];
 	}
 	// A drop from the roof: a ring where it fell, spreading, then gone.
 	vec2 spot = floor(w / 24.0);
@@ -100,6 +112,14 @@ vec3 sea_over(vec3 c, vec2 px, float far, float above, bool deep) {
 		water = INK_WATER[beat < 0.3 ? 5 : 4];
 	}
 	return water;
+}
+
+// How high the coming or going sea stands at `px`, `way` its red there, in the
+// mask's own measure: dry under none. It comes up from hollows, off the grid.
+float risen_at(vec2 px, float way) {
+	vec2 askew = mat2(vec2(0.85, 0.53), vec2(-0.53, 0.85)) * px;
+	float hollow = 0.65 * value_noise(askew / vec2(21.0, 13.0) + 6.0) + 0.35 * value_noise(askew / vec2(9.0, 6.0) + 2.4);
+	return way - mix(1.0, 0.5, tide) - 1.6 * tide * (1.0 - tide) * hollow;
 }
 
 // The bed of the sea's way while it is out: wet sand in long ripples, the
@@ -137,8 +157,11 @@ void fragment() {
 	bool under = false;
 	if (pool > -WET || way.r + way.g > 0.2) {
 		vec3 c = to_display(COLOR.rgb);
-		if (pool > -WET) {
-			c = sea_over(c, px, pool, (texture(pools, (at - up) / map_pixels).r - SHORE) * CELL, false);
+		float risen = risen_at(px, way.r);
+		// A pool the sea has come in over has no bank left.
+		bool lost = tide > 0.0 && risen > 0.0;
+		if (pool > (lost ? 0.0 : -WET)) {
+			c = sea_over(c, px, pool, lost ? pool : (texture(pools, (at - up) / map_pixels).r - SHORE) * CELL, false);
 			under = pool >= 0.0;
 		} else {
 			// The channels join the deep once the sea is in; until it is, it comes
@@ -147,13 +170,21 @@ void fragment() {
 			float deep = (way.g + way.r * full - 0.5) * CELL;
 			float deep_above = (way_above.g + way_above.r * full - 0.5) * CELL;
 			float bed = (way.r - 0.5) * CELL;
-			float risen = (way.r - 0.4 * value_noise(px / 14.0 + 6.0) * step(0.62, way.r) - mix(1.0, 0.5, tide)) * CELL;
 			if (deep > -WET || full > 0.0) {
 				c = sea_over(c, px, deep, deep_above, true);
 				under = deep >= 0.0;
 			} else if (bed >= 0.0) {
-				under = tide > 0.0 && risen > 0.0;
-				c = under ? sea_over(c, px, risen, risen, false) : mix(sea_bed(c, px, bed), COMING, told * (bed < 1.5 ? 0.7 : 0.26));
+				under = lost;
+				if (lost) {
+					// In pixels, however gently the mask falls there (the grotto's
+					// hall: its front was a dark band ten pixels wide).
+					vec2 slope = vec2(risen_at(px + vec2(1.0, 0.0), texture(tideway, (px + vec2(1.0, 0.0) + bend * WAY_WANDER) / map_pixels).r),
+							risen_at(px + vec2(0.0, 1.0), texture(tideway, (px + vec2(0.0, 1.0) + bend * WAY_WANDER) / map_pixels).r)) - risen;
+					risen /= max(length(slope), 0.02);
+					c = !barred && risen < 1.0 ? INK_WATER[4] : sea_over(c, px, risen, risen, barred);
+				} else {
+					c = mix(sea_bed(c, px, bed), COMING, told * (bed < 1.5 ? 0.7 : 0.26));
+				}
 			} else if (bed > -WET) {
 				c *= WET_STONE;
 			}
