@@ -490,6 +490,10 @@ static func way_out_cell(map: MapData, fell: Vector2i, avoid := NOWHERE) -> Vect
 				continue
 			if String(map.grid.get(cell, "")) not in ["floor", "ice", "stone"]:
 				continue
+			# Nothing standing beside it or before it: risen by the Captain's bell,
+			# half of it was behind the frame.
+			if not [Vector2i.LEFT, Vector2i.RIGHT, Vector2i(-1, 1), Vector2i.DOWN, Vector2i.ONE].all(func(side: Vector2i) -> bool: return map.is_walkable(cell + side)):
+				continue
 			if best == NOWHERE or fell.distance_squared_to(cell) < fell.distance_squared_to(best):
 				best = cell
 	return best
