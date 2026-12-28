@@ -602,14 +602,14 @@ func _carry_lamp() -> void:
 
 
 ## Its second half (a named one's act, each of Fafnyr's phases): what shines
-## of it and its own light burn `higher` than at first.
+## of it and its glow on the floor burn `higher` than at first. The light on its
+## body stays: any more, and a white coat is a blank.
 func burn(higher: float) -> void:
 	burning = higher
 	if shine != null:
 		shine.modulate = Color(higher, higher, higher, shine.modulate.a)
 	if aura != null:
 		aura.set_meta("energy", AURA_ENERGY * higher)
-		limelight.set_meta("energy", LIMELIGHT_ENERGY * higher)
 	if lamp != null:
 		_carry_lamp()
 

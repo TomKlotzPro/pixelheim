@@ -1151,7 +1151,7 @@ def rimefang(clay, away, hip=(-17, 27, 0), pitch=.08, roll=0., puff=0., neck=((8
         for k, (df, ds, big) in enumerate(((0, 0, 1), (4, 5, .62), (-3, -5, .7), (6, -3, .5))):
             crystal(clay, (f + df, 0, s + ds), (tall * big * .32, tall * big, (ds * .16 + s * .012) * tall * big * .12), 1.6 + tall * big * .16, BURST)
     if breath:  # it freezes as it leaves
-        jet(clay, h(20, -5, 0), h.r @ np.array((1, -.1, 0)), breath, 'frostfur', 9)
+        jet(clay, h(13, -8, 0), h.r @ np.array((1, -.3, 0)), breath + 7, 'frostfur', 10)
     for f, u, s, way in bits:
         crystal(clay, (f, u, s), way, 1.8)
 
