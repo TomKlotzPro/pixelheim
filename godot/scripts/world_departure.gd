@@ -106,6 +106,7 @@ func travel_to(waypoint: Dictionary) -> void:
 	if world.night.barred() != "":
 		world.messages.flash(world.night.barred())
 		return
+	world.hud.hints.hint_learnt("way_back")
 	Sound.play("travel")
 	var arrival := Vector2i(int(waypoint["arrival"]["x"]), int(waypoint["arrival"]["y"]))
 	var next := world.map if waypoint["mapId"] == world.map.id else world.load_map(waypoint["mapId"])
@@ -181,6 +182,7 @@ func on_player_died() -> void:
 	# Elsewhere than was drawn ahead (the story moved on meanwhile): built now.
 	if place == null or inn["mapId"] != ahead["mapId"] or bed != Vector2i(ahead["x"], ahead["y"]):
 		place = world.load_map(inn["mapId"])
+	var led := Waypoints.lead_back(Routes.every_waypoint(GameState.settlement).filter(MapPlaces.is_open), world.map.id)
 	world.go(place, bed, Passage.CUT)
 	world.player.respawn(MapView.center(bed))
 	world.last_player_position = world.player.position  # a respawn is not a walk
@@ -189,6 +191,8 @@ func on_player_died() -> void:
 	else:
 		world.player.drawing.rise()
 	fall.open()
+	if led:
+		world.hud.hint("way_back")
 
 
 ## In the inn's bed, beside the cell they get up on: only their head shows, on

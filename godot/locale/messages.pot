@@ -13793,6 +13793,14 @@ msgid "Four quick cuts: the last goes deepest into a foe's back."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Going back? The map (Menu) takes you most of the way for free."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Going back? The map ({key:map}) takes you most of the way for free."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Hold the sword, let go when you light up: the arrow hits hardest."
 msgstr ""
 
