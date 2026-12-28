@@ -12,7 +12,9 @@
 //
 // Included by region_tint.gdshader after cliffs.gdshaderinc.
 
+#ifndef sea_life
 uniform bool sea_life = false;
+#endif
 
 // What sea_at made of a pixel: nothing, the sea, or its beach.
 const int SEA_NONE = 0;

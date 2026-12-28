@@ -93,6 +93,8 @@ var ground: Node2D
 ## crowns, which a map beside it stitches along their line (Neighbours).
 var kept: KeptGround
 var ground_layer: TileMapLayer
+## The rivers and the sea, over it.
+var water_layer: TileMapLayer
 var rim_layer: TileMapLayer
 var crown_layer: TileMapLayer
 var objects_layer: TileMapLayer

@@ -14,7 +14,9 @@
 
 #include "res://shaders/paintbox.gdshaderinc"
 
+#ifndef rock_life
 uniform bool rock_life = false;
+#endif
 uniform vec2 rock_origin = vec2(0.0);
 uniform vec2 rock_pixels = vec2(1.0);
 

@@ -31,6 +31,9 @@ var width := 0
 var ground := PackedInt32Array()
 var rims := PackedInt32Array()
 var crowns := PackedInt32Array()
+## The corners water is drawn at, or its bank or beach (corner -> true): a
+## cell round every wet one.
+var wet := {}
 ## The masks the map reads with no map beside it (GroundLayer.own_masks). On
 ## the plane they are laid `mask_margin` cells past its edges, as beside a
 ## map (Seam.masks_alone), so the burnt rock there is toned (PIX-659's
@@ -116,6 +119,7 @@ var ridge_snow_image: Image
 var crowned: Array[Vector2i] = []
 ## The layers as the first visit filled them (TileMapLayer.tile_map_data).
 var ground_cells := PackedByteArray()
+var water_cells := PackedByteArray()
 var rim_cells := PackedByteArray()
 var crown_cells := PackedByteArray()
 ## What it was worked out from: the ground as drawn, the grid, the regions.
@@ -390,6 +394,9 @@ func _rock_rows(from: int) -> void:
 		for x in range(-_ring, _data.size.x + _ring):
 			var terrain := _terrain[_index(Vector2i(x, y))]
 			var deep := PunyTerrain.SEAS.find(terrain)
+			if deep >= 0 or terrain == "river":
+				for i in 16:
+					wet[Vector2i(x - 1 + i % 4, y - 1 + i / 4)] = true
 			if terrain == "cliff":
 				rock_image.set_pixel(x + _ring, y + _ring, Color.RED)
 				_rocky = true
@@ -765,6 +772,17 @@ func lay_ground(layer: TileMapLayer) -> void:
 	ground_cells = _lay(layer, ground, ground_cells)
 
 
+## The waters' own layer, over the ground's: the same tiles where it is wet.
+func lay_waters(layer: TileMapLayer) -> void:
+	if not water_cells.is_empty():
+		layer.tile_map_data = water_cells
+		return
+	for cell: Vector2i in wet:
+		if ground_at(cell) >= 0:
+			PunyTerrain.place(layer, cell, ground_at(cell))
+	water_cells = layer.tile_map_data
+
+
 func lay_rims(layer: TileMapLayer) -> void:
 	rim_cells = _lay(layer, rims, rim_cells)
 
@@ -773,16 +791,18 @@ func lay_crowns(layer: TileMapLayer) -> void:
 	crown_cells = _lay(layer, crowns, crown_cells)
 
 
-## Lays one block of the ground, the cliffs standing in it and the crowns,
+## Lays one block of the ground, its waters, the cliffs standing in it and the crowns,
 ## corners `block` (a rect of dual cells), tile by tile: a map drawn beside
 ## the hero a block a slice, each block whole rendering quadrants of the
 ## layers, drawn once.
-func lay_block(ground_layer: TileMapLayer, rim_layer: TileMapLayer, crown_layer: TileMapLayer, block: Rect2i) -> void:
+func lay_block(ground_layer: TileMapLayer, water_layer: TileMapLayer, rim_layer: TileMapLayer, crown_layer: TileMapLayer, block: Rect2i) -> void:
 	for y in range(block.position.y, block.end.y):
 		for x in range(block.position.x, block.end.x):
 			var at := (x - corner.x) + (y - corner.y) * width
 			if ground[at] >= 0:
 				PunyTerrain.place(ground_layer, Vector2i(x, y), ground[at])
+				if wet.has(Vector2i(x, y)):
+					PunyTerrain.place(water_layer, Vector2i(x, y), ground[at])
 			if rims[at] >= 0:
 				PunyTerrain.place(rim_layer, Vector2i(x, y), rims[at])
 			if crowns[at] >= 0:

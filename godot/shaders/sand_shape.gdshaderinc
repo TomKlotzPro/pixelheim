@@ -13,7 +13,9 @@
 #include "res://shaders/paintbox.gdshaderinc"
 
 uniform sampler2D sand_map : filter_nearest, repeat_disable;
+#ifndef sand_ground
 uniform bool sand_ground = false;
+#endif
 uniform vec2 sand_origin = vec2(0.0);
 uniform vec2 sand_texels = vec2(1.0);
 

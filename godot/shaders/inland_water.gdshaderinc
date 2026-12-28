@@ -144,6 +144,31 @@ vec2 bank_land(vec2 local_px, vec2 map_px, vec2 sheet_pixel, int fallback, vec2 
 	return origin + in_tile + 0.5;
 }
 
+// Whether the land lies under the waters' own layer at `at` (plane pixels):
+// wherever Shade drew his water or its rim, which that layer covers or its
+// bank draws back from. `from` becomes where to read it (bank_land).
+bool land_under(vec2 at, vec2 sheet_pixel, inout vec2 from) {
+	vec2 px = floor(at) + 0.5;
+	vec2 local_px = px - map_origin - mask_origin;
+	vec4 plain = texture(water_map, local_px / map_pixels);
+	if (plain.a <= 0.0 || (plain.r - 0.5) * CELL < -SHADE_BANK) {
+		return false;
+	}
+	ivec2 cell = ivec2(floor(local_px / CELL));
+	int code = water_code_near(cell);
+	if (code / 16 == 0) {
+		return false;
+	}
+	int ground = 0;
+	if (river_swing > 0.0 && flow_of(code).x < 0.0) {
+		ivec2 rows = bank_rows(cell);
+		bool north = local_px.y - float(rows.x + 1) * CELL < float(rows.y) * CELL - local_px.y;
+		ground = int(round(mask_texel(ivec2(cell.x, north ? rows.x : rows.y)).a * 255.0)) % 16;
+	}
+	from = bank_land(local_px, px - map_origin, sheet_pixel, ground, tone_read(at));
+	return true;
+}
+
 #include "res://shaders/water_ink.gdshaderinc"
 
 // A lily pad on the water, if one floats over `px` (plane pixels): its
@@ -281,7 +306,7 @@ float foam_up(float beat_sine, float quiet_under, float ease) {
 
 // Draws inland water and its bank over the ground's pixel at `at` (plane
 // pixels), `base` its colour as shown; says what it made of it.
-int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
+int inland_water(vec2 at, inout vec3 base) {
 	vec2 px = floor(at) + 0.5;
 	// Where the pixel lies in the mask (a texel a cell), as the sea's reads.
 	vec2 local_px = px - map_origin - mask_origin;
@@ -331,7 +356,6 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 		// The land's own ground where the bank draws back over Shade's water
 		// and his rim.
 		if ((texture(water_map, local_px / map_pixels).r - 0.5) * CELL >= -SHADE_BANK) {
-			base = vec3(bank_land(local_px, px - map_origin, sheet_pixel, bank_ground, tone_read(at)), 0.0);
 			return INLAND_LAND;
 		}
 		return INLAND_NONE;

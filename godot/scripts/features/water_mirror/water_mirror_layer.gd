@@ -13,4 +13,4 @@ func build(view: MapView, slices: Slicer) -> void:
 		var mirror := WaterMirror.new(view)
 		mirror.over_water = over
 		view.ground.add_child(mirror)
-		view.ground.move_child(mirror, view.ground_layer.get_index() + 1))
+		view.ground.move_child(mirror, view.water_layer.get_index() + 1))

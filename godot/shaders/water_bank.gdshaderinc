@@ -145,6 +145,25 @@ float landing_ease(vec2 local_px, ivec2 cell) {
 	return smoothstep(0.0, LANDING_EASE * CELL, nearest);
 }
 
+// The rows of the land north and south of the water in `cell`, down its own
+// column.
+ivec2 bank_rows(ivec2 cell) {
+	ivec2 rows = ivec2(cell.y - 1, cell.y + 1);
+	for (int i = 0; i < SWING_CELLS; i++) {
+		if (mask_texel(ivec2(cell.x, rows.x)).r < 0.5) {
+			break;
+		}
+		rows.x -= 1;
+	}
+	for (int i = 0; i < SWING_CELLS; i++) {
+		if (mask_texel(ivec2(cell.x, rows.y)).r < 0.5) {
+			break;
+		}
+		rows.y += 1;
+	}
+	return rows;
+}
+
 // A meandering river's `in_water` at `at` (mask pixels, the bank's wander
 // in it; `plain` without it): no further in than either bank, each swung in
 // over the water by turns (river_swing, eased by `ease` near a bridge), and
@@ -162,20 +181,9 @@ float river_swung(vec2 at, vec2 plain, float in_water, float ease, inout int gro
 			return in_water;
 		}
 	}
-	ivec2 north = cell - ivec2(0, 1);
-	for (int i = 0; i < SWING_CELLS; i++) {
-		if (mask_texel(north).r < 0.5) {
-			break;
-		}
-		north.y -= 1;
-	}
-	ivec2 south = cell + ivec2(0, 1);
-	for (int i = 0; i < SWING_CELLS; i++) {
-		if (mask_texel(south).r < 0.5) {
-			break;
-		}
-		south.y += 1;
-	}
+	ivec2 rows = bank_rows(cell);
+	ivec2 north = ivec2(cell.x, rows.x);
+	ivec2 south = ivec2(cell.x, rows.y);
 	float bends = CELL * SWING_BENDS;
 	float turn = sin(at.x / bends * PI + value_noise(vec2(at.x / (bends * 2.0), 61.3)) * 2.5);
 	float from_north = at.y - float(north.y + 1) * CELL - river_swing * ease * smoothstep(-0.4, 1.0, turn);
