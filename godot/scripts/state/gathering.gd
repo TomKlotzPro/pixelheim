@@ -360,9 +360,12 @@ static func fishing_spot(spot_id: String) -> Dictionary:
 
 ## A spot bites again once enough steps have passed since its last catch.
 static func fish_ready(world: WorldState, spot_id: String) -> bool:
-	if not world.gathered_at.has(spot_id):
-		return true
-	return world.steps - float(world.gathered_at[spot_id]) >= float(Bestiary.fishing_rules()["regrowSteps"])
+	return not world.gathered_at.has(spot_id) or world.steps >= fish_back(world, spot_id)
+
+
+## The step a spot fished out bites again at.
+static func fish_back(world: WorldState, spot_id: String) -> float:
+	return float(world.gathered_at[spot_id]) + float(Bestiary.fishing_rules()["regrowSteps"])
 
 
 ## What comes up on the line: a weighted pick of combat.json "fishing", or

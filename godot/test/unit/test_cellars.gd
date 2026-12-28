@@ -204,6 +204,9 @@ func test_standing_down_counts_as_the_hunt() -> void:
 	state.spoils.defeat_monster(Hunts.fighter("hollow_captain"), "cellars", "", 11)
 	assert_has(state.progression.hunted, "hollow_captain")
 	assert_eq(int(state.pack.items.get("oskars_shield", 0)), 1, "Oskar's shield")
+	var slain: int = state.progression.felled["hollow_guard"]
+	state.spoils.defeat_monster(Hunts.fighter("hollow_captain").merged({"spared": true}), "cellars", "", 11)
+	assert_eq(int(state.progression.felled["hollow_guard"]), slain, "stood down, he is no kill")
 	assert_true(MainQuest.is_met(MainQuest.step("shield"), state.progression, state.settlement))
 	assert_true(Gates.is_open(avalanche, state.progression, state.settlement, {}), "Ulla's wardens dig out the Frostgate road")
 

@@ -41,6 +41,22 @@ func test_garricks_chain_ends_in_the_black_ingot() -> void:
 	assert_eq(int(state.pack.items.get("black_ingot", 0)), 1, "the relic stays")
 
 
+## Down the shafts before a word with Garrick: he doesn't send the hero after
+## the Warden they have just come up from, nor say that something is down there.
+func test_garrick_knows_the_warden_is_down() -> void:
+	state.spoils.defeat_monster(Hunts.fighter("seam_warden"), "shafts", "", 7)
+	state.questing.resolve_quests("mines_garrick")
+	for i in 4:
+		state.spoils.defeat_monster(Bestiary.spawn("goblin_digger"), "shafts", "", 7)
+	var crew: Dictionary = state.questing.quest_to_hand_in("mines_garrick")
+	assert_string_contains(crew["completed"], "something is guarding it", "while it is")
+	assert_false("guarding" in Quests.thanks(crew, state.progression.hunted), "and not once it's down")
+	state.questing.resolve_quests("mines_garrick")
+	assert_eq(state.questing.quest_to_hand_in("mines_garrick")["id"], "garrick_seam", "handed in at the first word")
+	assert_string_contains(state.questing.resolve_quests("mines_garrick"), "Quest complete")
+	assert_true(state.progression.quests["garrick_seam"]["done"])
+
+
 func test_pells_canary_waits_in_a_chest() -> void:
 	# In the west gallery, the shafts' second floor (PIX-255).
 	var chest: Array = Interactables.chests_on("shafts_gallery").filter(func(c: Dictionary) -> bool: return c["id"] == "shafts_canary")
