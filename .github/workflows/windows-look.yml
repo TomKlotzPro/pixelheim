@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [ground, others, waters]
+        set: [with, without, edge]
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +21,11 @@ jobs:
           sparse-checkout: tools-look
       - run: pip install playwright==1.56.0
         shell: bash
+      # The build the game's own online checks made.
+      - run: gh run download "$(cat tools-look/run.txt)" -R "$GITHUB_REPOSITORY" -n godot-web -D site
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: python tools-look/look.py ${{ matrix.set }}
         shell: bash
         env:
