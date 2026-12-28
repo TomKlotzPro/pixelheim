@@ -30,7 +30,7 @@
   "house": {"text": "Home: the barrel keeps your things, the bed gives more XP."},
   "tide": {"text": "The sea comes and goes here: wait a little and the way opens."},
   "way_back": {
-    "text": "Going back? The map ({key:map}) takes you most of the way for free.",
+    "text": "Going back? The map ({key:map} key) takes you most of the way for free.",
     "touch": "Going back? The map (Menu) takes you most of the way for free."
   },
   "deed": {"text": "A business you own pays rent daily, and you pay a tenth less there."},

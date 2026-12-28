@@ -13801,7 +13801,7 @@ msgid "Going back? The map (Menu) takes you most of the way for free."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Going back? The map ({key:map}) takes you most of the way for free."
+msgid "Going back? The map ({key:map} key) takes you most of the way for free."
 msgstr ""
 
 #: assets/data/hints.json

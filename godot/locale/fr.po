@@ -13801,8 +13801,8 @@ msgid "Going back? The map (Menu) takes you most of the way for free."
 msgstr "Vous y retournez ? La carte (Menu) vous emmène tout près, gratuitement."
 
 #: assets/data/hints.json
-msgid "Going back? The map ({key:map}) takes you most of the way for free."
-msgstr "Vous y retournez ? La carte ({key:map}) vous emmène tout près, gratuitement."
+msgid "Going back? The map ({key:map} key) takes you most of the way for free."
+msgstr "Vous y retournez ? La carte (touche {key:map}) vous emmène tout près, gratuitement."
 
 #: assets/data/hints.json
 msgid "Hold the sword, let go when you light up: the arrow hits hardest."
