@@ -142,14 +142,13 @@ FLAMES = (['3443', '3443', '4443', '3433'], ['3433', '4443', '3444', '2443'], ['
 
 
 def lantern(c, x, y, frame=0, lit=True):
-    """A tin lantern hung from x + 3, y: seven wide, ten high. The heart of its flame is x + 3, y + 6. Unlit, its glass is sooty."""
+    """A tin lantern hung from x + 3, y: seven wide, ten high. The heart of its flame is x + 3, y + 6. By day (not `lit`) a
+    pane with a small flame in it, as the lanterns by the doors (masonry.lantern)."""
     c.map(x, y, LANTERN, key(stone='Jji.I'))
     for j in range(4):
         for i in range(4):
-            if lit:
-                c.map(x + 1 + i, y + 4 + j, ['q'], {'q': (PANE_DAY[PANE[j][i]], C('flame', int(FLAMES[frame][j][i])))})
-            else:
-                c.dot(x + 1 + i, y + 4 + j, C(S, int(('4322', '3222', '2221', '2211')[j][i])))
+            day = PANE_DAY[PANE[j][i]]
+            c.map(x + 1 + i, y + 4 + j, ['q'], {'q': (day, C('flame', int(FLAMES[frame][j][i]))) if lit else day})
 
 
 def ink(c):

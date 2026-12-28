@@ -34,6 +34,34 @@ def crook(c, x, top, frame, lit, flip=False):
     return [lx + 3, top + 14]
 
 
+def swan(c, x, top, frame, lit, flip=False):
+    """The smith's: an iron neck out of the post's side, a curl under it, the lantern at its end."""
+    s, mid = (-1 if flip else 1), x + 1
+    c.rect(x - 1, top + 1, x + 3, top + 2, C(T, 4)); c.rect(x - 1, top + 3, x + 3, top + 3, C(T, 2)); c.rect(x, top, x + 2, top, C(T, 5))
+    rod(c, [(mid + s * 2, top + 15), (mid + s * 4, top + 14), (mid + s * 6, top + 12), (mid + s * 7, top + 9)], .6, S, 2)
+    rod(c, [(mid + s * 2, top + 8), (mid + s * 3, top + 5), (mid + s * 5, top + 3), (mid + s * 8, top + 3), (mid + s * 10, top + 4), (mid + s * 11, top + 6)], .9, S, 2)
+    lantern(c, mid + s * 11 - 3, top + 7, frame, lit)
+    return [mid + s * 11, top + 13]
+
+
+def beam(c, x, top, frame, lit, flip=False):
+    """The carpenter's: a beam and its brace, and a little roof of shingles, for he hates a wet wick."""
+    s, mid = (-1 if flip else 1), x + 1
+    rod(c, [(mid + s * 2, top + 13), (mid + s * 6, top + 8)], 1, T, 2)
+    a, b = sorted((mid - s, mid + s * 13))
+    plank(c, a, top + 4, b, top + 6, 2)
+    cx = mid + s * 6
+    for j, half in enumerate((1, 4, 7, 10)):
+        y = top + j
+        c.rect(cx - half, y, cx, y, C(T, 4 if j % 2 == 0 else 3)); c.rect(cx + 1, y, cx + half, y, C(T, 2 if j % 2 == 0 else 1))
+        for k in range(cx - half + 2 + j % 2, cx + half, 4):
+            c.dot(k, y, C(T, 2 if k <= cx else 0))
+        c.dot(cx - half, y, C(T, 5)); c.dot(cx + half, y, C(T, 3))
+    c.dot(mid + s * 11, top + 7, C(S, 3))
+    lantern(c, mid + s * 11 - 3, top + 8, frame, lit)
+    return [mid + s * 11, top + 14]
+
+
 def cobble_foot(c, cx, y):
     """Three round stones that hold a post up. `y`: their last row."""
     ball(c, cx - 4, y - 1.5, 3.2, 2.1, S, (4, 3, 2, 1))
@@ -41,11 +69,11 @@ def cobble_foot(c, cx, y):
     ball(c, cx + .5, y - .8, 3.2, 1.7, S, (4, 3, 2, 1))
 
 
-def lamp_post(frame=0, lit=True, left=False):
+def lamp_post(frame=0, lit=True, left=False, arm=crook):
     c, yy, xx = canvas(44, 50)
     x, top, g = 30 if left else 10, 5, 43
-    post(c, x, top + 6, g - 1)
-    flame = crook(c, x, top, frame, lit, left)
+    post(c, x, top + (3 if arm is swan else 6), g - 1)
+    flame = arm(c, x, top, frame, lit, left)
     cobble_foot(c, x + 1, g)
     ink(c)
     return c, x + 1, flame
@@ -261,6 +289,8 @@ def lamp(draw):
 def pieces():
     p = {}
     for name, draw in (('lamp_post', lamp_post), ('lamp_post_left', partial(lamp_post, left=True)), ('lamp_double', lamp_double),
+                       ('lamp_swan', partial(lamp_post, arm=swan)), ('lamp_swan_left', partial(lamp_post, arm=swan, left=True)),
+                       ('lamp_beam', partial(lamp_post, arm=beam)), ('lamp_beam_left', partial(lamp_post, arm=beam, left=True)),
                        ('lamp_wall', lamp_wall), ('lamp_wall_left', partial(lamp_wall, left=True)), ('lamp_ember', lamp_ember)):
         p[name], p[name + '_off'] = lamp(draw)
     for i, ribbon in enumerate(RIBBONS):
@@ -270,7 +300,8 @@ def pieces():
 
 
 # what stands in the snow country too, and how far the snow comes down over its top (-1: it only lies on it)
-WINTER = dict(lamp_post=-1, lamp_post_off=-1, lamp_post_left=-1, lamp_post_left_off=-1, lamp_double=-1, lamp_double_off=-1, lamp_ember=-1, lamp_ember_off=-1, signpost=0, well=2, well_small=1, barrel=2, crate=2, crates_stack=1, sack=1, sacks=1,
+LAMPS = ('lamp_post', 'lamp_post_left', 'lamp_swan', 'lamp_swan_left', 'lamp_beam', 'lamp_beam_left', 'lamp_double', 'lamp_ember')
+WINTER = dict({name + out: -1 for name in LAMPS for out in ('', '_off')}, signpost=0, well=2, well_small=1, barrel=2, crate=2, crates_stack=1, sack=1, sacks=1,
               stall_greens=2, stall_fish=2, stall_bread=2, stall_cloth=2, stall_empty=2, cart=1, handcart=1, bench=-1, bench_wide=-1, notice_board=2, post_box=1, chopping_block=1, kennel=1, hen_house=2,
               dovecote=1, chest=2, grave_1=1, grave_2=1, grave_3=0, shrine=1, statue=0)
 

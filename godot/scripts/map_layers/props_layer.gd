@@ -270,15 +270,16 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 
 ## How the lamp on `cell` looks (LampArt.LOOKS, PIX-524): the town square's
 ## great one (Yards.SQUARE_LAMPS) from the Town age, a lantern either side;
-## elsewhere the street lamp. Those either side of a road look at one another,
-## and two at a door, a step apart, away from it.
+## elsewhere the street lamp, on its arm (LampArt.ARMS). Those either side of
+## a road look at one another, and two at a door, a step apart, away from it.
 static func lamp_look(view: MapView, cell: Vector2i) -> String:
 	if view.data.id == "town" and cell in Yards.SQUARE_LAMPS and GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE:
 		return "double"
+	var arm: String = LampArt.ARMS.get(view.data.id, {}).get(cell.y, "post")
 	if view.data.tile_at(cell + Vector2i.RIGHT * 2) == "lamp":
-		return "post_left"
+		return arm + "_left"
 	var way_left := _way_by(view, cell, Vector2i.LEFT) and not _way_by(view, cell, Vector2i.RIGHT)
-	return "post_left" if way_left and view.data.tile_at(cell + Vector2i.LEFT * 2) != "lamp" else "post"
+	return arm + "_left" if way_left and view.data.tile_at(cell + Vector2i.LEFT * 2) != "lamp" else arm
 
 
 ## Whether a road runs by `cell` on its `side`: within two cells, or a
