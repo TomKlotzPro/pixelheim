@@ -11,15 +11,20 @@ extends Node2D
 ## energy that reaches nothing else. Each is drawn too small to cover a
 ## pixel, in the middle of the screen. World adds it; it frees itself when
 ## the list is done, and a world made again mid-way takes the list up where
-## it was. A launch waits for it under its loading picture (`warming`): a
-## first launch takes ten seconds or more over them, and the title lagged
-## through twenty.
+## it was. A version's first launch waits for it under its loading picture
+## (`warming`): it takes ten seconds or more over them, and the title lagged
+## through twenty. The next ones find them kept by the computer: they wait
+## for the slow few, and draw the rest one by one as the title plays.
 
 ## The light's own layer: nothing else in the game is lit by it.
 const LIGHT_LAYER := 1 << 19
 const SHADERS := "res://shaders"
-## How many are drawn at once: few enough that no frame takes seconds.
+## How many are drawn at once under the loading picture: few enough that no
+## frame takes seconds.
 const AT_ONCE := 4
+## The ground's, a tenth of a second each on a Mac even when it keeps them:
+## first on the list, and always before the title.
+const SLOW: Array[String] = ["ground", "ground_waters", "planks", "canopy", "region_tint"]
 ## An entry of the list that is one of the game's shaders, by its file.
 const SHADER := &"shader"
 ## The game's shaders, kept for the session: one let go is compiled again.
@@ -27,8 +32,9 @@ static var kept: Array[Shader] = []
 ## Listed once a session: a world made again finds them compiled, or the
 ## rest still on the list.
 static var done := false
-## The list is being drawn: nothing moves on the screen till it is done.
+## Nothing moves on the screen till no more than `may_wait` are on the list.
 static var warming := false
+static var may_wait := 0
 ## What is still to draw: a way to draw (a static of this class, by name)
 ## and the material it wears, or SHADER and its file.
 static var left: Array[Array] = []
@@ -50,13 +56,18 @@ func _ready() -> void:
 	if not done:
 		done = true
 		left.clear()
+		var slow := SLOW.map(func(name: String) -> String: return SHADERS.path_join(name + ".gdshader"))
+		for file: String in slow:
+			left.append([SHADER, file])
 		for material: CanvasItemMaterial in [null, Lights.unshaded(), Lights.glow(), Lights.additive()]:
 			for kind: StringName in [&"_sprite", &"_patch", &"_polygon", &"_particles"]:
 				left.append([kind, material])
 		for file in files():
-			left.append([SHADER, file])
-	warming = not left.is_empty()
-	if not warming:
+			if file not in slow:
+				left.append([SHADER, file])
+		may_wait = left.size() - SLOW.size() if GameState.settings.drawn_version == SaveCodec.game_version() else 0
+	warming = left.size() > may_wait
+	if left.is_empty():
 		queue_free()
 		return
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -83,11 +94,14 @@ func _process(_delta: float) -> void:
 	_probes.clear()
 	_lit = false
 	_light.visible = false
+	warming = left.size() > may_wait
 	if left.is_empty():
-		warming = false
+		if may_wait == 0:
+			GameState.settings.drawn_version = SaveCodec.game_version()
+			GameState.settings.save_file()
 		queue_free()
 		return
-	for one in mini(AT_ONCE, left.size()):
+	for one in mini(AT_ONCE if warming else 1, left.size()):
 		var probe := _made(left.pop_front())
 		probe.light_mask = LIGHT_LAYER
 		add_child(probe)

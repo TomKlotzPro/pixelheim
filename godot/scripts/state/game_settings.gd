@@ -30,6 +30,9 @@ var last_slot := 1
 ## The newest version whose notes were read (What's new), so the title can
 ## flag a new one (hasUnseenChanges); "" before any.
 var seen_version := ""
+## The version whose shaders this computer has drawn once and keeps
+## (ShaderWarm): its launch waits for them no more.
+var drawn_version := ""
 ## How the pack lists what it holds (InventoryState.SORTS).
 var pack_sort := "kind"
 ## Accessibility (PIX-160): what's read in the big type, attack marks in
@@ -87,6 +90,7 @@ func load_file() -> void:
 	muted = config.get_value(SECTION, "muted", muted)
 	fullscreen = config.get_value(SECTION, "fullscreen", fullscreen)
 	seen_version = str(config.get_value(SECTION, "seen_version", seen_version))
+	drawn_version = str(config.get_value(SECTION, "drawn_version", drawn_version))
 	pack_sort = str(config.get_value(SECTION, "pack_sort", pack_sort))
 	large_text = config.get_value(SECTION, "large_text", large_text)
 	clear_warnings = config.get_value(SECTION, "clear_warnings", clear_warnings)
@@ -128,6 +132,7 @@ func save_file() -> void:
 	config.set_value(SECTION, "muted", muted)
 	config.set_value(SECTION, "fullscreen", fullscreen)
 	config.set_value(SECTION, "seen_version", seen_version)
+	config.set_value(SECTION, "drawn_version", drawn_version)
 	config.set_value(SECTION, "pack_sort", pack_sort)
 	config.set_value(SECTION, "large_text", large_text)
 	config.set_value(SECTION, "clear_warnings", clear_warnings)

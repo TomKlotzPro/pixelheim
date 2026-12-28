@@ -38,7 +38,7 @@ What a player feels is never the mean. It is the one long frame.
 - **On a loaded laptop, count instructions, not time.** `/usr/bin/time -l` on the same stepped run at `--wait 5` and at `--wait 25`: the difference in « instructions retired », divided by 1200, is one frame.
 - **To price one effect, take it out** in a scratch copy and measure both, on the page that shows most of it.
 - **A median hides a hitch.** After touching a door, a line, a first sight or a sound, read the longest frames as well.
-- **A session's first seconds are its shaders compiling** (`ShaderWarm`), behind the loading picture: the title waits for the last (`ShaderWarm.warming`). Do the thing twice before you read a stutter: a first time and a return are two different costs.
+- **A session's first seconds are its shaders compiling** (`ShaderWarm`), behind the loading picture: a version's first launch waits for the last, the next ones for the slow few (`ShaderWarm.SLOW`). Do the thing twice before you read a stutter: a first time and a return are two different costs.
 
 ## A `cpu-` flow is red
 
