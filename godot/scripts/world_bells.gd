@@ -330,7 +330,10 @@ func _show_landing() -> void:
 	var look := rig.camera.create_tween()
 	look.tween_property(rig.camera, "global_position", (world.player.position + dragon.position) / 2.0 + Vector2(0, rig.frame_lift()), 0.0 if GameState.settings.reduce_motion else LOOK_S).set_trans(Tween.TRANS_SINE)
 	look.tween_interval(LANDED_S)
-	look.tween_callback(rig.take_back)
+	look.tween_callback(func() -> void:
+		# The dawn's scene has a camera of its own.
+		if not _dawning:
+			rig.take_back())
 
 
 ## A hero in town with the run home next begins the night where they stand,
