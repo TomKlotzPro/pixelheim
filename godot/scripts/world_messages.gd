@@ -203,12 +203,31 @@ func _first(entry: Dictionary) -> void:
 	entry["first"] = true
 	if _message_now != "":
 		_put_back()
+	for said in _plate.waiting:
+		said["before"] = true
 	_step_aside(_log.showing.filter(func(other: Dictionary) -> bool: return not other.has("first")))
 	_ahead(entry, "first")
 
 
+## Whether the plate waits for a line about the place: with nothing on it but
+## what was said before the hero came.
 func _log_first() -> bool:
-	return (_log.showing + _log.waiting).any(func(line: Dictionary) -> bool: return line.has("first"))
+	return (_plate.waiting.is_empty() or _plate.waiting[0].has("before")) \
+			and (_log.showing + _log.waiting).any(func(line: Dictionary) -> bool: return line.has("first"))
+
+
+## What is said since they came, an answer to E among it, goes ahead of what
+## was said before (_first): the Hollow Captain's « hears the bell, not you »
+## waited out his floor's name.
+func _ahead_of_before(entry: Dictionary) -> void:
+	entry.erase("before")
+	for i in _plate.waiting.size():
+		if is_same(_plate.waiting[i], entry):
+			return
+		if _plate.waiting[i].has("before"):
+			_plate.waiting.erase(entry)
+			_plate.waiting.insert(i, entry)
+			return
 
 
 ## A line about the map the hero stands on (a dungeon floor's name): gone
@@ -411,6 +430,7 @@ func flash(text: String, holds := Callable()) -> void:
 		if tag_of(part, [Text.t("Quest complete")]) != "":
 			_quest_done(part)
 		var entry := _plate.add(part, tag_of(part, _tags()) != "")
+		_ahead_of_before(entry)
 		if not holds.is_null():
 			entry["holds"] = holds
 			entry["owner"] = holds.get_object_id()

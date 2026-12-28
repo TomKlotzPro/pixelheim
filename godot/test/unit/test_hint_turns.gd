@@ -257,6 +257,12 @@ func test_a_place_speaks_before_what_followed_the_hero_in() -> void:
 		if not chip.is_queued_for_deletion():
 			(chip.get_meta("fade") as Tween).custom_step(30.0)
 	assert_string_contains(world.messages.message_label.text, "Brin's best rope", "and the first of them again")
+	# What is said once they are there is an answer to something: at once.
+	world.messages.log_here("The Sea Cave, floor 2 of 3")
+	assert_false(world.messages.up())
+	world.messages.flash("The Hollow Captain hears the bell, not you.")
+	assert_string_contains(world.messages.message_label.text, "hears the bell", "E is answered at once")
+	assert_true(world.messages.up())
 
 
 ## PIX-446: the "Quest accepted" plate says what a quest pays in full.
