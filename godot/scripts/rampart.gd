@@ -21,6 +21,8 @@ const STONE := {"town": "rampart", "overworld": "rampart", "greyhold": "fort", "
 const GATE := {"rampart": "gate_town_open", "fort": "fort_gate_open"}
 ## The town's gate while the Night of Ash's ruins still stand.
 const BURNT := "gate_town_burnt"
+## What lies under each gate's arch: its vault, its jambs, its floor.
+const WAYS := {"gate_town_open": "gate_town_way", "gate_town_burnt": "gate_town_way", "fort_gate_open": "fort_gate_way"}
 const TOWER := {"rampart": "tower", "fort": "fort_tower"}
 ## A run's plain faces, one cell after the other, never one twice.
 const FACES := ["", "_b", "_c", "_b", "", "_c", "", "_b", "", "_c"]
@@ -28,10 +30,12 @@ const FACES := ["", "_b", "_c", "_b", "", "_c", "", "_b", "", "_c"]
 ## its turn: the same one is never twice on the screen.
 const TOLD := {"rampart": ["_slit", "_ivy", "_mended", "_slit", "_jackdaw", "_chalk"], "fort": ["_slit", "_crack", "_slit", "_arrows"]}
 const TELLING := 8
-## The same of a run up the screen: its walk seen from above, its two sides
-## leaning out past its cell.
-const FACES_DOWN := ["", "_b", "_c", "", "_c", "_b", "_c"]
-const TOLD_DOWN := {"rampart": ["_ivy", "_step"], "fort": ["_step", "_ivy"]}
+## A run up the screen, its walk seen from above, its two sides leaning out
+## past its cell: what its cells are in turn, more of them than a screen holds
+## and never one beside itself, held up by a buttress every sixth or so; and
+## the one against a tower's front, where no merlon stands.
+const RUN_DOWN := ["_b", "_stay", "_c", "_d", "_broken", "_b", "", "_stay", "_d", "_ivy", "_c", "", "_b", "_stay", "_d", "_mended", "_c"]
+const HEAD := "_head"
 ## What is there once in the whole world, by map and cell: the storks' nest on
 ## one of the town's corners, the cat asleep on its east wall, and the way
 ## onto its west one, where Upper Street ends: the steps by the cell their foot
@@ -42,17 +46,21 @@ const STEPS := {1: Vector2i.UP, 2: Vector2i.RIGHT, 4: Vector2i.DOWN, 8: Vector2i
 ## A run across, a run down, and the corners, by `mask`.
 const ACROSS := 10
 const DOWN := 5
+const FAR_END := 4
 const CORNERS := [3, 6, 9, 12]
 ## How many cells wide a layer of wall is: sorted among the actors, each row of
 ## a layer is one canvas item, and Godot lights one by a few lights only
 ## (MapView.LIGHT_BLOCK).
 const SPAN := MapView.LIGHT_BLOCK
-## How many rows of the fort's yard its south wall stands before: nobody walks
-## there, where the hero and the turncoats fought inside the masonry.
+## How many rows a wall stands before. Nobody walks in those of the fort's yard
+## its south wall hides, where the hero and the turncoats fought inside the
+## masonry; and past a way through a run up the screen the wall is drawn from
+## so many cells down, or it stood over the way whole (Greyhold's side gates).
 const HIDES := 2
 
 static var _tiles: TileSet
 static var _sources := {}
+static var _unrimmed: ShaderMaterial
 
 
 ## The wall on `grid` (its cells of PunyTerrain.RAMPART), as drawn: {"pieces":
@@ -68,7 +76,13 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 		if grid[cell] != "wall":
 			continue
 		var sides := mask(grid, cell)
-		out["pieces"][cell] = "%s_%d%s" % [stone, sides, _face(stone, cell, sides)]
+		var behind := _from_far_end(grid, cell)
+		if behind < HIDES:
+			continue
+		if behind == HIDES:
+			sides = FAR_END
+		var under_tower := sides == DOWN and mask(grid, cell + Vector2i.UP) in CORNERS
+		out["pieces"][cell] = "%s_%d%s" % [stone, sides, HEAD if under_tower else _face(stone, cell, sides)]
 		if sides in CORNERS:
 			out["towers"][cell] = once.get(cell, TOWER[stone])
 		elif once.has(cell):
@@ -85,20 +99,30 @@ static func plan(grid: Dictionary, map_id: String, ashen := false) -> Dictionary
 	return out
 
 
+## How many cells of wall lie between `cell` and its run's far end, where the
+## wall begins again past a way; more than HIDES for any further, or for none.
+static func _from_far_end(grid: Dictionary, cell: Vector2i) -> int:
+	for up in HIDES + 1:
+		if grid.get(cell + Vector2i.UP * up, "") != "wall":
+			break
+		if mask(grid, cell + Vector2i.UP * up) == FAR_END:
+			return up
+	return HIDES + 1
+
+
 ## The face of a run's `cell`, its neighbours `sides`: plain, or one with
 ## something to say; none for a corner or an end.
 static func _face(stone: String, cell: Vector2i, sides: int) -> String:
-	if sides != ACROSS and sides != DOWN:
+	if sides == DOWN:
+		return RUN_DOWN[posmod(cell.y + cell.x * 3, RUN_DOWN.size())]
+	if sides != ACROSS:
 		return ""
-	var along := cell.x if sides == ACROSS else cell.y
-	var over := cell.y if sides == ACROSS else cell.x
-	var stretch := floori(along / float(TELLING))
+	var stretch := floori(cell.x / float(TELLING))
 	# Clear of the stretch's ends, so no two of them stand side by side.
-	if posmod(along, TELLING) == 1 + absi(hash([stretch, over])) % (TELLING - 2):
-		var told: Array = (TOLD if sides == ACROSS else TOLD_DOWN)[stone]
-		return told[posmod(stretch + over, told.size())]
-	var faces := FACES if sides == ACROSS else FACES_DOWN
-	return faces[posmod(along + over * 3, faces.size())]
+	if posmod(cell.x, TELLING) == 1 + absi(hash([stretch, cell.y])) % (TELLING - 2):
+		var told: Array = TOLD[stone]
+		return told[posmod(stretch + cell.y, told.size())]
+	return FACES[posmod(cell.x + cell.y * 3, FACES.size())]
 
 
 ## Which of `cell`'s four neighbours are wall or gate too (STEPS' bits).
@@ -171,13 +195,19 @@ static func ashen(done: Array) -> bool:
 static func raise(view: MapView) -> void:
 	var planned := view.rampart
 	var layers := {}
+	# A gate a cell wide stands over the wall at its ends, which would show under its arch.
+	var under := []
+	for gate: Dictionary in planned["gates"]:
+		if gate["cells"].size() == 1:
+			under.append_array(gate["towers"])
 	for cell: Vector2i in planned["pieces"]:
 		var span := floori(cell.x / float(SPAN))
 		if not layers.has(span):
 			layers[span] = _layer()
 			view.actors.add_child(layers[span])
 		var piece: String = planned["pieces"][cell]
-		(layers[span] as TileMapLayer).set_cell(cell, _sources[piece], Vector2i.ZERO)
+		if cell not in under:
+			(layers[span] as TileMapLayer).set_cell(cell, _sources[piece], Vector2i.ZERO)
 		var drawn := Vector2(TILE, WorldArt.size(FAMILY, piece).y - 1)
 		view.house_shadows[Rect2(HouseArt.foot_of(Rect2i(cell, Vector2i.ONE)) - Vector2(drawn.x / 2.0, drawn.y), drawn)] = []
 	for layer: TileMapLayer in layers.values():
@@ -194,6 +224,20 @@ static func raise(view: MapView) -> void:
 			HouseArt.stand_on_row(view, planned[kind][cell], cell, 1)
 	for gate: Dictionary in planned["gates"]:
 		HouseArt.stand_on_row(view, gate["piece"], gate["cells"][0], gate["cells"].size())
+		var way := WorldArt.sprite(FAMILY, WAYS[gate["piece"]])
+		# Sorted on its far end: whoever walks through stands before it.
+		way.position = HouseArt.foot_of(Rect2i(gate["cells"][0], Vector2i(gate["cells"].size(), 1))) + Vector2.UP * TILE
+		way.material = _goes_on()
+		way.add_to_group("decor")
+		view.actors.add_child(way)
+
+
+## Seen through, with no edge of its own: neither rounded nor rimmed.
+static func _goes_on() -> ShaderMaterial:
+	if _unrimmed == null:
+		_unrimmed = MapLayer.see_through_material().duplicate() as ShaderMaterial
+		_unrimmed.set_shader_parameter("goes_on", true)
+	return _unrimmed
 
 
 ## A layer of wall, sorted among the actors row by row.
@@ -213,8 +257,6 @@ static func tileset() -> TileSet:
 	if _tiles == null:
 		_tiles = TileSet.new()
 		_tiles.tile_size = Vector2i(TILE, TILE)
-		var goes_on := MapLayer.see_through_material().duplicate() as ShaderMaterial
-		goes_on.set_shader_parameter("goes_on", true)
 		for piece: String in WorldArt.family(FAMILY):
 			if not (piece.begins_with("rampart_") or piece.begins_with("fort_")) or WorldArt.about(FAMILY, piece)["cells"] != [1.0, 1.0]:
 				continue
@@ -230,7 +272,7 @@ static func tileset() -> TileSet:
 			tile.texture_origin = Vector2i(0, (drawn.y - TILE) / 2)
 			tile.y_sort_origin = TILE / 2
 			if drawn.x > TILE:
-				tile.material = goes_on
+				tile.material = _goes_on()
 			_sources[piece] = _tiles.add_source(source)
 	return _tiles
 

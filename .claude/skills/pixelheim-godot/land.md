@@ -55,7 +55,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - So prefer, in this order: a flame with a halo and no light (`PropsLayer.burn`), a glow that is only a picture (`Lights.glow_texture`, as before a tent), one light for close lamps (`Lamps.lit_among`), a light of its own.
 - What shines wears `Lights.unshaded()` or `Lights.glow()`, on a `_lit` picture over the day's.
 - To be lit at dusk, add it to a list of the `MapView`: `night_glows` at nightfall, `hut_glows` at its own minute (give it a `cell` meta). Its light goes with it: `set_meta("light", light)`.
-- A street lamp's look is in `LampArt.LOOKS`, chosen by `PropsLayer.look_of`.
+- A street lamp's look is in `LampArt.LOOKS`, chosen by `PropsLayer.look_of`; what it hangs from, by map and row, in `LampArt.ARMS`.
 - The hero has a light only while carrying a lantern (`Lights.LANTERNS`).
 - After a change to the ground, the night or `fighter.gdshader`, compare a foe and its tell before and after, by day and by night: they must read at least as well.
 

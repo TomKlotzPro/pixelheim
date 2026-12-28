@@ -73,6 +73,9 @@ const LOOSE := 0.2
 ## What people cross a square to: the ways out of it, and what of these
 ## opens on it or stands in it.
 const DRAWS := ["door", "well", "shrine", "bridge"]
+## How far out of the village's gate everybody still passes, in cells: no grass
+## takes between the wheels there (it lay in the road like a spearhead).
+const PASSED := 8
 ## How wide the way they wear is, in cells: all of it this near its line,
 ## none of it past that.
 const WAY_NEAR := 0.3
@@ -88,6 +91,7 @@ var _size: Vector2i
 ## the town's own.
 var _wanders: bool
 var _streets: Rect2i
+var _passed: Rect2i
 ## What the first pass read: open ground, water, the road's cells and their weights,
 ## the cells beside it, those by a lane, its own where it runs DOWN, and those
 ## by its end.
@@ -126,6 +130,7 @@ func _init(look: Dictionary, beyond: Callable, size: Vector2i, wanders := false,
 	_size = size
 	_wanders = wanders
 	_streets = streets
+	_passed = streets.grow(PASSED) if streets.has_area() else streets
 	image = Image.create(size.x + 2 * RING, size.y + 2 * RING, false, Image.FORMAT_RGBA8)
 	image.fill(Color(0, 0, 0, 0))
 
@@ -200,7 +205,7 @@ func draw_rows(from: int, to: int) -> void:
 					for dx in range(-1, 2):
 						edge = edge or _open.has(cell + Vector2i(dx, dy))
 			var green := 1.0 if _open.has(cell) else (WET if open else (RUNS_DOWN if _down.has(cell) else 0.0))
-			var carts := (128 if _rutted.has(cell) and not _ended.has(cell) else 0) + (64 if road and not _wide.has(cell) and not _streets.has_point(cell) else 0)
+			var carts := (128 if _rutted.has(cell) and not _ended.has(cell) else 0) + (64 if road and not _wide.has(cell) and not _passed.has_point(cell) else 0)
 			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), green, (carts + roundi(_trodden.get(cell, 0.0) * 63.0)) / 255.0, _alpha(cell, edge)))
 
 

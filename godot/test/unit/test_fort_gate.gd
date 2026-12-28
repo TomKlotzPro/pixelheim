@@ -29,9 +29,11 @@ func test_a_gatehouse_in_the_fort_wall() -> void:
 	assert_eq(gates[0]["piece"], Rampart.GATE["fort"], "its portcullis up")
 	for top: Vector2i in TOPS:
 		assert_true(view.data.covered.has(top), "the tower's top blocks where it stands")
-	for cell: Vector2i in view.data.grid:
-		if view.data.grid[cell] == "wall":
-			assert_string_starts_with(view.rampart["pieces"].get(cell, ""), "fort_", "the fort's own stone at %s" % cell)
+	var walls := view.data.grid.values().count("wall")
+	var pieces: Dictionary = view.rampart["pieces"]
+	assert_eq(walls - pieces.size(), 2 * Rampart.HIDES, "all of it drawn but what the wall hides past each of its two side ways")
+	for cell: Vector2i in pieces:
+		assert_string_starts_with(pieces[cell], "fort_", "the fort's own stone at %s" % cell)
 
 
 func test_the_way_through_is_open() -> void:

@@ -1,18 +1,25 @@
 class_name LampArt
 ## areas: town rooms field night title +town-age*
 ## Lamps (PIX-311). A street lamp is one of our own things (WorldArt): a crook
-## with a small dragon that holds the lantern, its glass cold by day, lit at
-## night in the beats of its flame (the only part the dark doesn't touch),
-## with a lantern either side at the square's corners (`look`, PIX-524). A
+## with a small dragon that holds the lantern, a small flame in its pane by
+## day, lit at night in the beats of its flame (the only part the dark doesn't
+## touch), with a lantern either side at the square's corners (`look`,
+## PIX-524); a few hang from the smith's iron or the carpenter's beam (ARMS). A
 ## house's own glass is lit in its picture (HouseArt), a room's in its
 ## window's. The hero's own Tin Lantern hangs at their belt (HeroArt.lantern).
 
 ## Each look (`look`): its picture in `things`.
-const LOOKS := {"post": "lamp_post", "post_left": "lamp_post_left", "double": "lamp_double"}
+const LOOKS := {
+	"post": "lamp_post", "post_left": "lamp_post_left", "double": "lamp_double",
+	"swan": "lamp_swan", "swan_left": "lamp_swan_left", "beam": "lamp_beam", "beam_left": "lamp_beam_left",
+}
+## Those that hang from another arm than the crook, by map and row: the two
+## either side of a way are alike.
+const ARMS := {"town": {4: "swan", 19: "beam"}, "greyhold": {13: "swan", 26: "beam", 28: "beam"}}
 const LIT_FPS := 5.0
 
 
-## Lamp `name` of LOOKS: cold ("cold"), what shines of it over that in the
+## Lamp `name` of LOOKS: by day ("cold"), what shines of it over that in the
 ## beats of its flame ("lit"), its "foot" and the heart of each flame, where
 ## a halo stands ("halos"); `snow` lies on it where our hand drew it so.
 static func look(name: String, snow := false) -> Dictionary:
