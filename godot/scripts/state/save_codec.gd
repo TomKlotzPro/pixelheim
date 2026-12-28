@@ -9,13 +9,12 @@ class_name SaveCodec
 ## file compressed, with a checksum, so a code cut short or changed is
 ## caught rather than loaded.
 ##
-## No older save loads until the beta (Tom, 2026-10-16): a file or a code
-## from before v5 (the first edition's v1-v4 envelope, `PXH1.` codes) is
-## said to be older and plays no one, and nothing reads what only an old
-## save held (PIX-319: the old mountain's floors, the Deep Hunt, the old
-## throne's endings, the first edition's catch-ups). Until then a field
-## that needs more than an empty default bumps VERSION, with no migration
-## (said in the release note); from the beta, compatibility comes back.
+## A save from before v5 (the first edition's v1-v4 envelope, `PXH1.` codes)
+## is said to be older and plays no one, and nothing reads what only one of
+## those held (PIX-319: the old mountain's floors, the Deep Hunt, the old
+## throne's endings, the first edition's catch-ups). From the alpha on
+## strangers play, and no update takes their hero: every v5 file and code
+## loads in every later version (saves.md says how a field changes).
 ##
 ## In play the state is one Dictionary in the game's own keys (`to_dict`
 ## and `apply` in GameState, the sections' from_dict/write_into): `to_file`

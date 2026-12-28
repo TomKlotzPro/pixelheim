@@ -634,7 +634,7 @@ func test_a_harness_run_reads_the_players_slots_and_never_writes_them() -> void:
 
 
 # PIX-302: our own format, v5. A save from before it (the first edition's
-# slot_<n>.json) loads nowhere until the beta: its slot says so, is never
+# slot_<n>.json) loads nowhere: its slot says so, is never
 # free, and clears like a save the game can't read.
 
 const OLDER_FILE := "res://test/fixtures/slots_older/slot_1.json"

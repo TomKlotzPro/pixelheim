@@ -24,7 +24,7 @@ Paths below start from `godot/`.
 - **Quiet runs.** Tom works on this laptop. Every Godot run takes `--headless --audio-driver Dummy`, and a picture comes from `tools/shot.sh` alone. No window, no sound, no image opened.
 - **Never pass `--slot`.** It writes the player's real saves. Tests load fixtures (`saves.md`).
 - **What a hero keeps lives in `GameState`** and changes through its methods. Written from elsewhere, it is neither saved nor shown.
-- **No compatibility until the beta.** No migration, no legacy path kept: an old save may stop loading, and the release note says so.
+- **An older save always loads.** Strangers play since the alpha (v0.496): no update takes their hero (`saves.md`).
 - **Other agents share this machine.** Never `git stash`, whose stack every worktree shares, and stop only what you started. macOS has no `timeout`.
 
 ## What a player must feel

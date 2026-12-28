@@ -14,9 +14,8 @@ class_name SaveSlots
 ## one there keeps its bytes (`.damaged`) or refuses (newer).
 ##
 ## The saves before v5 (`slot_<n>.json`, the first edition's format) don't
-## load until the beta (Tom, 2026-10-16): a slot holding one and no v5 save
-## is OLDER, never free, kept as it is until it's cleared. Nothing writes
-## the old file.
+## load: a slot holding one and no v5 save is OLDER, never free, kept as it
+## is until it's cleared. Nothing writes the old file.
 ##
 ## A hero deleted on the Saves screen isn't gone at once (PIX-302): their
 ## file waits beside the empty slot (`slot_<n>.save.deleted`) until another
