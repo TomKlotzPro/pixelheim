@@ -90,7 +90,8 @@ void fragment() {
 		// The walls: a hair out of true from one course of stones to the next.
 		float out_from = floor(here.r * 255.0 + 0.5);
 		float slips = floor(value_noise(vec2(px.x / 31.0, px.y / 4.0)) * 3.0) - 1.0;
-		bool ring = seeps && shines && rung(px);
+		// None with reduced motion (no wind at all): a ring would hang there.
+		bool ring = seeps && shines && world_wind > 0.0 && rung(px);
 		seen = texture(TEXTURE, (px + vec2(slips, 1.0 - 2.0 * out_from + (ring ? 2.0 : 0.0))) * TEXTURE_PIXEL_SIZE);
 		much *= out_from < 0.5 ? 0.0 : WALLS * mix(1.0, seeps ? IN_WATER : 0.0, out_from / high);
 		if (seeps && here.g > 0.5 && deep > -DAMP) {
