@@ -1,0 +1,113 @@
+class_name Ducks
+extends Node
+## areas: travel field town +overworld* +deepwood*
+## A family of ducks on its water: the duck goes where she likes, her young in
+## a line on her very path, and the drake behind, as if it had been his idea.
+## They stop, bob, put their heads under; somebody on the bank is a reason to
+## be elsewhere, not to fly. By night they sleep on the water. Their dice are
+## their own (as Herd's).
+
+## How far each swims behind the one before it, in pixels.
+const GAPS := {"duck": 14, "duckling": 8, "drake": 17}
+## How fast, at leisure and when somebody comes this near.
+const PACE := 8.0
+const HURRY := 20.0
+const SHY := 38.0
+## Seconds they stop for, and how often out of ten one of them puts its head
+## under each second meanwhile.
+const STOPS := Vector2(3.0, 9.0)
+const DIPS := 2
+
+## The open water that is theirs, in pixels.
+var water := Rect2()
+var birds: Array[Fowl] = []
+var goal := Vector2.ZERO
+var _behind: Array[int] = []
+## The duck's way, a point a pixel, the newest last.
+var _way := PackedVector2Array()
+var _wait := STOPS.x
+var _second := 0.0
+var _dice := RandomNumberGenerator.new()
+
+
+## `who` (their sheets, the one they follow first) on `theirs`, under `actors`.
+func _init(who: Array, theirs: Rect2, actors: Node2D) -> void:
+	add_to_group("decor")
+	water = theirs
+	_dice.seed = hash(theirs)
+	var behind := 0
+	for sheet: String in who:
+		var bird := Fowl.new(sheet)
+		bird.sprite.speed_scale = _dice.randf_range(0.85, 1.15)
+		behind += GAPS[sheet] if not birds.is_empty() else 0
+		_behind.append(behind)
+		birds.append(bird)
+		actors.add_child(bird)
+	# In line along the longer side of their water, to begin with.
+	var along := Vector2.RIGHT if water.size.x >= water.size.y else Vector2.DOWN
+	var start := water.get_center() - along * behind / 2.0
+	for i in behind + 1:
+		_way.append((start + along * i).round())
+	goal = _way[-1]
+	for i in birds.size():
+		birds[i].position = _way[-1 - _behind[i]]
+
+
+func sleep(night: bool) -> void:
+	for bird in birds:
+		bird.asleep = night
+		bird.play("sleep" if night else "idle")
+
+
+func _physics_process(delta: float) -> void:
+	var duck := birds[0]
+	if duck.asleep or not duck.on_screen():
+		return
+	var fled := birds.any(func(bird: Fowl) -> bool: return bird.hero_within(SHY))
+	if fled:
+		goal = _furthest(duck.hero.global_position - duck.global_position + duck.position)
+	if duck.position != goal:
+		_go((HURRY if fled else PACE) * delta)
+		_wait = _dice.randf_range(STOPS.x, STOPS.y)
+		return
+	_wait -= delta
+	_rest(delta)
+	if _wait <= 0.0:
+		goal = (water.position + water.size * Vector2(_dice.randf(), _dice.randf())).round()
+
+
+## All of them `far` pixels on: she to her goal, each other where she was.
+func _go(far: float) -> void:
+	_swim(birds[0], goal, far)
+	while _way[-1].distance_to(birds[0].position) >= 1.0:
+		_way.append(_way[-1].move_toward(birds[0].position, 1.0))
+	if _way.size() > 4 * (_behind[-1] + 1):
+		_way = _way.slice(-2 * (_behind[-1] + 1))
+	for i in range(1, birds.size()):
+		_swim(birds[i], _way[maxi(_way.size() - 1 - _behind[i], 0)], far * 1.3)
+
+
+func _swim(bird: Fowl, to: Vector2, far: float) -> void:
+	var was := bird.position
+	bird.position = was.move_toward(to, far)
+	if bird.position != was:
+		bird.play("walk", bird.position.x - was.x if absf(bird.position.x - was.x) > 0.05 * far else 0.0)
+
+
+## Stopped: one bobs, one has seen something down there.
+func _rest(delta: float) -> void:
+	_second -= delta
+	if _second > 0.0:
+		return
+	_second = 1.0
+	for bird in birds:
+		bird.play("dip" if _dice.randi() % 10 < DIPS else "idle")
+
+
+## The corner of their water furthest from someone standing `at`.
+func _furthest(at: Vector2) -> Vector2:
+	var best := water.position
+	for corner: Vector2 in [Vector2(water.end.x, water.position.y), water.end, Vector2(water.position.x, water.end.y)]:
+		if corner.distance_to(at) > best.distance_to(at):
+			best = corner
+	return best.round()

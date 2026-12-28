@@ -42,7 +42,6 @@ static func over(view: MapView) -> Dictionary:
 
 func _wear() -> void:
 	name = "water_mirror"
-	below = BELOW
 	var water := ShaderMaterial.new()
 	water.shader = preload("res://shaders/water_mirror.gdshader")
 	for mask: String in ["water_map", "map_pixels", "mask_origin", "map_origin", "river_swing"]:
@@ -70,5 +69,11 @@ func _follow_ground() -> void:
 	pass
 
 
+## A bird of the water has its foot in it, or as far over it as its picture is
+## under.
+func _below(figure: Node2D) -> float:
+	return 2.0 * (figure as Fowl).height if figure is Fowl else BELOW
+
+
 func _figures(world: World) -> Array[Node]:
-	return super(world) + get_tree().get_nodes_in_group("npcs")
+	return super(world) + get_tree().get_nodes_in_group("npcs") + get_tree().get_nodes_in_group(Fowl.GROUP)

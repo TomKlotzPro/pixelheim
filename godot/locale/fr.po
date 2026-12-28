@@ -24132,6 +24132,10 @@ msgstr "Jamais enrôlé"
 msgid "Present!"
 msgstr "Présent !"
 
+#: scripts/features/waterfowl/feature.gd
+msgid "The heron is back on the river. Nobody had seen one since the Night of Ash."
+msgstr "Le héron est de retour sur la rivière. On n'en avait plus vu depuis la Nuit des Cendres."
+
 #: scripts/features/wayside_moments/feature.gd
 msgid "%s (%s)"
 msgstr "%s (%s)"

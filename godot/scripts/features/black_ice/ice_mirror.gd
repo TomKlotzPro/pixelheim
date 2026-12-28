@@ -16,9 +16,6 @@ var view: MapView
 ## Who is shown -> what shows them; and of those, who moves.
 var shown := {}
 var moving: Array[Node2D] = []
-## How far under its foot a picture hangs: the ice lies level with the floor, a
-## river a bank's height below it.
-var below := 0.0
 
 
 func _init(of: MapView) -> void:
@@ -88,6 +85,12 @@ func _shown_of(i: int, _at: Vector2) -> float:
 	return SHOWS[i] if i < SHOWS.size() else 0.0
 
 
+## How far under `figure`'s foot its picture hangs: the ice lies level with the
+## floor.
+func _below(_figure: Node2D) -> float:
+	return 0.0
+
+
 ## Who moves over it: the hero, who walks with them, the foes.
 func _figures(world: World) -> Array[Node]:
 	var out := get_tree().get_nodes_in_group("mobs")
@@ -108,7 +111,7 @@ func _show(figure: Node2D, sprite: Node2D) -> void:
 	mirror.use_parent_material = true
 	mirror.draw.connect(func() -> void:
 		if is_instance_valid(sprite):
-			_draw_under(mirror, sprite, Vector2.ZERO if sprite == figure else sprite.position))
+			_draw_under(mirror, sprite, Vector2.ZERO if sprite == figure else sprite.position, _below(figure)))
 	add_child(mirror)
 	shown[figure] = mirror
 	figure.tree_exiting.connect(_gone.bind(figure), CONNECT_ONE_SHOT)
@@ -121,9 +124,9 @@ func _gone(figure: Node2D) -> void:
 	moving.erase(figure)
 
 
-## `sprite`'s picture as it is now, hung from its foot; `at`: where the sprite
+## `sprite`'s picture as it is now, hung `below` its foot; `at`: where the sprite
 ## stands on the one it is a part of.
-func _draw_under(mirror: Node2D, sprite: Node2D, at: Vector2) -> void:
+func _draw_under(mirror: Node2D, sprite: Node2D, at: Vector2, below: float) -> void:
 	var picture: Texture2D
 	# Where its top left corner is from the foot it stands on.
 	var corner: Vector2
@@ -131,8 +134,8 @@ func _draw_under(mirror: Node2D, sprite: Node2D, at: Vector2) -> void:
 	if sprite is AnimatedSprite2D:
 		var figure := sprite as AnimatedSprite2D
 		picture = figure.sprite_frames.get_frame_texture(figure.animation, figure.frame)
-		foot = at.y + Wading.foot(figure) * figure.scale.y
-		corner = figure.offset - picture.get_size() / 2.0 - Vector2(0, Wading.foot(figure))
+		foot = at.y + (figure.offset.y + Wading.foot(figure)) * figure.scale.y
+		corner = Vector2(figure.offset.x, 0) - picture.get_size() / 2.0 - Vector2(0, Wading.foot(figure))
 	else:
 		var stone := sprite as Sprite2D
 		picture = stone.texture

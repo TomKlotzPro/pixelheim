@@ -24132,6 +24132,10 @@ msgstr ""
 msgid "Present!"
 msgstr ""
 
+#: scripts/features/waterfowl/feature.gd
+msgid "The heron is back on the river. Nobody had seen one since the Night of Ash."
+msgstr ""
+
 #: scripts/features/wayside_moments/feature.gd
 msgid "%s (%s)"
 msgstr ""
