@@ -35,7 +35,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | the burnt farms, burnt and come back | `steads.py` (with `ruins.py`, `trees.py`) | `steads` | `AshRuins` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
 | what a story scene lays down | `story.py` | `story` | `Cutscene` (a `prop` step) |
-| rooms | `rooms.py`, `furniture.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
+| rooms | `rooms.py`, `furniture.py`, `furniture_lived.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
@@ -92,13 +92,14 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 ## A room
 
-1. Its shell (walls, floor, windows in one picture, as large as the map's grid) is a function of `rooms.py`; what stands in it is in `furniture.py`.
+1. Its shell (walls, floor, windows in one picture, as large as the map's grid) is a function of `rooms.py`; what stands in it is in `furniture.py`, what tells who lives there in `furniture_lived.py`.
 2. Lay it out in `assets/data/interiors.json`, by map id: `shell`, then `pieces` as `[name, x, y, dx, dy]`. A name is looked up in the furniture, the rooms and the things.
 3. Name the map in `RoomArt.ROOMS`, and in `STONE_ROOMS` for a floor of flags or `WINDOWLESS` when no day comes in.
 4. `test_interiors` holds the sizes, the places, the windows, and every way open.
 
 - The json of a piece says how it stands: `hung`, `flat`, `flame`, `panes`, `cells`. A piece laid over a fixture of the grid (a bed, a counter) is that fixture.
-- What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`.
+- What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`. It takes the place of the room's own piece where it stands, hangs or lies: lay the bare room so that what is bought covers whole pieces.
+- Compose round one lit centre: a fire, a table or a counter with its candle, its seats and its rug touching it. A wide room gets `post_lamp`s, at row 6 or lower: higher, their beams hide the wall.
 - Past its walls lies its yard (`RoomYard`), never black: `yard` in interiors.json holds the `land` (grass, snow, rock), the `paving` by the town's age, the `court`, and `things` by their feet, clear of the shell and of the door's way (`test_room_yard`).
 - A yard takes the hour and the weather through a blue dusk that keeps the room the brightest thing. What stands there is lit by `Lights.YARD` alone, so no candle shines through a wall.
 
@@ -163,7 +164,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## What stands, hides and moves
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
-- Whoever stands behind something tall is seen in it, whole and in its shade, never mixed with it (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`); the lit leaves of what grows pass in front of them up to the chest (`SEEN_LEAF`): `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, which is compared with their feet. `test_hero_seen` stands the hero on every cell.
+- Whoever stands behind something tall is seen in it, whole and in its shade, never mixed with it (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`); lit leaves pass in front of them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, compared with their feet. `test_hero_seen` stands the hero on every cell.
 - A great foe shows them the same way (`EnemyDrawing.show_hero`), from the row it stands on.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.

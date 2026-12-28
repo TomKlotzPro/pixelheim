@@ -473,12 +473,13 @@ def counter_inn_2():
 
 
 def counter_shop():
-    """The ledger open at today, scales that have weighed thirty years of nails, a parcel tied for someone."""
+    """The ledger open at today and the candle it is read by, scales that have weighed thirty years of nails, a parcel tied for someone."""
     c = bar(43, OAK)
     lay(c, lambda n: n.map(5, 5, ['......9......', '......8......', '.98888888887.', '.8....8....7.', '.8....8....7.', '7.8...8...6.7', '87777.8.77766', '.777..8..666.', '......7......', '....88777....', '...8877766...'], K), line=(OAK, 0))
     c.map(20, 13, ['.sssss.sssssr', 'srrqrssrqrrsr', 'ssssrrsrssssr', 'srqrrsrqrrqrr', 'qrrrrqrrrrrqq', '.qqqqqqqqqqq.'], K)
-    lay(c, lambda n: n.map(36, 10, ['44W4443', '33W3332', '44W4443', 'WWWWWVV', '33W3332', '33W3322', '22V2221'], {**K, '4': C('hide', 4), '3': C('hide', 3), '2': C('hide', 2), '1': C('hide', 1)}), line=(OAK, 0))
-    return stand(c, 3, 1)
+    lay(c, lambda n: n.map(39, 10, ['44W4443', '33W3332', '44W4443', 'WWWWWVV', '33W3332', '33W3322', '22V2221'], {**K, '4': C('hide', 4), '3': C('hide', 3), '2': C('hide', 2), '1': C('hide', 1)}), line=(OAK, 0))
+    c.rect(33, 16, 37, 17, C('gilt', 1)); c.rect(33, 16, 36, 16, C('gilt', 3)); f = candle(c, 35, 15, 5)
+    return stand(c, 3, 1, flame=f)
 
 
 def counter_shop_2():
@@ -1622,6 +1623,8 @@ def everything():
     out['still'] = stand([still(i) for i in range(4)], 2, 1, flame=[9, 32])
     out['candelabra'] = stand([c for c, _ in tall], 1, 1, flame=tall[0][1])
     out.update(laid())
+    from furniture_lived import lived  # here, as it draws with what is above
+    out.update(lived())
     return out
 
 
