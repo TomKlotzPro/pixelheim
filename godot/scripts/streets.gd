@@ -40,6 +40,9 @@ const LOOKS := ["gravel", "cobbles", "flags", "sandstone", "mossy", "setts", "ba
 const MOSSY := ["mossy", "sandstone", "setts"]
 ## The ground a door's own flat stones are laid on (HouseArt.raise).
 const BARE := ["path", "grass", "ash"]
+## The land a paving's edge breaks up on: stones of it have gone, and grass has
+## come in between the last (a rampart's or a ruin's foot too, never a house's).
+const FRAYED_BY := ["path", "grass", "ash", "wall"]
 
 static var _doc: Dictionary
 
@@ -174,11 +177,15 @@ static func _rect(area: Dictionary) -> Rect2i:
 ## green how far it is worn: 1 by traffic (`worn`) or by feet (`walked`), 2 by
 ## both, the middle of a square's or a yard's way; blue what lies in its joints:
 ## grass in a MOSSY look off the ways folk walk (`walked`); snow on a `snowy`
-## map, said of every cell.
-static func laid(paved: Dictionary, size: Vector2i, worn: Dictionary, walked: Dictionary, snowy: bool) -> Image:
+## map, said of every cell. Beside it, green 1 on `grid`'s open land (FRAYED_BY).
+static func laid(paved: Dictionary, size: Vector2i, worn: Dictionary, walked: Dictionary, snowy: bool, grid := {}) -> Image:
 	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGB8)
 	image.fill(Color8(0, 0, 2 if snowy else 0))
 	for cell: Vector2i in paved:
 		var joints := 2 if snowy else int(paved[cell] in MOSSY and not walked.has(cell))
 		image.set_pixelv(cell, Color8(LOOKS.find(paved[cell]) + 1, int(worn.has(cell)) + int(walked.has(cell)), joints))
+		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var beside := cell + step
+			if not paved.has(beside) and grid.get(beside, "") in FRAYED_BY and Rect2i(Vector2i.ZERO, size).has_point(beside):
+				image.set_pixelv(beside, Color8(0, 1, 2 if snowy else 0))
 	return image

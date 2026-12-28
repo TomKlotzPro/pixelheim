@@ -192,7 +192,7 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 		}
 	}
 	if (grass) {
-		land = land == LAND_DRY ? 0 : clamp(int(floor(land_climate(px) * 4.0 + (broad.b - 0.5) * 1.3 + 0.5)), 0, 4);
+		land = land == LAND_DRY ? 0 : clamp(int(floor(land_climate(px) * 4.0 + (0.66 * broad.b + 0.34 * fine.r - 0.5) * 1.6 + 0.5)), 0, 4);
 	}
 	float n = 0.62 * broad.r + 0.38 * fine.r;
 	if (land == LAND_SNOW) {
@@ -298,7 +298,8 @@ vec3 puddle_color(vec2 px) {
 
 // What is laid over the land (streets.gd): `paved_plan`, a cell a texel, red
 // which paving (its row of inks from LAND_PAVED, counted from 1; 0 none),
-// green how far it is worn (2 the middle of a way), blue what lies in its joints (1 grass,
+// green how far it is worn (2 the middle of a way; where nothing is laid, 1
+// for the open land its edge breaks up on), blue what lies in its joints (1 grass,
 // 2 snow). A stone is laid whole where its own middle lies on its paving, so
 // a street ends on its stones, and two pavings meet stone by stone.
 uniform bool paved_life = false;
@@ -317,6 +318,40 @@ ivec3 paved_at(ivec2 cell) {
 		return ivec3(0);
 	}
 	return ivec3(texelFetch(plans, ivec2(paved_plan.xy) + cell, 0).rgb * 255.0 + 0.5);
+}
+
+// Along the open land a paving's stones have gone, fewer or more on a slow walk
+// (FRAYED pixels in from it at most), one here and there behind them, and its
+// corners are round (ROUNDED): no kerb there is a ruled line.
+const float FRAYED = 9.0;
+const float FRAYED_ONES = 0.14;
+const float ROUNDED = 11.0;
+
+bool open_at(ivec2 cell) {
+	return paved_at(cell).rg == ivec2(0, 1);
+}
+
+// How far the map's pixel `p` lies in from the open land beside its cell, 99 for none.
+vec2 from_open(ivec2 p) {
+	ivec2 cell = ivec2(floor(vec2(p) / CELL));
+	vec2 into = vec2(p - cell * int(CELL));
+	vec2 off = vec2(99.0);
+	off.x = open_at(cell - ivec2(1, 0)) ? into.x : off.x;
+	off.x = open_at(cell + ivec2(1, 0)) ? min(off.x, CELL - 1.0 - into.x) : off.x;
+	off.y = open_at(cell - ivec2(0, 1)) ? into.y : off.y;
+	off.y = open_at(cell + ivec2(0, 1)) ? min(off.y, CELL - 1.0 - into.y) : off.y;
+	return off;
+}
+
+// Whether the stone whose middle is the map's pixel `heart` has gone.
+bool stone_gone(ivec2 heart) {
+	vec2 off = from_open(heart);
+	if (min(off.x, off.y) > CELL) {
+		return false;
+	}
+	float deep = ROUNDED - length(max(ROUNDED - off, 0.0));
+	float walk = land_broad((vec2(heart) + map_origin) * 3.0).g + (land_broad((vec2(heart) + map_origin) * 1.1).r - 0.5) * 0.6;
+	return deep < FRAYED * smoothstep(0.42, 0.78, walk) || (deep < FRAYED && ground_hash(vec2(heart) + 0.5) < FRAYED_ONES);
 }
 
 // How deep the snow lies over paving, 0..1, at the map's pixel `p`, in the
@@ -356,6 +391,11 @@ bool snowed_stone(ivec2 p, int code, ivec2 to, int row, out vec3 ink) {
 	return true;
 }
 
+// The sheet's stone of paving `look` at the map's pixel `p`: what the pixel is of it, and where its middle is.
+ivec3 stone_at(ivec2 p, int look) {
+	return ivec3(texelFetch(land_sheet, (p & ivec2(STONES - 1)) + ivec2((look - 1) & 3, (look - 1) >> 2) * STONES + ivec2(0, STONES_ROW), 0).rgb * 255.0 + 0.5);
+}
+
 // Whether paving lies over the art pixel `px`, in `ink`.
 bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	ink = vec3(0.0);
@@ -389,14 +429,15 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 		if (look == 0) {
 			continue;
 		}
-		stone = ivec3(texelFetch(land_sheet, (p & ivec2(STONES - 1)) + ivec2((look - 1) & 3, (look - 1) >> 2) * STONES + ivec2(0, STONES_ROW), 0).rgb * 255.0 + 0.5);
+		stone = stone_at(p, look);
 		ivec2 middle = ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL));
 		laid = i == 4 ? own : paved_at(middle);
 		whole = laid.r == look && stone.r >= LAND_CODE;
 		if (i == 4 && whole && paved_at(middle).r == 0) {
-			// Cut along its kerbs only: a street's end is left as its stones fall.
+			// Cut along a wall's foot only: a street's end is left as its stones
+			// fall, and so is its side by the open land.
 			ivec2 across = middle.x == cell.x ? ivec2(1, 0) : ivec2(0, 1);
-			whole = paved_at(cell + across).r > 0 && paved_at(cell - across).r > 0;
+			whole = !open_at(middle) && paved_at(cell + across).r > 0 && paved_at(cell - across).r > 0;
 		}
 		if (i == 4 && floor_life) {  // but none cut on the line where the painted floor's ground begins
 			vec2 in_floor = (vec2(middle) + 0.5) * CELL - floor_origin;
@@ -413,6 +454,23 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	int code = stone.r / LAND_CODE;
 	if (laid.b == 2) {
 		return snowed_stone(p, code, stone.gb, row, ink);
+	}
+	ivec2 heart = p + stone.gb / 8 - 16;
+	vec2 off = from_open(heart);
+	bool verge = laid.r != SOIL_LOOK && min(off.x, off.y) < CELL;
+	if (verge) {
+		if (stone_gone(heart)) {
+			return false;
+		}
+		// The joint round its last stones is the land's own.
+		for (int i = 0; i < 4 && code == 1; i++) {
+			ivec2 by = p + ivec2(i < 2 ? i * 4 - 2 : 0, i < 2 ? 0 : i * 4 - 10);
+			ivec3 next = stone_at(by, laid.r);
+			ivec2 middle = by + next.gb / 8 - 16;
+			if (next.r < LAND_CODE || paved_at(ivec2(floor(vec2(middle) / CELL))).r == 0 || stone_gone(middle)) {
+				return false;
+			}
+		}
 	}
 	// What has blown or grown in: thickest where the land's drifts lie.
 	float grown = 0.55 * broad.r + 0.45 * fine.r;
@@ -438,12 +496,12 @@ bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	}
 	if (code > 2 && code < 6) {
 		// No two of a kind side by side, and the walked ones polished.
-		float pick = ground_hash(vec2(p + stone.gb / 8) + 0.5);
+		float pick = ground_hash(vec2(heart + 16) + 0.5);
 		code = clamp(code + int(pick > 0.75) - int(pick < 0.2) + int(laid.g > 0 && fract(pick * 7.7) < 0.35) + int(laid.g > 1), 3, 6);
 	}
 	ink = land_ink(row, code);
-	if (laid.b == 1 && edge && grown > 0.53) {
-		ink = land_ink(LAND_MOSS, code == 1 ? 2 : 3);
+	if ((laid.b == 1 || (verge && min(off.x, off.y) < 6.0 && code == 1 && fine.r > 0.4)) && edge && grown > 0.53) {
+		ink = land_ink(LAND_MOSS, code == 1 && laid.b == 1 ? 2 : 3);
 	} else if (laid.g > 0 && code == 1 && fine.g > 0.5) {
 		// Dust trodden into the joints.
 		ink = land_ink(row, 2);
