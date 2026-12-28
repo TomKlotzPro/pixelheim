@@ -161,8 +161,8 @@ func test_the_planned_floor_is_the_same_every_visit() -> void:
 	spec["seed"] = int(spec["seed"]) + 1
 	assert_ne(DungeonFloor.lay(spec)["map"].grid, first.grid, "another seed, another floor")
 	var spawns := Bestiary.spawns_on("seacave_galleries")
-	assert_eq(spawns.size(), Depths.floor_of("seacave_galleries")["plan"]["packs"].size(), "a pack a room")
-	assert_eq(spawns.map(func(spawn: Dictionary) -> String: return spawn["id"]), ["seacave_galleries_1", "seacave_galleries_2", "seacave_galleries_3", "seacave_galleries_4"])
+	assert_eq(spawns.size(), Depths.floor_of("seacave_galleries")["plan"]["packs"].size() - 1, "a pack a room, but for the garden's")
+	assert_eq(spawns.map(func(spawn: Dictionary) -> String: return spawn["id"]), ["seacave_galleries_1", "seacave_galleries_3", "seacave_galleries_4"])
 	for spawn: Dictionary in spawns:
 		assert_eq(first.region_at(Vector2i(int(spawn["x"]), int(spawn["y"]))), "seacave", "%s lives in the sea cave's region" % spawn["id"])
 

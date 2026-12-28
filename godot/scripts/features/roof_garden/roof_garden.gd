@@ -38,6 +38,7 @@ var light: PointLight2D
 var above: PointLight2D
 var pool: Sprite2D
 var butterflies: Butterflies
+var keeper: RoofGardener
 
 
 func _init(of: MapView, laid: Dictionary) -> void:
@@ -86,6 +87,8 @@ static func grow(on: MapView, laid: Dictionary) -> void:
 				flowers.append(plant.position)
 	out.butterflies = Butterflies.new(flowers, 3)
 	on.actors.add_child(out.butterflies)
+	out.keeper = RoofGardener.new(laid)
+	on.actors.add_child(out.keeper)
 	on.dungeon_objects.add_child(out)
 	out.turn(GameState.world.steps)
 
@@ -137,6 +140,7 @@ func turn(steps: float) -> void:
 		"way": way.normalized(),
 		"at": Vector4(light.position.x, light.position.y, float(garden["wide"]), float(garden["high"])),
 	}
+	keeper.rained = rain > 0.1
 	butterflies.awake = not DayNight.is_night(steps) and rain < 0.1
 	var shows := pool.material as ShaderMaterial
 	for i in 2:

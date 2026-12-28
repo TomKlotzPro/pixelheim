@@ -33,6 +33,7 @@ func _init(over: PackedVector2Array, count: int) -> void:
 	flowers = over
 	name = "butterflies"
 	z_index = 1
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_dice.seed = hash(over)
 	for i in count if not over.is_empty() else 0:
 		var piece: String = "butterfly_" + COLOURS[i % COLOURS.size()]

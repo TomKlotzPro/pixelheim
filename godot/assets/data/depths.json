@@ -23,8 +23,7 @@
           "find": "seacave_wreck",
           "notes": [
             {"x": 39, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."},
-            {"x": 40, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."},
-            {"x": 32, "y": 8, "note": "A watering can, and three rows sown to a string. One of the smugglers has a secret."}
+            {"x": 40, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."}
           ],
           "fords": [
             {"x": 8, "y": 9, "w": 2, "h": 2},
@@ -40,7 +39,7 @@
             "seed": 2552,
             "packs": [
               {"monsterId": "crab", "size": 2},
-              {"monsterId": "skeleton", "size": 2},
+              {"monsterId": "skeleton", "size": 0},
               {"monsterId": "crab", "size": 2},
               {"monsterId": "skeleton", "size": 3}
             ],
@@ -50,8 +49,7 @@
             {"x": 31, "y": 4, "piece": ""},
             {"x": 34, "y": 5, "piece": "roof_1"},
             {"x": 35, "y": 5, "piece": ""},
-            {"x": 25, "y": 7, "piece": "roof_2"},
-            {"x": 32, "y": 8, "piece": "watering_can"}
+            {"x": 25, "y": 7, "piece": "roof_2"}
           ],
           "garden": {
             "x": 31.2,
@@ -80,6 +78,16 @@
               "sprout_1": [[33.5, 7.5], [34.8, 7.5]],
               "leek_2_1": [[33.5, 8.2], [34.9, 8.2]],
               "carrot_2": [[33.2, 8.9], [34.0, 8.9], [34.8, 8.9]]
+            },
+            "keeper": {
+              "pool": [32.4, 7.7],
+              "says": [
+                "The skeleton doesn't look up. It has leeks to water.",
+                "Three rows, sown to a string, and not a weed among them.",
+                "It goes on watering. You mind where you tread."
+              ],
+              "gives": "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to.",
+              "rain": "It's raining in. The skeleton has the day off."
             }
           }
         },

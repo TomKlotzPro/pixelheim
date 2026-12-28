@@ -156,10 +156,12 @@ static func _regional(laid: Dictionary, spec: Dictionary) -> void:
 		var foe: Dictionary = laid["foes"][i]
 		var home := _open_near(map, foe["cell"], rooms[i + 1], keep_off, arrivals, int(spec.get("clear", 0)))
 		foe["cell"] = home
-		spawns.append({
-			"id": "%s_%d" % [spec.get("spawnsAs", map.id), i + 1], "mapId": map.id, "x": home.x, "y": home.y,
-			"species": foe["id"], "size": int(encounters[i].get("size", 3)),
-		})
+		# A room of no foe's, "size" 0 (the sea cave's garden).
+		if int(encounters[i].get("size", 3)) > 0:
+			spawns.append({
+				"id": "%s_%d" % [spec.get("spawnsAs", map.id), i + 1], "mapId": map.id, "x": home.x, "y": home.y,
+				"species": foe["id"], "size": int(encounters[i].get("size", 3)),
+			})
 	laid["spawns"] = spawns
 	laid["down"] = down
 	laid["landing"] = down + Vector2i.LEFT if down != NOWHERE else NOWHERE

@@ -13185,10 +13185,6 @@ msgid "A font cut from the reef, the sea turning in it with nobody to stir it. S
 msgstr "Une vasque taillée dans le récif, où la mer tourne sans que personne la remue. Quelqu'un y laisse encore des bougies."
 
 #: assets/data/depths.json
-msgid "A watering can, and three rows sown to a string. One of the smugglers has a secret."
-msgstr "Un arrosoir, et trois rangs semés au cordeau. Un des contrebandiers a un secret."
-
-#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr "Tout le monde est là. La grille se lève, avec cinquante ans de retard."
 
@@ -13263,6 +13259,18 @@ msgstr "La cloche d'Ida"
 #: assets/data/depths.json
 msgid "Ida, here!"
 msgstr "Ida, présente !"
+
+#: assets/data/depths.json
+msgid "It goes on watering. You mind where you tread."
+msgstr "Il continue d'arroser. Vous regardez où vous mettez les pieds."
+
+#: assets/data/depths.json
+msgid "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to."
+msgstr "Il arrache un poireau, secoue la terre et vous le tend. Vous le mangez sur place : ce serait impoli de refuser."
+
+#: assets/data/depths.json
+msgid "It's raining in. The skeleton has the day off."
+msgstr "Il pleut à l'intérieur. Le squelette a pris sa journée."
 
 #: assets/data/depths.json
 msgid "Kings in stone, row on row, each with a hand held out for something that isn't there any more."
@@ -13361,12 +13369,20 @@ msgid "The roof fell in here, long ago. The garden came in after it."
 msgstr "La voûte s'est effondrée ici, il y a longtemps. Le jardin est entré à sa suite."
 
 #: assets/data/depths.json
+msgid "The skeleton doesn't look up. It has leeks to water."
+msgstr "Le squelette ne lève pas la tête. Il a des poireaux à arroser."
+
+#: assets/data/depths.json
 msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."
 msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : le vent salé, le fracas des vagues, et la plage sous le cap."
 
 #: assets/data/depths.json
 msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."
 msgstr "L'eau brille toute seule : de toutes petites choses, par milliers. C'est joli. Ça ne soigne rien."
+
+#: assets/data/depths.json
+msgid "Three rows, sown to a string, and not a weed among them."
+msgstr "Trois rangs, semés au cordeau, et pas une mauvaise herbe."
 
 #: assets/data/depths.json
 msgid "Three!"

@@ -3,6 +3,7 @@ gone, bars, a strongbox, a lever, a king in stone, the stair between two floors,
 python dungeon_more.py   packs dungeon_more.png, _lit.png and .json in assets/world."""
 from dungeon_things import *
 from garden import garden
+from gardener import gardener
 
 R, G = 'regal', 'oldgold'
 
@@ -594,7 +595,7 @@ def more():
     out.update({'pillar_sea': pillar_sea(), 'pillar_crypt': pier(), 'pillar_mine': prop_free(), 'pillar_ice': pillar_ice(), 'pillar_vault': pillar_vault(), 'gold_spill': spill(84, 38, 12)})
     out.update({'candles': candles(), 'bell_frame': watch_bell(), 'bell_hung': swinging(), 'bell_small': small_bell(), 'bars': bars('blackiron', S), 'bars_gilt': bars(G, G, False), 'strongbox': strongbox(), 'lever': lever(), 'king': king(), 'rail_bent': buckled(),
                 'font': ([font(k) for k in range(6)], {'foot': [26, 43], 'cells': [3, 2], 'lies': 'stand', 'flame': [26, 15]}), 'font_steps': flagged(64, 64, 'reef', 21, 3, wet=True),
-                **garden(), 'heart': heart(), 'table': table(), 'chair': chair(), 'candle': stub(), 'dais': flagged(80, 48, R, 33, 3, (G, 2))})
+                **garden(), 'gardener': gardener(), 'heart': heart(), 'table': table(), 'chair': chair(), 'candle': stub(), 'dais': flagged(80, 48, R, 33, 3, (G, 2))})
     return out
 
 

@@ -13185,10 +13185,6 @@ msgid "A font cut from the reef, the sea turning in it with nobody to stir it. S
 msgstr ""
 
 #: assets/data/depths.json
-msgid "A watering can, and three rows sown to a string. One of the smugglers has a secret."
-msgstr ""
-
-#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
@@ -13262,6 +13258,18 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "Ida, here!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "It goes on watering. You mind where you tread."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "It's raining in. The skeleton has the day off."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13361,11 +13369,19 @@ msgid "The roof fell in here, long ago. The garden came in after it."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "The skeleton doesn't look up. It has leeks to water."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."
 msgstr ""
 
 #: assets/data/depths.json
 msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Three rows, sown to a string, and not a weed among them."
 msgstr ""
 
 #: assets/data/depths.json
