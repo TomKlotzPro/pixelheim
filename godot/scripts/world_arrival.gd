@@ -313,6 +313,7 @@ func _walk_over(next: MapData, by: Vector2) -> void:
 	if world.companion != null:
 		HandOver.shift(world.companion, by)
 	world.camera_rig.walk_over(by, _bounds_of(next))
+	world.fx.shift(by)
 
 
 ## The coming told: the save, the place's name, the story's arrivals, its

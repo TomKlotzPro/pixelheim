@@ -453,6 +453,36 @@ func test_each_way_does_its_own_of_a_doors_work() -> void:
 			world.free()
 
 
+## A step over a line moved the words' own layer with the ground: every number,
+## win and burst after it stood a map's width off, and nobody was seen behind a
+## tree any more. What floats goes with the ground, once; what comes next is
+## where it is put.
+func test_what_floats_past_a_line_stands_where_it_is_put() -> void:
+	Sound.hushes_builds = false
+	var world := _world()
+	world.fx.world = world
+	world.add_child(world.fx)
+	var picture := SubViewport.new()
+	var half := Control.new()
+	picture.add_child(half)
+	world.add_child(picture)
+	var gold := Gains.none()
+	gold["gold"] = 5
+	world.fx.show_gains(gold, Vector2(400, 50))
+	world.fx.float_text("Dodged", Vector2(400, 90), Color.WHITE)
+	var win: Node2D = world.fx._rising[0]["box"]
+	var place := _map("deepwood")
+	world.neighbours.drawn["deepwood"] = {"data": place, "view": MapView.new(place, world.actors), "offset": Vector2i(20, 0)}
+	await _go(world, place, THERE, Passage.SEAMLESS)
+	assert_eq(world.fx.position, Vector2.ZERO, "the layer stays at the world's origin")
+	assert_eq(half.position, Vector2.ZERO, "and a picture's own ground where it was")
+	assert_eq(win.position.x, 400.0 - 20 * World.TILE, "the win up goes with its ground")
+	assert_almost_eq(win.position.y, 50.0, WorldFx.GAIN_RISE, "rising on from there")
+	world.fx.show_gains(gold, Vector2(300, 50))
+	assert_eq((world.fx._rising[-1]["box"] as Node2D).position, Vector2(300, 50), "the next where it is put")
+	world.free()
+
+
 ## A map drawn again leaves the hero where they stand; when their cell was
 ## built over (MapView.plan answers the map's spawn) they are stood there
 ## and the camera cuts, and it is still no door.
