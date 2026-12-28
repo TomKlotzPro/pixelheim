@@ -1,6 +1,6 @@
 # Art: how a picture gets into the game
 
-Read this to redraw or add anything that stands or lives in the world, and to know which script packs which sheet. The ground, the light, the weather and the shaders are in `land.md`; `hand.md` says how a drawing must look; menus are in `ui.md`.
+Read this to redraw or add anything that stands or lives in the world. The ground, the light, the weather and the shaders are in `land.md`; how a drawing must look, in `hand.md`; menus, in `ui.md`.
 
 ## From the script to the screen
 
