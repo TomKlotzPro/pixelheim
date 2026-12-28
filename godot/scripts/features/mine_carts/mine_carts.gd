@@ -47,8 +47,12 @@ const RESTS_S := 0.8
 ## from the cart's: its ore shows between them, so the hall promises it.
 const ART := "dungeon_mine"
 const HEAP := [Vector2(-9, -6), Vector2(10, -3), Vector2(-1, 1)]
-## The arrows on the rail before a cart: their half, their colours.
+## The arrows on the rail before a cart: their half, their colours, and how
+## faint they are before one the hero only faces.
 const ARROW := [Vector2(-2, -4), Vector2(2, 0), Vector2(-2, 4)]
+const FACED := 0.55
+## How near a cart the hero first hears what one does, in cells.
+const NEAR := 3.0
 
 
 ## One cart on its rail.
@@ -83,6 +87,8 @@ var runs := 0
 var bowled := [0, 0, 0]
 var _boulders := {}
 var _arrows := Node2D.new()
+## The cart the hero faces, standing: its arrows show the way it would go.
+var _faced: Cart
 
 
 # --- The rule ------------------------------------------------------------------
@@ -244,6 +250,11 @@ func standing(cell: Vector2i) -> Cart:
 	return null
 
 
+## Whether a cart free to go stands within NEAR cells of `cell`.
+func near(cell: Vector2i) -> bool:
+	return carts.any(func(cart: Cart) -> bool: return cart.way == 0 and cart.heap == null and Vector2(cart.cells[cart.at] - cell).length() <= NEAR)
+
+
 ## Whether a cart lies on `cell` under the rocks.
 func buried(cell: Vector2i) -> bool:
 	return carts.any(func(cart: Cart) -> bool: return cart.heap != null and cart.cells[cart.at] == cell)
@@ -297,12 +308,17 @@ func _physics_process(delta: float) -> void:
 	# Drawn ahead, or already left: nobody is here to send one.
 	if world == null or world.view != view:
 		return
+	var faced := standing(world.interaction.facing_cell())
+	if faced != _faced:
+		_faced = faced
+		_arrows.queue_redraw()
 	for cart in carts:
 		if cart.heap != null:
 			continue
 		if cart.way == 0:
 			cart.rests -= delta
 			if _struck(world.player, cart):
+				world.hud.hints.hint_learnt("cart")
 				send(cart)
 			elif cart.home >= 0 and cart.at != cart.home and cart.rests <= 0.0:
 				send(cart, TOLD_S)
@@ -491,19 +507,22 @@ func due(spot: Vector2) -> float:
 
 
 ## The way a cart is about to come, and still has to: an arrow a cell on the
-## rail before it, dark-rimmed, so it is told by its shape.
+## rail before it, dark-rimmed, so it is told by its shape. Fainter, the way
+## the one the hero faces would go: whoever pushes from the rail sees it.
 func _draw_arrows() -> void:
 	for cart in carts:
-		if cart.way == 0:
+		if cart.way == 0 and cart != _faced:
 			continue
-		var to := end_of(cart.cells, cart.way)
-		var i := cart.at + cart.way * (floori(cart.gone / MapView.TILE) + 1)
-		while (to - i) * cart.way >= 0:
-			var along := Vector2(cart.cells[i] - cart.cells[i - cart.way]).angle()
+		var way := cart.way if cart.way != 0 else way_of(cart.cells, cart.at, rocks)
+		var shown := 1.0 if cart.way != 0 else FACED
+		var to := end_of(cart.cells, way)
+		var i := cart.at + way * (floori(cart.gone / MapView.TILE) + 1)
+		while (to - i) * way >= 0:
+			var along := Vector2(cart.cells[i] - cart.cells[i - way]).angle()
 			var line := PackedVector2Array(ARROW.map(func(point: Vector2) -> Vector2: return Packs.middle(cart.cells[i]) + point.rotated(along)))
-			_arrows.draw_polyline(line, UiStyle.NIGHT, 5.0)
-			_arrows.draw_polyline(line, UiStyle.GOLD, 2.0)
-			i += cart.way
+			_arrows.draw_polyline(line, Color(UiStyle.NIGHT, shown), 5.0)
+			_arrows.draw_polyline(line, Color(UiStyle.GOLD, shown), 2.0)
+			i += way
 
 
 ## The report's carts=: where each stands on its rail (or that it is going, or

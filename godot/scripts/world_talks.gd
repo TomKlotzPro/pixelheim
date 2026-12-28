@@ -300,7 +300,7 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 	# the wolf's tale, the thanks left to the plate).
 	var handed := GameState.questing.quest_to_hand_in(npc["id"])
 	if not handed.is_empty():
-		npc = _saying(npc, [handed["completed"]])
+		npc = _saying(npc, [Quests.thanks(handed, GameState.progression.hunted)])
 		GameState.questing.thanked = handed["id"]
 	elif not word.is_empty():
 		word["heard"].call()

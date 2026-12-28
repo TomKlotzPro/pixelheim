@@ -37,6 +37,15 @@ static func by_id(quest_id: String) -> Dictionary:
 	return {}
 
 
+## What `quest`'s giver says as it's handed in: another line where the great foe
+## it points at is down already (its `hunted`: {the foe: the line}).
+static func thanks(quest: Dictionary, hunted: Array) -> String:
+	for named: String in quest.get("hunted", {}):
+		if named in hunted:
+			return quest["hunted"][named]
+	return quest["completed"]
+
+
 ## A giver's quests, in the web's order (questsFor): those they offer and
 ## take back. One carried to someone else (PIX-253: Maren's letters) is
 ## neither offered in talk nor handed back to its giver, so it isn't here.

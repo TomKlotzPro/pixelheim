@@ -10513,7 +10513,7 @@ msgid "(He settles down on his gold, every piece of it. For once he isn't counti
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
+msgid "(Rimefang slumps round the lantern on its horn. It isn't growling. Its teeth are chattering.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -13853,6 +13853,10 @@ msgid "Press {key:journal} to open your journal."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Push a cart with {key:interact} and it flattens whoever is on its rail. You too."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Roll just as a blow lands: your next blow hits much harder."
 msgstr ""
 
@@ -13862,6 +13866,10 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
 msgstr ""
 
 #: assets/data/hints.json
@@ -19069,6 +19077,10 @@ msgid "Good. Now - you didn't climb up here for wolves. You want Liane's observa
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Good. That leaves one thing up there with teeth, and it's asleep round your candle."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Grave moss brought"
 msgstr ""
 
@@ -19410,6 +19422,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Knight"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Lantern brought up"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19930,10 +19946,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Right. Beams can come from somewhere else. I knocked, you know. A small voice said \"Not today, thank you.\""
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Rimefang laid low"
 msgstr ""
 
 #: assets/data/progression.json
@@ -20673,6 +20685,10 @@ msgid "The yard's quiet. First time in years. Now the keep: its door goes down t
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The yard's quiet. First time in years. So are the cellars, since he heard you out. Fifty years late off his watch, and I'd wager he saluted."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Then I'll write back, and leave it in the oak. Whoever he is, he's hopeless, and I like him."
 msgstr ""
 
@@ -20693,7 +20709,7 @@ msgid "There's a frost lily out on the frozen lake. Linnea has tried four times,
 msgstr ""
 
 #: assets/data/progression.json
-msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them."
+msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge and face the water. One catch and the rest turn shy, so stretch your legs in between. Icefin, three of them."
 msgstr ""
 
 #: assets/data/progression.json
@@ -20717,6 +20733,10 @@ msgid "They say a thing called the Tidecaller nests in the sea cave under the he
 msgstr ""
 
 #: assets/data/progression.json
+msgid "They say a thing in the sea cave kept whatever the sea brought in, Tam's things and all. Kept, they say. Nobody's heard it since you went down there."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "They took from everybody, the kings. A cup here, a bell there. If it turns up in the post, take it home. It's waited long enough."
 msgstr ""
 
@@ -20730,6 +20750,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "They're at rest. I heard the bell, though there's been no bell here for forty years."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
 msgstr ""
 
 #: assets/data/progression.json
@@ -26389,10 +26413,6 @@ msgid "Mastery: %s. +%d%% damage against %s."
 msgstr ""
 
 #: scripts/state/spoils.gd
-msgid "Nothing's biting here yet. Try again in a while, or somewhere else."
-msgstr ""
-
-#: scripts/state/spoils.gd
 msgid "Press {key:stats} for your stats and {key:skills} for your skills."
 msgstr ""
 
@@ -26402,6 +26422,10 @@ msgstr ""
 
 #: scripts/state/spoils.gd
 msgid "The chest bares its teeth - a mimic!"
+msgstr ""
+
+#: scripts/state/spoils.gd
+msgid "They've gone quiet here. Stretch your legs, or try other water: they'll bite again at %02d:%02d."
 msgstr ""
 
 #: scripts/state/spoils.gd

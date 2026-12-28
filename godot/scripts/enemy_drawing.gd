@@ -570,14 +570,8 @@ func _weigh() -> void:
 	aura.range_item_cull_mask = Lights.FLOOR
 	aura.set_meta("pulse", true)
 	foe.add_child(aura)
-	# And a light of that colour on its own body alone (Lights.OWN), in the
-	# dark (PIX-606: side on in the Blackseam's dark the Seam Warden's black
-	# armour was a smear beside a hero who showed plainly; standing in its
-	# own glow it reads from every side). Steady, its whole body in its
-	# middle: the breath is the floor's.
-	limelight = Lights.make(foe.rest_at, Figures.frame_size(foe.art) * LIMELIGHT_REACH, aura_color(foe.fighter), LIMELIGHT_ENERGY)
-	limelight.range_item_cull_mask = Lights.OWN
-	foe.sprite.light_mask |= Lights.OWN
+	limelight = _own_light(foe.sprite, foe.art, foe.fighter)
+	limelight.position = foe.rest_at
 	foe.add_child(limelight)
 	if FigureArt.about(foe.art["sheet"]).has("lamp"):
 		lamp = Lights.make(Vector2.ZERO, LAMP_REACH, Color.WHITE, 0.0, true)
@@ -585,6 +579,18 @@ func _weigh() -> void:
 		foe.sprite.frame_changed.connect(_carry_lamp)
 		foe.sprite.animation_changed.connect(_carry_lamp)
 		_carry_lamp()
+
+
+## A light of a boss's colour on its own body alone (Lights.OWN), in the
+## dark (PIX-606: side on in the Blackseam's dark the Seam Warden's black
+## armour was a smear beside a hero who showed plainly; standing in its
+## own glow it reads from every side). Steady, its whole body in its
+## middle: the breath is the floor's.
+static func _own_light(sprite: CanvasItem, art: Dictionary, fighter: Dictionary) -> PointLight2D:
+	var light := Lights.make(Vector2.ZERO, Figures.frame_size(art) * LIMELIGHT_REACH, aura_color(fighter), LIMELIGHT_ENERGY)
+	light.range_item_cull_mask = Lights.OWN
+	sprite.light_mask |= Lights.OWN
+	return light
 
 
 ## Its lamp's light where the picture shown holds the lamp.
@@ -907,9 +913,11 @@ func sleep(on: bool) -> void:
 
 ## A named foe asleep for good in its room (the Hollow King on his gold,
 ## Rimefang round its candle): the `lies`th picture of its fall, still, its
-## feet where it is put.
+## feet where it is put, in the light it fought in: without, the white wyrm
+## lay down a brown boulder.
 static func sleeper(named_id: String, faces: String, lies: int, sheet := "") -> AnimatedSprite2D:
-	var art := Figures.fighter(Hunts.fighter(named_id))
+	var fighter := Hunts.fighter(named_id)
+	var art := Figures.fighter(fighter)
 	if sheet != "":
 		art = art.merged({"sheet": sheet}, true)
 	var asleep := AnimatedSprite2D.new()
@@ -918,6 +926,9 @@ static func sleeper(named_id: String, faces: String, lies: int, sheet := "") -> 
 	asleep.animation = "death_" + faces
 	asleep.frame = lies
 	shine_on(asleep, FigureArt.lit(art))
+	var light := _own_light(asleep, art, fighter)
+	light.position = asleep.offset
+	asleep.add_child(light)
 	return asleep
 
 

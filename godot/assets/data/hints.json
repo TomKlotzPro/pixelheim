@@ -35,5 +35,9 @@
   },
   "deed": {"text": "A business you own pays rent daily, and you pay a tenth less there."},
   "bank": {"text": "Banked gold earns a little daily and is safe when you fall."},
-  "lantern": {"text": "Dark out? Odo sells lanterns: carry one and it lights your way."}
+  "lantern": {"text": "Dark out? Odo sells lanterns: carry one and it lights your way."},
+  "cart": {
+    "text": "Push a cart with {key:interact} and it flattens whoever is on its rail. You too.",
+    "touch": "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
+  }
 }

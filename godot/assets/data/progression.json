@@ -463,7 +463,10 @@
       "objective": {"kind": "kill", "monsterId": "pirate", "count": 3, "label": "Smugglers taught manners"},
       "reward": {"gold": 40, "xp": 10},
       "accepted": "Drive off three smugglers and the rest will talk. They always do.",
-      "completed": "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe."
+      "completed": "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe.",
+      "hunted": {
+        "tidecaller": "They say a thing in the sea cave kept whatever the sea brought in, Tam's things and all. Kept, they say. Nobody's heard it since you went down there."
+      }
     },
     {
       "id": "wenna_tidecaller",
@@ -569,7 +572,10 @@
       "objective": {"kind": "kill", "monsterId": "goblin_digger", "count": 4, "label": "Goblin diggers driven off"},
       "reward": {"gold": 60, "xp": 20},
       "accepted": "Four of the diggers, and the crew can get out. The shaft mouth's at the north end of the valley.",
-      "completed": "They're out - dusty, hungry, alive. And they say the deep seam is open again, and something is guarding it."
+      "completed": "They're out - dusty, hungry, alive. And they say the deep seam is open again, and something is guarding it.",
+      "hunted": {
+        "seam_warden": "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
+      }
     },
     {
       "id": "garrick_seam",
@@ -615,7 +621,10 @@
       "objective": {"kind": "kill", "monsterId": "turncoat", "count": 5, "label": "Turncoats driven out"},
       "reward": {"gold": 90, "xp": 40},
       "accepted": "Five of the red cloaks, and the yard's ours again. The gate's round the south side - or climb a breach, if you're nimble.",
-      "completed": "The yard's quiet. First time in years. Now the keep: its door goes down to the cellars, and something down there won't let anyone near the captain's hall."
+      "completed": "The yard's quiet. First time in years. Now the keep: its door goes down to the cellars, and something down there won't let anyone near the captain's hall.",
+      "hunted": {
+        "hollow_captain": "The yard's quiet. First time in years. So are the cellars, since he heard you out. Fifty years late off his watch, and I'd wager he saluted."
+      }
     },
     {
       "id": "ulla_captain",
@@ -699,14 +708,15 @@
       "objective": {"kind": "kill", "monsterId": "frost_wolf", "count": 4, "label": "Frost wolves driven off"},
       "reward": {"gold": 90, "xp": 40},
       "accepted": "Four of the wolves, and the caravan can breathe again. They den west of the lake.",
-      "completed": "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in."
+      "completed": "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in.",
+      "hunted": {"rimefang": "Good. That leaves one thing up there with teeth, and it's asleep round your candle."}
     },
     {
       "id": "aske_rimefang",
       "giver": "frost_aske",
       "name": "Liane's Lantern",
       "brief": "Something white sleeps on Liane's lantern under the observatory.",
-      "objective": {"kind": "hunt", "named": "rimefang", "count": 1, "label": "Rimefang laid low"},
+      "objective": {"kind": "hunt", "named": "rimefang", "count": 1, "label": "Lantern brought up"},
       "reward": {"gold": 200, "xp": 80},
       "accepted": "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Mind the cold it breathes.",
       "completed": "Her lantern. She said she'd blow it out herself when they all came home. Take it up the mountain, courier. Let it see the way she went."
@@ -739,7 +749,7 @@
       "brief": "Someone has to fish for the caravan's supper.",
       "objective": {"kind": "deliver", "itemId": "icefin", "count": 3, "label": "Icefin caught"},
       "reward": {"gold": 50, "xp": 20},
-      "accepted": "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them.",
+      "accepted": "There's a hole cut in the lake ice, out past the middle. Stand at its edge and face the water. One catch and the rest turn shy, so stretch your legs in between. Icefin, three of them.",
       "completed": "Supper! Real supper. Gunnar will stop complaining for a whole hour."
     },
     {

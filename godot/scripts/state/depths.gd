@@ -503,8 +503,9 @@ static func way_out_cell(map: MapData, fell: Vector2i, avoid := NOWHERE) -> Vect
 
 
 ## A way out opened at `cell` (way_out_cell): a stair up, straight out to
-## the dungeon's way in as the shortcut is. Only for this visit: the floor
-## is laid afresh on the next, its door in the rock standing open.
+## the dungeon's way in as the shortcut is. Where the boss fell on the visit
+## it falls, by its lair on every later one (World.load_map): it was gone for
+## whoever went a floor up and came back.
 static func open_way_out(map: MapData, cell: Vector2i) -> void:
 	var door := shortcut_on(map.id)
 	if door.is_empty() or cell == NOWHERE:

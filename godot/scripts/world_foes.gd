@@ -847,8 +847,10 @@ func on_enemy_died(enemy: Node) -> void:
 		var epic := rarity == "epic"
 		if rarity != "common":
 			Sound.play("rare_drop" if epic else "loot_drop")
-	if cleared != "":
-		# About this map's pack: never said after a fall in the inn (PIX-634).
+	if cleared != "" and boss_hunting() == null:
+		# About this map's pack: never said after a fall in the inn (PIX-634),
+		# nor of one that fell in a great foe's fight: it waited for its end, and
+		# came under « Warm at last » as if another Rimefang were on its way.
 		world.messages.log_lines([Text.t("Pack scattered: another comes after a long walk or a night's rest.")], true, true)
 
 
@@ -857,7 +859,8 @@ func on_enemy_died(enemy: Node) -> void:
 ## what it says plays out (combat.json's `yields`: the line read to him,
 ## Oskar's shield given up); then it's paid as a fall is - its keepsake,
 ## its named hunt and the main quest's step, the dungeon's shortcut, the
-## settlers it brings home - a card names the moment, and it lies down.
+## settlers it brings home - a card names the moment, and it lies down. Nobody
+## was slain: no slayer's edge for it, and no kill in the bestiary.
 func stood_down(enemy: Node) -> void:
 	# The Night of Bells' dragon stands down at dawn (PIX-253 step 9): the
 	# night plays what comes of it - the dawn, the collar, the day.
@@ -884,8 +887,8 @@ func stood_down(enemy: Node) -> void:
 		stood += 1
 		if said.has("seen"):
 			GameState.mark_seen(String(said["seen"]))
+		foe.fighter["spared"] = true
 		on_enemy_died(foe)
-		GameState.spoils.slay_boss()
 		world.hud.cards.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))
 		world.messages.make_way()
 		Sound.play("stood_down")

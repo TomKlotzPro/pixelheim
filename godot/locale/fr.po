@@ -10513,8 +10513,8 @@ msgid "(He settles down on his gold, every piece of it. For once he isn't counti
 msgstr "(Il s'installe sur son or, jusqu'à la dernière pièce. Pour une fois, il ne compte pas. Il ronfle.)"
 
 #: assets/data/combat.json
-msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
-msgstr "(Crocgivre s'affaisse autour de la lanterne. Ce n'est pas un grondement. Ce sont ses dents qui claquent.)"
+msgid "(Rimefang slumps round the lantern on its horn. It isn't growling. Its teeth are chattering.)"
+msgstr "(Crocgivre s'affaisse autour de la lanterne pendue à sa corne. Ce n'est pas un grondement. Ce sont ses dents qui claquent.)"
 
 #: assets/data/combat.json
 msgid "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)"
@@ -13853,6 +13853,10 @@ msgid "Press {key:journal} to open your journal."
 msgstr "Appuyez sur {key:journal} pour ouvrir votre journal."
 
 #: assets/data/hints.json
+msgid "Push a cart with {key:interact} and it flattens whoever is on its rail. You too."
+msgstr "Poussez un wagonnet avec {key:interact} : il renverse tout sur ses rails. Vous aussi."
+
+#: assets/data/hints.json
 msgid "Roll just as a blow lands: your next blow hits much harder."
 msgstr "Une roulade juste sous le coup : votre prochaine frappe fera bien plus mal."
 
@@ -13863,6 +13867,10 @@ msgstr "Frappez trois fois de suite : le troisième coup est le plus fort."
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
 msgstr "Touchez la flèche pour rouler hors de portée."
+
+#: assets/data/hints.json
+msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
+msgstr "Touchez la main pour pousser un wagonnet : il renverse tout. Vous aussi."
 
 #: assets/data/hints.json
 msgid "The sea comes and goes here: wait a little and the way opens."
@@ -19069,6 +19077,10 @@ msgid "Good. Now - you didn't climb up here for wolves. You want Liane's observa
 msgstr "Bien. Maintenant - ce ne sont pas les loups qui vous ont fait monter jusqu'ici. Vous cherchez l'observatoire de Liane. Le chemin vers la Grotte de glace passe par sa porte, et quelque chose s'y est installé."
 
 #: assets/data/progression.json
+msgid "Good. That leaves one thing up there with teeth, and it's asleep round your candle."
+msgstr "Bien. Il ne reste là-haut qu'une bête avec des crocs, et elle dort autour de votre bougie."
+
+#: assets/data/progression.json
 msgid "Grave moss brought"
 msgstr "Mousse des tombes apportée"
 
@@ -19411,6 +19423,10 @@ msgstr "Tuez-moi une wyverne et racontez-moi comment ça s'est passé. En détai
 #: assets/data/progression.json
 msgid "Knight"
 msgstr "Chevalier"
+
+#: assets/data/progression.json
+msgid "Lantern brought up"
+msgstr "Lanterne remontée"
 
 #: assets/data/progression.json
 msgid "Last spring we had none. Something moved into the deep seam, right on top of the ingot the five of them stamped and forgot. He's alive, courier. Or he was in spring."
@@ -19931,10 +19947,6 @@ msgstr "Rendu"
 #: assets/data/progression.json
 msgid "Right. Beams can come from somewhere else. I knocked, you know. A small voice said \"Not today, thank you.\""
 msgstr "Bon. Les poutres viendront d'ailleurs. J'ai frappé, vous savez. Une petite voix a répondu « Pas aujourd'hui, merci. »"
-
-#: assets/data/progression.json
-msgid "Rimefang laid low"
-msgstr "Crocgivre terrassé"
 
 #: assets/data/progression.json
 msgid "Rolls beautifully downhill. I always said so. Nobody listened."
@@ -20673,6 +20685,10 @@ msgid "The yard's quiet. First time in years. Now the keep: its door goes down t
 msgstr "La cour est calme. Une première depuis des années. Maintenant, le donjon : sa porte descend vers les caves, et quelque chose, là-dessous, ne laisse personne approcher de la salle du capitaine."
 
 #: assets/data/progression.json
+msgid "The yard's quiet. First time in years. So are the cellars, since he heard you out. Fifty years late off his watch, and I'd wager he saluted."
+msgstr "La cour est calme. Une première depuis des années. Les caves aussi, depuis qu'il a accepté la relève. Avec cinquante ans de retard, et je parie qu'il a salué."
+
+#: assets/data/progression.json
 msgid "Then I'll write back, and leave it in the oak. Whoever he is, he's hopeless, and I like him."
 msgstr "Alors je vais lui répondre, et laisser ma lettre dans le chêne. Qui qu'il soit, il est désespérant, et il me plaît."
 
@@ -20693,8 +20709,8 @@ msgid "There's a frost lily out on the frozen lake. Linnea has tried four times,
 msgstr "Il y a un lys de givre au milieu du lac gelé. Linnea a essayé quatre fois, surtout sur le dos."
 
 #: assets/data/progression.json
-msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them."
-msgstr "Il y a un trou percé dans la glace du lac, au-delà du milieu. Tenez-vous au bord, face à l'eau, et prenez patience. Trois nageglaces, s'il vous plaît."
+msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge and face the water. One catch and the rest turn shy, so stretch your legs in between. Icefin, three of them."
+msgstr "Il y a un trou percé dans la glace du lac, au-delà du milieu. Tenez-vous au bord, face à l'eau. Une prise, et les autres se méfient : dégourdissez-vous les jambes entre deux. Trois nageglaces, s'il vous plaît."
 
 #: assets/data/progression.json
 msgid "There's my girl! Cross as ever. Thank you - the air's safe to breathe as long as she's singing."
@@ -20717,6 +20733,10 @@ msgid "They say a thing called the Tidecaller nests in the sea cave under the he
 msgstr "On dit qu'une créature appelée l'Appelle-Marée niche dans la grotte marine sous le cap, et garde ce que la mer apporte. Les affaires de Tam aussi, peut-être."
 
 #: assets/data/progression.json
+msgid "They say a thing in the sea cave kept whatever the sea brought in, Tam's things and all. Kept, they say. Nobody's heard it since you went down there."
+msgstr "On dit qu'une créature, dans la grotte marine, gardait tout ce que la mer apportait, les affaires de Tam comprises. Gardait, qu'ils disent. Plus personne ne l'a entendue depuis votre passage."
+
+#: assets/data/progression.json
 msgid "They took from everybody, the kings. A cup here, a bell there. If it turns up in the post, take it home. It's waited long enough."
 msgstr "Ils ont pris à tout le monde, les rois. Une coupe ici, une cloche là. Si ça arrive au courrier, rapportez-le. Ça a assez attendu."
 
@@ -20731,6 +20751,10 @@ msgstr "Ils l'ont lavée ? …Lavée ? …Merci."
 #: assets/data/progression.json
 msgid "They're at rest. I heard the bell, though there's been no bell here for forty years."
 msgstr "Ils reposent en paix. J'ai entendu la cloche, alors qu'il n'y a plus de cloche ici depuis quarante ans."
+
+#: assets/data/progression.json
+msgid "They're out - dusty, hungry, alive. All week they'd lain listening to something walk about in the deep seam. Then, they say, it stopped. That'd be you."
+msgstr "Ils sont sortis : poussiéreux, affamés, vivants. Toute la semaine, ils ont écouté quelque chose marcher dans le filon profond. Et puis plus rien, ils disent. Ça, c'était vous."
 
 #: assets/data/progression.json
 msgid "They're out - dusty, hungry, alive. And they say the deep seam is open again, and something is guarding it."
@@ -26389,10 +26413,6 @@ msgid "Mastery: %s. +%d%% damage against %s."
 msgstr "Maîtrise : %s. +%d %% de dégâts (%s)."
 
 #: scripts/state/spoils.gd
-msgid "Nothing's biting here yet. Try again in a while, or somewhere else."
-msgstr "Ça ne mord pas encore ici. Réessayez dans un moment, ou ailleurs."
-
-#: scripts/state/spoils.gd
 msgid "Press {key:stats} for your stats and {key:skills} for your skills."
 msgstr "Appuyez sur {key:stats} pour vos stats et sur {key:skills} pour vos compétences."
 
@@ -26403,6 +26423,10 @@ msgstr "La prime pour %s vous revient : +%d or."
 #: scripts/state/spoils.gd
 msgid "The chest bares its teeth - a mimic!"
 msgstr "Le coffre montre les dents - c'est une mimique !"
+
+#: scripts/state/spoils.gd
+msgid "They've gone quiet here. Stretch your legs, or try other water: they'll bite again at %02d:%02d."
+msgstr "Ça ne mord plus ici. Dégourdissez-vous les jambes, ou essayez ailleurs : ça reviendra à %02d:%02d."
 
 #: scripts/state/spoils.gd
 msgid "Too heavy to carry. Lighten the pack and come back."

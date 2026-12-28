@@ -22,6 +22,13 @@ func step_carts(h: Harness) -> void:
 			await h.get_tree().physics_frame
 
 
+## The first cart the hero comes by: what a push does, said once (HudHints).
+func every_second(world: World) -> void:
+	var carts := of(world.view)
+	if carts != null and carts.near(world.player_cell):
+		world.hud.hint("cart")
+
+
 ## The carts on `view`'s floor, null where there are none.
 static func of(view: MapView) -> MineCarts:
 	return view.dungeon_objects.get_node_or_null("mine_carts") as MineCarts if view != null and is_instance_valid(view.dungeon_objects) else null
@@ -43,6 +50,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	var cart: MineCarts.Cart = carts.standing(cell) if carts != null else null
 	if cart == null:
 		return false
+	world.hud.hints.hint_learnt("cart")
 	carts.send(cart)
 	return true
 

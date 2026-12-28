@@ -342,12 +342,18 @@ def tusk():
     return framed(c)
 
 
-def letter():
-    """Not every courier got through."""
-    c = Cel(20, 16)
-    c.fill(poly(c.h, c.w, [(3, 5), (15, 2), (17, 10), (5, 13)]), 'hoar', 2)
-    c.line(3, 5, 11, 8, C('hoar', 0)); c.line(15, 2, 11, 8, C('hoar', 0)); c.line(5, 13, 17, 10, C('hoar', 0)); c.line(3, 5, 15, 2, C('hoar', 3))
-    c.rect(10, 7, 12, 9, C('red', 1)); c.rect(10, 7, 11, 8, C('red', 2)); c.dot(10, 7, C('red', 3))
+def goose():
+    """It stayed a day too long."""
+    c = Cel(34, 26)
+    far = [(15, 13), (17, 8), (22, 3), (25, 2), (24, 6), (21, 11), (20, 14)]  # the wing beyond it, up
+    c.fill(poly(c.h, c.w, far), 'hoar', 1)
+    c.fill(poly(c.h, c.w, [(11, 13), (17, 11), (24, 12), (31, 14), (27, 16), (21, 18), (14, 17)]), 'hoar', 1)  # its body, to the tail
+    stroke(c, spline((12, 14), (8, 13), (5, 10), (3, 9)), C('hoar', 1), (4, 2))  # its neck, held out before it
+    c.rect(3, 7, 5, 7, C('hoar', 2)); c.rect(2, 8, 5, 9, C('hoar', 2)); c.rect(0, 9, 1, 9, C('hoar', 1)); c.dot(1, 8, C('hoar', 1)); c.dot(3, 8, C('hoar', 1))  # its head and beak
+    c.fill(poly(c.h, c.w, [(14, 14), (21, 13), (24, 17), (23, 23), (20, 24), (17, 20)]), 'hoar', 2)  # the near wing, down
+    for x0, y0, x1, y1 in ((17, 16, 21, 23), (19, 15, 23, 21)):
+        c.line(x0, y0, x1, y1, C('hoar', 1))
+    c.line(12, 12, 20, 11, C('hoar', 2))
     m = grow(c.a) & ~c.a
     m[[0, -1]] = False; m[:, [0, -1]] = False
     c.fill(m, 'floe', 1)
@@ -395,7 +401,7 @@ def framed(cel):
 
 
 # the great thing first
-CAUGHT = {'sea': (whale, ammonite, anchor, fish, jar), 'crypt': (grave, urn, bones, helm), 'mine': (wyrm, geode, fern, pick), 'ice': (ship, shoal, bubbles, tusk, letter), 'vault': (king, hoard, crown, mallet)}
+CAUGHT = {'sea': (whale, ammonite, anchor, fish, jar), 'crypt': (grave, urn, bones, helm), 'mine': (wyrm, geode, fern, pick), 'ice': (ship, shoal, bubbles, tusk, goose), 'vault': (king, hoard, crown, mallet)}
 
 
 def caught(look):

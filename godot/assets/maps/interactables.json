@@ -248,8 +248,8 @@
     {
       "id": "icecave_boots",
       "mapId": "icecave_lake",
-      "x": 30,
-      "y": 23,
+      "x": 29,
+      "y": 8,
       "look": "chest",
       "loot": {
         "kind": "gear",
