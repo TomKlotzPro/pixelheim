@@ -295,3 +295,13 @@ func test_the_dog_and_cat_match_the_farm_animals() -> void:
 			for i in frames.get_frame_count(anim):
 				var image := frames.get_frame_texture(anim, i).get_image()
 				assert_true(Rect2i(Vector2i.ZERO, image.get_size()).encloses(image.get_used_rect().grow(1)), "%s %s frame %d: room round it" % [id, anim, i])
+
+
+## An elite is warmer than its kind, but a leader drawn as one keeps its own
+## colours: tinted, the white wolves' was beige.
+func test_a_leader_keeps_its_own_colours() -> void:
+	for kind: String in ["orc", "frost_wolf"]:
+		var foe := Enemy.new()
+		foe.setup(Bestiary.spawn(kind, true), Vector2.ZERO, "")
+		add_child_autofree(foe)
+		assert_eq(foe.sprite.self_modulate, Enemy.ELITE_TINT if kind == "orc" else Color.WHITE, kind)

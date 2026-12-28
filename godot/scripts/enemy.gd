@@ -192,8 +192,8 @@ func _ready() -> void:
 		named = Hunts.named(fighter["named"])
 		of_the_wilds = Hunts.of_the_wilds(fighter["named"])
 		hall = Hunts.hall(named)
-	elif fighter["elite"]:
-		sprite.self_modulate = ELITE_TINT
+	elif fighter["elite"] and not String(art["sheet"]).ends_with("_leader"):
+		sprite.self_modulate = ELITE_TINT  # one with a leader's look of its own is told by that
 	sprite.position = Vector2(0, Figures.lift(art))
 	feet = Figures.feet(art)
 	rest_scale = sprite.scale
