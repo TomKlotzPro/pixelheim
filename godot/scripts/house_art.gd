@@ -190,6 +190,7 @@ static func raise(view: MapView, house: Dictionary) -> void:
 		_sink(root, house["sunk"])
 		if not empty:
 			glaze(view, root, house["piece"], [], false, house["sunk"])
+		_wind_clock(root, house["piece"], at)
 		return
 	var door := door_of(house)
 	# Flat stones before it, where no street is paved.
@@ -209,6 +210,13 @@ static func raise(view: MapView, house: Dictionary) -> void:
 	# The village's, seen past its gate, have their boards and no nameplate.
 	if ShopSign.BOARDS.has(house.get("board", "")):
 		_hang(root, house, house["board"])
+	_wind_clock(root, house["piece"], at)
+
+
+## The hands of `piece`'s clock, if it has one, over its lit face.
+static func _wind_clock(root: Node2D, piece: String, at: Vector2) -> void:
+	if about(piece).has("clock"):
+		root.add_child(ClockHands.make(point(piece, at, about(piece)["clock"]) - root.position))
 
 
 ## The board `label` hung on `house`, standing on `root`.

@@ -221,10 +221,10 @@ CLOCK = '''
 ....ggggg....
 ..ggwwkwwgg..
 .gwwwwwwwwwg.
-.gwwwwwkwwwg.
-gwwwwwwkwwwwg
-gwwwwwwkwwwwg
-gkwwkkkkwwwkg
+.gwwwwwwwwwg.
+gwwwwwwwwwwwg
+gwwwwwwwwwwwg
+gkwwwwwwwwwkg
 gwwwwwwwwwwwg
 gwwwwwwwwwwWg
 .gwwwwwwwwWg.
@@ -340,7 +340,7 @@ def hall():
         c.map(x, 104, PENNANT, {'T': C('timber', 2), 'R': C('red', 3), 'r': C('red', 2), 'X': C('red', 1), 'y': C('flame', 2), 'w': C('flame', 3)})
         sway.append([x, 105, 8, 13])
     c.outline(); rooted(c, p.y, int(c.a.sum()), d)
-    return c, p.facts(d, [], lamp, sway=sway)
+    return c, p.facts(d, [], lamp, sway=sway, clock=[cx, 47])  # its hands turn in the game (clock_hands.gd)
 
 
 ANVIL = '''

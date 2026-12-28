@@ -35,6 +35,10 @@ const DRIFT := 4
 ## A loose raft's slant: a pixel up or down for so many across. How often it
 ## swings, askew or straight again, before it goes: odd, so it goes askew.
 const LEAN := 6.0
+## The two ropes that hold its boards together, this far in from its ends.
+const LASHED := 4
+const ROPE := Color("c9a977")
+const ROPE_SHADE := Color("7d5b3c")
 const SWINGS := 5
 
 var view: MapView
@@ -296,6 +300,21 @@ func _draw() -> void:
 				var at := Vector2(cell * MapView.TILE) + Vector2(x, 0)
 				var lean := roundf((at.x + BOARD / 2.0 - float(raft["middle"])) / LEAN * _lies.y)
 				draw_texture_rect_region(PunyTerrain.DECKS, Rect2(at + off + Vector2(0, lean), size), Rect2(cut + Vector2(x, 0), size))
+		_lash(cells, float(raft["middle"]), off)
+
+
+## Rope round a raft's boards near both ends, a turn over each: a raft, not a
+## bridge somebody left short of its banks.
+func _lash(cells: Array[Vector2i], middle: float, off: Vector2) -> void:
+	var over := Rect2(Vector2(cells[0]), Vector2.ONE)
+	for cell in cells:
+		over = over.merge(Rect2(Vector2(cell), Vector2.ONE))
+	over = Rect2(over.position * MapView.TILE, over.size * MapView.TILE)
+	for x: float in [over.position.x + LASHED, over.end.x - LASHED - 2.0]:
+		var lean := roundf((x + 1.0 - middle) / LEAN * _lies.y)
+		for y in range(1, int(over.size.y) - 1):
+			var twist := y % 3 == 2
+			draw_rect(Rect2(Vector2(x, over.position.y + y + lean) + off, Vector2(2, 1)), ROPE_SHADE if twist else ROPE)
 
 
 ## Whoever stands where the sea is shut is washed to the bank; as it turns

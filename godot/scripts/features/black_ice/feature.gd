@@ -12,12 +12,6 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"under_ice": UnderIceLayer.new()}
 
 
-func field_under(report: HarnessReport) -> String:
-	var view := report.world.view
-	var under := view.dungeon_objects.get_node_or_null("under_ice") as UnderIce if view != null and is_instance_valid(view.dungeon_objects) else null
-	return under.describe() if under != null else ""
-
-
 func field_glasshall(report: HarnessReport) -> String:
 	var view := report.world.view
 	var hall := view.dungeon_objects.get_parent().get_node_or_null("boss_room/glass_hall") as GlassHall if view != null and is_instance_valid(view.dungeon_objects) else null
@@ -58,6 +52,12 @@ func field_struck(report: HarnessReport) -> String:
 
 func field_thrown(report: HarnessReport) -> String:
 	return report.noted("thrown")
+
+
+func field_under(report: HarnessReport) -> String:
+	var view := report.world.view
+	var under := view.dungeon_objects.get_node_or_null("under_ice") as UnderIce if view != null and is_instance_valid(view.dungeon_objects) else null
+	return under.describe() if under != null else ""
 
 
 ## `--stand-still 20`: the hero stands still on that many spots of the floor's
