@@ -84,13 +84,21 @@ def rampart(p, x0, x1, back=False):
         p.put({(x, y - h)}, STONE[0 if t < .55 or back else 1]);
         if x % 4 < 2: p.put({(x, y - h - 1)}, STONE[1 if back else min(3, int(1 + t * 2))])
         if not back: p.put({(x, y + 1)}, FIELD[5])
-def bell_tower(p, x, y):
-    """The thing you find the town by."""
-    w = 11; h = 31
+def scaffold(p, x, y, w, h):
+    """Poles on either side of what the masons are at, planks across, and the jib that lifts their stone."""
+    for a in (x - 2, x + w + 1): p.put(box(a, y - h - 4, 1, h + 5), WOOD[2])
+    for j in range(5, h + 4, 7): p.put(box(x - 3, y - j, w + 6, 1), WOOD[1]); p.put(box(x - 2, y - j + 1, w + 4, 1), WOOD[3], p.px.keys())
+    p.put(stroke([(x + w + 1, y - h - 4), (x + w + 7, y - h - 9)]), WOOD[2]); p.put(box(x + w + 7, y - h - 9, 1, 6), WOOD[3]); p.put(box(x + w + 6, y - h - 3, 3, 2), STONE[0])
+def bell_tower(p, x, y, h=31):
+    """The thing you find the town by. Under 31 the masons are still at it, `h` high so far."""
+    w = 11
     for i in range(w): p.put(box(x + i, y - h + 1, 1, h), WALL[0 if i < 3 else 1 if i < 7 else 2])
     p.put(box(x + w - 1, y - h + 1, 1, h), WALL[3]); p.put(box(x - 1, y - h, w + 2, 1), STONE[3]); p.put(box(x, y - h + 1, 5, 1), STONE[1])
-    for j in (12, 22): p.put(box(x, y - j, w, 1), STONE[2]); p.put(box(x, y - j, 4, 1), WALL[0])
-    for i, j in ((3, 17), (7, 9), (4, 5)): pane(p, x + i, y - j)
+    for j in (12, 22):
+        if j < h: p.put(box(x, y - j, w, 1), STONE[2]); p.put(box(x, y - j, 4, 1), WALL[0])
+    for i, j in ((3, 17), (7, 9), (4, 5)):
+        if j < h - 2: pane(p, x + i, y - j)
+    if h < 31: return scaffold(p, x, y, w, h)
     p.put(box(x + 4, y - 27, 4, 4), STONE[1]); p.put({(x + 5, y - 26), (x + 6, y - 26), (x + 5, y - 25), (x + 6, y - 25)}, WALL[0]); p.put({(x + 5, y - 26), (x + 6, y - 25)}, WALL[4])  # the clock
     b = y - h - 1
     for i in range(w): p.put(box(x + i, b - 8, 1, 9), WALL[0 if i < 2 else 1 if i < 7 else 2])
@@ -101,7 +109,8 @@ def bell_tower(p, x, y):
         if j % 4 == 3: p.put({q for q in row if (q[0] + j) % 3 == 0}, SLATE[2])
     p.put(box(x + 5, b - 30, 1, 4), STONE[3]); p.put({(x + 4, b - 30), (x + 3, b - 31), (x + 5, b - 31), (x + 6, b - 30)}, FLOWER[1])
 
-def valley():
+def valley(age=4):
+    """`age`: how far the place has come since the fire, the title's 4 (tools/ledgers/halls.py paints the five)."""
     p = Layer(); LAMPS.clear(); SMOKE.clear()
     far = under([(196, 216), (203, 204), (204, 190), (211, 178), (207, 169), (216, 164), (232, 162), (258, 163), (300, 162), (350, 164), (400, 162), (450, 163), (500, 160), (560, 162)], 196, W, H); land = far | under([(0, 226), (40, 221), (90, 218), (140, 217), (176, 214), (200, 208)], 0, 202, H)
     p.tone(land, FIELD, lambda x, y: .5 + max(0, y - 162) * .042 + max(0, 230 - x) * .008 + (noise(x / 26, y / 3.4, 9) - .5) * 1.7); p.runs(land, 7)
@@ -132,12 +141,12 @@ def valley():
     for x, y, h in ((78, 264, 21), (71, 266, 16), (131, 261, 19), (138, 262, 14), (172, 259, 15), (206, 252, 18), (213, 253, 13)): fir(p, x, y, h, 4)  # and in front, so that one sees it is a wood
     for x, y, r, t in ((236, 178, 3, 2), (243, 183, 3.4, 2), (229, 172, 2.4, 2), (346, 172, 2.6, 2), (396, 186, 3, 2), (402, 189, 3.4, 2), (226, 206, 3.6, 2), (221, 213, 3, 3), (360, 196, 3.4, 2), (232, 240, 4.6, 3), (242, 244, 5, 3), (222, 240, 5, 3), (300, 248, 4.4, 3), (312, 247, 5, 3), (388, 200, 3, 2), (418, 202, 4, 3)): shade(p, x, y - 1, int(r * 4), 2, land - rv); crown(p, x, y, r, t, int(x))
     for x, y, h in ((355, 190, 11), (361, 189, 12), (368, 188, 11), (386, 187, 10), (446, 180, 9), (452, 179, 9)): shade(p, x + 1, y - 1, h + 6, 1, land - rv); poplar(p, x, y, h, 2)
-    farm = lambda x, y: (house(p, x, y, 8, 3, 4, ROOF, (5,), g=3), shade(p, x + 8, y - 1, 7, 2, land - rv)); farm(378, 181); farm(424, 171)
-    town(p); mist = {FIELD[i + 1]: MIST[i] for i in range(3)}
+    farm = lambda x, y: (house(p, x, y, 8, 3, 4, ROOF, (5,), g=3), shade(p, x + 8, y - 1, 7, 2, land - rv)); age > 1 and farm(378, 181); farm(424, 171)
+    town(p, age); mist = {FIELD[i + 1]: MIST[i] for i in range(3)}
     LAMPS[:] = [l for l in LAMPS if l[2] != 'w' or p.px[l[0], l[1]] == p.px[l[0], l[1] + 1] == WALL[4]]  # only the windows one can see
     SMOKE[:] = [q for q in SMOKE if p.px[q[0], q[1] + 1] == STONE[3]]
     for x, y in land:
-        if 163 < y < 236 and noise(x / 34, y / 2.2, 77) > .6 and p.px[x, y] in mist: p.px[x, y] = mist[p.px[x, y]]
+        if 163 < y < 236 and noise(x / 34, y / 2.2, 77) > (.6 if age == 4 else .78) and p.px[x, y] in mist: p.px[x, y] = mist[p.px[x, y]]
     return p
 
 def stall(p, x, y, c):
@@ -146,28 +155,73 @@ def stall(p, x, y, c):
 def folk(p, x, y, coat): p.put({(x, y - 3)}, WGLOW[0]); p.put({(x, y - 2), (x, y - 1), (x + 1, y - 1)}, coat); p.put({(x, y)}, INKC[0])
 def sheep(p, x, y): p.put({(x, y), (x + 1, y), (x + 2, y), (x, y - 1), (x + 1, y - 1), (x + 2, y - 1)}, WALL[0]); p.put({(x + 2, y)}, WALL[2]); p.put({(x - 1, y - 1)}, INKC[0]); p.put({(x + 3, y + 1), (x + 4, y + 1), (x + 2, y + 1), (x + 1, y + 1)}, FIELD[5])
 
-def town(p):
-    """Every house put down by hand, every window somebody's."""
+def ruin(p, x, y, w, n):
+    """What the fire left of a house: one gable with its window, the hearth and its chimney, a low wall between, and a few coals."""
+    side = n % 2; high = lambda i: (4 + (6 - abs(i - 3) * 2 if i < 6 else 0) - (rnd(i, n) > .7)) if i < 6 else 2 + (rnd(i, n) > .5) if i < w - 1 else 4
+    p.put(box(x - 1, y, w + 3, 2), FIELD[5])
+    for i in range(w):
+        a = x + (w - 1 - i if side else i); h = high(i); p.put(box(a, y - h + 1, 1, h), WALL[(1 if side else 0) if i < 3 else 1 if i < 6 else 2]); p.put({(a, y - h)}, WALL[4])
+    a = x + (w - 4 if side else 3); p.put(box(a, y - 4, 1, 2), WALL[4]); c = x + (1 if side else w - 5); h = 9 + n % 4
+    for i in range(3): p.put(box(c + i, y - h + 1, 1, h), STONE[1 + i])
+    p.put(box(c - 1, y - h, 5, 1), STONE[3]); p.put(stroke([(x + w * .3, y - 5, 1), (x + w * .8, y - 1, 1)]), WALL[4])
+    m = x + w // 2; p.put({(m, y), (m + 1, y)}, LAVA[1]); p.put({(m + 2, y), (m - 1, y), (m + 1, y - 1)}, LAVA[2]); SMOKE.append((c + 1, y - h - 1))
+def tent(p, x, y, w, side):
+    """Canvas over a pole: its open end lit by the fire (`side` 1: at its right), its long side running off into the dark."""
+    k = w * .6; a, c = (x + w - k, x + w) if side > 0 else (x, x + k); m = (a + c) / 2; h = round(k * 1.02); back = m - side * (w - k)
+    p.put(poly((m, y - h), (back, y - h + 1), (back - side * k * .42, y), (m - side * k * .5, y + 1)), WALL[2]); p.put(stroke([(m, y - h, 1), (back, y - h + 1, 1)]), WALL[1])
+    p.put(poly((m, y - h), (c + .6, y + 1), (a - .6, y + 1)), WGLOW[0]); p.put(poly((m, y - h), (a - .6 if side > 0 else c + .6, y + 1), (m, y + 1)), WGLOW[1]); p.put(poly((m, y - h * .62), (m + 1.7, y + 1), (m - 1.7, y + 1)), WALL[4]); p.put({(math.floor(m), y - h - 1)}, WOOD[1])
+
+def broken(p, draw):
+    """The wall `draw` puts up, as the fire left it: stretches of it down, their stones gone from the top."""
+    was = dict(p.px); draw(); rows = {}
+    for (x, y), c in p.px.items():
+        if was.get((x, y)) != c: rows.setdefault(x, []).append(y)
+    for x, ys in rows.items():
+        for y in sorted(ys)[:max(0, round((noise(x / 6, 3, 78) - .4) * 15))]: p.px[x, y] = was[x, y]
+def camp(p):
+    """The first nights: tents round one fire, and everybody who stayed."""
+    for a, b, c in ((14, 5.6, 2), (10, 4, 1), (6, 2.4, 0)): p.put(oval(281.5, 205.6, a, b), POOL[c])
+    tent(p, 257, 205, 15, 1); tent(p, 291, 206, 15, -1); tent(p, 268, 198, 12, 1)
+    p.put(box(279, 207, 5, 1), INKC[0]); p.put(box(280, 204, 3, 3) | {(281, 203), (282, 203), (281, 202)}, LAVA[1]); p.put({(281, 206), (281, 205), (280, 206), (282, 206)}, LAVA[0]); lamp(281, 204, 'f')
+    for x, y, c in ((274, 206, SCARF[1]), (276, 209, SLATE[3]), (287, 209, FLOWER[3]), (289, 206, CAT[1])): folk(p, x, y, c)
+
+def town(p, age=4):
+    """Every house put down by hand, every window somebody's; `age`: only what stands by then."""
     inside = {(x, y) for x in range(C[0] - R[0], C[0] + R[0]) for y in range(170, 222) if ring(x, -1) <= y <= ring(x)}
-    rampart(p, C[0] - R[0] + 6, C[0] + R[0] - 6, True); p.put(inside, EARTH[2]); sq = oval(281, 204, 20, 7.6); p.put(sq, POOL[1]); p.put(oval(280, 203.4, 12, 4), POOL[0]); p.put({q for q in sq if (q[0], q[1] - 1) not in sq or (q[0] - 1, q[1]) not in sq}, POOL[2]); p.put({(x, y) for x, y in sq if (x + y * 3) % 11 == 0 and p.px[x, y] == POOL[1]}, POOL[2])
-    turret(p, 257, 186, 7, 12, 7, SLATE); turret(p, 309, 186, 7, 12, 7, SLATE)
-    house(p, 246, 188, 12, 4, 6, ROOF, (), g=4); dormer(p, 253, 181, ROOF); gabled(p, 262, 188, 10, 4, 6, SLATE, (2, 7), deep=3, high=2); house(p, 273, 189, 13, 4, 6, ROOF, (6, 9), chim=8); house(p, 298, 188, 12, 4, 6, ROOF, (), chim=8); dormer(p, 304, 181, ROOF); gabled(p, 312, 190, 10, 4, 6, SLATE, (2, 7), deep=3, high=2)
-    crown(p, 262, 197, 3.6, 2, 5); crown(p, 268, 196, 3, 2, 6)
-    gabled(p, 235, 199, 11, 5, 7, ROOF, (2, 8), deep=4, high=2); house(p, 247, 195, 13, 5, 7, SLATE, (6, 10), chim=8, near_light=1); stall(p, 266, 201, FLOWER[2]); stall(p, 275, 199, SLATE[1]); bell_tower(p, 285, 197)
-    house(p, 325, 198, 10, 4, 6, SLATE, (6,), g=3); house(p, 299, 197, 14, 5, 7, SLATE, (6, 11), chim=10, near_light=1); dormer(p, 307, 188, SLATE); gabled(p, 314, 200, 10, 5, 7, ROOF, (2, 7), deep=4, high=2)
-    house(p, 246, 206, 15, 5, 7, ROOF, (6, 9, 12), chim=10, near_light=1); gabled(p, 302, 208, 13, 6, 8, ROOF, (2, 10), door=5, deep=4, high=2, near_light=2)
-    p.put(oval(281, 205, 4.6, 2), STONE[1]); p.put(oval(281, 204.6, 3.2, 1.1), RIVER[2]); p.put(box(280, 200, 2, 4), STONE[2]); p.put({(280, 200), (279, 201), (282, 201)}, RIVER[0])
-    for x, y, c in ((270, 206, SCARF[1]), (274, 205, SLATE[2]), (287, 203, CAT[1]), (292, 206, SLATE[3]), (277, 208, FLOWER[3]), (288, 208, SCARF[2])): folk(p, x, y, c)
-    for x, y in ((264, 205), (272, 209), (290, 209), (298, 204), (281, 199)): p.put(box(x, y - 6, 1, 7), INKC[0]); p.put({(x - 1, y - 7), (x, y - 7), (x + 1, y - 7), (x, y - 8)}, INKC[0]); p.put({(x, y - 6), (x - 1, y - 6), (x + 1, y - 6)}, POOL[0]); lamp(x, y - 6, 'l')
-    rampart(p, C[0] - R[0], C[0] + R[0]); turret(p, 228, 206, 8, 15, 9, ROOF); turret(p, 253, 218, 8, 13, 8, ROOF, True); turret(p, 293, 220, 8, 13, 8, ROOF)
+    def plot(since, what, x, y, w, *a, top=None, **k):
+        """A house from the age it goes up; before that nothing, or what the fire left of it."""
+        if age >= since: what(p, x, y, w, *a, **k); top and dormer(p, *top)
+        elif age == 0 and since < 3: ruin(p, x, y, w, x)
+    wall = lambda *a: rampart(p, *a) if age else broken(p, lambda: rampart(p, *a))
+    wall(C[0] - R[0] + 6, C[0] + R[0] - 6, True); p.put(inside, EARTH[2])
+    if 0 < age < 3: p.tone(inside, FIELD, lambda x, y: 2.6 + (noise(x / 7, y / 2.4, 15) - .5) * 1.8)  # gardens, where nobody has built yet
+    sq = oval(281, 204, 20, 7.6); floor = POOL if age > 1 else EARTH; p.put(sq, floor[1]); p.put(oval(280, 203.4, 12, 4), floor[0]); p.put({q for q in sq if (q[0], q[1] - 1) not in sq or (q[0] - 1, q[1]) not in sq}, floor[2]); p.put({(x, y) for x, y in sq if (x + y * 3) % 11 == 0 and p.px[x, y] == floor[1]}, floor[2])
+    keep = lambda x, y, w, h, cap, cols, flag=False: turret(p, x, y, w, h if age else h - 4 - x % 3, cap if age else 0, cols, flag and age > 3)
+    keep(257, 186, 7, 12, 7, SLATE); keep(309, 186, 7, 12, 7, SLATE)
+    plot(3, house, 246, 188, 12, 4, 6, ROOF, (), g=4, top=(253, 181, ROOF)); plot(2, gabled, 262, 188, 10, 4, 6, SLATE, (2, 7), deep=3, high=2); plot(1, house, 273, 189, 13, 4, 6, ROOF, (6, 9), chim=8); plot(4, house, 298, 188, 12, 4, 6, ROOF, (), chim=8, top=(304, 181, ROOF)); plot(3, gabled, 312, 190, 10, 4, 6, SLATE, (2, 7), deep=3, high=2)
+    if age: crown(p, 262, 197, 3.6, 2, 5); crown(p, 268, 196, 3, 2, 6)
+    plot(2, gabled, 235, 199, 11, 5, 7, ROOF, (2, 8), deep=4, high=2); plot(1, house, 247, 195, 13, 5, 7, SLATE, (6, 10), chim=8, near_light=1)
+    if age > 1: stall(p, 266, 201, FLOWER[2]); stall(p, 275, 199, SLATE[1])
+    if age: bell_tower(p, 285, 197, (0, 9, 17, 26, 31)[age])
+    else: ruin(p, 285, 197, 11, 5)
+    plot(3, house, 325, 198, 10, 4, 6, SLATE, (6,), g=3); plot(1, house, 299, 197, 14, 5, 7, SLATE, (6, 11), chim=10, near_light=1, top=(307, 188, SLATE)); plot(3, gabled, 314, 200, 10, 5, 7, ROOF, (2, 7), deep=4, high=2)
+    plot(1, house, 246, 206, 15, 5, 7, ROOF, (6, 9, 12), chim=10, near_light=1); plot(1, gabled, 302, 208, 13, 6, 8, ROOF, (2, 10), door=5, deep=4, high=2, near_light=2)
+    if age > 2: p.put(oval(281, 205, 4.6, 2), STONE[1]); p.put(oval(281, 204.6, 3.2, 1.1), RIVER[2]); p.put(box(280, 200, 2, 4), STONE[2]); p.put({(280, 200), (279, 201), (282, 201)}, RIVER[0])
+    elif age: p.put(oval(281, 204.6, 3, 1.6), STONE[1]); p.put(oval(281, 204.2, 1.8, .8), RIVER[5]); p.put(box(278, 201, 1, 3) | box(283, 201, 1, 3), WOOD[3]); p.put(box(278, 200, 6, 1), WOOD[1])  # a well, before there is a fountain
+    else: camp(p)
+    for x, y, c in ((270, 206, SCARF[1]), (274, 205, SLATE[2]), (287, 203, CAT[1]), (292, 206, SLATE[3]), (277, 208, FLOWER[3]), (288, 208, SCARF[2]))[:age + 2 if age else 0]: folk(p, x, y, c)
+    for x, y, since in ((264, 205, 2), (272, 209, 3), (290, 209, 4), (298, 204, 2), (281, 199, 3)):
+        if age < since: continue
+        p.put(box(x, y - 6, 1, 7), INKC[0]); p.put({(x - 1, y - 7), (x, y - 7), (x + 1, y - 7), (x, y - 8)}, INKC[0]); p.put({(x, y - 6), (x - 1, y - 6), (x + 1, y - 6)}, POOL[0]); lamp(x, y - 6, 'l')
+    wall(C[0] - R[0], C[0] + R[0]); keep(228, 206, 8, 15, 9, ROOF); keep(253, 218, 8, 13, 8, ROOF, True); keep(293, 220, 8, 13, 8, ROOF)
     # the gate, and the bridge from it
     for i in range(12): p.put(box(322 + i, 200, 1, 15), STONE[1 if i < 4 else 2 if i < 9 else 3])
-    p.put({(322 + i, 199) for i in range(12) if i % 4 < 2}, STONE[1]); p.put(box(325, 207, 6, 8) | box(326, 206, 4, 1), WALL[4]); p.put(box(326, 212, 4, 3), POOL[1]); p.put(box(322, 203, 12, 1), STONE[3]); lamp(324, 208, 'l')
-    turret(p, 316, 216, 7, 15, 7, ROOF, True); turret(p, 333, 215, 7, 15, 7, ROOF)
+    p.put({(322 + i, 199) for i in range(12) if i % 4 < 2}, STONE[1]); p.put(box(325, 207, 6, 8) | box(326, 206, 4, 1), WALL[4]); p.put(box(326, 212, 4, 3), POOL[1]); p.put(box(322, 203, 12, 1), STONE[3]); age > 1 and lamp(324, 208, 'l')
+    keep(316, 216, 7, 15, 7, ROOF, True); keep(333, 215, 7, 15, 7, ROOF)
     deck = lambda x: 213 - round(3 * math.sin(max(0, min(1, (x - 338) / 22)) * math.pi))
     for x in range(338, 362):
         y = deck(x); p.put({(x, y - 2)}, STONE[1]); p.put({(x, y - 3)}, STONE[0]); p.put(box(x, y - 1, 1, 2), EARTH[0]); p.put({(x, y + 1)}, STONE[0]); p.put({(x, y + 2)}, STONE[1]); p.put(box(x, y + 3, 1, 219 - y), STONE[2 if x < 356 else 3])
     for cx in (345, 354):
         a = {(x, y) for x in range(cx - 3, cx + 4) for y in range(212, 222) if ((x - cx) / 3.4) ** 2 + ((y - 218) / 4.4) ** 2 <= 1 or abs(x - cx) < 3.4 and y >= 218}; p.put(near(a) & box(330, 200, 40, 19), STONE[3]); p.put(a, RIVER[5]); p.put({q for q in a if q[1] > 218}, RIVER[4]); p.put({q for q in a if q[1] == 219}, RIVER[2])
-    p.put(box(342, 204, 1, 7), INKC[0]); p.put({(341, 203), (342, 203), (343, 203), (342, 202)}, INKC[0]); p.put({(341, 204), (342, 204), (343, 204)}, POOL[0]); lamp(342, 204, 'l')
-    for x, y in ((304, 226), (311, 228), (318, 225), (266, 227), (384, 212), (390, 215), (398, 211), (376, 199), (384, 197)): sheep(p, x, y)
+    if age > 1: p.put(box(342, 204, 1, 7), INKC[0]); p.put({(341, 203), (342, 203), (343, 203), (342, 202)}, INKC[0]); p.put({(341, 204), (342, 204), (343, 204)}, POOL[0]); lamp(342, 204, 'l')
+    for x, y in ((304, 226), (311, 228), (318, 225), (266, 227), (384, 212), (390, 215), (398, 211), (376, 199), (384, 197))[:age * 3]: sheep(p, x, y)
