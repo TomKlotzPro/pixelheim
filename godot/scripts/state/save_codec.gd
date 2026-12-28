@@ -459,7 +459,8 @@ static func encode_code(state: Dictionary) -> String:
 ## OLDER (a `PXH1.` code or an old save's JSON: before this update), NEWER,
 ## DAMAGED (a code cut short or changed, which its checksum catches, or a
 ## file that won't play) or NOT_A_SAVE. Takes a `PXH2.` code, spaces and
-## line breaks a chat put in it forgiven, or a v5 file's JSON.
+## line breaks a chat put in it forgiven and whatever stands before it too, or
+## a v5 file's JSON.
 static func pasted(text: String) -> Dictionary:
 	var trimmed := text.strip_edges()
 	if trimmed.begins_with("{"):
@@ -468,6 +469,8 @@ static func pasted(text: String) -> Dictionary:
 	var squeezed := RegEx.create_from_string("\\s+").sub(trimmed, "", true)
 	if squeezed.begins_with(OLD_CODE_PREFIX):
 		return {"state": {}, "problem": OLDER}
+	# A whole ProblemNote ends on its code.
+	squeezed = squeezed.substr(maxi(squeezed.find(CODE_PREFIX), 0))
 	if not squeezed.begins_with(CODE_PREFIX):
 		return {"state": {}, "problem": NOT_A_SAVE}
 	var payload := squeezed.substr(CODE_PREFIX.length())

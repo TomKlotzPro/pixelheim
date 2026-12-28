@@ -24941,6 +24941,10 @@ msgid "reset"
 msgstr "rétablir"
 
 #: scripts/pause_screen.gd
+msgid "Copied. Paste it in a message to whoever gave you the game, and say what happened."
+msgstr "C'est copié. Collez-le dans un message à qui vous a donné le jeu, et dites ce qui s'est passé."
+
+#: scripts/pause_screen.gd
 msgid "Paused"
 msgstr "Pause"
 
@@ -24951,6 +24955,10 @@ msgstr "La progression est sauvegardée automatiquement."
 #: scripts/pause_screen.gd
 msgid "Quit to title"
 msgstr "Retour au titre"
+
+#: scripts/pause_screen.gd
+msgid "Report a problem"
+msgstr "Signaler un problème"
 
 #: scripts/pause_screen.gd
 msgid "Resume"
@@ -24987,6 +24995,10 @@ msgstr "Aucun ennemi à portée pour %s."
 #: scripts/player_skills.gd
 msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
+
+#: scripts/problem_note.gd
+msgid "What happened:"
+msgstr "Ce qui s'est passé :"
 
 #: scripts/rankup_screen.gd
 msgid "+%d max %s"

@@ -953,14 +953,19 @@ static func enter(layer: CanvasLayer) -> void:
 	var items := layer.get_children().filter(func(child: Node) -> bool: return child is CanvasItem)
 	if GameState.settings.reduce_motion or items.is_empty():
 		return
-	var tween := layer.create_tween().set_parallel()
-	for child: Node in items:
-		var item := child as CanvasItem
+	for item: CanvasItem in items:
 		item.modulate.a = 0.0
+	# A card has its size, and the middle it finds by it, once laid out at the
+	# end of this frame: the pause menu was put back forty pixels low.
+	await layer.get_tree().process_frame
+	if not is_instance_valid(layer):
+		return
+	var tween := layer.create_tween().set_parallel()
+	for item: CanvasItem in items.filter(is_instance_valid):
 		tween.tween_property(item, "modulate:a", 1.0, 0.14)
 		# The backdrop only fades; what stands on it rises.
-		if child is Control and not child is ColorRect:
-			var control := child as Control
+		if item is Control and not item is ColorRect:
+			var control := item as Control
 			var settled := control.position
 			control.position = settled + Vector2(0, 10)
 			tween.tween_property(control, "position", settled, 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)

@@ -24941,6 +24941,10 @@ msgid "reset"
 msgstr ""
 
 #: scripts/pause_screen.gd
+msgid "Copied. Paste it in a message to whoever gave you the game, and say what happened."
+msgstr ""
+
+#: scripts/pause_screen.gd
 msgid "Paused"
 msgstr ""
 
@@ -24950,6 +24954,10 @@ msgstr ""
 
 #: scripts/pause_screen.gd
 msgid "Quit to title"
+msgstr ""
+
+#: scripts/pause_screen.gd
+msgid "Report a problem"
 msgstr ""
 
 #: scripts/pause_screen.gd
@@ -24986,6 +24994,10 @@ msgstr ""
 
 #: scripts/player_skills.gd
 msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
+msgstr ""
+
+#: scripts/problem_note.gd
+msgid "What happened:"
 msgstr ""
 
 #: scripts/rankup_screen.gd
