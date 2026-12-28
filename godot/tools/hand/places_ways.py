@@ -165,8 +165,8 @@ def mine_mouth():
     for i in range(6):                                        # the braces
         c.line(27 + i, 34, 27, 34 + i, C(T, 3 - (i > 3))); c.line(45 - i, 34, 45, 34 + i, C(T, 2 - (i > 3)))
     for y in range(47, g, 5):                                 # rails and sleepers, nearer and nearer
-        c.rect(29, y, 43, y + 1, C(T, 1 + (y > 50) + (y > 57)))
-    c.rect(31, 42, 31, g, C(S, 3)); c.rect(32, 42, 32, g, C(S, 1)); c.rect(40, 42, 40, g, C(S, 4)); c.rect(41, 42, 41, g, C(S, 1))
+        c.rect(30, y, 41, y + 1, C(T, 1 + (y > 50) + (y > 57)))
+    c.rect(33, 42, 33, g, C(S, 3)); c.rect(34, 42, 34, g, C(S, 1)); c.rect(38, 42, 38, g, C(S, 4)); c.rect(39, 42, 39, g, C(S, 1))   # as far apart as the line's (rails)
     c.shade((xx > 26) & (xx < 46) & (yy < 48) & (yy > 41), -1)
     c.map(31, 21, ['s.....s', 'ts...st', '.tt.tt.', '..ttt..', '.ttott.', 'tt...tt'], {'s': C(S, 5), 't': C(T, 5), 'o': C(T, 2)})
     lamp = Cel(9, 13); lantern(lamp, 1, 1); ink(lamp); c.put(lamp, 53, 32)
