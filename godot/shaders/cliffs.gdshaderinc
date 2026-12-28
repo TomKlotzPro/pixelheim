@@ -35,6 +35,8 @@ const float CLIFF_FALLEN = 5.0;
 // its sides are, in pixels.
 const float CLIFF_BUTTRESS = 11.0;
 const float CLIFF_BLOCK = 11.0;
+// And how wide the squares are that hold a stone each along its back.
+const float CLIFF_BROW = 11.0;
 // The night's blue on its stone, that is blue enough already.
 const vec3 CLIFF_NIGHT = vec3(0.92, 0.88, 0.72);
 // Shade's plain grass, for the plateau's ground where his cliff was drawn.
@@ -137,17 +139,25 @@ int cliff_at(vec2 p, vec2 px, bool snowed, inout vec3 base, out float shade) {
 			return CLIFF_TOP;
 		}
 		if (south > 0.3 * abs(east)) {
-			// The plateau's back, seen from above: its turf's own edge, dark
-			// against the land behind, a few stones sunk in it.
-			float sunk = snowed ? 0.0 : value_noise(vec2(px.x / 5.0, 33.1));
-			if (inside >= (sunk > 0.66 ? 2.0 : 1.0)) {
-				return CLIFF_TOP;
-			}
-			if (sunk > 0.66) {
-				base = INK_STONE[inside >= 1.0 ? 1 : 3];
+			// The plateau's back, seen from above: no face to see, but the
+			// stones it wore down to, one here and two there, and between them
+			// the grass nobody treads, standing up over its brow.
+			vec2 square = floor(px / CLIFF_BROW);
+			vec4 dice = vec4(hash(square + 21.3), hash(square + 4.6), hash(square + 9.1), hash(square + 57.7));
+			vec2 off = px - (square + 0.5) * CLIFF_BROW - floor(dice.xy * 5.0 - 2.0);
+			float sunk = in_rock(bent - off);
+			off = (off + vec2(off.y * (dice.z - 0.5), 0.0)) / (vec2(1.8, 1.5) + floor(dice.zw * vec2(3.99, 2.99)) * 0.7);
+			if (!snowed && sunk > 0.6 && sunk < 4.8 && dot(off, off) < 1.0) {
+				float turned = off.y * 1.3 + off.x * 0.7;
+				base = INK_STONE[turned < -0.75 ? 5 : (turned < -0.05 ? 4 : (turned < 0.6 ? 3 : 1))];
 				return CLIFF_ROCK;
 			}
-			base = INK_GRASS[hash(px + 0.4) > 0.7 ? 2 : 1];
+			float tall = floor(hash(vec2(px.x, 2.2)) * 5.4 * smoothstep(0.3, 0.6, value_noise(vec2(px.x / 6.0, 12.9))));
+			float down = 3.0 - floor(inside);
+			if (tall < 2.0 || down < 0.0 || down >= tall) {
+				return CLIFF_TOP;
+			}
+			base = INK_GRASS[down < 1.0 ? 1 : (down > tall - 2.0 ? 4 : 2)];
 			return CLIFF_TURF;
 		}
 		// Its sides: boulders one over another, no two as tall, as wide, nor
