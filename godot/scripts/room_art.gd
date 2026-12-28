@@ -149,8 +149,12 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 		out["pieces"].append(set_down)
 		if id != "":
 			(out["corners"][id] as Array).append_array(cells)
+			# A case that reaches up the wall hides what hung there, all but a candle's tip over its top.
+			var high: bool = set_down["foot"].y - WorldArt.foot(set_down["family"], set_down["name"]).y < TILE
 			for cell in cells:
 				taken[[set_down["way"], cell]] = true
+				if high:
+					taken[["hung", Vector2i(cell.x, 0)]] = true
 		out["shows"] += (WorldArt.about(set_down["family"], set_down["name"]).get("places", []) as Array).size() if set_down["way"] == "hung" else 0
 		if not stands:
 			continue

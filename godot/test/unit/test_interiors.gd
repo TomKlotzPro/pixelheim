@@ -214,13 +214,15 @@ func test_every_improvement_shows_in_every_house_that_takes_it() -> void:
 
 
 ## What is bought hangs where the room's own things hung, as it stands where
-## they stood: the map comes down for the weapon rack.
+## they stood, and nothing is left behind a high case: the map comes down for
+## the weapon rack, the lamp for the bread shelf.
 func test_what_is_bought_takes_the_place_of_the_rooms_own() -> void:
 	var hung := func(steps: Dictionary) -> Array:
 		var pieces: Array = RoomArt.plan("town_house@2", _map("town_house@2").grid, steps)["pieces"]
 		return pieces.map(func(piece: Dictionary) -> String: return piece["name"])
 	assert_has(hung.call({}), "wall_map")
 	assert_does_not_have(hung.call({"rack": 1}), "wall_map")
+	assert_eq(hung.call({"hearth": 2}).count("wall_lamp"), hung.call({}).count("wall_lamp") - 1, "no lamp behind the bread")
 
 
 ## No window behind what hangs on a wall or stands against it (PIX-582: the

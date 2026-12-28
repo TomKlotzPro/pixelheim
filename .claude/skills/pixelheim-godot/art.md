@@ -98,7 +98,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 4. `test_interiors` holds the sizes, the places, the windows, and every way open.
 
 - The json of a piece says how it stands: `hung`, `flat`, `flame`, `panes`, `cells`. A piece laid over a fixture of the grid (a bed, a counter) is that fixture.
-- What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`. It takes the place of the room's own piece where it stands, hangs or lies: lay the bare room so that what is bought covers whole pieces.
+- What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`. It takes the place of the room's own piece where it stands, hangs or lies, and a case up the wall takes what hung behind it.
 - Compose round one lit centre: a fire, a table or a counter with its candle, its seats and its rug touching it. A wide room gets `post_lamp`s, at row 6 or lower: higher, their beams hide the wall.
 - Past its walls lies its yard (`RoomYard`), never black: `yard` in interiors.json holds the `land` (grass, snow, rock), the `paving` by the town's age, the `court`, and `things` by their feet, clear of the shell and of the door's way (`test_room_yard`).
 - A yard takes the hour and the weather through a blue dusk that keeps the room the brightest thing. What stands there is lit by `Lights.YARD` alone, so no candle shines through a wall.
