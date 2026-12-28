@@ -167,13 +167,13 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		push_error("--role: no role %s" % role)
 	elif role != GameState.hero.role_id:
 		GameState.new_game("", role)
-	# `--look braid,jet,umber`: their hair's cut, its colour, their skin.
-	var named := flags.list("--look")
+	# `--hero-look braid,jet,umber`: their hair's cut, its colour, their skin.
+	var named := flags.list("--hero-look")
 	for index in named.size():
 		var line: String = HeroArt.CHOICES.keys()[index]
 		var at: int = HeroArt.CHOICES[line].find(named[index])
 		if at < 0:
-			push_error("--look: no %s %s" % [line, named[index]])
+			push_error("--hero-look: no %s %s" % [line, named[index]])
 		elif at > 0:
 			GameState.hero.look[line] = named[index]
 	if flags.has("--level"):
