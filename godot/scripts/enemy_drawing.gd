@@ -37,6 +37,8 @@ const SLEEP_PAUSE_SECONDS := 0.3
 ## or HEAD_CLEAR over the top of a head that reaches higher (over_head).
 const BAR_Y := -20.0
 const HEAD_CLEAR := 6.0
+## Its level tag this near its head while no bar stands between them.
+const TAG_CLEAR := 2.0
 ## A slime's half keeps its bar this near its top instead (PIX-497).
 const SMALL_CLEAR := 2.0
 ## The health bar's full width, and a named monster's or one the story
@@ -148,13 +150,18 @@ func measure_head() -> float:
 	if shining != null:
 		shine = shine_on(foe.sprite, shining)
 	crown = FigureArt.head(foe.art)
+	var standing := crown
 	if crown == INF:
 		crown = crown_of(frames, foe.rest_at, 1.0)
+		# Its words stand over it as it stands: over the top of a slime's hop
+		# they floated a slime's height up, and read as the next foe's.
+		standing = crown if foe.boss_like else crown_of(frames, foe.rest_at, 1.0, ["idle"])
 		if foe.boss_like:
 			for way: String in ["down", "up"]:
 				_crowns[way] = Ink.crown(frames, ["idle_" + way, "walk_" + way], foe.rest_at)
 			crown = _crowns["down"]
-	bar_at = over_head(crown)
+			standing = crown
+	bar_at = over_head(standing)
 	# A slime's half stands far under its kind's line (PIX-497: its tag and
 	# its "!" floated a body's height over it, belonging to nothing).
 	if foe.fighter.get("small", false):
@@ -276,7 +283,8 @@ func lift(height: float) -> void:
 
 ## Its level tag over its bar; a named foe's above its name, not over it.
 func _place_tag() -> void:
-	var above := bar_at - 0.5 - lifted + aside.y - (name_plate.size.y * CameraRig.LABEL_SCALE if name_plate != null else 0.0)
+	var line := bar_at - 0.5 if health_bar.visible or name_plate != null else bar_at + HEAD_CLEAR - TAG_CLEAR
+	var above := line - lifted + aside.y - (name_plate.size.y * CameraRig.LABEL_SCALE if name_plate != null else 0.0)
 	level_tag.position = Vector2(aside.x - level_tag.size.x * CameraRig.LABEL_SCALE / 2.0, above - level_tag.size.y * CameraRig.LABEL_SCALE)
 
 
@@ -336,13 +344,13 @@ func labels() -> Array[Rect2]:
 ## her words, with them); its bar still fades.
 ## Under the great foes' bar (`great_bar`, in the world; no rect for none) its
 ## level goes too: it showed through, over the end of its own name up there.
-func make_way(hero: Vector2, delta: float, great_bar := Rect2()) -> void:
+func make_way(hero: Vector2, delta: float, great_bar := Rect2(), clock := Rect2()) -> void:
 	if level_tag == null:
 		return
 	var over := _words_on(hero, Vector2.ZERO)
 	var under := over
 	if name_plate != null:
-		_step_aside(_room(hero) if over else Vector2.ZERO)
+		_step_aside(_room(hero) if over else _clear_of(clock))
 		under = _words_on(hero, aside) or level_tag.get_global_rect().intersects(great_bar)
 	var alpha := move_toward(level_tag.modulate.a, 0.0 if under else 1.0, delta / MAKE_WAY_S)
 	for words: CanvasItem in [level_tag, name_plate, ailment_row]:
@@ -356,6 +364,14 @@ func make_way(hero: Vector2, delta: float, great_bar := Rect2()) -> void:
 	for burst: Sprite2D in [mark, fright_mark.get_child(0) if fright_mark != null else null]:
 		if burst != null:
 			burst.self_modulate.a = 0.0 if burst.is_visible_in_tree() and Foes.hero_under(Rect2(burst.global_position, burst.texture.get_size()), hero) else 1.0
+
+
+## How far left of the `clock` its level and name read where they'd stand
+## under it (the Hollow King's, as his hall opens).
+func _clear_of(clock: Rect2) -> Vector2:
+	var words := level_tag.get_global_rect().merge(name_plate.get_global_rect())
+	words.position -= aside
+	return Vector2(clock.position.x - BESIDE - words.end.x, 0.0) if clock.has_area() and words.intersects(clock) else Vector2.ZERO
 
 
 ## Whether the hero, feet at `hero`, stands under its level tag or name as
@@ -457,13 +473,21 @@ func show_level(level: int) -> void:
 ## boss bar across the screen's top, PIX-210; a falling foe's is gone).
 func show_health(shown: bool) -> void:
 	health_bar.size.x = bar_width * foe.fighter["hp"] / foe.fighter["maxHp"]
-	health_bar.visible = shown
-	health_bar_back.visible = shown
+	_show_bar(shown)
 
 
 func hide_health() -> void:
-	health_bar.visible = false
-	health_bar_back.visible = false
+	_show_bar(false)
+
+
+## The bar and what stands behind it, its level tag making room for them.
+func _show_bar(shown: bool) -> void:
+	if health_bar.visible == shown:
+		return
+	health_bar.visible = shown
+	health_bar_back.visible = shown
+	if level_tag != null:
+		_place_tag()
 
 
 ## Whole again (EnemyPeace.mend): its bar full, and hidden as before a scratch.
@@ -534,9 +558,9 @@ static func over_head(top: float) -> float:
 
 
 ## The highest its head reaches as drawn at `at` and `size`, from its feet,
-## standing or walking any way it faces.
-static func crown_of(frames: SpriteFrames, at: Vector2, size: float) -> float:
-	var poses := Array(frames.get_animation_names()).filter(func(anim: String) -> bool: return anim.begins_with("idle") or anim.begins_with("walk"))
+## standing or walking any way it faces (`doing`).
+static func crown_of(frames: SpriteFrames, at: Vector2, size: float, doing: Array = ["idle", "walk"]) -> float:
+	var poses := Array(frames.get_animation_names()).filter(func(anim: String) -> bool: return doing.any(func(way: String) -> bool: return anim.begins_with(way)))
 	return Ink.crown(frames, poses, at, Vector2.ONE * size)
 
 

@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.497.0",
+      "date": "2026-12-28",
+      "codename": "What the Depths Keep",
+      "notes": [
+        "Halfway down, each of the four dungeons now keeps something no map will tell you about: in the Ice Cave, in the Sea Cave, under Greyhold and in the Blackiron Shafts. Take your time down there",
+        "The town hall's clock tells the time. It stopped on the Night of Ash, and starts again when the village does",
+        "In a fight, a foe's level sits just over its own head, so you know whose it is, and a great foe's name no longer hides behind the clock",
+        "In the sea cave, a raft now looks like one, its boards roped together. Lying straight, it holds. Lying askew, it has come loose"
+      ]
+    },
+    {
       "version": "0.496.0",
       "date": "2026-12-28",
       "codename": "To Each Light Its Colour",

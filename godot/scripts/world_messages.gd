@@ -235,12 +235,17 @@ func _ahead_of_before(entry: Dictionary) -> void:
 ## 1 of 3 » read on over the keep's hall, the hero back up the stair).
 ## The map left's goes first: « floor 2 of 3 », of one shape with « floor 1
 ## of 3 », folded into its entry, still showing, and its plate kept the old
-## words on floor 2 (PIX-639).
-func log_here(line: String) -> void:
+## words on floor 2 (PIX-639). `arrived`: said as they come in, before all
+## that followed them there (_first); what they find there later cuts nothing
+## off, an answer to E least of all.
+func log_here(line: String, arrived := false) -> void:
 	_drop_past()
 	var entry := _log.add(line)
 	entry["map"] = world.map.id
-	_first(entry)
+	if arrived:
+		_first(entry)
+	elif not entry.has("chip"):
+		_ahead(entry, "first")
 	update()
 
 

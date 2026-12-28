@@ -323,11 +323,15 @@ func _process(_delta: float) -> void:
 	var figures: Array[Rect2] = [Rect2(hero + HERO.position, HERO.size)]
 	var marks: Array[Rect2] = []
 	var bar := Rect2()
+	var clock := Rect2()
+	var on_land := get_viewport().get_canvas_transform().affine_inverse()
 	if world.hud != null and world.hud.boss_bar != null and world.hud.boss_bar.showing():
-		bar = get_viewport().get_canvas_transform().affine_inverse() * world.hud.boss_bar.plate.get_global_rect()
+		bar = on_land * world.hud.boss_bar.plate.get_global_rect()
+	if world.hud != null and world.hud.clock_plate != null and world.hud.clock_plate.is_visible_in_tree():
+		clock = on_land * world.hud.clock_plate.get_global_rect()
 	for enemy in get_tree().get_nodes_in_group("mobs"):
 		enemy.peace.rest(view)
-		enemy.drawing.make_way(hero, _delta, bar)
+		enemy.drawing.make_way(hero, _delta, bar, clock)
 		var mark: Rect2 = enemy.drawing.mark_rect()
 		if mark.has_area():
 			figures.append(mark)

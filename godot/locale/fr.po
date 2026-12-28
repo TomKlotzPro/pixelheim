@@ -5009,6 +5009,10 @@ msgid "HP and MP still grow by role; the build is yours to shape"
 msgstr "Les PV et les PM progressent toujours selon le rôle ; à vous de façonner votre personnage"
 
 #: assets/data/changelog.json
+msgid "Halfway down, each of the four dungeons now keeps something no map will tell you about: in the Ice Cave, in the Sea Cave, under Greyhold and in the Blackiron Shafts. Take your time down there"
+msgstr "À mi-chemin du fond, chacun des quatre donjons garde désormais quelque chose dont aucune carte ne parle : dans la Grotte de glace, dans la Grotte marine, sous Greyhold et dans les puits de Fernoir. En bas, prenez votre temps"
+
+#: assets/data/changelog.json
 msgid "Hand a piece over by talking to whoever it's for: a few words, a small tip, sometimes a reply to carry back; your journal keeps them under Post, and the map marks who they're for"
 msgstr "Remettez un pli en parlant à son destinataire : quelques mots, un petit pourboire, parfois une réponse à rapporter ; votre journal les garde sous Courrier, et la carte marque à qui ils sont destinés"
 
@@ -5245,6 +5249,10 @@ msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come 
 msgstr "En combat, le « ! » d'un ennemi se place au-dessus de lui, les nombres de vos coups apparaissent à côté de l'ennemi plutôt qu'au-dessus de votre tête, et l'éclat d'un niveau gagné se dessine derrière vous"
 
 #: assets/data/changelog.json
+msgid "In a fight, a foe's level sits just over its own head, so you know whose it is, and a great foe's name no longer hides behind the clock"
+msgstr "En combat, le niveau d'un ennemi se pose juste au-dessus de sa tête, on sait donc à qui il est. Et le nom d'un grand ennemi ne se cache plus derrière l'horloge"
+
+#: assets/data/changelog.json
 msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
 msgstr "Dans un combat contre une bande, l'étiquette de niveau de la bande s'efface devant le signe d'un monstre au lieu de la couvrir"
 
@@ -5299,6 +5307,10 @@ msgstr "Dans le navigateur, l'image ne se fige plus un instant quand vous entrez
 #: assets/data/changelog.json
 msgid "In the endings the villagers stand where they live again, instead of all in the town's corner"
 msgstr "Dans les fins, les villageois se tiennent de nouveau chez eux, et non plus tous dans un coin du village"
+
+#: assets/data/changelog.json
+msgid "In the sea cave, a raft now looks like one, its boards roped together. Lying straight, it holds. Lying askew, it has come loose"
+msgstr "Dans la Grotte marine, un radeau ressemble enfin à un radeau, ses planches bien cordées. Droit, il tient. De travers, il s'est détaché"
 
 #: assets/data/changelog.json
 msgid "In the sea cave, water you can wade is clear to its bed, and water that bars the way is dark and foams. In the mine, an arrow shows where a cart will go before you push it"
@@ -9505,6 +9517,10 @@ msgid "The tour now looks at the inn itself and at the flower beds, and its dust
 msgstr "La visite montre désormais l'auberge elle-même et les parterres de fleurs, et sa poussière dérive au lieu de rester suspendue"
 
 #: assets/data/changelog.json
+msgid "The town hall's clock tells the time. It stopped on the Night of Ash, and starts again when the village does"
+msgstr "L'horloge de la mairie donne l'heure. Elle s'est arrêtée la Nuit des Cendres, et repart quand le village repart"
+
+#: assets/data/changelog.json
 msgid "The town signs its doors: GOODS, FORGE, BREWS, INN - no more hunting for the craft stations"
 msgstr "La ville signale ses portes : BAZAR, FORGE, POTIONS, AUBERGE - plus besoin de chercher les ateliers"
 
@@ -10127,6 +10143,10 @@ msgstr "Bienvenue chez vous"
 #: assets/data/changelog.json
 msgid "What grows on the ground moves from day to day: each morning a region grows its few patches in new spots, on bare ground away from villages, camps and roads"
 msgstr "Ce qui pousse au sol change de place d'un jour à l'autre : chaque matin, une région fait pousser ses quelques points de récolte à de nouveaux endroits, sur la terre nue, loin des villages, des camps et des routes"
+
+#: assets/data/changelog.json
+msgid "What the Depths Keep"
+msgstr "Ce que gardent les profondeurs"
 
 #: assets/data/changelog.json
 msgid "What you see while you play is the courier's own gear: a medallion with your hero in it, tubes of glass, a stamp for each skill, a pocket of potions, and a small window on the sky to tell the hour"
@@ -13185,6 +13205,14 @@ msgid "A font cut from the reef, the sea turning in it with nobody to stir it. S
 msgstr "Une vasque taillée dans le récif, où la mer tourne sans que personne la remue. Quelqu'un y laisse encore des bougies."
 
 #: assets/data/depths.json
+msgid "A little lamp lights itself as you pass. There are eleven more."
+msgstr "Une petite lampe s'allume d'elle-même à votre passage. Il y en a onze autres."
+
+#: assets/data/depths.json
+msgid "A picture laid in small stones, grey with fifty years of dust."
+msgstr "Une image en petites pierres, grise de cinquante ans de poussière."
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr "Tout le monde est là. La grille se lève, avec cinquante ans de retard."
 
@@ -13261,6 +13289,22 @@ msgid "Ida, here!"
 msgstr "Ida, présente !"
 
 #: assets/data/depths.json
+msgid "It goes on watering. You mind where you tread."
+msgstr "Il continue d'arroser. Vous regardez où vous mettez les pieds."
+
+#: assets/data/depths.json
+msgid "It hums, very low. So do your teeth."
+msgstr "Il vibre, tout bas. Vos dents aussi."
+
+#: assets/data/depths.json
+msgid "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to."
+msgstr "Il arrache un poireau, secoue la terre et vous le tend. Vous le mangez sur place : ce serait impoli de refuser."
+
+#: assets/data/depths.json
+msgid "It's raining in. The skeleton has the day off."
+msgstr "Il pleut à l'intérieur. Le squelette a pris sa journée."
+
+#: assets/data/depths.json
 msgid "Kings in stone, row on row, each with a hand held out for something that isn't there any more."
 msgstr "Des rois de pierre, rang après rang, chacun la main tendue vers quelque chose qui n'est plus là."
 
@@ -13309,8 +13353,16 @@ msgid "Rolf... here."
 msgstr "Rolf… présent."
 
 #: assets/data/depths.json
+msgid "Seven notes, and the whole gallery hums. The miners came here to eat their bread."
+msgstr "Sept notes, et toute la galerie fredonne. Les mineurs venaient manger leur pain ici."
+
+#: assets/data/depths.json
 msgid "Somebody got this far with it, running, and let go."
 msgstr "Quelqu'un est arrivé jusqu'ici avec, en courant, puis a tout lâché."
+
+#: assets/data/depths.json
+msgid "Something very long goes by under the ice. It is in no hurry."
+msgstr "Quelque chose de très long passe sous la glace, sans se presser."
 
 #: assets/data/depths.json
 msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."
@@ -13321,8 +13373,16 @@ msgid "Stone kings keep the foot of the stair, their noses worn smooth. Somethin
 msgstr "Des rois de pierre gardent le pied de l'escalier, le nez tout usé. Quelque chose de très grand y posait le menton."
 
 #: assets/data/depths.json
+msgid "Ten faces, a dog and a trowel. The one who laid it left himself out."
+msgstr "Dix visages, un chien et une truelle. Celui qui a posé ces pierres ne s'est pas mis dedans."
+
+#: assets/data/depths.json
 msgid "The Kings' Deep"
 msgstr "Les Profondeurs des rois"
+
+#: assets/data/depths.json
+msgid "The crystal rings as you pass, and stays lit. It isn't the only one."
+msgstr "Le cristal tinte à votre passage et reste allumé. Il n'est pas le seul."
 
 #: assets/data/depths.json
 msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the shape of a very large dragon. He was right. It's all corners."
@@ -13349,12 +13409,28 @@ msgid "The ore cage comes rattling down its shaft and its gate swings open: a ri
 msgstr "La cage à minerai descend son puits dans un fracas de chaînes, et sa grille s'ouvre : une montée jusqu'au carreau de la mine, et le grand air."
 
 #: assets/data/depths.json
+msgid "The roof fell in here, long ago. The garden came in after it."
+msgstr "La voûte s'est effondrée ici, il y a longtemps. Le jardin est entré à sa suite."
+
+#: assets/data/depths.json
+msgid "The skeleton doesn't look up. It has leeks to water."
+msgstr "Le squelette ne lève pas la tête. Il a des poireaux à arroser."
+
+#: assets/data/depths.json
 msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."
 msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : le vent salé, le fracas des vagues, et la plage sous le cap."
 
 #: assets/data/depths.json
+msgid "The twelfth takes. For a breath, the whole watch is there."
+msgstr "La douzième prend. Le temps d'un souffle, toute la garde est là."
+
+#: assets/data/depths.json
 msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."
 msgstr "L'eau brille toute seule : de toutes petites choses, par milliers. C'est joli. Ça ne soigne rien."
+
+#: assets/data/depths.json
+msgid "Three rows, sown to a string, and not a weed among them."
+msgstr "Trois rangs, semés au cordeau, et pas une mauvaise herbe."
 
 #: assets/data/depths.json
 msgid "Three!"

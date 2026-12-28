@@ -29,3 +29,7 @@ glass-linnea | --map frostgate --hunted rimefang --talk-to frost_linnea --lang e
 # Heard of as it was: Linnea and Pixelheim on the candle, nobody on a kill.
 glass-deed | --map frostgate --deed hunt:rimefang --talk-to frost_linnea --lang en | said=You left Rimefang your candle.* | village story
 glass-deed-town | --map town --at 36,29 --deed hunt:rimefang --keys w,e --lang en | open=dialogue_box said=You left a dragon your candle.* | town story
+# Something very long passes under the lake's black ice, right under whoever is
+# out on it, and is told of once; from the shore nothing is seen of it.
+lake-under | --map icecave_lake --at 29,17 alone --wait 5 --lang en | under=1 [0-9]+ along log=.*Something very long goes by under the ice.* | dungeon lang
+lake-shore | --map icecave_lake --at 12,16 alone --wait 5 | under=0 away | dungeon

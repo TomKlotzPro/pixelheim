@@ -39,11 +39,56 @@
             "seed": 2552,
             "packs": [
               {"monsterId": "crab", "size": 2},
-              {"monsterId": "skeleton", "size": 2},
+              {"monsterId": "skeleton", "size": 0},
               {"monsterId": "crab", "size": 2},
               {"monsterId": "skeleton", "size": 3}
             ],
             "setPiece": "wreck"
+          },
+          "stands": [
+            {"x": 31, "y": 4, "piece": ""},
+            {"x": 34, "y": 5, "piece": "roof_1"},
+            {"x": 35, "y": 5, "piece": ""},
+            {"x": 25, "y": 7, "piece": "roof_2"}
+          ],
+          "garden": {
+            "x": 31.2,
+            "y": 7.1,
+            "wide": 78,
+            "high": 190,
+            "note": "The roof fell in here, long ago. The garden came in after it.",
+            "turf": {"x": 25, "y": 4},
+            "mirror": {"x": 29.6, "y": 7.2, "wide": 27, "tall": 14},
+            "plants": {
+              "birch_1": [[31.5, 5]],
+              "fern_1": [[27.3, 5.6], [33.2, 5.2], [29.2, 9.9]],
+              "fern_2": [[28.6, 4.7], [32.6, 6.1], [26.3, 9.3], [36.2, 6.4]],
+              "grass_tall_1": [[30.2, 4.8], [32.2, 9.3], [26.4, 6.6]],
+              "grass_tall_2": [[32.7, 7.2], [31.1, 9.7], [31.95, 8.55], [31.7, 6.2]],
+              "grass_tall_3": [[34.1, 9.6], [27.6, 9.6]],
+              "flower_white_1": [[33.4, 6.6], [30.5, 9.8]],
+              "flower_white_2": [[31.9, 5.7], [35.6, 6.6]],
+              "flower_yellow_1": [[32.4, 9.7], [29.6, 4.9]],
+              "flower_blue_1": [[34.2, 6.5], [33.3, 9.9]],
+              "flower_blue_2": [[26.8, 7.6]],
+              "flower_lilac_1": [[36.3, 7.6], [35.2, 9.8]],
+              "mushroom_2": [[28.1, 5.0]],
+              "reed_1": [[32.1, 7.9], [27.0, 8.6]],
+              "reed_2": [[32.4, 8.5], [31.95, 9.2]],
+              "sprout_1": [[33.5, 7.5], [34.8, 7.5]],
+              "leek_2_1": [[33.5, 8.2], [34.9, 8.2]],
+              "carrot_2": [[33.2, 8.9], [34.0, 8.9], [34.8, 8.9]]
+            },
+            "keeper": {
+              "pool": [32.4, 7.7],
+              "says": [
+                "The skeleton doesn't look up. It has leeks to water.",
+                "Three rows, sown to a string, and not a weed among them.",
+                "It goes on watering. You mind where you tread."
+              ],
+              "gives": "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to.",
+              "rain": "It's raining in. The skeleton has the day off."
+            }
           }
         },
         {
@@ -98,10 +143,45 @@
             "packs": [
               {"monsterId": "goblin_digger", "size": 2},
               {"monsterId": "goblin_spear", "size": 2},
-              {"monsterId": "golem", "size": 2},
+              {"monsterId": "golem", "size": 0},
               {"monsterId": "goblin_spear", "size": 3}
             ],
             "setPiece": "canary"
+          },
+          "unlit": [{"x": 47, "y": 9}, {"x": 53, "y": 9}],
+          "stands": [
+            {"x": 49, "y": 10, "piece": ""},
+            {"x": 50, "y": 10, "piece": ""},
+            {"x": 51, "y": 10, "piece": ""},
+            {"x": 52, "y": 10, "piece": ""},
+            {"x": 45, "y": 11, "piece": ""},
+            {"x": 46, "y": 11, "piece": ""},
+            {"x": 54, "y": 11, "piece": ""},
+            {"x": 55, "y": 11, "piece": ""},
+            {"x": 56, "y": 12, "piece": ""},
+            {"x": 57, "y": 12, "piece": ""},
+            {"x": 48, "y": 15, "piece": ""},
+            {"x": 49, "y": 15, "piece": ""},
+            {"x": 55, "y": 15, "piece": ""},
+            {"x": 56, "y": 15, "piece": ""},
+            {"x": 50, "y": 16, "piece": ""},
+            {"x": 51, "y": 16, "piece": ""}
+          ],
+          "singers": {
+            "x": 51,
+            "y": 13,
+            "crystals": [
+              {"piece": "singer_1", "x": 51, "y": 10.9, "note": 0.6674, "colour": "6cc8f0", "reach": 120},
+              {"piece": "singer_2", "x": 46, "y": 11.9, "note": 0.7492, "colour": "9a6cf0", "reach": 78},
+              {"piece": "singer_3", "x": 55, "y": 11.9, "note": 0.8409, "colour": "5cc0b0", "reach": 78},
+              {"piece": "singer_4", "x": 57, "y": 12.9, "note": 1.0, "colour": "f0a8bc", "reach": 66},
+              {"piece": "singer_5", "x": 49, "y": 15.9, "note": 1.1225, "colour": "a4d070", "reach": 66},
+              {"piece": "singer_6", "x": 56, "y": 15.9, "note": 1.3348, "colour": "f8c850", "reach": 58},
+              {"piece": "singer_7", "x": 51, "y": 16.9, "note": 1.4983, "colour": "f07848", "reach": 58}
+            ],
+            "first": "The crystal rings as you pass, and stays lit. It isn't the only one.",
+            "all": "Seven notes, and the whole gallery hums. The miners came here to eat their bread.",
+            "touch": "It hums, very low. So do your teeth."
           }
         },
         {"mapId": "shafts_blackseam", "lift": 2, "boss": "seam_warden", "light": [0.4, 0.34, 0.37], "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}}
@@ -161,12 +241,21 @@
           "plan": {
             "seed": 4168,
             "packs": [
-              {"monsterId": "ghost", "size": 2},
+              {"monsterId": "ghost", "size": 0},
               {"monsterId": "skeleton", "size": 3},
               {"monsterId": "hollow_guard", "size": 2},
               {"monsterId": "ghost", "size": 2}
             ],
             "setPiece": "crypt"
+          },
+          "swept": [{"x": 13, "y": 9, "w": 12, "h": 7}],
+          "watch": {
+            "x": 18.9,
+            "y": 12.4,
+            "first": "A little lamp lights itself as you pass. There are eleven more.",
+            "stood": "The twelfth takes. For a breath, the whole watch is there.",
+            "reads": "Ten faces, a dog and a trowel. The one who laid it left himself out.",
+            "dusty": "A picture laid in small stones, grey with fifty years of dust."
           }
         },
         {"mapId": "cellars_hall", "lift": 2, "boss": "hollow_captain", "light": [0.31, 0.27, 0.27], "up": {"x": 2, "y": 19, "arrive": {"x": 3, "y": 19}}}
@@ -199,6 +288,7 @@
         {
           "mapId": "icecave_lake",
           "lift": 1,
+          "under": {"long": 290, "wide": 16, "pace": 44, "wait": [10, 24], "note": "Something very long goes by under the ice. It is in no hurry."},
           "find": "icecave_boots",
           "light": [0.3, 0.36, 0.48],
           "up": {"x": 3, "y": 16, "arrive": {"x": 4, "y": 16}},

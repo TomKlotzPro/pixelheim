@@ -27,7 +27,7 @@ class StubFx extends WorldFx:
 class StubMessages extends Messages:
 	var here: Array[String] = []
 
-	func log_here(line: String) -> void:
+	func log_here(line: String, _arrived := false) -> void:
 		here.append(line)
 
 

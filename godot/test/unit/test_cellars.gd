@@ -142,7 +142,7 @@ func test_the_planned_floor_is_the_same_every_visit() -> void:
 	assert_eq(first.regions, again.regions)
 	assert_eq(first.style, "cave")
 	var spawns := Bestiary.spawns_on("cellars_crypt")
-	assert_eq(spawns.map(func(spawn: Dictionary) -> String: return spawn["id"]), ["cellars_crypt_1", "cellars_crypt_2", "cellars_crypt_3", "cellars_crypt_4"])
+	assert_eq(spawns.map(func(spawn: Dictionary) -> String: return spawn["id"]), ["cellars_crypt_2", "cellars_crypt_3", "cellars_crypt_4"], "nobody's in the hall of the picture (WatchFloor)")
 	for spawn: Dictionary in spawns:
 		assert_eq(first.region_at(Vector2i(int(spawn["x"]), int(spawn["y"]))), "cellars", "%s lives in the cellars' region" % spawn["id"])
 	for spawn: Dictionary in Bestiary.spawns_on("cellars_hall"):

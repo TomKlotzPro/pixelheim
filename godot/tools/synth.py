@@ -3,7 +3,7 @@
 # whole normalised to the levels the older sounds sit at. Writes WAVs the
 # game plays as they are (Godot compresses them on import):
 # - sfx/: the dodge, a named monster's roar, a bounty claimed, Teo's bell,
-#   a boss's way out opening where it fell (PIX-339);
+#   a boss's way out opening where it fell (PIX-339), a crystal singing;
 # - ambience/: one-shots for birds, crickets, town chatter and fire, a few
 #   variants each, the looping wind beds of the mountain's floors and the
 #   rain's (PIX-224), and thunder near, far and under a roof (PIX-491);
@@ -152,6 +152,18 @@ def bell():
     nominal = tone(length * 0.4, "triangle", hz("D6"), hz("D6"), 0.3, FX_RATE, attack=0.002)
     out = mix(int(length * FX_RATE), (0, strike, FX_RATE), (0, hum, FX_RATE), (0, prime, FX_RATE), (0, tierce, FX_RATE), (0, nominal, FX_RATE))
     return [s * (0.85 + 0.15 * math.cos(2 * math.pi * 3.2 * i / FX_RATE)) for i, s in enumerate(out)]
+
+
+def crystal():
+    """A crystal passed close by (SingingCrystals), on C6: a glass's rim more than a bell's lip, two waves a hair apart, its high
+    partials gone at once. Tuned up and down for its seven notes, F major's five, as the mine's own music."""
+    base = hz("C6")
+    out = []
+    parts = [(1.0, 0.62, 0.9), (1.0028, 0.38, 0.9), (2.0, 0.2, 0.45), (2.756, 0.14, 0.2), (5.404, 0.07, 0.06)]
+    for i in range(int(2.6 * FX_RATE)):
+        t = i / FX_RATE
+        out.append(min(1.0, t / 0.006) * min(1.0, (2.6 - t) / 0.3) * sum(loud * math.exp(-t / fades) * math.sin(2 * math.pi * base * ratio * t) for ratio, loud, fades in parts))
+    return out
 
 
 def stair_rise():
@@ -363,6 +375,7 @@ def main():
     write(os.path.join(AUDIO, "sfx", "bounty.wav"), bounty(), FX_RATE, 2300)
     write(os.path.join(AUDIO, "sfx", "bell.wav"), bell(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "stairRise.wav"), stair_rise(), FX_RATE, 2400)
+    write(os.path.join(AUDIO, "sfx", "crystal.wav"), crystal(), FX_RATE, 2400)
     makers = {"birds": (birds, 650), "crickets": (crickets, 420), "chatter": (chatter, 520), "fire": (fire, 760)}
     for name, extra in doc["ambienceExtras"].items():
         make, peak = makers[name]

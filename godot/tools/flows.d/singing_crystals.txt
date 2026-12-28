@@ -1,0 +1,5 @@
+# The west gallery's singing crystals: passed, one wakes; a blow or a hand
+# does it too; the seventh sets them all singing.
+crystal-first | --map shafts_gallery --at 43,13 alone --walk r,r,r --wait 1 --lang en | singers=1 of 7 log=.*The crystal rings as you pass, and stays lit\. It isn't the only one\. | dungeon lang
+crystal-seven | --map shafts_gallery --at 43,13 alone --walk r,r,r,u,r,r,r,r,r,r,r,r,d,r,r,d,l,l,l,l,l,d,l,l,u,r,r,u --wait 1 | singers=7 of 7 singing | dungeon
+crystal-touched | --map shafts_gallery --at 50,11 alone --keys e --lang en | singers=1 of 7 plate=It hums, very low\. So do your teeth\. | dungeon lang

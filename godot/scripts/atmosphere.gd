@@ -59,6 +59,8 @@ var _next := {}
 const BURST_POOL := 3
 ## How fast an air or the rain comes and goes, per second.
 const AIR_EASE := 0.7
+## Which way the light comes down between the trees, on the screen.
+const WOODS_WAY := Vector2(0.47, 0.883)
 const RAIN_EASE := 0.5
 ## The particles cover the view and this much more each side, so nothing
 ## pops in at its edges; they draw over the actors, under the world's words.
@@ -161,7 +163,8 @@ func _shade() -> void:
 	var lights: LightRig = world.lights
 	var mood := Weather.mood(weights, lights.dark)
 	var air_pass: ColorRect = lights.air
-	var calm := rain < 0.001 and weights.values().all(func(w: float) -> bool: return w < 0.001) and absf(float(mood[1]) - 1.0) < 0.005
+	var well: Dictionary = world.view.well if world.view != null else {}
+	var calm := well.is_empty() and rain < 0.001 and weights.values().all(func(w: float) -> bool: return w < 0.001) and absf(float(mood[1]) - 1.0) < 0.005
 	air_pass.visible = not calm
 	if calm:
 		return
@@ -175,7 +178,10 @@ func _shade() -> void:
 	shader.set_shader_parameter("rain", rain)
 	shader.set_shader_parameter("gale", lights.gale)
 	var shaft := world.lights.shaft
-	shader.set_shader_parameter("shaft_light", Vector3(shaft.r, shaft.g, shaft.b) * float(weights["woods"]))
+	shader.set_shader_parameter("shaft_light", well.get("light", Vector3(shaft.r, shaft.g, shaft.b) * float(weights["woods"])))
+	shader.set_shader_parameter("shaft_way", well.get("way", WOODS_WAY))
+	shader.set_shader_parameter("well", well.get("at", Vector4.ZERO))
+	shader.set_shader_parameter("well_rain", well.get("rain", 0.0))
 	var light: Color = lights.light
 	shader.set_shader_parameter("light", Vector3(light.r, light.g, light.b))
 	var tint: Color = mood[0]

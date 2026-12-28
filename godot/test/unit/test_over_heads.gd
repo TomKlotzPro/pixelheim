@@ -907,3 +907,30 @@ func test_a_win_keeps_inside_the_view() -> void:
 	world.fx.keep_clear([] as Array[Rect2])
 	var right: Rect2 = world.fx.shown()[1]
 	assert_lte(right.end.x, rig.view.end.x, "%s inside its right edge" % right)
+
+
+## A medal hugs the head it's over while no bar stands between them, and a
+## slime's is over the slime, not over its hop: it read as the orc's beside it.
+func test_a_medal_stands_close_over_its_own_foe() -> void:
+	for kind: String in ["slime", "orc", "goblin"]:
+		var foe: Enemy = await _foe(Vector2(200, 200), Bestiary.spawn(kind, false))
+		await wait_process_frames(2)
+		var standing := EnemyDrawing.crown_of(foe.sprite.sprite_frames, foe.rest_at, 1.0, ["idle"])
+		var foot := func() -> float: return foe.level_tag.position.y + foe.level_tag.size.y * CameraRig.LABEL_SCALE
+		assert_almost_eq(foot.call(), standing - EnemyDrawing.TAG_CLEAR, 1.0, "%s: just over its head" % kind)
+		foe.drawing.show_health(true)
+		assert_lt(foot.call(), foe.drawing.health_bar.position.y, "%s: over its bar once hurt" % kind)
+		foe.drawing.hide_health()
+		assert_almost_eq(foot.call(), standing - EnemyDrawing.TAG_CLEAR, 1.0, "%s: and down again" % kind)
+
+
+func test_a_great_name_reads_beside_the_clock_not_under_it() -> void:
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Enemy = await _foe(Vector2(200, 200), fighter)
+	var words := legend.level_tag.get_global_rect().merge(legend.drawing.name_plate.get_global_rect())
+	var clock := Rect2(words.end.x - 6.0, words.position.y - 4.0, 40.0, 30.0)
+	legend.drawing.make_way(legend.global_position + Vector2(0, TILE * 3), 0.2, Rect2(), clock)
+	assert_false(legend.drawing.name_plate.get_global_rect().intersects(clock))
+	legend.drawing.make_way(legend.global_position + Vector2(0, TILE * 3), 0.2)
+	assert_eq(legend.drawing.aside, Vector2.ZERO, "back over its head once clear")

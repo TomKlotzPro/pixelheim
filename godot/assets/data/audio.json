@@ -217,6 +217,7 @@
     "alarm_bell": {"family": "world", "takes": ["sfx/bell"]},
     "bell_ring": {"family": "world", "takes": ["sfx/bell"]},
     "forge_ring": {"family": "world", "takes": ["sfx/bell"]},
+    "crystal": {"family": "world", "takes": ["sfx/crystal"]},
     "bucket_fill": {"family": "world", "takes": ["sfx/drop"]},
     "fish_cast": {"family": "world", "takes": ["sfx/drop"]},
     "fish_bite": {"family": "world", "takes": ["sfx/drop"]},
@@ -452,7 +453,9 @@
     "piles": {"event": "amb_piles", "reach": 4},
     "boats": {"event": "amb_boats", "reach": 5},
     "cloth": {"event": "amb_cloth", "reach": 5},
-    "cinders": {"event": "amb_cinders", "reach": 3}
+    "cinders": {"event": "amb_cinders", "reach": 3},
+    "garden_day": {"event": "amb_forest_day", "reach": 6},
+    "garden_night": {"event": "amb_forest_night", "reach": 6}
   },
   "beds": ["wind", "deepwind", "rain"],
   "themes": {
@@ -549,6 +552,7 @@
     "sfx/bounty": 0,
     "sfx/bell": 0,
     "sfx/stairRise": 0,
+    "sfx/crystal": 0,
     "music/title": -1,
     "music/town": 1,
     "music/world": -0.5,

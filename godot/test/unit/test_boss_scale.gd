@@ -105,9 +105,9 @@ func test_a_common_foe_keeps_its_bar_where_it_was() -> void:
 			continue
 		var foe := _foe(Bestiary.spawn(species))
 		var head: float = Ink.crown(foe.sprite.sprite_frames, Array(foe.sprite.sprite_frames.get_animation_names()).filter(
-			func(anim: String) -> bool: return anim.begins_with("idle") or anim.begins_with("walk")), foe.rest_at, foe.rest_scale)
+			func(anim: String) -> bool: return anim.begins_with("idle")), foe.rest_at, foe.rest_scale)
 		var bar: float = foe.drawing.health_bar.position.y
-		assert_lte(bar + foe.drawing.health_bar.size.y, head - 1.0, "%s: its bar clear of its head" % species)
+		assert_lte(bar + foe.drawing.health_bar.size.y, head - 1.0, "%s: its bar clear of its head as it stands" % species)
 		if head > EnemyDrawing.BAR_Y + EnemyDrawing.HEAD_CLEAR:
 			assert_eq(bar, EnemyDrawing.BAR_Y, "%s: its bar where it always stood" % species)
 

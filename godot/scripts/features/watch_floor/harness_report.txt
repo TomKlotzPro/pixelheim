@@ -1,0 +1,4 @@
+# The picture in the crypt's floor: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+mosaic | the picture in the crypt's floor (WatchFloor): how many of its lamps burn, and "standing" while its watch stands round it
