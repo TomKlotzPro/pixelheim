@@ -3,10 +3,11 @@ All of it is cut from bands 128 px long that close on themselves: nothing one se
 from kit import *
 
 W, M = 128, 40  # a band's length, and the margin round it: what crosses its end is drawn on both sides
+HIGH, UP = 56, 24  # a wall as high as one can stand, and how much of it is above the two cells a lower one has
+EDGE = 12  # how far into the rock its top's edge is drawn
 S = 'stone'
-TILE, FACE = {'foot': [9, 17], 'cell': [1, 1]}, {'foot': [9, 33], 'cell': [1, 1]}
+TILE = {'foot': [9, 17], 'cell': [1, 1]}
 OVER = {'over': True}
-FEET = {'foot': [9, 25], 'cell': [1, 1], 'over': True}  # over the wall's last 8 px and the whole cell of floor before it
 Y16, X16 = np.mgrid[0:16, 0:16]
 
 
@@ -188,57 +189,48 @@ def pool(b, x, y, rx, ry, seed, ramp='slate', tone=1, rim=None):
 
 # ---- how a band is cut up
 
-def faces(b, left, right):
-    """Eight faces, and the wall's two ends, laid over whichever face is last."""
-    out = {'face_%d' % (k + 1): (b.piece(k * 16, 0, 16, 32), FACE) for k in range(8)}
-    out['face_left'], out['face_right'] = (left, dict(FACE, **OVER)), (right, dict(FACE, **OVER))
-    return out
-
-
-def feet(b):
-    return {'foot_%d' % (k + 1): (b.piece(k * 16, 0, 16, 24), FEET) for k in range(8)}
+def strip(b, y=0, h=None, **how):
+    """A whole band as one piece, its margins off."""
+    c = Cel(W + 2, (h or b.h - 2 * b.my) + 2)
+    at = (slice(y + b.my, y + b.my + c.h - 2), slice(M, M + W))
+    c.c[1:-1, 1:-1], c.glow[1:-1, 1:-1] = b.c[at], b.glow[at]
+    return c, dict(TILE, **how)
 
 
 def floors(b):
-    return {'floor_%d' % (1 + i + 8 * j): (b.piece(i * 16, j * 16), TILE) for j in range(8) for i in range(8)}
+    """A floor, and the same in the walls' shade, its first rows again under its last."""
+    low = Band(W)
+    low.c = shift(b.c, -1)
+    return {'floor': strip(b), 'floor_low': strip(low, h=W + 8)}
 
 
-def edge(mask, seed=0, inset=2, wave=1.6, r=5, open_corner=None, south=None):
+def edge(mask, seed=0, inset=2, wave=1.6, r=5):
     """How deep each pixel of a cell lies in its own matter, and the side it is nearest to (0 N, 1 E, 2 S, 3 W).
-    `mask`: which neighbours are of that matter too (N 1, E 2, S 4, W 8). The edge leaves the cell `inset` px in, always (`south`: another depth on that side)."""
+    `mask`: which neighbours are of that matter too (N 1, E 2, S 4, W 8). The edge leaves the cell `inset` px in, always."""
     y, x = Y16.astype(float), X16.astype(float)
     g = rng(1000 + seed * 16 + mask)
     calm = np.sin(np.pi * np.arange(16) / 15) ** .6
 
-    def line(inset=inset):
+    def line():
         return inset + np.round(calm * wave * np.interp(np.arange(16), [0, 3, 6, 9, 12, 15], g.uniform(-1, 1, 6)))
     far = np.full((16, 16), 99.)
     d = [y - line()[None, :] if not mask & 1 else far, 15 - x - line()[:, None] if not mask & 2 else far,
-         15 - y - line(inset if south is None else south)[None, :] if not mask & 4 else far, x - line()[:, None] if not mask & 8 else far]
+         15 - y - line()[None, :] if not mask & 4 else far, x - line()[:, None] if not mask & 8 else far]
     deep = np.min(d, axis=0)
     for a, b in ((0, 1), (0, 3), (2, 1), (2, 3)):
         near = (d[a] < r) & (d[b] < r)
         deep = np.where(near, np.minimum(deep, r - np.hypot(r - d[a], r - d[b])), deep)
-    side = np.argmin(d, axis=0)
-    if open_corner is not None:  # all round is ours but one diagonal cell
-        cx, cy = {'ne': (15.5, -.5), 'se': (15.5, 15.5), 'sw': (-.5, 15.5), 'nw': (-.5, -.5)}[open_corner]
-        deep = np.hypot(x - cx, y - cy) - inset - .3
-        side = np.full((16, 16), {'ne': 0, 'se': 1, 'sw': 3, 'nw': 3}[open_corner])
-    return deep, side
+    return deep, np.argmin(d, axis=0)
 
 
-def caps(paint, inset=2, wave=1.6, r=5, south=None):
-    """The tops of the walls, by their neighbours, three of each. `paint(deep, side, seed)`: a cell's codes from how deep each pixel lies in the rock.
-    Past the line round the rock the floor shows, but not over the wall's own face."""
-    out = {}
-    for m in range(16):
-        for v in range(3):
-            deep, side = edge(m, v, inset, wave, r, south=south)
-            out['cap_%d%s' % (m, '_%d' % (v + 1) if v else '')] = (tile16(paint(deep, side, m * 9 + v), (deep >= -1) | (side == 2)), dict(TILE, **OVER))
-    for k in ('ne', 'se', 'sw', 'nw'):
-        deep, side = edge(15, inset=inset, open_corner=k)
-        out['cap_in_' + k] = (tile16(paint(deep, side, 900), deep < 6), dict(TILE, **OVER))
-    return out
+def rim(paint):
+    """The top of a wall along its edge, as four strips one under the other: its north side, its east, its south, its west (EDGE px deep, the line round it first).
+    `paint(deep, side, along)`: the codes from how deep in the rock and how far along its edge; -1 where the rock behind it begins."""
+    c = Cel(W + 2, 4 * EDGE + 2)
+    deep, along = np.mgrid[0:EDGE, 0:W]
+    for side in range(4):
+        c.c[1 + side * EDGE:1 + (side + 1) * EDGE, 1:-1] = np.where(deep < 1, INK, paint(deep - 1, side, along))
+    return {'rim': (c, dict(TILE))}
 
 
 def ways(ramp, tones, seed):
@@ -255,53 +247,51 @@ def ways(ramp, tones, seed):
     return out
 
 
-def coping(ramp, tone, seed0, dark, trim=None):
-    """The top of a wall that was built: flat stones along its edge, long and short, some with their back gone and some gone; behind them the core, and the dark.
-    One a single cell thick has its stones laid right across: two edges and the dark between them made a ladder of it."""
-    def paint(deep, side, seed):
-        g = rng(seed0 + seed)
-        along = np.where((side == 0) | (side == 2), X16, Y16)
-        joints = sorted(g.choice([4, 5, 7, 9, 10, 12], int(g.choice([1, 1, 2])), replace=False))  # the stone that crosses into the next cell is always the same
-        thin = deep.max() < 7
-        if thin:
-            joints = joints[:1]
-        last = joints[-1] if len(joints) > 1 else 99
-        mid = (along >= joints[0]) & (along < last) & (last < 99)
-        swell = np.interp(along, [0, 4, 8, 11, 15], [0, *g.uniform(-1.2, 1.6, 3), 0])
-        back = np.where(mid, g.choice([3.4, 4.4, 7]), 5.4 + swell)
-        if thin:
-            back = np.full(deep.shape, 99.)
-        t = np.where(mid, tone + int(g.choice([-1, 0])), tone)
-        t = np.where(deep < 1, np.minimum(4, t + 1 + ((side == 0) | (side == 3))), np.where(deep >= back - 1, t - 1, t))
-        for a in joints:
-            t = np.where(along == a + (thin & (deep > 0) & (side == 1)), tone - 2, t)
-        core = noise(16, 16, 5, seed0 + seed, 3)
-        code = np.where(deep < back, C(ramp, 0) + np.maximum(t, 0), np.where(deep < back + 3.4 * core, C(ramp, 0), dark))
+def coping(ramp, tone, seed0, trim=None):
+    """The top of a wall that was built: flat stones along its edge, long and short, some with their back gone and some gone; behind them the core, and the dark."""
+    def paint(deep, side, along):
+        g = rng(seed0 + side)
+        ends, x = [], 0
+        while x < W - 7:
+            ends.append(x); x += int(g.choice([7, 9, 10, 12, 15, 18]))
+        n, which = len(ends), np.searchsorted(ends, along, 'right') - 1
+        back = g.choice([4.4, 5.4, 5.4, 6.2, 7.4], n)[which]
+        t = tone + g.choice([-1, 0, 0, 0], n)[which]
+        t = np.where(deep < 1, np.minimum(4, t + 1 + (side in (0, 3))), np.where(deep >= back - 1, t - 1, t))
+        t = np.where(np.isin(along, ends), tone - 2, t)
+        core = ring(EDGE, 3, 27, seed0 + side + 9)[deep, along]
+        code = np.where(deep < back, C(ramp, 0) + np.maximum(t, 0), np.where(deep < back + 3.4 * core, C(ramp, 0), -1))
         if trim:
             code = np.where((deep >= 1) & (deep < 2), np.where(core > .56, C(*trim), C(ramp, tone - 2)), code)
-        if last < 99 and g.random() < .4 and not thin:  # that stone is gone
-            code = np.where(mid & (deep < back) & (deep >= 0), np.where((core > .5) & (deep > .8), C(ramp, 1), C(ramp, 0)), code)
-        nick = g.uniform(1, 14)
-        code = np.where((np.hypot(along - nick, deep * 1.3) < 1.6) & (g.random() < .35), dark, code)
-        return np.where(deep < 0, INK, code)
+        gone = (g.random(n) < .08)[which] & (deep < back)
+        return np.where(gone, np.where((core > .5) & (deep > .8), C(ramp, 1), C(ramp, 0)), code)
     return paint
 
 
-def ends(stones, ramp, seed):
-    """A built wall's two ends: long and short stones, turn about. `stones`: (how high, how deep, tone) from the top down."""
-    out = []
-    for right in (False, True):
-        c, y = Cel(18, 34), 1
-        for i, (high, deep, t) in enumerate(stones):
-            x0, x1 = (2.4, 2.4 + deep) if not right else (14.6 - deep, 14.6)
-            c.rect(int(x0) if not right else int(x0) - 1, y, int(x1) + 1 if not right else 15, y + high - 1, C(ramp, 0))
-            stone(c, [(x0, y + .2), (x1, y + .2), (x1, y + high - 1.4), (x0, y + high - 1.4)], ramp, t - right, seed + i, turn=.3)
-            y += high
-        c.rect(*((15, 1, 16, 32) if right else (1, 1, 1, 32)), INK)
-        for y in (6, 7, 15, 23, 24):
-            c.dot(14 if right else 2, y, INK)
-        out.append(framed(c))
-    return out
+def crust(ramp, *steps, square=1):
+    """The top of rock nobody laid: its edge in the light to the north and the west, then down into the dark. The game strokes it along its line (DungeonArt), so
+    it is told, not drawn: a dot a step, lit above and in the shade below. `steps`: (how far in, how much farther where it wanders, the tone lit, in the shade), the
+    edge first; `square`: how many pixels it goes before it wanders, where it is broken and not worn."""
+    c = Cel(len(steps) + 2, 4)
+    for i, (_, _, sun, shade) in enumerate(steps):
+        c.dot(1 + i, 1, C(ramp, sun)); c.dot(1 + i, 2, C(ramp, shade))
+    return {'crust': (c, {'foot': [1, 3], 'steps': [[far, more] for far, more, _, _ in steps], 'square': square})}
+
+
+def walls(b, dark):
+    """A wall's band, and the same turned from the light; `dark`: the ink of the rock it was cut in, before the game lays that rock itself, and its line's."""
+    low, ink = Band(b.h), Cel(4, 3)
+    low.c = shift(b.c, -1)
+    ink.dot(1, 1, dark); ink.dot(2, 1, INK)
+    return {'wall': strip(b), 'wall_low': strip(low), 'dark': (ink, dict(TILE))}
+
+
+def brow(line, *layers):
+    """What hangs over the top of a wall's face, 8 px of it at most, down to `line` (a row of the band's width): (matter, tone, down to how far past the line)."""
+    b = Band(8)
+    for ramp, tone, past in reversed(layers):
+        b.fill(b.yy <= line[:8] + past, ramp, tone)
+    return b
 
 
 def framed(cel):
@@ -313,33 +303,61 @@ def framed(cel):
 
 # ---- the garrison's crypt
 
+def ends(stones, ramp, seed):
+    """A built wall's two ends, 14 px of them: long and short stones, turn about. `stones`: (how high, how deep, tone) from the top down, `HIGH` px in all."""
+    out = {}
+    for right in (False, True):
+        c, y = Cel(16, HIGH + 2), 1
+        for i, (high, deep, t) in enumerate(stones):
+            x0, x1 = (1.4, 1.4 + deep) if not right else (14.6 - deep, 14.6)
+            c.rect(int(x0), y, int(x1), y + high - 1, C(ramp, 0))
+            stone(c, [(x0, y + .2), (x1, y + .2), (x1, y + high - 1.4), (x0, y + high - 1.4)], ramp, t - right, seed + i, turn=.3)
+            y += high
+        assert y == HIGH + 1
+        out['end_right' if right else 'end_left'] = (framed(c), dict(TILE))
+    return out
+
+
 def crypt_rock():
     """The garrison's own walling, four hundred years on: its courses have sunk, the roof's water has found its way through them, and so have the roots."""
-    b = Band()
+    b = Band(HIGH)
     b.fill(b.yy >= 0, S, 0)
-    courses(b, (5, 12.6, 20, 27.2), ((4, 18, 37, 49, 66, 84, 97, 115), (10, 29, 43, 58, 78, 90, 108, 121), (1, 21, 35, 55, 70, 87, 102, 113)), S, 21, (3, 3, 2, 3, 2, 3, 3),
+    courses(b, (5 + UP, 12.6 + UP, 20 + UP, 27.2 + UP), ((4, 18, 37, 49, 66, 84, 97, 115), (10, 29, 43, 58, 78, 90, 108, 121), (1, 21, 35, 55, 70, 87, 102, 113)), S, 21, (3, 3, 2, 3, 2, 3, 3),
             through=((58, 78, 1, 3), (115, 132, 0, 2)))
+    courses(b, (12, 18, 24), ((8, 23, 40, 57, 71, 88, 104, 120), (1, 15, 31, 48, 65, 79, 96, 112)), S, 2130, (2, 3, 2, 3, 2, 2, 3), sag=.7)
+    for i in range(8):  # over them, the little arches a mason was proud of; two have lost their stone
+        for ((px, _),) in b.each((i * 16 + 8, 0)):
+            r = np.hypot(b.xx - px, (b.yy - 12) * 1.05)
+            hole, ring_ = (r < 4.6) & (b.yy < 13), (r >= 4.6) & (r < 7.2) & (b.yy < 13)
+            b.fill((np.abs(b.xx - px) <= 8) & (b.yy > 3) & (b.yy < 14), S, 1)
+            b.fill(ring_, S, np.where(b.xx < px - 1, 3, 2)); b.fill(ring_ & (r > 6.3) & (b.yy < 10), S, 4 if i % 3 else 3)
+            b.fill(hole, 'ink', 0); b.fill(hole & (b.yy > 9) & (b.xx > px + 1), S, 1)
+            b.rect(int(px) + 6, 11, int(px) + 9, 14, C(S, 2)); b.rect(int(px) + 6, 11, int(px) + 8, 11, C(S, 4)); b.rect(int(px) + 6, 15, int(px) + 9, 15, C(S, 0))
+            if i in (2, 5):
+                b.fill(ring_ & (b.xx > px - (i == 5) * 3) & (b.xx < px + 4), S, 0)
     for y, x0, n in ((8, 69, 9), (10, 70, 6), (15, 93, 10), (17, 93, 7)):  # names, on two of them
         for i in range(n):
             if (i * 5 + y) % 7 not in (2, 5):
-                for ((px, py),) in b.each((x0 + i, y)):
+                for ((px, py),) in b.each((x0 + i, y + UP)):
                     b.dot(px, py, C(S, 1))
-    for i, (x0, x1) in enumerate(((0, 24), (24, 45), (45, 71), (71, 96), (96, 128))):  # the string course under the roof, then the footing
-        stone(b, [(x0 + .8, -1), (x1 - .8, -1), (x1 - 1, 3.6), (x0 + 1, 3.6)], S, (3, 2, 3, 3, 2)[i], 2150 + i, chip=.8)
+    for y in (0, UP):  # the string course, under the roof and half way up a wall that goes higher; then the footing
+        for i, (x0, x1) in enumerate(((0, 24), (24, 45), (45, 71), (71, 96), (96, 128)) if y else ((0, 17), (17, 43), (43, 60), (60, 88), (88, 109), (109, 128))):
+            stone(b, [(x0 + .8, y - 1), (x1 - .8, y - 1), (x1 - 1, y + 3.6), (x0 + 1, y + 3.6)], S, (3, 2, 3, 3, 2, 3)[i], 2150 + i + y, chip=.8)
+        b.shade((b.yy >= y + 4) & (b.yy < y + 5.6 + 1.6 * b.whole(np.repeat(ring(1, 1, 15, 22 + y), HIGH, 0))), -1)
     for i, (x0, x1) in enumerate(((8, 30), (30, 52), (52, 74), (74, 99), (99, 120), (120, 136))):
-        stone(b, [(x0 + .8, 27.6 + i % 2), (x1 - .8, 27.6 + i % 2), (x1 - .6, 33), (x0 + .6, 33)], S, (2, 1, 2, 2, 1, 2)[i], 2170 + i, chip=.7)
-    b.shade((b.yy >= 4) & (b.yy < 5.6 + 1.6 * b.whole(np.repeat(ring(1, 1, 15, 22), 32, 0))), -1)
-    for q in b.each((37, 21), (42, 20.4), (53, 21), (54, 25), (51, 27.4), (38, 27)):  # one stone has come out
+        stone(b, [(x0 + .8, 27.6 + UP + i % 2), (x1 - .8, 27.6 + UP + i % 2), (x1 - .6, 33 + UP), (x0 + .6, 33 + UP)], S, (2, 1, 2, 2, 1, 2)[i], 2170 + i, chip=.7)
+    for q in b.each((37, 21 + UP), (42, 20.4 + UP), (53, 21 + UP), (54, 25 + UP), (51, 27.4 + UP), (38, 27 + UP)):  # one stone has come out
         m = poly(b.h, b.w, q)
         b.fill(m, 'ink', 0); b.fill(m & ~move(m, 0, -1), S, 1); b.fill(m & ~move(m, -1, 0), S, 1)
-    cleft(b, [(12, 13), (14, 17), (12, 20)], S, 3); cleft(b, [(62, 14), (66, 18), (65, 22), (69, 27)], S, 3); cleft(b, [(106, 5), (104, 9), (107, 12)], S, 3)
-    for x, wide in ((40, 3.4), (102, 2.6), (79, 1.6)):
-        seep(b, x, 4, 31, wide, x)
-    root(b, [(30, 3), (32, 8), (30, 13), (33, 18), (32, 23)]); root(b, [(32, 8), (36, 12), (37, 17)]); root(b, [(47, 23), (45, 27), (47, 31)]); root(b, [(89, 3), (87, 9), (90, 14)])
-    for x, y, n in ((34, 27, 10), (98, 27, 8), (57, 28, 5), (22, 20, 4), (120, 28, 4)):
-        moss(b, x, y, n)
-    out = faces(b, *ends(((9, 9, 3), (6, 6, 2), (8, 10, 3), (9, 7, 2)), S, 2190))
-    out.update(caps(coping(S, 2, 2200, C('mould', 0)), wave=1.1, r=3, south=1))
+    for q in (((12, 13), (14, 17), (12, 20)), ((62, 14), (66, 18), (65, 22), (69, 27)), ((106, 5), (104, 9), (107, 12)), ((44, -8), (47, -4), (45, 0), (48, 3))):
+        cleft(b, [(x, y + UP) for x, y in q], S, 3)
+    for x, y, wide in ((40, 14, 3.4), (102, 4 + UP, 2.6), (79, 4 + UP, 1.6)):
+        seep(b, x, y, HIGH - 1, wide, x)
+    for q in (((30, -9), (31, -3), (30, 3), (32, 8), (30, 13), (33, 18), (32, 23)), ((32, 8), (36, 12), (37, 17)), ((47, 23), (45, 27), (47, 31)), ((89, 3), (87, 9), (90, 14))):
+        root(b, [(x, y + UP) for x, y in q])
+    for x, y, n in ((34, 27, 10), (98, 27, 8), (57, 28, 5), (22, 20, 4), (120, 28, 4), (76, 0, 9), (12, -12, 4), (54, 0, 5)):
+        moss(b, x, y + UP, n)
+    out = {**walls(b, C('mould', 0)), **ends(((8, 9, 3), (7, 6, 2), (9, 10, 3), (9, 9, 3), (6, 6, 2), (8, 10, 3), (9, 7, 2)), S, 2190), **rim(coping(S, 2, 2200))}
 
     # what has come down, and what the damp has done with it
     f = Band(24)
@@ -349,7 +367,7 @@ def crypt_rock():
     rubble(f, ((37, 11, 7, 5, 2), (45, 12, 10, 8, 3), (53, 12, 6, 5, 2), (59, 14, 4, 3, 3), (49, 16, 5, 3, 2), (9, 11, 5, 4, 2), (14, 12, 3, 2, 3), (79, 11, 6, 5, 3), (84, 13, 4, 3, 2), (121, 11, 7, 4, 2)), S, 26)
     for x, y, n in ((40, 5, 5), (74, 9, 5), (122, 8, 4)):
         moss(f, x, y, n)
-    out.update(feet(f))
+    out['foot'] = strip(f)
 
     # the flags
     b = Band(W)
@@ -407,23 +425,6 @@ def rows(g, *courses_):
     return [((x0 + i * W / n + g.uniform(-4, 4)) % W, y + g.uniform(-1.3, 1.3)) for y, n, x0 in courses_ for i in range(n)]
 
 
-def flanks(ramp, lit, dark, seed, tall, seam=0):
-    """Where rock turns away: a side in the light, a side in the shade; it breaks every `tall` px or so."""
-    out = []
-    for right in (False, True):
-        g, c, y, k = rng(seed + right), Cel(18, 34), 1, seed
-        while y < 33:
-            h, n, e = int(g.integers(tall - 1, tall + 3)), int(g.integers(3, 8)), int(g.integers(1, 3))
-            y1 = min(32, y + h - 1)
-            if right:
-                c.rect(17 - e - n, y, 16 - e, y1, C(ramp, dark)); c.rect(16 - e, y, 16 - e, y1, C(ramp, dark - 1)); c.rect(17 - e, y, 16, y1, INK); c.rect(17 - e - n + (k % 3) * 2, y1, 16 - e, y1, C(ramp, seam))
-            else:
-                c.rect(e + 1, y, e + n, y1, C(ramp, lit)); c.rect(e + 1, y, e + 1, y1 - 1, C(ramp, lit + 1)); c.rect(e + 1, y, e + n - 1, y, C(ramp, lit + 1)); c.rect(1, y, e, y1, INK); c.rect(e + 1 + (k % 3), y1, e + n, y1, C(ramp, seam))
-            y, k = y1 + 1, k + 1
-        out.append(framed(c))
-    return out
-
-
 def line_of(seed, n, low, high, h=24):
     """A wandering line round a band, between `low` and `high`, as a row of the band's width."""
     return np.pad(low + (high - low) * ring(1, 1, n, seed)[0], M, 'wrap')[None, :].repeat(h, 0)
@@ -436,35 +437,29 @@ CRUST = [["..pq.....", ".pkqpq...", ".qqrqkpq.", "..rpkqqr.", "...qr.r.."], [".p
 
 def sea_rock():
     """Beds of rock the sea has cut under. Twice a day the tide stands half way up them, and it has left what it leaves."""
-    b, g = Band(), rng(11)
-    broken(b, rows(g, (2, 4, 6), (10, 5, 22), (18, 4, 0), (26, 5, 12)), 'reef', 2, 12, (12, 5), 2.1, .5)
-    tide = line_of(13, 7, 14, 19, 32)
+    b, g = Band(HIGH), rng(11)
+    broken(b, rows(g, (3, 5, 9), (10, 4, 26), (18, 5, 3), (26, 4, 6), (34, 5, 22), (42, 4, 0), (50, 5, 12)), 'reef', 2, 12, (12, 5), 2.1, .5)
+    tide = line_of(13, 7, 14, 19, HIGH) + UP
     wet = b.yy > tide
     t = b.c % 8
     lip = (t > np.vstack([t[:1], t[:-1]])) & (b.yy > 2)
     b.shade(wet & ~lip, -1)
-    film = wet & (b.whole(ring(32, 5, 11, 14)) > .56) & (t > 0) & ~lip
+    film = wet & (b.whole(ring(HIGH, 9, 11, 14)) > .56) & (t > 0) & ~lip
     b.fill(film, 'fen', np.clip(t - 1, 0, 2))
-    b.fill(lip & wet & (b.whole(ring(32, 8, 26, 15)) > .5), 'reef', 4)  # the light runs along every wet edge
-    b.shade(lip & wet & (b.whole(ring(32, 8, 26, 15)) > .74), 1)
-    over = line_of(16, 9, .6, 4.4, 32)
-    b.fill(b.yy <= over, 'reef', np.where((b.yy < 1) & (over > 1.6), 3, 2)); b.fill((b.yy > over) & (b.yy <= over + 1.6), 'reef', 0)
+    shine = b.whole(ring(HIGH, 14, 26, 15))
+    b.fill(lip & wet & (shine > .5), 'reef', 4)  # the light runs along every wet edge
+    b.shade(lip & (shine > .74), 1)
     key = {'p': C('tar', 4), 'q': C('tar', 3), 'r': C('tar', 1), 'k': C('reef', 0)}
     for x, y, k in ((7, 15, 1), (12, 17, 3), (30, 13, 0), (39, 16, 2), (58, 17, 1), (64, 19, 2), (85, 14, 0), (94, 17, 3), (99, 16, 2), (118, 16, 1), (124, 18, 2)):
-        for ((px, py),) in b.each((x, y)):
+        for ((px, py),) in b.each((x, y + UP)):
             b.map(px, py, CRUST[k], key)
-    for x, y0, n in ((21, 3, 7), (22, 11, 5), (76, 2, 9), (110, 3, 6), (111, 10, 8), (47, 4, 5)):  # and here it drips
+    for x, y0, n in ((21, 9, 6), (22, 17, 8), (22, 27, 7), (76, 13, 5), (77, 21, 9), (110, 5, 7), (111, 29, 6), (110, 36, 7), (47, 3, 5), (48, 28, 5)):  # and here it drips
         for ((px, py),) in b.each((x, y0)):
             for j in range(n):
-                b.dot(px, py + j, C('reef', 4 if j % 5 < 3 else 3)); b.dot(px + 1, py + j, C('reef', 1))
-    out = faces(b, *flanks('reef', 2, 1, 17, 5))
-
-    def cap(deep, side, seed):
-        sun = (side == 0) | (side == 3)
-        n = noise(16, 16, 5, 300 + seed, 3)
-        t = np.select([deep < 1, deep < 2 + 1.6 * n, deep < 4 + 3 * n, deep < 6.4 + 3 * n], [np.where(sun, 4, 3), np.where(sun, 3, 2), 2, 1], 0)
-        return np.where(deep < 0, INK, np.where(t > 0, C('reef', 0) + t, C('abyss', 0)))
-    out.update(caps(cap, wave=2, r=6))
+                b.dot(px, py + j, C('reef', 4 if j % 5 < 2 else 3)); b.dot(px + 1, py + j, C('reef', 1))
+    over = line_of(16, 9, .6, 4.4, 8)
+    out = {**walls(b, C('abyss', 0)), 'lip': strip(brow(over, ('reef', np.where((np.arange(8)[:, None] < 1) & (over > 1.6), 3, 2), 0), ('reef', 0, 1.6)))}
+    out.update(crust('reef', (1, 0, 4, 3), (2, 1.6, 3, 2), (4, 3, 2, 2), (6.4, 3, 1, 1)))
 
     f = Band(24)
     bank = line_of(18, 9, 3.4, 9.6)
@@ -474,7 +469,7 @@ def sea_rock():
     x1 = int(low[0]); x2 = int(next(x for x in low if 30 < abs(x - x1) < 98))
     pool(f, x1, 12, 9, 3.2, 3, 'reef', 1, ('silt', 2)); pool(f, x2, 11.6, 6, 2.4, 8, 'reef', 1, ('silt', 2))
     rubble(f, ((x1 - 10, 11, 7, 5, 2), (x1 + 10, 12, 5, 4, 2), (x2 + 8, 11, 8, 6, 2), (x2 + 14, 12, 4, 3, 3), (x2 - 8, 13, 4, 3, 2), (x1 + 34, 11, 5, 4, 2)), 'reef', 20)
-    out.update(feet(f))
+    out['foot'] = strip(f)
 
     b = Band(W)
     b.fill(b.yy >= 0, 'silt', 3)
@@ -494,19 +489,25 @@ def sea_rock():
 
 def mine_rock():
     """Rock cut by hand, and what they followed through it: a seam of black iron, at the height of a man's chest, that jumps where the rock has slipped."""
-    b, g = Band(), rng(61)
-    broken(b, rows(g, (3, 5, 4), (11, 6, 15), (20, 5, 2), (28, 6, 9)), 'pit', 3, 62, (9, 6), 1.25, .45)
-    b.shade(b.yy > line_of(63, 9, 23, 28, 32), -1)
+    b, g = Band(HIGH), rng(61)
+    broken(b, rows(g, (3, 5, 18), (11, 6, 5), (19, 5, 12), (27, 5, 4), (35, 6, 15), (44, 5, 2), (52, 6, 9)), 'pit', 3, 62, (9, 6), 1.25, .45)
+    b.shade(b.yy > line_of(63, 9, 23, 28, HIGH) + UP, -1)
     slip = 4.4 * ((b.xx - M) % W > 42) * ((b.xx - M) % W < 97)
-    mid = 13 + 2.4 * np.sin((b.xx - M) * np.pi / 64 + .6) + slip
-    seam = np.abs(b.yy - mid) < line_of(64, 13, 1.8, 4.6, 32)
-    s = Band()
-    broken(s, rows(g, (6, 11, 3), (13, 12, 8), (20, 11, 0), (27, 12, 5)), 'blackiron', 2, 65, (5, 4), 1.3, .45)
-    b.c = np.where(seam, s.c, b.c)
-    b.fill(seam & ~move(seam, 0, 1), 'blackiron', 0); b.fill(move(seam, 0, 1) & ~seam, 'pit', 0)
+    s = Band(HIGH)
+    broken(s, rows(g, (6, 11, 3), (13, 12, 8), (20, 11, 0), (27, 12, 5), (34, 11, 2), (41, 12, 7), (48, 11, 4)), 'blackiron', 2, 65, (5, 4), 1.3, .45)
+
+    def seam(mid, thick):
+        """A seam round the line `mid`: its shadowed top, its bright one, and the rock's own edge over it."""
+        m = np.abs(b.yy - mid) < thick
+        b.c = np.where(m, s.c, b.c)
+        b.fill(m & ~move(m, 0, 1), 'blackiron', 0); b.fill(move(m, 0, 1) & ~m, 'pit', 0)
+        return m
+    mid = UP + 13 + 2.4 * np.sin((b.xx - M) * np.pi / 64 + .6) + slip
+    low = seam(mid, line_of(64, 13, 1.8, 4.6, HIGH))
+    seam(8 + 2 * np.sin((b.xx - M) * np.pi / 64 + 2) + slip, line_of(77, 11, -1.6, 2.8, HIGH))
     for x, n in ((9, 6), (10, 3), (31, 8), (32, 4), (62, 7), (88, 5), (89, 9), (90, 3), (117, 6)):  # it rusts, and runs
         for ((px, _),) in b.each((x, 0)):
-            y0 = int(np.nonzero(seam[:, int(px)])[0].max()) + 1 if 0 <= px < b.w else 0
+            y0 = int(np.nonzero(low[:, int(px)])[0].max()) + 1 if 0 <= px < b.w else 0
             for j in range(n):
                 b.dot(px, y0 + j, C('rust', 2 if j < n * .5 else 1))
     for x, dy, bright in ((16, -1, 1), (37, 1, 0), (55, 0, 1), (73, 1, 0), (93, -1, 1), (108, 0, 0), (123, 1, 1)):  # what one follows it for
@@ -514,24 +515,17 @@ def mine_rock():
             if 0 <= px < b.w - 1:
                 py = int(mid[0, int(px)] + dy)
                 b.dot(px, py, C('blue', 3)); b.dot(px + 1, py, C('blue', 1)); b.dot(px, py + 1, C('blue', 1)); b.dot(px - 1, py, C('blue', 2))
-                if bright and 0 <= py < 32:
+                if bright:
                     b.glow[py, int(px)] = C('blue', 3)
-    over = line_of(66, 16, 1, 3.6, 32)
-    b.fill(b.yy <= over, 'pit', np.where((b.yy < 1) & (over > 1.8), 4, 3)); b.fill((b.yy > over) & (b.yy <= over + 1.4), 'pit', 1)
-    for x, y, n in ((26, 5, 3), (80, 5, 2), (103, 23, 3), (46, 25, 2)):  # the pick, always from the same side
-        for ((px, py),) in b.each((x, y)):
+    for x, y, n in ((26, 5, 3), (80, 5, 2), (103, 23, 3), (46, 25, 2), (8, -14, 3), (58, -9, 3), (92, -16, 2), (118, -6, 3)):  # the pick, always from the same side
+        for ((px, py),) in b.each((x, y + UP)):
             for i in range(n):
                 for j in range(3):
                     b.dot(px + i * 3 - j, py + j + i % 2, C('pit', 4)); b.dot(px + i * 3 - j + 1, py + j + i % 2, C('pit', 1))
-    seep(b, 69, 3, 31, 2.4, 4); seep(b, 113, 19, 31, 1.8, 2)
-    out = faces(b, *flanks('pit', 3, 1, 67, 4))
-
-    def cap(deep, side, seed):
-        sun = (side == 0) | (side == 3)
-        n = np.kron(rng(700 + seed).random((4, 4)), np.ones((4, 4)))  # broken in steps, not worn
-        t = np.select([deep < 1, deep < 2 + 2.4 * n, deep < 4.4 + 3.4 * n], [np.where(sun, 4, 3), np.where(sun, 3, 2), 1], 0)
-        return np.where(deep < 0, INK, np.where(t > 0, C('pit', 0) + t, C('lode', 0)))
-    out.update(caps(cap, wave=2.4, r=3))
+    seep(b, 69, 12, HIGH - 1, 2.4, 4); seep(b, 113, 19 + UP, HIGH - 1, 1.8, 2)
+    over = line_of(66, 16, 1, 3.6, 8)
+    out = {**walls(b, C('lode', 0)), 'lip': strip(brow(over, ('pit', np.where((np.arange(8)[:, None] < 1) & (over > 1.8), 4, 3), 0), ('pit', 1, 1.4)))}
+    out.update(crust('pit', (1, 0, 4, 3), (2, 2.4, 3, 2), (4.4, 3.4, 1, 1), square=4))
 
     f = Band(24)
     f.fill((f.yy >= 8) & (f.yy < 9 + line_of(68, 17, 0, 2.4)), 'pit', 0)
@@ -540,7 +534,7 @@ def mine_rock():
     pool(f, 121, 12, 7, 2.6, 5, rim=('rust', 1))
     rubble(f, ((12, 10, 7, 6, 3), (19, 12, 9, 7, 3), (27, 11, 5, 4, 2), (33, 13, 4, 3, 3), (82, 9, 6, 5, 3), (88, 12, 10, 8, 3), (97, 11, 7, 6, 2), (103, 13, 4, 3, 3), (57, 11, 5, 4, 3), (69, 11, 4, 3, 2)), 'pit', 72)
     rubble(f, ((23, 14, 4, 3, 2), (93, 14, 5, 4, 2), (52, 12, 4, 3, 2), (108, 12, 3, 3, 3)), 'blackiron', 73)
-    out.update(feet(f))
+    out['foot'] = strip(f)
 
     b = Band(W)
     ground(b, 'tread', 3, 74)
@@ -557,7 +551,7 @@ def fall(b, x, w, n, seed, dark=0):
     g = rng(seed)
     y0, y1 = g.uniform(3, 9), g.uniform(.45, .8) * n
     for ((px, _),) in b.each((x + w / 2, 0)):
-        slim = np.clip((n - b.yy) / (n * .6), 0, 1) ** .8 if n < 32 else 1 + .5 * np.clip((b.yy - 25) / 7, 0, 1)
+        slim = np.clip((n - b.yy) / min(n * .6, 19), 0, 1) ** .8 if n < b.h else 1 + .5 * np.clip((b.yy - b.h + 7) / 7, 0, 1) + .16 * np.sin(b.yy / 6.3 + seed)
         half = w / 2 * slim
         u = (b.xx - px - .7 * np.sin(b.yy / 5 + seed)) / np.maximum(half, .4)
         m = (np.abs(u) <= 1) & (b.yy < n) & b.a
@@ -571,21 +565,15 @@ def fall(b, x, w, n, seed, dark=0):
 
 def ice_rock():
     """Water that came down the stone, and stopped. In places one sees the stone; in places, how deep the ice goes."""
-    b, g = Band(), rng(81)
-    broken(b, rows(g, (3, 5, 4), (12, 6, 15), (21, 5, 2), (29, 6, 9)), 'slate', 1, 82, (9, 6), 1.3, .3)
-    for i, (x, w, n) in enumerate(((0, 7, 14), (15, 6, 20), (34, 7, 17), (46, 5, 11), (59, 8, 23), (75, 6, 15), (89, 7, 20), (103, 5, 10), (117, 6, 22))):
+    b, g = Band(HIGH), rng(81)
+    broken(b, rows(g, (3, 5, 20), (11, 6, 7), (19, 5, 28), (27, 5, 4), (36, 6, 15), (45, 5, 2), (53, 6, 9)), 'slate', 1, 82, (9, 6), 1.3, .3)
+    for i, (x, w, n) in enumerate(((0, 7, 38), (15, 6, 44), (34, 7, 41), (46, 5, 35), (59, 8, 47), (75, 6, 39), (89, 7, 44), (103, 5, 34), (117, 6, 46))):
         fall(b, x, w, n, 830 + i, 1)
-    for i, (x, w, n) in enumerate(((5, 10, 32), (18, 5, 24), (25, 11, 32), (39, 6, 21), (52, 4, 14), (54, 6, 27), (65, 12, 32), (81, 5, 19), (84, 7, 27), (94, 9, 32), (109, 4, 13), (112, 7, 25), (122, 5, 17))):
+    for i, (x, w, n) in enumerate(((5, 10, 56), (18, 5, 48), (25, 11, 56), (39, 6, 45), (52, 4, 38), (54, 6, 51), (65, 12, 56), (81, 5, 43), (84, 7, 51), (94, 9, 56), (109, 4, 37), (112, 7, 49), (122, 5, 41))):
         fall(b, x, w, n, 850 + i)
-    over = line_of(86, 17, 1.4, 5.4, 32)
-    b.fill(b.yy <= over, 'glacier', np.where(b.yy < over - 1.2, 5, 4)); b.fill((b.yy > over) & (b.yy <= over + 1), 'glacier', 1)
-    out = faces(b, *flanks('glacier', 4, 2, 87, 9, 2))
-
-    def cap(deep, side, seed):
-        n = noise(16, 16, 5, 800 + seed, 4)
-        t = np.select([deep < 2 + 1.6 * n, deep < 3.4 + 2.6 * n, deep < 5 + 3 * n, deep < 7 + 3 * n], [5, np.where((side == 1) | (side == 2), 3, 4), 2, 1], 0)
-        return np.where(deep < 0, INK, np.where(t > 0, C('glacier', 0) + t, C('floe', 0)))
-    out.update(caps(cap, wave=1.8, r=6))
+    over = line_of(86, 17, 1.4, 5.4, 8)
+    out = {**walls(b, C('floe', 0)), 'lip': strip(brow(over, ('glacier', np.where(np.arange(8)[:, None] < over - 1.2, 5, 4), 0), ('glacier', 1, 1)))}
+    out.update(crust('glacier', (2, 1.6, 5, 5), (3.4, 2.6, 4, 3), (5, 3, 2, 2), (7, 3, 1, 1)))
 
     f = Band(24)
     f.fill((f.yy >= 7) & (f.yy < 10), 'glacier', 1)
@@ -593,7 +581,7 @@ def ice_rock():
     hem = 11.4 + line_of(89, 11, -1.6, 2.6)
     f.fill((f.yy >= bank) & (f.yy < hem), 'glacier', np.where(f.yy < bank + 1.6, 5, 4)); f.fill((f.yy >= hem) & (f.yy < hem + 1), 'glacier', 2)
     rubble(f, ((47, 13, 7, 6, 3), (53, 15, 4, 3, 4), (106, 12, 8, 7, 3), (113, 14, 5, 4, 3), (20, 14, 4, 4, 4)), 'glacier', 90)
-    out.update(feet(f))
+    out['foot'] = strip(f)
 
     b = Band(W)
     y, x = np.mgrid[0:W, 0:W]
@@ -632,16 +620,52 @@ KING = """
 GLYPHS = [['#.', '##'], ['##', '.#'], ['#', '#'], ['##', '#.'], ['.#', '##'], ['##', '##']]
 
 
+HONOURS = [  # over each panel, what its king was thanked for: his crown, his scales, his harvest, his ship
+    """
+....a..a..a....
+....Y..Y..Y....
+...yYy.Y.yYy...
+...YYYyYyYYy...
+...yYYYYYYyg...
+...gggggggggg..
+...yYyyYyyYyg..""".split(),
+    """
+.......Y.......
+.yYYYYYYYYYyg..
+.y.....Y.....g.
+y.g....y....y.g
+yYYYg..y...yYYg
+.ygg...y....yg.
+......yYyg.....""".split(),
+    """
+...Y...Y...Y...
+..yYy.yYy.yYy..
+..yYg.yYg.yYg..
+...yg..Y..yg...
+....yYyYyYg....
+.....yYYYg.....
+....yYg.yYg....""".split(),
+    """
+.......Y.......
+....YYYYYg.....
+....yYYYYYg....
+.....yYYYYg....
+.g.....y.....g.
+..yYYYYYYYYYg..
+...gyyyyyyyg...""".split()]
+
+
 def vault_rock():
-    """The kings had this one built to last: dressed slabs, flat pilasters on the even cells, and in the odd ones what they wished remembered. Two of them have not been."""
-    b = Band()
+    """The kings had this one built to last: dressed slabs, flat pilasters on the even cells, and in the odd ones what they wished remembered. Two of them have not been.
+    Where the roof goes up, a second storey: each pilaster has its capital, and between them each king has what he was thanked for."""
+    b = Band(HIGH)
     R, G = 'regal', 'oldgold'
     b.fill(b.yy >= 0, R, 0)
     for i, (x0, x1, y0, y1, t) in enumerate(((44, 67, 5, 26, 3), (108, 124, 5, 15, 3), (124, 131, 5, 15, 2), (108, 117, 15, 26, 2), (117, 131, 15, 26, 3), (12, 35, 5, 26, 3), (76, 99, 5, 26, 3))):
-        stone(b, [(x0 + .6, y0 + .6), (x1 + .4, y0 + .6), (x1 + .4, y1 - .6), (x0 + .6, y1 - .6)], R, t, 1000 + i, turn=.5, chip=.4)
+        stone(b, [(x0 + .6, y0 + .6 + UP), (x1 + .4, y0 + .6 + UP), (x1 + .4, y1 - .6 + UP), (x0 + .6, y1 - .6 + UP)], R, t, 1000 + i, turn=.5, chip=.4)
     key = {'a': C(R, 4), 'b': C(R, 3), 'c': C(R, 2), 'd': C(R, 0), 'k': C(R, 0), 'W': C(R, 5), 'w': C(R, 3), 'Y': C(G, 4), 'y': C(G, 3), 'g': C(G, 2)}
     for x, whole in ((15, True), (79, False)):  # a king in his niche, and one that has come down
-        for ((px, py),) in b.each((x, 6)):
+        for ((px, py),) in b.each((x, 6 + UP)):
             b.rect(px, py, px + 17, py + 19, C(R, 1)); b.rect(px, py, px + 17, py, C(R, 0)); b.rect(px, py, px, py + 19, C(R, 0)); b.rect(px + 17, py + 1, px + 17, py + 19, C(R, 4)); b.rect(px + 1, py + 19, px + 17, py + 19, C(R, 4))
             b.map(px + 2, py, KING if whole else [''.join('.' if j < 8 + (i - 4) * .5 + (i % 3 == 1) else ch for i, ch in enumerate(row)) for j, row in enumerate(KING)], key)
             if not whole:
@@ -653,53 +677,71 @@ def vault_rock():
     for y in (9, 12, 15, 18, 21):  # his deeds: nobody has read them in a long while
         x = 48
         while x < 64:
-            for ((px, py),) in b.each((x, y)):
+            for ((px, py),) in b.each((x, y + UP)):
                 if (x * 3 + y * 5) % 11 not in (0, 4) and x + y * 1.1 < 78:
                     b.map(px, py, GLYPHS[n % 6], {'#': C(G, 1) if x + y < 64 else C(R, 1)})
             x += len(GLYPHS[n % 6][0]) + 1 + (n % 5 == 2); n += 1
-    cleft(b, [(63, 6), (59, 11), (61, 16), (55, 21), (56, 26)], R, 3); cleft(b, [(26, 6), (29, 9), (28, 12)], R, 1); cleft(b, [(111, 6), (114, 10), (113, 14)], R, 3)
-    for q in b.each((117.6, 15.6), (125, 15.6), (122, 18), (123, 21), (119, 20)):  # a corner gone
+    for q, t in (([(63, 6), (59, 11), (61, 16), (55, 21), (56, 26)], 3), ([(26, 6), (29, 9), (28, 12)], 1), ([(111, 6), (114, 10), (113, 14)], 3)):
+        cleft(b, [(x, y + UP) for x, y in q], R, t)
+    for q in b.each((117.6, 15.6 + UP), (125, 15.6 + UP), (122, 18 + UP), (123, 21 + UP), (119, 20 + UP)):  # a corner gone
         m = poly(b.h, b.w, q); b.fill(m, R, 0); b.fill(m & ~move(m, 0, -1), R, 4); b.fill(m & ~move(m, -1, 0), R, 2)
+    # the second storey: a round arch from one pilaster to the next, and the honour it keeps
+    for i, x in enumerate((24.5, 56.5, 88.5, 120.5)):
+        for ((px, _),) in b.each((x, 0)):
+            here = (np.abs(b.xx - px) <= 11) & (b.yy >= 5) & (b.yy < UP)
+            r = np.hypot(b.xx - px, (b.yy - 23.5) * .69)
+            b.fill(here, R, 2); b.fill(here & (b.yy < 7), R, 1)
+            band = here & (r >= 9.4) & (r < 11.7)
+            b.fill(band, R, np.where(b.xx + b.yy * .4 < px + 8, 4, 3)); b.fill(band & (r < 10.3), R, 2)
+            for k in np.linspace(-1.25, 1.25, 7):  # its stones
+                b.fill(band & (np.abs(np.arctan2(b.xx - px, 23.5 - b.yy) - k) < .045), R, 1)
+            field = here & (r < 9.4)
+            b.fill(field, R, 1); b.fill(field & ((r > 8.4) & (b.xx < px)), R, 0)
+            b.map(int(px) - 7, 14, HONOURS[i], {'a': C(G, 5), 'Y': C(G, 4), 'y': C(G, 3), 'g': C(G, 1)})
+    for ((px, py),) in b.each((56.5, 14)):  # one has been prised off: its shape is left, paler, and the holes of its pins
+        m = (np.abs(b.xx - px) < 7) & (b.yy >= 14) & (b.yy < 21) & ((b.c // 8) == C(G, 0) // 8)
+        b.fill(m, R, 2)
+        for dx, dy in ((-5, 1), (4, 1), (0, 6)):
+            b.dot(px + dx, py + dy, C(R, 0))
     for x in (3, 35, 67, 99):
         for ((px, _),) in b.each((x, 0)):
             for i, t in enumerate((0, 4, 3, 3, 1, 4, 3, 1, 3, 2, 0)):
-                b.rect(px + i, 7, px + i, 25, C(R, t))
-            b.rect(px, 5, px + 10, 6, C(R, 3)); b.rect(px, 5, px + 9, 5, C(R, 4)); b.rect(px, 7, px + 10, 7, C(R, 1)); b.rect(px, 24, px + 10, 25, C(R, 3)); b.rect(px, 24, px + 8, 24, C(R, 4))
-    for q in b.each((67, 12), (72, 13), (74, 17), (70, 20), (67, 19)):  # one has been struck
+                b.rect(px + i, 7 + UP, px + i, 25 + UP, C(R, t)); b.rect(px + i, 12, px + i, UP - 1, C(R, t))
+            b.rect(px, 5 + UP, px + 10, 6 + UP, C(R, 3)); b.rect(px, 5 + UP, px + 9, 5 + UP, C(R, 4)); b.rect(px, 7 + UP, px + 10, 7 + UP, C(R, 1)); b.rect(px, 24 + UP, px + 10, 25 + UP, C(R, 3)); b.rect(px, 24 + UP, px + 8, 24 + UP, C(R, 4))
+            # its capital: two leaves that turn over, and the slab they carry
+            b.map(px - 1, 6, ['abbbbbbbbbbbc', 'dccccccccccck', '.abbckabbckk.', '.kabckabckk..', '..kabbbbcck..', '..kddddddkk..'], {'a': C(R, 5), 'b': C(R, 4), 'c': C(R, 2), 'd': C(R, 1), 'k': C(R, 0)})
+    for q in b.each((67, 12 + UP), (72, 13 + UP), (74, 17 + UP), (70, 20 + UP), (67, 19 + UP)):  # one has been struck
         m = poly(b.h, b.w, q); b.fill(m, R, 1); b.fill(m & ~move(m, 0, -1), R, 3); b.fill(m & ~move(m, 0, 1), R, 0)
-    wear, wear2 = b.whole(ring(32, 1, 23, 101)), b.whole(ring(32, 1, 19, 102))
-    for y, t in enumerate((4, 3, 3, 2, 1, 0)):  # the cornice
-        b.rect(0, y, b.w - 1, y, C(R, t))
-    b.fill((b.yy == 2) & (wear > .34), G, np.where(wear > .7, 3, 2)); b.fill((b.yy == 1) & (wear > .7), R, 4)
+    cleft(b, [(102, 11), (105, 15), (103, 19), (106, 23)], R, 3)
+    wear, wear2 = b.whole(ring(HIGH, 1, 23, 101)), b.whole(ring(HIGH, 1, 19, 102))
+    for y0 in (0, UP):  # the cornice, under the roof and between the two storeys
+        for y, t in enumerate((4, 3, 3, 2, 1, 0)):
+            b.rect(0, y0 + y, b.w - 1, y0 + y, C(R, t))
+        b.fill((b.yy == y0 + 2) & ((wear if y0 else wear2) > .34), G, np.where((wear if y0 else wear2) > .7, 3, 2)); b.fill((b.yy == y0 + 1) & (wear > .7), R, 4)
     for y, t in zip(range(26, 32), (4, 3, 1, 3, 2, 1)):  # the plinth
-        b.rect(0, y, b.w - 1, y, C(R, t))
-    b.fill((b.yy == 28) & (wear2 > .45), G, np.where(wear2 > .72, 2, 1))
-    for x, y0, y1 in ((20, 0, 4), (58, 0, 4), (91, 0, 4), (120, 0, 4), (10, 26, 31), (46, 26, 31), (71, 26, 31), (102, 26, 31)):
+        b.rect(0, y + UP, b.w - 1, y + UP, C(R, t))
+    b.fill((b.yy == 28 + UP) & (wear2 > .45), G, np.where(wear2 > .72, 2, 1))
+    for x, y0, y1 in ((20, 0, 4), (58, 0, 4), (91, 0, 4), (120, 0, 4), (10, 26, 31), (46, 26, 31), (71, 26, 31), (102, 26, 31), (44, -24, -20), (77, -24, -20), (107, -24, -20)):
         for ((px, _),) in b.each((x, 0)):
-            b.rect(int(px), y0, int(px), y1, C(R, 0)); b.rect(int(px) + 1, y0, int(px) + 1, y0, C(R, 5))
-    for x, y in ((33, 0), (76, 0), (108, 0), (28, 26), (84, 26), (118, 26)):  # and what has been knocked off them
-        for ((px, py),) in b.each((x, y)):
+            b.rect(int(px), y0 + UP, int(px), y1 + UP, C(R, 0)); b.rect(int(px) + 1, y0 + UP, int(px) + 1, y0 + UP, C(R, 5))
+    for x, y in ((33, 0), (76, 0), (108, 0), (28, 26), (84, 26), (118, 26), (14, -24), (90, -24)):  # and what has been knocked off them
+        for ((px, py),) in b.each((x, y + UP)):
             b.map(px, py, ['kkkk.', '.kkd.', '..d..'], {'k': C(R, 1), 'd': C(R, 2)})
-    sides = []
-    for right in (False, True):
-        c = b.piece(67 - 48 + 16 if not right else 3, 0, 16, 32)
-        shaft = (INK, C(R, 4), C(R, 3), C(R, 3), C(R, 1), C(R, 4), C(R, 3), C(R, 1), C(R, 3), C(R, 2), C(R, 0))
-        for i, code in enumerate(shaft):
-            c.rect(1 + i + 5 * right, 8, 1 + i + 5 * right, 26, code if not (right and i in (1, 5)) else C(R, 2))
-        c.c[:, 13:] = -1 if not right else c.c[:, 13:]; c.c[:, :6 if right else 0] = -1
-        c.rect(16 if right else 1, 1, 16 if right else 1, 32, INK)
-        for y, t in ((6, 3), (7, 2), (25, 3), (26, 2)):
-            c.rect(6 if right else 2, y, 15 if right else 11, y, C(R, t - right))
-        sides.append(framed(c))
-    out = faces(b, *sides)
-    out.update(caps(coping(R, 3, 1040, C('marble', 0), trim=(G, 1)), wave=.8, r=3, south=1))
+    out = {**walls(b, C('marble', 0)), **rim(coping(R, 3, 1040, trim=(G, 1)))}
+    for right in (False, True):  # its ends: half a pilaster turned to the room
+        c = Cel(16, HIGH + 2)
+        for i, t in enumerate((None, 4, 3, 3, 1, 4, 3, 1, 3, 2, 0) if not right else (0, 2, 3, 3, 1, 2, 3, 1, 3, 2, None)):
+            c.rect(1 + i + 4 * right, 1, 1 + i + 4 * right, HIGH, INK if t is None else C(R, t))
+        for y, t in ((1, 4), (2, 3), (3, 2), (UP + 1, 4), (UP + 2, 3), (UP + 6, 3), (UP + 7, 2), (UP + 25, 3), (UP + 26, 2), (UP + 28, 3), (UP + 32, 1)):
+            c.rect(6 if right else 2, y, 14 if right else 11, y, C(R, t - right))
+        out['end_right' if right else 'end_left'] = (framed(c), dict(TILE))
 
     f = Band(24)
     f.fill((f.yy >= 8) & (f.yy < 9), R, 0)
     for x0, x1, high, low, k in ((2, 34, 1.4, 2, 103), (50, 74, 1.2, 1.6, 104), (74, 106, 2.4, 3, 105), (112, 126, 1, 1.4, 106)):
         drift(f, x0, x1, high, low, 'ash', (2, 1, 1), k)
     rubble(f, ((80, 10, 5, 4, 3), (86, 12, 9, 7, 3), (94, 11, 6, 5, 2), (91, 14, 4, 3, 3), (120, 11, 5, 4, 3), (125, 12, 3, 2, 3), (38, 11, 4, 3, 3)), R, 107)
-    out.update(feet(f))
+    out['foot'] = strip(f)
 
     b, g = Band(W), rng(108)
     b.fill(b.yy >= 0, R, 1)
