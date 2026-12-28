@@ -302,6 +302,6 @@ func test_the_dog_and_cat_match_the_farm_animals() -> void:
 func test_a_leader_keeps_its_own_colours() -> void:
 	for kind: String in ["orc", "frost_wolf"]:
 		var foe := Enemy.new()
-		foe.setup(Bestiary.spawn(kind, true), Vector2.ZERO, "")
+		foe.fighter = Bestiary.spawn(kind, true)
 		add_child_autofree(foe)
 		assert_eq(foe.sprite.self_modulate, Enemy.ELITE_TINT if kind == "orc" else Color.WHITE, kind)
