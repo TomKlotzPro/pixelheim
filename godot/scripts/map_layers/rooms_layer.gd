@@ -182,7 +182,8 @@ static func _shade(root: Node2D, piece: Dictionary, sheets: Dictionary) -> void:
 ## burns or lets the day in. A bed sorts by its head: whoever stands or wakes
 ## on its foot is drawn over it. The hero behind a tall piece is seen through
 ## it, but not through one with a flame, which is drawn by itself over the dark
-## (_burn): its candles hung in the air before them.
+## (_burn): its candles hung in the air before them. A post hides all of them,
+## and its lantern does hang in the air.
 static func furnish(view: MapView) -> void:
 	for piece: Dictionary in view.room["pieces"]:
 		var root := Node2D.new()
@@ -195,7 +196,7 @@ static func furnish(view: MapView) -> void:
 			if String(piece["name"]).begins_with("bed_"):
 				root.position.y -= TILE
 				still.position.y += TILE
-			elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and not WorldArt.about(piece["family"], piece["name"]).has("flame"):
+			elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
 				still.material = see_through_material()
 			_hang(root, piece)
 		else:

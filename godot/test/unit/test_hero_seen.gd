@@ -7,7 +7,8 @@ extends GutTest
 ## walkable cell leaves the hero hidden by something that doesn't. The arch over a gate's passage is meant to be
 ## walked under (PIX-425): it covers the hero's middle, never their head.
 
-const MAPS := ["town@0", "town@4", "overworld", "deepwood", "saltmere", "greyhold", "frostgate", "blackiron", "mirefen", "mountain_road", "morvax_forge"]
+const MAPS := ["town@0", "town@4", "overworld", "deepwood", "saltmere", "greyhold", "frostgate", "blackiron", "mirefen", "mountain_road", "morvax_forge",
+	"town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "observatory", "keep", "town_house@1", "town_house@2", "town_house@3"]
 ## More of the hero than this hidden is lost (the gate's arch: about 0.8).
 const LOST := 0.9
 ## And of a villager.
@@ -112,8 +113,9 @@ func _view(map_id: String, root: Node2D) -> MapView:
 	var actors := Node2D.new()
 	actors.y_sort_enabled = true
 	root.add_child(actors)
-	# The town as it stood after the fire and as it stands grown.
-	var map := MapData.load_tiered("town", Town.projects_through(int(map_id.get_slice("@", 1))), 1) if map_id.begins_with("town@") else MapData.load_by_id(map_id)
+	# The town as it stood after the fire and as it stands grown, the house at each of its sizes.
+	var tier := int(map_id.get_slice("@", 1))
+	var map := MapData.load_tiered("town", Town.projects_through(tier), 1) if map_id.begins_with("town@") else MapData.load_tiered(map_id.get_slice("@", 0), [], tier)
 	var view := MapView.new(map, actors)
 	view.plan(map.spawn)
 	view.build(root)

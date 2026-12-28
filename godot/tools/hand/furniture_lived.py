@@ -7,8 +7,9 @@ PALE = {q: C('pale', int(q)) for q in '01234'}
 WOOL = key(wine='FGHIJ', tar='uvwxyz', moss='KLMNO', slate='abcdef', ivory='pqrst', gilt='6789=', hide='012345')
 
 
-def post_lamp(frame):
-    """An oak that carries the ceiling of a wide room, on a stone so its foot stays dry; a lantern on it, and three notches: a child grew here."""
+def post_lamp(frame, left=False):
+    """An oak that carries the ceiling of a wide room, on a stone so its foot stays dry; a lantern on it, and three notches: a child grew here.
+    Its fellow has its lantern on the other side, and the shoe of the horse that hauled them both."""
     c, yy, xx, cx, y1 = piece(1, 1, 44, 7)
     for k in range(12):                                                       # the braces, bent in the tree
         y = 9 + round((11 - k) * (1 + .5 * (1 - k / 11)))
@@ -21,14 +22,20 @@ def post_lamp(frame):
     for i, t in enumerate((4, 3, 3, 3, 2, 2, 1, 0)):
         c.rect(cx - 4 + i, 7, cx - 4 + i, y1 - 4, C(T, t))
     c.rect(cx - 4, 7, cx + 3, 8, C(T, 1))
-    for x, a, b, t in ((-2, 12, 21, 2), (0, 25, 38, 2), (-3, 34, 43, 2), (1, 14, 19, 1), (-1, 45, 51, 2), (1, 40, 47, 1)):
+    for x, a, b, t in ((-1, 15, 20, 2), (-2, 44, 54, 2), (0, 41, 49, 2), (1, 22, 27, 1), (1, 50, 55, 1)) if left else ((-2, 12, 21, 2), (0, 25, 38, 2), (-3, 34, 43, 2), (1, 14, 19, 1), (-1, 45, 51, 2), (1, 40, 47, 1)):
         c.rect(cx + x, a, cx + x, b, C(T, t))
     c.rect(cx - 4, 36, cx - 4, 45, C(T, 5))                                   # where every shoulder has passed
-    for y in (39, 43, 46):
+    if left:
+        c.map(cx - 3, 30, ['54..32', '4....2', '4....1', '43..21', '.3221.'], {q: C(IRON, int(q)) for q in '12345'})
+    for y in () if left else (39, 43, 46):
         c.rect(cx - 4, y, cx - 2, y, C(T, 1))
     for y in (11, 14):
         c.dot(cx - 1, y, C(T, 0)); c.dot(cx, y, C(T, 4))
     c.rect(cx - 6, y1 - 4, cx + 5, y1, C(S, 2)); c.rect(cx - 6, y1 - 4, cx + 5, y1 - 4, C(S, 4)); c.rect(cx - 6, y1 - 3, cx - 5, y1 - 1, C(S, 3)); c.rect(cx + 4, y1 - 3, cx + 5, y1, C(S, 1)); c.rect(cx - 6, y1, cx + 5, y1, C(S, 0)); c.rect(cx - 4, y1 - 4, cx + 3, y1 - 4, C(S, 1)); c.dot(cx - 6, y1, -1); c.dot(cx + 5, y1, -1)
+    if left:
+        c.rect(cx - 10, 20, cx - 5, 20, C(IRON, 4)); c.rect(cx - 9, 21, cx - 5, 21, C(IRON, 1)); c.dot(cx - 6, 22, C(IRON, 2)); c.dot(cx - 5, 23, C(IRON, 2))
+        lay(c, lambda n: lantern(n, cx - 13, 21, frame))
+        return c, [cx - 10, 27]
     c.rect(cx + 4, 20, cx + 9, 20, C(IRON, 4)); c.rect(cx + 4, 21, cx + 8, 21, C(IRON, 1)); c.dot(cx + 5, 22, C(IRON, 2)); c.dot(cx + 4, 23, C(IRON, 2))
     lay(c, lambda n: lantern(n, cx + 6, 21, frame))
     return c, [cx + 9, 27]
@@ -272,7 +279,9 @@ def tapestry():
 
 
 def lived():
-    posts, tables, piles = [post_lamp(i) for i in range(4)], [table_brew(i) for i in range(4)], [books_pile(i) for i in range(4)]
-    return {'post_lamp': stand([c for c, _ in posts], 1, 1, flame=posts[0][1]), 'table_brew': stand([c for c, _ in tables], 3, 2, flame=tables[0][1]),
+    posts, fellows = [post_lamp(i) for i in range(4)], [post_lamp(i, True) for i in range(4)]
+    tables, piles = [table_brew(i) for i in range(4)], [books_pile(i) for i in range(4)]
+    return {'post_lamp': stand([c for c, _ in posts], 1, 1, flame=posts[0][1]), 'post_lamp_2': stand([c for c, _ in fellows], 1, 1, flame=fellows[0][1]),
+            'table_brew': stand([c for c, _ in tables], 3, 2, flame=tables[0][1]),
             'books_pile': stand([c for c, _ in piles], 1, 1, flame=piles[0][1]), 'counter_bench': bench_top(3), 'counter_bench_2': bench_top(2),
             **{f.__name__: f() for f in (armchair, boots, wall_map, shelf_plates, larder, wares, counter_cloth, herbs_line, tapestry)}}
