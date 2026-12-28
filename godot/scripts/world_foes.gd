@@ -96,6 +96,9 @@ var _ring := {}
 var _places := {}
 var _ring_tick := -1
 var _ring_hero := Vector2.INF
+## How many of each kind have come: each wears the other coat than the one
+## before it (Figures.fighter).
+var _come := {}
 
 
 ## Packs at their homes (the spawns): the species its region and position
@@ -120,6 +123,9 @@ func spawn_enemy(species: String, cell: Vector2i, region := "", spawn_id := "", 
 	var fighter := Bestiary.spawn(species, elite, lift)
 	enemy.fighter = Bestiary.wild(fighter, region) if wild else fighter
 	enemy.fighter.merge(who, true)
+	var come := int(_come.get(species, 0))
+	enemy.fighter["coat"] = come
+	_come[species] = come + 1
 	enemy.region = region
 	enemy.spawn_id = spawn_id
 	enemy.position = MapView.center(cell)

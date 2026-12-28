@@ -168,10 +168,26 @@ static func monster(id: String) -> Dictionary:
 
 
 ## A fighter as drawn: a named one as itself (assets/world/bosses/), once
-## somebody has drawn it, anyone else as its kind.
+## somebody has drawn it, anyone else as its kind: an elite in its leader's
+## look, the others in its coats by turns (`coat`).
 static func fighter(who: Dictionary) -> Dictionary:
 	var named := String(who.get("named", ""))
-	return {"sheet": "bosses/" + named, "family": FigureArt.FAMILY} if FigureArt.table("bosses/bosses.json").has(named) else monster(who["id"])
+	if FigureArt.table("bosses/bosses.json").has(named):
+		return {"sheet": "bosses/" + named, "family": FigureArt.FAMILY}
+	var looks := coats(who["id"])
+	return looks[-1 if who.get("elite", false) else mini(int(who.get("coat", 0)) % 2, looks.size() - 1)]
+
+
+## A kind's looks: its first, then what a kind that goes in packs also has
+## drawn, a second coat and its leader's.
+static func coats(id: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = [monster(id)]
+	var sheet := String(out[0]["sheet"])
+	var folder := sheet.get_slice("/", 0)
+	for other: String in ["_second", "_leader"]:
+		if FigureArt.table("%s/%s.json" % [folder, folder]).has(sheet.get_slice("/", 1) + other):
+			out.append(out[0].merged({"sheet": sheet + other}, true))
+	return out
 
 
 ## `spec` half its size (PIX-489: the two a slain slime bursts into): a sheet
