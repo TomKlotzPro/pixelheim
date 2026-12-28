@@ -157,8 +157,12 @@ func test_the_endings_stop_at_hildas_forge_and_at_maren() -> void:
 	assert_true(roof.has_point(Homecoming.dragon_cell()), "Fafnyr lies on Hilda's forge")
 	assert_string_contains(Homecoming.maren_line(), "You're one of ours now.")
 	assert_string_contains(Homecoming.reply(Homecoming.HOME), "stew")
-	assert_eq(Homecoming.reply_at(Homecoming.HOME), Homecoming.bench(), "at his bench, coming home")
-	assert_eq(Homecoming.reply_at(Homecoming.STAY), Vector2i(40, 4), "at the town's gate, going back up")
+	assert_string_contains(Homecoming.reply(Homecoming.STAY), "the three")
+	for choice: String in [Homecoming.HOME, Homecoming.STAY]:
+		state.mark_seen(Story.ending_scene(choice))
+		var sat: Dictionary = Homecoming.placed([], "town", state.progression, state.settlement, choice == Homecoming.STAY, 0)[0]
+		assert_eq([Vector2i(int(sat["x"]), int(sat["y"])), sat["bench"]], [Homecoming.bench(), true], "%s: on his bench for his last words" % choice)
+		state.progression.story_seen.erase(Story.ending_scene(choice))
 
 
 # ---- The City -----------------------------------------------------------------
