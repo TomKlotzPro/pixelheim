@@ -142,9 +142,10 @@ static func _instead(view: MapView, cell: Vector2i, piece: String) -> void:
 	view.prop_nodes[cell] = DungeonLayer.stand(view, piece, DungeonLayer.foot_of(cell))
 
 
-## Rimefang's lantern goes with the hero who won it.
-static func put_out(view: MapView) -> void:
-	if view == null or view.data.id not in ROOMS or _still_there(view.data.id):
+## Rimefang's lantern leaves its nest once it is `up`, the lantern on its horn
+## (two of them shone in the fight), and goes with the hero who won it.
+static func put_out(view: MapView, up: bool) -> void:
+	if view == null or view.data.id not in ROOMS or not up and _still_there(view.data.id):
 		return
 	var lantern := view.dungeon_objects.get_parent().get_node_or_null("boss_room/" + LANTERN) as Node
 	if lantern != null:

@@ -135,6 +135,26 @@ func test_a_hero_with_both_hands_full_takes_nothing() -> void:
 	world.free()
 
 
+## A chest pushed at from the foot of its row, a hair of the feet over its
+## side: the corner the hero steps round anywhere else took them off it, and E
+## missed. Once open it is walked by like any corner.
+func test_a_hero_pushing_at_a_chest_does_not_slip_by_it() -> void:
+	var world := _stand("icecave_lake", false)
+	var hero: Player = add_child_autofree(world.player)
+	hero.world = world
+	var chest := Vector2i(30, 17)
+	world.map.covered[chest] = true
+	var low := MapView.center(chest + Vector2i.RIGHT) + Vector2(0, 6)
+	hero.position = low
+	hero.moves._round(Vector2.LEFT, 3.0)
+	assert_eq(hero.position, low, "shut: they stay at it")
+	GameState.world.opened_chests.append("icecave_frozen")
+	hero.moves._round(Vector2.LEFT, 3.0)
+	assert_eq(hero.position.x, low.x)
+	assert_gt(hero.position.y, low.y, "open: round it")
+	world.free()
+
+
 class HeldFoes extends Foes:
 	var boss: Node = null
 
