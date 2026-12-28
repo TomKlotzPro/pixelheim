@@ -193,33 +193,48 @@ func test_the_pad_chooses_and_a_travels() -> void:
 	var opened := _open("overworld")
 	var screen: Node = opened[0]
 	var world: StandIn = opened[1]
+	Controls.pad = true
 	_pad(screen, JOY_BUTTON_DPAD_DOWN)
 	_pad(screen, JOY_BUTTON_DPAD_DOWN)
 	assert_eq(screen.destination_id(), "deepwood_pass")
 	_pad(screen, JOY_BUTTON_DPAD_UP)
 	assert_eq(screen.destination_id(), "mountain_gate")
+	assert_true(screen.footer.find_children("*", "Label", true, false).any(func(word: Label) -> bool: return word.text == "travel"), "nothing to click with")
 	_pad(screen, JOY_BUTTON_A)
 	assert_eq(world.went.get("id", ""), "mountain_gate")
 
 
-func test_pointing_chooses_and_a_click_travels() -> void:
+func test_a_click_chooses_and_a_second_travels() -> void:
 	var opened := _open("overworld")
 	var screen: Node = opened[0]
 	var world: StandIn = opened[1]
 	var mirefen := _staffed_card(screen, 3)
 	var move := InputEventMouseMotion.new()
-	mirefen.gui_input.emit(move)
-	assert_ne(screen.destination_id(), "mirefen_pass", "a page opened under a still mouse keeps where the hero is")
 	move.relative = Vector2(2, 0)
 	mirefen.gui_input.emit(move)
-	assert_eq(screen.destination_id(), "mirefen_pass", "pointing at a card chooses it")
+	assert_ne(screen.destination_id(), "mirefen_pass", "pointing at a card changes nothing")
+	_click(mirefen)
+	assert_eq(screen.destination_id(), "mirefen_pass", "a click chooses it")
 	var tag: Control = screen.painting.tag
 	assert_true(Rect2(Vector2.ZERO, screen.painting.custom_minimum_size).encloses(Rect2(tag.position, tag.size)), "its tag kept on the map at the edge")
 	_click(_staffed_card(screen, 1))
-	assert_eq(screen.destination_id(), "mountain_gate", "a tap on another card (no pointer) chooses it first")
+	assert_eq(screen.destination_id(), "mountain_gate", "one on another card chooses that")
 	assert_true(world.went.is_empty())
 	_click(_staffed_card(screen, 1))
-	assert_eq(world.went.get("id", ""), "mountain_gate", "a click on the chosen card travels")
+	assert_eq(world.went.get("id", ""), "mountain_gate", "a second travels")
+
+
+## The card a page opened on is lit already: the first click on it still goes
+## nowhere (the player's was taken out of a cave by it).
+func test_the_first_click_on_the_card_already_lit_goes_nowhere() -> void:
+	var opened := _open("overworld")
+	var screen: MapScreen = opened[0]
+	var world: StandIn = opened[1]
+	assert_eq(screen.selected, 0)
+	_click(_staffed_card(screen, 0))
+	assert_true(world.went.is_empty())
+	_key(screen, KEY_E)
+	assert_eq(world.went.get("id", ""), "town_gate", "E goes")
 
 
 func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
@@ -228,18 +243,31 @@ func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
 	var world: StandIn = opened[1]
 	for entry: Dictionary in screen.painting.places.waypoints():
 		if entry["waypoint"]["id"] == "mirefen_pass":
-			var event := InputEventMouseMotion.new()
-			event.position = screen.painting._center(entry["cell"]) + Vector2(6, -5)
-			event.relative = Vector2(1, 0)
-			screen.painting.gui_input.emit(event)
-			assert_eq(screen.destination_id(), "mirefen_pass", "pointing at it chooses it")
-			for down: bool in [true, false]:
+			for down: bool in [true, false, true, false]:
+				assert_true(world.went.is_empty(), "the first click only chooses")
 				var click := InputEventMouseButton.new()
 				click.button_index = MOUSE_BUTTON_LEFT
 				click.pressed = down
-				click.position = event.position
+				click.position = screen.painting._center(entry["cell"]) + Vector2(6, -5)
 				screen.painting.gui_input.emit(click)
-	assert_eq(world.went.get("id", ""), "mirefen_pass", "and a click on it travels")
+	assert_eq(world.went.get("id", ""), "mirefen_pass", "the second travels")
+
+
+func test_a_page_next_to_blank_says_how_it_fills() -> void:
+	GameState.world.discovered = {}
+	var screen: MapScreen = _open("town")[0]
+	assert_true(screen.blank.visible, "a first day's page")
+	screen.close()
+	GameState.world.discovered = {}
+	for waypoint: Dictionary in Interactables.waypoints():
+		Discovery.discover_around(GameState.world.discovered, MapData.load_by_id(waypoint["mapId"]), Waypoints.cell(waypoint))
+	screen = _open("overworld")[0]
+	assert_false(screen.blank.visible, "the Reach's page names its places: nothing written over them")
+	screen.close()
+	Atlas.walk_all(GameState.world.discovered)
+	screen = _open("town")[0]
+	assert_false(screen.blank.visible, "walked, its roads speak for themselves")
+	screen.close()
 
 
 func test_a_list_that_goes_on_says_so() -> void:

@@ -235,7 +235,7 @@ static func pay(quest: Dictionary) -> String:
 static func accepted(quest: Dictionary, journal := false) -> String:
 	var named := String(quest["name"])
 	if journal:
-		named += Controls.say(" ({key:journal})")
+		named += " " + Controls.say(Text.t("({key:journal} key)"))
 	var line: String = Text.t("Quest accepted: %s.") % named
 	var paid := pay(quest)
 	if paid != "":

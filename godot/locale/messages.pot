@@ -13753,7 +13753,7 @@ msgid "All six buttons are taken: put {skill} on one in Skills (Menu)."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "All six keys are taken: put {skill} on one in Skills ({key:skills})."
+msgid "All six keys are taken: put {skill} on one in Skills ({key:skills} key)."
 msgstr ""
 
 #: assets/data/hints.json
@@ -18945,7 +18945,7 @@ msgid "Four forest herbs, fresh, from the patches in the Whispering Forest. The 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four letters in your satchel ({key:journal})."
+msgid "Four letters in your satchel ({key:journal} key)."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19321,7 +19321,7 @@ msgid "In the hollow of an old oak, at the forest's edge east of the gate."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "In your satchel ({key:journal}): %s."
+msgid "In your satchel ({key:journal} key): %s."
 msgstr ""
 
 #: assets/data/progression.json
@@ -23557,6 +23557,10 @@ msgid "reforge"
 msgstr ""
 
 #: scripts/counters/salvage_tab.gd
+msgid "Break %s down for good? Do it again to go ahead."
+msgstr ""
+
+#: scripts/counters/salvage_tab.gd
 msgid "Nothing to break down. Worn gear stays on your back."
 msgstr ""
 
@@ -23956,6 +23960,10 @@ msgstr ""
 msgid "Armour"
 msgstr ""
 
+#: scripts/goods_page.gd
+msgid "attack"
+msgstr ""
+
 #: scripts/home_screen.gd
 msgid "%s into %s"
 msgstr ""
@@ -24177,6 +24185,10 @@ msgid "+%d HP"
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "A bought house can fit a workbench."
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "A trophy for the shelf at home."
 msgstr ""
 
@@ -24222,10 +24234,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Head"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought house can fit a workbench."
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -24334,10 +24342,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "You've only just had one."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "attack"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -24705,11 +24709,19 @@ msgid "Map %d / %d"
 msgstr ""
 
 #: scripts/map_screen.gd
+msgid "This page is drawn as you walk."
+msgstr ""
+
+#: scripts/map_screen.gd
 msgid "Waypoints"
 msgstr ""
 
 #: scripts/map_screen.gd
 msgid "maps"
+msgstr ""
+
+#: scripts/map_screen.gd
+msgid "travel, or click again"
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -24969,7 +24981,7 @@ msgid "reset"
 msgstr ""
 
 #: scripts/pause_screen.gd
-msgid "Copied. Paste it in a message to whoever gave you the game, and say what happened."
+msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."
 msgstr ""
 
 #: scripts/pause_screen.gd
@@ -25173,6 +25185,10 @@ msgid "Damaged save"
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "Every empty slot still keeps a deleted hero. Another there would erase %s for good."
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
 msgstr ""
 
@@ -25273,6 +25289,10 @@ msgid "You deleted %s. Press %s to bring them back, until another hero takes thi
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "You deleted %s. Saves can bring them back, until another hero takes slot %d."
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "You'll go back to the title."
 msgstr ""
 
@@ -25362,6 +25382,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "sell a stack"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "tabs, past the edge"
 msgstr ""
 
 #: scripts/shop_sign.gd
@@ -26017,6 +26041,10 @@ msgid "%s, in %s."
 msgstr ""
 
 #: scripts/state/quests.gd
+msgid "({key:journal} key)"
+msgstr ""
+
+#: scripts/state/quests.gd
 msgid "In %s."
 msgstr ""
 
@@ -26586,6 +26614,10 @@ msgstr ""
 
 #: scripts/title_screen.gd
 msgid "New Game"
+msgstr ""
+
+#: scripts/title_screen.gd
+msgid "New Game again to go on."
 msgstr ""
 
 #: scripts/title_screen.gd

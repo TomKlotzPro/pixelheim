@@ -242,7 +242,72 @@ func test_any_slot_clears_and_the_hero_in_hand_becomes_a_stand_in() -> void:
 	state.mark_dirty()
 	state.save_now()
 	assert_eq(slots.read(2), {}, "nothing writes the cleared hero back")
-	assert_eq(state.free_slot(), 2, "the next hero takes the cleared slot")
+	assert_eq(state.free_slot(), 3, "the next hero spares the two who can come back")
+
+
+## The book's player deleted the hero they played, and New Game took that page
+## though the third had never been used: gone for good.
+func test_a_new_hero_takes_a_deleted_heros_slot_last() -> void:
+	var state := _fresh_state()
+	state.boot()
+	state.new_hero_in(state.free_slot(), "Wilhelmina", "mage")
+	assert_true(state.clear_slot(1))
+	assert_true(state.standing_in)
+	assert_eq(state.free_slot(), 2, "an empty one first")
+	state.new_hero_in(state.free_slot(), "Bo", "rogue")
+	assert_eq(slots.deleted(1)["name"], "Wilhelmina", "still there to bring back")
+	assert_eq(state.free_slot(), 3)
+	state.new_hero_in(state.free_slot(), "Lou", "cleric")
+	assert_eq(state.free_slot(), 1, "theirs once no other is empty")
+	assert_eq(slots.deleted(1)["name"], "Wilhelmina", "asking takes nothing")
+	slots.restore(1)
+	assert_eq(state.free_slot(), 0)
+
+
+## The bookmarked hero deleted, the title takes up the one saved last of the
+## others; no one, when none is left.
+func test_the_hero_saved_last_is_taken_up_when_the_one_in_hand_goes() -> void:
+	for at: Array in [[1, 100], [2, 300], [3, 200]]:
+		slots.write(at[0], _state(at[1]))
+		var file: Dictionary = SaveCodec.parse_json(_text(slots.path_for(at[0])))
+		file["savedAt"] = at[1]
+		_put(slots.path_for(at[0]), SaveCodec.serialize(file))
+	assert_eq(slots.latest(), 2)
+	var state := _fresh_state()
+	state.boot()
+	state.take_up()
+	assert_eq([state.slot, state.pack.gold], [1, 100], "someone in hand stays")
+	state.clear_slot(1)
+	state.slot_note = "You deleted them."
+	state.take_up()
+	assert_false(state.standing_in)
+	assert_eq([state.slot, state.pack.gold], [2, 300])
+	assert_eq(state.slot_note, "You deleted them.", "still to be said")
+	var settings := GameSettings.new(DIR + "/settings.cfg")
+	settings.load_file()
+	assert_eq(settings.last_slot, 2, "the next launch opens on them")
+	state.save_now()
+	assert_eq(slots.deleted(1)["gold"], 100, "and the deleted one waits")
+	for slot in [2, 3]:
+		state.clear_slot(slot)
+	state.take_up()
+	assert_true(state.standing_in, "none left")
+	slots.restore(2)
+	state.take_up()
+	assert_eq([state.standing_in, state.slot, state.pack.gold], [false, 2, 300], "brought back where they were")
+	state.clear_slot(2)
+	# A save this version can't read keeps the bookmark, whoever else is there.
+	slots.restore(1)
+	_put(slots.path_for(2), "not a save")
+	var unread := _fresh_state()
+	unread.boot()
+	unread.take_up()
+	assert_eq([unread.standing_in, unread.slot], [true, 2])
+	# A harness run's hero lives in no slot, and takes up none.
+	var run := _fresh_state()
+	run.standing_in = true
+	run.take_up()
+	assert_eq(run.slot, GameStateScript.NO_SLOT)
 
 
 func test_save_code_carries_the_hero_whole() -> void:
@@ -617,6 +682,38 @@ func test_new_game_with_every_slot_taken_says_so_and_starts_nothing() -> void:
 	title.close()
 	GameState.slots = kept
 	GameState.standing_in = standing
+	await get_tree().process_frame
+	get_tree().paused = false
+
+
+## With only a deleted hero's slot left empty, New Game asks before it takes
+## it; another line chosen, it asks again.
+func test_new_game_asks_before_it_takes_a_deleted_heros_slot() -> void:
+	for slot in [1, 2, 3]:
+		slots.write(slot, _state(slot))
+	slots.erase(2)
+	var kept := {"slots": GameState.slots, "standing_in": GameState.standing_in, "slot": GameState.slot}
+	GameState.slots = SaveSlots.new(DIR, true)
+	GameState.standing_in = false
+	GameState.slot = 1
+	var title: TitleScreen = preload("res://scripts/title_screen.gd").new()
+	add_child(title)
+	await wait_process_frames(2)
+	var opened := func() -> bool: return title.get_children().any(func(child: Node) -> bool: return child is Cutscene)
+	title._take(1)
+	assert_eq(title.said, "ask")
+	assert_string_contains(title.note.text, "Wanderer")
+	assert_true(title.slip.visible)
+	title._choose(2)
+	assert_false(title.slip.visible, "the question goes with the line")
+	title._take(1)
+	assert_eq(title.said, "ask", "asked anew")
+	assert_false(opened.call(), "nothing begun")
+	title._take(1)
+	assert_true(opened.call(), "the opening, then creation")
+	title.close()
+	for name: String in kept:
+		GameState.set(name, kept[name])
 	await get_tree().process_frame
 	get_tree().paused = false
 

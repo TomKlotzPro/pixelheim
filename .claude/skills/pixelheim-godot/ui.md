@@ -74,7 +74,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 - A button's key stands on a cap, `UiStyle.button(text, action, "{key:interact}")`, never in its words.
 - Gold is `UiStyle.purse` in a screen, `Text.coins` in a row or on a tag, « gold » spelt out in a message.
 - What owns a tooltip needs `texture_filter = TEXTURE_FILTER_NEAREST`, or its paper blurs.
-- A thing's numbers come from one place: better or worse is `Trade.compare` and `Trade.verdict`, what a blow hits for `HeroRules.attack`. The pack, the counter and the Stats page disagreed when each worked them out.
+- A thing's numbers come from one place: better or worse is `Trade.gains` and `Trade.verdict`, what a blow hits for `HeroRules.attack`. The pack, the counter and the Stats page disagreed when each worked them out.
 
 ## Which type, size and colour a word takes
 
@@ -135,7 +135,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 - What closes, or opens under a pressed key, calls `Screen.hush()`: E does nothing for 0.4 s, so the press that ended a talk never buys a loaf.
 - What a talk's E opens (a counter, a ledger) opens `resting`, with no row chosen: the first E only chooses one, the next acts. A question goes further: E does nothing before an arrow has chosen an answer.
 - So in a flow's `--keys` a purchase is two `e`, and the E after a talk is `wait,e`.
-- What can't be taken back (a drop for good, a path walked, a slot cleared) and a big buy ask for the same key again, the loss or the price in the question.
+- What can't be taken back (a drop or a salvage of more than junk, a path walked, a slot cleared) and a big buy ask for the same key again, the loss or the price in the question.
 - A talk is a `DialogueBox`: its `npc` (`id`, `name`, `lines`), then for a question its `choices`, `on_choice` and what the speaker answers to each, `replies`, said in the same box.
 - A talk gives, takes or leads on only once it is heard to its end. One that can't be told again sets `must_hear`, and Esc doesn't leave it.
 - Every card (a chapter, a dawn, a reveal) goes on with E, as with Esc.

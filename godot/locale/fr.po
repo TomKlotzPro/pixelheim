@@ -13753,8 +13753,8 @@ msgid "All six buttons are taken: put {skill} on one in Skills (Menu)."
 msgstr "Boutons pris : placez {skill} dans Compétences (Menu)."
 
 #: assets/data/hints.json
-msgid "All six keys are taken: put {skill} on one in Skills ({key:skills})."
-msgstr "Six touches prises : placez {skill} dans Compétences ({key:skills})."
+msgid "All six keys are taken: put {skill} on one in Skills ({key:skills} key)."
+msgstr "Six touches prises : placez {skill} dans Compétences (touche {key:skills})."
 
 #: assets/data/hints.json
 msgid "Banked gold earns a little daily and is safe when you fall."
@@ -18945,8 +18945,8 @@ msgid "Four forest herbs, fresh, from the patches in the Whispering Forest. The 
 msgstr "Quatre herbes des bois, fraîches, cueillies aux points de récolte de la Forêt murmurante. Les lits du sanctuaire ne restent jamais vides bien longtemps."
 
 #: assets/data/progression.json
-msgid "Four letters in your satchel ({key:journal})."
-msgstr "Quatre lettres dans votre sacoche ({key:journal})."
+msgid "Four letters in your satchel ({key:journal} key)."
+msgstr "Quatre lettres dans votre sacoche (touche {key:journal})."
 
 #: assets/data/progression.json
 msgid "Four of the big ones. Go for the legs, not the shell."
@@ -19321,8 +19321,8 @@ msgid "In the hollow of an old oak, at the forest's edge east of the gate."
 msgstr "Dans le creux d'un vieux chêne, à l'orée de la forêt, à l'est de la porte."
 
 #: assets/data/progression.json
-msgid "In your satchel ({key:journal}): %s."
-msgstr "Dans votre sacoche ({key:journal}) : %s."
+msgid "In your satchel ({key:journal} key): %s."
+msgstr "Dans votre sacoche (touche {key:journal}) : %s."
 
 #: assets/data/progression.json
 msgid "Ink Nobody Can Copy"
@@ -23557,6 +23557,10 @@ msgid "reforge"
 msgstr "reforger"
 
 #: scripts/counters/salvage_tab.gd
+msgid "Break %s down for good? Do it again to go ahead."
+msgstr "Démonter %s pour de bon ? Recommencez pour confirmer."
+
+#: scripts/counters/salvage_tab.gd
 msgid "Nothing to break down. Worn gear stays on your back."
 msgstr "Rien à démonter. L'équipement porté reste sur votre dos."
 
@@ -23956,6 +23960,10 @@ msgstr "%s (%s)"
 msgid "Armour"
 msgstr "Armure"
 
+#: scripts/goods_page.gd
+msgid "attack"
+msgstr "attaque"
+
 #: scripts/home_screen.gd
 msgid "%s into %s"
 msgstr "%s en %s"
@@ -24177,6 +24185,10 @@ msgid "+%d HP"
 msgstr "+%d PV"
 
 #: scripts/inventory_screen.gd
+msgid "A bought house can fit a workbench."
+msgstr "Une maison achetée peut accueillir un établi."
+
+#: scripts/inventory_screen.gd
 msgid "A trophy for the shelf at home."
 msgstr "Un trophée pour l'étagère de la maison."
 
@@ -24223,10 +24235,6 @@ msgstr "Mains"
 #: scripts/inventory_screen.gd
 msgid "Head"
 msgstr "Tête"
-
-#: scripts/inventory_screen.gd
-msgid "Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought house can fit a workbench."
-msgstr "Hilda forge derrière la porte FORGE, Vex concocte derrière POTIONS ; une maison achetée peut accueillir un établi."
 
 #: scripts/inventory_screen.gd
 msgid "Load"
@@ -24335,10 +24343,6 @@ msgstr "Mieux vaut garder ça."
 #: scripts/inventory_screen.gd
 msgid "You've only just had one."
 msgstr "Vous venez d'en prendre."
-
-#: scripts/inventory_screen.gd
-msgid "attack"
-msgstr "attaque"
 
 #: scripts/inventory_screen.gd
 msgid "cures %s"
@@ -24705,12 +24709,20 @@ msgid "Map %d / %d"
 msgstr "Carte %d / %d"
 
 #: scripts/map_screen.gd
+msgid "This page is drawn as you walk."
+msgstr "Cette page se dessine à mesure que vous marchez."
+
+#: scripts/map_screen.gd
 msgid "Waypoints"
 msgstr "Relais"
 
 #: scripts/map_screen.gd
 msgid "maps"
 msgstr "cartes"
+
+#: scripts/map_screen.gd
+msgid "travel, or click again"
+msgstr "voyager, ou cliquez encore"
 
 #: scripts/options_screen.gd
 msgid "%s already does %s. Choose another key."
@@ -24969,8 +24981,8 @@ msgid "reset"
 msgstr "rétablir"
 
 #: scripts/pause_screen.gd
-msgid "Copied. Paste it in a message to whoever gave you the game, and say what happened."
-msgstr "C'est copié. Collez-le dans un message à qui vous a donné le jeu, et dites ce qui s'est passé."
+msgid "Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened."
+msgstr "C'est copié, votre héros avec. Collez-le dans un message à qui vous a donné le jeu, et dites ce qui s'est passé."
 
 #: scripts/pause_screen.gd
 msgid "Paused"
@@ -25173,6 +25185,10 @@ msgid "Damaged save"
 msgstr "Sauvegarde endommagée"
 
 #: scripts/saves_screen.gd
+msgid "Every empty slot still keeps a deleted hero. Another there would erase %s for good."
+msgstr "Chaque emplacement vide garde un héros supprimé. Un autre y effacerait %s pour de bon."
+
+#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
 msgstr "Sa dernière sauvegarde était illisible : voici la précédente."
 
@@ -25273,6 +25289,10 @@ msgid "You deleted %s. Press %s to bring them back, until another hero takes thi
 msgstr "Vous avez supprimé %s. Appuyez sur %s pour annuler la suppression, tant qu'aucun autre héros ne prend cet emplacement."
 
 #: scripts/saves_screen.gd
+msgid "You deleted %s. Saves can bring them back, until another hero takes slot %d."
+msgstr "Vous avez supprimé %s. Sauvegardes permet d'annuler, tant qu'aucun autre héros ne prend l'emplacement %d."
+
+#: scripts/saves_screen.gd
 msgid "You'll go back to the title."
 msgstr "Vous reviendrez à l'écran titre."
 
@@ -25363,6 +25383,10 @@ msgstr "Votre sac"
 #: scripts/shop_screen.gd
 msgid "sell a stack"
 msgstr "vendre le lot"
+
+#: scripts/shop_screen.gd
+msgid "tabs, past the edge"
+msgstr "onglets, passé le bord"
 
 #: scripts/shop_sign.gd
 msgid "A house: %dg, at the door"
@@ -26017,6 +26041,10 @@ msgid "%s, in %s."
 msgstr "%s, %s."
 
 #: scripts/state/quests.gd
+msgid "({key:journal} key)"
+msgstr "(touche {key:journal})"
+
+#: scripts/state/quests.gd
 msgid "In %s."
 msgstr "Repaire : %s."
 
@@ -26587,6 +26615,10 @@ msgstr "Chaque emplacement contient une sauvegarde. Supprimez-en un dans Sauvega
 #: scripts/title_screen.gd
 msgid "New Game"
 msgstr "Nouvelle partie"
+
+#: scripts/title_screen.gd
+msgid "New Game again to go on."
+msgstr "Encore Nouvelle partie pour continuer."
 
 #: scripts/title_screen.gd
 msgid "This browser window won't keep your saves (a private window?). Your hero lasts only while it's open."

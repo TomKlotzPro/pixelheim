@@ -240,8 +240,8 @@ func test_every_quest_accepted_plate_is_its_name_and_its_pay() -> void:
 			for quest: Dictionary in Quests.all():
 				var said := Quests.accepted(quest, true)
 				assert_false(String(quest["brief"]) in said, "%s (%s): its story is the journal's" % [quest["id"], lang])
-				assert_string_contains(said, String(quest["name"]) + Controls.say(" ({key:journal})."), "where it went, hints off or on")
-				assert_false(Controls.say(" ({key:journal})") in Quests.accepted(quest), "the hint seen: the name alone")
+				assert_string_contains(said, String(quest["name"]) + " " + Controls.say(Text.t("({key:journal} key)")) + ".", "where it went, hints off or on")
+				assert_false(Controls.say(Text.t("({key:journal} key)")) in Quests.accepted(quest), "the hint seen: the name alone")
 				if Quests.pay(quest) != "":
 					assert_string_contains(said, Quests.pay(quest), "%s (%s): its pay in full" % [quest["id"], lang])
 				var lines := _plate_lines(said)

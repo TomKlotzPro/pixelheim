@@ -77,7 +77,7 @@ func fill() -> void:
 		list.add_child(card)
 		cards.append({"card": card, "usable": open, "heading": place_heading})
 		if open:
-			# Pointing at a card chooses it; clicking the chosen one travels.
+			# A click on a card chooses it, another travels.
 			# Passed on to the list, which a finger's drag runs.
 			card.mouse_filter = Control.MOUSE_FILTER_PASS
 			card.gui_input.connect(screen.on_card_input.bind(screen.usable.size()))

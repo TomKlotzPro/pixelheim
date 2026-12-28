@@ -363,7 +363,9 @@ func _guide_lines() -> Array[String]:
 	if not here.is_empty():
 		var where: String = Text.t("your workbench") if GameState.world.map_id == "town_house" else Text.mid(Text.t(STATIONS[here[0]]))
 		return [Text.t("At %s") % where, Text.t("E crafts any recipe below you have the makings for.")]
-	var away := Text.t("Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought house can fit a workbench.")
+	# Where each stands today: a stall on the square until its house is up.
+	var done := Town.done_projects(GameState.settlement)
+	var away := "%s. %s. %s" % [Economy.station_hint("smithing", done), Economy.station_hint("alchemy", done), Text.t("A bought house can fit a workbench.")]
 	if not _town_gate().is_empty():
 		return [Text.t("The stations are in town"), away + Text.t(" E travels to the gate.")]
 	return [Text.t("The stations are in town"), away]
@@ -715,9 +717,9 @@ func _craft(entry: Dictionary) -> void:
 		status.text = Text.t("You craft %s%s. %s") % [Catalog.item_name(entry["itemId"]), Text.t(" (two!)") if made["count"] > 1 else "", made["level_line"]]
 
 
-## A drop that can't be undone - a piece of gear, a whole stack - waits for
-## the same key again (PIX-201: on another keyboard the key under a finger
-## may not be the one it seems).
+## A drop can't be undone: it waits for the same key again (PIX-201: on
+## another keyboard the key under a finger may not be the one it seems),
+## unless all that goes is junk.
 var _drop_armed := ""
 var _drop_armed_at := -10.0
 const DROP_CONFIRM_SECONDS := 3.0
@@ -734,11 +736,11 @@ func _drop(whole_stack: bool) -> void:
 	if kept != "":
 		_tell(kept)
 		return
-	var lasting: bool = row["kind"] == "gear" or (whole_stack and int(row.get("count", 1)) > 1)
-	if lasting:
+	var count := int(row.get("count", 1)) if whole_stack else 1
+	if row["kind"] == "gear" or Trade.junk_count(row["item_id"], int(row["count"])) < count:
 		var which := "%s|%s|%s" % [row["kind"], row.get("item_id", ""), String(row.get("piece", {}).get("uid", ""))]
 		var now := GameClock.seconds()
-		var what: String = InventoryState.gear_name(row["piece"]) if row["kind"] == "gear" else Text.count(int(row["count"]), Catalog.item_name(row["item_id"]))
+		var what: String = InventoryState.gear_name(row["piece"]) if row["kind"] == "gear" else Text.count(count, Catalog.item_name(row["item_id"]))
 		var question := Text.t("Drop %s for good? Press %s again.") % [what, Controls.shown("Z" if whole_stack else "X")]
 		# Only the key it named answers, and only while it still shows (PIX-612:
 		# Z took X's question, and so did a question cleared by a step off the row).
@@ -754,7 +756,6 @@ func _drop(whole_stack: bool) -> void:
 		Sound.play("item_drop")
 		status.text = Text.t("You leave %s behind.") % InventoryState.gear_name(piece)
 	else:
-		var count: int = row["count"] if whole_stack else 1
 		GameState.upkeep.drop_item(row["item_id"], count)
 		Sound.play("item_drop")
 		status.text = Text.t("You drop %s.") % Text.count(count, Catalog.item_name(row["item_id"]))

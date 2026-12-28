@@ -90,7 +90,7 @@ func step_worldmap() -> void:
 	world.add_child(screen)
 	await h.get_tree().create_timer(0.3).timeout
 	# `--choose waystation_saltmere` (PIX-322): that waypoint chosen, as
-	# pointing at its card would.
+	# a click on its card would.
 	if flags.has("--choose"):
 		screen.show_waypoint(flags.value("--choose"))
 		await h.get_tree().create_timer(0.3).timeout

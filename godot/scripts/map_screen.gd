@@ -15,8 +15,8 @@ extends Screen
 ## The waypoint chosen in the list is ringed on the map and named there with
 ## the region it sets you down in, so you see where you'd land before you go;
 ## one on another map turns the map to that map's page. Up and down or the pad
-## choose, and so does pointing at a card or at a flag; E, the pad's A or a
-## click on the chosen one travels.
+## choose, and so does a click on a card or on a flag; E, the pad's A or a
+## second click travels, as everywhere in the book.
 
 ## The map's room and the list's width inside the side panel, each in a
 ## window INSET round it, a GAP apart, filling the title's margins (x 80 to
@@ -58,6 +58,8 @@ var page := ""
 static var asked := {}
 var painting: MapPainting
 var list: WaypointList
+## What a page with next to nothing on it says (the first day's stood blank).
+var blank: Label
 ## The waypoints over the legend, or alone.
 var side_column: VBoxContainer
 ## The title's row, the legend past `band_start` there, or nothing.
@@ -134,6 +136,9 @@ func _add_page() -> void:
 	painting.lie_on(frame)
 	painting.gui_input.connect(_on_flag_input)
 	frame.add_child(painting)
+	blank = UiStyle.label("This page is drawn as you walk.", 16, UiStyle.FADED)
+	blank.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 24)
+	painting.add_child(blank)
 
 
 ## The waypoints, as tall as the frame, over the legend when the title's
@@ -207,25 +212,19 @@ func _command(event: InputEvent) -> Callable:
 	return Callable()
 
 
-## Pointing at a card chooses it, once the mouse moves: a page opened by a
-## click would choose whatever lay under it, and turn away from where the hero
-## is. A click on the card already chosen travels. A finger points at nothing:
-## its first tap chooses, the next one travels, and a drag over the cards only
-## runs the list.
+## A click or a tap on a card chooses it, another on it travels: pointing
+## alone chose, and the first click took a player out of their cave. A drag
+## over the cards only runs the list.
 func on_card_input(event: InputEvent, index: int) -> void:
-	var move := event as InputEventMouseMotion
-	if move != null and move.relative != Vector2.ZERO and not Touch.enabled():
-		_choose(index)
 	var click := event as InputEventMouseButton
 	if click == null or click.button_index != MOUSE_BUTTON_LEFT:
 		return
 	if click.pressed:
 		_held = list.scroll.scroll_vertical
 	elif list.scroll.scroll_vertical == _held:
-		if index == selected and (clicked_again(index) or not Touch.enabled()):
+		if clicked_again(index) and index == selected:
 			_travel()
 		else:
-			clicked_again(index)
 			_choose(index)
 
 
@@ -276,7 +275,7 @@ func page_id() -> String:
 	return page
 
 
-## Chooses the open waypoint `id`, as pointing at its card would (the look
+## Chooses the open waypoint `id`, as a click on its card would (the look
 ## book's map): its page shown, the list scrolled to it.
 func show_waypoint(id: String) -> void:
 	for index in usable.size():
@@ -304,6 +303,7 @@ func _show() -> void:
 	Atlas.centre(on_page, size, MAP_BOX / px)
 	painting.village = _village_on(on_page)
 	painting.paint(on_page, px, home, destination)
+	blank.visible = painting.bare()
 	title.text = Depths.page_title(page)
 	pager.visible = pages.size() > 1
 	# "Map" before it: alone beside a dungeon's name it read as its floor.
@@ -348,10 +348,11 @@ func _village_on(on_page: Array[Dictionary]) -> Dictionary:
 
 
 ## The keys as they stand: up and down choose, or with nothing to choose
-## read down the list; E travels only once a waypoint is chosen; left and
-## right turn the page only when there is another.
+## read down the list; E travels only once a waypoint is chosen, and the mouse
+## as it does, at a second click; left and right turn the page only when there
+## is another.
 func _set_footer() -> void:
-	var choosing := 0 if usable.is_empty() else (1 if selected < 0 else 2)
+	var choosing := 0 if usable.is_empty() else 1 if selected < 0 else 2 if Controls.pad or Touch.enabled() else 3
 	var state := choosing * 2 + (1 if pages.size() > 1 else 0)
 	if state == _footer_for:
 		return
@@ -370,6 +371,15 @@ func _set_footer() -> void:
 			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  maps      {key:map} / Esc  close")
 		4:
 			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:interact}  travel      {key:map} / Esc  close")
-		_:
+		5:
 			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  maps      {key:interact}  travel      {key:map} / Esc  close")
+		6:
+			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:interact}  travel, or click again      {key:map} / Esc  close")
+		_:
+			footer = UiStyle.screen_footer("{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  maps      {key:interact}  travel, or click again      {key:map} / Esc  close")
 	add_child(footer)
+
+
+func _hands_changed() -> void:
+	_footer_for = -1
+	_set_footer()

@@ -136,7 +136,7 @@ func open_options() -> void:
 
 func _report() -> void:
 	DisplayServer.clipboard_set(ProblemNote.text())
-	footer.text = Text.t("Copied. Paste it in a message to whoever gave you the game, and say what happened.")
+	footer.text = Text.t("Copied, your hero inside. Paste it in a message to whoever gave you the game, and say what happened.")
 	footer.add_theme_color_override("font_color", UiStyle.INK)
 	Sound.play("ui_confirm")
 	_draw()

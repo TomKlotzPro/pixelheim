@@ -248,6 +248,20 @@ static func compare(piece: Dictionary, worn: Dictionary) -> Dictionary:
 	return out
 
 
+## What the hero gains or loses with `piece` on in place of `worn`, as
+## `compare` has it but for a weapon's damage: the step of their own Attack,
+## with the stat each weapon scales with (a bow said 4 -> 6 to a warrior it
+## took from 13 to 11).
+func gains(piece: Dictionary, worn: Dictionary) -> Dictionary:
+	var steps := compare(piece, worn)
+	if steps.has("damage"):
+		var tried := InventoryState.new()
+		tried.gear.assign(owner.pack.gear + [piece.merged({"uid": "tried"}, true)])
+		tried.equipped = owner.pack.equipped.merged({"weapon": "tried"}, true)
+		steps["damage"] = HeroRules.attack(owner.hero, tried) - HeroRules.attack(owner.hero, owner.pack)
+	return steps
+
+
 ## Worse than `worn`: nothing up and something down. Never worse than nothing.
 static func worse(piece: Dictionary, worn: Dictionary) -> bool:
 	if worn.is_empty():
@@ -270,7 +284,7 @@ func worn_against(item_id: String) -> Dictionary:
 
 ## What the pack's list says of a piece at a glance: "better", "worse",
 ## "mixed" or "same" than what wearing it would take off (`worn_against`,
-## compared as the counter does); an empty slot is better. "" for a piece
+## told as its card does, `gains`); an empty slot is better. "" for a piece
 ## worn, or one no slot takes. A weapon that scales with another stat is
 ## never plainly better nor worse, as junk_piece has it.
 func verdict(piece: Dictionary) -> String:
@@ -282,12 +296,10 @@ func verdict(piece: Dictionary) -> String:
 		return "better"
 	if not same_scaling(piece, worn):
 		return "mixed"
-	var steps := compare(piece, worn).values()
-	if steps.all(func(step: int) -> bool: return step == 0):
-		return "same"
-	if worse(piece, worn):
-		return "worse"
-	return "better" if worse(worn, piece) else "mixed"
+	var steps := gains(piece, worn).values()
+	var up := steps.any(func(step: int) -> bool: return step > 0)
+	var down := steps.any(func(step: int) -> bool: return step < 0)
+	return "mixed" if up and down else "better" if up else "worse" if down else "same"
 
 
 ## Whether two pieces' damage grows with the same stat (armour with none).

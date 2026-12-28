@@ -120,6 +120,8 @@ func test_no_word_leaves_its_box() -> void:
 			for words: String in [
 				"Every slot holds a save. Delete one in Saves to start a new hero.",
 				"This browser window won't keep your saves (a private window?). Your hero lasts only while it's open.",
+				"%s %s" % [SavesScreen.last_room("W".repeat(16)), Text.t("New Game again to go on.")],
+				Text.t("You deleted %s. Saves can bring them back, until another hero takes slot %d.") % ["W".repeat(16), 1],
 			]:
 				title._say("full", words)
 				assert_lte(title.slip.get_rect().end.y, title.footer.position.y, "%s, large %s: %s" % [locale, large, words])

@@ -74,6 +74,7 @@ func _open() -> void:
 		if counters[called].offered():
 			tabs.append(called)
 	tab = maxi(0, tabs.find(start_tab))
+	_kept["Craft"] = (counters["Craft"] as CraftTab).wanted()
 	# The buyback shelf is this visit's: leaving the counter empties it.
 	tree_exiting.connect(func() -> void: GameState.trade.sold_here.clear())
 	if greeting == "":
@@ -219,7 +220,7 @@ func _set_footer() -> void:
 		var stack := not resting and not rows.is_empty() and rows[selected].has("stack") and selling.stack_count() > 1
 		var acts := "" if resting or rows.is_empty() else "{key:interact}  " + _open_tab().verb() + "      "
 		if tabs[tab] == "Buy" and not rows.is_empty():
-			line = "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose      " + acts + "Esc  close"
+			line = "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose      " + acts + "{key:move_left}/{key:move_right}  tabs, past the edge      Esc  close"
 		else:
 			line = ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + acts + ("Z  sell a stack      " if stack else "") + "{key:move_left}/{key:move_right}  tabs      Esc  close"
 	say_keys(Layout.footer_for(reader, line))
@@ -369,12 +370,16 @@ func _on_shelves(event: InputEvent) -> void:
 		return
 	if click.button_index != MOUSE_BUTTON_LEFT:
 		return
-	var index := shelves.good_at(click.position / Book.PX + SHELVES.position)
-	if index < 0:
+	var at := click.position / Book.PX + SHELVES.position
+	var index := shelves.good_at(at)
+	if index < 0 and not shelves.on_dots(at):
 		return
 	if tabs[tab] != "Buy":
 		switch(tabs.find("Buy"))
-	_pressed_on(index)
+	if index < 0:
+		_select((shelves.shelf + 1) * goods if (shelves.shelf + 1) * goods < rows.size() else 0)
+	else:
+		_pressed_on(index)
 
 
 ## A row of the pack pressed from the shelves' side: its tab first.

@@ -16,7 +16,7 @@
   "journal": {"text": "Press {key:journal} to open your journal.", "touch": "Open your journal from the Menu."},
   "forget": {"text": "Old Hessa at the shrine gives your points back: free once, then for gold."},
   "skill_full": {
-    "text": "All six keys are taken: put {skill} on one in Skills ({key:skills}).",
+    "text": "All six keys are taken: put {skill} on one in Skills ({key:skills} key).",
     "touch": "All six buttons are taken: put {skill} on one in Skills (Menu)."
   },
   "board": {
