@@ -132,7 +132,7 @@ const float EDGE_SIDES = 11.0;
 // And its bays, about a cell long: the slow bends alone lay straight for two or
 // three cells on end. How much quicker they come, how deep, in art pixels.
 const float EDGE_QUICK = 3.1;
-const float EDGE_BAYS = 13.0;
+const float EDGE_BAYS = 24.0;
 
 // hash and value_noise (the slow bends of a region's edge), and where an
 // inland water's bank lies, as the reflections read it too.

@@ -7,7 +7,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - A map's tile says which ground a cell is (`WorldTiles.GROUND_TILES`, `PunyTerrain.GROUND`: a new tile goes in both). The shader paints it from `ground.py`'s sheets and masks a cell a texel (`KeptGround`): to change grass or paving, change `ground.py`.
 - **A paved street** is an area in `assets/data/streets.json`: `rect`, `ground`, `from` (the look by the town's age). Its looks are `Streets.LOOKS`, in the order of `LOOKS` in `ground.py`: `test_meadow` and `test_streets` hold both.
 - Keep a row of grass between a street and the water: paving fills its whole cell and would lie on it (`test_streets`).
-- Along open land (`Streets.FRAYED_BY`) a paving is lost stone by stone, the last joints grown over; by a wall's foot its stones are cut to fit.
+- Along open land (`Streets.FRAYED_BY`) a paving is lost stone by stone, the last joints grown over, great flags from the second row too (`stone_gone`); by a house's foot its stones are cut to fit.
 - Two lands meet on the line `tone_bent` draws: slow bends, then bays a cell long (`EDGE_BAYS`). A road out of the snow thaws in tongues (`road_frayed`).
 - The tint mask's alpha is a kind (`KIND_TONE`, `KIND_MIRE`, `KIND_FRINGE`), never a strength: no filter, no blend.
 - A shader reads eight pictures of ours at most, or the browser draws no ground at all (`test_everything_loads`). So the ground's plans share one sheet (`GroundPlans`): add to it rather than bring a ninth.
@@ -29,7 +29,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 ## Woods and what grows
 
 - `Woods.LOOKS` lists the trees of each kind of wood, `Woods.REGIONS` which grow where. `Scatter.SCATTER` is the field's decor, `Scatter.DETAIL` the small things in the grass.
-- Only what stands in the water is drawn wet: a reed is `reed_N` on land and `reed_N_wet` by a bank (`GroundDetail.in_water`), and a tree has no waterline of its own.
+- Only what stands in the water is drawn wet: a reed has a `_wet` picture for a bank's spots (`GroundDetail.in_water`), and a tree has no waterline of its own.
 - To add a tree: draw it in `trees.py`, run `nature.py`, name it in a look. Its json says `sway`, `lies` or `wade`.
 - Everything is dealt by a hash of its cell, never by the game's dice, so a map is the same at each visit and beside its neighbour.
 - Forests are walked through. Nothing grows over what must be seen: a new kind of thing standing in the open adds its cells to `MapView.bare`.
