@@ -45,6 +45,9 @@ const STAIR_HUE := {
 }
 const STAIR_REACH := 56.0
 const STAIR_ENERGY := 0.5
+## Figures no wider than the hero: whoever is behind one shows on both sides
+## of it. Seen whole in its shade, they sat on a stone king's shoulders.
+const FIGURES := ["king", "statue", "armour", "armour_gone"]
 static var _motes_texture: ImageTexture
 static var _glow_texture: ImageTexture
 
@@ -156,7 +159,8 @@ static func foot_of(cell: Vector2i) -> Vector2:
 
 
 ## `piece` standing among the actors, its foot `at`: seen through where it is
-## tall enough to hide a hero, and what shines of it shining, its light round it.
+## tall and wide enough to hide a hero, and what shines of it shining, its
+## light round it.
 static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 	var found := DungeonArt.find(view.dressing["look"], piece)
 	var art := found[0]
@@ -164,7 +168,7 @@ static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 	out.position = at
 	out.add_to_group("decor")
 	if WorldArt.size(art, found[1]).y > PropsLayer.SEEN_OVER:
-		out.material = see_through_material()
+		out.material = hides_material() if piece in FIGURES else see_through_material()
 	view.actors.add_child(out)
 	if DungeonArt.shines(art, found[1]):
 		var lit := WorldArt.sprite(art, found[1], true)

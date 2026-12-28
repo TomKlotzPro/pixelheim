@@ -14,12 +14,17 @@ const NEW_CORNER_S := 1.5
 ## (Fall.OPENS_S) and a moment more.
 const PILLOW := Vector2(-24, -47)
 const ASLEEP_MS := 1300
+## A boss that bars the way says so once in this long: a stair lies in more
+## than one guardian's hall, and roll after roll of the fight ends on it.
+const BARRED_S := 6.0
 
 var world: World
 ## The way the story kept shut that last stopped the hero (`barred`: true
 ## for the mountain's gate, "vault" for the Kings' Vault's door), for the
 ## harness's report.
 var barred_said := ""
+## When a boss last said it bars the way (GameClock.played).
+var _barred_at := -BARRED_S
 
 
 ## Through a portal the hero stepped on (or the harness sent them to): a
@@ -71,6 +76,14 @@ func use_portal(target: Dictionary) -> void:
 ## A boss on the hunt holds the way out: back a step, and told.
 func bar_the_way(boss: Node) -> void:
 	step_back()
+	say_barred(boss)
+
+
+## What `boss` holds the way out with, once in BARRED_S.
+func say_barred(boss: Node) -> void:
+	if GameClock.played() - _barred_at < BARRED_S:
+		return
+	_barred_at = GameClock.played()
 	world.messages.flash(Text.t("%s bars your way: no leaving until the fight is over.") % boss.fighter["name"])
 
 

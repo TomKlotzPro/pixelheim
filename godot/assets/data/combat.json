@@ -4377,7 +4377,7 @@
       "drop": "lich_crown",
       "scale": 2,
       "tint": [1.4, 1.22, 0.62],
-      "hall": {"x": 41, "y": 8, "w": 11, "h": 4},
+      "hall": {"x": 37, "y": 8, "w": 16, "h": 9},
       "guards": "vault_5_3",
       "bites": false,
       "keepsGuard": true,

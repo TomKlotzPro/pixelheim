@@ -13157,8 +13157,8 @@ msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wak
 msgstr "Tour de garde. D'abord Ida. Ensuite Oswin. À l'aube, Rolf, si on le réveille."
 
 #: assets/data/depths.json
-msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\""
-msgstr "Fafnyr, tout là-haut : « Il lui en manque toujours cinq, à celui-là. Éloignez-le de son or, et REMETTEZ-les. »"
+msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK on the hoard. Any corner of it.\""
+msgstr "Fafnyr, tout là-haut : « Il lui en manque toujours cinq, à celui-là. Éloignez-le de son or, et REMETTEZ-les dessus. N'importe quel coin fera l'affaire. »"
 
 #: assets/data/depths.json
 msgid "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
@@ -13201,8 +13201,8 @@ msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone 
 msgstr "La garnison de Greyhold, couchée en rangées sous ses propres chevaliers de pierre. Quelqu'un laissait des bougies ici, autrefois. Plus personne, depuis longtemps."
 
 #: assets/data/depths.json
-msgid "Hands OFF my pile!"
-msgstr "Pas TOUCHE à mon tas !"
+msgid "Hands OFF my hoard!"
+msgstr "Pas TOUCHE à mon or !"
 
 #: assets/data/depths.json
 msgid "I've only just sat down!"
@@ -13245,8 +13245,12 @@ msgid "Oswin, here!"
 msgstr "Oswin, présent !"
 
 #: assets/data/depths.json
-msgid "Put that BACK!"
-msgstr "REMETTEZ ça !"
+msgid "Put that BACK on my hoard!"
+msgstr "REMETTEZ ça sur mon or !"
+
+#: assets/data/depths.json
+msgid "Put the king's treasures back on his hoard"
+msgstr "Remettre les trésors du roi sur son or"
 
 #: assets/data/depths.json
 msgid "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."
@@ -13265,6 +13269,10 @@ msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on
 msgstr "Consigne : un coup de cloche, toute la garde se rassemble. Fantômes non concernés."
 
 #: assets/data/depths.json
+msgid "Stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
+msgstr "Des rois de pierre gardent le pied de l'escalier, le nez tout usé. Quelque chose de très grand y posait le menton."
+
+#: assets/data/depths.json
 msgid "The Kings' Deep"
 msgstr "Les Profondeurs des rois"
 
@@ -13277,8 +13285,8 @@ msgid "The iron bars on the north stair swing open behind him: a straight way up
 msgstr "La grille de l'escalier nord s'ouvre derrière lui : un chemin tout droit vers le haut, jusqu'au pied de l'escalier du donjon."
 
 #: assets/data/depths.json
-msgid "The kings' armoury: racks of rust, a hundred years of it. The fire imps like it down here. It's warm."
-msgstr "L'arsenal des rois : des râteliers de rouille, cent ans de rouille. Les diablotins de feu s'y plaisent. Il fait chaud."
+msgid "The kings' armoury: gilt racks, and not one sword left on them. The fire imps like it down here. It's warm."
+msgstr "L'arsenal des rois : des râteliers dorés, et plus une seule épée dessus. Les diablotins de feu s'y plaisent. Il fait chaud."
 
 #: assets/data/depths.json
 msgid "The north wall's ice cracks: a slide UP to Liane's stair. Don't ask."
@@ -13309,10 +13317,6 @@ msgid "To the foot of Liane's stair"
 msgstr "Vers le pied de l'escalier de Liane"
 
 #: assets/data/depths.json
-msgid "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
-msgstr "Deux rois de pierre gardent le pied de l'escalier, le nez tout usé. Quelque chose de très grand y posait le menton."
-
-#: assets/data/depths.json
 msgid "Two."
 msgstr "Deux."
 
@@ -13339,6 +13343,10 @@ msgstr "Vers la route de la montagne"
 #: assets/data/depths.json
 msgid "Up to the pithead"
 msgstr "Vers le carreau de la mine"
+
+#: assets/data/depths.json
+msgid "Wait! I'm counting."
+msgstr "Attendez ! Je compte."
 
 #: assets/data/depths.json
 msgid "What's left of a fishing boat, wedged in the rock: the one that was bringing Tam's things home. One crate in her hold still says TAM on the lid, in Maren's hand."

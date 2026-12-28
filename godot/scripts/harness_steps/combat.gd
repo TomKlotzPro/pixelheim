@@ -300,12 +300,12 @@ func _send_off(goes: Callable) -> void:
 		mob.queue_free()
 
 
-## The hero stood in the middle of `entry`'s hall (Hunts.hall).
+## The hero stood before `entry`'s lair, for one that keeps to a hall
+## (Hunts.hall).
 func _meet_in_hall(entry: Dictionary) -> void:
-	var hall := Hunts.hall(entry)
-	if not hall.has_area():
+	if not Hunts.hall(entry).has_area():
 		return
-	var cell := Packs.cell_of(hall.get_center())
+	var cell := Hunts.lair(entry) + Vector2i.DOWN
 	world.player.position = MapView.center(cell)
 	world.player.reset_physics_interpolation()
 	world.player_cell = cell

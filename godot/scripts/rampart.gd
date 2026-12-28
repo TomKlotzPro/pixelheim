@@ -61,7 +61,6 @@ const HIDES := 2
 static var _tiles: TileSet
 static var _sources := {}
 static var _unrimmed: ShaderMaterial
-static var _arch: ShaderMaterial
 
 
 ## The wall on `grid` (its cells of PunyTerrain.RAMPART), as drawn: {"pieces":
@@ -225,22 +224,15 @@ static func raise(view: MapView) -> void:
 			HouseArt.stand_on_row(view, planned[kind][cell], cell, 1)
 	for gate: Dictionary in planned["gates"]:
 		var arch := HouseArt.stand_on_row(view, gate["piece"], gate["cells"][0], gate["cells"].size())
-		(arch.get_child(0) as Sprite2D).material = _hides()
+		# Walked under, never seen through: four cells tall, it showed whoever
+		# came out behind it standing on its roof.
+		(arch.get_child(0) as Sprite2D).material = MapLayer.hides_material()
 		var way := WorldArt.sprite(FAMILY, WAYS[gate["piece"]])
 		# Sorted on its far end: whoever walks through stands before it.
 		way.position = HouseArt.foot_of(Rect2i(gate["cells"][0], Vector2i(gate["cells"].size(), 1))) + Vector2.UP * TILE
 		way.material = _goes_on()
 		way.add_to_group("decor")
 		view.actors.add_child(way)
-
-
-## A gatehouse is walked under, never seen through: four cells tall, it showed
-## whoever came out behind it standing on its roof.
-static func _hides() -> ShaderMaterial:
-	if _arch == null:
-		_arch = MapLayer.see_through_material().duplicate() as ShaderMaterial
-		_arch.set_shader_parameter("hides", true)
-	return _arch
 
 
 ## Seen through, with no edge of its own: neither rounded nor rimmed.

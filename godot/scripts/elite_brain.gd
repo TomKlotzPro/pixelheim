@@ -22,6 +22,8 @@ const PRESSED := 0.4
 ## Ready to strike this long and never in reach of the hero, it has missed
 ## them as surely.
 const KEPT_OFF := 4.0
+## What it tells while it stands still for one that counts (stand_still).
+const COUNTING := "counting"
 ## The share of its health where a named monster's second act begins: the
 ## boss bar's notch (PIX-624).
 const ACT_AT := 0.5
@@ -230,7 +232,8 @@ func _try(move: Dictionary) -> bool:
 ## far from where it stops, and its cleave's band and its stamp's ring run as
 ## much further.
 static func in_reach(move: Dictionary, at: Vector2, hero: Vector2, beyond := 0.0) -> bool:
-	var tiles := (at.distance_to(hero) - beyond) / TILE
+	# Pressed against its back they stood nearer than it stops: never struck.
+	var tiles := maxf(0.0, at.distance_to(hero) - beyond) / TILE
 	var reach: Array = move["range"]
 	return tiles >= float(reach[0]) and tiles <= float(reach[1])
 
@@ -493,7 +496,7 @@ func stand_still(seconds: float) -> void:
 		enemy.enter(EnemyState.CHASE)
 	enemy.begin_cast()
 	enemy.play("idle")
-	telling = "counting"
+	telling = COUNTING
 	if keeps_guard:
 		_set_guard(true)
 	_rest = enemy.create_tween()
