@@ -133,12 +133,14 @@ func talk_closed(_who: String) -> void:
 
 
 ## Where the hero is headed, looked at again now: the active lead, and the
-## main story's behind it while something else leads. On the Night of Ash a
-## bucket in hand leads to the nearest fire, not back to the well.
+## main story's behind it while something else leads. On a night of fires a
+## full pail leads to the nearest of them, not back to the well.
 func look_again() -> void:
 	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
 	if GameState.progression.prologue == Prologue.FIRES and hud.world.map.id == "town" and hud.world.interaction.prologue_bucket:
 		bearing["cell"] = Prologue.nearest_fire(hud.world.player_cell, Town.ruins(Town.done_projects(GameState.settlement)), GameState.progression.prologue_doused)
+	elif GameState.progression.bells == Bells.EMBERS and GameState.progression.bells_embers <= 0 and hud.world.map.id == "town" and hud.world.night.bucket:
+		bearing["cell"] = Prologue.nearest_fire(hud.world.player_cell, Bells.fires(), GameState.progression.bells_doused)
 	# A wagon under way: to where it has got to, not where it set off.
 	var due := GameState.questing.escort_due(hud.world.map.id)
 	if not due.is_empty() and bearing.get("quest_id", "") == due["quest"]["id"] and is_instance_valid(hud.world.stage.escort):

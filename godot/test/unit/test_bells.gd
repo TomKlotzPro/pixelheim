@@ -182,6 +182,20 @@ func test_the_roofs_that_burn_are_homes_and_a_well_is_near() -> void:
 	assert_false(Bells.roofs().any(func(roof: Rect2i) -> bool: return roof.has_point(Bells.landing())))
 
 
+## The arrow and the map kept to the square while the roofs burned.
+func test_the_roofs_lead_to_the_well_and_a_full_pail_to_the_nearest_of_them() -> void:
+	_home_from_the_forge()
+	state.questing.bells_begin()
+	state.questing.bells_on()
+	state.progression.bells_embers = 0
+	var lead := Bearing.active(state.progression, state.settlement, state.pack.items)
+	assert_eq([lead["map_id"], lead["cell"]], ["town", Prologue.well()], "an empty pail to the well")
+	for i in Bells.roofs().size():
+		var by := Bells.roofs()[i].end
+		assert_true(Bells.roofs()[i].has_point(Prologue.nearest_fire(by, Bells.fires(), [])), "a full one to the roof beside")
+		assert_false(Bells.roofs()[i].has_point(Prologue.nearest_fire(by, Bells.fires(), [i])), "the next once that one is out")
+
+
 func test_the_lanterns_hold_the_square_and_iva_is_in_reach_of_it() -> void:
 	for cell in Bells.lanterns():
 		assert_true(Bells.holding(cell), "%s is on the square" % cell)

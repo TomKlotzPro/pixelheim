@@ -189,9 +189,11 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 					if i not in progression.bells_lit:
 						_at(lead, "town", Bells.lanterns()[i])
 						break
-			# The embers gone, the roofs they lit (Bells.objective's words).
+			# The embers gone, the roofs they lit (Bells.objective's words):
+			# to the well, and from there where HudNext carries the water.
 			if progression.bells == Bells.EMBERS and progression.bells_embers <= 0 and step.has("textFires"):
 				lead["step"] = String(step["textFires"])
+				_at(lead, "town", Prologue.well())
 		"chosen":
 			# Morvax with his question (PIX-253 step 10): by the fountain
 			# after the collar.
