@@ -23,7 +23,8 @@
           "find": "seacave_wreck",
           "notes": [
             {"x": 39, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."},
-            {"x": 40, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."}
+            {"x": 40, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."},
+            {"x": 32, "y": 8, "note": "A watering can, and three rows sown to a string. One of the smugglers has a secret."}
           ],
           "fords": [
             {"x": 8, "y": 9, "w": 2, "h": 2},
@@ -44,6 +45,42 @@
               {"monsterId": "skeleton", "size": 3}
             ],
             "setPiece": "wreck"
+          },
+          "stands": [
+            {"x": 31, "y": 4, "piece": ""},
+            {"x": 34, "y": 5, "piece": "roof_1"},
+            {"x": 35, "y": 5, "piece": ""},
+            {"x": 25, "y": 7, "piece": "roof_2"},
+            {"x": 32, "y": 8, "piece": "watering_can"}
+          ],
+          "garden": {
+            "x": 31.2,
+            "y": 7.1,
+            "wide": 78,
+            "high": 190,
+            "note": "The roof fell in here, long ago. The garden came in after it.",
+            "turf": {"x": 25, "y": 4},
+            "mirror": {"x": 29.6, "y": 7.2, "wide": 27, "tall": 14},
+            "plants": {
+              "birch_1": [[31.5, 5]],
+              "fern_1": [[27.3, 5.6], [33.2, 5.2], [29.2, 9.9]],
+              "fern_2": [[28.6, 4.7], [32.6, 6.1], [26.3, 9.3], [36.2, 6.4]],
+              "grass_tall_1": [[30.2, 4.8], [32.2, 9.3], [26.4, 6.6]],
+              "grass_tall_2": [[32.7, 7.2], [31.1, 9.7], [31.95, 8.55], [31.7, 6.2]],
+              "grass_tall_3": [[34.1, 9.6], [27.6, 9.6]],
+              "flower_white_1": [[33.4, 6.6], [30.5, 9.8]],
+              "flower_white_2": [[31.9, 5.7], [35.6, 6.6]],
+              "flower_yellow_1": [[32.4, 9.7], [29.6, 4.9]],
+              "flower_blue_1": [[34.2, 6.5], [33.3, 9.9]],
+              "flower_blue_2": [[26.8, 7.6]],
+              "flower_lilac_1": [[36.3, 7.6], [35.2, 9.8]],
+              "mushroom_2": [[28.1, 5.0]],
+              "reed_1": [[32.1, 7.9], [27.0, 8.6]],
+              "reed_2": [[32.4, 8.5], [31.95, 9.2]],
+              "sprout_1": [[33.5, 7.5], [34.8, 7.5]],
+              "leek_2_1": [[33.5, 8.2], [34.9, 8.2]],
+              "carrot_2": [[33.2, 8.9], [34.0, 8.9], [34.8, 8.9]]
+            }
           }
         },
         {

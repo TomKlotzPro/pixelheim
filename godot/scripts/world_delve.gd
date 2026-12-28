@@ -127,8 +127,8 @@ func _opened(cell: Vector2i) -> void:
 func arrive(map: MapData, first: bool) -> void:
 	var line := Depths.floor_line(map.id)
 	if line != "":
-		world.messages.log_here(line)
+		world.messages.log_here(line, true)
 	var word := Depths.deep_word(map.id) if first else ""
 	if word != "":
-		world.messages.log_here(word)
+		world.messages.log_here(word, true)
 

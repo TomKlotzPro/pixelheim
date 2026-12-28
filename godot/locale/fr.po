@@ -13185,6 +13185,10 @@ msgid "A font cut from the reef, the sea turning in it with nobody to stir it. S
 msgstr "Une vasque taillée dans le récif, où la mer tourne sans que personne la remue. Quelqu'un y laisse encore des bougies."
 
 #: assets/data/depths.json
+msgid "A watering can, and three rows sown to a string. One of the smugglers has a secret."
+msgstr "Un arrosoir, et trois rangs semés au cordeau. Un des contrebandiers a un secret."
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr "Tout le monde est là. La grille se lève, avec cinquante ans de retard."
 
@@ -13351,6 +13355,10 @@ msgstr "Les coffres des anciens rois, tous cabossés en forme de dragon endormi 
 #: assets/data/depths.json
 msgid "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and fresh air."
 msgstr "La cage à minerai descend son puits dans un fracas de chaînes, et sa grille s'ouvre : une montée jusqu'au carreau de la mine, et le grand air."
+
+#: assets/data/depths.json
+msgid "The roof fell in here, long ago. The garden came in after it."
+msgstr "La voûte s'est effondrée ici, il y a longtemps. Le jardin est entré à sa suite."
 
 #: assets/data/depths.json
 msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."

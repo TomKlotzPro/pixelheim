@@ -452,7 +452,9 @@
     "piles": {"event": "amb_piles", "reach": 4},
     "boats": {"event": "amb_boats", "reach": 5},
     "cloth": {"event": "amb_cloth", "reach": 5},
-    "cinders": {"event": "amb_cinders", "reach": 3}
+    "cinders": {"event": "amb_cinders", "reach": 3},
+    "garden_day": {"event": "amb_forest_day", "reach": 6},
+    "garden_night": {"event": "amb_forest_night", "reach": 6}
   },
   "beds": ["wind", "deepwind", "rain"],
   "themes": {

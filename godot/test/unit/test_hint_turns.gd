@@ -245,7 +245,7 @@ func test_a_place_speaks_before_what_followed_the_hero_in() -> void:
 	world.messages.flash("Old Wenna sends Brin's best rope.")
 	world.messages.flash("A post box goes up on the square.")
 	world.map.id = "seacave"
-	world.messages.log_here("The Sea Cave, floor 1 of 3")
+	world.messages.log_here("The Sea Cave, floor 1 of 3", true)
 	hud.hint("tide")
 	assert_false(world.messages.up(), "the thanks step aside")
 	assert_eq(said.call(), "The Sea Cave, floor 1 of 3")
@@ -258,11 +258,13 @@ func test_a_place_speaks_before_what_followed_the_hero_in() -> void:
 			(chip.get_meta("fade") as Tween).custom_step(30.0)
 	assert_string_contains(world.messages.message_label.text, "Brin's best rope", "and the first of them again")
 	# What is said once they are there is an answer to something: at once.
-	world.messages.log_here("The Sea Cave, floor 2 of 3")
+	world.messages.log_here("The Sea Cave, floor 2 of 3", true)
 	assert_false(world.messages.up())
 	world.messages.flash("The Hollow Captain hears the bell, not you.")
 	assert_string_contains(world.messages.message_label.text, "hears the bell", "E is answered at once")
 	assert_true(world.messages.up())
+	world.messages.log_here("The roof fell in here, long ago.")
+	assert_true(world.messages.up(), "and what they find there cuts no answer off")
 
 
 ## PIX-446: the "Quest accepted" plate says what a quest pays in full.
@@ -490,7 +492,7 @@ func _waiting() -> Array:
 ## moment said after it waits it out.
 func test_a_roar_shows_as_its_act_begins() -> void:
 	var messages := world.messages
-	messages.log_here("The Blackiron Shafts, floor 3 of 3")
+	messages.log_here("The Blackiron Shafts, floor 3 of 3", true)
 	messages.log_fight("The Seam Warden heaves itself up.")
 	assert_eq(_lines(), ["The Seam Warden heaves itself up."], "seen, ahead of the floor's line")
 	messages.log_now("The Seam Warden is afflicted by burn!")
@@ -548,7 +550,7 @@ func test_a_fights_lines_go_with_a_fall_or_the_map() -> void:
 ## said later still takes the place.
 func test_lines_said_along_show_in_turn_ahead_of_the_rest() -> void:
 	var messages := world.messages
-	messages.log_here("The Kings' Vault, floor 5 of 5")
+	messages.log_here("The Kings' Vault, floor 5 of 5", true)
 	messages.log_fight("The Hollow King flings his hoard!")
 	messages.log_lines(["The Hollow King leaves you Old King's Crown!"], true, true)
 	messages.log_fight("Under the throne, a stair going down.")
@@ -1141,11 +1143,11 @@ func test_a_card_stands_clear_of_the_foes_labels() -> void:
 ## words. The map left's line goes, and the new floor's shows.
 func test_a_floors_line_is_its_own_floors() -> void:
 	world.map.id = "seacave"
-	world.messages.log_here("The Sea Cave, floor 1 of 3")
+	world.messages.log_here("The Sea Cave, floor 1 of 3", true)
 	var words := func() -> Array: return world.messages.log_box.get_children().filter(func(chip: Node) -> bool: return not chip.is_queued_for_deletion()).map(func(chip: Node) -> String: return (chip.get_child(0) as Label).text)
 	assert_eq(words.call(), ["The Sea Cave, floor 1 of 3"])
 	world.map.id = "seacave_galleries"
-	world.messages.log_here("The Sea Cave, floor 2 of 3")
+	world.messages.log_here("The Sea Cave, floor 2 of 3", true)
 	assert_eq(words.call(), ["The Sea Cave, floor 2 of 3"], "the floor come to, the one left gone")
 
 

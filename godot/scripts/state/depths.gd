@@ -338,6 +338,12 @@ static func dress(map: MapData) -> MapData:
 	# The watch's bells hung on a planned floor (WatchBells).
 	for bell: Dictionary in entry.get("bells", []):
 		map.grid[_cell(bell)] = "bell"
+	# What stands on a planned floor over what its seed laid (the sea cave's
+	# roof, where it came down): `piece` on the look's sheet, "" where it is
+	# another's to draw.
+	for stood: Dictionary in entry.get("stands", []):
+		map.grid[_cell(stood)] = "rock"
+		map.pieces[_cell(stood)] = String(stood["piece"])
 	# What is to be read or looked at there (the cellars' duty roster, the
 	# galleries' shining pool).
 	for pinned: Dictionary in entry.get("notes", []):

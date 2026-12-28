@@ -33,8 +33,15 @@ uniform float frost = 0.0;
 uniform float mire = 0.0;
 uniform float coast = 0.0;
 uniform float rain = 0.0;
-// The light that comes down in shafts between the trees; black for none.
+// The light that comes down in shafts between the trees, black for none, and
+// which way on the screen.
 uniform vec3 shaft_light = vec3(0.0);
+uniform vec2 shaft_way = vec2(0.47, 0.883);
+// Or through the one hole in a cave's roof (RoofGarden): the middle of where
+// it falls, half its breadth and how high it is seen, in pixels, none at 0;
+// and how hard it rains in with it.
+uniform vec4 well = vec4(0.0);
+uniform float well_rain = 0.0;
 // How hard a storm drives it.
 uniform float gale = 0.0;
 uniform vec3 light = vec3(1.0);
@@ -68,11 +75,10 @@ const vec3 DROP = vec3(0.4, 0.5, 0.6);
 const float DROP_LIT = 0.4;
 // How far frost reaches in from the edges, in pixels, at most.
 const float FROST_REACH = 36.0;
-// The light between the trees comes down this way on the screen, in shafts:
+// The light between the trees comes down in shafts:
 // how far apart the canopy's gaps are and how wide, in art pixels across the
 // light, broad ones and thin ones; how long a shaft stays open along it; in
 // how many tones; and how much of it hangs in the air whatever is behind.
-const vec2 SHAFT_WAY = vec2(0.47, 0.883);
 const vec2 GAPS = vec2(82.0, 38.0);
 const vec2 SLITS = vec2(47.0, 9.0);
 const float SHAFT_LONG = 620.0;
@@ -80,6 +86,15 @@ const float SHAFT_TONES = 3.0;
 const float SHAFT_AIR = 0.12;
 // How far either side of the line between two tones it is dithered.
 const float SHAFT_DITHER = 0.24;
+// Through a hole its shafts are this much closer; the round it falls on is
+// this flat; what of it has no shaft in it; and in how many tones it goes.
+const float WELL_CLOSER = 3.4;
+const float WELL_FLAT = 0.56;
+const float WELL_EVEN = 0.22;
+const float WELL_TONES = 5.0;
+// How much of what it falls past it brightens, and how much of it hangs in
+// the cave's air: the ground under it has a light of its own.
+const vec2 WELL_AIR = vec2(0.25, 0.5);
 // The dust that shines in them: one speck at most to a square of so many art
 // pixels, how many of the squares have one, and how it drifts.
 const float DUST = 15.0;
@@ -121,6 +136,17 @@ float shafts(float across, float along, vec2 row, float own, float rounds) {
 	return best;
 }
 
+// How much of the light through the hole is at `px`, `shaft` of it in its
+// shafts: a column leaning as it falls, gone by its height, on a flat round.
+float through_hole(vec2 px, float shaft, float rounds) {
+	vec2 off = px - well.xy;
+	float up = max(-off.y, 0.0);
+	vec2 round_ = vec2(off.x + up * shaft_way.x / shaft_way.y, max(off.y, 0.0) / WELL_FLAT) / well.z;
+	float edge = length(round_) + 0.3 * (value_noise(px / vec2(7.0, 11.0)) - 0.5);
+	float much = (WELL_EVEN + (1.0 - WELL_EVEN) * shaft) * smoothstep(1.0, 0.55, edge) * (1.0 - smoothstep(0.25, 1.0, up / well.w));
+	return floor(much * WELL_TONES + rounds) / WELL_TONES;
+}
+
 void fragment() {
 	// Screen UV per rect UV (the canvas may sit letterboxed in the window),
 	// and per pixel of the world.
@@ -152,18 +178,25 @@ void fragment() {
 	}
 	// The light between the trees; the moon's off whatever a lamp lights.
 	if (shaft_light.g > 0.0) {
-		float across = dot(px, vec2(-SHAFT_WAY.y, SHAFT_WAY.x));
-		float along = dot(px, SHAFT_WAY);
+		float closer = well.z > 0.0 ? WELL_CLOSER : 1.0;
+		float across = dot(px, vec2(-shaft_way.y, shaft_way.x)) * closer;
+		float along = dot(px, shaft_way);
 		ivec2 block = ivec2(floor(px / 2.0)) & ivec2(3);
 		float rounds = 0.5 + SHAFT_DITHER * ((BAYER[block.y * 4 + block.x] + 0.5) / 16.0 - 0.5);
 		float shaft = min(0.72 * shafts(across, along, GAPS, 1.0, rounds) + 0.42 * shafts(across, along, SLITS, 11.0, rounds), 1.0);
 		shaft *= 1.0 - sun.w * smoothstep(WARM.x, WARM.y, c.r - c.b);
+		vec2 air = vec2(1.0, SHAFT_AIR);
+		if (well.z > 0.0) {
+			air = WELL_AIR;
+			shaft = through_hole(px, shaft, rounds);
+			c += well_rain * step(0.05, shaft) * raining(px, 0.0) * (0.5 * shaft_light + DROP_LIT * c);
+		}
 		vec2 dust = px - floor(DUST_DRIFT * world_time);
 		vec2 square = floor(dust / DUST);
 		float speck = hash(square);
 		bool shines = speck < DUST_SHARE && dust - square * DUST == floor(vec2(fract(speck * 91.0), fract(speck * 57.0)) * DUST);
 		// The brighter a thing is already, the less: pale stone never burns out.
-		c += shaft * shaft_light * (c + SHAFT_AIR + (shines ? 0.5 + 0.5 * sin(world_time * 1.3 + speck * 60.0) : 0.0)) * max(1.0 - c, 0.0);
+		c += shaft * shaft_light * (air.x * c + air.y + (shines ? 0.5 + 0.5 * sin(world_time * 1.3 + speck * 60.0) : 0.0)) * max(1.0 - c, 0.0);
 	}
 	// A sea mist off the coast.
 	if (coast > 0.0) {

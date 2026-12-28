@@ -143,6 +143,9 @@ var dungeon_ground: Node2D
 var dungeon_objects: Node2D
 ## Its ground: the tide raises its water.
 var stone: ShaderMaterial
+## The light through a hole in its roof (RoofGarden), for the air's pass:
+## {light, way, at, rain}; empty without one.
+var well := {}
 ## Its torches on the wall, by cell.
 var wall_torches: Array[Vector2i] = []
 ## How it is dressed as its place (DungeonLook.plan); empty on any other map.

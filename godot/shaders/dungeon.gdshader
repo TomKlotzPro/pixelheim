@@ -16,6 +16,7 @@ shader_type canvas_item;
 #define RELIEF_WHOLE_SHEET
 #include "res://shaders/relief.gdshaderinc"
 #include "res://shaders/noise.gdshaderinc"
+#include "res://shaders/pools.gdshaderinc"
 #include "res://shaders/paintbox.gdshaderinc"
 
 global uniform float world_time;
@@ -51,13 +52,7 @@ const float STEPS = 5.0;
 
 varying vec2 world_pos;
 
-const float CELL = 16.0;
-// Where on a mask's 0..1 its water begins, how far its shore wanders off the
-// grid, in pixels, and how wide its bends are.
-const float SHORE = 0.42;
-const float WANDER = 12.0;
 const float WAY_WANDER = 9.0;
-const float BENDS = 19.0;
 // How wide the stone lies wet round it, in pixels.
 const float WET = 3.0;
 // Wet stone, and stone under the shallows: what is left of its own colours.
@@ -149,7 +144,7 @@ void vertex() {
 void fragment() {
 	vec2 px = floor(world_pos) + 0.5;
 	vec2 up = vec2(0.0, BANK_FACE);
-	vec2 bend = vec2(value_noise(floor(px / 2.0) * 2.0 / BENDS), value_noise(floor(px / 2.0) * 2.0 / BENDS + 17.3)) - 0.5;
+	vec2 bend = shore_bend(px);
 	vec2 at = px + bend * WANDER;
 	float pool = (texture(pools, at / map_pixels).r - SHORE) * CELL;
 	vec4 way = texture(tideway, (px + bend * WAY_WANDER) / map_pixels);

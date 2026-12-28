@@ -3,8 +3,8 @@ extends Feature
 ## The pieces heard where they stand (PIX-585: v0.420's jetty at Saltmere,
 ## its cloth in the wind and the burnt steads were silent): by night
 ## the sea against the jetty's piles and the moored boats' creak, cloth
-## flapping in the wind, louder as it rises, and the faint crackle of a
-## stead's ember close by. Each is its event's loop from the packs
+## flapping in the wind, louder as it rises, the faint crackle of a stead's
+## ember close by, and the birds or the crickets of a cave's garden. Each is its event's loop from the packs
 ## (Sound.near: audio.json's "near", its reach in cells) on a positional
 ## player at the nearest such piece within reach, panned and fading with
 ## the distance from the hero (the Player's AudioListener2D, PIX-593), in
@@ -15,7 +15,7 @@ extends Feature
 ## flows in tools/flows.d/near_sounds.txt.
 
 ## What is heard, in audio.json's "near"'s order.
-const KINDS: Array[String] = ["piles", "boats", "cloth", "cinders"]
+const KINDS: Array[String] = ["piles", "boats", "cloth", "cinders", "garden_day", "garden_night"]
 ## Cloth in the everyday wind, under its level in a gale's (wind 1 +
 ## Weather.STORM_WIND, its family's level): a flutter, never a loop that
 ## covers the place.
@@ -73,8 +73,10 @@ static func level_of(world: World, kind: String) -> Variant:
 		return null
 	var night := DayNight.is_night(GameState.world.steps)
 	match kind:
-		"cinders":
+		"cinders", "garden_night":
 			return 0.0 if night else null
+		"garden_day":
+			return 0.0 if not night else null
 		"piles", "boats":
 			return 0.0 if night and not GameState.settings.reduce_motion else null
 		"cloth":
@@ -88,8 +90,9 @@ static func level_of(world: World, kind: String) -> Variant:
 ## Where `kind`'s pieces stand on `view`, in its own pixels: the jetty's
 ## piles (Jetty), its moored boats' hulls, every cloth hung in the wind
 ## (MapLayer.sway's "hung": a line's wash, a net, a banner, a tent's flap)
-## and each burnt stead's ember under its beam (AshRuins). Found once a
-## view, as it was built.
+## each burnt stead's ember under its beam (AshRuins), and a cave's garden
+## (RoofGarden: the birds come down to it). Found once a view, as it was
+## built.
 static func spots(view: MapView, kind: String) -> Array[Vector2]:
 	var found: Dictionary = view.get_meta("near_spots", {})
 	if found.has(kind):
@@ -114,6 +117,10 @@ static func spots(view: MapView, kind: String) -> Array[Vector2]:
 				var cell: Vector2i = piece["cell"]
 				if piece["kind"] == "beam" and not piece["mended"]:
 					out.append(MapView.center(cell))
+		"garden_day", "garden_night":
+			if view.well.has("at"):
+				var falls: Vector4 = view.well["at"]
+				out.append(Vector2(falls.x, falls.y))
 	found[kind] = out
 	view.set_meta("near_spots", found)
 	return out

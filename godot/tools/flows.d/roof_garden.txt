@@ -1,0 +1,8 @@
+# The garden under the sea cave's fallen roof: the sun, the moon or the rain
+# comes down through the hole with the hour.
+garden-noon | --map seacave_galleries --at 33,8 alone --day 3 --hour 12:30 --wait 1 | garden=sun [0-9.]+ at 4[0-9][0-9] | dungeon
+garden-night | --map seacave_galleries --at 33,8 alone --day 3 --hour 23:30 --wait 1 | garden=moon [0-9.]+ at [0-9]+ | dungeon
+garden-rain | --map seacave_galleries --at 33,8 alone --day 4 --hour 09:25 --wait 1 | garden=sun [0-9.]+ at [0-9]+ rain | dungeon
+# The hero is told of it once, and E at the watering can says whose it is.
+garden-told | --map seacave_galleries --at 33,8 alone --day 3 --hour 12:30 --wait 1.5 --lang en | log=.*The garden came in after it.* | dungeon lang
+garden-can | --map seacave_galleries --at 32,9 alone --keys w,e --lang en | plate=.*One of the smugglers has a secret.* | dungeon lang

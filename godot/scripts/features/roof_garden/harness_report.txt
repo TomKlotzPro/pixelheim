@@ -1,0 +1,4 @@
+# The garden under the sea cave's fallen roof: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+garden | the light falling through the sea cave's fallen roof onto its garden (RoofGarden): the sun or the moon, how strongly, where in pixels across, and rain when it falls through

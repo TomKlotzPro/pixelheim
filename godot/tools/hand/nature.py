@@ -266,6 +266,23 @@ def tufts():
     return {'tuft_%d' % (i + 1): drawn(rows, GREEN) for i, rows in enumerate(TUFTS)}
 
 
+# A butterfly from a little above: its wings open, half shut on the beat, and shut as it rests.
+WINGS = ('.......|.aa.aa.|.abkba.|..a.a..|.......', '.......|..a.a..|..bkb..|...a...|.......', '.......|...ab..|..aab..|...k...|.......')
+BUTTERFLIES = {'white': (C('petal', 4), C('petal', 3)), 'yellow': (C('straw', 4), C('straw', 2)), 'blue': (C('blue', 4), C('blue', 2))}
+
+
+def butterflies():
+    out = {}
+    for name, (wing, shade) in BUTTERFLIES.items():
+        frames = []
+        for rows in WINGS:
+            c = Cel(7, 5)
+            c.map(0, 0, rows.split('|'), {'a': wing, 'b': shade, 'k': C('ink', 0)})
+            frames.append(c)
+        out['butterfly_' + name] = (frames, {'foot': [3, 3]})
+    return out
+
+
 def flowers():
     out = {n: drawn(rows, {**GREEN, 'K': C('amber', 4), **PETALS[n.split('_')[1]]}) for n, rows in FLOWERS.items()}
     out['clover'] = drawn(CLOVER, {'a': C('leaf', 4), 'g': C('leaf', 3), 's': C('leaf', 2), 'w': C('plaster', 5), 'W': C('petal', 3)})
@@ -612,7 +629,7 @@ def pieces():
             if name.startswith(names):
                 facts[fact] = True
         out[name] = (c, facts)
-    return out
+    return {**out, **butterflies()}
 
 
 if __name__ == '__main__':

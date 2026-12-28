@@ -13185,6 +13185,10 @@ msgid "A font cut from the reef, the sea turning in it with nobody to stir it. S
 msgstr ""
 
 #: assets/data/depths.json
+msgid "A watering can, and three rows sown to a string. One of the smugglers has a secret."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
@@ -13350,6 +13354,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and fresh air."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The roof fell in here, long ago. The garden came in after it."
 msgstr ""
 
 #: assets/data/depths.json
