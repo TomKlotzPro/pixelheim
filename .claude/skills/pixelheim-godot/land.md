@@ -25,7 +25,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - What changes the grass itself is told to the ground's shader, as the village's burnt lawns are (`ScorchedLawns`, `land_burnt`). Never lay a picture over it: only that shader knows where a road's edge runs.
 - A road in the snow is trodden (`snow_road_at`), its stones come up where the wind has blown (`snowed`), and a low sun is rose, not gold (`Lights.frosted`).
 - Inland water is three cells thick at least, and more than two cells from the sea (`test_inland_water`).
-- `WaterMirror` hangs who and what stands on a north bank under its own foot, in inland water alone; `bank_in_water` says where the water is, for it as for the ground. `PolishedFloor` does it for the Kings' Vault, walls and flames too.
+- `WaterMirror` hangs who and what stands on a north bank under its own foot, in inland water alone; `bank_in_water` says where the water is, for it as for the ground. `PolishedFloor` does it underground, walls and flames too: the Vault's stone, the Cellars' puddles.
 - What a feature draws a cell as, without changing the map, goes in `MapView.drawn_as` while planning.
 
 ## Woods and what grows

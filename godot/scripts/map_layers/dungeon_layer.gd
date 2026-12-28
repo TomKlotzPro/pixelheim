@@ -59,6 +59,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	var painted := {}
 	slices.add("dungeon_plan", func() -> void: painted["plan"] = DungeonLook.plan(view.data))
 	DungeonArt.painting(view.data, painted, slices)
+	slices.add("ground_shine", func() -> void: painted["shine"] = PolishedFloor.worked(view.data, painted))
 	slices.add("ground_dungeon", func() -> void: view.ground_root(_build_dungeon(view, view.data, painted)))
 
 
@@ -96,8 +97,8 @@ static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) ->
 		root.add_child(layer)
 	if _freeze(view, ground.tile_set):
 		light_ice(view, root)
-	if plan["look"] == "vault":
-		view.dungeon_ground.add_child(PolishedFloor.new(view, (rock.tile_set.get_source(0) as TileSetAtlasSource).texture, painted))
+	if not painted["shine"].is_empty():
+		view.dungeon_ground.add_child(PolishedFloor.new(view, (rock.tile_set.get_source(0) as TileSetAtlasSource).texture, painted["shine"]))
 	view.wall_torches = []
 	for cell: Vector2i in data.grid:
 		if data.grid[cell] == "lamp":

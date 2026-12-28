@@ -1,15 +1,20 @@
 class_name PolishedFloor
 extends IceMirror
-## areas: dungeon +vault*
-## The Kings' Vault's floor, polished for kings: it throws back the walls from
-## their feet, columns, banners and all, and whoever and whatever stands on it
-## (as black ice does); a carpet throws nothing back.
+## areas: dungeon +vault* +cellars*
+## A dungeon's floor that throws back the walls from their feet, columns, banners
+## and all, their lamps, and whoever and whatever stands on it (as black ice
+## does): the Kings' Vault's, polished for kings, but for its carpets; in the
+## Greyhold Cellars the water that has come through their vaults and lies in the
+## floor's hollows.
 
-## How far out from its foot a wall shows, in pixels.
-const HIGH := 40
+## How far out from its foot a wall shows, in pixels: in polished stone, in
+## water.
+const HIGH := {"vault": 40, "crypt": 64}
 ## How much shows of each strip of who stands there, from the foot on.
 const GLEAMS: Array[float] = [0.62, 0.54, 0.45, 0.36, 0.27, 0.18, 0.1, 0.05]
 const EDGE := DungeonArt.EDGE * MapView.TILE
+## How much of a crypt's floor one hollow takes at most, in pixels.
+const HOLLOW := Vector2i(76, 34)
 ## How much of a lamp's flame it throws back, drawn how much longer (stone is no
 ## looking-glass: a light runs in it), and how much of the glow round it.
 const FLAME := 0.3
@@ -20,12 +25,26 @@ var _walls: Texture2D
 var _flames: Node2D
 
 
-## `rock`: the dungeon's walls in one picture; `work`: how it was painted
-## (DungeonArt).
-func _init(of: MapView, rock: Texture2D, work: Dictionary) -> void:
+## `rock`: the dungeon's walls in one picture; `shine`: how its floor shines
+## (worked).
+func _init(of: MapView, rock: Texture2D, shine: Dictionary) -> void:
 	super(of)
 	_walls = rock
-	(material as ShaderMaterial).set_shader_parameter("feet", ImageTexture.create_from_image(_feet(work)))
+	for told: String in shine:
+		(material as ShaderMaterial).set_shader_parameter(told, shine[told])
+
+
+## What the shader is told of a floor that shines, empty for one that doesn't
+## (`work`: how it was painted, DungeonArt).
+static func worked(map: MapData, work: Dictionary) -> Dictionary:
+	var look: String = work["plan"]["look"]
+	if not HIGH.has(look):
+		return {}
+	var out := {"high": float(HIGH[look]), "feet": ImageTexture.create_from_image(_feet(work))}
+	if look == "crypt":
+		out["seeps"] = true
+		out["hollows"] = ImageTexture.create_from_image(_hollows(map, (work["rock"] as Image).get_size()))
+	return out
 
 
 func _wear() -> void:
@@ -33,7 +52,6 @@ func _wear() -> void:
 	material = ShaderMaterial.new()
 	(material as ShaderMaterial).shader = preload("res://shaders/polished.gdshader")
 	(material as ShaderMaterial).set_shader_parameter("edge", float(EDGE))
-	(material as ShaderMaterial).set_shader_parameter("high", float(HIGH))
 
 
 ## The dungeon's picture, a texel a pixel: how far out from the foot of the wall
@@ -42,14 +60,43 @@ static func _feet(work: Dictionary) -> Image:
 	var size: Vector2i = (work["rock"] as Image).get_size()
 	var out := Image.create(size.x, size.y, false, Image.FORMAT_RG8)
 	out.fill(Color(0, 1, 0))
-	var rows := Image.create(size.x, HIGH, false, Image.FORMAT_RG8)
-	for row in HIGH:
+	var high: int = HIGH[work["plan"]["look"]]
+	var rows := Image.create(size.x, high, false, Image.FORMAT_RG8)
+	for row in high:
 		rows.fill_rect(Rect2i(0, row, size.x, 1), Color((row + 1) / 255.0, 1, 0))
 	for run: Array in work["runs"]:
-		out.blit_rect(rows, Rect2i(0, 0, run[1], mini(HIGH, run[4] - run[3])), Vector2i(run[0], run[3]))
+		# No further than the ground runs, nor than the wall is high.
+		out.blit_rect(rows, Rect2i(0, 0, run[1], mini(high, mini(run[4] - run[3], run[3] - run[2]))), Vector2i(run[0], run[3]))
 	for cell: Vector2i in work["plan"]["flats"]:
 		if String(work["plan"]["flats"][cell]).begins_with("carpet"):
 			out.fill_rect(Rect2i(cell * MapView.TILE + Vector2i.ONE * EDGE, Vector2i.ONE * MapView.TILE), Color(0, 0, 0))
+	return out
+
+
+## How low each pixel of a crypt's floor lies (over the shader's WATERLINE, water
+## stands): worn before most of its lamps, for their flames to lie in, and here
+## and there on its floor, no two alike.
+static func _hollows(map: MapData, size: Vector2i) -> Image:
+	var lies := FastNoiseLite.new()
+	lies.seed = hash(map.id)
+	lies.frequency = 0.03
+	lies.fractal_octaves = 2
+	# Wider than deep, as the floor is seen.
+	var out := lies.get_image(size.x / 2, size.y)
+	out.resize(size.x, size.y, Image.INTERPOLATE_CUBIC)
+	out.convert(Image.FORMAT_RGBA8)
+	var worn := Image.create(HOLLOW.x, HOLLOW.y, false, Image.FORMAT_RGBA8)
+	for y in HOLLOW.y:
+		for x in HOLLOW.x:
+			var off := (Vector2(x + 0.5, y + 0.5) / Vector2(HOLLOW) * 2.0 - Vector2.ONE).length()
+			worn.set_pixel(x, y, Color(1, 1, 1, clampf(1.5 * (1.0 - off), 0.0, 0.8)))
+	for cell: Vector2i in map.grid:
+		var at := cell * MapView.TILE + Vector2i.ONE * EDGE - HOLLOW / 2
+		if map.grid[cell] == "lamp" and hash(cell) % 3 > 0:
+			out.blend_rect(worn, Rect2i(Vector2i.ZERO, HOLLOW), at + Vector2i(8, 2 * MapView.TILE + 16))
+		elif hash(cell) % 37 == 0:
+			out.blend_rect(worn, Rect2i(Vector2i.ZERO, HOLLOW), at)
+	out.convert(Image.FORMAT_R8)
 	return out
 
 
@@ -63,8 +110,7 @@ func _stones() -> void:
 	super()
 	if _flames == null:
 		_flames = Node2D.new()
-		# They shine by themselves, there as on the wall.
-		_flames.material = Lights.glow()
+		_flames.use_parent_material = true
 		_flames.draw.connect(_draw_flames)
 		add_child(_flames)
 
@@ -81,9 +127,9 @@ func _draw_flames() -> void:
 			continue
 		# Its picture lies a pixel out of its cell, from the one above it down.
 		var on := Rect2(Vector2(under * MapView.TILE) - Vector2(1, 0), Vector2(from.size.x, -from.size.y * RUNS))
-		_flames.draw_texture_rect_region(load(WorldArt.LIT % art), on, from, Color(1, 1, 1, FLAME))
+		_flames.draw_texture_rect_region(load(WorldArt.LIT % art), on, from, Color(1, 0, 1, FLAME))
 		var glow := DungeonLayer.torch_glow()
-		_flames.draw_texture(glow, on.position + Vector2(about["flame"][0], (from.size.y - about["flame"][1]) * RUNS) - glow.get_size() / 2.0, Color(1, 1, 1, GLOW))
+		_flames.draw_texture(glow, on.position + Vector2(about["flame"][0], (from.size.y - about["flame"][1]) * RUNS) - glow.get_size() / 2.0, Color(1, 0, 1, GLOW))
 
 
 func shows(at: Vector2) -> bool:
