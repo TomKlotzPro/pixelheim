@@ -83,7 +83,8 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - `Relief.dress` gives every plain standing `Sprite2D` its rounded light and its rim, at the drawing's end and for what comes later. It skips an `AnimatedSprite2D` and whatever has a material.
 - What holds a light wears `Relief.lamp_post()`, so its own flame draws no line on it.
-- The rim is a crescent on the side that faces a light: the lamp's gold, the moon's silver, the sun thinning the outline to the thing's own tone at noon and gilding it when low. It turns with the outline (`rim_bend`, the air three texels round) and lights a texel or two inside it. A side flush with the picture's border gets none: leave the empty pixel.
+- The rim is one line on the side that faces a light, in that light's colour: a flame's amber, a spell's own, the moon's silver, a low sun's gold, the burning village's ember (`ash_rim`). At noon it is only the thing's own tone. The sky's side turns with the shadows. A side flush with the picture's border gets none: leave the empty pixel.
+- A figure (`FIGURE`) is lit as a whole from one side, worked out from its feet to the lamp: its far side darker, its front dimmer with the lamp behind it.
 - To rim in a new shader: `#define RELIEF_RIM` before including `relief.gdshaderinc`, say `RIM_FIND(0)`, then `MOONLIT_SKY`, as `see_through.gdshader` does.
 - A shader that writes `NORMAL_MAP` turns normal mapping on for good: include `relief.gdshaderinc` and write `RELIEF_FLAT` when relief is off (`test_relief`).
 

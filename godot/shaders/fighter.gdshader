@@ -30,6 +30,8 @@ uniform float seen_as = -1.0;
 // Whether the lights rim it and the night lifts it: not a floor tile wearing
 // it (StairRise), nor a hero on a screen no night reaches (RankupScreen).
 uniform bool relief_rimmed = true;
+// How far under its picture's middle a figure's feet are, near enough.
+const float FEET = 14.0;
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 // Struck, a figure goes white and its ink stays: what is darker than INK
 // keeps its colour, what is lighter pales the more the lighter it is, so it
@@ -97,6 +99,8 @@ void vertex() {
 	shown_alpha = COLOR.a;
 	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	foot = MODEL_MATRIX[3].y + stands;
+	rim_from = canvas_pos - vec2(MODEL_MATRIX[3].x, MODEL_MATRIX[3].y + max(stands, FEET));
+	rim_zoom = CANVAS_MATRIX[0].x;
 }
 
 void fragment() {
@@ -181,6 +185,7 @@ void fragment() {
 	NORMAL_MAP = RELIEF_FLAT;
 	rim_out = vec3(0.0);
 	rim_body = vec3(0.0);
+	rim_piece = vec4(0.0);
 	if (relief_rimmed && !past) {
 		RIM_FIND(0);
 	}

@@ -48,6 +48,8 @@ func test_the_setting_is_remembered_and_takes_every_rim_off() -> void:
 	assert_eq(LightRig.flash_rim(1.0, 1.0, false), 0.0, "rim_flash: none at a strike's height")
 	var rig := LightRig.new()
 	assert_eq(rig.moon_rim(MapData.load_by_id("town"), 1.0, 0.0), 0.0, "nor the moon's")
+	rig.dark = 1.0
+	assert_eq(rig.ash_rim(MapData.load_by_id("town")), 0.0, "nor the burning village's")
 	rig.free()
 
 
@@ -89,7 +91,8 @@ func test_only_what_stands_is_rimmed() -> void:
 	block = block.substr(0, block.find("#endif"))
 	assert_string_contains(block, "light_rim > 0.0 && !LIGHT_IS_DIRECTIONAL", "a lamp's rim: nothing by day, never the lightning's sky")
 	assert_string_contains(block, "LIGHT_IS_DIRECTIONAL && rim_flash > 0.0", "the lightning's own, by its flash (PIX-545)")
-	assert_string_contains(include, "* light_rim * clamp(sun.w, 0.0, 1.0)", "the moon's: nothing by day, by the moon's share")
+	assert_string_contains(include, "RIM_MOON_SHARE * light_rim * smoothstep(0.0, 0.7, sun.w)", "the moon's: nothing by day, by the moon's share")
+	assert_string_contains(include, "#define RIM_AWAY(way) (rim_piece.z <= 0.0 ? 0.0", "no far side on what no light rims (a rising stair)")
 	assert_true(ProjectSettings.has_setting("shader_globals/rim_flash"), "a global the shaders read")
 	assert_string_contains(FileAccess.get_file_as_string("res://scripts/storm.gd"), "global_shader_parameter_set(\"rim_flash\", LightRig.flash_rim(world.lights.hour_dark, ", "set with every flash, by the hour's own dark: none at a storm's noon")
 	assert_gt(Lights.darkness(Lights.DAY * Weather.RAIN_LIGHT * Weather.STORM_LIGHT), Lights.RIM_DUSK, "for a storm's day is dark enough to rim")

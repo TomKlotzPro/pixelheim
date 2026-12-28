@@ -200,6 +200,9 @@ func _loose(to_player: Vector2) -> void:
 	foe.world.add_child(bolt)
 	var fire := bolt.look == "flame"
 	Sound.play("firebolt_cast" if fire else "shoot")
+	if bolt.look == "ball":
+		# Its powder lights whoever stands by, for a breath.
+		foe.world.fx.skill_flash(bolt.position, Firebolt.FLASH, false)
 
 
 ## Its blow drawn back while it is told, where its sheet draws that

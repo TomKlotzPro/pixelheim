@@ -1,3 +1,5 @@
+#ifndef WIND
+#define WIND
 // The wind (PIX-223): how far what grows leans at a spot of the world, on
 // the world's own clock (LightRig sets both globals each frame: the clock
 // stops while the game is paused, and with reduced motion the wind drops).
@@ -36,3 +38,4 @@ bool top_corner(int id) {
 	return corner == 0 || corner == 3;
 #endif
 }
+#endif

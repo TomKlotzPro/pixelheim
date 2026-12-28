@@ -83,6 +83,9 @@ void fragment() {
 	NORMAL_MAP = RELIEF_FLAT;
 	rim_out = vec3(0.0);
 	rim_body = vec3(0.0);
+	rim_at = corner + at;
+	rim_piece = vec4(corner, corner + last);
+	rim_turned = vec2(1.0);
 	if (light_rim + sun_rim > 0.0 && COLOR.a >= 0.5) {
 		vec4 far = TREE_SIDES(3.0);
 		vec4 far_corners = TREE_CORNERS(2.0);
