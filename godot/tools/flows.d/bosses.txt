@@ -127,6 +127,8 @@ tidecaller-leave | --map seacave_grotto --at 21,17 fight --foe tidecaller --foe-
 # pithead (PIX-292).
 seamwarden-bar | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.008 --wait 4 | map=shafts_blackseam fell=1 bossbar=none shortcut=open wayout=\(31, 4\);\(25, 11\) | dungeon combat
 seamwarden-out | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.008 --then-walk r,1 --wait 0.4 | map=blackiron cell=\(2[78], [56]\) bossbar=none | dungeon travel combat
+# Whoever goes a floor up and comes back finds that stair still there, by its lair.
+seamwarden-stays | --map shafts_blackseam --hunted seam_warden | map=shafts_blackseam wayout=\(31, 4\);\(26, 11\) | dungeon travel
 # The Hollow Captain's end: worn down to his share he stands down, and
 # his bar is gone once he has had his say (PIX-288); far from the north
 # stair a way out opens where he lay down, by it the stair alone, and

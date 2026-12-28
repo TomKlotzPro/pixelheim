@@ -294,7 +294,8 @@ func load_map(map_id: String) -> MapData:
 	var loaded := MapData.load_tiered(map_id, Town.done_projects(GameState.settlement), int(GameState.settlement.house.get("tier", 1)))
 	# A region dungeon's shortcut stands open once its boss is down (PIX-255),
 	# and under the Hollow King the lower stair to today's deep (PIX-643).
-	Depths.open_shortcut(loaded, GameState.progression.hunted)
+	if Depths.open_shortcut(loaded, GameState.progression.hunted):
+		Depths.open_way_out(loaded, Depths.way_out_cell(loaded, Hunts.lair(Hunts.named(Depths.shortcut_on(map_id)["boss"]))))
 	open_lower(loaded)
 	return loaded
 

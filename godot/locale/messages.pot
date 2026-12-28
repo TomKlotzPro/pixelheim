@@ -10513,7 +10513,7 @@ msgid "(He settles down on his gold, every piece of it. For once he isn't counti
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
+msgid "(Rimefang slumps round the lantern on its horn. It isn't growling. Its teeth are chattering.)"
 msgstr ""
 
 #: assets/data/combat.json

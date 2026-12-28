@@ -10513,8 +10513,8 @@ msgid "(He settles down on his gold, every piece of it. For once he isn't counti
 msgstr "(Il s'installe sur son or, jusqu'à la dernière pièce. Pour une fois, il ne compte pas. Il ronfle.)"
 
 #: assets/data/combat.json
-msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
-msgstr "(Crocgivre s'affaisse autour de la lanterne. Ce n'est pas un grondement. Ce sont ses dents qui claquent.)"
+msgid "(Rimefang slumps round the lantern on its horn. It isn't growling. Its teeth are chattering.)"
+msgstr "(Crocgivre s'affaisse autour de la lanterne pendue à sa corne. Ce n'est pas un grondement. Ce sont ses dents qui claquent.)"
 
 #: assets/data/combat.json
 msgid "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)"
