@@ -240,7 +240,7 @@
           {"icon": "chain", "x": 46, "y": 16}
         ],
         "reach": 1.45,
-        "clear": 1.6,
+        "clear": 3.0,
         "pace": 0.8,
         "rest": 2.2,
         "counts": ["One.", "Two.", "Three!", "Four...", "Five!"],

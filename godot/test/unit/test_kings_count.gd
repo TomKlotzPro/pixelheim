@@ -51,7 +51,7 @@ func before_each() -> void:
 	GameState.pack = _lent.pack
 	GameState.settings.reduce_motion = true
 	_world = add_child_autofree(StubWorld.new())
-	_king = _foe(Hunts.fighter("hollow_king"), Vector2i(43, 9))
+	_king = _foe(Hunts.fighter("hollow_king"), Vector2i(42, 9))
 	_king.hunting = true
 	_count = KingsCount.new(_world.view)
 	_count.world = _world
@@ -93,7 +93,7 @@ func _said() -> Array[String]:
 ## Lifts the thing `index` where it lies and puts it back on his hoard from
 ## `corner`, he drawn off his pile first.
 func _give(index: int, corner := Vector2i(46, 10)) -> void:
-	_king.position = MapView.center(Vector2i(43, 9))
+	_king.position = MapView.center(Vector2i(42, 9))
 	_world.player.position = (_count.things[index]["node"] as Node2D).position
 	assert_true(_count.interact(), "lifted")
 	_at(corner)
@@ -167,7 +167,7 @@ func test_the_pile_is_his_till_he_is_drawn_off_it() -> void:
 	assert_true(_count.interact())
 	assert_eq(_said()[-1], Depths.idea(FLOOR)["mine"])
 	assert_eq(_count.describe(), "0/5 carries ring put 0 lost 0", "still in hand")
-	_king.position = MapView.center(Vector2i(43, 9))
+	_king.position = MapView.center(Vector2i(42, 9))
 	assert_true(_count.target().has_area())
 	assert_true(_count.interact())
 	assert_eq(_count.describe(), "1/5 put 1 lost 0")

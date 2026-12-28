@@ -38,6 +38,7 @@ static func of(view: MapView) -> KingsCount:
 ## how long it took and what it cost.
 func step_putback(h: Harness) -> void:
 	const MOST_S := 120.0
+	const FRONT := Vector2i(46, 14)
 	var world := h.world
 	var hero := world.player
 	var count := of(world.view)
@@ -54,7 +55,8 @@ func step_putback(h: Harness) -> void:
 		cost["at"] = hp
 	GameState.hp_changed.connect(tally)
 	while GameClock.played() - since < MOST_S and not hero.dead and count.counted.size() < count.things.size():
-		var to := count.next_cell()
+		# While he is on his pile, to the hoard's front, for him to follow.
+		var to := count.next_cell() if count.carried < 0 or count.clear() else FRONT
 		var goal := Packs.middle(to) if to != Bearing.NOWHERE else hero.global_position
 		var way := _step(world.map, ground, hero.global_position, to) if hero.global_position.distance_to(goal) > 4.0 else Vector2.ZERO
 		hero.scripted_dir = way
