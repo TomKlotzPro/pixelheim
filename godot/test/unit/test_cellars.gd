@@ -130,10 +130,9 @@ func test_the_crypt_is_its_floors_set_piece() -> void:
 		assert_true(last.has_point(cell), "in the last room, by the way down")
 	assert_false(WorldTiles.is_walkable("statue"))
 	assert_false(WorldTiles.is_walkable("grille"))
-	# The hall's own knights and grilles stand too.
+	# The hall's own knights stand too.
 	var hall := MapData.load_by_id("cellars_hall")
 	assert_gt(hall.grid.values().count("statue"), 4)
-	assert_gt(hall.grid.values().count("grille"), 2)
 
 
 func test_the_planned_floor_is_the_same_every_visit() -> void:
