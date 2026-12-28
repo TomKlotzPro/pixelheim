@@ -5,9 +5,10 @@
 // front: a crest of turf in the sun, hanging over a face of two beds of stone
 // with a ledge between them, grass on the ledge, and a foot in the shade with
 // what fell from it lying there. Its sides are a dry edge two stones wide, lit
-// from the upper left, the turf come over it in places, its back a thin crest. All of it toned after as the land is: under
-// the snow its turf is snow, in the Ash it is burnt, and it stands wet where
-// water lies at its foot.
+// from the upper left, the turf come over it in places, its back a line of
+// tufts and sunk stones. All of it toned after as the land is: under the snow
+// its turf is snow, in the Ash it is burnt, and it stands wet where water lies
+// at its foot.
 //
 // Included by region_tint.gdshader after water_bank.gdshaderinc.
 
@@ -219,18 +220,29 @@ int cliff_at(vec2 p, vec2 px, bool snowed, inout vec3 base, out float shade) {
 			return CLIFF_TOP;
 		}
 		if (south > 0.3 * abs(east)) {
-			// The plateau's back, seen from above: its turf's own edge, dark
-			// against the land behind, a few stones sunk in it.
-			float sunk = snowed ? 0.0 : value_noise(vec2(px.x / 5.0, 33.1));
-			if (inside >= (sunk > 0.66 ? 2.0 : 1.0)) {
-				return CLIFF_TOP;
+			// The plateau's back, seen from above: small stones sunk in its
+			// turf's edge, tufts of its blades between them; none where it
+			// steps down from one row to the next, which would cut them.
+			float slot = floor(px.x / 8.0);
+			vec2 middle = vec2(p.x + slot * 8.0 + 4.0 - px.x, p.y - inside);
+			bool level = abs(rock_read(middle + REACH * 2.0) - rock_read(middle - REACH * 2.0)) < 0.15;
+			float pick = level ? hash(vec2(slot, 33.1)) : 0.0;
+			float off = px.x - slot * 8.0 - 3.0 - floor(hash(vec2(slot, 12.6)) * 2.99);
+			if (pick > 0.5 && !snowed) {
+				float big = floor(pick * 6.0 - 3.0);
+				vec2 stone = vec2(off, inside - 1.6 - big * 0.4) / vec2(2.2 + big * 0.6, 1.5 + big * 0.5);
+				if (dot(stone, stone) < 1.0) {
+					float turned = stone.y * 1.2 + stone.x * 0.7;
+					base = INK_STONE[turned < -0.7 ? 5 : (turned < 0.1 ? 4 : (turned < 0.8 ? 3 : 1))];
+					return CLIFF_ROCK;
+				}
 			}
-			if (sunk > 0.66) {
-				base = INK_STONE[inside >= 1.0 ? 1 : 3];
-				return CLIFF_ROCK;
+			float blade = floor(hash(vec2(px.x, 9.4)) * 3.99);
+			if (pick > 0.12 && pick < 0.7 && abs(off) < 2.5 && inside < 4.0 && inside >= 4.0 - blade) {
+				base = INK_GRASS[inside >= 3.0 ? 1 : (off < 0.5 ? 3 : 2)];
+				return CLIFF_TURF;
 			}
-			base = INK_GRASS[hash(px + 0.4) > 0.7 ? 2 : 1];
-			return CLIFF_TURF;
+			return CLIFF_TOP;
 		}
 		float in_by = inside < 4.0 ? inside : in_rock(bent - sign(east) * beside) + CLIFF_DEEP;
 		return cliff_side(px.y, floor(in_by), east > 0.0, base, shade);
