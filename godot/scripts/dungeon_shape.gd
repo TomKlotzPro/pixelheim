@@ -307,10 +307,9 @@ func _heights(held: PackedVector2Array, bends: FastNoiseLite) -> void:
 			for at: Vector2i in wall:
 				_raise(at, spans[at.x][at.y + FOOT])
 			continue
-		var most: int = Array(highs).max()
-		for k in mini(END_OF, n):
-			highs[k] = maxi(highs[k], highs[END_OF] if n > END_OF * 2 else most)
-			highs[n - 1 - k] = maxi(highs[n - 1 - k], highs[n - 1 - END_OF] if n > END_OF * 2 else most)
+		for k in (END_OF if n > END_OF * 2 else 0):
+			highs[k] = maxi(highs[k], highs[END_OF])
+			highs[n - 1 - k] = maxi(highs[n - 1 - k], highs[n - 1 - END_OF])
 		for k in n:
 			var at: Vector2i = wall[k]
 			var stands := lerpf(STOREY - 2.0, HIGH + 6.0, clampf(0.5 + bends.get_noise_2d(at.x * 2.2, 90.0) * 0.9, 0.0, 1.0))
@@ -328,4 +327,4 @@ func _heights(held: PackedVector2Array, bends: FastNoiseLite) -> void:
 			for k in (range(inner) if inner <= n / 2 else range(inner + 1, n)):
 				highs[k] = clampi(spans[wall[k].x][wall[k].y + FOOT] - level, 0, highs[k])
 		for k in n:
-			_raise(wall[k], spans[wall[k].x][wall[k].y + FOOT] - highs[k], mini(mini(k, n - 1 - k) * 3 / 2 - COPING, END_OF))
+			_raise(wall[k], spans[wall[k].x][wall[k].y + FOOT] - highs[k], mini(mini(k, n - 1 - k) * 3 / 2 - COPING, 0))

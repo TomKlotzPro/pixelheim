@@ -3,13 +3,14 @@ class_name DungeonArt
 ## A dungeon's floor painted from its look's sheet, by our own hand (WorldArt's
 ## family "dungeon_<look>", tools/hand/dungeons.py): two pictures the size of
 ## the map, its ground and the rock it was cut in, each laid once as it is
-## drawn. The rock is seen from the south, as a house is: a wall with open
-## ground before it shows its face, two cells high (its own cell and the one
-## behind it); any other shows its coping, a cell of it round every room; and
-## past that is the rock the rooms were cut in, painted here as one flat ink
-## that the game lays it in (`deep`, shaders/dungeon.gdshader), less and less
-## of it the farther it lies (`buried`). A look's sheet says itself how many
-## floors, faces and variants it holds. What a look has no piece for (the
+## drawn. The rock keeps a line of its own round the cells (DungeonShape: worn
+## and broken in a cave, corners and slants where a mason built) and is seen
+## from the south, as a house is: a wall with ground before it shows its face,
+## up to two storeys of it, and over it its coping (DungeonWalls lays both along
+## that line). Past that is the rock the rooms were cut in, painted here as one
+## flat ink that the game lays it in (`deep`, shaders/dungeon.gdshader), less
+## and less of it the farther it lies (`buried`). A look's sheet says itself how
+## many floors, faces and variants it holds. What a look has no piece for (the
 ## garrison's table, a grille, the tide's font) is in MORE. Pure.
 
 ## Every look's own things besides its sheet (tools/hand/dungeon_more.py).

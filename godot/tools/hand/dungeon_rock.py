@@ -7,6 +7,8 @@ HIGH, UP = 56, 24  # a wall as high as one can stand, and how much of it is abov
 EDGE = 12  # how far into the rock its top's edge is drawn
 S = 'stone'
 TILE = {'foot': [9, 17], 'cell': [1, 1]}
+# What is laid along a wall by the column stands on no foot.
+LAID = dict(TILE, foot=[0, 0])
 OVER = {'over': True}
 Y16, X16 = np.mgrid[0:16, 0:16]
 
@@ -191,7 +193,7 @@ def pool(b, x, y, rx, ry, seed, ramp='slate', tone=1, rim=None):
 
 def strip(b, w=W, h=None):
     """A whole band as one piece, its margins off."""
-    return b.piece(0, 0, w, h or b.h - 2 * b.my), dict(TILE)
+    return b.piece(0, 0, w, h or b.h - 2 * b.my), dict(LAID)
 
 
 def floors(b):
@@ -280,7 +282,7 @@ def walls(b, dark):
     low, ink = Band(b.h), Cel(4, 3)
     low.c = shift(b.c, -1)
     ink.dot(1, 1, dark); ink.dot(2, 1, INK)
-    return {'wall': strip(b), 'wall_low': strip(low), 'dark': (ink, dict(TILE))}
+    return {'wall': strip(b), 'wall_low': strip(low), 'dark': (ink, dict(LAID))}
 
 
 def brow(line, *layers):

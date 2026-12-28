@@ -32,7 +32,7 @@ XXXXXXXXXXXXXXXX...X.......................XXXXXXX
 XXXXXXXXXXXXXXX............................XXXXXXX
 XXXXXXXXXXXXXXX.........~~~~~~~~~~..........XXXXXX
 XXXXXXXXXXXXXX.....~~~~~~gggggggggg~~........XXXXX
-XXXXXLXXXXXXXX...~~~~~ggggggggggggggrg~~...XXLXXXX
+XXXXXXXXXXXXXX...~~~~~ggggggggggggggrg~~...XXLXXXX
 XXXXXXLXXXXXXX...~~~ggrggggggggggggggggg~~....sXXX
 XXX......kXXXX...~~gggggggggggggggggggggg~~.....XX
 XXX.......XLX....~~gggggggggggrgggggggggg~~.....XX

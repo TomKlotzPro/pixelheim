@@ -30,14 +30,14 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLXXXLXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXw..s...XXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXX..ww.......XXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXX...www.....k.XXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXX...wwww........XX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXX..wwww........XX
 XXXXXXXXXXXXXXXXXXXXLXXXLXXX..wwww........XX
-XXXXXXXXXXXXXXXXXXX..tt...XXX.www.........XX
-XXXXXXLXXLX.XXXXXX...tt....X...ww.........XX
+XXXXXXXXXXXXXXXXXXX..tt...XXX.wwww........XX
+XXXXXXLXXLX.XXXXXX...tt....X..wwww........XX
 XXXXX........XXX.k....tt.......RR.........XX
 XXXX......k...XX......tt.......RR........XXX
 XXXX..................tt..XX...ww.......XXXX
-XXXX...................tt.XXX.b.ww....XXXXXX
+XXXX...................tt.XXX.bww.....XXXXXX
 XXX.............X......tt.XXXXXXXXXXXXXXXXXX
 XXX........XXXXXXX.....ttXXXXXXXXXXXXXXXXXXX
 XXXX.......XXXXXXXX....XXXXXXXXXXXXXXXXXXXXX
@@ -46,7 +46,7 @@ XXXXXXXttXXXXXXXXXX..XXXXXXXXXXX..X..www...X
 XXXXXXX..XXXXXXXLX...XXXXXXXXX......wwww...X
 XXXXXX...XXXXXX........XLXXXXX.....wwwww...X
 XXXXLXX..XXXXX..............XX......wwwwRRXX
-XXX......ttXXX......................www....X
+XXX......ttXXX......................wwww...X
 XX.......ttXXX...........X..........tttt...X
 XX.k.....tt..............XXXXX.......ttttt.X
 XX.......tt.............XXXXXXX.....XXXX..XX

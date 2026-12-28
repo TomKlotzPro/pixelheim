@@ -37,16 +37,17 @@ func test_every_torch_hangs_on_a_wall_s_face() -> void:
 			assert_true(DungeonLook.on_face(map.grid, cell), "%s: the torch at %s has wall over it and ground before it" % [map.id, cell])
 
 
-## Behind a torch its wall runs on: high enough to hang it on, its foot on
-## the cell's own.
+## Behind a torch its wall runs on, high enough to hang it on, its foot on the
+## cell's own.
 func test_the_wall_runs_on_through_a_torch() -> void:
 	for map: MapData in _floors():
 		var shape := DungeonArt.shape_of(map, DungeonLook.of(map.id))
 		for cell: Vector2i in _torches(map):
 			var foot := (cell + Vector2i.ONE * DungeonArt.EDGE + Vector2i.DOWN) * DungeonArt.TILE
-			for x: int in [0, DungeonArt.TILE - 1]:
-				assert_eq(shape.near(foot.x + x, foot.y, DungeonShape.FOOT), foot.y, "%s: the foot of the wall under its torch at %s" % [map.id, cell])
-				assert_eq(shape.kind(foot + Vector2i(x, -DungeonArt.TILE * 2 + 2)), DungeonShape.FACE, "%s: wall over its torch at %s" % [map.id, cell])
+			# Its middle: a wall at a slant may set off from there.
+			var middle := foot.x + DungeonArt.TILE / 2
+			assert_almost_eq(shape.near(middle, foot.y, DungeonShape.FOOT), foot.y, 1, "%s: the foot of the wall under its torch at %s" % [map.id, cell])
+			assert_eq(shape.kind(Vector2i(middle, foot.y - DungeonArt.TILE * 2 + 2)), DungeonShape.FACE, "%s: wall over its torch at %s" % [map.id, cell])
 
 
 func test_a_planned_floor_hangs_its_torches_over_its_rooms() -> void:

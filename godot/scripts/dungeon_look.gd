@@ -30,7 +30,7 @@ const LOOKS := {"seacave": "sea", "shafts": "mine", "cellars": "crypt", "icecave
 ## a pot's place holds there, by the cell's own die.
 const STANDS := {
 	"sea": {"barrel": ["barrel", "crate", "barrel", "boulder"], "crate": ["crate", "boulder", "barrel"], "rock": ["boulder"]},
-	"mine": {"barrel": ["barrel", "cart_full", "crate", "cart_empty"], "crate": ["ore_heap", "ore_heap", "boulder"], "rock": ["boulder", "ore_heap", "boulder"], "winch": ["winch"]},
+	"mine": {"barrel": ["cart_full", "barrel", "cart_empty", "crate"], "crate": ["ore_heap", "ore_heap", "boulder"], "rock": ["boulder", "ore_heap", "boulder"], "winch": ["winch"]},
 	"crypt": {"barrel": ["barrel", "candles", "crate"], "crate": ["crate", "boulder", "candles"], "rock": ["boulder"], "statue": ["statue"], "grille": ["bars"]},
 	"ice": {"barrel": ["barrel", "crystal_small", "boulder"], "crate": ["crate", "crystal", "boulder"], "rock": ["boulder"]},
 	"vault": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
@@ -575,6 +575,9 @@ static func _corner(map: MapData, cell: Vector2i) -> bool:
 static func _vault(map: MapData, out: Dictionary) -> void:
 	for room: Rect2i in rooms(map):
 		var rug := room.grow(-RUG_MARGIN)
+		# Between the pillars that stand in its corners.
+		if is_pillar(map.grid, rug.position):
+			rug = rug.grow_individual(-RUG_MARGIN, 0, -RUG_MARGIN, 0)
 		if rug.size.x < 3 or rug.size.y < 2:
 			continue
 		var laid := false
