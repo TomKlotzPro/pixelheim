@@ -13185,6 +13185,14 @@ msgid "A font cut from the reef, the sea turning in it with nobody to stir it. S
 msgstr "Une vasque taillée dans le récif, où la mer tourne sans que personne la remue. Quelqu'un y laisse encore des bougies."
 
 #: assets/data/depths.json
+msgid "A little lamp lights itself as you pass. There are eleven more."
+msgstr "Une petite lampe s'allume d'elle-même à votre passage. Il y en a onze autres."
+
+#: assets/data/depths.json
+msgid "A picture laid in small stones, grey with fifty years of dust."
+msgstr "Une image en petites pierres, grise de cinquante ans de poussière."
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr "Tout le monde est là. La grille se lève, avec cinquante ans de retard."
 
@@ -13337,6 +13345,10 @@ msgid "Stone kings keep the foot of the stair, their noses worn smooth. Somethin
 msgstr "Des rois de pierre gardent le pied de l'escalier, le nez tout usé. Quelque chose de très grand y posait le menton."
 
 #: assets/data/depths.json
+msgid "Ten faces, a dog and a trowel. The one who laid it left himself out."
+msgstr "Dix visages, un chien et une truelle. Celui qui a posé ces pierres ne s'est pas mis dedans."
+
+#: assets/data/depths.json
 msgid "The Kings' Deep"
 msgstr "Les Profondeurs des rois"
 
@@ -13375,6 +13387,10 @@ msgstr "Le squelette ne lève pas la tête. Il a des poireaux à arroser."
 #: assets/data/depths.json
 msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."
 msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : le vent salé, le fracas des vagues, et la plage sous le cap."
+
+#: assets/data/depths.json
+msgid "The twelfth takes. For a breath, the whole watch is there."
+msgstr "La douzième prend. Le temps d'un souffle, toute la garde est là."
 
 #: assets/data/depths.json
 msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."

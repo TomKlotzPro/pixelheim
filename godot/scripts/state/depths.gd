@@ -344,6 +344,12 @@ static func dress(map: MapData) -> MapData:
 	for stood: Dictionary in entry.get("stands", []):
 		map.grid[_cell(stood)] = "rock"
 		map.pieces[_cell(stood)] = String(stood["piece"])
+	# Floor that nothing is to lie about on (the crypt's picture, WatchFloor).
+	for swept: Dictionary in entry.get("swept", []):
+		for y in range(int(swept["y"]), int(swept["y"]) + int(swept["h"])):
+			for x in range(int(swept["x"]), int(swept["x"]) + int(swept["w"])):
+				if map.grid.get(Vector2i(x, y), "") == "floor":
+					map.pieces[Vector2i(x, y)] = ""
 	# What is to be read or looked at there (the cellars' duty roster, the
 	# galleries' shining pool).
 	for pinned: Dictionary in entry.get("notes", []):

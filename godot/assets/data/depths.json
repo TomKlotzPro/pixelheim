@@ -206,12 +206,21 @@
           "plan": {
             "seed": 4168,
             "packs": [
-              {"monsterId": "ghost", "size": 2},
+              {"monsterId": "ghost", "size": 0},
               {"monsterId": "skeleton", "size": 3},
               {"monsterId": "hollow_guard", "size": 2},
               {"monsterId": "ghost", "size": 2}
             ],
             "setPiece": "crypt"
+          },
+          "swept": [{"x": 13, "y": 9, "w": 12, "h": 7}],
+          "watch": {
+            "x": 18.9,
+            "y": 12.4,
+            "first": "A little lamp lights itself as you pass. There are eleven more.",
+            "stood": "The twelfth takes. For a breath, the whole watch is there.",
+            "reads": "Ten faces, a dog and a trowel. The one who laid it left himself out.",
+            "dusty": "A picture laid in small stones, grey with fifty years of dust."
           }
         },
         {"mapId": "cellars_hall", "lift": 2, "boss": "hollow_captain", "light": [0.31, 0.27, 0.27], "up": {"x": 2, "y": 19, "arrive": {"x": 3, "y": 19}}}

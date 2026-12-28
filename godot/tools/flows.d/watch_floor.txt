@@ -1,0 +1,6 @@
+# The picture in the crypt's floor: a step on a face lights its lamp, all
+# twelve bring the watch to stand for a breath, and they stay lit after.
+mosaic-first | --map cellars_crypt --at 13,11 alone --wait 1 --lang en | mosaic=1 of 12 log=.*A little lamp lights itself as you pass\. There are eleven more\. | dungeon lang
+mosaic-round | --map cellars_crypt --at 14,12 alone --walk u,u,r,u,r,r,r,r,r,r,r,r,d,d,d,d,d,l,d,l,l,l,l,l,l,l,l,u,u --wait 1 | mosaic=12 of 12 standing | dungeon
+mosaic-read | --map cellars_crypt --at 18,13 alone --seen said:watch_floor --keys e --lang en | mosaic=12 of 12 plate=Ten faces, a dog and a trowel\. The one who laid it left himself out\. | dungeon lang
+mosaic-dusty | --map cellars_crypt --at 18,13 alone --keys e --lang en | plate=A picture laid in small stones, grey with fifty years of dust\. | dungeon lang

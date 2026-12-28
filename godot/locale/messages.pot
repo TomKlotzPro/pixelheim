@@ -13185,6 +13185,14 @@ msgid "A font cut from the reef, the sea turning in it with nobody to stir it. S
 msgstr ""
 
 #: assets/data/depths.json
+msgid "A little lamp lights itself as you pass. There are eleven more."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "A picture laid in small stones, grey with fifty years of dust."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
@@ -13337,6 +13345,10 @@ msgid "Stone kings keep the foot of the stair, their noses worn smooth. Somethin
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Ten faces, a dog and a trowel. The one who laid it left himself out."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "The Kings' Deep"
 msgstr ""
 
@@ -13374,6 +13386,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The twelfth takes. For a breath, the whole watch is there."
 msgstr ""
 
 #: assets/data/depths.json
