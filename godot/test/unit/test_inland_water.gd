@@ -3,7 +3,7 @@ extends GutTest
 ## how deep each cell of a river, a pond or a pool lies (blue: cells to its
 ## bank / 3), what water it is (alpha: its tone by map, whether a bridge
 ## stands in it, which way it runs) and, on the land by its bank, the tone
-## and the land's ground, so region_tint.gdshader can bend the bank off the
+## and the land's ground, so region_tint.gdshaderinc can bend the bank off the
 ## grid and draw the land back where it bends in. The sea keeps its own.
 
 
@@ -298,7 +298,7 @@ func test_a_bank_can_be_drawn_inside_its_waters_cells() -> void:
 	var mirror := (load("res://shaders/water_mirror.gdshader") as Shader).code
 	assert_string_contains(mirror, "#include \"res://shaders/water_bank.gdshaderinc\"")
 	assert_string_contains(mirror, "float in_water = bank_in_water(px, local_px, code, bend, bank_ground);")
-	assert_string_contains((load("res://shaders/region_tint.gdshader") as Shader).code, "#include \"res://shaders/water_bank.gdshaderinc\"")
+	assert_string_contains(FileAccess.get_file_as_string("res://shaders/region_tint.gdshaderinc"), "#include \"res://shaders/water_bank.gdshaderinc\"")
 	assert_string_contains(shader, "float in_water = bank_in_water(px, local_px, code, bend, bank_ground);", "as the ground draws it")
 	var seen := 0
 	for entry: Array in _maps():
@@ -438,12 +438,9 @@ func test_a_banks_reeds_stand_in_the_water() -> void:
 
 
 func test_the_bridges_planks_and_the_ground_read_the_water() -> void:
-	# The ground draws the water (water_life) and the planks show it between
-	# them (planks); both read the same masks, so a map beside the hero's
-	# hands them over too (MapView.toned).
-	var shader := (load("res://shaders/region_tint.gdshader") as Shader).code
-	assert_string_contains(shader, "inland_water.gdshaderinc")
-	assert_string_contains(shader, "uniform bool planks")
+	# A layer over the ground draws the water (water_life) and the planks
+	# show it between them; both read the same masks, so a map beside the
+	# hero's hands them over too (MapView.toned).
 	var root := Node2D.new()
 	add_child_autofree(root)
 	var actors := Node2D.new()
@@ -451,11 +448,42 @@ func test_the_bridges_planks_and_the_ground_read_the_water() -> void:
 	var view := MapView.new(MapData.load_by_id("mirefen"), actors)
 	view.plan(view.data.spawn)
 	view.build(root)
-	assert_eq(view.ground_layer.material.get_shader_parameter("water_life"), true)
+	assert_eq(view.water_layer.material.get_shader_parameter("water_life"), true)
+	assert_eq(view.ground_layer.material.get_shader_parameter("waters_over"), true, "the land lies on under it")
+	assert_eq(view.water_layer.get_index(), view.ground_layer.get_index() + 1)
+	assert_true(view.water_layer.get_used_cells().all(func(cell: Vector2i) -> bool: return view.water_layer.get_cell_atlas_coords(cell) == view.ground_layer.get_cell_atlas_coords(cell)))
+	assert_between(view.water_layer.get_used_cells().size(), 100, view.ground_layer.get_used_cells().size() / 2, "only round the water")
 	var planks := view.objects_layer.material as ShaderMaterial
-	assert_eq(planks.get_shader_parameter("planks"), true)
+	assert_eq(planks.shader, preload("res://shaders/planks.gdshader"))
 	assert_eq(planks.get_shader_parameter("strength"), 0.0, "the planks keep their own wood")
 	assert_true(planks in view.toned)
+
+
+## The ground's shader is cut in five, each without what it never draws
+## (region_tint.gdshaderinc): what a map turns on must be there to turn on.
+func test_no_map_turns_on_what_its_shader_was_cut_of() -> void:
+	var has := {}
+	var switches := {}
+	for id: String in ["region_tint", "canopy", "planks", "ground", "ground_waters"]:
+		var shader: Shader = load("res://shaders/%s.gdshader" % id)
+		has[shader] = shader.get_shader_uniform_list().map(func(uniform: Dictionary) -> String: return uniform["name"])
+		for uniform in shader.get_shader_uniform_list():
+			if uniform["type"] == TYPE_BOOL:
+				switches[uniform["name"]] = true
+	assert_gt(switches.size(), 12)
+	for id: String in ["overworld", "town", "saltmere", "frostgate", "mirefen"]:
+		var root := Node2D.new()
+		add_child_autofree(root)
+		var actors := Node2D.new()
+		root.add_child(actors)
+		var view := MapView.new(MapData.load_by_id(id), actors)
+		view.plan(view.data.spawn)
+		view.build(root)
+		for material: ShaderMaterial in view.toned:
+			for switch: String in switches:
+				if material.shader in has and material.get_shader_parameter(switch):
+					assert_has(has[material.shader], switch, "%s: %s" % [id, material.shader.resource_path])
+
 
 
 ## A pile's foam `seconds` into its beat: the shader's foam_up on the sine

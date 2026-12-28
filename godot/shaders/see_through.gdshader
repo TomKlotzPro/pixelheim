@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// A prop drawn as it is, the hero it stands over seen through it (PIX-429,
+// A prop drawn as it is, the hero behind it a line of light in it (PIX-429,
 // see_through.gdshaderinc): the roofed well and the other
 // props of tiles, the mire's reeds. Its sprite's origin is its foot
 // (MapLayer.see_through). The lamps and the lantern shape it, domed from its

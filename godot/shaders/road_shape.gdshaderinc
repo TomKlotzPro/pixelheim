@@ -1,4 +1,4 @@
-// A road's edge (PIX-404), for region_tint.gdshader: the road's cells, each
+// A road's edge (PIX-404), for region_tint.gdshaderinc: the road's cells, each
 // by its weight in RoadShape's mask (`road_map`, a cell a texel from
 // `road_origin`, a map pixel), smoothed into one field by a cubic B-spline a
 // cell wide. Its edge rounds a turn's outside, fills its inside and narrows a
@@ -7,7 +7,7 @@
 // side. The ground is drawn to it (`road_life`), and the tone of every layer
 // toned as the ground is follows it.
 //
-// Included by region_tint.gdshader after its CELL and meadow.gdshaderinc.
+// Included by region_tint.gdshaderinc after its CELL and meadow.gdshaderinc.
 
 uniform sampler2D road_map : filter_nearest, repeat_disable;
 uniform bool road_life = false;

@@ -66,6 +66,6 @@ func test_the_shaders_share_one_clock() -> void:
 	assert_true(ProjectSettings.has_setting("shader_globals/world_time"))
 	assert_true(ProjectSettings.has_setting("shader_globals/world_wind"))
 	var wind := FileAccess.get_file_as_string("res://shaders/wind.gdshaderinc")
-	for path: String in ["res://shaders/region_tint.gdshader", "res://shaders/clouds.gdshader", "res://shaders/reflections.gdshader"]:
-		assert_string_contains((load(path) as Shader).code, "wind.gdshaderinc")
+	for path: String in ["res://shaders/region_tint.gdshaderinc", "res://shaders/clouds.gdshader", "res://shaders/reflections.gdshader"]:
+		assert_string_contains(FileAccess.get_file_as_string(path), "wind.gdshaderinc")
 	assert_string_contains(wind, "RENDERER_COMPATIBILITY", "the browser's renderer numbers a quad's corners its own way")

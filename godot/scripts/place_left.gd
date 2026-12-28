@@ -33,7 +33,7 @@ static func hold(world: World) -> PlaceLeft:
 	eye.use_hdr_2d = root.use_hdr_2d
 	eye.canvas_item_default_texture_filter = root.canvas_item_default_texture_filter
 	eye.size = Vector2i(root.get_texture().get_size())
-	eye.canvas_cull_mask &= ~NOT_SEEN
+	eye.canvas_cull_mask = root.canvas_cull_mask & ~NOT_SEEN
 	eye.render_target_update_mode = SubViewport.UPDATE_ONCE
 	left._eye = eye
 	left.texture = eye.get_texture()

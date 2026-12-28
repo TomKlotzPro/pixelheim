@@ -1,4 +1,4 @@
-// The land, drawn by our own hand, for region_tint.gdshader (`meadow_life`:
+// The land, drawn by our own hand, for region_tint.gdshaderinc (`meadow_life`:
 // the ground, and the tops of the cliffs standing in it). Shade's tiles say
 // what lies where, a region's tone which country it is; every colour is
 // kit.py's, from the sheets tools/hand/ground.py makes (land_*.png). Calm
@@ -11,9 +11,11 @@
 // no blades: it lies as the wind left it, in crests lit on the side it blew
 // from and blue behind (snow_at).
 //
-// Included by region_tint.gdshader after open_ground.gdshaderinc.
+// Included by region_tint.gdshaderinc after open_ground.gdshaderinc.
 
+#ifndef meadow_life
 uniform bool meadow_life = false;
+#endif
 // The drawings read texel by texel, on one sheet: the marks, under them the
 // stones (STONES_ROW), under those the inks (INKS_ROW: a row a country, a
 // column a tone, dark to light; then the rows of marks).
@@ -376,7 +378,9 @@ vec3 puddle_color(vec2 px) {
 // for the open land its edge breaks up on), blue what lies in its joints (1 grass,
 // 2 snow). A stone is laid whole where its own middle lies on its paving, so
 // a street ends on its stones, and two pavings meet stone by stone.
+#ifndef paved_life
 uniform bool paved_life = false;
+#endif
 const int STONES = 128;
 // The gravel, the great flags and Farmland's soil among them (Streets.LOOKS).
 const int GRAVEL_LOOK = 1;
@@ -386,7 +390,9 @@ const int SOIL_LOOK = 8;
 // A floor laid as one picture over them all (Streets.floor_of: the town's
 // square, tools/hand/square.py), its corner `floor_origin` pixels from the
 // map's: clear where the ground shows between its stones and past the last.
+#ifndef floor_life
 uniform bool floor_life = false;
+#endif
 uniform vec2 floor_origin = vec2(0.0);
 
 ivec3 paved_at(ivec2 cell) {

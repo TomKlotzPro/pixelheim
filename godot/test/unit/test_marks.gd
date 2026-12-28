@@ -40,7 +40,7 @@ func _ringed(art: Image, line: Color) -> bool:
 
 
 func test_the_marks_rows_are_whole_and_in_their_own_letters() -> void:
-	var sets := {"talk": [Marks.TALK["!"], Marks.TALK["?"], "oLFSi"], "burst": [Marks.BURST, "oLRSi"], "arrow": [Marks.ARROW_RIGHT, Marks.ARROW_DOWN_RIGHT, "#"]}
+	var sets := {"talk": [Marks.TALK["!"], Marks.TALK["?"], "oLFS"], "burst": [Marks.BURST, "oLRSi"], "arrow": [Marks.ARROW_RIGHT, Marks.ARROW_DOWN_RIGHT, "#"]}
 	for name: String in sets:
 		var letters: String = sets[name][-1]
 		for rows: Array in sets[name].slice(0, -1):
@@ -67,9 +67,8 @@ func test_every_mark_reads_on_light_ground_and_dark() -> void:
 	# a cave's dark: each far from the other, and the glyph from its fill.
 	for tone: String in Marks.TALK_TONES:
 		var inks: Dictionary = Marks.TALK_TONES[tone]
-		assert_gt(_contrast(inks["o"], inks["F"]), 7.0, "the talk mark's %s fill off its line" % tone)
-		# A quest under way fades its "?" too, but not past reading.
-		assert_gt(_contrast(inks["i"], inks["F"]), 2.5 if tone == "waiting" else 7.0, "its glyph off its fill (%s)" % tone)
+		# A quest under way fades its "?", but not past reading.
+		assert_gt(_contrast(inks["o"], inks["F"]), 5.0 if tone == "waiting" else 7.0, "the talk mark's %s fill off its line" % tone)
 	var danger: Dictionary = Marks.BURST_TONES["danger"]
 	assert_gt(_contrast(danger["o"], danger["R"]), 3.0, "the burst's red off its line")
 	assert_gt(_contrast(danger["i"], danger["R"]), 3.0, "its \"!\" off the red")
@@ -87,14 +86,13 @@ func test_the_three_are_told_apart() -> void:
 		var fill: Color = Marks.TALK_TONES[tone]["F"]
 		assert_lt(fill.r - fill.g, 0.25, "talk (%s) is no red" % tone)
 	assert_ne(Marks.TALK_TONES["plain"]["F"], Marks.TALK_TONES["gold"]["F"], "the story's talk mark from a side quest's")
-	# By shape: the talk mark narrows to its tail, the burst spikes out at its
-	# sides and corners, the arrow's head is a right angle.
+	# By shape: the talk mark is a pen's stroke down to the point of its nib,
+	# the danger's a blade, broad at its top.
 	var talk: Array = Marks.TALK["!"]
 	var drawn := func(row: String) -> int: return row.length() - row.count(".")
-	assert_lt(drawn.call(talk[-1]), drawn.call(talk[5]), "a pin's tail under the bubble")
-	assert_eq(String(talk[-1]).find("o"), 4, "its tip under the middle")
+	assert_eq(String(talk[-1]).find("o"), 4, "its point under the middle")
 	var burst: Array = Marks.BURST
-	assert_eq([String(burst[4])[0], String(burst[0]).find("o"), String(burst[1])[1]], ["o", 4, "o"], "spikes left, up and at the corner")
+	assert_gt(drawn.call(burst[1]), drawn.call(talk[1]), "the blade is broader")
 	# PIX-571: a pack's marks hid the foes behind them at fourteen pixels.
 	assert_lte(burst.size(), 10, "smaller than a head")
 	assert_ne(talk.size(), burst.size(), "not the same size either")
@@ -173,7 +171,7 @@ func test_a_heading_takes_the_nearest_way() -> void:
 	assert_eq(Marks.way_of(Vector2(0.1, -1)), 6, "up")
 	assert_eq(Marks.way_of(Vector2(1, -0.1)), 0, "and a hair above right, right again")
 	# The arrow stands on its middle, whichever way it points.
-	assert_eq(Marks.arrow_middle(), Vector2(13, 13), "past its dark line, in the UI's pixels")
+	assert_eq(Marks.arrow_middle(), Vector2(17, 17), "past its dark line, in the UI's pixels")
 
 
 func test_the_hud_arrow_points_without_turning() -> void:

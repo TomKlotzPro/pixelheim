@@ -26,6 +26,7 @@ What a player feels is never the mean. It is the one long frame.
 |---|---|---|
 | Did the scripts get dearer? | `flows.sh --quiet cpu-night cpu-town` | `paced=`, and `cpu=` in ms, median/95th |
 | What does a frame cost in the browser, drawing included? | `web_perf.py --only night,town` | frame, physics, process, render, draws, nodes |
+| What does the picture cost the graphics card? | the same `--screenshot … cpu --wait 4` at 1280x720 and at 2560x1440: `windowless.py --rendering-method gl_compatibility --disable-vsync --resolution …` | what `cpu=` grows by: `web_perf.py` never sees it |
 | Where does play stutter, and on what? | `play.py keys` (`playtest.md`) | `long`: each frame over 20 ms, and what the browser did in it |
 | What does walking over a line cost? | `web_perf.py --only line,reach,shore --out out.json` | the `CROSSING` lines: the busy frames, the units over 3 ms |
 | What does coming into a map cost? | a headless harness run with `reentry` | `REENTRY` and `BESIDE` lines, part by part |
@@ -37,7 +38,7 @@ What a player feels is never the mean. It is the one long frame.
 - **On a loaded laptop, count instructions, not time.** `/usr/bin/time -l` on the same stepped run at `--wait 5` and at `--wait 25`: the difference in « instructions retired », divided by 1200, is one frame.
 - **To price one effect, take it out** in a scratch copy and measure both, on the page that shows most of it.
 - **A median hides a hitch.** After touching a door, a line, a first sight or a sound, read the longest frames as well.
-- **A session's first seconds are its shaders compiling** (`ShaderWarm`). Let them pass before you read a stutter, then do the thing twice: a first time and a return are two different costs.
+- **A session's first seconds are its shaders compiling** (`ShaderWarm`), behind the loading picture: a version's first launch waits for the last, the next ones for the slow few (`ShaderWarm.SLOW`). Do the thing twice before you read a stutter: a first time and a return are two different costs.
 
 ## A `cpu-` flow is red
 
@@ -64,6 +65,7 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - **Share the material** between things of one kind, or they can't be drawn together. A value that differs from one to the next goes in the vertices, as each shadow's height does in `ShadowsLayer`, not in a copy of the material.
 - **A `CanvasGroup` is a picture of its own, drawn and laid each frame.** One a map for all its shadows, never one a thing.
 - **A pass that reads the screen needs a copy of it.** `LightRig` shows each `BackBufferCopy` only with its pass: do the same with a new one.
+- **What lies under everyone (`MapView.under`) is drawn once a pixel of the art, not once a point of the screen** (`GroundPicture`): a costly shader belongs there. What hangs from there over the actors, as a lamp's halo, says so by a `z_index` above 0.
 - **A `SubViewport` draws its whole scene again.** `UPDATE_ONCE` for a still (`MapGround`, `DesktopLook`), `UPDATE_WHEN_PARENT_VISIBLE` for one that moves, and at the art's own pixels: drawn so, the title costs a ninth of what the screen would.
 
 ## Drawing a map without a long frame
@@ -82,6 +84,8 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - **A function called twice is all its code twice.** Keep the answer in a variable: one second call to the water's bank was 2 ms of the frame.
 - **Read a picture or a noise only inside the branch that draws with it.**
 - **The browser refuses what the desktop accepts.** After touching a shader, run `gut.sh test_everything_loads`, then one `web_perf.py` run on a map that shows it.
+- **On Windows a browser gives each shader to Direct3D's compiler, whose time grows about with the cube of its length**: the ground in one piece froze a first launch for up to a minute. Cut a long shader by `#define`s that say what it never draws, as `region_tint.gdshaderinc` is into five (`ground`, `ground_waters`, `planks`, `canopy`, `region_tint`), rather than give it one more switch.
+- **On a Mac the page makes every shader in the background while the game arrives** (`web/shell.html`), from the list `tools/web_shaders.py` reads off each export: a cold launch takes 13 s instead of 26. Never on Windows: the game makes them again, and its own are pushed out of the browser's cache, so every launch is as slow as the first (tried on GitHub's machines, branch `tomklotz/windows-look`).
 - **A first draw compiles, 5 to 18 ms in the browser.** `ShaderWarm` does it ahead for every file in `godot/shaders/` and four ways of drawing: sprite, nine-patch, polygon, particles. Add a fifth, or a shader written in a script, yourself.
 - **Lit and unlit are two compilations.** `LightRig.warm()` draws a map under a light for its first frames. Set `light_mask = 0` on what no light should reach, and it never needs the second.
 

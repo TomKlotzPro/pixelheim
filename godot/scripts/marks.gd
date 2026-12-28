@@ -1,116 +1,124 @@
 class_name Marks
 ## areas: town combat screen quest
-## The marks over the world (PIX-284, PIX-289), one family in the UI's
-## palette: pixel art drawn here a pixel per letter, as UiStyle draws its
-## frames, never shapes smoothed or turned. Tom found the old ones ugly: the
-## arrow a flat yellow triangle, the "!"s a font's glyph in a ring.
-## - The talk mark over someone with something to say (Npc): a speech bubble
-##   on a pin's tail pointing down at their head, "!" for a quest to give, "?"
-##   for one to hand in; parchment for a side quest, gold for the main story,
-##   faded while a quest is under way.
-## - The danger mark over a foe that has seen the hero: a red burst round a
-##   pale "!" (blue and cold when it takes fright and runs).
+## The marks over the world, one family in the UI's palette: pixel art drawn
+## here a pixel per letter, as UiStyle draws its frames, never shapes smoothed
+## or turned.
+## - The talk mark over someone with something to say (Npc): a "!" for a quest
+##   to give, a "?" for one to hand in, written with a broad pen, its dot the
+##   square of the nib set on its point over their head; parchment for a side
+##   quest, gold for the main story, faded while a quest is under way.
+## - The danger mark over a foe that has seen the hero: a "!" like a blade
+##   out of the fire, red round a white heat (blue and cold when it takes
+##   fright and runs).
 ## - The arrow at the view's edge toward where the hero is headed (Hud): a
-##   bevelled arrow, gold for the main story, cream for anything else
-##   followed, drawn for each of eight ways so its pixels stay square.
+##   compass needle, one side lit, a bead at its heel; gold for the main
+##   story, cream for anything else followed, drawn for each of eight ways so
+##   its pixels stay square.
 ## - The quill by the clock (SkyClock.Quill, PIX-302 step 4): a cream feather
 ##   that writes a line as the game saves a moment.
-## Told apart by their shapes (round bubble, spiky burst, arrow) and colours;
-## each is ringed in the night, lit from the top left, so it reads on grass,
-## sand, snow and in the dark of a cave. The world's marks are at the world's
-## scale (an art pixel each, three on the screen at play zoom); the arrow,
-## on the HUD, at UiStyle.UI_SCALE like the dock.
+## Told apart by their shapes and colours; each is ringed in the night, lit
+## from the top left, so it reads on grass, sand, snow and in the dark of a
+## cave. The world's marks are at the world's scale (an art pixel each, three
+## on the screen at play zoom); the arrow, on the HUD, at UiStyle.UI_SCALE
+## like the dock.
 
 ## The talk marks, a letter a pixel: o the dark line, L the lit edge, F the
-## fill, S the shaded edge, i the glyph. The glyph's two middle columns are
-## the bubble's, so it centres on a head as the old "!" did (PIX-268).
+## fill, S the shaded edge. The dot's two middle columns are the picture's, so
+## it stands over the middle of a head (PIX-268).
 const TALK := {
 	"!": [
-		"..oooooo..",
-		".oLLLLLLo.",
-		"oLFFiiFFSo",
-		"oLFFiiFFSo",
-		"oFFFiiFFSo",
-		"oFFFiiFFSo",
-		"oFFFFFFFSo",
-		"oFFFiiFFSo",
-		".oSSSSSSo.",
-		"..ooSSoo..",
-		"...oSSo...",
+		"...oooo...",
+		"..oLLFSo..",
+		"..oLFFSo..",
+		"..oLFFSo..",
+		"..oLFFSo..",
+		"...oLSo...",
+		"...oLSo...",
+		"....oo....",
+		"...oLSo...",
+		"..oLFFSo..",
+		"...oFSo...",
 		"....oo....",
 	],
 	"?": [
 		"..oooooo..",
-		".oLLLLLLo.",
-		"oLFiiiiFSo",
-		"oLiiFFiiSo",
-		"oFFFFiiFSo",
-		"oFFFiiFFSo",
-		"oFFFFFFFSo",
-		"oFFFiiFFSo",
-		".oSSSSSSo.",
-		"..ooSSoo..",
-		"...oSSo...",
+		".oLLFFFSo.",
+		"oLFSooFFSo",
+		"oFSo..oFSo",
+		".oo..oLFSo",
+		"....oLFSo.",
+		"...oLSoo..",
+		"....oo....",
+		"...oLSo...",
+		"..oLFFSo..",
+		"...oFSo...",
 		"....oo....",
 	],
 }
-## Their inks: parchment and ink for a side quest, the UI's brass for the
-## main story, faded parchment while a quest is under way.
+## Their inks: parchment for a side quest, the UI's brass for the main story,
+## faded parchment while a quest is under way.
 const TALK_TONES := {
-	"plain": {"o": UiStyle.NIGHT, "L": UiStyle.KEY_LIGHT, "F": UiStyle.CREAM, "S": UiStyle.DUSK, "i": UiStyle.INK},
-	"gold": {"o": UiStyle.NIGHT, "L": UiStyle.BRASS_LIGHT, "F": UiStyle.GOLD, "S": UiStyle.BRASS, "i": UiStyle.INK},
-	"waiting": {"o": UiStyle.NIGHT, "L": UiStyle.CREAM, "F": UiStyle.DUSK, "S": UiStyle.RIM, "i": UiStyle.FADED},
+	"plain": {"o": UiStyle.NIGHT, "L": UiStyle.KEY_LIGHT, "F": UiStyle.CREAM, "S": UiStyle.DUSK},
+	"gold": {"o": UiStyle.NIGHT, "L": UiStyle.BRASS_LIGHT, "F": UiStyle.GOLD, "S": UiStyle.BRASS},
+	"waiting": {"o": UiStyle.NIGHT, "L": UiStyle.DUSK, "F": UiStyle.RIM, "S": UiStyle.FADED},
 }
-## The danger mark: R the burst's red, its spikes the four ways and the
-## corners between, the "!" in its middle columns. Ten pixels, smaller than
-## a head (PIX-571: at fourteen a waking pack's were each as big as an orc's
-## head and hid the foes standing behind them).
+## The danger mark: R the blade's red, i its white heat. Ten pixels, smaller
+## than a head (PIX-571: at fourteen a waking pack's were each as big as an
+## orc's head and hid the foes standing behind them).
 const BURST := [
-	"....oo....",
-	".o.oLLo.o.",
-	"..oLRRSo..",
-	".oLRiiRSo.",
-	"oLRRiiRRSo",
-	"oSRRiiRRSo",
-	".oSRRRRSo.",
-	"..oSiiSo..",
-	".o.oSSo.o.",
-	"....oo....",
+	".oooooo.",
+	"oLLiiRSo",
+	"oLRiiRSo",
+	".oRiiSo.",
+	".oRiiSo.",
+	"..oiio..",
+	"...oo...",
+	"..oiio..",
+	"..oRSo..",
+	"...oo...",
 ]
 ## The charge's red, or the fright's cold blue (Juice's, with its drop of
 ## sweat beside it).
 const BURST_TONES := {
 	"danger": {"o": UiStyle.NIGHT, "L": Color("f0805a"), "R": Color("d8433f"), "S": UiStyle.LAMP, "i": UiStyle.KEY_LIGHT},
-	"fright": {"o": Juice.SWEAT_RIM, "L": Color("d6eeff"), "R": Juice.SWEAT, "S": Juice.FRIGHT_INK, "i": Juice.SWEAT_RIM},
+	"fright": {"o": Juice.SWEAT_RIM, "L": Color("d6eeff"), "R": Juice.SWEAT, "S": Juice.FRIGHT_INK, "i": Color("f4fbff")},
 }
 ## The arrow's shape pointing right and down-right (# is the arrow); the
 ## other six ways are these turned by quarter turns, which keep every pixel
-## square. Its head is a right angle, so its edges step a pixel a pixel.
+## square.
 const ARROW_RIGHT := [
-	".....#.....",
-	".....##....",
-	".....###...",
-	".....####..",
-	"##########.",
-	"###########",
-	"##########.",
-	".....####..",
-	".....###...",
-	".....##....",
-	".....#.....",
+	"...............",
+	"...............",
+	"...............",
+	"...##..........",
+	"...####........",
+	"....######.....",
+	".#...#######...",
+	"###..#########.",
+	".#...#######...",
+	"....######.....",
+	"...####........",
+	"...##..........",
+	"...............",
+	"...............",
+	"...............",
 ]
 const ARROW_DOWN_RIGHT := [
-	"...........",
-	".##........",
-	".###.......",
-	"..###.....#",
-	"...###...##",
-	"....###.###",
-	".....######",
-	"......#####",
-	".....######",
-	"....#######",
-	"...########",
+	"...............",
+	".......#.......",
+	"...#...#.......",
+	"..###..##......",
+	"...#...##......",
+	"......####.....",
+	".....#####.....",
+	".##########....",
+	"...########....",
+	".....######....",
+	".......#####...",
+	"..........###..",
+	"...........##..",
+	"...............",
+	"...............",
 ]
 ## The arrow's inks: L the lit edge, F the lit half, S the shaded half, D
 ## the shaded edge; gold for the main story, cream for anything else.

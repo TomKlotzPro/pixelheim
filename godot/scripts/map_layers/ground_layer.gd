@@ -9,7 +9,7 @@ extends MapLayer
 ## masks and corners as a map beside it has them, and a past town's laid over
 ## the town's.
 
-## How strongly a region tones the ground (region_tint.gdshader's strength).
+## How strongly a region tones the ground (region_tint.gdshaderinc's strength).
 const TONE := 0.85
 
 
@@ -35,6 +35,7 @@ static func _build_ground(view: MapView) -> Node2D:
 		return RoomsLayer._build_room(view, view.data)
 	var root := _ground_layers(view)
 	view.kept.lay_ground(view.ground_layer)
+	view.kept.lay_waters(view.water_layer)
 	view.kept.lay_rims(view.rim_layer)
 	view.kept.lay_crowns(view.crown_layer)
 	_plan_streets(view)
@@ -55,17 +56,19 @@ static func _ground_units(view: MapView, slices: Slicer) -> void:
 	if view.sliced or view.kept.ground_cells.is_empty():
 		var blocks := quadrants(view.kept.corners())
 		slices.add_each("ground_tiles", blocks.size(), func(i: int) -> void:
-			view.kept.lay_block(view.ground_layer, view.rim_layer, view.crown_layer, blocks[i])
+			view.kept.lay_block(view.ground_layer, view.water_layer, view.rim_layer, view.crown_layer, blocks[i])
 			if view.sliced:
 				draw_now(view)
 			if i == blocks.size() - 1 and view.kept.ground_cells.is_empty():
 				# Kept, for the next drawing to lay in one call.
 				view.kept.ground_cells = view.ground_layer.tile_map_data
+				view.kept.water_cells = view.water_layer.tile_map_data
 				view.kept.rim_cells = view.rim_layer.tile_map_data
 				view.kept.crown_cells = view.crown_layer.tile_map_data)
 	else:
 		slices.add("ground_tiles", func() -> void:
 			view.kept.lay_ground(view.ground_layer)
+			view.kept.lay_waters(view.water_layer)
 			view.kept.lay_rims(view.rim_layer)
 			view.kept.lay_crowns(view.crown_layer))
 	slices.add("ground_streets", func() -> void: _plan_streets(view))
@@ -136,38 +139,46 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# The snow's edge frayed only where its masks hold snow (PIX-681).
 	view.ground_tint.set_shader_parameter("snow_edge", view.kept.snowy)
 	view.toned.append(view.ground_tint)
-	# The water swells, glints and foams at the shore (PIX-223).
-	var water := _toning(view)
+	var land := _toning(view, preload("res://shaders/ground.gdshader"))
 	# Saltmere's sand meets its grass on a wandering edge (PIX-551).
 	if view.kept.sand_map != null:
-		water.set_shader_parameter("sand_ground", true)
-		water.set_shader_parameter("sand_map", view.kept.sand_map)
-		water.set_shader_parameter("sand_origin", Vector2.ONE * -SandShape.RING * TILE)
-		water.set_shader_parameter("sand_texels", Vector2(view.kept.sand_map.get_size()))
+		land.set_shader_parameter("sand_ground", true)
+		land.set_shader_parameter("sand_map", view.kept.sand_map)
+		land.set_shader_parameter("sand_origin", Vector2.ONE * -SandShape.RING * TILE)
+		land.set_shader_parameter("sand_texels", Vector2(view.kept.sand_map.get_size()))
 	# The Reach's marsh patches end on a shore of their own (PIX-571).
-	water.set_shader_parameter("mire_patches", view.data.id in PunyTerrain.MIRE_PATCHES)
-	water.set_shader_parameter("water_life", true)
+	land.set_shader_parameter("mire_patches", view.data.id in PunyTerrain.MIRE_PATCHES)
 	# And the open ground has its patches, drifts, murk and puddles (PIX-305).
-	water.set_shader_parameter("ground_life", true)
-	view.kept.grow_meadow(water)
-	view.kept.raise_cliffs(water)
+	land.set_shader_parameter("ground_life", true)
+	view.kept.grow_meadow(land)
+	view.kept.raise_cliffs(land)
 	view.ground_plans = {"meadow": view.kept.meadow_image, "rock": view.kept.rock_image}
 	if view.kept.bed_image != null:
 		view.ground_plans["bed"] = view.kept.bed_image
-	water.set_shader_parameter("water_map", view.kept.water_map)
+	land.set_shader_parameter("water_map", view.kept.water_map)
+	land.set_shader_parameter("waters_over", not view.kept.wet.is_empty())
 	view.ground_tint.set_shader_parameter("water_map", view.kept.water_map)
-	view.ground_layer.material = water
+	view.ground_layer.material = land
 	# The floor answers to a boss's glow too (Lights.FLOOR, PIX-314).
 	view.ground_layer.light_mask |= Lights.FLOOR
 	root.add_child(view.ground_layer)
+	# The water swells, glints and foams at the shore (PIX-223), over the land.
+	view.water_layer = MapView.tile_layer_of(PunyTerrain.tileset())
+	view.water_layer.position = view.ground_layer.position
+	var water := _toning(view, preload("res://shaders/ground_waters.gdshader"))
+	water.set_shader_parameter("mire_patches", view.data.id in PunyTerrain.MIRE_PATCHES)
+	view.kept.pour_waters(water)
+	view.water_layer.material = water
+	view.water_layer.light_mask |= Lights.FLOOR
+	root.add_child(view.water_layer)
 	# Its ice frozen as the ice cave's is, over the snow it lies on, and
 	# giving back a little cold light at night (PIX-398).
 	var ice := DungeonLayer.ice_mask(view.data)
 	if ice != null:
-		water.set_shader_parameter("ice_life", true)
+		land.set_shader_parameter("ice_life", true)
 		view.ground_plans["ice"] = ice.get_image()
-		water.set_shader_parameter("ice_pixels", Vector2(view.data.size * TILE))
-		view.frozen = water
+		land.set_shader_parameter("ice_pixels", Vector2(view.data.size * TILE))
+		view.frozen = land
 		DungeonLayer.light_ice(view, root)
 	# The open ground's small things (PIX-305), toned with the region.
 	view.detail_layer = MapView.tile_layer_of(GroundDetail.tileset())
@@ -194,7 +205,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.rim_layer.position = view.ground_layer.position
 	view.rim_layer.visible = false
 	# Their tops the land's (PIX-308: scorched where the rock burns).
-	var rims := _toning(view)
+	var rims := _toning(view, preload("res://shaders/ground.gdshader"))
 	view.kept.grow_meadow(rims)
 	view.rim_layer.material = rims
 	view.rim_layer.light_mask |= Lights.FLOOR
@@ -202,8 +213,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.decor_still = _toning(view)
 	view.decor_still.set_shader_parameter("relief_form", Relief.DOMED)
 	view.decor_still.set_shader_parameter("relief_tiles", false)
-	view.canopy = _toning(view)
-	view.canopy.set_shader_parameter("canopy", true)
+	view.canopy = _toning(view, preload("res://shaders/canopy.gdshader"))
 	view.kept.grow_meadow(view.canopy)
 	view.canopy.set_shader_parameter("relief_form", Relief.DOMED)
 	view.crown_layer = MapView.tile_layer_of(PunyTerrain.tileset())
@@ -222,9 +232,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.objects_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	# The river Shade drew between a bridge's planks takes the water's own
 	# look (PIX-306): the mire's murk under its bridges, not his cyan.
-	var planks := _toning(view)
+	var planks := _toning(view, preload("res://shaders/planks.gdshader"))
 	planks.set_shader_parameter("strength", 0.0)
-	planks.set_shader_parameter("planks", true)
 	view.objects_layer.material = planks
 	root.add_child(view.objects_layer)
 	return root
@@ -298,6 +307,8 @@ static func _plan_streets(view: MapView) -> void:
 		ground.set_shader_parameter("burnt_life", true)
 		view.ground_plans["burnt"] = view.burnt_lawns
 	GroundPlans.lay(ground, view.ground_plans)
+	for plan: String in ["plans", "rock_plan", "bed_plan"]:
+		(view.water_layer.material as ShaderMaterial).set_shader_parameter(plan, ground.get_shader_parameter(plan))
 
 
 ## What lies on the ground but the objects: the flowers.
@@ -307,13 +318,15 @@ static func _ground_pieces(view: MapView) -> void:
 		_small(view, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))
 	if view.sliced:
 		for layer: Node in view.ground.get_children():
-			if layer is TileMapLayer and layer not in [view.ground_layer, view.rim_layer, view.crown_layer]:
+			if layer is TileMapLayer and layer not in [view.ground_layer, view.water_layer, view.rim_layer, view.crown_layer]:
 				(layer as TileMapLayer).update_internals()
 
 
-## A material toned as the ground is, kept in step with its masks.
-static func _toning(view: MapView) -> ShaderMaterial:
+## A material toned as the ground is, kept in step with its masks, drawn by
+## `shader` where the tone alone won't do.
+static func _toning(view: MapView, shader: Shader = view.ground_tint.shader) -> ShaderMaterial:
 	var material := view.ground_tint.duplicate() as ShaderMaterial
+	material.shader = shader
 	view.toned.append(material)
 	return material
 
@@ -371,12 +384,15 @@ static func set_corner(view: MapView, cell: Vector2i, tiles: Array) -> void:
 			PunyTerrain.place(layer, cell, tile)
 		else:
 			layer.erase_cell(cell)
+		if i == 0 and view.kept.wet.has(cell) and tile >= 0:
+			PunyTerrain.place(view.water_layer, cell, tile)
 
 
 ## Draws the ground's layers now, not at the frame's end (the clock counts it).
 static func draw_now(view: MapView) -> void:
 	if view.ground_layer != null:
 		view.ground_layer.update_internals()
+		view.water_layer.update_internals()
 		view.rim_layer.update_internals()
 		view.crown_layer.update_internals()
 

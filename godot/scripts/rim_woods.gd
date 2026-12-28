@@ -20,7 +20,7 @@ extends Node2D
 ## How many columns of cells a row takes in.
 const COLUMNS := 8
 ## How far past its pictures a row is still shown, in pixels: the wind's
-## lean on the crowns' tops (region_tint.gdshader's sway), and a pixel more.
+## lean on the crowns' tops (region_tint.gdshaderinc's sway), and a pixel more.
 const LEAN := 8.0
 
 ## Vector2i(column block, cell row) -> its row (a y-sorted Node2D).

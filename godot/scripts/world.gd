@@ -105,6 +105,8 @@ func _ready() -> void:
 			# Rebuilt in a language chosen in Options: the pause menu they were
 			# over opens again, and they over it.
 			screens.back_to_options()
+	while ShaderWarm.warming:
+		await get_tree().process_frame
 	WorldBoot.shown()
 	WorldBoot.drive(self, flags)
 
@@ -127,6 +129,7 @@ func build() -> void:
 	actors.y_sort_enabled = true
 	actors.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	add_child(actors)
+	GroundPicture.lay(self)
 	_spawn_player()
 	player.face(WorldState.FACINGS.get(GameState.world.facing, Vector2.DOWN))
 	messages = Messages.new()

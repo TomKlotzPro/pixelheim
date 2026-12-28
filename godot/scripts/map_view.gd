@@ -93,6 +93,8 @@ var ground: Node2D
 ## crowns, which a map beside it stitches along their line (Neighbours).
 var kept: KeptGround
 var ground_layer: TileMapLayer
+## The rivers and the sea, over it.
+var water_layer: TileMapLayer
 var rim_layer: TileMapLayer
 var crown_layer: TileMapLayer
 var objects_layer: TileMapLayer
@@ -110,7 +112,7 @@ var worn_paving := {}
 var ground_plans := {}
 ## How hard each cell of the village's lawns burnt (ScorchedLawns), if any did.
 var burnt_lawns: Image
-## Every material that reads the region's masks (region_tint.gdshader), to
+## Every material that reads the region's masks (region_tint.gdshaderinc), to
 ## hand them a neighbour's masks beside their own (GroundLayer.set_masks).
 var toned: Array[ShaderMaterial] = []
 var ground_tint: ShaderMaterial
@@ -415,6 +417,7 @@ func _setup(root: Node) -> void:
 	under = Node2D.new()
 	under.position = offset
 	under.visible = not hidden
+	under.visibility_layer |= GroundPicture.GROUND
 	root.add_child(under)
 	root.move_child(under, 0)
 	stand = Node2D.new()

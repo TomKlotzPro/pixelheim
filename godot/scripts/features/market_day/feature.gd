@@ -44,7 +44,7 @@ static func keep_clear(world: World, barker: Npc) -> Array[Rect2]:
 	var out: Array[Rect2] = [MarketDay.hero_clear(world.player.global_position)]
 	var plate := world.interaction.prompt.prompt_label
 	if plate.visible:
-		# A pixel round it for its bob, as _show_at keeps it clear.
+		# A pixel round it, as _show_at keeps it clear.
 		out.append(Rect2(plate.position, plate.size).grow(1.0))
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager != barker and villager.visible and not villager.away:

@@ -3,7 +3,7 @@ shader_type canvas_item;
 // glass hall). MapView lays the floor of the ice cells, and of the stone
 // round them, again on a layer of its own with this; `ice_map` has a texel a
 // cell, white where the ice is. The look is frozen.gdshaderinc's, which the
-// ground in the open air shares (region_tint.gdshader, PIX-398): here the
+// ground in the open air shares (region_tint.gdshaderinc, PIX-398): here the
 // stone is the ghost under the ice and the frost creeps out over it.
 
 #include "res://shaders/linear.gdshaderinc"

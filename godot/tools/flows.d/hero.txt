@@ -95,8 +95,9 @@ heal-none | --map town wounded --potions bread:3 --keys h --lang fr | drunk=0 do
 heal-fight-waits | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys h,wait,wait,h,wait,wait --lang en | drunk=1 dock H 2 waiting=drink | combat screen
 heal-pack-fight | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys i,d,d,d,e,wait,wait --lang en | open=none drunk=1 dock H 2 waiting=drink | combat screen
 heal-pack-calm | --map town wounded --level 5 --potions potion_hp:3 --keys i,d,d,d,e,e,esc --lang en | hp=68 open=none drunk=0 dock H 1 | combat screen
-# Walking without the camera shake (PIX-135): needs a window, so --quiet skips it.
-motion | --map town motion --fps 144 | backsteps=[01] | motion
+# Walking without the camera shake (PIX-135): needs a window, so --quiet skips
+# it. On a clear stretch: behind a stall the scarf it is found by is hidden.
+motion | --map town motion --at 38,32 --fps 144 | backsteps=[01] | motion
 # Turning in the walk (PIX-293): down then right holding both keys a moment,
 # up then left, down then right with no overlap, a diagonal let go of one
 # key, a stick wobbling near a diagonal's edge - nothing flickers (the hero

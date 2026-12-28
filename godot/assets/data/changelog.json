@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.501.0",
+      "date": "2026-12-28",
+      "codename": "A Line of Light",
+      "notes": [
+        "The menu comes up smoothly, even the first time: the game's colours are mixed behind the loading picture, no longer in front of you.",
+        "Behind a tree, a wall or a troll, you are hidden for good: a thin line of light says where you are, a red one where your foes are.",
+        "The marks over people's heads and the arrow that shows the way are drawn anew: a stroke of the pen, a compass needle. And the key to press stays still over what it is for.",
+        "On a large screen the game asks up to four times less of your computer, and looks just the same.",
+        "In Safari, the pause menu warns you that a game left alone for a week may be forgotten."
+      ]
+    },
+    {
       "version": "0.500.0",
       "date": "2026-12-28",
       "codename": "The Tide's Mirror",

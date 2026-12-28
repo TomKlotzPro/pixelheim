@@ -167,7 +167,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## What stands, hides and moves
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
-- Whoever stands behind something tall is seen in it whole, in its shade (`SeenThrough`; its shader says `SEE_THROUGH`), but for a gate or a narrow figure (`MapLayer.hides_material`); lit leaves pass before them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot. `test_hero_seen` tries every cell.
+- Whoever stands behind something tall is hidden by it, a thin line of light round their shape (`SeenThrough`; its shader says `SEE_THROUGH`), but for a gate or a narrow figure (`MapLayer.hides_material`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot. `test_hero_seen` tries every cell.
 - A great foe shows them the same way (`EnemyDrawing.show_hero`), from the row it stands on.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.

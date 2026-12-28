@@ -221,3 +221,17 @@ func test_options_light_one_row_and_a_press_moves_a_bead() -> void:
 	assert_eq(lit.call().size(), 1, "and its row lit")
 	settings.read_only = was[0]
 	settings.music_volume = was[1]
+
+
+## Safari clears a site's saves after a week away: its players are told so where
+## the others read that the game saves itself.
+func test_a_browser_that_forgets_is_known() -> void:
+	var on_mac := "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/%s (KHTML, like Gecko) "
+	assert_true(PauseScreen.forgets(on_mac % "605.1.15" + "Version/18.2 Safari/605.1.15"), "Safari")
+	for keeps: String in [
+		on_mac % "537.36" + "Chrome/143.0.0.0 Safari/537.36",
+		on_mac % "537.36" + "Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+		"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:146.0) Gecko/20100101 Firefox/146.0",
+		"macOS 26.1",
+	]:
+		assert_false(PauseScreen.forgets(keeps), keeps)

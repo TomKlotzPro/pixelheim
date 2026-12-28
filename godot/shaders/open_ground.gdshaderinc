@@ -1,11 +1,11 @@
-// Open ground (PIX-305), for region_tint.gdshader's ground layer
+// Open ground (PIX-305), for region_tint.gdshaderinc's ground layer
 // (`ground_life`): what the tint mask asks for of each cell, which of his
 // tiles' colours are land (its drawing is meadow.gdshaderinc's), where the
 // mire's puddles lie in its murk, and the ripples of light that roll
 // over the long grass when the wind gusts (wind.gdshaderinc's gust, the one
 // the trees lean in).
 //
-// Included by region_tint.gdshader after its BAYER and CELL.
+// Included by region_tint.gdshaderinc after its BAYER and CELL.
 
 // The murk's patches (`patch_noise` over MURK_ABOVE), by their sizes in
 // cells: broad swells, and the clumps along them, each read turned off the

@@ -115,7 +115,7 @@ func _sparks(amount: int, life: float, extents: Vector2) -> CPUParticles2D:
 
 
 func _process(delta: float) -> void:
-	if held or done:
+	if held or done or ShaderWarm.warming:
 		return
 	var from := t
 	t = minf(t + minf(delta, STEP_S), END_S)

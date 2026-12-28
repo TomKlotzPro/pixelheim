@@ -87,7 +87,7 @@ const BURNT := {"groves": ["burnt"], "autumn": 0.0}
 ## in tongues, FIRE_ROWS at the least and the most, each some FIRE_WIDE cells
 ## across (`burnt_over`), and left the rest its pines. The trees there are
 ## burnt (WoodsLayer.kinds_at) and the floor they stand on is char and ash
-## (`fire_image`, region_tint.gdshader's canopy).
+## (`fire_image`, region_tint.gdshaderinc's canopy).
 const SINGED := {"groves": ["burnt"], "autumn": 0.0, "singed": true}
 const SINGED_MAP := "mountain_road"
 const FIRE_ROWS := Vector2i(4, 14)

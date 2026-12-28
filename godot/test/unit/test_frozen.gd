@@ -47,7 +47,7 @@ static func _ice(map: MapData) -> Array:
 
 
 func test_the_ice_has_one_look_shared_not_copied() -> void:
-	for path: String in ["res://shaders/frozen.gdshader", "res://shaders/region_tint.gdshader"]:
+	for path: String in ["res://shaders/frozen.gdshader", "res://shaders/region_tint.gdshaderinc"]:
 		var source := FileAccess.get_file_as_string(path)
 		assert_string_contains(source, SHARED, "%s draws the ice with the shared look" % path)
 		assert_false(source.contains("vec4 ice_over(") or source.contains("plate_edge(vec2"), "%s keeps no copy of it" % path)

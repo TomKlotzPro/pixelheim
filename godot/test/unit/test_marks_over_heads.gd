@@ -99,7 +99,7 @@ func _glyph_middle(rows: Array) -> float:
 	var right := -1
 	for row: String in rows:
 		for x in row.length():
-			if row[x] == "i":
+			if not row[x] in "o.":
 				left = mini(left, x)
 				right = maxi(right, x)
 	return (left + right + 1) / 2.0
@@ -385,7 +385,7 @@ func test_the_hero_stops_clear_of_a_villager_from_above() -> void:
 ## the hero above them under their feet, on the ground (Sela's) or the fence
 ## behind (Bram's), while their "!" sat on the hero. It stands over their
 ## head, in their mark's place, which waits; with the hero above, at their
-## side: on neither figure, wherever its bob takes it.
+## side: on neither figure, nor within a pixel of one.
 func test_a_villagers_plate_stands_by_them_and_never_on_the_hero() -> void:
 	var size := Vector2(13, 16)
 	var at := Vector2(104, 104)
@@ -398,10 +398,10 @@ func test_a_villagers_plate_stands_by_them_and_never_on_the_hero() -> void:
 	var hero := Rect2(at.x - Npc.FIGURE_WIDE / 2.0, at.y + Npc.body_of(-13.0).position.y - feet - 17.0, Npc.FIGURE_WIDE, 17.0 + Npc.FIGURE_FOOT)
 	assert_true(over.intersects(hero), "where the hero stands, from above")
 	var side := Rect2(Prompt.folk_spot(figure, size, true), size)
-	for bob: float in [-1.0, 0.0, 1.0]:
-		var plate := Rect2(side.position + Vector2(0, bob), size)
-		assert_false(plate.intersects(hero), "bobbed %s: off the hero" % bob)
-		assert_false(plate.intersects(figure), "bobbed %s: off the villager" % bob)
+	for off: float in [-1.0, 0.0, 1.0]:
+		var plate := Rect2(side.position + Vector2(0, off), size)
+		assert_false(plate.intersects(hero), "%s px: off the hero" % off)
+		assert_false(plate.intersects(figure), "%s px: off the villager" % off)
 	assert_eq(side.position.x, figure.end.x + Prompt.PROMPT_CLEAR, "right beside them")
 	assert_eq(side.position.y, figure.position.y, "head high, not under their feet")
 	assert_eq(Prompt.folk_spot(figure, size, true, hero), side.position, "and there with the hero drawn above them")
@@ -411,8 +411,8 @@ func test_a_villagers_plate_stands_by_them_and_never_on_the_hero() -> void:
 	assert_true(side.intersects(beside), "at their side the plate covered the hero")
 	var moved := Rect2(Prompt.folk_spot(figure, size, true, beside), size)
 	assert_eq(moved.position, over.position, "over their head instead")
-	for bob: float in [-1.0, 0.0, 1.0]:
-		assert_false(Rect2(moved.position + Vector2(0, bob), size).intersects(beside), "bobbed %s: off the hero" % bob)
+	for off: float in [-1.0, 0.0, 1.0]:
+		assert_false(Rect2(moved.position + Vector2(0, off), size).intersects(beside), "%s px: off the hero" % off)
 	assert_eq(Prompt.folk_spot(figure, size, false, hero), side.position, "and from over their head to their side, the hero drawn there")
 	# PIX-639: something standing east of them (a pedlar's handcart), the west side.
 	var west := Rect2(Prompt.folk_spot(figure, size, true, Rect2(), true), size)
