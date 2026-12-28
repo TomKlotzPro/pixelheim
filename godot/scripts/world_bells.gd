@@ -320,16 +320,22 @@ const LANDED_S := 1.6
 
 
 ## A hero up a street by the last roof saw a corner of him land: the camera
-## stands between the two of them as he comes down, then is theirs again. The
-## hero is never out of the picture, nor held.
+## keeps between the two of them as he comes down, wherever they run, then is
+## theirs again.
 func _show_landing() -> void:
 	var rig := world.camera_rig
 	if rig.in_view(dragon.position, -WHOLE):
 		return
 	rig.follows = false
+	var from := rig.camera.global_position
+	var pixels := rig.camera.zoom.x * rig.stretch()
 	var look := rig.camera.create_tween()
-	look.tween_property(rig.camera, "global_position", (world.player.position + dragon.position) / 2.0 + Vector2(0, rig.frame_lift()), 0.0 if GameState.settings.reduce_motion else LOOK_S).set_trans(Tween.TRANS_SINE)
-	look.tween_interval(LANDED_S)
+	look.tween_method(func(since: float) -> void:
+		if not is_instance_valid(dragon):
+			return
+		var between: Vector2 = (world.player.position + dragon.position) / 2.0 + Vector2(0, rig.frame_lift())
+		var way := 1.0 if GameState.settings.reduce_motion else smoothstep(0.0, LOOK_S, since)
+		rig.camera.global_position = (from.lerp(between, way) * pixels).round() / pixels, 0.0, LOOK_S + LANDED_S, LOOK_S + LANDED_S)
 	look.tween_callback(func() -> void:
 		# The dawn's scene has a camera of its own.
 		if not _dawning:
