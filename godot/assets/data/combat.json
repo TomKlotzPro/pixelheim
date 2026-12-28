@@ -495,7 +495,7 @@
     {"id": "icecave_lake_1", "mapId": "icecave_lake", "x": 21, "y": 6, "species": "wendigo", "size": 2},
     {"id": "icecave_lake_2", "mapId": "icecave_lake", "x": 38, "y": 8, "species": "yeti", "size": 2},
     {"id": "icecave_lake_3", "mapId": "icecave_lake", "x": 23, "y": 23, "species": "frost_mammoth", "size": 1},
-    {"id": "icecave_glass_1", "mapId": "icecave_glass", "x": 16, "y": 15, "species": "wendigo", "size": 2},
+    {"id": "icecave_glass_1", "mapId": "icecave_glass", "x": 15, "y": 18, "species": "wendigo", "size": 2},
     {"id": "icecave_glass_2", "mapId": "icecave_glass", "x": 36, "y": 19, "species": "frost_mammoth", "size": 1},
     {"id": "road_1", "mapId": "mountain_road", "x": 8, "y": 20, "species": "wolf", "level": 13},
     {"id": "road_2", "mapId": "mountain_road", "x": 29, "y": 12, "species": "wyvern", "size": 2, "level": 13},
