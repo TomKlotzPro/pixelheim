@@ -13,7 +13,7 @@ const NEW_CORNER_S := 1.5
 ## the sheet's fold; and how long they lie there once back, the dark's opening
 ## (Fall.OPENS_S) and a moment more.
 const PILLOW := Vector2(-24, -47)
-const ASLEEP_MS := 1300
+const ASLEEP_S := 1.3
 ## A boss that bars the way says so once in this long: a stair lies in more
 ## than one guardian's hall, and roll after roll of the fight ends on it.
 const BARRED_S := 6.0
@@ -205,8 +205,8 @@ func _wake_in_bed() -> void:
 	world.view.actors.add_child(asleep)
 	hero.drawing.show_shadow(false)
 	hero.sprite.hide()
-	var up_at := Time.get_ticks_msec() + ASLEEP_MS
-	while Time.get_ticks_msec() < up_at and String(hero.sprite.animation).begins_with("idle"):
+	var up_at := GameClock.seconds() + ASLEEP_S
+	while GameClock.seconds() < up_at and String(hero.sprite.animation).begins_with("idle"):
 		await get_tree().process_frame
 	# Gone with the inn, had they left it so soon.
 	if is_instance_valid(asleep):
