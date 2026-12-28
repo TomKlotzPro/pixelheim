@@ -49,7 +49,8 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var bell := bells.at_cell(cell) if bells != null else null
 	var captain := _spoken_to(world) if bell == null else null
 	if captain != null:
-		return captain.drawing.figure()
+		# A man high over the cell faced, as over a villager: on his own head it stood behind his bar.
+		return Rect2(Vector2(cell + Vector2i.UP) * MapView.TILE, Vector2(1, 2) * MapView.TILE)
 	return Rect2(DungeonLayer.foot_of(cell) - WorldArt.foot(DungeonArt.MORE, "bell_frame"), WorldArt.size(DungeonArt.MORE, "bell_frame")) if bell != null and bells.is_ready(bell) else null
 
 
