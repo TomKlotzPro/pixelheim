@@ -265,9 +265,9 @@ def step(i, long, high):
     return SimpleNamespace(c=c, feet=((long * c, max(0, np.sin(go + np.pi)) * high), (-long * c, max(0, np.sin(go)) * high)), side=1 if i < 3 else -1, beat=i % 3)
 
 
-def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None, lamp=None):
+def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None, lamp=None, stride=7):
     """`draw(clay, away, anim, i, **pose(anim, i))` gives its cel. `head`: the row its head begins on, where something grows higher.
-    `lamp`: where a frame holds a light, a row a facing, {column: [x, y, 'warm']}."""
+    `lamp`: where a frame holds a light, a row a facing, {column: [x, y, 'warm']}. `stride`: the ground a picture of its walk covers."""
     rows = []
     for away, yaw in enumerate(YAWS):
         row = []
@@ -281,11 +281,11 @@ def sheet(name, draw, pose, cell=CELL, foot=FOOT, only=None, head=None, lamp=Non
                 row.append(cel)
         rows.append(row)
     if not only:
-        facts(name, rows, grid(os.path.join(HERE, name), rows), head, lamp)
+        facts(name, rows, grid(os.path.join(HERE, name), rows), head, lamp, stride, foot)
     return rows
 
 
-def facts(name, rows, line, head=None, lamp=None):
+def facts(name, rows, line, head=None, lamp=None, stride=7, foot=FOOT):
     """bosses.json: the cell, the foot on the ground line, each movement's columns and pace, what a sword hits, how high it flies (none does)."""
     path = os.path.join(HERE, 'bosses.json')
     about = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
@@ -297,8 +297,8 @@ def facts(name, rows, line, head=None, lamp=None):
     high, across = np.nonzero(stands.any(1))[0], np.nonzero(stands[40:].any(0))[0]
     wide = min(56, across[-1] - across[0] + 1)
     top = int(high[0]) if head is None else head
-    about[name] = {'cell': CELL, 'foot': [CELL[0] // 2, FOOT[1] + 2], 'rows': ['towards', 'away'], 'columns': columns,
-                   'body': [int(CELL[0] // 2 - wide // 2), top + 8, int(wide), FOOT[1] - top - 8], 'lift': 0, 'stride': 7}
+    about[name] = {'cell': CELL, 'foot': [foot[0] + 1, foot[1] + 2], 'rows': ['towards', 'away'], 'columns': columns,
+                   'body': [int(foot[0] + 1 - wide // 2), top + 8, int(wide), foot[1] - top - 8], 'lift': 0, 'stride': round(stride, 1)}
     if head is not None:
         about[name]['head'] = head
     if lamp is not None:
