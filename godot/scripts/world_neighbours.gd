@@ -433,6 +433,7 @@ func _frame(views: Array[MapView]) -> void:
 		ridge = _ridge_sprite(Seam.RIDGE_LOOK)
 		# Under every map's ground.
 		ridge.z_index = -1
+		ridge.visibility_layer = GroundPicture.GROUND
 		world.add_child(ridge)
 		# Over it where the snow lies, the snowy tile (PIX-664).
 		var snow := PunyTerrain.snow_mask()

@@ -415,6 +415,7 @@ func _setup(root: Node) -> void:
 	under = Node2D.new()
 	under.position = offset
 	under.visible = not hidden
+	under.visibility_layer |= GroundPicture.GROUND
 	root.add_child(under)
 	root.move_child(under, 0)
 	stand = Node2D.new()

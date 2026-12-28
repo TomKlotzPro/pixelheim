@@ -127,6 +127,7 @@ func build() -> void:
 	actors.y_sort_enabled = true
 	actors.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	add_child(actors)
+	GroundPicture.lay(self)
 	_spawn_player()
 	player.face(WorldState.FACINGS.get(GameState.world.facing, Vector2.DOWN))
 	messages = Messages.new()
