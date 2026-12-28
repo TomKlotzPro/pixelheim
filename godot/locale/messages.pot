@@ -1625,7 +1625,7 @@ msgid "Rolls beautifully downhill."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Rot scholar. Frail, patient, and everything they touch keeps dying."
+msgid "Rot scholar. Frail, patient, and never in a hurry."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -14533,10 +14533,6 @@ msgid "I rang my bell eleven times this morning. Pip says nine. Pip can't count.
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud."
 msgstr ""
 
@@ -14614,6 +14610,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I've been to Blackiron and back. The wall pretended it hadn't noticed."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I've leant on every fence from here to the river. That one's the best. Don't tell the others."
 msgstr ""
 
 #: assets/data/npcs.json

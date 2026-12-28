@@ -2215,7 +2215,7 @@
     },
     "necromancer": {
       "name": "Necromancer",
-      "description": "Rot scholar. Frail, patient, and everything they touch keeps dying.",
+      "description": "Rot scholar. Frail, patient, and never in a hurry.",
       "pitch": "Everything they touch keeps dying",
       "baseStats": {"maxHp": 30, "maxMp": 22, "strength": 3, "intelligence": 9, "dexterity": 4, "defense": 2, "endurance": 3},
       "growth": {"maxHp": 6, "maxMp": 5},

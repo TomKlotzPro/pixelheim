@@ -1625,8 +1625,8 @@ msgid "Rolls beautifully downhill."
 msgstr "Dévale les pentes à merveille."
 
 #: assets/data/catalog.json
-msgid "Rot scholar. Frail, patient, and everything they touch keeps dying."
-msgstr "Érudit de la pourriture. Fragile, patient, et tout ce qu'il touche se meurt."
+msgid "Rot scholar. Frail, patient, and never in a hurry."
+msgstr "Érudit de la pourriture. Fragile, patient, et jamais à court de temps."
 
 #: assets/data/catalog.json
 msgid "Runed Grips"
@@ -2230,7 +2230,7 @@ msgstr "Fourrure de yéti doublée d'une étoffe tissée de lys. Vos pensées re
 
 #: assets/data/changelog.json
 msgid "28 new identities to earn: Bastion, Warfather, Sun Incarnate, The Unseen, Voice of Fate, Wild Sovereign, King in Bone and more - each with its own passive creed and signature skill that supersedes the last"
-msgstr "28 nouvelles identités à gagner : Bastion, Père des batailles, Soleil incarné, L'Invisible, Voix du destin, Souverain sauvage, Roi d'ossements et d'autres encore - chacune avec son credo passif et sa compétence signature, qui remplace la précédente"
+msgstr "28 nouvelles identités à gagner : Bastion, Père des batailles, Soleil incarné, L'Invisible, Voix du destin, Souverain sauvage, Roi des ossements et d'autres encore - chacune avec son credo passif et sa compétence signature, qui remplace la précédente"
 
 #: assets/data/changelog.json
 msgid "A BOARD ON THE SQUARE: a notice board by the square lists what Pixelheim needs; Mayor Aldric now talks before he opens his books"
@@ -11610,7 +11610,7 @@ msgstr "Gelée royale"
 
 #: assets/data/combat.json
 msgid "King in Bone"
-msgstr "Roi d'ossements"
+msgstr "Roi des ossements"
 
 #: assets/data/combat.json
 msgid "Knives in every direction."
@@ -14350,7 +14350,7 @@ msgstr "Cinquante ans de garde d'affilée ! Mon père l'a montée une nuit, un
 
 #: assets/data/npcs.json
 msgid "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
-msgstr "La pêche ? Placez-vous au bout de la jetée, face à l'eau, et lancez votre ligne. Les poissons reviennent de temps en temps."
+msgstr "La pêche ? Placez-vous au bout de la jetée, face à l'eau, et lancez votre ligne. Les poissons reviennent au bout d'un moment."
 
 #: assets/data/npcs.json
 msgid "Five letters I never dared post, and you carried every one. There's nothing left in the tin but buttons. ...I still open it."
@@ -14533,10 +14533,6 @@ msgid "I rang my bell eleven times this morning. Pip says nine. Pip can't count.
 msgstr "J'ai sonné ma cloche onze fois ce matin. Pip dit neuf. Pip sait pas compter. Pip sait pas m'attraper non plus."
 
 #: assets/data/npcs.json
-msgid "I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything."
-msgstr "Un jour, j'ai vu un loup piquer une meule de fromage entière à un voyageur. Il l'a fait rouler et tout."
-
-#: assets/data/npcs.json
 msgid "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud."
 msgstr "J'ai vu passer le dragon. Magnifique. Je lui ai couru après avec un filet, pour les écailles. Je n'en suis pas fière."
 
@@ -14615,6 +14611,10 @@ msgstr "J'essaie la ballade sur les habitués de Sela. Ils fredonnent tous. Elle
 #: assets/data/npcs.json
 msgid "I've been to Blackiron and back. The wall pretended it hadn't noticed."
 msgstr "Je suis allé à Fernoir, et j'en suis revenu. Le mur a fait semblant de rien."
+
+#: assets/data/npcs.json
+msgid "I've leant on every fence from here to the river. That one's the best. Don't tell the others."
+msgstr "Je me suis accoudé à toutes les clôtures d'ici à la rivière. Celle-ci est la meilleure. Ne le dites pas aux autres."
 
 #: assets/data/npcs.json
 msgid "I've seen {project}. Very solid. I'd have put in more windows. In my trade you always want more windows."
@@ -20538,7 +20538,7 @@ msgstr "Le dernier des vieux rois est assis sur le trésor, cinq étages plus ba
 
 #: assets/data/progression.json
 msgid "The letter was for Elder Maren of Pixelheim. You could see the fire from the last hill."
-msgstr "La lettre était pour Maren, l'Ancienne de Pixelheim. Depuis la dernière colline, on voyait déjà le feu."
+msgstr "La lettre était pour Maren, l'Ancienne de Pixelheim. De la dernière colline, on voyait le feu."
 
 #: assets/data/progression.json
 msgid "The light's old lens is in the Sea Cave's far channel. Low tide only. Mind the crab: claws big as a boat."
@@ -23166,7 +23166,7 @@ msgstr "En coulisses"
 
 #: scripts/changelog_screen.gd
 msgid "What's new"
-msgstr "Quoi de neuf"
+msgstr "Quoi de neuf ?"
 
 #: scripts/changelog_screen.gd
 msgid "close"
@@ -25762,7 +25762,7 @@ msgstr "à coup sûr la première fois, puis %d %%"
 
 #: scripts/state/gains.gd
 msgid "%s x%d"
-msgstr "%s x%d"
+msgstr "%s ×%d"
 
 #: scripts/state/gains.gd
 msgid "+%d XP"
@@ -26646,7 +26646,7 @@ msgstr "Déjà commandé."
 
 #: scripts/town_hall_screen.gd
 msgid "BUILT"
-msgstr "BÂTI"
+msgstr "TERMINÉ"
 
 #: scripts/town_hall_screen.gd
 msgid "Building the %s"
