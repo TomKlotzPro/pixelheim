@@ -26,6 +26,8 @@ from PIL import Image, ImageDraw
 
 import book_art as book
 import doll_art
+import journal_art
+import pack_art
 from book_art import (AND, CARD, FADED, FOLD, INK, KINDS, LAMP, NIGHT, OR, PENCIL, PENCIL_PALE, SUB, TALL, WIDE, blank, blob, box_of, cel, clear, disc,
                       dots, grow, hatch, hx, limb, line_of, mark, mix, noise, over, painted, part, pen, poly, put, rag, ramp, ring, save, sheet, shift,
                       shrink, slip, spline, sprite, stamp, stroke, wash)
@@ -41,6 +43,7 @@ SKY = [(17, 76), (20, 48), (66, 43), (130, 45), (190, 43), (206, 56), (207, 110)
 LIGHT = (31, 61)                                # the moon's middle, and the sun's
 SEATS = [(149, 61), (190, 61), (181, 102)]      # the young tree's three skills
 WINDOW = (58, 44)                               # a portrait's picture
+FACE = (40, 46)                                 # and a face's alone, as one chooses it
 
 
 def lay(img: Image.Image, name: str, box: tuple = None) -> None:
@@ -444,6 +447,77 @@ def crayons() -> None:
     Image.new("RGBA", (1, 3), hx("8d6a3f") + (255,)).save(os.path.join(book.OUT, "first/notch.png"))
 
 
+def looks() -> None:
+    """The list's other leaf, how the courier looks: the two ribbons over the
+    page, the stamp a portrait is printed on (its window, FACE, is for the
+    hero's own head), a pan of paint for each hair and each skin, and the
+    pen round the chosen ones."""
+    for name, foot, tones, edge in (("tab", 15, journal_art.LINEN, hx("7a5a34")), ("tab_open", 18, journal_art.RED, INK)):
+        img = sheet()
+        journal_art.tab(img, 40, 80, foot, tones, edge)
+        mark(img, "first/%s.png" % name, 40, 4)
+        SLICES["first/%s.png" % name] = [10, 12, "stretch"]
+    x, y, w, h = 40, 40, FACE[0] + 6, FACE[1] + 6
+    img, paper = sheet(), pack_art.teeth(40, 40, w, h, 5, 1.5)
+    put(img, shift(grow(paper), 2, 2), hx("cdb27c"))
+    pen(img, paper, hx("7a5a34"))
+    put(img, paper, hx("fffaea"))
+    # Printed in one ink, in lines: an oval of light behind the head.
+    window = box_of(x + 3, y + 3, x + w - 4, y + h - 4)
+    put(img, window, hx("86a5a2"))
+    lines = blank()
+    ImageDraw.Draw(lines).line([0, 0, 0, 0], fill=0)
+    for row in range(y + 3, y + h - 3, 2):
+        ImageDraw.Draw(lines).line([x, row, x + w, row], fill=255)
+    put(img, AND(window, lines), hx("779693"))
+    cx, cy = x + w / 2 - 0.5, y + h / 2 - 1.5
+    put(img, AND(window, disc(cx, cy, 18.4, 22.4)), hx("4f6f70"))
+    put(img, AND(window, disc(cx, cy, 17.4, 21.4)), hx("dfe6cf"))
+    put(img, AND(window, SUB(disc(cx, cy, 17.4, 21.4), disc(cx + 1.5, cy + 1.5, 17, 21))), hx("f4f2dc"))
+    put(img, SUB(window, shrink(window)), hx("4f6f70"))
+    mark(img, "first/portrait.png", x, y)
+    penned("round", (cx, cy + 1), (w / 2 + 1, h / 2 + 0.6), 0.55)
+    # Pans out of a paint box: the hair's combed, the skin's wet.
+    for name, colours in (("hairs", list(doll_art.HAIRS.values())), ("skins", [skin[0] for skin in doll_art.SKINS.values()])):
+        frames = []
+        for tones in colours:
+            img, (lit, mid, low, dark) = sheet(), [hx(tone) for tone in tones]
+            pan, wet = box_of(56, 55, 73, 66, 3), box_of(58, 57, 71, 64, 2)
+            put(img, shift(pan, 1, 1), hx("c3a56c"))
+            put(img, pan, hx("fffaea"))
+            put(img, SUB(pan, shrink(pan)), hx("8d6a3f"))
+            put(img, wet, mid)
+            if name == "hairs":
+                for col, row in ((c, r) for c in range(58, 72) for r in range(57, 65)):
+                    strand = round(row + 1.7 * math.sin((col - 57) / 2.6)) % 4
+                    if wet.getpixel((col, row)) and strand != 1:
+                        img.putpixel((col, row), {0: lit, 2: low, 3: dark}[strand] + (255,))
+            else:
+                put(img, SUB(wet, shift(wet, 1, 1)), low)
+                put(img, AND(wet, blob([(61, 61), (64, 60), (69, 60), (69, 62), (65, 63), (61, 63)], 6)), lit)
+            frames.append(img)
+        strip(frames, name, (65, 60))
+    penned("ring", (65, 60), (13, 8.6), 0.7)
+
+
+def penned(name: str, middle: tuple, half_size: tuple, square: float) -> None:
+    """The red pen round a thing, in four strokes; the less `square`, the
+    nearer its corners."""
+    way, frames = [], []
+    for i in range(0, 392, 2):
+        a, more = math.radians(i - 100), 1 + i / 392 * 0.04
+        c, s = math.cos(a), math.sin(a)
+        p = (round(middle[0] + half_size[0] * more * math.copysign(abs(c) ** square, c)), round(middle[1] + half_size[1] * more * math.copysign(abs(s) ** square, s)))
+        if not way or p != way[-1]:
+            way.append(p)
+    way = [p for a, b in zip(way, way[1:]) for p in line_of([a, b])]
+    for step in range(1, 5):
+        img = sheet()
+        dots(img, way[:len(way) * step // 4], LAMP)
+        frames.append(img)
+    strip(frames, name, (round(middle[0]), round(middle[1])))
+
+
 def cards() -> None:
     x0, y0, x1, y1 = 222, 124, 408, 208
     lay(slip((x0, y0, x1, y1), (), ((1, 1), (-1, 1), (1, -1)), 12), "card")
@@ -632,10 +706,12 @@ def marks() -> dict:
     }
     create = dict(left, **{
         "sizes": {"sentence": [22, 28], "seat": [18, 24], "choice": [18, 24], "lead": [18, 22], "legend": [16, 20], "row": [20, 24], "line": [18, 24], "class": [30, 30],
-                  "words": [18, 24], "tag": [18, 20], "value": [26, 26], "begin": [22, 26]},
+                  "words": [18, 24], "tag": [18, 20], "value": [26, 26], "begin": [22, 26], "tab": [18, 20]},
         "animal": [145, 194], "seat_names": {"under": 16.4, "lead": 6.6, "wide": 38, "right": 210},
-        "night": {"key": [19, 198], "words": [43, 199, 163, 9], "gap": 12, "loop": 4, "finger": 15},
-        "lead": [243, 10, 110, 7], "circle": [353, 10, 56, 7],
+        "night": {"words": [23, 199, 160, 9], "gap": 12, "loop": 4, "finger": 15, "key": [205, 198], "lit": [17, 195]},
+        "lead": [243, 10, 80, 7], "tabs": {"right": 410, "gap": 2, "pad": 5, "touch": [2, 15], "words": [9.8, 10.8], "key": 5}, "lit": [219, -7],
+        "faces": {"at": [221, 21], "step": 47, "size": [FACE[0] + 6, FACE[1] + 6], "window": [4, 4, FACE[0] - 2, FACE[1] - 2], "from": [89, 7], "unlit": "efe4c6"},
+        "pans": {"name": 226, "first": 278, "step": 27, "rows": {"hair": 85, "skin": 105}, "room": [27, 18]},
         "rows": {"first": 24.4, "step": 14.7, "count": 7, "box": [219, -7, 191, 15], "animal": [[228, 8], [231, 8]], "name": 243, "gap": 6, "loop": 3,
                  "crayons": [386, 4], "crayon_step": 4, "crayon_tall": 10},
         "card": {"box": [222, 124, 187, 85], "name": [234, 128, 84, 13], "notches": [328, 131, 74, 7], "words": [234, 142, 168, 15], "leads": [7.2, 8.4],
@@ -668,6 +744,7 @@ def main() -> None:
     loop()
     begin()
     crayons()
+    looks()
     cards()
     postmarks()
     out = {"scale": 3, "page": [WIDE, TALL], "places": book.PLACES, "stamps": book.STAMPS, "strips": STRIPS, "slices": SLICES, "numbers": list(NUMBERS), **marks()}

@@ -179,6 +179,34 @@
    54,
    1
   ],
+  "first/tab.png": [
+   1,
+   1
+  ],
+  "first/tab_open.png": [
+   1,
+   1
+  ],
+  "first/portrait.png": [
+   1,
+   1
+  ],
+  "first/round.png": [
+   24,
+   28
+  ],
+  "first/hairs.png": [
+   9,
+   5
+  ],
+  "first/skins.png": [
+   9,
+   5
+  ],
+  "first/ring.png": [
+   13,
+   9
+  ],
   "first/glow.png": [
    17,
    17
@@ -259,6 +287,26 @@
    4,
    7
   ],
+  "first/round.png": [
+   50,
+   56,
+   4
+  ],
+  "first/hairs.png": [
+   19,
+   13,
+   5
+  ],
+  "first/skins.png": [
+   19,
+   13,
+   4
+  ],
+  "first/ring.png": [
+   27,
+   19,
+   4
+  ],
   "first/page_chosen.png": [
    191,
    62,
@@ -280,6 +328,16 @@
    14,
    12,
    "tile"
+  ],
+  "first/tab.png": [
+   10,
+   12,
+   "stretch"
+  ],
+  "first/tab_open.png": [
+   10,
+   12,
+   "stretch"
   ]
  },
  "numbers": [
@@ -399,6 +457,10 @@
    "begin": [
     22,
     26
+   ],
+   "tab": [
+    18,
+    20
    ]
   },
   "animal": [
@@ -412,32 +474,83 @@
    "right": 210
   },
   "night": {
-   "key": [
-    19,
-    198
-   ],
    "words": [
-    43,
+    23,
     199,
-    163,
+    160,
     9
    ],
    "gap": 12,
    "loop": 4,
-   "finger": 15
+   "finger": 15,
+   "key": [
+    205,
+    198
+   ],
+   "lit": [
+    17,
+    195
+   ]
   },
   "lead": [
    243,
    10,
-   110,
+   80,
    7
   ],
-  "circle": [
-   353,
-   10,
-   56,
-   7
+  "tabs": {
+   "right": 410,
+   "gap": 2,
+   "pad": 5,
+   "touch": [
+    2,
+    15
+   ],
+   "words": [
+    9.8,
+    10.8
+   ],
+   "key": 5
+  },
+  "lit": [
+   219,
+   -7
   ],
+  "faces": {
+   "at": [
+    221,
+    21
+   ],
+   "step": 47,
+   "size": [
+    46,
+    52
+   ],
+   "window": [
+    4,
+    4,
+    38,
+    44
+   ],
+   "from": [
+    89,
+    7
+   ],
+   "unlit": "efe4c6"
+  },
+  "pans": {
+   "name": 226,
+   "first": 278,
+   "step": 27,
+   "rows": {
+    "hair": 85,
+    "skin": 105
+   },
+   "room": [
+    27,
+    18
+   ]
+  },
   "rows": {
    "first": 24.4,
    "step": 14.7,

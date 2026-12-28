@@ -59,6 +59,7 @@ func step_create() -> void:
 	var creation := preload("res://scripts/create_screen.gd").new()
 	creation.world = world
 	creation.role_index = maxi(0, creation.ROLES.find(flags.value("--role", "ranger")))
+	creation.look = GameState.hero.look.duplicate()
 	world.add_child(creation)
 	await h.get_tree().create_timer(0.1).timeout
 	creation.name_field.text = flags.value("--name", "Robin")

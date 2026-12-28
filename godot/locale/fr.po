@@ -23613,6 +23613,14 @@ msgid "%s:"
 msgstr "%s :"
 
 #: scripts/create_screen.gd
+msgid "A braid"
+msgstr "Une tresse"
+
+#: scripts/create_screen.gd
+msgid "A bun"
+msgstr "Un chignon"
+
+#: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
 msgstr "Une première nuit guidée dans le village en flammes.\nPassez-la pour commencer au village, de jour."
 
@@ -23623,6 +23631,30 @@ msgstr "Un héros a besoin d'un nom."
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
 msgstr "Commencer l'aventure"
+
+#: scripts/create_screen.gd
+msgid "Black"
+msgstr "Noirs"
+
+#: scripts/create_screen.gd
+msgid "Brown"
+msgstr "Brun"
+
+#: scripts/create_screen.gd
+msgid "Chestnut"
+msgstr "Châtains"
+
+#: scripts/create_screen.gd
+msgid "Copper"
+msgstr "Roux"
+
+#: scripts/create_screen.gd
+msgid "Curls"
+msgstr "Des boucles"
+
+#: scripts/create_screen.gd
+msgid "Dark"
+msgstr "Foncé"
 
 #: scripts/create_screen.gd
 msgid "Dexterity"
@@ -23641,12 +23673,36 @@ msgid "Every slot holds a hero. Delete one in Saves first."
 msgstr "Chaque emplacement a déjà son héros. Supprimez-en un dans Sauvegardes d'abord."
 
 #: scripts/create_screen.gd
+msgid "Fair"
+msgstr "Clair"
+
+#: scripts/create_screen.gd
+msgid "Hair"
+msgstr "Cheveux"
+
+#: scripts/create_screen.gd
 msgid "Intelligence"
 msgstr "Intelligence"
 
 #: scripts/create_screen.gd
+msgid "Looks"
+msgstr "Allure"
+
+#: scripts/create_screen.gd
 msgid "Mana"
 msgstr "Mana"
+
+#: scripts/create_screen.gd
+msgid "Silver"
+msgstr "Argentés"
+
+#: scripts/create_screen.gd
+msgid "Skin"
+msgstr "Teint"
+
+#: scripts/create_screen.gd
+msgid "Straw"
+msgstr "Blonds"
 
 #: scripts/create_screen.gd
 msgid "Strength"
@@ -23657,16 +23713,28 @@ msgid "Tab"
 msgstr "Tab"
 
 #: scripts/create_screen.gd
+msgid "Tan"
+msgstr "Hâlé"
+
+#: scripts/create_screen.gd
 msgid "This book belongs to"
 msgstr "Ce carnet appartient à"
+
+#: scripts/create_screen.gd
+msgid "Tousled"
+msgstr "Ébouriffés"
+
+#: scripts/create_screen.gd
+msgid "Trade"
+msgstr "Métier"
 
 #: scripts/create_screen.gd
 msgid "back"
 msgstr "retour"
 
 #: scripts/create_screen.gd
-msgid "circle one"
-msgstr "entourez la vôtre"
+msgid "change"
+msgstr "changer"
 
 #: scripts/create_screen.gd
 msgid "class"
@@ -23695,6 +23763,10 @@ msgstr "départ"
 #: scripts/create_screen.gd
 msgid "the first night (tutorial)"
 msgstr "la première nuit (tutoriel)"
+
+#: scripts/create_screen.gd
+msgid "to be known by…"
+msgstr "reconnaissable à…"
 
 #: scripts/credits_page.gd
 msgid "next"
@@ -24831,10 +24903,6 @@ msgstr "Le temps qu'il fait, les oiseaux et les feux. À baisser quand une longu
 #: scripts/options_screen.gd
 msgid "adjust"
 msgstr "régler"
-
-#: scripts/options_screen.gd
-msgid "change"
-msgstr "changer"
 
 #: scripts/options_screen.gd
 msgid "keep the old one"
