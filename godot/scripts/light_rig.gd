@@ -389,14 +389,6 @@ func night(map: MapData) -> float:
 	return moon(map, hour_dark, 0.0)
 
 
-## How a light meets what it falls on: under the night's sky it mixes it
-## towards what it shows, so no number of lamps washes the ground out
-## (moonlit.gdshaderinc's LAMP_SHOWS, which goes by the same night); in a
-## room, under the ground and by day it adds to it.
-func blend(map: MapData) -> Light2D.BlendMode:
-	return Light2D.BLEND_MODE_MIX if night(map) > 0.0 else Light2D.BLEND_MODE_ADD
-
-
 ## The light for `map` at this hour.
 func light_for(map: MapData) -> Color:
 	if map == null:
@@ -516,14 +508,12 @@ func _process(delta: float) -> void:
 	# (PIX-311), and dims under rain.
 	var day := (1.0 - Lights.darkness(Lights.outdoor(GameState.world.steps))) * (1.0 - 0.5 * rain) * (1.0 - STORM_INDOORS * indoors)
 	var flames: Array[PointLight2D] = []
-	var mode := blend(world.map)
 	for node in get_tree().get_nodes_in_group("lights"):
 		var lamp := node as PointLight2D
 		var share: float = day if lamp.get_meta("by_day", false) else dark
 		# Out, and staying so: a village's lamps all day long.
 		if share == 0.0 and not lamp.visible:
 			continue
-		lamp.blend_mode = mode
 		if lamp.has_meta("tint"):
 			lamp.color = DesktopLook.canvas_color(lamp.get_meta("tint"), DesktopLook.linear)
 		var energy := float(lamp.get_meta("energy", 1.0)) * share

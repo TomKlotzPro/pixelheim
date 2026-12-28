@@ -577,7 +577,6 @@ func skill_flash(at: Vector2, color: Color, glow := true, under: Node2D = null, 
 	flare.energy = 0.8
 	if world.lights != null:
 		flare.energy *= maxf(0.35, world.lights.dark)
-		flare.blend_mode = world.lights.blend(world.map)
 	add_child(flare)
 	var dim := flare.create_tween()
 	dim.tween_property(flare, "energy", 0.0, 0.45).set_ease(Tween.EASE_IN).set_delay(linger)

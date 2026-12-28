@@ -8,7 +8,8 @@ render_mode unshaded;
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
-#include "res://shaders/noise.gdshaderinc"
+#define SPILL_DOOR
+#include "res://shaders/light_pool.gdshaderinc"
 #include "res://shaders/falling.gdshaderinc"
 
 // The room's outer edge, in its own pixels: its corner and its end; and this
@@ -25,6 +26,11 @@ uniform float rain = 0.0;
 uniform float gale = 0.0;
 uniform float snow = 0.0;
 uniform vec3 light = vec3(1.0);
+// The light its door throws out (RoomYard): the middle of its foot, how far it
+// goes and how strong it burns, 0..1; the dusk gives way in it, by this much.
+uniform vec3 door;
+uniform float door_lit = 0.0;
+const float DOOR_CLEARS = 0.85;
 // How many of the night's fireflies are out, 0..1 (Motes.fireflies).
 uniform float fireflies = 0.0;
 
@@ -60,6 +66,7 @@ void fragment() {
 	float ragged = value_noise(px / 3.0 + 31.0) * 3.0;
 	vec2 thrown = step(walls.zw, px) * THROWN;
 	float over = mix(dusk + (off < FOOT + max(thrown.x, thrown.y) + ragged ? FOOT_SHADE : 0.0), 1.0, gone);
+	over *= 1.0 - DOOR_CLEARS * door_lit * light_pool(px - door.xy, -door.z, floor(px));
 	vec3 seen = mix(shade, dark, gone);
 	if (world_wind > 0.0 && over < 1.0) {
 		vec3 fallen = rain * raining(px, gale) * DROP;

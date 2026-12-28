@@ -46,11 +46,19 @@ const float POOL_FRAY = 0.12;
 const float POOL_TUFTS = 2.3;
 // A lit window's light thrown on the ground before it: the glass's half
 // width in art pixels, how much wider by its end (a share of its length),
-// where its tones end; and how far down the bar across its panes falls.
+// where its tones end; and how far down the bar across its panes falls. An
+// open door's (SPILL_DOOR) is wider and stronger, and has no bar.
+#ifdef SPILL_DOOR
+const float SPILL_GLASS = 9.0;
+const vec3 SPILL_TONES = vec3(0.9, 0.55, 0.25);
+const bool SPILL_BARRED = false;
+#else
 const float SPILL_GLASS = 6.5;
+const vec3 SPILL_TONES = vec3(0.7, 0.4, 0.15);
+const bool SPILL_BARRED = true;
+#endif
 const float SPILL_OPENS = 0.24;
 const vec3 SPILL_ENDS = vec3(0.26, 0.52, 0.8);
-const vec3 SPILL_TONES = vec3(0.7, 0.4, 0.15);
 const float SPILL_BAR = 9.0;
 
 // How much of a light lies on the ground at the art pixel `px` (plane
@@ -69,7 +77,7 @@ float light_pool(vec2 off, float reach, vec2 px) {
 			return 0.0;
 		}
 		// Its bars, a tone darker, as far as the light is strong.
-		bool barred = floor(off.x) == 0.0 || floor(off.y) == SPILL_BAR;
+		bool barred = SPILL_BARRED && (floor(off.x) == 0.0 || floor(off.y) == SPILL_BAR);
 		return far < SPILL_ENDS.x && !barred ? SPILL_TONES.x : (far < SPILL_ENDS.y ? SPILL_TONES.y : SPILL_TONES.z);
 	}
 	far += (value_noise(px / POOL_WAVES + vec2(0.25, -0.15) * world_time) - 0.5) * POOL_WAVER + tuft * POOL_FRAY;

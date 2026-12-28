@@ -237,6 +237,9 @@ static func make(at: Vector2, radius: float, color: Color, energy: float, flicke
 	light.set_meta("tint", color)
 	light.color = DesktopLook.canvas_color(color, DesktopLook.linear)
 	light.energy = 0.0
+	# Whether lamps add or not is the shaders' to say (moonlit.gdshaderinc's
+	# LAMP_SHOWS): Godot would add them all, on a face too.
+	light.blend_mode = Light2D.BLEND_MODE_MIX
 	# Ready to cast shadows, soft-edged, on the floor alone, when the
 	# LightRig says so (PIX-490, NightShadows).
 	light.shadow_filter = Light2D.SHADOW_FILTER_PCF5

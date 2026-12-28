@@ -12,6 +12,8 @@ shader_type canvas_item;
 
 #include "res://shaders/linear.gdshaderinc"
 #define RELIEF_RIM
+#define FIGURE
+#define LAMPS_MIX true
 // The moon's edge is brighter on a figure than on what stands still, and a
 // pixel less deep.
 #define RIM_MOON_SHARE 0.85

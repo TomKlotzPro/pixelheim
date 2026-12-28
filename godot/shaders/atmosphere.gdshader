@@ -121,7 +121,8 @@ void fragment() {
 		float reach = FROST_REACH * (0.45 + 0.55 * texture(noise, on_screen / 90.0).r);
 		float rim = 1.0 - edge / reach;
 		rim *= 0.65 + 0.7 * texture(noise, on_screen / 13.0).g;
-		c = mix(c, RIME * max(light, vec3(0.35)), stepped(rim, on_screen) * 0.8 * frost);
+		// Never on what is warm: it took the fire out of a campfire.
+		c = mix(c, RIME * max(light, vec3(0.35)), stepped(rim, on_screen) * 0.8 * frost * (1.0 - smoothstep(WARM.x, WARM.y, c.r - c.b)));
 	}
 	if (rain > 0.0) {
 		float shown = dot(c, LUMA);

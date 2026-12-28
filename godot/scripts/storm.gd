@@ -104,6 +104,7 @@ func _ready() -> void:
 	var flat := Image.create(4, 4, false, Image.FORMAT_RGBA8)
 	flat.fill(Color(1, 1, 1, BOLT_ALPHA))
 	bolt = PointLight2D.new()
+	bolt.blend_mode = Light2D.BLEND_MODE_MIX
 	bolt.texture = ImageTexture.create_from_image(flat)
 	bolt.texture_scale = BOLT_REACH * 2.0 / 4.0
 	bolt.energy = 0.0
@@ -216,7 +217,6 @@ func _shine(now: float) -> void:
 	bolt.visible = sky.visible and casts and not soft and GameState.settings.shadows
 	sky.color = color
 	bolt.color = color
-	bolt.blend_mode = world.lights.blend(world.map)
 	sky.energy = energy * (1.0 - SHADOW_DEPTH) if bolt.visible else energy
 	bolt.energy = energy * SHADOW_DEPTH / BOLT_ALPHA
 	# And it rims what stands from above (PIX-545), never the soft kind.
