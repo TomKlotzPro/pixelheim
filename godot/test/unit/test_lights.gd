@@ -224,6 +224,20 @@ func test_the_e_prompt_stands_over_the_reflections() -> void:
 	for passes: Node in world.get_children():
 		if passes is CanvasLayer and passes != layer and (passes as CanvasLayer).layer == layer.layer:
 			assert_gt(layer.get_index(), passes.get_index(), "drawn after the passes")
+	# It bobbed, and leapt from one thing to the next: it stands where it is
+	# put, and what comes next has it in a slide.
+	world.fx = WorldFx.new()
+	world.fx.world = world
+	world.add_child(world.fx)
+	var cap := interaction.prompt.prompt_label
+	interaction.prompt._show_at(Vector2(100, 100))
+	assert_eq(cap.position + layer.offset, Vector2(100, 100), "there at once as it comes in")
+	interaction.prompt._show_at(Vector2(120, 100))
+	assert_eq(cap.position, Vector2(120, 100))
+	assert_between(layer.offset.x, -19.0, -1.0, "on its way from the one before")
+	for tick in 60:
+		interaction.prompt._show_at(Vector2(120, 100))
+	assert_eq([cap.position, layer.offset, cap.modulate.a], [Vector2(120, 100), Vector2.ZERO, 1.0], "and there it stays")
 
 
 ## PIX-222: the glow sits between the world and the HUD, and can be turned off.

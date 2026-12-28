@@ -3,11 +3,11 @@ extends SubViewport
 ## areas: field combat
 ## Who stands behind something: the hero, the foes in the fight or showing
 ## their level, and whoever walks with the hero, laid as they are drawn now on
-## a small picture of their own, a texel a pixel of the world: their colours
-## on its left half, what is said of them on its right. What is drawn over one
-## of them (shaders/see_through.gdshaderinc) shows them there whole, in its
-## shade, and stays whole itself: until v0.485 an oval opened round each, and
-## cut the trees they stood by.
+## a small picture of their own, a texel a pixel of the world, that says of
+## each whose shape it is and how far down they stand. What is drawn over one
+## of them (shaders/see_through.gdshaderinc) hides them, but for a thin line
+## of light round their shape: until v0.501 they showed there whole, and
+## seemed to stand before the tree.
 
 ## Whose shape it is (the picture's alpha): a foe's has a line of light.
 const HERO := 1.0
@@ -32,7 +32,7 @@ const SETTLES := 3.0
 var world: World
 ## Where the picture's corner lies in the world.
 var corner := Vector2.ZERO
-var _halves: Array[Control] = []
+var _pen := Control.new()
 var _stir := 0.0
 ## Who is laid: [node, its sprite, whose shape], those in front last.
 var _laid: Array[Array] = []
@@ -53,14 +53,9 @@ func _init(of: World = null) -> void:
 	process_priority = 20
 	var lay := ShaderMaterial.new()
 	lay.shader = preload("res://shaders/seen_figure.gdshader")
-	for half in 2:
-		var pen := Control.new()
-		# A figure at the edge of one half never spills into the other.
-		pen.clip_contents = true
-		pen.material = lay
-		pen.draw.connect(_lay.bind(half == 1))
-		add_child(pen)
-		_halves.append(pen)
+	_pen.material = lay
+	_pen.draw.connect(_lay)
+	add_child(_pen)
 
 
 func _ready() -> void:
@@ -119,21 +114,15 @@ func _process(delta: float) -> void:
 		RenderingServer.global_shader_parameter_set("seen_from", Vector4.ZERO)
 		return
 	var across := Touch.view_size(world) / world.camera_rig.camera.zoom.x + Vector2(MARGIN, MARGIN) * 2.0
-	var half := Vector2i((across / STEP).ceil()) * STEP
-	if size != Vector2i(half.x * 2, half.y):
-		size = Vector2i(half.x * 2, half.y)
-		for index in 2:
-			_halves[index].size = half
-			_halves[index].position = Vector2(half.x * index, 0)
+	size = Vector2i((across / STEP).ceil()) * STEP
 	# On the hero's own pixels: a texel of the picture is one of theirs.
 	var hero := _at(world.player)
 	var walks: bool = _stood.has(world.player) and _stood[world.player][0] != _stood[world.player][1]
 	_stir = move_toward(_stir, 1.0 if walks and not GameState.settings.reduce_motion else 0.0, delta * (STIRS if walks else SETTLES))
 	RenderingServer.global_shader_parameter_set("rustle", Vector3(hero.x, hero.y - MIDDLE, _stir))
 	corner = (world.camera_rig.view_centre() - across / 2.0 - hero).floor() + hero
-	for pen: Control in _halves:
-		pen.queue_redraw()
-	RenderingServer.global_shader_parameter_set("seen_from", Vector4(corner.x, corner.y, half.x, half.y))
+	_pen.queue_redraw()
+	RenderingServer.global_shader_parameter_set("seen_from", Vector4(corner.x, corner.y, size.x, size.y))
 
 
 ## What the picture says of a figure: how far down it stands, in two bytes,
@@ -143,9 +132,7 @@ static func said(foot: float, top: float, whose: float, number := 0) -> Color:
 	return Color((down & 0xff) / 255.0, (down >> 8) / 255.0, number / 255.0, whose)
 
 
-## The figures on one half: their colours, or what is `spoken` of them.
-func _lay(spoken: bool) -> void:
-	var pen := _halves[int(spoken)]
+func _lay() -> void:
 	for one: Array in _laid:
 		if not is_instance_valid(one[0]) or not is_instance_valid(one[1]):
 			continue
@@ -156,10 +143,8 @@ func _lay(spoken: bool) -> void:
 		if texture == null:
 			continue
 		var at := _at(one[0])
-		var wears := sprite.material as ShaderMaterial
-		var flash: Variant = null if wears == null else wears.get_shader_parameter("flash")
 		var rect := Rect2(sprite.offset - (texture.get_size() / 2.0 if sprite.centered else Vector2.ZERO), texture.get_size())
 		if sprite.flip_h:
 			rect.size.x = -rect.size.x
-		pen.draw_set_transform_matrix(Transform2D(0.0, at - corner) * sprite.transform)
-		pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, one[2], one[0].drawing.number if one[0] is Enemy else 0) if spoken else Color(0.0 if flash == null else float(flash), 0, 0, 0))
+		_pen.draw_set_transform_matrix(Transform2D(0.0, at - corner) * sprite.transform)
+		_pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, one[2], one[0].drawing.number if one[0] is Enemy else 0))

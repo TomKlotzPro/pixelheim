@@ -7,16 +7,21 @@ extends Node
 ## a feature put there, then the villager beside; and it stands clear of what
 ## it's for, of the hero and of the HUD's words.
 
-## How far the prompt's foot stands over what it's for: the bob
-## takes a pixel of it at most, so it never touches.
+## How far the prompt's foot stands over what it's for.
 const PROMPT_CLEAR := 2.0
+## How fast it slides to what E meets next, and shows, a second.
+const SLIDES := 20.0
+const SHOWS := 10.0
 
 var interaction: Interaction
 var world: World:
 	get:
 		return interaction.world
-## The cap itself, hidden until there's something to meet.
+## The cap itself, hidden until there's something to meet; and what it still
+## has to slide to be there (its layer's offset).
 var prompt_label: Control
+var _over := CanvasLayer.new()
+var _slide := Vector2.ZERO
 
 
 func build_prompt() -> void:
@@ -37,12 +42,11 @@ func build_prompt() -> void:
 	# reflections read the world drawn under them, and mirrored the key cap
 	# (Bertil's E in the Deepwood's pond). Its layer follows the
 	# camera, so it stands where it did, and the dark never reaches it.
-	var over := CanvasLayer.new()
-	over.name = "prompt_layer"
-	over.layer = LightRig.GLOW_LAYER
-	over.follow_viewport_enabled = true
-	world.add_child(over)
-	over.add_child(prompt_label)
+	_over.name = "prompt_layer"
+	_over.layer = LightRig.GLOW_LAYER
+	_over.follow_viewport_enabled = true
+	world.add_child(_over)
+	_over.add_child(prompt_label)
 	# Gone while a conversation or screen holds the world (it hung
 	# over the speaker all through the talk); the world shows it again after.
 	world.child_entered_tree.connect(func(node: Node) -> void:
@@ -160,7 +164,6 @@ static func folk_spot(figure: Rect2, size: Vector2, above: bool, hero := Rect2()
 	var side := Vector2(figure.position.x - PROMPT_CLEAR - size.x if west else figure.end.x + PROMPT_CLEAR, figure.position.y).round()
 	var over := Vector2(figure.get_center().x - size.x / 2.0, figure.position.y - PROMPT_CLEAR - size.y).round()
 	var first := side if above else over
-	# A pixel round it for its bob.
 	if hero.has_area() and Rect2(first, size).grow(1.0).intersects(hero):
 		return over if above else side
 	return first
@@ -213,8 +216,7 @@ func _show_prompt(target: Rect2, cell: Vector2i, well := false) -> void:
 ## Whether the prompt `size` big at `spot` would stand in the HUD's words,
 ## which begin at `top` in the world (at Saltmere's jetty head,
 ## the camera held at the map's south edge, the fishing spot's cap stood
-## behind the Next line, only its rim showing): its foot, a pixel lower as
-## it bobs, under their top.
+## behind the Next line, only its rim showing): its foot under their top.
 static func under_words(spot: Vector2, size: Vector2, top: float) -> bool:
 	return spot.y + size.y + 1.0 > top
 
@@ -233,15 +235,24 @@ func _fresh_key() -> void:
 		prompt_label.reset_size()
 
 
-## The prompt at `spot`, bobbing a pixel. It waits while anything rises
-## through where it stands (a catch read "Sm[E] Pike").
+## The prompt at `spot`, and still there: what E meets next has it in a short
+## slide, never a jump (it bobbed, and leapt from side to side as the hero
+## turned). It waits while anything rises through where it stands (a catch
+## read "Sm[E] Pike").
 func _show_at(spot: Vector2) -> void:
-	var bob := roundf(sin(GameClock.msec() / 260.0)) if not GameState.settings.reduce_motion else 0.0
-	prompt_label.position = spot + Vector2(0, bob)
-	# Every place the bob takes it (a pixel up or down), so the bob doesn't
-	# blink it in and out while a word stops at its edge.
+	# A pixel round it, so that a word stopping at its edge doesn't blink it.
 	var stands := Rect2(spot, prompt_label.size).grow(1.0)
-	prompt_label.visible = not world.fx.shown().any(func(word: Rect2) -> bool: return word.intersects(stands))
+	var shown := not world.fx.shown().any(func(word: Rect2) -> bool: return word.intersects(stands))
+	var beat := get_physics_process_delta_time()
+	var from := prompt_label.position + _slide - spot
+	var slides := shown and prompt_label.visible and not GameState.settings.reduce_motion and from.length() < MapView.TILE * 3.0
+	_slide = from * exp(-SLIDES * beat) if slides else Vector2.ZERO
+	_over.offset = _slide.round()
+	if not prompt_label.visible:
+		prompt_label.modulate.a = 0.0
+	prompt_label.modulate.a = move_toward(prompt_label.modulate.a, 1.0, SHOWS * beat)
+	prompt_label.position = spot
+	prompt_label.visible = shown
 
 
 func _interact_key() -> String:

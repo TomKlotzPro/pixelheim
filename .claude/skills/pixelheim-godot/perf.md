@@ -38,7 +38,7 @@ What a player feels is never the mean. It is the one long frame.
 - **On a loaded laptop, count instructions, not time.** `/usr/bin/time -l` on the same stepped run at `--wait 5` and at `--wait 25`: the difference in « instructions retired », divided by 1200, is one frame.
 - **To price one effect, take it out** in a scratch copy and measure both, on the page that shows most of it.
 - **A median hides a hitch.** After touching a door, a line, a first sight or a sound, read the longest frames as well.
-- **A session's first seconds are its shaders compiling** (`ShaderWarm`). Let them pass before you read a stutter, then do the thing twice: a first time and a return are two different costs.
+- **A session's first seconds are its shaders compiling** (`ShaderWarm`), behind the loading picture: the title waits for the last (`ShaderWarm.warming`). Do the thing twice before you read a stutter: a first time and a return are two different costs.
 
 ## A `cpu-` flow is red
 
@@ -84,6 +84,8 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - **A function called twice is all its code twice.** Keep the answer in a variable: one second call to the water's bank was 2 ms of the frame.
 - **Read a picture or a noise only inside the branch that draws with it.**
 - **The browser refuses what the desktop accepts.** After touching a shader, run `gut.sh test_everything_loads`, then one `web_perf.py` run on a map that shows it.
+- **On Windows a browser gives each shader to Direct3D's compiler, whose time grows about with the cube of its length**: the ground in one piece froze a first launch for up to a minute. Cut a long shader by `#define`s that say what it never draws, as `region_tint.gdshaderinc` is into five (`ground`, `ground_waters`, `planks`, `canopy`, `region_tint`), rather than give it one more switch.
+- **The page makes every shader in the background while the game arrives** (`web/shell.html`), from the list `tools/web_shaders.py` reads off each export: a new one is on it by itself.
 - **A first draw compiles, 5 to 18 ms in the browser.** `ShaderWarm` does it ahead for every file in `godot/shaders/` and four ways of drawing: sprite, nine-patch, polygon, particles. Add a fifth, or a shader written in a script, yourself.
 - **Lit and unlit are two compilations.** `LightRig.warm()` draws a map under a light for its first frames. Set `light_mask = 0` on what no light should reach, and it never needs the second.
 

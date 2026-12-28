@@ -59,7 +59,6 @@ const AURA_WHITE := 0.15
 ## how far past its sheet's cell: its middle no brighter than its head.
 const LIMELIGHT_ENERGY := 0.8
 const LIMELIGHT_REACH := 1.6
-const SHINE_SHADER := preload("res://shaders/fighter_lit.gdshader")
 ## The lamp a boss carries, or the fire in its ribs, by the word its picture
 ## has for it (FigureArt's "lamp"): a dead one lights nothing. Low as it
 ## stands or walks, whole as it winds up and strikes: seen from far off.
@@ -170,18 +169,13 @@ func measure_head() -> float:
 	return crown
 
 
-## Its body, and what shines of it, show a hero they would hide
-## (see_through.gdshaderinc), under a number of its own on SeenThrough's
-## picture: it is not behind itself.
+## Its body shows a hero it would hide (see_through.gdshaderinc), under a
+## number of its own on SeenThrough's picture: it is not behind itself.
 func show_hero() -> void:
 	shows_hero = true
 	_numbered = _numbered % 255 + 1
 	number = _numbered
 	(foe.sprite.material as ShaderMaterial).set_shader_parameter("seen_as", float(number))
-	if shine != null:
-		shine.material = ShaderMaterial.new()
-		(shine.material as ShaderMaterial).shader = SHINE_SHADER
-		(shine.material as ShaderMaterial).set_shader_parameter("seen_as", float(number))
 	_stand()
 
 
@@ -189,8 +183,6 @@ func show_hero() -> void:
 ## it leans and hops before a blow, and a hero beside it went under it.
 func _stand() -> void:
 	(foe.sprite.material as ShaderMaterial).set_shader_parameter("stands", -foe.sprite.position.y)
-	if shine != null:
-		(shine.material as ShaderMaterial).set_shader_parameter("stands", -foe.sprite.position.y - shine.position.y)
 
 
 ## What shines of a figure (FigureArt.lit): its eyes, its hot seams at their

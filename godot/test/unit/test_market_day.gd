@@ -127,7 +127,7 @@ func test_the_barkers_cry_keeps_clear_of_the_next_villager() -> void:
 	var near := MapView.center(at + Vector2i.DOWN)
 	# The hero as folk_spot reads them (Prompt.update_prompt).
 	var drawn := Rect2(near + Vector2(-Npc.FIGURE_WIDE / 2.0, Hud.HERO_BODY.position.y), Vector2(Npc.FIGURE_WIDE, Hud.HERO_BODY.size.y))
-	# Where it may stand as it bobs, as _show_at reads it.
+	# Where it stands and a pixel round it, as _show_at reads it.
 	var plate := Rect2(Prompt.folk_spot(jory, cap.size, false, drawn), cap.size).grow(1.0)
 	assert_lt(plate.end.y, jory.position.y, "E's plate over his head, the hero a cell under him")
 	var heroes := {"away": Vector2.INF, "two cells under": MapView.center(at + Vector2i(0, 2)), "a cell under, E's plate shown": near}

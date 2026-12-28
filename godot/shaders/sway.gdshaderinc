@@ -84,12 +84,10 @@ void fragment() {
 	}
 	vec4 texel = from.x < 0.0 || from.x > size.x - 1.0 ? vec4(0.0) : texelFetch(TEXTURE, ivec2(corner + from), 0);
 	COLOR = tint * texel;
+#ifndef SWAY_SHINES
 	if (see) {
-#ifdef SWAY_SHINES
-		COLOR.a *= shows_someone(canvas_pos, foot) ? 0.0 : 1.0;
-#else
 		SEE_THROUGH;
-#endif
 	}
+#endif
 	NORMAL_MAP = RELIEF_FLAT;
 }

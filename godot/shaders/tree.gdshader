@@ -5,7 +5,7 @@ shader_type canvas_item;
 // whole art pixels, each row by how high it stands, over a trunk that stays
 // (a low thing bends from its foot); each on its own beat, downwind in a gust
 // (wind.gdshaderinc), still with Reduce motion. Whoever stands behind it is
-// seen through it (see_through.gdshaderinc: its sprite's origin is its foot).
+// a line of light in it (see_through.gdshaderinc: its sprite's origin is its foot).
 // It takes the night's blue, the moon's silver on its top and its left, and
 // near a lamp the lamp's own colour down that side (relief.gdshaderinc's
 // RELIEF_RIM, read where the wind has moved it); its light is painted in, so
@@ -13,10 +13,6 @@ shader_type canvas_item;
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
-// A lit leaf: a texel lighter than one a little over it, the top of a clump
-// before the shade behind it.
-#define TREE_LUMA(dy) dot(texelFetch(TEXTURE, ivec2(corner + clamp(at + vec2(0.0, dy), vec2(0.0), last)), 0).rgb, vec3(0.3, 0.59, 0.11))
-#define SEEN_LEAF (!still && TREE_LUMA(0.0) - min(min(TREE_LUMA(-1.0), TREE_LUMA(-2.0)), min(TREE_LUMA(-3.0), TREE_LUMA(-4.0))) > 0.13)
 #include "res://shaders/see_through.gdshaderinc"
 #define RELIEF_RIM
 #include "res://shaders/relief.gdshaderinc"
