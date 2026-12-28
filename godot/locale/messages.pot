@@ -2885,6 +2885,10 @@ msgid "A skill pressed just after a swing or another skill is kept and goes as s
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A skill strikes when you see it land: the damage comes with the meteor, not before it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A skill's hint names the key it sits on now, even after you move it"
 msgstr ""
 
@@ -3158,6 +3162,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "At level 5 the rank-up opens with no LEVEL UP left frozen behind you"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "At night a spell lights the ground in its own colour, where it used to bleach it white"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -3953,6 +3961,10 @@ msgid "Each chapter opens with a card, \"Chapter 3: The Letter to Blackiron\", s
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Each class sets out in clothes of its own: you tell a mage from a rogue or a cleric before they move"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Each class strikes to a rhythm of its own: the paladin's two heavy blows, the rogue's four quick cuts with the last one best from behind, the warrior's axe and hammer slower and heavier than the sword"
 msgstr ""
 
@@ -4349,6 +4361,10 @@ msgid "Everyone casts a shadow, and a quiet vignette frames the world"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Everyone has grown up: you, the villagers, the pirates and the skeletons. Each has a build of their own, and the doors fit them"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Everyone who speaks to you has a new face, painted like the pictures of the story, and so has your own hero in the pack"
 msgstr ""
 
@@ -4514,6 +4530,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Fire and Water"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Fire from the Sky"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8577,6 +8597,10 @@ msgid "The chosen waypoint's ring and its marker share one centre at any window 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The cleric's Judgement is now the Bell of Judgement, as the paladin's has that name too"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The cliff above the wood on the Saltmere road is notched instead of ruled across the whole screen"
 msgstr ""
 
@@ -8778,6 +8802,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The great foes make their entrance whole, and a blow struck too early no longer cuts them short. The last chapter's lamp is yours to take with your own hands, and the last scene shows it lit from top to toe"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The great skills have pictures of their own: a meteor falls out of the sky, a wall of fire rolls down the road, arrows and blades of light rain down, a dark flower opens under a foe and shuts on it"
 msgstr ""
 
 #: assets/data/changelog.json
