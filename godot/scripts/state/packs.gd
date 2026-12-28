@@ -472,6 +472,23 @@ static func shot_clear(map: MapData, from: Vector2i, to: Vector2i) -> bool:
 	return can_see(map, from, to) and _line(from, to).all(map.is_walkable)
 
 
+## The way a shooter holding at `at` steps to stand clear (AHEAD) of `others`,
+## the foes nearer the hero than it: round the hero, by the shorter side it can
+## walk and still shoot from; ZERO when it is clear, or has nowhere to go. A
+## pack come up one road stopped as each got the hero in reach: one lump.
+static func aside(map: MapData, at: Vector2, hero: Vector2, others: Array[Vector2]) -> Vector2:
+	var clear := func(spot: Vector2) -> bool: return others.all(func(other: Vector2) -> bool: return spot.distance_to(other) >= AHEAD)
+	if clear.call(at):
+		return Vector2.ZERO
+	var round_them := (at - hero).orthogonal().normalized()
+	for far: float in range(8, 2 * int(AHEAD) + 1, 8):
+		for way: Vector2 in [round_them, -round_them]:
+			var spot := at + way * far
+			if clear.call(spot) and walks_straight(map, at, spot) and shot_clear(map, cell_of(spot), cell_of(hero)):
+				return way
+	return Vector2.ZERO
+
+
 ## Whether Shadowstep may carry the hero's feet straight from `from` to `to`
 ## (PIX-455): their body, `body_at` off their feet, over open ground all the
 ## way (walks_straight sweeps it, so it never slips through where two

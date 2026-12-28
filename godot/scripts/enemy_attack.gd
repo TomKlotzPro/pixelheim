@@ -139,11 +139,11 @@ func bites_at(spot: Vector2) -> bool:
 
 
 ## A shooter's turn: while it has the hero beyond a bite and within its
-## shot's reach and sight, it holds there (out of the ring round them) and,
-## ready, tells a shot - its outline heats, and under clear warnings its line on the
-## ground - then looses it at where the hero stands. False when it should
-## close in as any foe does: out of reach or sight, at the wagon, or near
-## enough to bite.
+## shot's reach and sight, it holds there (out of the ring round them, clear of
+## the foes before it) and, ready, tells a shot - its outline heats, and under
+## clear warnings its line on the ground - then looses it at where the hero
+## stands. False when it should close in as any foe does: out of reach or
+## sight, at the wagon, or near enough to bite.
 func shoots(to_player: Vector2, delta: float) -> bool:
 	shot_left -= delta
 	if aim_left >= 0.0:
@@ -157,9 +157,9 @@ func shoots(to_player: Vector2, delta: float) -> bool:
 		return false
 	if not Packs.shot_clear(foe.world.map, Packs.cell_of(foe.global_position), Packs.cell_of(foe.global_position + to_player)):
 		return false
-	foe.velocity = Vector2.ZERO
+	foe.velocity = aside(to_player) * foe.CHASE_SPEED * foe.pace
 	foe.facing = Gait.steer(foe.facing, to_player)
-	if shot_left <= 0.0:
+	if shot_left <= 0.0 and foe.velocity == Vector2.ZERO:
 		aim_left = float(shot["tell"])
 		draw_back()
 		Sound.play("tell")
@@ -169,6 +169,18 @@ func shoots(to_player: Vector2, delta: float) -> bool:
 		if GameState.settings.clear_warnings:
 			_tell_mark = Telegraph.mark(foe.world, Telegraph.band(foe.global_position, foe.global_position + to_player, _flies(), Firebolt.REACH * 2.0), aim_left, Callable(), false)
 	return true
+
+
+## The way it steps, before it aims, out of the foes it stands among: the one
+## further from the hero makes room (Packs.aside).
+func aside(to_player: Vector2) -> Vector2:
+	var hero := foe.global_position + to_player
+	var nearer: Array[Vector2] = []
+	for mob: Node in foe.get_tree().get_nodes_in_group("mobs"):
+		var other := mob as Enemy
+		if other != null and other != foe and not other.dying and other.global_position.distance_squared_to(hero) <= to_player.length_squared():
+			nearer.append(other.global_position)
+	return Packs.aside(foe.world.map, foe.global_position, hero, nearer)
 
 
 ## How far its shot flies: its reach and two cells more (the warning band

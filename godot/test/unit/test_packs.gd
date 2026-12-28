@@ -94,6 +94,32 @@ func test_a_shot_needs_ground_it_could_cross() -> void:
 	assert_true(Packs.shot_clear(map, Vector2i(1, 1), Vector2i(8, 1)), "over the grass it gets through")
 
 
+## Two gunners and a crab come up one road stood in one lump: whoever is
+## further from the hero steps round them until it stands clear, and stays.
+func test_a_shooter_in_a_lump_steps_round_the_hero_and_stays() -> void:
+	var map := MapData.load_by_id("saltmere")
+	var hero := MapView.center(Vector2i(9, 20))
+	var crab := hero + Vector2(0, -30)
+	var others: Array[Vector2] = [crab, crab + Vector2(2, -14)]
+	var at := others[1] + Vector2(-1, -9)
+	assert_eq(Packs.aside(map, crab, hero, []), Vector2.ZERO, "the nearest holds")
+	var steps := 0
+	while steps < 60 and Packs.aside(map, at, hero, others) != Vector2.ZERO:
+		at += Packs.aside(map, at, hero, others) * 2.0
+		steps += 1
+	assert_between(steps, 1, 24, "a few steps, and it stands still")
+	for other in others:
+		assert_gte(at.distance_to(other), Packs.AHEAD, "clear of each")
+	assert_true(Packs.shot_clear(map, Packs.cell_of(at), Packs.cell_of(hero)), "the hero still in its sight")
+	# Shut in on both sides, it holds where it is.
+	var gap := MapData.new()
+	gap.size = Vector2i(3, 8)
+	for y in 8:
+		gap.grid[Vector2i(1, y)] = "sand"
+	var behind: Array[Vector2] = [MapView.center(Vector2i(1, 4))]
+	assert_eq(Packs.aside(gap, MapView.center(Vector2i(1, 3)), MapView.center(Vector2i(1, 7)), behind), Vector2.ZERO, "a lane one cell wide")
+
+
 ## PIX-455: Shadowstep crosses only ground the hero could walk, and never
 ## through a way out.
 func test_a_step_crosses_only_open_ground() -> void:
