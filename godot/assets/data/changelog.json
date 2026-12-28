@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.493.0",
+      "date": "2026-12-28",
+      "codename": "Where the Rock Bends",
+      "notes": [
+        "The Sea Cave, the Blackiron Shafts and the Ice Cave have been dug anew: round halls, bent ways and nooks, where every room was a square and every way a straight line",
+        "Rock looks like rock: its edge is worn and broken, its walls rise and dip, and pools and ice have uneven banks",
+        "Under Greyhold and in the Kings' Vault, halls have cut corners, rounded ends and pillars, so that no two look the same",
+        "Walk into a slanted wall and you follow it, where you used to stop dead at each corner",
+        "In the browser, the picture no longer stops for a moment as you walk into a cave"
+      ]
+    },
+    {
       "version": "0.492.0",
       "date": "2026-12-28",
       "codename": "Fire from the Sky",
