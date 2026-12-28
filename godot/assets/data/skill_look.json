@@ -106,7 +106,7 @@
     "Monster": {"fly": "stomp", "hit": "claw", "light": "ffa040"},
     "Rock": {"hit": "rock_spike", "light": "d9b07a"},
     "Buffs&Debuffs": {"hit": "shaken", "light": "ffb84d"},
-    "Flora": {"hit": "bloom", "light": "ff7a9a"}
+    "Flora": {"hit": "bloom", "light": "a8e070"}
   },
   "skills": {
     "Shield Slam": {"hit": "iron_shield"},

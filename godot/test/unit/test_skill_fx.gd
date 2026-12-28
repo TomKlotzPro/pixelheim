@@ -208,6 +208,19 @@ func test_the_ground_is_lit_under_the_strips() -> void:
 		assert_eq(added.filter(func(node: Node) -> bool: return node is Sprite2D).size(), 1 if glow else 0, "the burst only without strips")
 
 
+## At night it mixes with what it lights, as every lamp does (LightRig.blend):
+## added, a meteor lit the road twice over and bleached it white.
+func test_the_strips_light_mixes_into_the_night() -> void:
+	var fx: WorldFx = add_child_autofree(WorldFx.new())
+	fx.world = autofree(preload("res://test/bare_world.gd").new())
+	fx.world.map = MapData.load_by_id("overworld")
+	fx.world.lights = LightRig.new()
+	for dark: float in [0.0, 1.0]:
+		fx.world.lights.hour_dark = dark
+		fx.skill_flash(Vector2.ZERO, Color.ORANGE, false)
+		assert_eq((fx.get_child(-1) as PointLight2D).blend_mode, Light2D.BLEND_MODE_MIX if dark > 0.0 else Light2D.BLEND_MODE_ADD, "at %s dark" % dark)
+
+
 ## A finisher, a crit or the blow that fells bursts wider than the others.
 func test_a_great_blow_bursts_wider() -> void:
 	var fx: SkillFx = add_child_autofree(SkillFx.new())
