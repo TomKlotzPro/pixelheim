@@ -5489,6 +5489,10 @@ msgid "Lamps and fires everywhere light the ground without hard edges, in town, 
 msgstr "Partout, lanternes et feux éclairent le sol sans bords nets, au village, dans la Marche et sous terre"
 
 #: assets/data/changelog.json
+msgid "Lamps in the Water"
+msgstr "Des lampes dans l'eau"
+
+#: assets/data/changelog.json
 msgid "Lamps take their region's colour and a gift: sea glass reaches further on the coast, frost lily heals faster on the pass, and a new grave moss lamp at the Mirefen Pass thins the fog; Aske widens every ring, and healed lamps bring a find some mornings and now and then a visitor"
 msgstr "Les lanternes prennent la couleur de leur région et un don : le verre de mer porte plus loin sur la côte, le lys de givre guérit plus vite au col, et une nouvelle lanterne de mousse des tombes au passage des Marais dissipe le brouillard ; Aske élargit chaque cercle, et les lanternes guéries offrent certains matins une trouvaille et parfois un visiteur"
 
@@ -6375,6 +6379,10 @@ msgstr "Sur la carte, un clic choisit, le suivant fait voyager. Ce qui ne se rat
 #: assets/data/changelog.json
 msgid "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it"
 msgstr "Sur la route de la montagne, les bois brûlés laissent place aux pins vivants au-dessus de la porte. Dans la Salle de verre, Crocgivre dort tout blanc près de votre bougie, et quand un escalier s'élève après un boss, le jour en descend"
+
+#: assets/data/changelog.json
+msgid "On the river, the duck turns in a curve with her young still in line behind her. Stand near the heron and you will hear its beak take a fish, then its wings as it leaves."
+msgstr "Sur la rivière, la cane tourne en courbe, ses petits toujours en file derrière elle. Près du héron, on entend son bec prendre un poisson, puis ses ailes quand il s'en va."
 
 #: assets/data/changelog.json
 msgid "On the town's tour, a rebuilt building rises at its stop: the ruin gives way in a cloud of dust, the walls go up row by row, and it lands under confetti"
@@ -8365,6 +8373,10 @@ msgid "The Kings' Deep: once the Hollow King is down, a stair under his throne l
 msgstr "Les Profondeurs des rois : une fois le Roi Creux vaincu, un escalier sous son trône mène chaque jour à un nouvel étage, un palier plus profond tous les cinq étages, avec les avis de Fafnyr sur ses recoins"
 
 #: assets/data/changelog.json
+msgid "The Kings' Vault has a floor fit for kings: polished stone, in which the columns, the banners, the lamps and you hang upside down."
+msgstr "Le Caveau des rois a un sol digne d'eux : une pierre polie où les colonnes, les bannières, les lampes et vous-même apparaissez à l'envers."
+
+#: assets/data/changelog.json
 msgid "The Landlord"
 msgstr "Le Propriétaire"
 
@@ -10127,6 +10139,10 @@ msgstr "Des cloches de garde dans les caves de Greyhold : la garnison est mort
 #: assets/data/changelog.json
 msgid "Water comes alive: it swells with light, glints here and there, foam laps along every shore, and what stands on a bank is mirrored in it"
 msgstr "L'eau prend vie : elle ondule de lumière, scintille çà et là, l'écume vient lécher chaque rive, et ce qui se dresse sur la berge s'y reflète"
+
+#: assets/data/changelog.json
+msgid "Water has found its way into the Greyhold Cellars. It stands in the hollows of their floor: the torches burn in it upside down, the dead walk over their own reflections, and now and then a drop falls."
+msgstr "L'eau s'est infiltrée dans les caves de Greyhold. Elle dort dans les creux du sol : les torches y brûlent à l'envers, les morts y marchent sur leur reflet et, de temps en temps, une goutte y tombe."
 
 #: assets/data/changelog.json
 msgid "Water's Edge"
