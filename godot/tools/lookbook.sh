@@ -4,7 +4,7 @@
 # is judged before and after. It renders with the browser's renderer
 # (Compatibility, what players see) unless --desktop asks for the desktop
 # app's (Forward+, wearing the app's look: PIX-227, scripts/desktop_look.gd).
-# Quiet: no sound, one window while it runs.
+# Quiet: no sound, and on a Mac no window (windowless.py).
 #
 #   tools/lookbook.sh                 # lookbook/*.png and lookbook/sheet.png
 #   tools/lookbook.sh --perf          # and what each scene's frames cost
@@ -39,4 +39,8 @@ done
 # -NSAppSleepDisabled: macOS mustn't nap the run while its window is hidden.
 # A crash keeps its backtrace in the log (PIX-445: CI's look book once died
 # of a segfault mid-run with nothing to say where).
-godot --rendering-method "$method" --audio-driver Dummy --path . -- --screenshot lookbook --out "res://$out" "${extra[@]+"${extra[@]}"}" -NSAppSleepDisabled YES 2>&1 | grep -E "^LOOK|SCRIPT ERROR|SHADER ERROR|Parse Error|handle_crash|^Engine version|^\[[0-9]+\] |END OF BACKTRACE"
+run=(godot --audio-driver Dummy)
+if [[ "$(uname)" == Darwin ]]; then
+  run=(python3 tools/windowless.py)
+fi
+"${run[@]}" --rendering-method "$method" --path . -- --screenshot lookbook --out "res://$out" "${extra[@]+"${extra[@]}"}" -NSAppSleepDisabled YES 2>&1 | grep -E "^LOOK|SCRIPT ERROR|SHADER ERROR|Parse Error|handle_crash|^Engine version|^\[[0-9]+\] |END OF BACKTRACE"
