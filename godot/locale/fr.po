@@ -22238,7 +22238,7 @@ msgstr "L'atelier de Vex"
 
 #: assets/data/town.json
 msgid "Vex's brewery"
-msgstr "L'officine de Vex"
+msgstr "La distillerie de Vex"
 
 #: assets/data/town.json
 msgid "Vex's brews cost a tenth less"
@@ -25590,7 +25590,7 @@ msgstr "Descendre aussi loin que vous l'osez sous le trône du Roi Creux"
 
 #: scripts/state/bearing.gd
 msgid "Hand it in to %s."
-msgstr "C'est fait : allez voir %s."
+msgstr "C'est prêt : allez voir %s."
 
 #: scripts/state/bearing.gd
 msgid "Slay %s in its lair"
