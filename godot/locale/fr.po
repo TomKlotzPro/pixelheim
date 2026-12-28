@@ -2637,6 +2637,10 @@ msgid "A hero saved out on the open ash near the old mountain cave now wakes whe
 msgstr "Un héros sauvegardé en pleine cendre près de l'ancienne grotte de la montagne se réveille désormais là où il était, au lieu de revenir au village"
 
 #: assets/data/changelog.json
+msgid "A heron fishes along the banks. Come too near and it takes wing, low over its own reflection. Where the ash fell, it is back once the village stands again"
+msgstr "Un héron pêche le long des rives. Approchez trop, et il s'envole au ras de son reflet. Là où la cendre est tombée, il revient quand le village se relève"
+
+#: assets/data/changelog.json
 msgid "A hit now reddens the edges of the screen for a moment, more for a heavier blow, and at low health in a fight the edges breathe with your heartbeat"
 msgstr "Un coup reçu rougit désormais un instant les bords de l'écran, d'autant plus que le coup est rude, et à faible santé en combat les bords battent avec votre cœur"
 
@@ -3867,6 +3871,10 @@ msgstr "Jeter une pièce d'équipement ou tout un lot demande la même touche un
 #: assets/data/changelog.json
 msgid "Dry Feet"
 msgstr "Les pieds au sec"
+
+#: assets/data/changelog.json
+msgid "Ducks on the Deepwood's lake and, as the village grows, on the rivers: a pair first, then four ducklings in line behind their mother"
+msgstr "Des canards sur le lac des Bois-Profonds et, à mesure que le village grandit, sur les rivières : un couple d'abord, puis quatre canetons en file derrière leur mère"
 
 #: assets/data/changelog.json
 msgid "Dungeon torches hang on the wall with a soft glow, instead of sitting in a square hole cut into it"
@@ -7197,6 +7205,10 @@ msgid "STILL SHADE'S HAND: every look is cut from his own characters, who all sh
 msgstr "TOUJOURS DE LA MAIN DE SHADE : chaque apparence est découpée dans ses propres personnages, qui partagent tous la même silhouette, si bien qu'un casque de soldat tient sur un rôdeur comme s'il y avait été dessiné"
 
 #: assets/data/changelog.json
+msgid "STILL WATER: the rivers, the woods' lake and the mire's pools now show who and what stands on their bank, by day and by night - you, whoever walks with you, the villagers, the trees, the lamps, the houses"
+msgstr "EAU CALME : les rivières, le lac des Bois-Profonds et les mares de Fange reflètent maintenant ce qui se tient sur leur rive, de jour comme de nuit - vous, qui marche avec vous, les gens du village, les arbres, les lampes, les maisons"
+
+#: assets/data/changelog.json
 msgid "STORY THEMES: Fafnyr and Morvax each have a theme of their own as they first appear, the dawn after the Night of Ash has one, and each ending has its own before the victory music takes over"
 msgstr "DES THÈMES POUR L'HISTOIRE : Fafnyr et Morvax ont chacun leur propre thème à leur première apparition, l'aube qui suit la Nuit des Cendres a le sien, et chaque fin a le sien avant que la musique de victoire ne prenne le relais"
 
@@ -7647,6 +7659,10 @@ msgstr "Marcher sur une touffe d'herbes ou un éclat sur la route ne fait plus t
 #: assets/data/changelog.json
 msgid "Steps in Order"
 msgstr "Pas à pas"
+
+#: assets/data/changelog.json
+msgid "Still Water"
+msgstr "Eau calme"
 
 #: assets/data/changelog.json
 msgid "Still not a single audio file - every note is synthesised live, like the sprites"

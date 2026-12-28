@@ -578,6 +578,10 @@ msgid "STAKES: some quests now end in a choice. In Greyhold, Fenwick's old crew 
 msgstr "STAKES: some quests now end in a choice. In Greyhold, Fenwick's old crew still hides in the low cells - keep his secret or tell Ulla. On the Saltmere beach, Rook wants half the smugglers' captain's take - split it with him or give it back to the town. Each answer pays its own way, and the one who asked remembers"
 
 #: assets/data/changelog.json
+msgid "STILL WATER: the rivers, the woods' lake and the mire's pools now show who and what stands on their bank, by day and by night - you, whoever walks with you, the villagers, the trees, the lamps, the houses"
+msgstr "STILL WATER: the rivers, the woods' lake and the mire's pools now show who and what stands on their bank, by day and by night - you, whoever walks with you, the villagers, the trees, the lamps, the houses"
+
+#: assets/data/changelog.json
 msgid "STRIDES YOU CAN SEE FROM THE SADDLE: the walk poses got bold - legs scissor wide on contact, a knee lifts high on the passing step, robes sway twice as far - every step on a long walk reads as a different sprite"
 msgstr "STRIDES YOU CAN SEE FROM THE SADDLE: the walk poses got bold - legs scissor wide on contact, a knee lifts high on the passing step, robes sway twice as far - every step on a long walk reads as a different sprite"
 
