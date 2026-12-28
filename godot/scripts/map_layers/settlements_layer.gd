@@ -20,7 +20,7 @@ const SMOKE_HEAD := 10.0
 const SMOKE := {
 	"cottage": {"swell": 0.85, "soot": 0.0, "climb": 56},
 	"forge": {"swell": 1.05, "soot": 1.0, "climb": 60},
-	"camp": {"swell": 0.55, "soot": 0.0, "climb": 40},
+	"camp": {"swell": 0.4, "soot": 0.0, "climb": 36},
 	"ruin": {"swell": 0.7, "soot": -0.5, "climb": 72},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
