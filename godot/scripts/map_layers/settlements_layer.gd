@@ -11,17 +11,17 @@ extends MapLayer
 ## chimney's mouth (a gale leans it furthest), in pixels. A cottage's, a forge's
 ## and a camp's fire's (thin, PIX-554), and off the ash of a burnt one (white:
 ## it is wet), beside a burning house's (shaders/fire_smoke.gdshader): how big
-## its puffs and its lean, how dark (under 0, how pale), how dense, and how
-## high it climbs (pixels).
+## its puffs and its lean, how dark (under 0, how pale), and how high it climbs
+## (pixels).
 const SMOKE_LEFT := 12
 const SMOKE_RIGHT := 72
 ## Room above a chimney plume's top for its round puffs (about 8 px at most).
 const SMOKE_HEAD := 10.0
 const SMOKE := {
-	"cottage": {"swell": 0.75, "soot": 0.0, "density": 1.35, "climb": 56},
-	"forge": {"swell": 0.95, "soot": 1.0, "density": 1.35, "climb": 56},
-	"camp": {"swell": 0.5, "soot": 0.0, "density": 1.0, "climb": 40},
-	"ruin": {"swell": 0.62, "soot": -0.5, "density": 1.7, "climb": 72},
+	"cottage": {"swell": 0.85, "soot": 0.0, "climb": 56},
+	"forge": {"swell": 1.05, "soot": 1.0, "climb": 60},
+	"camp": {"swell": 0.55, "soot": 0.0, "climb": 40},
+	"ruin": {"swell": 0.7, "soot": -0.5, "climb": 72},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
 ## and its warmth pooled on the ground about its foot (from its cell's top
@@ -142,8 +142,8 @@ static func add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> v
 	var climb := float(own["climb"]) + SMOKE_HEAD
 	var rect := Rect2(at - Vector2(SMOKE_LEFT, climb), Vector2(SMOKE_LEFT + SMOKE_RIGHT, climb + 2))
 	CampsLayer._fire_air(view, "", rect, preload("res://shaders/fire_smoke.gdshader"), 6, {
-		"source": Vector2(SMOKE_LEFT, climb), "head": SMOKE_HEAD, "spread": 4.0, "seed": fposmod(at.x * 0.37 + at.y * 0.11, 9.7),
-		"swell": own["swell"], "soot": own["soot"], "density": own["density"], "by_hour": true,
+		"source": Vector2(SMOKE_LEFT, climb), "head": SMOKE_HEAD, "seed": fposmod(at.x * 0.37 + at.y * 0.11, 9.7),
+		"swell": own["swell"], "soot": own["soot"],
 	})
 
 
