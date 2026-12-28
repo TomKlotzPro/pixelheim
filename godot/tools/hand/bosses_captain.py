@@ -150,4 +150,4 @@ def captain_pose(anim, i):
 
 
 if __name__ == '__main__':
-    sheet('hollow_captain', captain, captain_pose, pace=PACE)
+    sheet('hollow_captain', captain, captain_pose, foot=(63, 110), pace=PACE)  # who fights him stands before his shield
