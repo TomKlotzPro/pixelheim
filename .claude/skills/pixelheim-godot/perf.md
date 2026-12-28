@@ -26,6 +26,7 @@ What a player feels is never the mean. It is the one long frame.
 |---|---|---|
 | Did the scripts get dearer? | `flows.sh --quiet cpu-night cpu-town` | `paced=`, and `cpu=` in ms, median/95th |
 | What does a frame cost in the browser, drawing included? | `web_perf.py --only night,town` | frame, physics, process, render, draws, nodes |
+| What does the picture cost the graphics card? | the same `--screenshot … cpu --wait 4` at 1280x720 and at 2560x1440: `windowless.py --rendering-method gl_compatibility --disable-vsync --resolution …` | what `cpu=` grows by: `web_perf.py` never sees it |
 | Where does play stutter, and on what? | `play.py keys` (`playtest.md`) | `long`: each frame over 20 ms, and what the browser did in it |
 | What does walking over a line cost? | `web_perf.py --only line,reach,shore --out out.json` | the `CROSSING` lines: the busy frames, the units over 3 ms |
 | What does coming into a map cost? | a headless harness run with `reentry` | `REENTRY` and `BESIDE` lines, part by part |
@@ -64,6 +65,7 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - **Share the material** between things of one kind, or they can't be drawn together. A value that differs from one to the next goes in the vertices, as each shadow's height does in `ShadowsLayer`, not in a copy of the material.
 - **A `CanvasGroup` is a picture of its own, drawn and laid each frame.** One a map for all its shadows, never one a thing.
 - **A pass that reads the screen needs a copy of it.** `LightRig` shows each `BackBufferCopy` only with its pass: do the same with a new one.
+- **What lies under everyone (`MapView.under`) is drawn once a pixel of the art, not once a point of the screen** (`GroundPicture`): a costly shader belongs there. What hangs from there over the actors, as a lamp's halo, says so by a `z_index` above 0.
 - **A `SubViewport` draws its whole scene again.** `UPDATE_ONCE` for a still (`MapGround`, `DesktopLook`), `UPDATE_WHEN_PARENT_VISIBLE` for one that moves, and at the art's own pixels: drawn so, the title costs a ninth of what the screen would.
 
 ## Drawing a map without a long frame
