@@ -13305,6 +13305,10 @@ msgid "The tide door groans open on its old hinges: salt wind, loud surf, and th
 msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : le vent salé, le fracas des vagues, et la plage sous le cap."
 
 #: assets/data/depths.json
+msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."
+msgstr "L'eau brille toute seule : de toutes petites choses, par milliers. C'est joli. Ça ne soigne rien."
+
+#: assets/data/depths.json
 msgid "Three!"
 msgstr "Trois !"
 
@@ -13855,6 +13859,10 @@ msgstr "Frappez trois fois de suite : le troisième coup est le plus fort."
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
 msgstr "Touchez la flèche pour rouler hors de portée."
+
+#: assets/data/hints.json
+msgid "The sea comes and goes here: wait a little and the way opens."
+msgstr "Ici, la mer va et vient : attendez un peu, et le passage s'ouvre."
 
 #: assets/data/hints.json
 msgid "Three bolts in a row: the third bursts on every foe near it."

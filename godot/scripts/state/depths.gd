@@ -338,7 +338,8 @@ static func dress(map: MapData) -> MapData:
 	# The watch's bells hung on a planned floor (WatchBells).
 	for bell: Dictionary in entry.get("bells", []):
 		map.grid[_cell(bell)] = "bell"
-	# What is pinned to its walls to be read (the cellars' duty roster).
+	# What is to be read or looked at there (the cellars' duty roster, the
+	# galleries' shining pool).
 	for pinned: Dictionary in entry.get("notes", []):
 		map.notes[_cell(pinned)] = String(pinned["note"])
 	var ways := stairs(map.id)

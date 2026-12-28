@@ -28,6 +28,7 @@
   "turn": {"text": "Turn your phone sideways for more room."},
   "heal": {"text": "Hurt? Press {key:heal} to drink a potion.", "touch": "Hurt? Tap the potion to drink it."},
   "house": {"text": "Home: the barrel keeps your things, the bed gives more XP."},
+  "tide": {"text": "The sea comes and goes here: wait a little and the way opens."},
   "way_back": {
     "text": "Going back? The map ({key:map}) takes you most of the way for free.",
     "touch": "Going back? The map (Menu) takes you most of the way for free."

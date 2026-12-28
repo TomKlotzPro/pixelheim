@@ -13305,6 +13305,10 @@ msgid "The tide door groans open on its old hinges: salt wind, loud surf, and th
 msgstr ""
 
 #: assets/data/depths.json
+msgid "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Three!"
 msgstr ""
 
@@ -13854,6 +13858,10 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "The sea comes and goes here: wait a little and the way opens."
 msgstr ""
 
 #: assets/data/hints.json

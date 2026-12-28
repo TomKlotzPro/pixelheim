@@ -21,6 +21,10 @@
           "mapId": "seacave_galleries",
           "lift": 1,
           "find": "seacave_wreck",
+          "notes": [
+            {"x": 39, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."},
+            {"x": 40, "y": 9, "note": "The water shines by itself: tiny things, thousands of them. Pretty. It mends nothing."}
+          ],
           "fords": [
             {"x": 8, "y": 9, "w": 2, "h": 2},
             {"x": 20, "y": 5, "w": 2, "h": 2},
