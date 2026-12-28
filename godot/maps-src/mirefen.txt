@@ -40,8 +40,8 @@ map
 ^^mmmm..mmmmmmmmmm~~~~~~~~mmmmmm..mmmmmmmm..mmmmmm::mmmmmm^^
 ^^mmmmmm..mmmmmmmmmm~~~~~~mmmmmmmm..mmmmmmmmmmmmmm::mmmmmm^^
 ^^mmmmmm..mmmmmmmmmm~~~~~~mmmmmmmm..mmmmmmmmmmmmmm::mmmmmma^
-^^..mmmmmm..::::::HHHHHHHH::::::::::::::::::::..::::mmmmmm^^
-^^..mmmmmm..::::::HHHHHHHH::::::::::::::::::::..m:::mmmmmm^^
+^^..mmmmmm..::::::HHHHHHHH::::::::::::::::::::::::::mmmmmm^^
+^^..mmmmmm..::::::HHHHHHHH::::::::::::::::::::::::::mmmmmm^^
 ^^mmmm..mmmmmmmmmm~~~~~~mmmmmmmmmm..mmmmmmmmmm..mmmmmmmmmma^
 ^^mmmm..mmmmmmmmmm~~~~~~mmmmmmmmmm..mmmmmmmmmm..mmmmmmmmmma^
 ^^mm..mmmmmmmm..mm~~~~~~~~mmmm..mmmmmmmm..mmmmmmmmmmmmmmmm^^

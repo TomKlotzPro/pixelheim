@@ -29,6 +29,17 @@ var way := 0:
 ## (update_arrow), not at the view's edge.
 var arrow_over := false
 
+## A step off the roads counts for this many on one, when it leads the way.
+const OFF_ROAD := 1.6
+const ROADS := ["path", "bridge", "dock"]
+## The open ground of the map `_ground_of` (null where it leads straight), as
+## it was with so many cells shut; and the walk it last led, from the hero's
+## cell on.
+var _ground: AStarGrid2D
+var _ground_of: MapData
+var _ground_shut := 0
+var _walk: Array[Vector2i] = []
+
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -78,7 +89,7 @@ func update_arrow() -> void:
 		way = Marks.way_of(Vector2.UP)
 	else:
 		var from := area.get_center()
-		var heading := (on_screen - from).normalized()
+		var heading := (hud.to_screen(Rect2(_led(target), Vector2.ZERO)).position - from).normalized()
 		position = edge_point(area, from, heading).round()
 		# Drawn for the nearest of eight ways, never turned: its
 		# pixels stay square, and where it stands on the edge says the rest.
@@ -128,6 +139,41 @@ func _bearing_point() -> Vector2:
 		return MapView.center(out)
 	var door := Bearing.way_out(here, String(bearing["map_id"]))
 	return MapView.center(door) if door != Bearing.NOWHERE else Vector2.INF
+
+
+## Where on the way to `target` it points: the walk's first cell past the
+## view's edge, so that it leads over the bridge and round the wall (toward
+## Blackiron it pointed along the river, past the one bridge, and a player
+## followed it to the rock at its end). `target` itself where no way leads
+## there; and under a roof or the ground, whose ways are the hero's to find.
+func _led(target: Vector2) -> Vector2:
+	var seen := hud.to_world(Rect2(-hud.root.offset, Touch.view_size(hud.world)))
+	for cell in _way_to(Vector2i((target / MapView.TILE).floor())):
+		if not seen.has_point(MapView.center(cell)):
+			return MapView.center(cell)
+	return target
+
+
+## The walk from the hero to `to`, by the roads where they go there: kept
+## while the hero follows it.
+func _way_to(to: Vector2i) -> Array[Vector2i]:
+	var map := hud.world.map
+	var shut := map.covered.size() + map.shut.size()
+	if _ground_of != map or _ground_shut != shut:
+		_ground_of = map
+		_ground_shut = shut
+		_walk = []
+		_ground = Packs.route_grid(map, Rect2i(Vector2i.ZERO, map.size)) if map.style != "cave" and PunyTerrain.is_outdoor(map.grid) else null
+		if _ground != null:
+			for cell: Vector2i in map.grid:
+				if map.grid[cell] not in ROADS and _ground.is_in_boundsv(cell):
+					_ground.set_point_weight_scale(cell, OFF_ROAD)
+	if _ground == null:
+		return []
+	var here := hud.world.player_cell
+	var along := _walk.find(here) if not _walk.is_empty() and _walk[-1] == to else -1
+	_walk = _walk.slice(along) if along >= 0 else Packs.route(_ground, here, to)
+	return _walk
 
 
 ## Where it is drawn, on the HUD's layer.

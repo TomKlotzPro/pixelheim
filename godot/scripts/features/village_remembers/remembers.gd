@@ -29,8 +29,11 @@ const FREED := {"sheet": "bosses/fafnyr_free", "family": "ours"}
 const BED_CELLS := Rect2i(40, 16, 7, 4)
 const FLANKS: Array[Rect2i] = [Rect2i(20, 15, 50, 32), Rect2i(38, 20, 40, 28)]
 const CHIN_AND_TAIL: Array[Rect2i] = [Rect2i(12, 28, 24, 16), Rect2i(68, 28, 18, 16), Rect2i(77, 24, 14, 14), Rect2i(82, 16, 10, 15), Rect2i(82, 11, 8, 10), Rect2i(77, 10, 9, 5)]
-## The ash he heaped up catches the light down and right of the bed.
+## Where the ash he heaped up round it throws its shade.
 const LIP := Vector2i(1, 2)
+## The Ash's own tones, dark to light (`ashfield` in tools/hand/kit.py), the
+## two palest a little paler: the region's tone takes them down to the others'.
+const ASH: Array[Color] = [Color("2e2434"), Color("493e4a"), Color("665a62"), Color("857a7c"), Color("b2a8a5"), Color("d6cdc5")]
 ## The stones where he left off pushing, short of the road: [pixel, piece,
 ## turned round]. Our own (`ash_stone_1` to `_3`): a stone, 0; a pair, 1; a
 ## chip, 2.
@@ -207,26 +210,33 @@ static func _draw_hollow(view: MapView) -> void:
 	sprite.texture = hollow_texture()
 	sprite.centered = false
 	sprite.position = BED_CELLS.position * TILE
+	# The ground's own, or the night turns it bluer than the ash it lies in.
+	sprite.material = view.ground_tint
 	sprite.add_to_group("decor")
 	view.ground.add_child(sprite)
 
 
-## The bed in the Ash's inks, dark under its near edge and pale on the far
-## one, and round it the field's stones greyed by the ash. Laid by whole pictures, not a pixel at a time: it comes in a slice.
+## The bed, the light on it from the upper left: the ash heaped round it, the
+## wall on the light's side in the shade and the one across from it lit, and
+## round them the field's stones. Laid by whole pictures, not a pixel at a
+## time: it comes in a slice.
 static func hollow_texture() -> Texture2D:
 	if _hollow == null:
 		var image := _blank()
 		var bed := FLANKS + CHIN_AND_TAIL
-		_lay(image, Color(GroundDetail.INKS["U"], 0.42), bed, LIP)
-		_lay(image, Color(GroundDetail.INKS["K"], 0.46), bed)
-		var ovals := _ovals(bed)
-		var lit := _blank()
-		lit.blit_rect_mask(ovals, ovals, WHOLE, LIP)
-		image.blit_rect_mask(_filled(Color(GroundDetail.INKS["K"], 0.26)), _both(lit, ovals), WHOLE, Vector2i.ZERO)
+		var pressed := _ovals(bed)
+		var heap := _ovals(bed, 2)
+		_lay(image, ASH[2], heap, LIP)
+		_lay(image, ASH[4], heap)
+		_lay(image, ASH[5], _ovals(bed, 1))
+		_lay(image, ASH[1], pressed)
+		var lit := _both(pressed, _moved(pressed, Vector2i(2, 3)))
+		_lay(image, ASH[4], lit)
+		_lay(image, ASH[3], _both(lit, _moved(pressed, Vector2i(-2, -2))))
 		var deepest: Array[Rect2i] = []
 		for flank in FLANKS:
 			deepest.append(flank.grow_individual(-9, -8, -9, -8))
-		_lay(image, Color(GroundDetail.INKS["K"], 0.34), deepest)
+		_lay(image, ASH[2], _ovals(deepest))
 		for stone: Array in STONES:
 			var piece := HamletArt.picture("ash_stone_%d" % (stone[1] + 1))
 			if stone[2]:
@@ -249,15 +259,15 @@ static func _filled(ink: Color) -> Image:
 	return image
 
 
-## `ovals` in `ink`, moved by `at`, their edge frayed: every other pixel of
-## the ring round them, as the ground's patches end.
-static func _lay(image: Image, ink: Color, ovals: Array[Rect2i], at := Vector2i.ZERO) -> void:
-	var every_other := _blank()
-	for y in WHOLE.size.y:
-		for x in range(y % 2, WHOLE.size.x, 2):
-			every_other.set_pixel(x, y, Color.WHITE)
-	image.blit_rect_mask(_filled(ink), _both(_ovals(ovals, 1), every_other), WHOLE, at)
-	image.blit_rect_mask(_filled(ink), _ovals(ovals), WHOLE, at)
+## `mask` in `ink`, moved by `at`.
+static func _lay(image: Image, ink: Color, mask: Image, at := Vector2i.ZERO) -> void:
+	image.blit_rect_mask(_filled(ink), mask, WHOLE, at)
+
+
+static func _moved(mask: Image, at: Vector2i) -> Image:
+	var moved := _blank()
+	moved.blit_rect_mask(mask, mask, WHOLE, at)
+	return moved
 
 
 ## A mask of `ovals`, each `grow` pixels larger all round.

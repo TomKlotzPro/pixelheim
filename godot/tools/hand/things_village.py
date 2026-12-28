@@ -1387,7 +1387,7 @@ def grave(which):
 
 
 def shrine():
-    """A stone, a candle, bread."""
+    """A stone, two candles, bread."""
     c, yy, xx = canvas(28, 36)
     g, cx = 30, 13
     m = (yy >= 11) & (yy <= g) & (np.abs(xx - cx) <= 6) | ellipse(36, 28, cx, 12, 6.4, 5.4) & (yy < 13)
@@ -1395,8 +1395,11 @@ def shrine():
     niche = (yy >= 13) & (yy <= 23) & (np.abs(xx - cx) <= 3) | ellipse(36, 28, cx, 13.5, 3.4, 3)
     c.fill(niche, 'ink', 1)
     c.glow = np.where(niche, C('flame', 0), c.glow); c.glow = np.where(niche & (np.hypot(xx - cx, yy - 15) < 3.2), C('flame', 1), c.glow)
-    c.rect(cx - 1, 18, cx + 1, 23, C(P, 4)); c.rect(cx - 1, 18, cx - 1, 21, C(P, 5)); c.rect(cx + 1, 19, cx + 1, 23, C(P, 2))
-    c.map(cx - 1, 13, ['.f.', '.F.', 'fFf', '.G.'], {'f': (C('flame', 2), C('flame', 3)), 'F': (C('flame', 4), C('flame', 4)), 'G': (C('flame', 3), C('flame', 4))})
+    c.rect(cx - 2, 18, cx, 23, C(P, 4)); c.rect(cx - 2, 18, cx - 2, 21, C(P, 5)); c.rect(cx, 19, cx, 23, C(P, 2))
+    c.rect(cx + 2, 21, cx + 3, 23, C(P, 3)); c.rect(cx + 2, 21, cx + 2, 23, C(P, 4))
+    flame = {'f': (C('flame', 2), C('flame', 3)), 'F': (C('flame', 4), C('flame', 4)), 'G': (C('flame', 3), C('flame', 4))}
+    c.map(cx - 2, 11, ['..f', '.F.', '.FF', 'FFf', 'FF.', '.G.'], flame)       # two flames leaning one way: one alone, upright, made a cross of light
+    c.map(cx + 2, 18, ['.f', 'F.', 'G.'], flame)
     plank(c, cx - 8, 24, cx + 8, 26, 4, S)
     ball(c, cx + 5, 23, 2.6, 1.9, 'hide', (5, 4, 3, 2), yy < 24)
     lay(c, lambda n: n.map(4, 21, ['w.y', '.wg', '.g.'], {'w': C(P, 5), 'y': C('gilt', 3), 'g': C('leaf', 3)}))

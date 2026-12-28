@@ -259,7 +259,18 @@ const float RIM_IN = 1.9;
 // heart, 0 at its edge) is over RIM_NEAR and gone under RIM_FAR; none at its
 // heart, light from all round (a lamp's own glass, the hero's own lantern).
 const float RIM_FAR = 0.08;
+#ifdef FIGURE
+// Whoever stands there wears it from further off, and more of the flame's
+// gold in it: it is what lifts them off the dark. What the other lamps have
+// made of them stays under this one's line (RIM_KEEPS).
+const float RIM_NEAR = 0.2;
+const float RIM_GOLD = 1.15;
+const float RIM_KEEPS = 1.0;
+#else
 const float RIM_NEAR = 0.3;
+const float RIM_GOLD = 1.6;
+const float RIM_KEEPS = 0.0;
+#endif
 const float RIM_HEART = 0.85;
 // Where the sky's lights fall from (the painted light's side), the moon's
 // two tones and the sun's, at noon and low, as the screen shows them, and
@@ -321,17 +332,24 @@ float rim_takes(vec2 way) {
 	return faces > 0.78 ? 1.0 : (faces > 0.48 ? 0.66 : (faces > 0.2 ? 0.33 : 0.0));
 }
 
+// How much of the texel a rim is, by how deep it lies.
+float rim_share(float takes, float share) {
+	if (rim_out.z < 1.5) {
+		return (0.45 + 0.5 * takes) * share;
+	}
+	return share * (rim_out.z < 2.5 ? (takes > 0.5 ? 0.75 * takes : 0.0) : (takes > 0.9 && RIM_DEEP > 2.5 ? 0.4 : 0.0));
+}
+
 // The texel shown as `c`, `own` its colour by day, with a rim on it: on the
 // outline the light itself, `bright` where it is faced and `deep` where it
 // turns away; inside, the thing's own colour under that light, less and less.
 vec3 rim_paint(vec3 c, vec3 own, vec3 bright, vec3 deep, float takes, float share, vec2 body) {
+	vec3 line = min(own * bright * 1.6 + bright * 0.2, vec3(1.0));
 	if (rim_out.z < 1.5) {
-		vec3 line = mix(deep, bright, takes);
+		line = mix(deep, bright, takes);
 		line = mix(line, min(rim_body * line * body.y, vec3(1.0)), body.x);
-		return mix(c, line, (0.45 + 0.5 * takes) * share);
 	}
-	float within = rim_out.z < 2.5 ? (takes > 0.5 ? 0.75 * takes : 0.0) : (takes > 0.9 && RIM_DEEP > 2.5 ? 0.4 : 0.0);
-	return mix(c, min(own * bright * 1.6 + bright * 0.2, vec3(1.0)), within * share);
+	return mix(c, line, rim_share(takes, share));
 }
 
 // What the sky adds to the texel `c`: the sun by day, the moon by night, as
@@ -370,6 +388,27 @@ const float LAMP_MOST = 0.76;
 // How much deeper an amber a flame's light is where it is almost spent (red
 // alone turned pale dirt salmon pink there).
 const vec3 LAMP_EMBER = vec3(1.2, 0.97, 0.85);
+// Snow has no colour of its own to come back: it takes the flame's, pale gold
+// by the lamp and a deeper amber the less of it is left, or the blue it mixes
+// with made dishwater of it. How deep, by the lamp and at its light's edge;
+// how white in every channel a ground is that takes it; and the brightest, the
+// desktop's wide glow adding the rest there (over it, whoever stood by the
+// lamp was in a fog).
+const vec2 LAMP_ON_SNOW = vec2(0.8, 2.6);
+const vec2 LAMP_SNOW = vec2(0.6, 0.8);
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+const float LAMP_SNOW_MOST = 0.86;
+#else
+const float LAMP_SNOW_MOST = 0.82;
+#endif
+// A figure by a lamp (FIGURE) keeps every tone it is drawn in: it comes as
+// near its own day as the lamp is, as warm as the flame, and no nearer
+// however many burn there: added, two torches and a stair made one lemon blot
+// of a face. Under a roof or the rock a lamp's energy goes less far than under
+// the sky (FIGURE_STRENGTH); its outline takes a share of it (FIGURE_LINE).
+const float FIGURE_WARM = 0.4;
+const float FIGURE_STRENGTH = 1.25;
+const float FIGURE_LINE = 0.35;
 
 // Off, or the lightning's flat sky: the light as Godot gives it with no
 // normal map (a directional light's alpha is its energy again, as in
@@ -420,7 +459,9 @@ void light() {
 			float share = light_pool((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy, reach, floor(pool_at)) * burn;
 			vec3 ember = glass.r > glass.b * 1.25 ? mix(LAMP_EMBER, vec3(1.0), share) : vec3(1.0);
 			vec3 lit = own_land * flame * ember * min(shade, 1.3);
-			lit *= min(1.0, LAMP_MOST / max(max(lit.r, max(lit.g, lit.b)), 0.01));
+			float snow = smoothstep(LAMP_SNOW.x, LAMP_SNOW.y, min(own_land.r, own_land.b));
+			lit = mix(lit, own_land * pow(glass, vec3(mix(LAMP_ON_SNOW.y, LAMP_ON_SNOW.x, share))), snow);
+			lit *= min(1.0, mix(LAMP_MOST, LAMP_SNOW_MOST, snow) / max(max(lit.r, max(lit.g, lit.b)), 0.01));
 			if (flat_here > 1.5) {
 				// On open water its pool is faint, and the lamp itself lies on it.
 				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at), flat_here - 2.0) : -1.0;
@@ -435,10 +476,24 @@ void light() {
 			LIGHT = share > 0.0 ? vec4((to_canvas(shown) - by_night) / share, share) : vec4(0.0);
 		}
 #endif
+#ifdef FIGURE
+		if (!own_light) {
+			vec3 bare = to_display(by_night);
+			vec3 lit = max(to_display(art) * pow(glass, vec3(FIGURE_WARM)), bare);
+			float share = LIGHT_COLOR.a * (2.0 - LIGHT_COLOR.a) * min(LIGHT_ENERGY * mix(FIGURE_STRENGTH, LAMP_STRENGTH, world_tone.w), 1.0);
+			// As far on either canvas.
+			vec3 whole = to_canvas(lit) - by_night;
+			vec3 some = to_canvas(mix(bare, lit, share)) - by_night;
+			LIGHT = vec4(whole, dot(some, vec3(1.0)) / max(dot(whole, vec3(1.0)), 0.001));
+			// Its outline is the rims' first: lit whole, one lamp put out another's.
+			LIGHT.a *= light_rim > 0.0 && rim_out.z == 1.0 ? FIGURE_LINE : 1.0;
+		}
+#else
 		if (!flat_ground && !own_light && world_tone.w > 0.0) {
 			LIGHT.rgb = mix(LIGHT.rgb, (art * to_canvas(flame) * shade - by_night) * burn, world_tone.w);
 			LIGHT.a *= 2.0 - LIGHT.a;
 		}
+#endif
 	}
 #ifdef RELIEF_RIM
 	if (light_rim > 0.0 && !LIGHT_IS_DIRECTIONAL && rim_out.z > 0.0) {
@@ -461,7 +516,9 @@ void light() {
 			vec3 glass = to_display(LIGHT_COLOR.rgb);
 			glass /= max(max(glass.r, glass.g), max(glass.b, 0.01));
 			vec3 lit = by_night + LIGHT.rgb * LIGHT.a;
-			LIGHT = vec4(to_canvas(rim_paint(to_display(lit), to_display(art), pow(glass, vec3(1.6)), pow(glass, vec3(3.4)) * 0.9, takes, share, RIM_OWN)) - by_night, 1.0);
+			float kept = RIM_KEEPS * (1.0 - LIGHT.a) * (1.0 - rim_share(takes, share));
+			LIGHT = vec4(to_canvas(rim_paint(to_display(lit), to_display(art), pow(glass, vec3(RIM_GOLD)), pow(glass, vec3(3.4)) * 0.9, takes, share, RIM_OWN)) - by_night, 1.0);
+			LIGHT = vec4(LIGHT.rgb / max(1.0 - kept, 0.001), 1.0 - kept);
 		}
 	}
 	// The lightning (PIX-545): its sky lights every edge that looks up, as

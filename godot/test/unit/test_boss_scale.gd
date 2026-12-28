@@ -262,3 +262,4 @@ func test_a_lamp_lights_what_stands_by_it_while_it_is_drawn_lit() -> void:
 	var energy: float = lamp.get_meta("energy")
 	king.drawing.burn(1.4)
 	assert_almost_eq(float(lamp.get_meta("energy")), energy * 1.4, 0.001, "higher in his second half")
+	assert_eq(king.drawing.limelight.get_meta("energy"), EnemyDrawing.LIMELIGHT_ENERGY, "the light on his body no higher: Rimefang's white back was a blank")

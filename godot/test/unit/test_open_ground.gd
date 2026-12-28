@@ -108,8 +108,9 @@ func test_small_things_grow_by_region_where_no_decor_does() -> void:
 		# The meadow and the grove round a lamp (PIX-323) are a few cells
 		# each, in flower on purpose; the reeds a line along a bank (PIX-390),
 		# the marram a line along a beach's edge (PIX-543), the fen's reeds
-		# a marsh patch's forty cells (PIX-571).
-		if tile not in ["meadow", "grove", "bank", "dune", "fen"]:
+		# a marsh patch's forty cells (PIX-571), its rim the drier ones of them,
+		# and a ruin's floor the woods are taking back.
+		if tile not in ["meadow", "grove", "bank", "dune", "fen", "fen_rim", "court"]:
 			# The mire's moss and puddles lie in its ground, as many again.
 			var stands := (grown - lying) * 100.0 / open
 			assert_between(stands, 6.0, 14.0, "%s: denser than the field's old 3%%, never a carpet" % tile)
@@ -169,15 +170,15 @@ func test_every_small_thing_is_drawn_whole_in_its_cell() -> void:
 			assert_has(GroundDetail.kinds(), kind, "%s's %s is drawn" % [tile, kind])
 	var seen := {}
 	for kind: String in GroundDetail.DRAWINGS:
-		var drawing: Array = GroundDetail.DRAWINGS[kind]
-		for line: String in drawing:
-			for ink in line:
-				assert_true(ink == "." or GroundDetail.INKS.has(ink), "%s's %s is one of the paintbox's" % [kind, ink])
-		for variant in GroundDetail.VARIANTS.size():
-			var spot: Vector2i = GroundDetail.VARIANTS[variant]
-			assert_lte(spot.y + drawing.size(), GroundDetail.TILE, "%s fits its cell at %s" % [kind, spot])
+		for drawing: Array in GroundDetail.DRAWINGS[kind]:
 			for line: String in drawing:
-				assert_lte(spot.x + line.length(), GroundDetail.TILE, "%s fits its cell at %s" % [kind, spot])
+				for ink in line:
+					assert_true(ink == "." or GroundDetail.INKS.has(ink), "%s's %s is one of the paintbox's" % [kind, ink])
+			for spot: Vector2i in GroundDetail.VARIANTS:
+				assert_lte(spot.y + drawing.size(), GroundDetail.TILE, "%s fits its cell at %s" % [kind, spot])
+				for line: String in drawing:
+					assert_lte(spot.x + line.length(), GroundDetail.TILE, "%s fits its cell at %s" % [kind, spot])
+		for variant in GroundDetail.VARIANTS.size():
 			var at := GroundDetail.coords(kind, variant)
 			assert_false(seen.has(at), "a tile of its own")
 			seen[at] = true

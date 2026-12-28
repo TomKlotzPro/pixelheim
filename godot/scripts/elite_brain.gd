@@ -37,6 +37,9 @@ const SPENT_LEAN := 0.14
 const CHARGE_ROOM := 2.0
 const CHARGE_STEP := 4.0
 const CHARGE_SHORT := 8.0
+## How far before a great foe's feet its weight comes down with a blow, in
+## pixels: where its paws and its blade are drawn landing.
+const WEIGHT := 26.0
 ## A drained hero's health rising over the foe that took it: a heal's green.
 const DRAINED := Color(0.5, 1, 0.6)
 
@@ -74,7 +77,7 @@ var _struck_at := -1.0
 var missed := false
 ## Marks of the cast told now still to be laid (a floor's second colour).
 var _later: Array[Tween] = []
-## The charge it tells now: how it runs (run_of) and where it is aimed.
+## The charge it tells now, how it runs (run_of); and where its move is aimed.
 var _run := {}
 var _aimed := Vector2.ZERO
 
@@ -169,9 +172,9 @@ func _try(move: Dictionary) -> bool:
 		return false
 	if String(move["move"]) == "howl" and _calling() >= int(move["max"]):
 		return false
+	_aimed = hero
 	if String(move["move"]) == "charge":
 		_run = run_of(move, at, hero, world.map)
-		_aimed = hero
 		if float(_run["far"]) < CHARGE_ROOM * TILE:
 			return false
 	# One it keeps up needs no raising.
@@ -364,11 +367,11 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 	if not is_instance_valid(enemy) or enemy.dying:
 		return
 	pending -= 1
+	var mid := Vector2.ZERO
+	for point in shape:
+		mid += point
+	mid /= shape.size()
 	if jump != "":
-		var mid := Vector2.ZERO
-		for point in shape:
-			mid += point
-		mid /= shape.size()
 		# A leap lands where it stops off the mark's middle (EnemyStance.edge_of,
 		# PIX-457: it landed on a hero who stood; deeper below them, EnemyStance.stop,
 		# PIX-463), or stays put when already nearer.
@@ -379,11 +382,15 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 			var hop := enemy.create_tween()
 			hop.tween_property(enemy, "global_position", land, 0.14 if jump == "lunge" else 0.22).set_trans(Tween.TRANS_QUAD)
 	if String(move["move"]) in ["boulder", "leap", "grasp", "rain", "trail", "ring"]:
-		var mid := Vector2.ZERO
-		for point in shape:
-			mid += point
-		world.fx.dust(mid / shape.size())
+		world.fx.dust(mid)
 		world.camera_rig.shake(2.5, 0.15)
+	elif enemy.boss_like and String(move["move"]) in ["cleave", "stamp", "lunge", "charge"]:
+		# A great foe's weight comes down before it, and the ground answers
+		# that way (off the dice).
+		var way := enemy.global_position.direction_to(_aimed)
+		for side: int in [-1, 1]:
+			world.fx.dust(enemy.global_position + way * WEIGHT + way.orthogonal() * side * 9.0)
+		world.camera_rig.shake(2.0, 0.12, way)
 	# Seen struck with the first of its marks; a blade swept, at each (PIX-693).
 	if move.has("swings"):
 		enemy.play("attack")

@@ -10,16 +10,19 @@ def afloat(paint, w, h, line, foot, cells, **facts):
         paint(c)
         ink(c)
         c.c, c.glow = move(c.c, 0, dip, -1), move(c.glow, 0, dip, -1)
-        c.c[line:] = c.glow[line:] = -1
-        on = np.nonzero(c.a[line - 1])[0]
-        x = int(on.min()) - 2 - dip
-        while x < on.max() + 2:                               # it breaks white where it meets the hull, here and there
-            n = int(g.integers(2, 8))
-            up = line - int(n < 5 or x < on.min() or x + n > on.max())  # a short run climbs it, and at its two ends
-            c.rect(x, up, min(x + n, int(on.max()) + 2), up, C('water', 5 if n > 3 else 4))
-            if n > 4:
-                c.rect(x + 2, line + 1, x + n - 1 - dip, line + 1, C('water', 3))
-            x += n + int(g.integers(2, 5))
+        along = np.arange(w)                                  # the water climbs it and falls back, as bent as the swell
+        laps = np.clip(line - np.round(1 + np.sin(along / 6.5 + 2.4 * dip) + .5 * np.sin(along / 2.7 + dip)), line - 2, line).astype(int)
+        under = np.arange(h)[:, None] >= laps
+        c.c[under] = c.glow[under] = -1
+        on = np.nonzero(c.a[line - 4])[0]
+        x, end = int(on.min()) - 2 - dip, int(on.max()) + 2
+        while x < end:                                        # it breaks white where it meets the hull, here and there
+            n = int(g.integers(2, 11))
+            for i in range(x, min(x + n, end)):
+                c.dot(i, laps[i], C('water', 5 if n > 4 and x < i < x + n - 1 else 4))
+                if n > 5 and x + 1 < i < x + n - 1 - dip:
+                    c.dot(i, laps[i] + 1, C('water', 3))
+            x += n + int(g.integers(3, 9))
         cels.append(c)
     return stand(cels, foot, cells, water=[foot, line], **facts)
 

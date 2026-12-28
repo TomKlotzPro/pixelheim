@@ -7,12 +7,15 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - A map's tile says which ground a cell is (`WorldTiles.GROUND_TILES`, `PunyTerrain.GROUND`: a new tile goes in both). The shader paints it from `ground.py`'s sheets and masks a cell a texel (`KeptGround`): to change grass or paving, change `ground.py`.
 - **A paved street** is an area in `assets/data/streets.json`: `rect`, `ground`, `from` (the look by the town's age). Its looks are `Streets.LOOKS`, in the order of `LOOKS` in `ground.py`: `test_meadow` and `test_streets` hold both.
 - Keep a row of grass between a street and the water: paving fills its whole cell and would lie on it (`test_streets`).
+- Along open land (`Streets.FRAYED_BY`) a paving is lost stone by stone, the last joints grown over, great flags from the second row too (`stone_gone`); by a house's foot its stones are cut to fit.
+- Two lands meet on the line `tone_bent` draws: slow bends, then bays a cell long (`EDGE_BAYS`). A road out of the snow thaws in tongues (`road_frayed`).
 - The tint mask's alpha is a kind (`KIND_TONE`, `KIND_MIRE`, `KIND_FRINGE`), never a strength: no filter, no blend.
 - A shader reads eight pictures of ours at most, or the browser draws no ground at all (`test_everything_loads`). So the ground's plans share one sheet (`GroundPlans`): add to it rather than bring a ninth.
 - A new flat layer beside the ground's takes `light_mask |= Lights.FLOOR`, or shadows and a boss's glow skip it. Its shader includes `light_pool.gdshaderinc` before the relief, so a lamp pools on it as on the land.
 - What stops the hero is the water's cells, so a bank bends inside them, never out over the land. Burnt land and snow never end on a straight line of more than three cells (`test_ash_land`, `test_woods`).
 - Trails worn in the grass are laid by hand in `Meadow.TRAILS`; how tall the grass stands beside a tile is in `Meadow.PUSH`.
 - Which rock is burnt is `AshLand.burnt`'s to work out, never painted in the map.
+- The ash lies in the snow's own drifts, smaller (`ash_at`), quiet between them. What is drawn on it is dealt in squares from `ground.py`: long cracks (`cracks`), what the fire left, in groups (`left`). West of the Reach's line (`ash_of`) it is Blackiron's: its own inks, and what miners left (`worked`). Lit from the upper left, so never mirrored.
 - A map that lies under snow is in `PunyTerrain.SNOWFIELDS`.
 - The snow's drifts are the alpha of `land_shapes` (`snowdrifts` in `ground.py`), never under 1/8: Godot's import repaints the colours under a fainter alpha. Who crossed it is `crossed`, straw and twigs are `wintered` in `nature.py`.
 - A road is `road_at` in `road_shape.gdshaderinc`. How each cell of it is worn is in its mask (`RoadShape._tread`): trodden pale, ruts where carts pass, grass between the wheels in open country. It is worn along itself (`RUNS_DOWN`), or the land's level strokes lie across it in ruled bands.
@@ -27,8 +30,10 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 ## Woods and what grows
 
 - `Woods.LOOKS` lists the trees of each kind of wood, `Woods.REGIONS` which grow where. `Scatter.SCATTER` is the field's decor, `Scatter.DETAIL` the small things in the grass.
+- Only what stands in the water is drawn wet: a reed has a `_wet` picture for a bank's spots (`GroundDetail.in_water`), and a tree has no waterline of its own.
 - To add a tree: draw it in `trees.py`, run `nature.py`, name it in a look. Its json says `sway`, `lies` or `wade`.
 - Everything is dealt by a hash of its cell, never by the game's dice, so a map is the same at each visit and beside its neighbour.
+- Under a ridge's woods the crown layer is only the dark floor. Its edge is the shader's, not its tiles': `wood_edge` says how far in a pixel is and how it looks at the light, `wood_leaf` lays whole leaves along it, `wood_floor` inks it (the `underwood` ramp).
 - Forests are walked through. Nothing grows over what must be seen: a new kind of thing standing in the open adds its cells to `MapView.bare`.
 
 ## Weather and water
@@ -36,7 +41,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS` (in `DRAWN` too if the pass over the screen draws it), its mood, its particles, then `test_weather`.
 - Showers and storms come from the world's clock: nothing is saved and nothing rolls dice.
 - The rain's drops and colour are the air's pass (`atmosphere.gdshader`), its light `Weather.RAIN_LIGHT` and `STORM_LIGHT`. It darkens to teal and keeps its colours: a grey veil turns every green to mud.
-- The clouds are one drawn sheet (`clouds.py`: how far each texel lies from a rim). By day it is their shadows, by night, wider, what the moon doesn't light (`NIGHT_WIDER`).
+- The clouds are one drawn sheet (`clouds.py`: how far each texel lies from a rim). By day it is their shadows, by night, wider, what the moon doesn't light (`NIGHT_WIDER`). Keep them broad: a small one reads as a see-through disc on a roof.
 - The moon and its shadows are `DayNight.moon_cast` and `moonlit.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
 - **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
 - Where rain wets the ground and gathers is `PuddlesLayer`: behind a house too, whose lawn shows past the slope of its roof. What may be waded is `MapData.shallows`, drawn by `Wading`.
@@ -48,14 +53,17 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - The dark and every light are the `LightRig`'s. A light is `Lights.make(at, radius, color, energy, flicker)`, added to the view's `props`: it burns as the dark comes, by itself.
 - The colour of an hour or a place is in `Lights` (`DAY_LIGHT`, `NIGHT`, `INDOOR_NIGHT`, `UNDERGROUND`): change it there, never in a shader.
-- **A lamp shows a thing's own colour**: under the night's sky lights mix, by day they add (`LightRig.blend`). So every shader of the world ends its `light()` in `LAMP_SHOWS`; one with no form to round includes `plain_light.gdshaderinc` (`test_relief`).
+- **A lamp shows a thing's own colour**: every light mixes (`Lights.make`), and `LAMP_SHOWS` says how two meet: in a room, a cave, by day they add up, to a point (`LAMP_ROOM`); under the night's sky they don't. So every shader of the world ends its `light()` in it; one with no form to round includes `plain_light.gdshaderinc` (`test_relief`).
+- **A figure never burns out** (`FIGURE`, `fighter.gdshader`): by any number of lamps, anywhere, it comes as near its own day as they are, as warm as the flame, and every tone it is drawn in stays. Its outline is kept for the rims.
+- By night skin is neither fur nor slate but a dusty rose (`LIFT_SKIN` in `moonlit.gdshaderinc`).
+- On snow a lamp lies gold (`LAMP_ON_SNOW`): what is white takes the flame's colour, having none to give back. A room's open door throws the same pool on its yard (`SPILL_DOOR`), and the dusk over the yard gives way in it.
 - Warm light is amber, never pink: `Lights.AMBER` by dusk, and a glow that keeps its hue as it clears the screen (`bloom.gdshader`).
 - Its size is `Lights.reach`, never `texture_scale`: the ground's shader reads the reach from it.
 - **Fifteen lights at most on one canvas item** (`Lights.PER_ITEM`); one more stops in a straight edge on the ground. Tiles are drawn in blocks of 8x8 cells for that, and `test_night_light` counts every map, the town at every age.
 - So prefer, in this order: a flame with a halo and no light (`PropsLayer.burn`), a glow that is only a picture (`Lights.glow_texture`, as before a tent), one light for close lamps (`Lamps.lit_among`), a light of its own.
 - What shines wears `Lights.unshaded()` or `Lights.glow()`, on a `_lit` picture over the day's.
 - To be lit at dusk, add it to a list of the `MapView`: `night_glows` at nightfall, `hut_glows` at its own minute (give it a `cell` meta). Its light goes with it: `set_meta("light", light)`.
-- A street lamp's look is in `LampArt.LOOKS`, chosen by `PropsLayer.look_of`.
+- A street lamp's look is in `LampArt.LOOKS`, chosen by `PropsLayer.look_of`; what it hangs from, by map and row, in `LampArt.ARMS`.
 - The hero has a light only while carrying a lantern (`Lights.LANTERNS`).
 - After a change to the ground, the night or `fighter.gdshader`, compare a foe and its tell before and after, by day and by night: they must read at least as well.
 
@@ -69,7 +77,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - By night the three lamps nearest the hero cast (`NightShadows`, off by default in Options), on the floor alone. Occluders come from what stands: place none by hand.
 - A flame less than a cell from something's foot casts nothing (`NightShadows.AGAINST`): the shadow would be a hard wedge.
 - A `DirectionalLight2D` that casts darkens what stands too, whatever its masks. The lightning casts from a far `PointLight2D`.
-- Every figure has its oval under the feet (`EnemyDrawing.ground_shadow`).
+- Every figure has its oval under the feet (`EnemyDrawing.ground_shadow`), in the land's one shade (`SHADE` in `sky_shade.gdshaderinc`).
 
 ## Rim light and relief
 

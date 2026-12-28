@@ -3193,6 +3193,10 @@ msgid "At the Bench"
 msgstr "À l'établi"
 
 #: assets/data/changelog.json
+msgid "At the Town Hall, the page of projects shows the village itself, painted at each of its five ages"
+msgstr "À la mairie, la page des chantiers montre le village lui-même, peint à chacun de ses cinq âges"
+
+#: assets/data/changelog.json
 msgid "At the forge the card shows what tempering makes before you pay, and Hilda's tabs keep off the panel's corner"
 msgstr "À la forge, la fiche montre ce que donne la trempe avant que vous payiez, et les onglets de Hilda évitent le coin du panneau"
 
@@ -3463,6 +3467,10 @@ msgstr "À la lueur des lampes"
 #: assets/data/changelog.json
 msgid "By Our Own Hand"
 msgstr "De notre main"
+
+#: assets/data/changelog.json
+msgid "By lamp or by torch, faces keep their own colours and snow turns to gold. The land has more to tell too: ash in drifts with embers in its cracks, the red earth of Blackiron, old paving that loses its stones to the grass"
+msgstr "À la lampe ou à la torche, les visages gardent leurs couleurs et la neige se dore. La terre aussi en dit plus : la cendre en congères où couve la braise, le sol rouge de Fernoir, de vieux pavés que l'herbe reprend un à un"
 
 #: assets/data/changelog.json
 msgid "By the Hearth"
@@ -4295,6 +4303,10 @@ msgstr "Vérifié : chaque rôle peut terminer le jeu"
 #: assets/data/changelog.json
 msgid "Every roof has a chimney that smokes, the Frostgate's roofs are under snow, and barrels and crates outdoors are back to a sensible size"
 msgstr "Chaque toit a sa cheminée qui fume, les toits de la Porte-Givre sont sous la neige, et les tonneaux et caisses dehors retrouvent une taille raisonnable"
+
+#: assets/data/changelog.json
+msgid "Every room is lived in: goods to the rafters at Odo's, a workbench at the forge, an armchair pulled up to the fire at home"
+msgstr "Chaque pièce est habitée : des marchandises jusqu'aux poutres chez Odo, un établi à la forge, un fauteuil tiré près du feu à la maison"
 
 #: assets/data/changelog.json
 msgid "Every save is checked before it replaces the last one, which is kept as a backup; if a save is ever damaged, your hero comes back from it and the game tells you"
@@ -6525,6 +6537,10 @@ msgid "Out of the Way"
 msgstr "Place nette"
 
 #: assets/data/changelog.json
+msgid "Outdoors, the arrow leads you by the road and over the bridge, no longer straight at the river"
+msgstr "Dehors, la flèche vous mène par la route et par le pont, et non plus droit dans la rivière"
+
+#: assets/data/changelog.json
 msgid "Outside the walls, the Reach's farmland grows with the town: a plot trampled bare in the Ashes, rows sprouting under a scarecrow at the Hamlet, wheat, a fenced sheep pasture and lamps along the north road at the Village, an orchard and a farmstead with its hay, cart and well under the south wall at the Town, and ripe crops and grazing cows at the City"
 msgstr "Hors des murs, les terres de la Marche grandissent avec la ville : un champ piétiné dans les Cendres, des rangs qui pointent sous un épouvantail au Hameau, du blé, un pré à moutons clos et des lanternes le long de la route du nord au Village, un verger et une ferme avec son foin, sa charrette et son puits sous le rempart sud au Bourg, et à la Cité des récoltes mûres et des vaches au pré"
 
@@ -7487,6 +7503,10 @@ msgstr "Certains camps de jour dorment la nuit près de leur torche allumée, un
 #: assets/data/changelog.json
 msgid "Somebody's Boots"
 msgstr "Les bottes de quelqu'un"
+
+#: assets/data/changelog.json
+msgid "Something wrong? \"Report a problem\", in the pause menu, copies a note to send to whoever gave you the game"
+msgstr "Un souci ? « Signaler un problème », dans le menu de pause, copie un mot à envoyer à qui vous a donné le jeu"
 
 #: assets/data/changelog.json
 msgid "Songs of the Reach"
@@ -8829,6 +8849,10 @@ msgid "The gold in the deepest vault is the colour of gold again. It had been lo
 msgstr "L'or du caveau le plus profond a retrouvé la couleur de l'or. Il tirait un peu sur le citron"
 
 #: assets/data/changelog.json
+msgid "The great foes are drawn again: faces that mean it, steps that grip the ground, blows that land with all their weight. The others look at you from under a hood or a brow, and every pack of wolves has its leader"
+msgstr "Les grands ennemis sont redessinés : des visages qui ne plaisantent pas, des pas qui tiennent au sol, des coups qui tombent de tout leur poids. Les autres vous regardent de sous un capuchon ou une visière, et chaque meute de loups a son chef"
+
+#: assets/data/changelog.json
 msgid "The great foes are drawn anew at their full size, and at half their health their own cave joins in: the tide comes up, the ice splits, an ore cart breaks loose, an old watch answers its bell. One of them only ever wanted a light"
 msgstr "Les grands ennemis sont redessinés à leur vraie taille, et à la moitié de leur vie leur propre caverne s'en mêle : la marée monte, la glace se fend, un wagonnet se détache, une vieille garde répond à sa cloche. L'un d'eux ne voulait qu'un peu de lumière"
 
@@ -10023,6 +10047,10 @@ msgstr "Ligne vagabonde"
 #: assets/data/changelog.json
 msgid "Wanted"
 msgstr "Avis de recherche"
+
+#: assets/data/changelog.json
+msgid "Warm Hearths, Grim Faces"
+msgstr "Foyers chauds, mines sombres"
 
 #: assets/data/changelog.json
 msgid "Watch bells in the Greyhold Cellars: the garrison is fifty years dead and still falls in. Ring one and a guard leaves the door it kept; ring three in the right order and a cell opens"
@@ -24941,6 +24969,10 @@ msgid "reset"
 msgstr "rétablir"
 
 #: scripts/pause_screen.gd
+msgid "Copied. Paste it in a message to whoever gave you the game, and say what happened."
+msgstr "C'est copié. Collez-le dans un message à qui vous a donné le jeu, et dites ce qui s'est passé."
+
+#: scripts/pause_screen.gd
 msgid "Paused"
 msgstr "Pause"
 
@@ -24951,6 +24983,10 @@ msgstr "La progression est sauvegardée automatiquement."
 #: scripts/pause_screen.gd
 msgid "Quit to title"
 msgstr "Retour au titre"
+
+#: scripts/pause_screen.gd
+msgid "Report a problem"
+msgstr "Signaler un problème"
 
 #: scripts/pause_screen.gd
 msgid "Resume"
@@ -24987,6 +25023,10 @@ msgstr "Aucun ennemi à portée pour %s."
 #: scripts/player_skills.gd
 msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
+
+#: scripts/problem_note.gd
+msgid "What happened:"
+msgstr "Ce qui s'est passé :"
 
 #: scripts/rankup_screen.gd
 msgid "+%d max %s"

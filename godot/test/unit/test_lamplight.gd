@@ -358,3 +358,14 @@ func _burning(view: MapView) -> int:
 ## Every piece drawn over another: what shines of it.
 func _glows(view: MapView) -> Array:
 	return view.actors.find_children("*", "Node2D", true, false) + view.props.find_children("*", "Node2D", true, false)
+
+
+## A row of LampArt.ARMS with no lamp in it any more hangs nothing.
+func test_every_arm_holds_a_lamp() -> void:
+	for id: String in LampArt.ARMS:
+		var grid := MapData.load_by_id(id).grid
+		var rows := grid.keys().filter(func(cell: Vector2i) -> bool: return grid[cell] == "lamp").map(func(cell: Vector2i) -> int: return cell.y)
+		for row: int in LampArt.ARMS[id]:
+			assert_has(rows, row, "%s: a lamp stands in row %d" % [id, row])
+			for side: String in ["", "_left"]:
+				assert_has(LampArt.LOOKS, LampArt.ARMS[id][row] + side, "%s, drawn both ways" % LampArt.ARMS[id][row])

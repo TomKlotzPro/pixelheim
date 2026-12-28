@@ -51,9 +51,15 @@ const DETAIL := {
 	# Reach's own marsh region): forty cells must read as marsh with no mire
 	# round them, so reeds and sedge stand thick in it.
 	"fen": [60, ["reeds", "sedge", "puddle", "reeds", "moss", "sedge", "roots"]],
-	# The Ash (PIX-308): burnt tufts, charcoal, pale stones of ash, and
-	# cinders that glow (MapView lays them on a layer of their own).
-	"ash": [11, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders", "cinders"]],
+	# Its last cells are drawn as grass (region_tint's mire_patches).
+	"fen_rim": [34, ["sedge", "reeds", "sedge", "sedge"]],
+	# An old court's floor under the sky (Ruins), the woods coming back up
+	# between its stones.
+	"court": [26, ["tuft_small", "rootlet", "clover", "moss", "tuft", "rootlet", "flowers_white"]],
+	# The Ash (PIX-308): burnt tufts, charcoal, pale stones, and cinders that
+	# glow (MapView lays them on a layer of their own). Few, as what lies there
+	# in groups is the ground's own (tools/hand/ground.py).
+	"ash": [6, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders"]],
 	# The ash healed round a lamp (PIX-323, Lamps.LOOKS): the bare earth's
 	# first shoots; then, denser than any field on purpose, a few cells of
 	# meadow in flower and a grove of saplings by the lamp.
@@ -95,6 +101,8 @@ const BY_WOODS := 2
 
 ## The Reach's region whose marsh lies in patches (DETAIL's `fen`).
 const FEN_REGION := "marsh"
+## The regions whose floors lie open to the sky (Ruins).
+const RUINED := ["deepwood", "mire"]
 ## The land a bank of reeds grows by: grass, and the mire (PIX-401).
 const BANKS := ["grass", "marsh"]
 ## The ground marram creeps onto the sand from (`dune`), on any of the
@@ -166,10 +174,12 @@ static func detail(grid: Dictionary, cell: Vector2i, region := "") -> String:
 		tile = "bank"
 	elif _dune(grid, cell):
 		tile = "dune"
+	elif tile == "floor" and region in RUINED:
+		tile = "court"
 	if not DETAIL.has(tile) or _kind(grid, cell) >= 0:
 		return ""
 	if tile == "marsh" and region == FEN_REGION:
-		tile = "fen"
+		tile = "fen" if [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].all(func(step: Vector2i) -> bool: return grid.get(cell + step, "") == "marsh") else "fen_rim"
 	if tile == "grass" and PunyTerrain.REGION_GRASS.has(region):
 		tile = PunyTerrain.REGION_GRASS[region]
 	var h := _detail_hash(cell)

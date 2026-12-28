@@ -149,7 +149,7 @@ def ruin_wall(kind):
     elif kind == 2:                                           # knee high, and a seat for whoever passes
         m = broken(c, 8, 39, ((8, 24), (16, 30), (26, 24), (33, 30)), g, 7)
         crust(c, m, 14, 39, 3, 6); ivy(c, [(10, 28, 3, 12), (10, 36, 2.6, 10)], 8)
-        c.map(28, 17, ['..w.', '.wyw', '..w.', '..g.', '.gg.', '..g.', '..g.'], {'w': C(P, 5), 'y': C('flame', 3), 'g': C(LEAF, 4)})
+        c.map(28, 18, ['.ww.', 'wyyw', '.ww.', '..g.', '.gg.', '..g.'], {'w': C(P, 5), 'y': C('flame', 3), 'g': C(LEAF, 4)})
         foot = 24
     elif kind == 3:                                           # a niche: the king who stood in it has gone, a thrush has not
         m = broken(c, 8, 25, ((8, 10), (20, 16)), g, 11)
@@ -158,11 +158,24 @@ def ruin_wall(kind):
         c.map(12, 26, ['.tt...', 'ktttt.', '.wwtTt', '.wwTT.', 'hhhhhh'], {'t': C(T, 3), 'T': C(T, 1), 'k': INK, 'w': C(P, 4), 'h': C('thatch', 3)})
         carving(c, m, 34); crust(c, m, 8, 24, 3, 4); ivy(c, [(23, 20, 2.4, 10), (24, 28, 2.6, 12), (23, 37, 2.8, 12)], 9)
         foot = 17
+    elif kind == 5:                                           # come down in a heap, and a root has it now
+        for x0, x1, y, lean in ((12, 24, 29, 2), (23, 36, 31, -2), (32, 41, 36, 1), (6, 14, 36, -1), (17, 28, 37, 1)):
+            q = Cel(c.w, c.h)
+            m = lump(q, [(x0, g), (x0, y + 3 + lean), (x0 + 3, y + max(lean, 0)), (x1 - 3, y - min(lean, 0)), (x1, y + 3 - lean), (x1, g)], ((x0 + x1) / 2 - 1, y + 4), S, 3, seed=x0)
+            if y < 34:
+                crust(q, m, x0, x1, 3, x0)
+            ink(q); c.put(q, 0, 0)
+        way = [(41, g), (39, 35), (34, 32), (28, 34), (25, 31), (19, 32), (15, 37), (9, 39), (5, g)]
+        for (ax, ay), (bx, by) in zip(way, way[1:]):
+            for d, tone in ((-1, 4), (0, 2), (1, 1)):
+                c.line(ax, ay + d, bx, by + d, C(T, tone))
+        c.line(26, 32, 28, g, C(T, 2)); c.line(27, 32, 29, g, C(T, 1))
+        foot = 24
     else:                                                     # what is left of what was left
         m = broken(c, 8, 41, ((8, 36), (15, 30), (24, 36), (36, 60)), g, 13)
         lump(c, [(33, g), (33, 36), (38, 33), (43, 36), (43, g)], (37, 37), S, 3.4, seed=1); crust(c, m, 12, 30, 3, 6)
-        for x in (12, 27, 31):
-            c.map(x, 28 if x == 12 else 31, ['.r.', 'rkr', '.r.', '.g.', '.g.'], {'r': C('red', 3), 'k': INK, 'g': C(LEAF, 3)})
+        for x in (12, 29):
+            c.map(x, 28 if x == 12 else 31, ['r.r', 'rrr', 'RrR', '.g.', '.g.'], {'r': C('red', 3), 'R': C('red', 2), 'g': C(LEAF, 3)})
         foot = 25.5
     for k, x in enumerate(range(5, int(foot * 2 - 8), 9)):
         tuft(c, x, g, k + kind * 5)
@@ -271,7 +284,7 @@ def pieces():
         ship, anchor, buoy, forge_stack, slag, brazier, ballista, tent_mess,
         sledge, snowman, ice_block, cairn, ski_rack, fur_rack, milestone, shrine_road, campfire, logs_seat, kite_tree, scarecrow_reach, ruin_arch, standing_stone, wreck_cart)}
     out.update(campfire_out=campfire(True), standard_red=banner('wine', 2), standard_grey=banner('slate', 2, True), ruin_pillar_1=ruin_pillar(), ruin_pillar_2=ruin_pillar(True))
-    out.update({'ruin_wall_%d' % k: ruin_wall(k) for k in (1, 2, 3, 4)})
+    out.update({'ruin_wall_%d' % k: ruin_wall(k) for k in (1, 2, 3, 4, 5)})
     out.update(mined())
     return out
 

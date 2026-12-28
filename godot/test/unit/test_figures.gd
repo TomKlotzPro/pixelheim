@@ -42,6 +42,15 @@ func test_every_species_has_a_sheet() -> void:
 		_assert_walks_everywhere(Figures.monster(id), id)
 
 
+## A pack isn't one wolf drawn three times: two coats by turns, and a leader.
+func test_a_packs_wolves_are_told_apart() -> void:
+	for kind: String in ["wolf", "frost_wolf"]:
+		assert_eq(Figures.fighter({"id": kind, "coat": 2}), Figures.monster(kind))
+		assert_eq(Figures.fighter({"id": kind, "coat": 3})["sheet"], "beasts/%s_second" % kind)
+		assert_eq(Figures.fighter({"id": kind, "coat": 3, "elite": true})["sheet"], "beasts/%s_leader" % kind)
+	assert_eq(Figures.fighter({"id": "orc", "coat": 1, "elite": true}), Figures.monster("orc"), "a kind of one look keeps it")
+
+
 func test_pick_falls_back_to_what_the_sheet_draws() -> void:
 	var slime := Figures.frames(Figures.monster("slime"))
 	assert_eq(Figures.pick(slime, "attack", "left"), "attack_left", "a beast strikes to either side")
@@ -233,7 +242,8 @@ func test_the_swipe_shows_as_the_blow_lands() -> void:
 				continue
 			var blow := "attack_" + dir
 			var long := range(frames.get_frame_count(blow)).reduce(func(sum: float, i: int) -> float: return sum + frames.get_frame_duration(blow, i), 0.0) as float
-			assert_almost_eq(long / frames.get_animation_speed(blow), 0.3, 0.001, "%s %s: as long as ever" % [id, blow])
+			# A great one's weight stays on what it struck a moment more.
+			assert_almost_eq(long / frames.get_animation_speed(blow), FigureArt.FALLS_S if id == "dragon" else 0.3, 0.001, "%s %s: as long as ever" % [id, blow])
 		if id in swing:
 			var foot := _foot(spec)
 			var lands := _reach(frames.get_frame_texture("attack_right", 0).get_image(), foot).x
@@ -286,3 +296,13 @@ func test_the_dog_and_cat_match_the_farm_animals() -> void:
 			for i in frames.get_frame_count(anim):
 				var image := frames.get_frame_texture(anim, i).get_image()
 				assert_true(Rect2i(Vector2i.ZERO, image.get_size()).encloses(image.get_used_rect().grow(1)), "%s %s frame %d: room round it" % [id, anim, i])
+
+
+## An elite is warmer than its kind, but a leader drawn as one keeps its own
+## colours: tinted, the white wolves' was beige.
+func test_a_leader_keeps_its_own_colours() -> void:
+	for kind: String in ["orc", "frost_wolf"]:
+		var foe := Enemy.new()
+		foe.fighter = Bestiary.spawn(kind, true)
+		add_child_autofree(foe)
+		assert_eq(foe.sprite.self_modulate, Enemy.ELITE_TINT if kind == "orc" else Color.WHITE, kind)

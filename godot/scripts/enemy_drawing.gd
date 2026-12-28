@@ -43,20 +43,19 @@ const SMALL_CLEAR := 2.0
 ## sizes itself (the Night of Bells' Fafnyr, towering over the square).
 const BAR_WIDTH := 16.0
 const LONG_BAR_WIDTH := 28.0
-## A boss's weight besides its size (PIX-314): its shadow on the ground,
-## how dark; and a glow of its own colour on the floor round its feet in the
-## dark: a light that lights the floor alone (Lights.FLOOR), so nothing
-## standing in it is tinted, reaching this far past its body either side
+## A boss's weight besides its size (PIX-314): a glow of its own colour on the
+## floor round its feet in the dark: a light that lights the floor alone
+## (Lights.FLOOR), so nothing standing in it is tinted, reaching this far past
+## its body either side
 ## (half as far before and behind it), in this many steps of whole pixels
 ## (as a wall torch's glow), how strong at full dark, and how near white.
-const SHADOW_ALPHA := 0.3
 const AURA_PAST := 12
 const AURA_STEPS := 8
 const AURA_ENERGY := 0.5
 const AURA_WHITE := 0.15
 ## How brightly a boss's own light falls on its body when it's darkest, and
 ## how far past its sheet's cell: its middle no brighter than its head.
-const LIMELIGHT_ENERGY := 0.6
+const LIMELIGHT_ENERGY := 0.8
 const LIMELIGHT_REACH := 1.6
 const SHINE_SHADER := preload("res://shaders/fighter_lit.gdshader")
 ## The lamp a boss carries, or the fire in its ribs, by the word its picture
@@ -114,12 +113,16 @@ var number := 0
 static var _numbered := 0
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
 var shadow: Sprite2D
+## How far beside its feet its shadow lies as it faces right (turned): a great
+## beast is drawn behind them, its head where it fights.
+var _under := 0.0
 var aura: PointLight2D
 var limelight: PointLight2D
 var lamp: PointLight2D
 ## How high its own fires burn: more in its second half (burn).
 var burning := 1.0
 static var _shadows := {}
+static var _foot_shade: ShaderMaterial
 static var _auras := {}
 
 
@@ -131,6 +134,7 @@ func _init(of: Enemy) -> void:
 ## the sprite is added, so it draws under it), a boss's glow with it.
 func lay_shadow() -> void:
 	shadow = ground_shadow(foe.sprite, 1.0, foe.rest_at.y)
+	_under = shadow.position.x
 	foe.add_child(shadow)
 	if foe.boss_like:
 		_weigh()
@@ -598,14 +602,14 @@ func _carry_lamp() -> void:
 
 
 ## Its second half (a named one's act, each of Fafnyr's phases): what shines
-## of it and its own light burn `higher` than at first.
+## of it and its glow on the floor burn `higher` than at first. The light on its
+## body stays: any more, and a white coat is a blank.
 func burn(higher: float) -> void:
 	burning = higher
 	if shine != null:
 		shine.modulate = Color(higher, higher, higher, shine.modulate.a)
 	if aura != null:
 		aura.set_meta("energy", AURA_ENERGY * higher)
-		limelight.set_meta("energy", LIMELIGHT_ENERGY * higher)
 	if lamp != null:
 		_carry_lamp()
 
@@ -630,8 +634,12 @@ static func aura_texture(reach: int) -> Texture2D:
 	return _auras[reach]
 
 
+## How much of the land's shade lies under whoever stands there.
+const SHADOW_ALPHA := 0.85
+
+
 ## A contact shadow `wide` art pixels across: an oval a quarter as tall (two
-## pixels at least, even), dark and see-through, its edge on whole pixels.
+## pixels at least, even), its edge on whole pixels.
 static func shadow_texture(wide: int) -> Texture2D:
 	if _shadows.has(wide):
 		return _shadows[wide]
@@ -645,6 +653,14 @@ static func shadow_texture(wide: int) -> Texture2D:
 				image.set_pixel(x, y, Color(0, 0, 0, SHADOW_ALPHA))
 	_shadows[wide] = ImageTexture.create_from_image(image)
 	return _shadows[wide]
+
+
+## What lays such a shadow in the land's own shade, one for them all.
+static func foot_shade() -> ShaderMaterial:
+	if _foot_shade == null:
+		_foot_shade = ShaderMaterial.new()
+		_foot_shade.shader = preload("res://shaders/foot_shade.gdshader")
+	return _foot_shade
 
 
 ## A figure's shadow on the ground (PIX-314; PIX-441: the hero, villagers and
@@ -665,6 +681,7 @@ static func ground_shadow(sprite: AnimatedSprite2D, size: float, rest_y: float) 
 	# near paw comes down lower than its ground line.
 	stands.position.y = maxi(stands.position.y, ink.end.y)
 	shadow.texture = shadow_texture(stands.size.x + stands.size.x % 2)
+	shadow.material = foot_shade()
 	shadow.scale = Vector2.ONE * size
 	shadow.z_as_relative = false
 	var tall := shadow.texture.get_height()
@@ -774,6 +791,9 @@ func head_foot() -> float:
 ## chase or the flight; a boss's words too, whose head stands up to twenty
 ## pixels higher from behind.
 func turned() -> void:
+	shadow.position.x = -_under if foe.sprite.animation.ends_with("_left") else _under
+	if aura != null:
+		aura.position.x = shadow.position.x
 	var head: float = _crowns.get("up" if "_up" in foe.sprite.animation else "down", crown)
 	if head != crown:
 		crown = head

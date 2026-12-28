@@ -18,7 +18,7 @@ const TILE := MapView.TILE
 const FLAP := 1.5
 ## Whose tent each kind that camps pitches. Any other is a beast (a slime, a
 ## wolf, a crab, a wyvern) or a golem, which pitches none: it squats in one
-## a traveller left, under snow on the SNOWY maps.
+## a traveller left, under snow in the Frostgate.
 const SLEEPERS := {
 	"goblin": "goblin", "goblin_digger": "goblin_mine", "goblin_spear": "goblin_mine", "orc": "orc", "troll": "troll",
 	"skeleton": "grave", "ghost": "grave",
@@ -26,7 +26,7 @@ const SLEEPERS := {
 	"turncoat": "bandit", "turncoat_bowman": "bandit", "cutthroat": "bandit",
 	"yeti": "yeti", "wendigo": "yeti",
 }
-const SNOWY := ["frostgate", "mountain_road"]
+const SNOWY := "frostgate"
 ## How much of its night's light shows: whole, the desktop's bloom burnt the
 ## inside of Sela's to white, her pots with it.
 const LIT := Color(0.88, 0.88, 0.88)
@@ -58,7 +58,7 @@ static func corner(name: String) -> Vector2:
 
 ## The tent a pack of `species` sleeps in on map `map_id`.
 static func of(species: String, map_id: String) -> String:
-	return SLEEPERS.get(species, "traveller_snow" if map_id in SNOWY else "traveller")
+	return SLEEPERS.get(species, "traveller_snow" if map_id == SNOWY else "traveller")
 
 
 ## `name`'s tent on `cell` and the one east of it, hung on `root` (on its

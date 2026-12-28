@@ -172,7 +172,7 @@
         "mapId": "town_inn",
         "x": 10,
         "y": 4,
-        "face": "up",
+        "face": "left",
         "needs": "the_inn",
         "lines": ["Somebody has to lean on the bar. The wall outside has the night off."]
       },

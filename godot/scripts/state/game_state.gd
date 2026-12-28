@@ -172,6 +172,7 @@ func _ready() -> void:
 	# The autosave runs under open screens too (PIX-200): a shop or the pack
 	# holds the world still, not the saving.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	OS.add_logger(ProblemNote.new())
 	_watch_the_page()
 	# A harness run whose world can't load fails rather than idling (PIX-372).
 	if HarnessFlags.given().has("--screenshot"):

@@ -55,6 +55,16 @@ func _key(action: StringName) -> void:
 	get_viewport().push_input(event)
 
 
+## The card is in the middle of the screen once it has risen (it was put back
+## where it stood before its words were laid out, forty pixels low).
+func test_the_card_stands_in_the_middle() -> void:
+	GameState.settings.reduce_motion = false
+	var menu := _pause() as PauseScreen
+	await get_tree().create_timer(0.4).timeout
+	assert_gt(menu.card.size.y, 340.0, "the words made it taller than it started")
+	assert_almost_eq(menu.card.get_rect().get_center().y, 360.0, 1.0)
+
+
 ## PIX-543: the card's last line read as standing on the frame's foot. It
 ## keeps the frame's padding and FOOT more under it.
 func test_the_cards_last_line_stands_clear_of_its_foot() -> void:
@@ -136,6 +146,28 @@ func test_playing_the_hero_in_hand_from_its_saves_resumes() -> void:
 	var saves := _over(menu)
 	saves.on_play_current.call()
 	assert_true(menu.is_queued_for_deletion(), "Continue on the hero in hand is Resume")
+
+
+## The note a player pastes to us: the version, the last errors once each and
+## no warnings, and at its end the hero as they stand, whom Saves takes from
+## the whole of it, a chat's line breaks and all.
+func test_a_problem_reported_is_a_note_that_brings_the_moment_back() -> void:
+	var menu := _pause() as PauseScreen
+	menu._take(3)
+	assert_eq(menu.options[menu.selected]["label"], "Report a problem")
+	assert_eq(menu.footer.text, Text.t("Copied. Paste it in a message to whoever gave you the game, and say what happened."))
+	var ear := ProblemNote.new()
+	for n in 12:
+		ear._log_error("walk", "res://scripts/hero.gd", 12, "", "lost at %d" % (n / 2 * 2), false, Logger.ERROR_TYPE_SCRIPT, [])
+	ear._log_error("walk", "res://scripts/hero.gd", 13, "", "only a warning", false, Logger.ERROR_TYPE_WARNING, [])
+	var note := ProblemNote.text()
+	assert_string_contains(note, "Pixelheim %s %s (" % [SaveCodec.game_version(), GameState.world.map_id])
+	assert_eq(note.count("lost at 10"), 1, "each error once")
+	assert_eq(note.count("only a warning"), 0)
+	assert_eq(ProblemNote._heard.size(), ProblemNote.KEPT)
+	var read := SaveCodec.pasted("  > " + note.replace("PXH2.", "PXH2.\n") + "\n")
+	assert_eq(read["problem"], "")
+	assert_eq(read["state"]["hero"]["name"], GameState.hero.hero_name)
 
 
 func test_a_language_chosen_in_options_opens_them_again_on_its_row() -> void:

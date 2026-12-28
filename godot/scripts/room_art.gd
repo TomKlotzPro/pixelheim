@@ -117,8 +117,9 @@ static func piece(laid: Array) -> Dictionary:
 
 
 ## A room laid out over its `grid`, the house's improvements first (`steps`):
-## what one of them stands on takes the room's own piece's place. `shut`: the
-## readings closed since (Letters.shut_on), their book's table drawn so.
+## each takes the place of the room's own piece where it stands, hangs or
+## lies. `shut`: the readings closed since (Letters.shut_on), their book's
+## table drawn so.
 ## {"shell", "pieces" (piece's), "blocked": [floor cells they stand on],
 ## "over": {cell: web tile} (the fixture a piece is, over the rest of its
 ## cells: a bed's foot, a hearth's other half), "corners": {improvement id:
@@ -141,15 +142,19 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 			for x in range(set_down["cells"].position.x, set_down["cells"].end.x):
 				cells.append(Vector2i(x, y))
 		var stands: bool = set_down["way"] == "stands"
-		if stands and id == "" and cells.any(func(cell: Vector2i) -> bool: return taken.has(cell)):
+		if id == "" and cells.any(func(cell: Vector2i) -> bool: return taken.has([set_down["way"], cell])):
 			continue
 		if shut.any(func(rect: Rect2i) -> bool: return stands and rect.intersects(set_down["cells"])) and WorldArt.has(set_down["family"], set_down["name"] + "_shut"):
 			set_down["name"] += "_shut"
 		out["pieces"].append(set_down)
 		if id != "":
 			(out["corners"][id] as Array).append_array(cells)
-			for cell in cells if stands else ([] as Array[Vector2i]):
-				taken[cell] = true
+			# A case that reaches up the wall hides what hung there, all but a candle's tip over its top.
+			var high: bool = set_down["foot"].y - WorldArt.foot(set_down["family"], set_down["name"]).y < TILE
+			for cell in cells:
+				taken[[set_down["way"], cell]] = true
+				if high:
+					taken[["hung", Vector2i(cell.x, 0)]] = true
 		out["shows"] += (WorldArt.about(set_down["family"], set_down["name"]).get("places", []) as Array).size() if set_down["way"] == "hung" else 0
 		if not stands:
 			continue

@@ -18,7 +18,7 @@ from PIL import Image
 def _title() -> list:
     """The title's painters. Other tools have modules of the same names
     (`paint`, `sky`): these are taken apart, and theirs left in place."""
-    names = ("paint", "sky", "far", "valley")
+    names = ("paint", "sky", "far", "valley", "fore", "cast")
     kept = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "title"))
     found = [importlib.import_module(name) for name in names]
@@ -29,7 +29,7 @@ def _title() -> list:
     return found
 
 
-paint, sky, far, valley = _title()
+paint, sky, far, valley, fore, cast = _title()
 
 PAGE = (427, 240)
 # The title's pixel at the page's corner: its bell tower stands left of the hero.

@@ -16,9 +16,9 @@ extends SecondHalf
 
 ## Its bed before the ribs, and the candle between its paws, in pixels: just
 ## where it held the lantern the hero took home.
-const NEST := Vector2(28.0, 14.9) * 16.0
-const CANDLE := Vector2(4, 4)
-const SNORE := Vector2(-34, -30)
+const NEST := Vector2(26.75, 14.9) * 16.0
+const CANDLE := Vector2(24, 4)
+const SNORE := Vector2(-22, -38)
 ## The picture of its fall it sleeps in: curled up.
 const LIES := 5
 const CRAWL_S := 1.4

@@ -25,6 +25,8 @@ const TURNED := 2
 const SLOPE := 3
 ## The least of a wall's side that is one, in pixels: less is a step in it.
 const UPRIGHT := 3
+## How far from a built wall's end what lies at its foot starts to thin out.
+const TAPER := 7
 
 static var _dots := {}
 
@@ -88,10 +90,9 @@ static func stand(work: Dictionary) -> void:
 		rock.fill_rect(Rect2i(at.x, run[3], wide, run[4] - run[3]), Color.TRANSPARENT)
 		_shade(from, cuts["floor_low"], ground, Rect2i(at.x, run[3], wide, mini(SHADE.y, run[4] - run[3])))
 	if shape.built:
-		_ends(shape, runs, from, cuts, rock)
+		_ends(work)
 	for run: Array in runs:
-		var foot: Rect2i = cuts["foot"]
-		rock.blend_rect(from, Rect2i(foot.position + Vector2i(_along(run[0]), 0), Vector2i(run[1], mini(foot.size.y, FOOT_UP + run[4] - run[3]))), Vector2i(run[0], run[3] - FOOT_UP))
+		_foot(from, cuts["foot"], rock, run, shape.built and _free(shape, run, false), shape.built and _free(shape, run, true))
 
 
 ## How far along its strip the column `x` of the picture lies: the map's own
@@ -263,13 +264,43 @@ static func _cope(sides: Array, runs: Array, from: Image, rim: Rect2i, rock: Ima
 				at += part
 
 
-## Where a built wall ends beside open ground, its last stones, long and short.
-static func _ends(shape: DungeonShape, runs: Array, from: Image, cuts: Dictionary, rock: Image) -> void:
-	for run: Array in runs:
+## Whether a run of a wall's columns has open ground beside it, to its right or
+## to its left.
+static func _free(shape: DungeonShape, run: Array, right: bool) -> bool:
+	return shape.kind(Vector2i(run[0] + run[1] if right else run[0] - 1, run[3] - SLOPE)) == DungeonShape.GROUND
+
+
+## Where a built wall ends beside open ground: its last stones, long and short,
+## the dark line down its corner, and its shade on the floor there. Without the
+## two, stones as pale as the floor's own ended in a ruled cut.
+static func _ends(work: Dictionary) -> void:
+	var cuts: Dictionary = work["sheet"]
+	var from: Image = cuts["image"]
+	var rock: Image = work["rock"]
+	for run: Array in work["runs"]:
 		var high: int = run[3] - run[2]
 		for right: bool in [false, true]:
-			var past := Vector2i(run[0] + run[1] if right else run[0] - 1, run[3] - SLOPE)
-			if shape.kind(past) != DungeonShape.GROUND:
+			if not _free(work["shape"], run, right):
 				continue
+			var past: int = run[0] + run[1] if right else run[0]
 			var cut: Rect2i = cuts["end_right" if right else "end_left"]
-			rock.blend_rect(from, Rect2i(cut.position + Vector2i(0, cut.size.y - high), Vector2i(cut.size.x, high)), Vector2i(past.x - cut.size.x if right else past.x + 1, run[2]))
+			rock.blend_rect(from, Rect2i(cut.position + Vector2i(0, cut.size.y - high), Vector2i(cut.size.x, high)), Vector2i(past - cut.size.x if right else past, run[2]))
+			rock.fill_rect(Rect2i(past - int(right), run[2], 1, high), cuts["ink"])
+			var shade := SHADE.x if right else SHADE.x - 1
+			_shade(from, cuts["floor_low"], work["ground"], Rect2i(past if right else past - shade, run[2], shade, high))
+
+
+## What has gathered at the foot of a wall's run, and less and less of it over
+## the last TAPER columns to an end of the wall.
+static func _foot(from: Image, foot: Rect2i, rock: Image, run: Array, left: bool, right: bool) -> void:
+	var deep := mini(foot.size.y, FOOT_UP + run[4] - run[3])
+	var wide: int = run[1]
+	var from_x := mini(TAPER, wide) if left else 0
+	var to_x := maxi(wide - TAPER, from_x) if right else wide
+	var along := _along(run[0])
+	rock.blend_rect(from, Rect2i(foot.position + Vector2i(along + from_x, 0), Vector2i(to_x - from_x, deep)), Vector2i(run[0] + from_x, run[3] - FOOT_UP))
+	for x in range(0, from_x) + range(to_x, wide):
+		var in_from_end := mini(x if left else TAPER, wide - 1 - x if right else TAPER)
+		var top := FOOT_UP * (TAPER - in_from_end) / (TAPER + 1)
+		var low := mini(FOOT_UP + in_from_end, deep)
+		rock.blend_rect(from, Rect2i(foot.position + Vector2i(along + x, top), Vector2i(1, low - top)), Vector2i(run[0] + x, run[3] - FOOT_UP + top))

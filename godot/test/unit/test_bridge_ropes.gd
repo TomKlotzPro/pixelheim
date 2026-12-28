@@ -43,6 +43,21 @@ func test_a_way_across_stands_on_piles_in_the_water() -> void:
 	assert_eq(BridgeRopes.carried(MapData.load_by_id("overworld").grid, {}), [] as Array[Vector2i], "none under a way down the screen")
 
 
+## The mire's walks are laid over shallows the hero wades: no rope there, piles.
+func test_a_way_down_through_shallows_stands_between_its_piles() -> void:
+	var map := {}
+	for y in 3:
+		for x in 4:
+			map[Vector2i(x, y)] = "marsh"
+	var look := map.duplicate()
+	for x in 4:
+		look[Vector2i(x, 1)] = "bridge" if x in [1, 2] else "water"
+	assert_eq(BridgeRopes.flanked(look, map, {}), [[Vector2i(1, 1), -1], [Vector2i(2, 1), 1]] as Array[Array])
+	assert_eq(BridgeRopes.strung(map, {}), [] as Array[Dictionary])
+	var river := MapData.load_by_id("overworld").grid
+	assert_eq(BridgeRopes.flanked(river, river, {}), [] as Array[Array], "a bridge over deep water has its ropes")
+
+
 func test_a_burnt_bridge_has_none() -> void:
 	var gone := {}
 	for cell: Vector2i in Gates.cells_of(Gates.by_id("bridge")):

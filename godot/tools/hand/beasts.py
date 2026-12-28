@@ -7,6 +7,7 @@ posed by numbers; what one looks in the eye (heads, faces, what they carry) is p
 import json
 import os
 import sys
+from functools import partial
 import numpy as np
 from kit import *
 
@@ -268,7 +269,7 @@ class Pose:
 
 
 STRIDE = {6: ((4, 0), (1.3, 0), (-1.6, 0), (-4, 1), (0, 3), (3.4, 2)), 4: ((3, 0), (0, 0), (-3, 1), (0, 2))}
-STEPS = {'cat': 3, 'dog': 3, 'wolf': 3, 'frost_wolf': 3, 'crab': 4, 'mimic': 4}  # the ground a frame covers (Gait): about what the foot that stands goes back
+STEPS = {'cat': 3, 'dog': 3, 'crab': 4, 'mimic': 4, **{kind + pack: 3 for kind in ('wolf', 'frost_wolf') for pack in ('', '_second', '_leader')}}  # the ground a frame covers (Gait): about what the foot that stands goes back
 
 
 def stride(i, frames, reach=1.):
@@ -354,11 +355,11 @@ def on_four(s, row, p, skin):
 
 # ---------------------------------------------------------------- the wolves
 
-def fur(ramp, **more):
+def fur(ramp):
+    """A wolf's letters: its coat's tones, a mouth of dark wine, eyes that burn low, and the scrap its leader carries."""
     k = {str(t): C(ramp, t) for t in range(6)}
-    k.update({'k': INK, 'n': INK, 'o': C('hair', 1), 'O': C('hair', 0), 'y': (C('flame', 2), C('flame', 3)), 'Y': (C('flame', 3), C('flame', 4)),
-              'w': C('plaster', 5), 'r': C('red', 3), 'R': C('red', 1), 'b': C('blue', 2), 'B': C('blue', 1), 'g': C('flame', 2)})
-    k.update(more)
+    k.update({'k': INK, 'n': INK, 'o': C('hide', 2), 'O': C('hide', 1), 'y': (C('flame', 2), C('flame', 3)), 'w': C('ivory', 4),
+              'r': C('madder', 2), 'R': C('wine', 1), 'b': C('woad', 2), 'B': C('woad', 1), 'g': C('gilt', 2), 's': C(ramp, 1 if ramp == 'hoar' else 5)})
     return k
 
 
@@ -367,35 +368,32 @@ WOLF = {  # rows, and where the neck enters
 ...3....3........
 ..43...43........
 ..4o2..4o2.......
-..3oo2.3oo2......
+..3oO2.3oO2......
 .43332333322.....
-.43333333332.....
-443kk333kk322....
-443yyk33yyk332...
-444333333333332nn
-.44433333333334nn
-.554k44444444444.
+.44333333332.....
+443kk33333kk2....
+4443yk333ky332...
+444333333433332nn
+.44433333444334nn
+.554443444444444.
 .5555kkkkkkkkkk..
-..55555wbbbwbb...
-...5555bBgbbBb...
-.......bBbbb.b...
-........b.bBb....
-...........b.....''', (5, 8)),
+..555554444433...
+...5555..........''', (5, 8)),
     'snarl': ('''
 32...............
 4332..32.........
 .43322.4332......
 ..1433221332.....
 .433333333332....
-4kk333333k2222...
-44kkk33kkk3222nn.
-44yyk33yyk3322nn.
-4443333323233334.
-.4443332323344444
-.5544wkwkwkwkwkw4
-..55RRRRRRRRRRRR.
-...5wkwkwkwkwkw..
-....55544444444..''', (5, 8)),
+4kk3333333kk22...
+443yk3333ky3222nn
+4444332323233324n
+.4443333233232344
+.55444444444444w4
+..55kwkkkkkkkwkw.
+...5kkRRRRRkkkk..
+....55k5w55555...
+.....555544......''', (5, 8)),
     'bite': ('''
 32...........nn..
 4332..32...33nn..
@@ -403,7 +401,7 @@ WOLF = {  # rows, and where the neck enters
 ..14332213333344k
 .433333333333kw..
 4kk333kk333444kw.
-44yk333yk44kkw...
+444yk3ky444kkw...
 4433333344kRR....
 .443333kkRRRR....
 .5544kkwRRRrr....
@@ -432,15 +430,15 @@ WOLF = {  # rows, and where the neck enters
 .43322.4332......
 ..1433221332.....
 .433333333332....
-4k3333333k322....
-44kk333kk33322...
-4k333333kk333322.
+.4333333333322...
+4443333333333322.
+444kkk333kkk33322
 444333333333332nn
 .55444444433333nn
 ..5555555555554..
 ...55kkkkkkkkkk..
-....5555rr444....
-.........rr......''', (5, 8)),
+....55kkkkk44....
+......5554.......''', (5, 8)),
     'back': ('''
 ...2....2........
 ..21....21.......
@@ -455,6 +453,31 @@ WOLF = {  # rows, and where the neck enters
 ..3333222221.....
 ...33332222......''', (5, 8)),
 }
+
+
+def marked(heads, **marks):
+    """The same heads with pixels of their own: {face: [(x, y, letters)]}, a ' ' for what is gone."""
+    out = dict(heads)
+    for face, own in marks.items():
+        art = [list(r.ljust(17, '.')) for r in heads[face][0].strip('\n').split('\n')]
+        for x, y, letters in own:
+            art += [['.'] * 17 for _ in range(y + 1 - len(art))]
+            art[y][x:x + len(letters)] = letters.replace(' ', '.')
+        out[face] = ['\n'.join(map(''.join, art)), heads[face][1]]
+    return out
+
+
+def scar(x, y):
+    """A claw's mark down over an eye, shut for good: `x`, `y` is where it looked from."""
+    return [(x + 1, y - 2, 's'), (x - 2, y - 1, '33s'), (x - 1, y, 'ksk'), (x - 1, y + 1, 's'), (x - 1, y + 2, 's')]
+
+
+# One of a pack leads it: an ear torn, an eye lost, and in its jaws what it had off the last courier.
+LEADER = marked(WOLF, calm=[(3, 0, ' '), (2, 1, '4 '), (2, 2, '4 2'), *scar(4, 7), (8, 12, 'bBbbgb'), (8, 13, 'BbbBbb'), (9, 14, 'Bbb.b'), (10, 15, 'b')],
+                snarl=[(0, 0, '3 '), (0, 1, '4 '), *scar(3, 6)], bite=[(0, 0, '3 '), (0, 1, '4 '), *scar(3, 6)],
+                back=[(3, 0, ' '), (2, 1, '2 '), (2, 2, '2 1')])
+# The second coat: a dark one, its far ear lying down.
+LOPPED = marked(WOLF, calm=[(8, 0, ' '), (7, 1, '  '), (7, 2, '   3'), (7, 3, '3322')], back=[(8, 0, ' '), (8, 1, '  '), (7, 2, '  2'), (7, 3, '2221')])
 
 
 def hackles(s, hx, hy, sx, sy, rh, rc, bristle):
@@ -473,11 +496,11 @@ def hackles(s, hx, hy, sx, sy, rh, rc, bristle):
 
 
 def ruff(s, m, hx, hy, sx, sy, row):
-    ramp = 'pelt' if s.kind == 'wolf' else 'hoar'
+    ramp = s.ramp
     if row == 0:  # the pale chest
         s.c.fill(m & s.poly((sx + 1, sy - 1), (sx + 6, sy - 2), (sx + 5, sy + 5), (sx + 2, sy + 3), (sx + 1, sy + 5), (sx - 1, sy + 2)), ramp, 4)
     under = m & ~move(m, 0, -2) & (s.x > hx + 3) & (s.x < sx + 2)
-    s.c.fill(under, ramp, 3 if ramp == 'pelt' else 4)
+    s.c.fill(under, ramp, 4 if ramp == 'hoar' else 3)
 
 
 def wolf_pose(act, i):
@@ -510,30 +533,20 @@ def wolf_pose(act, i):
     return fall[i]
 
 
-def wolf(row, act, i, ramp='pelt'):
+def wolf(row, act, i, ramp='pelt', heads=WOLF):
     s = Stage()
-    s.kind = 'wolf' if ramp == 'pelt' else 'frost_wolf'
-    tones = (3, 2, 1, 0) if ramp == 'pelt' else (4, 3, 2, 1)
+    s.ramp = ramp
+    tones = (4, 3, 2, 1) if ramp == 'hoar' else (3, 2, 1, 0)
     on_four(s, row, wolf_pose(act, i), {
-        'ramp': ramp, 'round': (4., 3.3, 5.), 'leg': (2., 1.4, 1.2), 'paw': 1.7, 'paws': (4, 3, 2, 1), 'neck': (4.4, 3.6), 'heads': WOLF if ramp == 'pelt' else FROST,
-        'key': fur(ramp), 'tones': tones, 'tufts': hackles, 'coat': ruff, 'tip': (ramp, 4 if ramp == 'pelt' else 5)})
+        'ramp': ramp, 'round': (4., 3.3, 5.), 'leg': (2., 1.4, 1.2), 'paw': 1.7, 'paws': (4, 3, 2, 1), 'neck': (4.4, 3.6), 'heads': heads,
+        'key': fur(ramp), 'tones': tones, 'tufts': hackles, 'coat': ruff, 'tip': (ramp, 5 if ramp == 'hoar' else 4)})
     return s.done()
-
-
-TONGUE = '''..5555555rr555...
-.........rrr.....
-..........rr.....'''
-FROST = dict(WOLF, calm=('\n'.join(WOLF['calm'][0].split('\n')[:13]) + '\n' + TONGUE, WOLF['calm'][1]))  # no breeches, but its tongue
-
-
-def frost_wolf(row, act, i):
-    return wolf(row, act, i, 'hoar')
 
 
 # ---------------------------------------------------------------- the crab
 
 SHELL = {str(t): C('rust', t) for t in range(6)}
-SHELL.update({'k': INK, 'W': C('plaster', 5), 'p': C('stone', 4), 'P': C('stone', 3), 'q': C('stone', 1), 't': C('straw', 2), 'T': C('straw', 1), 'u': C('straw', 0)})
+SHELL.update({'k': INK, 'w': C('stone', 2), 'p': C('stone', 4), 'P': C('stone', 3), 'q': C('stone', 1), 't': C('straw', 2), 'T': C('straw', 1), 'u': C('straw', 0)})
 CLAW = {  # the small one
     'open': ('.33....2.', '343...22.', '343...221', '3433.0221', '333302211', '.33322211', '..222111.', '...111...'),
     'shut': ('...33....', '..333.2..', '.3430.22.', '.3430.221', '33330.221', '.33322211', '..222111.', '...111...'),
@@ -594,7 +607,7 @@ def crab(row, act, i):
             tall = {'up': 9, 'high': 10, 'in': 7}[eyes]
             x, y = round(cx) + x + (row == 0), round(cy) - tall
             s.c.line(x, y + 1, x, round(cy) - 4, C('rust', 3)); s.c.line(x + 1, y + 1, x + 1, round(cy) - 4, C('rust', 2))
-            s.map(x, y, ('33', '32') if row else ('Wk', 'kk') if eyes != 'in' else ('kk',), SHELL)
+            s.map(x, y, ('33', '32') if row else ('wk', 'kk') if eyes != 'in' else ('kk',), SHELL)
 
     shell = s.blob(cx, cy + .4, 9.4, 4.6) | s.poly((cx - 9, cy), (cx - 7, cy - 4), (cx - 3, cy - 6), (cx + 4, cy - 6), (cx + 8, cy - 4), (cx + 9.4, cy))  # broad, and flat on top
     order = (lambda: claw(far, True)), (lambda: claw(near, False))
@@ -632,7 +645,7 @@ def crab(row, act, i):
 # ---------------------------------------------------------------- the ghost, whom the marsh kept
 
 DROWNED = {str(t): C('linen', t) for t in range(6)}
-DROWNED.update({'k': INK, 'K': C('linen', 0), 'f': (C('linen', 5), C('wraith', 2)), 'F': (C('linen', 3), C('wraith', 1)), 'o': (C('mist', 4), C('mist', 4)), 'm': C('mire', 3), 'n': C('mire', 2)})
+DROWNED.update({'k': INK, 'K': C('linen', 0), 'h': (C('linen', 5), C('wraith', 2)), 'H': (C('linen', 3), C('wraith', 1)), 'f': (C('linen', 2), C('wraith', 1)), 'F': (C('linen', 1), C('wraith', 0)), 'o': (C('mist', 4), C('mist', 4)), 'm': C('mire', 3), 'n': C('mire', 2)})
 COWL = {  # rows, and where the neck enters
     'calm': ('''
 .....455.......
@@ -688,7 +701,7 @@ COWL = {  # rows, and where the neck enters
 }
 COWL['ow'] = (COWL['wail'][0].replace('o', 'k'), (6, 13))
 COWL['empty'] = (COWL['calm'][0].translate(str.maketrans('fF', 'KK')), (6, 13))
-FINGERS = {'hang': ('.fF.', 'ffFF', 'fFfF', 'f.fF', 'f.F.', '..F.'), 'hook': ('.ffff..', 'ffFfff.', 'fF.f.ff', '...f.f.', '...F.F.', '.....F.'), 'reach': ('..fff.', 'fff..f', 'ffffFF', 'fFF...', '.F.FFF')}
+FINGERS = {'hang': ('.hH.', 'hhHH', 'hHhH', 'h.hH', 'h.H.', '..H.'), 'hook': ('.hhhh..', 'hhHhhh.', 'hH.h.hh', '...h.h.', '...H.H.', '.....H.'), 'reach': ('..hhh.', 'hhh..h', 'hhhhHH', 'hHH...', '.H.HHH')}
 GHOST = {  # up, lean, head (across), face, near hand, far hand, how the shroud drifts
     'idle': [(5, 1, 0, 'calm', (-7, 13, 'hang'), (9, 14, 'hang'), 0), (6, 1, 0, 'calm', (-7, 14, 'hang'), (9, 15, 'hang'), 1), (7, 1, 0, 'calm', (-7, 15, 'hang'), (9, 15, 'hang'), 2), (6, 1, 0, 'calm', (-7, 14, 'hang'), (9, 14, 'hang'), 3)],
     'walk': [(5, 3, 1, 'calm', (-5, 13, 'hang'), (11, 14, 'hang'), 0), (6, 3, 1, 'calm', (-5, 14, 'hang'), (11, 15, 'hang'), 1), (7, 4, 1, 'calm', (-5, 14, 'hang'), (12, 16, 'hang'), 2),
@@ -1050,8 +1063,9 @@ def king_slime(row, act, i):
 CAST = {  # draw, columns, what a sword hits, where it leaves the ground
     'slime': (slime, FIGHT, [13, 23, 22, 17], HOP),
     'slime_small': (slime_small, FIGHT, [18, 30, 12, 10], HOP),
-    'wolf': (wolf, FIGHT, [9, 19, 31, 21], ('attack',)),
-    'frost_wolf': (frost_wolf, FIGHT, [9, 19, 31, 21], ('attack',)),
+    **{kind + pack: (partial(wolf, ramp=ramp, heads=heads), FIGHT, [9, 19, 31, 21], ('attack',))  # a pack's first, every other one, its leader
+       for kind, coat, other in (('wolf', 'pelt', 'oldwolf'), ('frost_wolf', 'hoar', 'slate'))
+       for pack, ramp, heads in (('', coat, WOLF), ('_second', other, LOPPED), ('_leader', coat, LEADER))},
     'crab': (crab, FIGHT, [11, 24, 26, 16], ()),
     'ghost': (ghost, FIGHT, [15, 9, 18, 26], FLOAT),
     'shade': (shade, FIGHT, [14, 9, 20, 28], FLOAT),

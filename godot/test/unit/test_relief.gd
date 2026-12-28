@@ -233,15 +233,14 @@ func _whole(file: String) -> String:
 	return out
 
 
-## Drawn where no lamp of the night reaches: over the view on a layer of its
-## own, in a screen, in a room, or taking no light at all.
-const UNDER_NO_LAMP := ["atmosphere", "book_pencil", "book_plate", "book_tree", "clouds", "crt", "groove", "lamplight", "map_paper", "mist", "reflections", "room_yard"]
+## Drawn where no lamp reaches: over the view on a layer of its own, in a
+## screen, or taking no light at all.
+const UNDER_NO_LAMP := ["atmosphere", "book_pencil", "book_plate", "book_tree", "clouds", "crt", "groove", "lamplight", "map_paper", "mist", "reflections"]
 
 
-## Under the night's sky the lamps mix (LightRig.blend), and a shader's light()
-## answers for it (LAMP_SHOWS); one left with Godot's own came out near black
-## under a lamp.
-func test_every_shader_answers_a_lamp_at_night() -> void:
+## Every lamp mixes (Lights.make), and a shader's light() answers for it
+## (LAMP_SHOWS); one left with Godot's own came out near black under a lamp.
+func test_every_shader_answers_a_lamp() -> void:
 	for file in DirAccess.get_files_at("res://shaders"):
 		if not file.ends_with(".gdshader") or file.get_basename() in UNDER_NO_LAMP:
 			continue
@@ -251,6 +250,48 @@ func test_every_shader_answers_a_lamp_at_night() -> void:
 			assert_false(code.contains("SHADOW_MODULATE.rgb = COLOR"), "%s leaves its shadows to LAMP_SHOWS" % file)
 		else:
 			assert_string_contains(code, "unshaded", "%s has no light() of its own, and lamps reach it" % file)
+	var lamp: PointLight2D = autofree(Lights.make(Vector2.ZERO, 10.0, Lights.LAMP, 1.0))
+	assert_eq(lamp.blend_mode, Light2D.BLEND_MODE_MIX)
 	var rig := FileAccess.get_file_as_string("res://scripts/light_rig.gd")
-	assert_string_contains(rig, "BLEND_MODE_MIX if night(map) > 0.0", "by the same night as the shaders' world_tone.w")
 	assert_string_contains(rig, "\"world_tone\", Vector4(light.r, light.g, light.b, night(world.map))")
+
+
+## A constant of moonlit.gdshaderinc, its numbers.
+func _moonlit(name: String) -> PackedFloat64Array:
+	var line := RegEx.create_from_string("const \\w+ %s = (?:vec\\d\\()?([^);]+)" % name).search(FileAccess.get_file_as_string("res://shaders/moonlit.gdshaderinc"))
+	return line.get_string(1).split_floats(",")
+
+
+## A figure's colour as the night shows it (night_lifts).
+func _by_night(c: Color) -> Color:
+	var warm := _moonlit("LIFT_WARM")
+	var pale := smoothstep(0.6, 0.95, c.r * 0.299 + c.g * 0.587 + c.b * 0.114)
+	var skin := smoothstep(warm[0], warm[1], c.r - c.b)
+	var out := Color.BLACK
+	for i in 3:
+		var fur := _moonlit("NIGHT_LIFT")[i]
+		var lift := lerpf(fur, lerpf(fur * (1.0 - _moonlit("LIFT_PALE")[0]), _moonlit("LIFT_SKIN")[i], skin), pale)
+		out[i] = c[i] * minf(1.0 + lift, maxf(_moonlit("LIFT_MOST")[0] / Lights.NIGHT[i], 1.0)) * Lights.NIGHT[i]
+	return out
+
+
+## Pale skin, taken for white fur, was slate between its own brown shades.
+func test_every_skin_is_skin_by_night() -> void:
+	var skins: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world/hero/hero.json"))["swap"]["skin"]
+	for skin: String in skins:
+		var under := 0.0
+		for tone: String in skins[skin]:
+			var shown := _by_night(Color(tone))
+			assert_gt(shown.get_luminance(), under, "%s's %s is lighter than the tone under it" % [skin, tone])
+			# Its darkest lines are plum by day too.
+			if Color(tone).r - Color(tone).b > 0.12:
+				assert_gt(shown.r - maxf(shown.g, shown.b), 0.03, "%s's %s is warm" % [skin, tone])
+			under = shown.get_luminance()
+
+
+## However many lamps burn by them, a figure is no lighter than drawn: each
+## mixes towards its own day, in a room and a cave as under the sky.
+func test_a_figure_never_adds_its_lamps() -> void:
+	var code := FileAccess.get_file_as_string("res://shaders/fighter.gdshader")
+	for line: String in ["#define FIGURE", "#define LAMPS_MIX true"]:
+		assert_between(code.find(line), 0, code.find("relief.gdshaderinc\""), "%s, before the light it changes" % line)

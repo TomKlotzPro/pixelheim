@@ -254,12 +254,16 @@ static func _detail_rows(view: MapView, i: int) -> void:
 		for x in view.data.size.x:
 			var cell := Vector2i(x, y)
 			if view.kept.details.has(cell) and not view.bare.has(cell) and not view.worked.has(cell):
-				var tile: Vector2i = view.kept.details[cell]
-				GroundDetail.place(view.ember_layer if GroundDetail.glows(tile) else (view.growing_layer if GroundDetail.grows(tile) else view.detail_layer), cell, tile)
+				_small(view, cell, view.kept.details[cell])
 	if view.sliced:
 		view.detail_layer.update_internals()
 		view.growing_layer.update_internals()
 		view.ember_layer.update_internals()
+
+
+## One small thing (GroundDetail's `tile`), on the layer of its kind.
+static func _small(view: MapView, cell: Vector2i, tile: Vector2i) -> void:
+	GroundDetail.place(view.ember_layer if GroundDetail.glows(tile) else (view.growing_layer if GroundDetail.grows(tile) else view.detail_layer), cell, tile)
 
 
 ## The streets this visit paves (PIX-307): each cell's look at the town's age
@@ -289,7 +293,7 @@ static func _plan_streets(view: MapView) -> void:
 		view.ground_plans["floor"] = (load(painted["art"]) as Texture2D).get_image()
 	if not laid.is_empty():
 		ground.set_shader_parameter("paved_life", true)
-		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, walked, view.kept.crowns_toned)
+		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, walked, view.kept.crowns_toned, view.data.grid)
 	if view.burnt_lawns != null:
 		ground.set_shader_parameter("burnt_life", true)
 		view.ground_plans["burnt"] = view.burnt_lawns
@@ -298,9 +302,9 @@ static func _plan_streets(view: MapView) -> void:
 
 ## What lies on the ground but the objects: the flowers.
 static func _ground_pieces(view: MapView) -> void:
-	# The town's beds of flowers, flat on the ground.
+	# The town's beds of flowers, flat on the ground, or what its fire left.
 	for cell: Vector2i in view.outdoor_props["flat"]:
-		GroundDetail.place(view.growing_layer, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))
+		_small(view, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))
 	if view.sliced:
 		for layer: Node in view.ground.get_children():
 			if layer is TileMapLayer and layer not in [view.ground_layer, view.rim_layer, view.crown_layer]:

@@ -179,21 +179,21 @@ func build(view: MapView, slices: Slicer) -> void:
 			var cells: Array[Vector2i] = laid[part[0]]
 			for cell: Vector2i in cells:
 				var begins := (cell + (Vector2i.LEFT if part[2] else Vector2i.UP)) not in cells
-				var shade := _flat(view, shade_texture(part[1], part[2], begins), cell * TILE)
+				var shade := flat(view, shade_texture(part[1], part[2], begins), cell * TILE)
 				view.day_glows.append(shade)
 		for at: Vector2i in laid["piles"]:
-			_post(view, PILES[absi(hash(at)) % PILES.size()], at + Vector2i(PILE_SIZE.x / 2, PILE_SIZE.y))
+			post(view, PILES[absi(hash(at)) % PILES.size()], at + Vector2i(PILE_SIZE.x / 2, PILE_SIZE.y))
 		for at: Vector2i in laid["legs"]:
 			# The boards of a way across end higher up their cell.
 			var across := PunyTerrain.span_axis(view.data.grid, (at - LEG_AT) / TILE + Vector2i.UP) == Vector2i.RIGHT
-			_post(view, "leg_head" if across else "leg", at)
+			post(view, "leg_head" if across else "leg", at)
 		for cell: Vector2i in laid["bollards"]:
 			var root := stand_on(view, Node2D.new(), cell, Vector2.ZERO)
 			PropsLayer.stand_thing(root, BOLLARDS[laid["bollards"].find(cell) % BOLLARDS.size()], BOLLARD_AT - Vector2(0, TILE))
 			block(view, cell)
 		for rope: Dictionary in laid["ropes"]:
 			if rope.has("stake"):
-				_post(view, "stake", rope["stake"])
+				post(view, "stake", rope["stake"])
 			var from: Vector2i = rope["from"]
 			var to: Vector2i = rope["to"]
 			var line := Sprite2D.new()
@@ -210,12 +210,12 @@ func build(view: MapView, slices: Slicer) -> void:
 
 
 ## Our own `art` driven in the ground or the sea bed, its foot at pixel `at`.
-static func _post(view: MapView, art: String, at: Vector2i) -> void:
-	_flat(view, HamletArt.texture(art), at - Vector2i(WorldArt.foot("things", art)))
+static func post(view: MapView, art: String, at: Vector2i) -> void:
+	flat(view, HamletArt.texture(art), at - Vector2i(WorldArt.foot("things", art)))
 
 
 ## `drawn` lying flat on the ground at pixel `at`.
-static func _flat(view: MapView, drawn: Texture2D, at: Vector2i) -> Sprite2D:
+static func flat(view: MapView, drawn: Texture2D, at: Vector2i) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.centered = false
 	sprite.texture = drawn

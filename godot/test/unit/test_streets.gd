@@ -151,7 +151,7 @@ func test_greyhold_and_the_frostgate_are_paved_at_any_age() -> void:
 		var yard := Streets.plan("greyhold", fort, tier)
 		for cell: Vector2i in [Vector2i(33, 20), Vector2i(25, 10), Vector2i(37, 20), Vector2i(37, 25)]:
 			assert_eq(yard.get(cell), "setts", "the courtyard in one stone, its ways too (PIX-399, PIX-593: no cross ruled over it)")
-		assert_eq(yard.get(Vector2i(24, 15)), "flags", "its gates' sills flagged")
+		assert_eq(yard.get(Vector2i(24, 15)), "setts", "and so its ways out: a flag as large as the gateway lay in it as a bare board")
 		assert_false(Streets.trodden("greyhold").has(Vector2i(33, 20)), "grass in the joints off its ways")
 		assert_false(yard.has(Vector2i(12, 26)), "the road outside the walls stays dirt")
 		var frost := Streets.plan("frostgate", pass_, tier)

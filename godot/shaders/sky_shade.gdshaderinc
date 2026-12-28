@@ -9,6 +9,9 @@
 
 global uniform vec4 world_tone;
 
+// What the ground is multiplied by in the strongest shadow: soft, and a
+// little violet, the sky's light in it (bluer, it made pale earth grey).
+const vec3 SHADE = vec3(0.66, 0.66, 0.8);
 // How much of the hour's warmth a shade is spared.
 const float SPARED = 0.55;
 

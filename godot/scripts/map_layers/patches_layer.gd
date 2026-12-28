@@ -54,6 +54,7 @@ static func pickup(texture: Texture2D, cell: Vector2i, scale := PICKUP_SCALE) ->
 	if texture != null:
 		var shadow := Sprite2D.new()
 		shadow.texture = _pickup_shadow()
+		shadow.material = EnemyDrawing.foot_shade()
 		shadow.position = Vector2(0, PICKUP_SHADOW) * scale / PICKUP_SCALE
 		shadow.scale = Vector2.ONE * scale / PICKUP_SCALE
 		shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -96,9 +97,9 @@ static var _shadow_texture: Texture2D
 static func _pickup_shadow() -> Texture2D:
 	if _shadow_texture == null:
 		var image := Image.create(6, 2, false, Image.FORMAT_RGBA8)
-		image.fill(Color(0, 0, 0, 0.28))
+		image.fill(Color(0, 0, 0, EnemyDrawing.SHADOW_ALPHA))
 		for corner: Vector2i in [Vector2i(0, 0), Vector2i(5, 0), Vector2i(0, 1), Vector2i(5, 1)]:
-			image.set_pixelv(corner, Color(0, 0, 0, 0.12))
+			image.set_pixelv(corner, Color(0, 0, 0, 0.4))
 		_shadow_texture = ImageTexture.create_from_image(image)
 	return _shadow_texture
 

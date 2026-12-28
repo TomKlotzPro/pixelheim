@@ -1,6 +1,6 @@
 # Art: how a picture gets into the game
 
-Read this to redraw or add anything that stands or lives in the world, and to know which script packs which sheet. The ground, the light, the weather and the shaders are in `land.md`; `hand.md` says how a drawing must look; menus are in `ui.md`.
+Read this to redraw or add anything that stands or lives in the world. The ground, the light, the weather and the shaders are in `land.md`; how a drawing must look, in `hand.md`; menus, in `ui.md`.
 
 ## From the script to the screen
 
@@ -35,7 +35,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | the burnt farms, burnt and come back | `steads.py` (with `ruins.py`, `trees.py`) | `steads` | `AshRuins` |
 | tents, fire rings, bedrolls | `tents.py` | `tents` | `TentArt`, `CampsLayer` |
 | what a story scene lays down | `story.py` | `story` | `Cutscene` (a `prop` step) |
-| rooms | `rooms.py`, `furniture.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
+| rooms | `rooms.py`, `furniture.py`, `furniture_lived.py` | `shells`, `rooms`, `furniture` | `RoomArt`, `RoomsLayer` |
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
@@ -78,27 +78,30 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 1. On the map a house is a cluster of `roof*` cells and its `door`. It blocks whole, but for the door.
 2. Draw a picture that many cells wide with `masonry.py`. Its json says `cells`, `door`, `lamp`, `sign`, `chimneys`, `sway`, `flame`.
 3. Give its door a line in `HouseArt.STANDS`: without one nothing is drawn. `test_house_art` walks every map at every age.
-4. In town, look at it from the Reach's road too when it stands by the north gate: `Skyline` shows the same picture there (what a shader strews by place alone lies alike too: `ReachPlane.ground_at`).
+4. In town, look at it from the Reach's road too when it stands by the north gate: `Skyline` shows the same picture there.
 
 - Each blot of its `_lit` sheet is one window, lit at its own minute; those near the ground throw their light on it. What hangs on a house (its lantern, a window box) is in the house's picture.
 - A burnt house and a frame going up are found by their plot: `burnt_` or `raised_`, then its cells as 5x4 (`ruins.py`, `houses_sites.py`). A plot of a new size needs both.
-- What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`) and what burns in it (`fire`: x, y, and a flame of `FireArt.KINDS`): a few fires, each on a beam, a post or fallen timbers, never on a bare floor.
+- What a burnt house does to its ground is read from `Town.ruins`, never saved: its lawn (`ScorchedLawns`), its embers and smoke (`CampsLayer`) go the day its project is done. Its picture says where a pail of water lies (`pool`) and what burns in it (`fire`: x, y, and a flame of `FireArt.KINDS`): a few fires, never on a bare floor.
 - A shop's board is a line in `ShopSign.BOARDS`, hung where the house's `sign` says.
+- An old stone court is `Ruins`: its walls stand west of its arch and lie low east of it, and every cell that blocks is under a piece of `places.py`.
 - What stands as a house without being one (a hut, a ship): `HouseArt.stand_on_row`, its width from `places.json` or a line in `HouseArt.HUBS`.
 - A house a town's age adds is a line in town.json's `houses`: `Town.age_houses`, held by `test_village`.
-- A wall is cells of `wall`, its picture chosen by its neighbours (`Rampart`); its gatehouse stands where a road runs through. A map with a new wall needs its stone in `Rampart.STONE`.
-- What is built both ways is drawn for each, never turned. Up the screen we look along it: a wall is its walk between two rows of merlons, a fence its posts apart. Across it a deck lies flat, its boards' ends at its near edge, on the piles `BridgeRopes.carried` puts where water is under it.
+- A wall is cells of `wall`, its picture chosen by its neighbours (`Rampart`); its gatehouse stands where a road runs through, and what one sees under the arch is a picture of its own a cell behind it (`Rampart.WAYS`): the hero walks between the two. A map with a new wall needs its stone in `Rampart.STONE`.
+- What is built both ways is drawn for each, never turned. A wall up the screen is its walk between two rows of merlons and its deep side in the shade. A deck across it lies on the piles `BridgeRopes.carried` puts over water; one down the screen through shallows stands between piles (`BridgeRopes.flanked`).
+- A wall up the screen is laid so that no picture follows itself (`Rampart.RUN_DOWN`). It stands before `Rampart.HIDES` cells: past a way through it, it is drawn from so many cells down, or it covers the way.
 - A gate the story shuts is `GateArt`, a dungeon's way in `EntranceArt.LOOKS`: keep the cells before it bare (`clear`).
 
 ## A room
 
-1. Its shell (walls, floor, windows in one picture, as large as the map's grid) is a function of `rooms.py`; what stands in it is in `furniture.py`.
+1. Its shell (walls, floor, windows in one picture, as large as the map's grid) is a function of `rooms.py`; what stands in it is in `furniture.py`, what tells who lives there in `furniture_lived.py`.
 2. Lay it out in `assets/data/interiors.json`, by map id: `shell`, then `pieces` as `[name, x, y, dx, dy]`. A name is looked up in the furniture, the rooms and the things.
 3. Name the map in `RoomArt.ROOMS`, and in `STONE_ROOMS` for a floor of flags or `WINDOWLESS` when no day comes in.
 4. `test_interiors` holds the sizes, the places, the windows, and every way open.
 
 - The json of a piece says how it stands: `hung`, `flat`, `flame`, `panes`, `cells`. A piece laid over a fixture of the grid (a bed, a counter) is that fixture.
-- What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`.
+- What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`. It takes the place of the room's own piece where it stands, hangs or lies, and a case up the wall takes what hung behind it.
+- Compose round one lit centre: a fire, a table or a counter with its candle, its seats and its rug touching it. A wide room gets `post_lamp`s, at row 6 or lower: higher, their beams hide the wall.
 - Past its walls lies its yard (`RoomYard`), never black: `yard` in interiors.json holds the `land` (grass, snow, rock), the `paving` by the town's age, the `court`, and `things` by their feet, clear of the shell and of the door's way (`test_room_yard`).
 - A yard takes the hour and the weather through a blue dusk that keeps the room the brightest thing. What stands there is lit by `Lights.YARD` alone, so no candle shines through a wall.
 
@@ -113,7 +116,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - `BlockersLayer.slants` cuts and fills the cells' corners where that line slants, so one walks along it; never by water or black ice.
 - The plan only reads the map, and never changes it.
-- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk. Redraw whatever looks back (an eye, a mask, a grin).
+- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk.
 - An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
@@ -140,11 +143,12 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## A beast, a foe, a great foe
 
 1. Draw it in its script, and run that with its name. A foe on two legs has a person's three rows. A beast, a great foe and a named one have two, towards us and away, both going right.
-2. A line in `Figures.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it.
+2. A line in `Figures.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it. Nor do a pack's other looks, once drawn: `<sheet>_second` is worn by every other one of the kind, `<sheet>_leader` by an elite (`Figures.coats`).
 3. How near it stands and bites is `reach.stands` in `combat.json`, a rule and not a measure of its picture: `test_combat_feel` holds that a bigger drawing changes no fight.
 4. Its plate for the bestiary (`tools/beasts/`), then `hud_art.py`, where `FACES` says where its face is. A trick's callout is in `PARTS` of `codex_art.py`.
 
-- The rules' times win over the painter's (`FigureArt.SECONDS`). `windup` is held on its last frame while the blow is told, and `attack` plays as it lands: draw its reach out on the first frame.
+- The rules' times win over the painter's (`FigureArt.SECONDS`). `windup` is held on its last frame while the blow is told, and `attack` plays as it lands: draw its reach out on the first frame. A named one's four show the sweep, the landing, its weight held there (`FALLS`), and it rises.
+- The hero stands before a great foe, never in it: its `foot` is drawn left of its cell's middle, a giant's a step, a beast's by half its body, so that its head and paws land on them. Its shadow and glow turn with it (`EnemyDrawing.turned`). What lies where it sleeps moves too (`GlassHall.CANDLE`).
 - Its `body` is the box a blade hits, and sizes its shadow and a boss's glow. It is mostly typed beside its painter: correct it when the figure changes size (`test_boss_scale`).
 - What shines on it is its `_lit` sheet. The lamp a named foe holds is `lamp` in the json, a place a frame, and lights what stands by it.
 - In the world, walk frames follow the ground covered (`Gait`), the sprite's own clock paused. Any other animation goes through `Enemy.play` or the hero's `_play`, which stop the gait first.
@@ -163,7 +167,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## What stands, hides and moves
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
-- Whoever stands behind something tall is seen in it, whole and in its shade, never mixed with it (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`); lit leaves pass in front of them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, compared with their feet. `test_hero_seen` stands the hero on every cell.
+- Whoever stands behind something tall is seen in it, whole and in its shade (`SeenThrough`; the piece's shader says `SEE_THROUGH`); lit leaves pass in front of them up to the chest (`SEEN_LEAF`). `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, compared with their feet. `test_hero_seen` stands the hero on every cell.
 - A great foe shows them the same way (`EnemyDrawing.show_hero`), from the row it stands on.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.

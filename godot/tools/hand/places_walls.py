@@ -260,83 +260,124 @@ def weeds(c, r, x, foot, wide):
             c.dot(x + i + (j > 2) * (1 if i > wide // 2 else -1), foot - j, C('grass', 1 if j == 0 else 2 + i % 2 + (j == k)))
 
 
-# a merlon's little roof from above, its ridge up the screen; and its plain stone
-CAPS = {True: ['44432', '44332', '33321', '44432', '44332', '33321', '44332', '33221'], False: ['44443', '45443', '45443', '45443', '44443', '44433', '44333', '33222']}
+# A run up the screen: how long a merlon's little roof is seen from above, a row a pixel of its length; and its plain stone.
+CAPS = {True: ('43321', '43321', '32221'), False: ('54443', '54443', '54433')}
+# Where its two rows of merlons stand in a cell (from, how long), the one on the left then the one on the right, a face at a time.
+TEETH = [((2, 11), (4, 11)), ((3, 11), (3, 10)), ((1, 11), (5, 10)), ((3, 10), (4, 11))]
 
 
 def rampart_down(n, seed=0, tiled=True, kind=None):
     """One cell of a rampart that runs up the screen: its walk from above between two rows of merlons, each before the one behind, and what
-    says how tall it is: its two sides lean out as they go down, one in the light, one in the shade, their courses seen from above."""
+    says how tall it is: its sides lean out as they go down, a narrow one in the light, a deep one in the shade, its courses seen from above."""
     c, yy, xx = canvas(LEAN * 2 + 18, 57)
-    g, wide, r = 55, LEAN * 2 + 16, rng(310 + seed)
+    g, wide, r, S1 = 55, LEAN * 2 + 16, rng(310 + seed), lambda t: C(S, t)
     high, top, what = np.full((DEEP, wide), RISE), np.full((DEEP, wide), -1), np.zeros((DEEP, wide), int)
-    k = lambda col: col + LEAN                                # a column of the cell, in the maps
-    for i, t in enumerate((3, 0, 1, 1, 1, 1)):                # in the shade: the ledge, what it throws, two courses of long stones
-        high[:, k(16 + i)], top[:, k(16 + i)] = round(RISE - (i + .7) * RISE / 7), C(S, t)
-    for i, at in ((2, int(r.integers(0, 6))), (4, int(r.integers(7, 14)))):
-        for d in range(DEEP):
-            t = 1 + (d < 9 + i) * (seed % 2 == (i == 2))
-            top[(at + d) % DEEP, k(16 + i):k(18 + i)] = C(S, 0) if not d else (C(S, t + 1), C(S, t + (d == 1)))
+    k = lambda col: col + LEAN - 3                            # a column of the wall's top, in the maps: it stands a little to the light's side
+    drop = range(16, 26)
+    for i, col in enumerate(drop):                            # in the shade: the ledge, what it throws, then the drop
+        high[:, k(col)], top[:, k(col)] = max(1, round(RISE - (i + .6) * RISE / 10)), S1((3, 0)[i] if i < 2 else 2 - (i > 5))
+    for j, (i0, i1) in enumerate(((2, 5), (5, 8), (8, 10))):  # three courses of long stones, no joint over another; one of them older
+        at, t = (3 + j * 5 + seed * 3) % 9, (2, 1, 1)[j]
+        top[:, k(16 + i0):k(16 + i1)] = S1(t); top[:, k(15 + i1)] = S1(max(0, t - 1))
+        if j < 2:
+            top[at + 2:at + 7, k(16 + i0):k(15 + i1)] = S1(t + (seed + j) % 2)
+            top[at + 7:at + 9, k(16 + i0):k(16 + i1)] = S1(0)
+        top[at:at + 2, k(16 + i0):k(16 + i1)] = S1(0)
     for i, t in enumerate((5, 4)):                            # in the light
-        high[:, k(-2 - i)], top[:, k(-2 - i)] = round(RISE - (i + .5) * RISE / 3), C(S, t)
-    top[int(r.integers(0, 7)), k(-3)] = top[int(r.integers(8, 15)), k(-3)] = C(S, 2)
-    for col, h in ((22, 1), (-4, 4)):
-        high[:, k(col)], top[:, k(col)] = h, INK
-    top[:, k(-1):k(16)], what[:, k(-1):k(16)] = C(S, 4), 1    # the walk: flags, some worn pale
+        high[:, k(-2 - i)], top[:, k(-2 - i)] = round(RISE - (i + .5) * RISE / 3), S1(t)
+    for d in (int(r.integers(1, 7)), int(r.integers(9, 15))):
+        top[d, k(-3)] = S1(2)
+        top[d, k(-2)] = S1(3)
+    wave = np.round(np.sin(np.arange(DEEP) / DEEP * 2 * np.pi) * (1, 1.4, -1)[seed % 3]).astype(int)
+    for d in range(DEEP):                                     # its foot wanders, and the grass is dark there: never a line ruled
+        for col, h, side in ((25, 1, wave[d] < 0), (-4, 4, wave[d] > 0)):
+            soft = C('grass', 0) if r.random() < .7 else INK
+            high[d, k(26 if col > 0 else col)], top[d, k(26 if col > 0 else col)] = h, -1 if side else soft
+            if side:
+                top[d, k(25 if col > 0 else -3)] = soft
+    top[:, k(-1):k(16)], what[:, k(-1):k(16)] = S1(4), 1      # the walk: flags, some worn pale
     d, odd = int(r.integers(0, 3)), seed % 2
     while d < DEEP:
         long = int(r.integers(4, 6))
-        top[d, k(3):k(12)] = C(S, 3); top[d + 1:d + long, k(6 + odd * 2)] = C(S, 3)
+        top[d, k(3):k(12)] = S1(3); top[d + 1:d + long, k(6 + odd * 2)] = S1(3)
         if r.random() < .5:
-            top[d + 1:d + long, k(7 + odd * 2)] = top[d + 1:d + 2, k(8 + odd * 2)] = C(S, 5)
+            top[d + 1:d + long, k(7 + odd * 2)] = top[d + 1:d + 2, k(8 + odd * 2)] = S1(5)
         d, odd = d + long, 1 - odd
-    top[:, k(3)] = C(S, 2); top[1:10, k(4)] = C(S, 3)         # and what the parapet throws on it
-    for a, m, sill in ((-1, 1, (5, 4, 4, 3)), (11, 6, (4, 4, 4, 3, 2))):
+    top[:, k(3)] = S1(2)                                      # and what the parapet throws on it
+    teeth = [list(q) for q in TEETH[seed % 4]]
+    if kind == 'head':                                        # against a tower: no merlon climbs its front
+        teeth = [[9, 6], [9, 6]]
+    for a, (m, long), sill in ((-1, teeth[0], (5, 4, 4, 3)), (11, teeth[1], (4, 4, 4, 3, 2))):
         if kind == 'landing' and a > 0:                       # open where the steps come up
-            top[:, k(12):k(16)] = np.where(top[:, k(11):k(12)] == C(S, 3), C(S, 3), C(S, 4)); top[:, k(15)] = C(S, 5)
+            top[:13, k(12):k(20)] = np.where(top[:13, k(11):k(12)] == S1(3), S1(3), S1(4)); high[:13, k(12):k(20)] = RISE; top[:13, k(19)] = S1(5)
+            top[13:, k(12):k(16)] = S1(4)
             continue
         for i, t in enumerate(sill):
-            high[:, k(a + i)], top[:, k(a + i)], what[:, k(a + i)] = RISE + 5, C(S, t), 2
-        for j, row in enumerate(CAPS[tiled]):
-            for i, t in enumerate(row):
-                high[m + j, k(a + i)], top[m + j, k(a + i)], what[m + j, k(a + i)] = RISE + 9, C('tile' if tiled else S, int(t)), 3
-    if kind == 'step':                                        # where the watch stands to look over
-        high[9:15, k(3):k(8)], top[9:15, k(3):k(8)] = RISE + 3, C(S, 5); top[9:15, k(7)] = top[14, k(3):k(8)] = C(S, 4)
+            high[:, k(a + i)], top[:, k(a + i)], what[:, k(a + i)] = RISE + 5, S1(t), 2
+        if kind == 'broken' and a < 0:                        # one is gone: its stump, and what fell of it on the walk
+            for j, h in enumerate((7, 8, 6, 7, 5)):
+                high[m + 1 + j, k(a):k(a + 4 - j % 2)], top[m + 1 + j, k(a):k(a + 4 - j % 2)] = RISE + h, S1(4 - j % 2)
+            high[9:12, k(4):k(7)], top[9:12, k(4):k(7)] = RISE + 2, S1(5); top[9:12, k(6)] = S1(3)
+            high[13:15, k(5):k(7)], top[13:15, k(5):k(7)] = RISE + 1, S1(4)
+            continue
+        if kind == 'mended' and a > 0:                        # boards where one was, until there is money for stone
+            for j in range(m - 1, m + long):
+                plank = (j - m + 1) % 4
+                high[j, k(a):k(a + 5)], top[j, k(a):k(a + 5)], what[j, k(a):k(a + 5)] = RISE + 8, C(T, 1 if plank == 3 else 4 - plank), 3
+            continue
+        for j in range(long):
+            for i, t in enumerate(CAPS[tiled][(j + seed) % 3]):
+                high[m + j, k(a + i)], top[m + j, k(a + i)], what[m + j, k(a + i)] = RISE + 9, C('tile' if tiled else S, int(t) - (j == long - 1)), 3
+        if a < 0:
+            top[m + 1:m + long + 1, k(4)] = S1(2); top[m + 2:m + long + 2, k(5)] = S1(3)
+    if kind == 'stay':                                        # a buttress: what holds it up on its low side
+        for i, col in enumerate(drop):
+            h = RISE - 2 - i if i < 5 else RISE - 10 - i
+            high[4:12, k(col)], top[4:12, k(col)], what[4:12, k(col)] = h, S1(4 - (i > 4)), 4
+            top[4, k(col)] = S1(3 - (i > 4)); top[11, k(col)] = S1(5 - (i > 4))
+        high[4:12, k(26)], top[4:12, k(26)], what[4:12, k(26)] = 6, INK, 5
 
     def face(x, h):
         i = x - k(-1) if x < k(9) else x - k(11)
-        return C(S, 0 if h == RISE + 8 else (3, 2, 2, 1, 1)[min(max(i, 0), 4)] if h > RISE + 3 else 1)
+        if x == k(26):
+            return INK
+        if x >= k(16):                                        # a buttress's front, in courses
+            row = (h + 40) // 5
+            return S1(1 if (h + 40) % 5 == 0 or (x + row * 3) % 6 == 0 else 3 - (x > k(20)))
+        if kind == 'mended' and x > k(9):
+            return C(T, (3, 3, 2, 2, 1)[min(max(i, 0), 4)])
+        return S1(0 if h == RISE + 8 else (3, 2, 2, 1, 1)[min(max(i, 0), 4)] if h > RISE + 3 else 1)
     end = not n & 4
     seen = raised(c, 1, g, high, top, face, what, end)
     merlon = seen == 3
-    c.c[(move(merlon, 1, 0) | move(merlon, -1, 0)) & ~merlon & (xx > k(0)) & (xx < k(14))] = C(S, 1)
-    c.c[move(merlon, 0, -1) & ~merlon] = INK
+    c.c[(move(merlon, 1, 0) | move(merlon, -1, 0)) & ~merlon & (xx > k(0)) & (xx < k(14))] = S1(1)
+    c.c[move(merlon, 0, -1) & ~merlon & ~(c.a & (yy > g - 6))] = INK
     if not n & 1:                                             # its far end: the parapet turns there, seen from inside
         far = rampart(14, seed, tiled)
         far.c[11:] = -1
-        c.put(far, LEAN, g - 49)
-        for x in (*range(k(-4), k(-1)), *range(k(16), k(23))):
+        c.put(far, LEAN - 3, g - 49)
+        for x in (*range(k(-4), k(-1)), *range(k(16), k(27))):
             c.dot(1 + x, g - DEEP - high[0, x], INK)
     if end:                                                   # its near end: its face, as wide at the foot as its sides lean
-        foot = c.a & (yy > g - high[DEEP - 1][np.clip(xx - 1, 0, wide - 1)]) & (xx > k(-3)) & (xx < k(23))
-        stones(c, k(-3), g - 22, k(23), g - 1, 60 + n + seed * 20, (5, 5, 6, 6), within=foot)
-        c.shade(foot & (xx > k(12)), -1)
+        foot = c.a & (yy > g - high[DEEP - 1][np.clip(xx - 1, 0, wide - 1)]) & (xx > k(-3)) & (xx < k(27))
+        stones(c, k(-3), g - 22, k(26), g - 1, 60 + n + seed * 20, (5, 5, 6, 6), within=foot)
+        c.shade(foot & (xx > k(13)), -1)
         near = rampart(11, seed, tiled)
         near.c[:14] = near.c[28:] = -1
-        c.put(near, LEAN, g - 49)
-        c.rect(k(-2), g, k(22), g, C(S, 1)); sink(c, 70 + seed)
+        c.put(near, LEAN - 3, g - 49)
+        c.rect(k(-2), g, k(25), g, S1(1)); sink(c, 70 + seed)
     if kind == 'landing':                                     # the end of the parapet of the cell behind
         for h, t in enumerate((1, 2, 2, 2, 0)):
-            c.rect(1 + k(11), g - 16 - RISE - h, 1 + k(15), g - 16 - RISE - h, C(S, t)); c.dot(1 + k(11), g - 16 - RISE - h, C(S, t + 1))
+            c.rect(1 + k(11), g - 16 - RISE - h, 1 + k(15), g - 16 - RISE - h, S1(t)); c.dot(1 + k(11), g - 16 - RISE - h, S1(t + 1))
     r = rng(500 + seed + len(kind or ''))
-    for x, h, many in ((k(20), 0, (2, 3, 0)[seed % 3]), (k(-4), 2, (0, 1, 2)[seed % 3])) if n == 5 else ():
-        for i in range(many):                                 # weeds at its foot, never a line ruled there
-            weeds(c, r, x + int(r.integers(0, 2)), g - 14 + int(r.integers(0, 4)) + 5 * i - h, int(r.integers(4, 6)))
+    for x, h, many in ((k(24), 0, (2, 1, 2, 1)[seed % 4]), (k(-4), 2, (1, 2, 1, 2)[seed % 4])) if n == 5 else ():
+        for i in range(many):                                 # weeds at its foot
+            weeds(c, r, x + int(r.integers(-1, 2)), g - 14 + int(r.integers(0, 3)) + (15 // many) * i - h, int(r.integers(3, 6)))
     if kind == 'ivy':
-        M.leafy(c, [(1 + k(21), g - 6, 3, 14), (1 + k(20), g - 13, 3, 14), (1 + k(19), g - 20, 2.8, 12), (1 + k(17), g - 27, 2.4, 9), (1 + k(15), g - 34, 2.2, 8), (1 + k(12), g - 37, 1.6, 5)], 11, (2, 3, 4, 5))
+        M.leafy(c, [(1 + k(24), g - 5, 3, 14), (1 + k(23), g - 11, 3, 14), (1 + k(21), g - 18, 2.8, 12), (1 + k(18), g - 25, 2.6, 10), (1 + k(16), g - 32, 2.2, 8), (1 + k(13), g - 37, 1.8, 6)], 11, (2, 3, 4, 5))
     c.c[[0, -1]] = c.c[:, [0, -1]] = -1
     if kind == 'cat':                                         # asleep on the walk, on the guard's own spot
-        c.put(lined(CAT, {'o': C('hair', 2), 'O': C('hair', 1), 'k': INK, 'w': C(P, 5)}), LEAN + 3, 17)
+        c.put(lined(CAT, {'o': C('hair', 2), 'O': C('hair', 1), 'k': INK, 'w': C(P, 5)}), LEAN, 17)
     return c
 
 
@@ -784,11 +825,82 @@ def fort_gate(shut):
     return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g), **flames)
 
 
+# The far end of a gate's passage, 16 wide: the road going off between its verges, or a yard's flags, in the sun.
+ROAD_OFF = '''
+gggvg4r5r4gvgggg
+gvgvg4r55r4gggvg
+ggggv4r55r54gvgg
+gvgg4r555r54ggvg
+ggvg4r555r554gvg
+vggv4r5555r54ggg
+ggg4r55555r554gv
+gvg4r55555r554gg
+vg44r55555rr554v
+gg4r5555555r554g
+g44r5555555r5544
+v44r5555555r5554
+44r55555555rr554'''.split()
+YARD_OFF = '''
+3jbbbj4444jbb333
+jjjbj44444jbbbbj
+bbbjjjj4jjjjbbj3
+b3bbj333jbb3jj33
+3bbbj3bbj3bbbj33
+jbbj3bbbj3bbbbj3
+jjjj3bbbbj3bbbbj
+44bj3bbbbjjbbbjj
+444bjjbbjj4jjj33
+b44bbjjjj444bj3b
+bbbbbj3bbj44bjbb
+bbbbj3bbbbjjj3bb
+jbbjj3bbbbbj3bbb'''.split()
+OFF = {'g': C('grass', 3), 'v': C('grass', 2), 'r': C('earth', 3), '4': C('earth', 4), '5': C('earth', 5)}
+FLAGS = {'3': C('ash', 4), '4': C('ash', 3), 'b': C('ash', 3), 'j': C('ash', 1)}
+
+
+def passage(crown, spring, beyond, sun, stone=S):
+    """What lies under a gate's arch, as deep as its wall is thick: the vault going dark in steps, a jamb on each side, the floor the
+    carts have worn, and what the far mouth shows (`beyond`, its letters `sun`). Whoever walks through stands before it: its foot is its far end."""
+    c, yy, xx = canvas(96, 108)
+    g, cx, deep = 100, 47.5, 16
+    c.map(40, g - deep - len(beyond) + 1, beyond, sun)
+    side, floor = np.full((c.h, c.w), -1), np.clip(g - yy, 0, deep)
+    for d in range(deep + 1):                                 # the arch again and again, each a little further and smaller
+        f = d / deep
+        side[arched(c, cx, 13.5 - 5.5 * f, crown + 9 * f, spring + 5 * f, g)] = d
+    near, on = (side >= 0) & (yy <= g), (floor < side) | (side == deep)
+    wall, ground = near & ~on, near & on & (yy > g - deep)
+    # its stones: the jamb on the left catches the day, the rest is in the shade, courses and joints told as far in as light goes
+    a = np.degrees(np.arctan2(spring + 3 - yy, xx - cx)) % 360
+    n = np.where(yy >= spring + 3, 30 + (yy - spring) // 5, (a / 180 * 9).astype(int))
+    joint = (n != move(n, 1, 0)) | (n != move(n, 0, 1))
+    c.fill(wall, 'ink', 0)
+    c.fill(wall & (side < 10), S, 0)
+    c.fill(wall & (side < 6), S, np.where(joint, 0, 1) + (xx < cx - 4) * (side < 5))
+    # the floor: trodden earth, dark but where a mouth lets the day in, the far one's leaning as every shadow does
+    far, bit = deep - floor, np.round((noise(c.h, c.w, 5, 41, 3) - .5) * 5)
+    t = np.select([(far < 2 + (xx - cx + 8) / 5) & (xx > cx - 9 + far * 1.6), far + bit < 7, floor + bit < 4], [4, 2, 2], 1)
+    for s in (-1, 1):                                         # and two ruts, closing in as they go
+        x, sway = np.round(cx + s * (7.5 - 2.6 * floor / deep) + .4 * np.sin(yy / 2.)), noise(c.h, c.w, 9, 7 + s, 3)
+        t = np.where((xx == x) | ((xx == x + 1) & (sway > .45)), t - 1, np.where((xx == x + 1 + (sway > .45)) & (sway > .3) & (t < 4), t + 1, t))
+    c.fill(ground, 'earth', t)
+    # its sill, hollowed by the same wheels
+    for x0, x1 in ((34, 38), (39, 43), (44, 50), (51, 55), (56, 61)):
+        worn = int(x0 in (39, 51))
+        c.rect(x0, g - 2 + worn, x1, g - 1 + worn, C(S, 2)); c.rect(x0, g - 2 + worn, x1 - 1, g - 2 + worn, C(S, 4 - (x0 > 50))); c.dot(x1, g - 1 + worn, C(S, 1))
+    if stone != S:
+        recode(c, S, stone)
+    c, about = done(c, 48)
+    about['foot'][1] -= deep
+    return c, dict(about, cells=[4, 1])
+
+
 # other faces for the cells one sees most: two plain ones, then what happened there
 FACES = [('rampart_10_b', 10, 1, True, None), ('rampart_10_c', 10, 2, True, None), ('rampart_10_ivy', 10, 1, True, 'ivy'), ('rampart_10_mended', 10, 2, True, 'mended'),
          ('rampart_10_chalk', 10, 0, True, 'chalk'), ('rampart_10_jackdaw', 10, 2, True, 'jackdaw'), ('rampart_10_slit', 10, 1, True, 'slit'),
-         ('rampart_5_b', 5, 1, True, None), ('rampart_5_c', 5, 2, True, None), ('rampart_5_step', 5, 4, True, 'step'), ('rampart_5_ivy', 5, 3, True, 'ivy'), ('rampart_5_landing', 5, 1, True, 'landing'), ('rampart_5_cat', 5, 1, True, 'cat'),
-         ('fort_5_b', 5, 6, False, None), ('fort_5_c', 5, 7, False, None), ('fort_5_step', 5, 8, False, 'step'), ('fort_5_ivy', 5, 9, False, 'ivy'),
+         ('rampart_5_landing', 5, 1, True, 'landing'), ('rampart_5_cat', 5, 1, True, 'cat'),
+         *(('%s_5_%s' % (stone, kind or plain), 5, seed + first, stone == 'rampart', kind) for stone, first in (('rampart', 0), ('fort', 4))
+           for plain, seed, kind in (('b', 1, None), ('c', 2, None), ('d', 3, None), ('', 2, 'head'), ('', 0, 'stay'), ('', 1, 'broken'), ('', 3, 'mended'), ('', 2, 'ivy'))),
          ('fort_10_b', 10, 4, False, None), ('fort_10_c', 10, 5, False, None), ('fort_10_arrows', 10, 4, False, 'arrows'), ('fort_10_crack', 10, 5, False, 'crack'), ('fort_10_slit', 10, 3, False, 'slit')]
 
 
@@ -803,6 +915,7 @@ def pieces():
     for state in ('shut', 'open', 'burnt'):
         out['gate_town_' + state] = gate(state)
     out['fort_gate_shut'], out['fort_gate_open'], out['gate_lamp'] = fort_gate(True), fort_gate(False), gate_lamp()
+    out['gate_town_way'], out['fort_gate_way'] = passage(65, 76, ROAD_OFF, OFF), passage(66, 74, YARD_OFF, FLAGS, 'keep')
     return out
 
 

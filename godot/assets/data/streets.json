@@ -33,7 +33,7 @@
     }
   ],
   "greyhold": [
-    {"name": "the fort's gates", "rect": [24, 4, 27, 23], "ground": ["stone", "path"], "from": {"0": "flags"}},
+    {"name": "the fort's gates", "rect": [24, 4, 27, 23], "ground": ["stone", "path"], "from": {"0": "setts"}},
     {
       "name": "the courtyard",
       "rect": [25, 5, 25, 21],
