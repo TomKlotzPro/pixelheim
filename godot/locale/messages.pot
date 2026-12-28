@@ -4233,6 +4233,10 @@ msgid "Every interior doubled: your house is a real home now, and the shops have
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every light now draws the edge of what it touches in its own colour: gold by the fire, silver under the moon, a thin line that turns with the sun and moves with the flames"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every line of the game read again in both languages, and over three hundred put right"
 msgstr ""
 
@@ -4805,6 +4809,10 @@ msgid "From the road, the village has its street lamps: small ones, lit one by o
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "From this version on, your saves will open in every one that follows"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Fronts of Their Own"
 msgstr ""
 
@@ -5273,6 +5281,10 @@ msgid "In the Mirefen, the narrow tips of four pools are now marsh you can walk 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In the Whispering Forest and the Deepwood, the sun and the moon come down between the trees in long shafts"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In the browser the game plays in one tab at a time, so an old tab can't write over a newer hero: a second tab says so and starts once the first is closed, and the browser is asked to keep your saves"
 msgstr ""
 
@@ -5286,6 +5298,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In the endings the villagers stand where they live again, instead of all in the town's corner"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In the sea cave, water you can wade is clear to its bed, and water that bars the way is dark and foams. In the mine, an arrow shows where a cart will go before you push it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5762,6 +5778,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Maren's letters fit in one line"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Maren's letters give experience to whoever carries them, smugglers of every kind count for Wenna, and \"Too heavy\" stays beside your purse for as long as your pack slows you down"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6326,6 +6346,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the map, one click chooses and the next one travels. What can't be undone asks first, and a hero you deleted can be brought back"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8849,6 +8873,10 @@ msgid "The gold in the deepest vault is the colour of gold again. It had been lo
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The great fights are fairer and livelier: what is about to strike shows even under a great foe, and standing against it is no longer a shelter. The Hollow King walks the whole of his hall"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The great foes are drawn again: faces that mean it, steps that grip the ground, blows that land with all their weight. The others look at you from under a hood or a brow, and every pack of wolves has its leader"
 msgstr ""
 
@@ -9761,6 +9789,10 @@ msgid "Timber and Plaster"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "To Each Light Its Colour"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "To move a hero to another machine, use Copy mine here and Save code there"
 msgstr ""
 
@@ -10034,6 +10066,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Walking from one region into the next no longer hitches: the worst frame into the Deepwood falls from about 22 ms to 10"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Walking from one region to the next no longer loses the numbers over your blows, nor the sight of you behind the trees"
 msgstr ""
 
 #: assets/data/changelog.json

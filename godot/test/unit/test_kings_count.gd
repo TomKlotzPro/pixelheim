@@ -24,6 +24,13 @@ class StubFx extends WorldFx:
 		said_at = at
 
 
+class StubMessages extends Messages:
+	var here: Array[String] = []
+
+	func log_here(line: String) -> void:
+		here.append(line)
+
+
 class StubFoes extends Foes:
 	var stood_for: Array[Node] = []
 
@@ -34,7 +41,7 @@ class StubFoes extends Foes:
 class StubWorld extends "res://test/bare_world.gd":
 	func _init() -> void:
 		fx = StubFx.new()
-		messages = Messages.new()
+		messages = StubMessages.new()
 		foes = StubFoes.new()
 		player = preload("res://test/bare_hero.gd").new()
 		player.swing.attack_ready = true
@@ -156,7 +163,7 @@ func test_nothing_is_lifted_before_his_fight() -> void:
 	_at(RING)
 	assert_true(_count.target().has_area(), "the cap says there is something to read")
 	assert_true(_count.interact())
-	assert_eq(_said(), [String(Depths.idea(FLOOR)["dropped"])] as Array[String])
+	assert_eq((_world.messages as StubMessages).here, [String(Depths.idea(FLOOR)["dropped"])] as Array[String])
 	assert_eq(_count.describe(), "0/5 put 0 lost 0", "and it stays where it lay")
 
 

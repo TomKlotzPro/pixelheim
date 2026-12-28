@@ -4233,6 +4233,10 @@ msgid "Every interior doubled: your house is a real home now, and the shops have
 msgstr "Chaque intérieur a doublé : votre maison est un vrai foyer désormais, et les boutiques ont de vrais espaces où flâner"
 
 #: assets/data/changelog.json
+msgid "Every light now draws the edge of what it touches in its own colour: gold by the fire, silver under the moon, a thin line that turns with the sun and moves with the flames"
+msgstr "Chaque lumière souligne ce qu'elle touche, dans sa couleur à elle : l'or du feu, l'argent de la lune, un trait fin qui tourne avec le soleil et bouge avec les flammes"
+
+#: assets/data/changelog.json
 msgid "Every line of the game read again in both languages, and over three hundred put right"
 msgstr "Chaque phrase du jeu relue dans les deux langues, et plus de trois cents corrigées"
 
@@ -4805,6 +4809,10 @@ msgid "From the road, the village has its street lamps: small ones, lit one by o
 msgstr "Vu de la route, le village a ses réverbères : tout petits, et allumés un par un quand vient le soir"
 
 #: assets/data/changelog.json
+msgid "From this version on, your saves will open in every one that follows"
+msgstr "À partir de cette version, vos sauvegardes s'ouvriront dans toutes les suivantes"
+
+#: assets/data/changelog.json
 msgid "Fronts of Their Own"
 msgstr "Chacun sa façade"
 
@@ -5273,6 +5281,10 @@ msgid "In the Mirefen, the narrow tips of four pools are now marsh you can walk 
 msgstr "Dans les Marais de Fange, les pointes étroites de quatre mares sont désormais un marais où l'on peut marcher"
 
 #: assets/data/changelog.json
+msgid "In the Whispering Forest and the Deepwood, the sun and the moon come down between the trees in long shafts"
+msgstr "Dans la Forêt murmurante et les Bois-Profonds, le soleil et la lune descendent entre les arbres en longs rayons"
+
+#: assets/data/changelog.json
 msgid "In the browser the game plays in one tab at a time, so an old tab can't write over a newer hero: a second tab says so and starts once the first is closed, and the browser is asked to keep your saves"
 msgstr "Dans le navigateur, le jeu se joue dans un seul onglet à la fois : un vieil onglet ne peut plus écraser un héros plus récent. Un second onglet le dit et démarre quand le premier se ferme, et le jeu demande au navigateur de garder vos sauvegardes"
 
@@ -5287,6 +5299,10 @@ msgstr "Dans le navigateur, l'image ne se fige plus un instant quand vous entrez
 #: assets/data/changelog.json
 msgid "In the endings the villagers stand where they live again, instead of all in the town's corner"
 msgstr "Dans les fins, les villageois se tiennent de nouveau chez eux, et non plus tous dans un coin du village"
+
+#: assets/data/changelog.json
+msgid "In the sea cave, water you can wade is clear to its bed, and water that bars the way is dark and foams. In the mine, an arrow shows where a cart will go before you push it"
+msgstr "Dans la Grotte marine, l'eau où l'on passe est claire jusqu'au fond, celle qui barre le chemin est sombre et écume. À la mine, une flèche montre où ira le wagonnet avant que vous ne le poussiez"
 
 #: assets/data/changelog.json
 msgid "In-world lettering is TRUE pixel text: door signs on wooden plates, the talk prompt and battle damage numbers use a hand-built bitmap font, crisp at any zoom"
@@ -5763,6 +5779,10 @@ msgstr "Les lettres de Maren sont l'histoire principale du journal : la sacoch
 #: assets/data/changelog.json
 msgid "Maren's letters fit in one line"
 msgstr "Les lettres de Maren tiennent en une ligne"
+
+#: assets/data/changelog.json
+msgid "Maren's letters give experience to whoever carries them, smugglers of every kind count for Wenna, and \"Too heavy\" stays beside your purse for as long as your pack slows you down"
+msgstr "Les lettres de Maren donnent de l'expérience à qui les porte, tous les contrebandiers comptent pour Wenna, et « Trop lourd » reste près de votre bourse tant que votre sac vous ralentit"
 
 #: assets/data/changelog.json
 msgid "Market Day"
@@ -6327,6 +6347,10 @@ msgstr "La première nuit, les feux mangent ce qui les porte : les flammes sor
 #: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
 msgstr "La première nuit, les maisons en feu éclairent la place en halos doux : fini les zones claires et sombres coupées en lignes droites"
+
+#: assets/data/changelog.json
+msgid "On the map, one click chooses and the next one travels. What can't be undone asks first, and a hero you deleted can be brought back"
+msgstr "Sur la carte, un clic choisit, le suivant fait voyager. Ce qui ne se rattrape pas demande d'abord, et un héros supprimé peut revenir"
 
 #: assets/data/changelog.json
 msgid "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it"
@@ -8849,6 +8873,10 @@ msgid "The gold in the deepest vault is the colour of gold again. It had been lo
 msgstr "L'or du caveau le plus profond a retrouvé la couleur de l'or. Il tirait un peu sur le citron"
 
 #: assets/data/changelog.json
+msgid "The great fights are fairer and livelier: what is about to strike shows even under a great foe, and standing against it is no longer a shelter. The Hollow King walks the whole of his hall"
+msgstr "Les grands combats sont plus justes et plus vifs : ce qui va frapper se voit même sous un grand ennemi, et se coller à lui n'est plus un abri. Le Roi Creux parcourt toute sa salle"
+
+#: assets/data/changelog.json
 msgid "The great foes are drawn again: faces that mean it, steps that grip the ground, blows that land with all their weight. The others look at you from under a hood or a brow, and every pack of wolves has its leader"
 msgstr "Les grands ennemis sont redessinés : des visages qui ne plaisantent pas, des pas qui tiennent au sol, des coups qui tombent de tout leur poids. Les autres vous regardent de sous un capuchon ou une visière, et chaque meute de loups a son chef"
 
@@ -9761,6 +9789,10 @@ msgid "Timber and Plaster"
 msgstr "Bois et plâtre"
 
 #: assets/data/changelog.json
+msgid "To Each Light Its Colour"
+msgstr "À chaque lumière sa couleur"
+
+#: assets/data/changelog.json
 msgid "To move a hero to another machine, use Copy mine here and Save code there"
 msgstr "Pour emmener un héros sur une autre machine, utilisez Copier le mien ici et Code de sauvegarde là-bas"
 
@@ -10035,6 +10067,10 @@ msgstr "En longeant une rangée à côté de quelqu'un qui se tient une rangée 
 #: assets/data/changelog.json
 msgid "Walking from one region into the next no longer hitches: the worst frame into the Deepwood falls from about 22 ms to 10"
 msgstr "Passer d'une région à la suivante ne saccade plus : la pire image en entrant dans les Bois-Profonds passe d'environ 22 ms à 10"
+
+#: assets/data/changelog.json
+msgid "Walking from one region to the next no longer loses the numbers over your blows, nor the sight of you behind the trees"
+msgstr "Passer à pied d'une région à l'autre ne fait plus perdre les chiffres au-dessus de vos coups, ni votre silhouette derrière les arbres"
 
 #: assets/data/changelog.json
 msgid "Walking into a wall with a shoulder over a door now eases you across to it, so a door no longer turns you away by a few pixels"

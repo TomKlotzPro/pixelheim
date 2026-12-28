@@ -111,7 +111,7 @@ func test_a_stacks_tag_says_how_many_of_it_go() -> void:
 	assert_eq(SellTab.junk_tag(2, 2), "junk", "all of it")
 	assert_eq(SellTab.junk_tag(0, 10), "")
 	Text.apply("fr")
-	assert_eq(SellTab.junk_tag(4, 10), "4 en camelote")
+	assert_eq(SellTab.junk_tag(4, 10), "4 en trop")
 	Text.apply("en")
 
 

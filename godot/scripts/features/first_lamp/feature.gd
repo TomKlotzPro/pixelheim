@@ -25,7 +25,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 ## The lamp by the throne, null for none.
 func _beside(world: World) -> Node2D:
-	return world.view.actors.get_node_or_null("first_lamp") as Node2D if world.view != null else null
+	return world.view.actors.get_node_or_null("first_lamp") as Node2D if world.view != null and world.view.actors != null else null
 
 
 func prompt_at(world: World, _cell: Vector2i) -> Variant:
