@@ -59,6 +59,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	var painted := {}
 	slices.add("dungeon_plan", func() -> void: painted["plan"] = DungeonLook.plan(view.data))
 	DungeonArt.painting(view.data, painted, slices)
+	slices.add("ground_shine", func() -> void: painted["shine"] = PolishedFloor.worked(view.data, painted))
 	slices.add("ground_dungeon", func() -> void: view.ground_root(_build_dungeon(view, view.data, painted)))
 
 
@@ -96,6 +97,8 @@ static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) ->
 		root.add_child(layer)
 	if _freeze(view, ground.tile_set):
 		light_ice(view, root)
+	if not painted["shine"].is_empty():
+		view.dungeon_ground.add_child(PolishedFloor.new(view, (rock.tile_set.get_source(0) as TileSetAtlasSource).texture, painted["shine"]))
 	view.wall_torches = []
 	for cell: Vector2i in data.grid:
 		if data.grid[cell] == "lamp":
@@ -249,11 +252,9 @@ static func _light_lamps(view: MapView, root: Node2D) -> void:
 		flames.append(Vector2(cell * TILE) + Vector2(float(flame[0]) - 1.0, float(flame[1]) - TILE - 1.0))
 		root.add_child(Lights.make(Vector2(flames[-1].x, cell.y * TILE + TORCH_BEFORE), TORCH_REACH, Lights.FIRE, float(TORCH_ENERGY.get(look, Lights.TORCH_ENERGY)), true))
 	root.add_child(_fires(art, view.wall_torches, still))
-	if _glow_texture == null:
-		_glow_texture = Lights.glow_texture(TORCH_GLOW[0], Color(1.0, 0.72, 0.38), TORCH_GLOW[1], 4)
 	# Added onto the dark, never darkened by it, under the dungeon's own dark
 	# as much as at night.
-	root.add_child(_at_each(flames, _glow_texture, Lights.glow()))
+	root.add_child(_at_each(flames, torch_glow(), Lights.glow()))
 	if not still:
 		if _motes_texture == null:
 			var blank := Image.create(int(TORCH_MOTES.x), int(TORCH_MOTES.y), false, Image.FORMAT_RGBA8)
@@ -265,6 +266,13 @@ static func _light_lamps(view: MapView, root: Node2D) -> void:
 		var dust := _at_each(flames, _motes_texture, motes)
 		dust.position.y = MOTES_BELOW
 		root.add_child(dust)
+
+
+## The glow round a lamp's flame.
+static func torch_glow() -> Texture2D:
+	if _glow_texture == null:
+		_glow_texture = Lights.glow_texture(TORCH_GLOW[0], Color(1.0, 0.72, 0.38), TORCH_GLOW[1], 4)
+	return _glow_texture
 
 
 ## The lamps' flames over their irons (DungeonArt hangs those), one layer for

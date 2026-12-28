@@ -5489,6 +5489,10 @@ msgid "Lamps and fires everywhere light the ground without hard edges, in town, 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Lamps in the Water"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Lamps take their region's colour and a gift: sea glass reaches further on the coast, frost lily heals faster on the pass, and a new grave moss lamp at the Mirefen Pass thins the fog; Aske widens every ring, and healed lamps bring a find some mornings and now and then a visitor"
 msgstr ""
 
@@ -6374,6 +6378,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the river, the duck turns in a curve with her young still in line behind her. Stand near the heron and you will hear its beak take a fish, then its wings as it leaves."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8365,6 +8373,10 @@ msgid "The Kings' Deep: once the Hollow King is down, a stair under his throne l
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Kings' Vault has a floor fit for kings: polished stone, in which the columns, the banners, the lamps and you hang upside down."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Landlord"
 msgstr ""
 
@@ -10126,6 +10138,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Water comes alive: it swells with light, glints here and there, foam laps along every shore, and what stands on a bank is mirrored in it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Water has found its way into the Greyhold Cellars. It stands in the hollows of their floor: the torches burn in it upside down, the dead walk over their own reflections, and now and then a drop falls."
 msgstr ""
 
 #: assets/data/changelog.json

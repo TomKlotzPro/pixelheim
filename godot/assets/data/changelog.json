@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.499.0",
+      "date": "2026-12-28",
+      "codename": "Lamps in the Water",
+      "notes": [
+        "Water has found its way into the Greyhold Cellars. It stands in the hollows of their floor: the torches burn in it upside down, the dead walk over their own reflections, and now and then a drop falls.",
+        "The Kings' Vault has a floor fit for kings: polished stone, in which the columns, the banners, the lamps and you hang upside down.",
+        "On the river, the duck turns in a curve with her young still in line behind her. Stand near the heron and you will hear its beak take a fish, then its wings as it leaves."
+      ]
+    },
+    {
       "version": "0.498.0",
       "date": "2026-12-28",
       "codename": "Still Water",
