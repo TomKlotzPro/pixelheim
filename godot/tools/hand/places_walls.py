@@ -784,6 +784,76 @@ def fort_gate(shut):
     return stand(c, 48, [4, 2], ('opening', 34, crown, 61, g), **flames)
 
 
+# The far end of a gate's passage, 16 wide: the road going off between its verges, or a yard's flags, in the sun.
+ROAD_OFF = '''
+gggvg4r5r4gvgggg
+gvgvg4r55r4gggvg
+ggggv4r55r54gvgg
+gvgg4r555r54ggvg
+ggvg4r555r554gvg
+vggv4r5555r54ggg
+ggg4r55555r554gv
+gvg4r55555r554gg
+vg44r55555rr554v
+gg4r5555555r554g
+g44r5555555r5544
+v44r5555555r5554
+44r55555555rr554'''.split()
+YARD_OFF = '''
+3jbbbj4444jbb333
+jjjbj44444jbbbbj
+bbbjjjj4jjjjbbj3
+b3bbj333jbb3jj33
+3bbbj3bbj3bbbj33
+jbbj3bbbj3bbbbj3
+jjjj3bbbbj3bbbbj
+44bj3bbbbjjbbbjj
+444bjjbbjj4jjj33
+b44bbjjjj444bj3b
+bbbbbj3bbj44bjbb
+bbbbj3bbbbjjj3bb
+jbbjj3bbbbbj3bbb'''.split()
+OFF = {'g': C('grass', 3), 'v': C('grass', 2), 'r': C('earth', 3), '4': C('earth', 4), '5': C('earth', 5)}
+FLAGS = {'3': C('ash', 4), '4': C('ash', 3), 'b': C('ash', 3), 'j': C('ash', 1)}
+
+
+def passage(crown, spring, beyond, sun, stone=S):
+    """What lies under a gate's arch, as deep as its wall is thick: the vault going dark in steps, a jamb on each side, the floor the
+    carts have worn, and what the far mouth shows (`beyond`, its letters `sun`). Whoever walks through stands before it: its foot is its far end."""
+    c, yy, xx = canvas(96, 108)
+    g, cx, deep = 100, 47.5, 16
+    c.map(40, g - deep - len(beyond) + 1, beyond, sun)
+    side, floor = np.full((c.h, c.w), -1), np.clip(g - yy, 0, deep)
+    for d in range(deep + 1):                                 # the arch again and again, each a little further and smaller
+        f = d / deep
+        side[arched(c, cx, 13.5 - 5.5 * f, crown + 9 * f, spring + 5 * f, g)] = d
+    near, on = (side >= 0) & (yy <= g), (floor < side) | (side == deep)
+    wall, ground = near & ~on, near & on & (yy > g - deep)
+    # its stones: the jamb on the left catches the day, the rest is in the shade, courses and joints told as far in as light goes
+    a = np.degrees(np.arctan2(spring + 3 - yy, xx - cx)) % 360
+    n = np.where(yy >= spring + 3, 30 + (yy - spring) // 5, (a / 180 * 9).astype(int))
+    joint = (n != move(n, 1, 0)) | (n != move(n, 0, 1))
+    c.fill(wall, 'ink', 0)
+    c.fill(wall & (side < 10), S, 0)
+    c.fill(wall & (side < 6), S, np.where(joint, 0, 1) + (xx < cx - 4) * (side < 5))
+    # the floor: trodden earth, dark but where a mouth lets the day in, the far one's leaning as every shadow does
+    far, bit = deep - floor, np.round((noise(c.h, c.w, 5, 41, 3) - .5) * 5)
+    t = np.select([(far < 2 + (xx - cx + 8) / 5) & (xx > cx - 9 + far * 1.6), far + bit < 7, floor + bit < 4], [4, 2, 2], 1)
+    for s in (-1, 1):                                         # and two ruts, closing in as they go
+        x, sway = np.round(cx + s * (7.5 - 2.6 * floor / deep) + .4 * np.sin(yy / 2.)), noise(c.h, c.w, 9, 7 + s, 3)
+        t = np.where((xx == x) | ((xx == x + 1) & (sway > .45)), t - 1, np.where((xx == x + 1 + (sway > .45)) & (sway > .3) & (t < 4), t + 1, t))
+    c.fill(ground, 'earth', t)
+    # its sill, hollowed by the same wheels
+    for x0, x1 in ((34, 38), (39, 43), (44, 50), (51, 55), (56, 61)):
+        worn = int(x0 in (39, 51))
+        c.rect(x0, g - 2 + worn, x1, g - 1 + worn, C(S, 2)); c.rect(x0, g - 2 + worn, x1 - 1, g - 2 + worn, C(S, 4 - (x0 > 50))); c.dot(x1, g - 1 + worn, C(S, 1))
+    if stone != S:
+        recode(c, S, stone)
+    c, about = done(c, 48)
+    about['foot'][1] -= deep
+    return c, dict(about, cells=[4, 1])
+
+
 # other faces for the cells one sees most: two plain ones, then what happened there
 FACES = [('rampart_10_b', 10, 1, True, None), ('rampart_10_c', 10, 2, True, None), ('rampart_10_ivy', 10, 1, True, 'ivy'), ('rampart_10_mended', 10, 2, True, 'mended'),
          ('rampart_10_chalk', 10, 0, True, 'chalk'), ('rampart_10_jackdaw', 10, 2, True, 'jackdaw'), ('rampart_10_slit', 10, 1, True, 'slit'),
@@ -803,6 +873,7 @@ def pieces():
     for state in ('shut', 'open', 'burnt'):
         out['gate_town_' + state] = gate(state)
     out['fort_gate_shut'], out['fort_gate_open'], out['gate_lamp'] = fort_gate(True), fort_gate(False), gate_lamp()
+    out['gate_town_way'], out['fort_gate_way'] = passage(65, 76, ROAD_OFF, OFF), passage(66, 74, YARD_OFF, FLAGS, 'keep')
     return out
 
 

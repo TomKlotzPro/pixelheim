@@ -21,6 +21,8 @@ const STONE := {"town": "rampart", "overworld": "rampart", "greyhold": "fort", "
 const GATE := {"rampart": "gate_town_open", "fort": "fort_gate_open"}
 ## The town's gate while the Night of Ash's ruins still stand.
 const BURNT := "gate_town_burnt"
+## What lies under each gate's arch: its vault, its jambs, its floor.
+const WAYS := {"gate_town_open": "gate_town_way", "gate_town_burnt": "gate_town_way", "fort_gate_open": "fort_gate_way"}
 const TOWER := {"rampart": "tower", "fort": "fort_tower"}
 ## A run's plain faces, one cell after the other, never one twice.
 const FACES := ["", "_b", "_c", "_b", "", "_c", "", "_b", "", "_c"]
@@ -53,6 +55,7 @@ const HIDES := 2
 
 static var _tiles: TileSet
 static var _sources := {}
+static var _unrimmed: ShaderMaterial
 
 
 ## The wall on `grid` (its cells of PunyTerrain.RAMPART), as drawn: {"pieces":
@@ -171,13 +174,19 @@ static func ashen(done: Array) -> bool:
 static func raise(view: MapView) -> void:
 	var planned := view.rampart
 	var layers := {}
+	# A gate a cell wide stands over the wall at its ends, which would show under its arch.
+	var under := []
+	for gate: Dictionary in planned["gates"]:
+		if gate["cells"].size() == 1:
+			under.append_array(gate["towers"])
 	for cell: Vector2i in planned["pieces"]:
 		var span := floori(cell.x / float(SPAN))
 		if not layers.has(span):
 			layers[span] = _layer()
 			view.actors.add_child(layers[span])
 		var piece: String = planned["pieces"][cell]
-		(layers[span] as TileMapLayer).set_cell(cell, _sources[piece], Vector2i.ZERO)
+		if cell not in under:
+			(layers[span] as TileMapLayer).set_cell(cell, _sources[piece], Vector2i.ZERO)
 		var drawn := Vector2(TILE, WorldArt.size(FAMILY, piece).y - 1)
 		view.house_shadows[Rect2(HouseArt.foot_of(Rect2i(cell, Vector2i.ONE)) - Vector2(drawn.x / 2.0, drawn.y), drawn)] = []
 	for layer: TileMapLayer in layers.values():
@@ -194,6 +203,20 @@ static func raise(view: MapView) -> void:
 			HouseArt.stand_on_row(view, planned[kind][cell], cell, 1)
 	for gate: Dictionary in planned["gates"]:
 		HouseArt.stand_on_row(view, gate["piece"], gate["cells"][0], gate["cells"].size())
+		var way := WorldArt.sprite(FAMILY, WAYS[gate["piece"]])
+		# Sorted on its far end: whoever walks through stands before it.
+		way.position = HouseArt.foot_of(Rect2i(gate["cells"][0], Vector2i(gate["cells"].size(), 1))) + Vector2.UP * TILE
+		way.material = _goes_on()
+		way.add_to_group("decor")
+		view.actors.add_child(way)
+
+
+## Seen through, with no edge of its own: neither rounded nor rimmed.
+static func _goes_on() -> ShaderMaterial:
+	if _unrimmed == null:
+		_unrimmed = MapLayer.see_through_material().duplicate() as ShaderMaterial
+		_unrimmed.set_shader_parameter("goes_on", true)
+	return _unrimmed
 
 
 ## A layer of wall, sorted among the actors row by row.
@@ -213,8 +236,6 @@ static func tileset() -> TileSet:
 	if _tiles == null:
 		_tiles = TileSet.new()
 		_tiles.tile_size = Vector2i(TILE, TILE)
-		var goes_on := MapLayer.see_through_material().duplicate() as ShaderMaterial
-		goes_on.set_shader_parameter("goes_on", true)
 		for piece: String in WorldArt.family(FAMILY):
 			if not (piece.begins_with("rampart_") or piece.begins_with("fort_")) or WorldArt.about(FAMILY, piece)["cells"] != [1.0, 1.0]:
 				continue
@@ -230,7 +251,7 @@ static func tileset() -> TileSet:
 			tile.texture_origin = Vector2i(0, (drawn.y - TILE) / 2)
 			tile.y_sort_origin = TILE / 2
 			if drawn.x > TILE:
-				tile.material = goes_on
+				tile.material = _goes_on()
 			_sources[piece] = _tiles.add_source(source)
 	return _tiles
 

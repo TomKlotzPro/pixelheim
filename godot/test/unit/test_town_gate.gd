@@ -259,3 +259,23 @@ func test_a_save_from_before_wakes_inside_the_walls() -> void:
 	var overworld := MapData.load_by_id("overworld")
 	assert_eq(Ways.standing(overworld, Vector2i(47, 42)), Vector2i(47, 41), "in the Reach's gate: on the road before it")
 	assert_eq(Ways.standing(overworld, OUTSIDE), OUTSIDE, "on the road, where it stood")
+
+
+## Under each gate's arch lies its passage, drawn to its last pixel: the bare
+## road, or a raw cell of the ground, stood in it like a board.
+func test_no_ground_shows_through_an_arch() -> void:
+	var sheet := (load(WorldArt.SHEET % Rampart.FAMILY) as Texture2D).get_image()
+	for gate: String in Rampart.GATE.values() + [Rampart.BURNT]:
+		var way: String = Rampart.WAYS[gate]
+		var front := Rect2i(WorldArt.texture(Rampart.FAMILY, gate).region)
+		var behind := Rect2i(WorldArt.texture(Rampart.FAMILY, way).region)
+		# A cell further off than the gate, for whoever walks through to stand before it.
+		var off := Vector2i(WorldArt.foot(Rampart.FAMILY, way) - WorldArt.foot(Rampart.FAMILY, gate)) + Vector2i.DOWN * MapView.TILE
+		var opening: Array = WorldArt.about(Rampart.FAMILY, gate)["opening"]
+		var bare := 0
+		for y in range(int(opening[1]), int(opening[3])):
+			for x in range(int(opening[0]), int(opening[2]) + 1):
+				var under := behind.position + Vector2i(x, y) + off
+				if sheet.get_pixelv(front.position + Vector2i(x, y)).a8 == 0 and not (behind.has_point(under) and sheet.get_pixelv(under).a8 == 255):
+					bare += 1
+		assert_eq(bare, 0, "%s: its passage fills its arch" % gate)
