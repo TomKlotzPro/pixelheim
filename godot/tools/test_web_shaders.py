@@ -25,6 +25,7 @@ class WebShadersTest(unittest.TestCase):
             page = shell.read()
         self.assertIn("replace('%s', lights)" % web_shaders.YOURS, page)
         self.assertIn("fetch('shaders.json')", page)
+        self.assertIn("platform === 'macOS'", page, "on Windows they are made twice, and at every launch")
 
 
 if __name__ == "__main__":

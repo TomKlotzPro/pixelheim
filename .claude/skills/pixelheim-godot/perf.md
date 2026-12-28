@@ -85,7 +85,7 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - **Read a picture or a noise only inside the branch that draws with it.**
 - **The browser refuses what the desktop accepts.** After touching a shader, run `gut.sh test_everything_loads`, then one `web_perf.py` run on a map that shows it.
 - **On Windows a browser gives each shader to Direct3D's compiler, whose time grows about with the cube of its length**: the ground in one piece froze a first launch for up to a minute. Cut a long shader by `#define`s that say what it never draws, as `region_tint.gdshaderinc` is into five (`ground`, `ground_waters`, `planks`, `canopy`, `region_tint`), rather than give it one more switch.
-- **The page makes every shader in the background while the game arrives** (`web/shell.html`), from the list `tools/web_shaders.py` reads off each export: a new one is on it by itself.
+- **On a Mac the page makes every shader in the background while the game arrives** (`web/shell.html`), from the list `tools/web_shaders.py` reads off each export: a cold launch takes 13 s instead of 26. Never on Windows: the game makes them again, and its own are pushed out of the browser's cache, so every launch is as slow as the first (tried on GitHub's machines, branch `tomklotz/windows-look`).
 - **A first draw compiles, 5 to 18 ms in the browser.** `ShaderWarm` does it ahead for every file in `godot/shaders/` and four ways of drawing: sprite, nine-patch, polygon, particles. Add a fifth, or a shader written in a script, yourself.
 - **Lit and unlit are two compilations.** `LightRig.warm()` draws a map under a light for its first frames. Set `light_mask = 0` on what no light should reach, and it never needs the second.
 

@@ -42,6 +42,11 @@ func test_a_few_probes_at_a_time_unlit_then_lit_then_gone() -> void:
 	# Four ways to draw in Lights' four materials, then the game's own.
 	var total := 16 + ShaderWarm.files().size()
 	assert_eq(ShaderWarm.left.size(), total)
+	for file in ShaderWarm.SLOW:
+		warm._process(0.0)
+		assert_eq(warm._probes.size(), 1, "%s by itself" % file)
+		warm._process(0.0)
+	total -= ShaderWarm.SLOW.size()
 	assert_eq(warm._light.range_item_cull_mask, ShaderWarm.LIGHT_LAYER, "its light reaches its probes alone")
 	warm._process(0.0)
 	assert_eq(warm._probes.size(), ShaderWarm.AT_ONCE)
@@ -88,6 +93,6 @@ func test_the_next_launches_wait_for_the_slow_few() -> void:
 	while ShaderWarm.warming and frames < 20:
 		warm._process(0.0)
 		frames += 1
-	assert_between(frames, 3, 5, "a handful of frames")
+	assert_eq(frames, 2 * ShaderWarm.SLOW.size() + 1, "a handful of frames")
 	assert_eq(ShaderWarm.kept.slice(0, ShaderWarm.SLOW.size()).map(func(shader: Shader) -> String: return shader.resource_path.get_file().get_basename()), ShaderWarm.SLOW as Array)
 	assert_eq(warm._probes.size(), 1, "the rest one by one as the title plays")

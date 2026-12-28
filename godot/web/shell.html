@@ -330,7 +330,7 @@ function alive() {
 		// Nothing for a while, with more to come: say so, honestly, until it
 		// moves again; else the next line of the world in its turn (reduced
 		// motion: the one).
-		if (!ready && target < 1 && clock - movedAt > STALL_S) {
+		if ((ready || target < 1) && clock - movedAt > STALL_S) {
 			say(come < 1 ? WORDS.stalled : WORDS.making);
 		} else if (line.textContent === WORDS.stalled || (!still && clock - saidAt > TIP_S)) {
 			tip = (tip + 1) % WORDS.tips.length;
@@ -394,8 +394,9 @@ function alive() {
 		// Should it never, the page goes anyway.
 		started: function () {
 			ready = true;
-			target = 1;
-			setTimeout(leave, 120000);
+			come = target = 1;
+			movedAt = clock;
+			setTimeout(leave, 180000);
 		},
 		// The notice over the picture, and the page stays.
 		fail: function (detail, final, title) {
@@ -406,14 +407,15 @@ function alive() {
 }
 
 // The game's shaders, made in the background while it arrives, from their
-// sources kept beside it (tools/web_shaders.py). Made only as the game asks,
-// each holds the page still: up to a minute of that on Windows. The browsers
-// of Chrome's family give what one canvas made to the next one that asks, so
-// the game finds them ready. This resolves once they are made, or can't be,
-// or after SHADERS_S: the game makes what it lacks.
+// sources kept beside it (tools/web_shaders.py): on a Mac, where Chrome's
+// family gives what one canvas made to the next one that asks, a first launch
+// takes half the time. Nowhere else: on Windows the game made them all over
+// again, and these pushed its own out of what the browser keeps, so that
+// every launch was as long as the first. This resolves once they are made,
+// or can't be, or after SHADERS_S: the game makes what it lacks.
 const SHADERS_S = 90;
 const shaders = new Promise((over) => {
-	const gl = navigator.userAgentData && document.createElement('canvas').getContext('webgl2');
+	const gl = navigator.userAgentData && navigator.userAgentData.platform === 'macOS' && document.createElement('canvas').getContext('webgl2');
 	const ahead = gl && gl.getExtension('KHR_parallel_shader_compile');
 	if (!ahead) {
 		over();

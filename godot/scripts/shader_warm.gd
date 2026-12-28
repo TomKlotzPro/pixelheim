@@ -19,8 +19,8 @@ extends Node2D
 ## The light's own layer: nothing else in the game is lit by it.
 const LIGHT_LAYER := 1 << 19
 const SHADERS := "res://shaders"
-## How many are drawn at once under the loading picture: few enough that no
-## frame takes seconds.
+## How many are drawn at once under the loading picture, but for the slow
+## ones: few enough that no frame takes seconds.
 const AT_ONCE := 4
 ## The ground's, a tenth of a second each on a Mac even when it keeps them:
 ## first on the list, and always before the title.
@@ -101,7 +101,8 @@ func _process(_delta: float) -> void:
 			GameState.settings.save_file()
 		queue_free()
 		return
-	for one in mini(AT_ONCE if warming else 1, left.size()):
+	var slow: bool = left[0][0] == SHADER and String(left[0][1]).get_file().get_basename() in SLOW
+	for one in mini(AT_ONCE if warming and not slow else 1, left.size()):
 		var probe := _made(left.pop_front())
 		probe.light_mask = LIGHT_LAYER
 		add_child(probe)
