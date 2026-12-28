@@ -23,7 +23,7 @@ static func text() -> String:
 		Text.t("What happened:"),
 		"",
 		" ".join(["Pixelheim", SaveCodec.game_version(), at.map_id, at.cell]),
-		" ".join([_machine(), RenderingServer.get_video_adapter_name(), size, int(Engine.get_frames_per_second()), "fps"]),
+		" ".join([machine(), RenderingServer.get_video_adapter_name(), size, int(Engine.get_frames_per_second()), "fps"]),
 	])
 	_guard.lock()
 	lines.append_array(_heard)
@@ -33,7 +33,7 @@ static func text() -> String:
 
 
 ## The browser as it names itself, or the system.
-static func _machine() -> String:
+static func machine() -> String:
 	if OS.has_feature("web"):
 		return str(JavaScriptBridge.eval("navigator.userAgent"))
 	return OS.get_name() + " " + OS.get_version()

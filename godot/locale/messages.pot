@@ -25245,6 +25245,10 @@ msgid "Resume"
 msgstr ""
 
 #: scripts/pause_screen.gd
+msgid "Safari may forget a game left alone for a week. Chrome, Edge and Firefox keep it."
+msgstr ""
+
+#: scripts/pause_screen.gd
 msgid "Saves"
 msgstr ""
 

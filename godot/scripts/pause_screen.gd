@@ -55,6 +55,8 @@ func _open() -> void:
 	menu.add_theme_constant_override("separation", 8)
 	column.add_child(menu)
 	footer = UiStyle.label("Progress is saved automatically.", 13, UiStyle.FADED)
+	if forgets(ProblemNote.machine()):
+		footer = UiStyle.label("Safari may forget a game left alone for a week. Chrome, Edge and Firefox keep it.", 13, UiStyle.INK)
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	footer.custom_minimum_size = Vector2(296, 0)
@@ -140,6 +142,14 @@ func _report() -> void:
 	footer.add_theme_color_override("font_color", UiStyle.INK)
 	Sound.play("ui_confirm")
 	_draw()
+
+
+## Whether the browser that calls itself `agent` clears what a site has saved
+## when its player stays away for a week, whatever it was asked
+## (GameState._ask_to_keep).
+static func forgets(agent: String) -> bool:
+	var called := agent.to_lower()
+	return called.contains("version/") and called.contains("safari/") and not called.contains("chrom")
 
 
 ## The keys along the bottom, written again as Options close: a key may
