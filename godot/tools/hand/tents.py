@@ -700,6 +700,16 @@ aab...ab...bc
 ....abbbbc...
 ......bc.....""".split()
 
+KEG = """
+..hhhh..
+.habcbH.
+haabcbbH
+haabcbcH
+habkcbcH
+habbcbcH
+.HbbcbH.
+..HHHH..""".split()
+
 
 def pirate():
     """A sail that will not see another gale, on the two oars of the boat it was cut from."""
@@ -726,12 +736,8 @@ def pirate():
     bound(s, 42, 48, 32, 0, 'thatch', 5)
     c.outline()
     s.glowing((8, 13, 19, 26), 5)
-    def chest(n):
-        n.rect(17, 66, 32, 74, C('chestnut', 1)); n.rect(17, 66, 32, 68, C('chestnut', 3)); n.rect(18, 65, 31, 65, C('chestnut', 4)); n.rect(17, 69, 32, 69, C('chestnut', 0)); n.rect(17, 74, 32, 74, C('chestnut', 0)); n.rect(17, 71, 32, 71, C('chestnut', 2))
-        for x in (19, 29):
-            n.rect(x, 65, x + 1, 74, C('blackiron', 3)); n.rect(x + 1, 66, x + 1, 74, C('blackiron', 1))
-        n.map(23, 68, ['ggg', 'gkg', '.d.'], {'g': C('gilt', 3), 'k': INK, 'd': C('gilt', 1)})
-    s.front(chest)
+    for x, y in ((16, 67), (25, 67), (20, 60)):  # what they run by night (a chest here was tried for, and never opened)
+        s.front(lambda n: n.map(x, y, KEG, {'h': C('blackiron', 4), 'H': C('blackiron', 2), 'a': C('timber', 4), 'b': C('timber', 3), 'c': C('timber', 2), 'k': INK}))
     s.front(lambda n: n.map(62, 57, ANCHOR, {'a': C('blackiron', 4), 'b': C('blackiron', 2), 'c': C('blackiron', 1), 'r': C('drift', 4), 's': C('drift', 2)}))
     s.rope((47, 35), (60, 46), (68, 57)); s.rope((70, 59), (72, 66), (68, 72), (73, 74.6), (62, 75))
     s.front(lambda n: solid(n, area((48, 33, 1), (53, 31.6), (58, 33.6), (63, 32.8, 1), (60, 36, 1), (62.4, 39, 1), (56, 38.6), (51, 38), (48, 37.4, 1)), 'rust', 3))   # what the last gale left loose

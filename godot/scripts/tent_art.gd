@@ -100,16 +100,16 @@ static func pitch(view: MapView, root: Node2D, cell: Vector2i, name: String, spa
 	MapLayer.cast(view, Vector2(cell * TILE) + Vector2(TILE, TILE), float(facts["wide"]), float(facts["tall"]))
 
 
-## `name`'s picture, or what shines of it (`lit`), its origin at the top of
-## its two cells: what stands north of it is behind the tent, and seen through
-## it there (see_through.gdshaderinc); one beside it is not, and takes no bite
-## of it.
+## `name`'s picture, or what shines of it (`lit`), its origin on its root, the
+## line it is sorted on: whoever stands behind that is drawn under the tent, and
+## seen in it (see_through.gdshaderinc). From the top of its cells, as it was,
+## one beside it was under its side and out of sight.
 static func _cloth(name: String, lit: bool, ground: Vector2, look: Dictionary) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.texture = WorldArt.texture(FAMILY, name, 0, lit)
 	sprite.centered = false
-	sprite.position = ground
-	sprite.offset = corner(name)
+	sprite.position.x = ground.x
+	sprite.offset = corner(name) + Vector2(0, ground.y)
 	MapLayer.sway(sprite, look)
 	return sprite
 

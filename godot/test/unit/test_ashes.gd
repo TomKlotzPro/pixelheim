@@ -61,7 +61,7 @@ func test_the_keepers_trade_from_stalls_and_sela_keeps_a_tent() -> void:
 	var elder: Dictionary = on_square[ids.find("elder")]
 	assert_string_contains(elder["lines"][0], "burned")
 	var map := _town()
-	assert_eq(map.tile_at(Vector2i(33, 25)), "crate", "Odo's stall")
+	assert_eq(map.tile_at(Vector2i(33, 24)), "crate", "Odo's stall")
 	assert_ne(Town.ashes_tent([]), Vector2i(-1, -1))
 	# PIX-543: a tent that reads as one, two cells wide (it was a triangle the
 	# hero's size), on open ground, Sela standing at its east side.

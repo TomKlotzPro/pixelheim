@@ -195,6 +195,10 @@ func test_a_way_out_never_opens_under_the_hero_nor_in_the_rock() -> void:
 	assert_eq(map.tile_at(by_wall), "floor")
 	assert_false(map.portals.has(by_wall))
 	assert_eq(Depths.way_out_cell(MapData.load_by_id("seacave"), Vector2i(10, 10)), Depths.NOWHERE, "no shortcut, no way out")
+	# By the Captain's bell: clear of its frame, which hid half the stair.
+	var hall := _opened("cellars_hall")
+	var bell := Tide.cells_of(hall, WatchBells.BELL)[0]
+	assert_eq(Depths.way_out_cell(hall, bell + Vector2i.LEFT), bell + Vector2i.LEFT * 2, "not behind the bell")
 
 
 ## The Tidecaller fell just behind a boulder, and its stair came up half under

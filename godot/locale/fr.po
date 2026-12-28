@@ -10501,8 +10501,8 @@ msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oska
 msgstr "(Un soupir long de cinquante ans.) …Alors ma garde est finie. (Il vous tend le bouclier d'Oskar.) Portez-le-lui. Dites-lui que je l'ai gardé."
 
 #: assets/data/combat.json
-msgid "(Captain Hale lies down on the stone between his knights, and turns to dust.)"
-msgstr "(Le capitaine Hale s'allonge sur la pierre, entre ses chevaliers, et tombe en poussière.)"
+msgid "(Captain Hale sets his sword to the stone, between his knights, and turns to dust where he stands.)"
+msgstr "(Le capitaine Hale pose la pointe de son épée sur la pierre, entre ses chevaliers, et tombe en poussière, debout.)"
 
 #: assets/data/combat.json
 msgid "(He holds out a crown. It's his second best.) For the carriage. I always paid carriage."
@@ -12251,6 +12251,10 @@ msgstr "Le Chevalier noyé tire son épée rouillée - la tourbière se lève a
 #: assets/data/combat.json
 msgid "The Drowned Knight points, and the bog reaches for you!"
 msgstr "Le Chevalier noyé tend le doigt, et la tourbière se tend vers vous !"
+
+#: assets/data/combat.json
+msgid "The Hollow Captain hears the bell, not you. He won't listen to anyone while he can still lift that sword."
+msgstr "Le Capitaine Creux entend la cloche, pas vous. Il n'écoutera personne tant qu'il pourra lever cette épée."
 
 #: assets/data/combat.json
 msgid "The Hollow Captain raises Oskar's shield - \"Hold the line!\""

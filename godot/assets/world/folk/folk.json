@@ -5,7 +5,7 @@
   "smith": {"build": "stout", "task": 4, "fps": 4, "stride": 4},
   "odo": {"build": "stout", "task": 4, "fps": 4, "stride": 4},
   "alchemist": {"build": "robe", "task": 4, "fps": 4, "stride": 4},
-  "bram": {"build": "stout", "task": 4, "fps": 4, "stride": 4},
+  "bram": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "lies": 2},
   "ana": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
   "child": {"build": "child", "task": 4, "fps": 4, "stride": 4},
   "child_alt": {"build": "girl", "task": 4, "fps": 4, "stride": 4},

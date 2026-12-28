@@ -218,7 +218,7 @@
       ],
       "minTownTier": 0,
       "prologue": {
-        "x": 62,
+        "x": 63,
         "y": 12,
         "step": 3,
         "pinned": true,
@@ -262,7 +262,7 @@
         "rain": "Rain! Nobody hurries away from a counter in the rain. Browse. Drip. Take your time.",
         "night": "Am I open late? I'm always open late. I can't sleep with all this cheese unsold."
       },
-      "stall": {"x": 34, "y": 25, "project": "odos_store"}
+      "stall": {"x": 34, "y": 24, "project": "odos_store"}
     },
     {
       "id": "smith",
@@ -297,7 +297,7 @@
         "rain": "Rain. Good for the bucket, bad for steel. Dry yours. With a rag. Not your sleeve.",
         "night": "The hammer doesn't mind the hour. The neighbours do. I'm using the small hammer."
       },
-      "stall": {"x": 46, "y": 25, "project": "hildas_forge"}
+      "stall": {"x": 46, "y": 24, "project": "hildas_forge"}
     },
     {
       "id": "alchemist_vex",

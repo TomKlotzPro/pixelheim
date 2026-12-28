@@ -1163,7 +1163,7 @@
       "name": "Old Steel",
       "category": "misc",
       "sprite": "ingot",
-      "weight": 2,
+      "weight": 1,
       "value": 20,
       "description": "Broken blades and rusted mail from Greyhold's armoury. Good steel under the rust."
     },

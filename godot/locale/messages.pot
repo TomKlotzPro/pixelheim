@@ -10501,7 +10501,7 @@ msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oska
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(Captain Hale lies down on the stone between his knights, and turns to dust.)"
+msgid "(Captain Hale sets his sword to the stone, between his knights, and turns to dust where he stands.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12250,6 +12250,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "The Drowned Knight points, and the bog reaches for you!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Hollow Captain hears the bell, not you. He won't listen to anyone while he can still lift that sword."
 msgstr ""
 
 #: assets/data/combat.json

@@ -143,20 +143,13 @@ func _ready() -> void:
 
 ## Lying pinned under a burning beam on the Night of Ash (PIX-515: Bram
 ## stood in the street with no beam while his line said he lay under one).
-## He lies on his back, head to the west: his standing figure turned on its
-## side (the folk are drawn only standing, and a
-## figure's fall is cut where no dye reaches: he fell in another man's
-## clothes). The beam is AshArt's charred log lying east to west along his
-## legs and lower body, as the Ash's fallen logs lie, his head and chest
-## clear of its west end (turned north to south beside him it read as a
-## burning fence post standing by a lump); FireArt's flames stand on its
-## middle, clear of him and of its east end, with a blaze's light of its own.
-## Where the figure's frame stands on the cell, turned.
-const TURNED_AT := Vector2(-8, 2)
-## Where the beam lies from his middle, where each flame stands on it (from
-## its middle), and how far its light reaches.
-const BEAM_AT := Vector2(9, 3)
-const BEAM_FLAMES: Array[Vector2] = [Vector2(-3, 0), Vector2(3, 0)]
+## He lies on his front, head to the west and up, an arm out (his look's
+## `lies`, folk_looks.py), the beam down across his hips; FireArt's flames
+## stand on its far end, clear of him, with a blaze's light of their own.
+## Where the beam's near end lies from his middle, where each flame stands on
+## it (from there), and how far its light reaches.
+const BEAM_AT := Vector2(1, 17)
+const BEAM_FLAMES: Array[Vector2] = [Vector2(13, -34), Vector2(11, -27)]
 const BEAM_LIGHT := 44.0
 ## Where his mark's tail points, from the cell's middle: the top of his
 ## chest, as low as it goes without hiding him (a head higher, as over a
@@ -168,14 +161,15 @@ const SHIFT_SECONDS := 0.25
 const ROLL := 22.0
 const ROLL_SECONDS := 0.6
 ## The middle of a body lying, the beam's and theirs under it: BODY, ending
-## at BODY_FOOT.
+## at BODY_FOOT; and theirs, out to the hand they hold out (a hero come from
+## the west stood behind their face).
 const LYING := BODY_FOOT - BODY.y / 2.0
+const LYING_WEST := -7.0
 ## The beam while they lie under it, else null.
 var beam: Node2D
 ## The beam's cell east of them, blocked while it lies there: from the
 ## east the hero stood in its fire, the flames over their legs.
 var _beam_body: CollisionShape2D
-var _stood := Vector2.ZERO
 ## Their standing body, kept while they lie: lying, they stop the hero no
 ## higher than the beam over them does (PIX-571: Bram's body still ran up to
 ## his standing head, so a hero come along the beam's top from the east
@@ -184,15 +178,10 @@ var _stood_body: Array = []
 
 
 func _pin() -> void:
-	_stood = sprite.position
-	sprite.stop()
-	sprite.rotation = -PI / 2.0
-	sprite.position = TURNED_AT
+	sprite.play("lies_down")
 	beam = Node2D.new()
 	beam.position = BEAM_AT
-	var timber := Sprite2D.new()
-	timber.texture = AshArt.texture("beam")
-	beam.add_child(timber)
+	beam.add_child(WorldArt.sprite("story", "beam_fallen"))
 	var size: Vector2i = FireArt.KINDS["lick"]
 	for i in BEAM_FLAMES.size():
 		var flame := AnimatedSprite2D.new()
@@ -215,7 +204,7 @@ func _pin() -> void:
 	add_child(_beam_body)
 	_stood_body = [body.shape, body.position]
 	body.shape = rect
-	body.position = Vector2(0, LYING)
+	body.position = Vector2(LYING_WEST, LYING)
 
 
 ## The beam off them (the hero's shoulder to it: Talks.talk): it
@@ -247,8 +236,6 @@ func _stand() -> void:
 	_beam_body = null
 	body.shape = _stood_body[0]
 	body.position = _stood_body[1]
-	sprite.rotation = 0.0
-	sprite.position = _stood
 	_idle("down")
 	_place_mark()
 
