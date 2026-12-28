@@ -344,9 +344,11 @@ func _tell(next: MapData, arrival: Vector2i, how: int, changing: bool, first_vis
 
 
 ## What the camera is held in on `map`: a room is drawn a row over its cells,
-## its back wall's coping.
+## its back wall's coping, and its last row is the yard past its door; so it
+## stands between the Next line and the dock, which cover neither its windows
+## nor the mark over whoever keeps it.
 func _bounds_of(map: MapData) -> Rect2:
-	return Rect2(Vector2.ZERO, Vector2(map.size * World.TILE)).grow_side(SIDE_TOP, World.TILE if RoomArt.is_room(map.id) else 0)
+	return Rect2(Vector2(0, -World.TILE if RoomArt.is_room(map.id) else 0), Vector2(map.size * World.TILE))
 
 
 ## The place wakes to the hero: its foes, what their back brings, its sounds,
