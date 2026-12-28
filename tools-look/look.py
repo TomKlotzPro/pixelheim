@@ -9,7 +9,7 @@ const front = performance.now() - t; if (!ok) return {name: p.name, failed: gl.g
 const prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); for (const [i, n] of p.at) gl.bindAttribLocation(prog, i, n);
 t = performance.now(); gl.linkProgram(prog); while (!gl.getProgramParameter(prog, 0x91B1)) await new Promise(r => setTimeout(r, 15)); const linked = gl.getProgramParameter(prog, gl.LINK_STATUS);
 const link = performance.now() - t; const d = gl.getExtension('WEBGL_debug_shaders');
-return {name: p.name, front: Math.round(front), link: Math.round(link), linked, log: linked ? '' : String(gl.getProgramInfoLog(prog)).slice(0, 1500), hlsl: p.keep && d ? d.getTranslatedShaderSource(f) : ''}; }"""
+return {name: p.name, front: Math.round(front), link: Math.round(link), linked, log: String(gl.getProgramInfoLog(prog)).slice(0, 700), hlsl: p.keep && d ? d.getTranslatedShaderSource(f) : ''}; }"""
 os.makedirs("out", exist_ok=True)
 which = sys.argv[1]
 with sync_playwright() as p:
