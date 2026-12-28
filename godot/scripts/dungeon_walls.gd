@@ -29,19 +29,45 @@ const UPRIGHT := 3
 static var _dots := {}
 
 
-## The floor and the rock of `shape` on `ground` and `rock`, from the look's
-## sheet `from` and its pieces there (`cuts`: DungeonArt._sheet), their first
-## pixel that of the cell EDGE up and left of the map's.
-static func lay(shape: DungeonShape, from: Image, cuts: Dictionary, ground: Image, rock: Image) -> void:
+## How many times `edge` is asked for: as often as a look's crust has steps.
+const EDGES := 4
+
+
+## The floor laid everywhere, and the edges of the rock worked out. `work` is
+## DungeonArt's: its `shape`, `sheet` (DungeonArt._sheet), and its `ground` and
+## `rock`, their first pixel that of the cell EDGE up and left of the map's.
+static func begin(work: Dictionary) -> void:
+	var ground: Image = work["ground"]
 	for y in range(DungeonArt.EDGE * MapView.TILE - BAND, ground.get_height(), BAND):
 		for x in range(DungeonArt.EDGE * MapView.TILE - BAND, ground.get_width(), BAND):
-			ground.blit_rect(from, cuts["floor"], Vector2i(x, y))
-	var sides := _sides(shape)
-	var runs := _runs(shape)
-	if shape.built:
-		_cope(sides, runs, from, cuts["rim"], rock)
-	else:
-		_crust(shape, sides, cuts, rock)
+			ground.blit_rect(work["sheet"]["image"], work["sheet"]["floor"], Vector2i(x, y))
+	work["sides"] = _sides(work["shape"])
+	work["runs"] = _runs(work["shape"])
+	if not work["shape"].built:
+		work["spots"] = _spots(work["shape"], work["sides"])
+
+
+## The rock's edge, the `i`-th time of EDGES: a step of its crust, the deepest
+## first, or all of its coping at once.
+static func edge(work: Dictionary, i: int) -> void:
+	var cuts: Dictionary = work["sheet"]
+	if not work["shape"].built:
+		if i < cuts["steps"].size():
+			_crust(work["spots"], cuts, cuts["steps"].size() - 1 - i, work["rock"])
+	elif i == 0:
+		_cope(work["sides"], work["runs"], cuts["image"], cuts["rim"], work["rock"])
+
+
+## The walls stood up along their feet, and their shade on the floor.
+static func stand(work: Dictionary) -> void:
+	var shape: DungeonShape = work["shape"]
+	var cuts: Dictionary = work["sheet"]
+	var from: Image = cuts["image"]
+	var ground: Image = work["ground"]
+	var rock: Image = work["rock"]
+	var sides: Array = work["sides"]
+	var runs: Array = work["runs"]
+	if not shape.built:
 		for run: Array in runs:
 			rock.fill_rect(Rect2i(run[0], run[2] - 1, run[1], 1), cuts["ink"])
 			rock.fill_rect(Rect2i(run[0], run[4], run[1], 1), cuts["ink"])
@@ -139,42 +165,45 @@ static func _shade(from: Image, low: Rect2i, ground: Image, on: Rect2i) -> void:
 		on.size.y -= part
 
 
-## The rock's edge where nobody laid it: `cuts.crust`'s steps, the deepest
-## first, each a dot every few pixels of the line, as wide as the step is deep
-## there; lit where the ground lies north or west of it.
-static func _crust(shape: DungeonShape, sides: Array, cuts: Dictionary, rock: Image) -> void:
-	# [x, y, whether it is lit], along the line's flat parts and up its sides.
-	var spots: Array[PackedInt32Array] = [PackedInt32Array(), PackedInt32Array()]
+## Every pixel of the rock's line that its crust is stroked from: [x, y, whether
+## it is lit: where the ground lies north or west of it], along the line's flat
+## parts, and up its sides.
+static func _spots(shape: DungeonShape, sides: Array) -> Array[PackedInt32Array]:
+	var out: Array[PackedInt32Array] = [PackedInt32Array(), PackedInt32Array()]
 	for x in shape.size.x:
 		var column := shape.spans[x]
 		for i in range(0, column.size(), DungeonShape.PARTS):
 			var top := column[i + DungeonShape.TOP]
 			var end := column[i + DungeonShape.END] - 1
-			spots[0].append_array([x, top, int(shape.near(x + SLOPE, top, DungeonShape.TOP) - shape.near(x - SLOPE, top, DungeonShape.TOP) > SLOPE * 2)])
-			spots[0].append_array([x, end, int(shape.near(x + SLOPE, end + 1, DungeonShape.END) - shape.near(x - SLOPE, end + 1, DungeonShape.END) <= SLOPE * 2)])
+			out[0].append_array([x, top, int(shape.near(x + SLOPE, top, DungeonShape.TOP) - shape.near(x - SLOPE, top, DungeonShape.TOP) > SLOPE * 2)])
+			out[0].append_array([x, end, int(shape.near(x + SLOPE, end + 1, DungeonShape.END) - shape.near(x - SLOPE, end + 1, DungeonShape.END) <= SLOPE * 2)])
 	for side: Array in sides:
 		if side[2] - side[1] >= UPRIGHT:
 			for y in range(side[1], side[2]):
-				spots[1].append_array([side[0] - int(side[3] == WEST), y, int(side[3] == WEST)])
+				out[1].append_array([side[0] - int(side[3] == WEST), y, int(side[3] == WEST)])
+	return out
+
+
+## The rock's edge where nobody laid it: the `k`-th of `cuts.steps`, a dot every
+## few pixels of the line (`spots`), as wide as the step is deep there.
+static func _crust(spots: Array[PackedInt32Array], cuts: Dictionary, k: int, rock: Image) -> void:
 	var wander := FastNoiseLite.new()
 	wander.noise_type = FastNoiseLite.TYPE_VALUE
 	wander.frequency = 0.2
-	var steps: Array = cuts["steps"]
 	var square: int = cuts["square"]
-	for k in range(steps.size() - 1, -1, -1):
-		var far := float(steps[k][0]) + 1.0
-		var more := float(steps[k][1])
-		var every := maxi(int(far * 0.5), 1)
-		for upright in 2:
-			var along := spots[upright]
-			for i in range(0, along.size(), 3):
-				if along[i + upright] % every != 0:
-					continue
-				var at := Vector2i(along[i], along[i + 1])
-				var off := at / square * (5 if square > 1 else 1)
-				var deep := far + more * clampf(0.5 + 0.7 * wander.get_noise_2d(off.x, off.y + k * 97), 0.0, 1.0)
-				var dot := _dot(cuts["tones"][k][along[i + 2]], roundi(deep * 2.0))
-				rock.blit_rect_mask(dot, dot, Rect2i(Vector2i.ZERO, dot.get_size()), at - dot.get_size() / 2)
+	var far := float(cuts["steps"][k][0]) + 1.0
+	var more := float(cuts["steps"][k][1])
+	var every := maxi(int(far * 0.5), 1)
+	for upright in 2:
+		var along := spots[upright]
+		for i in range(0, along.size(), 3):
+			if along[i + upright] % every != 0:
+				continue
+			var at := Vector2i(along[i], along[i + 1])
+			var off := at / square * (5 if square > 1 else 1)
+			var deep := far + more * clampf(0.5 + 0.7 * wander.get_noise_2d(off.x, off.y + k * 97), 0.0, 1.0)
+			var dot := _dot(cuts["tones"][k][along[i + 2]], roundi(deep * 2.0))
+			rock.blit_rect_mask(dot, dot, Rect2i(Vector2i.ZERO, dot.get_size()), at - dot.get_size() / 2)
 
 
 ## A dot of `ink`, `halves` half pixels from its middle to its edge.

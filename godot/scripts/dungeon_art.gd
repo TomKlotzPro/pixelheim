@@ -52,27 +52,51 @@ static func find(look: String, piece: String) -> PackedStringArray:
 ## pictures, their first pixel EDGE cells up and left of the map's), dark (the
 ## ink the rock is laid in, past them too), buried (a texel a cell: how far
 ## into the rock it lies, NEXT to a cell), caught (where what it holds lies,
-## in the pictures' pixels)}.
+## in the pictures' pixels)}, and what they were painted from.
 static func paint(map: MapData, plan: Dictionary) -> Dictionary:
+	var work := {"plan": plan}
+	var slices := Slicer.new()
+	painting(map, work, slices)
+	slices.finish()
+	return work
+
+
+## The same a part at a time, each a unit of `slices`: in one go a cave held a
+## browser's picture still for a tenth of a second. `work` has its plan before
+## the first of them runs, and all of it once the last has.
+static func painting(map: MapData, work: Dictionary, slices: Slicer) -> void:
+	slices.add("dungeon_line", func() -> void:
+		work["sheet"] = _sheet(family(work["plan"]["look"]))
+		work["shape"] = shape_of(map, work["plan"]["look"]))
+	slices.add("dungeon_floor", func() -> void:
+		var size := Vector2i(((Vector2(map.size) + Vector2.ONE * EDGE * 2) * TILE / BLOCK).ceil()) * BLOCK
+		work["ground"] = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+		work["rock"] = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+		work["dark"] = work["sheet"]["dark"]
+		work["rock"].fill(work["dark"])
+		DungeonWalls.begin(work))
+	slices.add_each("dungeon_edge", DungeonWalls.EDGES, func(i: int) -> void: DungeonWalls.edge(work, i))
+	slices.add("dungeon_walls", func() -> void: DungeonWalls.stand(work))
+	slices.add("dungeon_dress", func() -> void: _dress(map, work))
+
+
+## What the rock holds, what lies on the floor and what hangs on the walls.
+static func _dress(map: MapData, work: Dictionary) -> void:
+	var plan: Dictionary = work["plan"]
 	var look: String = plan["look"]
+	var ground: Image = work["ground"]
+	var rock: Image = work["rock"]
 	var wide := map.size.x + EDGE * 2
 	var high := map.size.y + EDGE * 2
-	var sheet := _sheet(family(look))
-	var from: Image = sheet["image"]
-	var size := Vector2i(ceili(wide * TILE / float(BLOCK)), ceili(high * TILE / float(BLOCK))) * BLOCK
-	var ground := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-	var rock := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-	var dark: Color = sheet["dark"]
-	rock.fill(dark)
-	var shape := shape_of(map, look)
-	DungeonWalls.lay(shape, from, sheet, ground, rock)
-	var buried := _buried(shape, wide, high)
+	var buried := _buried(work["shape"], wide, high)
+	work["buried"] = Image.create_from_data(wide, high, false, Image.FORMAT_R8, buried)
 	var caught := _caught(buried, wide, high, look, int(Depths.floor_of(map.id).get("number", 0)) == GREAT_ON, hash(map.id))
 	var held: Array[Rect2i] = []
 	for piece: String in caught:
 		var cut := _cut(family(look), piece)
-		rock.blend_rect(from, cut, caught[piece] * TILE)
+		rock.blend_rect(work["sheet"]["image"], cut, caught[piece] * TILE)
 		held.append(Rect2i(caught[piece] * TILE, cut.size))
+	work["caught"] = held
 	for cell: Vector2i in plan["worn"]:
 		var mask := 0
 		for step: Vector2i in DungeonLook.WAYS:
@@ -85,11 +109,10 @@ static func paint(map: MapData, plan: Dictionary) -> Dictionary:
 			lay(ground, look, plan["flats"][cell], cell)
 	for cell: Vector2i in plan["faces"]:
 		for piece: String in plan["faces"][cell]:
-			lay(rock, look, piece, cell, shape)
+			lay(rock, look, piece, cell, work["shape"])
 	for cell: Vector2i in map.grid:
 		if map.grid[cell] == "lamp":
 			_hang(rock, look, cell)
-	return {"ground": ground, "rock": rock, "dark": dark, "buried": Image.create_from_data(wide, high, false, Image.FORMAT_R8, buried), "caught": held}
 
 
 ## The line `map`'s rock keeps, in `look`'s way: its cells' own by the lamps,

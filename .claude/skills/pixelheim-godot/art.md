@@ -110,6 +110,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 4. Its way in: `EntranceArt.LOOKS`. Then `test_dungeon_look`, which fails for a piece nobody drew and for what blocks unseen.
 5. The rock it was cut in, half seen past its walls: a seamless sheet in `dungeon_deep.py`, and what lies caught in it in `dungeon_caught.py`, the first of each look's `CAUGHT` its one great thing, on `DungeonArt.GREAT_ON`'s floor.
 
+- Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - The plan only reads the map, and never changes it.
 - What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk. Redraw whatever looks back (an eye, a mask, a grin).
 - An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.

@@ -5,7 +5,7 @@ extends MapLayer
 ## PIX-310): its ground and its rock as DungeonArt paints them from
 ## DungeonLook's plan, the lamps on its walls, its ice, what stands in it,
 ## its stairs and gates, and its ways straight out lit and signed; MapView's
-## `ground_dungeon` unit (PIX-359). What lies or hangs is painted, and the
+## `dungeon_*` units and `ground_dungeon` (PIX-359). What lies or hangs is painted, and the
 ## lamps' fires are one layer; only what one can walk behind is a node of its
 ## own, among the actors.
 
@@ -51,17 +51,22 @@ static var _glow_texture: ImageTexture
 
 ## A dungeon floor in the ground's slot.
 func build(view: MapView, slices: Slicer) -> void:
-	if view.data.style == "cave":
-		slices.add("ground_dungeon", func() -> void: view.ground_root(_build_dungeon(view, view.data)))
+	if view.data.style != "cave":
+		return
+	var painted := {}
+	slices.add("dungeon_plan", func() -> void: painted["plan"] = DungeonLook.plan(view.data))
+	DungeonArt.painting(view.data, painted, slices)
+	slices.add("ground_dungeon", func() -> void: view.ground_root(_build_dungeon(view, view.data, painted)))
 
 
 ## A dungeon's floor: under everyone the dark, the ground, what is let into it
 ## (`view.dungeon_ground`: the ice, the stairs down, a boss's paving), the rock
 ## and what is set before it (`view.dungeon_objects`: the gates, the floor's
-## own machines) and the lamps; among the actors what stands.
-static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
+## own machines) and the lamps; among the actors what stands. `painted`:
+## DungeonArt's work.
+static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) -> Node2D:
 	var root := Node2D.new()
-	var plan := DungeonLook.plan(data)
+	var plan: Dictionary = painted["plan"]
 	view.dressing = plan
 	# The sea cave's pools are waded, as the Mirefen's shallows (PIX-614:
 	# heroes, the Tidecaller and slimes stood in them as on the floor).
@@ -70,7 +75,6 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 		for cell: Vector2i in plan["water"]:
 			data.shallows[cell] = true
 		data.shallows_lip = Wading.SEA_LIP
-	var painted := DungeonArt.paint(data, plan)
 	view.stone = _stone(data, plan["water"])
 	var ground := _laid(painted["ground"], view.stone)
 	var cut := _stone(data, {})
