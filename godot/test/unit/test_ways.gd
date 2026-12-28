@@ -430,3 +430,7 @@ func test_a_door_under_the_shoulder_is_found() -> void:
 	assert_eq(Ways.door_by_shoulder(town, Vector2(798, row), Vector2i.UP, 5.0), Vector2i(50, 10), "the next column over, a shoulder on the door")
 	assert_eq(Ways.door_by_shoulder(town, Vector2(790, row), Vector2i.UP, 5.0), Ways.NOWHERE, "clear of the door")
 	assert_eq(Ways.door_by_shoulder(town, Vector2(803, row), Vector2i.DOWN, 5.0), Ways.NOWHERE, "walking away")
+	var fort := MapData.load_by_id("greyhold")
+	var arch := MapView.center(Vector2i(37, 27))
+	for side: int in [-12, 12]:
+		assert_eq(Ways.door_by_shoulder(fort, arch + Vector2(side, 0), Vector2i.UP, 5.0), Vector2i(37, 26), "under the fort's arch, a shoulder on its gate")
