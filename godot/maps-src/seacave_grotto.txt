@@ -34,7 +34,7 @@ XXXXX...XXXXXXXX...................X
 XXXXX...XXXXXXXX...................X
 XXXX...XXXXXXXXXX................rXX
 XXXX...XXXXXXXXXXX................XX
-XXXXX...XLXXXXXX...r..............XX
+XXXXX...XLXXXXXX..................XX
 XXXX........XLXX..............r..XXX
 XXX............................XXXXX
 XXXc.............................XXX
