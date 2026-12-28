@@ -182,6 +182,20 @@ func test_the_roofs_that_burn_are_homes_and_a_well_is_near() -> void:
 	assert_false(Bells.roofs().any(func(roof: Rect2i) -> bool: return roof.has_point(Bells.landing())))
 
 
+## The arrow and the map kept to the square while the roofs burned.
+func test_the_roofs_lead_to_the_well_and_a_full_pail_to_the_nearest_of_them() -> void:
+	_home_from_the_forge()
+	state.questing.bells_begin()
+	state.questing.bells_on()
+	state.progression.bells_embers = 0
+	var lead := Bearing.active(state.progression, state.settlement, state.pack.items)
+	assert_eq([lead["map_id"], lead["cell"]], ["town", Prologue.well()], "an empty pail to the well")
+	for i in Bells.roofs().size():
+		var by := Bells.roofs()[i].end
+		assert_true(Bells.roofs()[i].has_point(Prologue.nearest_fire(by, Bells.fires(), [])), "a full one to the roof beside")
+		assert_false(Bells.roofs()[i].has_point(Prologue.nearest_fire(by, Bells.fires(), [i])), "the next once that one is out")
+
+
 func test_the_lanterns_hold_the_square_and_iva_is_in_reach_of_it() -> void:
 	for cell in Bells.lanterns():
 		assert_true(Bells.holding(cell), "%s is on the square" % cell)
@@ -398,6 +412,15 @@ func test_a_save_made_in_the_night_resumes_at_its_beat() -> void:
 	assert_eq(_reloaded().progression.bells, Bells.HOLD)
 
 
+## The collar's scene names five keepsakes: each lies at its lantern's foot
+## from then on, and not before.
+func test_each_keepsake_lies_at_its_lantern_once_given() -> void:
+	for i in Bells.lanterns().size():
+		var cold: Node2D = autofree(LampArt.five(i))
+		var given: Node2D = autofree(LampArt.five(i, true))
+		assert_eq(given.get_child_count(), cold.get_child_count() + 1, LampArt.KEEPSAKES[i])
+
+
 ## Each beat is a step of the story, kept at once; what's done within one
 ## (a lantern lit, a roof doused, an ember down) is kept within seconds.
 func test_the_night_saves_as_it_goes() -> void:
@@ -446,6 +469,9 @@ func test_the_dawn_and_the_collar_are_scenes_with_the_plans_words() -> void:
 	var dawn: Array = Cutscene.scenes()[Bells.dawn_id()]
 	var collar: Array = Cutscene.scenes()[Bells.collar_id()]
 	assert_eq([dawn[0]["stage"], dawn[0]["map"]], ["world", "town"], "on the square itself")
+	for step: Dictionary in dawn:
+		if step.get("name", "") == "fafnyr":
+			assert_true(step.get("last", false), "he fell in the fight: here he only lies, one fall and not two")
 	var said := func(scene: Array) -> String:
 		return "\n".join(scene.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption").map(func(step: Dictionary) -> String: return step["text"]))
 	assert_string_contains(said.call(dawn), "The cat looks at the dragon, then at you, then away. The verdict is in.")

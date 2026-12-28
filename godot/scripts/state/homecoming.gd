@@ -155,15 +155,9 @@ static func placed(folk: Array[Dictionary], map_id: String, progression: Progres
 	return out
 
 
-## Morvax's answer as the ending begins, and where the town's tour shows
-## it: at his bench coming home, at the town's gate going back up.
+## Morvax's answer as the ending begins, said at his bench.
 static func reply(choice_id: String) -> String:
 	return String(choice(choice_id).get("reply", ""))
-
-
-static func reply_at(choice_id: String) -> Vector2i:
-	var at: Array = choice(choice_id).get("at", [])
-	return Vector2i(int(at[0]), int(at[1])) if at.size() == 2 else bench()
 
 
 ## Hilda's forge on the ending's tour: {line, detail} - Fafnyr warming his

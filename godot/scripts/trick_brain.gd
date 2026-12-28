@@ -731,6 +731,7 @@ func _charge(delta: float) -> void:
 		world.fx.dust(at)
 		var tell := float(trick["tell"])
 		_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _rush)
+		Telegraph.over(_mark, enemy)
 		if not GameState.settings.reduce_motion:
 			_pose = enemy.sprite.create_tween().set_loops(2)
 			_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale * STAMP, tell * 0.15).set_ease(Tween.EASE_OUT)
@@ -1227,6 +1228,7 @@ func _take_aim() -> void:
 	_pose = sprite.create_tween()
 	_pose.tween_method(Juice.heats(sprite), 0.0, 1.0, tell)
 	_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _fire)
+	Telegraph.over(_mark, enemy)
 
 
 ## The lane struck: the volley down all of it, with smoke at the

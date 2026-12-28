@@ -40,11 +40,16 @@ static func look(name: String, snow := false) -> Dictionary:
 const FIVE_FOOT := Vector2(0, 7)
 const HALO := 20.0
 const HALO_PEAK := 0.45
+## What each of the five left behind (Town.lanterns' order), and where it lies
+## from its lantern's foot.
+const KEEPSAKES := ["marens_promise", "oskars_shield", "lianes_lantern", "tams_ladle", "last_ingot"]
+const KEPT_AT := Vector2(12, 3)
 
 
 ## One of the five lanterns on the square, `i` in Town.lanterns' order: its
-## glass cold (five_lit lights it), its ribbon the climber's it stands for.
-static func five(i: int) -> Node2D:
+## glass cold (five_lit lights it), its ribbon the climber's it stands for, and
+## their keepsake at its foot once it is `given`.
+static func five(i: int, given := false) -> Node2D:
 	var root := Node2D.new()
 	root.position = MapView.center(Town.lanterns()[i])
 	root.add_to_group("decor")
@@ -52,6 +57,10 @@ static func five(i: int) -> Node2D:
 	post.position = FIVE_FOOT
 	post.material = Relief.lamp_post()
 	root.add_child(post)
+	if given:
+		var keepsake := WorldArt.sprite("story", KEEPSAKES[i])
+		keepsake.position = FIVE_FOOT + KEPT_AT
+		root.add_child(keepsake)
 	return root
 
 

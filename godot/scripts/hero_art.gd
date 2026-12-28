@@ -9,6 +9,8 @@ class_name HeroArt
 
 const FOLDER := FigureArt.FOLDER + "hero/"
 const CELL := 48
+## The rows of a head seen from the front, down to its chin.
+const CHIN := 23
 const FACINGS := {"down": "front", "right": "side", "left": "side", "up": "back"}
 ## What a hero's own look is chosen from (HeroState's `look`), by the names of
 ## the drawings and of hero.json's tones; the first of each is what is drawn
@@ -74,6 +76,14 @@ static func texture(worn: Dictionary) -> Texture2D:
 	if not _sheets.has(name):
 		_sheets[name] = ImageTexture.create_from_image(_dress(worn))
 	return _sheets[name]
+
+
+## Their head on a pillow, bare and its eyes shut: the front's blink, down to
+## the chin.
+static func asleep(worn: Dictionary) -> Texture2D:
+	var own := _own_dyes(worn)
+	var head := Figures.dyed(_image(layers(worn.merged({"head": ""}, true))["head"][0]), CELL, own["hair"].merged(own["skin"]))
+	return ImageTexture.create_from_image(head.get_region(Rect2i(FigureArt.drawn("idle", FigureArt.BREATHS.size() - 1) * CELL, 0, CELL, CHIN)))
 
 
 static func _dress(worn: Dictionary) -> Image:

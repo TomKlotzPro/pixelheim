@@ -95,8 +95,7 @@ func water_beside() -> Dictionary:
 	if GameState.progression.prologue == Prologue.FIRES:
 		fires = Town.ruins(Town.done_projects(GameState.settlement))
 	elif world.night.running() and world.night.beat() == Bells.EMBERS:
-		for roof in Bells.roofs():
-			fires.append({"rect": roof})
+		fires = Bells.fires()
 		doused = GameState.progression.bells_doused
 	else:
 		return {}

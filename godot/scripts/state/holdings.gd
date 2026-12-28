@@ -63,18 +63,19 @@ func scale_in_fountain() -> String:
 	var project_id := String(Bells.data()["fountain"])
 	if project_built(project_id):
 		return ""
-	return _raise(project_id)
+	# Said to a hero standing at its foot.
+	return _raise(project_id, true)
 
 
 ## A project stands (funded, or the fountain's scale given): kept with the
 ## projects, shown on the town's tour, and its age finished with it when
 ## it's the last - the age's festival and the next age's words. Returns
-## the line to say.
-func _raise(project_id: String) -> String:
+## the line to say, which sends nobody to see it who is `there`.
+func _raise(project_id: String, there := false) -> String:
 	var entry := Town.project(project_id)
 	var tier_number := Town.age_of(project_id)
 	owner.settlement.projects.assign(Town.done_projects(owner.settlement) + [project_id])
-	var line := Text.t("%s: built. Go and see.") % entry["name"]
+	var line := (Text.t("%s: built.") if there else Text.t("%s: built. Go and see.")) % entry["name"]
 	owner.reveals.append("project:%s" % project_id)
 	owner.last_deed = {"kind": "project", "of": project_id, "project": Town.project_said(project_id)}
 	if Town.age(tier_number)["projects"].all(func(candidate: Dictionary) -> bool: return candidate["id"] in owner.settlement.projects):

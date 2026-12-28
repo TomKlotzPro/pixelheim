@@ -14,7 +14,8 @@ extends Screen
 
 ## [{at: Vector2 (map pixels), line: String, detail: String (smaller, under
 ## the line), project: id (raised at its stop), folk: who its words are about,
-## stood there for the tour ({id, sprite, x, y, face})}]
+## stood there for the tour ({id, sprite, x, y, face}), hero: where the hero
+## stands to hear them (map pixels), by whoever is at `at`}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
@@ -33,6 +34,8 @@ var _detail_in: Tween
 ## Stop index -> the building rising there.
 var _rises := {}
 var _folk: Array[Npc] = []
+## Where the hero stood and faced before a stop had them elsewhere (`hero`).
+var _hero_was: Array[Vector2] = []
 
 
 func _open() -> void:
@@ -79,6 +82,24 @@ func _stand_in(who: Dictionary) -> Npc:
 	return figure
 
 
+## The hero at a stop's `hero`, they and whoever says its line turned to each
+## other (Maren told a courier who wasn't there they were one of hers).
+func _bring_hero(stop: Dictionary) -> void:
+	var to: Vector2 = stop["hero"] - stop["at"]
+	_hero_was = [world.player.position, world.player.facing]
+	_stand_hero(stop["hero"], -to)
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		if villager.position == stop["at"]:
+			villager.look_to(Vector2i(to.sign()))
+
+
+func _stand_hero(at: Vector2, face: Vector2) -> void:
+	world.player.position = at
+	world.player.reset_physics_interpolation()
+	world.player.face(face)
+	world.player.drawing.play("idle")
+
+
 ## A centred line of the note's.
 func _line(label: Label) -> Label:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -115,6 +136,8 @@ func _next() -> void:
 	caption.text = ""
 	detail.text = ""
 	note.hide()
+	if stop.has("hero"):
+		_bring_hero(stop)
 	_tour = world.camera_rig.camera.create_tween()
 	_tour.tween_property(world.camera_rig.camera, "global_position", stop["at"], 0.0 if GameState.settings.reduce_motion else 0.9).set_trans(Tween.TRANS_SINE)
 	var rise: RebuildRise = _rises.get(_index)
@@ -177,6 +200,8 @@ func close() -> void:
 		_stand(index)
 	for figure in _folk:
 		figure.queue_free()
+	if not _hero_was.is_empty():
+		_stand_hero(_hero_was[0], _hero_was[1])
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
 	world.camera_rig.follows = true
 	world.camera_rig.cut()

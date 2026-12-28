@@ -26,9 +26,12 @@ const vec3 FIRE[5] = vec3[5](vec3(0.20, 0.05, 0.10), vec3(0.62, 0.13, 0.10), vec
 const vec3 COLD[5] = vec3[5](vec3(0.06, 0.10, 0.28), vec3(0.14, 0.34, 0.62), vec3(0.30, 0.64, 0.95), vec3(0.70, 0.92, 1.0), vec3(0.96, 1.0, 1.0));
 
 varying vec2 place;
+// Told again over the great foe it starts under (Telegraph.over).
+varying float over;
 
 void vertex() {
 	place = VERTEX;
+	over = COLOR.a < 0.9 ? 1.0 : 0.0;
 }
 
 // How far a pixel is from the nearest crack, and which slab it is on.
@@ -94,6 +97,14 @@ void fragment() {
 				c = vec4(crack.x < wide * 0.45 || run < 5.0 ? paint[3] : paint[2], 1.0);
 			}
 		}
+		if (over > 0.5) {
+			// No cracks on a body, nor a veil over the hero: how far they have
+			// run, and the dark that sets its edge off a red hide.
+			c = vec4(paint[3], run > 0.0 && run < 1.6 ? 1.0 : 0.0);
+			if (inside < 2.2) {
+				c = vec4(paint[0], 1.0);
+			}
+		}
 		if (inside < 1.1) {
 			// Its edge flares as it is drawn, and where the cracks have come.
 			c = vec4(run > 0.0 || told < 0.1 || told > 0.9 ? paint[3] : paint[2], 1.0);
@@ -101,7 +112,9 @@ void fragment() {
 	} else {
 		c = lay(vec4(paint[0], 0.44 * (1.0 - spent)), paint[3], 0.8 * max(0.0, 1.0 - spent * 4.0));
 		float wide = 1.3 * (1.0 - spent) + 0.2;
-		if (crack.x < wide && rough > spent * 0.9) {
+		if (over > 0.5) {
+			c = vec4(paint[3], 0.3 * max(0.0, 1.0 - spent * 4.0));
+		} else if (crack.x < wide && rough > spent * 0.9) {
 			c = vec4(crack.x < wide * 0.5 ? (spent < 0.25 ? paint[4] : paint[3]) : paint[2], 1.0);
 		}
 	}

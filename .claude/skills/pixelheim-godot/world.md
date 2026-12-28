@@ -81,7 +81,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 ## A trick, or an elite's move
 
 - A common foe's trick is its row in `tricks`, its rules in `Tricks` (pure), its play in `TrickBrain`. An elite's comes from its family in `eliteMoves`. First see whether an existing one fits with other numbers.
-- Tell it before it lands. `Telegraph.mark` draws it on the ground, sounds it, and stripes it under Clear warnings. A tell on the foe's own body must read at night.
+- Tell it before it lands. `Telegraph.mark` draws it on the ground, sounds it, and stripes it under Clear warnings; one that starts under a great foe goes through `Telegraph.over` too, which draws its edge over the body. A tell on the foe's own body must read at night.
 - Give it an answer (step out, roll, strike, turn round) and a moment after it when the foe stands open.
 - Reduce motion keeps the mark and the timing, and drops the movement.
 - Great foes, whoever they call and the Night of Ash's foes have no trick.

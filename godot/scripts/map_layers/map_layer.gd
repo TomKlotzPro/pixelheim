@@ -137,7 +137,7 @@ static func _still(motes: CPUParticles2D) -> CPUParticles2D:
 
 ## A box on `cell` (PIX-313's dressing): covering the middle of the bottom
 ## of the cell, as every prop's foot does (MapView.HAMLET_FOOT).
-static func block(view: MapView, cell: Vector2i) -> void:
+static func block(view: MapView, cell: Vector2i) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -147,3 +147,4 @@ static func block(view: MapView, cell: Vector2i) -> void:
 	body.position = Vector2(cell * TILE) + MapView.HAMLET_FOOT.get_center()
 	body.add_to_group("decor")
 	view.actors.add_child(body)
+	return body

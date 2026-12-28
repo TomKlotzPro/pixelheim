@@ -2276,7 +2276,7 @@
     "vault_5": "The Old Kings' Hoard"
   },
   "townSpawn": {"mapId": "town", "x": 40, "y": 30, "facing": "down"},
-  "innRest": {"mapId": "town_inn", "x": 2, "y": 3, "facing": "down"},
+  "innRest": {"mapId": "town_inn", "x": 3, "y": 3, "facing": "down"},
   "sets": {
     "oilskin": {
       "name": "Saltmere Oilskin",

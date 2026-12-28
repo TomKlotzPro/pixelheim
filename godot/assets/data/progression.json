@@ -1509,7 +1509,7 @@
         "at": [45, 22],
         "lines": [
           "Every lamp but the five. He goes for the lights, so the lights are where we want him.",
-          "Fifty years I kept one lamp. Tonight I put out forty."
+          "Fifty years I kept one lamp. Tonight my job is putting out forty."
         ]
       },
       {
@@ -1606,7 +1606,7 @@
     "won": "The sky turns grey behind the mountain, and Fafnyr folds onto the square. Pixelheim held."
   },
   "home": {
-    "about": "PIX-253 step 10, chapter 8: Morvax's choice and the endings, played by Homecoming and the world's Stage. Once the collar is off Morvax waits by the fountain (`waits`) with his question (`ask`); closing his words opens the choice (throne_screen.gd, re-aimed): each of `choices` is an ending, its scene in story.json's moments (`ending:home`, `ending:stay`), kept in the story ledger (no new save field). The ending tours the town: Morvax's `reply` (at his bench, or at the town's gate for one going back up), each age's landmark, the square, Hilda's forge (`forge`: Fafnyr on her roof warming his belly) and Maren (`maren`), then the scene and the credits. After it: home, he sits on the bench by the fountain (`waits`) with his `bench` lines and the day's `argument` (a pair a day: his side, and Maren's at her shrine); staying, he is at his forge (`peace`) and comes down to his bench on festival days (`festival`), and Maren says `marenStay`. The fifth letter's row in the satchel says how it came out (`answered`, by the answer).",
+    "about": "PIX-253 step 10, chapter 8: Morvax's choice and the endings, played by Homecoming and the world's Stage. Once the collar is off Morvax waits by the fountain (`waits`) with his question (`ask`); closing his words opens the choice (throne_screen.gd, re-aimed): each of `choices` is an ending, its scene in story.json's moments (`ending:home`, `ending:stay`), kept in the story ledger (no new save field). The ending tours the town: Morvax's `reply` (at his bench), each age's landmark, the square, Hilda's forge (`forge`: Fafnyr on her roof warming his belly) and Maren (`maren`), then the scene and the credits. After it: home, he sits on the bench by the fountain (`waits`) with his `bench` lines and the day's `argument` (a pair a day: his side, and Maren's at her shrine); staying, he is at his forge (`peace`) and comes down to his bench on festival days (`festival`), and Maren says `marenStay`. The fifth letter's row in the satchel says how it came out (`answered`, by the answer).",
     "waits": [43, 24],
     "ask": [
       "(Morvax turns Maren's letter over in his hands. It has gone soft at the folds.)",
@@ -1627,8 +1627,7 @@
         "id": "stay",
         "label": "Stay with them.",
         "detail": "He goes back up to the three, at peace, and comes down on festival days.",
-        "reply": "Morvax: \"Then I'll go up and tell the three. They'll want to know how it all came out.\"",
-        "at": [40, 4]
+        "reply": "Morvax: \"Then I'll go up and tell the three. They'll want to know how it all came out.\""
       }
     ],
     "forge": {

@@ -573,8 +573,9 @@ func _flash(move: Dictionary, then: Callable) -> void:
 
 
 ## Holds on to a mark till it goes, for a stun to take back.
-func _keep(shown: Node2D) -> void:
+func _keep(shown: Polygon2D) -> void:
 	marks.append(shown)
+	Telegraph.over(shown, enemy)
 	shown.tree_exiting.connect(func() -> void: marks.erase(shown))
 
 

@@ -18849,8 +18849,8 @@ msgid "Fifty years I counted Pixelheim's lamps from the mountain. Forty-one, las
 msgstr "Cinquante ans que je compte les lampes de Pixelheim depuis la montagne. Quarante et une, la nuit dernière. J'ai compté deux fois."
 
 #: assets/data/progression.json
-msgid "Fifty years I kept one lamp. Tonight I put out forty."
-msgstr "Cinquante ans, j'ai gardé une seule lampe. Ce soir, j'en ai éteint quarante."
+msgid "Fifty years I kept one lamp. Tonight my job is putting out forty."
+msgstr "Cinquante ans, j'ai gardé une seule lampe. Ce soir, mon travail, c'est d'en éteindre quarante."
 
 #: assets/data/progression.json
 msgid "Fifty years I've waited for this night, courier. I'd have waited fifty more."
@@ -21177,8 +21177,8 @@ msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
 msgstr "Fafnyr est allongé au soleil sur le sommet, libre, et entrouvre un œil en vous voyant."
 
 #: assets/data/story.json
-msgid "Fafnyr sinks onto the square, spent, and the collar drags at him: north, always north."
-msgstr "Fafnyr s'affaisse sur la place, à bout de forces, et le collier le tire : vers le nord, toujours vers le nord."
+msgid "Fafnyr lies on the square, spent, and the collar drags at him: north, always north."
+msgstr "Fafnyr est couché sur la place, à bout de forces, et le collier le tire : vers le nord, toujours vers le nord."
 
 #: assets/data/story.json
 msgid "Fafnyr, overhead"
@@ -25805,6 +25805,10 @@ msgid "%s: built - and Pixelheim is a %s now."
 msgstr "%s : chantier terminé - et Pixelheim passe au rang de %s."
 
 #: scripts/state/holdings.gd
+msgid "%s: built."
+msgstr "%s : chantier terminé."
+
+#: scripts/state/holdings.gd
 msgid "%s: built. Go and see."
 msgstr "%s : chantier terminé. Allez voir."
 
@@ -26829,16 +26833,12 @@ msgid "%s  %d:%02d"
 msgstr "%s  %d:%02d"
 
 #: scripts/world_stage.gd
-msgid "%s: built."
-msgstr "%s : chantier terminé."
-
-#: scripts/world_stage.gd
 msgid "And today it celebrates: stalls on the square, and a ring toss with a prize for the best throw."
 msgstr "Et aujourd'hui, on fait la fête : des étals sur la place, et un lancer d'anneaux avec un lot pour le meilleur lancer."
 
 #: scripts/world_stage.gd
-msgid "Five lanterns on the square, one for each of the five who climbed. Tonight the %s remembers them - and %s."
-msgstr "Cinq lanternes sur la place, une pour chacun des cinq qui ont gravi la montagne. Ce soir, Pixelheim, désormais %s, se souvient d'eux - et salue %s."
+msgid "Five lanterns on the square, one for each of the five who climbed. Today the %s remembers them - and %s."
+msgstr "Cinq lanternes sur la place, une pour chacun des cinq qui ont gravi la montagne. Aujourd'hui, Pixelheim, désormais %s, se souvient d'eux - et salue %s."
 
 #: scripts/world_stage.gd
 msgid "New in town: %s."
@@ -26849,8 +26849,8 @@ msgid "Pixelheim is a %s now."
 msgstr "Pixelheim passe au rang de %s."
 
 #: scripts/world_stage.gd
-msgid "Pixelheim, a %s raised from the ashes. Tonight it celebrates %s."
-msgstr "Pixelheim, des cendres au rang de %s. Ce soir, on y fête %s."
+msgid "Pixelheim, a %s raised from the ashes. Today it celebrates %s."
+msgstr "Pixelheim, des cendres au rang de %s. Aujourd'hui, on y fête %s."
 
 #: scripts/world_talks.gd
 msgid "%d points"
