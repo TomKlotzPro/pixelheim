@@ -268,7 +268,8 @@ func pile() -> Vector2:
 	return MapView.center(hoard[0])
 
 
-## Whether he stands off his pile: nothing goes back under his feet.
+## Whether he has been drawn off his pile (`clear`, in cells): any nearer, he
+## is still on his gold.
 func clear() -> bool:
 	return _king.global_position.distance_to(pile()) > float(_numbers()["clear"]) * MapView.TILE
 
