@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# A harness picture that stays out of Tom's way (PIX-407): one windowed
-# --screenshot run, muted, that on macOS opens in the background (open -g)
-# and so never takes the focus or comes in front of what he's working in.
-# The report line prints as a plain godot run's would. Elsewhere (CI's
-# Linux) it runs godot as is.
+# A harness picture that stays out of Tom's way (PIX-407): one --screenshot
+# run, muted, that on macOS has no window at all (windowless.py). The report
+# line prints as a plain godot run's would. Elsewhere (CI's Linux) it runs
+# godot as is.
 #
 #   godot/tools/shot.sh [--res WxH] <harness args...> --shot <file>
 #   godot/tools/shot.sh --res 1280x720 --lang fr --map town night --shot /tmp/town.png
@@ -33,12 +32,4 @@ done
 if [[ "$(uname)" != Darwin ]]; then
 	exec godot "${pre[@]+"${pre[@]}"}" --audio-driver Dummy --path "$here" -- --screenshot "${args[@]+"${args[@]}"}"
 fi
-# The app around the godot on the PATH (…/Godot.app/Contents/MacOS/Godot).
-app=$(readlink -f "$(command -v godot)")
-app=${app%/Contents/MacOS/*}
-out=$(mktemp)
-trap 'rm -f "$out"' EXIT
-# -g: in the background, never in front; -n: a fresh instance each run; -W:
-# wait for it to quit, so the picture is there when this returns.
-open -g -n -W -a "$app" --stdout "$out" --stderr "$out" --args "${pre[@]+"${pre[@]}"}" --audio-driver Dummy --path "$here" -- --screenshot "${args[@]+"${args[@]}"}"
-cat "$out"
+exec python3 "$here/tools/windowless.py" "${pre[@]+"${pre[@]}"}" --path "$here" -- --screenshot "${args[@]+"${args[@]}"}"
