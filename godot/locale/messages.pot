@@ -5009,6 +5009,10 @@ msgid "HP and MP still grow by role; the build is yours to shape"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Halfway down, each of the four dungeons now keeps something no map will tell you about: in the Ice Cave, in the Sea Cave, under Greyhold and in the Blackiron Shafts. Take your time down there"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Hand a piece over by talking to whoever it's for: a few words, a small tip, sometimes a reply to carry back; your journal keeps them under Post, and the map marks who they're for"
 msgstr ""
 
@@ -5245,6 +5249,10 @@ msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In a fight, a foe's level sits just over its own head, so you know whose it is, and a great foe's name no longer hides behind the clock"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
 msgstr ""
 
@@ -5298,6 +5306,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In the endings the villagers stand where they live again, instead of all in the town's corner"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In the sea cave, a raft now looks like one, its boards roped together. Lying straight, it holds. Lying askew, it has come loose"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9505,6 +9517,10 @@ msgid "The tour now looks at the inn itself and at the flower beds, and its dust
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The town hall's clock tells the time. It stopped on the Night of Ash, and starts again when the village does"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The town signs its doors: GOODS, FORGE, BREWS, INN - no more hunting for the craft stations"
 msgstr ""
 
@@ -10126,6 +10142,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What grows on the ground moves from day to day: each morning a region grows its few patches in new spots, on bare ground away from villages, camps and roads"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What the Depths Keep"
 msgstr ""
 
 #: assets/data/changelog.json
