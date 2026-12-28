@@ -359,8 +359,8 @@ def small_bell():
 
 # ---- the bosses' halls
 
-def flagged(w, h, ramp, seed, lip, trim=None, wet=False):
-    """A low step to stand on, seen from the south: worn flags, a lit edge, and the riser under it. `wet`: the sea has been at it."""
+def flagged(w, h, ramp, seed, lip, trim=None):
+    """A low step to stand on, seen from the south: worn flags, a lit edge, and the riser under it."""
     c, yy, xx = canvas(w + 2, h + 2)
     g = rng(seed)
     for inset, drop, t in ((0, 4, lip - 1), (7, 4, lip)):
@@ -385,19 +385,54 @@ def flagged(w, h, ramp, seed, lip, trim=None, wet=False):
             for x in range(x0 + 2, x1 - 1):
                 if (x * 7) % 23 > 4:
                     c.dot(x, y1 - drop - 2, C(*trim))
-    if wet:
-        for x, y, n in ((8, 9, 7), (w - 16, 20, 6), (14, h - 16, 5)):
-            c.rect(x, y, x + n, y, C('slate', 4)); c.rect(x + 2, y + 1, x + n - 2, y + 1, C('slate', 3))
-        # its edges gone in bites, its corners most, and the bits that broke off lying by it
-        side, end = np.minimum(xx - 1, w - xx), np.minimum(yy - 1, h - yy)
-        bite = np.repeat(np.repeat(noise(h // 2 + 1, w // 2 + 1, 4, seed + 5), 2, 0), 2, 1)
-        gone = c.a & ((np.minimum(side, end) < 11 * bite - 4) | (side + end < 26 * bite - 5))
-        c.c[gone] = -1
-        c.c[c.a & grow(gone)] = C(ramp, 0)
-        for x, y in np.argwhere(gone)[::37, ::-1]:
-            c.rect(x, y, x + 1, y, C(ramp, 2)); c.rect(x, y + 1, x + 1, y + 1, C(ramp, 0))
     c.c[1, 1] = c.c[1, w] = c.c[h, 1] = c.c[h, w] = -1
     return framed(c), {'foot': [(w + 2) // 2, h + 1], 'cells': [w // 16, h // 16], 'lies': 'floor'}
+
+
+def font_steps():
+    """The two steps under the font, cut round out of the reef as its bowl is: worn wedges, one or two gone, the sand up over their edge."""
+    w, h = 70, 52
+    c, yy, xx = canvas(w, h)
+    g, cx = rng(21), 34.5
+    for rx, ry, cy, drop, t, n in ((33.2, 20.4, 22.5, 5, 2, 17), (24.2, 13.4, 19, 5, 3, 13)):
+        top = ellipse(h, w, cx, cy, rx, ry)
+        low = move(top, 0, drop)
+        side = low.copy()
+        for k in range(1, drop):
+            side |= move(top, 0, k)
+        f = (xx - cx) / rx
+        c.fill(side & ~top, 'reef', np.where(f < -.3, t - 1, max(1, t - 2)))
+        c.fill(low & ~move(top, 0, drop - 1) & ~top, 'reef', 0)
+        # its wedges round the slab the bowl stands on, no two as wide, each its own tone, the joints between them running down the riser
+        wide = np.cumsum(g.uniform(.7, 1.3, n))
+        turn = np.mod(np.arctan2((yy - cy) / ry, f) / (2 * np.pi) + .02 * n, 1)
+        wedge = np.searchsorted(wide / wide[-1], turn).clip(0, n - 1) + 1
+        wedge[np.hypot(f, (yy - cy) / ry) < .56] = 0
+        worn = np.array([t] + [t - (g.random() < .4) for _ in range(n)])
+        beside, over = wedge != np.roll(wedge, 1, 1), wedge != np.roll(wedge, 1, 0)
+        joint = np.where(np.abs(f) * rx < np.abs(yy - cy) * 1.2, beside, over) | (((wedge == 0) != (np.roll(wedge, 1, 0) == 0)))
+        c.fill(top, 'reef', worn[wedge])
+        c.fill(top & ~joint & np.roll(joint, 1, 1) & (noise(h, w, 4, 5) > .55), 'reef', t + 1)
+        c.fill(top & joint, 'reef', max(0, t - 2))
+        c.fill(top & ~move(top, 0, -1) & (yy > cy), 'reef', t + 1)
+        c.fill(top & ~move(top, 0, 1) & (yy < cy), 'reef', t - 1)
+        for x in np.argwhere((joint & top & ~move(top, 0, -1) & (yy > cy)).any(0))[::2, 0]:
+            y = int(np.argwhere(top[:, x]).max())
+            c.rect(x, y + 1, x, y + drop - 1, C('reef', 0))
+    # what the sea does to it: a wedge of the low step gone at the front, one at the back, sand over the rest of its edge
+    rim = np.hypot((xx - cx) / 33.2, (yy - 24.5) / 22.4)
+    sand = noise(h, w, 5, 9)
+    a = np.degrees(np.arctan2((yy - 22.5) / 20.4, (xx - cx) / 33.2))
+    gone = (rim > .8 + .24 * sand) & (((a > 118) & (a < 152)) | ((a > -62) & (a < -34)))
+    gone |= rim > .93 + .16 * sand
+    gone &= np.hypot((xx - cx) / 25.5, (yy - 21.5) / 17) > 1
+    c.c[gone & c.a] = -1
+    c.fill(c.a & grow(gone), 'reef', 1)
+    for x, y in ((9, 41), (13, 43), (54, 5), (60, 9), (62, 34)):
+        c.rect(x, y, x + 2, y, C('reef', 3)); c.rect(x, y + 1, x + 2, y + 1, C('reef', 0))
+    for x, y, n in ((14, 24, 5), (44, 36, 6), (24, 30, 7), (55, 21, 4)):  # wet
+        c.rect(x, y, x + n, y, C('slate', 4)); c.rect(x + 2, y + 1, x + n - 1, y + 1, C('slate', 3))
+    return framed(c), {'foot': [35, h - 1], 'cells': [4, 3], 'lies': 'floor'}
 
 
 def font(frame):
@@ -596,7 +631,7 @@ def more():
                     'boulder_%d_ice' % (k + 2): stand(rock(I, k, 0, lambda c: snowed(c, c.a.copy()))), 'boulder_%d_crypt' % (k + 2): crypt, 'boulder_%d_vault' % (k + 2): (bare(vault[0]), vault[1])})
     out.update({'pillar_sea': pillar_sea(), 'pillar_crypt': pier(), 'pillar_mine': prop_free(), 'pillar_ice': pillar_ice(), 'pillar_vault': pillar_vault(), 'gold_spill': spill(84, 38, 12)})
     out.update({'candles': candles(), 'bell_frame': watch_bell(), 'bell_hung': swinging(), 'bell_small': small_bell(), 'bars': bars('blackiron', S), 'bars_gilt': bars(G, G, False), 'strongbox': strongbox(), 'lever': lever(), 'king': king(), 'rail_bent': buckled(),
-                'font': ([font(k) for k in range(6)], {'foot': [26, 43], 'cells': [3, 2], 'lies': 'stand', 'flame': [26, 15]}), 'font_steps': flagged(64, 64, 'reef', 21, 3, wet=True),
+                'font': ([font(k) for k in range(6)], {'foot': [26, 43], 'cells': [3, 2], 'lies': 'stand', 'flame': [26, 15]}), 'font_steps': font_steps(),
                 **garden(), **watch_floor(), **singers(), 'gardener': gardener(), 'heart': heart(), 'table': table(), 'chair': chair(), 'candle': stub(), 'dais': flagged(80, 48, R, 33, 3, (G, 2))})
     return out
 
