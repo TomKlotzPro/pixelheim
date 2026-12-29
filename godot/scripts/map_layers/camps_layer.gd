@@ -95,10 +95,10 @@ const STEPS := {"board_projects": 4, "board_wanted": -4, "post_box": 4}
 ## The pieces HamletArt draws, by kind.
 const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## What stands over a camp's fire, by its tent: the dead cook nothing, nor
-## does the snow's own.
+## does the yeti.
 const COOKS := {
 	"goblin": "cook_pot", "goblin_mine": "cook_pot", "orc": "cook_spit", "troll": "cook_spit",
-	"pirate": "cook_fish", "bandit": "cook_kettle", "traveller": "cook_kettle",
+	"pirate": "cook_fish", "bandit": "cook_kettle", "traveller": "cook_kettle", "traveller_snow": "cook_kettle",
 }
 ## A burning house lights the ground as a few soft pools (PIX-285): one for
 ## each part of it at most FIRE_POOL cells a side, from the part's middle
