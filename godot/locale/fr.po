@@ -3053,6 +3053,10 @@ msgid "After the Night of Bells, a door of black iron opens under the summit: th
 msgstr "Après la Nuit des Cloches, une porte de fer noir s'ouvre sous le sommet : le Caveau des rois, cinq étages du trésor que Fafnyr détestait"
 
 #: assets/data/changelog.json
+msgid "After the Rain"
+msgstr "Après la pluie"
+
+#: assets/data/changelog.json
 msgid "After the bounty board's « where », the map opens on the lair's page, only from where you asked"
 msgstr "Après « situer » au tableau des primes, la carte s'ouvre sur la page du repaire, seulement depuis l'endroit où vous l'avez demandé"
 
@@ -6383,6 +6387,10 @@ msgstr "Par nuit claire, la lune descend entre les nuages : de l'argent sur le
 #: assets/data/changelog.json
 msgid "On a computer nothing changes"
 msgstr "Sur ordinateur, rien ne change"
+
+#: assets/data/changelog.json
+msgid "On a festival's evening its lanterns are seen from up there too, a string of small lights going down the river to the sea"
+msgstr "Les soirs de fête, on voit aussi les lanternes de là-haut, un collier de petites lumières qui descend la rivière jusqu'à la mer"
 
 #: assets/data/changelog.json
 msgid "On a festival's evening, paper lanterns go down the village's river from dusk, one for every name of the Night of Ash: they catch one after another, their light in bars on the water, and go out one by one in the small hours"
@@ -9725,6 +9733,10 @@ msgid "The town's south street no longer runs into the river: a grass bank lies 
 msgstr "La rue sud de la ville ne plonge plus dans la rivière : une berge herbeuse les sépare désormais, avec des roseaux dans l'eau tout du long"
 
 #: assets/data/changelog.json
+msgid "The view from the courier's hill has the day's weather: a shower drifts over the valley in grey curtains, and when it goes by day a rainbow stands over the village while the ground dries"
+msgstr "La vue depuis la colline du courrier suit le temps qu'il fait : l'averse passe sur la vallée en rideaux gris, et quand elle s'en va en plein jour, un arc-en-ciel se lève sur le village le temps que le sol sèche"
+
+#: assets/data/changelog.json
 msgid "The viewport grew from 15x11 to 21x13 tiles: you see MORE world at once, and the finer scale reads as sharper, denser pixel art"
 msgstr "La vue passe de 15x11 à 21x13 tuiles : vous voyez PLUS du monde à la fois, et l'échelle plus fine donne un pixel art plus net et plus dense"
 
@@ -10119,6 +10131,10 @@ msgstr "Sous Greyhold et dans le Caveau des rois, les salles ont des angles coup
 #: assets/data/changelog.json
 msgid "Under a clear night's moon, what stands takes a faint cool edge on its top and its moon side; none through cloud, indoors or underground"
 msgstr "Sous la lune d'une nuit claire, ce qui se dresse prend un léger liseré froid en haut et du côté de la lune ; rien sous les nuages, à l'intérieur ni sous terre"
+
+#: assets/data/changelog.json
+msgid "Under a thunderstorm the village lights its lamps at noon, and the lightning falls behind the mountains (not with the Flashes option off)"
+msgstr "Sous l'orage, le village allume ses lampes en plein midi et la foudre tombe derrière les montagnes (sauf si l'option Éclairs est coupée)"
 
 #: assets/data/changelog.json
 msgid "Under its name, what it brings: who is back at work, the new perk, or who has moved into town"

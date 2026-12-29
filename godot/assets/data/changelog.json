@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.508.0",
+      "date": "2026-12-29",
+      "codename": "After the Rain",
+      "notes": [
+        "The view from the courier's hill has the day's weather: a shower drifts over the valley in grey curtains, and when it goes by day a rainbow stands over the village while the ground dries",
+        "Under a thunderstorm the village lights its lamps at noon, and the lightning falls behind the mountains (not with the Flashes option off)",
+        "On a festival's evening its lanterns are seen from up there too, a string of small lights going down the river to the sea"
+      ]
+    },
+    {
       "version": "0.507.0",
       "date": "2026-12-29",
       "codename": "Falling Stars",

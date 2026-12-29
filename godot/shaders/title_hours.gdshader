@@ -16,6 +16,8 @@ uniform float turned = 0.0;
 uniform float wind = 0.0;
 uniform float tips = 0.0;
 uniform float seconds = 0.0;
+// How overcast it is (HillWeather): how grey and cold the colours, how dark.
+uniform vec2 overcast = vec2(0.0);
 
 void fragment() {
 	vec2 size = 1.0 / TEXTURE_PIXEL_SIZE;
@@ -28,5 +30,8 @@ void fragment() {
 	}
 	vec4 ink = texture(TEXTURE, (at + 0.5) / size);
 	int column = int(ink.r * 255.0 + 0.5);
-	COLOR = vec4(mix(texelFetch(hours, ivec2(column, from_row), 0).rgb, texelFetch(hours, ivec2(column, to_row), 0).rgb, turned), ink.a);
+	vec3 hue = mix(texelFetch(hours, ivec2(column, from_row), 0).rgb, texelFetch(hours, ivec2(column, to_row), 0).rgb, turned);
+	float grey = dot(hue, vec3(0.3, 0.59, 0.11));
+	hue = mix(hue, mix(vec3(grey), hue, 0.46) * vec3(0.68, 0.76, 0.86) * (1.0 - 0.3 * grey), overcast.x) * (1.0 - overcast.y);
+	COLOR = vec4(hue, ink.a);
 }

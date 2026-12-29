@@ -88,6 +88,9 @@ func _process(delta: float) -> void:
 		return
 	GameState.walk(PACE * minf(delta, TitleScreen.STEP_S))
 	picture.steps = GameState.world.steps
+	# The rain is heard as long as it is seen: the world's own waits behind.
+	if world.atmosphere != null:
+		world.atmosphere.rain = picture.weather.rain
 	world.soundscape.refresh()
 
 

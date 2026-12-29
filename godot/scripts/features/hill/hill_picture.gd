@@ -5,7 +5,8 @@ extends TitlePicture
 ## (HillScreen): the hour is the game's clock (`steps`), the village stands at
 ## its own `age`, the lighthouse burns once it is lit (`beacon`), and the
 ## dragon sleeps on his ledge while the story has him there (`dragon_home`).
-## What stirs in it, the wind, the smoke and the cat, is the title's own.
+## What stirs in it, the wind, the smoke and the cat, is the title's own; the
+## weather over it is the world's (HillWeather).
 
 ## The light by the clock: [minute of the day, hours.png's row], and it turns
 ## from each to the next.
@@ -29,6 +30,13 @@ const NOON := 720.0
 ## up, each to its share of the ray.
 const LIGHTS_AT := Rect2(216, 84, 170, 36)
 const LIGHTS_INK := {0.12: Color(0.6, 0.95, 0.7, 0.5), 0.42: Color(0.32, 0.8, 0.6, 0.36), 0.72: Color(0.24, 0.6, 0.66, 0.24), 1.0: Color(0.42, 0.42, 0.78, 0.16)}
+## A festival's lanterns (RiverNight) from up here: the river as it's painted,
+## from under the bridge to the sea, so many lights along it, drifting so many
+## pixels a second, and what each adds to the water round it.
+const RIVER := [[346, 221], [331, 227], [308, 233], [284, 237], [259, 236], [239, 231], [222, 224], [211, 213], [208, 202], [212, 190], [216, 180], [213, 170], [206, 162]]
+const LANTERNS := 32
+const DRIFT := 2.4
+const LANTERN := Color(0.3, 0.14, 0.03)
 ## A lamp's three steps up, in minutes.
 const LIGHTS := 6.0
 ## The painting's own time it opens at: its smoke up, its wind blowing.
@@ -43,18 +51,37 @@ var beacon := true
 ## the title has him.
 var home := true
 var free := false
+var weather: HillWeather
+var _drops: Hand
 
 
 func _ready() -> void:
 	seconds = UNDER_WAY
+	weather = HillWeather.new(self)
 	if age < WHOLE:
 		places.merge(places["ages"][age], true)
 	if not beacon:
 		places["lamps"] = places["lamps"].filter(func(lamp: Array) -> bool: return lamp[2] != "h")
 	super()
 	_hand(layers["sky"], _draw_lights)
+	_hand(layers["clouds_near"], weather.draw_behind)
+	_hand(layers["lands"], weather.draw_curtains)
+	_hand(layers["valley"], _draw_lanterns.bind(true), true)
+	_hand(layers["valley"], _draw_lanterns.bind(false))
+	_hand(layers["grass"], weather.draw_drops)
+	_drops = _drawn[-1]
 	if age < WHOLE:
 		layers["valley"].texture = load(DIR + "valley_%d.png" % age)
+
+
+## The weather with the rest, its drops at every frame.
+func pose() -> void:
+	weather.pass_by()
+	super()
+	for ink: ShaderMaterial in [_ink, _grass]:
+		ink.set_shader_parameter("overcast", weather.overcast())
+	if _drops != null and weather.rain > 0.0:
+		_drops.queue_redraw()
 
 
 ## Whether Saltmere's lighthouse is lit: the post's third mark there (Hubs).
@@ -87,22 +114,26 @@ func between() -> Vector3:
 func says() -> String:
 	var at := DayNight.clock(steps)
 	var turn := between()
-	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"] + (" northern" if _northern() > 0.0 else "")
+	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"] + (" northern" if _northern() > 0.0 else "") \
+			+ (" storm" if weather.storm > 0.0 else " rain" if weather.rain > 0.0 else "") + (" rainbow" if weather.bow > 0.0 else "") + (" lanterns" if _afloat() > 0 else "")
 
 
 func evening() -> float:
 	var turn := between()
-	return lerpf(FALLEN[int(turn.x)], FALLEN[int(turn.y)], turn.z)
+	return maxf(lerpf(FALLEN[int(turn.x)], FALLEN[int(turn.y)], turn.z), weather.storm)
 
 
 func sunlit(lamp: Array) -> bool:
 	var turn := _turn(lamp)
-	return lamp[2] == "w" and minute() > lerpf(SUN_IN.x, SUN_IN.y, turn) and minute() < lerpf(SUN_GONE.x, SUN_GONE.y, turn)
+	return lamp[2] == "w" and weather.rain < 0.3 and minute() > lerpf(SUN_IN.x, SUN_IN.y, turn) and minute() < lerpf(SUN_GONE.x, SUN_GONE.y, turn)
 
 
-## Lit one by one at nightfall; in the morning the last lit goes out first.
+## Lit one by one at nightfall, and under a storm as dark as one; in the
+## morning the last lit goes out first.
 func _shine(lamp: Array) -> float:
 	var turn := _turn(lamp)
+	if weather.storm > lerpf(0.4, 0.95, turn):
+		return 1.0
 	if minute() < NOON:
 		return 1.0 - _up(minute() - lerpf(UNLIT.x, UNLIT.y, turn))
 	return _up(minute() - lerpf(LIT.x, LIT.y, turn))
@@ -114,13 +145,37 @@ static func _up(since: float) -> float:
 
 func _out(star: Dictionary) -> bool:
 	var turn: float = star["turn"]
+	# The clouds take them one by one.
+	if weather.rain > 0.5 * turn:
+		return false
 	if minute() < NOON:
 		return minute() < lerpf(STARS_GONE.x, STARS_GONE.y, turn)
 	return minute() > lerpf(STARS_OUT.x, STARS_OUT.y, turn)
 
 
+## Smoke is as grey as the day it rises in.
+func _puffs(on: Node2D, from: Vector2, late: float, count: int, life: float, rise: float) -> void:
+	on.modulate = Color.WHITE.lerp(Color(0.56, 0.63, 0.72), weather.rain)
+	super(on, from, late, count, life, rise)
+
+
 func _northern() -> float:
-	return NorthernLights.at(steps, NorthernLights.stamped())
+	return NorthernLights.at(steps, NorthernLights.stamped()) * (1.0 - weather.rain)
+
+
+func _afloat() -> int:
+	return ceili(LANTERNS * RiverNight.share(steps)) if GameState.holdings.festival_on() else 0
+
+
+## Their glow, or the lights themselves: a lamp's two pixels.
+func _draw_lanterns(on: Node2D, glow: bool) -> void:
+	for i in _afloat():
+		var at := along(RIVER, fposmod(float(i) / LANTERNS + seconds * DRIFT / 240.0, 1.0)).round()
+		if glow:
+			on.draw_rect(Rect2(at - Vector2.ONE, Vector2(3, 4)), LANTERN)
+			continue
+		on.draw_rect(Rect2(at, Vector2.ONE), PANE[1])
+		on.draw_rect(Rect2(at + Vector2.DOWN, Vector2.ONE), Color("c8622c"))
 
 
 ## One far curtain, its hem in slow folds and its rays two pixels wide.
