@@ -1,0 +1,4 @@
+# The Deepwood's foxfire: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+foxfire | in the Deepwood: how many clumps of its foxfire grow there, how many can be woken at this hour, 0 to 1, and how far the light has run on from a hero standing still, in pixels, and owl once the owl has crossed it: 604 1.00 run 180

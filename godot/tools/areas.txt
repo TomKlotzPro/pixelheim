@@ -49,6 +49,7 @@ travel field +deepwood* +blackiron* +mirefen* +saltmere* +mountain_road* +overwo
 travel field +saltmere*: shaders/sand_shape.*
 travel field night +saltmere*: shaders/whale.* assets/whale/*
 field night +mirefen*: shaders/fireflies.*
+field night +deepwood*: shaders/foxfire.*
 travel field +greyhold*: shaders/starlings.*
 town field title: shaders/*
 save: test/fixtures/*

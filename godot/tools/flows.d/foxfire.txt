@@ -1,0 +1,10 @@
+# The Deepwood's foxfire (a feature's flows, read after tools/flows.txt as its
+# own, scripts/features/foxfire/), a line each as in flows.txt. By night the
+# light runs on from a hero who stands still, and not from one who walks, and
+# once all is lit the owl crosses; with Reduce motion nothing runs; by day they
+# only grow.
+foxfire | --map deepwood --at 24,30 --level 9 --day 3 --hour 22:30 --wait 6 | map=deepwood foxfire=\d+ 1\.00 run [2-4]\d\d | field night +deepwood
+foxfire-walk | --map deepwood --at 24,28 --level 9 --day 3 --hour 22:30 --walk r,r,r --wait 1 | map=deepwood foxfire=\d+ 1\.00 run 0 | field night +deepwood
+foxfire-owl | --map deepwood --at 34,28 --level 9 --day 3 --hour 22:30 --wait 11 | map=deepwood foxfire=\d+ 1\.00 run 420 owl | field night +deepwood
+foxfire-still | --map deepwood --at 34,28 --level 9 --day 3 --hour 22:30 still --wait 8 | map=deepwood foxfire=\d+ 1\.00 run 0 | field night +deepwood
+foxfire-day | --map deepwood --at 24,30 --level 9 --day 3 --hour 12:00 | map=deepwood foxfire=\d+ 0\.00 run 0 | field night +deepwood

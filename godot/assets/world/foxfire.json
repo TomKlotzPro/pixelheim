@@ -1,0 +1,18 @@
+{
+  "file": {"at": [0, 0, 40, 24], "frames": 2, "foot": [20, 17]},
+  "five": {"at": [80, 0, 40, 24], "frames": 2, "foot": [20, 17]},
+  "lone": {"at": [160, 0, 40, 24], "frames": 2, "foot": [20, 17]},
+  "pair": {"at": [240, 0, 40, 24], "frames": 2, "foot": [20, 17]},
+  "ring": {"at": [320, 0, 40, 24], "frames": 2, "foot": [20, 17]},
+  "threads_0": {"at": [400, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_1": {"at": [440, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_2": {"at": [480, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_3": {"at": [520, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_4": {"at": [560, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_5": {"at": [600, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_6": {"at": [640, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_7": {"at": [680, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_8": {"at": [720, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "threads_9": {"at": [760, 0, 40, 24], "frames": 1, "foot": [20, 17]},
+  "trio": {"at": [800, 0, 40, 24], "frames": 2, "foot": [20, 17]}
+}
