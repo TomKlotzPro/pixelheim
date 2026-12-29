@@ -3001,6 +3001,10 @@ msgid "A wolf's eyes shine as it crouches to dart, the crab throws its claws up 
 msgstr "Les yeux d'un loup brillent quand il s'accroupit pour bondir, le crabe lève ses pinces dans un éclat, et un fantôme revenu à vos côtés attend un instant avant de mordre"
 
 #: assets/data/changelog.json
+msgid "A wolf's way shows in it as well as yours, and in the rain every drop wakes a small star"
+msgstr "Le chemin d'un loup s'y voit aussi bien que le vôtre et, sous la pluie, chaque goutte réveille une petite étoile"
+
+#: assets/data/changelog.json
 msgid "AGAINST THE CLOCK: Pell's canary can't breathe the shafts' bad air for long. Once she's in your pack you have a minute to get her to Pell - the clock shows top right - or she flies back to the west gallery and you fetch her again"
 msgstr "CONTRE LA MONTRE : le canari de Pell ne supporte pas longtemps le mauvais air des puits. Une fois l'oiseau dans votre sac, vous avez une minute pour le ramener à Pell - le chrono s'affiche en haut à droite - sinon il s'envole vers la galerie ouest et il faut retourner le chercher"
 
@@ -3203,6 +3207,10 @@ msgstr "La nuit, un sort éclaire le sol de sa couleur, alors qu'il le blanchiss
 #: assets/data/changelog.json
 msgid "At night its windows and lamps are lit, and smoke rises from its roofs"
 msgstr "La nuit, ses fenêtres et ses lanternes s'allument, et la fumée monte de ses toits"
+
+#: assets/data/changelog.json
+msgid "At night the Deepwood's moss wakes under your feet: small mushrooms and the threads between them light up blue-green as you pass, and go out slowly behind you"
+msgstr "La nuit, la mousse des Bois-Profonds s'éveille sous vos pas : de petits champignons et leurs filaments s'allument en bleu-vert à votre passage, puis s'éteignent doucement derrière vous"
 
 #: assets/data/changelog.json
 msgid "At night the lamps, windows, fires, torches, candles and a carried lantern edge whoever stands near them, on the side facing the flame, in the light's own colour"
@@ -4807,6 +4815,10 @@ msgstr "Quatre d'entre nous ont traversé le nouveau monde de bout en bout, et c
 #: assets/data/changelog.json
 msgid "Four roles: Warrior, Mage, Rogue, Cleric"
 msgstr "Quatre rôles : Guerrier, Mage, Voleur, Clerc"
+
+#: assets/data/changelog.json
+msgid "Foxfire"
+msgstr "Bois luisant"
 
 #: assets/data/changelog.json
 msgid "French lists now keep their narrow space before the semicolon"
@@ -7727,6 +7739,10 @@ msgstr "Étals, bancs, caisses, arbres, rochers, murs et passants arrêtent la l
 #: assets/data/changelog.json
 msgid "Stand behind a tree or a house and you are seen whole, in its shade; a tree's bright leaves pass in front of you"
 msgstr "Quand vous passez derrière un arbre ou une maison, on vous voit en entier, dans son ombre ; les feuilles claires d'un arbre passent devant vous"
+
+#: assets/data/changelog.json
+msgid "Stand still a while: the light runs on from clump to clump until the whole wood shines, and someone may cross it without a sound"
+msgstr "Restez immobile un moment : la lumière gagne de touffe en touffe, tout le bois se met à briller, et il arrive que quelqu'un le traverse sans un bruit"
 
 #: assets/data/changelog.json
 msgid "Standing at a station, the Craft tab says so in green: craft freely"

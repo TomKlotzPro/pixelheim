@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.509.0",
+      "date": "2026-12-29",
+      "codename": "Foxfire",
+      "notes": [
+        "At night the Deepwood's moss wakes under your feet: small mushrooms and the threads between them light up blue-green as you pass, and go out slowly behind you",
+        "A wolf's way shows in it as well as yours, and in the rain every drop wakes a small star",
+        "Stand still a while: the light runs on from clump to clump until the whole wood shines, and someone may cross it without a sound"
+      ]
+    },
+    {
       "version": "0.508.0",
       "date": "2026-12-29",
       "codename": "After the Rain",
