@@ -431,6 +431,10 @@ const shaders = new Promise((over) => {
 		const lights = '#define MAX_LIGHTS ' + (gl.getParameter(gl.MAX_UNIFORM_BLOCK_SIZE) < 65536 ? 64 : 256);
 		const source = (cut) => cut.map((at) => pieces[at]).join('\n\n').replace('#define MAX_LIGHTS ?', lights);
 		const waiting = programs.map((cuts) => cuts.map(source)).sort((one, other) => one[1].length - other[1].length);
+		// What each is worth of the wait: a slow compiler's goes up faster than their length.
+		const worth = (sources) => sources[1].length ** 2;
+		const whole = waiting.reduce((sum, sources) => sum + worth(sources), 0);
+		let made = 0;
 		const begin = (sources) => {
 			const program = gl.createProgram();
 			const halves = sources.map((text, at) => {
@@ -440,7 +444,7 @@ const shaders = new Promise((over) => {
 				gl.attachShader(program, shader);
 				return shader;
 			});
-			return {program, halves, longest: waiting.length === programs.length - 1, began: performance.now(), read: 0};
+			return {program, halves, worth: worth(sources), longest: waiting.length === programs.length - 1, began: performance.now(), read: 0};
 		};
 		// Whether `one` is done, taken a step further if it can be: linked before
 		// its halves are read, the whole browser would wait for them.
@@ -458,6 +462,7 @@ const shaders = new Promise((over) => {
 			// Asked how it went, the browser puts it by.
 			gl.getProgramParameter(one.program, gl.LINK_STATUS);
 			gl.deleteProgram(one.program);
+			loading.made((made += one.worth) / whole);
 			clearTimeout(quiet);
 			quiet = setTimeout(over, QUIET_S * 1000);
 			// The longest made in less time than it took to read: it was kept
@@ -474,7 +479,6 @@ const shaders = new Promise((over) => {
 			while (building.length < AT_ONCE && waiting.length > 0) {
 				building.push(begin(waiting.pop()));
 			}
-			loading.made(1 - (waiting.length + building.length) / programs.length);
 			if (building.length > 0) {
 				setTimeout(look, 15);
 			} else {
