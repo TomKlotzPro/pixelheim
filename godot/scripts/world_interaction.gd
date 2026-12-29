@@ -162,9 +162,13 @@ func well_cells() -> Rect2i:
 
 ## The hero stepped onto `cell`: ground treasure there is picked up, a
 ## patch is gathered, and a gate the story keeps shut says what opens it.
+## What lies just behind them their own figure hides, so it is walked on too:
+## a newcomer stood, to the eye, on the reed the arrow marked, and nothing came.
 func step_on(cell: Vector2i) -> void:
 	things.collect_ground_treasure(cell)
 	things.gather_at(cell)
+	things.collect_ground_treasure(cell + Vector2i.UP, WorldFx.OVER_THING)
+	things.gather_at(cell + Vector2i.UP, WorldFx.OVER_THING)
 	_near_gate(cell)
 
 
