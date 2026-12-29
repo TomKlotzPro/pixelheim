@@ -47,26 +47,29 @@ func _ready() -> void:
 	z_index = Foes.OVER_TAGS
 	match look:
 		"arrow":
-			# Drawn pointing up; turned by quarter turns, as the hero's
-			# (SkillFx).
-			var arrow := AnimatedSprite2D.new()
-			arrow.sprite_frames = ItemIcons.effect("arrow")
-			arrow.offset = ItemIcons.effect_off("arrow")
-			arrow.rotation = snappedf(heading.angle() + PI / 2.0, PI / 2.0)
-			arrow.play()
-			add_child(arrow)
+			_fly("arrow")
 		"ball":
 			add_child(ball(heading))
 			if flash:
 				_flash()
 		_:
-			var flame := AnimatedSprite2D.new()
-			flame.sprite_frames = ItemIcons.effect("flame")
-			flame.offset = ItemIcons.effect_off("flame")
-			flame.play()
-			add_child(flame)
-			# It lights what it passes in the dark.
+			# The mage's own ball of fire, its tail behind it (a candle's
+			# flame slid through the air upright), bright in the dark, which
+			# it lights as it passes.
+			_fly("fireball").material = Lights.unshaded()
 			add_child(Lights.make(Vector2.ZERO, SHINES, Lights.FIRE, Lights.FIRE_ENERGY, true))
+
+
+## The spell sheet's `strip` in flight: drawn pointing up, turned by quarter
+## turns, as the hero's (SkillFx).
+func _fly(strip: String) -> AnimatedSprite2D:
+	var shot := AnimatedSprite2D.new()
+	shot.sprite_frames = ItemIcons.effect(strip)
+	shot.offset = ItemIcons.effect_off(strip)
+	shot.rotation = snappedf(heading.angle() + PI / 2.0, PI / 2.0)
+	shot.play()
+	add_child(shot)
+	return shot
 
 
 ## A gun's ball, drawn here, flying `along` a way: in a
@@ -124,6 +127,8 @@ func _physics_process(delta: float) -> void:
 		if took > 0:
 			var fire := look == "flame"
 			Sound.play("firebolt_hit" if fire else "hit_arrow")
+			if fire:
+				world.fx.skills.play("fire_land", who)
 		if who != world.player:
 			_through = true
 			continue
