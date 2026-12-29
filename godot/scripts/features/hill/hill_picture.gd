@@ -30,6 +30,13 @@ const NOON := 720.0
 ## up, each to its share of the ray.
 const LIGHTS_AT := Rect2(216, 84, 170, 36)
 const LIGHTS_INK := {0.12: Color(0.6, 0.95, 0.7, 0.5), 0.42: Color(0.32, 0.8, 0.6, 0.36), 0.72: Color(0.24, 0.6, 0.66, 0.24), 1.0: Color(0.42, 0.42, 0.78, 0.16)}
+## A festival's lanterns (RiverNight) from up here: the river as it's painted,
+## from under the bridge to the sea, so many lights along it, drifting so many
+## pixels a second, and what each adds to the water round it.
+const RIVER := [[346, 221], [331, 227], [308, 233], [284, 237], [259, 236], [239, 231], [222, 224], [211, 213], [208, 202], [212, 190], [216, 180], [213, 170], [206, 162]]
+const LANTERNS := 32
+const DRIFT := 2.4
+const LANTERN := Color(0.3, 0.14, 0.03)
 ## A lamp's three steps up, in minutes.
 const LIGHTS := 6.0
 ## The painting's own time it opens at: its smoke up, its wind blowing.
@@ -59,6 +66,8 @@ func _ready() -> void:
 	_hand(layers["sky"], _draw_lights)
 	_hand(layers["clouds_near"], weather.draw_behind)
 	_hand(layers["lands"], weather.draw_curtains)
+	_hand(layers["valley"], _draw_lanterns.bind(true), true)
+	_hand(layers["valley"], _draw_lanterns.bind(false))
 	_hand(layers["grass"], weather.draw_drops)
 	_drops = _drawn[-1]
 	if age < WHOLE:
@@ -106,7 +115,7 @@ func says() -> String:
 	var at := DayNight.clock(steps)
 	var turn := between()
 	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"] + (" northern" if _northern() > 0.0 else "") \
-			+ (" storm" if weather.storm > 0.0 else " rain" if weather.rain > 0.0 else "") + (" rainbow" if weather.bow > 0.0 else "")
+			+ (" storm" if weather.storm > 0.0 else " rain" if weather.rain > 0.0 else "") + (" rainbow" if weather.bow > 0.0 else "") + (" lanterns" if _afloat() > 0 else "")
 
 
 func evening() -> float:
@@ -152,6 +161,21 @@ func _puffs(on: Node2D, from: Vector2, late: float, count: int, life: float, ris
 
 func _northern() -> float:
 	return NorthernLights.at(steps, NorthernLights.stamped()) * (1.0 - weather.rain)
+
+
+func _afloat() -> int:
+	return ceili(LANTERNS * RiverNight.share(steps)) if GameState.holdings.festival_on() else 0
+
+
+## Their glow, or the lights themselves: a lamp's two pixels.
+func _draw_lanterns(on: Node2D, glow: bool) -> void:
+	for i in _afloat():
+		var at := along(RIVER, fposmod(float(i) / LANTERNS + seconds * DRIFT / 240.0, 1.0)).round()
+		if glow:
+			on.draw_rect(Rect2(at - Vector2.ONE, Vector2(3, 4)), LANTERN)
+			continue
+		on.draw_rect(Rect2(at, Vector2.ONE), PANE[1])
+		on.draw_rect(Rect2(at + Vector2.DOWN, Vector2.ONE), Color("c8622c"))
 
 
 ## One far curtain, its hem in slow folds and its rays two pixels wide.

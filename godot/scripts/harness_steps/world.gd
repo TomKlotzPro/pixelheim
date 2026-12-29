@@ -38,6 +38,9 @@ func step_festival() -> void:
 	# A festival day (PIX-159): the town comes back with its stalls, its
 	# barker and confetti, everyone on the square.
 	GameState.holdings.start_festival(maxi(1, GameState.town_tier()))
+	# Seen from another map (the courier's hill), the hero stays on it.
+	if h.flags.value("--map", "town") != "town":
+		return
 	world.go(world.load_map("town"), world.player_cell, Passage.REDRAW)
 	await h.get_tree().create_timer(0.3).timeout
 
