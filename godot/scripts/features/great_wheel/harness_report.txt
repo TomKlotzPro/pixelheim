@@ -1,5 +1,5 @@
 # Blackiron's great wheel and its shift: `field | says`, as the core's
 # (scripts/harness_fields/), which they join after its head, by name; their
 # functions are in feature.gd.
-wheel | Blackiron's great wheel: still while the shafts are held, then turns, slows or stands by the hour, and lamp once its lamp is lit: stands,lamp
 shift | Blackiron's shift, once the shafts are quiet: which way it goes, how many are on the road and the first one's cell, or how many are in: home:6@26,9, in:6
+wheel | Blackiron's great wheel: still while the shafts are held, then turns, slows or stands by the hour, and lamp once its lamp is lit: stands,lamp

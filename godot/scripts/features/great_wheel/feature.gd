@@ -21,11 +21,11 @@ func every_second(world: World) -> void:
 		crew.keep_hours(GameState.world.steps)
 
 
-func field_wheel(report: HarnessReport) -> String:
-	var wheel := PitShift.of(report.world.view) as GreatWheel
-	return wheel.describe() if wheel != null else ""
-
-
 func field_shift(report: HarnessReport) -> String:
 	var crew := PitShift.of(report.world.view, PitShift.CREW) as PitCrew
 	return crew.describe() if crew != null else ""
+
+
+func field_wheel(report: HarnessReport) -> String:
+	var wheel := PitShift.of(report.world.view) as GreatWheel
+	return wheel.describe() if wheel != null else ""

@@ -2679,7 +2679,7 @@ def capped(of, cap, cut):
     return tuple(out)
 
 
-FLAME = {'9': (C('flame', 4), C('flame', 4)), '8': (C('flame', 3), C('flame', 4)), '7': (C('flame', 2), C('flame', 3))}
+FLAME = {'9': (C('flame', 4), C('flame', 4)), '8': (C('flame', 3), C('flame', 3)), '7': (C('flame', 2), C('flame', 2))}
 PIT_LAMP = (R('..4.. .4.3. 44433 39983 38873 .322.'), (2, -1))
 PIT_CAP = (R('..XXXxxx... .XXx44xxzz. .Xx4994xxz. zzzz88zzzzz'), R('..XXXxxx... .XXxxxxxz4. .Xxxxxxz498 zzzzzzzz487'), R('..XXXxxx... .XXxxxxxzz. .Xxxxxxxxz. zzzzzzzzzzz'))
 FLAT_CAP = (R('...XXXxx... .XXXxxxxxz. XXxxxxxxxzz .zzzzzzzzz.'), R('..XXXxx.... .XXxxxxxx.. XXxxxxxxxxz ..zzzzzzzzz'), R('...XXXxx... .XXXxxxxxz. XXxxxxxxxzz .zzzzzzzzz.'))

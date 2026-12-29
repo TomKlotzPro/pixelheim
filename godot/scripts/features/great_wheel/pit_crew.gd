@@ -110,7 +110,11 @@ static func tail() -> float:
 
 
 func _physics_process(delta: float) -> void:
-	_walk(delta)
+	# The tree wakes every node with a tick of its own, whatever _init asked.
+	if way == "":
+		set_physics_process(false)
+	else:
+		_walk(delta)
 
 
 func _walk(delta: float) -> void:
