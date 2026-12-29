@@ -1,6 +1,7 @@
 extends GutTest
 ## The Deepwood's foxfire (features/foxfire): at what hours it wakes, where it
-## grows, and how the light runs on from a hero who stands still.
+## grows, how the light runs on from a hero who stands still, and the owl that
+## crosses it then.
 
 
 func test_it_wakes_after_dark_and_only_grows_by_day() -> void:
@@ -44,3 +45,22 @@ func test_the_light_runs_on_from_who_stands_still() -> void:
 	assert_between(under._bloom.w, 0.1, 0.9, "a step, and it goes")
 	run.call(Vector2(20, 0), 30.0, true)
 	assert_eq(under._bloom.w, 0.0, "and never in a fight")
+
+
+func test_the_owl_goes_over_and_is_gone() -> void:
+	var view := MapView.new(MapData.load_by_id(FoxfireFloor.MAP), null)
+	view.ground = add_child_autofree(Node2D.new())
+	view.props = add_child_autofree(Node2D.new())
+	var sight := Rect2(100, 100, 400, 240)
+	var owl := Owl.over(view, sight, 60.0)
+	assert_eq(owl._shade.get_parent(), view.ground, "its shadow lies on the ground")
+	assert_gt(owl.position.y - Owl.HIGH, sight.end.y, "from under what is in sight")
+	var frames := {}
+	for i in 600:
+		if owl.is_queued_for_deletion():
+			break
+		frames[owl._sprite.texture] = true
+		owl._process(1.0 / 60.0)
+	assert_lt(owl.position.y, sight.position.y, "to over it")
+	assert_true(owl.is_queued_for_deletion(), "and gone")
+	assert_eq(frames.size(), 7, "a glide and six frames of a beat")

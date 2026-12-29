@@ -24305,7 +24305,7 @@ msgid "Too soon"
 msgstr ""
 
 #: scripts/features/foxfire/feature.gd
-msgid "Stand still, and the whole wood lights up. A step, and it is only a path again."
+msgid "Stand still, and the whole wood lights up. One step, and it goes out."
 msgstr ""
 
 #: scripts/features/hill/hill_screen.gd

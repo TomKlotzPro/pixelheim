@@ -197,14 +197,17 @@ func _process(delta: float) -> void:
 	_seconds += delta
 	var still: bool = GameState.settings.reduce_motion
 	var hero := to_local(world.player.global_position)
-	_tread(world.player, STEP, FELT)
-	if world.companion != null:
-		_tread(world.companion, THEIR_STEP, THEIRS)
-	var seen := world.camera_rig.view_rect(32.0)
-	for foe: Node2D in get_tree().get_nodes_in_group("mobs"):
-		if seen.has_point(foe.global_position):
-			_tread(foe, THEIR_STEP, THEIRS)
-	_run_on(hero, world.foes.in_fight(), delta)
+	if still:
+		_bloom = Vector4.ZERO
+	else:
+		_tread(world.player, STEP, FELT)
+		if world.companion != null:
+			_tread(world.companion, THEIR_STEP, THEIRS)
+		var seen := world.camera_rig.view_rect(32.0)
+		for foe: Node2D in get_tree().get_nodes_in_group("mobs"):
+			if seen.has_point(foe.global_position):
+				_tread(foe, THEIR_STEP, THEIRS)
+		_run_on(hero, world.foes.in_fight(), delta)
 	_glow.position = hero
 	var lit := 0.5 if still else maxf(0.35 * float(world.player.velocity != Vector2.ZERO), _bloom.w)
 	_glow.set_meta("energy", move_toward(float(_glow.get_meta("energy")), out * GLOW * lit, delta * GLOW))
