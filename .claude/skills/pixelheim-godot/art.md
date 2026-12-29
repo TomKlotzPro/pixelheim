@@ -46,7 +46,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
 | the hero in all they wear, and the pail | `hero.py` (`rig.py`, run first; `arms.py`, `pail.py`) | `hero/` | `HeroArt` |
 | villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `Figures.villager` |
-| beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `Figures.MONSTERS`, `Figures.PETS` |
+| beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`, `fowl.py`, `deer.py`, `fox.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `Figures.MONSTERS`, `Figures.PETS` |
 | named foes | `bosses.py [names]`, or the foe's own `bosses_*.py` | `bosses/` | `Figures.fighter` |
 | talkers' faces | `tools/portraits/draw.py [names]` | `ui/faces/` | `Faces` |
 | the hero, large | `tools/doll_art.py`, then `hud_art.py`, `first_art.py` | `ui/book/doll/` | `HeroDoll` |

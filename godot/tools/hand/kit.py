@@ -154,6 +154,7 @@ PAINTBOX = {
     'marble':  ['2d2037', '413153', '574569', '716084', '9181a9', 'bbadcd'],
     'minefield': ['2d2032', '4b3841', '68514f', '876f69', 'a58d80', 'c7b19c'],  # Blackiron's ground: the ash over red earth (ground.py)
     'underwood': ['16292a', '1f3a2c', '2b5239', '3f7446', '639b4f', 'a3c55f'],  # what grows in the dark between the trunks; its second tone is Woods.DEPTHS
+    'russet':  ['3b2238', '5c2f3c', '86483c', 'ab6641', 'cb8c56', 'e6bd86'],  # the deer's summer coat (deer.py)
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

@@ -1,0 +1,4 @@
+# The deer at first light: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+deer | what the herd is at (feeds, looks, trusts, flees, lies, leaves, gone), how many of them are to be seen, the cell the first one is on, and the fox while it is out: feeds:5@27,59,fox
