@@ -98,7 +98,7 @@ func test_what_fell_lies_a_moment() -> void:
 ## and whichever coat they wear: whole in their cell, and lying lower than they
 ## stand.
 func test_those_that_camp_sit_and_lie() -> void:
-	for id: String in ["goblin", "goblin_digger", "goblin_spear", "orc", "pirate", "pirate_gunner", "pirate_captain", "turncoat", "turncoat_bowman", "cutthroat", "skeleton", "troll", "wolf", "frost_wolf", "yeti"]:
+	for id: String in ["goblin", "goblin_digger", "goblin_spear", "orc", "pirate", "pirate_gunner", "pirate_captain", "turncoat", "turncoat_bowman", "cutthroat", "skeleton", "troll", "wolf", "frost_wolf", "yeti", "wyvern"]:
 		for spec: Dictionary in Figures.coats(id):
 			var frames := Figures.frames(spec)
 			var lit := FigureArt.lit(spec)
@@ -107,10 +107,10 @@ func test_those_that_camp_sit_and_lie() -> void:
 			for way: String in Figures.DIRS:
 				var stands := Ink.used(frames.get_frame_texture("idle_" + way, 0))
 				var rests := PackedStringArray(["sit_" + way, "lie_" + way])
-				# The captain keeps the watch himself; a yeti has no fire to sit by.
+				# The captain keeps the watch himself; the great ones only sleep.
 				if id == "pirate_captain":
 					rests.remove_at(1)
-				elif id == "yeti":
+				elif id in ["yeti", "wyvern"]:
 					rests.remove_at(0)
 				for anim in rests:
 					var what := "%s: %s" % [spec["sheet"], anim]

@@ -558,6 +558,7 @@ def between(a, b, k):
 
 
 FOUR, THREE = ((38, -3), (35, 14), (26, 23), (14, 25)), ((38, -3), (33, 18), (18, 26))
+SHUT = ((0, 0, 0), (-7, 4, 6), (1, 2, 11), (-19, -2, 15), (-22, -4, 11), (-21, -5, 7), (-16, -6, 3), (-13, -3, 1))  # what `spread` gives, laid along its back
 
 
 def spread(flap, tip, size=1.0, sweep=0.0, reach=1.0, hang=1.1, fingers=THREE):
@@ -638,13 +639,17 @@ WYVERN_EYE = {'open': ['pppp.', '.kwpp', '..kk.'], 'glare': ['pp...', '.pppp', '
 WYVERN_KEY = {'k': C('gilt', 0), 'w': (C('flame', 4), C('flame', 4)), 'p': INK}
 
 
-def wyvern(clay, away, up=0, fwd=0, pitch=0, flap=.6, tip=.6, reach=1, sweep=.1, neck=((6, 3, 0), (12, 8, 0), (16, 13, 0)), nod=0, jaw=0, eye='open', tail=0, legs=0, roll=0, down=0, hang=1.1, show=.75, look=0):
-    """`flap`, `tip`, `hang`, `show`: its wings; `legs`: 0 they trail, 1 its claws reach out; `down`: how far it has fallen."""
-    body = Joint((fwd - 1, 34 + up - down, 0)).to(0, 0, 0, pitch=pitch, roll=roll)
-    clay.ball(body, (8.5, 6.2, 5.8), GOLD.like(over=spotted))
+def wyvern(clay, away, up=0, fwd=0, pitch=0, flap=.6, tip=.6, reach=1, sweep=.1, neck=((6, 3, 0), (12, 8, 0), (16, 13, 0)), nod=0, jaw=0, eye='open', tail=0, legs=0, roll=0, down=0, hang=1.1, show=.75, look=0, rest=False, puff=0):
+    """`flap`, `tip`, `hang`, `show`: its wings; `legs`: 0 they trail, 1 its claws reach out; `down`: how far it has fallen;
+    `rest`: its wings shut, its tail round it; `puff`: breath in its side."""
+    # at rest its side is to us: from before, its neck would hide all of it
+    body = Joint((fwd - 1, 34 + up - down, 0)).to(0, 0, 0, pitch=pitch, roll=roll, yaw=-.8 * (rest and not away))
+    clay.ball(body, (8.5, 6.2 + puff, 5.8 + puff), GOLD.like(over=spotted))
     clay.ball(body.to(-8, -1, 0, pitch=.1), (7, 5, 4.7), GOLD.like(over=spotted))
     clay.ball(body.to(3, -2.4, 0), (7.5, 4.6, 4.4), PALE)
     ends = [body(-12, -.5, 0), body(-21, -2.5, tail * .5), body(-29, -1, tail * 1.6), body(-36, 4, tail * 2.6)]
+    if rest:
+        ends[1:] = body(-19, -3.5, 7), body(-13, -4.5, 16), body(0, -4.5, 20)
     clay.limb(ends, (4, 2.8, 1.9, 1.1), GOLD.like(group='tail'))
     back = np.array(ends[3]) - ends[2]
     back = back / np.linalg.norm(back)
@@ -654,7 +659,7 @@ def wyvern(clay, away, up=0, fwd=0, pitch=0, flap=.6, tip=.6, reach=1, sweep=.1,
     head = Joint(body(*neck[2]), body.r).to(1.5, .5, 0, pitch=-pitch * .7 - .25 - nod, yaw=look * (-1 if away else 1))
     skull(clay, head, 1.06, GOLD.like(group='head'), PALE.like(group='jaw'), WHITEHORN, 0 if away else jaw, away, WYVERN_EYE[eye], WYVERN_KEY, MAW)
     for k in (1, -1):
-        wing(clay, body.to(2.5, 4, 3.6 * k, yaw=facing(clay, away, show)), k, spread(flap, tip, .92, sweep, reach, hang, FOUR), SAIL, SAILBONE, WHITEHORN)
+        wing(clay, body.to(2.5, 4 + puff, 3.6 * k, yaw=facing(clay, away, show)), k, SHUT if rest else spread(flap, tip, .92, sweep, reach, hang, FOUR), SAIL, SAILBONE, WHITEHORN)
         long = 1 - .8 * max(0, down - 17) / 12
         hip = body(-7, -3.5 * long, 3.8 * k)
         knee = body(-8 + legs * 7, -9 * long, 5 * k)
@@ -686,6 +691,8 @@ def wyvern_pose(anim, i):
                 dict(up=-9, fwd=5, pitch=-.12, flap=-.2, tip=.2, sweep=.3, legs=.7, eye='glare', jaw=.1, neck=long, nod=.05)][i]
     if anim == 'hurt':
         return dict(up=2, fwd=-3, pitch=.45, flap=.1, tip=-.6, legs=.5, eye='shut', jaw=.5, nod=-.4, tail=4, roll=.2, neck=((5, 4, 0), (8, 10, 0), (8, 16, 0)))
+    if anim == 'lie':  # it has come down, and lies round what warmth there is
+        return dict(rest=True, down=25, puff=1.2 * i, show=0, eye='shut', neck=((8, 1, 1), (15, -1, 6), (14, -3.5, 13)), nod=-.25)
     limp = ((7, 0, 0), (14, -2, 0), (20, -4, 0))
     return [dict(down=2, pitch=.35, flap=.3, tip=-.9, reach=.8, eye='shut', jaw=.4, nod=-.3, tail=3, roll=.25, neck=((5, 4, 0), (9, 9, 0), (11, 14, 0))),
             dict(down=11, pitch=-.2, flap=.95, tip=1.15, reach=.85, eye='shut', roll=.25, neck=limp, tail=-2),
@@ -841,7 +848,7 @@ KINDS = {'golem': (golem, golem_pose, (80, 80), (39, 66), (.98, -.9), [18, 24, 4
 
 
 HAULS = {'pack_mammoth': 2}  # stands and walks, and never fights: how many of COLUMNS it has
-CAMPS = {'yeti': [('lie', 2, 1)]}  # what one that camps does there, after all the rest
+CAMPS = dict.fromkeys(('yeti', 'wyvern'), [('lie', 2, 1)])  # what those that camp do there, after all the rest
 
 
 def columns(kind):
@@ -877,7 +884,7 @@ def told():
                        'stride': round(cell[0] / (8 if name == 'wyvern' else 12), 1)}  # about what the foot that stands goes back in a frame
         if name == 'wyvern':  # how high its claws are over its shadow, a frame at a time
             high = lambda p: max(0, round(.94 * (17 + p.get('up', 0) - p.get('down', 0))))
-            about[name]['lift'] = {anim: [high(pose(anim, i)) for i in range(n)] for anim, n, _ in COLUMNS}
+            about[name]['lift'] = {anim: [high(pose(anim, i)) for i in range(n)] for anim, n, _ in columns(name)}
     with open(os.path.join(HERE, 'great.json'), 'w', encoding='utf-8') as out:
         json.dump(about, out, indent=1)
 
