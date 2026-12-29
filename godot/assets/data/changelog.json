@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.506.0",
+      "date": "2026-12-29",
+      "codename": "Down the River",
+      "notes": [
+        "On a festival's evening, paper lanterns go down the village's river from dusk, one for every name of the Night of Ash: they catch one after another, their light in bars on the water, and go out one by one in the small hours",
+        "The handcart that brought them waits on the bank, at the end of the street: one of its lanterns is yours to set down",
+        "In Blackiron, the ore is tipped onto a heap beside the rails, and the cart comes up out of a dark the colour of the mine's, without a flash"
+      ]
+    },
+    {
       "version": "0.505.0",
       "date": "2026-12-29",
       "codename": "Murmuration",

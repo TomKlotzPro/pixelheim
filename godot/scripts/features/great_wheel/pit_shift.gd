@@ -39,7 +39,9 @@ func plan(view: MapView, slices: Slicer) -> void:
 		return
 	slices.add("plan_great_wheel", func() -> void:
 		for i in CLEAR.get_area():
-			view.bare[CLEAR.position + Vector2i(i % CLEAR.size.x, i / CLEAR.size.x)] = true)
+			view.bare[CLEAR.position + Vector2i(i % CLEAR.size.x, i / CLEAR.size.x)] = true
+		for cell in PitCart.HEAP_ON if quiet() else [] as Array[Vector2i]:
+			view.data.covered[cell] = true)
 
 
 func build(view: MapView, slices: Slicer) -> void:
@@ -59,7 +61,15 @@ func build(view: MapView, slices: Slicer) -> void:
 			crew.keep_hours(GameState.world.steps, true)
 			var cart := PitCart.new(view)
 			view.actors.add_child(cart)
-			view.set_meta(CART, cart))
+			view.set_meta(CART, cart)
+			var heap := WorldArt.sprite(GreatWheel.FAMILY, "heap")
+			heap.position = PitCart.HEAP
+			heap.material = see_through_material()
+			heap.add_to_group("decor")
+			view.actors.add_child(heap)
+			cast(view, PitCart.HEAP, 34, 16)
+			for cell in PitCart.HEAP_ON:
+				block(view, cell))
 
 
 ## The wheel, the crew or the cart of `view`, by its meta, or null.

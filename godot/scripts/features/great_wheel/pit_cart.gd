@@ -18,6 +18,9 @@ const FIRST := 4.0
 const RESTS := Vector2(24, 50)
 const TIPS := 1.1
 const LOADS := ["tub_full", "tub_half", "tub_empty"]
+## Where the ore is tipped: the foot of its heap, and the cells it stands on.
+const HEAP := Vector2(397, 122)
+const HEAP_ON: Array[Vector2i] = [Vector2i(24, 7), Vector2i(25, 7)]
 ## The miner's feet from the cart's: behind it coming up, round it, behind it
 ## going back.
 const ROUND: Array[Vector2] = [Vector2(0, -9), Vector2(17, -6), Vector2(17, 9), Vector2(0, 11)]
@@ -37,6 +40,7 @@ var doing := ""
 ## Whether its wheels turn now, and are heard.
 var rolls := false
 var _miner := PitMiner.new("pit_tall", 1.0, false)
+var _falls := Motes.burst(16, 0.42, 16.0, Vector2(38, 60), Vector2(0, 270))
 var _tub: Sprite2D
 var _wait := FIRST
 var _side := Curve2D.new()
@@ -55,6 +59,13 @@ func _init(view: MapView) -> void:
 	shadow.position.y = -1.0
 	add_child(shadow)
 	add_child(_tub)
+	_falls.position = Vector2(-8, -15)
+	_falls.direction = Vector2(-0.8, -0.6)
+	_falls.explosiveness = 0.4
+	_falls.scale_amount_min = 1.0
+	_falls.scale_amount_max = 2.0
+	_falls.color = Color(0.45, 0.5, 0.62)
+	add_child(_falls)
 	position = Vector2(RAIL, MOUTH)
 	visible = false
 	view.actors.add_child(_miner)
@@ -105,6 +116,7 @@ func _begin(what: String, load: int) -> void:
 	if what == "up":
 		position.y = MOUTH
 		_miner.position = position + ROUND[0]
+		_shade(ROUND[0])
 		for one: Node2D in [self, _miner]:
 			one.reset_physics_interpolation()
 
@@ -112,6 +124,8 @@ func _begin(what: String, load: int) -> void:
 func _load(load: int) -> void:
 	if doing == "tips" and load != _emptied and world.player != null:
 		Sound.play("cart_tips", true, 1.0, FAR_DB * world.player.global_position.distance_to(global_position))
+		if not GameState.settings.reduce_motion:
+			_falls.restart()
 	_emptied = load
 	_tub.texture = WorldArt.texture(GreatWheel.FAMILY, LOADS[load])
 	_tub.offset = -WorldArt.foot(GreatWheel.FAMILY, LOADS[load])
@@ -127,7 +141,12 @@ func _roll(way: float, behind: Vector2, delta: float) -> bool:
 	if clear:
 		position.y += way * PACE * delta
 	_miner.walk(position + behind, "down" if way > 0.0 else "up", delta)
+	_shade(behind)
+	return clear
+
+
+## Both in the dark of the mine until they are out of its mouth.
+func _shade(behind: Vector2) -> void:
 	var out := (position.y - MOUTH) / SILL
 	_tub.self_modulate = PitMiner.IN_ROCK.lerp(Color.WHITE, snappedf(clampf(out, 0.0, 1.0), 0.25))
 	_miner.shade(PitMiner.IN_ROCK, out + behind.y / SILL)
-	return clear

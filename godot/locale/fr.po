@@ -3877,6 +3877,10 @@ msgid "Doors, gates and stairs no longer freeze the picture: the next place is b
 msgstr "Les portes, les portails et les escaliers ne figent plus l'image : le lieu suivant se construit pendant le fondu pendant que le monde reste vivant, et une petite lanterne se balance en bas de l'écran pour une attente plus longue"
 
 #: assets/data/changelog.json
+msgid "Down the River"
+msgstr "Au fil de l'eau"
+
+#: assets/data/changelog.json
 msgid "Dragon Post"
 msgstr "Poste-Dragon"
 
@@ -5245,6 +5249,10 @@ msgid "Impact"
 msgstr "Impact"
 
 #: assets/data/changelog.json
+msgid "In Blackiron, the ore is tipped onto a heap beside the rails, and the cart comes up out of a dark the colour of the mine's, without a flash"
+msgstr "À Fernoir, le minerai se déverse sur un tas au bord des rails, et le wagonnet remonte d'une ombre de la couleur de la mine, sans éclair"
+
+#: assets/data/changelog.json
 msgid "In French a number stays with its unit and a mark with its word, on the web too"
 msgstr "En français, un nombre reste avec son unité et un signe avec son mot, sur le web aussi"
 
@@ -6363,6 +6371,10 @@ msgstr "Par nuit claire, la lune descend entre les nuages : de l'argent sur le
 #: assets/data/changelog.json
 msgid "On a computer nothing changes"
 msgstr "Sur ordinateur, rien ne change"
+
+#: assets/data/changelog.json
+msgid "On a festival's evening, paper lanterns go down the village's river from dusk, one for every name of the Night of Ash: they catch one after another, their light in bars on the water, and go out one by one in the small hours"
+msgstr "Les soirs de fête, des lanternes de papier descendent la rivière du village dès la tombée du jour, une pour chaque nom de la Nuit des Cendres : elles s'allument l'une après l'autre, leur lumière en barres sur l'eau, et s'éteignent une à une avant l'aube"
 
 #: assets/data/changelog.json
 msgid "On a gamepad, A answers and confirms, X swings, B goes back everywhere, Y opens the pack, the D-pad walks, and LB, LT and RT cast your first three skills"
@@ -9047,6 +9059,10 @@ msgstr "La terre guérie autour d'une lanterne s'effiloche désormais au contact
 #: assets/data/changelog.json
 msgid "The grudge's lair has its own red frame on the map and a row of its own in the map's key, under the name of the one that got away, apart from the hunts' lairs and the week's legend's gold"
 msgstr "Le repaire de la rancune a son propre cadre rouge sur la carte et sa propre ligne dans la légende de la carte, au nom de celui qui s'est échappé, à part des repaires des chasses et de l'or de la légende de la semaine"
+
+#: assets/data/changelog.json
+msgid "The handcart that brought them waits on the bank, at the end of the street: one of its lanterns is yours to set down"
+msgstr "La charrette qui les a apportées attend sur la berge, au bout de la rue : une de ses lanternes est pour vous"
 
 #: assets/data/changelog.json
 msgid "The hero no longer grows a little with each rank"
@@ -13341,8 +13357,16 @@ msgid "Mind your feet. Mine have stopped listening."
 msgstr "Attention à vos pieds. Les miens n'écoutent plus."
 
 #: assets/data/crowd.json
+msgid "Mine's the one that leans. It's winning."
+msgstr "La mienne, c'est celle qui penche. Elle est en tête."
+
+#: assets/data/crowd.json
 msgid "No buckets today. I hardly know what to do with my arms."
 msgstr "Pas de seaux aujourd'hui. Je ne sais plus quoi faire de mes bras."
+
+#: assets/data/crowd.json
+msgid "One for every name from the Night of Ash. We always think we'll run out of river."
+msgstr "Une pour chaque nom de la Nuit des Cendres. On croit toujours que la rivière n'y suffira pas."
 
 #: assets/data/crowd.json
 msgid "One pie each. Two if nobody's looking, and I never look."
@@ -13355,6 +13379,10 @@ msgstr "Le sept, c'est de la lave. Hier encore, c'était juste chaud."
 #: assets/data/crowd.json
 msgid "Somebody else carried this one to the table. That's the whole of the pleasure."
 msgstr "Celui-ci, quelqu'un d'autre l'a porté jusqu'à la table. Tout le plaisir est là."
+
+#: assets/data/crowd.json
+msgid "That one's my brother's. He couldn't swim either."
+msgstr "Celle-là, c'est celle de mon frère. Il ne savait pas nager non plus."
 
 #: assets/data/crowd.json
 msgid "That was the last bucket. It's always the last one until somebody has a bath."
@@ -24299,6 +24327,14 @@ msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce q
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
+
+#: scripts/features/river_lanterns/feature.gd
+msgid "Lanterns are going down the river."
+msgstr "Des lanternes descendent la rivière."
+
+#: scripts/features/river_lanterns/feature.gd
+msgid "You set a lantern on the river. It catches up with the others."
+msgstr "Vous posez une lanterne sur la rivière. Elle rattrape les autres."
 
 #: scripts/features/tide/flood.gd
 msgid "High and dry"

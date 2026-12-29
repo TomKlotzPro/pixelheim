@@ -198,10 +198,34 @@ def tub(load):
     return done(c, 10)
 
 
+def heap():
+    """Where the small cart's load is tipped, by the end of its rails: the ore in a heap, a shovel left standing in it."""
+    c = Cel(42, 30)
+    yy, xx = M.grid_of(c)
+    lay(c, rod, [(24, 20), (29, 6)], .7, 'oak', 4)
+    c.rect(27, 5, 31, 5, C('oak', 5)); c.rect(27, 6, 31, 6, C('oak', 2))
+    c.fill((np.abs(xx - 20) < 4 + (yy - 11) * 1.05) & (yy >= 11) & (yy <= 24), 'blackiron', 1)
+    lumps, n = [], 0
+    for y, half, r in ((11.5, 2, 2.5), (14.5, 5.5, 2.8), (18, 9.5, 2.9), (21, 13, 2.8), (23.4, 16, 2)):
+        k = int(half * 2 / 4.3) + 1
+        for i in range(k):
+            lumps.append((20 - half + i * half * 2 / max(1, k - 1) + (n * 7 % 5 - 2) * .35, y + (n * 5 % 4 - 1.5) * .4, r - (n % 3) * .35, ('slate', 'blackiron', 'stone', 'blackiron', 'slate')[n * 3 % 5]))
+            n += 1
+    for x, y, r, ramp in lumps:
+        m = np.hypot(xx - x, yy - y) <= r
+        t = 2.9 - ((xx - x) + (yy - y)) * .5 - (x - 14) * .05 - (y - 12) * .05
+        c.fill(m, ramp, np.clip(np.round(t), 1, 5)); c.fill(m & ((xx - x) + (yy - y) > r * 1.05), ramp, 0)
+    for x, y in ((15, 15), (24, 18), (10, 21), (28, 22), (19, 21)):
+        c.dot(x, y, C('oldgold', 4))
+    c.outline()
+    return done(c, 20)
+
+
 def pieces():
     out = {'back': done(back(), AX, hub=[AX, AY]), 'front': done(front(), AX, hub=[AX, AY], flame=[*LAMP]), 'crow': ([crow(r)[0] for r in CROWS], crow(CROWS[0])[1])}
     out['rope'] = done([ropes(k) for k in range(3)], AX, hub=[AX, AY])
     out['doorway'] = doorway()
+    out['heap'] = heap()
     for name, load in (('tub_full', 2), ('tub_half', 1), ('tub_empty', 0)):
         out[name] = tub(load)
     out['rope_slack'] = done(ropes(None), AX, hub=[AX, AY])

@@ -3877,6 +3877,10 @@ msgid "Doors, gates and stairs no longer freeze the picture: the next place is b
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Down the River"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Dragon Post"
 msgstr ""
 
@@ -5245,6 +5249,10 @@ msgid "Impact"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In Blackiron, the ore is tipped onto a heap beside the rails, and the cart comes up out of a dark the colour of the mine's, without a flash"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In French a number stays with its unit and a mark with its word, on the web too"
 msgstr ""
 
@@ -6362,6 +6370,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On a computer nothing changes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On a festival's evening, paper lanterns go down the village's river from dusk, one for every name of the Night of Ash: they catch one after another, their light in bars on the water, and go out one by one in the small hours"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9046,6 +9058,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The grudge's lair has its own red frame on the map and a row of its own in the map's key, under the name of the one that got away, apart from the hunts' lairs and the week's legend's gold"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The handcart that brought them waits on the bank, at the end of the street: one of its lanterns is yours to set down"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13341,7 +13357,15 @@ msgid "Mind your feet. Mine have stopped listening."
 msgstr ""
 
 #: assets/data/crowd.json
+msgid "Mine's the one that leans. It's winning."
+msgstr ""
+
+#: assets/data/crowd.json
 msgid "No buckets today. I hardly know what to do with my arms."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "One for every name from the Night of Ash. We always think we'll run out of river."
 msgstr ""
 
 #: assets/data/crowd.json
@@ -13354,6 +13378,10 @@ msgstr ""
 
 #: assets/data/crowd.json
 msgid "Somebody else carried this one to the table. That's the whole of the pleasure."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "That one's my brother's. He couldn't swim either."
 msgstr ""
 
 #: assets/data/crowd.json
@@ -24298,6 +24326,14 @@ msgstr ""
 
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
+msgstr ""
+
+#: scripts/features/river_lanterns/feature.gd
+msgid "Lanterns are going down the river."
+msgstr ""
+
+#: scripts/features/river_lanterns/feature.gd
+msgid "You set a lantern on the river. It catches up with the others."
 msgstr ""
 
 #: scripts/features/tide/flood.gd
