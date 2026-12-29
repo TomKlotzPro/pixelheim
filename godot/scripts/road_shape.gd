@@ -199,7 +199,9 @@ func draw_rows(from: int, to: int) -> void:
 			var open := _open.has(cell) or (_water.has(cell) and _near.has(cell))
 			if not open and not road:
 				continue
-			var edge := open and _near.has(cell)
+			# All across a lane narrowing to its end: the middle of a wide one,
+			# no open ground beside it, was cut off along its last cell's side.
+			var edge: bool = _weights[cell] < 1.0 if road else _near.has(cell)
 			if road:
 				for dy in range(-1, 2):
 					for dx in range(-1, 2):

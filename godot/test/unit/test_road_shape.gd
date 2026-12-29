@@ -57,6 +57,7 @@ func test_a_road_narrows_over_its_last_cells_where_it_ends_in_the_open() -> void
 	assert_almost_eq(_texel(path, Vector2i(5, 4)).r, 1.0, 0.01)
 	var three := RoadShape.image_of(_field(_rect(Vector2i(0, 4), Vector2i(7, 6))), _past("grass", [4, 5, 6]), Vector2i(12, 12))
 	assert_almost_eq(_texel(three, Vector2i(7, 5)).r, 0.1, 0.01)
+	assert_eq(_texel(three, Vector2i(6, 5)).a, 1.0, "the middle of it too is drawn to the road's shape, not cut off along its cells")
 
 
 func test_a_road_into_a_door_water_stone_or_the_map_beside_runs_on_whole() -> void:
