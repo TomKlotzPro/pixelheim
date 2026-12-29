@@ -572,8 +572,14 @@ void light() {
 					share = burn;
 				}
 			}
-			vec3 shown = mix(night_land, lit, share);
-			LIGHT = share > 0.0 ? vec4((to_canvas(shown) - by_night) / share, share) : vec4(0.0);
+			vec3 shown = to_canvas(mix(night_land, lit, share));
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+			// In linear light a small share can't take enough of the night's blue
+			// away: a fire's edge lay plum on the snow, salmon on a road.
+			vec3 less = 1.0 - shown / max(by_night, vec3(0.0001));
+			share = share > 0.0 ? max(share, max(less.r, max(less.g, less.b))) : 0.0;
+#endif
+			LIGHT = share > 0.0 ? vec4((shown - by_night) / share, share) : vec4(0.0);
 		}
 #endif
 #ifdef FIGURE
