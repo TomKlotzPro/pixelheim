@@ -131,6 +131,7 @@ def valley(age=4):
         v = noise(x / 4, y / 1.1, 21) - abs(x + .5 - SUN[0]) / 15
         if (x, y - 1) in rv and v > .22: p.px[x, y] = GLINT[0 if v > .44 else 1]
     for x, y, n in ((343, 215, 6), (331, 224, 5), (292, 233, 5), (256, 230, 4), (318, 229, 4)):  # lamps, twice: once in the water
+        if not age and x != 292: continue  # but only the one fire, in the ashes
         for i in range(n): w = 2 + int(3 * rnd(x, i)); p.put({(x - w // 2 + j + int(rnd(i, x) * 2), y + i * 2) for j in range(w)}, WARMW[0 if i < 2 else 1], rv)
     # the road up to us, over the bridge
     p.put(ribbon([(356, 212, 3), (368, 217, 4), (378, 224, 5), (372, 234, 6), (352, 243, 8), (360, 256, 10)]), EARTH[1], land); p.put(ribbon([(356, 211, 1.4), (368, 216, 2), (378, 223, 2.4), (371, 233, 3), (351, 242, 4), (358, 256, 5)]), EARTH[0], land)

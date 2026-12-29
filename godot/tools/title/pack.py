@@ -19,8 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TITLE = os.path.join(HERE, "..", "..", "assets", "title")
 SIZE = (560, 320)
 LAYERS = ["sky", "clouds_far", "clouds_near", "range", "lands", "valley", "hill", "grass"]
-# The range with the dragon gone from it, for while he is out.
-SPARE = "perch"
+# The range with the dragon gone from it, for while he is out; and the valley
+# at the four ages before the title's, for the hill in the world (HillPicture).
+SPARES = ["perch", "valley_0", "valley_1", "valley_2", "valley_3"]
 SHEETS = ["courier", "cat", "dragon", "letter"]
 MOST = 200
 
@@ -53,11 +54,11 @@ def main():
     source = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
     hours = Image.open(os.path.join(source, "hours.png")).convert("RGB")
     keys = [hours.getpixel((x, 0)) for x in range(hours.width)]
-    if hours.height != 4 or hours.width > MOST or len(set(keys)) != len(keys):
-        sys.exit("hours.png: four rows of %d colours at the most, each once in the first" % MOST)
+    if hours.height != 5 or hours.width > MOST or len(set(keys)) != len(keys):
+        sys.exit("hours.png: five rows of %d colours at the most, each once in the first" % MOST)
     columns = {key: x for x, key in enumerate(keys)}
     os.makedirs(TITLE, exist_ok=True)
-    for name in LAYERS + [SPARE] + SHEETS:
+    for name in LAYERS + SPARES + SHEETS:
         picture = Image.open(os.path.join(source, name + ".png"))
         if name not in SHEETS and picture.size != ((840, 320) if name.startswith("clouds") else SIZE):
             sys.exit("%s: %s" % (name, picture.size))
@@ -70,7 +71,7 @@ def main():
     said["blades"] = Image.open(os.path.join(source, "grass.png")).convert("RGBA").getbbox()[1]
     with open(os.path.join(TITLE, "title.json"), "w", encoding="utf-8") as out:
         out.write(json.dumps(said, separators=(",", ":")) + "\n")
-    print("%d layers and sheets, %d colours" % (len(LAYERS + SHEETS) + 1, len(keys)))
+    print("%d layers and sheets, %d colours" % (len(LAYERS + SPARES + SHEETS), len(keys)))
 
 
 if __name__ == "__main__":
