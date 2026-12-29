@@ -41,6 +41,13 @@ const PUNCH_EASE := 16.0
 const LOOK_UP := 30.0
 const LOOK_EASE := 2.5
 var _look_up := 0.0
+## The top of something tall that is worth looking up at (Blackiron's great
+## wheel), INF for none: the view goes up for it too, at most so far, whole
+## within SIGHT_NEAR pixels of it and no more past SIGHT_FAR.
+var sight := Vector2.INF
+const LOOK_HIGH := 46.0
+const SIGHT_NEAR := 150.0
+const SIGHT_FAR := 270.0
 ## The hero's position after the last two physics ticks (recorded after the
 ## hero has moved, see _physics_process), so the camera can stand exactly
 ## where the hero is drawn this frame.
@@ -292,7 +299,10 @@ func _follow_hero(delta: float) -> void:
 func _head_room() -> float:
 	var bar: BossBar = world.hud.boss_bar if world.hud != null else null
 	if bar == null or not bar.following() or not is_instance_valid(bar.target):
-		return 0.0
+		if sight == Vector2.INF:
+			return 0.0
+		var over := world.player.position.y + frame_lift() - 360.0 / camera.zoom.y - sight.y
+		return clampf(over, 0.0, LOOK_HIGH) * smoothstep(SIGHT_FAR, SIGHT_NEAR, world.player.position.distance_to(sight))
 	var foe := bar.target as Enemy
 	var under := world.player.position.y + frame_lift() - (360.0 - bar.plate.get_rect().end.y) / camera.zoom.y
 	return clampf(under - (foe.position.y + foe.drawing.crown), 0.0, LOOK_UP)

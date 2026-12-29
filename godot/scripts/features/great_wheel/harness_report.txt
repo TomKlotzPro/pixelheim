@@ -1,0 +1,4 @@
+# Blackiron's great wheel: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+wheel | Blackiron's great wheel: still while the shafts are held, then turns, slows or stands by the hour, and lamp once its lamp is lit: stands,lamp
