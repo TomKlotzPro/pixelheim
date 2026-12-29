@@ -53,6 +53,8 @@ var deer: Array[Deer] = []
 ## Told each second by the feature; null until then, and past a map's line.
 var world: World
 var watch: Deer
+## Alone, of an evening, where they are not; null where none goes round.
+var fox: Fox
 ## Where they are this turn (DeerGrounds.place).
 var place := {}
 var _id := ""

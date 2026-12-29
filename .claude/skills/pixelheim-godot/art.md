@@ -46,7 +46,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
 | the hero in all they wear, and the pail | `hero.py` (`rig.py`, run first; `arms.py`, `pail.py`) | `hero/` | `HeroArt` |
 | villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `Figures.villager` |
-| beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`, `fowl.py`, `deer.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `Figures.MONSTERS`, `Figures.PETS` |
+| beasts, foes on two legs, great beasts | `beasts.py` (`farm.py`, `fowl.py`, `deer.py`, `fox.py`), `foes.py` (`foes_who.py`), `great.py`, each `[names]` | `beasts/`, `foes/`, `great/` | `Figures.MONSTERS`, `Figures.PETS` |
 | named foes | `bosses.py [names]`, or the foe's own `bosses_*.py` | `bosses/` | `Figures.fighter` |
 | talkers' faces | `tools/portraits/draw.py [names]` | `ui/faces/` | `Faces` |
 | the hero, large | `tools/doll_art.py`, then `hud_art.py`, `first_art.py` | `ui/book/doll/` | `HeroDoll` |
@@ -116,9 +116,9 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 - Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - `BlockersLayer.slants` cuts and fills the cells' corners where that line slants, so one walks along it; never by water or black ice.
-- The plan only reads the map, and never changes it.
-- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk.
-- An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
+- The plan only reads the map.
+- What is caught in the rock is seen at the second look: low, broken, never like a floor.
+- An `ice` tile is drawn frozen by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
 ## A tent and its camp

@@ -193,5 +193,5 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 | Camp stashes (`features/camp_stashes/`) | `camp_stashes.json` | one for every camp out by day, a small find |
 | The foe that got away (`Grudge`) | `grudge` in `economy.json` | it keeps the gold of the hero's last fall |
 | The week's legend (`Legends`) | `legends` in `economy.json` | only of ground already beaten, and it waits until it falls |
-| The deer (`features/deer/`) | `PLACES` in `deer_grounds.gd` | no rule knows of them, nothing is saved; each way into the wood ends where nobody can see them vanish |
+| The deer, the evening's fox (`features/deer/`) | `PLACES` in `deer_grounds.gd` | no rule knows of them, nothing is saved; each way into the wood ends where nobody can see them vanish |
 | Fishing (`features/fishing/`) | `fishing` in `combat.json` | one press on the bite: no reel, no rods |

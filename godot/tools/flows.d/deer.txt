@@ -1,8 +1,10 @@
 # The deer at first light (scripts/features/deer/): a feature's flows, read
 # after tools/flows.txt as its own, a line each as in flows.txt. At the wood's
 # edge from five to half past eight and again before dark, where the day deals;
-# heads up at six cells, gone at four; two asleep by the Deepwood's trees.
+# heads up at six cells, gone at four; two asleep by the Deepwood's trees; and,
+# of an evening, a fox along the wood where they are not.
 deer-dawn | --map overworld --town-tier 3 --day 3 --hour 06:30 --at 17,58 alone | map=overworld deer=feeds:5@2[5-9],5[89] | travel
 deer-look | --map overworld --town-tier 1 --day 3 --hour 06:30 --at 21,59 alone --wait 2 | map=overworld deer=looks:4@2[5-9],5[89] | travel
 deer-gone | --map overworld --town-tier 3 --day 3 --hour 06:30 --at 23,59 alone --wait 4 | map=overworld deer=gone:0 | travel
 deer-night | --map deepwood --level 8 --day 3 --hour 22:00 --at 34,26 alone | map=deepwood deer=lies:2@41,28 | travel night
+deer-fox | --map overworld --town-tier 3 --day 3 --hour 19:00 --at 28,57 alone | map=overworld deer=feeds:5@[78][09],[56][90],fox | travel

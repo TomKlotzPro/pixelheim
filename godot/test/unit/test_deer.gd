@@ -137,6 +137,34 @@ func test_the_hours_take_them_in_and_out_of_the_wood() -> void:
 	assert_eq([herd.mood, _doing(herd).count("sleep"), herd.deer.filter(func(one: Deer) -> bool: return one.visible).size()], ["lies", 2, 2])
 
 
+func test_the_fox_goes_round_once_an_evening() -> void:
+	var map := MapData.load_by_id("overworld")
+	for turn in 6:
+		var edge := DeerGrounds.edge("overworld", turn)
+		assert_does_not_have(edge, null)
+		assert_ne(DeerGrounds.place("overworld", turn)["edge"], edge, "where the deer are not")
+		for x in range(edge[0].x, edge[2].x + 1):
+			assert_eq(map.tile_at(Vector2i(x, edge[0].y)), "grass")
+	assert_eq(DeerGrounds.edge("deepwood", 0), [])
+	var edge := DeerGrounds.edge("overworld", 3)
+	var fox: Fox = add_child_autofree(Fox.new())
+	fox.set_physics_process(false)
+	fox.hero = add_child_autofree(Node2D.new())
+	fox.hero.position = Herd.foot(edge[1]) - Vector2(0, 80)
+	fox.keep_hours(_steps(7, 3), edge)
+	assert_false(fox.visible, "not of a morning")
+	fox.keep_hours(_steps(19, 3), edge)
+	assert_true(fox.visible)
+	var looked := 0.0
+	for i in 60 * 30:
+		fox._physics_process(1.0 / 60)
+		looked += 1.0 / 60 if String(fox.sprite.animation).begins_with("look") else 0.0
+	assert_almost_eq(looked, Fox.LOOKS, 0.1, "over its shoulder, once")
+	assert_false(fox.visible, "gone into the wood")
+	fox.keep_hours(_steps(19.2, 3), edge)
+	assert_false(fox.visible, "once an evening")
+
+
 func test_reduced_motion_walks() -> void:
 	GameState.settings.reduce_motion = true
 	var herd := _herd(DeerHerd.SHY - 8)
