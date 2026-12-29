@@ -24,6 +24,9 @@ uniform vec2 lake = vec2(0.0);
 
 // Curtains.ICE: the ribbons from this one on hang in the ice; under 0, its sky.
 const float IN_ICE = 10.0;
+// Curtains.TALL, more or less along it. Never handed over in a vertex's
+// colour: the desktop's canvas bends those.
+const float TALL = 86.0;
 // Its great folds and its pleats: how close (radians a pixel), how far each
 // swings (at 1 / how close the ribbon doubles back) and how far back it goes,
 // and how fast they run along it.
@@ -42,7 +45,7 @@ const float FAR = 0.5;
 const vec3 ON_SNOW[4] = vec3[4](vec3(0.3, 1.05, 0.12), vec3(0.0, 0.86, 0.3), vec3(0.0, 0.62, 0.5), vec3(1.15, 0.2, 0.66));
 // The brightest it makes the snow: the ice's own lights lie along the shore.
 const float SNOW_MOST = 0.7;
-const vec3 ITSELF[4] = vec3[4](vec3(0.62, 0.98, 0.62), vec3(0.2, 0.86, 0.5), vec3(0.12, 0.62, 0.64), vec3(0.42, 0.28, 0.72));
+const vec3 ITSELF[4] = vec3[4](vec3(0.48, 0.88, 0.57), vec3(0.18, 0.78, 0.48), vec3(0.12, 0.62, 0.64), vec3(0.42, 0.28, 0.72));
 const vec3 SKY = vec3(0.045, 0.075, 0.2);
 const vec3 STAR = vec3(0.86, 0.95, 1.0);
 
@@ -70,7 +73,7 @@ void vertex() {
 		vec2 leans = sin(VERTEX.x * vec2(0.0089, 0.021) + own * vec2(2.9, 1.3) + t * 0.03);
 		vec2 folded = (0.6 + 0.4 * sin(VERTEX.x * vec2(0.0053, 0.0117) - own * vec2(1.7, 3.1) + t * vec2(0.047, 0.071))) * smoothstep(0.0, 0.45, abs(leans));
 		facing = 1.0 + dot(folded * SWING * FOLD, cos(turn));
-		float tall = COLOR.r * 255.0 * (0.75 + 0.5 * value_noise(vec2(VERTEX.x / 64.0, own + t * 0.06)));
+		float tall = TALL * (0.75 + 0.5 * value_noise(vec2(VERTEX.x / 64.0, own + t * 0.06)));
 		VERTEX += vec2(dot(folded * SWING, sin(turn)), dot(folded * DEEP, sin(turn + 1.7 * leans / (abs(leans) + 0.2))) + 24.0 * slow);
 		VERTEX.y += up * (ribbon < IN_ICE ? -tall : tall);
 		VERTEX += slid;

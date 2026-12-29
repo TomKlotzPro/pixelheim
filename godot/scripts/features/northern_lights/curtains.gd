@@ -10,13 +10,13 @@ extends MeshInstance2D
 const ICE := 10
 ## How long each quad of a ribbon is, in pixels.
 const STEP := 5
-## How far apart the hems on the snow are, how much they rise to the east, and
-## how tall their light is, in pixels; and those in the ice.
+## How far apart the hems on the snow are and how much they rise to the east,
+## how far apart those in the ice, and how tall they all are (the shader's
+## TALL), in pixels.
 const APART := 142.0
 const RISE := 0.16
-const TALL := 86.0
 const ICE_APART := 64.0
-const ICE_TALL := 78.0
+const TALL := 86.0
 ## How far a ribbon swings past its ends, and how far the ice's slide under a
 ## hero who walks round the lake.
 const SPARE := Vector2(80, 0)
@@ -34,7 +34,6 @@ var _here := false
 var _at := Vector2.ZERO
 var _points := PackedVector2Array()
 var _uvs := PackedVector2Array()
-var _tall := PackedColorArray()
 var _indices := PackedInt32Array()
 
 
@@ -50,17 +49,16 @@ func _init(view: MapView) -> void:
 			lake = here if not lake.has_area() else lake.merge(here)
 	# The sky in the ice, a little past its shore.
 	var sky := lake.grow(MapView.TILE)
-	_quad(sky.position, Vector2(sky.end.x, sky.position.y), sky.size.y, -1, 0.0)
+	_quad(sky.position, Vector2(sky.end.x, sky.position.y), sky.size.y, -1)
 	for i in ceili((whole.size.y + RISE * whole.size.x) / APART):
-		_ribbon(whole.grow_individual(SPARE.x, 0, SPARE.x, 0), (i + 0.5) * APART, RISE, i, TALL)
+		_ribbon(whole.grow_individual(SPARE.x, 0, SPARE.x, 0), (i + 0.5) * APART, RISE, i)
 	var held := lake.grow_individual(SLIDES.x, SLIDES.y, SLIDES.x, SLIDES.y)
 	for i in ceili(held.size.y / ICE_APART):
-		_ribbon(held, held.position.y + i * ICE_APART, 0.0, ICE + i, ICE_TALL)
+		_ribbon(held, held.position.y + i * ICE_APART, 0.0, ICE + i)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = _points
 	arrays[Mesh.ARRAY_TEX_UV] = _uvs
-	arrays[Mesh.ARRAY_COLOR] = _tall
 	arrays[Mesh.ARRAY_INDEX] = _indices
 	var laid := ArrayMesh.new()
 	laid.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
@@ -75,21 +73,19 @@ func _init(view: MapView) -> void:
 	material = light
 
 
-## A ribbon of `tall` pixels along the whole breadth of `over`, its hem at `y`
-## at its west end's 0, rising by `rise`.
-func _ribbon(over: Rect2, y: float, rise: float, number: int, tall: float) -> void:
+## A ribbon along the whole breadth of `over`, its hem at `y` where x is 0,
+## rising by `rise`.
+func _ribbon(over: Rect2, y: float, rise: float, number: int) -> void:
 	for x in range(int(over.position.x), int(over.end.x), STEP):
-		_quad(Vector2(x, y - rise * x), Vector2(x + STEP, y - rise * (x + STEP)), 0.0, number, tall)
+		_quad(Vector2(x, y - rise * x), Vector2(x + STEP, y - rise * (x + STEP)), 0.0, number)
 
 
 ## A quad along its foot from `from` to `to`; the shader raises its top.
-func _quad(from: Vector2, to: Vector2, deep: float, number: int, tall: float) -> void:
+func _quad(from: Vector2, to: Vector2, deep: float, number: int) -> void:
 	var first := _points.size()
 	var down := Vector2(0, deep)
 	_points.append_array([from, to, to + down, from + down])
 	_uvs.append_array([Vector2(0, number), Vector2(0, number), Vector2(1, number), Vector2(1, number)])
-	for corner in 4:
-		_tall.append(Color(tall / 255.0, 0, 0))
 	_indices.append_array([first, first + 1, first + 2, first, first + 2, first + 3])
 
 
