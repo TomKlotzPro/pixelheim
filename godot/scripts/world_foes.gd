@@ -490,10 +490,13 @@ func call_pack(caller: Enemy) -> void:
 
 
 ## `pack` at its places in its camp (CampLife.settle). One that comes by night,
-## has a post, or follows someone an answer sent there stands as ever, and one
-## under the ground has no camp.
+## has a post, or follows someone with a name of their own (sent there by an
+## answer, the week's legend, a grudge) stands as ever, and one under the
+## ground has no camp.
 func _settle(spawn: Dictionary, pack: Array) -> void:
 	if world.view == null or world.view.data != world.map or spawn.has("post") or Packs.of_the_night(spawn) or not Choices.guest(spawn, GameState.progression).is_empty():
+		return
+	if pack.any(func(foe: Enemy) -> bool: return foe.fighter.has("legend") or foe.fighter.has("grudge")):
 		return
 	CampLife.settle(pack, CampLife.of(world.map, world.view.camps, spawn), Gathering.day_of(GameState.world.steps))
 

@@ -42,6 +42,8 @@ const GAP := 4.0
 ## What a tent hides of who stands behind it or against its side: this far
 ## from its middle, and this far up.
 const HIDES := Vector2(2.2, 2.5) * MapView.TILE
+## The rows a tree's crown hides over its foot.
+const TALL := 4
 ## The most cells it walks to another place, and the longest it takes to
 ## (someone in its way): then it stays where it has come.
 const WALK := 6
@@ -100,8 +102,11 @@ static func of(map: MapData, pieces: Dictionary, spawn: Dictionary) -> Dictionar
 				var off := at - (camp["tent"] as Vector2)
 				if not (absf(off.x) < HIDES.x and off.y < 1.0 and off.y > -HIDES.y) and stands(map, camp["home"], at):
 					cells.append(at)
-		var in_sight := cells.filter(func(at: Vector2) -> bool: return _seen(map, camp, at, 0.0))
-		camp["cells"] = in_sight if in_sight.size() >= NARROW else cells
+		camp["cells"] = cells
+		for rows: int in [1, TALL]:
+			var in_sight := cells.filter(func(at: Vector2) -> bool: return _seen(map, camp, at, 0.0, rows))
+			if in_sight.size() >= NARROW:
+				camp["cells"] = in_sight
 		camp["way"] = _way_in(map, Packs.cell_of(camp["fire"]))
 		return camp
 	return {}
@@ -116,10 +121,15 @@ static func stands(map: MapData, home: Vector2, at: Vector2) -> bool:
 	return map.region_at(cell) == map.region_at(Packs.cell_of(home)) and not map.portals.has(cell) and not Packs.AROUND.any(func(step: Vector2i) -> bool: return map.portals.has(cell + step))
 
 
-## Whether one at `at` is seen whole: nothing stands in front of it (a bush, a
-## boulder), nor `aside` pixels to its sides.
-static func _seen(map: MapData, camp: Dictionary, at: Vector2, aside: float) -> bool:
-	return [Vector2(0, 14), Vector2(-aside, 0), Vector2(aside, 0)].all(func(off: Vector2) -> bool:
+## Whether one at `at` is seen whole: nothing stands in the `rows` in front of
+## it (a bush in the first, a tree's crown over TALL of them), nor `aside`
+## pixels to its sides.
+static func _seen(map: MapData, camp: Dictionary, at: Vector2, aside: float, rows: int) -> bool:
+	var round_it := [Vector2(-aside, 0), Vector2(aside, 0), Vector2(0, 14)]
+	for row in range(1, rows):
+		for column: int in [-1, 0, 1]:
+			round_it.append(Vector2(column, row) * MapView.TILE + Vector2(0, 14))
+	return round_it.all(func(off: Vector2) -> bool:
 		var cell := Packs.cell_of(at + off)
 		return map.is_walkable(cell) or cell in camp["mine"])
 
@@ -154,10 +164,12 @@ static func places(map: MapData, camp: Dictionary, does: String, front: float) -
 	var clear := minf(HEARTH + front, FURTHEST)
 	match does:
 		SITS, SLEEPS:
-			for side in SIDES:
-				var at := (fire + side * clear).round()
-				if stands(map, camp["home"], at) and _seen(map, camp, at, HEARTH):
-					out.append([at, fire - at])
+			# Those no tree hides first.
+			for behind: bool in [false, true]:
+				for side in SIDES:
+					var at := (fire + side * clear).round()
+					if stands(map, camp["home"], at) and _seen(map, camp, at, HEARTH, 1) and _seen(map, camp, at, HEARTH, TALL) != behind:
+						out.append([at, fire - at])
 			if out.is_empty() or does == SLEEPS:
 				var near: Array[Vector2] = (camp["cells"] as Array[Vector2]).duplicate()
 				near.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.distance_squared_to(fire) < b.distance_squared_to(fire))
@@ -325,7 +337,7 @@ func _pick() -> bool:
 		return false
 	# The best few: a watch keeps to the side one comes from, a seat beside the
 	# fire before one behind it.
-	var few := {SITS: 3, SLEEPS: 2, WATCHES: 4}.get(does, open.size()) as int
+	var few := {SITS: 2, SLEEPS: 2, WATCHES: 4}.get(does, open.size()) as int
 	var place: Array = open[dice.randi() % mini(few, open.size())]
 	if part == GOES and from != Vector2.INF and dice.randf() < 0.3:
 		for other in others:
