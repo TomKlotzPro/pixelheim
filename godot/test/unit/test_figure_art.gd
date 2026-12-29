@@ -98,7 +98,7 @@ func test_what_fell_lies_a_moment() -> void:
 ## and whichever coat they wear: whole in their cell, and lying lower than they
 ## stand.
 func test_those_that_camp_sit_and_lie() -> void:
-	for id: String in ["goblin", "orc", "goblin_digger", "goblin_spear", "pirate", "pirate_gunner", "turncoat"]:
+	for id: String in ["goblin", "goblin_digger", "goblin_spear", "orc", "pirate", "pirate_gunner", "pirate_captain", "turncoat", "turncoat_bowman", "cutthroat", "skeleton", "troll"]:
 		for spec: Dictionary in Figures.coats(id):
 			var frames := Figures.frames(spec)
 			var lit := FigureArt.lit(spec)
@@ -106,7 +106,8 @@ func test_those_that_camp_sit_and_lie() -> void:
 				assert_eq(load(FigureArt.FOLDER + String(spec["sheet"]) + "_lit.png").get_size(), FigureArt.texture(spec).get_size(), "%s: its lit sheet" % spec["sheet"])
 			for way: String in Figures.DIRS:
 				var stands := Ink.used(frames.get_frame_texture("idle_" + way, 0))
-				for anim: String in ["sit_" + way, "lie_" + way]:
+				# The captain keeps the watch himself.
+				for anim: String in ["sit_" + way] if id == "pirate_captain" else ["sit_" + way, "lie_" + way]:
 					var what := "%s: %s" % [spec["sheet"], anim]
 					assert_true(frames.has_animation(anim), what)
 					assert_true(frames.get_animation_loop(anim), what)
