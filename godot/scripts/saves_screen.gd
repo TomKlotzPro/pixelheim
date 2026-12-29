@@ -35,6 +35,7 @@ const BARE_WIDE := 155.0
 const UNREAD := [SaveSlots.DAMAGED, SaveSlots.NEWER, SaveSlots.OLDER]
 ## The leaves behind a hero still in the first night.
 const MOONLIT := Color(0.3, 0.36, 0.62)
+const MOONLIT_TREE := Color(0.5, 0.56, 0.86)
 
 var selected := 0
 var cards: Array[Control] = []
@@ -539,9 +540,13 @@ func _draw_own() -> void:
 	if alive:
 		var role: String = slot["roleId"]
 		var grown: bool = slot["level"] >= marks["grown_from"]
-		_own.add_child(sky(slot["chapter"] <= 0, grown))
+		var ash: bool = slot["chapter"] <= 0
+		_own.add_child(sky(ash, grown))
 		_own.add_child(Book.piece("first/turf_" + role))
-		_own.add_child(Book.piece("first/%s_%s" % ["grown" if grown else "young", role]))
+		var tree := Book.piece("first/%s_%s" % ["grown" if grown else "young", role])
+		if ash:
+			tree.modulate = MOONLIT_TREE
+		_own.add_child(tree)
 		stand(_own, _clad(slot))
 		_own.add_child(animal(role, Vector2(marks["animal"][0], marks["animal"][1])))
 	elif not kept.is_empty():

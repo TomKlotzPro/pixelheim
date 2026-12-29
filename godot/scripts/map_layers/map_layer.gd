@@ -76,8 +76,8 @@ static func see_through_material() -> ShaderMaterial:
 
 static var _hides: ShaderMaterial
 
-## As it, and whoever is behind stays out of sight: a gate walked under, a
-## figure of stone no wider than they are.
+## As it, and whoever is behind stays out of sight: a figure of stone no wider
+## than they are.
 static func hides_material() -> ShaderMaterial:
 	if _hides == null:
 		_hides = see_through_material().duplicate() as ShaderMaterial

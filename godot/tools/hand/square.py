@@ -371,7 +371,9 @@ def camp(c, x, y):
 def ashes():
     """Two nights after the fire: the ash it blew out of the houses, thinning eastward; the feet and the cart that crossed it;
     the wet ground by the well, where the buckets went from hand to hand toward the west houses."""
-    c = trodden_earth(12, np.clip(.92 - (DX + 136) / 270, 0, 1) - np.clip((-DX - 136) / 30, 0, 1))
+    ash = np.clip(.92 - (DX + 136) / 270, 0, 1) - np.clip((-DX - 136) / 30, 0, 1)
+    strays = (noise(TALL, WIDE, 13, 14) - .5) * 44                 # and it dies away in drifts down the ways out
+    c = trodden_earth(12, ash - np.clip((36 - Y + strays) / 16, 0, 1.4) - np.clip((Y - 170) / 20, 0, 1))
     wheels(c, CART, 13, 21)
     damp(c, ((-60, 57, 27), (-84, 50, 13), (-116, 43, 11), (-139, 47, 7), (-156, 40, 9)), 23)
     prints(c, [(-128, -4), (-96, -30), (-72, -58)])

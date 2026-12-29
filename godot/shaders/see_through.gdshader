@@ -14,8 +14,8 @@ shader_type canvas_item;
 // A length of something that goes on behind it, away from us (a rampart up the
 // screen): where its picture ends is no edge, so it is neither rounded nor rimmed.
 uniform bool goes_on = false;
-// An arch walked under (Rampart): whoever goes through is out of sight for the
-// second it takes.
+// A figure of stone no wider than they are (DungeonLayer): whoever goes behind
+// it is out of sight for the second it takes.
 uniform bool hides = false;
 
 varying vec2 canvas_pos;
