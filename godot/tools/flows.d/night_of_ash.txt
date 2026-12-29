@@ -29,6 +29,9 @@ ash-beam-left | --prologue 3 --at 63,11 --keys e,esc,wait,wait,wait --lang en | 
 ash-beam-hand | --prologue 3 --at 61,12 --keys r,e --lang en | open=dialogue_box cell=\(61, 12\) night=3 beam=pinned | story town night
 ash-beam-back | --prologue 3 --at 63,11 --keys e,e,esc,wait,wait,wait,e --lang en | open=dialogue_box night=3 beam=gone said=The beam.*I'm Bram\..* | story town night
 ash-beam-east | --prologue 3 --at 66,12 --walk l,l,l,l,l,l,l,l --lang en | cell=\(65, 12\) night=3 beam=pinned | story town night
+# Before her tent, a step short of level with Sela, E is hers all the same
+# (Npcs.beside's corners).
+ash-sela-corner | --prologue 4 --at 45,28 --keys w,e --lang en | open=dialogue_box cell=\(45, 28\) | story town night
 # Lying, Bram stops the hero no higher than his beam does (PIX-571: a hero
 # come down onto the road east of him and walking west along the beam's top
 # caught the corner of his standing body at 64,11): past him to the west, and

@@ -9,6 +9,7 @@ class_name Npcs
 const LOOP: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]
 ## Up, down, left, right: the order npcBeside tries after the faced side.
 const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
+const CORNERS: Array[Vector2i] = [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]
 
 static var _doc := {}
 
@@ -364,7 +365,9 @@ static func pace_offset(npc: Dictionary, offsets: Array[Vector2i], beat: int) ->
 
 
 ## The villager beside `cell` (npcBeside): the faced side wins, any other
-## side follows. `occupied` maps cell -> villager. Returns {npc, side} or {}.
+## side follows, then a corner, those ahead first (a hero a hand from Sela, one
+## step short of level with her, had no E). `occupied` maps cell -> villager.
+## Returns {npc, cell, side} or {}; on a corner the side is left or right.
 static func beside(occupied: Dictionary, cell: Vector2i, facing: Vector2i) -> Dictionary:
 	var order: Array[Vector2i] = [facing]
 	for side in SIDES:
@@ -372,5 +375,9 @@ static func beside(occupied: Dictionary, cell: Vector2i, facing: Vector2i) -> Di
 			order.append(side)
 	for side in order:
 		if occupied.has(cell + side):
-			return {"npc": occupied[cell + side], "side": side}
+			return {"npc": occupied[cell + side], "cell": cell + side, "side": side}
+	for ahead: bool in [true, false]:
+		for corner in CORNERS:
+			if (corner.x * facing.x + corner.y * facing.y > 0) == ahead and occupied.has(cell + corner):
+				return {"npc": occupied[cell + corner], "cell": cell + corner, "side": Vector2i(corner.x, 0)}
 	return {}
