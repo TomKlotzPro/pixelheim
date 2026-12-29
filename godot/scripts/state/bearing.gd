@@ -306,8 +306,11 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 				if chest.get("loot", {}).get("itemId", "") == objective["itemId"]:
 					_at(lead, chest["mapId"], Vector2i(int(chest["x"]), int(chest["y"])))
 					break
-			if lead["map_id"] == "":
-				_at_growth(lead, {objective["itemId"]: count}, items)
+			if lead["map_id"] == "" and _at_growth(lead, {objective["itemId"]: count}, items) == "":
+				# Or over a counter in the village: Bram's cheese, Wren's apples.
+				var keeper := Npcs.keeper_of(Economy.sold_in(objective["itemId"]))
+				if not keeper.is_empty():
+					_at_npc(lead, keeper["id"], progression, settlement)
 		"escort":
 			# To the wagon where it waits, at the start of its road.
 			var def := Bestiary.escort(objective["escort"])
@@ -372,7 +375,7 @@ static func _at(lead: Dictionary, map_id: String, cell: Vector2i) -> void:
 ## At where the first of `needs` (item -> how many) the pack is short of
 ## grows (PIX-560), named by its region as the map names it, with how many
 ## are in hand: the item, or "" when the pack has them all or no patch
-## grows what's short and no water gives it. `gather` and `region` say so to the HUD, which leads
+## grows what's short, no water gives it and no foe has it. `gather` and `region` say so to the HUD, which leads
 ## to today's nearest patch, and to the map, which names the region.
 static func _at_growth(lead: Dictionary, needs: Dictionary, items: Dictionary) -> String:
 	for item_id: String in needs:
@@ -395,6 +398,16 @@ static func _at_growth(lead: Dictionary, needs: Dictionary, items: Dictionary) -
 		lead["gather"] = item_id
 		lead["region"] = home["region"]
 		return item_id
+	# Nothing short of grows: to the foes that have it (Wren's pelts, followed,
+	# showed no place and no arrow).
+	for item_id: String in needs:
+		var have := Catalog.held(items, item_id)
+		var foes := Bestiary.carried_at(item_id)
+		if have < int(needs[item_id]) and not foes.is_empty():
+			_at(lead, foes["mapId"], Vector2i(int(foes["x"]), int(foes["y"])))
+			lead["place"] = Economy.region_name(foes)
+			lead["progress"] = "%d/%d" % [have, int(needs[item_id])]
+			return item_id
 	return ""
 
 

@@ -349,6 +349,16 @@ static func home_of(monster_id: String) -> Dictionary:
 	return _homes.get(monster_id, {})
 
 
+## Where the first kind that drops `item_id` lives (home_of), or {} when none
+## out in the wild does: the way to a pelt somebody asked for.
+static func carried_at(item_id: String) -> Dictionary:
+	for monster_id: String in monster_ids():
+		var home := home_of(monster_id)
+		if not home.is_empty() and drops_of(monster_id).any(func(drop: Dictionary) -> bool: return drop["itemId"] == item_id):
+			return home
+	return {}
+
+
 ## Who lives where, learned once from the spawns.
 static func _learn_places() -> void:
 	if not _found.is_empty():
