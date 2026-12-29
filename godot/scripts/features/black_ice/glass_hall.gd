@@ -21,7 +21,7 @@ const CANDLE := Vector2(24, 4)
 const SNORE := Vector2(-22, -38)
 ## The picture of its fall it sleeps in: curled up.
 const LIES := 5
-const CRAWL_S := 1.4
+const FREE := "bosses/rimefang_free"
 ## Paler than a fire: in its orange a white wyrm lay there brown as a boulder.
 const CANDLELIGHT := Color(1.0, 0.88, 0.7)
 
@@ -103,9 +103,10 @@ func _end() -> void:
 	view.frozen.set_shader_parameter("glaze_map", null)
 
 
-## Asleep in its bed, `crawls` there from where it stood down, the candle
-## burning by its nose.
-func _sleep(crawls: bool) -> void:
+## Asleep in its bed, the candle burning by its nose. `walks` there from where
+## it stood down and curls up on it: curled up already, it slid the length of
+## its hall.
+func _sleep(walks: bool) -> void:
 	asleep = true
 	var candle := WorldArt.sprite(DungeonArt.MORE, "candle")
 	candle.position = NEST + CANDLE + Vector2(0, 5)
@@ -117,13 +118,22 @@ func _sleep(crawls: bool) -> void:
 	candle.add_child(glow)
 	candle.add_child(Lights.make(Vector2(0, -8), 64.0, CANDLELIGHT, 0.5, true))
 	var bed := Node2D.new()
-	bed.position = _lay if crawls else NEST
-	bed.add_child(EnemyDrawing.sleeper(boss(), "left", LIES, "bosses/rimefang_free"))
-	bed.add_child(EnemyDrawing.sleep_cue(SNORE))
+	bed.position = _lay if walks else NEST
+	var wyrm := EnemyDrawing.sleeper(boss(), "left", LIES, FREE)
+	bed.add_child(wyrm)
 	add_child(bed)
 	add_child(candle)
-	if crawls:
-		bed.create_tween().tween_property(bed, "position", NEST, CRAWL_S).set_trans(Tween.TRANS_SINE)
+	var snores := func() -> void: bed.add_child(EnemyDrawing.sleep_cue(SNORE))
+	if not walks:
+		snores.call()
+		return
+	var step := FigureArt.walk_of({"sheet": FREE})
+	wyrm.play("walk_left" if NEST.x < _lay.x else "walk_right")
+	var home := bed.create_tween()
+	home.tween_property(bed, "position", NEST, _lay.distance_to(NEST) / (float(step["stride"]) * float(step["fps"])))
+	home.tween_callback(wyrm.play.bind("death_left"))
+	home.tween_interval(1.0)
+	home.tween_callback(snores)
 
 
 ## The report's glasshall=.

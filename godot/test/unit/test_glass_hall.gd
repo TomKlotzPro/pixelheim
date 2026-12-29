@@ -99,6 +99,18 @@ func test_it_stands_down_and_sleeps_round_a_candle_ever_after() -> void:
 			assert_eq(shine.position + shine.offset, (shine.get_parent() as AnimatedSprite2D).offset, "its lantern's pane on it, not on the ice below")
 
 
+func test_it_walks_to_its_bed_and_curls_up_there() -> void:
+	_meet()
+	_hall._lay = Vector2(28, 6) * MapView.TILE
+	_hall._sleep(true)
+	var home: Tween = get_tree().get_processed_tweens()[-1]
+	home.pause()
+	var wyrm: AnimatedSprite2D = _hall.find_children("*", "AnimatedSprite2D", true, false).filter(func(node: Node) -> bool: return node.get_parent() is not AnimatedSprite2D)[0]
+	assert_eq([wyrm.global_position, wyrm.animation], [_hall._lay, &"walk_left"], "on its feet from where it stood down")
+	home.custom_step(10.0)
+	assert_eq([wyrm.global_position, wyrm.animation], [GlassHall.NEST, &"death_left"])
+
+
 ## The stair out never rises through its bed.
 func test_the_way_out_keeps_off_its_bed() -> void:
 	var bed: Dictionary = Depths.floor_of(FLOOR)["bed"]
