@@ -1,5 +1,5 @@
 {
-  "about": "Leohpaz's sounds the game plays (PIX-411, PIX-413): for each event in assets/data/audio.json, its takes as [the bundle's zip, the file's path inside it, how to cut it], or the name of the event whose takes it shares. tools/sound_prep.py reads them out of the zips, cuts each (\"keep\": the source's seconds after its start, the tail faded; \"loop\": a bed's seconds, its end crossfaded into its start; \"pitch\", \"lowpass\" Hz, \"db\" after levelling), levels it to its family at its family's rate (PIX-415: a bed's and the hero's fall's too, no longer lowered to fit) and writes <event>_<n>.wav and takes.json into the private pixelheim-assets repo (retro-rpg/leohpaz/pixelheim/); scripts/fetch-private-art.sh installs them, git-ignored, into assets/audio/paid/, where they stand in for the event's own takes. The packs may not be redistributed, so no take enters this repo. Picked by name and measured from ~/playground/leohpaz-sfx/mapping, never heard: the PR's listening list says which to hear first. No take that may hold words (the game speaks English and French).",
+  "about": "Leohpaz's sounds the game plays (PIX-411, PIX-413): for each event in assets/data/audio.json, its takes as [the bundle's zip, the file's path inside it, how to cut it], or the name of the event whose takes it shares. tools/sound_prep.py reads them out of the zips, cuts each (\"keep\": the source's seconds after its start, the tail faded; \"loop\": a bed's seconds, those after \"from\", its end crossfaded into its start; \"pitch\", \"lowpass\" Hz, \"db\" after levelling), levels it to its family at its family's rate (PIX-415: a bed's and the hero's fall's too, no longer lowered to fit) and writes <event>_<n>.wav and takes.json into the private pixelheim-assets repo (retro-rpg/leohpaz/pixelheim/); scripts/fetch-private-art.sh installs them, git-ignored, into assets/audio/paid/, where they stand in for the event's own takes. The packs may not be redistributed, so no take enters this repo. Picked by name and measured from ~/playground/leohpaz-sfx/mapping, never heard: the PR's listening list says which to hear first. No take that may hold words (the game speaks English and French).",
   "events": {
     "swing": [
       ["Minifantasy_Weapons_SFX.zip", "Minifantasy_Weapons_SFX/Slash_Attacks/Slash_Attack_Sword_1.wav", {"keep": 0.165}],
@@ -819,9 +819,9 @@
       ["Leohpaz_IndustrialMining_SFX.zip", "Leohpaz_IndustrialMining_SFX/Rocks/Rock_Collapse_Large_3.wav", {"keep": 1.175}]
     ],
     "cart_tips": [
-      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_1.ogg", {"keep": 0.6, "db": -4}],
-      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_2.ogg", {"keep": 0.6, "db": -4}],
-      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_3.ogg", {"keep": 0.6, "db": -4}]
+      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_1.ogg", {"keep": 0.6}],
+      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_2.ogg", {"keep": 0.6}],
+      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_3.ogg", {"keep": 0.6}]
     ],
     "quest_done": [
       ["Jingles_Fanfares_SFX_Pack.zip", "Jingles_Fanfares_SFX_Pack/Jingles_and_Fanfares/Quest/Quest_Clear.wav", {"keep": 3.435}]
@@ -917,10 +917,10 @@
       ["Retro_Fire_SFX_1_WAV.zip", "03_Burn_2_Loop.wav", {"loop": 2.4, "lowpass": 3500, "db": -10}]
     ],
     "amb_wheel": [
-      ["Ambiences_Perspectives_SFX_Pack.zip", "Ambiences_SFX_Pack/Horror/Layers/creepy_2_creaks_layer.wav", {"loop": 5.6, "db": -1}]
+      ["Ambiences_Perspectives_SFX_Pack.zip", "Ambiences_SFX_Pack/Horror/Layers/creepy_2_creaks_layer.wav", {"loop": 7.9, "from": 45.7}]
     ],
     "amb_cart": [
-      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Moving_Loop.ogg", {"loop": 10.0, "db": -5}]
+      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Moving_Loop.ogg", {"loop": 10.0}]
     ],
     "cave_drip": [
       ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/Water_Drops/Single_Drops_2.ogg", {"keep": 0.6}],

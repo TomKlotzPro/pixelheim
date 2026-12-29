@@ -7,8 +7,8 @@ is in, its path inside and how to cut it), this reads the file straight out
 of the zip, makes it mono at its family's rate (audio.json's "families":
 44.1 kHz unless the budget asks for less, PIX-413), trims the silence before
 it, cuts it (PIX-413: "keep" its first seconds, the tail faded out; "loop" a
-bed's first seconds, its end crossfaded into its start so it loops without
-a seam; "pitch", "lowpass" in Hz), and brings it to its family's loudness in
+bed's first seconds, or those after "from", its end crossfaded into its start
+so it loops without a seam; "pitch", "lowpass" in Hz), and brings it to its family's loudness in
 godot/assets/data/audio.json's "families" (the 400 ms max, as the audio pass
 measured the game's own), never past the family's peak, then "db" more: the
 packs sit near -1 dBFS, and every bus plays 14 dB over its renders
@@ -179,7 +179,7 @@ def prepare(zips, out):
             ffmpeg("-i", source, "-ac", "1", "-ar", str(RATE), "-c:a", "pcm_f32le", mono)
             trimmed = os.path.join(work, name + ".wav")
             if "loop" in options:
-                ffmpeg("-i", mono, "-filter_complex", loop_graph(float(options["loop"])), "-map", "[out]",
+                ffmpeg("-ss", str(options.get("from", 0)), "-i", mono, "-filter_complex", loop_graph(float(options["loop"])), "-map", "[out]",
                        "-ar", rate, "-c:a", "pcm_f32le", trimmed)
             else:
                 # Kept to a length, the cut's fade is its end; else the silence after it goes.

@@ -5,7 +5,7 @@ extends Feature
 ## the sea against the jetty's piles and the moored boats' creak, cloth
 ## flapping in the wind, louder as it rises, the faint crackle of a stead's
 ## ember close by, the birds or the crickets of a cave's garden, and at
-## Blackiron the great wheel, that groans once a turn, and the ore cart on its
+## Blackiron the great wheel, that groans as it turns, and the ore cart on its
 ## rails. Each is its event's loop from the packs
 ## (Sound.near: audio.json's "near", its reach in cells) on a positional
 ## player at the nearest such piece within reach, panned and fading with

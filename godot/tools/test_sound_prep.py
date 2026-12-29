@@ -40,7 +40,7 @@ class SoundPrepTest(unittest.TestCase):
                 self.assertRegex(member.lower(), r"\.(wav|ogg)$", event)
                 self.assertNotIn("..", member, event)
                 options = source[2] if len(source) > 2 else {}
-                self.assertLessEqual(set(options), {"keep", "loop", "pitch", "lowpass", "db"}, event)
+                self.assertLessEqual(set(options), {"keep", "loop", "from", "pitch", "lowpass", "db"}, event)
             self.assertEqual(len({tuple(s[:2]) for s in sources}), len(sources), "%s: a take twice" % event)
 
     def test_every_take_is_in_its_zip(self):
