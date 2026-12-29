@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.511.0",
+      "date": "2026-12-30",
+      "codename": "First Steps",
+      "notes": [
+        "E reaches whoever you stand beside, on a corner too: before Sela's tent or next to Maren you could be touching them and nothing happened",
+        "Bram takes your hand from under his beam as soon as you reach his, and a pail of water is thrown from two steps off",
+        "Embers and fire imps spit a real ball of fire, bright in the night, and it bursts where it lands",
+        "The mark of fire or poison over your head shows in the dark"
+      ]
+    },
+    {
       "version": "0.510.0",
       "date": "2026-12-29",
       "codename": "Under the Ash",
