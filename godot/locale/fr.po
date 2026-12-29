@@ -21509,8 +21509,8 @@ msgid "He leaves a scale for the fountain, still warm, and flies home to the mou
 msgstr "Il laisse une écaille pour la fontaine, encore tiède, et rentre chez lui sur la montagne. Libre."
 
 #: assets/data/story.json
-msgid "He made the seal on that collar, and mended it every spring since. He knows the lock."
-msgstr "C'est lui qui a forgé le sceau de ce collier, et il le répare chaque printemps depuis. Il connaît la serrure."
+msgid "He made the seal on that collar. He knows the lock."
+msgstr "Ce collier, il en a forgé le sceau. Il connaît la serrure."
 
 #: assets/data/story.json
 msgid "He said a hero who eats well fights well. He was the first to laugh and the first to stand when it went wrong."

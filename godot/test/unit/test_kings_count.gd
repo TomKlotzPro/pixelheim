@@ -22,6 +22,7 @@ class StubFx extends WorldFx:
 	func float_text(text: String, at: Vector2, _tone: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
 		said.append(text)
 		said_at = at
+		add_child(Node2D.new())
 
 
 class StubMessages extends Messages:
@@ -269,6 +270,18 @@ func test_he_says_a_thing_once_while_it_is_up() -> void:
 	assert_eq(_said().size(), before + 1)
 	_count._say("Mine too!")
 	assert_eq(_said().size(), before + 2)
+
+
+## « Put that BACK » and « One. » lay over one another, the boss bar above.
+func test_his_next_words_take_the_place_of_the_last() -> void:
+	_world.fx.free()
+	_world.fx = WorldFx.new()
+	_world.add_child(_world.fx)
+	_count._say("Mine!")
+	_count._say("One.", _count.pile())
+	await wait_process_frames(1)
+	var up := _world.fx.get_children().filter(func(stand: Node) -> bool: return stand.has_meta("word"))
+	assert_eq(up.map(func(stand: Node) -> String: return stand.get_meta("word").text), ["One."])
 
 
 func test_at_five_he_stands_down_and_his_guards_with_him() -> void:

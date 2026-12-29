@@ -21509,7 +21509,7 @@ msgid "He leaves a scale for the fountain, still warm, and flies home to the mou
 msgstr ""
 
 #: assets/data/story.json
-msgid "He made the seal on that collar, and mended it every spring since. He knows the lock."
+msgid "He made the seal on that collar. He knows the lock."
 msgstr ""
 
 #: assets/data/story.json

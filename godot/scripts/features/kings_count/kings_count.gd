@@ -65,6 +65,7 @@ var _told := false
 var _shouted := false
 var _said := ""
 var _said_at := 0.0
+var _words: Node
 var _over := false
 
 
@@ -423,14 +424,19 @@ func _empty_hands() -> void:
 
 
 ## His words, over his head (where he stands, or strides to), or as high as is
-## seen from before his hoard; not the same again over themselves.
+## seen from before his hoard; not the same again over themselves, and the
+## next in the place of those still up: with the boss bar over them they had
+## no room to step clear.
 func _say(words: String, from := _king.global_position) -> void:
 	if words == _said and GameClock.played() - _said_at < SAID_S:
 		return
 	_said = words
 	_said_at = GameClock.played()
 	var over := maxf(from.y + minf(-26.0, _king.drawing.bar_at), world.player.global_position.y - IN_SIGHT)
+	if is_instance_valid(_words):
+		_words.queue_free()
 	world.fx.float_text(words, Vector2(from.x, over), UiStyle.GOLD, true, _king if from == _king.global_position else null)
+	_words = world.fx.get_children().back()
 
 
 ## He is gone, one way or the other: the gold slides off the stair under it,
