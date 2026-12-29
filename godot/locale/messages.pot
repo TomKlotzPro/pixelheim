@@ -4549,6 +4549,10 @@ msgid "Fallen foes dissolve into embers or dust instead of fading away, and foes
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Falling Stars"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Falling just as Fafnyr yields no longer leaves the Night of Bells stuck: you get up where you lie and the night goes on"
 msgstr ""
 
@@ -4846,6 +4850,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "From the Town on, the square is laid in flagstones with grass in the joints, inside a border of setts"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "From the courier's hill you see it cross the sky itself, and the title's evening has one too, for whoever stays to watch the lamps come on"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6362,6 +6370,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On Windows, the first launch in a browser is shorter, and the loading picture moves all along."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On a clear night a star falls now and then: on the road you only catch it in the water, over the sea, a river or the mire's black pools, a line of light the ripples pull apart"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10702,6 +10714,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your hero steps into the light: figures carry their own inner glow, so the champion of Pixelheim never disappears into a shadow"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your hero stoops to set their lantern on the river"
 msgstr ""
 
 #: assets/data/changelog.json
