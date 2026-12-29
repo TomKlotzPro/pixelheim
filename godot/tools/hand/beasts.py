@@ -621,6 +621,7 @@ CRAB = {  # body (across, up), near claw, far claw, eyes, how far into a scuttle
     'windup': [(-1, 9.4, (-14, 19, 'wide'), (12, 22, 'wide'), 'high', 0), (-2, 10, (-14, 21, 'wide'), (13, 24, 'wide'), 'high', 0)],
     'attack': [(-5, 11, (8, 17, 'wide'), (20, 15, 'wide'), 'up', 2), (-5, 9, (8, 5, 'shut'), (20, 5, 'shut'), 'up', 2), (-2, 7, (-12, 9, 'open'), (14, 8, 'shut'), 'up', 0)],
     'hurt': [(-1, 6, (-14, 8, 'wide'), (11, 16, 'wide'), 'in', 5)],
+    'lie': [(0, 5, (-9, 5, 'shut'), (8, 6, 'shut'), 'in', 0), (0, 5.6, (-9, 5.4, 'shut'), (8, 6.4, 'shut'), 'in', 0)],
     'death': [(-1, 7, (-14, 13, 'wide'), (12, 14, 'wide'), 'in', 5), (0, 9, (-14, 9, 'open'), (12, 10, 'open'), 'in', 2), (0, 6, (-14, 5, 'open'), (13, 6, 'open'), None, 0),
               (0, 5, (-14, 4, 'shut'), (13, 5, 'shut'), None, 0), (0, 4.6, (-14, 4, 'shut'), (13, 5, 'shut'), None, 0)],
 }
@@ -1122,7 +1123,7 @@ CAST = {  # draw, columns, what a sword hits, where it leaves the ground
     **{kind + pack: (partial(wolf, ramp=ramp, heads=heads), CAMP, [9, 19, 31, 21], ('attack',))  # a pack's first, every other one, its leader
        for kind, coat, other in (('wolf', 'pelt', 'oldwolf'), ('frost_wolf', 'hoar', 'slate'))
        for pack, ramp, heads in (('', coat, WOLF), ('_second', other, LOPPED), ('_leader', coat, LEADER))},
-    'crab': (crab, FIGHT, [11, 24, 26, 16], ()),
+    'crab': (crab, FIGHT + CAMP[-1:], [11, 24, 26, 16], ()),
     'ghost': (ghost, FIGHT, [15, 9, 18, 26], FLOAT),
     'shade': (shade, FIGHT, [14, 9, 20, 28], FLOAT),
     'mimic': (mimic, FIGHT, [12, 20, 24, 20], ()),

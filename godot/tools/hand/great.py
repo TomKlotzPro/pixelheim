@@ -182,6 +182,8 @@ def golem_pose(anim, i):
                 dict(hip=(3, -4, 0), lean=.7, fists=((21, 7, 9), (21, 7, -9)), feet=((-3, 0), (-3, 0)), chips=((24, 2, 27, 1.6), (36, 2, -16, 1.4), (30, 7, -22, 1.5)))][i]
     if anim == 'hurt':
         return dict(hip=(-3, -1, 0), lean=-.28, twist=.2, fists=((2, 17, 24), (4, 15, -23)), light=0, nod=.2, chips=((10, 46, 24, 1.7), (16, 30, -31, 1.4)))
+    if anim == 'lie':  # folded on its fists: a boulder like another, but that it rises and falls
+        return dict(hip=(-8, -10 + i, 0), lean=1.2, nod=-.3, light=0, fists=((14, 5, 12), (14, 5, -9)), feet=((-1, 0), (-3, 0)), heap=.18)
     return [dict(hip=(0, -4, 0), lean=.2, fists=((8, 8, 17), (8, 8, -17)), light=1), dict(hip=(0, -5, 0), lean=.3, heap=.45, light=0),
             dict(heap=.75, light=0, hip=(0, -5, 0), lean=.3), dict(heap=1, light=0, chips=((26, 3, 8, 1.6), (22, 2, -14, 1.4))), dict(heap=1, light=0)][i]
 
@@ -848,7 +850,7 @@ KINDS = {'golem': (golem, golem_pose, (80, 80), (39, 66), (.98, -.9), [18, 24, 4
 
 
 HAULS = {'pack_mammoth': 2}  # stands and walks, and never fights: how many of COLUMNS it has
-CAMPS = dict.fromkeys(('yeti', 'wyvern'), [('lie', 2, 1)])  # what those that camp do there, after all the rest
+CAMPS = dict.fromkeys(('golem', 'yeti', 'wyvern'), [('lie', 2, 1)])  # what those that camp do there, after all the rest
 
 
 def columns(kind):
