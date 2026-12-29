@@ -93,6 +93,8 @@ func raise_figure() -> void:
 func raise_icon() -> void:
 	ailment_icon = Sprite2D.new()
 	ailment_icon.position = Player.OVER
+	# Read in the dark too (a flame as brown as the night).
+	ailment_icon.material = Lights.unshaded()
 	ailment_icon.visible = false
 	hero.add_child(ailment_icon)
 
