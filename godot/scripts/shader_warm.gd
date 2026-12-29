@@ -26,7 +26,7 @@ const AT_ONCE := 4
 ## first on the list, and always before the title.
 const SLOW: Array[String] = ["ground", "ground_waters", "planks", "canopy", "region_tint"]
 ## Those a mesh wears, which the engine draws as it does a polygon.
-const ON_MESHES: Array[String] = ["northern_lights"]
+const ON_MESHES: Array[String] = ["northern_lights", "fireflies", "starlings"]
 ## An entry of the list that is one of the game's shaders, by its file.
 const SHADER := &"shader"
 ## The game's shaders, kept for the session: one let go is compiled again.

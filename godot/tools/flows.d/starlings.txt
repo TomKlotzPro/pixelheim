@@ -1,0 +1,8 @@
+# The starlings over Greyhold at dusk (a feature's flows, read after
+# tools/flows.txt as its own, scripts/features/starlings/), a line each as in
+# flows.txt. They come by themselves on a hero's first evening out there, go
+# down behind the keep at the end of it, and none come by day. The evenings
+# that have them are test_starlings'.
+starlings | --map greyhold --at 24,30 --day 3 --hour 18:10 --wait 3 | map=greyhold starlings=come [1-3] | travel field +greyhold
+starlings-roost-still | --map greyhold --at 28,10 --day 3 --hour 12:00 still --starlings 52 | map=greyhold starlings=roost 5[2-9] | travel field +greyhold
+starlings-day | --map greyhold --at 24,30 --day 3 --hour 12:00 --wait 3 | map=greyhold starlings= | travel field +greyhold

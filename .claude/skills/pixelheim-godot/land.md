@@ -41,7 +41,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS` (in `DRAWN` too if the pass over the screen draws it), its mood, its particles, then `test_weather`.
 - In the woods the sun or the moon comes down in shafts (`shafts` in `atmosphere.gdshader`, its light `LightRig.shaft_light`): fixed to the ground, always at one slant (a turning one swept the ground as the hero walked), in whole tones.
-- Showers, storms and the Frostgate's northern lights (`NorthernLights`) come from the world's clock: nothing is saved and nothing rolls dice.
+- Showers, storms, the Frostgate's northern lights (`NorthernLights`) and the Mirefen's fireflies (`FireflyNights`) come from the world's clock: nothing is saved and nothing rolls dice.
 - The rain's drops and colour are the air's pass (`atmosphere.gdshader`), its light `Weather.RAIN_LIGHT` and `STORM_LIGHT`. It darkens to teal and keeps its colours: a grey veil turns every green to mud.
 - The clouds are one drawn sheet (`clouds.py`). By day it is their shadows, by night, wider, what the moon doesn't light (`NIGHT_WIDER`). Keep them broad: a small one reads as a see-through disc on a roof.
 - The moon and its shadows are `DayNight.moon_cast` and `moonlit.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.

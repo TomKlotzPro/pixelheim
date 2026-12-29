@@ -32,11 +32,14 @@ const GATHER := [1.0, 0.75, 0.45, 0.2]
 const ROUND := 15
 const IN_STEP := 0.05
 ## What a wave throws on the reeds as it runs: two faint lights along its
-## front, this far apart, how far each reaches, how strong and what colour.
+## front, this far apart, how far each reaches, how strong and what colour;
+## and how far below one the water would show it as a lamp's pillar of fire:
+## it goes out over the pools.
 const APART := 130.0
 const REACH := 96.0
 const GLOW := 0.34
 const COLOUR := Color(0.78, 0.9, 0.4)
+const PILLAR := [8, 34, 60]
 ## Seconds between two marks of where the hero has been, and how many hold.
 const MARK := 0.3
 const MARKS := 6
@@ -53,6 +56,8 @@ var _from: Array[Vector4] = [Vector4.ZERO, Vector4.ZERO]
 var _ways: Array[Vector4] = [Vector4.ZERO, Vector4.ZERO]
 var _wake: Array[Vector3] = []
 var _glows: Array[PointLight2D] = []
+## The ground as drawn (MapView.look).
+var _land := {}
 
 
 ## The swarm of `view`, made before its first rows are filled.
@@ -60,6 +65,7 @@ static func over(view: MapView) -> void:
 	var swarm := FireflySwarm.new()
 	swarm.name = "fireflies"
 	swarm._view = view
+	swarm._land = view.look()
 	swarm.z_index = 6
 	view.props.add_child(swarm)
 	swarm._mirror.name = "fireflies_in_water"
@@ -86,30 +92,24 @@ func _init() -> void:
 ## Those of the ROWS rows from `top` on, dealt by each cell's own dice, and
 ## their lights in the water where it lies open round them.
 func fill(top: int) -> void:
-	var look := _view.look()
 	var reeds: Dictionary = _view.get_meta("mire", {}).get("reeds", {})
 	var flies: Array[Vector3i] = []
 	var seen: Array[Vector3i] = []
 	for y in range(top, mini(top + ROWS, _view.data.size.y)):
 		for x in _view.data.size.x:
 			var cell := Vector2i(x, y)
-			for i: int in REEDS if reeds.has(cell) else KEEPS.get(look.get(cell, ""), 0):
+			for i: int in REEDS if reeds.has(cell) else KEEPS.get(_land.get(cell, ""), 0):
 				var die := absi(hash(Vector3i(x, y, 811 + i)))
 				var fly := Vector3i(x * MapView.TILE + die % MapView.TILE, y * MapView.TILE + (die >> 5) % MapView.TILE, LOW + (die >> 10) % (HIGH - LOW))
 				flies.append(fly)
-				if _in_water(look, fly):
+				if [Vector2i(-9, -5), Vector2i(9, -5), Vector2i(-9, 16), Vector2i(9, 16)].all(func(off: Vector2i) -> bool: return _water(Vector2(fly.x, fly.y + fly.z + BELOW) + Vector2(off))):
 					seen.append(fly)
 	_lay(self, flies, top, 0)
 	_lay(_mirror, seen, top, 1)
 
 
-## Whether the water lies open where the light of `fly` would show in it.
-static func _in_water(look: Dictionary, fly: Vector3i) -> bool:
-	var at := Vector2i(fly.x, fly.y + fly.z + BELOW)
-	for off: Vector2i in [Vector2i(-9, -5), Vector2i(9, -5), Vector2i(-9, 16), Vector2i(9, 16)]:
-		if PunyTerrain.ground_of(look.get(Packs.cell_of(at + off), "")) != "river":
-			return false
-	return true
+func _water(at: Vector2) -> bool:
+	return PunyTerrain.ground_of(_land.get(Packs.cell_of(at), "")) == "river"
 
 
 ## One mesh of them: each its place on the ground at all four corners, and in
@@ -147,7 +147,7 @@ func _process(delta: float) -> void:
 	visible = out > 0.0
 	_mirror.visible = visible
 	var world := get_tree().current_scene as World
-	if not visible or world == null or world.view != _view:
+	if not visible or world == null:
 		return
 	_seconds += delta
 	var still: bool = GameState.settings.reduce_motion
@@ -155,9 +155,9 @@ func _process(delta: float) -> void:
 	if beat != _wave:
 		_wave = beat
 		var seen := world.lights.world_view()
-		_start(beat, seen[0] + seen[1] / 2.0)
-	_mark(world.player.position, delta)
-	_shine(0.0 if still else out * GLOW)
+		_start(beat, to_local(seen[0] + seen[1] / 2.0))
+	_mark(to_local(world.player.global_position), delta)
+	_shine(0.0 if still else out * GLOW, delta)
 	_look.set_shader_parameter("share", out)
 	_look.set_shader_parameter("together", 0.5 - 0.5 * cos(_seconds / BREATHES * TAU) if still else -1.0)
 	_look.set_shader_parameter("seconds", 0.0 if still else _seconds)
@@ -186,15 +186,19 @@ func _start(beat: int, middle: Vector2) -> void:
 
 ## The last wave's two lights, `strong` at most: up as it comes into the
 ## screen, gone as it leaves.
-func _shine(strong: float) -> void:
+func _shine(strong: float, delta: float) -> void:
 	var from := _from[posmod(_wave, 2)]
 	var way := _ways[posmod(_wave, 2)]
 	var run := Vector2(way.x, way.y)
 	var gone := maxf(_seconds - from.z - 0.25, 0.0) * SPEED
 	for side: int in 2:
 		var off := Vector2(gone, 0) if run == Vector2.ZERO else run.orthogonal() * APART / 2.0
-		_glows[side].position = Vector2(from.x, from.y) + run * gone + off * (1.0 - 2.0 * side)
-		_glows[side].set_meta("energy", strong * (1.0 - way.w) * sin(clampf(gone / (AWAY * (1.0 if run == Vector2.ZERO else 2.0)), 0.0, 1.0) * PI))
+		var light := _glows[side]
+		light.position = Vector2(from.x, from.y) + run * gone + off * (1.0 - 2.0 * side)
+		var full := strong * (1.0 - way.w) * sin(clampf(gone / (AWAY * (1.0 if run == Vector2.ZERO else 2.0)), 0.0, 1.0) * PI)
+		if PILLAR.any(func(down: int) -> bool: return _water(light.position + Vector2(0, down))):
+			full = 0.0
+		light.set_meta("energy", move_toward(float(light.get_meta("energy")), full, delta))
 
 
 ## Where the hero stands, and stood these last seconds: each mark holds less
