@@ -268,14 +268,14 @@ def stone_at(c, g, x, y, r):
 # lanes; and the cart, that came in by the west lane and stood at the hall's door.
 FEET = [[(-2, -60), (6, -40), (36, -20), (58, 10), (66, 34), (64, 62)], [(4, -40), (-8, -6), (-30, 28), (-60, 60)], [(66, 62), (24, 67), (-60, 64)], [(14, 66), (14, 110)],
         [(-60, 60), (-100, 34), (-170, 40)], [(4, -44), (70, -54), (170, -60)]]
-EARTH = [(1.6, 2, 17.4, 9), (0, 8, 3, 2), (9, 10, 3, 3), (1, 0, 3, 3), (17, 0, 4, 3)]      # the bare ground, in the picture's cells
+EARTH = [(1.6, 2, 17.4, 9), (0, 8, 3, 2), (9, 10, 3, 3), (1.2, 0, 2.8, 2.4), (17, 0, 3, 2), (20, 1, 1, 2)]      # the bare ground, in the picture's cells
 CART = [(-172, 34), (-128, 33), (-92, 26), (-58, 12), (-34, -10), (-22, -34), (-16, -58)]
 
 
 def bare():
     m = np.zeros((TALL, WIDE), bool)
     for x, y, w, h in EARTH:
-        m[y * 16:(y + h) * 16, int(x * 16):int((x + w) * 16)] = True
+        m[y * 16:int((y + h) * 16), int(x * 16):int((x + w) * 16)] = True
     return m
 
 
@@ -383,7 +383,7 @@ def hamlet():
     """The ash is gone; the ways stay, and the ruts of all that timber."""
     c = trodden_earth(31)
     wheels(c, CART, 13, 22)
-    wheels(c, [(172, -65), (132, -60), (96, -36), (52, 8), (26, 44), (16, 78), (12, 112)], 13, 25)
+    wheels(c, [(172, -80), (144, -85), (118, -78), (96, -50), (52, 8), (24, 44), (10, 78), (4, 112)], 13, 25)
     camp(c, 74, 42)
     return c
 

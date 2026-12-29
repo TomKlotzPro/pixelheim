@@ -114,6 +114,11 @@ func test_the_square_is_one_painted_floor() -> void:
 			assert_eq(paved.has(mouth.get_center()), tier >= 2, "age %d: a way meets it at %s" % [tier, mouth])
 			var stones := picture.get_region(Rect2i((mouth.position - over.position) * 16, mouth.size * 16))
 			assert_true(tier < 3 or stones.get_used_rect().has_area(), "age %d: its flags run into the way at %s" % [tier, mouth])
+		# Bare earth has no edge of its own: past the ways the turf is the ground's.
+		for i in over.get_area() if tier < 2 else 0:
+			var cell := over.position + Vector2i(i % over.size.x, i / over.size.x)
+			var middle := picture.get_region(Rect2i((cell - over.position) * 16 + Vector2i(6, 6), Vector2i(4, 4)))
+			assert_true(grid[cell] == "path" or not middle.get_used_rect().has_area(), "age %d: no earth nor rut lies on what grows at %s" % [tier, cell])
 
 
 ## The fountain stands at the heart of the rings (PIX-364: a kerb once lay
