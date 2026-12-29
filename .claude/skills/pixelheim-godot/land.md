@@ -45,6 +45,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - The rain's drops and colour are the air's pass (`atmosphere.gdshader`), its light `Weather.RAIN_LIGHT` and `STORM_LIGHT`. It darkens to teal and keeps its colours: a grey veil turns every green to mud.
 - The clouds are one drawn sheet (`clouds.py`: how far each texel lies from a rim). By day it is their shadows, by night, wider, what the moon doesn't light (`NIGHT_WIDER`). Keep them broad: a small one reads as a see-through disc on a roof.
 - The moon and its shadows are `DayNight.moon_cast` and `moonlit.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
+- The Frostgate's northern lights come from the clock too (`NorthernLights`; the snow stops falling for them). `Curtains` lays them on the ground's picture as ribbons their shader folds: their light on the snow, themselves in the ice. The global `sky_glow` turns the moon's rim to the colour of the band the hero stands in.
 - **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
 - Where rain wets the ground and gathers is `PuddlesLayer`: behind a house too, whose lawn shows past the slope of its roof. What may be waded is `MapData.shallows`, drawn by `Wading`.
 - In the sea cave what is waded is clear, its bed seen from bank to bank, and what bars the way is dark, with foam along its banks (`sea_over` in `dungeon.gdshader`; the tide says which, `barred`). Nothing else tells a player: keep the two apart.
@@ -98,7 +99,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - Never name a global uniform like a local of any shader (`rim` broke the web's). Globals are declared in project.godot's `[shader_globals]`.
 - Move by `world_time` and `world_wind`, never `TIME`: they stop on pause and with Reduce motion.
 - Think in whole art pixels: no `fwidth` (it lights only their seams), and never fade by a chequer, which reads as a pattern. Noise, wind, colours and the moon's blue are shared in `noise`, `wind`, `paintbox` and `moonlit.gdshaderinc`.
-- `ShaderWarm` compiles every file of `shaders/` before it is seen, as a sprite. One drawn on a polygon or particles, or a new `CanvasItemMaterial` blend, must be added there, or it stutters at first sight.
+- `ShaderWarm` compiles every file of `shaders/` before it is seen, as a sprite. One drawn on a mesh (`ON_MESHES`), a polygon or particles, or a new `CanvasItemMaterial` blend, must be added there, or it stutters at first sight.
 - A veil or shade over the world is `unshaded`, or the night darkens it twice.
 - No alpha looks right on both canvases: a black veil takes `DesktopLook.veil`, a coloured one is mixed in the screen's colours, as in `hurt_edge.gdshader`.
 - Take a picture with `DesktopLook.snapshot`, never the viewport's raw image. No `WorldEnvironment` glow: it lifts the HUD too.

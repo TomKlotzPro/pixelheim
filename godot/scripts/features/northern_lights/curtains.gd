@@ -28,7 +28,6 @@ const GLOWS: Array[Color] = [Color(0.56, 0.95, 0.78), Color(0.4, 0.9, 0.82), Col
 const TURNS := 1.6
 
 var strength := 0.0
-var _map: MapData
 ## Their colour on the hero's edge now, and how much of it.
 var glow := Color.TRANSPARENT
 var _here := false
@@ -41,7 +40,7 @@ var _indices := PackedInt32Array()
 
 func _init(view: MapView) -> void:
 	name = "northern_lights"
-	_map = view.data
+	visible = false
 	light_mask = 0
 	var whole := Rect2(Vector2.ZERO, view.data.size * MapView.TILE)
 	var lake := Rect2()
@@ -95,7 +94,7 @@ func _quad(from: Vector2, to: Vector2, deep: float, number: int, tall: float) ->
 
 
 func _process(delta: float) -> void:
-	strength = NorthernLights.over(_map)
+	strength = NorthernLights.now()
 	visible = strength > 0.0
 	(material as ShaderMaterial).set_shader_parameter("strength", strength)
 	var world := get_tree().current_scene as World

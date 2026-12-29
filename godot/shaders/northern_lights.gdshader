@@ -31,15 +31,15 @@ const vec2 FOLD = vec2(0.026, 0.083);
 const vec2 SWING = vec2(48.0, 17.0);
 const vec2 DEEP = vec2(24.0, 9.0);
 const vec2 FOLD_RUNS = vec2(0.3, 0.47);
-// The snow lies as light as it did a cell from the map's foot, where the
-// light is gone.
-const vec2 GONE = vec2(760.0, 610.0);
+// The map's pixels their light on the snow goes over, down to none a cell
+// from its foot: the line there is walked, and the land past it has none.
+const vec2 GONE = vec2(610.0, 760.0);
 // The sky in the ice moves with whoever looks, this much of the way.
 const float FAR = 0.5;
 
 // What each height of a curtain is, from its hem up: as light on the snow (a
 // share more of its red, green and blue), and as itself.
-const vec3 ON_SNOW[4] = vec3[4](vec3(0.3, 1.05, 0.26), vec3(0.0, 0.86, 0.3), vec3(0.0, 0.62, 0.5), vec3(1.15, 0.2, 0.66));
+const vec3 ON_SNOW[4] = vec3[4](vec3(0.3, 1.05, 0.12), vec3(0.0, 0.86, 0.3), vec3(0.0, 0.62, 0.5), vec3(1.15, 0.2, 0.66));
 // The brightest it makes the snow: the ice's own lights lie along the shore.
 const float SNOW_MOST = 0.7;
 const vec3 ITSELF[4] = vec3[4](vec3(0.62, 0.98, 0.62), vec3(0.2, 0.86, 0.5), vec3(0.12, 0.62, 0.64), vec3(0.42, 0.28, 0.72));
@@ -65,12 +65,13 @@ void vertex() {
 		float own = ribbon * 2.7;
 		float slow = sin(VERTEX.x * 0.0071 + own * 2.3 + t * 0.041);
 		vec2 turn = VERTEX.x * FOLD + own * vec2(5.1, 8.3) + slow * vec2(1.5, 2.6) - t * FOLD_RUNS;
-		vec2 folded = 0.55 + 0.45 * sin(VERTEX.x * vec2(0.0053, 0.0117) - own * vec2(1.7, 3.1) + t * vec2(0.047, 0.071));
-		// Some fold towards us, some away.
-		vec2 leans = 1.9 * sin(VERTEX.x * vec2(0.0089, 0.021) + own * vec2(2.9, 1.3) + t * 0.03);
+		// Some fold towards us, some away, and none where the one turns into the
+		// other: a fold's hem comes round, never to a corner.
+		vec2 leans = sin(VERTEX.x * vec2(0.0089, 0.021) + own * vec2(2.9, 1.3) + t * 0.03);
+		vec2 folded = (0.6 + 0.4 * sin(VERTEX.x * vec2(0.0053, 0.0117) - own * vec2(1.7, 3.1) + t * vec2(0.047, 0.071))) * smoothstep(0.0, 0.45, abs(leans));
 		facing = 1.0 + dot(folded * SWING * FOLD, cos(turn));
 		float tall = COLOR.r * 255.0 * (0.75 + 0.5 * value_noise(vec2(VERTEX.x / 64.0, own + t * 0.06)));
-		VERTEX += vec2(dot(folded * SWING, sin(turn)), dot(folded * DEEP, sin(turn + 0.5 + leans)) + 24.0 * slow);
+		VERTEX += vec2(dot(folded * SWING, sin(turn)), dot(folded * DEEP, sin(turn + 1.7 * leans / (abs(leans) + 0.2))) + 24.0 * slow);
 		VERTEX.y += up * (ribbon < IN_ICE ? -tall : tall);
 		VERTEX += slid;
 	}
@@ -107,7 +108,7 @@ void fragment() {
 			if (ribbon < IN_ICE) {
 				vec3 lies = to_display(texture(ground, SCREEN_UV).rgb);
 				// Where a flame lights the snow, it alone does.
-				tone *= smoothstep(GONE.x, GONE.y, px.y - map_origin.y) * (1.0 - smoothstep(-0.1, 0.06, lies.r - lies.b));
+				tone = min(tone, 0.8) * (1.0 - smoothstep(GONE.x, GONE.y, px.y - map_origin.y)) * (1.0 - smoothstep(-0.1, 0.06, lies.r - lies.b));
 				shown = lies * (1.0 + ON_SNOW[height]);
 				shown *= min(1.0, SNOW_MOST / max(shown.g, shown.b));
 			} else {

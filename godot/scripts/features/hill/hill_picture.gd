@@ -24,6 +24,11 @@ const STARS_GONE := Vector2(285.0, 190.0)
 const SUN_IN := Vector2(1010.0, 1060.0)
 const SUN_GONE := Vector2(1080.0, 1125.0)
 const NOON := 720.0
+## The Frostgate's northern lights (NorthernLights), far off behind the white
+## mountains: where they stand in the painting, their hem lowest and their
+## rays tallest, and the inks a ray goes through from its foot up.
+const LIGHTS_AT := Rect2(222, 78, 160, 54)
+const LIGHTS_INK := [Color(0.5, 0.92, 0.66, 0.42), Color(0.3, 0.78, 0.6, 0.32), Color(0.24, 0.6, 0.66, 0.24), Color(0.42, 0.42, 0.78, 0.16)]
 ## A lamp's three steps up, in minutes.
 const LIGHTS := 6.0
 ## The painting's own time it opens at: its smoke up, its wind blowing.
@@ -47,6 +52,7 @@ func _ready() -> void:
 	if not beacon:
 		places["lamps"] = places["lamps"].filter(func(lamp: Array) -> bool: return lamp[2] != "h")
 	super()
+	_hand(layers["sky"], _draw_lights)
 	if age < WHOLE:
 		layers["valley"].texture = load(DIR + "valley_%d.png" % age)
 
@@ -111,6 +117,23 @@ func _out(star: Dictionary) -> bool:
 	if minute() < NOON:
 		return minute() < lerpf(STARS_GONE.x, STARS_GONE.y, turn)
 	return minute() > lerpf(STARS_OUT.x, STARS_OUT.y, turn)
+
+
+## One far curtain, a ray a pixel wide, thinning out at both its ends.
+func _draw_lights(on: Node2D) -> void:
+	var strength := NorthernLights.at(steps, NorthernLights.stamped())
+	if strength == 0.0:
+		return
+	for x in int(LIGHTS_AT.size.x):
+		var slow := sin(x * 0.045 + seconds * 0.09)
+		var hem := LIGHTS_AT.end.y - 7.0 + 7.0 * sin(x * 0.071 + 1.4 * slow - seconds * 0.05)
+		var ray := 0.5 + 0.22 * sin(x * 0.83 + 3.0 * slow + seconds * 0.31) + 0.28 * sin(x * 0.19 - seconds * 0.13)
+		var tall := LIGHTS_AT.size.y * strength * (0.45 + 0.55 * ray) * sin(PI * x / LIGHTS_AT.size.x)
+		var from := hem
+		for i in LIGHTS_INK.size():
+			var to := roundf(hem - tall * (i + 1.0) / LIGHTS_INK.size())
+			on.draw_rect(Rect2(LIGHTS_AT.position.x + x, to, 1.0, roundf(from) - to), LIGHTS_INK[i])
+			from = to
 
 
 func _asleep() -> bool:

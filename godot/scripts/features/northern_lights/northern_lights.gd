@@ -31,6 +31,11 @@ static func at(steps: float, stamped: int) -> float:
 	return up * (1.0 - Weather.rain_at(steps)) if up > 0.0 and on_night(Gathering.day_of(steps), stamped) else 0.0
 
 
-## Over `map` now.
-static func over(map: MapData) -> float:
-	return at(GameState.world.steps, int(GameState.progression.post.stamps.get(MAP, -1))) if map != null and map.id == MAP else 0.0
+## How strong they are now.
+static func now() -> float:
+	return at(GameState.world.steps, stamped())
+
+
+## The day the book was first stamped out there, -1 before.
+static func stamped() -> int:
+	return int(GameState.progression.post.stamps.get(MAP, -1))

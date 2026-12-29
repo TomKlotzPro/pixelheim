@@ -1,0 +1,7 @@
+# The northern lights' flows (a feature's flows, read after tools/flows.txt
+# as its own, scripts/features/northern_lights/), a line each as in flows.txt.
+# Whole by a quarter past ten on the Frostgate's clear nights, their colour on
+# the hero's edge, the snow no longer falling; none by day, nor over the Reach.
+northern-lights | --map frostgate --at 33,27 --day 3 --hour 23:30 --wait 0.3 | map=frostgate rim=on 1.00 moon 1.00 .*northern=1.00 rim [0-9a-f]{8} | field night
+northern-lights-rise | --map frostgate --at 33,27 --day 3 --hour 21:50 | map=frostgate northern=0.[1-9]\d rim | field night
+northern-lights-day | --map frostgate --at 33,27 --day 3 --hour 12:00 | map=frostgate northern= | field night
