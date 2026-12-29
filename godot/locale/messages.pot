@@ -20805,7 +20805,7 @@ msgid "The fountain is too loud, and Morvax sits right beside it so he can compl
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the five left behind will open it: Tam's ladle in Saltmere, the black iron at Blackiron, Oskar's shield at Greyhold and Liane's lantern on the Frostgate. Bring them home to me."
+msgid "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the others left behind will open it: Tam's ladle, the black iron, Oskar's shield, Liane's lantern. My letters know the way. Bring me all four."
 msgstr ""
 
 #: assets/data/progression.json

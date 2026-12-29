@@ -20805,8 +20805,8 @@ msgid "The fountain is too loud, and Morvax sits right beside it so he can compl
 msgstr "La fontaine fait trop de bruit, et Morvax s'assoit juste à côté pour pouvoir s'en plaindre. Expliquez-moi ça."
 
 #: assets/data/progression.json
-msgid "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the five left behind will open it: Tam's ladle in Saltmere, the black iron at Blackiron, Oskar's shield at Greyhold and Liane's lantern on the Frostgate. Bring them home to me."
-msgstr "La porte de la montagne est barrée. Les anciens gardiens l'ont scellée quand, sur les cinq, une seule est revenue, et seul ce qu'ils ont laissé derrière eux peut l'ouvrir : la louche de Tam à Saltmere, le fer noir à Fernoir, le bouclier d'Oskar à Greyhold et la lanterne de Liane au col de la Porte-Givre. Ramenez-les-moi."
+msgid "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the others left behind will open it: Tam's ladle, the black iron, Oskar's shield, Liane's lantern. My letters know the way. Bring me all four."
+msgstr "La porte de la montagne est barrée. Les anciens gardiens l'ont scellée quand, sur les cinq, une seule est revenue, et seul ce que les autres ont laissé peut l'ouvrir : la louche de Tam, le fer noir, le bouclier d'Oskar, la lanterne de Liane. Mes lettres connaissent le chemin. Rapportez-moi les quatre."
 
 #: assets/data/progression.json
 msgid "The gate's been barred for fifty years. Sit a moment, courier - I'll tell you why, and what opens it."
