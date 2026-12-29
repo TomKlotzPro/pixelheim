@@ -18,6 +18,8 @@ const LINE_S := Vector3(1.1, 4.5, 0.9)
 const LINE_Y := 668.0
 
 var world: World
+## Under it all, taking a click anywhere.
+var ground: Control
 var picture: HillPicture
 var line: Label
 var keys: Control
@@ -38,7 +40,7 @@ func _open() -> void:
 	layer = 5
 	_put_hud_aside()
 	_show_floats(false)
-	var ground := Control.new()
+	ground = Control.new()
 	ground.position = -offset
 	ground.size = Touch.view_size(self)
 	ground.gui_input.connect(func(event: InputEvent) -> void:

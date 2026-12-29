@@ -121,13 +121,8 @@ func test_the_lighthouse_and_the_dragon_are_as_the_story_has_them() -> void:
 ## Looked at from five to six in the morning until past seven: the day turns
 ## with it. Left, it goes no further.
 func test_the_clock_goes_on_and_never_back() -> void:
-	var world: World = autofree(StubWorld.new())
-	GameState.progression.prologue = Prologue.DONE
-	GameState.world.steps = _at("05:55")
+	var screen := _looking("05:55")
 	var day := Gathering.day_of(GameState.world.steps)
-	var screen := HillScreen.new()
-	screen.world = world
-	add_child_autofree(screen)
 	assert_true(get_tree().paused, "the world waits")
 	for i in 200:
 		var was := GameState.world.steps
@@ -136,19 +131,50 @@ func test_the_clock_goes_on_and_never_back() -> void:
 		assert_eq(screen.picture.steps, GameState.world.steps, "the painting with it")
 	assert_eq(Gathering.day_of(GameState.world.steps), day + 1)
 	screen.close()
-	assert_eq((world.folk as StubFolk).kept, 1, "the folk where the hour has them")
+	assert_eq((screen.world.folk as StubFolk).kept, 1, "the folk where the hour has them")
 	var left := GameState.world.steps
 	screen._process(TitleScreen.STEP_S)
 	assert_eq(GameState.world.steps, left)
 
 
-func test_reduce_motion_holds_the_hour() -> void:
-	GameState.settings.reduce_motion = true
+func _looking(hour: String) -> HillScreen:
 	GameState.progression.prologue = Prologue.DONE
-	GameState.world.steps = _at("19:00")
+	GameState.world.steps = _at(hour)
 	var screen := HillScreen.new()
 	screen.world = autofree(StubWorld.new())
 	add_child_autofree(screen)
+	return screen
+
+
+func test_a_key_a_pads_button_or_a_click_leaves() -> void:
+	GameState.settings.reduce_motion = true
+	var presses: Array[InputEvent] = []
+	for code: Key in [KEY_E, KEY_ESCAPE]:
+		var key := InputEventKey.new()
+		key.physical_keycode = code
+		key.keycode = code
+		presses.append(key)
+	for index: JoyButton in [JOY_BUTTON_A, JOY_BUTTON_B]:
+		var button := InputEventJoypadButton.new()
+		button.button_index = index
+		presses.append(button)
+	for press in presses:
+		press.set("pressed", true)
+		var screen := _looking("19:00")
+		screen._unhandled_input(press)
+		assert_true(screen.is_queued_for_deletion(), press.as_text())
+		await wait_process_frames(1)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	var last := _looking("19:00")
+	last.ground.gui_input.emit(click)
+	assert_true(last.is_queued_for_deletion(), "a click")
+
+
+func test_reduce_motion_holds_the_hour() -> void:
+	GameState.settings.reduce_motion = true
+	var screen := _looking("19:00")
 	screen._process(1.0)
 	assert_eq(GameState.world.steps, _at("19:00"))
 	assert_eq(screen.picture.modulate.a, 1.0, "whole at once")

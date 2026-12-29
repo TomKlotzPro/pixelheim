@@ -17,7 +17,7 @@ const KNOLL := Vector2(-2, 24)
 const FLOWERS := {
 	Vector2(-40, -14): "flower_white_1", Vector2(-31, -20): "flower_white_2", Vector2(-47, -5): "flower_yellow_1",
 	Vector2(19, -13): "flower_lilac_1", Vector2(28, -8): "flower_lilac_2", Vector2(24, -20): "flower_white_1",
-	Vector2(-14, -24): "flower_yellow_2", Vector2(33, 1): "flower_red_1",
+	Vector2(33, 1): "flower_red_1",
 }
 
 
@@ -44,8 +44,8 @@ func plan(view: MapView, slices: Slicer) -> void:
 ## Every cell the knoll lies on.
 static func cells() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	for y in range(POST.y - 2, POST.y + 1):
-		for x in range(POST.x - 3, POST.x + 3):
+	for y in range(POST.y - 1, POST.y + 2):
+		for x in range(POST.x - 3, POST.x + 4):
 			out.append(Vector2i(x, y))
 	return out
 

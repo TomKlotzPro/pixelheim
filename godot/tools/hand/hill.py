@@ -55,9 +55,11 @@ def knoll():
     bank = (brow >= 0) & (far > 0) & (far <= deep)
     n1, n2 = noise(h, w, 9, 5, 5), noise(h, w, 5, 9, 4)
     G = 'dryish'
-    # the top: the sun on the half that faces it
-    sun = top & (q + (xx - cx) / rx * .32 + (yy - cy) / ry * .42 + (n1 - .5) * .5 < .52)
+    # the top: the sun on all of it but the side that turns away, and brightest along the edge that meets it
+    sun = top & (q + (xx - cx) / rx * .3 + (yy - cy) / ry * .1 + (n1 - .5) * .34 < .92)
     c.fill(sun, G, 4)
+    rim = sun & ~move(sun, 1, 1) & (yy < cy) & (n2 > .42)
+    c.fill(rim, G, 5)
     # the bank, lighter to the left
     low = far / np.maximum(deep, 1) * 9 + (n2 - .5) * 5 + (xx - cx) / rx * 2.4
     c.fill(bank, G, np.select([low < 3, low < 7], [2, 1], 0))
@@ -74,9 +76,9 @@ def knoll():
     way = poly(h, w, [(70, b - 13), (81, b - 9), (91, b - 3), (97, b + 2), (87, b + 2), (79, b - 4), (70, b - 8)]) & (n2 > .1)
     c.fill(way, 'earth', 3); c.fill(way & ~move(way, 0, 1), 'earth', 2); c.fill(way & ~move(way, 0, -1), 'earth', 4)
     # worn bare below the post, where one stops to look
-    bare = ellipse(h, w, cx + 1, cy + 11, 13, 4.4) & (n2 + (q < 0) > .16) & top
+    bare = ellipse(h, w, cx + 1, cy + 11, 13, 4.4) & (n2 > .16) & top
     c.fill(bare, 'earth', 3); c.fill(bare & ~move(bare, 1, 1), 'earth', 2); c.fill(bare & ~move(bare, -1, -1) & move(bare, 1, 1), 'earth', 4)
-    return done(c, cx, cut=None)
+    return done(c, cx)
 
 
 if __name__ == '__main__':
