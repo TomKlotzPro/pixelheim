@@ -111,6 +111,21 @@ func test_a_pack_goes_about_its_camp_one_at_a_time() -> void:
 			assert_gt(moved.size(), 0, "%s: they do move" % row[0]["id"])
 
 
+## Its tag floated over a sleeper as high as over one on its feet.
+func test_a_tag_comes_down_with_whoever_lies() -> void:
+	var world := _world(MapData.load_by_id("overworld"))
+	var lying := 0
+	for row in _packs(world, true):
+		for foe: Enemy in row[1]:
+			if foe.peace.pose == "lie":
+				lying += 1
+				var low := foe.drawing.level_tag.position.y
+				foe.peace.wake()
+				assert_lt(foe.drawing.level_tag.position.y, low, "%s of %s" % [foe.fighter["id"], row[0]["id"]])
+				assert_eq(foe.drawing.lifted, 0.0)
+	assert_gt(lying, 5)
+
+
 func test_one_calls_its_pack() -> void:
 	var world := _world(MapData.load_by_id("overworld"))
 	var pack: Array = _packs(world, false).filter(func(row: Array) -> bool: return row[0]["id"] == "forest_2")[0][1]

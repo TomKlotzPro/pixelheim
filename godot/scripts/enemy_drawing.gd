@@ -930,11 +930,18 @@ func sleep(on: bool) -> void:
 		_sleep_mark = null
 
 
-## Lying as it does now, its "Z" is as far off its head as over it on its feet.
+## Down by its fire or lying (`pose`), its bars and its tag come down with its
+## head; back up as it gets on its feet.
+func stoop(pose: String) -> void:
+	var head := Ink.head(foe.sprite.sprite_frames, pose + "_right", foe.rest_at)
+	lift(0.0 if pose == "idle" else minf(0.0, bar_at + HEAD_CLEAR - floorf(head.position.y)))
+
+
+## Lying as it does now, its "Z" is over its head, beside its tag.
 func lain() -> void:
 	if _sleep_mark != null and foe.peace.pose == "lie":
-		var head := Ink.head(foe.sprite.sprite_frames, foe.sprite.animation, foe.rest_at)
-		_sleep_mark.position = Vector2(head.get_center().x, head.position.y - bar_at - HEAD_CLEAR).round()
+		var head := Ink.head(foe.sprite.sprite_frames, foe.sprite.animation, foe.rest_at).get_center().x
+		_sleep_mark.position = Vector2(roundf(maxf(head, 2.0) if head >= 0.0 else minf(head, -14.0)), -lifted)
 
 
 ## A named foe asleep for good in its room (the Hollow King on his gold,

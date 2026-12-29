@@ -107,6 +107,8 @@ func set_asleep(on: bool) -> void:
 ## kind isn't drawn so.
 func take(how: String) -> void:
 	pose = how if foe.sprite != null and foe.sprite.sprite_frames.has_animation(how + "_right") else "idle"
+	if foe.sprite != null:
+		foe.drawing.stoop(pose)
 
 
 ## Up from its fire or its sleep at once, and its pack with it (a fight by the
