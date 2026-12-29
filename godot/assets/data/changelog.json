@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.512.0",
+      "date": "2026-12-30",
+      "codename": "First Day",
+      "notes": [
+        "A new hero's first morning is sunny: the rain waits for the afternoon",
+        "A swing with nobody in front of you turns to the foe beside you; hold a direction to choose for yourself",
+        "E reaches whoever stands at arm's length, and the people you walk up to wait for you instead of strolling off",
+        "An errand you follow says where to go, with its arrow, also for what a foe carries or a shop sells, and how strong the foes are when they are well above you",
+        "A worn path runs along the village's wall down to the reeds, out of the skeletons' sight",
+        "A plant or a find hidden just behind you is picked up as you walk past",
+        "The first camp's chest holds a potion, for the day you need one",
+        "One tap too many on the opening no longer types a letter into your hero's name"
+      ]
+    },
+    {
       "version": "0.511.0",
       "date": "2026-12-30",
       "codename": "First Steps",

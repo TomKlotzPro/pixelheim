@@ -2761,6 +2761,10 @@ msgid "A new hero starts only from New Game on the title screen; with every slot
 msgstr "Un nouveau héros ne commence que depuis Nouvelle partie, sur l'écran titre ; si tous les emplacements sont pris, le jeu le dit au lieu d'écraser qui que ce soit"
 
 #: assets/data/changelog.json
+msgid "A new hero's first morning is sunny: the rain waits for the afternoon"
+msgstr "La première matinée d'une nouvelle partie est ensoleillée : la pluie attend l'après-midi"
+
+#: assets/data/changelog.json
 msgid "A pack meeting you against a wall now spreads round you instead of queueing in a column"
 msgstr "Une meute qui vous trouve contre un mur se répartit désormais autour de vous au lieu de faire la queue en colonne"
 
@@ -2803,6 +2807,10 @@ msgstr "Le nom d'un lieu s'ouvre loin du héros et attend la fin d'un combat ;
 #: assets/data/changelog.json
 msgid "A plank's key cap reads in capitals and holds « ÉCHAP » whole, and the pack's list ends on a whole row"
 msgstr "La touche d'une planche s'écrit en capitales et contient « ÉCHAP » en entier, et la liste du sac finit sur une ligne entière"
+
+#: assets/data/changelog.json
+msgid "A plant or a find hidden just behind you is picked up as you walk past"
+msgstr "Une plante ou une trouvaille cachée juste derrière vous se ramasse au passage"
 
 #: assets/data/changelog.json
 msgid "A press or a click on a typing caption shows it whole and lets you read it, on every caption"
@@ -2961,6 +2969,10 @@ msgid "A summoned wolf's, slime's or skeleton's bite no longer shields you from 
 msgstr "La morsure d'un loup, d'une gelée ou d'un squelette invoqué ne vous protège plus de celle du boss qui suit : Vieille-Gueule-Grise, l'Appelle-Marée et l'Abbé des Os frappent aussi fort qu'ils le doivent avec leur meute, et la meute, elle, mord toujours un à la fois"
 
 #: assets/data/changelog.json
+msgid "A swing with nobody in front of you turns to the foe beside you; hold a direction to choose for yourself"
+msgstr "Un coup dans le vide se tourne vers l'ennemi à côté de vous ; tenez une direction pour choisir vous-même"
+
+#: assets/data/changelog.json
 msgid "A swing, roll or skill pressed while your hero is busy is now kept for a moment and fires as soon as they can act, instead of being lost"
 msgstr "Un coup, une roulade ou une compétence pressés pendant que votre héros est occupé sont désormais gardés un instant et partent dès qu'il peut agir, au lieu d'être perdus"
 
@@ -3003,6 +3015,10 @@ msgstr "Les yeux d'un loup brillent quand il s'accroupit pour bondir, le crabe l
 #: assets/data/changelog.json
 msgid "A wolf's way shows in it as well as yours, and in the rain every drop wakes a small star"
 msgstr "Le chemin d'un loup s'y voit aussi bien que le vôtre et, sous la pluie, chaque goutte réveille une petite étoile"
+
+#: assets/data/changelog.json
+msgid "A worn path runs along the village's wall down to the reeds, out of the skeletons' sight"
+msgstr "Un sentier longe le mur du village jusqu'aux roseaux, hors de la vue des squelettes"
 
 #: assets/data/changelog.json
 msgid "AGAINST THE CLOCK: Pell's canary can't breathe the shafts' bad air for long. Once she's in your pack you have a minute to get her to Pell - the clock shows top right - or she flies back to the west gallery and you fetch her again"
@@ -3111,6 +3127,10 @@ msgstr "Une banque honnête"
 #: assets/data/changelog.json
 msgid "An empty lot sits between the lower houses. For sale? Soon."
 msgstr "Un terrain vide attend entre les maisons du bas. À vendre ? Bientôt."
+
+#: assets/data/changelog.json
+msgid "An errand you follow says where to go, with its arrow, also for what a foe carries or a shop sells, and how strong the foes are when they are well above you"
+msgstr "Une quête suivie dit où aller, avec sa flèche, même pour ce qu'un ennemi porte ou qu'un marchand vend, et le niveau des ennemis quand ils sont bien plus forts que vous"
 
 #: assets/data/changelog.json
 msgid "An inn bed names its price before it takes your gold: « A night here costs 10 gold », Sleep or Not tonight, and Esc keeps the gold"
@@ -3977,6 +3997,10 @@ msgid "E moves the talk on and Esc skips to the morning; with Reduce motion the 
 msgstr "E fait avancer la discussion et Échap passe directement au matin ; avec Réduire les animations, la caméra coupe et rien ne tremble"
 
 #: assets/data/changelog.json
+msgid "E reaches whoever stands at arm's length, and the people you walk up to wait for you instead of strolling off"
+msgstr "E atteint toute personne à portée de bras, et les gens que vous abordez vous attendent au lieu de s'éloigner"
+
+#: assets/data/changelog.json
 msgid "E reaches whoever you stand beside, on a corner too: before Sela's tent or next to Maren you could be touching them and nothing happened"
 msgstr "E atteint toute personne à côté de vous, même en diagonale : devant la tente de Sela ou près de Maren, on pouvait les toucher sans que rien ne se passe"
 
@@ -4655,6 +4679,10 @@ msgstr "Des lucioles clignotent sur l'herbe et dans les bois au crépuscule et l
 #: assets/data/changelog.json
 msgid "First Brew"
 msgstr "Premier breuvage"
+
+#: assets/data/changelog.json
+msgid "First Day"
+msgstr "Premier jour"
 
 #: assets/data/changelog.json
 msgid "First Impressions"
@@ -6631,6 +6659,10 @@ msgstr "Un coffre des Marais de Fange n'est pas un coffre. Bonne chance."
 #: assets/data/changelog.json
 msgid "One source of truth for what you look like: the world, the battle, the inventory doll, the HUD portrait and the stat sheet all wear the same outfit"
 msgstr "Une seule source de vérité pour votre apparence : le monde, le combat, le mannequin de l'inventaire, le portrait de l'interface et la fiche de caractéristiques portent tous la même tenue"
+
+#: assets/data/changelog.json
+msgid "One tap too many on the opening no longer types a letter into your hero's name"
+msgstr "Un appui de trop pendant l'ouverture n'écrit plus de lettre dans le nom de votre personnage"
 
 #: assets/data/changelog.json
 msgid "Only the deepest floor reached is kept, a day skipped costs nothing, and quench and masterwork have something to pay for again"
@@ -8983,6 +9015,10 @@ msgstr "Les combats durent plus longtemps sans être plus meurtriers, et l'avis 
 #: assets/data/changelog.json
 msgid "The first brew works at every stage: at Vex's stall while her house is ash, at her cauldron once it stands"
 msgstr "La première préparation fonctionne à chaque étape : à l'étal de Vex tant que sa maison est en cendres, à son chaudron une fois rebâtie"
+
+#: assets/data/changelog.json
+msgid "The first camp's chest holds a potion, for the day you need one"
+msgstr "Le coffre du premier camp contient une potion, pour le jour où il vous en faudra une"
 
 #: assets/data/changelog.json
 msgid "The first dream's voice is Morvax's now"
@@ -26125,6 +26161,10 @@ msgid "stun"
 msgstr "étourdissement"
 
 #: scripts/state/bearing.gd
+msgid "%s, level %d"
+msgstr "%s, niveau %d"
+
+#: scripts/state/bearing.gd
 msgid "%s: %s and %s"
 msgstr "%s : %s et %s"
 
@@ -26819,10 +26859,6 @@ msgstr "il y a %d min"
 #: scripts/state/slot_card.gd
 msgid "%s played"
 msgstr "%s de jeu"
-
-#: scripts/state/slot_card.gd
-msgid "%s, level %d"
-msgstr "%s, niveau %d"
 
 #: scripts/state/slot_card.gd
 msgid "1 hour ago"
