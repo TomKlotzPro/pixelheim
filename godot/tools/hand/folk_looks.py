@@ -2693,6 +2693,7 @@ WHO['pit_fore'] = alike('garrick', head=capped('garrick', PIT_CAP, (2, 2, 2)), s
                         props=WHO['garrick']['props'], rest=WHO['garrick']['rest'], held=WHO['garrick']['held'], **SHIFT)
 WHO['pit_tall'] = alike('wat', head=capped('wat', FLAT_CAP, (4, 4, 4)), rows=(9, 9), skin='brown', H=('jet', 3), A=('rust', 2), C=('ash', 2), X=('ash', 4), bare=.5,
                         props={'lamp': PIT_LAMP}, rest=HANGS, held=HELD_LAMP, **SHIFT)
+WHO['pit_tall']['head'][2][6:8] = R('HhHhhhhhjj. .hhhjhhjj..')   # his hair over his ears: before a dark cart they were two eyes
 WHO['pit_big'] = alike('brann', {'T': 'h'}, build='huge', head=capped('brann', PIT_CAP, (2, 1, 3)), skin='tan', H=('hair', 2), A=('khaki', 3), C=('umber', 2), X=('soot', 3), over=BRACES,
                        props={'pail': PAIL}, held={0: [('pail', 'r', 0)], 1: [('pail', 'r', 0)], 2: [('pail', 'l', 0)]}, **SHIFT)
 WHO['pit_lass'] = alike('ilka', {'4': 'f', '5': '.'}, build='lass', skin='tan', H=('soot', 3), A=('plaster', 3), C=('timber', 2), X=('red', 2), over=BRACES,
