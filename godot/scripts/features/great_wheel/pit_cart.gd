@@ -26,17 +26,22 @@ const WALKS := 20.0
 const CLEAR := Vector2(18, 20)
 ## How far the cart reaches up the rails from its foot.
 const DEEP := 8.0
+## How much softer its ore falls for each pixel the hero is off, in dB.
+const FAR_DB := -0.07
 ## No cart so many minutes before the shift comes up: it has the rails to itself.
 const LAST := 45
 
 var world: World
 ## "" (down below), "up", "tips" or "back": what the report's orecart= says.
 var doing := ""
+## Whether its wheels turn now, and are heard.
+var rolls := false
 var _miner := PitMiner.new("pit_tall", 1.0, false)
 var _tub: Sprite2D
 var _wait := FIRST
 var _side := Curve2D.new()
 var _went := 0.0
+var _emptied := 0
 var _dice := RandomNumberGenerator.new()
 
 
@@ -92,6 +97,7 @@ func _physics_process(delta: float) -> void:
 
 func _begin(what: String, load: int) -> void:
 	doing = what
+	rolls = false
 	set_physics_process(true)
 	visible = what != ""
 	_miner.appear(visible)
@@ -104,6 +110,9 @@ func _begin(what: String, load: int) -> void:
 
 
 func _load(load: int) -> void:
+	if doing == "tips" and load != _emptied and world.player != null:
+		Sound.play("cart_tips", true, 1.0, FAR_DB * world.player.global_position.distance_to(global_position))
+	_emptied = load
 	_tub.texture = WorldArt.texture(GreatWheel.FAMILY, LOADS[load])
 	_tub.offset = -WorldArt.foot(GreatWheel.FAMILY, LOADS[load])
 
@@ -114,6 +123,7 @@ func _roll(way: float, behind: Vector2, delta: float) -> bool:
 	var hero := world.player.global_position - (get_parent() as Node2D).global_position if world.player != null else Vector2.INF
 	var ahead := (hero.y - position.y) * way - (DEEP if way < 0.0 else 0.0)
 	var clear := absf(hero.x - RAIL) > CLEAR.x or ahead < -4.0 or ahead > CLEAR.y
+	rolls = clear
 	if clear:
 		position.y += way * PACE * delta
 	_miner.walk(position + behind, "down" if way > 0.0 else "up", delta)

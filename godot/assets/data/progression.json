@@ -154,7 +154,7 @@
       "brief": "Only what the five climbers left behind will open the mountain's gate.",
       "objective": {"kind": "relics", "items": ["tams_ladle", "black_ingot", "oskars_shield", "lianes_lantern"], "count": 4, "label": "Relics brought home"},
       "reward": {"gold": 0, "xp": 300},
-      "accepted": "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the five left behind will open it: Tam's ladle in Saltmere, the black iron at Blackiron, Oskar's shield at Greyhold and Liane's lantern on the Frostgate. Bring them home to me.",
+      "accepted": "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the others left behind will open it: Tam's ladle, the black iron, Oskar's shield, Liane's lantern. My letters know the way. Bring me all four.",
       "completed": "Tam, the iron, Oskar, Liane. All four, home. ...Sit with me a while, courier. You've carried everyone's words but mine."
     },
     {

@@ -818,6 +818,11 @@
       ["Leohpaz_IndustrialMining_SFX.zip", "Leohpaz_IndustrialMining_SFX/Rocks/Rock_Collapse_Large_1.wav", {"keep": 0.72}],
       ["Leohpaz_IndustrialMining_SFX.zip", "Leohpaz_IndustrialMining_SFX/Rocks/Rock_Collapse_Large_3.wav", {"keep": 1.175}]
     ],
+    "cart_tips": [
+      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_1.ogg", {"keep": 0.6, "db": -4}],
+      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_2.ogg", {"keep": 0.6, "db": -4}],
+      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Load_3.ogg", {"keep": 0.6, "db": -4}]
+    ],
     "quest_done": [
       ["Jingles_Fanfares_SFX_Pack.zip", "Jingles_Fanfares_SFX_Pack/Jingles_and_Fanfares/Quest/Quest_Clear.wav", {"keep": 3.435}]
     ],
@@ -910,6 +915,12 @@
     ],
     "amb_cinders": [
       ["Retro_Fire_SFX_1_WAV.zip", "03_Burn_2_Loop.wav", {"loop": 2.4, "lowpass": 3500, "db": -10}]
+    ],
+    "amb_wheel": [
+      ["Ambiences_Perspectives_SFX_Pack.zip", "Ambiences_SFX_Pack/Horror/Layers/creepy_2_creaks_layer.wav", {"loop": 5.6, "db": -1}]
+    ],
+    "amb_cart": [
+      ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/MiningCart/Cart_Moving_Loop.ogg", {"loop": 10.0, "db": -5}]
     ],
     "cave_drip": [
       ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/Water_Drops/Single_Drops_2.ogg", {"keep": 0.6}],

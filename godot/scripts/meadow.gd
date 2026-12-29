@@ -74,18 +74,26 @@ static func blank(size: Vector2i) -> Image:
 	return image
 
 
-## Treads the ground round each camp on `image` (its first texel cell -ring);
-## a night pack keeps none.
-static func tread_camps(image: Image, map_id: String, ring: int) -> void:
+## The cells trodden round each camp of a map, {cell: true}: a night pack
+## keeps none.
+static func camped(map_id: String) -> Dictionary:
+	var out := {}
 	for spawn: Dictionary in Bestiary.spawns_on(map_id):
 		if Packs.of_the_night(spawn):
 			continue
-		var home := Vector2i(int(spawn["x"]), int(spawn["y"]))
 		for y in range(-3, 4):
 			for x in range(-3, 4):
-				var at := home + Vector2i(x, y) + Vector2i.ONE * ring
-				if Vector2(x, y).length() <= CAMP_REACH and Rect2i(Vector2i.ZERO, image.get_size()).has_point(at):
-					image.set_pixelv(at, ink(CAMP))
+				if Vector2(x, y).length() <= CAMP_REACH:
+					out[Vector2i(int(spawn["x"]) + x, int(spawn["y"]) + y)] = true
+	return out
+
+
+## Treads that ground on `image` (its first texel cell -ring).
+static func tread_camps(image: Image, map_id: String, ring: int) -> void:
+	for cell: Vector2i in camped(map_id):
+		var at := cell + Vector2i.ONE * ring
+		if Rect2i(Vector2i.ZERO, image.get_size()).has_point(at):
+			image.set_pixelv(at, ink(CAMP))
 
 
 ## `image` eased over the cells beside each, FINE texels a cell.

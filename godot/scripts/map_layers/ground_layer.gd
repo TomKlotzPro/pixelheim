@@ -270,8 +270,11 @@ static func _detail_rows(view: MapView, i: int) -> void:
 		view.ember_layer.update_internals()
 
 
-## One small thing (GroundDetail's `tile`), on the layer of its kind.
+## One small thing (GroundDetail's `tile`), on the layer of its kind. Nothing
+## grows in a camp: a toadstool stood before a seated pirate.
 static func _small(view: MapView, cell: Vector2i, tile: Vector2i) -> void:
+	if view.clearing.has(cell) and GroundDetail.grows(tile):
+		return
 	GroundDetail.place(view.ember_layer if GroundDetail.glows(tile) else (view.growing_layer if GroundDetail.grows(tile) else view.detail_layer), cell, tile)
 
 

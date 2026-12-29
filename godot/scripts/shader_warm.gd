@@ -27,6 +27,8 @@ const AT_ONCE := 4
 const SLOW: Array[String] = ["ground", "ground_waters", "planks", "canopy", "region_tint"]
 ## Those a mesh wears, which the engine draws as it does a polygon.
 const ON_MESHES: Array[String] = ["northern_lights"]
+## Those motes wear.
+const ON_MOTES: Array[String] = ["drift"]
 ## An entry of the list that is one of the game's shaders, by its file.
 const SHADER := &"shader"
 ## The game's shaders, kept for the session: one let go is compiled again.
@@ -121,7 +123,8 @@ static func _made(entry: Array) -> CanvasItem:
 		kept.append(shader)
 	var material := ShaderMaterial.new()
 	material.shader = shader
-	var probe := _polygon() if String(entry[1]).get_file().get_basename() in ON_MESHES else _sprite()
+	var called := String(entry[1]).get_file().get_basename()
+	var probe := _polygon() if called in ON_MESHES else _particles() if called in ON_MOTES else _sprite()
 	probe.material = material
 	return probe
 

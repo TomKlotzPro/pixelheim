@@ -209,6 +209,11 @@ func test_the_fen_drawn() -> void:
 	for cell: Vector2i in laid["blocks"]:
 		assert_true(map.covered.has(cell), "%s blocked" % cell)
 	assert_false(laid["trees"].is_empty(), "trees drawn")
+	# A mangrove stood before the ghosts' fire.
+	for cell: Vector2i in laid["trees"]:
+		assert_false(Woods.hides(MireDressing.TREES_IN[laid["trees"][cell]], func(step: Vector2i) -> bool: return view.clearing.has(cell + step)), "%s hides no camp" % cell)
+	for cell: Vector2i in laid["trees"].keys() + laid["reeds"].keys():
+		assert_false(view.clearing.has(cell), "nothing grows in a camp at %s" % cell)
 	# The walks drawn as bridges (PIX-519): planks the way each runs,
 	# over the fen's water, on cells the hero still walks as before.
 	var look := view.look()

@@ -152,6 +152,8 @@ const MIST_RISE := 0.2
 const MIST_SINK := 0.75
 const MIST_LOW := 0.6
 const MIST_SEED := 526
+## _drift()'s, by how many pictures.
+static var _drifts := {}
 
 
 ## How far a bank has risen `share` of the way through its life: out of
@@ -185,8 +187,48 @@ static func over_view(amount: int, lifetime: float, direction: Vector2, spread: 
 	node.initial_velocity_max = speed.y
 	node.gravity = gravity
 	# Lit as what they drift by (what glows takes a material of its own).
-	node.material = Relief.material(Relief.PLAIN, false)
+	node.material = _drift(1)
 	return node
+
+
+## The material of what drifts by and has so many `pictures`, one for all.
+static func _drift(pictures: int) -> ShaderMaterial:
+	if not _drifts.has(pictures):
+		var made := ShaderMaterial.new()
+		made.shader = preload("res://shaders/drift.gdshader")
+		made.set_shader_parameter("pictures", float(pictures))
+		_drifts[pictures] = made
+	return _drifts[pictures]
+
+
+## `node`'s motes turn over as they drift, `turns` of them in a life at the
+## least and the most: `rows` draws its pictures one after the other, `high`
+## rows each (drawn()).
+static func tumble(node: CPUParticles2D, rows: Array[String], high: int, turns: Vector2) -> void:
+	@warning_ignore("integer_division")
+	var pictures := rows.size() / high
+	var strip: Array[String] = []
+	for y in high:
+		var row := ""
+		for at in pictures:
+			row += rows[at * high + y]
+		strip.append(row)
+	node.texture = drawn(strip)
+	node.material = _drift(pictures)
+	node.anim_offset_max = 1.0
+	node.anim_speed_min = turns.x
+	node.anim_speed_max = turns.y
+
+
+## A picture in white for its motes to colour, a character a pixel: X lit,
+## o in shade, a space none.
+static func drawn(rows: Array[String]) -> ImageTexture:
+	var image := Image.create(rows[0].length(), rows.size(), false, Image.FORMAT_RGBA8)
+	for y in rows.size():
+		for x in rows[y].length():
+			if rows[y][x] != " ":
+				image.set_pixel(x, y, Color.WHITE if rows[y][x] == "X" else Color(0.78, 0.76, 0.78))
+	return ImageTexture.create_from_image(image)
 
 
 ## A one-shot burst, all at once from a small circle, fired where needed.
@@ -205,7 +247,7 @@ static func burst(amount: int, lifetime: float, spread: float, speed: Vector2, g
 	node.initial_velocity_max = speed.y
 	node.gravity = gravity
 	# Lit as what they drift by (what glows takes a material of its own).
-	node.material = Relief.material(Relief.PLAIN, false)
+	node.material = _drift(1)
 	return node
 
 
@@ -240,37 +282,36 @@ static func make_fireflies() -> CPUParticles2D:
 	return node
 
 
-## Leaves drifting down through the woods, turning as they fall, in greens
+## A leaf turning over as it falls: its face, its edge, its underside in the
+## shade, its edge again, and its stem.
+const LEAF: Array[String] = [
+	"  XX", " XXX", " XX ", "o   ",
+	"  XX", " XX ", " X  ", "o   ",
+	"   X", "  X ", " o  ", "    ",
+	"    ", " XXo", "oooo", "    ",
+	"oo  ", "ooo ", " ooX", "    ",
+	"    ", "ooo ", " XXo", "    ",
+	"    ", "XXXo", "    ", "    ",
+	"  XX", "oXX ", "    ", "    ",
+]
+
+
+## Leaves drifting down through the woods, turning over as they fall, in greens
 ## and autumn browns.
 static func make_leaves() -> CPUParticles2D:
 	var node := over_view(26, 7.0, Vector2(0.4, 1.0), 30.0, Vector2(6, 14), Vector2(2, 3))
-	var leaf := Image.create(2, 2, false, Image.FORMAT_RGBA8)
-	leaf.set_pixel(0, 0, Color.WHITE)
-	leaf.set_pixel(1, 0, Color.WHITE)
-	leaf.set_pixel(1, 1, Color(0.8, 0.8, 0.8))
-	node.texture = ImageTexture.create_from_image(leaf)
+	tumble(node, LEAF, 4, Vector2(2.0, 3.6))
 	var hues := Gradient.new()
 	hues.set_color(0, Color(0.42, 0.62, 0.28))
 	hues.set_color(1, Color(0.78, 0.55, 0.22))
 	hues.add_point(0.5, Color(0.62, 0.68, 0.26))
 	node.color_initial_ramp = hues
-	node.angle_min = 0.0
-	node.angle_max = 360.0
-	node.angular_velocity_min = -90.0
-	node.angular_velocity_max = 90.0
 	return node
 
 
-## A petal, `open` to the eye or on its edge, in white for its particles to
-## colour.
-static func petal(open: bool) -> ImageTexture:
-	var rows := [" XX", "XX."] if open else ["X."]
-	var image := Image.create((rows[0] as String).length(), rows.size(), false, Image.FORMAT_RGBA8)
-	for y in rows.size():
-		for x in (rows[y] as String).length():
-			if rows[y][x] != " ":
-				image.set_pixel(x, y, Color.WHITE if rows[y][x] == "X" else Color(0.82, 0.78, 0.8))
-	return ImageTexture.create_from_image(image)
+## A petal or a flake of ash as it turns over: open to the eye, on its edge,
+## open the other way.
+const SCRAP: Array[String] = [" XX", "XXo", "   ", "XXo", "   ", " Xo", "XX ", "oXX", "   ", "oXX", " X ", " o "]
 
 
 ## Where a room's dust floats (PIX-315): over its floor, in map pixels - the

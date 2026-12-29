@@ -26,7 +26,7 @@ static func _plan_scatter(view: MapView) -> void:
 	if not view.data.is_walkable(view.arrival):
 		view.arrival = view.data.spawn
 	view.bare = _bare_cells(view)
-	view.clearing = CampsLayer.clearing(view.camps)
+	view.clearing = CampsLayer.clearing(view.camps).merged(Meadow.camped(view.data.id))
 	view.solid_scatter = _solid_scatter(view)
 	for cell: Vector2i in view.solid_scatter:
 		view.data.covered[cell] = true
