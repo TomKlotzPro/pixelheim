@@ -3,7 +3,8 @@
 # whole normalised to the levels the older sounds sit at. Writes WAVs the
 # game plays as they are (Godot compresses them on import):
 # - sfx/: the dodge, a named monster's roar, a bounty claimed, Teo's bell,
-#   a boss's way out opening where it fell (PIX-339), a crystal singing;
+#   a boss's way out opening where it fell (PIX-339), a crystal singing, a
+#   duck on the water;
 # - ambience/: one-shots for birds, crickets, town chatter and fire, a few
 #   variants each, the looping wind beds of the mountain's floors and the
 #   rain's (PIX-224), and thunder near, far and under a roof (PIX-491);
@@ -164,6 +165,26 @@ def crystal():
         t = i / FX_RATE
         out.append(min(1.0, t / 0.006) * min(1.0, (2.6 - t) / 0.3) * sum(loud * math.exp(-t / fades) * math.sin(2 * math.pi * base * ratio * t) for ratio, loud, fades in parts))
     return out
+
+
+def through(samples, middle, wide):
+    """`samples` heard through a hollow that rings at `middle` Hz, `wide` Hz across."""
+    r = math.exp(-math.pi * wide / FX_RATE)
+    out, last, before = [], 0.0, 0.0
+    for s in samples:
+        last, before = (1 - r) * s + 2 * r * math.cos(2 * math.pi * middle / FX_RATE) * last - r * r * before, last
+        out.append(last)
+    return out
+
+
+def duck():
+    """A duck on her water (Ducks), talking low to her young: two short quacks, the second under the first, a reed's buzz
+    through a bill."""
+    parts = []
+    for at, f, loud in [(0.0, 262, 1.0), (0.21, 236, 0.65)]:
+        reed = tone(0.15, "saw", f * 1.08, f * 0.9, loud, FX_RATE, attack=0.012, release=0.6)
+        parts += [(at, through(reed, 1050, 260), FX_RATE), (at, [0.5 * s for s in through(reed, 2200, 420)], FX_RATE)]
+    return mix(int(0.42 * FX_RATE), *parts)
 
 
 def stair_rise():
@@ -376,6 +397,7 @@ def main():
     write(os.path.join(AUDIO, "sfx", "bell.wav"), bell(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "stairRise.wav"), stair_rise(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "crystal.wav"), crystal(), FX_RATE, 2400)
+    write(os.path.join(AUDIO, "sfx", "duck.wav"), duck(), FX_RATE, 1500)
     makers = {"birds": (birds, 650), "crickets": (crickets, 420), "chatter": (chatter, 520), "fire": (fire, 760)}
     for name, extra in doc["ambienceExtras"].items():
         make, peak = makers[name]

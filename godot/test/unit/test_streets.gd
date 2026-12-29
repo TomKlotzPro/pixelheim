@@ -190,6 +190,11 @@ func test_the_stones_are_drawn_and_the_map_says_where_they_lie() -> void:
 	assert_eq(Streets.laid(yard, Vector2i(4, 1), {Vector2i(1, 0): true}, walked, false).get_pixel(1, 0).g8, 2, "the middle of their way most")
 	assert_eq([map.get_pixel(2, 0).r8, map.get_pixel(2, 0).g8, map.get_pixel(2, 0).b8], [look_of.call("cobbles"), 1, 0], "the street worn")
 	assert_eq(map.get_pixel(3, 0).r8, 0, "nothing laid past them")
+	# A wall's end by a way through it stands on the paving; along its side the
+	# paving breaks up, as by any open land.
+	var fort := MapData.load_by_id("greyhold")
+	var fort_map := Streets.laid(Streets.plan("greyhold", fort.grid, 0), fort.size, {}, {}, false, fort.grid)
+	assert_eq([fort_map.get_pixel(24, 17).g8, fort_map.get_pixel(24, 18).g8], [0, 1], "no lawn at the foot of a gate's wall")
 	var snowed := Streets.laid(yard, Vector2i(4, 1), {}, walked, true)
 	assert_eq([snowed.get_pixel(1, 0).b8, snowed.get_pixel(3, 0).b8], [2, 2], "snow in every joint under the snow, and past them")
 

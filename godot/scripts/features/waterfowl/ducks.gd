@@ -23,6 +23,12 @@ const LEEWAY := 5.0
 const STOPS := Vector2(3.0, 9.0)
 const DIPS := 2
 
+## How many seconds in a hundred of those she talks to them, low; how far off
+## the hero hears it, in pixels, and how much softer there.
+const TALKS := 7
+const EARSHOT := 130.0
+const FAR_DB := -16.0
+
 ## The open water that is theirs, in pixels.
 var water := Rect2()
 var birds: Array[Fowl] = []
@@ -113,6 +119,9 @@ func _rest(delta: float) -> void:
 	_second = 1.0
 	for bird in birds:
 		bird.play("dip" if _dice.randi() % 10 < DIPS else "idle")
+	if _dice.randi() % 100 < TALKS and birds[0].hero_within(EARSHOT):
+		var far := birds[0].global_position.distance_to(birds[0].hero.global_position) / EARSHOT
+		Sound.play("duck", false, _dice.randf_range(0.92, 1.08), FAR_DB * far)
 
 
 ## The corner of their water furthest from someone standing `at`.
