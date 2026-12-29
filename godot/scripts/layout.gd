@@ -338,6 +338,23 @@ static func words_width(label: Label) -> float:
 	return font.get_string_size(label.tr(label.text), HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
 
 
+## How wide `words` stand on `label`: one line as wide as they are up to
+## `room`; past it, on as few lines as that width takes and no wider than
+## those need, so no plate hangs empty past its words and none of them is
+## left alone on the last line.
+static func even_width(label: Label, words: String, room: float) -> float:
+	var font := label.get_theme_font("font")
+	var px := label.get_theme_font_size("font_size")
+	var takes := func(width: float) -> Vector2:
+		return font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, width, px)
+	var width := ceilf(takes.call(-1.0).x) + 2
+	if width > room:
+		width = ceilf(width / ceilf(width / room))
+		while width < room and takes.call(width).y > takes.call(room).y:
+			width = minf(width + 8, room)
+	return width
+
+
 ## A row of buttons that flows onto a second line when the words are long
 ## (French), instead of widening its panel.
 static func flow(separation := 10) -> HFlowContainer:

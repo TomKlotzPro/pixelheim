@@ -1349,7 +1349,7 @@ msgid "Medal of the Empty Satchel"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Medal of the Full Bestiary"
+msgid "Medal of the Full Codex"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -19817,7 +19817,7 @@ msgid "Marsh reeds brought"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Meet every kind in the bestiary."
+msgid "Meet every kind in the codex."
 msgstr ""
 
 #: assets/data/progression.json

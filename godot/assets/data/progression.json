@@ -1742,7 +1742,7 @@
     },
     {"id": "all_masteries", "name": "Slayer of All Kinds", "line": "Reach Slayer III against every family.", "kind": "masteries", "itemId": "medal_slayer"},
     {"id": "full_set", "name": "Dressed for It", "line": "Wear a whole armour set at once.", "kind": "set", "itemId": "medal_dressed"},
-    {"id": "bestiary", "name": "Seen Them All", "line": "Meet every kind in the bestiary.", "kind": "bestiary", "itemId": "medal_seen_all"},
+    {"id": "bestiary", "name": "Seen Them All", "line": "Meet every kind in the codex.", "kind": "bestiary", "itemId": "medal_seen_all"},
     {"id": "all_letters", "name": "Every Letter Delivered", "line": "Deliver all five of Maren's letters.", "kind": "letters", "itemId": "medal_letters"},
     {"id": "full_house", "name": "A Full House", "line": "Bring every settler home to Pixelheim.", "kind": "settlers", "itemId": "medal_full_house"},
     {
