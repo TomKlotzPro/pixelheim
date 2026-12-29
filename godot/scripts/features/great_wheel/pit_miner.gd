@@ -9,7 +9,7 @@ const HALO := 10
 const GLOW := 0.28
 const REACH := 44.0
 ## How dark they are in the mouth of the mine and in a lit door.
-const IN_ROCK := Color(0.12, 0.09, 0.14)
+const IN_ROCK := Color(0.3, 0.2, 0.32)
 const IN_DOOR := Color(0.42, 0.26, 0.2)
 
 ## How far they are along the way, under 0 before they are out, and how far to

@@ -105,6 +105,7 @@ func _begin(what: String, load: int) -> void:
 	if what == "up":
 		position.y = MOUTH
 		_miner.position = position + ROUND[0]
+		_shade(ROUND[0])
 		for one: Node2D in [self, _miner]:
 			one.reset_physics_interpolation()
 
@@ -127,7 +128,12 @@ func _roll(way: float, behind: Vector2, delta: float) -> bool:
 	if clear:
 		position.y += way * PACE * delta
 	_miner.walk(position + behind, "down" if way > 0.0 else "up", delta)
+	_shade(behind)
+	return clear
+
+
+## Both in the dark of the mine until they are out of its mouth.
+func _shade(behind: Vector2) -> void:
 	var out := (position.y - MOUTH) / SILL
 	_tub.self_modulate = PitMiner.IN_ROCK.lerp(Color.WHITE, snappedf(clampf(out, 0.0, 1.0), 0.25))
 	_miner.shade(PitMiner.IN_ROCK, out + behind.y / SILL)
-	return clear
