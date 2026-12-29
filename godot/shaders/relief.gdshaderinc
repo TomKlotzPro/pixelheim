@@ -451,8 +451,14 @@ const vec3 LAMP_EMBER = vec3(1.2, 0.97, 0.85);
 // how white in every channel a ground is that takes it; and the brightest, the
 // desktop's wide glow adding the rest there (over it, whoever stood by the
 // lamp was in a fog).
-const vec2 LAMP_ON_SNOW = vec2(0.8, 2.6);
+const vec2 LAMP_ON_SNOW = vec2(0.8, 2.4);
 const vec2 LAMP_SNOW = vec2(0.6, 0.8);
+// (Its hollows are snow too, bluer than any stone: past how blue, and how far
+// that makes up for the white they lack.)
+const vec2 LAMP_SNOW_BLUE = vec2(0.12, 2.2);
+// Snow throws a light far back: its pool sinks slower there, or its outer
+// tones lay on the blue like bare earth.
+const float LAMP_SNOW_THROWS = 0.6;
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 const float LAMP_SNOW_MOST = 0.86;
 #else
@@ -547,9 +553,11 @@ void light() {
 			float share = light_pool((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy, reach, floor(pool_at)) * burn;
 			vec3 ember = glass.r > glass.b * 1.25 ? mix(LAMP_EMBER, vec3(1.0), share) : vec3(1.0);
 			vec3 lit = own_land * flame * ember * min(shade, 1.3);
-			float snow = smoothstep(LAMP_SNOW.x, LAMP_SNOW.y, min(own_land.r, own_land.b));
+			float blue = own_land.r > 0.45 ? max(own_land.b - own_land.r - LAMP_SNOW_BLUE.x, 0.0) * LAMP_SNOW_BLUE.y : 0.0;
+			float snow = smoothstep(LAMP_SNOW.x, LAMP_SNOW.y, min(own_land.r + blue, own_land.b));
 			lit = mix(lit, own_land * pow(glass, vec3(mix(LAMP_ON_SNOW.y, LAMP_ON_SNOW.x, share))), snow);
 			lit *= min(1.0, mix(LAMP_MOST, LAMP_SNOW_MOST, snow) / max(max(lit.r, max(lit.g, lit.b)), 0.01));
+			share = mix(share, pow(share, LAMP_SNOW_THROWS), snow);
 			if (flat_here > 1.5) {
 				// On open water its pool is faint, and the lamp itself lies on it.
 				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at), flat_here - 2.0) : -1.0;
