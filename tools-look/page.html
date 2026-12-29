@@ -416,9 +416,9 @@ function alive() {
 // engine's own, no more and no less. This resolves once they are made, or
 // can't be, or after QUIET_S without one more: the game makes what it lacks.
 const QUIET_S = 60;
-// So many at a time, the longest first: with them all at once the page, its
-// picture and its progress stand still.
-const AT_ONCE = 8;
+// So many at a time, the longest first, and some of the computer's threads
+// left alone: with none left the browser can't draw the page meanwhile.
+const AT_ONCE = Math.min(8, Math.max(3, navigator.hardwareConcurrency - 2));
 const shaders = new Promise((over) => {
 	const gl = navigator.userAgentData && ['macOS', 'Windows'].includes(navigator.userAgentData.platform) && document.createElement('canvas').getContext('webgl2');
 	const ahead = gl && gl.getExtension('KHR_parallel_shader_compile');
@@ -435,28 +435,44 @@ const shaders = new Promise((over) => {
 		const waiting = programs.map((cuts) => cuts.map(source)).sort((one, other) => one[1].length - other[1].length);
 		const begin = (sources) => {
 			const program = gl.createProgram();
-			sources.forEach((text, at) => {
+			const halves = sources.map((text, at) => {
 				const shader = gl.createShader(at === 0 ? gl.VERTEX_SHADER : gl.FRAGMENT_SHADER);
 				gl.shaderSource(shader, text);
 				gl.compileShader(shader);
 				gl.attachShader(program, shader);
+				return shader;
 			});
-			gl.linkProgram(program);
-			return program;
+			return {program, halves, longest: waiting.length === programs.length - 1, began: performance.now(), read: 0};
+		};
+		// Whether `one` is done, taken a step further if it can be: linked before
+		// its halves are read, the whole browser would wait for them.
+		const done = (one) => {
+			if (one.read === 0) {
+				if (one.halves.every((shader) => gl.getShaderParameter(shader, ahead.COMPLETION_STATUS_KHR))) {
+					gl.linkProgram(one.program);
+					one.read = performance.now();
+				}
+				return false;
+			}
+			if (!gl.getProgramParameter(one.program, ahead.COMPLETION_STATUS_KHR)) {
+				return false;
+			}
+			// Asked how it went, the browser puts it by.
+			gl.getProgramParameter(one.program, gl.LINK_STATUS);
+			gl.deleteProgram(one.program);
+			clearTimeout(quiet);
+			quiet = setTimeout(over, QUIET_S * 1000);
+			// The longest made in less time than it took to read: it was kept
+			// from an earlier launch, and so are the others. The game takes them
+			// as quickly by itself.
+			if (one.longest && performance.now() - one.read < one.read - one.began) {
+				waiting.length = 0;
+			}
+			return true;
 		};
 		let building = [];
 		(function look() {
-			building = building.filter((program) => {
-				if (!gl.getProgramParameter(program, ahead.COMPLETION_STATUS_KHR)) {
-					return true;
-				}
-				// Asked how it went, the browser puts it by.
-				gl.getProgramParameter(program, gl.LINK_STATUS);
-				gl.deleteProgram(program);
-				clearTimeout(quiet);
-				quiet = setTimeout(over, QUIET_S * 1000);
-				return false;
-			});
+			building = building.filter((one) => !done(one));
 			while (building.length < AT_ONCE && waiting.length > 0) {
 				building.push(begin(waiting.pop()));
 			}
