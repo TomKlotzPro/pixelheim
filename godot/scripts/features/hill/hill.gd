@@ -38,7 +38,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 			view.solid_scatter.erase(cell)
 			view.bare[cell] = true
 			view.patches.erase(cell)
-		view.set_meta("hill", true))
+		view.set_meta("hill", stood))
 
 
 ## Every cell the knoll lies on.

@@ -57,7 +57,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py`; the name, `name.py` | `title/` | `TitlePicture`, `TitleScreen` |
 | flames | `tools/fire.py` | `fire/` | `FireArt` |
 
-The menus' pictures (as `book_art.py`) are in `ui.md`.
+The menus' pictures (`book_art.py`) are in `ui.md`.
 
 ## A thing: a barrel, a stall, a lamp
 
