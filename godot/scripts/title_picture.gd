@@ -202,7 +202,8 @@ static func _at(place: Array) -> Vector2:
 
 
 func _process(delta: float) -> void:
-	if GameState.settings.reduce_motion:
+	# Behind the loading picture, its own first second, it stands still.
+	if GameState.settings.reduce_motion or ShaderWarm.warming:
 		return
 	# A long first frame (a shader's first compile on the web) moves it on a
 	# step: its first second is still the loading picture's.
