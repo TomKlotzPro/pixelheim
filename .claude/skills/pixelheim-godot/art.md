@@ -143,9 +143,9 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 ## A beast, a foe, a great foe
 
-1. Draw it in its script, and run that with its name. A foe on two legs has a person's three rows. A beast, a great foe and a named one have two, towards us and away, both going right.
+1. Draw it in its script, and run that with its name. A foe on two legs has a person's three rows. A beast, a great foe and a named one have two, towards us and away, both going right. One that camps has `sit` and `lie` after all the rest (`test_those_that_camp_sit_and_lie`).
 2. A line in `Figures.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it. Nor do a pack's other looks, once drawn: `<sheet>_second` is worn by every other one of the kind, `<sheet>_leader` by an elite (`Figures.coats`).
-3. How near it stands and bites is `reach.stands` in `combat.json`, a rule and not a measure of its picture: `test_combat_feel` holds that a bigger drawing changes no fight.
+3. How near it stands and bites is `reach.stands` in `combat.json`: a bigger drawing changes no fight (`test_combat_feel`).
 4. Its plate for the bestiary (`tools/beasts/`), then `hud_art.py`, where `FACES` says where its face is. A trick's callout is in `PARTS` of `codex_art.py`.
 
 - The rules' times win over the painter's (`FigureArt.SECONDS`). `windup` is held on its last frame while the blow is told, and `attack` plays as it lands: draw its reach out on the first frame. A named one's four show the sweep, the landing, its weight held there (`FALLS`), and it rises.
