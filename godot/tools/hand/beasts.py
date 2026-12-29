@@ -493,10 +493,10 @@ def scar(x, y):
 
 
 # One of a pack leads it: an ear torn, an eye lost, and in its jaws what it had off the last courier.
-LEADER = marked(WOLF, calm=[(3, 0, ' '), (2, 1, '4 '), (2, 2, '4 2'), *scar(4, 7), (8, 12, 'bBbbgb'), (8, 13, 'BbbBbb'), (9, 14, 'Bbb.b'), (10, 15, 'b')],
+LEADER = marked(dict(WOLF, scrap=('bBbbg.\nBbbBbb\n.Bbb.b', (2, 0))), calm=[(3, 0, ' '), (2, 1, '4 '), (2, 2, '4 2'), *scar(4, 7), (8, 12, 'bBbbgb'), (8, 13, 'BbbBbb'), (9, 14, 'Bbb.b'), (10, 15, 'b')],
                 snarl=[(0, 0, '3 '), (0, 1, '4 '), *scar(3, 6)], bite=[(0, 0, '3 '), (0, 1, '4 '), *scar(3, 6)],
                 back=[(3, 0, ' '), (2, 1, '2 '), (2, 2, '2 1')],
-                curl=[(11, 0, '  '), (11, 1, ' 4'), (11, 5, 's'), (10, 7, 's'), (10, 8, 's'), (2, 9, 'bBbg'), (2, 10, 'BbBb')])
+                curl=[(11, 0, '  '), (11, 1, ' 4'), (11, 5, 's'), (10, 7, 's'), (10, 8, 's')])
 # The second coat: a dark one, its far ear lying down.
 LOPPED = marked(WOLF, calm=[(8, 0, ' '), (7, 1, '  '), (7, 2, '   3'), (7, 3, '3322')], back=[(8, 0, ' '), (8, 1, '  '), (7, 2, '  2'), (7, 3, '2221')], curl=[(11, 0, ' '), (11, 1, '  '), (10, 2, '   '), (9, 3, '4443')])
 
@@ -580,6 +580,9 @@ def curled(s, row, i, tones, heads):
     s.form(s.blob(X(-7), Y(5), 5, 4.4), ramp, tones, cuts)
     s.map(X(4) - ax, Y(1) - ay, face, key, 2)
     tail((-11, 3.6, 1.6), (-8, 1.6, 2.2), (0, .8, 1.9), (6, .8, 1.9), (9.4, 1.8, 1.4))
+    if 'scrap' in heads:  # kept under its chin
+        cloth, (ax, ay) = heads['scrap']
+        s.map(X(0) - ax, Y(3) - ay, cloth, key, 1)
 
 
 def wolf(row, act, i, ramp='pelt', heads=WOLF):
