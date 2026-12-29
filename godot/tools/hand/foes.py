@@ -346,23 +346,33 @@ class Foe:
         def right():
             j = elbow(R, hand, self.arm, {FRONT: 1, SIDE: -1, BACK: -1}[f] * (1 if hand[1] > R[1] - 2 else -1))
             self.arms(R, j, hand, True)
-            self.held(*hand, p.turn, p)
+            if not p.down:
+                self.held(*hand, p.turn, p)
             self.fistat(*hand, True)
 
         def left():
             j = elbow(L, off, self.arm, {FRONT: -1, SIDE: -1, BACK: 1}[f] * (1 if off[1] > L[1] - 2 else -1))
             self.arms(L, j, off, False)
-            self.second(*off, p.offturn, p)
+            if not p.put:
+                self.second(*off, p.offturn, p)
             self.fistat(*off, False)
 
         self.under(f, p)
+        if p.down:
+            self.held(*p.down, p)
+        if p.put:
+            self.second(*p.put, p)
         if offlevel == 0:
             left()
         if p.level == 0:
             right()
-        self.legs(f, p, hip)
+        ahead = p.knees and f != BACK         # seated, its knees stand before its coat
+        if not ahead:
+            self.legs(f, p, hip)
         self.trunk(f, p, hip)
         self.mid(f, p)
+        if ahead:
+            self.legs(f, p, hip)
         if offlevel == 1:
             left()
         if p.level == 1:
@@ -398,7 +408,7 @@ class Foe:
             else:
                 a = (hip[0] + side * self.stance * .9, hip[1])
                 b = (side * self.stance + p.feet[k][0], p.feet[k][1])
-            j = elbow(a, (b[0], b[1] - 1), self.leg * .5, -1 if f == SIDE else side * .4)
+            j = p.knees[k] if p.knees else elbow(a, (b[0], b[1] - 1), self.leg * .5, -1 if f == SIDE else side * .4)
             self.limb([a, j, (b[0], b[1] - 1)], self.legw, (self.trousers[0], self.trousers[1] - (f == SIDE and k)))
             self.foot(f, b[0], b[1], k == 0)
 
@@ -453,7 +463,7 @@ class Foe:
         if self.chin and f == FRONT:
             level = offlevel = 1
         return SimpleNamespace(hip=(0, 0), chest=(0, 0), head=(0, 0), feet=((0, 0), (0, 0)), hand=(x, y), off=off, turn=turn, offturn=-60,
-                               level=level, offlevel=offlevel, face='', arc=None, dash=0, hit=0, pull=0, loose=0, free=0, short=1, anim=anim, i=i)
+                               level=level, offlevel=offlevel, face='', arc=None, dash=0, hit=0, pull=0, loose=0, free=0, short=1, knees=None, down=None, put=None, anim=anim, i=i)
 
     rest_off = {FRONT: (1., .75), SIDE: (.35, .8), BACK: (-1., .75)}
 
@@ -529,6 +539,25 @@ class Foe:
             p.chest = (p.chest[0] - (f == SIDE), 1)
             p.head = (p.head[0] - (f == SIDE), 1)
 
+    def sit(self, f, p, i):
+        """On the ground, its back a little round, a slow breath: knees up from the side, legs crossed from before and behind.
+        What each does there is its own (`rests`)."""
+        b = [0, 0, 1, 1][i]
+        p.hip = (-3 * (f == SIDE), self.leg - 3)
+        p.chest, p.head = (f == SIDE, b), (f == SIDE, 1)
+        if f == SIDE:
+            p.feet, p.knees = ((4, 0), (7.5, 0)), ((1.8, -6.6), (4.2, -7))
+            p.hand, p.off, p.level, p.offlevel = (.62, .6), (.9, .55), 2, 0
+        else:
+            k = 1 if f == FRONT else -1
+            p.feet, p.knees = (((self.stance + 1.6) * k, 0), (-(self.stance + 2) * k, 1)), ((-7 * k, -2.6), (7 * k, -2.6))
+            p.hand, p.off = (-.8 * k, 1), (.8 * k, 1)
+            p.level = p.offlevel = 2 if f == FRONT else 0
+        self.rests(f, p, i)
+
+    def rests(self, f, p, i):
+        """Its own small thing to do by a fire."""
+
     def frame(self, f, anim, i):
         if anim == 'death' and i > 1:
             return self.fallen(i)
@@ -566,8 +595,8 @@ class Foe:
         self.fistat(12.5 * s, -1, True)
         if f != BACK:
             self.laidhead(f, s, i)
-        back = [(-11, -1), (-12, -4), (-9, -8), (-4, -10 - i), (2, -9.6 - i), (6, -8 - i), (7.5, -4), (6, 0), (0, 1), (-7, .5)]
-        knees = [(-12, -1), (-12.4, -4), (-9, -7.5), (-5, -9.6 - i), (0, -9 - i), (4, -8 - i), (6.4, -5.6), (6, -2), (3, -1), (0, 1), (-4, 1), (-7, 0)]
+        back = [(-11, -1), (-12, -4), (-9, -8), (-5, -9.8 - i), (2, -9.8 - i), (6, -8 - i), (7.5, -4), (6, 0), (2, .8), (-6, .8)]
+        knees = [(-12, -1), (-12.4, -4), (-9, -7.6), (-6.4, -9.4 - i), (-2.6, -9.4 - i), (4, -8 - i), (6.4, -5.6), (6, -2), (3, -1), (0, 1), (-4, 1), (-7, 0)]
         self.cover(s, back if f == BACK else knees, [[(4, -8 - i), (2, -3)]] if f == BACK else [[(-4, -8 - i), (-1, -4), (-1, 0)], [(3, -7 - i), (4, -3)]])
         if f == BACK:
             self.laidhead(f, s, i)

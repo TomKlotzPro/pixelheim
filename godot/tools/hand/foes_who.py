@@ -309,7 +309,8 @@ class Goblin(Foe):
         part.c[self.ground - 2, ::3] = -1
 
     def dozing(self, f):
-        return [self.faces.get(f, {}).get('sleep', {}).get(j, r) for j, r in enumerate(self.heads[f])]
+        faces = self.faces.get(f, {})
+        return [faces.get('sleep', faces.get('shut', {})).get(j, r) for j, r in enumerate(self.heads[f])]
 
     def laidhead(self, f, s, i):
         super().laidhead(f, s, i)
@@ -321,7 +322,7 @@ class Goblin(Foe):
 
 class Digger(Goblin):
     """Up from the wrong tunnel, hooded against the day. The lamp on his brow went out long ago; he never needed it."""
-    camps = ()
+    cloth = ('soot', 2)
     fps = {'walk': 11}
     heads, faces, coat, lobe = HOOD, HOOD_FACES, SOOT, -.6
     gear = staticmethod(pick)
@@ -341,15 +342,33 @@ class Digger(Goblin):
             return dict(super().pose(f, anim, i), way=((.94, -.3, 0), (.84, -.54, 0), (.8, -.56, 0))[i] if f == SIDE else ((.5, -.3, .8), (.5, -.62, .6), (.5, -.62, .6))[i])
         if anim == 'hurt':
             return dict(super().pose(f, anim, i), way=(-.5, .8, .4))
+        if anim == 'sit':  # both hands on his pick, and his head sinks towards them
+            nod = (0, .04, .12, .06)[i]
+            return dict(super().pose(f, anim, i), lean=.42 + nod, nod=-.1 - nod, face='shut' if i == 2 else '', bend=(-.6, -1.2, 1),
+                        hands=((5.4, 9, 5.4), (5.6, 7, 4.2)), lost=((5.6, 5.4, 5.2), (-.06, .99, .16)))
         return dict(super().pose(f, anim, i), **({'way': (-.5, .8, .4)} if i < 2 else {'lost': (((13, 9, -3), (-.24, -.97, 0)), ((14.6, 7.6, -3), (.2, -.98, 0)))[i - 2]}))
+
+
+    def beside(self, f, s):
+        """His hood is pillow enough."""
+
+    def laidhead(self, f, s, i):
+        Foe.laidhead(self, f, s, i)
+
+    def sewn(self, part, m, s):
+        """A sack that held coal."""
+
+    def atop(self, f, s, i):
+        self.tool(8 * s, 1, 184 if s > 0 else -4, [('line', -4, 11, 0, 1, 'blackstraw', 3), ('poly', [(8, -4), (10, -2), (11, 0), (10, 1.6), (8.4, 3), (9.4, 0)], 'stone', 3)])
+        self.fistat(9 * s, 0, True)
 
 
 class Spear(Goblin):
     """The pot came off somebody's fire, the rag off somebody. Two eyes under a rim, and a yard of old iron before them."""
     cell, ground = 64, 54
-    camps = ()
     fps = {'walk': 13}
     lobe = -1.4
+    cloth = ('soil', 2)
 
     def gear(self, clay, at, way):
         spear(clay, at, way, *self.shaft)
@@ -376,11 +395,21 @@ class Spear(Goblin):
                         feet=((-3.6, 0), (3, 0)), face='roar' if i < 2 else '', ears='down')
         if anim == 'hurt':
             return dict(super().pose(f, anim, i), way=(-.4, .85, .4))
+        if anim == 'sit':  # the shaft against his shoulder; he hears something, and it was nothing
+            return dict(super().pose(f, anim, i), look=(0, 0, .3, .3)[i], hands=((3, 7.4, 5), (7.6, 5.4, -3.6)), lost=((2.6, 8, 5.4), (-.1, .98, .12)))
         return dict(super().pose(f, anim, i), **({'way': (-.4, .85, .4)} if i < 2 else {'lost': (((17, 14, -3), (.2, -.98, 0)), ((18, 12.6, -3), (.1, -.99, 0)))[i - 2]}))
 
     def frame(self, f, anim, i):
-        self.heads, self.faces = (BARE, BARE_FACES) if anim == 'death' and i > 1 else (POT, POT_FACES)
+        self.heads, self.faces = (BARE, BARE_FACES) if anim == 'death' and i > 1 or anim == 'lie' else (POT, POT_FACES)
         return super().frame(f, anim, i)
+
+    def beside(self, f, s):
+        """His pot is off for the night."""
+        self.paste(ROLLED, 16 * s, -4, flip=s > 0)
+
+    def atop(self, f, s, i):
+        self.tool(8 * s, 1, 183 if s > 0 else -3, [('line', -8, 11, 0, 1, 'blackstraw', 3), ('poly', [(11, -2), (13, -2), (16.4, 0), (13, 2), (11, 2)], 'stone', 4), ('line', 9.6, 10, 1, 2, 'wine', 2)])
+        self.fistat(8 * s, 0, True)
 
     def wind(self, cel, f, i):
         """Two streaks beside the thrust."""
@@ -400,6 +429,7 @@ class Skeleton(Foe):
     stance, wide, arm = 2, 3.5, 3.4
     legw = armw = 1
     trousers = sleeve = fore = fist = ('ivory', 3)
+    camps, cloth = ('sit', 'lie'), ('ash', 2)
     gait = dict(stride=4, lift=3, bob=1, hop=1, sway=1, lean=0, swing=3)
     fps = {'walk': 9}
     blow, reach = 'overhead', 13
@@ -490,7 +520,7 @@ class Skeleton(Foe):
             gap = 1 + (p.i % 3 == 1)
         if p.face == 'roar' or p.anim in ('hurt', 'death'):
             gap = 3
-        if p.anim == 'idle' and p.i == 2:
+        if p.anim in ('idle', 'sit') and p.i == 2:
             gap = 2
         jaw = '..1212..\n..2221..' if f == FRONT else '....1212.\n...22221.' if f == SIDE else None
         if jaw:
@@ -498,6 +528,41 @@ class Skeleton(Foe):
             self.paste(['..kkkk..' if f == FRONT else '....kkkk.'] * (gap - 1) + j, x, y)
             y -= 1 + gap
         super().head(f, p, x, y)
+
+
+    def rests(self, f, p, i):
+        """Its hands to a fire that can't warm it; it turns them all the same."""
+        turn = (.12, 0, -.12, 0)[i]
+        if f == SIDE:
+            p.hand, p.off = (1.05, .3 + turn), (1.12, .3 - turn)
+            p.down, p.put = (-5, 0, 176), (-7, -3, 0)
+        else:
+            k = 1 if f == FRONT else -1
+            p.hand, p.off = (-1.05 * k, .5 + turn), (1.05 * k, .5 - turn)
+            p.down, p.put = (-7 * k, 0, 90 + 82 * k), (8 * k, -3, 0)
+
+    def dozing(self, f):
+        jaw = {FRONT: ['..1212..', '..2221..'], SIDE: ['....1212.', '...22221.'], BACK: []}[f]
+        return super().dozing(f) + jaw
+
+    def beside(self, f, s):
+        shield(self, 12 * s, -4, 5, 4.6, 'stone', 'H....\nHh...\nh....\n...Hh\n..Hhh')
+
+    def soles(self, f, s):
+        self.paste('33\n.4\n44', -12 * s, -3, flip=s > 0)
+        self.paste('34.\n.44\n334', -13 * s, -1, flip=s > 0)
+
+    def sewn(self, part, m, s):
+        """A shroud, or a sail once; three ribs look out of it."""
+        x, y = self.px(1.5 * s, -5.5)
+        n = self.cell
+        hole = m & ellipse(n, n, x, y, 3, 2.4)
+        part.fill(hole, 'ink', 1)
+        part.fill(hole & (np.mgrid[0:n, 0:n][1] % 2 == 0), 'ivory', 3)
+
+    def atop(self, f, s, i):
+        self.held(11 * s, 1, 184 if s > 0 else -4, self.p)
+        self.fistat(11 * s, 0, True)
 
 
 def shield(foe, x, y, wide, tall, ramp='timber', worn=''):
@@ -720,6 +785,7 @@ class Pirate(Foe):
     key = {**{c: C('madder', t) for t, c in enumerate('XxrRP')}, **{c: C('soot', t) for t, c in enumerate('ABC')}}
     gait = dict(stride=4, lift=3, bob=1, hop=1, sway=2, lean=0, swing=3)
     fps = {'walk': 9}
+    camps, cloth = ('sit', 'lie'), ('cinders', 3)
     blow, reach = 'slash', 13
     heads = {FRONT: rows('''...RRrr...
                             .RRRrrrrx.
@@ -802,11 +868,34 @@ class Pirate(Foe):
         p.head = ((-1, 0, 1, 0)[i], 0)
         p.feet = ((0, -(i % 2)), (0, 0))
 
+    def rests(self, f, p, i):
+        """Back on one hand, a leg out; the boot at the end of it keeps the time of a tune."""
+        p.face = 'whistle' if i in (1, 2) else ''
+        tap = i % 2
+        if f == SIDE:
+            p.chest, p.head = (-1, 0), (0, 0)
+            p.feet, p.knees = ((4, 0), (9.5, -tap)), ((1.6, -6.6), (4.6, -4.4))
+            p.off, p.down = (-.7, 1.35), (-6, 1, 176)
+        else:
+            k = 1 if f == FRONT else -1
+            p.feet, p.knees = ((-1.6 * k, k), (3.4 * k, 1.6 * k - tap)), ((-4.4 * k, -5.4), (5 * k, -3.4))
+            p.off, p.offlevel, p.down = (1.35 * k, 1.35), 0, (-8 * k, -1, 200 if f == FRONT else -20)
+
     def foot(self, f, x, y, near):
         if f == SIDE:
             self.paste('dd..\nddc.\ncccb', x + .5, y, by=-(not near))
         else:
             self.paste('ddc\ndcc\nccb', x, y)
+
+    def atop(self, f, s, i):
+        self.held(12 * s, 1, 184 if s > 0 else -4, self.p)
+        self.fistat(12 * s, 0, True)
+
+    def sewn(self, part, m, s):
+        """A piece of a sail, two stripes left on it."""
+        for x in (-7, 0):
+            a, b = self.px(x * s, 1), self.px((x + 2.5) * s, -12)
+            part.shade(m & stroke(self.cell, [a, b], 2), -1)
 
     def held(self, x, y, turn, p):
         cutlass(self, x, y, turn, 12)
@@ -848,6 +937,7 @@ class Gunner(Pirate):
     gait = dict(stride=4, lift=2, bob=1, sway=1, lean=0, swing=1)
     fps = {'walk': 9}
     blow, both, reach = 'aim', 6, 14
+    cloth = ('stone', 1)
     tweak = {(FRONT, 0): dict(hand=(-.6, .75), turn=-38), (FRONT, 1): dict(hand=(-.12, .55)), (FRONT, 2): dict(hand=(-.12, .4)),
              (FRONT, 3): dict(hand=(-.5, .55), turn=-30), (FRONT, 4): dict(hand=(-.6, .75), turn=-25)}
     carry = {FRONT: (-.7, .8, 14, 2), SIDE: (.05, .75, 22, 2), BACK: (.95, .35, 62, 0)}
@@ -981,6 +1071,25 @@ class Gunner(Pirate):
 
     mid = Foe.mid
 
+    def rests(self, f, p, i):
+        """His piece over his knee, one eye along the barrel; he is never quite happy with it."""
+        p.face = 'aim' if i else ''
+        p.level = 0 if f == BACK else 2
+        p.hand, p.turn = {FRONT: ((-.75, .8), 12), SIDE: ((.3, .22), 14), BACK: ((.7, .3), 30)}[f]
+        p.turn += (0, 4, 8, 4)[i]
+
+    def soles(self, f, s):
+        Foe.soles(self, f, s)
+
+    def sewn(self, part, m, s):
+        """His coat, by its brass."""
+        for x in (-5, -1, 3):
+            part.map(*[round(v) for v in self.px(x * s, -2)], ['g'], self.keyed())
+
+    def atop(self, f, s, i):
+        self.held(8 * s, 1, 180 if s > 0 else 0, self.p)
+        self.fistat(8 * s, 0, True)
+
     def idle(self, f, p, i):
         """He looks through his glass again, to be sure."""
         Foe.idle(self, f, p, i)
@@ -994,6 +1103,7 @@ class Gunner(Pirate):
 
 class Captain(Pirate):
     """Beard first. The gull has the better eyesight and the worse temper."""
+    camps = ('sit',)
     cell, ground = 64, 54
     leg, chest, neck = 7, 9, 2
     wide, arm = 4.5, 3.8
@@ -1118,6 +1228,18 @@ class Captain(Pirate):
     mid = Foe.mid
     idle = Foe.idle
 
+    def rests(self, f, p, i):
+        """His elm leg out before him, both hands on the guard of his cutlass; the gull keeps the watch."""
+        p.offlevel = p.level = 0 if f == BACK else 2
+        p.turn = {FRONT: -92, SIDE: -88, BACK: 270}[f]
+        if f == SIDE:
+            p.feet, p.knees = ((4, 0), (9.5, 0)), ((2, -7), (4.6, -4))
+            p.hand, p.off = (.72, -.02), (.8, -.04)
+        else:
+            k = 1 if f == FRONT else -1
+            p.feet, p.knees = ((-1.6 * k, k), (4.4 * k, 1.6 * k)), ((-5 * k, -5.6), (5.6 * k, -3.2))
+            p.hand, p.off = (-.02 * k, .1), (.12 * k, .1)
+
     def head(self, f, p, x, y):
         Foe.head(self, f, p, x + (f == SIDE), y)
 
@@ -1131,7 +1253,7 @@ class Captain(Pirate):
             lift = {'windup': 3 + 2 * p.i, 'attack': 7, 'hurt': 6, 'death': 7}[p.anim]
             self.paste(self.gulls['fly'], x + side * 3, y - lift, flip=side > 0)
         else:
-            self.paste(self.gulls['look' if p.anim == 'idle' and p.i in (1, 2) else 'sit'], x + side, y + (p.anim == 'walk' and p.i % 3 == 1), flip=side < 0 and f != SIDE)
+            self.paste(self.gulls['look' if p.anim in ('idle', 'sit') and p.i in (1, 2) else 'sit'], x + side, y + (p.anim == 'walk' and p.i % 3 == 1), flip=side < 0 and f != SIDE)
 
 
 class Boneknight(Foe):
@@ -1352,6 +1474,7 @@ class Turncoat(Foe):
                       MMMrrrmmmO
                       xxxx..xxxX'''}
     drop = 3
+    camps, cloth = ('sit', 'lie'), ('moult', 3)
     rest_off = {FRONT: (1., .75), SIDE: (1., .45), BACK: (-1., .75)}
     planted = (20, -10, -122)
     lies = '''...........W..................
@@ -1379,6 +1502,20 @@ class Turncoat(Foe):
         if f != BACK:
             self.paste(['www\n.wr', 'wwW\nwr.'][p.i % 2], self.top[0] - (4 if f == SIDE else -5), self.top[1])
 
+    def rests(self, f, p, i):
+        """Straight, as he was taught to; his hand on the sword he stuck in the ground."""
+        p.chest, p.head = (0, [0, 0, 1, 1][i]), (0, 0)
+        p.hand, p.turn = {FRONT: ((-1.1, .06), -101), SIDE: ((.5, .06), -80), BACK: ((1.1, .06), -79)}[f]
+        p.put = {FRONT: (6.5, -3, 0), SIDE: (-9, -3, 0), BACK: (-6.5, -3, 0)}[f]
+
+    def atop(self, f, s, i):
+        self.held(12 * s, 1, 184 if s > 0 else -4, self.p)
+        self.fistat(12 * s, 0, True)
+
+    def sewn(self, part, m, s):
+        """The coat itself, its seams outside."""
+        part.fill(m & stroke(self.cell, [self.px(5 * s, -2), self.px(-3 * s, -1), self.px(-9 * s, -1)], 1), 'madder', 2)
+
 
 class Bowman(Foe):
     """Shouts the orders from behind a barrel."""
@@ -1389,6 +1526,7 @@ class Bowman(Foe):
     gait = dict(stride=4, lift=3, bob=1, sway=0, lean=1, swing=1.5)
     fps = {'walk': 10}
     blow, reach = 'aim', 12
+    camps, cloth = ('sit', 'lie'), ('boot', 2)
     carry = {FRONT: (-1., .6, 0, 2), SIDE: (.2, .85, 0, 2), BACK: (1., .6, 0, 2)}
     heads = {FRONT: rows('''...iij...
                             .iIiijjJ.
@@ -1514,7 +1652,27 @@ class Bowman(Foe):
         """The bow is in the other hand when he shoots; here it is only carried."""
         if p.anim in ('windup', 'attack'):
             return
+        if p.anim == 'sit':
+            self.bow(*p.across, 0, False)
+            return
         self.bow(x, y, {FRONT: 200, SIDE: -72, BACK: -20}[self.f] if not p.free else 60, 0, False)
+
+    def rests(self, f, p, i):
+        """The bow across him, and his thumb down the string, feeling for the place that will give."""
+        A, down = 2 * self.arm, (0, 1, 2, 1)[i]
+        if f == SIDE:
+            p.across, p.hand, p.off = (6.6, -7, 0), (5.9 / A, (-.6 + 2.4 * down) / A), (8.6 / A, 4 / A)
+        else:
+            k = 1 if f == FRONT else -1
+            p.across, p.hand, p.off = (0, -4.4, -90), ((-5 + 2.6 * down) * k / A, 4.2 / A), (6 * k / A, 6.4 / A)
+
+    def laidhead(self, f, s, i):
+        """His crest, flattened."""
+        self.paste('.RRr.\nRRrrx\nRrrxx\nrrxxX\n.xxX.', 13.6 * s, -4, flip=s > 0)
+        super().laidhead(f, s, i)
+
+    def atop(self, f, s, i):
+        self.bow(3 * s, 0, -90, 0, False)
 
     def strike(self, f, p, k):
         """The left arm holds the bow out, the right draws the string to the cheek."""
@@ -1551,6 +1709,7 @@ class Cutthroat(Foe):
     trousers, sleeve, fore, fist = ('stone', 0), ('stone', 1), ('stone', 1), ('timber', 3)
     gait = dict(stride=4, lift=1, bob=0, sway=0, lean=3, swing=3)
     fps = {'walk': 13, 'idle': 4}
+    camps, cloth = ('sit', 'lie'), ('madder', 2)
     blow, reach = 'twin', 10
     carry = {FRONT: (-1., .6, 250), SIDE: (-.3, .7, 200), BACK: (1., .6, -70)}
     heads = {FRONT: rows('''....RRr...
@@ -1628,7 +1787,23 @@ class Cutthroat(Foe):
         sword(self, x, y, turn, 8)
 
     def second(self, x, y, turn, p):
-        sword(self, x, y, turn, 8)
+        if p.anim == 'sit':
+            self.limb([(x - 1, y - 1), (x + 1, y - 1)], 2, ('ash', 4))
+        else:
+            sword(self, x, y, turn, 8)
+
+    def rests(self, f, p, i):
+        """A blade over a stone, there and back. He is in no hurry."""
+        A, on = 2 * self.arm, (0, 1.6, 3.2, 1.6)[i]
+        if f == SIDE:
+            p.hand, p.off, p.turn, p.level, p.offlevel = ((.5 + on) / A, 3.8 / A), (6.4 / A, 6 / A), 4, 2, 2
+        else:
+            k = 1 if f == FRONT else -1
+            p.hand, p.off, p.turn = ((-6.4 + on) * k / A, 4.4 / A), (2.4 * k / A, 6.4 / A), 90 - 82 * k
+
+    def atop(self, f, s, i):
+        self.held(11 * s, 0, 186 if s > 0 else -6, self.p)
+        self.fistat(11 * s, 0, True)
 
     def ease(self, f, anim, i):
         p = super().ease(f, anim, i)
@@ -1637,7 +1812,7 @@ class Cutthroat(Foe):
         return p
 
     def under(self, f, p):
-        s = p.i % 2
+        s = p.i % 2 * (p.anim != 'sit')
         if f == SIDE:
             art = [['.....rrr', '...rrrrx', '.rrrrrxx', 'rrrrrxx.', 'rrxxxxX.', '.xxxXXX.', '..xX....'],
                    ['.....rrr', '....rrrx', '..rrrrxx', '.rrrrxx.', 'rrrxxxX.', 'rxxxXXX.', 'xx.XX...']][s]
@@ -2265,6 +2440,7 @@ class Troll(Foe):
     cell, ground = 80, 66
     wide, armw = 10, 6                    # what a sword hits: he is modelled in clay, not put together from these
     fps = {'walk': 6, 'idle': 3}
+    camps = ('sit', 'lie')
     sweep = 6
 
     def pose(self, f, anim, i):
@@ -2279,6 +2455,13 @@ class Troll(Foe):
             up = lambda a: max(0, np.sin(a)) * 4
             return dict(hip=(0, (0, -1.6, .8)[i % 3], (1.4 if i < 3 else -1.4) * (.4, 1.2, 1)[i % 3]), roll=(.07 if i < 3 else -.07), twist=-c * .16, lean=(.7, .8, .74)[i % 3],
                         nod=(0, -.08, 0)[i % 3], feet=((5.5 * c, up(go + np.pi)), (-5.5 * c, up(go))), hands=((-6 - 3 * c, 9, 15.5), (8 + 3 * c, 4 + 3 * max(0, np.sin(go)), -13)), way=drag)
+        if anim == 'sit':  # a boulder that breathes
+            b = (0, .6, 1, .5)[i]
+            return dict(hip=(0, -7 - .4 * b, 0), puff=b, lean=.9 - .03 * b, nod=.02 * b, face='shut' if i in (0, 3) else '', feet=((12, 0), (12, 0)), hands=((13, 4, 14), (13, 4, -14)),
+                        lost={FRONT: ((-12, 3, 14), (-.7, 0, .7)), SIDE: ((-10, 3, -10), (-.98, 0, -.1)), BACK: ((-9, 3, 9), (-.7, 0, .7))}[f])
+        if anim == 'lie':  # face down on his arms, whatever grows on him uppermost
+            return dict(hip=(-3, -7.4, 0), puff=1.2 * i, lean=1.24, nod=-.15, face='shut', feet=((3, 0), (3, 0)), hands=((17, 3, 5), (16, 3, -6)),
+                        lost=((-6, 3, 18), (-.9, 0, .42)) if f != SIDE else ((-2, 3, 17), (-.98, 0, .1)))
         away = f == BACK
         if anim == 'windup':
             return [dict(hip=(0, -2, 0), lean=.8, hands=((2, 17, 14), (10, 14, -9)), way=(-.6, .75, .3), nod=.05),
