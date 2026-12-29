@@ -26,7 +26,6 @@ const RISES := 2.8
 const STANDS := 3.0
 const STANDS_FROM := 10
 const STANDS_TO := 15
-const RING_S := 8.0
 ## How loud her breath and her tail are close by, and how much softer for each
 ## pixel off.
 const NEAR_DB := -7.0
@@ -42,23 +41,26 @@ var seconds := 0.0
 ## Each part of the picture, by name.
 var _parts := {}
 var _heard := {}
+## breaths() of her way.
+var _breaths: Array[Dictionary] = []
 
 
-## Her sheets' names, and one of them, read once.
+## Her sheets' names.
 static func sheets() -> Array:
 	if _says.is_empty():
 		_says = SaveCodec.parse_json(FileAccess.get_file_as_string(FOLDER + "whale.json"))
 	return _says.keys()
 
 
-static func forget() -> void:
-	_sheets.clear()
-
-
+## One of them, read once.
 static func sheet(of_name: String) -> Texture2D:
 	if not _sheets.has(of_name):
 		_sheets[of_name] = load(FOLDER + of_name + ".png")
 	return _sheets[of_name]
+
+
+static func forget() -> void:
+	_sheets.clear()
 
 
 ## The one off `of_view`'s shore, null while the sea is empty.
@@ -91,6 +93,7 @@ func _ready() -> void:
 			# Lit by its hour, but never rimmed: a low sun set fire to a breath and
 			# made a little boat of the calf.
 			_parts[part].material = Relief.material(Relief.PLAIN, false)
+	_breaths = breaths(way)
 	_show()
 
 
@@ -128,9 +131,9 @@ func _show() -> void:
 	match act:
 		"swim", "sink":
 			if act == "sink":
-				seen = 1.0 - of / 2.2
+				seen = 1.0 - of / WhalePass.SINKS
 			elif way == "far":
-				seen *= clampf((35.0 - of) / GOES, 0.0, 1.0)
+				seen *= clampf((WhalePass.FAR - of) / GOES, 0.0, 1.0)
 			_draw_part("under", "north_under" if way == "far" else "swim_under", _beat(of, BEAT) + LEVEL + (4 if act == "swim" else 0), at, seen)
 		"roll":
 			_draw_part("under", "roll_under", int(of * WhalePass.FPS), at)
@@ -142,7 +145,7 @@ func _show() -> void:
 			if frame >= 18:
 				_sound("tail", "bucket_fill", 0.5, at)
 		"ring":
-			_draw_part("ring", "ring", int(of / RING_S * 10.0), at)
+			_draw_part("ring", "ring", int(of / WhalePass.RING * 10.0), at)
 	var calf := WhalePass.calf(way, seconds)
 	if not calf.is_empty():
 		if calf["act"] == "roll":
@@ -165,12 +168,12 @@ static func dives(of: float) -> int:
 		return int(of / RISES * STANDS_FROM)
 	if of < RISES + STANDS:
 		return STANDS_FROM + int((of - RISES) / STANDS * (STANDS_TO - STANDS_FROM))
-	return mini(STANDS_TO + int((of - RISES - STANDS) / (8.0 - RISES - STANDS) * (24 - STANDS_TO)), 23)
+	return mini(STANDS_TO + int((of - RISES - STANDS) / (WhalePass.TAIL - RISES - STANDS) * (24 - STANDS_TO)), 23)
 
 
 ## Her breath, and her calf's: each stands where it was breathed, the wind's.
 func _breathe() -> void:
-	for each: Dictionary in breaths(way):
+	for each: Dictionary in _breaths:
 		var into := seconds - float(each["when"])
 		var small: bool = each["calf"]
 		var part := "calf_breath" if small else "breath"
@@ -184,10 +187,10 @@ func _breathe() -> void:
 		_sound("breath %s" % each["when"], "douse", 1.0 if small else 0.62, each["at"], -8.0 if small else 0.0)
 	if way == "far":
 		# Where she only breathes, the sea opens a little.
-		for each: Dictionary in breaths(way):
+		for each: Dictionary in _breaths:
 			var into := seconds - float(each["when"])
-			if into >= 0.0 and into < RING_S:
-				_draw_part("ring", "ring", int(into / RING_S * 10.0), each["at"])
+			if into >= 0.0 and into < WhalePass.RING:
+				_draw_part("ring", "ring", int(into / WhalePass.RING * 10.0), each["at"])
 
 
 ## Every breath of a pass by `by`: {"when", "at", "calf" whether it is the

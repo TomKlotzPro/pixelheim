@@ -18,11 +18,17 @@ const DAYS := [["dawn"], ["dusk"], ["dawn", "dusk"], ["dusk", "moon"]]
 ## comes up in, a step of the way each (tools/hand/whale.py's STEP).
 const PACE := 15.0
 const FPS := 5.0
+## How long she takes to sink from sight, her tail to stand and go, its ring to
+## be taken back, and the far way from end to end, in seconds.
+const SINKS := 2.2
+const TAIL := 8.0
+const RING := 8.0
+const FAR := 35.0
 ## Each way: where her middle is first, in the map's pixels, where she goes,
 ## and what she does for how many seconds.
 const WAYS := {
-	"bay": {"from": Vector2(811, 546), "go": Vector2.LEFT, "acts": [["swim", 9.0], ["roll", 13.0], ["sink", 2.2], ["dive", 8.0], ["ring", 8.0]]},
-	"far": {"from": Vector2(926, 640), "go": Vector2.UP, "acts": [["swim", 35.0]]},
+	"bay": {"from": Vector2(811, 546), "go": Vector2.LEFT, "acts": [["swim", 9.0], ["roll", 13.0], ["sink", SINKS], ["dive", TAIL], ["ring", RING]]},
+	"far": {"from": Vector2(926, 640), "go": Vector2.UP, "acts": [["swim", FAR]]},
 }
 ## The cells one sees it from: she comes by when somebody is there.
 const SEEN_FROM := {"bay": Rect2i(22, 26, 26, 8), "far": Rect2i(44, 0, 16, 34)}
