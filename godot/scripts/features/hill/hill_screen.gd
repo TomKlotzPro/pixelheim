@@ -59,8 +59,10 @@ func _open() -> void:
 	add_child(line)
 	keys = UiStyle.plated_footer("{key:interact} / Esc  close", Vector2(1264, 660))
 	add_child(keys)
+	var says := create_tween()
 	if GameState.settings.reduce_motion:
 		_rest_world(true)
+		says.tween_callback(line.hide).set_delay(LINE_S.x + LINE_S.y)
 		return
 	var flow := create_tween()
 	for piece: CanvasItem in [picture, keys, line]:
@@ -68,7 +70,6 @@ func _open() -> void:
 	flow.tween_property(picture, "modulate:a", 1.0, OPEN_S).set_trans(Tween.TRANS_SINE)
 	flow.parallel().tween_property(keys, "modulate:a", 1.0, OPEN_S)
 	flow.tween_callback(_rest_world.bind(true))
-	var says := create_tween()
 	says.tween_property(line, "modulate:a", 1.0, LINE_S.z).set_delay(LINE_S.x)
 	says.tween_property(line, "modulate:a", 0.0, LINE_S.z).set_delay(LINE_S.y)
 

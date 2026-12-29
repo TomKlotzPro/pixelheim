@@ -39,6 +39,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
+| courier's hill | `hill.py` | `hill` | `Hill` |
 | grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc`, `road_shape.gdshaderinc` |
 | the clouds, seen by their shadows | `clouds.py` | `cloud_shapes.png` | `cloud_shape.gdshaderinc` |
 | the square's floor | `square.py` | `square_2..4.png` | `Streets.floor_of` |
@@ -56,7 +57,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py`; the name, `name.py` | `title/` | `TitlePicture`, `TitleScreen` |
 | flames | `tools/fire.py` | `fire/` | `FireArt` |
 
-The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
+The menus' pictures (as `book_art.py`) are in `ui.md`.
 
 ## A thing: a barrel, a stall, a lamp
 
