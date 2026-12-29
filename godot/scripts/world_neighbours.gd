@@ -205,8 +205,10 @@ func _drop(id: String) -> void:
 		return
 	_stitch(slices)
 	slices.add("drop_hide", func() -> void:
-		view.under.visible = false
-		view.stand.visible = false
+		for root: Node2D in [view.stand, view.under]:
+			root.visible = false
+			# It goes a few nodes a frame: none moves on once what it moves is gone.
+			root.process_mode = Node.PROCESS_MODE_DISABLED
 		_hand_back())
 	for root: Node in [view.stand, view.under]:
 		var nodes: Array[Node] = []

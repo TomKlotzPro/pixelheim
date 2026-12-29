@@ -1251,8 +1251,8 @@ static func _float_wav(frames: PackedVector2Array, rate: int) -> PackedByteArray
 
 ## How a piece heard where it stands sounds (PIX-585, audio.json's "near":
 ## the jetty's piles, the moored boats, cloth in the wind, the burnt steads'
-## cinders): its event's first take looping, its family's bus and level,
-## and how far it carries, in cells. {} for a kind with no take here (a
+## cinders, a great wheel): its event's first take looping, its family's bus and
+## level and its own over it, its pitch, and how far it carries, in cells. {} for a kind with no take here (a
 ## web build before its packs land) or once the sounds are let go: silence.
 ## The world plays it on a positional player of its own, in NEAR_GROUP.
 func near(kind: String) -> Dictionary:
@@ -1261,7 +1261,7 @@ func near(kind: String) -> Dictionary:
 	if takes.is_empty() or released:
 		return {}
 	var family: Dictionary = _doc["families"][_doc["events"][event]["family"]]
-	return {"stream": _looped(_take(String(takes[0]))), "bus": family["bus"], "db": float(family.get("db", 0.0)), "reach": float(_doc["near"][kind]["reach"])}
+	return {"stream": _looped(_take(String(takes[0]))), "bus": family["bus"], "db": float(family.get("db", 0.0)) + float(_doc["near"][kind].get("db", 0.0)), "pitch": float(_doc["near"][kind].get("pitch", 1.0)), "reach": float(_doc["near"][kind]["reach"])}
 
 
 ## Where the hero's ears are (audio.json's "places": "forest_day", "coast",

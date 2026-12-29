@@ -332,7 +332,7 @@ func festival() -> void:
 		var petals := Motes.over_view(9, 9.0, Vector2(0.5, 1.0), 20.0, Vector2(5, 11), Vector2(1, 1))
 		petals.position = MapView.center(Town.square() + Vector2i(-3, -5))
 		petals.emission_rect_extents = Vector2(14 * MapView.TILE, 2 * MapView.TILE)
-		petals.texture = Motes.petal(i % 2 == 0)
+		Motes.tumble(petals, Motes.SCRAP, 2, Vector2(1.5, 3.0))
 		petals.tangential_accel_min = -3.0
 		petals.tangential_accel_max = 3.0
 		petals.color = PETALS[i]

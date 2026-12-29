@@ -100,6 +100,11 @@ func keep_hours(steps: float, manned := true, at_once := false) -> void:
 	set_process((_wants > 0.0 or _pace > 0.0) and near_screen(self))
 
 
+## Whether it turns as it does at work, and is heard.
+func at_pace() -> bool:
+	return _wants == PACE
+
+
 static func near_screen(node: Node2D) -> bool:
 	if not node.is_inside_tree():
 		return false

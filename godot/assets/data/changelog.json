@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.505.0",
+      "date": "2026-12-29",
+      "codename": "Murmuration",
+      "notes": [
+        "Some still nights the Mirefen's fireflies light together: a wave of small gold lights runs over the reeds and the black pools, then a breath of dark. They go out where you walk, and come back behind you.",
+        "Some evenings, before the lamps, hundreds of starlings come over Greyhold and turn as one. Look where they go down for the night.",
+        "When Blackiron's great wheel turns, it can be heard: a long groan of old wood, once a turn. The ore cart rumbles on its rails.",
+        "The wood's leaves, the festival's petals and the Ash's flakes turn over as they fall.",
+        "Nothing grows on a camp's trodden earth any more, no tree of the marsh stands before its fire, and ghosts are met anywhere about theirs."
+      ]
+    },
+    {
       "version": "0.504.0",
       "date": "2026-12-29",
       "codename": "Round the Fire",

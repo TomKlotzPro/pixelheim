@@ -207,7 +207,7 @@ func test_a_piece_heard_where_it_stands_loops_its_take() -> void:
 	for kind: String in Sound._doc["near"]:
 		var entry: Dictionary = Sound._doc["near"][kind]
 		assert_eq(Sound._doc["events"][entry["event"]]["family"], "ambience", kind)
-		assert_between(float(entry["reach"]), 2.0, 6.0, "close by: %s" % kind)
+		assert_between(float(entry["reach"]), 2.0, 8.0, "close by: %s" % kind)
 
 
 ## PIX-615: on the web a take is decoded whole in the frame it first plays

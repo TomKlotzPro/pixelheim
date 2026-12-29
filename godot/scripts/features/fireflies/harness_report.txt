@@ -1,0 +1,4 @@
+# The Mirefen's fireflies: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+fireflies | on the Mirefen, the nights its fireflies light together: how many are out, 0 to 1, how their light goes now (sweep, ring, beds, or still with Reduce motion) and how far out of step they are, 0 to 1: 1.00 sweep 0.05

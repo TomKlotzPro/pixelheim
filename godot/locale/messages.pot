@@ -5953,6 +5953,10 @@ msgid "Most depths now have a twist, shown at the gate: swift foes, warded skill
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Murmuration"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Music and ambience dip under jingles and roars and come back, a place's music picks up where it left off, and the options gain a slider for ambience"
 msgstr ""
 
@@ -6198,6 +6202,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Nothing by day, and the same with the Light relief on or off"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Nothing grows on a camp's trodden earth any more, no tree of the marsh stands before its fire, and ghosts are met anywhere about theirs."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7622,6 +7630,14 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Some evenings a fox trots by where the deer are not."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Some evenings, before the lamps, hundreds of starlings come over Greyhold and turn as one. Look where they go down for the night."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Some still nights the Mirefen's fireflies light together: a wave of small gold lights runs over the reeds and the black pools, then a breath of dark. They go out where you walk, and come back behind you."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9809,6 +9825,10 @@ msgid "The wood east of the Ash's rim grows mixed from edge to edge: no pines le
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The wood's leaves, the festival's petals and the Ash's flakes turn over as they fall."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The woods are worked out once a session: going back into the Deepwood, or seeing it drawn in beside you, now takes half the time, and the towns and the snowy north are quicker too"
 msgstr ""
 
@@ -10318,6 +10338,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whatever the story or a quest asks you to gather, the Next line, the journal, the arrow and the map lead you to where it grows, and say when the day's patches are all picked"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "When Blackiron's great wheel turns, it can be heard: a long groan of old wood, once a turn. The ore cart rumbles on its rails."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -20805,7 +20829,7 @@ msgid "The fountain is too loud, and Morvax sits right beside it so he can compl
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the five left behind will open it: Tam's ladle in Saltmere, the black iron at Blackiron, Oskar's shield at Greyhold and Liane's lantern on the Frostgate. Bring them home to me."
+msgid "The gate's barred, courier. The old wardens sealed it when one of the five came home alone, and only what the others left behind will open it: Tam's ladle, the black iron, Oskar's shield, Liane's lantern. My letters know the way. Bring me all four."
 msgstr ""
 
 #: assets/data/progression.json

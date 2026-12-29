@@ -168,8 +168,8 @@ var tile_layer: TileMapLayer
 ## lies, a villager lives, or a way leads on. No tree hides a tent or a
 ## pickup, and no log lies under a gate.
 var bare := {}
-## And those round a camp's pieces, where the workings and the patches may
-## still lie (CampsLayer.clearing).
+## And those round a camp's pieces (CampsLayer.clearing) or worn bare by its
+## pack (Meadow.camped), where the workings and the patches may still lie.
 var clearing := {}
 ## Field decor that blocks: cell -> Puny World tile.
 var solid_scatter := {}

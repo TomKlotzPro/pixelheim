@@ -77,14 +77,16 @@ const LAIR_CLEAR := 2
 ## kept clear of the trees but not of the shallows nor the huts, the same
 ## every day and arrival (PIX-519's review: a hero who quit wading came
 ## back on dry fen in the middle of the water; PIX-557: a hut stood only on
-## the days no patch grew under it, and a patch under it is dropped).
-static func lay(map: MapData, kept: Dictionary, opened := {}, today := {}) -> Dictionary:
+## the days no patch grew under it, and a patch under it is dropped);
+## `camps`: the camps' clearings, where nothing grows and which no tree hides
+## (a mangrove stood before the ghosts' fire).
+static func lay(map: MapData, kept: Dictionary, opened := {}, today := {}, camps := {}) -> Dictionary:
 	var blocks: Array[Vector2i] = []
 	var out := {"walks": [] as Array[Rect2i], "wet": [] as Array[Vector2i], "huts": [] as Array[Vector2i], "trees": {}, "reeds": {}, "blocks": blocks}
 	if map.id != MAP:
 		return out
 	var held := kept.merged(today)
-	var clear := held.duplicate()
+	var clear := held.merged(camps)
 	for entry: Dictionary in Hunts.all():
 		if String(entry.get("mapId", "")) == map.id and entry.has("lair"):
 			var lair := Hunts.lair(entry)
@@ -132,8 +134,9 @@ static func lay(map: MapData, kept: Dictionary, opened := {}, today := {}) -> Di
 				continue
 			if tree:
 				var one: Array[Vector2i] = [cell]
-				if Hamlet.fits(map, one, held, blocks):
-					out["trees"][cell] = (h >> 10) % TREES_IN.size()
+				var what := (h >> 10) % TREES_IN.size()
+				if not Woods.hides(TREES_IN[what], func(step: Vector2i) -> bool: return camps.has(cell + step)) and Hamlet.fits(map, one, held, blocks):
+					out["trees"][cell] = what
 					blocks.append(cell)
 			elif roll < REEDS_OUT or (roll < REEDS_BY_WATER and _by_water(map, cell)):
 				out["reeds"][cell] = (h >> 14) % REEDS_IN.size()
@@ -196,7 +199,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 				if view.solid_scatter.has(cell):
 					view.solid_scatter.erase(cell)
 					view.data.covered.erase(cell)
-		var laid := lay(view.data, Hamlet.kept_on(view.data, {}), view.solid_scatter, today)
+		var laid := lay(view.data, Hamlet.kept_on(view.data, {}), view.solid_scatter, today, view.clearing)
 		view.drawn_as = {}
 		for walk: Rect2i in laid["walks"]:
 			for cell in _cells(walk):
