@@ -25,10 +25,10 @@ const SUN_IN := Vector2(1010.0, 1060.0)
 const SUN_GONE := Vector2(1080.0, 1125.0)
 const NOON := 720.0
 ## The Frostgate's northern lights (NorthernLights), far off behind the white
-## mountains: where they stand in the painting, their hem lowest and their
-## rays tallest, and the inks a ray goes through from its foot up.
-const LIGHTS_AT := Rect2(222, 78, 160, 54)
-const LIGHTS_INK := [Color(0.5, 0.92, 0.66, 0.42), Color(0.3, 0.78, 0.6, 0.32), Color(0.24, 0.6, 0.66, 0.24), Color(0.42, 0.42, 0.78, 0.16)]
+## mountains: where in the painting they stand, and a ray's inks from its foot
+## up, each to its share of the ray.
+const LIGHTS_AT := Rect2(216, 84, 170, 36)
+const LIGHTS_INK := {0.12: Color(0.6, 0.95, 0.7, 0.5), 0.42: Color(0.32, 0.8, 0.6, 0.36), 0.72: Color(0.24, 0.6, 0.66, 0.24), 1.0: Color(0.42, 0.42, 0.78, 0.16)}
 ## A lamp's three steps up, in minutes.
 const LIGHTS := 6.0
 ## The painting's own time it opens at: its smoke up, its wind blowing.
@@ -87,7 +87,7 @@ func between() -> Vector3:
 func says() -> String:
 	var at := DayNight.clock(steps)
 	var turn := between()
-	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"]
+	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"] + (" northern lights" if _northern() > 0.0 else "")
 
 
 func evening() -> float:
@@ -119,20 +119,24 @@ func _out(star: Dictionary) -> bool:
 	return minute() > lerpf(STARS_OUT.x, STARS_OUT.y, turn)
 
 
-## One far curtain, a ray a pixel wide, thinning out at both its ends.
+func _northern() -> float:
+	return NorthernLights.at(steps, NorthernLights.stamped())
+
+
+## One far curtain, its hem in slow folds and its rays two pixels wide.
 func _draw_lights(on: Node2D) -> void:
-	var strength := NorthernLights.at(steps, NorthernLights.stamped())
+	var strength := _northern()
 	if strength == 0.0:
 		return
-	for x in int(LIGHTS_AT.size.x):
-		var slow := sin(x * 0.045 + seconds * 0.09)
-		var hem := LIGHTS_AT.end.y - 7.0 + 7.0 * sin(x * 0.071 + 1.4 * slow - seconds * 0.05)
-		var ray := 0.5 + 0.22 * sin(x * 0.83 + 3.0 * slow + seconds * 0.31) + 0.28 * sin(x * 0.19 - seconds * 0.13)
-		var tall := LIGHTS_AT.size.y * strength * (0.45 + 0.55 * ray) * sin(PI * x / LIGHTS_AT.size.x)
-		var from := hem
-		for i in LIGHTS_INK.size():
-			var to := roundf(hem - tall * (i + 1.0) / LIGHTS_INK.size())
-			on.draw_rect(Rect2(LIGHTS_AT.position.x + x, to, 1.0, roundf(from) - to), LIGHTS_INK[i])
+	for x in range(0, int(LIGHTS_AT.size.x), 2):
+		var slow := sin(x * 0.031 + seconds * 0.09)
+		var foot := roundf(LIGHTS_AT.end.y + 7.0 * sin(x * 0.055 + 1.3 * slow - seconds * 0.05))
+		var ray := 0.72 + 0.16 * sin(x * 0.9 + 4.0 * slow + seconds * 0.23) + 0.12 * sin(x * 0.23 - seconds * 0.17)
+		var tall := LIGHTS_AT.size.y * strength * ray * sqrt(sin(PI * x / LIGHTS_AT.size.x))
+		var from := foot
+		for share: float in LIGHTS_INK:
+			var to := roundf(foot - tall * share)
+			on.draw_rect(Rect2(LIGHTS_AT.position.x + x, to, 2.0, from - to), LIGHTS_INK[share])
 			from = to
 
 

@@ -24,7 +24,7 @@ const SLIDES := Vector2(200, 130)
 
 ## Their colours on whoever stands in them, from the hem up, and how fast one
 ## turns into the next.
-const GLOWS: Array[Color] = [Color(0.56, 0.95, 0.78), Color(0.4, 0.9, 0.82), Color(0.44, 0.82, 0.98), Color(0.68, 0.68, 1.0)]
+const GLOWS: Array[Color] = [Color(0.55, 0.95, 0.9), Color(0.42, 0.9, 0.92), Color(0.46, 0.82, 1.0), Color(0.68, 0.68, 1.0)]
 const TURNS := 1.6
 
 var strength := 0.0
