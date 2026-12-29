@@ -25,6 +25,19 @@ func field_boss() -> String:
 	return ",".join(out)
 
 
+## The pack at the camp nearest the hero, and what each of it does there.
+func field_camp() -> String:
+	var hero: Vector2 = world.player.global_position
+	var near: Enemy = null
+	for mob: Enemy in world.get_tree().get_nodes_in_group("mobs"):
+		if mob.peace.camp != null and not mob.dying and (near == null or mob.home.distance_squared_to(hero) < near.home.distance_squared_to(hero)):
+			near = mob
+	if near == null:
+		return ""
+	var pack := world.get_tree().get_nodes_in_group("mobs").filter(func(mob: Enemy) -> bool: return mob.spawn_id == near.spawn_id and mob.peace.camp != null and not mob.dying)
+	return near.spawn_id + " " + ", ".join(pack.map(func(mob: Enemy) -> String: return mob.peace.camp.says()))
+
+
 func field_fell() -> String:
 	return str(world.foes.bosses_fallen) if world.foes.bosses_fallen > 0 else ""
 

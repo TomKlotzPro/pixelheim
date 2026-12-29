@@ -316,7 +316,7 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 		EnemyState.ATTENTION:
 			_stand_to_attention(delta)
 		EnemyState.HOMEWARD:
-			var back := home - global_position
+			var back := peace.place() - global_position
 			velocity = route.heading(back, delta) * HOMEWARD_SPEED
 			if back.length() < 4:
 				enter(EnemyState.IDLE)
@@ -331,7 +331,9 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 			else:
 				flight.flee(to_player)
 		_:
-			if not player.dead and world.foes.can_notice(self) and route.can_reach(to_player):
+			# Called by its pack, it comes a breath after them (EnemyPeace.comes).
+			var sees: bool = world.foes.can_notice(self) if peace.comes_in == INF else peace.comes(delta)
+			if not player.dead and sees and route.can_reach(to_player):
 				if EnemyFlight.flees_from(fighter, GameState.hero.level, flight.held_to_fight()):
 					flight.take_fright(to_player)
 				else:
@@ -362,7 +364,7 @@ func _show_step(from: Vector2, delta: float) -> void:
 	if velocity.length() > 1 or stance.gave:
 		gait.walk(facing, (global_position - from).length(), delta)
 	elif gait.rest(delta) or not gait.walking:
-		play("idle")
+		play(peace.pose if state == EnemyState.IDLE else "idle")
 
 
 ## How many times its kind it is to fight: as the story sizes it (the Night of
@@ -593,10 +595,8 @@ func enter(to: int) -> bool:
 			# foe whole (two rolls away from a wolf's dart sent it home, whole
 			# again before the hero had turned round).
 			woken = false
-			peace.out_for = 0.0
 			route.fresh_hunt()
-			if peace.post != "":
-				facing = peace.post
+			peace.settle()
 		EnemyState.ALERT:
 			_alerted()
 		EnemyState.CAST:
