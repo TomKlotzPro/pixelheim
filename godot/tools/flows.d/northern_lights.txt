@@ -6,4 +6,4 @@ northern-lights | --map frostgate --at 37,40 --day 3 --hour 23:30 | map=frostgat
 northern-lights-rise | --map frostgate --at 33,27 --day 3 --hour 21:50 | map=frostgate northern=0\.[1-9]\d rim .* | field night
 northern-lights-day | --map frostgate --at 33,27 --day 3 --hour 12:00 | map=frostgate northern= | field night
 # From the courier's hill, far off behind the white mountains.
-northern-lights-hill | --map overworld --at 65,61 --walk u --day 3 --hour 23:00 --keys e --wait 1 | open=hill_screen hill=23:\d\d night .* northern lights | night screen
+northern-lights-hill | --map overworld --at 65,61 --walk u --day 3 --hour 23:00 --keys e --wait 1 | open=hill_screen hill=23:\d\d night .* northern | night screen

@@ -87,7 +87,7 @@ func between() -> Vector3:
 func says() -> String:
 	var at := DayNight.clock(steps)
 	var turn := between()
-	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"] + (" northern lights" if _northern() > 0.0 else "")
+	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"] + (" northern" if _northern() > 0.0 else "")
 
 
 func evening() -> float:

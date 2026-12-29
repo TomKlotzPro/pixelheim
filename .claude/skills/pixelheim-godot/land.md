@@ -41,11 +41,10 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - A region's air is `Weather.AIRS`, its colours `Weather.MOODS`, what falls is in `Atmosphere`. To add an air: a kind in `KINDS` (in `DRAWN` too if the pass over the screen draws it), its mood, its particles, then `test_weather`.
 - In the woods the sun or the moon comes down in shafts (`shafts` in `atmosphere.gdshader`, its light `LightRig.shaft_light`): fixed to the ground, always at one slant (a turning one swept the ground as the hero walked), in whole tones.
-- Showers and storms come from the world's clock: nothing is saved and nothing rolls dice.
+- Showers, storms and the Frostgate's northern lights (`NorthernLights`) come from the world's clock: nothing is saved and nothing rolls dice.
 - The rain's drops and colour are the air's pass (`atmosphere.gdshader`), its light `Weather.RAIN_LIGHT` and `STORM_LIGHT`. It darkens to teal and keeps its colours: a grey veil turns every green to mud.
-- The clouds are one drawn sheet (`clouds.py`: how far each texel lies from a rim). By day it is their shadows, by night, wider, what the moon doesn't light (`NIGHT_WIDER`). Keep them broad: a small one reads as a see-through disc on a roof.
+- The clouds are one drawn sheet (`clouds.py`). By day it is their shadows, by night, wider, what the moon doesn't light (`NIGHT_WIDER`). Keep them broad: a small one reads as a see-through disc on a roof.
 - The moon and its shadows are `DayNight.moon_cast` and `moonlit.gdshaderinc`. Ground lit past 0.45 blooms (`glow_mask`): a pale road by night stays under it.
-- The Frostgate's northern lights come from the clock too (`NorthernLights`; the snow stops falling for them). `Curtains` lays them on the ground's picture as ribbons their shader folds: their light on the snow, themselves in the ice. The global `sky_glow` turns the moon's rim to the colour of the band the hero stands in.
 - **Three flashes in five seconds at most, whatever asks** (`Weather.may_flash`), for players' safety; one slow swell with Flashes off or Reduce motion.
 - Where rain wets the ground and gathers is `PuddlesLayer`: behind a house too, whose lawn shows past the slope of its roof. What may be waded is `MapData.shallows`, drawn by `Wading`.
 - In the sea cave what is waded is clear, its bed seen from bank to bank, and what bars the way is dark, with foam along its banks (`sea_over` in `dungeon.gdshader`; the tide says which, `barred`). Nothing else tells a player: keep the two apart.
@@ -59,7 +58,6 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - The colour of an hour or a place is in `Lights` (`DAY_LIGHT`, `NIGHT`, `INDOOR_NIGHT`, `UNDERGROUND`): change it there, never in a shader.
 - **A lamp shows a thing's own colour**: every light mixes (`Lights.make`), and `LAMP_SHOWS` says how two meet: in a room, a cave, by day they add up, to a point (`LAMP_ROOM`); under the night's sky they don't. So every shader of the world ends its `light()` in it; one with no form to round includes `plain_light.gdshaderinc` (`test_relief`).
 - **A figure never burns out** (`FIGURE`, `fighter.gdshader`): by any number of lamps, anywhere, it comes as near its own day as they are, as warm as the flame, and every tone it is drawn in stays. Its outline is kept for the rims.
-- By night skin is neither fur nor slate but a dusty rose (`LIFT_SKIN` in `moonlit.gdshaderinc`).
 - On snow a lamp lies gold (`LAMP_ON_SNOW`): what is white takes the flame's colour, having none to give back. A room's open door throws the same pool on its yard (`SPILL_DOOR`), and the dusk over the yard gives way in it.
 - Warm light is amber, never pink: `Lights.AMBER` by dusk, and a glow that keeps its hue as it clears the screen (`bloom.gdshader`).
 - Its size is `Lights.reach`, never `texture_scale`: the ground's shader reads the reach from it.
@@ -87,14 +85,14 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 
 - `Relief.dress` gives every plain standing `Sprite2D` its rounded light and its rim, at the drawing's end and for what comes later. It skips an `AnimatedSprite2D` and whatever has a material.
 - What holds a light wears `Relief.lamp_post()`, so its own flame draws no line on it.
-- The rim is one line on the side that faces a light, in that light's colour: a flame's amber, a spell's own, the moon's silver, a low sun's gold, the burning village's ember (`ash_rim`). At noon it is only the thing's own tone. The sky's side turns with the shadows. A side flush with the picture's border gets none: leave the empty pixel.
+- The rim is one line on the side that faces a light, in that light's colour: a flame's amber, a spell's own, the moon's silver or the northern lights' own (`sky_glow`), a low sun's gold, the burning village's ember (`ash_rim`). At noon it is only the thing's own tone. The sky's side turns with the shadows. A side flush with the picture's border gets none: leave the empty pixel.
 - A figure (`FIGURE`) is lit as a whole from one side, worked out from its feet to the lamp: its far side darker, its front dimmer with the lamp behind it.
 - To rim in a new shader: `#define RELIEF_RIM` before including `relief.gdshaderinc`, say `RIM_FIND(0)`, then `MOONLIT_SKY`, as `see_through.gdshader` does.
 - A shader that writes `NORMAL_MAP` turns normal mapping on for good: include `relief.gdshaderinc` and write `RELIEF_FLAT` when relief is off (`test_relief`).
 
 ## A shader
 
-- The desktop's canvas is linear, the browser's is not. Colour maths over the world goes through `linear.gdshaderinc`: `to_display` to read, `to_canvas` to write (`test_desktop_look`).
+- The desktop's canvas is linear, the browser's is not. Colour maths over the world goes through `linear.gdshaderinc`: `to_display` to read, `to_canvas` to write (`test_desktop_look`). It bends a vertex's colour too: never hand numbers over in one.
 - `COLOR` already holds the texel times its modulate. `TEXTURE` is read inline in `fragment()` alone, never in a function of yours nor handed to one: the browser then draws as if there were no shader.
 - Never name a global uniform like a local of any shader (`rim` broke the web's). Globals are declared in project.godot's `[shader_globals]`.
 - Move by `world_time` and `world_wind`, never `TIME`: they stop on pause and with Reduce motion.
