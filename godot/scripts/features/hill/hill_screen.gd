@@ -74,9 +74,10 @@ func _open() -> void:
 	says.tween_property(line, "modulate:a", 0.0, LINE_S.z).set_delay(LINE_S.y)
 
 
-## The hours go by as they do on foot (GameState.walk), but quicker.
+## The hours go by as they do on foot (GameState.walk), but quicker. Not once
+## the game quits: a track begun again after Sound.farewell leaks.
 func _process(delta: float) -> void:
-	if _leaving or GameState.settings.reduce_motion:
+	if _leaving or Sound.released or GameState.settings.reduce_motion:
 		return
 	GameState.walk(PACE * minf(delta, TitleScreen.STEP_S))
 	picture.steps = GameState.world.steps
