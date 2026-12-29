@@ -202,7 +202,7 @@ func _fall(arrived: bool) -> void:
 	var amounts := {
 		"splashes": rain, "snow": snowing,
 		"embers": weights["ash"], "ash": weights["ash"], "spray": weights["coast"],
-		"fireflies": Motes.fireflies(map, air, world.lights.dark, rain),
+		"fireflies": Motes.fireflies(map, air, world.lights.dark, rain) * (1.0 - FireflyNights.now() if map != null and map.id == FireflyNights.MAP else 1.0),
 		"leaves": weights["woods"] * (1.0 - 0.5 * rain),
 		# Fainter at night, when it shows only in the candles' light.
 		"room_dust": 1.0 - 0.6 * world.lights.dark if map != null and RoomArt.is_room(map.id) else 0.0,

@@ -1,0 +1,8 @@
+# The Mirefen's fireflies that light together (a feature's flows, read after
+# tools/flows.txt as its own, scripts/features/fireflies/), a line each as in
+# flows.txt. All out by ten on a hero's first nights there, in step within a
+# quarter of a minute; coming out before that, glowing as one with Reduce
+# motion, and none by day.
+fireflies | --map mirefen --at 26,30 --day 3 --hour 22:30 --wait 16 | map=mirefen fireflies=1\.00 [a-z]+ 0\.05 | field night +mirefen
+fireflies-still | --map mirefen --at 26,30 --day 3 --hour 21:30 still --wait 1 | map=mirefen fireflies=0\.[1-9]\d still 0\.\d\d | field night +mirefen
+fireflies-day | --map mirefen --at 26,30 --day 3 --hour 12:00 | map=mirefen fireflies= | field night +mirefen
