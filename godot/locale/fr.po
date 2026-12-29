@@ -14457,10 +14457,6 @@ msgid "Ana"
 msgstr "Ana"
 
 #: assets/data/npcs.json
-msgid "And come dusk, go down to the river. That part isn't a game."
-msgstr "Et ce soir, descendez à la rivière. Ça, ce n'est pas un jeu."
-
-#: assets/data/npcs.json
 msgid "Another lamp lit, and things growing round it already. Mind your feet, child. Some of that is tea."
 msgstr "Encore une lampe allumée, et ça repousse déjà autour. Attention où vous marchez, mon enfant. C'est peut-être de la tisane."
 
@@ -24315,6 +24311,10 @@ msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce q
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
+
+#: scripts/features/river_lanterns/feature.gd
+msgid "Lanterns are going down the river."
+msgstr "Des lanternes descendent la rivière."
 
 #: scripts/features/river_lanterns/feature.gd
 msgid "You set a lantern on the river. It catches up with the others."

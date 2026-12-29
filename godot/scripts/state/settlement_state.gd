@@ -19,8 +19,8 @@ var projects: Array[String] = []
 ## Saved as "wishes" once there is one.
 var wishes := {}
 ## The festival day an age's completion brings (PIX-159): {until (steps),
-## age, won, laid once the hero's lantern is on the river}, and Lantern
-## Night's own marks; saved only while there is one.
+## age, won, told and laid (the lanterns on the river, and the hero's among
+## them)}, and Lantern Night's own marks; saved only while there is one.
 var festival := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null

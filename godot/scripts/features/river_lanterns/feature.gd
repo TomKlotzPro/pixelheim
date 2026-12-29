@@ -13,8 +13,13 @@ func layers() -> Dictionary[String, MapLayer]:
 
 func every_second(world: World) -> void:
 	var here := RiverNight.of(world.view)
-	if here != null:
-		here.light_cart()
+	if here == null:
+		return
+	here.light_cart()
+	# One word of it a festival, wherever in the village the hero is.
+	if RiverNight.now() > 0.0 and not GameState.settlement.festival.get("told", false):
+		GameState.settlement.festival["told"] = true
+		world.messages.log_here("Lanterns are going down the river.")
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
@@ -27,7 +32,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	if not _left_for_hero(world, cell):
 		return false
-	GameState.settlement.festival["laid"] = true
+	GameState.settlement.festival.merge({"told": true, "laid": true}, true)
 	RiverNight.of(world.view).lay()
 	Sound.play("lamp_lit")
 	world.messages.log_here("You set a lantern on the river. It catches up with the others.")

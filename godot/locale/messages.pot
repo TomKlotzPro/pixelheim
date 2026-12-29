@@ -14457,10 +14457,6 @@ msgid "Ana"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "And come dusk, go down to the river. That part isn't a game."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Another lamp lit, and things growing round it already. Mind your feet, child. Some of that is tea."
 msgstr ""
 
@@ -24314,6 +24310,10 @@ msgstr ""
 
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
+msgstr ""
+
+#: scripts/features/river_lanterns/feature.gd
+msgid "Lanterns are going down the river."
 msgstr ""
 
 #: scripts/features/river_lanterns/feature.gd
