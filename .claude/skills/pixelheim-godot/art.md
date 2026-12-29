@@ -116,9 +116,9 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 - Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - `BlockersLayer.slants` cuts and fills the cells' corners where that line slants, so one walks along it; never by water or black ice.
-- The plan only reads the map, and never changes it.
-- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk.
-- An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
+- The plan only reads the map.
+- What is caught in the rock is seen at the second look: low, broken, never like a floor.
+- An `ice` tile is drawn frozen by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
 ## A tent and its camp
