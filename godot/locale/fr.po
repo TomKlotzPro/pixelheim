@@ -5805,6 +5805,10 @@ msgid "Many Tongues"
 msgstr "Mille langues"
 
 #: assets/data/changelog.json
+msgid "Many small things: behind a town gate too, your line of light follows you; the wheel reads a long card; the bag no longer praises a weapon that isn't for you; and after a fall in the Kings' Vault, the mine or the Deepwood, the way back is told."
+msgstr "Beaucoup de petites choses : derrière les portes des villes aussi, votre ligne de lumière vous suit ; la molette lit les longues fiches ; le sac ne vante plus une arme qui n'est pas pour vous ; et après une chute dans le Caveau des rois, la mine ou les Bois-Profonds, on vous dit le chemin du retour."
+
+#: assets/data/changelog.json
 msgid "Maren no longer skips a story: if you went far before visiting her, she tells each one in turn, oldest first, and the main quest's step that waits on it is met"
 msgstr "Maren ne saute plus d'histoire : si vous avez exploré loin avant de lui rendre visite, elle les raconte chacune à leur tour, la plus ancienne d'abord, et l'étape de la quête principale qui l'attend est validée"
 
@@ -6317,6 +6321,10 @@ msgid "On Its Base"
 msgstr "Sur son socle"
 
 #: assets/data/changelog.json
+msgid "On Windows, the first launch in a browser is shorter, and the loading picture moves all along."
+msgstr "Sous Windows, le premier lancement dans un navigateur est plus court, et l'image de chargement bouge tout du long."
+
+#: assets/data/changelog.json
 msgid "On a clear night the moon comes down between the clouds: silver on the roads and the snow, deep blue under the trees, and a long soft shadow behind everything that stands"
 msgstr "Par nuit claire, la lune descend entre les nuages : de l'argent sur les routes et sur la neige, un bleu profond sous les arbres, et une ombre longue et douce derrière tout ce qui tient debout"
 
@@ -6735,6 +6743,10 @@ msgstr "Au-delà de la Porte-Givre la crête lointaine est enneigée elle aussi,
 #: assets/data/changelog.json
 msgid "Past the Walls"
 msgstr "Derrière les murs"
+
+#: assets/data/changelog.json
+msgid "Past the walls of every dungeon the rock is now a picture of its own: old ice and what it caught, a cellar's buried arch, the mine's folded seams, the first king's wall."
+msgstr "Derrière les murs de chaque donjon, la roche est désormais un vrai tableau : la vieille glace et ce qu'elle a pris, l'arche enterrée d'une cave, les veines plissées de la mine, le mur du premier roi."
 
 #: assets/data/changelog.json
 msgid "Paths claim the wardrobe: every path dyes your garb in its colours, deepening with each rank - a Warlord finally LOOKS like a Warlord"
@@ -8221,6 +8233,10 @@ msgid "The Courier's Book"
 msgstr "Le carnet du messager"
 
 #: assets/data/changelog.json
+msgid "The Courier's Hill"
+msgstr "La colline du courrier"
+
+#: assets/data/changelog.json
 msgid "The Deep Hunt"
 msgstr "La Traque des Profondeurs"
 
@@ -9649,6 +9665,10 @@ msgid "The village works describe the chosen work first"
 msgstr "Les chantiers du village décrivent d'abord le chantier choisi"
 
 #: assets/data/changelog.json
+msgid "The village's first mornings have their own ground: ash swept aside by everyone's feet, and the ruts of the carts that bring the timber."
+msgstr "Les premiers matins du village ont leur propre sol : la cendre balayée par les pas de tous, et les ornières des chariots qui apportent le bois."
+
+#: assets/data/changelog.json
 msgid "The village's shops hang their signs on its page, a cave is drawn as a plan with its stairs and torches, and every page fills the frame"
 msgstr "Sur la page du village, chaque boutique montre son enseigne ; une grotte est dessinée en plan, avec ses escaliers et ses torches ; et chaque page remplit le cadre"
 
@@ -10023,6 +10043,10 @@ msgstr "En coulisses, un test veille à ce que le français soit complet : auc
 #: assets/data/changelog.json
 msgid "Under the hood, the pacing model follows each villager's quests in the order they're offered, and every kill quest is handed in where its quarry lives"
 msgstr "Sous le capot, le modèle de rythme suit les quêtes de chaque villageois dans l'ordre où elles sont proposées, et chaque quête de chasse se rend là où vit sa proie"
+
+#: assets/data/changelog.json
+msgid "Under the village's south-east tower, on a small knoll, a signpost and a cat mark the very spot the title's picture is seen from. Press E there: the valley has your hour and your village as it is now, and time goes by while you stay."
+msgstr "Au pied de la tour sud-est du village, sur une petite butte, un panneau et un chat marquent l'endroit même d'où l'on voit l'image du titre. Appuyez sur E : la vallée a votre heure et votre village tel qu'il est, et le temps passe tant que vous restez."
 
 #: assets/data/changelog.json
 msgid "Underground, the Tin Lantern and Liane's Lantern light about twice as wide and brighter, still under a torch"
