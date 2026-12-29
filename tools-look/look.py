@@ -22,7 +22,15 @@ def patched(html):
         html = html[:a] + "window.lookAtOnce = %d; window.lookOrder = 'longest';\n" % (8 if MODE == "steps8" else 4) + open("tools-look/steps.js").read() + html[z:]
     return html
 at = os.path.join("site", "index.html")
-html = open(at, encoding="utf-8").read(); open(at, "w", encoding="utf-8", newline="\n").write(patched(html))
+html = open(at, encoding="utf-8").read()
+if MODE.startswith(("new", "edge")):
+    # The new page itself (its engine's settings are the build's own), and the extensions its export now notes.
+    import re
+    line = re.compile(r"^const GODOT_CONFIG = .*$", re.M); own = line.search(html).group(0)
+    html = line.sub(lambda _: own, open("tools-look/page.html", encoding="utf-8").read())
+    kept = json.load(open("site/shaders.json", encoding="utf-8")); kept["extensions"] = json.load(open("tools-look/extensions.json")); json.dump(kept, open("site/shaders.json", "w", encoding="utf-8"))
+else: html = patched(html)
+open(at, "w", encoding="utf-8", newline="\n").write(html)
 class Quiet(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm", ".js": "text/javascript"}
     def log_message(self, *a): pass

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [one, two, three]
+        set: [new, new2, new3, edge]
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: for n in 8 3 4 6 12 200; do python tools-look/lab.py $n longest; done; for n in 4 200; do python tools-look/lab.py $n game; done
+      - run: python tools-look/look.py ${{ matrix.set }}
         shell: bash
         env:
           PYTHONIOENCODING: utf-8
@@ -34,4 +34,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows-look-${{ matrix.set }}
-          path: tools-look/run.txt
+          path: out

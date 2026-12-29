@@ -25,7 +25,9 @@ with sync_playwright() as p:
     page.goto("http://127.0.0.1:%d/lab.html" % site.server_address[1], wait_until="commit"); began = time.time()
     while time.time() - began < 170:
         time.sleep(1)
-        if page.evaluate("!!window.builtIn"): break
+        try:
+            if page.evaluate("!!window.builtIn"): break
+        except Exception as wrong: print("LAB lost the page:", str(wrong)[:120], flush=True)
     built, took, holds, cores = page.evaluate("[window.built || [], window.builtIn || 0, holds, navigator.hardwareConcurrency]")
     print("LAB", json.dumps({"at once": AT_ONCE, "order": ORDER, "cores": cores, "in all": round(took / 1000, 1), "built": len(built), "linking": round(sum(x[5] for x in built) / 1000), "longest": [[x[0], round(x[5] / 1000, 1)] for x in sorted(built, key=lambda x: -x[5])[:6]],
         "holds over 1 s": [[round(h[0] / 1000, 1), round(h[1] / 1000, 1)] for h in holds if h[1] > 1000]}), flush=True)
