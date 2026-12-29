@@ -437,7 +437,7 @@ def poses(who):
             else:
                 nl = low(l) if 'l' in still else moved(low(l), (0, 0, -1)[s], (0, 0, -2)[s])
                 nr = low(r) if 'r' in still else moved(low(r), (0, 0, 1)[-s], (0, 0, -2)[-s])
-            row.append({'down': d, 'step': f, 'l': nl, 'r': nr})
+            row.append({'down': d, 'step': f, 'l': nl, 'r': nr, 'head': (0, who.get('bowed', 0))})
             if f % 2 and 'rolls' in who:  # a wheel turns as it goes
                 row[-1]['things'] = [(who['rolls'][name], h, over) for name, h, over in who['held'].get(facing, ())]
         hand, held = giving(who, facing), list(who.get('held', {}).get(facing, ()))

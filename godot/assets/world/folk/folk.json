@@ -70,5 +70,11 @@
   "crowd_reader": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "crowd_elder": {"build": "bent", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "crowd_kid": {"build": "girl", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
-  "crowd_player": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4}
+  "crowd_player": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4},
+  "pit_fore": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "pit_tall": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "pit_big": {"build": "huge", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "pit_lass": {"build": "lass", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "pit_old": {"build": "bent", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "pit_lad": {"build": "child", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true}
 }

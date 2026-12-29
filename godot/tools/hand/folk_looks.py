@@ -2667,3 +2667,37 @@ WHO['crowd_kid'] = alike('child_alt', build='girl', skin='brown', H=('jet', 3), 
 WHO['crowd_player'] = alike('joss', skin='brown', H=('soot', 2), A=('rust', 3), C=('soot', 2), props={'lute': (LUTE, (11, 4)), 'side': (LUTE, (6, 7)), 'up': (LUTE_UP, (11, 4))},
                             over={0: (-4, 0, R('..WffW..'))}, rest=WHO['loras']['rest'], held=WHO['loras']['held'], give='l',
                             task=[{'things': [('up', 'r', 1)], 'air': [(10, 17, R('.WW .W. WW.'))]}, {'glad': True, 'air': [(9, 14, R('.WW .W. WW.'))]}, {'things': [('up', 'r', 1)], 'glad': True}, {}])
+
+# ---------------------------------------------------------------- the shift at Blackiron (PitShift), going home: a lamp each, in the hand or on the cap
+def capped(of, cap, cut):
+    """`of`'s three heads in a cap of three: its rows, then the head's own from row `cut` on."""
+    out = []
+    for h, c, n in zip(WHO[of]['head'], cap, cut):
+        rows = c + (h[1] if isinstance(h, tuple) else h)[n:]
+        w = max(map(len, rows))
+        out.append([r.center(w, '.') for r in rows])
+    return tuple(out)
+
+
+FLAME = {'9': (C('flame', 4), C('flame', 4)), '8': (C('flame', 3), C('flame', 3)), '7': (C('flame', 2), C('flame', 2))}
+PIT_LAMP = (R('..4.. .4.3. 44433 39983 38873 .322.'), (2, -1))
+PIT_CAP = (R('..XXXxxx... .XXx44xxzz. .Xx4994xxz. zzzz88zzzzz'), R('..XXXxxx... .XXxxxxxz4. .Xxxxxxz498 zzzzzzzz487'), R('..XXXxxx... .XXxxxxxzz. .Xxxxxxxxz. zzzzzzzzzzz'))
+FLAT_CAP = (R('...XXXxx... .XXXxxxxxz. XXxxxxxxxzz .zzzzzzzzz.'), R('..XXXxx.... .XXxxxxxx.. XXxxxxxxxxz ..zzzzzzzzz'), R('...XXXxx... .XXXxxxxxz. XXxxxxxxxzz .zzzzzzzzz.'))
+FELT_HAT = (R('...XXxxz... ..XXxxxzz.. ..uuuuuuU.. XXXxxxxxxzz .zzzzzzzzz.'),) * 3
+BRACES = {0: (-4, 0, R('.u....u. .u....u. .u....u. .u....u.')), 2: (-4, 0, R('.u....u. ..u..u.. ...uu... ...uu...'))}
+HANGS = {0: {'l': [(17, 29), (14, 30), (13, 29)]}, 1: {'r': [(21, 29), (24, 31), (29, 29)]}, 2: {'r': [(29, 29), (32, 30), (33, 29)]}}   # the arm a lamp hangs from
+HELD_LAMP = {0: [('lamp', 'l', 0)], 1: [('lamp', 'r', 0)], 2: [('lamp', 'r', 0)]}
+SHIFT = dict(key=FLAME, bowed=1)
+
+WHO['pit_fore'] = alike('garrick', head=capped('garrick', PIT_CAP, (2, 2, 2)), skin='fair', H=('stone', 3), A=('slate', 3), C=('soot', 2), X=('timber', 3), over=BRACES,
+                        props=WHO['garrick']['props'], rest=WHO['garrick']['rest'], held=WHO['garrick']['held'], **SHIFT)
+WHO['pit_tall'] = alike('wat', head=capped('wat', FLAT_CAP, (4, 4, 4)), rows=(9, 9), skin='brown', H=('jet', 3), A=('rust', 2), C=('ash', 2), X=('ash', 4), bare=.5,
+                        props={'lamp': PIT_LAMP}, rest=HANGS, held=HELD_LAMP, **SHIFT)
+WHO['pit_tall']['head'][2][6:8] = R('HhHhhhhhjj. .hhhjhhjj..')   # his hair over his ears: before a dark cart they were two eyes
+WHO['pit_big'] = alike('brann', {'T': 'h'}, build='huge', head=capped('brann', PIT_CAP, (2, 1, 3)), skin='tan', H=('hair', 2), A=('khaki', 3), C=('umber', 2), X=('soot', 3), over=BRACES,
+                       props={'pail': PAIL}, held={0: [('pail', 'r', 0)], 1: [('pail', 'r', 0)], 2: [('pail', 'l', 0)]}, **SHIFT)
+WHO['pit_lass'] = alike('ilka', {'4': 'f', '5': '.'}, build='lass', skin='tan', H=('soot', 3), A=('plaster', 3), C=('timber', 2), X=('red', 2), over=BRACES,
+                        props={'lamp': PIT_LAMP}, rest=HANGS, held=HELD_LAMP, **SHIFT)
+WHO['pit_old'] = alike('ferrol', build='bent', head=capped('ferrol', FELT_HAT, (2, 3, 2)), skin='fair', H=('plaster', 5), A=('moss', 3), C=('umber', 2), X=('khaki', 3),
+                       props={'lamp': PIT_LAMP}, rest=HANGS, held=HELD_LAMP, **SHIFT)
+WHO['pit_lad'] = alike('child', head=capped('child', PIT_CAP, (5, 5, 5)), skin='tan', H=('thatch', 4), A=('blue', 2), C=('timber', 2), X=('tile', 3), **SHIFT)
