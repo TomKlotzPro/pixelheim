@@ -1,0 +1,8 @@
+# The stars that fall in the water at night (scripts/features/falling_stars/),
+# a line each as in flows.txt.
+# One over the sea, one that comes by itself; none where no water is in sight,
+# and none with Reduce motion. (A headless run sees 64 pixels across: no pond.)
+falling-star-sea | --map saltmere --at 30,30 --level 9 --day 3 --hour 23:30 --falling-star 0.4 | fallingstar=0\.4 | travel field night +falling-star*
+falling-star-dry | --map blackiron --at 28,8 --level 12 --day 3 --hour 23:30 --falling-star 0.4 | fallingstar= | travel field night +falling-star*
+falling-star-comes | --map saltmere --at 30,30 --level 9 --day 3 --hour 23:30 --wait 14.2 | fallingstar=0\.[0-9] | travel field night +falling-star*
+falling-star-calm | --map saltmere --at 30,30 --level 9 --day 3 --hour 23:30 still --wait 14.2 | fallingstar= | travel field night +falling-star*
