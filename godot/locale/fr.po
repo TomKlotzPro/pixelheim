@@ -2629,6 +2629,10 @@ msgid "A gold arrow at the edge of the screen points the way while your goal is 
 msgstr "Une flèche dorée au bord de l'écran montre le chemin tant que votre but est hors de vue, vers la personne, l'endroit ou la porte qui y mène ; la carte le marque d'un losange doré"
 
 #: assets/data/changelog.json
+msgid "A great wheel stands over Blackiron's mine. It hasn't turned for a long time, and the miners know why."
+msgstr "Une grande roue se dresse au-dessus de la mine de Fernoir. Elle ne tourne plus depuis longtemps, et les mineurs savent pourquoi."
+
+#: assets/data/changelog.json
 msgid "A hero already past a road finds it open"
 msgstr "Un héros qui a déjà franchi une route la trouve ouverte"
 
@@ -3499,6 +3503,10 @@ msgstr "De notre main"
 #: assets/data/changelog.json
 msgid "By lamp or by torch, faces keep their own colours and snow turns to gold. The land has more to tell too: ash in drifts with embers in its cracks, the red earth of Blackiron, old paving that loses its stones to the grass"
 msgstr "À la lampe ou à la torche, les visages gardent leurs couleurs et la neige se dore. La terre aussi en dit plus : la cendre en congères où couve la braise, le sol rouge de Fernoir, de vieux pavés que l'herbe reprend un à un"
+
+#: assets/data/changelog.json
+msgid "By night they lie down round the embers: goblins under a blanket, wolves nose to tail, the great yeti in a ball of fur."
+msgstr "La nuit, ils se couchent autour des braises : les gobelins sous une couverture, les loups le museau dans la queue, le grand yéti en boule dans sa fourrure."
 
 #: assets/data/changelog.json
 msgid "By the Hearth"
@@ -7169,6 +7177,10 @@ msgid "Round the Corner"
 msgstr "Au coin du mur"
 
 #: assets/data/changelog.json
+msgid "Round the Fire"
+msgstr "Autour du feu"
+
+#: assets/data/changelog.json
 msgid "Run home: the dragon comes back to Pixelheim, and this time the village is ready"
 msgstr "Rentrez au village : le dragon revient sur Pixelheim, et cette fois le village est prêt"
 
@@ -7615,6 +7627,10 @@ msgstr "Certains soirs, un renard passe là où les cerfs ne sont pas."
 #: assets/data/changelog.json
 msgid "Somebody's Boots"
 msgstr "Les bottes de quelqu'un"
+
+#: assets/data/changelog.json
+msgid "Something cooks over each fire: fish at the pirates', a haunch at the orcs'. As for the goblins' pot, better not to ask."
+msgstr "Quelque chose cuit sur chaque feu : du poisson chez les pirates, un gigot chez les orcs. Pour la marmite des gobelins, mieux vaut ne pas demander."
 
 #: assets/data/changelog.json
 msgid "Something wrong? \"Report a problem\", in the pause menu, copies a note to send to whoever gave you the game"
@@ -8761,6 +8777,10 @@ msgid "The camera sits a step further back: everyone is smaller on screen and yo
 msgstr "La caméra recule d'un cran : tout le monde est plus petit à l'écran et vous voyez davantage du monde"
 
 #: assets/data/changelog.json
+msgid "The camps of the wild lands are lived in: one sits by the fire, one keeps watch on the road, one goes from the log to the tent. Let one of them see you, and the whole camp gets up."
+msgstr "Les campements des terres sauvages sont habités : l'un s'assoit près du feu, l'autre guette la route, un troisième va de la bûche à la tente. Si l'un d'eux vous aperçoit, tout le camp se lève."
+
+#: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
 msgstr "La grotte au pied de la montagne mène en dessous, une fois le dragon tombé"
 
@@ -9123,6 +9143,10 @@ msgstr "Le conseil de la lanterne attend que les réverbères soient allumés"
 #: assets/data/changelog.json
 msgid "The ledger keeps its text inside its frame and is named for the age: Village projects, Town works, City commissions"
 msgstr "Le registre garde son texte dans son cadre et porte le nom de l'époque : Chantiers du village, Travaux du bourg, Commandes de la cité"
+
+#: assets/data/changelog.json
+msgid "The level over a foe that sits or sleeps comes down to it, and in the journal a chapter's name no longer runs under the letter beside it."
+msgstr "Le niveau d'un ennemi assis ou endormi descend avec lui, et dans le journal le nom d'un chapitre ne passe plus sous la lettre voisine."
 
 #: assets/data/changelog.json
 msgid "The light on every edge is drawn again. A lamp lays a gold crescent on the side it stands on, the moon a silver one, and a low sun gilds whatever faces it. The crescent thickens towards the light and thins to nothing on the dark side, and at noon it leaves your colours alone"

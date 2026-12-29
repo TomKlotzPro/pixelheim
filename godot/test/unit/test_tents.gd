@@ -211,3 +211,17 @@ func _view(map: MapData) -> MapView:
 	view.plan(map.spawn)
 	view.build(root)
 	return view
+
+
+func test_something_cooks_at_the_camps_of_the_living() -> void:
+	for meal: String in CampsLayer.COOKS.values():
+		assert_true(WorldArt.has(TentArt.FAMILY, meal), meal)
+	var cooked := {}
+	for map_id: String in ["overworld", "saltmere", "greyhold", "mirefen"]:
+		var camps := CampsLayer.plan_camps(MapData.load_by_id(map_id))
+		for tent: Vector2i in camps:
+			if camps[tent].has("fire"):
+				var meal: String = camps[camps[tent]["fire"]].get("cooks", "")
+				assert_eq(meal, CampsLayer.COOKS.get(camps[tent]["art"], ""), "%s, %s" % [map_id, tent])
+				cooked[meal] = true
+	assert_eq(cooked.size(), 5, "the four of them, and the dead's bare fires")

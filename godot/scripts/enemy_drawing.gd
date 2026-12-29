@@ -98,7 +98,7 @@ var bell_mark: Sprite2D
 var trick_mark: AnimatedSprite2D
 var _fright_tween: Tween
 var _drop: Sprite2D
-var _sleep_mark: Label
+var _sleep_mark: Node2D
 ## Where its bar stands, from its feet (over_head, PIX-314), and the highest
 ## its head reaches (crown_of); a boss's as it faces us and turned away.
 var bar_at := BAR_Y
@@ -922,11 +922,26 @@ func called(strength: float) -> void:
 ## A sleeper's "Z" over it (`on`), or gone as it gets up (PIX-252).
 func sleep(on: bool) -> void:
 	if on and _sleep_mark == null:
-		_sleep_mark = sleep_cue(Vector2(3.0, bar_at - 2.0))
+		_sleep_mark = Node2D.new()
+		_sleep_mark.add_child(sleep_cue(Vector2(3.0, bar_at - 2.0)))
 		foe.add_child(_sleep_mark)
 	elif not on and _sleep_mark != null:
 		_sleep_mark.queue_free()
 		_sleep_mark = null
+
+
+## Down by its fire or lying (`pose`), its bars and its tag come down with its
+## head; back up as it gets on its feet.
+func stoop(pose: String) -> void:
+	var head := Ink.head(foe.sprite.sprite_frames, pose + "_right", foe.rest_at)
+	lift(0.0 if pose == "idle" else minf(0.0, bar_at + HEAD_CLEAR - floorf(head.position.y)))
+
+
+## Lying as it does now, its "Z" is over its head, beside its tag.
+func lain() -> void:
+	if _sleep_mark != null and foe.peace.pose == "lie":
+		var head := Ink.head(foe.sprite.sprite_frames, foe.sprite.animation, foe.rest_at).get_center().x
+		_sleep_mark.position = Vector2(roundf(maxf(head, 2.0) if head >= 0.0 else minf(head, -14.0)), -lifted)
 
 
 ## A named foe asleep for good in its room (the Hollow King on his gold,

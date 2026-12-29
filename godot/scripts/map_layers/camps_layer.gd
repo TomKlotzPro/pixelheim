@@ -94,6 +94,12 @@ const THINGS := {"board": "board_projects", "wanted": "board_wanted", "post": "p
 const STEPS := {"board_projects": 4, "board_wanted": -4, "post_box": 4}
 ## The pieces HamletArt draws, by kind.
 const DRAWN := {"fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
+## What stands over a camp's fire, by its tent: the dead cook nothing, nor
+## does the yeti.
+const COOKS := {
+	"goblin": "cook_pot", "goblin_mine": "cook_pot", "orc": "cook_spit", "troll": "cook_spit",
+	"pirate": "cook_fish", "bandit": "cook_kettle", "traveller": "cook_kettle", "traveller_snow": "cook_kettle",
+}
 ## A burning house lights the ground as a few soft pools (PIX-285): one for
 ## each part of it at most FIRE_POOL cells a side, from the part's middle
 ## to FIRE_REACH pixels past its corners. A light on every flame put three
@@ -460,6 +466,8 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 			shut[laid[part[0]]] = true
 			if part[0] != "bed":
 				lows[laid[part[0]]] = true
+	if laid.has("fire") and COOKS.has(camp["art"]):
+		out[laid["fire"]]["cooks"] = COOKS[camp["art"]]
 	# Its stash's cell kept from the camps after, and from what the plan
 	# lays after them (stash_cells); a cell off another camp's where it can.
 	var own: Array = [tent, tent + Vector2i.RIGHT]
@@ -1066,6 +1074,10 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		root.add_child(sprite)
 	if piece["kind"] == "fire":
 		_add_camp_fire(view, root, cell)
+		if piece.has("cooks"):
+			var meal := WorldArt.sprite(TentArt.FAMILY, piece["cooks"])
+			meal.position = Vector2(TILE / 2.0, TILE - foot.end.y)
+			root.add_child(meal)
 
 
 ## A camp's fire in its ring, where tents.json says it burns.

@@ -39,8 +39,8 @@ static var _glint: SpriteFrames
 
 
 ## A wild pack's camp (PIX-554), drawn on the tents' sheet: the ring its fire
-## burns in, a bedroll, a log to sit on.
-const CAMP := ["camp_fire", "bedroll", "camp_log"]
+## burns in, a bedroll, a log to sit on, and what stands over the fire.
+const CAMP := ["camp_fire", "bedroll", "camp_log", "cook_pot", "cook_spit", "cook_fish", "cook_kettle"]
 
 
 ## The sheet one of our own things is on (WorldArt).

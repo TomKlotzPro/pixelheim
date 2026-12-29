@@ -15,7 +15,9 @@ from kit import *
 HERE = os.path.join(WORLD, 'foes')
 FRONT, SIDE, BACK = 0, 1, 2
 COLUMNS = {'idle': 4, 'walk': 6, 'windup': 2, 'attack': 3, 'hurt': 1, 'death': 4}
-FPS = {'idle': 4, 'walk': 10, 'windup': 6, 'attack': 12, 'hurt': 8, 'death': 8}
+FPS = {'idle': 4, 'walk': 10, 'windup': 6, 'attack': 12, 'hurt': 8, 'death': 8, 'sit': 3, 'lie': 1}
+# What those that camp do there, after all the rest: by the fire, and asleep on one side.
+CAMP = {'sit': 4, 'lie': 2}
 
 # A foot's way through a step: how far ahead, how high. The other foot is three frames behind.
 STEP = [(1, 0), (.35, 0), (-.35, 0), (-1, 0), (-.4, 1), (.5, .8)]
@@ -35,6 +37,31 @@ KEY['-'] = (C('flame', 1), C('flame', 2))
 
 def rows(text):
     return [r.strip() for r in text.strip().split('\n')]
+
+
+def tilted(art, turn, mid=(0, 0)):
+    """A map laid over by `turn` degrees (above 0: its top goes left), and where its place `mid` went. It is doubled twice along its own lines
+    first and sampled from that, so a line stays a line."""
+    wide = max(map(len, art))
+    a = np.array([list(r.ljust(wide, '.')) for r in art])
+    h, w = a.shape
+    for _ in range(2):
+        p = np.pad(a, 1, constant_values='.')
+        up, left, right, down = p[:-2, 1:-1], p[1:-1, :-2], p[1:-1, 2:], p[2:, 1:-1]
+        big = a.repeat(2, 0).repeat(2, 1)
+        big[::2, ::2] = np.where((left == up) & (up != right) & (left != down), left, a)
+        big[::2, 1::2] = np.where((up == right) & (up != left) & (right != down), right, a)
+        big[1::2, ::2] = np.where((left == down) & (left != up) & (down != right), left, a)
+        big[1::2, 1::2] = np.where((down == right) & (left != down) & (up != right), right, a)
+        a = big
+    n = math.ceil(math.hypot(h, w)) | 1
+    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    v, u = np.mgrid[0:n, 0:n] - n // 2
+    x, y = np.floor((u * c - v * s + w / 2) * 4).astype(int), np.floor((u * s + v * c + h / 2) * 4).astype(int)
+    on = (x >= 0) & (y >= 0) & (x < 4 * w) & (y < 4 * h)
+    out = np.where(on, a[np.clip(y, 0, 4 * h - 1), np.clip(x, 0, 4 * w - 1)], '.')
+    mx, my = mid[0] + .5 - w / 2, mid[1] + .5 - h / 2
+    return [''.join(r) for r in out], (round(mx * c + my * s) + n // 2, round(my * c - mx * s) + n // 2)
 
 
 def stroke(n, pts, w):
@@ -187,6 +214,7 @@ class Foe:
     near = -.5                            # where the near shoulder is, seen from the side
     faces = {}
     ring = -2
+    camps = ()                            # which of CAMP it does
 
     # ---- drawing
     def px(self, x, y):
@@ -318,23 +346,33 @@ class Foe:
         def right():
             j = elbow(R, hand, self.arm, {FRONT: 1, SIDE: -1, BACK: -1}[f] * (1 if hand[1] > R[1] - 2 else -1))
             self.arms(R, j, hand, True)
-            self.held(*hand, p.turn, p)
+            if not p.down:
+                self.held(*hand, p.turn, p)
             self.fistat(*hand, True)
 
         def left():
             j = elbow(L, off, self.arm, {FRONT: -1, SIDE: -1, BACK: 1}[f] * (1 if off[1] > L[1] - 2 else -1))
             self.arms(L, j, off, False)
-            self.second(*off, p.offturn, p)
+            if not p.put:
+                self.second(*off, p.offturn, p)
             self.fistat(*off, False)
 
         self.under(f, p)
+        if p.down:
+            self.held(*p.down, p)
+        if p.put:
+            self.second(*p.put, p)
         if offlevel == 0:
             left()
         if p.level == 0:
             right()
-        self.legs(f, p, hip)
+        ahead = p.knees and f != BACK         # seated, its knees stand before its coat
+        if not ahead:
+            self.legs(f, p, hip)
         self.trunk(f, p, hip)
         self.mid(f, p)
+        if ahead:
+            self.legs(f, p, hip)
         if offlevel == 1:
             left()
         if p.level == 1:
@@ -370,7 +408,7 @@ class Foe:
             else:
                 a = (hip[0] + side * self.stance * .9, hip[1])
                 b = (side * self.stance + p.feet[k][0], p.feet[k][1])
-            j = elbow(a, (b[0], b[1] - 1), self.leg * .5, -1 if f == SIDE else side * .4)
+            j = p.knees[k] if p.knees else elbow(a, (b[0], b[1] - 1), self.leg * .5, -1 if f == SIDE else side * .4)
             self.limb([a, j, (b[0], b[1] - 1)], self.legw, (self.trousers[0], self.trousers[1] - (f == SIDE and k)))
             self.foot(f, b[0], b[1], k == 0)
 
@@ -425,7 +463,7 @@ class Foe:
         if self.chin and f == FRONT:
             level = offlevel = 1
         return SimpleNamespace(hip=(0, 0), chest=(0, 0), head=(0, 0), feet=((0, 0), (0, 0)), hand=(x, y), off=off, turn=turn, offturn=-60,
-                               level=level, offlevel=offlevel, face='', arc=None, dash=0, hit=0, pull=0, loose=0, free=0, short=1, anim=anim, i=i)
+                               level=level, offlevel=offlevel, face='', arc=None, dash=0, hit=0, pull=0, loose=0, free=0, short=1, knees=None, down=None, put=None, anim=anim, i=i)
 
     rest_off = {FRONT: (1., .75), SIDE: (.35, .8), BACK: (-1., .75)}
 
@@ -501,9 +539,30 @@ class Foe:
             p.chest = (p.chest[0] - (f == SIDE), 1)
             p.head = (p.head[0] - (f == SIDE), 1)
 
+    def sit(self, f, p, i):
+        """On the ground, its back a little round, a slow breath: knees up from the side, legs crossed from before and behind.
+        What each does there is its own (`rests`)."""
+        b = [0, 0, 1, 1][i]
+        p.hip = (-3 * (f == SIDE), self.leg - 3)
+        p.chest, p.head = (f == SIDE, b), (f == SIDE, 1)
+        if f == SIDE:
+            p.feet, p.knees = ((4, 0), (7.5, 0)), ((1.8, -6.6), (4.2, -7))
+            p.hand, p.off, p.level, p.offlevel = (.62, .6), (.9, .55), 2, 0
+        else:
+            k = 1 if f == FRONT else -1
+            p.feet, p.knees = (((self.stance + 1.6) * k, 0), (-(self.stance + 2) * k, 1)), ((-7 * k, -2.6), (7 * k, -2.6))
+            p.hand, p.off = (-.8 * k, 1), (.8 * k, 1)
+            p.level = p.offlevel = 2 if f == FRONT else 0
+        self.rests(f, p, i)
+
+    def rests(self, f, p, i):
+        """Its own small thing to do by a fire."""
+
     def frame(self, f, anim, i):
         if anim == 'death' and i > 1:
             return self.fallen(i)
+        if anim == 'lie':
+            return self.asleep(f, i)
         return self.figure(f, self.pose(f, anim, i))
 
     def fallen(self, i):
@@ -517,8 +576,84 @@ class Foe:
         self.cel.outline()
         return self.cel
 
+    def columns(self):
+        return dict(COLUMNS, **{anim: CAMP[anim] for anim in self.camps})
+
+    # ---- asleep
+    cloth = ('timber', 2)                 # what it has over it: matter and tone
+    girth = 1, 1                          # how long and how high it is under that, a grown man's 1
+    pillow = 0                            # how much higher its head lies than on its arm alone
+    laid = {FRONT: 60, SIDE: -30, BACK: 60}  # how far its head is laid over
+
+    def asleep(self, f, i):
+        """On one side by the fire, knees drawn up, its head on an arm: to the left if it faces us or turns its back, else to the right."""
+        self.f, self.p, self.cel = f, self.ease(f, 'lie', i), self.new()
+        self.p.face, s = 'sleep', 1 if f == SIDE else -1
+        self.beside(f, s)
+        self.soles(f, s)
+        self.limb([(5 * s, -3), (8 * s, -1), (12.5 * s, -1)], self.armw + 1, self.sleeve)
+        self.fistat(12.5 * s, -1, True)
+        if f != BACK:
+            self.laidhead(f, s, i)
+        back = [(-11, -1), (-12, -4), (-9, -8), (-5, -9.8 - i), (2, -9.8 - i), (6, -8 - i), (7.5, -4), (6, 0), (2, .8), (-6, .8)]
+        knees = [(-12, -1), (-12.4, -4), (-9, -7.6), (-6.4, -9.4 - i), (-2.6, -9.4 - i), (4, -8 - i), (6.4, -5.6), (6, -2), (3, -1), (0, 1), (-4, 1), (-7, 0)]
+        self.cover(s, back if f == BACK else knees, [[(4, -8 - i), (2, -3)]] if f == BACK else [[(-4, -8 - i), (-1, -4), (-1, 0)], [(3, -7 - i), (4, -3)]])
+        if f == BACK:
+            self.laidhead(f, s, i)
+        self.atop(f, s, i)
+        xs = np.nonzero(self.cel.a.any(0))[0]  # the whole of it lies over its foot
+        self.cel.c = np.roll(self.cel.c, self.cell // 2 - (xs[0] + xs[-1] + 1) // 2, 1)
+        self.cel.outline()
+        return self.cel
+
+    def cover(self, s, pts, folds):
+        """Cloth over a body: light where it turns up to the left, its folds, its hem in the dark. Told from its neck, where the head begins."""
+        ramp, tone = self.cloth
+        to = lambda way: [self.px(6.5 * s + (x - 6.5) * s * self.girth[0], y * self.girth[1]) for x, y in way]
+        m = poly(self.cell, self.cell, to(pts))
+        part = self.new()
+        part.fill(m, ramp, tone)
+        part.fill(m & ~move(m, 1, 3), ramp, tone + 1)
+        part.fill(m & ~move(m, -1, -2), ramp, tone - 1)
+        for way in folds:
+            part.fill(m & stroke(self.cell, to(way), 1), ramp, tone - 1)
+        self.sewn(part, m, s)
+        self.lay(part)
+
+    def sewn(self, part, m, s):
+        """What is on that cloth."""
+
+    def dozing(self, f):
+        """Its head with its eyes shut, a map."""
+        art = [list(r.ljust(max(map(len, self.heads[f])), '.')) for r in self.heads[f]]
+        faces = self.faces.get(f, {})
+        for dx, dy, patch in faces.get('sleep', faces.get('shut', [])):
+            for y, r in enumerate(patch.split('/')):
+                for x, c in enumerate(r):
+                    if c != '.':
+                        art[dy + y][dx + x] = c
+        return [''.join(r) for r in art]
+
+    def laidhead(self, f, s, i):
+        art, _ = tilted(self.dozing(f), self.laid[f])
+        self.paste(art, 9.6 * s, -6 - self.pillow + len(art) // 2)
+
+    def beside(self, f, s):
+        """What lies by it, within reach."""
+
+    def soles(self, f, s):
+        for x, y in ((-12, -3), (-13, -1)):
+            self.paste('dd\ncd\ncc', self.toe(x, s), y)
+
+    def toe(self, x, s):
+        """Where on the ground that place of a grown man's body is on this one."""
+        return (6.5 + (x - 6.5) * self.girth[0]) * s
+
+    def atop(self, f, s, i):
+        """Over the cloth."""
+
     def sheet(self):
-        out = [[self.frame(f, anim, i) for anim, n in COLUMNS.items() for i in range(n)] for f in (FRONT, SIDE, BACK)]
+        out = [[self.frame(f, anim, i) for anim, n in self.columns().items() for i in range(n)] for f in (FRONT, SIDE, BACK)]
         edge = np.ones((self.cell, self.cell), bool)
         edge[1:-1, 1:-1] = False
         cut = [(f, k) for f, row in enumerate(out) for k, cel in enumerate(row) if (cel.a & edge).any()]
@@ -532,8 +667,8 @@ class Foe:
         mid = self.cell // 2
         top = int(np.nonzero(sheet[0][0].a[:, mid - 3:mid + 3].any(1))[0][0])
         at, cols = 0, {}
-        for anim, n in COLUMNS.items():
-            cols[anim] = {'at': at, 'frames': n, 'fps': self.fps.get(anim, FPS[anim]), 'loop': anim in ('idle', 'walk')}
+        for anim, n in self.columns().items():
+            cols[anim] = {'at': at, 'frames': n, 'fps': self.fps.get(anim, FPS[anim]), 'loop': anim in ('idle', 'walk', *CAMP)}
             at += n
         return {'cell': self.cell, 'foot': [mid, self.ground], 'columns': cols, 'rows': ['front', 'side', 'back'],
                 'stride': round(self.cell / (8 if self.hover else 12), 1),  # about what the foot that stands goes back in a frame

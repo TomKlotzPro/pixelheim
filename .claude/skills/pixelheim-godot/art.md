@@ -19,8 +19,8 @@ Every picture of the world is ours, in git, painted by a Python script. Never ed
 - Figures go through `kit.grid`: a row a facing, a column a frame. A sheet wider than 4,096 px folds by itself, and its json says `line`.
 - `test_world_art` holds every family to `hand.md`: hard alpha, an empty border, the foot on the picture, no glow outside it. `kit.py`, run by itself, checks the kit.
 - A script run again gives the same pixels, not always the same bytes: commit only the sheets you changed.
-- A png or a json is exported by itself. Any other kind of file needs `include_filter` in export_presets.cfg (`test_export.py`).
-- A colour is changed in `kit.py` and nowhere else, then every script that uses it is run again. The shaders' colours come from it too, by `water.py` (`test_paintbox`).
+- A png or a json is exported by itself. Any other file needs `include_filter` in export_presets.cfg (`test_export.py`).
+- A colour is changed in `kit.py` alone, then every script that uses it is run again. The shaders' colours come from it too, by `water.py` (`test_paintbox`).
 
 ## Who draws what, and who stands it
 
@@ -39,7 +39,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
-| courier's hill | `hill.py` | `hill` | `Hill` |
+| courier's hill, Blackiron's wheel | `hill.py`, `headframe.py` | `hill`, `headframe` | `Hill`, `GreatWheel` |
 | grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc`, `road_shape.gdshaderinc` |
 | the clouds, seen by their shadows | `clouds.py` | `cloud_shapes.png` | `cloud_shape.gdshaderinc` |
 | the square's floor | `square.py` | `square_0..4.png` | `Streets.floor_of` |
@@ -117,7 +117,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 - Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - `BlockersLayer.slants` cuts and fills the cells' corners where that line slants, so one walks along it; never by water or black ice.
 - The plan only reads the map.
-- What is caught in the rock is seen at the second look: low, broken, never like a floor.
+- What is caught in the rock is low, broken, never like a floor.
 - An `ice` tile is drawn frozen by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
@@ -125,7 +125,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 - `TentArt.SLEEPERS` says which species sleeps in which tent; the others take the `traveller`'s. A tent stands on two cells, its measures from `tents.json`: `flaps`, `lamp`, `smoke`, `door`.
 - `TentArt.pitch` stands one with its shadow and its smoke. The glow before its door is a picture: a tent adds no light to a map.
-- `CampsLayer.plan_camps` places a pack's tent, fire, bedroll and log. None of them may close a way (`test_ways`).
+- `CampsLayer.plan_camps` places a pack's tent, fire (`COOKS`: what hangs over it), bedroll and log. None may close a way (`test_ways`).
 
 ## A person, and what the hero wears
 
@@ -143,9 +143,9 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 ## A beast, a foe, a great foe
 
-1. Draw it in its script, and run that with its name. A foe on two legs has a person's three rows. A beast, a great foe and a named one have two, towards us and away, both going right.
+1. Draw it in its script, and run that with its name. A foe on two legs has a person's three rows. A beast, a great foe and a named one have two, towards us and away, both going right. One that camps has `sit` and `lie` after all the rest (`test_those_that_camp_sit_and_lie`).
 2. A line in `Figures.MONSTERS`. A named foe needs none: `bosses/<name>` is worn as soon as `bosses.json` has it. Nor do a pack's other looks, once drawn: `<sheet>_second` is worn by every other one of the kind, `<sheet>_leader` by an elite (`Figures.coats`).
-3. How near it stands and bites is `reach.stands` in `combat.json`, a rule and not a measure of its picture: `test_combat_feel` holds that a bigger drawing changes no fight.
+3. How near it stands and bites is `reach.stands` in `combat.json`: a bigger drawing changes no fight (`test_combat_feel`).
 4. Its plate for the bestiary (`tools/beasts/`), then `hud_art.py`, where `FACES` says where its face is. A trick's callout is in `PARTS` of `codex_art.py`.
 
 - The rules' times win over the painter's (`FigureArt.SECONDS`). `windup` is held on its last frame while the blow is told, and `attack` plays as it lands: draw its reach out on the first frame. A named one's four show the sweep, the landing, its weight held there (`FALLS`), and it rises.

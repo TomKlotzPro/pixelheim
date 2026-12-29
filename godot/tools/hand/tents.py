@@ -1054,8 +1054,96 @@ def camp_log():
     return done(c, 13)
 
 
+def _stands(c, feet, top, ramp, thick, cord):
+    """What hangs over a fire hangs from: its poles from their `feet` to where they cross, tied with cord."""
+    for (x, y), t in feet:
+        way = (top[0] - x) / (y - top[1])
+        pole = stroke(((x, y), ((x + top[0]) / 2 + way * 1.2, (y + top[1]) / 2), (top[0] + way * 4, top[1] - 4)), *thick)
+        lay(c, lambda n: solid(n, pole, ramp, t, 2))
+    if cord:
+        c.rect(top[0] - 2, top[1] - 1, top[0] + 2, top[1] + 1, C('straw', 1)); c.rect(top[0] - 2, top[1] - 1, top[0] + 1, top[1] - 1, C('straw', 2))
+        c.dot(top[0] - 1, top[1] + 1, C('straw', 0)); c.dot(top[0] + 1, top[1], C('straw', 0))
+
+
+def cook_pot():
+    """The goblins': three crooked sticks, a black pot that fell off somebody's cart, and an old boot in the soup."""
+    c = Cel(W, H)
+    _stands(c, (((31, 73), 3), ((57, 73), 2)), (44, 38), 'cocoa', (1.3, 1.1, .9), True)
+    c.line(44, 40, 44, 45, C('blackiron', 3))
+    def pot(n):
+        n.fill(ellipse(H, W, 44, 54, 7.6, 5.8) & (YY > 50), 'blackiron', 2)
+        n.fill(ellipse(H, W, 42.6, 53, 5.4, 4.4) & (YY > 50), 'blackiron', 3)
+        n.fill(ellipse(H, W, 41, 52.6, 1.6, 2) & (YY > 50), 'blackiron', 4)
+        n.fill(ellipse(H, W, 45, 56, 6.4, 4.6) & ~ellipse(H, W, 43, 54, 6.6, 4.8) & (YY > 50), 'blackiron', 1)
+        n.rect(36, 49, 52, 50, C('blackiron', 3)); n.rect(36, 49, 47, 49, C('blackiron', 4)); n.rect(48, 50, 52, 50, C('blackiron', 1))
+    lay(c, pot)
+    c.line(37, 48, 43, 45, C('blackiron', 3)); c.line(45, 45, 51, 48, C('blackiron', 2))                # its handle
+    c.map(38, 47, ['.jj.jjj.......', 'jkkjkkkj...jj.'], {'j': C('gel', 3), 'k': C('gel', 2)})                # the soup
+    lay(c, lambda n: n.map(46, 39, ['.ssssss.', 'aBBBBBbs', 'aBbbbbbb', 'abbb.bb.', 'abba....', 'abba....', 'abba....', 'aLLa....', 'abba....'],
+                           {'a': C('boot', 1), 'b': C('boot', 2), 'B': C('boot', 3), 's': C('canvas', 3), 'L': C('canvas', 2)}))
+    c.rect(45, 48, 51, 48, C('gel', 2)); c.dot(47, 48, C('gel', 3)); c.dot(50, 48, C('gel', 3))
+    c.outline()
+    return done(c, 44)
+
+
+def cook_spit():
+    """The orcs': two forked posts and a haunch nobody asks the name of."""
+    c = Cel(W, H)
+    for x, t in ((28, 3), (60, 2)):
+        post = stroke(((x, 73), (x + .4, 62), (x, 53)), 1.6, 1.3, 1.2) | stroke(((x, 55), (x - 2.6, 49)), 1) | stroke(((x, 55), (x + 2.6, 49)), 1)
+        lay(c, lambda n: solid(n, post, 'cocoa', t, 2))
+    bar = thread((23, 52), (44, 51.4), (65, 52))
+    for x, y in bar:
+        c.dot(x, y, C('blackiron', 3)); c.dot(x, y + 1, C('blackiron', 1))
+    def meat(n):
+        body = ellipse(H, W, 43, 52, 9.6, 5.8) | ellipse(H, W, 37.6, 52.6, 6, 5) | area((48, 48), (54, 50.4), (55, 53), (49, 56))
+        n.fill(body, 'russet', 2)
+        n.fill(ellipse(H, W, 41, 50.4, 9, 4.4) & body, 'russet', 3)
+        n.fill(ellipse(H, W, 38.6, 49, 4.4, 1.8) & body, 'russet', 4)
+        n.shade(body & (YY > 55), -1)
+        for x0, y0, x1, y1 in ((36, 48, 34, 56), (41, 47, 39, 57), (46, 47, 44, 57)):                     # the cuts, crisp at their edges
+            n.line(x0, y0, x1, y1, C('russet', 1)); n.line(x0 - 1, y0, x1 - 1, y1, C('russet', 4))
+        n.c = np.where(body, n.c, -1)
+        n.map(54, 49, ['.pq', 'ppq', 'pp.', 'ppq', '.pq'], {'p': C('ivory', 3), 'q': C('ivory', 2)})
+    lay(c, meat)
+    c.outline()
+    return done(c, 44)
+
+
+FISH = ['...ss...', '..sSSs..', '..SwSs..', '.sSkSst.', '.sSSStt.', '.SSSSut.', '.SSSuut.', '.sSSuut.', '..SSut..', '..sSut..', '...St...', '..sttt..', '.ss..tt.']
+
+
+def cook_fish():
+    """The pirates': this morning's catch, on sticks stuck in the sand round the fire."""
+    c = Cel(W, H)
+    K = {'s': C('slate', 3), 'S': C('slate', 4), 'w': C('slate', 5), 't': C('slate', 2), 'u': C('russet', 4), 'k': INK}
+    for x0, y0, x1, y1, flip in ((29, 72, 35, 46, False), (59, 72, 53, 46, True)):
+        lay(c, lambda n: [n.dot(x, y, C('oak', 3)) for x, y in thread((x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2), (x1, y1))])
+        lay(c, lambda n: n.map(int((x0 + x1) / 2) - 3, 49, FISH, K, flip))
+    c.outline()
+    return done(c, 44)
+
+
+def cook_kettle():
+    """A soldier's, and whoever travels far enough to miss one: three straight irons and a kettle with its lid on."""
+    c = Cel(W, H)
+    _stands(c, (((32, 73), 4), ((56, 73), 3)), (44, 43), 'blackiron', (.8, .8, .8), False)
+    c.line(44, 44, 44, 48, C('blackiron', 4))
+    def kettle(n):
+        body = ellipse(H, W, 44, 55, 6.6, 5) | area((38, 52, 1), (50, 52, 1), (51, 58, 1), (37, 58, 1))
+        n.fill(body, 'oldcopper', 2)
+        n.fill(body & (XX < 45) & (YY < 58), 'oldcopper', 3); n.fill(ellipse(H, W, 41, 54, 1.8, 2.6), 'oldcopper', 4)
+        n.shade(body & (YY > 57), -1); n.fill(body & (XX > 48), 'oldcopper', 1)
+        n.map(50, 51, ['..aa', '.ab.', 'ab..', 'b...'], {'a': C('oldcopper', 3), 'b': C('oldcopper', 2)})   # its spout
+        n.rect(39, 50, 49, 51, C('oldcopper', 4)); n.rect(45, 51, 49, 51, C('oldcopper', 2)); n.rect(43, 48, 45, 49, C('oldcopper', 3))
+    lay(c, kettle)
+    c.line(38, 50, 42, 47, C('blackiron', 3)); c.line(46, 47, 50, 50, C('blackiron', 2))
+    c.outline()
+    return done(c, 44)
+
+
 def pieces():
-    return {draw.__name__: piece(draw) for draw in SLEEPERS} | {draw.__name__: draw() for draw in (camp_fire, bedroll, camp_log)}
+    return {draw.__name__: piece(draw) for draw in SLEEPERS} | {draw.__name__: draw() for draw in (camp_fire, bedroll, camp_log, cook_fish, cook_kettle, cook_pot, cook_spit)}
 
 
 if __name__ == '__main__':
