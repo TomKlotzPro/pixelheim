@@ -55,6 +55,7 @@ const int LAND_MINED = 18;
 const int LAND_PAVED = 19;
 const int LAND_MOSS = 27;
 const int LAND_STUBBLE = 28;
+const int LAND_CHAR = 29;
 // Grass as dry as the south's, whatever its climate.
 const int LAND_DRY = -1;
 // Under this the drifts' noise is the darker tone, over that the lighter;
@@ -253,11 +254,11 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	if (land == LAND_SNOW) {
 		return snow_at(px, broad, fine, out_px, way);
 	}
-	if (land == LAND_ASH || land == LAND_MINE) {
+	if (land == LAND_ASH || land == LAND_MINE || land == LAND_CHAR) {
 		return ash_at(px, land, broad, fine, out_px);
 	}
 	n -= max(push, 0.0) * DRIFT_PUSH + min(push, 0.0) * DRIFT_PUSH * 0.5;
-	int tone = n < DRIFT_DARK ? 2 : (n > DRIFT_LIGHT ? 4 : 3);
+	int tone = land == LAND_STUBBLE ? (n < 0.46 ? 3 : 4) : (n < DRIFT_DARK ? 2 : (n > DRIFT_LIGHT ? 4 : 3));
 	// The turf over a road's far side ends in its own shadow; past its near
 	// one the blades catch the light.
 	if (out_px < 2.0 && way.y > 0.3) {
@@ -273,11 +274,11 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	float pick = ground_hash(block.xy + 0.5);
 	// In families: rich where the ground's broad green is, bare elsewhere.
 	vec2 middle = px - block.zw + 16.0;
-	float thick = land_grown(middle).g * 2.0 * (0.4 + 1.2 * land_broad(middle + 300.0).g);
+	float thick = land == LAND_STUBBLE ? 2.6 : land_grown(middle).g * 2.0 * (0.4 + 1.2 * land_broad(middle + 300.0).g);
 	float row = clamp(floor(thick * 3.2 + fract(pick * 13.7) * 3.0 - 1.0), 0.0, 7.0);
 	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), row), pick, 0);
-	if (land == LAND_MIRE && code > 7) {
-		code = 0;  // no meadow flower in the mire
+	if ((land == LAND_MIRE || land == LAND_STUBBLE) && code > 7) {
+		code = 0;  // no meadow flower in the mire, nor in what burnt
 	}
 	if (code == 0 && tone == 2 && rippled(px)) {
 		tone = 3;
