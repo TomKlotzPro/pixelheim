@@ -148,7 +148,7 @@ PAINTBOX = {
     # Its dark is a hair off that of any other ramp: the game lays the rock wherever a wall's picture has it (dungeon.gdshader)
     'mould':   ['2d2036', '45313c', '5d4343', '7b594a', 'a07a5c', 'c8a67c'],
     'lode':    ['2a1c36', '482c3f', '643e49', '84544d', 'a66a54', 'cc9868'],
-    'abyss':   ['15243f', '1e4159', '2a5f6f', '3b7e7d', '589d90', '93c5a9'],
+    'abyss':   ['15243f', '224a63', '306c7a', '438a86', '5fa595', '98c9ac'],
     'floe':    ['132646', '183b63', '20557f', '2f7799', '6aa8bc', 'c0e4e2'],
     'sunk':    ['1b1f42', '34375f', '535881', '7b84a8', 'aab6cc'],  # wood, seen through an arm's length of ice
     'marble':  ['2d2037', '413153', '574569', '716084', '9181a9', 'bbadcd'],

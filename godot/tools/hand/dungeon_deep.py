@@ -369,7 +369,9 @@ def sea_deep():
 def mine_deep():
     """Beds the mountain folded, and broke; the black seam they came for; what they took of it, and the gallery nobody goes back to."""
     s, g = Section('lode'), rng(731)
-    slip = np.where((s.xx > 196 + 13 * np.sin(s.yy * 2 * np.pi / TALL)) & (s.xx < 452 + 10 * np.sin(s.yy * 2 * np.pi / TALL + 2)), 19, 0)
+    way = s.yy * 2 * np.pi / TALL
+    faults = [x0 + far * np.sin(way + turn) + 5 * np.sin(3 * way + turn) + 1.5 * np.sin(11 * way) for x0, far, turn in ((198, 32, 0), (450, 26, 2))]
+    slip = np.where((s.xx > faults[0]) & (s.xx < faults[1]), 19, 0)
     thick, tones = (26, 13, 40, 24, 9, 35, 18, 51, 11, 30, 21, 44, 15, 47), (1, 2, 1, 0, 2, 1, 2, 1, 3, 1, 2, 1, 2, 0)
     x = np.arange(WIDE) * 2 * np.pi / WIDE
     fold = 34 * np.sin(x + .5) + 11 * np.sin(2 * x + 1.3) + 3 * np.sin(5 * x)
@@ -386,8 +388,8 @@ def mine_deep():
     s.by((down < 1) & (cloud(5, 21, 733) > .42), 1)
     long = np.array((61, 34, 83, 47, 29, 71, 41, 97, 27, 59, 38, 88, 33, 90))[k]
     s.lay((np.mod(s.xx + k * 23 + 4 * np.sin(k * 2.1 + down * .22), long) < 1) & (cloud(7, 9, 734) > .5), 0)
-    for x0, far, turn in ((196, 13, 0), (452, 10, 2)):  # where it slipped
-        m = np.abs(s.xx - (x0 + far * np.sin(s.yy * 2 * np.pi / TALL + turn))) < 1
+    for fault in faults:  # where it slipped
+        m = np.abs(s.xx - fault) < 1
         s.lay(m, 0); s.by(by(m, 1, 0) & ~m, 1)
     # the seam: black, and wherever it broke it gives the lamp back
     swells = 13 + 7 * np.sin(x * 2 + .8) + 4 * np.sin(x * 5 + 2)

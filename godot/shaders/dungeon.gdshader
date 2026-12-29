@@ -127,7 +127,7 @@ vec3 sea_bed(vec3 c, vec2 px, float far) {
 float buried_at(vec2 px) {
 	vec2 past = max(max(-px, px - map_pixels), vec2(0.0));
 	float cells = texture(buried, (px + CELL) / (map_pixels + 2.0 * CELL)).r * 51.0 + max(past.x, past.y) / CELL;
-	cells += 1.8 * (value_noise(floor(px / 2.0) * 2.0 / 21.0) - 0.5);
+	cells += 1.8 * (value_noise(px / 21.0) - 0.5);
 	return GONE * clamp(ceil((cells - SEEN_TO) / (GONE_BY - SEEN_TO) * STEPS) / STEPS, 0.0, 1.0);
 }
 
@@ -182,13 +182,14 @@ void fragment() {
 	}
 	if (rock_ink.r >= 0.0) {
 		vec3 c = to_display(COLOR.rgb);
-		float under_it = buried_at(px);
+		// What lies caught in the rock is seen a little further in than it is.
+		float takes = 0.7;
 		if (distance(c, rock_ink) < 0.002) {
 			vec4 deep = texture(rock, (px + rock_from) / vec2(textureSize(rock, 0)));
 			c = deep.rgb;
-			under_it *= deep.a;
+			takes = deep.a;
 		}
-		COLOR.rgb = to_canvas(mix(c, rock_ink, under_it));
+		COLOR.rgb = to_canvas(mix(c, rock_ink, takes * buried_at(px)));
 	}
 	NORMAL_MAP = relief > 0.0 && !under ? RELIEF_SHAPE(RELIEF_CARVED, true) : RELIEF_FLAT;
 }
