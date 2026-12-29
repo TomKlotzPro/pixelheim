@@ -1,0 +1,4 @@
+# The starlings over Greyhold: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+starlings | the starlings over Greyhold while they fly: what they do (come, turn, roost) and the second of their flight: turn 24

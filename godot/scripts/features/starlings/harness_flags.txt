@@ -1,0 +1,3 @@
+# The starlings' harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--starlings | <seconds> | the starlings over Greyhold, that many seconds into their flight, whatever the hour | starlings | 124
