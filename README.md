@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>A retro pixel-art open-world RPG in Godot 4.7: a village the dragon burned, the courier who stayed, the Reach's regions and the relics they keep - and the mountain last.</b><br />
-  Currently v0.509 - 1.0 has to be earned.
+  Currently v0.510 - 1.0 has to be earned.
 </p>
 
 ---
@@ -52,6 +52,7 @@ A dragon burned Pixelheim in one night, and you - the courier who came up the ro
 - **A wheel that turns again**: over Blackiron's mine stands the great winding wheel, still, a crow on its rim, while the Seam Warden holds the shafts below; once it has fallen the wheel turns by day, carts of ore come up the rails, and at dusk the miners walk home in a file, a lamp each, and the bunkhouse's windows light as they go in
 - **Fireflies that keep time**: on some still nights the Mirefen fills with them, each at its own beat, until they fall in step: a wave of small gold lights runs over the reeds and the black pools, a breath of dark, another from elsewhere; they go out where you walk and come back behind you
 - **Foxfire**: after dark the Deepwood's moss wakes under whoever treads it, slim mushrooms and the fine threads between them lighting blue-green at your feet and going out slowly behind you - a wolf's way shows the same; stand still a while and the light runs on from clump to clump until the whole wood shines and a barn owl may cross it without a sound; and in the rain every drop wakes a small star
+- **Fire under the ash**: after dark, on the burnt fields and the mountain road, each gust of the wind wakes the embers it goes over - they redden and burn from west to east, sparks lifting, lighting the dead orchards and the ruins as they pass, and dim again behind it; where your lamps have healed the land nothing sleeps under it any more
 - **The starlings of Greyhold**: some evenings, before the lamps, hundreds of them come over the old city and turn as one, a cloud that stretches, folds and darkens, its shadow running over the ground; then they pour down behind the keep in one black ribbon, and a few late ones after
 - **Lanterns on the river**: on a festival's evening the village sets paper lanterns down on its river, one for every name of the Night of Ash; from dusk they catch one after another and go by with the current, their light in bars on the water, and the handcart on the bank has one left for you
 - **Falling stars**: now and then on a clear night one crosses the water - the sea, a river, the village's pond, the mire's black pools - a line of light the ripples pull apart, gone behind the reeds in a breath; from the courier's hill, and over the title once its evening has fallen, it is the sky's own

@@ -3213,6 +3213,10 @@ msgid "At night the Deepwood's moss wakes under your feet: small mushrooms and t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "At night the burnt fields and the mountain road still hold their fire: each gust of the wind wakes the embers it goes over, a wave of red and gold that crosses the plain from west to east"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "At night the lamps, windows, fires, torches, candles and a carried lantern edge whoever stands near them, on the side facing the flame, in the light's own colour"
 msgstr ""
 
@@ -5434,6 +5438,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "It grows as you rebuild it, from the Town Hall alone among the ashes to the city's lamps and fountain"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Its light goes with it, over the dead orchards, the ruined farms and whoever stands there"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10161,6 +10169,10 @@ msgid "Under the Arch"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Under the Ash"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Under the Ashen Mountain"
 msgstr ""
 
@@ -10474,6 +10486,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Where two stones meet, the edge is rounded and notched, not a ruler line"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Where your lamps have healed the land, nothing sleeps under it any more"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -24306,6 +24322,10 @@ msgstr ""
 
 #: scripts/features/deed_talk/feature.gd
 msgid "%d cm"
+msgstr ""
+
+#: scripts/features/ember_breath/feature.gd
+msgid "The wind goes over the ash, and the fire asleep under it breathes."
 msgstr ""
 
 #: scripts/features/fishing/fishing_line.gd
