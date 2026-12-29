@@ -9,7 +9,7 @@ extends MapLayer
 
 const SEED := 503
 ## Each map's places, in cells: the grass they feed on; the ways into the wood,
-## each to where nobody sees them any more (past the Reach's south edge, under the
+## each to where nobody sees them any more (past the map's edge, or under the
 ## Deepwood's crowns), of which they take the one furthest from who frightens
 ## them; the two beds of the night; and the wood's edge a fox goes along of an
 ## evening, stopping once (Fox).
@@ -19,7 +19,7 @@ const PLACES := {
 		{"meadow": Rect2i(79, 59, 9, 3), "woods": [Vector2i(77, 70), Vector2i(90, 70)], "beds": [Vector2i(83, 61), Vector2i(86, 61)], "edge": [Vector2i(75, 61), Vector2i(82, 61), Vector2i(91, 61)]},
 	],
 	"deepwood": [
-		{"meadow": Rect2i(32, 26, 7, 4), "woods": [Vector2i(54, 28), Vector2i(11, 28), Vector2i(53, 12)], "beds": [Vector2i(41, 28), Vector2i(43, 22)]},
+		{"meadow": Rect2i(32, 26, 7, 4), "woods": [Vector2i(54, 28), Vector2i(-7, 28), Vector2i(53, 12)], "beds": [Vector2i(41, 28), Vector2i(43, 22)]},
 	],
 }
 ## The hours they feed, in minutes of the day, but the evening's end, which is

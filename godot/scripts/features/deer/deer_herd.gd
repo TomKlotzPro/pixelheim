@@ -202,6 +202,10 @@ func _physics_process(delta: float) -> void:
 		_feed()
 	elif mood == "looks" and _still > PATIENCE:
 		_trust(hero)
+	elif mood == "looks":
+		for one in deer:
+			if one.doing == "look":
+				one.look(hero.global_position)
 
 
 ## Every head up, the one on watch first.
@@ -242,7 +246,7 @@ func _trust(hero: Player) -> void:
 		_sound(mother, 0.0)])
 	_soon.append([at + 1.1, func() -> void: fawn.look(mother.global_position)])
 	_soon.append([at + 1.7, func() -> void: fawn.walk(home, HURRIES) if GameState.settings.reduce_motion else fawn.bound(home, "graze")])
-	_soon.append([at + 3.4, mother.stand.bind("graze")])
+	_soon.append([at + 3.4, func() -> void: mother.stand("idle" if mother == watch else "graze")])
 	_soon.append([at + 4.0, _drift])
 
 

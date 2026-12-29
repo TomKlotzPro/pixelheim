@@ -4,7 +4,7 @@ extends Node2D
 ## A bird of the water (Heron, Ducks): its feet, or the line it floats on, are
 ## its node's own spot, and `height` how far over it it flies. The water shows
 ## it (WaterMirror), so it throws no shadow. It blocks nothing and no rule knows
-## of it.
+## of it. The Deer and the Fox live so too, on land, with theirs.
 
 const GROUP := "fowl"
 

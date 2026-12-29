@@ -10,9 +10,9 @@ extends Fowl
 const PACE := 38.0
 const HURRIES := 80.0
 const STRIDE := 24.0
-## How near where it stops the hero must be for it to set out, and how near it
-## hurries on.
-const SEEN_FROM := 200.0
+## How near where it stops the hero must be for it to set out (to have it on the
+## screen), and how near it hurries on.
+const SEEN_FROM := Vector2(190, 100)
 const SHY := 52.0
 ## How long it looks back.
 const LOOKS := 2.2
@@ -38,7 +38,7 @@ func keep_hours(steps: float, edge: Array) -> void:
 	var from := Herd.foot(edge[0])
 	var stops := Herd.foot(edge[1])
 	var to := Herd.foot(edge[2])
-	if not is_instance_valid(hero) or (hero.global_position - global_position + position).distance_to(stops) > SEEN_FROM:
+	if not is_instance_valid(hero) or not Rect2(stops - SEEN_FROM, SEEN_FROM * 2.0).has_point(hero.global_position - global_position + position):
 		return
 	_went = turn
 	_looks = LOOKS

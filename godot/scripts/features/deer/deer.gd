@@ -48,8 +48,8 @@ func stand(what: String, x := 0.0) -> void:
 ## Its head up and towards `at`, over its own back if that is behind it.
 func look(at: Vector2) -> void:
 	var ahead := (at.x > global_position.x) == String(sprite.animation).ends_with("right")
-	stand("look")
-	play("look" if ahead else "back")
+	stand("look" if ahead else "back")
+	doing = "look"
 
 
 func walk(to: Vector2, fast: float, then := "graze") -> void:
