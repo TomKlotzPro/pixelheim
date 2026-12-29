@@ -107,8 +107,11 @@ func water_beside() -> Dictionary:
 			if _gives_water(world.player_cell + side):
 				water = {"cell": world.player_cell + side, "ruin": -1}
 				break
-	if not water.is_empty() and water["cell"] != facing_cell() and not world.folk.beside().is_empty():
-		return {}
+	if not water.is_empty() and water["cell"] != facing_cell():
+		var by: Dictionary = world.folk.beside()
+		# In a cell beside theirs: one a step off leaves them the water.
+		if not by.is_empty() and Vector2(by["cell"] - world.player_cell).length() < 1.5:
+			return {}
 	return water
 
 
