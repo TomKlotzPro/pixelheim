@@ -295,6 +295,22 @@ func test_the_rock_holds_what_nobody_dug_out() -> void:
 	assert_eq(great, {"sea": 1, "mine": 1, "crypt": 1, "ice": 1, "vault": 1})
 
 
+## Nothing of the rock is seen twice on one screen, the dark leaves something
+## of it (an import repaints what is under a faint alpha), and every floor says
+## where in it it begins.
+func test_the_rock_is_larger_than_a_screen() -> void:
+	var screen := Vector2(1280, 720) / CameraRig.ZOOM
+	for map: MapData in _floors():
+		var rock := DungeonArt.deep(DungeonLook.of(map.id)).get_image()
+		assert_true(rock.get_width() > screen.x and rock.get_height() > screen.y, "%s: %s past a screen's %s" % [map.id, rock.get_size(), screen])
+		assert_true(DungeonArt.ROCK_FROM.has(map.id), "%s begins somewhere in it" % map.id)
+		var faintest := 255
+		for y in range(0, rock.get_height(), 8):
+			for x in range(0, rock.get_width(), 8):
+				faintest = mini(faintest, rock.get_pixel(x, y).a8)
+		assert_gt(faintest, 70, "%s: its fainter rock keeps its colours" % map.id)
+
+
 func test_the_dressing_is_the_same_every_visit() -> void:
 	for map_id: String in ["seacave", "shafts_gallery", "cellars_crypt", "icecave", "vault_3"]:
 		assert_eq(DungeonLook.plan(MapData.load_by_id(map_id)), DungeonLook.plan(MapData.load_by_id(map_id)), map_id)

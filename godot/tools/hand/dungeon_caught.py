@@ -257,14 +257,18 @@ def bones():
     return bedded(c, 'mould')
 
 
-def helm():
-    c, R = Cel(20, 20), 'peat'
-    c.fill(poly(c.h, c.w, [(3, 14), (3, 8), (6, 4), (10, 2), (14, 5), (16, 9), (16, 13), (12, 16), (6, 16)]), R, 2)
-    c.fill(c.a & poly(c.h, c.w, [(11, 2), (14, 5), (16, 9), (16, 13), (12, 16), (11, 10)]), R, 1)
-    stroke(c, spline((3, 9), (6, 4), (10, 2), n=14), C(R, 3)); c.rect(4, 9, 14, 10, C('mould', 0)); c.rect(9, 9, 10, 15, C(R, 3)); c.rect(4, 13, 15, 13, C(R, 1))
-    for x, y in ((6, 6), (13, 7), (12, 12)):
-        c.dot(x, y, C('rust', 2)); c.dot(x, y + 1, C('rust', 1))
-    return bedded(c, 'mould')
+def blade():
+    """A sword nobody came back for: the edge is gone, the guard is not."""
+    c = Cel(42, 17)
+    c.fill(poly(c.h, c.w, [(3, 13), (6, 11), (28, 5), (29, 8), (8, 14)]), 'iron', 1)
+    stroke(c, [(5 + i, 12 - i * .27) for i in range(24)], C('iron', 3)); stroke(c, [(9 + i, 12.4 - i * .27) for i in range(15)], C('iron', 0))
+    c.fill(poly(c.h, c.w, [(13, 13), (16, 11), (17, 13)]), 'mould', 0)
+    stroke(c, spline((27, 2), (29, 6), (30, 11), n=24), C('oldgold', 1), 2); c.line(27, 2, 29, 7, C('oldgold', 3))
+    stroke(c, spline((31, 5), (34, 4), (37, 4), n=14), C('hide', 1), 2); c.line(31, 4, 36, 3, C('hide', 2))
+    c.rect(37, 2, 39, 5, C('oldgold', 2)); c.rect(37, 2, 38, 2, C('oldgold', 3))
+    for x, y in ((11, 11), (19, 9), (24, 8)):
+        c.dot(x, y, C('rust', 2)); c.dot(x + 1, y, C('rust', 1))
+    return bedded(framed(c), 'mould')
 
 
 def geode():
@@ -331,11 +335,13 @@ def bubbles():
 
 def tusk():
     """The mammoths come this way to die. Here is one that did, before there was anyone to say so."""
-    c = Cel(40, 28)
-    for pts, t, wide in ((((35, 9), (29, 19), (19, 22), (10, 17), (8, 8)), 0, (5, 1)), (((31, 4), (24, 13), (15, 15), (6, 11), (3, 4)), 1, (5, 1))):
-        stroke(c, spline(*pts, n=90), C('ivory', t), wide); stroke(c, spline(*[(x - 1, y - 1.4) for x, y in pts], n=90), C('ivory', t + 1), (2, 1))
-        x, y = pts[0]
-        c.dot(x, y - 2, C('floe', 0)); c.dot(x + 1, y - 1, C('floe', 0)); c.dot(x + 2, y, C('ivory', 0))
+    c = Cel(42, 46)
+    for pts, t, wide in ((((37, 34), (24, 33), (15, 25), (15, 14), (22, 5)), 0, (5, 1)), (((33, 41), (18, 39), (8, 29), (6, 16), (12, 4)), 1, (7, 1))):
+        line = spline(*pts, n=110)
+        stroke(c, line, C('ivory', t), wide); stroke(c, line - [1, 1], C('ivory', t + 1), (wide[0] - 3, 1))
+        for i in (4, 9, 15):  # where it grew out of the bone
+            x, y = line[i]
+            c.line(x, y - wide[0] // 2 + 1, x + 1, y + wide[0] // 2, C('ivory', 0))
     m = grow(c.a) & ~c.a
     m[[0, -1]] = False; m[:, [0, -1]] = False
     c.fill(m, 'floe', 1)
@@ -401,7 +407,7 @@ def framed(cel):
 
 
 # the great thing first
-CAUGHT = {'sea': (whale, ammonite, anchor, fish, jar), 'crypt': (grave, urn, bones, helm), 'mine': (wyrm, geode, fern, pick), 'ice': (ship, shoal, bubbles, tusk, goose), 'vault': (king, hoard, crown, mallet)}
+CAUGHT = {'sea': (whale, ammonite, anchor, fish, jar), 'crypt': (grave, urn, bones, blade), 'mine': (wyrm, geode, fern, pick), 'ice': (ship, shoal, bubbles, tusk, goose), 'vault': (king, hoard, crown, mallet)}
 
 
 def caught(look):
@@ -414,9 +420,8 @@ if __name__ == '__main__':  # python dungeon_caught.py OUT.png [SCALE]: each loo
     k = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     out = Image.new('RGB', (256 * k, len(CAUGHT) * 66 * k))
     for i, (look, paints) in enumerate(CAUGHT.items()):
-        rock = DEEP[look]().piece(0, 0, 128, 128).image().crop((1, 1, 129, 129))
-        strip = Image.new('RGBA', (256, 64))
-        strip.paste(rock, (0, 0)); strip.paste(rock, (128, 0))
+        strip = Image.new('RGBA', (256, 64), '#000')
+        strip.paste(DEEP[look]().picture().convert('RGB').crop((190, 60, 446, 124)))
         x = 2
         for paint in paints:
             im = framed(paint()).image()
