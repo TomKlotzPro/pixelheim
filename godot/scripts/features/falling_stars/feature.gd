@@ -30,20 +30,19 @@ func every_second(world: World) -> void:
 		FallingStar.fall(world.view, from)
 
 
-## Under the open sky at night, no rain, and none of the story's own nights.
+## Under the open sky at night, no rain, none of the story's own nights, and no
+## fight on: a streak of light there would be an arrow.
 static func may_fall(world: World) -> bool:
-	return world.view != null and world.view.has_ground_layers() and Lights.under_sky(world.map) and DayNight.is_night(GameState.world.steps) \
-			and Weather.rain_at(GameState.world.steps) == 0.0 and GameState.progression.prologue == Prologue.DONE and GameState.progression.bells == Bells.NONE
+	var steps := GameState.world.steps
+	var story := GameState.progression
+	return world.view != null and world.view.has_ground_layers() and Lights.under_sky(world.map) and not world.foes.in_fight() \
+			and DayNight.is_night(steps) and Weather.rain_at(steps) == 0.0 and story.prologue == Prologue.DONE and story.bells == Bells.NONE
 
 
 func step_falling_star(h: Harness) -> void:
 	var from := FallingStar.over(h.world.map.grid, h.world.camera_rig.view_rect(), _dice)
-	if from == Vector2.INF:
-		return
-	var star := FallingStar.fall(h.world.view, from)
-	star.fell = float(h.flags.value("--falling-star"))
-	star._place()
-	star.held = true
+	if from != Vector2.INF:
+		FallingStar.fall(h.world.view, from).hold(float(h.flags.value("--falling-star")))
 
 
 func field_fallingstar(report: HarnessReport) -> String:

@@ -18,9 +18,8 @@ const TRIES := 24
 
 static var _line: ImageTexture
 
-## Seconds into its fall; `held`, it stays there (the harness).
+## Seconds into its fall.
 var fell := 0.0
-var held := false
 var _from := Vector2.ZERO
 
 
@@ -80,6 +79,13 @@ static func _drawn() -> ImageTexture:
 	return _line
 
 
+## Kept `at` seconds into its fall (the harness).
+func hold(at: float) -> void:
+	fell = at
+	_place()
+	set_process(false)
+
+
 func _place() -> void:
 	var part := fell / LASTS
 	position = (_from + WAY * part - Vector2(0, texture.get_height())).round()
@@ -88,8 +94,6 @@ func _place() -> void:
 
 
 func _process(delta: float) -> void:
-	if held:
-		return
 	fell += delta
 	if fell >= LASTS:
 		queue_free()

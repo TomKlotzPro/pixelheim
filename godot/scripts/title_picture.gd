@@ -48,6 +48,13 @@ const LEAN := 5.0
 ## at, then every, and how long it takes (s).
 const LETTER := Vector3(17.0, 41.0, 13.0)
 const DRAGON := Vector3(74.0, 210.0, 46.0)
+## Once half the stars are out one falls, as often: from where in turn (every
+## other one clear of the title's name), its way in the painting's pixels, and
+## its tail's inks from the head back.
+const FALLING := Vector3(20.0, 47.0, 0.8)
+const FROM: Array[Vector2] = [Vector2(300, 64), Vector2(170, 50), Vector2(356, 70), Vector2(158, 46)]
+const FALLS := Vector2(-84, 34)
+const TAIL := [Color("ffffff"), Color("e9eee0"), Color("a0b4cd", 0.8), Color("7892ba", 0.55), Color("7892ba", 0.3)]
 ## His turn: off his ledge and out behind the mount in the first so many
 ## seconds, then, from the other, home over the sea, under the name.
 const AWAY := Vector2(9.0, 20.0)
@@ -403,6 +410,17 @@ func _draw_stars(on: Node2D) -> void:
 			continue
 		var dims := fmod(seconds + star["turn"] * 40.0, star["beat"]) < 0.3
 		on.draw_rect(Rect2(star["at"], Vector2.ONE), Color(star["ink"], 0.45 if dims else 1.0))
+	var since := _since(FALLING)
+	if since < FALLING.z and _out({"turn": 0.5}):
+		_draw_falling(on, since / FALLING.z)
+
+
+## The one that falls, `part` of its way down.
+func _draw_falling(on: Node2D, part: float) -> void:
+	var head := FROM[int((seconds - FALLING.x) / FALLING.y) % FROM.size()] + FALLS * part
+	for i in 26:
+		var ink: Color = TAIL[i * TAIL.size() / 26]
+		on.draw_rect(Rect2((head - FALLS * (i / 84.0)).round(), Vector2.ONE), Color(ink, ink.a * (1.0 - smoothstep(0.7, 1.0, part))))
 
 
 ## Whether `star` is out: at dawn the last few, going.
