@@ -72,7 +72,8 @@ func test_every_errand_in_hand_leads_somewhere() -> void:
 		var lead := Bearing.of_quest(quest, state.progression, state.settlement, {})
 		assert_eq(lead["map_id"] == "", quest["id"] in ["mirelle_vault", "maren_relics"], "%s: %s" % [quest["id"], Bearing.line(lead)])
 	var pelts := Bearing.of_quest(Quests.by_id("wren_leather"), state.progression, state.settlement, {})
-	assert_eq(Bearing.line(pelts).replace("\u00a0", " "), "Wolf pelts brought (0/2) - The Whispering Forest")
+	assert_eq(Bearing.line(pelts, 3).replace("\u00a0", " "), "Wolf pelts brought (0/2) - The Whispering Forest")
+	assert_eq(Bearing.line(pelts, 2).replace("\u00a0", " "), "Wolf pelts brought (0/2) - The Whispering Forest, level 4", "two over the hero, and said")
 	assert_eq(Bearing.of_quest(Quests.by_id("cheese_run"), state.progression, state.settlement, {})["who"], "shopkeeper", "Odo sells it")
 
 

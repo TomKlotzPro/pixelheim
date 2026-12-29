@@ -360,7 +360,9 @@ func _process(delta: float) -> void:
 	if gather_at != NOWHERE:
 		_walk_to_square()
 		return
-	if not data["wander"]:
+	# Whoever has E over them waits for the hero (walked up to, Bram strolled
+	# off before the key was pressed).
+	if not data["wander"] or prompted:
 		return
 	var next: Vector2i = home + Npcs.pace_offset(data, offsets, _beat())
 	# Never step onto the hero, nor brush past them; wait for the next pace instead.

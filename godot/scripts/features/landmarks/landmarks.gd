@@ -168,7 +168,7 @@ const WATER := "~"
 ## Where each stands, by the cell of its top-left letter.
 const PLACES := {
 	"overworld": [
-		["pond", Vector2i(26, 38)], ["birches", Vector2i(8, 44)], ["boulders", Vector2i(3, 48)], ["croft", Vector2i(25, 49)],
+		["pond", Vector2i(23, 36)], ["birches", Vector2i(8, 44)], ["boulders", Vector2i(3, 48)], ["croft", Vector2i(25, 49)],
 		["oak", Vector2i(18, 52)], ["kite", Vector2i(29, 46)], ["felled", Vector2i(18, 57)], ["stones", Vector2i(2, 52)],
 		["oak", Vector2i(67, 43)], ["lupins", Vector2i(66, 46)], ["poppies", Vector2i(74, 45)], ["pond", Vector2i(84, 47)],
 		["birches", Vector2i(77, 52)], ["croft", Vector2i(68, 55)], ["thicket", Vector2i(76, 57)], ["copse", Vector2i(86, 37)],

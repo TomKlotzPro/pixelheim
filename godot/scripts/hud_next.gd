@@ -100,7 +100,7 @@ func next_line() -> String:
 	if GameState.progression.bells != Bells.NONE and hud.world.night != null:
 		# The Night of Bells says how far each beat has got.
 		return hud.world.night.objective()
-	return Bearing.line(bearing)
+	return Bearing.line(bearing, GameState.hero.level)
 
 
 ## Whether the Next line shows: it has words and no fight fades it.
