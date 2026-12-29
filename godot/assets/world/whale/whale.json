@@ -1,0 +1,98 @@
+{
+	"swim_under": {
+		"frames": 8,
+		"per": 6,
+		"foot": [
+			90,
+			38
+		]
+	},
+	"north_under": {
+		"frames": 8,
+		"per": 6,
+		"foot": [
+			56,
+			54
+		]
+	},
+	"roll_under": {
+		"frames": 65,
+		"per": 6,
+		"foot": [
+			90,
+			38
+		]
+	},
+	"roll_over": {
+		"frames": 65,
+		"per": 6,
+		"foot": [
+			90,
+			38
+		]
+	},
+	"dive_under": {
+		"frames": 24,
+		"per": 6,
+		"foot": [
+			42,
+			56
+		]
+	},
+	"dive_over": {
+		"frames": 24,
+		"per": 6,
+		"foot": [
+			42,
+			56
+		]
+	},
+	"calf_swim_under": {
+		"frames": 6,
+		"per": 6,
+		"foot": [
+			30,
+			13
+		]
+	},
+	"calf_roll_under": {
+		"frames": 20,
+		"per": 6,
+		"foot": [
+			30,
+			13
+		]
+	},
+	"calf_roll_over": {
+		"frames": 20,
+		"per": 6,
+		"foot": [
+			30,
+			13
+		]
+	},
+	"breath": {
+		"frames": 12,
+		"per": 6,
+		"foot": [
+			20,
+			55
+		]
+	},
+	"calf_breath": {
+		"frames": 8,
+		"per": 6,
+		"foot": [
+			9,
+			23
+		]
+	},
+	"ring": {
+		"frames": 10,
+		"per": 6,
+		"foot": [
+			50,
+			26
+		]
+	}
+}

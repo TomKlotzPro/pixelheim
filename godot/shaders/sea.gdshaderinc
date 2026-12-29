@@ -238,35 +238,10 @@ float crest_at(float line, float along, float apart, float pace, float most, flo
 	return under < light + full * apart * (0.17 + 0.25 * stroke) ? -1.0 : 0.0;
 }
 
-// Once in a while, far out, the shadow of something large and slow goes by
-// under the deep: out past the pier's end, then north along the coast. The
-// first comes two minutes into a game (PASSER_FIRST), never as it opens.
-const float PASSER_PACE = 7.0;
-const float PASSER_ROUND = 2900.0;
-const float PASSER_FIRST = 2000.0;
-const float PASSER_SIZE = 1.5;
-bool passes_under(vec2 p) {
-	float gone = mod(world_time * PASSER_PACE + PASSER_FIRST, PASSER_ROUND);
-	float turn = clamp((gone - 520.0) / 100.0, 0.0, PI * 0.5);
-	vec2 ahead = vec2(cos(turn), -sin(turn));
-	vec2 off = p - vec2(790.0, 424.0) - 100.0 * vec2(-ahead.y, ahead.x) - ahead * (gone - 520.0 - turn * 100.0);
-	off /= PASSER_SIZE;
-	if (dot(off, off) > 1000.0) {
-		return false;
-	}
-	float along = dot(off, ahead);
-	float behind = max(4.0 - along, 0.0) / 30.0;
-	float across = abs(dot(off, vec2(-ahead.y, ahead.x)) + 5.0 * behind * behind * sin(world_time * 0.8));
-	// Its back, blunt before and long behind; its flippers; its flukes.
-	float back = along > 4.0 ? 6.5 * sqrt(max(1.0 - (along - 4.0) * (along - 4.0) / 196.0, 0.0)) : max(6.5 * (1.0 - behind) - 0.5, along > -24.0 ? 1.2 : 0.0);
-	return across < back || (along > 1.0 && along < 8.0 && across < 15.0 - 1.6 * along && across > 11.0 - 3.0 * along)
-		|| (along < -21.0 && along > -29.0 + 0.35 * across && across < 9.0 && across > (along + 24.0) * 2.0 && across < (-19.0 - along) * 2.4);
-}
-
-// The sea's ink at map pixel `p` (`px` its place in the plane), `shore` pixels
-// out from the water's line at rest, over a bed `deep` down (0 to 1), and how
-// the swell stands there (`lift`: crest_at's), `white` of a storm on it.
-vec3 sea_ink(vec2 p, vec2 px, float shore, float deep, float white, out float lift) {
+// The sea's ink at `px` in the plane, `shore` pixels out from the water's line
+// at rest, over a bed `deep` down (0 to 1), and how the swell stands there
+// (`lift`: crest_at's), `white` of a storm on it.
+vec3 sea_ink(vec2 px, float shore, float deep, float white, out float lift) {
 	lift = 0.0;
 	// The bed falls away in long bends, and one depth meets the next in level
 	// strokes.
@@ -289,8 +264,7 @@ vec3 sea_ink(vec2 p, vec2 px, float shore, float deep, float white, out float li
 		return moonlit(INK_ICE[5]);
 	}
 	if (level > 2.0 && lift <= 0.0) {
-		// Its darkest ink is kept for what goes by down there.
-		return world_wind > 0.0 && passes_under(p) ? INK_WATER[0] : (lift < 0.0 ? mix(INK_WATER[0], INK_WATER[1], 0.4) : INK_WATER[1]);
+		return lift < 0.0 ? mix(INK_WATER[0], INK_WATER[1], 0.4) : INK_WATER[1];
 	}
 	return INK_WATER[clamp(tone + int(lift), 1, 5)];
 }
@@ -334,7 +308,7 @@ int sea_at(vec2 p, vec2 px, inout vec3 base, out float lift) {
 			foam = edge < 1.0 + float(c < RUN_IN) && broken > (c < RUN_IN ? 0.12 : 0.3 + c * 0.35);
 			ink = INK_WATER[edge < 4.0 && grain < 0.25 * (1.0 - c) ? 5 : 4];
 		} else {
-			ink = sea_ink(p, px, shore, plan_read(bed_plan, (p - rock_origin) / rock_pixels).r, white, lift);
+			ink = sea_ink(px, shore, plan_read(bed_plan, (p - rock_origin) / rock_pixels).r, white, lift);
 			if (steep) {
 				// It slaps the rock and falls back.
 				foam = shore < 1.5 + 2.0 * swept * run + 2.0 * white && broken > 0.3;

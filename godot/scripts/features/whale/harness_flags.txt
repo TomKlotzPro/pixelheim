@@ -1,0 +1,3 @@
+# The old whale's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--whale | <seconds> | the old whale passes off Saltmere, that many seconds into her pass, whatever the hour: far out, or into the bay with her calf once --routes saltmere:7 has lit the lighthouse | whale | 132
