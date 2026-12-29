@@ -13,6 +13,7 @@ from kit import *
 
 HERE = os.path.join(WORLD, 'beasts')
 FIGHT = (('idle', 4, 5, True), ('walk', 6, 10, True), ('windup', 2, 6, True), ('attack', 3, 12, False), ('hurt', 1, 8, False), ('death', 5, 9, False))
+CAMP = FIGHT + (('sit', 4, 3, True), ('lie', 2, 1, True))  # what also rests by a camp's fire: its head up, then curled round itself
 PET = (('idle', 4, 4, True), ('walk', 6, 9, True), ('sleep', 2, 1.5, True))
 FARM = (('idle', 2, 2, True), ('walk', 4, 7, True), ('sleep', 2, 1.5, True))
 GRAZE = (('idle', 2, 2, True), ('walk', 4, 4, True), ('sleep', 2, 1.5, True))  # on four legs: longer steps, taken slowly (Herd.SPEED)
@@ -452,6 +453,19 @@ WOLF = {  # rows, and where the neck enters
 .333322122211....
 ..3333222221.....
 ...33332222......''', (5, 8)),
+    'curl': ('''
+...........4...3.
+...........42..32
+..........442.332
+..........4423342
+........444444333
+.....444444444333
+..4444444kk443332
+nn444444k44443322
+nnn44444444443322
+.nk5554444444332.
+...k555554444333.
+....55555544333..''', (8, 11)),
 }
 
 
@@ -467,17 +481,24 @@ def marked(heads, **marks):
     return out
 
 
+def harks(heads):
+    """And an ear laid back to hear what comes from behind."""
+    return dict(heads, hark=marked(heads, calm=[(0, 0, '     '), (0, 1, ' 3    '), (0, 2, ' 443  '), (1, 3, ' 4432')])['calm'],
+                back_hark=marked(heads, back=[(0, 0, '     '), (0, 1, ' 2    '), (0, 2, ' 221  '), (1, 3, ' 2211')])['back'])
+
+
 def scar(x, y):
     """A claw's mark down over an eye, shut for good: `x`, `y` is where it looked from."""
     return [(x + 1, y - 2, 's'), (x - 2, y - 1, '33s'), (x - 1, y, 'ksk'), (x - 1, y + 1, 's'), (x - 1, y + 2, 's')]
 
 
 # One of a pack leads it: an ear torn, an eye lost, and in its jaws what it had off the last courier.
-LEADER = marked(WOLF, calm=[(3, 0, ' '), (2, 1, '4 '), (2, 2, '4 2'), *scar(4, 7), (8, 12, 'bBbbgb'), (8, 13, 'BbbBbb'), (9, 14, 'Bbb.b'), (10, 15, 'b')],
+LEADER = marked(dict(WOLF, scrap=('bBbbg.\nBbbBbb\n.Bbb.b', (2, 0))), calm=[(3, 0, ' '), (2, 1, '4 '), (2, 2, '4 2'), *scar(4, 7), (8, 12, 'bBbbgb'), (8, 13, 'BbbBbb'), (9, 14, 'Bbb.b'), (10, 15, 'b')],
                 snarl=[(0, 0, '3 '), (0, 1, '4 '), *scar(3, 6)], bite=[(0, 0, '3 '), (0, 1, '4 '), *scar(3, 6)],
-                back=[(3, 0, ' '), (2, 1, '2 '), (2, 2, '2 1')])
+                back=[(3, 0, ' '), (2, 1, '2 '), (2, 2, '2 1')],
+                curl=[(11, 0, '  '), (11, 1, ' 4'), (11, 5, 's'), (10, 7, 's'), (10, 8, 's')])
 # The second coat: a dark one, its far ear lying down.
-LOPPED = marked(WOLF, calm=[(8, 0, ' '), (7, 1, '  '), (7, 2, '   3'), (7, 3, '3322')], back=[(8, 0, ' '), (8, 1, '  '), (7, 2, '  2'), (7, 3, '2221')])
+LOPPED = marked(WOLF, calm=[(8, 0, ' '), (7, 1, '  '), (7, 2, '   3'), (7, 3, '3322')], back=[(8, 0, ' '), (8, 1, '  '), (7, 2, '  2'), (7, 3, '2221')], curl=[(11, 0, ' '), (11, 1, '  '), (10, 2, '   '), (9, 3, '4443')])
 
 
 def hackles(s, hx, hy, sx, sy, rh, rc, bristle):
@@ -505,6 +526,10 @@ def ruff(s, m, hx, hy, sx, sy, row):
 
 def wolf_pose(act, i):
     tail = [(-10.5, 13.6, 1.3), (-13, 11.4, 2.2), (-14.6, 7, 1.2)]
+    if act == 'sit':  # down, its head up: an ear hears something before it does
+        b = (0, .4, .8, .4)[i]
+        return Pose((-7.4, 4.6 + b * .5), (3, 5.8 + b), (7.4, 12.4 + b * .6), ((11.4, 0), (8.6, 0), (-1.4, 0), (-4.4, 0)), [(-10.4, 3.4, 1.4), (-13.4, 2, 2), (-16.4, 1.4, 1.2)],
+                    'hark' if i in (2, 3) else 'calm', flat=True)
     if act == 'idle':
         b = (0, .5, 1, .5)[i]
         wag = (0, 0, .8, .4)[i]
@@ -533,10 +558,41 @@ def wolf_pose(act, i):
     return fall[i]
 
 
+def curled(s, row, i, tones, heads):
+    """Asleep in a ring, its nose under its tail; its side goes up, and down."""
+    X, Y, ramp, key, cuts = lambda x: s.mid + x, lambda y: s.floor - y, s.ramp, fur(s.ramp), (.2, .55, .84)
+    side = s.limb((X(-7.6), Y(5), 4.4), (X(-2), Y(8 + i), 5), (X(5), Y(7.4 + i), 4.6), (X(8.4), Y(5), 4)) | s.limb((X(-8), Y(2), 2.4), (X(9), Y(2), 2.4))
+    side |= hackles(s, X(-7.6), Y(6), X(4), Y(8 + i), 4.4, 4.6, 0)
+    face, (ax, ay) = heads['back' if row else 'curl']
+
+    def tail(*at):
+        t = s.limb(*[(X(x), Y(y), r) for x, y, r in at])
+        s.form(t, ramp, tones, cuts)
+        s.c.fill(t & s.blob(X(at[-1][0]), Y(at[-1][1]), 2.6, 2.6), ramp, 5 if ramp == 'hoar' else 4)
+
+    if row:  # its back to us: two ears beyond it
+        s.map(X(6) - ax, Y(9) - ay, face, key)
+        tail((8, 6, 2), (12, 6.4, 1.8))
+        s.form(side, ramp, tones, cuts)
+        s.form(s.blob(X(-6), Y(4.6), 5, 4.4), ramp, tones, cuts)
+        return
+    s.form(side, ramp, tones, cuts)
+    s.form(s.blob(X(-7), Y(5), 5, 4.4), ramp, tones, cuts)
+    s.map(X(4) - ax, Y(1) - ay, face, key, 2)
+    tail((-11, 3.6, 1.6), (-8, 1.6, 2.2), (0, .8, 1.9), (6, .8, 1.9), (9.4, 1.8, 1.4))
+    if 'scrap' in heads:  # kept under its chin
+        cloth, (ax, ay) = heads['scrap']
+        s.map(X(0) - ax, Y(3) - ay, cloth, key, 1)
+
+
 def wolf(row, act, i, ramp='pelt', heads=WOLF):
     s = Stage()
     s.ramp = ramp
     tones = (4, 3, 2, 1) if ramp == 'hoar' else (3, 2, 1, 0)
+    if act == 'lie':
+        curled(s, row, i, tones, heads)
+        return s.done()
+    heads = harks(heads)
     on_four(s, row, wolf_pose(act, i), {
         'ramp': ramp, 'round': (4., 3.3, 5.), 'leg': (2., 1.4, 1.2), 'paw': 1.7, 'paws': (4, 3, 2, 1), 'neck': (4.4, 3.6), 'heads': heads,
         'key': fur(ramp), 'tones': tones, 'tufts': hackles, 'coat': ruff, 'tip': (ramp, 5 if ramp == 'hoar' else 4)})
@@ -1063,7 +1119,7 @@ def king_slime(row, act, i):
 CAST = {  # draw, columns, what a sword hits, where it leaves the ground
     'slime': (slime, FIGHT, [13, 23, 22, 17], HOP),
     'slime_small': (slime_small, FIGHT, [18, 30, 12, 10], HOP),
-    **{kind + pack: (partial(wolf, ramp=ramp, heads=heads), FIGHT, [9, 19, 31, 21], ('attack',))  # a pack's first, every other one, its leader
+    **{kind + pack: (partial(wolf, ramp=ramp, heads=heads), CAMP, [9, 19, 31, 21], ('attack',))  # a pack's first, every other one, its leader
        for kind, coat, other in (('wolf', 'pelt', 'oldwolf'), ('frost_wolf', 'hoar', 'slate'))
        for pack, ramp, heads in (('', coat, WOLF), ('_second', other, LOPPED), ('_leader', coat, LEADER))},
     'crab': (crab, FIGHT, [11, 24, 26, 16], ()),
