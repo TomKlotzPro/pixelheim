@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [new, new2, new3, edge]
+        set: [a, b, c, d]
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +26,14 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: python tools-look/look.py ${{ matrix.set }}
+      - run: |
+          lab() { python tools-look/lab2.py "$@"; }
+          case ${{ matrix.set }} in
+            a) lab 8 one trace; lab 8 one; lab 3 one; lab 3 two; lab 8 two;;
+            b) lab 3 one trace; lab 3 one; lab 8 one; lab 3 two;;
+            c) lab 3 one; lab 3 two; lab 8 two; lab 8 one;;
+            d) sed -i 's/const AT_ONCE = 8;/const AT_ONCE = 3;/' tools-look/page.html; python tools-look/look.py new;;
+          esac
         shell: bash
         env:
           PYTHONIOENCODING: utf-8
