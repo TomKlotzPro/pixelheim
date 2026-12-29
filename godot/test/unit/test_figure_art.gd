@@ -98,7 +98,7 @@ func test_what_fell_lies_a_moment() -> void:
 ## and whichever coat they wear: whole in their cell, and lying lower than they
 ## stand.
 func test_those_that_camp_sit_and_lie() -> void:
-	for id: String in ["goblin", "goblin_digger", "goblin_spear", "orc", "pirate", "pirate_gunner", "pirate_captain", "turncoat", "turncoat_bowman", "cutthroat", "skeleton", "troll"]:
+	for id: String in ["goblin", "goblin_digger", "goblin_spear", "orc", "pirate", "pirate_gunner", "pirate_captain", "turncoat", "turncoat_bowman", "cutthroat", "skeleton", "troll", "wolf", "frost_wolf"]:
 		for spec: Dictionary in Figures.coats(id):
 			var frames := Figures.frames(spec)
 			var lit := FigureArt.lit(spec)
