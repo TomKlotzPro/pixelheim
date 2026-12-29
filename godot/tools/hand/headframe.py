@@ -140,7 +140,7 @@ def ropes(phase):
     run = lambda sag: [(round(x0 + (x1 - x0) * k + sag * .35 * np.sin(np.pi * k)), round(y0 + (y1 - y0) * k + sag * np.sin(np.pi * k))) for k in np.linspace(0, 1, 60)]
     over = list(dict.fromkeys(run(0 if phase is not None else 9)))
     down = [(left + (0 if phase is not None else round(2.2 * np.sin((y - AY) / 7))), y) for y in range(AY, 67)]
-    for line, way in ((down, 1), (over, -1)):
+    for line, way in ((down, -1), (over, 1)):                                                # up the shaft, down to the winding house
         for i, (x, y) in enumerate(line):
             k = (i - way * (phase or 0) * 2) % 6
             c.dot(x, y, C(GREY, 4 if k < 3 else 3)); c.dot(x + 1, y, C(GREY, 3 if k < 2 else 1))

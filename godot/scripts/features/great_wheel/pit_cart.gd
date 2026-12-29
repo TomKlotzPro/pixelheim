@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 			_load(clampi(LOADS.size() - ceili(_wait / TIPS), 0, LOADS.size() - 1))
 			_went = minf(_went + WALKS * delta, _side.get_baked_length())
 			var at := _side.sample_baked(_went)
-			_miner.walk(position + at, PitCrew._facing(_side.sample_baked(_went + 2.0) - at) if _went < _side.get_baked_length() - 2.0 else "up", delta)
+			_miner.walk(position + at, PitCrew.facing(_side.sample_baked(_went + 2.0) - at) if _went < _side.get_baked_length() - 2.0 else "up", delta)
 			if _wait <= 0.0 and _went == _side.get_baked_length():
 				_begin("back", 2)
 		"back":

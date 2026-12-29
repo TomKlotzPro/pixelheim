@@ -19,7 +19,7 @@ const CALM := 0.5
 ## Seconds to run down, or to get going.
 const HEAVY := 7.0
 ## Where on the rim the crow has settled, from the axle.
-const PERCH := Vector2(-13, -7)
+const PERCH := Vector2(-12, -8)
 ## How far its lamp lights, and how far under the flame its light lies.
 const REACH := 62.0
 const LAMP_DOWN := 16.0
@@ -96,7 +96,7 @@ func keep_hours(steps: float, at_once := false) -> void:
 	elif DayNight.is_night(steps):
 		_crow.texture = WorldArt.texture(FAMILY, "crow", 2)
 	elif _dice.randf() < 0.3:
-		_crow.texture = WorldArt.texture(FAMILY, "crow", _dice.randi() % 2)
+		_crow.texture = WorldArt.texture(FAMILY, "crow", int(_dice.randf() < 0.25))
 	set_process((_wants > 0.0 or _pace > 0.0) and _near_screen())
 
 

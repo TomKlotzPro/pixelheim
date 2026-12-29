@@ -19,8 +19,8 @@ Every picture of the world is ours, in git, painted by a Python script. Never ed
 - Figures go through `kit.grid`: a row a facing, a column a frame. A sheet wider than 4,096 px folds by itself, and its json says `line`.
 - `test_world_art` holds every family to `hand.md`: hard alpha, an empty border, the foot on the picture, no glow outside it. `kit.py`, run by itself, checks the kit.
 - A script run again gives the same pixels, not always the same bytes: commit only the sheets you changed.
-- A png or a json is exported by itself. Any other kind of file needs `include_filter` in export_presets.cfg (`test_export.py`).
-- A colour is changed in `kit.py` and nowhere else, then every script that uses it is run again. The shaders' colours come from it too, by `water.py` (`test_paintbox`).
+- A png or a json is exported by itself. Any other file needs `include_filter` in export_presets.cfg (`test_export.py`).
+- A colour is changed in `kit.py` alone, then every script that uses it is run again. The shaders' colours come from it too, by `water.py` (`test_paintbox`).
 
 ## Who draws what, and who stands it
 
@@ -39,8 +39,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
-| courier's hill | `hill.py` | `hill` | `Hill` |
-| Blackiron's great wheel, a picture a step of its turn, its ropes, its cart, the bunkhouse's open door | `headframe.py` | `headframe` | `GreatWheel`, `PitCart`, `PitCrew` |
+| courier's hill, Blackiron's wheel | `hill.py`, `headframe.py` | `hill`, `headframe` | `Hill`, `GreatWheel` |
 | grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc`, `road_shape.gdshaderinc` |
 | the clouds, seen by their shadows | `clouds.py` | `cloud_shapes.png` | `cloud_shape.gdshaderinc` |
 | the square's floor | `square.py` | `square_0..4.png` | `Streets.floor_of` |

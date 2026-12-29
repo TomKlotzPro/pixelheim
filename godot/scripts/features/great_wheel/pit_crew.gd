@@ -146,7 +146,7 @@ func _walk(delta: float) -> void:
 		one.appear(one.went >= 0.0 and one.went < length)
 		if one.visible:
 			at = _line.sample_baked(one.went) + ahead.orthogonal() * one.aside
-			one.walk(at, _facing(ahead), delta)
+			one.walk(at, facing(ahead), delta)
 			var rock := one.went if way == "home" else length - one.went
 			one.shade(PitMiner.IN_ROCK if rock < length / 2.0 else PitMiner.IN_DOOR, minf(one.went, length - one.went) / SILL)
 	_inside = gone if way == "home" else miners.size() - gone - out
@@ -175,7 +175,7 @@ func _room(at: Vector2, ahead: Vector2, across: float, aside: float) -> float:
 	return aside
 
 
-static func _facing(ahead: Vector2) -> String:
+static func facing(ahead: Vector2) -> String:
 	if absf(ahead.x) > absf(ahead.y):
 		return "right" if ahead.x > 0.0 else "left"
 	return "down" if ahead.y > 0.0 else "up"
