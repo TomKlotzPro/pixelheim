@@ -48,6 +48,15 @@ func test_showers_come_and_go_with_the_clock() -> void:
 	assert_lt(Weather.rain_at(heart - Weather.SHOWER_MAX), 1.0, "and it came on slowly")
 
 
+## A new hero's first walk out was in a downpour, begun as the dawn was over.
+func test_the_first_morning_is_fair_and_its_rain_comes_after_noon() -> void:
+	for steps in range(DayNight.DAY_CYCLE_STEPS * 5 / 6, DayNight.DAY_CYCLE_STEPS * 4 / 3):
+		if Weather.rain_at(steps) > 0.0 or Weather.puddles_at(steps) > 0.0:
+			fail_test("wet at step %d" % steps)
+			return
+	assert_gt(Weather.rain_at(DayNight.DAY_CYCLE_STEPS * 1.4), 0.0, "then the first shower")
+
+
 func test_rain_falls_on_the_open_land_only() -> void:
 	var overworld := MapData.load_by_id("overworld")
 	assert_true(Weather.rains_in(overworld, ""))
