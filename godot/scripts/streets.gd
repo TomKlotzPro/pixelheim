@@ -8,9 +8,10 @@ class_name Streets
 ## Hamlet, gravel from the Village, Upper Street
 ## and the gate road cobbled in the Town, and in the City every street
 ## cobbled, the square and the avenue to the gate in sandstone flags.
-## The square is one floor from the Village on, painted whole for each age
-## (`floor`, tools/hand/square.py; Tom, 2026-12-26: "it's ugly", of a border
-## round a field round a mat): rings of stones round the fountain, broader
+## The square is one floor, painted whole for each age (`floor`,
+## tools/hand/square.py): bare earth in the Ashes and the Hamlet, the ash,
+## the feet and the wheels on it; from the Village on (Tom, 2026-12-26:
+## "it's ugly", of a border round a field round a mat) rings of stones round the fountain, broader
 ## as they go out, that give way to grass where nobody walks, with no two
 ## edges ruled. Its look by age (`from`) still says what it is underfoot.
 ## Greyhold's courtyard is set in small dark stones, moss in their joints, so

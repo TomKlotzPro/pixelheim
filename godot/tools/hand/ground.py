@@ -16,7 +16,7 @@ python -B ground.py   writes godot/assets/world/land_*.png:
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
                green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is;
   the inks     and last a row a country of the land (LANDS), a column a tone, then the marks' (the meadow's, the road's, the
-               fire's, the miners'), the stones', the moss's and the stubble's:
+               fire's, the miners'), the stones', the moss's, the stubble's and the char's:
                kit.py's own colours, so no shader names one.
 Nothing in a block touches its border, so the shader deals them by a hash, mirrored or not, and no field repeats.
 """
@@ -703,15 +703,16 @@ def stones():
 
 def inks():
     marks = (MARKS, STONES, BURNT, MINED)
-    out = np.zeros((len(LANDS) + len(marks) + len(LOOKS) + 2, 8, 3), np.uint8)
+    out = np.zeros((len(LANDS) + len(marks) + len(LOOKS) + 3, 8, 3), np.uint8)
     for j, name in enumerate(LANDS):
         for tone in range(8):
             out[j, tone] = DAY[C(name, tone)]
     out[len(LANDS):len(LANDS) + len(marks)] = [[DAY[c] for c in row] for row in marks]
-    out[len(LANDS) + len(marks):-2, 1:] = [[DAY[C(*c)] for c in row] for row in LOOKS.values()]
-    out[-3, 0] = DAY[C('soil', 0)]  # a field's far lip
-    out[-2] = [DAY[C('moss', t)] for t in range(8)]  # what grows in a court's joints
-    out[-1] = [DAY[C('blackstraw', t)] for t in range(8)]  # a burnt lawn's stubble
+    out[len(LANDS) + len(marks):-3, 1:] = [[DAY[C(*c)] for c in row] for row in LOOKS.values()]
+    out[-4, 0] = DAY[C('soil', 0)]  # a field's far lip
+    out[-3] = [DAY[C('moss', t)] for t in range(8)]  # what grows in a court's joints
+    out[-2] = [DAY[C('blackstraw', t)] for t in range(8)]  # a burnt lawn's stubble
+    out[-1] = [DAY[C('ashfield', max(t - 2, 0))] for t in range(8)]  # and the black by the walls
     return out
 
 

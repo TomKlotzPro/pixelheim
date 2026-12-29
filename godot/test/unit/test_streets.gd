@@ -91,29 +91,27 @@ func test_the_traffic_wears_the_busiest_streets_by_age() -> void:
 ## mat, no line of another stone (Tom: "ugly", boxes in boxes). Its picture
 ## lies over all of the square and out into every way that comes to it, so
 ## no street stops on a ruled line, and the stones the shader lays leave its
-## cells to it.
+## cells to it. Before the Village it is bare earth, with what the fire and
+## the feet left on it, and no stone.
 func test_the_square_is_one_painted_floor() -> void:
 	var grid := _town()
 	var square := Rect2i(32, 20, 17, 9)
 	for tier in range(Town.MAX_TIER + 1):
 		var floor_: Dictionary = Streets.floor_of("town", tier)
-		assert_eq(floor_.is_empty(), tier < 2, "age %d: a floor from the Village" % tier)
-		if floor_.is_empty():
-			continue
 		assert_eq(floor_["rect"], square, "age %d: the square's cells are its own" % tier)
 		var paved := Streets.plan("town", grid, tier)
 		var looks := {}
 		for cell: Vector2i in paved:
 			if square.has_point(cell):
 				looks[paved[cell]] = true
-		assert_eq(looks.size(), 1, "age %d: one paving, no border and no inlay" % tier)
+		assert_eq(looks.size(), 0 if tier < 2 else 1, "age %d: one paving, no border and no inlay" % tier)
 		var picture := (load(floor_["art"]) as Texture2D).get_image()
 		var over := Rect2i(floor_["at"], picture.get_size() / 16)
 		assert_true(over.encloses(square.grow(1)), "age %d: it runs out past the square" % tier)
 		# The avenue, the west lane and the two streets down to it: its flags
 		# run into each from the Town (the Village only rings its well site).
 		for mouth: Rect2i in [Rect2i(39, 29, 3, 1), Rect2i(31, 26, 1, 2), Rect2i(31, 19, 3, 1), Rect2i(47, 19, 3, 1)]:
-			assert_true(paved.has(mouth.get_center()), "age %d: a way meets it at %s" % [tier, mouth])
+			assert_eq(paved.has(mouth.get_center()), tier >= 2, "age %d: a way meets it at %s" % [tier, mouth])
 			var stones := picture.get_region(Rect2i((mouth.position - over.position) * 16, mouth.size * 16))
 			assert_true(tier < 3 or stones.get_used_rect().has_area(), "age %d: its flags run into the way at %s" % [tier, mouth])
 

@@ -370,20 +370,47 @@ int land_of(vec3 hue, int kind, bool on_road, bool dirt) {
 	return on_road ? LAND_CINDER : LAND_ASH;
 }
 
-// The lawns the Night of Ash burnt (ScorchedLawns: how hard each cell did):
-// the Ash's cinders by the walls, charred stubble, then dry grass, on lines
-// that wander and break into the blades of the ground below.
+// The village's land as the Night of Ash left it (ScorchedLawns: how hard each
+// cell burnt): black by the walls, the Ash's cinders, the black line the fire
+// stopped on, singed straw, then dry grass, on lines that wander and stand in
+// blades. On a road, `land` its earth, the soot that blew over it, in drifts.
 #ifndef burnt_life
 uniform bool burnt_life = false;
 #endif
-const vec3 BURNT = vec3(0.74, 0.36, 0.09);
+const vec4 BURNT = vec4(0.95, 0.6, 0.565, 0.2);
+const float BURNT_DRY = 0.07;
 const float BURNT_WANDER = 0.55;
-const float BURNT_FRAY = 0.16;
+const float BURNT_FRAY = 0.08;
+// Its blades, all leaning a little west: how far out one stands for each step
+// of its height.
+const vec2 BURNT_BLADES = vec2(0.9, 1.8);
+const float SOOTED = 0.5;
 
-int land_burnt(vec2 px, vec3 broad, vec4 fine) {
-	float burnt = plan_read(burnt_plan, (px + vec2(0.5, 0.5 + fine.a) - map_origin) / (burnt_plan.zw * CELL)).r;
+int land_burnt(vec2 px, int land, vec3 broad, vec4 fine) {
+	bool road = land == LAND_EARTH;
+	vec2 blade = road ? vec2(0.0) : BURNT_BLADES * land_fine(vec2(floor(px.y * 0.5) - px.x, 0.0)).a;
+	float burnt = plan_read(burnt_plan, (px + 0.5 + blade - map_origin) / (burnt_plan.zw * CELL)).r;
+	if (road) {
+		return burnt + (0.62 * broad.r + 0.38 * fine.r - 0.5) * smoothstep(0.0, 0.2, burnt) > SOOTED ? LAND_CINDER : land;
+	}
 	burnt += ((broad.b - 0.5) * BURNT_WANDER + (fine.b - 0.5) * BURNT_FRAY) * smoothstep(0.0, 0.2, burnt);
-	return burnt > BURNT.x ? LAND_ASH : (burnt > BURNT.y ? LAND_STUBBLE : (burnt > BURNT.z ? LAND_DRY : 0));
+	if (burnt > BURNT.x || (burnt > BURNT.z && burnt < BURNT.y)) {
+		return LAND_CHAR;
+	}
+	return burnt > BURNT.y ? LAND_ASH : (burnt > BURNT.w ? LAND_STUBBLE : (burnt > BURNT_DRY ? LAND_DRY : 0));
+}
+
+// Earth and straw are gold already: under the morning's gold they came out neon
+// orange. They are spared this much of the hour's warmth, as shade is
+// (sky_shade.gdshaderinc); less as the light goes, whose long shades, spared
+// it too, turned the earth grey.
+const float EARTH_SPARED = 0.5;
+
+vec3 earth_lit(vec3 earth) {
+	vec3 tone = max(world_tone.rgb, vec3(0.01));
+	float light = dot(tone, vec3(0.299, 0.587, 0.114));
+	float spared = EARTH_SPARED * smoothstep(1.0, 1.15, tone.r / tone.b) * smoothstep(0.78, 0.97, light);
+	return earth * mix(vec3(1.0), light / tone, spared * clamp((earth.r - earth.b) * 3.3, 0.0, 1.0));
 }
 
 #include "res://shaders/inland_water.gdshaderinc"
@@ -561,23 +588,28 @@ void fragment() {
 		if (land == LAND_ASH) {
 			land = ash_of(art, broad);
 		}
+		if (burnt_life && (land == 0 || land == LAND_EARTH)) {
+			land = land_burnt(art, land, broad, fine);
+		}
 		puddle = ground_life && land == LAND_MIRE && puddled(art);
 		vec3 laid;
+		bool stone = false;
 		if (puddle) {
 			base.rgb = puddle_color(art);
 		} else if (paved_ink(art, broad, fine, laid)) {
 			base.rgb = laid;
 			dirt = true;
-		} else if (on_road || (land >= LAND_EARTH && land != LAND_MINE)) {
+			stone = paved_life;  // before there is any, the square's floor is earth
+		} else if (on_road || (land >= LAND_EARTH && land < LAND_MINE)) {
 			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level, road_life && on_road ? road_wear(art, (vec2(broad.r, broad.b) - 0.5) * 18.0 + (vec2(fine.r, fine.b) - 0.5) * 7.0) : vec3(TROD_HALF, 0.0, 0.0));
 			dirt = true;
 		} else {
-			if (burnt_life && land == 0) {
-				land = land_burnt(art, broad, fine);
-			}
 			// Damp grass along a marsh patch's shore, the mire further in.
 			bool damp = land == LAND_MIRE && fen >= 0.0 && fen < 1.0;
 			base.rgb = land_at(art, damp ? 0 : land, broad - vec3(damp ? 0.25 : 0.0, 0.0, 0.0), fine, road.x, road.yz, dirt);
+		}
+		if ((dirt || land == LAND_STUBBLE) && !stone && kind != KIND_TONE) {
+			base.rgb = earth_lit(base.rgb);
 		}
 	} else if (meadow_life && rock == CLIFF_TURF && tinted(tint.rgb, SNOW_TINT)) {
 		// What hangs over it is snow: a lip in the light, blue under.
