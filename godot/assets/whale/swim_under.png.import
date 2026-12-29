@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpqkdk61k6gha"
-path="res://.godot/imported/calf_swim_under.png-3144efce81ce7fa038ce19bd68a6a8b0.ctex"
+uid="uid://qt2foye43mpq"
+path="res://.godot/imported/swim_under.png-6776da0cdc2ed64b787a0231b5e5ad68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/whale/calf_swim_under.png"
-dest_files=["res://.godot/imported/calf_swim_under.png-3144efce81ce7fa038ce19bd68a6a8b0.ctex"]
+source_file="res://assets/whale/swim_under.png"
+dest_files=["res://.godot/imported/swim_under.png-6776da0cdc2ed64b787a0231b5e5ad68.ctex"]
 
 [params]
 

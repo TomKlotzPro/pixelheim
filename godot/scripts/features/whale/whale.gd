@@ -10,7 +10,7 @@ extends Node2D
 
 ## Her sheets (tools/hand/whale.py): in each, how many drawings, how many to a
 ## row, and the spot of the water it hangs from.
-const FOLDER := "res://assets/world/whale/"
+const FOLDER := "res://assets/whale/"
 ## Seconds to a beat of her tail, and of her calf's; the drawing her swimming
 ## begins and ends on, her tail level, as it is while she comes up.
 const BEAT := 3.6
@@ -33,6 +33,7 @@ const NEAR_DB := -7.0
 const FAR_DB := -0.06
 
 static var _says: Dictionary
+## Those read, by name: let go as another map is drawn (WhaleLayer).
 static var _sheets := {}
 
 var view: MapView
@@ -48,6 +49,10 @@ static func sheets() -> Array:
 	if _says.is_empty():
 		_says = SaveCodec.parse_json(FileAccess.get_file_as_string(FOLDER + "whale.json"))
 	return _says.keys()
+
+
+static func forget() -> void:
+	_sheets.clear()
 
 
 static func sheet(of_name: String) -> Texture2D:
@@ -131,7 +136,7 @@ func _show() -> void:
 			_draw_part("over", "roll_over", int(of * WhalePass.FPS), at)
 		"dive":
 			var frame := dives(of)
-			_draw_part("under", "dive_under", frame, at)
+			_draw_part("under", "dive_under", frame, at, minf(of, 1.0))
 			_draw_part("over", "dive_over", frame, at)
 			if frame >= 18:
 				_sound("tail", "bucket_fill", 0.5, at)

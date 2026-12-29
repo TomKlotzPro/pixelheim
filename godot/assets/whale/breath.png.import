@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crv1k4odunhvp"
-path="res://.godot/imported/roll_under.png-0b2e6ff0b05849b7b0c4bf9f2ed9677c.ctex"
+uid="uid://cdp241ga3ydgh"
+path="res://.godot/imported/breath.png-7fedf9ce97ad1084201e2bbea08699a5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/whale/roll_under.png"
-dest_files=["res://.godot/imported/roll_under.png-0b2e6ff0b05849b7b0c4bf9f2ed9677c.ctex"]
+source_file="res://assets/whale/breath.png"
+dest_files=["res://.godot/imported/breath.png-7fedf9ce97ad1084201e2bbea08699a5.ctex"]
 
 [params]
 

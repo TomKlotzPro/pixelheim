@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3ao83ylmiveg"
-path="res://.godot/imported/north_under.png-e48e4b88d6e9bf7f7ec1231f9e4f8d3d.ctex"
+uid="uid://b5ixug2cb2g3e"
+path="res://.godot/imported/dive_over.png-496e8cd4a13d838d99781c304df970ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/whale/north_under.png"
-dest_files=["res://.godot/imported/north_under.png-e48e4b88d6e9bf7f7ec1231f9e4f8d3d.ctex"]
+source_file="res://assets/whale/dive_over.png"
+dest_files=["res://.godot/imported/dive_over.png-496e8cd4a13d838d99781c304df970ba.ctex"]
 
 [params]
 

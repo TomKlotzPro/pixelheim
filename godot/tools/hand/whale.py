@@ -1,4 +1,4 @@
-"""The old whale of Saltmere and her calf (scripts/features/whale): `assets/world/whale/<sheet>.png`, and their measures in whale.json.
+"""The old whale of Saltmere and her calf (scripts/features/whale): `assets/whale/<sheet>.png`, and their measures in whale.json.
 `python whale.py [sheet ...]` draws them all, or only those named.
 
 She is a body in the round, posed and then seen from the south and above: a spine, its girth, flippers, flukes. What of her
@@ -12,7 +12,7 @@ import sys
 import numpy as np
 from kit import *
 
-HERE = os.path.join(WORLD, 'whale')
+HERE = os.path.normpath(os.path.join(WORLD, '../whale'))
 LONG = 132.                 # from her snout to the notch of her tail
 UP, FLAT = .77, .64         # what a pixel of height, and of ground to the south, is on the screen
 SUN = np.array([-.46, -.42, .78])

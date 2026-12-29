@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhsuu65at0pw5"
-path="res://.godot/imported/ring.png-7f41da4825431e46af6df6e3ce7817ce.ctex"
+uid="uid://crv1k4odunhvp"
+path="res://.godot/imported/roll_under.png-8ff297566042300f41d7a72a9500011a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/whale/ring.png"
-dest_files=["res://.godot/imported/ring.png-7f41da4825431e46af6df6e3ce7817ce.ctex"]
+source_file="res://assets/whale/roll_under.png"
+dest_files=["res://.godot/imported/roll_under.png-8ff297566042300f41d7a72a9500011a.ctex"]
 
 [params]
 

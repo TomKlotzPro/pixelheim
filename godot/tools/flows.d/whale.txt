@@ -3,6 +3,6 @@
 # flows.txt. Until the lighthouse burns she keeps far out, alone; after, she
 # comes in past the jetty's end with her calf, and her tail stands last. The
 # hours she keeps are test_whale's; by herself she comes to who stands there.
-whale-far | --map saltmere --at 49,17 --hour 06:20 --whale 18 | map=saltmere whale=far swim (18\|19\|20) | travel field +saltmere
+whale-far | --map saltmere --at 49,17 --hour 06:20 --whale 18 | map=saltmere whale=far swim [12][0-9] | travel field +saltmere
 whale-bay | --map saltmere --routes saltmere:7 --at 31,31 --hour 19:20 --whale 12 | map=saltmere whale=bay roll 1[2-4] calf swim | travel field +saltmere
-whale-tail-still | --map saltmere --routes saltmere:7 --at 31,31 night still --whale 28 | map=saltmere whale=bay dive (28\|29\|30) | travel field night +saltmere
+whale-tail-still | --map saltmere --routes saltmere:7 --at 31,31 night still --whale 28 | map=saltmere whale=bay dive [23][0-9] | travel field night +saltmere

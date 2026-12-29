@@ -6,6 +6,8 @@ extends MapLayer
 
 
 func build(view: MapView, slices: Slicer) -> void:
-	if view.data.id == WhalePass.MAP:
+	if view.data.id != WhalePass.MAP:
+		Whale.forget()
+	else:
 		var names := Whale.sheets()
 		slices.add_each("whale", names.size(), func(i: int) -> void: Whale.sheet(names[i]))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5ixug2cb2g3e"
-path="res://.godot/imported/dive_over.png-d2176d34f0cf2d7c655232bad5ddb888.ctex"
+uid="uid://bymav8wtaxglr"
+path="res://.godot/imported/calf_roll_over.png-44a69115621641f8c271de249a9ccf70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/whale/dive_over.png"
-dest_files=["res://.godot/imported/dive_over.png-d2176d34f0cf2d7c655232bad5ddb888.ctex"]
+source_file="res://assets/whale/calf_roll_over.png"
+dest_files=["res://.godot/imported/calf_roll_over.png-44a69115621641f8c271de249a9ccf70.ctex"]
 
 [params]
 
