@@ -3213,6 +3213,10 @@ msgid "At night the Deepwood's moss wakes under your feet: small mushrooms and t
 msgstr "La nuit, la mousse des Bois-Profonds s'éveille sous vos pas : de petits champignons et leurs filaments s'allument en bleu-vert à votre passage, puis s'éteignent doucement derrière vous"
 
 #: assets/data/changelog.json
+msgid "At night the burnt fields and the mountain road still hold their fire: each gust of the wind wakes the embers it goes over, a wave of red and gold that crosses the plain from west to east"
+msgstr "La nuit, les champs brûlés et la route de la montagne gardent encore leur feu : chaque rafale réveille les braises sur son passage, une vague rouge et or qui traverse la plaine d'ouest en est"
+
+#: assets/data/changelog.json
 msgid "At night the lamps, windows, fires, torches, candles and a carried lantern edge whoever stands near them, on the side facing the flame, in the light's own colour"
 msgstr "La nuit, les lampes, les fenêtres, les feux, les torches, les bougies et une lanterne portée soulignent d'un liseré, dans leur propre couleur, quiconque se tient près d'elles, du côté tourné vers la flamme"
 
@@ -5435,6 +5439,10 @@ msgstr "Elle se brise en blanc sur la pointe, au pied des rochers, autour des pi
 #: assets/data/changelog.json
 msgid "It grows as you rebuild it, from the Town Hall alone among the ashes to the city's lamps and fountain"
 msgstr "Il grandit à mesure que vous le reconstruisez, de la Mairie seule au milieu des cendres aux lanternes et à la fontaine de la cité"
+
+#: assets/data/changelog.json
+msgid "Its light goes with it, over the dead orchards, the ruined farms and whoever stands there"
+msgstr "Sa lumière l'accompagne, sur les vergers morts, les fermes en ruine et tous ceux qui s'y trouvent"
 
 #: assets/data/changelog.json
 msgid "Iva and Wren give their quests in the Ashes: no more \"!\" over someone with nothing to give"
@@ -10161,6 +10169,10 @@ msgid "Under the Arch"
 msgstr "Sous l'arche"
 
 #: assets/data/changelog.json
+msgid "Under the Ash"
+msgstr "Sous la cendre"
+
+#: assets/data/changelog.json
 msgid "Under the Ashen Mountain"
 msgstr "Sous la Montagne des Cendres"
 
@@ -10475,6 +10487,10 @@ msgstr "Là où la roche plie"
 #: assets/data/changelog.json
 msgid "Where two stones meet, the edge is rounded and notched, not a ruler line"
 msgstr "Là où deux pierres se rencontrent, le bord est arrondi et dentelé, pas tiré à la règle"
+
+#: assets/data/changelog.json
+msgid "Where your lamps have healed the land, nothing sleeps under it any more"
+msgstr "Là où vos lampes ont guéri la terre, plus rien ne dort dessous"
 
 #: assets/data/changelog.json
 msgid "While Pixelheim still lies in ashes, the other villages' people are home: Saltmere, Blackiron, Greyhold and the Frostgate no longer wait for Pixelheim to become a hamlet, so you can talk to them, take their quests and carry their post from the start"

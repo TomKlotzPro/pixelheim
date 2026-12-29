@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.510.0",
+      "date": "2026-12-29",
+      "codename": "Under the Ash",
+      "notes": [
+        "At night the burnt fields and the mountain road still hold their fire: each gust of the wind wakes the embers it goes over, a wave of red and gold that crosses the plain from west to east",
+        "Its light goes with it, over the dead orchards, the ruined farms and whoever stands there",
+        "Where your lamps have healed the land, nothing sleeps under it any more"
+      ]
+    },
+    {
       "version": "0.509.0",
       "date": "2026-12-29",
       "codename": "Foxfire",
