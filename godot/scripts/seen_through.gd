@@ -29,6 +29,9 @@ const MIDDLE := 11.0
 const STIRS := 8.0
 const SETTLES := 3.0
 
+## Somebody else who runs through what grows (a deer): it rustles round them.
+static var runs: Node2D
+
 var world: World
 ## Where the picture's corner lies in the world.
 var corner := Vector2.ZERO
@@ -119,7 +122,11 @@ func _process(delta: float) -> void:
 	var hero := _at(world.player)
 	var walks: bool = _stood.has(world.player) and _stood[world.player][0] != _stood[world.player][1]
 	_stir = move_toward(_stir, 1.0 if walks and not GameState.settings.reduce_motion else 0.0, delta * (STIRS if walks else SETTLES))
-	RenderingServer.global_shader_parameter_set("rustle", Vector3(hero.x, hero.y - MIDDLE, _stir))
+	var by := hero
+	if is_instance_valid(runs) and runs.is_visible_in_tree() and not GameState.settings.reduce_motion:
+		by = runs.global_position
+		_stir = 1.0
+	RenderingServer.global_shader_parameter_set("rustle", Vector3(by.x, by.y - MIDDLE, _stir))
 	corner = (world.camera_rig.view_centre() - across / 2.0 - hero).floor() + hero
 	_pen.queue_redraw()
 	RenderingServer.global_shader_parameter_set("seen_from", Vector4(corner.x, corner.y, size.x, size.y))
