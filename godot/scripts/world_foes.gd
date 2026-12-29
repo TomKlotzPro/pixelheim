@@ -498,7 +498,7 @@ func _settle(spawn: Dictionary, pack: Array) -> void:
 		return
 	if pack.any(func(foe: Enemy) -> bool: return foe.fighter.has("legend") or foe.fighter.has("grudge")):
 		return
-	CampLife.settle(pack, CampLife.of(world.map, world.view.camps, spawn), Gathering.day_of(GameState.world.steps))
+	CampLife.settle(pack, CampLife.of(world.map, world.view.camps, spawn, world.view.field), Gathering.day_of(GameState.world.steps))
 
 
 ## The packs standing on the map, in the spawns' order, as the harness

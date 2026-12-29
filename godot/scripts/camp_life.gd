@@ -78,15 +78,16 @@ var looks := 0
 var _host: Enemy
 
 
-## The camp of `spawn`'s pack on `map`, its `pieces` as drawn (MapView.camps):
-## the middles of its fire, log, bed and tent, its home, the way one comes from
-## and the cells it lives on; {} for a pack without one.
-static func of(map: MapData, pieces: Dictionary, spawn: Dictionary) -> Dictionary:
+## The camp of `spawn`'s pack on `map`, its `pieces` as drawn (MapView.camps)
+## and what `grew` round them (MapView.field): the middles of its fire, log, bed
+## and tent, its home, the way one comes from and the cells it lives on; {} for
+## a pack without one.
+static func of(map: MapData, pieces: Dictionary, spawn: Dictionary, grew := {}) -> Dictionary:
 	for tent: Vector2i in pieces:
 		var piece: Dictionary = pieces[tent]
 		if piece.get("spawn", "") != spawn["id"]:
 			continue
-		var camp := {"home": Packs.middle(Vector2i(spawn["x"], spawn["y"])), "tent": Packs.middle(tent) + Vector2(MapView.TILE / 2.0, 0)}
+		var camp := {"grew": grew, "home": Packs.middle(Vector2i(spawn["x"], spawn["y"])), "tent": Packs.middle(tent) + Vector2(MapView.TILE / 2.0, 0)}
 		for part: String in ["fire", "log", "bed"]:
 			if piece.has(part):
 				camp[part] = Packs.middle(piece[part])
@@ -131,7 +132,9 @@ static func _seen(map: MapData, camp: Dictionary, at: Vector2, aside: float, row
 			round_it.append(Vector2(column, row) * MapView.TILE + Vector2(0, 14))
 	return round_it.all(func(off: Vector2) -> bool:
 		var cell := Packs.cell_of(at + off)
-		return map.is_walkable(cell) or cell in camp["mine"])
+		# Some bushes one walks through, and they hide as much.
+		var grown: String = camp["grew"].get(cell, "")
+		return map.is_walkable(cell) and (grown == "" or Woods.size(grown).y <= MapView.TILE) or cell in camp["mine"])
 
 
 ## Which way one comes to a fire at `hearth` from: the nearest road, else
