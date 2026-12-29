@@ -49,12 +49,12 @@ func test_none_behind_a_shower() -> void:
 	assert_gt(rained, 0, "some night it pours")
 
 
-## Their colour on whoever stands there goes with the band overhead: some at
-## the hem, none in the gaps, never more than whole.
+## Their colour on whoever stands there goes with the band overhead: whole at
+## the hem, a share of it between two.
 func test_what_they_lay_on_a_hero() -> void:
 	var lit := 0
 	for y in range(0, 700, 10):
 		var glow := Curtains.glow_at(Vector2(300, y), 12.0)
-		assert_between(glow.a, 0.0, 1.0)
-		lit += int(glow.a > 0.0)
+		assert_between(glow.a, Curtains.BETWEEN, 1.0)
+		lit += int(glow.a > Curtains.BETWEEN)
 	assert_between(lit, 30, 55, "bands, with the night between them")

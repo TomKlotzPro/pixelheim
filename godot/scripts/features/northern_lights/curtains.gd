@@ -26,6 +26,8 @@ const SLIDES := Vector2(200, 130)
 ## turns into the next.
 const GLOWS: Array[Color] = [Color(0.55, 0.95, 0.9), Color(0.42, 0.9, 0.92), Color(0.46, 0.82, 1.0), Color(0.68, 0.68, 1.0)]
 const TURNS := 1.6
+## How much of it falls between two bands: the whole sky is lit.
+const BETWEEN := 0.5
 
 var strength := 0.0
 ## Their colour on the hero's edge now, and how much of it.
@@ -127,5 +129,5 @@ static func glow_at(at: Vector2, t: float) -> Color:
 		var up := (hem - at.y) / TALL
 		if up > 0.0 and up < 1.0:
 			var part := up * (GLOWS.size() - 1)
-			return Color(GLOWS[int(part)].lerp(GLOWS[int(part) + 1], fmod(part, 1.0)), 1.0 - up * up)
-	return Color(GLOWS[-1], 0.0)
+			return Color(GLOWS[int(part)].lerp(GLOWS[int(part) + 1], fmod(part, 1.0)), 1.0 - (1.0 - BETWEEN) * up * up)
+	return Color(GLOWS[1], BETWEEN)
