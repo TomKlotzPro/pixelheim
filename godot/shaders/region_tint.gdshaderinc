@@ -323,18 +323,17 @@ bool ash_beside(vec2 px, vec3 broad, vec4 fine) {
 }
 
 // Where a road's own tone over the art pixel `px` is read, in map pixels: where
-// it comes out of the snow, up to ROAD_THAW cells up or down it, so that it
-// thaws in tongues (on a map that holds snow, and never off the road, whose
-// middle lies `way` from there: its worn sides lie past its cells).
+// it comes out of the snow or the marsh, up to ROAD_THAW cells along it, so
+// that it thaws in tongues (never off the road, whose middle lies `way` from
+// there: its worn sides lie past its cells).
 const float ROAD_THAW = 2.4;
 
 vec2 road_frayed(vec2 px, vec2 way, vec4 fine) {
 	vec2 at = px + 0.5 - map_origin;
-	if (!snow_edge) {
-		return at;
-	}
-	float thaw = (land_broad(px * vec2(EDGE_QUICK, 1.0) + 40.0).g - 0.5) * 2.0 * ROAD_THAW * CELL + fine.a;
-	vec2 there = at + way * ROAD_OUT + vec2(0.0, thaw);
+	vec2 middle = at + way * ROAD_OUT;
+	bool down = road_texel(ivec2(floor(middle / CELL))).g > RUNS_DOWN * 0.5;
+	float thaw = (land_broad(px * (down ? vec2(EDGE_QUICK, 1.0) : vec2(1.0, EDGE_QUICK)) + 40.0).g - 0.5) * 2.0 * ROAD_THAW * CELL + fine.a;
+	vec2 there = middle + (down ? vec2(0.0, thaw) : vec2(thaw, 0.0));
 	return road_texel(ivec2(floor(there / CELL))).r > 0.0 ? there : at;
 }
 
@@ -656,7 +655,7 @@ void fragment() {
 	}
 	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {
-		base.rgb = moonlit_land(base.rgb, (dirt || turf ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
+		base.rgb = moonlit_land(base.rgb, (dirt || turf ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE && !on_road ? MOONLIT_FEN : 1.0) * world_tone.w);
 	}
 	float moon = smoothstep(0.5, 1.0, sun.w);
 	// Snow gives the moon back, and here and there a crystal catches a light.
