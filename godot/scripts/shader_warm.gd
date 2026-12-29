@@ -25,6 +25,8 @@ const AT_ONCE := 4
 ## The ground's, a tenth of a second each on a Mac even when it keeps them:
 ## first on the list, and always before the title.
 const SLOW: Array[String] = ["ground", "ground_waters", "planks", "canopy", "region_tint"]
+## Those a mesh wears, which the engine draws as it does a polygon.
+const ON_MESHES: Array[String] = ["northern_lights"]
 ## An entry of the list that is one of the game's shaders, by its file.
 const SHADER := &"shader"
 ## The game's shaders, kept for the session: one let go is compiled again.
@@ -119,7 +121,7 @@ static func _made(entry: Array) -> CanvasItem:
 		kept.append(shader)
 	var material := ShaderMaterial.new()
 	material.shader = shader
-	var probe := _sprite()
+	var probe := _polygon() if String(entry[1]).get_file().get_basename() in ON_MESHES else _sprite()
 	probe.material = material
 	return probe
 

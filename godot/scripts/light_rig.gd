@@ -473,7 +473,7 @@ func _process(delta: float) -> void:
 	if world.atmosphere != null:
 		rain = world.atmosphere.rain
 		var frost: float = world.atmosphere.weights.get("frost", 0.0)
-		overcast = maxf(rain, maxf(world.atmosphere.weights.get("mire", 0.0), SNOW_CLOUD * frost))
+		overcast = maxf(rain, maxf(world.atmosphere.weights.get("mire", 0.0), SNOW_CLOUD * world.atmosphere.snowing))
 		light = Lights.frosted(light, frost)
 	# A thunderstorm's wind blows harder (PIX-491): the trees lean further, the
 	# grass ripples more.
