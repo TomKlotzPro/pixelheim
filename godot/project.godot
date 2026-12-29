@@ -108,6 +108,13 @@ rim_flash={
 "type": "float",
 "value": 0.0
 }
+; The northern lights on what stands on the Frostgate (RELIEF_RIM): their
+; colour there and how much of the moon's line is theirs; set each frame by
+; scripts/features/northern_lights/curtains.gd.
+sky_glow={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
 ; Where the map the hero stands on lies in the plane of the Reach's maps, in
 ; pixels (One Reach, PIX-269, step 5): the wind and the ground's slow noise
 ; run on the plane, unbroken across a line; set by scripts/world.gd.

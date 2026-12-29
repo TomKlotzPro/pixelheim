@@ -240,6 +240,9 @@ global uniform float ash_rim;
 // (w), and the lightning's flash now (LightRig.flash_rim).
 global uniform vec4 sun;
 global uniform float rim_flash;
+// The northern lights' colour in the moon's line, and how much of it is theirs
+// (Curtains); none but under them.
+global uniform vec4 sky_glow;
 // From fragment() to light(): the way out of the figure at this texel, as
 // the screen shows it (x right, y down; none on a thing too thin to have
 // one), and how deep in from its outline it lies (z: 1 on it, 2 and 3
@@ -289,6 +292,7 @@ const float RIM_EMBER = 1.8;
 const float RIM_OVER = 0.4;
 const vec3 RIM_MOON = vec3(0.62, 0.8, 1.0);
 const vec3 RIM_MOON_DEEP = vec3(0.26, 0.4, 0.84);
+const vec3 RIM_GLOW_DEEP = vec3(0.3, 0.52, 0.72);
 const vec3 RIM_NOON = vec3(1.0, 0.97, 0.84);
 const vec3 RIM_NOON_DEEP = vec3(0.6, 0.55, 0.52);
 const vec3 RIM_LOW = vec3(1.0, 0.65, 0.2);
@@ -417,7 +421,7 @@ vec3 rim_by_sky(vec3 c, float takes, float away) {
 	vec3 own = to_display(c);
 	vec3 shown = to_display(c * tone);
 	shown = rim_paint(shown, own, mix(RIM_NOON, RIM_LOW, low), mix(RIM_NOON_DEEP, RIM_LOW_DEEP, low), takes, day * (rim_out.z < 1.5 ? 1.0 : max(low, RIM_NOON_IN)), mix(RIM_OWN_NOON, RIM_OWN, low));
-	shown = rim_paint(shown, own, RIM_MOON, RIM_MOON_DEEP, takes, moon, RIM_OWN);
+	shown = rim_paint(shown, own, mix(RIM_MOON, sky_glow.rgb, sky_glow.a), mix(RIM_MOON_DEEP, sky_glow.rgb * RIM_GLOW_DEEP, sky_glow.a), takes, moon, RIM_OWN);
 	shown = rim_paint(shown, own, RIM_ASH, RIM_ASH_DEEP, takes, RIM_MOON_SHARE * ash_rim * (0.8 + 0.2 * sin(world_time * 1.7)), RIM_OWN);
 	return to_canvas(shown) / tone - c;
 }
