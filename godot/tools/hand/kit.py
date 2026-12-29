@@ -144,7 +144,7 @@ PAINTBOX = {
     'votive':  ['2b1650', '56308a', '8f58c8', 'c49cec', 'f3e6ff'],
     'scorched': ['4a1a38', '6e2039', '982a3a', 'c13f38', 'e3673f', 'fba465'],
     'umbra':   ['2a1550', '4f2a96', '7d4ad6', 'ae86ff', 'e6d6ff'],
-    # the rock the rooms under the ground were cut in, seen past their walls (dungeon_deep.py): from each one's dark up, in half steps.
+    # the rock the rooms under the ground were cut in, seen past their walls (dungeon_deep.py): from each one's dark up.
     # Its dark is a hair off that of any other ramp: the game lays the rock wherever a wall's picture has it (dungeon.gdshader)
     'mould':   ['2d2036', '45313c', '5d4343', '7b594a', 'a07a5c', 'c8a67c'],
     'lode':    ['2a1c36', '482c3f', '643e49', '84544d', 'a66a54', 'cc9868'],

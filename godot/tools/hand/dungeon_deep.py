@@ -319,7 +319,7 @@ def sea_deep():
     x = np.arange(WIDE) * 2 * np.pi / WIDE
     sway = 11 * np.sin(x + .4) + 5 * np.sin(2 * x + 2.1) + 2 * np.sin(5 * x + 4)
     heights = (4, 41, 52, 96, 128, 164, 173, 226, 262, 274, 322, 352)
-    tops = [np.round(h + sway * (.7 + .3 * np.cos(h * .07)) + ring(1, 1, 17, 702 + i, WIDE)[0] * 5) for i, h in enumerate(heights)]
+    tops = [np.round(h + sway * (.85 + .2 * np.cos(h * .07)) + ring(1, 1, 17, 702 + i, WIDE)[0] * 5) for i, h in enumerate(heights)]
     k, down = beds(s, tops)
     s.lay(s.yy >= 0, np.array((1, 3, 1, 2, 1, 3, 1, 2, 0, 2, 1, 2))[k])
     # each tide's sand lies aslant on the last one's, and the slant turns with it
@@ -349,9 +349,8 @@ def sea_deep():
         s.by(m, -1); s.by(s.trace(run, (wide * .45, 2)), -1)
         s.lay(m & ~by(m, 1, 0) & by(m, -2, 0) & (cloud(19, 9, 725 + seed) > .56), 4)
     # and further in, where it has made itself room
-    q = [(30, 330), (24, 306), (37, 287), (58, 279), (72, 262), (96, 252), (124, 256), (140, 270), (166, 276), (178, 294), (171, 318), (182, 334), (150, 348), (96, 352), (56, 346)]
-    hollow = broken_line(q + q[:1], 731, .15, 9)
-    m = s.shape(*hollow)
+    m = s.shape(*broken_line([(30, 330), (24, 306), (37, 287), (58, 279), (72, 262), (96, 252), (124, 256), (140, 270), (166, 276), (178, 294), (171, 318), (180, 331)], 731, .15, 9),
+                *broken_line([(168, 341), (140, 349), (98, 353), (58, 347)], 734, .05, 9))
     s.lay(swell(m) & ~m, 1); s.lay(m, 0)
     far = s.shape(*broken_line([(60, 322), (66, 296), (88, 284), (104, 268), (122, 274), (128, 300), (148, 312), (150, 322)], 732, .12, 9)) & m
     s.lay(far, 1); s.lay(s.shape(*broken_line([(84, 322), (92, 304), (108, 296), (118, 322)], 733, .12, 8)) & m, 2)
