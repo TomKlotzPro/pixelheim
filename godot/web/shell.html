@@ -407,52 +407,76 @@ function alive() {
 }
 
 // The game's shaders, made in the background while it arrives, from their
-// sources kept beside it (tools/web_shaders.py): on a Mac, where Chrome's
-// family gives what one canvas made to the next one that asks, a first launch
-// takes half the time. Nowhere else: on Windows the game made them all over
-// again, and these pushed its own out of what the browser keeps, so that
-// every launch was as long as the first. This resolves once they are made,
-// or can't be, or after SHADERS_S: the game makes what it lacks.
-const SHADERS_S = 90;
+// sources kept beside it (tools/web_shaders.py). Made only as the game asks,
+// each holds the page still: a minute and more of that on Windows, whose
+// compiler is slow. A browser of Chrome's family gives what one canvas made
+// to the next that asks for the same with the same extensions on: hence the
+// engine's own, no more and no less. This resolves once they are made, or
+// can't be, or after QUIET_S without one more: the game makes what it lacks.
+const QUIET_S = 60;
+// So many at a time, the longest first, and some of the computer's threads
+// left alone: with none left the browser can't draw the page meanwhile.
+const AT_ONCE = Math.min(8, Math.max(3, navigator.hardwareConcurrency - 2));
 const shaders = new Promise((over) => {
-	const gl = navigator.userAgentData && navigator.userAgentData.platform === 'macOS' && document.createElement('canvas').getContext('webgl2');
+	const gl = navigator.userAgentData && ['macOS', 'Windows'].includes(navigator.userAgentData.platform) && document.createElement('canvas').getContext('webgl2');
 	const ahead = gl && gl.getExtension('KHR_parallel_shader_compile');
 	if (!ahead) {
 		over();
 		return;
 	}
-	setTimeout(over, SHADERS_S * 1000);
-	// The canvas as the engine opens its own: else they are not the same.
-	gl.getSupportedExtensions().filter((name) => !/lose_context|debug/.test(name)).forEach((name) => gl.getExtension(name));
-	const lights = '#define MAX_LIGHTS ' + (gl.getParameter(gl.MAX_UNIFORM_BLOCK_SIZE) < 65536 ? 64 : 256);
+	let quiet = setTimeout(over, QUIET_S * 1000);
 	loading.made(0);
-	fetch('shaders.json').then((file) => file.json()).then(({programs, pieces}) => {
-		const shader = (kind, cut) => {
-			const one = gl.createShader(kind);
-			gl.shaderSource(one, cut.map((at) => pieces[at]).join('\n\n').replace('#define MAX_LIGHTS ?', lights));
-			gl.compileShader(one);
-			return one;
-		};
-		let left = programs.map(([vertex, fragment]) => {
+	fetch('shaders.json').then((file) => file.json()).then(({extensions, programs, pieces}) => {
+		extensions.forEach((name) => gl.getExtension(name));
+		const lights = '#define MAX_LIGHTS ' + (gl.getParameter(gl.MAX_UNIFORM_BLOCK_SIZE) < 65536 ? 64 : 256);
+		const source = (cut) => cut.map((at) => pieces[at]).join('\n\n').replace('#define MAX_LIGHTS ?', lights);
+		const waiting = programs.map((cuts) => cuts.map(source)).sort((one, other) => one[1].length - other[1].length);
+		const begin = (sources) => {
 			const program = gl.createProgram();
-			gl.attachShader(program, shader(gl.VERTEX_SHADER, vertex));
-			gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragment));
-			gl.linkProgram(program);
-			return program;
-		});
-		(function look() {
-			left = left.filter((program) => {
-				if (!gl.getProgramParameter(program, ahead.COMPLETION_STATUS_KHR)) {
-					return true;
-				}
-				// Asked how it went, the browser puts it by.
-				gl.getProgramParameter(program, gl.LINK_STATUS);
-				gl.deleteProgram(program);
-				return false;
+			const halves = sources.map((text, at) => {
+				const shader = gl.createShader(at === 0 ? gl.VERTEX_SHADER : gl.FRAGMENT_SHADER);
+				gl.shaderSource(shader, text);
+				gl.compileShader(shader);
+				gl.attachShader(program, shader);
+				return shader;
 			});
-			loading.made(1 - left.length / programs.length);
-			if (left.length > 0) {
-				setTimeout(look, 100);
+			return {program, halves, longest: waiting.length === programs.length - 1, began: performance.now(), read: 0};
+		};
+		// Whether `one` is done, taken a step further if it can be: linked before
+		// its halves are read, the whole browser would wait for them.
+		const done = (one) => {
+			if (one.read === 0) {
+				if (one.halves.every((shader) => gl.getShaderParameter(shader, ahead.COMPLETION_STATUS_KHR))) {
+					gl.linkProgram(one.program);
+					one.read = performance.now();
+				}
+				return false;
+			}
+			if (!gl.getProgramParameter(one.program, ahead.COMPLETION_STATUS_KHR)) {
+				return false;
+			}
+			// Asked how it went, the browser puts it by.
+			gl.getProgramParameter(one.program, gl.LINK_STATUS);
+			gl.deleteProgram(one.program);
+			clearTimeout(quiet);
+			quiet = setTimeout(over, QUIET_S * 1000);
+			// The longest made in less time than it took to read: it was kept
+			// from an earlier launch, and so are the others. The game takes them
+			// as quickly by itself.
+			if (one.longest && performance.now() - one.read < one.read - one.began) {
+				waiting.length = 0;
+			}
+			return true;
+		};
+		let building = [];
+		(function look() {
+			building = building.filter((one) => !done(one));
+			while (building.length < AT_ONCE && waiting.length > 0) {
+				building.push(begin(waiting.pop()));
+			}
+			loading.made(1 - (waiting.length + building.length) / programs.length);
+			if (building.length > 0) {
+				setTimeout(look, 15);
 			} else {
 				over();
 			}
