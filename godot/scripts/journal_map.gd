@@ -62,7 +62,11 @@ func fill() -> void:
 	var rows := journal.quests.rows
 	var title: String = rows[0]["title"] if not rows.is_empty() and rows[0]["id"] == Journal.STORY else MainQuest.title_of(_chapter())
 	var box: Array = marks["label"]
-	var px := Book.fitting(title, (box[2] - 2) * Book.PX, [18, 17, 16], true)
+	# It ends short of Wenna's envelope, while that lies there.
+	var room: float = box[2] - 2
+	if carried.any(func(letter: Dictionary) -> bool: return letter["quest"]["id"] == "letter_wenna"):
+		room = marks["letters"]["at"]["letter_wenna"][0] - box[0] - 2
+	var px := Book.fitting(title, room * Book.PX, [18, 17, 16], true)
 	_paper(journal.content, Rect2(box[0] - 2, box[1], minf(box[2], Book.wide(title, px, true) / Book.PX + 4.0), box[3]))
 	BookSheet.write(journal.content, title, box, [px], UiStyle.INK, true, "left", 1, box[3])
 
