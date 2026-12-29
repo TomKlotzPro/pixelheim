@@ -4,7 +4,7 @@
     "ash_2": {"loot": {"kind": "item", "itemId": "ember_shard", "qty": 2}, "said": "A slate by the bedrolls: \"Quiet after dark. This means you, Brog.\""},
     "ash_3": {"loot": {"kind": "item", "itemId": "dried_meat", "qty": 2}, "said": "An orc's shopping list: \"Meat. More meat. Something green, for Mum.\""},
     "ash_4": {"loot": {"kind": "gold", "amount": 40}, "said": "A note nailed to the tent post, in a very tired hand: \"Please stop eating the tent.\""},
-    "forest_1": {"loot": {"kind": "item", "itemId": "forest_herb", "qty": 3}, "said": "A diary, a little damp: \"Day 40. Still a slime. Still happy.\""},
+    "forest_1": {"loot": {"kind": "item", "itemId": "potion_hp", "qty": 1}, "said": "A diary, a little damp: \"Day 40. Still a slime. Still happy.\""},
     "forest_2": {
       "loot": {"kind": "item", "itemId": "potion_hp", "qty": 1},
       "said": "A goblin's love letter, never sent: \"Your warts are like stars. I counted. Forty-one.\""
