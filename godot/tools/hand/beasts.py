@@ -1083,9 +1083,10 @@ def table(columns):
 
 
 def draw(names=(), folder=HERE):
+    import deer
     import farm
     import fowl
-    cast, facts = dict(CAST, **farm.CAST, **fowl.CAST), {}
+    cast, facts = dict(CAST, **farm.CAST, **fowl.CAST, **deer.CAST), {}
     for kind, (make, columns, body, aloft) in cast.items():
         path = os.path.join(folder, kind)
         if not names or kind in names:
