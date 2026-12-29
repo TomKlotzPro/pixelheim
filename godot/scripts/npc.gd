@@ -629,7 +629,7 @@ var fete := false:
 func _resting(dir: String) -> String:
 	# At what one of the crowd is there for, till the hero is beside them.
 	var pose := String(data.get("pose", ""))
-	if pose == "sit" or (pose == "task" and not prompted):
+	if pose == "sit" or (pose in ["task", "grave"] and not prompted):
 		return Figures.pick(sprite.sprite_frames, pose, dir)
 	var mood := "idle"
 	if GameState.progression.prologue != Prologue.DONE:

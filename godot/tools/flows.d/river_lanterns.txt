@@ -1,0 +1,11 @@
+# The lanterns on the village's river (scripts/features/river_lanterns/), a
+# line each as in flows.txt.
+# On a festival's evening they are all out, the hero's among them once they have
+# set it down at the handcart; none by day, nor on any other evening.
+river-lanterns | --map town --town-tier 2 --at 40,33 --hour 21:30 festival | afloat=44 | town night story
+river-lanterns-dusk | --map town --town-tier 2 --at 40,33 --hour 19:25 festival | afloat=[1-9][0-9]? | town night story
+river-lanterns-day | --map town --town-tier 2 --at 40,34 --hour 14:00 festival --keys s,e --lang en | afloat=0 log=((?!lantern on the river).)* | town night story
+river-lanterns-late | --map town --town-tier 2 --at 40,33 --hour 02:30 festival | afloat=0 | town night story
+river-lanterns-plain | --map town --town-tier 2 --at 40,34 --hour 21:30 | afloat= | town night story
+river-lanterns-own | --map town --town-tier 2 --at 40,34 --hour 21:30 festival --keys s,e --lang en | afloat=44\+1 log=.*You set a lantern on the river\. It catches up with the others\. | town night story
+river-lanterns-kid | --map town --town-tier 2 --at 45,34 --hour 21:30 festival --keys s,e --lang en | plate=Mine's the one that leans\. It's winning\. | town night story

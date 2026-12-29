@@ -1,5 +1,5 @@
 {
-  "about": "The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands: `needs`), on which days (plain, market or fete; when unsaid, every day but a festival's) and between which hours they are about, the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with. With a `who`, not somebody new but that villager, called there for the day; `unless` they live in town, the row stands in for them.",
+  "about": "The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands: `needs`), on which days (plain, market or fete; when unsaid, every day but a festival's) and between which hours they are about, the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with. With a `who`, not somebody new but that villager, called there for the day; `unless` they live in town, the row stands in for them.",
   "folk": [
     {
       "id": "crowd_grocer",
@@ -337,6 +337,45 @@
       "days": ["fete"],
       "hours": [11, 1],
       "line": "I know four tunes. After dark there are nine."
+    },
+    {
+      "id": "crowd_river_elder",
+      "sprite": "crowd_elder",
+      "mapId": "town",
+      "x": 34,
+      "y": 35,
+      "face": "down",
+      "pose": "grave",
+      "ages": [1, 4],
+      "days": ["fete"],
+      "hours": [19, 1],
+      "line": "That one's my brother's. He couldn't swim either."
+    },
+    {
+      "id": "crowd_river_reader",
+      "sprite": "crowd_reader",
+      "mapId": "town",
+      "x": 43,
+      "y": 35,
+      "face": "down",
+      "pose": "grave",
+      "ages": [1, 4],
+      "days": ["fete"],
+      "hours": [19, 1],
+      "line": "One for every name from the Night of Ash. We always think we'll run out of river."
+    },
+    {
+      "id": "crowd_river_kid",
+      "sprite": "crowd_kid",
+      "mapId": "town",
+      "x": 45,
+      "y": 35,
+      "face": "down",
+      "pose": "glad",
+      "ages": [2, 4],
+      "days": ["fete"],
+      "hours": [19, 1],
+      "line": "Mine's the one that leans. It's winning."
     },
     {
       "id": "crowd_inn_grey",

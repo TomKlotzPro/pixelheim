@@ -13341,7 +13341,15 @@ msgid "Mind your feet. Mine have stopped listening."
 msgstr ""
 
 #: assets/data/crowd.json
+msgid "Mine's the one that leans. It's winning."
+msgstr ""
+
+#: assets/data/crowd.json
 msgid "No buckets today. I hardly know what to do with my arms."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "One for every name from the Night of Ash. We always think we'll run out of river."
 msgstr ""
 
 #: assets/data/crowd.json
@@ -13354,6 +13362,10 @@ msgstr ""
 
 #: assets/data/crowd.json
 msgid "Somebody else carried this one to the table. That's the whole of the pleasure."
+msgstr ""
+
+#: assets/data/crowd.json
+msgid "That one's my brother's. He couldn't swim either."
 msgstr ""
 
 #: assets/data/crowd.json
@@ -14442,6 +14454,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Ana"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "And come dusk, go down to the river. That part isn't a game."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -24298,6 +24314,10 @@ msgstr ""
 
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
+msgstr ""
+
+#: scripts/features/river_lanterns/feature.gd
+msgid "You set a lantern on the river. It catches up with the others."
 msgstr ""
 
 #: scripts/features/tide/flood.gd

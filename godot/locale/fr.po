@@ -13341,8 +13341,16 @@ msgid "Mind your feet. Mine have stopped listening."
 msgstr "Attention à vos pieds. Les miens n'écoutent plus."
 
 #: assets/data/crowd.json
+msgid "Mine's the one that leans. It's winning."
+msgstr "La mienne, c'est celle qui penche. Elle est en tête."
+
+#: assets/data/crowd.json
 msgid "No buckets today. I hardly know what to do with my arms."
 msgstr "Pas de seaux aujourd'hui. Je ne sais plus quoi faire de mes bras."
+
+#: assets/data/crowd.json
+msgid "One for every name from the Night of Ash. We always think we'll run out of river."
+msgstr "Une pour chaque nom de la Nuit des Cendres. On croit toujours que la rivière n'y suffira pas."
 
 #: assets/data/crowd.json
 msgid "One pie each. Two if nobody's looking, and I never look."
@@ -13355,6 +13363,10 @@ msgstr "Le sept, c'est de la lave. Hier encore, c'était juste chaud."
 #: assets/data/crowd.json
 msgid "Somebody else carried this one to the table. That's the whole of the pleasure."
 msgstr "Celui-ci, quelqu'un d'autre l'a porté jusqu'à la table. Tout le plaisir est là."
+
+#: assets/data/crowd.json
+msgid "That one's my brother's. He couldn't swim either."
+msgstr "Celle-là, c'est celle de mon frère. Il ne savait pas nager non plus."
 
 #: assets/data/crowd.json
 msgid "That was the last bucket. It's always the last one until somebody has a bath."
@@ -14443,6 +14455,10 @@ msgstr "Si je ferme tard ? Je ferme toujours tard. Comment dormir avec tout ce
 #: assets/data/npcs.json
 msgid "Ana"
 msgstr "Ana"
+
+#: assets/data/npcs.json
+msgid "And come dusk, go down to the river. That part isn't a game."
+msgstr "Et ce soir, descendez à la rivière. Ça, ce n'est pas un jeu."
 
 #: assets/data/npcs.json
 msgid "Another lamp lit, and things growing round it already. Mind your feet, child. Some of that is tea."
@@ -24299,6 +24315,10 @@ msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce q
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
+
+#: scripts/features/river_lanterns/feature.gd
+msgid "You set a lantern on the river. It catches up with the others."
+msgstr "Vous posez une lanterne sur la rivière. Elle rattrape les autres."
 
 #: scripts/features/tide/flood.gd
 msgid "High and dry"

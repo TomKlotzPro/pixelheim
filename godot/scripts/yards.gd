@@ -298,10 +298,10 @@ static func _standing() -> Dictionary:
 				_stood[Vector2i(int(npc["x"]), int(npc["y"])) + offset] = true
 	var spots: Array = Town.lanterns() + Post.house_cells()
 	spots.append_array([Town.project_board(), Town.bounty_board(), Post.box_cell(), Bells.landing(), Homecoming.bench(), Town.ashes_tent([]), Town.ashes_tent([]) + Vector2i.RIGHT])
-	for at: Dictionary in Town.festival("stalls") + [Town.festival("barker"), Town.ashes_wake()]:
+	for at: Dictionary in Town.festival("stalls") + [Town.festival("barker"), Town.festival("handcart"), Town.ashes_wake()]:
 		spots.append(Vector2i(int(at["x"]), int(at["y"])))
-	# A festival's tent stands across two cells.
-	for at: Dictionary in Town.festival("stalls"):
+	# A festival's tent stands across two cells, and so does its handcart.
+	for at: Dictionary in Town.festival("stalls") + [Town.festival("handcart")]:
 		spots.append(Vector2i(int(at["x"]) + 1, int(at["y"])))
 	# Market day's keepers by their stalls (PIX-619).
 	for stall: Dictionary in MarketDay.STALLS:

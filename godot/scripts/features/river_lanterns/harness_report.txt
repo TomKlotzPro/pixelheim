@@ -1,0 +1,4 @@
+# The lanterns on the village's river: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+afloat | the lanterns lit on the village's river on a festival's evening, and the hero's own: 44+1

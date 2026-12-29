@@ -140,6 +140,17 @@ static func _hold_dark(view: MapView, dark: bool) -> void:
 ## not a disc of steps, added onto the night and shown only then; the glow
 ## pass blooms the flame itself.
 static func add_halo(view: MapView, at: Vector2, radius: int, peak: float, tint := HALO_TINT) -> Sprite2D:
+	var halo := halo_of(radius, peak, tint)
+	halo.position = at
+	halo.z_index = 5
+	halo.add_to_group("decor")
+	view.props.add_child(halo)
+	view.night_glows.append(halo)
+	return halo
+
+
+## The same for what carries its own about with it.
+static func halo_of(radius: int, peak: float, tint := HALO_TINT) -> Sprite2D:
 	var key := "%d:%f:%s" % [radius, peak, tint.to_html()]
 	if not _halo_textures.has(key):
 		var size := radius * 2
@@ -153,11 +164,6 @@ static func add_halo(view: MapView, at: Vector2, radius: int, peak: float, tint 
 	var halo := Sprite2D.new()
 	halo.texture = _halo_textures[key]
 	halo.material = Lights.glow()
-	halo.position = at
-	halo.z_index = 5
-	halo.add_to_group("decor")
-	view.props.add_child(halo)
-	view.night_glows.append(halo)
 	return halo
 
 
