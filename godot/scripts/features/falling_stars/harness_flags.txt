@@ -1,0 +1,3 @@
+# The falling stars' harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--falling-star | <seconds> | a star falling in the water in sight, held that many seconds into its fall, whatever the hour | falling_star | 755

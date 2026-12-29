@@ -1,0 +1,3 @@
+# The falling stars: `field | says`, as the core's (scripts/harness_fields/),
+# which it joins after its head, by name; its function is in feature.gd.
+fallingstar | a star falling in the water in sight: the seconds since it was first seen

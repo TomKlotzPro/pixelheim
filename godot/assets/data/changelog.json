@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.507.0",
+      "date": "2026-12-29",
+      "codename": "Falling Stars",
+      "notes": [
+        "On a clear night a star falls now and then: on the road you only catch it in the water, over the sea, a river or the mire's black pools, a line of light the ripples pull apart",
+        "From the courier's hill you see it cross the sky itself, and the title's evening has one too, for whoever stays to watch the lamps come on",
+        "Your hero stoops to set their lantern on the river"
+      ]
+    },
+    {
       "version": "0.506.0",
       "date": "2026-12-29",
       "codename": "Down the River",

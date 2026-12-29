@@ -34,6 +34,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 		return false
 	GameState.settlement.festival.merge({"told": true, "laid": true}, true)
 	RiverNight.of(world.view).lay()
+	world.player.drawing.reach()
 	Sound.play("lamp_lit")
 	world.messages.log_here("You set a lantern on the river. It catches up with the others.")
 	return true
