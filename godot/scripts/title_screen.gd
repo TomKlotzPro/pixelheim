@@ -166,7 +166,7 @@ static func _drawn(row: int) -> TextureRect:
 
 ## Words written on the painting itself: cream, a rim of the night round each
 ## letter, so they read at every hour, over the sea as over the grass.
-static func _written(words: Label) -> Label:
+static func written(words: Label) -> Label:
 	words.add_theme_color_override("font_outline_color", UiStyle.NIGHT)
 	words.add_theme_constant_override("outline_size", 8)
 	return words
@@ -255,7 +255,7 @@ func _card() -> void:
 	elif not GameState.saves_kept():
 		_say("private", "This browser window won't keep your saves (a private window?). Your hero lasts only while it's open.")
 	# The version, which opens What's new too.
-	footer = _written(UiStyle.label("v" + version, 13, UiStyle.CREAM, Vector2(MENU_AT.x, FOOT_Y)))
+	footer = written(UiStyle.label("v" + version, 13, UiStyle.CREAM, Vector2(MENU_AT.x, FOOT_Y)))
 	footer.mouse_filter = Control.MOUSE_FILTER_STOP
 	footer.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	footer.mouse_entered.connect(func() -> void: footer.add_theme_color_override("font_color", UiStyle.GOLD))
