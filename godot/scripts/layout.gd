@@ -184,12 +184,17 @@ static func runs_long(scroll: ScrollContainer) -> bool:
 ## What Page Up or Page Down, or a pad's right stick pushed up or down
 ## (PIX-487), does to `scroll` when it runs long (PIX-483: the counter's
 ## card drew a scrollbar no key moved), else nothing: the one way a screen
-## pages (What's new too). `Controls.paged` reads them: the keys by their
+## pages (What's new too). The wheel goes a line a notch, wherever on the page
+## nothing else takes it. `Controls.paged` reads them: the keys by their
 ## codes, as hero creation takes them, not Godot's ui_page actions, which
 ## are one device's and so miss the harness's keys. They are named outright
 ## in the footer (`PAGE_KEYS`), W/S and A/D being the rows' and the tabs'.
 static func paging(scroll: ScrollContainer, event: InputEvent) -> Callable:
-	return turned(scroll, Controls.paged(event))
+	var notch := event as InputEventMouseButton
+	if notch == null or not notch.pressed or not runs_long(scroll):
+		return turned(scroll, Controls.paged(event))
+	var way := int(notch.button_index == MOUSE_BUTTON_WHEEL_DOWN) - int(notch.button_index == MOUSE_BUTTON_WHEEL_UP)
+	return (func() -> void: scroll.scroll_vertical += line_of(scroll) * way) if way != 0 else Callable()
 
 
 ## `scroll` turned `pages` on (back, below zero) when it runs long, else
@@ -244,6 +249,14 @@ static func reader(label: Label, width: float) -> ScrollContainer:
 	label.custom_minimum_size.x = 0
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(label)
+	# Its own step of the wheel, an eighth of its window, stops halfway
+	# through the letters.
+	scroll.gui_input.connect(func(event: InputEvent) -> void:
+		var command := paging(scroll, event)
+		if command.is_valid():
+			scroll.accept_event()
+			command.call()
+	)
 	return scroll
 
 
@@ -323,6 +336,23 @@ static func ellipsis(label: Label) -> Label:
 static func words_width(label: Label) -> float:
 	var font := label.get_theme_font("font")
 	return font.get_string_size(label.tr(label.text), HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+
+
+## How wide `words` stand on `label`: one line as wide as they are up to
+## `room`; past it, on as few lines as that width takes and no wider than
+## those need, so no plate hangs empty past its words and none of them is
+## left alone on the last line.
+static func even_width(label: Label, words: String, room: float) -> float:
+	var font := label.get_theme_font("font")
+	var px := label.get_theme_font_size("font_size")
+	var takes := func(width: float) -> Vector2:
+		return font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, width, px)
+	var width := ceilf(takes.call(-1.0).x) + 2
+	if width > room:
+		width = ceilf(width / ceilf(width / room))
+		while width < room and takes.call(width).y > takes.call(room).y:
+			width = minf(width + 8, room)
+	return width
 
 
 ## A row of buttons that flows onto a second line when the words are long

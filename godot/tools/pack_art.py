@@ -267,11 +267,12 @@ def trend(img, which: str) -> None:
 
 
 def loop_way(x0: int, y0: int, x1: int, y1: int) -> list:
-    """The red pen round what is chosen, a turn and a bit: its pixels."""
-    way, far = [], min(46, (x1 - x0) * 0.6)
+    """The red pen once round what is chosen: its pixels. Its end meets its
+    start, or the two lie side by side as a stub over the row's name."""
+    way, start = [], (x0 + min(46, (x1 - x0) * 0.6), y0)
     for cx, cy, turn in ((x1 - 5, y0 + 5, -90), (x1 - 5, y1 - 5, 0), (x0 + 5, y1 - 5, 90), (x0 + 5, y0 + 5, 180)):
         way += [(cx + 5.2 * math.cos(math.radians(turn + a)), cy + 5.2 * math.sin(math.radians(turn + a))) for a in range(0, 91, 15)]
-    way = [(x0 + far * 0.5, y0 + 1), (x0 + far, y0)] + way + [(x0 + far * 0.4, y0 - 1), (x0 + far * 0.9, y0 - 1)]
+    way = [start] + way + [start]
     return [p for a, b in zip(way, way[1:]) for p in line_of([a, b])]
 
 

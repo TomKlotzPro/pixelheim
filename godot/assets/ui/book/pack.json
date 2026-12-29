@@ -170,7 +170,7 @@
   ],
   "shared/row_loop.png": [
    1,
-   2
+   1
   ],
   "shared/row_light_large.png": [
    0,
@@ -178,7 +178,7 @@
   ],
   "shared/row_loop_large.png": [
    1,
-   2
+   1
   ],
   "shared/row_line.png": [
    0,
@@ -292,12 +292,12 @@
  "strips": {
   "shared/row_loop.png": [
    193,
-   19,
+   18,
    4
   ],
   "shared/row_loop_large.png": [
    193,
-   22,
+   21,
    4
   ],
   "shared/moth.png": [

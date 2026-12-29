@@ -33,6 +33,8 @@ const PASTE_WAIT := 0.25
 const BARE_WIDE := 155.0
 ## What has no picture in the book, a hero no longer there, faintly.
 const UNREAD := [SaveSlots.DAMAGED, SaveSlots.NEWER, SaveSlots.OLDER]
+## The leaves behind a hero still in the first night.
+const MOONLIT := Color(0.3, 0.36, 0.62)
 
 var selected := 0
 var cards: Array[Control] = []
@@ -692,7 +694,11 @@ func _portrait(slot: Dictionary, corner: Vector2) -> Control:
 	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var under: Array[Node] = []
 	if alive:
-		out.add_child(Book.drawn(Book.texture("first/leaves_" + slot["roleId"]), Vector2.ZERO))
+		var leaves := Book.drawn(Book.texture("first/leaves_" + slot["roleId"]), Vector2.ZERO)
+		# Still in the first night, as behind them on their own page.
+		if slot["chapter"] <= 0:
+			leaves.modulate = MOONLIT
+		out.add_child(leaves)
 		var shadow := CanvasGroup.new()
 		shadow.self_modulate = SHADOW
 		shadow.position = Vector2.ONE * Book.PX

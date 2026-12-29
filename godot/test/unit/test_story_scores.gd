@@ -27,7 +27,7 @@ const SCENES := {
 		"on": {"third": "caption", "fourth": "camera", "pad": "glow", "swell": "fade"},
 	},
 	"bells_collar": {
-		"theme": "collar", "seconds": 31.8, "holds": [4.4, 4.4, 5.0, 4.6, 6.0, 4.6],
+		"theme": "collar", "seconds": 31.8, "holds": [4.15, 3.3, 5.0, 4.6, 6.0, 4.6],
 		"on": {"harp": "caption", "third": "fade", "strings": "caption", "bar": "shake", "height": "actor"},
 	},
 	"vault_door": {
