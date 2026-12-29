@@ -258,6 +258,19 @@ func test_the_faced_villager_wins_then_any_neighbor() -> void:
 	assert_eq(Npcs.beside({}, hero, Vector2i.UP), {})
 
 
+## A villager on a corner is reached too, after any at a side, those ahead
+## first; the hero turns left or right to them.
+func test_a_villager_on_a_corner_is_beside_too() -> void:
+	var hero := Vector2i(5, 5)
+	var occupied := {Vector2i(6, 4): {"id": "ahead"}, Vector2i(4, 6): {"id": "behind"}}
+	var found := Npcs.beside(occupied, hero, Vector2i.UP)
+	assert_eq([found["npc"]["id"], found["cell"], found["side"]], ["ahead", Vector2i(6, 4), Vector2i.RIGHT])
+	found = Npcs.beside(occupied, hero, Vector2i.DOWN)
+	assert_eq([found["npc"]["id"], found["side"]], ["behind", Vector2i.LEFT])
+	occupied[Vector2i(4, 5)] = {"id": "side"}
+	assert_eq(Npcs.beside(occupied, hero, Vector2i.UP)["npc"]["id"], "side")
+
+
 ## A living village (PIX-149): the town's own folk talk about the hero's
 ## latest deed first, each in their own words; keepers, builders, animals,
 ## the elder and the mayor keep to their business.

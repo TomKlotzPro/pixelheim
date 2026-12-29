@@ -3465,6 +3465,10 @@ msgid "Bram no longer paces behind the well's roof with only his head showing"
 msgstr "Bram ne fait plus les cent pas derrière le toit du puits, la tête seule dépassant"
 
 #: assets/data/changelog.json
+msgid "Bram takes your hand from under his beam as soon as you reach his, and a pail of water is thrown from two steps off"
+msgstr "Bram, sous sa poutre, vous prend la main dès que vous touchez la sienne, et un seau d'eau se lance à deux pas"
+
+#: assets/data/changelog.json
 msgid "Branches of Power"
 msgstr "Les branches du pouvoir"
 
@@ -3973,6 +3977,10 @@ msgid "E moves the talk on and Esc skips to the morning; with Reduce motion the 
 msgstr "E fait avancer la discussion et Échap passe directement au matin ; avec Réduire les animations, la caméra coupe et rien ne tremble"
 
 #: assets/data/changelog.json
+msgid "E reaches whoever you stand beside, on a corner too: before Sela's tent or next to Maren you could be touching them and nothing happened"
+msgstr "E atteint toute personne à côté de vous, même en diagonale : devant la tente de Sela ou près de Maren, on pouvait les toucher sans que rien ne se passe"
+
+#: assets/data/changelog.json
 msgid "EARNED, NOT BOUGHT: the Village opens once the Ruined Watchtower is cleared and a settler has come home, the Town once Fafnyr is slain, the City once Morvax is cast down"
 msgstr "MÉRITÉ, PAS ACHETÉ : le Village s'ouvre une fois la Tour de guet en ruine nettoyée et un nouvel habitant installé, le Bourg une fois Fafnyr tué, la Cité une fois Morvax renversé"
 
@@ -4155,6 +4163,10 @@ msgstr "Maren l'Ancienne se souvient de l'incendie ; Ana doute des élixirs 
 #: assets/data/changelog.json
 msgid "Elites and bosses drop better; the dragon and the lich always drop"
 msgstr "Les élites et les boss donnent un meilleur butin ; le dragon et la liche lâchent toujours quelque chose"
+
+#: assets/data/changelog.json
+msgid "Embers and fire imps spit a real ball of fire, bright in the night, and it bursts where it lands"
+msgstr "Les braises et les diablotins crachent une vraie boule de feu, vive dans la nuit, qui éclate là où elle tombe"
 
 #: assets/data/changelog.json
 msgid "Embers rise over the Ashenreach again, and the world's far edge fades gently into the dark"
@@ -9287,6 +9299,10 @@ msgstr "L'écran de la carte se lit nettement : sa légende se place sous la c
 #: assets/data/changelog.json
 msgid "The map shows the world as it stands: every map you've found is a page, turned with left and right, its roads out and regions named, and the village drawn small inside its walls"
 msgstr "La carte montre le monde tel qu'il est : chaque carte trouvée est une page que l'on tourne avec gauche et droite, ses routes et ses régions nommées, et le village dessiné en petit dans ses murs"
+
+#: assets/data/changelog.json
+msgid "The mark of fire or poison over your head shows in the dark"
+msgstr "La marque du feu ou du poison au-dessus de votre tête se voit dans le noir"
 
 #: assets/data/changelog.json
 msgid "The marks over people's heads and the arrow that shows the way are drawn anew: a stroke of the pen, a compass needle. And the key to press stays still over what it is for."

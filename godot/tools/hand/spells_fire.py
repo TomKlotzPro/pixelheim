@@ -81,25 +81,6 @@ def ease(t):
     return 1 - (1 - np.clip(t, 0, 1)) ** 2
 
 
-def flame():
-    frames, x = [], 7.5
-    for i in range(8):
-        t, cel = i / 8, Cel(16, 24)
-        lean = wave(t, .1, 1.5)
-        burn(cel, [
-            (lick(x - 2.4, 19.6, 9.5 + wave(t, .5, 1.8), 1.2, t, .2, -1.3 + lean * .4), [2, 2.2, 1.5, .7]),
-            (lick(x + 2.6, 19.6, 8 + wave(t, .0, 1.8), 1.2, t, .7, 1.5 + lean * .4), [1.8, 2, 1.4, .7]),
-            (lick(x, 19.2, 15 + wave(t, .25, 1.6), 3, t, .1, lean), [2.8, 4.2, 2.7, .6]),
-        ], FIRE[:4])
-        cel.fill(deep(cel, lick(x, 18.6, 5.5 + wave(t, .6, 1.2), 1.4, t), [1.3, 1.9, .8]) > 0, *FIRE[4])
-        u = (t + .45) % 1
-        if u < .7:
-            tip = x + lean + 2.8 * np.sin(TAU * (.8 - t + .1))
-            burn(cel, [(curve((tip - 1.5 * u, 5 - 4 * u), (tip - 2.4 * u, 2.6 - 4 * u)), [1.6 - .9 * u, .8])], COOLING[1:])
-        frames.append(clean(cel))
-    return {'frames': frames, 'fps': 12, 'loop': True, 'glow': False, 'at': [8, 14]}
-
-
 def embers():
     """Licks that cling to who burns, and what flies up off them."""
     frames, n = [], 10
@@ -331,4 +312,4 @@ def spark_burst():
     return {'frames': frames, 'fps': 20, 'glow': False, 'at': [16, 16]}
 
 
-SPELLS = {f.__name__: f() for f in (flame, embers, smoke, fireball, fire_burst, divine_fire, sun_burst, light_ring, spark, spark_burst)}
+SPELLS = {f.__name__: f() for f in (embers, smoke, fireball, fire_burst, divine_fire, sun_burst, light_ring, spark, spark_burst)}

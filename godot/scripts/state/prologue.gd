@@ -222,20 +222,29 @@ static func well() -> Vector2i:
 	return _well
 
 
+## How far a pail is thrown, in cells: two, and one aside.
+const THROW := 2.5
+
+
 ## What the fires' water meets beside a hero at `cell` facing `facing`
 ## (PIX-460: E took one exact cell and facing, and cost a newcomer fifteen
 ## tries): the well, drawn over `well_cells`, or a home still burning
 ## (`ruins`, Town.ruins'; `doused` out), on any side, the faced one first,
-## as a villager beside the hero is: {cell, ruin} (ruin -1 for the well),
-## or {}.
+## or on a corner, as a villager beside the hero is, then a home a pail's
+## throw off (THROW): {cell, ruin} (ruin -1 for the well), or {}.
 static func water_beside(cell: Vector2i, facing: Vector2i, well_cells: Rect2i, ruins: Array[Dictionary], doused: Array[int]) -> Dictionary:
-	for side: Vector2i in [facing] + Npcs.SIDES:
+	for side: Vector2i in [facing] + Npcs.SIDES + Npcs.CORNERS:
 		var at := cell + side
 		if well_cells.has_point(at):
 			return {"cell": at, "ruin": -1}
 		for i in ruins.size():
 			if i not in doused and (ruins[i]["rect"] as Rect2i).has_point(at):
 				return {"cell": at, "ruin": i}
+	for i in ruins.size():
+		var rect: Rect2i = ruins[i]["rect"]
+		var at := cell.clamp(rect.position, rect.end - Vector2i.ONE)
+		if i not in doused and Vector2(at - cell).length() < THROW:
+			return {"cell": at, "ruin": i}
 	return {}
 
 

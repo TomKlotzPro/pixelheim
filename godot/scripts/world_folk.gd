@@ -196,19 +196,28 @@ func respawn() -> void:
 	spawn_for(world.map)
 
 
-## The villager beside the hero, faced side first: {npc, side, who (the
-## one standing there)} or {}.
+## How far E reaches somebody: a cell and a half along, half a cell aside, the
+## furthest a hero in the cell beside theirs may stand.
+const REACH := 25.5
+
+
+## The villager beside the hero (Npcs.beside), with who: the one standing
+## there; or {}.
 func beside() -> Dictionary:
 	var occupied := {}
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		if not villager.away:
-			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data):
+			# One lying under a beam, by the hand they hold out as well.
+			var hand := [villager.cell + Vector2i.LEFT] if villager.lying() else []
+			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data) + hand:
+				if MapView.center(cell).distance_to(world.player.position) > REACH:
+					continue
 				occupied[cell] = villager.data
 				standing[cell] = villager
 	var found := Npcs.beside(occupied, world.player_cell, Vector2i(world.player.facing))
 	if not found.is_empty():
-		found["who"] = standing[world.player_cell + Vector2i(found["side"])]
+		found["who"] = standing[found["cell"]]
 	return found
 
 

@@ -3465,6 +3465,10 @@ msgid "Bram no longer paces behind the well's roof with only his head showing"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Bram takes your hand from under his beam as soon as you reach his, and a pail of water is thrown from two steps off"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Branches of Power"
 msgstr ""
 
@@ -3973,6 +3977,10 @@ msgid "E moves the talk on and Esc skips to the morning; with Reduce motion the 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "E reaches whoever you stand beside, on a corner too: before Sela's tent or next to Maren you could be touching them and nothing happened"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "EARNED, NOT BOUGHT: the Village opens once the Ruined Watchtower is cleared and a settler has come home, the Town once Fafnyr is slain, the City once Morvax is cast down"
 msgstr ""
 
@@ -4154,6 +4162,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Elites and bosses drop better; the dragon and the lich always drop"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Embers and fire imps spit a real ball of fire, bright in the night, and it bursts where it lands"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9286,6 +9298,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The map shows the world as it stands: every map you've found is a page, turned with left and right, its roads out and regions named, and the village drawn small inside its walls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The mark of fire or poison over your head shows in the dark"
 msgstr ""
 
 #: assets/data/changelog.json
