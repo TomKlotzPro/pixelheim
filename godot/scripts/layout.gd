@@ -184,12 +184,17 @@ static func runs_long(scroll: ScrollContainer) -> bool:
 ## What Page Up or Page Down, or a pad's right stick pushed up or down
 ## (PIX-487), does to `scroll` when it runs long (PIX-483: the counter's
 ## card drew a scrollbar no key moved), else nothing: the one way a screen
-## pages (What's new too). `Controls.paged` reads them: the keys by their
+## pages (What's new too). The wheel goes a line a notch, wherever on the page
+## nothing else takes it. `Controls.paged` reads them: the keys by their
 ## codes, as hero creation takes them, not Godot's ui_page actions, which
 ## are one device's and so miss the harness's keys. They are named outright
 ## in the footer (`PAGE_KEYS`), W/S and A/D being the rows' and the tabs'.
 static func paging(scroll: ScrollContainer, event: InputEvent) -> Callable:
-	return turned(scroll, Controls.paged(event))
+	var notch := event as InputEventMouseButton
+	if notch == null or not notch.pressed or not runs_long(scroll):
+		return turned(scroll, Controls.paged(event))
+	var way := int(notch.button_index == MOUSE_BUTTON_WHEEL_DOWN) - int(notch.button_index == MOUSE_BUTTON_WHEEL_UP)
+	return (func() -> void: scroll.scroll_vertical += line_of(scroll) * way) if way != 0 else Callable()
 
 
 ## `scroll` turned `pages` on (back, below zero) when it runs long, else
@@ -244,6 +249,14 @@ static func reader(label: Label, width: float) -> ScrollContainer:
 	label.custom_minimum_size.x = 0
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(label)
+	# Its own step of the wheel, an eighth of its window, stops halfway
+	# through the letters.
+	scroll.gui_input.connect(func(event: InputEvent) -> void:
+		var command := paging(scroll, event)
+		if command.is_valid():
+			scroll.accept_event()
+			command.call()
+	)
 	return scroll
 
 

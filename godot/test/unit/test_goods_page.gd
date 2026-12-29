@@ -241,6 +241,32 @@ func test_the_mouse_reaches_the_shelves_and_the_pack() -> void:
 	assert_eq([counter.tabs[counter.tab], counter.selected], ["Sell", 1], "over the fold, on the row tapped")
 
 
+## The wheel reads a card that runs long, by whole lines, over its words or
+## anywhere on the page but the list, which it runs.
+func test_the_wheel_reads_a_long_card() -> void:
+	GameState.trade.stall_shop = Economy.shop_at("town_smith")
+	var view := SubViewport.new()
+	view.size = Vector2i(Touch.DESIGN)
+	add_child_autofree(view)
+	var counter := ShopScreen.new()
+	counter.start_tab = "Craft"
+	screen = counter
+	view.add_child(counter)
+	await get_tree().create_timer(BookPage.RISE_S + 0.1).timeout
+	counter._select(2)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(Layout.runs_long(counter.reader), "more to read")
+	var line := Layout.line_of(counter.reader)
+	_tap(counter.reader.get_global_rect().get_center(), MOUSE_BUTTON_WHEEL_DOWN)
+	assert_eq(counter.reader.scroll_vertical, line, "over its words")
+	var card: Array = counter.marks["card"]["stamp"]
+	_tap(Vector2(card[0], card[1]) * Book.PX, MOUSE_BUTTON_WHEEL_DOWN)
+	assert_eq([counter.reader.scroll_vertical, counter.selected], [line * 2, 2], "over its picture")
+	_tap(counter.reader.get_global_rect().get_center(), MOUSE_BUTTON_WHEEL_UP)
+	assert_eq(counter.reader.scroll_vertical, line, "and back")
+
+
 func _tap(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 	for down: bool in [true, false]:
 		var click := InputEventMouseButton.new()
