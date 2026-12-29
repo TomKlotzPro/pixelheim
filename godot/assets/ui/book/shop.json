@@ -230,7 +230,7 @@
   ],
   "shared/row_loop.png": [
    1,
-   2
+   1
   ],
   "shared/row_light_large.png": [
    0,
@@ -238,7 +238,7 @@
   ],
   "shared/row_loop_large.png": [
    1,
-   2
+   1
   ],
   "shared/row_line.png": [
    0,
@@ -310,19 +310,19 @@
   ],
   "shop/loop_1.png": [
    25,
-   21
+   20
   ],
   "shop/loop_large_1.png": [
    31,
-   18
+   17
   ],
   "shop/loop_2.png": [
    25,
-   21
+   20
   ],
   "shop/loop_large_2.png": [
    31,
-   18
+   17
   ],
   "shop/junk.png": [
    7,
@@ -364,12 +364,12 @@
  "strips": {
   "shared/row_loop.png": [
    193,
-   19,
+   18,
    4
   ],
   "shared/row_loop_large.png": [
    193,
-   22,
+   21,
    4
   ],
   "shared/moth.png": [
@@ -379,22 +379,22 @@
   ],
   "shop/loop_1.png": [
    51,
-   38,
+   37,
    4
   ],
   "shop/loop_large_1.png": [
    63,
-   35,
+   34,
    4
   ],
   "shop/loop_2.png": [
    51,
-   44,
+   43,
    4
   ],
   "shop/loop_large_2.png": [
    63,
-   43,
+   42,
    4
   ],
   "shop/cat.png": [

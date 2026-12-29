@@ -943,7 +943,7 @@ def mabel():
 
 
 KETTLE = ["...kk....", "..k..k...", "..k..k...", "...cc....", ".aabbbc.d", "abbbbbccd", "abbbbbcc.", "abbbbbcc.", ".bbbbcc.."]
-BOWL = ["..s..s...", ".s..s....", "..s..s...", ".........", "wwwwwwwww", ".wwwwwww.", "..wwwww.."]
+TANKARD = [".wWwWw..", "wWWWWWw.", "oGYGgoo.", "oGYGgo.o", "oGYGgo.o", "oGYGgoo.", "oGGggo..", ".oooo..."]  # as the inn's own board has it (signs.py)
 
 
 def sela():
@@ -990,7 +990,7 @@ def sela():
     def sign(n):
         n.line(40, 38, 40, 40, C('blackiron', 3)); n.line(47, 38, 47, 40, C('blackiron', 3))
         n.rect(38, 40, 49, 50, C(T, 2)); n.rect(38, 40, 49, 40, C(T, 4)); n.rect(38, 40, 38, 50, C(T, 3)); n.rect(38, 50, 49, 50, C(T, 1)); n.rect(47, 47, 49, 50, C('char', 1)); n.dot(46, 50, C('char', 1)); n.dot(49, 46, C('char', 1))
-        n.map(39, 42, BOWL, {'w': C('plaster', 4), 's': C('plaster', 3)})
+        n.map(40, 41, TANKARD, {'w': C('plaster', 4), 'W': C('plaster', 5), 'o': INK, 'g': C('flame', 1), 'G': C('flame', 2), 'Y': C('flame', 3)})
     s.front(sign)
     def hearth(n):
         n.line(50, 47, 50, 58, C('blackiron', 3))              # hung from the ridge on its own chain

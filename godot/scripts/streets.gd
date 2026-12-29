@@ -8,9 +8,10 @@ class_name Streets
 ## Hamlet, gravel from the Village, Upper Street
 ## and the gate road cobbled in the Town, and in the City every street
 ## cobbled, the square and the avenue to the gate in sandstone flags.
-## The square is one floor from the Village on, painted whole for each age
-## (`floor`, tools/hand/square.py; Tom, 2026-12-26: "it's ugly", of a border
-## round a field round a mat): rings of stones round the fountain, broader
+## The square is one floor, painted whole for each age (`floor`,
+## tools/hand/square.py): bare earth in the Ashes and the Hamlet, the ash,
+## the feet and the wheels on it; from the Village on (Tom, 2026-12-26:
+## "it's ugly", of a border round a field round a mat) rings of stones round the fountain, broader
 ## as they go out, that give way to grass where nobody walks, with no two
 ## edges ruled. Its look by age (`from`) still says what it is underfoot.
 ## Greyhold's courtyard is set in small dark stones, moss in their joints, so
@@ -172,6 +173,13 @@ static func _rect(area: Dictionary) -> Rect2i:
 	return Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3]))
 
 
+## Whether a wall ends at `cell` on the paving, at a way through it: with
+## paving at its end and its side, it stands on that, and no square of lawn
+## shows round its foot (Greyhold's side gates).
+static func _wall_ends(paved: Dictionary, grid: Dictionary, cell: Vector2i) -> bool:
+	return grid.get(cell, "") == "wall" and (paved.has(cell + Vector2i.UP) or paved.has(cell + Vector2i.DOWN)) and (paved.has(cell + Vector2i.LEFT) or paved.has(cell + Vector2i.RIGHT))
+
+
 ## What `paved` lays (cell -> look) on a map of `size` cells, for the ground's
 ## shader (meadow.gdshaderinc's paved_map): red the look, counted from 1,
 ## green how far it is worn: 1 by traffic (`worn`) or by feet (`walked`), 2 by
@@ -186,6 +194,6 @@ static func laid(paved: Dictionary, size: Vector2i, worn: Dictionary, walked: Di
 		image.set_pixelv(cell, Color8(LOOKS.find(paved[cell]) + 1, int(worn.has(cell)) + int(walked.has(cell)), joints))
 		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			var beside := cell + step
-			if not paved.has(beside) and grid.get(beside, "") in FRAYED_BY and Rect2i(Vector2i.ZERO, size).has_point(beside):
+			if not paved.has(beside) and grid.get(beside, "") in FRAYED_BY and not _wall_ends(paved, grid, beside) and Rect2i(Vector2i.ZERO, size).has_point(beside):
 				image.set_pixelv(beside, Color8(0, 1, 2 if snowy else 0))
 	return image

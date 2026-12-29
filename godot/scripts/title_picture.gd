@@ -17,9 +17,9 @@ const PX := 3
 const SIZE := Vector2i(560, 320)
 ## Back to front; whoever stands between them is stood in `_ready`.
 const LAYERS := ["sky", "clouds_far", "clouds_near", "range", "lands", "valley", "hill", "grass"]
-## hours.png's rows.
-enum { GOLDEN, DUSK, NIGHT, DAWN }
-const HOURS := ["golden", "dusk", "night", "dawn"]
+## hours.png's rows; the day's is the hill's alone (HillPicture).
+enum { GOLDEN, DUSK, NIGHT, DAWN, DAY }
+const HOURS := ["golden", "dusk", "night", "dawn", "day"]
 ## The evening: the golden hour falls to dusk, then dusk to the night, which
 ## stays. The lamps come on in between, one by one, and the stars.
 const DUSK_S := 40.0
@@ -57,7 +57,7 @@ const LANDS := [[-40, 104], [90, 99], [230, 103], [322, 99], [372, 106]]
 ## at a pixel artist's pace.
 const TICK_S := 0.1
 ## The smoke's ink by the hour, and the tones it thins through.
-const SMOKE := [Color("f6e3cc"), Color("c79ab4"), Color("6d7fa8"), Color("efe0e6")]
+const SMOKE := [Color("f6e3cc"), Color("c79ab4"), Color("6d7fa8"), Color("efe0e6"), Color("eef2f4")]
 const THIN := [0.75, 0.55, 0.38, 0.2]
 ## A window's light and a lamp's, top pixel and the one under it; and the
 ## sun's in the glass.
@@ -67,6 +67,7 @@ const SUN := [Color("fff6cf"), Color("ffd98a")]
 const GLOWS := {
 	"w": [[4.5, Color("1c0e04")], [2.4, Color("341c08")]],
 	"l": [[10.0, Color("180c03")], [6.0, Color("2a1606")], [3.0, Color("48280c")]],
+	"f": [[17.0, Color("1c0c04")], [10.0, Color("341806")], [5.0, Color("582c0c")]],
 	"h": [[17.0, Color("140e06")], [9.0, Color("2c1e0c")], [4.0, Color("50381a")]],
 	"crater": [[21.0, Color("1a0804")], [13.0, Color("301006")], [7.0, Color("4e1c08")]],
 }
@@ -145,7 +146,7 @@ func _ready() -> void:
 				_hand(layer, _draw_glows.bind(["h"]), true)
 				_hand(layer, _draw_panes.bind(["h"]))
 			"valley":
-				_hand(layer, _draw_glows.bind(["w", "l"]), true)
+				_hand(layer, _draw_glows.bind(["w", "l", "f"]), true)
 				_hand(layer, _draw_panes.bind(["w", "l"]))
 				_hand(layer, _draw_smoke)
 			"hill":
@@ -201,7 +202,8 @@ static func _at(place: Array) -> Vector2:
 
 
 func _process(delta: float) -> void:
-	if GameState.settings.reduce_motion:
+	# Behind the loading picture, its own first second, it stands still.
+	if GameState.settings.reduce_motion or ShaderWarm.warming:
 		return
 	# A long first frame (a shader's first compile on the web) moves it on a
 	# step: its first second is still the loading picture's.
@@ -227,16 +229,25 @@ func pose() -> void:
 	courier.frame = int(seconds * 7.0) % courier.hframes
 	cat.frame = cat_at(seconds)
 	_fly(letter, places["letter"], _since(LETTER), LETTER.z, 9.0)
-	var out := _since(DRAGON)
-	layers["range"].texture = _ledges[int(out < DRAGON.z)]
-	if out < AWAY.y:
-		_fly(dragon, LEAVES, out, AWAY.x, 8.0)
-	else:
-		_fly(dragon, LANDS, out - AWAY.y, DRAGON.z - AWAY.y, 7.0)
+	layers["range"].texture = _ledges[int(not _asleep())]
+	_pose_dragon()
 	if floori(seconds / TICK_S) != _tick:
 		_tick = floori(seconds / TICK_S)
 		for hand in _drawn:
 			hand.queue_redraw()
+
+
+## Whether the dragon is on his ledge, asleep.
+func _asleep() -> bool:
+	return _since(DRAGON) >= DRAGON.z
+
+
+func _pose_dragon() -> void:
+	var out := _since(DRAGON)
+	if out < AWAY.y:
+		_fly(dragon, LEAVES, out, AWAY.x, 8.0)
+	else:
+		_fly(dragon, LANDS, out - AWAY.y, DRAGON.z - AWAY.y, 7.0)
 
 
 ## The hour `at` seconds in: GOLDEN to DUSK to NIGHT.
@@ -244,12 +255,17 @@ static func hour_at(at: float) -> float:
 	return smoothstep(0.0, DUSK_S, at) + smoothstep(DUSK_S, DUSK_S + NIGHT_S, at)
 
 
+## How far the evening has fallen: GOLDEN to DUSK to NIGHT.
+func evening() -> float:
+	return hour_at(seconds)
+
+
 ## The two hours it is between (hours.png's rows), and how far from the first
 ## to the second.
 func between() -> Vector3:
 	if told:
 		return Vector3(GOLDEN, DAWN, smoothstep(0.0, DAWN_S, seconds))
-	var hour := hour_at(seconds)
+	var hour := evening()
 	return Vector3(floorf(hour), ceilf(hour), hour - floorf(hour))
 
 
@@ -312,7 +328,7 @@ func _turn(lamp: Array) -> float:
 
 func _draw_glows(on: Node2D, kinds: Array) -> void:
 	# Fainter while there is light left in the sky.
-	var dark := 0.55 if told else clampf(hour_at(seconds) - 0.35, 0.4, 1.0)
+	var dark := 0.55 if told else clampf(evening() - 0.35, 0.4, 1.0)
 	for lamp: Array in places["lamps"]:
 		var shine := _shine(lamp)
 		if shine > 0.0 and lamp[2] in kinds:
@@ -335,14 +351,14 @@ func _draw_panes(on: Node2D, kinds: Array) -> void:
 
 ## The crater's breath, in and out over seven seconds, in four tones.
 func _draw_crater(on: Node2D) -> void:
-	var dark := 0.5 if told else lerpf(0.45, 1.0, hour_at(seconds) / NIGHT)
+	var dark := 0.5 if told else lerpf(0.45, 1.0, evening() / NIGHT)
 	var breath := 0.5 - 0.5 * cos(seconds * TAU / 7.0)
 	_lay(on, "crater", _at(places["crater"]), dark * (0.4 + 0.6 * roundf(breath * 4.0) / 4.0) * smoothstep(0.0, 3.0, seconds))
 
 
 ## The dragon's, while he sleeps: a thread, one slow puff after another.
 func _draw_breath(on: Node2D) -> void:
-	if _since(DRAGON) >= DRAGON.z:
+	if _asleep():
 		_puffs(on, _at(places["breath"]), 0.0, 6, 9.0, 24.0)
 
 
@@ -383,11 +399,17 @@ func _place_stars() -> void:
 ## They come out one by one, and now and then one dims a moment.
 func _draw_stars(on: Node2D) -> void:
 	for star: Dictionary in _stars:
-		# At dawn the last few, going.
-		if (told and star["turn"] * 60.0 > 9.0 - seconds * 0.3) or (not told and seconds < lerpf(STARS_S.x, STARS_S.y, star["turn"])):
+		if not _out(star):
 			continue
 		var dims := fmod(seconds + star["turn"] * 40.0, star["beat"]) < 0.3
 		on.draw_rect(Rect2(star["at"], Vector2.ONE), Color(star["ink"], 0.45 if dims else 1.0))
+
+
+## Whether `star` is out: at dawn the last few, going.
+func _out(star: Dictionary) -> bool:
+	if told:
+		return star["turn"] * 60.0 <= 9.0 - seconds * 0.3
+	return seconds >= lerpf(STARS_S.x, STARS_S.y, star["turn"])
 
 
 func _lay(on: Node2D, kind: String, at: Vector2, share: float) -> void:

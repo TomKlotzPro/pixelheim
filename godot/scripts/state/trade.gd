@@ -285,8 +285,9 @@ func worn_against(item_id: String) -> Dictionary:
 ## What the pack's list says of a piece at a glance: "better", "worse",
 ## "mixed" or "same" than what wearing it would take off (`worn_against`,
 ## told as its card does, `gains`); an empty slot is better. "" for a piece
-## worn, or one no slot takes. A weapon that scales with another stat is
-## never plainly better nor worse, as junk_piece has it.
+## worn, or one no slot takes. A weapon that scales with another stat is worse
+## when it takes from the Attack (a bow's dexterity is nothing to a mage), and
+## never plainly better.
 func verdict(piece: Dictionary) -> String:
 	var item := Catalog.item(piece["itemId"])
 	if item.get("slot", "") == "" or owner.pack.is_equipped(piece["uid"]):
@@ -294,9 +295,10 @@ func verdict(piece: Dictionary) -> String:
 	var worn := worn_against(piece["itemId"])
 	if worn.is_empty():
 		return "better"
+	var told := gains(piece, worn)
 	if not same_scaling(piece, worn):
-		return "mixed"
-	var steps := gains(piece, worn).values()
+		return "worse" if told["damage"] < 0 else "mixed"
+	var steps := told.values()
 	var up := steps.any(func(step: int) -> bool: return step > 0)
 	var down := steps.any(func(step: int) -> bool: return step < 0)
 	return "mixed" if up and down else "better" if up else "worse" if down else "same"

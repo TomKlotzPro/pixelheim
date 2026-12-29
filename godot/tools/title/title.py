@@ -1,4 +1,4 @@
-"""The picture on the title: the courier on the hill at the end of the day. 560 x 320 art pixels in layers, and the four hours their colours go through.
+"""The picture on the title: the courier on the hill at the end of the day. 560 x 320 art pixels in layers, the five hours their colours go through, and the valley again at each age the place had before (`valley_0` the ashes to `valley_3`), for the hill in the world (HillPicture).
 `python3 godot/tools/title/title.py [layer ...]` paints them into `out/`. Needs Pillow and the portraits' kit."""
 import json, os, pickle, sys
 import cast, far, fore, sky, valley
@@ -17,6 +17,13 @@ def perch():
     p = far.range_(); far.sleeper = who
     return p
 LAYERS['perch'] = perch
+AGES = [f'valley_{age}' for age in range(4)] + ['valley']
+for age, n in enumerate(AGES[:4]): LAYERS[n] = lambda age=age: valley.valley(age)
+
+def lights(n):
+    """An age's lamps and chimneys: they come on from the square outwards, the lighthouse among the first."""
+    v = json.load(open(KEYS + n + '.json')); ls = sorted(v['lamps'], key=lambda l: math.hypot(l[0] - 281, (l[1] - 204) * 1.6) * (.5 if l[2] == 'l' else 1) + 26 * rnd(l[0], l[1], 9)); ls.insert(4, [243, 131, 'h'])
+    return {'lamps': [[*l[:3], i] for i, l in enumerate(ls)], 'smoke': v['smoke']}
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); os.makedirs(KEYS, exist_ok=True)
@@ -25,13 +32,12 @@ if __name__ == '__main__':
     assert len(PAL) <= 200, len(PAL)
     for n in sys.argv[1:] or LAYERS:
         pickle.dump(LAYERS[n](), open(KEYS + n + '.pkl', 'wb'))
-        if n == 'valley': json.dump({'lamps': [list(l) for l in valley.LAMPS], 'smoke': [list(q) for q in valley.SMOKE]}, open(KEYS + 'valley.json', 'w'))
+        if n in AGES: json.dump({'lamps': [list(l) for l in valley.LAMPS], 'smoke': [list(q) for q in valley.SMOKE]}, open(KEYS + n + '.json', 'w'))
     # every layer goes out with the same palette, even those not painted again: a colour changed is a key changed
     for n in LAYERS: pickle.load(open(KEYS + n + '.pkl', 'rb')).image().save(OUT + n + '.png')
-    h = Image.new('RGB', (len(PAL), 4))
+    h = Image.new('RGB', (len(PAL), len(HOURS)))
     for i, v in enumerate(PAL.values()):
-        for j in range(4): h.putpixel((i, j), rgb(v[j]))
+        for j in range(len(HOURS)): h.putpixel((i, j), rgb(v[j]))
     h.save(OUT + 'hours.png')
-    # the lamps come on from the square outwards, the lighthouse among the first
-    v = json.load(open(KEYS + 'valley.json')); ls = sorted(v['lamps'], key=lambda l: math.hypot(l[0] - 281, (l[1] - 204) * 1.6) * (.5 if l[2] == 'l' else 1) + 26 * rnd(l[0], l[1], 9)); ls.insert(4, [243, 131, 'h']); ls = [[*l[:3], i] for i, l in enumerate(ls)]
-    json.dump({**PLACES, 'lamps': ls, 'smoke': v['smoke']}, open(OUT + 'title.json', 'w'), indent=1); print(len(PAL), 'colours,', len(ls), 'lamps')
+    ages = [lights(n) for n in AGES]
+    json.dump({**PLACES, **ages[4], 'ages': ages[:4]}, open(OUT + 'title.json', 'w'), indent=1); print(len(PAL), 'colours,', len(ages[4]['lamps']), 'lamps')

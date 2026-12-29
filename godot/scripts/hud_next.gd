@@ -76,22 +76,9 @@ func fade_line() -> void:
 		_line_fade.tween_property(objective_box, "modulate:a", target, 0.0 if GameState.settings.reduce_motion else 0.3 if target > 0.0 else 0.15)
 
 
-## The Next line laid out round its words: one line as wide as
-## they are up to NEXT_WIDTH; past it, wrapped onto as few lines as that
-## width takes and no wider than those need, so no plate hangs empty past
-## its words.
+## The Next line laid out round its words, up to NEXT_WIDTH less the ribbon.
 func fit_line() -> void:
-	var font := objective_label.get_theme_font("font")
-	var px := objective_label.get_theme_font_size("font_size")
-	var tall := func(width: float) -> float:
-		return font.get_multiline_string_size(objective_label.text, HORIZONTAL_ALIGNMENT_LEFT, width, px).y
-	var width := ceilf(font.get_string_size(objective_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) + 2
-	# Less the ribbon.
-	var room := NEXT_WIDTH - objective_tag.get_minimum_size().x
-	if width > room:
-		width = ceilf(width / ceilf(width / room))
-		while width < room and tall.call(width) > tall.call(room):
-			width = minf(width + 8, room)
+	var width := Layout.even_width(objective_label, objective_label.text, NEXT_WIDTH - objective_tag.get_minimum_size().x)
 	# A wrapping label measures its height at the width it has: give it the
 	# width, then its height there (set to the width, it is held to the
 	# height its words took at the old one, and keeps that as its least

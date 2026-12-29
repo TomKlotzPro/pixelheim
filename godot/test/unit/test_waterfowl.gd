@@ -82,3 +82,18 @@ func test_the_young_swim_in_line_on_their_own_water() -> void:
 					return
 		assert_lt(ducks.birds[0].position.distance_to(fled), Ducks.TURN + 0.01, "the duck is where she wanted to be")
 	pass_test("in line the whole way")
+
+
+func test_the_duck_talks_now_and_then_to_who_is_near() -> void:
+	var actors: Node2D = add_child_autofree(Node2D.new())
+	var ducks: Ducks = autofree(Ducks.new(Waterfowl.FAMILY, Rect2(100, 100, 160, 30), actors))
+	ducks.birds[0].hero = add_child_autofree(Node2D.new())
+	var heard: Array[int] = [0, 0]
+	for far in 2:
+		ducks.birds[0].hero.position = ducks.birds[0].position + Vector2(20 + far * Ducks.EARSHOT, 0)
+		for second in 300:
+			Sound._played_at.erase("sfx/duck")
+			ducks._rest(1.0)
+			heard[far] += int(Sound._played_at.has("sfx/duck"))
+	assert_between(heard[0], 5, 45, "now and then, in five minutes at rest")
+	assert_eq(heard[1], 0, "nobody there to hear it")

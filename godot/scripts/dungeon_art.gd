@@ -15,6 +15,7 @@ class_name DungeonArt
 
 ## Every look's own things besides its sheet (tools/hand/dungeon_more.py).
 const MORE := "dungeon_more"
+const ROCK := "res://assets/world/%s_rock.png"
 const TILE := MapView.TILE
 ## How many cells of rock are painted past the map's edges: a room beside one
 ## has its coping too.
@@ -26,6 +27,15 @@ const BLOCK := MapView.LIGHT_BLOCK * TILE
 ## A cell and the one across its corner, in `buried`'s steps.
 const NEXT := 5
 const ACROSS := 7
+## Where in its look's rock (`deep`) each floor begins, so that the best of it
+## shows by its halls; a floor laid for one day, by its name.
+const ROCK_FROM := {
+	"seacave": Vector2(24, 80), "seacave_galleries": Vector2(16, 352), "seacave_grotto": Vector2(384, 144),
+	"shafts": Vector2(256, 240), "shafts_gallery": Vector2(64, 240), "shafts_blackseam": Vector2(112, 224),
+	"cellars": Vector2(448, 352), "cellars_crypt": Vector2(472, 240), "cellars_hall": Vector2(328, 224),
+	"icecave": Vector2(216, 272), "icecave_lake": Vector2(168, 168), "icecave_glass": Vector2(72, 272),
+	"vault_1": Vector2(304, 104), "vault_2": Vector2(376, 136), "vault_3": Vector2(368, 320), "vault_4": Vector2(352, 120), "vault_5": Vector2(336, 320),
+}
 ## The floor of a dungeon whose rock holds its look's great thing
 ## (tools/hand/dungeon_caught.py), and how many cells lie between two things.
 const GREAT_ON := 2
@@ -68,6 +78,7 @@ static func painting(map: MapData, work: Dictionary, slices: Slicer) -> void:
 	slices.add("dungeon_line", func() -> void:
 		work["sheet"] = _sheet(family(work["plan"]["look"]))
 		work["shape"] = shape_of(map, work["plan"]["look"]))
+	slices.add("dungeon_rock", func() -> void: deep(work["plan"]["look"]))
 	slices.add("dungeon_floor", func() -> void:
 		var size := Vector2i(((Vector2(map.size) + Vector2.ONE * EDGE * 2) * TILE / BLOCK).ceil()) * BLOCK
 		work["ground"] = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
@@ -133,13 +144,13 @@ static func shape_of(map: MapData, look: String) -> DungeonShape:
 	return DungeonShape.new(open, wide, look, held, hash(map.id))
 
 
-## The rock `look`'s rooms were cut in, a picture closed on itself both ways.
-static func deep(look: String) -> ImageTexture:
-	var sheet := _sheet(family(look))
-	if not sheet.has("rock"):
-		var cut: Rect2i = sheet["deep"]
-		sheet["rock"] = ImageTexture.create_from_image((sheet["image"] as Image).get_region(cut.grow(-1)))
-	return sheet["rock"]
+## The rock `look`'s rooms were cut in (tools/hand/dungeon_deep.py): wider and
+## higher than a screen, and closed on itself both ways.
+static func deep(look: String) -> Texture2D:
+	var key := look + "/rock"
+	if not _sheets.has(key):
+		_sheets[key] = load(ROCK % look)
+	return _sheets[key]
 
 
 ## How far into the rock each cell lies, from the nearest one that isn't its
@@ -269,7 +280,6 @@ static func _sheet(art: String) -> Dictionary:
 		return _sheets[art]
 	var out := {"image": (load(WorldArt.SHEET % art) as Texture2D).get_image()}
 	if art != MORE:
-		out["deep"] = _cut(art, "deep")
 		for piece: String in ["wall", "wall_low", "lip", "foot", "floor", "floor_low", "rim", "end_left", "end_right"]:
 			if WorldArt.has(art, piece):
 				out[piece] = _cut(art, piece).grow(-1)

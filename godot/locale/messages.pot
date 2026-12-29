@@ -1349,7 +1349,7 @@ msgid "Medal of the Empty Satchel"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Medal of the Full Bestiary"
+msgid "Medal of the Full Codex"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -5805,6 +5805,10 @@ msgid "Many Tongues"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Many small things: behind a town gate too, your line of light follows you; the wheel reads a long card; the bag no longer praises a weapon that isn't for you; and after a fall in the Kings' Vault, the mine or the Deepwood, the way back is told."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Maren no longer skips a story: if you went far before visiting her, she tells each one in turn, oldest first, and the main quest's step that waits on it is met"
 msgstr ""
 
@@ -6317,6 +6321,10 @@ msgid "On Its Base"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On Windows, the first launch in a browser is shorter, and the loading picture moves all along."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On a clear night the moon comes down between the clouds: silver on the roads and the snow, deep blue under the trees, and a long soft shadow behind everything that stands"
 msgstr ""
 
@@ -6734,6 +6742,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Past the Walls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Past the walls of every dungeon the rock is now a picture of its own: old ice and what it caught, a cellar's buried arch, the mine's folded seams, the first king's wall."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8221,6 +8233,10 @@ msgid "The Courier's Book"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Courier's Hill"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Deep Hunt"
 msgstr ""
 
@@ -9649,6 +9665,10 @@ msgid "The village works describe the chosen work first"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The village's first mornings have their own ground: ash swept aside by everyone's feet, and the ruts of the carts that bring the timber."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The village's shops hang their signs on its page, a cave is drawn as a plan with its stairs and torches, and every page fills the frame"
 msgstr ""
 
@@ -10022,6 +10042,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Under the hood, the pacing model follows each villager's quests in the order they're offered, and every kill quest is handed in where its quarry lives"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Under the village's south-east tower, on a small knoll, a signpost and a cat mark the very spot the title's picture is seen from. Press E there: the valley has your hour and your village as it is now, and time goes by while you stay."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -19817,7 +19841,7 @@ msgid "Marsh reeds brought"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Meet every kind in the bestiary."
+msgid "Meet every kind in the codex."
 msgstr ""
 
 #: assets/data/progression.json
@@ -21509,7 +21533,7 @@ msgid "He leaves a scale for the fountain, still warm, and flies home to the mou
 msgstr ""
 
 #: assets/data/story.json
-msgid "He made the seal on that collar, and mended it every spring since. He knows the lock."
+msgid "He made the seal on that collar. He knows the lock."
 msgstr ""
 
 #: assets/data/story.json
@@ -24130,6 +24154,10 @@ msgstr ""
 
 #: scripts/features/fishing/fishing_line.gd
 msgid "Too soon"
+msgstr ""
+
+#: scripts/features/hill/hill_screen.gd
+msgid "Stay a while. The letters will keep."
 msgstr ""
 
 #: scripts/features/kings_count/kings_count.gd

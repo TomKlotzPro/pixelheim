@@ -3,7 +3,9 @@ class_name Yards
 ## What Pixelheim's households keep about their houses, and the square's
 ## dress, by the town's age (PIX-382). The audit found every house standing
 ## in bare lawn, the square an empty floor, and nothing but the paving and
-## the lamps to tell the Village from the City. Each age adds to the last:
+## the lamps to tell the Village from the City. In the Ashes the burnt beams
+## lie raked in a heap and what was saved stands on the grass by Sela's
+## tent; both go with them. Then each age adds to the last:
 ## - the Hamlet: firewood by the homes (but Maren's: her wall waits for
 ##   Fafnyr's, Remembers.WOOD), a keg, a crate or coal by each
 ##   keeper's door, a scarecrow over the field across the river, the
@@ -84,6 +86,8 @@ const PIECES := [
 	{"art": "barrel_apples", "cell": Vector2i(21, 25), "by": LANE_EAST, "age": 1},
 	# The square's old oak: Fafnyr had its leaves, and they came back.
 	{"grows": "dead_3", "wide": 2, "cell": Vector2i(29, 25), "age": 0, "until": 0},
+	{"art": "charred_heap", "cell": Vector2i(28, 21), "age": 0, "until": 0},
+	{"art": "saved", "cell": Vector2i(50, 25), "age": 0, "until": 0},
 	{"grows": "oak_old", "wide": 2, "cell": Vector2i(29, 25), "age": 1},
 	{"art": "oak_bench", "on": true, "cell": Vector2i(29, 25), "shift": Vector2i(8, 4), "age": 1},
 	{"art": "scarecrow", "cell": Vector2i(81, 14), "age": 1},

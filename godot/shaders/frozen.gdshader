@@ -204,7 +204,10 @@ void fragment() {
 	base.rgb = to_display(base.rgb);
 	vec2 px = floor(world_pos) + 0.5;
 	vec4 ice = ice_over(base.rgb, px, texture(ice_map, ice_shore_at(px) / map_pixels).r, vec3(1.0));
-	float glazed = texture(glaze_map, (px + (ice_shore_at(px) - px) * 0.25) / map_pixels).r;
+	// Its edge strays off the cells less than the shore's: whoever steps on it
+	// slides. The small bends keep its sides from running straight.
+	vec2 ragged = vec2(value_noise(px / 11.0 + 23.0), value_noise(px / 11.0 + 41.0)) - 0.5;
+	float glazed = texture(glaze_map, (px + (ice_shore_at(px) - px) * 0.5 + ragged * 7.0) / map_pixels).r;
 	if (glazed > 0.5) {
 		ice = vec4(glaze_over(base.rgb, px, glazed, -camera), 1.0);
 	}

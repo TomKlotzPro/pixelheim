@@ -168,7 +168,9 @@ func test_through_the_gate_never_over_the_wall() -> void:
 	view.plan(map.spawn)
 	view.build(root)
 	var foot := HouseArt.foot_of(Rect2i(GATE[0], Vector2i(3, 1)))
-	assert_true(view.actors.find_children("*", "Node2D", true, false).any(func(node: Node2D) -> bool: return node.position == foot), "the gatehouse, sorted on its foot")
+	var stands: Array = view.actors.get_children().filter(func(node: Node) -> bool: return node is Node2D and node.get_child_count() > 0 and (node as Node2D).position == foot)
+	assert_eq(stands.size(), 1, "the gatehouse, sorted on its foot")
+	assert_eq((stands[0].get_child(0) as Sprite2D).material, MapLayer.see_through_material(), "whoever is behind it keeps their line of light, as behind a house")
 
 
 func test_the_towers_tops_block_where_they_stand() -> void:

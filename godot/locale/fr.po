@@ -1349,8 +1349,8 @@ msgid "Medal of the Empty Satchel"
 msgstr "Médaille de la sacoche vide"
 
 #: assets/data/catalog.json
-msgid "Medal of the Full Bestiary"
-msgstr "Médaille du bestiaire complet"
+msgid "Medal of the Full Codex"
+msgstr "Médaille du codex complet"
 
 #: assets/data/catalog.json
 msgid "Medal of the Full House"
@@ -5805,6 +5805,10 @@ msgid "Many Tongues"
 msgstr "Mille langues"
 
 #: assets/data/changelog.json
+msgid "Many small things: behind a town gate too, your line of light follows you; the wheel reads a long card; the bag no longer praises a weapon that isn't for you; and after a fall in the Kings' Vault, the mine or the Deepwood, the way back is told."
+msgstr "Beaucoup de petites choses : derrière les portes des villes aussi, votre ligne de lumière vous suit ; la molette lit les longues fiches ; le sac ne vante plus une arme qui n'est pas pour vous ; et après une chute dans le Caveau des rois, la mine ou les Bois-Profonds, on vous dit le chemin du retour."
+
+#: assets/data/changelog.json
 msgid "Maren no longer skips a story: if you went far before visiting her, she tells each one in turn, oldest first, and the main quest's step that waits on it is met"
 msgstr "Maren ne saute plus d'histoire : si vous avez exploré loin avant de lui rendre visite, elle les raconte chacune à leur tour, la plus ancienne d'abord, et l'étape de la quête principale qui l'attend est validée"
 
@@ -6317,6 +6321,10 @@ msgid "On Its Base"
 msgstr "Sur son socle"
 
 #: assets/data/changelog.json
+msgid "On Windows, the first launch in a browser is shorter, and the loading picture moves all along."
+msgstr "Sous Windows, le premier lancement dans un navigateur est plus court, et l'image de chargement bouge tout du long."
+
+#: assets/data/changelog.json
 msgid "On a clear night the moon comes down between the clouds: silver on the roads and the snow, deep blue under the trees, and a long soft shadow behind everything that stands"
 msgstr "Par nuit claire, la lune descend entre les nuages : de l'argent sur les routes et sur la neige, un bleu profond sous les arbres, et une ombre longue et douce derrière tout ce qui tient debout"
 
@@ -6735,6 +6743,10 @@ msgstr "Au-delà de la Porte-Givre la crête lointaine est enneigée elle aussi,
 #: assets/data/changelog.json
 msgid "Past the Walls"
 msgstr "Derrière les murs"
+
+#: assets/data/changelog.json
+msgid "Past the walls of every dungeon the rock is now a picture of its own: old ice and what it caught, a cellar's buried arch, the mine's folded seams, the first king's wall."
+msgstr "Derrière les murs de chaque donjon, la roche est désormais un vrai tableau : la vieille glace et ce qu'elle a pris, l'arche enterrée d'une cave, les veines plissées de la mine, le mur du premier roi."
 
 #: assets/data/changelog.json
 msgid "Paths claim the wardrobe: every path dyes your garb in its colours, deepening with each rank - a Warlord finally LOOKS like a Warlord"
@@ -8221,6 +8233,10 @@ msgid "The Courier's Book"
 msgstr "Le carnet du messager"
 
 #: assets/data/changelog.json
+msgid "The Courier's Hill"
+msgstr "La colline du courrier"
+
+#: assets/data/changelog.json
 msgid "The Deep Hunt"
 msgstr "La Traque des Profondeurs"
 
@@ -9649,6 +9665,10 @@ msgid "The village works describe the chosen work first"
 msgstr "Les chantiers du village décrivent d'abord le chantier choisi"
 
 #: assets/data/changelog.json
+msgid "The village's first mornings have their own ground: ash swept aside by everyone's feet, and the ruts of the carts that bring the timber."
+msgstr "Les premiers matins du village ont leur propre sol : la cendre balayée par les pas de tous, et les ornières des chariots qui apportent le bois."
+
+#: assets/data/changelog.json
 msgid "The village's shops hang their signs on its page, a cave is drawn as a plan with its stairs and torches, and every page fills the frame"
 msgstr "Sur la page du village, chaque boutique montre son enseigne ; une grotte est dessinée en plan, avec ses escaliers et ses torches ; et chaque page remplit le cadre"
 
@@ -10023,6 +10043,10 @@ msgstr "En coulisses, un test veille à ce que le français soit complet : auc
 #: assets/data/changelog.json
 msgid "Under the hood, the pacing model follows each villager's quests in the order they're offered, and every kill quest is handed in where its quarry lives"
 msgstr "Sous le capot, le modèle de rythme suit les quêtes de chaque villageois dans l'ordre où elles sont proposées, et chaque quête de chasse se rend là où vit sa proie"
+
+#: assets/data/changelog.json
+msgid "Under the village's south-east tower, on a small knoll, a signpost and a cat mark the very spot the title's picture is seen from. Press E there: the valley has your hour and your village as it is now, and time goes by while you stay."
+msgstr "Au pied de la tour sud-est du village, sur une petite butte, un panneau et un chat marquent l'endroit même d'où l'on voit l'image du titre. Appuyez sur E : la vallée a votre heure et votre village tel qu'il est, et le temps passe tant que vous restez."
 
 #: assets/data/changelog.json
 msgid "Underground, the Tin Lantern and Liane's Lantern light about twice as wide and brighter, still under a torch"
@@ -11518,7 +11542,7 @@ msgstr "Sombrombre enfle jusqu'à remplir la salle - les ombres vous cherchent�
 
 #: assets/data/combat.json
 msgid "Guardian"
-msgstr "Gardien"
+msgstr "Égide"
 
 #: assets/data/combat.json
 msgid "Halo"
@@ -11570,7 +11594,7 @@ msgstr "Héraut de la pourriture"
 
 #: assets/data/combat.json
 msgid "High Judge"
-msgstr "Grand juge"
+msgstr "Juge suprême"
 
 #: assets/data/combat.json
 msgid "Hollow Guard"
@@ -11698,7 +11722,7 @@ msgstr "Mastodonte"
 
 #: assets/data/combat.json
 msgid "Justicar"
-msgstr "Justicier"
+msgstr "Juge"
 
 #: assets/data/combat.json
 msgid "Justice Incarnate"
@@ -12762,7 +12786,7 @@ msgstr "Maître des venins"
 
 #: assets/data/combat.json
 msgid "Verdicts, delivered. +12% crit and richer spoils."
-msgstr "Verdicts rendus. +12 % de critique et un meilleur butin."
+msgstr "Le verdict est sans appel. +12 % de critique, et un butin plus riche."
 
 #: assets/data/combat.json
 msgid "Virulence"
@@ -18506,7 +18530,7 @@ msgstr "Pommes apportées"
 
 #: assets/data/progression.json
 msgid "Apprentice"
-msgstr "Apprenti"
+msgstr "Disciple"
 
 #: assets/data/progression.json
 msgid "Archmage"
@@ -18786,7 +18810,7 @@ msgstr "À la craie chez Bram : JE REVIENS. Si vous voyez une vache, elle est 
 
 #: assets/data/progression.json
 msgid "Champion"
-msgstr "Champion"
+msgstr "Fer de lance"
 
 #: assets/data/progression.json
 msgid "Cheese from the Deep"
@@ -18826,7 +18850,7 @@ msgstr "Des crabes sur la jetée"
 
 #: assets/data/progression.json
 msgid "Crusader"
-msgstr "Croisé"
+msgstr "Porte-Étendard"
 
 #: assets/data/progression.json
 msgid "Cutpurse"
@@ -18850,7 +18874,7 @@ msgstr "Mande-Mort"
 
 #: assets/data/progression.json
 msgid "Deathlord"
-msgstr "Seigneur de la mort"
+msgstr "Mort incarnée"
 
 #: assets/data/progression.json
 msgid "Deepwood trolls tax Mirelle's caravans in blood and silver."
@@ -18950,7 +18974,7 @@ msgstr "Mangez. Le ventre vide, vous ne servez à personne."
 
 #: assets/data/progression.json
 msgid "Eldwarden"
-msgstr "Gardien ancestral"
+msgstr "Sentinelle ancestrale"
 
 #: assets/data/progression.json
 msgid "Ember"
@@ -19142,7 +19166,7 @@ msgstr "Suivre les rails. Si le canari sort, moi aussi."
 
 #: assets/data/progression.json
 msgid "Footman"
-msgstr "Fantassin"
+msgstr "Recrue"
 
 #: assets/data/progression.json
 msgid "Forest herbs brought"
@@ -19282,7 +19306,7 @@ msgstr "Mousse des tombes apportée"
 
 #: assets/data/progression.json
 msgid "Gravedigger"
-msgstr "Fossoyeur"
+msgstr "Croque-mort"
 
 #: assets/data/progression.json
 msgid "Greyhold stands off the east edge of the Ash Fields. The captain isn't receiving visitors: Sergeant Ulla keeps his camp by the road."
@@ -19574,7 +19598,7 @@ msgstr "Du fer pour le contremaître"
 
 #: assets/data/progression.json
 msgid "Ironlord"
-msgstr "Seigneur de fer"
+msgstr "Poigne de fer"
 
 #: assets/data/progression.json
 msgid "Is that it, in your satchel? No, don't show me. Show Aske. I'll see it when it's lit."
@@ -19622,7 +19646,7 @@ msgstr "Tuez-moi une wyverne et racontez-moi comment ça s'est passé. En détai
 
 #: assets/data/progression.json
 msgid "Knight"
-msgstr "Chevalier"
+msgstr "Lame jurée"
 
 #: assets/data/progression.json
 msgid "Lantern brought up"
@@ -19698,7 +19722,7 @@ msgstr "Les calculs de Liane, de sa petite écriture soignée : « Ne scelle
 
 #: assets/data/progression.json
 msgid "Lichlord"
-msgstr "Seigneur liche"
+msgstr "Liche couronnée"
 
 #: assets/data/progression.json
 msgid "Light the five lanterns on the square"
@@ -19817,8 +19841,8 @@ msgid "Marsh reeds brought"
 msgstr "Roseaux des marais apportés"
 
 #: assets/data/progression.json
-msgid "Meet every kind in the bestiary."
-msgstr "Rencontrer chaque espèce du bestiaire."
+msgid "Meet every kind in the codex."
+msgstr "Rencontrer chaque espèce du codex."
 
 #: assets/data/progression.json
 msgid "Mira wants yeti fur for her loom."
@@ -19906,7 +19930,7 @@ msgstr "Le médaillon de ma sœur. Ils me l'ont pris quand ils m'ont jeté en ce
 
 #: assets/data/progression.json
 msgid "Nightlord"
-msgstr "Seigneur de la nuit"
+msgstr "Nuit sans lune"
 
 #: assets/data/progression.json
 msgid "No goblins in the stores since. I miss the sign, a bit. It was very good spelling."
@@ -20046,7 +20070,7 @@ msgstr "Des pages de calculs sous une étoile de laiton. Aske garde cette chambr
 
 #: assets/data/progression.json
 msgid "Pathfinder"
-msgstr "Éclaireur"
+msgstr "Guide"
 
 #: assets/data/progression.json
 msgid "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."
@@ -20090,7 +20114,7 @@ msgstr "Verser le seau sur une maison en feu ({fires})"
 
 #: assets/data/progression.json
 msgid "Prelate"
-msgstr "Prélat"
+msgstr "Éminence"
 
 #: assets/data/progression.json
 msgid "Proof found"
@@ -20134,7 +20158,7 @@ msgstr "Targes de roseaux fabriquées"
 
 #: assets/data/progression.json
 msgid "Relics brought home"
-msgstr "Reliques rapportées"
+msgstr "Reliques retrouvées"
 
 #: assets/data/progression.json
 msgid "Relics of the Five"
@@ -20182,7 +20206,7 @@ msgstr "Rentrer au village : le dragon est réveillé"
 
 #: assets/data/progression.json
 msgid "Saint"
-msgstr "Saint"
+msgstr "Âme sainte"
 
 #: assets/data/progression.json
 msgid "Sea glass and pelts, sewn tight at a forge. Make me an oilskin coat and I'll make it worth your while."
@@ -20198,7 +20222,7 @@ msgstr "Voir la porte sous le sommet"
 
 #: assets/data/progression.json
 msgid "Seen Them All"
-msgstr "Le bestiaire au complet"
+msgstr "Le codex au complet"
 
 #: assets/data/progression.json
 msgid "Sela binds your cuts and presses a leather cap into your hands. \"It's not much. Wear it.\""
@@ -20370,7 +20394,7 @@ msgstr "Partager avec Rook"
 
 #: assets/data/progression.json
 msgid "Squire"
-msgstr "Écuyer"
+msgstr "Porte-Écu"
 
 #: assets/data/progression.json
 msgid "Stand Down"
@@ -21030,7 +21054,7 @@ msgstr "Ce soir, à la porte. Tout le reste, vous nous l'avez apporté avec cinq
 
 #: assets/data/progression.json
 msgid "Tracker"
-msgstr "Pisteur"
+msgstr "Vigie"
 
 #: assets/data/progression.json
 msgid "Tracks went up toward the observatory. If there's a den in that cave, my box is in it."
@@ -21174,7 +21198,7 @@ msgstr "Ce que le feu a épargné"
 
 #: assets/data/progression.json
 msgid "Wildlord"
-msgstr "Seigneur des bois"
+msgstr "Esprit des bois"
 
 #: assets/data/progression.json
 msgid "Wings like sails, fire like - no, don't tell me. I'll find the word."
@@ -21509,8 +21533,8 @@ msgid "He leaves a scale for the fountain, still warm, and flies home to the mou
 msgstr "Il laisse une écaille pour la fontaine, encore tiède, et rentre chez lui sur la montagne. Libre."
 
 #: assets/data/story.json
-msgid "He made the seal on that collar, and mended it every spring since. He knows the lock."
-msgstr "C'est lui qui a forgé le sceau de ce collier, et il le répare chaque printemps depuis. Il connaît la serrure."
+msgid "He made the seal on that collar. He knows the lock."
+msgstr "Ce collier, il en a forgé le sceau. Il connaît la serrure."
 
 #: assets/data/story.json
 msgid "He said a hero who eats well fights well. He was the first to laugh and the first to stand when it went wrong."
@@ -24132,6 +24156,10 @@ msgstr "Trop tard"
 msgid "Too soon"
 msgstr "Trop tôt"
 
+#: scripts/features/hill/hill_screen.gd
+msgid "Stay a while. The letters will keep."
+msgstr "Restez un peu. Les lettres attendront."
+
 #: scripts/features/kings_count/kings_count.gd
 msgid "Dropped!"
 msgstr "Lâché !"
@@ -25426,7 +25454,7 @@ msgstr "Une version plus récente de Pixelheim l'a écrite : mettez le jeu à 
 
 #: scripts/saves_screen.gd
 msgid "An empty page"
-msgstr "Une page vide"
+msgstr "Une page vierge"
 
 #: scripts/saves_screen.gd
 msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."

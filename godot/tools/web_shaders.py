@@ -31,11 +31,24 @@ FEWEST = 100
 # What the game's sources say of the machine they run on: the page puts its own.
 LIGHTS = re.compile(r"^#define MAX_LIGHTS \d+$", re.M)
 YOURS = "#define MAX_LIGHTS ?"
+# What a browser can do beyond WebGL, by the names the engine's script knows.
+# It turns on all of these its canvas can do, but the debugging ones. The page
+# must turn on the same: for a Windows browser a shader made with one more is
+# another shader, and the game would make its own again.
+EXTENSION = re.compile(r'"((?:ANGLE|EXT|KHR|NV|OES|OVR|WEBGL)_(?!debug|lose_context)\w+)"')
 # Put before the page's own scripts: what is asked for is noted, and an empty
 # shader built in its place; once no more has come for a while, all are sent.
 SPY = """<script>(() => {
-	const GL = WebGL2RenderingContext.prototype, asked = new Map(), {shaderSource, attachShader, linkProgram} = GL;
-	let quiet = 0;
+	const GL = WebGL2RenderingContext.prototype, asked = new Map(), on = new Set(), {getExtension, shaderSource, attachShader, linkProgram} = GL;
+	let quiet = 0, can = [];
+	GL.getExtension = function (name) {
+		const got = getExtension.call(this, name);
+		if (got) {
+			on.add(name);
+		}
+		can = this.getSupportedExtensions();
+		return got;
+	};
 	GL.shaderSource = function (shader, source) {
 		shader.source = source;
 		shader.kind = this.getShaderParameter(shader, this.SHADER_TYPE) === this.VERTEX_SHADER ? 'v' : 'f';
@@ -55,25 +68,31 @@ SPY = """<script>(() => {
 		if (asked.size < FEWEST || quiet++ < 150) {
 			requestAnimationFrame(look);
 		} else {
-			fetch('shaders', {method: 'POST', body: JSON.stringify([...asked.values()])});
+			fetch('shaders', {method: 'POST', body: JSON.stringify({programs: [...asked.values()], on: [...on], can})});
 		}
 	});
 })();</script>"""
 
 
-def packed(programs):
+def extensions(engine):
+    """Those the engine turns on where it can, off its script."""
+    return sorted(set(EXTENSION.findall(engine)))
+
+
+def packed(programs, names):
     """Their sources cut at the blank lines, each piece once: they share most."""
     pieces = {}
 
     def cut(source):
         return [pieces.setdefault(piece, len(pieces)) for piece in LIGHTS.sub(YOURS, source).split("\n\n")]
 
-    return {"programs": [[cut(one["v"]), cut(one["f"])] for one in programs], "pieces": list(pieces)}
+    return {"extensions": names, "programs": [[cut(one["v"]), cut(one["f"])] for one in programs], "pieces": list(pieces)}
 
 
 def asked_by(export):
-    """The programs the game in `export` asks for, in its order."""
-    came, got = threading.Event(), []
+    """The programs the game in `export` asks for, in its order, and the
+    extensions it turned `on` of those this browser `can` do."""
+    came, got = threading.Event(), {}
 
     class Site(http.server.SimpleHTTPRequestHandler):
         extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm"}
@@ -91,7 +110,7 @@ def asked_by(export):
             self.wfile.write(body)
 
         def do_POST(self):
-            got.extend(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            got.update(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
             self.send_response(204)
             self.end_headers()
             came.set()
@@ -116,12 +135,16 @@ def asked_by(export):
 
 def main():
     export = os.path.abspath(sys.argv[1])
-    programs = asked_by(export)
-    if not programs:
+    got = asked_by(export)
+    if not got:
         raise SystemExit("web_shaders.py: the game in %s never came to its title, or never asked for its shaders" % export)
+    with open(os.path.join(export, "index.js"), encoding="utf-8") as engine:
+        names = extensions(engine.read())
+    if set(got["on"]) != set(names) & set(got["can"]):
+        raise SystemExit("web_shaders.py: the page and the game turn on different extensions: %s" % sorted(set(got["on"]) ^ (set(names) & set(got["can"]))))
     with open(os.path.join(export, "shaders.json"), "w", encoding="utf-8") as kept:
-        json.dump(packed(programs), kept, separators=(",", ":"))
-    print("web_shaders.py: %d shaders kept" % len(programs))
+        json.dump(packed(got["programs"], names), kept, separators=(",", ":"))
+    print("web_shaders.py: %d shaders kept" % len(got["programs"]))
 
 
 if __name__ == "__main__":

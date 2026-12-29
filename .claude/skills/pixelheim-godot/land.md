@@ -75,7 +75,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - By day, what the map's plan stands casts by itself (`ShadowsLayer`). What your code stands calls `MapLayer.cast(view, foot, wide, tall)`.
 - A house casts its roofs, not a box: the `roofs` of its json, measured on its picture by `roofs.py` whenever `kit.py` packs it. See each fit with `python -B tools/hand/roofs.py OUT.png`; a shape it can't read goes in its `HAND`.
 - They turn with the hours, east at sunrise, south-east at sunset (`DayNight.SHADOW_TURNS`), never west or north: our art is lit from the upper left.
-- What darkens the open land takes its colour from `sky_shade`, which spares it the hour's gold: any other blue turns warm earth grey or green.
+- What darkens the open land takes its colour from `sky_shade`, which spares it the hour's gold: any other blue turns warm earth grey or green. Bare earth and straw are spared some of it too (`earth_lit`), or a low sun turns them neon orange.
 - A lamp or a sign on a post needs its foot's width in `ShadowsLayer.POSTS`, or it casts a block.
 - By night the three lamps nearest the hero cast (`NightShadows`, off by default in Options), on the floor alone. Occluders come from what stands: place none by hand.
 - A flame less than a cell from something's foot casts nothing (`NightShadows.AGAINST`): the shadow would be a hard wedge.

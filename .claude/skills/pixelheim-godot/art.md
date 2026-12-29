@@ -39,9 +39,10 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | dungeons | `dungeons.py [look]`, `dungeon_more.py` | `dungeon_*` | `DungeonLook`, `DungeonArt`, `DungeonLayer` |
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
+| courier's hill | `hill.py` | `hill` | `Hill` |
 | grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc`, `road_shape.gdshaderinc` |
 | the clouds, seen by their shadows | `clouds.py` | `cloud_shapes.png` | `cloud_shape.gdshaderinc` |
-| the square's floor | `square.py` | `square_2..4.png` | `Streets.floor_of` |
+| the square's floor | `square.py` | `square_0..4.png` | `Streets.floor_of` |
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
 | the hero in all they wear, and the pail | `hero.py` (`rig.py`, run first; `arms.py`, `pail.py`) | `hero/` | `HeroArt` |
 | villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `Figures.villager` |
@@ -56,7 +57,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | the title | `tools/title/title.py`, then its `pack.py`, then `tools/splash.py`; the name, `name.py` | `title/` | `TitlePicture`, `TitleScreen` |
 | flames | `tools/fire.py` | `fire/` | `FireArt` |
 
-The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
+The menus' pictures (`book_art.py`) are in `ui.md`.
 
 ## A thing: a barrel, a stall, a lamp
 
@@ -111,13 +112,13 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 2. In `DungeonLook`: its dungeon in `LOOKS`, then `STANDS` (what each blocking cell is drawn as) and `LITTER`.
 3. A colour for its stairs in `DungeonLayer.STAIR_HUE`: a look without one stops the drawing.
 4. Its way in: `EntranceArt.LOOKS`. Then `test_dungeon_look`, which fails for a piece nobody drew and for what blocks unseen.
-5. The rock it was cut in, half seen past its walls: a seamless sheet in `dungeon_deep.py`, and what lies caught in it in `dungeon_caught.py`, the first of each look's `CAUGHT` its one great thing, on `DungeonArt.GREAT_ON`'s floor.
+5. The rock it was cut in, seen past its walls: `<look>_rock.png` (`dungeon_deep.py`), larger than a screen, its alpha how much the dark takes; `DungeonArt.ROCK_FROM`: where in it a floor begins. What lies in it: `dungeon_caught.py`, each look's great thing first, on `DungeonArt.GREAT_ON`'s floor.
 
 - Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - `BlockersLayer.slants` cuts and fills the cells' corners where that line slants, so one walks along it; never by water or black ice.
-- The plan only reads the map, and never changes it.
-- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk.
-- An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
+- The plan only reads the map.
+- What is caught in the rock is seen at the second look: low, broken, never like a floor.
+- An `ice` tile is drawn frozen by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
 ## A tent and its camp

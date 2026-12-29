@@ -49,9 +49,10 @@ func test_the_shader_reads_the_sheets_as_they_are_drawn() -> void:
 	var rows := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_height() - Meadow.INKS_ROW
 	assert_string_contains(shader, "const int STONES_ROW = %d;" % Meadow.STONES_ROW)
 	assert_string_contains(shader, "const int INKS_ROW = %d;" % Meadow.INKS_ROW)
-	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - 2 - Streets.LOOKS.size()))
-	assert_string_contains(shader, "const int LAND_MOSS = %d;" % (rows - 2))
-	assert_string_contains(shader, "const int LAND_STUBBLE = %d;" % (rows - 1))
+	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - 3 - Streets.LOOKS.size()))
+	assert_string_contains(shader, "const int LAND_MOSS = %d;" % (rows - 3))
+	assert_string_contains(shader, "const int LAND_STUBBLE = %d;" % (rows - 2))
+	assert_string_contains(shader, "const int LAND_CHAR = %d;" % (rows - 1))
 	assert_string_contains(shader, "const int SOIL_LOOK = %d;" % (Streets.LOOKS.find("soil") + 1))
 
 

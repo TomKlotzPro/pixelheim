@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.502.0",
+      "date": "2026-12-29",
+      "codename": "The Courier's Hill",
+      "notes": [
+        "Under the village's south-east tower, on a small knoll, a signpost and a cat mark the very spot the title's picture is seen from. Press E there: the valley has your hour and your village as it is now, and time goes by while you stay.",
+        "Past the walls of every dungeon the rock is now a picture of its own: old ice and what it caught, a cellar's buried arch, the mine's folded seams, the first king's wall.",
+        "The village's first mornings have their own ground: ash swept aside by everyone's feet, and the ruts of the carts that bring the timber.",
+        "On Windows, the first launch in a browser is shorter, and the loading picture moves all along.",
+        "Many small things: behind a town gate too, your line of light follows you; the wheel reads a long card; the bag no longer praises a weapon that isn't for you; and after a fall in the Kings' Vault, the mine or the Deepwood, the way back is told."
+      ]
+    },
+    {
       "version": "0.501.0",
       "date": "2026-12-28",
       "codename": "A Line of Light",

@@ -1,9 +1,11 @@
 """The village square's floor, laid by one mason round its fountain: a picture an age, for the ground's shader to lay.
 
-python -B square.py   writes godot/assets/world/square_2.png (the Village: trodden earth, a ring of field stones),
-square_3.png (the Town: the first rings, then what flags there were) and square_4.png (the City: all of them).
+python -B square.py   writes godot/assets/world/square_0.png (the Ashes: the ash the feet have not swept, the cart's
+wheels, where the buckets went), square_1.png (the Hamlet: the ways, and where the tent stood), square_2.png (the
+Village: trodden earth, a ring of field stones), square_3.png (the Town: the first rings, then what flags there were)
+and square_4.png (the City: all of them).
 
-A floor is RINGS that open out from the basin, each stone cut to its curve: setts, then flags that grow larger and
+A floor of stone is RINGS that open out from the basin, each stone cut to its curve: setts, then flags that grow larger and
 looser, moss and grass between them, and past the last nothing but the earth. Clear where the ground shows (its road,
 its turf: shaders/meadow.gdshaderinc lays the picture over them), so its edge is its stones', never a frame.
 """
@@ -262,8 +264,134 @@ def stone_at(c, g, x, y, r):
     c.fill(shape & ~move(shape, -1, -1), ramp, t - 1)
 
 
+# Before the stones (px off the middle): where forty people walk from the hall to the tent and to the well, and out by the
+# lanes; and the cart, that came in by the west lane and stood at the hall's door.
+FEET = [[(-2, -60), (6, -40), (36, -20), (58, 10), (66, 34), (64, 62)], [(4, -40), (-8, -6), (-30, 28), (-60, 60)], [(66, 62), (24, 67), (-60, 64)], [(14, 66), (14, 110)],
+        [(-60, 60), (-100, 34), (-170, 40)], [(4, -44), (70, -54), (170, -60)]]
+EARTH = [(1.6, 2, 17.4, 9), (0, 8, 3, 2), (9, 10, 3, 3), (1.2, 0, 2.8, 2.4), (17, 0, 3, 2), (20, 1, 1, 2)]      # the bare ground, in the picture's cells
+CART = [(-172, 34), (-128, 33), (-92, 26), (-58, 12), (-34, -10), (-22, -34), (-16, -58)]
+
+
+def bare():
+    m = np.zeros((TALL, WIDE), bool)
+    for x, y, w, h in EARTH:
+        m[y * 16:int((y + h) * 16), int(x * 16):int((x + w) * 16)] = True
+    return m
+
+
+def well_in(seed):
+    """The bare ground but for its verge, which the shader draws: its turf hangs over it."""
+    m = bare()
+    far = m.astype(int)
+    for _ in range(13):
+        m = m & move(m, 1, 0, True) & move(m, -1, 0, True) & move(m, 0, 1, True) & move(m, 0, -1, True)
+        far += m
+    return far > 1 + noise(TALL, WIDE, 15, seed) * 12 + noise(TALL, WIDE, 5, seed + 1) * 2
+
+
+def curve(points, steps=26):
+    """A smooth way through `points`, a point about a pixel."""
+    p = np.array([points[0], *points, points[-1]], float)
+    t = np.linspace(0, 1, steps, endpoint=False)[:, None]
+    return np.concatenate([.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3) for a, b, c, d in zip(p, p[1:], p[2:], p[3:])])
+
+
+def wheels(c, points, apart, seed):
+    """The two ruts of a cart: each dark, its far lip lit, lost here and there where feet have crossed it since."""
+    line = curve(points)
+    ahead = np.gradient(line, axis=0)
+    out = np.stack([-ahead[:, 1], ahead[:, 0] * SQUASH], 1) / np.maximum(np.hypot(*ahead.T), .01)[:, None]
+    gone = noise(TALL, WIDE, 15, seed) > .68
+    for side in (-1, 1):
+        rut = np.zeros((TALL, WIDE), bool)
+        at = (line + out * side * apart / 2 + (WIDE / 2, TALL / 2)).astype(int)
+        for x, y in at[(at[:, 0] >= 0) & (at[:, 1] >= 0)]:
+            rut[y:y + 2, x:x + 2] = True
+        rut &= ~gone & bare()
+        c.fill(move(rut, 1, 1) & ~rut, 'earth', 6)
+        c.fill(rut, 'earth', 3)
+        c.fill(rut & ~move(rut, 0, 1) & ~move(rut, 1, 0), 'earth', 2)
+
+
+def trodden_earth(seed, ash=None):
+    """The square's earth before it had stones, pale where feet go. `ash`: how thick it blew, 0..1 a pixel, swept to the sides
+    by who walks there."""
+    c = Cel(WIDE, TALL)
+    far = np.where(DX < 0, 112, 134)
+    here = (np.abs(DX / far) ** 3 + np.abs((DY - 2) / 70) ** 3) ** (1 / 3) + (noise(TALL, WIDE, 34, seed, 20) - .5) * .5 + (noise(TALL, WIDE, 9, seed + 1, 5) - .5) * .16 < 1
+    way = near(FEET)
+    feet = np.exp(-(way / 14) ** 2)
+    big, small = noise(TALL, WIDE, 40, seed + 2, 11) - .5, noise(TALL, WIDE, 8, seed + 3, 3) - .5
+    tone = feet + big * .7 + small * .24
+    ground = well_in(seed + 4)
+    c.fill(here & ground, 'earth', np.select([(way + small * 9 < 4) & (big > .06), tone > .3], [6, 5], 4))
+    if ash is not None:
+        lies = ash - feet * .95 + big * .8 + small * .34
+        c.fill(ground & (lies > .34), 'cinders', np.select([lies > .8, lies > .56], [3, 4], 5))
+    c.c = tidy(c.c, c.c >= 0, 2)
+    return c
+
+
+def damp(c, spots, seed):
+    """Where water was spilt: (x, y, half as wide) off the middle, darker at its heart."""
+    wander = (noise(TALL, WIDE, 11, seed, 5) - .5) * .9
+    q = np.min([np.hypot((DX - x) / r, (DY - y) / (r * .4)) for x, y, r in spots], axis=0) + wander
+    c.fill(q < 1, 'soil', np.where(q < .6, 3, 4))
+    c.fill((q < 1) & move(q >= 1, 0, 1, True), 'soil', 3)
+
+
+def prints(c, points):
+    """Somebody's boots, one each side of their way: the earth shows where they pressed the ash away."""
+    line = curve(points)
+    along = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(line, axis=0).T))])
+    for i, far in enumerate(np.arange(4, along[-1], 6.5)):
+        (x, y), (u, v) = line[np.searchsorted(along, far)], line[-1] - line[0]
+        side = (i % 2 * 2 - 1) * 2 / np.hypot(u, v)
+        px, py = int(x - v * side + WIDE / 2), int(y + u * side + TALL / 2)
+        wide, tall = (3, 2) if abs(u) > abs(v) else (2, 3)
+        c.rect(px, py, px + wide - 1, py + tall - 1, C('earth', 4))
+
+
+def camp(c, x, y):
+    """Where the tent stood till the houses did: the ground it pressed flat, the holes of its pegs, the ring of its fire."""
+    bed = (np.abs((DX - x) / 25) ** 5 + np.abs((DY - y) / 11) ** 5) + (noise(TALL, WIDE, 7, 41) - .5) * .7 < 1
+    c.fill(bed, 'earth', 5)
+    c.fill(bed & ~move(bed, 1, 1), 'earth', 3)
+    for u, v in ((-29, -12), (28, -11), (-30, 10), (29, 12)):
+        px, py = int(x + u + WIDE / 2), int(y + v + TALL / 2)
+        c.rect(px, py, px + 2, py + 1, C('earth', 1)); c.rect(px, py + 2, px + 2, py + 2, C('earth', 6))
+    x, y = x + 8, y + 17
+    bed = np.hypot((DX - x) / 9, (DY - y) / 5) + (noise(TALL, WIDE, 5, 42, 3) - .5) * .3
+    c.fill(bed < 1, 'char', 1); c.fill(bed < .62, 'cinders', 3); c.fill((bed < .62) & move(bed >= .62, 0, 1, True), 'char', 2)
+    g = rng(44)
+    for a in (-168, -128, -88, -44, 6, 52, 128):
+        stone_at(c, g, WIDE / 2 + x + np.cos(np.radians(a)) * 11, TALL / 2 + y + np.sin(np.radians(a)) * 6.4, g.uniform(2.6, 3.3))
+
+
+def ashes():
+    """Two nights after the fire: the ash it blew out of the houses, thinning eastward; the feet and the cart that crossed it;
+    the wet ground by the well, where the buckets went from hand to hand toward the west houses."""
+    ash = np.clip(.92 - (DX + 136) / 270, 0, 1) - np.clip((-DX - 136) / 30, 0, 1)
+    strays = (noise(TALL, WIDE, 13, 14) - .5) * 44                 # and it dies away in drifts down the ways out
+    c = trodden_earth(12, ash - np.clip((36 - Y + strays) / 16, 0, 1.4) - np.clip((Y - 170) / 20, 0, 1))
+    wheels(c, CART, 13, 21)
+    damp(c, ((-60, 57, 27), (-84, 50, 13), (-116, 43, 11), (-139, 47, 7), (-156, 40, 9)), 23)
+    prints(c, [(-128, -4), (-96, -30), (-72, -58)])
+    prints(c, [(-22, 40), (4, 52), (30, 48)])
+    return c
+
+
+def hamlet():
+    """The ash is gone; the ways stay, and the ruts of all that timber."""
+    c = trodden_earth(31)
+    wheels(c, CART, 13, 22)
+    wheels(c, [(172, -80), (144, -85), (118, -78), (96, -50), (52, 8), (24, 44), (10, 78), (4, 112)], 13, 25)
+    camp(c, 74, 42)
+    return c
+
+
 def make(folder=WORLD):
-    for age, floor in ((2, village()), (3, town()), (4, city())):
+    for age, floor in ((0, ashes()), (1, hamlet()), (2, village()), (3, town()), (4, city())):
         floor.image().save(os.path.join(folder, 'square_%d.png' % age))
 
 

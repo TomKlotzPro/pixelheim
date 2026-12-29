@@ -44,13 +44,15 @@ func test_each_age_is_richer_and_keeps_the_last() -> void:
 	for age in Town.MAX_TIER + 1:
 		var cells := {}
 		for piece: Dictionary in _town(age)["planned"]["pieces"]:
-			cells[piece["cell"]] = true
+			# What the fire left, and what was saved from it, go with the Ashes.
+			if not piece.has("art") or piece.get("until", -1) != 0:
+				cells[piece["cell"]] = true
 		assert_gt(cells.size(), count, "age %d is richer than the one before" % age)
 		for cell: Vector2i in before:
 			assert_true(cells.has(cell), "age %d keeps %s" % [age, cell])
 		before = cells
 		count = cells.size()
-	assert_eq(_town(0)["planned"]["pieces"].map(func(piece: Dictionary) -> String: return piece["grows"]), ["dead_3"], "the Ashes are bare, the old oak too")
+	assert_eq(_town(0)["planned"]["pieces"].map(func(piece: Dictionary) -> String: return piece.get("grows", piece.get("art", ""))), ["dead_3", "charred_heap", "saved"], "the Ashes have what the fire left, and the old oak bare")
 
 
 func test_nothing_stands_in_anyone_s_way() -> void:

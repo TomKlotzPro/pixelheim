@@ -10,7 +10,7 @@
       "ground": ["path", "well", "counter", "crate", "barrel"],
       "from": {"2": "gravel", "3": "mossy", "4": "sandstone"},
       "worn": 4,
-      "floor": {"from": {"2": "square_2", "3": "square_3", "4": "square_4"}, "at": [30, 18]},
+      "floor": {"from": {"0": "square_0", "1": "square_1", "2": "square_2", "3": "square_3", "4": "square_4"}, "at": [30, 18]},
       "trodden": [
         [32, 20, 2, 2],
         [34, 21, 2, 1],

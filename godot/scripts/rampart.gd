@@ -223,10 +223,7 @@ static func raise(view: MapView) -> void:
 		for cell: Vector2i in planned[kind]:
 			HouseArt.stand_on_row(view, planned[kind][cell], cell, 1)
 	for gate: Dictionary in planned["gates"]:
-		var arch := HouseArt.stand_on_row(view, gate["piece"], gate["cells"][0], gate["cells"].size())
-		# Walked under, never seen through: four cells tall, it showed whoever
-		# came out behind it standing on its roof.
-		(arch.get_child(0) as Sprite2D).material = MapLayer.hides_material()
+		HouseArt.stand_on_row(view, gate["piece"], gate["cells"][0], gate["cells"].size())
 		var way := WorldArt.sprite(FAMILY, WAYS[gate["piece"]])
 		# Sorted on its far end: whoever walks through stands before it.
 		way.position = HouseArt.foot_of(Rect2i(gate["cells"][0], Vector2i(gate["cells"].size(), 1))) + Vector2.UP * TILE

@@ -2,6 +2,7 @@
 A find is as big as it is: a handful, half a cell at most, never its icon out of the pack."""
 from things_shapes import *
 from things_village import grain, wheel, basket
+from ruins import fallen
 
 LEAF = dict(leaf='0123456')
 
@@ -317,6 +318,79 @@ def ash_stones(n):
     return done(c, 9)
 
 
+def charred_heap():
+    """What was raked out of the houses, thrown together to be carted off: beam ends in their ash, the rake left standing in it."""
+    c, yy, xx = canvas(54, 46)
+    g = 38
+    mound = ellipse(46, 54, 25, g, 22, 9) & (yy <= g) | ellipse(46, 54, 25, g, 23, 3.4)
+    wander = noise(46, 54, 9, 5, 4)
+    c.fill(mound, 'ashfield', np.select([(xx - 25) / 22 + (yy - g) / 9 + (wander - .5) * 1.2 < -.95, xx + wander * 12 > 40], [3, 1], 2))
+    lay(c, lambda n: (n.line(45, 34, 38, 8, C(T, 2)), n.line(44, 34, 37, 8, C(T, 4)), n.line(31, 9, 43, 5, C(S, 3)), n.line(31, 10, 43, 6, C(S, 1)), [n.line(x, 9 - (x - 31) // 3 - 3, x, 9 - (x - 31) // 3 - 1, C(S, 2)) for x in (31, 34, 37, 40, 43)]))
+    for x0, y0, x1, y1, seed, wide in ((8, 33, 27, 17, 2, 5), (44, 30, 20, 21, 7, 5), (13, 21, 33, 32, 4, 6), (4, 35, 25, 33, 9, 5), (30, 25, 47, 35, 12, 5)):
+        lay(c, fallen, x0, y0, x1, y1, seed, wide, 0)
+    c.fill(mound & (yy > g - 2 - wander * 4) & ~move(mound, 0, -3), 'ashfield', 3)
+    return done(c, 25)
+
+
+KETTLE = '''
+....3332...
+...3...2...
+...3.4.2...
+.5..543....
+.45554433..
+..45444332.
+...5444332.
+...4443322.'''.split()
+
+
+def saved():
+    """What there was time to carry out, set in a row on the grass for whoever comes for it: a rug rolled and tied, a clock given
+    the chair, and the kettle, which came in the cradle."""
+    from furniture import chair
+    c, yy, xx = canvas(60, 46)
+    g = 38
+
+    def rug(n):
+        across = (xx - 4 - (yy - 12) // 7) / 8
+        roll = (across >= 0) & (across <= 1) & (yy >= 12) & (yy <= g)
+        n.fill(roll, 'wine', np.select([across < .2, across < .6, across < .85], [4, 3, 2], 1))
+        for y, ramp, t in ((16, 'gilt', 3), (18, 'gilt', 3), (24, 'plaster', 4), (31, 'plaster', 4), (34, 'gilt', 3), (36, 'gilt', 3)):
+            n.fill(roll & (yy == y), ramp, np.where(across < .6, t, t - 1))
+        for x, y in ((7, 20), (8, 26)):
+            n.map(x, y, ['.a.', 'aba', '.a.'], {'a': C('gilt', 3), 'b': C('wine', 5)})
+        n.fill(ellipse(46, 60, 8, 12, 4.4, 2), 'wine', 5); n.fill(ellipse(46, 60, 8.4, 12.2, 2.6, 1), 'wine', 2); n.dot(8, 12, C('wine', 4))
+
+    def clock(n):
+        solid(n, (np.abs(xx - 25) <= 3) & (yy >= 16) & (yy <= 24) | ellipse(46, 60, 25, 16.4, 3.6, 3.6), 'cocoa', 3, 1)
+        n.rect(20, 25, 30, 26, C('cocoa', 2)); n.rect(20, 25, 29, 25, C('cocoa', 4))
+        n.fill(ellipse(46, 60, 25, 17, 2.5, 2.5), 'plaster', 5)
+        n.line(25, 17, 25, 15, INK); n.dot(26, 17, INK)
+        n.rect(24, 22, 26, 22, C('gilt', 4)); n.dot(25, 23, C('gilt', 3))
+
+    def cradle(n):
+        rod(n, arc(44, 12, 26, 238, 302), .8, T, 2)
+        solid(n, poly(46, 60, [(33, 24), (55, 24), (52, 35), (36, 35)]), T, 3, 1)
+        for x in (39, 44, 49):
+            n.line(x, 27, x, 34, C(T, 2))
+        solid(n, poly(46, 60, [(45, 13), (53, 11), (57, 16), (56, 25), (45, 25)]), T, 4, 2)
+        n.fill(poly(46, 60, [(45, 15), (50, 14), (53, 18), (53, 25), (45, 25)]), T, 0)
+        n.fill(poly(46, 60, [(46, 21), (51, 20), (53, 23), (46, 25)]), 'plaster', 4)
+
+    def quilt(n):
+        n.fill(poly(46, 60, [(32, 23), (45, 22), (51, 24), (50, 29), (32, 28)]), 'plaster', 4)
+        cloth = n.a
+        n.fill(cloth & ((xx // 4 + yy // 3) % 2 == 0), 'blue', 3)
+        n.fill(cloth & (yy >= 27), 'plaster', 3); n.fill(cloth & ~move(cloth, 0, 1), 'plaster', 5)
+
+    lay(c, rug)
+    c.put(chair('front')[0], 14, g - 26)
+    lay(c, clock)
+    lay(c, cradle)
+    lay(c, quilt)
+    lay(c, lambda n: n.map(33, 15, KETTLE, key(oldcopper='012345')))
+    return done(c, 30)
+
+
 # ------------------------------------------------------------------ what a road and an oak keep
 
 def spyglass():
@@ -362,6 +436,7 @@ def oak_door():
 def pieces():
     p = {'find_' + name: piece for name, piece in {**wild(), **left(), **sought()}.items()}
     p['spyglass'], p['oak_door'] = spyglass(), oak_door()
+    p['charred_heap'], p['saved'] = charred_heap(), saved()
     p['cheese'] = done([rolling(n * np.pi / 4) for n in range(8)], 11)
     for n in range(3):
         p['ash_stone_%d' % (n + 1)] = ash_stones(n)
