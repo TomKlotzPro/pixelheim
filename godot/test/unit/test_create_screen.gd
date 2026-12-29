@@ -291,6 +291,20 @@ func test_a_held_key_runs_the_list() -> void:
 	assert_false(screen._command(_key(KEY_LEFT, true)).is_valid(), "the night would flicker")
 
 
+## The E that turns the opening's lines, given once too often, wrote an "e".
+func test_a_tap_too_many_on_the_opening_is_no_letter_of_a_name() -> void:
+	_open()
+	await get_tree().process_frame
+	var tap := _key(KEY_E)
+	tap.physical_keycode = KEY_E
+	tap.unicode = "e".unicode_at(0)
+	get_viewport().push_input(tap)
+	assert_eq(screen.name_field.text, "", "right after the opening")
+	screen.opened -= CreateScreen.LATE_TAP_S
+	get_viewport().push_input(tap)
+	assert_eq(screen.name_field.text, "e", "half a second later, a name")
+
+
 func test_the_keys_shown_are_the_devices() -> void:
 	_open()
 	var caps := _caps(screen)
