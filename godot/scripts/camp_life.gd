@@ -12,7 +12,7 @@ extends RefCounted
 
 const SITS := "sits"
 const WATCHES := "watches"
-const GOES := "goes about"
+const GOES := "roams"
 const DRIFTS := "drifts"
 const SLEEPS := "sleeps"
 ## A pack's parts in its order: its folk's, and its beasts'.
@@ -192,12 +192,14 @@ static func size(frames: SpriteFrames, how: String) -> Vector2:
 	return Vector2(ink.end.x - picture.get_width() / 2.0, ink.size.x)
 
 
-## Whether two drawn `wide` and `other` across may stay `off` from each other
-## at `camp`: apart, and neither over the other's end.
-static func clear_of(camp: Dictionary, off: Vector2, wide: float, other: float) -> bool:
-	if (camp["cells"] as Array).size() < NARROW:
-		return off.length() >= MapView.TILE
-	return off.length() >= APART and (absf(off.x) >= (wide + other) / 2.0 + GAP or absf(off.y) >= OVER)
+## Whether two drawn `wide` and `other` across may stay `off` from each other:
+## apart, and neither over the other's end; lying down (`lying`), as far apart
+## whichever way.
+static func clear_of(off: Vector2, wide: float, other: float, lying := false) -> bool:
+	var beside := (wide + other) / 2.0 + GAP
+	if lying:
+		return off.length() >= maxf(APART, beside)
+	return off.length() >= APART and (absf(off.x) >= beside or absf(off.y) >= OVER)
 
 
 ## Whether `who` is folk (they sit and keep watch), not a beast.
@@ -227,7 +229,7 @@ static func settle(pack: Array, camp: Dictionary, day: int) -> void:
 		lives.append(one)
 	for one in lives:
 		var placed := one._pick()
-		if not placed and one.part == SITS:
+		if not placed and one.part == SITS and not one.foe.peace.asleep:
 			# No seat left by the fire.
 			one.part = GOES if folk(one.foe) else DRIFTS
 			placed = one._pick()
@@ -348,10 +350,16 @@ func _others() -> Array[Enemy]:
 
 
 func _clear(at: Vector2, others: Array[Enemy]) -> bool:
+	# About a camp with hardly a cell each, a cell apart has to do.
+	var narrow: bool = spot != Vector2.INF and (camp["cells"] as Array).size() < NARROW
 	return others.all(func(other: Enemy) -> bool:
-		if other.peace.camp == null:
-			return clear_of(camp, at - other.global_position, drawn.y, FigureArt.width(other.art))
-		return other.peace.camp.spot == Vector2.INF or clear_of(camp, at - other.peace.camp.spot, drawn.y, other.peace.camp.drawn.y))
+		var life := other.peace.camp
+		if life != null and life.spot == Vector2.INF:
+			return true
+		var off := at - (other.global_position if life == null else life.spot)
+		if narrow:
+			return off.length() >= MapView.TILE
+		return clear_of(off, drawn.y, FigureArt.width(other.art) if life == null else life.drawn.y, foe.peace.asleep))
 
 
 ## Its first place in a camp too narrow for it: as far from the others as may
@@ -363,7 +371,7 @@ func _squeeze() -> void:
 	for place in places(foe.world.map, camp, SLEEPS, NEAREST - HEARTH):
 		if _room(place[0], others) > _room(spot, others):
 			spot = place[0]
-	look = fire - spot
+	look = spot - fire if part == WATCHES and not foe.peace.asleep else fire - spot
 
 
 ## How far `at` is from the nearest of `others`.

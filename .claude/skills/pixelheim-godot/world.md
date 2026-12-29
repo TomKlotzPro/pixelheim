@@ -71,6 +71,8 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and e
 - `enemy.gd` says what a foe is. How it walks, flees, stops, bites and is hurt is beside it, in `scripts/enemy_*.gd`.
 - `EnemyState` holds what a foe is doing and what may follow. Only `Enemy.enter` changes it. Never rename a state: the harness's report and `play.py` read the names.
 - `TrickBrain`, `EliteBrain` and `BossBrain` ride on an `Enemy` and ask it by name (`begin_cast`, `end_cast`, `vanish`, `fall_to_pile`). They write none of its fields. A new move that needs more is a new method there.
+- A pack at its camp lives there (`CampLife`, given by `Foes._settle` where nobody looks): one sits by the fire, one keeps watch, one goes about, beasts rest and drift. Asleep, they lie round the fire. A kind whose sheet has `sit` and `lie` is drawn so, any other stands.
+- They stand cells apart there, so one that notices, is struck or takes fright calls the rest (`Foes.call_pack`). Their dice are their own, and the world's are still thrown, so a fight's luck never shifts.
 - Hunters stand in a ring round the hero: one presses in and bites, the rest wait further out (`Packs.ring`). Ask `Foes.ring_place` which it is, never the distance, for a wall can squeeze a waiting foe close.
 - A charge, a swoop or a dart starts only from the pressing place, and only on `Foes.take_turn`. Without both, a pack strikes twice at once and nobody could read it.
 - **Every blow, mark, shot and trap asks `Fought.caught` who stands in it, and hurts them with `Fought.hurt`.** There a last-instant roll is judged and the companion is struck. A foe aims at its `target()`, never at the hero directly.

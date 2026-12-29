@@ -3,7 +3,7 @@
 mobs | monsters standing (not dying)
 act | the named monsters standing in their second act, each as id:the move it added (PIX-624)
 boss | the bosses and named monsters standing on the map, each as id:what it does (alert, chase, cast, homeward, idle):its share of health, when there are any (PIX-288)
-camp | on a wild map: the camp nearest the hero, its spawn, then what each of its pack does there (sits, watches, goes about, drifts, sleeps, walks, stands; else its state), its cell and the way it looks (CampLife): forest_2 goblin sits 80,45 right, goblin watches 84,43 up, goblin goes about 81,41 left
+camp | on a wild map: the camp nearest the hero, its spawn, then what each of its pack does there (sits, watches, roams, drifts, sleeps, walks, stands; else its state), its cell and the way it looks (CampLife): forest_2 goblin sits 80,45 right, goblin watches 84,43 up, goblin roams 81,41 left
 fell | bosses fallen, when one fell (PIX-232)
 fled | monsters that ran from a hero far above them, when any did (PIX-251)
 foes | with rollaway: each wounded foe standing, its health of its whole and what it is doing, or none: 61/122 chase (PIX-493)
