@@ -21,8 +21,8 @@ STEP = 3                    # how far she swims from one drawing of her roll to 
 HIDE = 'tar'
 
 # Her girth from the snout to the tail: where, how wide, how high.
-GIRTH = np.array([(0, 1.6, 1.), (.02, 4.4, 2.6), (.07, 7.4, 4.8), (.14, 9.6, 7.6), (.22, 12., 10.6), (.32, 13.2, 12.6), (.42, 12.6, 12.4), (.53, 10.4, 10.6), (.64, 7.8, 8.6),
-                  (.75, 5., 6.2), (.85, 3., 4.2), (.93, 2., 3.), (1., 1.6, 1.6)])
+GIRTH = np.array([(0, 1.6, 1.), (.02, 4.4, 2.6), (.07, 7.4, 4.8), (.14, 9.6, 7.6), (.22, 12., 10.6), (.32, 13.2, 12.6), (.42, 12.6, 12.6), (.53, 10.4, 11.6), (.64, 7.8, 10.6),
+                  (.75, 5., 8.2), (.85, 3., 5.6), (.93, 2., 3.4), (1., 1.6, 1.6)])
 BLOWHOLE = .16
 FIN = .64
 S = np.linspace(0, 1, 760)
@@ -180,6 +180,13 @@ def over(sight, turn, seed=0, falls=0., old=True):
         return c
     lit, s, a, up = sight.lit, sight.s, sight.a, sight.up
     skin, blade = sight.what == 1, sight.what == 4
+    # A back shows once there is a back's worth of it, and it tapers: a sliver of one reads as a plank.
+    worth, taper = (5, 8) if old else (3, 5)
+    tops = np.logical_and.reduce([move(m, 0, -i) for i in range(worth)])
+    thick = np.logical_or.reduce([move(tops, i, j) for i in range(-taper, taper + 1) for j in range(-1, worth + 1)])
+    m = whole(m & (blade | thick), 14)
+    if not m.any():
+        return c
     a = np.where(skin, np.abs(np.where(a > np.pi, a - 2 * np.pi, a)), a)  # the same on either side: one is seen
     hide = np.select([lit > .86, lit > .52, lit > -.12], [3, 2, 1], 0)
     hide = np.where(sight.what == 2, 1, hide)
@@ -204,7 +211,7 @@ def over(sight, turn, seed=0, falls=0., old=True):
         slid = (a * 6 + run[i] * 90 - turn * .8) % 5
         c.c = np.where(thread & (slid < 3.4), np.where(a > 1.25, WET, C(HIDE, 4)), c.c)
     c.outline()
-    foams(c, m, up, turn, seed)
+    foams(c, m, up, turn, seed, old)
     if falls > 0:
         drips(c, m, blade, up, turn, falls, seed)
     return c
@@ -239,8 +246,8 @@ def marks(c, m, skin, blade, s, a):
         at(near(s0, a0, .011, .2), C(HIDE, 2))
     at(near(BLOWHOLE + .014, .05, .02, .5), C(HIDE, 0))
     at(near(BLOWHOLE, -.05, .014, .42), C(HIDE, 3))
-    for i in range(3):
-        at(skin & (np.abs(s - .39 - .022 * i - (a - .7) * .035) < .0042) & (np.abs(a - .74 - .06 * i) < .34 - .05 * i), C(HIDE, 3))
+    for i, long in ((0, .3), (1, .4), (2, .22)):
+        at(skin & (np.abs(s - .4 - .017 * i - (a - .7) * (.085 + .012 * i)) < .0042) & (np.abs(a - .72 + .07 * i) < long), C(HIDE, 3))
     for s0, a0, r in ((.2, .62, 1.), (.222, .9, .8), (.182, .95, .7), (.6, .55, .8), (.578, .8, .6)):
         at(near(s0, a0, .013 * r, .2 * r), C('pallor', 1))
         at(near(s0 - .003, a0 - .06, .009 * r, .13 * r), C('pallor', 3))
@@ -248,26 +255,32 @@ def marks(c, m, skin, blade, s, a):
         at(blade & (np.abs(s - u0) < .035) & (np.abs(a - v0) < .1), C('pallor', 3))
 
 
-def foams(c, m, up, turn, seed):
-    """Where she cuts the sea it is white: a broken line that comes and goes, no outline there."""
+def foams(c, m, up, turn, seed, old):
+    """Where she cuts the sea it is white, heaped before her and torn along her side. It is the sea's, not hers: from one drawing to the next she slides on past it."""
     edge = grow(m) & ~m
     low = np.full(m.shape, 1e9)
     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
         low = np.minimum(low, np.where(move(m, dx, dy), move(np.where(m, up, 1e9), dx, dy, 1e9), 1e9))
     cut = edge & (low < 3) & ~move(m, 0, -1)
     h, w = m.shape
-    n = noise(h, w, 9, seed + 11 + turn // 2, 5)
-    c.c = np.where(cut, np.where(n > .42, SPRAY, np.where(n > .27, LACE, -1)), c.c)
-    thick = (move(cut, 0, 1) | move(cut, 0, 1) & move(cut, 1, 1)) & ~m & ~edge
-    c.c = np.where(thick & (n > .52), np.where(n > .62, SPRAY, LACE), c.c)
-    lace = move(cut, 0, 3) & ~m & ~edge & ~thick
-    c.c = np.where(lace & (n > .6), LACE, c.c)
+    past = 220 - STEP * turn
+    n = noise(h, w + 220, 8, seed + 11, 4)[:, past:past + w]
+    before = np.argwhere(cut.any(0))
+    if len(before):
+        n = n + .3 * np.clip(1 - np.abs(np.arange(w) - before[0][0] - 3) / 13, 0, 1)
+    c.c = np.where(cut, np.where(n > .5, SPRAY, np.where(n > .36, LACE, -1)), c.c)
+    if not old:  # so small a one makes little
+        return
+    thick = move(cut, 0, 1) & ~m & ~edge
+    c.c = np.where(thick & (n > .6), np.where(n > .7, SPRAY, LACE), c.c)
+    for down in (2, 3):  # what it leaves on the water beside her
+        c.c = np.where(move(cut, 0, down) & ~m & ~edge & ~(thick & (n > .6)) & (np.abs(n - .57 - .09 * down) < .05), LACE, c.c)
 
 
 def drips(c, m, blade, up, turn, falls, seed):
-    """What falls from her tail, straight down to the sea under it: sheets first, close to the blades, then a drop here and there."""
+    """What falls from her tail, straight down to the sea under it: torn sheets first, close to the blades, then a drop here and there."""
     h, w = m.shape
-    n = noise(1, w, 5, seed + 5)[0]
+    n, fine = noise(1, w, 7, seed + 5)[0], noise(1, w, 2.4, seed + 6)[0]
     r = rng(seed + 9).random(w)
     for x in range(w):
         ys = np.nonzero(m[:, x] & blade[:, x])[0]
@@ -276,18 +289,17 @@ def drips(c, m, blade, up, turn, falls, seed):
         y0, end = ys[-1] + 1, min(h - 3, int(round(ys[-1] + up[ys[-1], x] * UP)))
         if end <= y0 or m[min(y0 + 1, h - 1), x]:
             continue
-        sheet = int((n[x] - 1.02 + falls * .75) * 22 * (.45 + r[x])) if x % 3 else 0
-        for y in range(y0, min(y0 + sheet, end)):
-            c.dot(x, y, WET if y < y0 + sheet * .55 else LACE)
-        if r[x] < .1 + .34 * falls:
+        sheet = min(int((n[x] * .75 + fine[x] * .6 - 1.24 + falls * .85) * 26), end - y0)
+        for y in range(y0, y0 + sheet):
+            c.dot(x, y, C('ice', 3) if y < y0 + sheet * .4 else WET if fine[x] < .62 else SPRAY)
+        if r[x] < .06 + .3 * falls:
             for k in range(1 + (falls > .4)):
-                y = y0 + max(sheet, 0) + (turn * 5 + int(r[x] * 400) + k * 13) % max(end - y0, 6)
+                y = y0 + max(sheet, 0) + 1 + (turn * 5 + int(r[x] * 400) + k * 13) % max(end - y0, 6)
                 for j in range(2):
                     if y + j < end and not m[y + j, x]:
                         c.dot(x, y + j, WET if j else LACE)
-        if falls > .15 and sheet > 2 and (x + turn) % 3 == 0:
-            c.dot(x, end, SPRAY)
-            c.dot(x + 1, end, LACE)
+        if sheet > 3 and (x + turn) % 3:
+            c.dot(x, end, SPRAY if x % 2 else LACE)
 
 
 def under(sight, pales=-27, lost=-36):
@@ -309,7 +321,7 @@ def breath(w, h, x, y, t, k=1., seed=4):
     yy, xx = np.mgrid[0:h, 0:w].astype(float)
     heap = np.zeros((h, w))
     for _ in range(int(190 * k + 14)):
-        late, a, far, lasts, wide = r.random() ** 1.3 * .4, r.normal(0, .11), .22 + .78 * r.random() ** .9, .4 + .32 * r.random(), .8 + 1.3 * r.random()
+        late, a, far, lasts, wide = r.random() ** 1.3 * .3, r.normal(0, .11), .22 + .78 * r.random() ** .9, .4 + .32 * r.random(), .8 + 1.3 * r.random()
         own = (t - late) / lasts
         if not 0 < own < 1:
             continue

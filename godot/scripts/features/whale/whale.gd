@@ -20,7 +20,7 @@ const LEVEL := 6
 const COMES := 3.0
 const GOES := 5.0
 ## Drawings a second of a breath.
-const BREATH_FPS := 4.0
+const BREATH_FPS := 5.0
 ## Her tail's 24 drawings: up in so many seconds, long in the air, then down.
 const RISES := 2.8
 const STANDS := 3.0
@@ -82,6 +82,9 @@ func _ready() -> void:
 			_parts[part].material = dark.duplicate()
 	for part: String in ["over", "calf_over", "breath", "calf_breath"]:
 		_add(view.actors, part)
+		if part.ends_with("breath"):
+			# Lit by its hour, but never rimmed: a low sun set fire to it.
+			_parts[part].material = Relief.material(Relief.PLAIN, false)
 	_show()
 
 

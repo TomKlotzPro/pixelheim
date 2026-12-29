@@ -22,16 +22,16 @@ const FPS := 5.0
 ## and what she does for how many seconds.
 const WAYS := {
 	"bay": {"from": Vector2(811, 546), "go": Vector2.LEFT, "acts": [["swim", 9.0], ["roll", 13.0], ["sink", 2.2], ["dive", 8.0], ["ring", 8.0]]},
-	"far": {"from": Vector2(912, 640), "go": Vector2.UP, "acts": [["swim", 35.0]]},
+	"far": {"from": Vector2(926, 640), "go": Vector2.UP, "acts": [["swim", 35.0]]},
 }
 ## The cells one sees it from: she comes by when somebody is there.
 const SEEN_FROM := {"bay": Rect2i(22, 26, 26, 8), "far": Rect2i(44, 0, 16, 34)}
 ## When she breathes, in seconds, and from where, off her middle.
-const BREATHS := {"bay": [11.4], "far": [13.0, 27.0]}
+const BREATHS := {"bay": [11.4], "far": [9.0, 18.6, 28.2]}
 const BLOWHOLE := {"bay": Vector2(-45, -2), "far": Vector2(5, -22)}
 ## Her calf: beside her head, up for a breath twice as often, for so long.
 const CALF_AT := Vector2(-66, 20)
-const CALF_ROLLS := [4.6, 15.0]
+const CALF_ROLLS := [6.8, 15.6]
 const CALF_ROLL_S := 4.0
 
 
