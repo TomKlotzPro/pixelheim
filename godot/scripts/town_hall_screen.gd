@@ -110,7 +110,7 @@ func _card(row: Dictionary) -> Dictionary:
 	var line := String(row.get("note", ""))
 	if line == "":
 		line = Town.cost_line(chosen["id"]) if chosen["cost"] is Dictionary else Text.coins(int(chosen["cost"]))
-	return super(row).merged({"words": words, "line": line}, true)
+	return super(row).merged({"words": words, "line": line, "numbers": [], "spare": true}, true)
 
 
 func _chosen_project() -> Dictionary:

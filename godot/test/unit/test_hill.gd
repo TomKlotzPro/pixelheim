@@ -67,7 +67,7 @@ func _seen(hour: String, age := HillPicture.WHOLE, beacon := true) -> HillPictur
 
 
 func test_each_hour_has_its_light() -> void:
-	for want: Array in [["11:00", TitlePicture.DAY], ["19:00", TitlePicture.GOLDEN], ["20:00", TitlePicture.DUSK], ["23:00", TitlePicture.NIGHT], ["03:00", TitlePicture.NIGHT], ["05:30", TitlePicture.DAWN]]:
+	for want: Array in [["11:00", TitlePicture.DAY], ["18:15", TitlePicture.GOLDEN], ["19:30", TitlePicture.DUSK], ["23:00", TitlePicture.NIGHT], ["03:00", TitlePicture.NIGHT], ["05:30", TitlePicture.DAWN]]:
 		var turn := _seen(want[0]).between()
 		assert_eq(int(turn.x if turn.z < 0.5 else turn.y), want[1], want[0])
 	assert_eq(_seen("12:00").lit(), 0, "no lamp at noon")

@@ -36,6 +36,9 @@ func test_back_where_the_ash_fell_as_the_village_grows() -> void:
 
 
 func test_on_grass_and_into_the_wood() -> void:
+	# Saltmere's lies past the Reach's last row, column for column.
+	var ponds: Array = Landmarks.PLACES["saltmere"].filter(func(mark: Array) -> bool: return mark[0] == "pond")
+	var pond := Rect2i(ponds[0][1] + Vector2i(0, MapData.load_by_id("overworld").size.y), Vector2i(7, 5))
 	for id: String in DeerGrounds.PLACES:
 		var map := MapData.load_by_id(id)
 		for place: Dictionary in DeerGrounds.PLACES[id]:
@@ -54,6 +57,7 @@ func test_on_grass_and_into_the_wood() -> void:
 					for step in 40:
 						var cell := Packs.cell_of(spot + middle.lerp(Herd.foot(wood), step / 40.0))
 						assert_does_not_have(["water", "wall", "roof", "floor"], str(map.grid.get(cell, "")), "%s: the way to %s over %s" % [id, wood, cell])
+						assert_false(id == "overworld" and pond.has_point(cell), "%s: the way to %s through Saltmere's pond" % [id, wood])
 
 
 ## A herd on a bare ground, its hero `off` pixels to the left of the nearest.
@@ -119,6 +123,20 @@ func test_gone_into_the_wood() -> void:
 	herd.keep_hours(_steps(9, 3))
 	herd.keep_hours(_steps(18.6, 3))
 	assert_eq(herd.deer.filter(func(one: Deer) -> bool: return one.visible).size(), 5, "back at dusk")
+
+
+## By night each lies apart: a hero come between one and the meadow is run
+## from, not through.
+func test_the_sleeper_goes_from_its_own_bed() -> void:
+	var herd := _herd(0)
+	herd.set_out(_steps(23.0, 3))
+	var one := herd.deer[0]
+	var bed := one.position
+	for side: float in [-1.0, 1.0]:
+		one.position = bed
+		herd.mood = "lies"
+		herd._flee(bed + Vector2(side * 30.0, 0))
+		assert_gt((herd._wood(one, bed + Vector2(side * 30.0, 0)) - bed).x * -side, 0.0, "away from a hero at its %s" % ("left" if side < 0 else "right"))
 
 
 func test_the_hours_take_them_in_and_out_of_the_wood() -> void:

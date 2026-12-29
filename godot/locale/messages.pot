@@ -14081,6 +14081,10 @@ msgid "Roll just as a blow lands: your next blow hits much harder."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Slide your left thumb to walk."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Swing three times in a row: the third blow hits hardest."
 msgstr ""
 
@@ -14114,6 +14118,10 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Two heavy blows: the second one hits hardest."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows."
 msgstr ""
 
 #: assets/data/hints.json
@@ -21877,10 +21885,6 @@ msgid "A new roof by the river walk, for whoever comes next."
 msgstr ""
 
 #: assets/data/town.json
-msgid "A night at the inn leaves you rested for a while"
-msgstr ""
-
-#: assets/data/town.json
 msgid "A post house on the square, behind the box: Wren's riders bring the Reach's post in at dawn, five pieces a morning, and Pip keeps a loft of doves under its roof."
 msgstr ""
 
@@ -22049,11 +22053,11 @@ msgid "Halfway along the east road to the old fort: a hut, a bench that mends yo
 msgstr ""
 
 #: assets/data/town.json
-msgid "Halfway down the road to Saltmere: a hut, a bench that mends you, a post box and an ember lamp, a shard of the mountain's warmth that never goes out, glazed in sea glass. A stage to travel to."
+msgid "Halfway out to the miners, by the rock on the west road: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
 msgstr ""
 
 #: assets/data/town.json
-msgid "Halfway out to the miners, by the rock on the west road: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
+msgid "Halfway to Saltmere: a hut, a bench that mends you, a post box, and an ember lamp: a shard of the mountain's warmth that never goes out. A stage to travel to."
 msgstr ""
 
 #: assets/data/town.json
@@ -22509,7 +22513,7 @@ msgid "Two stalls on the square, and somewhere to haggle."
 msgstr ""
 
 #: assets/data/town.json
-msgid "Under the mountain on the road to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage, warm against the snow. A stage to travel to."
+msgid "Under the mountain on the way to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage. A stage to travel to."
 msgstr ""
 
 #: assets/data/town.json
@@ -25681,7 +25685,7 @@ msgid "sell a stack"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "tabs, past the edge"
+msgid "tabs, at a row's end"
 msgstr ""
 
 #: scripts/shop_sign.gd

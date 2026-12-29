@@ -13,6 +13,10 @@ extends SubViewport
 const HERO := 1.0
 const FOE := 0.75
 const FRIEND := 0.5
+## And round each, a pixel wide, what is dark beside that line: a light line
+## alone was lost on a tent's canvas.
+const EDGE := 0.25
+const ROUND := [Vector2.LEFT, Vector2.UP, Vector2.RIGHT, Vector2.DOWN]
 ## The picture covers the view and this much round it, in pixels of the
 ## world, and grows by whole STEPs as the camera draws back.
 const MARGIN := 8.0
@@ -153,5 +157,7 @@ func _lay() -> void:
 		var rect := Rect2(sprite.offset - (texture.get_size() / 2.0 if sprite.centered else Vector2.ZERO), texture.get_size())
 		if sprite.flip_h:
 			rect.size.x = -rect.size.x
-		_pen.draw_set_transform_matrix(Transform2D(0.0, at - corner) * sprite.transform)
-		_pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, one[2], one[0].drawing.number if one[0] is Enemy else 0))
+		var number: int = one[0].drawing.number if one[0] is Enemy else 0
+		for off: Vector2 in ROUND + [Vector2.ZERO]:
+			_pen.draw_set_transform_matrix(Transform2D(0.0, at - corner + off) * sprite.transform)
+			_pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, EDGE if off != Vector2.ZERO else one[2], number))

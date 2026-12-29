@@ -251,10 +251,10 @@ SHIELDS = {
 
 
 def shield(shape, facing, column):
-    """On the off hand; put away while both hands are busy or on the ground; it lies by them when they fall."""
+    """On the off hand; put away while a bow or the ground takes both hands (a staff too, and a wand not: HeroArt); it lies by them when they fall."""
     p = rig.pose(facing, column)
     c = Cel(rig.CELL, rig.CELL)
-    if p['action'] in ('bow', 'staff') or (p['action'] == 'roll' and p['frame'] < 3):
+    if p['action'] == 'bow' or (p['action'] == 'roll' and p['frame'] < 3):
         return c
     fallen = p['action'] == 'death' and p['frame'] > 0
     rows = SHIELDS[shape]['front' if fallen else facing]
@@ -263,9 +263,9 @@ def shield(shape, facing, column):
         x, y = 8, 43 - h + h // 2
     else:
         x, y = p['off_hand']
-        if p['action'] == 'slam':  # the hand is on the hilt: it hangs on the arm
+        if p['action'] in ('slam', 'staff'):  # the hand is on the hilt, or up in the spell: it hangs on the arm
             x, y = p['off_shoulder'][0] + (facing == 'front'), p['off_shoulder'][1] + 5
-        if p['action'] in ('idle', 'walk') and facing == 'side':  # held before them: at the arm's end it was lost behind their body
+        if p['action'] in ('idle', 'walk', 'staff') and facing == 'side':  # held before them: at the arm's end it was lost behind their body
             x = max(x, p['off_shoulder'][0] + 4)
         x += {'front': 2, 'side': 3, 'back': -1}[facing]
         if shape == 'orb':

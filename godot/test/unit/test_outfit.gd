@@ -114,12 +114,15 @@ func test_gloves_cover_the_hands_and_boots_the_boots() -> void:
 	assert_ne(_sheet({"hands": "blackiron_gauntlets"}).get_data(), _sheet({}).get_data())
 
 
-func test_both_hands_on_the_bow_put_the_shield_away() -> void:
+## A wand is held in one hand: only the bow and a staff put the shield away.
+func test_both_hands_on_a_weapon_put_the_shield_away() -> void:
 	var said := FigureArt.table(FigureArt.RIG)
-	var shown := _changed(_sheet({"offhand": "warden_kite"}), _sheet({}))
-	for action: String in ["idle", "walk", "sword", "bow", "staff"]:
-		var at := int(said[action]["at"])
-		assert_eq(shown.has(at), action not in ["bow", "staff"], "%s: on the arm or away" % action)
+	for weapon: String in ["moon_wand", "apprentice_staff"]:
+		var shown := _changed(_sheet({"offhand": "warden_kite", "weapon": weapon}), _sheet({"weapon": weapon}))
+		for action: String in ["idle", "walk", "sword", "bow", "staff"]:
+			var at := int(said[action]["at"])
+			var away := action == "bow" or (action == "staff" and weapon == "apprentice_staff")
+			assert_eq(shown.has(at), not away, "%s, %s: on the arm or away" % [weapon, action])
 
 
 ## Swung with the arm, it went behind their back in half the run's pictures.

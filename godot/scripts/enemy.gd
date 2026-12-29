@@ -305,7 +305,7 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 				to_target = aim
 			# At bay, the fight is where it stands, not a leash from home.
 			var leash := global_position if at_bay else home
-			if player.dead or (not hunts_wagon() and not _slid_off() and EnemyRoute.gives_up(fighter, leash, global_position, player.global_position)):
+			if player.dead or (not hunts_wagon() and not _slid_off() and not route.bound() and EnemyRoute.gives_up(fighter, leash, global_position, player.global_position)):
 				enter(EnemyState.HOMEWARD)
 			elif route.lets_go(delta):
 				enter(EnemyState.HOMEWARD)

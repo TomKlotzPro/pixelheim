@@ -974,11 +974,11 @@ msgstr "Anneau de grenat"
 
 #: assets/data/catalog.json
 msgid "Glass cannon, loud spells"
-msgstr "Canon de verre, sorts bruyants"
+msgstr "Santé de verre, sorts bruyants"
 
 #: assets/data/catalog.json
 msgid "Glass cannon. Fragile, but Fireball melts anything with a face."
-msgstr "Canon de verre. Fragile, mais sa Boule de feu fait fondre tout ce qui a un visage."
+msgstr "Une santé de verre, mais sa Boule de feu fait fondre tout ce qui a un visage."
 
 #: assets/data/catalog.json
 msgid "Gold Coins"
@@ -14081,6 +14081,10 @@ msgid "Roll just as a blow lands: your next blow hits much harder."
 msgstr "Roulez juste quand le coup tombe : votre prochaine frappe fera bien plus mal."
 
 #: assets/data/hints.json
+msgid "Slide your left thumb to walk."
+msgstr "Faites glisser votre pouce gauche pour marcher."
+
+#: assets/data/hints.json
 msgid "Swing three times in a row: the third blow hits hardest."
 msgstr "Frappez trois fois de suite : le troisième coup est le plus fort."
 
@@ -14115,6 +14119,10 @@ msgstr "Tournez votre téléphone pour plus de place."
 #: assets/data/hints.json
 msgid "Two heavy blows: the second one hits hardest."
 msgstr "Deux coups lourds : le second est le plus fort."
+
+#: assets/data/hints.json
+msgid "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows."
+msgstr "Pour marcher : {key:move_up} {key:move_left} {key:move_down} {key:move_right}, ou les flèches."
 
 #: assets/data/hints.json
 msgid "{skill}: press {slot} to use it."
@@ -21877,12 +21885,8 @@ msgid "A new roof by the river walk, for whoever comes next."
 msgstr "Un nouveau toit le long du chemin de la rivière, pour qui viendra ensuite."
 
 #: assets/data/town.json
-msgid "A night at the inn leaves you rested for a while"
-msgstr "Une nuit à l'auberge vous laisse en forme un bon moment"
-
-#: assets/data/town.json
 msgid "A post house on the square, behind the box: Wren's riders bring the Reach's post in at dawn, five pieces a morning, and Pip keeps a loft of doves under its roof."
-msgstr "Un relais de poste sur la place, derrière la boîte : les cavaliers de Wren apportent le courrier de la Marche à l'aube, cinq plis par matin, et Pip tient un pigeonnier de colombes sous son toit."
+msgstr "Un relais de poste sur la place : les cavaliers de Wren apportent le courrier de la Marche à l'aube, cinq plis par matin, et Pip tient des colombes sous son toit."
 
 #: assets/data/town.json
 msgid "A pot of stew on the coals beside the fire."
@@ -21898,7 +21902,7 @@ msgstr "Un lit rouge sous un baldaquin, une commode à côté."
 
 #: assets/data/town.json
 msgid "A roof over the anvil again. Hilda says the steel sings better indoors."
-msgstr "De nouveau un toit au-dessus de l'enclume. Hilda dit que l'acier chante mieux à l'abri."
+msgstr "L'enclume a de nouveau un toit. À l'abri, l'acier chante mieux, dit Hilda."
 
 #: assets/data/town.json
 msgid "A shelf of bread by the fire, and the pot always on."
@@ -22046,15 +22050,15 @@ msgstr "Poisson tout frais !"
 
 #: assets/data/town.json
 msgid "Halfway along the east road to the old fort: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
-msgstr "À mi-chemin sur la route de l'est vers le vieux fort : une cabane, un banc qui vous remet d'aplomb, une boîte aux lettres et une lampe de braise. Une étape pour vos voyages."
-
-#: assets/data/town.json
-msgid "Halfway down the road to Saltmere: a hut, a bench that mends you, a post box and an ember lamp, a shard of the mountain's warmth that never goes out, glazed in sea glass. A stage to travel to."
-msgstr "À mi-chemin de la route de Saltmere : une cabane, un banc qui vous remet d'aplomb, une boîte aux lettres et une lampe de braise, un éclat de la chaleur de la montagne qui ne s'éteint jamais, sertie de verre de mer. Une étape pour vos voyages."
+msgstr "À mi-chemin du vieux fort, route de l'est : une cabane, un banc qui remet d'aplomb, une boîte aux lettres et une lampe de braise. Une étape de voyage."
 
 #: assets/data/town.json
 msgid "Halfway out to the miners, by the rock on the west road: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
-msgstr "À mi-chemin des mineurs, près du rocher sur la route de l'ouest : une cabane, un banc qui vous remet d'aplomb, une boîte aux lettres et une lampe de braise. Une étape pour vos voyages."
+msgstr "À mi-chemin des mineurs, route de l'ouest : une cabane, un banc qui remet d'aplomb, une boîte aux lettres et une lampe de braise. Une étape de voyage."
+
+#: assets/data/town.json
+msgid "Halfway to Saltmere: a hut, a bench that mends you, a post box, and an ember lamp: a shard of the mountain's warmth that never goes out. A stage to travel to."
+msgstr "À mi-chemin de Saltmere : une cabane, un banc qui remet d'aplomb, une boîte aux lettres et une lampe de braise qui ne s'éteint jamais. Une étape de voyage."
 
 #: assets/data/town.json
 msgid "Hamlet"
@@ -22314,7 +22318,7 @@ msgstr "Sabra l'épicière"
 
 #: assets/data/town.json
 msgid "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane's families."
-msgstr "L'auberge de Sela, avec de vrais lits, et des toits pour les familles de la Grand-Rue et de la ruelle du Foyer."
+msgstr "De vrais lits chez Sela, et un toit pour les familles de deux rues."
 
 #: assets/data/town.json
 msgid "Someone has chosen to live here - bring one settler home"
@@ -22509,8 +22513,8 @@ msgid "Two stalls on the square, and somewhere to haggle."
 msgstr "Deux étals sur la place, et de quoi marchander."
 
 #: assets/data/town.json
-msgid "Under the mountain on the road to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage, warm against the snow. A stage to travel to."
-msgstr "Sous la montagne, sur la route du col : une cabane, un banc qui vous remet d'aplomb, une boîte aux lettres et une lampe de braise avec un lys de givre dans sa cage, bien chaude contre la neige. Une étape pour vos voyages."
+msgid "Under the mountain on the way to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage. A stage to travel to."
+msgstr "Sous la montagne, vers le col : une cabane, un banc qui remet d'aplomb, une boîte aux lettres et une lampe de braise avec un lys de givre dans sa cage. Une étape de voyage."
 
 #: assets/data/town.json
 msgid "Vex's Workshop"
@@ -25681,8 +25685,8 @@ msgid "sell a stack"
 msgstr "vendre le lot"
 
 #: scripts/shop_screen.gd
-msgid "tabs, past the edge"
-msgstr "onglets, passé le bord"
+msgid "tabs, at a row's end"
+msgstr "onglets, en bout de rangée"
 
 #: scripts/shop_sign.gd
 msgid "A house: %dg, at the door"
@@ -26998,7 +27002,7 @@ msgstr "Requis :"
 
 #: scripts/town_hall_screen.gd
 msgid "Once built: %s."
-msgstr "Une fois le chantier fini : %s."
+msgstr "À la clé : %s."
 
 #: scripts/town_hall_screen.gd
 msgid "Pixelheim today: %s (age %d of %d)"

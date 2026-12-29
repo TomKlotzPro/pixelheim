@@ -935,6 +935,8 @@ def facts():
         'order': order,
         'weapon_first': {k: {f: arms.behind(k, f) for f in rig.FACINGS} for k in arms.BLOWS},
         'blow': arms.BLOWS,
+        # in whose own blows the shield is put away: a staff takes both hands (a bow's sheet has none there)
+        'both_hands': {'staff': [i for i in range(rig.COLUMNS) if rig.pose('front', i)['action'] == 'staff']},
         'lantern': {f: [hung(rig.pose(f, i)) for i in range(rig.COLUMNS)] for f in rig.FACINGS},
         'lantern_first': ['side'],
         'pail': {f: [pail.held(rig.pose(f, i)) for i in range(rig.COLUMNS)] for f in rig.FACINGS},

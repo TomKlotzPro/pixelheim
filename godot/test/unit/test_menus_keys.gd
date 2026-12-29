@@ -388,7 +388,7 @@ func test_every_tab_says_how_to_reach_the_others() -> void:
 	var counter := _counter("Buy", "town_smith")
 	for name in counter.tabs:
 		counter.switch(counter.tabs.find(name))
-		assert_has(_says(counter), "tabs, past the edge" if name == "Buy" else "tabs", name)
+		assert_has(_says(counter), "tabs, at a row's end" if name == "Buy" else "tabs", name)
 
 
 ## At Hilda's Salvage: E, E broke two pieces for good. A piece asks first,

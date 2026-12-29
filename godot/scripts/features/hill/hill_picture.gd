@@ -10,8 +10,8 @@ extends TitlePicture
 ## The light by the clock: [minute of the day, hours.png's row], and it turns
 ## from each to the next.
 const CLOCK := [
-	[0, NIGHT], [200, NIGHT], [285, DAWN], [375, DAWN], [540, DAY], [960, DAY],
-	[1095, GOLDEN], [1145, GOLDEN], [1200, DUSK], [1275, NIGHT], [1440, NIGHT],
+	[0, NIGHT], [200, NIGHT], [285, DAWN], [375, DAWN], [540, DAY], [930, DAY],
+	[1055, GOLDEN], [1105, GOLDEN], [1165, DUSK], [1240, NIGHT], [1440, NIGHT],
 ]
 ## How far the evening has fallen at each row (TitlePicture.evening).
 const FALLEN := {GOLDEN: 0.0, DUSK: 1.0, NIGHT: 2.0, DAWN: 0.9, DAY: 0.0}
@@ -19,10 +19,10 @@ const FALLEN := {GOLDEN: 0.0, DUSK: 1.0, NIGHT: 2.0, DAWN: 0.9, DAY: 0.0}
 ## the stars out and gone, and the sun in the glass and gone from it.
 const LIT := Vector2(1120.0, 1200.0)
 const UNLIT := Vector2(345.0, 245.0)
-const STARS_OUT := Vector2(1215.0, 1330.0)
+const STARS_OUT := Vector2(1185.0, 1300.0)
 const STARS_GONE := Vector2(285.0, 190.0)
-const SUN_IN := Vector2(1010.0, 1060.0)
-const SUN_GONE := Vector2(1080.0, 1125.0)
+const SUN_IN := Vector2(970.0, 1020.0)
+const SUN_GONE := Vector2(1040.0, 1085.0)
 const NOON := 720.0
 ## The Frostgate's northern lights (NorthernLights), far off behind the white
 ## mountains: where in the painting they stand, and a ray's inks from its foot

@@ -15,7 +15,7 @@ const SEED := 503
 ## evening, stopping once (Fox).
 const PLACES := {
 	"overworld": [
-		{"meadow": Rect2i(26, 57, 7, 4), "woods": [Vector2i(23, 70), Vector2i(35, 70)], "beds": [Vector2i(27, 61), Vector2i(30, 61)], "edge": [Vector2i(21, 61), Vector2i(26, 61), Vector2i(36, 61)]},
+		{"meadow": Rect2i(26, 57, 7, 4), "woods": [Vector2i(23, 70), Vector2i(45, 70)], "beds": [Vector2i(27, 61), Vector2i(30, 61)], "edge": [Vector2i(21, 61), Vector2i(26, 61), Vector2i(36, 61)]},
 		{"meadow": Rect2i(79, 59, 9, 3), "woods": [Vector2i(77, 70), Vector2i(90, 70)], "beds": [Vector2i(83, 61), Vector2i(86, 61)], "edge": [Vector2i(75, 61), Vector2i(82, 61), Vector2i(91, 61)]},
 	],
 	"deepwood": [

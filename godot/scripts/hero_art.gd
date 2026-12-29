@@ -99,13 +99,17 @@ static func _dress(worn: Dictionary) -> Image:
 	var size: Vector2i = pieces["body"].get_size()
 	var out := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 	var said := FigureArt.table("hero/hero.json")
-	var behind: Dictionary = said["weapon_first"].get(String(wanted.get("weapon", ["weapon_"])[0]).trim_prefix("weapon_"), {})
+	var weapon := String(wanted.get("weapon", ["weapon_"])[0]).trim_prefix("weapon_")
+	var behind: Dictionary = said["weapon_first"].get(weapon, {})
+	var both_hands: Array = said["both_hands"].get(weapon, [])
 	for row in 3:
 		var facing: String = said["facings"][row]
 		for column in size.x / CELL:
 			var order: Array = said["order"][facing]
 			if float(column) in behind.get(facing, []):
 				order = ["weapon"] + order.filter(func(layer: String) -> bool: return layer != "weapon")
+			if float(column) in both_hands:
+				order = order.filter(func(layer: String) -> bool: return layer != "shield")
 			var cell := Rect2i(column * CELL, row * CELL, CELL, CELL)
 			for layer: String in order:
 				if pieces.has(layer):

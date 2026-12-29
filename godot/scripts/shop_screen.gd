@@ -220,7 +220,7 @@ func _set_footer() -> void:
 		var stack := not resting and not rows.is_empty() and rows[selected].has("stack") and selling.stack_count() > 1
 		var acts := "" if resting or rows.is_empty() else "{key:interact}  " + _open_tab().verb() + "      "
 		if tabs[tab] == "Buy" and not rows.is_empty():
-			line = "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose      " + acts + "{key:move_left}/{key:move_right}  tabs, past the edge      Esc  close"
+			line = "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose      " + acts + "{key:move_left}/{key:move_right}  tabs, at a row's end      Esc  close"
 		else:
 			line = ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + acts + ("Z  sell a stack      " if stack else "") + "{key:move_left}/{key:move_right}  tabs      Esc  close"
 	say_keys(Layout.footer_for(reader, line))

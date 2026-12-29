@@ -193,6 +193,10 @@ static func _letter(quest: Dictionary, progression: ProgressionState, settlement
 	row["line"] = String(own["step"])
 	row["pay"] = Quests.pay(quest)
 	_from(row, quest, settlement)
+	# Captain Hale's is taken in by somebody nobody has named yet.
+	if not Text.mid(String(Npcs.by_id(row["who"], settlement.settlers).get("name", ""))) in row["title"]:
+		row["who"] = ""
+		row["from"] = ""
 	return row
 
 

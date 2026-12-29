@@ -292,13 +292,15 @@ func _spot(i: int) -> Vector2:
 
 
 ## Where in the woods `one` is gone from someone standing `from`: away from them,
-## each on a way of its own beside the others'.
+## each on a way of its own beside the others'. By night each lies apart, and
+## goes from its own bed (from the meadow's middle, one ran through the hero).
 func _wood(one: Deer, from: Vector2) -> Vector2:
+	var at_first := one.position if mood in ["lies", "flees"] and _hours == "lies" else _middle()
 	var best := Vector2.ZERO
 	var most := -INF
 	for cell: Vector2i in place["woods"]:
 		var at := Herd.foot(cell)
-		var away := (at - _middle()).normalized().dot((_middle() - from).normalized())
+		var away := (at - at_first).normalized().dot((at_first - from).normalized())
 		if away > most:
 			most = away
 			best = at

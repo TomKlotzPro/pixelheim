@@ -79,7 +79,7 @@
             {"rect": [11, 21, 19, 25]},
             {"rect": [22, 22, 27, 25]}
           ],
-          "perk": "A night at the inn leaves you rested for a while",
+          "perk": "a night at the inn leaves you rested for a while",
           "perkValues": {"rested": true}
         }
       ]
@@ -601,7 +601,7 @@
         "id": "waystation_saltmere",
         "route": "saltmere",
         "name": "Raise the Saltmere waystation",
-        "blurb": "Halfway down the road to Saltmere: a hut, a bench that mends you, a post box and an ember lamp, a shard of the mountain's warmth that never goes out, glazed in sea glass. A stage to travel to.",
+        "blurb": "Halfway to Saltmere: a hut, a bench that mends you, a post box, and an ember lamp: a shard of the mountain's warmth that never goes out. A stage to travel to.",
         "cost": {"gold": 150, "items": {"sea_glass": 3, "ember_shard": 1}},
         "line": "The Saltmere road wants more post carried first",
         "built": "The Saltmere waystation stands halfway down the road, its ember lamp glazed in sea glass: its light carries a cell further. Bram says he chose the bench."
@@ -628,7 +628,7 @@
         "id": "waystation_frostgate",
         "route": "frostgate",
         "name": "Raise the Frostgate waystation",
-        "blurb": "Under the mountain on the road to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage, warm against the snow. A stage to travel to.",
+        "blurb": "Under the mountain on the way to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage. A stage to travel to.",
         "cost": {"gold": 450, "items": {"frost_lily": 2, "ember_shard": 2}},
         "line": "The Frostgate road wants more post carried first",
         "built": "The Frostgate waystation stands under the mountain, a frost lily in its ember lamp: the land round it heals twice as fast. Gunnar says the horses won't leave it."
