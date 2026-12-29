@@ -180,7 +180,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 ## The title and the loading picture
 
 - The title is a painting in layers (`TitlePicture`), and the loading picture is its first second. Repaint in this order: `tools/title/title.py`, `tools/title/pack.py`, `tools/splash.py` (`test_loading`).
-- The same painting opens from a place, the courier's hill (`features/hill/`): `HillPicture` tells it the clock, the village's age, the lighthouse, the dragon, a festival's lanterns and the weather (`HillWeather`: rain, storm, rainbow; `overcast` greys every colour). The last row of `hours.png` (day) and `valley_0.png` to `valley_3.png` are for it alone, so a repaint is looked at from there too: `--map overworld --at 65,61 --walk u --hour 11:00 --keys e`.
+- The same painting opens from a place, the courier's hill (`features/hill/`): `HillPicture` tells it the clock, the village's age, the lighthouse, the dragon, a festival's lanterns and the weather (`HillWeather`; `overcast` greys the colours). The last row of `hours.png` (day) and `valley_0.png` to `valley_3.png` are for it alone, so a repaint is looked at from there too: `--map overworld --at 65,61 --walk u --hour 11:00 --keys e`.
 - **No world stands behind the title**: `world.map`, `world.view` and `world.hud` are null there. The hero to show is `GameState.hero_in_hand()`, their pack `pack_in_hand()`: under New Game's opening the sections hold a stand-in.
 - The web page's own words while it loads are `WORDS` in `splash.py`, English and French, written into `web/shell.html`, which stays under 200 KB (`test_splash.py`).
 - A wait longer than a door's fade shows `Loading.touch`; a world started over is built under `Loading.cover`.
