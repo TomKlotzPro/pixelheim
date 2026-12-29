@@ -1083,9 +1083,6 @@ class Gunner(Pirate):
         p.hand, p.turn = {FRONT: ((-.75, .8), 12), SIDE: ((.3, .22), 14), BACK: ((.7, .3), 30)}[f]
         p.turn += (0, 4, 8, 4)[i]
 
-    def soles(self, f, s):
-        Foe.soles(self, f, s)
-
     def sewn(self, part, m, s):
         """His coat, by its brass."""
         for x in (-5, -1, 3):
@@ -1242,7 +1239,7 @@ class Captain(Pirate):
             p.hand, p.off = (.72, -.02), (.8, -.04)
         else:
             k = 1 if f == FRONT else -1
-            p.feet, p.knees = ((-1.6 * k, k), (4.4 * k, 1.6 * k)), ((-5 * k, -5.6), (5.6 * k, -3.2))
+            p.feet, p.knees = (((self.stance + 1.6) * k, 0), (3.6 * k, 1.6 * k)), ((-7.6 * k, -2.6), (6.4 * k, -3))
             p.hand, p.off = (-.02 * k, .1), (.12 * k, .1)
 
     def head(self, f, p, x, y):
@@ -2464,8 +2461,8 @@ class Troll(Foe):
             b = (0, .6, 1, .5)[i]
             return dict(hip=(0, -7 - .4 * b, 0), puff=b, lean=.9 - .03 * b, nod=.02 * b, face='shut' if i in (0, 3) else '', feet=((12, 0), (12, 0)), hands=((13, 4, 14), (13, 4, -14)),
                         lost={FRONT: ((-12, 3, 14), (-.7, 0, .7)), SIDE: ((-10, 3, -10), (-.98, 0, -.1)), BACK: ((-9, 3, 9), (-.7, 0, .7))}[f])
-        if anim == 'lie':  # face down on his arms, whatever grows on him uppermost
-            return dict(hip=(-3, -7.4, 0), puff=1.2 * i, lean=1.24, nod=-.15, face='shut', feet=((3, 0), (3, 0)), hands=((17, 3, 5), (16, 3, -6)),
+        if anim == 'lie':  # his chin on the ground between his hands, whatever grows on him uppermost
+            return dict(hip=(-3, -7.4, 0), puff=1.2 * i, lean=1.24, nod=-.15, face='shut', feet=((3, 0), (3, 0)), hands=((12, 3, 9), (12, 3, -10)),
                         lost=((-6, 3, 18), (-.9, 0, .42)) if f != SIDE else ((-2, 3, 17), (-.98, 0, .1)))
         away = f == BACK
         if anim == 'windup':
@@ -2490,8 +2487,9 @@ class Troll(Foe):
 
     def frame(self, f, anim, i):
         f = SIDE if anim == 'death' and i > 1 else f
-        clay = Clay(self.cell, self.cell, (self.cell // 2, self.ground - 1), {FRONT: np.pi / 2 - .2, SIDE: 0, BACK: -np.pi / 2 - .2}[f])
-        troll(clay, f, **self.pose(f, anim, i))
+        curls = anim == 'lie' and f == SIDE  # its face to us: from the side it was the heap it leaves
+        clay = Clay(self.cell, self.cell, (self.cell // 2, self.ground - 1), {FRONT: np.pi / 2 - .2, SIDE: .75 * curls, BACK: -np.pi / 2 - .2}[f])
+        troll(clay, FRONT if curls else f, **self.pose(f, anim, i))
         cel = clay.paint()
         if anim == 'attack' and i < 2:
             swoosh(self, cel, f, i, {SIDE: (3, 24, 33.6, (140, -20), (60, -28)), FRONT: (0, 24, 25.4, (120, 262), (200, 266)), BACK: (0, 24, 35.6, (15, 80), (40, 85))}[f])
