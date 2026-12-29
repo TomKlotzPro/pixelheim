@@ -23,13 +23,25 @@ const LUMP := "troll"
 ## They drift through a camp as through all else, by the world's dice.
 const SPIRITS: Array[String] = ["ghost", "shade"]
 ## The sides of a fire one sits or lies on, best first: beside it, before it
-## at a corner, behind it; straight before it only with no other left (its
-## back hides the flame).
-const SIDES: Array[Vector2] = [Vector2(-1, 0.1), Vector2(1, 0.1), Vector2(-0.8, 0.6), Vector2(0.8, 0.6), Vector2(-0.8, -0.6), Vector2(0.8, -0.6), Vector2(0, -0.85), Vector2(0, 1)]
-## Half a fire's ring and the gap one leaves before it, in pixels.
+## at a corner, behind it at one. Never straight behind it, in its smoke, nor
+## straight before it, its back hiding the flame.
+const SIDES: Array[Vector2] = [Vector2(-1, 0.1), Vector2(1, 0.1), Vector2(-0.8, 0.6), Vector2(0.8, 0.6), Vector2(-0.8, -0.6), Vector2(0.8, -0.6)]
+## Half a fire's ring and the gap one leaves before it, in pixels; how near it
+## one stays at all, and how far off it the longest lies (an orc's axe before
+## it).
 const HEARTH := 12.0
-## How near two of them ever stay.
+const NEAREST := 20.0
+const FURTHEST := 34.0
+## How near two of them ever stay (a cell in a camp with fewer than NARROW to
+## live on), how near one may lie over another, and the gap left between two
+## side by side.
 const APART := 1.5 * MapView.TILE
+const NARROW := 10
+const OVER := 1.4 * MapView.TILE
+const GAP := 4.0
+## What a tent hides of who stands behind it or against its side: this far
+## from its middle, and this far up.
+const HIDES := Vector2(2.2, 2.5) * MapView.TILE
 ## The seconds of a stay, from and to: seated, one look of the watch's, one
 ## stop, one drift; and on one's feet before sitting down again.
 const STAYS := {SITS: Vector2(10, 20), WATCHES: Vector2(3, 7), GOES: Vector2(5, 9), DRIFTS: Vector2(7, 14)}
@@ -39,7 +51,7 @@ const POST := Vector2(2, 3.7)
 ## How far off a road still draws the watch's eye, in cells, and how near one
 ## stops by what it looks at (the tent's middle is between its two cells).
 const SEES := 7
-const NEAR := {"tent": 2.4}
+const NEAR := {"tent": 2.8, "fire": 2.6, "log": 2.2, "bed": 2.2}
 
 var foe: Enemy
 var part := ""
@@ -50,6 +62,8 @@ var dice := RandomNumberGenerator.new()
 var spot := Vector2.INF
 var look := Vector2.DOWN
 var walking := false
+## How it is drawn there (`size`).
+var drawn := Vector2.ZERO
 ## The seconds left of what it does, and how often it looks elsewhere before
 ## it moves on.
 var left := 0.0
@@ -77,8 +91,8 @@ static func of(map: MapData, pieces: Dictionary, spawn: Dictionary) -> Dictionar
 		for y in range(-reach, reach + 1):
 			for x in range(-reach, reach + 1):
 				var at := (camp["home"] as Vector2) + Vector2(x, y) * MapView.TILE
-				# Not where its tent stands up over them.
-				if Packs.cell_of(at) - tent not in CampsLayer.RISE and stands(map, camp["home"], at):
+				var off := at - (camp["tent"] as Vector2)
+				if not (absf(off.x) < HIDES.x and off.y < 1.0 and off.y > -HIDES.y) and stands(map, camp["home"], at):
 					cells.append(at)
 		camp["cells"] = cells
 		camp["way"] = _way_in(map, Packs.cell_of(camp["fire"]))
@@ -116,22 +130,24 @@ static func _way_in(map: MapData, hearth: Vector2i) -> Vector2:
 	return Vector2(open).normalized()
 
 
-## Where one `wide` pixels wide may stay at `camp` for `does` (a part, or
-## SLEEPS), best first, and what it looks at there: [at, look] each.
-static func places(map: MapData, camp: Dictionary, does: String, wide: float) -> Array[Array]:
+## Where one whose front reaches `front` pixels from its middle may stay at
+## `camp` for `does` (a part, or SLEEPS), best first, and what it looks at
+## there: [at, look] each.
+static func places(map: MapData, camp: Dictionary, does: String, front: float) -> Array[Array]:
 	var out: Array[Array] = []
 	var fire: Vector2 = camp["fire"]
+	var clear := minf(HEARTH + front, FURTHEST)
 	match does:
 		SITS, SLEEPS:
 			for side in SIDES:
-				var at := (fire + side * (HEARTH + wide / 2.0 + (4.0 if does == SLEEPS else 0.0))).round()
+				var at := (fire + side * clear).round()
 				if stands(map, camp["home"], at):
 					out.append([at, fire - at])
 			if out.is_empty() or does == SLEEPS:
 				var near: Array[Vector2] = (camp["cells"] as Array[Vector2]).duplicate()
 				near.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.distance_squared_to(fire) < b.distance_squared_to(fire))
 				for at in near:
-					if at.distance_to(fire) > HEARTH + wide / 2.0:
+					if at.distance_to(fire) > (clear if out else NEAREST):
 						out.append([at, fire - at])
 		WATCHES:
 			var posts: Array[Vector2] = (camp["cells"] as Array[Vector2]).filter(func(at: Vector2) -> bool: return at.distance_to(fire) >= POST.x * MapView.TILE and at.distance_to(fire) <= POST.y * MapView.TILE)
@@ -143,25 +159,42 @@ static func places(map: MapData, camp: Dictionary, does: String, wide: float) ->
 			for thing: String in ["log", "tent", "bed", "fire"]:
 				for at: Vector2 in camp["cells"]:
 					var to := (camp.get(thing, fire) as Vector2) - at
-					if to.length() < NEAR.get(thing, 1.8) * MapView.TILE and at.distance_to(fire) > HEARTH + wide / 2.0:
+					if to.length() < (NEAR[thing] as float) * MapView.TILE and at.distance_to(fire) > clear:
 						out.append([at, to])
 		_:
 			for at: Vector2 in camp["cells"]:
-				if at.distance_to(fire) > HEARTH + wide / 2.0:
+				if at.distance_to(fire) > clear:
 					out.append([at, fire - at])
 	return out
 
 
-## How wide `who` is drawn, about.
-static func wide(who: Enemy) -> float:
-	return maxf(20.0, FigureArt.width(who.art) + 4.0)
+## How `frames` draw one `how` ("sit", "lie", or on its feet where they have no
+## such picture), going right: how far its front reaches from its middle, and
+## how wide it is.
+static func size(frames: SpriteFrames, how: String) -> Vector2:
+	var picture := frames.get_frame_texture(Figures.pick(frames, how if frames.has_animation(how + "_right") else "idle", "right"), 0)
+	var ink := Ink.used(picture)
+	return Vector2(ink.end.x - picture.get_width() / 2.0, ink.size.x)
+
+
+## Whether two drawn `wide` and `other` across may stay `off` from each other
+## at `camp`: apart, and neither over the other's end.
+static func clear_of(camp: Dictionary, off: Vector2, wide: float, other: float) -> bool:
+	if (camp["cells"] as Array).size() < NARROW:
+		return off.length() >= MapView.TILE
+	return off.length() >= APART and (absf(off.x) >= (wide + other) / 2.0 + GAP or absf(off.y) >= OVER)
+
+
+## Whether `who` is folk (they sit and keep watch), not a beast.
+static func folk(who: Enemy) -> bool:
+	return String(who.art["sheet"]).begins_with("foes/") and who.fighter["id"] != LUMP
 
 
 ## `pack` at its places on `day`, as if it had been there all along: its parts
 ## by its order, each where it stays, looking the right way. Made where nobody
 ## sees it: as the pack comes, and as it lies down or gets up by the hour.
 static func settle(pack: Array, camp: Dictionary, day: int) -> void:
-	var parts := {true: FOLK.duplicate(), false: BEASTS.duplicate()}
+	var come := {true: 0, false: 0}
 	var lives: Array[CampLife] = []
 	for i in pack.size():
 		var who: Enemy = pack[i]
@@ -171,20 +204,27 @@ static func settle(pack: Array, camp: Dictionary, day: int) -> void:
 		var one := CampLife.new()
 		one.foe = who
 		one.camp = camp
-		one.part = (parts[String(who.art["sheet"]).begins_with("foes/") and who.fighter["id"] != LUMP] as Array).pop_front()
+		var parts := FOLK if folk(who) else BEASTS
+		one.part = parts[mini(come[folk(who)], parts.size() - 1)]
+		come[folk(who)] += 1
 		one.dice.seed = hash([who.spawn_id, day, i])
 		who.peace.camp = one
 		lives.append(one)
 	for one in lives:
-		if one._pick():
-			one.foe.position = one.spot
-			one.foe.reset_physics_interpolation()
-		else:
-			one.spot = one.foe.position
+		var placed := one._pick()
+		if not placed and one.part == SITS:
+			# No seat left by the fire.
+			one.part = GOES if folk(one.foe) else DRIFTS
+			placed = one._pick()
+		if not placed:
+			one._squeeze()
+		one.foe.position = one.spot
+		one.foe.reset_physics_interpolation()
 		one.stay()
 		one.left *= one.dice.randf()
 		var frames := one.foe.sprite.sprite_frames
 		one.foe.play(one.foe.peace.pose)
+		one.foe.drawing.lain()
 		one.foe.sprite.frame = one.dice.randi() % frames.get_frame_count(one.foe.sprite.animation)
 
 
@@ -209,7 +249,7 @@ func back() -> void:
 func stay() -> void:
 	walking = false
 	foe.face(look)
-	foe.peace.take(("lie" if foe.peace.asleep else "sit") if part == SITS or foe.peace.asleep else "idle")
+	foe.peace.take("lie" if foe.peace.asleep else "sit" if part == SITS else "idle")
 	left = _seconds(STAYS[part])
 	looks = 0 if part == SITS else dice.randi_range(3, 6) if part == WATCHES else dice.randi_range(0, 2)
 	if _host != null and is_instance_valid(_host) and _host.peace.camp != null and not _host.peace.camp.walking and not _host.hunting:
@@ -253,7 +293,11 @@ func _pick() -> bool:
 	var others := _others()
 	var does := SLEEPS if foe.peace.asleep else part
 	var from := spot
-	var open := places(foe.world.map, camp, does, wide(foe)).filter(func(place: Array) -> bool: return (place[0] as Vector2).distance_to(from) > 1.0 and _clear(place[0], others))
+	drawn = size(foe.sprite.sprite_frames, "lie" if foe.peace.asleep else "sit" if part == SITS else "idle")
+	if not foe.peace.asleep:
+		# On its feet or seated, what it holds may be over another.
+		drawn.y = minf(drawn.y, FigureArt.width(foe.art) + GAP)
+	var open := places(foe.world.map, camp, does, drawn.x).filter(func(place: Array) -> bool: return (place[0] as Vector2).distance_to(from) > 1.0 and _clear(place[0], others))
 	if open.is_empty():
 		return false
 	# The best few: a watch keeps to the side one comes from, a seat beside the
@@ -284,11 +328,35 @@ func _others() -> Array[Enemy]:
 
 func _clear(at: Vector2, others: Array[Enemy]) -> bool:
 	return others.all(func(other: Enemy) -> bool:
-		var theirs := other.peace.camp.spot if other.peace.camp != null else other.global_position
-		return theirs == Vector2.INF or at.distance_to(theirs) >= maxf(APART, (wide(foe) + wide(other)) / 2.0))
+		if other.peace.camp == null:
+			return clear_of(camp, at - other.global_position, drawn.y, FigureArt.width(other.art))
+		return other.peace.camp.spot == Vector2.INF or clear_of(camp, at - other.peace.camp.spot, drawn.y, other.peace.camp.drawn.y))
 
 
-## Somewhere else to look: to one side, or a beast at the nearest of its pack.
+## Its first place in a camp too narrow for it: as far from the others as may
+## be, or where it came.
+func _squeeze() -> void:
+	var others := _others()
+	var fire: Vector2 = camp["fire"]
+	spot = foe.position
+	for at: Vector2 in camp["cells"]:
+		if at.distance_to(fire) > NEAREST and _room(at, others) > _room(spot, others):
+			spot = at
+	look = fire - spot
+
+
+## How far `at` is from the nearest of `others`.
+func _room(at: Vector2, others: Array[Enemy]) -> float:
+	var room := INF
+	for other in others:
+		var life := other.peace.camp
+		if life == null or life.spot != Vector2.INF:
+			room = minf(room, at.distance_to(other.global_position if life == null else life.spot))
+	return room
+
+
+## Somewhere else to look: another way it has before it, or a beast at the
+## nearest of its pack.
 func _aside() -> Vector2:
 	if part == DRIFTS:
 		var near: Enemy = null
@@ -297,7 +365,8 @@ func _aside() -> Vector2:
 				near = other
 		if near != null:
 			return near.global_position - foe.global_position
-	return look.orthogonal() * (1.0 if dice.randf() < 0.5 else -1.0)
+	var ways := [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT].filter(func(way: Vector2) -> bool: return Gait.dir_of(way) != foe.facing and way.dot(look.normalized()) > -0.3)
+	return ways[dice.randi() % ways.size()]
 
 
 func _seconds(from_to: Vector2) -> float:
