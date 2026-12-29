@@ -190,3 +190,19 @@ func test_it_stands_on_open_ground_and_closes_no_way() -> void:
 		assert_true(Hamlet.fits(map, one, kept, stood), "%s" % cell)
 		stood.append(cell)
 	assert_true(map.is_walkable(Hill.POST + Vector2i.DOWN), "one looks out from before it")
+
+
+## The weather over it is the world's: a shower takes the stars and the far
+## lights, a storm's dark lights the lamps by day, and the rainbow comes once
+## a shower has gone, by day only.
+func test_the_weather_is_the_worlds() -> void:
+	GameState.progression.prologue = Prologue.DONE
+	for want: Array in [[4, "09:15", "rain"], [4, "11:40", "rainbow"], [9, "10:50", "storm"], [17, "22:00", "rain"], [18, "04:55", "home"], [4, "13:30", "home"]]:
+		var picture := HillPicture.new()
+		picture.steps = float(want[0]) * DayNight.DAY_CYCLE_STEPS + fposmod(Cutscene.steps_at(want[1]), DayNight.DAY_CYCLE_STEPS)
+		add_child_autofree(picture)
+		assert_eq(picture.says().get_slice(" ", picture.says().get_slice_count(" ") - 1), want[2], "day %d, %s" % [want[0], want[1]])
+		if want[2] == "storm":
+			assert_gt(picture.lit(), 0, "its lamps are lit")
+		if want[1] == "22:00":
+			assert_false(picture._out({"turn": 0.5}), "no star through the rain")
