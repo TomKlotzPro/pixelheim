@@ -273,6 +273,7 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		if hidden and members.any(func(member: Node) -> bool: return member.peace.asleep != asleep):
 			for member: Node in members:
 				member.peace.set_asleep(asleep)
+			_settle(spawn, members)
 	return made
 
 
@@ -476,6 +477,30 @@ func wake_pack(spawn_id: String) -> void:
 			member.peace.set_asleep(false)
 
 
+## One at its camp has seen the hero, or was struck: the others about it get up
+## and come as well, a breath apart. They stood on one spot and saw them
+## together, before each had a place of its own (CampLife).
+func call_pack(caller: Enemy) -> void:
+	var breath := 0.0
+	for mate: Enemy in _standing().get(caller.spawn_id, []):
+		if mate != caller and mate.state == EnemyState.IDLE and mate.peace.camp != null and mate.peace.comes_in == INF:
+			breath += EnemyPeace.BREATH
+			mate.peace.comes_in = breath
+			mate.peace.take("idle")
+
+
+## `pack` at its places in its camp (CampLife.settle). One that comes by night,
+## has a post, or follows someone with a name of their own (sent there by an
+## answer, the week's legend, a grudge) stands as ever, and one under the
+## ground has no camp.
+func _settle(spawn: Dictionary, pack: Array) -> void:
+	if world.view == null or world.view.data != world.map or spawn.has("post") or Packs.of_the_night(spawn) or not Choices.guest(spawn, GameState.progression).is_empty():
+		return
+	if pack.any(func(foe: Enemy) -> bool: return foe.fighter.has("legend") or foe.fighter.has("grudge")):
+		return
+	CampLife.settle(pack, CampLife.of(world.map, world.view.camps, spawn, world.view.field), Gathering.day_of(GameState.world.steps))
+
+
 ## The packs standing on the map, in the spawns' order, as the harness
 ## reports them (PIX-252): each by its leader's kind, ":asleep" when it
 ## sleeps; only those of `region` when one is given.
@@ -504,6 +529,7 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 	# The week's legend leads its pack (PIX-641, Legends), second to the one
 	# that keeps the hero's gold if that is this pack too.
 	var legend_at := 0 if GameState.spoils.grudge_at(spawn["id"]).is_empty() else 1
+	var pack: Array[Enemy] = []
 	for i in cells.size():
 		# The pack's leader is the spawn's kind; the rest the region's mix (PIX-191).
 		var kind := Bestiary.pack_species(spawn, region, i, cells[i])
@@ -556,6 +582,8 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 			enemy.facing = spawn["post"]
 		if asleep:
 			enemy.peace.set_asleep(true)
+		pack.append(enemy)
+	_settle(spawn, pack)
 	pack_alive[spawn["id"]] = cells.size()
 
 

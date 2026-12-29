@@ -30,6 +30,13 @@ lamps-dark | --map town --at 40,13 --hour 20:30 | lamplight=posts ([1-9]\d*)/\1 
 # and a second wolf pack and the walking dead out among them.
 field-day | --map overworld --at 67,46 | map=overworld cell=\(67, 46\) packs=slime,goblin,wolf | field
 field-night | --map overworld --at 67,46 night | map=overworld cell=\(67, 46\) packs=slime,goblin:asleep,wolf,wolf,skeleton | field night
+# The goblins at that camp (CampLife), from seven cells off: one by the fire
+# looking into it, one on watch with its back to it, one from the log to the
+# tent; after dark all three lie round it. The watch sees a hero come and the
+# two behind it, out of its sight till then, are up and at them as well.
+camp-day | --map overworld --at 74,44 --level 3 --day 3 --hour 11:00 --wait 20 | camp=forest_2 goblin s[a-z]+ 8\d,4\d \w+, goblin watches 8\d,4\d \w+, goblin [rw][a-z]+ 8\d,4\d \w+ | field
+camp-night | --map overworld --at 74,44 --level 3 --day 3 --hour 23:30 | camp=forest_2 goblin sleeps 8\d,4\d \w+, goblin sleeps 8\d,4\d \w+, goblin sleeps 8\d,4\d \w+ | field night
+camp-comes | --map overworld --at 79,43 --zoom play --level 3 --day 3 --hour 11:00 --walk r --wait 1.2 | cell=\(80, 43\) camp=forest_2 goblin [ac][a-z]+ 8\d,4\d \w+, goblin [ac][a-z]+ 8\d,4\d \w+, goblin [ac][a-z]+ 8\d,4\d \w+ | field combat
 # The field's decor (PIX-304: from One Land, v0.219, no map grew any): the
 # Deepwood's forest, Pixelheim's woods and its fields of wheat (some 360
 # with the wheat, at every age; 230 without), and the Deepwood drawn beside
