@@ -24,25 +24,30 @@ const VENTURES := 84.0
 const TROTS := 14.0
 ## Where each stands round the herd's middle, in pixels, as DeerGrounds.HERD
 ## counts them: the one on watch out in front, the stag behind and apart.
-const STAND: Array[Vector2] = [Vector2(-32, 4), Vector2(34, -10), Vector2(6, 12), Vector2(26, 20), Vector2(-8, -14)]
+const STAND: Array[Vector2] = [Vector2(-42, 5), Vector2(38, -9), Vector2(10, 13), Vector2(34, 22), Vector2(-2, -15)]
 ## Two feed no nearer one another than this.
 const ROOM := Vector2(24, 9)
 ## Their pace as they feed, and leaving for the woods with nobody after them, or
 ## with Reduce motion.
 const PACE := 11.0
 const LEAVES := 20.0
-const HURRIES := 46.0
+const HURRIES := 32.0
 ## Seconds between two moves of one that feeds, and between two watches.
 const FEEDS := Vector2(4.0, 12.0)
 const WATCHES := Vector2(7.0, 13.0)
 ## How far apart they set off, in seconds, and how much later still the fawn does.
 const FOLLOWS := 0.16
 const FAWN_LAGS := 0.3
+## By night their coats sink into the dark more than a figure's do: they are to be
+## found, not shown.
+const BY_NIGHT := Color(0.66, 0.7, 0.86)
+const DARKENS := 4.0
 ## How near the hero hears their hooves, in pixels, and how softly.
 const EARSHOT := 190.0
 const SOFT_DB := -8.0
 
-## "feeds", "looks", "trusts", "flees", "lies" or "gone" (nobody to be seen).
+## "feeds", "looks", "trusts", "flees", "lies", "leaves" (the hour is over) or
+## "gone" (nobody to be seen).
 var mood := "gone"
 var deer: Array[Deer] = []
 ## Told each second by the feature; null until then, and past a map's line.
@@ -80,6 +85,7 @@ func set_out(steps: float) -> void:
 		if _hours == "" or (_hours == "lies" and i >= _beds().size()):
 			continue
 		deer[i].position = _spot(i)
+		deer[i].modulate = _coat()
 		deer[i].show()
 		deer[i].reset_physics_interpolation()
 	_take_up()
@@ -98,14 +104,15 @@ func keep_hours(steps: float) -> void:
 		var one := deer[i]
 		var stays := now == "feeds" or (now == "lies" and i < _beds().size())
 		if stays and not one.visible:
-			one.position = _wood(i, _middle())
+			one.position = _wood(one, _middle())
 			one.show()
 			one.reset_physics_interpolation()
 		if one.visible:
-			one.walk(_spot(i) if stays else _wood(i, _middle()), LEAVES, ("sleep" if now == "lies" else "graze") if stays else "gone")
-	mood = "gone" if now == "" else now
+			create_tween().tween_property(one, "modulate", _coat(), DARKENS)
+			one.walk(_spot(i) if stays else _wood(one, _middle()), LEAVES, ("sleep" if now == "lies" else "graze") if stays else "gone")
+	mood = "leaves" if now == "" else now
 	if now == "feeds":
-		_soon.append([_wood(0, _middle()).distance_to(_middle()) / LEAVES, _take_up])
+		_soon.append([_wood(watch, _middle()).distance_to(_middle()) / LEAVES, _take_up])
 
 
 ## This turn's place and throws.
@@ -133,16 +140,24 @@ func _feed() -> void:
 	_soon.clear()
 	for one in deer:
 		_soon.append([_dice.randf_range(0.3, 1.6), one.stand.bind("idle" if one == watch else "graze")])
+	_drift()
+
+
+func _drift() -> void:
+	for one in deer:
 		_soon.append([_dice.randf_range(FEEDS.x, FEEDS.y), _step.bind(one)])
 	_soon.append([_dice.randf_range(WATCHES.x, WATCHES.y), _change_watch])
 
 
-## A few steps on, the way the herd drifts, where there is grass and room.
+## A few steps on, where there is grass and room; to its place for one a hero
+## stopped on its way out of the wood.
 func _step(one: Deer) -> void:
 	_soon.append([_dice.randf_range(FEEDS.x, FEEDS.y), _step.bind(one)])
 	if one == watch or one.doing != "graze":
 		return
 	var to := one.position + Vector2(_dice.randf_range(-22.0, 22.0), _dice.randf_range(-7.0, 7.0))
+	if not _on_grass(one.position):
+		to = _spot(deer.find(one))
 	if _on_grass(to) and deer.all(func(other: Deer) -> bool: return other == one or absf(other.position.x - to.x) > ROOM.x or absf(other.position.y - to.y) > ROOM.y):
 		one.walk(to, PACE * (0.75 if one.kind == "fawn" else 1.0))
 
@@ -165,22 +180,23 @@ func _physics_process(delta: float) -> void:
 		if one[0] <= 0.0:
 			_soon.erase(one)
 			(one[1] as Callable).call()
+	if deer.all(func(one: Deer) -> bool: return not one.visible):
+		mood = "gone"
+		SeenThrough.runs = null
+		return
 	var hero := world.player
 	if mood == "flees" or hero == null:
-		if deer.all(func(one: Deer) -> bool: return not one.visible):
-			mood = "gone"
-			SeenThrough.runs = null
 		return
 	_still = _still + delta if hero.global_position == _was else 0.0
 	_was = hero.global_position
 	var near := _nearest(hero)
 	if (near < SHY and (mood != "trusts" or _still == 0.0)) or (near < STARTLES and (hero.dodging or hero.attacking or hero.casting)):
 		_flee(hero.global_position - _shift())
-	elif mood == "lies":
+	elif mood in ["lies", "leaves"]:
 		return
 	elif near < SEES and (mood == "feeds" or (mood == "trusts" and _still == 0.0)):
 		_look(hero)
-	elif mood == "looks" and near > SEES + LETS_BE:
+	elif mood in ["looks", "trusts"] and near > SEES + LETS_BE:
 		_feed()
 	elif mood == "looks" and _still > PATIENCE:
 		_trust(hero)
@@ -205,6 +221,7 @@ func _trust(hero: Player) -> void:
 			_soon.append([0.4 + i * 0.7, deer[i].stand.bind("graze")])
 	var young := deer.filter(func(one: Deer) -> bool: return one.kind == "fawn")
 	if young.is_empty() or _met:
+		_soon.append([3.0, _drift])
 		return
 	_met = true
 	var fawn: Deer = young[0]
@@ -224,18 +241,23 @@ func _trust(hero: Player) -> void:
 	_soon.append([at + 1.1, func() -> void: fawn.look(mother.global_position)])
 	_soon.append([at + 1.7, func() -> void: fawn.walk(home, HURRIES) if GameState.settings.reduce_motion else fawn.bound(home, "graze")])
 	_soon.append([at + 3.4, mother.stand.bind("graze")])
+	_soon.append([at + 4.0, _drift])
 
 
-## Off to the woods, the nearest to who comes first, the fawn last.
+## Off to the woods: the nearest to who comes, then those ahead, so that none
+## runs another down, the fawn last.
 func _flee(from: Vector2) -> void:
 	mood = "flees"
 	_soon.clear()
 	var first := deer.filter(func(one: Deer) -> bool: return one.visible)
-	first.sort_custom(func(a: Deer, b: Deer) -> bool: return a.position.distance_to(from) + (900.0 if a.kind == "fawn" else 0.0) < b.position.distance_to(from) + (900.0 if b.kind == "fawn" else 0.0))
+	var near: Deer = first.reduce(func(a: Deer, b: Deer) -> Deer: return a if a.position.distance_to(from) <= b.position.distance_to(from) else b)
+	var way := (_wood(near, from) - near.position).normalized()
+	var turn := func(one: Deer) -> float: return 1e5 if one.kind == "fawn" else -1e5 if one == near else -one.position.dot(way)
+	first.sort_custom(func(a: Deer, b: Deer) -> bool: return turn.call(a) < turn.call(b))
 	var calm := GameState.settings.reduce_motion
 	for i in first.size():
 		var one: Deer = first[i]
-		var to := _wood(i, from)
+		var to := _wood(one, from)
 		var late := i * FOLLOWS + (_dice.randf() * 0.08 if i > 0 else 0.0) + (FAWN_LAGS if one.kind == "fawn" else 0.0)
 		if i > 0:
 			_soon.append([late * 0.4, one.look.bind(from + _shift())])
@@ -254,14 +276,18 @@ func _middle() -> Vector2:
 	return Vector2((place["meadow"] as Rect2i).get_center() * MapView.TILE)
 
 
+func _coat() -> Color:
+	return BY_NIGHT if _hours == "lies" else Color.WHITE
+
+
 ## Where the `i`-th of them is at this hour.
 func _spot(i: int) -> Vector2:
 	return Herd.foot(_beds()[i]) if _hours == "lies" else _middle() + STAND[i]
 
 
-## Where in the woods the `i`-th is gone from someone standing `from`: away from
-## them, each a little apart.
-func _wood(i: int, from: Vector2) -> Vector2:
+## Where in the woods `one` is gone from someone standing `from`: away from them,
+## each on a way of its own beside the others'.
+func _wood(one: Deer, from: Vector2) -> Vector2:
 	var best := Vector2.ZERO
 	var most := -INF
 	for cell: Vector2i in place["woods"]:
@@ -270,7 +296,7 @@ func _wood(i: int, from: Vector2) -> Vector2:
 		if away > most:
 			most = away
 			best = at
-	return best + Vector2(i * 13 - 26, i % 2 * 7)
+	return best + STAND[deer.find(one)]
 
 
 func _on_grass(at: Vector2) -> bool:

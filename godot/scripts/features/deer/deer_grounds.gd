@@ -15,10 +15,10 @@ const SEED := 503
 const PLACES := {
 	"overworld": [
 		{"meadow": Rect2i(26, 57, 7, 4), "woods": [Vector2i(23, 70), Vector2i(35, 70)], "beds": [Vector2i(27, 61), Vector2i(30, 61)]},
-		{"meadow": Rect2i(80, 58, 9, 3), "woods": [Vector2i(77, 70), Vector2i(91, 70)], "beds": [Vector2i(83, 61), Vector2i(86, 61)]},
+		{"meadow": Rect2i(79, 59, 9, 3), "woods": [Vector2i(77, 70), Vector2i(90, 70)], "beds": [Vector2i(83, 61), Vector2i(86, 61)]},
 	],
 	"deepwood": [
-		{"meadow": Rect2i(32, 26, 7, 4), "woods": [Vector2i(54, 28), Vector2i(12, 28), Vector2i(52, 12)], "beds": [Vector2i(41, 28), Vector2i(43, 22)]},
+		{"meadow": Rect2i(32, 26, 7, 4), "woods": [Vector2i(54, 28), Vector2i(11, 28), Vector2i(53, 12)], "beds": [Vector2i(41, 28), Vector2i(43, 22)]},
 	],
 }
 ## The hours they feed, in minutes of the day, but the evening's end, which is

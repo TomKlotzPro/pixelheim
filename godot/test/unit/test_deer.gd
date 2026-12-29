@@ -50,10 +50,10 @@ func test_on_grass_and_into_the_wood() -> void:
 				assert_has(["grass", "forest"], map.tile_at(bed), "%s: a bed at %s" % [id, bed])
 			for wood: Vector2i in place["woods"]:
 				assert_true(not map.grid.has(wood) or map.tile_at(wood) == "forest", "%s: gone among trees or past the edge at %s" % [id, wood])
-				var far := middle.distance_to(Herd.foot(wood))
-				for step in int(far / 8.0):
-					var cell := Packs.cell_of(middle.lerp(Herd.foot(wood), step * 8.0 / far))
-					assert_does_not_have(["water", "wall", "roof", "floor"], str(map.grid.get(cell, "")), "%s: the way to %s over %s" % [id, wood, cell])
+				for spot in DeerHerd.STAND:
+					for step in 40:
+						var cell := Packs.cell_of(spot + middle.lerp(Herd.foot(wood), step / 40.0))
+						assert_does_not_have(["water", "wall", "roof", "floor"], str(map.grid.get(cell, "")), "%s: the way to %s over %s" % [id, wood, cell])
 
 
 ## A herd on a bare ground, its hero `off` pixels to the left of the nearest.
@@ -119,6 +119,22 @@ func test_gone_into_the_wood() -> void:
 	herd.keep_hours(_steps(9, 3))
 	herd.keep_hours(_steps(18.6, 3))
 	assert_eq(herd.deer.filter(func(one: Deer) -> bool: return one.visible).size(), 5, "back at dusk")
+
+
+func test_the_hours_take_them_in_and_out_of_the_wood() -> void:
+	var herd := _herd(400)
+	herd.keep_hours(_steps(8.6, 3))
+	assert_eq([herd.mood, _doing(herd).count("walk")], ["leaves", 5])
+	_live(herd, 14)
+	assert_eq(herd.mood, "gone")
+	herd.keep_hours(_steps(18.6, 3))
+	_live(herd, 14)
+	assert_eq(herd.mood, "feeds")
+	for one in herd.deer:
+		assert_true(herd._on_grass(one.position), "on the meadow again")
+	herd.keep_hours(_steps(20.5, 3))
+	_live(herd, 14)
+	assert_eq([herd.mood, _doing(herd).count("sleep"), herd.deer.filter(func(one: Deer) -> bool: return one.visible).size()], ["lies", 2, 2])
 
 
 func test_reduced_motion_walks() -> void:
