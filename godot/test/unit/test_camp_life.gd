@@ -82,6 +82,17 @@ func test_nobody_sits_behind_a_roof() -> void:
 	assert_eq(captain.peace.camp.spot, captain.home)
 
 
+## Three ghosts stood in a row by their tent, as they came.
+func test_spirits_are_met_anywhere_about_their_camp() -> void:
+	var world := _world(MapData.load_by_id("mirefen"))
+	var ghosts: Array = _packs(world, false).filter(func(row: Array) -> bool: return row[0]["id"] == "mire_3")[0][1]
+	assert_gt(ghosts.size(), 1)
+	for one: Enemy in ghosts:
+		assert_null(one.peace.camp, "they drift by the world's dice")
+		assert_true(CampLife.stands(world.map, one.home, one.position))
+		assert_true(ghosts.all(func(other: Enemy) -> bool: return other == one or one.position.distance_to(other.position) >= CampLife.APART))
+
+
 func test_a_pack_goes_about_its_camp_one_at_a_time() -> void:
 	var world := _world(MapData.load_by_id("overworld"))
 	for row in _packs(world, false):

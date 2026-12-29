@@ -20,7 +20,8 @@ const FOLK: Array[String] = [SITS, WATCHES, GOES]
 const BEASTS: Array[String] = [SITS, DRIFTS, DRIFTS]
 ## Drawn with the folk, but it lies by a fire as a beast does.
 const LUMP := "troll"
-## They drift through a camp as through all else, by the world's dice.
+## They drift through a camp as through all else, by the world's dice, from
+## wherever about it they are met.
 const SPIRITS: Array[String] = ["ghost", "shade"]
 ## The sides of a fire one sits or lies on, best first: beside it, before it
 ## at a corner, behind it at one. Never straight behind it, in its smoke, nor
@@ -232,18 +233,23 @@ static func folk(who: Enemy) -> bool:
 static func settle(pack: Array, camp: Dictionary, day: int) -> void:
 	var come := {true: 0, false: 0}
 	var lives: Array[CampLife] = []
+	var spirits: Array[CampLife] = []
 	for i in pack.size():
 		var who: Enemy = pack[i]
 		who.peace.camp = null
-		if camp.is_empty() or String(who.fighter["id"]) in SPIRITS:
+		if camp.is_empty():
 			continue
 		var one := CampLife.new()
 		one.foe = who
 		one.camp = camp
+		one.dice.seed = hash([who.spawn_id, day, i])
+		if String(who.fighter["id"]) in SPIRITS:
+			one.part = DRIFTS
+			spirits.append(one)
+			continue
 		var parts := FOLK if folk(who) else BEASTS
 		one.part = parts[mini(come[folk(who)], parts.size() - 1)]
 		come[folk(who)] += 1
-		one.dice.seed = hash([who.spawn_id, day, i])
 		who.peace.camp = one
 		lives.append(one)
 	for one in lives:
@@ -262,6 +268,11 @@ static func settle(pack: Array, camp: Dictionary, day: int) -> void:
 		one.foe.play(one.foe.peace.pose)
 		one.foe.drawing.lain()
 		one.foe.sprite.frame = one.dice.randi() % frames.get_frame_count(one.foe.sprite.animation)
+	for one in spirits:
+		if one._pick():
+			one.foe.position = one.spot
+			one.foe.reset_physics_interpolation()
+			one.foe.face(one.look)
 
 
 ## A tick of it, nobody near.
