@@ -1,10 +1,12 @@
 extends Feature
-## areas: travel field night +saltmere* +mirefen* +greyhold* +overworld*
+## areas: travel field night +saltmere* +mirefen* +greyhold* +overworld* +blackiron*
 ## The pieces heard where they stand (PIX-585: v0.420's jetty at Saltmere,
 ## its cloth in the wind and the burnt steads were silent): by night
 ## the sea against the jetty's piles and the moored boats' creak, cloth
 ## flapping in the wind, louder as it rises, the faint crackle of a stead's
-## ember close by, and the birds or the crickets of a cave's garden. Each is its event's loop from the packs
+## ember close by, the birds or the crickets of a cave's garden, and at
+## Blackiron the great wheel, that groans once a turn, and the ore cart on its
+## rails. Each is its event's loop from the packs
 ## (Sound.near: audio.json's "near", its reach in cells) on a positional
 ## player at the nearest such piece within reach, panned and fading with
 ## the distance from the hero (the Player's AudioListener2D, PIX-593), in
@@ -15,7 +17,7 @@ extends Feature
 ## flows in tools/flows.d/near_sounds.txt.
 
 ## What is heard, in audio.json's "near"'s order.
-const KINDS: Array[String] = ["piles", "boats", "cloth", "cinders", "garden_day", "garden_night"]
+const KINDS: Array[String] = ["piles", "boats", "cloth", "cinders", "garden_day", "garden_night", "wheel", "cart"]
 ## Cloth in the everyday wind, under its level in a gale's (wind 1 +
 ## Weather.STORM_WIND, its family's level): a flutter, never a loop that
 ## covers the place.
@@ -55,6 +57,7 @@ static func listen(world: World) -> void:
 			# Heard under the menus as the place's bed is.
 			player.process_mode = Node.PROCESS_MODE_ALWAYS
 			player.stream = sound["stream"]
+			player.pitch_scale = sound["pitch"]
 			player.bus = sound["bus"]
 			player.max_distance = float(sound["reach"]) * MapView.TILE
 			view.stand.add_child(player)
@@ -84,16 +87,24 @@ static func level_of(world: World, kind: String) -> Variant:
 			if wind <= 0.0:
 				return null
 			return lerpf(CLOTH_CALM_DB, 0.0, clampf((wind - 1.0) / Weather.STORM_WIND, 0.0, 1.0))
+		"wheel":
+			var wheel := PitShift.of(world.view) as GreatWheel
+			return 0.0 if wheel != null and wheel.at_pace() else null
+		"cart":
+			var cart := PitShift.of(world.view, PitShift.CART) as PitCart
+			return 0.0 if cart != null and cart.rolls else null
 	return null
 
 
 ## Where `kind`'s pieces stand on `view`, in its own pixels: the jetty's
 ## piles (Jetty), its moored boats' hulls, every cloth hung in the wind
 ## (MapLayer.sway's "hung": a line's wash, a net, a banner, a tent's flap)
-## each burnt stead's ember under its beam (AshRuins), and a cave's garden
-## (RoofGarden: the birds come down to it). Found once a view, as it was
-## built.
+## each burnt stead's ember under its beam (AshRuins), a cave's garden
+## (RoofGarden: the birds come down to it) and the great wheel's winding house.
+## Found once a view, as it was built; the ore cart, wherever it has got to.
 static func spots(view: MapView, kind: String) -> Array[Vector2]:
+	if kind == "cart":
+		return [(PitShift.of(view, PitShift.CART) as PitCart).position]
 	var found: Dictionary = view.get_meta("near_spots", {})
 	if found.has(kind):
 		return found[kind]
@@ -121,6 +132,8 @@ static func spots(view: MapView, kind: String) -> Array[Vector2]:
 			if view.well.has("at"):
 				var falls: Vector4 = view.well["at"]
 				out.append(Vector2(falls.x, falls.y))
+		"wheel":
+			out.append(PitShift.FOOT)
 	found[kind] = out
 	view.set_meta("near_spots", found)
 	return out

@@ -227,6 +227,7 @@
     "ruin_falls": {"family": "world", "takes": ["sfx/craft"]},
     "spyglass": {"family": "world", "takes": []},
     "rumble": {"family": "world", "takes": []},
+    "cart_tips": {"family": "world", "takes": []},
     "bench_rest": {"family": "world", "takes": ["blip/open"]},
     "lamp_lit": {"family": "world", "takes": ["sfx/learn"]},
     "lantern_lit": {"family": "world", "takes": ["blip/confirm"]},
@@ -268,6 +269,8 @@
     "amb_boats": {"family": "ambience", "takes": []},
     "amb_cloth": {"family": "ambience", "takes": []},
     "amb_cinders": {"family": "ambience", "takes": []},
+    "amb_wheel": {"family": "ambience", "takes": []},
+    "amb_cart": {"family": "ambience", "takes": []},
     "cave_drip": {"family": "sprinkle", "takes": []},
     "cave_stones": {"family": "sprinkle", "takes": []}
   },
@@ -456,7 +459,9 @@
     "cloth": {"event": "amb_cloth", "reach": 5},
     "cinders": {"event": "amb_cinders", "reach": 3},
     "garden_day": {"event": "amb_forest_day", "reach": 6},
-    "garden_night": {"event": "amb_forest_night", "reach": 6}
+    "garden_night": {"event": "amb_forest_night", "reach": 6},
+    "wheel": {"event": "amb_wheel", "reach": 8, "pitch": 0.613},
+    "cart": {"event": "amb_cart", "reach": 6, "pitch": 0.8}
   },
   "beds": ["wind", "deepwind", "rain"],
   "themes": {
