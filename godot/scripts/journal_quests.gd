@@ -92,7 +92,8 @@ func _notes(group: String, empty: bool) -> Array[String]:
 			var floors := Bearing.board_floors(GameState.progression, GameState.settlement)
 			var next := Hunts.next_notice(floors)
 			var when := BountyScreen.goes_up_when(next)
-			if Hunts.notices(floors, GameState.progression.hunted).is_empty():
+			# Not bare under the board's own two.
+			if Hunts.notices(floors, GameState.progression.hunted).is_empty() and _board_firsts() == "":
 				if when != "":
 					out.append(Text.t("No notices on the bounty board now. The next goes up when %s.") % when)
 				elif not next.is_empty():

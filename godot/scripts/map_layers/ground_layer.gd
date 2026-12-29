@@ -302,7 +302,7 @@ static func _plan_streets(view: MapView) -> void:
 		view.ground_plans["floor"] = (load(painted["art"]) as Texture2D).get_image()
 	if not laid.is_empty():
 		ground.set_shader_parameter("paved_life", true)
-		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, walked, view.kept.crowns_toned, view.data.grid)
+		view.ground_plans["paved"] = Streets.laid(laid, view.data.size, view.worn_paving, walked, view.kept.crowns_toned, view.look())
 	if view.burnt_lawns != null:
 		ground.set_shader_parameter("burnt_life", true)
 		view.ground_plans["burnt"] = view.burnt_lawns

@@ -57,8 +57,7 @@ func _open() -> void:
 	line.size.x = Touch.DESIGN.x
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(line)
-	keys = UiStyle.plated_footer("{key:interact} / Esc  close", Vector2(1264, 660))
-	add_child(keys)
+	_hands_changed()
 	var says := create_tween()
 	if GameState.settings.reduce_motion:
 		_rest_world(true)
@@ -72,6 +71,14 @@ func _open() -> void:
 	flow.tween_callback(_rest_world.bind(true))
 	says.tween_property(line, "modulate:a", 1.0, LINE_S.z).set_delay(LINE_S.x)
 	says.tween_property(line, "modulate:a", 0.0, LINE_S.z).set_delay(LINE_S.y)
+
+
+## The keys that leave, in the keyboard's caps or the pad's.
+func _hands_changed() -> void:
+	if keys != null:
+		keys.queue_free()
+	keys = UiStyle.plated_footer("{key:interact} / Esc  close", Vector2(1264, 660))
+	add_child(keys)
 
 
 ## The hours go by as they do on foot (GameState.walk), but quicker. Not once

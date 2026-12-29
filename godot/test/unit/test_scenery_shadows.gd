@@ -54,12 +54,14 @@ func test_a_house_casts_its_roof_and_what_stands_on_it() -> void:
 			assert_gt(roofs.size(), 0, "%s casts" % piece)
 			for roof: Array in roofs:
 				assert_true(roof[0] <= roof[3] and roof[3] <= roof[4] and roof[4] <= roof[1] and roof[0] < roof[1], "%s: its top over its walls: %s" % [piece, roof])
-				assert_true(roof[2] > 0.0 and roof[2] <= roof[5] and roof[6] in ["ridge", "gable", "flat", "point"], "%s: %s" % [piece, roof])
+				assert_true(roof[2] > 0.0 and roof[2] <= roof[5] and roof[6] in ["ridge", "gable", "flat", "point", "round"], "%s: %s" % [piece, roof])
 	var hall: Array = HouseArt.about("hall")["roofs"]
 	assert_eq(hall.map(func(roof: Array) -> String: return roof[6]), ["ridge", "point"], "the hall's roof, and its clock turret")
 	var drawn := ShadowsLayer._houses({Rect2(0, 0, 176, 96): hall, Rect2(200, 0, 16, 64): []})
 	assert_eq(drawn.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size(), 12, "four corners each, and a wall of the rampart's")
 	assert_eq(drawn.mesh.surface_get_arrays(0)[Mesh.ARRAY_CUSTOM0].size(), 48, "with its top's size and height")
+	var tower := ShadowsLayer._houses({Rect2(0, 0, 32, 32): HouseArt.about("lighthouse_lit")["roofs"]})
+	assert_lt((tower.mesh.surface_get_arrays(0)[Mesh.ARRAY_CUSTOM0] as PackedFloat32Array)[3], 0.0, "a round tower's is an oval (scenery_shadow's `tower`)")
 
 
 func test_a_room_casts_none() -> void:

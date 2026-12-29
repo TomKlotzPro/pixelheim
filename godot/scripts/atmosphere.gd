@@ -14,9 +14,11 @@ extends Node
 ## falls, rises or blows; the dawn's mist still lies there, still.
 
 var world: World
-## How much of each air (Weather.KINDS), 0..1, and of the rain.
+## How much of each air (Weather.KINDS), 0..1, and of the rain; and how much
+## snow falls: none under the northern lights, whose nights are clear.
 var weights := {}
 var rain := 0.0
+var snowing := 0.0
 var air := ""
 var _map_of: MapData
 ## What falls or drifts, by name: "splashes", "snow", "embers", "ash", "spray",
@@ -115,6 +117,7 @@ func _process(delta: float) -> void:
 		var want := 1.0 if kind == air else 0.0
 		weights[kind] = want if arrived else move_toward(weights[kind], want, AIR_EASE * delta)
 	rain = wet if arrived else move_toward(rain, wet, RAIN_EASE * delta)
+	snowing = weights["frost"] * (1.0 - NorthernLights.now())
 	_shade()
 	_fall(arrived)
 
@@ -197,7 +200,7 @@ func _fall(arrived: bool) -> void:
 	var still: bool = GameState.settings.reduce_motion
 	var map: MapData = world.map
 	var amounts := {
-		"splashes": rain, "snow": weights["frost"],
+		"splashes": rain, "snow": snowing,
 		"embers": weights["ash"], "ash": weights["ash"], "spray": weights["coast"],
 		"fireflies": Motes.fireflies(map, air, world.lights.dark, rain),
 		"leaves": weights["woods"] * (1.0 - 0.5 * rain),

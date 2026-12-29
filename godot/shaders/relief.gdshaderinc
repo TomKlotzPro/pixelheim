@@ -240,6 +240,9 @@ global uniform float ash_rim;
 // (w), and the lightning's flash now (LightRig.flash_rim).
 global uniform vec4 sun;
 global uniform float rim_flash;
+// The northern lights' colour in the moon's line, and how much of it is theirs
+// (Curtains); none but under them.
+global uniform vec4 sky_glow;
 // From fragment() to light(): the way out of the figure at this texel, as
 // the screen shows it (x right, y down; none on a thing too thin to have
 // one), and how deep in from its outline it lies (z: 1 on it, 2 and 3
@@ -289,6 +292,7 @@ const float RIM_EMBER = 1.8;
 const float RIM_OVER = 0.4;
 const vec3 RIM_MOON = vec3(0.62, 0.8, 1.0);
 const vec3 RIM_MOON_DEEP = vec3(0.26, 0.4, 0.84);
+const vec3 RIM_GLOW_DEEP = vec3(0.3, 0.52, 0.72);
 const vec3 RIM_NOON = vec3(1.0, 0.97, 0.84);
 const vec3 RIM_NOON_DEEP = vec3(0.6, 0.55, 0.52);
 const vec3 RIM_LOW = vec3(1.0, 0.65, 0.2);
@@ -417,7 +421,7 @@ vec3 rim_by_sky(vec3 c, float takes, float away) {
 	vec3 own = to_display(c);
 	vec3 shown = to_display(c * tone);
 	shown = rim_paint(shown, own, mix(RIM_NOON, RIM_LOW, low), mix(RIM_NOON_DEEP, RIM_LOW_DEEP, low), takes, day * (rim_out.z < 1.5 ? 1.0 : max(low, RIM_NOON_IN)), mix(RIM_OWN_NOON, RIM_OWN, low));
-	shown = rim_paint(shown, own, RIM_MOON, RIM_MOON_DEEP, takes, moon, RIM_OWN);
+	shown = rim_paint(shown, own, mix(RIM_MOON, sky_glow.rgb, sky_glow.a), mix(RIM_MOON_DEEP, sky_glow.rgb * RIM_GLOW_DEEP, sky_glow.a), takes, moon, RIM_OWN);
 	shown = rim_paint(shown, own, RIM_ASH, RIM_ASH_DEEP, takes, RIM_MOON_SHARE * ash_rim * (0.8 + 0.2 * sin(world_time * 1.7)), RIM_OWN);
 	return to_canvas(shown) / tone - c;
 }
@@ -451,8 +455,14 @@ const vec3 LAMP_EMBER = vec3(1.2, 0.97, 0.85);
 // how white in every channel a ground is that takes it; and the brightest, the
 // desktop's wide glow adding the rest there (over it, whoever stood by the
 // lamp was in a fog).
-const vec2 LAMP_ON_SNOW = vec2(0.8, 2.6);
+const vec2 LAMP_ON_SNOW = vec2(0.8, 2.4);
 const vec2 LAMP_SNOW = vec2(0.6, 0.8);
+// (Its hollows are snow too, bluer than any stone: past how blue, and how far
+// that makes up for the white they lack.)
+const vec2 LAMP_SNOW_BLUE = vec2(0.12, 2.2);
+// Snow throws a light far back: its pool sinks slower there, or its outer
+// tones lay on the blue like bare earth.
+const float LAMP_SNOW_THROWS = 0.6;
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 const float LAMP_SNOW_MOST = 0.86;
 #else
@@ -547,9 +557,11 @@ void light() {
 			float share = light_pool((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy, reach, floor(pool_at)) * burn;
 			vec3 ember = glass.r > glass.b * 1.25 ? mix(LAMP_EMBER, vec3(1.0), share) : vec3(1.0);
 			vec3 lit = own_land * flame * ember * min(shade, 1.3);
-			float snow = smoothstep(LAMP_SNOW.x, LAMP_SNOW.y, min(own_land.r, own_land.b));
+			float blue = own_land.r > 0.45 ? max(own_land.b - own_land.r - LAMP_SNOW_BLUE.x, 0.0) * LAMP_SNOW_BLUE.y : 0.0;
+			float snow = smoothstep(LAMP_SNOW.x, LAMP_SNOW.y, min(own_land.r + blue, own_land.b));
 			lit = mix(lit, own_land * pow(glass, vec3(mix(LAMP_ON_SNOW.y, LAMP_ON_SNOW.x, share))), snow);
 			lit *= min(1.0, mix(LAMP_MOST, LAMP_SNOW_MOST, snow) / max(max(lit.r, max(lit.g, lit.b)), 0.01));
+			share = mix(share, pow(share, LAMP_SNOW_THROWS), snow);
 			if (flat_here > 1.5) {
 				// On open water its pool is faint, and the lamp itself lies on it.
 				float heat = reach > 0.0 ? lamp_stroke(floor((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy), reach, floor(pool_at), flat_here - 2.0) : -1.0;
@@ -560,8 +572,14 @@ void light() {
 					share = burn;
 				}
 			}
-			vec3 shown = mix(night_land, lit, share);
-			LIGHT = share > 0.0 ? vec4((to_canvas(shown) - by_night) / share, share) : vec4(0.0);
+			vec3 shown = to_canvas(mix(night_land, lit, share));
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+			// In linear light a small share can't take enough of the night's blue
+			// away: a fire's edge lay plum on the snow, salmon on a road.
+			vec3 less = 1.0 - shown / max(by_night, vec3(0.0001));
+			share = share > 0.0 ? max(share, max(less.r, max(less.g, less.b))) : 0.0;
+#endif
+			LIGHT = share > 0.0 ? vec4((shown - by_night) / share, share) : vec4(0.0);
 		}
 #endif
 #ifdef FIGURE

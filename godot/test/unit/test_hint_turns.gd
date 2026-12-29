@@ -739,6 +739,27 @@ func _hints() -> Array[String]:
 	return out
 
 
+## A newcomer looked for the walking keys in vain: told to one who still stands
+## where the first night set them down, never to one who has walked.
+func test_how_to_walk_is_told_to_who_stands_still() -> void:
+	var start := Prologue.start()
+	var done := GameState.progression.prologue
+	GameState.progression.prologue = Prologue.SCAVENGER
+	world.player_cell = Vector2i(start["x"], start["y"])
+	for second in HudHints.WALK_AFTER - 1:
+		hud.hints.hint_walk()
+	assert_eq(_up(), "", "not at once")
+	hud.hints.hint_walk()
+	assert_eq(_up(), "walk", "still there a few seconds in")
+	world.player_cell += Vector2i(0, 1)
+	hud.hints.hint_walk()
+	assert_eq(_up(), "", "they know: it goes")
+	assert_false(hud.hints.hint_there("forget"), "no Hessa at the shrine on that night")
+	GameState.progression.prologue = Prologue.DONE
+	assert_true(hud.hints.hint_there("forget"))
+	GameState.progression.prologue = done
+
+
 ## PIX-433: one short line. English and French fit the log's width at the
 ## game's size; a phone's large type and a language a third longer than
 ## English (--pseudo) wrap to two lines at most (the log's chip wraps).

@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.503.0",
+      "date": "2026-12-29",
+      "codename": "Worth the Wait",
+      "notes": [
+        "On clear nights the Frostgate has its northern lights: green and violet curtains that drift over the snow and lie brighter still in the frozen lake.",
+        "Deer graze at the wood's edge at first light and before dark. They look up when somebody comes: go slowly, then stand still.",
+        "Some evenings a fox trots by where the deer are not.",
+        "An old whale goes by far out off Saltmere, at dawn, at dusk or under the moon. One day, perhaps, she'll bring her calf past the end of the jetty.",
+        "A fire on the snow glows amber to its very edge, the roads that climb are worn like roads, and the Mirefen's is the marsh's own peat.",
+        "A mage's wand and a rogue's dagger show over the shoulder, whichever way the hero turns, and a shield stays on the arm through a wand's spells.",
+        "Whoever stands behind a wall, a tent or a tree keeps a thin line of light you can make out at any hour, in the rain and by firelight too.",
+        "The first night says how to walk, each of the village's projects tells all it brings on its card, and a foe you strike on its way home turns and fights."
+      ]
+    },
+    {
       "version": "0.502.0",
       "date": "2026-12-29",
       "codename": "The Courier's Hill",

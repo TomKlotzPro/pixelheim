@@ -56,8 +56,9 @@ def sword(c, h, d, lead, long, sheathed):
 
 def dagger(c, h, d, lead, long, sheathed):
     blade(c, h, d, 2, long, sheathed)
-    c.line(*at(h, d, 2, -1), *at(h, d, 2, 2), C('gilt', 2))
-    rod(c, at(h, d, -1), at(h, d, 1), 2, 'timber', 2)
+    c.line(*at(h, d, 2, -2), *at(h, d, 2, 2), C('gilt', 3))
+    rod(c, at(h, d, -1), at(h, d, 1), 2, 'red', 0)
+    rod(c, at(h, d, -2), at(h, d, -2), 2, 'stone', 4)
 
 
 def axe(c, h, d, lead, long, _):
@@ -88,7 +89,7 @@ def staff(c, h, d, lead, long, _):
 
 
 def wand(c, h, d, lead, long, _):
-    rod(c, at(h, d, -1), at(h, d, long), 2, 'timber', 3)
+    c.line(*at(h, d, -1), *at(h, d, long + 1), C('timber', 2))  # thin and dark: as thick as a staff it read as an arm held up
     x, y = at(h, d, long + 3)
     c.map(x - 1, y - 2, ['.y..', 'yYYo', '.Yyo', '.o..'], STAR)
 
@@ -152,12 +153,10 @@ def on_back(kind, p):
     """Where a weapon rides when it isn't in hand: (fist, angle), as if somebody held it there."""
     f, y = p['facing'], min(p['top'] - 26, 1)  # crouched, its foot keeps out of the ground
     x = p['lean']
-    low = {'dagger': ((32, 31), 195), 'wand': ((32, 30), 195)}
-    if kind in low:
-        (hx, hy), a = low[kind]
-        if f == 'side':
-            return (16 + x, hy + y), 10
-        return ((hx + x, hy + y), a) if f == 'front' else ((14 + x, hy + y), 180 - a)
+    if kind == 'wand':  # its star over their shoulder, where a mage is told by it
+        return {'side': ((14 + x, 27 + y), 112), 'front': ((17 + x, 24 + y), 122), 'back': ((29 + x, 24 + y), 58)}[f]
+    if kind == 'dagger':  # hilt up as a sword's, and shorter
+        return {'side': ((14 + x, 23 + y), 287), 'front': ((13 + x, 22 + y), 303), 'back': ((33 + x, 22 + y), 237)}[f]
     up = kind in ('axe', 'hammer', 'staff')  # carried head up; a sword hilt up
     if f == 'side':
         return ((18 + x, 28 + y), 108) if up else ((14 + x, 22 + y), 287)
@@ -252,10 +251,10 @@ SHIELDS = {
 
 
 def shield(shape, facing, column):
-    """On the off hand; put away while both hands are busy or on the ground; it lies by them when they fall."""
+    """On the off hand; put away while a bow or the ground takes both hands (a staff too, and a wand not: HeroArt); it lies by them when they fall."""
     p = rig.pose(facing, column)
     c = Cel(rig.CELL, rig.CELL)
-    if p['action'] in ('bow', 'staff') or (p['action'] == 'roll' and p['frame'] < 3):
+    if p['action'] == 'bow' or (p['action'] == 'roll' and p['frame'] < 3):
         return c
     fallen = p['action'] == 'death' and p['frame'] > 0
     rows = SHIELDS[shape]['front' if fallen else facing]
@@ -264,9 +263,9 @@ def shield(shape, facing, column):
         x, y = 8, 43 - h + h // 2
     else:
         x, y = p['off_hand']
-        if p['action'] == 'slam':  # the hand is on the hilt: it hangs on the arm
+        if p['action'] in ('slam', 'staff'):  # the hand is on the hilt, or up in the spell: it hangs on the arm
             x, y = p['off_shoulder'][0] + (facing == 'front'), p['off_shoulder'][1] + 5
-        if p['action'] in ('idle', 'walk') and facing == 'side':  # held before them: at the arm's end it was lost behind their body
+        if p['action'] in ('idle', 'walk', 'staff') and facing == 'side':  # held before them: at the arm's end it was lost behind their body
             x = max(x, p['off_shoulder'][0] + 4)
         x += {'front': 2, 'side': 3, 'back': -1}[facing]
         if shape == 'orb':

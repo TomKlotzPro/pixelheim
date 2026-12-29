@@ -470,6 +470,7 @@ func _primary() -> void:
 ## and "better" where wearing it would change one), what E does to it
 ## ("verb", FADED unless "enabled"), its "worth", and "worn". Numbers there
 ## is no room for beside the button go before the words, which page. With
+## "spare" they have a line of the foot, which holds its button alone. With
 ## its "words" alone, a card before anything is chosen.
 func show_card(says: Dictionary) -> void:
 	var on := sheet("card")
@@ -486,8 +487,10 @@ func show_card(says: Dictionary) -> void:
 		reader.position.x = CARD_MIDDLE * Book.PX - reader.size.x / 2.0
 		return
 	var rarity := String(says.get("rarity", "common"))
+	var spare: bool = says.get("spare", false) and _large == ""
 	if _large == "":
-		on.add_child(piece("shared/card_line"))
+		if not spare:
+			on.add_child(piece("shared/card_line"))
 		if says.get("picture") != null:
 			var drawn: Texture2D = says["picture"]
 			on.add_child(Book.drawn(drawn, Vector2(m["stamp"][0], m["stamp"][1]) - drawn.get_size() * 2.0 / Book.PX, 4))
@@ -512,6 +515,11 @@ func show_card(says: Dictionary) -> void:
 	# under a name on two lines over a stack's foot, which takes a line more.
 	var line := String(says.get("line", ""))
 	var lines := int(says.get("lines", int(m["words"]["lines"]) - (1 if two else 0)))
+	# That line of the foot's: the words a pixel up, the button one down.
+	var foot := Vector2.ZERO
+	if spare:
+		lines += 1
+		foot.y = 1.0
 	if line == "" or (two and says.has("lines")):
 		down.y += float(m["line"]["box"][1]) - float(m["words"]["box"][1])
 		lines += 1 if line == "" else 0
@@ -520,16 +528,16 @@ func show_card(says: Dictionary) -> void:
 	var verb := String(says.get("verb", ""))
 	var ends := float(m["button"]["box"][0]) + float(m["button"]["box"][2])
 	if verb != "":
-		var button := word(on, m["button"], verb, UiStyle.LAMP if says.get("enabled", true) else UiStyle.FADED, true)
+		var button := word(on, m["button"], verb, UiStyle.LAMP if says.get("enabled", true) else UiStyle.FADED, true, foot)
 		button.name = "verb"
 		ends = span(button).x + float(m["key"][0])
-		on.add_child(_cap("{key:interact}", Vector2(ends, float(m["key"][1]))))
+		on.add_child(_cap("{key:interact}", Vector2(ends, float(m["key"][1])) + foot))
 		ends -= 2.0
 	var left := _numbers(on, says.get("numbers", []), ends)
 	var words := String(says.get("words", ""))
 	if not left.is_empty():
 		words = ("%s. %s" % [", ".join(left), words]).strip_edges()
-	_read(words, lines, down)
+	_read(words, lines, down - foot)
 
 
 ## A key's cap with its corner on the art pixel `at`.

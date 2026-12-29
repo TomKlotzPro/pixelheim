@@ -240,6 +240,7 @@ func _process(delta: float) -> void:
 		PatchesLayer.show_post_box(view)
 		folk.keep_hours()
 		hud.hints.hint_boards()
+		hud.hints.hint_walk()
 		for feature in Features.all():
 			feature.every_second(self)
 	hud.update_objective()

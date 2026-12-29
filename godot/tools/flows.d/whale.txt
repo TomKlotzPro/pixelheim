@@ -1,0 +1,8 @@
+# The old whale off Saltmere (PIX-361: a feature's flows, read after
+# tools/flows.txt as its own, scripts/features/whale/), a line each as in
+# flows.txt. Until the lighthouse burns she keeps far out, alone; after, she
+# comes in past the jetty's end with her calf, and her tail stands last. The
+# hours she keeps are test_whale's; whale-far waits for her in one of them.
+whale-far | --map saltmere --at 49,17 --day 1 --hour 18:00 --wait 2.5 | map=saltmere whale=far swim [0-9] | travel field +saltmere
+whale-bay | --map saltmere --routes saltmere:7 --at 31,31 --hour 19:20 --whale 12 | map=saltmere whale=bay roll 1[2-4] calf swim | travel field +saltmere
+whale-tail-still | --map saltmere --routes saltmere:7 --at 31,31 night still --whale 28 | map=saltmere whale=bay dive [23][0-9] | travel field night +saltmere

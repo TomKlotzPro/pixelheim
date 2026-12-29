@@ -154,6 +154,28 @@ func test_a_ledger_shows_whole_rows_and_what_each_takes() -> void:
 			assert_has(said, str(int(cost["items"][item_id])), "%s: its %s" % [hall.rows[hall.selected]["label"], item_id])
 
 
+## Every work tells itself whole on its card, in both languages: the first a
+## newcomer reads stopped in the middle of a sentence, for a key few laptops
+## have.
+func test_every_work_is_told_whole() -> void:
+	var kept := TranslationServer.get_locale()
+	for language: String in ["en", "fr"]:
+		TranslationServer.set_locale(language)
+		GameState.settlement.town_tier = 0
+		var hall := _ledger("hall") as TownHallScreen
+		for age in range(1, Town.MAX_TIER + 1):
+			for work: Dictionary in Town.age(age).get("projects", []) + (Town.works() if age == 1 else []):
+				var row := {"label": work["name"], "project": work["id"], "picture": hall.picture_of(work["id"]), "enabled": true}
+				hall.rows.assign([row])
+				hall.selected = 0
+				hall.resting = false
+				hall.show_card(hall._card(row))
+				await wait_process_frames(1)
+				assert_false(Layout.runs_long(hall.reader), "%s: %s" % [language, work["name"]])
+		hall.free()
+	TranslationServer.set_locale(kept)
+
+
 func _apart(where: String) -> void:
 	for name: String in ["tabs", "list", "card", "head", "gold", "shelves", "order", "purse", "question", "letters", "view", "board", "rows"]:
 		if not screen._sheets.has(name):

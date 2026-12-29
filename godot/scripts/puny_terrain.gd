@@ -90,7 +90,7 @@ const FRINGED := ["grass", "cliff"]
 const REGION_TINTS := {"frost": "snow", "road": "ash"}
 ## And their roads, which would whiten to a glare: the pass's road is trodden
 ## grey; the mountain road's a trodden brown, to read in the ash.
-const REGION_PATHS := {"frost": "stone", "road": "trodden"}
+const REGION_PATHS := {"frost": "stone", "road": "trodden", "mire": "marsh"}
 ## What a bridge or a dock spans.
 const WATERS := ["water", "shore", "sea", "deep_sea"]
 ## The tiles a span is laid in: a bridge from bank to bank, a dock out from

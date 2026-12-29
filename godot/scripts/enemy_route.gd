@@ -87,6 +87,13 @@ static func gives_up(fighter: Dictionary, home_at: Vector2, at: Vector2, hero: V
 	return not Bestiary.fights_like_boss(fighter) and Packs.gives_up(home_at, at, hero)
 
 
+## Whether a blow of the hero's still holds it to the fight (BOUND_SECONDS),
+## however far from home: turned back at once each time, one wedged on its way
+## there took blow after blow and never bit.
+func bound() -> bool:
+	return GameClock.played() < bound_until
+
+
 ## Whether it gives the chase up now. A boss or a named monster does once it
 ## has lost the hero, had no way to them, or stood stuck, each a while; or,
 ## one of the wilds, once the hero has led it out of its ground
@@ -102,7 +109,7 @@ func lets_go(delta: float) -> bool:
 		return blocked_for > BLOCKED_SECONDS
 	var hero: Vector2 = foe.world.player.global_position
 	lost_for = lost_for + delta if Packs.lost(foe.global_position, hero) else 0.0
-	if GameClock.played() < bound_until:
+	if bound():
 		return false
 	if lost_for > LOST_SECONDS or blocked_for > BLOCKED_SECONDS or held_for > HELD_SECONDS:
 		return true

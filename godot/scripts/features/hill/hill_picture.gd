@@ -10,8 +10,8 @@ extends TitlePicture
 ## The light by the clock: [minute of the day, hours.png's row], and it turns
 ## from each to the next.
 const CLOCK := [
-	[0, NIGHT], [200, NIGHT], [285, DAWN], [375, DAWN], [540, DAY], [960, DAY],
-	[1095, GOLDEN], [1145, GOLDEN], [1200, DUSK], [1275, NIGHT], [1440, NIGHT],
+	[0, NIGHT], [200, NIGHT], [285, DAWN], [375, DAWN], [540, DAY], [930, DAY],
+	[1055, GOLDEN], [1105, GOLDEN], [1165, DUSK], [1240, NIGHT], [1440, NIGHT],
 ]
 ## How far the evening has fallen at each row (TitlePicture.evening).
 const FALLEN := {GOLDEN: 0.0, DUSK: 1.0, NIGHT: 2.0, DAWN: 0.9, DAY: 0.0}
@@ -19,11 +19,16 @@ const FALLEN := {GOLDEN: 0.0, DUSK: 1.0, NIGHT: 2.0, DAWN: 0.9, DAY: 0.0}
 ## the stars out and gone, and the sun in the glass and gone from it.
 const LIT := Vector2(1120.0, 1200.0)
 const UNLIT := Vector2(345.0, 245.0)
-const STARS_OUT := Vector2(1215.0, 1330.0)
+const STARS_OUT := Vector2(1185.0, 1300.0)
 const STARS_GONE := Vector2(285.0, 190.0)
-const SUN_IN := Vector2(1010.0, 1060.0)
-const SUN_GONE := Vector2(1080.0, 1125.0)
+const SUN_IN := Vector2(970.0, 1020.0)
+const SUN_GONE := Vector2(1040.0, 1085.0)
 const NOON := 720.0
+## The Frostgate's northern lights (NorthernLights), far off behind the white
+## mountains: where in the painting they stand, and a ray's inks from its foot
+## up, each to its share of the ray.
+const LIGHTS_AT := Rect2(216, 84, 170, 36)
+const LIGHTS_INK := {0.12: Color(0.6, 0.95, 0.7, 0.5), 0.42: Color(0.32, 0.8, 0.6, 0.36), 0.72: Color(0.24, 0.6, 0.66, 0.24), 1.0: Color(0.42, 0.42, 0.78, 0.16)}
 ## A lamp's three steps up, in minutes.
 const LIGHTS := 6.0
 ## The painting's own time it opens at: its smoke up, its wind blowing.
@@ -47,6 +52,7 @@ func _ready() -> void:
 	if not beacon:
 		places["lamps"] = places["lamps"].filter(func(lamp: Array) -> bool: return lamp[2] != "h")
 	super()
+	_hand(layers["sky"], _draw_lights)
 	if age < WHOLE:
 		layers["valley"].texture = load(DIR + "valley_%d.png" % age)
 
@@ -81,7 +87,7 @@ func between() -> Vector3:
 func says() -> String:
 	var at := DayNight.clock(steps)
 	var turn := between()
-	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"]
+	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"] + (" northern" if _northern() > 0.0 else "")
 
 
 func evening() -> float:
@@ -111,6 +117,27 @@ func _out(star: Dictionary) -> bool:
 	if minute() < NOON:
 		return minute() < lerpf(STARS_GONE.x, STARS_GONE.y, turn)
 	return minute() > lerpf(STARS_OUT.x, STARS_OUT.y, turn)
+
+
+func _northern() -> float:
+	return NorthernLights.at(steps, NorthernLights.stamped())
+
+
+## One far curtain, its hem in slow folds and its rays two pixels wide.
+func _draw_lights(on: Node2D) -> void:
+	var strength := _northern()
+	if strength == 0.0:
+		return
+	for x in range(0, int(LIGHTS_AT.size.x), 2):
+		var slow := sin(x * 0.031 + seconds * 0.09)
+		var foot := roundf(LIGHTS_AT.end.y + 7.0 * sin(x * 0.055 + 1.3 * slow - seconds * 0.05))
+		var ray := 0.72 + 0.16 * sin(x * 0.9 + 4.0 * slow + seconds * 0.23) + 0.12 * sin(x * 0.23 - seconds * 0.17)
+		var tall := LIGHTS_AT.size.y * strength * ray * sqrt(sin(PI * x / LIGHTS_AT.size.x))
+		var from := foot
+		for share: float in LIGHTS_INK:
+			var to := roundf(foot - tall * share)
+			on.draw_rect(Rect2(LIGHTS_AT.position.x + x, to, 2.0, from - to), LIGHTS_INK[share])
+			from = to
 
 
 func _asleep() -> bool:

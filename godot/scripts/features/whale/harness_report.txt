@@ -1,0 +1,4 @@
+# The old whale off Saltmere: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+whale | the old whale off Saltmere while she passes: which way (far, or bay once the lighthouse is lit), what she does (swim, roll, sink, dive, ring), the second of the pass, and what her calf does: bay roll 12 calf swim

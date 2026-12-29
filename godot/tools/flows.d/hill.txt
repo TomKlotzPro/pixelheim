@@ -4,6 +4,6 @@
 # there opens the title's painting at the game's own hour and the village's
 # own age, the hours going by while the hero looks on; E again leaves them by
 # the post, at the hour it has got to. With Reduce motion time stands still.
-hill-look | --map overworld --at 65,61 --walk u --town-tier 3 --routes saltmere:12 --hour 18:30 --keys e --wait 3 | open=hill_screen hill=1[89]:\d\d golden age 3 lamps \d+/\d+ lighthouse dragon home | travel night screen title
+hill-look | --map overworld --at 65,61 --walk u --town-tier 3 --routes saltmere:12 --hour 17:45 --keys e --wait 3 | open=hill_screen hill=1[89]:\d\d golden age 3 lamps \d+/\d+ lighthouse dragon home | travel night screen title
 hill-leave | --map overworld --at 65,61 --walk u --town-tier 1 --hour 19:40 --keys e,wait,wait,wait,wait,wait,wait,e,wait | open=none cell=\(65, 61\) paused=false lamplight=posts 9/9 .* hill= | travel night screen
 hill-still | --map overworld --at 65,61 --walk u --town-tier 0 --hour 12:00 still --keys e --wait 2 | open=hill_screen hill=12:00 day age 0 lamps 0/\d+ dragon home | travel night screen

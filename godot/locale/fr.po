@@ -974,11 +974,11 @@ msgstr "Anneau de grenat"
 
 #: assets/data/catalog.json
 msgid "Glass cannon, loud spells"
-msgstr "Canon de verre, sorts bruyants"
+msgstr "Santé de verre, sorts bruyants"
 
 #: assets/data/catalog.json
 msgid "Glass cannon. Fragile, but Fireball melts anything with a face."
-msgstr "Canon de verre. Fragile, mais sa Boule de feu fait fondre tout ce qui a un visage."
+msgstr "Une santé de verre, mais sa Boule de feu fait fondre tout ce qui a un visage."
 
 #: assets/data/catalog.json
 msgid "Gold Coins"
@@ -2557,6 +2557,10 @@ msgid "A fine piece's French name no longer stacks two « de », and a door's na
 msgstr "Le nom d'une belle pièce n'enchaîne plus deux « de », et la plaque d'une porte reste entière en haut de l'écran"
 
 #: assets/data/changelog.json
+msgid "A fire on the snow glows amber to its very edge, the roads that climb are worn like roads, and the Mirefen's is the marsh's own peat."
+msgstr "Un feu sur la neige brille ambré jusqu'à son bord, les routes qui montent sont usées comme de vraies routes, et celle des Marais de Fange a la couleur de la tourbe."
+
+#: assets/data/changelog.json
 msgid "A first-time tip now shows while the thing it's about is there, and waits for a better moment otherwise: no roll tip after the fight, no board tip inside the hall"
 msgstr "Une première astuce s'affiche désormais pendant que la chose dont elle parle est là, et attend une meilleure occasion sinon : plus d'astuce de roulade après le combat, ni de tableau d'avis dans la salle"
 
@@ -2691,6 +2695,10 @@ msgstr "Un long nom de héros finit par … à la création au lieu de pousser l
 #: assets/data/changelog.json
 msgid "A lost fight still wakes you tucked into the inn's bed"
 msgstr "Un combat perdu vous réveille toujours bordé dans le lit de l'auberge"
+
+#: assets/data/changelog.json
+msgid "A mage's wand and a rogue's dagger show over the shoulder, whichever way the hero turns, and a shield stays on the arm through a wand's spells."
+msgstr "La baguette d'un mage et la dague d'un voleur dépassent de l'épaule, de quelque côté que se tourne le héros, et le bouclier reste au bras pendant les sorts de baguette."
 
 #: assets/data/changelog.json
 msgid "A melee skill reaches a foe anywhere in the cell in front of you"
@@ -3095,6 +3103,10 @@ msgstr "Un terrain vide attend entre les maisons du bas. À vendre ? Bientôt.
 #: assets/data/changelog.json
 msgid "An inn bed names its price before it takes your gold: « A night here costs 10 gold », Sleep or Not tonight, and Esc keeps the gold"
 msgstr "Un lit d'auberge annonce son prix avant de prendre votre or : « Une nuit ici coûte 10 or », Dormir ou Pas ce soir, et Échap garde l'or"
+
+#: assets/data/changelog.json
+msgid "An old whale goes by far out off Saltmere, at dawn, at dusk or under the moon. One day, perhaps, she'll bring her calf past the end of the jetty."
+msgstr "Une vieille baleine passe au large de Saltmere, à l'aube, au crépuscule ou sous la lune. Un jour, peut-être, elle mènera son petit jusqu'au bout de la jetée."
 
 #: assets/data/changelog.json
 msgid "Animals live round Pixelheim now, more with each age: hens and chicks pecking in the yards, sheep on the east meadow, pigs in their sty by the field, and cows and a bull along the river; they amble about by day and sleep where they stand at night"
@@ -3819,6 +3831,10 @@ msgstr "L'équipement des profondeurs"
 #: assets/data/changelog.json
 msgid "Deep Water"
 msgstr "Eaux profondes"
+
+#: assets/data/changelog.json
+msgid "Deer graze at the wood's edge at first light and before dark. They look up when somebody comes: go slowly, then stand still."
+msgstr "Des cerfs broutent à la lisière du bois aux premières lueurs et avant la nuit. Ils lèvent la tête quand on approche : allez doucement, puis ne bougez plus."
 
 #: assets/data/changelog.json
 msgid "Delete asks first and can be undone with R until another hero takes the slot, and Copy and Paste carry a hero to another computer as a code"
@@ -6353,6 +6369,10 @@ msgid "On a phone, first-time tips now name what you can touch on screen instead
 msgstr "Sur téléphone, les astuces de découverte nomment désormais ce que vous pouvez toucher à l'écran plutôt qu'une touche du clavier"
 
 #: assets/data/changelog.json
+msgid "On clear nights the Frostgate has its northern lights: green and violet curtains that drift over the snow and lie brighter still in the frozen lake."
+msgstr "Par nuit claire, la Porte-Givre a ses aurores boréales : de grands rideaux verts et violets glissent sur la neige et brillent plus encore dans le lac gelé."
+
+#: assets/data/changelog.json
 msgid "On the Night of Ash a message stands above the Next line instead of hiding it, so the key to press stays in sight; elsewhere the two take turns"
 msgstr "Pendant la Nuit des Cendres, un message se place au-dessus de la ligne Objectif au lieu de la cacher : la touche à presser reste en vue ; ailleurs, les deux se relaient"
 
@@ -7587,6 +7607,10 @@ msgstr "Terrain adouci"
 #: assets/data/changelog.json
 msgid "Some day camps sleep by their lit torch at night, a Z drifting up: walk right up to one or strike it and the whole pack wakes"
 msgstr "Certains camps de jour dorment la nuit près de leur torche allumée, un Z flottant au-dessus : approchez tout près ou frappez, et toute la meute se réveille"
+
+#: assets/data/changelog.json
+msgid "Some evenings a fox trots by where the deer are not."
+msgstr "Certains soirs, un renard passe là où les cerfs ne sont pas."
 
 #: assets/data/changelog.json
 msgid "Somebody's Boots"
@@ -8871,6 +8895,10 @@ msgstr "La première heure et les deux grottes, celle de la mer et celle de la g
 #: assets/data/changelog.json
 msgid "The first night burns in earnest: smoke lit from below, ash coming down, and a pail in your hands to put the fires out"
 msgstr "La première nuit brûle pour de bon : une fumée éclairée par en dessous, la cendre qui tombe, et un seau dans vos mains pour éteindre les feux"
+
+#: assets/data/changelog.json
+msgid "The first night says how to walk, each of the village's projects tells all it brings on its card, and a foe you strike on its way home turns and fights."
+msgstr "La première nuit dit comment marcher, chaque chantier du village dit sur sa fiche tout ce qu'il apporte, et un ennemi frappé sur le chemin du retour se retourne et se bat."
 
 #: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
@@ -10353,6 +10381,10 @@ msgid "Whoever is struck keeps their face: a blow lights them up instead of turn
 msgstr "Quand un coup porte, on garde son visage : il s'éclaire, au lieu de devenir une forme blanche"
 
 #: assets/data/changelog.json
+msgid "Whoever stands behind a wall, a tent or a tree keeps a thin line of light you can make out at any hour, in the rain and by firelight too."
+msgstr "Qui se tient derrière un mur, une tente ou un arbre garde un fin trait de lumière qui se voit à toute heure, sous la pluie comme près du feu."
+
+#: assets/data/changelog.json
 msgid "Whoever talks to you has a face: seventy of them, drawn one by one"
 msgstr "Tous ceux qui vous parlent ont un visage : soixante-dix, dessinés un par un"
 
@@ -10475,6 +10507,10 @@ msgstr "Ça vaut l'ouvrage"
 #: assets/data/changelog.json
 msgid "Worth the Gold"
 msgstr "À la hauteur de leur prix"
+
+#: assets/data/changelog.json
+msgid "Worth the Wait"
+msgstr "À qui sait attendre"
 
 #: assets/data/changelog.json
 msgid "Worth the Walk"
@@ -14081,6 +14117,10 @@ msgid "Roll just as a blow lands: your next blow hits much harder."
 msgstr "Roulez juste quand le coup tombe : votre prochaine frappe fera bien plus mal."
 
 #: assets/data/hints.json
+msgid "Slide your left thumb to walk."
+msgstr "Faites glisser votre pouce gauche pour marcher."
+
+#: assets/data/hints.json
 msgid "Swing three times in a row: the third blow hits hardest."
 msgstr "Frappez trois fois de suite : le troisième coup est le plus fort."
 
@@ -14115,6 +14155,10 @@ msgstr "Tournez votre téléphone pour plus de place."
 #: assets/data/hints.json
 msgid "Two heavy blows: the second one hits hardest."
 msgstr "Deux coups lourds : le second est le plus fort."
+
+#: assets/data/hints.json
+msgid "Walk with {key:move_up} {key:move_left} {key:move_down} {key:move_right}, or the arrows."
+msgstr "Pour marcher : {key:move_up} {key:move_left} {key:move_down} {key:move_right}, ou les flèches."
 
 #: assets/data/hints.json
 msgid "{skill}: press {slot} to use it."
@@ -21877,12 +21921,8 @@ msgid "A new roof by the river walk, for whoever comes next."
 msgstr "Un nouveau toit le long du chemin de la rivière, pour qui viendra ensuite."
 
 #: assets/data/town.json
-msgid "A night at the inn leaves you rested for a while"
-msgstr "Une nuit à l'auberge vous laisse en forme un bon moment"
-
-#: assets/data/town.json
 msgid "A post house on the square, behind the box: Wren's riders bring the Reach's post in at dawn, five pieces a morning, and Pip keeps a loft of doves under its roof."
-msgstr "Un relais de poste sur la place, derrière la boîte : les cavaliers de Wren apportent le courrier de la Marche à l'aube, cinq plis par matin, et Pip tient un pigeonnier de colombes sous son toit."
+msgstr "Un relais de poste sur la place : les cavaliers de Wren apportent le courrier de la Marche à l'aube, cinq plis par matin, et Pip tient des colombes sous son toit."
 
 #: assets/data/town.json
 msgid "A pot of stew on the coals beside the fire."
@@ -21898,7 +21938,7 @@ msgstr "Un lit rouge sous un baldaquin, une commode à côté."
 
 #: assets/data/town.json
 msgid "A roof over the anvil again. Hilda says the steel sings better indoors."
-msgstr "De nouveau un toit au-dessus de l'enclume. Hilda dit que l'acier chante mieux à l'abri."
+msgstr "L'enclume a de nouveau un toit. À l'abri, l'acier chante mieux, dit Hilda."
 
 #: assets/data/town.json
 msgid "A shelf of bread by the fire, and the pot always on."
@@ -22046,15 +22086,15 @@ msgstr "Poisson tout frais !"
 
 #: assets/data/town.json
 msgid "Halfway along the east road to the old fort: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
-msgstr "À mi-chemin sur la route de l'est vers le vieux fort : une cabane, un banc qui vous remet d'aplomb, une boîte aux lettres et une lampe de braise. Une étape pour vos voyages."
-
-#: assets/data/town.json
-msgid "Halfway down the road to Saltmere: a hut, a bench that mends you, a post box and an ember lamp, a shard of the mountain's warmth that never goes out, glazed in sea glass. A stage to travel to."
-msgstr "À mi-chemin de la route de Saltmere : une cabane, un banc qui vous remet d'aplomb, une boîte aux lettres et une lampe de braise, un éclat de la chaleur de la montagne qui ne s'éteint jamais, sertie de verre de mer. Une étape pour vos voyages."
+msgstr "À mi-chemin du vieux fort, route de l'est : une cabane, un banc qui remet d'aplomb, une boîte aux lettres et une lampe de braise. Une étape de voyage."
 
 #: assets/data/town.json
 msgid "Halfway out to the miners, by the rock on the west road: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
-msgstr "À mi-chemin des mineurs, près du rocher sur la route de l'ouest : une cabane, un banc qui vous remet d'aplomb, une boîte aux lettres et une lampe de braise. Une étape pour vos voyages."
+msgstr "À mi-chemin des mineurs, route de l'ouest : une cabane, un banc qui remet d'aplomb, une boîte aux lettres et une lampe de braise. Une étape de voyage."
+
+#: assets/data/town.json
+msgid "Halfway to Saltmere: a hut, a bench that mends you, a post box, and an ember lamp: a shard of the mountain's warmth that never goes out. A stage to travel to."
+msgstr "À mi-chemin de Saltmere : une cabane, un banc qui remet d'aplomb, une boîte aux lettres et une lampe de braise qui ne s'éteint jamais. Une étape de voyage."
 
 #: assets/data/town.json
 msgid "Hamlet"
@@ -22314,7 +22354,7 @@ msgstr "Sabra l'épicière"
 
 #: assets/data/town.json
 msgid "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane's families."
-msgstr "L'auberge de Sela, avec de vrais lits, et des toits pour les familles de la Grand-Rue et de la ruelle du Foyer."
+msgstr "De vrais lits chez Sela, et un toit pour les familles de deux rues."
 
 #: assets/data/town.json
 msgid "Someone has chosen to live here - bring one settler home"
@@ -22509,8 +22549,8 @@ msgid "Two stalls on the square, and somewhere to haggle."
 msgstr "Deux étals sur la place, et de quoi marchander."
 
 #: assets/data/town.json
-msgid "Under the mountain on the road to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage, warm against the snow. A stage to travel to."
-msgstr "Sous la montagne, sur la route du col : une cabane, un banc qui vous remet d'aplomb, une boîte aux lettres et une lampe de braise avec un lys de givre dans sa cage, bien chaude contre la neige. Une étape pour vos voyages."
+msgid "Under the mountain on the way to the pass: a hut, a bench that mends you, a post box and an ember lamp with a frost lily in its cage. A stage to travel to."
+msgstr "Sous la montagne, vers le col : une cabane, un banc qui remet d'aplomb, une boîte aux lettres et une lampe de braise avec un lys de givre dans sa cage. Une étape de voyage."
 
 #: assets/data/town.json
 msgid "Vex's Workshop"
@@ -25681,8 +25721,8 @@ msgid "sell a stack"
 msgstr "vendre le lot"
 
 #: scripts/shop_screen.gd
-msgid "tabs, past the edge"
-msgstr "onglets, passé le bord"
+msgid "tabs, at a row's end"
+msgstr "onglets, en bout de rangée"
 
 #: scripts/shop_sign.gd
 msgid "A house: %dg, at the door"
@@ -26998,7 +27038,7 @@ msgstr "Requis :"
 
 #: scripts/town_hall_screen.gd
 msgid "Once built: %s."
-msgstr "Une fois le chantier fini : %s."
+msgstr "À la clé : %s."
 
 #: scripts/town_hall_screen.gd
 msgid "Pixelheim today: %s (age %d of %d)"

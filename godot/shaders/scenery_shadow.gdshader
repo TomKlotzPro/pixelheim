@@ -14,7 +14,8 @@ render_mode unshaded;
 // oval with a crown's ragged edge, in two flat tones: whole, then half a
 // shade round its rim, wider as it reaches away. A wall (a house) is its
 // footprint up to its eaves, then its roof, which narrows to its ridge or its
-// point (CUSTOM0), its edge half a shade for a pixel.
+// point (CUSTOM0), its edge half a shade for a pixel; a round tower is an oval
+// of stone.
 // It writes coverage, not a colour, so it reads the same on the browser's
 // canvas and the app's linear one.
 
@@ -50,6 +51,8 @@ varying flat vec2 cast;
 // across; its top's half size; and where the sun carries it from the eaves.
 varying flat vec3 top;
 varying flat vec2 rise;
+// Whether it is a round tower's: an oval, with no roof of its own.
+varying flat float tower;
 varying vec2 canvas_px;
 
 void vertex() {
@@ -59,7 +62,8 @@ void vertex() {
 	half_size = vec2(abs(UV.x) - 1.0, packed - tall * PACK) * 0.5;
 	cast = sun.xy * tall;
 	top = CUSTOM0.xyz;
-	rise = walls ? sun.xy * CUSTOM0.w : vec2(0.0);
+	tower = walls && CUSTOM0.w < 0.0 ? 1.0 : 0.0;
+	rise = walls ? sun.xy * max(CUSTOM0.w, 0.0) : vec2(0.0);
 	middle = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	// Over the footprint where it stands and where the sun carries it, and
 	// a pixel round: an art pixel on the edge is drawn whole.
@@ -141,7 +145,7 @@ void fragment() {
 	// 2026-11-18: a dithered rim read as a checkerboard on long shadows) nor
 	// faded (a smudge beside the art); scenery_shade darkens by it.
 	float cover;
-	if (walls) {
+	if (walls && tower < 0.5) {
 		vec2 within = half_size - 1.0;
 		if (swept(p, within, cast) || roofed(p, within, max(top.yz - 1.0, vec2(0.0)))) {
 			cover = 1.0;
@@ -155,9 +159,10 @@ void fragment() {
 		vec2 q = p / r;
 		vec2 v = cast / r;
 		float t = clamp(dot(q, v) / max(dot(v, v), 0.0001), 0.0, 1.0);
-		// Each caster's leaves its own, still while its shadow turns.
-		float d = length(q - t * v) + (leaves((p + middle) / LEAF) - 0.5) * RAGGED;
-		cover = d < 1.0 - mix(RIM_NEAR, RIM_FAR, t) ? 1.0 : (d < 1.0 ? 0.5 : 0.0);
+		// Each caster's leaves its own, still while its shadow turns; stone has
+		// none, and its edge half a shade for a pixel.
+		float d = length(q - t * v) + (walls ? 0.0 : (leaves((p + middle) / LEAF) - 0.5) * RAGGED);
+		cover = d < 1.0 - (walls ? 1.0 / r.x : mix(RIM_NEAR, RIM_FAR, t)) ? 1.0 : (d < 1.0 ? 0.5 : 0.0);
 	}
 	float deep = texture(sea, (pixel + 0.5 - sea_origin) / sea_size).r;
 	cover = deep > SEA_NONE ? 0.0 : (deep > SEA_HALF ? min(cover, 0.5) : cover);

@@ -22,10 +22,14 @@ const float SEEN_FINE = 64.0;
 // One who stands on the very row of a piece is drawn under it.
 const float SEEN_LEVEL = 0.05;
 // The line, a pixel wide: warm for the hero and their friends, a foe's red;
-// whole on the side the light comes from, fainter on the other.
+// whole on the side the light comes from, fainter on the other; this bright
+// in the deepest night. Round it a dark one (the picture's EDGE): cream on a
+// tent's cream canvas, the line alone was lost, and the fight with it.
 const vec3 SEEN_HERO = vec3(1.0, 0.94, 0.74);
 const vec3 SEEN_FOE = vec3(1.0, 0.56, 0.4);
-const float SEEN_AWAY = 0.6;
+const float SEEN_AWAY = 0.7;
+const float SEEN_BRIGHT = 0.8;
+const vec4 SEEN_EDGE = vec4(0.1, 0.07, 0.15, 0.7);
 // Within it the piece is a little darker (the last: how much).
 const vec4 SEEN_WITHIN = vec4(0.09, 0.09, 0.2, 0.24);
 // A great foe is on the picture as well, and is not behind itself: its shader
@@ -58,7 +62,10 @@ vec4 seen_behind(vec2 pixel, float foot) {
 	if (who.a < 0.1 || abs(who.b * 255.0 - SEEN_OWN) < 0.5 || seen_feet(who) >= foot + SEEN_LEVEL) {
 		return vec4(0.0);
 	}
-	vec3 line = who.a > 0.6 && who.a < 0.9 ? SEEN_FOE : SEEN_HERO;
+	if (who.a < 0.4) {
+		return SEEN_EDGE;
+	}
+	vec3 line = (who.a > 0.6 && who.a < 0.9 ? SEEN_FOE : SEEN_HERO) * max(SEEN_BRIGHT / world_tone.rgb, vec3(1.0));
 	if (seen_ends(at - vec2(1.0, 0.0), who.a) || seen_ends(at - vec2(0.0, 1.0), who.a)) {
 		return vec4(line, 1.0);
 	}
@@ -67,5 +74,5 @@ vec4 seen_behind(vec2 pixel, float foot) {
 
 // In fragment(), COLOR final but for them. And of a piece the lights rim
 // (RELIEF_RIM), the line stands in a light of its own: no lamp dims it.
-#define SEE_THROUGH vec4 behind = seen_behind(canvas_pos, foot); COLOR.rgb = mix(COLOR.rgb, to_canvas(night_lifts(behind.rgb)), behind.a);
+#define SEE_THROUGH vec4 behind = seen_behind(canvas_pos, foot); COLOR.rgb = mix(COLOR.rgb, to_canvas(behind.rgb), behind.a);
 #define SEE_THROUGH_RIMMED SEE_THROUGH rim_sky *= 1.0 - behind.a; if (behind.a > 0.5) { rim_sky = COLOR.rgb; rim_out = vec3(0.0, 0.0, -1.0); }

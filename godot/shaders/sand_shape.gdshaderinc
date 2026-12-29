@@ -101,7 +101,8 @@ vec3 sand_ground_at(vec3 ground, vec2 p, bool on_road) {
 		+ (vec2(value_noise(cells / SAND_FRAYS + 3.9), value_noise(cells / SAND_FRAYS + 12.3)) - 0.5) * 2.0 * SAND_FRAY;
 	vec3 field = sand_field(p + bend * sand_between(p).b);
 	// By a road, the sand's share of what the road leaves.
-	field /= by_road ? max(1.0 - road_cells_field(p).x, 0.2) : 1.0;
+	float carted;
+	field /= by_road ? max(1.0 - road_cells_field(p, carted).x, 0.2) : 1.0;
 	float out_px = (SAND_EDGE - field.x) / max(length(field.yz), 0.002);
 	// The turf ends in blades, its dark hem over the sand in their shade.
 	float edge = out_px + (hash(vec2(floor(p.x), floor(p.y / 4.0))) - 0.5) * 2.6;

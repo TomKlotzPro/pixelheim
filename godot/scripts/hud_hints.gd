@@ -15,6 +15,9 @@ static var _hint_generation := 0
 ## A boss's entrance holds the hints this long after it sees the hero: its
 ## rise, its bar, its words, the fight's first blows.
 const BOSS_HINT_S := 6.0
+const WALK_AFTER := 4
+## Seconds a new hero has stood where they were set down (hint_walk).
+var _stood := 0
 
 
 func _init(of: Hud) -> void:
@@ -89,6 +92,19 @@ func hint_craft() -> void:
 	hint(rhythm if rhythm not in seen else "last_instant")
 
 
+## How to walk, told only to a new hero who still stands, WALK_AFTER seconds
+## in, where the first night set them down.
+func hint_walk() -> void:
+	if GameState.progression.prologue != Prologue.SCAVENGER:
+		return
+	if not hint_there("walk"):
+		hint_learnt("walk")
+		return
+	_stood += 1
+	if _stood == WALK_AFTER:
+		hint("walk")
+
+
 ## The boards on the square, explained the first time the hero walks up.
 func hint_boards() -> void:
 	if hud.world.map.id != "town" or GameState.progression.prologue != Prologue.DONE:
@@ -145,6 +161,12 @@ func hint_there(seen_id: String) -> bool:
 	match seen_id:
 		"dodge", "fright", "chain", "smite", "daggers", "draw", "burst", "leap", "pierce", "last_instant":
 			return hud.world.foes.about()
+		"walk":
+			var start := Prologue.start()
+			return GameState.progression.prologue == Prologue.SCAVENGER and hud.world.player_cell == Vector2i(start["x"], start["y"])
+		"forget":
+			# On the Night of Ash Hessa isn't at the shrine yet.
+			return GameState.progression.prologue == Prologue.DONE
 		"board":
 			return _in_sight(Town.project_board())
 		"bounty":

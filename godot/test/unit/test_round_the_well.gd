@@ -28,6 +28,9 @@ class StubFoes extends Foes:
 	func can_notice(_foe: Node) -> bool:
 		return false
 
+	func on_enemy_noticed(_foe: Node) -> void:
+		pass
+
 
 ## The foes stand nowhere in the tree: the bare world frees them with itself.
 class StubWorld extends "res://test/bare_world.gd":
@@ -224,6 +227,19 @@ func test_a_hurt_foe_with_no_way_goes_home_still_hurt() -> void:
 	await _run(foe, EnemyRoute.BLOCKED_SECONDS + 6.0, foe.home, 0.0)
 	assert_eq(foe.mode, "idle", "home and watching")
 	assert_eq(int(foe.fighter["hp"]), 1, "as hurt as it left the fight")
+
+
+## A foe on its way home, wedged there and struck again and again, turned back
+## to its walk at once each time and never bit: a blow holds it to the fight a
+## while, and it goes home once it is let be.
+func test_a_blow_holds_a_foe_to_the_fight_however_far_from_home() -> void:
+	var foe := _goblin("homeward")
+	foe.home = MapView.center(HERO) + Vector2(Packs.tiles("giveUpTiles") + 40.0, 0)
+	foe.wounds._answer()
+	await _run(foe, 1.0, foe.home, 0.0)
+	assert_eq(foe.mode, "chase", "struck: it fights, too far from home or not")
+	await _run(foe, EnemyRoute.BOUND_SECONDS, foe.home, 0.0)
+	assert_eq(foe.mode, "homeward", "let be, it goes home")
 
 
 ## PIX-493: led too far, a pack's foe walked home whole (two rolls away
