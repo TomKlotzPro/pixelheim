@@ -164,8 +164,10 @@ ash-crate-east | --map town --prologue 8 --at 31,27 --walk r,r,r | cell=\(32, 27
 ash-crate-gap | --map town --prologue 8 --at 35,26 --walk l,l,l | cell=\(3[01], 26\) | story town night
 # The well and the burning homes take E from beside them (PIX-460: one
 # cell and one facing each): below the well facing away from it, and facing
-# away from a burning frame.
+# away from a burning frame. A home from a pail's throw too, two cells
+# under its corner, facing along the street.
 ash-well-beside | --map town --prologue 8 --at 34,32 --keys d,e --wait 0.5 --lang en | night=8 plate=You fill a bucket at the well\. | story town night
+ash-fire-throw | --map town --prologue 8 --at 20,27 --keys a,e --wait 0.5 --lang en | night=8 plate=Your hands are empty: the well is on the green, below the square\. | story town night
 ash-fire-beside | --map town --prologue 8 --at 21,24 --keys s,e --wait 0.5 --lang en | night=8 plate=Your hands are empty: the well is on the green, below the square\. | story town night
 # How to walk, told to a newcomer still standing where the night set them down; once they've walked it goes
 ash-walk-hint | --prologue 1 --at 48,34 hints --wait 6 --role warrior --lang en | night=1 hint=walk log=Walk with W A S D, or the arrows\. | story night
