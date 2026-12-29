@@ -22,10 +22,14 @@ func _said(mark: Polygon2D, what: String) -> Variant:
 func test_the_cracks_reach_the_edge_as_the_blow_lands() -> void:
 	var struck: Array[float] = []
 	var mark := Telegraph.mark(_world, Telegraph.circle(Vector2(40, 40), 16.0), TELL, func(_shape: PackedVector2Array) -> void: struck.append(0.0), false)
-	await wait_seconds(TELL * 0.5)
-	assert_between(float(_said(mark, "told")), 0.2, 0.9, "half way")
+	# Told by hand: the first frame of a run lasts longer than the whole tell.
+	var telling: Tween = get_tree().get_processed_tweens()[-1]
+	telling.pause()
+	telling.custom_step(TELL * 0.5)
+	assert_almost_eq(float(_said(mark, "told")), 0.5, 0.01, "half way")
 	assert_true(struck.is_empty(), "and nobody hurt yet")
-	assert_true(await wait_until(func() -> bool: return not struck.is_empty(), 1.0))
+	telling.custom_step(TELL)
+	assert_eq(struck.size(), 1, "it lands once")
 	assert_eq(float(_said(mark, "told")), 1.0, "at the edge")
 	await wait_seconds(Telegraph.COOLS + 0.1)
 	assert_false(is_instance_valid(mark), "cooled and gone")
