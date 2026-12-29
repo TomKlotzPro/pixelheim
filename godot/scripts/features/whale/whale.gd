@@ -223,6 +223,9 @@ func _sound(once: String, event: String, tuned: float, at: Vector2, db := 0.0) -
 	if _heard.has(once):
 		return
 	_heard[once] = true
+	# Without the packs these are the game's own chime and thud: rather nothing.
+	if String(Sound.takes_of(event)[0]).begins_with("sfx/"):
+		return
 	var world := get_tree().current_scene as World
 	if world != null and world.view == view:
 		Sound.play(event, false, tuned, NEAR_DB + FAR_DB * world.player.global_position.distance_to(to_global(at)) + db)

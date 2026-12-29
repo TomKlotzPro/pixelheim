@@ -315,13 +315,13 @@ def under(sight, pales=-27, lost=-36):
 
 # ---------------------------------------------------------------- her breath, and what she leaves
 
-def breath(w, h, x, y, t, k=1., seed=4):
+def breath(w, h, x, y, t, k=1., seed=4, opens=.11):
     """What she breathes out, `t` 0 to 1: drops by the hundred, thrown up at once in a narrow tree, that the wind takes as they slow and come apart."""
     c, r = Cel(w, h), rng(seed)
     yy, xx = np.mgrid[0:h, 0:w].astype(float)
     heap = np.zeros((h, w))
     for _ in range(int(190 * k + 14)):
-        late, a, far, lasts, wide = r.random() ** 1.3 * .3, r.normal(0, .11), .22 + .78 * r.random() ** .9, .4 + .32 * r.random(), .8 + 1.3 * r.random()
+        late, a, far, lasts, wide = r.random() ** 1.3 * .3, r.normal(0, opens), .22 + .78 * r.random() ** .9, .4 + .32 * r.random(), .8 + 1.3 * r.random()
         own = (t - late) / lasts
         if not 0 < own < 1:
             continue
@@ -381,7 +381,7 @@ def shadow(sight, *deep):
 def drawn():
     """Every sheet: name -> (its drawings, where each hangs from)."""
     swim, roll = [seen(180, 90, 90, 38, swims, i / 8) for i in range(8)], [seen(180, 90, 90, 38, rolls, g) for g in ROLL]
-    dive = [seen(94, 92, 42, 56, dives, .1 + .79 * i / 23) for i in range(24)]
+    dive = [seen(94, 100, 42, 56, dives, .1 + .79 * (i + .5 * (i == 5)) / 23) for i in range(24)]  # the sixth a little late: edge on, her tail is a blot
     calf = [seen(60, 32, 30, 13, swims, i / 6, k=CALF, depth=-6.) for i in range(6)], [seen(60, 32, 30, 13, rolls, g, k=CALF) for g in YOUNG]
     return {
         'swim_under': ([shadow(s) for s in swim], (90, 38)),
@@ -394,7 +394,7 @@ def drawn():
         'calf_roll_under': ([shadow(s) for s in calf[1]], (30, 13)),
         'calf_roll_over': ([over(s, i, old=False).image() for i, s in enumerate(calf[1])], (30, 13)),
         'breath': ([breath(68, 60, 20, 55, (i + .6) / 12).image() for i in range(12)], (20, 55)),
-        'calf_breath': ([breath(32, 26, 9, 23, (i + .6) / 8, .42, 9).image() for i in range(8)], (9, 23)),
+        'calf_breath': ([breath(36, 26, 12, 23, (i + .6) / 8, .4, 9, .3).image() for i in range(8)], (12, 23)),
         'ring': ([leaves(100, 52, 50, 26, i / 9).image() for i in range(10)], (50, 26)),
     }
 
