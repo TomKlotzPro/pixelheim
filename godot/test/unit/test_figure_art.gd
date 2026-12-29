@@ -94,6 +94,27 @@ func test_what_fell_lies_a_moment() -> void:
 	assert_eq(range(3).map(func(i: int) -> float: return frames.get_frame_duration("death_down", i)), [1.0, 1.0, FigureArt.LIES])
 
 
+## Those that camp sit by their fire and sleep by it, whichever way they turn
+## and whichever coat they wear, whole in their cell and lower than they stand.
+func test_those_that_camp_sit_and_lie() -> void:
+	for id: String in ["goblin", "orc"]:
+		for spec: Dictionary in Figures.coats(id):
+			var frames := Figures.frames(spec)
+			var lit := FigureArt.lit(spec)
+			if lit:
+				assert_eq(load(FigureArt.FOLDER + String(spec["sheet"]) + "_lit.png").get_size(), FigureArt.texture(spec).get_size(), "%s: its lit sheet" % spec["sheet"])
+			for way: String in Figures.DIRS:
+				var stands := Ink.used(frames.get_frame_texture("idle_" + way, 0))
+				for anim: String in ["sit_" + way, "lie_" + way]:
+					var what := "%s: %s" % [spec["sheet"], anim]
+					assert_true(frames.has_animation(anim), what)
+					assert_true(frames.get_animation_loop(anim), what)
+					for i in frames.get_frame_count(anim):
+						var ink := Ink.used(frames.get_frame_texture(anim, i))
+						assert_true(Rect2i(Vector2i.ZERO, FigureArt.cell(spec)).grow(-1).encloses(ink), "%s %d touches its cell's edge" % [what, i])
+						assert_gt(ink.position.y, stands.position.y, "%s %d is lower than it stands" % [what, i])
+
+
 func test_every_sheet_is_as_its_json_says() -> void:
 	var seen := 0
 	for folder: String in DirAccess.get_directories_at(FigureArt.FOLDER) if DirAccess.dir_exists_absolute(FigureArt.FOLDER) else PackedStringArray():
