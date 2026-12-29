@@ -167,9 +167,10 @@ func test_a_key_a_pads_button_or_a_click_leaves() -> void:
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
+	click.position = Vector2(400, 300)
 	var last := _looking("19:00")
-	last.ground.gui_input.emit(click)
-	assert_true(last.is_queued_for_deletion(), "a click")
+	get_viewport().push_input(click, true)
+	assert_true(last.is_queued_for_deletion(), "a click on the painting")
 
 
 func test_reduce_motion_holds_the_hour() -> void:
