@@ -21,14 +21,14 @@ func test_it_keeps_to_the_moss() -> void:
 		assert_true(land[cell] in ["forest", "grass", "floor"], "%s on %s" % [cell, land[cell]])
 		assert_eq(Packs.cell_of(clump[0]), cell, "on its own cell")
 		assert_eq(FoxfireFloor.grows(land, cell), clump, "the same twice")
-	assert_eq(seen.size(), FoxfireFloor.PIECES.size(), "some of every kind")
+	assert_eq(seen.size(), FoxfireFloor.KINDS, "some of every kind")
 
 
 ## The shader holds as many marks and pieces as the script gives it.
 func test_the_shader_holds_what_it_is_given() -> void:
 	var code := FileAccess.get_file_as_string("res://shaders/foxfire.gdshader")
 	assert_string_contains(code, "uniform vec4 marks[%d];" % FoxfireFloor.MARKS)
-	assert_string_contains(code, "uniform vec4 pieces[%d];" % FoxfireFloor.PIECES.size())
+	assert_string_contains(code, "uniform vec4 pieces[%d];" % FoxfireFloor.KINDS)
 
 
 func test_the_light_runs_on_from_who_stands_still() -> void:

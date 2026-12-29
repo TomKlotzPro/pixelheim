@@ -13,10 +13,11 @@ extends Node2D
 
 const MAP := "deepwood"
 const FAMILY := "foxfire"
-const PIECES: Array[String] = ["trio", "pair", "five", "file", "lone", "ring", "vein_1", "vein_2", "vein_3", "vein_4"]
-## Which of them is the ring, and the first that is threads alone.
+## Its clumps, the ring last of them; and all its kinds, each with its threads
+## (the sheet's `threads_<kind>`): the last ones are threads and no clump.
+const PIECES: Array[String] = ["trio", "pair", "five", "file", "lone", "ring"]
 const RING := 5
-const VEINS := 6
+const KINDS := 10
 ## The minutes of the day the first can be woken at, all can, they begin to
 ## tire at and only grow.
 const FROM := 20.5 * 60.0
@@ -114,7 +115,7 @@ static func grows(land: Dictionary, cell: Vector2i) -> Array:
 	if die % 100 >= chance:
 		if (die >> 5) % 100 >= threads:
 			return []
-		which = VEINS + (die >> 7) % (PIECES.size() - VEINS)
+		which = PIECES.size() + (die >> 7) % (KINDS - PIECES.size())
 	elif land[cell] == "grass" and chance == OPEN and (die >> 7) % RINGS == 0:
 		which = RING
 	return [cell * MapView.TILE + Vector2i((die >> 11) % MapView.TILE, 5 + (die >> 16) % (MapView.TILE - 5)), which]
@@ -122,11 +123,13 @@ static func grows(land: Dictionary, cell: Vector2i) -> Array:
 
 func _init() -> void:
 	_look.shader = preload("res://shaders/foxfire.gdshader")
-	var rects: Array[Vector4] = []
-	for piece in PIECES:
-		var region := WorldArt.texture(FAMILY, piece, 1).region
-		rects.append(Vector4(region.position.x, region.position.y, region.size.x, region.size.y))
-	_look.set_shader_parameter("pieces", rects)
+	var places: Array[Vector4] = []
+	for kind in KINDS:
+		var bonnets := WorldArt.texture(FAMILY, PIECES[kind], 1).region.position if kind < PIECES.size() else -Vector2.ONE
+		var threads := WorldArt.texture(FAMILY, "threads_%d" % kind).region.position
+		places.append(Vector4(bonnets.x, bonnets.y, threads.x, threads.y))
+	_look.set_shader_parameter("pieces", places)
+	_look.set_shader_parameter("size", Vector2(WorldArt.size(FAMILY, PIECES[0])))
 	_look.set_shader_parameter("foot", WorldArt.foot(FAMILY, PIECES[0]))
 	for i in MARKS:
 		_marks.append(Vector4.ZERO)
@@ -148,7 +151,7 @@ func fill(top: int) -> void:
 	var plants := Node2D.new()
 	plants.material = Woods.material("still")
 	plants.draw.connect(func() -> void:
-		for clump: Array in sown.filter(func(clump: Array) -> bool: return clump[1] < VEINS):
+		for clump: Array in sown.filter(func(clump: Array) -> bool: return clump[1] < PIECES.size()):
 			var piece := WorldArt.texture(FAMILY, PIECES[clump[1]])
 			plants.draw_texture_rect_region(piece.atlas, Rect2(Vector2(clump[0]) - WorldArt.foot(FAMILY, PIECES[clump[1]]), piece.region.size), piece.region))
 	add_child(plants)

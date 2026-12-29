@@ -5,7 +5,8 @@ render_mode unshaded;
 // the marks of whoever walked by reach it, goes out slowly, and is held awake
 // by the light that runs on from a hero standing still. The clump as it shines
 // (its picture's second frame), in three tones, over a pool of its light on
-// the moss; its threads show from its foot outwards. Whole pixels.
+// the moss; its threads show from its foot outwards, and some run with no
+// clump over them. Whole pixels.
 
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/noise.gdshaderinc"
@@ -20,9 +21,10 @@ uniform float rain = 0.0;
 uniform vec4 marks[28];
 // The light that runs on: from where, how far by now, how strong.
 uniform vec4 bloom = vec4(0.0);
-// Each piece's bonnets, lit, in the sheet (its threads are the next frame),
-// and where its foot is in it.
+// Where each kind's bonnets, lit, are in the sheet (under 0: it has none), and
+// its threads; how big a picture is, and where its foot is in it.
 uniform vec4 pieces[10];
+uniform vec2 size = vec2(40.0, 24.0);
 uniform vec2 foot = vec2(20.0, 17.0);
 
 const float SPEED = 170.0;
@@ -73,9 +75,9 @@ void fragment() {
 	float pool = max(1.0 - dot(off, off), 0.0);
 	vec4 shown = vec4(MOSS, pool * pool * 0.34 * lit);
 	vec2 on = px - vec2(POOL.x * 0.5, floor(POOL.y * 0.62)) + foot;
-	if (min(on.x, on.y) >= 0.0 && on.x < piece.z && on.y < piece.w) {
-		vec4 bonnet = texelFetch(TEXTURE, ivec2(piece.xy + on), 0);
-		vec4 thread = texelFetch(TEXTURE, ivec2(piece.xy + on + vec2(piece.z, 0.0)), 0);
+	if (min(on.x, on.y) >= 0.0 && on.x < size.x && on.y < size.y) {
+		vec4 bonnet = piece.x < 0.0 ? vec4(0.0) : texelFetch(TEXTURE, ivec2(piece.xy + on), 0);
+		vec4 thread = texelFetch(TEXTURE, ivec2(piece.zw + on), 0);
 		float tone = lit > 0.7 ? 1.0 : (lit > 0.36 ? 0.66 : 0.34);
 		if (bonnet.a > 0.5) {
 			shown = vec4(mix(EMBER, bonnet.rgb, tone), 1.0);

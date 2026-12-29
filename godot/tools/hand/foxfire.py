@@ -55,9 +55,10 @@ def clump(name, key):
 
 
 def pieces():
-    """Three frames each: by day, its bonnets lit, its threads. A `vein` is threads alone."""
-    out = {name: [clump(name, DAY_), clump(name, LIT_), threads(k + 3, 5 if name == 'ring' else 4, 14, 4 if name == 'ring' else 0)] for k, name in enumerate(CLUMPS)}
-    out.update({'vein_%d' % (k + 1): [Cel(WIDE, HIGH), Cel(WIDE, HIGH), threads(k + 20, 3 + k % 2, 19)] for k in range(4)})
+    """The clumps, two frames each: by day, and their bonnets lit. Then the threads: one lot under each clump, and four that run alone."""
+    out = {name: [clump(name, DAY_), clump(name, LIT_)] for name in CLUMPS}
+    under = [threads(k + 3, 5 if name == 'ring' else 4, 14, 4 if name == 'ring' else 0) for k, name in enumerate(CLUMPS)]
+    out.update({'threads_%d' % k: [c] for k, c in enumerate(under + [threads(k + 20, 3 + k % 2, 19) for k in range(4)])})
     return {name: (cels, dict(foot=list(FOOT))) for name, cels in out.items()}
 
 
