@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [with, without, edge]
+        set: [same, steps, steps8, edge]
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
