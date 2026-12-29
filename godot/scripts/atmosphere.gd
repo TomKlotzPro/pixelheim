@@ -475,14 +475,10 @@ static func embers() -> CPUParticles2D:
 
 
 ## The Ash's ash (PIX-308): grey flakes drifting down on the wind from the
-## west, turning as they go, in the scene's light.
+## west, turning over as they go, in the scene's light.
 static func _ash() -> CPUParticles2D:
 	var node := Motes.over_view(110, 7.0, Vector2(1.0, 0.45), 20.0, Vector2(8, 18), Vector2(2, 3))
-	node.texture = picture(["xx", "x."])
-	node.angle_min = 0.0
-	node.angle_max = 360.0
-	node.angular_velocity_min = -60.0
-	node.angular_velocity_max = 60.0
+	Motes.tumble(node, Motes.SCRAP, 2, Vector2(2.0, 5.0))
 	var drift := Gradient.new()
 	drift.set_color(0, Color(0.82, 0.8, 0.78, 0.0))
 	drift.set_color(1, Color(0.6, 0.58, 0.56, 0.0))

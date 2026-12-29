@@ -49,6 +49,15 @@ func test_a_bank_is_long_and_low_and_rises_and_sinks_back() -> void:
 	assert_eq(Motes.mist_risen(1.0), 0.0, "sinking back")
 
 
+func test_a_leaf_turns_over_in_drawings_and_is_never_turned() -> void:
+	var leaves: CPUParticles2D = autofree(Motes.make_leaves())
+	assert_eq((leaves.material as ShaderMaterial).get_shader_parameter("pictures"), 8.0)
+	assert_eq(leaves.texture.get_size(), Vector2(8 * 4, 4), "its pictures side by side")
+	assert_eq(Vector2(leaves.angle_min, leaves.angle_max), Vector2.ZERO, "a pixel set aslant is none of the game's")
+	var dust: CPUParticles2D = autofree(Motes.make_dust())
+	assert_eq((dust.material as ShaderMaterial).get_shader_parameter("pictures"), 1.0, "the rest have one")
+
+
 ## A grid from rows: "." grass, "~" water, ":" path, "#" a roof.
 static func _grid(rows: Array) -> Dictionary:
 	var kinds := {".": "grass", "~": "water", ":": "path", "#": "roof"}
