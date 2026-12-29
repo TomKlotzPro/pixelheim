@@ -24308,6 +24308,10 @@ msgstr "Dans la cendre : %s. À rapporter à %s."
 msgid "%d cm"
 msgstr "%d cm"
 
+#: scripts/features/ember_breath/feature.gd
+msgid "The wind goes over the ash, and the fire asleep under it breathes."
+msgstr "Le vent passe sur la cendre, et le feu qui dort dessous respire."
+
 #: scripts/features/fishing/fishing_line.gd
 msgid "Record: %d cm"
 msgstr "Record : %d cm"

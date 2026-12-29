@@ -1,0 +1,8 @@
+# The fire asleep under the ash (scripts/features/ember_breath/), a line each
+# as in flows.txt: it sleeps under the Reach's burnt fields and by the
+# mountain road, shows after dark alone, and under less land where a lamp has
+# healed it; its line is said once, as the gust first goes by the hero.
+emberbed | --map overworld --at 30,21 --level 9 --day 3 --hour 22:30 --wait 5 | map=overworld emberbed=1[0-9]{3} 1\.00 log=.*the fire asleep under it breathes\. | field night +overworld
+emberbed-road | --map mountain_road --at 20,10 --level 14 --day 3 --hour 22:30 --wait 1 | map=mountain_road emberbed=\d+ 1\.00 | field night +mountain_road
+emberbed-day | --map overworld --at 30,21 --level 9 --day 3 --hour 12:00 | map=overworld emberbed=1[0-9]{3} 0\.00 | field night +overworld
+emberbed-healed | --map overworld --routes blackiron:6 --built waystation_blackiron --lit blackiron:9 --at 30,21 --level 9 --day 3 --hour 22:30 | map=overworld emberbed=[89]\d\d 1\.00 healed=earth\d+.* | field night +overworld
