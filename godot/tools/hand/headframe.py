@@ -174,10 +174,36 @@ def doorway():
     return done(c, 9)
 
 
+def tub(load):
+    """The small cart of the shaft, end on to its rails: iron, dented, rusted where the wet ore lies; `load` of it, 2, 1 or none."""
+    c = Cel(21, 24)
+    yy, xx = M.grid_of(c)
+    side = (yy >= 11) & (yy <= 20) & (np.abs(xx - 10) <= 8.6 - (yy - 11) * .25)
+    c.fill(side, IRON_, np.select([xx < 6, xx > 14], [3, 1], 2))
+    c.fill(side & (yy > 16) & (xx > 5) & (xx < 12) & (yy - 16 > np.abs(xx - 8) * .8), 'rust', 2)
+    for x in (4, 10, 16):
+        c.fill(side & (xx == x), IRON_, 4 if x < 16 else 2)
+    if load:
+        for i, (x, y, r, ramp) in enumerate(((5, 9, 2.6, 'stone'), (15, 9, 2.8, 'blackiron'), (10, 8, 3, 'slate'), (7.5, 6, 2.6, 'blackiron'), (13, 5.6, 2.6, 'stone'), (10, 3.8, 2.2, 'slate'))[:6 if load > 1 else 3]):
+            m = np.hypot(xx - x, yy - y) <= r
+            c.fill(m, ramp, np.clip(np.round(2.6 - ((xx - x) + (yy - y)) * .5), 1, 5)); c.fill(m & ((xx - x) + (yy - y) > r * 1.05), ramp, 0)
+        c.dot(6, 8, C('oldgold', 4)); c.dot(13, 9, C('oldgold', 3))
+    else:
+        c.rect(3, 9, 17, 10, INK)
+        c.rect(2, 8, 18, 8, C(IRON_, 3))
+    c.rect(1, 10, 19, 11, C(IRON_, 3)); c.rect(1, 10, 15, 10, C(IRON_, 5)); c.rect(1, 11, 19, 11, C(IRON_, 1))
+    for x in (5, 15):
+        c.rect(x - 1, 20, x + 1, 22, C(IRON_, 1)); c.rect(x - 1, 20, x, 20, C(IRON_, 3))
+    c.outline()
+    return done(c, 10)
+
+
 def pieces():
     out = {'back': done(back(), AX, hub=[AX, AY]), 'front': done(front(), AX, hub=[AX, AY], flame=[*LAMP]), 'crow': ([crow(r)[0] for r in CROWS], crow(CROWS[0])[1])}
     out['rope'] = done([ropes(k) for k in range(3)], AX, hub=[AX, AY])
     out['doorway'] = doorway()
+    for name, load in (('tub_full', 2), ('tub_half', 1), ('tub_empty', 0)):
+        out[name] = tub(load)
     out['rope_slack'] = done(ropes(None), AX, hub=[AX, AY])
     for row in range(STEPS // ROW):
         turn = [wheel(row * ROW + i) for i in range(ROW)]

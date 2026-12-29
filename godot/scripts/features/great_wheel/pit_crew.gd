@@ -127,10 +127,15 @@ func _walk(delta: float) -> void:
 		var at := _line.sample_baked(clampf(one.went, 0.0, length))
 		var ahead := (_line.sample_baked(clampf(one.went, 0.0, length - 3.0) + 3.0) - _line.sample_baked(clampf(one.went, 0.0, length - 3.0))).normalized()
 		var waits := before - one.went < CLOSE
+		# A gate or a door with the hero in it: they stand back, inside or out.
+		if one.went < 0.0:
+			waits = waits or (one.went > -1.0 and hero.distance_to(at) < ROUND)
+		elif one.went > length - SEES:
+			waits = waits or (one.went < length - ROUND and hero.distance_to(_line.sample_baked(length)) < ROUND)
 		if one.went >= 0.0 and hero != Vector2.INF:
 			var along := (hero - at).dot(ahead)
 			var across := (hero - at).dot(ahead.orthogonal())
-			var meets := along > -CLOSE and along < SEES and absf(across) < ROUND
+			var meets := along > -CLOSE and along < SEES and absf(across) < ROUND and one.went < length - SEES
 			one.aside = move_toward(one.aside, _room(at, ahead, across, one.aside) if meets else 0.0, PACE * 0.6 * delta)
 			waits = waits or (along > 0.0 and along < STOPS and absf(across - one.aside) < STOPS)
 		if not waits:

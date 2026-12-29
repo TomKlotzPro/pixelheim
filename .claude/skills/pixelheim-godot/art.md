@@ -40,6 +40,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | trees, bushes, reeds, crops, rocks | `nature.py` (with `trees.py`, `fields.py`) | `nature` | `Woods`, `Scatter`, `GroundDetail` |
 | shop boards | `signs.py` | `signs` | `ShopSign` |
 | courier's hill | `hill.py` | `hill` | `Hill` |
+| Blackiron's great wheel, a picture a step of its turn, its ropes, its cart, the bunkhouse's open door | `headframe.py` | `headframe` | `GreatWheel`, `PitCart`, `PitCrew` |
 | grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc`, `road_shape.gdshaderinc` |
 | the clouds, seen by their shadows | `clouds.py` | `cloud_shapes.png` | `cloud_shape.gdshaderinc` |
 | the square's floor | `square.py` | `square_0..4.png` | `Streets.floor_of` |

@@ -47,6 +47,13 @@ func test_the_way_is_open_ground_and_no_door() -> void:
 		assert_false(map.portals.has(cell), "%s is a door" % cell)
 
 
+func test_the_cart_stays_on_open_ground_before_the_gate() -> void:
+	var map := MapData.load_by_id(PitShift.MAP)
+	for y in range(int(PitCart.MOUTH), int(PitCart.END) + 1):
+		var cell := Packs.cell_of(Vector2(PitCart.RAIL, y))
+		assert_true(map.is_walkable(cell) and not map.portals.has(cell), "%s" % cell)
+
+
 func test_nobody_stands_in_their_way() -> void:
 	var line := _way()
 	for one: Dictionary in Npcs.on_map(PitShift.MAP, 0, []):

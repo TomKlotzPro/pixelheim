@@ -2,9 +2,11 @@
 # feature's flows, read after tools/flows.txt as its own, a line each as in
 # flows.txt. The wheel stands, a crow on its rim, until the Seam Warden is down;
 # then it turns by day and stands the night under its lamp. At dusk the shift
-# walks home, at six it goes back down, and somebody in its way is walked round.
+# walks home, at six it goes back down, and somebody in its way is walked round;
+# and the first cart of ore comes up a few seconds after whoever comes by day.
 wheel-still | --map blackiron --at 28,7 --day 3 --hour 12:00 alone | map=blackiron wheel=still | travel field +blackiron*
 wheel-turns | --map blackiron --at 28,7 --day 3 --hour 12:00 alone --hunted seam_warden --wait 1 | map=blackiron wheel=turns shift=in:0 | travel field +blackiron*
 wheel-stands | --map blackiron --at 28,7 --day 3 --hour 21:00 alone --hunted seam_warden | map=blackiron wheel=stands,lamp shift=in:6 | travel night +blackiron*
 shift-home | --map blackiron --at 26,9 --day 3 --hour 18:43 alone --hunted seam_warden --wait 3 | map=blackiron wheel=stands,lamp shift=home:[3-6]@26,1[0-6] | travel field +blackiron*
 shift-down | --map blackiron --at 29,12 --day 4 --hour 6:10 alone still --hunted seam_warden | map=blackiron shift=down:[56]@26,[5-8] | travel field +blackiron*
+ore-comes-up | --map blackiron --at 28,8 --day 3 --hour 12:00 alone --hunted seam_warden --wait 7 | map=blackiron orecart=[ut][a-z]+ | travel field +blackiron*

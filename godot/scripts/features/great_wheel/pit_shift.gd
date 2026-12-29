@@ -2,8 +2,9 @@ class_name PitShift
 extends MapLayer
 ## areas: travel field night +blackiron*
 ## Blackiron at work once the Seam Warden is down: when its great wheel turns
-## (GreatWheel) and when the shift walks home and back. Nothing is saved: the
-## warden's name among those hunted, and the clock, say it all.
+## (GreatWheel), when the shift walks home and back (PitCrew), and the ore that
+## comes up (PitCart). Nothing is saved: the warden's name among those hunted, and
+## the clock, say it all.
 
 const MAP := "blackiron"
 const WARDEN := "seam_warden"
@@ -17,6 +18,7 @@ const TOP := Vector2(483, 0)
 const WORKS := Vector2i(6 * 60 + 20, 18 * 60 + 30)
 const META := "great_wheel"
 const CREW := "pit_crew"
+const CART := "pit_cart"
 
 
 static func quiet() -> bool:
@@ -54,7 +56,10 @@ func build(view: MapView, slices: Slicer) -> void:
 			var crew := PitCrew.new(view)
 			view.actors.add_child(crew)
 			view.set_meta(CREW, crew)
-			crew.keep_hours(GameState.world.steps, true))
+			crew.keep_hours(GameState.world.steps, true)
+			var cart := PitCart.new(view)
+			view.actors.add_child(cart)
+			view.set_meta(CART, cart))
 
 
 ## The wheel or the crew of `view`, by its meta, or null.

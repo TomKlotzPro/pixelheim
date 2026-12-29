@@ -1,0 +1,111 @@
+class_name PitCart
+extends Node2D
+## areas: travel field +blackiron*
+## What the great wheel is for: by day, now and then, a cart of ore comes up out
+## of the mine with a miner behind it, down the rails to their end, is emptied
+## there and goes back down. It stops for whoever stands on the rails.
+
+## The rails, down the screen: under the gate's lintel, their end, and how near
+## the gate they are in its dark.
+const RAIL := 424.0
+const MOUTH := 80.0
+const END := 119.0
+const SILL := 12.0
+const PACE := 12.0
+## Seconds before the first cart, for whoever has just come, and between two; and
+## how long each of its three loads is seen.
+const FIRST := 4.0
+const RESTS := Vector2(24, 50)
+const TIPS := 1.1
+const LOADS := ["tub_full", "tub_half", "tub_empty"]
+## The miner's feet from the cart's: behind it coming up, round it, behind it
+## going back.
+const ROUND: Array[Vector2] = [Vector2(0, -9), Vector2(17, -6), Vector2(17, 9), Vector2(0, 11)]
+const WALKS := 20.0
+## Whoever stands this near ahead, in pixels, stops it.
+const CLEAR := Vector2(18, 20)
+
+var world: World
+## "" (down below), "up", "tips" or "back": what the report's cart= says.
+var doing := ""
+var _miner := PitMiner.new("pit_tall", 1.0, false)
+var _tub: Sprite2D
+var _wait := FIRST
+var _side := Curve2D.new()
+var _went := 0.0
+var _dice := RandomNumberGenerator.new()
+
+
+func _init(view: MapView) -> void:
+	add_to_group("decor")
+	_tub = WorldArt.sprite(GreatWheel.FAMILY, LOADS[0])
+	_tub.material = Npc.rim_material()
+	var shadow := Sprite2D.new()
+	shadow.texture = EnemyDrawing.shadow_texture(20)
+	shadow.material = EnemyDrawing.foot_shade()
+	shadow.position.y = -1.0
+	add_child(shadow)
+	add_child(_tub)
+	position = Vector2(RAIL, MOUTH)
+	visible = false
+	view.actors.add_child(_miner)
+	for at in ROUND:
+		_side.add_point(at)
+
+
+func _physics_process(delta: float) -> void:
+	if world == null:
+		return
+	_wait -= delta
+	match doing:
+		"":
+			if _wait <= 0.0 and PitShift.turns(GameState.world.steps):
+				_begin("up", 0)
+		"up":
+			if _roll(1.0, ROUND[0], delta) and position.y >= END:
+				_begin("tips", 0)
+				_wait = TIPS * LOADS.size()
+				_went = 0.0
+		"tips":
+			_load(clampi(LOADS.size() - ceili(_wait / TIPS), 0, LOADS.size() - 1))
+			_went = minf(_went + WALKS * delta, _side.get_baked_length())
+			var at := _side.sample_baked(_went)
+			_miner.walk(position + at, PitCrew._facing(_side.sample_baked(_went + 2.0) - at) if _went < _side.get_baked_length() - 2.0 else "up", delta)
+			if _wait <= 0.0 and _went == _side.get_baked_length():
+				_begin("back", 2)
+		"back":
+			if _roll(-1.0, ROUND[3], delta) and position.y <= MOUTH:
+				_begin("", 2)
+				_wait = _dice.randf_range(RESTS.x, RESTS.y)
+
+
+func _begin(what: String, load: int) -> void:
+	doing = what
+	visible = what != ""
+	_miner.appear(visible)
+	_load(load)
+	if what == "up":
+		position.y = MOUTH
+		_miner.position = position + ROUND[0]
+		for one: Node2D in [self, _miner]:
+			one.reset_physics_interpolation()
+
+
+func _load(load: int) -> void:
+	_tub.texture = WorldArt.texture(GreatWheel.FAMILY, LOADS[load])
+	_tub.offset = -WorldArt.foot(GreatWheel.FAMILY, LOADS[load])
+
+
+## A tick along the rails, `way` down or up them, the miner's feet `behind` the
+## cart's; false while somebody stands before it.
+func _roll(way: float, behind: Vector2, delta: float) -> bool:
+	var hero := world.player.global_position - (get_parent() as Node2D).global_position if world.player != null else Vector2.INF
+	var ahead := position + (behind if way < 0.0 else Vector2.ZERO)
+	var clear := absf(hero.x - RAIL) > CLEAR.x or (hero.y - ahead.y) * way < -4.0 or (hero.y - ahead.y) * way > CLEAR.y
+	if clear:
+		position.y += way * PACE * delta
+	_miner.walk(position + behind, "down" if way > 0.0 else "up", delta)
+	var out := (position.y - MOUTH) / SILL
+	_tub.self_modulate = PitMiner.IN_ROCK.lerp(Color.WHITE, snappedf(clampf(out, 0.0, 1.0), 0.25))
+	_miner.shade(PitMiner.IN_ROCK, out + behind.y / SILL)
+	return clear
