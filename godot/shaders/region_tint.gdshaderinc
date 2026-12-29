@@ -400,15 +400,16 @@ int land_burnt(vec2 px, int land, vec3 broad, vec4 fine) {
 	return burnt > BURNT.y ? LAND_ASH : (burnt > BURNT.w ? LAND_STUBBLE : (burnt > BURNT_DRY ? LAND_DRY : 0));
 }
 
-// Earth and straw are gold already: under a low sun's gold they came out neon
-// orange. They are spared this much of the hour's warmth, as shade is (sky_shade.gdshaderinc);
-// none once the dark comes, nor under a burning sky.
-const float EARTH_SPARED = 0.6;
+// Earth and straw are gold already: under the morning's gold they came out neon
+// orange. They are spared this much of the hour's warmth, as shade is
+// (sky_shade.gdshaderinc); less as the light goes, whose long shades, spared
+// it too, turned the earth grey.
+const float EARTH_SPARED = 0.5;
 
 vec3 earth_lit(vec3 earth) {
 	vec3 tone = max(world_tone.rgb, vec3(0.01));
 	float light = dot(tone, vec3(0.299, 0.587, 0.114));
-	float spared = EARTH_SPARED * smoothstep(1.0, 1.15, tone.r / tone.b) * smoothstep(0.45, 0.75, light);
+	float spared = EARTH_SPARED * smoothstep(1.0, 1.15, tone.r / tone.b) * smoothstep(0.78, 0.97, light);
 	return earth * mix(vec3(1.0), light / tone, spared * clamp((earth.r - earth.b) * 3.3, 0.0, 1.0));
 }
 

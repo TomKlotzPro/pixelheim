@@ -41,7 +41,7 @@ Scripts are in `godot/tools/hand/` unless a folder is named, sheets in `godot/as
 | shop boards | `signs.py` | `signs` | `ShopSign` |
 | grass, roads, paving, soil | `ground.py` | `land_*.png` | `meadow.gdshaderinc`, `road_shape.gdshaderinc` |
 | the clouds, seen by their shadows | `clouds.py` | `cloud_shapes.png` | `cloud_shape.gdshaderinc` |
-| the square's floor | `square.py` | `square_2..4.png` | `Streets.floor_of` |
+| the square's floor | `square.py` | `square_0..4.png` | `Streets.floor_of` |
 | water, banks, sand, rock | `water.py` | `shaders/paintbox.gdshaderinc` | the ground's shaders |
 | the hero in all they wear, and the pail | `hero.py` (`rig.py`, run first; `arms.py`, `pail.py`) | `hero/` | `HeroArt` |
 | villagers | `folk.py [names]` (`folk_looks.py`) | `folk/` | `Figures.villager` |

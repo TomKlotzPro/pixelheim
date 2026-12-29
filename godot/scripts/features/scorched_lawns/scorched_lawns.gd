@@ -3,9 +3,10 @@ extends MapLayer
 ## areas: town night +town-age*
 ## The village's grass round each house that still lies burnt: the lawns were
 ## fresh and in flower right up to the ruins the morning after the Night of
-## Ash. Cinders by the walls, stubble, then dry grass, further out downwind
-## (east, as that night's smoke did), drawn by the ground's own shader to its
-## roads' edges (region_tint.gdshaderinc's land_burnt), and no flower stands in it. It
+## Ash. Black by the walls, ash, the black line the fire stopped on, singed
+## straw, then dry grass, further out downwind (east, as that night's smoke
+## did), drawn by the ground's own shader to its roads' edges, the soot that
+## blew over those too (region_tint.gdshaderinc's land_burnt), and no flower stands in it. It
 ## is read from what has been rebuilt (Town.ruins), so a lawn is green again
 ## the day its house is; only drawn: nothing walks or blocks otherwise for it.
 
