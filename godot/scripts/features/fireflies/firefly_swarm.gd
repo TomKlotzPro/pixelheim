@@ -37,7 +37,7 @@ const IN_STEP := 0.05
 ## it goes out over the pools.
 const APART := 130.0
 const REACH := 96.0
-const GLOW := 0.34
+const GLOW := 0.2
 const COLOUR := Color(0.78, 0.9, 0.4)
 const PILLAR := [8, 34, 60]
 ## Seconds they come behind its front, where most are lit.
