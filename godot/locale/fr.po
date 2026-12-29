@@ -24304,6 +24304,10 @@ msgstr "Trop tard"
 msgid "Too soon"
 msgstr "Trop tôt"
 
+#: scripts/features/foxfire/feature.gd
+msgid "Stand still, and the whole wood lights up. A step, and it is only a path again."
+msgstr "Restez immobile, et tout le bois s'allume. Un pas, et ce n'est plus qu'un sentier."
+
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
 msgstr "Restez un peu. Les lettres attendront."

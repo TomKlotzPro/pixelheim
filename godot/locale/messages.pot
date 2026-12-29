@@ -24304,6 +24304,10 @@ msgstr ""
 msgid "Too soon"
 msgstr ""
 
+#: scripts/features/foxfire/feature.gd
+msgid "Stand still, and the whole wood lights up. A step, and it is only a path again."
+msgstr ""
+
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
 msgstr ""
