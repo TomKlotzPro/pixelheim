@@ -207,6 +207,7 @@ YETI_JAW = ['.FFtFFFFFFFtFf.', '.FdtkkkkkkktdF.', '..FFFdddddFFf..', '...ffFFFFF
 YETI_FACE = {
     'calm': YETI_TOP + ['bFkkokdFdokkkFb'] + YETI_NOSE + YETI_JAW,
     'blink': YETI_TOP + ['bFFkkkFFFkkkFFb'] + YETI_NOSE + YETI_JAW,
+    'asleep': YETI_TOP + ['bFFkkkFFFkkkFFb'] + YETI_NOSE[:3] + ['WWFdddddFWWWWWW', 'WWWWWWWWWWWWWbb', '.WWWWWWWWWWbbb.', '..WWWbbbbbbbb..'],  # his chin in the fur of his arm
     'roar': ['.WWW.......WWW.', '.WWWWW...WWWWW.', '.bWWWWWbWWWWWb.', 'WWFbbWWFWWbbFWW', 'WbddddbFbddddbW', 'bFkkokdFdokkkFb', '.FFdddFLFdddFF.', '.FLFddkdkddFLF.', '.FkkkkkkkkkkkF.',
              '.FktkmmmmmktkF.', '.FkmmmrrrmmmkF.', '.FkmmrrrrrmmkF.', '.FktkmrrrmktkF.', '..FkkkkkkkkkF..', '...ffFFFFFff...'],
     'ouch': YETI_TOP + ['bFFkkkFFFkkkFFb'] + YETI_NOSE + ['.FFFFkkkkkFFFf.', '.FFFkmmmmmkFFf.', '..FFkmrrrmkFf..', '...ffkkkkkff...']}
@@ -281,6 +282,8 @@ def yeti_pose(anim, i):
                 dict(hip=(3, -3, 0), lean=.36, twist=-.4, hands=((19, 12, -9), (-6, 16, -18)), aims=((.8, -.8, -.4), (-1, -.3, -.2)), spread=(.9, .4), face='calm', feet=((-5, 0), (4, 0)))][i]
     if anim == 'hurt':
         return dict(hip=(-3, -1, 0), lean=-.3, twist=.15, hands=((4, 27, 22), (6, 25, -21)), aims=((.4, 1, .4), (.4, 1, -.4)), spread=(1, 1), face='ouch', nod=.2)
+    if anim == 'lie':  # down on his arms: a drift that breathes
+        return dict(hip=(-7, -7, 0), puff=1.4 * i, lean=1.1, hands=((17, 4, 9), (17, 4, -10)), aims=((.4, -.1, -1), (.4, -.1, 1)), spread=(.2, .2), face='asleep', nod=.1, feet=((2, 0), (-1, 0)))
     up = ((.4, 1, .4), (.4, 1, -.4))
     return [dict(hip=(-3, -1, 0), lean=-.3, hands=((4, 27, 22), (6, 25, -21)), aims=up, spread=(1, 1), face='ouch', nod=.2, fall=.15),
             dict(fall=.7, lean=-.1, hands=((9, 34, 17), (10, 32, -17)), aims=((.8, .8, .3), (.8, .8, -.3)), spread=(1, 1), face='ouch', feet=((3, 2), (4, 1)), sole=.3),
@@ -838,6 +841,11 @@ KINDS = {'golem': (golem, golem_pose, (80, 80), (39, 66), (.98, -.9), [18, 24, 4
 
 
 HAULS = {'pack_mammoth': 2}  # stands and walks, and never fights: how many of COLUMNS it has
+CAMPS = {'yeti': [('lie', 2, 1)]}  # what one that camps does there, after all the rest
+
+
+def columns(kind):
+    return COLUMNS[:HAULS.get(kind)] + CAMPS.get(kind, [])
 
 
 def sheet(kind):
@@ -845,7 +853,7 @@ def sheet(kind):
     rows = []
     for away, yaw in enumerate(yaws):
         row = []
-        for anim, n, _ in COLUMNS[:HAULS.get(kind)]:
+        for anim, n, _ in columns(kind):
             for i in range(n):
                 clay = Clay(w, h, foot, yaw)
                 paint(clay, away, **pose(anim, i))
@@ -858,13 +866,14 @@ def sheet(kind):
 
 def told():
     """great.json: what the game needs to know of each."""
-    about, columns, at = {}, {}, 0
-    for anim, n, fps in COLUMNS:
-        columns[anim] = {'at': at, 'frames': n, 'fps': fps, 'loop': anim in ('idle', 'walk')}
-        at += n
+    about = {}
     for name, (_, pose, cell, _, _, body) in KINDS.items():
+        cols, at = {}, 0
+        for anim, n, fps in columns(name):
+            cols[anim] = {'at': at, 'frames': n, 'fps': fps, 'loop': anim in ('idle', 'walk', 'lie')}
+            at += n
         ground = [cell[0] // 2, 68 if cell[1] == 80 else 84]
-        about[name] = {'cell': cell, 'foot': ground, 'rows': ['towards', 'away'], 'columns': dict(list(columns.items())[:HAULS.get(name)]), 'body': body, 'lift': 0, 'lit': True,
+        about[name] = {'cell': cell, 'foot': ground, 'rows': ['towards', 'away'], 'columns': cols, 'body': body, 'lift': 0, 'lit': True,
                        'stride': round(cell[0] / (8 if name == 'wyvern' else 12), 1)}  # about what the foot that stands goes back in a frame
         if name == 'wyvern':  # how high its claws are over its shadow, a frame at a time
             high = lambda p: max(0, round(.94 * (17 + p.get('up', 0) - p.get('down', 0))))

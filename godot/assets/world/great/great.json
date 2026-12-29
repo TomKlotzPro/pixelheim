@@ -109,6 +109,12 @@
     "frames": 5,
     "fps": 8,
     "loop": false
+   },
+   "lie": {
+    "at": 22,
+    "frames": 2,
+    "fps": 1,
+    "loop": true
    }
   },
   "body": [
