@@ -73,6 +73,15 @@ func test_every_camp_has_a_place_for_each_of_its_pack() -> void:
 	assert_gt(camps, 70, "every camp under the sky, twice")
 
 
+## Saltmere's captain has his fire behind a boathouse's roof: he sat there with
+## his hat alone in sight.
+func test_nobody_sits_behind_a_roof() -> void:
+	var world := _world(MapData.load_by_id("saltmere"))
+	var captain: Enemy = _packs(world, false).filter(func(row: Array) -> bool: return row[0]["id"] == "coast_captain")[0][1][0]
+	assert_eq(captain.peace.camp.part, CampLife.SITS)
+	assert_eq(captain.peace.camp.spot, captain.home)
+
+
 func test_a_pack_goes_about_its_camp_one_at_a_time() -> void:
 	var world := _world(MapData.load_by_id("overworld"))
 	for row in _packs(world, false):

@@ -167,6 +167,10 @@ static func places(map: MapData, camp: Dictionary, does: String, front: float) -
 	var clear := minf(HEARTH + front, FURTHEST)
 	match does:
 		SITS, SLEEPS:
+			# By a fire behind a roof one stays where the pack came, in sight:
+			# Saltmere's captain showed his hat alone.
+			if NightShadows.is_house(map.tile_at(Packs.cell_of(fire) + Vector2i(0, 2))):
+				return [[camp["home"], fire - (camp["home"] as Vector2)]]
 			# Those no tree hides first.
 			for behind: bool in [false, true]:
 				for side in SIDES:
