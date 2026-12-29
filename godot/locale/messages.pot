@@ -2557,6 +2557,10 @@ msgid "A fine piece's French name no longer stacks two « de », and a door's na
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A fire on the snow glows amber to its very edge, the roads that climb are worn like roads, and the Mirefen's is the marsh's own peat."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A first-time tip now shows while the thing it's about is there, and waits for a better moment otherwise: no roll tip after the fight, no board tip inside the hall"
 msgstr ""
 
@@ -2690,6 +2694,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A lost fight still wakes you tucked into the inn's bed"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A mage's wand and a rogue's dagger show over the shoulder, whichever way the hero turns, and a shield stays on the arm through a wand's spells."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -3094,6 +3102,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "An inn bed names its price before it takes your gold: « A night here costs 10 gold », Sleep or Not tonight, and Esc keeps the gold"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "An old whale goes by far out off Saltmere, at dawn, at dusk or under the moon. One day, perhaps, she'll bring her calf past the end of the jetty."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -3818,6 +3830,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Deep Water"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Deer graze at the wood's edge at first light and before dark. They look up when somebody comes: go slowly, then stand still."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6353,6 +6369,10 @@ msgid "On a phone, first-time tips now name what you can touch on screen instead
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On clear nights the Frostgate has its northern lights: green and violet curtains that drift over the snow and lie brighter still in the frozen lake."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On the Night of Ash a message stands above the Next line instead of hiding it, so the key to press stays in sight; elsewhere the two take turns"
 msgstr ""
 
@@ -7586,6 +7606,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Some day camps sleep by their lit torch at night, a Z drifting up: walk right up to one or strike it and the whole pack wakes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Some evenings a fox trots by where the deer are not."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8870,6 +8894,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first night burns in earnest: smoke lit from below, ash coming down, and a pail in your hands to put the fires out"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first night says how to walk, each of the village's projects tells all it brings on its card, and a foe you strike on its way home turns and fights."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10353,6 +10381,10 @@ msgid "Whoever is struck keeps their face: a blow lights them up instead of turn
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Whoever stands behind a wall, a tent or a tree keeps a thin line of light you can make out at any hour, in the rain and by firelight too."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Whoever talks to you has a face: seventy of them, drawn one by one"
 msgstr ""
 
@@ -10474,6 +10506,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Worth the Gold"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Worth the Wait"
 msgstr ""
 
 #: assets/data/changelog.json
