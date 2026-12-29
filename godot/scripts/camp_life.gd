@@ -42,6 +42,10 @@ const GAP := 4.0
 ## What a tent hides of who stands behind it or against its side: this far
 ## from its middle, and this far up.
 const HIDES := Vector2(2.2, 2.5) * MapView.TILE
+## The most cells it walks to another place, and the longest it takes to
+## (someone in its way): then it stays where it has come.
+const WALK := 6
+const WALK_S := 12.0
 ## The seconds of a stay, from and to: seated, one look of the watch's, one
 ## stop, one drift; and on one's feet before sitting down again.
 const STAYS := {SITS: Vector2(10, 20), WATCHES: Vector2(3, 7), GOES: Vector2(5, 9), DRIFTS: Vector2(7, 14)}
@@ -86,6 +90,8 @@ static func of(map: MapData, pieces: Dictionary, spawn: Dictionary) -> Dictionar
 				camp[part] = Packs.middle(piece[part])
 		if not camp.has("fire"):
 			camp["fire"] = camp.get("log", camp["tent"])
+		# Its own pieces hide nobody: they are what one comes to.
+		camp["mine"] = pieces.keys().filter(func(cell: Vector2i) -> bool: return cell not in [tent, tent + Vector2i.RIGHT])
 		var cells: Array[Vector2] = []
 		var reach := int(Packs.rules()["wanderTiles"])
 		for y in range(-reach, reach + 1):
@@ -94,7 +100,8 @@ static func of(map: MapData, pieces: Dictionary, spawn: Dictionary) -> Dictionar
 				var off := at - (camp["tent"] as Vector2)
 				if not (absf(off.x) < HIDES.x and off.y < 1.0 and off.y > -HIDES.y) and stands(map, camp["home"], at):
 					cells.append(at)
-		camp["cells"] = cells
+		var in_sight := cells.filter(func(at: Vector2) -> bool: return _seen(map, camp, at, 0.0))
+		camp["cells"] = in_sight if in_sight.size() >= NARROW else cells
 		camp["way"] = _way_in(map, Packs.cell_of(camp["fire"]))
 		return camp
 	return {}
@@ -107,6 +114,14 @@ static func stands(map: MapData, home: Vector2, at: Vector2) -> bool:
 	if at.distance_to(home) > Packs.tiles("wanderTiles") or Hamlet.is_way(map.id, map.tile_at(cell)) or not Packs.walks_straight(map, at, at):
 		return false
 	return map.region_at(cell) == map.region_at(Packs.cell_of(home)) and not map.portals.has(cell) and not Packs.AROUND.any(func(step: Vector2i) -> bool: return map.portals.has(cell + step))
+
+
+## Whether one at `at` is seen whole: nothing stands in front of it (a bush, a
+## boulder), nor `aside` pixels to its sides.
+static func _seen(map: MapData, camp: Dictionary, at: Vector2, aside: float) -> bool:
+	return [Vector2(0, 14), Vector2(-aside, 0), Vector2(aside, 0)].all(func(off: Vector2) -> bool:
+		var cell := Packs.cell_of(at + off)
+		return map.is_walkable(cell) or cell in camp["mine"])
 
 
 ## Which way one comes to a fire at `hearth` from: the nearest road, else
@@ -141,7 +156,7 @@ static func places(map: MapData, camp: Dictionary, does: String, front: float) -
 		SITS, SLEEPS:
 			for side in SIDES:
 				var at := (fire + side * clear).round()
-				if stands(map, camp["home"], at):
+				if stands(map, camp["home"], at) and _seen(map, camp, at, HEARTH):
 					out.append([at, fire - at])
 			if out.is_empty() or does == SLEEPS:
 				var near: Array[Vector2] = (camp["cells"] as Array[Vector2]).duplicate()
@@ -235,6 +250,8 @@ func live(delta: float) -> void:
 	if walking and left > 0.0 and foe.global_position.distance_to(spot) > 1.0:
 		foe.velocity = foe.route.heading(spot - foe.global_position, delta) * EnemyPeace.WANDER_SPEED
 	elif walking:
+		if left <= 0.0:
+			spot = foe.global_position
 		stay()
 	elif left <= 0.0:
 		_next()
@@ -282,7 +299,7 @@ func _next() -> void:
 func _set_off() -> void:
 	walking = true
 	foe.peace.take("idle")
-	left = 1.0 + 2.0 * foe.global_position.distance_to(spot) / EnemyPeace.WANDER_SPEED
+	left = WALK_S
 
 
 ## Its next place for its part, clear of everyone's: false with none.
@@ -298,6 +315,10 @@ func _pick() -> bool:
 		# On its feet or seated, what it holds may be over another.
 		drawn.y = minf(drawn.y, FigureArt.width(foe.art) + GAP)
 	var open := places(foe.world.map, camp, does, drawn.x).filter(func(place: Array) -> bool: return (place[0] as Vector2).distance_to(from) > 1.0 and _clear(place[0], others))
+	if from != Vector2.INF:
+		var here := Packs.cell_of(foe.global_position)
+		var grid := Packs.route_grid(foe.world.map, Rect2i(Packs.cell_of(foe.home), Vector2i.ONE).grow(int(Packs.rules()["wanderTiles"])))
+		open = open.filter(func(place: Array) -> bool: return Packs.route(grid, here, Packs.cell_of(place[0])).size() in range(1, WALK + 2))
 	if open.is_empty():
 		return false
 	# The best few: a watch keeps to the side one comes from, a seat beside the
@@ -339,9 +360,9 @@ func _squeeze() -> void:
 	var others := _others()
 	var fire: Vector2 = camp["fire"]
 	spot = foe.position
-	for at: Vector2 in camp["cells"]:
-		if at.distance_to(fire) > NEAREST and _room(at, others) > _room(spot, others):
-			spot = at
+	for place in places(foe.world.map, camp, SLEEPS, NEAREST - HEARTH):
+		if _room(place[0], others) > _room(spot, others):
+			spot = place[0]
 	look = fire - spot
 
 
