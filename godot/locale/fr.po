@@ -24132,6 +24132,10 @@ msgstr "Trop tard"
 msgid "Too soon"
 msgstr "Trop tôt"
 
+#: scripts/features/hill/hill_screen.gd
+msgid "Stay a while. The letters will keep."
+msgstr "Restez un peu. Les lettres attendront."
+
 #: scripts/features/kings_count/kings_count.gd
 msgid "Dropped!"
 msgstr "Lâché !"

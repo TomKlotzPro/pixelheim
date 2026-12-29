@@ -24132,6 +24132,10 @@ msgstr ""
 msgid "Too soon"
 msgstr ""
 
+#: scripts/features/hill/hill_screen.gd
+msgid "Stay a while. The letters will keep."
+msgstr ""
+
 #: scripts/features/kings_count/kings_count.gd
 msgid "Dropped!"
 msgstr ""

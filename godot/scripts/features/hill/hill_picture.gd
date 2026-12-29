@@ -1,0 +1,123 @@
+class_name HillPicture
+extends TitlePicture
+## areas: travel night screen +overworld*
+## The title's painting as the world has it now, seen from the courier's hill
+## (HillScreen): the hour is the game's clock (`steps`), the village stands at
+## its own `age`, the lighthouse burns once it is lit (`beacon`), and the
+## dragon sleeps on his ledge while the story has him there (`dragon_home`).
+## What stirs in it, the wind, the smoke and the cat, is the title's own.
+
+## The light by the clock: [minute of the day, hours.png's row], and it turns
+## from each to the next.
+const CLOCK := [
+	[0, NIGHT], [200, NIGHT], [285, DAWN], [375, DAWN], [540, DAY], [960, DAY],
+	[1095, GOLDEN], [1145, GOLDEN], [1200, DUSK], [1275, NIGHT], [1440, NIGHT],
+]
+## How far the evening has fallen at each row (TitlePicture.evening).
+const FALLEN := {GOLDEN: 0.0, DUSK: 1.0, NIGHT: 2.0, DAWN: 0.9, DAY: 0.0}
+## The first and the last to change, by the clock: the lamps lit and put out,
+## the stars out and gone, and the sun in the glass and gone from it.
+const LIT := Vector2(1120.0, 1200.0)
+const UNLIT := Vector2(345.0, 245.0)
+const STARS_OUT := Vector2(1215.0, 1330.0)
+const STARS_GONE := Vector2(285.0, 190.0)
+const SUN_IN := Vector2(1010.0, 1060.0)
+const SUN_GONE := Vector2(1080.0, 1125.0)
+const NOON := 720.0
+## A lamp's three steps up, in minutes.
+const LIGHTS := 6.0
+## The painting's own time it opens at: its smoke up, its wind blowing.
+const UNDER_WAY := 14.0
+## What the painting shows the village at last (TitlePicture's own valley).
+const WHOLE := 4
+
+var steps := 0.0
+var age := WHOLE
+var beacon := true
+## Whether the dragon is home; and free, he goes for a turn now and then, as
+## the title has him.
+var home := true
+var free := false
+
+
+func _ready() -> void:
+	seconds = UNDER_WAY
+	if age < WHOLE:
+		places.merge(places["ages"][age], true)
+	if not beacon:
+		places["lamps"] = places["lamps"].filter(func(lamp: Array) -> bool: return lamp[2] != "h")
+	super()
+	if age < WHOLE:
+		layers["valley"].texture = load(DIR + "valley_%d.png" % age)
+
+
+## Whether Saltmere's lighthouse is lit: the post's third mark there (Hubs).
+static func lighthouse_lit(post: PostState) -> bool:
+	return Hubs.step(post, "saltmere") >= 3
+
+
+## Whether the dragon is on his ledge: asleep until the fifth letter shakes
+## the mountain, and home again once the story is told.
+static func dragon_home(progression: ProgressionState, settlement: SettlementState) -> bool:
+	if Bells.over(progression):
+		return MainQuest.next_step(progression, settlement).is_empty()
+	return progression.bells == Bells.NONE and not Bells.due(progression, settlement)
+
+
+## The minute of the day, 0 at midnight (DayNight.minute_of), its seconds too.
+func minute() -> float:
+	return fposmod(steps + DayNight.MORNING_MINUTE, float(DayNight.DAY_CYCLE_STEPS))
+
+
+func between() -> Vector3:
+	var at := minute()
+	for i in range(1, CLOCK.size()):
+		if at < CLOCK[i][0]:
+			return Vector3(CLOCK[i - 1][1], CLOCK[i][1], smoothstep(float(CLOCK[i - 1][0]), float(CLOCK[i][0]), at))
+	return Vector3(NIGHT, NIGHT, 0.0)
+
+
+## What it shows, for the harness's report.
+func says() -> String:
+	var at := DayNight.clock(steps)
+	var turn := between()
+	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"]
+
+
+func evening() -> float:
+	var turn := between()
+	return lerpf(FALLEN[int(turn.x)], FALLEN[int(turn.y)], turn.z)
+
+
+func sunlit(lamp: Array) -> bool:
+	var turn := _turn(lamp)
+	return lamp[2] == "w" and minute() > lerpf(SUN_IN.x, SUN_IN.y, turn) and minute() < lerpf(SUN_GONE.x, SUN_GONE.y, turn)
+
+
+## Lit one by one at nightfall; in the morning the last lit goes out first.
+func _shine(lamp: Array) -> float:
+	var turn := _turn(lamp)
+	if minute() < NOON:
+		return 1.0 - _up(minute() - lerpf(UNLIT.x, UNLIT.y, turn))
+	return _up(minute() - lerpf(LIT.x, LIT.y, turn))
+
+
+static func _up(since: float) -> float:
+	return clampf(ceilf(since / LIGHTS * 3.0) / 3.0, 0.0, 1.0)
+
+
+func _out(star: Dictionary) -> bool:
+	var turn: float = star["turn"]
+	if minute() < NOON:
+		return minute() < lerpf(STARS_GONE.x, STARS_GONE.y, turn)
+	return minute() > lerpf(STARS_OUT.x, STARS_OUT.y, turn)
+
+
+func _asleep() -> bool:
+	return home and (not free or super())
+
+
+func _pose_dragon() -> void:
+	dragon.visible = false
+	if home and free:
+		super()

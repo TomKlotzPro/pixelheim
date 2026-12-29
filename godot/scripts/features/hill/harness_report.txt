@@ -1,0 +1,4 @@
+# The courier's hill's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_hill(report)` in feature.gd.
+hill | while the painting is open from the courier's hill: the clock it shows, the hour's light it is nearest, the village's age, its lamps lit of all, whether the lighthouse has its lamp, and the dragon home or away: 19:12 golden age 3 lamps 9/27 lighthouse dragon home
