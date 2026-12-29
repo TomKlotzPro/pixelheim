@@ -382,13 +382,16 @@ func _clear(at: Vector2, others: Array[Enemy]) -> bool:
 
 
 ## Its first place in a camp too narrow for it: as far from the others as may
-## be, or where it came.
+## be; where it came, with no ground at all.
 func _squeeze() -> void:
 	var others := _others()
 	var fire: Vector2 = camp["fire"]
 	spot = foe.position
+	var widest := -1.0
 	for place in places(foe.world.map, camp, SLEEPS, NEAREST - HEARTH):
-		if _room(place[0], others) > _room(spot, others):
+		var room := _room(place[0], others)
+		if room > widest:
+			widest = room
 			spot = place[0]
 	look = spot - fire if part == WATCHES and not foe.peace.asleep else fire - spot
 
