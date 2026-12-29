@@ -274,6 +274,9 @@ func test_the_pack_says_better_worse_or_mixed() -> void:
 	var staff := _carry("apprentice_staff")
 	staff["bonus"] = 20
 	assert_eq(state.trade.verdict(staff), "mixed", "it scales with another stat: no plain upgrade")
+	var bow := _carry("hunting_bow")
+	bow["affixes"] = {"dexterity": 1}
+	assert_eq(state.trade.verdict(bow), "worse", "less Attack, and a point of a stat no use to the hero")
 	assert_eq(state.trade.verdict(_carry("leather_cap")), "better", "an empty slot")
 	assert_eq(state.trade.verdict({"itemId": "bread", "uid": "x"}), "", "nothing wears it")
 
