@@ -117,7 +117,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 - Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - `BlockersLayer.slants` cuts and fills the cells' corners where that line slants, so one walks along it; never by water or black ice.
 - The plan only reads the map.
-- What is caught in the rock is seen at the second look: low, broken, never like a floor.
+- What is caught in the rock is low, broken, never like a floor.
 - An `ice` tile is drawn frozen by `frozen.gdshaderinc`. Black ice (`glaze`) is `glaze_over` in `frozen.gdshader`, and `IceMirror` hangs whoever stands on it under their feet.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
@@ -125,7 +125,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 - `TentArt.SLEEPERS` says which species sleeps in which tent; the others take the `traveller`'s. A tent stands on two cells, its measures from `tents.json`: `flaps`, `lamp`, `smoke`, `door`.
 - `TentArt.pitch` stands one with its shadow and its smoke. The glow before its door is a picture: a tent adds no light to a map.
-- `CampsLayer.plan_camps` places a pack's tent, fire, bedroll and log. None of them may close a way (`test_ways`).
+- `CampsLayer.plan_camps` places a pack's tent, fire (`COOKS`: what hangs over it), bedroll and log. None may close a way (`test_ways`).
 
 ## A person, and what the hero wears
 
