@@ -203,7 +203,9 @@ func beside() -> Dictionary:
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		if not villager.away:
-			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data):
+			# One lying under a beam, by the hand they hold out as well.
+			var hand := [villager.cell + Vector2i.LEFT] if villager.lying() else []
+			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data) + hand:
 				occupied[cell] = villager.data
 				standing[cell] = villager
 	var found := Npcs.beside(occupied, world.player_cell, Vector2i(world.player.facing))
