@@ -246,8 +246,8 @@ def marks(c, m, skin, blade, s, a):
         at(near(s0, a0, .011, .2), C(HIDE, 2))
     at(near(BLOWHOLE + .014, .05, .02, .5), C(HIDE, 0))
     at(near(BLOWHOLE, -.05, .014, .42), C(HIDE, 3))
-    for i, long in ((0, .3), (1, .4), (2, .22)):
-        at(skin & (np.abs(s - .4 - .017 * i - (a - .7) * (.085 + .012 * i)) < .0042) & (np.abs(a - .72 + .07 * i) < long), C(HIDE, 3))
+    for i, long in ((0, .26), (1, .4), (2, .3)):
+        at(skin & (np.abs(s - .39 - .027 * i - (a - .7) * (.05 + .008 * i)) < .0056) & (np.abs(a - .74 + .06 * i) < long), C(HIDE, 3))
     for s0, a0, r in ((.2, .62, 1.), (.222, .9, .8), (.182, .95, .7), (.6, .55, .8), (.578, .8, .6)):
         at(near(s0, a0, .013 * r, .2 * r), C('pallor', 1))
         at(near(s0 - .003, a0 - .06, .009 * r, .13 * r), C('pallor', 3))

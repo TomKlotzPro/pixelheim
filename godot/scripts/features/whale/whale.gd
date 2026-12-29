@@ -87,8 +87,9 @@ func _ready() -> void:
 			_parts[part].material = dark.duplicate()
 	for part: String in ["over", "calf_over", "breath", "calf_breath"]:
 		_add(view.actors, part)
-		if part.ends_with("breath"):
-			# Lit by its hour, but never rimmed: a low sun set fire to it.
+		if part != "over":
+			# Lit by its hour, but never rimmed: a low sun set fire to a breath and
+			# made a little boat of the calf.
 			_parts[part].material = Relief.material(Relief.PLAIN, false)
 	_show()
 
