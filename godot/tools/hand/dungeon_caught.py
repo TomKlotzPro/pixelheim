@@ -169,7 +169,7 @@ def king():
     c.rect(6, 27, 66, 30, C(R, 2)); c.rect(6, 27, 65, 27, C(R, 4)); c.rect(8, 17, 64, 26, C(R, 2)); c.rect(7, 15, 65, 16, C(R, 3)); c.rect(7, 15, 64, 15, C(R, 4))  # his chest
     for i, x in enumerate(range(10, 62, 9)):
         c.rect(x, 18, x + 6, 25, C(R, 1)); c.rect(x, 25, x + 6, 25, C(R, 3)); c.rect(x + 6, 18, x + 6, 25, C(R, 3))
-        c.map(x + 2, 19, (['.g.', 'ggg', '.g.', '.g.', 'g.g'], ['ggg', 'g.g', 'ggg', '.g.', '.g.'])[i % 2], {'g': C(R, 3)} if i != 3 else {'g': C(G, 2)})
+        c.map(x + 2, 19, (['...', 'g.g', 'ggg', 'ggg', '...'], ['ggg', 'g.g', 'ggg', '.g.', '.g.'])[i % 2], {'g': C(R, 3)} if i != 3 else {'g': C(G, 2)})
     # and himself, in stone, on the lid: hands on the hilt
     c.fill(poly(c.h, c.w, [(17, 11), (24, 9), (34, 9), (48, 11), (58, 11), (59, 14), (16, 14)]), R, 3)
     stroke(c, spline((17, 11), (25, 8), (34, 9), (47, 11), (57, 11), n=60), C(R, 5))
