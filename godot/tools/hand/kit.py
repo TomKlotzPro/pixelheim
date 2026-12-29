@@ -146,12 +146,12 @@ PAINTBOX = {
     'umbra':   ['2a1550', '4f2a96', '7d4ad6', 'ae86ff', 'e6d6ff'],
     # the rock the rooms under the ground were cut in, seen past their walls (dungeon_deep.py): from each one's dark up, in half steps.
     # Its dark is a hair off that of any other ramp: the game lays the rock wherever a wall's picture has it (dungeon.gdshader)
-    'mould':   ['2d2036', '40303f', '543f48', '6d5350', '8c6d5e', 'b19377'],
-    'lode':    ['2a1c36', '42293d', '583747', '754b4a', '965f50', 'bd8a62'],
-    'abyss':   ['15243f', '1c3a53', '255265', '326c70', '4a8a83', '7fb39c'],
-    'floe':    ['1c2559', '2a3a80', '384ea2', '5069c0', '7a93dc', 'b4c9f4'],
+    'mould':   ['2d2036', '45313c', '5d4343', '7b594a', 'a07a5c', 'c8a67c'],
+    'lode':    ['2a1c36', '482c3f', '643e49', '84544d', 'a66a54', 'cc9868'],
+    'abyss':   ['15243f', '1e4159', '2a5f6f', '3b7e7d', '589d90', '93c5a9'],
+    'floe':    ['132646', '183b63', '20557f', '2f7799', '6aa8bc', 'c0e4e2'],
     'sunk':    ['1b1f42', '34375f', '535881', '7b84a8', 'aab6cc'],  # wood, seen through an arm's length of ice
-    'marble':  ['2d2037', '3a2d4b', '4a3a5d', '5f4f74', '80709a', 'ab9cc0'],
+    'marble':  ['2d2037', '413153', '574569', '716084', '9181a9', 'bbadcd'],
     'minefield': ['2d2032', '4b3841', '68514f', '876f69', 'a58d80', 'c7b19c'],  # Blackiron's ground: the ash over red earth (ground.py)
     'underwood': ['16292a', '1f3a2c', '2b5239', '3f7446', '639b4f', 'a3c55f'],  # what grows in the dark between the trunks; its second tone is Woods.DEPTHS
 }

@@ -38,17 +38,20 @@ uniform bool barred = false;
 uniform float told : hint_range(0.0, 1.0) = 0.0;
 const vec3 COMING = vec3(0.2, 0.62, 1.0);
 // The rock the rooms were cut in, wherever a wall's picture has `rock_ink`
-// (DungeonArt.deep); and a texel a cell, the picture's EDGE of one round the
+// (DungeonArt.deep; its alpha: how much of it the dark takes), and where in it
+// this floor begins; and a texel a cell, the picture's EDGE of one round the
 // map with them, how far into it each lies (DungeonArt.paint's `buried`), in
 // fifths of a cell.
 uniform sampler2D rock : filter_nearest, repeat_enable, hint_default_black;
 uniform sampler2D buried : filter_linear, repeat_disable, hint_default_black;
 uniform vec3 rock_ink = vec3(-1.0);
+uniform vec2 rock_from;
 // It is whole behind the coping, and goes under by steps, their edges
-// wandering, in this many cells.
-const float SEEN_TO = 2.4;
-const float GONE_BY = 7.4;
-const float STEPS = 5.0;
+// wandering, in this many cells, until the dark has this much of it.
+const float SEEN_TO = 2.0;
+const float GONE_BY = 6.8;
+const float STEPS = 4.0;
+const float GONE = 0.9;
 
 varying vec2 world_pos;
 
@@ -125,7 +128,7 @@ float buried_at(vec2 px) {
 	vec2 past = max(max(-px, px - map_pixels), vec2(0.0));
 	float cells = texture(buried, (px + CELL) / (map_pixels + 2.0 * CELL)).r * 51.0 + max(past.x, past.y) / CELL;
 	cells += 1.8 * (value_noise(floor(px / 2.0) * 2.0 / 21.0) - 0.5);
-	return clamp(ceil((cells - SEEN_TO) / (GONE_BY - SEEN_TO) * STEPS) / STEPS, 0.0, 1.0);
+	return GONE * clamp(ceil((cells - SEEN_TO) / (GONE_BY - SEEN_TO) * STEPS) / STEPS, 0.0, 1.0);
 }
 
 void vertex() {
@@ -179,10 +182,13 @@ void fragment() {
 	}
 	if (rock_ink.r >= 0.0) {
 		vec3 c = to_display(COLOR.rgb);
+		float under_it = buried_at(px);
 		if (distance(c, rock_ink) < 0.002) {
-			c = texture(rock, px / vec2(textureSize(rock, 0))).rgb;
+			vec4 deep = texture(rock, (px + rock_from) / vec2(textureSize(rock, 0)));
+			c = deep.rgb;
+			under_it *= deep.a;
 		}
-		COLOR.rgb = to_canvas(mix(c, rock_ink, buried_at(px)));
+		COLOR.rgb = to_canvas(mix(c, rock_ink, under_it));
 	}
 	NORMAL_MAP = relief > 0.0 && !under ? RELIEF_SHAPE(RELIEF_CARVED, true) : RELIEF_FLAT;
 }

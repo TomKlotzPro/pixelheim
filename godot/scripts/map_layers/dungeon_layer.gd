@@ -83,6 +83,7 @@ static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) ->
 	var ground := _laid(painted["ground"], view.stone)
 	var cut := _stone(data, {})
 	cut.set_shader_parameter("rock", DungeonArt.deep(plan["look"]))
+	cut.set_shader_parameter("rock_from", DungeonArt.ROCK_FROM.get(data.id, Vector2(hash(data.id) % 512, 0)))
 	cut.set_shader_parameter("rock_ink", Vector3(painted["dark"].r, painted["dark"].g, painted["dark"].b))
 	cut.set_shader_parameter("buried", ImageTexture.create_from_image(painted["buried"]))
 	var rock := _laid(painted["rock"], cut)
