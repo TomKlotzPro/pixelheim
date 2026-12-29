@@ -158,8 +158,9 @@ vec3 road_wear(vec2 px, vec2 stray) {
 }
 
 // The road's field at map pixel `p` as its cells lie, and its slope per art
-// pixel; last how much of what lies round it is a road's end (0..1).
-vec4 road_cells_field(vec2 p) {
+// pixel; last how much of what lies round it is a road's end (0..1). `carted`
+// becomes how much of the road round it carts run on (the mask's blue).
+vec4 road_cells_field(vec2 p, out float carted) {
 	vec2 at = p / CELL - 0.5;
 	vec2 base = floor(at);
 	vec2 f = at - base;
@@ -168,12 +169,16 @@ vec4 road_cells_field(vec2 p) {
 	vec4 sx = road_slope(f.x);
 	vec4 sy = road_slope(f.y);
 	vec4 sum = vec4(0.0);
+	vec2 all = vec2(0.0, 0.001);
 	for (int j = 0; j < 4; j++) {
 		for (int i = 0; i < 4; i++) {
-			float w = road_texel(ivec2(base) + ivec2(i - 1, j - 1)).r;
+			vec4 cell = road_texel(ivec2(base) + ivec2(i - 1, j - 1));
+			float w = cell.r;
+			all += w > 0.0 ? wx[i] * wy[j] * vec2(step(0.5, cell.b), 1.0) : vec2(0.0);
 			sum += vec4(w * vec3(wx[i] * wy[j], sx[i] * wy[j], wx[i] * sy[j]), w > 0.0 && w < 0.95 ? wx[i] * wy[j] : 0.0);
 		}
 	}
+	carted = all.x / all.y;
 	return vec4(sum.x, sum.yz / CELL, sum.w);
 }
 
@@ -185,10 +190,10 @@ vec2 road_bend(vec2 px) {
 // How far out of a road's edge the art pixel `px` of the plane lies, in
 // pixels (under 0: on the road), and which way the road's middle is from
 // there; `level` becomes its field and its slope per pixel where carts run
-// (the mask's blue). `swing` and `fine` are the land's there (land_broad,
+// (the mask's blue), and how surely they do (0 where their way ends). `swing` and `fine` are the land's there (land_broad,
 // land_fine); `soft`: nothing leans over it from the sides (the snow).
-vec3 road_edge(vec2 px, float swing, vec4 fine, bool soft, out vec2 level) {
-	level = vec2(0.0);
+vec3 road_edge(vec2 px, float swing, vec4 fine, bool soft, out vec3 level) {
+	level = vec3(0.0);
 	vec2 p = px + 0.5 - map_origin;
 	vec4 here = road_life ? road_texel(ivec2(floor(p / CELL))) : vec4(0.0);
 	bool carts = here.b > 0.5;
@@ -197,14 +202,15 @@ vec3 road_edge(vec2 px, float swing, vec4 fine, bool soft, out vec2 level) {
 	}
 	float free = road_free(p);
 	vec2 bend = road_bend(px) * free;
-	vec4 field = road_cells_field(p + bend);
+	float carted;
+	vec4 field = road_cells_field(p + bend, carted);
 	// Where it ends it is lost in patches, the grass coming back over it.
 	float lost = land_broad(px * 2.3 + 131.0).g;
 	field.x -= field.w * ROAD_LOST * smoothstep(0.42, 0.62, 0.7 * lost + 0.3 * fine.g);
 	float slope = max(length(field.yz), 0.002);
 	vec2 way = field.yz / slope;
 	float bitten = land_broad(px * 2.7 + 90.0).b - 0.5;
-	level = carts ? vec2(field.x + bitten * slope * RUTS_SWAY, slope) : vec2(0.0);
+	level = carts ? vec3(field.x + bitten * slope * RUTS_SWAY, slope, clamp((carted - 0.5) * 2.4, 0.0, 1.0)) : vec3(0.0);
 	if (here.a < 0.5) {
 		return vec3(-ROAD_FAR, way);
 	}
@@ -270,10 +276,11 @@ const float RUTS_TURN = 0.52;
 
 // How worn a road is at art pixel `px`: the land's own strokes, that lay
 // across a road running down the screen in ruled bands, so there (`down`)
-// they are drawn out along it.
+// they are turned along it, and half as long: whole, they poured down it
+// like water.
 float road_worn_at(vec2 px, float down) {
 	float worn = 0.74 * land_broad(px).g + 0.26 * land_fine(px).g;
-	return down > 0.0 ? mix(worn, 0.74 * land_broad(px.yx).g + 0.26 * land_fine(px.yx).g, down) : worn;
+	return down > 0.0 ? mix(worn, 0.74 * land_broad(px.yx * vec2(2.0, 1.0)).g + 0.26 * land_fine(px.yx).g, down) : worn;
 }
 
 int road_tone(float worn) {
@@ -283,9 +290,9 @@ int road_tone(float worn) {
 // A road at an art pixel, `deep` pixels in from its edge, `way` its middle's
 // side, `field` the road's field there and its slope; `land` its inks;
 // `wear` as road_wear has it.
-vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec2 field, vec3 wear) {
+vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec3 field, vec3 wear) {
 	if (land == LAND_RIME) {
-		return snow_road_at(px, broad, fine, deep, way, field);
+		return snow_road_at(px, broad, fine, deep, way, field.xy);
 	}
 	// The far turf's shadow on it, and a thinner one from the west.
 	if (deep < 2.0 * max(way.y, 0.0) + 1.2 * max(way.x, 0.0)) {
@@ -302,24 +309,26 @@ vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec
 		bool lane = field.x < 0.72 && field.y < 0.04;
 		float line = (field.x - (lane ? RUT_LANE : RUT_ROAD)) / field.y;
 		// Grass between its wheels, its blades up over the far ones, thinning to
-		// nothing where more folk pass and before a crossing.
+		// nothing where more folk pass and before a crossing. (Never ash: a strip
+		// of it read as a crack down the road.)
 		float turf = min(line - TURF_IN, field.x > TURF_NARROW ? (field.x - TURF_WIDE) / field.y : 99.0) - (fine.b - 0.5) * 4.0 + (fine.a - 1.0) * max(way.y, 0.0) + (fine.r - 0.5) * 5.0 * abs(way.x);
-		turf -= max(TURF_FROM - broad.r, 0.0) * 40.0 + (1.0 - wear.z) * 40.0;
+		turf -= max(TURF_FROM - broad.r, 0.0) * 40.0 + (1.0 - wear.z) * 40.0 + (1.0 - field.z) * 9.0;
 		// In clumps along it, never a ruled band.
 		turf += turf > -4.0 ? (land_broad(px * 4.3 + 17.0).b - 0.5) * 11.0 : 0.0;
-		if (road_turf && !lane && turf > 0.0) {
+		if (road_turf && !lane && land != LAND_CINDER && turf > 0.0) {
 			bool bare;
-			return land_at(px, land == LAND_CINDER ? ash_of(px, broad) : (land == LAND_SOIL ? LAND_MIRE : 0), broad, fine, turf, -way, bare);
+			return land_at(px, land == LAND_SOIL ? LAND_MIRE : 0, broad, fine, turf, -way, bare);
 		}
 		// The ruts: a groove, darkest under its near lip, the light on its far
-		// side, thinning out where the next pair takes over.
-		float worn_in = min(abs(broad.b - RUTS_TURN) * 14.0, 1.1) * step(0.12, fine.g);
+		// side, thinning out where the next pair takes over and where the carts
+		// go their own ways.
+		float worn_in = min(min(abs(broad.b - RUTS_TURN) * 14.0, 1.1), (field.z - fine.b * 0.6) * 4.0) * step(0.12, fine.g);
 		float rut = line + (broad.b > RUTS_TURN ? 1.6 : -0.6);
 		float side = way.x + way.y > 0.0 ? 1.0 : -1.0;
 		if (abs(rut) < worn_in) {
-			return land_ink(land, max(tone - (rut * side < 0.0 ? 2 : 1), 1));
+			return land_ink(land, max(tone - (rut * side < 0.0 && wear.y < 0.5 ? 2 : 1), 1));
 		}
-		if (worn_in > 0.6 && fine.g > 0.35 && abs(rut - 1.6 * side) < 0.5) {
+		if (worn_in > 0.6 && fine.g > 0.35 + 0.3 * wear.y && abs(rut - 1.6 * side) < 0.5) {
 			return land_ink(land, min(tone + 1, 6));
 		}
 	}

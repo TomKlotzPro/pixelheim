@@ -491,7 +491,7 @@ void fragment() {
 		}
 		base.a = wood.x >= 0.0 || leaf > 0 ? 1.0 : 0.0;
 	}
-	vec2 level;
+	vec3 level;
 	vec3 road = road_edge(art, broad.b, fine, soft, level);
 	bool on_road = road.x < 0.0;
 	vec4 tint = region_tone(art, broad, fine, road.yz, on_road);
