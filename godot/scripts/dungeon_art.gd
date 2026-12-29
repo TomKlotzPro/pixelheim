@@ -28,13 +28,13 @@ const BLOCK := MapView.LIGHT_BLOCK * TILE
 const NEXT := 5
 const ACROSS := 7
 ## Where in its look's rock (`deep`) each floor begins, so that the best of it
-## shows by its halls; a floor laid for the day begins by its name.
+## shows by its halls; a cave of no dungeon begins by its name.
 const ROCK_FROM := {
-	"seacave": Vector2(144, 88), "seacave_galleries": Vector2(16, 352), "seacave_grotto": Vector2(384, 144),
-	"shafts": Vector2(208, 80), "shafts_gallery": Vector2(64, 240), "shafts_blackseam": Vector2(104, 224),
-	"cellars": Vector2(448, 352), "cellars_crypt": Vector2(480, 240), "cellars_hall": Vector2(376, 352),
-	"icecave": Vector2(216, 272), "icecave_lake": Vector2(488, 104), "icecave_glass": Vector2(24, 360),
-	"vault_1": Vector2(472, 304), "vault_2": Vector2(376, 120), "vault_3": Vector2(368, 320), "vault_4": Vector2(352, 120), "vault_5": Vector2(336, 320),
+	"seacave": Vector2(24, 96), "seacave_galleries": Vector2(16, 352), "seacave_grotto": Vector2(384, 144),
+	"shafts": Vector2(256, 240), "shafts_gallery": Vector2(64, 240), "shafts_blackseam": Vector2(112, 224),
+	"cellars": Vector2(448, 352), "cellars_crypt": Vector2(472, 240), "cellars_hall": Vector2(328, 224),
+	"icecave": Vector2(216, 272), "icecave_lake": Vector2(168, 168), "icecave_glass": Vector2(72, 272),
+	"vault_1": Vector2(304, 104), "vault_2": Vector2(376, 136), "vault_3": Vector2(368, 320), "vault_4": Vector2(352, 120), "vault_5": Vector2(336, 320),
 }
 ## The floor of a dungeon whose rock holds its look's great thing
 ## (tools/hand/dungeon_caught.py), and how many cells lie between two things.

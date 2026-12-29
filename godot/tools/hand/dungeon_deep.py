@@ -111,7 +111,9 @@ def ice_deep():
         d.append(((dx + dy * .42) * 1.75) ** 2 + (dy + dx * .1) ** 2 - more)
     k = np.argmin(np.array(d), 0)
     glow = np.max([much * np.clip(1 - np.hypot(near(p[:, 0] - x, WIDE) / rx, near(p[:, 1] - y, TALL) / ry), 0, 1) for x, y, rx, ry, much in ((168, 92, 150, 128, 3.5), (408, 296, 130, 104, 3))], 0)
-    t = np.clip(np.round(1.5 + glow + g.uniform(-.7, .7, len(p))), 1, 4).astype(int)[k]
+    t = np.clip(np.round(1.5 + glow + g.uniform(-.7, .7, len(p))), 1, 4).astype(int)
+    t[17] = 3  # the one under the first light has some of it, or it is a hole in it
+    t = t[k]
     for i, (cx, cy) in enumerate(p):  # each is cut once more, where it turns from the light
         t = np.where((k == i) & (near(s.xx - cx, WIDE) + near(s.yy - cy, TALL) * g.uniform(-.1, .9) > g.uniform(-8, 20)), np.maximum(t - 1, 1), t)
     # and planes that lie deeper still, seen through these
@@ -266,12 +268,12 @@ def crypt_deep():
     s.lay(hole, 0)
     slope = lambda u: 1 - .5 * u - 4 * np.sin(u / 11)  # from where its stone came out
     s.lay(hole & (dy > slope(dx)), 1); s.lay(hole & (dy > slope(dx) + 13 + 4 * np.sin(dx / 7)), 2)
-    for i in range(34):
+    for i in range(52):
         u = g.uniform(-.84, .84) * r
-        yy = slope(u) + 1 + 15 * g.random() ** 2.2
+        yy = slope(u) + 1 + (34 - slope(u)) * (i / 52) ** 2
         w = g.uniform(6, 15)
         if abs(u) + w / 2 < r - 3 and np.hypot(u, yy * 1.12) < r - 5 or yy > 0 and abs(u) + w / 2 < r - 4:
-            cobble(s, x + u, y + min(yy, 32), w, w * g.uniform(.55, .8), int(g.choice((2, 2, 3))), 600 + i)
+            cobble(s, x + u, y + min(yy, 32), w, w * g.uniform(.55, .8), int(g.choice((2, 2, 3) if i < 34 else (1, 2))), 600 + i)
     n = 13
     for i in range(n):
         if i in (9, 10):
@@ -330,8 +332,8 @@ def sea_deep():
     s.lay((down < 1) & np.isin(k, (2, 6, 8, 10)), 0)
     # the shells, whole ones and broken ones, where one storm left them
     shell = lambda u: tops[4][int(u) % WIDE] + 17
-    m = (np.abs(near(s.xx - 300, WIDE)) < 150) & (np.abs(s.yy - tops[4][s.xx.astype(int)] - 17) < 15 * np.clip(1 - (near(s.xx - 300, WIDE) / 150) ** 2, 0, 1) ** .6)
-    s.lay(m, 0)
+    shells = (np.abs(near(s.xx - 300, WIDE)) < 150) & (np.abs(s.yy - tops[4][s.xx.astype(int)] - 17) < 15 * np.clip(1 - (near(s.xx - 300, WIDE) / 150) ** 2, 0, 1) ** .6)
+    s.lay(shells, 0)
     for row, (n, off, small, large) in enumerate(((12, 0, 6, 9), (13, -5, 9, 12), (12, 7, 9, 12))):
         for i in range(n):
             u = -1 + 2 * (i + .5 + g.uniform(-.2, .2)) / n
@@ -360,7 +362,7 @@ def sea_deep():
     lip = m & ~by(m, 0, -1) | ~m & by(m, 0, 1)
     s.lay(lip & (s.yy > 324), 3)
     s.tidy(1)
-    s.under = np.where(s.c % 8 >= 4, .75, 1)
+    s.under = np.where(shells, .65, np.where(s.c % 8 >= 4, .75, 1))
     return s
 
 
