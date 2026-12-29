@@ -2,8 +2,8 @@
 
 `measure(cel, facts)` gives [[x0, x1, eave, tx0, tx1, top, way], ...]: a mass that stands from x0 to x1 (pixels from
 its foot's middle), its walls `eave` high, and narrows to tx0..tx1 at its `top`: "ridge" (along the front: a roof whose
-slope we see), "gable" (from the front to the back: its pointed end faces us), "point" (a cone, a hip on a tower) or
-"flat". The first is the house, the others what rises over it: a chimney, a turret. Heights are the picture's rows over
+slope we see), "gable" (from the front to the back: its pointed end faces us), "point" (a cone, a hip on a tower),
+"round" (a tower with no corner) or "flat". The first is the house, the others what rises over it: a chimney, a turret. Heights are the picture's rows over
 its foot; ShadowsLayer makes ground and height of them.
 
 python -B roofs.py OUT.png  draws every house with what was measured over it, to be judged by eye."""
@@ -13,7 +13,7 @@ SPIKE = 5        # what rises this far over the roof stands on it
 CRUMB = 40       # and is this many pixels of the picture at least: a bird, a pennant's pole and a rounded corner are none
 WALL = 10        # a wall goes on this far over its door
 RUIN = 26        # a burnt house's walls, where they still stand
-LIGHTHOUSE = [[-16, 16, 84, -16, 16, 84, 'flat'], [-12, 12, 104, -5, 5, 118, 'point']]
+LIGHTHOUSE = [[-16, 16, 84, -16, 16, 84, 'round'], [-12, 12, 112, -12, 12, 112, 'round']]
 # Those whose towers hide their walls, by hand.
 HAND = {
     'keep': [[-76, 76, 61, -76, 76, 61, 'flat'], [-76, -38, 94, -57, -57, 134, 'point'], [39, 76, 94, 57, 57, 134, 'point'], [-30, 31, 117, -8, 8, 132, 'point']],

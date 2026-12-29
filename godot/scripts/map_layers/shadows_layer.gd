@@ -28,6 +28,8 @@ const WALLS_CAST := 0.55
 const ROOF_CAST := 0.8
 ## A footprint under something standing is this deep for its width.
 const FOOT_DEPTH := 0.45
+## What the shader takes for a round tower, where a house has its roof.
+const ROUND := Vector4(0, 0, 0, -1)
 ## How the vertices carry a footprint's depth and its caster's height
 ## together in the UV's y (scenery_shadow.gdshader's PACK).
 const PACK := 1024
@@ -168,7 +170,7 @@ static func _houses(houses: Dictionary) -> MeshInstance2D:
 			var deep := minf(wide * FOOT_DEPTH, ground) if on else float(ground)
 			var walls := roundi(roof[2] * (ROOF_CAST if on else WALLS_CAST))
 			var top := Vector4((roof[3] + roof[4] - across.x - across.y) / 2.0, (roof[4] - roof[3]) / 2.0, 0.0 if roof[6] in ["ridge", "point"] else deep / 2.0, maxf(roof[5] * ROOF_CAST - walls, 0.0))
-			mesh.add(middle + Vector2((across.x + across.y) / 2.0, 0.0), Vector2i(roundi(wide), roundi(deep)), walls, top)
+			mesh.add(middle + Vector2((across.x + across.y) / 2.0, 0.0), Vector2i(roundi(wide), roundi(deep)), walls, top if roof[6] != "round" else ROUND)
 	return mesh.piece(true)
 
 
@@ -229,7 +231,7 @@ class _Mesh:
 		indices.append(first + 2)
 		indices.append(first + 3)
 		bounds = Rect2(middle, Vector2.ZERO) if first == 0 else bounds.expand(middle)
-		reach = maxf(reach, maxf(size.x, size.y) / 2.0 + (tall + top.w) * DayNight.SHADOW_LONGEST + 1.0)
+		reach = maxf(reach, maxf(size.x, size.y) / 2.0 + (tall + maxf(top.w, 0.0)) * DayNight.SHADOW_LONGEST + 1.0)
 
 	## The mesh drawn: seen wherever any shadow of it may reach.
 	func piece(walls: bool) -> MeshInstance2D:
