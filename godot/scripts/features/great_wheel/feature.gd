@@ -11,16 +11,18 @@ func layers() -> Dictionary[String, MapLayer]:
 
 
 func every_second(world: World) -> void:
+	var steps := GameState.world.steps
 	var wheel := PitShift.of(world.view) as GreatWheel
 	var crew := PitShift.of(world.view, PitShift.CREW) as PitCrew
 	var cart := PitShift.of(world.view, PitShift.CART) as PitCart
 	world.camera_rig.sight = PitShift.TOP if wheel != null else Vector2.INF
-	if wheel != null:
-		wheel.keep_hours(GameState.world.steps)
 	if crew != null:
 		crew.world = world
-		crew.keep_hours(GameState.world.steps)
+		crew.keep_hours(steps)
 		cart.world = world
+		cart.keep_hours(steps)
+	if wheel != null:
+		wheel.keep_hours(steps, crew == null or crew.way == "")
 
 
 func field_orecart(report: HarnessReport) -> String:

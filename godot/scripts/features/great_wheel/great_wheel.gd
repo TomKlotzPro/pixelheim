@@ -1,13 +1,13 @@
 class_name GreatWheel
 extends Node2D
 ## areas: travel field night +blackiron*
-## The great wheel over Blackiron's mine, the one the title shows afar, on the rock
-## beside the gate: its tower, the wheel between the two sides of it, the winding
-## house and the rope (tools/hand/headframe.py). While something lives below it stands, its rope
-## slack and a crow on its rim; once the Seam Warden is down it turns by day,
-## slow and heavy, runs down as the shift ends and stands the night under its
-## lamp (PitShift has the hours). A picture a step of its turn, never a turned
-## picture. It blocks nothing.
+## The great wheel over Blackiron's mine, the one the title shows afar, on the
+## rock beside the gate: its tower, the wheel between the two sides of it, the
+## winding house and the rope (tools/hand/headframe.py). While something lives
+## below it stands, its rope slack and a crow on its rim; once the Seam Warden is
+## down it turns by day, slow and heavy, runs down as the shift ends and stands
+## the night under its lamp (PitShift has the hours). A picture a step of its
+## turn, never a turned picture. It blocks nothing.
 
 const FAMILY := "headframe"
 ## Pictures of a turn, so many to a piece of the sheet, and pictures a second:
@@ -23,7 +23,7 @@ const PERCH := Vector2(-12, -8)
 ## How far its lamp lights, and how far under the flame its light lies.
 const REACH := 62.0
 const LAMP_DOWN := 16.0
-## It is moved while its place is this near the screen, in pixels.
+## It is moved while its place is this near the screen, in pixels, and so is its cart.
 const NEAR := 96.0
 
 ## Whether the shafts are quiet, and it works.
@@ -80,11 +80,11 @@ static func _axle() -> Vector2:
 	return Vector2(hub[0], hub[1]) - WorldArt.foot(FAMILY, "front")
 
 
-## What the clock at `steps` asks of it; `at_once` as its place is drawn, when it
-## has been at it for hours.
-func keep_hours(steps: float, at_once := false) -> void:
+## What the clock at `steps` asks of it, once those it lowers are all in
+## (`manned`); `at_once` as its place is drawn, when it has been at it for hours.
+func keep_hours(steps: float, manned := true, at_once := false) -> void:
 	_wants = 0.0
-	if works and PitShift.turns(steps):
+	if works and manned and PitShift.turns(steps):
 		_wants = CALM if GameState.settings.reduce_motion else PACE
 	if at_once:
 		_pace = _wants
@@ -97,14 +97,14 @@ func keep_hours(steps: float, at_once := false) -> void:
 		_crow.texture = WorldArt.texture(FAMILY, "crow", 2)
 	elif _dice.randf() < 0.3:
 		_crow.texture = WorldArt.texture(FAMILY, "crow", int(_dice.randf() < 0.25))
-	set_process((_wants > 0.0 or _pace > 0.0) and _near_screen())
+	set_process((_wants > 0.0 or _pace > 0.0) and near_screen(self))
 
 
-func _near_screen() -> bool:
-	if not is_inside_tree():
+static func near_screen(node: Node2D) -> bool:
+	if not node.is_inside_tree():
 		return false
-	var viewport := get_viewport()
-	return (viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()).grow(NEAR).has_point(global_position)
+	var viewport := node.get_viewport()
+	return (viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()).grow(NEAR).has_point(node.global_position)
 
 
 func _process(delta: float) -> void:

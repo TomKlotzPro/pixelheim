@@ -24,9 +24,13 @@ const ROUND: Array[Vector2] = [Vector2(0, -9), Vector2(17, -6), Vector2(17, 9), 
 const WALKS := 20.0
 ## Whoever stands this near ahead, in pixels, stops it.
 const CLEAR := Vector2(18, 20)
+## How far the cart reaches up the rails from its foot.
+const DEEP := 8.0
+## No cart so many minutes before the shift comes up: it has the rails to itself.
+const LAST := 45
 
 var world: World
-## "" (down below), "up", "tips" or "back": what the report's cart= says.
+## "" (down below), "up", "tips" or "back": what the report's orecart= says.
 var doing := ""
 var _miner := PitMiner.new("pit_tall", 1.0, false)
 var _tub: Sprite2D
@@ -53,20 +57,27 @@ func _init(view: MapView) -> void:
 		_side.add_point(at)
 
 
-func _physics_process(delta: float) -> void:
-	if world == null:
+## Each second: the wait for the next one, while the wheel turns and somebody is
+## near enough to see it come.
+func keep_hours(steps: float) -> void:
+	if doing != "" or not PitShift.turns(steps + LAST) or not GreatWheel.near_screen(self):
 		return
-	_wait -= delta
+	_wait -= 1.0
+	if _wait <= 0.0:
+		_begin("up", 0)
+
+
+func _physics_process(delta: float) -> void:
 	match doing:
 		"":
-			if _wait <= 0.0 and PitShift.turns(GameState.world.steps):
-				_begin("up", 0)
+			set_physics_process(false)
 		"up":
 			if _roll(1.0, ROUND[0], delta) and position.y >= END:
 				_begin("tips", 0)
 				_wait = TIPS * LOADS.size()
 				_went = 0.0
 		"tips":
+			_wait -= delta
 			_load(clampi(LOADS.size() - ceili(_wait / TIPS), 0, LOADS.size() - 1))
 			_went = minf(_went + WALKS * delta, _side.get_baked_length())
 			var at := _side.sample_baked(_went)
@@ -81,6 +92,7 @@ func _physics_process(delta: float) -> void:
 
 func _begin(what: String, load: int) -> void:
 	doing = what
+	set_physics_process(true)
 	visible = what != ""
 	_miner.appear(visible)
 	_load(load)
@@ -100,8 +112,8 @@ func _load(load: int) -> void:
 ## cart's; false while somebody stands before it.
 func _roll(way: float, behind: Vector2, delta: float) -> bool:
 	var hero := world.player.global_position - (get_parent() as Node2D).global_position if world.player != null else Vector2.INF
-	var ahead := position + (behind if way < 0.0 else Vector2.ZERO)
-	var clear := absf(hero.x - RAIL) > CLEAR.x or (hero.y - ahead.y) * way < -4.0 or (hero.y - ahead.y) * way > CLEAR.y
+	var ahead := (hero.y - position.y) * way - (DEEP if way < 0.0 else 0.0)
+	var clear := absf(hero.x - RAIL) > CLEAR.x or ahead < -4.0 or ahead > CLEAR.y
 	if clear:
 		position.y += way * PACE * delta
 	_miner.walk(position + behind, "down" if way > 0.0 else "up", delta)

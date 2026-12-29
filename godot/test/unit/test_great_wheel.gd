@@ -49,6 +49,7 @@ func test_the_way_is_open_ground_and_no_door() -> void:
 
 func test_the_cart_stays_on_open_ground_before_the_gate() -> void:
 	var map := MapData.load_by_id(PitShift.MAP)
+	assert_gt(PitCart.LAST / 4.0, 2.0 * (PitCart.END - PitCart.MOUTH) / PitCart.PACE + PitCart.TIPS * PitCart.LOADS.size(), "back down, at four steps a second, before the wheel stops")
 	for y in range(int(PitCart.MOUTH), int(PitCart.END) + 1):
 		var cell := Packs.cell_of(Vector2(PitCart.RAIL, y))
 		assert_true(map.is_walkable(cell) and not map.portals.has(cell), "%s" % cell)

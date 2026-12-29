@@ -49,7 +49,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		var wheel := GreatWheel.new(view, FOOT, quiet())
 		view.actors.add_child(wheel)
 		view.set_meta(META, wheel)
-		wheel.keep_hours(GameState.world.steps, true)
+		wheel.keep_hours(GameState.world.steps, true, true)
 		cast(view, FOOT, 40, 62)
 		cast(view, FOOT + Vector2(36, 0), 28, 24)
 		if quiet():
@@ -62,6 +62,6 @@ func build(view: MapView, slices: Slicer) -> void:
 			view.set_meta(CART, cart))
 
 
-## The wheel or the crew of `view`, by its meta, or null.
+## The wheel, the crew or the cart of `view`, by its meta, or null.
 static func of(view: MapView, meta := META) -> Node:
 	return view.get_meta(meta) if view != null and view.has_meta(meta) and is_instance_valid(view.get_meta(meta)) else null
