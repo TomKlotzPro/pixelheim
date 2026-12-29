@@ -593,11 +593,13 @@ void fragment() {
 		}
 		puddle = ground_life && land == LAND_MIRE && puddled(art);
 		vec3 laid;
+		bool stone = false;
 		if (puddle) {
 			base.rgb = puddle_color(art);
 		} else if (paved_ink(art, broad, fine, laid)) {
 			base.rgb = laid;
 			dirt = true;
+			stone = paved_life;  // before there is any, the square's floor is earth
 		} else if (on_road || (land >= LAND_EARTH && land < LAND_MINE)) {
 			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level, road_life && on_road ? road_wear(art, (vec2(broad.r, broad.b) - 0.5) * 18.0 + (vec2(fine.r, fine.b) - 0.5) * 7.0) : vec3(TROD_HALF, 0.0, 0.0));
 			dirt = true;
@@ -606,7 +608,7 @@ void fragment() {
 			bool damp = land == LAND_MIRE && fen >= 0.0 && fen < 1.0;
 			base.rgb = land_at(art, damp ? 0 : land, broad - vec3(damp ? 0.25 : 0.0, 0.0, 0.0), fine, road.x, road.yz, dirt);
 		}
-		if ((dirt || land == LAND_STUBBLE) && kind != KIND_TONE) {
+		if ((dirt || land == LAND_STUBBLE) && !stone && kind != KIND_TONE) {
 			base.rgb = earth_lit(base.rgb);
 		}
 	} else if (meadow_life && rock == CLIFF_TURF && tinted(tint.rgb, SNOW_TINT)) {
