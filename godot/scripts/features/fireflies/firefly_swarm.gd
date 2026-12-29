@@ -40,6 +40,8 @@ const REACH := 96.0
 const GLOW := 0.34
 const COLOUR := Color(0.78, 0.9, 0.4)
 const PILLAR := [8, 34, 60]
+## Seconds they come behind its front, where most are lit.
+const LAGS := 0.65
 ## Seconds between two marks of where the hero has been, and how many hold.
 const MARK := 0.3
 const MARKS := 6
@@ -190,7 +192,7 @@ func _shine(strong: float, delta: float) -> void:
 	var from := _from[posmod(_wave, 2)]
 	var way := _ways[posmod(_wave, 2)]
 	var run := Vector2(way.x, way.y)
-	var gone := maxf(_seconds - from.z - 0.25, 0.0) * SPEED
+	var gone := maxf(_seconds - from.z - LAGS, 0.0) * SPEED
 	for side: int in 2:
 		var off := Vector2(gone, 0) if run == Vector2.ZERO else run.orthogonal() * APART / 2.0
 		var light := _glows[side]
