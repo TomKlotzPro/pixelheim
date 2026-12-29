@@ -11,7 +11,7 @@ SOOT = Skin('soot', 0, (-.3, .2, .7), rag=(.8, 2.4), group='soot')
 PICK = Skin('stone', 1, (-.1, .5), group='pick')
 POLE = Skin('blackstraw', 1, (0, .55), group='pole')
 GOBLIN_KEY = {'k': INK, **{str(t + 1): C('greenskin', t) for t in range(6)}, 'w': C('ivory', 3), 'x': C('wine', 1), 'e': (C('flame', 3), C('flame', 3)),
-              **{c: C('soot', t) for t, c in enumerate('abcd')}, **{c: C('stone', t) for t, c in enumerate('ABCDE')}, 'r': C('cocoa', 2), 'R': C('cocoa', 3)}
+              **{c: C('soot', t) for t, c in enumerate('abcd')}, **{c: C('stone', t) for t, c in enumerate('ABCDE')}, 'r': C('cocoa', 2), 'R': C('cocoa', 3), **{c: C('blackstraw', t + 1) for t, c in enumerate('ghij')}}
 EARS = {'up': rows('''44......
                       .5544...
                       .3155443
@@ -67,9 +67,10 @@ BARE = {FRONT: rows('''...44443...
                       .234443321.
                       .223333221.
                       ..2222211..''')}
-BARE_FACES = {FRONT: {'shut': {4: '.2kk353kk1.'}, 'ouch': {4: '.2kk353kk1.', 7: '..2kkkkk1..', 8: '..2wkkkw1..'},
+BARE_FACES = {FRONT: {'sleep': {3: '.345444432.', 4: '.3kkk4kkk1.', 5: '..3345332..', 6: '..3k464k2..', 7: '..3455442..', 8: '..2kkkkk1..', 9: '...34432...'}, 'shut': {4: '.2kk353kk1.'}, 'ouch': {4: '.2kk353kk1.', 7: '..2kkkkk1..', 8: '..2wkkkw1..'},
                       'roar': {6: '..2k454k1..', 7: '.2kwkkkwk1.', 8: '..kxxxxxk..', 9: '...kwxwk...'}},
-              SIDE: {'shut': {4: '.23345433kk4.'}, 'ouch': {4: '.23345433kk4.', 8: '..1233kwkk...'},
+              SIDE: {'sleep': {3: '.344555444kk.', 4: '.23345444kk4.', 7: '..1233kkkk.4.', 8: '..12334444...'},
+                     'shut': {4: '.23345433kk4.'}, 'ouch': {4: '.23345433kk4.', 8: '..1233kwkk...'},
                      'roar': {7: '..123kwkkw.4.', 8: '..123kxxxx...', 9: '...12kwxw....'}}}
 HOOD = {FRONT: rows('''.....dc....
                        ....ddcb...
@@ -194,8 +195,10 @@ def spear(clay, at, way, back=6, long=11):
     clay.limb([to(long - 1.4), to(long - 2.8, 1), to(long - 5, 2.4)], (1.2, 1, .4), Skin('wine', 0, (.2,), group='rag'))
 
 
-def goblin(clay, f, foe, hip=(0, 0, 0), lean=.5, roll=0, twist=0, feet=((1.3, 0), (-1.3, 0)), hands=((3, 9, 4), (3, 6, -5)), way=(0, 1, 0), nod=0, look=0, face='', ears='up', fall=0, lost=None):
-    """The words are the troll's: `hands` (the right one first), `way` what it holds points, `lost`: where that lies once dropped."""
+def goblin(clay, f, foe, hip=(0, 0, 0), lean=.5, roll=0, twist=0, feet=((1.3, 0), (-1.3, 0)), hands=((3, 9, 4), (3, 6, -5)), way=(0, 1, 0), nod=0, look=0, face='', ears='up', fall=0, lost=None,
+           knee=(1.6, 0, .7), bend=(-1.3, -.3, 1.2)):
+    """The words are the troll's: `hands` (the right one first), `way` what it holds points, `lost`: where that lies once dropped.
+    `knee`, `bend`: how far a knee and an elbow stand off the middle of their limb (ahead, up, out)."""
     off = np.array((hip[0], 0, hip[2]), float)
     hips = Joint((hip[0] - 1, 7 + hip[1], hip[2]), Joint().to(0, 0, 0, roll=roll * .5, pitch=-fall).r)
     spine = hips.to(0, .8, 0, pitch=-lean, yaw=twist, roll=roll)
@@ -212,18 +215,17 @@ def goblin(clay, f, foe, hip=(0, 0, 0), lean=.5, roll=0, twist=0, feet=((1.3, 0)
     clay.ball(skull.to(-.6, .4, 0), (3.2, 3.4, 3.4), foe.coat.like(group='head', rag=None))
     art = [foe.faces.get(f, {}).get(face, {}).get(j, r) for j, r in enumerate(foe.heads[f])]
     at = skull(2.6, 0, 0) if f == FRONT else skull(1, 0, 2) if f == SIDE else skull(-2.6, 0, 0)
-    clay.face(at, art, GOBLIN_KEY, near=3, mid=(5 if f != SIDE else 5, len(art) - 5 - (f == BACK)))
+    clay.face(at, art, GOBLIN_KEY, near=3, mid=(5, len(art) - 5 - (f == BACK)))
     for k in ((1,) if f == SIDE else (1, -1)):
         left = f == SIDE or (k > 0) == (f == FRONT)
         clay.face(skull(-.6, foe.lobe, 3.6 * k), edged_ear(EARS[ears]) if f == SIDE else EARS[ears], GOBLIN_KEY, near=(-1, 9, 5)[(FRONT, SIDE, BACK).index(f)], flip=not left, mid=(7, 4 - (f != SIDE)) if left else (0, 3))
     for n, k in ((0, 1), (1, -1)):
         fwd, up = feet[n]
         thigh, ankle = hips(0, -.8, 1.6 * k), np.array((fwd - 1.2, 1.8 + up, 2.4 * k), float) + off * .3
-        knee = mix3(thigh, ankle, .5) + np.array((1.6, 0, .7 * k))
-        clay.limb([thigh, knee, ankle], (1.4, 1.2, 1), SCRAWN.like(group='leg%d' % n))
+        clay.limb([thigh, mix3(thigh, ankle, .5) + np.array((*knee[:2], knee[2] * k)), ankle], (1.4, 1.2, 1), SCRAWN.like(group='leg%d' % n))
         clay.ball(Joint(ankle + np.array((1.1, -.7, .3 * k))), (2.2, 1.1, 1.5), SCRAWN.like(group='leg%d' % n))
         shoulder, hand = chest(.3, 1.2, 3.1 * k), np.array(hands[n], float) + off
-        elbow = mix3(shoulder, hand, .5) + np.array((-1.3, -.3, 1.2 * k))
+        elbow = mix3(shoulder, hand, .5) + np.array((*bend[:2], bend[2] * k))
         clay.limb([shoulder, elbow, hand], (1.3, 1.1, 1), SCRAWN.like(group='arm%d' % n))
         clay.ball(Joint(hand), (1.4, 1.4, 1.4), SCRAWN.like(group='fist%d' % n, base=2))
     foe.gear(clay, *((np.array(lost[0], float), lost[1]) if lost else (np.array(hands[0], float) + off, way)))
@@ -243,6 +245,8 @@ class Goblin(Foe):
     fps = {'walk': 14, 'idle': 5}
     heads, faces, coat, lobe = BARE, BARE_FACES, SCRAWN, 1
     gear = staticmethod(sack)
+    camps = ('sit', 'lie')
+    key, cloth, girth, sleeve, fist, armw = GOBLIN_KEY, ('cocoa', 2), (.8, .84), ('greenskin', 2), ('greenskin', 3), 1
     arc = {SIDE: (3, 11, 17, (136, 0), (60, -24)), FRONT: (0, 10, 13, (140, 255), (200, 262)), BACK: (0, 12, 15, (18, 80), (40, 85))}
 
     def pose(self, f, anim, i):
@@ -269,6 +273,10 @@ class Goblin(Foe):
                     dict(hip=(.6, -.6, 0), lean=.66, hands=((5.6, 7, 1.6), (5.2, 6.4, -.8)), way=(.86, -.46, 0), feet=((-2.6, 0), (2.6, 0)), ears='flat')][i]
         if anim == 'hurt':
             return dict(hip=(-1, .4, 0), lean=-.05, twist=.3, nod=-.2, hands=((-1, 13, 6), (4, 13, -5.6)), way=(-.7, .5, .4), face='ouch', ears='down', feet=((-1.6, 0), (2, 1.4)))
+        if anim == 'sit':  # on his heels, his palms to the flame, one side then the other
+            b, turn = (0, .5, .8, .4)[i], (1, 0, -1, 0)[i]
+            return dict(hip=(-1, -4 - .4 * b, 0), lean=.4, nod=-.15, knee=(3, 3.4, 3), feet=((2.4, 0), (2.4, 0)), ears=('flat', 'flat', 'down', 'flat')[i], bend=(-.6, -1.6, 1.2),
+                        hands=((8.4, 7.6 + .8 * turn, 4), (8.4, 7.6 - .8 * turn, -4)), lost=((-5, 9.6, -2), (-.4, -.85, 0)) if f == SIDE else ((-2, 9.6, 9.6), (-.1, -.85, .3)))
         return [dict(hip=(-1.4, 2, 0), lean=-.1, twist=.3, nod=-.2, hands=((-1, 15, 6), (4, 15, -5.6)), way=(-.7, .5, .4), face='ouch', ears='down', feet=((-1.6, 2), (2, 3))),
                 dict(hip=(0, -2.6, 0), lean=.8, hands=((4, 5, 5), (5, 3, -4)), way=(-.8, .3, .3), face='ouch', ears='down', feet=((-3, 0), (-1, 0))),
                 dict(hip=(-5, -3, 0), lean=.5, fall=.7, hands=((3, 3, 5), (4, 2, -4)), face='ouch', ears='down', feet=((-6, 0), (-5, 0)), lost=((4, 5, -2), (.9, .1, 0))),
@@ -276,6 +284,8 @@ class Goblin(Foe):
 
     def frame(self, f, anim, i):
         f = SIDE if anim == 'death' and i > 1 else f
+        if anim == 'lie':
+            return self.asleep(f, i)
         clay = Clay(self.cell, self.cell, (self.cell // 2, self.ground - 3), {FRONT: np.pi / 2 - .25, SIDE: 0, BACK: -np.pi / 2 - .25}[f])
         goblin(clay, f, self, **self.pose(f, anim, i))
         cel = clay.paint()
@@ -283,12 +293,35 @@ class Goblin(Foe):
             self.wind(cel, f, i)
         return cel
 
+    def beside(self, f, s):
+        """What he stole is his pillow."""
+        self.ball(12.5 * s, -5, 6, 5, 'blackstraw', (4, 3, 2))
+        self.paste('.ij\nhij\n.hi', 19 * s, -7, flip=s < 0)
+
+    def soles(self, f, s):
+        """The rag is too short for his feet."""
+        self.paste('55..\n4544\n.333', self.toe(-13.4, s), -4, flip=s < 0)
+        self.paste('.55.\n45444\n.3333', self.toe(-15, s), -1, flip=s < 0)
+
+    def sewn(self, part, m, s):
+        x, y = self.px(-1 * s, -5)
+        part.map(round(x), round(y), ['iij', 'hii', 'ghi'], self.keyed())
+        part.c[self.ground - 2, ::3] = -1
+
+    def dozing(self, f):
+        return [self.faces.get(f, {}).get('sleep', {}).get(j, r) for j, r in enumerate(self.heads[f])]
+
+    def laidhead(self, f, s, i):
+        super().laidhead(f, s, i)
+        self.paste(EARS['flat'] if s > 0 else [r[::-1] for r in EARS['flat']], 5 * s, -8 - i)
+
     def wind(self, cel, f, i):
         swoosh(self, cel, f, i, self.arc[f])
 
 
 class Digger(Goblin):
     """Up from the wrong tunnel, hooded against the day. The lamp on his brow went out long ago; he never needed it."""
+    camps = ()
     fps = {'walk': 11}
     heads, faces, coat, lobe = HOOD, HOOD_FACES, SOOT, -.6
     gear = staticmethod(pick)
@@ -314,6 +347,7 @@ class Digger(Goblin):
 class Spear(Goblin):
     """The pot came off somebody's fire, the rag off somebody. Two eyes under a rim, and a yard of old iron before them."""
     cell, ground = 64, 54
+    camps = ()
     fps = {'walk': 13}
     lobe = -1.4
 
@@ -554,9 +588,11 @@ def cleaver(clay, at, way, long=13):
     clay.sheet([to(long - 1.5, 0), to(long - 6, .4), to(long - 7.5, 5.6), to(long - 5, 7.6), to(long + .5, 7.4), to(long + 3, 5), to(long + 1, .4)], BLADE)
 
 
-def orc(clay, f, hip=(0, 0, 0), lean=.34, roll=0, twist=0, feet=((0, 0), (0, 0)), hands=((1.5, 9, 10.5), (3.5, 8, -10)), way=(0, .8, .5), nod=0, look=0, face='', fall=0, puff=0, lost=None):
-    """The words are the troll's: `feet`, `hands` (the right one first), `way` the blade's haft points, `fall` on his face, `lost` the blade out of his hand."""
-    hips = Joint((hip[0] - 2.8, 8.2 + hip[1], hip[2]), Joint().to(0, 0, 0, roll=roll * .5, pitch=-fall).r)
+def orc(clay, f, hip=(0, 0, 0), lean=.34, roll=0, twist=0, feet=((0, 0), (0, 0)), hands=((1.5, 9, 10.5), (3.5, 8, -10)), way=(0, .8, .5), nod=0, look=0, face='', fall=0, puff=0, lost=None,
+        bed=0, knee=(1.8, 0, .7), bend=(-2, 0, 1.6), neck=(4.2, 4.4)):
+    """The words are the troll's: `feet`, `hands` (the right one first), `way` the blade's haft points, `fall` on his face, `lost` the blade out of his hand;
+    and the goblin's: `bed`, `knee`, `bend`, `neck`."""
+    hips = Joint((hip[0] - 2.8, 8.2 + hip[1], hip[2]), Joint().to(0, 0, 0, roll=roll * .5 + bed * np.pi / 2, pitch=-fall).r)
     spine = hips.to(0, 1, 0, pitch=-lean, yaw=twist, roll=roll)
     clay.ball(hips.to(0, -.4, 0), (4.4, 3.4, 5.6), HARNESS)
     clay.ball(spine.to(0, 4.4, 0), (4.6, 5, 6.2), GREEN)
@@ -573,28 +609,30 @@ def orc(clay, f, hip=(0, 0, 0), lean=.34, roll=0, twist=0, feet=((0, 0), (0, 0))
         clay.ball(pad, (4.2, 3.3, 3.8), IRON.like(group='pad%d' % k))
         for a, s in ((2.8, -1.6), (3.2, 1.2), (-2.8, -1.6), (-3.2, 1.2)):
             clay.face(pad(a, 1, s), ['o'], {'o': C('blackiron', 4)}, near=1.2, mid=(0, 0))
-    head = chest.to(4.2, 4.4, 0, pitch=lean * .9 - nod, yaw=look)
+    head = chest.to(*neck, 0, pitch=lean * .9 - nod, yaw=look)
     skull = GREEN.like(group='face', base=1)
     clay.ball(head.to(0, 1, 0), (4, 3.9, 4.1), skull)
     clay.ball(head.to(1, -2.4, 0), (3.6, 2.6, 4.6), skull)
     if f != BACK:
         art = [ORC_FACES[f].get(face, {}).get(j, r) for j, r in enumerate(ORC_FACE[f])]
-        clay.face(head(4, 0, 0) if f == FRONT else head(1, 0, 3), art, ORC_KEY, near=3, mid=(6, 7) if f == FRONT else (6, 7))
+        art, mid = tilted(art, 65 * bed, (6, 7)) if bed else (art, (6, 7))
+        clay.face(head(4, 0, 0) if f == FRONT else head(1, 0, 3), art, ORC_KEY, near=3, mid=mid)
     clay.limb([head(1.6, 5, 0), head(-1.6, 6, 0), head(-4.6, 4, 0), head(-6, .4, 0)], (.8, 1.7, 1.5, .8), CREST)
     for k in (1, -1):
         clay.limb([head(-.8, 1, 3.8 * k), head(-2.4, 2.8, 6.8 * k)], (1.4, .4), GREEN.like(group='ear%d' % k))
     for n, k in ((0, 1), (1, -1)):
-        fwd, up = feet[n]
-        ankle = np.array((fwd - 1.8, 3 + up, 4.6 * k), float)
+        fwd, up, *side = feet[n]
+        side = side[0] if side else 4.6 * k
+        ankle = np.array((fwd - 1.8, 3 + up, side), float)
         thigh = hips(0, -1, 3.6 * k)
-        knee = mix3(thigh, ankle, .5) + np.array((1.8, 0, .7 * k))
-        clay.limb([thigh, knee, ankle], (3.2, 2.7, 2.2), HARNESS.like(group='leg%d' % n))
-        clay.limb([mix3(knee, ankle, .4), ankle], (2.7, 2.5), PELT.like(group='shin%d' % n, rag=(1, 2.4)))
-        foot = Joint((fwd - .4, 1.8 + up, 4.8 * k), Joint().to(0, 0, 0, pitch=.08 * up).r)
+        fold = mix3(thigh, ankle, .5) + np.array((*knee[:2], knee[2] * k))
+        clay.limb([thigh, fold, ankle], (3.2, 2.7, 2.2), HARNESS.like(group='leg%d' % n))
+        clay.limb([mix3(fold, ankle, .4), ankle], (2.7, 2.5), PELT.like(group='shin%d' % n, rag=(1, 2.4)))
+        foot = Joint((fwd - .4, 1.8 + up, side + .2 * k), Joint().to(0, 0, 0, pitch=.08 * up).r)
         clay.ball(foot, (3.6, 1.9, 2.7), HARNESS.like(group='foot%d' % n))
         clay.ball(foot.to(2.6, -.1, 0), (1.8, 1.5, 2.1), IRON.like(group='toe%d' % n, over=None))
         shoulder, hand = chest(.4, 1.6, 8 * k), np.array(hands[n], float) + (hip[0], 0, hip[2])
-        elbow = mix3(shoulder, hand, .48) + np.array((-2, 0, 1.6 * k))
+        elbow = mix3(shoulder, hand, .48) + np.array((*bend[:2], bend[2] * k))
         clay.limb([shoulder, elbow], (3, 2.6), GREEN.like(group='arm%d' % n))
         clay.limb([elbow, hand], (2.7, 2.4), GREEN.like(group='fore%d' % n))
         clay.limb([mix3(elbow, hand, .3), mix3(elbow, hand, .72)], (3, 2.9), IRON.like(group='brace%d' % n))
@@ -610,6 +648,7 @@ class Orc(Foe):
     cell, ground = 64, 54
     wide, armw = 7, 4                     # what a sword hits: he is modelled in clay, not put together from these
     fps = {'walk': 7, 'idle': 3}
+    camps = ('sit', 'lie')
 
     def pose(self, f, anim, i):
         rest = ((1.5, 9, 10.5), (3.5, 8, -10))
@@ -637,6 +676,15 @@ class Orc(Foe):
                     dict(hip=(0, -1.6, 0), lean=.62, hands=((7 - 2 * near, 10, 4 + 4 * near), (6 - near, 9, -4 + 4 * near)), way=(.9, -.4, 0), feet=((-3, 0), (3, 0)))][i]
         if anim == 'hurt':
             return dict(hip=(-1, 0, 0), lean=-.1, twist=.25, nod=-.2, look=.25, hands=((1, 17, 13), (4, 19, -12)), way=(-.4, .8, .4), face='shut', feet=((-2, 0), (2, 1)))
+        if anim == 'sit':  # his forearms on his knees, his hands hanging, his blade by him; now and then his head sinks
+            b, drop = (0, .6, 1, .5)[i], (0, 0, 1, 1)[i]
+            return dict(hip=(-2, -4.6, 0), puff=.7 * b, lean=.42, nod=-.05 - .1 * drop, neck=(4.2, 4.4 - drop), knee=(3.4, 4.6, 4.6), feet=((6, 0, 7.4), (6, 0, -7.4)),
+                        bend=(.7, -.5, 2.8), hands=((11, 5.5, 2.4), (11, 5 - .8 * (i == 2), -2.4)),
+                        lost={FRONT: ((-3, 2, 21), (.1, .05, -.98)), SIDE: ((-8, 2, -3), (-.98, .1, 0)), BACK: ((-1, 2, 12), (-.3, .05, .94))}[f])
+        if anim == 'lie':  # one arm under his head, that hand on the haft
+            k = 1 if f == FRONT else -1
+            return dict(bed=k, hip=(0, -2.6, -12 * k), roll=-.12 * k, puff=1.4 * i, lean=.3, nod=-.1, face='shut', neck=(2.4, 8), knee=(5, 1, 2), bend=(2, 0, 0),
+                        hands=((3, 3.4, 22 * k), (8, 6, 10 * k))[::k], feet=((7, 0, -8 * k), (6, 3, -6 * k))[::k], lost=((-3, 2, 14 * k), (0, .1, k)))
         return [dict(hip=(-1, 1.5, 0), lean=-.16, twist=.25, nod=-.25, hands=((1, 18, 13), (4, 20, -12)), way=(-.4, .8, .4), face='shut', feet=((-2, 1), (2, 2))),
                 dict(hip=(0, -4, 0), lean=.6, nod=.1, hands=((5, 5, 11), (7, 4, -9)), way=(-.5, .7, .4), face='shut', feet=((-4, 0), (-1, 0))),
                 dict(hip=(-5, -4, 0), lean=.4, fall=.8, nod=-.3, hands=((9, 5, 10), (11, 4, -9)), lost=((13, 20, -9), (-.3, -.9, 0)), face='shut', feet=((-8, 0), (-6, 0))),
@@ -644,8 +692,10 @@ class Orc(Foe):
 
     def frame(self, f, anim, i):
         f = SIDE if anim == 'death' and i > 1 else f
-        clay = Clay(self.cell, self.cell, (self.cell // 2, self.ground - 2 - (f == SIDE)), {FRONT: np.pi / 2 - .2, SIDE: 0, BACK: -np.pi / 2 - .2}[f])
-        orc(clay, f, **self.pose(f, anim, i))
+        lies = anim == 'lie'
+        yaw = {FRONT: np.pi / 2 - .2, SIDE: np.pi / 2 + .2 if lies else 0, BACK: -np.pi / 2 - .2}[f]
+        clay = Clay(self.cell, self.cell, (self.cell // 2 - 3 * (lies and f == SIDE), self.ground - (5 if lies else 2 + (f == SIDE))), yaw)
+        orc(clay, FRONT if lies and f == SIDE else f, **self.pose(f, anim, i))
         cel = clay.paint()
         if anim == 'attack' and i < 2:
             swoosh(self, cel, f, i, {SIDE: (2, 18, 26.6, (140, -16), (60, -26)), FRONT: (0, 17, 17.4, (120, 262), (200, 266)), BACK: (0, 17, 24.6, (15, 80), (40, 85))}[f])
