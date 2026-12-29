@@ -7,15 +7,16 @@ extends MapLayer
 
 const MAP := "blackiron"
 const WARDEN := "seam_warden"
-## The wheel's foot, on the rock behind the mine's gate, and the cells its frame
-## stands before, where no dead tree is drawn.
-const FOOT := Vector2(460, 79)
+## The wheel's foot, on the rock beside the mine's gate, and the cells it stands
+## before, where no dead tree is drawn.
+const FOOT := Vector2(483, 68)
 const CLEAR := Rect2i(27, 1, 6, 4)
 ## The top of the wheel, for the view to go up to (CameraRig.sight).
-const TOP := Vector2(469, 2)
+const TOP := Vector2(483, 0)
 ## The hours it turns, in minutes of the day; its lamp is lit as it runs down.
 const WORKS := Vector2i(6 * 60 + 20, 18 * 60 + 30)
 const META := "great_wheel"
+const CREW := "pit_crew"
 
 
 static func quiet() -> bool:
@@ -47,9 +48,15 @@ func build(view: MapView, slices: Slicer) -> void:
 		view.actors.add_child(wheel)
 		view.set_meta(META, wheel)
 		wheel.keep_hours(GameState.world.steps, true)
-		cast(view, FOOT + Vector2(4, 0), 26, 70))
+		cast(view, FOOT, 40, 62)
+		cast(view, FOOT + Vector2(36, 0), 28, 24)
+		if quiet():
+			var crew := PitCrew.new(view)
+			view.actors.add_child(crew)
+			view.set_meta(CREW, crew)
+			crew.keep_hours(GameState.world.steps, true))
 
 
-## The wheel of `view`, or null.
-static func wheel_of(view: MapView) -> GreatWheel:
-	return view.get_meta(META) as GreatWheel if view != null and view.has_meta(META) and is_instance_valid(view.get_meta(META)) else null
+## The wheel or the crew of `view`, by its meta, or null.
+static func of(view: MapView, meta := META) -> Node:
+	return view.get_meta(meta) if view != null and view.has_meta(meta) and is_instance_valid(view.get_meta(meta)) else null

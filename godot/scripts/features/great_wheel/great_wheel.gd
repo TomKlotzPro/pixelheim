@@ -1,9 +1,9 @@
 class_name GreatWheel
 extends Node2D
 ## areas: travel field night +blackiron*
-## The great wheel over Blackiron's mine, on its own foot behind the gate's rock:
-## its headframe, the wheel between the two sides of it and the rope over it
-## (tools/hand/headframe.py). While something lives below it stands, its rope
+## The great wheel over Blackiron's mine, the one the title shows afar, on the rock
+## beside the gate: its tower, the wheel between the two sides of it, the winding
+## house and the rope (tools/hand/headframe.py). While something lives below it stands, its rope
 ## slack and a crow on its rim; once the Seam Warden is down it turns by day,
 ## slow and heavy, runs down as the shift ends and stands the night under its
 ## lamp (PitShift has the hours). A picture a step of its turn, never a turned
@@ -19,10 +19,10 @@ const CALM := 0.5
 ## Seconds to run down, or to get going.
 const HEAVY := 7.0
 ## Where on the rim the crow has settled, from the axle.
-const PERCH := Vector2(-14, -14)
+const PERCH := Vector2(-13, -7)
 ## How far its lamp lights, and how far under the flame its light lies.
 const REACH := 62.0
-const LAMP_DOWN := 14.0
+const LAMP_DOWN := 16.0
 ## It is moved while its place is this near the screen, in pixels.
 const NEAR := 96.0
 
