@@ -11,13 +11,14 @@ COATS = ('grey', 'ginger', 'black')
 FLOOR = {32: 27, 48: 39, 72: 61}
 
 HIDE, BAR, PALE = 'ash', 'pelt', 'plaster'  # what stands for the three while one draws, six tones each
+TUFT = C('ink', 1)  # and for the hair on a lynx's ears: so thin that it takes no line round it
 FUR = {
     'grey': {HIDE: [('ash', t) for t in range(6)], BAR: [('ash', 0), ('ash', 0), ('ash', 0), ('ash', 1), ('ash', 1), ('ash', 2)], PALE: [('ash', 1), ('ash', 2), ('ash', 3), ('ash', 4), ('ash', 5), ('ash', 5)],
-             'eye': (C('leaf', 5), C('leaf', 5)), 'nose': C('madder', 2), 'ear': C('copper', 2)},
-    'ginger': {HIDE: [('rust', 1), ('rust', 2), ('hair', 1), ('tile', 4), ('tile', 5), ('tile', 6)], BAR: [('rust', 1), ('rust', 1), ('rust', 2), ('hair', 1), ('tile', 3), ('tile', 4)], PALE: [('rust', 3), ('ivory', 1), ('ivory', 2), ('ivory', 3), ('ivory', 4), ('ivory', 4)],
-               'eye': (C('flame', 3), C('flame', 3)), 'nose': C('madder', 2), 'ear': C('madder', 3)},
+             'eye': (C('leaf', 5), C('leaf', 5)), 'nose': C('madder', 2), 'ear': C('copper', 2), 'tip': BAR},
+    'ginger': {HIDE: [('rust', 1), ('rust', 2), ('rust', 3), ('tile', 4), ('tile', 5), ('tile', 6)], BAR: [('rust', 0), ('rust', 1), ('rust', 2), ('hair', 1), ('rust', 3), ('tile', 4)], PALE: [('rust', 3), ('ivory', 1), ('ivory', 2), ('ivory', 3), ('ivory', 4), ('ivory', 4)],
+               'eye': (C('flame', 3), C('flame', 3)), 'nose': C('madder', 2), 'ear': C('madder', 3), 'tip': PALE},
     'black': {HIDE: [('jet', 0), ('jet', 0), ('jet', 1), ('jet', 2), ('jet', 3), ('jet', 4)], BAR: [('jet', 0), ('jet', 0), ('jet', 1), ('jet', 1), ('jet', 2), ('jet', 3)], PALE: [('jet', 0), ('jet', 1), ('jet', 2), ('jet', 3), ('jet', 3), ('jet', 4)],
-              'eye': (C('gilt', 3), C('flame', 3)), 'nose': C('jet', 0), 'ear': C('chest', 1)},
+              'eye': (C('gilt', 3), C('flame', 3)), 'nose': C('jet', 0), 'ear': C('chest', 1), 'tip': HIDE},
 }
 
 # Its faces, going right, and where the neck enters. A letter: 0-5 the hide, a-f the bars, u-z the pale fur (dark to light), e the brow over an
@@ -44,9 +45,9 @@ HEADS = (
      'back': ('''
 .3....2..
 .33..22..
-.333332..
-333c3c222
-3333c3222
+.33d3d2..
+3333d3222
+3333d3222
 333333222
 .3333222.
 ..33222..''', (3, 5))},
@@ -74,48 +75,51 @@ HEADS = (
      'back': ('''
 ..3....2..
 ..33..22..
-..333322..
-.33c3c222.
-.333c3222.
+..33d3d2..
+.3333d322.
+.3333d322.
 .33333222.
 .33333222.
 .3333322..
 ...3322...''', (4, 6))},
     {'calm': ('''
-...3.....2..
-..4.....32..
-..44p..3p2..
-..4dp33dp2..
+.4.......2..
+.4.4....32..
+.443p..3p2..
+..44p33dp2..
 .44d3dd3d22.
 443d3dd3d322
-4eee3333eee2
-443iq33iq322
-.4433yy3322.
-..44xynyx2..
-...4xyyxw...
-....xxww....''', (4, 7)),
+4e33333333e2
+43ee3333ee22
+.44iq33qi32.
+.444yy4y322.
+..44ynnyx2..
+...4xqyyxw..
+....xxxw....''', (4, 7)),
      'hiss': ('''
 ............
+4..........2
 44........22
 .443....322.
 ..443dd3322.
 .43d3dd3d32.
-44eq3333qe22
-443iee33ei32
-.4433333322.
+4e3333333e22
+44ee3333ee32
+.44iq33qi32.
+.443ynny322.
 ..4ykkkkky2.
 ..4yktrrtky.
 ...ytrRrty..
-....xyyyx...''', (4, 7)),
+....xyyyx...''', (4, 8)),
      'back': ('''
-...3.....2..
-..3.....22..
-..33...222..
-..333333222.
-.33c3cc3c22.
-3333c33c3222
-333c3cc3c222
-333333333222
+.3.......2..
+.3.3....22..
+.343...242..
+..33d3d3d22.
+.333d3d3d222
+3333d3d3d222
+33333d3d3222
+33333d3d3222
 .3333333222.
 ..33333222..
 ...333222...''', (4, 7))},
@@ -123,17 +127,18 @@ HEADS = (
 ..33.......22..
 .3443.....3222.
 .4pp43333322p2.
-..4433d3d33222.
+..4434d3d33222.
 .443d3d3d3d322.
 4433d33d33d3322
-44eeee333eeee22
-443eiq333iqe322
-444333333333322
-.44433yyyy33322
-.5443yynnny332.
-..54yyynnyyx2..
-...5xyykkyyw...
-....5xxyyxw....
+443e3333333e322
+4443ee333ee3322
+4444iq333qi3322
+.44434444433322
+.5443344433332.
+..544ynnnyy32..
+..5yyyyqyyyx2..
+...5yyvyvyyx...
+....5xyyyxw....
 .....xxxww.....''', (5, 9)),
      'hiss': ('''
 ...............
@@ -142,89 +147,100 @@ HEADS = (
 ..44333333322..
 .443d3d3d3d322.
 4433d33d33d3322
-44qeee333eeeq22
-4433eiq3qie3322
-444433333333322
-.54433ynny3322.
+443e3333333e322
+4443ee333ee3322
+4443iq333qi3322
+.44333444333322
+.54433nnn33322.
 .54ykkkkkkky32.
 ..5yktkkktky2..
 ..5yktrrrtky...
 ...5ytrRrty....
 ....5xyyyx.....''', (5, 9)),
      'back': ('''
-..33.......22..
-.3333.....2222.
-.3333333322222.
-..3333c3c32222.
-.333c3c3c3c222.
-3333c33c33c2222
-333c33c3c332222
-3333c33c3322222
-333333333322222
-.3333333332222.
-.3333333322222.
-..33333332222..
-...333332222...''', (5, 9))},
+..22.......22..
+.2442.....2442.
+.24233d3d322422
+..333d3d3d3222.
+.333d3d3d3d3222
+3333d3d3d3d3222
+33333d33d3d3222
+33333d33d333222
+333333333333222
+.3333333333222.
+.3333333333222.
+..33333333222..
+...333333222...''', (5, 9))},
     {'calm': ('''
-...k.......k....
-...k.......k....
-..3k......2k....
-..34k.....32k...
-..3p4....2p32...
-.34pp3333p322...
-.3443d3d3d322...
-.443d3d3d3d322..
-4443333333333222
-443eee333eee3322
-44yeiq333iqey322
-w44yy33333yy322w
-w5b433yyyy33b22w
-yw5b4yynnnyb2vwv
-.yw5xyynnyyx2wv.
-..yw.xykkyxw.v..
-..yywgxyywgvv...
-...ywGgjjgGv....
-...y..Gjj...v...''', (6, 11)),
+..K...........K....
+..K...........K....
+..KK.........KK....
+...4.........2.....
+...43.......32.....
+...4p3.....3p2.....
+...4pp33333pp22....
+...4434d3d43322....
+..44d34d3d43d322...
+..44d33333333d3222.
+.44ye333333333ey22.
+.44yeee33333eeey32.
+.w5yyiqy333yqiyy2w.
+w5w4byy34443yyb3vwv
+w5yw4b334443bb3vwv.
+w5yyw4yynnnyy3vwwv.
+.w5yyw4yyqyyyvwwv..
+..w5ywb5yqyy2vwv...
+...w5w.1xyx1.vv....
+....w..122221.v....
+.......gGGGGg......
+.........jj........
+.........j.........''', (7, 14)),
      'hiss': ('''
-................
-................
-k..............k
-kk3..........2kk
-.3443......3222.
-..3443333333222.
-..443d3d3d3d322.
-.443d3d3d3d3322.
-4443333333333222
-44qeee333eeeq322
-443yeiq3qiey3322
-w4433333333332w.
-w5b43yynnyy33b2w
-yw5bykkkkkkyb2wv
-.yw5yktkktkyx2v.
-..ywyktrrtky.v..
-..yywytrRtyvv...
-...ywGgjjgGv....
-...y..Gjj...v...''', (6, 11)),
+...................
+...................
+...................
+KK...............KK
+.K44...........22K.
+..4433.......3222..
+...44333333333222..
+..4434d3d3433222...
+.44d34d3d43d33322..
+.44d33333333d3322..
+.44ye333333333ey2..
+.44yeee33333eeey32.
+.w5yyiqy333yqiyy2w.
+w5w4byy34443yyb3vwv
+w5yw4b44nnn44b3vwv.
+w5yy4yykkkkkyy3vwv.
+.w5y4ykktkkktky3v..
+..w5y4ykkrrkky3v...
+...w55ykrRrky3vv...
+....w.4ytkkty2v....
+.......1yyy1.......
+.......gGGGGg......
+.........jj........''', (7, 14)),
      'back': ('''
-...k.......k....
-...k.......k....
-..3k......2k....
-..33k.....22k...
-..333....2222...
-.33333333222....
-.3333c3c3c222...
-.333c3c3c3c222..
-33333333333322..
-33333c3c33332222
-333333c3333332222
-w3333333333322v.
-w33c33333332c2v.
-yw33c333332c2wv.
-.yw333333322wv..
-..yw33333322v...
-..yyw333322vv...
-...yGgGGgGgv....
-................''', (6, 11))},
+..K...........K....
+..K...........K....
+..KK.........KK....
+...3.........2.....
+...33.......22.....
+...34233d3d32422...
+...34233d3d32422...
+...3333d3d3d32222..
+..333d3d3d3d32222..
+..333d3d33d3d3222..
+.3333d33333d33222..
+.3333d33333333322..
+.w33333333333322v..
+w5w3b33333333b2vwv.
+w5yw33333333322wwv.
+w5yyw333333332wwwv.
+.w5yyw33333322wwv..
+..w5yw3333322vwv...
+...w5w.33322.vv....
+....w..122221.v....
+.......gGGGGg......''', (7, 14))},
 )
 
 # How each is built, in pixels: across from the middle, up from the ground.
@@ -235,10 +251,10 @@ AGES = (
          tail=((-7, 10.8, 1), (-9.6, 12.6, .9), (-10.8, 16, .9), (-9.4, 19.4, .9), (-10.4, 23, .8))),
     dict(z=1., hip=(-8.4, 10), sho=(4, 8.8), head=(10, 10.6), round=(3., 2.4, 3.), neck=(2.6, 2.2), leg=(1.5, 1.1, .95), thigh=2.6, paw=1.2, deep=1.5, bars=5,
          tail=((-11, 10.4, 1.3), (-14.4, 8, 1.2), (-17.2, 6.4, 1.1), (-19.2, 8, 1.1), (-19, 10.8, .9))),
-    dict(z=1.4, hip=(-10.4, 13.2), sho=(5.6, 13.4), head=(12, 17), round=(4.4, 4., 5.), neck=(4.8, 4.2), leg=(2.4, 1.9, 1.6), thigh=3.8, paw=2, deep=2, bars=6,
+    dict(z=1.4, hip=(-10.6, 13), sho=(5.4, 13.2), head=(12.6, 17), round=(4.4, 4., 5.1), neck=(5.2, 5.), leg=(2.4, 1.9, 1.6), thigh=3.8, paw=2, deep=2, bars=6,
          tail=((-14, 14.4, 1.7), (-18.4, 10.6, 1.6), (-21.4, 6.4, 1.6), (-25, 5.4, 1.5), (-27.4, 8, 1.4))),
-    dict(z=1.6, hip=(-9.4, 18.4), sho=(5.4, 17.6), head=(10, 23.6), round=(4.2, 3.7, 4.5), neck=(4.4, 4.), leg=(2.2, 1.7, 1.5), thigh=3.8, paw=2.2, deep=2, bars=6,
-         tail=((-13, 19.8, 1.8), (-16, 19, 1.8), (-17.8, 16.6, 1.6))),
+    dict(z=1.6, hip=(-9.6, 17.6), sho=(4.8, 16.6), head=(10.4, 23), round=(4.2, 3.7, 4.6), neck=(4.6, 4.), leg=(2.2, 1.7, 1.5), thigh=3.8, paw=2.2, deep=2, bars=6,
+         tail=((-13.2, 19, 1.7), (-16, 18.4, 1.8), (-17.8, 15.8, 1.7))),
 )
 
 
@@ -254,7 +270,7 @@ def letters(coat, shut):
     f, k = FUR[coat], {}
     for marks, matter in (('012345', HIDE), ('abcdef', BAR), ('uvwxyz', PALE)):
         k.update({m: C(matter, t) for t, m in enumerate(marks)})
-    k.update({'k': INK, 'q': C('jet', 0), 'e': C('jet', 0), 'i': f['eye'], 'n': f['nose'], 'p': f['ear'], 'r': C('wine', 2), 'R': C('wine', 1), 't': C('ivory', 4), 'g': C('gilt', 2), 'G': C('gilt', 3), 'j': C('red', 2)})
+    k.update({'k': INK, 'q': C('jet', 0), 'e': C('jet', 0), 'i': f['eye'], 'n': f['nose'], 'p': f['ear'], 'r': C('wine', 2), 'R': C('wine', 1), 't': C('ivory', 4), 'g': C('gilt', 2), 'G': C('gilt', 3), 'j': C('red', 2), 'K': TUFT})
     if shut:
         k.update(e=C(HIDE, 3), i=C('jet', 0))
     return k
@@ -298,21 +314,35 @@ class Cat:
         low = 1 if far else 0
         if front:
             elbow = (jx + (fx - jx) * .42 - .9 * z, jy + (fy - jy) * .46)
-            wrist = (fx + (.1 + .35 * fy) * z, fy + (elbow[1] - fy) * .4)
+            wrist = (fx + (.1 + .35 * fy) * z, fy + (elbow[1] - fy) * .4) if not self.up else ((elbow[0] + fx) / 2, (elbow[1] + fy) / 2)  # it folds as it goes forward; in a leap it is straight
             m = self.path((jx, jy, a * 1.15), (*elbow, a), (*wrist, b), (fx, fy + e, e))
         else:
             knee = (jx + (fx - jx) * .4 + 1.5 * z, jy + (fy - jy) * .46)
             hock = (fx - (1.9 - .1 * fy) * z, fy + (jy - fy) * .34)
             m = self.path((jx, jy, self.k['thigh']), (*knee, a * 1.1), (*hock, b), (fx, fy + e, e))
-        flat = self.s.y <= self.Y(fy) + .3
+        flat = (self.s.y <= self.Y(fy) + .3) | (self.up > 0)
         self.form(m & flat, [t - low for t in (3, 3, 2, 1)], (.12, .56, .86))
-        r = max(e, .9)
+        r = max(e, .9) + .2 * (self.up > 0)
         paw = self.path((fx, fy + r * .5, r), (fx + self.k['paw'], fy + r * .5, r)) & flat
         self.form(paw, [t - low for t in (4, 3, 2, 2)], (.2, .66, 1), 0)
         return m, paw
 
-    def tail(self, pts):
-        m = self.form(self.path(*curve(pts)), (4, 3, 2, 1), (.2, .56, .84))
+    def tail(self, pts, tones=(4, 3, 2, 1)):
+        way = curve(pts)
+        m = self.form(self.path(*way), tones, (.2, .56, .84))
+        ringed = self.k['bars'] > 3 and len(pts) > 3 and tones[0] == 4
+        for j in range(4, len(way) - 5, 4) if ringed else ():
+            (x0, y0, r), (x1, y1, _) = way[j], way[j + 1]
+            along = ((self.s.x - self.X(x0)) * (x1 - x0) - (self.s.y - self.Y(y0)) * (y1 - y0)) / max(.1, np.hypot(x1 - x0, y1 - y0))
+            self.barred(m & self.s.blob(self.X(x0), self.Y(y0), r + 1, r + 1) & (np.abs(along) < .6))
+        x, y, r = way[-1]
+        end = m & self.s.blob(self.X(x), self.Y(y), r + 1.2, r + 1.2)
+        if self.age == 4:  # a lynx's is dipped in ink
+            self.s.c.fill(end, BAR, 0)
+        elif FUR[self.coat]['tip'] == BAR and tones[0] == 4:
+            self.barred(end)
+        elif FUR[self.coat]['tip'] == PALE:
+            self.pale(end)
         return m
 
     def head(self, at, face, shut, turned=False):
@@ -330,15 +360,14 @@ class Cat:
         return m
 
     def stripes(self, m, hip, sho, n):
-        """Down its side from the spine, long and short by turns, each a little thinner as it goes."""
-        s, (hx, hy), (sx, sy) = self.s, hip, sho
-        rh, _, rc = self.k['round']
+        """Down its side from the spine and a little back, long and short by turns."""
+        (hx, hy), (sx, sy), (rh, _, rc) = hip, sho, self.k['round']
         for i in range(n):
-            a = (i + .15) / n - .06
+            a = (i + .5) / n
             x, y, r = hx + (sx - hx) * a, hy + (sy - hy) * a, rh + (rc - rh) * a
-            down = (s.y - self.Y(y + r)) / (2 * r)
-            wide = .5 + .28 * (r - 2) * (1 - down)
-            self.barred(m & (np.abs(s.x - round(self.X(x)) + down * r * .5) <= wide) & (down < (.82 if i % 2 else .62)))
+            deep = r * (1.35 if i % 2 else .95)
+            wide = .5 + .1 * max(0, r - 2.4)
+            self.barred(m & self.path((round(x) + .3, y + r + .6, wide), (round(x) - .1 * deep, y + r - deep * .5, wide), (round(x) - .3 * deep, y + r - deep, .5)))
 
     def done(self):
         s, c, f = self.s, self.s.c, FUR[self.coat]
@@ -346,12 +375,16 @@ class Cat:
         if self.coat == 'black':  # the light it has is a line along the top of it
             edge = c.a & ~move(c.a, 0, 1) & (c.c // 8 == RAMP[HIDE])
             c.c = np.where(edge, C(HIDE, 5), c.c)
+        tufts = c.c == TUFT
+        c.c[tufts] = -1
         was = c.c.copy()
         for matter in (HIDE, BAR, PALE):
             for t in range(6):
                 c.c[was == C(matter, t)] = C(*f[matter][t])
         s.hand[:] = True
-        return s.done()
+        s.done()
+        c.c[tufts] = INK
+        return c
 
 
 def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, face='calm', shut=False, arch=0., blade=0., dx=0., up=0., turned=False):
@@ -372,11 +405,13 @@ def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, f
         lift = (fore if front else hind) + far * (.8 if deep > 1 else .6)
         legs.append((front, far, (joint[0] + far * side, joint[1] + far * .4), (x + far * side * .6, y + lift)))
     tail = [(x, y + hind * .6, r) for x, y, r in tail]
-    body = []
 
     def haunch():
         m = lay(False, False)
-        c.stripes(body[0] | m & (c.s.y < c.Y(hip[1] - rh)), hip, sho, k['bars'])
+        if k['bars'] > 3:  # and round its thigh
+            for up in (.45, -.35, -1.1):
+                x, y = hip[0] - rh * .9, hip[1] + rh * up
+                c.barred(m & c.path((x - 1, y - .4, .6), (x + rh * (.9 if up else .6), y + .5, .5)))
 
     def lay(front, far):
         for f, a, joint, foot in legs:
@@ -387,7 +422,7 @@ def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, f
 
     def trunk():
         m = c.trunk(hip, sho, arch, blade)
-        body.append(m)
+        c.stripes(m, hip, sho, k['bars'])
         if not row:  # its bib
             c.pale(m & c.s.poly((c.X(sho[0] + rc * .3), c.Y(sho[1] + rc)), (c.X(sho[0] + rc + 1), c.Y(sho[1] + rc)), (c.X(sho[0] + rc + 1), c.Y(sho[1] - rc)), (c.X(sho[0] + rc * .5), c.Y(sho[1] - rc))))
 
@@ -398,7 +433,7 @@ def stand(age, row, coat, hip=None, sho=None, head=None, feet=None, tail=None, f
             c.pale(m & (c.s.x > c.X((sho[0] + head[0]) / 2 + .6 * z)))
 
     if row:
-        c.head(head, face, shut, turned); neck(); lay(True, True); lay(True, False); lay(False, True); trunk(); haunch(); c.tail(tail)
+        neck(); c.head(head, face, shut, turned); lay(True, True); lay(True, False); lay(False, True); trunk(); haunch(); c.tail(tail)
     else:
         c.tail(tail); lay(False, True); lay(True, True); trunk(); haunch(); lay(True, False); neck(); c.head(head, face, shut, turned)
     return c.done()
@@ -412,6 +447,8 @@ def low(age, row, coat, i, head=None, face='calm', shut=False, tail=None, stretc
     long = k['sho'][0] - k['hip'][0]
     hip, sho = (k['hip'][0] - .2, rh * .92), (k['hip'][0] + long * 1.02, rc * .95 + i * .5)
     head = head or (sho[0] + rc * .9, rc + 1.2 * z)
+    if age == 4:
+        tail = ((hip[0] - rh * .8, 3, 1.8), (hip[0] - rh - 2, 1.6, 1.8), (hip[0] - rh - 3.6, 1.2, 1.6))
     tail = tail or ((hip[0] - rh * .8, 2, k['tail'][0][2]), (hip[0] - rh - 3 * z, .8, k['tail'][1][2]), (hip[0] - rh - 7 * z, .6, k['tail'][1][2]), (hip[0] - rh - 9.6 * z, 1.6, k['tail'][-1][2]))
     e = k['leg'][2] + .2
 
@@ -437,7 +474,7 @@ def low(age, row, coat, i, head=None, face='calm', shut=False, tail=None, stretc
         c.form(c.path((sho[0], sho[1] + .5, k['neck'][0]), (head[0], head[1], k['neck'][1])), (3, 3, 2, 1), (.2, .6, .88), 0)
 
     if row:
-        c.head(head, face, shut); neck(); arm(1); arm(0); trunk(); haunch(); c.tail(tail)
+        neck(); c.head(head, face, shut); arm(1); arm(0); trunk(); haunch(); c.tail(tail)
     else:
         c.tail(tail); arm(1); trunk(); haunch(); arm(0); neck(); c.head(head, face, shut)
     return c.done()
@@ -458,7 +495,8 @@ def sit(age, row, coat, i):
     long = np.hypot(sx - hx, sy - hy)
     tall = max(sy, rh + long * .74) + breath
     hip = (-long * .42 - (1 if age else .4), rh * .95)
-    sho = (hip[0] + max(long * .42, np.sqrt(max(0, long * long - (tall - hip[1]) ** 2))), tall)
+    wide = min(long * .5, max(long * .42, np.sqrt(max(0, long * long - (tall - hip[1]) ** 2))))
+    sho = (hip[0] + wide, max(tall, hip[1] + .84 * np.sqrt(long * long - wide * wide) + breath))
     head = (sho[0] + (k['head'][0] - sx) * .62, sho[1] + (k['head'][1] - sy) + (1.4 if age != 2 else 3.4) * z)
     wave = (0, 1, 1.6, .8)[i]
     t0, t1 = k['tail'][0][2], k['tail'][-1][2]
@@ -503,7 +541,7 @@ def sit(age, row, coat, i):
         c.form(c.path((sho[0], sho[1] + .4 * z, k['neck'][0]), (head[0], head[1], k['neck'][1])), (4, 3, 2, 1), (.2, .6, .88), 0)
 
     if row:
-        c.head(head, 'calm', False); neck(); arm(1); arm(0); trunk(); haunch(); c.tail(tail)
+        arm(1); arm(0); trunk(); neck(); c.head(head, 'calm', False); haunch(); c.tail(tail)
     else:
         if age in (0, 1, 4):
             c.tail(tail)
@@ -524,7 +562,7 @@ def curled(age, row, coat, i):
     side = c.path(*curve([(-w, rh * .9, rh * .95), (-w * .4, h - rh, rh), (w * .5, h - rh * 1.1, rc * .95), (w, rc * .8, rc * .85)])) | c.path((-w, 1, 1.4 * z), (w, 1, 1.4 * z)) | c.path((-w * .6, rh, rh * .9), (w * .7, rh, rh * .9))
     side &= c.s.y <= c.s.floor
     t = max(.9, k['tail'][0][2])
-    ring = ((-w - rh * .8, 2.6 * z, t), (-w * .8, .9 * z, t), (0, .5, t), (w * .7, .7, k['tail'][-1][2] + .2)) if age < 4 else ((-w - rh * .8, 3, t), (-w - rh * .2, 1.4, t), (-w * .4, 1, t))
+    ring = ((-w - rh * .8, 2.6 * z, t), (-w * .8, .9 * z, t), (-w * .1, .5, t), (w * .4, .9, t * .9), (w * .62, 2.2 * z ** .5, k['tail'][-1][2])) if age < 4 else ((-w - rh * .5, 5, t * .9), (-w - rh * .9, 3.4, t * .9), (-w - rh * 1.1, 1.8, t * .8))
     rows, (ax, ay) = c.heads['back' if row else 'calm']
     high = len([r for r in rows.split('\n') if r])
 
@@ -544,7 +582,7 @@ def curled(age, row, coat, i):
     else:
         body()
         c.head((w * .62 + ax - 4, high - 1 - ay + (0 if age < 3 else -.4)), 'calm', True)
-    c.tail(ring)
+    c.tail(ring, (3, 2, 2, 1))
     return c.done()
 
 
@@ -607,7 +645,8 @@ def draw(row, act, i, age, coat):
         t = k['tail']
         if i == 0:  # all of it one line, its paws out before it
             up = (3, 4, 4, 5, 6)[age]
-            feet = ((sx + 6.6 * z, sy + .6 * z), (sx + 7.6 * z, sy + 2.4 * z), (hx - 6 * z, 1.2 * z), (hx - 4.4 * z, 2.2 * z))
+            far = min(7 * z, 10.8)
+            feet = ((sx + far - 1.4, sy - 4.4 * z), (sx + far + .6, sy - 1.4 * z), (hx - 6 * z, 1.2 * z), (hx - 4.4 * z, 2.2 * z))
             tail = [(t[0][0] - j * 2.6 * z, t[0][1] - .4 * z * j + .5 * z * j * j * .4, t[min(j, len(t) - 1)][2]) for j in range(len(t))]
             return stand(age, row, coat, hip=(hx - .8 * z, hy - .4 * z), sho=(sx + 1.2 * z, sy + 1.4 * z), head=(nx + 1.2 * z, ny + (1.2 if age != 2 else 2.4) * z), feet=feet, tail=tail, face='hiss', up=up, arch=.6 * z)
         if i == 1:  # and down on it with all its weight
@@ -618,7 +657,7 @@ def draw(row, act, i, age, coat):
         return stand(age, row, coat, hip=(hx + .8 * z, hy * .92), sho=(sx + .2 * z, sy * .84), head=(nx + .2 * z, ny - 1.4 * z), feet=feet, tail=flow(age, .3, 1.), arch=1.6 * z)
     # joy: it rubs, its back up under a hand, and turns about itself
     t = k['tail']
-    tall = [(hx - rx, hy + ry, r) for (rx, ry), r in zip(((1.8 * z, 1.4 * z), (2.6 * z, 5 * z), (2. * z, 9 * z), (2.8 * z, 12.4 * z), (1.4 * z, 14.6 * z)), [p[2] for p in t] + [t[-1][2]] * 5)][:max(3, len(t))]
+    tall = [(hx - rx, hy + ry, r) for (rx, ry), r in zip(((1.8 * z, 1.4 * z), (2.6 * z, 5 * z), (2. * z, 9 * z), (2.8 * z, 12.4 * z), (.4 * z, 14.8 * z)), [p[2] for p in t] + [t[-1][2]] * 5)][:max(3, len(t))]
     if age == 4:
         tall = [(x, y + 1.4, r) for x, y, r in t]
     if i in (0, 2):
