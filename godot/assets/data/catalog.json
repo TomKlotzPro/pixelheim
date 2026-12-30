@@ -471,7 +471,8 @@
       "value": 480,
       "description": "Dragonscale over boiled hide. Crafted, never sold.",
       "armor": 12,
-      "slot": "body"
+      "slot": "body",
+      "set": "dragonscale"
     },
     "stamina_draught": {
       "name": "Stamina Draught",
@@ -634,6 +635,7 @@
       "description": "Dragon scale from the knee down. Crafted, never sold.",
       "armor": 5,
       "slot": "feet",
+      "set": "dragonscale",
       "tint": [0.07, 0.56, 0.27]
     },
     "bone_charm": {
@@ -1418,6 +1420,233 @@
       "set": "frostweave",
       "grants": {"intelligence": 1},
       "tint": [0.72, 0.92, 1.0],
+      "shape": "orb"
+    },
+    "dragonscale_helm": {
+      "name": "Dragonscale Helm",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 6,
+      "value": 560,
+      "description": "Scales somebody had outgrown. The horns are not his; he is quite clear about that. Crafted, never sold.",
+      "armor": 7,
+      "slot": "head",
+      "set": "dragonscale",
+      "grants": {"strength": 1}
+    },
+    "dragonscale_gauntlets": {
+      "name": "Dragonscale Gauntlets",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 4,
+      "value": 460,
+      "description": "Warm in the hand, even under snow. Crafted, never sold.",
+      "armor": 4,
+      "slot": "hands",
+      "set": "dragonscale",
+      "grants": {"dexterity": 1},
+      "tint": [0.28, 0.6, 0.38]
+    },
+    "dragonscale_shield": {
+      "name": "Dragonscale Shield",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 9,
+      "value": 620,
+      "description": "It was round already. Hilda only agreed with it. Crafted, never sold.",
+      "armor": 8,
+      "slot": "offhand",
+      "set": "dragonscale",
+      "grants": {"intelligence": 1},
+      "tint": [0.28, 0.6, 0.38],
+      "shape": "buckler"
+    },
+    "crownsguard_helm": {
+      "name": "Crownsguard Helm",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 5,
+      "value": 360,
+      "description": "The plume arrives a moment after you do. Crafted, never sold.",
+      "armor": 6,
+      "slot": "head",
+      "set": "crownsguard",
+      "grants": {"strength": 1}
+    },
+    "crownsguard_plate": {
+      "name": "Crownsguard Plate",
+      "category": "apparel",
+      "sprite": "armor",
+      "weight": 17,
+      "value": 820,
+      "description": "Polished until it answers. The cape hangs from one shoulder; the other is for the bag. Crafted, never sold.",
+      "armor": 13,
+      "slot": "body",
+      "set": "crownsguard",
+      "grants": {"strength": 1}
+    },
+    "crownsguard_gauntlets": {
+      "name": "Crownsguard Gauntlets",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 4,
+      "value": 320,
+      "description": "For waving. They also hit things. Crafted, never sold.",
+      "armor": 4,
+      "slot": "hands",
+      "set": "crownsguard",
+      "grants": {"dexterity": 1},
+      "tint": [0.88, 0.84, 0.88]
+    },
+    "crownsguard_boots": {
+      "name": "Crownsguard Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 4,
+      "value": 320,
+      "description": "Red at the cuff, so the mud knows where to stop. Crafted, never sold.",
+      "armor": 4,
+      "slot": "feet",
+      "set": "crownsguard",
+      "tint": [0.85, 0.8, 0.83]
+    },
+    "crownsguard_shield": {
+      "name": "Crownsguard Shield",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 9,
+      "value": 560,
+      "description": "The crown is painted on it, so everyone knows who to stand beside. Crafted, never sold.",
+      "armor": 8,
+      "slot": "offhand",
+      "set": "crownsguard",
+      "grants": {"strength": 1},
+      "tint": [0.8, 0.24, 0.28],
+      "shape": "kite"
+    },
+    "dawnwatch_circlet": {
+      "name": "Dawnwatch Circlet",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 2,
+      "value": 260,
+      "description": "Two wings, and so far not an inch off the ground. Crafted, never sold.",
+      "armor": 4,
+      "slot": "head",
+      "set": "dawnwatch",
+      "grants": {"intelligence": 1}
+    },
+    "dawnwatch_mail": {
+      "name": "Dawnwatch Mail",
+      "category": "apparel",
+      "sprite": "armor",
+      "weight": 12,
+      "value": 520,
+      "description": "White enamel. It is either faith or a great deal of soap. Crafted, never sold.",
+      "armor": 10,
+      "slot": "body",
+      "set": "dawnwatch",
+      "grants": {"strength": 1}
+    },
+    "dawnwatch_gauntlets": {
+      "name": "Dawnwatch Gauntlets",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 3,
+      "value": 220,
+      "description": "Good for blessings, and for doors that stick. Crafted, never sold.",
+      "armor": 3,
+      "slot": "hands",
+      "set": "dawnwatch",
+      "tint": [0.95, 0.88, 0.72]
+    },
+    "dawnwatch_boots": {
+      "name": "Dawnwatch Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 3,
+      "value": 220,
+      "description": "For whoever is up first, and lets everybody know. Crafted, never sold.",
+      "armor": 3,
+      "slot": "feet",
+      "set": "dawnwatch",
+      "tint": [0.95, 0.88, 0.72]
+    },
+    "dawnwatch_shield": {
+      "name": "Dawnwatch Shield",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 7,
+      "value": 400,
+      "description": "The sun has been coming up on it ever since it was painted. Crafted, never sold.",
+      "armor": 7,
+      "slot": "offhand",
+      "set": "dawnwatch",
+      "grants": {"strength": 1},
+      "tint": [1.0, 0.79, 0.42],
+      "shape": "kite"
+    },
+    "starweave_hat": {
+      "name": "Starweave Hat",
+      "category": "apparel",
+      "sprite": "hood",
+      "weight": 1,
+      "value": 300,
+      "description": "Tall, soft, and it leans the way you're thinking. Crafted, never sold.",
+      "armor": 4,
+      "slot": "head",
+      "set": "starweave",
+      "grants": {"intelligence": 1}
+    },
+    "starweave_robe": {
+      "name": "Starweave Robe",
+      "category": "apparel",
+      "sprite": "robe",
+      "weight": 4,
+      "value": 620,
+      "description": "Cut from a clear night. A few of the stars came with it. Crafted, never sold.",
+      "armor": 10,
+      "slot": "body",
+      "set": "starweave",
+      "grants": {"intelligence": 2}
+    },
+    "starweave_gloves": {
+      "name": "Starweave Gloves",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 1,
+      "value": 280,
+      "description": "For pointing at the right star. Nobody can check. Crafted, never sold.",
+      "armor": 3,
+      "slot": "hands",
+      "set": "starweave",
+      "grants": {"intelligence": 1},
+      "tint": [0.24, 0.32, 0.62]
+    },
+    "starweave_boots": {
+      "name": "Starweave Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 2,
+      "value": 280,
+      "description": "Even the toes look up. Mind the stairs. Crafted, never sold.",
+      "armor": 4,
+      "slot": "feet",
+      "set": "starweave",
+      "tint": [0.2, 0.27, 0.55]
+    },
+    "starweave_orb": {
+      "name": "Starweave Orb",
+      "category": "apparel",
+      "sprite": "orb",
+      "weight": 2,
+      "value": 480,
+      "description": "A small night in a gold ring. The ring is only to hold it by. Crafted, never sold.",
+      "armor": 6,
+      "slot": "offhand",
+      "set": "starweave",
+      "grants": {"intelligence": 1},
+      "tint": [0.36, 0.46, 0.86],
       "shape": "orb"
     },
     "rime_staff": {
@@ -2693,6 +2922,33 @@
       "region": "frost",
       "pieces": ["frost_hood", "frostweave_robe", "frost_mitts", "frost_boots", "frost_ward"],
       "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "chill"}}
+    },
+    "dawnwatch": {
+      "name": "Dawnwatch",
+      "region": "town",
+      "pieces": ["dawnwatch_circlet", "dawnwatch_mail", "dawnwatch_gauntlets", "dawnwatch_boots", "dawnwatch_shield"],
+      "bonuses": {"3": {"grants": {"strength": 1, "intelligence": 1}}, "5": {"grants": {"strength": 2, "intelligence": 2}, "armor": 4, "quirk": "moonlit"}}
+    },
+    "dragonscale": {
+      "name": "Dragonscale",
+      "region": "town",
+      "pieces": ["dragonscale_helm", "scaled_mail", "dragonscale_gauntlets", "scaled_greaves", "dragonscale_shield"],
+      "bonuses": {
+        "3": {"grants": {"strength": 1, "dexterity": 1, "intelligence": 1}},
+        "5": {"grants": {"strength": 2, "dexterity": 2, "intelligence": 2}, "armor": 5, "quirk": "fire_proof"}
+      }
+    },
+    "crownsguard": {
+      "name": "Crown's Own",
+      "region": "town",
+      "pieces": ["crownsguard_helm", "crownsguard_plate", "crownsguard_gauntlets", "crownsguard_boots", "crownsguard_shield"],
+      "bonuses": {"3": {"grants": {"strength": 2, "dexterity": 1}}, "5": {"grants": {"strength": 3, "dexterity": 1}, "armor": 5, "quirk": "beside"}}
+    },
+    "starweave": {
+      "name": "Starweave",
+      "region": "town",
+      "pieces": ["starweave_hat", "starweave_robe", "starweave_gloves", "starweave_boots", "starweave_orb"],
+      "bonuses": {"3": {"grants": {"intelligence": 3}}, "5": {"grants": {"intelligence": 4}, "armor": 5, "quirk": "runed"}}
     }
   }
 }

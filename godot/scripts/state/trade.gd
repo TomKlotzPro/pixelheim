@@ -481,7 +481,7 @@ func upgrade_gear(uid: String) -> bool:
 ## gear instances; skilled alchemists sometimes brew two. Returns {made, count}.
 func craft(recipe_id: String) -> Dictionary:
 	var entry := Economy.recipe(recipe_id)
-	if entry.is_empty() or not Economy.can_craft(entry, owner.pack.items, owner.hero.jobs):
+	if entry.is_empty() or not Economy.offered(entry, owner.progression.story_seen) or not Economy.can_craft(entry, owner.pack.items, owner.hero.jobs):
 		return {"made": false, "count": 0}
 	var job: String = entry["job"]["id"]
 	if not at_station(job):

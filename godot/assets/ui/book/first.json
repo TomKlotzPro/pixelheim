@@ -997,6 +997,54 @@
    38,
    3
   ],
+  "head/Mage-Star": [
+   37,
+   2
+  ],
+  "head/Mage-Star_braid": [
+   37,
+   2
+  ],
+  "head/Mage-Star_curls": [
+   37,
+   2
+  ],
+  "head/Mage-Star_bun": [
+   37,
+   2
+  ],
+  "head/Guard-Dawn": [
+   39,
+   1
+  ],
+  "head/Guard-Dawn_braid": [
+   39,
+   1
+  ],
+  "head/Guard-Dawn_curls": [
+   39,
+   1
+  ],
+  "head/Guard-Dawn_bun": [
+   39,
+   1
+  ],
+  "head/Warrior-Dragon": [
+   35,
+   1
+  ],
+  "head/Warrior-Dragon_braid": [
+   35,
+   1
+  ],
+  "head/Guard-Crown": [
+   34,
+   2
+  ],
+  "head/Guard-Crown_braid": [
+   34,
+   2
+  ],
   "head/Archer-Brakeman": [
    47,
    4
@@ -1029,6 +1077,22 @@
    41,
    3
   ],
+  "head/Archer-Airy": [
+   31,
+   2
+  ],
+  "head/Archer-Airy_braid": [
+   31,
+   2
+  ],
+  "head/Archer-Airy_curls": [
+   31,
+   2
+  ],
+  "head/Archer-Airy_bun": [
+   31,
+   2
+  ],
   "head/Own-Crown": [
    46,
    2
@@ -1060,6 +1124,14 @@
   "shield/orb_mark": [
    68,
    22
+  ],
+  "shield/lamp_held": [
+   70,
+   39
+  ],
+  "shield/lamp_mark": [
+   72,
+   48
   ],
   "hands/glove": [
    40,
@@ -1297,6 +1369,22 @@
    37,
    24
   ],
+  "body/Mage-Star_wind": [
+   27,
+   15
+  ],
+  "body/Mage-Star_back": [
+   35,
+   32
+  ],
+  "body/Mage-Star": [
+   42,
+   19
+  ],
+  "body/Mage-Star_arm": [
+   37,
+   24
+  ],
   "body/Mage-Frost_wind": [
    27,
    15
@@ -1406,6 +1494,38 @@
    19
   ],
   "body/Warrior-Gilded_arm": [
+   40,
+   24
+  ],
+  "body/Guard-Dawn_wind": [
+   24,
+   15
+  ],
+  "body/Guard-Dawn_back": [
+   48,
+   43
+  ],
+  "body/Guard-Dawn": [
+   47,
+   19
+  ],
+  "body/Guard-Dawn_arm": [
+   40,
+   24
+  ],
+  "body/Guard-Crown_wind": [
+   24,
+   15
+  ],
+  "body/Guard-Crown_back": [
+   48,
+   43
+  ],
+  "body/Guard-Crown": [
+   47,
+   19
+  ],
+  "body/Guard-Crown_arm": [
    40,
    24
   ],

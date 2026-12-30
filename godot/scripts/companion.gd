@@ -622,7 +622,7 @@ func _strike(foe: Enemy) -> void:
 	if not foe.named.is_empty():
 		_waited = 0.0
 	var had := int(foe.fighter["hp"])
-	var raw := Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * SHARE * (HEAVY if _heavy else 1.0), GameState.roll)
+	var raw := HeroRules.attack(GameState.hero, GameState.pack) * SHARE * (HEAVY if _heavy else 1.0)
 	if _heavy:
 		together += 1
 		_opened = 0
@@ -631,7 +631,7 @@ func _strike(foe: Enemy) -> void:
 		Sound.play("strike")
 		world.fx.dust(foe.global_position)
 		world.camera_rig.hit_stop(Juice.STOP)
-	foe.wounds.take_help(Bestiary.through_armor(raw, int(foe.fighter["defense"])), self, _heavy)
+	foe.wounds.take_help(HeroRules.beside(raw, int(foe.fighter["defense"]), GameState.hero, GameState.pack, GameState.roll), self, _heavy)
 	dealt += maxi(0, had - int(foe.fighter["hp"]))
 
 

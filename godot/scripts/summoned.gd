@@ -305,7 +305,7 @@ func _land(on: int, _counts := 1.0) -> void:
 
 func blow_on(foe: Enemy) -> int:
 	var raw := Skills.summon_power(GameState.hero, GameState.pack, skill) * float(fights["blow"]) * _share / (1.0 + ROOM * maxi(0, world.player.lasting.called.size() - 1))
-	return Bestiary.through_armor(Bestiary.variance(raw, GameState.roll), int(foe.fighter["defense"]))
+	return HeroRules.beside(raw, int(foe.fighter["defense"]), GameState.hero, GameState.pack, GameState.roll)
 
 
 func hero_fights(took: int, foe: Enemy = null) -> void:

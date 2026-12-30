@@ -277,6 +277,59 @@
     {"id": "craft_frostweave_robe", "itemId": "frostweave_robe", "needs": {"yeti_fur": 3, "frost_lily": 3}, "job": {"id": "alchemy", "level": 3}},
     {"id": "craft_frost_ward", "itemId": "frost_ward", "needs": {"frost_lily": 3, "sea_glass": 2}, "job": {"id": "alchemy", "level": 3}},
     {"id": "craft_rime_staff", "itemId": "rime_staff", "needs": {"frost_lily": 3, "deep_root": 2}, "job": {"id": "alchemy", "level": 4}},
+    {"id": "craft_dawnwatch_gauntlets", "itemId": "dawnwatch_gauntlets", "needs": {"old_steel": 2, "wolf_pelt": 2}, "job": {"id": "smithing", "level": 5}},
+    {"id": "craft_dawnwatch_boots", "itemId": "dawnwatch_boots", "needs": {"old_steel": 2, "wolf_pelt": 2}, "job": {"id": "smithing", "level": 5}},
+    {"id": "craft_dawnwatch_circlet", "itemId": "dawnwatch_circlet", "needs": {"old_steel": 2, "pearl": 1}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_dawnwatch_mail", "itemId": "dawnwatch_mail", "needs": {"old_steel": 5, "sea_glass": 3}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_dawnwatch_shield", "itemId": "dawnwatch_shield", "needs": {"old_steel": 4, "sea_glass": 3}, "job": {"id": "smithing", "level": 6}},
+    {
+      "id": "craft_dragonscale_gauntlets",
+      "itemId": "dragonscale_gauntlets",
+      "needs": {"dragon_scale": 1, "wolf_pelt": 1},
+      "job": {"id": "smithing", "level": 7}
+    },
+    {"id": "craft_dragonscale_helm", "itemId": "dragonscale_helm", "needs": {"dragon_scale": 1, "old_steel": 2}, "job": {"id": "smithing", "level": 8}},
+    {"id": "craft_dragonscale_shield", "itemId": "dragonscale_shield", "needs": {"dragon_scale": 1, "old_steel": 3}, "job": {"id": "smithing", "level": 8}},
+    {
+      "id": "craft_crownsguard_helm",
+      "itemId": "crownsguard_helm",
+      "needs": {"old_steel": 3, "pearl": 1},
+      "job": {"id": "smithing", "level": 7},
+      "when": "crowned"
+    },
+    {
+      "id": "craft_crownsguard_gauntlets",
+      "itemId": "crownsguard_gauntlets",
+      "needs": {"old_steel": 3, "wolf_pelt": 1},
+      "job": {"id": "smithing", "level": 7},
+      "when": "crowned"
+    },
+    {
+      "id": "craft_crownsguard_boots",
+      "itemId": "crownsguard_boots",
+      "needs": {"old_steel": 3, "wolf_pelt": 1},
+      "job": {"id": "smithing", "level": 7},
+      "when": "crowned"
+    },
+    {
+      "id": "craft_crownsguard_plate",
+      "itemId": "crownsguard_plate",
+      "needs": {"old_steel": 6, "wolf_pelt": 2},
+      "job": {"id": "smithing", "level": 8},
+      "when": "crowned"
+    },
+    {
+      "id": "craft_crownsguard_shield",
+      "itemId": "crownsguard_shield",
+      "needs": {"old_steel": 4, "pearl": 1},
+      "job": {"id": "smithing", "level": 8},
+      "when": "crowned"
+    },
+    {"id": "craft_starweave_hat", "itemId": "starweave_hat", "needs": {"frost_lily": 2, "pearl": 1}, "job": {"id": "alchemy", "level": 5}},
+    {"id": "craft_starweave_gloves", "itemId": "starweave_gloves", "needs": {"frost_lily": 1, "pearl": 1}, "job": {"id": "alchemy", "level": 5}},
+    {"id": "craft_starweave_boots", "itemId": "starweave_boots", "needs": {"wolf_pelt": 2, "pearl": 1}, "job": {"id": "alchemy", "level": 5}},
+    {"id": "craft_starweave_robe", "itemId": "starweave_robe", "needs": {"frost_lily": 4, "pearl": 2}, "job": {"id": "alchemy", "level": 6}},
+    {"id": "craft_starweave_orb", "itemId": "starweave_orb", "needs": {"sea_glass": 3, "pearl": 2}, "job": {"id": "alchemy", "level": 6}},
     {"id": "steep_potion_hp", "itemId": "greater_potion", "needs": {"potion_hp": 2}, "job": {"id": "alchemy", "level": 1}, "steep": true},
     {"id": "steep_potion_mp", "itemId": "elixir", "needs": {"potion_mp": 2}, "job": {"id": "alchemy", "level": 2}, "steep": true},
     {"id": "craft_long_watch", "itemId": "long_watch", "needs": {"old_steel": 4, "deep_root": 2}, "job": {"id": "smithing", "level": 7}},
@@ -322,6 +375,8 @@
       "first_block": {"line": "Blocks the first blow of every fight", "passive": {"blocksFirstBlow": true}},
       "chill": {"line": "Blows may freeze a foe for a moment", "passive": {"attackInflict": {"kind": "stun", "chance": 0.1, "turns": 1, "power": 0}}},
       "wolf_kin": {"line": "Wolves don't run from you", "passive": {"wolvesStand": true}},
+      "beside": {"line": "Those beside you hit 10% harder", "passive": {"besidePower": 0.1}},
+      "fire_proof": {"line": "Fire never takes", "passive": {"burnResist": true}},
       "poison_proof": {"line": "Poison never takes", "passive": {"poisonResist": true}},
       "ember": {"line": "Blows may set a foe alight", "passive": {"attackInflict": {"kind": "burn", "chance": 0.2, "turns": 2, "power": 4}}},
       "mossblood": {"line": "4% of damage dealt heals you", "passive": {"lifeSteal": 0.04}},

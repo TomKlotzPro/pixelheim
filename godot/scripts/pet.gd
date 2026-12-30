@@ -643,7 +643,7 @@ func _show_hit(foe: Enemy) -> void:
 
 ## What a blow of its takes from `foe`.
 func blow_on(foe: Enemy) -> int:
-	return Bestiary.through_armor(Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]), GameState.roll), int(foe.fighter["defense"]))
+	return HeroRules.beside(HeroRules.attack(GameState.hero, GameState.pack) * float(fights["blow"]), int(foe.fighter["defense"]), GameState.hero, GameState.pack, GameState.roll)
 
 
 ## At those hunting the hero, the nearest first, as many as it draws: they turn

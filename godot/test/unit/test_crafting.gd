@@ -53,6 +53,18 @@ func test_a_craft_teaches_its_own_trade() -> void:
 	assert_eq(state.hero.jobs["smithing"]["xp"], 0)
 
 
+func test_hilda_makes_the_crowns_own_for_a_crowned_head_alone() -> void:
+	state.world.map_id = "town_smith"
+	state.hero.jobs["smithing"]["level"] = 9
+	var entry := Economy.recipe("craft_crownsguard_helm")
+	state.pack.items.merge(entry["needs"])
+	assert_false(state.trade.craft(entry["id"])["made"])
+	assert_does_not_have(Economy.recipes_in_order(state.progression.story_seen), entry)
+	state.mark_seen(Crowning.CROWNED)
+	assert_has(Economy.recipes_in_order(state.progression.story_seen), entry)
+	assert_true(state.trade.craft(entry["id"])["made"])
+
+
 func test_a_trade_level_is_announced() -> void:
 	state.world.map_id = "town_smith"
 	state.hero.jobs["smithing"]["xp"] = Economy.job_xp_to_next(1) - 5

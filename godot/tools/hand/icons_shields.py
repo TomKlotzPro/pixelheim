@@ -39,6 +39,17 @@ def small_cinderscale(c):
     c.fill(m, 'ember', np.where((xx > 9) & (t > 2), t - 1, t))
 
 
+def small_dragonscale(c):
+    """Round, an orange rim like the mail's hem, and a tooth of his for a boss."""
+    m, inner = ellipse(16, 16, 7, 7.5, 6.7, 6.9), ellipse(16, 16, 7, 7.5, 5.4, 5.6)
+    c.fill(move(m, 1, 0), 'hair', 0)
+    c.fill(m, 'hair', 4 - lit(xx, yy, 7, 7.5, -4, 1, 6))
+    row = yy // 3
+    t = np.array([[1, 4, 4, 3], [1, 5, 4, 3], [3, 1, 4, 1]])[yy % 3, (xx + 2 * (row % 2)) % 4]
+    c.fill(inner, 'pine', np.where((xx > 8) & (t > 2), t - 1, t))
+    c.map(6, 6, ['ab', 'abd', '.bd'], key(ivory='.dba'))
+
+
 def small_reed(c):
     m, inner = ellipse(16, 16, 7, 7, 6.7, 6.7), ellipse(16, 16, 7, 7, 5.3, 5.3)
     c.fill(m, 'umber', 3 - lit(xx, yy, 7, 7, -3, 4))
@@ -90,6 +101,7 @@ SMALL = {
 .....521.....''', iron='012345', gilt='.NngGh'),
     'reed_buckler': small_reed,
     'cinderscale_shield': small_cinderscale,
+    'dragonscale_shield': small_dragonscale,
     'fountain_guard': small_fountain,
     'saltwood_buckler': by_hand('''
 .....55.33...
@@ -194,6 +206,9 @@ GGKGGgKGGGKGG
 .3..43..2..
 ....42.....
 ....3......''', ice='.12345', snow='.....w'),
+    'crownsguard_shield': lambda c: small_crownsguard(c),
+    'dawnwatch_shield': lambda c: small_dawnwatch(c),
+    'starweave_orb': lambda c: orrery(c, 7.5, 7.5, 5.4, [(6, 5), (9, 9), (5, 9), (10, 5)], 6.2, 2),
     'grave_ward': by_hand('''
 .....4444.....
 ....4kkkk3....
@@ -439,6 +454,20 @@ def cinderscale_shield(c):
     c.map(16, 8, ['.fyyf.', '0foOf0', '0noon0', '0nnnn0', '.0nn0.'], key(ember='0', oak='.noO', flame='.fy'))
 
 
+def dragonscale_shield(c):
+    """Round when he shed it, near enough. A tooth of his holds the middle; he has others."""
+    m = ellipse(28, 28, 13, 13.5, 12.4, 12.9)
+    c.fill(move(m, 1, 0), 'hair', 0)
+    c.fill(m, 'hair', 3 - lit(XX, YY, 13, 13.5, -4, 9))
+    c.fill(m & ~move(m, 1, 1), 'hair', 4)
+    c.fill(m & ~move(m, -1, -1), 'hair', 1)
+    face = ellipse(28, 28, 13, 13.5, 9.8, 10.3)
+    c.fill(ellipse(28, 28, 13, 13.5, 10.6, 11.1), 'pine', 0)
+    scales(c, face, SCALE, [(0, 4, 0), (3, 4, 5), (0, 5, 10), (3, 4, 15), (0, 5, 20), (3, 4, 25)], 6, 'pine')
+    c.shade(face & (lit(XX, YY, 13, 13.5, 6) > 0), -1)
+    c.map(10, 10, ['.jjjj.', 'jaabbj', 'jabbdj', 'jbbddj', 'jbddej', '.jjjj.'], key(ivory='.edba', hair='..j'))
+
+
 KEEP = """
 ww..ww..wW
 ww..ww..wW
@@ -662,6 +691,79 @@ k..dt.r..
     shot.c[~inside(m, 1)] = -1
     c.put(shot, 0, 0)
     c.map(9, 1, ['.555', '555.'], key(ice='.....5'))
+
+
+CROWN = ['y...y...G', 'yG.yGg.Gg', 'yGyGGgGGg', 'yGGGGGGgn', 'GGGGggggn', 'nnnnnnnnn']
+
+
+def small_crownsguard(c):
+    h = np.zeros(16)
+    h[1:15] = [4.6, 5.6, 6.4, 6.4, 6.4, 6.4, 6.4, 5.6, 5.6, 4.6, 3.6, 2.6, 1.6, .6]
+    m = np.abs(xx - 7.5) < h[:, None]
+    face = inside(m)
+    c.fill(m, 'gilt', 3 + (~move(m, 1, 1)).astype(int) - (xx + yy > 17))
+    c.fill(face, 'red', 3 - (xx > 7) - (xx > 11))
+    c.map(4, 4, ['y..G..g', 'yGyGgGg', 'GGGgggn', 'nnnnnnn'], key(gilt='.ngGy'))
+
+
+def crownsguard_shield(c):
+    """No dent in it yet, and it is not for want of being stood behind."""
+    m = plate(12.5, 1, [6, 8, 9] + [10] * 9 + [9] * 3 + [8] * 2 + [7] * 2 + [6] * 2 + [5, 4, 3, 2, 1])
+    face = rimmed(c, m, 'gilt', 3, 2)
+    c.fill(face, 'red', 3 - (XX > 12) - (XX > 19))
+    c.fill(face & ~move(face, 1, 1), 'red', 1)
+    c.fill(face & (XX == 12), 'red', 4)
+    c.map(8, 8, CROWN, key(gilt='.ngGy'))
+    for x, y in ((5, 4), (20, 4), (5, 13), (20, 13), (12, 23)):
+        c.dot(x, y, C('gilt', 4))
+
+
+def small_dawnwatch(c):
+    h = np.zeros(16)
+    h[1:15] = [6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 5.6, 5.6, 4.6, 3.6, 2.6, 1.6, .6]
+    m = np.abs(xx - 7.5) < h[:, None]
+    face = inside(m)
+    c.fill(m, 'gilt', 3 + (~move(m, 1, 1)).astype(int) - (xx + yy > 17))
+    c.fill(face, 'plaster', 5 - (xx > 7) - (xx > 11))
+    c.fill(face & (yy > 8), 'amber', 3 - (xx > 8))
+    c.map(4, 3, ['...tt...', 't..tt..t', '.t....t.', '...Ss...', '..SSss..', '.SSssss.'], key(amber='...tsS'))
+
+
+def dawnwatch_shield(c):
+    """The sun has been coming up on it ever since it was painted."""
+    m = plate(12.5, 1, [10] * 14 + [9] * 2 + [8] * 2 + [7] * 2 + [6, 5, 4, 3, 2, 1])
+    face = rimmed(c, m, 'gilt', 3, 2)
+    c.fill(face, 'plaster', 5 - (XX > 12) - (XX > 18))
+    d, turn = np.hypot(XX - 12.5, YY - 15.5), np.arctan2(15.5 - YY, XX - 12.5)
+    c.fill(face & (d > 6.4) & (d < 10) & (np.abs((turn / np.pi * 6) % 1 - .5) > .36), 'amber', 3)  # its light, in seven
+    sun = face & (d < 5.2)
+    c.fill(sun, 'amber', 5 - (XX > 12) - (d > 4.2))
+    low = face & (YY > 15)
+    c.fill(low, 'amber', 3 - (XX > 12) + ((YY - 16) % 4 == 0))
+    c.fill(low & (YY == 16), 'gilt', 1)
+    c.shade(face & ~move(face, 1, 1), -1)
+
+
+def orrery(c, cx, cy, r, stars, wide, high):
+    """A ball of night in a ring of gold, that leans as such rings do."""
+    y, x = np.mgrid[0:c.h, 0:c.w]
+    d = np.hypot(x - cx, y - cy)
+    m = d <= r
+    c.fill(m, 'midnight', 3 - lit(x, y, cx, cy, -r * .55, r * .35, r))
+    c.fill(m & (d > r - 1) & (x + y > cx + cy + r * .7), 'midnight', 3)  # what light comes round it
+    for a, b in stars:
+        c.dot(a, b, C('gilt', 4))
+    c.dot(int(cx - r * .55), int(cy - r * .6), C('snow', 5)); c.dot(int(cx - r * .55) + 1, int(cy - r * .6), C('midnight', 5))
+    u, v = (x - cx) * .94 - (y - cy) * .34, (x - cx) * .34 + (y - cy) * .94
+    q = np.hypot(u / wide, v / high)
+    ring = (np.abs(q - 1) < (.2 if c.w < 20 else .17)) & ~(m & (v < 0))
+    c.fill(ring, 'gilt', 3 + (x < cx - r * .4).astype(int) - (x > cx + r * .7))
+
+
+def starweave_orb(c):
+    """The ring is only to hold it by."""
+    orrery(c, 13.5, 13.5, 9.6, [(10, 12), (17, 16), (18, 8), (13, 19), (7, 15), (20, 13)], 11.6, 3.4)
+    c.map(12, 8, ['..y..', '..G..', 'yGyGy', '..G..', '..y..'], {'y': C('gilt', 4), 'G': C('gilt', 3)})
 
 
 MOSS = """

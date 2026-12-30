@@ -73,12 +73,12 @@ var _since_stun := 0.0
 
 
 ## Rolls an infliction (`{kind, chance, turns, power}` or null); resisted
-## kinds never take (stunResist / poisonResist passives). True when applied.
+## kinds never take (stunResist, poisonResist, burnResist). True when applied.
 func inflict(infliction: Variant, roll: Callable, passives := {}) -> bool:
 	if not infliction is Dictionary:
 		return false
 	var kind: String = infliction["kind"]
-	if (kind == "stun" and passives.get("stunResist", false)) or (kind == "poison" and passives.get("poisonResist", false)):
+	if passives.get(kind + "Resist", false):
 		return false
 	if roll.call() >= float(infliction["chance"]):
 		return false

@@ -48,6 +48,15 @@ def edges(c, m, up=1, down=1):
     c.shade(low & ~lit, -down)
 
 
+def scaly(c, m, wide=4, tall=3):
+    """Overlapping scales over a form already shaded: a row lies half a scale along from the one it covers."""
+    y, x = np.mgrid[0:c.h, 0:c.w]
+    at, down = (x + wide // 2 * (y // tall % 2)) % wide, y % tall
+    c.shade(m & (at == 1) & (down < tall - 1), 1)
+    c.shade(m & ((at == 0) | ((down == tall - 1) & (at != wide // 2))), -1)
+    c.shade(m & (at == 0) & (down < tall - 1), -1)
+
+
 QUILL = dict(q=C('plaster', 2), w=C('plaster', 4), W=C('plaster', 5), v=C('plaster', 1))
 BRASS = dict(g=C('gilt', 2), G=C('gilt', 3), y=C('gilt', 4), n=C('gilt', 1))
 
@@ -194,6 +203,64 @@ SMALL = {
         ..554lkkkkL332
         ..454lkkkLl32.
         ..4.4llkll3.3.'''),
+    # cut from the night: nothing holds its tip up, and a star has gone with it
+    'starweave_hat': small(K('midnight', **BRASS), '''
+        ....54433.....
+        ..5444333322..
+        .544.4433332..
+        .43..5443332..
+        .y...5444332..
+        .....5444332..
+        .....54443332.
+        ....544y43332.
+        ....GyyGGGgnn.
+        ..54444333332.
+        55444433333322
+        44433333333222
+        .111111111111.'''),
+    # a hoop with the sun on its brow, a wing at each temple
+    'dawnwatch_circlet': small(K('plaster', S=C('amber', 5), s=C('amber', 4), t=C('amber', 3), **BRASS), '''
+        55..........44
+        5554......4443
+        .55554..44443.
+        553554..443442
+        ..55354343443.
+        .555434343432.
+        ...43nnnn332..
+        ..yGnnssnngn..
+        ..GGGGSSGGgg..
+        ...nggstggn...''', 3),
+    # his own scales, laid the way he wore them; the horns lie back out of the wind
+    'dragonscale_helm': small(K('pine', A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), '''
+        A............D
+        AA..554443..BD
+        .AB.544314.BD.
+        .ABB414431BBD.
+        ..ABB4314BBD..
+        ...AB1443BD...
+        ..HHHHhhhhhj..
+        ..1443144314..
+        ..544kkkk432..
+        ..314kkkk341..
+        ...43kkkk43...
+        ...14....31...
+        ....4....2....'''),
+    # the crown's: bright steel, and a plume that arrives a moment after it does
+    'crownsguard_helm': small(K('silver', H=C('red', 4), h=C('red', 3), j=C('red', 2), J=C('red', 1), **BRASS), '''
+        ..HHHHhh......
+        .HHhhhhhjj....
+        HHhhhjjjhjj...
+        HhhjJ.4hhj3...
+        Hhj.54444333..
+        Hhj.5544y3332.
+        hj.55444y33322
+        jJ.55444y33322
+        ...yyGGGGGggnn
+        ...1111111111.
+        ...543....321.
+        ...543....321.
+        ....543..321..
+        .....43..32...'''),
     # Rolf's: knitted, long, and it falls where it likes
     # the village's: a hoop off the inn's old pot; Sela's spoon, Vex's glass, a seal, Bram's button, Wren's bell
     'village_crown': small(K('gilt', s=C('iron', 5), S=C('iron', 3), v=C('leaf', 5), V=C('leaf', 3), R=C('red', 3), r=C('red', 2), x=C('red', 1), b=C('blue', 3), B=C('blue', 1), c=C('copper', 4), C=C('copper', 2)), '''
@@ -363,6 +430,51 @@ for name, make in {
         ...55444332
         ..554443332
         ..tTTTTTuuu''', palm=K('boulder')),
+    # leather in the hand, white enamel on its back, half a sun on that
+    'dawnwatch_gauntlets': gloves(K('plaster', U=C('umber', 4), u=C('umber', 3), v=C('umber', 2), H=C('amber', 4), h=C('amber', 3), **BRASS), '''
+        .......Uu..
+        ....Uu.Uu.v
+        ....Uu.Uu.v
+        U...Uu1Uv1v
+        UU..5544443
+        Uuu.54yy433
+        .Uuu4yyyG32
+        ..uuGGGGggn
+        ...4444333.
+        ....yGGgn..
+        ...5544433.
+        ..555444333
+        ..HHHhhhhhh''', palm=K('umber')),
+    # scaled to the knuckles, and a claw to each finger
+    'dragonscale_gauntlets': gloves(K('pine', A=C('ivory', 4), B=C('ivory', 3), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), '''
+        .......AB..
+        ....AB.54.B
+        ....54.43.3
+        A...4414312
+        54..4443443
+        443.1441442
+        .4414314431
+        ..443144321
+        ...HHhhhhj.
+        ....144314.
+        ...44314432
+        ..441443143
+        ..143144314'''),
+    # bright to the fingertips, gold at the wrist
+    'crownsguard_gauntlets': gloves(K('silver', H=C('red', 3), h=C('red', 2), **BRASS), '''
+        .......54..
+        ....55.54.4
+        ....54.43.3
+        4...5414313
+        44..5554443
+        443.1111111
+        .4445544433
+        ..441111111
+        ...4544433.
+        ....yGGgn..
+        ...5544433.
+        ..555444333
+        ..HHHhhhhhh'''),
     # yeti fur at the wrist, the hand open to shape a spell
     'frost_mitts': gloves(K('ice', F=C('frostfur', 5), G=C('frostfur', 4), H=C('frostfur', 3), J=C('frostfur', 2)), '''
         .....FFG...
@@ -378,6 +490,21 @@ for name, make in {
         .FFFGFFGGHJ
         FFFFFFGGGHJ
         .F.FF.GG.H.''', laid=(3, -1)),
+    # the night to the elbow, and a star to point with
+    'starweave_gloves': gloves(K('midnight', **BRASS), '''
+        .......54..
+        ....55.54.4
+        ....54.43.3
+        4...5414313
+        44..5444333
+        443.44y4333
+        .4444yGy332
+        ..4444y3332
+        ...4443332.
+        ....yGGgn..
+        ...5443332.
+        ..544433322
+        ..yyGGGggnn'''),
 }.items():
     SMALL[name] = make
 
@@ -736,6 +863,103 @@ def frost_hood(c):
         i..'''), dict(i=C('ice', 3), I=C('ice', 5)))
 
 
+def dawnwatch_circlet(c):
+    """The sun on its brow, a wing at each temple, and nobody has left the ground yet."""
+    c.fill(spans(c, 14, (8, 19), (6, 21), (6, 21)), 'gilt', 1)  # the hoop comes round towards us
+    c.fill(spans(c, 14, (8, 19)), 'gilt', 2)
+    left = spans(c, 3, (1, 2), (1, 4), (1, 6), (3, 7), (2, 8), (2, 9), (4, 9), (3, 10), (3, 10), (5, 10), (5, 9), (6, 9), (6, 8))
+    for wing, tone, way in ((left, 5, 1), (left[:, ::-1], 4, -1)):
+        c.fill(wing, 'plaster', tone)
+        low = wing & ~(move(wing, -way, 0) & move(wing, 0, -1)) if way > 0 else wing & ~(move(wing, -1, 0) & move(wing, 0, -1))
+        c.shade(low, -1)
+        for (x0, y0), (x1, y1) in (((3, 6), (6, 9)), ((4, 9), (7, 13))):  # its feathers
+            c.line(*((x0, y0, x1, y1) if way > 0 else (27 - x0, y0, 27 - x1, y1)), C('plaster', tone - 2))
+    c.map(5, 16, rows('''
+        yGG............ggn
+        GGGGGG......ggggnn
+        nGGGGGGGGgggggggnm
+        .mnnGGGGGgggggnnm.
+        ....mmnnnnnnnmm...'''), dict(BRASS, m=C('gilt', 0)))
+    c.map(10, 13, rows('''
+        ...nn...
+        n.nSSn.n
+        .nSSssn.
+        nSSssstn
+        nSsssttn
+        .nssttn.
+        n.nttn.n
+        ...nn...'''), dict(S=C('amber', 5), s=C('amber', 4), t=C('amber', 3), n=C('gilt', 1)))
+
+
+def dragonscale_helm(c):
+    """His own scales, laid the way he wore them; two horns swept back out of the wind."""
+    dome = spans(c, 4, (12, 15), (10, 17), (9, 18), (8, 19), (8, 19), (7, 20), (7, 20), (7, 20), (7, 20), (7, 20))
+    ball(c, dome, 'pine', (10, 7), (12, 12), (.45, .85, 1.2), 4)
+    scaly(c, dome, 5, 4)
+    edges(c, dome)
+    hollow(c, 16, (10, 17), (10, 17), (10, 17), (10, 17), (10, 17), (10, 17), (10, 17), (10, 17))
+    side = spans(c, 16, *[(6, 10, 17, 21)] * 5, (7, 10, 17, 20), (7, 10, 17, 20), (8, 10, 17, 19), (9, 10, 17, 18))
+    ball(c, side, 'pine', (5, 14), (16, 16), (.5, .9), 4)
+    scaly(c, side, 5, 4)
+    edges(c, side)
+    c.map(5, 14, rows('''
+        .HHHHHHHHhhhhhhhj.
+        HHHHHHHhhhhhhhhhjj'''), dict(H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)))
+    for horn, tone in ((spans(c, 1, (1, 1), (1, 2), (1, 3), (2, 4), (2, 5), (3, 6), (3, 7), (4, 8), (5, 9), (6, 9), (7, 9)), 3),
+                       (spans(c, 1, (26, 26), (25, 26), (24, 26), (23, 25), (22, 25), (21, 24), (20, 24), (19, 23), (18, 22), (18, 21), (18, 20)), 2)):
+        c.fill(horn, 'ivory', tone)
+        edges(c, horn)
+    for a, b in (((4, 6), (5, 5)), ((5, 8), (7, 7)), ((6, 10), (8, 8)), ((22, 5), (24, 6)), ((20, 7), (22, 8)), ((19, 9), (21, 10))):  # their rings
+        c.line(*a, *b, C('ivory', 1))
+
+
+def crownsguard_helm(c):
+    """Polished by somebody who takes it seriously; the plume does not."""
+    plume = spans(c, 1, (9, 16), (6, 18), (4, 19), (3, 20), (2, 20), (1, 20), (1, 10, 13, 20), (1, 9, 14, 19), (1, 8, 15, 18), (1, 7), (1, 7), (1, 6), (1, 6), (1, 6), (2, 6), (2, 5), (3, 5))
+    ball(c, plume, 'red', (7, 3), (15, 15), (.45, .9), 4)
+    edges(c, plume)
+    for a, b in (((8, 3), (3, 8)), ((12, 3), (5, 10)), ((16, 4), (9, 7)), ((5, 11), (3, 16))):  # its barbs
+        c.line(*a, *b, C('red', 2))
+    dome = spans(c, 8, (13, 18), (11, 20), (10, 21), (9, 22), (8, 23), (8, 23), (7, 24))
+    ball(c, dome, 'silver', (11, 9), (13, 11), (.4, .8, 1.15), 5)
+    c.rect(15, 8, 16, 14, C('gilt', 3)); c.rect(16, 8, 16, 14, C('gilt', 2))
+    c.map(5, 15, rows('''
+        yyyyyyyGGGGGGGGGgggggn
+        GGGGGGGGggggggggggnnnn
+        .11111111111111111111.'''), dict(K('silver'), **BRASS))
+    hollow(c, 18, (11, 20), (11, 20), (11, 20), (11, 20), (12, 19), (12, 19), (13, 18))
+    c.map(7, 18, rows('''
+        5554..........4432
+        5554..........4432
+        55544........44432
+        55544........44332
+        .55544......44332.
+        .55444......44332.
+        ..55444....44332..
+        ....4432..3321....'''), K('silver'))
+    c.map(9, 20, ['y'], BRASS); c.map(22, 20, ['g'], BRASS)
+
+
+def starweave_hat(c):
+    """Soft all the way up: it bent under a star."""
+    tip = spans(c, 1, (9, 16), (7, 18), (5, 19), (4, 20), (3, 10, 12, 21), (3, 8, 12, 21), (2, 6, 12, 21), (2, 6, 11, 22), (2, 5, 11, 22), (3, 5, 11, 22), (10, 22), (10, 23), (10, 23), (9, 23), (9, 23), (9, 24), (8, 24), (8, 24))
+    ball(c, tip, 'midnight', (9, 4), (17, 22), (.35, .72), 4)
+    edges(c, tip)
+    for a, b in (((13, 6), (16, 11)), ((12, 12), (12, 16)), ((19, 8), (20, 15))):  # its folds
+        c.line(*a, *b, C('midnight', 2 if a[0] < 18 else 1))
+    band = spans(c, 16, (8, 24), (8, 24))
+    c.fill(band, 'gilt', 3)
+    c.map(8, 16, ['yyyyyGGGGGGGGGgnn', 'GGGGGGgggggggnnnn'], BRASS)
+    brim = spans(c, 18, (5, 25), (2, 26), (1, 26), (1, 26), (2, 25))
+    ball(c, brim, 'midnight', (6, 18), (22, 7), (.35, .8), 4)
+    edges(c, brim)
+    c.fill(spans(c, 22, (3, 24), (7, 20)), 'midnight', 0)
+    c.map(1, 10, ['..y..', '.yGy.', '..y..'], BRASS)
+    c.map(14, 11, ['..y..', '..G..', 'yGyGy', '..G..', '..y..'], BRASS)
+    for x, y in ((17, 5), (11, 3), (20, 9)):
+        c.dot(x, y, C('gilt', 4 if y != 9 else 3))
+
+
 def rolfs_nightcap(c):
     """Knitted; darned where the first blow fell."""
     tail = spans(c, 3, (7, 14), (5, 13), (4, 12), (3, 11), (2, 10), (2, 9), (1, 8), (1, 8), (1, 7), (1, 7), (1, 7), (1, 6), (2, 6), (2, 6), (3, 6))
@@ -942,7 +1166,7 @@ def pair(key, hand, cuff, *over, dx=6, dy=-1, palm=None):
     return draw
 
 
-LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
+LARGE = {n: globals()[n] for n in ('leather_cap', 'iron_helm', 'wyrm_visor', 'greymaw_hood', 'oilskin_hood', 'blackiron_helm', 'warden_helm', 'brakemans_cap', 'frost_hood', 'crownsguard_helm', 'dawnwatch_circlet', 'dragonscale_helm', 'starweave_hat', 'rolfs_nightcap', 'village_crown', 'lost_hat')}
 LARGE.update({
     # a band of diamonds, and a thread somebody meant to tuck in
     'wool_gloves': pair(K('gloom', w=C('lilac', 4), W=C('lilac', 3), v=C('lilac', 2), V=C('lilac', 1)), MITTEN, '''
@@ -1043,6 +1267,75 @@ LARGE.update({
         54444433333322
         11111111111111
         .4444333333222'''), palm=K('boulder')),
+    # leather in the hand, white enamel on its back, half a sun on that
+    'dawnwatch_gauntlets': pair(K('umber', P=C('plaster', 5), p=C('plaster', 4), q=C('plaster', 3), Q=C('plaster', 2), H=C('amber', 4), h=C('amber', 3), j=C('amber', 2), **BRASS), HAND, '''
+        ....yyGGGGggnn..
+        ...PPPppppqqqq..
+        ..PPppppppqqqqQ.
+        .PPpppppppqqqqQ.
+        .PppppppppqqqqQQ
+        PPppppppppqqqqQQ
+        yyGGGGGGGGgggnnn
+        HHHHhhhhhhhjjjjj''', (6, 8, '''
+        PPPpppppppqqqq
+        PpppyyyyppqqqQ
+        PppyyyyyGpqqqQ
+        PpyyyyyGGGqqqQ
+        GGGGGGGGGggggn
+        .pppppppqqqqQ.''')),
+    # scaled to the knuckles, and a claw to each finger
+    'dragonscale_gauntlets': pair(K('pine', A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), HAND, '''
+        ....HHHHhhhhjj..
+        ...544415444153.
+        ..4443144431443.
+        .11431114311143.
+        .441544415444153
+        4431444314443143
+        1111431114311143
+        HHHHHhhhhhhhjjjj''', (6, 8, '''
+        54441544415433
+        44431444314332
+        14311143111321
+        41544415444153
+        31444314443143
+        11143111431114'''), (11, -1, '.A. ABD'), (6, 0, '.A. ABD'), (15, 0, '.A AB'), (19, 2, 'A B'), (1, 4, '.A AB')),
+    # bright to the fingertips, gold at the wrist, the crown on each back
+    'crownsguard_gauntlets': pair(K('silver', H=C('red', 4), h=C('red', 3), j=C('red', 2), **BRASS), HAND, '''
+        ....yyGGGGggnn..
+        ...55544443333..
+        ..5554444433332.
+        .55544444433332.
+        .554444444433332
+        5554444444333332
+        yyGGGGGGGGgggnnn
+        HHHHhhhhhhhjjjjj''', (6, 8, '''
+        55555444444433
+        54444444444332
+        11111111111111
+        55544444443332
+        54444444433332
+        11111111111111
+        .4444444433322''')),
+    # soft to the fingertips, a star on the back
+    'starweave_gloves': pair(K('midnight', **BRASS), HAND, '''
+        .....yyGGGgn....
+        ....4433322211..
+        ...443333222211.
+        ..44333332222111
+        ..43333322222111
+        .444333332222111
+        .yyyyyGGGGGGgggn
+        .GGGGGgggggggnnn''', (9, 6, '''
+        ...y...
+        ...G...
+        ..yGy..
+        yGGyGGy
+        ..yGy..
+        ...G...
+        ...y...'''), (4, 21, '''
+        ....y....
+        .........
+        ........G''')),
     # the hand open to shape a spell
     'frost_mitts': pair(K('ice', F=C('frostfur', 5), G=C('frostfur', 4), H=C('frostfur', 3), J=C('frostfur', 2)), MITTEN_CUT, '''
         ...222222111....

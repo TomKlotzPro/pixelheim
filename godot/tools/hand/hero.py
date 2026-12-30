@@ -174,18 +174,21 @@ def sip(facing, column):
     return c
 
 
-def cloak(ramp, tone, ragged=False, lining=None, cape=False):
-    """It hangs from the shoulders, open before, and flies when they run; a `cape`, from under the plates, the bag and the scarf over it."""
+def cloak(ramp, tone, ragged=False, lining=None, cape=False, short=0):
+    """It hangs from the shoulders, open before, and flies when they run; a `cape`, from under the plates, the bag and the scarf over it;
+    `short`, by that much off the ground."""
     k = tones(ramp, tone)
 
     def draw(c, p, when):
         f, t, l, s = p['facing'], p['top'], p['lean'], wave(p)
-        base = min(p['hip'] + p['build']['leg'] - 1, rig.GROUND - 2)
+        base = min(p['hip'] + p['build']['leg'] - 1, rig.GROUND - 2) - short
         n = rig.CELL
         if f == 'front' and when == 'under':
             a = s(0, 1.4)
-            m = poly(n, n, [(18 + l, t), (29 + l, t), (32 + a, base), (15 + a, base)])
+            m = poly(n, n, [(18 + l, t), (29 + l, t), (32 + short // 2 + a, base), (15 - short // 2 + a, base)])
             c.fill(m, *(lining or (ramp, tone - 2)))
+            if short:
+                c.fill(m & ~move(m, -2, 0), ramp, tone - 2)
         if f == 'quarter' and when == 'under':  # behind them, the far side of it hidden, blown up and back
             a, b = s(0, 1), s(1, 1.5)
             foot = [(24, base - 1), (13 + a, base - 1 + b), (10 + a, base - 5 + b)] if streams(p) else [(28, base), (14 + a, base)]
@@ -275,10 +278,23 @@ def hem(clothes, stuff, rows=1):
     return lambda c, p, when: c.fill(foot(rig.gown(p, clothes), rows), *stuff) if when == 'chest' else None
 
 
-def cuffs(stuff):
-    """A border round each wrist that is on our side."""
+def dusk(clothes):
+    """A skirt that pales towards its foot, as the sky does."""
+    def draw(c, p, when):
+        if when == 'chest':
+            m = rig.gown(p, clothes)
+            wave = np.arange(rig.CELL) % 7 < 3
+            for rows in (7, 4):
+                c.shade(foot(m, rows) | (foot(m, rows + 1) & wave), 1)
+    return draw
+
+
+def cuffs(stuff, caped=False):
+    """A border round each wrist that is on our side; from behind, a cape hides them (`caped`)."""
     def draw(c, p, when):
         side = p['facing'] in rig.ASIDE
+        if caped and p['facing'] in ('back', 'away'):
+            return
         for w, a, b in (('m', p['shoulder'], p['hand']), ('o', p['off_shoulder'], p['off_hand'])):
             near = p['facing'] == 'side' or w in p['over']  # drawn after what hangs at the hip
             if w in p['under'] or (side and w == 'o') or when != ('over' if near else 'hip'):
@@ -348,6 +364,44 @@ def mantle(c, p, when):
               [((19 + l, t + 5), (foot[1][0] + 4, base - 2)), ((23 + l, t + 5), (foot[0][0] - 9, base - 2)), ((27 + l, t + 5), (foot[0][0] - 4, base - 2))])
 
 
+def half_cape(c, p, when):
+    """The crown's red, off the shoulder the bag leaves free; a line of gold at its foot."""
+    f, t, l, s, n = p['facing'], p['top'], p['lean'], wave(p), rig.CELL
+    base, runs = min(p['hip'] + p['build']['leg'] - 2, rig.GROUND - 3), streams(p)
+    a, b = s(0, 1.4), s(1, 1.5)
+
+    def cloth(pts, folds=()):
+        m = poly(n, n, pts)
+        c.shade(grow(m) & ~m, -2)
+        c.fill(m, 'red', 2 + (m & ~move(m, 2, 0)).astype(int) - (m & ~move(m, -2, 0)).astype(int))
+        for (x0, y0), (x1, y1) in folds:
+            c.line(x0, y0, x1, y1, C('red', 1))
+            c.line(x0 + 1, y0 + 1, (x0 + x1) // 2 + 1, (y0 + y1) // 2, C('red', 3))
+        low = m & ~move(m, 0, -1)
+        c.fill(low, 'gilt', 3)
+
+    if when == 'under':
+        if f == 'front':
+            cloth([(23 + l, t), (30 + l, t), (35 + a, base), (24 + a, base)], [((30 + l, t + 6), (31 + a, base - 1))])
+        if f == 'side':
+            cloth([(17 + l, t + 1), (24 + l, t), (20, base - 1), (11 + a, base - 1 + b), (9 + a, base - 5 + b), (15 + l, t + 5)] if runs else [(17 + l, t), (24 + l, t), (23, base), (13 + a, base), (15 + l, t + 4)], [((17 + l, t + 5), (15 + a, base - 2))])
+        if f == 'quarter':
+            if runs:
+                cloth([(18 + l, t + 2), (26 + l, t + 1), (22, base - 2), (12 + a, base - 1 + b), (10 + a, base - 5 + b)])
+            cloth([(24 + l, t), (30 + l, t + 1), (33 + a, base), (24 + a, base)], [((29 + l, t + 6), (30 + a, base - 1))])
+    if when == 'hip':
+        if f == 'back':
+            cloth([(16 + l, t), (26 + l, t), (27 + l, t + 3), (25 + a, base), (12 + a, base), (14 + l, t + 4)], [((19 + l, t + 4), (17 + a, base - 1)), ((23 + l, t + 3), (22 + a, base - 1))])
+        if f == 'away':
+            foot = [(24, base - 1), (12 + a, base + b), (9 + a, base - 4 + b)] if runs else [(25 + a, base), (12 + a, base)]
+            cloth([(17 + l, t), (26 + l, t), (27 + l, t + 4), *foot, (15 + l, t + 4)], [((19 + l, t + 4), (foot[1][0] + 4, base - 2)), ((24 + l, t + 3), (foot[0][0] - 4, base - 1))])
+    if when == 'over':
+        on(c, p, 0, {'front': (25, ['.HRr..', 'gRRrx.', 'nRRrrx', '.Rrrrx', '.RrrrX', '..rrrX', '..rrxX', '...rxX']),
+                     'quarter': (26, ['.Rr.', 'gRrx', 'nRrx', '.rrx', '.rrX', '..rX', '..xX']),
+                     'back': (15, ['..HRR', '.HRRr', 'HRRrr', 'HRrrr', 'Rrrrx', 'Rrrx.']),
+                     'away': (16, ['..RR', '.RRr', 'RRrr', 'Rrrr', 'Rrrx'])}, dict(R, H=C('red', 4), X=C('red', 1), **GOLD), True)
+
+
 def ermine(c, p, when):
     """The mantle's collar: winter fur, black tails hanging along its edge (higher up they make eyes of it), and its clasp."""
     key = dict(tones('plaster', 4), k=C('soot', 1), G=C('gilt', 4), g=C('gilt', 3), n=C('gilt', 1))
@@ -389,6 +443,8 @@ WAISTCOAT = part('chest', 1, {'front': (23, ['wW', 'wW', 'wv']), 'side': (27, ['
 RUNE = {'v': (C('lilac', 3), C('lilac', 3)), 'q': (C('lilac', 1), C('lilac', 1))}  # alight at any hour
 EMBER = {n: (C('flame', t), C('flame', t)) for n, t in (('q', 0), ('e', 1), ('E', 2))}  # as hot by day as by night
 GOLD = {'g': C('gilt', 3), 'G': C('gilt', 4), 'n': C('gilt', 2)}
+SUN = dict(n=C('gilt', 1), y=(C('amber', 4), C('flame', 2)), Y=(C('amber', 5), C('flame', 3)))  # it has not quite set
+STARS = {'g': (C('gilt', 3), C('gilt', 3)), 'G': (C('gilt', 4), C('gilt', 4)), 'n': C('gilt', 2), 'm': C('midnight', 4)}  # they keep their light in the dark
 
 
 def wardrobe():
@@ -403,6 +459,8 @@ def wardrobe():
     runic = look('stone', 2, skirt='tunic', sleeve=('lilac', 0), belt=None, legs=('lilac', 0))
     city = look('silver', 2, skirt='tunic', sleeve=('blue', 1), belt=None, legs=('blue', 0))
     oil = look('woad', 2, skirt='coat', belt=None, legs=('earth', 1))
+    guard = look('silver', 3, skirt='tunic', sleeve=('red', 1), belt=None, legs=('stone', 1))
+    dawn = look('plaster', 4, skirt='tunic', sleeve=('umber', 3), belt=None, legs=('umber', 2))
     black = look('blackiron', 2, skirt='tunic', sleeve=('blackiron', 1), belt=None, legs=('blackiron', 1))
     warden = look('silver', 2, skirt='tunic', belt=None, legs=('stone', 1))
     frost = look('ice', 4, skirt='robe', belt=('lilac', 2))
@@ -412,6 +470,7 @@ def wardrobe():
     quit_ = look('blue', 1, skirt='tunic', legs=('stone', 1))
     royal = look('blue', 1, skirt='tunic', belt=('gilt', 2), legs=('earth', 1))
     gown_ = look('blue', 1, skirt='robe', belt=('gilt', 2))
+    star = look('midnight', 1, skirt='robe', belt=('gilt', 2))
     return {
         'plain': (PLAIN, wear(WAISTCOAT, *bag)),
         'night': (look('plaster', 4, skirt='knee', belt=None, legs=('skin', 3), boots=('skin', 3)), wear(hem(PLAIN, ('plaster', 3)))),  # a long shirt, their feet bare
@@ -429,6 +488,12 @@ def wardrobe():
                               'back': (19, ['......G...', '.n...GnG..', '......G...', '..........', '..n.......', '.nGn...n..', '..n.......', '......n...']),
                               'quarter': (19, ['.....G...', '....GnG..', '.....G...', '.........', '.......n.', '..n...nGn', '.......n.', '...n.....']),
                               'away': (20, ['...G.....', '..GnG....', '...G.....', '.........', '......n..', '.n...nGn.', '......n..', '..n......'])}, GOLD), *short)),
+        'starweave_robe': (star, wear(dusk(star), hem(star, ('gilt', 3)), cloak('midnight', 1, lining=('lilac', 1), cape=True), cuffs(('gilt', 3), caped=True),
+            part('chest', 2, {'front': (19, ['......G...', '..........', '..........', '..........', '..........', '..g.......', '......g...', '.....gGg..', '......g...', '..G.......']),
+                              'side': (20, ['.....G..', '........', '........', '........', '........', '..g.....', '.gGg....', '..g..G..', '........', '.G......']),
+                              'quarter': (19, ['......G..', '.........', '.........', '.........', '.........', '..g......', '.....g...', '....gGg..', '.....g...', '..G......'])}, STARS),
+            part('hip', 4, {'back': (17, ['....G.........', '..............', '..g...........', '.gGg....G.....', '..g...........', '..........g...', '......G..gGg..', '..........g...', '...G..........']),
+                            'away': (18, ['...G........', '............', '.g..........', 'gGg....G....', '.g..........', '........g...', '....G..gGg..', '........g...', '..G.........'])}, STARS), *short)),
         'traveler_cloak': (look('timber', 2, sleeve=('plaster', 4)), wear(under, cloak('thatch', 3),
             part('over', 1, {'front': (23, ['gn'])}, GOLD),
             part('over', 6, {'back': (18, ['RrRr', 'rRrR', 'RrRr']), 'away': (20, ['RrR', 'rRr', 'RrR'])}, dict(R=C('water', 2), r=C('water', 1))), collar, in_hand)),
@@ -446,6 +511,11 @@ def wardrobe():
                              'quarter': (17, ['...........v', '.vv.........']), 'away': (18, ['v...........', '..........vv'])}, RUNE))),
         'city_plate': (city, wear(cloak('blue', 1, cape=True), plates('silver', 2, C('gilt', 3), C('gilt', 2)),
             part('chest', 2, {'front': (22, ['BBBq', 'BwBq', 'wwwq', '.Bq.']), 'quarter': (24, ['BBq', 'Bwq', 'wwq', '.q.'])}, {'q': C('blue', 1), 'B': C('blue', 2), 'w': C('plaster', 5)}), *bag)),
+        'crownsguard_plate': (guard, wear(plates('silver', 3, C('gilt', 3), C('gilt', 1)), half_cape, *bag,
+            part('hip', 3, {'front': (20, ['G.G.g', 'GGggn', 'nnnnn', 'xxxxx']), 'quarter': (22, ['G.G.g', 'GGggn', 'nnnnn', 'xxxxx']), 'side': (24, ['G.g', 'Ggn', 'nnn', 'xxx'])},
+                 dict(GOLD, x=C('silver', 1), **{'.': C('silver', 4)})))),
+        'dawnwatch_mail': (dawn, wear(cloak('amber', 4, cape=True, lining=('amber', 3), short=5), plates('plaster', 4, C('gilt', 3), C('gilt', 2)), *short,
+            part('hip', 2, {'front': (20, ['.nnn.', 'nYYyn', 'YYYyy', 'nnnnn']), 'quarter': (22, ['.nnn.', 'nYYyn', 'YYYyy', 'nnnnn']), 'side': (24, ['.nn', 'nYy', 'YYy', 'nnn'])}, SUN))),
         'oilskin_coat': (oil, wear(
             part('chest', 0, {'front': (19, ['+a...c....', '.a.g.cg...', '.....c....', '.a.g.cg...', '.....c....', 'aa.g.cg.cc', '.....c....', '+a...c....', 'aa...c..cc']),
                               'side': (20, ['.......c', '......gc', '.......c', '......gc', '.......c', 'aa....gc', '.......c']),
@@ -727,6 +797,229 @@ HELMS = {
             .dhjdjdddddddabc
             ..bbjbbbbbbbbabc
             ...ddddddddddd..'''.split())}),
+    'crownsguard_helm': (tones('silver', 3, H=C('red', 4), h=C('red', 3), j=C('red', 2), J=C('red', 1), **GOLD), {
+        'front': (-3, -9, '''
+            ........HHHh....
+            ......HHHhhhj...
+            .....HHhhhhjjJ..
+            .....HhhhjjjjJ..
+            .....HhhhjjJ.J..
+            .....HhhhjjJ....
+            .....ahhhjjb....
+            ...a++ahhjabbc..
+            ..a++aabhjbbbcc.
+            ..a+aabbggbbbcc.
+            .a++aabbgnbbbbcc
+            .a+aabbbgnbbbbcc
+            .a+aabbbgnbbbbcc
+            .gGGGGGggggggggn
+            ..cddddddddddddc
+            ...abb......bcc.
+            ...abb......bcc.
+            ....abb....bcc..
+            .....ab....bc...'''.split()),
+        'side': (-9, -9, '''
+            .......HHHHh..........
+            .....HHHhhhhj.........
+            ...HHHhhhhhjjJ........
+            ..HHhhhhhjjjjJ........
+            .HHhhhhjjJ.hjJ........
+            .HhhhjjJ..ahhjb.......
+            HHhhjjJ..a+ahjabbb....
+            HhhhjJ..a++aagabbbbc..
+            HhhjjJ.a++aabgbbbbbbc.
+            hhhjJ..a+aabbgbbbbbbcc
+            hhjjJ.a++aabbbgbbbbbcc
+            hhjJ..gGGGGGgggggggggn
+            .hjJ...cdddddddddddddd
+            .hj......bbbabc.......
+            ..j......ddddabc......
+            ........bbbbdabc......
+            ........ddddddbbc.....
+            ..............abc.....'''.split()),
+        'back': (-1, -9, '''
+            ....HHHh......
+            ...HHhhhjj....
+            ..HHhhhhjjJ...
+            ..HhhhhjjjJ...
+            ..HhhhhjjjJ...
+            ..HHhhhjjjJ...
+            ..aHhhhjjJbb..
+            .a+HhhhjjJbbc.
+            a++HhhhjjJbbcc
+            a+aHhhhjjJbbcc
+            a+aHhhjjjJbbbc
+            ++aaHhhjJabbbc
+            gGGGHhhjJggggn
+            .abbHhjjJbbbc.
+            .ddddhhjddddd.
+            .abbbbhjbbbcc.
+            ..dddddddddd..'''.split()),
+        'quarter': (-5, -9, '''
+            .....HHHHh........
+            ...HHHhhhhj.......
+            ..HHhhhhhjjJ......
+            .HHhhhhhjjjJ......
+            .HhhhhjjJhjJ......
+            .HhhhjjJ.hhjJ.....
+            HHhhjJ..ahhjjb....
+            Hhhhj..a++ahjabb..
+            HhhjJ.a++aabgbbbc.
+            hhhj..a+aabbgbbbc.
+            hhjj.a++aabbbgbbcc
+            hhjJ.a+aabbbbgbbcc
+            .hj..a+aabbbbgbbcc
+            .hj..gGGGGggggggnn
+            ....ccdddddddddddc
+            ....bbabc......bc.
+            ....ddabc......bc.
+            .....bbabc....bc..
+            ......dabb....bc..'''.split()),
+        'away': (-2, -9, '''
+            ...HHHh.........
+            .HHHhhhjj.......
+            HHhhhhhjjJ......
+            HhhhhhjjjJ......
+            HhhhhhjjjJ......
+            HHhhhhjjjJb.....
+            .HHhhhjjJabbc...
+            .aHhhhjjJabbbc..
+            a+HhhhjjJabbbcc.
+            a+aHhhjjJabbbbc.
+            a+aHhhjjjJabbbcc
+            ++aaHhhjJaabbbcc
+            gGGGHhhjJgggggnn
+            .abbHhjjJbbbbbc.
+            .ddddhhjdddddddd
+            .abbbbhjbbbbbcc.
+            ..ddddddddddd...'''.split())}),
+    'dawnwatch_circlet': (dict(BRASS, w=C('plaster', 5), W=C('plaster', 4), V=C('plaster', 3), v=C('plaster', 2), m=C('gilt', 1), **{k: v for k, v in SUN.items() if k in 'yY'}), {
+        'front': (-5, -5, '''
+            ww..................wW
+            wwwW..............WWWV
+            ..wwwW..........WWWV..
+            .wwVwwW........WWVWWV.
+            ...wwVwW......WWVWV...
+            ..wwWVWv......vWVWVV..
+            ....WWvG..YY..GvVv....
+            .....vGGGGYyGGGgv.....
+            ......mnnnyynnnm......'''.split()),
+        'side': (-8, -5, '''
+            ww................
+            wwwwW.............
+            ..wwwwwW..........
+            .wwVVwwwWW........
+            ...wwwVVwwW.......
+            ..wwwWWWVVWv......
+            .....wWWWWVvG...YY
+            ........vvvGGGGGYy
+            ........mnnnnnnnyy'''.split()),
+        'back': (-5, -5, '''
+            ww..................wW
+            wwwW..............WWWV
+            ..wwwW..........WWWV..
+            .wwVwwW........WWVWWV.
+            ...wwVwW......WWVWV...
+            ..wwWVWv......vWVWVV..
+            ....WWvG......GvVv....
+            .....vGGGGGGGGGgv.....
+            ......mnnnnnnnnm......'''.split()),
+        'quarter': (-7, -5, '''
+            ww...................
+            wwwwW.............wW.
+            ..wwwwwW.........WWV.
+            .wwVVwwwWW......WWV..
+            ...wwwVVwwW.....WVWV.
+            ..wwwWWWVVWv....WVV..
+            .....wWWWWVvGYY.gVv..
+            .......vvGGGGYyGGgn..
+            ........mnnnnyynnnm..'''.split()),
+        'away': (-7, -5, '''
+            ww...................
+            wwwwW.............wW.
+            ..wwwwwW.........WWV.
+            .wwVVwwwWW......WWV..
+            ...wwwVVwwW.....WVWV.
+            ..wwwWWWVVWv....WVV..
+            .....wWWWWVvG...gVv..
+            .......vvGGGGGGGGgn..
+            ........mnnnnnnnnnm..'''.split())}),
+    'dragonscale_helm': (tones('pine', 3, A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), H=C('hair', 4), h=C('hair', 3), j=C('hair', 1)), {
+        'front': (-6, -6, '''
+            A........................A
+            AA..........+a..........BD
+            .AA.......++aabb.......BB.
+            .AAB....++aabbabbb....BBD.
+            ..ABB..+aabcabbcabbb.BBD..
+            ..AABB+abcaabbabcabbBBDD..
+            ...ABBBcabbabcabbabBBDD...
+            ....DBBBbcabbabbcabBDD....
+            .....EDBabbabcabbabDE.....
+            ......HHHHHHHHHhhhhj......
+            ......jcbcbcbcbcbcbj......
+            ......cab.......babd......
+            ......dbb.......bacd......
+            .......cb.......bcd.......
+            ........c.......dd........'''.split()),
+        'side': (-13, -6, '''
+            A........................
+            AA...........++aa........
+            .AAA.......++aaabbb......
+            ..AABB...++aabcabbcbb....
+            ...AABBBBaaabbabbcabbb...
+            ....DABBBBBBabcabbabcbbc.
+            .....DDBBBBBBbabbcabbabbc
+            .......EDDDBBBcabbabcabbc
+            ..........EEDBHHHHHhhhhhj
+            ...........abbcbcbcbcbcbj
+            ...........cabbabb.......
+            ...........dcabcab.......
+            ............dcbbabb......
+            .............ddcbbbc.....
+            .................dcc.....'''.split()),
+        'back': (-6, -6, '''
+            A........................A
+            AA..........+a..........BD
+            .AA.......++aabb.......BB.
+            .AAB....++aabbabbb....BBD.
+            ..ABB..+aabcabbcabbb.BBD..
+            ..AABB+abcaabbabcabbBBDD..
+            ...ABBBcabbabcabbabBBDD...
+            ....DBBBbcabbabbcabBDD....
+            .....EDBHHHHHHhhhhjDE.....
+            ......abcabbcabbcabbd.....
+            ......dabbcabbcabbcbd.....
+            .......dcabbcabbcabd......
+            ........ddcddcddcdd.......'''.split()),
+        'quarter': (-9, -6, '''
+            A........................
+            AA...........++aa.....A..
+            .AAA.......++aaabbb...BD.
+            ..AABB...++aabcabbcb.BBD.
+            ...AABBB+aabbabbcabbbBD..
+            ....DABBBBBabcabbabcbbD..
+            .....DDBBBBBbabbcabbabbc.
+            .......EDDBBBcabbabcabbc.
+            .........EEDHHHHHHhhhhhj.
+            ..........bcbcbcbcbcbcbcj
+            ..........abbabb.....bbc.
+            ..........dcabbc.....bcd.
+            ...........dcabb.....cd..
+            ............ddcbb...bd...'''.split()),
+        'away': (-9, -6, '''
+            A........................
+            AA..........++aa......A..
+            .AAA......++aaabbb....BD.
+            ..AABB..++aabcabbcb..BBD.
+            ...AABBBaaabbabbcabbbBD..
+            ....DABBBBBabcabbabcbbD..
+            .....DDBBBBBbabbcabbabb..
+            .......EDDBBBcabbabcabbc.
+            .........EEDHHHHHHhhhhhj.
+            .........abcabbcabbcabbc.
+            .........dabbcabbcabbcbd.
+            ..........dcabbcabbcabd..
+            ...........ddcddcddcdd...'''.split())}),
     'wyrm_visor': (tones('pine', 3, R=C('pine', 5), r=C('pine', 4), A=C('ivory', 4), B=C('ivory', 3), D=C('ivory', 2), E=C('ivory', 1), **SLIT), {
         'front': (-4, -4, '''
             AB....aaRrab......BD
@@ -1185,6 +1478,78 @@ HELMS = {
             ...5445444443433.
             ....4454434443.3.
             .....45.4443.....'''.split())}),
+    # cut from the night, stiffened with nothing at all: its tip has fallen over
+    'starweave_hat': (tones('midnight', 2, L=C('lilac', 2), l=C('lilac', 1), **STARS), {
+        'front': (-4, -9, '''
+            .........aabb......
+            .......a+aabbcc....
+            ......a+aabbcc.c...
+            ......aaabbc...bc..
+            .....a+aabbbc..cc..
+            .....a+aaGbbc..G...
+            .....+aaabbbcc.....
+            ....a+aabbbbbc.....
+            ....a+aabbbbbcc....
+            ....nggggGgggnn....
+            ..aaaabbbbbbbbbcc..
+            aa++aaaabbbbbbbbbcc
+            .cccdddddddddddddc.'''.split()),
+        'side': (-6, -9, '''
+            ......aabb..........
+            ....a+aabbcc........
+            ...a+aaabbbcc.......
+            ..aab.caabbbc.......
+            ..bc..aaabbbcc......
+            ..G...a+aaGbbc......
+            .....a+aabbbbbc.....
+            .....a+aabbbbbcc....
+            ....a+aaabbbbbbc....
+            ....nggggggggGgnn...
+            ..aaaabbbbbbbbbbccc.
+            aa++aaaabbbbbbbbbbcc
+            .cccdddddddddddddcc.'''.split()),
+        'back': (-4, -9, '''
+            .......aabb........
+            .....a+aabbcc......
+            ....a+aabcbbc......
+            ...aab.caabbbc.....
+            ...bc.caaabbbc.....
+            ...Gc.a+aabbbbc....
+            .....a+aabbGbbc....
+            .....a+aabbbbbcc...
+            ....a+aaabbbbbbc...
+            ....nggggggggggnn..
+            ..aaaabbbbbbbbbbcc.
+            aa++aaaabbbbbbbbbcc
+            .cccdddddddddddddc.'''.split()),
+        'quarter': (-5, -9, '''
+            .......aabb.........
+            .....a+aabbcc.......
+            ....a+aaabbbcc......
+            ...aab.caabbbc......
+            ...bc..aaabbbcc.....
+            ...G...a+aabGbc.....
+            ......a+aabbbbbc....
+            ......a+aabbbbbcc...
+            .....a+aaabbbbbbc...
+            .....nggggggGgggn...
+            ...aaabbbbbbbbbbbcc.
+            .aa++aaabbbbbbbbbbcc
+            ..cccddddddddddddcc.'''.split()),
+        'away': (-5, -9, '''
+            ......aabb..........
+            ....a+aabbcc........
+            ...a+aaabbbcc.......
+            ..aab.caabbbc.......
+            ..bc..caabbbcc......
+            ..G...a+aabbbbc.....
+            .....a+aabGbbbbc....
+            .....a+aabbbbbcc....
+            ....a+aaabbbbbbc....
+            ....ngggggggggggn...
+            ..aaaabbbbbbbbbbccc.
+            aa++aaaabbbbbbbbbbcc
+            .cccdddddddddddddcc.'''.split())}),
     'brakemans_cap': (dict(R, o=C('red', 4), k=C('blackiron', 1), K=C('blackiron', 3), l=C('blackiron', 2), **BRASS), {
         'front': (-1, -4, '''
             ...oRRRrrr.....
@@ -1381,10 +1746,15 @@ def helm(name):
     def draw(p):
         dx, dy, rows = maps[p['facing']]
         x, y = p['chin'][0] - 5 + dx, p['chin'][1] - 9 + dy
+        if name in ('starweave_hat', 'crownsguard_helm') and (y < 2 or (p['action'] == 'death' and p['frame'] > 1)):  # soft, it gives: its cell ends there
+            rows, y = rows[:1] + rows[4:] if name == 'crownsguard_helm' else rows[:4] + rows[7:], y + 3
+        if p['lie']:  # so do a plume's end and a horn's tip
+            lost = {'crownsguard_helm': 2, 'dragonscale_helm': 5}.get(name, 0)
+            rows = ['.' * lost + r[lost:] for r in rows]
         k = dict(key, e=key['k']) if p['shut'] and 'e' in key else key
 
         def over(c, *_):
-            wide = [len(row.strip('.')) > 8 and name != 'village_crown' for row in rows]  # a crown has no top
+            wide = [len(row.strip('.')) > 8 and name not in ('village_crown', 'dawnwatch_circlet') for row in rows]  # a crown has no top
             if any(wide):
                 c.c[:max(y + wide.index(True), p['chin'][1] - 8)] = -1
             for j, row in enumerate(rows):  # where it goes round the head, no hair outside it

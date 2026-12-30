@@ -36,7 +36,7 @@ func in_gold() -> bool:
 func rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var at := job()
-	var entries := Economy.recipes_in_order().filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] == at)
+	var entries := Economy.recipes_in_order(GameState.progression.story_seen).filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] == at)
 	for entry: Dictionary in entries:
 		var tag := Economy.twin_tag(entry, entries)
 		out.append({
