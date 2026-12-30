@@ -2,7 +2,8 @@ class_name SleepScene
 extends Node2D
 ## areas: rooms town
 ## A night's sleep, seen: the hero to bed, the lights out one by one, the night
-## going by on the clock and over the floor, and the morning at the window. One
+## going by on the clock and over the floor, and the morning at the window; or
+## Sela's tent while the inn is ash, from outside, the stars going over it. One
 ## clock runs it (`at`) and all that shows is read off it, so any second of it
 ## can be looked at. What the night does to the game happens once, at its
 ## darkest (CHANGE), or as a key goes straight to the morning
@@ -37,15 +38,36 @@ const PALES := 2.8
 const LEANS := 0.3
 const LEANS_MOST := 40.0
 const MOONLIGHT := Color(0.42, 0.58, 1.0)
+## The same over open ground, which has the night's blue already.
+const MOON_OUTSIDE := 0.4
+const MOON_BLUE := Color(0.24, 0.4, 1.0)
 const GREY := Color(0.72, 0.78, 0.9)
 const GOLD := Color(1.0, 0.7, 0.32)
 ## A fire let down to its embers, and to its ash.
 const EMBERS := Color(0.78, 0.34, 0.22)
 const ASH := Color(0.24, 0.14, 0.17)
+## Cloth that hangs still, in the world's own light: Godot's own material mixes
+## the game's lights instead of adding them (Lights.make).
+const STILL := {"see": false, "hung": false, "span": 0.0, "reach": 0.0}
 ## How high they hop into it.
 const HOP_UP := 9.0
 const SMOKE_S := 1.3
 const SMOKE := Color(0.72, 0.72, 0.84)
+## At the tent: before its door, in it, the cloth down behind them, their shadow
+## lain down; and in the morning the cloth up again.
+const NO_TENT := Vector2i(-1, -1)
+const TO_DOOR := 0.34
+const INSIDE := 0.52
+const SHUT := 0.68
+const LAIN := Vector2(0.98, 1.3)
+const OPENS := Vector2(3.64, 3.8)
+const SHADOW := Color(0.18, 0.125, 0.21, 0.85)
+## The sky that comes down over the roofs at night: its share of the picture,
+## its stars, how far they turn, and the moon's way over.
+const SKY_DOWN := 0.62
+const SKY := Color(0.05, 0.07, 0.19, 0.96)
+const STARS := 150
+const TURNS := 0.85
 ## The longest step of the clock, whatever a frame took.
 const STEP_MOST := 1.0 / 20.0
 
@@ -61,13 +83,17 @@ var dream: Callable
 var changed := false
 var _dreamt := false
 var _line := ""
-var _bed: Dictionary
+var _bed := {}
+var _tent := NO_TENT
 var _view: MapView
 var _from := 0.0
 var _morning := 0.0
-## Where they stand to go to bed, and where they get up.
+## Where they stand to go to bed, and where they get up; and where their head
+## lies, which the picture leans in to.
 var _stood := Vector2.ZERO
 var _rises_at := Vector2i.ZERO
+var _up := Vector2.ZERO
+var _heart := Vector2.ZERO
 var _set: Array[Node] = []
 var _lying: Lying
 var _who: Sprite2D
@@ -91,6 +117,10 @@ var _limits: Array = []
 ## Where the last candle stands, for its thread of smoke.
 var _wick := Vector2.INF
 var _over: Node2D
+## The tent's cloth let fall, by day and lit from inside, and their shadow on it.
+var _flaps: Array[Sprite2D] = []
+var _shadow: Sprite2D
+var _stars: Array[Vector3] = []
 
 
 ## Somebody in a bed, on its own picture: the bed open, them in it, the covers
@@ -121,8 +151,11 @@ class Lying extends Node2D:
 			part.centered = false
 			part.region_enabled = true
 			part.texture = shirt if part in [_body, _head] else WorldArt.texture(bed["family"], _name).atlas
+			if part in [_body, _head]:
+				part.material = Npc.rim_material()
+			else:
+				MapLayer.sway(part, STILL)
 			add_child(part)
-		_head.material = Npc.rim_material()
 		_head.position = _corner + Vector2(x - HeroArt.CELL / 2.0, _rows.x + 1 - HeroArt.CHIN)
 		var side := int(said["inside"][0])
 		_body.position = _corner + Vector2(side, _rows.x + 1)
@@ -148,18 +181,23 @@ class Lying extends Node2D:
 		sprite.position = _corner + Vector2(0, _rows.x + down)
 
 
-## The night slept in the bed on `cell`, or null where it can't be seen.
+## The night slept in the bed on `cell`, or in Sela's tent there, or null where
+## it can't be seen.
 static func of(on: World, cell: Vector2i, passing: Callable, dreaming: Callable) -> SleepScene:
+	var scene := SleepScene.new()
 	for piece: Dictionary in on.view.room.get("pieces", []):
 		if String(piece["name"]).begins_with("bed_") and (piece["cells"] as Rect2i).has_point(cell):
-			var scene := SleepScene.new()
-			scene.world = on
-			scene.night = passing
-			scene.dream = dreaming
 			scene._bed = piece
-			on.add_child(scene)
-			return scene
-	return null
+	if on.view.camps.get(cell, {}).get("art", "") == "sela":
+		scene._tent = cell
+	if scene._bed.is_empty() and scene._tent == NO_TENT:
+		scene.free()
+		return null
+	scene.world = on
+	scene.night = passing
+	scene.dream = dreaming
+	on.add_child(scene)
+	return scene
 
 
 ## The hour shown at a second of it, in steps: dark by the time the lamps are
@@ -181,7 +219,10 @@ func _ready() -> void:
 	_morning = DayNight.next_morning(_from)
 	var hero := world.player
 	_stood = hero.position + Vector2(0, hero.sprite.position.y)
-	_rises_at = _beside()
+	_rises_at = _beside() if _tent == NO_TENT else _tent + Vector2i.ONE
+	_up = MapView.center(_rises_at)
+	if _tent != NO_TENT:
+		_up.x = _rises_at.x * MapView.TILE
 	var worn := GameState.upkeep.hero_clad()
 	_dressed = HeroArt.texture(worn)
 	_shirt = HeroArt.abed(worn)
@@ -192,8 +233,8 @@ func _ready() -> void:
 	hero.drawing.show_shadow(false)
 	world.interaction.prompt.prompt_label.visible = false
 	if world.pet != null:
-		for cell: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT]:
-			cell += (_bed["cells"] as Rect2i).end - Vector2i.ONE
+		for cell: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT] if _tent == NO_TENT else [Vector2i(-1, 1), Vector2i.DOWN]:
+			cell += (_bed["cells"] as Rect2i).end - Vector2i.ONE if _tent == NO_TENT else _tent
 			if world.map.is_walkable(cell) and cell != _rises_at and not world.map.portals.has(cell):
 				world.pet.to_bed(cell)
 				break
@@ -206,7 +247,7 @@ func _ready() -> void:
 	Sound.duck(DAWN)
 	Sound.play("unequip", true, 0.9, -8.0)
 	_set_out(worn)
-	_camera_to = _camera_from + ((_lying.chin - _camera_from) * LEANS).limit_length(LEANS_MOST)
+	_camera_to = _camera_from + ((_heart - _camera_from) * LEANS).limit_length(LEANS_MOST)
 	_show()
 
 
@@ -231,13 +272,17 @@ func _set_out(worn := GameState.upkeep.hero_clad()) -> void:
 		if is_instance_valid(node):
 			node.queue_free()
 	_set.clear()
-	_lying = Lying.new(_bed, _shirt)
 	_who = Sprite2D.new()
 	_who.region_enabled = true
 	_who.material = Npc.rim_material()
-	_put(_view.actors, _lying)
-	_put(_view.actors, _who)
-	_leave_things(worn)
+	if _tent == NO_TENT:
+		_lying = Lying.new(_bed, _shirt)
+		_heart = _lying.chin
+		_put(_view.actors, _lying)
+		_put(_view.actors, _who)
+		_leave_things(worn)
+	else:
+		_pitch()
 	_let_the_night_in()
 	_count_lamps()
 	_over = Node2D.new()
@@ -249,6 +294,39 @@ func _set_out(worn := GameState.upkeep.hero_clad()) -> void:
 	for one: Node2D in get_tree().get_nodes_in_group("npcs") + world.friends():
 		if one != world.pet and one.visible:
 			_folk[one] = one.modulate.a
+
+
+## The tent they go in under: its cloth to be let fall behind them, and their
+## shadow on it. On the tent's own root, which sorts the whole of it.
+func _pitch() -> void:
+	_heart = _up - Vector2(0, MapView.TILE)
+	var root: Node2D = _view.hut_glows.filter(func(glow: Node2D) -> bool: return glow.get_meta("cell", NO_TENT) == _tent)[0].get_parent()
+	_put(root, _who)
+	_flaps.clear()
+	for lit: bool in [false, true]:
+		var cloth := Sprite2D.new()
+		cloth.texture = WorldArt.texture(TentArt.FAMILY, "sela_shut", 0, lit).atlas
+		cloth.region_enabled = true
+		cloth.centered = false
+		cloth.position = Vector2(_tent * MapView.TILE) + TentArt.corner("sela_shut") - root.position
+		if lit:
+			cloth.material = Lights.unshaded()
+			cloth.self_modulate = TentArt.LIT
+		else:
+			MapLayer.sway(cloth, STILL)
+		_flaps.append(cloth)
+		_put(root, cloth)
+	_shadow = Sprite2D.new()
+	_shadow.texture = _shirt
+	_shadow.region_enabled = true
+	_shadow.centered = false
+	_shadow.material = Lights.unshaded()
+	_put(root, _shadow)
+	if _stars.is_empty():
+		var dice := RandomNumberGenerator.new()
+		dice.seed = 526
+		for i in STARS:
+			_stars.append(Vector3(sqrt(dice.randf()) * 420.0, dice.randf() * TAU, dice.randf()))
 
 
 func _put(under: Node, node: Node) -> void:
@@ -271,6 +349,7 @@ func _leave_things(worn: Dictionary) -> void:
 		left.flip_h = way < 0
 		left.offset = Vector2(0, -left.texture.get_height() / 2.0)
 		left.position = (thing[1] as Vector2).round()
+		left.material = Npc.rim_material()
 		_left.append(left)
 		_put(_view.actors, left)
 
@@ -285,8 +364,10 @@ func _let_the_night_in() -> void:
 		var reach := beam.texture_scale * Lights.TEXTURE_PX / 2.0
 		_moons.append(Lights.make(beam.position, reach, MOONLIGHT, 0.0, false, beam.texture))
 		_suns.append(Lights.daylight(beam.position, reach, GOLD, 0.0, beam.texture))
-	_pillow = Lights.make(_lying.chin, 40.0, MOONLIGHT, 0.0)
-	_ray = Lights.daylight(_lying.chin, 44.0, GOLD, 0.0, Lights.soft())
+	if _tent != NO_TENT:
+		_moons.append(Lights.make(_heart, 190.0, MOONLIGHT, 0.0))
+	_pillow = Lights.make(_heart, 40.0, MOONLIGHT, 0.0)
+	_ray = Lights.daylight(_heart, 44.0, GOLD, 0.0, Lights.soft())
 	for light: PointLight2D in _moons + _suns + [_pillow, _ray]:
 		_put(_view.props, light)
 
@@ -295,6 +376,12 @@ func _let_the_night_in() -> void:
 ## first, the one beside it last.
 func _count_lamps() -> void:
 	_lamps.clear()
+	_fires.assign(get_tree().get_nodes_in_group(RoomsLayer.FIRES))
+	if _tent != NO_TENT:
+		for glow in _view.hut_glows + [_flaps[1]]:
+			if glow == _flaps[1] or glow.get_meta("cell", NO_TENT) == _tent:
+				_lamps.append({"node": glow, "lit": true, "off": LAMPS.y})
+		return
 	var windows := _panes.map(func(pane: CanvasItem) -> Node: return pane.get_parent())
 	var lit := not changed and Weather.lamps_lit(world.map, _from)
 	for glow in _view.night_glows:
@@ -306,14 +393,13 @@ func _count_lamps() -> void:
 	var far := 1.0
 	var near := INF
 	for lamp in _lamps:
-		lamp["far"] = _lying.chin.distance_to(lamp["from"])
+		lamp["far"] = _heart.distance_to(lamp["from"])
 		far = maxf(far, lamp["far"])
 		if lamp.has("lit") and lamp["far"] < near:
 			near = lamp["far"]
 			_wick = lamp["from"]
 	for lamp in _lamps:
 		lamp["off"] = lerpf(LAMPS.y, LAMPS.x, clampf((lamp["far"] - near) / maxf(far - near, 1.0), 0.0, 1.0))
-	_fires.assign(get_tree().get_nodes_in_group(RoomsLayer.FIRES))
 
 
 func _process(delta: float) -> void:
@@ -331,16 +417,25 @@ func _process(delta: float) -> void:
 
 
 ## The night passes in the game: its gold, its hour, their health and the save,
-## the folk where the morning has them. Its lights wait for the dawn to show.
+## them and the folk where the morning has them. Its lights wait for the dawn
+## to show.
 func _pass_night() -> void:
 	changed = true
+	_get_up()
+	_line = night.call()
+	_stir()
+
+
+func _get_up() -> void:
+	world.player.position = _up
+	world.player.reset_physics_interpolation()
+	world.last_player_position = _up
 	if _rises_at != world.player_cell:
-		world.player.position = MapView.center(_rises_at)
-		world.player.reset_physics_interpolation()
-		world.last_player_position = world.player.position
 		world.player_cell = _rises_at
 		GameState.move_to(world.map, _rises_at, world.player.facing)
-	_line = night.call()
+
+
+func _stir() -> void:
 	world.folk.keep_hours(true)
 	_folk.clear()
 	for one: Node2D in get_tree().get_nodes_in_group("npcs") + world.friends():
@@ -366,11 +461,8 @@ func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton or event is InputEventScreenTouch):
 		return
 	get_viewport().set_input_as_handled()
-	if event.is_pressed() and not event.is_echo() and not Screen.hushed(event):
-		skip()
-
-
-func skip() -> void:
+	if not event.is_pressed() or event.is_echo() or Screen.hushed(event):
+		return
 	Dissolve.hold(world)
 	if not changed:
 		_pass_night()
@@ -389,8 +481,12 @@ func _show() -> void:
 	world.hud.update_clock(hour)
 	_show_hud(smoothstep(0.3, 0.85, at) * (1.0 - smoothstep(UP, ENDS, at)))
 	_lean(smoothstep(0.35, CHANGE, at) * (1.0 - smoothstep(WAKES, ENDS, at)))
-	_show_hero()
-	_show_lamps()
+	if _tent == NO_TENT:
+		_show_hero()
+	else:
+		_view.set_night(DayNight.is_night(hour))
+		_show_camper()
+	_show_lamps(Lights.darkness(Lights.outdoor(hour)))
 	var day := 1.0 - Lights.darkness(Lights.outdoor(hour))
 	for pane in _panes:
 		if is_instance_valid(pane):
@@ -403,9 +499,12 @@ func _show() -> void:
 	var over := clampf((at - LAMPS.y) / (WAKES - LAMPS.y), 0.0, 1.0)
 	var moon := smoothstep(LAMPS.y - 0.4, CHANGE, at) * (1.0 - morning)
 	for beam in _moons:
-		beam.rotation = lerpf(0.55, -0.6, over)
-		beam.set_meta("tint", MOONLIGHT.lerp(GREY, smoothstep(0.5, 1.0, over)))
-		beam.set_meta("energy", 1.15 * moon)
+		if _tent == NO_TENT:
+			beam.rotation = lerpf(0.55, -0.6, over)
+		else:
+			beam.position = _heart + Vector2(lerpf(-240.0, 240.0, over), 0)
+		beam.set_meta("tint", (MOONLIGHT if _tent == NO_TENT else MOON_BLUE).lerp(GREY, smoothstep(0.5, 1.0, over)))
+		beam.set_meta("energy", (1.15 if _tent == NO_TENT else MOON_OUTSIDE) * moon)
 	for beam in _suns:
 		beam.set_meta("energy", 1.0 * smoothstep(DAWN, WAKES, at) * (1.0 - smoothstep(UP, ENDS, at)))
 	_pillow.set_meta("energy", 0.55 * moon)
@@ -419,7 +518,7 @@ func _show() -> void:
 
 ## Them, from their boots to the pillow and back.
 func _show_hero() -> void:
-	var up := MapView.center(_rises_at) + (_stood - world.player.position if not changed else Vector2(0, world.player.sprite.position.y))
+	var up := _up + Vector2(0, world.player.sprite.position.y)
 	var lying := _lying.chin + Vector2(0, HeroArt.CELL / 2.0 + 1.0 - HeroArt.CHIN)
 	var in_bed := at >= IN_BED and at < RISES
 	_who.visible = not in_bed
@@ -431,10 +530,8 @@ func _show_hero() -> void:
 	if evening:
 		cell = 0 if at < BENDS or at >= HOPS else (2 if at < BAREFOOT + 0.04 else 3)
 	elif at >= UP:
-		var along := (at - UP) / (STRETCHED - UP)
-		cell = (4 if along < 0.22 else 5 if along < 0.85 else 4) if along < 1.0 else 2 if at < DRESSED else 3
-	_who.texture = _shirt if bare else _dressed
-	_who.region_rect = Rect2((cell if bare else int(HeroArt.NIGHT[cell][1])) * HeroArt.CELL, 0, HeroArt.CELL, HeroArt.CELL)
+		cell = _woken()
+	_wear(cell, bare)
 	var middle := stand.lerp(lying, hop) + Vector2(0, -HOP_UP * sin(hop * PI))
 	var sorted := lerpf(stand.y + HeroArt.CELL / 3.0, _lying.position.y + 0.5, hop)
 	_who.position = Vector2(middle.x, sorted)
@@ -446,9 +543,55 @@ func _show_hero() -> void:
 	_lying.lie(opened, drawn, at >= TUCKED - 0.06 and at < WAKES, 1 if fmod(at - TUCKED, 1.3) > 0.62 else 0)
 
 
+## Out of bed: which of HeroArt.NIGHT's cells, a stretch and then their boots.
+func _woken() -> int:
+	var along := (at - UP) / (STRETCHED - UP)
+	return (4 if along < 0.22 else 5 if along < 0.85 else 4) if along < 1.0 else 2 if at < DRESSED else 3
+
+
+func _wear(cell: int, bare: bool) -> void:
+	_who.texture = _shirt if bare else _dressed
+	_who.region_rect = Rect2((cell if bare else int(HeroArt.NIGHT[cell][1])) * HeroArt.CELL, 0, HeroArt.CELL, HeroArt.CELL)
+
+
+## Them at the tent: in under its cloth, a shadow on it that lies down, and out
+## in the morning.
+func _show_camper() -> void:
+	var root: Node2D = _who.get_parent()
+	var out := _up + Vector2(0, world.player.sprite.position.y) - root.position
+	var within := out - Vector2(0, MapView.TILE / 2.0 + 1.0)
+	var evening := at < INSIDE
+	_who.visible = at < SHUT or at >= OPENS.x
+	_who.flip_h = false
+	if evening:
+		var from := _stood - root.position
+		var going := at < TO_DOOR
+		_who.position = (from.lerp(out, at / TO_DOOR) if going else out.lerp(within, (at - TO_DOOR) / (INSIDE - TO_DOOR))).round()
+		var anim := "walk_up" if not going or absf(from.x - out.x) < 4.0 else "walk_left" if from.x > out.x else "walk_right"
+		var frames := world.player.sprite.sprite_frames
+		var step := frames.get_frame_texture(anim, int(at * 11.0) % frames.get_frame_count(anim)) as AtlasTexture
+		_who.texture = step.atlas
+		_who.region_rect = step.region
+	else:
+		_who.position = within.lerp(out, smoothstep(OPENS.y - 0.04, UP, at)).round()
+		_wear(0 if at < UP else _woken(), at >= SHUT and at < DRESSED - 0.08)
+	var down := smoothstep(INSIDE - 0.06, SHUT, at) * (1.0 - smoothstep(OPENS.x, OPENS.y, at))
+	for i in 2:
+		var whole := WorldArt.texture(TentArt.FAMILY, "sela_shut", 0, i == 1).region
+		_flaps[i].region_rect = Rect2(whole.position, Vector2(whole.size.x, roundf(whole.size.y * down)))
+	# Their shadow, till it lies down under the cloth's foot.
+	var sunk := roundf(24.0 * smoothstep(LAIN.x, LAIN.y, at))
+	var feet := HeroArt.CELL - 7.0
+	_shadow.visible = at >= SHUT and at < LAMPS.y
+	_shadow.region_rect = Rect2(2 * HeroArt.CELL, 0, HeroArt.CELL, feet - sunk)
+	var ground := _flaps[0].position.y + WorldArt.foot(TentArt.FAMILY, "sela_shut").y - 1.0
+	_shadow.position = Vector2(roundf(within.x) - HeroArt.CELL / 2.0, ground + sunk - feet)
+	_shadow.modulate = Color(SHADOW, SHADOW.a * _flaps[1].self_modulate.a)
+
+
 ## The lamps out one by one, each in a last flicker, and the fire down to its
 ## embers, then its ash; what lights the room by day comes back with it.
-func _show_lamps() -> void:
+func _show_lamps(dark: float) -> void:
 	var back := smoothstep(DAWN + 0.2, ENDS, at)
 	var embers := smoothstep(LAMPS.x, CHANGE, at)
 	var ash := smoothstep(CHANGE + 0.3, DAWN, at)
@@ -458,7 +601,7 @@ func _show_lamps() -> void:
 			continue
 		var burns := 1.0 - smoothstep(lamp["off"], lamp["off"] + 0.1, at)
 		if lamp.has("lit"):
-			node.self_modulate.a = burns if lamp["lit"] else 0.0
+			node.self_modulate.a = burns * (1.0 if _tent == NO_TENT else smoothstep(0.35, 0.7, dark)) if lamp["lit"] else 0.0
 		elif lamp["fire"]:
 			node.set_meta("energy", lamp["energy"] * maxf(lerpf(lerpf(1.0, 0.42, embers), 0.06, ash), back))
 		else:
@@ -471,8 +614,39 @@ func _show_lamps() -> void:
 			(fire as CanvasItem).self_modulate = glow
 
 
+## The night over the tent: the sky come down over the village, its stars
+## turning about their pole, each a thread, and the moon across.
+func _draw_sky() -> void:
+	var near := smoothstep(LAMPS.x + 0.4, CHANGE, at) * (1.0 - smoothstep(DAWN - 0.1, WAKES, at))
+	if near <= 0.0:
+		return
+	var camera := world.camera_rig.camera
+	var size := get_viewport_rect().size / camera.zoom
+	var corner := camera.global_position - size / 2.0
+	var tall := size.y * SKY_DOWN * near
+	var tint := SKY.lerp(Color(0.62, 0.36, 0.34, 0.75), smoothstep(DREAMS + 0.2, WAKES, at))
+	var solid := tall * 0.25
+	_over.draw_rect(Rect2(corner, Vector2(size.x, solid)), tint)
+	_over.draw_polygon([corner + Vector2(0, solid), corner + Vector2(size.x, solid), corner + Vector2(size.x, tall), corner + Vector2(0, tall)],
+		[tint, tint, Color(tint, 0.0), Color(tint, 0.0)])
+	var over := inverse_lerp(LAMPS.x, WAKES, at)
+	var pole := corner + Vector2(size.x * 0.46, size.y * 0.02)
+	for star in _stars:
+		for i in 10:
+			var spot := pole + Vector2.from_angle(star.y + TURNS * over - i * 0.009) * star.x
+			var low := (spot.y - corner.y) / tall
+			if low > 0.0 and low < 0.95:
+				_over.draw_rect(Rect2(spot.round(), Vector2.ONE), Color(1.0, 0.96, 0.84, minf(1.4 - 1.4 * low, 1.0) * (0.45 + 0.55 * star.z) * near * (1.0 if i == 0 else 0.6 - i * 0.055)))
+	var moon := HudArt.texture("moon")
+	var way := lerpf(0.1, 0.92, over)
+	_over.draw_texture_rect(moon, Rect2((corner + Vector2(size.x * way, size.y * (0.34 - 0.24 * sin(way * PI))) - moon.get_size() / 4.0).round(), moon.get_size() / 2.0), false, Color(1, 1, 1, near))
+
+
 ## The thread off the last candle, blown out.
 func _draw_smoke() -> void:
+	if _tent != NO_TENT:
+		_draw_sky()
+		return
 	var age := at - LAMPS.y - 0.04
 	if _wick == Vector2.INF or age < 0.0 or age > SMOKE_S:
 		return
