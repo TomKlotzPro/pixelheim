@@ -274,6 +274,8 @@ func _process(delta: float) -> void:
 		departure.enter_house()
 		return
 	interaction.step_on(cell)
+	for feature in Features.all():
+		feature.stepped(self)
 	if Ways.asks(map, cell):
 		# The stairs down from a room ask first (PIX-256), as a boss's way out
 		# does: the hero waits beside it, like at a dungeon's gate.

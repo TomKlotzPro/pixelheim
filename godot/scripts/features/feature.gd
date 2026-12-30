@@ -48,6 +48,11 @@ func every_second(_world: World) -> void:
 	pass
 
 
+## The hero come onto another cell, after the core's own work there (World).
+func stepped(_world: World) -> void:
+	pass
+
+
 ## The pixels what E meets facing `cell` is drawn in, for the prompt to
 ## stand over, or null when it's none of this feature's
 ## (Prompt._prompt_target, after the core's own).

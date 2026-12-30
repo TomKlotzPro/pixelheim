@@ -43,6 +43,15 @@ func field_crowned() -> String:
 	return "%s; %s; %s" % [said, Standing.called(GameState.progression.story_seen), "worn" if on else "not yet"]
 
 
+## What the crown's decisions lean to (Epithet), then what people call it.
+func field_epithet() -> String:
+	var leaning := Epithet.leans(GameState.progression.story_seen, GameState.settlement.projects)
+	if leaning.is_empty():
+		return ""
+	var name_worn := Epithet.called(GameState)
+	return "%s; %s" % [" ".join(leaning.keys().map(func(id: String) -> String: return "%s%d" % [id, leaning[id]])), name_worn if name_worn != "" else "none"]
+
+
 ## On a held place (Hamlet.HELD): who holds it, its houses, the banners
 ## hung in its holder's colour, its arms out (racks, harness and dummies) and
 ## its paved cells worn: turncoats:houses5,red3,arms7,worn35.

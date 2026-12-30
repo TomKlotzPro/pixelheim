@@ -101,11 +101,17 @@ func _portrait() -> void:
 	var path := HeroRules.walked(hero)
 	var identity: String = HeroRules.path_node(path[-1])["name"] if not path.is_empty() else Catalog.role(hero.role_id)["name"]
 	var rank := Ranks.title(hero.role_id, hero.level)
-	# And what Pixelheim calls them, once it does.
-	var standing := Standing.called(GameState.progression.story_seen)
-	_word("%s, %s" % [rank, standing] if standing != "" else rank, marks["rank"], "center", UiStyle.INK, UiStyle.TEXT, true)
+	# And what Pixelheim calls them, once it does, then the name it has for
+	# what they decide with the crown on.
+	var epithet := Epithet.called(GameState)
+	var said := [rank, Standing.called(GameState.progression.story_seen), epithet].filter(func(called: String) -> bool: return called != "")
+	var titles := _word(", ".join(said), marks["rank"], "center", UiStyle.INK, UiStyle.TEXT, true)
 	# A class's second rank is its own name, said once then.
-	_word(Text.t("Lv %d") % hero.level if rank == identity else Text.t("%s, level %d") % [identity, hero.level], marks["class"], "center", UiStyle.FADED, READ)
+	var level := _word(Text.t("Lv %d") % hero.level if rank == identity else Text.t("%s, level %d") % [identity, hero.level], marks["class"], "center", UiStyle.FADED, READ)
+	if epithet != "":
+		# All three run past the ribbon's middle, so under its tails.
+		titles.position.y += 2 * Book.PX
+		level.position.y += 2 * Book.PX
 	# The margins' numbers, a pen's line from each to what it speaks of.
 	var leads: Dictionary = HeroDoll.doc()["leads"]
 	var worn := HeroDoll.shapes(pack.worn_items())
