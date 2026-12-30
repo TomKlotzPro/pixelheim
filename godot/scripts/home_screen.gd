@@ -126,9 +126,15 @@ func _rows() -> Array[Dictionary]:
 					Text.t("have %d") % pack.items.get(from, 0), pack.items.get(from, 0) >= 2,
 					func() -> String: return GameState.household.combine_potions(from), "It takes two.",
 				))
-	if out.is_empty():
-		out.append(_row_for("", "", "Nothing to do here yet.", "", false, func() -> String: return "", "Nothing to do here yet."))
 	return out
+
+
+## A bare shelf is the pack's empty drawer: a row that said so could be chosen,
+## and said it again on its card and on the slip.
+func _show_choice() -> void:
+	super()
+	if rows.is_empty():
+		show_nothing(Text.t("Nothing to do here yet."))
 
 
 ## A trophy shelved or taken down hangs on the wall at once (PIX-672), the
