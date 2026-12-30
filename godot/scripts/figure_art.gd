@@ -130,10 +130,11 @@ static func texture(spec: Dictionary) -> Texture2D:
 
 
 ## A sheet's pixels, fetched off the graphics card once for whoever cuts,
-## mirrors or measures it, 1 to 3 ms each time in a browser; but the hero's is
-## a new one for each outfit, and isn't kept.
+## mirrors or measures it, 1 to 3 ms each time in a browser. The hero's, a new
+## one for each outfit, and what shines, which nobody measures, aren't kept.
 static func read(sheet: Texture2D) -> Image:
-	return Ink.sheet(sheet) if sheet.resource_path != "" else sheet.get_image()
+	var path := sheet.resource_path
+	return sheet.get_image() if path == "" or path.ends_with("_lit.png") else Ink.sheet(sheet)
 
 
 ## What shines of a figure in the dark (the "_lit" sheet beside its own), cut
