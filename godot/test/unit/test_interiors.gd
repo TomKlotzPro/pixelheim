@@ -11,7 +11,13 @@ const ROOMS := {
 	"town_house": ["town_house", 1], "town_house@2": ["town_house", 2], "town_house@3": ["town_house", 3],
 	"town_house@4": ["town_house", 4],
 	"observatory": ["observatory", 1], "keep": ["keep", 1], "morvax_forge": ["morvax_forge", 1],
-	"pet_room": ["pet_room", 1],
+	"pet_room": ["pet_room", 1], "castle_chamber": ["castle_chamber", 4], "castle_kitchen": ["castle_kitchen", 4], "castle_garden": ["castle_garden", 4],
+	"castle_library": ["castle_library", 4], "castle_armoury": ["castle_armoury", 4],
+}
+## The house at each of its sizes: the castle is its hall and the rooms off it.
+const HOUSES := {
+	1: ["town_house"], 2: ["town_house@2"], 3: ["town_house@3"],
+	4: ["town_house@4", "castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury"],
 }
 ## What a fixture of the grid may be drawn as, by how its pieces' names begin.
 const LOOKS := {
@@ -32,7 +38,7 @@ func _map(key: String) -> MapData:
 
 ## The fixtures E answers to in a room.
 func _used(key: String) -> Array:
-	return Household.FIXTURES if ROOMS[key][0] == RoomArt.HOME else USED
+	return Household.FIXTURES if RoomArt.at_home(ROOMS[key][0]) else USED
 
 
 ## Every way a room may be furnished: as it is, and the hero's house with
@@ -40,7 +46,7 @@ func _used(key: String) -> Array:
 func _furnished(key: String) -> Array:
 	var out := [{}]
 	var tier := int(ROOMS[key][1])
-	if ROOMS[key][0] != RoomArt.HOME:
+	if not RoomArt.at_home(ROOMS[key][0]):
 		return out
 	for entry: Dictionary in Town.improvements():
 		for step in range(1, entry["steps"].size() + 1):
@@ -89,8 +95,11 @@ func test_every_shell_is_as_large_as_its_room() -> void:
 		assert_eq(WorldArt.size("shells", shell), (map.size + Vector2i.DOWN) * RoomArt.TILE, "%s: its cells and a row over them" % key)
 		var inside := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] != "wall" and not map.grid[cell].begins_with("door"))
 		assert_eq(inside.size(), (map.size.x - 4) * (map.size.y - 4), "%s: a stub or a notch inside its walls" % key)
-		assert_lte(map.size.y, 14, "%s: its door clear of the dock" % key)
-	for id: String in RoomArt.ROOMS:
+		# Whole between the HUD's lines; the castle's hall is taller, and there
+		# the view goes down with the hero (test_camera_rig: its doorstep, over
+		# the dock).
+		assert_lte(map.size.y, 22 if key == Bearing.CASTLE else 14, "%s: its door clear of the dock" % key)
+	for id: String in RoomArt.ROOMS + RoomArt.WINGS:
 		assert_true(RoomArt.layouts().has(id), "%s is laid out" % id)
 
 
@@ -128,7 +137,7 @@ func test_every_fixture_looks_like_what_it_is() -> void:
 	for key: String in ROOMS:
 		for steps: Dictionary in _furnished(key):
 			var grid := _map(key).grid
-			if ROOMS[key][0] == RoomArt.HOME:
+			if RoomArt.at_home(ROOMS[key][0]):
 				RoomArt.unbuilt(grid, steps)
 			var pieces: Array = RoomArt.plan(key, grid, steps)["pieces"]
 			for cell: Vector2i in grid:
@@ -150,7 +159,7 @@ func test_every_room_is_furnished_and_still_walkable() -> void:
 		for steps: Dictionary in _furnished(key):
 			var said := "%s %s" % [key, steps]
 			var map := _map(key)
-			if map.id == RoomArt.HOME:
+			if RoomArt.at_home(map.id):
 				RoomArt.unbuilt(map.grid, steps)
 			var before := _reach(map)
 			var plan := RoomArt.plan(key, map.grid, steps)
@@ -194,15 +203,19 @@ func test_every_bed_can_be_slept_in() -> void:
 
 
 ## PIX-628: each step of each improvement a house takes shows there, its own
-## pieces and no step's but it; the bare house has none, and the manor's
-## cauldron comes with the herb rack's last step.
+## pieces and no step's but it, in one room of it, a castle having several; the
+## bare house has none, and the manor's cauldron comes with the herb rack's
+## last step.
 func test_every_improvement_shows_in_every_house_that_takes_it() -> void:
-	for tier: int in [1, 2, 3, 4]:
-		var key := "town_house" if tier == 1 else "town_house@%d" % tier
-		var bare := RoomArt.plan(key, _map(key).grid)
-		assert_true(bare["corners"].is_empty(), "%s bare" % key)
+	for tier: int in HOUSES:
+		for key: String in HOUSES[tier]:
+			assert_true(RoomArt.plan(key, _map(key).grid)["corners"].is_empty(), "%s bare" % key)
 		for entry: Dictionary in Town.improvements():
 			var id: String = entry["id"]
+			var laid: Array = HOUSES[tier].filter(func(room: String) -> bool: return not RoomArt.improved(room, {id: 1}).is_empty())
+			assert_eq(laid.size(), 1, "tier %d: %s has its one room" % [tier, id])
+			var key: String = laid[0]
+			var bare := RoomArt.plan(key, _map(key).grid)
 			var last: Array = []
 			for step in range(1, entry["steps"].size() + 1):
 				if int(Town.improvement_step(id, step)["tier"]) > tier:
@@ -214,7 +227,7 @@ func test_every_improvement_shows_in_every_house_that_takes_it() -> void:
 				assert_ne(names, last, "%s: %s step %d is more than the one before" % [key, id, step])
 				last = names
 	for herbs: int in [0, 2, 3]:
-		for key: String in ["town_house@3", "town_house@4"]:
+		for key: String in ["town_house@3", "castle_garden"]:
 			var house := _map(key)
 			RoomArt.unbuilt(house.grid, {"herbs": herbs})
 			assert_eq(house.grid.values().has("cauldron"), herbs == 3, "%s: the alchemy nook's cauldron at step %d" % [key, herbs])

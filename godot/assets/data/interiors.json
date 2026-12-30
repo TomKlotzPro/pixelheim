@@ -622,21 +622,22 @@
       "door": 19,
       "paving": {"2": "flags"},
       "things": [
-        ["planter_2", 17.6, 14.6],
-        ["planter_3", 21.6, 14.6],
-        ["post_box", 22.9, 15.3],
-        ["bench_wide", 26.0, 14.3],
-        ["flowerbed_blue", 24.1, 14.1],
-        ["flowerbed_red_2", 28.0, 14.1],
-        ["sundial", 30.4, 15.2],
-        ["bird_table", 12.6, 15.3],
-        ["flowerbed_red", 14.0, 14.1],
-        ["flowerbed_yellow", 10.0, 14.1],
+        ["planter_2", 17.6, 22.6],
+        ["planter_3", 21.6, 22.6],
+        ["post_box", 22.9, 23.3],
+        ["bench_wide", 26.0, 22.3],
+        ["flowerbed_blue", 24.1, 22.1],
+        ["flowerbed_red_2", 28.0, 22.1],
+        ["sundial", 30.4, 23.2],
+        ["bird_table", 12.6, 23.3],
+        ["flowerbed_red", 14.0, 22.1],
+        ["flowerbed_yellow", 10.0, 22.1],
         ["bush_1", 0.1, 4.2],
-        ["planter", 0.7, 8.6],
         ["bush_2", 39.0, 5.4],
         ["bush_3", 38.9, 10.6],
-        ["bush_1", 0.0, 12.4]
+        ["bush_1", 0.0, 12.4],
+        ["bush_2", 0.1, 15.2],
+        ["bush_3", 39.0, 15.6]
       ]
     },
     "pieces": [
@@ -653,7 +654,6 @@
       ["window_stone", 36, 0],
       ["dais", 16, 2],
       ["rug_royal", 18, 6],
-      ["door_mat", 19, 11],
       ["rug_green", 6, 3],
       ["rug_chequer", 7, 7, 6, 6],
       ["rug_teal", 30, 8, 8],
@@ -668,47 +668,30 @@
       ["pillar", 25, 5],
       ["pillar", 13, 10],
       ["pillar_nest", 25, 10],
-      ["bed_straw", 2, 2],
-      ["books_pile", 3, 2],
       ["hearth_home", 7, 2],
-      ["log_basket", 9, 2],
-      ["boots", 6, 2, 2],
       ["armchair", 10, 4, 6, -4],
       ["armchair", 9, 8, 8],
       ["books_pile", 8, 8],
       ["shelf_own", 30, 2],
-      ["barrel", 2, 10],
-      ["crate", 2, 11],
-      ["milk_churn", 3, 11],
-      ["herb_bed", 29, 5],
-      ["post_lamp", 28, 6],
-      ["post_lamp_2", 33, 6],
-      ["bucket", 27, 6, 4, 2],
-      ["counter_bench", 27, 9],
-      ["stool", 28, 10, -2, 2],
-      ["map_realm", 34, 6],
       ["table_council", 31, 8],
       ["chair_right", 30, 9, 4],
       ["chair_left", 36, 9, -4],
-      ["plant_1", 36, 10]
+      ["plant_1", 36, 10],
+      ["log_basket", 9, 2],
+      ["door_mat", 19, 19],
+      ["map_realm", 33, 6],
+      ["post_lamp", 28, 6],
+      ["post_lamp_2", 30, 14],
+      ["post_lamp", 9, 14],
+      ["rug_royal", 18, 12],
+      ["pillar", 13, 15],
+      ["pillar", 25, 15],
+      ["bench", 10, 18],
+      ["bench", 27, 18],
+      ["plant_1", 14, 19],
+      ["plant_2", 24, 19]
     ],
-    "improved": {
-      "bed:1": [["bed_plain", 2, 2]],
-      "bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2]],
-      "bed:3": [["bed_canopy", 2, 2], ["nightstand", 3, 2], ["shelf_narrow_2", 4, 2]],
-      "hearth:1": [["cauldron_2", 6, 2, -2, 2]],
-      "hearth:2": [["cauldron_2", 6, 2, -2, 2], ["shelf_bread", 9, 2]],
-      "study:1": [["shelf_books", 11, 2]],
-      "study:2": [["shelf_books", 11, 2], ["rug_chequer", 7, 7, 6, 6], ["chair_front", 8, 7, 14, 4], ["desk", 8, 8, 6]],
-      "rack:1": [["pegs_3", 27, 0]],
-      "rack:2": [["pegs_3", 27, 0], ["armour_stand", 15, 4], ["armour_stand_2", 23, 4]],
-      "herbs:1": [["shelf_herbs", 34, 2]],
-      "herbs:2": [["shelf_herbs", 34, 2], ["herb_trough_1", 34, 3]],
-      "herbs:3": [["cauldron", 33, 2], ["shelf_herbs", 34, 2], ["herb_trough_1", 34, 3]],
-      "strongbox:1": [["strongbox", 2, 11]],
-      "strongbox:2": [["strongbox", 2, 11], ["treasure", 3, 11]],
-      "barrel:1": [["casks", 2, 9]]
-    }
+    "improved": {}
   },
   "pet_room": {
     "shell": "pets",
@@ -754,5 +737,159 @@
       ["bucket", 26, 11, -4],
       ["sacks_in", 2, 2, 4]
     ]
+  },
+  "castle_chamber": {
+    "shell": "chamber",
+    "yard": {
+      "land": "grass",
+      "door": -20,
+      "things": [["bush_1", 0.2, 5.0], ["bush_2", 0.0, 10.4], ["bush_3", 30.2, 11.6], ["flowerbed_blue", 6.0, 14.4], ["flowerbed_yellow", 20.0, 14.4]]
+    },
+    "pieces": [
+      ["window_stone", 4, 0, 8],
+      ["wall_lamp", 10, 0],
+      ["tapestry", 18, 0],
+      ["window_stone", 24, 0, 8],
+      ["rug_long", 13, 4],
+      ["rug_green", 5, 4],
+      ["hearth_home", 7, 2],
+      ["log_basket", 9, 2],
+      ["armchair", 9, 4, 6],
+      ["bed_straw", 14, 2],
+      ["books_pile", 15, 2],
+      ["boots", 13, 2, 4],
+      ["plant_1", 2, 2],
+      ["coat_pegs", 22, 0],
+      ["post_lamp", 20, 7],
+      ["post_lamp_2", 10, 8],
+      ["chest_in", 26, 2]
+    ],
+    "improved": {
+      "bed:1": [["bed_plain", 14, 2]],
+      "bed:2": [["bed_good", 14, 2], ["nightstand", 15, 2]],
+      "bed:3": [["bed_canopy", 14, 2], ["nightstand", 15, 2], ["shelf_narrow_2", 16, 2]],
+      "strongbox:1": [["strongbox", 2, 11]],
+      "strongbox:2": [["strongbox", 2, 11], ["treasure", 3, 11]]
+    }
+  },
+  "castle_kitchen": {
+    "shell": "kitchen",
+    "yard": {
+      "land": "grass",
+      "door": -20,
+      "things": [["bush_1", 0.2, 5.0], ["bush_2", 0.0, 10.4], ["bush_3", 30.2, 11.6], ["flowerbed_blue", 6.0, 14.4], ["flowerbed_yellow", 20.0, 14.4]]
+    },
+    "pieces": [
+      ["window_stone", 5, 0],
+      ["pans", 10, 0],
+      ["shelf_plates", 17, 0],
+      ["herbs_line", 20, 0],
+      ["window_stone", 25, 0],
+      ["hearth_home", 13, 2],
+      ["log_basket", 15, 2],
+      ["counter_bench", 12, 7],
+      ["stool", 13, 8, 0, 2],
+      ["barrel", 2, 3],
+      ["sacks_in", 4, 2],
+      ["milk_churn", 7, 2],
+      ["crate", 2, 11],
+      ["crate", 3, 11],
+      ["bucket", 16, 7, -4],
+      ["post_lamp", 9, 7],
+      ["post_lamp_2", 19, 8]
+    ],
+    "improved": {"hearth:1": [["cauldron_2", 12, 2, -2, 2]], "hearth:2": [["cauldron_2", 12, 2, -2, 2], ["shelf_bread", 15, 2]], "barrel:1": [["casks", 2, 4]]}
+  },
+  "castle_library": {
+    "shell": "library",
+    "yard": {
+      "land": "grass",
+      "door": -20,
+      "things": [["bush_2", 30.2, 5.0], ["bush_1", 30.0, 10.4], ["bush_3", -0.2, 11.6], ["flowerbed_red", 11.0, 14.4], ["flowerbed_yellow", 22.0, 14.4]]
+    },
+    "pieces": [
+      ["window_stone", 6, 0],
+      ["wall_lamp", 10, 0, 8],
+      ["window_stone", 14, 0],
+      ["wall_map", 16, 0, 8],
+      ["wall_lamp", 20, 0, 4],
+      ["window_stone", 23, 0],
+      ["rug_teal", 12, 6, 8],
+      ["shelf_books", 3, 2],
+      ["shelf_narrow_1", 8, 2],
+      ["shelf_narrow_2", 26, 2],
+      ["globe", 18, 8],
+      ["armchair", 9, 6],
+      ["books_pile", 8, 7],
+      ["table_round", 14, 6],
+      ["chair_right", 13, 7, 4],
+      ["plant_1", 2, 11],
+      ["post_lamp", 11, 8],
+      ["post_lamp_2", 20, 7]
+    ],
+    "improved": {
+      "study:1": [["shelf_books_2", 17, 2]],
+      "study:2": [["shelf_books_2", 17, 2], ["rug_chequer", 23, 6, 6, 6], ["chair_front", 24, 6, 14, 4], ["desk", 24, 7, 6]]
+    }
+  },
+  "castle_armoury": {
+    "shell": "armoury",
+    "yard": {
+      "land": "grass",
+      "door": -20,
+      "things": [["bush_2", 30.2, 5.0], ["bush_1", 30.0, 10.4], ["bush_3", -0.2, 11.6], ["flowerbed_red", 11.0, 14.4], ["flowerbed_yellow", 22.0, 14.4]]
+    },
+    "pieces": [
+      ["window_stone", 5, 0],
+      ["wall_lamp", 9, 0, 8],
+      ["tool_wall", 13, 0, -4],
+      ["window_stone", 22, 0],
+      ["wall_lamp", 25, 0],
+      ["shelf_jars", 13, 2],
+      ["shelf_narrow_1", 15, 2],
+      ["bench", 3, 2],
+      ["dummy", 24, 5],
+      ["grindstone", 18, 2],
+      ["crate", 26, 2],
+      ["crate", 26, 3],
+      ["rug_long", 12, 5],
+      ["plant_1", 2, 11],
+      ["bucket", 17, 2],
+      ["post_lamp", 10, 7],
+      ["post_lamp_2", 18, 7]
+    ],
+    "improved": {"rack:1": [["pegs_3", 18, 0]], "rack:2": [["pegs_3", 18, 0], ["armour_stand", 7, 2], ["armour_stand_2", 20, 2]]}
+  },
+  "castle_garden": {
+    "shell": "garden",
+    "yard": {
+      "land": "grass",
+      "door": -20,
+      "things": [["bush_2", 30.2, 5.0], ["bush_1", 30.0, 10.4], ["bush_3", -0.2, 11.6], ["flowerbed_red", 11.0, 14.4], ["flowerbed_yellow", 22.0, 14.4]]
+    },
+    "pieces": [
+      ["window_stone", 4, 0],
+      ["window_stone", 9, 0],
+      ["window_stone", 14, 0],
+      ["window_stone", 19, 0],
+      ["window_stone", 24, 0],
+      ["herb_bed", 13, 6],
+      ["plant_1", 3, 2],
+      ["plant_2", 7, 2],
+      ["plant_1", 11, 2],
+      ["plant_2", 17, 2],
+      ["plant_1", 26, 2],
+      ["bench", 19, 9],
+      ["bucket", 18, 7, -4],
+      ["plant_2", 26, 11],
+      ["plant_1", 2, 11],
+      ["post_lamp", 11, 8],
+      ["post_lamp_2", 22, 6]
+    ],
+    "improved": {
+      "herbs:1": [["shelf_herbs", 20, 2]],
+      "herbs:2": [["shelf_herbs", 20, 2], ["herb_trough_1", 13, 9], ["herb_trough_2", 15, 9]],
+      "herbs:3": [["cauldron", 22, 2], ["shelf_herbs", 20, 2], ["herb_trough_1", 13, 9], ["herb_trough_2", 15, 9]]
+    }
   }
 }
