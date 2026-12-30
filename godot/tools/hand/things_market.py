@@ -4,6 +4,7 @@ Every stall keeps the same cells and the same foot (HamletArt.WIDE: two cells), 
 from things_shapes import *
 
 X0, X1, TOP, G = 10, 43, 44, 57                               # the board's ends, its upper row, the ground
+UP = 10                                                       # how much higher than its goods ask the cloth hangs: the keeper's face shows between
 
 
 # ------------------------------------------------------------------ cloth
@@ -45,11 +46,11 @@ def patch(c, x, y, w, h, ramp, t):
         c.dot(x - 1, y + j, C(P, 3)); c.dot(x + w, y + j, C(P, 2))
 
 
-def posts(c, left, right, hem):
+def posts(c, left, right, hem, up):
     """The two uprights, their heads above the cloth, dark where it shades them."""
     for x, top, tones in ((X0 + 1, left, (4, 2)), (X1 - 2, right, (3, 1))):
         for i, t in enumerate(tones):
-            c.rect(x + i, top, x + i, TOP, C(T, t)); c.rect(x + i, hem, x + i, hem + 5, C(T, max(0, t - 1)))
+            c.rect(x + i, top, x + i, TOP + up, C(T, t)); c.rect(x + i, hem, x + i, hem + 5, C(T, max(0, t - 1)))
 
 
 # ------------------------------------------------------------------ what the board lies on
@@ -138,20 +139,35 @@ def shut_up(draw, *sheet):
         SHUT.clear()
 
 
-def stall(hang, goods, under=boarded, foot=None, **facts):
-    """Two posts, a board, its goods, then the cloth over them. `foot`: what leans against it, on the ground before it. `facts`: done's."""
-    c, yy, xx = canvas(62, 64)
+def lantern(c, x, y):
+    """Hung out for the evening: iron, four panes, a wick."""
+    c.map(x - 2, y, ['..j..', '..j..', '.jIj.', 'jgggj', 'jgfgj', 'jgggj', '.jjj.'], {**key(stone='.jI'), 'g': (C(P, 3), C('flame', 3)), 'f': (C(P, 5), C('flame', 5))})
+
+
+def stall(hang, goods, under=boarded, foot=None, up=UP, lamp=None, **facts):
+    """Two posts, a board, its goods, then the cloth over them. `foot`: what leans against it, on the ground before it.
+    `lamp`: a visitor's, who sells on after dark: a lantern from the cloth, at this column. `facts`: done's."""
+    c, yy, xx = canvas(62, 64 + up)
     if SHUT:
         shown, foot = goods, None
         goods = lambda c: lay(c, sheeted, shown, *SHUT['by'], line=(SHUT['by'][0], 0))
-    under(c)
-    posts(c, 14, 15, 29)
-    board(c)
-    goods(c)
-    hang(c)
+    def part(draw, down=up):
+        n = Cel(62, 64)
+        draw(n)
+        c.put(n, 0, down)
+        return n
+    part(under)
+    posts(c, 14, 15, 29, up)
+    part(board)
+    part(goods)
+    over = part(hang, 0)
     ink(c)
+    if lamp:
+        y = int(np.nonzero(over.a[:, lamp])[0].max()) + 1
+        lay(c, lantern, lamp, y)
+        facts['flame'] = [lamp, y + 4]
     if foot:
-        foot(c)
+        part(foot)
     return done(c, 27, **facts)
 
 
@@ -341,7 +357,7 @@ def stall_cloth():
         for x, y, ramp, t in ((46, 51.4, 'wine', 2), (49.4, 53, 'straw', 2), (44.6, 53.4, 'slate', 3)):
             lay(c, ball, x, y, 2.4, 2.3, ramp, (t + 1, t, t - 1, 0), line=(ramp, 0))
         lay(c, wicker, 42, 52, 54, 57)
-    return stall(hang, goods, under, foot)
+    return stall(hang, goods, under, foot, up=5)
 
 
 def stall_empty():
@@ -354,7 +370,7 @@ def stall_empty():
         patch(c, 19, 22, 5, 4, 'cinder', 3)
     def foot(c):
         lay(c, lambda n: (n.rect(28, 46, 33, 52, C(P, 4)), n.rect(28, 52, 32, 52, C(P, 2)), n.dot(30, 45, C(S, 4)), n.rect(29, 48, 32, 48, C(T, 2)), n.rect(29, 50, 31, 50, C(T, 2))), line=(T, 0))
-    return stall(hang, goods, with_a_gap, foot)
+    return stall(hang, goods, with_a_gap, foot, lamp=45)
 
 
 def with_a_gap(c):
@@ -378,7 +394,7 @@ def stall_greens_2():
     def hang(c):
         c.line(5, 21, 1, 57, C(T, 4)); c.line(6, 21, 2, 57, C(T, 2))
         cloth(c, ((13, 15), (41, 16)), ((4, 22), (46, 27)), 'khaki', 3, 3, 3, 6, ('khaki', 1, (.1, .9)))
-    return stall(hang, goods, trestles)
+    return stall(hang, goods, trestles, lamp=45)
 
 
 def stall_fish_2():
@@ -397,7 +413,7 @@ def stall_fish_2():
     def hang(c):
         cloth(c, ((13, 15), (41, 17)), ((8, 25), (46, 28)), 'tar', 3, 2, 3, 9, None, ((.1, .24), (.45, .4), (.9, .78)))
         patch(c, 36, 20, 4, 4, 'slate', 2)
-    return stall(hang, goods, casks)
+    return stall(hang, goods, casks, lamp=45)
 
 
 def stall_bread_2():
@@ -421,7 +437,7 @@ def stall_bread_2():
     def under(c):
         trestles(c)
         lay(c, wicker, 19, 34, 51, 57, line=('thatch', 0)); c.rect(21, 50, 32, 51, C(P, 3)); c.rect(21, 50, 27, 50, C(P, 4))
-    return stall(hang, goods, under)
+    return stall(hang, goods, under, lamp=9)
 
 
 HATS = {
@@ -440,8 +456,8 @@ def hat(c, x, y, which):
 def stall_cloth_2():
     """Hats from the other end of the road. One tries them on when nobody is looking."""
     def goods(c):
-        c.rect(X0 + 2, 29, X1 - 2, 29, C(T, 3)); c.rect(X0 + 2, 30, X1 - 2, 30, C(T, 1))
-        for x, y, which in ((14, 30, 'felt'), (24, 31, 'cap'), (33, 30, 'hunter')):
+        c.rect(X0 + 2, 20, X1 - 2, 20, C(T, 3)); c.rect(X0 + 2, 21, X1 - 2, 21, C(T, 1))
+        for x, y, which in ((12, 22, 'cap'), (34, 21, 'hunter')):
             lay(c, hat, x, y, which)
         for x in (18, 34):                                    # two heads of wood
             c.rect(x, 41, x + 1, 43, C(T, 2))
@@ -451,7 +467,7 @@ def stall_cloth_2():
         cloth(c, ((13, 15), (41, 16)), ((8, 25), (46, 27)), 'chest', 3, 2, 2, 14)
     def foot(c):                                              # the box they came in
         lay(c, lambda n: (n.rect(3, 50, 13, 57, C('umber', 2)), n.rect(3, 50, 5, 57, C('umber', 3)), n.rect(11, 50, 13, 57, C('umber', 1)), n.rect(2, 47, 14, 49, C('umber', 3)), n.rect(2, 47, 11, 47, C('umber', 4)), n.rect(2, 49, 14, 49, C('umber', 1)), n.rect(7, 47, 8, 57, C('wine', 2))))
-    return stall(hang, goods, boarded, foot)
+    return stall(hang, goods, boarded, foot, lamp=9)
 
 
 # ------------------------------------------------------------------ the crown's other places' (market day, once they have joined)
@@ -462,15 +478,15 @@ HERRING = '.t.t. .ttt. ..t.. .sSw. .sSw. .sSw. .sSw. .skw. ..v..'.split()
 def stall_salt():
     """Saltmere's: split, salted and hung by the tail, the way they have always kept the winter out."""
     def goods(c):
-        c.rect(X0 + 2, 30, X1 - 2, 30, C('thatch', 3)); c.rect(X0 + 2, 31, X1 - 2, 31, C('thatch', 1))
-        for x, down, ramp in ((12, 0, 'silver'), (18, 1, 'amber'), (24, 0, 'silver'), (30, 0, 'amber'), (36, 1, 'silver')):
-            lay(c, lambda n: n.map(x, 30 + down, HERRING, {'t': C(ramp, 1), 's': C(ramp, 1), 'S': C(ramp, 2), 'w': C(ramp, 4), 'k': INK, 'v': C(ramp, 3)}), line=('slate', 0))
+        c.rect(X0 + 2, 20, X1 - 2, 20, C('thatch', 3)); c.rect(X0 + 2, 21, X1 - 2, 21, C('thatch', 1))
+        for x, down, ramp in ((12, 0, 'silver'), (17, 1, 'amber'), (32, 0, 'silver'), (37, 1, 'amber')):
+            lay(c, lambda n: n.map(x, 20 + down, HERRING, {'t': C(ramp, 1), 's': C(ramp, 1), 'S': C(ramp, 2), 'w': C(ramp, 4), 'k': INK, 'v': C(ramp, 3)}), line=('slate', 0))
         def salt(n):                                          # a tub of it, and the scoop
             drum(n, 37, 39, 45, 4.4, .3, (43,), T, -1, ()); n.fill(ellipse(n.h, n.w, 37, 39, 3.8, 1.9), P, 5); n.rect(37, 39, 40, 40, C(P, 4))
         lay(c, salt)
     def hang(c):
         cloth(c, ((13, 16), (41, 15)), ((8, 26), (46, 27)), 'woad', 3, 3, 3, 17, (P, 4, (.2, .5, .8)))
-    return stall(hang, goods, casks)
+    return stall(hang, goods, casks, lamp=45)
 
 
 def stall_coal():
@@ -493,7 +509,7 @@ def stall_coal():
     def foot(c):                                              # the sack that was too heavy to lift
         yy, xx = np.mgrid[0:c.h, 0:c.w]
         lay(c, lambda n: (ball(n, 47, 53, 5, 5, 'ash', (3, 2, 1, 1), yy < 58), n.rect(43, 48, 51, 50, C('jet', 2)), n.rect(44, 47, 47, 48, C('jet', 3)), n.dot(45, 47, C('slate', 4))))
-    return stall(hang, goods, boarded, foot)
+    return stall(hang, goods, boarded, foot, lamp=45)
 
 
 def sheaf(c, x, y, tall, ramp='thatch', t=3):
@@ -520,7 +536,7 @@ def stall_reeds():
         cloth(c, ((13, 17), (41, 15)), ((7, 28), (46, 25)), 'khaki', 2, 4, 2, 23)
     def foot(c):
         lay(c, sheaf, 48, 57, 17)
-    return stall(hang, goods, trestles, foot)
+    return stall(hang, goods, trestles, foot, lamp=45)
 
 
 def stall_loaves():
@@ -538,7 +554,7 @@ def stall_loaves():
         lay(c, mallet, line=(T, 0))
     def hang(c):
         cloth(c, ((13, 15), (41, 15)), ((8, 26), (46, 26)), 'silver', 2, 2, 3, 27, ('slate', 2, (.1, .3, .7, .9)))
-    return stall(hang, goods, boarded)
+    return stall(hang, goods, boarded, lamp=45)
 
 
 def stall_wool():
@@ -557,7 +573,7 @@ def stall_wool():
         cloth(c, ((13, 16), (41, 16)), ((8, 27), (46, 27)), 'plaster', 3, 3, 3, 31, ('wine', 2, (.08, .92)))
     def foot(c):                                              # a bale, corded
         lay(c, lambda n: (n.rect(43, 49, 53, 57, C(P, 3)), n.rect(43, 49, 53, 50, C(P, 5)), n.rect(51, 51, 53, 57, C(P, 2)), n.rect(46, 49, 46, 57, C('thatch', 2)), n.rect(50, 49, 50, 57, C('thatch', 1)), n.rect(43, 53, 53, 53, C('thatch', 2))))
-    return stall(hang, goods, trestles, foot)
+    return stall(hang, goods, trestles, foot, lamp=45)
 
 
 def pieces():

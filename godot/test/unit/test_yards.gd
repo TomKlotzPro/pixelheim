@@ -154,7 +154,8 @@ func test_the_market_fills_with_each_age() -> void:
 
 ## The market is never choked: on any day at any age, no stall's picture
 ## stands over another's counter (the visitors' stood a row before the
-## town's own), nor over a keeper.
+## town's own), nor over a keeper, but for their own (its cloth hangs over
+## their head).
 func test_no_stall_stands_over_another() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
 		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
@@ -166,6 +167,8 @@ func test_no_stall_stands_over_another() -> void:
 				var counter := Rect2(other["cell"] * MapView.TILE, Vector2(2, 1) * MapView.TILE)
 				assert_true(other == stall or not drawn.intersects(counter), "age %d: the stall at %s clear of the one at %s" % [age, stall["cell"], other["cell"]])
 			for keeper: Dictionary in MarketDay.keepers(age):
+				if Vector2i(int(keeper["x"]), int(keeper["y"]) + 1) - stall["cell"] in [Vector2i.ZERO, Vector2i.RIGHT]:
+					continue
 				var body := Rect2(MapView.center(Vector2i(int(keeper["x"]), int(keeper["y"]))) - Vector2(5, 12), Vector2(10, 18))
 				assert_false(drawn.intersects(body), "age %d: the stall at %s clear of %s" % [age, stall["cell"], keeper["id"]])
 
