@@ -2479,6 +2479,69 @@
       "grants": {"intelligence": 1},
       "tint": [0.6, 0.8, 0.6],
       "shape": "jar"
+    },
+    "nightjar_hood": {
+      "name": "Nightjar Hood",
+      "category": "apparel",
+      "sprite": "hood",
+      "weight": 2,
+      "value": 200,
+      "description": "The cloth hides everything but a sneeze. Crafted, never sold.",
+      "armor": 4,
+      "slot": "head",
+      "set": "nightjar",
+      "grants": {"dexterity": 1}
+    },
+    "nightjar_leathers": {
+      "name": "Nightjar Leathers",
+      "category": "apparel",
+      "sprite": "armor",
+      "weight": 8,
+      "value": 420,
+      "description": "The feathers were found one at a time, in the dark. It took a while. Crafted, never sold.",
+      "armor": 10,
+      "slot": "body",
+      "set": "nightjar",
+      "grants": {"dexterity": 1}
+    },
+    "nightjar_gloves": {
+      "name": "Light Gloves",
+      "category": "apparel",
+      "sprite": "gloves",
+      "weight": 1,
+      "value": 190,
+      "description": "Light-fingered, both of them. They have promised to stop. Crafted, never sold.",
+      "armor": 3,
+      "slot": "hands",
+      "set": "nightjar",
+      "grants": {"dexterity": 1},
+      "tint": [0.2, 0.22, 0.36]
+    },
+    "nightjar_boots": {
+      "name": "Hushed Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 2,
+      "value": 190,
+      "description": "They make no sound on gravel. The gravel finds it unsettling. Crafted, never sold.",
+      "armor": 4,
+      "slot": "feet",
+      "set": "nightjar",
+      "tint": [0.2, 0.22, 0.34]
+    },
+    "nightjar_buckler": {
+      "name": "Moonless Buckler",
+      "category": "apparel",
+      "sprite": "shield",
+      "weight": 5,
+      "value": 320,
+      "description": "Blackened, so the moon can't give you away. The moon was also asked nicely. Crafted, never sold.",
+      "armor": 6,
+      "slot": "offhand",
+      "set": "nightjar",
+      "grants": {"dexterity": 1},
+      "tint": [0.24, 0.28, 0.46],
+      "shape": "buckler"
     }
   },
   "roles": {
@@ -2626,6 +2689,12 @@
       "region": "mire",
       "pieces": ["fenlight_hat", "fenlight_robe", "fenlight_mitts", "fenlight_waders", "fenlight_jar"],
       "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "grave_tithe"}}
+    },
+    "nightjar": {
+      "name": "Nightjar",
+      "region": "castle",
+      "pieces": ["nightjar_hood", "nightjar_leathers", "nightjar_gloves", "nightjar_boots", "nightjar_buckler"],
+      "bonuses": {"3": {"grants": {"dexterity": 2}}, "5": {"grants": {"dexterity": 4}, "armor": 5, "quirk": "shadowstep"}}
     }
   }
 }

@@ -615,6 +615,35 @@ def head_fen(p, tones):
     p.put(box(143, 17, 2, 1), INK)
 
 
+PLUMES = ramp("e2cdb0 a48a7e 6c5663 41324a")
+
+
+def plume(p, foot, tip, wide, on=None):
+    """One feather, barred, its end pale."""
+    m = brush([foot, ((foot[0] + tip[0]) / 2, (foot[1] + tip[1]) / 2), tip], wide * .7, wide, wide * .24)
+    cel(p, m, PLUMES[1:] + PLUMES[3:], turn=1)
+    (x0, y0), (x1, y1) = foot, tip
+    for at in (.45, .7):
+        bar = oval(x0 + (x1 - x0) * at, y0 + (y1 - y0) * at, wide * .8, 1)
+        p.put(bar & m, PLUMES[3])
+    p.put({q for q in m if math.dist(q, tip) < wide * .5}, PLUMES[0])
+    line(p, [foot, (x0 + (x1 - x0) * .85, y0 + (y1 - y0) * .85)], PLUMES[0], m)
+
+
+def head_nightjar(p, tones):
+    """A hood whose brim comes down like a beak, two feathers behind the ear, a cloth tied over the mouth."""
+    f = face(p)
+    for foot, tip in (((100, 26), (78, 9)), ((99, 30), (74, 20)), ((99, 34), (77, 31))):
+        plume(p, foot, tip, 5)
+    shaded(p, {q for q in f if q[1] < 32 or q[0] < 112})
+    wine = ramp("c45a68 8c3350 5e2440 3a1830")
+    cloth = cel(p, fill([(107, 37), (117, 39), (127, 37.4), (130.6, 42), (127, 49), (120, 55), (110, 54), (105, 46)]), wine, (1, -.6), 3)
+    folds(p, cloth, wine, (3, 1.4, (107, 42), (112, 46), (114, 53)), (3, 1.4, (116, 41), (118, 47), (118, 54)), (0, 1.4, (121, 40), (123, 46), (122, 51)))
+    hood = fill([(134, 33, 1), (132, 25), (127, 17), (118, 10.6), (108, 9), (99, 13), (94, 22), (94, 34), (93, 44), (87, 54, 1), (94, 57), (103, 60), (113, 60, 1), (113, 55), (107, 48), (106, 38), (109, 30), (117, 27), (126, 28.4)])
+    m = cel(p, hood, tones, (1, -.8), 4)
+    folds(p, m, tones, (2, 5, (100, 20), (97, 33), (98, 48)), (3, 1.6, (107, 11), (101, 20), (100, 31)), (3, 1.4, (102, 38), (101, 47), (104, 57)), (0, 2.2, (110, 11.6), (121, 15.6), (129, 25)), (3, 1.4, (108, 24), (119, 21), (130, 29)))
+
+
 def head_brakeman(p, tones):
     """A railwayman's cap, its wheel in brass."""
     nape(p)
@@ -1238,6 +1267,36 @@ def touch_fen(p):
         p.put(oval(x, y, r, r), "dff0a0")
 
 
+def nightjar():
+    """Midnight leather, strapped across, and a wing of barred feathers over the near shoulder."""
+    hide = ramp("667ca6 384774 252d54 181b38")
+    jet = ramp("565070 383450 262238 181526")
+
+    def body(p):
+        far_arm(p, jet)
+        bracer(p, hide, True)
+        chest = trunk(p, hide)
+        shirt(p, chest, jet, hide[3])
+        for way in ([(101, 60), (113, 74), (128, 90)], [(131, 62), (118, 76), (104, 92)]):  # its straps
+            strap = cel(p, brush(way, 4, 4, 4) & chest, jet, turn=1)
+            p.put({q for q in stroke(way) if q[0] % 4 == 0}, IRON[0], strap)
+        clasp(p, 116.6, 77, IRON, 3)
+        belt(p)
+        pauldron(p, hide, jet, far=True)
+        scarf(p)
+
+    def arm(p):
+        near_arm(p, jet)
+        bracer(p, hide)
+        for foot, tip in (((108, 60), (106, 84)), ((104, 60), (99, 94)), ((99, 60), (91, 103)), ((94, 60), (83, 108)), ((90, 58), (76, 104)), ((87, 56), (72, 92))):
+            plume(p, foot, tip, 7.4)
+        for foot, tip in (((109, 52), (107, 71)), ((103, 50), (99, 76)), ((97, 50), (90, 78)), ((92, 52), (81, 76)), ((89, 54), (76, 68))):
+            plume(p, foot, tip, 7.4)
+        for foot, tip in (((108, 48), (107, 58)), ((103, 46), (100, 61)), ((97, 46), (91, 62)), ((93, 49), (84, 60))):
+            plume(p, foot, tip, 6.6)
+    return four(lambda p: legs(p, jet), body, arm)
+
+
 def touch_cow(p):
     """It smells of adventure: one patch still has the cow's own coat."""
     patch = p.part(poly((118, 88), (127, 86), (128.4, 96), (119, 98)), PAGE[1], DEER[3])
@@ -1850,6 +1909,7 @@ HEADS = {
     "Archer-Purple": (head_nightcap, ramp("ac8abc 785490 533a68 362646")),
     "Archer-Airy": (head_airy, ramp("a8b468 6f8048 4c5e3c 2e3c34")),
     "Wild-Stag": (head_stag, FERN, ramp("fff4d8 dcc7a0 a58c78 685260")),
+    "Wild-Bird": (head_nightjar, ramp("6c82ac 3c4c7c 283158 1a1d3c")),
     "Wild-Fen": (head_fen, ramp("b9b07c 8a8458 5d5d48 383c3c")),
     "Own-Crown": (head_crown,),
 }
@@ -1879,6 +1939,7 @@ BODIES = {
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
     "Wild-Stag": (stalker,),
+    "Wild-Bird": (nightjar,),
     "Wild-Fen": (robe, ramp("6f8f5c 45664c 2c4a42 1b3036"), REED[1:] + REED[3:], REED, touch_fen, False, reeds),
     "Own-Mantle": (royal, False),
     "Own-Gown": (royal, True),

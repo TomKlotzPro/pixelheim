@@ -992,7 +992,12 @@
         "frost_boots",
         "wolfstooth_collar",
         "moon_pendant",
-        "duelists_ring"
+        "duelists_ring",
+        "nightjar_hood",
+        "nightjar_leathers",
+        "nightjar_gloves",
+        "nightjar_boots",
+        "nightjar_buckler"
       ],
       "stackIds": ["greater_potion", "elixir", "phoenix_draught", "gem", "dragon_scale", "imp_horn"]
     }

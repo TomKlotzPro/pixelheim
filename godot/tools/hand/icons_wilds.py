@@ -405,3 +405,198 @@ LARGE['fenlight_jar'] = hand('''
 .hhGGGGGGGGGGGGGHHh.
 ..hhhHHHHHHHHHHHHh..
 ....hhhHHHHHHHHh....''', **GLASS)
+
+
+# --- the night bird ----------------------------------------------------------------------------------------------------
+NIGHT = dict(slate='cba+', jet='ud', wine='.onmM', basalt='..ghfF')
+SMALL['nightjar_hood'] = hand('''
+......++......
+....aa+bbb....
+F..aaa+bbbb...
+fF.a+a+bbbbc..
+Ffaa+a+bbbbc..
+.fFaaa+abbbcc.
+Fffaac+cccbcc.
+.fFac.+c..ccc.
+..aac......cc.
+..aacMmmnnncc.
+..aabMmmnnccc.
+.aaabcmmnccccc
+.a+abbcnccbbcc
+.dcd.bccc.dcd.''', **NIGHT)
+LARGE['nightjar_hood'] = hand('''
+............++............
+..........aa++bb..........
+........aaaa++bbbb........
+.F.....aaaaa++bbbbb.......
+.fF...aa+aaa++bbbbbb......
+F.fF.aa+aaaa++bbbbbbc.....
+fFFf.a++aaaa++bbbbbbbc....
+.ffFaa+aaaaa++bbbbbbbc....
+F.ffaa+aaaaa++bbbbbbbcc...
+fF.faaaaaaaa++abbbbbbcc...
+.fFFaaaaaacc++ccabbbbccc..
+..fFaaaaccuu++uucccbbccc..
+...aaaacuuuuu+uuuuucbccc..
+...aaaacuuuuuuuuuuuucbcc..
+...aaaacuuuuuuuuuuuucbcc..
+...aaaacMMMmmmmnnnnncbcc..
+...aaaabMMmmmmmmnnnncbccc.
+...aaaabcMmmmmmnnnncbbccc.
+..aaaaabbcmmmmmnnncbbbccc.
+..aa+aaabbcmmmnnncbbbbcccc
+.aa++aaabbbcmmnncbbbbbcccc
+.a++aaabbbbbcnncbbbbbbbccc
+.dcdaabbbbbbbccbbbbbbccdcd
+...d.dcdbbdcbbbbcdbbcd.d..''', **NIGHT)
+
+
+def night_leathers(c):
+    """Midnight leather, strapped across; and on one shoulder, feathers laid as a folded wing's."""
+    yy, xx = np.mgrid[0:28, 0:28]
+
+    def cloth(*pts, by=0):
+        m = poly(28, 28, pts)
+        c.shade(grow(m) & ~m, -2)
+        c.fill(m, 'slate', 1 + by + (m & ~move(m, 2, 0)) - (m & ~move(m, -2, 0)))
+        return m
+    cloth((18, 4), (22, 6), (25, 11), (26, 20), (22, 21), (19, 12), by=0)
+    c.fill(poly(28, 28, ((22, 17), (26, 16), (26, 20), (22, 21))), 'wine', 1)
+    trunk = cloth((9, 3), (18, 3), (20, 8), (20, 25), (8, 25), (8, 8))
+    c.fill(poly(28, 28, ((11, 2), (17, 2), (14, 7))), 'jet', 0)
+    for y in range(8, 25, 4):
+        c.line(15, y, 15, y + 1, C('slate', 3))
+    for a, b in (((9, 7), (20, 15)), ((19, 6), (9, 15))):  # its straps
+        c.line(*a, *b, C('jet', 0))
+        c.line(a[0], a[1] + 1, b[0], b[1] + 1, C('jet', 1))
+    c.map(13, 10, ['GG', 'gn'], key(silver='..ngG'))
+    c.fill(trunk & (yy > 16) & (yy < 19), 'wine', 1 + (xx < 14))
+    c.map(14, 17, ['Gg', 'gn'], key(silver='..ngG'))
+    c.map(1, 2, '''
+......aabb..
+....a+abbbc.
+..a+abca+abc
+.a+abcabbcab
+.abca+abcabc
+abcabbcabbc.
+bcaabbcabbc.
+cabbcaabbcd.
+abcaabcabbd.
+abcabbcabc..
+abcabbcabc..
+abcabbcab+..
++bcabbc+bd..
+Fbca+bcFcd..
+.+cdFbcd....
+.F.d+cdF....
+...dF.d.....
+....d.......'''.split(), key(basalt='.dcba+', plaster='...F'))
+
+
+SMALL['nightjar_leathers'] = hand('''
+...a+b3k23....
+.aa+abkk332...
+a+aca+c33j32..
+abca+bcj3j331.
+bca+bcj3Gj321.
+cabbca3jj2j221
+abcabd3G22211k
+abcabd33jj2.21
++bcab3322j2.11
+dFc+bnnnnnn.kk
+.+cdFonnnok...
+..F.3322211...
+....3322211...
+....111.111...''', basalt='.dcba+', plaster='...F', silver='...G', wine='.kno', jet='j', slate='1234')
+
+SMALL['nightjar_gloves'] = gloves(grip('slate', -1, h=C('jet', 2), H=C('jet', 1), F=C('basalt', 5), f=C('basalt', 3), g=C('basalt', 1)), '''
+    .....hh.H..
+    ....443.3.H
+    ....444.333
+    h...4443332
+    44..4443332
+    444.4443332
+    .4444333332
+    ..444433332
+    ...44333322
+    ...11111111
+    ..ffFffgfg.
+    ..fFffgffg.
+    ..F.f.F.g..''')
+LARGE['nightjar_gloves'] = pair(grip('slate', -1, h=C('jet', 2), H=C('jet', 1), F=C('basalt', 5), f=C('basalt', 3), e=C('basalt', 4), g=C('basalt', 1), w=C('wine', 2), W=C('wine', 3)), HAND_CUT, '''
+    ..WWwwwwwwwwww..
+    ..111111111111..
+    ..egfegfegfegg..
+    .efgefgefgefgfg.
+    eefgefgefgffgffg
+    efggefgFfgfFggfg
+    Ffg.Ffg.fg.Fg.f.
+    .F...F......g...''', (8, 5, '''
+    ...F...
+    ..Ff...
+    .FfgF..
+    ..fgFf.
+    ..gFfg.
+    ...fg..
+    ..g....'''))
+
+SMALL['nightjar_boots'] = boots('''
+...Ff....
+..eFfgf..
+..efgfg..
+.4443322.
+.4443322.
+..44322..
+..WWwww..
+..44322..
+.443322..
+.4443322.
+444433222
+4443332222
+SSSS..SSSS''', (4, 1), jet='S', slate='12345', basalt='.g.feF', wine='..wW')
+LARGE['nightjar_boots'] = boots('''
+.....F..F......
+...F.eFfeFg.F..
+...eFefgefgfg..
+...efgefgefgg..
+..544433333322.
+..544433333322.
+..5444333332221
+..2222222222211
+...54433333222.
+...WWWwwwwwwww.
+...54433333222.
+...5443333322..
+...5443333322..
+...WWWwwwwwww..
+...5444333322..
+..54443333322..
+..544433333222.
+.55444333332222
+555444333333222
+5544443333332222
+5444433333332222
+4444333333322222
+SSSSSSS...SSSSSS''', (8, 1), jet='S', slate='12345', basalt='.g.feF', wine='..wW')
+
+
+def moonless(c):
+    """Blackened leather on wood, a rim of dull studs, and a moon that was asked not to show."""
+    r = c.w / 2 - 1.8
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    cx = cy = c.w / 2 - .5
+    d = np.hypot(xx - cx, yy - cy)
+    away = np.digitize((xx - cx) + (yy - cy), (-r * .7, r * .5))
+    c.fill(d <= r, 'jet', 3 - away)
+    face = d <= r - (2.6 if c.w > 16 else 1.8)
+    c.fill(face, 'slate', 2 - away)
+    c.fill(face & ~move(face, 0, 1), 'slate', 0)
+    moon = (d <= r * .5) & (np.hypot(xx - cx - r * .28, yy - cy + r * .18) > r * .45)
+    c.fill(moon, 'slate', 3 - (away > 1))
+    for turn in range(15, 375, 30 if c.w > 16 else 60):  # its studs
+        x, y = round(cx + (r - 1.2) * np.cos(np.radians(turn))), round(cy + (r - 1.2) * np.sin(np.radians(turn)))
+        c.dot(x, y, C('silver', 3 if x + y < 2 * cx else 1))
+
+
+SMALL['nightjar_buckler'] = LARGE['nightjar_buckler'] = moonless
+LARGE['nightjar_leathers'] = night_leathers

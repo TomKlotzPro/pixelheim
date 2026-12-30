@@ -284,6 +284,16 @@
     {"id": "craft_fenlight_mitts", "itemId": "fenlight_mitts", "needs": {"wolf_pelt": 1, "grave_moss": 2}, "job": {"id": "alchemy", "level": 3}},
     {"id": "craft_fenlight_waders", "itemId": "fenlight_waders", "needs": {"wolf_pelt": 2, "marsh_reed": 2}, "job": {"id": "alchemy", "level": 3}},
     {"id": "craft_fenlight_jar", "itemId": "fenlight_jar", "needs": {"sea_glass": 3, "grave_moss": 3}, "job": {"id": "alchemy", "level": 4}},
+    {"id": "craft_nightjar_hood", "itemId": "nightjar_hood", "needs": {"wolf_pelt": 2, "old_steel": 1}, "job": {"id": "smithing", "level": 6}},
+    {
+      "id": "craft_nightjar_leathers",
+      "itemId": "nightjar_leathers",
+      "needs": {"wolf_pelt": 2, "old_steel": 3, "grave_moss": 3},
+      "job": {"id": "smithing", "level": 7}
+    },
+    {"id": "craft_nightjar_gloves", "itemId": "nightjar_gloves", "needs": {"wolf_pelt": 1, "old_steel": 1}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_nightjar_boots", "itemId": "nightjar_boots", "needs": {"wolf_pelt": 2, "deep_root": 1}, "job": {"id": "smithing", "level": 6}},
+    {"id": "craft_nightjar_buckler", "itemId": "nightjar_buckler", "needs": {"old_steel": 3, "deep_root": 2}, "job": {"id": "smithing", "level": 7}},
     {"id": "steep_potion_hp", "itemId": "greater_potion", "needs": {"potion_hp": 2}, "job": {"id": "alchemy", "level": 1}, "steep": true},
     {"id": "steep_potion_mp", "itemId": "elixir", "needs": {"potion_mp": 2}, "job": {"id": "alchemy", "level": 2}, "steep": true}
   ],
