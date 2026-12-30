@@ -1631,10 +1631,13 @@ def everything():
     from furniture_royal import royal
     from furniture_pets import pets
     from furniture_hall import hall
+    from furniture_chamber import chamber, library
     out.update(lived())
     out.update(royal())
     out.update(pets())
     out.update(hall())
+    out.update(chamber())
+    out.update(library())
     return out
 
 

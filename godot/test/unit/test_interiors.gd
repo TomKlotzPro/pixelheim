@@ -247,7 +247,9 @@ func test_every_room_is_furnished_and_still_walkable() -> void:
 				assert_true(map.is_walkable(at) and _beside(reach, at), "%s: whoever is at %s can be talked to" % [said, at])
 			for cell: Vector2i in fixtures:
 				if fixtures[cell] in _used(key) and (_beside(before, cell) or before.has(cell)):
-					assert_true(_beside(reach, cell) or reach.has(cell), "%s: the %s at %s" % [said, fixtures[cell], cell])
+					# From any cell of the piece it is: the chamber's great bed is met from its side.
+					var whole: Array = [cell] + plan["over"].keys().filter(func(at: Vector2i) -> bool: return plan["over"][at] == fixtures[cell])
+					assert_true(whole.any(func(at: Vector2i) -> bool: return _beside(reach, at) or reach.has(at)), "%s: the %s at %s" % [said, fixtures[cell], cell])
 			var shut_in := before.keys().filter(func(cell: Vector2i) -> bool: return map.is_walkable(cell) and not reach.has(cell))
 			assert_eq(shut_in, [], "%s: floor nobody can walk to" % said)
 			var open := fixtures.values().count("floor")
