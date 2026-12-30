@@ -112,9 +112,9 @@ void vertex() {
 		float then = back == 0.0 ? t : -log(max(1.0 - e, 0.00001)) / drag;
 		at = thrown(n, e, then);
 		float age = (still ? seconds : t) / (lasts * (0.8 + 0.2 * die));
-		gone = back * 1.9 + 3.0 * age * age + (t < 0.14 ? 0.0 : (back == 0.0 ? 0.5 : 1.1));
+		gone = back * 1.9 + 3.0 * age * age + (t < 0.14 ? 0.0 : (back == 0.0 ? 0.7 : 1.1));
 		second = (kind == DOUBLE && mod(n, 5.0) < 2.0) || (kind == CROSSETTE && t > BREAKS) || (kind == RING && mod(n, 5.0) == 0.0);
-		wide = back == 0.0 && gone < 2.0 ? 2.0 : 1.0;
+		wide = back == 0.0 && gone < 1.7 ? 2.0 : 1.0;
 		if (kind == GLITTER && !still && age > 0.42) {
 			// Its tails let go, each spark winks as it falls.
 			gone = back > 0.0 || hash(vec2(n, floor(seconds * 7.0 + die * 7.0))) < 0.55 ? 9.0 : 3.6 * (age - 0.42);

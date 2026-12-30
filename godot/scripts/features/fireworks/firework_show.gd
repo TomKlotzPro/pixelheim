@@ -19,6 +19,18 @@ const BANK := 640.0
 const REACH := 230.0
 const ENERGY := 0.85
 const UNDER := 46.0
+## Seconds the night takes to go down for them, and to come back.
+const HUSHES := 2.5
+## The strokes of the last one's colour on the fountain's water, from its foot
+## (things.json's `fountain`): where one lies and how long it is.
+const BASIN: Array[Vector3i] = [
+	Vector3i(-10, -40, 3), Vector3i(-15, -38, 4), Vector3i(-15, -34, 5), Vector3i(-12, -31, 4), Vector3i(-6, -27, 6), Vector3i(6, -27, 5), Vector3i(-2, -25, 5),
+]
+## The thud of one, from far off: how much later it is heard, how low and how
+## soft.
+const LATE := 0.3
+const LOW := 0.62
+const SOFT := -15.0
 ## How often somebody looks where the last one is.
 const LOOKS := 0.35
 
@@ -33,6 +45,7 @@ var _lights: Firework
 var _shown: Array[float] = []
 var _looked := 0.0
 var _way := Curve2D.new()
+var _basin: Node2D
 
 
 static func of(view: MapView) -> FireworkShow:
@@ -45,12 +58,9 @@ static func begin(world: World, from := 0.0) -> FireworkShow:
 	show.name = NAME
 	show._world = world
 	show._view = world.view
-	show._shots = FireworkNight.programme(Gathering.day_of(GameState.world.steps), Realm.flag(GameState.settlement).get_slice("_", 0))
+	# Those lit before then are not lit again.
+	show._shots = FireworkNight.tonight().filter(func(shot: Dictionary) -> bool: return shot["at"] >= from)
 	show.seconds = from
-	# Those out by then are not lit again; those still up are taken where they are.
-	for shot: Dictionary in show._shots.duplicate():
-		if shot["at"] < from:
-			show._shots.erase(shot)
 	world.view.props.add_child(show)
 	return show
 
@@ -64,6 +74,12 @@ func _init() -> void:
 func _ready() -> void:
 	_light = Lights.make(Vector2.ZERO, REACH, Color.WHITE, 0.0)
 	add_child(_light)
+	for glow: Node in _view.night_glows:
+		if glow is AnimatedSprite2D and (glow as AnimatedSprite2D).sprite_frames == WorldArt.frames("things", "fountain", PropsLayer.THING_FPS, true):
+			_basin = Node2D.new()
+			_basin.material = Lights.glow()
+			_basin.draw.connect(_draw_basin)
+			glow.add_child(_basin)
 
 
 func over() -> bool:
@@ -83,12 +99,19 @@ func _process(delta: float) -> void:
 			up.erase(one)
 			one.queue_free()
 	_shine()
+	_world.lights.hush = move_toward(_world.lights.hush, float(not _shots.is_empty() or up.size() > 0), delta / HUSHES)
 	_looked -= delta
 	if _looked <= 0.0 and not up.is_empty():
 		_looked = LOOKS
 		_look_up()
-	if over():
+	if over() and _world.lights.hush == 0.0:
 		queue_free()
+
+
+func _exit_tree() -> void:
+	_world.lights.hush = 0.0
+	if is_instance_valid(_basin):
+		_basin.queue_free()
 
 
 ## `shot` goes up, over what is seen now.
@@ -111,6 +134,7 @@ func light(shot: Dictionary) -> Firework:
 
 
 func _open(one: Firework) -> void:
+	create_tween().tween_callback(Sound.play.bind("firebolt_cast", false, LOW, SOFT)).set_delay(LATE)
 	if not GameState.settings.flashes or not Weather.may_flash(_shown, seconds):
 		return
 	_shown.append(seconds)
@@ -123,6 +147,17 @@ func _shine() -> void:
 	if on:
 		_light.set_meta("tint", _lights.tint())
 		_light.position = _lights.position + Vector2(0, UNDER)
+	if is_instance_valid(_basin):
+		_basin.queue_redraw()
+
+
+## They come and go one by one as it opens and dies down.
+func _draw_basin() -> void:
+	if not is_instance_valid(_lights):
+		return
+	for i in BASIN.size():
+		if _lights.shine() * BASIN.size() > i:
+			_basin.draw_rect(Rect2(BASIN[i].x, BASIN[i].y, BASIN[i].z, 1), Color(Firework.TONES[_lights.colour][1 + i % 2]))
 
 
 ## Whoever is at leisure, there where it can be seen, turned to the last one.
@@ -130,9 +165,15 @@ func _look_up() -> void:
 	var to := up[-1].position
 	var seen := _world.camera_rig.view_rect()
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-		if villager.at_leisure() and seen.has_point(villager.position):
+		if _is_free(villager) and seen.has_point(villager.position):
 			var way := to - villager.position
 			villager.look_to(Vector2i(int(signf(way.x)), 0) if absf(way.x) > absf(way.y) * 1.3 else Vector2i(0, int(signf(way.y))))
+
+
+## Up, and at nothing that has them: the dance goes on under it, and who stands
+## by the river's lanterns keeps their head down.
+static func _is_free(villager: Npc) -> bool:
+	return not (villager.away or villager.greeting or villager.prompted or villager.lying() or villager.seated() or villager.gait.walking or villager.data.get("pose", "") in ["dance", "grave"])
 
 
 ## The report's fireworks=.

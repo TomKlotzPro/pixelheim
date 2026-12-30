@@ -50,6 +50,8 @@ var overcast := 0.0
 ## the DawnScreen's, "Dawn came grey" stood over the night's red and its
 ## lit lamps); 0 again once the day begins.
 var ash_dawn := 0.0
+## The night let down while fireworks go up over it, 0 to 1 (FireworkShow).
+var hush := 0.0
 ## The water's reflections, the cloud shadows and the region's air (PIX-224,
 ## the Atmosphere node sets it), under the glow on its layer, and the map the
 ## reflections were laid out for; the world's clock and the wind's strength
@@ -89,6 +91,8 @@ const CLOUD_SHADE := 0.85
 const SNOW_CLOUD := 0.35
 ## How far a storm takes a room from its day's light to its night's.
 const STORM_INDOORS := 0.6
+## What is left of the night's light under fireworks: the lamps keep theirs.
+const HUSHED := Color(0.62, 0.62, 0.7)
 ## Where the lantern the hero carries burns, from their feet: at their feet
 ## since it casts shadows (PIX-490; it was 6 pixels up, at the chest), as
 ## the hero's body keeps their feet out of every wall, and a light inside a
@@ -479,6 +483,7 @@ func _process(delta: float) -> void:
 	# grass ripples more.
 	gale = world.storm.storm if world.storm != null and Lights.under_sky(world.map) else 0.0
 	light = clouded(light, rain, gale)
+	light = light.lerp(light * HUSHED, hush)
 	# Heard from a room, it darkens that too, the candles lit (Weather.lamps_lit).
 	var indoors: float = world.storm.storm if world.storm != null and world.storm.inside else 0.0
 	light = light.lerp(Lights.INDOOR_NIGHT, STORM_INDOORS * indoors)

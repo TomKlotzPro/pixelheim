@@ -10,13 +10,13 @@ const RISES := 1.5
 ## The kinds, in the shader's order: how many sparks, how far and how they are
 ## thrown, how they fall, how long their tails are and how long they last.
 const KINDS: Dictionary[String, Dictionary] = {
-	"chrysanthemum": {"sparks": 104.0, "tail": 14.0, "reach": 70.0, "drag": 1.9, "fall": 5.0, "trail": 0.55, "lasts": 2.9},
-	"willow": {"sparks": 56.0, "tail": 26.0, "reach": 62.0, "drag": 1.4, "fall": 13.0, "trail": 1.5, "lasts": 4.8},
-	"ring": {"sparks": 80.0, "tail": 8.0, "reach": 68.0, "drag": 2.1, "fall": 4.0, "trail": 0.3, "lasts": 2.5},
-	"crossette": {"sparks": 48.0, "tail": 14.0, "reach": 64.0, "drag": 1.6, "fall": 5.0, "trail": 0.45, "lasts": 2.9},
-	"double": {"sparks": 110.0, "tail": 12.0, "reach": 72.0, "drag": 1.9, "fall": 4.5, "trail": 0.42, "lasts": 2.8},
-	"palm": {"sparks": 13.0, "tail": 40.0, "reach": 72.0, "drag": 1.4, "fall": 14.0, "trail": 1.2, "lasts": 3.6},
-	"glitter": {"sparks": 96.0, "tail": 12.0, "reach": 64.0, "drag": 1.8, "fall": 6.0, "trail": 0.45, "lasts": 4.2},
+	"chrysanthemum": {"sparks": 88.0, "tail": 20.0, "reach": 70.0, "drag": 1.9, "fall": 5.0, "trail": 0.55, "lasts": 2.9},
+	"willow": {"sparks": 56.0, "tail": 31.0, "reach": 62.0, "drag": 1.4, "fall": 13.0, "trail": 1.5, "lasts": 4.8},
+	"ring": {"sparks": 80.0, "tail": 12.0, "reach": 68.0, "drag": 2.1, "fall": 4.0, "trail": 0.3, "lasts": 2.5},
+	"crossette": {"sparks": 48.0, "tail": 20.0, "reach": 64.0, "drag": 1.6, "fall": 5.0, "trail": 0.45, "lasts": 2.9},
+	"double": {"sparks": 100.0, "tail": 17.0, "reach": 72.0, "drag": 1.9, "fall": 4.5, "trail": 0.42, "lasts": 2.8},
+	"palm": {"sparks": 13.0, "tail": 70.0, "reach": 72.0, "drag": 1.4, "fall": 14.0, "trail": 1.2, "lasts": 3.6},
+	"glitter": {"sparks": 96.0, "tail": 16.0, "reach": 64.0, "drag": 1.8, "fall": 6.0, "trail": 0.45, "lasts": 4.2},
 }
 ## From white-hot to nearly out: the crown's red and gold, and each cloth a
 ## country's flag can have (realm.json's `cloths`).
@@ -28,9 +28,11 @@ const TONES: Dictionary[String, Array] = {
 	"plum": ["f6d6ff", "c47cf0", "8640c0", "44246e"],
 }
 ## Quads enough for the kind that has the most (its sparks by its tail).
-const QUADS := 1456
-## Its light comes up as it opens and goes down, slowly: never a flash.
+const QUADS := 1760
+## Its light comes up as it opens and goes down, slowly: never a flash. With
+## Reduce motion it takes its time.
 const LIGHT_UP := 0.25
+const LIGHT_SLOW := 0.9
 const LIGHT_DOWN := 2.0
 
 static var _quads: ArrayMesh
@@ -40,10 +42,12 @@ var colour := ""
 var seconds := 0.0
 var lasts := 0.0
 var water: MeshInstance2D
+var _still := false
 
 
 ## `shot` is one of FireworkNight.programme's, opening at `at`, lit at `from`.
 func _init(shot: Dictionary, at: Vector2, from: Vector2, still: bool) -> void:
+	_still = still
 	kind = shot["kind"]
 	colour = shot["colour"]
 	lasts = KINDS[kind]["lasts"] * shot.get("slow", 1.0)
@@ -94,7 +98,8 @@ func tint() -> Color:
 ## How much light it gives now, 0..1.
 func shine() -> float:
 	var open := seconds - RISES
-	return smoothstep(0.0, LIGHT_UP, open) * (1.0 - smoothstep(LIGHT_UP, LIGHT_DOWN, open))
+	var up := LIGHT_SLOW if _still else LIGHT_UP
+	return smoothstep(0.0, up, open) * (1.0 - smoothstep(up, LIGHT_DOWN, open))
 
 
 func opened() -> bool:
@@ -107,8 +112,7 @@ func over() -> bool:
 
 func burn(delta: float) -> void:
 	seconds += delta
-	var still: bool = (material as ShaderMaterial).get_shader_parameter("still")
-	var now := seconds - RISES if still else seconds
+	var now := seconds - RISES if _still else seconds
 	(material as ShaderMaterial).set_shader_parameter("seconds", now)
 	if is_instance_valid(water):
 		(water.material as ShaderMaterial).set_shader_parameter("seconds", now)

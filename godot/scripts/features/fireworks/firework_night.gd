@@ -33,6 +33,11 @@ static func dark(steps: float) -> bool:
 	return DayNight.is_night(steps) and (DayNight.minute_of(steps) < LATE or DayNight.minute_of(steps) >= DayNight.MORNING_MINUTE)
 
 
+## This evening's.
+static func tonight() -> Array[Dictionary]:
+	return programme(Gathering.day_of(GameState.world.steps), Realm.flag(GameState.settlement).get_slice("_", 0))
+
+
 ## The evening's rockets on `day` for a flag of `cloth` ("red", the crown's own,
 ## before there is a country), as they are lit: `at` in seconds, the `kind` and
 ## its colours, `x` across what is seen (-1 to 1) and `y` up it (0 to 1).

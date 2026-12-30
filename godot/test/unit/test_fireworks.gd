@@ -41,3 +41,15 @@ func test_only_after_dark() -> void:
 static func _said(constant: String) -> String:
 	var found := RegEx.create_from_string("const float %s = ([0-9.]+);" % constant).search((preload("res://shaders/fireworks.gdshader") as Shader).code)
 	return found.get_string(1)
+
+
+func test_a_new_festival_keeps_nothing_of_the_last() -> void:
+	var state: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	state.new_game("Robin", "warrior")
+	state.holdings.start_festival(2)
+	state.settlement.festival.merge({"rockets": 50.0, "laid": true})
+	state.holdings.start_festival(3)
+	assert_eq(state.settlement.festival["rockets"], 50.0, "the same day it is the same one")
+	state.world.steps = state.settlement.festival["until"]
+	state.holdings.start_festival(4)
+	assert_false(state.settlement.festival.has("rockets") or state.settlement.festival.has("laid"))

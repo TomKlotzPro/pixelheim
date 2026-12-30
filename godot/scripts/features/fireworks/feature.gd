@@ -17,8 +17,7 @@ func every_second(world: World) -> void:
 	if world.harness and HarnessFlags.given().value("--fireworks") != "wait" or Screen.holds() > 0 or not FireworkNight.due(world):
 		return
 	var from := float(festival.get("rockets", 0.0))
-	var shots := FireworkNight.programme(Gathering.day_of(GameState.world.steps), "red")
-	if from < shots[-1]["at"]:
+	if from < FireworkNight.tonight()[-1]["at"]:
 		FireworkShow.begin(world, from)
 
 
@@ -51,6 +50,7 @@ func step_fireworks(h: Harness) -> void:
 		i += 1
 	show._shine()
 	show._look_up()
+	h.world.lights.hush = 1.0
 
 
 func field_fireworks(report: HarnessReport) -> String:
