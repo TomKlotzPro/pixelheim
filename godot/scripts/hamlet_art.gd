@@ -77,6 +77,12 @@ static func plain(name: String) -> String:
 	return name.trim_suffix("_snow").trim_suffix("_shut").trim_suffix("_2").trim_suffix("_3")
 
 
+## Whether `art` is a length of something that runs on up the map, cell after
+## cell (the gardens' hedge and beds), so where it ends is no edge.
+static func goes_on(art: String) -> bool:
+	return art.begins_with("garden_side") or art.begins_with("garden_red") or art.begins_with("garden_white")
+
+
 ## How many cells across piece `name` stands: a tent (TentArt), two.
 static func cells_wide(name: String) -> int:
 	return WIDE.get(plain(name), 1) if TentArt.about(name).is_empty() else 2

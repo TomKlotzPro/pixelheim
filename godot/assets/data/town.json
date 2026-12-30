@@ -770,6 +770,14 @@
         "watch": 20,
         "words": "Your crown in gold on red cloth, all round the walls. The night's round is prouder of its work: 20 gold more from each guard.",
         "line": "The banners are up. One hangs upside down. They say it's the wind."
+      },
+      {
+        "id": "royal_gardens",
+        "name": "The Royal Gardens",
+        "where": "On the lawn by the square",
+        "cost": 7000,
+        "words": "Roses in your two colours, a basin, and a bench under an arch. Sit there once a day and you're as rested as after a night at the inn.",
+        "line": "The hedges are cut. The one by the way in is an eagle. The gardener was very firm about that."
       }
     ]
   },

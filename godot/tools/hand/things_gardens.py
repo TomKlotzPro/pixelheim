@@ -3,6 +3,7 @@ crown's red and white, a basin with a lily, and a bench under an arch of roses. 
 
 A wall of hedge is THICK deep and HIGH tall. One going down the map shows its top alone: whatever stands on the next cell
 covers its face, so the pieces meet without a seam."""
+from masonry import leafy
 from things_village import *
 
 H = 'pine'
@@ -217,7 +218,6 @@ def hedge_front(left):
         leaves(c, [(x0 + 4, y - 6), (x0 + 8, y - 7)], (5, 3)); leaves(c, [(x0 + 6, y - 3), (x0 + 10, y - 5)], (3, 1))
     corner(c, flip(1, 14)[0], g, r, .3 if left else 0)
     ink(c)
-    c.c[:g - HIGH - THICK - 5, min(a, b):max(a, b) + 1] = np.where(c.c[:g - HIGH - THICK - 5, min(a, b):max(a, b) + 1] == INK, c.c[:g - HIGH - THICK - 5, min(a, b):max(a, b) + 1], c.c[:g - HIGH - THICK - 5, min(a, b):max(a, b) + 1])
     return done(c, ox + 24)
 
 
@@ -233,7 +233,7 @@ def roses(n, colour, left):
     c, yy, xx = canvas(36, 44)
     ox, g = 10, 35
     bush = ox + (0 if left else 3)
-    leafy_(c, [(bush + 2.6 + k * 3.8, g - 10 + (k * 5 + n) % 3, 3.6, 10) for k in range(3)] + [(bush + 3 + k * 3.6, g - 4, 3, 9) for k in range(3)], 70 + n + 5 * left)
+    bushes(c, [(bush + 2.6 + k * 3.8, g - 10 + (k * 5 + n) % 3, 3.6, 10) for k in range(3)] + [(bush + 3 + k * 3.6, g - 4, 3, 9) for k in range(3)], 70 + n + 5 * left)
     for rows, x, y in BLOOMS[n]:
         lay(c, lambda k: k.map(bush + x - 1, g - 15 + y, rows, colour), line=('leaf', 1))
     ink(c)
@@ -248,8 +248,8 @@ def roses(n, colour, left):
     return done(c, ox + 8)
 
 
-def leafy_(c, spots, seed):
-    from masonry import leafy
+def bushes(c, spots, seed):
+    """Rose leaves, the night's own green filling the nicks between them."""
     leafy(c, spots, seed, (1, 2, 3, 4))
     c.c = np.where(grow(c.a) & move(c.a, 1, 0) & move(c.a, -1, 0) & ~c.a, C('leaf', 1), c.c)
 
@@ -286,7 +286,6 @@ def basin():
 
 def arch():
     """The bench, white, under an arch the roses hold up by now: red from the one side, white from the other."""
-    from masonry import leafy
     c, yy, xx = canvas(56, 68)
     ox, g = 12, 59
     cx = ox + 15.5
@@ -304,12 +303,11 @@ def arch():
         n.rect(ox + 5, g - 9, ox + 26, g - 6, C(LINEN, 5)); n.rect(ox + 5, g - 7, ox + 26, g - 7, C(LINEN, 4)); n.rect(ox + 5, g - 6, ox + 26, g - 6, C(LINEN, 2))
         n.rect(ox + 5, g - 12, ox + 7, g - 11, C(LINEN, 5)); n.rect(ox + 24, g - 12, ox + 26, g - 11, C(LINEN, 4))
     lay(c, seat, line=(H, 0))
-    lay(c, lambda n: (n.rect(ox + 17, g - 13, ox + 22, g - 8, C('red', 2)), n.rect(ox + 17, g - 13, ox + 22, g - 13, C('red', 3)), n.rect(ox + 17, g - 13, ox + 17, g - 9, C('red', 3)), n.rect(ox + 18, g - 8, ox + 22, g - 8, C('red', 1)), n.dot(ox + 19, g - 11, C('amber', 4)), n.dot(ox + 20, g - 10, C('amber', 3))), line=('red', 0))
+    lay(c, lambda n: n.map(ox + 17, g - 13, ['.bbbbb.', 'baaaabb', 'bbbbbbc', '.ccccc.'], {'a': C('red', 3), 'b': C('red', 2), 'c': C('red', 1)}), line=('red', 0))
     way = [(ox + 1.5, g - k) for k in range(0, 23, 3)] + arc(cx, g - 23, 14, 180, 0, 15) + [(ox + 29.5, g - k) for k in range(22, -1, -3)]
     for (x0, y0), (x1, y1) in zip(way, way[1:]):
         c.line(round(x0), round(y0), round(x1), round(y1), C(T, 1))
-    leafy(c, [(x, y, 3.5, 11) for x, y in way], 91, (1, 2, 3, 4))
-    c.c = np.where(grow(c.a) & move(c.a, 1, 0) & move(c.a, -1, 0) & ~c.a, C('leaf', 1), c.c)
+    bushes(c, [(x, y, 3.5, 11) for x, y in way], 91)
     for rows, x, y, colour in ((FULL, -2, -10, RED), (OPEN, 1, -17, RED), (FULL, -2, -25, RED), (OPEN, 3, -30, RED), (FULL, 5, -38, RED), (BUD, 0, -4, RED), (BUD, 0, -31, RED), (OPEN, 11, -40, RED), (BUD, 9, -34, RED),
                                (OPEN, 17, -40, WHITE), (FULL, 22, -36, WHITE), (OPEN, 27, -29, WHITE), (FULL, 26, -22, WHITE), (OPEN, 28, -15, WHITE), (FULL, 26, -9, WHITE), (BUD, 28, -3, WHITE), (BUD, 21, -31, WHITE), (BUD, 16, -35, WHITE)):
         lay(c, lambda n: n.map(ox + x, g + y, rows, colour), line=('leaf', 1))
@@ -330,7 +328,7 @@ def gravel():
             c.map(x, y, (['aab', '.b.'], ['ab'], ['a.', 'bb'])[int(g_.integers(3))], {'a': C(GRIT, 4), 'b': C(GRIT, 2)})
     c.fill(m & ~move(m, 0, 1), GRIT, 2)
     for x0 in (ox + 14, ox + 95):                             # the beds are dug
-        c.rect(x0, g - 62, x0 + 18, g - 17, C('soil', 1))
+        c.rect(x0, g - 64, x0 + 18, g - 17, C('soil', 1))
     return done(c, ox + 64)
 
 

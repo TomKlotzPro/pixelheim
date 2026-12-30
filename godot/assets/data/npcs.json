@@ -661,7 +661,18 @@
       "lines": [
         "A city under the Ashen Mountain. My mother would not believe the streetlights.",
         "They say the one who paid for all this walks around in plain armour. Imagine that."
-      ]
+      ],
+      "strolls": {
+        "project": "royal_gardens",
+        "as": {
+          "x": 55,
+          "y": 30,
+          "lines": [
+            "First streetlights, now roses. My mother has stopped answering my letters.",
+            "They tell me that one's an eagle. I've walked round it four times."
+          ]
+        }
+      }
     },
     {
       "id": "settler_fenn",
@@ -1285,7 +1296,16 @@
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:john"},
       "minTownTier": 4,
-      "lines": ["They said: hold the gate. (He lifts it a little.) I'm holding it.", "It was heavier with the hinges on."]
+      "lines": ["They said: hold the gate. (He lifts it a little.) I'm holding it.", "It was heavier with the hinges on."],
+      "linesWhen": [
+        {
+          "when": {"kind": "project", "projectId": "royal_gardens"},
+          "lines": [
+            "I cut the hedge by the gardens' way in. It's an eagle. (He looks at his hands.) It's resting.",
+            "They said: hold the gate. (He lifts it a little.) I'm holding it."
+          ]
+        }
+      ]
     },
     {
       "id": "guard_wick",

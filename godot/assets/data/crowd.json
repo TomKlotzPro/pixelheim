@@ -190,6 +190,19 @@
       "line": "I read the board every day. Somebody has to know what everybody else is doing."
     },
     {
+      "id": "crowd_garden_reader",
+      "sprite": "crowd_reader",
+      "mapId": "town",
+      "x": 52,
+      "y": 30,
+      "face": "left",
+      "pose": "task",
+      "ages": [4, 4],
+      "needs": "royal_gardens",
+      "hours": [14.5, 18],
+      "line": "There's nothing to read in here. I've come every day this week."
+    },
+    {
       "id": "crowd_kid",
       "sprite": "crowd_kid",
       "mapId": "town",

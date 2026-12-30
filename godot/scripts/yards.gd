@@ -177,7 +177,7 @@ const MARKET := [
 	{"art": "basket", "cell": Vector2i(49, 24), "age": 3},
 	# In a clearing (`clearing`, MapView's bare cells: a pine's crown on
 	# 54,28 hid its end).
-	{"art": "handcart", "cell": Vector2i(52, 26), "age": 4, "clearing": true},
+	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4, "clearing": true},
 ]
 ## The trades' signs by their doors (PIX-382 step 4): the brewery's cauldron,
 ## the forge's anvil and its grindstone.
@@ -289,6 +289,8 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))
 	out.append_array(RULINGS.filter(func(entry: Dictionary) -> bool: return entry["ruling"] in wishes))
 	if Royal.GARDENS in wishes:
+		# The cart of fish made room for the back of their arch.
+		out = out.filter(func(entry: Dictionary) -> bool: return entry["cell"] != Vector2i(52, 27))
 		out.append_array(GARDENS)
 	return out
 

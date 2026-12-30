@@ -52,6 +52,9 @@ static func festival_barker() -> Dictionary:
 static func on_map(map_id: String, town_tier: int, settlers: Array, done: Variant = null, gate_open := true, tin_waits := false, met := Callable()) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for npc: Dictionary in _data()["npcs"].map(hired):
+		# Where they take the air once it stands (Serra, the Royal Gardens).
+		if done != null and npc.has("strolls") and npc["strolls"]["project"] in done:
+			npc = npc.merged(npc["strolls"]["as"], true)
 		if at_stall(npc, done):
 			if map_id == "town":
 				out.append(standing(npc, done))
