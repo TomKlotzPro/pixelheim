@@ -47,10 +47,10 @@ func field_pethelped(report: HarnessReport) -> String:
 	return "%d%%:falls%d" % [roundi(100.0 * pet.dealt / (pet.dealt + pet.hero_dealt)), pet.falls]
 
 
-## `petdown`: it has been struck once too often.
+## `petdown`: it has been struck once too often, however thick its coat.
 func step_petdown(h: Harness) -> void:
 	Pet.keep(h.world)
-	h.world.pet.take_hit(h.world.pet.hp)
+	h.world.pet.take_hit(h.world.pet.hp * 2)
 	await h.get_tree().create_timer(0.2).timeout
 
 
