@@ -26530,7 +26530,7 @@ msgstr "Il a bougé. Personne n'est entré."
 
 #: assets/data/town.json
 msgid "It has picked you. What is it called?"
-msgstr "C'est vous qu'il a choisi. Comment s'appelle‑t‑il ?"
+msgstr "Il vous suit déjà. Comment s'appelle‑t‑il ?"
 
 #: assets/data/town.json
 msgid "It isn't cheese, Majesty."
