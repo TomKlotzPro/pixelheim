@@ -229,7 +229,7 @@ const WISHES := [
 ## What the crown's answers lay out (Court), each by the answer's key, on the
 ## spot it is about: Pip's haunt on the green or the castle's door, the
 ## fountain's foot or before the inn's windows, Ana's flowers, and the castle's
-## own step or the Town Hall's.
+## own step again.
 const RULINGS := [
 	{"art": "goose_sign", "cell": Vector2i(38, 31), "ruling": "court:goose:ban"},
 	{"art": "goose_guard", "cell": Vector2i(12, 26), "paved": true, "ruling": "court:goose:guard"},
@@ -237,11 +237,11 @@ const RULINGS := [
 	{"art": "lute_bed", "cell": Vector2i(50, 13), "ruling": "court:song:lullaby"},
 	{"art": "eggs", "cell": Vector2i(14, 14), "ruling": "court:eggs:yours"},
 	{"art": "fence_2", "cell": Vector2i(11, 13), "ruling": "court:eggs:gate"},
-	{"art": "gate_open", "cell": Vector2i(12, 13), "ruling": "court:eggs:gate"},
+	{"art": "gate_open", "cell": Vector2i(12, 13), "flat": true, "ruling": "court:eggs:gate"},
 	{"art": "fence_8", "cell": Vector2i(13, 13), "ruling": "court:eggs:gate"},
 	{"art": "bench", "cell": Vector2i(14, 13), "ruling": "court:eggs:gate"},
 	{"art": "gifts", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:none"},
-	{"art": "cheese_tax", "cell": Vector2i(45, 21), "paved": true, "ruling": "court:tax:cheese"},
+	{"art": "cheese_tax", "cell": Vector2i(17, 26), "paved": true, "ruling": "court:tax:cheese"},
 ]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}

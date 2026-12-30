@@ -16,13 +16,19 @@ static func key(hearing: String, option: String) -> String:
 	return "court:%s:%s" % [hearing, option]
 
 
-## Every answer given, by its key, in the hearings' order.
-static func rulings(seen: Array[String]) -> Array[String]:
-	var out: Array[String] = []
+## Every answer there is, by its key: {npc, option}, in the hearings' order.
+static func answers() -> Dictionary:
+	var out := {}
 	for hearing: Dictionary in Town.court()["hearings"]:
 		for option: Dictionary in hearing["options"]:
-			if key(hearing["id"], option["id"]) in seen:
-				out.append(key(hearing["id"], option["id"]))
+			out[key(hearing["id"], option["id"])] = {"npc": hearing["npc"], "option": option}
+	return out
+
+
+## Those given, by their keys.
+static func rulings(seen: Array[String]) -> Array[String]:
+	var out: Array[String] = []
+	out.assign(answers().keys().filter(func(ruling: String) -> bool: return ruling in seen))
 	return out
 
 
@@ -38,7 +44,7 @@ static func waiting(state: GameStateScript) -> Dictionary:
 		return {}
 	var given := rulings(state.progression.story_seen)
 	for hearing: Dictionary in Town.court()["hearings"]:
-		if not given.any(func(ruling: String) -> bool: return ruling.get_slice(":", 1) == hearing["id"]):
+		if not given.any(func(ruling: String) -> bool: return ruling.get_slice(":", 1) == hearing["id"]) and (not hearing.has("when") or MainQuest.holds(hearing["when"], state.progression, state.settlement)):
 			return hearing
 	return {}
 
@@ -74,10 +80,10 @@ static func about(state: GameStateScript) -> Array:
 	if not next.is_empty():
 		out.append(_stands(next["npc"], Town.court()["visitor"], "up", "", Town.court()["aside"]).merged({"waits": true}))
 	for ruling in rulings(state.progression.story_seen):
-		for hearing: Dictionary in Town.court()["hearings"]:
-			for option: Dictionary in hearing["options"]:
-				if key(hearing["id"], option["id"]) == ruling and option.has("post"):
-					out.append(_stands(hearing["npc"], option["post"], "right" if int(option["post"]["x"]) < int(Town.court()["visitor"]["x"]) else "left", option["post"]["title"], option["post"]["says"]))
+		var answer: Dictionary = answers()[ruling]
+		if answer["option"].has("post"):
+			var post: Dictionary = answer["option"]["post"]
+			out.append(_stands(answer["npc"], post, "right" if int(post["x"]) < int(Town.court()["visitor"]["x"]) else "left", post["title"], post["says"]))
 	return out
 
 

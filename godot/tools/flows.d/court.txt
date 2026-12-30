@@ -1,13 +1,16 @@
 # The crowned hero's court (Court, features/throne): its flows, as in tools/flows.txt.
 # In the morning whoever has something to settle waits on the carpet; nobody before the crown, nor after noon.
-court-waits | --map town_house --house-tier 4 --at 19,9 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --wait 1.5 overflow --lang fr | court=taster;.hall.villager_bram@19,7;.given.none overflow=0 | rooms
+court-waits | --map town_house --house-tier 4 --at 19,9 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --wait 1.5 overflow --lang fr | court=taster;.hall.villager_bram@19,7;.given.none;.laid.nothing overflow=0 | rooms
 court-uncrowned | --map town_house --house-tier 4 --at 19,9 --day 3 --hour 08:00 --seen standing:4 --wait 1.5 | court= | rooms
-court-noon | --map town_house --house-tier 4 --at 19,9 --day 3 --hour 13:00 --seen standing:4,crowned,crown:king,court:taster:all --wait 1.5 | court=nobody;.hall.empty;.given.taster:all | rooms
+court-noon | --map town_house --house-tier 4 --at 19,9 --day 3 --hour 13:00 --seen standing:4,crowned,crown:king,court:taster:all --wait 1.5 | court=nobody;.hall.empty;.given.taster:all;.laid.nothing | rooms
 # Heard from the throne and answered: Bram walks to his post, the hero still sitting.
-court-heard | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --keys w,e,e,e,1,e,wait,wait,wait,wait,wait,wait,wait,wait | court=nobody;.hall.villager_bram@16,8;.given.taster:cheese throne=taken | rooms
+court-heard | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --keys w,e,e,e,1,e,wait,wait,wait,wait,wait,wait,wait,wait | court=nobody;.hall.villager_bram@16,8;.given.taster:cheese;.laid.nothing throne=taken | rooms
 # The next morning's: Bram at his post, Pip on the carpet; given his answer with nothing to stand for, he goes out by the door.
-court-next | --map town_house --house-tier 4 --at 19,4 --day 4 --hour 08:00 --seen standing:4,crowned,crown:king,court:taster:cheese --keys w,e,e,e,s,s,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait | court=nobody;.hall.villager_bram@16,8;.given.taster:cheese.goose:guard | rooms
+court-next | --map town_house --house-tier 4 --at 19,4 --day 4 --hour 08:00 --seen standing:4,crowned,crown:king,court:taster:cheese --keys w,e,e,e,s,s,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait | court=nobody;.hall.villager_bram@16,8;.given.taster:cheese.goose:guard;.laid.nothing | rooms
 # Left with Escape, it is asked again.
-court-later | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --keys w,e,esc,wait,wait | court=taster;.hall.villager_bram@19,7;.given.none | rooms
+court-later | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --keys w,e,esc,wait,wait | court=taster;.hall.villager_bram@19,7;.given.none;.laid.nothing | rooms
 # And one stays sitting as long as nothing is pressed.
 court-sits | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 13:00 --seen standing:4,crowned,crown:king --wear village_crown --keys w,e,wait --wait 6 | throne=taken | rooms
+# What was decided stands in the village: by the castle's door, and by the fountain; and Bram isn't at his wall that morning.
+court-laid | --map town --at 15,27 --town-tier 4 --house-tier 4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:queen,court:taster:all,court:goose:guard,court:song:noon,court:tax:none --wait 0.6 | court=eggs;.hall.empty;.given.taster:all.goose:guard.song:noon.tax:none;.laid.goose_guard.bard_stool.gifts | town
+court-laid-too | --map town --at 13,12 --town-tier 4 --house-tier 4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:queen,court:goose:ban,court:song:lullaby,court:eggs:gate,court:tax:cheese --wait 0.6 | court=taster;.hall.empty;.given.goose:ban.song:lullaby.eggs:gate.tax:cheese;.laid.goose_sign.lute_bed.fence_2.gate_open.fence_8.bench.cheese_tax | town

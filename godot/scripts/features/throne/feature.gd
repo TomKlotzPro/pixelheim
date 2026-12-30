@@ -36,11 +36,13 @@ func every_second(world: World) -> void:
 		else:
 			villager.gather_at = door
 	for who: Dictionary in due.values():
-		world.folk.walk_in(who)
+		# Not onto the hero, on the mat.
+		if world.player_cell != door:
+			world.folk.walk_in(who)
 	var hearing := Court.waiting(GameState)
 	if not hearing.is_empty() and _said != hearing["id"]:
 		_said = hearing["id"]
-		world.messages.flash(Text.t(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
+		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
@@ -95,17 +97,19 @@ static func _thoughts() -> Array[String]:
 
 # --- The report's fields, by name ---------------------------------------------
 
-## The court this morning: who waits, who stands in the hall, and the answers
-## given so far.
+## The court this morning: who waits, who stands in the hall, the answers
+## given so far and, in the village, what they laid out.
 func field_court(report: HarnessReport) -> String:
 	var given := Court.rulings(GameState.progression.story_seen).map(func(ruling: String) -> String: return ruling.trim_prefix("court:"))
 	var here := report.world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return String(villager.data["id"]).begins_with("court_"))
 	if given.is_empty() and here.is_empty():
 		return ""
-	return "%s; hall %s; given %s" % [
+	var laid: Array = report.world.view.hamlet.get("pieces", []).filter(func(piece: Dictionary) -> bool: return piece.has("ruling")).map(func(piece: Dictionary) -> String: return piece["art"])
+	return "%s; hall %s; given %s; laid %s" % [
 		Court.waiting(GameState).get("id", "nobody"),
 		"empty" if here.is_empty() else " ".join(here.map(func(villager: Npc) -> String: return "%s@%d,%d" % [villager.data["who"], villager.cell.x, villager.cell.y])),
-		"none" if given.is_empty() else " ".join(given)]
+		"none" if given.is_empty() else " ".join(given),
+		"nothing" if laid.is_empty() else " ".join(laid)]
 
 
 ## In the castle: who is on the throne.
