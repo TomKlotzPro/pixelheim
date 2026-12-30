@@ -2645,6 +2645,10 @@ msgid "A Game's Face"
 msgstr "Le visage du jeu"
 
 #: assets/data/changelog.json
+msgid "A Good Nose"
+msgstr "Du flair"
+
+#: assets/data/changelog.json
 msgid "A Grander Welcome"
 msgstr "Un accueil plus grand"
 
@@ -3149,6 +3153,10 @@ msgid "A path is a permanent identity: an always-on passive theme and a SIGNATUR
 msgstr "Une voie est une identité permanente : un thème passif toujours actif et une COMPÉTENCE SIGNATURE qu'aucun arbre ne peut enseigner"
 
 #: assets/data/changelog.json
+msgid "A pet shop to build in the village: choose the animal, its colour while it is little, and its name"
+msgstr "Une animalerie à bâtir au village : choisissez l'animal, sa couleur tant qu'il est petit, et son nom"
+
+#: assets/data/changelog.json
 msgid "A phone starts with large text, which now reaches the shops' and ledgers' descriptions too"
 msgstr "Un téléphone démarre avec le grand texte, qui s'applique désormais aussi aux descriptions des boutiques et des registres"
 
@@ -3483,6 +3491,10 @@ msgstr "Une embuscade, ça se sent : le monstre bondit, l'écran tremble, «�
 #: assets/data/changelog.json
 msgid "An Honest Bank"
 msgstr "Une banque honnête"
+
+#: assets/data/changelog.json
+msgid "An animal of your own walks beside you, fights with you, learns from your fights and changes form every five levels: five forms, each bigger than the last, each with a trick"
+msgstr "Un animal à vous marche à vos côtés, se bat avec vous, apprend de vos combats et change de forme tous les cinq niveaux : cinq formes, chacune plus grande que la précédente, chacune avec son tour"
 
 #: assets/data/changelog.json
 msgid "An empty lot sits between the lower houses. For sale? Soon."
@@ -7073,6 +7085,10 @@ msgid "One Voice"
 msgstr "D'une seule voix"
 
 #: assets/data/changelog.json
+msgid "One at a time beside you: the others wait at the shop and go on learning, half as fast"
+msgstr "Un seul à la fois à vos côtés : les autres attendent à l'animalerie et continuent d'apprendre, deux fois moins vite"
+
+#: assets/data/changelog.json
 msgid "One chest in the Mirefen is not a chest. Good luck."
 msgstr "Un coffre des Marais de Fange n'est pas un coffre. Bonne chance."
 
@@ -9489,8 +9505,16 @@ msgid "The dawn's words come once every fire is out and the survivors stand on a
 msgstr "Les mots de l'aube arrivent une fois tous les feux éteints et les survivants réunis sur une place calme"
 
 #: assets/data/changelog.json
+msgid "The day of your crowning brings a present that must be kept warm"
+msgstr "Le jour du couronnement apporte un cadeau à garder au chaud"
+
+#: assets/data/changelog.json
 msgid "The decor got real carpentry too: lamp posts with glowing lanterns, a roofed well, rail fences that connect, market stalls under striped awnings, round barrels, plank crates - and real trees in the deep woods"
 msgstr "Le décor a aussi droit à de la vraie menuiserie : réverbères aux lanternes lumineuses, un puits couvert, des clôtures à lisses qui se raccordent, des étals sous des auvents rayés, des tonneaux ronds, des caisses en planches - et de vrais arbres au fond des bois"
+
+#: assets/data/changelog.json
+msgid "The dog takes blows for you and draws the foes; the cat strikes fast and smells out treasure"
+msgstr "Le chien encaisse pour vous et attire les ennemis ; le chat frappe vite et flaire les trésors"
 
 #: assets/data/changelog.json
 msgid "The dreams, the collar, the Vault's door and both endings play in the real world, each cut to its own orchestral cue"
@@ -9563,6 +9587,10 @@ msgstr "La première nuit dit comment marcher, chaque chantier du village dit su
 #: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
 msgstr "La première nuit à la belle étoile sans lanterne, un conseil vous dit où en acheter une"
+
+#: assets/data/changelog.json
+msgid "The first one costs nothing, if you find out who it belongs to. Nobody will tell you where to look. Look down"
+msgstr "Le premier ne coûte rien, à condition de trouver à qui il est. Personne ne vous dira où chercher. Regardez par terre"
 
 #: assets/data/changelog.json
 msgid "The first quest you take shows where the journal is, and every accepted quest says so"
