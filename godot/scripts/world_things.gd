@@ -12,6 +12,11 @@ extends Node
 ## What the hero bends to take as E does.
 const TAKEN_BY_HAND: Array[StringName] = [&"lantern", &"chest", &"find", &"patch", &"post_box"]
 
+## How far they reach for it on a side they don't face, from their feet to the
+## middle of its cell.
+const REACH := 26.0
+const NOWHERE := Bearing.NOWHERE
+
 var interaction: Interaction
 var world: World:
 	get:
@@ -142,6 +147,29 @@ func takes(cell: Vector2i) -> StringName:
 		if rows[kind]["on"].call(cell):
 			return kind
 	return &""
+
+
+## The cell of what lies at the hero's hand on another side than they face (a
+## chest was opened from in front of it alone), or NOWHERE.
+func at_hand() -> Vector2i:
+	if world.player.carrying != null:
+		return NOWHERE
+	return near(func(cell: Vector2i) -> bool: return TAKEN_BY_HAND.any(func(kind: StringName) -> bool: return rows[kind]["on"].call(cell)))
+
+
+## The nearest cell within REACH of the hero that `holds` something, or
+## NOWHERE; never past the corner of two walls.
+func near(holds: Callable) -> Vector2i:
+	var here := world.player_cell
+	var found := NOWHERE
+	var least := REACH
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			var off := world.player.position.distance_to(MapView.center(here + Vector2i(x, y)))
+			if off < least and (x == 0 or y == 0 or world.map.is_walkable(here + Vector2i(x, 0)) or world.map.is_walkable(here + Vector2i(0, y))) and holds.call(here + Vector2i(x, y)):
+				least = off
+				found = here + Vector2i(x, y)
+	return found
 
 
 ## E on the `kind` of thing on `cell`.

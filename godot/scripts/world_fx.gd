@@ -158,12 +158,33 @@ func float_text(text: String, at: Vector2, color: Color, big := false, who: Node
 	if not big:
 		label.set_meta("born", label.position.y)
 	_stand(label)
-	var life := 1.8 if big else 0.6
 	var tween := label.create_tween().set_parallel()
 	if big:
 		_pop(label, tween)
+	_rise(label, tween, rise if rise >= 0.0 else (16.0 if big else 12.0), 1.8 if big else 0.6)
+
+
+## How long what somebody says to the hero going by stays (Regard), and how far
+## it rises: small, never burst in, and there to be read.
+const SAID_S := 1.6
+const SAID_RISES := 5.0
+
+
+## `text`, said over a head by somebody the hero passes, its top at `at` as
+## float_text's.
+func say(text: String, at: Vector2) -> void:
+	var label := _floating(text, UiStyle.CREAM)
+	label.position = Vector2(Ink.centred(_ink(label), at.x), roundf(at.y))
+	label.z_index = Foes.OVER_TAGS
+	label.set_meta("born", label.position.y)
+	_stand(label)
+	_rise(label, label.create_tween().set_parallel(), SAID_RISES, SAID_S)
+
+
+## Up `by` pixels in `life` seconds on `tween`, fading at the end, then gone.
+func _rise(label: Label, tween: Tween, by: float, life: float) -> void:
 	label.set_meta("came", label.position.y)
-	tween.tween_property(label, "position:y", label.position.y - (rise if rise >= 0.0 else (16.0 if big else 12.0)), life).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "position:y", label.position.y - by, life).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "modulate:a", 0.0, 0.6).set_delay(life - 0.35)
 	tween.chain().tween_callback(label.queue_free)
 

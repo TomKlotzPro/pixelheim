@@ -102,10 +102,41 @@ def royal_walls(p):
     sky(p, *DAY, ground=GRASS); m = box(0, 6, 24, 17); p.put(m, 'b4b0c0'); p.put(box(0, 6, 24, 7) | box(0, 5, 24, 6), K); [p.put(box(x, 2, x + 4, 6), K) or p.put(box(x + 1, 3, x + 3, 6), 'cc5644') for x in (0, 6, 14, 20)]
     for y in range(9, 17, 3): p.put({(x, y) for x in range(24)}, '9490a8'); p.put({(x + (y % 2) * 3, y - 1) for x in range(0, 24, 6)}, '9490a8')
     for x in (3, 14): p.put(box(x - 1, 6, x + 8, 17), K); p.put(box(x, 7, x + 7, 15), 'd63a48'); p.put(box(x, 15, x + 3, 17) | box(x + 4, 15, x + 7, 17), 'd63a48'); p.put(box(x, 7, x + 7, 8), 'ffd864'); p.rows(x + 1, 9, ['y.y.y', 'yyyyy', 'YYYYY'], P)
+def muster_yard(p):
+    sky(p, *DAY, ground=GRASS, at=14); p.put(box(0, 12, 24, 14), '7cac4c')
+    p.rows(0, 2, ['...KyK.K...', '..KyyKyyK..', '..KKyyyKK..', '.KwWWWWWDK.', 'KKwWWWWWDKK', 'nnwWWWWWDnn', 'KKyyyyyyyKK', '.KwWWWWWDK.', '.KwWWWWWDK.', '.KMyyyyyMK.', '..KKKKKKK..', '....KnK....', '....KnK....', '..KKKnKKK..', '..KnnnnnK..', '..KKKKKKK..'], P)
+    for a, b in (((15, 13), (13, 18)), ((20, 13), (22, 18))): m = brush([a, b], 1.6, 1.6, 1.6); p.put(near(m), K); p.put(m, 'b87844')
+    m = oval(17.5, 8, 5.6, 6.6); p.put(near(m), K); p.put(m, 'e8bc70'); p.put(rim(m, 1, 1), 'a8743c'); p.put(oval(17.5, 8, 4, 4.8), 'e0583e'); p.put(oval(17.5, 8, 2, 2.6), 'ffd864'); a = line((9, 1), (15, 4)); p.put(near(a) - m, K); p.put(a, 'fffaf0')
+
+# what the crown owes the places of its realm (realm.json's promises), each by its picture's name
+def fog_bell(p):
+    sky(p, 'a4b4c8', 'c0ccd4', 'dce0dc', ground=('ecd098', 'd0ac70'), at=16); p.put(box(0, 11, 24, 15), '7c9cb4'); [p.veil(box(a, y, b, y + 1) | box(a + 1, y + 1, b - 2, y + 2), 'f4f4ec', .7) for a, b, y in ((0, 7, 9), (15, 24, 12), (0, 5, 14))]
+    [p.put(box(x - 1, 5, x + 3, 19), K) or p.put(box(x, 5, x + 2, 18), 'a08a74') or p.put(box(x, 5, x + 1, 18), 'c5b18f') for x in (5, 17)]; p.rows(7, 5, ['....KK....', '...KlyK...', '..KlyyYK..', '..KlyyYK..', '..KlyyYK..', '.KlyyyYYK.', 'KlyyyyYYYK', 'KKKKKKKKKK', '....KmK...', '.....mK...', '......mKKK'], P)
+    r = poly((1, 6), (5, 0), (19, 0), (23, 6)); p.put(near(r), K); p.put(r, '8c7c70'); p.put({q for q in r if q[1] % 3 == 2 and q[0] % 4}, '6c5c5c'); p.put(rim(r, 0, -1), 'c5b18f')
+def miners_bath(p):
+    sky(p, 'c48c64', 'd4a078', 'e4bc94', ground=('8c6448', '74503c'), at=14); [p.veil(oval(x, y, a, b), 'ffffff', .55) for x, y, a, b in ((9, 4, 3, 2), (13, 1, 4, 2), (15, 4, 2, 1.6))]
+    p.rows(2, 6, ['...KKKKKKKKKKKK...', '.KKwwwaaAAAAwwKKK.', 'KmKwwaaaAAAAAAAKNK', 'KmmKKKaaAAAKKKwwNK', 'KmnnnnKKKKKnnNwWNK', 'KhhhhhhhhhhhhHwWeK', 'KmnnNnnnnNnnnNbBNK', 'KmnnNnnnnNnnnNwWNK', 'KhhhhhhhhhhhhHHHeK', '.KnnNnnnnNnnnNNNK.', '..KKKKKKKKKKKKKK..'], P); p.rows(19, 13, ['KK.K.', 'KdKdK', 'KdKdK', 'dDdDK', 'KKKKK'], P)
+def ferry_bench(p):
+    sky(p, '5c7c74', '7c9c88', 'a4bc9c', ground=('4c7478', '3c5c64'), at=15); p.put({(2, 17), (3, 17), (19, 18), (20, 18), (12, 19)}, '8cb4ac'); p.put(box(5, 6, 19, 14), '6e4030'); p.put({(x, y) for x in range(5, 19) for y in range(6, 14) if x % 3 == 0}, '4c2c30')
+    [p.put(box(x - 1, 5, x + 3, 19), K) or p.put(box(x, 5, x + 2, 18), 'a4663e') or p.put(box(x, 5, x + 1, 18), 'c88450') for x in (4, 18)]; p.put(box(2, 12, 22, 16), K); p.put(box(3, 13, 21, 15), 'c88450'); p.put(box(3, 13, 21, 14), 'ecc088')
+    p.rows(8, 5, ['.KKK....', 'KwwooK..', '.KwKK...', '.KwK....', '.KwhKK..', '.KhhhHK.', '..KHHHHK', '...oKoK.'], P); r = poly((0, 7), (4, 1), (20, 1), (24, 7)); p.put(near(r), K); p.put(r, THATCH[1]); p.put({q for q in r if q[0] % 3 == 0 and q[1] > 2}, THATCH[2]); p.put(rim(r, 0, -1), THATCH[0])
+def mess_table(p):
+    sky(p, '847ca0', 'a098b4', 'bcb4c4', ground=('8480a0', '6c688c'), at=12); [p.veil(oval(x, 4, 4, 4), 'ffd880', .45) for x in (6, 18)]; t = poly((3, 8), (21, 8), (24, 13), (0, 13)); p.put(near(t), K); p.put(t, 'c88450'); p.put(rim(t, 0, -1), 'ecc088'); p.put(box(1, 10, 23, 11), 'a4663e'); p.put(box(0, 13, 24, 15), K); p.put(box(1, 13, 23, 14), 'ecc088')
+    [p.put(box(x, 15, x + 3, 19), K) or p.put(box(x + 1, 15, x + 2, 18), 'a4663e') for x in (3, 18)]; [p.rows(x, y, ['KKKK', 'hrrh', 'KHHK'], P) for x, y in ((2, 9), (18, 9))]; [p.rows(x, 2, ['.o.', '.l.', 'KwK', 'KwK', 'KwK', 'KwK', 'KhK'], P) for x in (5, 16)]; p.rows(8, 4, ['....KK', '...KmK', 'KKKmKK.', 'KeRReeK', 'KheeexK', 'KheeexK', '.KexxK.', '..KKK..'], P)
+def yard_stove(p):
+    sky(p, '34407c', '4c5c9c', '7484b8', ground=('f4f8ff', 'c8d8f4'), at=15); p.put({(2, 3), (20, 2), (4, 9), (22, 8), (17, 6)}, 'ffffff'); p.veil(oval(12, 12, 10, 8), 'ffb850', .35); p.veil(oval(12, 12, 7, 6), 'ffd880', .35); p.put(oval(12, 18, 10, 2), '8c6c60')
+    p.rows(6, 0, ['...KKK......', '..KKKKK.....', '...KHK......', '...KHK......', '...KHK.KK...', '...KHKKOOKO.', '...KHKKoOOK.', 'KKKKKKKKKKKK', 'KhHHHHHHHeeK', '.KHeeeeeexK.', 'KHeKKKKKeexK', 'KHKoKoKoKexK', 'KHKyKyKyKexK', 'KHKlKlKlKexK', 'KHeKKKKKeexK', '.KHeeeeexxK.', '..KKKKKKKK..', '..KK....KK..'], P)
+def royal_gardens(p):
+    sky(p, *DAY, ground=('f4e6c0', 'dcc898')); h = box(0, 8, 24, 16); p.put(near(h), K); p.put(h, '7cac4c'); p.put(box(0, 8, 24, 10), 'b4d870'); p.put(box(0, 14, 24, 16), '4c7c40'); p.put({(2, 11), (5, 12), (20, 11), (22, 12)}, 'a4cc64')
+    a = (oval(11.5, 8, 7.6, 7.6) & box(0, 0, 24, 9)) | box(4, 8, 20, 17); p.put(near(a), K); p.put(a, '5c9448'); d = (oval(11.5, 8, 4.4, 4.4) & box(0, 0, 24, 9)) | box(7, 8, 17, 17); p.put(near(d), K); p.put(d, '34543c')
+    p.put(box(8, 12, 16, 14), 'fffaf0'); p.put(box(8, 14, 16, 15), 'e2cdb0'); p.put(box(8, 15, 9, 17) | box(15, 15, 16, 17), 'fffaf0'); p.put(box(8, 9, 16, 10), 'fffaf0'); p.put({(x, y) for x in (9, 11, 13, 15) for y in (10, 11)}, 'e2cdb0')
+    for x, y in ((4, 14), (5, 10), (4, 6), (7, 3), (10, 1)): p.put(box(x, y, x + 2, y + 2), 'e0583e'); p.put({(x + 1, y + 1)}, '9c3038')
+    for x, y in ((18, 14), (17, 10), (18, 6), (15, 3), (12, 1)): p.put(box(x, y, x + 2, y + 2), 'fffaf0'); p.put({(x + 1, y + 1)}, 'e2cdb0')
+    p.put({(9, 18), (15, 18), (3, 18), (20, 17)}, 'dcc898')
 
 WORKS = [n for n in '''odos_store hildas_forge vexs_brewery the_inn street_lamps market_stalls thatch_cottage fountain slate_hall moss_cottage grand_avenue flower_beds
 river_bridge waystation_saltmere waystation_blackiron waystation_greyhold waystation_frostgate lamp_mirefen post_house wish_bram_fence wish_ana_kennel wish_cat_box
-wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall royal_road great_market royal_walls'''.split()]
+wish_pip_swing wish_nell_bell wish_mira_dye wish_tomas_sundial wish_hessa_birds wish_aldric_flag statue_of_the_five lantern_walk healers_hall royal_road great_market royal_walls muster_yard fog_bell miners_bath ferry_bench mess_table yard_stove royal_gardens'''.split()]
 
 def stamp(name):
     """The picture on its bit of gummed paper."""

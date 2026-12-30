@@ -41,7 +41,7 @@ fit-options-help-hud | --map town large --keys esc,s,s,e,d,w overflow --lang fr 
 fit-options-help-access | --map town large --keys esc,s,s,e,d,d,w overflow --lang fr | top=options_screen tab=access row Quest markers help=Des marques au-dessus de ceux.* overflow=0 | screen lang
 fit-options-help-keys | --map town large --keys esc,s,s,e,a,s overflow --lang fr | top=options_screen tab=controls row Move up help=Choisissez une touche et appuyez sur E.* overflow=0 | screen lang
 fit-map | --map town waypoints worldmap overflow --lang fr | open=map_screen overflow=0 | screen lang travel
-# PIX-303: Report a problem copies a note and says what to do with it: the
-# menu stays open over it, and its longest words fit in French, Large text on.
-pause-report | --map town --keys esc,s,s,s,e overflow --lang en | open=pause_screen top= paused=true overflow=0 | screen lang
-fit-pause-report | --map town large --keys esc,s,s,s,e overflow --lang fr | open=pause_screen top= paused=true overflow=0 | screen lang
+# "Write to us" (PIX-303) opens a sheet of the courier's paper over the menu,
+# and its words fit in French, Large text on.
+pause-report | --map town --keys esc,s,s,s,e overflow --lang en | open=pause_screen top=report_screen paused=true overflow=0 | screen lang
+fit-pause-report | --map town large --keys esc,s,s,s,e overflow --lang fr | open=pause_screen top=report_screen paused=true overflow=0 | screen lang

@@ -14,8 +14,8 @@ const HANG := 6
 
 var hero: Player
 var _halves: Array[Sprite2D] = []
-## The walk that brought them: held on, it only pushes them deeper in.
-var _into: StringName
+## The way they walked in: held on, it only pushes them deeper in.
+var _into: String
 
 
 ## Who sits in `world`'s hall, null for nobody.
@@ -45,7 +45,7 @@ func _ready() -> void:
 		add_child(part)
 		_halves.append(part)
 	_breathe()
-	_into = "walk_" + String(hero.sprite.animation).get_slice("_", 1)
+	_into = hero.gait.heading
 	hero.drawing.show_shadow(false)
 	hero.sprite.hide()
 
@@ -53,7 +53,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if String(hero.sprite.animation).begins_with("idle"):
 		_breathe()
-	elif hero.sprite.animation != _into:
+	elif not hero.gait.walking or hero.gait.heading != _into:
 		queue_free()
 
 

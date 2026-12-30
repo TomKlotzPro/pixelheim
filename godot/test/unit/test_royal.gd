@@ -34,6 +34,14 @@ func test_a_work_is_paid_for_once_and_stays() -> void:
 	after.free()
 
 
+## A save from before the projects were kept has none: its ages still stand.
+func test_a_work_leaves_an_old_saves_village_standing() -> void:
+	state.settlement.town_tier = 4
+	state.settlement.projects.clear()
+	assert_ne(Royal.order(Royal.ROAD, state), "")
+	assert_has(Town.done_projects(state.settlement), "fountain")
+
+
 func test_the_great_market_comes_every_third_day() -> void:
 	var every := int(Royal.work(Royal.MARKET)["every"])
 	var days := range(1, 22).filter(func(day: int) -> bool: return MarketDay.on_day(4, day, true))
@@ -45,7 +53,10 @@ func test_the_roads_are_cobbled_only_once_ordered() -> void:
 	var was := GameState.settlement.projects.duplicate()
 	assert_eq(Streets.areas("overworld"), [], "mud and gravel")
 	GameState.settlement.projects.append(Royal.ROAD)
-	assert_gt(Streets.plan("overworld", MapData.load_by_id("overworld").grid, 0).size(), 100)
+	var paved := Streets.plan("overworld", MapData.load_by_id("overworld").grid, 0)
+	assert_gt(paved.size(), 100)
+	for cell: Vector2i in paved:
+		assert_true(paved.has(cell + Vector2i.UP) or paved.has(cell + Vector2i.DOWN), "%s is more than an edge" % cell)
 	GameState.settlement.projects.assign(was)
 
 
@@ -58,11 +69,12 @@ func test_the_nights_round_finds_more_under_the_banners() -> void:
 func test_one_crown_is_sewn_on_upside_down() -> void:
 	var town := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE)
 	var hung := {}
-	for dressed: bool in [false, true]:
-		var pieces: Array = Rampart.plan(town.grid, "town", false, dressed)["pieces"].values()
-		hung[dressed] = pieces.filter(func(name: String) -> bool: return Rampart.BANNER in name)
-	assert_eq(hung[false], [])
-	assert_gt(hung[true].size(), 10)
-	assert_eq(hung[true].filter(func(name: String) -> bool: return name.ends_with("_sewn_wrong")).size(), 1)
-	for name: String in hung[true]:
+	for flag: String in ["", "red_crown", "blue_feather"]:
+		var pieces: Array = Rampart.plan(town.grid, "town", false, flag)["pieces"].values()
+		hung[flag] = pieces.filter(func(name: String) -> bool: return Rampart.BANNER in name)
+	assert_eq(hung[""], [])
+	assert_gt(hung["red_crown"].size(), 10)
+	assert_eq(hung["red_crown"].filter(func(name: String) -> bool: return name.ends_with("_sewn_wrong")).size(), 1)
+	assert_false(hung["blue_feather"].any(func(name: String) -> bool: return name.ends_with("_sewn_wrong")), "the country's flag was sewn with care")
+	for name: String in hung["red_crown"] + hung["blue_feather"]:
 		assert_true(WorldArt.has("places", name), name)

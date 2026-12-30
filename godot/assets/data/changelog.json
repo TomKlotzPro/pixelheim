@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.519.0",
+      "date": "2026-12-30",
+      "codename": "The Realm",
+      "notes": [
+        "The great map in the castle's hall sends your company out: it clears the camps that hold the roads, and waits for you before the big ones",
+        "A camp you free stays free, and the villages beyond it have something to ask you",
+        "Two more great works at the council table: a muster yard and the royal gardens",
+        "People bow, say good morning, and end up finding you a nickname",
+        "You walk in eight directions, drawn for each",
+        "E has a new tag, over people's heads and nowhere else, the arrow to your goal glides, and chests open from any side",
+        "Write to us, in the pause menu: a letter that really gets there"
+      ]
+    },
+    {
       "version": "0.518.0",
       "date": "2026-12-30",
       "codename": "The Great Works",

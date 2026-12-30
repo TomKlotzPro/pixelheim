@@ -130,7 +130,7 @@ func look_again() -> void:
 			story = {}
 			leads_story = true
 			return
-	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
+	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post, CrownDay.lead(GameState))
 	if GameState.progression.prologue == Prologue.FIRES and hud.world.map.id == "town" and hud.world.interaction.prologue_bucket:
 		bearing["cell"] = Prologue.nearest_fire(hud.world.player_cell, Town.ruins(Town.done_projects(GameState.settlement)), GameState.progression.prologue_doused)
 	elif GameState.progression.bells == Bells.EMBERS and GameState.progression.bells_embers <= 0 and hud.world.map.id == "town" and hud.world.night.bucket:

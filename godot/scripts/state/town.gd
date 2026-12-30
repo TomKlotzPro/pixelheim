@@ -834,6 +834,16 @@ static func royal() -> Dictionary:
 	return _data()["royal"]
 
 
+## How people greet whoever the village has named (Regard).
+static func regard() -> Dictionary:
+	return _data()["regard"]
+
+
+## The names they give the crown for what it decides (Epithet).
+static func epithets() -> Dictionary:
+	return _data()["epithets"]
+
+
 ## Whose quarrels the crown settles, and how (Court).
 static func court() -> Dictionary:
 	return _data()["court"]

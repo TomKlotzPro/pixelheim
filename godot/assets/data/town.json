@@ -601,13 +601,97 @@
     ]
   },
   "court": {
-    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there) or lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>); npcs.json's deedLines speak of it.",
+    "about": "The crowned courier's mornings (Court): from `from` to `to` o'clock whoever has something to settle waits on the hall's carpet (`visitor`), one a day, in this order, and nobody's turn is ever lost. Beside them they say `aside`; from the throne they are heard: `lines`, then an answer (`options`: its button, what they say to it). An answer gives a friend a `post` in the hall (its title, where they stand, what they say there) or lays something out in the village (Yards.RULINGS, by court:<hearing>:<answer>); npcs.json's deedLines speak of it. The places of the crown's realm come first, each once its camp is free (realm.json, by the same id): both their answers are a yes, `done` paid for at once, `word` on trust (Realm.owed).",
     "from": 6,
     "to": 12,
     "visitor": {"x": 19, "y": 7},
     "waits": "%s is waiting before the throne.",
     "aside": "The throne first, Majesty. Standing up, it doesn't count.",
     "hearings": [
+      {
+        "id": "saltmere",
+        "npc": "saltmere_brin",
+        "when": {"kind": "freed", "campId": "pirates"},
+        "lines": [
+          "The beach is quiet, Majesty. We've counted the spoons, and they're all there. Saltmere would like to join you.",
+          "One thing. In the fog, Ola stands on the jetty and shouts, for the boats. Thirty years of it. She'd like a bell. So would we."
+        ],
+        "options": [
+          {
+            "id": "done",
+            "label": "It's done",
+            "line": "(He looks at the ceiling for a moment.) A bell. I'll tell Ola tonight. Gently. She'll want one last shout.",
+            "leans": ["open"]
+          },
+          {
+            "id": "word",
+            "label": "You have my word",
+            "line": "A word's good. We've run a whole harbour on less. We'll join on that, and Ola can go on shouting."
+          }
+        ]
+      },
+      {
+        "id": "blackiron",
+        "npc": "mines_garrick",
+        "when": {"kind": "freed", "campId": "diggers"},
+        "lines": [
+          "The goblins are out of the yard, Majesty. They left it tidier than we do. Blackiron's for joining.",
+          "One thing. There's forty of us and one bucket, and the bucket's had enough. The lads want a bath. A big one."
+        ],
+        "options": [
+          {"id": "done", "label": "It's done", "line": "A bath. (He looks at his hands.) I've forgotten what colour I am.", "leans": ["open"]},
+          {"id": "word", "label": "You have my word", "line": "Your word'll do. We've waited eleven years. It doesn't show. ...It does show."}
+        ]
+      },
+      {
+        "id": "mirefen",
+        "npc": "mire_pike",
+        "when": {"kind": "freed", "campId": "fen"},
+        "lines": [
+          "I walked here, Majesty. Over the bridge. Don't tell anybody.",
+          "The Mirefen's for joining. We'd want a bench by the ferry, that's all. One that doesn't sink. We've lost four. One had a man on it."
+        ],
+        "options": [
+          {
+            "id": "done",
+            "label": "It's done",
+            "line": "On stilts? With a roof? They'll come from all over to sit on it. (He counts them.) Well. I will.",
+            "leans": ["open"]
+          },
+          {"id": "word", "label": "You have my word", "line": "Your word, then. A word floats, at least. The benches never did."}
+        ]
+      },
+      {
+        "id": "greyhold",
+        "npc": "greyhold_mabel",
+        "when": {"kind": "freed", "campId": "turncoats"},
+        "lines": [
+          "Greyhold's for joining, Majesty. They sent me because I've the loudest voice and the only clean apron.",
+          "One thing. The garrison eats standing up, like horses. There's one stool in the whole fort, and the cat has it. I want a table."
+        ],
+        "options": [
+          {
+            "id": "done",
+            "label": "It's done",
+            "line": "Then they'll sit down, and chew, and say thank you. (She thinks about it.) We'll start with sitting down.",
+            "leans": ["open"]
+          },
+          {"id": "word", "label": "You have my word", "line": "That'll do me. I've fed soldiers on promises for years. They aren't filling, but they keep."}
+        ]
+      },
+      {
+        "id": "frostgate",
+        "npc": "frost_gunnar",
+        "when": {"kind": "freed", "campId": "yetis"},
+        "lines": [
+          "The yetis have gone up, and the wagons still haven't gone down. The Frostgate's for joining, Majesty, if it comes with a fire.",
+          "A stove. In the yard, lit day and night. There's nine drivers and one candle. We take turns."
+        ],
+        "options": [
+          {"id": "done", "label": "It's done", "line": "(He holds out his hands, as if it were there already.) ...I felt that.", "leans": ["open"]},
+          {"id": "word", "label": "You have my word", "line": "Your word. Right. I'll tell the drivers. We'll stand round it."}
+        ]
+      },
       {
         "id": "taster",
         "npc": "villager_bram",
@@ -617,13 +701,15 @@
             "id": "cheese",
             "label": "Name him Royal Cheese Taster",
             "line": "(He wipes his eyes.) Mother always said cheese would get me nowhere.",
-            "post": {"title": "Royal Cheese Taster", "x": 16, "y": 8, "says": "Not poisoned. I'll check it again, to be safe."}
+            "post": {"title": "Royal Cheese Taster", "x": 16, "y": 8, "says": "Not poisoned. I'll check it again, to be safe."},
+            "leans": ["cheese"]
           },
           {
             "id": "all",
             "label": "Name him taster, soup included",
             "line": "The SOUP? ...For the crown. With a small spoon.",
-            "post": {"title": "Royal Taster of Everything", "x": 16, "y": 8, "says": "The cheese is safe. The soup is soup."}
+            "post": {"title": "Royal Taster of Everything", "x": 16, "y": 8, "says": "The cheese is safe. The soup is soup."},
+            "leans": ["open"]
           }
         ]
       },
@@ -632,8 +718,8 @@
         "npc": "kid_pip",
         "lines": ["It's the goose. It bit me. I've got a witness. It bit the witness too.", "You've got a crown now. You can ban it."],
         "options": [
-          {"id": "ban", "label": "Ban the goose from the square", "line": "YES! I'll paint the sign myself! ...Can geese read?"},
-          {"id": "guard", "label": "Hire the goose as a guard", "line": "WHAT? ...Does it get a helmet? It gets a HELMET?"}
+          {"id": "ban", "label": "Ban the goose from the square", "line": "YES! I'll paint the sign myself! ...Can geese read?", "leans": ["stern"]},
+          {"id": "guard", "label": "Hire the goose as a guard", "line": "WHAT? ...Does it get a helmet? It gets a HELMET?", "leans": ["goose"]}
         ]
       },
       {
@@ -645,11 +731,12 @@
           "I don't want him gone. I want him elsewhere."
         ],
         "options": [
-          {"id": "noon", "label": "Have him sing at noon, by the fountain", "line": "At noon! He's never been awake at noon. ...Perfect."},
+          {"id": "noon", "label": "Have him sing at noon, by the fountain", "line": "At noon! He's never been awake at noon. ...Perfect.", "leans": ["stern"]},
           {
             "id": "lullaby",
             "label": "Lullabies only, after midnight",
-            "line": "Lullabies. (She tries to picture it.) He'll be asleep himself by the second verse."
+            "line": "Lullabies. (She tries to picture it.) He'll be asleep himself by the second verse.",
+            "leans": ["fair"]
           }
         ]
       },
@@ -658,11 +745,17 @@
         "npc": "villager_ana",
         "lines": ["Tomas's hen lays in my flowers. His hen, my flowers. He says the eggs are his. I say my flowers aren't a nest."],
         "options": [
-          {"id": "yours", "label": "The eggs in her flowers are hers", "line": "Ha! (She's counting already.) I'll bake him a cake. With his own eggs."},
+          {
+            "id": "yours",
+            "label": "The eggs in her flowers are hers",
+            "line": "Ha! (She's counting already.) I'll bake him a cake. With his own eggs.",
+            "leans": ["penny"]
+          },
           {
             "id": "gate",
             "label": "Open a gate between the two gardens",
-            "line": "A gate? We'd have to talk to each other. ...After forty years. What does one even say?"
+            "line": "A gate? We'd have to talk to each other. ...After forty years. What does one even say?",
+            "leans": ["fair"]
           }
         ]
       },
@@ -674,8 +767,120 @@
           "I've left the amount blank. And the word 'tax'. It upsets people."
         ],
         "options": [
-          {"id": "none", "label": "No tax", "line": "No tax. (He crosses out the whole page.) I've never enjoyed a form so much."},
-          {"id": "cheese", "label": "One cheese a year from everybody", "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it."}
+          {"id": "none", "label": "No tax", "line": "No tax. (He crosses out the whole page.) I've never enjoyed a form so much.", "leans": ["open"]},
+          {
+            "id": "cheese",
+            "label": "One cheese a year from everybody",
+            "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it.",
+            "leans": ["cheese", "penny"]
+          }
+        ]
+      },
+      {
+        "id": "wardrobe",
+        "npc": "shrine_keeper",
+        "lines": [
+          "People come up to the shrine to put down what weighs on them. Grudges. Debts. A marriage, once.",
+          "On Tuesday somebody put down a wardrobe."
+        ],
+        "options": [
+          {
+            "id": "stays",
+            "label": "What's put down stays down",
+            "line": "(She thinks it over.) Then I'll want a bigger broom. ...It has a drawer. I've never had a drawer.",
+            "leans": ["stern"]
+          },
+          {
+            "id": "home",
+            "label": "Whoever left it carries it home",
+            "line": "It took four men to bring it up. I heard them all the way. (She nearly smiles.) I'll leave a window open.",
+            "leans": ["fair"]
+          }
+        ]
+      },
+      {
+        "id": "cushion",
+        "npc": "shopkeeper",
+        "lines": [
+          "It's the cat, Majesty! It's asleep on my best cushion. Eleven gold, that cushion. Since OCTOBER.",
+          "I can't sell it with a cat on it. I've offered it to the cat. It looked at me."
+        ],
+        "options": [
+          {
+            "id": "debt",
+            "label": "The cat owes him eleven gold",
+            "line": "A debtor! At last! I'll draw up the papers. ...Where does a cat sign?",
+            "leans": ["penny"]
+          },
+          {
+            "id": "cat",
+            "label": "The cushion belongs to the cat",
+            "line": "(A hand on his heart, a hand on his purse.) By appointment to the cat. ...Can I put that on the door?",
+            "leans": ["open"]
+          }
+        ]
+      },
+      {
+        "id": "anvil",
+        "npc": "alchemist_vex",
+        "lines": [
+          "Every time Hilda strikes, child, my shelves jump. This morning a love potion fell in the trout barrel.",
+          "The trout are very happy. Nobody can look at them."
+        ],
+        "options": [
+          {
+            "id": "mattress",
+            "label": "A mattress under the anvil",
+            "line": "A mattress! (She looks at the door.) You'll be the one to tell her, child. I've a brew on.",
+            "leans": ["fair"]
+          },
+          {
+            "id": "strings",
+            "label": "Hang the bottles up on strings",
+            "line": "On strings? They'd ring every time she struck. (She thinks.) ...Oh. I should rather like that."
+          }
+        ]
+      },
+      {
+        "id": "mother",
+        "npc": "settler_serra",
+        "lines": [
+          "My mother's coming, Majesty. In my letters I may have moved into a palace.",
+          "It's a barn. I live over the hay. I said there was a gallery."
+        ],
+        "options": [
+          {
+            "id": "carpet",
+            "label": "Lend her the castle's carpet",
+            "line": "The red one? To a BARN? (She's nearly crying.) ...She'll wipe her feet before she steps on it.",
+            "leans": ["open"]
+          },
+          {
+            "id": "tea",
+            "label": "Have them both to tea at the castle",
+            "line": "To TEA? With you? She'll bring her own cup. She doesn't trust other people's cups.",
+            "leans": ["fair"]
+          }
+        ]
+      },
+      {
+        "id": "wishes",
+        "npc": "settler_mirelle",
+        "when": {"kind": "settler", "settlerId": "settler_mirelle"},
+        "lines": ["People throw coins in the fountain, Majesty. For wishes. Forty-one, as of last night.", "They just lie there. Wet. Doing NOTHING."],
+        "options": [
+          {
+            "id": "lend",
+            "label": "The bank may lend the wishes out",
+            "line": "At three per cent. (Her voice shakes.) They'll want drying first. I've brought pegs.",
+            "leans": ["penny"]
+          },
+          {
+            "id": "leave",
+            "label": "A wish stays where it's thrown",
+            "line": "Then I'll sit with them. (She has brought a chair.) Nobody should have to do nothing alone.",
+            "leans": ["fair"]
+          }
         ]
       }
     ]
@@ -692,7 +897,8 @@
         "post": "By the castle's door",
         "cost": 1500,
         "words": "They threw him in the cells for asking where the pay went. This time he counts it.",
-        "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing."
+        "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing.",
+        "leans": ["fair"]
       },
       {
         "id": "twins",
@@ -710,7 +916,8 @@
         "post": "At the well",
         "cost": 900,
         "words": "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back.",
-        "line": "Nan has taken the well. She brought her knitting."
+        "line": "Nan has taken the well. She brought her knitting.",
+        "leans": ["goose"]
       },
       {
         "id": "john",
@@ -751,7 +958,8 @@
         "cost": 9000,
         "pace": 1.25,
         "words": "Cobbles from your gate to the last milestone. Everyone walks a quarter faster on them.",
-        "line": "The first stone is laid. The mayor made it a speech."
+        "line": "The first stone is laid. The mayor made it a speech.",
+        "leans": ["open"]
       },
       {
         "id": "great_market",
@@ -760,7 +968,8 @@
         "cost": 6000,
         "every": 3,
         "words": "The visiting stalls come back every third day, not every seventh. Bram has offered to watch the cheese.",
-        "line": "The merchants have signed. Barker Jory is resting his voice."
+        "line": "The merchants have signed. Barker Jory is resting his voice.",
+        "leans": ["cheese"]
       },
       {
         "id": "royal_walls",
@@ -769,7 +978,101 @@
         "cost": 4000,
         "watch": 20,
         "words": "Your crown in gold on red cloth, all round the walls. The night's round is prouder of its work: 20 gold more from each guard.",
-        "line": "The banners are up. One of the crowns was sewn on upside down. Nobody dares say which."
+        "line": "The banners are up. One of the crowns was sewn on upside down. Nobody dares say which.",
+        "leans": ["stern"]
+      },
+      {
+        "id": "muster_yard",
+        "name": "The Muster Yard",
+        "where": "By the kitchen garden",
+        "cost": 5000,
+        "words": "Forty recruits, nine helmets. They take turns. The lawn by the kitchen garden is theirs by day, and the cabbages have been told.",
+        "line": "The call went out at noon. By one there was a queue. By three it was a straight one.",
+        "leans": ["stern"]
+      },
+      {
+        "id": "royal_gardens",
+        "name": "The Royal Gardens",
+        "where": "On the lawn by the square",
+        "cost": 7000,
+        "words": "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn.",
+        "line": "The hedges are cut. The one by the way in is an eagle. The gardener was very firm about that.",
+        "leans": ["open"]
+      }
+    ]
+  },
+  "regard": {
+    "about": "How people greet whoever the village has given a name to (Regard, features/regard), a word over their head now and then as the hero goes by: `ranked`, one a rank before the crown; `crowned`, by the hour, and once people have a name for them; `own`, what only that one would say, one day in three.",
+    "ranked": ["Hello, neighbour.", "Regards to the mayor.", "Is the council sitting?", "All well, boss?"],
+    "crowned": {"morning": "Good morning, Majesty.", "day": "Majesty.", "evening": "Good evening, Majesty.", "wished": "Long live %s!"},
+    "own": {
+      "elder": "Hello, courier.",
+      "shrine_keeper": "Quiet day, Majesty. Keep it so.",
+      "villager_ana": "Stay on the roads, Majesty.",
+      "villager_bram": "It isn't cheese, Majesty.",
+      "shopkeeper": "For you, Majesty, the usual price!",
+      "smith": "Don't dent it, Majesty.",
+      "alchemist_vex": "Hello, child. ...Majesty.",
+      "innkeeper": "Have you eaten, Majesty?",
+      "mayor": "I've a form for that bow.",
+      "settler_mira": "I'd take that hem up, Majesty.",
+      "settler_tomas": "That's as low as I go.",
+      "settler_loras": "Nothing rhymes with Majesty.",
+      "kid_pip": "Your crown's crooked!",
+      "kid_nell": "Still the crown. I checked.",
+      "guard_nan": "Stand up straight, Majesty.",
+      "guard_john": "Gate's still here, Majesty."
+    }
+  },
+  "epithets": {
+    "about": "The name people give the crown for what it decides (Epithet): an answer of the court, a guard signed for or a great work may lean to a trait (`leans`), and the strongest of `names`, once `from` decisions lean to it, is what they call them: `king` or `queen`, two names in English for French to agree. The first villager they have a word with says so: their `own` line for that name, or for any, else the name's `line`.",
+    "from": 2,
+    "own": {
+      "elder": "They call you %s now. I'll stay with \"courier\", if it's all the same to you.",
+      "kid_pip": "Everybody calls you %s now. Can I have a name too? A long one."
+    },
+    "names": [
+      {
+        "id": "fair",
+        "king": "the Fair",
+        "queen": "the Just",
+        "line": "They call you %s now. Both sides agreed on it. That never happens.",
+        "own": {"settler_tomas": "In my day we called them \"you up there\". You, they call %s."}
+      },
+      {
+        "id": "open",
+        "king": "the Open-Handed",
+        "queen": "the Generous",
+        "line": "They call you %s now. We'd have had it carved, but you'd have paid for it.",
+        "own": {"shopkeeper": "They call you %s now. It's lovely. It's terrible for trade, but it's lovely."}
+      },
+      {
+        "id": "cheese",
+        "king": "the Friend of Cheese",
+        "queen": "the Cheese's Friend",
+        "line": "They call you %s now. The other foods are getting worried.",
+        "own": {"villager_bram": "They call you %s now. I may have started it. I'm not even sorry."}
+      },
+      {
+        "id": "goose",
+        "king": "the Friend of the Goose",
+        "queen": "the Goose's Friend",
+        "line": "They call you %s now. The goose walks about as if it had won something.",
+        "own": {"kid_pip": "Everybody calls you %s now. The goose has been UNBEARABLE."}
+      },
+      {
+        "id": "penny",
+        "king": "the Penny-Pincher",
+        "queen": "the Coin-Counter",
+        "line": "They call you %s now. It's meant kindly, and it cost nothing. We thought you'd like that.",
+        "own": {"shopkeeper": "They call you %s now. I've never been so proud of a customer."}
+      },
+      {
+        "id": "stern",
+        "king": "the Stern",
+        "queen": "the Strict",
+        "line": "They call you %s now. Quietly. We all stand up straight to say it.",
+        "own": {"kid_nell": "They call you %s now. I checked. Only behind your back, and very politely."}
       }
     ]
   },

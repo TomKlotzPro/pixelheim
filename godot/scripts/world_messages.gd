@@ -561,12 +561,12 @@ func update() -> void:
 	var back := not log_box.visible and Screen.holds() == 0
 	log_box.visible = Screen.holds() == 0
 	message_box.visible = log_box.visible
-	# A hint up behind the screen says its words again, as they are now
+	# A hint up behind the screen whose words have changed says them again
 	# (PIX-638: Ignite moved to key 1 on the Skills page, its hint still
 	# said 2).
 	if back:
 		for entry: Dictionary in _log.showing.duplicate():
-			if entry.has("words"):
+			if entry.has("words") and (entry["words"] as Callable).call() != entry["text"]:
 				_say(entry)
 	_drop_past()
 	_hold_hint_for_card()
@@ -717,10 +717,16 @@ func _hold_hint_for_card() -> void:
 
 
 ## The log's lines showing, or just those given, go back to the head of the
-## queue, to show again in full once the plate or the card is done.
+## queue, to show again in full once the plate or the card is done. One up for
+## half its reading time has been read, and goes (but a hint, PIX-433): Wenna's
+## rope was handed over anew after each talk in Saltmere, and in the Sea Cave.
 func _step_aside(entries := _log.showing.duplicate()) -> void:
 	for entry: Dictionary in entries:
 		var chip: Node = entry.get("chip")
+		if is_instance_valid(chip) and not entry.has("hint") \
+				and (chip.get_meta("fade") as Tween).get_total_elapsed_time() >= UiStyle.reading_seconds(entry["text"]) / 2.0:
+			_drop(entry)
+			continue
 		entry.erase("chip")
 		if is_instance_valid(chip):
 			chip.queue_free()

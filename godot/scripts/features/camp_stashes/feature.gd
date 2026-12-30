@@ -21,17 +21,24 @@ func every_second(world: World) -> void:
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
-	if CampStashes.shut_at(world.view, cell).is_empty():
-		return null
-	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE)
+	var at := _at_hand(world, cell)
+	return null if at == Things.NOWHERE else Prompt.pixels(Rect2i(at, Vector2i.ONE))
 
 
 func interact(world: World, cell: Vector2i) -> bool:
-	var stash := CampStashes.shut_at(world.view, cell)
-	if stash.is_empty():
+	var at := _at_hand(world, cell)
+	if at == Things.NOWHERE:
 		return false
-	world.interaction.things.open_chest(stash)
+	if at != cell:
+		world.player.turn(Vector2(at - world.player_cell))
+	world.interaction.things.open_chest(CampStashes.shut_at(world.view, at))
 	return true
+
+
+## The shut stash on the faced `cell`, or on any other side of the hero.
+func _at_hand(world: World, cell: Vector2i) -> Vector2i:
+	var shut := func(at: Vector2i) -> bool: return not CampStashes.shut_at(world.view, at).is_empty()
+	return cell if shut.call(cell) else world.interaction.things.near(shut)
 
 
 ## `stash` (after clear): the hero beside the first stash out on the map,

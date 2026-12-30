@@ -241,11 +241,12 @@ static func plan(map_id: String, open := false) -> Dictionary:
 ## The packs at home on `map` as it stands (PIX-646): on the bottom floor
 ## with its lower stair open, laid clear of where a hero comes up from the
 ## deep as of every other way in; while the Hollow King keeps the hoard, his
-## guards wait at his feet. Every other map's are the Bestiary's.
+## guards wait at his feet. Every other map's are the Bestiary's, those the
+## crown has moved on where they went (Realm).
 static func spawns_by(map: MapData) -> Array:
 	var lower := lower_of(map.id)
 	if lower.is_empty() or not map.portals.has(_cell(lower["under"])):
-		return Bestiary.spawns_on(map.id)
+		return Bestiary.spawns_on(map.id).map(func(spawn: Dictionary) -> Dictionary: return Realm.housed(spawn, GameState.settlement))
 	return plan(map.id, true)["spawns"]
 
 

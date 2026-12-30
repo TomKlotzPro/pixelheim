@@ -4,6 +4,26 @@ extends HarnessFields
 ## their houses, their folk and what is laid out on their streets.
 
 
+func field_colours() -> String:
+	if world.map == null or world.view == null:
+		return ""
+	var laid := Realm.dressing(world.map.id, GameState.settlement).map(func(piece: Dictionary) -> String: return "%s@%d,%d" % [piece["art"], piece["cell"].x, piece["cell"].y])
+	return ".".join(world.view.hamlet.get("pieces", []).filter(func(piece: Dictionary) -> bool: return piece.has("art") and piece.has("cell")).map(func(piece: Dictionary) -> String: return "%s@%d,%d" % [piece["art"], piece["cell"].x, piece["cell"].y]).filter(func(piece: String) -> bool: return piece in laid))
+
+
+## The country, what is said on its tour, and what its ruler is called.
+func field_country() -> String:
+	var born := Realm.country(GameState.settlement)
+	if not flags.has("country") and born.is_empty():
+		return ""
+	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
+	var clock := DayNight.clock(GameState.world.steps)
+	return "%s; %s; %s; %02d:%02d" % [
+		"%s:%s" % [born["name"], Realm.flag(GameState.settlement)] if not born.is_empty() else "none",
+		"over" if tours.is_empty() else "%s%s" % [tours[0].caption.text, " " + tours[0].lit() if tours[0].lit() != "" else ""],
+		Standing.called(GameState.progression.story_seen, GameState.settlement), clock.x, clock.y]
+
+
 func field_crowd() -> String:
 	if world.map == null or world.map.id != "town":
 		return ""
@@ -33,7 +53,16 @@ func field_crowned() -> String:
 	if not tours.is_empty():
 		said = "%s%s" % [tours[0].caption.text, " " + tours[0].lit() if tours[0].lit() != "" else ""]
 	var on := GameState.pack.is_equipped(GameState.pack.gear.filter(func(piece: Dictionary) -> bool: return piece["itemId"] == Town.crowning()["item"]).map(func(piece: Dictionary) -> String: return piece["uid"]).reduce(func(_first: String, last: String) -> String: return last, ""))
-	return "%s; %s; %s" % [said, Standing.called(GameState.progression.story_seen), "worn" if on else "not yet"]
+	return "%s; %s; %s" % [said, Standing.called(GameState.progression.story_seen, GameState.settlement), "worn" if on else "not yet"]
+
+
+## What the crown's decisions lean to (Epithet), then what people call it.
+func field_epithet() -> String:
+	var leaning := Epithet.leans(GameState.progression.story_seen, GameState.settlement.projects)
+	if leaning.is_empty():
+		return ""
+	var name_worn := Epithet.called(GameState)
+	return "%s; %s" % [" ".join(leaning.keys().map(func(id: String) -> String: return "%s%d" % [id, leaning[id]])), name_worn if name_worn != "" else "none"]
 
 
 ## On a held place (Hamlet.HELD): who holds it, its houses, the banners

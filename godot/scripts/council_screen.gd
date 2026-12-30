@@ -2,8 +2,9 @@ class_name CouncilScreen
 extends LedgerScreen
 ## areas: town rooms +town_house*
 ## The council table in the castle's hall, for whoever wears the crown: the
-## guard to sign for (Guard), who each is and the post they take, and the
-## great works to order (Royal).
+## promises still owed to the places of the realm (Realm), the guard to sign
+## for (Guard), who each is and the post they take, the great works to order
+## (Royal), and once there is a country its flag (Country).
 
 
 func _title() -> String:
@@ -19,7 +20,7 @@ func _view() -> String:
 
 
 func _verb() -> String:
-	return "" if resting or rows[selected].get("done", false) else Text.t("sign")
+	return "" if resting or rows[selected].get("done", false) else String(rows[selected].get("verb", Text.t("sign")))
 
 
 func _info() -> String:
@@ -68,6 +69,17 @@ static func _head(sprite: String) -> Texture2D:
 
 func _rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	for place: Dictionary in Realm.joined(GameState.settlement).filter(func(entry: Dictionary) -> bool: return Realm.owed(entry["id"], GameState.settlement)):
+		var asked: Dictionary = place["promise"]
+		out.append({
+			"verb": Text.t("keep it"), "picture": picture_of(asked["piece"]["art"]), "label": Text.t("Your word to %s") % Text.mid(place["name"]),
+			"cost": {"gold": asked["cost"]}, "enabled": GameState.pack.gold >= int(asked["cost"]), "why": Text.t("Not enough gold."), "line": asked["where"], "words": asked["words"],
+			"action": func() -> String:
+				Sound.play("fund")
+				# Its row goes with it: the next one waits to be chosen.
+				resting = true
+				return Realm.keep(place["id"], GameState),
+		})
 	for hire: Dictionary in Town.guard()["hires"]:
 		var id: String = hire["id"]
 		var serves := GameState.has_seen(Guard.key(id))
@@ -94,4 +106,24 @@ func _rows() -> Array[Dictionary]:
 					Sound.play("fund")
 				return line,
 		})
+	if not Realm.country(GameState.settlement).is_empty():
+		var flag: Dictionary = Realm.birth()["row"]
+		out.append({"icon": _cloth(), "label": flag["name"], "note": "", "verb": Text.t("change"), "enabled": true, "line": flag["where"], "words": flag["words"], "action": _change_flag})
 	return out
+
+
+## The middle of the flag's cloth, for its row.
+static func _cloth() -> Texture2D:
+	var whole := WorldArt.texture("things", "standard_crown")
+	var cut := AtlasTexture.new()
+	cut.atlas = whole.atlas
+	cut.region = Rect2(whole.region.position + Vector2(4, 13), Vector2(16, 16))
+	return cut
+
+
+## The table left for the standard beside it, and its two questions.
+func _change_flag() -> String:
+	var world := get_parent() as World
+	close()
+	world.stage.change_flag()
+	return ""

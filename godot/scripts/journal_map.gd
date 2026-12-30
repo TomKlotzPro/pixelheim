@@ -131,7 +131,7 @@ func fill_slip() -> void:
 	now_count = null
 	var progression := GameState.progression
 	var items := GameState.pack.items
-	var lead := Bearing.active(progression, GameState.settlement, items, GameState.world.discovered, GameState.post)
+	var lead := Bearing.active(progression, GameState.settlement, items, GameState.world.discovered, GameState.post, CrownDay.lead(GameState))
 	if lead.is_empty():
 		_write_slip(Text.t("The story is told"), "", MainQuest.hint(progression, GameState.settlement), "", "", false)
 		return

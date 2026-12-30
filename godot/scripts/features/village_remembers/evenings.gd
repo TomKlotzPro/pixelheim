@@ -28,8 +28,9 @@ static func goes(npc: Dictionary, progression: ProgressionState, settlement: Set
 	var evening: Dictionary = npc.get("evening", {})
 	if evening.is_empty() or progression.prologue != Prologue.DONE or progression.bells != Bells.NONE:
 		return false
-	# A festival's evening is spent on the square, with everyone.
-	if day * DayNight.DAY_CYCLE_STEPS + FALLEN < int(settlement.festival.get("until", 0)):
+	# A festival's evening is spent on the square, with everyone; but a camp of
+	# the crown's is kept all the same.
+	if not npc.has("camp") and day * DayNight.DAY_CYCLE_STEPS + FALLEN < int(settlement.festival.get("until", 0)):
 		return false
 	if evening.has("needs") and evening["needs"] not in Town.done_projects(settlement):
 		return false
@@ -62,10 +63,11 @@ static func guests(map_id: String, living: Array, progression: ProgressionState,
 		return npc.get("evening", {}).get("mapId", "town") == map_id and goes(npc, progression, settlement, day)).map(func(npc: Dictionary) -> Dictionary: return moved(npc).merged({"guest": true}))
 
 
-## The cell `npc`, who lives in town, spends the evening on there, or
-## Npc.NOWHERE: not out, or out in a room.
-static func town_cell(npc: Dictionary, progression: ProgressionState, settlement: SettlementState, steps: float) -> Vector2i:
-	if npc.get("evening", {}).get("mapId", "") != "town" or not out(npc, progression, settlement, steps):
+## The cell `npc`, who lives on map `map_id` (the town, a camp the crown
+## keeps), spends the evening on there, or Npc.NOWHERE: not out, or out in a
+## room.
+static func cell_on(map_id: String, npc: Dictionary, progression: ProgressionState, settlement: SettlementState, steps: float) -> Vector2i:
+	if npc.get("evening", {}).get("mapId", "") != map_id or not out(npc, progression, settlement, steps):
 		return Npc.NOWHERE
 	return Vector2i(int(npc["evening"]["x"]), int(npc["evening"]["y"]))
 

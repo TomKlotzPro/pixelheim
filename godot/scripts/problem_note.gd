@@ -2,11 +2,10 @@ class_name ProblemNote
 extends Logger
 ## areas: screen save
 ## What a player hands over when something went wrong: a note the pause menu
-## puts on the clipboard, to paste wherever they talk to whoever gave them the
-## game (the game itself sends nothing). It leaves the first line to them, says
-## the version, the place, the machine and the last errors the engine told, and
-## ends on the hero's save code: the whole of it pasted in Saves brings that
-## very moment back (SaveCodec.pasted).
+## sends or puts on the clipboard (ReportScreen). It begins with what they
+## said, tells the version, the place, the machine and the last errors the
+## engine told, and ends on the hero's save code: the whole of it pasted in
+## Saves brings that very moment back (SaveCodec.pasted).
 
 ## How many errors it remembers, each once, and how much of each (characters).
 const KEPT := 5
@@ -16,11 +15,11 @@ static var _heard := PackedStringArray()
 static var _guard := Mutex.new()
 
 
-static func text() -> String:
+static func text(said := "") -> String:
 	var at := GameState.world
 	var size := DisplayServer.window_get_size()
 	var lines := PackedStringArray([
-		Text.t("What happened:"),
+		said,
 		"",
 		" ".join(["Pixelheim", SaveCodec.game_version(), at.map_id, at.cell]),
 		" ".join([machine(), RenderingServer.get_video_adapter_name(), size, int(Engine.get_frames_per_second()), "fps"]),

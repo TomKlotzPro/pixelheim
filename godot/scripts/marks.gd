@@ -11,9 +11,9 @@ class_name Marks
 ##   out of the fire, red round a white heat (blue and cold when it takes
 ##   fright and runs).
 ## - The arrow at the view's edge toward where the hero is headed (Hud): a
-##   compass needle, one side lit, a bead at its heel; gold for the main
-##   story, cream for anything else followed, drawn for each of eight ways so
-##   its pixels stay square.
+##   compass needle, one side lit; gold for the main story, cream for
+##   anything else followed, drawn for each of its ways so its pixels stay
+##   square as it turns.
 ## - The quill by the clock (SkyClock.Quill, PIX-302 step 4): a cream feather
 ##   that writes a line as the game saves a moment.
 ## Told apart by their shapes and colours; each is ringed in the night, lit
@@ -83,43 +83,16 @@ const BURST_TONES := {
 	"danger": {"o": UiStyle.NIGHT, "L": Color("f0805a"), "R": Color("d8433f"), "S": UiStyle.LAMP, "i": UiStyle.KEY_LIGHT},
 	"fright": {"o": Juice.SWEAT_RIM, "L": Color("d6eeff"), "R": Juice.SWEAT, "S": Juice.FRIGHT_INK, "i": Color("f4fbff")},
 }
-## The arrow's shape pointing right and down-right (# is the arrow); the
-## other six ways are these turned by quarter turns, which keep every pixel
-## square.
-const ARROW_RIGHT := [
-	"...............",
-	"...............",
-	"...............",
-	"...##..........",
-	"...####........",
-	"....######.....",
-	".#...#######...",
-	"###..#########.",
-	".#...#######...",
-	"....######.....",
-	"...####........",
-	"...##..........",
-	"...............",
-	"...............",
-	"...............",
-]
-const ARROW_DOWN_RIGHT := [
-	"...............",
-	".......#.......",
-	"...#...#.......",
-	"..###..##......",
-	"...#...##......",
-	"......####.....",
-	".....#####.....",
-	".##########....",
-	"...########....",
-	".....######....",
-	".......#####...",
-	"..........###..",
-	"...........##..",
-	"...............",
-	"...............",
-]
+## The arrow is drawn for each of so many ways, so that it turns smoothly and
+## its pixels stay square (eight of them jumped as the hero walked).
+const ARROW_WAYS := 64
+## Its picture's side, and its shape along its way from the middle, in art
+## pixels: how far its point is, its two barbs behind and how wide of its line,
+## and the notch between them.
+const ARROW_SIDE := 23
+const ARROW_POINT := 11.0
+const ARROW_BARB := Vector2(-7.0, 7.0)
+const ARROW_NOTCH := -2.8
 ## The arrow's inks: L the lit edge, F the lit half, S the shaded half, D
 ## the shaded edge; gold for the main story, cream for anything else.
 const ARROW_TONES := {
@@ -154,7 +127,7 @@ const QUILL_INKS := {
 	"b": UiStyle.BRASS, "d": UiStyle.BRASS_DARK,
 }
 ## Where the light comes from: above, a little from the left (no way of the
-## eight lies along it, so one half of the arrow is always the lit one).
+## arrow's lies along it, so one half of it is always the lit one).
 const LIGHT := Vector2(-0.45, -0.89)
 ## The arrow's shadow on the ground under it, a pixel down and right.
 const SHADOW := Color(0.11, 0.07, 0.04, 0.45)
@@ -180,9 +153,9 @@ static func alert(tone := "danger") -> Texture2D:
 	return _drawn[key]
 
 
-## The arrow pointing `way` (0 right, then clockwise by eighths: 1
-## down-right, 2 down...), gold for the main story, at the UI's scale. Its
-## middle (ARROW_MIDDLE of it) is where it stands.
+## The arrow pointing `way` (0 right, then clockwise by ARROW_WAYS), gold for
+## the main story, at the UI's scale. Its middle (arrow_middle) is where it
+## stands.
 static func arrow(way: int, main: bool) -> Texture2D:
 	var key := "arrow:%d:%s" % [way, main]
 	if not _drawn.has(key):
@@ -204,32 +177,20 @@ static func quill() -> Texture2D:
 ## Where the arrow's own middle is in its picture, at the UI's scale: past
 ## the dark line, the shadow left out.
 static func arrow_middle() -> Vector2:
-	return (Vector2.ONE + Vector2(ARROW_RIGHT[0].length(), ARROW_RIGHT.size()) / 2.0) * UiStyle.UI_SCALE
+	return (Vector2.ONE + Vector2.ONE * ARROW_SIDE / 2.0) * UiStyle.UI_SCALE
 
 
-## The way of the eight nearest `heading`.
+## The way of the ARROW_WAYS nearest `heading`.
 static func way_of(heading: Vector2) -> int:
-	return posmod(roundi(heading.angle() / (PI / 4.0)), 8)
+	return posmod(roundi(heading.angle() * ARROW_WAYS / TAU), ARROW_WAYS)
 
 
-## The arrow's shape for `way`, as rows of # and .: the right or down-right
-## one turned a quarter at a time.
-static func arrow_shape(way: int) -> Array:
-	var shape: Array = ARROW_RIGHT if way % 2 == 0 else ARROW_DOWN_RIGHT
-	for turn in way / 2:
-		shape = _quarter(shape)
-	return shape
-
-
-## `rows` turned a quarter clockwise.
-static func _quarter(rows: Array) -> Array:
-	var out := []
-	for x in String(rows[0]).length():
-		var line := ""
-		for y in range(rows.size() - 1, -1, -1):
-			line += String(rows[y])[x]
-		out.append(line)
-	return out
+## Whether the arrow pointing along `heading` covers `at`, from its middle.
+static func in_arrow(at: Vector2, heading: Vector2) -> bool:
+	var along := at.dot(heading)
+	var wide := absf(at.dot(heading.orthogonal()))
+	return along <= ARROW_POINT and wide <= ARROW_BARB.y * (ARROW_POINT - along) / (ARROW_POINT - ARROW_BARB.x) \
+		and along >= ARROW_NOTCH - wide * (ARROW_NOTCH - ARROW_BARB.x) / ARROW_BARB.y
 
 
 ## The arrow for `way` at 1x: its shape ringed in the night, the half facing
@@ -237,17 +198,15 @@ static func _quarter(rows: Array) -> Array:
 ## lit half's top and left, dark along the shaded half's bottom and right),
 ## and its shadow a pixel down and right.
 static func arrow_art(way: int, main: bool) -> Image:
-	var shape := arrow_shape(way)
 	var inks: Dictionary = ARROW_TONES["gold" if main else "cream"]
-	var size := Vector2i(String(shape[0]).length(), shape.size())
+	var size := Vector2i.ONE * ARROW_SIDE
 	var art := Image.create(size.x + 3, size.y + 3, false, Image.FORMAT_RGBA8)
 	art.fill(Color(0, 0, 0, 0))
 	var middle := (Vector2(size) - Vector2.ONE) / 2.0
-	var heading := Vector2.RIGHT.rotated(way * PI / 4.0)
+	var heading := Vector2.RIGHT.rotated(way * TAU / ARROW_WAYS)
 	var across := heading.orthogonal()
 	var lit_side := signf(across.dot(LIGHT))
-	var at := func(x: int, y: int) -> bool:
-		return x >= 0 and y >= 0 and x < size.x and y < size.y and String(shape[y])[x] == "#"
+	var at := func(x: int, y: int) -> bool: return in_arrow(Vector2(x, y) - middle, heading)
 	for y in range(-1, size.y + 1):
 		for x in range(-1, size.x + 1):
 			var cell := Vector2i(x + 1, y + 1)

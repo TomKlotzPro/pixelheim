@@ -9,8 +9,8 @@ extends MapLayer
 
 ## Chimney smoke (PIX-313, PIX-523): how far it may lean either side of its
 ## chimney's mouth (a gale leans it furthest), in pixels. A cottage's, a forge's
-## and a camp's fire's (thin, PIX-554), and off the ash of a burnt one (white:
-## it is wet), beside a burning house's (shaders/fire_smoke.gdshader): how big
+## and a camp's fire's (thin, PIX-554), off the ash of a burnt one (white: it
+## is wet) and off a bath, beside a burning house's (shaders/fire_smoke.gdshader): how big
 ## its puffs and its lean, how dark (under 0, how pale), and how high it climbs
 ## (pixels).
 const SMOKE_LEFT := 12
@@ -22,6 +22,7 @@ const SMOKE := {
 	"forge": {"swell": 1.05, "soot": 1.0, "climb": 60},
 	"camp": {"swell": 0.4, "soot": 0.0, "climb": 36},
 	"ruin": {"swell": 0.7, "soot": -0.5, "climb": 72},
+	"steam": {"swell": 0.6, "soot": -0.6, "climb": 24},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
 ## and its warmth pooled on the ground about its foot (from its cell's top
@@ -68,7 +69,7 @@ static func plan_houses(view: MapView) -> void:
 	view.homes = HouseArt.plan(view.data.id, view.data.grid)
 	view.frames = HouseArt.frames(view.data.grid, GameState.town_tier()) if view.data.id == "town" else ([] as Array[Dictionary])
 	HouseArt.block(view.data.grid, view.homes)
-	view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)), view.data.id == "town" and Royal.stands(Royal.WALLS, GameState.settlement)) if Rampart.STONE.has(view.data.id) else {}
+	view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)), Realm.on_walls(GameState.settlement) if view.data.id == "town" else "") if Rampart.STONE.has(view.data.id) else {}
 
 
 ## The town as its own map plans it now, as far as it is seen from its road
@@ -90,12 +91,16 @@ static func _plan_hamlet(view: MapView) -> void:
 	# Pixelheim's yards and square by its age, laid as a settlement's dressing
 	# is, with the townsfolk's wishes built.
 	var day := Gathering.day_of(GameState.world.steps)
-	var yards := Yards.plan(view.data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(view.data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if view.data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))
+	# What the crown has set down in a place of its realm.
+	yards.append_array(Realm.dressing(view.data.id, GameState.settlement))
 	# The farmland round its walls on the Reach, laid the same way.
 	yards.append_array(Farmland.plan(view.data, GameState.town_tier()))
+	# What the crown set down at the camps it keeps.
+	yards.append_array(Realm.laid(view.data.id, GameState.settlement))
 	if Hamlet.look_of(view.data.id) == "" and yards.is_empty():
 		return
 	var kept := Hamlet.kept_on(view.data, view.patch_decks)
@@ -224,6 +229,8 @@ static func _decor_hamlet(view: MapView) -> void:
 						block(view, taken)
 					continue
 				var root := _stand_thing(view, art, cell, piece.get("shift", Vector2i.ZERO)) if HamletArt.ours(art) else _stand_piece(view, piece)
+				if HamletArt.goes_on(art):
+					(root.get_child(0) as Sprite2D).material = Rampart.goes_on()
 				if art == "lamp_post":
 					PropsLayer.lamp_shadow(view, cell, HamletArt.size(art).y)
 				if piece["kind"] == "stand":
@@ -233,6 +240,10 @@ static func _decor_hamlet(view: MapView) -> void:
 						_add_shine(view, root, cell, art)
 					if piece.get("candle", false):
 						PropsLayer.burn(view, root, root.get_child(0), art)
+					if piece.has("smokes"):
+						# Out of its pipe, or off its water: where its picture says.
+						for mouth: Array in WorldArt.about("things", art)["mouths"]:
+							add_smoke_thread(view, Vector2(cell * TILE) + HamletArt.corner(art) + Vector2(mouth[0], mouth[1]), piece["smokes"])
 					if piece.has("fire"):
 						var at: Vector2 = Vector2(cell * TILE) + piece["fire"] - root.position
 						CampsLayer.add_fire(view, root, cell, at, Rect2(at - Vector2(4, 2), Vector2(9, 3)))

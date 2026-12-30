@@ -13,6 +13,12 @@ const ROAD := "royal_road"
 const MARKET := "great_market"
 ## The crown's banners round the walls (Rampart); the night's round finds more.
 const WALLS := "royal_walls"
+## The recruits' yard on the south meadow (Yards.WORKS), and three of them at
+## their drill there by day (npcs.json).
+const YARD := "muster_yard"
+## A garden on the lawn by the square (Yards.GARDENS, features/gardens), and an
+## hour on its bench a day (Upkeep.rest_in_gardens).
+const GARDENS := "royal_gardens"
 
 
 static func work(id: String) -> Dictionary:
@@ -22,8 +28,9 @@ static func work(id: String) -> Dictionary:
 	return {}
 
 
+## A country's flag is on the walls, ordered or not (Country).
 static func stands(id: String, settlement: SettlementState) -> bool:
-	return id in settlement.projects
+	return id in settlement.projects or (id == WALLS and not Realm.country(settlement).is_empty())
 
 
 ## What keeps the crown from ordering `entry`, "" for nothing.
@@ -39,7 +46,9 @@ static func order(id: String, state: GameStateScript) -> String:
 	if entry.is_empty() or blocker(entry, state) != "":
 		return ""
 	state.pack.gold -= int(entry["cost"])
-	state.settlement.projects.append(id)
+	# With the ages' projects, as Holdings.fund_work: a save from before them
+	# keeps none, and one work alone would unbuild the village.
+	state.settlement.projects.assign(Town.done_projects(state.settlement) + [id])
 	state.last_deed = {"kind": "royal", "of": id}
 	state.pack_changed()
 	state.save_now()

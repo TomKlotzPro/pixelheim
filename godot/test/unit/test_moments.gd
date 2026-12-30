@@ -59,6 +59,11 @@ func test_one_box_of_words_at_a_time() -> void:
 	messages.message_fade.custom_step(30.0)
 	assert_eq(chips.call(), ["A wolf howls."], "back once the plate has gone, in full")
 	assert_eq(messages.logged, 1, "counted once")
+	# Read by the time the next plate comes: gone, not said again after it.
+	(messages.log_box.get_child(-1).get_meta("fade") as Tween).custom_step(UiStyle.reading_seconds("A wolf howls.") / 2.0)
+	messages.flash("The gate is still barred.")
+	messages.message_fade.custom_step(30.0)
+	assert_eq(chips.call(), ["Greymaw has seen you."], "the next line's turn")
 
 
 ## The plate is its words' own size from its first frame: a long line after a

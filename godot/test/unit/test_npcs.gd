@@ -15,7 +15,7 @@ func test_town_folk_follow_the_town_tier() -> void:
 		[
 			"elder", "shrine_keeper", "villager_ana", "villager_bram", "settler_mira", "settler_tomas",
 			"settler_serra", "settler_fenn", "town_cat", "town_dog", "kid_pip", "kid_nell",
-			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick",
+			"guard_odd", "guard_even", "guard_nan", "guard_john", "guard_wick", "recruit_spear", "recruit_shield", "recruit_bow",
 		]
 	)
 
@@ -210,7 +210,7 @@ func test_brin_answers_the_lighthouse() -> void:
 		var met := Npcs.beat_met.bind(progression, settlement, post)
 		return Npcs.on_map("saltmere", 1, [], null, true, false, met).filter(func(npc: Dictionary) -> bool: return npc["id"] == "saltmere_brin")[0]["lines"]
 	var own: Array = Npcs.by_id("saltmere_brin", [])["lines"]
-	var said: Array = Npcs.by_id("saltmere_brin", [])["linesWhen"]
+	var said: Array = Npcs.by_id("saltmere_brin", [])["linesWhen"].filter(func(entry: Dictionary) -> bool: return entry["when"]["kind"] == "hub")
 	assert_eq(brin.call(), own, "the lighthouse dark: what he always said")
 	Routes.tally(post, "saltmere", "bram", int(Hubs.marks()[0]))
 	assert_eq(brin.call(), said[1]["lines"], "mended: only a tower")
@@ -234,9 +234,12 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 				"delivered", "questDone":
 					assert_false(Quests.by_id(String(when["questId"])).is_empty(), "%s: %s" % [npc["id"], when["questId"]])
 				"project":
-					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]), "%s: a waystation" % npc["id"])
+					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]) or not Royal.work(String(when["projectId"])).is_empty(), "%s: a waystation, or a work of the crown's" % npc["id"])
 				"seen":
-					assert_has([Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, or Bram home from his chapter" % npc["id"])
+					var hired: Array = Town.guard()["hires"].map(func(hire: Dictionary) -> String: return Guard.key(hire["id"]))
+					assert_has(hired + [Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, Bram home from his chapter, or one of the guard hired" % npc["id"])
+				"joined", "kept", "owed":
+					assert_eq(Realm.place(String(when["placeId"])).get("mapId", ""), npc["mapId"], "%s: their own place, the crown's" % npc["id"])
 				"chosen":
 					pass
 				_:
@@ -356,9 +359,15 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"wish":
 					# A townsfolk's wish standing (PIX-642).
 					assert_true(of == "" or Town.work(of).has("wish"), where)
+				"joined":
+					# A place that is the crown's now (Realm).
+					assert_false(Realm.place(of).is_empty(), where)
 				"court":
 					# What the crown decided (Court).
 					assert_true(Court.answers().has("court:" + of), where)
+				"country":
+					# The country born (Country): any name, or one by its id.
+					assert_true(of == "" or Realm.birth()["names"].any(func(one: Dictionary) -> bool: return one["id"] == of), where)
 				"guard":
 					# Whom the crown signed for (Guard).
 					assert_false(Guard.one(of).is_empty(), where)
@@ -371,6 +380,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"joined":
 					# A place that joined the realm (Realm).
 					assert_true(of == "" or not Realm.place(of).is_empty(), where)
+				"royal":
+					# A work of the crown's, ordered (Royal).
+					assert_false(Royal.work(of).is_empty(), where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]

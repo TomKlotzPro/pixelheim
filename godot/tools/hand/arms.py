@@ -154,14 +154,20 @@ def on_back(kind, p):
     f, y = p['facing'], min(p['top'] - 26, 1)  # crouched, its foot keeps out of the ground
     x = p['lean']
     if kind == 'wand':  # its star over their shoulder, where a mage is told by it
-        return {'side': ((14 + x, 27 + y), 112), 'front': ((17 + x, 24 + y), 122), 'back': ((29 + x, 24 + y), 58)}[f]
+        return {'side': ((14 + x, 27 + y), 112), 'front': ((17 + x, 24 + y), 122), 'back': ((29 + x, 24 + y), 58),
+                'quarter': ((15 + x, 26 + y), 118), 'away': ((27 + x, 25 + y), 68)}[f]
     if kind == 'dagger':  # hilt up as a sword's, and shorter
-        return {'side': ((14 + x, 23 + y), 287), 'front': ((13 + x, 22 + y), 303), 'back': ((33 + x, 22 + y), 237)}[f]
+        return {'side': ((14 + x, 23 + y), 287), 'front': ((13 + x, 22 + y), 303), 'back': ((33 + x, 22 + y), 237),
+                'quarter': ((13 + x, 23 + y), 295), 'away': ((31 + x, 21 + y), 230)}[f]
     up = kind in ('axe', 'hammer', 'staff')  # carried head up; a sword hilt up
     if f == 'side':
         return ((18 + x, 28 + y), 108) if up else ((14 + x, 22 + y), 287)
     if f == 'front':
         return ((21 + x, 27 + y), 128) if up else ((13 + x, 21 + y), 303)
+    if f == 'quarter':
+        return ((19 + x, 28 + y), 118) if up else ((13 + x, 22 + y), 295)
+    if f == 'away':
+        return ((23 + x, 27 + y), 62) if up else ((31 + x, 20 + y), 230)
     return ((25 + x, 27 + y), 52) if up else ((33 + x, 21 + y), 237)
 
 
@@ -169,7 +175,8 @@ def slung(p):
     """A bow across the back."""
     y, x = p['top'] - 26, p['lean']
     pts = {'front': [(14, 17), (13, 23), (17, 30), (24, 35), (31, 35)], 'side': [(15, 18), (12, 23), (12, 29), (15, 34)],
-           'back': [(33, 17), (34, 23), (30, 30), (23, 35), (16, 35)]}[p['facing']]
+           'back': [(33, 17), (34, 23), (30, 30), (23, 35), (16, 35)],
+           'quarter': [(14, 17), (12, 23), (14, 30), (19, 35), (24, 36)], 'away': [(31, 17), (31, 23), (27, 30), (21, 34), (15, 35)]}[p['facing']]
     return [(a + x, b + y) for a, b in pts]
 
 
@@ -178,7 +185,7 @@ def weapon(kind, facing, column):
     act, frame = p['action'], p['frame']
     if act == 'roll' and frame in (1, 2):  # they are rolled up over it
         return Cel(rig.CELL, rig.CELL)
-    lead = 1 if facing == 'front' else -1
+    lead = 1 if facing in ('front', 'quarter') else -1
     if act == 'death' and frame > 0:  # it has slipped from their hand, and lies before them
         (x, y), angle = {1: ((33, 38), 195), 2: ((33, 41), 182), 3: ((33, 42), 180)}[frame]
         if kind != 'bow':
@@ -211,12 +218,12 @@ def behind(kind, facing):
     out = []
     for i in range(rig.COLUMNS):
         act, frame = rig.action(i)
-        if act == 'death' and frame > 0:
+        if (act == 'death' and frame > 0) or not rig.drawn(facing, i):
             continue
         if swung(kind, act):
             if facing == 'back' or (act in ('sword', 'slam') and frame == 0 and facing == 'side'):
                 out.append(i)
-        elif facing != 'back':
+        elif facing not in ('back', 'away'):
             out.append(i)
     return out
 
@@ -250,6 +257,19 @@ SHIELDS = {
 }
 
 
+# Half turned: its face from before, the crest gone to its far side, and its inside from behind.
+HALF = {
+    'buckler': ['..lss.', '.lsmmd', 'lsmmmd', 'ssmrxd', 'ssmxxd', 'smmmdd', '.smmd.', '..ddD.'],
+    'kite': ['lssssd', 'lsmmmd', 'ssmmmd', 'sspppd', 'ssPrrd', 'ssPPhd', 'ssmmdd', '.smmmd', '.ssmdd', '..smd.', '...d..'],
+    'tower': ['.lssss.', 'lssmmmd', 'lssssdd', 'ssmmmmd', 'ssmmmmd', 'ssspppd', 'sssPrPd', 'sssPPhd', 'smmmmdd', 'ssssddd', 'smmmddd', 'smmmddD', '.ddddD.'],
+    'mantle': ['.uUuUu.', 'uUvuUvu', 'lUvUsvv', 'lssmsmd', 'lsmdsmd', 'lsmsmdd', 'lsmdsmd', 'ssmsmdD', 'smmdmdD', 'smdDmdD', 'sm.Dmd.', '.d..d..'],
+    'orb': SHIELDS['orb']['front'],
+}
+for _shape, _rows in SHIELDS.items():
+    _w = max(map(len, _rows['back']))
+    _rows.update(quarter=HALF[_shape], away=_rows['back'] if _shape == 'orb' else [r[:1] + r[2:_w // 2] + r[_w // 2 + 1:] for r in _rows['back']])
+
+
 def shield(shape, facing, column):
     """On the off hand; put away while a bow or the ground takes both hands (a staff too, and a wand not: HeroArt); it lies by them when they fall."""
     p = rig.pose(facing, column)
@@ -267,9 +287,13 @@ def shield(shape, facing, column):
             x, y = p['off_shoulder'][0] + (facing == 'front'), p['off_shoulder'][1] + 5
         if p['action'] in ('idle', 'walk', 'staff') and facing == 'side':  # held before them: at the arm's end it was lost behind their body
             x = max(x, p['off_shoulder'][0] + 4)
-        x += {'front': 2, 'side': 3, 'back': -1}[facing]
+        if facing == 'quarter':
+            x = max(x, p['off_shoulder'][0] + 2)
+        if facing == 'away':
+            x = min(x, p['off_shoulder'][0] - 1)
+        x += {'front': 2, 'side': 3, 'back': -1, 'quarter': 2, 'away': -1}[facing]
         if shape == 'orb':
-            x, y = x + {'front': 4, 'side': 5, 'back': -4}[facing], y - 9 + int(round(math.sin(column * math.pi / 2)))
+            x, y = x + {'front': 4, 'side': 5, 'back': -4, 'quarter': 4, 'away': -4}[facing], y - 9 + int(round(math.sin(column * math.pi / 2)))
     if p['action'] in ('roll', 'reach'):  # crouched, it stands on the ground
         y = min(y, rig.GROUND - 2 - h + h // 2)
     c.map(x - w // 2, max(2, y + 1 - h // 2), rows, S)
@@ -297,8 +321,8 @@ def lantern():
 
 def layer(draw):
     """A sheet's rows: `draw(facing, column)`, none of them cut by its cell."""
-    rows = [[draw(f, i) for i in range(rig.COLUMNS)] for f in rig.FACINGS]
-    for f, row in zip(rig.FACINGS, rows):
+    rows = [[draw(f, i) if rig.drawn(f, i) else Cel(rig.CELL, rig.CELL) for i in range(rig.COLUMNS)] for f in rig.EIGHT]
+    for f, row in zip(rig.EIGHT, rows):
         for i, c in enumerate(row):
             assert inside(c), '%s, column %d: it touches the edge of its cell' % (f, i)
     return rows

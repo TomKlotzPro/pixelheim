@@ -33,6 +33,8 @@ shadows |  | the night's shadows on (Options: Shadows), as a player can set them
 --freed | <ids> | those foes' camps freed by the crown's troops (realm.json's `camps`)
 --sent | <id> | the crown's company sent to that camp on the first day: before it at a great one, on its way home from a small one
 --joined | <ids> | those places in the crown's realm (realm.json's `places`), `saltmere:owed` with what it was promised still owed
+--purse | <n> | that much gold in the hero's purse before the first map
+--country | <name:cloth:device> | the country that realm became (realm.json's `country`): postmark:blue:tower
 --prologue | <n> | the Night of Ash at its step n (harness runs skip it otherwise)
 --bells | <n> | the Night of Bells at its beat n (PIX-253 step 9: 1 the lanterns, 2 the embers and roofs, 3 Fafnyr on the square): the story set up to it in a Village building its Town, the night begun on the town map and moved on; the report adds bells=, lit=, burning= and jobs= | bells | 30
 --house-tier | <n> | a house of the hero's, at that tier
@@ -65,7 +67,7 @@ seamless |  | before --walk, wait until the maps beside the hero's are drawn and
 cpu |  | after --at and seamless, each frame timed from one to the next until the report, no renderer needed (stepped and headless the frames run back to back: their CPU on one core); the report adds cpu=, ms median/95th percentile (PIX-355), and paced=, the median in rounds of a fixed piece of work timed between the frames, which the machine's speed doesn't move (PIX-445) | cpu | 150
 motion |  | the walking check (PIX-135): the hero walks right, measured frame by frame; the report adds backsteps= (needs a window); after --at, so it can walk over a line between two maps (PIX-269) | motion | 160
 turning |  | the turning walk (PIX-293): keys held through turns - down then right holding both a moment, up then left, down then right with no overlap, a diagonal let go of one key, a stick wobbling near a diagonal's edge - the way the hero is drawn read every tick; the report adds turns= and jumps= (no window needed) | turning | 170
---walk | <l,d,r,u> | scripted steps, a fifth of a second each | walk | 180
+--walk | <l,d,r,u,dr,...> | scripted steps, a fifth of a second each; two letters are two keys, a diagonal (dl, dr, ul, ur) | walk | 180
 crossing |  | with --walk: each frame of the walk timed, its work (physics to drawing) and its length; a CROSSING line with the most and the 99th percentile, the report adds frames= (PIX-269)
 --then-walk | <l,d,r,u,1> | scripted steps as --walk's (1: a question's first answer, as a way out asks), once the fight and --keys are done and a way out rising where a boss fell has opened (PIX-292: a boss down, straight out by its way out; PIX-339) | then_walk | 720
 night |  | the hour at night, the night's packs out (PIX-252: on a wild map the report's packs= lists them) | night | 190
@@ -127,6 +129,7 @@ reveal |  | the town risen (PIX-147): the lamps' stop, then the age's; with --hu
 rebuilt |  | back from the board with something built: the town redrawn, faded in, then its tour (PIX-238) | rebuilt | 580
 standing |  | the village's new name for the courier (Standing), told on the square as the hero walks in by day: with --town-tier and --house-tier, whichever those earn; the report adds standing= | standing | 585
 crowning |  | the morning after the first night in the castle (Crowning): everybody on the square with a crown, the question, and the crown on; with --town-tier 4 --house-tier 4, by day; --keys e,e,right,e walks it to its end; the report adds crowned= | crowning | 586
+country |  | the morning after the fifth place joined (Country): everybody on the square with the envoys, the name, the flag, and that evening's supper; with --town-tier 4 --house-tier 4, by day; the report adds country= | country | 587
 hubtour |  | a hub grown since its last tour has its tour as the run arrives there (PIX-324: with --routes; other runs skip it); the report adds tour=
 --rise | <project> | back from the board with that project built (or `house`, the hero's own grown to its --house-tier): its stop on the tour, the ruin giving way and the building rising in dust and confetti, then its name and what it brings (PIX-264); --wait counts from the rise; the report adds rise= | rise | 590
 ending |  | the ending (PIX-150; PIX-253 step 10): Morvax told "Come home.", the festival and the tour's first stop, his answer; the report adds ending= | ending | 600

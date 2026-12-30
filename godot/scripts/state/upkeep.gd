@@ -308,6 +308,20 @@ func rest_on_bench() -> String:
 	return Text.t("You sit a while on the bench by the ember lamp. Its warmth mends you.")
 
 
+## On the bench in the Royal Gardens, once a day: whole, and rested as the inn
+## leaves one (rest_at_inn), for nothing; the line to show.
+func rest_in_gardens() -> String:
+	if not Gathering.is_ready(owner.world, Royal.GARDENS):
+		return Text.t("You sit a little longer. The kingdom seems to manage.")
+	owner.world.gathered_at[Royal.GARDENS] = int(owner.world.steps)
+	owner.make_whole()
+	var fights := int(Town.rested_terms("innFights"))
+	owner.settlement.house["rested"] = maxi(int(owner.settlement.house.get("rested", 0)), fights)
+	owner.pack_changed()
+	owner.save_now()
+	return Text.t("You sit among the roses, and nobody asks you for anything.") + " " + Text.t("Rested: more XP for %d fights.") % fights
+
+
 ## A night's sleep (PIX-246): the clock runs on to the next morning. The
 ## bed saves once the night has done all it does (`save_now(SLEPT)`: the
 ## quill with "Saved" under it, PIX-302 step 4).

@@ -82,7 +82,20 @@ static func plan(map_id: String, grid: Dictionary, tier: int) -> Dictionary:
 		for cell: Vector2i in cells:
 			if grid.get(cell, "") in grounds:
 				out[cell] = look
+		if area.get("broad", false):
+			_broaden(out, grid, look)
 	return out
+
+
+## Every way of `paved` one cell across is laid two: the edges of a paving
+## break up, and there would be nothing but edges.
+static func _broaden(paved: Dictionary, grid: Dictionary, look: String) -> void:
+	var more := {}
+	for cell: Vector2i in paved:
+		for side: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT]:
+			if not paved.has(cell - side) and not paved.has(cell + side) and grid.get(cell + side, "") in BARE:
+				more[cell + side] = look
+	paved.merge(more)
 
 
 ## The paved road cells of `map_id` its traffic has worn by the town's age

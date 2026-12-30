@@ -1,0 +1,4 @@
+# How the village greets the hero: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_regard(report)` in feature.gd.
+regard | who last greeted the hero going by, whether they nod or bow, and the word that rose over their head, if one did

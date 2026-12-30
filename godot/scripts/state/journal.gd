@@ -19,6 +19,8 @@ const STORY := ""
 const MARKET := "market_day"
 ## The house's row (PIX-628): what Odo can do for it next, nothing to follow.
 const HOME := "home"
+## The crown's company's (Realm), while it is out: nothing to follow.
+const COMPANY := "company"
 
 
 ## The quests that carry the story (PIX-171): Maren's relics, her letters
@@ -44,14 +46,24 @@ static func is_main_line(quest: Dictionary) -> bool:
 ## gate still shut leads to what opens it (PIX-254, Gates.detour;
 ## `discovered`: the save's fog of war): the chapter's row says the gate's
 ## line, a quest's or a letter's its own step over the gate's (_own). `heals_first`:
-## the night's row as a healer's line says it (Bearing.of_night).
-static func rows(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, heals_first := false, day := 0) -> Array[Dictionary]:
+## the night's row as a healer's line says it (Bearing.of_night). `crown`:
+## what the castle has waiting (CrownDay.waiting), nothing to follow.
+static func rows(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, heals_first := false, day := 0, crown: Array[Dictionary] = []) -> Array[Dictionary]:
 	var by_group := {"story": [], "people": [], "bounties": []}
+	for waiting in crown:
+		var row := _row("people", waiting["row"], waiting["title"], waiting, waiting["detail"])
+		row["follows"] = false
+		by_group["people"].append(row)
 	# Market day and the day before it (PIX-619, `day`: the world's): named
 	# at the head of the people's threads, with nothing to follow.
 	var market := MarketDay.notice(progression, settlement, day)
 	if not market.is_empty():
 		var row := _row("people", MARKET, market["title"], Bearing.at_place(market["title"], market["step"], "town", Town.square()), market["detail"])
+		row["follows"] = false
+		by_group["people"].append(row)
+	var company := Realm.notice(settlement)
+	if not company.is_empty():
+		var row := _row("people", COMPANY, company["title"], Bearing.at_place(company["title"], company["step"], company.get("mapId", ""), company.get("cell", Bearing.NOWHERE)), company["detail"])
 		row["follows"] = false
 		by_group["people"].append(row)
 	# What the hero's house can have next at Odo's (PIX-628), nothing to follow.
@@ -106,11 +118,14 @@ static func chapter_title(step: Dictionary) -> String:
 
 
 ## The row followed now: the active lead's quest or bounty, or STORY while
-## the main story leads (or once it's told and nothing is followed).
-static func followed(progression: ProgressionState, settlement: SettlementState, items: Dictionary) -> String:
-	var lead := Bearing.active(progression, settlement, items)
+## the main story leads (or once it's told and nothing is followed), or the
+## row of what the `crown` has waiting (CrownDay.lead).
+static func followed(progression: ProgressionState, settlement: SettlementState, items: Dictionary, crown := {}) -> String:
+	var lead := Bearing.active(progression, settlement, items, {}, null, crown)
 	if lead.is_empty() or lead["main"]:
 		return STORY
+	if lead.has("row"):
+		return lead["row"]
 	return String(lead["quest_id"]) if String(lead["quest_id"]) != "" else String(lead["named"])
 
 

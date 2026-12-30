@@ -201,6 +201,12 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		GameState.settlement.realm["out"] = {"camp": flags.value("--sent"), "since": 0}
 	for said: String in flags.list("--joined"):
 		(GameState.settlement.realm.get_or_add("joined", {}) as Dictionary)[said.get_slice(":", 0)] = {"day": 1, "kept": not said.ends_with(":owed")}
+	if flags.has("--purse"):
+		GameState.pack.gold = int(flags.value("--purse"))
+	# The country it became (Country): its name, its cloth and its device.
+	if flags.has("--country"):
+		var born := flags.value("--country").split(":")
+		GameState.settlement.realm["country"] = {"name": born[0], "cloth": born[1], "device": born[2], "day": 2}
 	# `--settlers iva,wren`: recruits already living in town, before the
 	# first map is drawn (PIX-338: Mirelle's table stands by the hall).
 	for short: String in flags.list("--settlers"):

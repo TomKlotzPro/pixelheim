@@ -24,15 +24,16 @@ static func _town(age: int, rulings: Array[String] = []) -> Dictionary:
 
 
 ## The town at each age, then the City with the first answer to everything the
-## crown is asked (Court), and with the second.
+## crown is asked (Court), and with the second, the Royal Gardens with both.
 static func _towns() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for age in Town.MAX_TIER + 1:
 		out.append(_town(age))
 	for nth in 2:
-		var given: Array[String] = []
+		var given: Array[String] = [Royal.GARDENS]
 		for hearing: Dictionary in Town.court()["hearings"]:
 			given.append(Court.key(hearing["id"], hearing["options"][nth]["id"]))
+		given.append(Royal.YARD)
 		out.append(_town(Town.MAX_TIER, given))
 	return out
 
@@ -95,6 +96,16 @@ func test_nothing_stands_in_anyone_s_way() -> void:
 		for cell: Vector2i in reached:
 			if cell not in town["planned"]["blocks"]:
 				assert_true(after.has(cell), "age %d: %s still reached from the spawn" % [age, cell])
+
+
+## The crown's answer lays its piece in the place of what stood there: the
+## smith has one anvil, on its mattress or off it.
+func test_an_answer_takes_the_place_of_what_stood_there() -> void:
+	for answer: Array in [[[], "anvil"], [["court:anvil:mattress"], "anvil_bed"]]:
+		var given: Array[String] = []
+		given.assign(answer[0])
+		var there: Array = _town(Town.MAX_TIER, given)["planned"]["pieces"].filter(func(piece: Dictionary) -> bool: return piece["cell"] == Vector2i(62, 16))
+		assert_eq(there.map(func(piece: Dictionary) -> String: return piece["art"]), [answer[1]])
 
 
 func test_a_piece_by_a_house_waits_for_the_house() -> void:

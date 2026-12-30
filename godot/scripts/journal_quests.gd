@@ -23,8 +23,8 @@ func _init(of: JournalScreen) -> void:
 
 func fill() -> void:
 	var progression := GameState.progression
-	rows = Journal.rows(progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.questing.first_skill_heals(), Gathering.day_of(GameState.world.steps))
-	followed = Journal.followed(progression, GameState.settlement, GameState.pack.items)
+	rows = Journal.rows(progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.questing.first_skill_heals(), Gathering.day_of(GameState.world.steps), CrownDay.waiting(GameState))
+	followed = Journal.followed(progression, GameState.settlement, GameState.pack.items, CrownDay.lead(GameState))
 	# The choice starts on the thread followed.
 	journal.selected = maxi(0, rows.find_custom(func(row: Dictionary) -> bool: return row["id"] == followed))
 	journal.map.fill()
@@ -297,7 +297,7 @@ func follow(index: int) -> void:
 	journal.selected = index
 	if rows[index]["follows"] and Journal.follow(GameState.progression, rows[index]["id"]):
 		GameState.mark_dirty()
-		followed = Journal.followed(GameState.progression, GameState.settlement, GameState.pack.items)
+		followed = Journal.followed(GameState.progression, GameState.settlement, GameState.pack.items, CrownDay.lead(GameState))
 		journal.map.fill_slip()
 		_tell_hud()
 		Sound.play("ui_open")

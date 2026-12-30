@@ -7,7 +7,7 @@ extends GutTest
 func _changed(sheet: Image, other: Image) -> Dictionary:
 	var out := {}
 	for column in sheet.get_width() / HeroArt.CELL:
-		for row in 3:
+		for row in sheet.get_height() / HeroArt.CELL:
 			var cell := Rect2i(column * HeroArt.CELL, row * HeroArt.CELL, HeroArt.CELL, HeroArt.CELL)
 			if sheet.get_region(cell).get_data() != other.get_region(cell).get_data():
 				out[column] = true
@@ -68,10 +68,33 @@ func test_every_piece_is_drawn_and_no_two_helms_or_bodies_look_alike() -> void:
 
 func test_every_layer_lies_on_the_rigs_cells() -> void:
 	var said := FigureArt.table("hero/hero.json")
-	var size := Vector2i(int(FigureArt.table(FigureArt.RIG)["columns"]), 3) * HeroArt.CELL
+	var size := Vector2i(int(FigureArt.table(FigureArt.RIG)["columns"]), 5) * HeroArt.CELL
 	for kind: String in ["bodies", "heads", "weapons", "shields"]:
 		for layer: String in said[kind]:
 			assert_eq(HeroArt._image(layer).get_size(), size, layer)
+
+
+## Tom: walking to a side and up or down at once, the hero slid, drawn from
+## the front or the side. Three quarters on, every piece is drawn standing and
+## walking, and nothing else is: the rest of those rows weighs nothing.
+func test_every_piece_is_drawn_on_the_diagonals_standing_and_walking() -> void:
+	var said := FigureArt.table("hero/hero.json")
+	var rig := FigureArt.table(FigureArt.RIG)
+	var frames := Figures.frames(Figures.plain("warrior"))
+	for way: String in Gait.EIGHT:
+		for action: String in ["idle", "walk"]:
+			assert_eq(frames.get_frame_count("%s_%s" % [action, way]), frames.get_frame_count(action + "_down"), "%s %s" % [action, way])
+	var wanted := {}
+	for action: String in ["idle", "walk"]:
+		for beat in int(rig[action]["frames"]):
+			wanted[int(rig[action]["at"]) + beat] = true
+	for kind: String in ["bodies", "heads", "weapons", "shields"]:
+		for layer: String in said[kind]:
+			for row: int in [FigureArt.HERO["down_right"][0], FigureArt.HERO["up_right"][0]]:
+				for column in int(rig["columns"]):
+					var cell := HeroArt._image(layer).get_region(Rect2i(column * HeroArt.CELL, row * HeroArt.CELL, HeroArt.CELL, HeroArt.CELL))
+					if cell.is_invisible() == wanted.has(column):
+						fail_test("%s, row %d, column %d" % [layer, row, column])
 
 
 func test_a_coloured_weapon_recolours_the_blade_and_nothing_else() -> void:

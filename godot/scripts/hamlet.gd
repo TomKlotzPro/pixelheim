@@ -51,6 +51,8 @@ const STORES := {
 ## - `glow`: the fire's light under a door;
 ## - `on`: laid on what already stands on its cell (a stall's counter, a
 ##   cart: PIX-382 step 4), that many pixels from the cell's top left;
+## - `hedge`: a cell of a wall that goes all round but for its way in, so no
+##   ring of open ground is asked round it (Yards.GARDENS);
 ## - `store`: what a barrel's or a crate's cell is drawn as here.
 ## `grows` instead of `art`: a piece of "nature" (Woods), the hay among them,
 ## its foot in the middle of the `wide` cells it stands on (one unless said).
@@ -240,7 +242,7 @@ static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) 
 		if entry.get("art", "") in ["lodge_half", "lodge_up"]:
 			piece["cells"] = Routes.hut_cells(map, entry["cell"])
 		if piece["kind"] == "stand":
-			if not fits(map, piece["cells"], kept, blocks, entry.get("paved", false)):
+			if not fits(map, piece["cells"], kept, blocks, entry.get("paved", false), entry.get("hedge", false)):
 				continue
 			blocks.append_array(piece["cells"])
 		elif not sits(map, piece, blocks):
@@ -302,7 +304,7 @@ static func sits(map: MapData, piece: Dictionary, blocks: Array[Vector2i] = []) 
 ## blocking them all leaves the open ground round them one, so no way is
 ## ever closed. `cells` may be several rows: a house's rows behind its wall
 ## too (PIX-557), the ring going round their bounds.
-static func fits(map: MapData, cells: Array[Vector2i], kept: Dictionary, blocks: Array[Vector2i], paved := false) -> bool:
+static func fits(map: MapData, cells: Array[Vector2i], kept: Dictionary, blocks: Array[Vector2i], paved := false, hedge := false) -> bool:
 	var taken := {}
 	for cell: Vector2i in cells:
 		taken[cell] = true
@@ -312,6 +314,8 @@ static func fits(map: MapData, cells: Array[Vector2i], kept: Dictionary, blocks:
 			return false
 		if map.tile_at(cell + Vector2i.UP).begins_with("door"):
 			return false
+	if hedge:
+		return true
 	# The open cells round the piece, joined to one another round it.
 	var ring: Array[Vector2i] = []
 	# Round the cells' bounds: a house's roof rows may leave out a cell that

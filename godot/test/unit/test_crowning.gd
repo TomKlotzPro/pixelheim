@@ -39,11 +39,11 @@ func test_it_waits_for_a_night_in_the_castle() -> void:
 
 func test_the_crown_and_the_answer_are_kept() -> void:
 	var item: String = Town.crowning()["item"]
-	assert_eq(Standing.called(state.progression.story_seen), "")
+	assert_eq(Standing.called(state.progression.story_seen, state.settlement), "")
 	Crowning.crown(state, "queen")
 	var after := GameStateScript.new()
 	after.apply(SaveCodec.normalize(state.to_dict()))
-	assert_eq(Standing.called(after.progression.story_seen), Crowning.answer(after.progression.story_seen)["name"])
+	assert_eq(Standing.called(after.progression.story_seen, after.settlement), Crowning.answer(after.progression.story_seen)["name"])
 	assert_eq(Crowning.answer(after.progression.story_seen)["id"], "queen")
 	assert_eq(after.pack.gear.filter(func(piece: Dictionary) -> bool: return after.pack.is_equipped(piece["uid"])).filter(func(piece: Dictionary) -> bool: return piece["itemId"] == item).size(), 1, "on their head")
 	after.free()

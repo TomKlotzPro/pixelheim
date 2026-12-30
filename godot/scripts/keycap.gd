@@ -5,8 +5,8 @@ extends PanelContainer
 ## page's parchment - a lit top edge, a darker lip under the face, a dark
 ## outline with rounded corners - its label on the face. Pressing its key
 ## dips it for a moment, so a footer answers the hand. UiStyle.keycap builds
-## them; everything that names a key (footers, hints, the dock's menu, the
-## world's prompt) goes through it.
+## them; everything that names a key (footers, hints, the dock's menu) goes
+## through it, but for the tag in the world (PromptTag).
 
 ## How long a press holds the key down.
 const DIP_SECONDS := 0.12
@@ -27,8 +27,6 @@ var label: Label
 var small := false
 ## Inside the kit's plank (UiStyle.keycap_style, PIX-395).
 var slim := false
-## On the world's pixel grid (UiStyle.world_keycap): its frame is drawn at 1x.
-var world := false
 var _dipped := 0.0
 
 
@@ -48,7 +46,7 @@ func show_key(text: String) -> void:
 
 func _draw() -> void:
 	var rows: Array = DOTS.get(label.text, [])
-	var dot := Vector2.ONE * (1 if world else UiStyle.UI_SCALE)
+	var dot := Vector2.ONE * UiStyle.UI_SCALE
 	# On the face, by the frame's own margins: the label isn't laid out yet.
 	var frame := get_theme_stylebox("panel")
 	var from := (frame.get_offset() + (size - frame.get_minimum_size() - Vector2(2, rows.size()) * dot) / 2.0).floor()
@@ -74,7 +72,7 @@ func _input(event: InputEvent) -> void:
 
 ## Down for a moment, then up.
 func dip() -> void:
-	add_theme_stylebox_override("panel", UiStyle.keycap_style(true, small, 1 if world else UiStyle.UI_SCALE, slim))
+	add_theme_stylebox_override("panel", UiStyle.keycap_style(true, small, UiStyle.UI_SCALE, slim))
 	_dipped = DIP_SECONDS
 	set_process(true)
 
@@ -82,7 +80,7 @@ func dip() -> void:
 func _process(delta: float) -> void:
 	_dipped -= delta
 	if _dipped <= 0:
-		add_theme_stylebox_override("panel", UiStyle.keycap_style(false, small, 1 if world else UiStyle.UI_SCALE, slim))
+		add_theme_stylebox_override("panel", UiStyle.keycap_style(false, small, UiStyle.UI_SCALE, slim))
 		set_process(false)
 
 

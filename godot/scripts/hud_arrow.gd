@@ -4,8 +4,9 @@ extends Control
 ## The arrow at the view's edge, toward where the hero is headed
 ## (HudNext.bearing) while that's off screen: a bevelled arrow in the UI's
 ## brass (Marks), ringed in the night so it reads on any ground,
-## standing on its middle and pointing one of eight ways; gold for the main
-## story, cream for anything else followed.
+## standing on its middle; gold for the main story, cream for anything else
+## followed. It turns and glides along the edge like a needle (it trembled:
+## it aimed at a cell after another, one of eight ways at a time).
 
 var hud: Hud
 ## How far in from the view's edge it stands.
@@ -19,7 +20,14 @@ var main := true:
 		if value != main:
 			main = value
 			queue_redraw()
-## Which of the eight ways it points (Marks.way_of).
+## How fast it turns to its heading (a spring that never swings past it), how
+## fast it slides clear of the plates, and shows and goes, a second.
+const TURNS := 6.0
+const SLIDES := 6.0
+const SHOWS := 7.0
+## How far into the view its goal comes before it goes: at the very edge it blinked.
+const SEEN := 10.0
+## Which of its ways it points (Marks.way_of).
 var way := 0:
 	set(value):
 		if value != way:
@@ -28,7 +36,17 @@ var way := 0:
 ## Whether the arrow stands over something to gather on the screen
 ## (update_arrow), not at the view's edge.
 var arrow_over := false
+## Whether it points at anything: gone, it fades where it was.
+var pointing := false
+## Its heading as it turns, the slide that keeps it off the plates, and the
+## foot of where it keeps to, as they go to what they should be.
+var _turn := 0.0
+var _spin := 0.0
+var _slide := Vector2.ZERO
+var _foot := 0.0
 
+## How many cells of the walk past the view's edge it goes by.
+const AHEAD := 8
 ## A step off the roads counts for this many on one, when it leads the way.
 const OFF_ROAD := 1.6
 const ROADS := ["path", "bridge", "dock"]
@@ -51,8 +69,15 @@ func _init() -> void:
 ## gather), with nowhere to head for, with the quest marks
 ## turned off, or where it would stand on the hero; on the first
 ## night, to its step's place. Gold while it leads the main story,
-## cream for a side quest or a bounty.
-func update_arrow() -> void:
+## cream for a side quest or a bounty. `beat` seconds after the last time, or
+## all the way there at once.
+func update_arrow(beat := INF) -> void:
+	_point(beat)
+	modulate.a = move_toward(modulate.a, 1.0 if pointing else 0.0, SHOWS * beat)
+	visible = modulate.a > 0.0
+
+
+func _point(beat: float) -> void:
 	var world := hud.world
 	var bearing := hud.next.bearing
 	main = hud.next.leads_story
@@ -74,38 +99,61 @@ func update_arrow() -> void:
 		var patch: Dictionary = world.view.patches.get(bearing["cell"], {})
 		gathering = patch.get("item", "") == bearing["gather"] and Gathering.is_ready(GameState.world, patch["id"])
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
-	var seen := area.has_point(on_screen) and not behind
+	var was := visible and pointing and not arrow_over
+	var seen := area.grow(-SEEN if was else 0.0).has_point(on_screen) and not behind
 	arrow_over = target != Vector2.INF and seen and gathering and maxi(absi(off.x), absi(off.y)) > 1
-	visible = target != Vector2.INF and (arrow_over or not seen)
-	if not visible:
+	pointing = target != Vector2.INF and (arrow_over or not seen)
+	if not pointing:
 		return
+	# By something on the ground, it comes in there: it is led along the edge alone.
+	if arrow_over or behind or not was:
+		beat = INF
+		if not was:
+			modulate.a = 0.0
+	var share := 1.0 - exp(-SLIDES * beat)
+	_foot = lerpf(_foot, area.end.y, share)
+	area.end.y = _foot
+	var spot := on_screen
+	var heading := Vector2.UP
 	if arrow_over:
-		var over := hud.to_screen(Rect2(target - Vector2(0, MapView.TILE), Vector2.ZERO)).position
-		position = Vector2(over.x, maxf(over.y, area.position.y + Marks.arrow_middle().y)).round()
-		way = Marks.way_of(Vector2.DOWN)
-	elif behind:
-		# Out from under the line below, right under the goal, pointing up at it.
-		position = on_screen.round()
-		way = Marks.way_of(Vector2.UP)
+		heading = Vector2.DOWN
+		spot = hud.to_screen(Rect2(target - Vector2(0, MapView.TILE), Vector2.ZERO)).position
+		spot.y = maxf(spot.y, area.position.y + Marks.arrow_middle().y)
+	elif not behind:
+		heading = hud.to_screen(Rect2(_led(target), Vector2.ZERO)).position - area.get_center()
+	if beat == INF:
+		_turn = heading.angle()
+		_spin = 0.0
 	else:
-		var from := area.get_center()
-		var heading := (hud.to_screen(Rect2(_led(target), Vector2.ZERO)).position - from).normalized()
-		position = edge_point(area, from, heading).round()
-		# Drawn for the nearest of eight ways, never turned: its
-		# pixels stay square, and where it stands on the edge says the rest.
-		way = Marks.way_of(heading)
-	# Never on the clock or its quill (it stood on the clock's
-	# plate), nor on the Next line or the plate under it.
+		var left := angle_difference(heading.angle(), _turn)
+		var swing := (_spin + TURNS * left) * beat
+		_spin = (_spin - TURNS * swing) * exp(-TURNS * beat)
+		_turn = heading.angle() + (left + swing) * exp(-TURNS * beat)
+	var plates: Array[Rect2] = []
 	for piece: Control in [hud.clock_plate, hud.quill, hud.next.objective_box, hud.edge_plate]:
 		if piece != null and piece.is_visible_in_tree() and piece.modulate.a > 0.0:
-			position += clear_of(rect(), piece.get_rect().grow(4.0))
+			plates.append(piece.get_rect().grow(4.0))
+	if not arrow_over and not behind:
+		spot = edge_point(area, area.get_center(), Vector2.from_angle(_turn), plates)
+	# Drawn for the nearest of its ways, never turned: its pixels stay square.
+	# Between two of them it keeps the one it has.
+	var step := TAU / Marks.ARROW_WAYS
+	if beat == INF or absf(angle_difference(way * step, _turn)) > step * 0.7:
+		way = Marks.way_of(Vector2.from_angle(_turn))
+	# Never on the clock or its quill (it stood on the clock's
+	# plate), nor on the Next line or the plate under it.
+	var stands := Rect2(spot - Marks.arrow_middle(), rect().size)
+	for plate in plates:
+		stands.position += clear_of(stands, plate)
 	# Nor on a villager's mark: under the Next line it stands among them.
 	for marked in hud.folk_marked():
-		position += clear_of(rect(), marked)
+		stands.position += clear_of(stands, marked)
+	_slide = _slide.lerp(stands.position + Marks.arrow_middle() - spot, share)
+	position = (spot + _slide).round()
 	# Never on the hero (at a floor's first step the words over the
 	# dock brought the edge down to them, the way out just past): standing
 	# there, the goal is a step or two off and the arrow has nothing to say.
-	visible = not rect().grow(ARROW_CLEAR).intersects(hud.hero_on_screen())
+	pointing = not rect().grow(ARROW_CLEAR).intersects(hud.hero_on_screen())
 
 
 ## Where the arrow keeps to: the screen itself (a phone's is wider than the
@@ -141,16 +189,31 @@ func _bearing_point() -> Vector2:
 	return MapView.center(door) if door != Bearing.NOWHERE else Vector2.INF
 
 
-## Where on the way to `target` it points: the walk's first cell past the
-## view's edge, so that it leads over the bridge and round the wall (toward
+## Where on the way to `target` it points: where the walk there leaves the
+## view, so that it leads over the bridge and round the wall (toward
 ## Blackiron it pointed along the river, past the one bridge, and a player
 ## followed it to the rock at its end). `target` itself where no way leads
 ## there; and under a roof or the ground, whose ways are the hero's to find.
 func _led(target: Vector2) -> Vector2:
 	var seen := hud.to_world(Rect2(-hud.root.offset, Touch.view_size(hud.world)))
-	for cell in _way_to(Vector2i((target / MapView.TILE).floor())):
-		if not seen.has_point(MapView.center(cell)):
-			return MapView.center(cell)
+	var way := _way_to(Vector2i((target / MapView.TILE).floor()))
+	for i in range(1, way.size()):
+		var at := MapView.center(way[i])
+		if seen.has_point(at):
+			continue
+		# On the edge itself, between the last cell seen and the first past it
+		# (from one cell to the next it leapt at every step), and the middle of
+		# the next few from there, so that it comes round a bend with the walk.
+		var last := MapView.center(way[i - 1])
+		var out := 1.0
+		for side in 2:
+			if at[side] != last[side]:
+				out = minf(out, ((seen.end if at[side] > last[side] else seen.position)[side] - last[side]) / (at[side] - last[side]))
+		var sum := Vector2.ZERO
+		for ahead in AHEAD:
+			var one := MapView.center(way[mini(i - 1 + ahead, way.size() - 1)])
+			sum += one.lerp(MapView.center(way[mini(i + ahead, way.size() - 1)]), clampf(out, 0.0, 1.0))
+		return sum / AHEAD
 	return target
 
 
@@ -201,12 +264,19 @@ static func clear_of(at: Rect2, corner: Rect2) -> Vector2:
 	return Vector2(0.0, down) if down <= left or left > at.position.x else Vector2(-left, 0.0)
 
 
-## Where a ray from `from` (inside `area`) along `heading` leaves it.
-static func edge_point(area: Rect2, from: Vector2, heading: Vector2) -> Vector2:
+## Where a ray from `from` (inside `area`) along `heading` leaves it, or comes to
+## one of `plates` with the arrow on it: turning, the arrow goes round a plate's
+## corner, never over it.
+static func edge_point(area: Rect2, from: Vector2, heading: Vector2, plates: Array[Rect2] = []) -> Vector2:
 	var half := area.size / 2.0
 	var reach := INF
 	if absf(heading.x) > 0.0001:
 		reach = minf(reach, half.x / absf(heading.x))
 	if absf(heading.y) > 0.0001:
 		reach = minf(reach, half.y / absf(heading.y))
+	for plate in plates:
+		var wall := plate.grow(1.0).grow_individual(Marks.arrow_middle().x, Marks.arrow_middle().y, Marks.arrow_middle().x, Marks.arrow_middle().y)
+		var met: Variant = AABB(Vector3(wall.position.x, wall.position.y, -1.0), Vector3(wall.size.x, wall.size.y, 2.0)).intersects_ray(Vector3(from.x, from.y, 0.0), Vector3(heading.x, heading.y, 0.0))
+		if met != null:
+			reach = minf(reach, from.distance_to(Vector2(met.x, met.y)))
 	return from + heading * reach

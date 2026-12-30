@@ -44,11 +44,12 @@ static func quip(name: String) -> String:
 	return quips[Npcs.id_hash(name) % quips.size()]
 
 
-## Its pack's home: combat.json's spawn ({} for one that left the data).
+## Its pack's home now (Realm.housed): combat.json's spawn ({} for one that
+## left the data).
 static func home(entry: Dictionary) -> Dictionary:
 	for spawn: Dictionary in Bestiary.all_spawns():
 		if spawn["id"] == entry.get("spawn", ""):
-			return spawn
+			return Realm.housed(spawn, GameState.settlement)
 	return {}
 
 

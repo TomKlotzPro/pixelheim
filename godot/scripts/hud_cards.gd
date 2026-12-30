@@ -43,7 +43,7 @@ func card_up() -> bool:
 ## boss bar (the Victory card stood on what the boss's fall won,
 ## its gold, its drops and LEVEL UP rising through its plate): under the
 ## hero, mostly, at a boss's fall.
-func title_card(title: String, line: String) -> PanelContainer:
+func title_card(title: String, line: String, holds := 2.4) -> PanelContainer:
 	if hud.root == null:
 		return null
 	var card := card_plate(title, line)
@@ -55,7 +55,7 @@ func title_card(title: String, line: String) -> PanelContainer:
 	card.modulate.a = 0.0
 	var show := card.create_tween().set_ignore_time_scale(true)
 	show.tween_property(card, "modulate:a", 1.0, 0.3)
-	show.tween_interval(2.4)
+	show.tween_interval(holds)
 	show.tween_property(card, "modulate:a", 0.0, 0.6)
 	show.tween_callback(card.queue_free)
 	return card
@@ -109,6 +109,7 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 	if here.is_empty():
 		_drop_place_card()
 		return
+	here["country"] = Country.over(map.id, GameState.settlement)
 	# Never opened over a fight (the forest's, mid-fight over the
 	# camp): unnoted, so the first step once it is over names the place.
 	if hud.world.foes != null and hud.world.foes.in_fight():

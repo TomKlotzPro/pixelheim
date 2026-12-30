@@ -90,7 +90,7 @@ static func crown(frames: SpriteFrames, anims: Array, at := Vector2.ZERO, scale 
 static func _head(frame: Texture2D) -> Rect2:
 	if _heads.has(frame):
 		return _heads[frame]
-	var image := _image(frame)
+	var image := pixels(frame)
 	var used := image.get_used_rect()
 	var drawn := Rect2()
 	if used.has_area():
@@ -105,12 +105,12 @@ static func _head(frame: Texture2D) -> Rect2:
 ## or a town of villagers spawns on one read.
 static func used(frame: Texture2D) -> Rect2i:
 	if not _used.has(frame):
-		_used[frame] = _image(frame).get_used_rect()
+		_used[frame] = pixels(frame).get_used_rect()
 	return _used[frame]
 
 
 ## The frame's own pixels, its sheet fetched once.
-static func _image(frame: Texture2D) -> Image:
+static func pixels(frame: Texture2D) -> Image:
 	if not frame is AtlasTexture:
 		return frame.get_image()
 	var cut := frame as AtlasTexture

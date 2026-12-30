@@ -52,4 +52,4 @@ def held(p):
         if way == AWAY:  # heaved over their head in both hands
             return [16, p['top'] - 18, way, way, True]
         return [x, y, way, way, False]
-    return [x + {'front': -1, 'side': 1, 'back': 1}[p['facing']], y, 0, 1, False]
+    return [x + {'front': -1, 'side': 1, 'back': 1, 'quarter': 0, 'away': 1}[p['facing']], y, 0, 1, False]

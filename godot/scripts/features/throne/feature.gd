@@ -12,10 +12,17 @@ var _thought := 0
 var _said := ""
 
 
-## The court comes in by the door as its morning begins, goes to its places,
-## and out again once heard or once it's noon.
+## Whoever waits is told of, in the village as in the hall. There the court
+## comes in by the door as its morning begins, goes to its places, and out
+## again once heard or once it's noon.
 func every_second(world: World) -> void:
-	if world.map.id != RoomArt.HOME or Screen.holds() > 0:
+	if world.map.id not in ["town", RoomArt.HOME] or Screen.holds() > 0:
+		return
+	var hearing := Court.waiting(GameState)
+	if not hearing.is_empty() and _said != hearing["id"]:
+		_said = hearing["id"]
+		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
+	if world.map.id != RoomArt.HOME:
 		return
 	var due := {}
 	for who: Dictionary in Court.about(GameState):
@@ -39,10 +46,6 @@ func every_second(world: World) -> void:
 		# Not onto the hero, on the mat.
 		if world.player_cell != door:
 			world.folk.walk_in(who)
-	var hearing := Court.waiting(GameState)
-	if not hearing.is_empty() and _said != hearing["id"]:
-		_said = hearing["id"]
-		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
@@ -69,12 +72,14 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return true
 
 
-## `hearing` told to the throne, and answered.
+## `hearing` told to the throne, and answered. Not under their own id: a talk
+## with them takes the quest they offer as it closes (Questing), and this one
+## never said it.
 func _hear(world: World, hearing: Dictionary) -> void:
-	var options: Array = hearing["options"]
+	var options := Court.offered(hearing, GameState)
 	var box := DialogueBox.new()
-	box.npc = Npcs.by_id(hearing["npc"], []).merged({"lines": hearing["lines"]}, true)
-	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
+	box.npc = Npcs.by_id(hearing["npc"], []).merged({"id": "court", "lines": hearing["lines"]}, true)
+	box.choices = options.map(func(option: Dictionary) -> String: return option["says"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	box.on_choice = func(index: int) -> void: Court.rule(GameState, hearing["id"], options[index]["id"])
 	world.add_child(box)

@@ -130,7 +130,8 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 
 ## E never acts by accident
 
-- What E does before a cell is one ordered list, `Interaction.takes(cell)`, and the cap over the thing reads it too. A new thing to use goes there, or in a feature's `prompt_at` and `interact`.
+- What E does before a cell is one ordered list, `Things.rows`, and the tag over the thing reads it too. A new thing to use goes there, or in a feature's `prompt_at` and `interact`. What the hand takes (`TAKEN_BY_HAND`) is taken from any side.
+- E's tag (`PromptTag`) has one place, over what it is for (`Prompt.spot_over`): never at a side, never under.
 - Written apart, the cap stands over one thing while E takes another (`test_no_accident`).
 - What closes, or opens under a pressed key, calls `Screen.hush()`: E does nothing for 0.4 s, so the press that ended a talk never buys a loaf.
 - What a talk's E opens (a counter, a ledger) opens `resting`, with no row chosen: the first E only chooses one, the next acts. A question goes further: E does nothing before an arrow has chosen an answer.
@@ -167,7 +168,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 - The log shows one line at a time and the plate two lines for 4.5 s at most; `TextBudget` queues the rest and folds the same line said twice.
 - A hint is a row of `hints.json` (`text`, and `touch` for a phone), one short line in both languages, true only while its case in `HudHints.hint_there` says so, and gone for good at `hint_learnt(id)` (`test_hint_turns`).
 - `WorldFx` finds each floating word a free place. Measure one with `WorldFx.ink_of(text)`, not with the label's box.
-- The marks over heads and the arrow at the edge are `Marks`: rows of letters, a pixel each. Never scale or turn one: draw another.
+- The marks over heads are `Marks`: rows of letters, a pixel each. Never scale or turn one: draw another. The arrow at the edge is drawn from its shape for each of `ARROW_WAYS`; `HudArrow` turns it on a spring, toward where the walk leaves the view.
 
 ## The map
 

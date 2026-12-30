@@ -55,6 +55,19 @@ func test_nobody_before_the_crown() -> void:
 	assert_eq(Court.about(state), [])
 
 
+func test_a_counter_in_the_open_is_kept_too() -> void:
+	state.settlement.settlers.append("settler_mirelle")
+	var folk := Npcs.on_map("town", Town.MAX_TIER, state.settlement.settlers, Town.projects_through(Town.MAX_TIER))
+	var heard: Array[String] = []
+	for hearing: Dictionary in Town.court()["hearings"]:
+		if hearing["npc"] in Court.KEPT:
+			assert_eq(_next(), hearing["id"])
+			assert_true(Court.placed(folk, "town", state).any(func(who: Dictionary) -> bool: return who["id"] == hearing["npc"]), "%s is still there" % hearing["npc"])
+			heard.append(hearing["npc"])
+		state.mark_seen(Court.key(hearing["id"], hearing["options"][0]["id"]))
+	assert_eq(heard, Court.KEPT)
+
+
 func test_an_answer_is_kept_and_seen() -> void:
 	Court.rule(state, "taster", "all")
 	var after := GameStateScript.new()
@@ -64,7 +77,7 @@ func test_an_answer_is_kept_and_seen() -> void:
 	after.free()
 	var laid := Yards.RULINGS.map(func(piece: Dictionary) -> String: return piece["ruling"])
 	for ruling: String in Court.answers():
-		assert_true(Court.answers()[ruling]["option"].has("post") or ruling in laid, "%s is seen" % ruling)
+		assert_true(Court.answers()[ruling]["option"].has("post") or ruling in laid or not Realm.place(ruling.get_slice(":", 1)).is_empty(), "%s is seen" % ruling)
 	for ruling: String in laid:
 		assert_true(Court.answers().has(ruling), "%s is an answer" % ruling)
 
@@ -79,6 +92,16 @@ func test_who_is_at_court_is_not_in_the_village() -> void:
 	assert_eq(Court.placed([], RoomArt.HOME, state), [])
 
 
+func test_whoever_a_lead_waits_on_keeps_to_the_village() -> void:
+	Court.rule(state, "taster", "all")
+	_at(4, 8)
+	var at_court := func() -> bool: return Court.about(state).any(func(who: Dictionary) -> bool: return who["who"] == "villager_bram")
+	assert_true(at_court.call(), "at his post, beside the throne")
+	state.progression.quests["keepsake_bram"] = {"progress": 0}
+	state.progression.tracked = "keepsake_bram"
+	assert_false(at_court.call(), "his pail is brought to him at his wall")
+
+
 func test_they_stand_on_open_ground() -> void:
 	var map := MapData.load_tiered("town_house", [], Crowning.CASTLE)
 	var places: Array = [Town.court()["visitor"]]
@@ -87,3 +110,24 @@ func test_they_stand_on_open_ground() -> void:
 			places.append(Court.answers()[ruling]["option"]["post"])
 	for at: Dictionary in places:
 		assert_true(map.is_walkable(Vector2i(int(at["x"]), int(at["y"]))), str(at))
+
+
+## Sat down while still turning to the throne, drawn a moment on the way
+## between: the turn done, they sit on; a step another way gets them up.
+func test_the_throne_keeps_who_sits_down_mid_turn() -> void:
+	var hero: Player = add_child_autofree(preload("res://test/bare_hero.gd").new())
+	hero.drawing.raise_figure()
+	hero.gait.face("right")
+	hero.gait.walk("up", 1.5, 1.0 / 60.0)
+	assert_eq(hero.sprite.animation, &"walk_up_right", "mid-turn")
+	var seat := ThroneSeat.new()
+	seat.hero = hero
+	add_child_autofree(seat)
+	for tick in 8:
+		hero.gait.walk("up", 1.5, 1.0 / 60.0)
+		seat._process(1.0 / 60.0)
+	assert_eq(hero.sprite.animation, &"walk_up", "turned")
+	assert_false(seat.is_queued_for_deletion(), "still seated")
+	hero.gait.walk("down", 1.5, 1.0 / 60.0)
+	seat._process(1.0 / 60.0)
+	assert_true(seat.is_queued_for_deletion(), "up again")

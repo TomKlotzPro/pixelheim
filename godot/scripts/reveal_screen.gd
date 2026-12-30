@@ -20,8 +20,9 @@ extends Screen
 ## where the camera looks, when it isn't `at`, called: who must be there and
 ## where ({id: map pixels}), set: a node laid out in the town for the tour,
 ## play: what happens there before the words, `seconds` long, hail: everybody
-## hops for joy, asks: the answers it waits for, [{label, then: the stop that
-## comes of it}]}]
+## hops for joy, asks: the answers it waits for, [{label, shows: what changes
+## in the world while it is the one lit, then: the stop that comes of it}],
+## lit: which of them first}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
@@ -65,8 +66,13 @@ func _open() -> void:
 	world.camera_rig.follows = false
 	# The camera answers to the tour while the world is held.
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
+	# And the light is the hour's, when the clock has moved on for it (a supper).
+	world.lights.process_mode = Node.PROCESS_MODE_ALWAYS
 	# Every building on the tour shows its ruin until its stop: none is seen
 	# finished before it rises.
+	for stop in stops:
+		if stop.has("set"):
+			world.actors.add_child(stop["set"])
 	if world.map.id == "town":
 		var view: MapView = world.view
 		for i in stops.size():
@@ -79,8 +85,6 @@ func _open() -> void:
 				_rises[i] = rise
 			for who: Dictionary in stops[i].get("folk", []):
 				_folk.append(_stand_in(who))
-			if stops[i].has("set"):
-				world.actors.add_child(stops[i]["set"])
 	_next()
 
 
@@ -207,7 +211,7 @@ func _command(event: InputEvent) -> Callable:
 		# It waits: the one thing here that isn't skipped, nor answered before
 		# it is read.
 		return func() -> void: pass
-	var question := stops.find_custom(func(stop: Dictionary) -> bool: return stop.has("asks"))
+	var question := stops.find_custom(func(stop: Dictionary) -> bool: return stop.has("asks"), _index + 1)
 	if question > _index and _closes_on(event):
 		return _skip_to.bind(question)
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack"):
@@ -220,8 +224,8 @@ func _skip_to(index: int) -> void:
 	_next()
 
 
-## A question's answers, side by side under its words.
-func _ask(asks: Array) -> void:
+## A question's answers, side by side under its words, the `first` lit.
+func _ask(asks: Array, first: int) -> void:
 	var wide := 0.0
 	for i in asks.size():
 		var button := UiStyle.button(asks[i]["label"], _answer.bind(i))
@@ -237,7 +241,7 @@ func _ask(asks: Array) -> void:
 	wide = maxf(wide, Layout.words_width(caption))
 	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
 	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, CAPTION_FOOT + 20 - note.position.y)
-	_light(0)
+	_light(first)
 	_say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  answer")
 	Screen.hush()
 
@@ -246,6 +250,9 @@ func _light(index: int) -> void:
 	_lit = index
 	for i in _answers.size():
 		UiStyle.focus(_answers[i], i == _lit)
+	var shows: Callable = stops[_index]["asks"][_lit].get("shows", Callable())
+	if shows.is_valid():
+		shows.call()
 
 
 func _answer(index: int) -> void:
@@ -308,7 +315,7 @@ func _next() -> void:
 		if stop.get("hail", false) and not GameState.settings.reduce_motion:
 			_hail()
 		if stop.has("asks"):
-			_ask(stop["asks"])
+			_ask(stop["asks"], stop.get("lit", 0))
 	)
 	if stop.has("asks"):
 		return
@@ -364,6 +371,7 @@ func close() -> void:
 	if not _hero_was.is_empty():
 		_stand_hero(_hero_was[0], _hero_was[1])
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
+	world.lights.process_mode = Node.PROCESS_MODE_INHERIT
 	world.camera_rig.follows = true
 	world.camera_rig.cut()
 	super.close()

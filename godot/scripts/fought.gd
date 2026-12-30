@@ -26,6 +26,10 @@ static func caught(world: World, covers: Callable, attack := []) -> Array[Node2D
 		out.append(hero)
 	if up(world.companion) and covers.call(world.companion.global_position):
 		out.append(world.companion)
+	# The crown's company, where it fights beside them (RealmBattle).
+	for one: Companion in hero.get_tree().get_nodes_in_group(&"company") if hero.is_inside_tree() else []:
+		if up(one) and covers.call(one.global_position):
+			out.append(one)
 	return out
 
 

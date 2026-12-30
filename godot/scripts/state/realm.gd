@@ -7,7 +7,8 @@ extends RefCounted
 ## company marches under one of the guard (Guard), frees a small camp by
 ## itself overnight, and at a great one waits for the hero to fight beside it.
 ## What is kept lies in the settlement's `realm`: the camps free and the
-## places joined, each by the day, and where the company is.
+## places joined, each by the day, where the company is, and the country it
+## all becomes (Country).
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const DATA := "res://assets/data/realm.json"
@@ -16,6 +17,9 @@ const DATA := "res://assets/data/realm.json"
 const MARCH := 60
 ## A small camp's report comes from this hour on, the morning after.
 const MORNING := 6
+## No pack of the night rises this near a fire the crown keeps, in cells: as
+## far off as the fire is seen from (half the screen, corner to corner).
+const WATCH := 15
 
 static var _doc := {}
 
@@ -31,12 +35,12 @@ static func camps() -> Array:
 
 
 static func camp(id: String) -> Dictionary:
-	return _one(camps(), "id", id)
+	return one(camps(), "id", id)
 
 
 ## The camp a pack (combat.json's spawn) keeps, {} for any other pack.
 static func camp_of(spawn_id: String) -> Dictionary:
-	return _one(camps(), "spawn", spawn_id)
+	return one(camps(), "spawn", spawn_id)
 
 
 static func places() -> Array:
@@ -44,11 +48,64 @@ static func places() -> Array:
 
 
 static func place(id: String) -> Dictionary:
-	return _one(places(), "id", id)
+	return one(places(), "id", id)
 
 
 static func is_free(id: String, settlement: SettlementState) -> bool:
 	return settlement.realm.get("freed", {}).has(id)
+
+
+## The camps of map `map_id` the crown keeps.
+static func kept_on(map_id: String, settlement: SettlementState) -> Array:
+	return camps().filter(func(entry: Dictionary) -> bool: return entry["mapId"] == map_id and is_free(entry["id"], settlement))
+
+
+## What the crown has set down at them (`post`), the standard first, as
+## Hamlet.plan's entries: no tree's crown over any.
+static func laid(map_id: String, settlement: SettlementState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for entry: Dictionary in kept_on(map_id, settlement):
+		for piece: Dictionary in entry["post"]:
+			out.append({"art": piece["art"], "cell": _cell(piece), "clearing": true, "camp": entry["id"]})
+	return out
+
+
+## Who keeps them (`keepers`), as Npcs.on_map gives villagers: at their post by
+## day, by the fire after dark (Evenings), the first of them always; and
+## whoever stops by in their `hours`.
+static func keepers(map_id: String, settlement: SettlementState) -> Array:
+	var out := []
+	for entry: Dictionary in kept_on(map_id, settlement):
+		for i in entry["keepers"].size():
+			out.append(entry["keepers"][i].merged({"id": "post_%s_%d" % [entry["id"], i], "mapId": map_id, "camp": entry["id"]}))
+	return out
+
+
+## `spawn` (combat.json's) where its pack lives now: off at `away` once the
+## crown keeps its camp.
+static func housed(spawn: Dictionary, settlement: SettlementState) -> Dictionary:
+	var entry := camp_of(spawn.get("id", ""))
+	return spawn.merged(entry["away"], true) if not entry.is_empty() and is_free(entry["id"], settlement) else spawn
+
+
+## Whether `spawn`'s pack stays in the dark: one of the night, its home within
+## WATCH of a camp the crown keeps, where its first keeper sits by the fire.
+static func keeps_off(spawn: Dictionary, settlement: SettlementState) -> bool:
+	return Packs.of_the_night(spawn) and kept_on(spawn["mapId"], settlement).any(func(entry: Dictionary) -> bool:
+		return Vector2(_cell(spawn) - _cell(entry["keepers"][0]["evening"])).length() <= WATCH)
+
+
+## Those of `folk` (Folk.on) who aren't out at the head of the company.
+static func at_home(folk: Array, settlement: SettlementState) -> Array:
+	var gone := out(settlement)
+	if gone.is_empty():
+		return folk
+	var lead: Array = Guard.one(camp(gone["camp"])["lead"])["who"]
+	return folk.filter(func(npc: Dictionary) -> bool: return npc["id"] not in lead)
+
+
+static func _cell(row: Dictionary) -> Vector2i:
+	return Vector2i(int(row["x"]), int(row["y"]))
 
 
 ## Where the company is, {camp, since}; {} at home.
@@ -105,6 +162,22 @@ static func back(state: GameStateScript) -> Dictionary:
 	return entry if entry.get("alone", false) else {}
 
 
+## What the journal says while the company is out: {title, step, detail}, and
+## at a great camp where to join it, {mapId, cell}; {} at home.
+static func notice(settlement: SettlementState) -> Dictionary:
+	var entry := camp(out(settlement).get("camp", ""))
+	if entry.is_empty():
+		return {}
+	var said := {"title": Text.t("The company"), "step": Text.t("Back in the morning: %s") % entry["land"], "detail": entry["sent"]}
+	if not entry["alone"]:
+		said["step"] = Text.t("Join the company: %s") % entry["land"]
+		said["mapId"] = entry["mapId"]
+		for spawn: Dictionary in Bestiary.spawns_on(entry["mapId"]):
+			if spawn["id"] == entry["spawn"]:
+				said["cell"] = Vector2i(int(spawn["x"]), int(spawn["y"]))
+	return said
+
+
 ## Free from now on, the company home, and the village's latest news.
 static func free_camp(id: String, state: GameStateScript) -> void:
 	var freed: Dictionary = state.settlement.realm.get_or_add("freed", {})
@@ -124,6 +197,36 @@ static func joined(settlement: SettlementState) -> Array:
 	return places().filter(func(entry: Dictionary) -> bool: return has_joined(entry["id"], settlement))
 
 
+## What stands on `map_id` since its place joined, laid as a hub's own dressing
+## is: the crown's standard, and what was promised once it is done.
+static func dressing(map_id: String, settlement: SettlementState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for entry: Dictionary in joined(settlement):
+		if entry["mapId"] == map_id:
+			var laid: Array = entry["standards"] + ([] if owed(entry["id"], settlement) else [entry["promise"]["piece"]])
+			for piece: Dictionary in laid:
+				out.append(piece.merged({"cell": Routes.cell_of(piece["cell"])}, true))
+	return out
+
+
+## Whether `id` joined on the crown's word alone, and waits for it still.
+static func owed(id: String, settlement: SettlementState) -> bool:
+	return has_joined(id, settlement) and not settlement.realm["joined"][id].get("kept", false)
+
+
+## The crown's word to `id` kept, and paid: what is said as it goes, "" when it
+## can't be.
+static func keep(id: String, state: GameStateScript) -> String:
+	var asked: Dictionary = place(id)["promise"]
+	if state.pack.gold < int(asked["cost"]):
+		return ""
+	state.pack.gold -= int(asked["cost"])
+	state.settlement.realm["joined"][id]["kept"] = true
+	state.pack_changed()
+	state.save_now()
+	return asked["line"]
+
+
 ## `id` joins; `kept` whether what it was promised is done already.
 static func join(id: String, kept: bool, state: GameStateScript) -> void:
 	var with: Dictionary = state.settlement.realm.get_or_add("joined", {})
@@ -132,7 +235,29 @@ static func join(id: String, kept: bool, state: GameStateScript) -> void:
 	state.save_now()
 
 
-static func _one(list: Array, by: String, value: String) -> Dictionary:
+## The country it is once all five have joined (Country), {name, cloth, device,
+## day}; {} until then.
+static func country(settlement: SettlementState) -> Dictionary:
+	return settlement.realm.get("country", {})
+
+
+## The words and the choices of its birth (Country).
+static func birth() -> Dictionary:
+	return _data()["country"]
+
+
+## The colours it hangs, a cloth and what is on it, as the pictures end
+## (`standard_red_crown`): the crown's own until the country has chosen.
+static func flag(settlement: SettlementState) -> String:
+	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown")]
+
+
+## The flag round the village's walls (Royal), "" for bare stone.
+static func on_walls(settlement: SettlementState) -> String:
+	return flag(settlement) if Royal.stands(Royal.WALLS, settlement) else ""
+
+
+static func one(list: Array, by: String, value: String) -> Dictionary:
 	for entry: Dictionary in list:
 		if entry[by] == value:
 			return entry

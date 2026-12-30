@@ -135,6 +135,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 - One rig for all: cells of 48, the ground line at 40, rows for front, right side and back. The left is the right mirrored: no letter, no scar on one side only.
 - The hero is layers on that rig: `body_<item id>`, `head_<item id>`, `weapon_<sprite>`, `shield_<shape>`, `hand`. A new item that shows needs its layer in `hero.py` (`test_outfit`).
+- The hero alone has two more rows, `quarter` (down and right) and `away` (up and right), standing and walking. A chest turns for both by itself (`TURN` in `hero.py`); a hat, a haircut, a shield's face or anything wider than the chest needs a map of its own for each. Take the way from `Gait.heading`.
 - How the hero looks (chosen at creation, `HeroArt.CHOICES`, `--hero-look braid,jet,umber`): a cut of the hair is a drawing of its own under each hat that lets it show (`head_<hat>_<cut>`), its colour and the skin's a swap of exact tones (`swap` in hero.json, `dyes` in doll.json): in a head, those tones are the hair's and the skin's alone, the tools stop on a clash.
 - What is worn is one design in three drawings: its icon (`icons_*.py`), the book's figure (`doll_art.py`) and the map (`hero.py`). Change one, bring the other two; a stranger must match them (`test_worn_colours` holds the hue). An item's `tint` dyes its steel, and the whole of a bow.
 - Horns, plumes and brims are drawn to the cell's edge: `hero.py` stops at a frame that touches it.

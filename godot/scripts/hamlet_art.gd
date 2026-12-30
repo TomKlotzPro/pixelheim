@@ -28,10 +28,13 @@ const AFLOAT_SINK := 1
 ## Our own things that stand on more than a cell: how many across.
 const WIDE := {
 	"well": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
-	"boat": 3, "boat_sail": 3, "boat_pots": 3, "nets": 3, "fish_rack": 2, "creels": 2,
+	"boat": 3, "boat_sail": 3, "boat_pots": 3, "nets": 3, "fish_rack": 2, "creels": 2, "spear_rack": 2, "supply_crates": 2,
 	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "dye_tubs": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
+	"wardrobe": 2, "wardrobe_home": 2, "cat_debt": 2, "cat_cushion": 2, "bottle_line": 3, "tea_table": 2,
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2, "long_table": 3,
 	"charred_heap": 3, "saved": 3, "goose_guard": 2, "bard_stool": 2, "eggs": 2, "gifts": 2, "cheese_tax": 2,
+	"miners_bath": 3, "ferry_bench": 2, "mess_table": 3, "yard_stove": 2,
+	"garden_hedge_nw": 3, "garden_hedge_ne": 3, "garden_hedge_sw": 3, "garden_hedge_se": 3, "garden_arch": 2, "garden_basin": 2, "garden_gravel": 8,
 }
 
 static var _afloat := {}
@@ -74,6 +77,12 @@ static func size(name: String) -> Vector2i:
 ## (`_2`, `_3`); its foot is hers.
 static func plain(name: String) -> String:
 	return name.trim_suffix("_snow").trim_suffix("_shut").trim_suffix("_2").trim_suffix("_3")
+
+
+## Whether `art` is a length of something that runs on up the map, cell after
+## cell (the gardens' hedge and beds), so where it ends is no edge.
+static func goes_on(art: String) -> bool:
+	return art.begins_with("garden_side") or art.begins_with("garden_red") or art.begins_with("garden_white")
 
 
 ## How many cells across piece `name` stands: a tent (TentArt), two.

@@ -802,25 +802,9 @@ static func keycap(key: String, small := false, slim := false) -> PanelContainer
 	return cap
 
 
-## A keycap on the world's own pixel grid (the prompt over a villager or a
-## chest): the same key at 1x, its label in the font's own pixels, scaled
-## with the world by the camera.
-static func world_keycap(key: String) -> PanelContainer:
-	var cap := Keycap.new()
-	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cap.world = true
-	cap.add_theme_stylebox_override("panel", keycap_style(false, false, 1))
-	cap.label = Label.new()
-	cap.label.add_theme_font_override("font", pixel_font())
-	cap.label.add_theme_font_size_override("font_size", BODY_PX)
-	cap.label.add_theme_color_override("font_color", INK)
-	cap.label.add_theme_constant_override("line_spacing", -2)
-	cap.label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cap.label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	cap.add_child(cap.label)
-	cap.custom_minimum_size = Vector2(11, 0)
-	cap.show_key(key)
-	return cap
+## The paper of the tag over whoever E would meet (PromptTag).
+static func hail() -> StyleBoxTexture:
+	return _piece("hail")
 
 
 ## Relabels a keycap (a rebound key).
@@ -828,8 +812,7 @@ static func keycap_text(cap: PanelContainer, key: String) -> void:
 	(cap as Keycap).show_key(key)
 
 
-## A keycap's frame, up or `pressed`, at UI_SCALE (or `scale` 1 for one in
-## the world, on its pixel grid): the face, lit along its top and left
+## A keycap's frame, up or `pressed`, at UI_SCALE: the face, lit along its top and left
 ## edges, a darker lip below it, a dark outline with stepped corners.
 ## Pressed, the face drops a pixel onto a thinner lip, so its label dips.
 ## `slim` (PIX-395): a keyed plank's cap with the kit, whose face is 22 px

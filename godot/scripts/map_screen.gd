@@ -109,7 +109,7 @@ func _add_title() -> void:
 	heading.position = UiStyle.TITLE_AT
 	heading.add_theme_constant_override("separation", 20)
 	add_child(heading)
-	title = UiStyle.title(Depths.page_title(world.map.id))
+	title = UiStyle.title(_named(world.map.id))
 	heading.add_child(title)
 	pager = HBoxContainer.new()
 	pager.add_theme_constant_override("separation", 10)
@@ -119,6 +119,12 @@ func _add_title() -> void:
 	counter = UiStyle.label("", 12, UiStyle.DUSK)
 	pager.add_child(counter)
 	pager.add_child(UiStyle.button(">", _turn.bind(1)))
+
+
+## Page `map_id`'s name, with the country it is part of (Country).
+static func _named(map_id: String) -> String:
+	var country := Country.over(map_id, GameState.settlement)
+	return Depths.page_title(map_id) if country == "" else "%s, %s" % [Depths.page_title(map_id), country]
 
 
 ## The map in its frame, as big on every page.
@@ -304,7 +310,7 @@ func _show() -> void:
 	painting.village = _village_on(on_page)
 	painting.paint(on_page, px, home, destination)
 	blank.visible = painting.bare()
-	title.text = Depths.page_title(page)
+	title.text = _named(page)
 	pager.visible = pages.size() > 1
 	# "Map" before it: alone beside a dungeon's name it read as its floor.
 	counter.text = Text.t("Map %d / %d") % [pages.find(page) + 1, pages.size()]
