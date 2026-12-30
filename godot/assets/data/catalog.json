@@ -2460,7 +2460,7 @@
       "damage": 26,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [0.96, 0.62, 0.44]
+      "tint": [0.82, 0.62, 0.8]
     },
     "second_opinion": {
       "name": "Second Opinion",

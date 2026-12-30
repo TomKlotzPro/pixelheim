@@ -753,11 +753,11 @@
    2
   ],
   "weapon/mace_metal": [
-   67,
-   134
+   68,
+   129
   ],
   "weapon/mace_rest": [
-   66,
+   67,
    76
   ],
   "weapon/rapier_metal": [
@@ -881,7 +881,7 @@
    ],
    "mace": [
     83,
-    109
+    102
    ],
    "rapier": [
     74,

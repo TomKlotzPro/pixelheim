@@ -113,9 +113,9 @@ def forged(c, h, d, pts, ramp, tone, light=1, dark=1):
     c.fill(m, ramp, tone + light * (m & ~move(m, -x, -y)).astype(int) - dark * (m & ~move(m, x, y) & move(m, -x, -y)).astype(int))
 
 
-def tail(h, d, most):
-    """How far behind the fist a long haft can go and keep off the edge of its cell."""
-    return next(n for n in range(most, 1, -1) if all(3 <= v <= rig.CELL - 5 for v in at(h, d, -n)))
+def tail(h, d, most, low=rig.CELL - 5):
+    """How far behind the fist a long haft can go, keep off the edge of its cell and above the row `low`."""
+    return next(n for n in range(most, 1, -1) if all(3 <= v <= rig.CELL - 5 for v in at(h, d, -n)) and at(h, d, -n)[1] <= low)
 
 
 def greatsword(c, h, d, lead, long, _):
@@ -127,7 +127,9 @@ def greatsword(c, h, d, lead, long, _):
 
 
 def spear(c, h, d, lead, long, rests):
-    rod(c, at(h, d, -tail(h, d, 12 if rests else 7)), at(h, d, long - 6), 2, 'timber', 3)  # no shaft across their face as they strike
+    # Planted, its foot is on the ground with theirs; carried, well off it; and no shaft across their face as they strike.
+    back = tail(h, d, 12, 39 if abs(d[0]) < .1 else 37) if rests else tail(h, d, 7)
+    rod(c, at(h, d, -back), at(h, d, long - 6), 2, 'timber', 3)
     x, y = at(h, d, long - 9)  # its tassel, which hangs however the shaft is held
     c.map(x - 1, y, ['rRRx', '.rRx', '.r.x'], S)
     rod(c, at(h, d, long - 8), at(h, d, long - 7), 2, 'gilt', 3)
@@ -251,7 +253,7 @@ def lay_stock(c, stock, arc):
     c.fill(m, 'stone', 3 + (m & ~move(m, 1, 0) & ~move(m, 0, 1)).astype(int) * 2)
 
 
-SLUNG = {'front': ((27, 31), 132), 'side': ((17, 35), 103), 'back': ((16, 35), 48), 'quarter': ((26, 35), 125), 'away': ((17, 35), 58)}
+SLUNG = {'front': ((25, 33), 140), 'side': ((17, 36), 113), 'back': ((17, 36), 44), 'quarter': ((24, 35), 134), 'away': ((17, 36), 54)}
 
 
 def slung_crossbow(c, p):
