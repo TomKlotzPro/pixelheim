@@ -27112,6 +27112,10 @@ msgstr ""
 msgid "Dropped!"
 msgstr ""
 
+#: scripts/features/landmarks/landmarks.gd
+msgid "Do...do"
+msgstr ""
+
 #: scripts/features/lookout/lookout.gd
 msgid "By day the Reach is only ash and roads from up here. Come back after dark, when the lamps are lit."
 msgstr ""
