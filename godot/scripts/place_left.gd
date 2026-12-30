@@ -10,6 +10,8 @@ extends Sprite2D
 ## It is the world alone, drawn once more by an eye of its own: no HUD in it,
 ## none of the light's passes over the screen, which lie over the picture as
 ## they do over the world, and neither the hero nor who walks with them.
+## It melts on while a screen holds the world: news told on the way in stopped
+## it there, half of it over the square for as long as the news lasted.
 
 const SECONDS := 0.35
 ## What isn't in the picture is on this layer alone while it is taken.
@@ -18,6 +20,10 @@ const NOT_SEEN := 1 << 9
 var elapsed := 0.0
 var _world: World
 var _eye: SubViewport
+
+
+func _init() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 ## The world as it stands, in a picture ready two frames from now (`shown`);
@@ -32,7 +38,7 @@ static func hold(world: World) -> PlaceLeft:
 	eye.world_2d = root.world_2d
 	eye.use_hdr_2d = root.use_hdr_2d
 	eye.canvas_item_default_texture_filter = root.canvas_item_default_texture_filter
-	eye.size = Vector2i(root.get_texture().get_size())
+	eye.size = pixels(root)
 	eye.canvas_cull_mask = root.canvas_cull_mask & ~NOT_SEEN
 	eye.render_target_update_mode = SubViewport.UPDATE_ONCE
 	left._eye = eye
@@ -50,6 +56,13 @@ static func hold(world: World) -> PlaceLeft:
 	eye.canvas_transform = Transform2D(0.0, Vector2.ONE * world.camera_rig.stretch(), 0.0, Vector2.ZERO) * root.canvas_transform
 	left.transform = eye.canvas_transform.affine_inverse()
 	return left
+
+
+## How many pixels `screen` shows its canvas with. Not its texture's own size,
+## which counts the window's stretch twice: on a dense screen the picture went on
+## past the view, over ground nobody had drawn.
+static func pixels(screen: Viewport) -> Vector2i:
+	return Vector2i((screen.get_visible_rect().size * screen.get_final_transform().get_scale()).round())
 
 
 func _unseen(layer: int) -> void:

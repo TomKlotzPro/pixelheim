@@ -971,7 +971,7 @@ func test_a_story_build_waits_out_a_change_of_place() -> void:
 
 
 ## The world as the board's and the post's close and the morning after the
-## Night of Bells ask it (Stage.after_board, Stage.after_post, Night._day):
+## Night of Bells find it (Stage.after_board, Stage.after_post, Night._day):
 ## its map, the hero's cell, the hushes asked (`must` or not), given or
 ## dropped (a story's never is: World.hushed_build), and each place drawn,
 ## with the way it was come to (World.go, PIX-500).
@@ -1001,6 +1001,26 @@ class BoardWorld extends "res://test/bare_world.gd":
 		return true
 
 
+## The hero's map drawn again unseen (Arrival.draw_grown), given or not.
+class Grown extends Arrival:
+	var given := true
+	var asked := 0
+	var begun := 0
+
+	func draw_grown() -> bool:
+		asked += 1
+		return given
+
+	func begin_grown() -> void:
+		begun += 1
+
+
+## The hero free to have their own map drawn again round them.
+class Walks extends Crossing:
+	func walks_on() -> bool:
+		return true
+
+
 class Said extends Messages:
 	var lines: Array = []
 
@@ -1008,12 +1028,16 @@ class Said extends Messages:
 		lines.append_array(more)
 
 
-## PIX-420: a place grown round the hero (back from the board with something
-## built, a piece of post that grew a hub) is drawn again only through the
-## hush (World.hushed_build), and not at all while a change of place already
-## waits on it.
-func test_the_town_after_the_board_waits_on_the_hush() -> void:
+## A place grown round the hero (back from the board with something built, a
+## piece of post that grew a hub) is drawn again with no dark and no door, then
+## told; and while a change of place holds the hero, neither: its news waits.
+## (Until 2026-12-30 it came in from a dark, after the music's hush, and Tom
+## found the town blinking at each thing he bought.)
+func test_the_town_after_the_board_is_drawn_again_with_no_dark() -> void:
 	var world: BoardWorld = autofree(BoardWorld.new())
+	var grown := Grown.new()
+	world.arrival = autofree(grown)
+	world.harness = true
 	world.map.id = "town"
 	var stage: Stage = autofree(Stage.new())
 	stage.world = world
@@ -1022,28 +1046,29 @@ func test_the_town_after_the_board_waits_on_the_hush() -> void:
 	# PIX-504: the game quit with the board open, its ledger leaving the tree
 	# after the world has.
 	await stage.after_board()
-	assert_eq([world.asked, world.drawn], [[], []], "no town drawn on a world out of the tree")
+	assert_eq(grown.asked, 0, "no town drawn on a world out of the tree")
 	add_child(world)
-	world.hush_given = false
+	grown.given = false
 	await stage.after_board()
-	assert_eq(world.drawn, [], "not drawn while another change of place holds the hush")
-	world.hush_given = true
+	assert_eq([grown.asked, GameState.reveals.size()], [1, 1], "gone elsewhere meanwhile: told as they come back")
+	grown.given = true
 	await stage.after_board()
+	assert_eq([grown.asked, GameState.reveals.size()], [2, 0], "told once it is drawn")
+	# A work paid for is begun for its tour to bring in; with no tour (a
+	# harness run's), it is drawn all the same.
+	world.crossing = autofree(Walks.new())
+	GameState.reveals.assign(["project:the_inn"])
+	await stage.after_board()
+	assert_eq([grown.begun, grown.asked, GameState.reveals.size()], [1, 3, 0], "no tour, and the work is there")
 	GameState.reveals.assign(kept)
-	assert_eq(world.drawn, [["town", Vector2i(43, 27), Passage.REDRAW]], "drawn again once the hush is given, no door")
 	var post: PostState = GameState.post
 	GameState.post = PostState.new()
 	Routes.tally(GameState.post, "saltmere", "bram", int(Hubs.marks()[0]))
 	world.map.id = "saltmere"
-	world.drawn.clear()
-	world.hush_given = false
-	await stage.after_post()
-	assert_eq(world.drawn, [], "a hub grown by the post: not drawn while the hush is held")
-	world.hush_given = true
 	await stage.after_post()
 	GameState.post = post
-	assert_eq(world.drawn, [["saltmere", Vector2i(43, 27), Passage.REDRAW]], "drawn again once it is given, no door")
-	assert_eq(world.asked, [false, false, false, false], "neither is a story's")
+	assert_eq(grown.asked, 4, "a hub grown by the post the same way")
+	assert_eq([world.asked, world.drawn], [[], []], "and neither through a dark")
 
 
 ## PIX-420 review: the morning after the Night of Bells is the story's: its

@@ -74,8 +74,11 @@ inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 
 # Every room entered (PIX-318): each drawn whole, walls and
 # a floor, the stair down in the keep and the observatory.
 rooms | --map observatory rooms | map=observatory rooms=furnished 9/9 stairs keep,observatory | rooms
-# Back from the board with the village rebuilt, faded in from the dark (PIX-238).
+# Back from the board with the village rebuilt: its tour at once, never a dark
+# (PIX-238), and left with Esc or E after E it all stands.
 rebuilt | --map town --town-tier 2 rebuilt fades | open=reveal_screen dark=0 | town story screen
+rebuilt-left | --map town --town-tier 2 --rise street_lamps fades --keys esc --wait 0.4 | open=none dark=0 rise=built | town story screen
+rebuilt-hurried | --map town --town-tier 2 --rise street_lamps fades --keys e,e,e --wait 0.4 | open=none dark=0 rise=built | town story screen
 # A building rises out of its ruin at its stop on the tour, never over a
 # dark screen (PIX-264); with Reduce motion the ruin simply cuts to it.
 rise | --map town --rise odos_store fades --wait 1.6 | open=reveal_screen dark=0 rise=built | town story screen

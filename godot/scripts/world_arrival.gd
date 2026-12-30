@@ -99,6 +99,18 @@ func look_ahead(cell: Vector2i) -> void:
 ## it to see (Passage.UNSEEN): whoever asks sees to it that what changed is out
 ## of sight. True once it has.
 func draw_again() -> bool:
+	if not draw_again_begun():
+		return false
+	if _ahead.view.data.id != world.map.id or not drawn_ahead():
+		return false
+	# They have walked on since it was begun.
+	_ahead.view.arrival = world.player_cell
+	world.go(_ahead.view.data, world.player_cell, Passage.UNSEEN)
+	return true
+
+
+## Whether the hero's own map is being drawn again: begun now if nothing is.
+func draw_again_begun() -> bool:
 	if world.crossing.passing:
 		return false
 	if _ahead == null:
@@ -106,12 +118,39 @@ func draw_again() -> bool:
 		draw_ahead(place, world.player_cell, true)
 		_ahead.budget = MapAhead.WALKING_MS
 		_ahead.drawn_from = [_as_it_stands(), place.grid.hash()]
-	if _ahead.view.data.id != world.map.id or not drawn_ahead():
-		return false
-	# They have walked on since it was begun.
-	_ahead.view.arrival = world.player_cell
-	world.go(_ahead.view.data, world.player_cell, Passage.UNSEEN)
 	return true
+
+
+## The hero's own map begun again with what has just been built on it, out of
+## sight, a little of each frame.
+func begin_grown() -> void:
+	# Begun for the gate near by, or before this was built.
+	drop_ahead()
+	if draw_again_begun():
+		_ahead.budget = MapAhead.BUDGET_MS
+
+
+## All that is left of the map being drawn ahead, at once.
+func finish_ahead() -> void:
+	if _ahead != null:
+		_ahead.finish()
+
+
+## The hero's own map drawn again with what has just been built or has grown
+## there (Stage.after_board): hidden, a little of each frame, then in the old
+## one's place with nothing of it to see, for its tour to open in that same
+## frame. True once it is; false when the hero went elsewhere meanwhile: it is
+## told as they come back.
+func draw_grown() -> bool:
+	# Begun for the gate near by, or before this was built.
+	drop_ahead()
+	var place := world.map.id
+	var here := func() -> bool: return world.is_inside_tree() and world.map.id == place and not world.crossing.passing
+	while here.call() and not draw_again():
+		if _ahead != null:
+			_ahead.budget = MapAhead.BUDGET_MS
+		await get_tree().process_frame
+	return here.call()
 
 
 ## `place` as it was drawn ahead of the gate, if that is still how it stands
@@ -365,6 +404,16 @@ func _tell(next: MapData, arrival: Vector2i, how: int, changing: bool, first_vis
 		world.camera_rig.set_bounds(_bounds_of(next), Passage.does(how, Passage.PLACED))
 
 
+## What was built since, and a hub grown since the hero was last there: each has
+## its tour. Through the village's gate, once they have walked in: it holds the
+## world, and them under the arch with it.
+func _tell_news() -> void:
+	while world.crossing.passing:
+		await get_tree().process_frame
+	world.stage.play_reveals()
+	world.stage.play_hub_tour()
+
+
 ## What the camera is held in on `map`: a room is drawn a row over its cells,
 ## its back wall's coping, and its last row is the yard past its door; so it
 ## stands between the Next line and the dock, which cover neither its windows
@@ -379,9 +428,7 @@ func _wake(next: MapData, how: int, changing: bool, leaving: bool) -> void:
 	# What the hero's back brings (a frame's end from now: an arrival under
 	# cover is still on its way before this, and they would be dropped).
 	if Passage.does(how, Passage.NEWS):
-		world.stage.play_reveals.call_deferred()
-		# A hub grown since the hero was last there has its tour.
-		world.stage.play_hub_tour.call_deferred()
+		_tell_news.call_deferred()
 	# Not where a story's arrival has already set another place (staged, it
 	# had a frame to): the scene's end brings the foes back (Cutscene).
 	if leaving and world.map == next:

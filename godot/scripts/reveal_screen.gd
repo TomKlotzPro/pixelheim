@@ -34,6 +34,10 @@ const HOP := 5.0
 const HOPS := 4
 ## Between two answers.
 const ANSWERS_APART := 24.0
+## The town is still on the screen as it was before the board, and the one paid
+## for is being drawn out of sight: it comes as the camera rests on the first
+## stop, what is new in it kept down till its own moment (_change_town).
+var redraws := false
 var world: World
 ## What comes after the last stop (the ending's credits).
 var on_done := Callable()
@@ -69,15 +73,23 @@ func _open() -> void:
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	# And the light is the hour's, when the clock has moved on for it (a supper).
 	world.lights.process_mode = Node.PROCESS_MODE_ALWAYS
-	# Every building on the tour shows its ruin until its stop: none is seen
-	# finished before it rises.
+	if not redraws:
+		_set_out()
+	_next()
+
+
+## Every building on the tour shows its ruin until its stop: none is seen
+## finished before it rises. And who its words are about, stood there.
+func _set_out() -> void:
 	for stop in stops:
+		if stop.has("crowd"):
+			OpenGround.gather(world.view, stop)
 		if stop.has("set"):
 			world.actors.add_child(stop["set"])
 	if world.map.id == "town":
 		var view: MapView = world.view
 		for i in stops.size():
-			if stops[i].has("project") or stops[i].has("grown_from"):
+			if not _rises.has(i) and (stops[i].has("project") or stops[i].has("grown_from")):
 				var rise := RebuildRise.new()
 				rise.world = world
 				rise.project_id = stops[i].get("project", "")
@@ -86,7 +98,88 @@ func _open() -> void:
 				_rises[i] = rise
 			for who: Dictionary in stops[i].get("folk", []):
 				_folk.append(_stand_in(who))
-	_next()
+
+
+## The town paid for takes the place of the one on the screen, with nothing of
+## it to see: the old ground stays over the new, what is gone from it still
+## stands and what is new waits. The first stop melts the old away; the rest of
+## what an age brings comes a place at a time, its houses each at a stop of its
+## own, then what stands on the square as it is named.
+func _change_town() -> void:
+	redraws = false
+	var was := world.view
+	var kept := MapView.new(was.data, null)
+	kept.under = was.under
+	kept.stand = was.stand
+	kept.ground_tint = was.ground_tint
+	# Not taken down with it (MapView.clear, Arrival._leave): the ruin's walls
+	# and hearth stand till it gives way.
+	for node in get_tree().get_nodes_in_group("decor"):
+		if kept.stand.is_ancestor_of(node) or kept.under.is_ancestor_of(node):
+			node.remove_from_group("decor")
+	was.under = null
+	was.stand = null
+	world.arrival.finish_ahead()
+	if not world.arrival.draw_again():
+		was.under = kept.under
+		was.stand = kept.stand
+		return
+	var stood := {}
+	for node: Node in kept.stand.get_children():
+		if node is AnimatedSprite2D:
+			(node as Node2D).hide()
+		elif node is Node2D:
+			stood[_likeness(node as Node2D)] = node
+	var fresh: Array[Node2D] = []
+	for node: Node in world.view.stand.get_children():
+		if not node is Node2D or node is AnimatedSprite2D:
+			continue
+		var like := _likeness(node as Node2D)
+		if stood.has(like):
+			(stood[like] as Node2D).hide()
+			stood.erase(like)
+		else:
+			fresh.append(node)
+	var homes := was.homes.map(func(home: Dictionary) -> Rect2i: return home["rect"])
+	var grows := stops.find_custom(func(stop: Dictionary) -> bool: return stop.has("age"))
+	if grows > _index:
+		for home: Dictionary in world.view.homes:
+			var rect: Rect2i = home["rect"]
+			if rect not in homes and rect not in Town.footprint(stops[_index].get("project", "")):
+				stops.insert(grows, {"at": Vector2(rect.get_center() * MapView.TILE) + Stage.BUILDING_FRAMING, "line": "", "raises": rect})
+				grows += 1
+				# Its own stop has it down, no other.
+				fresh.erase(world.view.houses.get(rect))
+	var seen := get_viewport().get_visible_rect().size / world.camera_rig.camera.zoom + Vector2.ONE * MapView.TILE * 2
+	for i in range(_index, stops.size()):
+		if i != _index and not stops[i].has("raises") and not stops[i].has("age"):
+			continue
+		var rise := RebuildRise.new()
+		rise.world = world
+		rise.project_id = stops[i].get("project", "")
+		rise.grown_from = stops[i].get("grown_from", "")
+		rise.raises = stops[i].get("raises", Rect2i())
+		var middle: Vector2 = world.camera_rig.camera.get_screen_center_position() if i == _index else stops[i]["at"]
+		rise.zone = Rect2(middle - seen / 2.0, seen)
+		if i == _index:
+			rise.left = kept
+			rise.gone.assign(stood.values())
+		rise.fresh.assign(fresh.filter(func(node: Node2D) -> bool: return rise.zone.has_point(node.position)))
+		fresh = fresh.filter(func(node: Node2D) -> bool: return not rise.zone.has_point(node.position))
+		world.view.ground.add_child(rise)
+		_rises[i] = rise
+	_set_out()
+
+
+## What a thing that stands on the map is known by: where, and its picture.
+static func _likeness(node: Node2D) -> Array:
+	var art: Variant = null
+	for one: Node in [node] + node.get_children():
+		if one is Sprite2D:
+			var cut := (one as Sprite2D).texture as AtlasTexture
+			art = [cut.atlas, cut.region] if cut != null else (one as Sprite2D).texture
+			break
+	return [node.position, art]
 
 
 ## What the keys do here, on the plate at the top.
@@ -137,8 +230,9 @@ func _gather(stop: Dictionary) -> void:
 		elif not known.is_empty():
 			_folk.append(_stand_in(known))
 			_listen(_folk.back(), stop["called"][id], stop["hero"])
-	# Clear of what the square is dressed with that day.
-	var spots: Array = stop["crowd"].filter(func(at: Vector2) -> bool: return world.map.is_walkable(Packs.cell_of(at)))
+	# On open ground (OpenGround.gather), and not over one who stays.
+	var staying := about.slice(stop["crowd"].size()).map(func(villager: Npc) -> Rect2: return villager.figure())
+	var spots: Array = stop["crowd"].filter(func(at: Vector2) -> bool: return not staying.any(func(figure: Rect2) -> bool: return figure.intersects(Rect2(at + OpenGround.FIGURE.position, OpenGround.FIGURE.size))))
 	for i in mini(about.size(), spots.size()):
 		_come.append(about[i])
 		_listen(about[i], spots[i], stop["hero"])
@@ -280,6 +374,11 @@ func _next() -> void:
 	for tween: Tween in [_tour, _detail_in]:
 		if tween != null:
 			tween.kill()
+	# Moved on before the town had changed: it has now.
+	if redraws and _index > 0:
+		_index -= 1
+		_change_town()
+		_index += 1
 	# Moved on mid-rise, the last stop's building stands at once.
 	_stand(_index - 1)
 	if _index >= stops.size():
@@ -295,6 +394,25 @@ func _next() -> void:
 		_gather(stop)
 	_tour = world.camera_rig.camera.create_tween()
 	_tour.tween_property(world.camera_rig.camera, "global_position", stop.get("view", stop["at"]), 0.0 if GameState.settings.reduce_motion else 0.9).set_trans(Tween.TRANS_SINE)
+	if redraws:
+		_tour.tween_callback(_come_to_rest.bind(_index))
+		return
+	_play(stop)
+
+
+## The camera is on the first stop: the town changes there, once it is drawn.
+func _come_to_rest(index: int) -> void:
+	while redraws and _index == index and is_inside_tree() and not world.arrival.drawn_ahead():
+		await get_tree().process_frame
+	if not redraws or _index != index or not is_inside_tree():
+		return
+	_change_town()
+	_tour = world.camera_rig.camera.create_tween()
+	_play(stops[_index])
+
+
+## What happens at a stop once the camera is there, then its words.
+func _play(stop: Dictionary) -> void:
 	var rise: RebuildRise = _rises.get(_index)
 	if rise != null:
 		_tour.tween_callback(rise.play)
@@ -329,7 +447,7 @@ func _next() -> void:
 	if stop.has("asks"):
 		return
 	# Long enough to read the lines (the dawn's are long).
-	_tour.tween_interval(UiStyle.reading_seconds(stop["line"] + " " + stop.get("detail", "")))
+	_tour.tween_interval(UiStyle.reading_seconds(stop["line"] + " " + stop.get("detail", "")) if stop["line"] != "" else 0.4)
 	_tour.tween_callback(_next)
 
 
@@ -364,6 +482,8 @@ func _stand(index: int) -> void:
 func close() -> void:
 	if _tour != null:
 		_tour.kill()
+	if redraws:
+		_change_town()
 	# Skipped, every building on the tour stands.
 	for index: int in _rises:
 		_stand(index)
@@ -381,8 +501,12 @@ func close() -> void:
 		_stand_hero(_hero_was[0], _hero_was[1])
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
 	world.lights.process_mode = Node.PROCESS_MODE_INHERIT
-	world.camera_rig.follows = true
+	# The camera eases back to the hero from the last thing it looked at.
+	var seen := world.camera_rig.camera.global_position
 	world.camera_rig.cut()
+	if not GameState.settings.reduce_motion:
+		world.camera_rig.camera.global_position = seen
+	world.camera_rig.take_back()
 	super.close()
 	if on_done.is_valid():
 		on_done.call()

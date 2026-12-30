@@ -270,8 +270,8 @@ func step_reveal() -> void:
 
 func step_rebuilt() -> void:
 	# Back from the board with something built, the real way (PIX-238):
-	# the town redrawn and faded in from the dark, then its tour. Pair
-	# with `--map town --town-tier 2 fades`.
+	# its tour over the town as it was, which changes a stop at a time,
+	# with no dark. Pair with `--map town --town-tier 2 fades`.
 	GameState.reveals.assign(["project:street_lamps", "age:2"])
 	world.stage.after_board()
 	await h.get_tree().create_timer(1.4).timeout
@@ -320,11 +320,18 @@ func step_rise() -> void:
 		if project_id == "house":
 			GameState.reveals.assign(["house:%d" % int(GameState.settlement.house["tier"])])
 		else:
-			var done := Town.done_projects(GameState.settlement)
-			if project_id not in done:
-				done.append(project_id)
+			# The town as it stood before it, its age with it if it is the last.
+			var age := Town.age_of(project_id)
+			var stood := GameState.settlement.town_tier
+			var done := Town.projects_through(age)
+			done.erase(project_id)
+			GameState.settlement.town_tier = mini(stood, age - 1)
 			GameState.settlement.projects.assign(done)
-			GameState.reveals.assign(["project:" + project_id])
+			world.go(world.load_map("town"), world.player_cell, Passage.UNSEEN)
+			done.append(project_id)
+			GameState.settlement.town_tier = maxi(stood, age)
+			GameState.settlement.projects.assign(done)
+			GameState.reveals.assign(["project:" + project_id, "age:%d" % age])
 		world.stage.after_board()
 		for frame in 300:
 			var rise: RebuildRise = h.rise()
