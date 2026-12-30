@@ -453,6 +453,10 @@ msgid "A silver owl with garnet eyes. It looks like it knows the answer."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A slice of an oak that fell in a storm. A hundred and twelve rings, if anyone asks. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A slice of moon on a long handle. The moon grew another. It does that."
 msgstr ""
 
@@ -605,6 +609,10 @@ msgid "Banquet Ribs"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Barkhide Gloves"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Beast Cleaver"
 msgstr ""
 
@@ -630,6 +638,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Black Ice Lily"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Blackened, so the moon can't give you away. The moon was also asked nicely. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -785,6 +797,10 @@ msgid "Cleric"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Cloak of Leaves"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Cold silver that hums faintly at night. The mind runs clearer."
 msgstr ""
 
@@ -873,6 +889,10 @@ msgid "Deeproot Bow"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Deepwood Stalker"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Distant Cousin"
 msgstr ""
 
@@ -925,6 +945,10 @@ msgid "Driftwood, bleached and banded with sea glass. Light enough to dance with
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Drooping Hat"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Drowned Signet"
 msgstr ""
 
@@ -962,6 +986,26 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Ember Shard"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Emberforged"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Emberforged Gauntlets"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Emberforged Helm"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Emberforged Plate"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Emberforged Sabatons"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1042,6 +1086,18 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Felt soles, regulation size. The third watch was never once heard, or, as it turned out, there."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Fen Waders"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Fenlight"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Fenlight Jar"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1153,6 +1209,10 @@ msgid "Fountain Tonic"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Four hundred leaves, sewn on one by one. Hilda would rather you didn't mention autumn. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Fresh Fish"
 msgstr ""
 
@@ -1189,6 +1249,10 @@ msgid "Fur boots that never slip on ice. Mostly. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Furnace Door"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Gale Longbow"
 msgstr ""
 
@@ -1210,6 +1274,14 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Good for blessings, and for doors that stick. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Good for bread, less so for letters. Hold the post by its corners. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Good for picking moss off headstones. Somebody has to. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1293,6 +1365,10 @@ msgid "Health Potion"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Heartwood Buckler"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Heartwood bent to a killing curve. Crafted, never sold."
 msgstr ""
 
@@ -1310,6 +1386,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "High among the black rocks, where a miner went to drink in peace."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Hilda took it off the fire when it was ready. The fire has yet to agree. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1362,6 +1442,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Hunting Bow"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Hushed Boots"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1557,11 +1641,19 @@ msgid "Liane's Room"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Light Gloves"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Light as a promise. Your feet believe it."
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "Light as a whisper, sharp as a grudge."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Light-fingered, both of them. They have promised to stop. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1697,6 +1789,10 @@ msgid "Moon Wand"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Moonless Buckler"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Moonsteel Dagger"
 msgstr ""
 
@@ -1709,7 +1805,15 @@ msgid "Morvax's Forge"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Moss at the cuffs. It was there first. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Mossback Maul"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Mossfoot Boots"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1718,6 +1822,18 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Necromancer"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Nightjar"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Nightjar Hood"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Nightjar Leathers"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1845,6 +1961,10 @@ msgid "Pearl"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Peat Mitts"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Pebble's Pebble"
 msgstr ""
 
@@ -1914,6 +2034,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Red wool, gold thread, winter fur. Mira sewed a label inside: \"Not for puddles.\" There is mud on the label."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Reedcollar Robe"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2117,11 +2241,19 @@ msgid "Smugglers' Rum"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Snow does not argue with them. Neither do carpets, for long. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Snowball's Tuft"
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "Snowman's Mittens"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Soled with moss. Even the twigs keep quiet about it. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2146,6 +2278,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Spoon on a String"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Stalker's Hood"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2381,6 +2517,10 @@ msgid "The amethyst on top is definitely watching you."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The antlers were shed, not taken. Deer still nod to you, one colleague to another. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The arms of a noble house that never existed. Nobody has dared ask."
 msgstr ""
 
@@ -2397,7 +2537,15 @@ msgid "The board is empty because of you."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The brim gave up years ago. A frog lives on it, and the frog was there first. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The city eats well, and Odo makes sure of it."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "The cloth hides everything but a sneeze. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2405,7 +2553,19 @@ msgid "The crown is painted on it, so everyone knows who to stand beside. Crafte
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The door of a furnace, latch and all. The furnace is still looking for it. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "The feathers were found one at a time, in the dark. It took a while. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The fifth of Maren's letters, the one she kept. Fifty years it said only \"Morvax\". Now it has an address: the forge at the top of the mountain road. A courier never reads the post."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "The hem is wet. It was dry when Vex hung it up. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2489,7 +2649,15 @@ msgid "The universal language."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The wisp moved in by itself. There are holes in the lid, and it has never once tried them. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Thesis Defence"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "They make no sound on gravel. The gravel finds it unsettling. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2601,6 +2769,10 @@ msgid "Warm in the hand, even under snow. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Warm inside, all year round. In winter, people ask to borrow it. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Warm. Snowball never missed it, being so warm."
 msgstr ""
 
@@ -2610,6 +2782,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Warrior"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Watertight to the knee. The Mirefen starts at the thigh. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -27029,6 +27205,10 @@ msgid "A roof over the anvil again. Hilda says the steel sings better indoors."
 msgstr ""
 
 #: assets/data/town.json
+msgid "A second figure. Neither of them says much."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A shelf of bread by the fire, and the pot always on."
 msgstr ""
 
@@ -27049,6 +27229,10 @@ msgid "A thatched cottage"
 msgstr ""
 
 #: assets/data/town.json
+msgid "A third figure. They're starting to look like company."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A third window under the roof, and roses. Nobody planted the roses."
 msgstr ""
 
@@ -27061,6 +27245,10 @@ msgid "A village, with lamps, stalls and a few new faces."
 msgstr ""
 
 #: assets/data/town.json
+msgid "A whole outfit kept ready at home, weighing nothing, and changed into in one go."
+msgstr ""
+
+#: assets/data/town.json
 msgid "A window box for the cat"
 msgstr ""
 
@@ -27070,6 +27258,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "A wooden bed and a wool blanket, off the floor at last."
+msgstr ""
+
+#: assets/data/town.json
+msgid "A wooden figure just your height, for an outfit to hang on."
 msgstr ""
 
 #: assets/data/town.json
@@ -27110,6 +27302,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Ana's wish: the dog sleeps across the road and folk trip over him. A kennel on the green, out of everyone's way."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Armour Stand"
 msgstr ""
 
 #: assets/data/town.json
@@ -27245,6 +27441,14 @@ msgid "Drying Rack"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Eight figures in the armoury, in two rows, like a guard of honour that never blinks."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Eight outfits kept ready at home."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Either side of the castle's door"
 msgstr ""
 
@@ -27334,6 +27538,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Greyhold's for joining, Majesty. They sent me because I've the loudest voice and the only clean apron."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Guard of Honour"
 msgstr ""
 
 #: assets/data/town.json
@@ -27833,6 +28041,10 @@ msgid "Open a gate between the two gardens"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Pair of Stands"
+msgstr ""
+
+#: assets/data/town.json
 msgid "People come up to the shrine to put down what weighs on them. Grudges. Debts. A marriage, once."
 msgstr ""
 
@@ -28070,6 +28282,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The Statue of the Five"
+msgstr ""
+
+#: assets/data/town.json
+msgid "The armour stands"
 msgstr ""
 
 #: assets/data/town.json
@@ -28337,6 +28553,14 @@ msgid "They threw him in the cells for asking where the pay went. This time he c
 msgstr ""
 
 #: assets/data/town.json
+msgid "Three Stands"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Three outfits kept ready at home."
+msgstr ""
+
+#: assets/data/town.json
 msgid "To TEA? With you? She'll bring her own cup. She doesn't trust other people's cups."
 msgstr ""
 
@@ -28370,6 +28594,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Two miners from Blackiron."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Two outfits kept ready at home: one for the fire, say, and one for the road."
 msgstr ""
 
 #: assets/data/town.json
@@ -30368,8 +30596,52 @@ msgstr ""
 msgid "blocked"
 msgstr ""
 
+#: scripts/features/armoury/feature.gd
+msgid "A wooden figure, just your height. Come back wearing something, and it'll keep it for you."
+msgstr ""
+
+#: scripts/features/armoury/feature.gd
+msgid "Straw, and full of holes. Every one of them was going to be the last."
+msgstr ""
+
+#: scripts/features/armoury/feature.gd
+msgid "The whole outfit, hung up. You feel lighter, and a little underdressed."
+msgstr ""
+
 #: scripts/features/ash_fields/feature.gd
 msgid "In the ash: %s. Carry it home to %s."
+msgstr ""
+
+#: scripts/features/castle_hall/feature.gd
+msgid "Chess, by post, with somebody at the Frostgate. A move a month. It has been your move since spring."
+msgstr ""
+
+#: scripts/features/castle_hall/feature.gd
+msgid "The bench for those who wait their turn. Somebody has left a hat, to keep their place."
+msgstr ""
+
+#: scripts/features/castle_hall/feature.gd
+msgid "The guard's other boots. He says they're on duty too."
+msgstr ""
+
+#: scripts/features/castle_reads/feature.gd
+msgid "An empty frame, already dusted. Somebody is sure of you."
+msgstr ""
+
+#: scripts/features/castle_reads/feature.gd
+msgid "Eleven hangers and one coat. The coat looks nervous."
+msgstr ""
+
+#: scripts/features/castle_reads/feature.gd
+msgid "Still hot. Somebody has left a cork boat in it, and nobody will say who."
+msgstr ""
+
+#: scripts/features/castle_reads/feature.gd
+msgid "The book lies open at the page on soup. It has never been open anywhere else."
+msgstr ""
+
+#: scripts/features/castle_reads/feature.gd
+msgid "The world, as far as anyone has walked it. Past Saltmere, the painter wrote: and so on."
 msgstr ""
 
 #: scripts/features/deed_talk/feature.gd
@@ -30656,6 +30928,22 @@ msgstr ""
 msgid "%s (%s)"
 msgstr ""
 
+#: scripts/features/winter_garden/feature.gd
+msgid "A book on oranges, open at the page about waiting. Half an orange, for the wait."
+msgstr ""
+
+#: scripts/features/winter_garden/feature.gd
+msgid "One wheel of cheese, with a bite out of it. You know that bite. Bram calls it tasting."
+msgstr ""
+
+#: scripts/features/winter_garden/feature.gd
+msgid "Three coins at the bottom. One is yours: you wished for a roof, that first winter."
+msgstr ""
+
+#: scripts/features/winter_garden/feature.gd
+msgid "Two hams and a bare hook. The note on the hook says \"Back soon\", in Bram's hand."
+msgstr ""
+
 #: scripts/goods_page.gd
 msgid "Armour"
 msgstr ""
@@ -30677,7 +30965,27 @@ msgid "Alchemy nook"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "All my spare gear"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "All of it into your pack, and the stand is bare."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "All you're wearing but your jewels. What a quest gave you stays on you."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "An outfit kept ready, weightless till you wear it."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "Armour %d"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Armour stand"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30686,6 +30994,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Both trades, at home: forge and brew without walking to town."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Changed, from head to foot."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30705,7 +31017,23 @@ msgid "Done: %d more in the barrel."
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Every weapon and piece of armour you aren't wearing. It's all still yours, and none of it is on your back."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "Everything but your potions, your food and what a quest is waiting for."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Hang mine here"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Hung up. It suits the wood."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "In your pack, all of it."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30737,11 +31065,19 @@ msgid "Nothing yet. Trophies come from the toughest foes."
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Nothing. It doesn't seem to mind."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "On the shelf."
 msgstr ""
 
 #: scripts/home_screen.gd
 msgid "On the shelf:"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "On the stand:"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30793,7 +31129,19 @@ msgid "Take down %s"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Take it down"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "Taken."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "The whole of it at once, and what you have on hangs here in its place."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "The whole of it at once."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30805,11 +31153,19 @@ msgid "Two of a brew distill into one better one."
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Wear it"
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "What the house keeps, safe and weightless."
 msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Workbench"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "You're down to your shirt. There's nothing to hang."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30826,6 +31182,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "distil"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "hang it up"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -30846,6 +31206,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "take out"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "wear it"
 msgstr ""
 
 #: scripts/hud_corner.gd
@@ -33069,6 +33433,10 @@ msgid "A castle takes a whole village to build. They'd do it for the boss of Pix
 msgstr ""
 
 #: scripts/state/household.gd
+msgid "A hearth to roast an ox in. So far, one egg."
+msgstr ""
+
+#: scripts/state/household.gd
 msgid "A proper workbench would fit this shelf. Tools and parts cost %d gold."
 msgstr ""
 
@@ -33081,7 +33449,15 @@ msgid "A workbench and a small cauldron, fitted to the shelf. Craft at home, for
 msgstr ""
 
 #: scripts/state/household.gd
+msgid "Flour from one end to the other. The dough is resting. Somebody should."
+msgstr ""
+
+#: scripts/state/household.gd
 msgid "For sale: this house. The deed costs %d gold."
+msgstr ""
+
+#: scripts/state/household.gd
+msgid "Somebody is knocking, in the hall. Somebody small."
 msgstr ""
 
 #: scripts/state/household.gd
@@ -33109,7 +33485,15 @@ msgid "The hearth roars beside your workbench. Home industry."
 msgstr ""
 
 #: scripts/state/household.gd
+msgid "The joint goes round, the bread comes up. Neither of them needs you."
+msgstr ""
+
+#: scripts/state/household.gd
 msgid "The nook bubbles: %s became %s."
+msgstr ""
+
+#: scripts/state/household.gd
+msgid "The pot has been on since this morning. It will be soup when it decides to."
 msgstr ""
 
 #: scripts/state/household.gd
