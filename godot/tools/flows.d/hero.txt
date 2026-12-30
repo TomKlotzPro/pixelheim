@@ -30,9 +30,10 @@ bram-waits | --map town --town-tier 0 --seen maren_tin --delivered slime_trouble
 # From above too (PIX-515): walked down onto Old Hessa at the shrine, the
 # hero stops 15 px over her as beside her, a pixel short of the middle of
 # the cell above, and a hero walking along that row passes her (her body
-# as high as her head stopped them at her shoulder).
+# as high as her head stopped them at her shoulder), and sets off round the
+# shrine at the row's end.
 stand-above | --map town --at 8,4 --walk d,d | map=town cell=\(8, 5\) standoff=0,15 prompt=shown over shrine_keeper | town
-walk-above | --map town --at 6,5 --walk r,r,r | map=town cell=\(9, 5\) | town
+walk-above | --map town --at 6,5 --walk r,r,r | map=town cell=\(9, [56]\) | town
 # A stump stops the hero at its base, no wider than it is drawn (PIX-571:
 # its foot was a bush's ten pixels by ten, and a hero whose feet passed clear
 # above one stopped dead on open grass): walked past with the feet over the

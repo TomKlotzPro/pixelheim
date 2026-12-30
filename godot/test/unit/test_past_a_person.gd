@@ -154,9 +154,10 @@ func test_a_person_walked_into_a_moment_is_passed() -> void:
 	assert_eq(_hero.moves._brushing(), [], "and solid again once clear of them")
 
 
-## Walked at off its middle a thing is stepped round, to the side that is
-## nearer, from all four sides; squarely, it stops them.
-func test_a_thing_walked_at_off_its_middle_is_stepped_round() -> void:
+## A thing no wider than its cell is stepped round, to the side that is nearer,
+## from all four sides and however squarely it is walked at; a wall only by its
+## end.
+func test_a_thing_is_stepped_round() -> void:
 	_thing(PERSON)
 	var foot := Rect2(Vector2(PERSON * MapView.TILE) + MapView.HAMLET_FOOT.position, MapView.HAMLET_FOOT.size)
 	for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
@@ -170,11 +171,11 @@ func test_a_thing_walked_at_off_its_middle_is_stepped_round() -> void:
 			var legs := _hero.moves._aside(way)
 			assert_eq(legs.size(), 1, "%s, %s px off: one step" % [way, off])
 			assert_eq(signf(legs[0].dot(across)), signf(off), "%s, %s px off: to the nearer side" % [way, off])
-			assert_lte(legs[0].length(), float(PlayerMoves.ASIDE))
+			assert_lte(legs[0].length(), float(PlayerMoves.ROUND_IT))
 			assert_false(_hero.test_move(_hero.global_transform.translated(legs[0]), way * PlayerMoves.PAST), "%s, %s px off: and on past it" % [way, off])
 	_hero.position = Vector2(foot.get_center().x, foot.end.y + Player.BODY.y / 2.0 + 0.5) - Player.BODY_AT
 	await wait_physics_frames(2)
-	assert_eq(_hero.moves._aside(Vector2.UP), [] as Array[Vector2], "walked at squarely, it stops them")
+	assert_eq(_hero.moves._aside(Vector2.UP).size(), 1, "walked at squarely")
 
 
 func test_a_line_of_things_is_a_wall_and_its_end_a_corner() -> void:
@@ -194,7 +195,7 @@ func test_a_corner_walked_into_aslant_is_stepped_out_of() -> void:
 	_hero.position = Vector2(PERSON.x * MapView.TILE + MapView.HAMLET_FOOT.position.x - Player.BODY.x / 2.0 - 0.5, 96 - Player.BODY_AT.y - Player.BODY.y / 2.0 - 0.5)
 	await wait_physics_frames(2)
 	var legs := _hero.moves._aside(Vector2(1, 1))
-	assert_eq(legs, [] as Array[Vector2], "%s: more than half a cell back is no corner" % _hero.position)
+	assert_eq(legs, [Vector2(0, -11), Vector2(PlayerMoves.CATCH, 0)] as Array[Vector2], "%s: back up over the thing, and on" % _hero.position)
 	_solid(Rect2(96, 60, 8, 30))
 	_hero.position = Vector2(96 - Player.BODY.x / 2.0 - 0.5, 60 + Player.BODY.y / 2.0 - 3.0) - Player.BODY_AT
 	_solid(Rect2(60, _hero.position.y + Player.BODY_AT.y + Player.BODY.y / 2.0 + 0.5, 36, 8))

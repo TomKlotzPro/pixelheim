@@ -5,12 +5,16 @@ extends RefCounted
 ## it rounds, the slide on black ice, and the dodge roll.
 
 const SPEED := 95.0
-## How far aside a hero stopped dead steps by themselves round what stopped
-## them, the ground open there (_aside): about half a cell, so nothing narrower
-## than they are ever holds them, and what is wider only when walked at squarely.
-const ASIDE := 10
-## How far on it must be open from there to be a way past, not a nook.
-const PAST := 12.0
+## How far aside a hero stopped dead steps by themselves past the end of a wall,
+## the ground open there (_aside): half a cell.
+const ASIDE := 8
+## And round a thing standing about: half its foot (MapView.HAMLET_FOOT), half
+## the hero and a pixel over, so one alone never holds them, however squarely
+## walked at.
+const ROUND_IT := 12
+## How far on it must be open from there to be a way past, not a nook. More than
+## either step, or a hero held aslant would go round and round in a corner.
+const PAST := 14.0
 ## What means to hold them (a foe, somebody to talk to, a thing E takes) they
 ## step round by no more than this: a hair's catch, never a way out of a fight.
 const CATCH := 3
@@ -134,9 +138,9 @@ func _aside(way: Vector2) -> Array[Vector2]:
 	var by := hit.get_collider() as Node if hit != null else null
 	var straight := way.x == 0.0 or way.y == 0.0
 	var across := Vector2(absf(way.y), absf(way.x))
-	var reach := ASIDE
+	var reach := ASIDE if by is TileMapLayer else ROUND_IT
 	if by is Npc and _pressed >= BRUSH_SECONDS:
-		reach = MapView.TILE if straight else ASIDE
+		reach = MapView.TILE if straight else ROUND_IT
 	elif by is Npc or by != null and by.is_in_group("mobs"):
 		reach = CATCH
 	if straight:

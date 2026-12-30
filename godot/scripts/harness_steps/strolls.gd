@@ -22,7 +22,7 @@ const TICK := 1.0 / 60.0
 const TICKS := 16
 const STILL := 3
 const STILL_BY_SOMEBODY := 30
-const BESIDE := 9
+const BESIDE := 8
 ## A way on must stay open this far to be one.
 const ON := 14.0
 
