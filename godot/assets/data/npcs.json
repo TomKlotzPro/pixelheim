@@ -12,6 +12,11 @@
           "id": "after_elder",
           "when": [{"kind": "chosen"}],
           "line": "Five letters I never dared post, and you carried every one. There's nothing left in the tin but buttons. ...I still open it."
+        },
+        {
+          "id": "standing_4_elder",
+          "when": [{"kind": "seen", "sceneId": "standing:4"}],
+          "line": "Boss, is it? I remember you in the smoke. Sit down, your soup's getting cold."
         }
       ],
       "wander": false,
@@ -166,6 +171,29 @@
           "id": "after_bram",
           "when": [{"kind": "chosen"}],
           "line": "I leaned on the dragon yesterday. He was asleep. Warmest wall in the Reach, and I'd never have met him without you."
+        },
+        {
+          "id": "standing_1_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "standing:1"}],
+          "until": {"kind": "seen", "sceneId": "standing:2"},
+          "line": "One of us! That comes with a fence. Lean where you like. Not Sundays. Sundays are mine."
+        },
+        {
+          "id": "standing_2_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "standing:2"}],
+          "until": {"kind": "seen", "sceneId": "standing:3"},
+          "line": "The mayor's right hand! Tell him the goose started it. Whatever he's heard."
+        },
+        {
+          "id": "standing_3_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "standing:3"}],
+          "until": {"kind": "seen", "sceneId": "standing:4"},
+          "line": "I voted for you. Twice. Nobody was counting."
+        },
+        {
+          "id": "standing_4_villager_bram",
+          "when": [{"kind": "seen", "sceneId": "standing:4"}],
+          "line": "Morning, boss! ...I've been practising. Was it too much? It was too much."
         }
       ],
       "evening": {
@@ -243,7 +271,26 @@
           "id": "after_odo",
           "when": [{"kind": "chosen"}],
           "line": "You knocked on every door in the Reach. Now they all write to me! To complain! From THREE towns!"
-        }
+        },
+        {
+          "id": "standing_1_shopkeeper",
+          "when": [{"kind": "seen", "sceneId": "standing:1"}],
+          "until": {"kind": "seen", "sceneId": "standing:2"},
+          "line": "One of us! Then you get the local price! ...It's the same price. I just smile more."
+        },
+        {
+          "id": "standing_2_shopkeeper",
+          "when": [{"kind": "seen", "sceneId": "standing:2"}],
+          "until": {"kind": "seen", "sceneId": "standing:3"},
+          "line": "The mayor's right hand, in my shop! Would the right hand like to see something expensive?"
+        },
+        {
+          "id": "standing_3_shopkeeper",
+          "when": [{"kind": "seen", "sceneId": "standing:3"}],
+          "until": {"kind": "seen", "sceneId": "standing:4"},
+          "line": "Head of the council! A word about taxes, if I may. The word is no."
+        },
+        {"id": "standing_4_shopkeeper", "when": [{"kind": "seen", "sceneId": "standing:4"}], "line": "The boss, in person! For you, half price on the smile."}
       ],
       "wander": false,
       "lines": ["Welcome, welcome! Finest goods this side of the mountain. The counter is always open."],
@@ -276,6 +323,29 @@
           "id": "after_hilda",
           "when": [{"kind": "chosen"}],
           "line": "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Good work gets signed."
+        },
+        {
+          "id": "standing_1_smith",
+          "when": [{"kind": "seen", "sceneId": "standing:1"}],
+          "until": {"kind": "seen", "sceneId": "standing:2"},
+          "line": "One of us? Good. Then you know where the coal is."
+        },
+        {
+          "id": "standing_2_smith",
+          "when": [{"kind": "seen", "sceneId": "standing:2"}],
+          "until": {"kind": "seen", "sceneId": "standing:3"},
+          "line": "Right hand, is it? Show me. ...Decent grip. He chose well."
+        },
+        {
+          "id": "standing_3_smith",
+          "when": [{"kind": "seen", "sceneId": "standing:3"}],
+          "until": {"kind": "seen", "sceneId": "standing:4"},
+          "line": "Head of the council? Mind it still fits the helmet."
+        },
+        {
+          "id": "standing_4_smith",
+          "when": [{"kind": "seen", "sceneId": "standing:4"}],
+          "line": "(She puts the hammer down.) Boss. (She picks it up again.) That's all the ceremony I've got."
         }
       ],
       "wander": false,
@@ -311,6 +381,12 @@
           "id": "after_vex",
           "when": [{"kind": "chosen"}],
           "line": "Your first brew looked like a ditch, my child. Then you freed a dragon. I say it was the brew."
+        },
+        {
+          "id": "standing_3_alchemist_vex",
+          "when": [{"kind": "seen", "sceneId": "standing:3"}],
+          "until": {"kind": "seen", "sceneId": "standing:4"},
+          "line": "Head of the council. I've brewed you something for the meetings. It keeps you awake. Mostly."
         }
       ],
       "wander": false,
@@ -349,6 +425,29 @@
           "id": "after_sela",
           "when": [{"kind": "chosen"}],
           "line": "You began with the slimes in my stores, remember? I've kept your first bowl on the shelf. Washed. I'm sentimental, I'm not filthy."
+        },
+        {
+          "id": "standing_1_innkeeper",
+          "when": [{"kind": "seen", "sceneId": "standing:1"}],
+          "until": {"kind": "seen", "sceneId": "standing:2"},
+          "line": "There's a hook by the door with nothing on it. That's yours now. For your coat."
+        },
+        {
+          "id": "standing_2_innkeeper",
+          "when": [{"kind": "seen", "sceneId": "standing:2"}],
+          "until": {"kind": "seen", "sceneId": "standing:3"},
+          "line": "Right hands eat at the big table. It's the same stew. The spoon's bigger."
+        },
+        {
+          "id": "standing_3_innkeeper",
+          "when": [{"kind": "seen", "sceneId": "standing:3"}],
+          "until": {"kind": "seen", "sceneId": "standing:4"},
+          "line": "The council sits here on Thursdays. Mostly it's soup."
+        },
+        {
+          "id": "standing_4_innkeeper",
+          "when": [{"kind": "seen", "sceneId": "standing:4"}],
+          "line": "The boss gets the chair by the fire. The cat's in it. You can always ask."
         }
       ],
       "wander": false,
@@ -575,7 +674,14 @@
           "id": "after_pip",
           "when": [{"kind": "chosen"}],
           "line": "The dragon let me sit on his foot! You're the one who got him out, so you ask him about the tail. Ask him today!"
-        }
+        },
+        {
+          "id": "standing_2_kid_pip",
+          "when": [{"kind": "seen", "sceneId": "standing:2"}],
+          "until": {"kind": "seen", "sceneId": "standing:3"},
+          "line": "If you're the mayor's right hand, who's the left one? ...Is it me?"
+        },
+        {"id": "standing_4_kid_pip", "when": [{"kind": "seen", "sceneId": "standing:4"}], "line": "When I'm boss, I'm banning the goose."}
       ],
       "wander": true,
       "minTownTier": 2,

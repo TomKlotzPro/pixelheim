@@ -1,0 +1,43 @@
+class_name Standing
+extends RefCounted
+## areas: town story
+## What Pixelheim calls the courier (Tom: "become the big boss of the village
+## as I improve it"): a name the village gives, never taken, one of town.json's
+## `standings`. It rises with the village's age and the size of the hero's
+## house, both, and each is told once, on the square, before whoever is about
+## (Stage.play_reveals). The story ledger keeps those told (`standing:2`), and
+## the villagers' `once` lines wait for them there.
+
+
+static func all() -> Array:
+	return Town.standings()["list"]
+
+
+## The highest whose village and house the hero has.
+static func earned(settlement: SettlementState) -> int:
+	var house := Town.house_tier(settlement.house.get("owned", false), int(settlement.house.get("tier", 1)))
+	return all().rfind_custom(func(asked: Dictionary) -> bool:
+		return settlement.town_tier >= int(asked["town"]) and house >= int(asked["house"]))
+
+
+## The one the village last said; 0, the courier, before any.
+static func told(seen: Array[String]) -> int:
+	return maxi(0, range(all().size()).rfind_custom(func(step: int) -> bool: return seen_id(step) in seen))
+
+
+static func seen_id(step: int) -> String:
+	return "standing:%d" % step
+
+
+## Its stop on the town's tour (RevealScreen): the mayor come out to say it,
+## the hero before him, and whoever is about round them.
+static func stop(step: int) -> Dictionary:
+	var square: Dictionary = Town.standings()["square"]
+	var at := func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))
+	return {
+		"at": at.call(square["mayor"]), "hero": at.call(square["hero"]), "crowd": square["crowd"].map(at),
+		# Low enough that the plate stands under the last of them.
+		"view": at.call(square["hero"]) + Vector2(0, MapView.TILE),
+		"folk": [{"id": "mayor", "sprite": "mayor", "x": square["mayor"][0], "y": square["mayor"][1], "face": "down"}],
+		"line": String(all()[step]["said"]), "detail": String(all()[step]["word"]), "sound": "town_grows",
+	}

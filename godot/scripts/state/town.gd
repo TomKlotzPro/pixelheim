@@ -809,6 +809,11 @@ static func trophy_stat_delta(item_id: String) -> Dictionary:
 	return {}
 
 
+## What the village calls the courier, and where it says so (Standing).
+static func standings() -> Dictionary:
+	return _data()["standings"]
+
+
 static func trophy_buffs() -> Dictionary:
 	return _data()["trophyBuffs"]
 

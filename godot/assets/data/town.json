@@ -30,6 +30,45 @@
       "perks": ["a lamplit avenue to the mountain gate and flowers around the square", "merchants pay 20% more for everything you sell"]
     }
   ],
+  "standings": {
+    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. `name` is said mid-sentence, on the Stats page.",
+    "square": {
+      "mayor": [40, 26],
+      "hero": [40, 28],
+      "crowd": [[38, 27], [42, 27], [37, 28], [43, 28], [38, 29], [42, 29], [39, 30], [41, 30], [36, 27], [44, 27]]
+    },
+    "list": [
+      {"town": 0, "house": 0, "name": "courier"},
+      {
+        "town": 1,
+        "house": 0,
+        "name": "one of Pixelheim's own",
+        "said": "You're one of us now.",
+        "word": "Mayor Aldric: \"The ledger said 'passing through'. I've crossed it out. Twice, so it holds. Take a house here, and the day we're a village I'll want a right hand.\""
+      },
+      {
+        "town": 2,
+        "house": 1,
+        "name": "the mayor's right hand",
+        "said": "You're the mayor's right hand now.",
+        "word": "Mayor Aldric: \"I needed a right hand. My own is busy writing. The day we're a town, the council will want a head. One with a cottage, mind.\""
+      },
+      {
+        "town": 3,
+        "house": 2,
+        "name": "head of the council",
+        "said": "You're the head of the council now.",
+        "word": "Mayor Aldric: \"The council voted: eleven hands and a paw. The dog insisted. A city, now, would want a boss. And a boss wants a manor.\""
+      },
+      {
+        "town": 4,
+        "house": 3,
+        "name": "the boss of Pixelheim",
+        "said": "You're the boss of Pixelheim now.",
+        "word": "Mayor Aldric: \"I'm still the mayor. I do the forms, you do the rest. It's the best deal I ever signed.\""
+      }
+    ]
+  },
   "ages": [
     {
       "tier": 1,

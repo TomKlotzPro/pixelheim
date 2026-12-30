@@ -43,8 +43,6 @@ const POP_SECONDS := 0.3
 ## As it lands: squashed on its footing, springing back.
 const SQUASH := Vector2(1.04, 0.9)
 const SQUASH_SECONDS := 0.22
-## How long the confetti falls before this goes.
-const CONFETTI_SECONDS := 1.8
 ## Reduce motion: the ruin stands this long, then the building does.
 const STILL_BEAT := 0.6
 
@@ -148,7 +146,7 @@ func finish() -> void:
 	for bloom in _blooms:
 		bloom.queue_free()
 	var linger := create_tween()
-	linger.tween_interval(CONFETTI_SECONDS)
+	linger.tween_interval(Stage.CONFETTI_SECONDS)
 	linger.tween_callback(queue_free)
 
 
@@ -377,7 +375,7 @@ func _land() -> void:
 		root.scale = SQUASH
 		root.create_tween().tween_property(root, "scale", Vector2.ONE, SQUASH_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for rect in _footprint:
-		_confetti(rect)
+		add_child(Stage.confetti_over(Rect2(Vector2(rect.position) * TILE, Vector2(rect.size) * TILE)))
 	var settle := create_tween()
 	settle.tween_interval(SQUASH_SECONDS)
 	settle.tween_callback(finish)
@@ -408,35 +406,6 @@ func _dust_cloud(rect: Rect2i) -> void:
 	add_child(cloud)
 	cloud.finished.connect(cloud.queue_free)
 	cloud.emitting = true
-
-
-## A burst of the festival's confetti over what was built.
-func _confetti(rect: Rect2i) -> void:
-	var colors := Gradient.new()
-	colors.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
-	colors.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75])
-	colors.colors = PackedColorArray(Stage.PETALS)
-	var confetti := CPUParticles2D.new()
-	confetti.position = Vector2((rect.position.x + rect.size.x / 2.0) * TILE, rect.position.y * TILE)
-	confetti.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	confetti.emission_rect_extents = Vector2(rect.size.x * TILE / 2.0, 4)
-	confetti.amount = clampi(rect.size.x * 6, 12, 64)
-	confetti.lifetime = CONFETTI_SECONDS
-	confetti.one_shot = true
-	confetti.explosiveness = 0.85
-	confetti.direction = Vector2.UP
-	confetti.spread = 60.0
-	confetti.gravity = Vector2(0, 70)
-	confetti.initial_velocity_min = 30.0
-	confetti.initial_velocity_max = 60.0
-	confetti.damping_min = 10.0
-	confetti.damping_max = 20.0
-	confetti.scale_amount_min = 1.0
-	confetti.scale_amount_max = 2.0
-	confetti.color_initial_ramp = colors
-	confetti.z_index = 7
-	add_child(confetti)
-	confetti.emitting = true
 
 
 func _inside(cell: Vector2i) -> bool:

@@ -101,7 +101,9 @@ func _portrait() -> void:
 	var path := HeroRules.walked(hero)
 	var identity: String = HeroRules.path_node(path[-1])["name"] if not path.is_empty() else Catalog.role(hero.role_id)["name"]
 	var rank := Ranks.title(hero.role_id, hero.level)
-	_word(rank, marks["rank"], "center", UiStyle.INK, UiStyle.TEXT, true)
+	# And what Pixelheim calls them, once it does.
+	var standing := Standing.told(GameState.progression.story_seen)
+	_word("%s, %s" % [rank, Standing.all()[standing]["name"]] if standing > 0 else rank, marks["rank"], "center", UiStyle.INK, UiStyle.TEXT, true)
 	# A class's second rank is its own name, said once then.
 	_word(Text.t("Lv %d") % hero.level if rank == identity else Text.t("%s, level %d") % [identity, hero.level], marks["class"], "center", UiStyle.FADED, READ)
 	# The margins' numbers, a pen's line from each to what it speaks of.
