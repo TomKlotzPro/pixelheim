@@ -188,6 +188,7 @@ static func forget() -> void:
 	Crowd._doc = {}
 	Realm._doc = {}
 	Battles._doc = {}
+	RoadFolk._doc = {}
 	Bestiary._found = {}
 	Bestiary._found_at_night = {}
 	generation += 1

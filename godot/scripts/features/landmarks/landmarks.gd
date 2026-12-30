@@ -134,7 +134,7 @@ const SETS := {
 		"4moo3f",
 	],
 	"gate": [
-		"Do...do",
+		".Do...do",
 	],
 	"lanterns": [
 		",,,,,,,,,,",
@@ -222,7 +222,7 @@ const PLACES := {
 		["mill", Vector2i(83, 12)],
 	],
 	"blackiron": [["pump", Vector2i(13, 23)]],
-	"frostgate": [["gate", Vector2i(24, 14)]],
+	"frostgate": [["gate", Vector2i(23, 14)]],
 	"mirefen": [["lanterns", Vector2i(26, 19)]],
 	"mountain_road": [["spring", Vector2i(13, 20)]],
 	"saltmere": [

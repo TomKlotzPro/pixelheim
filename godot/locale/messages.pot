@@ -23296,6 +23296,74 @@ msgstr ""
 msgid "queen of Postmark"
 msgstr ""
 
+#: assets/data/roads.json
+msgid "An orc asked us the way. We told him. He said thank you. We're still shaking."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "First time we've taken the road and not the ditch. He misses the ditch."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "Garrison bread. It travels well. It'd get there without me."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "Herring, for the market. Do stand upwind, Majesty."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "I'm in front until the bend, for the wind. Then it's his turn."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "Nails. Eleven hundred this morning. The bag has a hole."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "Nothing to report, Majesty. We've reported it four times."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "Only rain. It used to be goblins."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "Reeds. It's all we've got, and people pay for them. We don't ask."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "Sea on the left going out, on the right coming back. That's how we know."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "The deserters left us a list of the warm corners. It's a very good list."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "The wool's on its back, Majesty. No, that isn't the wool. People do ask."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "There was fog this morning. We met ourselves twice, and saluted."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "They left their shovels, and a hole. We're guarding the hole."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "Thirty years on this road with a knife in my boot. Today it's a sandwich."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "We march in step now. It's his song. There's nothing we can do."
+msgstr ""
+
+#: assets/data/roads.json
+msgid "We walk to the big puddle and back. It's never been so safe, that puddle."
+msgstr ""
+
 #: assets/data/story.json
 msgid "\"Courier. You'll want the kings' gold, then. A hundred years I lay on it.\""
 msgstr ""
@@ -27138,10 +27206,6 @@ msgstr ""
 
 #: scripts/features/kings_count/kings_count.gd
 msgid "Dropped!"
-msgstr ""
-
-#: scripts/features/landmarks/landmarks.gd
-msgid "Do...do"
 msgstr ""
 
 #: scripts/features/lookout/lookout.gd

@@ -23296,6 +23296,74 @@ msgstr "reine de Hautelanterne"
 msgid "queen of Postmark"
 msgstr "reine de Timbrie"
 
+#: assets/data/roads.json
+msgid "An orc asked us the way. We told him. He said thank you. We're still shaking."
+msgstr "Un orc nous a demandé son chemin. On le lui a dit. Il a dit merci. On en tremble encore."
+
+#: assets/data/roads.json
+msgid "First time we've taken the road and not the ditch. He misses the ditch."
+msgstr "C'est la première fois qu'on prend la route et pas le fossé. Le petit regrette le fossé."
+
+#: assets/data/roads.json
+msgid "Garrison bread. It travels well. It'd get there without me."
+msgstr "Du pain de garnison. Il voyage bien. Il arriverait sans moi."
+
+#: assets/data/roads.json
+msgid "Herring, for the market. Do stand upwind, Majesty."
+msgstr "Du hareng, pour le marché. Mettez-vous plutôt face au vent, Majesté."
+
+#: assets/data/roads.json
+msgid "I'm in front until the bend, for the wind. Then it's his turn."
+msgstr "Je passe devant jusqu'au virage, à cause du vent. Après, c'est son tour."
+
+#: assets/data/roads.json
+msgid "Nails. Eleven hundred this morning. The bag has a hole."
+msgstr "Des clous. Onze cents ce matin. Le sac est percé."
+
+#: assets/data/roads.json
+msgid "Nothing to report, Majesty. We've reported it four times."
+msgstr "Rien à signaler, Majesté. On l'a signalé quatre fois."
+
+#: assets/data/roads.json
+msgid "Only rain. It used to be goblins."
+msgstr "Ce n'est que la pluie. Avant, c'étaient des gobelins."
+
+#: assets/data/roads.json
+msgid "Reeds. It's all we've got, and people pay for them. We don't ask."
+msgstr "Des roseaux. On n'a que ça, et les gens les achètent. On ne pose pas de questions."
+
+#: assets/data/roads.json
+msgid "Sea on the left going out, on the right coming back. That's how we know."
+msgstr "La mer à gauche à l'aller, à droite au retour. C'est comme ça qu'on sait."
+
+#: assets/data/roads.json
+msgid "The deserters left us a list of the warm corners. It's a very good list."
+msgstr "Les déserteurs nous ont laissé la liste des coins chauds. C'est une très bonne liste."
+
+#: assets/data/roads.json
+msgid "The wool's on its back, Majesty. No, that isn't the wool. People do ask."
+msgstr "La laine est sur son dos, Majesté. Non, ça, ce n'est pas la laine. On nous le demande souvent."
+
+#: assets/data/roads.json
+msgid "There was fog this morning. We met ourselves twice, and saluted."
+msgstr "Il y avait du brouillard ce matin. On s'est croisés nous-mêmes deux fois, et on s'est salués."
+
+#: assets/data/roads.json
+msgid "They left their shovels, and a hole. We're guarding the hole."
+msgstr "Ils ont laissé leurs pelles, et un trou. On garde le trou."
+
+#: assets/data/roads.json
+msgid "Thirty years on this road with a knife in my boot. Today it's a sandwich."
+msgstr "Trente ans sur cette route avec un couteau dans la botte. Aujourd'hui, c'est un sandwich."
+
+#: assets/data/roads.json
+msgid "We march in step now. It's his song. There's nothing we can do."
+msgstr "On marche au pas, maintenant. C'est à cause de sa chanson. On n'y peut rien."
+
+#: assets/data/roads.json
+msgid "We walk to the big puddle and back. It's never been so safe, that puddle."
+msgstr "On va jusqu'à la grande flaque et on revient. Elle n'a jamais été aussi sûre, cette flaque."
+
 #: assets/data/story.json
 msgid "\"Courier. You'll want the kings' gold, then. A hundred years I lay on it.\""
 msgstr "« Vous voulez l'or des rois, j'imagine. J'ai passé cent ans couché dessus. »"
@@ -24034,7 +24102,7 @@ msgstr "Des tonneaux empilés autour de l'ancien, et la réserve remplit son coi
 
 #: assets/data/town.json
 msgid "Baskets, hats, brooms. It's all reeds. So was the bed, till this morning."
-msgstr ""
+msgstr "Des paniers, des chapeaux, des balais. Tout est en roseau. Le lit aussi l'était, jusqu'à ce matin."
 
 #: assets/data/town.json
 msgid "Bookshelf"
@@ -24090,7 +24158,7 @@ msgstr "Cité"
 
 #: assets/data/town.json
 msgid "Coal on the left, nails on the right. Somebody mixed them up once. Once."
-msgstr ""
+msgstr "Le charbon à gauche, les clous à droite. Quelqu'un a confondu, une fois. Une seule."
 
 #: assets/data/town.json
 msgid "Cobbles from your gate to the last milestone. Everyone walks a quarter faster on them."
@@ -24194,7 +24262,7 @@ msgstr "Poisson tout frais !"
 
 #: assets/data/town.json
 msgid "Garrison bread. The mallet's for slicing."
-msgstr ""
+msgstr "Du pain de garnison. Le maillet, c'est pour le trancher."
 
 #: assets/data/town.json
 msgid "Gate's still here, Majesty."
@@ -24718,7 +24786,7 @@ msgstr "Les potions soignent 5 % de plus."
 
 #: assets/data/town.json
 msgid "Pure wool, very warm. I've sold two to a yeti."
-msgstr ""
+msgstr "Pure laine, très chaude. J'en ai vendu deux à un yéti."
 
 #: assets/data/town.json
 msgid "Quiet day, Majesty. Keep it so."
@@ -24774,7 +24842,7 @@ msgstr "Sabra l'épicière"
 
 #: assets/data/town.json
 msgid "Salt herring. It keeps till spring. So does the smell."
-msgstr ""
+msgstr "Du hareng salé. Ça se garde jusqu'au printemps. L'odeur aussi."
 
 #: assets/data/town.json
 msgid "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane's families."
@@ -27139,10 +27207,6 @@ msgstr "Restez un peu. Les lettres attendront."
 #: scripts/features/kings_count/kings_count.gd
 msgid "Dropped!"
 msgstr "Lâché !"
-
-#: scripts/features/landmarks/landmarks.gd
-msgid "Do...do"
-msgstr ""
 
 #: scripts/features/lookout/lookout.gd
 msgid "By day the Reach is only ash and roads from up here. Come back after dark, when the lamps are lit."
