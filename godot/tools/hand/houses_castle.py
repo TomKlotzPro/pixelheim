@@ -10,6 +10,7 @@ from trees import birches
 
 SUNNY.setdefault('slate', 3.1)
 AXIS = 308
+LOW = 10  # the castle's foot is 288 px under the map's top edge, and no camera looks over it: its points stop short of that
 
 
 # ---- how it is put together: planes, each its own cel, laid from the farthest to the nearest
@@ -289,7 +290,7 @@ def far_back(c, Y):
 
 def bell_tower(c, Y, cx=437):
     """The chapel's: a square tower, its bell in the open, under a spire of copper long gone green."""
-    up = lambda h: Y - h
+    up = lambda h: Y - h + LOW - 2
     yy, xx = grid_of(c)
     one = Cel(c.w, c.h)
     m = box_of(one, cx - 16, up(202), cx + 16, up(70))
@@ -320,26 +321,29 @@ def bell_tower(c, Y, cx=437):
 
 def the_keep(c, Y):
     """The highest: a square keep under a great roof of slate, a small turret at one shoulder, and its stair in a round tower at the other."""
-    up = lambda h: Y - h
+    up = lambda h: Y - h + LOW
     yy, xx = grid_of(c)
     x0, x1 = 246, 340
     one = Cel(c.w, c.h)
     laid(one, box_of(one, x0, up(214), x1, up(60)), 61, 4, 7, 14, .36, np.select([xx < x0 + 3, xx > x1 - 14], [1, -1], 0))
     steep(one, x0 + 1, x1 - 1, up(270), up(214), 30, 62, sun=.15)
-    for k, x in enumerate((276, 309)):                        # two dormers in the slope
+    for k, x in enumerate((268, 294)):                        # two dormers in the slope, and a louvre: nobody measured
         for j in range(13):
             w = 1 + j * 8 // 12
             one.rect(x - w, up(248) + j, x, up(248) + j, C('slate', 5 - (j % 4 == 3))); one.rect(x + 1, up(248) + j, x + w, up(248) + j, C('slate', 2 - (j % 4 == 3)))
         one.rect(x - 7, up(235), x + 7, up(221), C('stone', 4)); one.rect(x + 5, up(235), x + 7, up(221), C('stone', 3)); one.rect(x - 9, up(235), x + 9, up(235), C('ink', 0))
         window(one, x - 5, up(233), ATTIC, key=frame('timber', 0, 'red'), lit=k == 0)
         one.dot(x, up(249), C('amber', 4)); one.dot(x, up(250), C('amber', 4)); one.dot(x, up(251), C('amber', 5))
+    for j in range(7):
+        one.rect(318 - j, up(243) + j, 318 + j, up(243) + j, C('slate', 5 if j < 6 else 1)); one.rect(319, up(243) + j, 318 + j, up(243) + j, C('slate', 2 if j < 6 else 1))
+    one.rect(316, up(239), 320, up(238), INK)
     crenels(one, x0 - 3, x1 + 3, up(214), 4, 8, 6, 7)
     one.rect(x0 - 3, up(213), x1 + 3, up(209), C('stone', 4)); one.rect(x0 - 3, up(213), x1 - 20, up(213), C('stone', 5)); one.rect(x0 - 3, up(209), x1 + 3, up(209), C('stone', 2))
     corbels(one, x0 - 3, x1 + 3, up(208), 4)
     one.shade(box_of(one, x0, up(202), x1, up(199)), -1)
-    for k, x in enumerate((262, 284, 306, 326)):
-        window(one, x - 4, up(196), LANCET, k != 1, DRESSED)
-    for k, x in enumerate((258, 276)):
+    for k, (x, h) in enumerate(((262, 196), (277, 196), (288, 196), (330, 191))):
+        window(one, x - 4, up(h), LANCET, k != 1, DRESSED)
+    for k, x in enumerate((255, 270)):
         window(one, x - 4, up(168), LANCET, k == 0, DRESSED)
     one.rect(x0, up(176), x1, up(176), C('stone', 5)); one.rect(x0, up(175), x1, up(175), C('stone', 3)); one.rect(x0, up(174), x1, up(174), C('stone', 2))
     leafy(one, [(250 + 3 * np.sin(k), up(118 + k * 8), 5 - k * .5, 17 - k) for k in range(7)], 63, (2, 3, 4))
@@ -361,8 +365,8 @@ def the_keep(c, Y):
     for k, (dx, h) in enumerate(((-6, 226), (2, 202), (-7, 178), (0, 154), (-5, 130))):  # one follows the steps up
         slot(one, 348 + dx, up(h), k != 3)
     crown(one, 349, 16, up(232), 67, 4, 7, teeth=False)
-    cone(one, 349, up(291), up(238), 19, 68, 'slate')
-    one.rect(349, up(296), 349, up(290), C('amber', 4)); finial(one, 349, up(290))
+    cone(one, 349, up(286), up(238), 19, 68, 'slate')
+    finial(one, 349, up(284))
     lay(c, one)
     sway.append(standard(c, 293, up(293), up(270)))
     return sway
@@ -693,6 +697,7 @@ def castle_great():
     gardens(c, Y)
     for x, h, k in ((101, 155, 0), (109, 155, 1), (20, 180, 1), (324, 99, 1), (452, 157, 0), (460, 157, 1)):
         pigeon(c, x, Y - h, k)
+    standing(c, Cel.map, 443, Y - 56, CAT, {'a': C('hair', 3), 'b': C('hair', 2), 'w': C('plaster', 5), 'k': INK})
     standing(c, boots, 340, Y - 1)
     c.c[Y + 1:] = c.c[:2] = c.c[:, :2] = c.c[:, -2:] = -1
     c.c = np.where(grow(c.a & (c.c != INK)) & ~c.a, INK, c.c)
