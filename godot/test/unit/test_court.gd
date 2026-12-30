@@ -79,6 +79,16 @@ func test_who_is_at_court_is_not_in_the_village() -> void:
 	assert_eq(Court.placed([], RoomArt.HOME, state), [])
 
 
+func test_whoever_a_lead_waits_on_keeps_to_the_village() -> void:
+	Court.rule(state, "taster", "all")
+	_at(4, 8)
+	var at_court := func() -> bool: return Court.about(state).any(func(who: Dictionary) -> bool: return who["who"] == "villager_bram")
+	assert_true(at_court.call(), "at his post, beside the throne")
+	state.progression.quests["keepsake_bram"] = {"progress": 0}
+	state.progression.tracked = "keepsake_bram"
+	assert_false(at_court.call(), "his pail is brought to him at his wall")
+
+
 func test_they_stand_on_open_ground() -> void:
 	var map := MapData.load_tiered("town_house", [], Crowning.CASTLE)
 	var places: Array = [Town.court()["visitor"]]
