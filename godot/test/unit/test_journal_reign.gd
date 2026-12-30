@@ -35,3 +35,27 @@ func test_the_reign_is_told_by_the_day() -> void:
 func test_every_line_has_its_stamp() -> void:
 	for id: String in ["crowned", "court", "camp", "country"] + Realm.places().map(func(entry: Dictionary) -> String: return entry["id"]):
 		assert_true(ResourceLoader.exists("res://assets/ui/book/journal/reign_%s.png" % id), id)
+
+
+## Large text wrapped what was asked for on a second line, over the next one's name.
+func test_every_line_keeps_to_its_row() -> void:
+	var state := GameStateScript.new()
+	state.new_game("Tom", "warrior")
+	Crowning.crown(state, "queen")
+	for entry in Realm.camps():
+		Realm.free_camp(entry["id"], state)
+	var out: Array[String] = []
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		for owed: bool in [true, false]:
+			for place in Realm.places():
+				Realm.join(place["id"], owed, state)
+			for told in JournalReign.entries(state.settlement, state.progression.story_seen):
+				var mark: Dictionary = Book.marks("journal")["reign"]
+				for part: String in ["name", "line"]:
+					for room: float in [mark[part][2], mark["large"][part][2]]:
+						if Book.wide(told[part], 16, part == "name") > room * Book.PX:
+							out.append("%s: %s" % [language, told[part]])
+	Text.apply("en")
+	state.free()
+	assert_eq(out, [] as Array[String], "sixteen is the smallest a page writes")

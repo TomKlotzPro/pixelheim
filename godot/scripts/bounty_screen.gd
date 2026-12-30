@@ -99,7 +99,10 @@ func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) 
 	window.add_child(drawn)
 	var slain: bool = not row["enabled"]
 	var ink := UiStyle.FADED if slain else UiStyle.INK
-	word(holder, m["name"], Text.t(String(row["label"])), ink, true)
+	var name := Text.t(String(row["label"]))
+	# One too long for a small poster takes two lines, never an ellipsis.
+	var long := Book.wide(name, m["name"]["size"][-1], true) > float(m["name"]["box"][2]) * Book.PX
+	word(holder, m.get("name_long", m["name"]) if long else m["name"], name, ink, true)
 	var pays := row.has("gold") and not slain
 	var note := word(holder, m["price"], Text.thousands(int(row["gold"])) if pays else Text.t(String(row["note"])), ink, true, Vector2(4.5 if pays else 0.0, 0))
 	if pays:
