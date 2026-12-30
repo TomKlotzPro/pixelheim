@@ -1,5 +1,5 @@
 {
-  "about": "The crown's realm (Realm): the foes' camps its troops can free, and the places that ask to join it once theirs is free. A camp is a pack's own (combat.json's spawn): once free the pack lives at `away`, off the road, and the crown keeps a post where it was. `post`: what it sets down there, the standard first; `keepers`: who stays, as npcs.json's villagers (the first keeps the fire at night), and whoever stops by in their `hours`. `post`: what it sets down there, the standard first; `keepers`: who stays, as npcs.json's villagers (the first keeps the fire at night), and whoever stops by in their `hours`. `alone`: the troops free it by themselves overnight; else they wait there for the hero. `lead`: whom of the guard (town.json's `guard`) marches at their head.",
+  "about": "The crown's realm (Realm): the foes' camps its troops can free, and the places that ask to join it once theirs is free. A camp is a pack's own (combat.json's spawn): once free the pack lives at `away`, off the road, and the crown keeps a post where it was. `alone`: the troops free it by themselves overnight; else they wait there for the hero. `lead`: whom of the guard (town.json's `guard`) marches at their head.",
   "camps": [
     {
       "id": "goblins",

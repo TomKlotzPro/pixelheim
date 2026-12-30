@@ -59,8 +59,8 @@ static func kept_on(map_id: String, settlement: SettlementState) -> Array:
 	return camps().filter(func(entry: Dictionary) -> bool: return entry["mapId"] == map_id and is_free(entry["id"], settlement))
 
 
-## What the crown has set down at them, the standard first, as Hamlet.plan's
-## entries: no tree's crown over any.
+## What the crown has set down at them (`post`), the standard first, as
+## Hamlet.plan's entries: no tree's crown over any.
 static func laid(map_id: String, settlement: SettlementState) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in kept_on(map_id, settlement):
@@ -69,8 +69,9 @@ static func laid(map_id: String, settlement: SettlementState) -> Array[Dictionar
 	return out
 
 
-## Who keeps them, as Npcs.on_map gives villagers: at their post by day, by the
-## fire after dark (Evenings), and whoever stops by.
+## Who keeps them (`keepers`), as Npcs.on_map gives villagers: at their post by
+## day, by the fire after dark (Evenings), the first of them always; and
+## whoever stops by in their `hours`.
 static func keepers(map_id: String, settlement: SettlementState) -> Array:
 	var out := []
 	for entry: Dictionary in kept_on(map_id, settlement):
