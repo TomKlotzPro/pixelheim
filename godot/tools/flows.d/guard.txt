@@ -1,6 +1,8 @@
 # The crown's guard (features/guard): its flows, as in tools/flows.txt.
 # E at the council table opens it, the captain first: too poor to sign for anybody, and nothing written over anything.
 guard-table | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --keys s,e,wait --wait 0.4 overflow --lang fr | open=council_screen overflow=0 | rooms town
+# A ribbon turned, its first work is chosen: one E orders it.
+council-ribbon | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --purse 9500 --keys s,e,wait,d,wait,e,wait --wait 0.4 overflow --lang fr large | open=council_screen gold=500 overflow=0 | rooms town
 # Without the crown the table is a table.
 guard-table-uncrowned | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4 --keys s,e,wait --wait 0.4 | open=none | rooms town
 # Hired, each at a post of their own by day; the watchman sleeps.

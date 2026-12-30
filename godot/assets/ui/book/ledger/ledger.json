@@ -65,7 +65,55 @@
     24
    ]
   },
+  "council": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "council_captain": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "council_john": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "council_nan": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "council_twins": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "council_wick": {
+   "size": [
+    188,
+    134
+   ]
+  },
+  "ferry_bench": {
+   "size": [
+    30,
+    26
+   ]
+  },
   "flower_beds": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "fog_bell": {
    "size": [
     30,
     26
@@ -161,7 +209,25 @@
     26
    ]
   },
+  "mess_table": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "miners_bath": {
+   "size": [
+    30,
+    26
+   ]
+  },
   "moss_cottage": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "muster_yard": {
    "size": [
     30,
     26
@@ -363,6 +429,12 @@
     26
    ]
   },
+  "royal_gardens": {
+   "size": [
+    30,
+    26
+   ]
+  },
   "royal_road": {
    "size": [
     30,
@@ -535,6 +607,12 @@
    "size": [
     188,
     104
+   ]
+  },
+  "yard_stove": {
+   "size": [
+    30,
+    26
    ]
   }
  }
