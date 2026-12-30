@@ -7,6 +7,6 @@ gardens-rain | --map town --town-tier 4 --built royal_gardens --at 54,31 --day 4
 # In from the lane, round the basin and up to the bench: E sits the hero down
 # and rests them, once a day; a step gets them up again.
 gardens-walk-in | --map town --town-tier 4 --built royal_gardens --at 54,33 --day 3 --hour 11:00 --walk u,u,l,l,u,u,u --wait 2 | cell=\(52, 29\) gardens=laid:fresh:awake | town
-gardens-sit | --map town --town-tier 4 --built royal_gardens --at 53,29 --day 3 --hour 11:00 --keys w,e,wait --wait 0.6 | gardens=laid:rested:seated status=You.sit.among.the.roses.* | town
-gardens-sit-again | --map town --town-tier 4 --built royal_gardens --at 53,29 --day 3 --hour 11:00 --keys w,e,wait,e,wait --wait 0.4 | gardens=laid:rested:seated status=You.sit.a.little.longer.* | town
+gardens-sit | --map town --town-tier 4 --built royal_gardens --at 53,29 --day 3 --hour 11:00 --keys w,e,wait --wait 0.6 | gardens=laid:rested:seated plate=You.sit.among.the.roses.* | town
+gardens-sit-again | --map town --town-tier 4 --built royal_gardens --at 53,29 --day 3 --hour 11:00 --keys w,e,wait,e,wait --wait 0.4 | gardens=laid:rested:seated plate=You.sit.a.little.longer.* | town
 gardens-get-up | --map town --town-tier 4 --built royal_gardens --at 53,29 --day 3 --hour 11:00 --keys w,e,wait,a,wait --wait 0.4 | gardens=laid:rested:awake | town
