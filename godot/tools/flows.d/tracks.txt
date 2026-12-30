@@ -18,3 +18,6 @@ tracks-gives | --map overworld --at 29,44 --town-tier 1 --day 3 --hour 08:00 --s
 tracks-waits | --map overworld --at 29,44 --town-tier 4 --day 3 --hour 08:00 --seen hortense_met --keys w,e --wait 0.5 --lang en | open=dialogue_box said=A roof\. Four walls\..* tracks=.*cart:out\.out.* | travel story
 # The journal's page of it, once a clue is found and not before: two lines, nothing to follow.
 tracks-journal | --map town --at 40,20 --town-tier 1 --seen tracks_grumble journal overflow --lang fr large | open=journal_screen overflow=0 | quest story lang
+# Spoken to, she has said where the sausage lies, and so does the page; then whose it is.
+tracks-journal-cart | --map town --at 40,20 --town-tier 4 --seen tracks_cart journal overflow --lang fr large | open=journal_screen overflow=0 | quest story lang
+tracks-journal-carried | --map town --at 40,20 --town-tier 4 --seen tracks_cart,tracks_sausage journal overflow --lang fr large | open=journal_screen overflow=0 | quest story lang

@@ -804,12 +804,16 @@
     ]
   },
   "hortense": {
-    "about": "Hortense's story (Tracks): `title` and, by how far it has been found, the journal's two lines (`clue`, `cart`, `met`). `asks`, the first words at the cart; `again`, until the sausage is found; `gives`, once it is held out; `followed` and `picked`, the plates of the prints and the sausage; `yaps`, over the cart by night; `grumbles`, Sela to herself. For her shop (PetsScreen): `swap`, of the one that walks with the hero; `each`, a line a kind she sells; `grown`, of one that has.",
+    "about": "Hortense's story (Tracks): `title` and, by how far it has been found, the journal's two lines (`clue`, `cart`, `carried`, `met`). `asks`, the first words at the cart; `again`, until the sausage is found; `gives`, once it is held out; `followed` and `picked`, the plates of the prints and the sausage; `yaps`, over the cart by night; `grumbles`, Sela to herself. For her shop (PetsScreen): `swap`, of the one that walks with the hero; `each`, a line a kind she sells; `grown`, of one that has.",
     "title": "Small footprints",
     "clue": {"step": "Something small goes out by the gate before anyone is up.", "detail": "Sela is a sausage short every morning. It may be a coincidence."},
     "cart": {
       "step": "A woman by a broken cart knows nothing about any sausage.",
-      "detail": "The two behind her skirts know a good deal. They would come out for one."
+      "detail": "The two behind her skirts lost one on the path, at the corner of the wall. They would come out for it."
+    },
+    "carried": {
+      "step": "One sausage, one bite short, in the satchel.",
+      "detail": "Hortense's two would come out for it. Her broken cart is just round the corner of the wall."
     },
     "met": {
       "step": "Hortense would stop here for good, with a roof over the two of them.",
