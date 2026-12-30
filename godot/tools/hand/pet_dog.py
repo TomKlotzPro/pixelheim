@@ -28,26 +28,29 @@ def faced(calm, back, at, **marks):
 
 
 PUPPY = faced('''
-..e4444eee..
-.ee444q33eE.
-eeE444q333Ef
-eEE4O3q3O3Ef
-eEf443q333f.
-.ff.4qaaNn..
-...44aaaab..
-....4bkkb...''', '''
-..e4554eee..
-.ee555444eE.
-eeE4544443eE
-eEE4444433Ef
-eEf4444333f.
-.ff.44333aN.
-....3333....''', (4, 5),
-              shut=[(4, 3, '4'), (8, 3, '3'), (3, 4, 'fkk'), (7, 4, 'kk')],
-              meek=[(3, 3, '4k'), (3, 4, '44')],
-              snarl=[(3, 3, 'k4'), (4, 4, 'O'), (8, 3, '3k'), (8, 4, 'O'), (4, 7, '4wkwb')],
-              bite=[(3, 3, 'k4'), (4, 4, 'O'), (8, 3, '3k'), (8, 4, 'O'), (4, 7, '4wRwk'), (5, 8, 'bRrb'), (6, 9, 'bb')],
-              glad=[(4, 7, '4bRrk'), (5, 8, 'bbb')])
+...44444.....
+.ee4444q3ee..
+eeE444q333eE.
+eEE444q333EEf
+eEE4O3q3O3EEf
+eEf443q333.Ef
+.ff.4qaaNn.f.
+...44aaaab...
+....4bmmb....''', '''
+...45554.....
+.ee5554444e..
+eeE45444443E.
+eEE4444443EEf
+eEE4444433.Ef
+eEf4444333.f.
+.ff.44333aN..
+....33333....
+.....222.....''', (4, 6),
+              shut=[(4, 4, '4'), (8, 4, '3'), (4, 5, 'kk'), (7, 5, 'kk')],
+              meek=[(4, 4, '4'), (8, 4, '3'), (4, 5, 'O'), (8, 5, 'O')],
+              snarl=[(3, 4, 'k4'), (4, 5, 'O'), (8, 4, '3k'), (8, 5, 'O'), (4, 8, '4wkwb')],
+              bite=[(3, 4, 'k4'), (4, 5, 'O'), (8, 4, '3k'), (8, 5, 'O'), (4, 8, '4wRwk'), (5, 9, 'bRrb'), (6, 10, 'bb')],
+              glad=[(4, 8, '4bRrk'), (5, 9, 'bbb')])
 YOUNG = faced('''
 .44.............
 .444............
@@ -198,8 +201,8 @@ class Age:
 
 
 AGES = (
-    Age(hip=(-4.6, 4.7), sho=(.2, 4.9), head=(1.4, 7), round=(2.7, 2.6, 2.9), neck=(2.2, 2), leg=(1.4, 1.2, 1.35), paw=1.1, reach=.62, deep=1, side=(1.6, 1), z=.45, spring=4, collar=lambda *a: string(*a), mantle=False,
-        tail=((-6, 5.6, .9), (-7.4, 7, .9), (-7.8, 8.8, .6))),
+    Age(hip=(-4.8, 5.2), sho=(.2, 5.4), head=(2.2, 8.2), round=(2.7, 2.6, 2.9), neck=(2.2, 2), leg=(1.4, 1.2, 1.35), paw=1.1, reach=.62, deep=1, side=(1.6, 1), z=.45, spring=4, collar=lambda *a: string(*a), mantle=False,
+        tail=((-6.4, 6.4, .9), (-7.9, 8.2, .9), (-8.2, 10.6, .6))),
     Age(hip=(-6.4, 11.2), sho=(1.6, 11), head=(4.6, 14.6), round=(2.7, 1.9, 2.9), neck=(2.3, 2), leg=(1.5, 1, .95), paw=1, reach=1.05, deep=2, side=(2, 1.6), z=.85, spring=5, collar=lambda *a: scarf(*a), mantle=False,
         tail=((-8.6, 12.4, 1), (-11.4, 13, 1.1), (-13.8, 15, 1), (-15, 17.6, .6))),
     Age(hip=(-7.6, 10.6), sho=(3, 10.6), head=(6.4, 14.6), round=(3.6, 3.2, 4.4), neck=(3.6, 3.1), leg=(1.9, 1.35, 1.2), paw=1.4, reach=1.15, deep=2, side=(2.2, 2), z=1., spring=3.4, collar=lambda *a: bell(*a), mantle=False,
@@ -417,11 +420,11 @@ def around(d, on, head):
     return sorted(map(tuple, mid), key=lambda p: -np.arctan2(p[0] - cy, p[1] - cx) % (2 * np.pi), reverse=True)
 
 
-CROWN = ('Y..Y..Y', 'YY.Y.YY', 'YYYYYYY', 'yyyyyyy')
+BOSS = ('..Y..', '.YYy.', 'YYyyo', '.yyo.', '..o..')
 
 
-def cloth(s, pts, crown):
-    """The mantle, on its back whichever way the back lies: red, hemmed with gold, the crown on its flank while the flank is in full view."""
+def cloth(s, pts, boss):
+    """The mantle, on its back whichever way the back lies: red, hemmed with gold, a gold lozenge on its flank while the flank is in full view."""
     (hx, hy, rh), (mx, my, rw), (sx, sy, rc) = pts
     wide = s.limb(*[(x, y, r + .7) for x, y, r in pts])
     long = np.hypot(sx - hx, sy - hy)
@@ -429,6 +432,7 @@ def cloth(s, pts, crown):
     along, off = ((s.x - hx) * ux + (s.y - hy) * uy) / long, (s.x - hx) * uy - (s.y - hy) * ux  # how far from the hip to the chest; how far off that line, towards the back
     hem = -rw * .85 + .5 * np.sin(along * 9)
     m = wide & (along > -.1) & (along < .86) & (off > hem)
+    m &= move(m, 1, 0) | move(m, -1, 0)  # no thread standing up at its corner
     s.form(m, 'red', (3, 2, 2, 1), (.12, .6, .88))
     down = round(uy), -round(ux)  # one pixel towards the back
     edge = m & ~move(m, *down)
@@ -436,8 +440,8 @@ def cloth(s, pts, crown):
     s.c.fill(edge, 'amber', 2)
     s.c.shade(grow(m) & ~m, -1)
     cx, cy = hx + (sx - hx) * .4 + uy * rw * .3, hy + (sy - hy) * .4 - ux * rw * .3
-    if crown:
-        s.map(cx - 3, cy - 2, CROWN, {'Y': C('amber', 4), 'y': C('amber', 3)})
+    if boss:
+        s.map(cx - 2, cy - 2, BOSS, {'Y': C('amber', 4), 'y': C('amber', 3), 'o': C('amber', 2)})
     s.hand |= m
 
 
