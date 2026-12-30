@@ -81,7 +81,10 @@ func _hear(world: World, hearing: Dictionary) -> void:
 	box.npc = Npcs.by_id(hearing["npc"], []).merged({"id": "court", "lines": hearing["lines"]}, true)
 	box.choices = options.map(func(option: Dictionary) -> String: return option["says"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
-	box.on_choice = func(index: int) -> void: Court.rule(GameState, hearing["id"], options[index]["id"])
+	box.on_choice = func(index: int) -> void:
+		Court.rule(GameState, hearing["id"], options[index]["id"])
+		if options[index].has("gives"):
+			Sound.play("equip")
 	world.add_child(box)
 
 

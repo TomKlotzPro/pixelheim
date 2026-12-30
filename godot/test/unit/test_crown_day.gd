@@ -38,8 +38,8 @@ func test_the_road_to_the_crown_is_told() -> void:
 
 func test_the_crowns_morning_and_the_table_until_all_is_signed() -> void:
 	state.mark_seen(Crowning.CROWNED)
-	assert_eq(_steps(), ["Bram is waiting before the throne.", "Next at the council table: Fenwick, captain (1500 gold)"])
-	assert_eq(CrownDay.lead(state)["who"], "villager_bram")
+	assert_eq(_steps(), ["Mira the Weaver is waiting before the throne.", "Next at the council table: Fenwick, captain (1500 gold)"])
+	assert_eq(CrownDay.lead(state)["who"], "settler_mira")
 	_at(3, 14)
 	assert_eq(CrownDay.lead(state)["title"], "The council table", "nobody has signed at it yet")
 	state.pack.gold = 50000
@@ -59,7 +59,7 @@ func test_the_journal_has_a_row_and_the_next_line_leads_once_nothing_else_is_ask
 	state.mark_seen(Crowning.CROWNED)
 	var rows := Journal.rows(state.progression, state.settlement, {}, {}, false, 3, CrownDay.waiting(state)).filter(func(row: Dictionary) -> bool: return row["lead"].has("row"))
 	assert_eq(rows.map(func(row: Dictionary) -> String: return row["title"]), ["The morning's audience", "The council table"])
-	assert_eq(rows[0]["line"], "Bram is waiting before the throne\u00a0- Your castle")
+	assert_eq(rows[0]["line"], "Mira the Weaver is waiting before the throne\u00a0- Your castle")
 	assert_false(rows[0]["follows"])
 	var lead := CrownDay.lead(state)
 	assert_true(Bearing.active(state.progression, state.settlement, {}, {}, null, lead)["main"], "the story first")
