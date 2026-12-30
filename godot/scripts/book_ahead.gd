@@ -27,7 +27,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if ShaderWarm.warming:
+	# After the shaders, which take a frame each to themselves.
+	if not ShaderWarm.left.is_empty():
 		return
 	if _left.is_empty():
 		queue_free()
