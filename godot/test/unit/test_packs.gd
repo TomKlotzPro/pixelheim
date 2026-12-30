@@ -376,12 +376,7 @@ func test_a_pack_against_a_wall_keeps_its_spots() -> void:
 ## `--at 32,11 --walk r,r,r,r,u,u,u`), the pack where that left it: one had
 ## the hero's own for seconds, the open cells' middles between the turns.
 func test_a_pack_spreads_round_a_hero_in_a_pocket() -> void:
-	var map := MapData.new()
-	for x in range(30, 45):
-		for y in range(4, 14):
-			map.grid[Vector2i(x, y)] = "mountain" if y < 8 or (y < 10 and x < 36) else "ash"
-	for cell: Vector2i in [Vector2i(38, 8), Vector2i(39, 8), Vector2i(38, 9), Vector2i(37, 10), Vector2i(35, 10), Vector2i(34, 10)]:
-		map.covered[cell] = true
+	var map := _pocket()
 	var ring: Dictionary = Packs.rules()["ring"]
 	var halfway := (float(ring["near"]) + float(ring["far"])) / 2.0
 	var wrong: Array[String] = []
@@ -431,6 +426,27 @@ func test_a_pack_spreads_round_a_hero_in_a_pocket() -> void:
 				was = places
 				last = spots
 	assert_eq(wrong, [] as Array[String], "the pack round the hero in the pocket")
+
+
+func _pocket() -> MapData:
+	var map := MapData.new()
+	for x in range(30, 45):
+		for y in range(4, 14):
+			map.grid[Vector2i(x, y)] = "mountain" if y < 8 or (y < 10 and x < 36) else "ash"
+	for cell: Vector2i in [Vector2i(38, 8), Vector2i(39, 8), Vector2i(38, 9), Vector2i(37, 10), Vector2i(35, 10), Vector2i(34, 10)]:
+		map.covered[cell] = true
+	return map
+
+
+## The same pocket, the hero shoved into its corner: the only place left for
+## the third is a hair under a cell from the first, and it had the hero's own.
+func test_with_no_room_a_cell_away_a_foe_stands_shoulder_to_shoulder() -> void:
+	var hero := Vector2(604.924, 129.076)
+	var places: Array[Vector2] = [Vector2(615.92, 128.78), Vector2(588.72, 158.97), Vector2(599.17, 119.7)]
+	var last: Array[Vector2] = [Vector2(598.6561, 138.1156), Vector2(585.5507, 157.0166), hero]
+	var spots := Packs.spread(_pocket(), hero, places, BODY_AT, last, places)
+	assert_ne(spots[2], hero, "on the hero")
+	assert_gt(spots[2].distance_to(spots[0]), Packs.FEET.x - 0.1, "and not on the other")
 
 
 ## PIX-691: last tick's spots without their places in the ring keep

@@ -255,10 +255,13 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 						if spot.distance_to(hero) >= near and spot.distance_to(hero) <= furthest:
 							open.append(spot)
 			open.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.distance_squared_to(spots[i]) < b.distance_squared_to(spots[i]))
-			for spot in open:
-				if taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE) and stands_at(map, body, spot):
-					out[i] = spot
-					taken.append(spot)
+			# A cell from the others, else shoulder to shoulder with them.
+			for gap: float in [TILE, FEET.x]:
+				for spot in open:
+					if out[i] == hero and taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= gap) and stands_at(map, body, spot):
+						out[i] = spot
+				if out[i] != hero:
+					taken.append(out[i])
 					break
 	return out
 

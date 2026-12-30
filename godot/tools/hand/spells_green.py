@@ -389,6 +389,36 @@ def roots_run(cel, i, t):
 
 
 # ---- what mends ----
+def brier(w, ground, canes):
+    """Canes that have a foe by the feet for as long as it is slowed: out of the ground on one side, over the feet and in again
+    on the other. They draw tight now and then; the ice's is `spells_frost.rime`."""
+    def one(cel, i, t):
+        pull = (0, 0, 0, .8, 1.8, 1.4, .6, 0, 0, 0, 0, 0)[i]
+        for n, (x0, y0, x1, y1, tall, thick) in enumerate(canes):
+            a, d = np.array((w / 2 + x0, ground + y0)), np.array((w / 2 + x1, ground + y1))
+            lean = (d[0] - a[0]) * .1
+            way = curve(a, (a[0] - lean, a[1] - tall + pull), (d[0] + lean, d[1] - tall - 1 + pull), d)
+            limb(cel, way, thick, 1.3)
+            wood = ribbon(cel, way, lambda u: 1.3 + (thick - 1.3) * (1 - u) ** .8)
+            step = np.gradient(way, axis=0)
+            step /= np.hypot(*step.T)[:, None] + 1e-9
+            many = max(3, round(abs(x1 - x0) / 4))
+            for m in range(many):
+                k = int((m + .6) / many * (len(way) - 1))
+                out = np.array((-step[k][1], step[k][0])) * (1 if (m + n) % 2 else -1)
+                hook = cut(cel, [way[k] - step[k] * 1.4, way[k] + step[k] * 1.4, way[k] + out * (thick / 2 + 3) + step[k] * 1.2], .3) & ~wood
+                cel.fill(grow(hook) & ~cel.a, *INKED)
+                cel.fill(hook, *BARK[3 if m % 3 else 4])
+            for k, turn in ((.3, -2.2), (.72, -.8)):
+                x, y = way[int(k * (len(way) - 1))]
+                a0 = turn + (.7 if n % 2 else 0) + .2 * np.sin(2 * np.pi * t + 2 * n + 5 * k)
+                leaf(cel, x, y, a0, thick + 2.6, 2)
+            for x, y in (a, d):  # the earth it broke
+                cel.fill(disc(cel, x, y + 1, 2.6, 1.2), 'umber', 0)
+                cel.fill(disc(cel, x - .5, y + .4, 1.5, .7), 'umber', 1)
+    return one
+
+
 def regrowth(cel, i, t):
     """A ring of shoots comes up round the feet, opens, and lets its leaves go up round whoever stands in it."""
     x, ground = 30, 54
@@ -502,6 +532,8 @@ SPELLS = {
     'roots_run': strip(96, 64, 10, roots_run, fps=16, glow=False, at=[48, 18], ground=14, strikes=3),
     'regrowth': strip(60, 68, 12, regrowth, fps=14, glow=False, at=[30, 43], ground=11),
     'regrowing': strip(44, 54, 12, regrowing, fps=10, loop=True, glow=False, at=[22, 35], ground=11),
+    'brier': strip(40, 28, 12, brier(40, 19, ((-14, 0, 6, 1.6, 12, 2.4), (14, .6, -7, 3, 13, 2.6), (-9, 4.6, 12, 4.4, 7.4, 2))), fps=9, loop=True, glow=False, at=[20, 13], ground=6),
+    'brier_wide': strip(76, 42, 12, brier(76, 29, ((-31, -1, -2, 2, 19, 3.2), (32, 0, 1, 3.4, 20, 3.4), (-15, 1, 17, 2.6, 15, 3), (-24, 6, 6, 7, 10, 2.6), (26, 6, -2, 8.4, 9, 2.4))), fps=9, loop=True, glow=False, at=[38, 23], ground=6),
     'blossoms': strip(84, 74, 12, blossoms, fps=13, glow=False, at=[42, 47], ground=11),
     'world_tree': strip(96, 144, 14, world_tree, fps=8, loop=True, glow=False, at=[48, 128], sheer=.9, rests=6),
 }
