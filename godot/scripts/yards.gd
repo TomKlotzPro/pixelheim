@@ -73,6 +73,16 @@ const STEAD := Vector2i(76, 36)
 const PETS := Vector2i(22, 32)
 ## The castle on its hill, past the east gate: a ruin until the hero signs for it.
 const CASTLE := Vector2i(131, 17)
+## The eight past the east gate (town.json's `east_bank` houses), four from the
+## Town and four from the City.
+const GUILDHALL := Vector2i(89, 18)
+const PLAYHOUSE := Vector2i(103, 18)
+const BAKERY := Vector2i(88, 29)
+const TALL_RED := Vector2i(102, 29)
+const COUNTING := Vector2i(89, 9)
+const BATHS := Vector2i(103, 9)
+const TALL_BLUE := Vector2i(88, 38)
+const TALL_GREEN := Vector2i(102, 38)
 
 ## Each piece placed by hand, as Hamlet.DRESSING's (`art` one of our
 ## things, `grows` one of what grows), with the age it comes at. Each door
@@ -316,6 +326,31 @@ const GARDENS := [
 	{"art": "garden_hedge_sw", "cell": Vector2i(50, 32), "hedge": true},
 	{"art": "garden_hedge_se", "cell": Vector2i(55, 32), "hedge": true},
 ]
+## Over the river, what each keeps by the door (tools/hand/quarter_yards.py):
+## in the gaps between the houses, whose own fronts are full, and none of it
+## on the avenue, whose dress is the Esplanade's. The street's lamps are
+## Tilly's (features/lamplighter).
+const QUARTER := [
+	{"art": "quarter_planks", "cell": Vector2i(83, 23), "by": GUILDHALL, "age": 3},
+	{"art": "quarter_bills", "cell": Vector2i(108, 19), "by": PLAYHOUSE, "age": 3},
+	{"art": "quarter_cloud", "cell": Vector2i(107, 26), "by": PLAYHOUSE, "age": 3},
+	{"art": "quarter_flour", "cell": Vector2i(93, 29), "by": BAKERY, "age": 3},
+	{"art": "barrel", "cell": Vector2i(84, 28), "by": BAKERY, "age": 3},
+	{"art": "planter_2", "cell": Vector2i(98, 28), "by": TALL_RED, "age": 3},
+	{"art": "bench_wide", "cell": Vector2i(107, 30), "by": TALL_RED, "age": 3},
+	{"lamp": true, "cell": Vector2i(94, 12), "by": GUILDHALL, "age": 3},
+	{"lamp": true, "cell": Vector2i(98, 32), "by": TALL_RED, "age": 3},
+	{"art": "quarter_strongbox", "cell": Vector2i(84, 12), "by": COUNTING, "age": 4},
+	{"art": "quarter_towels", "line": 3, "cell": Vector2i(95, 8), "by": BATHS, "age": 4},
+	{"art": "quarter_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
+	{"art": "kitchen_garden_2", "cell": Vector2i(93, 35), "flat": true, "by": TALL_BLUE, "age": 4},
+	{"art": "kitchen_garden_4", "cell": Vector2i(94, 35), "flat": true, "by": TALL_BLUE, "age": 4},
+	{"art": "barrel_open", "cell": Vector2i(84, 38), "by": TALL_BLUE, "age": 4},
+	{"art": "planter_3", "cell": Vector2i(98, 37), "by": TALL_GREEN, "age": 4},
+	{"art": "woodpile", "cell": Vector2i(107, 37), "by": TALL_GREEN, "age": 4},
+	{"art": "washing_2", "line": 3, "cell": Vector2i(107, 34), "by": TALL_GREEN, "age": 4},
+	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
+]
 ## The country's flag either side of the fountain, once there is one (Country).
 const COUNTRY := [
 	{"art": "standard_crown", "cell": Vector2i(35, 26), "paved": true},
@@ -333,7 +368,7 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 ## among them, are laid last, so they never take a yard's place.
 static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for entry: Dictionary in PIECES + PETS_YARD + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
+	for entry: Dictionary in PIECES + PETS_YARD + QUARTER + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))

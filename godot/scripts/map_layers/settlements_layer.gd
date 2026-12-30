@@ -246,7 +246,7 @@ static func _decor_hamlet(view: MapView) -> void:
 						PropsLayer.burn(view, root, root.get_child(0), art)
 					if piece.has("smokes"):
 						# Out of its pipe, or off its water: where its picture says.
-						for mouth: Array in WorldArt.about("things", art)["mouths"]:
+						for mouth: Array in WorldArt.about(HamletArt.family(art), art)["mouths"]:
 							add_smoke_thread(view, Vector2(cell * TILE) + HamletArt.corner(art) + Vector2(mouth[0], mouth[1]), piece["smokes"])
 					if piece.has("fire"):
 						var at: Vector2 = Vector2(cell * TILE) + piece["fire"] - root.position

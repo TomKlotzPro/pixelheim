@@ -891,7 +891,7 @@
     {
       "id": "perrine",
       "mapId": "town",
-      "x": 90,
+      "x": 86,
       "y": 30,
       "sprite": "perrine",
       "name": "Perrine the Baker",
@@ -913,11 +913,11 @@
       "minTownTier": 3,
       "lines": ["Seven and six, thirteen, carry the one... one short. (She's asleep on her feet. Her hands go on wrapping.)"],
       "linesWhen": [{"when": {"kind": "seen", "sceneId": "said:coin_found"}, "lines": ["Seven and six, thirteen. (She smiles, and doesn't wake.) All there."]}],
-      "skyLines": {"night": "Shh. Prudence is reading me the day's accounts. I've never heard the end of one. They're lovely."},
+      "skyLines": {"night": "The bakery never shuts. I do. (She does. Her hands go on wrapping.)"},
       "deedLines": {
         "festival": "Eleven pies, nine plates back... somebody ate two plates. (She's asleep. She's right, too.)",
         "house": "A house of your own? Put the bed by the oven. (She yawns.) And put me in it.",
-        "hunt": "{beast}, minus {beast}, leaves... (She nods in her sleep.) Nothing. Good."
+        "hunt": "Take {beast}, take away {beast}, that leaves... (She nods in her sleep.) Nothing. Good."
       }
     },
     {
@@ -943,9 +943,9 @@
       ],
       "evening": {
         "mapId": "town_inn",
-        "x": 14,
-        "y": 7,
-        "face": "left",
+        "x": 13,
+        "y": 5,
+        "face": "down",
         "needs": "the_inn",
         "lines": ["Sela gives me a bowl of soup for every scene I leave out. This is my third bowl."]
       },
@@ -1002,7 +1002,7 @@
       ],
       "evening": {
         "mapId": "town",
-        "x": 101,
+        "x": 105,
         "y": 23,
         "face": "up",
         "lines": ["(She's holding her string up to the playhouse.) Straight as a die. ...You can hear him from here. I only came for the wall."]
@@ -1082,7 +1082,7 @@
     {
       "id": "osmund",
       "mapId": "town",
-      "x": 105,
+      "x": 106,
       "y": 10,
       "sprite": "osmund",
       "name": "Osmund the Bath-keeper",
@@ -1139,7 +1139,7 @@
     {
       "id": "prudence",
       "mapId": "town",
-      "x": 91,
+      "x": 85,
       "y": 10,
       "sprite": "prudence",
       "name": "Prudence the Clerk",
@@ -1159,7 +1159,7 @@
       ],
       "evening": {
         "mapId": "town",
-        "x": 92,
+        "x": 90,
         "y": 30,
         "face": "left",
         "lines": ["I read her the day's accounts. She answers in her sleep. Last week she found a mistake."]
@@ -1181,7 +1181,7 @@
         }
       ],
       "deedLines": {
-        "project": "{project}, paid in full. (She closes her eyes.) In FULL.",
+        "project": "So that's {project}. Paid in full. (She closes her eyes.) In FULL.",
         "court:tax:none": "No tax. (She looks at her pen.) ...I'd ruled all the columns.",
         "court:tax:cheese": "The treasury's cheese now. I weigh it at night, and I weigh it in the morning. It's never the same cheese."
       }

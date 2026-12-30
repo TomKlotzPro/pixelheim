@@ -1980,6 +1980,42 @@
       "restoreHp": 38,
       "description": "Baked two valleys away and carried over the pass still warm, or so she says. Sold on market day only."
     },
+    "warm_roll": {
+      "name": "Warm Roll",
+      "category": "food",
+      "sprite": "bread",
+      "weight": 1,
+      "value": 6,
+      "restoreHp": 14,
+      "description": "Straight from the oven. Also does for cold hands."
+    },
+    "cheese_twist": {
+      "name": "Cheese Twist",
+      "category": "food",
+      "sprite": "bread",
+      "weight": 1,
+      "value": 15,
+      "restoreHp": 30,
+      "description": "She ties them in her sleep. No two are the same knot."
+    },
+    "apple_turnover": {
+      "name": "Apple Turnover",
+      "category": "food",
+      "sprite": "pie",
+      "weight": 1,
+      "value": 20,
+      "restoreHp": 42,
+      "description": "It was facing the other way when you came in."
+    },
+    "night_pie": {
+      "name": "Night Pie",
+      "category": "food",
+      "sprite": "pie",
+      "weight": 1,
+      "value": 32,
+      "restoreHp": 60,
+      "description": "Whatever was left at three in the morning, under a lid. Nobody has ever complained."
+    },
     "spiced_sausage": {
       "name": "Spiced Sausage",
       "category": "food",
