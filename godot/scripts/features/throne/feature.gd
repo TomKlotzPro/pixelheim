@@ -69,12 +69,14 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return true
 
 
-## `hearing` told to the throne, and answered.
+## `hearing` told to the throne, and answered. Not under their own id: a talk
+## with them takes the quest they offer as it closes (Questing), and this one
+## never said it.
 func _hear(world: World, hearing: Dictionary) -> void:
-	var options: Array = hearing["options"]
+	var options := Court.offered(hearing, GameState)
 	var box := DialogueBox.new()
-	box.npc = Npcs.by_id(hearing["npc"], []).merged({"lines": hearing["lines"]}, true)
-	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
+	box.npc = Npcs.by_id(hearing["npc"], []).merged({"id": "court", "lines": hearing["lines"]}, true)
+	box.choices = options.map(func(option: Dictionary) -> String: return option["says"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	box.on_choice = func(index: int) -> void: Court.rule(GameState, hearing["id"], options[index]["id"])
 	world.add_child(box)

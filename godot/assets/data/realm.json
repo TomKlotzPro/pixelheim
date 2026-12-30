@@ -1,5 +1,5 @@
 {
-  "about": "The crown's realm (Realm): the foes' camps its troops can free, and the places that ask to join it once theirs is free. A camp is a pack's own (combat.json's spawn): once free the pack lives at `away`, off the road, and the crown keeps a post where it was. `alone`: the troops free it by themselves overnight; else they wait there for the hero. `lead`: whom of the guard (town.json's `guard`) marches at their head.",
+  "about": "The crown's realm (Realm): the foes' camps its troops can free, and the places that ask to join it once theirs is free. A camp is a pack's own (combat.json's spawn): once free the pack lives at `away`, off the road, and the crown keeps a post where it was. `alone`: the troops free it by themselves overnight; else they wait there for the hero. `lead`: whom of the guard (town.json's `guard`) marches at their head. A place that joined flies the crown's `standards`, laid as a hub's dressing is ([x, y] cells of its map). Its `promise` is the one thing its envoy asked for (town.json's court hearing of the same id): what it costs, `piece`, what stands there once the crown has kept its word, and what the council table says of it while it is owed (`where`, `words`) and as it is paid (`line`).",
   "camps": [
     {
       "id": "goblins",
@@ -120,10 +120,80 @@
     }
   ],
   "places": [
-    {"id": "saltmere", "mapId": "saltmere", "name": "Saltmere", "camp": "pirates", "envoy": "saltmere_brin"},
-    {"id": "blackiron", "mapId": "blackiron", "name": "Blackiron", "camp": "diggers", "envoy": "mines_garrick"},
-    {"id": "mirefen", "mapId": "mirefen", "name": "The Mirefen", "camp": "fen", "envoy": "mire_pike"},
-    {"id": "greyhold", "mapId": "greyhold", "name": "Greyhold", "camp": "turncoats", "envoy": "greyhold_mabel"},
-    {"id": "frostgate", "mapId": "frostgate", "name": "The Frostgate", "camp": "yetis", "envoy": "frost_gunnar"}
+    {
+      "id": "saltmere",
+      "mapId": "saltmere",
+      "name": "Saltmere",
+      "camp": "pirates",
+      "envoy": "saltmere_brin",
+      "standards": [{"art": "standard_crown", "cell": [18, 3]}, {"art": "standard_crown", "cell": [32, 15]}],
+      "promise": {
+        "cost": 1500,
+        "where": "By the jetty, Saltmere",
+        "words": "Ola shouts in the fog, for the boats. A bell would do it, and she could have her supper.",
+        "line": "The bell's off to Saltmere. Ola's been told. She said, \"WHAT?\"",
+        "piece": {"art": "fog_bell", "cell": [36, 28]}
+      }
+    },
+    {
+      "id": "blackiron",
+      "mapId": "blackiron",
+      "name": "Blackiron",
+      "camp": "diggers",
+      "envoy": "mines_garrick",
+      "standards": [{"art": "standard_crown", "cell": [53, 28]}, {"art": "standard_crown", "cell": [24, 16]}],
+      "promise": {
+        "cost": 2400,
+        "where": "In the yard, Blackiron",
+        "words": "Forty miners, one bucket. They'd like a bath. One, big, with a queue.",
+        "line": "The cooper's off to Blackiron. He asked them how big. They said, \"Yes.\"",
+        "piece": {"art": "miners_bath", "cell": [13, 21], "smokes": "steam"}
+      }
+    },
+    {
+      "id": "mirefen",
+      "mapId": "mirefen",
+      "name": "The Mirefen",
+      "camp": "fen",
+      "envoy": "mire_pike",
+      "standards": [{"art": "standard_crown", "cell": [57, 7]}, {"art": "standard_crown", "cell": [31, 26]}],
+      "promise": {
+        "cost": 1500,
+        "where": "By the water, the Mirefen",
+        "words": "Somewhere to wait for the ferry. The fen has swallowed four benches so far, one with a man on it.",
+        "line": "The carpenter's off to the Mirefen, with long stilts. And a rope, for himself.",
+        "piece": {"art": "ferry_bench", "cell": [24, 27], "lit": true}
+      }
+    },
+    {
+      "id": "greyhold",
+      "mapId": "greyhold",
+      "name": "Greyhold",
+      "camp": "turncoats",
+      "envoy": "greyhold_mabel",
+      "standards": [{"art": "standard_crown", "cell": [3, 28]}, {"art": "standard_crown", "cell": [34, 27]}, {"art": "standard_crown", "cell": [40, 27]}],
+      "promise": {
+        "cost": 2000,
+        "where": "In the yard, Greyhold",
+        "words": "The garrison eats standing up, like horses. Mabel wants a table they can all sit at.",
+        "line": "The table's off to Greyhold, on two carts. Nobody has told the cat.",
+        "piece": {"art": "mess_table", "cell": [31, 15], "candle": true}
+      }
+    },
+    {
+      "id": "frostgate",
+      "mapId": "frostgate",
+      "name": "The Frostgate",
+      "camp": "yetis",
+      "envoy": "frost_gunnar",
+      "standards": [{"art": "standard_crown", "cell": [30, 43]}],
+      "promise": {
+        "cost": 2600,
+        "where": "In the yard, the Frostgate",
+        "words": "Nine drivers, one candle. They'd like a stove in the yard, and nobody to let it go out.",
+        "line": "The stove's off to the Frostgate. It took four horses. They'd like to stay by it.",
+        "piece": {"art": "yard_stove", "cell": [35, 41], "lit": true, "smokes": "camp"}
+      }
+    }
   ]
 }

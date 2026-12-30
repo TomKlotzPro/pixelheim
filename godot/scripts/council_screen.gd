@@ -2,8 +2,9 @@ class_name CouncilScreen
 extends LedgerScreen
 ## areas: town rooms +town_house*
 ## The council table in the castle's hall, for whoever wears the crown: the
-## guard to sign for (Guard), who each is and the post they take, and the
-## great works to order (Royal).
+## promises still owed to the places of the realm (Realm), the guard to sign
+## for (Guard), who each is and the post they take, and the great works to
+## order (Royal).
 
 
 func _title() -> String:
@@ -19,7 +20,7 @@ func _view() -> String:
 
 
 func _verb() -> String:
-	return "" if resting or rows[selected].get("done", false) else Text.t("sign")
+	return "" if resting or rows[selected].get("done", false) else Text.t("keep it") if rows[selected].has("owed") else Text.t("sign")
 
 
 func _info() -> String:
@@ -66,6 +67,15 @@ static func _head(sprite: String) -> Texture2D:
 
 func _rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	for place: Dictionary in Realm.joined(GameState.settlement).filter(func(entry: Dictionary) -> bool: return Realm.owed(entry["id"], GameState.settlement)):
+		var asked: Dictionary = place["promise"]
+		out.append({
+			"owed": place["id"], "picture": picture_of(asked["piece"]["art"]), "label": Text.t("Your word to %s") % Text.mid(place["name"]),
+			"cost": {"gold": asked["cost"]}, "enabled": GameState.pack.gold >= int(asked["cost"]), "why": Text.t("Not enough gold."), "line": asked["where"], "words": asked["words"],
+			"action": func() -> String:
+				Sound.play("fund")
+				return Realm.keep(place["id"], GameState),
+		})
 	for hire: Dictionary in Town.guard()["hires"]:
 		var id: String = hire["id"]
 		var serves := GameState.has_seen(Guard.key(id))

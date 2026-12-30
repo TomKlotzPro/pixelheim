@@ -124,6 +124,36 @@ static func joined(settlement: SettlementState) -> Array:
 	return places().filter(func(entry: Dictionary) -> bool: return has_joined(entry["id"], settlement))
 
 
+## What stands on `map_id` since its place joined, laid as a hub's own dressing
+## is: the crown's standard, and what was promised once it is done.
+static func dressing(map_id: String, settlement: SettlementState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for entry: Dictionary in joined(settlement):
+		if entry["mapId"] == map_id:
+			var laid: Array = entry["standards"] + ([] if owed(entry["id"], settlement) else [entry["promise"]["piece"]])
+			for piece: Dictionary in laid:
+				out.append(piece.merged({"cell": Routes.cell_of(piece["cell"])}, true))
+	return out
+
+
+## Whether `id` joined on the crown's word alone, and waits for it still.
+static func owed(id: String, settlement: SettlementState) -> bool:
+	return has_joined(id, settlement) and not settlement.realm["joined"][id].get("kept", false)
+
+
+## The crown's word to `id` kept, and paid: what is said as it goes, "" when it
+## can't be.
+static func keep(id: String, state: GameStateScript) -> String:
+	var asked: Dictionary = place(id)["promise"]
+	if state.pack.gold < int(asked["cost"]):
+		return ""
+	state.pack.gold -= int(asked["cost"])
+	state.settlement.realm["joined"][id]["kept"] = true
+	state.pack_changed()
+	state.save_now()
+	return asked["line"]
+
+
 ## `id` joins; `kept` whether what it was promised is done already.
 static func join(id: String, kept: bool, state: GameStateScript) -> void:
 	var with: Dictionary = state.settlement.realm.get_or_add("joined", {})

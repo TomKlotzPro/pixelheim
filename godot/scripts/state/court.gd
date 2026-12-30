@@ -5,11 +5,15 @@ extends RefCounted
 ## town.json's `court`. In the morning whoever has something to settle waits
 ## on the hall's carpet, one a day; heard from the throne, they get one of two
 ## answers, and it is seen from then on: a friend with a post in the hall, or
-## something laid out in the village (Yards.RULINGS). The story ledger keeps
+## something laid out in the village (Yards.RULINGS). A place whose camp the
+## crown freed sends somebody too (a hearing by the place's own id), who asks
+## for one thing and joins the realm on either answer. The story ledger keeps
 ## each answer ("court:goose:guard"), the house's record the day of the last.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const HEARD := "heard"
+## A place's answer that is paid for at once; the other is the crown's word.
+const DONE := "done"
 
 
 static func key(hearing: String, option: String) -> String:
@@ -44,9 +48,19 @@ static func waiting(state: GameStateScript) -> Dictionary:
 		return {}
 	var given := rulings(state.progression.story_seen)
 	for hearing: Dictionary in Town.court()["hearings"]:
+		if Realm.has_joined(hearing["id"], state.settlement):
+			continue
 		if not given.any(func(ruling: String) -> bool: return ruling.get_slice(":", 1) == hearing["id"]) and (not hearing.has("when") or MainQuest.holds(hearing["when"], state.progression, state.settlement)):
 			return hearing
 	return {}
+
+
+## The answers the throne can give `hearing`, each with what its button `says`:
+## what a place asks for has a price, and isn't offered to a purse without it.
+static func offered(hearing: Dictionary, state: GameStateScript) -> Array:
+	var cost := int(Realm.place(hearing["id"]).get("promise", {}).get("cost", 0))
+	return hearing["options"].filter(func(option: Dictionary) -> bool: return option["id"] != DONE or state.pack.gold >= cost).map(func(option: Dictionary) -> Dictionary:
+		return option.merged({"says": Text.t("%s (%s)") % [option["label"], Text.coins(cost)] if option["id"] == DONE else option["label"]}))
 
 
 ## Heard, and answered: kept, and the village's latest news.
@@ -54,14 +68,19 @@ static func rule(state: GameStateScript, hearing: String, option: String) -> voi
 	state.mark_seen(key(hearing, option))
 	state.settlement.house[HEARD] = Gathering.day_of(state.world.steps)
 	state.last_deed = {"kind": "court", "of": "%s:%s" % [hearing, option]}
+	if not Realm.place(hearing).is_empty():
+		Realm.join(hearing, false, state)
+		if option == DONE:
+			Realm.keep(hearing, state)
 	state.mark_dirty()
 
 
 ## `folk` of `map_id` with the court sitting: in the hall whoever waits and
-## those with a post, who aren't about the village meanwhile. A keeper stays
-## at their counter: nobody finds the shop shut for it.
+## those with a post, who aren't about the village, or at home in their own
+## place, meanwhile. A keeper in a room of the village stays at their counter:
+## nobody finds the shop shut for it.
 static func placed(folk: Array, map_id: String, state: GameStateScript) -> Array:
-	if map_id not in ["town", RoomArt.HOME]:
+	if map_id not in ["town", RoomArt.HOME] and Realm.place(map_id).is_empty():
 		return folk
 	var here := about(state)
 	if map_id == RoomArt.HOME:

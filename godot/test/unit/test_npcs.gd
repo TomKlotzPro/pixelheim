@@ -356,6 +356,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"wish":
 					# A townsfolk's wish standing (PIX-642).
 					assert_true(of == "" or Town.work(of).has("wish"), where)
+				"joined":
+					# A place that is the crown's now (Realm).
+					assert_false(Realm.place(of).is_empty(), where)
 				"court":
 					# What the crown decided (Court).
 					assert_true(Court.answers().has("court:" + of), where)
