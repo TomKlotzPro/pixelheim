@@ -15,6 +15,8 @@ const FLY_S := 0.25
 const MOTH_S := 0.15
 ## The middle of the card, across.
 const CARD_MIDDLE := 317.0
+## Where the right-hand page begins, past the fold: no ribbon is glued before it.
+const FOLD := 214.0
 ## Words on a stamp's dark foot, and on the tab that is open.
 const LIT := Color("fff6df")
 
@@ -316,19 +318,25 @@ func show_tabs(tabs: Array[Dictionary]) -> void:
 ## Ribbons along the top of the right-hand page instead of its tabs, up to
 ## its edge and the open one's red: `m` says how they lie, `names` what they
 ## say, `pick` takes the one pressed. `signs` has a stamp to go after the
-## word of some of them, by their place.
+## word of some of them, by their place. As large as leaves them all on the
+## page.
 func show_ribbons(m: Dictionary, names: Array, pick: Callable, signs := {}) -> void:
 	var on := sheet("tabs")
 	Layout.clear(on)
-	var px := int(m["size"])
+	var px := int(m["size"]) + 1
 	var pad := float(m["pad"])
 	var after: Array[float] = []
 	var wide: Array[float] = []
-	var x := float(m["right"])
-	for at in names.size():
-		after.append(art(signs[at]).get_width() + float(m["gap"]) if signs.has(at) else 0.0)
-		wide.append(roundf(Book.wide(Text.t(names[at]), px, true) / Book.PX) + after[at] + 2.0 * pad)
-		x -= wide[at] + float(m["gap"])
+	var x := 0.0
+	while x < FOLD and px > 16:
+		px -= 1
+		x = float(m["right"])
+		after.clear()
+		wide.clear()
+		for at in names.size():
+			after.append(art(signs[at]).get_width() + float(m["gap"]) if signs.has(at) else 0.0)
+			wide.append(roundf(Book.wide(Text.t(names[at]), px, true) / Book.PX) + after[at] + 2.0 * pad)
+			x -= wide[at] + float(m["gap"])
 	for at in names.size():
 		var open := at == tab
 		var middle := float(m["middle_open" if open else "middle"])
@@ -390,6 +398,8 @@ func show_rows(things: Array[Dictionary], on_row: int) -> void:
 		on.add_child(piece("shared/scroll"))
 		var s: Dictionary = marks["scroll"]
 		on.add_child(stamp("shared/scroll_thumb", s["from"][0], lerpf(s["from"][1], s["to"][1], float(first) / (listed.size() - most))))
+		if last < listed.size() and m.has("more"):
+			on.add_child(stamp("shared/more", m["more"][0], m["more"][1]))
 
 
 ## A row's own words and marks on `row`, counted from its corner.
