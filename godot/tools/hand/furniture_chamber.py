@@ -402,7 +402,7 @@ def mirror_long():
     c.fill(glass, 'slate', 3); c.fill(glass & (yy > 24), 'slate', 2); c.fill(glass & (yy > 33), 'ash', 2)
     band = (xx - mid) * 1.3 + (yy - 14)
     c.fill(glass & (np.abs(band) < 3.2), 'mist', 4); c.fill(glass & (np.abs(band - 6.4) < 1.1), 'mist', 3); c.fill(glass & (np.abs(band - 19) < 1.1), 'slate', 3)
-    return stand(c, 1, 1)
+    return stand(c, 2, 1)
 
 
 def rug_barefoot():
@@ -522,15 +522,17 @@ def chaise_blue():
 
 
 def letterbox():
-    """A post box of one's own, indoors, by the door: nobody asked for it, and it is never empty."""
-    from furniture import hang
-    c, yy, xx = canvas(18, 34)
-    c.rect(3, 9, 14, 24, C('red', 1)); c.rect(3, 9, 3, 24, C('red', 2)); c.rect(14, 9, 14, 24, C('red', 0)); c.rect(3, 23, 14, 24, C('red', 0)); c.rect(4, 10, 4, 21, C('red', 2))
-    c.rect(2, 6, 15, 9, C('red', 1)); c.rect(3, 5, 14, 5, C('red', 2)); c.rect(2, 6, 15, 6, C('red', 2)); c.rect(2, 9, 15, 9, C('red', 0))
-    c.rect(5, 12, 12, 14, C('gilt', 2)); c.rect(5, 12, 12, 12, C('gilt', 4)); c.rect(6, 13, 11, 13, C('ink', 0))
-    lay(c, lambda n: n.map(6, 8, ['..www.', 'wwwwww', 'wwwwwv', 'wwwwvv', 'wwwwvv'], {'w': C('ivory', 4), 'v': C('ivory', 2)}), line=('red', 0))
-    c.rect(7, 18, 10, 20, C('gilt', 2)); c.rect(7, 18, 10, 18, C('gilt', 4)); c.rect(7, 20, 10, 20, C('gilt', 1)); c.rect(6, 25, 11, 26, C(IRON, 2)); c.rect(6, 25, 11, 25, C(IRON, 3))
-    return hang(c, 1)
+    """A post box of one's own, indoors, on its post by the door: nobody asked for it, and it is never empty."""
+    from furniture import piece, stand
+    c, yy, xx, cx, y1 = piece(1, 1, 20)
+    c.rect(7, 22, 10, y1 - 2, C(OAK, 2)); c.rect(7, 22, 7, y1 - 2, C(OAK, 4)); c.rect(10, 22, 10, y1 - 2, C(OAK, 1)); c.rect(7, 22, 10, 23, C(OAK, 0))
+    c.rect(4, y1 - 2, 13, y1, C(OAK, 2)); c.rect(4, y1 - 2, 13, y1 - 2, C(OAK, 4)); c.rect(4, y1, 13, y1, C(OAK, 1))
+    c.rect(3, 6, 14, 21, C('red', 1)); c.rect(3, 6, 3, 21, C('red', 2)); c.rect(14, 6, 14, 21, C('red', 0)); c.rect(3, 20, 14, 21, C('red', 0)); c.rect(4, 7, 4, 18, C('red', 2))
+    c.rect(2, 3, 15, 6, C('red', 1)); c.rect(3, 2, 14, 2, C('red', 2)); c.rect(2, 3, 15, 3, C('red', 2)); c.rect(2, 6, 15, 6, C('red', 0))
+    c.rect(5, 9, 12, 11, C('gilt', 2)); c.rect(5, 9, 12, 9, C('gilt', 4)); c.rect(6, 10, 11, 10, C('ink', 0))
+    lay(c, lambda n: n.map(6, 5, ['..www.', 'wwwwww', 'wwwwwv', 'wwwwvv', 'wwwwvv'], {'w': C('ivory', 4), 'v': C('ivory', 2)}), line=('red', 0))
+    c.rect(7, 15, 10, 17, C('gilt', 2)); c.rect(7, 15, 10, 15, C('gilt', 4)); c.rect(7, 17, 10, 17, C('gilt', 1))
+    return stand(c, 1, 1)
 
 
 # ---- the library
