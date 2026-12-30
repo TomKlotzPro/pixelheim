@@ -32,7 +32,7 @@ from kit import Cel, WORLD, big, save
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BIG = (96, 144)
-WIDE = 1024  # of the sheet
+WIDE = 2048  # of the sheet: at 1024 it would soon be higher than some phones take (4096)
 GROUNDS = {'grass': (98, 163, 74), 'night': (30, 44, 74), 'snow': (222, 232, 240)}
 
 

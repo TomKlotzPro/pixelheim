@@ -195,6 +195,19 @@ func test_a_strip_goes_the_way_the_blow_goes() -> void:
 		sprite.hide()
 
 
+## What opens round the hero goes the way of the blow too: the Last Charge's
+## riders turn with whoever leads them.
+func test_a_ring_goes_the_way_the_blow_goes() -> void:
+	var hero: Player = add_child_autofree(preload("res://test/bare_hero.gd").new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	for side: float in [1.0, -1.0]:
+		foe.position = hero.position + Vector2(20 * side, 3)
+		var fx: SkillFx = add_child_autofree(SkillFx.new())
+		fx.cast({"name": "The Last Charge", "kind": "damage"}, hero, [foe])
+		assert_eq(fx._pool[0].get_meta("strip"), "last_ride")
+		assert_eq(fx._pool[0].scale.x, side)
+
+
 ## Under a skill's own strips the ground is still lit where it lands
 ## (PIX-221): only the soft burst gives way to them.
 func test_the_ground_is_lit_under_the_strips() -> void:

@@ -506,7 +506,7 @@ SKILLS = {
         '....ccddd.....',
         '......cc......',
         '.......c......'], abcdef=STEEL, s=('ember', 4)),
-    'Battle Cry': small([
+    'Bloodcurdler': small([
         '.i............',
         'ii...feed.....',
         'ih.feeeeddc...',

@@ -143,10 +143,9 @@ def skid(i):
             ground.fill(band > 0, 'soil', 3)
             if i < 6:
                 ground.fill(np.roll(band, -1, 0) > .6, 'ink', 0)
-    for k in range(7):
-        u = np.clip((i - .35 * k) / 7, 0, 1)
-        at = x - 6 - 8 * k
-        puff(dust, at + 5 * u, y - 2 - (7 + k % 3 * 2) * u ** .7, (5.2 - .42 * k) * (1.05 - .45 * u), *DUST, max(0, u - .34) * 1.5, k)
+    for k, (back, down, size) in enumerate(((5, -3, 5.6), (13, 3, 3.6), (18, -5, 4.6), (27, 1, 3), (35, -4, 3.6), (43, 3, 2.2), (50, -3, 2))):
+        u = np.clip((i + .5 - .35 * k) / 7, 0, 1)
+        puff(dust, x - back + 6 * u, y + down - (7 + k % 3 * 3) * u ** .7, size * (1.1 - .45 * u), *DUST, max(0, u - .3) * 1.45, k)
     for s in (-1, 1):  # the ground it shouldered aside, before it
         for k in range(3):
             u = np.clip((i + .4 - .4 * k) / 7, 0, 1)
@@ -654,35 +653,32 @@ def last_ride(i):
 
 
 def lances(i):
-    """Five lances, one after the other, out of nowhere; they hold, they burst, and a scrap of their red comes down last."""
-    x, y = 40, 34
-    cel, red = Cel(80, 64), Cel(80, 64)
-    for q, (dy, lean, late) in enumerate(((-13, 5, 0), (-6, 2, .6), (0, 0, .2), (7, -2, .9), (13, -5, .5))):
+    """Three lances home at once, out of nowhere; they hold, they burst, and a scrap of their red comes down last."""
+    x, y = 32, 30
+    cel, red = Cel(68, 56), Cel(68, 56)
+    for q, (dy, lean, late) in enumerate(((-9, 5, .5), (0, 0, 0), (8, -4, .8))):
         u = i - late
         if u < 0:
             continue
-        tip = min(3 + 26 * (u + .6), 47 + 3 * (q % 2))
-        if u < 4:
-            back = max(2, tip - 40 + 5 * max(0, u - 1.4))
-            stroke(cel, line(back, y + dy - lean * .8, tip, y + dy + lean * .3), 0, 1, 3.4 if u < 2 else 2.4, tones('mist5 wraith4 wraith3 wraith1'), peak=.82, both=True, cool=.6)
-            if u < 3:
-                shard(cel, tip + 1, y + dy + lean * .3, -math.degrees(math.atan2(-lean, 40)), 9, 4.4, tones('iron5 iron4 iron2'))
-        else:  # splinters
+        tip = min(8 + 22 * (u + .6), 37 + 3 * (q % 2))
+        if u < 3:
+            stroke(cel, line(max(4, tip - 28 + 7 * max(0, u - 1)), y + dy - lean * .7, tip, y + dy + lean * .3), 0, 1, 3 if u < 2 else 2.2, tones('mist4 wraith3 wraith2 wraith0'), peak=.82, both=True, cool=.6)
+            shard(cel, tip + 1, y + dy + lean * .3, math.degrees(math.atan2(lean, 28)), 8, 4, tones('iron5 iron4 iron2'))
+        elif u < 7:  # splinters
             for w in range(3):
-                far = 9 + (u - 3) * (6 + 2 * w)
-                if u < 7:
-                    shard(cel, 38 + far * .8 + 4 * w, y + dy * (1 + .1 * u) + (w - 1) * 4 - 3 * math.sin(math.pi * min(1, (u - 4) / 4)), (q * 47 + w * 70 + 40 * u) % 180, 7 - .9 * (u - 4), 2.2, tones('wraith4 wraith3 wraith1'))
+                far = 6 + (u - 2) * (5 + 2 * w)
+                shard(cel, 31 + far * .8 + 3 * w, y + dy * (1 + .1 * u) + (w - 1) * 4 - 4 * math.sin(math.pi * min(1, (u - 3) / 4)), (q * 47 + w * 70 + 40 * u) % 180, 6.4 - .9 * (u - 3), 2, tones('wraith4 wraith3 wraith1'))
     if 1 <= i < 5:  # where they strike
         go = i - 1
-        for a in (-70, -38, -10, 22, 54, 80):
+        for a in (-64, -24, 18, 60):
             b = math.radians(a)
-            shard(cel, 47 + (6 + 7 * go) * math.cos(b), y + (6 + 7 * go) * math.sin(b), a, 12 - 2.6 * go, 4.4 - .9 * go, tones('mist5 iron4 wraith3'))
-    if i > 3:
-        for q, (sx, sy) in enumerate(((50, -16), (62, -4), (44, 8))):
-            u = (i - 4) / 6
-            px, py = sx + 9 * u + 3 * math.sin(3 * u + q), y + sy + 18 * u * u + 2
+            shard(cel, 38 + (5 + 6 * go) * math.cos(b), y + (5 + 6 * go) * math.sin(b), a, 10 - 2.2 * go, 4 - .8 * go, tones('mist5 iron4 wraith3'))
+    if i > 2:
+        for q, (sx, sy) in enumerate(((40, -14), (50, -3))):
+            u = (i - 3) / 6
+            px, py = sx + 7 * u + 3 * math.sin(3 * u + q), y + sy + 16 * u * u + 2
             if u < 1 - .12 * q:
-                red.fill(ribbon(red, curve((px, py), (px - 3, py + 2 * math.sin(5 * u + q)), (px - 7 + 2 * u, py + 1)), lambda v: 4.2 * (1 - v) ** .6 * (1 - .5 * u), .5), 'ember', 3 - q % 2)
+                red.fill(ribbon(red, curve((px, py), (px - 3, py + 2 * math.sin(5 * u + q)), (px - 7 + 2 * u, py + 1)), lambda v: 4 * (1 - v) ** .6 * (1 - .5 * u), .5), 'ember', 3 - q % 2)
     red.outline()
     return over(cel, red)
 
@@ -756,6 +752,6 @@ SPELLS = {
     'whirl': many(whirl, 8, fps=18, loop=True, at=[40, 32], ground=14),
     'cold_cry': many(cold_cry, 9, fps=16, at=[48, 36], ground=14, strikes=3),
     'last_ride': many(last_ride, 10, fps=17, at=[48, 58], ground=14, way='side', strikes=3),
-    'lances': many(lances, 10, fps=18, at=[46, 34], way='side', strikes=1),
+    'lances': many(lances, 9, fps=18, at=[36, 30], way='side', strikes=1),
     'hundred_wars': many(hundred_wars, 10, fps=12, at=[48, 62], ground=14, strikes=2),
 }
