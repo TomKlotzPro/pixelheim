@@ -95,5 +95,5 @@ func _nearest(world: World) -> Enemy:
 
 ## Where the company is in it: who waits, the wave, the foes and the soldiers
 ## still up, the foes that ran, how often a soldier sat down.
-func field_battle(_report: HarnessReport) -> String:
-	return battle.says() if is_instance_valid(battle) else ""
+func field_battle(report: HarnessReport) -> String:
+	return battle.says() if is_instance_valid(battle) and battle.world == report.world else ""

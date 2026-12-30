@@ -56,9 +56,8 @@ var soldiers: Array[Soldier] = []
 var foes: Array[Enemy] = []
 var chief: Enemy
 var wave := 0
-## For the report: the foes that ran, the soldiers who sat down.
+## For the report: the foes that ran.
 var ran := 0
-var sat := 0
 ## Whether a fight here was lost or left since the game began: the captain
 ## asks otherwise then.
 static var tried := {}
@@ -429,7 +428,6 @@ func _won(left: Array[Enemy]) -> void:
 	for foe in left:
 		drive_off(foe)
 	for one in company():
-		sat += one.falls
 		one.go_to(one.global_position)
 		one.cheer()
 	Sound.play("boss_down")
@@ -469,14 +467,26 @@ func _carry() -> void:
 		_plant()
 
 
-## Planted: the camp is the crown's.
+## The camp is the crown's, with what it had put by.
+func _take() -> void:
+	GameState.pack.gold += int(numbers["gold"])
+	GameState.pack_changed()
+	Realm.free_camp(entry["id"], GameState)
+
+
+## Planted by the fire, once.
 func _plant() -> void:
+	if doing == OVER:
+		return
 	_bearer = null
 	doing = OVER
 	_standard.position = _standard.position.round()
 	world.fx.dust(_standard.position)
 	Sound.play("strike")
-	Realm.free_camp(entry["id"], GameState)
+	_take()
+	var won := Gains.none()
+	won["gold"] = int(numbers["gold"])
+	world.fx.burst_gains(won, _standard.position)
 	for one in soldiers:
 		one.cheer()
 	get_tree().create_timer(SEEN_S, false).timeout.connect(func() -> void:
@@ -487,7 +497,7 @@ func _plant() -> void:
 		captain.go_to(_open_spot(hero + hero.direction_to(captain.global_position) * 22.0), _report))
 
 
-## The captain's word, and what the camp had put by.
+## The captain's word on it.
 func _report() -> void:
 	if _told or world.player.dead:
 		return
@@ -495,14 +505,6 @@ func _report() -> void:
 		get_tree().create_timer(0.5, false).timeout.connect(_report)
 		return
 	_told = true
-	var gold := int(numbers["gold"])
-	GameState.pack.gold += gold
-	GameState.pack_changed()
-	GameState.save_now()
-	GameState.dialogue_closed.connect(func(_who: String) -> void:
-		var won := Gains.none()
-		won["gold"] = gold
-		world.fx.burst_gains(won, captain.global_position), CONNECT_ONE_SHOT)
 	talk()
 
 
@@ -510,7 +512,7 @@ func _report() -> void:
 ## another day, the camp's pack home again.
 func _exit_tree() -> void:
 	if doing == CHEERING:
-		Realm.free_camp(entry["id"], GameState)
+		_take()
 	elif doing == FIGHTING:
 		GameState.spoils.revive_pack(entry["spawn"])
 
