@@ -7,8 +7,8 @@ before: the place they stand in is left clear (`behind`).
 import numpy as np
 from kit import C, Cel, grow, move, noise, poly
 from spells_blows import DAWN, line, shard, stroke
-from spells_fire import LIGHT, TAU, arc, ball, bands, clean, curve, deep, disc, ease, wave
-from spells_holy import bell_at, GOLD, motes, nova, splash
+from spells_fire import LIGHT, TAU, ball, bands, clean, curve, deep, disc, ease, wave
+from spells_holy import bell_at, motes, nova
 
 NIGHT = [('glacier', 0), ('glacier', 1), ('glacier', 2), ('glacier', 3), ('glacier', 5)]
 PALE = [('glacier', 2), ('glacier', 3), ('glacier', 4), ('glacier', 5)]
