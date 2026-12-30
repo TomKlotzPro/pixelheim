@@ -80,16 +80,16 @@
       "tier": 4,
       "price": 500,
       "coats": [
-        {"id": "brown", "name": "Brown", "called": "Hazel"},
-        {"id": "black", "name": "Black", "called": "Bilberry"},
+        {"id": "brown", "name": "Brown", "called": "Truffle"},
+        {"id": "black", "name": "Jet black", "called": "Bilberry"},
         {"id": "honey", "name": "Honey", "called": "Crumpet"}
       ],
       "ages": ["Bear cub", "Young bear", "Bear", "Great bear", "The crown's bear"],
       "fights": {
         "kind": "guards",
         "health": [0.7, 0.85, 0.9, 1.0, 1.2],
-        "blow": [2.2, 2.3, 2.4, 2.5, 2.6],
-        "every": 3.4,
+        "blow": [1.8, 1.85, 1.9, 1.95, 2.0],
+        "every": 3.8,
         "draws": [1, 1, 1, 1, 2],
         "voice": "bigbeast_attack",
         "thud": "hit_blunt"

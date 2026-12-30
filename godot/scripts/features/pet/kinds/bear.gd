@@ -4,8 +4,8 @@ extends Pet
 ## foes turn on it, and whatever is under its paws feels them. What it alone
 ## does is its tricks (pets.json), one an age, and falling over its own feet.
 
-## From this age it rears to strike, so long, and its steps are felt, a fore
-## paw coming down every so many frames of its walk.
+## From this age it rears to strike, so long, and its steps are felt when it
+## hurries, a fore paw coming down every so many frames of its walk.
 const GROWN := 3
 const REARS := 0.5
 const STEP := 3
@@ -21,10 +21,12 @@ const HURT_TO := 0.66
 const HONEY := 1.0 / 3.0
 const HONEY_OFF := Vector2i(3, 7)
 const HONEY_S := 6.0
-## `big_paws`: how far past half its own body they reach. `thick_coat`: what is
-## left of a blow. `stand_up`: so many knocked down at a time, for so many
-## turns, and none of them again for so long. `winter_sleep`: how long.
+## `big_paws`: how far past half its own body they reach, and what its blow
+## counts on those it didn't go for. `thick_coat`: what is left of a blow.
+## `stand_up`: so many knocked down at a time, for so many turns, and none of
+## them again for so long. `winter_sleep`: how long.
 const SWEEPS := 1.5 * MapView.TILE
+const SWEPT := 0.7
 const COAT := 0.5
 const FLOORS := 2
 const FLOOR_TURNS := 2
@@ -57,6 +59,8 @@ func come_up() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	if _wind < 0.0:
+		sprite.speed_scale = 1.0
 	if not world.foes.in_fight(Foes.CALM_S):
 		_shrugged = false
 		_floored.clear()
@@ -75,7 +79,7 @@ func _walk_to(to: Vector2, speed: float, delta: float) -> void:
 	if not gait.walking:
 		return
 	var at := sprite.frame
-	if at != was and at % STEP == 0 and age >= GROWN:
+	if at != was and at % STEP == 0 and age >= GROWN and speed > PACE:
 		world.fx.dust(global_position + Vector2(_ahead_of() * half * 0.5, 0))
 		if fought and age > GROWN:
 			world.camera_rig.shake(1.0, 0.1, Vector2.DOWN)
@@ -187,12 +191,6 @@ func _raise(foe: Enemy, heavy: bool) -> void:
 		sprite.speed_scale = DRAWN / REARS
 
 
-func _bring_down(delta: float) -> void:
-	super(delta)
-	if _wind < 0.0:
-		sprite.speed_scale = 1.0
-
-
 ## On the one it went for, or on all it has in front of it (`big_paws`).
 func _throw(foe: Enemy) -> void:
 	_floors = FLOORS if _knows("stand_up") else 0
@@ -203,7 +201,7 @@ func _throw(foe: Enemy) -> void:
 		return
 	for one in foes_within(half + SWEEPS, global_position):
 		if one != foe and _side_of(one) == facing:
-			_after(LANDS, _land.bind(one.get_instance_id()))
+			_after(LANDS, _land.bind(one.get_instance_id(), SWEPT))
 
 
 ## Both its fore paws, and the ground under them.
