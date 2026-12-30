@@ -1,0 +1,3 @@
+# The fireworks' harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--fireworks | <seconds|wait|kind:colour:seconds,...> | the evening's fireworks over the village, held that many seconds in, whatever the hour; `wait`: as play begins them by itself on a festival's evening; or kinds side by side, held as long after they opened: willow:gold:0.9,ring:red | fireworks | 756

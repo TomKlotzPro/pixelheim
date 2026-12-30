@@ -1,0 +1,4 @@
+# The fireworks over the village: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+fireworks | the fireworks over the village: how many seconds into the evening's, what is up and whether it lights the village: 14 ring:red,palm:gold:rising lit
