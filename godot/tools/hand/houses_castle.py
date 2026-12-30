@@ -3,11 +3,14 @@ packs them all as `houses_castle`. The village built it in several goes round th
 Up there with the courier went their red door, a wicket in the great gate now, their stone chimney and their boots."""
 from homes import *
 from houses_hubs import corbels, crenels, LANCET, DRESSED, SLOT
-from houses_hero import heads
-from places_walls import cone, planks as leaves, roses, stones, strap, voussoirs
+from places_matter import rope, slack
+from places_walls import JACKDAW, cone, planks as leaves, roses, stones, strap, voussoirs
+from ruins import BOUGH, GREEN, HORSE, PAIL, WATER, WOOD, ladder, pale, planks as sawn, steps_of, tarp
+from trees import birches
 
 SUNNY.setdefault('slate', 3.1)
 AXIS = 308
+LOW = 10  # the castle's foot is 288 px under the map's top edge, and no camera looks over it: its points stop short of that
 
 
 # ---- how it is put together: planes, each its own cel, laid from the farthest to the nearest
@@ -181,8 +184,8 @@ def rose(c, cx, cy, r=18):
     c.fill(d <= r + .4, 'ink', 0)
     ring = np.abs(d - r * .605) < .62
     c.fill(ring, 'stone', np.where(lee < 0, 2, 1))
-    lights = [(r * .79, k * 30 + 15, r * .178, (('red', 1), ('blue', 1))[k % 2], (('red', 2), ('blue', 2))[k % 2]) for k in range(12)]
-    lights += [(r * .385, k * 60 + 30, r * .185, (('blue', 1), ('lilac', 1))[k % 2], (('blue', 3), ('lilac', 3))[k % 2]) for k in range(6)]
+    lights = [(r * .79, k * 30 + 15, r * .178, (('red', 1), ('blue', 1))[k % 2], (('red', 2), ('blue', 1))[k % 2]) for k in range(12)]
+    lights += [(r * .385, k * 60 + 30, r * .185, (('blue', 1), ('lilac', 1))[k % 2], (('blue', 2), ('lilac', 2))[k % 2]) for k in range(6)]
     for far, a, wide, day, night in lights + [(0, 0, r * .17, ('amber', 2), ('amber', 4))]:
         x, y = cx + far * np.cos(np.radians(a)), cy + far * np.sin(np.radians(a))
         near = np.hypot(xx - x, yy - y)
@@ -210,7 +213,7 @@ def stained(c, x, y, h, field, lit=True):
 # ---- the great pieces
 
 
-def old_tower(c, cx, y, seed):
+def old_tower(c, cx, y, seed, lived=True):
     """The ruin's own, the only one that never fell: rough stones, two worn ledges, moss where the rain stays, and on one side its
     head gone, so that one sees the inside of the wall behind. Lays it on `c`, and gives the row where the breach is lowest."""
     half, high = 33, 172
@@ -241,7 +244,9 @@ def old_tower(c, cx, y, seed):
     damp = m & (yy > y - 40) & (noise(c.h, c.w, 10, seed + 4, 6) + (yy - y) / 130 > .5)
     one.fill(damp, 'moss', np.clip(one.c % 8, 1, 3)); one.fill(damp & ~move(damp, 0, 1) & (noise(c.h, c.w, 4, seed + 5) > .4), 'moss', 4)
     for dx, h0, lit in ((-17, 136, True), (6, 116, True), (-10, 82, False), (12, 66, True), (-18, 36, False)):
-        slot(one, cx + dx, y - h0, lit)
+        slot(one, cx + dx, y - h0, lit and lived)
+        if not lived:
+            one.fill(box_of(one, cx + dx - 1, y - h0 - 1, cx + dx + 4, y - h0 + 10) & (one.c // 8 == RAMP['blue']), 'ink', 0)
     lay(c, one, INK)
     leafy(c, [(cx + 25 + 4 * np.sin(k / 1.7), y - 3 - k * 9, 6.4 - k * .4, 30 - k) for k in range(13)] + [(cx + 14 + 4 * np.sin(k), y - 5 - k * 8, 4.6 - k * .5, 18) for k in range(6)], seed + 6, (1, 2, 3))
     return y - high + 40
@@ -285,7 +290,7 @@ def far_back(c, Y):
 
 def bell_tower(c, Y, cx=437):
     """The chapel's: a square tower, its bell in the open, under a spire of copper long gone green."""
-    up = lambda h: Y - h
+    up = lambda h: Y - h + LOW - 2
     yy, xx = grid_of(c)
     one = Cel(c.w, c.h)
     m = box_of(one, cx - 16, up(202), cx + 16, up(70))
@@ -293,10 +298,10 @@ def bell_tower(c, Y, cx=437):
     quoins(one, cx - 16, up(202), up(150)); quoins(one, cx + 16, up(202), up(150), True)
     for h in (166, 204):
         one.rect(cx - 18, up(h), cx + 18, up(h) + 1, C('stone', 5)); one.rect(cx - 18, up(h) + 2, cx + 18, up(h) + 2, C('stone', 3)); one.rect(cx - 16, up(h) + 3, cx + 16, up(h) + 4, C('stone', 2))
-    for x in (cx - 9, cx + 1):                                # the bell chamber's two openings
-        hole = (np.abs(xx - x - 3.5) <= 4) & (yy <= up(172)) & (yy >= up(192)) | (np.hypot(xx - x - 3.5, yy - up(192)) <= 4)
-        one.fill(grow(hole), 'stone', 5); one.fill(hole, 'ink', 0)
-    one.map(cx - 7, up(188), ['..ab..', '.aabb.', '.aabb.', 'aaabbc', 'aabbbc', '..bc..'], {'a': C('amber', 4), 'b': C('amber', 3), 'c': C('amber', 1)})
+    hole = (np.abs(xx - cx) <= 9) & (yy <= up(172)) & (yy >= up(188)) | (np.hypot(xx - cx, yy - up(188)) <= 9.3) & (yy < up(188))
+    one.fill(grow(grow(hole)), 'stone', np.where(xx < cx, 5, 4)); one.fill(grow(hole), 'stone', 2); one.fill(hole, 'ink', 0)
+    one.rect(cx - 9, up(189), cx + 9, up(188), C('timber', 3)); one.rect(cx - 9, up(187), cx + 9, up(187), C('timber', 1))
+    one.map(cx - 6, up(187), ['.....b.....', '....abc....', '...aabbc...', '...aabbc...', '...aabbc...', '..aaabbcc..', '..aaabbcc..', '.aaaabbbcc.', 'aaabbbbbccc', '.....c.....'], {'a': C('amber', 4), 'b': C('amber', 3), 'c': C('amber', 1)})
     slot(one, cx - 2, up(152))
     # the spire: four small gables' feet, then it goes up in seams
     tip, foot = up(274), up(205)
@@ -316,26 +321,29 @@ def bell_tower(c, Y, cx=437):
 
 def the_keep(c, Y):
     """The highest: a square keep under a great roof of slate, a small turret at one shoulder, and its stair in a round tower at the other."""
-    up = lambda h: Y - h
+    up = lambda h: Y - h + LOW
     yy, xx = grid_of(c)
     x0, x1 = 246, 340
     one = Cel(c.w, c.h)
     laid(one, box_of(one, x0, up(214), x1, up(60)), 61, 4, 7, 14, .36, np.select([xx < x0 + 3, xx > x1 - 14], [1, -1], 0))
     steep(one, x0 + 1, x1 - 1, up(270), up(214), 30, 62, sun=.15)
-    for k, x in enumerate((276, 309)):                        # two dormers in the slope
+    for k, x in enumerate((268, 294)):                        # two dormers in the slope, and a louvre: nobody measured
         for j in range(13):
             w = 1 + j * 8 // 12
             one.rect(x - w, up(248) + j, x, up(248) + j, C('slate', 5 - (j % 4 == 3))); one.rect(x + 1, up(248) + j, x + w, up(248) + j, C('slate', 2 - (j % 4 == 3)))
         one.rect(x - 7, up(235), x + 7, up(221), C('stone', 4)); one.rect(x + 5, up(235), x + 7, up(221), C('stone', 3)); one.rect(x - 9, up(235), x + 9, up(235), C('ink', 0))
         window(one, x - 5, up(233), ATTIC, key=frame('timber', 0, 'red'), lit=k == 0)
         one.dot(x, up(249), C('amber', 4)); one.dot(x, up(250), C('amber', 4)); one.dot(x, up(251), C('amber', 5))
+    for j in range(7):
+        one.rect(318 - j, up(243) + j, 318 + j, up(243) + j, C('slate', 5 if j < 6 else 1)); one.rect(319, up(243) + j, 318 + j, up(243) + j, C('slate', 2 if j < 6 else 1))
+    one.rect(316, up(239), 320, up(238), INK)
     crenels(one, x0 - 3, x1 + 3, up(214), 4, 8, 6, 7)
     one.rect(x0 - 3, up(213), x1 + 3, up(209), C('stone', 4)); one.rect(x0 - 3, up(213), x1 - 20, up(213), C('stone', 5)); one.rect(x0 - 3, up(209), x1 + 3, up(209), C('stone', 2))
     corbels(one, x0 - 3, x1 + 3, up(208), 4)
     one.shade(box_of(one, x0, up(202), x1, up(199)), -1)
-    for k, x in enumerate((262, 284, 306, 326)):
-        window(one, x - 4, up(196), LANCET, k != 1, DRESSED)
-    for k, x in enumerate((258, 276)):
+    for k, (x, h) in enumerate(((262, 196), (277, 196), (288, 196), (330, 191))):
+        window(one, x - 4, up(h), LANCET, k != 1, DRESSED)
+    for k, x in enumerate((255, 270)):
         window(one, x - 4, up(168), LANCET, k == 0, DRESSED)
     one.rect(x0, up(176), x1, up(176), C('stone', 5)); one.rect(x0, up(175), x1, up(175), C('stone', 3)); one.rect(x0, up(174), x1, up(174), C('stone', 2))
     leafy(one, [(250 + 3 * np.sin(k), up(118 + k * 8), 5 - k * .5, 17 - k) for k in range(7)], 63, (2, 3, 4))
@@ -357,8 +365,8 @@ def the_keep(c, Y):
     for k, (dx, h) in enumerate(((-6, 226), (2, 202), (-7, 178), (0, 154), (-5, 130))):  # one follows the steps up
         slot(one, 348 + dx, up(h), k != 3)
     crown(one, 349, 16, up(232), 67, 4, 7, teeth=False)
-    cone(one, 349, up(291), up(238), 19, 68, 'slate')
-    one.rect(349, up(296), 349, up(290), C('amber', 4)); finial(one, 349, up(290))
+    cone(one, 349, up(286), up(238), 19, 68, 'slate')
+    finial(one, 349, up(284))
     lay(c, one)
     sway.append(standard(c, 293, up(293), up(270)))
     return sway
@@ -454,25 +462,65 @@ def curtain(c, x0, x1, top, foot, seed, base=3):
     c.shade(box_of(c, x0, foot - 5, x1, foot), -1)
 
 
-def walls(c, Y):
-    """The two curtains, set back from the towers: a stair climbs one, kitchens look out of the other."""
-    up = lambda h: Y - h
+def flight(c, x0, foot, n, top, seed, run=5):
+    """A stair of stone along a wall, going up to the right to the row `top`: its side, its worn treads, and a hollow under it that is
+    never wasted: the wood is dry there."""
     yy, xx = grid_of(c)
-    sway, lamps = [], []
+    one, x1 = Cel(c.w, c.h), x0 + n * run
+    edge = lambda x: foot - 3 - np.round((np.clip((x - x0) // run, 0, n - 1) + 1) * (foot - 3 - top) / n)
+    m = (xx >= x0) & (xx <= x1 + 13) & (yy >= edge(xx)) & (yy <= foot)
+    laid(one, m, seed, 4, 6, 12, .5)
+    one.shade(m & (yy >= edge(xx) + 5) & (yy < edge(xx) + 7), -1)
+    one.fill(m & (yy < edge(xx) + 1), 'stone', 5); one.fill(m & (yy == edge(xx) + 1), 'stone', 4); one.fill(m & (yy == edge(xx) + 2), 'stone', 2)
+    one.shade(m & ((xx - x0) % run == 0) & (yy < edge(xx) + 5) & (xx < x1), -2)
+    one.shade(m & (xx > x1 + 10), -1)
+    cx, half = x1 - 9, 10
+    hole = (np.abs(xx - cx) <= half) & (yy <= foot) & ((yy >= foot - 20) | (np.hypot(xx - cx, yy - foot + 20) <= half + .4))
+    one.fill(grow(grow(hole)) & (yy <= foot), 'stone', np.where(xx < cx, 5, 4)); one.fill(grow(hole) & (yy <= foot), 'stone', 1); one.fill(hole, 'ink', 0)
+    pile = Cel(c.w, c.h); woodpile(pile, cx - half, foot, 4, 4, seed + 1)
+    one.c = np.where(hole & pile.a, pile.c, one.c); one.shade(hole & (xx > cx + 4), -1)
+    lay(c, one, INK, (7, 4))
+
+
+def cloister(c, x0, foot, n, seed):
+    """A covered walk against the wall, `n` arches under a roof of tiles: somebody always leaves its lantern burning."""
+    yy, xx = grid_of(c)
+    one, wide = Cel(c.w, c.h), 17
+    x1 = x0 + n * wide + 3
+    laid(one, box_of(one, x0, foot - 29, x1, foot), seed, 4, 6, 12, .4)
+    for k in range(n):
+        cx = x0 + 10 + k * wide
+        hole = (np.abs(xx - cx) <= 6) & (yy <= foot - 5) & (yy >= foot - 19) | (np.hypot(xx - cx, yy - foot + 19) <= 6.3) & (yy < foot - 19)
+        one.fill(grow(hole), 'stone', np.where(xx < cx, 5, 3)); one.fill(hole, 'stone', 0)
+        one.fill(hole & (yy > foot - 17) & (yy <= foot - 5) & (xx < cx + 3), 'stone', 1)
+        warm = np.hypot(xx - (x0 + 10 + (n // 2) * wide), (yy - foot + 20) * 1.2)
+        one.glow = np.where(hole, np.select([warm < 9, warm < 26, warm < 44], [C('amber', 3), C('amber', 2), C('amber', 1)], C('timber', 1)), one.glow)
+        one.rect(cx - 7, foot - 5, cx + 7, foot - 5, C('stone', 5)); one.rect(cx - 7, foot - 4, cx + 7, foot - 4, C('stone', 2))
+        if k == n // 2:
+            one.map(cx - 2, foot - 24, ['..i..', '.iIi.', '.yyy.', '.yYy.', '.yyy.', '.iii.'], {'i': C('stone', 2), 'I': C('stone', 4), 'y': (C('flame', 3), C('flame', 3)), 'Y': (C('plaster', 5), C('flame', 4))})
+    slope(one, x0 - 5, x1 + 5, foot - 46, foot - 29, seed + 1, sag=0, sun=.2)
+    lay(c, one, INK, (7, 4))
+
+
+def walls(c, Y):
+    """The two curtains, set back from the towers: a stair climbs one, a covered walk leans on the other, and the kitchens look out."""
+    up = lambda h: Y - h
     one = Cel(c.w, c.h)
     curtain(one, 80, 250, up(58), up(8), 101)
-    for x in (100, 184, 216):
-        slot(one, x, up(44), x != 184)
-    lay(c, one)
+    one.c[:up(58), 175:189] = -1                             # the parapet lets the stair through
+    for x, lit in ((96, False), (206, True), (226, False)):
+        slot(one, x, up(45), lit)
+    lay(c, one, INK, None)
+    flight(c, 108, up(4), 13, up(58), 104)
     one = Cel(c.w, c.h)
-    curtain(one, 366, 474, up(68), up(8), 102)
+    curtain(one, 366, 474, up(70), up(8), 102)
     curtain(one, 475, 560, up(50), up(8), 103)
     for x in (394, 424, 454):
-        slot(one, x, up(54), x != 424)
+        slot(one, x, up(63), x != 424)
     for x in (488, 516):
-        window(one, x, up(34), CASEMENT, key=frame('timber', 0, 'red')); shutters(one, x, up(34), 12, 'madder')
-    lay(c, one)
-    return sway, lamps
+        window(one, x, up(36), CASEMENT, key=frame('timber', 0, 'red')); shutters(one, x, up(36), 12, 'madder')
+    lay(c, one, INK, None)
+    cloister(c, 381, up(4), 5, 105)
 
 
 def gatehouse(c, Y):
@@ -541,8 +589,8 @@ def gatehouse(c, Y):
             crown(one, x, hw + 3, up(124), 117, 4, 8, teeth=False)
             cone(one, x, up(192), up(130), hw + 7, 118)
         sway.append(pennon(one, x, up(208 if not k else 182), up(190 if not k else 164)))
-        slot(one, x - (4 if k else 0), up(98 if k else 112), not k); 
-        lay(c, one, INK)
+        slot(one, x - (4 if k else 0), up(98 if k else 112), not k)
+        lay(c, one, INK, (10, 5))
         sway.append(colours(c, x - 8, up(90 if k else 98), 16, 50))
     # the balcony: its floor on its brackets, its rail, the cloth over it
     one = Cel(c.w, c.h)
@@ -585,18 +633,53 @@ def ends(c, Y):
     return sway
 
 
+def bush(c, x, y, wide, tall, seed, blooms='petal'):
+    """A rose bush as they grow when nobody clips them: round, darker below, in flower on the side of the sun."""
+    g, one = rng(seed), Cel(c.w, c.h)
+    spots = [(x + wide * (g.random() - .5) * .8, y - tall * (.2 + .6 * g.random()), min(wide, tall) * .3, 16) for _ in range(max(5, wide // 3))]
+    leafy(one, [(x + i * wide * .2, y - 3, tall * .3, 16) for i in (-2, -1, 0, 1, 2)], seed, (1, 2, 2))
+    leafy(one, spots, seed + 1, (2, 3, 4)); leafy(one, [(a - 1, b - 1.5, r * .7, 7) for a, b, r, _ in spots], seed + 2, (4, 5, 5))
+    for a, b, _, _ in spots + spots[::2]:
+        a, b = int(a + g.integers(-3, 2)), int(b - g.integers(0, 4))
+        for dx, dy, t in ((0, 0, 4), (1, 0, 3), (0, 1, 3), (1, 1, 1)):
+            one.dot(a + dx, b + dy, C(blooms, t))
+    one.c[y + 1:] = -1
+    one.outline(C('leaf', 0))
+    lay(c, one, None, (3, 2))
+
+
+def clipped(c, x, y, r, seed):
+    """Box, cut round on its stem in a pot, by somebody with one good eye."""
+    one, (yy, xx) = Cel(c.w, c.h), grid_of(c)
+    d = np.hypot(xx - x, yy - y + 13 + r)
+    one.rect(x - 1, y - 15, x, y - 7, C('timber', 2))
+    one.fill(d <= r, 'leaf', np.select([np.hypot(xx - x + r * .35, yy - y + 13 + r * 1.4) < r * .5, np.hypot(xx - x + 1, yy - y + 14 + r) < r * .8], [4, 3], 2))
+    for j in range(7):
+        w = 6 - j // 3
+        one.rect(x - w, y - 6 + j, x + w - 1, y - 6 + j, C('tile', 3)); one.rect(x + w - 4, y - 6 + j, x + w - 1, y - 6 + j, C('tile', 2)); one.dot(x - w, y - 6 + j, C('tile', 4))
+    one.rect(x - 7, y - 7, x + 6, y - 6, C('tile', 4)); one.rect(x + 2, y - 7, x + 6, y - 6, C('tile', 3))
+    one.outline(); lay(c, one, None, (4, 2))
+
+
+PIGEONS = (['.ww....', 'kwww...', '.wwwgg.', '..wwggg', '...o...'], ['....ww.', '...wwwk', '.ggwww.', 'gggww..', '...o...'], ['..ww...', 'gwwwk..', 'ggwww..', '.gggww.', '..o.o..'])
+
+
+def pigeon(c, x, y, k=0):
+    """`y`: the row it stands on."""
+    standing(c, Cel.map, x, y - 5, PIGEONS[k], {'w': C('plaster', 4), 'g': C('stone', 3), 'k': C('hair', 2), 'o': C('hair', 2)})
+
+
 def gardens(c, Y):
-    """In the hollow before the curtains: roses, box clipped low, whatever grows on a warm wall."""
+    """In the hollow before the curtains: roses, box in pots, whatever grows on a warm wall, and the kitchen's cabbages, which were there first."""
     up = lambda h: Y - h
-    one = Cel(c.w, c.h)
-    g = rng(131)
-    for a, b in ((86, 240), (378, 536)):
-        for x in range(a, b, 11):
-            leafy(one, [(x + int(g.integers(-2, 3)), up(5) - int(g.integers(0, 4)), 5.5, 26)], 132 + x, (1, 2, 3))
-        roses(one, [(x, up(7), 4, 16) for x in range(a + 4, b, 13)], [(x + int(g.integers(-4, 5)), up(5 + int(g.integers(0, 9)))) for x in range(a, b, 6)], 133 + a)
-    lay(c, one, cast=None)
-    leafy(c, [(236 - k * 2.2 + 3 * np.sin(k), up(10 + k * 7), 5.6 - k * .45, 20 - k) for k in range(9)], 134, (2, 3, 4))
-    leafy(c, [(468 + 3 * np.sin(k), up(10 + k * 8), 6 - k * .5, 24 - k) for k in range(9)], 135, (2, 3, 4))
+    leafy(c, [(240 - k * 1.6 + 3 * np.sin(k), up(8 + k * 7), 6.4 - k * .5, 24 - k) for k in range(10)], 134, (2, 3, 4), flowers=[(240 - round(k * 1.6 + 3 * np.sin(k)) * -1 * -1 + (k % 3) - 1, up(10 + k * 7)) for k in range(8)])
+    leafy(c, [(473 + 3 * np.sin(k), up(8 + k * 8), 6.4 - k * .5, 26 - k) for k in range(10)], 135, (2, 3, 4))
+    for x, wide, tall, seed in ((96, 20, 17, 150), (218, 26, 20, 153), (374, 15, 14, 154)):
+        bush(c, x, up(1), wide, tall, seed)
+    for x, r in ((192, 6), (480, 6)):
+        clipped(c, x, up(1), r, 160 + x)
+    for k, x in enumerate(range(494, 540, 9)):
+        standing(c, Cel.map, x - 3, up(6), ['..aaa..', '.abbba.', 'abcbcba', 'bcbbbcb', '.bcccb.'] if k != 3 else ['.......', '.......', '...a...', '.cbab..', '..ccc..'], {'a': C('leaf', 5), 'b': C('leaf', 4), 'c': C('leaf', 2)})
 
 
 def castle_great():
@@ -606,20 +689,461 @@ def castle_great():
     bell_tower(c, Y)
     sway += the_keep(c, Y)
     smokes = left_wing(c, Y) + chapel(c, Y)
-    more, lamps = walls(c, Y)
+    walls(c, Y)
     door_, lamp, others, flags = gatehouse(c, Y)
-    sway += more + flags + ends(c, Y)
+    sway += flags + ends(c, Y)
     birch(c, 68, Y - 126, 40, 142)
     old_tower(c, 49, Y, 141)
     gardens(c, Y)
+    for x, h, k in ((101, 155, 0), (109, 155, 1), (20, 180, 1), (324, 99, 1), (452, 157, 0), (460, 157, 1)):
+        pigeon(c, x, Y - h, k)
+    standing(c, Cel.map, 443, Y - 56, CAT, {'a': C('hair', 3), 'b': C('hair', 2), 'w': C('plaster', 5), 'k': INK})
     standing(c, boots, 340, Y - 1)
     c.c[Y + 1:] = c.c[:2] = c.c[:, :2] = c.c[:, -2:] = -1
     c.c = np.where(grow(c.a & (c.c != INK)) & ~c.a, INK, c.c)
     rooted(c, Y, 143, door_)
-    return c, p.facts(door_, smokes, lamp, sway=sway, lamps=lamps + others)
+    return c, p.facts(door_, smokes, lamp, sway=sway, lamps=others)
 
 
-CASTLES = [castle_great]
+# ---- before it all: the ruin
+
+
+def broken(c, points, foot, seed, base=3, holes=None, awake=.62, haze_=False):
+    """What stands of a wall: `points` [(x, height)] of its torn top, `holes`: a mask one sees through. Grass and moss have its head."""
+    yy, xx = grid_of(c)
+    one, x0, x1 = Cel(c.w, c.h), points[0][0], points[-1][0]
+    top = steps_of(c.w, seed, points)
+    m = (xx >= x0) & (xx <= x1) & (yy > foot - top) & (yy <= foot)
+    if holes is not None:
+        m &= ~holes
+    laid(one, m, seed, base, 6, 12, awake, (noise(c.h, c.w, 13, seed + 3, 19) < .3) * -1)
+    if holes is not None:
+        ring = grow(grow(holes)) & m
+        one.fill(ring, 'stone', np.where(move(holes, 2, 0) | move(holes, 0, 2), base, base + 2)); one.fill(grow(holes) & m, 'stone', 1)
+    lip = m & (yy <= foot - top + 3)
+    one.fill(lip, 'stone', np.where(yy <= foot - top + 2, 5, 4)); one.shade(m & (yy == foot - top + 4), -1)
+    side = m & ~move(m, -1, 0) & ~lip
+    one.shade(side | move(side, -1, 0) & m & ~lip, -1)
+    damp = m & (yy > foot - 26) & (noise(c.h, c.w, 9, seed + 4, 6) + (yy - foot) / 90 > .52)
+    one.fill(damp, 'moss', np.clip(one.c % 8, 1, 3))
+    green = m & (yy <= foot - top + 2 + 4 * noise(c.h, c.w, 4, seed + 5, 30)) & (noise(1, c.w, 9, seed + 6)[0][None, :] > .46)
+    one.fill(green, 'moss', np.where(yy <= foot - top + 2, 4, 3))
+    if haze_:
+        haze(one)
+    lay(c, one, None if haze_ else INK)
+    g = rng(seed + 7)
+    for x in range(x0 + 3, x1 - 3, 5):                        # grass along its head
+        if top[x] > 8 and g.random() < .4:
+            for i in range(-2, 3):
+                for j in range(int(g.integers(2, 6)) - abs(i) // 2):
+                    c.dot(x + i + (j > 2) * (1 if i > 0 else -1 if i < 0 else 0), foot - top[x] - j, C('grass', 1 + (j > 0) + (j > 2)))
+    return top
+
+
+def ivy_on(c, x, foot, tall, seed, wide=6.5):
+    """Up a wall from its root, thick below, then where it likes."""
+    leafy(c, [(x + 4 * np.sin(k / 1.7 + seed), foot - 3 - k * 8, wide * (1 - .6 * k * 8 / tall), 26 * (1 - .5 * k * 8 / tall)) for k in range(max(2, tall // 8))], seed, (1, 2, 3))
+    leafy(c, [(x + 4 * np.sin(k / 1.7 + seed) - 1, foot - 5 - k * 8, wide * .6 * (1 - .6 * k * 8 / tall), 7) for k in range(max(2, tall // 8))], seed + 1, (4, 4, 5))
+
+
+def fallen(c, x0, y0, x1, y1, seed, wide=6):
+    """A beam of the great roof, where it came down: grey, split along its grain, a tenon still at its end."""
+    one, n = Cel(c.w, c.h), max(abs(x1 - x0), abs(y1 - y0))
+    for k in range(n + 1):
+        x, y = round(x0 + (x1 - x0) * k / n), round(y0 + (y1 - y0) * k / n)
+        for i in range(wide):
+            t = (4, 3, 3, 2, 2, 1, 1)[i * 7 // wide] - ((k * 5 + i * 11 + seed) % 23 < 3)
+            one.dot(x, y + i, C('drift', t))
+    for k in range(8, n - 6, 21):
+        x, y = round(x0 + (x1 - x0) * k / n), round(y0 + (y1 - y0) * k / n) + wide // 2
+        one.dot(x, y, C('drift', 0)); one.dot(x + 1, y, C('drift', 0))
+    lay(c, one, INK, (4, 5))
+
+
+def tumbled(c, x, y, wide, high, seed):
+    """Dressed blocks where they rolled, the big ones below: `y` the row they lie on."""
+    g, one = rng(seed), Cel(c.w, c.h)
+    for r in range(high - 1, -1, -1):
+        a = x + r * 5 + int(g.integers(0, 3))
+        while a < x + wide - r * 6:
+            w, h, t = int(g.integers(8, 14)) - r, int(g.integers(6, 9)) - r, 3 + int(g.choice([0, 0, 1, -1]))
+            b, lean = y - r * 6 - int(g.integers(0, 2)), int(g.integers(-1, 2))
+            for j in range(h):
+                i0, i1 = a + lean * (j > h // 2) + (j == 0), a + w - 1 + lean * (j > h // 2) - (j in (0, h - 1))
+                one.rect(i0, b - h + 1 + j, i1, b - h + 1 + j, C('stone', t + (2 if j < 2 else 0) - (j == h - 1))); one.dot(i1, b - h + 1 + j, C('stone', t - 1))
+            one.rect(a - 1, b - h + 1, a - 1, b, INK)
+            if g.random() < .5:
+                one.rect(a + 2, b - h + 1, a + 2 + w // 3, b - h + 2, C('moss', 3))
+            a += w + 1
+    one.outline()
+    lay(c, one, None, (3, 2))
+
+
+FOXGLOVE = ['..a..', '..a..', '.ab..', '.bab.', '.ab..', 'abab.', '.bab.', 'ababb', '.gab.', '..g..', '.gg..', 'g.gg.', '.ggg.', '..g..']
+GOAT = ['.........h.....', '..........hh...', '..........www..', '.........wwkww.', 'w.......wwwwbb.', 'wwwwwwwwwww.b..', '.wwwwwwwwww....', '.wwwwwwwwwb....', '.bwwwwwwwbb....', '.bb.....bb.....', '.w.w...w.w.....', '.w.w...w.w.....', '.b.b...b.b.....']
+
+
+def castle_ruin():
+    """The kings' castle, a long time after. One tower stands; the hall has kept its gable and the ring of its great window; the rest
+    is birches. Nobody comes but the goat."""
+    c, p = plot(37, 12, 106)
+    yy, xx = grid_of(c)
+    Y = p.y
+    up = lambda h: Y - h
+    trees_ = birches()
+    grown = lambda name, x, y: c.put(trees_[name], x - trees_[name].foot[0], y - trees_[name].foot[1])
+    # behind: what the woods have taken back, and the far walls
+    broken(c, [(98, 58), (112, 82), (124, 86), (132, 70), (146, 44), (150, 0)], up(8), 201, 3, box_of(c, 112, up(74), 122, up(48)) | (np.hypot(xx - 117, yy - up(74)) <= 5.4), haze_=True)
+    broken(c, [(448, 40), (470, 66), (486, 74), (500, 58), (520, 30), (524, 0)], up(8), 202, 3, haze_=True)
+    for name, x, h in (('birch_2', 172, 52), ('birch_1', 212, 40), ('birch_1', 382, 46), ('birch_2', 506, 44), ('birch_1', 352, 92)):
+        grown(name, x, up(h))
+    # the hall's gable: its great window is a ring of stone now, full of sky
+    rose_, cy = np.hypot(xx - AXIS, yy - up(134)), up(134)
+    doors = np.zeros((c.h, c.w), bool)
+    for x, w, h in ((AXIS - 24, 9, 22), (AXIS, 14, 26), (AXIS + 24, 9, 22)):
+        doors |= (np.abs(xx - x) <= w / 2) & (yy <= up(78)) & (yy >= up(78 + h - w // 2)) | (np.hypot(xx - x, yy - up(78 + h - w // 2)) <= w / 2)
+    torn = broken(c, [(258, 112), (266, 124), (280, 142), (296, 160), (308, 166), (320, 160), (330, 150), (338, 134), (346, 120), (354, 96), (360, 84)], up(6), 203, 4, (rose_ <= 18.4) | doors, .4)
+    lee, a = xx + yy - AXIS - cy, (np.degrees(np.arctan2(yy - cy, xx - AXIS)) + 360) % 360
+    ring = (rose_ > 18.4) & (rose_ <= 23.4) & c.a
+    c.fill(ring, 'stone', np.select([rose_ < 19.6, rose_ < 22.2], [1, np.where(lee < -6, 5, 4)], 2))
+    side = (cy - yy) * .62 + (xx - AXIS) * .78                # of the wheel the frosts have left a corner, low on the left, its lights open
+    wheel = (rose_ <= 19) & (side < -4.5 + 4.5 * np.sin(rose_ * .9 + a / 17)) | (rose_ <= 19) & (rose_ > 15.6) & (np.abs((a + 15) % 30 - 15) < 5.5) & np.isin((a + 15) // 30 % 12, [0, 1, 3, 8, 9, 11])
+    for k in range(12):
+        x, y = AXIS + 13.6 * np.cos(np.radians(k * 30 + 15)), cy + 13.6 * np.sin(np.radians(k * 30 + 15))
+        near = np.hypot(xx - x, yy - y)
+        wheel &= near > 3.3
+        if k in (4, 6):                                       # and two still hold their glass
+            c.fill(near <= 3.3, ('red', 'blue')[k == 6], 1); c.fill(np.hypot(xx - x + .8, yy - y + .8) < 1.8, ('red', 'blue')[k == 6], 2)
+    wheel &= rose_ > 6
+    c.fill(wheel, 'stone', np.where(lee < -14, 3, 4)); c.fill(wheel & ~move(wheel, -1, 0) & ~move(wheel, 0, -1), 'stone', 2)
+    # the chapel's arch, alone
+    ax, half, spring, crown_ = 424, 20, up(64), up(106)
+    pointed = lambda i: (np.abs(xx - ax) <= half + i) & (yy >= spring) | (yy < spring) & (np.hypot(xx - ax - half * .55, (yy - spring) * .92) <= half * 1.55 + i) & (np.hypot(xx - ax + half * .55, (yy - spring) * .92) <= half * 1.55 + i)
+    broken(c, [(448, 84), (456, 74), (463, 56), (470, 44), (478, 28)], up(6), 215, 3)
+    one = Cel(c.w, c.h)
+    m = pointed(9) & ~pointed(0) & (yy <= up(6))
+    laid(one, m, 205, 4, 7, 9, .7, np.where((np.abs(xx - ax) > half + 5) & (xx > ax) | (xx < ax) & (np.abs(xx - ax) < half + 3), -1, 0))
+    one.fill(m & ~move(m, 0, 1) | m & ~move(m, 1, 0), 'stone', 5)
+    for x in (ax - half - 11, ax + half - 1):
+        one.rect(x, spring, x + 12, spring + 1, C('stone', 5)); one.rect(x, spring + 2, x + 12, spring + 3, C('stone', 3)); one.rect(x, spring + 4, x + 12, spring + 4, C('stone', 1))
+    lay(c, one, INK)
+    ivy_on(c, ax + half + 4, up(8), 92, 206, 7)
+    leafy(c, [(ax + half - 4 - k * 5, spring - 26 - k * 5 + k * k * .4, 4.6 - k * .4, 15) for k in range(6)], 207, (2, 3, 4))
+    # the great roof's beams, where they fell
+    fallen(c, 150, up(56), 192, up(66), 3, 6); fallen(c, 128, up(94), 206, up(20), 1, 7); fallen(c, 356, up(70), 410, up(10), 2, 6)
+    # the near walls
+    broken(c, [(82, 50), (100, 54), (118, 44), (134, 26), (150, 14), (166, 20), (182, 40), (200, 56), (222, 60), (250, 64)], up(4), 208)
+    broken(c, [(366, 50), (382, 40), (398, 22), (414, 12), (436, 9), (462, 14), (484, 32), (504, 38), (524, 48), (546, 52)], up(4), 209)
+    # the gate: its arch holds, its doors are shut on nothing
+    one = Cel(c.w, c.h)
+    top = steps_of(c.w, 210, [(276, 88), (290, 84), (306, 80), (322, 76), (340, 70)])
+    m = (xx >= 276) & (xx <= 340) & (yy > Y - top)
+    laid(one, m, 210, 4, 7, 14, .6)
+    one.fill(m & (yy <= Y - top + 2), 'stone', 5); one.shade(m & (yy == Y - top + 3), -1)
+    hole = voussoirs(one, AXIS - .5, 20.5, up(60), up(40), up(8), 5, 113)
+    leaves(one, hole, AXIS, 114, 0, 'drift'); one.shade(hole & (yy < up(44)), -1); one.shade(hole, -1)
+    one.c = np.where(hole & (np.abs(xx - AXIS + 1) < 1), C('drift', 0), one.c)
+    for h in (50, 34, 17):
+        for x0, x1, left in ((AXIS - 20, AXIS - 5, True), (AXIS + 4, AXIS + 19, False)):
+            strap(one, x0, x1, up(h), left)
+            rusty = box_of(one, x0, up(h) - 1, x1 + 1, up(h) + 2) & (one.c // 8 == RAMP['stone'])
+            one.fill(rusty, 'rust', np.clip(one.c % 8, 1, 3))
+    for (a0, b0), (a1, b1) in (((290, up(44)), (326, up(34))), ((290, up(20)), (326, up(27)))):  # and two boards say so again
+        beam(one, a0, b0, a1, b1, 5); one.dot(a0 + 2, b0 + 2, INK); one.dot(a1 - 2, b1 + 2, INK)
+    lay(c, one, INK)
+    for k in range(3):
+        a0, b0, r0 = AXIS - 27 - 5 * k, AXIS + 26 + 5 * k, up(8 - 3 * k)
+        c.rect(a0, r0, b0, r0 + 2, C('stone', 4)); c.rect(a0, r0, b0, r0, C('stone', 5)); c.rect(a0, r0 + 2, b0, r0 + 2, C('stone', 1))
+        c.rect(AXIS + 9 * k - 18, r0, AXIS + 9 * k - 15, r0 + 2, C('stone', 2)); c.rect(AXIS + 14 - 13 * k, r0, AXIS + 15 - 13 * k, r0 + 1, C('stone', 1))
+    for cx, hw, pts, seed in ((261, 18, [(243, 92), (252, 104), (262, 100), (270, 88), (279, 74)], 211), (355, 19, [(336, 56), (346, 62), (356, 50), (366, 40), (374, 34)], 212),
+                              (564, 24, [(540, 88), (550, 96), (560, 84), (572, 58), (588, 46)], 213), (588, 14, [(574, 30), (584, 36), (594, 24), (602, 16)], 214)):
+        if hw == 24:
+            grown('birch_2', 572, up(48))
+        one, u = Cel(c.w, c.h), np.clip((xx - cx) / (hw + .5), -1, 1)
+        top = steps_of(c.w, seed, pts)
+        m = (np.abs(xx - cx) <= hw) & (yy > Y - top) & (yy <= Y - 2 + 2 * np.sqrt(1 - u ** 2) + .3)
+        laid(one, m, seed, 4 - (hw == 24), 7, 11, .62, turning(one, cx, hw, seed), np.arcsin(u) * hw)
+        one.fill(m & (yy <= Y - top + 2), 'stone', np.where(u < .3, 5, 4)); one.shade(m & (yy == Y - top + 3), -1)
+        green = m & (yy <= Y - top + 2 + 5 * noise(c.h, c.w, 4, seed + 5, 30)) & (noise(1, c.w, 7, seed + 6)[0][None, :] > .5)
+        one.fill(green, 'moss', np.where(yy <= Y - top + 2, 4, 3))
+        damp = m & (yy > Y - 30) & (noise(c.h, c.w, 8, seed + 4, 6) + (yy - Y) / 90 > .5)
+        one.fill(damp, 'moss', np.clip(one.c % 8, 1, 3))
+        lay(c, one, INK, (8, 4))
+    birch(c, 68, Y - 126, 40, 142)
+    old_tower(c, 49, Y, 141, False)
+    # what fell, and what grew
+    for x, wide, high, seed in ((128, 30, 3, 221), (156, 24, 2, 222), (404, 34, 3, 223), (440, 22, 2, 224), (380, 16, 2, 225), (470, 18, 2, 226)):
+        tumbled(c, x, Y - 1, wide, high, seed)
+    ivy_on(c, 246, up(2), 84, 231, 7); ivy_on(c, 338, up(2), 58, 232, 6); ivy_on(c, 548, up(2), 62, 233, 7); ivy_on(c, 206, up(2), 44, 234)
+    leafy(c, [(330 - k * 5, up(66 - k * 1.5 + 3 * np.sin(k)), 4.4 - k * .4, 15) for k in range(7)], 235, (2, 3, 4))
+    for x, wide, tall, seed in ((222, 26, 20, 153), (374, 18, 15, 154), (96, 22, 15, 155), (524, 24, 17, 156)):
+        bush(c, x, up(1), wide, tall, seed)
+    for x, h in ((182, 1), (190, 0), (394, 1), (492, 0), (501, 2)):
+        standing(c, Cel.map, x, up(h) - 14, FOXGLOVE, {'a': C('petal', 2), 'b': C('petal', 1), 'g': C('leaf', 3)})
+    for x in (299, 333):
+        standing(c, Cel.map, x, up(6) - torn[x + 4] - len(JACKDAW) + 1, JACKDAW, {'n': C('lilac', 0), 'N': C('ink', 1), 'k': INK})
+    standing(c, Cel.map, 224, up(63) - 12, GOAT, {'w': C('plaster', 4), 'b': C('plaster', 2), 'h': C('stone', 3), 'k': C('stone', 1)})
+    g = rng(236)
+    for _ in range(60):                                       # glow-worms: it is not quite dark there at night. Over 34 px: lower, HouseArt takes each for a window and lights the ground
+        x, h = int(g.integers(84, 596)), int(g.integers(38, 110))
+        if (box_of(c, x, up(h), x + 1, up(h) + 1) & (c.c // 8 == RAMP['leaf'])).sum() == 4:
+            c.glow[up(h):up(h) + 2, x:x + 2] = C('leaf', 6)
+    c.c[Y + 1:] = c.c[:2] = c.c[:, :2] = c.c[:, -2:] = -1
+    c.c = np.where(grow(c.a & (c.c != INK)) & ~c.a, INK, c.c)
+    rooted(c, Y, 143, [290, 0, 326, 0], wild=.6, tall=7)
+    return c, p.facts([AXIS - 9, up(36), AXIS + 8, up(9)])
+
+
+# ---- between the two: the works
+
+
+def rising(c, draw, steps, foot, cast=(6, 3)):
+    """A wall on its way up: what `draw(cel)` paints of it whole, stopped where the masons are. `steps` [(x, height)]: each from its x on; a
+    bed of fresh lime lies along its head."""
+    one, (yy, xx) = Cel(c.w, c.h), grid_of(c)
+    draw(one)
+    top = np.zeros(c.w, int)
+    for x, h in steps:
+        top[x:] = h
+    one.c = np.where(yy > foot - top, one.c, -1); one.glow = np.where(one.a, one.glow, -1)
+    head = one.a & (yy <= foot - top + 1)
+    one.fill(head, 'plaster', 5); one.fill(one.a & (yy == foot - top + 2), 'stone', 5); one.shade(one.a & (yy == foot - top + 3), -1)
+    lay(c, one, INK, cast)
+
+
+def scaffold(c, x0, x1, foot, lifts, seed, step=22, over=12):
+    """Poles, ledgers lashed to them with rope, a deck of planks on each of `lifts` (rows, from the top)."""
+    one, g, xs = Cel(c.w, c.h), rng(seed), list(range(x0, x1 + 1, step))
+    for k, (y0, y1) in enumerate(zip(lifts, lifts[1:] + [foot])):
+        for i, (a, b) in enumerate(zip(xs, xs[1:])):
+            if (i + k) % 2 == 0:
+                pale(one, a + 1, y1 - 1, b, y0 + 5, 2, True)
+    for x in xs:
+        pale(one, x, min(lifts) - over + int(g.integers(-5, 6)), x, foot, 3)
+    for y in lifts:
+        one.rect(x0 - 6, y, x1 + 8, y, C('pale', 5)); one.rect(x0 - 6, y + 1, x1 + 8, y + 1, C('pale', 3)); one.rect(x0 - 6, y + 2, x1 + 8, y + 2, C('pale', 1))
+        for x in range(x0 + 9, x1 + 4, 19):
+            one.rect(x, y, x, y + 1, C('pale', 1))
+        for x in xs:
+            one.rect(x - 1, y + 3, x + 3, y + 5, C('blackstraw', 2)); one.rect(x - 1, y + 3, x + 2, y + 3, C('blackstraw', 4))
+    lay(c, one, None, (5, 4))
+
+
+def crane(c, x, y, low):
+    """The treadmill crane: two walk in the wheel, singing, and a stone goes up. `y`: the row it stands on; `low`: where the stone hangs."""
+    one, (yy, xx) = Cel(c.w, c.h), grid_of(c)
+    tip = (x + 64, y - 80)
+    pale(one, x + 7, y - 4, x + 19, y - 28, 3, True); pale(one, x + 33, y - 4, x + 22, y - 28, 3, True)
+    pale(one, x + 19, y - 56, x + 19, y - 3, 4)
+    pale(one, x + 8, y - 24, *tip, 4)
+    pale(one, x - 22, y - 4, x + 36, y - 4, 4)
+    rope(one, slack(x + 21, y - 57, tip[0] - 2, tip[1], 1), 1)
+    wx, wy, r = x - 4, y - 22, 17
+    d, lee = np.hypot(xx - wx, yy - wy), xx + yy - wx - wy
+    turn = np.degrees(np.arctan2(yy - wy, xx - wx)) + 360
+    for k in range(4):
+        across = np.abs((xx - wx) * np.sin(np.radians(k * 45 + 12)) - (yy - wy) * np.cos(np.radians(k * 45 + 12)))
+        one.fill((d < r - 2) & (across < 1.1), 'pale', np.where(lee < 0, 3, 2))
+    one.fill((d < r - 2) & (d > r - 5) & (turn % 18 < 6), 'pale', 1)
+    one.fill((d <= r) & (d > r - 3), 'pale', np.where(lee < -4, 5, np.where(lee < 10, 4, 3))); one.fill((d <= r - 2.2) & (d > r - 3.2), 'pale', 1)
+    one.fill(d <= 3.4, 'pale', np.where(lee < 0, 5, 3)); one.fill(d <= 1.2, 'ink', 0)
+    rope(one, slack(wx, wy - 4, x + 20, y - 55, 0), 1); rope(one, slack(tip[0] + 2, tip[1] + 3, tip[0] + 2, low - 9, 0), 1)
+    one.rect(tip[0], tip[1] - 1, tip[0] + 4, tip[1] + 3, C('stone', 3)); one.rect(tip[0], tip[1] - 1, tip[0] + 3, tip[1] - 1, C('stone', 5)); one.dot(tip[0] + 2, tip[1] + 1, INK)
+    sx = tip[0] + 2
+    for way in (-1, 1):
+        for p in slack(sx, low - 9, sx + 7 * way, low, 0):
+            one.dot(*p, C('blackstraw', 4))
+    one.rect(sx - 9, low, sx + 9, low + 10, C('stone', 4)); one.rect(sx - 9, low, sx + 9, low + 1, C('stone', 5)); one.rect(sx + 7, low, sx + 9, low + 10, C('stone', 3)); one.rect(sx - 9, low + 10, sx + 9, low + 10, C('stone', 2))
+    lay(c, one, None, (5, 4))
+
+
+def ashlar_stack(c, x, y, rows, seed):
+    """Dressed blocks, numbered and waiting, straw between them."""
+    one, g = Cel(c.w, c.h), rng(seed)
+    for r, n in enumerate(rows):
+        for i in range(n):
+            a, b, t = x + r * 6 + i * 13 + int(g.integers(0, 2)), y - r * 9, 4 + int(g.choice([0, 0, -1]))
+            one.rect(a, b - 7, a + 11, b, C('stone', t)); one.rect(a, b - 7, a + 11, b - 6, C('stone', 5)); one.rect(a + 10, b - 6, a + 11, b, C('stone', t - 1)); one.rect(a, b, a + 11, b, C('stone', t - 2))
+            one.rect(a + 12, b - 7, a + 12, b, INK)
+        one.rect(x + r * 6 + 1, y - r * 9 - 8, x + r * 6 + n * 13 - 3, y - r * 9 - 8, C('straw', 3))
+    one.outline(); lay(c, one, None, (4, 2))
+
+
+def sail(c, x0, x1, y0, y1):
+    """Sailcloth over what must stay dry, paler than the oiled cloths of the village."""
+    one = Cel(c.w, c.h)
+    tarp(one, x0, x1, y0, y1, 'canvas', 15)
+    one.shade(one.c // 8 == RAMP['canvas'], 1)
+    lay(c, one, None, (4, 4))
+
+
+def lodge(c, x0, x1, foot):
+    """Where the masons cut out of the rain: an oiled sail on four poles, a lantern under it, and on the bench the keystone, its crown half out
+    of the stone."""
+    one, (yy, xx) = Cel(c.w, c.h), grid_of(c)
+    cx = (x0 + x1) // 2
+    under = box_of(c, x0 + 1, foot - 32, x1 + 3, foot)
+    c.shade(under, -1); c.shade(under & (yy < foot - 22), -1)
+    warm = np.hypot(xx - cx - 12, (yy - foot + 20) * 1.15)
+    c.glow = np.where(under & c.a & (c.c != INK), np.select([warm < 8, warm < 15, warm < 21], [C('amber', 3), C('amber', 2), C('amber', 1)], -1), c.glow)
+    for x in (x0 + 2, x1 - 1):
+        pale(one, x, foot - 34, x, foot, 3)
+    sail(one, x0, x1, foot - 46, foot - 33)
+    one.rect(x0 - 1, foot - 48, x1 + 2, foot - 47, C('pale', 4)); one.rect(x0 - 1, foot - 46, x1 + 2, foot - 46, C('pale', 1))
+    beam(one, cx - 20, foot - 10, cx + 9, foot - 10, 3)
+    for x in (cx - 17, cx + 4):
+        beam(one, x, foot - 7, x, foot, 2)
+    one.rect(cx - 15, foot - 24, cx + 3, foot - 11, C('stone', 4)); one.rect(cx - 15, foot - 24, cx + 3, foot - 23, C('stone', 5)); one.rect(cx + 1, foot - 24, cx + 3, foot - 11, C('stone', 3)); one.rect(cx - 15, foot - 11, cx + 3, foot - 11, C('stone', 2))
+    one.map(cx - 12, foot - 20, CROWN, {k: C('stone', (5, 2, 1)[i % 3]) for i, k in enumerate(GOLD)})
+    one.map(cx + 12, foot - 30, ['..i..', '.iIi.', '.yyy.', '.yYy.', '.yyy.', '.iii.'], {'i': C('stone', 1), 'I': C('stone', 4), 'y': (C('flame', 3), C('flame', 3)), 'Y': (C('plaster', 5), C('flame', 4))})
+    lay(c, one, INK, (5, 3))
+    return [cx + 14, foot - 27]
+
+
+def leaning(c, x, foot):
+    """The courier's red door, come up the hill on a cart, waiting for its gate."""
+    one, (yy, xx) = Cel(c.w, c.h), grid_of(c)
+    a, top, r = xx - x - np.round((foot - yy) * .16), foot - 19, 9
+    m = (np.abs(a) < r) & (yy >= top) & (yy <= foot) | (np.hypot(a, yy - top) < r) & (yy < top)
+    one.fill(m, 'madder', np.where((a + 40) % 4 == 0, 1, np.where(a < 0, 3, 2)))
+    one.fill(m & ~move(m, 1, 0) & ~move(m, 0, 1), 'madder', 4)
+    for k in (top + 2, foot - 5):
+        one.fill(m & (yy >= k) & (yy <= k + 1) & (a < 5), 'stone', np.where(yy == k, 3, 1))
+    one.fill(m & (np.abs(a - 5) < 1) & (np.abs(yy - foot + 11) < 1), 'amber', 4)
+    one.outline(); lay(c, one, None, (5, 2))
+
+
+def raised_castle():
+    """The village gives the king its winters: the old tower minds the works, the hall has its frame, the courier's chimney smokes already,
+    and the great window waits on the ground for a day without wind."""
+    c, p = plot(37, 12, 106)
+    yy, xx = grid_of(c)
+    Y, sway = p.y, []
+    up = lambda h: Y - h
+    trees_ = birches()
+    for name, x, h in (('birch_1', 212, 104), ('birch_2', 530, 44)):
+        c.put(trees_[name], x - trees_[name].foot[0], up(h) - trees_[name].foot[1])
+    # the keep, as far as it has got, its crane, and the stair that keeps ahead of it
+    def keep(one):
+        laid(one, box_of(one, 246, up(214), 340, up(50)), 61, 4, 7, 14, .5, np.select([xx < 249, xx > 326], [1, -1], 0))
+        for x in (262, 284, 306, 326):
+            window(one, x - 4, up(142), LANCET, False, DRESSED)
+        one.fill((one.c // 8 == RAMP['blue']), 'ink', 0)
+        one.rect(246, up(122), 340, up(122), C('stone', 5)); one.rect(246, up(121), 340, up(121), C('stone', 2))
+    rising(c, keep, [(246, 157), (301, 150), (315, 136), (329, 129), (341, 0)], Y)
+    rising(c, lambda one: drum(one, 349, 13, up(238), up(50), 66, 4, 6, .4), [(336, 176), (346, 170), (357, 164), (364, 0)], Y)
+    scaffold(c, 334, 366, up(96), [up(160), up(128)], 301, 16)
+    scaffold(c, 254, 320, up(96), [up(126)], 302, 22, 8)
+    crane(c, 268, up(157), up(204))
+    sway.append(pennon(c, 367, up(190), up(172)))
+    # the hall: its oak is up, its lime half on, the first tiles
+    one = Cel(c.w, c.h)
+    wall(one, 92, up(84), 128, up(50), 71, 8)
+    window(one, 104, up(80), CASEMENT, True, frame('timber', 0, 'red'))
+    for x in range(88, 254, 12):
+        pale(one, x, up(153), x, up(104), 3, x % 24 < 12)
+    pale(one, 86, up(130), 254, up(130), 3)
+    done, part = Cel(c.w, c.h), np.zeros(c.w, int)
+    slope(done, 84, 256, up(154), up(106), 73, sag=2, sun=.1)
+    for x, h in ((166, 122), (176, 130), (190, 126), (202, 118), (214, 112), (222, 0)):
+        part[x:] = h
+    on = done.a & (yy > up(0) - part)
+    one.c = np.where(on, done.c, one.c)
+    for x in (90, 126, 150, 176, 200, 224, 247):
+        pale(one, x, up(106), x, up(52), 4)
+    pale(one, 86, up(86), 252, up(86), 3); pale(one, 84, up(107), 256, up(107), 4)
+    for x, way in ((94, 1), (146, -1), (180, 1), (220, -1), (228, 1), (243, -1)):
+        pale(one, x, up(92), x + 10 * way, up(103), 3)
+    for way in (-1, 1):                                       # the manor's gable: its rafters, collar and king post
+        pale(one, 127, up(156), 127 + 32 * way, up(106), 4)
+    pale(one, 112, up(128), 143, up(128), 3); pale(one, 126, up(152), 126, up(108), 4)
+    pale(one, 82, up(157), 258, up(157), 4)
+    for x in (90, 126, 150, 176, 200, 224, 247):
+        one.dot(x + 1, up(104), C('pale', 1)); one.dot(x + 2, up(84), C('pale', 1))
+    lay(c, one, None, (5, 5))
+    sail(c, 224, 254, up(159), up(120))
+    sway.append([222, up(159), 36, 46])
+    one = Cel(c.w, c.h)
+    smoke = chimney(one, 157, up(196), up(52), 256, 15); lay(c, one, None)
+    standing(c, Cel.map, 196, up(157) - 17, BOUGH, GREEN); sway.append([196, up(157) - 17, 11, 15])
+    # the chapel: the glazier could not wait, and has done one
+    def nave(one):
+        laid(one, box_of(one, 368, up(112), 482, up(40)), 81, 4, 6, 13, .4)
+        for k, x in enumerate((386, 408, 430, 452)):
+            glass = Cel(c.w, c.h)
+            stained(glass, x - 6, up(104), 34, ('red', 'blue'), k == 1)
+            if k != 1:
+                glass.c = np.where(glass.a & (glass.c // 8 != RAMP['stone']), INK, glass.c)
+            one.put(glass, 0, 0)
+        for x in (374, 396, 418, 440, 463):
+            one.rect(x, up(108), x + 4, up(40), C('stone', 4)); one.rect(x, up(108), x + 1, up(40), C('stone', 5)); one.rect(x + 4, up(106), x + 4, up(40), C('stone', 2))
+            one.shade(box_of(one, x + 5, up(106), x + 7, up(40)), -1)
+    one = Cel(c.w, c.h)
+    for x in range(370, 446, 12):
+        pale(one, x, up(150), x, up(106), 3, x % 24 < 12)
+    pale(one, 366, up(130), 446, up(130), 3); pale(one, 364, up(153), 450, up(153), 4)
+    lay(c, one, None, (5, 5))
+    rising(c, nave, [(368, 111), (441, 104), (455, 97), (469, 76), (483, 0)], Y)
+    c.rect(366, up(112), 442, up(112), C('pale', 5)); c.rect(366, up(111), 442, up(110), C('pale', 3)); c.rect(366, up(109), 442, up(109), C('pale', 1))
+    def square(one):
+        laid(one, box_of(one, 476, up(130), 512, up(30)), 90, 3, 6, 12, .5, np.select([xx < 479, xx > 503], [1, -1], 0))
+        quoins(one, 476, up(118), up(30)); quoins(one, 512, up(118), up(30), True)
+    rising(c, square, [(476, 90), (494, 83), (513, 0)], Y)
+    # the curtains, the gate on its wooden centring, the two towers
+    def left_(one):
+        curtain(one, 80, 250, up(58), up(8), 101)
+        for x in (96, 206, 226):
+            slot(one, x, up(45), False)
+    rising(c, left_, [(80, 66), (163, 58), (251, 0)], up(4), None)
+    rising(c, lambda one: curtain(one, 366, 560, up(70), up(4), 102), [(366, 64), (384, 57), (398, 50), (456, 43), (484, 36), (520, 43), (561, 0)], Y - 2, None)
+    def front(one):
+        laid(one, box_of(one, 276, up(130), 340, up(0)), 112, 4, 7, 14, .4)
+        hole = voussoirs(one, AXIS - .5, 20.5, up(60), up(40), up(8), 5, 113)
+        one.fill(hole, 'ink', 0)
+        d = np.hypot(xx - AXIS + .5, yy - up(40))
+        one.fill(hole & (d > 16.5) & (yy < up(38)), 'pale', np.where(xx < AXIS, 4, 3)); one.fill(hole & (d > 16.5) & (d < 17.6) & (yy < up(38)), 'pale', 1)
+        for way in (-1, 0, 1):
+            pale(one, AXIS - 1 + 3 * way, up(38), AXIS - 1 + 12 * way, up(52 if way else 56), 2)
+        pale(one, AXIS - 21, up(38), AXIS + 19, up(38), 4)
+        for x in (AXIS - 19, AXIS + 15):
+            pale(one, x, up(34), x, up(9), 3)
+        for k, h in enumerate((28, 18)):                      # and no way through
+            pale(one, AXIS - 20, up(h + k), AXIS + 19, up(h - 1 + 2 * k), 3)
+        for x in (287, 324):
+            one.rect(x, up(92), x + 5, up(80), C('ink', 0)); one.rect(x - 1, up(93), x + 6, up(93), C('stone', 5)); one.rect(x - 1, up(79), x + 6, up(79), C('stone', 5))
+    rising(c, front, [(276, 101), (291, 108), (319, 101), (333, 94), (341, 0)], Y)
+    for k in range(3):
+        a, b, r0 = AXIS - 27 - 5 * k, AXIS + 26 + 5 * k, up(8 - 3 * k)
+        c.rect(a, r0, b, r0 + 2, C('stone', 4)); c.rect(a, r0, b, r0, C('stone', 5)); c.rect(a, r0 + 2, b, r0 + 2, C('stone', 2))
+    rising(c, lambda one: drum(one, 261, 18, up(126), Y, 115, 4, 7), [(243, 87), (254, 94), (268, 80), (280, 0)], Y, (8, 4))
+    rising(c, lambda one: drum(one, 355, 19, up(108), Y, 116, 3, 7), [(336, 59), (348, 66), (362, 52), (375, 0)], Y, (8, 4))
+    scaffold(c, 238, 282, Y, [up(72), up(38)], 303, 22, 20)
+    rising(c, lambda one: drum(one, 588, 14, up(78), Y, 124, 4, 6), [(574, 36), (590, 30), (603, 0)], Y)
+    rising(c, lambda one: drum(one, 564, 24, up(156), Y, 121, 3, 7), [(540, 94), (556, 101), (572, 87), (589, 0)], Y, (8, 4))
+    scaffold(c, 534, 594, Y, [up(80), up(52), up(24)], 304, 20, 26)
+    ladder(c, 543, up(52), up(90), .12, 9); ladder(c, 572, up(1), up(60), .1, 9)
+    birch(c, 68, Y - 126, 40, 142)
+    old_tower(c, 49, Y, 141)
+    # the yard before it
+    glows = [lodge(c, 100, 162, up(1))]
+    ashlar_stack(c, 170, up(2), (3, 2, 1), 305); ashlar_stack(c, 474, up(1), (2, 1), 306)
+    leaning(c, 224, up(2)); standing(c, boots, 236, Y - 1)
+    one = Cel(c.w, c.h)                                       # the rose, on its trestle
+    rose(one, 416, up(28)); one.glow[:] = -1
+    one.outline(); lay(c, one, None, (7, 3))
+    one = Cel(c.w, c.h)
+    pale(one, 396, up(6), 436, up(6), 4); pale(one, 400, up(4), 396, up(0), 3); pale(one, 430, up(4), 434, up(0), 3); pale(one, 444, up(1), 434, up(34), 3)
+    lay(c, one, INK, (4, 2))
+    standing(c, sawn, 500, up(1), 36, 5)
+    standing(c, Cel.map, 372, up(8), HORSE, WOOD); standing(c, Cel.map, 377, up(17), PAIL, {**WATER, 'w': C('plaster', 5)})
+    lamp = lantern(c, 280, up(46)); other = lantern(c, 336, up(46), left=True)
+    c.c[Y + 1:] = c.c[:2] = c.c[:, :2] = c.c[:, -2:] = -1
+    c.c = np.where(grow(c.a & (c.c != INK)) & ~c.a, INK, c.c)
+    rooted(c, Y, 143, [290, 0, 326, 0])
+    return c, p.facts([AXIS - 9, up(36), AXIS + 8, up(9)], [smoke], lamp, sway=sway, lamps=[other] + glows)
+
+
+CASTLES = [castle_great, castle_ruin, raised_castle]
 
 
 if __name__ == '__main__':
